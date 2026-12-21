@@ -1,0 +1,104 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_basic,394.759,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 封面：394,759,432 shares outstanding as of October 27, 2026",,流通股數（10-Q 封面：2026-10-27）,,source
+rsu_dil,1.288,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 股票薪酬附註：time-based restricted stock units outstanding 1.288 百萬,,未歸屬時間型 RSU（2026-09-30）,,source
+prsu,0.0,百萬股,Assumed,0.0,0.882,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 股票薪酬附註：performance-based restricted stock units outstanding 0.882 百萬,,績效型股票單位（PSU；2026-09-30）：基準不計，高案計入,,source
+forfeit,0.0,%,Assumed,0.0,0.1,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 股票薪酬附註（沒收數量小）,,RSU 預期沒收率,,source
+opt_n,0.745,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 股票薪酬附註：options outstanding 0.745 百萬,,選擇權流通數（2026-09-30）,,source
+opt_k,165.0,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 股票薪酬附註：weighted average exercise price 約 165,,選擇權加權平均履約價,,source
+opt_dil,"=MAX(0,opt_n*(1-opt_k/px))",百萬股,Derived,,,庫藏股法（opt_n、opt_k、現價）,,選擇權庫藏股法淨增股數,,
+sh_wd,397.6,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28） 損益表：Diluted weighted average shares 397.6,,對照：最近一期稀釋加權股數（Q1 FY2027，三個月；GAAP）,,source
+sh_alt,0,0／1,Assumed,0,1,DCF 標準規格 3a：差距超過 1% 時放一個 Sens 案,,股數口徑切換（0＝流通股＋RSU＋選擇權庫藏股法；1＝最近一期稀釋加權股數；只用於敏感度）,,
+cash_0,3544.4,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 附註（Corporate investments and funds held for clients）：現金 3,277.0＋受限現金 22.2＋短期有價證券 50.0＋長期有價證券 195.2＝3,544.4",,公司自有現金與投資（Corporate investments；2026-09-30）,,source
+acq_cash,0.0,US$M,Assumed,0.0,1000.0,https://www.sec.gov/Archives/edgar/data/8670/000095014226003130/eh260857214_ex9901.htm（8-K 附件 99.1，2026-11-19：宣布收購 ZenBusiness，金額未揭露）；Futurum 等報導亦未見金額（未找到）,,評價日後併購現金：ZenBusiness（金額未揭露）,,source
+strat_inv,0.0,US$M,Assumed,0.0,300.0,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）：未見策略性投資單列（未找到）,,策略性投資（ADP Ventures 等）帳面值,,source
+debt_0,5015.2,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 債務附註：五檔各 10 億美元票券（1.70% 2028、1.25% 2030、4.75% 2032、4.45% 2034、5.00% 2036）＋其他 15.2；帳面長期債務 4,965.3（含折價與發行成本）；商業本票 0",,債務本金（2026-09-30）,,source
+kd_pre,0.0343,%,Derived,0.03,0.04,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 債務附註：(1.70＋1.25＋4.75＋4.45＋5.00)÷5＝3.43%,,稅前債務成本（五檔票面本金加權平均）,,source
+sh_eps0,395.0,百萬股,Assumed,393.0,397.0,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：Q1 稀釋加權 397.6；封面流通 394.759（10-27）,,Q2–Q4 FY2027 稀釋加權股數（EPS 用）,,source
+bb_s,1500,US$M,Assumed,0,2500,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）：Q1 回購 758.8（2.9 百萬股）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026）：FY2026 回購 2,083.3；授權 60 億（2026-01），2026-06-30 餘額 4,864",,Q2–Q4 FY2027 回購金額,,source
+dps_q2,1.7,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）：2026-08 宣告每股 1.70,,已宣告股利（2026-10-01 發放；每股）,,source
+dps_new,1.9,US$,Verified,,,https://s205.q4cdn.com/887941133/files/doc_news/ADP-Increases-Cash-Dividend-Marks-52nd-Consecutive-Year-of-Dividend-Increases-2026.pdf（ADP 股利新聞稿，2026-11-11）：quarterly dividend $1.90（前為 1.70），連續第 52 年調升,,新股利（2026-11-11 宣告，+12%，2027-01-01 起發放；每股每季）,,source
+beta_sa,0.75,x,Verified,,,https://stockanalysis.com/stocks/adp/statistics/（頁面 2026-12-05；Beta (5Y) 0.75）,,原始 β：StockAnalysis（5 年）,,source
+blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta,=blume_a*beta_sa+1-blume_a,x,Derived,0.53,1.13,StockAnalysis β 的 Blume 調整；低／高＝基準 ∓ 0.3（Analogy）,,β（Blume 調整；單一來源）,,
+erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
+tax,0.23,%,Assumed,0.21,0.25,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：FY2026 有效稅率 23.0%（1,316.8 ÷ 5,730.3）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 調整後有效稅率指引約 23%（Interested-party）",,稅率（NOPAT 與損益）,,source
+g_tv,0.03,%,Assumed,0.02,0.04,個股 DCF 標準規格 v1.0 第 3 節：預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0,%,Assumed,0,0.05,個股 DCF 標準規格：預設 RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,個股 DCF 標準規格,,期中慣例：年度現金流距期初,,
+tp_wA,0.25,%,Assumed,,,個股 DCF 標準規格：預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝Comparable）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,(tp_date − val_date) ÷ 365,,折現期間：評價日 → 目標時點,,
+t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有期間：股價基準日 → 目標時點,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
+tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
+sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
+ps_peer,"=MEDIAN(psp_payx,psp_payc,psp_wday,psp_intu)",x,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261218_adp.json：groups.all.peer_median_ps＝4.3262（n_peers 4；n_stale 0）,,同業中位 P/S（4 家；價格日 2026-12-18）,,source
+rel_ps_now,=adp_ps_now/ps_peer,x,Derived,,,adp_ps_now ÷ ps_peer,,ADP 現行 P/S 相對值（現價日 ADP ÷ 同業中位）,,
+pfg_payx,0.0541,%,Derived,,,https://stockanalysis.com/stocks/payx/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Paychex FY2027E（2027-05 止）,,source
+pfg_payc,0.0746,%,Derived,,,https://stockanalysis.com/stocks/payc/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Paycom 2027E（曆年）,,source
+pfg_wday,0.1167,%,Derived,,,https://stockanalysis.com/stocks/wday/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Workday FY2027E（2027-01 止；FY2028E 頁面未提供）,,source
+pfg_intu,0.0796,%,Derived,,,https://stockanalysis.com/stocks/intu/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Intuit FY2027E（2027-07 止）,,source
+rm_pg,"=MEDIAN(pfg_payx,pfg_payc,pfg_wday,pfg_intu)",%,Derived,,,pfg_* 四列中位,,同業中位前瞻營收年增（四家中位）,,
+gx_28,0.04,%,Assumed,0.03,0.05,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 雇主服務營收指引約 6%（含客戶資金利息）；扣利息成長後的核心約 4.8%，其中受薪人數貢獻約 0.75 個百分點（Derived）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：FY2026 新簽約 bookings 22 億、+6%，留存率 92.1%（Interested-party）,,FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分（新客戶、價格、加購與留存）,,source
+gx_33,0.03,%,Assumed,0.02,0.04,收斂假設；無直接證據,,FY2033 雇主服務核心營收年增（同上口徑）,,
+emp_sh,0.75,%,Assumed,0.6,0.9,https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026）：薪資與人資服務費依受薪人數、處理次數與所選模組收取；按人數計價占比未揭露（未找到）,,雇主服務核心營收中按受薪人數（per employee per month）計價的占比,,source
+ppc0,0.01,%,Assumed,0.0,0.015,https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：美國每客戶受薪人數年增 FY2024 2%、FY2025 1%、FY2026 1%；https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：Q1 FY2027 2%，FY2027 指引約 1%（Interested-party）,,每客戶受薪人數（pays per control）年增：不含 AI 影響的勞動市場基礎值,,source
+wc_sh,0.4,%,Assumed,0.3,0.5,"無直接揭露（未找到）；ADP 客戶涵蓋 110 萬家、約 4,200 萬名受薪者（https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026）），行業組成未拆分",,ADP 受薪人口中屬 AI 可替代白領職務的比例,,source
+repl_A,0.003,%,Assumed,,,情境設定：減少慢（AI 主要改變工作內容、少減人）,,情境 A：AI 可替代白領職務每年淨減少比例,,
+repl_B,0.01,%,Assumed,,,情境設定：基準；目前 ADP 的每客戶受薪人數年增仍為正（Q1 FY2027 2%），尚未見人數萎縮（Verified KPI）,,情境 B：AI 可替代白領職務每年淨減少比例,,
+repl_C,0.02,%,Assumed,,,情境設定：減少快,,情境 C：AI 可替代白領職務每年淨減少比例,,
+rr_A,0.05,%,Assumed,,,情境設定：利率維持高檔（約等於 2026-12-18 美國 10 年期 4.98%）,,情境 A：客戶資金長期再投資利率（新買入債券殖利率）,,
+rr_B,0.0425,%,Assumed,,,情境設定：基準（溫和降息）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 客戶資金平均收益率指引約 3.8%（Interested-party）,,情境 B：客戶資金長期再投資利率,,source
+rr_C,0.0325,%,Assumed,,,情境設定：降息（再投資利率低於現行組合收益率，收益率回落）,,情境 C：客戶資金長期再投資利率,,
+roll,0.3,%,Assumed,0.2,0.4,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026）：客戶資金分短期、延伸與長期組合，長期組合以債券階梯持有（年限分布未逐年揭露，未找到）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：利率每變動 25bp，FY2027 稅前約變動 2,100 萬美元（Interested-party）",,客戶資金投資組合每年重新定價的比例,,source
+g_balx,0.035,%,Assumed,0.025,0.045,https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：客戶資金平均餘額 FY2024 354 億、FY2025 376 億、FY2026 404 億美元（+7.4%）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 指引 +4–5%（Interested-party）,,客戶資金平均餘額年增：不含每客戶受薪人數成長的部分（薪資上漲、新客戶）,,source
+g_wse0,0.02,%,Assumed,0.01,0.03,https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：平均 WSE FY2024 72.9 萬、FY2025 74.8 萬、FY2026 76.2 萬；https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 指引約 2%（Interested-party）,,PEO 共同雇用員工（WSE）年增：不含 AI 影響,,source
+g_rpw,0.02,%,Assumed,0.01,0.03,"FY2026 不含代收付的 PEO 營收 2,508.5（+4.9%）、WSE +1.9% → 每 WSE +3.0%（Derived）；FY2027 指引不含代收付 +3–5%、WSE 約 2%（Interested-party）",,PEO 每 WSE 營收（不含福利代收付）年增,,
+g_ppw,0.045,%,Assumed,0.03,0.06,"FY2026 代收付 4,607.3（+7.4%）、每 WSE +5.4%（Derived）",,PEO 每 WSE 福利代收付（健保、勞保）年增,,
+cext_y,0.0,US$M,Assumed,-40.0,20.0,https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：客戶資金策略淨效果 − 客戶資金利息＝FY2024 −145.7、FY2025 −115.8、FY2026 −40.2；Q1 FY2027 +3.6（Derived）,,客戶資金延伸策略淨額（公司資金借給客戶資金的利息 − 短期融資費用；FY2028 起每年）,,source
+ai_rev_27,30.0,US$M,Assumed,0.0,150.0,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28） 與 https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026）：ADP Assist 與 AI 代理已上線，未揭露營收（未找到）,,FY2027 AI 計價營收（ADP Assist 與代理功能的加購）,,source
+ai_g,0.3,%,Assumed,0.1,0.6,無揭露；本專案設定,,AI 計價營收年增（FY2028 起）,,
+price_0,0.5,US$,Assumed,0.25,1.0,公司未揭露每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy，不同公司、不同任務定義）,,每 AI 任務的等效售價（只用於換算任務數與推論成本）,,
+ctx_m,6,x,Assumed,2,20,多步驟工作流（薪資異常排查、合規問答）使每任務 token 高於基礎任務；無揭露,,代理工作流任務相對 0.1 小時任務的 token 倍數,,
+mix_L,0.2,%,Analogy,,,選哪一層價格屬類比；公司未揭露使用的語言模型與用量（未找到）,,模型組合：Luna 占比,,
+mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,
+mix_S,0.2,%,Analogy,,,同上,,模型組合：Sol 占比,,
+route,0,0／1,Assumed,0,1,模型組合案例,,路由到便宜模型（0＝基準組合；1＝全部走 Luna）,,
+tk_pscale,1.0,x,Assumed,0.5,2.0,Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）,,token 價格倍數（基準 1；只動成本一邊）,,
+link_pass,0,0／1,Assumed,,1,價格與成本聯動案例,,token 價格是否同步傳導到 AI 計價售價（0＝否；1＝是）,,
+pd_tok,-0.25,%,Assumed,-0.4,0.0,Tokenomics 無年降幅登錄；待 AI供應鏈 登錄,,token 價格年變動（待 AI供應鏈 登錄）,,
+emb_pct,0.004,%,Assumed,0.001,0.01,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）：AI 推論成本未單列（未找到）,,內嵌（未計價）AI 推論成本占營收（FY2027；已含於近四季成本率）,,source
+emb_g,0.4,%,Assumed,0.2,1.0,無揭露；ADP Assist 使用量增加,,內嵌 AI 使用量年增,,
+q_esx,0.048,%,Assumed,0.04,0.055,"Q1 FY2027 雇主服務核心營收年增 4.8%（3,356.2 對 3,203.5，Derived）；FY2026 6.2%",,Q2–Q4 FY2027 雇主服務核心營收年增（相對 Q2–Q4 FY2026）,,
+q_peox,0.035,%,Assumed,0.025,0.05,Q1 FY2027 不含代收付 PEO 營收 576.6 對 553.9＝+4.1%（Derived）；FY2027 指引 +3–5%（Interested-party）,,Q2–Q4 FY2027 PEO 營收（不含代收付）年增,,
+q_pass,0.07,%,Assumed,0.05,0.09,"Q1 FY2027 代收付 1,228.6 對 1,131.0＝+8.6%（Derived）",,Q2–Q4 FY2027 PEO 福利代收付年增,,
+q_bal,0.045,%,Assumed,0.035,0.055,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：指引 +4–5%（Interested-party）；Q1 FY2027 +5.7%（369 對 349 億，Derived）,,FY2027 客戶資金平均餘額年增,,source
+q_yld,0.0385,%,Assumed,0.0375,0.0395,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：指引約 3.8%（Interested-party）；Q1 FY2027 3.6%、Q4 FY2026 3.5%（Verified）；新買入混合殖利率約 5.3%（Interested-party）,,FY2027 客戶資金平均收益率,,source
+q_mexp,0.0,%,Assumed,-0.005,0.008,Q1 FY2027 核心利益率 28.9%、上年同期 28.1%；Q2–Q4 FY2026 核心利益率 28.7%，與近四季相同（無明顯季節性；Derived）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 調整後 EBIT 利益率指引 +70–90bp（含客戶資金利息上升，Interested-party）,,Q2–Q4 FY2027 核心調整後 EBIT 利益率相對近四季的變動（不含客戶資金與代收付）,,source
+q_cext,5.0,US$M,Assumed,-30.0,20.0,Q1 FY2027 +3.6、Q4 FY2026 +0.1（Derived）,,Q2–Q4 FY2027 客戶資金延伸策略淨額,,
+q_one,0.0,US$M,Assumed,0.0,100.0,https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：FY2026 一次性項目 104.6（Q4 106.1）；Q1 FY2027 0,,Q2–Q4 FY2027 一次性項目（重組、出售資產等；GAAP 減項）,,source
+inc_m,=(h_coreebit_26-h_coreebit_24)/(h_corerev_26-h_corerev_24),%,Assumed,=h_coreebit_ltm/h_corerev_ltm,0.35,核心＝營收 − 客戶資金利息 − 福利代收付；核心調整後 EBIT＝調整後 EBIT − 客戶資金策略淨效果（Hist 頁）；核心利益率 FY2024 28.2%、FY2025 28.3%、FY2026 28.5%、近四季 28.7%；FY2024→FY2026 斜率 30.8%,,增量核心調整後 EBIT 利益率（核心營收每增 1 美元的核心調整後 EBIT 增量；FY2028 起）,,
+ngc,=(h_cogs_ltm-h_pass_ltm)/(h_rev_ltm-h_pass_ltm),%,Derived,,,近四季（Hist 頁）,,營業成本率（GAAP 營業成本扣代收付 ÷ 營收扣代收付；只決定成本與費用劃分）,,
+sbc_pct,=h_sbc_ltm/h_rev_ltm,%,Derived,,,近四季（Hist 頁）,,股票薪酬占營收（現金流量表；已含在調整後 EBIT 內，只用於現金流加回）,,
+one_pct,0.0,%,Assumed,0.0,0.003,FY2024 43.4、FY2025 19.0、FY2026 104.6（占營收 0.2%／0.1%／0.5%）,,一次性項目占營收（FY2028 起）,,
+dep_pct,=h_da_ltm/h_rev_ltm,%,Derived,0.024,0.03,近四季 D&A ÷ 營收（Hist 頁）,,折舊與攤銷占營收,,
+cx_pct,=(h_ppe_ltm+h_intan_ltm)/h_rev_ltm,%,Derived,0.028,0.035,近四季：資本支出＋Additions to intangibles（Hist 頁）；FY2024／FY2025／FY2026 為 2.9%／2.7%／3.0%,,資本支出＋無形資產增加（資本化軟體等）占營收,,
+nwc_k,0.0,x,Assumed,-0.1,0.05,營運資金（營業現金流 − 淨利、折舊攤銷、SBC、遞延所得稅）FY2024 −362.4、FY2025 −25.5、FY2026 42.8（Hist 頁）,,營運資金與其他非現金項流入 ÷ 營收增量（全年）,,
+nwc_sr,=h_nwc_s26/h_rev_s26,%,Derived,0.02,0.06,Q2–Q4 FY2026（FY2026 減 Q1 FY2026；Hist 頁）,,Q2–Q4 營運資金流入 ÷ Q2–Q4 營收（季節性）,,
+int_y,0.03,%,Assumed,0.02,0.04,FY2026 其他利息收入 92.9（Q4PR；不含延伸給客戶資金的部分）÷ 公司自有現金與投資約 35 億＝2.7%（Derived）,,公司自有現金與投資收益率（其他利息收入 ÷ 公司自有現金與投資）,,
+div_g,0.08,%,Assumed,0.04,0.12,"https://s205.q4cdn.com/887941133/files/doc_news/ADP-Increases-Cash-Dividend-Marks-52nd-Consecutive-Year-of-Dividend-Increases-2026.pdf（ADP 股利新聞稿，2026-11-11）：+12%（1.70→1.90）；FY2024–FY2026 股利支付 2,183.1→2,626.3（Verified）",,每股股利年增（FY2028 起）,,source
+bb_pct,0.8,%,Assumed,0.5,1.0,"FY2026 回購 2,083.3 對自由現金流 4,776.1 − 股利 2,626.3＝2,149.8（97%，Derived）",,回購占（自由現金流 − 股利）的比例（FY2028 起）,,
+peo_ish,=h_fhcpeo_26/h_fhc_26,%,Derived,,,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026） 分部附註：FY2026 客戶資金利息 1,354.8，其中 PEO 12.4",,客戶資金利息歸屬 PEO 分部的比例（分部對帳用）,,source
+g_revg27,0.06,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 revenue growth of approximately 6%（2026-10-28 重申）,,指引 FY2027 營收年增（約 6%）,,source
+g_rev27,=h_rev_26*(1+g_revg27),US$M,Interested-party,,,同上,,指引 FY2027 營收（FY2026 × (1＋約 6%)）,,
+g_mexp27,0.008,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：adjusted EBIT margin expansion of 70 to 90 basis points,,指引 FY2027 調整後 EBIT 利益率擴張（70–90bp 中點）,,source
+g_ngm27,=h_ngoi_26/h_rev_26+g_mexp27,%,Interested-party,,,同上,,指引 FY2027 調整後 EBIT 利益率（FY2026 26.8%＋擴張）,,
+g_fhc27,1600.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：client funds interest revenue of $1.59 billion to $1.61 billion,,指引 FY2027 客戶資金利息（15.9–16.1 億中點）,,source
+g_epsg27,0.11,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：adjusted diluted EPS growth of 10% to 12%,,指引 FY2027 調整後 EPS 年增（10–12% 中點）,,source
+g_fcfm27,=(h_cfo_ltm-h_ppe_ltm-h_intan_ltm)/h_rev_ltm,%,Derived,,,Hist 頁近四季,,近四季自由現金流率（營業現金流 − 資本支出 − 無形資產增加）÷ 營收,,
+c_tp,314.06,US$,Interested-party,,,https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）：average price target $314.06（20 analysts，Hold）,,賣方平均目標價（20 位；Hold）,,source
+c_rev27,23280.0,US$M,Interested-party,,,https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）：FY2027 revenue 23.28B（+6.09%）,,賣方共識 FY2027 營收,,source
+c_eps27,12.37,US$,Interested-party,,,https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）：FY2027 EPS 12.37,,賣方共識 FY2027 EPS,,source

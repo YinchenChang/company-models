@@ -1,0 +1,34 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/adp.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "adp": {
+   "ticker": "ADP",
+   "own_ps": 5.5149,
+   "groups": {
+    "all": {
+     "peer_median_ps": 4.32625,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "PAYX": 5.92,
+      "PAYC": 4.91,
+      "WDAY": 3.7425,
+      "INTU": 3.3386
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 5.630000000000001,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.23157193605683846,
+     "note": ""
+    }
+   }
+  }
+ }
+}
