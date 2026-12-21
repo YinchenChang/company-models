@@ -1,0 +1,6 @@
+# 阿里巴巴個股模型 v0.1 取用的 Tokenomics 契約名稱（下游契約第 2 條：IF_／L1_）
+IF_CapexTotal
+IF_HoldEcon
+L1_RevPerGW25
+L1_RevPerGW25_Lo
+L1_RevPerGW25_Hi

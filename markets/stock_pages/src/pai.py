@@ -381,7 +381,7 @@ def make(key, out_html, out_json):
         src_ = f"Yahoo Finance 日線 {yh}（physical_ai/map/data/prices.csv，地圖每週換價；{px2src.split('；')[-1].rstrip('）')}）"
     else:   # AI 軟體地圖：每週換價直接寫進模型的現價格（swai-weekly-px），最新收盤＝模型現價
         px2, px2d, ccy = model_close(glob_)
-        src_ = "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+        src_ = c.get("px_src") or "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"   # px_src：尚未接上每週換價的公司寫明現價出處
     s = S(P, glob_, c["un"], c["mu"], px2, px2d, src_)
     N, Sx, A, raw, calc, find = s.N, s.Sx, s.A, s.raw, s.calc, s.find
     UN, MU = s.un, s.mu
@@ -941,7 +941,7 @@ def make(key, out_html, out_json):
            f"<b>最需要觀察：</b>{T(c['watch'])}"]
     tiles = [("最新收盤", fmt(px_real, 2) if notp else F(s.px2), c["un"] if notp else UN, px2d), ("加權目標價", F(tp), UN, f"上檔 {spct(up)}"), ] + ([("估值方法", "分部加總", "", "無單獨的兩法")] if (tp_dcf is None and tp_cmp is None) else [("現金流折現", F(tp_dcf), UN, sp(U(tp_dcf), 0)),
              (CMPN, F(tp_cmp), UN, sp(U(tp_cmp), 0))]) + [ ("三情境（樂觀／保守）", f"{F(tpS[0])}／{F(tpS[2])}", UN, "25%／50%／25% 加權"), (f"{pxd[5:]} 以來股價", spct(mv, 0), "", "模型現價日起")]
-    foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance（{'實體 AI 地圖每週換價檔' if DIR == 'physical_ai' else 'AI 軟體地圖每週換價，已寫入模型'}）。估值與模型數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。重點觀察與命題中的公司公告、新聞數字已標來源。"
+    foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance（{c.get('px_foot') or ('實體 AI 地圖每週換價檔' if DIR == 'physical_ai' else 'AI 軟體地圖每週換價，已寫入模型')}）。估值與模型數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。重點觀察與命題中的公司公告、新聞數字已標來源。"
             "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果；「我們怎麼看」與重點觀察是研究判讀，市場怎麼想屬推論。")
     if bad:
         print("WARN checks not zero:", bad[:3])
