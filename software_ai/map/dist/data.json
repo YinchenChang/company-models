@@ -6,7 +6,7 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "51／51 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "53／53 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
   "extract_date": "2026-12-21"
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "51／51",
+   "v": "53／53",
    "s": "個股模型現行成品"
   },
   {
@@ -80,7 +80,7 @@
     "CNT"
    ],
    "n_cov": 29,
-   "n_model": 18
+   "n_model": 20
   },
   {
    "code": "S5",
@@ -1356,7 +1356,7 @@
    "sub_name": "電商、旅遊與本地服務平台",
    "imp": 2,
    "posn": 1,
-   "basis": "全球線上旅遊龍頭；被代理繞過風險",
+   "basis": "全球線上旅遊龍頭；被代理繞過風險；個股模型在本圖（software_ai/booking）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 84,
@@ -1641,7 +1641,7 @@
    "sub_name": "內容、串流與 IP",
    "imp": 2,
    "posn": 1,
-   "basis": "音樂串流龍頭；AI 音樂供給衝擊",
+   "basis": "音樂串流龍頭；AI 音樂供給衝擊；個股模型在本圖（software_ai/spotify）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 77.8,
@@ -9620,19 +9620,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 103.672592885789,
+    "value": 100.742157064036,
     "cell": "Val!B7",
     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 80.0268018381383,
+    "value": 78.5615839272618,
     "cell": "Val!B8",
     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.300614364344844,
+    "value": 0.276801298996616,
     "cell": "Val!B11",
     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
     "label": "上檔空間：加權目標價"
@@ -9651,9 +9651,9 @@
    },
    "scen": {
     "values": [
-     83.591285364584,
-     80.3648096456389,
-     75.7863026966911
+     82.1068895251705,
+     78.8968636810102,
+     74.3457188218561
     ],
     "cells": [
      "Val!B96",
@@ -9716,7 +9716,7 @@
    "link": "models/netflix.html",
    "read": {
     "name": "Netflix 網飛",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-21",
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
@@ -9728,9 +9728,9 @@
     "file": "software_ai/data/relmult_hist/out/netflix.json",
     "generated": "2026-12-21",
     "ps_reading": 1.4269444444444443,
-    "psg_reading": 2.718253918479757,
-    "geo_base": 1.9694662544872483,
-    "divergence": 0.9049472662112372,
+    "psg_reading": 1.9154858669565455,
+    "geo_base": 1.653267043240593,
+    "divergence": 0.3423689159127048,
     "divergence_gt_30pct": true,
     "valid_points": {
      "ps": 20,
@@ -10759,6 +10759,314 @@
      "SE",
      "PYPL",
      "XYZ"
+    ]
+   }
+  },
+  "BKNG": {
+   "tk": "BKNG",
+   "score": 84,
+   "rank_all": 22,
+   "folder": "booking",
+   "name": "Booking Holdings",
+   "sub": "ECM",
+   "sub_name": "電商、旅遊與本地服務平台",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 153.22,
+    "cell": "Val!B9",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 161.220194499231,
+    "cell": "Val!B6",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 129.566023896156,
+    "cell": "Val!B7",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 145.393109197694,
+    "cell": "Val!B8",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.0510826967909307,
+    "cell": "Val!B11",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B17",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     154.3874336578,
+     147.941011712337,
+     131.3029797083
+    ],
+    "cells": [
+     "Val!B97",
+     "Val!B98",
+     "Val!B99"
+    ],
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 174.256443403779,
+    "cell": "Recon!B34",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     212.092164784708,
+     -1059.27365845851,
+     -4342.33121768618
+    ],
+    "cells": [
+     "Val!B105",
+     "Val!C105",
+     "Val!D105"
+    ],
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（營業利益層：代理帶來的新增抽成 − 代理總預訂額上流失的抽成 − 新增總預訂額的行銷與交易成本）FY2032E：A／B／C（百"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A56",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季（營收剔除 FTC 減項）｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_Booking個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 36137.2508154814,
+     "cell": "Val!B15",
+     "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬美元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/booking.html",
+   "read": {
+    "name": "Booking Holdings",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/booking.html",
+    "url": "../stocks/booking.html"
+   },
+   "tier": "中立",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/booking.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.2366478845569981,
+    "psg_reading": 1.1056388204943215,
+    "geo_base": 1.1693100138322587,
+    "divergence": 0.10593885753470378,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [
+     "同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）",
+     "同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "peers": [
+     "EXPE",
+     "ABNB",
+     "TCOM"
+    ]
+   }
+  },
+  "SPOT": {
+   "tk": "SPOT",
+   "score": 77.8,
+   "rank_all": 36,
+   "folder": "spotify",
+   "name": "Spotify",
+   "sub": "CNT",
+   "sub_name": "內容、串流與 IP",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 598.789978,
+    "cell": "Val!B9",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 327.859739257014,
+    "cell": "Val!B6",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 301.807013047719,
+    "cell": "Val!B7",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 314.833376152366,
+    "cell": "Val!B8",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.474217358807622,
+    "cell": "Val!B11",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "放空",
+    "cell": "Val!B14",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "放空",
+    "cell": "Val!B17",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     336.719524180243,
+     315.844395035751,
+     290.925190357719
+    ],
+    "cells": [
+     "Val!B96",
+     "Val!B97",
+     "Val!B98"
+    ],
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 356.127787396896,
+    "cell": "Recon!B34",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     1285.40471312232,
+     -63.6699888346706,
+     -1792.18670178255
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!C104",
+     "Val!D104"
+    ],
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（營業利益層：版稅節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬歐元）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A58",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；營業利益已含）｜%｜Derived｜Q 頁近四季｜低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_Spotify個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 16249.3069008483,
+     "cell": "Val!B15",
+     "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬歐元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/spotify.html",
+   "read": {
+    "name": "Spotify",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/spotify.html",
+    "url": "../stocks/spotify.html"
+   },
+   "tier": "放空",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/spotify.json",
+    "generated": "2026-12-21",
+    "ps_reading": 0.5357586563977289,
+    "psg_reading": 0.3478503601735113,
+    "geo_base": 0.4316987857222052,
+    "divergence": 0.3507331033858666,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "NFLX",
+     "DIS",
+     "GOOGL",
+     "META"
     ]
    }
   }
@@ -12753,6 +13061,85 @@
    },
    "missing": []
   },
+  "BKNG": {
+   "meta": {
+    "ticker": "BKNG",
+    "name": "Booking Holdings",
+    "name_full": "Booking Holdings Inc.",
+    "listing": "Nasdaq｜BKNG（2026-04-02 已 1 拆 25）",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底（曆年）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "全球最大線上旅遊平台（Booking.com、Priceline 等），靠住宿與旅遊訂房的抽成賺錢；AI 方向「分歧」：AI 代理（ChatGPT、Gemini、Google AI Mode）可能繞過它最大的獲客入口並壓低抽成，但代理完成訂房仍需要它的庫存、價格、評論與支付<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/booking/README.md 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>線上訂房：旅客透過 Booking.com 等網站訂住宿、機票、租車；公司按成交金額抽成。FY2025 間夜（訂出的房間晚數）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified\">12.35 億</span>、總預訂額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified\">1,861 億</span>美元。</li><li>兩種收款模式：商家模式（公司向旅客收款、再付給飯店）與代理模式（旅客直接付給飯店、公司收佣金）；Booking.com 持續由代理轉為商家模式<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified／Assumed\" aria-label=\"出處\">ⓘ</sup>。</li><li>獲客：行銷費用占總預訂額 Q3'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">26</span> <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">4.75%</span>（上年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">4.71%</span>），10-Q 寫明 SEO（搜尋引擎自然流量）下降、聯盟行銷成長較快；直接通路約五成五。</li><li>AI：Google AI Mode 2026-08 起在美國提供對話內訂房，Booking.com、Priceline 是夥伴之一；公司也與 OpenAI 做付費轉介；AI 轉介的間夜「遠低於」Booking.com 間夜的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party\">1%</span>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 合併營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/booking/segments.json，Verified\">26,917</span> 百萬美元。公司只有一個報告部門，按收款模式揭露三類營收。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>商家營收</td><td>公司向旅客收款的訂房</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝17,755÷26,917，換算\">66.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝17,755÷26,917，換算\">17,755</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>代理營收</td><td>旅客直接付給飯店、公司收佣金</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">29.6%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">7,968</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>廣告及其他</td><td>廣告與其他收入</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">4.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">1,194</span> 百萬美元）</td><td>FY2025</td></tr></tbody></table></div><ul><li>近四季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/relmult_hist/peer_ps.d/20261218/booking.csv，Derived（四季合計）\">28,126</span> 百萬美元（2025 第四季至 2026 第三季；第三季含 FTC 案一次性營收減項 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/relmult_hist/peer_ps.d/20261218/booking.csv，Derived（四季合計）\">900</span>）。</li><li>每間夜總預訂額（總預訂額 ÷ 間夜，含機票、租車）FY2025 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Derived\">150.7 美元</span>；公司不揭露平均房價金額。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在電商、旅遊與本地服務平台次產業（ECM），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py BKNG 列，判斷\">2</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py BKNG 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/booking），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案把它當作「被 AI 代理侵蝕」的代表命題：比價權與通路費若被代理拿走，最先反映在行銷費用占總預訂額與抽成率<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。</li><li>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果，Derived\">4.05 倍</span>（基本流通股口徑），為同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果，Derived\">2.69 倍</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果，Derived\">1.51 倍</span>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：季配股利（2026 第四季每股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">0.42 美元</span>）；2026 前三季買回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">9,900</span> 百萬美元、剩餘授權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">12,400</span> 百萬美元，模型不預測買回；有息債務 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">20,061</span> 百萬美元，多為歐元債。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Expedia（EXPE）</td><td>線上旅行社與 B2B；Google AI Mode 夥伴</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/booking.csv\">1.72 倍</span></td></tr><tr><td>Airbnb（ABNB）</td><td>另類住宿，Booking.com 另類住宿的主要對手</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">7.77 倍</span></td></tr><tr><td>Trip.com（TCOM）</td><td>亞洲線上旅行社</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">2.69 倍</span></td></tr></tbody></table></div><ul><li>同業取同樣靠訂房抽成的平台，因為 Booking 營收九成以上是住宿訂房抽成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節，判斷\" aria-label=\"出處\">ⓘ</sup>。</li><li>只有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業節\">3</span> 家同業，中位數實際由 Trip.com 一家決定；MakeMyTrip、TripAdvisor、trivago、Despegar 不在共用收盤檔，未列入。</li><li>直訂連鎖（Marriott、Hilton、IHG）也是 Google AI Mode 的訂房夥伴，AI 代理可能讓直訂與 OTA 站在同一個入口競爭<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party（Skift）\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查；旅客與住宿供應商分散<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>本專案未查</td><td>—</td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查；10-Q 封面流通股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\">743.7</span> 百萬股（2026-10-26）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-13｜期後發行新債，現金與債務同增<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-03｜第三季財報；第三季營收含 FTC 案一次性減項 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified／Interested-party\">900</span> 百萬美元；第四季指引間夜、總預訂額、營收年增中點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified／Interested-party\">2%</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified／Interested-party\">3%</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified／Interested-party\">1%</span>，反映 10 月起中東衝突與機票上漲</li><li>2026-08｜Google AI Mode 在美國提供對話內訂房，Booking.com、Priceline、Expedia、Trip.com 與直訂連鎖同為夥伴<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party（Skift）\" aria-label=\"出處\">ⓘ</sup></li><li>2026-04-02｜股票 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README，Verified\">1</span> 拆 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README，Verified\">25</span></li></ul>",
+    "需要觀察的事項": "<ul><li>行銷費用占總預訂額｜AI 代理若拿走比價權，獲客成本會先上升；模型 FY2032 假設 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果、承重輸入\">4.6%</span>，是營運面最承重的輸入｜各季財報</li><li>間夜年增與抽成率｜模型情境 B FY2027 間夜 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2\">5%</span>、整體抽成率 FY2032 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2\">13.14%</span>｜2027-02 第四季財報</li><li>AI 代理成交的間夜占比與通路費率｜模型三個 AI 代理量都是假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到\" aria-label=\"出處\">ⓘ</sup>｜公司或模型商揭露時</li><li>直接通路比例｜公司說法由「年增」改為「與上年相近」<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party\" aria-label=\"出處\">ⓘ</sup>｜各季法說</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/booking/data/facts_booking.csv`；`software_ai/booking/README.md`；`software_ai/booking/segments.json`；`software_ai/data/relmult_hist/companies.d/booking.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/booking.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/booking/README.md 命題 1，判斷"
+    ],
+    "公司在做什麼": [
+     "本專案：README 整合待辦第 3 項，Verified",
+     "本專案：README 營收一節，Verified／Assumed",
+     "本專案：README 命題 1，Verified／Interested-party",
+     "本專案：README 命題 1，Interested-party"
+    ],
+    "主要產品與營收占比": [
+     "本專案：software_ai/booking/segments.json，Verified",
+     "本專案：segments.json；占比＝17,755÷26,917，換算",
+     "本專案：segments.json；換算",
+     "本專案：data/relmult_hist/peer_ps.d/20261218/booking.csv，Derived（四季合計）",
+     "本專案：README 命題 2，Derived"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py BKNG 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README 命題 1，判斷",
+     "本專案：README 結果，Derived"
+    ],
+    "管理層與經營風格": [
+     "本專案：README 折現率與股權橋，Verified"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/booking.csv",
+     "本專案：同上",
+     "本專案：README 同業節，判斷",
+     "本專案：README 同業節",
+     "本專案：README 命題 1，Interested-party（Skift）"
+    ],
+    "主要客戶": [
+     "本專案：README 未找到"
+    ],
+    "前十大股東": [
+     "本專案：README 股權橋，Verified"
+    ],
+    "近期重大事件": [
+     "本專案：README 股權橋，Verified",
+     "本專案：README 營收一節，Verified／Interested-party",
+     "本專案：README 命題 1，Interested-party（Skift）",
+     "本專案：README，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：README 結果、承重輸入",
+     "本專案：README 命題 2",
+     "本專案：README 未找到",
+     "本專案：README 命題 1，Interested-party"
+    ]
+   },
+   "missing": []
+  },
   "CRM": {
    "meta": {
     "ticker": "CRM",
@@ -14561,6 +14948,86 @@
    },
    "missing": []
   },
+  "SPOT": {
+   "meta": {
+    "ticker": "SPOT",
+    "name": "Spotify",
+    "name_full": "Spotify Technology S.A.",
+    "listing": "NYSE｜SPOT",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底（曆年；報表歐元，IFRS）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "全球音樂串流龍頭，靠 Premium 訂閱月費與免費方案的廣告賺錢，最大成本是付給唱片公司與詞曲版權方的版稅；AI 方向「分歧」：AI 生成音樂可能壓低版稅占比，也可能稀釋平台內容與使用時間<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/spotify/README.md 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>Premium（訂閱）：付費用戶每月付費、無廣告收聽；營收＝平均訂閱數 × ARPU（每用戶月收入）× 12。Q3'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">26</span> 訂閱數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">306</span> 百萬（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">8.9%</span>）、ARPU <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">4.95</span> 歐元。</li><li>Ad-Supported（廣告）：免費收聽、插播廣告；營收＝平均廣告 MAU（月活躍用戶）× 廣告 ARPU × <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1\">12</span>。</li><li>2025 年營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified\">172 億</span>歐元、MAU <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified\">7.5 億</span>、Premium 訂閱 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified\">2.9 億</span>。</li><li>版稅：公司稱 2025 年支付超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Interested-party／Derived\">110 億</span>美元；換算約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Interested-party／Derived\">56.6%</span>（下限）。毛利率 FY2023 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">25.6%</span> → FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">32.0%</span> → 2026 前三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">33.1%</span>。</li><li>AI：AI DJ 近 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party\">1 億</span> Premium 用戶使用、Prompted Playlist 擴到美加；2025-09 前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party\">12</span> 個月移除逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party\">7,500 萬</span>首垃圾曲目。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 合併營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/spotify/segments.json，Verified\">17,186</span> 百萬歐元（重編後分部口徑）。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Premium（訂閱）</td><td>付費訂閱月費</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝15,391÷17,186，換算\">89.6%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝15,391÷17,186，換算\">15,391</span> 百萬歐元）</td><td>FY2025</td></tr><tr><td>Ad-Supported（廣告）</td><td>免費方案的廣告收入</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">10.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">1,795</span> 百萬歐元）</td><td>FY2025</td></tr></tbody></table></div><ul><li>2026-01-01 起公司把部分營收活動由 Ad-Supported 移到 Premium 並重編 2023 年起各期；每季只搬移約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json，Verified\">7</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json，Verified\">15</span> 百萬歐元，合併數字不變。</li><li>Q3'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">26</span> 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">4,969</span> 百萬歐元（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">16.3%</span>）、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">33.0%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在內容、串流與 IP 次產業（CNT），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py SPOT 列，判斷\">2</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py SPOT 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/spotify），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>現行 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果、命題 2，Derived\">6.10 倍</span>（基本流通股口徑），為同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果、命題 2，Derived\">6.22 倍</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果、命題 2，Derived\">0.98 倍</span>；過去 20 季相對同業的 P/S 中位只有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果、命題 2，Derived\">0.54 倍</span>（窗口含 2021–2024 虧損期）。</li><li>市值由 2025-06 季末約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Verified\">1,573 億</span>美元降到 2026-09 季末約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Verified\">1,002 億</span>美元。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：從未宣告股利；2026 年至 10-21 買回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">11 億</span>美元；可交換票據 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">1,304</span> 百萬歐元已於 Q1'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">26</span> 償還，無銀行借款與公司債；持有騰訊音樂約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">9%</span> 股權。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Netflix（NFLX）</td><td>訂閱制串流＋廣告層</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/spotify.csv\">5.08 倍</span></td></tr><tr><td>Disney（DIS）</td><td>串流與內容 IP</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">2.16 倍</span></td></tr><tr><td>Alphabet（GOOGL）</td><td>YouTube Music 直接競爭，也爭奪影音廣告</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">7.37 倍</span></td></tr><tr><td>Meta（META）</td><td>注意力、短影音與 AI 內容</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">7.55 倍</span></td></tr></tbody></table></div><ul><li>同業取訂閱串流與爭奪使用時間的平台<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節，判斷\" aria-label=\"出處\">ⓘ</sup>。</li><li>騰訊音樂、環球音樂、華納音樂、Sirius XM、Apple 不在共用收盤檔，未列為同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節\" aria-label=\"出處\">ⓘ</sup>。</li><li>競爭：使用時間可能被 YouTube 與短影音分走；AI 生成曲目暴增既可能降低版稅、也可能稀釋內容<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查；用戶為個人消費者，分散<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>本專案未查</td><td>—</td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查；2026-09-30 流通股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\">205.525</span> 百萬股（已發行 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\">210.741</span> − 庫藏 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\">5.216</span>）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-12-09｜6-K 公告裁員費用（模型 Q4'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified\">26</span> 取中點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified\">42.5</span> 百萬歐元）</li><li>2026-10-22｜第三季財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">4,969</span> 百萬歐元（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">16.3%</span>）、Premium 訂閱 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">306</span> 百萬；第四季指引營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">52 億</span>歐元、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified／Interested-party\">33.8%</span></li><li>2026-01-01｜分部重編：部分營收活動由 Ad-Supported 移到 Premium<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：segments.json，Verified\" aria-label=\"出處\">ⓘ</sup></li><li>2026 第一季｜可交換票據 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\">1,304</span> 百萬歐元償還</li></ul>",
+    "需要觀察的事項": "<ul><li>Premium 訂閱數與 ARPU 年增｜模型情境 B FY2027 訂閱數 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節\">7.5%</span>、ARPU +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節\">5%</span>｜2027-02 第四季財報</li><li>毛利率與版稅占比｜AI 音樂若能導向低費率內容會先反映在這裡；公司未揭露版稅占比<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1、未找到\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>AI 生成曲目的播放占比與費率｜模型的版稅下降路徑是假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到\" aria-label=\"出處\">ⓘ</sup>｜公司或唱片公司揭露時</li><li>相對同業的 P/S 倍數與折現率｜評等主要由相對倍數與折現率決定<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 3\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/spotify/data/facts_spotify.csv`；`software_ai/spotify/README.md`；`software_ai/spotify/segments.json`；`software_ai/data/relmult_hist/companies.d/spotify.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/spotify.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/spotify/README.md 命題 1，判斷"
+    ],
+    "公司在做什麼": [
+     "本專案：README 命題 1，Verified",
+     "本專案：README 命題 1",
+     "本專案：README 整合待辦第 3 項，Verified",
+     "本專案：README 營收一節，Interested-party／Derived",
+     "本專案：README 命題 1，Interested-party"
+    ],
+    "主要產品與營收占比": [
+     "本專案：software_ai/spotify/segments.json，Verified",
+     "本專案：segments.json；占比＝15,391÷17,186，換算",
+     "本專案：segments.json；換算",
+     "本專案：segments.json，Verified",
+     "本專案：README 命題 1，Verified"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py SPOT 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README 結果、命題 2，Derived",
+     "本專案：README 命題 2，Verified"
+    ],
+    "管理層與經營風格": [
+     "本專案：README 折現率與股權橋，Verified"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/spotify.csv",
+     "本專案：同上",
+     "本專案：README 同業節，判斷",
+     "本專案：README 同業節",
+     "本專案：README 命題 1，判斷"
+    ],
+    "主要客戶": [
+     "本專案：README 未找到"
+    ],
+    "前十大股東": [
+     "本專案：README 股權橋，Verified"
+    ],
+    "近期重大事件": [
+     "本專案：README 營收一節，Verified",
+     "本專案：README 命題 1，Verified／Interested-party",
+     "本專案：segments.json，Verified",
+     "本專案：README 股權橋，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：README 營收一節",
+     "本專案：README 命題 1、未找到",
+     "本專案：README 未找到",
+     "本專案：README 命題 3"
+    ]
+   },
+   "missing": []
+  },
   "TCS": {
    "meta": {
     "ticker": "TCS",
@@ -15217,6 +15684,7 @@
   "OMC",
   "PUB",
   "BABA-EC",
+  "BKNG",
   "SHOP",
   "PDD",
   "3690",
@@ -15225,7 +15693,8 @@
   "9697",
   "3659",
   "7832",
-  "NFLX"
+  "NFLX",
+  "SPOT"
  ],
  "ue": {
   "file_name": "20261116_AI對軟體單位經濟_v0.1.xlsx",
@@ -16088,7 +16557,8 @@
   "美團（3690）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）",
   "S&P Global（SPGI）相對倍數庫註記：PSG 有效點 11 < 12；SPGI 2025-06-30：PS 缺（資料商未提供）；SPGI 2026-06-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
   "Veeva（VEEV）相對倍數庫註記：同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
-  "Publicis（PUB）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12"
+  "Publicis（PUB）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
+  "Booking Holdings（BKNG）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
  ],
  "sources": [
   {
@@ -16105,7 +16575,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261221_ADP個股模型_v0.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261221_ADP個股模型_v0.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -16117,7 +16587,7 @@
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，51 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，53 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,
