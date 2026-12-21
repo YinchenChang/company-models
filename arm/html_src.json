@@ -1252,7 +1252,7 @@
      "type": "tornado",
      "title": "加權目標價相對基準的變動（一次改一個輸入的敏感度低／高值）",
      "sheet": "Sens",
-     "rows": "5-98",
+     "rows": "5-102",
      "label_col": "A",
      "value_col": "E",
      "fmt": "sp1"
@@ -1279,7 +1279,7 @@
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "4-98",
+      "rows": "4-102",
       "cols": [
        "A",
        "B",
@@ -1305,24 +1305,24 @@
     {
      "type": "note",
      "parts": [
-      "@Sens!A100"
+      "@Sens!A104"
      ]
     },
     {
      "type": "table",
-     "caption": "@Sens!A113",
+     "caption": "@Sens!A117",
      "head": [
-      "@Sens!A114",
-      "@Sens!B114",
-      "@Sens!C114",
-      "@Sens!D114",
-      "@Sens!E114",
-      "@Sens!F114",
-      "@Sens!G114"
+      "@Sens!A118",
+      "@Sens!B118",
+      "@Sens!C118",
+      "@Sens!D118",
+      "@Sens!E118",
+      "@Sens!F118",
+      "@Sens!G118"
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "115-124",
+      "rows": "119-128",
       "cols": [
        "A",
        "B",

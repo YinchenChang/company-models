@@ -24,11 +24,11 @@ eq0,15.736,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY202
 nc0,4.762,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：現金 4.762、負債 0（已全數清償）,,FY2026 年底淨現金（現金 − 負債）,,source
 sh0,1171.36,百萬股,Verified,,,stockanalysis 統計頁（2026-10-25）：146.42M（分割前）× 8（工作單 px1120：2026-11-20 起 8:1 分割，股數 ×8、每股金額 ÷8、總額不變）,,流通股數（FY2026 年底後；分割後；v0.5.6 為分割前 146.42）,MarketScreener FY2027 股數 146.419M；FQ4 已買回 $4.524B,
 dil,=g_sh-sh0,百萬股,Derived,,,公司指引稀釋約 155 − 流通 146.42,,稀釋股數 − 流通股數,各年固定,
-da_y,0.16,$B,Verified／Assumed,0.12,0.25,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：FY26 0.149,,折舊攤銷（公司本身；年）,合資廠折舊在晶圓成本（營業成本）內,source
+da_y,0.16,$B,Assumed,0.12,0.25,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：FY26 0.149,,折舊攤銷（公司本身；年）,合資廠折舊在晶圓成本（營業成本）內,source
 cap_r,0.06,%,Interested-party,0.03,0.09,Motley Fool 2026-08-29：SanDisk FY27 毛資本支出約營收 6%（含與 Kioxia 合資的分攤）,,資本支出 ÷ 營收（含合資群分攤；FY2027 起）,FY26 毛資本支出 0.562（其中合資分攤 0.519；SanDisk FQ4 FY26 簡報，markets/equipment In 頁）,
 payout,0.5,%,Assumed,0.3,0.8,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：新增 $14B 授權（合計剩餘 $15.5B）；FQ4 買回 $4.524B,,買回 ÷ 自由現金流,無現金股利,source
 px,79.24,USD,Verified,,,"工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（closes_20261109_20261120.csv；報價資料最近成交價）（分割後口徑；2026-11-20 起 8:1 分割）；v0.5.6 為 2026-11-13 收盤 885.01（分割前；＝分割後 110.63）；工作單 px1113；Yahoo Finance 日線收盤 2026-11-13（closes_20261020_20261113.csv）（分割前；8:1 分割 11-20 起，分割調整另案）；v0.5.5 為 2026-11-05 收盤 806.43；v0.5.3 為 2026-11-04 收盤 1,037.40；v0.5.2 為 2026-10-23 收盤 1,238.03（stockanalysis）",,股價（2026-11-20 收盤）,"MarketScreener 參考價 1,238.03（同日，分割前）；10-09 為 1,581.82（分割前）",
-bb_px,=px,USD,Assumed,,,＝現價,,未來買回均價,,
+bb_px,=px,USD,Derived,,,＝現價,,未來買回均價,,
 cons_rev27,49.135,$B,Interested-party,43.4,53.2,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）：49,135；stockanalysis（21 位）平均 49.1、區間 43.4–53.2",,共識營收 FY2027,,source
 cons_rev28,58.436,$B,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）,,共識營收 FY2028,,source
 cons_eps27,27.175,USD,Interested-party,23.37125,29.795,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）：217.4（分割前）÷ 8；stockanalysis（21 位）non-GAAP 214.82、區間 186.97–238.36,,共識 EPS FY2027,,source
@@ -49,3 +49,4 @@ beta_u_med,2.294,x,Derived,,,自算產業 β：記憶體 同業 5 家中位數�
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.5.1 的中位數 × 0.8 再 Blume／中位數未調整,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價用股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 cyc_mB,1,x,Assumed,,,＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）,,循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均,v0.5.3 前 fade_mB 直接＝nim10，數值不變；Andy 可改,
+g_epsg,6.575,USD,Verified,,,SanDisk FQ1 FY27 10-Q（2026-10-02 止）合併損益表：Diluted 52.60（分割前，稀釋股數 154 百萬）；8-K EX-99.1 新聞稿同值,,FQ1 FY27 GAAP 稀釋 EPS 實績（分割後＝分割前 52.60 ÷ 8；Q 頁 G8）,"v0.5.9 起（Gemini G-A01R2 sndk-01：Q 頁 GAAP 列原誤填 non-GAAP 49.51 ÷ 8）；10-Q 期後事項 8 比 1 分割擬制表列 6.58（稀釋股數 1,232 百萬，四捨五入差）",

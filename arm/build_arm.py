@@ -914,6 +914,7 @@ if os.environ.get("COORD_RUN") != "1" and not OVR:
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-06", note='租賃負債另計融資租賃 0.059（20-F 附註 9，2026-03-31 流動 25＋非流動 34 百萬美元；規格 3a 租賃全額列債務；Gemini G-A01 第 17 批 A01-arm-01）。以 12 月 4 日收盤 161.39 計加權目標價 39.18 → 39.15，強力放空不變', short='融資租賃負債補計（Gemini G-A01 第 17 批）'))
 print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-16", note='資料中心權利金的 NVIDIA CPU 顆數新增「獨立 CPU 機櫃」一項：FY2028 起每顆 NVIDIA GPU 在機櫃內主機 CPU 0.5 顆之外，另配獨立 Vera CPU 機櫃 0.15 顆（FY2028；輸入為機櫃內 CPU 的 0.3 倍，低 0、高 0.9）與 0.25 顆（FY2029；0.5 倍，低 0、高 1.0），均為假設值。依據：NVIDIA 獨立販售 Vera CPU 機櫃；NVIDIA 3Q FY2027 法說稱 FY2028 CPU 營收將增加逾一倍（隱含另配 0.27–0.46 顆，基準取約一半）。公司未揭露 CPU 機櫃對 GPU 機櫃的配比。結果數字見 arm/README.md', short='資料中心權利金加計 NVIDIA 獨立 CPU 機櫃（Agent 推升 CPU 需求）'))
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "arm")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ARM_ROWMAP"):

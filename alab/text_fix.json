@@ -1,0 +1,54 @@
+{
+ "_說明": "Gemini G-A01R2 第 12–17 批文字修正（tools/text_fix.py；2026-12-21）；只改說明文字，不改數值。",
+ "replace": [
+  {
+   "sheet": "README",
+   "cell": "A1",
+   "old": "收支與估值模型 v0.2（AI",
+   "new": "收支與估值模型 v0.3.11（初版 v0.2；AI"
+  },
+  {
+   "sheet": "README",
+   "cell": "A99",
+   "old": "基準情境 CY2028 顆數 ×0.8；",
+   "new": "基準情境 CY2028 顆數 ×⟦TEXT(um28_B,\"0.00\")⟧、CY2029 ×⟦TEXT(um29_B,\"0.00\")⟧；"
+  },
+  {
+   "sheet": "README",
+   "cell": "A78",
+   "raw": true,
+   "old": "同乘約 \"&IF(ISNUMBER(Recon!B38),TEXT(Recon!B38,\"0.00\")&\" 倍\",\"超出測試範圍\")&\"時評等升一級、約 \"&IF(ISNUMBER(Recon!B39),TEXT(Recon!B39,\"0.00\")&\" 倍\",\"超出測試範圍\")&\"時降一級；支持現價需約 \"&IF(ISNUMBER(Recon!B40),TEXT(Recon!B40,\"0.00\")&\" 倍\",\"超出測試範圍\")",
+   "new": "同乘\"&IF(ISNUMBER(Recon!B38),\"約 \"&TEXT(Recon!B38,\"0.00\")&\" 倍時評等升一級\",\"時評等升一級的倍數超出測試範圍\")&\"、\"&IF(ISNUMBER(Recon!B39),\"約 \"&TEXT(Recon!B39,\"0.00\")&\" 倍時降一級\",\"降一級的倍數超出測試範圍\")&\"；支持現價\"&IF(ISNUMBER(Recon!B40),\"需約 \"&TEXT(Recon!B40,\"0.00\")&\" 倍\",\"所需倍數超出測試範圍\")"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E154",
+   "raw": true,
+   "old": "\"現價日 \"&TEXT(h_asof,\"yyyy-mm-dd\")&\"；",
+   "new": "\"現價日 2026-11-20；"
+  },
+  {
+   "sheet": "In",
+   "old": "Z. Wattonomics 錨定係數（敏感度用；Siliconomics v0.13）",
+   "new": "Z. Wattonomics 錨定係數（敏感度用；決策 S37，自 Siliconomics v0.13 起；數值讀現行快照）"
+  },
+  {
+   "sheet": "README",
+   "cell": "A64",
+   "old": "（現價日）。",
+   "new": "（建置時的現價日；之後股價與同業股價每週換價，最新收盤日見 Val 頁，下表日期為建置時的取值日）。"
+  },
+  {
+   "sheet": "README",
+   "cell": "A74",
+   "old": "同業 P/E 已以 2026-11-20 收盤換算",
+   "new": "同業 P/E 以每週換價的最新收盤換算（見 Val 頁）"
+  },
+  {
+   "sheet": "README",
+   "cell": "A1",
+   "old": "v0.3.11（2026-11-21）",
+   "new": "v0.3.10（2026-11-21）"
+  }
+ ]
+}

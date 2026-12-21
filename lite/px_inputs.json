@@ -43,14 +43,6 @@
    "need_px_formula": true
   },
   {
-   "sheet": "README",
-   "cell": "A60",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "LITE",
-   "need_px_formula": true
-  },
-  {
    "sheet": "Val",
    "cell": "A63",
    "kind": "date",

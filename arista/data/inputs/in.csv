@@ -33,7 +33,7 @@ cons_eps26,4.12,US$,Interested-party,,,StockAnalysis（區間 4.05–4.22）,,�
 erste_eps27,4.79,US$,Interested-party,,,MarketBeat 2026-10-23（10-21 由 4.74 上調）,,Erste Group FY2027 EPS（單一分析師）,2027 共識（StockAnalysis 付費）：未找到,
 dell_top2,0.5,%,Interested-party,,,Dell'Oro 2026-03-10：兩家並列第一、合計約 50%；Arista 第三,,2025 AI 後端乙太網路：Celestica＋NVIDIA 合計份額,—,
 idc_anet,0.187,%,Interested-party,,,IDC 2026-09-11,,2Q26 資料中心乙太網路交換器：Arista 份額（全部速率）,NVIDIA 20.4%、Cisco 18.2%,
-pe_fair_andy,25,x,Assumed,,,先驗_Andy_Arista_20261024 A9b（Drive；不在本 repo）,,Andy 先驗：合理 P/E,只作對照,
+pe_fair_andy,25,x,Assumed,20,30,先驗_Andy_Arista_20261024 A9b（Drive；不在本 repo）,,Andy 先驗：合理 P/E,只作對照,
 px,167.62,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（ANET；`closes_20261109_20261120.csv`；本公司、同業統一同日）,,股價（2026-11-20 收盤）,v0.5.6 為 2026-11-13 收盤 197.29；v0.5.5：159.16（2026-11-05 收盤）；v0.5.3：178.48（2026-11-04 收盤）；v0.5.2：172.37（2026-10-23）,
 pe_ttm_gaap,54.55,x,Interested-party,,,StockAnalysis,,近 12 月 GAAP P/E,MarketBeat 53.81,
 pe_fwd_sa,=37.06*167.62/172.37,x,Interested-party,,,StockAnalysis 前瞻 P/E 37.06（頁面價格 172.37，2026-10-23）× 2026-11-20 收盤 167.62 ÷ 172.37（共識 EPS 不變；工作單 px1120，v0.5.6 為 11-13 收盤 197.29）,,前瞻 P/E（StockAnalysis；換算到 2026-11-20 收盤）,第二來源：未找到,
