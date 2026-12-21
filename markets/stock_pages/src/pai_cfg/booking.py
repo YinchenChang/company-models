@@ -88,6 +88,6 @@ C = dict(
     seg_note="營收為公司揭露的三類：商家營收（Booking.com 代收款、Agoda、Priceline 的商家模式訂房與支付相關收入）、代理營收（代理模式訂房佣金）、廣告及其他營收（KAYAK 廣告、OpenTable、Booking.com 廣告等）；Booking 只有一個報告部門。",
     pend=["AI 代理成交的間夜與總預訂額占比、Google 與 OpenAI 向 OTA 收取的通路費率未揭露：模型的三個代理量都是 [Assumed]。",
           "公司不揭露平均房價金額：以每間夜總預訂額（含機票、租車）代替；直接通路比例只有「五成五左右」的說法。",
-          "同業只有 Expedia、Airbnb、Trip.com 三家（MakeMyTrip、TripAdvisor、trivago、Despegar 不在收盤檔），同業中位 P/S 就是中間那家的倍數。",
+          "同業只有 Expedia、Airbnb、Trip.com 三家（MakeMyTrip、TripAdvisor、trivago、Despegar 不在收盤檔），同業中位 P/S 實際由 Trip.com 一家決定；相對倍數取資料庫低值 0.437 時目標價轉為放空，結論高度依賴這 3 家同業。補同業留給後續版本，需先把收盤價進收盤檔。",
           "待判斷：法律應計負債（FTC 1,000、西班牙罰款 469 百萬美元）本版全額扣入股權橋；商家模式的旅客預付款帶來的營運資金流入本版不計。"],
 )
