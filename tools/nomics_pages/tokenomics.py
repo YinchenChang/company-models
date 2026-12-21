@@ -83,11 +83,17 @@ pay25 = R("圖4", "2025 回本比", "L1_PayRatio25")
 cost25 = rev25 / pay25
 reg(P, "圖4", "2025 每GW全部算力持有成本（＝營收÷回本比）$B", cost25, "L1_RevPerGW25 ÷ L1_PayRatio25")
 ledger = R("圖4", "token帳診斷 2026Q2", "L1_TokLedger_2026Q2")
+pay_lo = reg(P, "圖4", "2025 回本比 低", IT["L1_PayRatio25"]["range"]["低"], "L1_PayRatio25 區間低"); pay_hi = reg(P, "圖4", "2025 回本比 高", IT["L1_PayRatio25"]["range"]["高"], "L1_PayRatio25 區間高")
+rev25abs = R("圖4", "OpenAI 2025 營收 $B", "SRC_DEM_007"); inf25 = R("圖4", "OpenAI 2025 推論支出（報導）$B", "SRC_DEM_004"); trn25 = R("圖4", "OpenAI 2025 訓練支出（約值）$B", "SRC_DEM_006")
+payspend = reg(P, "圖4", "2025 營收 ÷ 實際算力支出（推論＋訓練）", rev25abs / (inf25 + trn25), "SRC_DEM_007 ÷（SRC_DEM_004 ＋ SRC_DEM_006）")
+rgw_lo = reg(P, "圖4", "2025 每上線GW營收 低", IT["L1_RevPerGW25"]["range"]["低"], "L1_RevPerGW25 區間低"); rgw_hi = reg(P, "圖4", "2025 每上線GW營收 高", IT["L1_RevPerGW25"]["range"]["高"], "L1_RevPerGW25 區間高")
+sb = R("圖4", "推論支出計價 ÷ 持有成本", "L1_GapSpendBasis")
+assert pay25 > 1 > payspend, "圖4：兩種口徑的回本比不再一個大於 1、一個小於 1，重點句要改"
 cards.append(card("c4", "圖 4｜回本判讀（主指標）", "1 GW 一年賺的錢，夠不夠付 1 GW 一年的成本？",
-    f"2025 年實績：每上線 GW 營收 ${fmt(rev25, 1)}B，是全部算力持有成本的 <b>{fmt(pay25, 2)} 倍</b>，勉強回本。模型推算的 VR200 新機第一年可到 ${fmt(rev1, 1)}B、壽命期年均 ${fmt(revL, 1)}B，壽命期年均是年持有成本 ${fmt(hold, 1)}B 的 {fmt(revL / hold, 1)} 倍。<b>兩者差距很大，是本層最需要追蹤的事</b>：以 2026 年第二季整體來看，模型算出的付費 token 是需求面看到的 {fmt(ledger, 1)} 倍，代表模型的營收推算偏樂觀，或實際利用率遠低於假設。",
-    hbar_chart([("2025 實績：每上線 GW 營收", rev25), ("2025：每 GW 全部算力成本", cost25), ("VR200：每 GW 年持有成本", hold), ("VR200 模型：壽命期年均營收", revL), ("VR200 模型：第一年營收", rev1)],
+    f"2025 年：OpenAI 營收（實績 ${fmt(rev25abs, 1)}B）除以平均上線 GW（估計值），每上線 GW 營收約 ${fmt(rev25, 1)}B，是<b>模型估計的</b>全部算力持有成本的 <b>{fmt(pay25, 2)} 倍</b>（區間 {fmt(pay_lo, 2)}–{fmt(pay_hi, 2)}），以這個口徑勉強回本。但這個分母是「自己擁有機器」的持有成本，不是 OpenAI 實際付給雲端業者的錢：用報導的實際算力支出（推論 ${fmt(inf25, 1)}B＋訓練約 ${fmt(trn25, 0)}B）當分母，營收只有 <b>{fmt(payspend, 2)} 倍</b>，方向相反。模型推算的 VR200 新機第一年可到 ${fmt(rev1, 1)}B、壽命期年均 ${fmt(revL, 1)}B，壽命期年均是年持有成本 ${fmt(hold, 1)}B 的 {fmt(revL / hold, 1)} 倍。<b>兩者差距很大，是本層最需要追蹤的事</b>：以 2026 年第二季整體來看，模型算出的付費 token 是需求面看到的 {fmt(ledger, 1)} 倍，代表模型的營收推算偏樂觀，或實際利用率遠低於假設。",
+    hbar_chart([("2025：每上線 GW 營收（營收實績 ÷ 估計 GW）", rev25), ("2025：每 GW 全部算力持有成本（模型估計）", cost25), ("VR200：每 GW 年持有成本", hold), ("VR200 模型：壽命期年均營收", revL), ("VR200 模型：第一年營收", rev1)],
                "十億美元／GW／年", colors=[C[0], GRAY, GRAY, C[1], C[1]]),
-    "主指標＝每 GW 實際營收 ÷ 每 GW 全成本（全部算力：付費、免費、訓練、研發都算）。2025 用 OpenAI 實績除以平均上線 GW；VR200 兩根柱是模型以 P × Q 推算（P＝層級組合有效牌價 × 變現率 m；Q＝圖 3 的付費 token），壽命期年均再乘上價格逐年下跌的係數 L。2025 實績與 VR200 模型的機隊世代不同，不能直接當成同一條時間序列。",
+    f"主指標＝每 GW 實際營收 ÷ 每 GW 全成本（全部算力：付費、免費、訓練、研發都算）。2025 的營收是 OpenAI 實績，平均上線 GW 是估計值（因此每 GW 營收的區間是 ${fmt(rgw_lo, 1)}–{fmt(rgw_hi, 1)}B），持有成本是模型估的「自有口徑」經濟持有成本（不含雲端業者的利潤加價；模型估推論支出的計價約為持有成本的 {fmt(sb, 1)} 倍）；實際算力支出取報導的推論支出與訓練支出約值，兩者相加，未含其他算力相關支出；VR200 兩根柱是模型以 P × Q 推算（P＝層級組合有效牌價 × 變現率 m；Q＝圖 3 的付費 token），壽命期年均再乘上價格逐年下跌的係數 L。2025 實績與 VR200 模型的機隊世代不同，不能直接當成同一條時間序列。",
     f"{SN}：L1_RevPerGW25、L1_PayRatio25、L1_HoldEconGW_VR200、L1_RevGW_PQ_VR200、L1_RevGW_PQ_VR200_Life、L1_TokLedger_2026Q2。2025 持有成本＝營收 ÷ 回本比（本頁換算，Derived）。"))
 
 # ---------- 圖5：各層級牌價 ÷ 全成本（VR200）
@@ -125,17 +131,20 @@ def lohi(name):
         return "未給區間"
     reg(P, "表2", name + " 低", lo, name + "_Lo"); reg(P, "表2", name + " 高", hi, name + "_Hi")
     return f"{pct(lo)}–{pct(hi)}"
-conf = IT["IFC_Conf"]["values"]
-rows = [["對外服務占機隊", pct(serve), lohi("IF_ServeShare"), conf.get("IF_ServeShare", "—"), "其餘算力做訓練與研發；占比上升＝同樣的 GW 賺更多"],
-        ["免費占服務", pct(free), lohi("IF_FreeShare"), conf.get("IF_FreeShare", "—"), "免費用戶占服務算力的比例（支出口徑，不是用戶數占比）；下降＝變現改善"],
-        ["實際利用率", pct(util), lohi("IF_UtilActual"), conf.get("IF_UtilActual", "—"), "實際產出 ÷ 產能（營運口徑，不限付費工作）"],
-        ["生產環境保留率（VR200）", pct(prod), "未給區間", conf.get("IF_FleetProdRatio_VR200", "—"), "實際延遲與批次限制下的產出 ÷ 理想產出；保留 " + pct(prod) + "、折掉 " + pct(1 - prod)],
+conf = IT["IFC_Conf"]["values"]; use = IT["IFC_Use"]["values"]
+cu = lambda k: f"{conf.get(k, '—')}｜{use.get(k, '—')}"
+assert {(conf[k], use[k].split("；")[0]) for k in conf if k in use} == {("A", "基準輸入"), ("B", "情境、相對比較、反轉門檻")}, "表2：A／B 與用途不再一一對應，說明要改"
+assert "Assumed" in IT["L1_GapUtil"]["condition"], "表2：實際利用率不再標為 Assumed，說明要改"
+rows = [["對外服務占機隊", pct(serve), lohi("IF_ServeShare"), cu("IF_ServeShare"), "其餘算力做訓練與研發；占比上升＝同樣的 GW 賺更多"],
+        ["免費占服務", pct(free), lohi("IF_FreeShare"), cu("IF_FreeShare"), "免費用戶占服務算力的比例（支出口徑，不是用戶數占比）；下降＝變現改善"],
+        ["實際利用率", pct(util), lohi("IF_UtilActual"), cu("IF_UtilActual"), "實際產出 ÷ 產能（營運口徑，不限付費工作）。這個值是模型假設（Assumed），不是量到的"],
+        ["生產環境保留率（VR200）", pct(prod), "未給區間", cu("IF_FleetProdRatio_VR200"), "實際延遲與批次限制下的產出 ÷ 理想產出；保留 " + pct(prod) + "、折掉 " + pct(1 - prod)],
         ["四項連乘", pct(paidq / cap, 1), "—", "—", "1 GW 理論產能中成為付費 token 的比例"]]
-cards.append(card("t2", "表 2｜四道折扣", "圖 3 的四個比例各是多少、可信度如何、往哪邊動是好事？",
-    f"四項連乘只剩 <b>{pct(paidq / cap, 1)}</b>。這四項在快照中只有實際利用率附了區間：利用率從 {pct(util)} 升到區間上緣，營收等比例增加。",
-    table(["項目", "基準值", "區間（低–高）", "模型信心（A 最高）", "怎麼讀"], rows),
-    "基準值是 Tokenomics 第 0 層的參考值（以 OpenAI 2025 年的公開與報導數字為錨），個股模型會用各家自己的數字覆寫。信心等級是模型內依來源品質給的 A／B／C。",
-    f"{SN}：IF_ServeShare、IF_FreeShare、IF_UtilActual（含 _Lo／_Hi）、IF_FleetProdRatio_VR200、IFC_Conf。"))
+cards.append(card("t2", "表 2｜四道折扣", "圖 3 的四個比例各是多少、在模型裡怎麼用、往哪邊動是好事？",
+    f"四項連乘只剩 <b>{pct(paidq / cap, 1)}</b>。這四項在快照中只有實際利用率附了區間：利用率從 {pct(util)} 升到區間上緣，營收等比例增加。<b>但實際利用率 {pct(util)} 本身是模型假設（Assumed）</b>，區間很寬，是四項裡最需要實測數字的一項。",
+    table(["項目", "基準值", "區間（低–高）", "模型標記｜用途（不代表證據強度）", "怎麼讀"], rows),
+    "基準值是 Tokenomics 第 0 層的參考值（以 OpenAI 2025 年的公開與報導數字為錨），個股模型會用各家自己的數字覆寫。「模型標記」欄的 A／B 在快照中對應的是用途（A＝基準輸入，B＝情境、相對比較、反轉門檻），不是來源品質或證據強度：例如實際利用率標 A，但它是假設值（Assumed）。對外服務占比是由 OpenAI 2025 年推論與訓練的支出比推估（快照標為 Assumed）。",
+    f"{SN}：IF_ServeShare、IF_FreeShare、IF_UtilActual（含 _Lo／_Hi）、IF_FleetProdRatio_VR200、IFC_Conf、IFC_Use。"))
 
 # ---------- 表3：四層級
 rows = []
@@ -186,10 +195,10 @@ cards.append(card("t5", "表 5｜NVIDIA 以外的晶片", "同樣 1 GW，其他�
     f"{SN}：IF_NonNV_Out_*、IF_NonNV_Hold_*（三格依序為低、基準、高）。"))
 
 lead = [f"<b>物理面持續進步</b>：同樣 1 GW，VR200 的 token 產出是 H100 的 {fmt(mult, 1)} 倍，每 token 成本降 {pct(drop)}；最大的一跳已經發生在 H100→GB200，之後每代的倍數小得多。",
-        f"<b>錢的面勉強打平</b>：2025 年單年每上線 GW 營收是全部算力成本的 {fmt(pay25, 2)} 倍；但把壽命期內的降價算進去（估計 L {fmt(Lf, 2)}，回本需要 {fmt(Lreq, 2)}），依模型估計整個壽命期略低於回本；但估計 L 的區間是 {fmt(T('L1_LTotalFleetVDisc_Lo'), 2)}–{fmt(T('L1_LTotalFleetVDisc_Hi'), 2)}，橫跨回本線，還不能下定論。理論產能只有 {pct(paidq / cap, 1)} 變成付費 token，利用率與免費占比是關鍵。",
+        f"<b>錢的面勉強打平</b>：2025 年單年每上線 GW 營收是模型估計的全部算力持有成本（自有口徑，不含雲端業者加價）的 {fmt(pay25, 2)} 倍（區間 {fmt(pay_lo, 2)}–{fmt(pay_hi, 2)}）；若改用報導的實際算力支出當分母只有 {fmt(payspend, 2)} 倍，方向相反。把壽命期內的降價算進去（估計 L {fmt(Lf, 2)}，回本需要 {fmt(Lreq, 2)}），依模型估計整個壽命期略低於回本；但估計 L 的區間是 {fmt(T('L1_LTotalFleetVDisc_Lo'), 2)}–{fmt(T('L1_LTotalFleetVDisc_Hi'), 2)}，橫跨回本線，還不能下定論。理論產能只有 {pct(paidq / cap, 1)} 變成付費 token，利用率與免費占比是關鍵。",
         f"<b>最該追蹤</b>：模型推算的新機營收遠高於實績（2026 年第二季，模型的付費 token 是需求面看到的 {fmt(ledger, 1)} 倍），之後每季要看實際每 GW 營收有沒有往模型靠近。"]
 tiles = [("VR200 蓋 1 GW", f"${fmt(capv, 0)}B", "", "資本支出合計"), ("VR200 養 1 GW", f"${fmt(hold, 1)}B", "／年", "經濟持有成本"),
-         ("2025 回本比", fmt(pay25, 2), "倍", "營收 ÷ 全部算力成本"), ("理論產能變現比例", pct(paidq / cap, 1), "", "VR200，圖 3")]
+         ("2025 回本比", fmt(pay25, 2), "倍", "營收 ÷ 模型估計的算力持有成本"), ("理論產能變現比例", pct(paidq / cap, 1), "", "VR200，圖 3")]
 navs = [("c1", "圖1 產出"), ("c2", "圖2 單位成本"), ("c3", "圖3 漏斗"), ("c4", "圖4 回本"), ("c5", "圖5 層級"), ("t1", "表1 每GW成本"), ("t2", "表2 四道折扣"), ("t3", "表3 四層級"), ("t4", "表4 診斷"), ("t5", "表5 其他晶片")]
 foot = f"資料：Tokenomics {VER}（名稱快照擷取日 {D['source']['extractedAt']}）。本頁所有數字由程式自快照讀出或換算，未手寫。只呈現模型基準值與輸入區間，不含個股情境。"
 order = ["c1", "c2", "c3", "c4", "c5", "t1", "t2", "t3", "t4", "t5"]
