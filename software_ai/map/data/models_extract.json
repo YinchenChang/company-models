@@ -8909,6 +8909,330 @@
     "gaps": [],
     "groups": []
    }
+  },
+  "4324": {
+   "folder": "dentsu",
+   "ticker": "4324",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.html",
+    "name": "20261221_電通集團個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "電通集團個股模型"
+   },
+   "xlsx": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "電通集團個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 3367,
+    "cell": "Val!B5",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "現價（JPY）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 7941.61038721068,
+    "cell": "Val!B8",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；JPY）"
+   },
+   "comp": {
+    "value": 3909.16401702305,
+    "cell": "Val!B9",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；JPY）"
+   },
+   "tp": {
+    "value": 5925.38720211686,
+    "cell": "Val!B10",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；JPY）"
+   },
+   "upside": {
+    "value": 0.759841758870468,
+    "cell": "Val!B11",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B12",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 404873.330222818,
+     "cell": "Val!B13",
+     "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（JPY M）"
+    },
+    "abc": null,
+    "verdict": null
+   },
+   "scen": {
+    "values": [
+     7053.27354517684,
+     6147.33994602558,
+     4353.59537123946
+    ],
+    "cells": [
+     "Val!C79",
+     "Val!D79",
+     "Val!E79"
+    ],
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；JPY）"
+   },
+   "sbc_dcf": {
+    "value": 8195.08818828166,
+    "cell": "Val!B99",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     10466.5780916987,
+     8643.17243954811,
+     5027.42978233169
+    ],
+    "cells": [
+     "Val!C99",
+     "Val!D99",
+     "Val!E99"
+    ],
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
+   },
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     13476.3653880135,
+     -96760.9413773556,
+     -296932.266921457
+    ],
+    "cells": [
+     "Seg!K27",
+     "Seg!K74",
+     "Seg!K121"
+    ],
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "未揭露",
+    "cell": "In!A28",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Assumed）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Assumed｜季報未揭露股份基礎給付金額；公司有股票報酬信託（稀釋股約 1.0M 股、占 0.4%）；同業 Publicis 0.5%；基準 0.2%，低於 15%，G13 延伸期收斂不適用"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/dentsu.json",
+    "generated": "2026-11-30",
+    "ccy": "JPY",
+    "peers": [
+     "OMC",
+     "PUB",
+     "WPP_L",
+     "HAVAS"
+    ],
+    "peers_missing": [],
+    "ps_reading": 0.8118279569892473,
+    "psg_reading": null,
+    "geo_base": 1.0,
+    "base_source": "兩條都取不到：1.00，列承重輸入",
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": false
+    },
+    "sens": {
+     "low": null,
+     "high": null,
+     "ps_only": null,
+     "psg_only": null
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "groups": []
+   }
+  },
+  "1357": {
+   "folder": "meitu",
+   "ticker": "1357",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.html",
+    "name": "20261221_美圖公司個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "美圖公司個股模型"
+   },
+   "xlsx": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "美圖公司個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 3.445,
+    "cell": "Val!B9",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 6.55092497755871,
+    "cell": "Val!B6",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 3.23822531232257,
+    "cell": "Val!B7",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 4.89457514494064,
+    "cell": "Val!B8",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.420776529736034,
+    "cell": "Val!B11",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "買進",
+    "cell": "Val!B14",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "買進",
+    "cell": "Val!B17",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 3352.01122952442,
+     "cell": "Val!B15",
+     "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     6.11140852019674,
+     4.90864125831709,
+     3.64960954293163
+    ],
+    "cells": [
+     "Val!B96",
+     "Val!B97",
+     "Val!B98"
+    ],
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 7.1913859398533,
+    "cell": "Recon!B41",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     4773.51632766168,
+     2591.40084637009,
+     508.516962662659
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!C104",
+     "Val!D104"
+    ],
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（毛利層，AI 帶動收入 x (1 − 非算力成本率) − 算力成本）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A88",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近十二個月；DCF 加回對照用，不進主模型）｜%｜Derived｜近十二個月股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/meitu.json",
+    "generated": "2026-11-30",
+    "ccy": "HKD",
+    "peers": [
+     "KUAISHOU",
+     "TENCENT",
+     "ADBE"
+    ],
+    "peers_missing": [],
+    "ps_reading": 0.8061246629293215,
+    "psg_reading": null,
+    "geo_base": 0.8061246629293215,
+    "base_source": "只有 PS（PSG 讀數無法計：成長比取不到）",
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 10,
+     "min_required": 12,
+     "meets_12": false,
+     "semiannual": true,
+     "ps_valid": true,
+     "psg_valid": false,
+     "ps_cover_years": 4.9955509924709105,
+     "psg_cover_years": 0.0
+    },
+    "sens": {
+     "low": 0.4113461538461538,
+     "high": 1.8975634517766498,
+     "ps_only": 0.8061246629293215,
+     "psg_only": null
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "groups": []
+   }
   }
  },
  "unit_econ": {

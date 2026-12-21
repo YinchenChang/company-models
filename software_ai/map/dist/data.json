@@ -6,7 +6,7 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "53／53 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "55／55 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
   "extract_date": "2026-12-21"
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "53／53",
+   "v": "55／55",
    "s": "個股模型現行成品"
   },
   {
@@ -80,7 +80,7 @@
     "CNT"
    ],
    "n_cov": 29,
-   "n_model": 20
+   "n_model": 21
   },
   {
    "code": "S5",
@@ -89,7 +89,7 @@
     "AIN"
    ],
    "n_cov": 5,
-   "n_model": 0
+   "n_model": 1
   }
  ],
  "subs": [
@@ -2249,7 +2249,7 @@
    "sub_name": "廣告代理與行銷服務",
    "imp": 2,
    "posn": 2,
-   "basis": "日本最大廣告代理；2026-02 放棄出售海外業務、自行整頓",
+   "basis": "日本最大廣告代理；2026-02 放棄出售海外業務、自行整頓；個股模型在本圖（software_ai/dentsu）",
    "tag": "[判斷]",
    "ai": "侵蝕",
    "score": 56.8,
@@ -2325,7 +2325,7 @@
    "sub_name": "AI 原生應用與代理",
    "imp": 3,
    "posn": 2,
-   "basis": "AI 修圖訂閱（亞太少數已獲利 AI 應用）",
+   "basis": "AI 修圖訂閱（亞太少數已獲利 AI 應用）；個股模型在本圖（software_ai/meitu）",
    "tag": "[判斷]",
    "ai": "受益",
    "score": 50.8,
@@ -11069,6 +11069,330 @@
      "META"
     ]
    }
+  },
+  "4324": {
+   "tk": "4324",
+   "score": 56.8,
+   "rank_all": 69,
+   "folder": "dentsu",
+   "name": "電通 Dentsu",
+   "sub": "AGY",
+   "sub_name": "廣告代理與行銷服務",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "JPY",
+   "price": {
+    "value": 3367,
+    "cell": "Val!B5",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "現價（JPY）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 7941.61038721068,
+    "cell": "Val!B8",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；JPY）"
+   },
+   "comp": {
+    "value": 3909.16401702305,
+    "cell": "Val!B9",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；JPY）"
+   },
+   "tp": {
+    "value": 5925.38720211686,
+    "cell": "Val!B10",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；JPY）"
+   },
+   "upside": {
+    "value": 0.759841758870468,
+    "cell": "Val!B11",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B12",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     7053.27354517684,
+     6147.33994602558,
+     4353.59537123946
+    ],
+    "cells": [
+     "Val!C79",
+     "Val!D79",
+     "Val!E79"
+    ],
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；JPY）"
+   },
+   "sbc_dcf": {
+    "value": 8195.08818828166,
+    "cell": "Val!B99",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     10466.5780916987,
+     8643.17243954811,
+     5027.42978233169
+    ],
+    "cells": [
+     "Val!C99",
+     "Val!D99",
+     "Val!E99"
+    ],
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
+   },
+   "ai_net": {
+    "values": [
+     13476.3653880135,
+     -96760.9413773556,
+     -296932.266921457
+    ],
+    "cells": [
+     "Seg!K27",
+     "Seg!K74",
+     "Seg!K121"
+    ],
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "未揭露",
+    "cell": "In!A28",
+    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Assumed）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Assumed｜季報未揭露股份基礎給付金額；公司有股票報酬信託（稀釋股約 1.0M 股、占 0.4%）；同業 Publicis 0.5%；基準 0.2%，低於 15%，G13 延伸期收斂不適用"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_電通集團個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 404873.330222818,
+     "cell": "Val!B13",
+     "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（JPY M）"
+    },
+    "abc": null,
+    "verdict": null,
+    "status": "通過",
+    "derived": true
+   },
+   "link": "models/dentsu.html",
+   "read": {
+    "name": "電通集團",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/dentsu.html",
+    "url": "../stocks/dentsu.html"
+   },
+   "tier": "強力買進",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/dentsu.json",
+    "generated": "2026-11-30",
+    "ps_reading": 0.8118279569892473,
+    "psg_reading": null,
+    "geo_base": 1.0,
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": false
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "peers": [
+     "OMC",
+     "PUB",
+     "WPP_L",
+     "HAVAS"
+    ]
+   }
+  },
+  "1357": {
+   "tk": "1357",
+   "score": 50.8,
+   "rank_all": 70,
+   "folder": "meitu",
+   "name": "美圖",
+   "sub": "AIN",
+   "sub_name": "AI 原生應用與代理",
+   "layer": "S5 AI 原生應用",
+   "status": "ok",
+   "ccy": "HKD",
+   "price": {
+    "value": 3.445,
+    "cell": "Val!B9",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 6.55092497755871,
+    "cell": "Val!B6",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 3.23822531232257,
+    "cell": "Val!B7",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 4.89457514494064,
+    "cell": "Val!B8",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.420776529736034,
+    "cell": "Val!B11",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "買進",
+    "cell": "Val!B14",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "買進",
+    "cell": "Val!B17",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     6.11140852019674,
+     4.90864125831709,
+     3.64960954293163
+    ],
+    "cells": [
+     "Val!B96",
+     "Val!B97",
+     "Val!B98"
+    ],
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 7.1913859398533,
+    "cell": "Recon!B41",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     4773.51632766168,
+     2591.40084637009,
+     508.516962662659
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!C104",
+     "Val!D104"
+    ],
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（毛利層，AI 帶動收入 x (1 − 非算力成本率) − 算力成本）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A88",
+    "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近十二個月；DCF 加回對照用，不進主模型）｜%｜Derived｜近十二個月股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_美圖公司個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 3352.01122952442,
+     "cell": "Val!B15",
+     "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/meitu/dist/20261221_美圖公司個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/meitu.html",
+   "read": {
+    "name": "美圖公司 Meitu",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/meitu.html",
+    "url": "../stocks/meitu.html"
+   },
+   "tier": "買進",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/meitu.json",
+    "generated": "2026-11-30",
+    "ps_reading": 0.8061246629293215,
+    "psg_reading": null,
+    "geo_base": 0.8061246629293215,
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 10,
+     "min_required": 12,
+     "meets_12": false,
+     "semiannual": true,
+     "ps_valid": true,
+     "psg_valid": false,
+     "ps_cover_years": 4.9955509924709105,
+     "psg_cover_years": 0.0
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "peers": [
+     "KUAISHOU",
+     "TENCENT",
+     "ADBE"
+    ]
+   }
   }
  },
  "profiles": {
@@ -11503,6 +11827,78 @@
    },
    "missing": []
   },
+  "1357": {
+   "meta": {
+    "ticker": "1357",
+    "name": "美圖",
+    "name_full": "美圖公司（Meitu, Inc.）",
+    "listing": "香港交易所｜1357",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底（半年報公司，不出季報）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "中國影像與設計應用公司（美圖秀秀、美顏相機等），把 AI 修圖、AI 生成與海外 AI 生產力應用做成付費訂閱；本圖 AI 方向「受益」，是亞太少數已獲利的 AI 應用<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/meitu/README.md 命題一；software_ai/map/build_position.py 1357 列，判斷\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>生活場景應用（修圖、美顏、影片剪輯）：月活躍用戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meitu.csv，Verified\">249</span> 百萬、付費訂閱用戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meitu.csv，Verified\">16.09</span> 百萬（1H26）。</li><li>生產力應用（設計、商品圖、簡報等，海外占比高）：月活躍用戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv，Verified\">33</span> 百萬、付費訂閱用戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv，Verified\">2.35</span> 百萬（1H26）。</li><li>中國內地以外月活躍用戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv，Verified\">101</span> 百萬（1H26）。</li><li>收入以影像與設計產品（訂閱為主）為核心，另有廣告與少量美業解決方案<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 持續經營營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meitu.csv，Verified\">3,858.7</span> 百萬人民幣（2025 年終止美妝供應鏈業務）。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>影像與設計產品</td><td>付費訂閱與相關收入</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv；2,954.0÷3,858.7，換算\">77%</span></td><td>FY2025</td></tr><tr><td>廣告</td><td>應用內廣告</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；842.6÷3,858.7，換算\">22%</span></td><td>FY2025</td></tr><tr><td>其他</td><td>美業解決方案（AI 測膚等）</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；62.1÷3,858.7，換算\">2%</span></td><td>FY2025</td></tr></tbody></table></div><ul><li>1H26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv；1,769.1÷2,212.8，換算\">2,212.8</span> 百萬人民幣，影像與設計產品占約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv；1,769.1÷2,212.8，換算\">80%</span>。</li><li>營業費用占營收由 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題二，Verified\">59.6%</span> 降到 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題二，Verified\">51.7%</span>，營運槓桿已發生。</li><li>生活場景付費率由 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題一，Verified\">4.6%</span> 升到 1H26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題一，Verified\">6.5%</span>；生產力應用付費率由 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題一，Verified\">9.0%</span> 降到 1H26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題一，Verified\">7.1%</span>（新增多為海外用戶）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在 AI 原生應用與代理次產業（AIN），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py 1357 列，判斷\">3</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py 1357 列，判斷\">2</span>，AI 方向「受益」。</li><li>個股模型在本圖（software_ai/meitu），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>模型把 AI 帶動收入明列：生產力應用收入加上生活場景付費率高於 FY2024 水準的部分，占影像與設計收入 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題一，Assumed\">27%</span>。</li><li>免費大模型工具（豆包、通義、即夢等）可能把影像生成商品化，是情境 C 的分化軸；未找到量化證據<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 情境分化依據\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本結構：阿里巴巴持有美圖可換股債券（換股價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「DCF 與股權橋」，Verified\">6.00 港元</span>，面額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「DCF 與股權橋」，Verified\">2.5 億</span>美元），模型列為債務、不計稀釋。</li><li>持有深圳護家科技約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「DCF 與股權橋」\">23.81%</span> 等聯營投資，在股權橋另計。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>快手（1024.HK）</td><td>中國消費者 AI 應用；可靈 AI 影片生成</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/relmult_hist/peer_ps.d/20261218/meitu.csv\">0.56 倍</span></td></tr><tr><td>騰訊（0700.HK）</td><td>訂閱加廣告的收入結構；免費大模型工具元寶</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.27 倍</span></td></tr><tr><td>Adobe（ADBE）</td><td>全球影像與設計訂閱軟體，商業模式最接近</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.00 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與歷史相對倍數，Derived\">3.00 倍</span>，美圖 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與歷史相對倍數，Derived\">3.13 倍</span>（2026-12-18 現價口徑）；歷史相對倍數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與歷史相對倍數，Derived\">0.81</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與歷史相對倍數，Derived\">10</span> 個半年點，區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與歷史相對倍數，Derived\">0.41</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與歷史相對倍數，Derived\">1.90</span>）。</li><li>Canva 未上市，不列入同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查（消費者訂閱為主）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>本專案未查</td><td>—</td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查。</li></ul>",
+    "近期重大事件": "<ul><li>2026-10-31｜證券變動月報表：流通股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「DCF 與股權橋」，Interested-party（轉載）\">4,508.589</span> 百萬股</li><li>2026-08-26｜2026 中期業績：持續經營營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv，Verified\">2,212.8</span> 百萬人民幣、期內利潤 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_meitu.csv，Verified\">617.5</span> 百萬人民幣</li></ul>",
+    "需要觀察的事項": "<ul><li>生活場景付費率與 ARPPU｜第一承重輸入；成長目前來自付費人數、不是漲價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 (1)\" aria-label=\"出處\">ⓘ</sup>｜FY2026 全年業績</li><li>營業費用率能否續降｜FY2032E 營業費用率是營運面影響最大的輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 敏感度\" aria-label=\"出處\">ⓘ</sup>｜FY2026 全年業績</li><li>海外生產力應用的留存與付費轉換｜付費率 1H26 已下滑<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題一\" aria-label=\"出處\">ⓘ</sup>｜FY2026 全年業績</li><li>歷史相對倍數只有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 (3)\">10</span> 個半年點｜相對倍數高低值都會改變評等｜下次全批更新</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/meitu/data/facts_meitu.csv`；`software_ai/meitu/README.md`；`software_ai/meitu/data/research_meitu.md`；`software_ai/data/relmult_hist/companies.d/meitu.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/meitu.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/meitu/README.md 命題一；software_ai/map/build_position.py 1357 列，判斷"
+    ],
+    "公司在做什麼": [
+     "本專案：data/facts_meitu.csv，Verified",
+     "本專案：facts_meitu.csv，Verified",
+     "本專案：facts_meitu.csv"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_meitu.csv，Verified",
+     "本專案：facts_meitu.csv；2,954.0÷3,858.7，換算",
+     "本專案：同上；842.6÷3,858.7，換算",
+     "本專案：同上；62.1÷3,858.7，換算",
+     "本專案：facts_meitu.csv；1,769.1÷2,212.8，換算",
+     "本專案：README 命題二，Verified",
+     "本專案：README 命題一，Verified"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py 1357 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README 命題一，Assumed",
+     "本專案：README 情境分化依據"
+    ],
+    "管理層與經營風格": [
+     "本專案：README「DCF 與股權橋」，Verified",
+     "本專案：README「DCF 與股權橋」"
+    ],
+    "同業與競爭態勢": [
+     "本專案：data/relmult_hist/peer_ps.d/20261218/meitu.csv",
+     "本專案：同上",
+     "本專案：README 同業與歷史相對倍數，Derived",
+     "本專案：README 同業節"
+    ],
+    "近期重大事件": [
+     "本專案：README「DCF 與股權橋」，Interested-party（轉載）",
+     "本專案：facts_meitu.csv，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：README 承重輸入 (1)",
+     "本專案：README 敏感度",
+     "本專案：README 命題一",
+     "本專案：README 承重輸入 (3)"
+    ]
+   },
+   "missing": []
+  },
   "3659": {
    "meta": {
     "ticker": "3659",
@@ -11760,6 +12156,78 @@
      "本專案：software_ai/nri/data/research_nri.md 第8節",
      "外部・未經本專案檢核",
      "本專案：software_ai/nri/data/research_nri.md 第7節"
+    ]
+   },
+   "missing": []
+  },
+  "4324": {
+   "meta": {
+    "ticker": "4324",
+    "name": "電通 Dentsu",
+    "name_full": "株式会社電通グループ（Dentsu Group Inc.）",
+    "listing": "東京證券交易所｜4324",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底（曆年；季報公司）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "日本最大的廣告代理與行銷服務集團：國內以媒體佣金與企劃為主、市占極高，海外（Americas、EMEA、APAC）按人力與專案計費、正在重組；AI 方向「侵蝕」：AI 壓縮按工時計價的創意、製作與媒體企劃人力，日本以媒體佣金為主，受影響較小<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/dentsu/README.md 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>日本分部：媒體採購與企劃、創意、促銷活動；FY2025 淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_dentsu.csv，Verified\">4,956 億</span>圓，調整後營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_dentsu.csv，Verified\">24.4%</span>，貢獻調整後營業利益過半。</li><li>Americas、EMEA、APAC 三個國際分部：2013 年併購 Aegis 起建立，提供媒體、創意與顧客體驗服務；FY2025 淨營收合計 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_dentsu.md (1)(2)；facts_dentsu.csv，Verified\">6,949 億</span>圓。</li><li>公司以淨營收（營收扣除轉嫁給第三方的成本）與調整後營業利益管理，利益率以淨營收為分母<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_dentsu.md (2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>2025 年探討出售國際事業，2026 年改為自行重組：精簡 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（公司計畫）\">70</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（公司計畫）\">80</span> 家法人、裁員約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（公司計畫）\">3,400</span> 人提前完成。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_dentsu.csv，Verified\">14,352 億</span>圓、淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_dentsu.csv，Verified\">11,975 億</span>圓。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>日本</td><td>媒體佣金、企劃、創意</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv；4,956÷11,905（四分部合計），換算\">42%</span>（淨營收）</td><td>FY2025</td></tr><tr><td>Americas</td><td>媒體、創意、顧客體驗</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上，換算\">27%</span>（淨營收）</td><td>FY2025</td></tr><tr><td>EMEA</td><td>同上</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上，換算\">23%</span>（淨營收）</td><td>FY2025</td></tr><tr><td>APAC</td><td>同上</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上，換算\">9%</span>（淨營收）</td><td>FY2025</td></tr></tbody></table></div><ul><li>分部調整後營業利益率（FY2025，淨營收口徑）：日本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">24.4%</span>、Americas <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">22.9%</span>、EMEA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">12.4%</span>、APAC <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">2.5%</span>。</li><li>FY2025 IFRS 營業損失 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">2,892 億</span>圓，主因商譽減損 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">3,961 億</span>圓（第四季 Americas <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">2,308</span>、EMEA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">793</span>）。</li><li>2026 前三季淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified／Interested-party\">8,672 億</span>圓、調整後營業利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified／Interested-party\">1,019 億</span>圓；第三季集團有機成長 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified／Interested-party\">3.7%</span>（日本 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified／Interested-party\">2.4%</span>，首次轉負）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在廣告代理與行銷服務次產業（AGY），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py 4324 列，判斷\">2</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py 4324 列，判斷\">2</span>，AI 方向「侵蝕」。</li><li>個股模型在本圖（software_ai/dentsu），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>模型為「國際按工時計價＋日本媒體佣金」兩型合成：國際三分部套用工時侵蝕，日本只套部分自動化（係數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「與樣板的差異」，Assumed\">0.5</span>）。</li><li>國際業務約占淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「已知限制」\">58%</span>，日圓走勢直接影響換算後的營收與利益。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：FY2024 每股股利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified／Interested-party\">139.5</span> 圓；FY2025、FY2026（預定）無股利（可分配利潤為負）。</li><li>中期經營計畫更新（2026-09）：FY2027 國際成本削減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party\">500 億</span>圓以上、FY2028 總部費用 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party\">30%</span>、調整後營業利益率目標 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party\">16%</span>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Omnicom（OMC）</td><td>全球最大廣告集團（已併 Interpublic）；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/relmult_hist/peer_ps.d/20261218/dentsu.csv\">0.95 倍</span></td></tr><tr><td>Publicis（PUB）</td><td>第二大，IFRS、歐洲上市；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">1.41 倍</span></td></tr><tr><td>WPP</td><td>英國，國際業務組成與客戶流失問題最接近</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.33 倍</span></td></tr><tr><td>Havas</td><td>歐洲中型，2024 年自 Vivendi 分拆</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.60 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_dentsu.csv，Derived\">0.77 倍</span>，電通 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_dentsu.csv，Derived\">0.59 倍</span>（2026-12-18 現價、TTM 營收至 2026-09-30）。</li><li>博報堂 DY、Stagwell、S4 Capital 不在共用收盤檔，未列為同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>本專案未查</td><td>—</td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-17｜第三季決算：集團有機 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">3.7%</span>、第三季調整後營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">10.5%</span>（年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">4.5</span> 點）；全年有機成長指引下修為約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">1%</span></li><li>2026-09-17｜中期經營計畫更新：國際事業自行重組，FY2028 調整後營業利益率目標 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party\">16%</span></li><li>2026 第一季｜出售電通銀座大樓，利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">296 億</span>圓（一次性）</li><li>2026-02-13｜FY2025 決算：商譽減損 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">3,961 億</span>圓；FY2025、FY2026 無股利</li></ul>",
+    "需要觀察的事項": "<ul><li>日本有機成長能否回正｜日本貢獻調整後營業利益過半，第三季首次轉負<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 核心問題 (a)\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年決算</li><li>國際重組進度與 Americas 有機成長｜模型只取公司重組目標的一半<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README「國際出售、重組與一次性項目」\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年決算</li><li>實測 β 偏低｜β 是評等最敏感的輸入，取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 1\">1.0</span> 時評等降一級｜下次全批更新</li><li>AI 省下的工時有多少變成成本節省｜省下比例 cs 是第二承重輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 2\" aria-label=\"出處\">ⓘ</sup>｜半年報人事費率</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/dentsu/data/facts_dentsu.csv`；`software_ai/dentsu/README.md`；`software_ai/dentsu/data/research_dentsu.md`；`software_ai/data/relmult_hist/companies.d/dentsu.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/dentsu.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/dentsu/README.md 命題 1，判斷"
+    ],
+    "公司在做什麼": [
+     "本專案：data/facts_dentsu.csv，Verified",
+     "本專案：data/research_dentsu.md (1)(2)；facts_dentsu.csv，Verified",
+     "本專案：data/research_dentsu.md (2)",
+     "本專案：facts_dentsu.csv，Interested-party（公司計畫）"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_dentsu.csv，Verified",
+     "本專案：facts_dentsu.csv；4,956÷11,905（四分部合計），換算",
+     "本專案：同上，換算",
+     "本專案：facts_dentsu.csv，Verified",
+     "本專案：facts_dentsu.csv，Verified／Interested-party"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py 4324 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README「與樣板的差異」，Assumed",
+     "本專案：README「已知限制」"
+    ],
+    "管理層與經營風格": [
+     "本專案：facts_dentsu.csv，Verified／Interested-party",
+     "本專案：facts_dentsu.csv，Interested-party"
+    ],
+    "同業與競爭態勢": [
+     "本專案：data/relmult_hist/peer_ps.d/20261218/dentsu.csv",
+     "本專案：同上",
+     "本專案：data/facts_dentsu.csv，Derived",
+     "本專案：README 同業節"
+    ],
+    "近期重大事件": [
+     "本專案：facts_dentsu.csv，Interested-party（媒體轉載）",
+     "本專案：facts_dentsu.csv，Interested-party",
+     "本專案：facts_dentsu.csv，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：README 核心問題 (a)",
+     "本專案：README「國際出售、重組與一次性項目」",
+     "本專案：README 承重輸入 1",
+     "本專案：README 承重輸入 2"
     ]
    },
    "missing": []
@@ -15683,6 +16151,7 @@
   "1024.HK",
   "OMC",
   "PUB",
+  "4324",
   "BABA-EC",
   "BKNG",
   "SHOP",
@@ -15694,7 +16163,8 @@
   "3659",
   "7832",
   "NFLX",
-  "SPOT"
+  "SPOT",
+  "1357"
  ],
  "ue": {
   "file_name": "20261116_AI對軟體單位經濟_v0.1.xlsx",
@@ -16558,7 +17028,9 @@
   "S&P Global（SPGI）相對倍數庫註記：PSG 有效點 11 < 12；SPGI 2025-06-30：PS 缺（資料商未提供）；SPGI 2026-06-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
   "Veeva（VEEV）相對倍數庫註記：同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
   "Publicis（PUB）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
-  "Booking Holdings（BKNG）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
+  "Booking Holdings（BKNG）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）",
+  "電通 Dentsu（4324）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
+  "美圖（1357）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12"
  ],
  "sources": [
   {
@@ -16575,7 +17047,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261221_ADP個股模型_v0.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261221_ADP個股模型_v0.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261221_電通集團個股模型_v0.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -16587,7 +17059,7 @@
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，53 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，55 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,

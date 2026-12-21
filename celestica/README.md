@@ -106,7 +106,14 @@ bash celestica/make_v01.sh   # 再跑一次，核對也掃閱讀頁
 - 同業名單是否改為美股 EMS 為主：只用 Flex、Jabil 時加權 288.69（+18.4%），仍中立。預設維持 5 家。
 - 是否另外建立「EMS／ODM」自算 β 組。
 
-## 整合待辦
+## 整合（2026-12-21 完成）
+
+- AI 算力地圖 v0.6.87 新增 CLS（伺服器組裝；次產業內優先序 7；公司重要性 2、市場位置 4，依優先序換算，標 [判斷]）；`universe_ai_semis_v0.2.7.csv`、`judgement.csv`、`model_status.csv`、`prices.csv`、`extract_models.py` SEMIS_V2、公司檔案 `markets/invest_map/profiles/CLS.md`；`tools/target_summary/universe.csv`、`peers.csv`。實體 AI 地圖、AI 軟體地圖不列。
+- 閱讀頁清單加一列（主圖 AI 算力地圖）；`tools/drive_sync/manifest.csv` 加 `celestica/dist`；`ai-semis-build.yml` 觸發路徑與重建比對 targets 加 `celestica`（`alt_run.py` 的建檔指令改由此讀）。
+- 每週換價：同 Amphenol，由 `tools/weekly_px/run_buyers.sh` 重建（快照 `sens_celestica.py`，之後 `tools/coord/alt_run.py celestica` 重跑兩讀數快照 → `make_v01.sh`）；PR 試跑範圍（`preflight_scope.py`）加 `celestica`。CLS、FLEX、JBL、2317.TW、2382.TW、6669.TW 原已在抓價清單。
+- 兩讀數：`siliconomics/builder/seed/coord_meta_v0.20.json` 的 `hardware_companies` 與 `depends_on_years`（CY2026–CY2029，同其他硬體個股）加 `celestica`，重匯 `siliconomics/data/baseline_status.json`；`tools/baseline_coordination/check.py` 0 項不符（第 6 項：成品 HTML 含「對帳中」「兩讀數目標價」）。Siliconomics 閱讀頁（`tools/nomics_pages`）的硬體個股家數 62 → 63 隨之重產。
+
+以下為建置者原列的整合待辦（保留紀錄）：
 
 以下共用檔本輪沒有修改，由整合者加入：
 

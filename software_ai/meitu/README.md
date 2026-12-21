@@ -133,3 +133,5 @@ DCF 目標價為現價 1.90 倍（界線 0.25–4 倍，未觸發）；DCF 企�
 4. 共用工具與資料（本版已在分支內新增，整合時一併合入）：`software_ai/data/tools/relmult_hist.py` FX_CONV 加 MEITU 一列；`software_ai/data/relmult_hist/` 下 `raw/MEITU.txt`、`MEITU.csv`、`companies.d/meitu.json`、`peer_ps.d/20261218/meitu.csv`、`out/meitu.json`、`out/peer_ps_20261218_meitu.json`。
 5. 閱讀頁產生器 `markets/stock_pages/src/stocklib.py` 的 REPO 寫死主目錄路徑；本版在暫存複本中把 REPO 指到工作目錄產生 `site/meitu.html` 與 `ledger/meitu.json`，未改共用程式。整合後在主目錄重跑 `python3 markets/stock_pages/src/pai.py meitu markets/stock_pages/site/meitu.html markets/stock_pages/ledger/meitu.json` 即可。
 6. 給 AI供應鏈 的 AI 需求端證據（README 頁 A47）：待依共用規則經交流送出。
+
+整合狀態（2026-12-21）：上列 1–5 已接上——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（收盤檔補 MEITU〔1357.HK〕一列、同業基本資料補 MEITU 一列，取自 `peer_ps.d/20261218/meitu.csv`；`facts_meitu.py` 因此改讀每週收盤檔，2026-12-18 重建數值逐格不變，只換 In、Q 頁現價出處文字；`pai_cfg/meitu.py` 刪 `px_src`、`px_foot`，閱讀頁在主目錄重出，只差現價出處文字）、軟體地圖掛既有 1357 列（重要性 3、市場位置 2 不變，依據加註「個股模型在本圖」）與公司檔案 `software_ai/map/profiles/1357.md`、共用 relmult 檔（全批重跑後其他公司 out/*.json 數值不變）。第 6 項（給 AI供應鏈 的需求端證據）未處理：需經交流送出，不屬本次整合。

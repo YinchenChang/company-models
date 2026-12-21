@@ -61,6 +61,10 @@
    "make": "make_datadog.sh",
    "code": "DDOG"
   },
+  "dentsu": {
+   "make": "make_v01.sh",
+   "code": "DENTSU"
+  },
   "fortinet": {
    "make": "make_fortinet.sh",
    "code": "FTNT"
@@ -88,6 +92,10 @@
   "lycorp": {
    "make": "make_lycorp.sh",
    "code": "LYCORP"
+  },
+  "meitu": {
+   "make": "make_v01.sh",
+   "code": "MEITU"
   },
   "meituan": {
    "make": "make_v01.sh",
