@@ -32,8 +32,12 @@ for _key, _v, _lab in (("cm_adj:ps_read", rm.get("RM_PRE_MED"), "Comparable 倍�
                        ("cm_adj:own_rel", rm.get("OWN_REL"), "Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位")):
     if _v:
         cases.append(dict(key=_key, side="相對倍數", label=_lab, setting=f"cm_adj＝{_v:.4g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _v)]))
-# β 改用同業類比（Omnicom 0.69、Publicis 0.64 的中位 0.665；本公司兩來源 0.35／0.14 偏低）
-cases.append(dict(key="beta_raw:peer", side="對照", label="β 改用同業類比（Omnicom 0.69、Publicis 0.64 的平均 0.665；Blume 後 0.78）", setting="beta_raw＝0.665（基準 %g）" % base["beta_raw"], sets=[("beta_raw", 0.665)]))
+# β 改用同業類比：四家同業（OMC 0.69、PUB 0.64、WPP 0.74、HAVAS 1.03〔上市未滿 5 年〕）原始 β 中位（In 頁 beta_peer）；本公司兩來源 0.35／0.14 偏低
+_bp = base["beta_peer"]
+cases.append(dict(key="beta_raw:peer", side="對照", label="β 改用四家同業中位（OMC 0.69、PUB 0.64、WPP 0.74、Havas 1.03〔上市未滿 5 年〕；原始 %.3f，Blume 後 %.3f）" % (_bp, 0.67 * _bp + 0.33), setting="beta_raw＝%g（基準 %g）" % (_bp, base["beta_raw"]), sets=[("beta_raw", _bp)]))
+# 組合：同業 β＋相對倍數用實測讀數（PS 參考讀數）
+if rm.get("RM_PRE_MED"):
+    cases.append(dict(key="joint:beta_peer+cm_read", side="組合", label="組合：β 改用四家同業中位且相對倍數改用 PS 參考讀數（實測 %.2f）" % rm["RM_PRE_MED"], setting="beta_raw＝%g；cm_adj＝%.4g" % (_bp, rm["RM_PRE_MED"]), sets=[("beta_raw", _bp), ("cm_adj", rm["RM_PRE_MED"])]))
 if "ps_use_db" in IR:
     cases.append(dict(key="ps_use_db:db_quarter", side="同業 P/S", label="同業 P/S＝資料庫最近一季中位（2026-06-30，對照）", setting="ps_use_db＝1（ps_med_db＝%g）" % base["ps_med_db"], sets=[("ps_use_db", 1)]))
 # 聯動與模型路由（原則第 44 條）
@@ -116,6 +120,18 @@ for it in range(6):
     if abs(tp - px) < 0.05: break
     s2 = (tp - base_tp) / (x - e) if x != e else slope
     x = e + (px - base_tp) / s2
+# ---- β 評等分界：加權上檔恰為 +50%（強力買進／買進分界）所需的 beta_raw（整本重算割線法）
+tgt = 1.5 * px
+bh = [(base["beta_raw"], base_tp)] + [(c["sets"][0][1], res[i][0]) for i, c in enumerate(cases) if c["key"] == "beta_raw" and c["side"] == "高"]
+(xa, ya), (xb, yb) = bh[0], bh[-1]
+bhist = []
+for it in range(8):
+    xn = xb + (tgt - yb) * (xb - xa) / (yb - ya)
+    tp, _, _ = run(f"bbe{it}", [("beta_raw", xn)], os.path.join(WD, "lo0"))
+    bhist.append((xn, tp)); xa, ya, xb, yb = xb, yb, xn, tp
+    if abs(tp - tgt) < 0.05: break
+beta_be = {"raw": bhist[-1][0], "blume": 0.67 * bhist[-1][0] + 0.33, "tp": bhist[-1][1], "target_tp": tgt, "converged": abs(bhist[-1][1] - tgt) < 0.5, "history": bhist}
+d_ = json.load(open(OUT, encoding="utf-8")); d_["beta_be"] = beta_be; json.dump(d_, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 label = openpyxl.load_workbook(RAW)["In"].cell(IR[dom], 2).value
 ok = abs(hist[-1][1] - px) < 0.5
 rng = [v for v in (openpyxl.load_workbook(RAW)["In"].cell(IR[dom], 4).value, openpyxl.load_workbook(RAW)["In"].cell(IR[dom], 6).value) if v is not None]
