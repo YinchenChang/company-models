@@ -74,7 +74,7 @@ Veeva 是生技醫藥產業的垂直雲：商業端（CRM、資料雲、Crossix�
 ## (7a) 市場輸入（2026-12-21 建置時讀共用資料檔）
 | 項目 | 數值 | 來源檔 |
 |---|---|---|
-| 現價 | 270.53（2026-12-18） | markets/invest_map/data/closes_extra_20261221_b2.csv |
+| 現價 | 270.53（2026-12-18） | software_ai/data/px/closes_20261218.csv |
 | 無風險利率 | 4.98%（2026-12-18） | 美國財政部 10 年期（In 頁 rf） |
 | 同業中位 P/S（8 家） | 4.54（2026-12-18；逾期 1 家） | data/relmult_hist/out/peer_ps_20261218_veeva.json |
 | 相對倍數 geo_base | 1.9647（方法 v2） | data/relmult_hist/out/veeva.json |

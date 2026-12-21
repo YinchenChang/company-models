@@ -1,6 +1,6 @@
 # Netflix（NFLX）個股模型 v0.1
 
-資料截止 2026-12-21（最新財報 Q3'26，2026-10-20 發布；Q4'26 預計 2027-01 公布）。成品日 2026-12-21。現價 2026-12-18 收盤 61.53 美元（NFLX，Yahoo Finance，本批收盤檔 `markets/invest_map/data/closes_extra_20261221_b2.csv`，單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬美元，US GAAP；**會計年度＝曆年**，FY2026E＝前三季實績＋第四季預測。2025-11 已 10 比 1 分割，股數與每股值均為分割後。公開 repo，不含私人情境。
+資料截止 2026-12-21（最新財報 Q3'26，2026-10-20 發布；Q4'26 預計 2027-01 公布）。成品日 2026-12-21。現價 2026-12-18 收盤 61.53 美元（NFLX，Yahoo Finance，每週換價收盤檔 `software_ai/data/px/closes_20261218.csv`；該列與本批收盤檔 `markets/invest_map/data/closes_extra_20261221_b2.csv` 同值，單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬美元，US GAAP；**會計年度＝曆年**，FY2026E＝前三季實績＋第四季預測。2025-11 已 10 比 1 分割，股數與每股值均為分割後。公開 repo，不含私人情境。
 
 - 成品：`dist/20261221_Netflix個股模型_v0.1.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/netflix.html`（登錄清單 `markets/stock_pages/ledger/netflix.json`）。
 - 建置：`SENS=1 JOBS=4 bash software_ai/netflix/make_v01.sh`（不加 `SENS=1` 沿用 `data/sens_v01_20261221.json`；`WD` 指定工作目錄，預設 `/tmp/netflix_wd`）。資料是 CSV：`data/inputs/in.csv` 一個輸入一列，`data/facts_netflix.csv` 是事實總帳；xlsx 只是成品。
@@ -107,7 +107,7 @@
 ## 目錄與建置
 - `build_netflix.py` 建模型；`facts_netflix.py` 事實總帳（寫出 `data/facts_netflix.csv`；建置時讀共用市場輸入，不寫死）；`sens_netflix.py` 逐案重算敏感度並反解；`gen_html_json.py` 產 `html.json`；`check_netflix.py` 專屬核對（無錯誤值、地區與 Hist 對帳、AI 淨效果三情境分化、權重、落差分解、終值自洽、合理性關卡診斷、成品值＝程式值〔`tools/textdb/engine.py` 逐格重算〕、無私人情境字樣）；`segments.json` 地區對帳設定。
 - `data/`：研究包 `research_netflix.md`、`facts_netflix.csv`、輸入表 `inputs/in.csv`（寫死的輸入由此擁有；改輸入請改這裡，或刪除後以 `TEXTDB_INPUTS_EXPORT=1` 重新匯出）、敏感度結果 `sens_v01_20261221.json`。
-- 共用位置（只讀）：`markets/invest_map/data/closes_extra_20261221_b2.csv`（NFLX 與同業收盤）、`software_ai/data/market_params_20261218.json`、`software_ai/data/relmult_hist/out/netflix.json`、`out/peer_ps_20261218_netflix.json`。
+- 共用位置（只讀）：`software_ai/data/px/closes_<日>.csv`（NFLX 與同業收盤；2026-12-21 接上每週換價前讀 `markets/invest_map/data/closes_extra_20261221_b2.csv`）、`software_ai/data/market_params_20261218.json`、`software_ai/data/relmult_hist/out/netflix.json`、`out/peer_ps_20261218_netflix.json`。
 - 重算由 `tools/textdb/bin/soffice`（`tools/textdb/recalc.py`）執行；設 `USE_LO=1` 改用 LibreOffice。本版 make 全部步驟通過：重算錯誤 0、G11-8、專屬核對、In 版面（情境專屬 18 列）、敏感度覆蓋（50 鍵、豁免 0）、地區對帳（4 分部、8 子列、2 核對列）、收支關卡評等、HTML 三項、治理、Excel 名稱、輸入對成品、engine 2,431 格一致。另以 LibreOffice 7 實際重算同一份原始檔：錯誤 0 格，3,286 個數值格與成品逐格相同。
 - 閱讀頁：`markets/stock_pages/src/pai_cfg/netflix.py`（通用產生程式 `pai.py` 的設定檔；`pai.py` 未改）。產生方式：在 repo 根目錄 `python3 markets/stock_pages/src/pai.py netflix markets/stock_pages/site/netflix.html markets/stock_pages/ledger/netflix.json`（`stocklib.py` 的 REPO 指向 company-models 主目錄；本版在工作目錄產生時以包裝程式把 REPO 改指工作目錄，`stocklib.py` 未改）。
 
@@ -130,3 +130,5 @@
    |---|---|---|---|---|---|
    | NFLX | 內容、串流與 IP（CNT） | 1 | 1 | 全球串流影音龍頭（2025 年營收 452 億美元、付費會員超過 3.25 億）；AI 方向分歧：GenAI 降低製作成本，但短影音與 AI 內容分走使用時間 | [判斷] |
 4. （選做）`software_ai/data/tools/relmult_hist.py` 的換匯表加 SPOT（歐元報表）。
+
+整合狀態（2026-12-21）：上列 1–3 已接上——閱讀頁清單（主圖 AI 軟體地圖；圖 6 以設定 `seg_skip_empty=True` 不畫 FY2023A，共用 `pai.py` 加這個預設關閉的選項，其他頁不變）、每週換價 `targets.json`（收盤檔代號用 `NFLX` 而非建議的 `NETFLIX`：同業 P/S 批次以 `relmult_hist/companies.d/netflix.json` 的代號 NFLX 找收盤，同一個 Yahoo 代號不重複列；`facts_netflix.py` 改讀 NFLX 列）、軟體地圖掛既有 NFLX 列（重要性 1、市場位置 1 不變）。收盤檔與同業基本資料檔補 NFLX、DIS、SPOT 三列（每週換價的同業 P/S 批次需要）。第 4 項（SPOT 換匯表）未做。

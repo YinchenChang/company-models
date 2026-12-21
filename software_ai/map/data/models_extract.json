@@ -7406,6 +7406,525 @@
     "gaps": [],
     "groups": []
    }
+  },
+  "NFLX": {
+   "folder": "netflix",
+   "ticker": "NFLX",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.html",
+    "name": "20261221_Netflix個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "Netflix個股模型"
+   },
+   "xlsx": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "Netflix個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 61.53,
+    "cell": "Val!B9",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 56.3810107904879,
+    "cell": "Val!B6",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 103.672592885789,
+    "cell": "Val!B7",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 80.0268018381383,
+    "cell": "Val!B8",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.300614364344844,
+    "cell": "Val!B11",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "買進",
+    "cell": "Val!B14",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "買進",
+    "cell": "Val!B17",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 76644.8766340302,
+     "cell": "Val!B15",
+     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬美元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     83.591285364584,
+     80.3648096456389,
+     75.7863026966911
+    ],
+    "cells": [
+     "Val!B96",
+     "Val!B97",
+     "Val!B98"
+    ],
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 58.3828409727866,
+    "cell": "Recon!B34",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     1629.67383370909,
+     -3099.79789757472,
+     -11056.3208505053
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!C104",
+     "Val!D104"
+    ],
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（營業利益層：留存的 AI 內容成本節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬美元）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A78",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/netflix.json",
+    "generated": "2026-12-21",
+    "ccy": "USD",
+    "peers": [
+     "DIS",
+     "SPOT",
+     "GOOGL",
+     "META",
+     "TTWO"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.4269444444444443,
+    "psg_reading": 2.718253918479757,
+    "geo_base": 1.9694662544872483,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.9049472662112372,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.9964609160535884,
+     "high": 5.762513948919036,
+     "ps_only": 1.4269444444444443,
+     "psg_only": 2.718253918479757,
+     "ps_low": 0.6830601092896175,
+     "ps_high": 1.7845953002610966,
+     "psg_low": 1.4536558989735302,
+     "psg_high": 18.607337476809533
+    },
+    "gaps": [],
+    "groups": []
+   }
+  },
+  "SPGI": {
+   "folder": "spgi",
+   "ticker": "SPGI",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.html",
+    "name": "20261221_SPGlobal個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "SPGlobal個股模型"
+   },
+   "xlsx": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "SPGlobal個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 461.329987,
+    "cell": "Val!B5",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "現價（US$）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 247.220562668578,
+    "cell": "Val!B8",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；US$）"
+   },
+   "comp": {
+    "value": 488.34596448599,
+    "cell": "Val!B9",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
+   },
+   "tp": {
+    "value": 367.783263577284,
+    "cell": "Val!B10",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；US$）"
+   },
+   "upside": {
+    "value": -0.202776160359843,
+    "cell": "Val!B11",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "估值評等（依上檔空間五級；未套收支關卡）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B16",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 26538.2423225662,
+     "cell": "Val!B14",
+     "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用（情境 B 收支合計；US$M）"
+    },
+    "abc": {
+     "values": [
+      26819.1094475178,
+      26538.2423225662,
+      25996.7825782384
+     ],
+     "cells": [
+      "Val!C13",
+      "Val!D13",
+      "Val!E13"
+     ],
+     "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+     "label": "收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利 合計；US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2026–FY2030 FCFF 扣稅後利息與股利合計為正）",
+     "cell": "Val!B15",
+     "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    }
+   },
+   "scen": {
+    "values": [
+     373.169082690617,
+     368.776779515778,
+     360.410412586962
+    ],
+    "cells": [
+     "Val!C56",
+     "Val!D56",
+     "Val!E56"
+    ],
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
+   },
+   "sbc_dcf": {
+    "value": 256.348216868434,
+    "cell": "Val!B91",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     66.4683398997998,
+     -575.021142988473,
+     -1806.80163549089
+    ],
+    "cells": [
+     "Val!C106",
+     "Val!D106",
+     "Val!E106"
+    ],
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "AI 淨效果 FY2032E（US$M；增量 − 侵蝕 − 推論成本；情境 A／B／C）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A72",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）｜比例｜Derived｜9M 2026 127÷11,074＝1.15%（Q3 2026 10-Q Note 7）；FY2025 含 Mobility 236÷15,336＝1.54%（10-K）；遠低於 G13 門檻 15%"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/spgi.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "MCO",
+     "MSCI",
+     "ICE",
+     "LSEG",
+     "FDS",
+     "VRSK"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.0865733114684124,
+    "psg_reading": 0.6744353309452386,
+    "geo_base": 1.0865733114684124,
+    "base_source": "只有 PS（PSG 讀數無法計：PSG 有效點不足 12）",
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 18,
+     "psg": 11,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": false
+    },
+    "sens": {
+     "low": 0.8928571428571429,
+     "high": 1.6035156250000002,
+     "ps_only": 1.0865733114684124,
+     "psg_only": null
+    },
+    "gaps": [
+     "PSG 有效點 11 < 12",
+     "SPGI 2025-06-30：PS 缺（資料商未提供）",
+     "SPGI 2026-06-30：PS 缺（資料商未提供）",
+     "同業 VRSK 2021-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2022-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
+     "同業 VRSK 2024-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "groups": []
+   }
+  },
+  "VEEV": {
+   "folder": "veeva",
+   "ticker": "VEEV",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.html",
+    "name": "20261221_Veeva個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "Veeva個股模型"
+   },
+   "xlsx": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "Veeva個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 270.529999,
+    "cell": "Val!B9",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "現價",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 158.179868486775,
+    "cell": "Val!B6",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 217.299677572536,
+    "cell": "Val!B7",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
+   },
+   "tp": {
+    "value": 187.739773029655,
+    "cell": "Val!B8",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.306029742639908,
+    "cell": "Val!B11",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "放空",
+    "cell": "Val!B15",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間；五級）"
+   },
+   "rec": {
+    "value": "放空",
+    "cell": "Val!B18",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 10314.3940867488,
+     "cell": "Val!B16",
+     "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
+    },
+    "abc": {
+     "values": [
+      10566.9900829477,
+      10314.3940867488,
+      9987.99320982628
+     ],
+     "cells": [
+      "Val!B20",
+      "Val!C20",
+      "Val!D20"
+     ],
+     "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+     "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+     "cell": "Val!B17",
+     "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    }
+   },
+   "scen": {
+    "values": [
+     192.96694259576,
+     188.044538098902,
+     181.903073325057
+    ],
+    "cells": [
+     "Val!B25",
+     "Val!C25",
+     "Val!D25"
+    ],
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
+   },
+   "sbc_dcf": {
+    "value": 198.173501341205,
+    "cell": "Val!B33",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     131.953688287693,
+     -135.735244202382,
+     -467.727952719923
+    ],
+    "cells": [
+     "Thesis!K44",
+     "Thesis!K82",
+     "Thesis!K120"
+    ],
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（US$M）＝AI 加價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A113",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/veeva.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "CRM",
+     "IQV",
+     "WDAY",
+     "NOW",
+     "TRI",
+     "RELX",
+     "WKL",
+     "VRSK"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.8310214375788147,
+    "psg_reading": 2.1081989221129187,
+    "geo_base": 1.9647283326376968,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.15137861242117379,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 1.3386933060418809,
+     "high": 2.9653439041907723,
+     "ps_only": 1.8310214375788147,
+     "psg_only": 2.1081989221129187,
+     "ps_low": 1.379679144385027,
+     "ps_high": 2.7680000000000002,
+     "psg_low": 1.2989250253834521,
+     "psg_high": 3.1767573952750627
+    },
+    "gaps": [
+     "同業 TRI 2021-12-31：PS 缺（資料商未提供）",
+     "同業 TRI 2022-03-31：PS 缺（資料商未提供）",
+     "同業 TRI 2022-06-30：PS 缺（資料商未提供）",
+     "同業 TRI 2022-09-30：PS 缺（資料商未提供）",
+     "同業 VRSK 2021-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2022-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
+     "同業 VRSK 2024-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "groups": []
+   }
   }
  },
  "unit_econ": {

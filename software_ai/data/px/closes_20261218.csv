@@ -125,3 +125,11 @@ FX_AUDUSD,AUDUSD=X,USD per AUD,2026-12-18,0.6446,Yahoo Finance 日線收盤（�
 AMZN,AMZN,USD,2026-12-18,264.380005,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 同日列；2026-12-21 阿里巴巴、拼多多模型接上每週換價補列）,阿里巴巴同業
 SE,SE,USD,2026-12-18,74.940002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 同日列；2026-12-21 阿里巴巴、拼多多模型接上每週換價補列）,拼多多同業；美國 ADS（1 ADS＝1 股）
 MELI,MELI,USD,2026-12-18,1456.640015,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 同日列；2026-12-21 阿里巴巴、拼多多模型接上每週換價補列）,拼多多同業
+NFLX,NFLX,USD,2026-12-18,61.53,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv NFLX 2026-12-18 列 61.529999，取至跳動單位 0.01（與模型建置時寫入值相同）；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,Netflix 本公司
+DIS,DIS,USD,2026-12-18,129.119995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,Netflix 同業
+SPOT,SPOT,USD,2026-12-18,598.789978,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,Netflix 同業；美國掛牌普通股
+MSCI,MSCI,USD,2026-12-18,635.789978,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,S&P Global 同業
+ICE,ICE,USD,2026-12-18,176.309998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,S&P Global 同業
+LSEG,LSEG.L,GBp,2026-12-18,10615.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,"S&P Global 同業；倫敦普通股，收盤單位便士 GBp（10,615 便士＝106.15 英鎊）"
+VEEV,VEEV,USD,2026-12-18,270.529999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,Veeva 本公司
+IQV,IQV,USD,2026-12-18,268.910004,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,Veeva 同業
