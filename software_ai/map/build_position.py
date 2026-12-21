@@ -202,7 +202,7 @@ add("4751", "CyberAgent", "日", A, "ADS", 2, 3, "日本網路廣告代理龍頭
 # AGY
 add("PUB", "Publicis", "歐（法）", US, "AGY", 1, 1, "廣告集團中數據與科技轉型最深；個股模型在本圖（software_ai/publicis）", ai="分歧")
 add("OMC", "Omnicom（含 IPG）", "美", US, "AGY", 1, 1, "2025-11 完成併購 IPG，全球最大廣告集團", ai="侵蝕")
-add("4324", "電通 Dentsu", "日", A, "AGY", 2, 2, "日本最大廣告代理；2026-02 放棄出售海外業務、自行整頓", ai="侵蝕")
+add("4324", "電通 Dentsu", "日", A, "AGY", 2, 2, "日本最大廣告代理；2026-02 放棄出售海外業務、自行整頓；個股模型在本圖（software_ai/dentsu）", ai="侵蝕")
 # ECM
 add("AMZN-EC", "Amazon（零售與廣告）", "美", US, "ECM", 1, 1, "全球電商龍頭；整家公司模型在 AI供應鏈", ai="分歧", mapown=X)
 add("BABA-EC", "阿里巴巴（淘天）", "港／美", A, "ECM", 1, 1, "中國電商龍頭；整家公司模型在本圖（software_ai/alibaba）", ai="分歧")
@@ -226,7 +226,7 @@ add("ANYSPHERE", "Anysphere（Cursor）", "未上市", PV, "AIN", 2, 1, "AI 寫�
 add("PERPLEXITY", "Perplexity", "未上市", PV, "AIN", 3, 2, "AI 搜尋；直接分流搜尋廣告", "[Interested-party：媒體]", "受益")
 add("HARVEY", "Harvey", "未上市", PV, "AIN", 3, 2, "法律 AI；VRT 的替代方", "[Interested-party：媒體]", "受益")
 add("SIERRA", "Sierra", "未上市", PV, "AIN", 3, 2, "客服代理、按成果計價；CRM 的替代方", "[Interested-party：媒體]", "受益")
-add("1357", "美圖", "港", A, "AIN", 3, 2, "AI 修圖訂閱（亞太少數已獲利 AI 應用）", ai="受益")
+add("1357", "美圖", "港", A, "AIN", 3, 2, "AI 修圖訂閱（亞太少數已獲利 AI 應用）；個股模型在本圖（software_ai/meitu）", ai="受益")
 
 wsc = wb.create_sheet("個股地位")
 hdr2 = ["代號", "公司", "市場", "亞太掛牌", "層級", "次產業代碼", "次產業", "公司重要性（1–3）", "市場位置（1–4）",

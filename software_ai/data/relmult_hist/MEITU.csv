@@ -1,0 +1,11 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增（CNY 報表幣別；方法 v2）,PS,PSG,幣別,來源,擷取日,標記,季末匯率（1 HKD＝? CNY；fx/）,TTM 營收（百萬 CNY；季末匯率換回）
+2021-12-31,2021-12-31,6746.0,2039.1,,3.31,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：視窗起點前 4 季，無基期,0.817042,1666.0
+2022-06-30,2022-06-30,4589.0,2145.4,,2.14,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：視窗起點前 4 季，無基期,0.853566,1831.2
+2022-12-31,2022-12-31,6087.0,2358.6,,2.58,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：視窗起點前 4 季，無基期,0.884086,2085.2
+2023-06-30,2023-06-30,13162.0,2566.6,,5.13,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：視窗起點前 4 季，無基期,0.925347,2375.0
+2023-12-31,2023-12-31,16120.0,2966.0,,5.43,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：前 4 季日期不連續,0.908973,2696.0
+2024-06-30,2024-06-30,11973.0,3283.5,,3.65,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：前 4 季日期不連續,0.930702,3056.0
+2024-12-31,2024-12-31,13530.0,3188.3,,4.24,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：前 4 季日期不連續,0.939699,2996.0
+2025-06-30,2025-06-30,41233.0,3676.7,,11.21,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：前 4 季日期不連續,0.912572,3355.3
+2025-12-31,2025-12-31,32103.0,4294.8,,7.47,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：前 4 季日期不連續,0.898475,3858.7
+2026-06-30,2026-06-30,16980.0,4922.0,,3.45,,HKD,（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-12-21 ; 'Current' 2026-12-18 snapshot excluded,年增：前 4 季日期不連續,0.865226,4258.7

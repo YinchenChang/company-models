@@ -72,7 +72,8 @@
   "gce",
   "intc",
   "gfs",
-  "tel"
+  "tel",
+  "celestica"
  ],
  "depends_on_years": {
   "nvidia": [
@@ -446,6 +447,12 @@
    "2027",
    "2028",
    "2029"
+  ],
+  "celestica": [
+   "2026",
+   "2027",
+   "2028",
+   "2029"
   ]
  },
  "c0": {
@@ -468,5 +475,6 @@
    "alchip_ub": "Drive 02-AI供應鏈/對帳/20261116_對帳單_世芯_Trainium營收上限對Siliconomics.md"
   }
  },
- "_note_new5": "2026-11-17：hardware_companies 加入 intc、gfs、tel（新增五家）；vrt、abb 為機房設施供應商，讀 Wattonomics 廠房拆分，不列入（電力與機房範圍定案，docs/plan/電力與機房範圍定案_20261117.md）。"
+ "_note_new5": "2026-11-17：hardware_companies 加入 intc、gfs、tel（新增五家）；vrt、abb 為機房設施供應商，讀 Wattonomics 廠房拆分，不列入（電力與機房範圍定案，docs/plan/電力與機房範圍定案_20261117.md）。",
+ "_note_new6": "2026-12-21：hardware_companies 與 depends_on_years 加入 celestica（Celestica 個股模型 v0.1；Coord 頁並列兩讀數，估值讀 Siliconomics CY2026–CY2029 的 AI IT 資本支出與 ASIC 出貨顆數，同其他硬體個股填四年）。"
 }

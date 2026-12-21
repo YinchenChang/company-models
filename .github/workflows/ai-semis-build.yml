@@ -77,6 +77,7 @@ on:
       - 'wus/**'
       - 'qualcomm/**'
       - 'amphenol/**'
+      - 'celestica/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -169,6 +170,7 @@ on:
       - 'wus/**'
       - 'qualcomm/**'
       - 'amphenol/**'
+      - 'celestica/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -265,6 +267,7 @@ jobs:
             "wus|python3 wus/build_wus.py|wus/dist"
             "qualcomm|python3 qualcomm/build_qualcomm.py --sens qualcomm/data/sens_v01.json|qualcomm/dist"
             "amphenol|python3 amphenol/build_amphenol.py --sens amphenol/data/sens_v01.json|amphenol/dist"
+            "celestica|python3 celestica/build_celestica.py --sens celestica/data/sens_v01.json|celestica/dist"
             "unimicron|python3 unimicron/build_unimicron.py|unimicron/dist"
             "ajinomoto|python3 ajinomoto/build_ajinomoto.py|ajinomoto/dist"
             "kinsus|python3 kinsus/build_kinsus.py|kinsus/dist"
