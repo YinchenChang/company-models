@@ -2,6 +2,7 @@
 ACN,ACN,USD,2026-12-18,222.149994,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
 ADBE,ADBE,USD,2026-12-18,205.089996,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
 ADSK,ADSK,USD,2026-12-18,222.759995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
+ALIBABA,9988.HK,HKD,2026-12-18,81.45,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 9988.HK 2026-12-18 列 81.449997，取至港股跳動單位 0.05；2026-12-21 阿里巴巴模型接上每週換價補列）,港股普通股；ADS（BABA）1 ADS＝8 股
 APP,APP,USD,2026-12-18,491.709991,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
 BAH,BAH,USD,2026-12-18,107.099998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
 BANDAINAMCO,7832.T,JPY,2026-12-18,7162.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
@@ -121,3 +122,6 @@ FX_USDCAD,CAD=X,CAD per USD,2026-12-18,1.44382,Yahoo Finance 日線收盤（未�
 FX_USDINR,INR=X,INR per USD,2026-12-18,92.295097,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,匯率
 FX_GBPUSD,GBPUSD=X,USD per GBP,2026-12-18,1.27923,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,匯率
 FX_AUDUSD,AUDUSD=X,USD per AUD,2026-12-18,0.6446,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,匯率
+AMZN,AMZN,USD,2026-12-18,264.380005,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 同日列；2026-12-21 阿里巴巴、拼多多模型接上每週換價補列）,阿里巴巴同業
+SE,SE,USD,2026-12-18,74.940002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 同日列；2026-12-21 阿里巴巴、拼多多模型接上每週換價補列）,拼多多同業；美國 ADS（1 ADS＝1 股）
+MELI,MELI,USD,2026-12-18,1456.640015,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 同日列；2026-12-21 阿里巴巴、拼多多模型接上每週換價補列）,拼多多同業

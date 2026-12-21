@@ -34,7 +34,7 @@ if os.path.exists(_of):
     import csv as _csv
     OBS = {r["map_ticker"]: f"觀察名單（{r['since']} 起停止每週換價與季報滾入；價格停在 {r['map_close_date']} 收盤）"
            for r in _csv.DictReader(open(_of, encoding="utf-8")) if r["map"] == "實體 AI 地圖"}
-CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
+CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317", "QCOM": "QCOM"}   # QCOM：2026-12-21 起讀 AI 算力地圖的 qualcomm/ 模型
 
 
 def model_files():

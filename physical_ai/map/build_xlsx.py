@@ -12,7 +12,7 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VERSION = "v0.8.10"
+VERSION = "v0.8.11"
 DATE = "20261221"
 OUT = os.path.join(HERE, "dist", f"{DATE}_實體AI地圖_資料_{VERSION}.xlsx")
 YEL = PatternFill("solid", fgColor="FFF2CC")
@@ -135,7 +135,7 @@ OWN.update({
 })
 SEGM = {"WAYMO": ("waymo", "*.xlsx"), "TSLA-RT": ("tesla_robotaxi", "*.xlsx")}
 # 跨圖：產業地位代號 → 算力地圖代號
-CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
+CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317", "QCOM": "QCOM"}   # QCOM：2026-12-21 起讀 AI 算力地圖的 qualcomm/ 模型
 CCY_B5 = {"6758": "JPY", "BIDU": "USD", "1211": "HKD", "005380": "KRW", "300750": "CNY", "000333": "CNY", "6902": "JPY", "1810": "HKD", "002475": "CNY", "6752": "JPY", "UBER": "USD"}
 TP_PATS = [r"^目標價（DCF 與", r"^加權目標價"]
 GATE_PATS = [r"^入不敷出判定用"]
