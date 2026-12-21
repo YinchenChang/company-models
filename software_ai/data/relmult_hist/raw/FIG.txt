@@ -1,0 +1,6 @@
+# FIG USD millions; FY Dec; IPO 2025-07, first quarter with data 2025-09-30; source https://stockanalysis.com/stocks/fig/financials/ratios/?period=quarterly ; fetched 2026-12-21 ; 'Current' 2026-12-18 snapshot (7,885, 5.64) excluded ; added 2026-12-21 for Autodesk model
+2026-09-30,11204,8.01
+2026-06-30,9558,7.46
+2026-03-31,11029,9.50
+2025-12-31,18520,17.54
+2025-09-30,25405,26.22
