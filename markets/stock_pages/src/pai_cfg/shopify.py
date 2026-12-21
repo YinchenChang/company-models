@@ -8,7 +8,6 @@ C = dict(
     mu="百萬美元",
     gaap="US GAAP（美元；Class A 與 Class B 普通股合計）",
     fy="會計年度＝曆年（FY2026＝2026 年 1 月至 12 月；FY2026E＝前三季實績＋第四季預測）。",
-    px_src="Yahoo Finance 日線收盤（markets/invest_map/data/closes_extra_20261221_b2.csv；本檔尚未接上 AI 軟體地圖每週換價）",
     lede=lambda K: ("評等{rate}：加權目標價 {tp} 美元（{up}），兩個算法都在現價之下。"
                     "現金流折現 {dcf} 美元（{up_dcf}），同業比較 {cmp} 美元（{up_cmp}）。"
                     "營運不差（營收年增三成、自由現金流率約兩成、無負債），問題在價格：現行 P/S 約為同業中位的 8.7 倍，高於自身歷史最高的相對倍數。").format(**K.V),

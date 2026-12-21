@@ -1,6 +1,6 @@
 # Shopify（SHOP）個股模型 v0.1
 
-資料截止 2026-12-21（最新財報 Q3'26，2026-11-03 發布；Q4'26 預計 2027-02 公布）。成品日 2026-12-21。現價 2026-12-18 收盤 165.71 美元（SHOP，Yahoo Finance，本批收盤檔 `markets/invest_map/data/closes_extra_20261221_b2.csv`；尚未接上 AI 軟體地圖每週換價，單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬美元，US GAAP；**會計年度＝曆年**，FY2026E＝前三季實績＋第四季預測。公開 repo，不含私人情境。
+資料截止 2026-12-21（最新財報 Q3'26，2026-11-03 發布；Q4'26 預計 2027-02 公布）。成品日 2026-12-21。現價 2026-12-18 收盤 165.71 美元（SHOP，Yahoo Finance，AI 軟體地圖每週收盤檔 `software_ai/data/px/closes_20261218.csv`，與本批收盤檔 `markets/invest_map/data/closes_extra_20261221_b2.csv` 同日列；2026-12-21 接上每週換價，單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬美元，US GAAP；**會計年度＝曆年**，FY2026E＝前三季實績＋第四季預測。公開 repo，不含私人情境。
 
 - 成品：`dist/20261221_Shopify個股模型_v0.1.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/shopify.html`（登錄清單 `markets/stock_pages/ledger/shopify.json`）。
 - 建置：`SENS=1 JOBS=4 bash software_ai/shopify/make_v01.sh`（不加 `SENS=1` 沿用 `data/sens_v01_20261221.json`；`WD` 指定工作目錄，預設 `/tmp/shopify_wd`）。資料是 CSV：`data/inputs/in.csv` 一個輸入一列，`data/facts_shopify.csv` 是事實總帳；xlsx 只是成品。
@@ -131,3 +131,5 @@
    |---|---|---|---|---|---|
    | SHOP | 電商、旅遊與本地服務平台（ECM） | 2 | 1 | 北美獨立商家電商開店平台龍頭（2025 年 GMV 3,784 億美元、營收 116 億美元）；代理式購物的商品目錄與結帳介面（共同制定 Google UCP）；AI 方向受益 | [判斷] |
 4. 本版新增的共用資料檔（新增、未改既有檔）：`software_ai/data/relmult_hist/raw/SHOP.txt`、`SHOP.csv`、`companies.d/shopify.json`、`out/shopify.json`、`peer_ps.d/20261218/shopify.csv`、`out/peer_ps_20261218_shopify.json`。
+
+整合狀態（2026-12-21）：上列 1–4 已處理——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（SHOP 補進 `data/px/closes_20261218.csv` 與 `peer_fundamentals_20261218.csv`，自 `peer_ps.d/20261218/shopify.csv` 同列；`facts_shopify.py` 讀每週收盤檔時與備援同樣取到小數 4 位；`pai_cfg/shopify.py` 的 `px_src` 已刪）、軟體地圖掛既有 SHOP 列（重要性 2、市場位置 1 不變；公司檔案 `software_ai/map/profiles/SHOP.md`）。2026-12-18 收盤重建後數值逐格不變，只換現價出處文字。注意：rf 4.98% 只在現價日＝2026-12-18 時使用，換價到新日期後改讀共用檔 `market_params_<日>.json` 的 US 值（現為 5.08%），目標價會因此變動。

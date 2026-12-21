@@ -6,7 +6,7 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "49／49 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "51／51 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
   "extract_date": "2026-12-21"
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "49／49",
+   "v": "51／51",
    "s": "個股模型現行成品"
   },
   {
@@ -80,7 +80,7 @@
     "CNT"
    ],
    "n_cov": 29,
-   "n_model": 16
+   "n_model": 18
   },
   {
    "code": "S5",
@@ -1375,7 +1375,7 @@
    "sub_name": "電商、旅遊與本地服務平台",
    "imp": 2,
    "posn": 1,
-   "basis": "電商開店平台龍頭；代理式購物介面",
+   "basis": "電商開店平台龍頭；代理式購物介面；個股模型在本圖（software_ai/shopify）",
    "tag": "[判斷]",
    "ai": "受益",
    "score": 84,
@@ -1945,7 +1945,7 @@
    "sub_name": "廣告代理與行銷服務",
    "imp": 1,
    "posn": 1,
-   "basis": "廣告集團中數據與科技轉型最深",
+   "basis": "廣告集團中數據與科技轉型最深；個股模型在本圖（software_ai/publicis）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 73.5,
@@ -9053,17 +9053,17 @@
    },
    "ai_net": {
     "values": [
-     1302.47413493815,
-     434.158044979384,
-     -868.316089958769
+     530.996092782523,
+     -1993.39877462841,
+     -6118.80235704621
     ],
     "cells": [
-     "Seg!K10",
-     "Seg!K46",
-     "Seg!K82"
+     "Seg!K26",
+     "Seg!K62",
+     "Seg!K98"
     ],
     "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
-    "label": "AI 淨效果之四：媒體與商務毛額增量（rm0 × u）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 媒體淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
@@ -10436,6 +10436,329 @@
      "PAYC",
      "WDAY",
      "INTU"
+    ]
+   }
+  },
+  "PUB": {
+   "tk": "PUB",
+   "score": 73.5,
+   "rank_all": 50,
+   "folder": "publicis",
+   "name": "Publicis",
+   "sub": "AGY",
+   "sub_name": "廣告代理與行銷服務",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "EUR",
+   "price": {
+    "value": 101.699997,
+    "cell": "Val!B5",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "現價（EUR）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 126.641124238059,
+    "cell": "Val!B8",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；EUR）"
+   },
+   "comp": {
+    "value": 94.5264779739487,
+    "cell": "Val!B9",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；EUR）"
+   },
+   "tp": {
+    "value": 110.583801106004,
+    "cell": "Val!B10",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；EUR）"
+   },
+   "upside": {
+    "value": 0.0873530419671891,
+    "cell": "Val!B11",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     124.18470257158,
+     112.670435400245,
+     92.8096310519458
+    ],
+    "cells": [
+     "Val!C79",
+     "Val!D79",
+     "Val!E79"
+    ],
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；EUR）"
+   },
+   "sbc_dcf": {
+    "value": 133.333444414237,
+    "cell": "Val!B99",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     160.90643963791,
+     137.582668229342,
+     97.2620015603525
+    ],
+    "cells": [
+     "Val!C99",
+     "Val!D99",
+     "Val!E99"
+    ],
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "ai_net": {
+    "values": [
+     859.789860292277,
+     -883.848426810996,
+     -3746.44584820909
+    ],
+    "cells": [
+     "Seg!K26",
+     "Seg!K61",
+     "Seg!K96"
+    ],
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ Connected Media 淨增量 − 推論成｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A28",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜Publicis 2026 上半年業績新聞稿（2026-07）（網址見模型） 現金流量表 Share-based payments 44 ÷ 營收 8,734＝0.50%；低於 15%，G13 延伸期收斂不適用"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_Publicis個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 3300.18412340397,
+     "cell": "Val!B13",
+     "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（EUR M）"
+    },
+    "abc": null,
+    "verdict": null,
+    "status": "通過",
+    "derived": true
+   },
+   "link": "models/publicis.html",
+   "read": {
+    "name": "Publicis 陽獅集團",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/publicis.html",
+    "url": "../stocks/publicis.html"
+   },
+   "tier": "中立",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/publicis.json",
+    "generated": "2026-11-30",
+    "ps_reading": 2.0245507916740793,
+    "psg_reading": null,
+    "geo_base": 2.0245507916740793,
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 10,
+     "min_required": 12,
+     "meets_12": false,
+     "semiannual": true,
+     "ps_valid": true,
+     "psg_valid": false,
+     "ps_cover_years": 4.9955509924709105,
+     "psg_cover_years": 0.0
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "peers": [
+     "OMC",
+     "WPP_L",
+     "DENTSU",
+     "HAVAS"
+    ]
+   }
+  },
+  "SHOP": {
+   "tk": "SHOP",
+   "score": 84,
+   "rank_all": 22,
+   "folder": "shopify",
+   "name": "Shopify",
+   "sub": "ECM",
+   "sub_name": "電商、旅遊與本地服務平台",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 165.71,
+    "cell": "Val!B9",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 35.3666004760851,
+    "cell": "Val!B6",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 112.431930144405,
+    "cell": "Val!B7",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 73.8992653102453,
+    "cell": "Val!B8",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.554044624281906,
+    "cell": "Val!B11",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力放空",
+    "cell": "Val!B14",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "強力放空",
+    "cell": "Val!B17",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     75.033748282565,
+     74.0857919139449,
+     72.3917291305265
+    ],
+    "cells": [
+     "Val!B98",
+     "Val!B99",
+     "Val!B100"
+    ],
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 42.6693498705826,
+    "cell": "Recon!B33",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     528.336466531447,
+     53.6891328356919,
+     -766.253401574888
+    ],
+    "cells": [
+     "Val!B106",
+     "Val!C106",
+     "Val!D106"
+    ],
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（毛利層：代理帶來的新增抽成 − 代理式 GMV 上流失的抽成，x (1 − 商家營收成本率)）FY2032E：A／B／C（百萬"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A50",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_Shopify個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 11130.7640366119,
+     "cell": "Val!B15",
+     "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬美元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/shopify.html",
+   "read": {
+    "name": "Shopify",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/shopify.html",
+    "url": "../stocks/shopify.html"
+   },
+   "tier": "強力放空",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/shopify.json",
+    "generated": "2026-11-30",
+    "ps_reading": 4.294890784848126,
+    "psg_reading": 4.657941833440651,
+    "geo_base": 4.472734226041475,
+    "divergence": 0.08453091516862932,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "AMZN",
+     "MELI",
+     "SE",
+     "PYPL",
+     "XYZ"
     ]
    }
   }
@@ -13748,6 +14071,79 @@
    },
    "missing": []
   },
+  "PUB": {
+   "meta": {
+    "ticker": "PUB",
+    "name": "Publicis",
+    "name_full": "Publicis Groupe S.A.",
+    "listing": "Euronext Paris｜PUB",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_publicis.csv，Interested-party（公司自揭約數）\">114,000</span>（2025-12-31）",
+    "fiscal_year_end": "12 月底（半年報為主，另有季營收公告）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "全球前三大廣告集團中資料與科技轉型最深的一家：替品牌做媒體採購、創意製作、第一方資料與科技顧問，收入多按人力與專案計費；AI 方向「分歧」：AI 會壓縮按工時計價的製作與採購人力，但資料平台（Epsilon、2026 年第四季併入的 LiveRamp）有機會把收費轉成資料與平台費<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/publicis/README.md 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>Connected Media：媒體策劃與採購、Epsilon 第一方資料與身分辨識、零售與電商行銷；占淨營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_publicis.csv，Interested-party\">62%</span>（2026 第三季）。</li><li>Intelligent Creativity：廣告創意與內容製作；占淨營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上，Interested-party\">25%</span>。</li><li>Technology：Publicis Sapient 數位轉型與科技顧問；占淨營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上，Interested-party\">13%</span>。</li><li>LiveRamp：資料串接與隱私安全的資料協作平台，企業價值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「LiveRamp 併購的處理」，Interested-party\">2,167</span> 百萬美元，2026-11 完成併購。</li><li>公司以淨營收（營收扣除代墊給第三方的費用）管理，代墊（pass-through）幾乎零毛利<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/segments.json\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_publicis.csv，Verified\">17,399</span> 百萬歐元，其中代墊 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_publicis.csv，Verified\">2,852</span>、淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_publicis.csv，Verified\">14,547</span>。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Connected Media</td><td>媒體採購、Epsilon 資料、商務行銷</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Interested-party\">62%</span>（淨營收）</td><td>2026 第三季</td></tr><tr><td>Intelligent Creativity</td><td>創意與內容製作</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上，Interested-party\">25%</span>（淨營收）</td><td>2026 第三季</td></tr><tr><td>Technology</td><td>Sapient 科技顧問</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上，Interested-party\">13%</span>（淨營收）</td><td>2026 第三季</td></tr><tr><td>代墊</td><td>代客戶支付的第三方費用，零毛利</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv；2,852÷17,399，換算\">16.4%</span>（營收）</td><td>FY2025</td></tr></tbody></table></div><ul><li>公司不把三大業務列為報告分部，也不揭露各線金額與利益率；模型依第三季占比分攤<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/segments.json，Derived\" aria-label=\"出處\">ⓘ</sup>。</li><li>營業利潤 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">2,648</span> 百萬歐元（FY2025，淨營收口徑利潤率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">18.2%</span>）；2026 年指引淨營收有機成長 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">4.5%</span>～+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">5%</span>、利潤率略高於 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">18.2%</span>。</li><li>美國占淨營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Interested-party\">59%</span>（2026 第三季）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在廣告代理與行銷服務次產業（AGY），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py PUB 列，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py PUB 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/publicis），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>淨營收有機成長 FY2025 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Interested-party\">5.6%</span>、2026 前九月 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Interested-party\">4.8%</span>，領先多數同業。</li><li>人事成本占淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv；README 承重輸入 2\">65.6%</span>（2026 上半年，上年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv；README 承重輸入 2\">66.7%</span>），AI 省下的工時是承重變數。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：FY2025 每股股利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv；README 命題 1，Verified\">3.75</span> 歐元（2026-07 發放）；以併購補資料與科技能力（Epsilon、Sapient、LiveRamp）。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Omnicom（OMC）</td><td>全球最大廣告集團（已併 Interpublic）；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業節；data/relmult_hist/peer_ps.d/20261218/publicis.csv\">0.95 倍</span></td></tr><tr><td>WPP</td><td>歐洲最大，業務組成最接近</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.33 倍</span></td></tr><tr><td>電通 Dentsu</td><td>日本最大，海外業務占比高</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.59 倍</span></td></tr><tr><td>Havas</td><td>歐洲，2024 年自 Vivendi 分拆</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.60 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與相對倍數，Derived\">0.59 倍</span>，Publicis <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與相對倍數，Derived\">1.41 倍</span>（2026-12-18 現價口徑）；歷史相對倍數在 2023-12 前後斷成兩段（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與相對倍數，Derived\">1.01</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與相對倍數，Derived\">1.27</span> 對 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與相對倍數，Derived\">1.95</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業與相對倍數，Derived\">2.61</span>）。</li><li>Stagwell、S4 Capital 不在共用收盤檔，Accenture Song 等沒有單獨掛牌，未列為同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>本專案未查</td><td>—</td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11｜完成併購 LiveRamp（每股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README，Interested-party\">38.50 美元</span>，企業價值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README，Interested-party\">2,167</span> 百萬美元）｜資料平台占比再提高</li><li>2026-10-13｜第三季營收：淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">3,808</span> 百萬歐元、有機 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">5.0%</span>；全年指引有機 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">4.5%</span>～+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified／Interested-party\">5%</span></li><li>2026-07｜上半年業績：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified\">8,734</span>、淨營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_publicis.csv，Verified\">7,229</span> 百萬歐元</li></ul>",
+    "需要觀察的事項": "<ul><li>淨營收有機成長是否持續領先同業｜模型 Connected Media 成長是第三承重輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 3\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年業績</li><li>相對同業 P/S 倍數｜2023-12 後的重估能否維持，是評等最敏感的輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 1\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li><li>AI 省下的人力成本與讓價比例｜決定利潤率升或降<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 2\" aria-label=\"出處\">ⓘ</sup>｜半年報人事成本率</li><li>LiveRamp 的收購價分攤與整合後成長｜商譽攤銷與成長率尚為假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README「LiveRamp 併購的處理」\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年業績</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/publicis/data/facts_publicis.csv`；`software_ai/publicis/README.md`；`software_ai/publicis/data/segments.json`；`software_ai/data/relmult_hist/companies.d/publicis.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/publicis.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：data/facts_publicis.csv，Interested-party（公司自揭約數）",
+     "本專案：software_ai/publicis/README.md 命題 1，判斷"
+    ],
+    "公司在做什麼": [
+     "本專案：data/facts_publicis.csv，Interested-party",
+     "本專案：同上，Interested-party",
+     "本專案：README「LiveRamp 併購的處理」，Interested-party",
+     "本專案：data/segments.json"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_publicis.csv，Verified",
+     "本專案：facts_publicis.csv，Interested-party",
+     "本專案：同上，Interested-party",
+     "本專案：facts_publicis.csv；2,852÷17,399，換算",
+     "本專案：data/segments.json，Derived",
+     "本專案：facts_publicis.csv，Verified／Interested-party"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py PUB 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：facts_publicis.csv，Interested-party",
+     "本專案：facts_publicis.csv；README 承重輸入 2"
+    ],
+    "管理層與經營風格": [
+     "本專案：facts_publicis.csv；README 命題 1，Verified"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業節；data/relmult_hist/peer_ps.d/20261218/publicis.csv",
+     "本專案：同上",
+     "本專案：README 同業與相對倍數，Derived",
+     "本專案：README 同業節"
+    ],
+    "近期重大事件": [
+     "本專案：README，Interested-party",
+     "本專案：facts_publicis.csv，Verified／Interested-party",
+     "本專案：facts_publicis.csv，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：README 承重輸入 3",
+     "本專案：README 承重輸入 1",
+     "本專案：README 承重輸入 2",
+     "本專案：README「LiveRamp 併購的處理」"
+    ]
+   },
+   "missing": []
+  },
   "RELX": {
    "meta": {
     "ticker": "RELX",
@@ -13911,6 +14307,83 @@
      "本專案：data/research_sap.md (8)",
      "本專案：data/research_sap.md (7)",
      "本專案：data/research_sap.md (9)"
+    ]
+   },
+   "missing": []
+  },
+  "SHOP": {
+   "meta": {
+    "ticker": "SHOP",
+    "name": "Shopify",
+    "name_full": "Shopify Inc.",
+    "listing": "Nasdaq｜SHOP",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底（曆年）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "北美獨立商家的電商開店平台龍頭：賣開店軟體月費，並從商家的交易金額（GMV）抽成（主要是 Shopify Payments 支付）；AI 方向「受益」：代理式購物（AI 代理替使用者找商品、下單）需要代理讀得懂的商品目錄與可呼叫的結帳，但也可能把結帳與支付讓給模型商<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/shopify/README.md 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>訂閱解決方案：開店方案月費、應用程式與主題分潤；月經常性收入（MRR）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">230</span> 百萬美元（2026 第三季，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">19%</span>）。</li><li>商家解決方案：Shopify Payments、交易手續費、Shopify Capital 放款、合作夥伴分潤；Payments 滲透率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">68%</span>（上年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">65%</span>）。</li><li>GMV（商家在 Shopify 上成交的總金額）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">1,191 億</span>美元（2026 第三季，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">29%</span>）。</li><li>代理式購物：共同制定 Google Universal Commerce Protocol，把商家目錄接到 ChatGPT、Gemini、Copilot、Perplexity；公司稱第三季來自 AI 的訂單是一年前的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party\">3.3 倍</span>，未揭露金額。</li></ul>",
+    "主要產品與營收占比": "<p>近四季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/relmult_hist/peer_ps.d/20261218/shopify.csv，Derived（四季合計）\">14,167</span> 百萬美元（2025 第四季至 2026 第三季）。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>商家解決方案</td><td>支付、交易手續費、放款、分潤</td><td>約八成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節，Verified（公司兩個報告分部）\" aria-label=\"出處\">ⓘ</sup></td><td>近四季</td></tr><tr><td>訂閱解決方案</td><td>開店方案月費、應用與主題分潤</td><td>約兩成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上\" aria-label=\"出處\">ⓘ</sup></td><td>近四季</td></tr></tbody></table></div><ul><li>2026 第三季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">3,742</span> 百萬美元（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">32%</span>）、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">15.2%</span>、自由現金流 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">816</span> 百萬美元（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\">22%</span>）；無有息債務（可轉債 2025-11 已清償）。</li><li>抽成率（商家解決方案營收 ÷ GMV）FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Derived\">2.23%</span>、FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Derived\">2.33%</span>，隨 Payments 滲透率上升。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在電商、旅遊與本地服務平台次產業（ECM），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py SHOP 列，判斷\">2</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py SHOP 列，判斷\">1</span>，AI 方向「受益」。</li><li>個股模型在本圖（software_ai/shopify），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>2025 年 GMV <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified\">3,784 億</span>美元、營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified\">116 億</span>美元。</li><li>現行 P/S 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果，Derived\">15.0 倍</span>，為同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果，Derived\">1.74 倍</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果，Derived\">8.7 倍</span>，高於自身 20 季歷史的最高相對倍數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果，Derived\">6.84</span>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：不發股利；剩餘買回授權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋，Verified\">2,524</span> 百萬美元，模型不預測買回；持有 Affirm、Global-E、Klaviyo 等股權投資。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Amazon（AMZN）</td><td>電商平台與第三方賣家服務、Buy with Prime；代理式購物入口</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/shopify.csv\">3.58 倍</span></td></tr><tr><td>MercadoLibre（MELI）</td><td>拉美電商＋支付</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">1.92 倍</span></td></tr><tr><td>Sea（SE）</td><td>東南亞電商 Shopee＋支付</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">1.51 倍</span></td></tr><tr><td>PayPal（PYPL）</td><td>商家支付與結帳</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">1.34 倍</span></td></tr><tr><td>Block（XYZ）</td><td>Square 商家軟體與支付</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">1.74 倍</span></td></tr></tbody></table></div><ul><li>同業取電商平台與商家支付兩類，因為 Shopify 收入八成來自支付與交易<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節，判斷\" aria-label=\"出處\">ⓘ</sup>。</li><li>Wix、BigCommerce、GoDaddy、Etsy、eBay、Adyen、Global-E、Toast 不在共用收盤檔，Stripe 未上市，未列為同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節\" aria-label=\"出處\">ⓘ</sup>。</li><li>風險：代理把購物入口集中到模型商，結帳與支付可能改走代理方；OpenAI 2026-03 收掉 Instant Checkout、改導回商家結帳，方向未定<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party（媒體轉述）\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查；商家數未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>本專案未查</td><td>—</td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查；股本分 Class A 與 Class B 兩類（2026-09-30 流通 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\">1,208.3</span> 與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 股權橋，Verified\">78.1</span> 百萬股）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-03｜第三季財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README，Verified／Interested-party\">3,742</span> 百萬美元（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README，Verified／Interested-party\">32%</span>）、GMV 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README，Verified／Interested-party\">29%</span>；第四季指引營收年增「低三十幾 %」</li><li>2026-09｜Gemini 為 Shopify 商家開原生結帳<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party\" aria-label=\"出處\">ⓘ</sup></li><li>2026-04｜商家預支款現金流改列投資活動，公司自由現金流定義不再扣除<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 營收一節，Verified\" aria-label=\"出處\">ⓘ</sup></li><li>2026-03｜OpenAI 收掉 ChatGPT Instant Checkout、改導回商家結帳<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Interested-party（媒體轉述）\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "需要觀察的事項": "<ul><li>營收與 GMV 年增｜模型情境 B FY2027E 營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2\">23.1%</span>，低於共識 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2\">26.4%</span>｜2027-02 第四季財報</li><li>抽成率（商家解決方案營收 ÷ GMV）｜代理式購物若讓出結帳與支付會先反映在這裡<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>代理式購物 GMV 金額與模型商分潤條件｜模型三個代理量都是假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到\" aria-label=\"出處\">ⓘ</sup>｜公司揭露時</li><li>相對同業的 P/S 倍數與 β｜評等由估值決定，相對倍數是最承重的輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/shopify/data/facts_shopify.csv`；`software_ai/shopify/README.md`；`software_ai/data/relmult_hist/companies.d/shopify.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/shopify.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/shopify/README.md 命題 1，判斷"
+    ],
+    "公司在做什麼": [
+     "本專案：README 命題 1，Verified",
+     "本專案：README 命題 1，Interested-party"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/relmult_hist/peer_ps.d/20261218/shopify.csv，Derived（四季合計）",
+     "本專案：README 同業節，Verified（公司兩個報告分部）",
+     "本專案：同上",
+     "本專案：README 命題 1，Verified",
+     "本專案：README 營收一節，Derived"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py SHOP 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README 整合待辦第 3 項，Verified",
+     "本專案：README 結果，Derived"
+    ],
+    "管理層與經營風格": [
+     "本專案：README 折現率與股權橋，Verified"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/shopify.csv",
+     "本專案：同上",
+     "本專案：README 同業節，判斷",
+     "本專案：README 同業節",
+     "本專案：README 命題 1，Interested-party（媒體轉述）"
+    ],
+    "主要客戶": [
+     "本專案：README 未找到"
+    ],
+    "前十大股東": [
+     "本專案：README 股權橋，Verified"
+    ],
+    "近期重大事件": [
+     "本專案：README，Verified／Interested-party",
+     "本專案：README 命題 1，Interested-party",
+     "本專案：README 營收一節，Verified",
+     "本專案：README 命題 1，Interested-party（媒體轉述）"
+    ],
+    "需要觀察的事項": [
+     "本專案：README 命題 2",
+     "本專案：README 命題 1",
+     "本專案：README 未找到",
+     "本專案：README 承重輸入"
     ]
    },
    "missing": []
@@ -14742,7 +15215,9 @@
   "035720",
   "1024.HK",
   "OMC",
+  "PUB",
   "BABA-EC",
+  "SHOP",
   "PDD",
   "3690",
   "7974",
@@ -15612,7 +16087,8 @@
   "Omnicom（OMC）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
   "美團（3690）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）",
   "S&P Global（SPGI）相對倍數庫註記：PSG 有效點 11 < 12；SPGI 2025-06-30：PS 缺（資料商未提供）；SPGI 2026-06-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
-  "Veeva（VEEV）相對倍數庫註記：同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
+  "Veeva（VEEV）相對倍數庫註記：同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
+  "Publicis（PUB）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12"
  ],
  "sources": [
   {
@@ -15629,7 +16105,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261221_ADP個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261221_ADP個股模型_v0.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -15641,7 +16117,7 @@
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，49 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，51 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,

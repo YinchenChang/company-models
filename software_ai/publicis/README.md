@@ -191,3 +191,5 @@
 
 4. **相對倍數。** 新增檔 `software_ai/data/relmult_hist/companies.d/publicis.json`、`out/publicis.json`、`out/peer_ps_20261218_publicis.json`、`peer_ps.d/20261218/publicis.csv`。整合時一併合入；既有 relmult 檔未改。
 5. **雲端同步。** `tools/drive_sync/manifest.csv` 已有 `software_ai/*/dist/*` 通配，不需新增。
+
+整合狀態（2026-12-21）：上列 1–5 已處理——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（模型原已經 `data/tools/px.py` 讀收盤檔 PUB 列，同業 OMC、WPP_L、DENTSU、HAVAS 原已在收盤檔與 `peer_fundamentals`，不需補列）、軟體地圖掛既有 PUB 列（重要性 1、市場位置 1 不變；公司檔案 `software_ai/map/profiles/PUB.md`）。`extract_models.py` 讀 Publicis 的列標籤（Val 頁估值列、Seg 頁 AI 淨效果合計列）對得上；AI 淨效果排除「之四」「之五」分項的條件一併補上。2026-12-18 收盤重建後數值逐格不變。

@@ -22,7 +22,7 @@ _RF_LOCAL = {"value": 0.0498, "date": "2026-12-18",
 CLOSES_EXTRA = "markets/invest_map/data/closes_extra_20261221_b2.csv"
 try:
     _w = PX.close("SHOP")
-    PXC = {"close": _w["close"], "date": _w["date"], "source": f"software_ai/data/px/closes_{PX.DATE}.csv（{_w['source']}）"}
+    PXC = {"close": round(_w["close"], 4), "date": _w["date"], "source": f"software_ai/data/px/closes_{PX.DATE}.csv（{_w['source']}）"}   # 與下方備援同樣取到小數 4 位（2026-12-21 接上每週換價時統一，現價 165.71 逐格不變）
     PXFILE = f"software_ai/data/px/closes_{PX.DATE}.csv"
 except KeyError:
     _rows = [r for r in csv.DictReader(open(os.path.join(ROOT, CLOSES_EXTRA), encoding="utf-8-sig")) if r["symbol"] == "SHOP"]
