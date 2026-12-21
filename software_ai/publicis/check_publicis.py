@@ -8,7 +8,7 @@
 4. 三情境分化：EV 排序 A ≥ B ≥ C。
 5. README 記 Tokenomics 快照版本與合理性關卡。
 6. 公開 repo：成品、README.md、閱讀頁不含非公開情境字樣（清單由環境變數 BANNED_WORDS_FILE 指定，一行一詞；清單本身不進 repo）。
-用法：python3 check_publicis.py <成品.xlsx> <rowmap.json> [其他要掃描的文字檔 ...]
+用法：python3 check_publicis.py <成品.xlsx> [<rowmap.json> [其他要掃描的文字檔 ...]]（省略 rowmap 時由 build_publicis.py 重產）
 """
 import csv, json, os, statistics, subprocess, sys
 import openpyxl
@@ -16,8 +16,16 @@ import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 x = sys.argv[1]
-rm = json.load(open(sys.argv[2], encoding="utf-8"))
-extra = sys.argv[3:]
+if len(sys.argv) >= 3:
+    rm = json.load(open(sys.argv[2], encoding="utf-8"))
+    extra = sys.argv[3:]
+else:  # CI 只給成品：由建置程式重產列位置對照（不改成品）
+    import tempfile
+    _d = tempfile.mkdtemp()
+    subprocess.run([sys.executable, os.path.join(HERE, "build_publicis.py"), os.path.join(_d, "raw.xlsx"), "--rowmap", os.path.join(_d, "rowmap.json")],
+                   check=True, capture_output=True)
+    rm = json.load(open(os.path.join(_d, "rowmap.json"), encoding="utf-8"))
+    extra = []
 wb = openpyxl.load_workbook(x, data_only=True)
 fail = []
 
