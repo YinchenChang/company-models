@@ -1,0 +1,35 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/netflix.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "netflix": {
+   "ticker": "NFLX",
+   "own_ps": 5.0804,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.1297,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "DIS": 2.1575,
+      "SPOT": 5.7617,
+      "GOOGL": 7.3668,
+      "META": 7.5527,
+      "TTWO": 6.1297
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 6.05,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.013173553719008302,
+     "note": ""
+    }
+   }
+  }
+ }
+}
