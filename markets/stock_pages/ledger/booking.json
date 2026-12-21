@@ -1,0 +1,2753 @@
+[
+ {
+  "page": "Booking",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 153.22,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "Booking",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 145.393109197694,
+  "source": "Val!B8"
+ },
+ {
+  "page": "Booking",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 161.220194499231,
+  "source": "Val!B6"
+ },
+ {
+  "page": "Booking",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 129.566023896156,
+  "source": "Val!B7"
+ },
+ {
+  "page": "Booking",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 153.22,
+  "source": "Val!B9"
+ },
+ {
+  "page": "Booking",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B14"
+ },
+ {
+  "page": "Booking",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B17"
+ },
+ {
+  "page": "Booking",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B16"
+ },
+ {
+  "page": "Booking",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 178.283969455044,
+  "source": "Val!B51"
+ },
+ {
+  "page": "Booking",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 166.065118524855,
+  "source": "Val!C51"
+ },
+ {
+  "page": "Booking",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 134.466571492169,
+  "source": "Val!D51"
+ },
+ {
+  "page": "Booking",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.05108269679092803,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Booking",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 154.3874336578,
+  "source": "Val!B97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 147.941011712337,
+  "source": "Val!B98"
+ },
+ {
+  "page": "Booking",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 131.3029797083,
+  "source": "Val!B99"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題（營運因果）：(1) 對上投資主軸——軟體地圖「電商、旅遊與本地服務平台」次產業，AI 方向「分歧」。被代理侵蝕的一面：AI 代理（ChatGPT、Gemini、Google AI Mode）可能直接替使用者比價訂房，繞過 Booking 的搜尋入口（付費搜尋與 SEO 是最大的獲客通路），並把比價權與通路費拿走、壓低抽成；Google AI Mode 2026-08 起在美國提供對話內訂房，夥伴同時有 Booking.com、Priceline 與 Marriott、Hilton 等直訂連鎖（Interested-party，媒體報導）。成為代理後端的一面：代理要完成訂房仍需要庫存、價格、評論、會員與支付，Booking.com 與 Priceline 在 Google AI Mode 內仍是交易方，公司也與 OpenAI 做付費轉介。可驗證的現況：AI 轉介的間夜「遠低於」Booking.com 的 1%（公司說法）；行銷費用占總預訂額 Q3'26 4.8%（上年 4.7%），10-Q 寫明 SEO 下降、聯盟行銷成長較快（Verified）；直接通路約五成五、由「年增」轉為「與上年相近」（公司說法）。核心問題：間夜成長（Q3'26 年增約 7%）與抽成率（營收 ÷ 總預訂額約 13.7%）能否維持，以及直接流量占比能否守住。 (2) 市場定價：現價 153.22 美元＝情境 B FY2027E 本益比 13.7 倍，現價隱含 FY2028–FY2032 EBIT 利益率 35.2%，與模型情境 B 的 34.4% 相近；情境 B 已含 AI 代理使 FY2032E 營業利益淨減 1,059 百萬美元、整體抽成率降到 13.14%。換言之，現價與「溫和侵蝕」的營運路徑大致相符；賣方共識目標價 215.53 美元（Interested-party）比現價高 41%，賣方的 AI 假設未揭露（未找到）。模型與市場的主要差距在倍數：本公司現行 P/S 為同業中位的 1.51 倍，歷史相對倍數 1.17 倍。 (3) 上檔空間：加權目標價 145.39 美元、上檔 -5.1%，投資建議 中立。AI 代理三個量、間夜與每間夜總預訂額路徑、抽成率與費用率路徑皆為 [Assumed]。",
+  "source": "README!A3"
+ },
+ {
+  "page": "Booking",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B 36,137 百萬美元）通過；敏感度 84 案中收支關卡不通過 0 案。估值評等（中立）的推翻條件見重判觸發點與 Recon 頁反解。",
+  "source": "README!A52"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023A",
+  "value": 21365.0,
+  "source": "PL!C26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 23739.0,
+  "source": "PL!D26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 26917.0,
+  "source": "PL!E26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 28187.1379173991,
+  "source": "PL!F26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 31388.3482322089,
+  "source": "PL!G26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 33770.0823368117,
+  "source": "PL!H26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 36223.4515331712,
+  "source": "PL!I26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 38738.2365548365,
+  "source": "PL!J26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 41302.9259653656,
+  "source": "PL!K26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 43904.7779698781,
+  "source": "PL!L26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023A",
+  "value": 21365.0,
+  "source": "PL!C71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 23739.0,
+  "source": "PL!D71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 26917.0,
+  "source": "PL!E71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 28187.1379173991,
+  "source": "PL!F71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 31220.8487797075,
+  "source": "PL!G71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 33409.8382133241,
+  "source": "PL!H71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 35644.02984062,
+  "source": "PL!I71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 37912.2154032314,
+  "source": "PL!J71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 40202.1270926415,
+  "source": "PL!K71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 42500.5321440113,
+  "source": "PL!L71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023A",
+  "value": 21365.0,
+  "source": "PL!C116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 23739.0,
+  "source": "PL!D116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 26917.0,
+  "source": "PL!E116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 28187.1379173991,
+  "source": "PL!F116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 30803.9554420796,
+  "source": "PL!G116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 32514.5132717236,
+  "source": "PL!H116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 34206.0491622242,
+  "source": "PL!I116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 35865.1756128454,
+  "source": "PL!J116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 37478.0324688175,
+  "source": "PL!K116"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 39030.4582847949,
+  "source": "PL!L116"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2023A",
+  "value": 5835.0,
+  "source": "PL!C84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 7555.0,
+  "source": "PL!D84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 8825.0,
+  "source": "PL!E84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 9220.91020498762,
+  "source": "PL!F84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 11002.7819210766,
+  "source": "PL!G84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 11690.8678865053,
+  "source": "PL!H84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 12379.844307278,
+  "source": "PL!I84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 13064.6321921547,
+  "source": "PL!J84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 13739.868025934,
+  "source": "PL!K84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 14399.968475958,
+  "source": "PL!L84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023A",
+  "value": 4289.0,
+  "source": "PL!C96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": 5882.0,
+  "source": "PL!D96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 5404.0,
+  "source": "PL!E96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 7294.25210894022,
+  "source": "PL!F96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 8448.36990565049,
+  "source": "PL!G96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 8991.95781833922,
+  "source": "PL!H96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 9536.24919074962,
+  "source": "PL!I96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 10077.2316198022,
+  "source": "PL!J96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 10610.6679284878,
+  "source": "PL!K96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 11132.1472840068,
+  "source": "PL!L96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 9.67517217395485,
+  "source": "PL!F97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 11.2060060724036,
+  "source": "PL!G97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 11.9270267566898,
+  "source": "PL!H97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 12.6489805172974,
+  "source": "PL!I97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 13.3665452608785,
+  "source": "PL!J97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 14.0741007515979,
+  "source": "PL!K97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 14.7657964147661,
+  "source": "PL!L97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2023A",
+  "value": 0.273110227006787,
+  "source": "PL!C85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.318252664391929,
+  "source": "PL!D85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.327859716907531,
+  "source": "PL!E85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.327131836939564,
+  "source": "PL!F85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.352417770532491,
+  "source": "PL!G85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.349922912282853,
+  "source": "PL!H85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.347318873949822,
+  "source": "PL!I85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.344602183048399,
+  "source": "PL!J85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.341769677864853,
+  "source": "PL!K85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.338818545310546,
+  "source": "PL!L85"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：評價日股數（流通股＋RSU＋PSU＋選擇權庫藏股法增量；低＝流通股、高＝流通股＋全部 RSU、PSU",
+  "value": 147.019695573639,
+  "source": "Sens!D4"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：評價日股數（流通股＋RSU＋PSU＋選擇權庫藏股法增量；低＝流通股、高＝流通股＋全部 RSU、PSU",
+  "value": 0.0111875066495326,
+  "source": "Sens!E4"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：評價日股數（流通股＋RSU＋PSU＋選擇權庫藏股法增量；低＝流通股、高＝流通股＋全部 RSU、PSU",
+  "value": 145.383454456258,
+  "source": "Sens!D5"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：評價日股數（流通股＋RSU＋PSU＋選擇權庫藏股法增量；低＝流通股、高＝流通股＋全部 RSU、PSU",
+  "value": -6.64043948773729e-05,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：長期投資計入比例：低",
+  "value": 145.23035555062,
+  "source": "Sens!D6"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期投資計入比例：低",
+  "value": -0.0011194041311291,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：法律應計負債計入股權橋的比例（FTC＋西班牙罰款）：低",
+  "value": 146.492351071495,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：法律應計負債計入股權橋的比例（FTC＋西班牙罰款）：低",
+  "value": 0.00756048123509578,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 總預訂額（商家、代理）相對『Q3 2026 x (Q4 2025 ÷ Q3 2025",
+  "value": 145.299451292276,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 總預訂額（商家、代理）相對『Q3 2026 x (Q4 2025 ÷ Q3 2025",
+  "value": -0.000644170180653214,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 總預訂額（商家、代理）相對『Q3 2026 x (Q4 2025 ÷ Q3 2025",
+  "value": 145.486768208925,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 總預訂額（商家、代理）相對『Q3 2026 x (Q4 2025 ÷ Q3 2025",
+  "value": 0.00064417778633552,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 間夜數相對『Q3 2026 x (Q4 2025 ÷ Q3 2025)』的調整：低",
+  "value": 145.393109197694,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 間夜數相對『Q3 2026 x (Q4 2025 ÷ Q3 2025)』的調整：低",
+  "value": 0.0,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 間夜數相對『Q3 2026 x (Q4 2025 ÷ Q3 2025)』的調整：高",
+  "value": 145.393109197694,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 間夜數相對『Q3 2026 x (Q4 2025 ÷ Q3 2025)』的調整：高",
+  "value": 0.0,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 營收（商家、代理、廣告及其他）相對『Q3 2026 x (Q4 2025 ÷ Q3 ",
+  "value": 145.160620330563,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 營收（商家、代理、廣告及其他）相對『Q3 2026 x (Q4 2025 ÷ Q3 ",
+  "value": -0.0015990363533287,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 營收（商家、代理、廣告及其他）相對『Q3 2026 x (Q4 2025 ÷ Q3 ",
+  "value": 145.625601539076,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 營收（商家、代理、廣告及其他）相對『Q3 2026 x (Q4 2025 ÷ Q3 ",
+  "value": 0.00159906024890266,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：間夜數年增 FY2027：低",
+  "value": 138.013093702127,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：間夜數年增 FY2027：低",
+  "value": -0.0507590458467454,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：間夜數年增 FY2027：高",
+  "value": 153.121164913428,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：間夜數年增 FY2027：高",
+  "value": 0.0531528334346743,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：間夜數年增 FY2032（FY2027 起線性）：低",
+  "value": 142.243013507466,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：間夜數年增 FY2032（FY2027 起線性）：低",
+  "value": -0.0216660590561026,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：間夜數年增 FY2032（FY2027 起線性）：高",
+  "value": 148.673350796906,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：間夜數年增 FY2032（FY2027 起線性）：高",
+  "value": 0.0225611902607583,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：每間夜總預訂額年增 FY2027（含房價、機票與租車組合、匯率）：低",
+  "value": 139.077237222727,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每間夜總預訂額年增 FY2027（含房價、機票與租車組合、匯率）：低",
+  "value": -0.0434399677523836,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：每間夜總預訂額年增 FY2027（含房價、機票與租車組合、匯率）：高",
+  "value": 149.303455516172,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每間夜總預訂額年增 FY2027（含房價、機票與租車組合、匯率）：高",
+  "value": 0.0268949906914875,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：每間夜總預訂額年增 FY2032（FY2027 起線性）：低",
+  "value": 142.178182936452,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每間夜總預訂額年增 FY2032（FY2027 起線性）：低",
+  "value": -0.0221119575678804,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：每間夜總預訂額年增 FY2032（FY2027 起線性）：高",
+  "value": 147.893122908303,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每間夜總預訂額年增 FY2032（FY2027 起線性）：高",
+  "value": 0.01719485692551,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：商家總預訂額占比 FY2032（由 FY2026E 線性）：低",
+  "value": 145.572860113006,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：商家總預訂額占比 FY2032（由 FY2026E 線性）：低",
+  "value": 0.00123630972818645,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：商家總預訂額占比 FY2032（由 FY2026E 線性）：高",
+  "value": 145.264715686756,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：商家總預訂額占比 FY2032（由 FY2026E 線性）：高",
+  "value": -0.000883078377277302,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：商家抽成率 FY2032（商家營收 ÷ 商家總預訂額；代理效果前；由 FY2026E 線性）：低",
+  "value": 139.136923778355,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：商家抽成率 FY2032（商家營收 ÷ 商家總預訂額；代理效果前；由 FY2026E 線性）：低",
+  "value": -0.043029449290007,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：商家抽成率 FY2032（商家營收 ÷ 商家總預訂額；代理效果前；由 FY2026E 線性）：高",
+  "value": 149.563899477252,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：商家抽成率 FY2032（商家營收 ÷ 商家總預訂額；代理效果前；由 FY2026E 線性）：高",
+  "value": 0.0286862995266666,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：代理抽成率 FY2032（代理營收 ÷ 代理總預訂額；代理效果前；由 FY2026E 線性）：低",
+  "value": 143.756873056789,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理抽成率 FY2032（代理營收 ÷ 代理總預訂額；代理效果前；由 FY2026E 線性）：低",
+  "value": -0.0112538768166776,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：代理抽成率 FY2032（代理營收 ÷ 代理總預訂額；代理效果前；由 FY2026E 線性）：高",
+  "value": 146.824815820985,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理抽成率 FY2032（代理營收 ÷ 代理總預訂額；代理效果前；由 FY2026E 線性）：高",
+  "value": 0.00984714221459204,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：廣告及其他營收年增 FY2027：低",
+  "value": 144.184487556803,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：廣告及其他營收年增 FY2027：低",
+  "value": -0.00831278488753706,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：廣告及其他營收年增 FY2027：高",
+  "value": 146.439532560298,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：廣告及其他營收年增 FY2027：高",
+  "value": 0.00719720053019546,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：廣告及其他營收年增 FY2032（FY2027 起線性）：低",
+  "value": 144.483660372409,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：廣告及其他營收年增 FY2032（FY2027 起線性）：低",
+  "value": -0.00625510266822904,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：廣告及其他營收年增 FY2032（FY2027 起線性）：高",
+  "value": 145.984233830573,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：廣告及其他營收年增 FY2032（FY2027 起線性）：高",
+  "value": 0.00406569909771748,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：AI 代理（大型語言模型與消費者代理）帶來的總預訂額占比 FY2026E：低",
+  "value": 145.278087127332,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 代理（大型語言模型與消費者代理）帶來的總預訂額占比 FY2026E：低",
+  "value": -0.000791110878612722,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：AI 代理（大型語言模型與消費者代理）帶來的總預訂額占比 FY2026E：高",
+  "value": 145.58457623754,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 代理（大型語言模型與消費者代理）帶來的總預訂額占比 FY2026E：高",
+  "value": 0.00131689212028663,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：低",
+  "value": 154.479105541091,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：低",
+  "value": 0.0624926201354083,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：高",
+  "value": 136.307112854296,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：高",
+  "value": -0.0624926201354096,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：低",
+  "value": 148.421774645493,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：低",
+  "value": 0.0208308733784712,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：高",
+  "value": 142.364443749894,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：高",
+  "value": -0.0208308733784726,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
+  "value": 149.625416477463,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
+  "value": 0.0291094076130847,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
+  "value": 141.160801917924,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
+  "value": -0.0291094076130861,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收（近四季，剔除 FTC）：低",
+  "value": 145.704418422453,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收（近四季，剔除 FTC）：低",
+  "value": 0.00214115528911418,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收（近四季，剔除 FTC）：高",
+  "value": 144.441198946153,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收（近四季，剔除 FTC）：高",
+  "value": -0.00654714832630943,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收：低",
+  "value": 145.898370640745,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收：低",
+  "value": 0.00347514023078199,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收：高",
+  "value": 144.635217033116,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收：高",
+  "value": -0.00521271034617665,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：現金收益率（EPS 用）：低",
+  "value": 145.393109197694,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金收益率（EPS 用）：低",
+  "value": 0.0,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：現金收益率（EPS 用）：高",
+  "value": 145.393109197694,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金收益率（EPS 用）：高",
+  "value": 0.0,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：稅率：低",
+  "value": 149.352886252259,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率：低",
+  "value": 0.0272349706008503,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：稅率：高",
+  "value": 142.405044422849,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率：高",
+  "value": -0.0205516258049182,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加占營收增量（負＝現金流入）：低",
+  "value": 146.573981424198,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加占營收增量（負＝現金流入）：低",
+  "value": 0.00812192705019288,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加占營收增量（負＝現金流入）：高",
+  "value": 144.999485122192,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加占營收增量（負＝現金流入）：高",
+  "value": -0.00270730901673188,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
+  "value": 157.291412946707,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
+  "value": 0.0818354034429174,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
+  "value": 136.30261774504,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
+  "value": -0.0625235370700622,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：低",
+  "value": 153.705766230155,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：低",
+  "value": 0.0571736657832838,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：高",
+  "value": 138.572486168347,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：高",
+  "value": -0.0469115975783452,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：負債成本相對無風險利率的利差：低",
+  "value": 145.929410431111,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：負債成本相對無風險利率的利差：低",
+  "value": 0.0036886289616942,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：負債成本相對無風險利率的利差：高",
+  "value": 144.34032238074,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：負債成本相對無風險利率的利差：高",
+  "value": -0.00724096776499994,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（美元名目）：低",
+  "value": 144.904735364519,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（美元名目）：低",
+  "value": -0.00335898885352637,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（美元名目）：高",
+  "value": 145.881483030868,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（美元名目）：高",
+  "value": 0.00335898885352504,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
+  "value": 104.821625293479,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
+  "value": -0.279046814034693,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
+  "value": 175.930046721597,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
+  "value": 0.210030156810126,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
+  "value": 140.331259107929,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
+  "value": -0.0348149242952218,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
+  "value": 145.393109197694,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
+  "value": 0.0,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：加權目標價：DCF 權重：低",
+  "value": 139.062275077079,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：加權目標價：DCF 權重：低",
+  "value": -0.0435428759694964,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：加權目標價：DCF 權重：高",
+  "value": 151.723943318308,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：加權目標價：DCF 權重：高",
+  "value": 0.0435428759694947,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾",
+  "value": 168.736344683734,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾",
+  "value": 0.160552557235021,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：低",
+  "value": 149.123813657687,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：低",
+  "value": 0.0256594310458049,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
+  "value": 141.865548815959,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
+  "value": -0.0242622253640516,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
+  "value": 136.012865704288,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
+  "value": -0.064516424094426,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數的 TTM 成長比剔除 FTC 一次性減項（本公司 TTM 營收加回 900；同業不變）：高",
+  "value": 157.886155704034,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數的 TTM 成長比剔除 FTC 一次性減項（本公司 TTM 營收加回 900；同業不變）：高",
+  "value": 0.0859259876570448,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：AI 代理不利組合：情境 B 的代理占比與抽成流失改用情境 C 值（agp_B＝0.25、agc_B",
+  "value": 138.204196734582,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 代理不利組合：情境 B 的代理占比與抽成流失改用情境 C 值（agp_B＝0.25、agc_B",
+  "value": -0.0494446573347345,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：AI 代理有利組合：情境 B 的新增需求比例與抽成流失改用情境 A 值（agu_B＝0.30、agc",
+  "value": 148.905758874993,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 代理有利組合：情境 B 的新增需求比例與抽成流失改用情境 A 值（agu_B＝0.30、agc",
+  "value": 0.0241596709547163,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：AI 代理極端不利組合：FY2032 代理占四成總預訂額、無新增需求、抽成流失六成（壓力測試，超出情",
+  "value": 123.266071794555,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 代理極端不利組合：FY2032 代理占四成總預訂額、無新增需求、抽成流失六成（壓力測試，超出情",
+  "value": -0.152187662298714,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 代理占比改用 A 值 10%：低",
+  "value": 146.318231799866,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 代理占比改用 A 值 10%：低",
+  "value": 0.00636290541743967,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 代理占比改用 C 值 25%：高",
+  "value": 143.490714561879,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 代理占比改用 C 值 25%：高",
+  "value": -0.0130844896729451,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 新增需求比例改用 C 值 5%：低",
+  "value": 144.624794471641,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 新增需求比例改用 C 值 5%：低",
+  "value": -0.00528439573438044,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 新增需求比例改用 A 值 30%：高",
+  "value": 146.545581286773,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 新增需求比例改用 A 值 30%：高",
+  "value": 0.00792659360157399,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 抽成流失比例改用 A 值 10%：低",
+  "value": 147.709429114047,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 抽成流失比例改用 A 值 10%：低",
+  "value": 0.0159314284503254,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 抽成流失比例改用 C 值 45%：高",
+  "value": 142.304682642556,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 抽成流失比例改用 C 值 45%：高",
+  "value": -0.021241904600432,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：旅遊需求同時轉弱：FY2027 間夜年增 2%、每間夜總預訂額持平：低",
+  "value": 132.121153569382,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：旅遊需求同時轉弱：FY2027 間夜年增 2%、每間夜總預訂額持平：低",
+  "value": -0.0912832506406167,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：旅遊需求同時轉強：FY2027 間夜年增 8%、每間夜總預訂額 +4%：高",
+  "value": 157.310919441049,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：旅遊需求同時轉強：FY2027 間夜年增 8%、每間夜總預訂額 +4%：高",
+  "value": 0.0819695672588618,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：抽成率同時下滑：FY2032 商家與代理抽成率皆 13.0%：低",
+  "value": 137.500687637451,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：抽成率同時下滑：FY2032 商家與代理抽成率皆 13.0%：低",
+  "value": -0.0542833261066805,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：成本同時不利：FY2032 行銷占總預訂額 5.2%、固定費用占營收 18.5%：低",
+  "value": 132.074805574527,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本同時不利：FY2032 行銷占總預訂額 5.2%、固定費用占營收 18.5%：低",
+  "value": -0.0916020277484916,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：成本同時有利：FY2032 行銷占總預訂額 4.0%、固定費用占營收 14.5%：高",
+  "value": 158.71141282086,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本同時有利：FY2032 行銷占總預訂額 4.0%、固定費用占營收 14.5%：高",
+  "value": 0.0916020277484901,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：抽成率同時上升：FY2032 商家 14.0%、代理 14.5%（付款與廣告變現提高）：高",
+  "value": 150.995606100544,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：抽成率同時上升：FY2032 商家 14.0%、代理 14.5%（付款與廣告變現提高）：高",
+  "value": 0.0385334417412628,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：長期需求轉弱：FY2032 間夜年增 2%、每間夜總預訂額持平：低",
+  "value": 139.19802702406,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期需求轉弱：FY2032 間夜年增 2%、每間夜總預訂額持平：低",
+  "value": -0.0426091869677954,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：長期需求轉強：FY2032 間夜年增 6%、每間夜總預訂額 +3.5%：高",
+  "value": 151.311415651411,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期需求轉強：FY2032 間夜年增 6%、每間夜總預訂額 +3.5%：高",
+  "value": 0.0407055498460396,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：被代理侵蝕的完整空方情境：AI 極端不利組合＋抽成率同時降到 13.0%：低",
+  "value": 116.325443027665,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：被代理侵蝕的完整空方情境：AI 極端不利組合＋抽成率同時降到 13.0%：低",
+  "value": -0.199924647945349,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：代理後端的完整多方情境：AI 有利組合＋FY2027 間夜 8%＋商家抽成率 14.0%：高",
+  "value": 161.549330623924,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理後端的完整多方情境：AI 有利組合＋FY2027 間夜 8%＋商家抽成率 14.0%：高",
+  "value": 0.111120956937942,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 13.673024894866536,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "間夜數 Q3'26（百萬）",
+  "value": 345.0,
+  "source": "Q!K4"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "間夜數 Q3'25（百萬）",
+  "value": 323.0,
+  "source": "Q!G4"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "行銷費用 Q3'26",
+  "value": 2588.0,
+  "source": "Q!K13"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "總預訂額 Q3'26",
+  "value": 54461.0,
+  "source": "Q!K7"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "行銷費用 Q3'25",
+  "value": 2340.0,
+  "source": "Q!G13"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "總預訂額 Q3'25",
+  "value": 49669.0,
+  "source": "Q!G7"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "營收 Q3'26（含 FTC 減項）",
+  "value": 8893.0,
+  "source": "Q!K12"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "營收 Q3'25",
+  "value": 9008.0,
+  "source": "Q!G12"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "FTC 案營收減項 Q3'26",
+  "value": -900.0,
+  "source": "Q!K11"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "自由現金流近四季",
+  "value": 9237.0,
+  "source": "Q!N34"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "AI 淨效果（營業利益層）FY2032E 情境 A",
+  "value": 212.092164784708,
+  "source": "Val!B105"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "AI 淨效果（營業利益層）FY2032E 情境 B",
+  "value": -1059.27365845851,
+  "source": "Val!C105"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "AI 淨效果（營業利益層）FY2032E 情境 C",
+  "value": -4342.33121768618,
+  "source": "Val!D105"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "AI 代理總預訂額上流失的抽成營收 FY2032E 情境 C",
+  "value": 4606.85706678364,
+  "source": "Val!D108"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "整體抽成率 FY2032E（情境 B）",
+  "value": 0.131359125,
+  "source": "Val!D110"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "情境 B：AI 代理占總預訂額 FY2032",
+  "value": 0.15,
+  "source": "In!E43"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "情境 C：AI 代理占總預訂額 FY2032",
+  "value": 0.25,
+  "source": "In!E44"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "現價隱含 FY2028–FY2032 EBIT 利益率",
+  "value": 0.351813460594802,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "模型情境 B FY2028–FY2032 平均 EBIT 利益率",
+  "value": 0.344486438491295,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "本公司現行 P/S ÷ 同業中位",
+  "value": 1.50598772749625,
+  "source": "Val!B72"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "歷史相對倍數（geo_base）",
+  "value": 1.16931001383226,
+  "source": "Val!B58"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "市場共識目標價（StockAnalysis，Interested-party）",
+  "value": 215.53,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "現價 ÷ 情境 B FY2027E EPS",
+  "value": 13.6730248948665,
+  "source": "Val!B74"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "反解：加權目標價等於現價所需的 FY2032 行銷費用占總預訂額",
+  "value": 0.0408314589794042,
+  "source": "Recon!C24"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "FY2032 行銷費用占總預訂額（基準）",
+  "value": 0.046,
+  "source": "Recon!D24"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "間夜數 Q3'26 年增",
+  "value": 0.06811145510835903,
+  "source": "本頁計算：Q 頁 Q3'26 ÷ Q3'25 − 1"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "行銷費用占總預訂額 Q3'26",
+  "value": 0.047520243844218796,
+  "source": "本頁計算：Q 頁行銷費用 ÷ 總預訂額"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "行銷費用占總預訂額 Q3'25",
+  "value": 0.047111880649902356,
+  "source": "本頁計算：Q 頁行銷費用 ÷ 總預訂額"
+ },
+ {
+  "page": "Booking",
+  "fig": "命題",
+  "label": "營收 Q3'26 年增（剔除 FTC 減項）",
+  "value": 0.08714476021314388,
+  "source": "本頁計算：Q 頁（Q3'26 營收 − FTC 減項）÷ Q3'25 − 1"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：現價（美元）",
+  "value": 153.22,
+  "source": "RevDCF!B4"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含股權價值（百萬美元）",
+  "value": 115514.772041,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含企業價值 EV（扣現金與長期投資 x 計入比例，加有息債務與法律應計負債）",
+  "value": 120795.772041,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 FY2028–FY2032 EBIT 利益率",
+  "value": 0.351813460594802,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：模型情境 B FY2028–FY2032 平均 EBIT 利益率",
+  "value": 0.344486438491295,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：Comparable：現價 ÷ 模型每股價值",
+  "value": 1.18027771589718,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：Comparable 主腿：現價隱含 P/S（現價市值 ÷ 目標時點 TTM 營收）",
+  "value": 3.71277340780187,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：Comparable 主腿：模型 P/S（同業中位 x 相對倍數）",
+  "value": 3.14567779921154,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：模型情境 B FY2028 營收（百萬美元）",
+  "value": 33409.8382133241,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "Booking",
+  "fig": "表4",
+  "label": "RevDCF：模型 WACC",
+  "value": 0.0952918830832124,
+  "source": "RevDCF!B15"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2023A",
+  "value": 21365.0,
+  "source": "PL!C71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 23739.0,
+  "source": "PL!D71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 26917.0,
+  "source": "PL!E71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 28187.1379173991,
+  "source": "PL!F71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 31220.8487797075,
+  "source": "PL!G71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 33409.8382133241,
+  "source": "PL!H71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 35644.02984062,
+  "source": "PL!I71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 37912.2154032314,
+  "source": "PL!J71"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2023A",
+  "value": 5835.0,
+  "source": "PL!C84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 7555.0,
+  "source": "PL!D84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 8825.0,
+  "source": "PL!E84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 9220.91020498762,
+  "source": "PL!F84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 11002.7819210766,
+  "source": "PL!G84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 11690.8678865053,
+  "source": "PL!H84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 12379.844307278,
+  "source": "PL!I84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 13064.6321921547,
+  "source": "PL!J84"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2023A",
+  "value": 0.273110227006787,
+  "source": "PL!C85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.318252664391929,
+  "source": "PL!D85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.327859716907531,
+  "source": "PL!E85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.327131836939564,
+  "source": "PL!F85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.352417770532491,
+  "source": "PL!G85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.349922912282853,
+  "source": "PL!H85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.347318873949822,
+  "source": "PL!I85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.344602183048399,
+  "source": "PL!J85"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2023A",
+  "value": 4289.0,
+  "source": "PL!C96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": 5882.0,
+  "source": "PL!D96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 5404.0,
+  "source": "PL!E96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 7294.25210894022,
+  "source": "PL!F96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 8448.36990565049,
+  "source": "PL!G96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 8991.95781833922,
+  "source": "PL!H96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 9536.24919074962,
+  "source": "PL!I96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 10077.2316198022,
+  "source": "PL!J96"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS（淨利 ÷ 評價日股數，美元／股；不預測買回） FY2026",
+  "value": 9.67517217395485,
+  "source": "PL!F97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS（淨利 ÷ 評價日股數，美元／股；不預測買回） FY2027",
+  "value": 11.2060060724036,
+  "source": "PL!G97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS（淨利 ÷ 評價日股數，美元／股；不預測買回） FY2028",
+  "value": 11.9270267566898,
+  "source": "PL!H97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS（淨利 ÷ 評價日股數，美元／股；不預測買回） FY2029",
+  "value": 12.6489805172974,
+  "source": "PL!I97"
+ },
+ {
+  "page": "Booking",
+  "fig": "表5",
+  "label": "EPS（淨利 ÷ 評價日股數，美元／股；不預測買回） FY2030",
+  "value": 13.3665452608785,
+  "source": "PL!J97"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2023A",
+  "value": 10936.0,
+  "source": "PL!C67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2024A",
+  "value": 14142.0,
+  "source": "PL!D67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2025A",
+  "value": 17755.0,
+  "source": "PL!E67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2026",
+  "value": 20328.5215067689,
+  "source": "PL!F67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2027",
+  "value": 22397.3972445219,
+  "source": "PL!G67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2028",
+  "value": 24588.4612614463,
+  "source": "PL!H67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2029",
+  "value": 26897.9418142162,
+  "source": "PL!I67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "商家 FY2030",
+  "value": 29320.5076586454,
+  "source": "PL!J67"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2023A",
+  "value": 9414.0,
+  "source": "PL!C68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2024A",
+  "value": 8524.0,
+  "source": "PL!D68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2025A",
+  "value": 7968.0,
+  "source": "PL!E68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2026",
+  "value": 7489.18702101985,
+  "source": "PL!F68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2027",
+  "value": 7452.46779440641,
+  "source": "PL!G68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2028",
+  "value": 7348.94041428092,
+  "source": "PL!H68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2029",
+  "value": 7173.52580425037,
+  "source": "PL!I68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "代理 FY2030",
+  "value": 6921.64666465897,
+  "source": "PL!J68"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2023A",
+  "value": 1015.0,
+  "source": "PL!C69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2024A",
+  "value": 1073.0,
+  "source": "PL!D69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2025A",
+  "value": 1194.0,
+  "source": "PL!E69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2026",
+  "value": 1269.42938961039,
+  "source": "PL!F69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2027",
+  "value": 1370.98374077922,
+  "source": "PL!G69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2028",
+  "value": 1472.43653759688,
+  "source": "PL!H69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2029",
+  "value": 1572.56222215347,
+  "source": "PL!I69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "廣告及其他 FY2030",
+  "value": 1670.06107992699,
+  "source": "PL!J69"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2023A",
+  "value": 0.0,
+  "source": "PL!C70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2024A",
+  "value": 0.0,
+  "source": "PL!D70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2025A",
+  "value": 0.0,
+  "source": "PL!E70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2026",
+  "value": -900.0,
+  "source": "PL!F70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2027",
+  "value": 0.0,
+  "source": "PL!G70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2028",
+  "value": 0.0,
+  "source": "PL!H70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2029",
+  "value": 0.0,
+  "source": "PL!I70"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖6",
+  "label": "FTC 案減項 FY2030",
+  "value": 0.0,
+  "source": "PL!J70"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 間夜數年增 模型",
+  "value": 0.020046439628483,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 間夜數年增 對照",
+  "value": 0.02,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 間夜數年增 說明",
+  "value": "對照公司指引 1%–3%（取中點；Interested-party）（差距欄為百分點差）",
+  "source": "Recon!F5"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 總預訂額年增 模型",
+  "value": 0.0301961950995751,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 總預訂額年增 對照",
+  "value": 0.03,
+  "source": "Recon!D6"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 總預訂額年增 說明",
+  "value": "對照公司指引 2%–4%（取中點）（差距欄為百分點差）",
+  "source": "Recon!F6"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 營收年增 模型",
+  "value": 0.00962953495024754,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 營收年增 對照",
+  "value": 0.01,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "Q4'26 營收年增 說明",
+  "value": "對照公司指引：調整後營收 0%–2%（Q4 無 FTC 減項，調整後＝GAAP）（差距欄為百分點差）",
+  "source": "Recon!F7"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "合併營收 模型",
+  "value": 28187.1379173991,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "合併營收 對照",
+  "value": 28500.0,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "合併營收 說明",
+  "value": "共識：StockAnalysis 平均（未註明是否含 FTC 減項 −900；模型含）",
+  "source": "Recon!F8"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "合併營收 模型",
+  "value": 31220.8487797075,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "合併營收 對照",
+  "value": 31500.0,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "合併營收 說明",
+  "value": "共識：StockAnalysis 摘要框",
+  "source": "Recon!F9"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "EPS（美元／股） 模型",
+  "value": 11.2060060724036,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "EPS（美元／股） 對照",
+  "value": 12.23,
+  "source": "Recon!D10"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "EPS（美元／股） 說明",
+  "value": "模型為 GAAP、以評價日股數、不預測買回；共識為非 GAAP（不含無形資產攤銷、匯兌等），口徑不同",
+  "source": "Recon!F10"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "共識平均目標價（StockAnalysis；頁面價格日 2026-11-13） 模型",
+  "value": 145.393109197694,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "共識平均目標價（StockAnalysis；頁面價格日 2026-11-13） 對照",
+  "value": 215.53,
+  "source": "Recon!D14"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "共識平均目標價（StockAnalysis；頁面價格日 2026-11-13） 說明",
+  "value": "36 位分析師；中位 213、低 150、高 267",
+  "source": "Recon!F14"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "商家抽成率（商家營收 ÷ 商家總預訂額） 模型",
+  "value": 0.136030014163536,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "商家抽成率（商家營收 ÷ 商家總預訂額） 對照",
+  "value": 0.136550663333974,
+  "source": "Recon!D18"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "商家抽成率（商家營收 ÷ 商家總預訂額） 說明",
+  "value": "FY2024A 13.57%；FY2026E 不含 FTC 減項",
+  "source": "Recon!F18"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "代理抽成率（代理營收 ÷ 代理總預訂額） 模型",
+  "value": 0.138516809182601,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "代理抽成率（代理營收 ÷ 代理總預訂額） 對照",
+  "value": 0.142077671980315,
+  "source": "Recon!D19"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "代理抽成率（代理營收 ÷ 代理總預訂額） 說明",
+  "value": "FY2024A 13.88%",
+  "source": "Recon!F19"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "商家總預訂額占比 模型",
+  "value": 0.734325551789585,
+  "source": "Recon!C20"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "商家總預訂額占比 對照",
+  "value": 0.698657224070024,
+  "source": "Recon!D20"
+ },
+ {
+  "page": "Booking",
+  "fig": "表8",
+  "label": "商家總預訂額占比 說明",
+  "value": "FY2024A 62.9%；Booking.com 由代理轉商家",
+  "source": "Recon!F20"
+ },
+ {
+  "page": "Booking",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 75.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

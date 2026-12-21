@@ -141,3 +141,6 @@ BSY,BSY,USD,2026-12-18,38.720001,Yahoo Finance 日線收盤（未還原股利、
 TRMB,TRMB,USD,2026-12-18,56.389999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,Autodesk 同業
 FIG,FIG,USD,2026-12-18,14.72,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,Autodesk 同業；Figma（2025-07 上市）
 SHOP,SHOP,USD,2026-12-18,165.710007,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Publicis、Shopify 模型接上每週換價補列）,Shopify 本公司（NASDAQ）
+BKNG,BKNG,USD,2026-12-18,153.220001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Booking、Spotify 模型接上每週換價補列）,Booking 本公司（NASDAQ）；2026-04-02 已 1 拆 25
+EXPE,EXPE,USD,2026-12-18,234.949997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Booking、Spotify 模型接上每週換價補列）,Booking 同業
+ABNB,ABNB,USD,2026-12-18,184.369995,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Booking、Spotify 模型接上每週換價補列）,Booking 同業

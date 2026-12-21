@@ -1,0 +1,58 @@
+{
+ "company": "Spotify",
+ "ticker": "SPOT",
+ "model_sheet": "PL",
+ "note": "公司報告的兩個分部：Premium（訂閱）與 Ad-Supported（廣告）。2026-01-01 起公司把部分營收活動由 Ad-Supported 移到 Premium，並重編 2023 年起各期；本模型 FY2025A 起用重編後口徑，FY2023A–FY2024A 用重編前口徑（重編只搬移約 7–15 百萬歐元／季）。命題模組：Premium 營收＝平均訂閱數 x Premium ARPU x 12；廣告營收＝平均廣告 MAU x 廣告 ARPU x 12；營收成本＝音樂版稅（版稅占營收 x 營收）＋其他營收成本。金額百萬歐元（IFRS）。",
+ "official_segments": [
+  {
+   "name": "Premium（訂閱）",
+   "label": "Premium（訂閱）營收",
+   "period": "FY2025（Q1'25–Q4'25 合計，重編後）",
+   "value": 15391,
+   "unit": "百萬歐元",
+   "source": "Spotify 股東更新分部表（SEC 6-K 附件 99.1；2026 年各季重編後比較欄；data/facts_spotify.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126040435/ef20084028_ex99-1.htm"
+  },
+  {
+   "name": "Ad-Supported（廣告）",
+   "label": "Ad-Supported（廣告）營收",
+   "period": "FY2025（Q1'25–Q4'25 合計，重編後）",
+   "value": 1795,
+   "unit": "百萬歐元",
+   "source": "同上",
+   "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126040435/ef20084028_ex99-1.htm"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 17186,
+  "check": "Premium 15,391＋Ad-Supported 1,795＝17,186，差 0（百萬歐元）；Q4'24–Q3'26 共 8 季分部營收與分部成本逐季對帳亦為 0（Seg 頁）"
+ },
+ "sublines": [
+  {
+   "parent": "Premium（訂閱）",
+   "labels": [
+    "Premium 訂閱數（期末）",
+    "Premium ARPU（歐元／月；期初期末平均訂閱數推得）"
+   ],
+   "drivers": {
+    "Premium 訂閱數（期末）": "FY2027 起年增 sg（Assumed，FY2027 7.5% 線性到 FY2032 4%）扣情境侵蝕 erm",
+    "Premium ARPU（歐元／月；期初期末平均訂閱數推得）": "FY2027 起年增 ag（Assumed，5% 到 3%）扣情境侵蝕 era"
+   }
+  },
+  {
+   "parent": "Ad-Supported（廣告）",
+   "labels": [
+    "廣告支持 MAU（期末）",
+    "廣告 ARPU（歐元／月；期初期末平均廣告 MAU 推得）"
+   ],
+   "drivers": {
+    "廣告支持 MAU（期末）": "FY2027 起年增 am（Assumed，8% 到 4%）",
+    "廣告 ARPU（歐元／月；期初期末平均廣告 MAU 推得）": "情境廣告 ARPU 年增 adg（A／B／C）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收"
+ ]
+}

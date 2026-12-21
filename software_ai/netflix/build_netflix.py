@@ -1267,7 +1267,7 @@ put(RD, "A43", FX("股數（DCF 規格第 3a 節）：基準＝2026-09-30 流通
                   T0(I("sh_val"), "#,##0.0"), " 百萬股（Derived）；Sens 低案＝流通股、高案＝全部選擇權與 RSU。現金、債務與股數同為 2026-09-30。"))
 put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以評價日股數（稀釋口徑，不加淨現金、Netflix 無非控制權益）。股數口徑：所有 P/S 倍數（本公司現行、同業、歷史相對倍數庫）一律用基本流通股（市值＝價格 x 流通股），每股價值（DCF 與 Comparable）一律除以稀釋股數（庫藏股法）；WACC 權重與反向 DCF 的現價股權價值亦用稀釋股數。")
 put(RD, "A45", FX("G7 同業 P/S：中位數取 " + PXD + " 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者標逾期（",
-                  e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。Spotify 報表歐元，資料商換美元；歷史序列未在 relmult_hist.py 的換匯表內，年增為美元序列（README.md 整合待辦）。"))
+                  e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。Spotify 報表歐元，資料商換美元；歷史序列的 TTM 營收年增以季末匯率換回歐元報表幣別計（relmult_hist.py 換匯表 2026-12-21 加 SPOT；README 決策紀錄第 14 項）。"))
 put(RD, "A46", "無風險利率（G11 第 5 條）：現金流為美元，讀 software_ai/data/market_params_" + FN.PX.DATE + ".json 的 US＝" + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}）；ERP 5%，β＝StockAnalysis 5 年 {sg('beta_ss')[1]} 的 Blume 調整（區間 ∓0.30）。")
 put(RD, "A47", "給 AI供應鏈 的待登錄事項：Netflix 的 AI 需求端證據（均為公司說法，Interested-party）：GenAI 用於約 300 部作品（以後期製作為主）、收購 InterPositive（GenAI 製片工具）、以 LLM 改善片名推薦與搜尋、廣告全流程 AI 工具。Netflix 不自建 AI 算力，推論與生成向雲端與工具商購買。")
 put(RD, "A48", "未找到／未查（缺哪個數字）：2025 年起各地區會員數與 ARM；各地區廣告營收；GenAI 節省的內容成本金額；Q4 不動產交易金額與性質；第二個 β 來源；FY2028 共識；第二個股價來源。")
@@ -1280,7 +1280,7 @@ _SC = list((SENS or {}).get("cases", {}).items())
 _NG = [(k, v) for k, v in _SC if isinstance(v.get("gate"), (int, float)) and v["gate"] < 0]
 put(RD, "A52", FX("失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B ", T0(Vv("gate_B"), "#,##0"), " 百萬美元）", e(Vv("gate_chk")), "；敏感度 ", str(len(_SC)), " 案中收支關卡不通過 ", str(len(_NG)), " 案。",
                   "估值評等（", e(Vv("val_rating")), "）的推翻條件見重判觸發點與 Recon 頁反解。"))
-put(RD, "A53", "待判斷（交專案負責人）：(1) 相對倍數 PSG 成長比用前瞻對前瞻（本版）或 TTM 對 TTM（資料庫讀法，Sens 列）；(2) 同業名單是否加入 WBD、Paramount Skydance、Roku、Comcast（需補收盤檔）；(3) Spotify 歷史序列是否加入 relmult_hist.py 換匯表（共用檔）。")
+put(RD, "A53", "待判斷（交專案負責人）：(1) 相對倍數 PSG 成長比用前瞻對前瞻（本版）或 TTM 對 TTM（資料庫讀法，Sens 列）；(2) 同業名單是否加入 WBD、Paramount Skydance、Roku、Comcast（需補收盤檔）。（原第 3 項 Spotify 歷史序列換匯表：2026-12-21 已加入，見 README 決策紀錄第 14 項。）")
 for rr_ in list(range(1, 18)) + [29, 30, 31, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]:
     RD[f"A{rr_}"].alignment = Alignment(wrap_text=True, vertical="top")
 RD.column_dimensions["A"].width = 120
