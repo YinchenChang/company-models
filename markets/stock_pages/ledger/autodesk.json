@@ -10,21 +10,21 @@
   "page": "Autodesk",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Val!B8"
  },
  {
   "page": "Autodesk",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 172.349210620481,
+  "value": 168.207667439191,
   "source": "Val!B6"
  },
  {
   "page": "Autodesk",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 269.57113346389,
+  "value": 262.613285273717,
   "source": "Val!B7"
  },
  {
@@ -59,28 +59,28 @@
   "page": "Autodesk",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 227.159952367595,
+  "value": 221.355449570982,
   "source": "Val!B25"
  },
  {
   "page": "Autodesk",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 221.191568333395,
+  "value": 215.633656976908,
   "source": "Val!C25"
  },
  {
   "page": "Autodesk",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 214.297599134355,
+  "value": 209.019141901018,
   "source": "Val!D25"
  },
  {
   "page": "Autodesk",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.008079650737175648,
+  "value": -0.03299299159863056,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -388,35 +388,35 @@
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 2100.05577128912,
+  "value": 2095.02399390382,
   "source": "PL!G64"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 2450.1370043787,
+  "value": 2443.56849073982,
   "source": "PL!H64"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 2822.38802734815,
+  "value": 2814.14400312175,
   "source": "PL!I64"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 3163.74094116971,
+  "value": 3153.81275198265,
   "source": "PL!J64"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 3486.36012150678,
+  "value": 3474.77564023891,
   "source": "PL!K64"
  },
  {
@@ -451,35 +451,35 @@
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 10.1467597889052,
+  "value": 10.113766258038,
   "source": "PL!G66"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 12.1417667247877,
+  "value": 12.0774991535221,
   "source": "PL!H66"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 14.3658470143694,
+  "value": 14.2612579737771,
   "source": "PL!I66"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 16.5569901312122,
+  "value": 16.4053345641456,
   "source": "PL!J66"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 18.7722569151661,
+  "value": 18.5676378747484,
   "source": "PL!K66"
  },
  {
@@ -612,49 +612,49 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收率：高",
-  "value": 221.275815581025,
+  "value": 215.718354629338,
   "source": "Sens!D4"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收率：高",
-  "value": 0.00142850874853351,
+  "value": 0.00142926322847226,
   "source": "Sens!E4"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：股數口徑切換：高",
-  "value": 223.634352102056,
+  "value": 218.018881641594,
   "source": "Sens!D5"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：股數口徑切換：高",
-  "value": 0.0121025433459574,
+  "value": 0.0121089991966021,
   "source": "Sens!E5"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：策略性投資帳面值：低",
-  "value": 220.679655645253,
+  "value": 215.129959959522,
   "source": "Sens!D6"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：策略性投資帳面值：低",
-  "value": -0.00126953375506378,
+  "value": -0.00130224119864908,
   "source": "Sens!E6"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 稀釋加權股數：低",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D7"
  },
  {
@@ -668,7 +668,7 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 稀釋加權股數：高",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D8"
  },
  {
@@ -682,7 +682,7 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 回購金額：低",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D9"
  },
  {
@@ -696,7 +696,7 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 回購金額：高",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D10"
  },
  {
@@ -710,763 +710,763 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：β：低",
-  "value": 234.061923814586,
+  "value": 228.484419876752,
   "source": "Sens!D11"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：β：低",
-  "value": 0.0592946305721529,
+  "value": 0.0606931647032045,
   "source": "Sens!E11"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：β：高",
-  "value": 211.039035499272,
+  "value": 205.515219789063,
   "source": "Sens!D12"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：β：高",
-  "value": -0.0449001123198761,
+  "value": -0.0459367470643196,
   "source": "Sens!E12"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 231.002287717051,
+  "value": 225.430734898671,
   "source": "Sens!D13"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0454476278781522,
+  "value": 0.046517043700492,
   "source": "Sens!E13"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 212.862322830737,
+  "value": 207.333376233188,
   "source": "Sens!D14"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0366484563104985,
+  "value": -0.0374963198628292,
   "source": "Sens!E14"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 225.241748870968,
+  "value": 219.692642160618,
   "source": "Sens!D15"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.019377142899605,
+  "value": 0.0198790972314549,
   "source": "Sens!E15"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 216.666217495361,
+  "value": 211.115932480188,
   "source": "Sens!D16"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0194331607689212,
+  "value": -0.0199365599524488,
   "source": "Sens!E16"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 220.448955824554,
+  "value": 214.899260138823,
   "source": "Sens!D17"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00231361250720641,
+  "value": -0.00237321891803011,
   "source": "Sens!E17"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 221.471388259817,
+  "value": 215.921692574085,
   "source": "Sens!D18"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00231361250720852,
+  "value": 0.00237321891802988,
   "source": "Sens!E18"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 228.0925208258,
+  "value": 222.542825140069,
   "source": "Sens!D19"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.0322788886236614,
+  "value": 0.0331105009573101,
   "source": "Sens!E19"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：低",
-  "value": 240.404556610867,
+  "value": 234.291599923359,
   "source": "Sens!D20"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：低",
-  "value": 0.0879994995884119,
+  "value": 0.0876518351672977,
   "source": "Sens!E20"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：高",
-  "value": 201.515787473503,
+  "value": 196.529352789549,
   "source": "Sens!D21"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：高",
-  "value": -0.0879994995884145,
+  "value": -0.0876518351672978,
   "source": "Sens!E21"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：低",
-  "value": 231.181605897922,
+  "value": 225.588253386087,
   "source": "Sens!D22"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：低",
-  "value": 0.0462591686151714,
+  "value": 0.0472482917348511,
   "source": "Sens!E22"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：高",
-  "value": 212.58610734735,
+  "value": 207.078207288315,
   "source": "Sens!D23"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：高",
-  "value": -0.0378985254104368,
+  "value": -0.0386808905911849,
   "source": "Sens!E23"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：終值方法開關：高",
-  "value": 247.764472761084,
+  "value": 239.765476341839,
   "source": "Sens!D24"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法開關：高",
-  "value": 0.121308290408922,
+  "value": 0.113063210282694,
   "source": "Sens!E24"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：DCF 是否加回股票薪酬：高",
-  "value": 231.501704490532,
+  "value": 225.952008804801,
   "source": "Sens!D25"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
-  "value": 0.0477078396116299,
+  "value": 0.0489369534233015,
   "source": "Sens!E25"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：低（歷史低／高）",
-  "value": 185.308848588215,
+  "value": 183.238076997571,
   "source": "Sens!D26"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
-  "value": -0.161347283198005,
+  "value": -0.149353921420448,
   "source": "Sens!E26"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：高（歷史低／高）",
-  "value": 255.9642150558,
+  "value": 253.893443465155,
   "source": "Sens!D27"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
-  "value": 0.158417884499709,
+  "value": 0.178649468492055,
   "source": "Sens!E27"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 三大產品家族：低",
-  "value": 220.13522027568,
+  "value": 214.607832426729,
   "source": "Sens!D28"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 三大產品家族：低",
-  "value": -0.00373348626080794,
+  "value": -0.00372611371230069,
   "source": "Sens!E28"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 三大產品家族：高",
-  "value": 221.785123811202,
+  "value": 216.213120288585,
   "source": "Sens!D29"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 三大產品家族：高",
-  "value": 0.00373348627217407,
+  "value": 0.00372611372347009,
   "source": "Sens!E29"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 其他產品營收年增：低",
-  "value": 220.691042558837,
+  "value": 215.149282466992,
   "source": "Sens!D30"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 其他產品營收年增：低",
-  "value": -0.00121799997194461,
+  "value": -0.00121254032709994,
   "source": "Sens!E30"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 其他產品營收年增：高",
-  "value": 221.267748594583,
+  "value": 215.708983658696,
   "source": "Sens!D31"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 其他產品營收年增：高",
-  "value": 0.00139199996793549,
+  "value": 0.00138576037382721,
   "source": "Sens!E31"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 AutoCAD 與 AutoCAD LT 年增：低",
-  "value": 219.19631525128,
+  "value": 213.713216051173,
   "source": "Sens!D32"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 AutoCAD 與 AutoCAD LT 年增：低",
-  "value": -0.00798269106420013,
+  "value": -0.00787919108666024,
   "source": "Sens!E32"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 AutoCAD 與 AutoCAD LT 年增：高",
-  "value": 222.773178321465,
+  "value": 217.154769000006,
   "source": "Sens!D33"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 AutoCAD 與 AutoCAD LT 年增：高",
-  "value": 0.00820512702594023,
+  "value": 0.00809752929874041,
   "source": "Sens!E33"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 AutoCAD 與 LT 年增：低",
-  "value": 219.952122332986,
+  "value": 214.445928285706,
   "source": "Sens!D34"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 AutoCAD 與 LT 年增：低",
-  "value": -0.0045621330753074,
+  "value": -0.00447772126529211,
   "source": "Sens!E34"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 AutoCAD 與 LT 年增：高",
-  "value": 222.009803461773,
+  "value": 216.414809341123,
   "source": "Sens!D35"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 AutoCAD 與 LT 年增：高",
-  "value": 0.00475031952539995,
+  "value": 0.00466241476114204,
   "source": "Sens!E35"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 AEC 年增：低",
-  "value": 216.911933117856,
+  "value": 211.517475556923,
   "source": "Sens!D36"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 AEC 年增：低",
-  "value": -0.0183211249652556,
+  "value": -0.0180724766287087,
   "source": "Sens!E36"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 AEC 年增：高",
-  "value": 227.248363454227,
+  "value": 221.456511542722,
   "source": "Sens!D37"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 AEC 年增：高",
-  "value": 0.028458483508246,
+  "value": 0.0280675076186323,
   "source": "Sens!E37"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 AEC 年增：低",
-  "value": 218.471384210181,
+  "value": 213.029100690442,
   "source": "Sens!D38"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 AEC 年增：低",
-  "value": -0.0112635132793485,
+  "value": -0.0110550596530477,
   "source": "Sens!E38"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 AEC 年增：高",
-  "value": 223.548478705459,
+  "value": 217.887070425757,
   "source": "Sens!D39"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 AEC 年增：高",
-  "value": 0.0117139059014653,
+  "value": 0.0114970920226034,
   "source": "Sens!E39"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 MFG 年增：低",
-  "value": 219.514553150411,
+  "value": 214.019991374031,
   "source": "Sens!D40"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 MFG 年增：低",
-  "value": -0.00654244101284585,
+  "value": -0.00645504808281505,
   "source": "Sens!E40"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 MFG 年增：高",
-  "value": 222.446533329498,
+  "value": 216.839948505917,
   "source": "Sens!D41"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 MFG 年增：高",
-  "value": 0.00672682897363508,
+  "value": 0.00663603819852066,
   "source": "Sens!E41"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 MFG 年增：低",
-  "value": 220.094497665088,
+  "value": 214.582161575087,
   "source": "Sens!D42"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 MFG 年增：低",
-  "value": -0.00391778468081561,
+  "value": -0.00384528550039664,
   "source": "Sens!E42"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 MFG 年增：高",
-  "value": 221.860842557578,
+  "value": 216.272275038885,
   "source": "Sens!D43"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 MFG 年增：高",
-  "value": 0.00407616679091283,
+  "value": 0.00400072780585159,
   "source": "Sens!E43"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 其他產品年增：低",
-  "value": 218.411799739968,
+  "value": 212.961517409305,
   "source": "Sens!D44"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 其他產品年增：低",
-  "value": -0.0115331748643405,
+  "value": -0.0113688015020057,
   "source": "Sens!E44"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2028 其他產品年增：高",
-  "value": 223.269518002256,
+  "value": 217.62856587274,
   "source": "Sens!D45"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 其他產品年增：高",
-  "value": 0.0104514127533801,
+  "value": 0.0102970364014032,
   "source": "Sens!E45"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 其他產品年增：低",
-  "value": 220.413897295197,
+  "value": 214.887908413484,
   "source": "Sens!D46"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 其他產品年增：低",
-  "value": -0.00247227698068586,
+  "value": -0.00242591702970507,
   "source": "Sens!E46"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2033 其他產品年增：高",
-  "value": 221.738266103599,
+  "value": 216.1548006767,
   "source": "Sens!D47"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 其他產品年增：高",
-  "value": 0.00352142222836971,
+  "value": 0.00345537660394157,
   "source": "Sens!E47"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AutoCAD 與 LT 中以 2D 製圖與文件為主、可被 AI 自動化取代的席位占比：低",
-  "value": 221.866363012756,
+  "value": 216.280669862351,
   "source": "Sens!D48"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AutoCAD 與 LT 中以 2D 製圖與文件為主、可被 AI 自動化取代的席位占比：低",
-  "value": 0.00410115072863793,
+  "value": 0.00403969909270807,
   "source": "Sens!E48"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AutoCAD 與 LT 中以 2D 製圖與文件為主、可被 AI 自動化取代的席位占比：高",
-  "value": 220.079654802933,
+  "value": 214.564849602433,
   "source": "Sens!D49"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AutoCAD 與 LT 中以 2D 製圖與文件為主、可被 AI 自動化取代的席位占比：高",
-  "value": -0.00398495905897545,
+  "value": -0.00392565286667723,
   "source": "Sens!E49"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AEC 與 MFG 席位受 AI 侵蝕的比例：低",
-  "value": 224.633209412275,
+  "value": 218.93591273927,
   "source": "Sens!D50"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AEC 與 MFG 席位受 AI 侵蝕的比例：低",
-  "value": 0.016623074358344,
+  "value": 0.0163661324297999,
   "source": "Sens!E50"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AEC 與 MFG 席位受 AI 侵蝕的比例：高",
-  "value": 217.418393810093,
+  "value": 212.01063886709,
   "source": "Sens!D51"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AEC 與 MFG 席位受 AI 侵蝕的比例：高",
-  "value": -0.0160290345511501,
+  "value": -0.0157830647184405,
   "source": "Sens!E51"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：NTM 對 FY2028 三大家族營收的水準效果：低",
-  "value": 220.082496179397,
+  "value": 214.59283028333,
   "source": "Sens!D52"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：NTM 對 FY2028 三大家族營收的水準效果：低",
-  "value": -0.00397209983444757,
+  "value": -0.00379575815881406,
   "source": "Sens!E52"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：NTM 對 FY2028 三大家族營收的水準效果：高（NTM 逆風為 0）",
-  "value": 221.728138422125,
+  "value": 216.125916670437,
   "source": "Sens!D53"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：NTM 對 FY2028 三大家族營收的水準效果：高（NTM 逆風為 0）",
-  "value": 0.00347558735514153,
+  "value": 0.00332128838895973,
   "source": "Sens!E53"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2027 AI 計價營收：低",
-  "value": 221.058819300166,
+  "value": 215.503715646563,
   "source": "Sens!D54"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 AI 計價營收：低",
-  "value": 0.000446448140716926,
+  "value": 0.000432844732930704,
   "source": "Sens!E54"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：FY2027 AI 計價營收：高",
-  "value": 220.762877526224,
+  "value": 215.223997776236,
   "source": "Sens!D55"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 AI 計價營收：高",
-  "value": -0.000892896281432964,
+  "value": -0.00086568946586163,
   "source": "Sens!E55"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AI 計價加價率：低",
-  "value": 219.898029996657,
+  "value": 214.394887963894,
   "source": "Sens!D56"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 計價加價率：低",
-  "value": -0.00480693889632511,
+  "value": -0.00471466573835266,
   "source": "Sens!E56"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AI 計價加價率：高",
-  "value": 222.022314087714,
+  "value": 216.426064749014,
   "source": "Sens!D57"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 計價加價率：高",
-  "value": 0.00480693889632722,
+  "value": 0.00471466573835255,
   "source": "Sens!E57"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：每 AI 任務的等效售價：低",
-  "value": 220.805782359119,
+  "value": 215.256086673388,
   "source": "Sens!D58"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：每 AI 任務的等效售價：低",
-  "value": -0.000698721772522837,
+  "value": -0.000716723186715007,
   "source": "Sens!E58"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：每 AI 任務的等效售價：高",
-  "value": 221.037366883718,
+  "value": 215.487671197987,
   "source": "Sens!D59"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：每 AI 任務的等效售價：高",
-  "value": 0.000349360886259698,
+  "value": 0.000358361593357559,
   "source": "Sens!E59"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：設計代理任務相對 0.1 小時任務的 token 倍數：低",
-  "value": 221.063098497563,
+  "value": 215.513402811832,
   "source": "Sens!D60"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：設計代理任務相對 0.1 小時任務的 token 倍數：低",
-  "value": 0.000465814515016261,
+  "value": 0.000477815457813113,
   "source": "Sens!E60"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：設計代理任務相對 0.1 小時任務的 token 倍數：高",
-  "value": 220.599929448364,
+  "value": 215.050233762633,
   "source": "Sens!D61"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：設計代理任務相對 0.1 小時任務的 token 倍數：高",
-  "value": -0.00163035080255314,
+  "value": -0.00167235410233657,
   "source": "Sens!E61"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 221.099388477503,
+  "value": 215.549692791771,
   "source": "Sens!D62"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 0.000630052167460926,
+  "value": 0.000646284422521015,
   "source": "Sens!E62"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：低",
-  "value": 221.58516535386,
+  "value": 216.035469668129,
   "source": "Sens!D63"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：低",
-  "value": 0.00282853378461079,
+  "value": 0.00290140629298263,
   "source": "Sens!E63"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": 219.710185418836,
+  "value": 214.160489733104,
   "source": "Sens!D64"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": -0.00565706756922069,
+  "value": -0.00580281258596538,
   "source": "Sens!E64"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：token 價格是否同步傳導到 AI 計價售價：高（價格傳導到售價）",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D65"
  },
  {
@@ -1480,91 +1480,91 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：低",
-  "value": 221.782536671381,
+  "value": 216.23284098565,
   "source": "Sens!D66"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：低",
-  "value": 0.00372177764705373,
+  "value": 0.0038176631104756,
   "source": "Sens!E66"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：高",
-  "value": 216.423922486836,
+  "value": 210.874226801104,
   "source": "Sens!D67"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：高",
-  "value": -0.0205297158914377,
+  "value": -0.0210586301654316,
   "source": "Sens!E67"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：內嵌：低",
-  "value": 220.851499459592,
+  "value": 215.301803773861,
   "source": "Sens!D68"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：低",
-  "value": -0.000491819777242553,
+  "value": -0.000504490702732507,
   "source": "Sens!E68"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：內嵌：高",
-  "value": 221.322413984162,
+  "value": 215.772718298431,
   "source": "Sens!D69"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：高",
-  "value": 0.00163939925747147,
+  "value": 0.00168163567577628,
   "source": "Sens!E69"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：低",
-  "value": 221.521111276974,
+  "value": 215.971415591243,
   "source": "Sens!D70"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
-  "value": 0.00253864408958582,
+  "value": 0.00260404806802783,
   "source": "Sens!E70"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：高",
-  "value": 214.805568658503,
+  "value": 209.255872972772,
   "source": "Sens!D71"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
-  "value": -0.0278539038361503,
+  "value": -0.0285715137340747,
   "source": "Sens!E71"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業成本率：高",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D72"
  },
  {
@@ -1578,259 +1578,259 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 非 GAAP 營業利益率：低",
-  "value": 220.913904167654,
+  "value": 215.364208481922,
   "source": "Sens!D73"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 非 GAAP 營業利益率：低",
-  "value": -0.000209394634805182,
+  "value": -0.000214789342257715,
   "source": "Sens!E73"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 非 GAAP 營業利益率：高",
-  "value": 221.029573853983,
+  "value": 215.479878168252,
   "source": "Sens!D74"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 非 GAAP 營業利益率：高",
-  "value": 0.000314091952211548,
+  "value": 0.00032218401338624,
   "source": "Sens!E74"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：低",
-  "value": 214.162842093229,
+  "value": 208.613146407498,
   "source": "Sens!D75"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
-  "value": -0.0307626930506668,
+  "value": -0.0315552431057625,
   "source": "Sens!E75"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：高",
-  "value": 228.136036133412,
+  "value": 222.586340447681,
   "source": "Sens!D76"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
-  "value": 0.0324758259595162,
+  "value": 0.03331251205885,
   "source": "Sens!E76"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：低",
-  "value": 225.340519057365,
+  "value": 219.790823371633,
   "source": "Sens!D77"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：低",
-  "value": 0.0198241473777612,
+  "value": 0.0203348838425599,
   "source": "Sens!E77"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：高",
-  "value": 217.661385591008,
+  "value": 212.111689905277,
   "source": "Sens!D78"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：高",
-  "value": -0.0149293260440957,
+  "value": -0.0153139555093796,
   "source": "Sens!E78"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 調節其他項：低",
-  "value": 222.236889953457,
+  "value": 216.687194267726,
   "source": "Sens!D79"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 調節其他項：低",
-  "value": 0.00577804542543525,
+  "value": 0.00592690723713596,
   "source": "Sens!E79"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 調節其他項：高",
-  "value": 218.406736219641,
+  "value": 212.85704053391,
   "source": "Sens!D80"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 調節其他項：高",
-  "value": -0.0115560908508741,
+  "value": -0.0118538144742721,
   "source": "Sens!E80"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 重組與併購費用：低",
-  "value": 221.001473436816,
+  "value": 215.451777751085,
   "source": "Sens!D81"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 重組與併購費用：低",
-  "value": 0.000186917824370969,
+  "value": 0.000191733453867027,
   "source": "Sens!E81"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 重組與併購費用：高",
-  "value": 220.929195996212,
+  "value": 215.379500310481,
   "source": "Sens!D82"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 重組與併購費用：高",
-  "value": -0.000140188368279115,
+  "value": -0.000143800090399271,
   "source": "Sens!E82"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：低",
-  "value": 220.447353257299,
+  "value": 214.897657571567,
   "source": "Sens!D83"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：低",
-  "value": -0.00232086524981689,
+  "value": -0.00238065851559799,
   "source": "Sens!E83"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：高",
-  "value": 221.399870245947,
+  "value": 215.850174560215,
   "source": "Sens!D84"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：高",
-  "value": 0.00198994325401669,
+  "value": 0.00204121086029918,
   "source": "Sens!E84"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：低",
-  "value": 221.304936170383,
+  "value": 215.755240484652,
   "source": "Sens!D85"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：低",
-  "value": 0.00156029987219553,
+  "value": 0.00160049842528309,
   "source": "Sens!E85"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：高",
-  "value": 220.624566892777,
+  "value": 215.074871207046,
   "source": "Sens!D86"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：高",
-  "value": -0.00151884905911537,
+  "value": -0.00155797970035898,
   "source": "Sens!E86"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：低",
-  "value": 213.01237176236,
+  "value": 209.057746832964,
   "source": "Sens!D87"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：低",
-  "value": -0.0359693794875752,
+  "value": -0.02949127466288,
   "source": "Sens!E87"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：高",
-  "value": 222.632893684728,
+  "value": 218.678268755332,
   "source": "Sens!D88"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：高",
-  "value": 0.00757024049666022,
+  "value": 0.0151700718282177,
   "source": "Sens!E88"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：低",
-  "value": 220.483885538578,
+  "value": 215.117056038222,
   "source": "Sens!D89"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：低",
-  "value": -0.00215553101359978,
+  "value": -0.00136214506924204,
   "source": "Sens!E89"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：高",
-  "value": 221.513819564443,
+  "value": 215.886177190763,
   "source": "Sens!D90"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：高",
-  "value": 0.00250564396805419,
+  "value": 0.00220834586300156,
   "source": "Sens!E90"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：低",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D91"
  },
  {
@@ -1844,7 +1844,7 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：高",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D92"
  },
  {
@@ -1858,7 +1858,7 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：低",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D93"
  },
  {
@@ -1872,7 +1872,7 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：高",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Sens!D94"
  },
  {
@@ -1886,182 +1886,182 @@
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：token 價格與 AI 加價售價聯動（價格 2 倍）",
-  "value": 222.166522481023,
+  "value": 216.519692012407,
   "source": "Sens!D95"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與 AI 加價售價聯動（價格 2 倍）",
-  "value": 0.00545958318048112,
+  "value": 0.00514931155956178,
   "source": "Sens!E95"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：token 價格與 AI 加價售價聯動（價格 0.5 倍）",
-  "value": 220.356996822766,
+  "value": 214.855868528477,
   "source": "Sens!D96"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與 AI 加價售價聯動（價格 0.5 倍）",
-  "value": -0.00272979159024234,
+  "value": -0.00257465577978322,
   "source": "Sens!E96"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 219.282581392105,
+  "value": 213.776185672949,
   "source": "Sens!D97"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": -0.00759227617617886,
+  "value": -0.00758686722738888,
   "source": "Sens!E97"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": 214.74368960705,
+  "value": 212.672918016406,
   "source": "Sens!D98"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": -0.0281339500131654,
+  "value": -0.0127085663907915,
   "source": "Sens!E98"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：相對倍數取前瞻 PSG 單讀數（同口徑賣方共識成長比）",
-  "value": 227.47722948785,
+  "value": 218.206324181149,
   "source": "Sens!D99"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取前瞻 PSG 單讀數（同口徑賣方共識成長比）",
-  "value": 0.0294942630856592,
+  "value": 0.0129791636506504,
   "source": "Sens!E99"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：相對倍數取工具原方法 geo_base（TTM 成長比；含 NTM 墊高）",
-  "value": 221.951082693655,
+  "value": 219.88031110301,
   "source": "Sens!D100"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取工具原方法 geo_base（TTM 成長比；含 NTM 墊高）",
-  "value": 0.0044845667991269,
+  "value": 0.0207503127153363,
   "source": "Sens!E100"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝現行相對值（溢價維持現價水準；診斷案）",
-  "value": 208.736945785194,
+  "value": 206.666174194549,
   "source": "Sens!D101"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝現行相對值（溢價維持現價水準；診斷案）",
-  "value": -0.0553186854627251,
+  "value": -0.0405936717183394,
   "source": "Sens!E101"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AI 製圖席位侵蝕加倍（三情境同動）",
-  "value": 214.850291067995,
+  "value": 209.544040789466,
   "source": "Sens!D102"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 製圖席位侵蝕加倍（三情境同動）",
-  "value": -0.027651503516316,
+  "value": -0.0272337523513965,
   "source": "Sens!E102"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AutoCAD 席位不因 AI 減少（三情境同動）",
-  "value": 227.432540520951,
+  "value": 221.6237692539,
   "source": "Sens!D103"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AutoCAD 席位不因 AI 減少（三情境同動）",
-  "value": 0.0292920141170512,
+  "value": 0.0288439680490027,
   "source": "Sens!E103"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AI 計價採用率減半（三情境同動）",
-  "value": 219.898029996657,
+  "value": 214.394887963894,
   "source": "Sens!D104"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 計價採用率減半（三情境同動）",
-  "value": -0.00480693889632511,
+  "value": -0.00471466573835266,
   "source": "Sens!E104"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：AI 計價採用率為 0（三情境同動；Autodesk 收不到工程資料與代理的錢）",
-  "value": 218.931843775333,
+  "value": 213.469965393124,
   "source": "Sens!D105"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 計價採用率為 0（三情境同動；Autodesk 收不到工程資料與代理的錢）",
-  "value": -0.00917961028046732,
+  "value": -0.00900843355510217,
   "source": "Sens!E105"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：平台侵蝕與 AutoCAD 同幅（AEC、MFG 席位也被 AI 取代；plat_fac＝1）",
-  "value": 210.706598136608,
+  "value": 205.566694060925,
   "source": "Sens!D106"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：平台侵蝕與 AutoCAD 同幅（AEC、MFG 席位也被 AI 取代；plat_fac＝1）",
-  "value": -0.0464046249186468,
+  "value": -0.0456977880650515,
   "source": "Sens!E106"
  },
  {
   "page": "Autodesk",
   "fig": "圖1",
   "label": "敏感度：情境權重偏 C（A／B／C＝10%／40%／50%）",
-  "value": 218.341422137295,
+  "value": 212.89857869837,
   "source": "Sens!D107"
  },
  {
   "page": "Autodesk",
   "fig": "圖3",
   "label": "敏感度相對基準：情境權重偏 C（A／B／C＝10%／40%／50%）",
-  "value": -0.0118516829557422,
+  "value": -0.0116609818638878,
   "source": "Sens!E107"
  },
  {
@@ -2131,7 +2131,7 @@
   "page": "Autodesk",
   "fig": "命題",
   "label": "rel_mult（In!E68）",
-  "value": 1.11575810713621,
+  "value": 1.08695949125085,
   "source": "In!E68"
  },
  {
@@ -2159,15 +2159,22 @@
   "page": "Autodesk",
   "fig": "命題",
   "label": "現價所需 EV 為模型的倍數（RevDCF!B12）",
-  "value": 1.27141033659221,
+  "value": 1.30072282294095,
   "source": "RevDCF!B12"
  },
  {
   "page": "Autodesk",
   "fig": "命題",
   "label": "現價隱含的營收倍數（RevDCF!B32）",
-  "value": 1.30944755359511,
+  "value": 1.33514136708101,
   "source": "RevDCF!B32"
+ },
+ {
+  "page": "Autodesk",
+  "fig": "命題",
+  "label": "現價隱含的 FY2029 營收年增率（RevDCF!B35）",
+  "value": 0.464464043434343,
+  "source": "RevDCF!B35"
  },
  {
   "page": "Autodesk",
@@ -2208,21 +2215,21 @@
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：模型企業價值 EV（情境 B）",
-  "value": 34838.9990843082,
+  "value": 34053.8835569637,
   "source": "RevDCF!B11"
  },
  {
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：現價所需 EV 為模型的倍數",
-  "value": 1.27141033659221,
+  "value": 1.30072282294095,
   "source": "RevDCF!B12"
  },
  {
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：模型：情境 B 評價日每股價值（美元）",
-  "value": 153.578971297167,
+  "value": 149.883910055977,
   "source": "RevDCF!B13"
  },
  {
@@ -2278,7 +2285,7 @@
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：與 FY2029 起營業利益無關的 EV（US$M）",
-  "value": 4282.40117893265,
+  "value": 3497.28565158818,
   "source": "RevDCF!B25"
  },
  {
@@ -2292,7 +2299,7 @@
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率（GAAP，SBC 費用化）",
-  "value": 0.445240885442144,
+  "value": 0.453977345512989,
   "source": "RevDCF!B27"
  },
  {
@@ -2306,14 +2313,14 @@
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收倍數（模型＝1）",
-  "value": 1.30944755359511,
+  "value": 1.33514136708101,
   "source": "RevDCF!B32"
  },
  {
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2029 營收（US$M）",
-  "value": 13219.9648551574,
+  "value": 13479.3653254902,
   "source": "RevDCF!B33"
  },
  {
@@ -2326,8 +2333,8 @@
  {
   "page": "Autodesk",
   "fig": "表4",
-  "label": "RevDCF：現價隱含的 FY2029 營收年增率",
-  "value": 0.436281510171158,
+  "label": "RevDCF：現價隱含的 FY2029 營收年增率（上列放大全部落在 FY2029 一年的換算；FY2030 起年",
+  "value": 0.464464043434343,
   "source": "RevDCF!B35"
  },
  {
@@ -2341,7 +2348,7 @@
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 WACC",
-  "value": 0.0812023323582571,
+  "value": 0.0797594374726623,
   "source": "RevDCF!B80"
  },
  {
@@ -2362,7 +2369,7 @@
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：核對：隱含 WACC 下的評價日每股價值 − 支持現價所需值（美元；在區間內有解時應接近 0）",
-  "value": 6.97923496773001e-10,
+  "value": 7.46013029129244e-10,
   "source": "RevDCF!B83"
  },
  {
@@ -2383,7 +2390,7 @@
   "page": "Autodesk",
   "fig": "表4",
   "label": "RevDCF：加權（DCF 不變）：支持現價所需的 Comparable 每股價值（情境加權；美元）",
-  "value": 273.170779379519,
+  "value": 277.312322560809,
   "source": "RevDCF!B90"
  },
  {
@@ -2642,28 +2649,28 @@
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 2100.05577128912,
+  "value": 2095.02399390382,
   "source": "PL!G64"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 2450.1370043787,
+  "value": 2443.56849073982,
   "source": "PL!H64"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 2822.38802734815,
+  "value": 2814.14400312175,
   "source": "PL!I64"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2031",
-  "value": 3163.74094116971,
+  "value": 3153.81275198265,
   "source": "PL!J64"
  },
  {
@@ -2698,28 +2705,28 @@
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2028",
-  "value": 10.1467597889052,
+  "value": 10.113766258038,
   "source": "PL!G66"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2029",
-  "value": 12.1417667247877,
+  "value": 12.0774991535221,
   "source": "PL!H66"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2030",
-  "value": 14.3658470143694,
+  "value": 14.2612579737771,
   "source": "PL!I66"
  },
  {
   "page": "Autodesk",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2031",
-  "value": 16.5569901312122,
+  "value": 16.4053345641456,
   "source": "PL!J66"
  },
  {
@@ -2789,7 +2796,7 @@
   "page": "Autodesk",
   "fig": "表8",
   "label": "FY2027 自由現金流（US$M） 模型",
-  "value": 2919.56727380705,
+  "value": 2737.58617488098,
   "source": "Recon!B8"
  },
  {
@@ -2803,7 +2810,7 @@
   "page": "Autodesk",
   "fig": "表8",
   "label": "FY2027 自由現金流（US$M） 說明",
-  "value": "高於對照 6.7%；指引 2,725–2,750；模型 Q4 營運資金率 nwc_q4r 扣出 Q4 FY2026 的 NTM 開票墊高",
+  "value": "高於對照 0.0%；指引 2,725–2,750；模型 Q4 營運資金率 nwc_q4r 校到指引中點隱含的 Q4 自由現金流",
   "source": "Recon!E8"
  },
  {
@@ -2852,7 +2859,7 @@
   "page": "Autodesk",
   "fig": "表8",
   "label": "目標價（US$）：模型加權 vs 賣方平均 模型",
-  "value": 220.960172042185,
+  "value": 215.410476356454,
   "source": "Recon!B11"
  },
  {
@@ -2866,7 +2873,7 @@
   "page": "Autodesk",
   "fig": "表8",
   "label": "目標價（US$）：模型加權 vs 賣方平均 說明",
-  "value": "低於對照 28.2%；StockAnalysis 36 位（2026-12-05 頁面）；只作對照",
+  "value": "低於對照 30.0%；StockAnalysis 36 位（2026-12-05 頁面）；只作對照",
   "source": "Recon!E11"
  },
  {
