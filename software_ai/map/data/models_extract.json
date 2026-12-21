@@ -6870,17 +6870,17 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     1302.47413493815,
-     434.158044979384,
-     -868.316089958769
+     530.996092782523,
+     -1993.39877462841,
+     -6118.80235704621
     ],
     "cells": [
-     "Seg!K10",
-     "Seg!K46",
-     "Seg!K82"
+     "Seg!K26",
+     "Seg!K62",
+     "Seg!K98"
     ],
     "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
-    "label": "AI 淨效果之四：媒體與商務毛額增量（rm0 × u）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 媒體淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
@@ -8262,6 +8262,333 @@
      "ps_high": 1.029003783102144,
      "psg_low": 0.3727234378373906,
      "psg_high": 1.0065941215989855
+    },
+    "gaps": [],
+    "groups": []
+   }
+  },
+  "PUB": {
+   "folder": "publicis",
+   "ticker": "PUB",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.html",
+    "name": "20261221_Publicis個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "Publicis個股模型"
+   },
+   "xlsx": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "Publicis個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 101.699997,
+    "cell": "Val!B5",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "現價（EUR）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 126.641124238059,
+    "cell": "Val!B8",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；EUR）"
+   },
+   "comp": {
+    "value": 94.5264779739487,
+    "cell": "Val!B9",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；EUR）"
+   },
+   "tp": {
+    "value": 110.583801106004,
+    "cell": "Val!B10",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；EUR）"
+   },
+   "upside": {
+    "value": 0.0873530419671891,
+    "cell": "Val!B11",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 3300.18412340397,
+     "cell": "Val!B13",
+     "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（EUR M）"
+    },
+    "abc": null,
+    "verdict": null
+   },
+   "scen": {
+    "values": [
+     124.18470257158,
+     112.670435400245,
+     92.8096310519458
+    ],
+    "cells": [
+     "Val!C79",
+     "Val!D79",
+     "Val!E79"
+    ],
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；EUR）"
+   },
+   "sbc_dcf": {
+    "value": 133.333444414237,
+    "cell": "Val!B99",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     160.90643963791,
+     137.582668229342,
+     97.2620015603525
+    ],
+    "cells": [
+     "Val!C99",
+     "Val!D99",
+     "Val!E99"
+    ],
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     859.789860292277,
+     -883.848426810996,
+     -3746.44584820909
+    ],
+    "cells": [
+     "Seg!K26",
+     "Seg!K61",
+     "Seg!K96"
+    ],
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ Connected Media 淨增量 − 推論成｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A28",
+    "file": "software_ai/publicis/dist/20261221_Publicis個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜Publicis 2026 上半年業績新聞稿（2026-07）（網址見模型） 現金流量表 Share-based payments 44 ÷ 營收 8,734＝0.50%；低於 15%，G13 延伸期收斂不適用"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/publicis.json",
+    "generated": "2026-11-30",
+    "ccy": "EUR",
+    "peers": [
+     "OMC",
+     "WPP_L",
+     "DENTSU",
+     "HAVAS"
+    ],
+    "peers_missing": [],
+    "ps_reading": 2.0245507916740793,
+    "psg_reading": null,
+    "geo_base": 2.0245507916740793,
+    "base_source": "只有 PS（PSG 讀數無法計：成長比取不到）",
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 10,
+     "min_required": 12,
+     "meets_12": false,
+     "semiannual": true,
+     "ps_valid": true,
+     "psg_valid": false,
+     "ps_cover_years": 4.9955509924709105,
+     "psg_cover_years": 0.0
+    },
+    "sens": {
+     "low": 1.0108695652173914,
+     "high": 2.6055045871559637,
+     "ps_only": 2.0245507916740793,
+     "psg_only": null
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "groups": []
+   }
+  },
+  "SHOP": {
+   "folder": "shopify",
+   "ticker": "SHOP",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.html",
+    "name": "20261221_Shopify個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "Shopify個股模型"
+   },
+   "xlsx": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "Shopify個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 165.71,
+    "cell": "Val!B9",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 35.3666004760851,
+    "cell": "Val!B6",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 112.431930144405,
+    "cell": "Val!B7",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 73.8992653102453,
+    "cell": "Val!B8",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.554044624281906,
+    "cell": "Val!B11",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力放空",
+    "cell": "Val!B14",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "強力放空",
+    "cell": "Val!B17",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 11130.7640366119,
+     "cell": "Val!B15",
+     "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬美元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     75.033748282565,
+     74.0857919139449,
+     72.3917291305265
+    ],
+    "cells": [
+     "Val!B98",
+     "Val!B99",
+     "Val!B100"
+    ],
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 42.6693498705826,
+    "cell": "Recon!B33",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     528.336466531447,
+     53.6891328356919,
+     -766.253401574888
+    ],
+    "cells": [
+     "Val!B106",
+     "Val!C106",
+     "Val!D106"
+    ],
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（毛利層：代理帶來的新增抽成 − 代理式 GMV 上流失的抽成，x (1 − 商家營收成本率)）FY2032E：A／B／C（百萬"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A50",
+    "file": "software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/shopify.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "AMZN",
+     "MELI",
+     "SE",
+     "PYPL",
+     "XYZ"
+    ],
+    "peers_missing": [],
+    "ps_reading": 4.294890784848126,
+    "psg_reading": 4.657941833440651,
+    "geo_base": 4.472734226041475,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.08453091516862932,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 2.9333347233002454,
+     "high": 6.886800619422744,
+     "ps_only": 4.294890784848126,
+     "psg_only": 4.657941833440651,
+     "ps_low": 2.5310077519379846,
+     "ps_high": 6.83756345177665,
+     "psg_low": 3.399615268791858,
+     "psg_high": 6.936392343000188
     },
     "gaps": [],
     "groups": []

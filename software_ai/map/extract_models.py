@@ -51,6 +51,8 @@ MODELS = [
     ("netflix", "NFLX"), ("spgi", "SPGI"), ("veeva", "VEEV"),
     # 2026-12-21 新增（個股模型 v0.1；兩家都掛地圖既有列，地位值不變）
     ("autodesk", "ADSK"), ("adp", "ADP"),
+    # 2026-12-21 新增（個股模型 v0.1；兩家都掛地圖既有列，地位值不變）
+    ("publicis", "PUB"), ("shopify", "SHOP"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")
@@ -258,7 +260,7 @@ def sbc_dcf(b):
 
 
 AI_NET_ROW = re.compile(r"^AI 淨效果")
-AI_NET_EXCL = re.compile(r"之一|之二|之三|每客戶|每交付|每 US|累計|反解|參考|對照|A／B／C|情境 A − 情境 C|FY20\d\d")
+AI_NET_EXCL = re.compile(r"之[一二三四五六七八九十]|每客戶|每交付|每 US|累計|反解|參考|對照|A／B／C|情境 A − 情境 C|FY20\d\d")
 AI_NET_YEAR = 2032                                             # 網頁說明：命題模組的 FY2032E 情境值
 
 
