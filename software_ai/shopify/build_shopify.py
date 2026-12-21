@@ -120,7 +120,7 @@ inp("sh_val", "評價日股數（流通股＋選擇權庫藏股法增量＋RSU�
 inp("cash_c", "現金及約當現金（2026-09-30）", "百萬美元", None, sg("cash")[1], None, "Verified", sg("cash")[5], "", "#,##0.0")
 inp("ms", "有價證券（流動，2026-09-30）", "百萬美元", None, sg("ms")[1], None, "Verified", sg("ms")[5], "", "#,##0.0")
 inp("lti", "長期投資（長期有價證券，2026-09-30）", "百萬美元", None, sg("lti")[1], None, "Verified", sg("lti")[5], "", "#,##0.0")
-inp("eqinv", "股權及其他投資（2026-09-30；上市股權以公允價值）", "百萬美元", None, sg("eqinv")[1], None, "Verified", sg("eqinv")[5], "Affirm、Global-E、Klaviyo 等；股權橋按下列計入比例加入", "#,##0.0")
+inp("eqinv", "股權及其他投資（2026-09-30；以公允價值列帳 3,205＋其他 1,706）", "百萬美元", None, sg("eqinv")[1], None, "Verified", sg("eqinv")[5], "以公允價值列帳 3,205（Affirm、Global-E、Klaviyo 等）；其他 1,706 為無易於決定公允價值者（衡量替代法，主要為私募）；股權橋按下列計入比例加入", "#,##0.0")
 inp("eqm", "權益法投資（Flexport，2026-09-30）", "百萬美元", None, sg("eqm")[1], None, "Verified", sg("eqm")[5], "", "#,##0.0")
 inp("inv_k", "股權投資計入比例（股權及其他投資＋權益法投資進股權橋的比例）", "%", 0.5, 1.0, 1.0, "Assumed", "上市股權可隨時出售，但處分時須繳資本利得稅、私募股權流動性低；基準按帳面全額，低案打五折", "只影響股權橋", "0%")
 inp("debt0", "有息債務（2026-09-30）", "百萬美元", None, sg("debt")[1], None, "Verified", sg("debt")[5], "租賃負債不另扣（營業租賃成本已在營業費用內）", "#,##0.0")
@@ -932,7 +932,7 @@ RCR = {}
 r = 5
 for k, lab, yr, mod, cons, note, fm in (("q4rev", "Q4'26 營收年增", "Q4'26E", f"=Q!O{QROW['rev']}/Q!H{QROW['rev']}-1", f"={I('g_q4rev')}", "對照公司指引「低三十幾 %」（取 32% 讀數；Interested-party）", "0.0%"),
                                         ("q4gp", "Q4'26 毛利年增", "Q4'26E", f"=Q!O{QROW['gp']}/Q!H{QROW['gp']}-1", "=0.28", "對照公司指引「高二十幾 %」（取 28% 讀數）", "0.0%"),
-                                        ("q4fcf", "Q4'26 自由現金流利益率（Q4 不含營運資金變動）", "Q4'26E", f"=Q!O{QROW['fcf']}/Q!O{QROW['rev']}", f"={I('g_q4fcfm')}", "對照公司指引：與 Q4 2025 相當", "0.0%"),
+                                        ("q4fcf", "Q4'26 自由現金流利益率（Q4 不含營運資金變動）", "Q4'26E", f"=Q!O{QROW['fcf']}/Q!O{QROW['rev']}", f"={I('g_q4fcfm')}", "對照公司指引：與 Q4 2025 相當。口徑不同：模型自由現金流扣 Shopify Capital 放款與商家預支款餘額增量，公司定義（2026-04 起改列投資活動）不扣", "0.0%"),
                                         ("rev26", "合併營收", "FY2026E", f"=PL!{CL[3]}{RBd['rev']}", f"={I('cons_rev26')}", "共識：StockAnalysis 平均", "#,##0.0"),
                                         ("rev27", "合併營收", "FY2027E", f"=PL!{CL[4]}{RBd['rev']}", f"={I('cons_rev27')}", "共識：StockAnalysis 摘要框", "#,##0.0"),
                                         ("eps27", "EPS（美元／股）", "FY2027E", f"=PL!{CL[4]}{RBd['eps']}", f"={I('cons_eps27')}", "模型為 GAAP、以評價日股數、不預測買回；共識為非 GAAP（不含股份薪酬與股權投資損益），口徑不同", "0.00")):
@@ -963,22 +963,23 @@ def e(x): return ("e", x)
 
 
 T0 = lambda ref, f: e(f'TEXT({ref},"{f}")')
-RCR["arm"] = r
-put(RC_, f"A{r}", "抽成率與訂閱換算係數的歷史（情境 B；實績與 FY2026E 為 Derived）", BOLD)
-for c_, h_ in zip("CDEFGH", ("GMV（百萬美元）", "商家解決方案營收", "抽成率", "MRR（期末）", "訂閱營收", "訂閱換算係數")):
-    put(RC_, f"{c_}{r}", h_, BOLD)
-r += 1
-for j_ in (1, 2, 3):
-    c9 = CL[j_]
-    put(RC_, f"A{r}", YRS[j_])
-    for c_, k_, fm_ in (("C", "gmv", "#,##0"), ("D", "mer", "#,##0"), ("E", "att", "0.00%"), ("F", "mrr", "#,##0"), ("G", "sub", "#,##0"), ("H", "sub_k", "0.000")):
-        put(RC_, f"{c_}{r}", f"=PL!{c9}{RBd[k_]}", None, None, fm_)
-    r += 1
-r += 1
 RCR["tpc"] = r
 put(RC_, f"A{r}", "目標價對照（Interested-party，賣方預估）", BOLD); r += 1
 put(RC_, f"A{r}", "共識平均目標價（StockAnalysis；頁面價格日 2026-11-13）"); put(RC_, f"D{r}", f"={I('cons_tp')}", None, None, "0.00"); put(RC_, f"C{r}", f"=Val!B{VR['tp']}", None, None, "0.00"); put(RC_, f"E{r}", f"=C{r}/D{r}-1", None, None, "0.0%"); put(RC_, f"F{r}", "55 位分析師；中位 180、低 120、高 220")
 r += 2
+RCR["armc"] = r
+put(RC_, f"A{r}", "抽成率與訂閱換算係數：模型 FY2026E 對 FY2025A 實績（Derived；三年明細見本頁下方「抽成率與訂閱換算係數的歷史」）", BOLD); r += 1
+for j, h in enumerate(["項目", "年度", "模型情境 B", "實績 FY2025A", "差距（百分點或倍數差）", "說明"]):
+    put(RC_, f"{L(j+1)}{r}", h, BOLD, HDR)
+r += 1
+for k_, lab_, fm_, nt_ in (("att", "抽成率（商家解決方案營收 ÷ GMV）", "0.00%", "FY2024A 2.23%；上升來自 Shopify Payments 滲透率提高（Q3'26 68%，上年 65%）"),
+                          ("sub_k", "訂閱換算係數（訂閱營收 ÷ 平均 MRR x 12）", "0.000", "FY2024A 1.216；FY2027E 起固定在 FY2026E 值")):
+    RCR["armc_" + k_] = r
+    put(RC_, f"A{r}", lab_); put(RC_, f"B{r}", YRS[3])
+    put(RC_, f"C{r}", f"=PL!{CL[3]}{RBd[k_]}", None, None, fm_); put(RC_, f"D{r}", f"=PL!{CL[2]}{RBd[k_]}", None, None, fm_)
+    put(RC_, f"E{r}", f"=C{r}-D{r}", None, None, "0.00%" if fm_ == "0.00%" else "0.000"); put(RC_, f"F{r}", nt_)
+    r += 1
+r += 1
 RCR["rv"] = r
 put(RC_, f"A{r}", "整本重算反解（G2 第 9 條）：主導變數需變到多少，加權目標價才等於現價", BOLD); r += 1
 SOL = (SENS or {}).get("solve")
@@ -1026,6 +1027,19 @@ for _k in ("gp_sbc", "gp_lev", "gp_rerate", "gp_mult", "gp_time"):
     put(V, f"E{VR[_k]}", {"gp_sbc": "＝Recon 頁加回版每股價值（情境 B，評價日）− 標準 DCF 加權用每股價值（G12 第 3 條）", "gp_lev": "＝−情境 B 非營運資產每股（DCF 含淨債務、P/S 主腿不加）",
                           "gp_rerate": "＝同業中位 P/S x (rel_mult − 現行本公司÷同業中位) x 目標時點 TTM 營收 ÷ 股數；rel_mult＝In 頁相對倍數", "gp_mult": "＝現行 P/S（本公司÷同業中位 x 同業中位）x 目標時點 TTM 營收 ÷ 股數 − 加回版 DCF 企業價值每股（含下限）",
                           "gp_time": "＝加權用每股價值（評價日）− DCF 推到目標時點"}[_k])
+RCR["arm"] = r
+put(RC_, f"A{r}", "抽成率與訂閱換算係數的歷史（情境 B；實績與 FY2026E 為 Derived）", BOLD)
+for c_, h_ in zip("CDEFGH", ("GMV（百萬美元）", "商家解決方案營收", "抽成率", "MRR（期末）", "訂閱營收", "訂閱換算係數")):
+    put(RC_, f"{c_}{r}", h_, BOLD)
+r += 1
+for j_ in (1, 2, 3):
+    c9 = CL[j_]
+    put(RC_, f"A{r}", YRS[j_])
+    for c_, k_, fm_ in (("C", "gmv", "#,##0"), ("D", "mer", "#,##0"), ("E", "att", "0.00%"), ("F", "mrr", "#,##0"), ("G", "sub", "#,##0"), ("H", "sub_k", "0.000")):
+        put(RC_, f"{c_}{r}", f"=PL!{c9}{RBd[k_]}", None, None, fm_)
+    r += 1
+r += 1
+r += 1
 put(RC_, f"A{r}", "未找到：代理式購物成交 GMV 金額與占比、代理業者對商家的分潤或費率、Shopify Payments 營收金額、各季活躍商家數、內嵌 AI 推論成本、FY2028 共識（見研究包）。")
 RC_.column_dimensions["A"].width = 70; RC_.column_dimensions["F"].width = 70
 
@@ -1179,7 +1193,7 @@ MAP = [("Seg→Q→PL", "Q3'26 GMV、MRR 與分部營收 x 上年同期季節性
 for i_, rowv in enumerate(MAP):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{20+i_}", v)
-put(RD, "A29", f"市場資料日期：現價 {PXD} 收盤（SHOP，{FN.PXFILE}，Yahoo Finance，單一來源）；美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，software_ai/data/market_params_{FN.PX.DATE}.json，CBOE ^TNX）；同業 P/S {PXD}（peer_ps.d/{FN.PX.DATE}/shopify.csv）；β StockAnalysis 5 年 {sg('beta_ss')[1]}、Yahoo Finance 5 年 {sg('beta_yh')[1]}。")
+put(RD, "A29", f"市場資料日期：現價 {PXD} 收盤（SHOP，{FN.PXFILE}，Yahoo Finance，單一來源）；美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，{'美國財政部數據，Advisor Perspectives 轉載' if FN.RF_LOCAL else 'software_ai/data/market_params_' + FN.PX.DATE + '.json，CBOE ^TNX'}）；同業 P/S {PXD}（peer_ps.d/{FN.PX.DATE}/shopify.csv）；β StockAnalysis 5 年 {sg('beta_ss')[1]}、Yahoo Finance 5 年 {sg('beta_yh')[1]}。")
 put(RD, "A30", FX("合理性關卡診斷（G3 第 3 條）：DCF 目標價 ", T0(Vv("tpdcf"), "0.00"), " 美元為現價的 ", T0(f"{Vv('tpdcf')}/{Vv('px')}", "0.00"), " 倍（界線 0.25 至 4 倍：",
                   e(f'IF(OR({Vv("tpdcf")}/{Vv("px")}<0.25,{Vv("tpdcf")}/{Vv("px")}>4),"觸發","未觸發")'), "）；DCF 企業價值為負：", e(f'IF({Vv("ev","C")}<0,"是","否")'), "；現價隱含企業價值為負：", e(f'IF(RevDCF!B{RVR["evr"]}<0,"是","否")'),
                   "；評等 ", e(Vv("val_rating")), "（強力評等：", e(f'IF(OR({Vv("val_rating")}="強力買進",{Vv("val_rating")}="強力放空"),"是","否")'), "）；終值自洽檢查：", e(Vv("tvck")), "；永續價值占 EV（情境 B）", T0(Vv("tvsh", "C"), "0.0%"),
@@ -1211,7 +1225,7 @@ put(RD, "A43", FX("股數（DCF 規格第 3a 節）：基準＝2026-09-30 流通
 put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以評價日股數（稀釋口徑，不加淨現金、Shopify 無非控制權益）。股數口徑：所有 P/S 倍數（本公司現行、同業、歷史相對倍數庫）一律用基本流通股（市值＝價格 x 流通股），每股價值（DCF 與 Comparable）一律除以稀釋股數（庫藏股法）；WACC 權重與反向 DCF 的現價股權價值亦用稀釋股數。")
 put(RD, "A45", FX("G7 同業 P/S：中位數取 " + PXD + " 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者標逾期（",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。Sea、MercadoLibre 報表以美元列示。"))
-put(RD, "A46", "無風險利率（G11 第 5 條）：現金流為美元，讀 software_ai/data/market_params_" + FN.PX.DATE + ".json 的 US＝" + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}）；ERP 5%，β＝StockAnalysis 5 年 {sg('beta_ss')[1]} 與 Yahoo Finance 5 年 {sg('beta_yh')[1]} 各自 Blume 調整後平均（區間 ∓0.30）。")
+put(RD, "A46", "無風險利率（G11 第 5 條）：現金流為美元，" + ("取現價同日美國財政部 10 年期（Advisor Perspectives 轉載；共用檔 market_params_" + FN.PX.DATE + ".json 的 US 值取值日 2026-12-02 已逾期，本模型不用）＝" if FN.RF_LOCAL else "讀 software_ai/data/market_params_" + FN.PX.DATE + ".json 的 US＝") + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}）；ERP 5%，β＝StockAnalysis 5 年 {sg('beta_ss')[1]} 與 Yahoo Finance 5 年 {sg('beta_yh')[1]} 各自 Blume 調整後平均（區間 ∓0.30）。")
 put(RD, "A47", "給 AI供應鏈 的待登錄事項：Shopify 的 AI 需求端證據（均為公司說法，Interested-party）：AI 帶來的訂單為一年前 3.3 倍（Q3'26）、共同制定 Google Universal Commerce Protocol、Agentic Storefronts 把商品目錄接到 ChatGPT、Gemini、Copilot、Perplexity；內嵌 Sidekick 助手。Shopify 不自建 AI 算力，推論向雲端與模型商購買。")
 put(RD, "A48", "未找到／未查（缺哪個數字）：代理式購物 GMV 金額與占比；代理業者分潤或費率；Shopify Payments 營收；活躍商家數；內嵌 AI 推論成本；Q4'26 稀釋股數；FY2028 共識；第二個股價來源。")
 put(RD, "A49", "量測到的事實（Verified，逐列見 Q、Seg、Hist 頁與 facts_shopify.csv）：季度與年度 US GAAP 科目、分部營收與營收成本、GMV、MRR、Payments 滲透率、放款與商家預支款餘額、資產負債表、股數與選擇權；Interested-party：公司指引、AI 訂單倍數與經濟條件說法、共識與媒體轉述；"

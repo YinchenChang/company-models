@@ -2033,40 +2033,40 @@
      "caption": "抽成率與訂閱換算係數的歷史（情境 B；FY2024A–FY2026E，Derived）",
      "head": [
       "年度",
-      "@Recon!C13",
-      "@Recon!D13",
-      "@Recon!E13",
-      "@Recon!F13",
-      "@Recon!G13",
-      "@Recon!H13"
+      "@Recon!C36",
+      "@Recon!D36",
+      "@Recon!E36",
+      "@Recon!F36",
+      "@Recon!G36",
+      "@Recon!H36"
      ],
      "rows": [
       [
-       "@Recon!A14",
-       "@Recon!C14|n0",
-       "@Recon!D14|n0",
-       "@Recon!E14|p2",
-       "@Recon!F14|n0",
-       "@Recon!G14|n0",
-       "@Recon!H14|n3"
+       "@Recon!A37",
+       "@Recon!C37|n0",
+       "@Recon!D37|n0",
+       "@Recon!E37|p2",
+       "@Recon!F37|n0",
+       "@Recon!G37|n0",
+       "@Recon!H37|n3"
       ],
       [
-       "@Recon!A15",
-       "@Recon!C15|n0",
-       "@Recon!D15|n0",
-       "@Recon!E15|p2",
-       "@Recon!F15|n0",
-       "@Recon!G15|n0",
-       "@Recon!H15|n3"
+       "@Recon!A38",
+       "@Recon!C38|n0",
+       "@Recon!D38|n0",
+       "@Recon!E38|p2",
+       "@Recon!F38|n0",
+       "@Recon!G38|n0",
+       "@Recon!H38|n3"
       ],
       [
-       "@Recon!A16",
-       "@Recon!C16|n0",
-       "@Recon!D16|n0",
-       "@Recon!E16|p2",
-       "@Recon!F16|n0",
-       "@Recon!G16|n0",
-       "@Recon!H16|n3"
+       "@Recon!A39",
+       "@Recon!C39|n0",
+       "@Recon!D39|n0",
+       "@Recon!E39|p2",
+       "@Recon!F39|n0",
+       "@Recon!G39|n0",
+       "@Recon!H39|n3"
       ]
      ]
     },
@@ -2082,11 +2082,11 @@
      ],
      "rows": [
       [
-       "@Recon!A19",
-       "@Recon!C19|n2",
-       "@Recon!D19|n2",
-       "@Recon!E19|sp1",
-       "@Recon!F19"
+       "@Recon!A14",
+       "@Recon!C14|n2",
+       "@Recon!D14|n2",
+       "@Recon!E14|sp1",
+       "@Recon!F14"
       ]
      ]
     },
