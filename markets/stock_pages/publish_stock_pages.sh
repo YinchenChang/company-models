@@ -13,6 +13,7 @@ git -C "$ROOT" worktree add -q --detach "$WT" origin/gh-pages
 trap 'git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || true' EXIT
 rm -rf "$WT/stocks"; mkdir -p "$WT/stocks"
 cp "$ROOT/markets/stock_pages/site/"*.html "$WT/stocks/"
+python3 "$ROOT/markets/stock_pages/refresh_px.py" --daily --dir "$WT/stocks" >/dev/null   # 價格框用最新的每日收盤，不退回每週版
 cd "$WT"
 git add -A stocks
 if git diff --cached --quiet; then echo "無變更，不發布"; exit 0; fi

@@ -5,7 +5,10 @@
 模型沒有跟著最新收盤重算時，框內會寫明目標價停在哪一天（同業股價變動還沒進目標價）。
 觀察名單（markets/prices/observe_list.csv）與未上市公司不放框。另寫 px_status.csv：每檔的收盤日、模型現價日、是否落後。
 
-用法：python3 markets/stock_pages/refresh_px.py [--dir 閱讀頁資料夾]（預設 site/；發布時對 gh-pages 的 stocks/ 用 --dir）
+每日更新（2026-12-21）：--daily 時，px_daily.csv（daily_px.py 每個交易日抓）比地圖新的收盤優先；目標價仍是每週重算的值。
+  只用在網站（gh-pages）的頁面；main 的 site/ 維持每週版，避免每天改 200 個檔、和改版中的 PR 衝突。
+
+用法：python3 markets/stock_pages/refresh_px.py [--daily] [--dir 閱讀頁資料夾]（預設 site/；發布時對 gh-pages 的 stocks/ 用 --dir）
       python3 markets/stock_pages/refresh_px.py --check      只核對框是否等於地圖現值，不符即結束碼 1
 """
 import csv, json, os, re, sys
@@ -47,6 +50,16 @@ def quotes():
     return {"AI 算力地圖": hw, "實體 AI 地圖": ph, "AI 軟體地圖": sw}
 
 
+def with_daily(Q):
+    """每日收盤蓋過地圖收盤：只在基準日與基準價仍等於地圖現值、且日期較新時採用（地圖換過價後，舊的每日檔自動失效）。"""
+    p = os.path.join(HERE, "px_daily.csv")
+    for r in csv.DictReader(open(p, encoding="utf-8")) if os.path.exists(p) else []:
+        q = Q[r["map"]].get(r["folder"])
+        if q and q[2] == r["base_date"] and abs(q[1] / float(r["base_close"]) - 1) < 1e-9 and r["date"] > q[2]:
+            Q[r["map"]][r["folder"]] = (q[0], float(r["close"]), r["date"], *q[3:])
+    return Q
+
+
 def num(x):
     return f"{x:,.0f}" if abs(x) >= 1000 else f"{x:,.1f}" if abs(x) >= 200 else f"{x:,.2f}"
 
@@ -59,12 +72,12 @@ def box(q, body_date):
     un = UNIT.get(ccy, ccy)
     note = []
     if mday and mday < day:
-        note.append(f"目標價是模型用 {mday} 的股價算的，之後同業股價的變動還沒反映")
+        note.append(f"目標價是模型用 {mday} 的股價算的（每週重算者下次換價時更新），之後同業股價的變動還沒反映")
     if body_date[:10] != day:
         note.append(f"下方內文寫於現價日 {body_date[:10] or '不明'}；現價、上檔空間與評等以本框為準")
     n = f'<div style="font-size:13.5px;color:#5f6368;margin-top:4px">{"；".join(note)}。</div>' if note else ""
     return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid {RCOL[r]};border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
-            f'<b>最新價格（每週自動更新）</b>　收盤 <b>{num(px)}</b> {un}（{day}）｜目標價 <b>{num(tp)}</b> {un}（模型 {ver}）｜'
+            f'<b>最新價格（自動更新）</b>　收盤 <b>{num(px)}</b> {un}（{day}）｜目標價 <b>{num(tp)}</b> {un}（模型 {ver}）｜'
             f'上檔空間 <b>{up}</b>｜評等 <b style="color:{RCOL[r]}">{r}</b>{n}</div>{B}')
 
 
@@ -73,7 +86,7 @@ def main():
     check = "--check" in args
     d = args[args.index("--dir") + 1] if "--dir" in args else os.path.join(HERE, "site")
     default = "--dir" not in args
-    Q = quotes()
+    Q = with_daily(quotes()) if "--daily" in args else quotes()
     obs = {r["folder"] for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/observe_list.csv"), encoding="utf-8"))}
     rows, bad, n = [], [], 0
     for m in csv.DictReader(open(os.path.join(HERE, "manifest.csv"), encoding="utf-8")):
