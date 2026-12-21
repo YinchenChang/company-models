@@ -13,7 +13,7 @@ rcash,82197,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1
 pay_m,111966,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,應付商家款,,source
 m_dep,18895,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,商家保證金,,source
 flt_in,0,旗標,Assumed,,1,"基準比照樣板（應付商家款列營運負債）；高案＝扣除 48,664 百萬",,商家浮存扣減旗標（1＝應付商家款＋商家保證金 − 受限制現金 視為類債，自類現金扣除；0＝視為營運負債）,,
-cash_hc,1.0,%,Assumed,0.5,,DCF 規格 3a 預設全額；公司 2023–2025 年未派息、未回購（20-F），市場可能不給全額價值；無折價實證,,類現金計入比例（現金不分配折價：公司未派息、未回購，資金留在集團）,,
+cash_hc,1.0,%,Assumed,0.5,1.0,DCF 規格 3a 預設全額（高案＝全額 100%，為上限、與基準同，不另列敏感度案）；公司 2023–2025 年未派息、未回購（20-F），市場可能不給全額價值；無折價實證,,類現金計入比例（現金不分配折價：公司未派息、未回購，資金留在集團）,,
 inv_v,115747,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；同上；公告文字：mainly included time deposits, held-to-maturity debt securities, and available-for-sale debt securities",,其他非流動資產（主要為長期定存、持有至到期與可供出售債券、權益法投資）,,source
 fv_hc,0.95,倍,Assumed,0.85,1.0,多為定存與債券，帳面接近可變現價值；權益法投資金額未拆出,,其他非流動資產估值係數（相對帳面）,,
 debt0,0,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；資產負債表已無可轉債列（2025 年償還 5,228.7 百萬，20-F 現金流量表）；無其他有息負債",,有息負債（可轉債已於 2025 年償還，無借款）,,source
@@ -30,7 +30,7 @@ m_q4clc,0.36,%,Assumed,0.32,0.4,推估實績（Q 頁，Temu 利潤率 0% 下）�
 mc27_A,0.38,%,Assumed,,,無證據；A＝商家扶持投入持平、廣告變現隨 AI 投放工具改善,,情境 A：國內主站經營利潤率 FY2027,,
 mc27_B,0.35,%,Assumed,,,同上；基準＝略低於 9M26 推估 37%：管理層稱仍在投資期、百億扶持延伸到研發生產與履約（Interested-party）,,情境 B：同上,,
 mc27_C,0.3,%,Assumed,,,同上；C＝抖音、淘寶加碼補貼，「no platform is pulling back」（3Q26 電話會議，Interested-party）,,情境 C：同上,,
-mcT_A,0.38,%,Assumed,,,推估 FY2025 35.1%、9M26 37.1%（Hist、Q 頁，Temu 利潤率 0% 下）,,情境 A：國內主站經營利潤率 FY2029 起（長期）,,
+mcT_A,0.38,%,Assumed,,,推估 FY2025 35.0%、9M26 37.1%（Hist、Q 頁，Temu 利潤率 0% 下）,,情境 A：國內主站經營利潤率 FY2029 起（長期）,,
 mcT_B,0.33,%,Assumed,,,同上；基準＝長期競爭與商家讓利使利潤率較 9M26 低約 4 個百分點,,情境 B：同上,,
 mcT_C,0.25,%,Assumed,,,同上；C＝長期讓利戰（監管要求降低商家負擔、競爭補貼）,,情境 C：同上,,
 mc_adj,0.0,pt,Assumed,-0.05,0.05,首要承重變數的單一參數敏感度；基準 0,,國內主站長期利潤率平移（三情境 FY2027 起同加；敏感度與反解用）,,
@@ -67,10 +67,11 @@ capex_q4,2500,百萬人民幣,Assumed,1000,4000,9M26 推估約 5.8 十億（季�
 capex26,=@capex_9m@+@capex_q4@,百萬人民幣,Derived,,,公式；區間由 capex_q4 帶動,,資本支出 FY2026E（＝9M26 推估＋Q4 26E）,,
 capex_pct,0.012,%,Assumed,0.005,0.025,"FY2025 1,145（0.27%）、FY2026E 約 1.8%（供應鏈與倉儲投資）",,資本支出占營收（FY2027 起，持平）,,
 capex25,1145.1,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：Our capital expenditures were RMB583.9 million in 2023, RMB967.1 million in 2024, and RMB1,145.1 million in 2025",,資本支出 FY2025,,source
-life,4,年,Assumed,3,6,公司未揭露加權年限；FY2025 折舊 597.7 ÷ 期初帳面 879 推不出年限（期初帳面小）,,折舊年限（伺服器、倉儲與設備）,,
+life,4,年,Assumed,3,6,公司未揭露加權年限；FY2025 折舊攤銷 601.5（20-F 現金流量表，與 da26 列同口徑）÷ 期初帳面 879 推不出年限（期初帳面小）,,折舊年限（伺服器、倉儲與設備）,,
 wc_k,0.0,%,Assumed,-0.1,0.03,"平台代收代付為負營運資金（應付商家款 111,966、商家保證金 18,895）；歷史比率未計算",,營運資金增加占營收增量,,
 dps0,0.0,美元,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：公司自上市以來未宣派或支付股利,,每 ADS 股利（美元；未派息）,,source
 dps_g,0.0,%,Assumed,,,無股利政策,,每 ADS 股利年增,,
+rf,0.0152,%,Interested-party,,,"Trading Economics 中國 10 年期公債頁：報價 1.5188，敘述句「rose to 1.52% on December 18, 2026」（前值 1.50）https://tradingeconomics.com/china/government-bond-yield ，2026-12-21 擷取",2026-12-18,非官方收盤（中債估值曲線與外匯交易中心頁面 2026-12-21 擷取時無法讀出數值）；兩來源互核差 1.7bp；取 Trading Economics 兩位小數讀數，與共用利率檔口徑一致。取代共用檔 2026-12-02 讀數 1.56%（單一來源、早於現價日 12 個交易日）,新華財經《債市日報：12月18日》（2026-12-18 15:41 發稿）：10 年期國債活躍券「26附息國債16」收益率上行 1.7BP 報 1.502% https://www.cnfin.com/zs-lb/detail/20261218/4511044_1.html,
 beta,=(0.67*1.27+0.33+0.67*0.75+0.33)/2,倍,Analogy,0.8,1.3,software_ai/kuaishou/data/inputs/in.csv beta 列（StockAnalysis 1.27，Blume 1.18）；software_ai/tencent/data/inputs/in.csv beta 列（StockAnalysis 0.75，Blume 0.83）；兩家中位數＝平均；與樣板美團同口徑,,β（中國網路平台同業快手、騰訊 Blume β 的中位數；資料商 PDD β −0.11 不用）,,
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%；與樣板美團相同,,股權風險溢酬,,
 kd_sp,0.015,%,Assumed,0.008,0.03,無有息負債，只影響租賃部分；與樣板相同,,負債成本相對無風險利率的利差,,

@@ -43,7 +43,7 @@
 
 ## (8) 折現率與市場輸入
 - 現價 87.51 美元（2026-12-18 收盤，Yahoo Finance，與 `markets/invest_map/data/closes_extra_20261221_b1.csv` 同值）；美元兌人民幣 6.7052。
-- 無風險利率：中國 10 年期 1.56%（2026-12-02，Trading Economics，非官方收盤）；美國 10 年期 5.08% 只作 Sens 對照。
+- 無風險利率：中國 10 年期 1.52%（2026-12-18；Trading Economics 1.5188，新華財經《債市日報：12月18日》活躍券 26附息國債16 報 1.502%，兩來源互核，非中債官方收盤；取代首版的 2026-12-02 單一讀數 1.56%）；美國 10 年期 5.08% 只作 Sens 對照。
 - β：StockAnalysis 5 年 β −0.11 不可用；改用快手、騰訊 Blume β 中位 1.01（Analogy，0.80–1.30），與美團模型同口徑。
 - 同業 P/S（2026-12-18 現價口徑）：阿里 1.31、京東 0.18、美團 0.88、快手 0.56、Sea 1.51、MercadoLibre 1.92；中位 1.09。Sea 與 MercadoLibre 股數為 StockAnalysis 市值 ÷ 價格反推（Derived），歷史比率取 StockAnalysis 季度比率頁（`?period=quarterly`）。
 

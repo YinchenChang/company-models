@@ -16,6 +16,13 @@ PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
 PXC = PX.close(CODE)
 PXUSDCNY = PX.fx("USDCNY")
 PXRF = PX.rf("CN")
+# 本模型自有的中國 10 年期讀數（data/inputs/in.csv 的 rf 列）：共用利率檔 CN 為 2026-12-02 單一非官方讀數，
+# 拼多多評等貼近界線，改取與現價同日（2026-12-18）的兩來源互核值；共用檔不改（其他模型照讀共用檔）。
+with open(os.path.join(HERE, "data", "inputs", "in.csv"), newline="", encoding="utf-8") as _fh:
+    _RFROW = next((r for r in csv.DictReader(_fh) if r["name"] == "rf"), None)
+if _RFROW:
+    PXRF = dict(PXRF, value=float(_RFROW["value"]), date=_RFROW["date"], source=_RFROW["source"], second_source=_RFROW["source2"] or None,
+                tag=_RFROW["tag"], note=_RFROW["note_zh"], own=True)
 PXRF_US = PX.rf("US")
 PXDATE = datetime.date.fromisoformat(PXC["date"])
 FXU = 1.0 / PXUSDCNY["rate"]          # 1 人民幣折合美元
@@ -127,7 +134,7 @@ SINGLE_BASE = {
   "equity": ("股東權益合計", 475661, "百萬人民幣", "2026-09-30", "同上", DOC["3Q26"], "Verified", ""),
   "etr25": ("有效稅率 FY2025", 0.180, "比例", "FY2025", "所得稅 21,732.8 ÷ 稅前 120,968.2（Derived）；法定 25%，上海尋夢與上海禾桃為高新技術企業 15% 至 2026 年（20-F）", DOC["F20"], "Derived", ""),
   "beta_sa": ("β（StockAnalysis，5 年）", -0.11, "倍", "2026-12-11", "統計頁 Beta (5Y) −0.11；負值不可用作股權風險，改用同業類比", DOC["SA_STAT"], "Verified", ""),
-  "rf": ("無風險利率（中國 10 年期國債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）", PXRF["tag"], PXRF.get("note") or ""),
+  "rf": ("無風險利率（中國 10 年期國債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), (f"data/inputs/in.csv rf 列（{PXRF['source']}；{PXRF['second_source']}）" if PXRF.get("own") else f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）"), PXRF["tag"], PXRF.get("note") or ""),
   "rf_us": ("無風險利率（美國 10 年期公債，對照）", PXRF_US["value"], "比例", PXRF_US["date"], "殖利率；只作敏感度對照（美元投資人口徑）", f"software_ai/data/market_params_{PX.DATE}.json（{PXRF_US['source']}）", PXRF_US["tag"], PXRF_US.get("note") or ""),
   "cons_tp": ("共識平均目標價（36 位分析師）", 114.92, "美元", "2026-09-10", "StockAnalysis 預測頁，分析師資料更新 2026-09-10（3Q26 財報前）；中位 114.84、低 85.62、高 151.06；評等 Buy", DOC["SA_FC"], "Interested-party", "賣方預估"),
   "cons_rev26": ("共識營收 FY2026E", 466000, "百萬人民幣", "FY2026", "StockAnalysis 預測頁（2026-09-10 資料）；區間 444.3–479.4 十億", DOC["SA_FC"], "Interested-party", "賣方預估"),
