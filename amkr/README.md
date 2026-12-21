@@ -1,4 +1,4 @@
-# amkr/ — Amkor Technology（AMKR，艾克爾）收支與估值模型 v0.4.7
+# amkr/ — Amkor Technology（AMKR，艾克爾）收支與估值模型 v0.4.8
 
 ## v0.4.8（2026-12-21）：南茂前瞻 P/E 接上每週換價
 - Val 頁 Comparable 同業南茂（8150.TW）的前瞻 P/E 原停在 11 月 20 日收盤 61；`px_inputs.json` 補換價項目（倍數、日期、說明），現為 12 月 18 日收盤 63.60（Gemini G-A01R2 第 12–17 批，2026-12-21，amkr-01）。同業中位數不變，加權目標價、評等中立不變。

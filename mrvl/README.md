@@ -1,4 +1,4 @@
-# mrvl/ — Marvell（MRVL）收支與估值模型 v0.4.0
+# mrvl/ — Marvell（MRVL）收支與估值模型 v0.4.1
 
 ## v0.4.1（2026-12-21）：權益投資計入評價
 - `inv_v` 0 → 0.3029（十億美元）：Q3 FY27 10-Q 上市權益投資 29.2（Level 1，p.16）＋非上市權益投資 273.7（p.27），皆在 Other non-current assets；遠期股票購買合約 148.2 不計（Gemini G-A01R2 第 12–17 批，2026-12-21，mrvl-01）。
