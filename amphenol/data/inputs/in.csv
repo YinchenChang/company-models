@@ -1,0 +1,153 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2
+px,78.62,US$,Verified,,,markets/invest_map/data/closes_extra_20261221_b1.csv（Yahoo 日線收盤）,2026-12-18,股價（2026-12-18 收盤）,2026-09-02 一拆二後
+tp_w_dcf,0.5,%,Assumed,0.3,0.7,常設規則：DCF 與 Comparable 各半,,目標價中 DCF 的權重；其餘為 Comparable,Sens：0.3／0.7
+tp_wA,0.25,%,Assumed,0,1,docs/plan/個股DCF標準規格.md 第 3 節預設 25／50／25,,情境權重 A（樂觀）,三者合計應為 100%；低／高＝0／1
+tp_wB,0.5,%,Assumed,0,1,同上,,情境權重 B（基準）,低／高＝0／1
+tp_wC,0.25,%,Assumed,0,1,同上,,情境權重 C（保守）,低／高＝0／1
+gw_2026,23.3995380420639,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2026,33.41403216,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與快照核對
+gw_2027,30.452869226752,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與快照核對
+gw_2028,34.4838856394092,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與快照核對
+gw_2029,33.4966195485075,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與快照核對
+cuint_2026,0.033222099712495935,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2026＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 25.975 ÷ IT 資本支出 781.873 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
+cuint_2027,0.03325803394534741,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2027＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 38.068 ÷ IT 資本支出 1144.612 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
+cuint_2028,0.02996960249742766,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2028＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 59.468 ÷ IT 資本支出 1984.264 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
+cuint_2029,0.026965048734823915,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2029＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 60.952 ÷ IT 資本支出 2260.390 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
+mkt_g30,0.05,%,Assumed,-0.1,0.15,無（Siliconomics 只到 CY2029）,,CY2030–CY2032 AI IT 資本支出年增,延伸期假設
+q4_rev,10.4,US$B,Interested-party,10.3,10.5,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：2026 第四季營收指引 103–105 億美元（不含尚未完成的併購）,2026-10-28,2026 第四季營收指引中點,
+q4_opm,0.297,%,Assumed,0.29,0.3,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季調整後營業利益率 29.7%,,2026 第四季調整後營業利益率,第四季 EPS 指引 0.81–0.83 隱含約 29–30%
+q4_eps,0.82,US$,Interested-party,0.81,0.83,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第四季調整後稀釋 EPS 指引 0.81–0.83,2026-10-28,2026 第四季調整後 EPS 指引中點,
+g26_it,2.05,x,Interested-party,1.95,2.15,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：2026 全年 IT datacom：more than double,2026-10-28,2026 年營收 ÷ 2025 年（IT datacom）,公司說法；全年合計再按營收指引縮放（模型 k26）
+g26_def,1.37,x,Interested-party,1.35,1.4,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：2026 全年 國防：more than 35%,2026-10-28,2026 年營收 ÷ 2025 年（國防）,公司說法；全年合計再按營收指引縮放（模型 k26）
+g26_air,1.2,x,Interested-party,1.18,1.22,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：2026 全年 商用航太：approximately 20%,2026-10-28,2026 年營收 ÷ 2025 年（商用航太）,公司說法；全年合計再按營收指引縮放（模型 k26）
+g26_ind,1.52,x,Interested-party,1.5,1.55,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：2026 全年 工業：more than 50%,2026-10-28,2026 年營收 ÷ 2025 年（工業）,公司說法；全年合計再按營收指引縮放（模型 k26）
+g26_auto,1.1,x,Interested-party,1.08,1.12,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：2026 全年 汽車：in the 10% range,2026-10-28,2026 年營收 ÷ 2025 年（汽車）,公司說法；全年合計再按營收指引縮放（模型 k26）
+g26_mob,1.32,x,Interested-party,1.3,1.35,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：2026 全年 行動裝置：more than 30%,2026-10-28,2026 年營收 ÷ 2025 年（行動裝置）,公司說法；全年合計再按營收指引縮放（模型 k26）
+g26_comm,1.42,x,Interested-party,1.4,1.45,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：2026 全年 通訊網路：more than 40%（美元，含 CommScope）,2026-10-28,2026 年營收 ÷ 2025 年（通訊網路）,公司說法；全年合計再按營收指引縮放（模型 k26）
+ai_sh26,0.7,%,Assumed,0.65,0.75,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：AI 相關約占 IT datacom 營收四分之三（第三季口徑）,2026-10-28,2026 全年 AI 占 IT datacom 營收,上半年占比較低（Assumed）；全年取 70%
+cu_mix26,0.45,%,Assumed,0.35,0.6,無；公司未揭露 AI 營收中銅（背板、線纜匣、高速線）與其他（電源、光纖、插座連接器）的拆分。Amphenol 專家講座紀要（2026-12-18，轉寫品質差，可信度中）：NVIDIA 機櫃 scale-up 線纜以 Amphenol 為主,,2026 年 AI 營收中銅高速互連的比例,承重假設；Sens 0.35／0.60
+ccs_26,5.1,US$B,Interested-party,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：CommScope（CCS）2026 全年營收預期 51 億美元、增厚調整後 EPS 0.18 美元,2026-10-28,CommScope CCS 2026 營收（只作說明與對帳）,法說：約一半為 IT datacom
+ccs_eps,0.18,US$,Interested-party,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）,2026-10-28,CommScope CCS 2026 增厚調整後 EPS（只作說明）,
+ccs_px,10.5,US$B,Verified,,,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註：2026-01-09 完成收購 CommScope CCS，價格約 105 億美元（現金）,2026-01-09,CommScope CCS 收購價（只作說明）,
+cush27_A,1.0,x,Assumed,0.85,1.0,Amphenol 專家講座紀要（2026-12-18，轉寫品質差，可信度中）：NVIDIA 把下一代連接器 IO 規格收回並授權多家（Amphenol、FIT 等）；某客製機櫃案改一張大板、Amphenol 未拿到,,2027 年銅互連份額 ÷ 2026 年（情境 A）,份額稀釋為推論（講者淡化）
+cush27_B,0.95,x,Assumed,0.85,1.0,Amphenol 專家講座紀要（2026-12-18，轉寫品質差，可信度中）：NVIDIA 把下一代連接器 IO 規格收回並授權多家（Amphenol、FIT 等）；某客製機櫃案改一張大板、Amphenol 未拿到,,2027 年銅互連份額 ÷ 2026 年（情境 B）,份額稀釋為推論（講者淡化）
+cush27_C,0.85,x,Assumed,0.85,1.0,Amphenol 專家講座紀要（2026-12-18，轉寫品質差，可信度中）：NVIDIA 把下一代連接器 IO 規格收回並授權多家（Amphenol、FIT 等）；某客製機櫃案改一張大板、Amphenol 未拿到,,2027 年銅互連份額 ÷ 2026 年（情境 C）,份額稀釋為推論（講者淡化）
+cush28_A,1.0,x,Assumed,0.75,1.0,同上,,2028 年銅互連份額 ÷ 2026 年（情境 A）,
+cush28_B,0.9,x,Assumed,0.75,1.0,同上,,2028 年銅互連份額 ÷ 2026 年（情境 B）,
+cush28_C,0.75,x,Assumed,0.75,1.0,同上,,2028 年銅互連份額 ÷ 2026 年（情境 C）,
+cush29_A,1.0,x,Assumed,0.65,1.0,同上,,2029 年起銅互連份額 ÷ 2026 年（情境 A）,
+cush29_B,0.85,x,Assumed,0.65,1.0,同上,,2029 年起銅互連份額 ÷ 2026 年（情境 B）,
+cush29_C,0.65,x,Assumed,0.65,1.0,同上,,2029 年起銅互連份額 ÷ 2026 年（情境 C）,
+cpo27_A,1.0,x,Assumed,0.97,1.0,Amphenol 專家講座紀要（2026-12-18，轉寫品質差，可信度中）：下一代機櫃「銅光並存」（中間 4 個仍走銅、兩側 scale-out 光，NPO）；CPO 良率約六到七成；網通模型已含 2029 年 scale-up 光學 20%,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 A）,
+cpo27_B,1.0,x,Assumed,0.97,1.0,Amphenol 專家講座紀要（2026-12-18，轉寫品質差，可信度中）：下一代機櫃「銅光並存」（中間 4 個仍走銅、兩側 scale-out 光，NPO）；CPO 良率約六到七成；網通模型已含 2029 年 scale-up 光學 20%,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 B）,
+cpo27_C,0.97,x,Assumed,0.97,1.0,Amphenol 專家講座紀要（2026-12-18，轉寫品質差，可信度中）：下一代機櫃「銅光並存」（中間 4 個仍走銅、兩側 scale-out 光，NPO）；CPO 良率約六到七成；網通模型已含 2029 年 scale-up 光學 20%,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 C）,
+cpo28_A,1.0,x,Assumed,0.88,1.0,同上,,2028 年銅互連強度額外折減（情境 A）,
+cpo28_B,0.97,x,Assumed,0.88,1.0,同上,,2028 年銅互連強度額外折減（情境 B）,
+cpo28_C,0.88,x,Assumed,0.88,1.0,同上,,2028 年銅互連強度額外折減（情境 C）,
+cpo29_A,1.0,x,Assumed,0.75,1.0,同上,,2029 年起銅互連強度額外折減（情境 A）,
+cpo29_B,0.92,x,Assumed,0.75,1.0,同上,,2029 年起銅互連強度額外折減（情境 B）,
+cpo29_C,0.75,x,Assumed,0.75,1.0,同上,,2029 年起銅互連強度額外折減（情境 C）,
+oth27_A,1.05,x,Assumed,0.92,1.05,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光（more copper … more optical）；CCS 補足光纖能力,,2027 年其他 AI 內容（電源、光纖、連接器）÷ IT 資本支出，相對 2026（情境 A）,
+oth27_B,1.0,x,Assumed,0.92,1.05,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光（more copper … more optical）；CCS 補足光纖能力,,2027 年其他 AI 內容（電源、光纖、連接器）÷ IT 資本支出，相對 2026（情境 B）,
+oth27_C,0.92,x,Assumed,0.92,1.05,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光（more copper … more optical）；CCS 補足光纖能力,,2027 年其他 AI 內容（電源、光纖、連接器）÷ IT 資本支出，相對 2026（情境 C）,
+oth28_A,1.1,x,Assumed,0.88,1.1,同上,,2028 年其他 AI 內容相對 2026（情境 A）,
+oth28_B,1.0,x,Assumed,0.88,1.1,同上,,2028 年其他 AI 內容相對 2026（情境 B）,
+oth28_C,0.88,x,Assumed,0.88,1.1,同上,,2028 年其他 AI 內容相對 2026（情境 C）,
+oth29_A,1.1,x,Assumed,0.85,1.1,同上,,2029 年起其他 AI 內容相對 2026（情境 A）,
+oth29_B,1.0,x,Assumed,0.85,1.1,同上,,2029 年起其他 AI 內容相對 2026（情境 B）,
+oth29_C,0.85,x,Assumed,0.85,1.1,同上,,2029 年起其他 AI 內容相對 2026（情境 C）,
+g27_nai_A,0.08,%,Assumed,0.0,0.08,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：IT datacom 非 AI 部分（伺服器、儲存、網通設備）,,2027 年非 AI IT datacom 年增（情境 A）,
+g27_nai_B,0.05,%,Assumed,0.0,0.08,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：IT datacom 非 AI 部分（伺服器、儲存、網通設備）,,2027 年非 AI IT datacom 年增（情境 B）,
+g27_nai_C,0.0,%,Assumed,0.0,0.08,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：IT datacom 非 AI 部分（伺服器、儲存、網通設備）,,2027 年非 AI IT datacom 年增（情境 C）,
+glt_nai_A,0.05,%,Assumed,0.01,0.05,無,,2028 年起非 AI IT datacom 年增（情境 A）,
+glt_nai_B,0.04,%,Assumed,0.01,0.05,無,,2028 年起非 AI IT datacom 年增（情境 B）,
+glt_nai_C,0.01,%,Assumed,0.01,0.05,無,,2028 年起非 AI IT datacom 年增（情境 C）,
+g27_def_A,0.12,%,Assumed,0.04,0.12,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季國防年增 42%（有機 30%）；第四季再增中個位數,,2027 年國防年增（情境 A）,
+g27_def_B,0.09,%,Assumed,0.04,0.12,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季國防年增 42%（有機 30%）；第四季再增中個位數,,2027 年國防年增（情境 B）,
+g27_def_C,0.04,%,Assumed,0.04,0.12,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季國防年增 42%（有機 30%）；第四季再增中個位數,,2027 年國防年增（情境 C）,
+glt_def_A,0.08,%,Assumed,0.03,0.08,無；國防支出長期成長（Assumed）,,2028 年起國防年增（情境 A）,
+glt_def_B,0.06,%,Assumed,0.03,0.08,無；國防支出長期成長（Assumed）,,2028 年起國防年增（情境 B）,
+glt_def_C,0.03,%,Assumed,0.03,0.08,無；國防支出長期成長（Assumed）,,2028 年起國防年增（情境 C）,
+g27_air_A,0.12,%,Assumed,0.03,0.12,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季商用航太年增 23%（有機 22%）,,2027 年商用航太年增（情境 A）,
+g27_air_B,0.09,%,Assumed,0.03,0.12,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季商用航太年增 23%（有機 22%）,,2027 年商用航太年增（情境 B）,
+g27_air_C,0.03,%,Assumed,0.03,0.12,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季商用航太年增 23%（有機 22%）,,2027 年商用航太年增（情境 C）,
+glt_air_A,0.07,%,Assumed,0.02,0.07,無,,2028 年起商用航太年增（情境 A）,
+glt_air_B,0.05,%,Assumed,0.02,0.07,無,,2028 年起商用航太年增（情境 B）,
+glt_air_C,0.02,%,Assumed,0.02,0.07,無,,2028 年起商用航太年增（情境 C）,
+g27_ind_A,0.1,%,Assumed,0.02,0.1,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季工業年增 60%（有機 25%，含 CCS 建築佈線）；第四季略降,,2027 年工業年增（情境 A）,
+g27_ind_B,0.07,%,Assumed,0.02,0.1,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季工業年增 60%（有機 25%，含 CCS 建築佈線）；第四季略降,,2027 年工業年增（情境 B）,
+g27_ind_C,0.02,%,Assumed,0.02,0.1,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季工業年增 60%（有機 25%，含 CCS 建築佈線）；第四季略降,,2027 年工業年增（情境 C）,
+glt_ind_A,0.07,%,Assumed,0.02,0.07,無,,2028 年起工業年增（情境 A）,
+glt_ind_B,0.05,%,Assumed,0.02,0.07,無,,2028 年起工業年增（情境 B）,
+glt_ind_C,0.02,%,Assumed,0.02,0.07,無,,2028 年起工業年增（情境 C）,
+g27_auto_A,0.07,%,Assumed,-0.02,0.07,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季汽車年增 13%（有機 9%）；第四季略降,,2027 年汽車年增（情境 A）,
+g27_auto_B,0.04,%,Assumed,-0.02,0.07,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季汽車年增 13%（有機 9%）；第四季略降,,2027 年汽車年增（情境 B）,
+g27_auto_C,-0.02,%,Assumed,-0.02,0.07,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季汽車年增 13%（有機 9%）；第四季略降,,2027 年汽車年增（情境 C）,
+glt_auto_A,0.05,%,Assumed,0.0,0.05,無,,2028 年起汽車年增（情境 A）,
+glt_auto_B,0.03,%,Assumed,0.0,0.05,無,,2028 年起汽車年增（情境 B）,
+glt_auto_C,0.0,%,Assumed,0.0,0.05,無,,2028 年起汽車年增（情境 C）,
+g27_mob_A,0.06,%,Assumed,-0.05,0.06,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季行動裝置年增 31%,,2027 年行動裝置年增（情境 A）,2026 基期高（Assumed）
+g27_mob_B,0.02,%,Assumed,-0.05,0.06,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季行動裝置年增 31%,,2027 年行動裝置年增（情境 B）,2026 基期高（Assumed）
+g27_mob_C,-0.05,%,Assumed,-0.05,0.06,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季行動裝置年增 31%,,2027 年行動裝置年增（情境 C）,2026 基期高（Assumed）
+glt_mob_A,0.04,%,Assumed,-0.02,0.04,無,,2028 年起行動裝置年增（情境 A）,
+glt_mob_B,0.02,%,Assumed,-0.02,0.04,無,,2028 年起行動裝置年增（情境 B）,
+glt_mob_C,-0.02,%,Assumed,-0.02,0.04,無,,2028 年起行動裝置年增（情境 C）,
+g27_comm_A,0.05,%,Assumed,-0.08,0.05,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季通訊網路有機年減 28%，第四季續降,,2027 年通訊網路年增（情境 A）,
+g27_comm_B,-0.02,%,Assumed,-0.08,0.05,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季通訊網路有機年減 28%，第四季續降,,2027 年通訊網路年增（情境 B）,
+g27_comm_C,-0.08,%,Assumed,-0.08,0.05,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：第三季通訊網路有機年減 28%，第四季續降,,2027 年通訊網路年增（情境 C）,
+glt_comm_A,0.04,%,Assumed,-0.02,0.04,無,,2028 年起通訊網路年增（情境 A）,
+glt_comm_B,0.02,%,Assumed,-0.02,0.04,無,,2028 年起通訊網路年增（情境 B）,
+glt_comm_C,-0.02,%,Assumed,-0.02,0.04,無,,2028 年起通訊網路年增（情境 C）,
+acq_27,0.64,US$B,Interested-party,0.5,0.7,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：AdvancedPCB 2026 營收約 2.7 億、Humanetics Sensors 0.7 億、Dexgreen 0.9 億（預計 2026Q4／2027Q1 完成）；Empire 3.2 億（2026-09 併入，2027 年增量約 8/12）,2026-10-28,已簽約併購的 2027 年營收增量,0.27＋0.07＋0.09＋0.32 × 8/12（Derived）；未來新併購不計
+acq_g,0.05,%,Assumed,0.02,0.08,無,,已簽約併購營收 2028 年起年增,
+im_A,0.34,%,Assumed,0.25,0.36,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）、Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：調整後營業利益 2024→2025 增量 ÷ 營收增量＝35%；2025→2026E 約 34%（含 CCS）（Derived）,,增量營業利益率（調整後營業利益變動 ÷ 營收變動）（情境 A）,營收減少時同比例減少
+im_B,0.31,%,Assumed,0.25,0.36,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）、Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：調整後營業利益 2024→2025 增量 ÷ 營收增量＝35%；2025→2026E 約 34%（含 CCS）（Derived）,,增量營業利益率（調整後營業利益變動 ÷ 營收變動）（情境 B）,營收減少時同比例減少
+im_C,0.28,%,Assumed,0.25,0.36,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）、Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：調整後營業利益 2024→2025 增量 ÷ 營收增量＝35%；2025→2026E 約 34%（含 CCS）（Derived）,,增量營業利益率（調整後營業利益變動 ÷ 營收變動）（情境 C）,營收減少時同比例減少
+sga_r,0.104,%,Derived,0.1,0.11,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：前三季管銷費用 27.713 億 ÷ 營收 266.079 億＝10.4%,2026-10-28,管銷費用占營收（只用於標準損益表拆分營業成本與費用，不影響營業利益）,
+acqc,0.06,US$B,Assumed,0.0,0.15,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）：併購相關費用 2023–2025 為 0.03、0.13、0.10（另有存貨增值攤銷）,,每年併購相關費用（GAAP 才扣；調整後不扣）,未來新併購不計
+int_exp,0.85,US$B,Derived,0.8,0.95,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季利息費用 2.123 億美元 × 4,2026-10-28,利息費用（每年）,
+oinc,0.08,US$B,Derived,0.0,0.12,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季其他收入淨額 0.207 億美元 × 4,2026-10-28,其他收入淨額（每年）,
+tax_r,0.27,%,Interested-party,0.25,0.28,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：調整後有效稅率上調為 27.0%（中國稅務與高稅率地區比重）,2026-10-28,有效稅率（GAAP 與調整後同）,
+nci_r,0.01,%,Derived,0.005,0.015,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季非控制權益 0.204 億 ÷ 淨利 20.55 億＝1.0%,2026-10-28,非控制權益占淨利,
+bb_r,0.003,%,Assumed,-0.005,0.01,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：新 3 年 40 億美元買回（2027-01 起，年約 13 億，約占市值 0.7%）；稀釋股數 2025 前三季 25.48 → 2026 前三季 25.80 億股（選擇權行使）,,每年稀釋股數淨減少率,
+dps_27,0.6,US$,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：季配息調升 20% 至 0.15 美元（2027-01-13 發放）,2026-10-28,2027 年每股股利（0.15 × 4）,
+dps_g,0.1,%,Assumed,0.05,0.2,2023–2026 年每股股利年增約 20–35%（Derived）,,2028 年起每股股利年增,
+da_r,0.034,%,Derived,0.03,0.04,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季折舊攤銷 3.478 億 ÷ 營收 102.3 億＝3.4%,2026-10-28,折舊攤銷占營收,含無形資產攤銷
+cx_r,0.04,%,Interested-party,0.03,0.05,Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：資本支出長期約占營收 3–4%；2026 前三季 4.1%（Derived）,2026-10-28,資本支出占營收,
+nwc_r,0.2,%,Assumed,0.1,0.3,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：前三季營運資金增加 15.9 億美元（應收、存貨隨營收增加）,,營運資金增加 ÷ 營收增加,營收減少時營運資金同比例釋出
+rf,0.0498,%,Verified,,,美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）：2026-12-18 為 4.98%,2026-12-18,無風險利率（美國 10 年期公債殖利率）,與股價同日
+beta_u,1.449,x,Analogy,1.149,1.749,自算產業 β：US 網通／光通訊（ANET CSCO CIEN COHR LITE FN AAOI）7 家無槓桿 β 中位數 1.67，Blume 調整＝1.449（docs/plan/自算產業β_20261105.md）,2026-11-05,產業無槓桿 β（Blume 調整後）,沒有連接器專屬組，取最接近的網通與光通訊組；低／高＝β_u ∓ 0.3，依本公司 D/E 重新加槓桿
+beta_adj,0.0,x,Assumed,-0.3,0.3,專案規則：β_u ± 0.3 後重新加槓桿,,無槓桿 β 調整（Sens 用；基準 0）,
+erp,0.05,%,Assumed,0.04,0.06,docs/plan/個股DCF標準規格.md：預設 5%,,股權風險溢酬 ERP,
+kd,0.0475,%,Derived,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）、Amphenol 2026 第三季 10-Q（2026-10-30 申報，accession 0001104659-26-120646）：利息費用年化 8.49 億 ÷ 總債務 178.71 億美元,2026-09-30,稅前債務成本 kd,
+tax_w,0.27,%,Assumed,0.21,0.28,同 tax_r,,WACC 用稅率,低＝美國聯邦法定 21%
+wacc_adj,0.0,%,Assumed,-0.01,0.01,Sens 用,,WACC 調整（基準 0）,
+g_cap,0.03,%,Assumed,0.02,0.035,docs/plan/個股DCF標準規格.md：3%,,永續成長率上限,"g＝MIN(上限, rf)"
+g_adj,0.0,%,Assumed,-0.01,0.0,Sens 用,,永續成長率調整（基準 0）,
+ronic_sp,0.0,%,Assumed,0,0.05,規格：RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,
+debt_v,17.8708,US$B,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28） 資產負債表：短期 7.007＋長期 171.701 億美元,2026-09-30,債務,
+lease_v,0.5657,US$B,Verified,,,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 租賃：營業租賃負債 5.657 億美元（2025-12-31；2026-09-30 未揭露）,2025-12-31,租賃負債,
+cash_v,5.3014,US$B,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：現金 41.731＋短期投資 11.283 億美元,2026-09-30,現金與短期投資,
+nci_v,0.1479,US$B,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：非控制權益 1.389＋可贖回非控制權益 0.090 億美元（帳面）,2026-09-30,非控制權益（帳面）,
+acq_pend,1.23,US$B,Derived,1.0,1.6,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：Empire、AdvancedPCB、Dexgreen、Humanetics 合計約 16 億美元；第三季併購現金支出 3.718 億（Empire）,2026-10-28,尚未付款的已簽約併購價款,＝16 − 3.7（Derived）；與 acq27 營收一致計入
+sh_v,2.5829,十億股,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季稀釋加權股數 25.829 億股,2026-09-30,評價用稀釋股數,
+stub_frac,0.2521,年,Derived,,,＝(2026-12-31 − 2026-09-30) ÷ 365,,Stub 期長度（資產負債表日 → 評價日）,
+stub_fcf,1.8,US$B,Assumed,1.5,2.1,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季自由現金流 16.23 億；2025 第四季 14.76 億（季節性偏高）,,2026 第四季自由現金流（已扣利息）,
+stub_div,0.308,US$B,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季股利支付 3.08 億美元（第四季同額 0.125 × 24.67 億股）,2026-10-28,Stub 期股利（一季）,
+dps_tgt,0.6,US$,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：季配息 0.15 美元,2026-10-28,評價日到目標時點的每股股利,
+t_tgt,1.0,年,Derived,,,目標價為 12 個月後,,目標時點距評價日,
+pe_tel,15.76,x,Interested-party,,,stockanalysis 統計頁 Forward PE 16.01（2026-11-27 收盤 217.82）× 12-18 收盤 214.40 ÷ 217.82,2026-12-18,同業前瞻 P/E：TE Connectivity（TEL）,共識 EPS 未隨股價日更新（假設不變）
+pe_glw,29.68,x,Interested-party,,,stockanalysis 統計頁 Forward PE 33.97（2026-10-26 收盤 127.74）× 12-18 收盤 111.62 ÷ 127.74,2026-12-18,同業前瞻 P/E：Corning（GLW）,共識 EPS 未隨股價日更新（假設不變）
+pe_crdo,12.3,x,Interested-party,,,stockanalysis 統計頁 Forward PE 10.62（2026-12-11 收盤 88.39）× 12-18 收盤 102.41 ÷ 88.39,2026-12-18,同業前瞻 P/E：Credo（CRDO）,會計年度到 4 月底；前瞻年度較遠（約 FY2028），倍數偏低
+pe_lotes,19.72,x,Interested-party,,,"stockanalysis 統計頁 Forward PE 18.27（2026-12-04 收盤 1,640 元）× 12-18 收盤 1,770 ÷ 1,640",2026-12-18,同業前瞻 P/E：嘉澤（3533.TW）,共識 EPS 未隨股價日更新（假設不變）
+pe_own,22.4,x,Interested-party,,,stockanalysis 統計頁 Forward PE 22.60（2026-12-04 收盤 79.33）× 12-18 收盤 78.62 ÷ 79.33,2026-12-18,本公司前瞻 P/E,
+h10_glw,17.11775,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：Corning（只作對照；本公司無資料，不做調整）,TEL、嘉澤不在資料檔；Credo 只有 5 年
+cons_tp,105.79,US$,Interested-party,,,stockanalysis 預測頁：19 位分析師平均 105.79（中位數 107，85–130），頁面 2026-12-01,2026-12-01,市場共識目標價,
+cons_eps26,2.84,US$,Interested-party,2.82,2.87,stockanalysis 預測頁：2026 調整後 EPS 平均 2.84，2026-12-01,2026-12-01,共識 2026 調整後 EPS,
+cons_eps27,3.51,US$,Interested-party,,,stockanalysis 統計頁 Forward PE 22.60 × 2026-12-04 收盤 79.33 推得（＝79.33 ÷ 22.60）,2026-12-04,共識 2027 調整後 EPS（由前瞻 P/E 反推）,預測頁 2027 細項需付費；Derived
+cons_rev27,46.14,US$B,Interested-party,,,stockanalysis 預測頁摘要：下一年度營收 461.4 億美元,2026-12-01,共識 2027 營收,
+co_rev26,37.0,US$B,Interested-party,36.9,37.1,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：2026 全年營收指引 369–371 億美元,2026-10-28,公司 2026 營收指引中點,
+co_eps26,2.83,US$,Interested-party,2.82,2.84,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：2026 全年調整後 EPS 指引 2.82–2.84,2026-10-28,公司 2026 調整後 EPS 指引中點,
