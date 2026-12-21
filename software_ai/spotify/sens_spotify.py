@@ -14,7 +14,7 @@ base_raw = os.path.join(WD, "base_raw.xlsx")
 subprocess.run([sys.executable, os.path.join(HERE, "build_spotify.py"), base_raw], check=True, env=dict(os.environ, ROWMAP=rm_path), stdout=subprocess.DEVNULL)
 rm = json.load(open(rm_path, encoding="utf-8"))
 VR = rm["VR"]
-NONOP = {"ev_floor", "beta", "beta_raw", "erp", "kd_sp", "g_tv", "rel_adj", "rel_sw", "rm_pg", "fx", "rf_de", "w_dcf", "sh_val", "ps_med_in", "y_cash", "fin_net", "rf", "tax", "dps0", "wc_k"}
+NONOP = {"ev_floor", "beta", "beta_raw", "erp", "kd_sp", "g_tv", "rel_adj", "rel_sw", "rm_pg", "fx", "rf_us", "rm_prof", "w_dcf", "sh_val", "ps_med_in", "y_cash", "fin_net", "rf", "tax", "dps0", "wc_k"}
 
 
 def recalc(raw, tag):

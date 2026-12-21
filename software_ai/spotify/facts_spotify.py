@@ -39,9 +39,14 @@ except KeyError:
     FXC = {"rate": _c, "date": _d, "source": f"{CLOSES_EXTRA} EURUSD=X 列（Yahoo）"}
 PXDATE = datetime.date.fromisoformat(PXC["date"])
 assert FXC["date"] == PXC["date"], "匯率日與現價日不一致"
-PXRF = {"value": 0.0498, "date": "2026-12-18", "tag": "Verified",
-        "source": "美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）2026-12-18＝4.98%（工作單指定；同批 ADP、Autodesk 等模型同值）"}
-PXRF_DE = PX.rf("DE")
+# 折現率幣別一致（2026-12-21 獨立核對後改）：現金流為歐元，rf 改用德國 10 年期（比照 Publicis 以歐元區公債為 rf）。
+# 共用檔 market_params 的 DE 為 2026-12-02 讀數 3.31%，與現價日不同；本模型改取 2026-12-18 讀數，只寫在本模型 data/inputs/in.csv（不改共用檔）。
+PXRF = {"value": 0.0318, "date": "2026-12-18", "tag": "Verified",
+        "source": "Trading Economics 德國 10 年期公債頁（敘述句「eased to 3.18% on December 18, 2026」）https://tradingeconomics.com/germany/government-bond-yield ，2026-12-21 擷取",
+        "second_source": "Deutsche Bundesbank《Prices and yields of listed Federal securities》2026-12 日表：2026-12-17 剩餘 10 年 0 月的 4.000% Bund（2037-01-04 到期）殖利率 3.19%（12-18 表頭有、列尚未刊出）"}
+PXRF_US = {"value": 0.0498, "date": "2026-12-18", "tag": "Verified",
+           "source": "美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）2026-12-18＝4.98%（初版工作單指定值；同批 ADP、Autodesk 等模型同值；本容器連不到該站，未自行核對）"}
+PXRF_DE_SHARED = PX.rf("DE")
 _OUT = os.path.join(_DATA, "relmult_hist", "out")
 _RMJ = _j.load(open(os.path.join(_OUT, "spotify.json"), encoding="utf-8"))
 RMG = dict(_RMJ["groups"]["all"], window=_RMJ.get("window"), method_version=_RMJ["method_version"])
@@ -177,9 +182,9 @@ SINGLE = {
   "ai_spam": ("移除的「垃圾」曲目（含 AI 大量上傳）", 75, "百萬首", "2025-09", "公司公布 AI 音樂政策（冒名、垃圾過濾、AI 揭露）時稱過去 12 個月移除逾 7,500 萬首", SRC["aispam"], "Interested-party", "媒體轉述公司說法"),
   "ai_opx": ("營業費用成長主因含雲端與 AI 支出", 0.19, "比例", "Q3'26", "Q3'26 股東更新：排除匯率與社會負擔後營業費用年增 19%，主因行銷與雲端、AI 支出", SRC["Q326"], "Interested-party", "公司說法"),
   "buyb_ytd": ("2026 年至 10 月 21 日買回金額", 1100, "百萬美元", "2026-10-21", "Q3'26 股東更新：已完全抵銷員工股權稀釋；2025-08 恢復買回以來約 3 百萬股", SRC["Q326"], "Verified", ""),
-  "beta_ss": ("β（StockAnalysis，5 年）", 1.46, "倍", "2026-11-20", "統計頁 Beta (5Y)（頁面快照 2026-11-20）；第二來源未取得", SRC["beta"], "Verified", ""),
-  "rf": ("無風險利率（美國 10 年期公債）", PXRF["value"], "比例", PXRF["date"], "殖利率；共用檔 market_params 的 US 列為 5.08%（2026-12-02），本模型取與現價同日讀數", PXRF["source"], PXRF["tag"], ""),
-  "rf_de": ("德國 10 年期公債（歐元無風險利率，敏感度用）", PXRF_DE["value"], "比例", PXRF_DE["date"], "只用於敏感度案「歐元口徑折現」", f"software_ai/data/market_params_{PX.DATE}.json（{PXRF_DE['source'][:60]}）", PXRF_DE["tag"], "非官方收盤"),
+  "beta_ss": ("β（StockAnalysis，5 年）", 1.46, "倍", "2026-11-20", "統計頁 Beta (5Y)（頁面快照 2026-11-20）；第二來源 Yahoo Finance「Beta (5Y monthly) 1.44」（2026-12-21 擷取，頁面未標日期），差 0.02，維持 1.46", SRC["beta"], "Verified", ""),
+  "rf": ("無風險利率（德國 10 年期公債；歐元現金流）", PXRF["value"], "比例", PXRF["date"], f"殖利率；第二來源 {PXRF['second_source']}；共用檔 market_params 的 DE 為 {PXRF_DE_SHARED['value']:.2%}（{PXRF_DE_SHARED['date']}）", PXRF["source"], PXRF["tag"], ""),
+  "rf_us": ("美國 10 年期公債（只用於敏感度「美國 rf 版本」）", PXRF_US["value"], "比例", PXRF_US["date"], "初版基準；現金流為歐元，改為敏感度案", PXRF_US["source"], PXRF_US["tag"], ""),
   "cons_tp": ("共識目標價（美元）", 639.25, "美元", "2026-11-13", "StockAnalysis：41 位分析師平均 639.25（中位 648.85、低 453.19、高 740.14），共識評等 Buy；頁面更新 2026-11-09", SRC["cons"], "Interested-party", "賣方預估"),
   "cons_rev26": ("共識 FY2026 營收", 19510, "百萬歐元", "2026-11-09", "StockAnalysis Revenue This Year 19.51B（歐元）", SRC["cons"], "Interested-party", "賣方預估"),
   "cons_rev27": ("共識 FY2027 營收", 22420, "百萬歐元", "2026-11-09", "StockAnalysis Revenue Next Year 22.42B（+14.92%）", SRC["cons"], "Interested-party", "賣方預估"),
@@ -196,7 +201,7 @@ SINGLE = {
 }
 NOTFOUND = ["音樂版稅金額（公司只給「支付超過 110 億美元」的說法，未揭露占營收比例與分部）", "AI 生成曲目的播放占比與其版稅費率",
             "Q4'24 與 FY2023–FY2024 重編後分部數字（只有圖表，無數字）、Q4'25 重編後分部成本", "各地區營收、訂閱數與 ARPU（公司只揭露美國營收與各區 MAU 圖表）",
-            "第二個 β 來源", "FY2027–FY2028 共識明細（付費頁）", "第二個股價來源", "美國財政部網站（本容器連不到，rf 取工作單指定值）"]
+            "FY2027–FY2028 共識明細（付費頁）", "第二個股價來源", "美國財政部網站（本容器連不到；美國 rf 4.98% 為初版工作單指定值，只用於敏感度）"]
 
 
 def facts_rows():
