@@ -1,0 +1,81 @@
+{
+ "company": "Autodesk",
+ "ticker": "ADSK",
+ "model_sheet": "PL",
+ "note": "官方報告分部：單一營運與應報導分部（10-K FY2026：主要營運決策者以合併基礎檢視財務）。營收以產品家族揭露（Q3 FY2027 起新口徑：AEC、AutoCAD 與 AutoCAD LT、MFG、其他產品＝M&E 與營運維護含 MaintainX），是揭露備註，不是分部；FY2024–FY2026 新口徑以 9M FY2026 重分類比例換算（Derived）。命題模組：AutoCAD＝無侵蝕路徑 ×（1＋年增 − AI 製圖席位侵蝕）；AEC、MFG＝無侵蝕路徑 ×（1＋年增 − 平台侵蝕）；三大家族乘 NTM 期間效果；AI 計價營收另列。會計年度截止 1 月 31 日。金額 US$M。",
+ "official_segments": [
+  {
+   "name": "Autodesk 單一分部（合併營收）",
+   "label": "營收",
+   "period": "FY2026",
+   "value": 7206.0,
+   "unit": "US$M",
+   "source": "Autodesk Q4／FY2026 新聞稿與 10-K FY2026（單一營運與應報導分部）；data/facts_autodesk.csv",
+   "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm",
+   "operatingIncome": 1578.0,
+   "ttm2027q3": 8097.0,
+   "ttmOperatingIncome": 2122.0
+  }
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "revenue": 7206.0,
+  "operatingIncome": 1578.0,
+  "ttm2027q3Revenue": 8097.0,
+  "ttm2027q3OperatingIncome": 2122.0,
+  "check": "單一分部＝合併；三大家族＋其他產品 − 營收合計：FY2026 差 0（6,819.652＋386.348＝7,206）；近四季（Q4 FY2026＋9M FY2027）差 0（7,652.652＋444.348＝8,097）；AEC＋AutoCAD＋MFG＝三大家族。US$M。"
+ },
+ "sublines": [
+  {
+   "parent": "營收",
+   "labels": [
+    "三大產品家族（AEC＋AutoCAD＋MFG）",
+    "其他產品（M&E＋營運維護）"
+   ],
+   "values": {
+    "FY2026": {
+     "三大產品家族（AEC＋AutoCAD＋MFG）": 6819.652,
+     "其他產品（M&E＋營運維護）": 386.348
+    },
+    "TTM2027Q3": {
+     "三大產品家族（AEC＋AutoCAD＋MFG）": 7652.652,
+     "其他產品（M&E＋營運維護）": 444.348
+    }
+   },
+   "drivers": {
+    "三大產品家族（AEC＋AutoCAD＋MFG）": "AutoCAD、AEC、MFG 命題模組（含侵蝕與 NTM）＋AI 計價營收",
+    "其他產品（M&E＋營運維護）": "前一年 × (1＋g_oth，FY2028→FY2033 線性收斂)"
+   }
+  },
+  {
+   "parent": "三大產品家族（AEC＋AutoCAD＋MFG）",
+   "labels": [
+    "營收：AEC（官方產品家族；AI 計價與 NTM 依占比分攤）",
+    "營收：AutoCAD 與 AutoCAD LT（官方產品家族）",
+    "營收：MFG（官方產品家族）"
+   ],
+   "values": {
+    "FY2026": {
+     "營收：AEC（官方產品家族；AI 計價與 NTM 依占比分攤）": 3585.717,
+     "營收：AutoCAD 與 AutoCAD LT（官方產品家族）": 1844.065,
+     "營收：MFG（官方產品家族）": 1389.87
+    },
+    "TTM2027Q3": {
+     "營收：AEC（官方產品家族；AI 計價與 NTM 依占比分攤）": 4079.717,
+     "營收：AutoCAD 與 AutoCAD LT（官方產品家族）": 2026.065,
+     "營收：MFG（官方產品家族）": 1546.87
+    }
+   },
+   "drivers": {
+    "營收：AEC（官方產品家族；AI 計價與 NTM 依占比分攤）": "無侵蝕路徑年增 g_aec 減平台席位侵蝕 repl×plat_fac",
+    "營收：AutoCAD 與 AutoCAD LT（官方產品家族）": "無侵蝕路徑年增 g_acad 減 AI 製圖席位侵蝕 repl×acad_exp",
+    "營收：MFG（官方產品家族）": "無侵蝕路徑年增 g_mfg 減平台席位侵蝕 repl×plat_fac"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：三大家族＋其他產品 − 營收合計",
+  "檢查：命題子列（核心＋AI 計價）− 三大家族營收",
+  "檢查：AEC＋AutoCAD＋MFG − 三大家族營收"
+ ]
+}
