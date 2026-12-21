@@ -43,6 +43,9 @@ PP_STALE = "、".join(PP["stale"]) if PP["stale"] else "無"
 PP_N = PP["n_peers"]
 PEER = PP["peers"]
 GR = RM["growth_ratio"]
+_aps = sorted((x["company"], x["q"]) for x in RM["ps_series"])
+ADP_PS = {"min": _aps[0][0], "min_q": _aps[0][1], "max": _aps[-1][0], "n": len(_aps),
+          "median": (_aps[len(_aps) // 2 - 1][0] + _aps[len(_aps) // 2][0]) / 2 if len(_aps) % 2 == 0 else _aps[len(_aps) // 2][0]}
 
 
 def _tk(name):
@@ -80,7 +83,7 @@ PSJ = f"software_ai/data/relmult_hist/out/{PPF}"
 PPS = lambda t: PSJ + f"：peers.{t}（市值＝收盤×股數，÷最新 TTM 營收；逐列來源見 data/relmult_hist/peer_ps.d/{PXD}/adp.csv）"
 PSN = "分母＝最新 TTM 營收；租賃處理未核"
 EXRNG = "區間豁免：每任務成本乘數，量級不確定性由 ctx_m（2／6／20，10 倍）與 tk_pscale（0.5／1／2，4 倍）涵蓋，單獨再加區間會重複計算"
-MIXRNG = "區間豁免：模型組合只決定有效 token 單價；全 Luna 為組合價的約 0.1 倍（route 案，Sens 有）、全 Sol 約 2 倍（tk_pscale 高案 2.0 倍涵蓋）；三占比合計須為 100%，不單獨列區間"
+MIXRNG = "三占比合計須為 100%，區間成對使用：偏便宜＝Luna 40%／Terra 50%／Sol 10%，偏貴＝Luna 10%／Terra 60%／Sol 30%（Sens 兩案三列同動，不單列）；另有全 Luna 的 route 案"
 
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源, 說明, 來源誘因)
 INP = [
@@ -139,15 +142,22 @@ INP = [
     ("rel_ps_now", "ADP 現行 P/S 相對值（現價日 ADP ÷ 同業中位）", "x", None, "=adp_ps_now/ps_peer", None, "Derived", "adp_ps_now ÷ ps_peer", "只供對照；不進主模型", None),
     ("rm_ps", "relmult_hist：P/S 相對值歷史中位數（ps_only 讀數）", "x", None, RM["sens"]["ps_only"], None, "Derived", RELJ + "：sens.ps_only", f"近 {RM['ps_stats']['n']} 季；最低 {RM['ps_stats']['min']:.2f}、最高 {RM['ps_stats']['max']:.2f}", None),
     ("rm_psgh", "relmult_hist：PSG 相對值歷史中位數（未乘成長比）", "x", None, RM["psg_stats"]["median"], None, "Derived", RELJ + "：psg_stats.median", f"近 {RM['psg_stats']['n']} 季", None),
-    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 歷史中位 × TTM 成長比；只供 Sens）", "x", None, RM["sens"]["psg_only"], None, "Derived", RELJ + f"：sens.psg_only（TTM 成長比 {GR['value']:.3f}＝ADP {GR['company_g']:.1%} ÷ 同業中位 {GR['peer_median_g']:.1%}，{GR['quarter']}）", "分子分母同為 TTM；主模型改用前瞻（NTM）成長比，見 rel_mult", None),
+    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 歷史中位 × TTM 成長比）", "x", None, RM["sens"]["psg_only"], None, "Derived", RELJ + f"：sens.psg_only（TTM 成長比 {GR['value']:.3f}＝ADP {GR['company_g']:.1%} ÷ 同業中位 {GR['peer_median_g']:.1%}，{GR['quarter']}）", "分子分母同為 TTM，與 PSG 歷史序列同口徑；主模型用本讀數（見 rel_mult）", None),
     ("pfg_payx", "同業前瞻營收年增：Paychex FY2027E（2027-05 止）", "%", None, 0.0541, None, "Derived", SAFP.format(t="payx"), "賣方共識整理值（" + VEND + "）；Derived：營收預估 ÷ 上年 − 1", SELL),
     ("pfg_payc", "同業前瞻營收年增：Paycom 2027E（曆年）", "%", None, 0.0746, None, "Derived", SAFP.format(t="payc"), "同上", SELL),
-    ("pfg_wday", "同業前瞻營收年增：Workday FY2027E（2027-01 止；FY2028E 頁面未提供）", "%", None, 0.1167, None, "Derived", SAFP.format(t="wday"), "期間較 ADP 的前瞻窗口早約半年（未調整）", SELL),
+    ("pfg_wday", "同業前瞻營收年增：Workday FY2027E（2027-01 止）", "%", None, 0.1167, None, "Derived", SAFP.format(t="wday"), "期間較 ADP 的前瞻窗口早約半年（未調整）；同頁摘要另有 FY2028E 11.78B（+10.44%），未採用", SELL),
     ("pfg_intu", "同業前瞻營收年增：Intuit FY2027E（2027-07 止）", "%", None, 0.0796, None, "Derived", SAFP.format(t="intu"), "同上", SELL),
-    ("rm_pg", "同業中位前瞻營收年增（四家中位）", "%", None, "=MEDIAN(pfg_payx,pfg_payc,pfg_wday,pfg_intu)", None, "Derived", "pfg_* 四列中位", "PSG 成長比的分母；與分子（本模型情境 B 前瞻 12 個月營收年增）同為前瞻口徑", None),
-    ("rel_mult", "相對倍數係數（ADP 對同業中位：P/S 歷史讀數與前瞻 PSG 讀數的幾何平均）", "x", RM["sens"]["low"], "=SQRT(rm_ps*rm_psgh*((PL!F{REVB}/PL!E{REVB}-1)/2+(PL!G{REVB}/PL!F{REVB}-1)/2)/rm_pg)", RM["sens"]["high"], "Derived",
-     RELJ + f"（方法 {RM_METHOD}，生成日 {RM_GEN}）：rm_ps、rm_psgh；成長比改用前瞻：本模型情境 B FY2027E 與 FY2028E 營收年增的平均（約等於現價日起 12 個月）÷ 同業中位前瞻年增 rm_pg；低／高＝sens.low／sens.high",
-     f"同業 {len(RM['peers'])} 家；relmult_hist 的 TTM 讀數：P/S {RM['ps_reading']:.3f}、PSG {RM['psg_reading']:.3f}（TTM 成長比 {GR['value']:.3f}，Sens 有 TTM 案）；現行相對值 {PP_OWN / PP['peer_median_ps']:.2f} 高於近 {RM['ps_stats']['n']} 季最高 {RM['ps_stats']['max']:.2f}", None),
+    ("rm_pg", "同業中位前瞻營收年增（四家中位）", "%", None, "=MEDIAN(pfg_payx,pfg_payc,pfg_wday,pfg_intu)", None, "Derived", "pfg_* 四列中位", "只供 Sens 前瞻 PSG 案：成長比的分母（分子＝ADP 賣方共識 cg_27、cg_28 平均）", None),
+    ("cg_27", "ADP 賣方共識 FY2027E 營收年增", "%", None, 0.0609, None, "Interested-party", SAF + "：FY2027 revenue 23.28B（+6.09%）", "只供 Sens 前瞻 PSG 案的分子；" + VEND, SELL),
+    ("cg_28", "ADP 賣方共識 FY2028E 營收年增", "%", None, 0.0571, None, "Interested-party", SAF + "：摘要 Revenue Next Year 24.61B（+5.71%；年度表 FY2028E 需付費，未顯示）", "只供 Sens 前瞻 PSG 案的分子；" + VEND, SELL),
+    ("rm_psgf", "前瞻 PSG 讀數（PSG 歷史中位 × 前瞻成長比：ADP 賣方共識 ÷ 同業中位前瞻；只供 Sens）", "x", None, "=rm_psgh*AVERAGE(cg_27,cg_28)/rm_pg", None, "Derived", "rm_psgh × AVERAGE(cg_27, cg_28) ÷ rm_pg", "分子分母都用賣方共識；PSG 歷史序列為 TTM 口徑，前瞻成長比與之不同口徑，故不進主模型", None),
+    ("rel_fwd", "相對倍數係數：前瞻 PSG 版（P/S 讀數與前瞻 PSG 讀數的幾何平均；只供 Sens）", "x", None, "=SQRT(rm_ps*rm_psgf)", None, "Derived", "SQRT(rm_ps × rm_psgf)", "Sens 一案以本值取代 rel_mult", None),
+    ("rel_mult", "相對倍數係數（ADP 對同業中位：歷史相對倍數的 P/S 讀數與 PSG 讀數幾何平均，同為 TTM 口徑）", "x", RM["sens"]["low"], "=SQRT(rm_ps*rm_psg)", RM["sens"]["high"], "Derived",
+     RELJ + f"（方法 {RM_METHOD}，生成日 {RM_GEN}）：geo_base＝SQRT(ps_only × psg_only)＝{RM['geo_base']:.4f}；低／高＝sens.low／sens.high",
+     f"同業 {len(RM['peers'])} 家；P/S 讀數 {RM['ps_reading']:.3f}、PSG 讀數 {RM['psg_reading']:.3f}（TTM 成長比 {GR['value']:.3f}）；前瞻成長比版本見 rel_fwd（Sens 一案）；現行相對值 {PP_OWN / PP['peer_median_ps']:.2f} 高於近 {RM['ps_stats']['n']} 季最高 {RM['ps_stats']['max']:.2f}；相對值上升主要因同業 P/S 中位由約 9 倍跌到 4.3 倍，ADP 自身 P/S 多在 5–6 倍（2026 年曾跌到 3.8–4.6 倍，跌幅遠小於同業）", None),
+    ("ps_impl", "係數對應的 ADP P/S（同業中位 P/S × 相對倍數係數）", "x", None, "=ps_peer*rel_mult", None, "Derived", "ps_peer × rel_mult", "與 ADP 自身近 18 季 P/S（adp_ps_min／adp_ps_med）對照", None),
+    ("adp_ps_min", "ADP 自身 P/S：近 18 季最低", "x", None, ADP_PS["min"], None, "Derived", RELJ + f"：groups.all.ps_series[].company 最低（{ADP_PS['min_q']}）", "只作對照，不進模型", None),
+    ("adp_ps_med", "ADP 自身 P/S：近 18 季中位", "x", None, ADP_PS["median"], None, "Derived", RELJ + f"：groups.all.ps_series[].company 中位（最高 {ADP_PS['max']:.2f}）", "只作對照，不進模型", None),
     (SEC, "C. 命題驅動：雇主服務（按受薪人數計價；AI 減少白領人數拖慢每客戶受薪人數成長）、PEO（按共同雇用員工 WSE 計價）與客戶資金利息（餘額 × 收益率，收益率依再投資利率路徑滾動）分開推導"),
     ("gx_28", "FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分（新客戶、價格、加購與留存）", "%", 0.030, 0.040, 0.050, "Assumed", Q1PR + "：FY2027 雇主服務營收指引約 6%（含客戶資金利息）；扣利息成長後的核心約 4.8%，其中受薪人數貢獻約 0.75 個百分點（Derived）；" + Q4PR + "：FY2026 新簽約 bookings 22 億、+6%，留存率 92.1%（Interested-party）", "承重 Assumed 之一；線性收斂到 FY2033 值", None),
     ("gx_33", "FY2033 雇主服務核心營收年增（同上口徑）", "%", 0.020, 0.030, 0.040, "Assumed", "收斂假設；無直接證據", "承重 Assumed 之一", None),
@@ -158,7 +168,7 @@ INP = [
     ("repl_B", "情境 B：AI 可替代白領職務每年淨減少比例", "%", None, 0.010, None, "Assumed", "情境設定：基準；目前 ADP 的每客戶受薪人數年增仍為正（Q1 FY2027 2%），尚未見人數萎縮（Verified KPI）", "證據只有間接", None),
     ("repl_C", "情境 C：AI 可替代白領職務每年淨減少比例", "%", None, 0.020, None, "Assumed", "情境設定：減少快", None, None),
     ("rr_A", "情境 A：客戶資金長期再投資利率（新買入債券殖利率）", "%", None, 0.050, None, "Assumed", "情境設定：利率維持高檔（約等於 2026-12-18 美國 10 年期 4.98%）", "收益率每年向此值收斂 roll 的比例", None),
-    ("rr_B", "情境 B：客戶資金長期再投資利率", "%", None, 0.0425, None, "Assumed", "情境設定：基準（溫和降息）；" + Q1PR + "：FY2027 客戶資金平均收益率指引約 3.8%（Interested-party）", "高於現行投資組合收益率 3.6%（Q1），收益率仍緩升", CO),
+    ("rr_B", "情境 B：客戶資金長期再投資利率", "%", None, 0.0425, None, "Assumed", "情境設定：基準已假設降息——低於 2026-12-18 美國 10 年期 4.98%，也低於公司揭露的新買入混合殖利率約 5.3%；" + Q1PR + "：FY2027 客戶資金平均收益率指引約 3.8%（Interested-party）", "高於現行投資組合收益率 3.6%（Q1），收益率仍緩升；Sens 有只動情境 B 至 5.0% 與 5.3% 兩案", CO),
     ("rr_C", "情境 C：客戶資金長期再投資利率", "%", None, 0.0325, None, "Assumed", "情境設定：降息（再投資利率低於現行組合收益率，收益率回落）", None, None),
     ("roll", "客戶資金投資組合每年重新定價的比例", "%", 0.20, 0.30, 0.40, "Assumed", K26 + "：客戶資金分短期、延伸與長期組合，長期組合以債券階梯持有（年限分布未逐年揭露，未找到）；" + Q4PR + "：利率每變動 25bp，FY2027 稅前約變動 2,100 萬美元（Interested-party）", "重新定價比例越高，降息時收益率下跌越快", CO),
     ("g_balx", "客戶資金平均餘額年增：不含每客戶受薪人數成長的部分（薪資上漲、新客戶）", "%", 0.025, 0.035, 0.045, "Assumed", Q4PR + "：客戶資金平均餘額 FY2024 354 億、FY2025 376 億、FY2026 404 億美元（+7.4%）；" + Q1PR + "：FY2027 指引 +4–5%（Interested-party）", "餘額年增＝本列＋每客戶受薪人數年增", CO),
@@ -183,9 +193,9 @@ INP = [
     ("tkp_fS", "Sol 新鮮輸入價", "US$", None, tkv("IF_PriceFresh_Sol"), None, "Derived", TKS, None, None),
     ("tkp_cS", "Sol 快取輸入價", "US$", None, tkv("IF_PriceCached_Sol"), None, "Derived", TKS, None, None),
     ("tkp_oS", "Sol 輸出價", "US$", None, tkv("IF_PriceOut_Sol"), None, "Derived", TKS, None, None),
-    ("mix_L", "模型組合：Luna 占比", "%", None, 0.2, None, "Analogy", "選哪一層價格屬類比；公司未揭露使用的語言模型與用量（未找到）", MIXRNG, None),
-    ("mix_T", "模型組合：Terra 占比", "%", None, 0.6, None, "Analogy", "同上", MIXRNG, None),
-    ("mix_S", "模型組合：Sol 占比", "%", None, 0.2, None, "Analogy", "同上", MIXRNG, None),
+    ("mix_L", "模型組合：Luna 占比", "%", 0.1, 0.2, 0.4, "Analogy", "選哪一層價格屬類比；公司未揭露使用的語言模型與用量（未找到）", MIXRNG, None),
+    ("mix_T", "模型組合：Terra 占比", "%", 0.5, 0.6, 0.6, "Analogy", "同上", MIXRNG, None),
+    ("mix_S", "模型組合：Sol 占比", "%", 0.1, 0.2, 0.3, "Analogy", "同上", MIXRNG, None),
     ("route", "路由到便宜模型（0＝基準組合；1＝全部走 Luna）", "0／1", 0, 0, 1, "Assumed", "模型組合案例", "只用於敏感度", None),
     ("tk_pscale", "token 價格倍數（基準 1；只動成本一邊）", "x", 0.5, 1.0, 2.0, "Assumed", "Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）", "聯動案例見 Sens「token 價格與任務售價聯動」", None),
     ("link_pass", "token 價格是否同步傳導到 AI 計價售價（0＝否；1＝是）", "0／1", None, 0, 1, "Assumed", "價格與成本聯動案例", "只用於敏感度；1＝AI 營收乘 tk_pscale", None),

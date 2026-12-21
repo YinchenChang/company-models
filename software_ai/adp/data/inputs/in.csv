@@ -39,9 +39,14 @@ ps_peer,"=MEDIAN(psp_payx,psp_payc,psp_wday,psp_intu)",x,Derived,,,software_ai/d
 rel_ps_now,=adp_ps_now/ps_peer,x,Derived,,,adp_ps_now ÷ ps_peer,,ADP 現行 P/S 相對值（現價日 ADP ÷ 同業中位）,,
 pfg_payx,0.0541,%,Derived,,,https://stockanalysis.com/stocks/payx/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Paychex FY2027E（2027-05 止）,,source
 pfg_payc,0.0746,%,Derived,,,https://stockanalysis.com/stocks/payc/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Paycom 2027E（曆年）,,source
-pfg_wday,0.1167,%,Derived,,,https://stockanalysis.com/stocks/wday/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Workday FY2027E（2027-01 止；FY2028E 頁面未提供）,,source
+pfg_wday,0.1167,%,Derived,,,https://stockanalysis.com/stocks/wday/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Workday FY2027E（2027-01 止）,,source
 pfg_intu,0.0796,%,Derived,,,https://stockanalysis.com/stocks/intu/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Intuit FY2027E（2027-07 止）,,source
 rm_pg,"=MEDIAN(pfg_payx,pfg_payc,pfg_wday,pfg_intu)",%,Derived,,,pfg_* 四列中位,,同業中位前瞻營收年增（四家中位）,,
+cg_27,0.0609,%,Interested-party,,,https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）：FY2027 revenue 23.28B（+6.09%）,,ADP 賣方共識 FY2027E 營收年增,,source
+cg_28,0.0571,%,Interested-party,,,https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）：摘要 Revenue Next Year 24.61B（+5.71%；年度表 FY2028E 需付費，未顯示）,,ADP 賣方共識 FY2028E 營收年增,,source
+rm_psgf,"=rm_psgh*AVERAGE(cg_27,cg_28)/rm_pg",x,Derived,,,"rm_psgh × AVERAGE(cg_27, cg_28) ÷ rm_pg",,前瞻 PSG 讀數（PSG 歷史中位 × 前瞻成長比：ADP 賣方共識 ÷ 同業中位前瞻；只供 Sens）,,
+rel_fwd,=SQRT(rm_ps*rm_psgf),x,Derived,,,SQRT(rm_ps × rm_psgf),,相對倍數係數：前瞻 PSG 版（P/S 讀數與前瞻 PSG 讀數的幾何平均；只供 Sens）,,
+ps_impl,=ps_peer*rel_mult,x,Derived,,,ps_peer × rel_mult,,係數對應的 ADP P/S（同業中位 P/S × 相對倍數係數）,,
 gx_28,0.04,%,Assumed,0.03,0.05,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 雇主服務營收指引約 6%（含客戶資金利息）；扣利息成長後的核心約 4.8%，其中受薪人數貢獻約 0.75 個百分點（Derived）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：FY2026 新簽約 bookings 22 億、+6%，留存率 92.1%（Interested-party）,,FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分（新客戶、價格、加購與留存）,,source
 gx_33,0.03,%,Assumed,0.02,0.04,收斂假設；無直接證據,,FY2033 雇主服務核心營收年增（同上口徑）,,
 emp_sh,0.75,%,Assumed,0.6,0.9,https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026）：薪資與人資服務費依受薪人數、處理次數與所選模組收取；按人數計價占比未揭露（未找到）,,雇主服務核心營收中按受薪人數（per employee per month）計價的占比,,source
@@ -63,9 +68,9 @@ ai_rev_27,30.0,US$M,Assumed,0.0,150.0,https://www.sec.gov/Archives/edgar/data/86
 ai_g,0.3,%,Assumed,0.1,0.6,無揭露；本專案設定,,AI 計價營收年增（FY2028 起）,,
 price_0,0.5,US$,Assumed,0.25,1.0,公司未揭露每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy，不同公司、不同任務定義）,,每 AI 任務的等效售價（只用於換算任務數與推論成本）,,
 ctx_m,6,x,Assumed,2,20,多步驟工作流（薪資異常排查、合規問答）使每任務 token 高於基礎任務；無揭露,,代理工作流任務相對 0.1 小時任務的 token 倍數,,
-mix_L,0.2,%,Analogy,,,選哪一層價格屬類比；公司未揭露使用的語言模型與用量（未找到）,,模型組合：Luna 占比,,
-mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,
-mix_S,0.2,%,Analogy,,,同上,,模型組合：Sol 占比,,
+mix_L,0.2,%,Analogy,0.1,0.4,選哪一層價格屬類比；公司未揭露使用的語言模型與用量（未找到）,,模型組合：Luna 占比,,
+mix_T,0.6,%,Analogy,0.5,0.6,同上,,模型組合：Terra 占比,,
+mix_S,0.2,%,Analogy,0.1,0.3,同上,,模型組合：Sol 占比,,
 route,0,0／1,Assumed,0,1,模型組合案例,,路由到便宜模型（0＝基準組合；1＝全部走 Luna）,,
 tk_pscale,1.0,x,Assumed,0.5,2.0,Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）,,token 價格倍數（基準 1；只動成本一邊）,,
 link_pass,0,0／1,Assumed,,1,價格與成本聯動案例,,token 價格是否同步傳導到 AI 計價售價（0＝否；1＝是）,,

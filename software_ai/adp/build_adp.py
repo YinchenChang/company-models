@@ -109,22 +109,36 @@ def parse_ov(argv):
 
 
 
+def _iv(k):
+    return next(it[4] for it in HI.INP if it[0] == k)
+
+
+_PFG = sorted(_iv(k) for k in ("pfg_payx", "pfg_payc", "pfg_wday", "pfg_intu"))
+RM_PG = (_PFG[1] + _PFG[2]) / 2
+CG_AVG = (_iv("cg_27") + _iv("cg_28")) / 2
+REL_FWD = (HI.RM["sens"]["ps_only"] * HI.RM["psg_stats"]["median"] * CG_AVG / RM_PG) ** 0.5     # 與 In 頁 rel_fwd 同式
+
 EXTRA_CASES = [   # (標籤, 設定文字, 方向, [(鍵, 值)...], 鍵欄文字)
     ("token 價格與 AI 計價售價聯動（價格 2 倍）", "tk_pscale＝2；link_pass＝1（成本與售價同步）", "高", [("tk_pscale", 2.0), ("link_pass", 1.0)], "tk_pscale+link_pass"),
     ("token 價格與 AI 計價售價聯動（價格 0.5 倍）", "tk_pscale＝0.5；link_pass＝1（成本與售價同步）", "低", [("tk_pscale", 0.5), ("link_pass", 1.0)], "tk_pscale+link_pass"),
     ("同業 P/S＝資料庫最近一季中位（對照案）", f"ps_peer＝{HI.PP['db_last_quarter']['median']:.2f}（僅 {HI.PP['db_last_quarter']['n_peers']} 家同業有該季資料；基準 {HI.PP['peer_median_ps']:.2f}）", "高", [("ps_peer", HI.PP["db_last_quarter"]["median"])], "ps_peer+db"),
     ("相對倍數取 P/S 單讀數：relmult_hist 的 ps_only", f"rel_mult＝ps_only {HI.RM['sens']['ps_only']:.3f}", "低", [("rel_mult", HI.RM["sens"]["ps_only"])], "rel_mult+ps_only"),
-    ("相對倍數取 TTM 口徑：relmult_hist 的 geo_base（PSG 成長比分子分母皆 TTM）", f"rel_mult＝geo_base {HI.RM['geo_base']:.3f}（TTM 成長比 {HI.GR['value']:.3f}）", "低", [("rel_mult", HI.RM["geo_base"])], "rel_mult+ttm"),
+    ("相對倍數取 PSG 單讀數：歷史相對倍數的 psg_only", f"rel_mult＝psg_only {HI.RM['sens']['psg_only']:.3f}", "高", [("rel_mult", HI.RM["sens"]["psg_only"])], "rel_mult+psg_only"),
+    ("相對倍數取前瞻 PSG 版：rel_fwd（成長比＝ADP 賣方共識 FY2027／FY2028 平均 ÷ 同業中位前瞻）", f"rel_mult＝rel_fwd {REL_FWD:.3f}（ADP 共識 {CG_AVG:.2%} ÷ 同業 {RM_PG:.2%}）", "高", [("rel_mult", REL_FWD)], "rel_mult+rel_fwd"),
     ("相對倍數＝現行相對值（溢價維持現價水準；診斷案）", f"rel_mult＝{HI.PP_OWN / HI.PP['peer_median_ps']:.3f}", "高", [("rel_mult", HI.PP_OWN / HI.PP["peer_median_ps"])], "rel_mult+now"),
     ("白領職務減少率加倍（三情境同動）", "repl_A／B／C＝0.6%／2%／4%（基準 0.3%／1%／2%）", "低", [("repl_A", 0.006), ("repl_B", 0.02), ("repl_C", 0.04)], "repl_ABC+x2"),
     ("白領職務不因 AI 減少（三情境同動）", "repl_A／B／C＝0", "高", [("repl_A", 0.0), ("repl_B", 0.0), ("repl_C", 0.0)], "repl_ABC+zero"),
     ("白領職務每年減少 5%（三情境同動；壓力案）", "repl_A／B／C＝5%", "低", [("repl_A", 0.05), ("repl_B", 0.05), ("repl_C", 0.05)], "repl_ABC+5pct"),
     ("再投資利率再降 100bp（三情境同動）", "rr_A／B／C＝4.0%／3.25%／2.25%（基準 5.0%／4.25%／3.25%）", "低", [("rr_A", 0.04), ("rr_B", 0.0325), ("rr_C", 0.0225)], "rr_ABC-100bp"),
     ("再投資利率維持 5%（三情境同動）", "rr_A／B／C＝5%", "高", [("rr_A", 0.05), ("rr_B", 0.05), ("rr_C", 0.05)], "rr_ABC+hold"),
+    ("情境 B 再投資利率＝5.0%（只動 B；約等於 10 年期公債）", "rr_B＝5.0%（基準 4.25%）", "高", [("rr_B", 0.05)], "rr_B+5.0"),
+    ("情境 B 再投資利率＝5.3%（只動 B；公司揭露的新買入混合殖利率）", "rr_B＝5.3%（基準 4.25%）", "高", [("rr_B", 0.053)], "rr_B+5.3"),
+    ("模型組合偏便宜（三列同動）", "mix_L／mix_T／mix_S＝40%／50%／10%（基準 20%／60%／20%）", "低", [("mix_L", 0.4), ("mix_T", 0.5), ("mix_S", 0.1)], "mix_L+mix_T+mix_S+cheap"),
+    ("模型組合偏貴（三列同動）", "mix_L／mix_T／mix_S＝10%／60%／30%（基準 20%／60%／20%）", "高", [("mix_L", 0.1), ("mix_T", 0.6), ("mix_S", 0.3)], "mix_L+mix_T+mix_S+dear"),
     ("情境權重偏 C（A／B／C＝10%／40%／50%）", "tp_wA＝0.10、tp_wB＝0.40、tp_wC＝0.50", "低", [("tp_wA", 0.10), ("tp_wB", 0.40), ("tp_wC", 0.50)], "tp_w+C"),
 ]
 SIDE_NOTE = {"rel_mult": "（歷史低／高）", "tk_pscale": "（上界：只動成本一邊，售價不連動；聯動案另列）", "route": "（路由到便宜模型：全部走 Luna）", "link_pass": "（價格傳導到售價）"}
-SENS_SKIP = {"c_tp", "c_rev27", "c_eps27", "g_revg27", "g_mexp27", "g_fhc27", "g_epsg27", "pfg_payx", "pfg_payc", "pfg_wday", "pfg_intu"}
+SENS_SKIP = {"c_tp", "c_rev27", "c_eps27", "g_revg27", "g_mexp27", "g_fhc27", "g_epsg27", "pfg_payx", "pfg_payc", "pfg_wday", "pfg_intu", "cg_27", "cg_28", "mix_L", "mix_T", "mix_S"}
 
 
 def case_jobs():
@@ -134,6 +148,8 @@ def case_jobs():
         if it[0] == SEC:
             continue
         key, lab, unit, lo, base, hi = it[:6]
+        if key in SENS_SKIP:
+            continue
         for side, val in (("低", lo), ("高", hi)):
             if val is None:
                 continue
@@ -630,7 +646,7 @@ def build(out, ov=None, sens=None, kreq=None):
     VR["peer0"] = p0 + 2
     f_(V, "A1", tf("Val — 目標價（股價基準日＋12 個月＝", ("tp_date", "yyyy-mm-dd"), "）＝DCF ", ("w_dcf", "0%"), "＋Comparable ", ("1-w_dcf", "0%"), "（情境 A／B／C 依權重加權）"))
     f_(V, "A2", "DCF：FCFF（NOPAT＋折舊攤銷 − 資本支出＋營運資金流入；股票薪酬不加回）以 WACC 折現到評價日（期中慣例），終值＝NOPAT(FY2034) ×(1 − g ÷ RONIC)÷(WACC − g)，視為 FY2033 年底的價值（折現年數＝評價日到 FY2033 年底；明確期各年期中折現），再以 ke 推到目標時點。")
-    f_(V, "A3", tf(f"Comparable 主腿：同業中位 P/S（{HI.PP_N} 家，價格日 {HI.PPD}；最舊同業資料日 ", ("ps_peer_date", "yyyy-mm-dd"), f"，逾期 {HI.PP['n_stale']} 家，見 Recon 第 4 節）× 相對倍數係數（P/S 與 PSG 兩讀數幾何平均）× ADP 目標時點 TTM 營收（FY2027／FY2028 依日數加權）÷ 稀釋股數（股權口徑，無少數股權）。主腿用 P/S 是為了與 P/S／PSG 相對值同口徑；兩個分部（雇主服務、PEO）同用一個倍數、不做分部加總（PEO 福利代收付零毛利使 ADP 的 P/S 偏低，此口徑差由相對倍數的歷史值吸收）。"))
+    f_(V, "A3", tf(f"Comparable 主腿：同業中位 P/S（{HI.PP_N} 家，價格日 {HI.PPD}；最舊同業資料日 ", ("ps_peer_date", "yyyy-mm-dd"), f"，逾期 {HI.PP['n_stale']} 家，見 Recon 第 4 節）× 相對倍數係數（歷史相對倍數的 P/S 與 PSG 兩讀數幾何平均，同為 TTM 口徑）× ADP 目標時點 TTM 營收（FY2027／FY2028 依日數加權）÷ 稀釋股數（股權口徑，無少數股權）。主腿用 P/S 是為了與 P/S／PSG 相對值同口徑；兩個分部（雇主服務、PEO）同用一個倍數、不做分部加總（PEO 福利代收付零毛利使 ADP 的 P/S 偏低，此口徑差由相對倍數的歷史值吸收）。"))
     f_(V, "A4", "結論", bold=True)
     for j, h in enumerate(["項目", "數值", "對照", "對照", "說明"], 1):
         f_(V, f"{L_(j)}5", h, bold=True, fill=HDR)
@@ -674,7 +690,7 @@ def build(out, ov=None, sens=None, kreq=None):
        f"=w_dcf*CF!C{CB['A']['ps1']}+(1-w_dcf)*B{cmpr['cmpps']}", "0.00", f"=w_dcf*CF!C{CB['B']['ps1']}+(1-w_dcf)*C{cmpr['cmpps']}", f"=w_dcf*CF!C{CB['C']['ps1']}+(1-w_dcf)*D{cmpr['cmpps']}",
        fe=f'=IF(ABS(tp_wA*B{VR["scen"]}+tp_wB*C{VR["scen"]}+tp_wC*D{VR["scen"]}-B{VR["tp"]})<0.005,"依情境權重加權後與加權目標價一致","與加權目標價不一致")')
     vr("perel", "現行相對倍數：ADP 現價日 P/S ÷ 同業中位數／隱含重估（係數 ÷ 現行 − 1）", "=rel_ps_now", "0.00", "=rel_mult/B" + str(VR["perel"]) + "-1", nfc="+0.0%;-0.0%",
-       fe=tf("ADP 現價日 P/S 對同業中位數 ", ("rel_ps_now", "0.00"), " 倍；相對倍數係數基準 ", ("rel_mult", "0.00"), "（P/S 讀數 ", ("rm_ps", "0.00"), "、PSG 讀數 ", ("rm_psg", "0.00"), "，幾何平均，Derived）"))
+       fe=tf("ADP 現價日 P/S 對同業中位數 ", ("rel_ps_now", "0.00"), " 倍；相對倍數係數基準 ", ("rel_mult", "0.00"), "（P/S 讀數 ", ("rm_ps", "0.00"), "、PSG 讀數 ", ("rm_psg", "0.00"), "，歷史序列同口徑幾何平均，Derived）"))
     vr("gap", "DCF 與 Comparable 落差（每股，US$；Comparable − DCF，情境加權）", f"=B{VR['tpcomp']}-B{VR['tpdcf']}", "+0.00;-0.00", fe="以下四列公式分解（工作單 G2.8）")
     sbcw = "(" + "+".join(f"tp_w{s}*CF!C{CB[s]['sbcpv']}" for s in SC) + ")"
     vr("gap_sbc", "落差分解 1：股票薪酬（＝DCF 加回版 − DCF 標準版；DCF 費用化、Comparable 的 P/S 主腿不扣；SBC 稅後現值每股）", f"={sbcw}", "+0.00;-0.00",
@@ -711,7 +727,7 @@ def build(out, ov=None, sens=None, kreq=None):
        fe="ADP 股票薪酬約占營收 1.1%（近四季），遠低於 15%；且 ADP 調整後 EBIT 已含股票薪酬費用")
     # WACC 區
     f_(V, f"A{vw0}", "折現率與資本結構（個股 DCF 標準規格第 2 節）", bold=True)
-    rows_w = [("rf", "無風險利率 rf", "=rf", "0.00%"), ("beta", "β（Blume 調整後兩來源平均）", "=beta", "0.000"), ("erp", "股權風險溢酬 ERP", "=erp", "0.00%"),
+    rows_w = [("rf", "無風險利率 rf", "=rf", "0.00%"), ("beta", "β（Blume 調整；單一來源 StockAnalysis）", "=beta", "0.000"), ("erp", "股權風險溢酬 ERP", "=erp", "0.00%"),
               ("ke", "股權成本 ke＝rf＋β × ERP", "=rf+beta*erp", "0.00%"), ("kd", "稅後債務成本＝稅前票面（本金加權）×(1 − 稅率)", "=kd_pre*(1-tax)", "0.00%"), ("tax", "稅率", "=tax", "0.0%"),
               ("mc", "股權市值（現價 × 評價股數，US$M）", f"=px*B{vw['sh_val']}", "#,##0"), ("wd", "債務權重 D÷(D＋E)", f"=debt_0/(debt_0+B{vw['mc']})", "0.00%"),
               ("wacc", "WACC（含敏感度調整）", f"=(1-B{vw['wd']})*B{vw['ke']}+B{vw['wd']}*B{vw['kd']}+wacc_adj", "0.00%"), ("g", "永續成長率 g", "=g_tv", "0.0%"),
@@ -1033,11 +1049,13 @@ def recon(wb, RC, VR, kreq, keyrow):
     A["peer_end"] = r - 1
     row("pe_med", f"同業中位 P/S（{HI.PP_N} 家）", ["=ps_peer"], ["0.00"], "股權倍數：乘 ADP 目標時點 TTM 營收再除以稀釋股數")
     row("ps_med", f"同業中位 P/S（主腿；B＝現價日中位，C＝資料庫最近一季中位，僅 {HI.PP['db_last_quarter']['n_peers']} 家同業有該季）", ["=ps_peer", "=ps_peer_db"], ["0.00", "0.00"], f"{HI.PP_N} 家同業價格日 {HI.PPD}（逾期 {HI.PP['n_stale']} 家：{HI.PP_STALE}）；C 為 Sens 對照案")
-    row("ps_rel", "ADP 現行 P/S 相對值（現價日）／模型相對倍數係數", ["=rel_ps_now", "=rel_mult"], ["0.00", "0.00"], "現行相對值高於近 18 季最高（1.03）；Comparable 主腿隱含相對同業的溢價回到 P/S 歷史中位與前瞻 PSG 讀數的幾何平均")
+    row("ps_rel", "ADP 現行 P/S 相對值（現價日）／模型相對倍數係數", ["=rel_ps_now", "=rel_mult"], ["0.00", "0.00"], "現行相對值高於近 18 季最高（1.03）；相對值上升主要因同業 P/S 中位由約 9 倍跌到 4.3 倍，ADP 自身 P/S 多在 5–6 倍（2026 年曾跌到 3.8–4.6 倍，跌幅遠小於同業）（見下兩列）")
     _pst = HI.RM["ps_stats"]
     row("ps_hist", f"ADP 對同業 P/S 相對值，近 {_pst['n']} 季（單看 P/S）：中位／最低／最高", [_pst["median"], _pst["min"], _pst["max"]], ["0.00", "0.00", "0.00"], f"{HI.RELJ}：ps_stats（Derived）")
-    row("psg_fwd", "前瞻 PSG 成長比：本模型情境 B 前瞻 12 個月營收年增／同業中位前瞻年增", [f"=(PL!F{PBB['rev']}/PL!E{PBB['rev']}-1)/2+(PL!G{PBB['rev']}/PL!F{PBB['rev']}-1)/2", "=rm_pg"], ["0.0%", "0.0%"],
-        f"TTM 口徑（relmult_hist）：ADP {HI.GR['company_g']:.1%} 對同業 {HI.GR['peer_median_g']:.1%}（{HI.GR['quarter']}；Workday 與 Intuit 的 TTM 成長偏高）；主模型兩邊同用前瞻口徑")
+    row("ps_own", "ADP 自身 P/S：係數對應值（同業中位 × 係數）／近 18 季最低／近 18 季中位", ["=ps_impl", "=adp_ps_min", "=adp_ps_med"], ["0.00", "0.00", "0.00"],
+        f"{HI.RELJ}：ps_series 的 ADP 自身值（最低 {HI.ADP_PS['min_q']}，最高 {HI.ADP_PS['max']:.2f}）；係數對應的 P/S 低於自身 18 季最低時，Comparable 隱含 ADP 估值低於近 4.5 年任何一季")
+    row("psg_fwd", "前瞻 PSG 版（Sens）：ADP 賣方共識 FY2027／FY2028 營收年增平均／同業中位前瞻年增／係數 rel_fwd", ["=AVERAGE(cg_27,cg_28)", "=rm_pg", "=rel_fwd"], ["0.0%", "0.0%", "0.00"],
+        f"TTM 口徑（relmult_hist，主模型）：ADP {HI.GR['company_g']:.1%} 對同業 {HI.GR['peer_median_g']:.1%}（{HI.GR['quarter']}；Workday 與 Intuit 的 TTM 成長偏高）")
     r += 1
     sec("6. AI 淨效果（情境 A／B／C，FY2033E，US$M）", ["項目", "情境 A", "情境 B", "情境 C"])
     for k, lab, key, nf in [("ai_rev", "AI 增量：AI 計價營收", "aiRev", "#,##0.0"), ("ai_lcore", "AI 侵蝕：雇主服務核心營收損失（每客戶受薪人數變慢）", "lcore", "#,##0.0"),
@@ -1082,7 +1100,7 @@ def recon(wb, RC, VR, kreq, keyrow):
 def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     TBB, PBB = TB["B"], PB["B"]
     f_(RD, "A1", tf(f"ADP（Automatic Data Processing）個股模型 {VERSION}｜build_id {build_id}｜資料截止日 ", ("data_date", "yyyy-mm-dd"), f"｜成品日 {BUILD_DATE}｜股價基準日 ", ("px_date", "yyyy-mm-dd"), "｜評價日 ", ("val_date", "yyyy-mm-dd"), "｜Tokenomics 快照 v22.5｜本版未做先驗"))
-    f_(RD, "A2", tf(f"{VERSION} 要點（新建）：（1）市場輸入讀資料檔（來源見 In 頁與 Sources 頁）：現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "）、rf ", ("rf", "0.00%"), "（美國財政部 2026-12-18）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）、相對倍數係數 ", ("rel_mult", "0.00"), "（P/S 歷史讀數 ", ("rm_ps", "0.00"), " 與前瞻 PSG 讀數的幾何平均）；（2）三條營收線分開推導：雇主服務核心（按受薪人數）、PEO（按 WSE）、客戶資金利息（餘額 × 收益率，收益率依情境再投資利率滾動）；（3）收支關卡含股利（FY2027–FY2031）。"))
+    f_(RD, "A2", tf(f"{VERSION} 要點（新建）：（1）市場輸入讀資料檔（來源見 In 頁與 Sources 頁）：現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "）、rf ", ("rf", "0.00%"), "（美國財政部 2026-12-18）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）、相對倍數係數 ", ("rel_mult", "0.00"), "（歷史相對倍數的 P/S 讀數 ", ("rm_ps", "0.00"), " 與 PSG 讀數 ", ("rm_psg", "0.00"), " 的幾何平均）；（2）三條營收線分開推導：雇主服務核心（按受薪人數）、PEO（按 WSE）、客戶資金利息（餘額 × 收益率，收益率依情境再投資利率滾動）；（3）收支關卡含股利（FY2027–FY2031）。"))
     f_(RD, "A3", tf("命題：ADP 的薪資、稅務與合規處理是受法規約束的必要流程，AI 不易取代；但 ADP 按受薪人數收費，AI 減少白領人數會拖慢每客戶受薪人數與 PEO 共同雇用員工的成長，客戶資金餘額也跟著變慢；客戶資金利息另受降息壓縮。情境 B 下 FY2033 AI 淨效果 US$M ", (f"Thesis!L{TBB['net']}", "#,##0"),
                     "（AI 計價營收 ", (f"Thesis!L{TBB['aiRev']}", "#,##0"), " − 人數侵蝕 ", (f"Thesis!L{TBB['loss']}", "#,##0"), (f'IF(Thesis!L{TBB["inc"]}<0," ＋ 推論成本低於基期的節省 "&TEXT(-Thesis!L{TBB["inc"]},"#,##0")," − 增量推論成本 "&TEXT(Thesis!L{TBB["inc"]},"#,##0"))', "@"), "）。"))
     f_(RD, "A4", tf("核心問題：每客戶受薪人數成長與降息下的客戶資金利息。情境 B 每客戶受薪人數年增 ", (f"Thesis!G{TBB['ppc']}", "0.0%"), "（基礎值 ", ("ppc0", "0.0%"), "）；FY2033 客戶資金利息 US$M ", (f"PL!L{PBB['fhc']}", "#,##0"),
@@ -1149,7 +1167,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A54", "決策紀錄與整合待辦：見 README.md。")
     f_(RD, "A55", "本次產業的單位經濟原型：按受薪人數計價（PEPM）＋客戶資金利息；單位＝每客戶受薪人數、PEO 共同雇用員工（WSE）、客戶資金平均餘額 × 收益率；詳見 README.md。")
     f_(RD, "A56", tf("按人數計價的侵蝕、客戶資金利息的利率風險與 AI 計價並存；加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "，現價 US$", ("px", "0.00"), "，評等", (f"Val!B{VR['rec']}", "@"), "。"))
-    f_(RD, "A57", tf("相對倍數與口徑：係數 ", ("rel_mult", "0.00"), "（P/S 歷史讀數 ", ("rm_ps", "0.00"), " 與前瞻 PSG 讀數的幾何平均；PSG 歷史中位 ", ("rm_psgh", "0.00"), f" × 前瞻成長比，分子＝本模型情境 B 前瞻 12 個月營收年增，分母＝同業中位前瞻營收年增 ", ("rm_pg", "0.0%"), f"）。TTM 口徑（relmult_hist）讀數 {HI.RM['geo_base']:.2f}，列為 Sens 案。"))
+    f_(RD, "A57", tf("相對倍數與口徑：係數 ", ("rel_mult", "0.00"), "（歷史相對倍數的 P/S 讀數 ", ("rm_ps", "0.00"), " 與 PSG 讀數 ", ("rm_psg", "0.00"), " 的幾何平均，同為 TTM 口徑）；對應 ADP P/S ", ("ps_impl", "0.00"), " 倍，ADP 自身近 18 季最低 ", ("adp_ps_min", "0.00"), "、中位 ", ("adp_ps_med", "0.00"), "。相對值上升主要因同業 P/S 中位由約 9 倍跌到 4.3 倍，ADP 自身 P/S 多在 5–6 倍（2026 年曾跌到 3.8–4.6 倍，跌幅遠小於同業）。前瞻 PSG 版（ADP 賣方共識 ÷ 同業中位前瞻）係數 ", ("rel_fwd", "0.00"), "，列為 Sens 案。"))
     f_(RD, "A58", tf("股票薪酬加回對照：DCF（加回）每股價值 US$", (f"Val!B{VR['ab_ps0']}", "0.00"), "（評價日）、目標價 US$", (f"Val!B{VR['ab_tp']}", "0.00"), "，相對現價 ", (f"Val!B{VR['ab_up']}", "+0.0%;-0.0%"), "；只作對照，不進加權目標價。"))
     RD.column_dimensions["A"].width = 120
 

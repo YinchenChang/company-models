@@ -84,8 +84,11 @@ f("股利", "每季 1.90（+12%），連續第 52 年調升", "US$", "2026-11-11
 f("收購 ZenBusiness", "金額未揭露", "文字", "2026-11-19 宣布", "中小企業設立與合規服務", HI.ZEN, V)
 f("同業 P/S（中位）", HI.PP["peer_median_ps"], "倍", HI.PPD, f"{HI.PP_N} 家；市值（收盤×股數）÷最新 TTM 營收；逾期 {HI.PP['n_stale']} 家（{HI.PP_STALE}）", f"{SRC['PSJ'][0]}｜peer_median_ps", D)
 f("ADP 現價日 P/S", HI.PP_OWN, "倍", HI.PPD, "市值 311.02×394.759＝122,778 ÷ 近四季營收 22,262.9；StockAnalysis 比率頁 Current 5.51 一致", f"{SRC['PSJ'][0]}｜own_ps", D)
-f("相對倍數 geo_base（TTM）／ps_only／psg_only", f"{HI.RM['geo_base']:.4f}／{HI.RM['sens']['ps_only']:.4f}／{HI.RM['sens']['psg_only']:.4f}", "x", "窗口至 " + HI.RM_GEN, "TTM 成長比口徑；主模型改用前瞻成長比（In 頁 rel_mult）", f"{SRC['RELJ'][0]}", D)
+f("相對倍數 geo_base（TTM）／ps_only／psg_only", f"{HI.RM['geo_base']:.4f}／{HI.RM['sens']['ps_only']:.4f}／{HI.RM['sens']['psg_only']:.4f}", "x", "窗口至 " + HI.RM_GEN, "TTM 成長比口徑；主模型用 geo_base（In 頁 rel_mult）", f"{SRC['RELJ'][0]}", D)
 f("無風險利率（美國 10 年期）", 0.0498, "比率", "2026-12-18", "12-17 4.99%、12-16 4.90%", f"{SRC['UST'][0]}", V)
+f("ADP 賣方共識營收年增 FY2027E／FY2028E", "6.09%／5.71%", "比率", "2026-12-19 頁面", "FY2027 23.28B；Revenue Next Year 24.61B（年度表 FY2028E 需付費）；只供 Sens 前瞻 PSG 案", f"{SRC['SAF'][0]}｜revenue forecast", I, INC_SELL)
+f("Workday 賣方共識營收 FY2028E", "11.78B（+10.44%）", "US$B", "2026-12-21 擷取", "預估頁摘要；本版同業前瞻年增仍用 FY2027E 11.67%", f"{SRC['SAFP'][0]}", I, INC_SELL)
+f("ADP 自身 P/S 近 18 季", f"最低 {HI.ADP_PS['min']:.2f}（{HI.ADP_PS['min_q']}）／中位 {HI.ADP_PS['median']:.3f}／最高 {HI.ADP_PS['max']:.2f}", "倍", "窗口至 " + HI.RM_GEN, "relmult_hist ps_series 的 company 欄", f"{SRC['RELJ'][0]}", D)
 f("賣方平均目標價（對照）", 314.06, "US$", "2026-12-19 頁面", "20 位；Hold；只作對照", f"{SRC['SAF'][0]}｜price target", I, INC_SELL)
 
 NOT_FOUND = [
@@ -99,13 +102,12 @@ NOT_FOUND = [
     "Q4 FY2026 單季現金流量表（Hist 頁 Q4 欄現金流列）",
     "FY2028 指引與管理層中期利益率目標（FY2027 之後）",
     "Paylocity、TriNet、Insperity、Dayforce 的現價（不在共用收盤檔，未列入同業）",
-    "Workday FY2028E 營收預估（StockAnalysis 預估頁未提供；同業前瞻年增用 FY2027E）",
 ]
 INDISTINGUISHABLE = [
     "雇主服務核心營收年增（FY2026 6.2%→Q1 FY2027 4.8%）中，新客戶、價格、加購、留存與每客戶受薪人數各占多少：公司只揭露合計與整數百分比的 KPI，分不出來",
     "每客戶受薪人數年增 1–2% 中，AI 對白領人數的影響與一般景氣的影響：分不出來（repl_* 為 Assumed）",
     "客戶資金收益率上升（FY2024 2.9%→Q1 FY2027 3.6%）中，舊債到期再投資與組合延長的貢獻：分不出來",
-    "相對倍數 P/S 讀數與前瞻 PSG 讀數哪一個較可信：取幾何平均並在 Sens 列 P/S 單讀數與 TTM 口徑案",
+    "相對倍數 PSG 成長比用 TTM 或前瞻哪一個較可信：主模型用 relmult_hist 同口徑（TTM），Sens 列前瞻 PSG 版（ADP 賣方共識）",
 ]
 UNCHECKED = [
     ("國際營收逐季", "未查：地理為揭露備註，不建模"),
