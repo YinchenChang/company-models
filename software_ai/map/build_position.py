@@ -200,7 +200,7 @@ add("035720", "Kakao", "韓", A, "ADS", 2, 3, "韓國通訊平台廣告", ai="�
 add("9888", "百度（搜尋廣告）", "港／美", A, "ADS", 2, 2, "中國搜尋廣告龍頭；整家公司模型在實體 AI 地圖（physical_ai/baidu）", ai="侵蝕", mapown=X)
 add("4751", "CyberAgent", "日", A, "ADS", 2, 3, "日本網路廣告代理龍頭＋遊戲＋ABEMA", ai="分歧")
 # AGY
-add("PUB", "Publicis", "歐（法）", US, "AGY", 1, 1, "廣告集團中數據與科技轉型最深", ai="分歧")
+add("PUB", "Publicis", "歐（法）", US, "AGY", 1, 1, "廣告集團中數據與科技轉型最深；個股模型在本圖（software_ai/publicis）", ai="分歧")
 add("OMC", "Omnicom（含 IPG）", "美", US, "AGY", 1, 1, "2025-11 完成併購 IPG，全球最大廣告集團", ai="侵蝕")
 add("4324", "電通 Dentsu", "日", A, "AGY", 2, 2, "日本最大廣告代理；2026-02 放棄出售海外業務、自行整頓", ai="侵蝕")
 # ECM
@@ -208,7 +208,7 @@ add("AMZN-EC", "Amazon（零售與廣告）", "美", US, "ECM", 1, 1, "全球電
 add("BABA-EC", "阿里巴巴（淘天）", "港／美", A, "ECM", 1, 1, "中國電商龍頭；整家公司模型在本圖（software_ai/alibaba）", ai="分歧")
 add("PDD", "拼多多（含 Temu）", "美", ADR, "ECM", 1, 2, "中國第二大電商＋跨境", ai="分歧")
 add("3690", "美團", "港", A, "ECM", 1, 2, "中國本地生活服務龍頭", ai="分歧")
-add("SHOP", "Shopify", "美／加", US, "ECM", 2, 1, "電商開店平台龍頭；代理式購物介面", ai="受益")
+add("SHOP", "Shopify", "美／加", US, "ECM", 2, 1, "電商開店平台龍頭；代理式購物介面；個股模型在本圖（software_ai/shopify）", ai="受益")
 add("BKNG", "Booking Holdings", "美", US, "ECM", 2, 1, "全球線上旅遊龍頭；被代理繞過風險", ai="分歧")
 # GAM
 add("0700-GAM", "騰訊（遊戲）", "港", A, "GAM", 1, 1, "全球遊戲營收最大；整家公司模型在本圖（software_ai/tencent）", ai="受益")

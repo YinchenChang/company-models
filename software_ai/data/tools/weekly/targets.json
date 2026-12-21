@@ -133,6 +133,10 @@
    "make": "make_v01.sh",
    "code": "PDD"
   },
+  "publicis": {
+   "make": "make_v01.sh",
+   "code": "PUB"
+  },
   "recruit": {
    "make": "make_recruit.sh",
    "code": "RECRUIT"
@@ -156,6 +160,10 @@
   "servicenow": {
    "make": "make_v02.sh",
    "code": "NOW"
+  },
+  "shopify": {
+   "make": "make_v01.sh",
+   "code": "SHOP"
   },
   "snowflake": {
    "make": "make_v03.sh",
