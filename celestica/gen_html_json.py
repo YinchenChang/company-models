@@ -1,5 +1,5 @@
 # 由 build_celestica.py 的列號對照（rowmap.json）產生 html.json（列號隨模型變動，勿手改 html.json）。
-# 用法：python3 amphenol/gen_html_json.py <rowmap.json> celestica/html.json
+# 用法：python3 celestica/gen_html_json.py <rowmap.json> celestica/html.json [成品 xlsx（加 Coord 兩讀數）]
 import json, sys
 RM = json.load(open(sys.argv[1], encoding="utf-8"))
 PR, SR, ISR, VR, RV, RCR, PC = RM["PR"], RM["SR"], RM["ISR"], RM["VR"], RM["RV"], RM["RCR"], RM["PC"]
@@ -61,8 +61,14 @@ cfg = {
      "rowgen": {"sheet": "Sens", "rows": f"{RM['SE_ROWS'][0]}-{RM['SE_END']}", "cols": ["A", "C", "D", "G"], "fmts": ["", "n2", "sp1", ""]}}]},
   {"id": "status", "title": "資料狀態", "blocks": [
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"]]},
-    {"type": "list", "items": ["@Coord!A3", "@Coord!A4", "@Coord!A5", "@Coord!A6"]},
+    {"type": "list", "items": [f"@Coord!A{r}" for r in RM["CO_ROWS"][1:]]},
     {"type": "h3", "text": "決策紀錄"},
-    {"type": "list", "items": [f"@README!A{r}" for r in range(13, 17)]}]}]}
+    {"type": "list", "items": [f"@README!A{r}" for r in range(13, 18)]}]}]}
+# 三層協調 C4（tools/coord/）：橫幅加另一側讀數目標價一格與揭露句、估值章開頭加兩讀數表與長條圖（讀成品 xlsx 的 Coord 頁）
+if len(sys.argv) > 3:
+    import os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "coord"))
+    import coord as COORD  # noqa: E402
+    assert COORD.inject_html(cfg, sys.argv[3]), "成品 xlsx 沒有 Coord 兩讀數表"
 json.dump(cfg, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("html.json 寫出")
