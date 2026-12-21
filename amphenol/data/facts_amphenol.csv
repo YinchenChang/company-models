@@ -1,0 +1,127 @@
+name,fy,value,unit,tag,source,label
+rev,2023,12.5547,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營收
+rev,2024,15.2227,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營收
+rev,2025,23.0947,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營收
+rev,2026,26.6079,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營收
+cs,2023,4.9128,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 營收
+cs,2024,6.3238,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 營收
+cs,2025,12.056,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 營收
+cs,2026,16.5013,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 營收
+hes,2023,3.5308,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 營收
+hes,2024,4.4174,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 營收
+hes,2025,5.8817,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 營收
+hes,2026,5.592,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 營收
+iss,2023,4.1111,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 營收
+iss,2024,4.4815,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 營收
+iss,2025,5.157,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 營收
+iss,2026,4.5146,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註 分部；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 營收
+cs_oi,2023,1.0635,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 分部營業利益
+cs_oi,2024,1.5696,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 分部營業利益
+cs_oi,2025,3.7466,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 分部營業利益
+cs_oi,2026,5.378,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Communications Solutions 分部營業利益
+hes_oi,2023,0.9439,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 分部營業利益
+hes_oi,2024,1.0932,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 分部營業利益
+hes_oi,2025,1.5414,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 分部營業利益
+hes_oi,2026,1.6476,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Harsh Environment Solutions 分部營業利益
+iss_oi,2023,0.7537,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 分部營業利益
+iss_oi,2024,0.8259,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 分部營業利益
+iss_oi,2025,1.0051,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 分部營業利益
+iss_oi,2026,0.9213,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,Interconnect and Sensor Systems 分部營業利益
+corp,2023,-0.2015,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 分部調節；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,公司層級（股票薪酬、存貨評價增值攤銷、併購費用、其他）
+corp,2024,-0.3318,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 分部調節；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,公司層級（股票薪酬、存貨評價增值攤銷、併購費用、其他）
+corp,2025,-0.4245,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 分部調節；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,公司層級（股票薪酬、存貨評價增值攤銷、併購費用、其他）
+corp,2026,-0.5097,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 分部調節；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,公司層級（股票薪酬、存貨評價增值攤銷、併購費用、其他）
+cogs,2023,8.4706,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業成本
+cogs,2024,10.083,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業成本
+cogs,2025,14.577,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業成本
+cogs,2026,16.2435,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業成本
+acqx,2023,0.0346,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,併購相關費用（單列）
+acqx,2024,0.1274,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,併購相關費用（單列）
+acqx,2025,0.1034,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,併購相關費用（單列）
+acqx,2026,0.1559,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,併購相關費用（單列）
+sga,2023,1.4899,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,管銷費用
+sga,2024,1.8554,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,管銷費用
+sga,2025,2.5457,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,管銷費用
+sga,2026,2.7713,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,管銷費用
+ebit,2023,2.5596,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業利益（GAAP）
+ebit,2024,3.1569,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業利益（GAAP）
+ebit,2025,5.8686,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業利益（GAAP）
+ebit,2026,7.4372,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業利益（GAAP）
+ebit_adj,2023,2.5942,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；Amphenol 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001104659-26-007259）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後營業利益（公司 non-GAAP）
+ebit_adj,2024,3.3025,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；Amphenol 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001104659-26-007259）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後營業利益（公司 non-GAAP）
+ebit_adj,2025,6.0498,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；Amphenol 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001104659-26-007259）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後營業利益（公司 non-GAAP）
+ebit_adj,2026,7.7251,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；Amphenol 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001104659-26-007259）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後營業利益（公司 non-GAAP）
+intx,2023,0.1395,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,利息費用
+intx,2024,0.217,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,利息費用
+intx,2025,0.3678,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,利息費用
+intx,2026,0.6339,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,利息費用
+oinc,2023,0.0347,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,其他收入淨額（含 2023 廉價購買利益 0.0054）
+oinc,2024,0.072,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,其他收入淨額（含 2023 廉價購買利益 0.0054）
+oinc,2025,0.0999,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,其他收入淨額（含 2023 廉價購買利益 0.0054）
+oinc,2026,0.0599,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,其他收入淨額（含 2023 廉價購買利益 0.0054）
+ebt,2023,2.4548,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稅前利益
+ebt,2024,3.0119,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稅前利益
+ebt,2025,5.6007,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稅前利益
+ebt,2026,6.8632,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稅前利益
+tax,2023,0.5093,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含中國等一次性稅務 0.389）,所得稅
+tax,2024,0.5703,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含中國等一次性稅務 0.389）,所得稅
+tax,2025,1.2954,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含中國等一次性稅務 0.389）,所得稅
+tax,2026,2.081,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含中國等一次性稅務 0.389）,所得稅
+nci,2023,0.0175,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,非控制權益
+nci,2024,0.0176,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,非控制權益
+nci,2025,0.035,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,非控制權益
+nci,2026,0.0457,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,非控制權益
+ni,2023,1.928,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,歸屬母公司淨利（GAAP）
+ni,2024,2.424,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,歸屬母公司淨利（GAAP）
+ni,2025,4.2703,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,歸屬母公司淨利（GAAP）
+ni,2026,4.7365,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,歸屬母公司淨利（GAAP）
+sh,2023,2.4824,十億股,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稀釋加權股數
+sh,2024,2.5272,十億股,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稀釋加權股數
+sh,2025,2.555,十億股,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稀釋加權股數
+sh,2026,2.5802,十億股,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,稀釋加權股數
+eps,2023,0.775,US$,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,EPS（GAAP 稀釋）
+eps,2024,0.96,US$,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,EPS（GAAP 稀釋）
+eps,2025,1.67,US$,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,EPS（GAAP 稀釋）
+eps,2026,1.84,US$,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,EPS（GAAP 稀釋）
+eps_adj,2023,0.755,US$,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後 EPS（公司 non-GAAP）
+eps_adj,2024,0.945,US$,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後 EPS（公司 non-GAAP）
+eps_adj,2025,1.67,US$,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後 EPS（公司 non-GAAP）
+eps_adj,2026,2.01,US$,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） non-GAAP 調節；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,調整後 EPS（公司 non-GAAP）
+dps,2023,0.2125,US$,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）,每股股利（宣告）
+dps,2024,0.275,US$,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）,每股股利（宣告）
+dps,2025,0.3725,US$,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；每股與股數已按 2026-09-02 一拆二調整（÷2／×2）,每股股利（宣告）
+da,2023,0.4064,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,折舊攤銷
+da,2024,0.5725,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,折舊攤銷
+da,2025,0.9224,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,折舊攤銷
+da,2026,1.175,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,折舊攤銷
+sbc,2023,0.099,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股票薪酬
+sbc,2024,0.1095,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股票薪酬
+sbc,2025,0.1354,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股票薪酬
+sbc,2026,0.1266,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股票薪酬
+cfo,2023,2.5287,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業現金流
+cfo,2024,2.8147,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業現金流
+cfo,2025,5.3747,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業現金流
+cfo,2026,4.7572,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,營業現金流
+capex,2023,0.3688,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 現金流量；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,資本支出（扣處分）
+capex,2024,0.6576,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 現金流量；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,資本支出（扣處分）
+capex,2025,0.9818,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 現金流量；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,資本支出（扣處分）
+capex,2026,1.0978,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 現金流量；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,資本支出（扣處分）
+divp,2023,0.5006,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股利支付
+divp,2024,0.5951,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股利支付
+divp,2025,0.8022,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股利支付
+divp,2026,0.922,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,股利支付
+bbk,2023,0.5851,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,買回庫藏股
+bbk,2024,0.6893,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,買回庫藏股
+bbk,2025,0.6652,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,買回庫藏股
+bbk,2026,0.6306,US$B,Verified,SEC XBRL companyfacts（CIK 820313，10-K 年度值）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421））,買回庫藏股
+acq,2023,0.9704,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含 CommScope CCS 約 105 億美元）,併購現金支出（扣取得現金）
+acq,2024,2.1564,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含 CommScope CCS 約 105 億美元）,併購現金支出（扣取得現金）
+acq,2025,3.8186,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含 CommScope CCS 約 105 億美元）,併購現金支出（扣取得現金）
+acq,2026,11.0558,US$B,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549）；2026 欄＝前三季（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28，accession 0001104659-26-119421）；含 CommScope CCS 約 105 億美元）,併購現金支出（扣取得現金）
+m_it,2025,0.36,%,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 第 1 項：Sales into the … market represented approximately …% of net sales in 2025（約略值）,IT datacom 占營收
+m_ind,2025,0.19,%,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 第 1 項：Sales into the … market represented approximately …% of net sales in 2025（約略值）,工業 占營收
+m_auto,2025,0.15,%,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 第 1 項：Sales into the … market represented approximately …% of net sales in 2025（約略值）,汽車 占營收
+m_comm,2025,0.1,%,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 第 1 項：Sales into the … market represented approximately …% of net sales in 2025（約略值）,通訊網路 占營收
+m_def,2025,0.09,%,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 第 1 項：Sales into the … market represented approximately …% of net sales in 2025（約略值）,國防 占營收
+m_mob,2025,0.06,%,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 第 1 項：Sales into the … market represented approximately …% of net sales in 2025（約略值）,行動裝置 占營收
+m_air,2025,0.05,%,Verified,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 第 1 項：Sales into the … market represented approximately …% of net sales in 2025（約略值）,商用航太 占營收
