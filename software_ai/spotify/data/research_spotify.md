@@ -7,8 +7,8 @@
 - 2025 年年報（20-F）：未曾宣告股利、分部定義。
 - 2026-12-09 6-K：裁員約 400 人（約 5%），費用約 40–45 百萬歐元，2027 年可能再影響約 250 個職位（成本未定）。
 - 公司說法（Interested-party）：2025 年支付音樂產業「超過 110 億美元」；AI DJ 近 1 億 Premium 用戶使用；Prompted Playlist 擴到美加；AI 音樂政策（冒名、垃圾過濾、AI 揭露）與過去 12 個月移除逾 7,500 萬首垃圾曲目（Music Business Worldwide 報導，2025-09）。
-- 市場資料：SPOT 與 EURUSD 2026-12-18 收盤（`software_ai/data/px/closes_20261218.csv`，Yahoo Finance；與 `markets/invest_map/data/closes_extra_20261221_b2.csv` 同日同值）；美國 10 年期 4.98%（2026-12-18，美國財政部，工作單指定）；德國 10 年期 3.31%（`software_ai/data/market_params_20261218.json`，只用於敏感度）。
-- 共識與β（Interested-party／資料商）：StockAnalysis forecast 頁（頁面更新 2026-11-09，41 位分析師平均目標價 639.25 美元）；statistics 頁 Beta (5Y) 1.46（頁面快照 2026-11-20）；ratios 頁季度市值與 P/S（歷史相對倍數原始檔）。
+- 市場資料：SPOT 與 EURUSD 2026-12-18 收盤（`software_ai/data/px/closes_20261218.csv`，Yahoo Finance；與 `markets/invest_map/data/closes_extra_20261221_b2.csv` 同日同值）；德國 10 年期 3.18%（2026-12-18，Trading Economics「eased to 3.18% on December 18, 2026」；第二來源 Deutsche Bundesbank 上市聯邦證券日表 2026-12-17 剩餘 10 年 0 月 Bund 3.19%；2026-12-21 起為 rf 基準，寫在本模型 `data/inputs/in.csv`；共用檔 `market_params_20261218.json` 的 DE 為 3.31%〔2026-12-02〕，未改）；美國 10 年期 4.98%（2026-12-18，美國財政部，初版工作單指定值，改為敏感度「美國 rf 版本」）。
+- 共識與β（Interested-party／資料商）：StockAnalysis forecast 頁（頁面更新 2026-11-09，41 位分析師平均目標價 639.25 美元）；statistics 頁 Beta (5Y) 1.46（頁面快照 2026-11-20）；第二來源 Yahoo Finance Beta (5Y monthly) 1.44（2026-12-21 擷取，頁面未標日期）；ratios 頁季度市值與 P/S（歷史相對倍數原始檔）。
 - 同業前瞻營收年增：沿用 `software_ai/netflix/facts_netflix.py`（同批擷取，StockAnalysis 共識）。
 
 ## 口徑處理
@@ -23,5 +23,5 @@
 - AI 生成曲目的播放占比與版稅費率。
 - Q4'24 與 FY2023–FY2024 重編後分部數字（只有圖表）、Q4'25 重編後分部成本。
 - 各地區營收、訂閱數與 ARPU（公司只揭露各區 MAU 圖表）。
-- 第二個 β 來源；FY2027–FY2028 共識明細（付費頁）；第二個股價來源。
-- 美國財政部網站（本容器連不到；rf 取工作單指定值 4.98%）。
+- FY2027–FY2028 共識明細（付費頁）；第二個股價來源。
+- 美國財政部網站（本容器連不到；美國 rf 4.98% 為初版工作單指定值，只用於敏感度）。

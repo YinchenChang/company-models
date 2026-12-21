@@ -308,9 +308,9 @@ AI DJ 累計使用的 Premium 用戶（約 1 億）,100,百萬,Q2'26,Q2'26 股�
 移除的「垃圾」曲目（含 AI 大量上傳）,75,百萬首,2025-09,"公司公布 AI 音樂政策（冒名、垃圾過濾、AI 揭露）時稱過去 12 個月移除逾 7,500 萬首",https://www.musicbusinessworldwide.com/spotify-has-deleted-75m-spammy-tracks-as-it-unveils-new-ai-music-policies/,2026-12-21,Interested-party,媒體轉述公司說法
 營業費用成長主因含雲端與 AI 支出,0.19,比例,Q3'26,Q3'26 股東更新：排除匯率與社會負擔後營業費用年增 19%，主因行銷與雲端、AI 支出,https://www.sec.gov/Archives/edgar/data/1639920/000114036126040435/ef20084028_ex99-1.htm,2026-12-21,Interested-party,公司說法
 2026 年至 10 月 21 日買回金額,1100,百萬美元,2026-10-21,Q3'26 股東更新：已完全抵銷員工股權稀釋；2025-08 恢復買回以來約 3 百萬股,https://www.sec.gov/Archives/edgar/data/1639920/000114036126040435/ef20084028_ex99-1.htm,2026-12-21,Verified,
-β（StockAnalysis，5 年）,1.46,倍,2026-11-20,統計頁 Beta (5Y)（頁面快照 2026-11-20）；第二來源未取得,https://stockanalysis.com/stocks/spot/statistics/,2026-12-21,Verified,
-無風險利率（美國 10 年期公債）,0.0498,比例,2026-12-18,殖利率；共用檔 market_params 的 US 列為 5.08%（2026-12-02），本模型取與現價同日讀數,美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）2026-12-18＝4.98%（工作單指定；同批 ADP、Autodesk 等模型同值）,2026-12-21,Verified,
-德國 10 年期公債（歐元無風險利率，敏感度用）,0.0331,比例,2026-12-02,只用於敏感度案「歐元口徑折現」,software_ai/data/market_params_20261218.json（Trading Economics 德國 10 年期公債頁（3.3098；前值 3.33）https://trading）,2026-12-21,Interested-party,非官方收盤
+β（StockAnalysis，5 年）,1.46,倍,2026-11-20,統計頁 Beta (5Y)（頁面快照 2026-11-20）；第二來源 Yahoo Finance「Beta (5Y monthly) 1.44」（2026-12-21 擷取，頁面未標日期），差 0.02，維持 1.46,https://stockanalysis.com/stocks/spot/statistics/,2026-12-21,Verified,
+無風險利率（德國 10 年期公債；歐元現金流）,0.0318,比例,2026-12-18,殖利率；第二來源 Deutsche Bundesbank《Prices and yields of listed Federal securities》2026-12 日表：2026-12-17 剩餘 10 年 0 月的 4.000% Bund（2037-01-04 到期）殖利率 3.19%（12-18 表頭有、列尚未刊出）；共用檔 market_params 的 DE 為 3.31%（2026-12-02）,"Trading Economics 德國 10 年期公債頁（敘述句「eased to 3.18% on December 18, 2026」）https://tradingeconomics.com/germany/government-bond-yield ，2026-12-21 擷取",2026-12-21,Verified,
+美國 10 年期公債（只用於敏感度「美國 rf 版本」）,0.0498,比例,2026-12-18,初版基準；現金流為歐元，改為敏感度案,美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）2026-12-18＝4.98%（初版工作單指定值；同批 ADP、Autodesk 等模型同值；本容器連不到該站，未自行核對）,2026-12-21,Verified,
 共識目標價（美元）,639.25,美元,2026-11-13,StockAnalysis：41 位分析師平均 639.25（中位 648.85、低 453.19、高 740.14），共識評等 Buy；頁面更新 2026-11-09,https://stockanalysis.com/stocks/spot/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2026 營收,19510,百萬歐元,2026-11-09,StockAnalysis Revenue This Year 19.51B（歐元）,https://stockanalysis.com/stocks/spot/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2027 營收,22420,百萬歐元,2026-11-09,StockAnalysis Revenue Next Year 22.42B（+14.92%）,https://stockanalysis.com/stocks/spot/forecast/,2026-12-21,Interested-party,賣方預估
@@ -327,7 +327,6 @@ AI DJ 累計使用的 Premium 用戶（約 1 億）,100,百萬,Q2'26,Q2'26 股�
 AI 生成曲目的播放占比與其版稅費率,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 Q4'24 與 FY2023–FY2024 重編後分部數字（只有圖表，無數字）、Q4'25 重編後分部成本,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 各地區營收、訂閱數與 ARPU（公司只揭露美國營收與各區 MAU 圖表）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
-第二個 β 來源,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 FY2027–FY2028 共識明細（付費頁）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 第二個股價來源,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
-美國財政部網站（本容器連不到，rf 取工作單指定值）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
+美國財政部網站（本容器連不到；美國 rf 4.98% 為初版工作單指定值，只用於敏感度）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
