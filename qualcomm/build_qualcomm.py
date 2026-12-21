@@ -269,7 +269,7 @@ text(VA, 5, 1, "0.1 DCF（標準版：無槓桿自由現金流 FCFF＋WACC；明
 for j, h in enumerate(["項目", "A（樂觀）", "B（基準）", "C（保守）", "說明"], 1):
     text(VA, 6, j, h, True); VA.cell(6, j).fill = HDR
 D3 = lambda k: [V["S"][s][k] for s in SC]
-vrow(7, "beta", "β（Blume 調整後＋beta_adj）", [V["beta"]], "0.000", "原始 β（stockanalysis 5 年）× 0.67 ＋ 0.33")
+vrow(7, "beta", "β＝(β_u＋beta_adj) ×（1＋（1 − tax_w）× D/E）", [V["beta"]], "0.000", f"自算產業 β：US 半導體無槓桿 β_u（Blume 調整後）依本公司市值 D/E {V['beta_de'].v:.4f}（＝(債務＋租賃) ÷ 市值）重新加槓桿（Hamada；docs/plan/自算產業β_20261105.md，同 arm/）")
 vrow(8, "ke", "股權成本 ke＝rf ＋ β × ERP", [V["ke"]], P2, "rf 為美國 10 年期公債殖利率；美國不加國家風險溢酬")
 vrow(9, "kdat", "稅後債務成本 kd ×（1 − t）", [V["kdat"]], P2)
 vrow(10, "wE", "權益占資本 E ÷（E＋D）（市值；D＝債務＋租賃）", [V["wE"]], P2)
@@ -462,13 +462,14 @@ json.dump(RM, open(A.rowmap, "w", encoding="utf-8"), ensure_ascii=False)
 # ───────── README（文字；數字取自程式值）─────────
 f2 = lambda v: f"{v:,.2f}"; pc = lambda v: f"{v * 100:+.1f}%"
 SBv = S["B"]
+_cs = lambda pre: [o for o in SJ['cases'] if o['group'].startswith(pre)][0]
 top3 = sorted([g for g in groups.items() if all(x["kind"] != "估值" for x in g[1].values())], key=lambda kv: -max(abs(x["rel"]) for x in kv[1].values()))[:3]
 README = [
     f"Qualcomm（QCOM）個股模型 {VER}（{VDATE}；現價 2026-12-18 收盤）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable（相對倍數調整後）{f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（部署 GW、每 GW IT 資本支出）。",
     "命題與核心問題",
     "(1) 對上投資主軸：算力硬體段多為中性偏空（靠出貨量）。高通的資料中心推論是新進者、規模小（FY2026 非報導分部營收 4.76 億美元、稅前虧損 6.07 億美元）；手機是成熟市場，Apple 改用自研數據機是確定的逆風；車用與邊緣 AI（含自駕與機器人）是成長線。核心問題：資料中心推論與車用能否抵銷手機與 Apple 的流失。",
     f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是共識前瞻 P/E {I['pe_own'].v:.2f} 倍，同業中位數 {V['peer_med'].v:.2f} 倍，高通 10 年來一直比同業便宜（比值 {V['rm'].v:.2f}）。模型基準 FY2027 營收 {f2(SBv['rev'][2027].v)}、non-GAAP EPS {f2(SBv['eps_ng'][2027].v)}（共識 {I['cons_eps27'].v:.2f}）；FY2029 non-GAAP EPS {f2(SBv['eps_ng'][2029].v)}，低於公司目標 18 美元以上——差在資料中心份額（基準 FY2029 {f2(SBv['dc'][2029].v)} 十億美元，公司 15 以上）與 IoT（基準 {f2(SBv['io'][2029].v)}，公司 14 以上）。資料中心份額沒有實證，標 [Assumed]。",
-    f"(3) 上檔空間：DCF（股票薪酬視為費用、WACC {V['wacc'].v * 100:.1f}%）只有 {f2(V['dcf_tp'].v)} 美元；同業法 {f2(V['comp_adj'].v)}。各半得 {f2(V['tp'].v)}（{pc(V['up'].v)}），{V['rate'].v}。兩法差距大，評等主要由同業名單決定：去掉 Arm、AMD 後加權目標價 {pc([o for o in SJ['cases'] if o['group'].startswith('同業比較法：同業不含 Arm、AMD')][0]['rel'])}。",
+    f"(3) 上檔空間：DCF（股票薪酬視為費用、WACC {V['wacc'].v * 100:.1f}%）只有 {f2(V['dcf_tp'].v)} 美元；同業法 {f2(V['comp_adj'].v)}。各半得 {f2(V['tp'].v)}（{pc(V['up'].v)}），{V['rate'].v}。兩法差距大，評等主要由同業名單決定：去掉 Arm、AMD 後（相對倍數調整用同一份名單重算）加權目標價 {f2(_cs('同業比較法：同業不含 Arm、AMD')['tp'])}（相對基準 {pc(_cs('同業比較法：同業不含 Arm、AMD')['rel'])}，{_cs('同業比較法：同業不含 Arm、AMD')['rate']}）；只去掉 AMD 是 {f2(_cs('同業比較法：同業不含 AMD')['tp'])}（{_cs('同業比較法：同業不含 AMD')['rate']}）。",
     "重點觀察",
     f"1. 手機（含 Apple）FY2026 {f2(H['hs'][2026].v)} → 基準 FY2027 {f2(SBv['hs'][2027].v)} 十億美元：Apple 晶片營收假設由 {f2(I['ap_fy26'].v)} 降到 {f2(SBv['ap'][2027].v)}，非 Apple 手機受記憶體漲價影響年減 {abs(I['hs_g27_B'].v) * 100:.0f}%。",
     f"2. 非手機（車用＋IoT＋資料中心）FY2026 {f2((H['au'][2026] + H['io'][2026] + H['nonrep'][2026]).v)} → 基準 FY2027 {f2((SBv['au'][2027] + SBv['io'][2027] + SBv['dc'][2027]).v)}（公司說年增 60% 以上）；FY2029 {f2((SBv['au'][2029] + SBv['io'][2029] + SBv['dc'][2029]).v)}（公司目標 40 以上）。",
@@ -480,6 +481,7 @@ README = [
     "D2（2026-12-21）：車用 FY2027 基準年增由 25% 改為 38%：FY2026 第四季車用 19.90 億美元已年化約 80 億美元，25% 會低於現有出貨速度（論點與數據不符時改假設，不另加關卡）。",
     "D3（2026-12-21）：Comparable 用 non-GAAP EPS（同業共識前瞻 P/E 同口徑）；DCF 用 GAAP 營業利益、股票薪酬不加回（docs/plan/個股DCF標準規格.md 預設）。",
     "D4（2026-12-21）：Apple FY2026 晶片營收 65 億美元為推論（兩大客戶各占 22%、20% 扣 QTL 權利金），公司未揭露，標 [Assumed]，Sens 5.5／7.5。",
+    f"D5（2026-12-21，獨立核對後修正）：β 改用自算產業 β（US 半導體 β_u 1.884，依市值 D/E 重新加槓桿＝{V['beta'].v:.3f}）；rf 改 2026-12-18 美國 10 年期公債 4.98%；WACC {V['wacc'].v * 100:.2f}%、DCF {f2(V['dcf_tp'].v)}、加權目標價 {f2(V['tp'].v)}。同業名單案例的相對倍數調整改用同一份名單。遞延稅資產（FY2026 備抵迴轉 57 億美元）未計入估值橋（同專案其他美股模型），計入約每股 +4–5 美元。細節見 qualcomm/README.md 決策紀錄。",
     "整合待辦（由主持者整合；本版沒有改共用檔）：見 qualcomm/README.md 最後一節。",
 ]
 for i, t in enumerate(README, 1):

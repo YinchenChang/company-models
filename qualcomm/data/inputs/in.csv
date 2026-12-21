@@ -1,9 +1,9 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2
 px,168.85,US$,Verified,,,markets/invest_map/data/closes_extra_20261221_b1.csv（Yahoo 日線收盤）,2026-12-18,股價（2026-12-18 收盤）,stockanalysis 統計頁同值 168.85
 tp_w_dcf,0.5,%,Assumed,0.3,0.7,常設規則：DCF 與 Comparable 各半,,目標價中 DCF 的權重；其餘為 Comparable,Sens：0.3／0.7
-tp_wA,0.25,%,Assumed,,,docs/plan/個股DCF標準規格.md 第 3 節預設 25／50／25,,情境權重 A（樂觀）,三者合計應為 100%
-tp_wB,0.5,%,Assumed,,,同上,,情境權重 B（基準）,
-tp_wC,0.25,%,Assumed,,,同上,,情境權重 C（保守）,
+tp_wA,0.25,%,Assumed,0,1,docs/plan/個股DCF標準規格.md 第 3 節預設 25／50／25,,情境權重 A（樂觀）,三者合計應為 100%；低／高＝0／1（Sens：情境權重全押 C／全押 A）
+tp_wB,0.5,%,Assumed,0,1,同上,,情境權重 B（基準）,低／高＝0／1（Sens：情境權重全押 C／全押 A）
+tp_wC,0.25,%,Assumed,0,1,同上,,情境權重 C（保守）,低／高＝0／1（Sens：情境權重全押 C／全押 A）
 gw_2026,23.3995380420639,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
 cgw_2026,33.41403216,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與快照核對
 gw_2027,30.452869226752,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
@@ -93,15 +93,14 @@ dps_g,0.04,%,Assumed,0,0.07,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99
 da_r,0.037,%,Derived,0.032,0.042,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：折舊攤銷 FY2026 16.30 億美元 ÷ 營收 431.2 億＝3.8%,,折舊攤銷占營收,
 cx_r,0.045,%,Assumed,0.03,0.06,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：資本支出 FY2025 11.92、FY2026 24.94 億美元（占營收 2.7%、5.8%；資料中心投入）,,資本支出占營收,
 nwc_r,0.15,%,Assumed,0.05,0.25,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：存貨 FY2025 65.26 → FY2026 86.40 億美元,,營運資金增加 ÷ 營收增加,營收減少時營運資金同比例釋出
-rf,0.0508,%,Verified,,,software_ai/data/market_params_20261218.json（rf.US；^TNX 收盤 5.076；FRED DGS10 第二來源）,2026-12-02,無風險利率（美國 10 年期公債殖利率）,資料日 2026-12-02（與股價日 12-18 不同；12-18 值本專案未取得：美國財政部、FRED 本環境連不到）
-beta_1,1.73,x,Interested-party,,,stockanalysis.com 統計頁 Beta (5Y) 1.73,2026-12-18,原始 β（stockanalysis，5 年月報酬）,資料商；未調整
-blume_a,0.67,x,Derived,,,Blume（1971）；同 Meta、Alphabet,,Blume 調整係數,調整後 β＝a × 原始 β ＋ 1 − a
-beta_adj,0.0,x,Assumed,-0.3,0.3,專案規則：β 敏感度 ±0.3,,β 調整（Sens 用；基準 0）,
+rf,0.0498,%,Verified,,,美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）：2026-12-18 為 4.98%,2026-12-18,無風險利率（美國 10 年期公債殖利率）,與股價日同日；原值 5.08%（2026-12-02，software_ai/data/market_params_20261218.json）
+beta_u,1.884,x,Analogy,1.584,2.184,自算產業 β：US 半導體 同業 13 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 ^GSPC（S&P 500）迴歸，Hamada 去槓桿、現金修正）2.32；Blume 調整 0.67 × 2.32 ＋ 0.33＝1.884（docs/plan/自算產業β_20261105.md；同 arm/ 的 beta_u）,2026-11-05,產業無槓桿 β：自算 US 半導體（Blume 調整後）,低／高＝β_u ∓ 0.3，各自依本公司 D/E 重新加槓桿（專案 β 敏感度規則）；取代原 stockanalysis 原始 β 1.73 經 Blume（v0.1 修正）
+beta_adj,0.0,x,Assumed,-0.3,0.3,專案規則：β_u ± 0.3 後重新加槓桿,,無槓桿 β 調整（Sens 用；基準 0）,
 erp,0.05,%,Assumed,0.04,0.06,docs/plan/個股DCF標準規格.md：預設 5%,,股權風險溢酬 ERP,Sens：4%／6%
 kd,0.0538,%,Derived,,,8-K 2026-11-13：五檔優先債票息 5.000%、5.150%、5.350%、5.600%、5.800%（金額加權約 5.38%）,2026-11-13,稅前債務成本 kd,
-tax_w,0.15,%,Assumed,,,同 tax_r,,WACC 用稅率,
+tax_w,0.15,%,Assumed,0.12,0.21,同 tax_r,,WACC 用稅率,低＝FDDEI 後約 12%；高＝美國聯邦法定 21%
 wacc_adj,0.0,%,Assumed,-0.01,0.01,Sens 用,,WACC 調整（基準 0）,
-g_cap,0.03,%,Assumed,,,docs/plan/個股DCF標準規格.md：3%,,永續成長率上限,"g＝MIN(上限, rf)"
+g_cap,0.03,%,Assumed,0.02,0.035,docs/plan/個股DCF標準規格.md：3%,,永續成長率上限,"g＝MIN(上限, rf)；低／高＝2%／3.5%（Sens 另有 g −1pt 案）"
 g_adj,0.0,%,Assumed,-0.01,0.0,Sens 用,,永續成長率調整（基準 0）,Sens：−1pt
 ronic_sp,0.0,%,Assumed,0,0.05,規格：RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,Sens：＋5pt
 debt_v,15.112,US$B,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 流動性表：債務（定期債＋商業本票）151.12 億美元,2026-09-27,債務,2026-11 新發 40 億美元優先債：資產負債表日後，現金與債務同增，淨額不變，未計入
@@ -124,8 +123,8 @@ h10_own,15.20625,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg B
 h10_mtk,18.127,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：聯發科,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
 h10_avgo,15.77675,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：Broadcom,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
 h10_amd,35.80225,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：AMD,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
-rm_lo,0.5,x,Assumed,,,tools/relative_multiple.py RM_LO,,相對倍數調整夾值下限,
-rm_hi,2.0,x,Assumed,,,tools/relative_multiple.py RM_HI,,相對倍數調整夾值上限,
+rm_lo,0.5,x,Assumed,0.5,0.5,tools/relative_multiple.py RM_LO,,相對倍數調整夾值下限,共用工具定值，不做敏感度（低＝高＝基準）
+rm_hi,2.0,x,Assumed,2.0,2.0,tools/relative_multiple.py RM_HI,,相對倍數調整夾值上限,共用工具定值，不做敏感度（低＝高＝基準）
 cons_tp,185.25,US$,Interested-party,,,stockanalysis 預測頁：37 位分析師平均 185.25（中位數 175），頁面 2026-11-18,2026-11-18,市場共識目標價,
 cons_eps27,9.57,US$,Interested-party,8.77,10.28,stockanalysis 預測頁：FY2027 EPS（non-GAAP）平均 9.57，2026-11-18,2026-11-18,共識 FY2027 non-GAAP EPS,
 cons_rev27,45.4,US$B,Interested-party,44.3,47.4,同上：FY2027 營收平均 454 億美元,2026-11-18,共識 FY2027 營收,

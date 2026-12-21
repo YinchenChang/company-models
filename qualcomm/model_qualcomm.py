@@ -183,9 +183,10 @@ class Model:
 
     def _val(self, O, I, ex):
         V = O["V"] = {}
-        V["beta"] = I["blume_a"] * I["beta_1"] + 1 - I["blume_a"] + I["beta_adj"]
-        V["ke"] = I["rf"] + V["beta"] * I["erp"]
         V["E"] = I["px"] * I["sh_v"]; V["D"] = I["debt_v"] + I["lease_v"]
+        V["beta_de"] = V["D"] / V["E"]                                   # 市值負債權益比（重新加槓桿用；同 arm/ beta_de）
+        V["beta"] = (I["beta_u"] + I["beta_adj"]) * (1 + (1 - I["tax_w"]) * V["beta_de"])   # Hamada 重新加槓桿（自算產業 β）
+        V["ke"] = I["rf"] + V["beta"] * I["erp"]
         V["wE"] = V["E"] / (V["E"] + V["D"])
         V["kdat"] = I["kd"] * (1 - I["tax_w"])
         V["wacc"] = V["wE"] * V["ke"] + (1 - V["wE"]) * V["kdat"] + I["wacc_adj"]
@@ -223,6 +224,9 @@ class Model:
         V["feps"] = SUM(*[W[i] * D[s]["feps"] for i, s in enumerate(SC)])
         V["comp"] = V["peer_med"] * V["feps"]
         V["h10_peer"] = MEDIAN(I["h10_mtk"], I["h10_avgo"], I["h10_amd"])
+        if "peer_set" in ex:                   # 同業名單案例：相對倍數調整用同一份名單（有 10 年資料者）
+            hk = [k.replace("pe_", "h10_") for k in ex["peer_set"] if k.replace("pe_", "h10_") in I]
+            V["h10_peer"] = MEDIAN(*[I[k] for k in hk])
         V["rm_raw"] = I["h10_own"] / V["h10_peer"]
         V["rm"] = MIN(I["rm_hi"], MAX(I["rm_lo"], V["rm_raw"]))
         if ex.get("rm_off"):

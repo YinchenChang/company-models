@@ -35,11 +35,16 @@ def sens_case(prefix, fig, label):
     jj = next(i for i in sorted(m.idx["Sens"]) if str(m.idx["Sens"][i].get("B", "")).startswith(prefix))
     return N(fig, label, "Sens", f"C{jj}")
 tp_peer3 = sens_case("同業比較法：同業不含 Arm、AMD", "圖1", "同業不含 Arm、AMD 的加權目標價")
+tp_noamd = sens_case("同業比較法：同業不含 AMD", "圖1", "同業不含 AMD 的加權目標價")
+tp_altw = sens_case("產業部署 GW 改用另一側讀數", "圖1", "產業部署改讀 Wattonomics 換算值的加權目標價")
+# 本模型不做兩讀數並列目標價；Wattonomics 換讀只做敏感度一案（與 Coord 頁一致）
+m.why_noalt = (f"本模型不另做兩讀數並列的目標價；量改讀 Wattonomics 換算值（資料中心層，⁠FY2027–FY2029 資料中心營收乘讀數比）列為敏感度一案："
+               f"加權目標價 {fmt(tp_altw, 0)} {un}（相對模型 {spct(tp_altw / tp - 1)}，{rating(U(tp_altw))}）；FY2028 每股盈餘的影響見圖 4")
 props = [["Apple 數據機流失", f"FY2026 {fmt(ap[0], 1)} → FY2027 {fmt(ap[1], 1)} → FY2028 {fmt(ap[2], 1)} 十億美元", "假設。公司沒有揭露 Apple 晶片營收；FY2026 值由兩大客戶占比推估，之後只留美版高階機型"],
          ["手機（不含 Apple）", f"FY2026 {fmt(hsx[0], 1)} → FY2027 {fmt(hsx[1], 1)} → FY2029 {fmt(hsx[3], 1)}", "假設。公司說記憶體漲價壓抑手機廠需求；之後回到低成長"],
          ["車用", f"FY2026 {fmt(au[0], 1)} → FY2029 {fmt(au[3], 1)}", "公司第四季車用已年化約八十億美元；FY2029 公司目標一百億，基準接近目標（假設）"],
          ["資料中心份額", f"占 AI IT 資本支出 FY2027 {pct(dcs[0], 2)}、FY2029 {pct(dcs[2], 2)}（FY2029 AI IT 資本支出 {fmt(mk[2], 0)} 十億美元）", f"假設，沒有實證。FY2029 營收 {fmt(dc[3], 1)}，公司目標 {fmt(co_dc29, 0)} 以上；樂觀情境 {fmt(dcA[3], 1)}"],
-         ["估值", f"現價是共識前瞻本益比 {fmt(pe_own, 1)} 倍；同業中位數 {fmt(m.pe_peer, 1)} 倍 × 歷史倍數調整 {fmt(rm_, 2)}", f"同業法對名單很敏感：去掉 Arm、AMD 後加權目標價 {fmt(tp_peer3, 0)} {un}"]]
+         ["估值", f"現價是共識前瞻本益比 {fmt(pe_own, 1)} 倍；同業中位數 {fmt(m.pe_peer, 1)} 倍 × 歷史倍數調整 {fmt(rm_, 2)}", f"同業法對名單很敏感：不含 AMD 是 {fmt(tp_noamd, 0)} {un}；去掉 Arm、AMD 後 {fmt(tp_peer3, 0)} {un}"]]
 sec1 = m.sec1("模型的命題：營收＝手機（不含 Apple）＋Apple 數據機＋車用＋IoT＋資料中心＋QTL 授權；資料中心＝AI IT 資本支出（讀自 Siliconomics）× 高通份額。會計年度到 9 月底；金額為美元。", props,
               f"核心問題：資料中心推論與車用能否抵銷手機與 Apple 的流失。<b>基準情境 FY2026→FY2029 手機與 Apple 合計 {('增加 ' if loss >= 0 else '減少 ') + fmt(abs(loss), 1)}，車用、IoT、資料中心合計增加 {fmt(gain, 1)} 十億美元</b>；資料中心的份額是最大的假設。")
 sec2 = m.sec_val(); sec3 = m.sec_sens(); sec4 = m.sec_rev()
@@ -65,9 +70,9 @@ inval = m.std_inval() + ["<b>營運面</b>：每季法說的資料中心營收�
 limits = ["資料中心份額沒有實證，是模型最大的假設；公司目標是有立場的說法。", "Apple 晶片營收公司未揭露，FY2026 值是推估。",
           "現金流折現把股票薪酬當費用、不加回；同業比較用 non-GAAP 每股盈餘（與同業共識同口徑），兩法口徑不同。", "同業中位數受名單影響大；Arm、NXP 沒有十年倍數資料，歷史倍數調整只用三家。"]
 pend = m.std_pend()
-pend.insert(0, f"<b>同業名單。</b>現行五家中位數 {fmt(m.pe_peer, 1)} 倍；去掉 Arm、AMD 後加權目標價 {fmt(tp_peer3, 0)} {un}（{spct(U(tp_peer3))}，{rating(U(tp_peer3))}）。預設：維持現行名單（看結果前定好），交方法線複核。")
+pend.insert(0, f"<b>同業名單是否含 AMD。</b>現行五家中位數 {fmt(m.pe_peer, 1)} 倍，恰等於 AMD 一家的值；Arm 與聯發科模型的同業都不含 AMD。不含 AMD 時加權目標價 {fmt(tp_noamd, 0)} {un}（{spct(U(tp_noamd))}，{rating(U(tp_noamd))}）；再去掉 Arm 是 {fmt(tp_peer3, 0)} {un}（{spct(U(tp_peer3))}，{rating(U(tp_peer3))}；相對倍數調整用同一份名單重算）。預設：維持現行名單（看結果前定好，不為結果換名單），交方法線複核。")
 sec9 = m.sec_data(inval, pend, limits, upstream="Siliconomics v0.24（部署 GW、每 GW IT 資本支出）")
-banner = m.std_banner("Qualcomm", f"評等主要由同業名單決定：去掉 Arm、AMD 是 {fmt(tp_peer3, 0)} {un}（{rating(U(tp_peer3))}）。")
+banner = m.std_banner("Qualcomm", f"目標價主要由同業名單決定：不含 AMD 是 {fmt(tp_noamd, 0)} {un}（{rating(U(tp_noamd))}），去掉 Arm、AMD 是 {fmt(tp_peer3, 0)} {un}（{spct(U(tp_peer3))}，{rating(U(tp_peer3))}）。")
 obs = m.std_obs([
     f"<b>手機與 Apple 是確定的流失。</b>基準 FY2026→FY2029 手機與 Apple 合計{'增加' if loss >= 0 else '減少'} {fmt(abs(loss), 1)} 十億美元；Apple 晶片營收 FY2027 只剩 {fmt(ap[1], 1)}。",
     f"<b>資料中心是最大的變數。</b>基準 FY2029 {fmt(dc[3], 1)}、樂觀 {fmt(dcA[3], 1)}、保守 {fmt(dcC[3], 1)} 十億美元，公司目標 {fmt(co_dc29, 0)} 以上；份額沒有實證。",
@@ -77,4 +82,8 @@ sec1, banner, obs = m.core(sec1, banner, obs, "市場用約十七倍本益比把
 m.finish("Qualcomm（QCOM）個股閱讀頁", "金額：美元；會計年度到 9 月底", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
 # 頁首戳記：v2.0（從底層資料重做）
 p = sys.argv[1]; t = open(p, encoding="utf-8").read()
+# 表 5 註：共用樣板的「對帳中」一句不適用本模型，改與 Coord 頁一致
+_old5 = "模型把日曆年 2027 年以後標為「對帳中」（上游兩層的量還沒對齊）。"
+assert _old5 in t
+t = t.replace(_old5, "資料中心營收讀 Siliconomics 基準部署量（Coord 頁）；Wattonomics 換算值不做並列目標價，只列為敏感度一案（加權目標價 " + fmt(tp_altw, 0) + " " + un + "，" + spct(tp_altw / tp - 1) + "；每股盈餘影響見圖 4）。")
 open(p, "w", encoding="utf-8").write(t.replace("個股閱讀頁 v1.0（從底層資料重做）", "個股閱讀頁 v2.0（從底層資料重做）"))
