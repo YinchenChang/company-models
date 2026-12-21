@@ -76,6 +76,7 @@ on:
       - 'victory_giant/**'
       - 'wus/**'
       - 'qualcomm/**'
+      - 'amphenol/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -167,6 +168,7 @@ on:
       - 'victory_giant/**'
       - 'wus/**'
       - 'qualcomm/**'
+      - 'amphenol/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -262,6 +264,7 @@ jobs:
             "victory_giant|python3 victory_giant/build_victory_giant.py|victory_giant/dist"
             "wus|python3 wus/build_wus.py|wus/dist"
             "qualcomm|python3 qualcomm/build_qualcomm.py --sens qualcomm/data/sens_v01.json|qualcomm/dist"
+            "amphenol|python3 amphenol/build_amphenol.py --sens amphenol/data/sens_v01.json|amphenol/dist"
             "unimicron|python3 unimicron/build_unimicron.py|unimicron/dist"
             "ajinomoto|python3 ajinomoto/build_ajinomoto.py|ajinomoto/dist"
             "kinsus|python3 kinsus/build_kinsus.py|kinsus/dist"
