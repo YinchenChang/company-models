@@ -163,14 +163,14 @@ add("ORCL-ERP", "Oracle（Fusion／NetSuite）", "美", US, "ERP", 1, 2, "雲端
 add("INTU", "Intuit", "美", US, "ERP", 1, 1, "中小企業會計與報稅龍頭", ai="分歧")
 # HCM
 add("WDAY", "Workday", "美", US, "HCM", 1, 1, "大型企業 HCM 龍頭，每員工計價", ai="侵蝕")
-add("ADP", "ADP", "美", US, "HCM", 1, 1, "薪酬外包龍頭", ai="分歧")
+add("ADP", "ADP", "美", US, "HCM", 1, 1, "薪酬外包龍頭；個股模型在本圖（software_ai/adp）", ai="分歧")
 add("6098", "Recruit 瑞可利（Indeed）", "日", A, "HCM", 1, 1, "全球線上招聘龍頭（Indeed、Glassdoor）＋日本人資", ai="侵蝕")
 # WFL
 add("NOW", "ServiceNow", "美", US, "WFL", 1, 1, "ITSM 與企業工作流龍頭；代理調度層候選", ai="分歧")
 # PRD
 add("MSFT-365", "Microsoft（365 Copilot）", "美", US, "PRD", 1, 1, "辦公生產力龍頭；整家公司模型在 AI供應鏈", ai="受益", mapown=X)
 add("ADBE", "Adobe", "美", US, "PRD", 1, 1, "創意軟體龍頭；生成式工具直接競爭", ai="侵蝕")
-add("ADSK", "Autodesk", "美", US, "PRD", 1, 1, "設計與 CAD 龍頭（工程資料護城河較深）", ai="分歧")
+add("ADSK", "Autodesk", "美", US, "PRD", 1, 1, "設計與 CAD 龍頭（工程資料護城河較深）；個股模型在本圖（software_ai/autodesk）", ai="分歧")
 add("CANVA", "Canva", "未上市", PV, "PRD", 2, 2, "大眾設計平台（澳洲）", ai="受益")
 # VRT
 add("TRI", "Thomson Reuters", "美／加", US, "VRT", 1, 1, "法律與稅務資訊龍頭（Westlaw）", ai="分歧")

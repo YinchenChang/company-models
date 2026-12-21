@@ -49,6 +49,8 @@ MODELS = [
     ("alibaba", "BABA-EC"), ("pdd", "PDD"),
     # 2026-12-21 新增（個股模型 v0.1；三家都掛地圖既有列，地位值不變）
     ("netflix", "NFLX"), ("spgi", "SPGI"), ("veeva", "VEEV"),
+    # 2026-12-21 新增（個股模型 v0.1；兩家都掛地圖既有列，地位值不變）
+    ("autodesk", "ADSK"), ("adp", "ADP"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")
