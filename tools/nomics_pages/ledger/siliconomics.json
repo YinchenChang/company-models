@@ -1527,6 +1527,27 @@
  },
  {
   "page": "Siliconomics",
+  "fig": "圖5",
+  "label": "晶片層證據比例 2028",
+  "value": 0.236,
+  "source": "baseline_status.json years.2028.siliconomics.evidence_share.base"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖5",
+  "label": "晶片層證據比例 2029",
+  "value": 0.079,
+  "source": "baseline_status.json years.2029.siliconomics.evidence_share.base"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖5",
+  "label": "由晶片出貨推得GW 2028÷2027−1",
+  "value": 0.7335686105029333,
+  "source": "supply_side 2028 ÷ 2027 − 1"
+ },
+ {
+  "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2025Q2",
   "value": -0.025,

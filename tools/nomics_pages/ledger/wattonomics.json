@@ -65,65 +65,121 @@
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2024",
+  "label": "站點清單與公司目標 年底GW 2024",
   "value": 6.50938570515285,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2024"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2025",
+  "label": "站點清單與公司目標 年底GW 2025",
   "value": 25.5673433333333,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2025"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2026",
+  "label": "站點清單與公司目標 年底GW 2026",
   "value": 37.1235147943925,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2026"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2027",
+  "label": "站點清單與公司目標 年底GW 2027",
   "value": 49.351049252233,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2027"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2028",
+  "label": "站點清單與公司目標 年底GW 2028",
   "value": 65.8332079798087,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2028"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2029",
+  "label": "站點清單與公司目標 年底GW 2029",
   "value": 72.6138963108062,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2029"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2030",
+  "label": "站點清單與公司目標 年底GW 2030",
   "value": 79.4329513328541,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2030"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2031",
+  "label": "站點清單與公司目標 年底GW 2031",
   "value": 83.0057974867002,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2031"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
-  "label": "只計站點證據 年底GW 2032",
+  "label": "站點清單與公司目標 年底GW 2032",
   "value": 87.941028255931,
   "source": "WIF_MktGW_YE_A_D0_SiteOnly_2032"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "中國 站點線 年底GW 2025",
+  "value": 8.33333333333333,
+  "source": "WIF_PlayerGW_YE_cn_SiteOnly_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "中國 站點線 年底GW 2028",
+  "value": 15.9373851854162,
+  "source": "WIF_PlayerGW_YE_cn_SiteOnly_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "中國 站點線 年底GW 2030",
+  "value": 21.5384615384615,
+  "source": "WIF_PlayerGW_YE_cn_SiteOnly_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "CoreWeave 站點線 年底GW 2025",
+  "value": 0.85,
+  "source": "WIF_PlayerGW_YE_crwv_SiteOnly_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "CoreWeave 站點線 年底GW 2030",
+  "value": 8,
+  "source": "WIF_PlayerGW_YE_crwv_SiteOnly_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "CoreWeave 基準 年底GW 2030",
+  "value": 4.55648793489686,
+  "source": "WIF_PlayerGW_YE_crwv_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "站點線 2025→2030 增量中屬中國推估與 CoreWeave 公司目標的 GW",
+  "value": 20.35512820512817,
+  "source": "（中國＋CoreWeave 的 SiteOnly 2030）−（同 2025）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "上列占站點線 2025→2030 增量的比例",
+  "value": 0.37788728209118616,
+  "source": "÷（WIF_MktGW_YE_A_D0_SiteOnly_2030 − 同 2025）"
  },
  {
   "page": "Wattonomics",
@@ -723,9 +779,16 @@
  {
   "page": "Wattonomics",
   "fig": "圖4",
-  "label": "OpenAI 2027 自有資本支出（模型假設，未計入缺口）",
+  "label": "OpenAI 2027 自有資本支出（模型假設，已含在自由現金流與缺口內）",
   "value": 30,
   "source": "WIF_Gap_Player_oai_2027_CapexAIModel"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "OpenAI 2027 扣自有資本支出前的營業現金流",
+  "value": -86.01732,
+  "source": "WIF_Gap_Player_oai_2027_OCF ＋ WIF_Gap_Player_oai_2027_CapexAIModel"
  },
  {
   "page": "Wattonomics",
@@ -2144,6 +2207,13 @@
  {
   "page": "Wattonomics",
   "fig": "表5",
+  "label": "Microsoft 2026 營業現金流÷資本支出",
+  "value": 1.3015097185463445,
+  "source": "WIF_Funding_msft_2026_ocf ÷ WIF_Funding_msft_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
   "label": "Alphabet 2026 capex",
   "value": 131.953,
   "source": "WIF_Funding_googl_2026_capex"
@@ -2168,6 +2238,13 @@
   "label": "Alphabet 2026 gross_ext_pct",
   "value": 1.11520768758573,
   "source": "WIF_Funding_googl_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Alphabet 2026 營業現金流÷資本支出",
+  "value": 0.9635930975423067,
+  "source": "WIF_Funding_googl_2026_ocf ÷ WIF_Funding_googl_2026_capex"
  },
  {
   "page": "Wattonomics",
@@ -2200,6 +2277,13 @@
  {
   "page": "Wattonomics",
   "fig": "表5",
+  "label": "Amazon 2026 營業現金流÷資本支出",
+  "value": 0.6476039320090108,
+  "source": "WIF_Funding_amzn_2026_ocf ÷ WIF_Funding_amzn_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
   "label": "Meta 2026 capex",
   "value": 85.824,
   "source": "WIF_Funding_meta_2026_capex"
@@ -2224,6 +2308,13 @@
   "label": "Meta 2026 gross_ext_pct",
   "value": 0.486682046979866,
   "source": "WIF_Funding_meta_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Meta 2026 營業現金流÷資本支出",
+  "value": 1.1287402125279642,
+  "source": "WIF_Funding_meta_2026_ocf ÷ WIF_Funding_meta_2026_capex"
  },
  {
   "page": "Wattonomics",
@@ -2256,6 +2347,13 @@
  {
   "page": "Wattonomics",
   "fig": "表5",
+  "label": "Oracle 2026 營業現金流÷資本支出",
+  "value": 0.5744749654168838,
+  "source": "WIF_Funding_orcl_2026_ocf ÷ WIF_Funding_orcl_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
   "label": "CoreWeave 2026 capex",
   "value": 14.117,
   "source": "WIF_Funding_crwv_2026_capex"
@@ -2280,6 +2378,13 @@
   "label": "CoreWeave 2026 gross_ext_pct",
   "value": 1.39753488701565,
   "source": "WIF_Funding_crwv_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "CoreWeave 2026 營業現金流÷資本支出",
+  "value": 0.2594743925763264,
+  "source": "WIF_Funding_crwv_2026_ocf ÷ WIF_Funding_crwv_2026_capex"
  },
  {
   "page": "Wattonomics",
@@ -2329,6 +2434,13 @@
   "label": "SpaceX／xAI 2026 gross_ext_pct",
   "value": 3.50877192982456,
   "source": "WIF_Funding_xai_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "SpaceX／xAI 2026 營業現金流÷資本支出",
+  "value": 0.12175438596491228,
+  "source": "WIF_Funding_xai_2026_ocf ÷ WIF_Funding_xai_2026_capex"
  },
  {
   "page": "Wattonomics",
