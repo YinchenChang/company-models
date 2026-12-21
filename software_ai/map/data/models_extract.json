@@ -7088,6 +7088,324 @@
     ],
     "groups": []
    }
+  },
+  "BABA-EC": {
+   "folder": "alibaba",
+   "ticker": "BABA-EC",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.html",
+    "name": "20261221_阿里巴巴個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "阿里巴巴個股模型"
+   },
+   "xlsx": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "阿里巴巴個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 81.45,
+    "cell": "Val!B9",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 255.544538318563,
+    "cell": "Val!B6",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 83.1123950855499,
+    "cell": "Val!B7",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 169.328466702057,
+    "cell": "Val!B8",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 1.07892531248688,
+    "cell": "Val!B11",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "收支不足",
+    "cell": "Val!B17",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": -72015.6249571472,
+     "cell": "Val!B15",
+     "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2027–FY2031）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "不通過",
+     "cell": "Val!B16",
+     "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     232.369477494494,
+     166.299743250247,
+     112.344902813239
+    ],
+    "cells": [
+     "Val!B99",
+     "Val!B100",
+     "Val!B101"
+    ],
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 277.801142723644,
+    "cell": "Recon!B40",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     305764.437771132,
+     124530.186200031,
+     -6354.76324676452
+    ],
+    "cells": [
+     "Val!B107",
+     "Val!C107",
+     "Val!D107"
+    ],
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（EBITA 層：AI 雲 EBITA＋AI 實驗室與應用 EBITA）FY2033E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A76",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：非現金股份薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜近四季非現金股份薪酬 ÷ 營收（Q 頁）｜EBIT（DCF）＝經調整 EBITA − 非現金股份薪酬；低於 15%，G13 延伸期收斂不適用"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/alibaba.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "PDD",
+     "JD",
+     "MEITUAN",
+     "TENCENT",
+     "BIDU",
+     "AMZN"
+    ],
+    "peers_missing": [],
+    "ps_reading": 0.6343424761782265,
+    "psg_reading": 1.0887344549975757,
+    "geo_base": 0.8310418221026629,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.7163196473251494,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 15,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.5035657484798948,
+     "high": 1.370539916532674,
+     "ps_only": 0.6343424761782265,
+     "psg_only": 1.0887344549975757,
+     "ps_low": 0.49168207024029575,
+     "ps_high": 1.0599369085173502,
+     "psg_low": 0.5157366485179892,
+     "psg_high": 1.7721617652100483
+    },
+    "gaps": [],
+    "groups": []
+   }
+  },
+  "PDD": {
+   "folder": "pdd",
+   "ticker": "PDD",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.html",
+    "name": "20261221_拼多多個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "拼多多個股模型"
+   },
+   "xlsx": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "拼多多個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 87.510002,
+    "cell": "Val!B9",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 224.443252903248,
+    "cell": "Val!B6",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 40.4677648697299,
+    "cell": "Val!B7",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 132.455508886489,
+    "cell": "Val!B8",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.513604226480179,
+    "cell": "Val!B11",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B17",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 441549.147092839,
+     "cell": "Val!B15",
+     "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     162.242934156751,
+     135.462474411787,
+     96.6541525656304
+    ],
+    "cells": [
+     "Val!B99",
+     "Val!B100",
+     "Val!B101"
+    ],
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 237.249943527077,
+    "cell": "Recon!B42",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     6783.96448920681,
+     -6672.97123060842,
+     -22909.9650204342
+    ],
+    "cells": [
+     "Val!B107",
+     "Val!C107",
+     "Val!D107"
+    ],
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A99",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用（未分配項目）；Recon 並列加回讀數（G4 第 2 條）"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/pdd.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "BABA",
+     "JD",
+     "MEITUAN",
+     "KUAISHOU",
+     "SE",
+     "MELI"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.4508546909856772,
+    "psg_reading": 0.4146463947184771,
+    "geo_base": 0.7756234053183292,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.7142054285003718,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.4356235203858962,
+     "high": 2.3841930597718437,
+     "ps_only": 1.4508546909856772,
+     "psg_only": 0.4146463947184771,
+     "ps_low": 0.9355742296918768,
+     "ps_high": 3.2383720930232562,
+     "psg_low": 0.20283569757570144,
+     "psg_high": 1.7553191489361704
+    },
+    "gaps": [],
+    "groups": []
+   }
   }
  },
  "unit_econ": {

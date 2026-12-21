@@ -113,3 +113,5 @@ qualcomm,Qualcomm,v2.0,20261221,v0.1,2026-12-18,20261221_Qualcomm_個股閱讀�
 | AI 軟體地圖（`software_ai/map`） | — | 不列（非軟體業務） | — | — | — | — |
 
 建議：實體 AI 地圖原列「權威：AI供應鏈，只讀」，模型建好後可改指向本模型；AI 算力地圖「本專案狀態」記為「已建 v0.1（2026-12-21）」。
+
+整合狀態（2026-12-21）：閱讀頁清單已加；AI 算力地圖 v0.6.85 新增 QCOM（運算，重要性 2、市場位置 4）；實體 AI 地圖 v0.8.11 的 QCOM 列改讀本模型（跨圖）；每週換價走 `tools/weekly_px/run_buyers.sh`（不用 software_ai 的 targets.json，因本模型不在 software_ai/ 之下），現價與同業 P/E 在 `model_qualcomm.py` 讀最新收盤換算；`ai-semis-build` 加入重建比對。Val 頁「Comparable 目標價」列名改為「Comparable 目標價（市場主流同業法）」（地圖抽數用，數值不變）。

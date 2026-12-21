@@ -9,6 +9,10 @@
    "make": "make_v03.sh",
    "code": "ADBE"
   },
+  "alibaba": {
+   "make": "make_v01.sh",
+   "code": "ALIBABA"
+  },
   "applovin": {
    "make": "make_v03.sh",
    "code": "APP"
@@ -112,6 +116,10 @@
   "paloalto": {
    "make": "make_paloalto.sh",
    "code": "PANW"
+  },
+  "pdd": {
+   "make": "make_v01.sh",
+   "code": "PDD"
   },
   "recruit": {
    "make": "make_recruit.sh",
