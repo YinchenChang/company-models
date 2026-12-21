@@ -52,9 +52,10 @@ C = dict(
     thesis=_thesis,
     core="付費訂閱用戶與 ARPPU 能否持續成長、海外 AI 生產力應用能否留住用戶，免費大模型工具會不會把影像生成商品化？",
     rate_note=lambda K: "上檔 {up}：現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法方向相反；樂觀 {upA}（{rateA}）、基準 {upB}（{rateB}）、保守 {upC}（{rateC}）".format(**K.V) + ("；基準情境本身落在{rateB}，加權後的{rate}來自樂觀情境 25% 的權重".format(**K.V) if K.V["rateB"] != K.V["rate"] else "") + "。{nsens} 項敏感度中有 {nfl} 項改變評等，{fl_sum}。".format(**K.V),
-    why=lambda K: (f"訂閱已經是主體、而且在變貴：影像與設計收入 FY2025 {_m(K, 'Hist', '影像與設計產品收入', 'D', fig='為什麼', d=0)} 百萬人民幣、1H26 年增 {_m(K, 'Recon', '影像與設計產品', 'D', 1, fig='為什麼', d=1, pct=True)}；"
+    why=lambda K: (f"成長來自付費人數、不是漲價：付費用戶 FY2024 末 {_m(K, 'Hist', '付費訂閱用戶合計', 'C', fig='為什麼', d=1)} →1H26 {_m(K, 'Hist', '付費訂閱用戶合計', 'F', fig='為什麼', d=1)} 百萬，"
+                   f"生活場景年 ARPPU FY2025 約 {_m(K, 'Hist', '生活場景應用年 ARPPU（FY2025', 'D', fig='為什麼', d=0)}、1H26 年化約 {_m(K, 'Hist', '生活場景應用年 ARPPU（1H26', 'D', fig='為什麼', d=0)} 人民幣，持平 [Derived]；"
                    f"核心經營利潤率由 FY2024 {_m(K, 'Hist', '核心經營利潤率', 'C', fig='為什麼', d=1, pct=True)} 升到 1H26 {_m(K, 'Q', 'em', 'F', fig='為什麼', d=1, pct=True)}。"
-                   f"算力成本占影像與設計收入 FY2025 {_m(K, 'Hist', '算力成本占影像與設計收入', 'D', fig='為什麼', d=1, pct=True)}，比 FY2024 低，模型情境 B 維持在約 {_m(K, 'PL', '算力成本率', 'K', B, fig='為什麼', d=0, pct=True)} [Assumed]。"),
+                   f"算力成本占影像與設計收入 FY2025 {_m(K, 'Hist', '算力成本占影像與設計收入', 'D', fig='為什麼', d=1, pct=True)}、情境 B 約 {_m(K, 'PL', '算力成本率', 'K', B, fig='為什麼', d=0, pct=True)}。"),
     evid=lambda K: (f"2026 中期業績（2026-08-26 公告，Verified）：營收 {_m(K, 'Q', 'rev', 'F', fig='證據', d=1)} 百萬人民幣、年增 {_m(K, 'Recon', '合併營收', 'D', 2, fig='證據', d=1, pct=True)}；"
                     f"影像與設計產品 {_m(K, 'Q', 'img', 'F', fig='證據', d=1)}、廣告 {_m(K, 'Q', 'ad', 'F', fig='證據', d=1)}（年增 {_m(K, 'Recon', '廣告', 'D', fig='證據', d=1, pct=True)}）；"
                     f"付費訂閱用戶 {_m(K, 'Hist', '付費訂閱用戶合計', 'F', fig='證據', d=2)} 百萬（生活場景 {_m(K, 'Hist', '付費訂閱用戶：生活場景', 'F', fig='證據', d=2)}、生產力 {_m(K, 'Hist', '付費訂閱用戶：生產力', 'F', fig='證據', d=2)}）。"),
