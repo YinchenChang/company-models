@@ -737,5 +737,6 @@ SO.column_dimensions["A"].width = 40; SO.column_dimensions["B"].width = 90; SO.c
 # =============================================================== README（最後建立，插到最前）
 import readme_abb  # noqa: E402
 readme_abb.build(wb, dict(VER=VER, BUILD_DATE=BUILD_DATE, PX_DATE=PX_DATE, BID=BID, T=T, S=S, q2=q2, m0=m0, PB=PB, YC=YC, QR=QR, rv=rv, HR=HR, WSHA=WSHA, SJ_MAP=SJ_MAP))
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "abb")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

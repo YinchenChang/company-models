@@ -978,6 +978,7 @@ VER_NOTE_Q3 = ('滾入 3Q FY27 財報（8-K 11 月 24 日、10-Q 12 月 8 日）
                '(5) 共識改 3Q 財報後（目標價平均 476.16、FY27／FY28 EPS 29.86／34.78、前瞻 P/E 10.51）；(6) Coord 頁 C0 實績加 3Q（9 個月累計）')
 print(_vn.apply(wb, prev='v0.2.9', ver='v0.3.0', built="2026-12-19", note=VER_NOTE_Q3, short='滾入 3Q FY27 財報與上修後全年指引'))
 FD.sync_nc_check(wb, note="3Q FY27 資產負債表（10-Q，2026-10-30；US$B）：現金 13.553＋長期投資 2.703 − 債務（短期 6.492＋長期 31.205）− 營業租賃 0.823（流動 0.257＋非流動 0.566）− 非控制權益 0；核對式由 In 頁 cash_v、inv_v、debt_v、lease_v、mi_v 的來源式產生（tools/fcff_dcf.py sync_nc_check）")
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "dell")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("R4_NOOP"): pass

@@ -28,30 +28,6 @@
    "anchor_close": 126.870003
   },
   {
-   "sheet": "README",
-   "cell": "A72",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "KLAC",
-   "need_px_formula": true
-  },
-  {
-   "sheet": "README",
-   "cell": "A75",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "KLAC",
-   "need_px_formula": true
-  },
-  {
-   "sheet": "README",
-   "cell": "A78",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "KLAC",
-   "need_px_formula": true
-  },
-  {
    "sheet": "Val",
    "cell": "A86",
    "kind": "date",
