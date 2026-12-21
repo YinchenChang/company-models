@@ -1,0 +1,3040 @@
+[
+ {
+  "page": "S&P Global",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 461.329987,
+  "source": "Yahoo Finance 日線收盤（software_ai/data/px/closes_20261218.csv，已寫入模型 In 頁現價；本檔尚未接上每週換價）"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 367.783263577284,
+  "source": "Val!B10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 247.220562668578,
+  "source": "Val!B8"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 488.34596448599,
+  "source": "Val!B9"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 461.329987,
+  "source": "Val!B5"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B12"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B16"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過（FY2026–FY2030 FCFF 扣稅後利息與股利合計為正）",
+  "source": "Val!B15"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 373.169082690617,
+  "source": "Val!C56"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 368.776779515778,
+  "source": "Val!D56"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 360.410412586962,
+  "source": "Val!E56"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 254.117918804168,
+  "source": "Val!C44"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 248.548919927573,
+  "source": "Val!D44"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 237.666492014995,
+  "source": "Val!E44"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 492.220246577066,
+  "source": "Val!C51"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 489.004639103982,
+  "source": "Val!D51"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 483.154333158929,
+  "source": "Val!E51"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.20277616035984236,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：專有資料與基準 × 通用代理替代。Ratings 與 Indices 是兩個寡占業務（TTM 占分部調整後營業利益 63%），不受通用代理替代 [Assumed]，單列成長；Market Intelligence 與 Energy 營收＝客戶（使用量）指數 × 每客戶年費，AI 淨效果＝AI 產品與授權通路的營收增量 − 通用代理繞過終端與研究工具造成的客戶縮減 − 推論成本。情境 B 在 FY2032 的 AI 淨效果為 -0.58 十億美元（增量 0.20 − 侵蝕 0.74 − 推論成本 0.03）；MI FY2032 營收相對無 AI 對照路徑 -6.5%（情境 C -20.7%）。",
+  "source": "README!A3"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 12599.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 13589.0,
+  "source": "PL!D24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 14717.88,
+  "source": "PL!E24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 15580.4752814404,
+  "source": "PL!F24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 16479.9108887939,
+  "source": "PL!G24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 17421.6647646523,
+  "source": "PL!H24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 18410.7393441168,
+  "source": "PL!I24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 19451.8207340263,
+  "source": "PL!J24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 20549.4135346319,
+  "source": "PL!K24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 5206.0,
+  "source": "PL!C116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 6105.0,
+  "source": "PL!D116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 7090.335,
+  "source": "PL!E116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 7261.38181385116,
+  "source": "PL!F116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 7763.04264551463,
+  "source": "PL!G116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 8290.19219339938,
+  "source": "PL!H116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 8845.14742320017,
+  "source": "PL!I116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 9430.20480255591,
+  "source": "PL!J116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 10047.6822624526,
+  "source": "PL!K116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": 3569.0,
+  "source": "PL!C17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 4166.0,
+  "source": "PL!D17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 4798.44262425,
+  "source": "PL!E17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 4859.92737508735,
+  "source": "PL!F17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 5218.38912235248,
+  "source": "PL!G17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 5595.06383179353,
+  "source": "PL!H17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 5991.60709124768,
+  "source": "PL!I17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 6409.65984166633,
+  "source": "PL!J17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 6850.87836063551,
+  "source": "PL!K17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": 11.4427701186278,
+  "source": "PL!C19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": 13.6545394952475,
+  "source": "PL!D19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 16.3601862401978,
+  "source": "PL!E19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 17.0822857391972,
+  "source": "PL!F19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 18.9095384563266,
+  "source": "PL!G19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 20.9015156582028,
+  "source": "PL!H19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 23.0751390132626,
+  "source": "PL!I19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 25.4486206506255,
+  "source": "PL!J19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 28.0416644371818,
+  "source": "PL!K19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.533372580763853,
+  "source": "PL!D10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.549150760843274,
+  "source": "PL!E10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.52343986088576,
+  "source": "PL!F10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.523903369610182,
+  "source": "PL!G10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.524548335124722,
+  "source": "PL!H10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.525324426401744,
+  "source": "PL!I10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.52619622065301,
+  "source": "PL!J10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.52713883557456,
+  "source": "PL!K10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.413207397412493,
+  "source": "PL!C13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.449260431231143,
+  "source": "PL!D13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.481749749284544,
+  "source": "PL!E13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.466056502300736,
+  "source": "PL!F13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.471060960092534,
+  "source": "PL!G13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.475855339050019,
+  "source": "PL!H13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.480434123685894,
+  "source": "PL!I13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.484798052146348,
+  "source": "PL!J13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.488952263553375,
+  "source": "PL!K13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：未歸屬限制性股票與其他股票獎勵（時間型與績效型合計 0.9M；拆分未揭露，基準計入一半）",
+  "value": 368.371165019397,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：未歸屬限制性股票與其他股票獎勵（時間型與績效型合計 0.9M；拆分未揭露，基準計入一半）",
+  "value": 0.0015984997152807,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：未歸屬限制性股票與其他股票獎勵（時間型與績效型合計 0.9M；拆分未揭露，基準計入一半）",
+  "value": 367.197223693711,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：未歸屬限制性股票與其他股票獎勵（時間型與績效型合計 0.9M；拆分未揭露，基準計入一半）",
+  "value": -0.00159343815124302,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：權益法投資（未合併子公司；2026-09-30；帳面）",
+  "value": 366.595418429385,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：權益法投資（未合併子公司；2026-09-30；帳面）",
+  "value": -0.00322974225728767,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益價值（可贖回 5,348＋不可贖回 120；2026-09-30）",
+  "value": 369.483695959225,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益價值（可贖回 5,348＋不可贖回 120；2026-09-30）",
+  "value": 0.00462346319242979,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益價值（可贖回 5,348＋不可贖回 120；2026-09-30）",
+  "value": 358.583488382681,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益價值（可贖回 5,348＋不可贖回 120；2026-09-30）",
+  "value": -0.0250141213744206,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（美國 10 年期公債殖利率；與現價同日）",
+  "value": 375.615312388408,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（美國 10 年期公債殖利率；與現價同日）",
+  "value": 0.0212952833550526,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（美國 10 年期公債殖利率；與現價同日）",
+  "value": 360.712030906684,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（美國 10 年期公債殖利率；與現價同日）",
+  "value": -0.0192266298412294,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Beta（5 年；兩來源中位數）",
+  "value": 376.051675358889,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（5 年；兩來源中位數）",
+  "value": 0.0224817510758419,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Beta（5 年；兩來源中位數）",
+  "value": 359.948573300057,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（5 年；兩來源中位數）",
+  "value": -0.021302465482039,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 383.182095896266,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": 0.0418693122933433,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 355.082868858177,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.0345322802228002,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：稅前負債信用利差（相對 rf）",
+  "value": 367.98680433159,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
+  "value": 0.000553425820214226,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：稅前負債信用利差（相對 rf）",
+  "value": 367.422736726338,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
+  "value": -0.000980269867201233,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率",
+  "value": 366.894098995917,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率",
+  "value": -0.00241763198444156,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率",
+  "value": 368.672428158651,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率",
+  "value": 0.00241763198444289,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 356.689943448978,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": -0.0301626561807227,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 375.03667738643,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": 0.0197219790226317,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：稅率（用於 NOPAT）",
+  "value": 370.540713448955,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（用於 NOPAT）",
+  "value": 0.00749748600534628,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：稅率（用於 NOPAT）",
+  "value": 365.021115133315,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（用於 NOPAT）",
+  "value": -0.00751026138901045,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
+  "value": 386.051280066691,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
+  "value": 0.0496706030386522,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
+  "value": 353.017561636161,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
+  "value": -0.0401478354330279,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：終值方法開關：0＝NOPAT×(1+g)×(1−g/RONIC)（基準）；1＝最後預測年度 FCFF",
+  "value": 420.944115642393,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值方法開關：0＝NOPAT×(1+g)×(1−g/RONIC)（基準）；1＝最後預測年度 FCFF",
+  "value": 0.14454396741177,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 416.008343940766,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": 0.131123640304933,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 319.558183213801,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": -0.131123640304935,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
+  "value": 322.565391713755,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
+  "value": -0.122947062418535,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
+  "value": 488.449656381151,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
+  "value": 0.328091038265832,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：公司未分配費用（調整後）占營收（FY2027 起）",
+  "value": 368.396843923282,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司未分配費用（調整後）占營收（FY2027 起）",
+  "value": 0.00166832046687015,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：公司未分配費用（調整後）占營收（FY2027 起）",
+  "value": 367.169683231285,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司未分配費用（調整後）占營收（FY2027 起）",
+  "value": -0.00166832046687138,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
+  "value": 366.707797552356,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
+  "value": -0.00292418424500096,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
+  "value": 369.22584069318,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
+  "value": 0.00392235661260076,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：其他調整項（FY2027 起每年；現金性質，不加回）",
+  "value": 368.74049716592,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他調整項（FY2027 起每年；現金性質，不加回）",
+  "value": 0.00260271111666599,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：其他調整項（FY2027 起每年；現金性質，不加回）",
+  "value": 364.273407085618,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他調整項（FY2027 起每年；現金性質，不加回）",
+  "value": -0.00954327409444011,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收",
+  "value": 368.250159251617,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收",
+  "value": 0.00126948591894038,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收",
+  "value": 367.160736011506,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收",
+  "value": -0.00169264789192047,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入占營收增量比例",
+  "value": 366.955685633824,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入占營收增量比例",
+  "value": -0.00225017836703667,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入占營收增量比例",
+  "value": 368.610841520744,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入占營收增量比例",
+  "value": 0.00225017836703811,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
+  "value": 367.783263577284,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
+  "value": 0.0,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
+  "value": 367.783263577284,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
+  "value": 0.0,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 起每年業外淨額（淨利息）",
+  "value": 367.783263577284,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 起每年業外淨額（淨利息）",
+  "value": 0.0,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 起每年業外淨額（淨利息）",
+  "value": 367.783263577284,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 起每年業外淨額（淨利息）",
+  "value": 0.0,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 367.783263577284,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 367.783263577284,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence：AI 產品與 AI 通路（Kensho LLM-ready ",
+  "value": 367.725536437149,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence：AI 產品與 AI 通路（Kensho LLM-ready ",
+  "value": -0.000156959671229306,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence：AI 產品與 AI 通路（Kensho LLM-ready ",
+  "value": 367.898717857553,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence：AI 產品與 AI 通路（Kensho LLM-ready ",
+  "value": 0.000313919342458169,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence：AI 產品占 ACV 比例：FY2026 年底",
+  "value": 367.840990717418,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence：AI 產品占 ACV 比例：FY2026 年底",
+  "value": 0.000156959671228085,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence：AI 產品占 ACV 比例：FY2026 年底",
+  "value": 367.638945726947,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence：AI 產品占 ACV 比例：FY2026 年底",
+  "value": -0.000392399178072989,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy：AI 產品（CERA Titan 等）占 ACV 比例：近四季平均",
+  "value": 367.752320751099,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy：AI 產品（CERA Titan 等）占 ACV 比例：近四季平均",
+  "value": -8.41333177692416e-05,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy：AI 產品（CERA Titan 等）占 ACV 比例：近四季平均",
+  "value": 367.829677816561,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy：AI 產品（CERA Titan 等）占 ACV 比例：近四季平均",
+  "value": 0.000126199976654195,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy：AI 產品占 ACV 比例：FY2026 年底",
+  "value": 367.814206403468,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy：AI 產品占 ACV 比例：FY2026 年底",
+  "value": 8.41333177679093e-05,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy：AI 產品占 ACV 比例：FY2026 年底",
+  "value": 367.736849338007,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy：AI 產品占 ACV 比例：FY2026 年底",
+  "value": -0.000126199976652752,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 的 AI 占比增速相對 Market Intelligence 的倍數",
+  "value": 367.572708674316,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 的 AI 占比增速相對 Market Intelligence 的倍數",
+  "value": -0.000572497239052505,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 的 AI 占比增速相對 Market Intelligence 的倍數",
+  "value": 368.135088458825,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 的 AI 占比增速相對 Market Intelligence 的倍數",
+  "value": 0.000956609276124176,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：AI 產品占 ACV 比例上限",
+  "value": 367.783263577284,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 產品占 ACV 比例上限",
+  "value": 0.0,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：AI 產品占 ACV 比例上限",
+  "value": 367.783263577284,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 產品占 ACV 比例上限",
+  "value": 0.0,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：AI 占比年增點數逐年衰減係數",
+  "value": 367.579808463679,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 占比年增點數逐年衰減係數",
+  "value": -0.000553192963773763,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：AI 占比年增點數逐年衰減係數",
+  "value": 368.135204611872,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 占比年增點數逐年衰減係數",
+  "value": 0.000956925095408234,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 客戶／使用量毛成長（未扣替代）",
+  "value": 362.9987749424,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 客戶／使用量毛成長（未扣替代）",
+  "value": -0.0130089895563676,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 客戶／使用量毛成長（未扣替代）",
+  "value": 372.864608192095,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 客戶／使用量毛成長（未扣替代）",
+  "value": 0.0138161387915998,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 每客戶年費的非 AI 價格與組合提升",
+  "value": 364.265652807357,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 每客戶年費的非 AI 價格與組合提升",
+  "value": -0.00956435792023891,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 每客戶年費的非 AI 價格與組合提升",
+  "value": 371.459260816345,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 每客戶年費的非 AI 價格與組合提升",
+  "value": 0.00999500956978383,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 客戶／使用量毛成長",
+  "value": 364.674736159171,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 客戶／使用量毛成長",
+  "value": -0.00845206328280757,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 客戶／使用量毛成長",
+  "value": 371.10285261458,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 客戶／使用量毛成長",
+  "value": 0.0090259382795399,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 每客戶年費的非 AI 價格與組合提升",
+  "value": 365.47528884409,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 每客戶年費的非 AI 價格與組合提升",
+  "value": -0.00627536639580861,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 每客戶年費的非 AI 價格與組合提升",
+  "value": 370.205736691315,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 每客戶年費的非 AI 價格與組合提升",
+  "value": 0.00658668665471307,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 對通用代理替代的暴露係數（基準＝1.00）",
+  "value": 369.143114422014,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 對通用代理替代的暴露係數（基準＝1.00）",
+  "value": 0.00369742448719257,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 對通用代理替代的暴露係數（基準＝1.00）",
+  "value": 366.455767943156,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 對通用代理替代的暴露係數（基準＝1.00）",
+  "value": -0.00360945090653586,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 對替代的暴露係數",
+  "value": 368.534730406843,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 對替代的暴露係數",
+  "value": 0.00204323280578356,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 對替代的暴露係數",
+  "value": 367.048469287556,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 對替代的暴露係數",
+  "value": -0.00199790029209235,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Ratings 營收成長（FY2027 起；不受通用代理替代，與 AI 命題分開）",
+  "value": 358.003978759625,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ratings 營收成長（FY2027 起；不受通用代理替代，與 AI 命題分開）",
+  "value": -0.0265898037951468,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Ratings 營收成長（FY2027 起；不受通用代理替代，與 AI 命題分開）",
+  "value": 378.445964828899,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ratings 營收成長（FY2027 起；不受通用代理替代，與 AI 命題分開）",
+  "value": 0.0289918066088797,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Indices 營收成長（FY2027 起；資產連動費、交易所衍生品與授權；不受通用代理替代）",
+  "value": 360.323705462148,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Indices 營收成長（FY2027 起；資產連動費、交易所衍生品與授權；不受通用代理替代）",
+  "value": -0.020282483880804,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Indices 營收成長（FY2027 起；資產連動費、交易所衍生品與授權；不受通用代理替代）",
+  "value": 374.107781714463,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Indices 營收成長（FY2027 起；資產連動費、交易所衍生品與授權；不受通用代理替代）",
+  "value": 0.0171963184938411,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：每 1,000 美元 AI 產品營收對應的年 token 量",
+  "value": 367.977407005208,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 1,000 美元 AI 產品營收對應的年 token 量",
+  "value": 0.000527874558608144,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：每 1,000 美元 AI 產品營收對應的年 token 量",
+  "value": 367.10376157955,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 1,000 美元 AI 產品營收對應的年 token 量",
+  "value": -0.00184756095512473,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
+  "value": 368.059249291023,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
+  "value": 0.000750403134321065,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
+  "value": 366.758951054471,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
+  "value": -0.00278509824740147,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：每百萬 token 市場價逐年變動（FY2027 起）",
+  "value": 368.109906966416,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每百萬 token 市場價逐年變動（FY2027 起）",
+  "value": 0.000888140982695074,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Ratings 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 365.65313187445,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ratings 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": -0.00579181249879268,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Ratings 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 369.913395280117,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ratings 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 0.00579181249879168,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Indices 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 366.77382394133,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Indices 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": -0.00274465897696174,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Indices 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 368.792703213238,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Indices 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 0.0027446589769633,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 366.732510374742,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": -0.00285699026193165,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Energy 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 368.834016779825,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Energy 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
+  "value": 0.00285699026193043,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持",
+  "value": 365.749401204448,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持",
+  "value": -0.00553005689561048,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Market Intelligence 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持",
+  "value": 369.817125950119,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Market Intelligence 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持",
+  "value": 0.00553005689560937,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 單季：四分部成長率與利潤率取低端、公司費用與其他調整取高端（對 FY2026 最不利",
+  "value": 364.704717561017,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 單季：四分部成長率與利潤率取低端、公司費用與其他調整取高端（對 FY2026 最不利",
+  "value": -0.00837054407077398,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 單季：四分部成長率與利潤率取高端、公司費用與其他調整取低端（對 FY2026 最有利",
+  "value": 371.223802812081,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 單季：四分部成長率與利潤率取高端、公司費用與其他調整取低端（對 FY2026 最有利",
+  "value": 0.00935480098069852,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動：token 單價取高端、同時 MI 與 Energy 的 AI 價格提升取高端（成本",
+  "value": 372.776687568134,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動：token 單價取高端、同時 MI 與 Energy 的 AI 價格提升取高端（成本",
+  "value": 0.0135770832589857,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動：token 單價取低端、同時 MI 與 Energy 的 AI 價格提升取低端（降價",
+  "value": 362.213322386057,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動：token 單價取低端、同時 MI 與 Energy 的 AI 價格提升取低端（降價",
+  "value": -0.0151446293043629,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：成本雙高：token 單價與每 1,000 美元營收的 token 量同取高端（只動成本一邊）",
+  "value": 363.689386503508,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本雙高：token 單價與每 1,000 美元營收的 token 量同取高端（只動成本一邊）",
+  "value": -0.0111312217797955,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：同業 P／S＝資料庫最近一季中位（對照）",
+  "value": 368.677899782807,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P／S＝資料庫最近一季中位（對照）",
+  "value": 0.00243250929044869,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：同業 P／S＝只用 MCO、MSCI、ICE 三家中位（評等與指數、交易所資料；換組後 rel_mu",
+  "value": 404.099808488573,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P／S＝只用 MCO、MSCI、ICE 三家中位（評等與指數、交易所資料；換組後 rel_mu",
+  "value": 0.0987444196292471,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：同業 P／S＝只用 FDS、LSEG 兩家中位（終端與資料平台；換組後 rel_mult 未重算，只",
+  "value": 253.818429555982,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P／S＝只用 FDS、LSEG 兩家中位（終端與資料平台；換組後 rel_mult 未重算，只",
+  "value": -0.309869549018654,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝1.00（對照；非量測值）",
+  "value": 347.575033501065,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝1.00（對照；非量測值）",
+  "value": -0.0549460295709522,
+  "source": "Sens!E103"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖1",
+  "label": "敏感度：2026-10-01 至評價日的買回（Q4 約 29 億美元）：評價股數與現金同步調整（Assume",
+  "value": 370.543965925264,
+  "source": "Sens!D104"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026-10-01 至評價日的買回（Q4 約 29 億美元）：評價股數與現金同步調整（Assume",
+  "value": 0.00750632946460916,
+  "source": "Sens!E104"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 27.00633826428902,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "Ratings＋Indices 占分部調整後營業利益（TTM）",
+  "value": 0.625868725868726,
+  "source": "Q!B60"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "Market Intelligence 占分部調整後營業利益（TTM）",
+  "value": 0.216344916344916,
+  "source": "Q!B61"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "MI＋Energy FY2032E 替代侵蝕占合併營收（情境 A）",
+  "value": 0.0120955443894342,
+  "source": "Val!C105"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "MI＋Energy FY2032E 替代侵蝕占合併營收（情境 C）",
+  "value": 0.0952942586328781,
+  "source": "Val!E105"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "本公司現行 P／S ÷ 同業中位數",
+  "value": 1.05500143333277,
+  "source": "Val!B70"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "相對倍數 rel_mult（歷史 PS 讀數）",
+  "value": 1.08657331146841,
+  "source": "In!E28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "現價隱含的 FY2032 營業利益率（RevDCF）",
+  "value": 0.90144659031608,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "命題",
+  "label": "情境 B FY2032 營業利益率（RevDCF）",
+  "value": 0.488952263553375,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 每股價值（評價日；US$）",
+  "value": 229.382827271596,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：現價（US$）",
+  "value": 461.329987,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
+  "value": 67044.3265194951,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（US$M）",
+  "value": 1625.33936031715,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
+  "value": 41.2494326762706,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：情境 B FY2032 營業利益率",
+  "value": 0.488952263553375,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 FY2032 營業利益率（現價成立所需的讀數，實際上不可能達到）",
+  "value": 0.90144659031608,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 企業價值（US$M）",
+  "value": 82048.0062228549,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的企業價值（US$M）",
+  "value": 149092.33274235,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B；FCFF 與營收同比例）",
+  "value": 1.81713535289806,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 P／S（現價市值÷目標日 TTM 營收，情境 B）",
+  "value": 8.57553397994198,
+  "source": "RevDCF!B15"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表4",
+  "label": "RevDCF：同業中位數 P／S（TTM）",
+  "value": 8.68936471357995,
+  "source": "RevDCF!B16"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 12599.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 13589.0,
+  "source": "PL!D24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 14717.88,
+  "source": "PL!E24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 15580.4752814404,
+  "source": "PL!F24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 16479.9108887939,
+  "source": "PL!G24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 17421.6647646523,
+  "source": "PL!H24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 18410.7393441168,
+  "source": "PL!I24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 19451.8207340263,
+  "source": "PL!J24"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.533372580763853,
+  "source": "PL!D10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.549150760843274,
+  "source": "PL!E10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.52343986088576,
+  "source": "PL!F10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.523903369610182,
+  "source": "PL!G10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.524548335124722,
+  "source": "PL!H10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.525324426401744,
+  "source": "PL!I10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.52619622065301,
+  "source": "PL!J10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 5206.0,
+  "source": "PL!C116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 6105.0,
+  "source": "PL!D116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 7090.335,
+  "source": "PL!E116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 7261.38181385116,
+  "source": "PL!F116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 7763.04264551463,
+  "source": "PL!G116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 8290.19219339938,
+  "source": "PL!H116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 8845.14742320017,
+  "source": "PL!I116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 9430.20480255591,
+  "source": "PL!J116"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.413207397412493,
+  "source": "PL!C13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.449260431231143,
+  "source": "PL!D13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.481749749284544,
+  "source": "PL!E13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.466056502300736,
+  "source": "PL!F13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.471060960092534,
+  "source": "PL!G13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.475855339050019,
+  "source": "PL!H13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.480434123685894,
+  "source": "PL!I13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.484798052146348,
+  "source": "PL!J13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": 3569.0,
+  "source": "PL!C17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 4166.0,
+  "source": "PL!D17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 4798.44262425,
+  "source": "PL!E17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 4859.92737508735,
+  "source": "PL!F17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 5218.38912235248,
+  "source": "PL!G17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 5595.06383179353,
+  "source": "PL!H17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 5991.60709124768,
+  "source": "PL!I17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2031",
+  "value": 6409.65984166633,
+  "source": "PL!J17"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2024A",
+  "value": 11.4427701186278,
+  "source": "PL!C19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2025A",
+  "value": 13.6545394952475,
+  "source": "PL!D19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2026",
+  "value": 16.3601862401978,
+  "source": "PL!E19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2027",
+  "value": 17.0822857391972,
+  "source": "PL!F19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2028",
+  "value": 18.9095384563266,
+  "source": "PL!G19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2029",
+  "value": 20.9015156582028,
+  "source": "PL!H19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2030",
+  "value": 23.0751390132626,
+  "source": "PL!I19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2031",
+  "value": 25.4486206506255,
+  "source": "PL!J19"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2024A",
+  "value": 4370.0,
+  "source": "PL!C25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2025A",
+  "value": 4724.0,
+  "source": "PL!D25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2026",
+  "value": 5134.61,
+  "source": "PL!E25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2027",
+  "value": 5417.01355,
+  "source": "PL!F25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2028",
+  "value": 5714.94929525,
+  "source": "PL!G25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2029",
+  "value": 6029.27150648875,
+  "source": "PL!H25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2030",
+  "value": 6360.88143934563,
+  "source": "PL!I25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Ratings FY2031",
+  "value": 6710.72991850964,
+  "source": "PL!J25"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2024A",
+  "value": 1628.0,
+  "source": "PL!C26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2025A",
+  "value": 1850.0,
+  "source": "PL!D26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2026",
+  "value": 2163.76,
+  "source": "PL!E26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2027",
+  "value": 2336.8608,
+  "source": "PL!F26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2028",
+  "value": 2523.809664,
+  "source": "PL!G26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2029",
+  "value": 2725.71443712,
+  "source": "PL!H26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2030",
+  "value": 2943.7715920896,
+  "source": "PL!I26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Indices FY2031",
+  "value": 3179.27331945677,
+  "source": "PL!J26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2024A",
+  "value": 2142.0,
+  "source": "PL!C27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2025A",
+  "value": 2525.0,
+  "source": "PL!D27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2026",
+  "value": 2643.015,
+  "source": "PL!E27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2027",
+  "value": 2772.51695340469,
+  "source": "PL!F27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2028",
+  "value": 2905.19913121491,
+  "source": "PL!G27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2029",
+  "value": 3041.90938633115,
+  "source": "PL!H27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2030",
+  "value": 3183.35124389632,
+  "source": "PL!I27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Energy FY2031",
+  "value": 3330.123331458,
+  "source": "PL!J27"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2024A",
+  "value": 4645.0,
+  "source": "PL!C28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2025A",
+  "value": 4690.0,
+  "source": "PL!D28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2026",
+  "value": 4988.495,
+  "source": "PL!E28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2027",
+  "value": 5278.5136280625,
+  "source": "PL!F28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2028",
+  "value": 5573.3384086159,
+  "source": "PL!G28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2029",
+  "value": 5875.72058064265,
+  "source": "PL!H28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2030",
+  "value": 6187.93338354123,
+  "source": "PL!I28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "Market Intelligence FY2031",
+  "value": 6511.88878260067,
+  "source": "PL!J28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2024A",
+  "value": -186.0,
+  "source": "PL!C29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2025A",
+  "value": -200.0,
+  "source": "PL!D29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2026",
+  "value": -212.0,
+  "source": "PL!E29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2027",
+  "value": -224.429650026834,
+  "source": "PL!F29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2028",
+  "value": -237.385610286947,
+  "source": "PL!G29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2029",
+  "value": -250.951145930272,
+  "source": "PL!H29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2030",
+  "value": -265.198314755994,
+  "source": "PL!I29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖6",
+  "label": "分部間沖銷 FY2031",
+  "value": -280.194617998756,
+  "source": "PL!J29"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 12599.0,
+  "source": "PL!C72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 13589.0,
+  "source": "PL!D72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 14717.88,
+  "source": "PL!E72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 15682.5550977175,
+  "source": "PL!F72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 16683.5285751769,
+  "source": "PL!G72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 17728.5496084958,
+  "source": "PL!H72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 18824.6221988636,
+  "source": "PL!I72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 19978.1923113419,
+  "source": "PL!J72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 21195.3289950906,
+  "source": "PL!K72"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 12599.0,
+  "source": "PL!C138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 13589.0,
+  "source": "PL!D138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 14717.88,
+  "source": "PL!E138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 15394.7566696275,
+  "source": "PL!F138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 16103.8764926049,
+  "source": "PL!G138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 16848.2465467624,
+  "source": "PL!H138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 17630.7745996045,
+  "source": "PL!I138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 18454.3412728147,
+  "source": "PL!J138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 19321.8593293019,
+  "source": "PL!K138"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "營收（US$M）；公司指引：營收成長 7.4%–8.4%（以 FY2025 持續經營 13,589 計） 模型",
+  "value": 14717.88,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "營收（US$M）；公司指引：營收成長 7.4%–8.4%（以 FY2025 持續經營 13,589 計） 對照",
+  "value": 14595.0,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "營收（US$M）；公司指引：營收成長 7.4%–8.4%（以 FY2025 持續經營 13,589 計） 對照上緣",
+  "value": 14730.0,
+  "source": "Recon!D4"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "營收（US$M）；公司指引：營收成長 7.4%–8.4%（以 FY2025 持續經營 13,589 計） 說明",
+  "value": "指引為 Interested-party；模型 FY2026 為前三季實績＋Q4 分部假設，不向指引收斂",
+  "source": "Recon!F4"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "調整後營業利益率：指引較 FY2025 擴大 75–100bp（FY2025 重編 6,975÷13,589＝51.3%） 模型",
+  "value": 0.5229241575553,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "調整後營業利益率：指引較 FY2025 擴大 75–100bp（FY2025 重編 6,975÷13,589＝51.3%） 對照",
+  "value": 0.520782802266539,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "調整後營業利益率：指引較 FY2025 擴大 75–100bp（FY2025 重編 6,975÷13,589＝51.3%） 對照上緣",
+  "value": 0.523282802266539,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "調整後營業利益率：指引較 FY2025 擴大 75–100bp（FY2025 重編 6,975÷13,589＝51.3%） 說明",
+  "value": "FY2025 含 OSTTRA 權益法收益 69（指引另列不含 OSTTRA 擴大 125–150bp）",
+  "source": "Recon!F5"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "公司未分配費用（調整後；US$M）：指引 160–170 模型",
+  "value": 163.0,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "公司未分配費用（調整後；US$M）：指引 160–170 對照",
+  "value": 160.0,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "公司未分配費用（調整後；US$M）：指引 160–170 對照上緣",
+  "value": 170.0,
+  "source": "Recon!D6"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "公司未分配費用（調整後；US$M）：指引 160–170 說明",
+  "value": "模型為前三季實績 113＋Q4 假設 50",
+  "source": "Recon!F6"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "收購相關攤銷（US$M）：指引約 800 模型",
+  "value": 798.0,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "收購相關攤銷（US$M）：指引約 800 對照",
+  "value": 800.0,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "收購相關攤銷（US$M）：指引約 800 對照上緣",
+  "value": 800.0,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "業外淨額（US$M）：GAAP 淨利息指引 380–390（另有其他收益） 模型",
+  "value": -375.0,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "業外淨額（US$M）：GAAP 淨利息指引 380–390（另有其他收益） 對照",
+  "value": -390.0,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "業外淨額（US$M）：GAAP 淨利息指引 380–390（另有其他收益） 對照上緣",
+  "value": -380.0,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "業外淨額（US$M）：GAAP 淨利息指引 380–390（另有其他收益） 說明",
+  "value": "模型含 9M 其他收益 +10",
+  "source": "Recon!F8"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "資本支出（US$M）：指引 155–165 模型",
+  "value": 161.89668,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "資本支出（US$M）：指引 155–165 對照",
+  "value": 155.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "資本支出（US$M）：指引 155–165 對照上緣",
+  "value": 165.0,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "資本支出（US$M）：指引 155–165 說明",
+  "value": "模型以比例 capex_pct × 營收",
+  "source": "Recon!F9"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "GAAP 稀釋 EPS（持續經營）：指引 16.25–16.50 模型",
+  "value": 16.3601862401978,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "GAAP 稀釋 EPS（持續經營）：指引 16.25–16.50 對照",
+  "value": 16.25,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "GAAP 稀釋 EPS（持續經營）：指引 16.25–16.50 對照上緣",
+  "value": 16.5,
+  "source": "Recon!D10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "GAAP 稀釋 EPS（持續經營）：指引 16.25–16.50 說明",
+  "value": "模型 FY2026 股數為加權稀釋假設 sh26；稅率 22.5%",
+  "source": "Recon!F10"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "賣方平均目標價：533.14（24 位分析師，共識評等 Strong Buy；StockAnalysis 統計頁，2026-12-11 價格日） 模型",
+  "value": 367.783263577284,
+  "source": "Recon!B13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "賣方平均目標價：533.14（24 位分析師，共識評等 Strong Buy；StockAnalysis 統計頁，2026-12-11 價格日） 對照",
+  "value": 533.14,
+  "source": "Recon!E13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "賣方平均目標價：533.14（24 位分析師，共識評等 Strong Buy；StockAnalysis 統計頁，2026-12-11 價格日） 說明",
+  "value": "Interested-party；FY2027 營收與 EPS 共識未取得（頁面只列 3 年成長預估：營收 3.08%、EPS 8.31%，口徑可能含 Mobility，不採）",
+  "source": "Recon!F13"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "相對倍數 rel_mult（乘在同業中位 P／S 上） 模型",
+  "value": 1.08657331146841,
+  "source": "Recon!B31"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "相對倍數 rel_mult（乘在同業中位 P／S 上） 對照",
+  "value": 1.48733327872823,
+  "source": "Recon!C31"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "Ratings 分部 FY2027 起營收年成長率 模型",
+  "value": 0.055,
+  "source": "Recon!B32"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表8",
+  "label": "Ratings 分部 FY2027 起營收年成長率 對照",
+  "value": 0.223699170910439,
+  "source": "Recon!C32"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 76.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "待判斷",
+  "label": "終值 NOPAT 加回稅後收購攤銷時的加權目標價",
+  "value": 373.873549288947,
+  "source": "Val!B111"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "待判斷",
+  "label": "RONIC＝WACC＋2 點的加權目標價（Sens）",
+  "value": 375.03667738643,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "待判斷",
+  "label": "終值替代法的加權目標價（Sens）",
+  "value": 420.944115642393,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "待判斷",
+  "label": "FY2032E 收購相關無形資產攤銷（情境 B）",
+  "value": 664.711659933342,
+  "source": "PL!K114"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "待判斷",
+  "label": "相對倍數 rel_mult（歷史 PS 讀數）",
+  "value": 1.08657331146841,
+  "source": "In!E28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "待判斷",
+  "label": "相對倍數敏感度高端（歷史 PS 序列最大值）",
+  "value": 1.603515625,
+  "source": "In!F28"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "理由",
+  "label": "FY2026E 營收（情境 B）",
+  "value": 14717.88,
+  "source": "PL!E6"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "理由",
+  "label": "FY2026E 營收年增率（情境 B）",
+  "value": 0.0830730738096992,
+  "source": "PL!E7"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "理由",
+  "label": "FY2027E 營收年增率（情境 B）",
+  "value": 0.0586086638456322,
+  "source": "PL!F7"
+ },
+ {
+  "page": "S&P Global",
+  "fig": "理由",
+  "label": "Ratings＋Indices 占分部調整後營業利益 FY2032E（情境 B）",
+  "value": 0.642346935222662,
+  "source": "Val!D103"
+ }
+]
