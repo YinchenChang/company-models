@@ -6,7 +6,7 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "42／42 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "44／44 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
   "extract_date": "2026-12-21"
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "42／42",
+   "v": "44／44",
    "s": "個股模型現行成品"
   },
   {
@@ -80,7 +80,7 @@
     "CNT"
    ],
    "n_cov": 29,
-   "n_model": 13
+   "n_model": 15
   },
   {
    "code": "S5",
@@ -753,7 +753,7 @@
      "tk": "BABA-EC",
      "name": "阿里巴巴（淘天）",
      "short": "阿里巴巴",
-     "map_owner": "跨圖（主圖：AI 算力地圖；模型權威 AI供應鏈）",
+     "map_owner": "主圖：AI 軟體地圖",
      "score": 92
     },
     {
@@ -1071,13 +1071,13 @@
    "sub_name": "電商、旅遊與本地服務平台",
    "imp": 1,
    "posn": 1,
-   "basis": "中國電商龍頭；整家公司模型預設在 AI供應鏈（第 3(b) 條）",
+   "basis": "中國電商龍頭；整家公司模型在本圖（software_ai/alibaba）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 92,
    "rank_all": 5,
    "rank_sub": 1,
-   "map_owner": "跨圖（主圖：AI 算力地圖；模型權威 AI供應鏈）"
+   "map_owner": "主圖：AI 軟體地圖"
   },
   {
    "tk": "ACN",
@@ -9284,6 +9284,316 @@
      "KUAISHOU"
     ]
    }
+  },
+  "BABA-EC": {
+   "tk": "BABA-EC",
+   "score": 92,
+   "rank_all": 5,
+   "folder": "alibaba",
+   "name": "阿里巴巴",
+   "sub": "ECM",
+   "sub_name": "電商、旅遊與本地服務平台",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 81.45,
+    "cell": "Val!B9",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 255.544538318563,
+    "cell": "Val!B6",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 83.1123950855499,
+    "cell": "Val!B7",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 169.328466702057,
+    "cell": "Val!B8",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 1.07892531248688,
+    "cell": "Val!B11",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "收支不足",
+    "cell": "Val!B17",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     232.369477494494,
+     166.299743250247,
+     112.344902813239
+    ],
+    "cells": [
+     "Val!B99",
+     "Val!B100",
+     "Val!B101"
+    ],
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 277.801142723644,
+    "cell": "Recon!B40",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     305764.437771132,
+     124530.186200031,
+     -6354.76324676452
+    ],
+    "cells": [
+     "Val!B107",
+     "Val!C107",
+     "Val!D107"
+    ],
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（EBITA 層：AI 雲 EBITA＋AI 實驗室與應用 EBITA）FY2033E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A76",
+    "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：非現金股份薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜近四季非現金股份薪酬 ÷ 營收（Q 頁）｜EBIT（DCF）＝經調整 EBITA − 非現金股份薪酬；低於 15%，G13 延伸期收斂不適用"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_阿里巴巴個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": -72015.6249571472,
+     "cell": "Val!B15",
+     "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2027–FY2031）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "不通過",
+     "cell": "Val!B16",
+     "file": "software_ai/alibaba/dist/20261221_阿里巴巴個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "入不敷出",
+    "derived": false
+   },
+   "link": "models/alibaba.html",
+   "read": {
+    "name": "阿里巴巴 Alibaba",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/alibaba.html",
+    "url": "../stocks/alibaba.html"
+   },
+   "tier": "收支不足",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/alibaba.json",
+    "generated": "2026-11-30",
+    "ps_reading": 0.6343424761782265,
+    "psg_reading": 1.0887344549975757,
+    "geo_base": 0.8310418221026629,
+    "divergence": 0.7163196473251494,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 15,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "PDD",
+     "JD",
+     "MEITUAN",
+     "TENCENT",
+     "BIDU",
+     "AMZN"
+    ]
+   }
+  },
+  "PDD": {
+   "tk": "PDD",
+   "score": 83.3,
+   "rank_all": 24,
+   "folder": "pdd",
+   "name": "拼多多",
+   "sub": "ECM",
+   "sub_name": "電商、旅遊與本地服務平台",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 87.510002,
+    "cell": "Val!B9",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 224.443252903248,
+    "cell": "Val!B6",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 40.4677648697299,
+    "cell": "Val!B7",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 132.455508886489,
+    "cell": "Val!B8",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.513604226480179,
+    "cell": "Val!B11",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B17",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     162.242934156751,
+     135.462474411787,
+     96.6541525656304
+    ],
+    "cells": [
+     "Val!B99",
+     "Val!B100",
+     "Val!B101"
+    ],
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 237.249943527077,
+    "cell": "Recon!B42",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     6783.96448920681,
+     -6672.97123060842,
+     -22909.9650204342
+    ],
+    "cells": [
+     "Val!B107",
+     "Val!C107",
+     "Val!D107"
+    ],
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A99",
+    "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用（未分配項目）；Recon 並列加回讀數（G4 第 2 條）"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_拼多多個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 441549.147092839,
+     "cell": "Val!B15",
+     "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/pdd/dist/20261221_拼多多個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/pdd.html",
+   "read": {
+    "name": "PDD Holdings 拼多多（含 Temu）",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/pdd.html",
+    "url": "../stocks/pdd.html"
+   },
+   "tier": "強力買進",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/pdd.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.4508546909856772,
+    "psg_reading": 0.4146463947184771,
+    "geo_base": 0.7756234053183292,
+    "divergence": 0.7142054285003718,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "BABA",
+     "JD",
+     "MEITUAN",
+     "KUAISHOU",
+     "SE",
+     "MELI"
+    ]
+   }
   }
  },
  "profiles": {
@@ -11034,6 +11344,84 @@
    },
    "missing": []
   },
+  "BABA-EC": {
+   "meta": {
+    "ticker": "BABA-EC",
+    "name": "阿里巴巴",
+    "name_full": "阿里巴巴集團（Alibaba Group Holding）",
+    "listing": "香港交易所｜9988；NYSE｜BABA（1 ADS＝8 股）",
+    "hq": "中國杭州<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1999<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "本專案未查",
+    "fiscal_year_end": "3 月底",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "同時是中國最大的電商平台之一（淘寶、天貓）與中國最大的公有雲（阿里雲＋平頭哥晶片），靠商家的廣告與佣金（客戶管理收入）、雲端與 AI 算力服務賺錢；爭點是 AI 雲的收入成長能否撐起大幅拉高的資本支出，以及電商本業利潤率能否隨即時零售減虧回升<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/alibaba/data/research_alibaba.md (1)\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>中國電商：淘寶、天貓向商家收廣告與佣金（客戶管理收入），另有直營、物流等收入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>中國即時零售：淘寶閃購、盒馬等 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (1)(5)\">30</span> 分鐘到家的零售，2025 年起與美團、京東打補貼戰。</li><li>國際電商與批發：AliExpress、Trendyol、Lazada、Daraz；<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (1)，Verified\">1688</span>、Alibaba.com。</li><li>AI 雲與算力服務：阿里雲對外出租運算、儲存與 AI 模型服務（MaaS）；自研晶片（平頭哥）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (1)(4)\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 實驗室與應用：通義千問模型、千問 App、QwenWork，目前虧損<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2026（2025-04～2026-03）合併營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_alibaba.csv，Verified\">1,023,670M</span>。公司 FY27Q1 起改報新分部，只重編前一年同季，所以下表用最新一季（FY27Q2＝2026-09 季）。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>阿里巴巴電商集團</td><td>中國電商、即時零售、國際電商、批發</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；占比＝197,237÷271,519，換算\">72.6%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；占比＝197,237÷271,519，換算\">197,237M</span>）</td><td>FY27Q2</td></tr><tr><td>其中中國電商</td><td>淘寶、天貓客戶管理收入＋直營、物流</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">36.3%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">98,497M</span>，年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">5.3%</span>）</td><td>FY27Q2</td></tr><tr><td>其中中國即時零售</td><td>淘寶閃購、盒馬</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">21.6%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">58,757M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">22.1%</span>）</td><td>FY27Q2</td></tr><tr><td>AI 雲與算力服務</td><td>阿里雲</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">22.5%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">60,973M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">52.8%</span>）</td><td>FY27Q2</td></tr><tr><td>AI 實驗室與應用</td><td>千問模型與 App</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">1.6%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)；換算\">4,435M</span>）</td><td>FY27Q2</td></tr><tr><td>合計</td><td>US GAAP 合併（含其他、分部間抵銷）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (3)\">100%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (3)\">271,519M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (3)\">9.6%</span>）</td><td>FY27Q2</td></tr></tbody></table></div><ul><li>AI 雲經調整 EBITA 利益率 FY27Q2 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)(4)；KPI 為 Interested-party\">14.5%</span>；AI 相關產品收入 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)(4)；KPI 為 Interested-party\">17,918M</span>，對外經常性收入年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)(4)；KPI 為 Interested-party\">67%</span>。</li><li>電商集團經調整 EBITA 利益率：補貼高峰 FY26Q2 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (5)，Derived\">5.9%</span> → FY27Q2 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (5)，Derived\">19.7%</span>。</li><li>資本支出：FY27 上半年購置物業及設備 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (3)\">118,155M</span>（上年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (3)\">70,177M</span>）；公司定義自由現金流 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (3)\">79,142M</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖把阿里巴巴歸在電商與本地服務平台次產業（ECM），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py BABA-EC 列，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py BABA-EC 列，判斷\">1</span>，AI 方向「分歧」：電商可能被第三方 AI 代理繞過，雲端則是 AI 的直接受益者。</li><li>整家公司模型在本圖（software_ai/alibaba），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>雲端的限制：出口管制限制先進 GPU 取得，管理層稱 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Interested-party\">20 GW</span> 算力目標可能因此下修。</li><li>電商的壓力：中國電商營收年減，即時零售補貼仍在燒錢；即時零售單獨虧損未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (5)(8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：2026-08 配售 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Verified\">710</span> 百萬股、每股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Verified\">112.70 港元</span>、總額約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Verified\">80</span> 十億港元，用於 AI 基礎設施；三年 AI 與雲基礎設施投資計畫 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Interested-party\">380</span> 十億，公司稱將超過。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>拼多多（PDD）</td><td>中國電商</td><td>本圖另列（PDD 列，個股模型 software_ai/pdd）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：companies.d/alibaba.json\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>京東（JD）</td><td>中國電商、即時零售</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：companies.d/alibaba.json\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>美團（3690）</td><td>即時零售與本地生活</td><td>本圖另列（個股模型 software_ai/meituan）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：companies.d/alibaba.json\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>騰訊、百度</td><td>中國雲與 AI 平台</td><td>騰訊本圖另列；百度在實體 AI 地圖<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：companies.d/alibaba.json\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Amazon</td><td>電商＋大型雲（唯一同構公司）</td><td>整家公司模型在 AI供應鏈<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (7)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>同業名單在看估值結果前定好：只用電商同業會低估雲的倍數，只用雲同業會高估電商的倍數<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (7)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；電商客戶為大量商家與消費者，雲端客戶未揭露名單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>平台型業務，公司不列客戶清單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (9) 查過的來源\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補港交所權益披露）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11｜FY27Q2 財報：營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)(3)\">271,519M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)(3)\">9.6%</span>），AI 雲營收 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (2)(3)\">52.8%</span>，資本支出仍高</li><li>2026-11｜FY27Q2 電話會議：明年雲收入成長 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)(5)，Interested-party\">30%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)(5)，Interested-party\">45%</span>、2030 年對外雲收入 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)(5)，Interested-party\">1,000 億</span>美元；即時零售明年虧損減半、FY2029 轉盈；自由現金流 2028 下半年轉正</li><li>2026-08｜配售 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Verified\">710</span> 百萬股、約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Verified\">80</span> 十億港元，用於 AI 基礎設施</li><li>2026-05｜公司稱三年 AI 與雲投資將超過 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)，Interested-party：The Standard\">380</span> 十億</li></ul>",
+    "需要觀察的事項": "<ul><li>雲端資本支出占雲營收｜模型最敏感的營運輸入，決定收支關卡是否通過<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/alibaba/README.md 結果\" aria-label=\"出處\">ⓘ</sup>｜FY27Q3 財報（約 2027-02）</li><li>AI 雲營收成長與利益率｜雲收入要長得比折舊快，雲端利益率才會升<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/alibaba/README.md 命題\" aria-label=\"出處\">ⓘ</sup>｜同上</li><li>即時零售減虧｜電商集團利益率能否維持<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (5)\" aria-label=\"出處\">ⓘ</sup>｜同上</li><li>出口管制｜限制先進 GPU 與算力目標<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_alibaba.md (4)\" aria-label=\"出處\">ⓘ</sup>｜政策公告時</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/alibaba/data/research_alibaba.md`；`software_ai/alibaba/data/facts_alibaba.csv`；`software_ai/alibaba/README.md`；`software_ai/data/relmult_hist/companies.d/alibaba.json`；`software_ai/map/build_position.py`</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm\" target=\"_blank\" rel=\"noopener\">阿里巴巴 FY27Q2 業績公告（SEC 6-K 附件 99.1）</a></li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證",
+     "本專案：software_ai/alibaba/data/research_alibaba.md (1)"
+    ],
+    "公司在做什麼": [
+     "本專案：research_alibaba.md (2)，Verified",
+     "本專案：research_alibaba.md (1)(5)",
+     "本專案：research_alibaba.md (1)，Verified",
+     "本專案：research_alibaba.md (1)(4)",
+     "本專案：research_alibaba.md (2)"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_alibaba.csv，Verified",
+     "本專案：research_alibaba.md (2)；占比＝197,237÷271,519，換算",
+     "本專案：research_alibaba.md (2)；換算",
+     "本專案：research_alibaba.md (3)",
+     "本專案：research_alibaba.md (2)(4)；KPI 為 Interested-party",
+     "本專案：research_alibaba.md (5)，Derived"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py BABA-EC 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：research_alibaba.md (4)，Interested-party",
+     "本專案：research_alibaba.md (5)(8)"
+    ],
+    "管理層與經營風格": [
+     "本專案：research_alibaba.md (4)，Verified",
+     "本專案：research_alibaba.md (4)，Interested-party"
+    ],
+    "同業與競爭態勢": [
+     "本專案：companies.d/alibaba.json",
+     "本專案：research_alibaba.md (7)"
+    ],
+    "主要客戶": [
+     "本專案：research_alibaba.md (8)",
+     "本專案：research_alibaba.md (9) 查過的來源"
+    ],
+    "近期重大事件": [
+     "本專案：research_alibaba.md (2)(3)",
+     "本專案：research_alibaba.md (4)(5)，Interested-party",
+     "本專案：research_alibaba.md (4)，Verified",
+     "本專案：research_alibaba.md (4)，Interested-party：The Standard"
+    ],
+    "需要觀察的事項": [
+     "本專案：software_ai/alibaba/README.md 結果",
+     "本專案：software_ai/alibaba/README.md 命題",
+     "本專案：research_alibaba.md (5)",
+     "本專案：research_alibaba.md (4)"
+    ]
+   },
+   "missing": []
+  },
   "CRM": {
    "meta": {
     "ticker": "CRM",
@@ -12098,6 +12486,81 @@
    },
    "missing": []
   },
+  "PDD": {
+   "meta": {
+    "ticker": "PDD",
+    "name": "拼多多",
+    "name_full": "PDD Holdings（拼多多、Temu）",
+    "listing": "Nasdaq｜PDD（1 ADS＝4 股）",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "中國第二大電商（拼多多主站）加上跨境電商 Temu，靠商家的線上行銷服務（廣告）與交易服務（抽成）賺錢；爭點是國內主站的廣告變現與 Temu 的獲利能否維持<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/pdd/README.md 命題；data/research_pdd.md (1)\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>拼多多主站：以低價與拼團起家的中國電商，主要收入是商家買的廣告位（線上行銷服務）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (1)\" aria-label=\"出處\">ⓘ</sup>。</li><li>Temu：跨境電商，把中國商品直接賣到美國、歐洲等地；收入主要落在交易服務（20-F 收入認列說明，公司未給比例）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (1)\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司只有單一營運分部，收入只按類型揭露；國內主站與 Temu 的拆分是本專案的推估<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (2)，Assumed\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI：20-F 與電話會議沒有 AI 資本支出、GPU 或 AI 工具消耗的金額<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 合併營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_pdd.csv，Verified\">431,846M</span>。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>線上行銷服務及其他</td><td>商家廣告，國內主站為主</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_pdd.csv；占比＝217,783÷431,846，換算\">50.4%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_pdd.csv；占比＝217,783÷431,846，換算\">217,783M</span>）</td><td>FY2025</td></tr><tr><td>交易服務</td><td>國內抽成＋Temu 跨境</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_pdd.csv；換算\">49.6%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_pdd.csv；換算\">214,063M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>US GAAP 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_pdd.csv\">100%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_pdd.csv\">431,846M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>3Q26 營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)，Verified\">108,341M</span>：線上行銷服務年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)，Verified\">12.1%</span>、交易服務年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)，Verified\">11.7%</span>；經營利潤 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)，Verified\">31,164M</span>。</li><li>經營利潤 FY2023／FY2024／FY2025 為 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)\">58,699M</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)\">108,423M</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)\">94,624M</span>。</li><li>本專案推估國內主站經營利潤率 FY2025 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/pdd/README.md 命題\">35%</span>、9M26 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/pdd/README.md 命題\">37%</span>（合併數 Verified，拆分 Assumed）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在電商與本地服務平台次產業（ECM），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py PDD 列，判斷；pdd/README.md 命題\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py PDD 列，判斷；pdd/README.md 命題\">2</span>，AI 方向「分歧」：第三方 AI 代理比價下單可能繞過推薦流量與廣告位，AI 投放工具也可能讓廣告更有效。</li><li>個股模型在本圖（software_ai/pdd），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>非 AI 的承重項：國內商家扶持與競爭，以及 Temu 面對美國取消小額豁免、歐盟每件 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (1)\">3</span> 歐元（2026-07-01 起）與 DSA 調查。</li><li>資產負債（2026-09-30）：現金及約當現金 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (6)，Verified\">125,518M</span>、短期投資 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (6)，Verified\">329,862M</span>，無有息負債。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。上市以來未派息、未回購<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/pdd/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。</li><li>管理層稱國內「no platform is pulling back」、仍在策略投資期<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (4)，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>阿里巴巴</td><td>中國綜合電商</td><td>本圖另列（BABA-EC 列，個股模型 software_ai/alibaba）；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (8)\">1.31 倍</span></td></tr><tr><td>京東</td><td>中國綜合電商</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (8)\">0.18 倍</span></td></tr><tr><td>美團、快手</td><td>即時零售與直播電商</td><td>本圖另列；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (8)\">0.88</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (8)\">0.56 倍</span></td></tr><tr><td>Sea、MercadoLibre</td><td>東南亞與拉美電商（Temu 的海外競爭者）</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (8)\">1.51</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (8)\">1.92 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (8)，Derived\">1.09 倍</span>（2026-12-18 現價口徑）。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；客戶為大量商家與消費者。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>平台型業務，公司不列客戶清單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (9)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補 20-F 主要股東表）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11｜3Q26 財報：交易服務年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)，Verified\">11.7%</span>、線上行銷服務年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)，Verified\">12.1%</span>，銷售及行銷費用年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)，Verified\">16.6%</span></li><li>2026-11-24｜股東會出席 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (6)\">5,675.3</span> 百萬票（總表決權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (6)\">99.7%</span>）</li><li>2026-07-01｜歐盟對小額包裹每件收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (1)\">3</span> 歐元起實施</li><li>2026-05-29｜華泰證券估 Temu FY2026E GMV RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (4)，Interested-party\">593,703M</span>（賣方估計，公司不揭露）</li></ul>",
+    "需要觀察的事項": "<ul><li>國內主站利潤率路徑｜模型首要承重變數<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/pdd/README.md 結果\" aria-label=\"出處\">ⓘ</sup>｜4Q26 財報（約 2027-03）</li><li>交易服務成長｜Temu 受關稅與小額豁免影響的主要可見指標<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (3)(4)\" aria-label=\"出處\">ⓘ</sup>｜同上</li><li>類現金的處置｜公司未派息、未回購，市場是否全額計入現金<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/pdd/README.md 待判斷\" aria-label=\"出處\">ⓘ</sup>｜公司公布資本配置時</li><li>第三方 AI 代理下單占比｜AI 侵蝕的直接量，目前沒有揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_pdd.md (9)\" aria-label=\"出處\">ⓘ</sup>｜公司或代理平台揭露時</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/pdd/data/research_pdd.md`；`software_ai/pdd/data/facts_pdd.csv`；`software_ai/pdd/README.md`；`software_ai/data/relmult_hist/companies.d/pdd.json`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/pdd/README.md 命題；data/research_pdd.md (1)"
+    ],
+    "公司在做什麼": [
+     "本專案：research_pdd.md (1)",
+     "本專案：research_pdd.md (2)，Assumed",
+     "本專案：research_pdd.md (5)"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_pdd.csv，Verified",
+     "本專案：facts_pdd.csv；占比＝217,783÷431,846，換算",
+     "本專案：facts_pdd.csv；換算",
+     "本專案：facts_pdd.csv",
+     "本專案：research_pdd.md (3)，Verified",
+     "本專案：research_pdd.md (3)",
+     "本專案：software_ai/pdd/README.md 命題"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py PDD 列，判斷；pdd/README.md 命題",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：research_pdd.md (1)",
+     "本專案：research_pdd.md (6)，Verified"
+    ],
+    "管理層與經營風格": [
+     "本專案：software_ai/pdd/README.md 命題",
+     "本專案：research_pdd.md (4)，Interested-party"
+    ],
+    "同業與競爭態勢": [
+     "本專案：research_pdd.md (8)",
+     "本專案：research_pdd.md (8)，Derived"
+    ],
+    "主要客戶": [
+     "本專案：research_pdd.md (9)"
+    ],
+    "近期重大事件": [
+     "本專案：research_pdd.md (3)，Verified",
+     "本專案：research_pdd.md (6)",
+     "本專案：research_pdd.md (1)",
+     "本專案：research_pdd.md (4)，Interested-party"
+    ],
+    "需要觀察的事項": [
+     "本專案：software_ai/pdd/README.md 結果",
+     "本專案：research_pdd.md (3)(4)",
+     "本專案：software_ai/pdd/README.md 待判斷",
+     "本專案：research_pdd.md (9)"
+    ]
+   },
+   "missing": []
+  },
   "PLTR": {
    "meta": {
     "ticker": "PLTR",
@@ -13031,6 +13494,8 @@
   "035720",
   "1024.HK",
   "OMC",
+  "BABA-EC",
+  "PDD",
   "3690",
   "7974",
   "0700-GAM",
@@ -13913,7 +14378,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -13925,7 +14390,7 @@
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，42 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，44 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,

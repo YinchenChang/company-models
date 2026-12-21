@@ -85,3 +85,4 @@ BIDU,BIDU,USD,62.150002,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.
 002475,002475.SZ,CNY,49.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/002475.SZ/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 6752,6752.T,JPY,2949.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/6752.T/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 UBER,UBER,USD,59.830002,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/UBER/history/；每週換價 tools/physical_px，2026-12-19 抓取）
+QCOM,QCOM,USD,168.850006,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/QCOM/history/；markets/prices/closes_latest.csv 同日收盤，2026-12-21 跨圖接入補列；之後每週換價 tools/physical_px）
