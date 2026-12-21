@@ -1,0 +1,45 @@
+{
+ "company": "美圖公司",
+ "ticker": "1357",
+ "model_sheet": "PL",
+ "note": "公司未揭露 IFRS 8 多分部（單一經營分部），年報與中期公告按收入類型分列：影像與設計產品（訂閱為主，含生活場景應用美圖秀秀、美顏相機、Wink 等，與生產力應用開拍、美圖設計室、RoboNeo 等）、廣告、其他；美妝供應鏈（美圖美妝）業務 2026 年起列終止經營，FY2024、FY2025 為重列數。模型以收入類型為分部：影像與設計產品＝兩類應用各自 平均付費用戶 x 年 ARPPU（PL 頁訂閱恆等式為零）。金額百萬人民幣。",
+ "official_segments": [
+  {
+   "name": "影像與設計產品",
+   "label": "影像與設計產品收入",
+   "period": "FY2025",
+   "value": 2954.033,
+   "unit": "百萬人民幣",
+   "source": "美圖公司 2025 年度業績公告（2026-03-27，收入分類）；data/facts_meitu.csv",
+   "url": "https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf"
+  },
+  {
+   "name": "廣告",
+   "label": "廣告收入",
+   "period": "FY2025",
+   "value": 842.595,
+   "unit": "百萬人民幣",
+   "source": "美圖公司 2025 年度業績公告（2026-03-27，收入分類）；data/facts_meitu.csv",
+   "url": "https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf"
+  },
+  {
+   "name": "其他",
+   "label": "其他收入",
+   "period": "FY2025",
+   "value": 62.110,
+   "unit": "百萬人民幣",
+   "source": "美圖公司 2025 年度業績公告（2026-03-27，收入分類）；data/facts_meitu.csv",
+   "url": "https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 3858.738,
+  "check": "影像與設計產品＋廣告＋其他－合併營收：FY2025 2,954.033＋842.595＋62.110＝3,858.738，差 0；1H26 1,769.111＋414.656＋29.072＝2,212.839，差 0。百萬人民幣"
+ },
+ "sublines": [{"parent": "影像與設計產品", "labels": ["生活場景應用收入（平均付費用戶 x ARPPU）", "生產力應用收入（AI 原生；平均付費用戶 x ARPPU）"]}],
+ "check_labels": [
+  "檢查：營收類型合計 − 合併營收",
+  "檢查：影像與設計收入 − 兩類應用收入合計"
+ ]
+}

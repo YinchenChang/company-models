@@ -90,6 +90,7 @@ FX_CONV = {
     "KUAISHOU": ("HKD", "CNY"),
     "TENCENT":  ("HKD", "CNY"),
     "MEITUAN":  ("HKD", "CNY"),   # 2026-12-19 新增（美團與其同業）
+    "MEITU":    ("HKD", "CNY"),   # 2026-12-21 新增（美圖公司；半年報）
     "BABA":     ("USD", "CNY"),
     "PDD":      ("USD", "CNY"),
     "JD":       ("USD", "CNY"),
