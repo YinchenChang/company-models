@@ -6689,6 +6689,164 @@
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
+ "APH": {
+  "model": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx",
+  "v2": true,
+  "tp": {
+   "value": 48.0290261497713,
+   "cell": "Val!B46",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "tp_dcf": {
+   "value": 32.3957689909168,
+   "cell": "Val!B25",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "tp_comp": {
+   "value": 63.6622833086259,
+   "cell": "Val!B36",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "tp_cons": {
+   "value": 105.79,
+   "cell": "Val!B47",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "up": {
+   "value": -0.389099133175129,
+   "cell": "Val!B48",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "up_comp": {
+   "value": -0.190253328559834,
+   "cell": "Val!B49",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "tp_comp_adj": {
+   "value": 63.6622833086259,
+   "cell": "Val!B43",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "rec": {
+   "value": "放空",
+   "cell": "Val!B51",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "dcf_A": {
+   "value": 38.5433776589933,
+   "cell": "Val!B22",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "dcf_C": {
+   "value": 25.7970263755302,
+   "cell": "Val!D22",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "model_px": {
+   "value": 78.62,
+   "cell": "Val!B52",
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx",
+   "date": "2026-12-18"
+  },
+  "cash": {
+   "basis": "淨利",
+   "label": "PL 頁各情境模型年度淨利（不含實績）",
+   "values": [
+    [
+     "FY2027E",
+     9.38253287781709,
+     "PL!E89"
+    ],
+    [
+     "FY2028E",
+     10.2813921854413,
+     "PL!F89"
+    ],
+    [
+     "FY2029E",
+     10.3673253934934,
+     "PL!G89"
+    ],
+    [
+     "FY2030E",
+     11.0429710613282,
+     "PL!H89"
+    ],
+    [
+     "FY2031E",
+     11.7575411282926,
+     "PL!I89"
+    ],
+    [
+     "FY2032E",
+     12.5133810157292,
+     "PL!J89"
+    ],
+    [
+     "FY2027E",
+     8.79296099601365,
+     "PL!E134"
+    ],
+    [
+     "FY2028E",
+     9.21837297441465,
+     "PL!F134"
+    ],
+    [
+     "FY2029E",
+     9.06118468324568,
+     "PL!G134"
+    ],
+    [
+     "FY2030E",
+     9.50824890793493,
+     "PL!H134"
+    ],
+    [
+     "FY2031E",
+     9.97633409581217,
+     "PL!I134"
+    ],
+    [
+     "FY2032E",
+     10.4664673529373,
+     "PL!J134"
+    ],
+    [
+     "FY2027E",
+     8.00568763204896,
+     "PL!E179"
+    ],
+    [
+     "FY2028E",
+     7.96257205925967,
+     "PL!F179"
+    ],
+    [
+     "FY2029E",
+     7.512045819246,
+     "PL!G179"
+    ],
+    [
+     "FY2030E",
+     7.69112832903995,
+     "PL!H179"
+    ],
+    [
+     "FY2031E",
+     7.87861321229643,
+     "PL!I179"
+    ],
+    [
+     "FY2032E",
+     8.07485801571999,
+     "PL!J179"
+    ]
+   ],
+   "file": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx"
+  },
+  "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
+ },
  "ASML": {
   "model": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx",
   "v2": true,
