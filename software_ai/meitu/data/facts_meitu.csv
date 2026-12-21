@@ -118,7 +118,7 @@
 資本開支,49.867,百萬人民幣,FY2025,IFRS 合併；FY2024 為重列（持續經營）,美圖公司 2025 年度業績公告（https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf）,2026-12-21,Verified,
 算力、頻寬、儲存與 API 成本（銷售成本內）,336.6,百萬人民幣,FY2024,IFRS 合併；FY2024 為重列（持續經營）,美圖公司 2025 年度業績公告（https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf）,2026-12-21,Verified,
 算力、頻寬、儲存與 API 成本（銷售成本內）,414.9,百萬人民幣,FY2025,IFRS 合併；FY2024 為重列（持續經營）,美圖公司 2025 年度業績公告（https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf）,2026-12-21,Verified,
-股價（收盤，港元）,3.445,港元,2026-12-18,收盤（Yahoo Finance 日線，未還原股利）,markets/invest_map/data/closes_extra_20261221_b2.csv（Yahoo Finance 日線收盤 1357.HK，交易所當地日期）,2026-12-21,Verified,
+股價（收盤，港元）,3.445,港元,2026-12-18,收盤（Yahoo Finance 日線，未還原股利）,software_ai/data/px/closes_20261218.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 1357.HK 2026-12-18 列；2026-12-21 電通、美圖模型接上每週換價補列））,2026-12-21,Verified,
 港元兌人民幣（1 人民幣折合港元）,1.1683767821988904,港元/人民幣,2026-12-18,美元兌港元 7.83420 ÷ 美元兌人民幣 6.7052（兩者同日 Yahoo Finance 收盤交叉）,software_ai/data/px/closes_20261218.csv（FX_USDHKD、FX_USDCNY）,2026-12-21,Derived,
 已發行股份（含庫存股，2026-06-30）,4586.17928,百萬股,2026-06-30,"4,586,179,280 股，其中庫存股 63,002,500 股",https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,2026-12-21,Verified,
 庫存股（2026-06-30）,63.0025,百萬股,2026-06-30,回購後以庫存股持有、未註銷,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,2026-12-21,Verified,

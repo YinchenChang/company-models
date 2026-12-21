@@ -167,3 +167,5 @@
 
 4. **相對倍數。** 新增檔 `software_ai/data/relmult_hist/companies.d/dentsu.json`、`out/dentsu.json`、`out/peer_ps_20261218_dentsu.json`、`peer_ps.d/20261218/dentsu.csv`。既有 relmult 檔未改。
 5. **雲端同步。** `tools/drive_sync/manifest.csv` 已有 `software_ai/*/dist/*` 通配，不需新增。
+
+整合狀態（2026-12-21）：上列 1–3、5 已接上——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（DENTSU 與四家同業原已在收盤檔與同業基本資料檔；同業基本資料的 DENTSU 列改用本模型的公司股數 259.586 百萬與精確前三季營收，與 `peer_ps.d/20261218/dentsu.csv` 一致，使每週換價產生的本公司 P/S 與 Val 頁說明同口徑，原值留在該列備註）、軟體地圖掛既有 4324 列（重要性 2、市場位置 2 不變；依據只加註「個股模型在本圖」，評等不寫進地位依據）與公司檔案 `software_ai/map/profiles/4324.md`；雲端同步由 `software_ai/*/dist/*` 通配涵蓋。本模型 2026-12-18 重建不需要（現價原已讀每週收盤檔）。

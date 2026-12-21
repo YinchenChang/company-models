@@ -55,6 +55,8 @@ MODELS = [
     ("publicis", "PUB"), ("shopify", "SHOP"),
     # 2026-12-21 新增（個股模型 v0.1；兩家都掛地圖既有列，地位值不變）
     ("booking", "BKNG"), ("spotify", "SPOT"),
+    # 2026-12-21 新增（個股模型 v0.1；兩家都掛地圖既有列，地位值不變）
+    ("dentsu", "4324"), ("meitu", "1357"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")
