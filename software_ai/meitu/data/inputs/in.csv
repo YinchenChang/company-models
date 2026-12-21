@@ -1,0 +1,78 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(@px_date@,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_iss,4586.17928,百萬股,Verified,,,"https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；2026 中期業績公告：已發行 4,586,179,280 股",,已發行股份（含庫存股，2026-06-30）,,source
+sh_tre,63.0025,百萬股,Verified,,,"https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；庫存股 63,002,500 股",,庫存股（2026-06-30；回購未註銷）,,source
+sh_out,4508.588728,百萬股,Verified,,,"https://www.caiwennews.com/article/1682835.shtml；2026-10 證券變動月報表（轉載）：流通股 4,508,588,728 股（已發行 4,587,531,228 − 庫存股 78,942,500）",,流通股數（不含庫存股；2026-10-31 證券變動月報表，最新可得）,,source
+dil,0.0049,%,Derived,0.003,0.008,"1H26 攤薄 4,561.474 − 基本 4,539.285＝22.2（0.49%，https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf）；FY2025 0.79%（https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf）；低＝0.3%、高＝FY2025 0.79% 約整",,稀釋係數（1H26 攤薄調整股數 ÷ 加權基本股數；公司庫藏股法結果）,,source
+sh_val,=(@sh_out@+@cb_sh@*@cb_conv@)*(1+@dil@),百萬股,Derived,,,（流通股＋可換股債券換股數 x 轉換旗標）x（1＋稀釋係數）,,評價日完全稀釋股數,,
+cash_c,1359.983,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；簡明合併資產負債表,,現金及現金等價物（2026-06-30）,,source
+tdep,2982.327,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,"定期存款（流動 2,287.3＋非流動 695.0）",,source
+wmp_st,115.846,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,短期理財（以公允價值計量且其變動計入損益，流動）,,source
+oth_st,257.401,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,其他短期投資,,source
+wmp_st2,68.753,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；附註：短期投資合計 442.000＝理財（公允價值計量）115.846＋理財（攤餘成本）68.753＋其他投資 257.401,,短期理財（按攤餘成本，流動）,,source
+wmp_lt,34.572,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,長期理財（按攤餘成本）,,source
+cash_like,=@cash_c@+@tdep@+@wmp_st@+@wmp_st2@+@oth_st@+@wmp_lt@,百萬人民幣,Derived,,,上列六項相加,,類現金合計（現金＋定存＋短期理財（兩類）＋其他短期投資＋長期理財；不含受限制現金 1.9）,,
+fv_nc,1072.301,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,非流動金融資產（以公允價值計量；策略股權投資）,,source
+fvoci,15.875,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；簡明合併資產負債表,,以公允價值計量且其變動計入其他綜合收益的金融資產,,source
+eq_inv,1142.215,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；簡明合併資產負債表；含深圳護家科技（HBN）約 23.81%,,於聯營公司及合營企業的投資（權益法）,,source
+nonop_inv,=@fv_nc@+@fvoci@+@eq_inv@,百萬人民幣,Derived,,,上列三項相加,,非營業投資帳面合計（非流動金融資產＋其他綜合收益金融資產＋聯營及合營投資）,,
+fv_hc,0.8,倍,Assumed,0.6,1.0,帳面為管理層估計之公允價值（第三層為主）；變現折價無揭露,,非營業投資估值係數（相對帳面；非流動金融資產、其他綜合收益金融資產、聯營及合營投資同用）,,
+bor,60.0,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,借款,,source
+cb,1422.169,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；https://www.hkexnews.hk/listedco/listconews/sehk/2025/0520/2025052001408_c.pdf,,可換股債券（阿里巴巴認購；帳面）,,source
+cb_sh,327.370375,百萬股,Verified,,,"https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf；附註：倘可轉股債券於 2026-06-30 已悉數轉換，將發行 327,370,375 股",,可換股債券全部轉換的換股數,,source
+cb_conv,0,旗標,Assumed,,1,換股價 6.00 港元為現價 1.7 倍，基準列債務；情境 A 的 DCF 值高於換股價，高案＝轉換,,可換股債券是否視為轉換（0＝列債務、不計股數；1＝轉換：債務歸零、加換股數）,,
+debt0,=@bor@+@cb@*(1-@cb_conv@),百萬人民幣,Derived,,,上列兩項,,有息負債（借款＋可換股債券；轉換旗標為 1 時可換股債券歸零）,,
+lease,40.727,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,租賃負債（IFRS 16，流動＋非流動）,,source
+lease_in,1,旗標,Assumed,0,,DCF 規格 3a 預設全額計入；低案＝不計,,租賃負債是否列入淨債務（0＝否；1＝是）,,
+nci_v,-37.044,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,非控制性權益（帳面，2026-06-30；負值）,,source
+mau_l26,249,百萬,Assumed,240,255,FY2024 244、1H25 257、FY2025 252、1H26 249（Hist 頁）；基準＝1H26 持平,,生活場景應用 MAU（FY2026E 期末月）,,
+pen_l26,0.068,%,Assumed,0.065,0.072,FY2024 4.6%、FY2025 5.9%、1H26 6.5%（Hist 頁）；半年升 0.6 個百分點，2H26E 假設再升 0.3,,生活場景應用付費率（FY2026E 期末）,,
+mau_p26,36,百萬,Assumed,33,40,FY2024 22、FY2025 24、1H26 33（年增 43.5%，逾 8 成在中國內地以外）,,生產力應用 MAU（FY2026E 期末月）,,
+pen_p26,0.075,%,Assumed,0.065,0.09,FY2024 5.9%、FY2025 9.0%、1H26 7.1%（MAU 急增、新用戶尚未轉付費）,,生產力應用付費率（FY2026E 期末）,,
+arppu_r,1.5,倍,Interested-party,1.3,1.7,https://finance.eastmoney.com/a/202608263855020343.html；公司稱生產力應用 ARPPU 約高 50%；MVLAND 月均 ARPPU 約 220 元,,生產力應用 ARPPU ÷ 生活場景應用 ARPPU,,source
+pen0,0.046,%,Assumed,0.04,0.055,FY2024 生活場景付費率 4.6%（Verified）；公司把付費率上升歸因於 AI 功能（Interested-party），無對照實驗,,反事實付費率：若無 AI 功能，生活場景應用付費率停在 FY2024 水準,,
+gl_A,0.01,%,Assumed,,,FY2024→1H26 由 244 到 249，大致持平；A＝AI 新功能帶回流量,,情境 A：生活場景應用 MAU 年增（FY2027 起）,,
+gl_B,0.0,%,Assumed,,,同上；基準持平,,情境 B：同上,,
+gl_C,-0.03,%,Assumed,,,同上；C＝豆包、即夢等免費大模型工具分走修圖與生成需求,,情境 C：同上,,
+penl32_A,0.095,%,Assumed,,,無證據；FY2024 4.6%→1H26 6.5%，每年升約 1.3 個百分點（每半年約 0.6）；A＝由 FY2026E 6.8% 起每年升約 0.45 個百分點（約為歷史速度的三分之一）,,情境 A：生活場景應用付費率 FY2032E,,
+penl32_B,0.085,%,Assumed,,,同上；基準＝由 FY2026E 6.8% 起每年升約 0.3 個百分點,,情境 B：同上,,
+penl32_C,0.06,%,Assumed,,,同上；C＝免費工具商品化，付費率回落到 FY2025 水準,,情境 C：同上,,
+adj_pen,0.0,pt,Assumed,-0.015,0.015,首要承重變數的單一參數敏感度；基準 0,,生活場景付費率 FY2032E 平移（三情境同加；敏感度與反解用）,,
+gp27_A,0.35,%,Assumed,,,FY2025 +9%、1H26 年增 +43.5%（海外 AI 應用）；A＝海外 AI 應用留存良好,,情境 A：生產力應用 MAU 年增 FY2027,,
+gp27_B,0.25,%,Assumed,,,同上；基準,,情境 B：同上,,
+gp27_C,0.1,%,Assumed,,,同上；C＝海外留存差、投放效率下降,,情境 C：同上,,
+gp32_A,0.12,%,Assumed,,,無證據,,情境 A：生產力應用 MAU 年增 FY2032（FY2027 起線性）,,
+gp32_B,0.08,%,Assumed,,,同上,,情境 B：同上,,
+gp32_C,0.0,%,Assumed,,,同上,,情境 C：同上,,
+penp32_A,0.1,%,Assumed,,,FY2025 9.0%、1H26 7.1%（Hist 頁）；A＝回到並超過 FY2025,,情境 A：生產力應用付費率 FY2032E,,
+penp32_B,0.085,%,Assumed,,,同上；基準,,情境 B：同上,,
+penp32_C,0.06,%,Assumed,,,同上；C＝通用 AI 工具替代，付費意願下降,,情境 C：同上,,
+arl_A,0.03,%,Assumed,,,FY2025 推得年 ARPPU 約 189 人民幣、1H26 年化約 188（Hist 頁，Derived），近兩年持平；A＝AI 高階方案提價,,情境 A：生活場景應用 ARPPU 年增（FY2027 起）,,
+arl_B,0.01,%,Assumed,,,同上；基準,,情境 B：同上,,
+arl_C,-0.02,%,Assumed,,,同上；C＝免費工具壓價,,情境 C：同上,,
+ad_g27,-0.03,%,Assumed,-0.1,0.03,FY2025 −1.3%、1H26 −4.4%；生活場景 MAU 持平、公司把版位讓給訂閱,,廣告年增：FY2027,,
+ad_g32,0.0,%,Assumed,-0.05,0.03,無證據,,廣告年增：FY2032（FY2027 起線性）,,
+oth_g,0.05,%,Assumed,0.0,0.1,FY2025 62.1、1H26 29.1（+3.9%）；金額小,,其他收入年增（2H26E 起）,,
+cc32_A,0.12,%,Assumed,,,"FY2024 16.1%、FY2025 14.0%（414.9 ÷ 2,954.0，Derived）；逾 96% 輸出由自研模型生成；A＝單位算力成本降幅大於用量增幅",,情境 A：算力成本占影像與設計收入 FY2032E,,
+cc32_B,0.15,%,Assumed,,,同上；基準＝約持平 FY2026E,,情境 B：同上,,
+cc32_C,0.2,%,Assumed,,,同上；C＝AI 生成用量（1H26 算力點消耗 +113%）增長快於單位成本下降，且為留住用戶不能漲價,,情境 C：同上,,
+opx32,0.42,%,Assumed,0.38,0.46,"FY2024 59.6%（1,784.6 ÷ 2,996.2＝59.56%）、FY2025 51.7%、1H26 46.3%（營運槓桿）；研發含自研模型人員",,營業費用占營收 FY2032E（FY2026E 起線性）,,
+tax,0.17,%,Assumed,0.15,0.25,1H26 有效稅率 17.2%（128.1 ÷ 745.6）；FY2025 23.0%（含不可扣除的可換股債券開支）；高新技術企業 15%、法定 25%,,稅率（NOPAT 與預測期損益）,,
+da_g,0.05,%,Assumed,0.0,0.15,FY2025 79.4（折舊 67.3＋攤銷 12.1）；1H26 未單列（未找到）,,FY2026E 折舊攤銷相對 FY2025 年增,,
+capex_h2,30,百萬人民幣,Assumed,15,60,1H26 16.3、FY2025 49.9、FY2024 53.0（算力以雲端租用為主，自有資本開支小）,,資本開支 2H26E（DCF stub 用）,,
+capex_pct,0.012,%,Assumed,0.007,0.02,FY2024 1.8%、FY2025 1.3%、1H26 0.7%,,資本開支占營收（FY2027 起）,,
+life,4,年,Assumed,3,6,公司未揭露加權年限（未找到）,,折舊年限,,
+wc_k,-0.05,%,Assumed,-0.1,0.0,訂閱預收（合約負債）隨訂閱成長而增加，營運資金為負；歷史比率未逐項計算,,營運資金增加占營收增量,,
+dps0,=0.05+0.067,港元,Derived,,,https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf；https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,每股股利（近一年宣派：FY2025 末期 0.05＋FY2026 中期 0.067，港元）,,source
+dps_g,0.1,%,Assumed,0.0,0.15,無正式政策；FY2024 0.0552 → FY2025 0.095 港元,,每股股利年增,,
+rf,0.0394,%,Interested-party,,,"https://tradingeconomics.com/hong-kong/government-bond-yield；Trading Economics 頁面：rose to 3.94% on December 18, 2026；共用利率檔 HK 為 2026-12-02 的 4.00%（逾期），本模型改用 12-18 讀數、只寫進本模型 in.csv",,無風險利率（香港 10 年期政府債，2026-12-18）,,source
+beta,=0.67*1.39+0.33,倍,Derived,1.0,1.5,https://stockanalysis.com/quote/hkg/1357/statistics/；https://finance.yahoo.com/quote/1357.HK/key-statistics/（兩個來源同為 1.39，視為同一路徑）,,β（StockAnalysis 與 Yahoo Finance 5 年 β 1.39，Blume 調整）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%；樣板快手、美團同用 5%,,股權風險溢酬,,
+kd_sp,0.015,%,Assumed,0.005,0.03,可換股債券票息 1%，但帳面以實際利率攤銷（1H26 財務成本 71.8 主要為其利息與攤銷，年化約 10%）；有息負債只占資本約 9%,,負債成本相對無風險利率的利差,,
+g_tv,0.025,%,Assumed,0.015,0.035,DCF 標準規格預設 3%；人民幣現金流、港元無風險利率 3.94%，取 2.5%,,永續成長率,,
+ev_floor,1,0／1,Assumed,0,,工作單 G9 第 1 條（原則第 56 條）；比照快手,,"情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）",,
+w_dcf,0.5,%,Assumed,0.3,0.7,預設 DCF 50%＋Comparable 50%（個股模型原則第 4 節）,,加權目標價：DCF 權重,,
+tpw_A,0.25,%,Assumed,,,DCF 標準規格第 3 節預設 25／50／25,,情境權重 A（樂觀）,,
+tpw_B,0.5,%,Assumed,,,同上,,情境權重 B（基準）,,
+tpw_C,0.25,%,Assumed,,,同上,,情境權重 C（保守）,,
+cons_tp,7.72,港元,Interested-party,,,https://stockanalysis.com/quote/hkg/1357/forecast/；StockAnalysis 預測頁，分析師資料更新 2026-10-02；中位 7.01、低 4.50、高 13.34,,市場共識平均目標價（2026-10-02 資料，港元）,,source
