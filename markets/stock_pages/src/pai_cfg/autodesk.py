@@ -16,7 +16,7 @@ B = 1   # Thesis／PL 頁情境 B 為第二個區塊
 def _thesis(K):
     net = [_m(K, "Thesis", "AI 淨效果（US$M）", "L", i) for i in range(3)]
     return ("Autodesk 在本庫軟體地圖的「設計、文件與協作生產力」次產業，AI 方向為分歧；與 Adobe 同屬設計群組，但 CAD／BIM 的工程資料與檔案格式（DWG、RVT、Fusion 資料模型）護城河較深。"
-            "侵蝕面：AutoCAD 與 AutoCAD LT 按席位收費，以 2D 製圖與文件為主的席位最容易被 AI 自動化取代；受益面：AEC（Revit、ACC、Forma）與 MFG（Fusion、Inventor、Vault）承載跨團隊、可稽核的工程紀錄，AI 生成設計也要讀寫這些資料。"
+            "侵蝕面：AutoCAD 與 AutoCAD LT 按席位收費，以 2D 製圖與文件為主的席位最容易被 AI 自動化取代 [Assumed]；受益面：AEC（Revit、ACC、Forma）與 MFG（Fusion、Inventor、Vault）承載跨團隊、可稽核的工程紀錄，AI 生成設計也要讀寫這些資料。"
             f"模型把兩條分開推導：情境 B 的 FY2033 AutoCAD 與 LT 營收 {_m(K, 'Thesis', 'AutoCAD 與 LT：含侵蝕', 'L', B)} 百萬美元，其中 AI 製圖席位侵蝕的累積損失 {_m(K, 'Thesis', 'AI 侵蝕：AutoCAD 與 LT 席位損失', 'L', B)}；"
             f"AEC {_m(K, 'Thesis', 'AEC：含侵蝕', 'L', B)}、MFG {_m(K, 'Thesis', 'MFG：含侵蝕', 'L', B)}。"
             f"AI 淨效果 A／B／C 為 {net[0]}／{net[1]}／{net[2]} 百萬美元；可取代席位占比、席位減少率與 AI 加價率都沒有公開數據 [Assumed]。"
@@ -24,8 +24,8 @@ def _thesis(K):
             f"略低於模型採用的相對倍數係數 {_m(K, 'In', 'rel_mult', 'E', d=2)} 倍（P/S 讀數與同口徑前瞻 PSG 讀數的幾何平均，是合成值）；"
             f"單看 P/S，近 20 季相對值中位 {_m(K, 'Recon', 'ADSK 對同業 P/S 相對值', 'B', d=2)}、最低 {_m(K, 'Recon', 'ADSK 對同業 P/S 相對值', 'C', d=2)}、最高 {_m(K, 'Recon', 'ADSK 對同業 P/S 相對值', 'D', d=2)}。"
             f"反向 DCF：現價要成立，所需企業價值為模型情境 B 的 {_m(K, 'RevDCF', '現價所需 EV 為模型的倍數', 'B', d=2)} 倍；"
-            f"換成 FY2029 起營收與營業利益等比例放大，須為情境 B 的 {_m(K, 'RevDCF', '現價隱含的營收倍數', 'B', d=2)} 倍。"
-            "上檔 {up}：現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法方向相反。").format(**K.V)
+            f"換成 FY2029 起營收與營業利益等比例放大，須為情境 B 的 {_m(K, 'RevDCF', '現價隱含的營收倍數', 'B', d=2)} 倍"
+            f"（反向 DCF 表中的「FY2029 年增 {_m(K, 'RevDCF', '現價隱含的 FY2029 營收年增率', 'B', d=1, pct=True)}」是把這個放大一次全部加在 FY2029 的換算讀法，FY2030 起年增與模型相同；不是預測，也不代表市場預期 FY2029 一年跳升）。")
 
 
 def _why(K):
@@ -47,7 +47,7 @@ C = dict(
     fy="會計年度到 1 月底（FY2027＝2026 年 2 月至 2027 年 1 月）。",
     px_src="Yahoo Finance 收盤（markets/invest_map/data/closes_extra_20261221_b2.csv，寫入模型 In 頁現價；尚未接上 AI 軟體地圖每週換價）",
     px_foot="markets/invest_map/data/closes_extra_20261221_b2.csv，已寫入模型",
-    lede=lambda K: ("AutoCAD 製圖席位的 AI 侵蝕在模型裡是真的、但金額不大；AEC 與 MFG 的工程資料平台照常成長。"
+    lede=lambda K: ("AutoCAD 製圖席位的 AI 侵蝕在模型裡是真的 [Assumed]、但金額不大；AEC 與 MFG 的工程資料平台照常成長 [Assumed]。"
                     "評等由估值決定：股票薪酬費用化後的現金流折現低於現價、同業比較高於現價，合為{rate}。").format(**K.V),
     thesis=_thesis,
     core="按席位的 AutoCAD 被 AI 製圖自動化侵蝕多少，對比 AEC／MFG 雲端與工程資料平台的成長，誰大？",

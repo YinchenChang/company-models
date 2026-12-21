@@ -113,11 +113,11 @@ EXTRA_CASES = [   # (標籤, 設定文字, 方向, [(鍵, 值)...], 鍵欄文字
     ("相對倍數取前瞻 PSG 單讀數（同口徑賣方共識成長比）", f"rel_mult＝{HI.PSG_FWD:.3f}（基準 {HI.RM_FWD:.3f}）", "高" if HI.PSG_FWD > HI.RM_FWD else "低", [("rel_mult", HI.PSG_FWD)], "rel_mult+psg_fwd"),
     ("相對倍數取工具原方法 geo_base（TTM 成長比；含 NTM 墊高）", f"rel_mult＝{HI.RM['geo_base']:.3f}（基準 {HI.RM_FWD:.3f}）", "高" if HI.RM['geo_base'] > HI.RM_FWD else "低", [("rel_mult", HI.RM["geo_base"])], "rel_mult+ttm"),
     ("相對倍數＝現行相對值（溢價維持現價水準；診斷案）", f"rel_mult＝{HI.PP_OWN / HI.PP['peer_median_ps']:.3f}（基準 {HI.RM_FWD:.3f}）", "低" if HI.PP_OWN / HI.PP['peer_median_ps'] < HI.RM_FWD else "高", [("rel_mult", HI.PP_OWN / HI.PP["peer_median_ps"])], "rel_mult+now"),
-    ("AI 製圖席位侵蝕加倍（三情境同動）", "repl_A／B／C＝2%／6%／12%（基準 1%／3%／6%）", "低", [("repl_A", 0.02), ("repl_B", 0.06), ("repl_C", 0.12)], "repl_ABC+x2"),
-    ("AutoCAD 席位不因 AI 減少（三情境同動）", "repl_A／B／C＝0", "高", [("repl_A", 0.0), ("repl_B", 0.0), ("repl_C", 0.0)], "repl_ABC+zero"),
+    ("AI 製圖席位侵蝕加倍（三情境同動）", "repl_A／B／C＝2%／6%／12%（基準 1%／3%／6%）", "高", [("repl_A", 0.02), ("repl_B", 0.06), ("repl_C", 0.12)], "repl_ABC+x2"),
+    ("AutoCAD 席位不因 AI 減少（三情境同動）", "repl_A／B／C＝0", "低", [("repl_A", 0.0), ("repl_B", 0.0), ("repl_C", 0.0)], "repl_ABC+zero"),
     ("AI 計價採用率減半（三情境同動）", "ad_A／B／C＝20%／10%／4%（基準 40%／20%／8%）", "低", [("ad_A", 0.20), ("ad_B", 0.10), ("ad_C", 0.04)], "ad_ABC+half"),
     ("AI 計價採用率為 0（三情境同動；Autodesk 收不到工程資料與代理的錢）", "ad_A／B／C＝0；ai_rev_27＝0", "低", [("ad_A", 0.0), ("ad_B", 0.0), ("ad_C", 0.0), ("ai_rev_27", 0.0)], "ad_ABC+zero"),
-    ("平台侵蝕與 AutoCAD 同幅（AEC、MFG 席位也被 AI 取代；plat_fac＝1）", "plat_fac＝1（基準 0.25）", "低", [("plat_fac", 1.0)], "plat_fac+one"),
+    ("平台侵蝕與 AutoCAD 同幅（AEC、MFG 席位也被 AI 取代；plat_fac＝1）", "plat_fac＝1（基準 0.25）", "高", [("plat_fac", 1.0)], "plat_fac+one"),
     ("情境權重偏 C（A／B／C＝10%／40%／50%）", "tp_wA＝0.10、tp_wB＝0.40、tp_wC＝0.50", "低", [("tp_wA", 0.10), ("tp_wB", 0.40), ("tp_wC", 0.50)], "tp_w+C"),
 ]
 SIDE_NOTE = {"rel_mult": "（歷史低／高）", "tk_pscale": "（上界：只動成本一邊，售價不連動；聯動案另列）", "route": "（路由到便宜模型：全部走 Luna）", "link_pass": "（價格傳導到售價）", "ntm_28": "（NTM 逆風為 0）"}
@@ -279,7 +279,7 @@ def build(out, ov=None, sens=None, kreq=None):
     qrow("ngopx", "非 GAAP 營業費用", f"=B{q['rev']}-B{q['ngcogs']}-B{q['ngop']}")
     qrow("ngop", "非 GAAP 營業利益", f"=q4_ngm*B{q['rev']}")
     qrow("sbc", "股票薪酬", f"=sbc_pct*B{q['rev']}")
-    qrow("adj", "非 GAAP 調節其他項（開發技術與購入無形資產攤銷）", "=am_q4", note="Q3 FY2027 實績 61 延續（含 MaintainX）")
+    qrow("adj", "非 GAAP 調節其他項（開發技術與購入無形資產攤銷）", "=am_q4", note="延用 Q3 FY2027 實績 61（含 MaintainX；Assumed）")
     qrow("restr", "重組與併購費用（非 GAAP 其餘調節項）", "=restr_q4")
     qrow("cogs", "營業成本（GAAP）", f"=B{q['ngcogs']}+cogs_adj_sh*(B{q['sbc']}+B{q['adj']}+B{q['restr']})")
     qrow("ebit", "營業利益（GAAP）", f"=B{q['ngop']}-B{q['sbc']}-B{q['adj']}-B{q['restr']}")
@@ -289,7 +289,7 @@ def build(out, ov=None, sens=None, kreq=None):
     qrow("ni", "稅後淨利（GAAP）", f"=B{q['pt']}-B{q['tax']}")
     qrow("da", "折舊與攤銷（含購入無形資產攤銷）", f"=dep_pct*B{q['rev']}+am_q4")
     qrow("cx", "資本支出（含資本化軟體）", f"=cx_pct*B{q['rev']}")
-    qrow("nwc", "營運資金流入（第四季開票旺季）", f"=nwc_q4r*B{q['rev']}", note="Q4 FY2026 營運資金 442 扣 NTM 開票墊高 185，÷ Q4 營收 1,957（In 頁 nwc_q4r）")
+    qrow("nwc", "營運資金流入（第四季開票旺季）", f"=nwc_q4r*B{q['rev']}", note="校到公司 FY2027 自由現金流指引中點隱含的 Q4 自由現金流約 796（In 頁 nwc_q4r）")
     qrow("nopat", "NOPAT", f"=IF(B{q['ebit']}>0,B{q['ebit']}*(1-tax),B{q['ebit']})")
     qrow("fcff", "FCFF（SBC 費用化；sbc_ab＝1 時加回）", f"=B{q['nopat']}+B{q['da']}-B{q['cx']}+B{q['nwc']}+sbc_ab*B{q['sbc']}", note="第一期 DCF 現金流（折現期中點）")
     qrow("fcf", "自由現金流（現金口徑近似）", f"=B{q['fcff']}+(1-sbc_ab)*B{q['sbc']}+B{q['oth']}*(1-IF(B{q['pt']}>0,tax,0))")
@@ -689,7 +689,7 @@ def build(out, ov=None, sens=None, kreq=None):
     vr("gap_sbc", "落差分解 1：股票薪酬（＝DCF 加回版 − DCF 標準版；DCF 費用化、Comparable 的 P/S 主腿不扣；SBC 稅後現值每股）", f"={sbcw}", "+0.00;-0.00",
        fe="股票薪酬項＝加回版 DCF 目標價 − 標準 DCF 目標價（工作單 G12 第 3 條）；P/S 主腿為股權口徑，不扣股票薪酬")
     vr("gap_time", "落差分解 2：時點（DCF 以 ke 推到目標時點；Comparable 直接用目標時點 TTM 營收）", "=0", "+0.00;-0.00", fe="兩法同為目標時點價，無時點落差；DCF 評價日價格另列於彙總表")
-    vr("gap_lev", "落差分解 3：槓桿（DCF 於 EV 之上加淨現金；P/S 主腿為股權口徑，不加淨現金）", "=0", "+0.00;-0.00", fe="DCF 由 EV 加淨現金（現金與有價證券＋策略性投資 − 債務本金 4,500，為淨負債）得股權價值；Comparable 主腿以股權倍數（同業市值 ÷ 營收）直接得股權價值，不再扣淨負債；兩法終點同為股權價值，槓桿項記 0；同業多為淨現金，此口徑對 ADSK 略偏有利（工作單 G12 第 3 條）")
+    vr("gap_lev", "落差分解 3：槓桿（DCF 於 EV 之上加淨現金並推到目標時點；P/S 主腿為股權口徑，不加淨現金）", "=-(cash_0-acq_cash+strat_inv-debt_0)/sh_val*(1+ke)^t_tgt", "+0.00;-0.00", fe="照 Adobe 樣板：槓桿項＝−淨現金 ÷ 評價股數 ×（1＋ke）^t_tgt。DCF 由 EV 加淨現金（現金與有價證券 − 併購現金＋策略性投資 − 債務本金 4,500；ADSK 為淨負債，故本項為正）得股權價值；Comparable 主腿以股權倍數（同業市值 ÷ 營收）直接得股權價值，不另扣淨負債（工作單 G12 第 3 條）")
     vr("gap_mult", "落差分解 4：倍數與成長（剩餘）＝落差 − 股票薪酬 − 時點 − 槓桿", f"=B{VR['gap']}-B{VR['gap_sbc']}-B{VR['gap_time']}-B{VR['gap_lev']}", "+0.00;-0.00",
        fe=tf("剩餘項：同業 P/S 中位數乘相對倍數係數所隱含的成長與利潤率，高於本模型以 WACC 折現的 FCFF 所隱含者。其中相對倍數由現行值 ", ("rel_ps_now", "0.00"), " 回到歷史基準 ", ("rel_mult", "0.00"), " 所隱含的重估（單獨點名）約 US$", (f"B{VR['tpcomp']}*(1-rel_ps_now/rel_mult)", "0.00"), "（Comparable 目標價 ×（1 − 現行值 ÷ 係數））"))
     ps0w = "(" + "+".join(f"tp_w{s}*CF!C{CB[s]['ps0']}" for s in SC) + ")"
@@ -777,7 +777,7 @@ def build(out, ov=None, sens=None, kreq=None):
         f_(V, f"{c}{cmpr['shs']}", "=sh_val", "0.000")
         f_(V, f"{c}{cmpr['cmpps']}", f"={c}{cmpr['ps']}*{c}{cmpr['ttm']}/{c}{cmpr['shs']}", "0.00")
     # 同業表
-    f_(V, f"A{p0}", f"同業 P/S（市值÷最新 TTM 營收；共用同業現價檔，價格日 {HI.PPD}；RELX 與 Wolters Kluwer 為 IFRS 申報人（Wolters Kluwer 以歐元計價、價格日 2026-12-17）；其餘為美國 GAAP 申報人）", bold=True)
+    f_(V, f"A{p0}", f"同業 P/S（市值÷最新 TTM 營收；共用同業現價檔，價格日 {HI.PPD}；五家同業皆為美國 GAAP 申報人、美元計價）", bold=True)
     for j, h in enumerate(["同業", "P/S（倍）"], 1):
         f_(V, f"{L_(j)}{p0 + 1}", h, bold=True, fill=HDR)
     peers = [it for it in INP if it[0].startswith("psp_")]
@@ -880,7 +880,7 @@ def revdcf(wb, RV, VR, vw):
     kv("s1", "現價隱含的營收倍數（模型＝1）", f"=1+(B{A['evr']}-B{A['ev']})/B{A['EB']}", "0.00")
     kv("rv1", "現價隱含的 FY2029 營收（US$M）", f"=B{A['s1']}*D{Y['rev']}", "#,##0.0")
     kv("rv0", "模型：FY2029 營收（情境 B；US$M）", f"=D{Y['rev']}", "#,##0.0")
-    kv("g1", "現價隱含的 FY2029 營收年增率", f"=B{A['rv1']}/C{Y['rev']}-1", "0.0%")
+    kv("g1", "現價隱含的 FY2029 營收年增率（上列放大全部落在 FY2029 一年的換算；FY2030 起年增同模型）", f"=B{A['rv1']}/C{Y['rev']}-1", "0.0%", "把上列營收放大一次加在 FY2029 時的年增；只是倍數的換算讀法，不是預測，也不代表市場預期 FY2029 一年跳升")
     kv("g0", "模型：FY2029 營收年增率（情境 B）", f"=D{Y['rev']}/C{Y['rev']}-1", "0.0%")
     r += 1
     f_(RV, f"A{r}", "(c) 現價隱含的 WACC（各年現金流不變；永續期 RONIC＝WACC＋超額報酬差；二分法 40 次）", bold=True)
@@ -984,7 +984,7 @@ def recon(wb, RC, VR, kreq, keyrow):
         ("q4rev", "Q4 FY2027 總營收（US$M）：模型 vs 指引中點", f"=Q4E!B{q['rev']}", "=g_rev_q4", "#,##0.0", "指引 2,220–2,235；模型為 Q4E（三大家族與其他產品年增 Assumed）"),
         ("fy26rev", "FY2027 總營收（US$M）", f"=PL!F{PBB['rev']}", "=g_rev27", "#,##0.0", "指引 8,360–8,375（9M 實績＋Q4E）"),
         ("fy26ngoi", "FY2027 非 GAAP 營業利益率", f"=PL!F{PBB['ngopm']}", "=g_ngm27", "0.0%", "指引 39.2–39.3%"),
-        ("fy26fcf", "FY2027 自由現金流（US$M）", f"=CF!F{CB['B']['fcf']}", "=g_fcf27", "#,##0.0", "指引 2,725–2,750；模型 Q4 營運資金率 nwc_q4r 扣出 Q4 FY2026 的 NTM 開票墊高"),
+        ("fy26fcf", "FY2027 自由現金流（US$M）", f"=CF!F{CB['B']['fcf']}", "=g_fcf27", "#,##0.0", "指引 2,725–2,750；模型 Q4 營運資金率 nwc_q4r 校到指引中點隱含的 Q4 自由現金流"),
         ("fy28rev", "FY2028 總營收（US$M）：模型 vs 賣方共識", f"=PL!G{PBB['rev']}", "=c_rev28", "#,##0.0", "StockAnalysis 預測頁 2026-11-18（Interested-party）"),
         ("run30", "FY2029 非 GAAP 營業利益率：模型 vs 管理層目標 41%", f"=PL!H{PBB['ngopm']}", "=g_ngm29", "0.0%", "管理層目標（Interested-party）；模型以增量利益率 inc_m 推得"),
         ("tpc", "目標價（US$）：模型加權 vs 賣方平均", f"=Val!B{VR['tp']}", "=c_tp", "0.00", "StockAnalysis 36 位（2026-12-05 頁面）；只作對照")]:
