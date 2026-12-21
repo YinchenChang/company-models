@@ -43,7 +43,7 @@ for L in D["lines"]:
 prices = {r["tk"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "prices.csv"), encoding="utf-8"))}
 inv = json.load(open(os.path.join(ROOT, "markets/invest_map/dist/data.json"), encoding="utf-8"))
 ib = {v["tk"]: v for v in inv["valuation"]}
-CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
+CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317", "QCOM": "QCOM"}   # QCOM：2026-12-21 起讀 AI 算力地圖的 qualcomm/ 模型
 TIERS = {"強力買進", "買進", "中立", "放空", "強力放空"}
 rec5 = lambda u: "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
 book = openpyxl.load_workbook(sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")), key=lambda p: [int(x) for x in re.search(r"_v([\d.]+)\.xlsx$", p).group(1).split(".")])[-1], data_only=False)

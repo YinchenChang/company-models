@@ -1,0 +1,144 @@
+name,fy,value,unit,tag,source,label
+rev,2022,44.2,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營收
+rev,2023,35.82,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營收
+rev,2024,38.962,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營收
+rev,2025,44.284,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營收
+rev,2026,43.12,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營收
+cogs,2022,18.635,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業成本
+cogs,2023,15.869,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業成本
+cogs,2024,17.06,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業成本
+cogs,2025,19.738,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業成本
+cogs,2026,20.222,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業成本
+rd,2022,8.194,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,研發費用
+rd,2023,8.818,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,研發費用
+rd,2024,8.893,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,研發費用
+rd,2025,9.042,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,研發費用
+rd,2026,10.207,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,研發費用
+sga,2022,2.57,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,管銷費用
+sga,2023,2.483,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,管銷費用
+sga,2024,2.759,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,管銷費用
+sga,2025,3.11,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,管銷費用
+sga,2026,3.701,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,管銷費用
+ebit,2022,15.86,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業利益
+ebit,2023,7.788,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業利益
+ebit,2024,10.071,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業利益
+ebit,2025,12.355,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業利益
+ebit,2026,8.658,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業利益
+oth,2024,0.179,US$B,Verified,FY2026 10-K 附註 8（未分配其他費用）,其他營業費用（重組等）
+oth,2025,0.039,US$B,Verified,FY2026 10-K 附註 8（未分配其他費用）,其他營業費用（重組等）
+oth,2026,0.332,US$B,Verified,FY2026 10-K 附註 8（未分配其他費用）,其他營業費用（重組等）
+intx,2022,0.49,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,利息費用
+intx,2023,0.694,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,利息費用
+intx,2024,0.697,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,利息費用
+intx,2025,0.664,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,利息費用
+intx,2026,0.689,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,利息費用
+ebt,2022,14.998,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稅前利益（繼續營業）
+ebt,2023,7.443,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稅前利益（繼續營業）
+ebt,2024,10.336,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稅前利益（繼續營業）
+ebt,2025,12.663,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稅前利益（繼續營業）
+ebt,2026,9.414,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稅前利益（繼續營業）
+tax,2022,2.012,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,所得稅
+tax,2023,0.104,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,所得稅
+tax,2024,0.226,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,所得稅
+tax,2025,7.122,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,所得稅
+tax,2026,-4.214,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,所得稅
+ni,2022,12.986,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,淨利（繼續營業）
+ni,2023,7.339,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,淨利（繼續營業）
+ni,2024,10.11,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,淨利（繼續營業）
+ni,2025,5.541,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,淨利（繼續營業）
+ni,2026,13.628,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,淨利（繼續營業）
+sh,2022,1.137,十億股,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋加權股數
+sh,2023,1.126,十億股,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋加權股數
+sh,2024,1.13,十億股,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋加權股數
+sh,2025,1.105,十億股,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋加權股數
+sh,2026,1.073,十億股,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋加權股數
+eps,2022,11.41,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋 EPS（繼續營業）
+eps,2023,6.52,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋 EPS（繼續營業）
+eps,2024,8.94,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋 EPS（繼續營業）
+eps,2025,5.01,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋 EPS（繼續營業）
+eps,2026,12.7,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,稀釋 EPS（繼續營業）
+eps_ng,2025,12.03,US$,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,non-GAAP 稀釋 EPS
+eps_ng,2026,10.54,US$,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,non-GAAP 稀釋 EPS
+sbc,2022,2.031,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,股票薪酬
+sbc,2023,2.484,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,股票薪酬
+sbc,2024,2.648,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,股票薪酬
+sbc,2025,2.783,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,股票薪酬
+sbc,2026,3.452,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,股票薪酬
+da,2022,1.762,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,折舊攤銷
+da,2023,1.809,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,折舊攤銷
+da,2024,1.706,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,折舊攤銷
+da,2025,1.602,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,折舊攤銷
+da,2026,1.63,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,折舊攤銷
+cfo,2022,9.096,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業活動現金流
+cfo,2023,11.299,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業活動現金流
+cfo,2024,12.202,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業活動現金流
+cfo,2025,14.012,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業活動現金流
+cfo,2026,11.145,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,營業活動現金流
+capex,2025,1.192,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,資本支出
+capex,2026,2.494,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,資本支出
+buyback,2022,3.129,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,買回庫藏股
+buyback,2023,2.973,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,買回庫藏股
+buyback,2024,4.121,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,買回庫藏股
+buyback,2025,8.791,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,買回庫藏股
+buyback,2026,7.817,US$B,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,買回庫藏股
+div,2026,3.854,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,現金股利
+dps,2022,2.86,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,每股股利（宣告）
+dps,2023,3.1,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,每股股利（宣告）
+dps,2024,3.3,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,每股股利（宣告）
+dps,2025,3.48,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,每股股利（宣告）
+dps,2026,3.62,US$,Verified,SEC XBRL companyfacts（CIK 804328，10-K 年度值）,每股股利（宣告）
+hs,2023,22.57,US$B,Verified,FY2024 10-K（比較期）,QCT 手機營收
+hs,2024,24.863,US$B,Verified,FY2024 10-K（0000804328-24-000075）,QCT 手機營收
+hs,2025,27.793,US$B,Verified,FY2026 10-K（比較期）,QCT 手機營收
+hs,2026,24.072,US$B,Verified,FY2026 10-K（0000804328-26-000128）,QCT 手機營收
+au,2023,1.872,US$B,Verified,FY2024 10-K（比較期）,QCT 車用營收
+au,2024,2.91,US$B,Verified,FY2024 10-K（0000804328-24-000075）,QCT 車用營收
+au,2025,3.957,US$B,Verified,FY2026 10-K（比較期）,QCT 車用營收
+au,2026,6.004,US$B,Verified,FY2026 10-K（0000804328-26-000128）,QCT 車用營收
+io,2023,5.94,US$B,Verified,FY2024 10-K（比較期）,QCT IoT 營收
+io,2024,5.423,US$B,Verified,FY2024 10-K（0000804328-24-000075）,QCT IoT 營收
+io,2025,6.617,US$B,Verified,FY2026 10-K（比較期）,QCT IoT 營收
+io,2026,7.132,US$B,Verified,FY2026 10-K（0000804328-26-000128）,QCT IoT 營收
+qct,2023,30.382,US$B,Verified,FY2024 10-K（比較期）,QCT 營收
+qct,2024,33.196,US$B,Verified,FY2024 10-K（0000804328-24-000075）,QCT 營收
+qct,2025,38.367,US$B,Verified,FY2026 10-K（比較期）,QCT 營收
+qct,2026,37.208,US$B,Verified,FY2026 10-K（0000804328-26-000128）,QCT 營收
+qtl,2023,5.306,US$B,Verified,FY2024 10-K（比較期）,QTL 授權營收
+qtl,2024,5.572,US$B,Verified,FY2024 10-K（0000804328-24-000075）,QTL 授權營收
+qtl,2025,5.582,US$B,Verified,FY2026 10-K（比較期）,QTL 授權營收
+qtl,2026,5.556,US$B,Verified,FY2026 10-K（0000804328-26-000128）,QTL 授權營收
+qct_cogs,2024,16.648,US$B,Verified,FY2026 10-K 附註 8,QCT 分部營業成本
+qct_cogs,2025,19.302,US$B,Verified,FY2026 10-K 附註 8,QCT 分部營業成本
+qct_cogs,2026,19.46,US$B,Verified,FY2026 10-K 附註 8,QCT 分部營業成本
+qct_ebt,2023,7.924,US$B,Verified,FY2024 10-K（比較期）,QCT 分部稅前利益
+qct_ebt,2024,9.527,US$B,Verified,FY2024 10-K（0000804328-24-000075）,QCT 分部稅前利益
+qct_ebt,2025,11.67,US$B,Verified,FY2026 10-K（比較期）,QCT 分部稅前利益
+qct_ebt,2026,10.101,US$B,Verified,FY2026 10-K（0000804328-26-000128）,QCT 分部稅前利益
+qtl_ebt,2023,3.628,US$B,Verified,FY2024 10-K（比較期）,QTL 分部稅前利益
+qtl_ebt,2024,4.027,US$B,Verified,FY2024 10-K（0000804328-24-000075）,QTL 分部稅前利益
+qtl_ebt,2025,4.043,US$B,Verified,FY2026 10-K（比較期）,QTL 分部稅前利益
+qtl_ebt,2026,4.022,US$B,Verified,FY2026 10-K（0000804328-26-000128）,QTL 分部稅前利益
+nonrep,2024,0.176,US$B,Verified,FY2026 10-K 附註 8,非報導分部營收（資料中心、QGOV、Modular）
+nonrep,2025,0.192,US$B,Verified,FY2026 10-K 附註 8,非報導分部營收（資料中心、QGOV、Modular）
+nonrep,2026,0.476,US$B,Verified,FY2026 10-K 附註 8,非報導分部營收（資料中心、QGOV、Modular）
+nonrep_ebt,2024,-0.014,US$B,Verified,FY2026 10-K 附註 8,非報導分部稅前利益
+nonrep_ebt,2025,-0.039,US$B,Verified,FY2026 10-K 附註 8,非報導分部稅前利益
+nonrep_ebt,2026,-0.607,US$B,Verified,FY2026 10-K 附註 8,非報導分部稅前利益
+qsi_rev,2024,0.018,US$B,Verified,FY2026 10-K 附註 8,QSI 分部營收
+qsi_rev,2025,0.0,US$B,Verified,FY2026 10-K 附註 8,QSI 分部營收
+qsi_rev,2026,0.0,US$B,Verified,FY2026 10-K 附註 8,QSI 分部營收
+unalloc_rev,2024,0.0,US$B,Verified,FY2026 10-K 附註 8,未分配營收（法律和解支付等）
+unalloc_rev,2025,0.143,US$B,Verified,FY2026 10-K 附註 8,未分配營收（法律和解支付等）
+unalloc_rev,2026,-0.12,US$B,Verified,FY2026 10-K 附註 8,未分配營收（法律和解支付等）
+cogs_ng,2026,19.834,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,non-GAAP 營業成本
+opex_ng,2026,10.169,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）：研發 75.10＋管銷 26.59 億美元,non-GAAP 研發＋管銷
+ebit_ng,2026,13.237,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,non-GAAP 營業利益
+ni_ng,2025,13.298,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,non-GAAP 淨利
+ni_ng,2026,11.311,US$B,Verified,FY2026 第四季財報新聞稿（8-K Ex-99.1）,non-GAAP 淨利
+cust_x,2024,0.22,%,Verified,FY2026 10-K 附註 2 Concentrations,最大客戶占營收
+cust_x,2025,0.21,%,Verified,FY2026 10-K 附註 2 Concentrations,最大客戶占營收
+cust_x,2026,0.22,%,Verified,FY2026 10-K 附註 2 Concentrations,最大客戶占營收
+cust_y,2024,0.19,%,Verified,FY2026 10-K 附註 2 Concentrations,第二大客戶占營收
+cust_y,2025,0.2,%,Verified,FY2026 10-K 附註 2 Concentrations,第二大客戶占營收
+cust_y,2026,0.2,%,Verified,FY2026 10-K 附註 2 Concentrations,第二大客戶占營收
+oth,2023,0.862,US$B,Derived,＝營收 − 營業成本 − 研發 − 管銷 − 營業利益（FY2023，SEC XBRL companyfacts；重組費用等）,其他營業費用（重組等）
