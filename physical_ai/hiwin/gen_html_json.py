@@ -163,7 +163,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
         [f"@Val!A{VX[k]}", f"@Val!C{VX[k]}:E{VX[k]}|n0"] for k in ("niLG", "niBS", "niRB", "niOT")] + [
         [f"@In!B{inr['pe_lin']}", f"@In!E{inr['pe_lin']}|n2", "", ""], [f"@In!B{inr['pe_rob']}", f"@In!E{inr['pe_rob']}|n2", "", ""],
         [f"@Val!A{VX['relnow']}", v("relnow", "n2"), "", ""]]},
-    {"type": "table", "collapse": True, "summary": "展開：同業倍數（Comps 頁；部分前瞻本益比依最新收盤等比例換算）", "head": [f"@Comps!{c}4" for c in "ABCDEFGJKP"],
+    {"type": "table", "collapse": True, "summary": "展開：同業倍數（Comps 頁；前瞻本益比都依最新收盤等比例換算）", "head": [f"@Comps!{c}4" for c in "ABCDEFGJKP"],
      "rows": [[f"@Comps!A{r}", f"@Comps!B{r}", f"@Comps!C{r}", f"@Comps!D{r}", f"@Comps!E{r}", f"@Comps!F{r}|n2", f"@Comps!G{r}|n2", f"@Comps!J{r}|n2", f"@Comps!K{r}|tag", f"@Comps!P{r}"]
               for r in cmp_rows + [hw_row]] + [[f"@Comps!A{lin_med}", "", "", "", "", f"@Comps!F{lin_med}|n2", "", "", "", ""], [f"@Comps!A{rob_med}", "", "", "", "", f"@Comps!F{rob_med}|n2", "", "", "", ""]]},
     {"type": "table", "collapse": True, "summary": "展開：上檔空間歸因與評等規則", "head": ["項目", "值"], "rows": [
