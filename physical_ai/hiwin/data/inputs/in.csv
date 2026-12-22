@@ -42,11 +42,11 @@ wacc_adj,0.0,%,Assumed,-0.01,0.01,Sens：±1pt,,WACC 調整（Sens 用；基準 
 g_cap,0.03,%,Assumed,,,DCF 標準規格：3%，且不超過計價幣別 10 年期公債殖利率,,永續成長率上限,,
 g_tv,"=MIN(g_cap,rf)",%,Derived,0.0098,,DCF 標準規格,,"永續成長率 g（＝MIN(g_cap, rf)）",,
 ronic_sp,0.0,%,Assumed,,0.05,DCF 標準規格：RONIC＝WACC,,RONIC 相對 WACC 的差,,
-t_tgt,1.0,年,Derived,,,評價日 2026-12-31 → 2027-12-31,,目標時點距評價日（年）,,
+t_tgt,=val_yrs,年,Derived,,,＝val_yrs（評價日 2026-12-31 → 目標時點）；v0.1.1 固定為 1.0,,目標時點距評價日（年）,,
 cash_v,=Hist!D{bcash}+Hist!D{bfvtpl},NT$M,Derived,,,"上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：現金 10,133.460＋FVTPL 3.447",,現金及約當現金（2026-09-30）,,source
 debt_v,=Hist!D{bdebt},NT$M,Derived,,,上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：短借＋一年內到期長借＋長借,,銀行借款本金（2026-09-30）,,source
 lease_v,=Hist!D{blease},NT$M,Verified,,,上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取,,租賃負債（2026-09-30）,,source
-inv_v,=Hist!D{bhmc}+Hist!C{beqm},NT$M,Derived,,,"上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：大銀微 2,248.060；上銀 114 年度合併財務報告（202504_2049_AI1.pdf，2026-02-26）；https://financialfilings.com/filings/hiwin-2049/annual-report/2026/33550514/：權益法投資 368.670（2025-12-31；2026-09-30 未取得）",,非營業投資（大銀微 8% 公允價值＋權益法投資）,,source
+inv_v,=Hist!D{bhmc}+Hist!D{beqm},NT$M,Derived,,,"上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：大銀微 2,248.060；上銀 114 年度合併財務報告（202504_2049_AI1.pdf，2026-02-26）；https://financialfilings.com/filings/hiwin-2049/annual-report/2026/33550514/：權益法投資 368.670（2025-12-31；2026-09-30 未取得）",,非營業投資（公允價值權益工具＋權益法投資，2026-09-30）,,source
 inv_k,1.0,x,Assumed,0.0,,帳面（大銀微為公允價值）全額計入,,非營業投資計入比例,,
 mi_v,=Hist!D{bnci},NT$M,Verified,,,上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取,,非控制權益（帳面）,,source
 fc_da,=Hist!J{da}/Hist!J{rev},%,Derived,,,"9M26 折舊＋攤銷 1,902.3 ÷ 營收 21,997.5",,折舊攤銷 ÷ 營收（FY2027 起點）,,

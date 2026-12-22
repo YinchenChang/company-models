@@ -1,8 +1,8 @@
 #!/bin/bash
-# Snowflake 個股模型 v0.3：（影響拆解）→ 建置 → LibreOffice 重算 → Excel 具名相容 → 核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/snowflake/make_v03.sh                 # 沿用已存的影響拆解、敏感度與反解 data/decomp_v03_20261203.json、data/sens_v03_20261203.json、data/kreq_v03.json
-#   DECOMP=1 bash software_ai/snowflake/make_v03.sh        # 重跑影響拆解（工作單 G14 第 3 節；每步整本重算，約 8 次）
-#   SENS=1 bash software_ai/snowflake/make_v03.sh          # 重跑敏感度與反解（約 130 案＋28 次反解；並行數固定 1）
+# Snowflake 個股模型 v0.4：（影響拆解）→ 建置 → LibreOffice 重算 → Excel 具名相容 → 核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/snowflake/make_v04.sh                 # 沿用已存的影響拆解、敏感度與反解 data/decomp_v03_20261203.json、data/sens_v04_20261222.json、data/kreq_v04.json
+#   DECOMP=1 bash software_ai/snowflake/make_v04.sh        # 重跑影響拆解（工作單 G14 第 3 節；每步整本重算，約 8 次）
+#   SENS=1 bash software_ai/snowflake/make_v04.sh          # 重跑敏感度與反解（約 130 案＋28 次反解；並行數固定 1）
 #   WD=工作資料夾；LO＝LibreOffice 設定檔資料夾（預設 $WD/lo；多個代理同時建置時各用各的）
 # 市場輸入（現價、rf、同業 P/S、相對倍數）一律讀 software_ai/data 的資料檔（px.py）；換價時只換資料檔，不改本程式。
 set -euo pipefail
@@ -10,9 +10,9 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 D=software_ai/snowflake
 WD="${WD:-$(mktemp -d)}"; LO="${LO:-$WD/lo}"; mkdir -p "$WD/out" $D/dist "${TMPDIR:-/tmp}/scratch/snowflake"
 export LO_PROFILE="$LO"
-S=$D/data/sens_v03_20261203.json
-K=$D/data/kreq_v03.json
-OUT=$D/dist/20261203_Snowflake個股模型_v0.3.xlsx
+S=$D/data/sens_v04_20261222.json
+K=$D/data/kreq_v04.json
+OUT=$D/dist/20261222_Snowflake個股模型_v0.4.xlsx
 if [ "${DECOMP:-0}" = "1" ]; then
   python3 $D/decomp_snowflake.py "$WD/dec" "$LO"
 fi

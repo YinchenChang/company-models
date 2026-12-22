@@ -1,12 +1,17 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+stub0,"=(DATE(2027,7,31)-val_date)/365",年,Derived,,,公式,,評價日至 FY2027 年底（年）,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,公式,,"目標時點＝EDATE(股價基準日, 12)",,
 sh_out,821,百萬股,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；封面,,流通股數（2026-11-11，10-Q 封面）,,source
 rsu,16,百萬股,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；Note 12（2026-10-31）,,未歸屬 RSU（全額計入 DCF 股數）,,source
 psu,10,百萬股,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；Note 12（2026-10-31；最大可得股數）,,未歸屬 PSU（績效型，達標機率無證據）,,source
 psu_in,0,比例,Assumed,0,1,DCF 標準規格第 3 節（績效型獎酬只作敏感度）,,PSU 計入比例,,
 cash_0,=h_q127_cash+h_q127_sti+h_q127_lti,US$M,Derived,,,"PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；資產負債表 2,594＋461＋6,080（v0.3 為 2026-07-31：2,514＋557＋4,835）",,現金、短期與長期投資（2026-10-31）,,source
-conv,=h_q127_conv,US$M,Verified,,,"PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；資產負債表（可轉換票據 1,930，已重分類為短期；Note 9 公允價值約 1.9 十億）；v0.3 為 2026-07-31 的 1,774",,可轉換票據（2026-10-31，視為債務）,,source
-capcall,169,US$M,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；Note 3（2026-10-31）；v0.3 為 153（10-K，2026-07-31）,,Capped call 公允價值（非營業資產）,,source
+conv,1097,US$M,Verified,,,"PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；資產負債表（可轉換票據 1,930，已重分類為短期；Note 9 公允價值約 1.9 十億）；v0.3 為 2026-07-31 的 1,774",,可轉換票據本金（2026-10-31，視為債務）,,source
+capcall,0,US$M,Assumed,,169,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；Note 3（2026-10-31）；v0.3 為 153（10-K，2026-07-31）,,Capped call 公允價值計入額（非營業資產）,,source
+earnout,144,US$M,Verified,0,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；資產負債表附註：流動 92＋非流動 52（2026-07-31 為 116＋90）,,併購或有對價負債（2026-10-31）,,source
+litacc,153,US$M,Verified,0,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；承諾與或有事項附註（2026-07-31 為 151）,,已提列訴訟準備（2026-10-31）,,source
+q1_sbccf,=h_q127_sbccf,US$M,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；現金流量表,,FY2027 Q1 股票薪酬（現金流量表：equity-based awards）,,source
+q1_fcff,=h_q127_ocf-h_q127_cx-q1_sbccf-h_q127_oth*(1-tax_dcf),US$M,Derived,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；現金流量表與損益表,,FY2027 Q1 已實現 FCFF（模型口徑：營業現金流 − 資本支出 − 股票薪酬 − 稅後其他收入）,,source
 sh_q4,832,百萬股,Interested-party,,,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；調節表 non-GAAP 稀釋股數,,FY2026 Q4 稀釋股數（期末水準）,,source
 beta,"=MEDIAN(0.67*0.97+0.33,0.67*0.93+0.33)",x,Derived,=0.67*0.93+0.33,=0.67*0.97+0.33,StockAnalysis.com 統計頁 https://stockanalysis.com/stocks/panw/statistics/（2026-11-13 收盤；頁面 2026-11-14 更新；v0.3 未更新，對照用）原始 0.97；Yahoo Finance https://finance.yahoo.com/quote/PANW/key-statistics/（頁面未標日期）原始 0.93,,β（Blume 調整後兩來源中位數）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節（預設 5%，區間 4–6%）,,股權風險溢酬,,
@@ -48,7 +53,7 @@ tail_dist,0.0,%,Assumed,0.0,0.1,PANW 10-K FY2026（2026-09-10）https://www.sec.
 nm0,=h_ngebit_26/h_rev_26,%,Interested-party,0.27,0.33,"PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；調節表（3,356÷11,480）",,Non-GAAP 營業利益率（扣 AI 增量後的核心率）,,source
 nm_up,0.003,pt/年,Derived,0,0.01,FY2025 28.8% → FY2026 29.2%（+0.4pt）、FY2027 指引 29.5%（+0.3pt）：取最近兩年斜率 0.3pt；高案接近管理層 FY2028 調整後自由現金流率 40% 目標（Interested-party）,,Non-GAAP 營業利益率每年改善,,
 sbc_dn,0.005,pt/年,Derived,0,0.012,SBC-related charges ÷ 營收：FY2021 21.8%、FY2022 19.5%、FY2023 16.6%、FY2024 14.5%、FY2025 15.0%、FY2026 14.9%；六年回歸斜率約 −1.3pt、最近兩年約 +0.2pt（含 CyberArk 併購），取兩者平均約 0.5pt；高案＝公司自揭 1.2pt／年,,SBC 占營收每年下降,,
-amort_run,=4*h_q127_amort,US$M,Derived,900,1300,PANW 8-K 附件 99.1 FY2027 Q1 財報新聞稿（2026-11-18）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex991q127earningsrelease.htm；調節表 Q1 FY2027 282×4,,收購無形資產年攤銷（年化最近一季）,,source
+amort_run,=4*h_q127_amq,US$M,Derived,900,1300,PANW 8-K 附件 99.1 FY2027 Q1 財報新聞稿（2026-11-18）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex991q127earningsrelease.htm；調節表 Q1 FY2027 282×4,,收購無形資產年攤銷（年化最近一季）,,source
 acq27,250,US$M,Assumed,100,400,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；FY2026 295，Embrace、Console 已完成,,併購整合與交易費用 FY2027,,source
 acq28,100,US$M,Assumed,0,200,同上,,併購整合與交易費用 FY2028,,
 ysd,"=(h_oth_26+562)/AVERAGE(h_cashinv_25,h_cashinv_26)",%,Derived,0.035,0.055,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；其他收入淨額 −159＋公允價值損失 562＝403，除以平均現金與投資,,現金與投資收益率（占期初餘額）,,source
@@ -56,7 +61,7 @@ tax,0.22,%,Derived,0.18,0.26,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-
 tax_dcf,0.22,%,Assumed,0.12,0.25,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；FY2026 已付所得稅 199（約 5% 稅前）,,DCF 現金稅率（NOPAT 用）,,source
 dep_pct,=(h_da_26-h_amort_26)/h_rev_26,%,Derived,0.015,0.025,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；折舊與攤銷 855 減攤銷 638,,折舊（不含無形資產攤銷）占營收,,source
 cx_pct,=(h_cx_26-91)/h_rev_26,%,Derived,0.025,0.04,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；FCF 調節表 440 減總部購地 91,,資本支出占營收（不含總部購地）,,source
-nwc_r,0.3,比率,Assumed,0.15,0.45,對照：OCF 減淨利、SBC、折舊攤銷所得殘差 ÷ 營收增量，FY2025 0.79、FY2026 0.72（Derived，含遞延稅項雜訊，未取得 10-K 現金流量表逐項）,,營運資金淨流入 ÷ 營收增量（含遞延收入）,,
+nwc_r,0.3,比率,Assumed,0.15,0.45,對照：OCF 減淨利、SBC、折舊攤銷所得殘差 ÷ 營收增量，FY2025 0.79、FY2026 0.72（Derived，含遞延稅項雜訊，10-K 現金流量表的營運資產負債變動逐項未拆入本模型）,,營運資金淨流入 ÷ 營收增量（含遞延收入）,,
 bb,1000,US$M,Assumed,0,2000,"PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；FY2026 買回 1,000，授權剩餘 1,000（至 2026-12-31）",,年度買回（占用現金，不計入 DCF）,,source
 dil,0.018,%,Assumed,0.008,0.03,無直接揭露；不以公司指引股數校準,,年度淨發行（股票薪酬）占股數,,
 cogs_sh,=h_cogs_26/(h_cogs_26+h_opex_26),比例,Derived,,,"PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；3,403÷(3,403＋7,382)",,營業成本占總成本（營業成本＋營業費用）,,source

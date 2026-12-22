@@ -1096,13 +1096,13 @@
        "series": 0
       },
       {
-       "label": "@Sens!A26",
-       "value": "@Sens!D26",
+       "label": "@Sens!A18",
+       "value": "@Sens!D18",
        "series": 0
       },
       {
-       "label": "@Sens!A18",
-       "value": "@Sens!D18",
+       "label": "@Sens!A26",
+       "value": "@Sens!D26",
        "series": 0
       },
       {
@@ -4407,15 +4407,15 @@
      "collapse": true,
      "summary": "展開：改版紀錄",
      "head": [
-      "@改版紀錄_v0.5!B3",
-      "@改版紀錄_v0.5!C3",
-      "@改版紀錄_v0.5!D3",
-      "@改版紀錄_v0.5!E3",
-      "@改版紀錄_v0.5!F3"
+      "@改版紀錄_v0.6!B3",
+      "@改版紀錄_v0.6!C3",
+      "@改版紀錄_v0.6!D3",
+      "@改版紀錄_v0.6!E3",
+      "@改版紀錄_v0.6!F3"
      ],
      "rowgen": {
-      "sheet": "改版紀錄_v0.5",
-      "rows": "4-33",
+      "sheet": "改版紀錄_v0.6",
+      "rows": "4-35",
       "cols": [
        "B",
        "C",

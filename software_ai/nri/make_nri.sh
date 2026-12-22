@@ -1,13 +1,13 @@
 #!/bin/bash
-# NRI 個股模型 v0.3：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# NRI 個股模型 v0.4：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/nri/make_nri.sh            # 沿用已存的敏感度與反解
 #   SENS=1 bash software_ai/nri/make_nri.sh     # 改了輸入、公式或 facts 後重跑敏感度與反解
 #   WD=/tmp/g14/nri/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-${TMPDIR:-/tmp}/scratch/nri/make}"; mkdir -p "$WD/out" software_ai/nri/dist; export ROWMAP="$WD/rowmap.json"
-N=software_ai/nri; S=$N/data/sens_v03_20261203.json; K=$N/data/kreq_v03.json
-OUT=$N/dist/20261203_野村總研個股模型_v0.3.xlsx
+N=software_ai/nri; S=$N/data/sens_v04_20261222.json; K=$N/data/kreq_v04.json
+OUT=$N/dist/20261222_野村總研個股模型_v0.4.xlsx
 python3 $N/facts_nri.py
 python3 $N/build_nri.py "$WD/raw0.xlsx"
 if [ "${SENS:-0}" = "1" ]; then

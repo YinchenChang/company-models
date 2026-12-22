@@ -52,12 +52,12 @@ for s_ in "ABC":
         x = named(nm); e = snap["rev"][s_][str(y)] * 1000
         if abs(x - e) > 1e-6 * max(1, abs(e)):
             fail.append(f"{nm}：xlsx {x} ≠ 引擎 {e}")
-# 與對帳 2 預設變體對照（市場、滲透、份額讀線；每趟英里丙；誘發相對 2026、ε 讀線）：加權 38.98、A 164.11、B −0.63、C −6.91（容許 ±0.5）
-for key, ref in (("A", 164.11), ("B", -0.63), ("C", -6.91)):
+# 與對帳 2 預設變體對照（市場、滲透、份額讀線；每趟英里丙；誘發相對 2026、ε 讀線）：加權 38.93、A 163.19、B −0.46、C −6.54（v0.4：每趟英里起點 2.55）（容許 ±0.5）
+for key, ref in (("A", 163.19), ("B", -0.46), ("C", -6.54)):
     if abs(snap["scn"][key] - ref) > 0.5:
         fail.append(f"對帳 2 預設變體：情境 {key} {snap['scn'][key]:.2f} 與 {ref} 差超過 0.5")
-if abs(snap["weighted"] - 38.98) > 0.5:
-    fail.append(f"對帳 2 預設變體：加權 {snap['weighted']:.2f} 與 38.98 差超過 0.5")
+if abs(snap["weighted"] - 38.93) > 0.5:
+    fail.append(f"對帳 2 預設變體：加權 {snap['weighted']:.2f} 與 38.93 差超過 0.5")
 # In 頁線讀入值＝線成品 xlsx 的值（獨立重算：不經建置程式的 load_line）
 import importlib.util
 spec = importlib.util.spec_from_file_location("trb", os.path.join(HERE, "build_tesla_robotaxi.py"))

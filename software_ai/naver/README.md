@@ -1,4 +1,10 @@
-# Naver（韓國 035420）個股模型 v0.3
+# Naver（韓國 035420）個股模型 v0.4
+
+## v0.4 變更（2026-12-22，Gemini 稽核成立項目）
+成品 `dist/20261222_Naver個股模型_v0.4.xlsx` 與同名 `.html`；敏感度 `data/sens_v04_20261222.json`；v0.3 成品在 `dist/_待刪除/`。
+- 股權橋依 DCF 標準規格第 3a 節補上權益投資：聯營與合資帳面（含 LY Corp 控股公司）與公允價值金融資產，低案 0。v0.3 只計淨現金，漏列。
+- 加權目標價 169,405 → 225,986 韓元（同一現價 150,900，2026-12-18），上檔 +12.3% → +49.8%，評等中立 → 買進，距強力買進界線（+50%）只差 0.2 個百分點。
+- 判斷題（已取預設，可改）：LY 以帳面計；改用市值則加權目標價約 208,400（+38%，仍為買進）；不計公允價值金融資產約 218,046（+44%，仍為買進）。
 
 資料截止日 2026-12-02（最新財報 3Q26，截至 2026-12-02 無新季度實績）。成品日 2026-12-03。本版未預設任何投資觀點，結論全由資料與 Assumed 輸入推出。金額十億韓元，K-IFRS，曆年制。
 
@@ -59,4 +65,4 @@ A／B／C 只在三個 AI 驅動分化：FY2032 AI 回答占查詢比例、AI �
 ## 目錄與建置
 - `build_naver.py` 建模型；`facts_naver.py` 事實總帳（寫出 `data/facts_naver.csv`）；`sens_naver.py` 逐案重算敏感度並反解；`gen_html_json.py` 產 html.json；`check_naver.py` Naver 專屬核對；`segments.json` 分部對帳設定。
 - `data/`：研究包（research_naver.md、facts_naver.csv、segments.json）、Tokenomics 快照、敏感度結果。
-- 建置：`SENS=1 JOBS=1 WD=<工作目錄> bash software_ai/naver/make_naver.sh`（不加 SENS=1 沿用 `data/sens_v03_20261203.json`；LibreOffice 設定檔放 `$WD/lo`）。市場輸入由 `software_ai/data` 下檔案於建置時讀入。成品在 `dist/`（xlsx 與 html）。公開 repo，不含個人情境。
+- 建置：`SENS=1 JOBS=1 WD=<工作目錄> bash software_ai/naver/make_naver.sh`（不加 SENS=1 沿用 `data/sens_v04_20261222.json`；LibreOffice 設定檔放 `$WD/lo`）。市場輸入由 `software_ai/data` 下檔案於建置時讀入。成品在 `dist/`（xlsx 與 html）。公開 repo，不含個人情境。

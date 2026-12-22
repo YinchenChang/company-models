@@ -1,4 +1,6 @@
-# software_ai/snowflake/ — Snowflake（SNOW）個股模型 v0.3（原型 U：按用量計價）
+# software_ai/snowflake/ — Snowflake（SNOW）個股模型 v0.4（原型 U：按用量計價）
+
+**v0.4（2026-12-22，Gemini 稽核成立項目）：** 股數、RSU、選擇權與可轉債改用 2026-10-31 資料，並更正可轉債利差說明。加權目標價 208.63 → 212.42 美元（現價 294.88），上檔 −28.0%，評等放空不變。成品 `dist/20261222_Snowflake個股模型_v0.4.xlsx`，建置 `make_v04.sh`。
 
 
 **v0.3（2026-12-03；工作單 G14；會改值）：市場輸入改讀資料檔、股票薪酬口徑統一、Q3 FY27 實績滾入。** 評等由強力放空變為放空；加權目標價 193.08 美元（上檔 −35.4%，現價 298.75，2026-12-02）。
@@ -33,7 +35,7 @@
 
 **本版未做事前驗證**（專案負責人 2026-11-16 23:27 指示）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md` G、G2、G3 節。v0.2（2026-11-17）依 G3 四條由 v0.1 修正；v0.1、v0.1.1、v0.1.2 成品移到 `dist/_待刪除/`（待 專案負責人 決定刪除）。
 
-**建置：** `bash software_ai/snowflake/make_v03.sh`（`SENS=1` 重跑敏感度與反解，約 104 案＋28 次反解；`JOBS` 設並行數、`WD` 設工作資料夾，LibreOffice 用 `$WD/lo` 獨立設定檔）。成品 `dist/20261203_Snowflake個股模型_v0.3.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔只記結論摘要與診斷）。
+**建置：** `bash software_ai/snowflake/make_v04.sh`（`SENS=1` 重跑敏感度與反解，約 104 案＋28 次反解；`JOBS` 設並行數、`WD` 設工作資料夾，LibreOffice 用 `$WD/lo` 獨立設定檔）。成品 `dist/20261222_Snowflake個股模型_v0.4.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔只記結論摘要與診斷）。
 
 **命題：** AI 進入按用量計價的資料平台後，產品營收＝核心平台消耗＋AI 工作負載；AI 淨效果＝AI 營收增量 − 核心被替代的侵蝕 − 推論成本。AI 營收＝基準消耗 B ×（代理工作負載乘數 w ＋ 呼叫數 j × 每次推論成本 ×（1＋轉售加成 U_mk））；推論成本只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`，「推理聊天」任務），不自行估 token 價格。變數名稱與 `software_ai/unit_economics` 一致。
 
