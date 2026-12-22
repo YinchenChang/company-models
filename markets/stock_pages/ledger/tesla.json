@@ -3,28 +3,28 @@
   "page": "Tesla",
   "fig": "橫幅",
   "label": "股價",
-  "value": 363.559998,
+  "value": 393.329987,
   "source": "Val!C12"
  },
  {
   "page": "Tesla",
   "fig": "橫幅",
   "label": "股價日",
-  "value": "2026-12-16 收盤 363.559998（Yahoo Finance 日線，markets/prices/closes_latest.csv；每週換價 tools/weekly_px）；錨點 2026-11-20 收盤 345.82",
+  "value": "2026-12-18 收盤 393.329987（Yahoo Finance 日線，markets/prices/closes_latest.csv；每週換價 tools/weekly_px）；錨點 2026-11-20 收盤 345.82",
   "source": "README!B16"
  },
  {
   "page": "Tesla",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 83.5650599073904,
+  "value": 83.5616403787991,
   "source": "Val!C11"
  },
  {
   "page": "Tesla",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.770147815031646,
+  "value": -0.787553344162394,
   "source": "Val!C13"
  },
  {
@@ -45,7 +45,7 @@
   "page": "Tesla",
   "fig": "估值",
   "label": "DCF 目標價（情境加權）",
-  "value": 37.2282352683347,
+  "value": 37.221396211152,
   "source": "Val!C9"
  },
  {
@@ -73,14 +73,14 @@
   "page": "Tesla",
   "fig": "估值",
   "label": "DCF 樂觀（A）",
-  "value": 106.317709903075,
+  "value": 106.314010604846,
   "source": "Val!C4"
  },
  {
   "page": "Tesla",
   "fig": "估值",
   "label": "DCF 基準（B）",
-  "value": 21.2976155851321,
+  "value": 21.2857871198809,
   "source": "Val!D4"
  },
  {
@@ -136,14 +136,14 @@
   "page": "Tesla",
   "fig": "估值",
   "label": "情境目標價 樂觀（A）",
-  "value": 148.521635585899,
+  "value": 148.519785936785,
   "source": "Val!C7"
  },
  {
   "page": "Tesla",
   "fig": "估值",
   "label": "情境目標價 基準（B）",
-  "value": 69.7608345544242,
+  "value": 69.7549203217986,
   "source": "Val!D7"
  },
  {
@@ -185,7 +185,7 @@
   "page": "Tesla",
   "fig": "橫幅",
   "label": "升一級所需目標價",
-  "value": 181.779999,
+  "value": 196.6649935,
   "source": "Val!C20"
  },
  {
@@ -199,7 +199,7 @@
   "page": "Tesla",
   "fig": "反向",
   "label": "股權市值（股價 × 稀釋股數）",
-  "value": 1287365.952918,
+  "value": 1392781.483967,
   "source": "DCF!C6"
  },
  {
@@ -213,105 +213,105 @@
   "page": "Tesla",
   "fig": "資料狀態",
   "label": "模型標題",
-  "value": "Tesla（TSLA）個股模型 v0.5｜build_id v0.5-d6c71b3c53｜資料截止日 2026-11-16（股價 2026-12-16）｜成品日 2026-12-02｜股價基準日 2026-12-16",
+  "value": "Tesla（TSLA）個股模型 v0.5｜build_id v0.5-dfccae263e｜資料截止日 2026-11-16（股價 2026-12-18）｜成品日 2026-12-02｜股價基準日 2026-12-18",
   "source": "README!A1"
  },
  {
   "page": "Tesla",
   "fig": "資料狀態",
   "label": "模型狀態",
-  "value": "build_id v0.5-d6c71b3c53；模型狀態 CURRENT",
+  "value": "build_id v0.5-dfccae263e；模型狀態 CURRENT",
   "source": "README!B13"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "Optimus 份額 ×0.25 的加權目標價",
-  "value": 65.3947322256781,
+  "value": 65.3907183903493,
   "source": "Sens!D15"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "Optimus 份額 ×2 的加權目標價",
-  "value": 108.850614374895,
+  "value": 108.848070971799,
   "source": "Sens!E15"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "FSD 營收 ×0.6 的加權目標價",
-  "value": 69.2046118897238,
+  "value": 69.2008448096054,
   "source": "Sens!D13"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "FSD 營收 ×1.4 的加權目標價",
-  "value": 98.0772071259977,
+  "value": 98.0724863504987,
   "source": "Sens!E13"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "Robotaxi 營收 ×0.5 的加權目標價",
-  "value": 76.1417456328526,
+  "value": 76.1376942446389,
   "source": "Sens!D14"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "Robotaxi 營收 ×1.5 的加權目標價",
-  "value": 90.9883741819282,
+  "value": 90.9855865129593,
   "source": "Sens!E14"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.770147815031646,
+  "value": -0.7875533441623939,
   "source": "本頁計算：目標價 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "量：Optimus 市占加倍 上檔",
-  "value": -0.700597934388549,
+  "value": -0.7232652618174291,
   "source": "本頁計算：目標價 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "量：FSD 營收多四成 上檔",
-  "value": -0.7302310274355384,
+  "value": -0.7506610490125212,
   "source": "本頁計算：目標價 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "量：Robotaxi 營收多五成 上檔",
-  "value": -0.7497294127998972,
+  "value": -0.7686787442601998,
   "source": "本頁計算：目標價 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "量：Optimus 市占只剩四分之一 上檔",
-  "value": -0.8201267119996021,
+  "value": -0.8337509964874625,
   "source": "本頁計算：目標價 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "只看樂觀情境 上檔",
-  "value": -0.5914797106311487,
+  "value": -0.6224041114445082,
   "source": "本頁計算：目標價 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "樂觀情境、只用分部加總（算過的最高值） 上檔",
-  "value": -0.4753945364783422,
+  "value": -0.5151003799038516,
   "source": "本頁計算：目標價 ÷ Val!C12 − 1"
  },
  {
@@ -402,21 +402,21 @@
   "page": "Tesla",
   "fig": "反向",
   "label": "支持現價所需 Robotaxi 價值增加（十億美元）",
-  "value": 1724.28187093205,
+  "value": 1907.63428762726,
   "source": "Recon!C15"
  },
  {
   "page": "Tesla",
   "fig": "反向",
   "label": "升一級所需 Robotaxi 價值增加（十億美元）",
-  "value": 604.833216220749,
+  "value": 696.519953742909,
   "source": "Recon!C16"
  },
  {
   "page": "Tesla",
   "fig": "命題",
   "label": "Robotaxi 分部價值占加權目標價",
-  "value": 0.0757529533783199,
+  "value": 0.0757560533580328,
   "source": "Val!C25"
  },
  {
@@ -430,14 +430,14 @@
   "page": "Tesla",
   "fig": "圖1",
   "label": "股權市值（十億美元）",
-  "value": 1287.365952918,
+  "value": 1392.781483967,
   "source": "本頁計算：DCF!C6 ÷ 1000"
  },
  {
   "page": "Tesla",
   "fig": "圖1",
   "label": "現價成立所需增加的 Robotaxi 價值 ÷ 市值",
-  "value": 1.3393875044028603,
+  "value": 1.3696579898476442,
   "source": "本頁計算：Recon!C15 ÷（DCF!C6 ÷ 1000）"
  },
  {
@@ -465,21 +465,21 @@
   "page": "Tesla",
   "fig": "估值",
   "label": "上檔歸因：現金流折現",
-  "value": -0.448800424313548,
+  "value": -0.452684263288637,
   "source": "Val!C22"
  },
  {
   "page": "Tesla",
   "fig": "估值",
   "label": "上檔歸因：分部加總",
-  "value": -0.321347390718098,
+  "value": -0.334869080873757,
   "source": "Val!C23"
  },
  {
   "page": "Tesla",
   "fig": "估值",
   "label": "折現率（WACC）",
-  "value": 0.127195888986034,
+  "value": 0.127241677174933,
   "source": "DCF!C9"
  },
  {
@@ -507,378 +507,378 @@
   "page": "Tesla",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 4.936034276252828,
+  "value": 4.936236269778312,
   "source": "本頁計算：Recon!C4 ÷ Val!C11"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 294674.602344188,
+  "value": 294662.987557034,
   "source": "DCF!C33"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 27734.702290691,
+  "value": 27697.5641369726,
   "source": "DCF!C62"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": -65527.4904029318,
+  "value": -65571.8145327921,
   "source": "DCF!C91"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "明確期自由現金流現值 樂觀（A）",
-  "value": 46088.891008182,
+  "value": 46094.9989997695,
   "source": "DCF!C30"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "明確期自由現金流現值 基準（B）",
-  "value": -49367.2411607814,
+  "value": -49398.882374724,
   "source": "DCF!C59"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "明確期自由現金流現值 保守（C）",
-  "value": -79869.3976184371,
+  "value": -79912.6992500736,
   "source": "DCF!C88"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "情境目標價相對現價 0",
-  "value": -0.5914797106311487,
+  "value": -0.6224041114445082,
   "source": "本頁計算：Val!C7:E7 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "情境目標價相對現價 1",
-  "value": -0.8081174085757801,
+  "value": -0.822655473451612,
   "source": "本頁計算：Val!C7:E7 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "表2",
   "label": "情境目標價相對現價 2",
-  "value": -0.8728767323438738,
+  "value": -0.8824983183018418,
   "source": "本頁計算：Val!C7:E7 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "汽車毛利率 ±3 個百分點 低案相對基準",
-  "value": -0.03559659531855641,
+  "value": -0.03560650389760056,
   "source": "本頁計算：Sens!D12 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "汽車毛利率 ±3 個百分點 高案相對基準",
-  "value": 0.03559659531855619,
+  "value": 0.03560650389760056,
   "source": "本頁計算：Sens!E12 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "FSD 營收 ×0.6／×1.4 低案相對基準",
-  "value": -0.17184751657668096,
+  "value": -0.17185870818348914,
   "source": "本頁計算：Sens!D13 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "FSD 營收 ×0.6／×1.4 高案相對基準",
-  "value": 0.17366285903091727,
+  "value": 0.17365439340251676,
   "source": "本頁計算：Sens!E13 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Robotaxi 營收 ×0.5／×1.5 低案相對基準",
-  "value": -0.08883275238197119,
+  "value": -0.08884394921528826,
   "source": "本頁計算：Sens!D14 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Robotaxi 營收 ×0.5／×1.5 高案相對基準",
-  "value": 0.08883275238197097,
+  "value": 0.08884394921528815,
   "source": "本頁計算：Sens!E14 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 市占 ×0.25／×2 低案相對基準",
-  "value": -0.21743929462683653,
+  "value": -0.21745530492314313,
   "source": "本頁計算：Sens!D15 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 市占 ×0.25／×2 高案相對基準",
-  "value": 0.3025852490924663,
+  "value": 0.30260811633630236,
   "source": "本頁計算：Sens!E15 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 2027 年售價 3 萬／6 萬美元 低案相對基準",
-  "value": 0.06167365409562153,
+  "value": 0.06167352508082202,
   "source": "本頁計算：Sens!D16 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 2027 年售價 3 萬／6 萬美元 高案相對基準",
-  "value": -0.10610529441603078,
+  "value": -0.10610433080479353,
   "source": "本頁計算：Sens!E16 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 2035 年售價 1.8 萬／3.5 萬美元 低案相對基準",
-  "value": -0.15994272211186644,
+  "value": -0.15995163843628923,
   "source": "本頁計算：Sens!D17 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 2035 年售價 1.8 萬／3.5 萬美元 高案相對基準",
-  "value": 0.2412244695965311,
+  "value": 0.24123772834197932,
   "source": "本頁計算：Sens!E17 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 每台材料成本 3.5 萬／6.5 萬美元 低案相對基準",
-  "value": 0.025147623639506733,
+  "value": 0.025151885668035945,
   "source": "本頁計算：Sens!D18 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 每台材料成本 3.5 萬／6.5 萬美元 高案相對基準",
-  "value": -0.012573811819752811,
+  "value": -0.012575942834018528,
   "source": "本頁計算：Sens!E18 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 成本學習率 10%／25% 低案相對基準",
-  "value": -0.06566623264131,
+  "value": -0.06567542188786524,
   "source": "本頁計算：Sens!D19 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 成本學習率 10%／25% 高案相對基準",
-  "value": 0.052648195921867424,
+  "value": 0.0526564534504288,
   "source": "本頁計算：Sens!E19 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 製造附加成本 低案相對基準",
-  "value": 0.0057629970840540334,
+  "value": 0.005763973798925237,
   "source": "本頁計算：Sens!D20 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 製造附加成本 高案相對基準",
-  "value": -0.011525994168107179,
+  "value": -0.011527947597850141,
   "source": "本頁計算：Sens!E20 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 銷售服務費用 低案相對基準",
-  "value": 0.005612092884540898,
+  "value": 0.00561294470505147,
   "source": "本頁計算：Sens!D21 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 銷售服務費用 高案相對基準",
-  "value": -0.007482790512721271,
+  "value": -0.007483926273402441,
   "source": "本頁計算：Sens!E21 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 每台產能的資本支出 低案相對基準",
-  "value": 0.0016973316798825078,
+  "value": 0.0016981372405022732,
   "source": "本頁計算：Sens!D22 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "Optimus 每台產能的資本支出 高案相對基準",
-  "value": -0.004243329199704826,
+  "value": -0.004245343101257459,
   "source": "本頁計算：Sens!E22 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "2026 年資本支出 190／220 億美元 低案相對基準",
-  "value": 0.0007538692883737319,
+  "value": 0.0007540072443286139,
   "source": "本頁計算：Sens!D23 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "2026 年資本支出 190／220 億美元 高案相對基準",
-  "value": -0.001507738576748796,
+  "value": -0.001508014488658338,
   "source": "本頁計算：Sens!E23 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "2027 年資本支出占營收 18%／32% 低案相對基準",
-  "value": 0.03206928900082184,
+  "value": 0.03208936568959975,
   "source": "本頁計算：Sens!D24 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "2027 年資本支出占營收 18%／32% 高案相對基準",
-  "value": -0.032069289000821954,
+  "value": -0.032089365689600746,
   "source": "本頁計算：Sens!E24 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "2035 年資本支出占營收 6%／10% 低案相對基準",
-  "value": 0.012797096661196994,
+  "value": 0.012802814965213738,
   "source": "本頁計算：Sens!D25 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "2035 年資本支出占營收 6%／10% 高案相對基準",
-  "value": -0.012797096661197216,
+  "value": -0.012802814965213738,
   "source": "本頁計算：Sens!E25 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "設備折舊年限 6／10 年 低案相對基準",
-  "value": 0.025151649300690693,
+  "value": 0.02516497291033226,
   "source": "本頁計算：Sens!D26 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "設備折舊年限 6／10 年 高案相對基準",
-  "value": -0.017607522336047232,
+  "value": -0.01761668593032173,
   "source": "本頁計算：Sens!E26 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "營運資金 低案相對基準",
-  "value": 0.010763091182544038,
+  "value": 0.010768424304310242,
   "source": "本頁計算：Sens!D27 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "營運資金 高案相對基準",
-  "value": -0.021526182365088187,
+  "value": -0.021536848608621817,
   "source": "本頁計算：Sens!E27 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖3",
   "label": "晶片廠額外資本支出（每年 150 億美元，兩年） 高案相對基準",
-  "value": -0.021941659981010164,
+  "value": -0.02195809471153143,
   "source": "本頁計算：Sens!E28 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "β 1.26／1.86 低案相對基準",
-  "value": 0.05410626909704552,
+  "value": 0.05411404486216598,
   "source": "本頁計算：Sens!D5 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "β 1.26／1.86 高案相對基準",
-  "value": -0.04096465626676293,
+  "value": -0.040970382194209676,
   "source": "本頁計算：Sens!E5 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "股權風險溢酬 4%／6% 低案相對基準",
-  "value": 0.05645720884072336,
+  "value": 0.05646533997125691,
   "source": "本頁計算：Sens!D6 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "股權風險溢酬 4%／6% 高案相對基準",
-  "value": -0.04229837017260252,
+  "value": -0.0423042872039715,
   "source": "本頁計算：Sens!E6 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "折現率 ±1 個百分點 低案相對基準",
-  "value": 0.03688623200735219,
+  "value": 0.03686820890194653,
   "source": "本頁計算：Sens!D7 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "折現率 ±1 個百分點 高案相對基準",
-  "value": -0.03040499816716813,
+  "value": -0.030393264552237786,
   "source": "本頁計算：Sens!E7 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "永續成長率 2%／4% 低案相對基準",
-  "value": -0.001863092403276423,
+  "value": -0.0018630358116079604,
   "source": "本頁計算：Sens!D8 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "永續成長率 2%／4% 高案相對基準",
-  "value": 0.0018630924032763119,
+  "value": 0.0018630358116078494,
   "source": "本頁計算：Sens!E8 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "新投資報酬率高於折現率 5 個百分點 高案相對基準",
-  "value": 0.016713266590293818,
+  "value": 0.016700573884864456,
   "source": "本頁計算：Sens!E9 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "終值改用另一種算法 高案相對基準",
-  "value": 0.03139633429709843,
+  "value": 0.03137058273979609,
   "source": "本頁計算：Sens!E10 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "稅率 20% 低案相對基準",
-  "value": 0.02044955266112547,
+  "value": 0.020452460948898743,
   "source": "本頁計算：Sens!D11 ÷ Val!C11 − 1"
  },
  {
@@ -899,147 +899,147 @@
   "page": "Tesla",
   "fig": "圖4",
   "label": "分部加總折現率 12%／18% 低案相對基準",
-  "value": 0.18643293348545753,
+  "value": 0.18644056273667187,
   "source": "本頁計算：Sens!D30 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "分部加總折現率 12%／18% 高案相對基準",
-  "value": -0.14314493701172715,
+  "value": -0.14315079482163473,
   "source": "本頁計算：Sens!E30 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "分部加總折現年數 9 年 低案相對基準",
-  "value": 0.10522455602431324,
+  "value": 0.10522886204770154,
   "source": "本頁計算：Sens!D31 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "車輛業務本益比 8／16 倍 低案相對基準",
-  "value": -0.0408438632522663,
+  "value": -0.040845534674195605,
   "source": "本頁計算：Sens!D32 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "車輛業務本益比 8／16 倍 高案相對基準",
-  "value": 0.0408438632522663,
+  "value": 0.040845534674195605,
   "source": "本頁計算：Sens!E32 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "車輛業務淨利率 8%／14% 低案相對基準",
-  "value": -0.0408438632522663,
+  "value": -0.040845534674195605,
   "source": "本頁計算：Sens!D33 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "車輛業務淨利率 8%／14% 高案相對基準",
-  "value": 0.020421931626133816,
+  "value": 0.020422767337097136,
   "source": "本頁計算：Sens!E33 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "能源與服務本益比 10／20 倍 低案相對基準",
-  "value": -0.024967866923408688,
+  "value": -0.024968888664179012,
   "source": "本頁計算：Sens!D34 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "能源與服務本益比 10／20 倍 高案相對基準",
-  "value": 0.0249678669234088,
+  "value": 0.024968888664179012,
   "source": "本頁計算：Sens!E34 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "能源與服務淨利率 10%／18% 低案相對基準",
-  "value": -0.024967866923408688,
+  "value": -0.024968888664179012,
   "source": "本頁計算：Sens!D35 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "能源與服務淨利率 10%／18% 高案相對基準",
-  "value": 0.014980720154044613,
+  "value": 0.014981333198506919,
   "source": "本頁計算：Sens!E35 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "成長業務市銷率係數 0.5／1.0 低案相對基準",
-  "value": -0.18902319361314857,
+  "value": -0.18903092886358208,
   "source": "本頁計算：Sens!D36 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "成長業務市銷率係數 0.5／1.0 高案相對基準",
-  "value": 0.1260154624087655,
+  "value": 0.12602061924238805,
   "source": "本頁計算：Sens!E36 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "現金流折現權重 30%／70% 低案相對基準",
-  "value": 0.22179999483233082,
+  "value": 0.22182544027416906,
   "source": "本頁計算：Sens!D37 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "現金流折現權重 30%／70% 高案相對基準",
-  "value": -0.22179999483232715,
+  "value": -0.22182544027416795,
   "source": "本頁計算：Sens!E37 ÷ Val!C11 − 1"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "權重 30% 的目標價",
-  "value": 102.099789763013,
+  "value": 102.097738045858,
   "source": "Sens!D37"
  },
  {
   "page": "Tesla",
   "fig": "圖4",
   "label": "權重 70% 的目標價",
-  "value": 65.0303300517681,
+  "value": 65.0255427117403,
   "source": "Sens!E37"
  },
  {
   "page": "Tesla",
   "fig": "反向",
   "label": "支持現價所需基準情境 Robotaxi 價值",
-  "value": 1723.65150047364,
+  "value": 1907.00391716885,
   "source": "Recon!D15"
  },
  {
   "page": "Tesla",
   "fig": "反向",
   "label": "升一級所需基準情境 Robotaxi 價值",
-  "value": 604.202845762339,
+  "value": 695.889583284498,
   "source": "Recon!D16"
  },
  {
   "page": "Tesla",
   "fig": "表3",
   "label": "所需價值 ÷ 市值",
-  "value": 1.3393875044028603,
+  "value": 1.3696579898476442,
   "source": "本頁計算：Recon!C15 × 1000 ÷ DCF!C6"
  },
  {
   "page": "Tesla",
   "fig": "表3",
   "label": "升一級所需價值 ÷ 市值",
-  "value": 0.4698222870115585,
+  "value": 0.5000927724563375,
   "source": "本頁計算：Recon!C16 × 1000 ÷ DCF!C6"
  },
  {
@@ -1802,7 +1802,7 @@
   "page": "Tesla",
   "fig": "圖5",
   "label": "現價 ÷ 2030 樂觀每股盈餘",
-  "value": 57.90171951422021,
+  "value": 62.64298247632261,
   "source": "本頁計算：Val!C12 ÷ PL!H26"
  },
  {
@@ -4560,7 +4560,7 @@
   "page": "Tesla",
   "fig": "表6",
   "label": "Robotaxi 價值若回到原始檔水準的加權目標價（線性近似）",
-  "value": 185.4328406374465,
+  "value": 185.4294211088552,
   "source": "本頁計算：Val!C11 ＋ 每股差 ×（1 − In!E156）"
  },
  {
@@ -4609,7 +4609,7 @@
   "page": "Tesla",
   "fig": "表7",
   "label": "股價日",
-  "value": "2026-12-16 收盤 363.559998（Yahoo Finance 日線，markets/prices/closes_latest.csv；每週換價 tools/weekly_px）；錨點 2026-11-20 收盤 345.82",
+  "value": "2026-12-18 收盤 393.329987（Yahoo Finance 日線，markets/prices/closes_latest.csv；每週換價 tools/weekly_px）；錨點 2026-11-20 收盤 345.82",
   "source": "README!B16"
  },
  {
@@ -4637,7 +4637,7 @@
   "page": "Tesla",
   "fig": "表7",
   "label": "評等升一級的股價（目標價 ÷ 0.5）",
-  "value": 167.1301198147808,
+  "value": 167.1232807575982,
   "source": "本頁計算：Val!C11 ÷ 0.5"
  },
  {
@@ -4854,14 +4854,14 @@
   "page": "Tesla",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.8976008486270959,
+  "value": -0.9053685265772732,
   "source": "本頁計算：Val!C9 ÷ Val!C12 − 1"
  },
  {
   "page": "Tesla",
   "fig": "橫幅",
   "label": "分部加總相對現價",
-  "value": -0.6426947814361963,
+  "value": -0.6697381617475151,
   "source": "本頁計算：Val!C10 ÷ Val!C12 − 1"
  }
 ]
