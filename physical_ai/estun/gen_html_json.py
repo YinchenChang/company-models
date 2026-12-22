@@ -213,7 +213,7 @@ recon = {"id": "recon", "title": "對帳：實績、券商預測、線模型與�
                 "row_fmt": {str(r): ({c: "p1" for c in "BCD"} if "%" in (RC[f"B{r}"].number_format or "") else {c: "n2" for c in "BCD"} if "0.00" == RC[f"B{r}"].number_format else {})
                             for r in range(4, lr_end + 1) if ("%" in (RC[f"B{r}"].number_format or "") or RC[f"B{r}"].number_format == "0.00")}}},
     {"type": "table", "caption": "@Q!A1", "head": [f"@Q!{c}3" for c in "ABCD"],
-     "rowgen": {"sheet": "Q", "rows": "4-12", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"]}},
+     "rowgen": {"sheet": "Q", "rows": "4-16", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"]}},
     {"type": "table", "collapse": True, "summary": "展開：線層級變數對帳（工業機器人線模型）", "head": [f"@對帳!{c}3" for c in "ABCDGI"],
      "rowgen": {"sheet": "對帳", "rows": f"4-{RE.max_row}", "cols": list("ABCDGI"), "fmts": ["", "", "", "", "tag", ""]}}]}
 
