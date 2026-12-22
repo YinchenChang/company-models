@@ -1370,6 +1370,83 @@ def main():
         CP.column_dimensions["A"].width = 48; CP.column_dimensions["G"].width = 70
         for col in "BCDEF": CP.column_dimensions[col].width = 11
 
+    # ---------------- CPU：伺服器 CPU 環節（v0.24 r1；決策 S63；Andy 2026-12-22「為啥各硬體環節中沒有估算 CPU」） ----------------
+    # 顆數＝各平台基準顆數 × 每顆加速器配的 CPU（機櫃內主機＋AI 叢集另配）；金額＝顆數 × 每顆金額。
+    # 只新增：不改任何既有名稱的值。NVIDIA 整櫃的 Grace／Vera 已含在 GPU／ASIC 晶片金額（每封裝 NVIDIA 營收口徑），另列「其中」與扣除後的晶片金額，避免重複計算。
+    CPUWS = None; CUROW = {}
+    if "cpa_nv" in INROW and UN is not None and RC is not None and "d1_mkt" in RCROW:
+        CPUWS = wb.create_sheet("CPU")
+        CPUWS["A1"] = ("CPU — 伺服器 CPU 環節（2026–2029；基準）：顆數＝各平台基準顆數（Units 頁 × crd_k）× 每顆加速器配的 CPU（In 頁 M34）；"
+                       "金額＝顆數 × 每顆金額。NVIDIA 整櫃內的 Grace／Vera 已計在 GPU／ASIC 晶片金額（Recon D1），本頁另列並給扣除後的晶片金額；"
+                       "x86、自研 ASIC 主機 CPU 與 AI 叢集另配的 CPU 不在晶片金額內。一般企業伺服器 CPU 不屬本環節，只列對照")
+        hdr(CPUWS, 3, ["項目", "單位", "2026", "2027", "2028", "2029", "說明"])
+        CC = {2026: "C", 2027: "D", 2028: "E", 2029: "F"}
+        def cpc(r, y, f, fmt="0.000", fill=None):
+            c = CPUWS.cell(r, list(CC).index(y) + 3, f); c.number_format = fmt
+            if fill: c.fill = fill
+            return c
+        def ub(k, y): return f"Units!{CC[y]}{UROW[k]}*crd_k_{y % 100}"
+        r = 4
+        CPUWS.cell(r, 1, "A. 顆數（百萬顆）").font = BOLD; r += 1
+        for key, lab, f_, note in (
+                ("nvgr", "NVIDIA 整櫃 Grace（Blackwell）", lambda y: f"=cpa_nv*{ub('bw', y)}", "Blackwell 基準顆數 × cpa_nv"),
+                ("nvve", "NVIDIA 整櫃 Vera（Rubin、Rubin Ultra）", lambda y: f"=cpa_nv*{ub('rb', y)}+cpa_ru*{ub('ru', y)}", "Rubin × cpa_nv＋Rubin Ultra × cpa_ru"),
+                ("x86", "HGX／AMD 主機 CPU（x86）", lambda y: f"=cpa_x86*({ub('hp', y)}+{ub('amd', y)})", "（Hopper＋AMD）× cpa_x86"),
+                ("asic", "自研 ASIC 主機 CPU（TPU、Trainium、其他）", lambda y: f"=cpa_asic*({ub('tpu', y)}+{ub('trn', y)}+{ub('oth', y)})", "（TPU＋Trainium＋其他）× cpa_asic")):
+            CPUWS.cell(r, 1, lab); CPUWS.cell(r, 2, "百萬顆")
+            for y in CC: cpc(r, y, f_(y))
+            CPUWS.cell(r, 7, note); CUROW["u_" + key] = r; r += 1
+        CPUWS.cell(r, 1, "機櫃內主機 CPU 小計").font = BOLD; CPUWS.cell(r, 2, "百萬顆")
+        for y, col in CC.items(): cpc(r, y, "=" + "+".join(f"{col}{CUROW['u_' + k]}" for k in ("nvgr", "nvve", "x86", "asic")), "0.000", KEY)
+        CUROW["u_rack"] = r; r += 1
+        CPUWS.cell(r, 1, "AI 叢集另配的 CPU（Agent 編排、沙箱、獨立 CPU 機櫃）"); CPUWS.cell(r, 2, "百萬顆")
+        for y in CC: cpc(r, y, f"=cpx_{y % 100}*Units!{CC[y]}{UROW['totB']}")
+        CPUWS.cell(r, 7, "基準加速器顆數合計 × cpx_<年>"); CUROW["u_x"] = r; r += 1
+        CPUWS.cell(r, 1, "AI 相關 CPU 合計").font = BOLD; CPUWS.cell(r, 2, "百萬顆")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['u_rack']}+{col}{CUROW['u_x']}", "0.000", KEY)
+        CUROW["u_tot"] = r; r += 1
+        CPUWS.cell(r, 1, "每顆加速器配的 CPU（合計 ÷ 基準加速器顆數）"); CPUWS.cell(r, 2, "顆／顆")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['u_tot']}/Units!{col}{UROW['totB']}")
+        CUROW["ratio"] = r; r += 1
+        CPUWS.cell(r, 1, "對照：DIGITIMES AI 伺服器 CPU（7 月版）"); CPUWS.cell(r, 2, "百萬顆")
+        cpc(r, 2026, "=scpu_ai_26"); cpc(r, 2027, "=scpu_ai_27"); CPUWS.cell(r, 7, "2027 年合計依 cpx_27 的定義對齊本列"); CUROW["dg_ai"] = r; r += 1
+        CPUWS.cell(r, 1, "對照：DIGITIMES 全部伺服器 CPU（10 月版）"); CPUWS.cell(r, 2, "百萬顆")
+        cpc(r, 2026, "=scpu_tot_26b"); cpc(r, 2027, "=scpu_tot_27b"); CPUWS.cell(r, 7, "含一般企業伺服器；本環節只計 AI 相關"); CUROW["dg_tot"] = r; r += 1
+        r += 1
+        CPUWS.cell(r, 1, "B. 金額（十億美元）").font = BOLD; r += 1
+        CPUWS.cell(r, 1, "NVIDIA 整櫃 Grace／Vera 金額（已含在 GPU／ASIC 晶片金額內）"); CPUWS.cell(r, 2, "US$B")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['u_nvgr']}*cpp_gr+{col}{CUROW['u_nvve']}*cpp_ve", "0.00")
+        CUROW["v_nv"] = r; r += 1
+        CPUWS.cell(r, 1, "x86 與自研 ASIC 主機 CPU 金額"); CPUWS.cell(r, 2, "US$B")
+        for y, col in CC.items(): cpc(r, y, f"=({col}{CUROW['u_x86']}+{col}{CUROW['u_asic']})*cpp_host", "0.00")
+        CUROW["v_host"] = r; r += 1
+        CPUWS.cell(r, 1, "AI 叢集另配的 CPU 金額"); CPUWS.cell(r, 2, "US$B")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['u_x']}*cpp_x", "0.00")
+        CUROW["v_x"] = r; r += 1
+        CPUWS.cell(r, 1, "AI 伺服器 CPU 市場（合計）").font = BOLD; CPUWS.cell(r, 2, "US$B")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['v_nv']}+{col}{CUROW['v_host']}+{col}{CUROW['v_x']}", "0.00", KEY)
+        CUROW["v_tot"] = r; r += 1
+        CPUWS.cell(r, 1, "GPU／ASIC 晶片金額（Recon D1，含 NVIDIA 整櫃 CPU）"); CPUWS.cell(r, 2, "US$B")
+        for j, y in enumerate(CC): cpc(r, y, f"=Recon!{'DEFG'[j]}{RCROW['d1_mkt']}", "0.00")
+        CUROW["v_chip"] = r; r += 1
+        CPUWS.cell(r, 1, "GPU／ASIC 晶片金額（扣除 NVIDIA 整櫃 CPU）").font = BOLD; CPUWS.cell(r, 2, "US$B")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['v_chip']}-{col}{CUROW['v_nv']}", "0.00", KEY)
+        CPUWS.cell(r, 7, "與本頁 CPU 市場相加不重複"); CUROW["v_chipx"] = r; r += 1
+        CPUWS.cell(r, 1, "NVIDIA 整櫃 CPU ÷ GPU／ASIC 晶片金額"); CPUWS.cell(r, 2, "%")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['v_nv']}/{col}{CUROW['v_chip']}", "0.0%")
+        CUROW["nvsh"] = r; r += 1
+        CPUWS.cell(r, 1, "每 GW AI 伺服器 CPU 內容（US$M／GW）"); CPUWS.cell(r, 2, "US$M/GW")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['v_tot']}/Deploy!{col}{DROW['gwB']}*1000", "#,##0")
+        CUROW["pgw"] = r; r += 1
+        CPUWS.cell(r, 1, "對照：AMD＋Intel 伺服器 CPU 營收（DIGITIMES 2027 預估）"); CPUWS.cell(r, 2, "US$B")
+        cpc(r, 2027, "=scpu_rev_amd27+scpu_rev_intc27", "0.0"); CPUWS.cell(r, 7, "全部伺服器（含一般企業）"); r += 1
+        CPUWS.cell(r, 1, "對照：NVIDIA CPU 營收 FY2027（公司說法，2026-02 至 2027-01）"); CPUWS.cell(r, 2, "US$B")
+        cpc(r, 2026, "=scpu_rev_nv27", "0.0"); CPUWS.cell(r, 7, "本頁 2026 年 NVIDIA 整櫃＋另配 Vera 可與此相比"); r += 1
+        CPUWS.cell(r, 1, "對照：全部伺服器 CPU 市場（BofA；2030 年 1,250 億美元）"); CPUWS.cell(r, 2, "US$B")
+        cpc(r, 2026, "=scpu_mkt_boa26", "0.0"); r += 1
+        CPUWS.column_dimensions["A"].width = 58; CPUWS.column_dimensions["G"].width = 60
+        for col in "BCDEF": CPUWS.column_dimensions[col].width = 10
+
     # ---------------- Conflicts：跨模型同一變數不同值的登錄 ----------------
     CF = wb.create_sheet("Conflicts")
     CF["A1"] = ("Conflicts — 跨模型衝突登錄：同一個行業變數在兩個以上公司模型有不同值。本庫的任務是讓每個變數只有一個值；"
@@ -1772,6 +1849,27 @@ def main():
             c = IF.cell(r, 5, f"=Coord!{col}{COROW['cur']}"); c.font = GREEN; c.number_format = "0.00"
             IF.cell(r, 9, f"Coord!{col}{COROW['cur']}")
             name(wb, nm_, f"Interface!$E${r}"); IFNAMES.append(nm_); r += 1
+    if CPUWS is not None:
+        # v0.24 r1（決策 S63）：伺服器 CPU 環節。放在本頁最後，不移動既有名稱的列位；向量名稱，欄 E–H＝2026–2029
+        r += 1
+        IF.cell(r, 1, "G. 伺服器 CPU 環節（v0.24 r1；CPU 頁；欄 E–H＝2026–2029）。SIF_GpuAsicMktExCpu_Base 與 SIF_CpuMkt_Base 相加不重複；SIF_GpuAsicMkt_Base 不變（仍含 NVIDIA 整櫃 CPU）").font = BOLD; r += 1
+        hdr(IF, r, ["名稱", "項目", "單位", "", "2026", "2027", "2028", "2029", "來源位置"]); r += 1
+        for nm_, key, lab, unit, fm in (("SIF_CpuUnitsRack_Base", "u_rack", "機櫃內主機 CPU 顆數", "百萬顆", "0.000"),
+                                        ("SIF_CpuUnitsX_Base", "u_x", "AI 叢集另配的 CPU 顆數", "百萬顆", "0.000"),
+                                        ("SIF_CpuUnits_Base", "u_tot", "AI 相關 CPU 顆數合計", "百萬顆", "0.000"),
+                                        ("SIF_CpuPerAccel_Base", "ratio", "每顆加速器配的 CPU", "顆／顆", "0.000"),
+                                        ("SIF_CpuMktNV_Base", "v_nv", "NVIDIA 整櫃 Grace／Vera 金額（已含在 SIF_GpuAsicMkt_Base）", "US$B", "0.00"),
+                                        ("SIF_CpuMktHost_Base", "v_host", "x86 與自研 ASIC 主機 CPU 金額", "US$B", "0.00"),
+                                        ("SIF_CpuMktX_Base", "v_x", "AI 叢集另配的 CPU 金額", "US$B", "0.00"),
+                                        ("SIF_CpuMkt_Base", "v_tot", "AI 伺服器 CPU 市場", "US$B", "0.00"),
+                                        ("SIF_GpuAsicMktExCpu_Base", "v_chipx", "GPU／ASIC 晶片金額（扣除 NVIDIA 整櫃 CPU）", "US$B", "0.00"),
+                                        ("SIF_CpuPerGW", "pgw", "每 GW AI 伺服器 CPU 內容", "US$M/GW", "#,##0")):
+            kr = CUROW[key]
+            IF.cell(r, 1, nm_); IF.cell(r, 2, lab); IF.cell(r, 3, unit)
+            for j in range(4):
+                c = IF.cell(r, 5 + j, f"=CPU!{'CDEF'[j]}{kr}"); c.font = GREEN; c.number_format = fm
+            IF.cell(r, 9, f"CPU!C{kr}:F{kr}")
+            name(wb, nm_, f"Interface!$E${r}:$H${r}"); IFNAMES.append(nm_); r += 1
     for col, w in zip("ABCDEFGHI", (30, 50, 9, 10, 10, 10, 10, 14, 16)):
         IF.column_dimensions[col].width = w
 
@@ -1967,6 +2065,7 @@ def main():
         ("v0.1 範圍：(1) Tokenomics v21.7 鏡像（22 個名稱）與下游舊快照差異；(2) 加速器顆數層、記憶體價格路徑、HBM 市場（由 markets/memory/market.py 逐字搬入，數值不變）；(3) 跨模型衝突登錄；(4) Interface、Checks、Decisions。網通、CoWoS、載板、組裝電源散熱、設備依規劃書分段併入。", False),
         ("v0.2：In 頁 Assumed 列全部補上區間、缺來源列補來源；新增 M5 節 2029 平台別顆數成長（單一來源，取代台積電、網通模型的寫死值與 NAND 模型的合計年增）與 Units 頁；Interface 新增 SIF_UnitsPlat_*、SIF_UnitsGrowth29。", False),
         ("v0.3：新增 M6 節（加速器每顆售價、ASIC 核心價、HBM 代購比例；原在 nvidia、avgo 模型）與 M7 節（ASIC 設計服務份額；原在 avgo、mrvl、mediatek、alchip 模型）、ShareTbl 頁（同一平台份額加總 ≤ 100%）；In 頁新增 J 欄第二來源。", False),
+        ("v0.24 r1（2026-12-22；原地修補、不升版、不改任何既有數值；決策 S63）：新增伺服器 CPU 環節——In 頁 M34（每顆加速器配的 CPU、AI 叢集另配的 CPU、每顆金額、對照用的 DIGITIMES 10 月更新與 AMD／Intel／NVIDIA／BofA 金額）、CPU 頁、Interface G 節（SIF_CpuMkt_Base 等 10 個向量名稱；SIF_GpuAsicMktExCpu_Base＝晶片金額扣除 NVIDIA 整櫃 Grace／Vera，與 CPU 市場相加不重複）。目前沒有任何基準或個股計算讀取。", False),
         ("v0.24（2026-12-18；會改值；決策 S62；對帳單 02-AI供應鏈/對帳/20261218_對帳單_HBM2027市場與DRAM2028價格.md）：HBM 2027 單價年增 +80% → +100%（TrendForce、Goldman Sachs 較新來源）；情境 B 一般 DRAM 季價 2027Q1–2029Q4 改依 Omdia、Goldman Sachs（年均 2028 −47% → 約 −19.5%、2029 −3% → 約 −19%）；HBM 單價 2028 −25% → −10%、2029 0 → −10%。HBM 市場 2027／2028／2029 由 153.3／132.3／146.7 變 170.3／176.4／176.0（十億美元）；顆數、供給、份額不變。報告 docs/reports/20261218_v0.24_build.md。", False),
         ("v0.23（2026-12-16；會改值；Andy 2026-12-16 在決定卡選「現在跟進」；決策 S61；對帳單 02-AI供應鏈/對帳/20261216_對帳單_Siliconomics跟進Wattonomics_v0.4.0.md）：讀回 Wattonomics v0.4.0 的換算值 crd_x2（21.052／23.782／26.930／26.159；原 21.052／23.782／28.265／28.478）與 2029 年證據比例 crd_ew_29（0.199／0.229／0.242）；2028、2029 年基準依連續法由 36.193／36.466 變 34.484／33.497（2026、2027 不變）；逐年狀態不變；沒有改任何顆數、單價、份額輸入。報告 docs/reports/20261216_v0.23_build.md。", False),
         ("v0.22 r1（2026-12-16；原地修補、不升版、不改任何既有數值；Andy 2026-12-16「要補」；決策 S60）：In 頁新增 M33 伺服器 CPU 出貨顆數（一般、AI、合計；2025–2027；DIGITIMES，經濟日報轉述），Interface 新增 SIF_scpu_*。目前沒有任何基準或個股計算讀取。", False),
