@@ -1,0 +1,8 @@
+環節鍵,環節,供應商與份額,口徑與期間,標記,出處,網址,疑點
+sbw,線控轉向（SBW）,耐世特 Nexteer（港股 1316）中國 SBW 份額約 35%；浙江世寶（A 股）、Hyundai Mobis（韓股）,份額為產業媒體彙整業界估計，未註明期間,Interested-party,36氪／車云（智慧車模型輸入頁 emb26 列出處）；供應商名單取自智慧車模型下游取數表,https://www.36kr.com/p/3888250770750216,另有裝車資料顯示 2026 年 6 月 SBW 單月搭載滲透率只超過 1%（新浪汽車 2026-09-08 引芝能智芯／NE 時代裝車資料庫）
+emb,線控煞車（EMB）,伯特利（A 股 603596）：2026 年 3 月首個 EMB 項目量產，至 6 月底累計交付約 5 萬件，已獲 4 家車企 4 個量產項目；未查到份額,公司宣布（2026-09-07），經新浪汽車轉述,Interested-party,新浪汽車 2026-09-08,https://auto.sina.cn/2026-09-08/detail-iniraita9224550.d.html,
+comp,運算（SoC＋域控）,英偉達 NVIDIA（美）39.4%、地平線 Horizon（港股 9660）22.8%，加上華為（未上市）三家合計近 80%,2026 上半年中國自主品牌乘用車城區 NOA 晶片（含選裝、預埋）,Verified,高工智能汽車研究院（太平洋汽車轉述，網易 2026-07-30）,https://c.m.163.com/news/a/L33K11L005279745.html,
+lidar,LiDAR,華為（未上市）34.2%、禾賽 Hesai（美股／港股）31.1%、圖達通 Seyond 15.3%、速騰聚創 RoboSense（港股 2498）14.0%,2026 上半年中國乘用車 LiDAR 裝機量；取原文排名表，原文正文把第一名寫成禾賽，前兩名有出入,Verified,蓋世汽車研究院（Gasgoo）2026 年 1–6 月 ADAS 零組件排名,https://autonews.gasgoo.com/articles/market-industry/rankings-of-adas-component-suppliers-in-china-jan-jun-2026-chins-local-suppliers-gain-ground-gasgoo-automotive-research-institute-2089996545528455168,
+sens,相機與毫米波雷達,前視相機：舜宇智行（舜宇光學，港股 2382）10.0%、博世 10.0%、電裝 9.3%、采埃孚 7.0%；車用影像感測器（CIS，全球營收，2024 年）：豪威 OmniVision（A 股 603501）32.9%、安森美（美）30.4%；毫米波雷達未查到 2026 年份額,前視相機＝2026 上半年中國乘用車裝機套數；CIS＝2024 年全球車用 CIS 營收,Verified,蓋世汽車研究院 2026 年 1–6 月排名；鳳凰網科技引 Frost & Sullivan,https://tech.ifeng.com/c/8wZMUdQ2Mr8,
+lic,智駕方案／授權費,第三方城市 NOA 方案：Momenta（未上市）43.8%、華為 19.3%、元戎啟行 17.8%、輕舟智航 9.2%；但全部 NOA 車有 70.9% 是車廠自研，這部分的錢留在車廠,第三方份額為 2025 至 2026 上半年城市 NOA；自研占比為 2026 上半年全部 NOA,Interested-party,佐思汽研報告，經 21 世紀經濟報道 2026-10-30 轉述,https://www.sfccn.com/2026/10-30/zMMDE1MDhfMjI4ODQzMg.html,
+l3,L3 冗餘（第二套運算、感測、電源）,同運算與感測環節的供應商；模型未拆分,—,Assumed,智慧車模型輸入頁 l3_add,,

@@ -38,6 +38,8 @@ Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics 各一張給
 4. **獨立核對。** 內容有變動（資料或文字）的頁，發布前由沒有參與製作的代理對照底層資料核對數字與文字；核對者只看底層資料與 `ledger/`，不看舊版頁面。
 5. **成品進版控。** `site/` 與 `ledger/` 是提交的成品（資料夾不叫 `dist/`：它是網站的檔案樹，不進 Drive 成品對照表 `tools/drive_sync/manifest.csv`）；`check.py` 保證它們等於從底層資料重新產生的結果，發布腳本只發布通過核對的成品。
 6. 本 repo 為公開 repo：頁面與程式不放任何個人情境。
+7. **頁首寫版本與日期。** 每頁頁首列出所讀模型的版本與日期（取自成品檔名 `YYYYMMDD_名稱_vX`）與「本頁最後更新」。頁上的數字或文字有任何改動，就把 `lib.py` 的 `UPDATED` 改成當天日期；`check.py` 檢查它不早於模型日期。
+8. Robonomics 表 4 的供應商與份額是外部報告的資料，放在 `data/robonomics_smartcar_suppliers.csv`（每列附口徑、出處、網址、標記），不是模型輸出；換資料時改這個檔。
 
 ## 資料改了之後（或要改頁面內容時）
 
