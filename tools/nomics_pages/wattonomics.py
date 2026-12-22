@@ -219,7 +219,7 @@ lead = [f"<b>規模</b>：全球 AI 資料中心 2025 年底 {fmt(ye[1], 0)} GW�
 tiles = [("2025 年底上線", fmt(ye[1], 1), "GW", "全市場"), ("2028 年底上線", fmt(ye[4], 0), "GW", "基準路徑"), ("2027 年資金缺口", f"${fmt(short[3], 0)}B", "", "11 家合計"), ("2027 證據比例", pct(ev[2027]), "", "新增 GW 中有證據的部分")]
 navs = [("c1", "圖1 規模"), ("c2", "圖2 新增與證據"), ("c3", "圖3 錢夠不夠"), ("c4", "圖4 誰缺錢"), ("c5", "圖5 錢流向"), ("t1", "表1 GW逐年"), ("t2", "表2 缺口逐年"), ("t3", "表3 11家"), ("t4", "表4 誰擁有"), ("t5", "表5 已發生融資")]
 foot = f"資料：Wattonomics {VER} 快照（{D['source']['file']}）。本頁所有數字由程式自快照讀出或換算，未手寫。只呈現基準路徑（證據比例另附低、高區間）。"
-out = page("Wattonomics｜全市場要蓋多少 GW、錢夠不夠", f"第 1 層：把 Tokenomics 的 1 GW 放大到全市場。版本 {VER}。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs)
+out = page("Wattonomics｜全市場要蓋多少 GW、錢夠不夠", "第 1 層：把 Tokenomics 的 1 GW 放大到全市場。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs, meta_line(P, [("Wattonomics", D["source"]["file"])]))
 open(sys.argv[1], "w").write(out)
 write_ledger(sys.argv[2])
 print("ok", len(LEDGER))

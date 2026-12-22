@@ -1,0 +1,86 @@
+{
+ "folder": "physical_ai/rainbow_robotics",
+ "own_symbol": "277810.KQ",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E59",
+   "kind": "value",
+   "symbol": "277810.KQ",
+   "anchor": 408000,
+   "anchor_close": 408000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B59",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "277810.KQ"
+  },
+  {
+   "sheet": "In",
+   "cell": "H59",
+   "kind": "note",
+   "symbol": "277810.KQ",
+   "anchor": 408000.0,
+   "anchor_close": 408000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E60",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "277810.KQ"
+  },
+  {
+   "sheet": "In",
+   "cell": "E89",
+   "kind": "value",
+   "symbol": "454910.KS",
+   "anchor": 47500,
+   "anchor_close": 47500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H89",
+   "kind": "note",
+   "symbol": "454910.KS",
+   "anchor": 47500.0,
+   "anchor_close": 47500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E94",
+   "kind": "value",
+   "symbol": "9880.HK",
+   "anchor": 57.900002,
+   "anchor_close": 57.900002
+  },
+  {
+   "sheet": "In",
+   "cell": "H94",
+   "kind": "note",
+   "symbol": "9880.HK",
+   "anchor": 57.900002,
+   "anchor_close": 57.900002
+  },
+  {
+   "sheet": "In",
+   "cell": "E99",
+   "kind": "value",
+   "symbol": "2432.HK",
+   "anchor": 14.4,
+   "anchor_close": 14.4
+  },
+  {
+   "sheet": "In",
+   "cell": "H99",
+   "kind": "note",
+   "symbol": "2432.HK",
+   "anchor": 14.4,
+   "anchor_close": 14.4
+  }
+ ]
+}

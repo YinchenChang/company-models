@@ -1342,5 +1342,19 @@
   "label": "華為昇騰 910C 每元產出比（基準）",
   "value": 0.14545454545454545,
   "source": "產出比基準 ÷ 持有成本比基準"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "頁首",
+  "label": "Tokenomics 模型版本與日期",
+  "value": "v22.6｜2026-12-12",
+  "source": "20261212_Tokenomics_v22.6.xlsx"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "頁首",
+  "label": "本頁最後更新",
+  "value": "2026-12-22",
+  "source": "lib.UPDATED"
  }
 ]

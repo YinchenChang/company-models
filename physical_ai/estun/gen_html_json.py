@@ -34,8 +34,8 @@ for s, nm in (("A", "情境 A（樂觀）"), ("B", "情境 B（基準）"), ("C"
     h = find(P, nm); pre = "" if s == "B" else f"（情境 {s}）"
     lab = lambda t, h=h, pre=pre: find(P, t + pre, h)
     PR[s] = dict(hdr=h + 1, rob=lab("機器人及智能製造系統 營收"), core=lab("自動化核心部件及運動控制系統 營收"), rev=lab("營收（合併）"),
-                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用（銷售＋管理＋研發＋財務）"),
-                 op=lab("營業利益（毛利 − 期間費用；不含減值、公允價值、補助）"), opm=lab("營業利益率"),
+                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用（銷售＋管理＋研發；不含財務費用）"), fin=lab("財務費用（利息為主）"),
+                 op=lab("營業利益（毛利 − 期間費用；息前，不含減值、公允價值、補助）"), opm=lab("營業利益率"),
                  nonop=lab("業外與其他損益淨額（公允價值、補助、減值、稅金及附加）"), pbt=lab("稅前利益"), tax=lab("所得稅"), nit=lab("稅後淨利（含少數股東）"),
                  nci=lab("少數股東損益"), ni=lab("歸屬母公司淨利"), nim=lab("淨利率"), niy=lab("淨利年增率"), sh=lab("股數（百萬股）"), eps=lab("EPS（元）"),
                  da=lab("折舊攤銷"), cx=lab("資本支出"), fcff=lab("FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加）"), gate=lab("FCFF 扣股利（收支）"))
@@ -58,7 +58,7 @@ VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後",
                                        up="上檔空間：加權目標價", rt="估值評等（只看上檔空間）", gate="收支關卡：FY2026–FY2030 FCFF 扣股利合計（情境 A／B／C，百萬元）",
                                        gb="入不敷出判定用（情境 B 合計）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）", upb="升一級所需目標價（上一級邊界）",
                                        a1="DCF 貢獻＝w ×（DCF − 現價）÷ 現價", a2="未調整 Comparable 貢獻＝(1 − w) ×（未調整 − 現價）÷ 現價", a3="相對倍數調整貢獻",
-                                       relnow="本公司現行前瞻倍數 ÷ 同業中位數（西南 2027E EPS 口徑）", relreq="支持現價所需的相對倍數係數（DCF 不變）",
+                                       relnow="本公司現行前瞻倍數 ÷ 同業中位數（資料商共識前瞻 EPS 口徑）", relreq="支持現價所需的相對倍數係數（DCF 不變）",
                                        relflip="評等升一級所需的相對倍數係數", pei="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS",
                                        ke="股權成本 ke＝rf＋β ×（ERP＋CRP）", kd="稅後債務成本", wacc="WACC", g="永續成長率 g", ronic="RONIC",
                                        tm="模型折現期間（評價日→目標時點，年）", th="持有期間（股價基準日→目標時點，年；上檔空間不是年化報酬）").items()}
@@ -103,8 +103,8 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n2"), ""],
                   [il("px"), iv("px", "n2"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等", vv("rt"), "；收支關卡", vv("gj"), "（情境 B 自由現金流扣股利，FY2026–FY2030 合計 ", vv("gb", "B", "n1"),
-                 " 百萬元）。現價對西南證券 FY2027 預測 EPS 約為 ", f"@Comp!F15|n0", " 倍本益比，是日本同業中位數的 ", vv("relnow", "B", "n1"),
-                 " 倍；資產負債表為估計值（見資料狀態），結論的主要變動來源是毛利率與期間費用率。"]}
+                 " 百萬元）。現價對資料商共識前瞻 EPS 約為 ", f"@Comp!F18|n0", " 倍本益比，是同業（匯川＋四家日本同業）中位數的 ", vv("relnow", "B", "n1"),
+                 " 倍；資產負債表讀自三季報原文，結論的主要變動來源是同業倍數、毛利率與期間費用率。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "theme", "title": "合併營收依官方兩分部堆疊（百萬元）與毛利率：FY2024–FY2032（情境 B）", "x": f"@PL!D{B['hdr']}:L{B['hdr']}", "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.3,
@@ -121,8 +121,8 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 元（DCF ", vv("dcf", "B", "n2"), "、同業本益比 ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 元 ", vv("up", "B", "sp1"), "。"],
         ["營收：前三季營收年減（第三季降幅更大），模型 FY2026 營收 ", f"@PL!F{B['rev']}|n0", " 百萬元，FY2027 起依線模型裝機成長與國產占比上升，扣單價年降，情境 B 年增見損益章。"],
         ["獲利：毛利率由 2025 年回升到 2026 年前三季；前三季淨利含公允價值利得（非經常，詳資料狀態章）。情境 B 營業利益率 FY2030 ", f"@PL!J{B['opm']}|p1", "。"],
-        ["倍數：現價對西南證券 FY2027 預測 EPS 約 ", "@Comp!F15|n0", " 倍；日本同業中位數 ", "@Comp!F13|n1", " 倍；Comparable 要支持現價，相對倍數係數須達 ", vv("relreq", "B", "n1"), "。"],
-        ["資料限制：資產負債表、稅與少數股東損益、折舊與資本支出歷史、β 未取得，皆以區間假設。"]]},
+        ["倍數：現價對資料商共識前瞻 EPS 約 ", "@Comp!F18|n0", " 倍；同業（匯川＋四家日本同業）中位數 ", "@Comp!F13|n1", " 倍；Comparable 要支持現價，相對倍數係數須達 ", vv("relreq", "B", "n1"), "。"],
+        ["槓桿：資產負債表日淨負債是 FY2026 EBITDA 的 ", f"@Recon!B{find(RC, '淨負債 ÷ FY2026 EBITDA', exact=False)}|n1", " 倍（門檻 ", f"@Recon!C{find(RC, '淨負債 ÷ FY2026 EBITDA', exact=False)}|n1", " 倍）、利息保障 ", f"@Recon!B{find(RC, '利息保障倍數', exact=False)}|n1", " 倍（門檻 ", f"@Recon!C{find(RC, '利息保障倍數', exact=False)}|n1", " 倍），靠滾借維持營運資金。"]]},
     {"type": "h3", "text": "範圍"},
     {"type": "note", "parts": ["@README!A9"]}]}
 
@@ -145,7 +145,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n2"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n1"), ("cash_v", "n0"), ("debt_v", "n0"), ("nci_v", "n0"))]},
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("relnow", "n2"), ("relreq", "n2"), ("relflip", "n2"), ("pei", "n1"), ("tm", "n2"), ("th", "n2"))]},
-    {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（股價皆為股價基準日收盤；中國同業前瞻 EPS 未取得，不進中位數）", "head": [f"@Comp!{c}4" for c in "ABEFG"],
+    {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（股價皆為股價基準日收盤；前瞻 EPS 為本專案各同業模型 FY2027 值）", "head": [f"@Comp!{c}4" for c in "ABEFG"],
      "rowgen": {"sheet": "Comp", "rows": "5-11", "cols": list("ABEFG"), "fmts": ["", "", "n2", "n1", ""]}},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{IN[k]}|{f}", iv(k, f), f"@In!F{IN[k]}|{f}", f"@In!G{IN[k]}|tag"] for k, f in (("w_dcf", "p0"), ("tp_wA", "p0"), ("tp_wB", "p0"), ("tp_wC", "p0"), ("rel_k", "n2"), ("pe_peer", "n1"))]}]}
@@ -164,11 +164,11 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "bars": [{"name": ["情境 ", s, "：合併營收"], "y": pl("rev", s, "D"), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm", "B", "D"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。歷史與 FY2026 三情境相同，分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：GAAP（中國會計準則，公司法定財報口徑），未做 Non-GAAP 調整。營業費用含財務費用；營業利益＝毛利 − 期間費用，不含減值、公允價值變動、補助與稅金及附加（歸入業外與其他損益淨額）。營業成本與毛利由披露毛利率推得。FY2023 的分部與毛利率、歷史稅前利益與所得稅與少數股東損益本輪未找到，標「未揭露」。歷史數字為媒體與券商轉錄。"]},
+    {"type": "note", "parts": ["會計口徑：GAAP（中國會計準則，公司法定財報口徑），未做 Non-GAAP 調整。營業費用不含財務費用（財務費用另列一行，在營業利益之下）；營業利益＝毛利 − 期間費用（息前），不含減值、公允價值變動、補助與稅金及附加（歸入業外與其他損益淨額）。2024–2025 年讀自年報原文；FY2023 的分部與毛利率取自券商點評，FY2023 少數股東損益、折舊與資本支出未讀取，標「未揭露」。"]},
     {"type": "table", "caption": "標準損益表（GAAP，中國會計準則；百萬元，EPS 為元）：FY2024–FY2025 實績、FY2026 一至九月實績加第四季假設、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [prow("rev", "n1"), prow("yoy", "p1"), prow("cogs", "n1"), prow("gp", "n1"), prow("gm", "p1"), prow("opex", "n1"),
-              prow("op", "n1"), prow("opm", "p1"), prow("nonop", "n1"), prow("pbt", "n1"), prow("tax", "n1"), prow("nit", "n1"), prow("nci", "n1"), prow("ni", "n1"),
+              prow("op", "n1"), prow("opm", "p1"), prow("fin", "n1"), prow("nonop", "n1"), prow("pbt", "n1"), prow("tax", "n1"), prow("nit", "n1"), prow("nci", "n1"), prow("ni", "n1"),
               prow("sh", "n1"), prow("eps", "n2"), prow("nim", "p1"), prow("niy", "p1")]},
     {"type": "pl", "collapse": True, "summary": "展開：三情境損益（A／B／C 並列，含折線；FY2026 起）", "years": f"@PL!F{B['hdr']}:L{B['hdr']}",
      "metrics": [{"name": "合併營收（百萬元）", "fmt": "n0", "chart": True, "rows": {s: pl("rev", s, "F") for s in "ABC"}},
@@ -213,7 +213,7 @@ recon = {"id": "recon", "title": "對帳：實績、券商預測、線模型與�
                 "row_fmt": {str(r): ({c: "p1" for c in "BCD"} if "%" in (RC[f"B{r}"].number_format or "") else {c: "n2" for c in "BCD"} if "0.00" == RC[f"B{r}"].number_format else {})
                             for r in range(4, lr_end + 1) if ("%" in (RC[f"B{r}"].number_format or "") or RC[f"B{r}"].number_format == "0.00")}}},
     {"type": "table", "caption": "@Q!A1", "head": [f"@Q!{c}3" for c in "ABCD"],
-     "rowgen": {"sheet": "Q", "rows": "4-8", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"]}},
+     "rowgen": {"sheet": "Q", "rows": "4-16", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"]}},
     {"type": "table", "collapse": True, "summary": "展開：線層級變數對帳（工業機器人線模型）", "head": [f"@對帳!{c}3" for c in "ABCDGI"],
      "rowgen": {"sheet": "對帳", "rows": f"4-{RE.max_row}", "cols": list("ABCDGI"), "fmts": ["", "", "", "", "tag", ""]}}]}
 
@@ -231,7 +231,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "埃斯頓（Estun）", "ticker": "002747.SZ", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A2",
-       "question": "國產工業機器人第一梯隊，在營收年減、毛利率回升、價格戰與淨利含非經常利得的情況下，現價隱含多高的獲利與倍數；資產負債表缺漏下結論能撐多遠",
+       "question": "國產工業機器人出貨第一，但營收年減、利潤率個位數、淨負債偏高；現價隱含的獲利與倍數，營運撐得起嗎",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：線模型高裝機、取得份額）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：線模型低裝機、價格競爭）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}

@@ -299,7 +299,7 @@ lead = [f"<b>量</b>：加速器基準出貨 2026 年 {fmt(tot_base[0], 0)} 百�
 tiles = [("2027 加速器出貨", fmt(tot_base[1], 1), "百萬顆", "基準"), ("NVIDIA 顆數占比 2027", pct(nvsh[1]), "", f"2026 年 {pct(nvsh[0])}"), ("HBM 需求÷供給 2027", pct(hb[1]), "", f"2026 年 {pct(hb[0])}"), ("兩層差距 2027", pct(diff[1]), "", "晶片層高於資料中心層")]
 navs = [("c1", "圖1 顆數"), ("c1b", "圖1b 金額"), ("c2", "圖2 環節成長"), ("c3", "圖3 瓶頸"), ("c4", "圖4 HBM"), ("c5", "圖5 對帳"), ("c6", "圖6 記憶體價格"), ("t1", "表1 顆數"), ("t2", "表2 市場"), ("t3", "表3 瓶頸"), ("t4", "表4 HBM"), ("t5", "表5 對帳")]
 foot = f"資料：Siliconomics {VER} 快照（{D['source']['file']}）與 baseline_status.json（產生日 {ST['generated']}）。圖 5 與表 5 的資料中心層數字出自 Wattonomics {WAT_CONV_LABEL}。本頁所有數字由程式自快照讀出或換算，未手寫。只呈現基準值。圖上灰底的「預估」區從 2027 年起；2026 年的值多數也是估計而不是全年實績。"
-out = page("Siliconomics｜晶片與硬體供應鏈的量、價、瓶頸", f"第 2 層：把全市場 GW 拆成晶片與零組件。版本 {VER}。這一層多加一張圖（記憶體價格）。讀法：先看圖，再看表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs)
+out = page("Siliconomics｜晶片與硬體供應鏈的量、價、瓶頸", "第 2 層：把全市場 GW 拆成晶片與零組件。這一層多加一張圖（記憶體價格）。讀法：先看圖，再看表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs, meta_line(P, [("Siliconomics", D["source"]["file"])]))
 open(sys.argv[1], "w").write(out)
 write_ledger(sys.argv[2])
 print("ok", len(LEDGER))
