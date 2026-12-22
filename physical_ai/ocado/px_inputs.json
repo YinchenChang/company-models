@@ -1,0 +1,38 @@
+{
+ "folder": "physical_ai/ocado",
+ "own_symbol": "OCDO.L",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E75",
+   "kind": "value",
+   "symbol": "OCDO.L",
+   "anchor": 310.2,
+   "anchor_close": 310.200012
+  },
+  {
+   "sheet": "In",
+   "cell": "B75",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "OCDO.L"
+  },
+  {
+   "sheet": "In",
+   "cell": "H75",
+   "kind": "note",
+   "symbol": "OCDO.L",
+   "anchor": 310.200012,
+   "anchor_close": 310.200012
+  },
+  {
+   "sheet": "In",
+   "cell": "E76",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "OCDO.L"
+  }
+ ]
+}
