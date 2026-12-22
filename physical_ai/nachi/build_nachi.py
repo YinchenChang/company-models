@@ -30,6 +30,7 @@ SAI = "stockanalysis.com Nachi-Fujikoshi income statement（資料商標準化�
 SAB = "stockanalysis.com Nachi-Fujikoshi balance sheet（最新欄 2026-08-31；頁面 2026-11-29）https://stockanalysis.com/quote/tyo/6474/financials/balance-sheet/"
 SAC = "stockanalysis.com Nachi-Fujikoshi cash flow statement（頁面 2026-11-29）https://stockanalysis.com/quote/tyo/6474/financials/cash-flow-statement/"
 SAS = "stockanalysis.com Nachi-Fujikoshi statistics（資料商；頁面報價日 2026-09-28）https://stockanalysis.com/quote/tyo/6474/statistics/"
+SPLIT = "股票分割：2026-11-27 起 1 股分為 5 股（Business Insider Japan 2026-12 分割一覽 https://businessinsider.jp/article/2612-list-of-6-stocks-with-a-stock-split-around-nov-and-dec；Yahoo Finance 6474.T 分割紀錄 2026-11-27 5:1，markets/invest_map/data/closes_extra_20261222_strong.csv.splits.txt）；本模型每股數字一律換成分割後口徑（原值 ÷ 5，股數 × 5）"
 YCL = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）"
 JGB10 = "日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與本專案 Nabtesco、Fanuc、NSK、THK、SMC 模型同一取值，跨模型一致；逾期）"
 CO = "發行公司（立場：自家業績與前景）"
@@ -77,10 +78,10 @@ inp("guid_op", "公司計畫：FY2026 合併營業利益", "¥B", None, 15.3, No
     "第 3 季累計 115 億日圓、進度 74.9%（" + EDB + "）；H1 增益要因：售價適正化 +20 億、操業度 +11 億、匯率 +9 億、材料漲價 −18 億（" + GAIYO + "）", CO)
 inp("guid_ord", "公司計畫：FY2026 經常利益", "¥B", None, 13.3, None, "Interested-party", TS2Q + "：通期 13,300 百萬日圓", "第 3 季累計 109 億日圓（" + EDB + "）", CO)
 inp("guid_ni", "公司計畫：FY2026 歸屬母公司淨利", "¥B", None, 7.5, None, "Interested-party", TS2Q + "：通期 7,500 百萬日圓；EPS 344.20 日圓", "第 3 季累計 66 億日圓、進度 88.4%（" + EDB + "）", CO)
-inp("guid_eps", "公司計畫：FY2026 每股盈餘", "¥", None, 344.20, None, "Interested-party", TS2Q + "：344.20 日圓", "只用於現行前瞻 P/E 對照", CO)
+inp("guid_eps", "公司計畫：FY2026 每股盈餘（分割後口徑）", "¥", None, 68.84, None, "Derived", TS2Q + "：344.20 日圓（分割前）÷ 5；" + SPLIT, "只用於現行前瞻 P/E 對照", CO)
 inp("guid_da", "公司計畫：FY2026 折舊費", "¥B", None, 18.5, None, "Interested-party", GAIYO + "：通期計画 減価償却費 18,500 百萬日圓", "FY2025 實績 18,707；H1 8,852", CO)
 inp("guid_cx", "公司計畫：FY2026 設備投資", "¥B", None, 16.0, None, "Interested-party", GAIYO + "：通期計画 設備投資 16,000 百萬日圓", "FY2025 實績 9,911（公司口徑）；H1 6,811；現金流量表資本支出 FY2025 8,213（" + SAC + "）", CO)
-inp("divd_fy26", "FY2026 每股股利（期末一次；公司預想）", "¥", None, 110.0, None, "Interested-party", TS2Q + "：期末 110 日圓（期初預想 100）", "FY2025 實績 100", CO)
+inp("divd_fy26", "FY2026 每股股利（期末一次；公司預想；分割後口徑）", "¥", None, 22.0, None, "Derived", TS2Q + "：期末 110 日圓（分割前；期初預想 100）÷ 5；" + SPLIT, "FY2025 實績 100（分割前）", CO)
 inp("gm_fy26", "FY2026 毛利率（毛利 ÷ 營收）", "%", 0.225, 0.235, 0.245, "Assumed",
     "公司未給毛利計畫；FY2025 22.45%、截至 2026-05 的近 12 個月 23.49%（" + SAI + "）", "只決定毛利與銷管費用的拆分；營業利益由分部利益加總，不受本列影響")
 inp("nci_fc", "非支配股東損益（FY2026 起每年）", "¥B", -0.2, 0.1, 0.4, "Assumed", "FY2023 0.037、FY2024 −0.603、FY2025 −0.063（" + TS25 + "；" + SAI + "）", "公司未給計畫")
@@ -143,12 +144,12 @@ inp("fc_wc", "營運資金增加 ÷ 營收增量", "%", 0.30, 0.45, 0.55, "Deriv
 inp("pay_r", "配息率（FY2027 起；股利 ÷ 歸屬母公司淨利）", "%", 0.25, 0.33, 0.40, "Assumed", "FY2026 預想 110 ÷ 344.20 ＝ 32%；FY2025 100 ÷ 233.48 ＝ 43%；公司方針為安定配當（" + TS25 + "）", "只進收支關卡，不進 DCF；自家股買回（FY2025 36.9 億日圓）不計入收支關卡")
 
 sec("F. 估值輸入（評價日 2026-08-31＝最近取得的資產負債表日；目標時點 2027-11-20）")
-inp("px", "股價（2026-11-20 收盤）", "¥", None, 4495.0, None, "Verified", YCL + "：6474.T 2026-11-20 收盤 4,495", "未還原股利。資料商頁面 2026-09-28 報價 5,530；之後全球 AI 與機械股回落")
+inp("px", "股價（2026-11-20 收盤；分割調整）", "¥", None, 899.0, None, "Verified", YCL + "：6474.T 2026-11-20 收盤 4,495（分割前）；Yahoo 分割調整後 899（markets/invest_map/data/closes_extra_20261222_strong.csv）", "未還原股利。資料商頁面 2026-09-28 報價 5,530；之後全球 AI 與機械股回落")
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同上", "")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
-inp("sh_iss", "已發行股數（含自己株式）", "百萬股", None, 24.919343, None, "Verified", TS2Q + "：24,919,343 股", "")
-inp("sh_trs", "自己株式（2026-05-31）", "百萬股", None, 3.123106, None, "Verified", TS2Q + "：3,123,106 股（2025-11-30 3,140,988）", "2026-06 以後的買回未取得")
-inp("sh_v", "評價日股數（已發行 − 自己株式）", "百萬股", None, "=sh_iss-sh_trs", None, "Derived", "DCF 標準規格第 3 節；潛在股式調整後 EPS 公司未列（無稀釋性證券）", "資料商 21.80 百萬股（" + SAS + "）")
+inp("sh_iss", "已發行股數（含自己株式；分割後口徑）", "百萬股", None, 124.596715, None, "Derived", TS2Q + "：24,919,343 股（分割前）× 5；" + SPLIT, "")
+inp("sh_trs", "自己株式（2026-05-31；分割後口徑）", "百萬股", None, 15.61553, None, "Derived", TS2Q + "：3,123,106 股（分割前；2025-11-30 3,140,988）× 5", "2026-06 以後的買回未取得")
+inp("sh_v", "評價日股數（已發行 − 自己株式）", "百萬股", None, "=sh_iss-sh_trs", None, "Derived", "DCF 標準規格第 3 節；潛在股式調整後 EPS 公司未列（無稀釋性證券）", "資料商 21.80 百萬股（分割前口徑，× 5 ＝ 109.0；" + SAS + "）")
 inp("cash_v", "現金及約當現金（2026-08-31）", "¥B", None, 39.006, None, "Verified", SAB + "：39,006 百萬日圓", "資料商轉錄第 3 季決算短信，未直接對照原文")
 inp("debt_v", "有息負債（2026-08-31；短期 31.952＋一年內到期長期 12.275＋長期 50.867）", "¥B", None, "=31.952+12.275+50.867", None, "Verified", SAB + "：總負債 95,094 百萬日圓",
     "公司口徑有利子負債 2026-05-31 94,104（" + GAIYO + "）")
@@ -166,7 +167,7 @@ inp("kd", "稅前負債成本", "%", None, "=rf+0.005", None, "Assumed", "rf ＋
 inp("g_cap", "永續成長率上限", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)", "")
 inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）；高案 +5pt", "")
 inp("wacc_adj", "WACC 調整（基準 0；Sens 用 −1pt／+2pt）", "pt", -0.01, 0.0, 0.02, "Assumed", "負債占資本約一半，WACC 低；高案 +2pt 檢驗結論對折現率的依賴", "")
-inp("dps_tgt", "評價日到目標時點之每股股利（FY2026 期末 110，2027-02 支付）", "¥", None, "=divd_fy26", None, "Assumed", TS2Q + "：期末 110；無中間配當", "FY2027 期末股利於 2028-02 支付，在目標時點之後")
+inp("dps_tgt", "評價日到目標時點之每股股利（FY2026 期末 22（分割後；分割前 110），2027-02 支付）", "¥", None, "=divd_fy26", None, "Assumed", TS2Q + "：期末 110；無中間配當", "FY2027 期末股利於 2028-02 支付，在目標時點之後")
 inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,8,31))/365", None, "Derived", "2026-08-31 → 2027-11-20", "")
 inp("w_dcf", "DCF 權重（其餘為 Comparable：同業前瞻 P/E）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺不二越對同業的歷史前瞻 P/E 比值）", "第 10 節第 18 條：列為承重輸入")
@@ -189,8 +190,8 @@ PE_MED = statistics.median(PEV)
 inp("pe_med", "同業前瞻 P/E 中位數（7 家；進 Comparable）", "x", round(min(PEV), 2), "=MEDIAN(" + ",".join(k for k, *_ in PEERS) + ")", round(max(PEV), 2), "Derived",
     "7 家中位數。未納入：安川電機 6506（其模型 README 未列 EPS，同口徑分母未取得）、川崎重工 7012 與埃斯頓 002747（本專案無同口徑 EPS 或模型未列）、Keyence（感測器）、哈默納科（離群）",
     "低＝同業最低（Schaeffler）；高＝同業最高（Fanuc）；少於約 8 家不做迴歸；子群（純展示）：機器人與 FA 4 家、軸承與線性 3 家，見 Val 頁")
-inp("pe_self", "不二越現行前瞻 P/E（現價 ÷ FY2026 公司計畫 EPS）", "x", None, "=px/guid_eps", None, "Derived", "現價 ÷ 344.20；資料商 2026-09-28 頁面前瞻 P/E 15.27（價 5,530，賣方 NTM）", "只作對照，不進模型", DV)
-inp("cons_tp", "賣方平均目標價（2 位；資料商 2026-09-28 頁面，第 3 季決算前）", "¥", None, 4570.0, None, "Interested-party", SAS + "：4,570、共識 Hold（2 位分析師）", "只作對照，不進模型；財報前，只作歷史對照", SELL)
+inp("pe_self", "不二越現行前瞻 P/E（現價 ÷ FY2026 公司計畫 EPS）", "x", None, "=px/guid_eps", None, "Derived", "現價 ÷ 68.84（分割後口徑）；資料商 2026-09-28 頁面前瞻 P/E 15.27（價 5,530 分割前，賣方 NTM）", "只作對照，不進模型", DV)
+inp("cons_tp", "賣方平均目標價（2 位；資料商 2026-09-28 頁面，第 3 季決算前；分割後口徑）", "¥", None, 914.0, None, "Interested-party", SAS + "：4,570（分割前）÷ 5 ＝ 914、共識 Hold（2 位分析師）", "只作對照，不進模型；財報前，只作歷史對照", SELL)
 
 
 def nu(t):
@@ -259,7 +260,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
           ("h_tax", "所得稅", 4.493, 1.981, 2.924, "Verified", TS25 + "；FY2023 " + SAI),
           ("h_nci", "非支配股東損益", 0.037, -0.603, -0.063, "Verified", TS25 + "（FY2024 △603、FY2025 △63）；FY2023 " + SAI),
           ("h_ni", "歸屬母公司淨利", 6.469, 3.351, 5.250, "Verified", TS25 + "；FY2023 " + SAI),
-          ("h_eps", "基本 EPS（日圓）", 276.90, 144.10, 233.48, "Verified", TS25 + "；FY2023 " + SAI),
+          ("h_eps", "基本 EPS（日圓；分割後口徑）", 55.38, 28.82, 46.696, "Derived", TS25 + "；FY2023 " + SAI + "；原值 276.90／144.10／233.48 ÷ 5（2026-11-27 一拆五）"),
           ("h_da", "折舊攤銷", 19.473, 20.013, 18.707, "Verified", SAI + "；FY2025 與公司決算概要 18,707 相符"),
           ("h_cx", "資本支出（現金流量表）", 16.387, 11.517, 8.213, "Verified", SAC + "；公司口徑設備投資 FY2025 9.911"),
           ("h_seg_mt", "機械工具事業 營收", NA, 77.500, 73.407, "Verified", TS25 + "：分部資訊（FY2023 未取得）"),
@@ -414,7 +415,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         P.cell(R["sga"], 2, "FY2026＝毛利 − 營業利益；FY2027 起＝FY2026 ×(1＋彈性 × 營收相對 FY2026 增幅)")
         P.cell(R["tax"], 2, "FY2026＝稅前 −（計畫淨利＋非支配）（Derived）；FY2027 起＝稅前 × 有效稅率")
         P.cell(R["fcff"], 2, "NOPAT＝營業利益 ×(1 − 有效稅率)；股票報酬未揭露重大金額（不加回）")
-        P.cell(R["div"], 2, "FY2026＝每股 110 × 股數；FY2027 起＝配息率 × 淨利")
+        P.cell(R["div"], 2, "FY2026＝每股 22（110 ÷ 5，分割後口徑）× 股數；FY2027 起＝配息率 × 淨利")
         for k in ("gr", "gm", "opm", "nim", "nig", "instg", "robsh", "robop"):
             for y in YRS: P[f"{COL[y]}{R[k]}"].number_format = "0.0%"
         PR[s] = R; rr = b + len(LAB) + 2
@@ -870,7 +871,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
 
 - 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {inv('px'):,.0f}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {g(f"C{VR['gate']}"):,.1f}）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 7 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2027 EPS）。相對倍數係數 1.00（未調整：缺歷史相對倍數）。子群中位數（純展示）：機器人與 FA {g(f"B{VR['g1']}"):.1f} 倍、軸承與線性 {g(f"B{VR['g2']}"):.1f} 倍。
-- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2027 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行前瞻 P/E（現價 ÷ FY2026 公司計畫 EPS 344.20）{inv('pe_self'):.2f} 倍。淨負債與投資（現金 − 有息負債 − 非支配＋投資有價證券 × 0.7）{D['B10'].value:,.1f}（十億日圓）。
+- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2027 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行前瞻 P/E（現價 ÷ FY2026 公司計畫 EPS 68.84，分割後口徑）{inv('pe_self'):.2f} 倍。淨負債與投資（現金 − 有息負債 − 非支配＋投資有價證券 × 0.7）{D['B10'].value:,.1f}（十億日圓）。
 
 ## 營收與標準損益（情境 B，¥B；FY2023–25 實績、FY2026 公司計畫、FY2027 起模型）
 | 列 | {" | ".join(f"FY{y}" for y in YS)} |
