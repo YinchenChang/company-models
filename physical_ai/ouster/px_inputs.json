@@ -1,0 +1,118 @@
+{
+ "folder": "physical_ai/ouster",
+ "own_symbol": "OUST",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E64",
+   "kind": "value",
+   "symbol": "OUST",
+   "anchor": 23.799999,
+   "anchor_close": 23.799999
+  },
+  {
+   "sheet": "In",
+   "cell": "B64",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "OUST"
+  },
+  {
+   "sheet": "In",
+   "cell": "H64",
+   "kind": "note",
+   "symbol": "OUST",
+   "anchor": 23.799999,
+   "anchor_close": 23.799999
+  },
+  {
+   "sheet": "In",
+   "cell": "E65",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "OUST"
+  },
+  {
+   "sheet": "In",
+   "cell": "E90",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MBLY",
+     "anchor_close": 4.57,
+     "text": "4.57"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H90",
+   "kind": "note",
+   "symbol": "MBLY",
+   "anchor": 4.57,
+   "anchor_close": 4.57
+  },
+  {
+   "sheet": "In",
+   "cell": "E91",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AMBA",
+     "anchor_close": 53.07,
+     "text": "53.07"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H91",
+   "kind": "note",
+   "symbol": "AMBA",
+   "anchor": 53.07,
+   "anchor_close": 53.07
+  },
+  {
+   "sheet": "In",
+   "cell": "E92",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HSAI",
+     "anchor_close": 11.83,
+     "text": "11.83"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H92",
+   "kind": "note",
+   "symbol": "HSAI",
+   "anchor": 11.83,
+   "anchor_close": 11.83
+  },
+  {
+   "sheet": "In",
+   "cell": "E93",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2498.HK",
+     "anchor_close": 13.32,
+     "text": "13.32"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H93",
+   "kind": "note",
+   "symbol": "2498.HK",
+   "anchor": 13.32,
+   "anchor_close": 13.32
+  }
+ ]
+}

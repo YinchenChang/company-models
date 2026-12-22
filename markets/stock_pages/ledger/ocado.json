@@ -2,36 +2,36 @@
  {
   "page": "Ocado",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 291.399994,
-  "source": "Yahoo Finance 日線 OCDO.L（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
+  "label": "最新收盤（2026-12-21）",
+  "value": 303.399994,
+  "source": "Yahoo Finance 日線 OCDO.L（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-22 抓取）"
  },
  {
   "page": "Ocado",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 128.374043527434,
+  "value": 141.814536333876,
   "source": "Val!B13"
  },
  {
   "page": "Ocado",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 142.6473293645,
+  "value": 144.775123504627,
   "source": "Val!B14"
  },
  {
   "page": "Ocado",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 114.100757690368,
+  "value": 138.853949163125,
   "source": "Val!B15"
  },
  {
   "page": "Ocado",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 310.2,
+  "value": 303.399994,
   "source": "In!E75"
  },
  {
@@ -59,77 +59,77 @@
   "page": "Ocado",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 195.247949363028,
+  "value": 210.352732566529,
   "source": "Val!B11"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 129.133791030142,
+  "value": 142.68942652541,
   "source": "Val!C11"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 59.9806426864256,
+  "value": 71.5265597181533,
   "source": "Val!D11"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 268.767706208706,
+  "value": 272.777986036932,
   "source": "Val!B4"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 143.046959098441,
+  "value": 145.174228648159,
   "source": "Val!C4"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 15.7276930524132,
+  "value": 15.974050685256,
   "source": "Val!D4"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "同業比較（未調整） 樂觀（A）",
-  "value": 121.72819251735,
+  "value": 147.927479096127,
   "source": "Val!B9"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "同業比較（未調整） 基準（B）",
-  "value": 115.220622961842,
+  "value": 140.204624402661,
   "source": "Val!C9"
  },
  {
   "page": "Ocado",
   "fig": "表2",
   "label": "同業比較（未調整） 保守（C）",
-  "value": 104.233592320438,
+  "value": 127.079068751051,
   "source": "Val!D9"
  },
  {
   "page": "Ocado",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.5594576315350439,
+  "value": -0.5325822704733607,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Ocado",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": -0.06060607994842038,
+  "value": 0.0,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -696,868 +696,868 @@
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對指引（低）",
-  "value": 118.369999858029,
+  "value": 131.335313184135,
   "source": "Sens!D7"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對指引（低）",
-  "value": -0.0779288662607803,
+  "value": -0.073893857573737,
   "source": "Sens!E7"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對指引（高）",
-  "value": 138.365413190165,
+  "value": 152.280929200149,
   "source": "Sens!D8"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對指引（高）",
-  "value": 0.0778301390856773,
+  "value": 0.0738033853005859,
   "source": "Sens!E8"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 平均在線模組數（低）",
-  "value": 129.212638344417,
+  "value": 142.664800362114,
   "source": "Sens!D9"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 平均在線模組數（低）",
-  "value": 0.00653243283408611,
+  "value": 0.00599560560023416,
   "source": "Sens!E9"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 平均在線模組數（高）",
-  "value": 127.535126549957,
+  "value": 140.963946172743,
   "source": "Sens!D10"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 平均在線模組數（高）",
-  "value": -0.00653494237951391,
+  "value": -0.00599790531437794,
   "source": "Sens!E10"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2027 模組數年增（情境 B）（低）",
-  "value": 125.420220247067,
+  "value": 138.592408335795,
   "source": "Sens!D11"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 模組數年增（情境 B）（低）",
-  "value": -0.0230095056539663,
+  "value": -0.0227207173635226,
   "source": "Sens!E11"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2027 模組數年增（情境 B）（高）",
-  "value": 131.322059187464,
+  "value": 145.030785100778,
   "source": "Sens!D12"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 模組數年增（情境 B）（高）",
-  "value": 0.0229642658206057,
+  "value": 0.0226792601805639,
   "source": "Sens!E12"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：模組數年增相對市場的差（情境 B）（低）",
-  "value": 125.76885604319,
+  "value": 139.164913707999,
   "source": "Sens!D13"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：模組數年增相對市場的差（情境 B）（低）",
-  "value": -0.0202937245930659,
+  "value": -0.018683716735772,
   "source": "Sens!E13"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：模組數年增相對市場的差（情境 B）（高）",
-  "value": 131.095547366355,
+  "value": 144.582875570548,
   "source": "Sens!D14"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：模組數年增相對市場的差（情境 B）（高）",
-  "value": 0.0211997983715409,
+  "value": 0.0195208425612623,
   "source": "Sens!E14"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：每模組營收年增（情境 B）（低）",
-  "value": 118.675578766468,
+  "value": 131.85950430871,
   "source": "Sens!D15"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組營收年增（情境 B）（低）",
-  "value": -0.0755484870186658,
+  "value": -0.0701975430905667,
   "source": "Sens!E15"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：每模組營收年增（情境 B）（高）",
-  "value": 133.520053040359,
+  "value": 147.093321723772,
   "source": "Sens!D16"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組營收年增（情境 B）（高）",
-  "value": 0.0400860592338144,
+  "value": 0.0372231615062935,
   "source": "Sens!E16"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2027 技術解決方案 EBITDA 率（情境 B）（低）",
-  "value": 114.023739281011,
+  "value": 127.260559707711,
   "source": "Sens!D17"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 技術解決方案 EBITDA 率（情境 B）（低）",
-  "value": -0.111785091846517,
+  "value": -0.102626832216271,
   "source": "Sens!E17"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2027 技術解決方案 EBITDA 率（情境 B）（高）",
-  "value": 142.667785256195,
+  "value": 156.311252998457,
   "source": "Sens!D18"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 技術解決方案 EBITDA 率（情境 B）（高）",
-  "value": 0.111344484726045,
+  "value": 0.102223065697942,
   "source": "Sens!E18"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：技術 EBITDA 率每年增加（情境 B）（低）",
-  "value": 120.611794925245,
+  "value": 133.937004406687,
   "source": "Sens!D19"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：技術 EBITDA 率每年增加（情境 B）（低）",
-  "value": -0.0604658729202542,
+  "value": -0.0555481273699813,
   "source": "Sens!E19"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：技術 EBITDA 率每年增加（情境 B）（高）",
-  "value": 136.120712586297,
+  "value": 149.676296614234,
   "source": "Sens!D20"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：技術 EBITDA 率每年增加（情境 B）（高）",
-  "value": 0.0603445123796191,
+  "value": 0.0554369141809903,
   "source": "Sens!E20"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：技術營收非現金比例（低）",
-  "value": 141.292906501334,
+  "value": 154.873739815169,
   "source": "Sens!D21"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：技術營收非現金比例（低）",
-  "value": 0.100634541211901,
+  "value": 0.0920864942261457,
   "source": "Sens!E21"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：技術營收非現金比例（高）",
-  "value": 105.297643879106,
+  "value": 118.484432340847,
   "source": "Sens!D22"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：技術營收非現金比例（高）",
-  "value": -0.179759077569263,
+  "value": -0.164511372361029,
   "source": "Sens!E22"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：物流營收年增（情境 B）（低）",
-  "value": 126.895178233671,
+  "value": 140.31622179656,
   "source": "Sens!D23"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：物流營收年增（情境 B）（低）",
-  "value": -0.0115199712739978,
+  "value": -0.0105653099890162,
   "source": "Sens!E23"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：物流營收年增（情境 B）（高）",
-  "value": 129.965639855532,
+  "value": 143.427282035662,
   "source": "Sens!D24"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：物流營收年增（情境 B）（高）",
-  "value": 0.012398116350973,
+  "value": 0.0113722171469721,
   "source": "Sens!E24"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：物流 EBITDA 率（低）",
-  "value": 117.837008767842,
+  "value": 131.182777025762,
   "source": "Sens!D25"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：物流 EBITDA 率（低）",
-  "value": -0.0820807265242852,
+  "value": -0.0749694606981861,
   "source": "Sens!E25"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：物流 EBITDA 率（高）",
-  "value": 138.899022237978,
+  "value": 152.434090935872,
   "source": "Sens!D26"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：物流 EBITDA 率（高）",
-  "value": 0.0819868130763892,
+  "value": 0.0748833996607672,
   "source": "Sens!E26"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 折舊攤銷（低）",
-  "value": 130.79891968128,
+  "value": 144.277805543175,
   "source": "Sens!D27"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 折舊攤銷（低）",
-  "value": 0.0188891468027008,
+  "value": 0.017369652455794,
   "source": "Sens!E27"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 折舊攤銷（高）",
-  "value": 125.916727641133,
+  "value": 139.318428703352,
   "source": "Sens!D28"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 折舊攤銷（高）",
-  "value": -0.0191418437776003,
+  "value": -0.0176012113782706,
   "source": "Sens!E28"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：折舊收斂速度（低）",
-  "value": 116.256366514468,
+  "value": 129.50598633449,
   "source": "Sens!D29"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊收斂速度（低）",
-  "value": -0.0943935135172119,
+  "value": -0.0867932887388061,
   "source": "Sens!E29"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：折舊收斂速度（高）",
-  "value": 135.800474818697,
+  "value": 149.358262701241,
   "source": "Sens!D30"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊收斂速度（高）",
-  "value": 0.0578499444841119,
+  "value": 0.0531943097116976,
   "source": "Sens!E30"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：基本資本支出（低）",
-  "value": 149.637997316205,
+  "value": 163.37262345108,
   "source": "Sens!D31"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：基本資本支出（低）",
-  "value": 0.165640601514798,
+  "value": 0.152016060373737,
   "source": "Sens!E31"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：基本資本支出（高）",
-  "value": 110.458465272509,
+  "value": 123.647548520471,
   "source": "Sens!D32"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：基本資本支出（高）",
-  "value": -0.139557637686285,
+  "value": -0.128103848047242,
   "source": "Sens!E32"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：每增加模組資本支出（低）",
-  "value": 140.428844021564,
+  "value": 154.037081739808,
   "source": "Sens!D33"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：每增加模組資本支出（低）",
-  "value": 0.0939037219899819,
+  "value": 0.0861868305034421,
   "source": "Sens!E33"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：每增加模組資本支出（高）",
-  "value": 112.280020216049,
+  "value": 125.496594742378,
   "source": "Sens!D34"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：每增加模組資本支出（高）",
-  "value": -0.125368204265885,
+  "value": -0.115065366452142,
   "source": "Sens!E34"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 重組現金（低）",
-  "value": 125.697232220261,
+  "value": 139.120685480447,
   "source": "Sens!D35"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 重組現金（低）",
-  "value": -0.0208516553161384,
+  "value": -0.0189955904596889,
   "source": "Sens!E35"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 重組現金（高）",
-  "value": 130.381652007814,
+  "value": 143.834924473947,
   "source": "Sens!D36"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 重組現金（高）",
-  "value": 0.0156387414871058,
+  "value": 0.0142466928447615,
   "source": "Sens!E36"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 淨財務費用（低）",
-  "value": 127.67764797476,
+  "value": 141.118140781202,
   "source": "Sens!D37"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 淨財務費用（低）",
-  "value": -0.00542473800418364,
+  "value": -0.00491060768999363,
   "source": "Sens!E37"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 淨財務費用（高）",
-  "value": 129.178500458971,
+  "value": 142.618993265413,
   "source": "Sens!D38"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 淨財務費用（高）",
-  "value": 0.00626650769448656,
+  "value": 0.00567259853843938,
   "source": "Sens!E38"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：FY2026 所得稅（高）",
-  "value": 125.670464107189,
+  "value": 139.093746971912,
   "source": "Sens!D39"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 所得稅（高）",
-  "value": -0.0210601718693019,
+  "value": -0.0191855463642909,
   "source": "Sens!E39"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 130.026729442687,
+  "value": 143.467750853082,
   "source": "Sens!D40"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.0128739881508821,
+  "value": 0.0116575815282705,
   "source": "Sens!E40"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 120.669216049013,
+  "value": 134.082300871655,
   "source": "Sens!D41"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.0600185774842751,
+  "value": -0.0545235746779644,
   "source": "Sens!E41"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：租賃本金支付（低）",
-  "value": 128.974384521119,
+  "value": 142.41487732756,
   "source": "Sens!D42"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃本金支付（低）",
-  "value": 0.0046764982794727,
+  "value": 0.00423328249137045,
   "source": "Sens!E42"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：租賃本金支付（高）",
-  "value": 127.173361540065,
+  "value": 140.613854346507,
   "source": "Sens!D43"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃本金支付（高）",
-  "value": -0.00935299655893762,
+  "value": -0.00846656498274767,
   "source": "Sens!E43"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 131.002466809118,
+  "value": 144.476722174071,
   "source": "Sens!D44"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.0204747253374651,
+  "value": 0.0187723057806104,
   "source": "Sens!E44"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 125.745620245751,
+  "value": 139.15235049368,
   "source": "Sens!D45"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.0204747253374573,
+  "value": -0.0187723057806174,
   "source": "Sens!E45"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：Ocado Retail 持股計入比例（低）",
-  "value": 90.8169002631713,
+  "value": 104.025959745889,
   "source": "Sens!D46"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：Ocado Retail 持股計入比例（低）",
-  "value": -0.292560257761427,
+  "value": -0.266464761405141,
   "source": "Sens!E46"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：Ocado Retail 持股計入比例（高）",
-  "value": 169.825542434205,
+  "value": 183.533553400138,
   "source": "Sens!D47"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：Ocado Retail 持股計入比例（高）",
-  "value": 0.322896262887541,
+  "value": 0.294180118235851,
   "source": "Sens!E47"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 134.46883013065,
+  "value": 147.846942194704,
   "source": "Sens!D48"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.0474767829675282,
+  "value": 0.0425372886078888,
   "source": "Sens!E48"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 123.063953700322,
+  "value": 136.550990717046,
   "source": "Sens!D49"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.041364201681294,
+  "value": -0.0371156988056425,
   "source": "Sens!E49"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 135.748947522251,
+  "value": 149.11280152894,
   "source": "Sens!D50"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.0574485604112094,
+  "value": 0.0514634492608119,
   "source": "Sens!E50"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 122.117821037924,
+  "value": 135.61234393895,
   "source": "Sens!D51"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.0487343260179619,
+  "value": -0.0437345321238726,
   "source": "Sens!E51"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：負債成本利差（低）",
-  "value": 135.438871254038,
+  "value": 149.098100087936,
   "source": "Sens!D52"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本利差（低）",
-  "value": 0.0550331479205468,
+  "value": 0.0513597825889456,
   "source": "Sens!E52"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：負債成本利差（高）",
-  "value": 122.194164736339,
+  "value": 135.456518780001,
   "source": "Sens!D53"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本利差（高）",
-  "value": -0.0481396287075302,
+  "value": -0.0448333275152147,
   "source": "Sens!E53"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 127.902619031947,
+  "value": 141.335714048824,
   "source": "Sens!D54"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.00367227270040971,
+  "value": -0.00337639777578713,
   "source": "Sens!E54"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 128.845468022922,
+  "value": 142.293358618927,
   "source": "Sens!D55"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.00367227270041748,
+  "value": 0.00337639777578014,
   "source": "Sens!E55"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 133.069893557199,
+  "value": 146.607538945868,
   "source": "Sens!D56"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.0365794353806539,
+  "value": 0.0337976820705301,
   "source": "Sens!E56"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（低）",
-  "value": 137.653517125103,
+  "value": 151.249007933397,
   "source": "Sens!D57"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（低）",
-  "value": 0.0722846561710582,
+  "value": 0.0665268303476965,
   "source": "Sens!E57"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（高）",
-  "value": 113.90614530015,
+  "value": 127.113122613214,
   "source": "Sens!D58"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（高）",
-  "value": -0.112701117996584,
+  "value": -0.103666479478875,
   "source": "Sens!E58"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 122.664729192608,
+  "value": 140.630301465575,
   "source": "Sens!D59"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": -0.0444740554861927,
+  "value": -0.00835058872605932,
   "source": "Sens!E59"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 134.083357862261,
+  "value": 142.998771202176,
   "source": "Sens!D60"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": 0.0444740554862004,
+  "value": 0.00835058872605221,
   "source": "Sens!E60"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：同業 EV ÷ 營收中位數（子群）（低）",
-  "value": 105.967319856935,
+  "value": 115.071082011661,
   "source": "Sens!D61"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 EV ÷ 營收中位數（子群）（低）",
-  "value": -0.174542478018234,
+  "value": -0.188580486976684,
   "source": "Sens!E61"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：同業 EV ÷ 營收中位數（子群）（高）",
-  "value": 307.929956761027,
+  "value": 346.967883243246,
   "source": "Sens!D62"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 EV ÷ 營收中位數（子群）（高）",
-  "value": 1.3986932895451,
+  "value": 1.44663129896906,
   "source": "Sens!E62"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：物流 EV ÷ EBITDA（低）",
-  "value": 123.02660278109,
+  "value": 136.467095587532,
   "source": "Sens!D63"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：物流 EV ÷ EBITDA（低）",
-  "value": -0.0416551555081399,
+  "value": -0.0377072822334267,
   "source": "Sens!E63"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：物流 EV ÷ EBITDA（高）",
-  "value": 133.721484273778,
+  "value": 147.16197708022,
   "source": "Sens!D64"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：物流 EV ÷ EBITDA（高）",
-  "value": 0.0416551555081401,
+  "value": 0.0377072822334268,
   "source": "Sens!E64"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 195.247949363028,
+  "value": 210.352732566529,
   "source": "Sens!D65"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 0.520930119501165,
+  "value": 0.483294576173013,
   "source": "Sens!E65"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 129.133791030142,
+  "value": 142.68942652541,
   "source": "Sens!D66"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": 0.00591823301527183,
+  "value": 0.00616925608721974,
   "source": "Sens!E66"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 59.9806426864256,
+  "value": 71.5265597181533,
   "source": "Sens!D67"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.532766585531697,
+  "value": -0.495633088347465,
   "source": "Sens!E67"
  },
  {
   "page": "Ocado",
   "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 163.039346084243,
+  "value": 177.091201139682,
   "source": "Sens!D68"
  },
  {
   "page": "Ocado",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 0.270033580031319,
+  "value": 0.248752107631289,
   "source": "Sens!E68"
  },
  {
@@ -1599,7 +1599,7 @@
   "page": "Ocado",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 0.23263945540862,
+  "value": 0.081688253202316,
   "source": "Recon!C16"
  },
  {
@@ -1641,14 +1641,14 @@
   "page": "Ocado",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 0.580949453098772,
+  "value": 0.497733722237902,
   "source": "Recon!C18"
  },
  {
   "page": "Ocado",
   "fig": "表4",
   "label": "基準值：目標價＝現價（上檔 0%）",
-  "value": 1.90345065603479,
+  "value": 2.29576188474085,
   "source": "Recon!D19"
  },
  {
@@ -1662,14 +1662,14 @@
   "page": "Ocado",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 7.66693591371041,
+  "value": 7.41766739569204,
   "source": "Recon!C19"
  },
  {
   "page": "Ocado",
   "fig": "表4",
   "label": "基準值：升一級邊界（上檔 -50%）",
-  "value": 1.90345065603479,
+  "value": 2.29576188474085,
   "source": "Recon!D20"
  },
  {
@@ -1683,7 +1683,7 @@
   "page": "Ocado",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 2.7506053333108,
+  "value": 2.60910946985303,
   "source": "Recon!C20"
  },
  {
@@ -2285,7 +2285,7 @@
   "page": "Ocado",
   "fig": "表8",
   "label": "加權目標價 vs 賣方平均目標價（便士） 模型",
-  "value": 128.374043527434,
+  "value": 141.814536333876,
   "source": "Recon!B10"
  },
  {

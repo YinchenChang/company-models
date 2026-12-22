@@ -34,7 +34,7 @@ sh_pre,=sh_out-40.4464,百萬股,Derived,,,＝總股本 − 新發行股數,,發
 sh_26,"=sh_pre+40.4464*(DATE(2026,12,31)-DATE(2026,8,19))/365",百萬股,Derived,,,2026-08-19 上市（新浪財經 2026-08-20（上市首日：發行價、發行股數、募資額）https://finance.sina.com.cn/roll/2026-08-20/doc-ininxkrz8880098.shtml）,,FY2026 加權平均股數,,source
 sh_v,=sh_out,百萬股,Derived,,,DCF 標準規格第 3 節：無 RSU／選擇權揭露,,評價日股數,,
 cash_v,73.54,億元,Verified,,,東方財富 2026-10-28（2026 年第三季報：單季與前三季營收、淨利、扣非、營業現金流、存貨、貨幣資金、總資產、淨資產）https://finance.eastmoney.com/a/202610283912365052.html：73.54 億,,貨幣資金（2026-09-30）,2025 年底 14.19 億（中國證券報 2026-06-02 A04 版（上市委審議通過報導，引招股書）https://epaper.cs.com.cn/zgzqb/images/2026-06/02/A04/zqDB1102.pdf）,source;source2
-debt_v,0.0,億元,Assumed,,,2025 年底無短期借款（中國證券報 2026-06-02 A04 版（上市委審議通過報導，引招股書）https://epaper.cs.com.cn/zgzqb/images/2026-06/02/A04/zqDB1102.pdf）；2026-09-30 借款未取得,,有息負債（2026-09-30）,以 0 計,source
+debt_v,=0.478+0.4934,億元,Derived,,,宇樹科技 2026 年第三季度報告 合併資產負債表（巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-29/1225637442.PDF）：短期借款、長期借款皆無；租賃負債 0.478 億元＋一年內到期的非流動負債 0.4934 億元（視為租賃，未拆分）,,有息負債（2026-09-30；只有租賃）,v0.1 原為 0（Assumed，借款未取得）,source
 stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
 rf,0.0161,%,Verified,,,中國 10 年期國債殖利率 2026-11-05 1.61%（tradingeconomics；與 AI半導體 勝宏／中際旭創／新易盛 模型同一取值，跨模型一致）,,無風險利率（中國 10 年期國債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,

@@ -1,0 +1,183 @@
+{
+ "folder": "physical_ai/luxshare",
+ "own_symbol": "002475.SZ",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E117",
+   "kind": "value",
+   "symbol": "002475.SZ",
+   "anchor": 45.700001,
+   "anchor_close": 45.700001
+  },
+  {
+   "sheet": "In",
+   "cell": "B117",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "002475.SZ"
+  },
+  {
+   "sheet": "In",
+   "cell": "H117",
+   "kind": "note",
+   "symbol": "002475.SZ",
+   "anchor": 45.700001,
+   "anchor_close": 45.700001
+  },
+  {
+   "sheet": "In",
+   "cell": "E118",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "002475.SZ"
+  },
+  {
+   "sheet": "In",
+   "cell": "E151",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2317.TW",
+     "anchor_close": 210.0,
+     "text": "210"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B151",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2317.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H151",
+   "kind": "note",
+   "symbol": "2317.TW",
+   "anchor": 210.0,
+   "anchor_close": 210.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E152",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2308.TW",
+     "anchor_close": 900.0,
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B152",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2308.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H152",
+   "kind": "note",
+   "symbol": "2308.TW",
+   "anchor": 900.0,
+   "anchor_close": 900.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E153",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2382.HK",
+     "anchor_close": 58.5,
+     "text": "58.5"
+    },
+    {
+     "symbol": "CNY=X",
+     "anchor_close": 6.6665,
+     "text": "6.6665"
+    },
+    {
+     "symbol": "HKD=X",
+     "anchor_close": 7.8426,
+     "text": "7.8426"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B153",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2382.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H153",
+   "kind": "note",
+   "symbol": "2382.HK",
+   "anchor": 58.5,
+   "anchor_close": 58.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E154",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "011070.KS",
+     "anchor_close": 267500.0,
+     "text": "267500"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B154",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "011070.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H154",
+   "kind": "note",
+   "symbol": "011070.KS",
+   "anchor": 267500.0,
+   "anchor_close": 267500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E155",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3665.TW",
+     "anchor_close": 1300.0,
+     "text": "1300"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B155",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3665.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H155",
+   "kind": "note",
+   "symbol": "3665.TW",
+   "anchor": 1300.0,
+   "anchor_close": 1300.0
+  }
+ ]
+}

@@ -67,7 +67,7 @@ VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後",
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = {s: find(D, f"情境 {s}") for s in "ABC"}
-DK = {k: t for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", nc="淨現金滾到評價日（現金與投資 − 有息負債 − 少數股東權益 ＋ Stub FCFF ＋ H 股募資）",
+DK = {k: t for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", nc="淨現金滾到評價日（現金、交易性金融資產、銀行存款產品與權益投資 − 有息負債與租賃 − 少數股東權益 ＋ Stub FCFF ＋ H 股募資）",
                                  eq="股權價值", ps="每股價值（評價日，元）", v12="推到目標時點（×（1＋ke）^t − 期間股利）", tvs="終值占 EV").items()}
 def dsc(k): return [f"@DCF!B{find(D, DK[k], DB[s])}" for s in "ABC"]
 
@@ -109,11 +109,11 @@ hero = {"rec": vv("rec"),
 
 RD = wb["README"]
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
-    {"type": "theme", "title": "合併營收依官方產品分部堆疊（百萬元）與毛利率：FY2025–FY2032（情境 B）", "x": f"@PL!E{B['hdr']}:L{B['hdr']}", "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.3,
-     "total": pl("rev", "B", "E"),
-     "bars": [{"name": [f"@PL!A{B[k]}"], "y": pl(k, "B", "E"), "color": c} for k, c in (("harm", "#0b7a80"), ("mech", "#6fa8dc"), ("ao", "#c29a2b"))],
-     "lines": [{"name": [f"@PL!A{B['gm']}"], "y": pl("gm", "B", "E"), "axis": "r", "color": "#3b3838", "labels": True}],
-     "caption": "堆疊＝三個官方產品分部（合計等於合併營收）；折線＝毛利率（右軸）。FY2025 為實績（FY2023、FY2024 分部未取得，圖從 FY2025 起），FY2026 為一至九月實績加第四季假設，FY2027 起為模型。"},
+    {"type": "theme", "title": "合併營收依官方產品分部堆疊（百萬元）與毛利率：FY2023–FY2032（情境 B）", "x": f"@PL!C{B['hdr']}:L{B['hdr']}", "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.3,
+     "total": pl("rev", "B", "C"),
+     "bars": [{"name": [f"@PL!A{B[k]}"], "y": pl(k, "B", "C"), "color": c} for k, c in (("harm", "#0b7a80"), ("mech", "#6fa8dc"), ("ao", "#c29a2b"))],
+     "lines": [{"name": [f"@PL!A{B['gm']}"], "y": pl("gm", "B", "C"), "axis": "r", "color": "#3b3838", "labels": True}],
+     "caption": "堆疊＝三個官方產品分部（合計等於合併營收；其他業務＝年報的精密模具及其他產品）；折線＝毛利率（右軸）。FY2023–FY2025 為年報實績，FY2026 為一至九月實績加第四季假設，FY2027 起為模型。"},
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A2",
@@ -148,7 +148,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@DCF!A{find(D, DK[k], DB['B'])}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n0"), ("nc", "n0"), ("eq", "n0"), ("v12", "n1"), ("tvs", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{find(D, DK[k], DB['B'])}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("tv", "n0"), ("pvtv", "n0"), ("ps", "n1"))]
-             + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n2"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n2"), ("cash_v", "n0"), ("ltinv_v", "n0"))]},
+             + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n2"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n2"), ("cash_v", "n0"), ("dep_v", "n0"), ("ltinv_v", "n0"), ("debt_v", "n1"))]},
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("relnow", "n2"), ("relreq", "n2"), ("relflip", "n2"), ("pei", "n1"), ("tm", "n2"), ("th", "n2"))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（股價皆為股價基準日收盤）", "head": [f"@Comp!{c}4" for c in "ABEFHJ"],
@@ -170,7 +170,7 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "bars": [{"name": ["情境 ", s, "：合併營收"], "y": pl("rev", s, "E"), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm", "B", "E"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。歷史與 FY2026 三情境相同，分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：GAAP（中國會計準則，公司法定財報口徑；A 股市場與券商皆用此口徑），未做 Non-GAAP 調整。營業利益為核心口徑：不含金融資產收益與財務費用，這些列在其他收入淨額（業外）。歷史數字為資料商與券商轉錄年報；FY2023、FY2024 的費用與營業利益、業外各項，以及 FY2025 的稅金、業外、稅前、所得稅等本輪未取得，標「未取得」；FY2025 營業利益為毛利扣三項費用的近似值。"]},
+    {"type": "note", "parts": ["會計口徑：GAAP（中國會計準則，公司法定財報口徑；A 股市場與券商皆用此口徑），未做 Non-GAAP 調整。營業利益為核心口徑：不含金融資產收益與財務費用，這些列在其他收入淨額（業外）。歷史數字取自公司 FY2024、FY2025 年度報告與 FY2025 財務報表附註；核心營業利益＝毛利 − 稅金及附加 − 銷售、管理、研發費用 ＋ 其他收益 − 減值，與法定營業利潤的差額（財務費用、投資收益、公允價值變動）列在業外。FY2023 折舊攤銷、營業現金流與每股股利本輪未讀取，標「未取得」。"]},
     {"type": "table", "caption": "標準損益表（GAAP，中國會計準則；百萬元，EPS 為元）：FY2023–FY2025 實績、FY2026 一至九月實績加第四季假設、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [prow("rev", "n1"), prow("yoy", "p1"), prow("cogs", "n1"), prow("gp", "n1"), prow("gm", "p1"), prow("ts", "n1"), prow("opex", "n1"), prow("othop", "n1"),
@@ -208,7 +208,7 @@ drivers = {"id": "drivers", "title": "驅動因子：線模型出貨 × 靈巧�
     ptab("有敏感度區間的參數", (("g_ao", "p0"),)),
     {"type": "note", "parts": ["傳統微型傳動與精密零件年增（情境專屬，見上表三情境驅動）為本模型自設，線模型沒有對應變數。"]},
     {"type": "h3", "text": "三、全公司（損益下半段、現金流、折現）"},
-    ptab("有敏感度區間的參數", (("opex26", "p1"), ("opex30", "p1"), ("oi_r", "p1"), ("imp_r", "p1"), ("inv_y", "p1"), ("tax_r", "p1"), ("cx26", "n0"), ("cx_r", "p0"),
+    ptab("有敏感度區間的參數", (("dep_v", "n0"), ("opex26", "p1"), ("opex30", "p1"), ("oi_r", "p1"), ("imp_r", "p1"), ("inv_y", "p1"), ("tax_r", "p1"), ("cx26", "n0"), ("cx_r", "p0"),
                               ("nwc_r", "p0"), ("h_iss", "p0"), ("inv_k", "p0"), ("erp", "p1"), ("beta", "n2"), ("wacc_adj", "p1"), ("g_tv", "p1"), ("ronic_sp", "p1"), ("tv_alt", "n0"),
                               ("pe_peer", "n1"), ("rel_k", "n2"), ("w_dcf", "p0"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績錨、換算值、市場資料）", "head": ["@In!B3", "@In!E3", "@In!G3"],

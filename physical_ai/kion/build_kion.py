@@ -81,7 +81,7 @@ inp("pay_r", "配息率（占前一年歸屬母公司淨利）FY2027 起", "%", 
 inp("fc_da", "折舊攤銷 ÷ 營收（含租賃事業出租資產折舊）", "%", None, "=h_da_25/h_rev_25", None, "Derived", "＝EBITDA − EBIT ＝ 1,199.7 ÷ 11,297.2（" + KP + "）", "")
 inp("fc_cx", "資本支出（含租賃事業資產投資）÷ 營收", "%", 0.100, 0.104, 0.110, "Assumed", "未取得年報資本支出；以 FY2026 自由現金流指引中點反推校準（模型 FY2026 股權口徑自由現金流 ≈ 指引區間內；見 Recon）", "折舊攤銷 10.6%；資本支出略低（出租資產投資扣除處分）")
 inp("nwc_r", "營運資金 ÷ 營收", "%", 0.12, "=h_nwc_25/h_rev_25", 0.15, "Derived", "＝1,508.5 ÷ 11,297.2 ＝ 13.4%（" + KN + "）", "FY2024 15.5%；增量營運資金 ＝ 比率 × 營收增量")
-inp("nci_v", "非控制權益價值（評價日；未取得帳面）", "EUR B", 0.08, 0.12, 0.20, "Assumed", "FY2025 非控制權益損益 10.4 百萬 × 約 10–12 倍", "資產負債表非控制權益金額未找到")
+inp("nci_v", "非控制權益（2026-09-30，帳面）", "EUR B", None, 0.0314, None, "Verified", "KION Group Q3 2026 Quarterly Statement 合併資產負債表（https://www.kiongroup.com/KION-Website-Main/Investor-Relations/Reports-Presentations/2026-Reports-Presentations/Q3-2026/2026-Q3_Quarterly-Statement_KION.pdf）：Non-controlling interests 31.4 百萬歐元（2025-12-31 25.1；資料商 stockanalysis 同值）", "v0.1 原為 0.12（Assumed，FY2025 非控制權益損益 × 10–12 倍；區間 0.08–0.20）")
 
 sec("D. 估值輸入（評價日＝FY2026 年末 2026-12-31）")
 inp("px", "股價（2026-11-20 收盤，歐元）", "EUR", None, 29.200001, None, "Verified", YCL + "：KGX.DE 2026-11-20 收盤 29.20", "2026-11-18 31.53；2026-09-18 資料商頁面收盤 40.58（" + SAS + "）；全球 AI 與半導體股當週大跌")

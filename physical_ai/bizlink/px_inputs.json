@@ -1,0 +1,65 @@
+{
+ "folder": "physical_ai/bizlink",
+ "own_symbol": "3665.TW",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "3665.TW",
+   "anchor": 1300,
+   "anchor_close": 1300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3665.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "3665.TW",
+   "anchor": 1300.0,
+   "anchor_close": 1300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "3665.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "E136",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "002475.SZ",
+     "anchor_close": 45.700001,
+     "text": "45.700001"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B136",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "002475.SZ"
+  },
+  {
+   "sheet": "In",
+   "cell": "H136",
+   "kind": "note",
+   "symbol": "002475.SZ",
+   "anchor": 45.700001,
+   "anchor_close": 45.700001
+  }
+ ]
+}
