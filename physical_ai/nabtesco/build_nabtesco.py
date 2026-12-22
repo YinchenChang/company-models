@@ -34,7 +34,7 @@ REF = "公司 セグメント別参考データ（2026-07-31 修正）https://ww
 ENV = "envalith.com 分部頁（轉載第 1 四半期決算短信分部表；百萬日圓）https://envalith.com/en/companies/6268/segments"
 SA = "stockanalysis.com（資料商；讀取 2026-11-16）"
 EDN = "EDINET 自己株券買付状況報告書（2026-10-15 提出；報告期間 2026-09）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z80C.pdf"
-TRD = "トレーダーズ・ウェブ 6268 時系列 https://www.traders.co.jp/stocks/61_6268/historical"
+TRD = "トレーダーズ・ウェブ 6268 時系列 traders.co.jp/stocks/61_6268/historical"
 YCL = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）"
 YCD = "Yahoo Finance 日線（physical_ai/data/closes_20261109_20261120.csv）"
 JGB10 = "日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 AI半導體 東京精密 v0.3.6 同一取值，跨模型一致）"
@@ -170,10 +170,10 @@ PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", 23.22, "2026-11-13", "CM
          ("pe_yask", "安川電機 6506（伺服、機器人）", 21.49, "2026-09-16", "CMP", 3180, 4360, "同一資料商頁面股價"),
          ("pe_hds", "哈默納科 6324（諧波減速機）", 84.44, "2026-10-02", "CMP", 3722, 6570, "同一資料商頁面股價"),
          ("pe_thk", "THK 6481（線性傳動）", 15.37, "2026-10-19", "CMP", 4249, 6116, "同一資料商頁面股價"),
-         ("pe_smc", "SMC 6273（氣動元件）", 21.35, "2026-10-09", "CMP", 55300, 73120, "https://www.traders.co.jp/stocks/61_6273/historical 終値"),
+         ("pe_smc", "SMC 6273（氣動元件）", 21.35, "2026-10-09", "CMP", 55300, 73120, "traders.co.jp/stocks/61_6273/historical 終値"),
          ("pe_nidec", "Nidec 6594（馬達）", 12.67, "2026-10-16", "CMP", 1644, 1800, "同一資料商頁面股價"),
          ("pe_kbx", "Knorr-Bremse KBX（鐵道與商用車煞車）", 20.01, "2026-09-30", "TRS", None, None, "12 月收盤未取得，沿用報價日數值"),
-         ("pe_khi", "川崎重工 7012（鐵道、航空、船舶）", 15.44, "2026-10-09", "TRS", 1529, 2278, "https://www.traders.co.jp/stocks/61_7012/historical 終値"),
+         ("pe_khi", "川崎重工 7012（鐵道、航空、船舶）", 15.44, "2026-10-09", "TRS", 1529, 2278, "traders.co.jp/stocks/61_7012/historical 終値"),
          ("pe_assa", "ASSA ABLOY ASSA-B（自動門、門禁）", 20.91, "2026-12-18", "ACB", None, None, "資料商最新頁面值，直接採用（391.00 瑞典克朗）"),
          ("pe_doka", "dormakaba DOKA（自動門、門禁）", 20.57, "2026-11-27", "ACB", None, None, "資料商最新頁面值，直接採用（70.10 瑞士法郎）")]
 for k, lab, v, d, g, p1, p0, s0 in PEERS:
