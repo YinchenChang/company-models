@@ -6442,62 +6442,62 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "QCOM": {
-  "model": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx",
+  "model": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx",
   "v2": true,
   "tp": {
-   "value": 192.673488357283,
+   "value": 192.425481978529,
    "cell": "Val!B56",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "tp_dcf": {
-   "value": 60.8402604320762,
+   "value": 60.344247674567,
    "cell": "Val!B25",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "tp_comp": {
    "value": 386.836547212672,
    "cell": "Val!B36",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "tp_cons": {
    "value": 185.25,
    "cell": "Val!B57",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "up": {
-   "value": 0.141092616862797,
+   "value": 0.139623819831381,
    "cell": "Val!B58",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "up_comp": {
    "value": 1.2910070903919,
    "cell": "Val!B59",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "tp_comp_adj": {
    "value": 324.50671628249,
    "cell": "Val!B52",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B61",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "dcf_A": {
-   "value": 99.2744608032009,
+   "value": 98.7992526011733,
    "cell": "Val!B22",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "dcf_C": {
-   "value": 21.5604170413416,
+   "value": 21.0433590220967,
    "cell": "Val!D22",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "model_px": {
    "value": 168.85,
    "cell": "Val!B62",
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx",
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx",
    "date": "2026-12-18"
   },
   "cash": {
@@ -6685,7 +6685,7 @@
      "PL!J156"
     ]
    ],
-   "file": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx"
+   "file": "qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -13844,73 +13844,73 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "WYFI": {
-  "model": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx",
+  "model": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 10.2458317552661,
+   "value": 12.889515436335,
    "cell": "Val!C82",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "tp_dcf": {
    "value": 0,
    "cell": "Val!C79",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "tp_comp": {
-   "value": 20.4916635105323,
+   "value": 25.7790308726701,
    "cell": "Val!C81",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "tp_cons": {
    "value": 40.45,
    "cell": "Val!C102",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "up": {
-   "value": 0.613516811852937,
+   "value": 0.189069689698803,
    "cell": "Val!C84",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "up_comp": {
-   "value": 2.22703362370587,
+   "value": 1.37813937939761,
    "cell": "Val!C85",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "tp_comp_adj": {
-   "value": 20.4916635105323,
+   "value": 25.7790308726701,
    "cell": "Val!C80",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "rec": {
-   "value": "收支不足",
+   "value": "中立",
    "cell": "Val!C89",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "dcf_A": {
    "value": 0,
    "cell": "Val!C34",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "dcf_C": {
    "value": 0,
    "cell": "Val!E34",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx"
   },
   "model_px": {
-   "value": 6.35,
+   "value": 10.84,
    "cell": "Val!C4",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx",
-   "date": "2026-11-20"
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx",
+   "date": "2026-12-18"
   },
   "cash": {
    "basis": "現金流",
-   "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx",
-   "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -2,147.4、C -762.0）",
+   "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx",
+   "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -2,103.8、C -757.3）",
    "values": [
     [
      "情境 B 五年合計",
-     -1518.97377247129,
+     -1507.33801003211,
      "Fund!D5"
     ]
    ]

@@ -2,17 +2,17 @@ name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 px,6.35,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）：6.35,,現價（2026-11-20 收盤）,,
 px_date,"=DATE(2026,11,20)",日期,Verified,,,同 px,,現價日（px 的收盤日）,,
 cutoff,"=DATE(2026,11,10)",日期,Verified,,,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q）,,資料截止日（Q3 10-Q 與法說）,,source
-built,"=DATE(2026,12,7)",日期,Verified,,,建置日,,成品日,,
+built,"=DATE(2026,12,22)",日期,Verified,,,建置日,,成品日,,
 pfw,0,百萬股,Verified,,,10-Q 未見預付認股權證,,其他視同已發行股數（無）,,
 sh_out,=sh_base+pfw,百萬股,Derived,,,sh_base＋pfw,,評價股數基礎,,
-rsu_net,0,百萬股,Assumed,,2.0,找不到：本輪未登錄 10-Q 的 RSU 與選擇權期末餘額,,RSU＋選擇權庫藏股法淨股數,,
+rsu_net,0,百萬股,Assumed,,2.0,"2026-09-30 未歸屬 RSU 119,576 股（約 0.12 百萬股、流通股數的 0.3%；Gemini 稽核讀 10-Q 提供，本專案未核原文）；選擇權期末餘額未登錄",,RSU＋選擇權庫藏股法淨股數,,
 val_date,"=DATE(2026,9,30)",日期,Verified,,,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q）,,評價日（Q3 資產負債表日）,,source
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,公式,,目標價時點（現價日＋12 個月）,,
 fy27_end,"=DATE(2027,12,31)",日期,Derived,,,會計年度＝日曆年,,Comparable 錨定日（FY2027 年底）,,
 mw_ye25,5.5,MW,Interested-party,,,legacy_v02/company.json defaults.mwYearEnd（冰島 Blönduós 已簽 5.5 MW-IT，10-Q）；Wattonomics mw_wyfi 2025 同值,,雲端在役 MW（2025 年底）,,
 mw_q2,5.5,MW,Interested-party,,,legacy_v02 fleet.openMw（10-Q）,,雲端在役 MW（2026-06-30；世代占比的基數）,,
 mw_q3,6.5,MW,Assumed,5.5,8.0,找不到：公司未揭露季末雲端在役 MW；Q3 經常性雲端營收 14.706（扣終止費 3.4）× 4 ÷（Tokenomics 錨 × k 約 9.4）÷ 計費比例 0.92 ≈ 6.8,,雲端在役 MW（2026-09-30）,,
-mw_ye26,14.5,MW,Assumed,,,"已簽 Q4 起算合約依 Tokenomics 每 GPU 功耗換算：Baseten 1,392 顆 B300 2.858、968＋1,024 顆 B300 約 4.09、128 顆 B300 0.263、冰島 576 顆 B300 1.183（Interested-party）＋ Q3 6.5",,雲端在役 MW（2026 年底；三情境相同）,,
+mw_ye26,14.5,MW,Assumed,12.0,16.0,"已簽 Q4 起算合約依 Tokenomics 每 GPU 功耗換算：Baseten 1,392 顆 B300 2.858、968＋1,024 顆 B300 約 4.09、128 顆 B300 0.263、冰島 576 顆 B300 1.183（Interested-party）＋ Q3 6.5",,雲端在役 MW（2026 年底；三情境相同）,,
 ctr_mw,37,MW,Interested-party,,,"WhiteFiber 2026 Q3 法說（二手逐字稿：Investing.com、Motley Fool；全文不入庫）：已簽專用運算 GPU 合計約 20,000 顆（含 2026 年新簽約 13,000）；以 B300 每 MW 約 487 顆換算（Derived）",,"已簽約雲端 GPU 換算 MW（約 20,000 顆扣託管服務 2,048 顆）",,source
 u_bill,0.92,x,Assumed,0.85,0.96,沿用 CoreWeave v5.0 樣板,,計費比例（計費 MW ÷ 平均在役 MW）,,
 om_gb300,=1-om_h100-om_gb200,%,Derived,,,合計 100%,,2026-06-30 雲端在役世代占比：GB300 NVL72（＝1 − 其餘）,,
@@ -20,11 +20,11 @@ nm26_gb300,0.95,%,Derived,,,legacy_v02 fleet.newMix FY26（GB300 95.3%／GB200 4
 nm27_gb300,0.85,%,Assumed,0.7,0.95,"2027 起算合約以 B300 為主（雪梨 1,200、10 月全球客戶），Prime Intellect 576 顆 VR200（Interested-party）",,2027 年新增產能中 GB300 占比（其餘 VR200）,,
 nm28_gb300,0.0,%,Assumed,,0.3,legacy_v02 fleet.newMix（FY29 起 VR200 100%）,,2028 年起新增產能中 GB300 占比（其餘 VR200）,,
 ret32,=mw_ye26-mw_ye25,MW,Derived,,,2026 年新增,,2032 年汰換 MW（2026 年新增批次）,,
-v25_h100,0.25,%,Assumed,,,2025 年新增以 B200 為主（Initial Customer 464 顆 B200 等）,,2025 年新增批次中 H100（H200）占比,,
-v25_gb200,0.75,%,Assumed,,,同上,,2025 年新增批次中 GB200 占比,,
-v26_gb300,0.99,%,Assumed,,,2026 新增幾乎全為 B300,,2026 年新增批次中 GB300 占比（其餘 GB200）,,
+v25_h100,0.25,%,Assumed,0.15,0.35,2025 年新增以 B200 為主（Initial Customer 464 顆 B200 等）,,2025 年新增批次中 H100（H200）占比,,
+v25_gb200,0.75,%,Assumed,0.65,0.85,同上,,2025 年新增批次中 GB200 占比,,
+v26_gb300,0.99,%,Assumed,0.9,1.0,2026 新增幾乎全為 B300,,2026 年新增批次中 GB300 占比（其餘 GB200）,,
 life_ai,5,年,Interested-party,4,6,legacy_v02/company.json defaults.gpuLife 5 年（10-K 伺服器耐用年限）,,AI 設備折舊年限（會計口徑）,,
-fac_life,20,年,Assumed,,,一般廠房 15–25 年（判斷）,,機房與託管建物折舊年限,,
+fac_life,20,年,Assumed,15,25,一般廠房 15–25 年（判斷）,,機房與託管建物折舊年限,,
 p_long,9.7,US$M／MW·年,Analogy,8.9073,12.7247,IREN 新聞稿 2025-11-03：$9.7bn ÷ 5 年 ÷ 200 MW（critical IT）,,長約價格證據：IREN–Microsoft GB300 五年約（Analogy）,,
 p_spot,2.82,US$／GPU-hr,Verified,,,Silicon Data H100 Index（2026-10-06；同 CoreWeave v5.0）,,現貨價格證據：H100 Silicon Data 指數,,
 od_share,0.0,%,Assumed,,0.2,新簽約皆為專用運算多年約（平均 4.2 年，Interested-party）；隨需比例未揭露,,隨需（現貨）占計費產能比例,,
@@ -49,7 +49,7 @@ rev_q3_ai,=ai3,US$M,Derived,,,同上,,雲端服務營收（Q3 2026）,,
 cx_q3_def,=cx9m_cash-344.7,US$M,Derived,,,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q）；1H 344.7 取 legacy_v02/company.json defaults.prepay.note（Q2 10-Q）,,公司口徑資本支出（Q3 2026；現金購置與訂金，9M − 1H 344.7）,,source
 cx_1h_def,344.7,US$M,Verified,,,WhiteFiber Form 10-Q 2026 Q2（季末 2026-06-30）（legacy_v02 defaults.prepay.note）,,公司口徑資本支出（1H26）,,source
 cx9m_def,=cx_1h_def+cx_q3_def,US$M,Derived,,,＝9M 現金購置,,公司口徑資本支出（9M26）＝1H＋Q3,,
-cip_life,20,年,Assumed,5,,NC-1、MTL-2 建物為主（機房年限）；低＝全部以 AI 設備 5 年,,在建工程折舊年限,,
+cip_life,20,年,Assumed,5,25,NC-1、MTL-2 建物為主（機房年限）；低＝全部以 AI 設備 5 年,,在建工程折舊年限,,
 def_open,=54.636+251.398,US$M,Verified,,,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q）：流動 54.636＋非流動 251.398,,遞延收入（客戶預付）餘額（2026-09-30）,,source
 debt_q3,=341.85+30+17.75+25.947,US$M,Verified,,,"WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q） 附註 10：可轉債本金 341,850（2031 年 31,850＋2032 年 310,000）＋定期債本金 73,697（Bit Digital DDTL 30,000、冰島 10,143＋7,607、RBC 1,730＋24,217）＝415,547 千美元（Gemini G-A01 第 19 批 A01-wyfi-02）",,借款本金（含可轉債，2026-09-30）,,source
 finl_q3,0,US$M,Verified,,,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q） 附註 6 租賃與附註 7：2026-05-08 行使購買選擇權買下 MTL-3（加幣 24.2 百萬），9-30 無融資租賃（Gemini G-A01 第 19 批 A01-wyfi-03）,,融資租賃負債（2026-09-30）,,source
@@ -57,16 +57,16 @@ hold,0,US$M,Verified,,,10-Q 未見重大權益投資,,非上市權益投資（�
 r_old,=intx_q3*4/debt_q3,%,Derived,,,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q）,,既有借款平均利率（Q3 利息費用 × 4 ÷ 借款）,,source
 kd,0.095,%,Analogy,0.079,0.106,legacy_v02 事實總帳 val.kd.default：Bit Digital DDTL 票面 9.5%；區間＝冰島貸款票面 7.92%–有效 10.64%；NC-1 信用協議 SOFR＋6.00% 約 9.89%（期後）,,稅前債務成本（邊際純債）,,
 r_new,=kd,%,Derived,,,同 kd,,瀑布新增投資級債利率,,
-r_junk,0.12,%,Assumed,0.15,0.18,沿用 CoreWeave v5.0 樣板 12%,,高息債利率,,
-min_cash,25,US$M,Assumed,,,規模比例（判斷）,,最低現金,,
+r_junk,0.12,%,Assumed,0.10,0.18,沿用 CoreWeave v5.0 樣板 12%；低 10%＝略高於本公司稅前債務成本 9.5%,,高息債利率,,
+min_cash,25,US$M,Assumed,15,50,規模比例（判斷）,,最低現金,,
 lev_max,4.5,x,Assumed,4.0,5.0,原則第 10 節第 9 條預設 4.5,,投資級債上限：借款 ÷ 調整後 EBITDA（年化）,,
 icov_min,3,x,Assumed,,,原則第 10 節第 9 條預設 3,,利息保障倍數下限（只 WARN）,,
 eq_cap,0.2,%,Assumed,0.1,0.3,沿用 legacy_v02 defaults.eqCapPct 20%,,每年新股上限（占市值）,,
-eq_disc,0.1,%,Assumed,,,沿用 legacy_v02 defaults.eqDisc,,新股發行折價,,
+eq_disc,0.1,%,Assumed,0.05,0.15,沿用 legacy_v02 defaults.eqDisc,,新股發行折價,,
 prepay_cov,0.4,%,Interested-party,0.2,0.5,WhiteFiber 2026 Q3 法說（二手逐字稿：Investing.com、Motley Fool；全文不入庫）：已簽未上線專用運算合約預付約占估計資本支出 40%；9M 實績 226.5 ÷ 549.8＝41.2%（Derived）,,客戶預付覆蓋比（預付 ÷ 資本支出）,,source
 prepay_yrs,5,年,Derived,,,遞延收入 306.0 ÷ 流動部分 54.6 ≈ 5.6（取 5）,,預付認列年數,,
 nwc_r,0.02,%,Assumed,0.0,0.04,沿用 legacy_v02 valuation.wcPctOfRevGrowth 2%,,營運資金增加 ÷ 營收增量（預付除外）,,
-tax_lt,0.21,%,Assumed,,0.265,美國聯邦 21%（legacy_v02 valuation.tax）；加拿大約 26.5%,,長期現金稅率,,
+tax_lt,0.21,%,Assumed,0.21,0.265,美國聯邦 21%（legacy_v02 valuation.tax）；加拿大約 26.5%,,長期現金稅率,,
 nol0,0,US$M,Assumed,,100,legacy_v02 valuation.nol 0（加拿大、日本遞延所得稅資產全額備抵）,,淨營業虧損（NOL）可用餘額,,
 nol_lim,0.8,%,Verified,,,美國稅法（TCJA 後 80%）,,NOL 每年可抵稅前所得上限,,
 rf,0.0498,%,Verified,,,CAPP Notes Closing Look 2026-11-10（10 年期收 4.98%；經 coreweave In rf 列登錄）,,無風險利率（美國 10 年期公債，2026-11-10 收盤）,,source
@@ -119,8 +119,8 @@ mgd_27,30,US$M,Interested-party,0,45,WhiteFiber 2026 Q3 法說（二手逐字稿
 mgd_28,50,US$M／年,Interested-party,0,60,WhiteFiber 2026 Q3 法說（二手逐字稿：Investing.com、Motley Fool；全文不入庫）：年化 50（目標）,,代管服務營收（FY2028 起每年）,,source
 colo_m,0.65,%,Assumed,0.5,0.75,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q）：Q3 託管分部毛利 3.208 ÷ 營收 5.617＝57%；NC-1 為修正毛租（電費轉嫁）,,託管與代管 EBITDA 率（扣一般及管理前）,,source
 cxo_q4,70,US$M,Interested-party,,,WhiteFiber Form 10-Q 2026 Q3（季末 2026-09-30；SEC EDGAR accession 0001213900-26-117728）（網址見 Sources 頁 Q3_10Q）：期後 NC-2／NC-3 收購付現 60；MTL-2 預算約 25（法說）,,託管資本支出（Q4 2026；NC-2／NC-3 收購 60＋MTL-2）,,source
-cxo_27,15,US$M,Assumed,,60,MTL-2 預算約 25 的剩餘部分；高＝加 NC-2／NC-3 初期工程,,託管資本支出（FY2027；MTL-2 完工）,,
-cxo_28,5,US$M／年,Assumed,,,判斷,,託管維護資本支出（FY2028 起每年）,,
+cxo_27,15,US$M,Assumed,10,60,MTL-2 預算約 25 的剩餘部分；高＝加 NC-2／NC-3 初期工程,,託管資本支出（FY2027；MTL-2 完工）,,
+cxo_28,5,US$M／年,Assumed,3,10,判斷,,託管維護資本支出（FY2028 起每年）,,
 g_rev_lo,=rev9m+g_q4cloud+colo_q4,US$M,Derived,,,公司未給全年營收指引；以 Q4 雲端預期組合,,FY2026 合併營收：9M 實績＋公司 Q4 雲端預期＋模型 Q4 託管（對照用）,,
 g_rev_hi,=g_rev_lo,US$M,Derived,,,同上,,同上（上緣取同值）,,
 p_claim_lo,14.8,US$M／MW·年,Interested-party,,,legacy_v02 事實總帳 ct.icelandB300（TCV ÷ 年數 ÷ Tokenomics 功耗換算 MW，Derived）,,公司合約換算每 MW 年收入（下緣：冰島 576 顆 B300）,,

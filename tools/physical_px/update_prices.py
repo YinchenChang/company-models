@@ -5,7 +5,7 @@
   python3 tools/physical_px/update_prices.py --prune  重建後只留 dist 現行版活頁簿
 
 換價做的事：
-  1. physical_ai/map/data/prices.csv：每列依 yahoo 欄換成新收盤與日期，出處改寫本次抓取日
+  1. physical_ai/map/data/prices.csv 與 tools/physical_px/peer_prices.csv（模型的同業與子公司，不在地圖上）：每列依 yahoo 欄換成新收盤與日期，出處改寫本次抓取日
   2. physical_ai/map/build_xlsx.py：VERSION 小版號 +1、DATE＝今天（台北）
   3. physical_ai/map/build_html.py：CLOSE_DATE＝本次最新收盤日、BUILT＝今天
 不換、沿用原值並列在 out/held.csv 的情況（不臆造）：收盤檔沒有該代號；原收盤日之後有股票分割；
@@ -25,6 +25,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAP = os.path.join(ROOT, "physical_ai", "map")
 PRICES = os.path.join(MAP, "data", "prices.csv")
+PEERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "peer_prices.csv")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 MAX_MOVE = 0.5
 
@@ -47,12 +48,13 @@ def main():
     split = {r["symbol"] for r in csv.DictReader(open(os.path.join(OUT, "splits.csv"), encoding="utf-8"))}
     rows = list(csv.DictReader(open(PRICES, encoding="utf-8")))
     fields = list(rows[0].keys())
+    peers = list(csv.DictReader(open(PEERS, encoding="utf-8")))   # 模型用的同業與子公司，不在地圖上
     run = today_tpe().isoformat()
     held, changed, manual = [], 0, 0
     # 觀察名單（markets/prices/observe_list.csv；2026-12-19）：停止每週換價，收盤維持列入名單時的值（不計入一成門檻）
     op = os.path.join(ROOT, "markets", "prices", "observe_list.csv")
     obs = {r["map_ticker"] for r in csv.DictReader(open(op, encoding="utf-8")) if r["map"] == "實體 AI 地圖"} if os.path.exists(op) else set()
-    for r in rows:
+    for r in rows + peers:
         s = r["yahoo"]
         if r["tk"] in obs:
             held.append((r["tk"], s, "觀察名單，停止每週換價")); manual += 1; continue
@@ -78,12 +80,14 @@ def main():
         w = csv.writer(f); w.writerow(["tk", "yahoo", "原因"]); w.writerows(held)
     for h in held:
         print("沿用原值", *h)
-    if len(held) - manual > len(rows) / 10:
-        print(f"停止：沿用 {len(held) - manual}／{len(rows)} 檔（不含人工更新），超過一成"); return 2
+    if len(held) - manual > (len(rows) + len(peers)) / 10:
+        print(f"停止：沿用 {len(held) - manual}／{len(rows) + len(peers)} 檔（不含人工更新），超過一成"); return 2
     if not changed:
         print("收盤沒變"); return 3
     with open(PRICES, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n"); w.writeheader(); w.writerows(rows)
+    with open(PEERS, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(peers[0].keys()), lineterminator="\n"); w.writeheader(); w.writerows(peers)
     close_date = max(r["date"] for r in rows)
     ymd = today_tpe().strftime("%Y%m%d")
     p = os.path.join(MAP, "build_xlsx.py"); s = open(p, encoding="utf-8").read()
@@ -96,7 +100,7 @@ def main():
     s = re.sub(r'^BUILT = "[^"]*"', f'BUILT = "{run}"', s, count=1, flags=re.M)
     s = re.sub(r'^CLOSE_DATE = "[^"]*"', f'CLOSE_DATE = "{close_date}"', s, count=1, flags=re.M)
     open(p, "w", encoding="utf-8").write(s)
-    print(f"換價 {changed}／{len(rows)} 檔；最新收盤日 {close_date}；版號 {ver}")
+    print(f"換價 {changed}／{len(rows) + len(peers)} 檔（含模型同業 {len(peers)} 檔）；最新收盤日 {close_date}；版號 {ver}")
     return 0
 
 

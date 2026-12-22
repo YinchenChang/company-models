@@ -3,14 +3,14 @@ import sys
 from swp import *
 
 P = "CrowdStrike"
-s = S(P, "software_ai/crowdstrike/dist/*CrowdStrike個股模型_v*.xlsx", "美元", "百萬美元", 235.13, "2026-12-16",
-      "stockanalysis.com 歷史頁 CRWD 收盤（2026-12-17 抓取）")
+s = S(P, "software_ai/crowdstrike/dist/*CrowdStrike個股模型_v*.xlsx", "美元", "百萬美元", 255.139999, "2026-12-18",
+      "Yahoo Finance 日線收盤（AI 軟體地圖每週換價）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
 U = lambda v: v / s.px2 - 1
 
-px = N("橫幅", "模型現價（2026-12-11）", "Val", f"B{A('Val', 9, '現價')}")
+px = N("橫幅", "模型現價（2026-12-18）", "Val", f"B{A('Val', 9, '現價')}")
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 8, '目標價（DCF 與 Comparable 加權）')}")
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 6, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價", "Val", f"B{A('Val', 7, 'Comparable 目標價')}")
@@ -137,7 +137,7 @@ t4 = tcard("t4", "表 4", "股價要成立，哪一項要變成多少？",
            f"<b>現金流要是模型的 {fmt(k, 1)} 倍</b>，或同業比較的相對倍數由 {fmt(relm, 2)} 升到 {fmt(rel_need, 2)}（整本重算）。只靠營運面的人類端單位成長，在 0%–90% 的搜尋範圍內找不到能讓目標價等於現價的值。",
            table(["要改的那一項", "模型", "現價成立要"], [["FY2028 起自由現金流與終值（倍數）", "1 倍", f"{fmt(k, 1)} 倍"], ["相對倍數（整本重算）", fmt(relm, 2), fmt(rel_need, 2)],
                                                     ["一年後營收的股價營收比", f"{fmt(relm * ps_peer, 1)} 倍", f"{fmt(ps_need, 1)} 倍"], ["FY2027 人類端單位年增（整本重算）", "15%", "0%–90% 內無解"]]),
-           f"以模型現價 {fmt(px, 2)} 反解；最新收盤高 2%，所需變動略大。", "RevDCF!B13、B19:B21、C29:C30。")
+           f"以模型現價 {fmt(px, 2)} 反解（即最新收盤）。", "RevDCF!B13、B19:B21、C29:C30。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 
 # ── 5 損益 ──
@@ -185,8 +185,8 @@ t8 = tcard("t8", "表 8", "模型和公司指引、賣方對得上嗎？",
            "營收與 ARR 和公司指引差不到 1%；公司口徑營業利益比指引低 5.6%（模型沒有讓費用率向指引收斂）。",
            table(["項目", "模型（基準）", "指引或共識", "差距"], rr), "公司指引 2026-11-23（Q3 FY2027）；賣方共識 11-02（財報前）。只作對照。", "Recon!B5:D11。")
 sec8 = sec("s8", "8　對帳") + t8
-t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-11 收盤 {fmt(px, 2)}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"], ["賣方共識", "11-02，財報與 Zscaler 公告前"]],
-                      f"本頁的上檔與評等用最新收盤；目標價是模型用 12-11 資料算的。", "", "Val；Recon。")
+t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-18 收盤 {fmt(px, 2)}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"], ["賣方共識", "11-02，財報與 Zscaler 公告前"]],
+                      f"本頁的上檔與評等用最新收盤；目標價是模型用 同一收盤算的。", "", "Val；Recon。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>股票薪酬快速下降</b>（占營收明顯低於 20%），且 GAAP 營業利益轉正並持續擴大。",
     "<b>成長再加速</b>：FY2027 以後淨新增 ARR 年增持續高於模型；公司揭露 AI 代理防護的絕對 ARR 且高於樂觀情境。",
@@ -204,5 +204,5 @@ obs = [f"<b>評等：{rate}。看空價格，不看空生意。</b>ARR 仍會由
        f"<b>最需要觀察：</b>Zscaler 全股票合併還沒進模型，交割後要重算；股票薪酬占營收是否開始下降。"]
 tiles = [("最新收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, "股票薪酬當成本"),
          ("同業比較", fmt(tp_cmp, 0), UN, f"相對倍數 {fmt(relm, 2)}"), ("股票薪酬占營收", pct(sbc_sh[3], 0), "", "FY2027 基準"), ("現價要的現金流", fmt(k, 0), "倍", "相對模型基準")]
-foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自專案的收盤檔（stockanalysis.com）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
-build(s, "CrowdStrike（CRWD）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.0", rec=False)
+foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance 日線（AI 軟體地圖每週換價）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
+build(s, "CrowdStrike（CRWD）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.1", rec=False)
