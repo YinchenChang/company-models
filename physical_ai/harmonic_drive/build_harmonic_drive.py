@@ -1,5 +1,5 @@
-# 哈默納科 Harmonic Drive Systems（6324.T）個股模型 v0.1.1 建置腳本
-# 產出：physical_ai/harmonic_drive/dist/20261123_哈默納科個股模型_v0.1.1.xlsx（LibreOffice 重算後的成品，含公式與快取值）
+# 哈默納科 Harmonic Drive Systems（6324.T）個股模型 v0.1.2 建置腳本
+# 產出：physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx（LibreOffice 重算後的成品，含公式與快取值）
 # 結構：命題模組（Thesis：諧波減速機需求＝工業機器人循環＋協作＋人形，另有半導體設備與其他用途）→ 官方分部（日本／中國／北美／歐洲）→ 損益 → FCFF DCF＋同業 P/E。
 # 敏感度：每個案例覆寫 In 頁基準欄後整本重建、LibreOffice 重算（整本重算，不用閉式近似）；反解同法以二分搜尋。
 # 規格：docs/plan/個股模型原則_命題加營收分部.md、docs/plan/個股DCF標準規格.md。實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics 協調檔。
@@ -19,8 +19,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1.1"
-OUT = os.path.join(HERE, "dist", f"20261123_哈默納科個股模型_{VER}.xlsx")
+VER = "v0.1.2"
+OUT = os.path.join(HERE, "dist", f"20261222_哈默納科個股模型_{VER}.xlsx")
 TMP = "/tmp/hds_build"
 LO = ["soffice", "-env:UserInstallation=file:///tmp/lo_hds_profile", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML"]
 
@@ -34,6 +34,8 @@ WRAP = Alignment(wrap_text=True, vertical="top")
 S_Q2 = "公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）"
 S_REV = "公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）"
 S_Q1 = "公司 2027年3月期 第1四半期 決算短信〔日本基準〕（連結）（2026-08-07；https://www2.jpx.co.jp/disc/63240/140120260804507706.pdf）"
+S_PRES = "公司 2027年3月期 第2四半期 決算説明資料（2026-11；用途別売上高、設備投資頁）"
+S_L2B4 = "線 2b 人形機器人單位經濟 v0.4「下游取數」SHIP_2032（physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx）"
 S_INV = "Investing.com 日文版報導（2026-11-11 20:09；https://jp.investing.com/news/earnings/article-93CH-1752424）；原文寫「2,630億円」等，與 Q2 營收 194 億對照可知單位多一位數，本模型除以 10"
 S_EDB = "edinetdb.jp（EDINET 有價證券報告書彙整；https://edinetdb.jp/company/E01712 ；2026-11-16 讀取；有報原文未直接讀取，資料商為第二來源）"
 S_ENV = "envalith.com 分部資料（有報彙整；https://envalith.com/en/companies/6324/segments ；2026-11-16 讀取；有報原文未直接讀取）"
@@ -57,7 +59,7 @@ IP_L2B = "產業網站與賣方彙整（PICEA、MS 等），有推廣或銷售�
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源, 來源誘因, 說明)
 IN = [
     ("sec", "1. 市場資料與日期"),
-    ("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", S_PX, "", "資料截止日 2026-11-16（財報、同業 EPS、β）；股價 2026-11-20；成品日 2026-11-23"),
+    ("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", S_PX, "", "資料截止日 2026-11-16（財報、同業 EPS、β）；股價 2026-11-20；成品日 2026-12-22"),
     ("px", "現價（2026-11-20 收盤）", "日圓", None, 3722, None, "Verified", S_PX, "", "v0.1 用 2026-11-13 收盤 4,775（" + S_PX_OLD + "；與 csv 同日值一致）；11-06 收盤 4,265（TipRanks）；11-11 決算後當日 −7.1%（Investing.com）"),
     ("val_date", "評價日", "日期", None, "=DATE(2026,12,31)", None, "Assumed", "本專案慣例（與 accretech 同）：評價日 2026-12-31，FY2026 只計 2027-01～03", "", "折現期間由評價日起算"),
     ("tp_date", "目標時點（px_date 後 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "＝EDATE(px_date,12)（原則第 10 節第 26 條）", "", ""),
@@ -79,9 +81,9 @@ IN = [
     ("g_ni26", "FY2026 歸屬母公司淨利指引", "十億日圓", None, 7.2, None, "Interested-party", S_REV + "：親会社株主に帰属する当期純利益 7,200；EPS 76.05 円", IP_CO, "只作對照，不進模型（模型淨利＝經常利益 ×（1 − tax）；基準稅率由本列推得，見 tax）"),
     ("payout", "配當性向目標", "%", None, 0.35, None, "Interested-party", S_REV + "：連結配當性向 35% を目標", IP_CO, "用於收支關卡的股利扣除"),
     ("sec", "3. 命題模組：用途拆分（FY2026 基期）"),
-    ("mix_rob", "FY2026 營收中產業機器人（含協作）占比", "%", 0.25, 0.28, 0.35, "Assumed", S_INV + "：第 2 四半期受注 263 億中產業機器人 72 億（27%）", "", "公司用途別圖表需 JavaScript，本輪未取得數字；受注比例≠營收比例"),
-    ("mix_semi", "FY2026 營收中半導體設備占比", "%", 0.18, 0.22, 0.26, "Assumed", S_INV + "：第 2 四半期受注中半導體設備 65 億（25%，年增 178%）", "", "半導體受注急增，營收占比應低於受注占比"),
-    ("hum_26", "FY2026 人形／AI 機器人營收", "十億日圓", 0.4, 0.8, 1.6, "Assumed", S_INV + "：第 2 四半期「AI ロボット」受注 2 億 × 4 季", "", "以受注代營收（Assumed）"),
+    ("mix_rob", "FY2026 營收中產業機器人（含協作）占比", "%", 0.25, 0.2934, 0.35, "Derived", S_PRES + "：上半年產業機器人營收 106 億日圓 ÷ 上半年營收 361.24 億日圓＝29.3%", "", "以上半年實績占比代全年；低高為 Assumed"),
+    ("mix_semi", "FY2026 營收中半導體設備占比", "%", 0.17, 0.1883, 0.26, "Derived", S_PRES + "：上半年半導體設備營收 68 億日圓 ÷ 361.24 億日圓＝18.8%", "", "上半年受注 106 億日圓（年增 2.5 倍）高於營收，下半年占比可能上升；低高為 Assumed"),
+    ("hum_26", "FY2026 人形／AI 機器人營收", "十億日圓", 1.6, 2.314, 3.0, "Derived", S_PRES + "：上半年 AI・人形機器人營收 11.57 億日圓 × 2", "", "期初全年計畫 23 億日圓，上半年進度 52%；低高為 Assumed。v0.1.1 用單季受注 2 億 × 4"),
     ("ifr_25", "全球工業機器人裝機 CY2025", "千台", None, 603, None, "Verified", S_IFR + "：60.3 萬台（+11%）", "", "線 2a 同值"),
     ("ifr_26", "全球工業機器人裝機 CY2026（IFR 預測）", "千台", None, 655, None, "Interested-party", S_IFR + "：2026 年 65.5 萬台", IP_IFR, "CY2027–2028 以 CY2026→CY2029 幾何內插（Derived）"),
     ("ifr_29", "全球工業機器人裝機 CY2029（IFR 預測）", "千台", None, 806, None, "Interested-party", S_IFR + "：2029 年 80.6 萬台", IP_IFR, ""),
@@ -114,9 +116,9 @@ IN = [
     ("goth_A", "情境 A：FY2028 起其他用途營收年增", "%", None, 0.05, None, "Assumed", "醫療、工具機、航太等", "", ""),
     ("goth_B", "情境 B：FY2028 起其他用途營收年增", "%", None, 0.03, None, "Assumed", "同上", "", ""),
     ("goth_C", "情境 C：FY2028 起其他用途營收年增", "%", None, 0.01, None, "Assumed", "同上", "", ""),
-    ("hu32_A", "情境 A：CY2032 全球人形出貨", "千台", None, 1500, None, "Assumed", S_L2B + "：Tesla Fremont 設計產能 100 萬台／年、Hyundai 2028 年 3 萬台（Interested-party）", "", "CY2025→CY2032 幾何路徑"),
-    ("hu32_B", "情境 B：CY2032 全球人形出貨", "千台", None, 400, None, "Assumed", "同上", "", ""),
-    ("hu32_C", "情境 C：CY2032 全球人形出貨", "千台", None, 100, None, "Assumed", "同上", "", ""),
+    ("hu32_A", "情境 A：CY2032 全球人形出貨", "千台", None, 1971.5, None, "Assumed", S_L2B4 + " 高欄", "", "CY2025→CY2032 幾何路徑；v0.1.1 為自行假設，與本專案線模型不一致"),
+    ("hu32_B", "情境 B：CY2032 全球人形出貨", "千台", None, 1023.8, None, "Assumed", S_L2B4 + " 基準欄", "", "CY2025→CY2032 幾何路徑；v0.1.1 為自行假設，與本專案線模型不一致"),
+    ("hu32_C", "情境 C：CY2032 全球人形出貨", "千台", None, 380.7, None, "Assumed", S_L2B4 + " 低欄", "", "CY2025→CY2032 幾何路徑；v0.1.1 為自行假設，與本專案線模型不一致"),
     ("shr_hum_A", "情境 A：HDS 占全球人形諧波用量份額", "%", None, 0.10, None, "Assumed", S_L2B + "：中國整機多用國產諧波；候選 A 論點：量增利潤落在中國量產廠", "", ""),
     ("shr_hum_B", "情境 B：HDS 占全球人形諧波用量份額", "%", None, 0.04, None, "Assumed", "同上", "", ""),
     ("shr_hum_C", "情境 C：HDS 占全球人形諧波用量份額", "%", None, 0.015, None, "Assumed", "同上", "", ""),
@@ -129,8 +131,8 @@ IN = [
     ("tax", "有效稅率", "%", 0.26, "=1-g_ni26/g_ord26", 0.32, "Derived", "＝1 − 淨利指引 ÷ 經常利益指引（＝28%）；用於淨利、NOPAT 與 WACC", "", "敏感度低／高 26%／32%（Assumed）"),
     ("da_26", "FY2026 折舊攤銷 ÷ 營收", "%", None, "=2*3.523/g_rev26", None, "Derived", S_Q2 + "：上半年減価償却費 3,523 × 2 ÷ 營收指引", "", "之後線性收斂到資本支出比例 × da_ss"),
     ("da_ss", "穩態折舊 ÷ 資本支出", "x", None, 0.9, None, "Assumed", "穩態資本支出高於折舊（成長 g）", "", ""),
-    ("cx_r", "資本支出 ÷ 營收", "%", 0.06, 0.08, 0.11, "Assumed", S_QR4 + "：FY2025 設備投資 5.838 ÷ 59.557＝9.8%；" + S_Q2 + "：上半年取得有形固定資產 2.051 ÷ 36.124＝5.7%", "", "公司 FY2026 設備投資計畫本輪未取得"),
-    ("nwc_r", "營運資金增加 ÷ 營收增量", "%", 0.20, 0.30, 0.40, "Assumed", S_Q2 + "：上半年存貨 12.404→14.176（+1.77）", "", "應收、應付明細本輪未取得"),
+    ("cx_r", "資本支出 ÷ 營收", "%", 0.06, "=6.6/78", 0.11, "Interested-party", S_PRES + "：FY2026 設備投資計畫 6,600 百萬日圓 ÷ 營收指引 78,000＝8.5%；FY2025 實績 4,796、上半年實績 1,937", IP_CO, "低高為 Assumed"),
+    ("nwc_r", "營運資金增加 ÷ 營收增量", "%", 0.20, 0.30, 0.40, "Assumed", S_Q2 + "：上半年存貨 12.404→14.176（+1.77）", "", "上半年應收票據＋1.232、應收帳款＋0.631、應付＋1.236（2Q 決算短信）；期間變動大，仍用區間"),
     ("sec", "6. 折現率（DCF 標準規格第 2 節）"),
     ("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.02817, None, "Verified", S_JGB, "", "日期 2026-11-02，較股價基準日 2026-11-20 早 13 個交易日（逾期；跨模型一致，下次全面改版更新）"),
     ("crp", "日本國家風險溢酬", "%", None, 0.0091, None, "Verified", S_CRP, "", ""),
@@ -234,7 +236,7 @@ def make(over=None, sens=None):
         ("h_fcf", "自由現金流（資料商定義）", [5.178, 2.187, 6.778, 8.996, 1.483], "Verified", S_EDB),
         ("h_ebitda", "EBITDA（資料商定義）", [16.017, 18.745, 9.314, 8.030, 9.928], "Verified", S_EDB),
         ("h_da", "折舊攤銷（＝EBITDA − 營業利益）", ["=B12-B5", "=C12-C5", "=D12-D5", "=E12-E5", "=F12-F5"], "Derived", "＝EBITDA − 營業利益"),
-        ("h_cx", "設備投資", [None, None, None, None, 5.838], "Verified", S_QR4),
+        ("h_cx", "設備投資", [None, None, None, None, 4.796], "Verified", S_PRES + "：設備投資額 FY2025 4,796（v0.1.1 引用媒體摘要 5,838）"),
         ("h_jp", "日本 營收（外部）", [None, None, None, 21.727, 26.627], "Verified", S_ENV),
         ("h_cn", "中國 營收（外部）", [None, None, None, 5.623, 4.047], "Verified", S_ENV + "；中國原含於日本，近年獨立為分部"),
         ("h_na", "北美 營收（外部）", [None, None, None, 11.629, 12.108], "Verified", S_ENV),
@@ -268,8 +270,8 @@ def make(over=None, sens=None):
     hdr(Q, 3, ["項目", "FY2025Q1", "FY2025Q2", "FY2026Q1", "FY2026Q2", "標記", "來源", "來源誘因", "說明"])
     QROWS = [  # (列, 項目, [Q1-25, Q2-25, Q1-26, Q2-26], 標記, 來源, 誘因, 說明)
         (4, "受注高", [None, "=E5/1.87", 24.128, None], "Verified", S_Q1, "", "FY2025Q2＝FY2026Q2 ÷ 1.87（Derived，不另列）；FY2025Q1＝24.128 ÷ 1.557"),
-        (5, "受注高（FY2026Q2，媒體轉述）", [None, None, None, 26.3], "Interested-party", S_INV + "：年增 87%、季增 9%；市場預期 240 億", IP_MEDIA, "公司用途別受注數字頁需 JavaScript，本輪未取得原文"),
-        (6, "受注殘高（期末）", [None, None, 29.457, "=D6+E5-E9"], "Derived", S_Q1 + "：29.457（+45.6%）；FY2026Q2＝Q1 受注殘＋Q2 受注 − Q2 營收", "", "FY2026Q1 為 Verified 原值；Q2 為推算"),
+        (5, "受注高（FY2026Q2）", [None, None, None, 26.258], "Verified", S_PRES + "：連結用途別受注高 26,258；上半年受注 50,386（2Q 決算短信）", "", "v0.1.1 用媒體轉述 263 億"),
+        (6, "受注殘高（期末）", [None, None, 29.457, 36.468], "Verified", S_Q1 + "：29.457（+45.6%）；" + S_Q2 + "：36,468（+77.6%，已扣受注取消 93 百萬日圓）", "", ""),
         (7, "受注÷營收", [None, None, "=D4/D9", "=E5/E9"], "Derived", "＝受注 ÷ 營收", "", "線 2a 引用 Q1 約 1.45"),
         (8, "受注：產業機器人／AI 機器人／半導體設備（FY2026Q2）", [None, None, None, "7.2／0.2／6.5"], "Interested-party", S_INV, IP_MEDIA, "產業機器人年增 51%；半導體年增 178%；醫療整批約 2.0"),
         (9, "合併營收", [13.496, "=27.838-B9", 16.681, "=36.124-D9"], "Verified", S_Q1 + "；" + S_Q2 + "（上半年 36.124、前年同期 27.838，Q2＝上半年 − Q1）", "", ""),
@@ -672,7 +674,7 @@ def make(over=None, sens=None):
         ("HDS 受注÷營收（FY2026Q1）", "2a", "=Q!D7", "x", "受注 ÷ 營收（季）", S_Q1, "Derived", "g27_rob_* 的依據（定性）"),
         ("JARA 受注 2026 年 7–9 月 YoY", "2a", "+46.6%", "%", "日系全體受注額", S_L2A + "（JARA）", "Verified", "g27_rob_* 的依據（定性）"),
         ("全球人形出貨 CY2025", "2b", "=hu_25", "千台", "1.3–1.8 萬台取中點", S_L2B, "Interested-party", "Thesis 人形出貨路徑起點"),
-        ("全球人形出貨 CY2032（A／B／C）", "2b", "1,500／400／100", "千台", "本模型假設（線 2b 未給出貨預測）", "In 頁 hu32_*", "Assumed", "Thesis 人形營收"),
+        ("全球人形出貨 CY2032（A／B／C）", "2b", "1,971.5／1,023.8／380.7", "千台", "照取線 2b v0.4 SHIP_2032 高／基準／低", "In 頁 hu32_*", "Assumed", "Thesis 人形營收"),
         ("每台人形諧波減速機數", "2b", "=n_harm", "個", "有效用量（14–16 個打折，考慮行星替代）", S_L2B, "Analogy", "Thesis 人形營收"),
         ("人形用諧波單價", "2b", "=asp_26", "千日圓／個", "高階 800–1,500 美元 × 150", S_L2B, "Analogy", "Thesis 人形營收"),
         ("諧波單價年降幅", "2b", "=asp_lr", "%／年", "學習率近似", S_L2B, "Assumed", "Thesis 人形營收"),
@@ -707,7 +709,7 @@ def make(over=None, sens=None):
         return T(x, fmt)
     v = lambda k: f"Val!B{VR[k]}"
     lines = [
-        ('="哈默納科 Harmonic Drive Systems（6324.T）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-11-16｜成品日 2026-11-23｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
+        ('="哈默納科 Harmonic Drive Systems（6324.T）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-11-16｜成品日 2026-12-22｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
         "命題：諧波減速機需求＝工業機器人循環＋協作＋人形；訂單 ÷ 營收看循環位置；中國廠（綠的諧波）份額是主要威脅。",
         (f'="結論（條件式）：在 FY2026 以公司 11-11 上修指引為錨、增量營業利益率 "&{S("inc_m","0%")}&"、情境 B 的 CY2032 全球人形出貨 "&{S("hu32_B","#,##0")}&" 千台且 HDS 份額 "&{S("shr_hum_B","0.0%")}&"、同業 P/E 未加溢價（rel_k＝"&{S("rel_k","0.00")}&"）的假設下，加權目標價約 "&{S(v("tp"))}&" 日圓，相對現價 "&{S("px")}&" 日圓 "&{S(v("up"),"+0.0%;-0.0%")}&"，估值評等 "&{v("rating")}&"，投資建議 "&{v("rec")}&"。"'),
         (f'="DCF 目標價 "&{S(v("dcf_tp"))}&"、Comparable 目標價 "&{S(v("cmp_tp"))}&"（各半）；WACC "&{S("wacc","0.00%")}&"、ke "&{S("ke","0.00%")}&"、g "&{S("g_tv","0.00%")}&"；情境 B 終值占 EV "&{S(f"Val!C{VR['tvs']}","0%")}&"。"'),
@@ -715,7 +717,7 @@ def make(over=None, sens=None):
         (f'="收支關卡：情境 B FY2026–FY2030 FCFF 扣股利合計 "&{S(v("gate_b"),"#,##0.0")}&" 十億日圓，"&{v("gate_t")}&"；距最近級距邊界 "&{S(v("dist"),"0.0%")}&"（不到 5 個百分點時須揭露）：目標價達 "&{S(v("up_b"))}&" 日圓即升一級。"'),
         "主要失效條件（可觀察）：(1) HDS 受注 ÷ 營收連兩季 < 1.0；(2) 中國分部營收續跌且綠的諧波營收加速；(3) Tesla／Figure 等非中國整機的旋轉關節改用行星減速機或中國諧波；(4) 人形出貨若遠超情境 B（Sens 與 Recon 反解）則本評等翻轉。",
         "方法：DCF（FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，WACC 折現，明確期到 FY2032，RONIC＝WACC）50%＋同業前瞻 P/E × 模型 FY2027 EPS 50%；三情境 25／50／25。",
-        "限制：分部預測以 2026 年 4–6 月地區占比固定；用途拆分為 Assumed（公司用途別圖表本輪未取得）；同業 P/E 由原報價日按 2026-11-20 收盤等比例換算（EPS 未更新）；Siliconomics／Tokenomics／Wattonomics 協調不適用（實體 AI 模型）。詳見 repo README.md。",
+        "限制：分部預測以 2026 年 4–6 月地區占比固定；用途拆分以上半年實績占比代全年；同業 P/E 由原報價日按 2026-11-20 收盤等比例換算（EPS 未更新）；Siliconomics／Tokenomics／Wattonomics 協調不適用（實體 AI 模型）。詳見 repo README.md。",
     ]
     for i, t in enumerate(lines):
         RD.cell(1 + i, 1, t).alignment = WRAP

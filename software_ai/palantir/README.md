@@ -1,18 +1,20 @@
 # Palantir（PLTR）個股模型
 
+**v0.4（2026-12-22，Gemini 稽核第 23 批成立項目）：** 股權橋加入非上市股權投資 217.0 百萬美元（10-Q Note 4；加權目標價約 +0.05 美元）；有價證券組成、無風險利率日期、SAR 獲利上限 60–365 美元與 P-RSU 說明更正。評等維持強力放空。
+
 資料與 AI 決策平台；原型 U（按用量計價）。官方分部：Government、Commercial（Commercial 之下子列：美國商業、國際商業）。命題：AI 對美國商業營收的淨效果＝AI 增量（客戶數 × 工作負載成長）減單價侵蝕減推論成本；推論成本只讀 Tokenomics 快照 v22.0。
 
 ## 版本
 
-<!-- version-table: dist/_待刪除/20261117_Palantir個股模型_v0.2.1.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.2.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.3.xlsx｜dist/20261203_Palantir個股模型_v0.3.xlsx -->
-| 項目 | v0.2.1 | v0.2.2 | v0.2.3 | v0.3 |
-|---|---|---|---|---|
-| 現價 | 167.99 | 167.99 | 167.99 | 204.26 |
-| DCF 目標價 | 39.52 | 39.52 | 39.47 | 39.90 |
-| Comparable 目標價 | 126.42 | 107.52 | 111.15 | 102.36 |
-| 加權目標價（上檔空間） | 82.97（-50.6%） | 73.52（-56.2%） | 75.31（-55.2%） | 71.13（-65.2%） |
-| 投資建議 | 強力放空 | 強力放空 | 強力放空 | 強力放空 |
-| 收支關卡 A／B／C（FY2026–FY2030） | 52,436.8／43,897.7／34,925.1 | 52,436.8／43,897.7／34,925.1 | 52,436.8／43,897.7／34,925.1 | 52,436.8／43,897.7／34,925.1 |
+<!-- version-table: dist/_待刪除/20261117_Palantir個股模型_v0.2.1.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.2.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.3.xlsx｜dist/_待刪除/20261203_Palantir個股模型_v0.3.xlsx｜dist/20261222_Palantir個股模型_v0.4.xlsx -->
+| 項目 | v0.2.1 | v0.2.2 | v0.2.3 | v0.3 | v0.4 |
+|---|---|---|---|---|---|
+| 現價 | 167.99 | 167.99 | 167.99 | 204.26 | 204.26 |
+| DCF 目標價 | 39.52 | 39.52 | 39.47 | 39.90 | 39.99 |
+| Comparable 目標價 | 126.42 | 107.52 | 111.15 | 102.36 | 102.36 |
+| 加權目標價（上檔空間） | 82.97（-50.6%） | 73.52（-56.2%） | 75.31（-55.2%） | 71.13（-65.2%） | 71.17（-65.2%） |
+| 投資建議 | 強力放空 | 強力放空 | 強力放空 | 強力放空 | 強力放空 |
+| 收支關卡 A／B／C（FY2026–FY2030） | 52,436.8／43,897.7／34,925.1 | 52,436.8／43,897.7／34,925.1 | 52,436.8／43,897.7／34,925.1 | 52,436.8／43,897.7／34,925.1 | 52,436.8／43,897.7／34,925.1 |
 <!-- /version-table -->
 
 ## 檔案
@@ -22,8 +24,8 @@
 | `data/research_palantir.md`、`data/facts_palantir.csv`、`data/facts_palantir.py` | 研究包與事實總帳（逐筆：指標、值、單位、期間、口徑、來源、擷取日、標記、來源誘因） |
 | `data/tokenomics_snapshot_v22.0.json`、`data/tk_names.txt` | Tokenomics 快照與讀取名稱清單 |
 | `build_palantir.py` | 建置腳本（openpyxl 活公式）；`segments.json`、`html.json`、`display_check.json` 為檢查與展示設定 |
-| `sens_pltr.py`、`reverse_pltr.py`、`data/sens_v03_20261203.json`（現行；其餘為舊版快照）、`data/reverse_solve.json` | 敏感度（一次改一個輸入整本重算）與主導變數反解 |
-| `make_v03.sh`、`check_pltr.py` | 一次跑完建置與全部核對（含 `excel_names.py --fix／--check`） |
+| `sens_pltr.py`、`reverse_pltr.py`、`data/sens_v04_20261222.json`（現行；其餘為舊版快照）、`data/reverse_solve.json` | 敏感度（一次改一個輸入整本重算）與主導變數反解 |
+| `make_v04.sh`、`check_pltr.py` | 一次跑完建置與全部核對（含 `excel_names.py --fix／--check`） |
 | `dist/` | 成品 xlsx 與 html |
 
 ## 方法
@@ -76,4 +78,4 @@
 
 ## 重跑
 
-`bash software_ai/palantir/make_v03.sh`；`SENS=1 REV=1 JOBS=1` 重跑敏感度與反解；`LO_PROFILE=<資料夾>` 指定 LibreOffice 設定檔（多個建置同時跑時各用各的）；需 python3、openpyxl、bs4、LibreOffice。
+`bash software_ai/palantir/make_v04.sh`；`SENS=1 REV=1 JOBS=1` 重跑敏感度與反解；`LO_PROFILE=<資料夾>` 指定 LibreOffice 設定檔（多個建置同時跑時各用各的）；需 python3、openpyxl、bs4、LibreOffice。

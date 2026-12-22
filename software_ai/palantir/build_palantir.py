@@ -19,7 +19,9 @@ A = ap.parse_args()
 OVR = {k: float(v) for k, v in (s.split("=", 1) for s in A.set)}
 SENS = json.load(open(A.sens, encoding="utf-8")) if A.sens and os.path.exists(A.sens) else {}
 
-VER = "v0.3"; VDATE = "2026-12-03"
+VER = "v0.4"; VDATE = "2026-12-22"
+_PXI = f"{PX.DATE[:4]}-{PX.DATE[4:6]}-{PX.DATE[6:]}"
+RF_REL = "與現價日同日" if PX.rf("US")["date"] == _PXI else f"現價日 {_PXI}"
 PXD = datetime.datetime.strptime(PX_DATE, "%Y-%m-%d")      # 現價日＝closes 檔價格日（G14：讀 software_ai/data/px/）
 def _build_id():
     h = hashlib.sha256()
@@ -88,25 +90,26 @@ def inp(key, label, unit, lo, base, hi, tag, src, note="", inc="", fmt=None):
 def qv(i): return V(i)
 pct = "0.0%"
 sec(f"A. 日期、現價、股數與資產負債（評價日 2026-09-30；現價日 {PX_DATE}）")
-inp("data_date", "資料截止日（本版最晚一筆輸入：同業現價 P/S 與收盤檔的擷取日）", "日期", None, datetime.datetime(2026, 12, 3), None, "Derived", f"software_ai/data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv（v0.3 建置時為 20261202，擷取日 2026-12-03）；palantir.json（方法 v2）generated 2026-11-30；財報原文截至 2026-11-03 的 10-Q（截至 2026-12-02 無更新的季度實績）", "原則第 41 條：README 首列分列資料截止日、成品日、股價基準日", fmt="yyyy-mm-dd")
-inp("px_date", "股價基準日（現價日）", "日期", None, PXD, None, "Verified", f"同 px 列來源（{PX_DATE} 收盤；讀 {PX_FILE}）", "原則第 26 條：目標時點＝本值＋12 個月；成品日 2026-12-03 比現價日晚 1 天，未逾 2 個交易日門檻", fmt="yyyy-mm-dd")
+inp("data_date", "資料截止日（本版最晚一筆輸入：同業現價 P/S 與收盤檔的擷取日）", "日期", None, datetime.datetime(2026, 12, 22), None, "Derived", f"software_ai/data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv（v0.3 建置時為 20261202，擷取日 2026-12-03）；palantir.json（方法 v2）generated 2026-11-30；財報原文截至 2026-11-03 的 10-Q（截至 2026-12-02 無更新的季度實績）", "原則第 41 條：README 首列分列資料截止日、成品日、股價基準日", fmt="yyyy-mm-dd")
+inp("px_date", "股價基準日（現價日）", "日期", None, PXD, None, "Verified", f"同 px 列來源（{PX_DATE} 收盤；讀 {PX_FILE}）", "原則第 26 條：目標時點＝本值＋12 個月；成品日 2026-12-22", fmt="yyyy-mm-dd")
 inp("val_date", "評價日（最近一季資產負債表日）", "日期", None, datetime.datetime(2026, 9, 30), None, "Verified", "Palantir 2026Q3 10-Q 資產負債表日", "評價日早於現價日本身不改；DCF 折現期間自評價日起、持有期間自現價日起（Val 頁並列）", fmt="yyyy-mm-dd")
 INS.append(("tpdate",))
 inp("px", f"現價（{PX_DATE} 收盤）", "US$", None, V("mkt.px"), None, "Verified", f"software_ai/data/px/{PX_FILE}（讀 tools/px.py；Yahoo Finance 日線收盤，未還原股利；{PX.close('PLTR')['source']}）", "單一來源（共用收盤檔）；只影響上檔空間、評等與選擇權庫藏股股數", fmt="0.00")
 inp("sh_a", "Class A 流通股（2026-10-26 封面）", "百萬股", None, V("sh.a"), None, "Verified", "10-Q 2026Q3 封面", fmt="#,##0.000")
 inp("sh_b", "Class B 流通股", "百萬股", None, V("sh.b"), None, "Verified", "同上", fmt="#,##0.000")
 inp("sh_f", "Class F 流通股", "百萬股", None, V("sh.f"), None, "Verified", "同上", fmt="#,##0.000")
-inp("rsu_n", "未歸屬 RSU（全額計入；沒收率未揭露）", "百萬股", None, V("sh.rsu"), None, "Verified", "10-Q Note 9", "DCF 標準規格第 3 節：RSU 全額進基準；P-RSU 0.14 百萬股數量小未計入（列為已知差異）", fmt="#,##0.000")
+inp("rsu_n", "未歸屬 RSU（全額計入；沒收率未揭露）", "百萬股", None, V("sh.rsu"), None, "Verified", "10-Q Note 9", "DCF 標準規格第 3 節：RSU 全額進基準；P-RSU 0.140 百萬股屬績效型，依規格不進基準（影響低於 0.01%）", fmt="#,##0.000")
 inp("opt_n", "選擇權流通數", "百萬股", None, V("sh.opt"), None, "Verified", "10-Q Note 9", "庫藏股法，價格用現價", fmt="#,##0.000")
 inp("opt_k", "選擇權加權履約價", "US$", None, V("sh.optk"), None, "Verified", "10-Q Note 9", fmt="0.00")
-inp("sar_n", "SAR 流通數", "百萬股", None, V("sh.sar"), None, "Verified", "10-Q Note 9", "股票增值權以選擇權庫藏股法處理（履約價 134.77 低於現價才有稀釋）", fmt="#,##0.000")
+inp("sar_n", "SAR 流通數", "百萬股", None, V("sh.sar"), None, "Verified", "10-Q Note 9", "股票增值權以選擇權庫藏股法處理（履約價 134.77 低於現價才有稀釋）；10-Q 載 SAR 每股獲利設有上限 60–365 美元，未建模，本式不封頂、股數略高估", fmt="#,##0.000")
 inp("sar_k", "SAR 加權履約價", "US$", None, V("sh.sark"), None, "Verified", "10-Q Note 9", fmt="0.00")
 inp("cash_0", "現金及約當現金（2026-09-30）", "US$M", None, V("bs.cash"), None, "Verified", "10-Q 資產負債表 p.3", fmt="#,##0.0")
-inp("sec_0", "有價證券（短期美國公債；2026-09-30）", "US$M", None, V("bs.sec"), None, "Verified", "10-Q 資產負債表 p.3", "新聞稿標題寫現金與公債 10.4B，資產負債表兩項相加 10.56B，公司未說明差異；本模型採資產負債表", fmt="#,##0.0")
+inp("sec_0", "有價證券（美國公債與公開股權；流動；2026-09-30）", "US$M", None, V("bs.sec"), None, "Verified", "10-Q 資產負債表 p.3", "新聞稿標題寫現金與公債 10.4B，資產負債表兩項相加 10.56B，公司未說明差異；本模型採資產負債表。組成（10-Q Note 4）：美國公債 6,756.734（其中 1–2 年到期 897.973）＋公開股權 185.383", fmt="#,##0.0")
 inp("nci_0", "非控制權益帳面值（2026-09-30；權益項下；P/S 主腿與 DCF 股權橋各扣一次）", "US$M", None, V("bs.nci"), None, "Verified", "10-Q 資產負債表 p.3：Noncontrolling interests 117,119 千美元（Total equity 11,345,100 − Palantir 股東權益 11,227,981）", "合併報表小額非控制權益；帳面值，不乘倍數（G7 規格）", fmt="#,##0.0")
+inp("inv_0", "非上市股權投資（列於其他資產；2026-09-30；股權橋加項）", "US$M", 0, V("bs.privinv"), None, "Verified", "10-Q Note 4", "DCF 規格第 3a 節：非上市權益投資以最近帳面值計入，低案 0；v0.3 漏列", fmt="#,##0.0")
 inp("debt_0", "借款餘額（循環額度未動用）", "US$M", None, V("bs.debt"), None, "Verified", "10-Q Note 6", "營業租賃負債 225.3（非流動）不計為債務：營業利益已含租金費用（避免重複）", fmt="#,##0.0")
 sec("B. 折現率與永續（DCF 標準規格第 2、3 節）")
-inp("rf", f"無風險利率（10 年美債，{PX.rf('US')['date']}）", "%", None, V("mkt.rf"), None, PX.rf("US")["tag"], f"software_ai/data/{RF_FILE}（讀 tools/px.py）：{PX.rf('US')['source']}；第二來源：{PX.rf('US')['second_source']}", f"與現價日同日（{PX.rf('US')['date']}），未逾期（原則第 15 條）。{PX.rf('US')['note']}", fmt="0.00%")
+inp("rf", f"無風險利率（10 年美債，{PX.rf('US')['date']}）", "%", None, V("mkt.rf"), None, PX.rf("US")["tag"], f"software_ai/data/{RF_FILE}（讀 tools/px.py）：{PX.rf('US')['source']}；第二來源：{PX.rf('US')['second_source']}", f"{RF_REL}；資料日 {PX.rf('US')['date']}（逾期與否見 Recon 第 5 節）。{PX.rf('US')['note']}", fmt="0.00%")
 inp("beta_y", "原始 β：Yahoo Finance「Beta (5Y Monthly)」", "x", None, V("mkt.beta.y"), None, "Interested-party", "https://finance.yahoo.com/quote/PLTR/key-statistics（頁面日期未載）", "資料商計算值", "資料商計算值，無交易誘因；基準指數與日期未載", fmt="0.00")
 inp("beta_s", "原始 β：StockAnalysis「Beta (5Y)」", "x", None, V("mkt.beta.s"), None, "Interested-party", "https://stockanalysis.com/stocks/pltr/statistics/（更新 2026-11-14）", "資料商計算值", "資料商計算值，無交易誘因", fmt="0.00")
 inp("blume", "Blume 調整係數", "x", None, 0.67, None, "Derived", "Blume（1971）；同 Meta、Alphabet 模型", fmt="0.00")
@@ -625,10 +628,10 @@ vp("sh_rsu", "＋未歸屬 RSU（全額；預期沒收率公司未揭露，未�
 vp("sh_opt", "＋選擇權（庫藏股法，以現價）", [f"=MAX(0,{I('opt_n')}*(1-{I('opt_k')}/{I('px')}))"], "#,##0.0")
 vp("sh_sar", "＋SAR（庫藏股法，以現價）", [f"=MAX(0,{I('sar_n')}*(1-{I('sar_k')}/{I('px')}))"], "#,##0.0")
 vp("sh_dil", "評價日稀釋股數", [f"=B{VR['sh_basic']}+B{VR['sh_rsu']}+B{VR['sh_opt']}+B{VR['sh_sar']}"], "#,##0.0", bold=True)
-vp("nc0", "淨現金（現金＋有價證券−借款；營業租賃不計）", [f"={I('cash_0')}+{I('sec_0')}-{I('debt_0')}"], "#,##0.0")
+vp("nc0", "淨現金（現金＋有價證券＋非上市股權投資−借款；營業租賃不計）", [f"={I('cash_0')}+{I('sec_0')}+{I('inv_0')}-{I('debt_0')}"], "#,##0.0")
 vp("nci0", "非控制權益帳面值（2026-09-30；DCF 股權橋與 P/S 主腿各扣一次）", [f"={I('nci_0')}"], "#,##0.0")
 cap("cap3", "3. 折現率")
-vp("rf", f"無風險利率（{PX.rf('US')['date']}；^TNX；與現價日同日）", [f"={I('rf')}"], "0.00%")
+vp("rf", f"無風險利率（{PX.rf('US')['date']}；^TNX；{RF_REL}）", [f"={I('rf')}"], "0.00%")
 vp("beta", "β（Blume 調整，兩源中位數）", [f"={I('beta')}"], "0.000")
 vp("erp", "股權風險溢酬", [f"={I('erp')}"], "0.00%")
 vp("ke", "股權成本 ke", [f"=B{VR['rf']}+B{VR['beta']}*B{VR['erp']}"], "0.00%")
@@ -906,7 +909,7 @@ SRCS = [
     ("Yahoo Finance PLTR 統計與 analysis 頁", "2026-10-23", "https://finance.yahoo.com/quote/PLTR/analysis/", "Interested-party", "β（5Y Monthly）；賣方 FY2026／FY2027 營收與 EPS 共識（Q3 財報前）"),
     ("MarketScreener PLTR 共識頁", "2026-08-31", "https://ca.marketscreener.com/quote/stock/PALANTIR-TECHNOLOGIES-INC-113108869/consensus/", "Interested-party", "賣方平均目標價（32 家；財報前）"),
     (f"共用庫同業 P/S（software_ai/data/relmult_hist/out/{PSF} all 群組，現價日 {PX_DATE} 口徑；資料庫最近一季值見 <同業>.csv，列為 Sens 案；SNOW、DDOG、NET、MDB、NOW、BAH、LDOS、CACI）與 StockAnalysis 同業頁（賣方 3 年營收成長預測）", f"價格日 {PX_DATE}（擷取日 2026-12-03）", "repo 內／https://stockanalysis.com/", "Derived", "同業 P/S（市值÷TTM 營收）；賣方 3 年營收成長預測（Interested-party）"),
-    (f"無風險利率檔 software_ai/data/{RF_FILE}（美國 10 年期：CBOE ^TNX 收盤；第二來源 FRED DGS10 至 2026-11-30）", PX.rf("US")["date"], "repo 內（software_ai/data）；https://fred.stlouisfed.org/series/DGS10", PX.rf("US")["tag"], f"rf {PX.rf('US')['value']:.2%}（工作單 G14 全批統一取值；與現價日同日）"),
+    (f"無風險利率檔 software_ai/data/{RF_FILE}（美國 10 年期：CBOE ^TNX 收盤；第二來源 FRED DGS10 至 2026-11-30）", PX.rf("US")["date"], "repo 內（software_ai/data）；https://fred.stlouisfed.org/series/DGS10", PX.rf("US")["tag"], f"rf {PX.rf('US')['value']:.2%}（工作單 G14 全批統一取值；{RF_REL}）"),
     ("共用庫相對倍數 software_ai/data/relmult_hist/out/palantir.json（方法 v2）", "2026-11-30", "repo 內（software_ai/data/relmult_hist）", "Derived", "Comparable 相對倍數 geo_base（all 群組；商業、政府分組只列對照）與 PS／PSG 讀數、sens 四案"),
     ("Futurum 與其他法說轉述（Q3 美國商業客戶數、NDR、每客戶營收等）", "2026-11", "見 data/facts_palantir.csv 各筆 url", "Interested-party", "美國商業客戶數、淨美元留存、客戶層級 KPI（公司自揭或轉述）"),
     (f"Tokenomics 快照 data/tokenomics_snapshot_{TKV}.json（{TK['source']['file']}，commit {TK['source']['commit'][:7]}）", TK["source"]["extractedAt"], "repo 內（YinchenChang/Tokenomics 唯讀 clone）", "Analogy", "IF_PriceRef_Luna／Terra／Sol、IF_TaskTok*、IF_FullCost_Terra（token 價格層級選擇為類比）"),
@@ -949,7 +952,7 @@ rput("hero", (f'="加權目標價 US$"&TEXT({VB("tp")},"0.00")&"，現價 US$"&T
 rput("rec2", "=A" + str(RDR["rec"]))
 for k in ("o1", "o2", "o3", "o4", "o5"): rput(k, "=" + O[k][1:])
 rput("drv", (f'="分部營收推導：美國商業營收＝客戶數 × 每客戶年營收，每客戶年營收成長＝代理工作負載成長＋單價侵蝕；國際商業與政府分部另依成長路徑；兩個官方分部加總＝合併營收（FY2026E 為前三季實績加 Q4E）。"'))
-rput("ver", f'{VER}（2026-12-03）：G14 全批更新：（1）市場輸入改讀共用資料檔：現價 183.84 與 rf 5.08% 讀 px／closes_20261202.csv 與 market_params_20261202.json（現價日 2026-12-02），8 家同業 P/S 讀 {PSF}（中位 6.95，原 7.97；價格日皆 2026-12-02）；（2）相對倍數改方法 v2（整體 geo_base 3.215→3.493，PS 讀數 1.647 不變、PSG 讀數 6.275→7.405；政府分組 42.83→35.38 只列對照）；（3）終值折現慣例量測：現行 6.25 年＝評價日 2026-09-30 起算至 FY2032 年底，與 tools/fcff_dcf.py 的年底慣例相同，不改；（4）財報實績：截至 2026-12-02 無新季度實績（最近仍為 2026Q3，10-Q 申報日 2026-11-03），不滾入；（5）Val 頁新增「情境加權目標價（各情境…）」列，供地圖擷取欄 scen 讀取；（6）Recon 第 5 節新增 β 日期列，敏感度與反解重跑。影響拆解（DCF／Comparable／加權目標價，整本重算）：v0.2.3 39.47／111.15／75.31（-55.2%）→ 加相對倍數 v2 39.47／120.75／80.11（-52.3%）→ 加 rf、同業 P/S、現價與目標時點（＝v0.3）39.73／106.79／73.26（-60.2%）；評等各步皆為強力放空。')
+rput("ver", f'{VER}（2026-12-22，Gemini 稽核成立項目）：股權橋加入非上市股權投資 217.0 百萬美元（10-Q Note 4）；有價證券組成、無風險利率日期、SAR 上限與 P-RSU 說明更正；評等不變。v0.3（2026-12-03）：G14 全批更新：（1）市場輸入改讀共用資料檔：現價 183.84 與 rf 5.08% 讀 px／closes_20261202.csv 與 market_params_20261202.json（現價日 2026-12-02），8 家同業 P/S 讀 {PSF}（中位 6.95，原 7.97；價格日皆 2026-12-02）；（2）相對倍數改方法 v2（整體 geo_base 3.215→3.493，PS 讀數 1.647 不變、PSG 讀數 6.275→7.405；政府分組 42.83→35.38 只列對照）；（3）終值折現慣例量測：現行 6.25 年＝評價日 2026-09-30 起算至 FY2032 年底，與 tools/fcff_dcf.py 的年底慣例相同，不改；（4）財報實績：截至 2026-12-02 無新季度實績（最近仍為 2026Q3，10-Q 申報日 2026-11-03），不滾入；（5）Val 頁新增「情境加權目標價（各情境…）」列，供地圖擷取欄 scen 讀取；（6）Recon 第 5 節新增 β 日期列，敏感度與反解重跑。影響拆解（DCF／Comparable／加權目標價，整本重算）：v0.2.3 39.47／111.15／75.31（-55.2%）→ 加相對倍數 v2 39.47／120.75／80.11（-52.3%）→ 加 rf、同業 P/S、現價與目標時點（＝v0.3）39.73／106.79／73.26（-60.2%）；評等各步皆為強力放空。')
 rput("ver_prev", f'v0.2.3（2026-11-17）：G8：目標日 TTM 權重改按日數公式（(目標時點−2026-12-31)÷365，原寫死 0.75）；新增非控制權益帳面值 117.119（10-Q 2026-09-30），P/S 主腿與 DCF 股權橋各扣一次；相對倍數輸入改讀 palantir.json geo_base 全精度；去除成品中的個人稱謂。v0.2.2：同業中位 P/S 改讀 peer_ps_20261113.json（G7，現價日口徑），Sens 加「同業 P/S＝資料庫最近一季中位」案；v0.2.1：Comparable 改整體單一口徑（8 家合併中位 P/S × 整體 geo_base，分組讀數只列對照）；Comparable 主腿改 P/S（G6，同業 P/S 取共用庫最近一季）；Comparable 相對倍數改讀共用庫（θ 成長調整改為 Sens）；rf 統一 5.10%（FRED DGS10，2026-11-12）；新增 DCF（股票薪酬加回）對照讀數；Sens 加 ps_only、psg_only、sens.low、sens.high 四案；合理性關卡重跑。')
 rput("ver1", "v0.1（2026-11-16）：首版：研究包與個股模型；Government／Commercial 分部、原型 U 單位經濟（v0.2 改讀 unit_economics）、DCF 至 FY2032、Comparable＝同業 EV／營收成長調整、五級評等與收支關卡。")
 rr += 1
@@ -970,7 +973,7 @@ rput("gate4", f'="診斷：現價隱含 EV 約 US$"&TEXT(RevDCF!B{RVR["mkt_ev"]}
 rr += 1
 rput("dates", "市場資料日期", True)
 rput("dt1", f'="現價 "&TEXT({I("px")},"0.00")&" 為 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&"；目標時點 "&TEXT({I("tp_date")},"yyyy-mm-dd")&"（股價基準日起 12 個月）。"')
-rput("dt2", f'="rf "&TEXT({I("rf")},"0.00%")&"（{PX.rf("US")["date"]}，^TNX 收盤，與現價日同日，未逾期）；8 家同業 P/S 價格日皆為 {PX_DATE}（未逾期；其中 SNOW、MDB 的 TTM 營收季末為 2026-07-31，早於其最近一次財報，P/S 可能略偏高，見 Recon 第 5 節與 {PSF}）"&"；賣方共識（2026-08-31 與 2026-10-23，Q3 財報前）與 β 資料商值（2026-11-14，本批次不更新）與現價日相差超過 2 個交易日者標「逾期」（Recon 第 5 節逐筆列示）。"')
+rput("dt2", f'="rf "&TEXT({I("rf")},"0.00%")&"（{PX.rf("US")["date"]}，^TNX 收盤，{RF_REL}；逾期與否見 Recon 第 5 節）；8 家同業 P/S 價格日皆為 {PX_DATE}（未逾期；其中 SNOW、MDB 的 TTM 營收季末為 2026-07-31，早於其最近一次財報，P/S 可能略偏高，見 Recon 第 5 節與 {PSF}）"&"；賣方共識（2026-08-31 與 2026-10-23，Q3 財報前）與 β 資料商值（2026-11-14，本批次不更新）與現價日相差超過 2 個交易日者標「逾期」（Recon 第 5 節逐筆列示）。"')
 rr += 1
 rput("tvh", "終值折現慣例（G14 第 2 節第 3 點；量測）", True)
 rput("tv1", f'="終值折現年數 "&TEXT(DCF!C{DR["B"]["tvt"]},"0.00")&" 年＝評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&" 到 FY2032 年底（最後一個預測年度年底）；FY2032 現金流期中折現年數 "&TEXT(DCF!L{DR["B"]["t"]},"0.00")&"，終值比它多半年＝年底。與 tools/fcff_dcf.py 的做法相同（永續價值在最後預測年度年底，不是期中），故不修改，也不另加 Sens「終值期中」對照案。以實際日數算（評價日到 2032-12-31 共 "&TEXT(DATE(2032,12,31)-{I("val_date")},"0")&" 天÷365＝"&TEXT((DATE(2032,12,31)-{I("val_date")})/365,"0.000")&" 年）與季度慣例差 "&TEXT((DATE(2032,12,31)-{I("val_date")})/365-DCF!C{DR["B"]["tvt"]},"0.000")&" 年，影響終值現值約 "&TEXT(((1+{val("wacc")})^((DATE(2032,12,31)-{I("val_date")})/365-DCF!C{DR["B"]["tvt"]})-1),"0.00%")&"，不改。"')

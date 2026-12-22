@@ -1,8 +1,10 @@
-# software_ai/paloalto/ — Palo Alto Networks（PANW）個股模型 v0.4（原型 P：按防護範圍計價）
+# software_ai/paloalto/ — Palo Alto Networks（PANW）個股模型 v0.5（原型 P：按防護範圍計價）
+
+**v0.5（2026-12-22，Gemini 稽核成立項目）：** 可轉債以本金 1,097 百萬美元列債務（capped call 基準不計，高案 169），或有對價 144 與訴訟準備 153 百萬美元自股權扣除，無形資產攤銷改逐年金額。加權目標價 186.87 → 187.09 美元（現價 487.45），評等強力放空不變。
 
 **本版未做先驗**（工作單 G 節：先驗跳過）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2、G3）。
 
-**建置：** `bash software_ai/paloalto/make_paloalto.sh`（約 2 分鐘；含敏感度整本重算、html.json、HTML 與全部核對，包含 `check_rating_gate.py --strict`；多代理同時建置時先 `export SWAI_LO_PROFILE=<各自的 LibreOffice 設定檔資料夾>`）。成品 `dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
+**建置：** `bash software_ai/paloalto/make_paloalto.sh`（約 2 分鐘；含敏感度整本重算、html.json、HTML 與全部核對，包含 `check_rating_gate.py --strict`；多代理同時建置時先 `export SWAI_LO_PROFILE=<各自的 LibreOffice 設定檔資料夾>`）。成品 `dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
 **命題：** AI 讓資安的受保護範圍從人與端點擴大到代理（非人類身分）。NGS ARR ＝ 受保護單位 × 每單位營收；每單位營收 ＝ R0 ×（1 − 價格侵蝕 ＋ 模組加購 ＋ 代理身分數 × 代理單價比）；推論成本 ＝ 分析次數 × 每次 token × 市場價，只讀 Tokenomics v22.0 快照（`software_ai/unit_economics/data/tk_snapshot.json`）。變數名稱沿用 `software_ai/unit_economics`（P_mod、P_px、P_rho、P_n26／n32、P_m26／m32、P_e26／e32、P_k26／k32、P_tier、g_px、g_tok、ovh）；該模型 v0.1 完成前在本模型 In 頁自建，v0.2 改讀 unit_economics。
 

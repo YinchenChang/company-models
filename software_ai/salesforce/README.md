@@ -1,8 +1,10 @@
-# software_ai/salesforce/ — Salesforce（CRM）個股模型 v0.4（原型 S：按席位計價）
+# software_ai/salesforce/ — Salesforce（CRM）個股模型 v0.5（原型 S：按席位計價）
+
+**v0.5（2026-12-22，Gemini 稽核成立項目）：** 股數、限制性股票、選擇權、債務與租賃改用 2026-12-03 申報的 Q3 FY27 10-Q（前版沿用 Q2 值）；ASR 已於 10 月結算、不再另扣。加權目標價 143.44 → 141.96 美元（現價 157.66），評等中立不變。成品 `dist/20261222_Salesforce個股模型_v0.5.xlsx`，建置 `make_v05.sh`；以下第 4 節的影響拆解仍為 v0.3 → v0.4 的紀錄。
 
 **本版未做事前驗證**（專案負責人 2026-11-16 23:27 指示）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md` B 節與 G 節；本版 `software_ai/docs/workorders/20261203_G15_Salesforce_FY2027Q3滾入.md`。本版適用 `docs/plan/高不確定性預估工作原則.md`。
 
-**建置：** `bash software_ai/salesforce/make_v04.sh`（`SENS=1` 重跑敏感度與反解；環境變數 `WD` 暫存資料夾、`LO_PROFILE` 指定 LibreOffice 設定檔路徑、`JOBS` 為敏感度並行數，預設 1）。成品 `dist/20261203_Salesforce個股模型_v0.4.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫；本檔第 4 節的拆解表由 `impact_v04.py` 整本重算產生，存於 `data/impact_v04.json`）。
+**建置：** `bash software_ai/salesforce/make_v05.sh`（`SENS=1` 重跑敏感度與反解；環境變數 `WD` 暫存資料夾、`LO_PROFILE` 指定 LibreOffice 設定檔路徑、`JOBS` 為敏感度並行數，預設 1）。成品 `dist/20261222_Salesforce個股模型_v0.5.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫；本檔第 4 節的拆解表由 `impact_v04.py` 整本重算產生，存於 `data/impact_v04.json`）。
 
 **命題：** AI 進入席位型軟體後，每單位營收＝代理營收增量 − 席位被替代的侵蝕 − 推論成本。Agentforce Apps ＝ 席位型營收（席位 × 每席位年費，扣客戶人力替代）＋ 代理營收（任務數 × 每任務單價）；推論成本＝任務數 × 每任務 token × 市場價，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`）。變數名稱沿用 `software_ai/unit_economics`，該模型 v0.1 完成前在本模型 In 頁自建（v0.2 改讀 unit_economics）。
 
@@ -10,7 +12,7 @@
 
 **情境：** A 樂觀／B 基準／C 保守，在 AI 淨效果上分化（席位替代率 `rho`、每任務動作量成長 `gt0`、每任務單價變動 `dp`），依據與標記見 In 頁。FY2027 三情境相同（前三季實績加 Q4 假設），分化自 FY2028 起。
 
-**檔案：** `build_salesforce.py`（Excel 產生器，全部活公式；環境變數 `G15_STEPS` 為財報滾入的分組開關，預設全開＝v0.4，設為空字串＝以 v0.3 的輸入重建，見第 4 節回復方式）、`impact_v04.py`（影響拆解：逐步開關、整本重算）、`sens_salesforce.py`（敏感度，整本重算）、`gen_html_json.py`、`segments.json`、`kreq_salesforce.py`（主導變數整本重算反解）、`html.json`、`make_v04.sh`（含 check_rating_gate、excel_names）、`data/`（研究包 `research_salesforce.md`、`facts_salesforce.csv`、Tokenomics 快照、`sens_v04_20261203.json`、`kreq_v04.json`、`impact_v04.json`）、`dist/`。舊版成品與 v0.3 的 make 腳本、敏感度、反解檔在各 `_待刪除/`（git 原檔，未重建）。
+**檔案：** `build_salesforce.py`（Excel 產生器，全部活公式；環境變數 `G15_STEPS` 為財報滾入的分組開關，預設全開＝v0.4，設為空字串＝以 v0.3 的輸入重建，見第 4 節回復方式）、`impact_v04.py`（影響拆解：逐步開關、整本重算）、`sens_salesforce.py`（敏感度，整本重算）、`gen_html_json.py`、`segments.json`、`kreq_salesforce.py`（主導變數整本重算反解）、`html.json`、`make_v05.sh`（含 check_rating_gate、excel_names）、`data/`（研究包 `research_salesforce.md`、`facts_salesforce.csv`、Tokenomics 快照、`sens_v04_20261203.json`、`kreq_v04.json`、`impact_v04.json`）、`dist/`。舊版成品與 v0.3 的 make 腳本、敏感度、反解檔在各 `_待刪除/`（git 原檔，未重建）。
 
 ## 不適用與未做
 - Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照：不適用：Salesforce 不自建算力，推論成本為向模型商購買。
@@ -72,7 +74,7 @@
 | ＋其他（股利、股票薪酬占比、業外淨額、EPS 股數、cRPO 等；不進目標價的輸入）＝v0.4 | 135.41 | 153.71 | 144.56 | -24.85% | 中立 |
 
 - 各步對加權目標價：營收 +1.99、費用率 +2.32、資產負債表 -2.07、股數 +5.40、併購 -0.76、其他 -0.00；合計 +6.87（貢獻隨加入順序而異）。FY2027E 營收 46,050 → 46,672（第一步，仍含 `acq27`）→ 46,472；FY2027E 營業利益率 20.81% → 21.51%（費用率步驟）；評價股數 852.0M → 822.0M；淨現金 -17,194 → -20,376。「其他」一步的輸入（股利、股票薪酬占比、業外淨額、EPS 股數、cRPO、指引對照列）不進 FCFF，對加權目標價幾乎為零（−0.005）。
-- **回復方式：** 以 v0.3 的輸入餵 v0.4 程式（`G15_STEPS=""` 環境變數＝分組開關全關；`bash make_v04.sh` 內 `impact_v04.py` 第一列）可重現 v0.3 數字：DCF 128.3600、Comparable 147.0167、加權 137.6883、上檔 -28.43%，與 `dist/_待刪除/` 內 v0.3 成品逐位相符（`make_v04.sh` 內建此檢查）。亦可直接取 `dist/_待刪除/20261203_Salesforce個股模型_v0.3.xlsx`。
+- **回復方式：** 以 v0.3 的輸入餵 v0.4 程式（`G15_STEPS=""` 環境變數＝分組開關全關；`bash make_v05.sh` 內 `impact_v04.py` 第一列）可重現 v0.3 數字：DCF 128.3600、Comparable 147.0167、加權 137.6883、上檔 -28.43%，與 `dist/_待刪除/` 內 v0.3 成品逐位相符（`make_v05.sh` 內建此檢查）。亦可直接取 `dist/_待刪除/20261203_Salesforce個股模型_v0.3.xlsx`。
 
 ### 5. 評等：放空 → 中立，跨級，距邊界僅 0.15 個百分點
 - 加權目標價 144.56，上檔 -24.85%，邊界（−25%）對應 144.28，差 0.28 美元（0.15 個百分點）。

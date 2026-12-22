@@ -36,7 +36,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E109",
+   "cell": "E110",
    "kind": "sub",
    "subs": [
     {
@@ -48,18 +48,180 @@
   },
   {
    "sheet": "In",
-   "cell": "B109",
+   "cell": "B110",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6954.T"
   },
   {
    "sheet": "In",
-   "cell": "H109",
+   "cell": "H110",
    "kind": "note",
    "symbol": "6954.T",
    "anchor": 5047.0,
    "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E111",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6506.T",
+     "anchor_close": 3180.0,
+     "text": "3180"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B111",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6506.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H111",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 3180.0,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E112",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6324.T",
+     "anchor_close": 3722.0,
+     "text": "3722"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B112",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6324.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H112",
+   "kind": "note",
+   "symbol": "6324.T",
+   "anchor": 3722.0,
+   "anchor_close": 3722.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E113",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6481.T",
+     "anchor_close": 4249.0,
+     "text": "4249"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B113",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6481.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H113",
+   "kind": "note",
+   "symbol": "6481.T",
+   "anchor": 4249.0,
+   "anchor_close": 4249.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E114",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6273.T",
+     "anchor_close": 55300.0,
+     "text": "55300"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B114",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6273.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H114",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 55300.0,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E115",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6594.T",
+     "anchor_close": 1644.0,
+     "text": "1644"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B115",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6594.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H115",
+   "kind": "note",
+   "symbol": "6594.T",
+   "anchor": 1644.0,
+   "anchor_close": 1644.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E117",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "7012.T",
+     "anchor_close": 1529.0,
+     "text": "1529"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B117",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "7012.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H117",
+   "kind": "note",
+   "symbol": "7012.T",
+   "anchor": 1529.0,
+   "anchor_close": 1529.0
   }
  ]
 }
