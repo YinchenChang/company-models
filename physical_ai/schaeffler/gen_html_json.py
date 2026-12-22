@@ -56,8 +56,8 @@ VR["pe2"] = find(V, "現行前瞻 P/E（資料商 NTM", exact=False)
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
-DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（€M）", dd="負債 D（社債及借款＋租賃代理）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金與投資（2026-09-30）＝現金 − 借款 − 租賃代理 − 非支配 − 退休金 ＋ 其他非流動金融資產 × inv_k").items()}
+DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（€M）", dd="負債 D（社債及借款＋租賃負債）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
+                                       nc="淨現金與投資（2026-09-30）＝現金 − 借款 − 租賃負債 − 非支配 − 退休金 ＋ 其他非流動金融資產 × inv_k").items()}
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）").items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")

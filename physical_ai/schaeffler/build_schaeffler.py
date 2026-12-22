@@ -120,7 +120,7 @@ inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Ve
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
 inp("sh_out", "流通股數（資料商 944.88 百萬）", "百萬股", None, 944.88, None, "Derived", SAS, "公司原文未取得；FY2025 加權股數 945（" + SAI + "）；庫藏股、股票報酬未取得，視為 0")
 inp("sh_v", "評價日股數", "百萬股", None, "=sh_out", None, "Derived", "＝流通股數", "")
-inp("cash_v", "現金及約當現金（2026-09-30）", "€M", None, 2377, None, "Verified", "Schaeffler Q3 2026 Factbook（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/presentations/2026_q3_schaeffler_factbook.pdf）：2026-09-30 現金及約當現金 2,377", "v0.1 原值 2,280（資料商 stockanalysis）")
+inp("cash_v", "現金及約當現金（2026-09-30）", "€M", None, 2277, None, "Verified", "Schaeffler 9M 2026 Interim Statement（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/reports/2026_9m_schaeffler_interim_statement_en_y5om7w.pdf）資產負債表：2026-09-30 現金及約當現金 2,277（淨財務負債 5,296 ＝ 7,573 − 2,277）", "v0.1 原值 2,280（資料商 stockanalysis）")
 inp("debt_v", "金融負債（2026-09-30；非流動 6,482＋流動 1,091）", "€M", None, "=6482+1091", None, "Derived", "Schaeffler 2026 年前九個月中期報告（Interim Statement 9M 2026）合併財務狀況表 p.16（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/reports/2026_9m_schaeffler_interim_statement_en_y5om7w.pdf）：Financial debt 非流動 6,482、流動 1,091", "v0.1 原為「淨財務負債 5,296 ＋ 現金 2,280」（轉載報導，圖表讀數）；改用公司財務狀況表")
 inp("lease_v", "租賃負債（2026-09-30；非流動 362＋流動 125）", "€M", None, "=362+125", None, "Derived", "Schaeffler 2026 年前九個月中期報告（Interim Statement 9M 2026）合併財務狀況表 p.16（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/reports/2026_9m_schaeffler_interim_statement_en_y5om7w.pdf）：Lease liabilities 非流動 362、流動 125", "v0.1 原為代理值 0（區間 0–484，Assumed）")
 inp("pens_v", "退休金負債（淨額；未找到本期值）", "€M", 0, 800, 1500, "Assumed", "未找到 2026-09-30 退休金準備；德國公司大型退休金義務為常識性存在（Assumed）", "區間 0–1,500；Vitesco 併入後可能更高——此為承重未取得資料")
@@ -347,12 +347,12 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     D["A1"] = "DCF — 標準版 FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加），WACC 折現，評價日 2026-12-31，明確期 FY2027–FY2032，期中慣例；終值＝NOPAT(FY2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)"
     D["A3"] = "ke（股權成本）"; D["B3"] = "=rf+beta*(erp+crp)"; dn("ke", "DCF!$B$3")
     D["A4"] = "股權市值 E（€M）"; D["B4"] = "=px*sh_v"
-    D["A5"] = "負債 D（社債及借款＋租賃代理）"; D["B5"] = "=debt_v+lease_v"
+    D["A5"] = "負債 D（社債及借款＋租賃負債）"; D["B5"] = "=debt_v+lease_v"
     D["A6"] = "稅後 kd"; D["B6"] = "=kd*(1-tax_w)"
     D["A7"] = "WACC"; D["B7"] = "=(B4*ke+B5*B6)/(B4+B5)+wacc_adj"; dn("wacc", "DCF!$B$7")
     D["A8"] = "永續成長率 g＝MIN(g_cap, rf)"; D["B8"] = "=MIN(g_cap,rf)"; dn("g_tv", "DCF!$B$8")
     D["A9"] = "RONIC"; D["B9"] = "=wacc+ronic_sp"; dn("ronic", "DCF!$B$9")
-    D["A10"] = "淨現金與投資（2026-09-30）＝現金 − 借款 − 租賃代理 − 非支配 − 退休金 ＋ 其他非流動金融資產 × inv_k"; D["B10"] = "=cash_v-debt_v-lease_v-mi_v-pens_v+inv_k*inv_v"; dn("dcf_nc", "DCF!$B$10")
+    D["A10"] = "淨現金與投資（2026-09-30）＝現金 − 借款 − 租賃負債 − 非支配 − 退休金 ＋ 其他非流動金融資產 × inv_k"; D["B10"] = "=cash_v-debt_v-lease_v-mi_v-pens_v+inv_k*inv_v"; dn("dcf_nc", "DCF!$B$10")
     D["A11"] = "檢查：WACC 由 In 頁輸入重算 − WACC（應為 0）"; D["B11"] = "=ROUND(((px*sh_v)*(rf+beta*(erp+crp))+(debt_v+lease_v)*kd*(1-tax_w))/((px*sh_v)+debt_v+lease_v)+wacc_adj-wacc,9)"
     for rr_ in range(3, 11): D[f"B{rr_}"].number_format = "0.00%" if rr_ in (3, 6, 7, 8, 9) else "#,##0.0"
     DR = {}; rr = 13

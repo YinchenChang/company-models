@@ -1,6 +1,6 @@
 # physical_ai/ubtech — 優必選 UBTech（9880.HK）個股模型 v0.1
 
-資料截止日 2026-11-23（財報、公告與資料商）；成品日 2026-11-23；股價基準日 2026-12-21（收盤 78.50 港元）；目標價時點 2027-12-21｜build_id `v0.1+e75dc05a`｜成品 `dist/20261123_優必選個股模型_v0.1.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026-11-23（財報、公告與資料商）；成品日 2026-11-23；股價基準日 2026-12-21（收盤 78.50 港元）；目標價時點 2027-12-21｜build_id `v0.1+b2276874`｜成品 `dist/20261123_優必選個股模型_v0.1.xlsx`（LibreOffice 重算，錯誤值 0）
 
 港交所主板上市（2023-12）。報表人民幣（中國企業會計準則，港交所公告同一口徑），股價與目標價港元（匯率取 csv 的 HKD=X、CNY=X）。所屬線：線 4 人形機器人（`physical_ai/lines/humanoid/`）。本 README 的數字由 `build_ubtech.py` 從重算後的成品讀出產生，不手寫。
 
@@ -113,7 +113,7 @@
 | `錯誤值掃描（建置腳本）` | 通過（結束碼 0） | 錯誤值 0 格 |
 | `tools/in_layout/check_in_layout.py` | 通過（結束碼 0） | In 頁版面核對通過（情境專屬 30 列皆已列入對照） |
 | `tools/sens_coverage/check_sens_coverage.py --require-keycol` | 通過（結束碼 0） | 敏感度覆蓋核對通過（32 個有低／高區間的鍵皆有案例或豁免；豁免 0） |
-| `tools/model_governance/check_governance.py` | 通過（結束碼 0） | 治理核對：build_id v0.1+e75dc05a；全部通過 |
+| `tools/model_governance/check_governance.py` | 通過（結束碼 0） | 治理核對：build_id v0.1+b2276874；全部通過 |
 | `tools/model_governance/check_rating_gate.py --strict` | 通過（結束碼 0） | 收支關卡評等檢查：符合：投資建議 強力放空（估值評等 強力放空）；收支合計 -4.3（Val 頁，不通過） |
 | `tools/model_governance/check_zero_rows.py` | 通過（結束碼 0） | 掃描 1 檔；有問題 0 檔；項目 0（新增 0、已知 0）；基準清單可刪 0 |
 | `tools/model_governance/check_cached_values.py` | 通過（結束碼 0） | [通過] physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx：公式格 1467，全部有快取值（其中刻意回傳空字串 0） 掃描 1 檔；公式格 1467；無快取值的檔 0；刻意回傳空字串的格 0 |
