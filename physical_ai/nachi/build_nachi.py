@@ -149,7 +149,7 @@ inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Ve
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
 inp("sh_iss", "已發行股數（含自己株式；分割後口徑）", "百萬股", None, 124.596715, None, "Derived", TS2Q + "：24,919,343 股（分割前）× 5；" + SPLIT, "")
 inp("sh_trs", "自己株式（2026-05-31；分割後口徑）", "百萬股", None, 15.61553, None, "Derived", TS2Q + "：3,123,106 股（分割前；2025-11-30 3,140,988）× 5", "2026-06 以後的買回未取得")
-inp("sh_v", "評價日股數（已發行 − 自己株式）", "百萬股", None, "=sh_iss-sh_trs", None, "Derived", "DCF 標準規格第 3 節；潛在股式調整後 EPS 公司未列（無稀釋性證券）", "資料商 21.80 百萬股（" + SAS + "）")
+inp("sh_v", "評價日股數（已發行 − 自己株式）", "百萬股", None, "=sh_iss-sh_trs", None, "Derived", "DCF 標準規格第 3 節；潛在股式調整後 EPS 公司未列（無稀釋性證券）", "資料商 21.80 百萬股（分割前口徑，× 5 ＝ 109.0；" + SAS + "）")
 inp("cash_v", "現金及約當現金（2026-08-31）", "¥B", None, 39.006, None, "Verified", SAB + "：39,006 百萬日圓", "資料商轉錄第 3 季決算短信，未直接對照原文")
 inp("debt_v", "有息負債（2026-08-31；短期 31.952＋一年內到期長期 12.275＋長期 50.867）", "¥B", None, "=31.952+12.275+50.867", None, "Verified", SAB + "：總負債 95,094 百萬日圓",
     "公司口徑有利子負債 2026-05-31 94,104（" + GAIYO + "）")
@@ -415,7 +415,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         P.cell(R["sga"], 2, "FY2026＝毛利 − 營業利益；FY2027 起＝FY2026 ×(1＋彈性 × 營收相對 FY2026 增幅)")
         P.cell(R["tax"], 2, "FY2026＝稅前 −（計畫淨利＋非支配）（Derived）；FY2027 起＝稅前 × 有效稅率")
         P.cell(R["fcff"], 2, "NOPAT＝營業利益 ×(1 − 有效稅率)；股票報酬未揭露重大金額（不加回）")
-        P.cell(R["div"], 2, "FY2026＝每股 110 × 股數；FY2027 起＝配息率 × 淨利")
+        P.cell(R["div"], 2, "FY2026＝每股 22（110 ÷ 5，分割後口徑）× 股數；FY2027 起＝配息率 × 淨利")
         for k in ("gr", "gm", "opm", "nim", "nig", "instg", "robsh", "robop"):
             for y in YRS: P[f"{COL[y]}{R[k]}"].number_format = "0.0%"
         PR[s] = R; rr = b + len(LAB) + 2

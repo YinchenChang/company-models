@@ -27,7 +27,7 @@ px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
 sh_iss,124.596715,百萬股,Derived,,,"公司 2026年11月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-07-14）https://www2.jpx.co.jp/disc/64740/081220260713592304_tse-scedjpsy-64740-20260713592304-ixbrl.htm：24,919,343 股",,已發行股數（含自己株式；分割後口徑）,,source
 sh_trs,15.61553,百萬股,Derived,,,"公司 2026年11月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-07-14）https://www2.jpx.co.jp/disc/64740/081220260713592304_tse-scedjpsy-64740-20260713592304-ixbrl.htm：3,123,106 股（2025-11-30 3,140,988）",,自己株式（2026-05-31；分割後口徑）,2026-06 以後的買回未取得,source
-sh_v,=sh_iss-sh_trs,百萬股,Derived,,,DCF 標準規格第 3 節；潛在股式調整後 EPS 公司未列（無稀釋性證券）,,評價日股數（已發行 − 自己株式）,資料商 21.80 百萬股（stockanalysis.com Nachi-Fujikoshi statistics（資料商；頁面報價日 2026-09-28）https://stockanalysis.com/quote/tyo/6474/statistics/）,source2
+sh_v,=sh_iss-sh_trs,百萬股,Derived,,,DCF 標準規格第 3 節；潛在股式調整後 EPS 公司未列（無稀釋性證券）,,評價日股數（已發行 − 自己株式）,資料商 21.80 百萬股（分割前口徑，× 5 ＝ 109.0；stockanalysis.com Nachi-Fujikoshi statistics（資料商；頁面報價日 2026-09-28）https://stockanalysis.com/quote/tyo/6474/statistics/）,source2
 cash_v,39.006,¥B,Verified,,,"stockanalysis.com Nachi-Fujikoshi balance sheet（最新欄 2026-08-31；頁面 2026-11-29）https://stockanalysis.com/quote/tyo/6474/financials/balance-sheet/：39,006 百萬日圓",,現金及約當現金（2026-08-31）,資料商轉錄第 3 季決算短信，未直接對照原文,source
 debt_v,=31.952+12.275+50.867,¥B,Verified,,,"stockanalysis.com Nachi-Fujikoshi balance sheet（最新欄 2026-08-31；頁面 2026-11-29）https://stockanalysis.com/quote/tyo/6474/financials/balance-sheet/：總負債 95,094 百萬日圓",,有息負債（2026-08-31；短期 31.952＋一年內到期長期 12.275＋長期 50.867）,"公司口徑有利子負債 2026-05-31 94,104（公司 2026年11月期 中間決算概要（2026-07-14；事業別營收與營業利益、通期計畫、受注、匯率）https://www.nachi-fujikoshi.co.jp/dcms_media/other/20260714_2.pdf）",source;source2
 lease_v,0.0,¥B,Assumed,0.0,3.1,2026-08-31 資料商未單列租賃負債（未取得）；FY2025 年底租賃負債 1.165＋1.943 ＝ 3.1（公司 2025年11月期 決算短信〔日本基準〕（連結）（2026-01-08）https://www2.jpx.co.jp/disc/64740/081220260108530497_tse-acedjpsm-64740-20260108530497-ixbrl.htm）,,租賃負債代理（若未含在有息負債內）,高案 3.1,source
@@ -47,5 +47,5 @@ dps_tgt,=divd_fy26,¥,Assumed,,,公司 2026年11月期 第2四半期（中間期
 t_tgt,"=(tp_date-DATE(2026,8,31))/365",年,Derived,,,2026-08-31 → 2027-11-20,,評價日到目標時點（年）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺不二越對同業的歷史前瞻 P/E 比值）,,相對倍數調整係數,第 10 節第 18 條：列為承重輸入,
-pe_self,=px/guid_eps,x,Derived,,,"現價 ÷ 344.20；資料商 2026-09-28 頁面前瞻 P/E 15.27（價 5,530，賣方 NTM）",,不二越現行前瞻 P/E（現價 ÷ FY2026 公司計畫 EPS）,只作對照，不進模型,
+pe_self,=px/guid_eps,x,Derived,,,"現價 ÷ 68.84（分割後口徑）；資料商 2026-09-28 頁面前瞻 P/E 15.27（價 5,530 分割前，賣方 NTM）",,不二越現行前瞻 P/E（現價 ÷ FY2026 公司計畫 EPS）,只作對照，不進模型,
 cons_tp,914.0,¥,Interested-party,,,"stockanalysis.com Nachi-Fujikoshi statistics（資料商；頁面報價日 2026-09-28）https://stockanalysis.com/quote/tyo/6474/statistics/：4,570、共識 Hold（2 位分析師）",,賣方平均目標價（2 位；資料商 2026-09-28 頁面，第 3 季決算前；分割後口徑）,只作對照，不進模型；財報前，只作歷史對照,source
