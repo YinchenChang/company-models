@@ -15,7 +15,7 @@ MBLY,MBLY,USD,4.9,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/qu
 9660,9660.HK,HKD,3.77,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/9660.HK/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 PONY,PONY,USD,3.1,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/PONY/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 9880,9880.HK,HKD,78.5,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/9880.HK/history/；每週換價 tools/physical_px，2026-12-22 抓取）
-UNITREE,688836.SS,CNY,590,2026-11-20,單一來源、未經交易所資料複核：etnet 經濟通 688836 報價頁（2026-11-23 讀取）；Yahoo 收盤檔無此代號
+UNITREE,688836.SS,CNY,717.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/688836.SS/history/；markets/invest_map/data/closes_extra_20261222_strong.csv）；與搜狐（證券之星資料）12-21 收盤 717.0 相符
 2590,2590.HK,HKD,6.185,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/2590.HK/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 SYM,SYM,USD,34.419998,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/SYM/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 1316,1316.HK,HKD,4.82,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/1316.HK/history/；每週換價 tools/physical_px，2026-12-22 抓取）
@@ -53,7 +53,7 @@ SHA0,SHA0.DE,EUR,5.27,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.co
 3665,3665.TW,TWD,1310.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/3665.TW/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 603596,603596.SS,CNY,20.52,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/603596.SS/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 603662,603662.SS,CNY,63.709999,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/603662.SS/history/；每週換價 tools/physical_px，2026-12-22 抓取）
-6474,6474.T,JPY,4495,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6474.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
+6474,6474.T,JPY,1117.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/6474.T/history/；markets/invest_map/data/closes_extra_20261222_strong.csv；2026-11-27 一拆五，分割後收盤）
 4585,4585.TW,TWD,250.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/4585.TW/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 454910,454910.KS,KRW,58100.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/454910.KS/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 2432,2432.HK,HKD,18.67,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/2432.HK/history/；每週換價 tools/physical_px，2026-12-19 抓取）
@@ -71,7 +71,7 @@ OUST,OUST,USD,30.75,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/
 1536,1536.TW,TWD,40.299999,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/1536.TW/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 1597,1597.TW,TWD,125.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/1597.TW/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 002896,002896.SZ,CNY,59.509998,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/002896.SZ/history/；每週換價 tools/physical_px，2026-12-22 抓取）
-603009,603009.SS,CNY,41.1,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/603009.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
+603009,603009.SS,CNY,73.400002,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/603009.SS/history/；markets/invest_map/data/closes_extra_20261222_strong.csv）；+78.6%（11-20 起）經 etnet 與 stockalarm 複核，期間無除權
 300580,300580.SZ,CNY,17.93,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/300580.SZ/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 300007,300007.SZ,CNY,42.060001,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/300007.SZ/history/；每週換價 tools/physical_px，2026-12-22 抓取）
 6758,6758.T,JPY,4200.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/6758.T/history/；每週換價 tools/physical_px，2026-12-22 抓取）
