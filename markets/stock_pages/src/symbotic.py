@@ -4,8 +4,8 @@ import sys
 from swp import *
 
 P = "Symbotic"
-s = S(P, "physical_ai/symbotic/dist/*Symbotic個股模型_v*.xlsx", "美元", "十億美元", 31.41, "2026-12-16",
-      "Yahoo Finance 日線 SYM（physical_ai/map/data/prices.csv，每週換價 2026-12-17 抓取）")
+s = S(P, "physical_ai/symbotic/dist/*Symbotic個股模型_v*.xlsx", "美元", "十億美元", 34.419998, "2026-12-21",
+      "Yahoo Finance 日線 SYM（physical_ai/map/data/prices.csv，每週換價 2026-12-22 抓取）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
@@ -14,7 +14,7 @@ U = lambda v: v / s.px2 - 1
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 9, '加權目標價')}")
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 10, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價（前瞻本益比）", "Val", f"B{A('Val', 11, 'Comparable 目標價')}")
-px = N("橫幅", "模型現價（2026-12-16）", "Val", f"B{A('Val', 12, '現價')}")
+px = N("橫幅", "模型現價（2026-12-21）", "Val", f"B{A('Val', 12, '現價')}")
 rate_m = Sx("橫幅", "模型投資建議", "Val", f"B{A('Val', 19, '投資建議')}")
 gate = Sx("對帳", "入不敷出判定", "Val", f"B{A('Val', 18, '入不敷出判定')}")
 up = calc("橫幅", "上檔空間（收盤）", U(tp), "加權目標價 ÷ 收盤 − 1")
@@ -145,7 +145,7 @@ sec1 = sec("s1", "1　命題與核心問題",
 
 four = [("現金流折現", tp_dcf), ("同業比較（前瞻本益比）", tp_cmp), ("兩法各半（主要目標價）", tp), ("賣方平均（10-22，財報前，只作對照）", cons)]
 c2 = card("c2", "圖 2", "四個目標價對收盤，各在哪裡？",
-          f"<b>兩個方法幾乎一樣：現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}</b>，各半 {fmt(tp, 1)}（{spct(up)}，{rate}）。賣方平均 {fmt(cons, 1)} {UN}是收盤的兩倍。",
+          f"<b>兩個方法{'幾乎一樣' if abs(tp_dcf / tp_cmp - 1) < 0.1 else ''}：現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}</b>，各半 {fmt(tp, 1)}（{spct(up)}，{rate}）。賣方平均 {fmt(cons, 1)} {UN}，約是收盤的 {fmt(cons / s.px2, 1)} 倍。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(s.px2, f"收盤 {fmt(s.px2, 2)}"), ml=300),
           f"目標價是 12 個月後的價值。折現率／股權成本／永續成長／新投資報酬率：{esc(wacc_s)}（無借款）。同業比較用 4 家同業前瞻本益比中位數，相對倍數 1（沒有歷史讀數）。兩法各 50%。", "Val!B9:B11、B30；Recon!C11。")
 t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
@@ -187,11 +187,11 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>每季可觀察</b>：RPO 與「未來 12 個月認列」比例、Systems 毛利率、Walmart 以外的新客戶、SEC 調查進度。"])
 pend = box("之後要滾進模型的事項（本頁沒有改模型）", [
     "<b>終值年</b>：FY2032 營收下降是 Walmart 新承諾 4 年認列完畢造成的；之後版本可考慮把終值基礎改成穩定年度（本頁粗算評等不變）。",
-    "<b>Walmart 新承諾的開工時程</b>公司未揭露；FY2026 年末運作中系統數未找到。", "<b>同業前瞻本益比</b>是 2026-11-20 的值。"], cls="pend")
+    "<b>Walmart 新承諾的開工時程</b>公司未揭露；FY2026 年末運作中系統數未找到。", "<b>同業前瞻本益比</b>是 2026-12-21 的值（每週重算換成同日收盤）。"], cls="pend")
 sec9 = sec("s9", "7　資料狀態") + t9 + inval + pend
 
 banner = (f"<p>Symbotic 收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。現價像是把 {fmt(rpo, 0)} 十億美元的在手訂單當成近期營收（推論）；模型認為它轉換很慢、毛利率不高，而且約九成來自 Walmart。</p>")
-obs = [f"<b>評等：{rate}。</b>現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}，兩種方法一致；連樂觀情境也只有 {fmt(tpS[0], 1)}。",
+obs = [f"<b>評等：{rate}。</b>現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}，兩種方法都遠低於收盤；連樂觀情境也只有 {fmt(tpS[0], 1)}。",
        f"<b>為什麼看空：訂單轉成營收很慢。</b>FY2027 只認列在手訂單的 {pct(r12, 0)}；現價要成立，一般新簽訂單要是模型的 {fmt(o_need / o27, 0)} 倍。",
        f"<b>毛利率不像軟體股。</b>Systems 毛利率 FY2026 {pct(gm26, 0)}，模型 FY2029 到 {pct(gms_b, 0)}；股價卻是模型 FY2028 每股盈餘的 {fmt(pe28, 0)} 倍。",
        f"<b>放空的主要風險是倍數與新訂單。</b>Walmart 再加碼或新客戶加速，評等可能改為放空。",
