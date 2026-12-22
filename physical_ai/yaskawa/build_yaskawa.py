@@ -1034,11 +1034,14 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     pc = lambda x: "（搜尋區間內無解）" if x is None else f"{x:.1%}"   # 反解無解時（換價後現價超出區間）
     rs = {r[0]: r for r in RS}
     alt = dict(P0); alt["px"] = P0["px_alt"]; Va = valuation(alt)
+    _in = openpyxl.load_workbook(OUT, data_only=True)["In"]
+    _d = {r[0].value: r[4].value for r in _in.iter_rows(min_row=1, max_col=5)}
+    pxd, tpd = f"{_d['px_date']:%Y-%m-%d}", f"{_d['tp_date']:%Y-%m-%d}"
     L = []
     a = L.append
     a(f"# physical_ai/yaskawa/ — 安川電機（Yaskawa Electric，6506.T）個股模型 {VER}")
     a("")
-    a(f"build_id `{bid}`｜資料截止日 2026-10-09（2Q 決算短信）｜成品日 2026-12-22｜股價基準日 2026-11-20｜評價日 2026-11-30｜目標時點 2027-11-20。本檔數字由 `build_yaskawa.py` 依 Python 鏡像產生，與 xlsx 同式（Sens 頁核對列＝0）。")
+    a(f"build_id `{bid}`｜資料截止日 2026-10-09（2Q 決算短信）｜成品日 2026-12-22｜股價基準日 {pxd}｜評價日 2026-11-30｜目標時點 {tpd}。本檔數字由 `build_yaskawa.py` 依 Python 鏡像產生，與 xlsx 同式（Sens 頁核對列＝0）。")
     a("")
     a(f"成品：`dist/{os.path.basename(OUT)}`（LibreOffice 重算後存檔，0 錯誤值）；HTML 展示層 `dist/{os.path.splitext(os.path.basename(OUT))[0]}.html`（`html.json` 由 `gen_html_json.py` 產生，版面規格 v1.3）。亞太掛牌（東證 Prime）。")
     a("")
@@ -1051,7 +1054,7 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     a(f"| DCF 目標價（情境加權） | {f0(V0['dcf'])} 円 |")
     a(f"| 分部加總目標價（情境加權，EV/NTM EBIT） | {f0(V0['comp'])} 円 |")
     a(f"| 加權目標價（DCF 50%＋分部加總 50%） | **{f0(V0['tp'])} 円** |")
-    a(f"| 現價（2026-11-20 收盤，Yahoo Finance 日線） | {f0(P0['px'])} 円 |")
+    a(f"| 現價（{pxd} 收盤，Yahoo Finance 日線） | {f0(P0['px'])} 円 |")
     a(f"| 上檔空間 | {pc(V0['up'])} |")
     a(f"| 估值評等／投資建議 | **{tier(V0['up'])}**（收支關卡通過：情境 B FY2026–FY2030 FCFF − 股利合計 {S['B']['gate']:.1f} ¥B） |")
     a(f"| 距放空邊界（−25%） | {abs(V0['up'] + 0.25) * 100:.1f} 個百分點；對照：2026-11-16 收盤 {f0(P0['px_alt'])} 時上檔空間 {pc(Va['up'])}（{tier(Va['up'])}） |")
@@ -1115,7 +1118,7 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     a("## 限制與未取得資料")
     a("")
     a("- **同業倍數未取得**：Fanuc、Nabtesco、哈默納科、Keyence、SMC 同一日期的報價與共識 EPS 未能讀取（行情網站拒絕或快取過期），分部加總倍數全為 Assumed 區間；原則第 7、18 條未滿足，相對倍數調整 1.00（未調整）。待其他代理（Fanuc、Nabtesco、哈默納科）完成後以同日倍數替換。")
-    a(f"- **現價**：2026-11-20 收盤 {f0(P0['px'])}（Yahoo Finance 日線，未還原股利）。v0.1 用的 gyokaidigest 2026-11-16 收盤 3,561 與 Yahoo 同日值一致；Sens 保留「對照：2026-11-16 收盤 {f0(P0['px_alt'])}」案例。")
+    a(f"- **現價**：{pxd} 收盤 {f0(P0['px'])}（Yahoo Finance 日線，未還原股利）。v0.1 用的 gyokaidigest 2026-11-16 收盤 3,561 與 Yahoo 同日值一致；Sens 保留「對照：2026-11-16 收盤 {f0(P0['px_alt'])}」案例。")
     a("- **β 未自算**：沿用 Assumed 1.10（0.9–1.4）；rf 為 2026-11-02 值（逾期）。")
     a("- **營運資金**（原則第 23 條）：2026-08-31 營運資金 319.3 十億日圓，約為 FY2026 營收指引的 53%；模型仍用 Assumed 25% 的營收增量比率（區間 15–35%）。權益法投資 7.580 與股票、出資金 87.949 十億日圓以帳面計入（低案 0）。")
     a("- **分部季資料**：FY2025 Q3、Q4 分部營收與利益未取得，歷史對帳以 FY2024、FY2025、H1／H2 FY2025、Q1／Q2 FY2026 代替最近四季。")
@@ -1144,7 +1147,7 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     a("")
     a("- v0.1（2026-11-16）：初版。現價 3,561（2026-11-16 收盤），加權目標價 2,852 円，上檔空間 -19.9%，中立。")
     a("- v0.1.2（2026-12-22，Gemini 稽核成立項目）：計入權益法投資 7.580 與股票、出資金 87.949 十億日圓；FY2026 資本支出 50 → 58、折舊 26.3 → 26.0（公司計畫）；DCF 前推年數改用（目標時點 − 評價日）÷ 365；補 H1 所得稅與營運資金明細；Sens 補 build_id 與模型狀態。")
-    a(f"- v0.1.1（2026-11-23）：現價由 3,561（2026-11-16 收盤，gyokaidigest）改為 {f0(P0['px'])}（2026-11-20 收盤，Yahoo Finance 日線）；股價基準日 2026-11-20、目標時點 2027-11-20（EDATE＋12 月），評價日仍 2026-11-30（最接近的季末）。"
+    a('- v0.1.1（2026-11-23）：現價由 3,561（2026-11-16 收盤，gyokaidigest）改為 3,180（2026-11-20 收盤，Yahoo Finance 日線）；股價基準日 2026-11-20、目標時點 2027-11-20（EDATE＋12 月），評價日仍 2026-11-30（最接近的季末）。加權目標價 2,852 → 2,857 円（只經 WACC 的市值權重變動），上檔空間 -19.9% → -10.1%，評等 中立 → 中立；其他假設不變。同業：模型無同業報價格（分部倍數全為 Assumed），無換算。新增 HTML 展示層（html.json、gen_html_json.py）與 README 頁展示層列。')
       f"加權目標價 2,852 → {f0(V0['tp'])} 円（只經 WACC 的市值權重變動），上檔空間 -19.9% → {pc(V0['up'])}，評等 中立 → {tier(V0['up'])}；其他假設不變。同業：模型無同業報價格（分部倍數全為 Assumed），無換算。新增 HTML 展示層（html.json、gen_html_json.py）與 README 頁展示層列。")
     a("")
     a("## 出處")

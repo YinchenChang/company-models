@@ -724,7 +724,7 @@ def build(over=None, sens=None, rev=None, path=OUT):
     # ---------------- README（第一頁）
     RD = wb.create_sheet("README", 0)
     bid = sd.get("build_id", "未建置")
-    RD["A1"] = f"Fanuc（ファナック，6954.T）個股模型 {VER}｜build_id {bid}｜資料截止日 2026-11-16（股價 2026-11-20）｜成品日 2026-12-22｜股價基準日 2026-11-20（收盤）"
+    RD["A1"] = f'="Fanuc（ファナック，6954.T）個股模型 {VER}｜build_id {bid}｜資料截止日 2026-11-16｜成品日 2026-12-22｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤）"'
     RD["A1"].font = Font(bold=True, size=13)
     RB, XB = blocks["B"], dcf["B"]
     lines = [
