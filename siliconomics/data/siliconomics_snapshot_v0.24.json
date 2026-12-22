@@ -2,7 +2,7 @@
  "source": {
   "file": "20261218_Siliconomics_v0.24.xlsx",
   "version": "v0.24",
-  "sha256": "19f8191407a92376abeff6356a659052802bd7606d1d23059cf4e8d7680da557",
+  "sha256": "d310f821844d84966aa7d92957affc301241e8366911e9fae3f44146864d2648",
   "note": "Siliconomics 快照；下游只讀本檔。SGOV_Errors 須為 0"
  },
  "scen": [
@@ -7324,7 +7324,7 @@
    "hi": 0.5,
    "tag": "Verified",
    "src": "NVIDIA GB300 NVL72 與 Vera Rubin NVL72 規格：每架 36 顆 Grace／Vera 對 72 顆 GPU 封裝（markets/chip_bridge cpu_n＝36；NVIDIA 規格頁）",
-   "src2": "低 0.4＝假設部分 Blackwell 以 HGX 八卡（2 顆 x86 CPU 對 8 顆 GPU）出貨，比例未找到（Assumed）"
+   "src2": "低 0.4＝假設部分 Blackwell 以 HGX 八卡（2 顆 x86 CPU 對 8 顆 GPU）出貨，比例未找到（Assumed）；取低值時未另計這部分的 x86 主機 CPU（每顆 GPU 約 0.05 顆），低值略偏低"
   },
   {
    "id": "cpa_ru",
@@ -7378,7 +7378,7 @@
    "base": 0.162858199853958,
    "hi": 0.35,
    "tag": "Derived",
-   "src": "將就：缺 Agent 附掛 CPU 的直接顆數。＝（DIGITIMES 2027 年 AI 伺服器 CPU 984.5 萬顆 − 本庫機櫃內主機 CPU 由下而上）÷ 本庫 2027 年加速器顆數（約 0.16）；即 2027 年 AI CPU 合計對齊 DIGITIMES",
+   "src": "將就：缺 Agent 附掛 CPU 的直接顆數。＝（DIGITIMES 2027 年 AI 伺服器 CPU 984.5 萬顆 − 本庫機櫃內主機 CPU 由下而上）÷ 本庫 2027 年加速器顆數（約 0.16）；即 2027 年 AI CPU 合計對齊 DIGITIMES。注意口徑不一致：DIGITIMES 的 AI 伺服器 CPU 定義為伺服器內主機 CPU（scpu_ai_25 說明），2026 年本庫機櫃內 5.58 百萬顆已接近它的 5.35，2027 年的殘差 3.28 百萬顆可能是另配 CPU，也可能是本庫自研 ASIC 主機配比偏低",
    "src2": "低 0.09＝維持 2026 年比例；高 0.35＝NVIDIA 3Q FY27 法說「FY2028 CPU 營收至少倍增」所需的獨立 Vera 顆數（Interested-party；FY2027 約 200 億美元 ÷ 每顆約 5 千美元≈400 萬顆）"
   },
   {
