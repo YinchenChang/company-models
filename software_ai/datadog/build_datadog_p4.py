@@ -159,7 +159,7 @@ SRCS = [("事實總帳 data/facts_datadog.csv（facts_datadog.py；每筆含出�
         ("Datadog 2026Q3 財報新聞稿與 10-Q（SEC EDGAR）", "2026-11-04", "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001561550", "Verified", "營收、損益、資產負債、RPO、股數、最大客戶描述"),
         ("Datadog 投資人關係：財報新聞稿與法說逐字稿", "2026-11-04", "https://investors.datadoghq.com/", "Interested-party", "指引、AI 原生客戶占比、非 AI 成長、credits 定價評論"),
         ("Datadog AI Credits 定價頁", "2026-11-16", "https://www.datadoghq.com/pricing/", "Verified", "年約每 credit 1.00、隨需 1.30、Bits Investigation 約 4 credits（官網估算，Interested-party）"),
-        (f"Tokenomics 快照 data/tokenomics_snapshot_v22.0.json（{TK['source']['file']}，commit {TK['source']['commit'][:7]}）", TK["source"]["extractedAt"], "repo 內（YinchenChang/Tokenomics）", "Analogy", "IF_PriceRef_Luna／Terra／Sol／Astra、IF_TaskTokMult"),
+        (f"Tokenomics 快照 data/tokenomics_snapshot_v22.6.json（{TK['source']['file']}，commit {TK['source']['commit'][:7]}）", TK["source"]["extractedAt"], "repo 內（YinchenChang/Tokenomics）", "Analogy", "IF_PriceRef_Luna／Terra／Sol／Astra、IF_TaskTokMult"),
         ("stockanalysis.com 統計頁（同業 Forward P/E、本公司 Forward P/E、β）", "2026-11-06／11-13", "https://stockanalysis.com/", "Interested-party", "對照列 Forward P/E（對現價日 2026-12-02 皆逾期，G14 未更新）與 β"),
         ("TipRanks／TIKR 共識", "2026-11-12", "https://www.tipranks.com/stocks/ddog/forecast", "Interested-party", "平均目標價、FY2027 成長共識"),
         ("全批共用市場輸入：現價 data/px/closes_20261202.csv、rf data/market_params_20261202.json、同業現價 P/S data/relmult_hist/out/peer_ps_20261202_datadog.json、歷史相對倍數 data/relmult_hist/out/datadog.json（方法 v2）", "2026-12-02", "repo 內（G14 第 1 節）", "Verified／Derived", "現價、rf、Comparable 主腿同業 P/S 與相對倍數；建置時直接讀檔、程式不寫死")]
@@ -171,7 +171,7 @@ for col, w in zip("ABCDEF", [6, 80, 18, 60, 18, 60]): SO.column_dimensions[col].
 VB = lambda k, c="B": f"Val!{c}{VR[k]}"
 TB = T["B"]
 RD["A1"] = (f'="Datadog（DDOG）個股模型 {VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"｜成品日 {VDATE}｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
-            f'&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（Tokenomics 快照 v22.0；命題＝原型 U 按用量計價，單位經濟在 In 頁自建，v0.2 改讀 unit_economics）"')
+            f'&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（Tokenomics 快照 v22.6；命題＝原型 U 按用量計價，單位經濟在 In 頁自建，v0.2 改讀 unit_economics）"')
 RD["A2"] = ("v0.3 要點（G14，2026-12-03）：市場輸入改讀全批共用檔並換到 2026-12-02（現價、rf、同業現價 P/S；相對倍數方法 v2 讀數與前一版相同）；終值折現年數量測＝評價日至 FY2032 年底，已是年底慣例，不修改；財報實績截至 2026-12-02 無新季度；本公司 P/S 對照改為與同業同口徑的共用檔值；rf 敏感度改 ±50bp。v0.2.2 要點（G8：P/S 主腿股數改評價日稀釋股數、並列扣非控制權益＝0；v0.2.1：同業 P/S 改現價日 peer_ps_20261113，G7；相對倍數改讀歷史相對倍數 geo_base、無風險利率統一為 5.10%、並列股票薪酬加回 DCF 對照）：命題＋官方單一分部 → 損益表；套用共通必修 G2 十條與 G3 四條；DCF 為 FCFF（股票薪酬視為費用）到 FY2032，Comparable 主腿為同業 P/S（與 PS／PSG 相對值同口徑，G6），Forward P/E 只列對照；"
             "股票薪酬占營收依歷史規模經濟斜率延伸（下限 sbc_floor），其餘比率持平；三情境只在 AI 驅動分化（非 AI 與 AI 原生客戶用量、AI 原生客戶價格讓利、AI credits）。")
 RD["A3"] = "命題：Datadog 的營收按用量計價（營收＝客戶用量 × 單價）。AI 原生客戶帶來用量爆發，但也以大額承諾換取較低單價；AI 產品 credits 帶來新營收卻需向模型商買推論。本模型檢驗 AI 淨效果（增量 − 價格讓利 − 推論成本）的正負，以及它是否足以支持現價。"
@@ -185,7 +185,7 @@ RD["A10"] = (f'="重點觀察 5：收支關卡（FY2026–FY2030 自由現金流
 RD["A11"] = (f'="橫幅："&{VB("rec")}&"；加權目標價 "&TEXT({VB("tp")},"#,##0")&" 美元，上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")&"。DCF 因股票薪酬視為成本而遠低於現價，Comparable 因同業倍數而偏高，兩法差距大，結論取決於如何看待股票薪酬與倍數。"')
 RD["A13"] = (f'="情境分化依據：A／B／C 只在四個 AI 驅動分化——非 AI 客戶 FY2027 用量成長（"&TEXT(vn_27_A,"0%")&"／"&TEXT(vn_27_B,"0%")&"／"&TEXT(vn_27_C,"0%")&"，依近五季非 AI 成長 high 20s 的延續或減速）、AI 原生客戶用量成長（"&TEXT(va_27_A,"0%")&"／"&TEXT(va_27_B,"0%")&"／"&TEXT(va_27_C,"0%")&"，依代理工作負載放大 vs 最大客戶停留最低承諾）、AI 原生客戶單價變動（"&TEXT(pa_A,"0%")&"／"&TEXT(pa_B,"0%")&"／"&TEXT(pa_C,"0%")&"，依提前續約讓利）、AI credits FY2027 營收（"&TEXT(ai_27_A,"#,##0")&"／"&TEXT(ai_27_B,"#,##0")&"／"&TEXT(ai_27_C,"#,##0")&" 百萬美元，公司未揭露，Assumed）。"')
 RD["A14"] = ("與標準規格的偏離：(1) 2029 可轉換票據預設視為債務（現價與基準每股價值皆低於轉換價約 217.60），conv_if＝1 為 Sens；(2) 費用率基準：股票薪酬占營收依歷史斜率延伸（FY2023 至近四季），non-GAAP 費用率三項合計歷史無一致下降→持平；"
-             "(3) Comparable 主腿為同業 P/S（2026-12-02 現價，五家同日），乘相對倍數 geo_base；盈餘型倍數只作對照；(4) RSU 預期沒收率未找到，基準 0。")
+             f"(3) Comparable 主腿為同業 P/S（{PXDATE} 現價，五家同日），乘相對倍數 geo_base；盈餘型倍數只作對照；(4) RSU 預期沒收率未找到，基準 0。")
 RD["A15"] = ("不適用：Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照——Datadog 不自建 GPU 算力，只向模型商購買推論，推論成本讀 Tokenomics 快照的市場價名稱。"
              "不適用：三層協調（Coord 頁、C0、兩讀數、Siliconomics）——非 Siliconomics 覆蓋；對帳中兩讀數目標價亦不適用。")
 RD["A16"] = ("已知限制（未找到）：AI 產品營收與推論成本金額、最大客戶身分與占比、FY2027 公司指引、財報後 FY2027 營收與 EPS 共識金額、RSU 預期沒收率、同業倍數分母期間與租賃處理、賣方目標價家數；"

@@ -2,7 +2,7 @@
  "folder": "physical_ai/hyundai_motor",
  "own_symbol": "005380.KS",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；E171、E172（EV／稅後營業利益的同業股價）2026-12-22 補列",
  "items": [
   {
    "sheet": "In",
@@ -190,6 +190,51 @@
    "symbol": "005380.KS",
    "anchor": 255000.0,
    "anchor_close": 255000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E171",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "012330.KS",
+     "anchor_close": 323000.0,
+     "text": "323000"
+    },
+    {
+     "symbol": "005380.KS",
+     "anchor_close": 255000.0,
+     "text": "255000"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H171",
+   "kind": "note",
+   "symbol": "012330.KS",
+   "anchor": 323000.0,
+   "anchor_close": 323000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E172",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6902.T",
+     "anchor_close": 1900.0,
+     "text": "1900"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H172",
+   "kind": "note",
+   "symbol": "6902.T",
+   "anchor": 1900.0,
+   "anchor_close": 1900.0
   }
  ]
 }

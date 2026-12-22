@@ -27,7 +27,7 @@ a, b, c = (V.cell(r, k).value for k in (2, 3, 4))
 if not (a > b > c): fail.append(f"AI 淨效果三情境未分化 {a} {b} {c}")
 r = find(V, "情境權重合計")
 if abs(V.cell(r, 2).value - 1) > 1e-9: fail.append("情境權重合計不為 1")
-snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))["source"]["version"]
+snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))["source"]["version"]
 txt = str(wb["README"]["A1"].value)
 if snap not in txt: fail.append("README 未記 Tokenomics 快照版本")
 print("LY 專屬核對：" + ("全部通過" if not fail else f"失敗 {len(fail)} 項"))

@@ -1,7 +1,7 @@
 #!/bin/bash
-# AppLovin 個股模型 v0.3：一次跑完
+# AppLovin 個股模型 v0.3.1：一次跑完
 #   事實總帳（data/facts_applovin.csv，已提交）→ Tokenomics 快照 --check → （k 反解）→ （敏感度）→ 建置 → LibreOffice 重算 → 具名範圍修正 → 核對 → In 頁版面 → 敏感度覆蓋 → 分部檢查 → 收支關卡 → HTML → 治理與展示層一致性。
-#   bash software_ai/applovin/make_v03.sh                  # 沿用已提交的反解 data/kreq_v03.json 與敏感度 data/sens_v03_20261203.json
+#   bash software_ai/applovin/make_v03.sh                  # 沿用已提交的反解 data/kreq_v031.json 與敏感度 data/sens_v031_20261222.json
 #   KREQ=1 SENS=1 JOBS=1 bash software_ai/applovin/make_v03.sh   # 重跑反解與敏感度（JOBS＝平行數，預設 1）
 #   TOKENOMICS_DIR=<Tokenomics clone>                      # 有設定時 --check 快照與 Tokenomics 原檔一致
 # 市場輸入（現價、rf、同業 P/S、相對倍數）建置時讀 software_ai/data 下的檔案，不寫死（工作單 G14）。
@@ -13,7 +13,7 @@ cd "$ROOT"
 D=software_ai/applovin
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
 export LO_PROFILE="${LO_PROFILE:-$WD/lo}"; export JOBS="${JOBS:-1}"
-VER="${VER:-0.3}"; VDATE="${VDATE:-20261203}"
+VER="${VER:-0.3.1}"; VDATE="${VDATE:-20261222}"
 OUTNAME="${VDATE}_AppLovin個股模型_v${VER}.xlsx"
 SJ="$D/data/sens_v${VER//./}_${VDATE}.json"; KJ="$D/data/kreq_v${VER//./}.json"
 if [ -n "${TOKENOMICS_DIR:-}" ]; then python3 tools/tokenomics/import_tokenomics.py --check $D/data/tokenomics_snapshot.json --tokenomics "$TOKENOMICS_DIR"; fi
