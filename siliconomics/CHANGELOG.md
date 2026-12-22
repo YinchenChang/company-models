@@ -1,5 +1,16 @@
 # Siliconomics 變更紀錄
 
+## v0.24 r1（2026-12-22；**原地修補、不升版、不改任何既有數值**；`model/20261218_Siliconomics_v0.24.xlsx` 同檔名重建；決策 S63）
+
+- **依據**：Andy 2026-12-22 讀 Siliconomics 閱讀頁時問「為啥各硬體環節中沒有估算CPU這一項?」「市場不是認為agentic時代CPU很受惠?」。範圍由協調端建議（加 CPU 環節、拆出 NVIDIA 整櫃 Grace／Vera 避免重複），依 Andy 常設指示（建議附預設時直接執行、事後回報）照做。報告 `docs/reports/20261222_v0.24r1_伺服器CPU環節.md`。
+- **In 頁新增 M34 十九列**（輸入表 `data/inputs/in.csv`、列位置 `builder/seed/rows_added_v0.24.1.json`）：每顆加速器配的 CPU（`cpa_nv` 0.5、`cpa_ru` 0.5、`cpa_x86` 0.25 依機櫃規格；`cpa_asic` 0.25 Assumed）、AI 叢集另配的 CPU（`cpx_26–29`：0.086／0.163／0.25／0.30；2027 年對齊 DIGITIMES AI 伺服器 CPU 984.5 萬顆，2028–29 Assumed）、每顆金額（`cpp_gr` 4、`cpp_ve` 5、`cpp_host` 4、`cpp_x` 5 千美元），以及只作對照的 DIGITIMES 10 月更新（2026／2027 年全部伺服器 CPU 3,610／5,260 萬顆）、AMD／Intel 2027 年伺服器 CPU 營收 312／287 億美元、NVIDIA FY2027 CPU 營收約 200 億美元、BofA 2026／2030 年市場 430／1,250 億美元。
+- **新增 CPU 頁與 Interface G 節 10 個向量名稱**（2026–2029）：`SIF_CpuMkt_Base` 29.7／44.9／48.1／50.8（十億美元；2029 ÷ 2026＝1.71 倍，部署 GW 1.43 倍）；`SIF_CpuUnits_Base` 6.88／9.85／10.21／10.71 百萬顆；`SIF_CpuPerAccel_Base` 0.45／0.49／0.59／0.64；`SIF_CpuMktNV_Base` 15.1／14.5／15.4／14.7；`SIF_GpuAsicMktExCpu_Base` 560.9／775.7／956.3／928.9；另 `SIF_CpuUnitsRack_Base`、`SIF_CpuUnitsX_Base`、`SIF_CpuMktHost_Base`、`SIF_CpuMktX_Base`、`SIF_CpuPerGW`。輸入列另產生 `SIF_cpa_*`、`SIF_cpx_*`、`SIF_cpp_*`、`SIF_scpu_*b`／`_rev_*`／`_mkt_*`（含低／高）。
+- **既有名稱**：1,959 個逐值相同（相對容差 1e-9），無刪除；新增 53 個。`SIF_GpuAsicMkt_Base` 不改：Recon F、D1 與 NVIDIA 個股都用「每封裝 NVIDIA 營收」口徑對公司營收。
+- **沒有任何計算讀取新名稱**：不進基準鏈、`crd_k`、Recon、Coord；AMD、Arm、ABF 載板要讀時於各自改版處理（評估見報告第 5 節）。
+- **狀態檔**：`baseline_status.json` 只有 `source_sha256`、`generated` 改變；`tools/baseline_coordination/check.py` 0 項不符。Recon 快照未動。
+- **閱讀頁**：Siliconomics 頁圖 2 加「AI 伺服器 CPU」、GPU／ASIC 晶片改為扣除 NVIDIA 整櫃 CPU；圖 1b 加扣除後的 NVIDIA 金額占比；表 2 加 CPU 列。
+- **為何不升版**：同 S51、S60。
+
 ## v0.24（2026-12-18；**會改值、正式升版**；`model/20261218_Siliconomics_v0.24.xlsx`；Tokenomics v22.0；Wattonomics v0.4.0；規則 v1.5.3；決策 S62）
 
 - **依據**：美光 v0.6.0（PR #870）發現 HBM 2027 TAM（美光約 2,000 億美元 vs 本庫 1,533 億）與 2028 DRAM（美光：比 2026 更緊 vs 本庫基準年均 −47%）兩項衝突；依 Andy 常設規則（提出建議附預設時直接執行、事後回報）改值。公司說法為 Interested-party，只作對照。對帳單：Drive `02-AI供應鏈/對帳/20261218_對帳單_HBM2027市場與DRAM2028價格.md`。報告 `docs/reports/20261218_v0.24_build.md`。

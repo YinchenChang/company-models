@@ -92,16 +92,20 @@ for y, a, b in zip(Y4, nv_px, as_px):
 def _nvshare(sfx):
     alt = sum(base[k][1] * N[f"SIF_pa_{k}{sfx}"] for k in ("amd", "tpu", "trn", "oth"))
     return vgrp["NVIDIA"][1] / (vgrp["NVIDIA"][1] + alt)
+_cnv = V4("圖1b", "NVIDIA 整櫃 Grace／Vera 金額（十億美元）", "SIF_CpuMktNV_Base")
+nvvs_x = [reg(P, "圖1b", f"NVIDIA 金額占比（扣除整櫃 CPU）{y}", (vgrp["NVIDIA"][i] - _cnv[i]) / (vtot[i] - _cnv[i]), "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）") for i, y in enumerate(Y4)]
+_cshr = [reg(P, "圖1b", f"整櫃 CPU 占 NVIDIA 金額 {y}", _cnv[i] / vgrp["NVIDIA"][i], "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額") for i, y in enumerate(Y4)]
+assert all(0 < a - b < 0.01 for a, b in zip(nvvs, nvvs_x)), (nvvs, nvvs_x)   # 扣除 CPU 後占比只小幅下降；不成立要改下面的說明
 nv_lo, nv_hi = reg(P, "圖1b", "NVIDIA 金額占比 2027（其他廠商每顆金額全取高值）", _nvshare("_hi"), "NVIDIA 金額 ÷（NVIDIA 金額＋其他四類基準顆數 × SIF_pa_*_hi）"), reg(P, "圖1b", "NVIDIA 金額占比 2027（其他廠商每顆金額全取低值）", _nvshare("_lo"), "同上，取 SIF_pa_*_lo")
 cards.append(card("c1b", "圖 1b｜晶片金額與份額", "換成金額來看，NVIDIA 還占多少？",
-    f"以金額計，NVIDIA 占 GPU／ASIC 晶片市場 2026 年 <b>{pct(nvvs[0])}</b>、2027 年 <b>{pct(nvvs[1])}</b>、2029 年 {pct(nvvs[3])}；同期顆數占比是 {pct(nvsh[0])}、{pct(nvsh[1])}、{pct(nvsh[3])}。<b>顆數上 NVIDIA 只占 {pct(min(nvsh))}–{pct(max(nvsh))}，金額上仍占 {pct(min(nvvs))}–{pct(max(nvvs))}</b>，因為 NVIDIA 平均每顆約 ${fmt(nv_px[1], 0)}K（2027 年），自研晶片平均約 ${fmt(as_px[1], 0)}K，2027 年差約 {fmt(nv_px[1] / as_px[1], 0)} 倍（2026 年約 {fmt(nv_px[0] / as_px[0], 0)} 倍）。自研晶片 2027 年顆數占 {pct(asic_u[1])}，金額只占 {pct(asic_v[1])}。2028 年占比回升到 {pct(nvvs[2])} 不是證據、是假設的結果：模型假設 Rubin Ultra 從 {fmt(base['ru'][1], 1)} 增到 {fmt(base['ru'][2], 1)} 百萬顆（每顆約 ${fmt(PRICE['ru'], 0)}K，單這一項多出約 ${fmt(val['ru'][2] - val['ru'][1], 0)}B），而自研晶片的單價四年固定不變；有證據支撐的是 2026 到 2027 年的下滑。要注意兩點：(1) 自研晶片的每顆金額全是假設值（沒有公開售價）；把其他廠商的每顆金額全取高值或低值，2027 年 NVIDIA 金額占比會落在 {pct(nv_lo)}–{pct(nv_hi)}。(2) 兩邊口徑不對等：NVIDIA 的金額含機櫃中歸它的系統與網通內容，自研晶片只算晶片本身，所以 NVIDIA 的占比偏高估。",
+    f"以金額計，NVIDIA 占 GPU／ASIC 晶片市場 2026 年 <b>{pct(nvvs[0])}</b>、2027 年 <b>{pct(nvvs[1])}</b>、2029 年 {pct(nvvs[3])}；同期顆數占比是 {pct(nvsh[0])}、{pct(nvsh[1])}、{pct(nvsh[3])}。<b>顆數上 NVIDIA 只占 {pct(min(nvsh))}–{pct(max(nvsh))}，金額上仍占 {pct(min(nvvs))}–{pct(max(nvvs))}</b>，因為 NVIDIA 平均每顆約 ${fmt(nv_px[1], 0)}K（2027 年），自研晶片平均約 ${fmt(as_px[1], 0)}K，2027 年差約 {fmt(nv_px[1] / as_px[1], 0)} 倍（2026 年約 {fmt(nv_px[0] / as_px[0], 0)} 倍）。自研晶片 2027 年顆數占 {pct(asic_u[1])}，金額只占 {pct(asic_v[1])}。2028 年占比回升到 {pct(nvvs[2])} 不是證據、是假設的結果：模型假設 Rubin Ultra 從 {fmt(base['ru'][1], 1)} 增到 {fmt(base['ru'][2], 1)} 百萬顆（每顆約 ${fmt(PRICE['ru'], 0)}K，單這一項多出約 ${fmt(val['ru'][2] - val['ru'][1], 0)}B），而自研晶片的單價四年固定不變；有證據支撐的是 2026 到 2027 年的下滑。要注意兩點：(1) 自研晶片的每顆金額全是假設值（沒有公開售價）；把其他廠商的每顆金額全取高值或低值，2027 年 NVIDIA 金額占比會落在 {pct(nv_lo)}–{pct(nv_hi)}。(2) 兩邊口徑不對等：NVIDIA 的金額含機櫃中歸它的系統與網通內容，自研晶片只算晶片本身，所以 NVIDIA 的占比偏高估。其中 NVIDIA 整櫃內的 Grace／Vera CPU（2026 年約 ${fmt(_cnv[0], 0)}B、2027 年 ${fmt(_cnv[1], 0)}B，見圖 2 的 CPU 環節）扣掉以後，NVIDIA 金額占比 2026 年 {pct(nvvs_x[0])}、2027 年 {pct(nvvs_x[1])}，只低不到 1 個百分點：CPU 占 NVIDIA 金額很小（2026 年 {pct(_cshr[0])}、2027 年 {pct(_cshr[1])}）。",
     bar_chart([str(y) for y in Y4], [{"name": g_, "y": arr} for g_, arr in vgrp.items()], "十億美元／年", stacked=True, split=1)
     + '<p class="how" style="margin:10px 0 4px"><b>顆數占比／金額占比對照</b></p>' + table(["廠商", "2026", "2027", "2028", "2029"], cmp_rows),
     f"金額＝各平台基準顆數 × 每顆金額，合計等於模型的 GPU／ASIC 晶片金額（本頁重算後核對一致）。每顆金額（千美元）：Blackwell {fmt(PRICE['bw'], 0)}（每顆 IT 資本支出 × NVIDIA 營收占比）、Rubin {fmt(PRICE['rb'], 0)}（每封裝 NVIDIA 資料中心營收，含整機櫃中歸 NVIDIA 的內容，不只是晶片本身）、Rubin Ultra {fmt(PRICE['ru'], 0)}（Rubin 依每顆 IT 資本支出比例放大，假設）、Hopper {fmt(PRICE['hp'], 0)}；AMD {fmt(PRICE['amd'], 0)}（區間 {fmt(N['SIF_pa_amd_lo'], 0)}–{fmt(N['SIF_pa_amd_hi'], 0)}，依券商與報導估計）、TPU {fmt(PRICE['tpu'], 0)}（{fmt(N['SIF_pa_tpu_lo'], 0)}–{fmt(N['SIF_pa_tpu_hi'], 0)}，假設）、Trainium {fmt(PRICE['trn'], 0)}（{fmt(N['SIF_pa_trn_lo'], 0)}–{fmt(N['SIF_pa_trn_hi'], 0)}，假設）、其他 ASIC {fmt(PRICE['oth'], 0)}（{fmt(N['SIF_pa_oth_lo'], 0)}–{fmt(N['SIF_pa_oth_hi'], 0)}，假設）。NVIDIA 各世代的每顆金額是模型推導值（Hopper 以 GB300 類比），不是公開售價；Rubin 的區間是 {fmt(N['SIF_ppr_rb_lo'], 0)}–{fmt(N['SIF_ppr_rb_hi'], 0)}。每顆金額各年固定不變。2026 年也是估計值，不是實績。兩邊口徑不完全對等：NVIDIA 是含系統內容的認列營收，自研晶片是晶片本身的金額，所以 NVIDIA 的金額占比偏高估。2028 年以後的平台比例是假設。",
     f"{SN}：SIF_GpuAsicMkt_Base、SIF_UnitsPlat_*、SIF_it_GB／VR／RU／HP、SIF_nvr_GB300、SIF_nvr_H100、SIF_ppr_rb、SIF_pa_amd／tpu／trn／oth。算式依 Siliconomics 計算程式的 GPU／ASIC 晶片金額定義。"))
 
 # ---------- 圖2 各環節市場 2029 ÷ 2026
-SEG = [("GPU／ASIC 晶片", "SIF_GpuAsicMkt_Base"), ("AI 伺服器組裝", "SIF_AsmMkt_Base"), ("AI 電源", "SIF_PwrMkt_Base"), ("液冷", "SIF_LiqMkt_Base"), ("AI 高速 PCB", "SIF_PCBMkt_Base"), ("AI 銅箔基板 CCL", "SIF_CCLMkt_Base")]
+SEG = [("GPU／ASIC 晶片", "SIF_GpuAsicMktExCpu_Base"), ("AI 伺服器 CPU", "SIF_CpuMkt_Base"), ("AI 伺服器組裝", "SIF_AsmMkt_Base"), ("AI 電源", "SIF_PwrMkt_Base"), ("液冷", "SIF_LiqMkt_Base"), ("AI 高速 PCB", "SIF_PCBMkt_Base"), ("AI 銅箔基板 CCL", "SIF_CCLMkt_Base")]
 mk = {lab: V4("圖2", f"{lab} 市場（十億美元）", nm) for lab, nm in SEG}
 hbm_mkt = V5("圖2", "HBM 市場（十億美元）", "SIF_HBM_Mkt_Base")
 mk["HBM"] = hbm_mkt[1:]
@@ -111,12 +115,29 @@ mult = sorted(((lab, arr[3] / arr[0]) for lab, arr in mk.items()), key=lambda x:
 for lab, v in mult:
     reg(P, "圖2", f"{lab} 2029÷2026", v, "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）")
 gwm = gw[3] / gw[0]
-fast = [l for l, v in mult if v > gwm * 1.15 and "對照" not in l]
+fast = [l for l, v in mult if v > gwm * 1.3 and "對照" not in l]
+mid = [l for l, v in mult if gwm * 1.1 < v <= gwm * 1.3 and "對照" not in l]
+near = [l for l, v in mult if v <= gwm * 1.1 and "對照" not in l]
+MD = dict(mult)
+assert set(mid) == {"GPU／ASIC 晶片", "AI 伺服器 CPU"} and near == ["AI 伺服器組裝"], (mid, near)   # 換資料後分組改變就要改說明
+cpu_u = V4("圖2", "AI 相關 CPU 顆數（百萬）", "SIF_CpuUnits_Base")
+cpu_r = V4("圖2", "每顆加速器配的 CPU", "SIF_CpuPerAccel_Base")
+cpu_x = V4("圖2", "AI 叢集另配的 CPU 金額（十億美元）", "SIF_CpuMktX_Base")
+_ux = N["SIF_CpuUnitsX_Base"]
+_c29 = lambda s: reg(P, "圖2", f"AI 伺服器 CPU 2029÷2026（cpx_29 取{'低' if s == '_lo' else '高'}值）", (mk["AI 伺服器 CPU"][3] - cpu_x[3] + _ux[3] / N["SIF_cpx_29"] * N["SIF_cpx_29" + s] * N["SIF_cpp_x"]) / mk["AI 伺服器 CPU"][0],
+    "（SIF_CpuMkt_Base 2029 − SIF_CpuMktX_Base 2029 ＋ 另配顆數 ÷ cpx_29 × cpx_29 低／高 × cpp_x）÷ SIF_CpuMkt_Base 2026")
+c29lo, c29hi = _c29("_lo"), _c29("_hi")
+assert c29lo < gwm < c29hi
+_x86r = N["SIF_scpu_rev_amd27"] + N["SIF_scpu_rev_intc27"]
+rv3 = [reg(P, "圖2", "AMD＋Intel＋NVIDIA 伺服器 CPU 營收 2027（低：NVIDIA 用本庫上限）", _x86r + N["SIF_CpuMktNV_Base"][1] + N["SIF_CpuMktX_Base"][1], "SIF_scpu_rev_amd27 ＋ SIF_scpu_rev_intc27 ＋ SIF_CpuMktNV_Base 2027 ＋ SIF_CpuMktX_Base 2027（另配全算 Vera）"),
+       reg(P, "圖2", "AMD＋Intel＋NVIDIA 伺服器 CPU 營收 2027（高：NVIDIA 用公司說法）", _x86r + 2 * N["SIF_scpu_rev_nv27"], "SIF_scpu_rev_amd27 ＋ SIF_scpu_rev_intc27 ＋ 2 × SIF_scpu_rev_nv27（FY2028 至少倍增）")]
+dg_tot27 = reg(P, "圖2", "DIGITIMES 2027 全部伺服器 CPU（百萬顆）", N["SIF_scpu_tot_27b"], "SIF_scpu_tot_27b")
+assert 0.75 <= 1 - cpu_u[1] / dg_tot27 < 0.85, cpu_u[1] / dg_tot27   # 「約八成不在本環節」
 cards.append(card("c2", "圖 2｜哪個環節長得最快", "2026 到 2029 年，各硬體環節的市場各放大幾倍？",
-    f"同期部署 GW 放大 {fmt(gwm, 2)} 倍。成長明顯快過 GW 的是 <b>{'、'.join(fast)}</b>：這些環節除了跟著 GW 走，每 GW 的內容價值也在上升。成長接近 GW 的環節（組裝）是量的故事；晶片略快於 GW，反映每 GW 的 IT 支出上升；成長超過 GW 的環節才有「內容增加」的故事。",
+    f"同期部署 GW 放大 {fmt(gwm, 2)} 倍。成長明顯快過 GW 的是 <b>{'、'.join(fast)}</b>：這些環節除了跟著 GW 走，每 GW 的內容價值也在上升。組裝接近 GW，是量的故事。GPU／ASIC 晶片（{fmt(MD['GPU／ASIC 晶片'], 2)} 倍）與 <b>AI 伺服器 CPU（{fmt(MD['AI 伺服器 CPU'], 2)} 倍）</b>略快於 GW。CPU 環節 2026 年約 ${fmt(mk['AI 伺服器 CPU'][0], 0)}B、2027 年 ${fmt(mk['AI 伺服器 CPU'][1], 0)}B、2029 年 ${fmt(mk['AI 伺服器 CPU'][3], 0)}B，約是晶片金額的 {pct(mk['AI 伺服器 CPU'][1] / mk['GPU／ASIC 晶片'][1], 0)}（2027 年）。它比 GW 長得快，是因為模型假設每顆加速器配的 CPU 從 {fmt(cpu_r[0], 2)} 顆升到 {fmt(cpu_r[3], 2)} 顆，增加的部分是 AI 叢集另配的 CPU（Agent 編排、沙箱、獨立 CPU 機櫃；2026 年依分析師估計、2027 年對齊 DIGITIMES、2028 年以後是假設）。這項取低值時 2029 年只有 {fmt(c29lo, 2)} 倍、低於 GW，取高值是 {fmt(c29hi, 2)} 倍。<b>全部伺服器 CPU 以顆數計約八成不在本環節；其中多少來自 Agent 需求，沒有資料</b>：DIGITIMES（10 月版）估 2027 年全部伺服器 CPU {fmt(dg_tot27, 1)} 百萬顆，本環節計 {fmt(cpu_u[1], 1)} 百萬顆（對齊其 7 月版）；其餘是一般企業與雲端伺服器，Agent 用的獨立 CPU 機櫃有一部分也算在那裡（DIGITIMES 未拆分）。以金額看，本環節 2027 年 ${fmt(mk['AI 伺服器 CPU'][1], 0)}B，約是 AMD、Intel、NVIDIA 三家 2027 年伺服器 CPU 營收合計（約 ${fmt(rv3[0], 0)}–{fmt(rv3[1], 0)}B）的 {pct(mk['AI 伺服器 CPU'][1] / rv3[1], 0)}–{pct(mk['AI 伺服器 CPU'][1] / rv3[0], 0)}（只是規模對照，不是占比：本環節另含雲端業者自研的主機 CPU，不在三家營收內）。",
     hbar_chart(mult, "倍（2029 年 ÷ 2026 年）", colors=[GRAY if "對照" in l else C[0] for l, _ in mult], ref=(gwm, f"部署 GW {fmt(gwm, 2)} 倍")),
-    "各環節市場＝基準部署 GW × 每 GW 內容金額（或顆數 × 每顆內容）。全部是本層基準值；每 GW 內容的逐年路徑見表 2。",
-    f"{SN}：SIF_GpuAsicMkt_Base、SIF_AsmMkt_Base、SIF_PwrMkt_Base、SIF_LiqMkt_Base、SIF_PCBMkt_Base、SIF_CCLMkt_Base（四格＝2026–2029）、SIF_HBM_Mkt_Base（五格＝2025–2029）、SIF_DeployGW_Base。"))
+    "各環節市場＝基準部署 GW × 每 GW 內容金額（或顆數 × 每顆內容）。全部是本層基準值；每 GW 內容的逐年路徑見表 2。CPU 環節＝AI 相關 CPU 顆數 × 每顆金額：顆數＝各平台基準顆數 × 每顆加速器配的 CPU（NVIDIA 整櫃 0.5 顆、HGX 與 AMD 0.25 顆，依機櫃規格；自研 ASIC 0.25 顆，假設）＋AI 叢集另配的 CPU（2026 年依分析師估的約 130 萬顆 NVIDIA 獨立 Vera；2027 年使合計等於 DIGITIMES 的 AI 伺服器 CPU 984.5 萬顆——DIGITIMES 定義的是伺服器內主機 CPU，所以這是將就，差額也可能來自自研晶片主機配比偏低；2028、2029 年每顆加速器 0.25、0.30 顆，假設）；每顆金額 Grace 4、Vera 5、x86 與自研主機 4、另配 5 千美元（主機與另配為假設）。NVIDIA 整櫃的 Grace／Vera 原本算在 NVIDIA 的每顆金額裡，本圖的 GPU／ASIC 晶片已扣除整櫃 CPU。Rubin 每封裝金額取自 NVIDIA 資料中心營收，未確認是否已含獨立銷售的 Vera；若已含，另配 CPU 會有部分重複。一般企業伺服器 CPU 不算在本環節。",
+    f"{SN}：SIF_GpuAsicMktExCpu_Base、SIF_CpuMkt_Base、SIF_CpuUnits_Base、SIF_CpuPerAccel_Base、SIF_CpuMktX_Base、SIF_CpuUnitsX_Base、SIF_cpx_29（低／高）、SIF_cpp_x、SIF_scpu_tot_27b、SIF_AsmMkt_Base、SIF_PwrMkt_Base、SIF_LiqMkt_Base、SIF_PCBMkt_Base、SIF_CCLMkt_Base（四格＝2026–2029）、SIF_HBM_Mkt_Base（五格＝2025–2029）、SIF_DeployGW_Base。"))
 
 # ---------- 圖3 瓶頸鬆緊
 cw = V4("圖3", "CoWoS 需求÷產能", "SIF_CoWoSUtil_Base")
@@ -206,17 +227,18 @@ cards.append(card("t1", "表 1｜加速器顆數", "圖 1 的數字：各平台�
 rows = []
 for lab, arr in mk.items():
     rows.append([lab] + [fmt(v, 1) for v in arr] + [fmt(arr[3] / arr[0], 2) + " 倍"])
-pg = [("每 GW IT 資本支出（十億美元）", "SIF_ITCapexPerGW", 1), ("每 GW 伺服器組裝價值（十億美元）", "SIF_ODMValPerGW", 1), ("每 GW 高速 PCB（百萬美元）", "SIF_PCBperGW", 0), ("每 GW 液冷（百萬美元，已導入者）", "SIF_LiqPerGW", 0)]
+pg = [("每 GW IT 資本支出（十億美元）", "SIF_ITCapexPerGW", 1), ("每 GW AI 伺服器 CPU（百萬美元）", "SIF_CpuPerGW", 0), ("每 GW 伺服器組裝價值（十億美元）", "SIF_ODMValPerGW", 1), ("每 GW 高速 PCB（百萬美元）", "SIF_PCBperGW", 0), ("每 GW 液冷（百萬美元，已導入者）", "SIF_LiqPerGW", 0)]
 for lab, nm, d_ in pg:
     arr = V4("表2", lab, nm)
     rows.append([lab] + [fmt(v, d_) for v in arr] + [fmt(arr[3] / arr[0], 2) + " 倍"])
 liq = V4("表2", "液冷滲透率", "SIF_LiqPen_Base")
 rows.append(["液冷滲透率"] + [pct(v) for v in liq] + ["—"])
+rows.append(["每顆加速器配的 CPU（顆）"] + [fmt(v, 2) for v in cpu_r] + [fmt(cpu_r[3] / cpu_r[0], 2) + " 倍"])
 cards.append(card("t2", "表 2｜各環節市場規模", "圖 2 的數字：各環節每年多少錢、每 GW 內容多少",
     f"2027 年最大的兩個環節是 AI 伺服器組裝 ${fmt(mk['AI 伺服器組裝'][1], 0)}B（營收含轉手的晶片金額）與 GPU／ASIC 晶片 <b>${fmt(mk['GPU／ASIC 晶片'][1], 0)}B</b>；電源、液冷、PCB 的金額小一到兩個數量級，但每 GW 內容在上升（高速 PCB 每 GW 從 {fmt(N['SIF_PCBperGW'][0], 0)} 增到 {fmt(N['SIF_PCBperGW'][3], 0)} 百萬美元，液冷滲透率從 {pct(liq[0])} 到 {pct(liq[3])}）。",
     table(["項目", "2026", "2027", "2028", "2029", "2029 ÷ 2026"], rows),
-    "市場金額單位：十億美元／年（部署 GW 為 GW）。AI 伺服器組裝含晶片的轉手金額，所以與晶片市場重疊，不能相加。",
-    f"{SN}：同圖 2，另 SIF_ITCapexPerGW、SIF_ODMValPerGW、SIF_PCBperGW、SIF_LiqPerGW、SIF_LiqPen_Base。"))
+    "市場金額單位：十億美元／年（部署 GW 為 GW）。AI 伺服器組裝含晶片與 CPU 的轉手金額，所以與晶片、CPU 市場重疊，不能相加。GPU／ASIC 晶片已扣除 NVIDIA 整櫃 Grace／Vera（算在 AI 伺服器 CPU），兩者可以相加。",
+    f"{SN}：同圖 2，另 SIF_ITCapexPerGW、SIF_CpuPerGW、SIF_CpuPerAccel_Base、SIF_ODMValPerGW、SIF_PCBperGW、SIF_LiqPerGW、SIF_LiqPen_Base。"))
 
 # ---------- 表3 瓶頸
 head = V4("表3", "供給上限留餘", "SIF_CapHead_Base")
