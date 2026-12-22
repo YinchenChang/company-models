@@ -1,4 +1,4 @@
-# 上銀 HIWIN（2049.TW）個股模型 v0.1.2 建置腳本（v0.1.1：現價換 2026-11-20 收盤，同業前瞻 P/E 依收盤比例換算）
+# 上銀 HIWIN（2049.TW）個股模型 v0.1.3 建置腳本（現價與同業收盤的錨點為 2026-11-20；每週換價由 tools/physical_px/build_with_px.py 依 px_inputs.json 換成最新收盤）
 # 規格：docs/plan/個股模型原則_命題加營收分部.md、docs/plan/個股DCF標準規格.md（實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics 協調檔）
 # 用法：python3 physical_ai/hiwin/build_hiwin.py
 #   1. 建基準檔（公式）→ LibreOffice 重算
@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DIST = os.path.join(HERE, "dist")
 TMP = "/tmp/hiwin_build"
-VER = "0.1.2"
+VER = "0.1.3"
 OUT = f"20261222_上銀個股模型_v{VER}.xlsx"
 
 BOLD = Font(bold=True); BLUE = Font(color="0000FF"); RED = Font(color="C00000", bold=True)
@@ -39,7 +39,7 @@ S_UA2511 = "優分析 2025-11-11 上銀法說（https://uanalyze.com.tw/articles
 S_CTEE1111 = "工商時報 2026-11-11（https://www.ctee.com.tw/news/20261111700901-430201）"
 S_OCT = "Win 投資 2026-11-06 上銀 10 月營收（https://winvest.tw/News/Detail/97257；原始為公開資訊觀測站月營收申報）"
 S_UDN25 = "經濟日報 2026-02-26 上銀 2025 年 EPS 4.31 元（https://udn.com/news/story/7252/9347352）"
-S_SA = "stockanalysis.com 統計頁（https://stockanalysis.com/quote/<市場>/<代號>/statistics/；2026-11-16 讀取）"
+S_SA = "stockanalysis.com 統計頁（https://stockanalysis.com/quote/<市場>/<代號>/statistics/；報價日見 Comps 頁換算說明欄）"
 S_DAMO = "Damodaran「Country Default Spreads and Risk Premiums」2026-01-05 版（https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html）；與台達電、雙鴻、光寶模型同值"
 S_RF = "Trading Economics「Taiwan 10Y Bond Yield」2026-11-04 1.98%（https://tradingeconomics.com/taiwan/government-bond-yield）；與台達電、雙鴻、光寶模型同值（跨模型共用取值）"
 S_RFUS = "美國財政部每日殖利率曲線 10 Yr：2026-10-23 5.00%（https://home.treasury.gov/）；與 NVIDIA、台達電模型同值"
@@ -129,7 +129,7 @@ def build(path, sens=None):
         rows.append(_tdb.own_row((key, item, unit, lo, base, hi, tag, src, inc, note), __file__, has_src2=False))
 
     sec("M0. 市場資料與日期")
-    inp("px", "現價（收盤）", "元", None, 242.5, None, "Verified", S_PX, "", "2026-11-20 收盤 242.50（對照：v0.1 用 2026-11-16 收盤 289.00，TWSE；11-13 為 314.00）")
+    inp("px", "現價（收盤）", "元", None, 242.5, None, "Verified", S_PX, "", "建置錨點 2026-11-20 收盤 242.50，每週換成最新收盤（對照：v0.1 用 2026-11-16 收盤 289.00，TWSE；11-13 為 314.00）")
     inp("px_date", "股價基準日（as_of）", "日期", None, "=DATE(2026,11,20)", None, "Verified", S_PX, "", "資料截止日＝股價基準日")
     inp("tp_date", "目標時點（＝EDATE(px_date,12)）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條", "", "")
     inp("val_yrs", "折現期間：評價日 2026-12-31 → 目標時點（年）", "年", None, "=(tp_date-DATE(2026,12,31))/365", None, "Derived", "評價日 2026-12-31（同 repo 慣例）", "", "上檔空間不是年化報酬")
@@ -216,8 +216,8 @@ def build(path, sens=None):
     inp("dps_tgt", "評價日到目標時點的每股股利（FY2026 盈餘，2027 年發放）", "元", None, "=payout*PL!D§EPSB§", None, "Derived", "發放率 × FY2026 EPS（情境 B）", "", "")
 
     sec("M6. Comparable（同業前瞻 P/E；分部加總）")
-    inp("pe_lin", "線性傳動同業前瞻 P/E 中位數（線性滑軌、滾珠螺桿、其他）", "x", 15.36, "=MEDIAN(Comps!F5:F10)", 32.04, "Derived", "Comps 頁 6 家（五洲新春無前瞻 P/E）", "", "Sens 低／高＝NSK／恒立（v0.1 取值，約第 1、5 名；v0.1.1 THK 換算後低於 NSK，區間未改）")
-    inp("pe_rob", "機器人同業前瞻 P/E 中位數", "x", "=Comps!F13", "=MEDIAN(Comps!F12:F14)", 84.44, "Derived", "Comps 頁 Fanuc、安川、哈默納科", "", "Sens 低／高＝安川／哈默納科（低＝Comps 安川列，v0.1.1 起隨換算）")
+    inp("pe_lin", "線性傳動同業前瞻 P/E 中位數（線性滑軌、滾珠螺桿、其他）", "x", "=Comps!F6", "=MEDIAN(Comps!F5:F10)", "=Comps!F10", "Derived", "Comps 頁 6 家（五洲新春無前瞻 P/E），全部換算到最新收盤", "", "Sens 低／高＝NSK／恒立（v0.1.3 起隨最新收盤換算）")
+    inp("pe_rob", "機器人同業前瞻 P/E 中位數", "x", "=Comps!F13", "=MEDIAN(Comps!F12:F14)", "=Comps!F14", "Derived", "Comps 頁 Fanuc、安川、哈默納科，全部換算到最新收盤", "", "Sens 低／高＝安川／哈默納科（隨最新收盤換算）")
     inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺上銀對同業 10 年前瞻 P/E 比值歷史）", "", "承重輸入；現行比值見 Val")
     inp("dcf_w", "DCF 權重（其餘為 Comparable）", "%", 0.3, 0.5, 0.7, "Assumed", "原則第 4 節預設 DCF 50%＋分部加總 50%", "", "")
 
@@ -383,52 +383,44 @@ def build(path, sens=None):
 
     # ================= Comps =================
     CP = wb.create_sheet("Comps")
-    CP["A1"] = ("Comps — 同業倍數（資料商 stockanalysis.com，2026-11-16 讀取；各檔資料日期不同，見 D 欄；與股價基準日相差逾 2 個交易日者標「逾期」）。"
-                "v0.1.1：資料日收盤可得者（Fanuc、安川、THK），前瞻 P/E 按 2026-11-20 收盤 ÷ 資料日收盤等比例換算（分母 EPS 不變；Derived），資料日改 2026-11-20；其餘報價日未更新")
+    CP["A1"] = ("Comps — 同業倍數（資料商 stockanalysis.com 統計頁；各家頁面報價日不同，見換算說明欄）。前瞻 P/E＝頁面值 × 最新收盤 ÷ 頁面股價（分母 EPS 不變；Derived），"
+                "最新收盤由每週換價更新，日期見 D 欄；超過股價基準日 4 天者標「逾期」")
     CP["A2"] = "會計口徑：未查核（資料商以各公司申報口徑統一計算；日股 IFRS／日本基準、陸股中國會計準則、台股 IFRS 混合）。前瞻 P/E 分母＝資料商彙整之分析師下一年度 EPS 共識（NTM 口徑由資料商定義）"
-    hdr(CP, 4, ["公司", "代號", "群組", "資料日期", "逾期", "前瞻 P/E", "EV/EBITDA", "EBITDA 率", "淨現金（＋）", "β（5Y）", "標記", "來源", "資料日收盤", "2026-11-20 收盤", "原前瞻 P/E（資料日）", "換算說明"])
+    hdr(CP, 4, ["公司", "代號", "群組", "收盤日", "逾期", "前瞻 P/E（換算至最新收盤）", "EV/EBITDA", "EBITDA 率", "淨現金（＋）", "β（5Y）", "標記", "來源", "頁面股價", "最新收盤", "頁面前瞻 P/E", "換算說明"])
     PX1120 = {"6481.T": 4249.0, "6471.T": 892.5, "6480.T": 1155.0, "1597.TW": 85.699997, "300580.SZ": 14.0, "601100.SS": 88.82, "603667.SS": 41.599998,
               "6954.T": 5047.0, "6506.T": 3180.0, "6324.T": 3722.0}   # physical_ai/data/closes_20261109_20261120.csv 2026-11-20 列
-    PXOLD = {"6954.T": (5541.0, "同 csv 2026-11-13 收盤（與 physical_ai/harmonic_drive Comp 頁同一資料商讀取值 5,541 一致）"),
-             "6506.T": (4360.0, "physical_ai/harmonic_drive Comp 頁 2026-09-16 股價（同一 stockanalysis.com 頁、同資料日、同前瞻 P/E 21.49）"),
-             "6481.T": (6116.0, "physical_ai/harmonic_drive Comp 頁 2026-10-19 股價（同一 stockanalysis.com 頁、同資料日、同前瞻 P/E 15.37）")}
-    PEERS = [("THK", "6481.T", "線性傳動", "2026-10-19", 15.37, 13.17, 0.2609, "淨負債", 0.76),
-             ("NSK", "6471.T", "線性傳動", "2026-09-18", 15.35, 3.17, 0.1074, "淨現金", 0.53),
-             ("Nippon Thompson（IKO）", "6480.T", "線性傳動", "2026-09-04", 11.81, 12.96, 0.138, "淨現金", 1.04),
-             ("直得", "1597.TW", "線性傳動", "2026-08-24", 58.97, 44.37, 0.1908, "淨現金", 0.99),
-             ("貝斯特", "300580.SZ", "線性傳動", "2026-09-29", 26.78, 16.93, 0.3132, "淨現金", 0.60),
-             ("恒立液壓", "601100.SS", "線性傳動", "2026-10-26", 32.04, 29.83, 0.2931, "淨現金", 0.87),
-             ("五洲新春", "603667.SS", "線性傳動", "2026-10-13", None, 60.98, 0.0907, "淨現金", 0.86),
-             ("Fanuc", "6954.T", "機器人", "2026-11-13", 23.22, 14.45, 0.2844, "淨現金", 0.98),
-             ("安川電機", "6506.T", "機器人", "2026-09-16", 21.49, 17.57, 0.1214, "淨負債", 1.24),
-             ("哈默納科", "6324.T", "機器人", "2026-10-02", 84.44, 53.83, 0.183, "淨現金", 0.96)]
+    # (公司, 代號, 群組, 頁面報價日, 頁面股價, 頁面前瞻 P/E, EV/EBITDA, EBITDA 率, 淨現金, β)
+    PEERS = [("THK", "6481.T", "線性傳動", "2026-10-19", 6116.0, 15.37, 13.17, 0.2609, "淨負債", 0.76),
+             ("NSK", "6471.T", "線性傳動", "2026-12-18", 1024.5, 12.66, 6.49, 0.1038, "淨負債", 0.57),
+             ("Nippon Thompson（IKO）", "6480.T", "線性傳動", "2026-12-04", 1390.0, 8.15, 7.75, 0.1694, "淨負債", 1.16),
+             ("直得", "1597.TW", "線性傳動", "2026-11-27", 96.5, 41.24, 27.40, 0.2083, "淨負債", 0.99),
+             ("貝斯特", "300580.SZ", "線性傳動", "2026-09-29", 17.94, 26.78, 16.93, 0.3132, "淨現金", 0.60),
+             ("恒立液壓", "601100.SS", "線性傳動", "2026-10-26", 86.6, 32.04, 29.83, 0.2931, "淨現金", 0.87),
+             ("五洲新春", "603667.SS", "線性傳動", "2026-10-13", 44.45, None, 60.98, 0.0907, "淨現金", 0.86),
+             ("Fanuc", "6954.T", "機器人", "2026-11-27", 5339.0, 22.37, 13.83, 0.2844, "淨現金", 0.98),
+             ("安川電機", "6506.T", "機器人", "2026-12-15", 3714.0, 16.95, 14.49, 0.1211, "淨負債", 1.34),
+             ("哈默納科", "6324.T", "機器人", "2026-10-02", 6570.0, 84.44, 53.83, 0.183, "淨現金", 0.96)]
     rr = 5
-    for nm, tk, gp, d, pe, ev, em, nc, bt in PEERS:
-        if rr == 12 and gp == "機器人": pass
-        CP.cell(rr, 1, nm); CP.cell(rr, 2, tk); CP.cell(rr, 3, gp); CP.cell(rr, 4, d)
+    for nm, tk, gp, d, p0, pe, ev, em, nc, bt in PEERS:
+        CP.cell(rr, 1, nm); CP.cell(rr, 2, tk); CP.cell(rr, 3, gp); CP.cell(rr, 4, "2026-11-20")
         CP.cell(rr, 5, f'=IF(px_date-DATEVALUE(D{rr})>4,"逾期","")')
-        for j, v in ((6, pe), (7, ev), (8, em), (10, bt)):
+        for j, v in ((7, ev), (8, em), (10, bt), (13, p0), (15, pe)):
             if v is not None: CP.cell(rr, j, v).font = BLUE
-        if pe is None: CP.cell(rr, 6, "未取得")
-        CP.cell(rr, 9, nc); CP.cell(rr, 11, "Verified"); CP.cell(rr, 12, S_SA)
-        CP.cell(rr, 14, PX1120[tk]).font = BLUE   # 2026-11-20 收盤（Yahoo Finance；Verified）
-        if tk in PXOLD and pe is not None:
-            c0, src0 = PXOLD[tk]
-            CP.cell(rr, 13, c0).font = BLUE; CP.cell(rr, 15, pe).font = BLUE
-            CP.cell(rr, 6, f"=O{rr}*N{rr}/M{rr}"); CP.cell(rr, 4, "2026-11-20"); CP.cell(rr, 11, "Derived")
-            CP.cell(rr, 16, f"換算：原前瞻 P/E {pe}（資料日 {d}）× 2026-11-20 收盤 {PX1120[tk]:g} ÷ 資料日收盤 {c0:g}（分母 EPS 不變）；資料日收盤出處：{src0}；新收盤：{S_PX}")
-        else:
-            CP.cell(rr, 16, f"報價日未更新（資料日 {d} 的收盤不在 csv 期間 2026-11-09～11-20，無法等比換算；N 欄 2026-11-20 收盤只作對照）")
+        CP.cell(rr, 6, "未取得" if pe is None else f"=O{rr}*N{rr}/M{rr}")
+        CP.cell(rr, 9, nc); CP.cell(rr, 11, "Verified" if pe is None else "Derived"); CP.cell(rr, 12, S_SA)
+        CP.cell(rr, 14, PX1120[tk]).font = BLUE   # 錨點 2026-11-20 收盤；每週換價換成最新收盤
+        CP.cell(rr, 16, f"資料商頁面報價日 {d}：股價 {p0:g}" + ("、無前瞻 P/E，不進中位數" if pe is None else f"、前瞻 P/E {pe}；換算＝頁面前瞻 P/E × 最新收盤 ÷ 頁面股價（EPS 停在頁面日，共識之後的調整未反映）")
+                + ("；頁面股價為盤中報價，統計更新日 12-17" if tk == "6471.T" else ""))
         rr += 1
     # 列號：線性傳動 5–11（前瞻 P/E 5–10 有值，11 五洲新春無），機器人 12–14
-    CP.cell(rr + 1, 1, "上銀（參照）"); CP.cell(rr + 1, 2, "2049.TW"); CP.cell(rr + 1, 4, "2026-10-22"); CP.cell(rr + 1, 6, 28.35).font = BLUE; CP.cell(rr + 1, 7, 21.77).font = BLUE
-    CP.cell(rr + 1, 8, 0.1782).font = BLUE; CP.cell(rr + 1, 10, 1.08).font = BLUE; CP.cell(rr + 1, 11, "Verified"); CP.cell(rr + 1, 12, S_SA + "；分析師 17 家平均目標價 393.65（Interested-party，見 Recon）")
-    CP.cell(rr + 1, 14, "=px"); CP.cell(rr + 1, 16, "報價日未更新（資料日 2026-10-22 的收盤不在 csv 期間，前瞻 P/E 未換算；只用於顯示用比值 relnow）")
+    CP.cell(rr + 1, 1, "上銀（參照）"); CP.cell(rr + 1, 2, "2049.TW"); CP.cell(rr + 1, 4, "=TEXT(px_date,\"yyyy-mm-dd\")"); CP.cell(rr + 1, 6, f"=O{rr + 1}*N{rr + 1}/M{rr + 1}"); CP.cell(rr + 1, 13, 299.0).font = BLUE; CP.cell(rr + 1, 15, 28.35).font = BLUE; CP.cell(rr + 1, 7, 21.77).font = BLUE
+    CP.cell(rr + 1, 8, 0.1782).font = BLUE; CP.cell(rr + 1, 10, 1.08).font = BLUE; CP.cell(rr + 1, 11, "Derived"); CP.cell(rr + 1, 12, S_SA + "；分析師 17 家平均目標價 393.65（Interested-party，見 Recon）")
+    CP.cell(rr + 1, 14, "=px"); CP.cell(rr + 1, 16, "資料商頁面報價日 2026-10-22：股價 299、前瞻 P/E 28.35；換算同上；只用於顯示用比值 relnow")
     CP.cell(rr + 1, 5, f'=IF(px_date-DATEVALUE(D{rr + 1})>4,"逾期","")')
     cells["hw_pe"] = f"Comps!F{rr + 1}"
     CP.cell(rr + 3, 1, "線性傳動中位數（前瞻 P/E）"); CP.cell(rr + 3, 6, "=MEDIAN(F5:F10)")
     CP.cell(rr + 4, 1, "機器人中位數（前瞻 P/E）"); CP.cell(rr + 4, 6, "=MEDIAN(F12:F14)")
-    CP.cell(rr + 5, 1, "註：每組少於 8 家，不做迴歸（原則第 10 節第 7 條）；淨負債 ÷ EBITDA、資本強度：未取得（以淨現金正負代理）。哈默納科前瞻 P/E 84 倍反映人形機器人溢價，使機器人中位數對其敏感")
+    CP.cell(rr + 5, 1, "註：每組少於 8 家，不做迴歸（原則第 10 節第 7 條）；淨負債 ÷ EBITDA、資本強度：未取得（以淨現金正負代理）。哈默納科前瞻 P/E 逾 80 倍反映人形機器人溢價，使機器人中位數對其敏感")
     for col, w in zip("ABCDEFGHIJKLMNOP", [22, 11, 10, 12, 6, 10, 11, 10, 10, 8, 10, 70, 11, 12, 12, 90]): CP.column_dimensions[col].width = w
 
     # ================= Thesis =================
@@ -720,7 +712,7 @@ def build(path, sens=None):
         RC[f"D{rr}"].number_format = "+0.0%;-0.0%" if ("目標價" in a or "單價" in a) else ("0.0%" if pct else "#,##0.00")
     rr = 4 + len(rc) + 1
     RC.cell(rr, 1, "反解（整本重算；原則第 10 節第 4、36 條）").font = BOLD; rr += 1
-    hdr(RC, rr, ["主導變數", "基準值", "支持現價所需值", "升一級（買進）所需值", "降一級（放空）所需值", "說明"]); rr += 1
+    hdr(RC, rr, ["主導變數", "基準值", "支持現價所需值", f"升一級（{(sens or {}).get('rev_lab', {}).get('up', '—')}）所需值", f"降一級（{(sens or {}).get('rev_lab', {}).get('dn', '—')}）所需值", "說明"]); rr += 1
     cells["rev_row"] = rr
     if sens:
         for item in sens["rev"]:
@@ -782,7 +774,7 @@ def build(path, sens=None):
         "實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics 協調檔；自用 AI 讀法（原則第 7 節）不適用；收支模組、融資可行性檢查（第 9、62 條）不適用（淨現金、無新股）",
         "HTML 一頁摘要：v0.1.1 起由 tools/company_html 產生（dist/ 同名 .html；網站不公開本檔目標價，HTML 只列投資建議與上檔空間）；display_check.json（第 51 條）未建，repo README.md 數字由建置腳本從重算後儲存格產生",
         "風險登錄（第 10 條）：中國價格競爭（陸系滑軌、絲杠）— 未建模，觀察陸系同業毛利率；匯率（新台幣升值）— 未建模，基準匯率固定，觀察 USD/TWD；交期過長致客戶轉單（公司自述）— 未建模，觀察交期與訂單能見度；地緣政治與關稅 — 未建模，觀察美國關稅公告",
-        "版本沿革：v0.1.2（2026-12-22）非營業投資改 2026-09-30 帳面、前推年數改讀 val_yrs、補 FY2025 分部利益；v0.1（2026-11-16）首版；v0.1.1（2026-11-23）現價換 2026-11-20 收盤（289.00 → 242.50），同業前瞻 P/E 依收盤比例換算（Fanuc、安川、THK），其餘假設不變",
+        "版本沿革：v0.1.3（2026-12-22）接上每週換價，同業前瞻 P/E 全部改為換算到最新收盤；v0.1.2（2026-12-22）非營業投資改 2026-09-30 帳面、前推年數改讀 val_yrs、補 FY2025 分部利益；v0.1（2026-11-16）首版；v0.1.1（2026-11-23）現價換 2026-11-20 收盤（289.00 → 242.50），同業前瞻 P/E 依收盤比例換算（Fanuc、安川、THK），其餘假設不變",
     ]
     for i, l in enumerate(lines, 2):
         RD.cell(i, 1, l)
@@ -907,7 +899,14 @@ def main():
     grid = dict(prs=PRS, hw=HW, tp=[[res[f"grid{i}{j}.xlsx"]["tp"] for j in range(len(HW))] for i in range(len(PRS))],
                 hs=[[res[f"grid{i}{j}.xlsx"]["hs30"] for j in range(len(HW))] for i in range(len(PRS))])
     px = val("px")
-    targets = dict(px=px, up=px * 1.25, dn=px * 0.75)
+    # 升一級／降一級的界線依現行評等決定（界線：+50%／+25%／−25%／−50%）；最高、最低一級沒有上一級或下一級
+    bands = [("強力放空", None), ("放空", -0.5), ("中立", -0.25), ("買進", 0.25), ("強力買進", 0.5)]   # （評等, 下界）
+    up0 = b0["tp"] / px - 1
+    lv = 4 if up0 > 0.5 else 3 if up0 > 0.25 else 2 if up0 >= -0.25 else 1 if up0 >= -0.5 else 0
+    rev_lab = dict(up=bands[lv + 1][0] if lv < 4 else "已是最高級", dn=bands[lv - 1][0] if lv > 0 else "已是最低級")
+    targets = dict(px=px)
+    if lv < 4: targets["up"] = px * (1 + bands[lv + 1][1])
+    if lv > 0: targets["dn"] = px * (1 + bands[lv][1])
     rev = []
     # 線性外插求解，再整本重算驗證一次
     sol_jobs = {}
@@ -930,10 +929,10 @@ def main():
         item = dict(name=nm_, base=val(k), fmt=fmt, note=note)
         chk = []
         for nm in ("px", "up", "dn"):
-            x = sol_jobs[(k, nm)]
+            x = sol_jobs.get((k, nm))
             item[nm] = x
             if x is not None:
-                chk.append(f"{nm}：重算 {vres[f'sv_{k}_{nm}.xlsx']:.1f} vs 目標 {targets[nm]:.1f}")
+                chk.append(f"{dict(px='支持現價', up='升一級', dn='降一級')[nm]}：重算 {vres[f'sv_{k}_{nm}.xlsx']:.1f} vs 目標 {targets[nm]:.1f}")
         item["note"] = note + "；線性解後整本重算驗證（" + "；".join(chk) + "）" if chk else note
         rev.append(item)
     h = hashlib.sha1(json.dumps([[INv.cell(r, c).value for c in range(1, 7)] for r in range(4, cells["in_last"])], default=str, ensure_ascii=False).encode()).hexdigest()[:8]
@@ -942,7 +941,7 @@ def main():
     row_lo = 10 + next(i for i, c in enumerate(C) if c["keys"] == "prs_sh" and "低" in c["name"])
     row_hi = 10 + next(i for i, c in enumerate(C) if c["keys"] == "prs_sh" and "高" in c["name"])
     C.insert(0, dict(name="基準（本檔）", set="—", keys="—", tp=b0["tp"], dcf=b0["dcf"]))
-    sens = dict(build_id=build_id, fp=fp, tp0=b0["tp"], cases=C, grid=grid, rev=rev, px=px, row_prs_lo=row_lo + 1, row_prs_hi=row_hi + 1)
+    sens = dict(build_id=build_id, fp=fp, tp0=b0["tp"], cases=C, grid=grid, rev=rev, rev_lab=rev_lab, px=px, row_prs_lo=row_lo + 1, row_prs_hi=row_hi + 1)
     os.makedirs(DIST, exist_ok=True)
     fin = os.path.join(TMP, OUT)
     build(fin, sens)
@@ -992,6 +991,7 @@ def write_readme(x, chk):
     L.append("> 亞太掛牌（台股）。網站不公開本檔目標價。本 README 的數字由 `build_hiwin.py` 從重算後的成品儲存格產生，不手寫。")
     L.append("")
     L.append("## 版本紀錄")
+    L.append("- v0.1.3（2026-12-22）：接上每週換價（`px_inputs.json`，`tools/physical_px`），現價由 2026-11-20 的 242.50 元換到最新收盤；同業前瞻 P/E 由混合報價日改為全部換算到最新收盤（資料商頁面重讀，EPS 停在頁面日）。Sens 的同業 P/E 低、高案改連 Comps 頁。")
     L.append(f"- v0.1.2（2026-12-22，Gemini 稽核成立項目）：非營業投資改用 2026-09-30 帳面（公允價值權益工具 2,405.660＋權益法 430.081 百萬元，原 2,616.730）；目標價前推年數改讀 val_yrs；補 FY2025 分部利益與 9M25 攤銷。現價仍為 2026-11-20 收盤。")
     L.append('- v0.1.1（2026-11-23）：現價 289.00（TWSE 2026-11-16 收盤）→ 242.50（Yahoo Finance 日線 2026-11-20 收盤，`physical_ai/data/closes_20261109_20261120.csv`）；股價基準日 2026-11-16 → 2026-11-20。加權目標價 238.32 → 237.38；上檔空間 −17.5% → -2.1%；估值評等 中立 → 中立；投資建議 中立 → 中立。同業前瞻 P/E：Fanuc、安川、THK 依 2026-11-20 收盤等比例換算（Derived，分母 EPS 不變），其餘報價日未更新；機器人 P/E 敏感度低值改連安川列。其他假設不變（rf、β、CRP、匯率逾期照舊）。')
     L.append("- v0.1（2026-11-16）：首版。")
@@ -1005,7 +1005,7 @@ def write_readme(x, chk):
         L.append(f"| {l.split('（')[0]} | {f(g(l, 'C'), fm)} | {f(g(l, 'D'), fm)} | {f(g(l, 'E'), fm)} | {f(g(l, 'F'), fm)} |")
     L.append(f"| 收支關卡（FY2026–FY2030 股東 FCF 扣股利，NT$M） | {f(g('收支關卡（FY2026–FY2030 股東自由現金流扣股利合計；A／B／C）', 'C'), ',.0f')} | {f(g('收支關卡（FY2026–FY2030 股東自由現金流扣股利合計；A／B／C）', 'D'), ',.0f')} | {f(g('收支關卡（FY2026–FY2030 股東自由現金流扣股利合計；A／B／C）', 'E'), ',.0f')} | — |")
     L.append("")
-    L.append(f"現價 {f(iv('px'), '.2f')} 元（Yahoo Finance 日線 2026-11-20 收盤）；加權目標價 {f(tp0, ',.0f')} 元；上檔空間 {f(g('上檔空間（加權目標價 ÷ 現價 − 1；持有期間）'), '+.1%')}；"
+    L.append(f"現價 {f(iv('px'), '.2f')} 元（Yahoo Finance 日線 {g('股價基準日'):%Y-%m-%d} 收盤）；加權目標價 {f(tp0, ',.0f')} 元；上檔空間 {f(g('上檔空間（加權目標價 ÷ 現價 − 1；持有期間）'), '+.1%')}；"
              f"估值評等 {g('估值評等（只看上檔空間）')}；投資建議 {g('投資建議')}。WACC {f(g('WACC'), '.2%')}、ke {f(g('股權成本 ke＝rf＋β ×（ERP＋CRP）'), '.2%')}、β {f(iv('beta'), '.2f')}、g {f(iv('g_tv'), '.2%')}。")
     L.append("")
     L.append("## 命題")
@@ -1021,7 +1021,8 @@ def write_readme(x, chk):
     for row in grid[1:]: L.append("| " + " | ".join(f(x, ',.0f') for x in row) + " |")
     L.append("")
     L.append("## 反解（整本重算）")
-    L.append("| 主導變數 | 基準 | 支持現價所需 | 升一級（買進）所需 | 降一級（放空）所需 |")
+    rh = next(r for r in wb["Recon"].iter_rows(values_only=True) if r[0] == "主導變數")
+    L.append("| 主導變數 | 基準 | 支持現價所需 | " + " | ".join(str(x).replace("所需值", "所需") for x in rh[3:5]) + " |")
     L.append("|---|---|---|---|---|")
     for rw in rv: L.append(f"| {rw[0]} | {f(rw[1], '.1%')} | {f(rw[2], '.1%')} | {f(rw[3], '.1%')} | {f(rw[4], '.1%')} |")
     L.append("")
@@ -1043,7 +1044,7 @@ def write_readme(x, chk):
     L.append("- DCF：rf 1.98%（台灣 10 年期）、ERP 5%＋CRP 0.78%、β 為上銀 5 年 β 與線性傳動同業中位數各自 Blume 調整後中位數、kd＝9M26 付息年化 ÷ 平均借款、g＝MIN(3%, rf)、RONIC＝WACC。Comparable：FY2028 分部淨利 × 同業前瞻 P/E（線性傳動 6 家中位數、機器人 3 家中位數），rel_k＝1.00（未調整：缺 10 年相對倍數）。")
     L.append("")
     L.append("## 限制")
-    L.append("- 同業倍數取自資料商統計頁，各檔資料日期不同（2026-08-24～11-13），多數與股價基準日相差逾 2 個交易日（Comps 頁標「逾期」）；會計口徑未查核。v0.1.1 只有 Fanuc、安川、THK 的前瞻 P/E 依 2026-11-20 收盤等比例換算（資料日收盤可得），NSK、IKO、直得、貝斯特、恒立、五洲新春、哈默納科與上銀參照列報價日未更新（資料日收盤不在 csv 期間，換算方向無法判斷）。")
+    L.append("- 同業前瞻 P/E 取自資料商統計頁（頁面報價日 2026-09-29～12-18），依最新收盤換算到同一天；EPS 停在頁面日，之後的共識調整未反映；會計口徑未查核。")
     L.append("- rf、CRP、匯率沿用其他台股模型 2026-11-04／05 取值（逾期，跨模型一致）。")
     L.append("- 人形出貨 2030／2032、上銀份額、PRS 占比皆為 Assumed；線 2b 無出貨預測，PRS 占比兩來源互相矛盾。")
     L.append("- 分部利益率基準用 9M26（三季）而非最近四季；3Q26 含一次性美國子公司關稅退款（約 +0.6pt 毛利率）與人民幣升值（約 +0.5pt）。")

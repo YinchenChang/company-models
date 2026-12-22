@@ -1,7 +1,7 @@
 {
  "meta": {
-  "version": "v0.8.18",
-  "book": "20261222_實體AI地圖_資料_v0.8.18.xlsx",
+  "version": "v0.8.19",
+  "book": "20261222_實體AI地圖_資料_v0.8.19.xlsx",
   "built": "2026-12-22",
   "close_date": "2026-12-21",
   "price_note": "上市公司用各代號最近一個交易日收盤（最新 2026-12-21；Yahoo Finance 日線，data/prices.csv，每週換價）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。",
@@ -390,20 +390,20 @@
   },
   "2049": {
    "folder": "hiwin",
-   "file": "20261222_上銀個股模型_v0.1.2.html",
-   "xlsx": "20261222_上銀個股模型_v0.1.2.xlsx",
+   "file": "20261222_上銀個股模型_v0.1.3.html",
+   "xlsx": "20261222_上銀個股模型_v0.1.3.xlsx",
    "title": "上銀個股模型",
    "date": "2026-12-22",
-   "ver": "v0.1.2",
-   "url": "models/hiwin/20261222_上銀個股模型_v0.1.2.html",
-   "local": "../../hiwin/dist/20261222_上銀個股模型_v0.1.2.html",
+   "ver": "v0.1.3",
+   "url": "models/hiwin/20261222_上銀個股模型_v0.1.3.html",
+   "local": "../../hiwin/dist/20261222_上銀個股模型_v0.1.3.html",
    "home": "實體 AI 地圖",
    "read": {
     "name": "上銀科技 HIWIN",
     "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.1.1",
-    "px_date": "2026-12-18",
+    "date": "2026-12-22",
+    "model_ver": "v0.1.3",
+    "px_date": "2026-12-21",
     "page": "stocks/hiwin.html",
     "url": "../stocks/hiwin.html",
     "local": "../../../markets/stock_pages/site/hiwin.html"
@@ -3546,9 +3546,9 @@
    "sections": {
     "公司在做什麼": "<ul><li>線性滑軌：讓機台的平台沿直線精準移動的導軌；滾珠螺桿：把馬達旋轉變成直線推力的螺桿，兩者是工具機、半導體設備的基本零件<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>機器人分部：工業機器人、晶圓搬運與醫療機器人，2026 年起在季報單列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 分部（官方）與口徑\" aria-label=\"出處\">ⓘ</sup>。</li><li>人形機器人：開發行星滾柱絲杠（PRS，用螺紋滾柱取代滾珠、承載更大，是人形腿部線性致動器核心），公司稱「可進入量產階段」；另獲美國人形機器人大廠小型滑軌訂單，批量五位數、2027 年初出貨<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx In!H44、H46；Interested-party：中央社、中時新聞網\" aria-label=\"出處\">ⓘ</sup>。</li><li>另有諧波減速機產品線<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位 v0.5「地位依據」\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>線性滑軌</td><td>直線導軌</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Hist!J5、J4；Derived\">60.5%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Hist!J5、J4；Derived\">13,319M</span> ÷ NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Hist!J5、J4；Derived\">21,997M</span>）</td><td>2026 年前三季</td></tr><tr><td>滾珠螺桿</td><td>旋轉變直線的螺桿（含 PRS 歸屬假設）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Hist!J6；Derived\">19.8%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Hist!J6；Derived\">4,365M</span>）</td><td>2026 年前三季</td></tr><tr><td>機器人</td><td>工業、晶圓搬運、醫療機器人</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Hist!J7；Derived\">11.7%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Hist!J7；Derived\">2,585M</span>）</td><td>2026 年前三季</td></tr><tr><td>其他</td><td>其他產品</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Hist!J8；Derived\">7.9%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Hist!J8；Derived\">1,729M</span>）</td><td>2026 年前三季</td></tr></tbody></table></div><ul><li>分部利益率（2026 年前三季）：線性滑軌 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 主要假設\">14.7%</span>、滾珠螺桿 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 主要假設\">19.0%</span>、機器人 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 主要假設\">20.6%</span>、其他 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 主要假設\">12.5%</span>；3Q26 單季營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 命題\">17.8%</span>。</li><li>FY2025 營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Hist!D4、D13、D19\">24,263M</span>、營業利益 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Hist!D4、D13、D19\">1,643M</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Hist!D4、D13、D19\">4.31 元</span>。</li><li>人形子列在模型基準情境下 FY2030 只占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 命題\">3.2%</span>（模型輸出）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>本專案產業地位：行星滾柱絲杠與線性傳動次產業，全體排名第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位 v0.5「地位依據」、地位分數、排名\">11</span>，地位分數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位 v0.5「地位依據」、地位分數、排名\">85</span>；判斷為滾珠絲杠與線性導軌「全球第二梯隊前段」；實體 AI 營收曝險「中」。</li><li>滾珠絲杠與線性導軌的份額：本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 份額!F12\" aria-label=\"出處\">ⓘ</sup>。</li><li>行星滾柱絲杠市場規模（五線歸因，基準單價口徑＝覓途）：2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 下游取數!C12、C13、C17\">2.99 億</span>美元、2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 下游取數!C12、C13、C17\">15.59 億</span>美元；2030 年需求約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 下游取數!C12、C13、C17\">400 萬</span>根，全部來自人形。</li><li>上銀可及市場是非中國整機（基準占出貨 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 主要假設、20261116_上銀個股模型_v0.1.xlsx In!J43\">40%</span>），中國整機以陸系絲杠為主（五洲新春、貝斯特、北特等）。</li><li>現行前瞻 P/E 為線性傳動同業中位數的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 結論\">1.35 倍</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本專案產業地位：行星滾柱絲杠與線性傳動次產業，全體排名第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位 v0.5「地位依據」、地位分數、排名\">11</span>，地位分數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位 v0.5「地位依據」、地位分數、排名\">85</span>；判斷為滾珠絲杠與線性導軌「全球第二梯隊前段」；實體 AI 營收曝險「中」。</li><li>滾珠絲杠與線性導軌的份額：本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 份額!F12\" aria-label=\"出處\">ⓘ</sup>。</li><li>行星滾柱絲杠市場規模（五線歸因，基準單價口徑＝覓途）：2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 下游取數!C12、C13、C17\">2.99 億</span>美元、2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 下游取數!C12、C13、C17\">15.59 億</span>美元；2030 年需求約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_共用零組件單位經濟_v0.1.xlsx 下游取數!C12、C13、C17\">400 萬</span>根，全部來自人形。</li><li>上銀可及市場是非中國整機（基準占出貨 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 主要假設、20261116_上銀個股模型_v0.1.xlsx In!J43\">40%</span>），中國整機以陸系絲杠為主（五洲新春、貝斯特、北特等）。</li><li>現行前瞻 P/E 為線性傳動同業中位數的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 結論\">1.80 倍</span>（2026-12-21 收盤）。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>卓文恒</td><td>2019</td><td>2025 年股東會後續任<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理</td><td>蔡惠卿</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>創辦人、上銀集團總裁</td><td>卓永財</td><td>1989（創辦）</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：FY2025 每股現金股利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx In!H36\">2.0 元</span>；持有大銀微系統股權<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上 In!H69\" aria-label=\"出處\">ⓘ</sup>。其他經營風格：本專案尚未研究。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>THK（6481）</td><td>線性導軌、滾珠絲杠</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Comps!F5、H5\">15.37</span>、EBITDA 率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx Comps!F5、H5\">26.1%</span></td></tr><tr><td>NSK（6471）</td><td>滾珠絲杠</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Comps!F6\">15.35</span></td></tr><tr><td>直得（1597）</td><td>微型滑軌</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Comps!F8\">58.97</span></td></tr><tr><td>Schaeffler、新劍傳動（未上市）</td><td>行星滾柱絲杠</td><td>線 2b 列為兩大供應商<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上 In!H44\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>五洲新春、貝斯特、恒立液壓</td><td>行星滾柱絲杠（中國）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上 In!J43、Comps\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>西方 PRS 廠已有產品，價格可達滾珠螺桿 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 In!H44；Interested-party：公司法說\">10 倍</span>以上。</li><li>PRS 占人形 BOM 的估計互相矛盾：覓途 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md PRS 敏感度\">19%</span> 對 MS 推算 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md PRS 敏感度\">35</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md PRS 敏感度\">69%</span>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>THK（6481）</td><td>線性導軌、滾珠絲杠</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261222_上銀個股模型_v0.1.3.xlsx Comps!F5、H5\">13.51</span>、EBITDA 率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261222_上銀個股模型_v0.1.3.xlsx Comps!F5、H5\">26.1%</span></td></tr><tr><td>NSK（6471）</td><td>滾珠絲杠</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261222_上銀個股模型_v0.1.3.xlsx Comps!F6\">13.06</span></td></tr><tr><td>直得（1597）</td><td>微型滑軌</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261222_上銀個股模型_v0.1.3.xlsx Comps!F8\">53.42</span></td></tr><tr><td>Schaeffler、新劍傳動（未上市）</td><td>行星滾柱絲杠</td><td>線 2b 列為兩大供應商<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上 In!H44\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>五洲新春、貝斯特、恒立液壓</td><td>行星滾柱絲杠（中國）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上 In!J43、Comps\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>西方 PRS 廠已有產品，價格可達滾珠螺桿 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 In!H44；Interested-party：公司法說\">10 倍</span>以上。</li><li>PRS 占人形 BOM 的估計互相矛盾：覓途 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md PRS 敏感度\">19%</span> 對 MS 推算 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md PRS 敏感度\">35</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md PRS 敏感度\">69%</span>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過：上銀季報部門資訊〔經本專案模型擷取〕、網路搜尋股東會年報）。</li><li>公開提及的客戶：法說稱獲「美國人形機器人大廠」小型滑軌訂單，未具名<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx In!H46；Interested-party：中時新聞網 2026-11-11\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "前十大股東": "<ul><li>未找到（查過：網路搜尋「上銀 股東會年報 持股比例占前十名之股東」、Yahoo 股市公司資料頁〔只列董監持股比例〕）。</li></ul>",
     "近期重大事件": "<ul><li>2026-12-07｜11 月營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">29.0 億</span>（月增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">1.82%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">33.0%</span>），<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">1</span>–11 月累計 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">277.5 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">25.89%</span>）｜工業機器人與滾珠螺桿需求回升讀數</li><li>2026-11-11｜法說：公司稱 2027 年營運成長「可能維持雙位數」、機器人比重續升；獲美國人形大廠小型滑軌訂單，2027 年初出貨｜人形從題材轉為具體訂單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx In!H16、H46；Interested-party：中時新聞網\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-10｜第 3 季財報：3Q26 營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：hiwin/README.md 命題、限制\">17.8%</span>，含美國子公司關稅退款與人民幣升值等一次性因素｜利潤率能否維持是估值核心</li><li>2026-11-06｜10 月營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx In!H13；Interested-party：Win 投資\">2,850M</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx In!H13；Interested-party：Win 投資\">35.7%</span>｜工業循環仍在上行</li><li>2026-08-19｜台灣機器人展專訪：行星滾柱絲杠「可進入量產階段」｜PRS 進度的公司說法<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_上銀個股模型_v0.1.xlsx In!H44；Interested-party：中央社\" aria-label=\"出處\">ⓘ</sup></li></ul>",
@@ -3588,9 +3588,9 @@
      "本專案：同上 In!H69"
     ],
     "同業與競爭態勢": [
-     "本專案：20261116_上銀個股模型_v0.1.xlsx Comps!F5、H5",
-     "本專案：同上 Comps!F6",
-     "本專案：同上 Comps!F8",
+     "本專案：20261222_上銀個股模型_v0.1.3.xlsx Comps!F5、H5",
+     "本專案：20261222_上銀個股模型_v0.1.3.xlsx Comps!F6",
+     "本專案：20261222_上銀個股模型_v0.1.3.xlsx Comps!F8",
      "本專案：同上 In!H44",
      "本專案：同上 In!J43、Comps",
      "本專案：同上 In!H44；Interested-party：公司法說",
@@ -11596,7 +11596,7 @@
    "mpd": "2026-12-18",
    "mfile": "physical_ai/tesla/dist/20261222_Tesla個股模型_v0.6.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/tesla/dist/20261222_Tesla個股模型_v0.6.xlsx｜Val!C11）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/tesla/dist/20261222_Tesla個股模型_v0.6.xlsx｜Val!C11）"
   },
   "6324": {
    "map": "實體 AI 地圖",
@@ -11615,7 +11615,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx｜Val!B28）"
   },
   "6268": {
    "map": "實體 AI 地圖",
@@ -11634,7 +11634,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/nabtesco/dist/20261222_Nabtesco個股模型_v0.1.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nabtesco/dist/20261222_Nabtesco個股模型_v0.1.2.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nabtesco/dist/20261222_Nabtesco個股模型_v0.1.2.xlsx｜Val!B9）"
   },
   "2049": {
    "map": "實體 AI 地圖",
@@ -11644,16 +11644,16 @@
    "close": 382.5,
    "close_date": "2026-12-21",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/2049.TW/history/；每週換價 tools/physical_px，2026-12-22 抓取）",
-   "up": -0.38089254536115,
+   "up": -0.386472813547365,
    "vtier": "放空",
    "gate": 9759.41264838792,
-   "gate_src": "physical_ai/hiwin/dist/20261222_上銀個股模型_v0.1.2.xlsx｜Val!C61",
+   "gate_src": "physical_ai/hiwin/dist/20261222_上銀個股模型_v0.1.3.xlsx｜Val!C61",
    "tier": "放空",
-   "mpx": 242.5,
-   "mpd": "2026-11-20",
-   "mfile": "physical_ai/hiwin/dist/20261222_上銀個股模型_v0.1.2.xlsx",
+   "mpx": 382.5,
+   "mpd": "2026-12-21",
+   "mfile": "physical_ai/hiwin/dist/20261222_上銀個股模型_v0.1.3.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hiwin/dist/20261222_上銀個股模型_v0.1.2.xlsx｜Val!C53）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hiwin/dist/20261222_上銀個股模型_v0.1.3.xlsx｜Val!C53）"
   },
   "6954": {
    "map": "實體 AI 地圖",
@@ -11672,7 +11672,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/fanuc/dist/20261222_發那科個股模型_v0.1.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/fanuc/dist/20261222_發那科個股模型_v0.1.2.xlsx｜Val!B24）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/fanuc/dist/20261222_發那科個股模型_v0.1.2.xlsx｜Val!B24）"
   },
   "6506": {
    "map": "實體 AI 地圖",
@@ -11691,7 +11691,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/yaskawa/dist/20261222_安川電機個股模型_v0.1.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/yaskawa/dist/20261222_安川電機個股模型_v0.1.2.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/yaskawa/dist/20261222_安川電機個股模型_v0.1.2.xlsx｜Val!B10）"
   },
   "MBLY": {
    "map": "實體 AI 地圖",
@@ -11710,7 +11710,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/mobileye/dist/20261123_Mobileye個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/mobileye/dist/20261123_Mobileye個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/mobileye/dist/20261123_Mobileye個股模型_v0.1.xlsx｜Val!B9）"
   },
   "9660": {
    "map": "實體 AI 地圖",
@@ -11729,7 +11729,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/horizon/dist/20261123_地平線個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/horizon/dist/20261123_地平線個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/horizon/dist/20261123_地平線個股模型_v0.1.xlsx｜Val!B9）"
   },
   "PONY": {
    "map": "實體 AI 地圖",
@@ -11748,7 +11748,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/pony/dist/20261123_小馬智行個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/pony/dist/20261123_小馬智行個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/pony/dist/20261123_小馬智行個股模型_v0.1.xlsx｜Val!B10）"
   },
   "9880": {
    "map": "實體 AI 地圖",
@@ -11758,7 +11758,7 @@
    "close": 78.5,
    "close_date": "2026-12-21",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/9880.HK/history/；每週換價 tools/physical_px，2026-12-22 抓取）",
-   "up": -0.684787719051947,
+   "up": -0.684787719051946,
    "vtier": "強力放空",
    "gate": -4.33696931471816,
    "gate_src": "physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx｜Val!B18",
@@ -11767,7 +11767,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx｜Val!B11）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx｜Val!B11）"
   },
   "UNITREE": {
    "map": "實體 AI 地圖",
@@ -11786,7 +11786,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/unitree/dist/20261123_宇樹個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/unitree/dist/20261123_宇樹個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/unitree/dist/20261123_宇樹個股模型_v0.1.xlsx｜Val!B9）"
   },
   "2590": {
    "map": "實體 AI 地圖",
@@ -11805,7 +11805,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/geekplus/dist/20261123_極智嘉個股模型_v0.1.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/geekplus/dist/20261123_極智嘉個股模型_v0.1.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/geekplus/dist/20261123_極智嘉個股模型_v0.1.1.xlsx｜Val!B9）"
   },
   "SYM": {
    "map": "實體 AI 地圖",
@@ -11815,7 +11815,7 @@
    "close": 34.419998,
    "close_date": "2026-12-21",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/SYM/history/；每週換價 tools/physical_px，2026-12-22 抓取）",
-   "up": -0.598531229037739,
+   "up": -0.598531229037738,
    "vtier": "強力放空",
    "gate": 2.07143401324547,
    "gate_src": "physical_ai/symbotic/dist/20261222_Symbotic個股模型_v0.2.1.xlsx｜Val!B17",
@@ -11824,7 +11824,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/symbotic/dist/20261222_Symbotic個股模型_v0.2.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/symbotic/dist/20261222_Symbotic個股模型_v0.2.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/symbotic/dist/20261222_Symbotic個股模型_v0.2.1.xlsx｜Val!B9）"
   },
   "1316": {
    "map": "實體 AI 地圖",
@@ -11843,7 +11843,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx｜Val!B9）"
   },
   "6481": {
    "map": "實體 AI 地圖",
@@ -11862,7 +11862,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/thk/dist/20261123_THK個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/thk/dist/20261123_THK個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/thk/dist/20261123_THK個股模型_v0.1.xlsx｜Val!B9）"
   },
   "688017": {
    "map": "實體 AI 地圖",
@@ -11881,7 +11881,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/leaderdrive/dist/20261123_綠的諧波個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/leaderdrive/dist/20261123_綠的諧波個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/leaderdrive/dist/20261123_綠的諧波個股模型_v0.1.xlsx｜Val!B28）"
   },
   "6273": {
    "map": "實體 AI 地圖",
@@ -11900,7 +11900,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/smc/dist/20261123_SMC個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/smc/dist/20261123_SMC個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/smc/dist/20261123_SMC個股模型_v0.1.xlsx｜Val!B10）"
   },
   "6861": {
    "map": "實體 AI 地圖",
@@ -11919,7 +11919,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/keyence/dist/20261123_Keyence個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/keyence/dist/20261123_Keyence個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/keyence/dist/20261123_Keyence個股模型_v0.1.xlsx｜Val!B10）"
   },
   "6383": {
    "map": "實體 AI 地圖",
@@ -11938,7 +11938,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/daifuku/dist/20261124_Daifuku大福個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/daifuku/dist/20261124_Daifuku大福個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/daifuku/dist/20261124_Daifuku大福個股模型_v0.1.xlsx｜Val!B9）"
   },
   "003021": {
    "map": "實體 AI 地圖",
@@ -11957,7 +11957,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/zhaowei/dist/20261222_兆威機電個股模型_v0.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/zhaowei/dist/20261222_兆威機電個股模型_v0.2.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/zhaowei/dist/20261222_兆威機電個股模型_v0.2.xlsx｜Val!B28）"
   },
   "WRD": {
    "map": "實體 AI 地圖",
@@ -11976,7 +11976,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/weride/dist/20261124_文遠知行個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/weride/dist/20261124_文遠知行個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/weride/dist/20261124_文遠知行個股模型_v0.1.xlsx｜Val!B10）"
   },
   "6471": {
    "map": "實體 AI 地圖",
@@ -11995,7 +11995,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/nsk/dist/20261124_NSK個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nsk/dist/20261124_NSK個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nsk/dist/20261124_NSK個股模型_v0.1.xlsx｜Val!B9）"
   },
   "NOVT": {
    "map": "實體 AI 地圖",
@@ -12014,7 +12014,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/novanta/dist/20261124_Novanta個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/novanta/dist/20261124_Novanta個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/novanta/dist/20261124_Novanta個股模型_v0.1.xlsx｜Val!B9）"
   },
   "AUTO": {
    "map": "實體 AI 地圖",
@@ -12033,7 +12033,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/autostore/dist/20261124_AutoStore個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/autostore/dist/20261124_AutoStore個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/autostore/dist/20261124_AutoStore個股模型_v0.1.xlsx｜Val!B9）"
   },
   "KGX": {
    "map": "實體 AI 地圖",
@@ -12043,7 +12043,7 @@
    "close": 31.4,
    "close_date": "2026-12-21",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/KGX.DE/history/；每週換價 tools/physical_px，2026-12-22 抓取）",
-   "up": 0.766308856557924,
+   "up": 0.766308856557923,
    "vtier": "強力買進",
    "gate": 1.65610680992799,
    "gate_src": "physical_ai/kion/dist/20261124_KION個股模型_v0.1.xlsx｜Val!B19",
@@ -12052,7 +12052,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/kion/dist/20261124_KION個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/kion/dist/20261124_KION個股模型_v0.1.xlsx｜Val!B11）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/kion/dist/20261124_KION個股模型_v0.1.xlsx｜Val!B11）"
   },
   "300124": {
    "map": "實體 AI 地圖",
@@ -12071,7 +12071,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/inovance/dist/20261124_匯川技術個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/inovance/dist/20261124_匯川技術個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/inovance/dist/20261124_匯川技術個股模型_v0.1.xlsx｜Val!B28）"
   },
   "601100": {
    "map": "實體 AI 地圖",
@@ -12090,7 +12090,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/hengli/dist/20261124_恒立液壓個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hengli/dist/20261124_恒立液壓個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hengli/dist/20261124_恒立液壓個股模型_v0.1.xlsx｜Val!B28）"
   },
   "RRX": {
    "map": "實體 AI 地圖",
@@ -12109,7 +12109,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/regal_rexnord/dist/20261124_RegalRexnord個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/regal_rexnord/dist/20261124_RegalRexnord個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/regal_rexnord/dist/20261124_RegalRexnord個股模型_v0.1.xlsx｜Val!B9）"
   },
   "603501": {
    "map": "實體 AI 地圖",
@@ -12128,7 +12128,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/omnivision/dist/20261124_豪威集團個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/omnivision/dist/20261124_豪威集團個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/omnivision/dist/20261124_豪威集團個股模型_v0.1.xlsx｜Val!B28）"
   },
   "2382.HK": {
    "map": "實體 AI 地圖",
@@ -12147,7 +12147,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx｜Val!B9）"
   },
   "603667": {
    "map": "實體 AI 地圖",
@@ -12166,7 +12166,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/wuzhou/dist/20261124_五洲新春個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/wuzhou/dist/20261124_五洲新春個股模型_v0.1.xlsx｜Val!B29）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/wuzhou/dist/20261124_五洲新春個股模型_v0.1.xlsx｜Val!B29）"
   },
   "603728": {
    "map": "實體 AI 地圖",
@@ -12185,7 +12185,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/moons/dist/20261124_鳴志電器個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/moons/dist/20261124_鳴志電器個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/moons/dist/20261124_鳴志電器個股模型_v0.1.xlsx｜Val!B28）"
   },
   "002050": {
    "map": "實體 AI 地圖",
@@ -12204,7 +12204,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/sanhua/dist/20261124_三花智控個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/sanhua/dist/20261124_三花智控個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/sanhua/dist/20261124_三花智控個股模型_v0.1.xlsx｜Val!B28）"
   },
   "601689": {
    "map": "實體 AI 地圖",
@@ -12223,7 +12223,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/tuopu/dist/20261124_拓普集團個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/tuopu/dist/20261124_拓普集團個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/tuopu/dist/20261124_拓普集團個股模型_v0.1.xlsx｜Val!B28）"
   },
   "002747": {
    "map": "實體 AI 地圖",
@@ -12242,7 +12242,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/estun/dist/20261222_埃斯頓個股模型_v0.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/estun/dist/20261222_埃斯頓個股模型_v0.2.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/estun/dist/20261222_埃斯頓個股模型_v0.2.xlsx｜Val!B28）"
   },
   "2498": {
    "map": "實體 AI 地圖",
@@ -12261,7 +12261,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/robosense/dist/20261124_速騰聚創個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/robosense/dist/20261124_速騰聚創個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/robosense/dist/20261124_速騰聚創個股模型_v0.1.xlsx｜Val!B9）"
   },
   "HSAI": {
    "map": "實體 AI 地圖",
@@ -12280,7 +12280,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/hesai/dist/20261124_禾賽個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hesai/dist/20261124_禾賽個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hesai/dist/20261124_禾賽個股模型_v0.1.xlsx｜Val!B10）"
   },
   "SHA0": {
    "map": "實體 AI 地圖",
@@ -12299,7 +12299,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/schaeffler/dist/20261124_舍弗勒個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/schaeffler/dist/20261124_舍弗勒個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/schaeffler/dist/20261124_舍弗勒個股模型_v0.1.xlsx｜Val!B9）"
   },
   "6594": {
    "map": "實體 AI 地圖",
@@ -12318,7 +12318,7 @@
    "mpd": "2026-12-18",
    "mfile": "physical_ai/nidec/dist/20261219_Nidec個股模型_v0.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nidec/dist/20261219_Nidec個股模型_v0.2.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nidec/dist/20261219_Nidec個股模型_v0.2.xlsx｜Val!B9）"
   },
   "688322": {
    "map": "實體 AI 地圖",
@@ -12337,7 +12337,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/orbbec/dist/20261124_奧比中光個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/orbbec/dist/20261124_奧比中光個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/orbbec/dist/20261124_奧比中光個股模型_v0.1.xlsx｜Val!B28）"
   },
   "002472": {
    "map": "實體 AI 地圖",
@@ -12356,7 +12356,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/shuanghuan/dist/20261124_雙環傳動個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/shuanghuan/dist/20261124_雙環傳動個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/shuanghuan/dist/20261124_雙環傳動個股模型_v0.1.xlsx｜Val!B28）"
   },
   "9868": {
    "map": "實體 AI 地圖",
@@ -12375,7 +12375,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/xpeng/dist/20261129_小鵬汽車個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/xpeng/dist/20261129_小鵬汽車個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/xpeng/dist/20261129_小鵬汽車個股模型_v0.1.xlsx｜Val!B9）"
   },
   "2015": {
    "map": "實體 AI 地圖",
@@ -12385,7 +12385,7 @@
    "close": 46.900002,
    "close_date": "2026-12-21",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/2015.HK/history/；每週換價 tools/physical_px，2026-12-22 抓取）",
-   "up": 0.491880886687967,
+   "up": 0.491880886687966,
    "vtier": "買進",
    "gate": -1061.56911438597,
    "gate_src": "physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx｜Val!B17",
@@ -12394,7 +12394,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx｜Val!B9）"
   },
   "011070": {
    "map": "實體 AI 地圖",
@@ -12413,7 +12413,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/lg_innotek/dist/20261129_LG Innotek個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/lg_innotek/dist/20261129_LG Innotek個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/lg_innotek/dist/20261129_LG Innotek個股模型_v0.1.xlsx｜Val!B9）"
   },
   "277810": {
    "map": "實體 AI 地圖",
@@ -12432,7 +12432,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/rainbow_robotics/dist/20261129_RainbowRobotics個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/rainbow_robotics/dist/20261129_RainbowRobotics個股模型_v0.1.xlsx｜Val!B11）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/rainbow_robotics/dist/20261129_RainbowRobotics個股模型_v0.1.xlsx｜Val!B11）"
   },
   "3665": {
    "map": "實體 AI 地圖",
@@ -12451,7 +12451,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/bizlink/dist/20261129_貿聯個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/bizlink/dist/20261129_貿聯個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/bizlink/dist/20261129_貿聯個股模型_v0.1.xlsx｜Val!B9）"
   },
   "603596": {
    "map": "實體 AI 地圖",
@@ -12470,7 +12470,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/bethel/dist/20261129_伯特利個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/bethel/dist/20261129_伯特利個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/bethel/dist/20261129_伯特利個股模型_v0.1.xlsx｜Val!B28）"
   },
   "603662": {
    "map": "實體 AI 地圖",
@@ -12489,7 +12489,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/keli/dist/20261129_柯力傳感個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/keli/dist/20261129_柯力傳感個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/keli/dist/20261129_柯力傳感個股模型_v0.1.xlsx｜Val!B28）"
   },
   "6474": {
    "map": "實體 AI 地圖",
@@ -12508,7 +12508,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/nachi/dist/20261129_不二越個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nachi/dist/20261129_不二越個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/nachi/dist/20261129_不二越個股模型_v0.1.xlsx｜Val!B9）"
   },
   "4585": {
    "map": "實體 AI 地圖",
@@ -12527,7 +12527,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx｜Val!C52）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx｜Val!C52）"
   },
   "454910": {
    "map": "實體 AI 地圖",
@@ -12546,7 +12546,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/doosan_robotics/dist/20261129_DoosanRobotics個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/doosan_robotics/dist/20261129_DoosanRobotics個股模型_v0.1.xlsx｜Val!B11）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/doosan_robotics/dist/20261129_DoosanRobotics個股模型_v0.1.xlsx｜Val!B11）"
   },
   "2432": {
    "map": "實體 AI 地圖",
@@ -12565,7 +12565,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/dobot/dist/20261129_越疆個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/dobot/dist/20261129_越疆個股模型_v0.1.xlsx｜Val!B11）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/dobot/dist/20261129_越疆個股模型_v0.1.xlsx｜Val!B11）"
   },
   "2464": {
    "map": "實體 AI 地圖",
@@ -12584,7 +12584,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/mirle/dist/20261129_盟立個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/mirle/dist/20261129_盟立個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/mirle/dist/20261129_盟立個股模型_v0.1.xlsx｜Val!B9）"
   },
   "4576": {
    "map": "實體 AI 地圖",
@@ -12603,7 +12603,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/hiwin_mikro/dist/20261129_大銀微系統個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hiwin_mikro/dist/20261129_大銀微系統個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hiwin_mikro/dist/20261129_大銀微系統個股模型_v0.1.xlsx｜Val!B9）"
   },
   "1504": {
    "map": "實體 AI 地圖",
@@ -12622,7 +12622,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/teco/dist/20261129_東元電機個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/teco/dist/20261129_東元電機個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/teco/dist/20261129_東元電機個股模型_v0.1.xlsx｜Val!B9）"
   },
   "012330": {
    "map": "實體 AI 地圖",
@@ -12641,7 +12641,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/hyundai_mobis/dist/20261129_Hyundai Mobis個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hyundai_mobis/dist/20261129_Hyundai Mobis個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hyundai_mobis/dist/20261129_Hyundai Mobis個股模型_v0.1.xlsx｜Val!B9）"
   },
   "7012": {
    "map": "實體 AI 地圖",
@@ -12660,7 +12660,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/khi/dist/20261129_川崎重工個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/khi/dist/20261129_川崎重工個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/khi/dist/20261129_川崎重工個股模型_v0.1.xlsx｜Val!B9）"
   },
   "006400": {
    "map": "實體 AI 地圖",
@@ -12679,7 +12679,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/samsung_sdi/dist/20261129_Samsung SDI個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/samsung_sdi/dist/20261129_Samsung SDI個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/samsung_sdi/dist/20261129_Samsung SDI個股模型_v0.1.xlsx｜Val!B10）"
   },
   "373220": {
    "map": "實體 AI 地圖",
@@ -12698,7 +12698,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/lges/dist/20261129_LG Energy Solution個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/lges/dist/20261129_LG Energy Solution個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/lges/dist/20261129_LG Energy Solution個股模型_v0.1.xlsx｜Val!B10）"
   },
   "OCDO": {
    "map": "實體 AI 地圖",
@@ -12717,7 +12717,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/ocado/dist/20261129_Ocado個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/ocado/dist/20261129_Ocado個股模型_v0.1.xlsx｜Val!B13）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/ocado/dist/20261129_Ocado個股模型_v0.1.xlsx｜Val!B13）"
   },
   "OUST": {
    "map": "實體 AI 地圖",
@@ -12736,7 +12736,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/ouster/dist/20261129_Ouster個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/ouster/dist/20261129_Ouster個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/ouster/dist/20261129_Ouster個股模型_v0.1.xlsx｜Val!B9）"
   },
   "3008": {
    "map": "實體 AI 地圖",
@@ -12755,7 +12755,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/largan/dist/20261129_大立光個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/largan/dist/20261129_大立光個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/largan/dist/20261129_大立光個股模型_v0.1.xlsx｜Val!B9）"
   },
   "3406": {
    "map": "實體 AI 地圖",
@@ -12774,7 +12774,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/gseo/dist/20261129_玉晶光個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/gseo/dist/20261129_玉晶光個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/gseo/dist/20261129_玉晶光個股模型_v0.1.xlsx｜Val!B9）"
   },
   "1536": {
    "map": "實體 AI 地圖",
@@ -12793,7 +12793,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/hota/dist/20261129_和大個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hota/dist/20261129_和大個股模型_v0.1.xlsx｜Val!B11）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hota/dist/20261129_和大個股模型_v0.1.xlsx｜Val!B11）"
   },
   "1597": {
    "map": "實體 AI 地圖",
@@ -12812,7 +12812,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/chieftek/dist/20261129_直得個股模型_v0.1.xlsx",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/chieftek/dist/20261129_直得個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/chieftek/dist/20261129_直得個股模型_v0.1.xlsx｜Val!B9）"
   },
   "002896": {
    "map": "實體 AI 地圖",
@@ -12831,7 +12831,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/zhongda/dist/20261129_中大力德個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/zhongda/dist/20261129_中大力德個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/zhongda/dist/20261129_中大力德個股模型_v0.1.xlsx｜Val!B28）"
   },
   "603009": {
    "map": "實體 AI 地圖",
@@ -12850,7 +12850,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/beite/dist/20261222_北特科技個股模型_v0.2.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/beite/dist/20261222_北特科技個股模型_v0.2.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/beite/dist/20261222_北特科技個股模型_v0.2.xlsx｜Val!B28）"
   },
   "300580": {
    "map": "實體 AI 地圖",
@@ -12869,7 +12869,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/bester/dist/20261129_貝斯特個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/bester/dist/20261129_貝斯特個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/bester/dist/20261129_貝斯特個股模型_v0.1.xlsx｜Val!B28）"
   },
   "300007": {
    "map": "實體 AI 地圖",
@@ -12888,7 +12888,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/hanwei/dist/20261129_漢威科技個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hanwei/dist/20261129_漢威科技個股模型_v0.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hanwei/dist/20261129_漢威科技個股模型_v0.1.xlsx｜Val!B28）"
   },
   "6758": {
    "map": "實體 AI 地圖",
@@ -12907,7 +12907,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/sony/dist/20261207_Sony個股模型_v0.1.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/sony/dist/20261207_Sony個股模型_v0.1.1.xlsx｜Val!B26）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/sony/dist/20261207_Sony個股模型_v0.1.1.xlsx｜Val!B26）"
   },
   "BIDU": {
    "map": "實體 AI 地圖",
@@ -12926,7 +12926,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/baidu/dist/20261207_百度個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/baidu/dist/20261207_百度個股模型_v0.1.xlsx｜Val!B18）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/baidu/dist/20261207_百度個股模型_v0.1.xlsx｜Val!B18）"
   },
   "1211": {
    "map": "實體 AI 地圖",
@@ -12945,7 +12945,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/byd/dist/20261207_比亞迪個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/byd/dist/20261207_比亞迪個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/byd/dist/20261207_比亞迪個股模型_v0.1.xlsx｜Val!B9）"
   },
   "005380": {
    "map": "實體 AI 地圖",
@@ -12964,7 +12964,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/hyundai_motor/dist/20261207_現代汽車個股模型_v0.1.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hyundai_motor/dist/20261207_現代汽車個股模型_v0.1.1.xlsx｜Val!B15）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/hyundai_motor/dist/20261207_現代汽車個股模型_v0.1.1.xlsx｜Val!B15）"
   },
   "300750": {
    "map": "實體 AI 地圖",
@@ -12983,7 +12983,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/catl/dist/20261207_寧德時代個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/catl/dist/20261207_寧德時代個股模型_v0.1.xlsx｜Val!B10）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/catl/dist/20261207_寧德時代個股模型_v0.1.xlsx｜Val!B10）"
   },
   "000333": {
    "map": "實體 AI 地圖",
@@ -13002,7 +13002,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/midea/dist/20261207_美的集團個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/midea/dist/20261207_美的集團個股模型_v0.1.xlsx｜Val!B19）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/midea/dist/20261207_美的集團個股模型_v0.1.xlsx｜Val!B19）"
   },
   "6902": {
    "map": "實體 AI 地圖",
@@ -13021,7 +13021,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/denso/dist/20261207_電裝個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/denso/dist/20261207_電裝個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/denso/dist/20261207_電裝個股模型_v0.1.xlsx｜Val!B9）"
   },
   "1810": {
    "map": "實體 AI 地圖",
@@ -13040,7 +13040,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/xiaomi/dist/20261207_小米集團個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/xiaomi/dist/20261207_小米集團個股模型_v0.1.xlsx｜Val!B18）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/xiaomi/dist/20261207_小米集團個股模型_v0.1.xlsx｜Val!B18）"
   },
   "002475": {
    "map": "實體 AI 地圖",
@@ -13059,7 +13059,7 @@
    "mpd": "2026-12-21",
    "mfile": "physical_ai/luxshare/dist/20261207_立訊精密個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/luxshare/dist/20261207_立訊精密個股模型_v0.1.xlsx｜Val!B21）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/luxshare/dist/20261207_立訊精密個股模型_v0.1.xlsx｜Val!B21）"
   },
   "6752": {
    "map": "實體 AI 地圖",
@@ -13078,7 +13078,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/panasonic/dist/20261219_Panasonic個股模型_v0.1.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/panasonic/dist/20261219_Panasonic個股模型_v0.1.1.xlsx｜Val!B28）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/panasonic/dist/20261219_Panasonic個股模型_v0.1.1.xlsx｜Val!B28）"
   },
   "UBER": {
    "map": "實體 AI 地圖",
@@ -13097,7 +13097,7 @@
    "mpd": "2026-11-20",
    "mfile": "physical_ai/uber/dist/20261207_Uber個股模型_v0.1.xlsx",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/uber/dist/20261207_Uber個股模型_v0.1.xlsx｜Val!B9）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：physical_ai/uber/dist/20261207_Uber個股模型_v0.1.xlsx｜Val!B9）"
   },
   "NVDA-C": {
    "map": "AI 算力地圖（跨圖）",
@@ -13116,7 +13116,7 @@
    "mpd": null,
    "mfile": "20261125_NVIDIA個股模型_v0.3.16.html",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx Val!B40）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx Val!B40）"
   },
   "2330": {
    "map": "AI 算力地圖（跨圖）",
@@ -13135,7 +13135,7 @@
    "mpd": null,
    "mfile": "20261121_台積電個股模型_v0.5.7.html",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → tsmc/dist/20261121_台積電個股模型_v0.5.7.xlsx Val!B94）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → tsmc/dist/20261121_台積電個股模型_v0.5.7.xlsx Val!B94）"
   },
   "AMZN": {
    "map": "AI 算力地圖（跨圖）",
@@ -13154,7 +13154,7 @@
    "mpd": null,
    "mfile": "20261206_Amazon個股模型_v0.3.11.html",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx Val!B19）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx Val!B19）"
   },
   "TER": {
    "map": "AI 算力地圖（跨圖）",
@@ -13173,7 +13173,7 @@
    "mpd": null,
    "mfile": "20261121_泰瑞達個股模型_v0.4.7.html",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → ter/dist/20261121_泰瑞達個股模型_v0.4.7.xlsx Val!B126）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → ter/dist/20261121_泰瑞達個股模型_v0.4.7.xlsx Val!B126）"
   },
   "2308": {
    "map": "AI 算力地圖（跨圖）",
@@ -13192,7 +13192,7 @@
    "mpd": null,
    "mfile": "20261121_台達電個股模型_v0.5.9.html",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → delta/dist/20261121_台達電個股模型_v0.5.9.xlsx Val!B119）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → delta/dist/20261121_台達電個股模型_v0.5.9.xlsx Val!B119）"
   },
   "2317": {
    "map": "AI 算力地圖（跨圖）",
@@ -13211,7 +13211,7 @@
    "mpd": null,
    "mfile": "20261121_鴻海個股模型_v0.4.9.html",
    "tw": true,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → foxconn/dist/20261121_鴻海個股模型_v0.4.9.xlsx Val!B120）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → foxconn/dist/20261121_鴻海個股模型_v0.4.9.xlsx Val!B120）"
   },
   "QCOM": {
    "map": "AI 算力地圖（跨圖）",
@@ -13230,7 +13230,7 @@
    "mpd": null,
    "mfile": "20261222_Qualcomm個股模型_v0.1.1.html",
    "tw": false,
-   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.18.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx Val!B56）"
+   "up_src": "資料活頁簿 20261222_實體AI地圖_資料_v0.8.19.xlsx｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.90 data.json → qualcomm/dist/20261222_Qualcomm個股模型_v0.1.1.xlsx Val!B56）"
   }
  },
  "segvals": {

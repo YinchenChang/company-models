@@ -1,0 +1,189 @@
+{
+ "folder": "physical_ai/hiwin",
+ "own_symbol": "2049.TW",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "2049.TW",
+   "anchor": 242.5,
+   "anchor_close": 242.5
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "2049.TW",
+   "anchor": 242.5,
+   "anchor_close": 242.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "2049.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H6",
+   "kind": "note",
+   "symbol": "2049.TW",
+   "anchor": 242.5,
+   "anchor_close": 242.5
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N5",
+   "kind": "value",
+   "symbol": "6481.T",
+   "anchor": 4249,
+   "anchor_close": 4249.0
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6481.T"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N6",
+   "kind": "value",
+   "symbol": "6471.T",
+   "anchor": 892.5,
+   "anchor_close": 892.5
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D6",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6471.T"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N7",
+   "kind": "value",
+   "symbol": "6480.T",
+   "anchor": 1155,
+   "anchor_close": 1155.0
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D7",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6480.T"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N8",
+   "kind": "value",
+   "symbol": "1597.TW",
+   "anchor": 85.699997,
+   "anchor_close": 85.699997
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D8",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "1597.TW"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N9",
+   "kind": "value",
+   "symbol": "300580.SZ",
+   "anchor": 14,
+   "anchor_close": 14.0
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D9",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300580.SZ"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N10",
+   "kind": "value",
+   "symbol": "601100.SS",
+   "anchor": 88.82,
+   "anchor_close": 88.82
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D10",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "601100.SS"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N11",
+   "kind": "value",
+   "symbol": "603667.SS",
+   "anchor": 41.599998,
+   "anchor_close": 41.599998
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D11",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "603667.SS"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N12",
+   "kind": "value",
+   "symbol": "6954.T",
+   "anchor": 5047,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D12",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6954.T"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N13",
+   "kind": "value",
+   "symbol": "6506.T",
+   "anchor": 3180,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D13",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6506.T"
+  },
+  {
+   "sheet": "Comps",
+   "cell": "N14",
+   "kind": "value",
+   "symbol": "6324.T",
+   "anchor": 3722,
+   "anchor_close": 3722.0
+  },
+  {
+   "sheet": "Comps",
+   "cell": "D14",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6324.T"
+  }
+ ]
+}
