@@ -1489,5 +1489,19 @@
   "label": "NRI FY2026 員工數",
   "value": 16894.0,
   "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "頁首",
+  "label": "Adoptonomics 模型版本與日期",
+  "value": "v0.4｜2026-12-06",
+  "source": "20261206_Adoptonomics_v0.4.xlsx"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "頁首",
+  "label": "本頁最後更新",
+  "value": "2026-12-22",
+  "source": "lib.UPDATED"
  }
 ]

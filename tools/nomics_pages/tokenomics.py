@@ -203,7 +203,7 @@ navs = [("c1", "圖1 產出"), ("c2", "圖2 單位成本"), ("c3", "圖3 漏斗"
 foot = f"資料：Tokenomics {VER}（名稱快照擷取日 {D['source']['extractedAt']}）。本頁所有數字由程式自快照讀出或換算，未手寫。只呈現模型基準值與輸入區間，不含個股情境。"
 order = ["c1", "c2", "c3", "c4", "c5", "t1", "t2", "t3", "t4", "t5"]
 cards.sort(key=lambda s: order.index(s.split('id="')[1].split('"')[0]))
-out = page("Tokenomics｜一 GW 算力的產出、成本與營收", f"第 0 層：物理與單位經濟。版本 {VER}。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs)
+out = page("Tokenomics｜一 GW 算力的產出、成本與營收", "第 0 層：物理與單位經濟。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs, meta_line(P, [("Tokenomics", D["source"]["file"])]))
 open(sys.argv[1], "w").write(out)
 write_ledger(sys.argv[2])
 print("ok", len(LEDGER))
