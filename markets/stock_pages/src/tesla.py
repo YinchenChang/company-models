@@ -334,7 +334,7 @@ assert all(x == "OK" for x in share_ok)
 rt_ps = calc('表6', 'Robotaxi 價值下修折合每股（12 個月後）', (orig_rt - rt_now) * 1000 / shares * (1 + sotp_r), '（Recon!C8 − B8）× 1000 ÷ SOTP!D20 ×（1＋In!E114）')
 d7 = N('表6', '原始檔目標價 對 本版基準分部加總 的差', 'Recon', 'D7'); opt_ps = N('表6', 'Optimus 分部價值每股（基準）', 'Recon', 'B19')
 rt_tp = calc('表6', 'Robotaxi 價值若回到原始檔水準的加權目標價（線性近似）', tp + rt_ps * (1 - w_dcf), 'Val!C11 ＋ 每股差 ×（1 − In!E156）')
-assert rating(rt_tp / px - 1) == '放空'
+assert rating(rt_tp / px - 1) in ('放空', '強力放空')
 rec_rows = [
     ["加權目標價 對 市場共識", f"{fmt(tp, 1)} 美元", f"{fmt(tp_cons, 1)} 美元", f"共識是模型的 {fmt(tp_cons / tp, 1)} 倍。推論：市場對 Robotaxi、Optimus 給的價值遠高於模型；模型沒有共識的分部拆解可以驗證"],
     ["加權目標價 對 原始分析檔", f"{fmt(tp, 1)} 美元", f"{fmt(orig_tp, 1)} 美元", "差異來自加入現金流折現、Robotaxi 改讀分部模型、加入 Optimus"],
@@ -368,7 +368,7 @@ inval = box("什麼情況會推翻「強力放空」（可觀察）", [
     f"<b>評等升一級的門檻</b>：目標價達到 {fmt(tp_upg, 0)} 美元，或股價跌破約 {fmt(tp / 0.5, 0)} 美元。模型內沒有一個單項案例做得到前者。",
     "<b>模型自己列的失效條件</b>：2027 年 Tesla 揭露每車每日付費英里超過 100、且無安全員的城市達 10 個以上（代表 Robotaxi 成本應下修）；Optimus 2027 年底沒有開始對外交付；非 FSD 的汽車毛利率連兩季低於 15%；2027 年資本支出指引高於 350 億美元。",
     "<b>下一個檢驗點</b>：2026 年第四季法說（推論：依往年時程約在 2027 年 1 月下旬）的 2027 年資本支出指引、Robotaxi 車隊與付費趟數、FSD 訂閱數；歐盟對 FSD 的表決結果（2026 年 12 月）。",
-    f"<b>最該檢查模型的地方</b>：共識目標價是模型的 {fmt(tp_cons / tp, 1)} 倍。Robotaxi 基準情境價值接近零，是與原始分析檔最大的單項差異。推論（線性近似，三個情境各加原始檔的 {fmt(orig_rt, 0)} 十億美元）：加權目標價約 {fmt(rt_tp, 0)} 美元（{spct(U(rt_tp), 0)}），評等會由{rate}升一級到{rating(U(rt_tp))}，仍比現價低很多；上檔 {spct(up)} 之中，現金流折現那一半就占 {spct(att_dcf)}。",
+    f"<b>最該檢查模型的地方</b>：共識目標價是模型的 {fmt(tp_cons / tp, 1)} 倍。Robotaxi 基準情境價值接近零，是與原始分析檔最大的單項差異。推論（線性近似，三個情境各加原始檔的 {fmt(orig_rt, 0)} 十億美元）：加權目標價約 {fmt(rt_tp, 0)} 美元（{spct(U(rt_tp), 0)}），{('評等會由' + rate + '升一級到' + rating(U(rt_tp))) if rating(U(rt_tp)) != rate else ('評等仍是' + rate)}，仍比現價低很多；上檔 {spct(up)} 之中，現金流折現那一半就占 {spct(att_dcf)}。",
 ])
 pend = box("待判斷或可能要改模型輸入的地方（先列出；本頁沒有改模型）", [
     f"<b>兩個方法的權重。</b>現金流折現 {fmt(tp_dcf, 0)} 美元、分部加總 {fmt(tp_sotp, 0)} 美元，各半是假設。兩法對 2035 年後成長的假設相反。預設：維持各半；評等在 30%～70% 之間都不變。",

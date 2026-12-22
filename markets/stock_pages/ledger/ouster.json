@@ -2,36 +2,36 @@
  {
   "page": "Ouster",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 26.37,
-  "source": "Yahoo Finance 日線 OUST（physical_ai/map/data/prices.csv，每週換價 2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-21）",
+  "value": 30.75,
+  "source": "Yahoo Finance 日線 OUST（physical_ai/map/data/prices.csv，每週換價 2026-12-22 抓取）"
  },
  {
   "page": "Ouster",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Val!B9"
  },
  {
   "page": "Ouster",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 9.49049186046563,
+  "value": 9.48001599564627,
   "source": "Val!B10"
  },
  {
   "page": "Ouster",
   "fig": "估值",
   "label": "同業比較目標價（EV ÷ 營收）",
-  "value": 11.202036129731,
+  "value": 13.9423525126794,
   "source": "Val!B11"
  },
  {
   "page": "Ouster",
   "fig": "橫幅",
-  "label": "模型現價（2026-11-20）",
-  "value": 23.799999,
+  "label": "模型現價（2026-12-21）",
+  "value": 30.75,
   "source": "Val!B13"
  },
  {
@@ -59,35 +59,35 @@
   "page": "Ouster",
   "fig": "橫幅",
   "label": "上檔空間（收盤）",
-  "value": -0.6076502087562268,
+  "value": -0.6191484795394211,
   "source": "本頁計算：加權目標價 ÷ 收盤 − 1"
  },
  {
   "page": "Ouster",
   "fig": "橫幅",
   "label": "距放空邊界（百分點，收盤）",
-  "value": 10.765020875622678,
+  "value": 11.91484795394211,
   "source": "本頁計算：（−50% − 上檔空間）× 100"
  },
  {
   "page": "Ouster",
   "fig": "橫幅",
   "label": "升一級（放空）所需加權目標價（收盤）",
-  "value": 13.185,
+  "value": 15.375,
   "source": "本頁計算：收盤 × 0.5"
  },
  {
   "page": "Ouster",
   "fig": "表2",
   "label": "情境現金流折現 樂觀（A）",
-  "value": 32.3122096795493,
+  "value": 32.2678224040051,
   "source": "Val!B4"
  },
  {
   "page": "Ouster",
   "fig": "表2",
   "label": "情境現金流折現 基準（B）",
-  "value": 2.8248788811566,
+  "value": 2.82612078929,
   "source": "Val!C4"
  },
  {
@@ -101,42 +101,42 @@
   "page": "Ouster",
   "fig": "表2",
   "label": "情境同業比較 樂觀（A）",
-  "value": 12.3106939282856,
+  "value": 15.5724604606977,
   "source": "Val!B6"
  },
  {
   "page": "Ouster",
   "fig": "表2",
   "label": "情境同業比較 基準（B）",
-  "value": 11.2351573079488,
+  "value": 13.9910520265699,
   "source": "Val!C6"
  },
  {
   "page": "Ouster",
   "fig": "表2",
   "label": "情境同業比較 保守（C）",
-  "value": 10.027135974741,
+  "value": 12.2148455368801,
   "source": "Val!D6"
  },
  {
   "page": "Ouster",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 22.3114518039175,
+  "value": 23.9201414323514,
   "source": "Val!B7"
  },
  {
   "page": "Ouster",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 7.0300180945527,
+  "value": 8.40858640792994,
   "source": "Val!C7"
  },
  {
   "page": "Ouster",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 5.01356798737049,
+  "value": 6.10742276844005,
   "source": "Val!D7"
  },
  {
@@ -178,35 +178,35 @@
   "page": "Ouster",
   "fig": "估值",
   "label": "折現率／股權成本／永續成長／RONIC",
-  "value": "14.79%／14.87%／3.00%／14.79%",
+  "value": "14.81%／14.87%／3.00%／14.81%",
   "source": "Val!B31"
  },
  {
   "page": "Ouster",
   "fig": "命題",
   "label": "同業 EV ÷ 營收中位數（4 家）",
-  "value": 1.43024924916518,
+  "value": 2.10295789354582,
   "source": "Val!B33"
  },
  {
   "page": "Ouster",
   "fig": "命題",
-  "label": "現行相對倍數（2026-11-20）",
-  "value": 3.33118283036055,
+  "label": "現行相對倍數（2026-12-21）",
+  "value": 2.42094527724339,
   "source": "Val!B34"
  },
  {
   "page": "Ouster",
   "fig": "命題",
   "label": "加權目標價隱含 EV ÷ FY2027 營收",
-  "value": 1.17314637306073,
+  "value": 1.50632080492813,
   "source": "Val!B37"
  },
  {
   "page": "Ouster",
   "fig": "命題",
   "label": "模型現價隱含 EV ÷ FY2027 營收",
-  "value": 4.45717742687841,
+  "value": 6.15365941494703,
   "source": "Val!B38"
  },
  {
@@ -1270,7 +1270,7 @@
   "page": "Ouster",
   "fig": "對帳",
   "label": "現價隱含的未來 12 個月營收（市值 ÷ Forward PS）",
-  "value": 279.774545410628,
+  "value": 361.473429951691,
   "source": "Recon!C3"
  },
  {
@@ -1305,7 +1305,7 @@
   "page": "Ouster",
   "fig": "表8",
   "label": "Recon 第 3 列 對照",
-  "value": 279.774545410628,
+  "value": 361.473429951691,
   "source": "Recon!C3"
  },
  {
@@ -1396,14 +1396,14 @@
   "page": "Ouster",
   "fig": "表4",
   "label": "目標價＝模型現價所需相對倍數係數",
-  "value": 5.6183563281787,
+  "value": 5.44493741772489,
   "source": "Recon!C19"
  },
  {
   "page": "Ouster",
   "fig": "表4",
   "label": "升一級所需相對倍數係數（模型現價）",
-  "value": 1.53336149394679,
+  "value": 1.85538049833179,
   "source": "Recon!C20"
  },
  {
@@ -1417,112 +1417,112 @@
   "page": "Ouster",
   "fig": "表4",
   "label": "升一級所需營業費用年增平移（模型現價）",
-  "value": -0.0407368193397738,
+  "value": "區間 -0.1～0.04 內無解",
   "source": "Recon!C22"
  },
  {
   "page": "Ouster",
   "fig": "表4",
   "label": "目標價＝模型現價所需 FY2027 出貨年增",
-  "value": 1.05536007749458,
+  "value": 1.17840806035505,
   "source": "Recon!C23"
  },
  {
   "page": "Ouster",
   "fig": "表4",
   "label": "升一級所需 FY2027 出貨年增（模型現價）",
-  "value": 0.603689839906266,
+  "value": 0.713631250546436,
   "source": "Recon!C24"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季營收（情境 B）（低）",
-  "value": 10.295005716918,
+  "value": 11.655314782966,
   "source": "Sens!E8"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季營收（情境 B）（低）",
-  "value": -0.00495427897495981,
+  "value": -0.00477060816261521,
   "source": "Sens!F8"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季營收（情境 B）（高）",
-  "value": 10.3975222732786,
+  "value": 11.7670537253597,
   "source": "Sens!E9"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季營收（情境 B）（高）",
-  "value": 0.00495427897495993,
+  "value": 0.00477060816262376,
   "source": "Sens!F9"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季權利金（低）",
-  "value": 10.4489021249166,
+  "value": 11.8229687137328,
   "source": "Sens!E10"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季權利金（低）",
-  "value": 0.00992030841924452,
+  "value": 0.0095451029668725,
   "source": "Sens!F10"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季權利金（高）",
-  "value": 10.2436258652801,
+  "value": 11.5993997945928,
   "source": "Sens!E11"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季權利金（高）",
-  "value": -0.00992030841923475,
+  "value": -0.0095451029668725,
   "source": "Sens!F11"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：FY2026 相機營收（低）",
-  "value": 10.4062552403983,
+  "value": 11.7729426713705,
   "source": "Sens!E12"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 相機營收（低）",
-  "value": 0.00579834859505057,
+  "value": 0.00527345619942299,
   "source": "Sens!F12"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：FY2026 相機營收（高）",
-  "value": 10.2862727497983,
+  "value": 11.6494258369551,
   "source": "Sens!E13"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 相機營收（高）",
-  "value": -0.00579834859505046,
+  "value": -0.0052734561994231,
   "source": "Sens!F13"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：FY2026 LiDAR 出貨量（低）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E14"
  },
  {
@@ -1536,7 +1536,7 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：FY2026 LiDAR 出貨量（高）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E15"
  },
  {
@@ -1550,7 +1550,7 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季產品毛利率（低）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E16"
  },
  {
@@ -1564,7 +1564,7 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季產品毛利率（高）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E17"
  },
  {
@@ -1578,35 +1578,35 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季營業費用（低）",
-  "value": 10.5141792557657,
+  "value": 11.8789024469949,
   "source": "Sens!E18"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季營業費用（低）",
-  "value": 0.0162295550110605,
+  "value": 0.0143211983683447,
   "source": "Sens!F18"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季營業費用（高）",
-  "value": 10.1778029081561,
+  "value": 11.5429212515791,
   "source": "Sens!E19"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季營業費用（高）",
-  "value": -0.0162823108923192,
+  "value": -0.0143677188345739,
   "source": "Sens!F19"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季業外淨額（低）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E20"
  },
  {
@@ -1620,7 +1620,7 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季業外淨額（高）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E21"
  },
  {
@@ -1634,315 +1634,315 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季自由現金流（低）",
-  "value": 10.180514857684,
+  "value": 11.5454351167485,
   "source": "Sens!E22"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季自由現金流（低）",
-  "value": -0.0160201921672233,
+  "value": -0.0141530637565867,
   "source": "Sens!F22"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：第四季自由現金流（高）",
-  "value": 10.4992631988655,
+  "value": 11.86418345793,
   "source": "Sens!E23"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季自由現金流（高）",
-  "value": 0.0147878696928365,
+  "value": 0.0130643665445547,
   "source": "Sens!F23"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：LiDAR 出貨年增 FY2027（情境 B）（低）",
-  "value": 9.47118336664066,
+  "value": 10.756370493712,
   "source": "Sens!E24"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：LiDAR 出貨年增 FY2027（情境 B）（低）",
-  "value": -0.0845793833283416,
+  "value": -0.0815300775505609,
   "source": "Sens!F24"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：LiDAR 出貨年增 FY2027（情境 B）（高）",
-  "value": 13.6514939937217,
+  "value": 15.0909479374654,
   "source": "Sens!E25"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：LiDAR 出貨年增 FY2027（情境 B）（高）",
-  "value": 0.319461208431305,
+  "value": 0.288592819475216,
   "source": "Sens!F25"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：LiDAR 出貨年增衰減係數（低）",
-  "value": 8.02746237482969,
+  "value": 9.39481834471756,
   "source": "Sens!E26"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：LiDAR 出貨年增衰減係數（低）",
-  "value": -0.224119703630912,
+  "value": -0.197790920130206,
   "source": "Sens!F26"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：LiDAR 出貨年增衰減係數（高）",
-  "value": 15.2316837099667,
+  "value": 16.5880917073062,
   "source": "Sens!E27"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：LiDAR 出貨年增衰減係數（高）",
-  "value": 0.472191673939786,
+  "value": 0.416431621884002,
   "source": "Sens!F27"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：LiDAR ASP 年降幅（情境 B，線 6）（低）",
-  "value": 11.5799433143824,
+  "value": 12.9694812027752,
   "source": "Sens!E28"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：LiDAR ASP 年降幅（情境 B，線 6）（低）",
-  "value": 0.119239110839292,
+  "value": 0.107444039928339,
   "source": "Sens!F28"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：LiDAR ASP 年降幅（情境 B，線 6）（高）",
-  "value": 9.5696855630723,
+  "value": 10.9012025722035,
   "source": "Sens!E29"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：LiDAR ASP 年降幅（情境 B，線 6）（高）",
-  "value": -0.0750588262965178,
+  "value": -0.069163089264127,
   "source": "Sens!F29"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：相機營收年增（情境 B）（低）",
-  "value": 10.026907476239,
+  "value": 11.3807515462361,
   "source": "Sens!E30"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：相機營收年增（情境 B）（低）",
-  "value": -0.0308668442068171,
+  "value": -0.0282151403953231,
   "source": "Sens!F30"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：相機營收年增（情境 B）（高）",
-  "value": 10.8377243335726,
+  "value": 12.2134328011915,
   "source": "Sens!E31"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：相機營收年增（情境 B）（高）",
-  "value": 0.0475012370365899,
+  "value": 0.0428862304723943,
   "source": "Sens!F31"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：相機年增衰減係數（低）",
-  "value": 10.1085930320671,
+  "value": 11.4739144962013,
   "source": "Sens!E32"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：相機年增衰減係數（低）",
-  "value": -0.0229716700776048,
+  "value": -0.02026009947518,
   "source": "Sens!F32"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：相機年增衰減係數（高）",
-  "value": 10.73683432586,
+  "value": 12.1010770579685,
   "source": "Sens!E33"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：相機年增衰減係數（高）",
-  "value": 0.0377498902934179,
+  "value": 0.033292346473595,
   "source": "Sens!F33"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：FY2027 起權利金（低）",
-  "value": 10.0446815471198,
+  "value": 11.3822245616946,
   "source": "Sens!E34"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起權利金（低）",
-  "value": -0.029148922560006,
+  "value": -0.0280893618722864,
   "source": "Sens!F34"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：FY2027 起權利金（高）",
-  "value": 10.6464444282365,
+  "value": 12.0387445428424,
   "source": "Sens!E35"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起權利金（高）",
-  "value": 0.0290134132746289,
+  "value": 0.0279698689364543,
   "source": "Sens!F35"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：產品毛利率（情境 B）（低）",
-  "value": 9.72913903539125,
+  "value": 11.0948458844943,
   "source": "Sens!E36"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：產品毛利率（情境 B）（低）",
-  "value": -0.0596471305970369,
+  "value": -0.052628184843853,
   "source": "Sens!F36"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：產品毛利率（情境 B）（高）",
-  "value": 10.9454715637506,
+  "value": 12.3096360885281,
   "source": "Sens!E37"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：產品毛利率（情境 B）（高）",
-  "value": 0.057915356590184,
+  "value": 0.0511008811216147,
   "source": "Sens!F37"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：產品毛利率平移（三情境）（低）",
-  "value": 9.13507428080088,
+  "value": 10.5016122743309,
   "source": "Sens!E38"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：產品毛利率平移（三情境）（低）",
-  "value": -0.117065417514113,
+  "value": -0.103283489831692,
   "source": "Sens!F38"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：產品毛利率平移（三情境）（高）",
-  "value": 11.5395363183409,
+  "value": 12.9028696986915,
   "source": "Sens!E39"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：產品毛利率平移（三情境）（高）",
-  "value": 0.115333643507254,
+  "value": 0.101756186109454,
   "source": "Sens!F39"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：營業費用年增（情境 B）（低）",
-  "value": 11.1606722135985,
+  "value": 12.5244119588845,
   "source": "Sens!E40"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用年增（情境 B）（低）",
-  "value": 0.0787151979580301,
+  "value": 0.069440262152193,
   "source": "Sens!F40"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：營業費用年增（情境 B）（高）",
-  "value": 9.64004427480919,
+  "value": 11.0046540568403,
   "source": "Sens!E41"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用年增（情境 B）（高）",
-  "value": -0.0682584284166431,
+  "value": -0.0603295262023873,
   "source": "Sens!F41"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：營業費用年增平移（三情境）（低）",
-  "value": 11.8742496200157,
+  "value": 13.2369669914986,
   "source": "Sens!E42"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用年增平移（三情境）（低）",
-  "value": 0.147684770622643,
+  "value": 0.130284239767934,
   "source": "Sens!F42"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：營業費用年增平移（三情境）（高）",
-  "value": 9.09278809168227,
+  "value": 10.4581977002523,
   "source": "Sens!E43"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用年增平移（三情境）（高）",
-  "value": -0.121152514957079,
+  "value": -0.106990593497419,
   "source": "Sens!F43"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：現金收益率（低）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E44"
  },
  {
@@ -1956,7 +1956,7 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：現金收益率（高）",
-  "value": 10.3462639950983,
+  "value": 11.7111842541628,
   "source": "Sens!E45"
  },
  {
@@ -1970,497 +1970,483 @@
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：所得稅率（低）",
-  "value": 10.5348891831769,
+  "value": 11.8997251344099,
   "source": "Sens!E46"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：所得稅率（低）",
-  "value": 0.0182312367215802,
+  "value": 0.0160992156006838,
   "source": "Sens!F46"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：所得稅率（高）",
-  "value": 9.74197763354747,
+  "value": 11.1073225284049,
   "source": "Sens!E47"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：所得稅率（高）",
-  "value": -0.0584062384100308,
+  "value": -0.0515628234218289,
   "source": "Sens!F47"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：評價日股數（高）",
-  "value": 9.80765497257708,
+  "value": 11.1019269508439,
   "source": "Sens!E48"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數（高）",
-  "value": -0.0520583103984582,
+  "value": -0.0520235434859917,
   "source": "Sens!F48"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 10.9580382257876,
+  "value": 12.3227318998496,
   "source": "Sens!E49"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.0591299652685393,
+  "value": 0.0522191122959594,
   "source": "Sens!F49"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 9.89669506291456,
+  "value": 11.2619354730049,
   "source": "Sens!E50"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.043452296635455,
+  "value": -0.0383606620311018,
   "source": "Sens!F50"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 10.7978644701954,
+  "value": 12.1625963061752,
   "source": "Sens!E51"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.0436486518525965,
+  "value": 0.0385453804001028,
   "source": "Sens!F51"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 9.98964249240204,
+  "value": 11.3548047008958,
   "source": "Sens!E52"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.0344686258600412,
+  "value": -0.0304307015868462,
   "source": "Sens!F52"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 10.3228925987227,
+  "value": 11.6878601683239,
   "source": "Sens!E53"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.00225892132528927,
+  "value": -0.00199160779411445,
   "source": "Sens!F53"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 10.369635391474,
+  "value": 11.7345083400018,
   "source": "Sens!E54"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.00225892132529904,
+  "value": 0.00199160779412289,
   "source": "Sens!F54"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 10.5010210834146,
+  "value": 11.8652752333205,
   "source": "Sens!E55"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.0149577749407535,
+  "value": 0.0131575915649116,
   "source": "Sens!F55"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（低）",
-  "value": 10.6822317966683,
+  "value": 12.0462489402057,
   "source": "Sens!E56"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（低）",
-  "value": 0.0324723786024761,
+  "value": 0.0286106578780707,
   "source": "Sens!F56"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（高）",
-  "value": 10.0584912430195,
+  "value": 11.4241431321088,
   "source": "Sens!E57"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（高）",
-  "value": -0.0278141706238249,
+  "value": -0.0245099996571201,
   "source": "Sens!F57"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 10.2067612058751,
+  "value": 11.5717479485282,
   "source": "Sens!E58"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.0134833974166222,
+  "value": -0.0119062515462548,
   "source": "Sens!F58"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 10.5555181789333,
+  "value": 11.9203387126148,
   "source": "Sens!E59"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.0202250961249526,
+  "value": 0.0178593773193907,
   "source": "Sens!F59"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（低）",
-  "value": 10.6252695735449,
+  "value": 11.9900568654321,
   "source": "Sens!E60"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
-  "value": 0.0269667948332639,
+  "value": 0.023812503092518,
   "source": "Sens!F60"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（高）",
-  "value": 9.7882528382052,
+  "value": 11.1534390316243,
   "source": "Sens!E61"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
-  "value": -0.053933589666518,
+  "value": -0.0476250061850275,
   "source": "Sens!F61"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：營運資金增加 ÷ 營收增量（低）",
-  "value": 10.6351845737564,
+  "value": 11.9999838863576,
   "source": "Sens!E62"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（低）",
-  "value": 0.0279251117886592,
+  "value": 0.0246601561317033,
   "source": "Sens!F62"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：營運資金增加 ÷ 營收增量（高）",
-  "value": 10.0573434164403,
+  "value": 11.422384621968,
   "source": "Sens!E63"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（高）",
-  "value": -0.0279251117886494,
+  "value": -0.0246601561317034,
   "source": "Sens!F63"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 10.6885728489514,
+  "value": 12.6036515575695,
   "source": "Sens!E64"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": 0.0330852618892457,
+  "value": 0.0762064095344983,
   "source": "Sens!F64"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 10.0039551412453,
+  "value": 10.8187169507562,
   "source": "Sens!E65"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": -0.033085261889236,
+  "value": -0.07620640953449,
   "source": "Sens!F65"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：同業 EV ÷ 營收倍數（低）",
-  "value": 10.3273836811475,
+  "label": "敏感度：同業 EV ÷ 營收倍數（高）",
+  "value": 16.5617317462114,
   "source": "Sens!E66"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 EV ÷ 營收倍數（低）",
-  "value": -0.00182484363048763,
+  "label": "敏感度相對基準：同業 EV ÷ 營收倍數（高）",
+  "value": 0.414180785373985,
   "source": "Sens!F66"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：同業 EV ÷ 營收倍數（高）",
-  "value": 16.566969678621,
+  "label": "敏感度：相對倍數係數（高）",
+  "value": 17.7972661830973,
   "source": "Sens!E67"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 EV ÷ 營收倍數（高）",
-  "value": 0.601251397264738,
+  "label": "敏感度相對基準：相對倍數係數（高）",
+  "value": 0.519681169457407,
   "source": "Sens!F67"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：相對倍數係數（高）",
-  "value": 17.1372833133923,
+  "label": "敏感度：只看情境 A",
+  "value": 23.9201414323514,
   "source": "Sens!E68"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數係數（高）",
-  "value": 0.656374061353098,
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 1.04250406391214,
   "source": "Sens!F68"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：只看情境 A",
-  "value": 22.3114518039175,
+  "label": "敏感度：只看情境 B",
+  "value": 8.40858640792994,
   "source": "Sens!E69"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 A",
-  "value": 1.15647424176378,
+  "label": "敏感度相對基準：只看情境 B",
+  "value": -0.282003747405728,
   "source": "Sens!F69"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：只看情境 B",
-  "value": 7.0300180945527,
+  "label": "敏感度：只看情境 C",
+  "value": 6.10742276844005,
   "source": "Sens!E70"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 B",
-  "value": -0.320525931110662,
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.478496569100675,
   "source": "Sens!F70"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：只看情境 C",
-  "value": 5.01356798737049,
+  "label": "敏感度：翻轉條件：WACC 降到 9%",
+  "value": 14.8548699677123,
   "source": "Sens!E71"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 C",
-  "value": -0.515422379542437,
+  "label": "敏感度相對基準：翻轉條件：WACC 降到 9%",
+  "value": 0.268434484960995,
   "source": "Sens!F71"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：翻轉條件：WACC 降到 9%",
-  "value": 13.4847117762381,
+  "label": "敏感度：翻轉條件：同業倍數取最高兩家的中位數（Ambarella、禾賽）",
+  "value": 14.4427330657199,
   "source": "Sens!E72"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：翻轉條件：WACC 降到 9%",
-  "value": 0.303341165721916,
+  "label": "敏感度相對基準：翻轉條件：同業倍數取最高兩家的中位數（Ambarella、禾賽）",
+  "value": 0.23324274917681,
   "source": "Sens!F72"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：翻轉條件：同業倍數取最高兩家的中位數（Ambarella、速騰聚創）",
-  "value": 13.613631805962,
+  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 11.746467122856,
   "source": "Sens!E73"
  },
  {
   "page": "Ouster",
   "fig": "圖3",
-  "label": "敏感度相對基準：翻轉條件：同業倍數取最高兩家的中位數（Ambarella、速騰聚創）",
-  "value": 0.315801705080372,
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.00301274985752564,
   "source": "Sens!F73"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
-  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 10.3823281812709,
-  "source": "Sens!E74"
- },
- {
-  "page": "Ouster",
-  "fig": "圖3",
-  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 0.00348572066106812,
-  "source": "Sens!F74"
- },
- {
-  "page": "Ouster",
-  "fig": "圖1",
   "label": "相對倍數係數高案（現行相對倍數）",
-  "value": 3.3312,
-  "source": "Sens!D68"
+  "value": 2.4209,
+  "source": "Sens!D67"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "高案的同業比較值",
-  "value": 24.784074766318966,
+  "value": 26.11451637054833,
   "source": "本頁計算：（Sens 高案加權目標價 − DCF 權重 × DCF）÷（1 − DCF 權重）"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "同業比較裡的企業價值部分（每股，係數 1）",
-  "value": 5.82620051329271,
+  "value": 8.566516896241065,
   "source": "本頁計算：（上一列 − Val!B11）÷（係數高案 − 1）"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "核對：模型現價所需係數（本頁算法）",
-  "value": 5.618356328178699,
+  "value": 5.444937417724882,
   "source": "本頁計算：同下，現價用 Val!B13"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "目標價＝收盤所需相對倍數係數",
-  "value": 6.500578281967087,
+  "value": 5.444937417724882,
   "source": "本頁計算：1 ＋（（收盤 − DCF 權重 × DCF）÷（1 − DCF 權重）− Val!B11）÷ 企業價值部分"
  },
  {
   "page": "Ouster",
   "fig": "命題",
   "label": "收盤隱含 EV ÷ FY2027 營收（基準）",
-  "value": 5.084509769106611,
+  "value": 6.15365941494703,
   "source": "本頁計算：（Val!B38 × FY2027 營收 ＋（收盤 − 模型現價）× 股數）÷ FY2027 營收"
  },
  {
   "page": "Ouster",
   "fig": "命題",
-  "label": "Ouster EV ÷ 未來 12 個月營收（2026-11-20）",
-  "value": 4.7644217419551,
+  "label": "Ouster EV ÷ 未來 12 個月營收（2026-12-21）",
+  "value": 5.09114598062145,
   "source": "Val!B32"
  },
  {
   "page": "Ouster",
   "fig": "命題",
   "label": "收盤的 EV ÷ 未來 12 個月營收",
-  "value": 5.43499766130703,
+  "value": 5.09114598062145,
   "source": "本頁計算：Val!B32 × 收盤 EV ÷ 模型現價 EV（分母不變）"
  },
  {
   "page": "Ouster",
   "fig": "命題",
   "label": "收盤的相對同業倍數",
-  "value": 3.800035318654686,
+  "value": 2.420945277243385,
   "source": "本頁計算：上一列 ÷ Val!B33"
  },
  {
   "page": "Ouster",
   "fig": "表4",
   "label": "改為放空所需相對倍數係數（收盤）",
-  "value": 1.9744724708409866,
+  "value": 1.855380498331784,
   "source": "本頁計算：同 k_now，目標改為收盤 × 0.5"
  },
  {
   "page": "Ouster",
   "fig": "命題",
   "label": "收盤的相對同業倍數（分母用模型 FY2027 營收）",
-  "value": 3.554981603433374,
+  "value": 2.92619240443815,
   "source": "本頁計算：收盤 EV ÷ FY2027 營收 ÷ Val!B33"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "只看樂觀情境 相對收盤",
-  "value": -0.15390778142140693,
+  "value": -0.22210922171214964,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Ouster",
   "fig": "圖1",
   "label": "相對倍數維持現況 相對收盤",
-  "value": -0.3501219828065113,
+  "value": -0.4212271159968358,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
