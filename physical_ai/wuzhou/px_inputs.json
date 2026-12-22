@@ -2,7 +2,7 @@
  "folder": "physical_ai/wuzhou",
  "own_symbol": "603667.SS",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；Comp!D13 2026-12-22 補列",
  "items": [
   {
    "sheet": "In",
@@ -168,6 +168,13 @@
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "002896.SZ"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D13",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "603667.SS"
   }
  ]
 }

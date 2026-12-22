@@ -6,6 +6,8 @@
 - `fetch_closes.py`：依 `physical_ai/map/data/prices.csv` 的 yahoo 欄抓最近一個交易日收盤（只能在 GitHub Actions 跑；雲端工作環境連不到 Yahoo）。
 - `update_prices.py`：換 prices.csv 的收盤、日期、出處；`build_xlsx.py` 小版號 +1、DATE；`build_html.py` 的 CLOSE_DATE、BUILT。
   抓不到、原收盤日後有分割、單週變動超過 ±50% 的代號沿用原值並列出；沿用超過一成整份停下。`--prune` 在重建後只留 dist 現行版活頁簿。
+- `peer_prices.csv`（2026-12-22 起）：兩張地圖都沒有、只在模型裡當同業或子公司的代號（起亞、豐田、GM、福特、Sony Financial、任天堂、環球音樂、Okuma、DMG Mori、Ambarella、小馬智行港股、百度港股）；抓收盤與換價的規則同上。
+  `build_with_px.py` 遇到 `px_inputs.json` 有列、三份收盤檔都沒有的代號會報錯停下（以前靜默停在 11-20 價）。
 - 之後照常 `build_xlsx.py` → `build_html.py` → `check_map.py` → `publish_physical_map.sh`。
 
 ## 範圍與限制

@@ -528,6 +528,8 @@ def make(key, out_html, out_json):
         return f"B{j}" if str(s.idx["README"][j].get("A", "")).strip() == pre and isinstance(b, str) and len(b) > len(pre) else f"A{j}"
     r_th = rj("命題：") or rj("命題")   # 先找「命題：」開頭的列；「命題、結論與重點觀察的數字由公式…」是說明列
     thesis_model = Sx("命題", "模型命題（模型原文）", "README", r_th) if r_th else ""
+    if not r_th and str(s.idx.get("Thesis", {}).get(1, {}).get("A", "")).startswith("命題"):   # 命題寫在 Thesis 頁首列（AppLovin）
+        thesis_model = re.sub(r"^命題（[^）]*）：", "", Sx("命題", "模型命題（模型原文）", "Thesis", "A1"))
     inval_model = Sx("資料狀態", "模型失效條件（模型原文）", "README", rj("失效條件")) if rj("失效條件") else ""
 
     # ── PL 頁 ──
@@ -543,7 +545,7 @@ def make(key, out_html, out_json):
     j_np = find_in(s, B["B"], ["稅後淨利（歸屬母公司）", "歸屬母公司淨利", "稅後淨利（歸屬", "稅後淨利"])
     j_eps = find_in(s, B["B"], ["EPS（持續營業", "EPS（調整後", "EPS（基本", "EPS", "每股盈餘"])
     j_gm = find_in(s, B["B"], ["毛利率"], exclude=())
-    j_om = find_in(s, B["B"], ["營業利益率"], exclude=())
+    j_om = find_in(s, B["B"], ["營業利益率"], exclude=("（無",))   # 「營業利益率（無 AI 營收基礎）」是推導列（LY），不是損益列
     j_ebitda = find_in(s, B["B"], ["EBITDA（", "EBITDA", "調整後 EBITDA"])
     def safe_row(fig, nm, j):
         out = []
@@ -670,7 +672,7 @@ def make(key, out_html, out_json):
         t0 = f"<b>現價落在模型的算法之間。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}；高於現價的有 {len(above)} 種。"
         q0 = f"現價相當於模型的哪一種算法？"
     else:
-        t0 = (f"<b>{'沒有任何一種算法到得了現價' if not above else '只有「' + '、'.join(above) + '」到得了現價'}。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
+        t0 = (f"<b>{'沒有任何一種算法到得了現價' if not above else '下列算法裡只有「' + '、'.join(above) + '」到得了現價'}。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
         q0 = f"用哪一種算法，{P}才值現在的股價？"
     c0 = card("c0", "圖 1｜本頁最重要的一張", q0, t0,
               hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=250),

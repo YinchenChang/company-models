@@ -223,5 +223,71 @@
    "kind": "skip",
    "note": "_Defaults 記的是 builder 預設值（preserve.py 用），不換價（2026-12-17）"
   }
+ ],
+ "whitefiber": [
+  {
+   "sheet": "In",
+   "cell": "E149",
+   "kind": "value",
+   "symbol": "CRWV",
+   "anchor": 39.51,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "E156",
+   "kind": "value",
+   "symbol": "NBIS",
+   "anchor": 81.31,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "In",
+   "cell": "E168",
+   "kind": "value",
+   "symbol": "ORCL",
+   "anchor": 101.19,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "WYFI",
+   "anchor": 6.35,
+   "anchor_close": 6.35
+  },
+  {
+   "sheet": "In",
+   "cell": "H149",
+   "kind": "note",
+   "symbol": "CRWV",
+   "anchor": 39.509998,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "H156",
+   "kind": "note",
+   "symbol": "NBIS",
+   "anchor": 81.309998,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "In",
+   "cell": "H162",
+   "kind": "note",
+   "symbol": "IREN",
+   "anchor": 11.82,
+   "anchor_close": 11.82
+  },
+  {
+   "sheet": "In",
+   "cell": "H168",
+   "kind": "note",
+   "symbol": "ORCL",
+   "anchor": 101.190002,
+   "anchor_close": 101.190002
+  }
  ]
 }

@@ -3,14 +3,14 @@
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "現價（模型用）",
-  "value": 6.35,
+  "value": 10.84,
   "source": "Val!C4"
  },
  {
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "現價說明",
-  "value": "In 頁 px（2026-11-20 收盤）；v0.4.2 為 2026-11-10 收盤 9.21；v0.2.1 為 7.80",
+  "value": "In 頁 px（2026-12-18 收盤）；v0.4.2 為 2026-11-10 收盤 9.21；v0.2.1 為 7.80",
   "source": "Val!F4"
  },
  {
@@ -24,7 +24,7 @@
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 10.2458317552661,
+  "value": 12.889515436335,
   "source": "Val!C82"
  },
  {
@@ -38,7 +38,7 @@
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "同業比較目標價（分部加總）",
-  "value": 20.4916635105323,
+  "value": 25.7790308726701,
   "source": "Val!C80"
  },
  {
@@ -59,105 +59,105 @@
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "上檔（對最新收盤）",
-  "value": -0.054812568702389375,
+  "value": 0.18906968969880067,
   "source": "本頁計算：加權目標價 ÷ markets/prices/closes_latest.csv WYFI 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "上檔（對模型用現價）",
-  "value": 0.6135168118529291,
+  "value": 0.18906968969880067,
   "source": "本頁計算：加權目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "模型上檔空間",
-  "value": 0.613516811852937,
+  "value": 0.189069689698803,
   "source": "Val!C84"
  },
  {
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "模型估值評等（未套收支關卡）",
-  "value": "強力買進",
+  "value": "中立",
   "source": "Val!C86"
  },
  {
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "模型投資建議（套收支關卡）",
-  "value": "收支不足",
+  "value": "中立",
   "source": "Val!C89"
  },
  {
   "page": "WhiteFiber",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "WhiteFiber（WYFI）個股模型 v0.4.6（CoreWeave 新雲樣板重建＋2026Q3 滾入＋三層協調）　資料截止日 2026-11-10；成品日 2026-12-07；股價基準日 2026-11-20；build_id v0.4.6-7dd1b8fa9b",
+  "value": "WhiteFiber（WYFI）個股模型 v0.4.7（CoreWeave 新雲樣板重建＋2026Q3 滾入＋三層協調）　資料截止日 2026-11-10；成品日 2026-12-22；股價基準日 2026-12-18；build_id v0.4.7-8387c463a2",
   "source": "README!A1"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "情境目標價 樂觀",
-  "value": 10.4860105708921,
+  "value": 13.2565111792829,
   "source": "Val!C78"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "情境目標價 基準",
-  "value": 10.2767653608295,
+  "value": 12.7944789300883,
   "source": "Val!D78"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "情境目標價 保守",
-  "value": 9.94378572851348,
+  "value": 12.7125927058806,
   "source": "Val!E78"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "現金流折現企業價值 樂觀",
-  "value": -3707.20319621989,
+  "value": -3752.08180272655,
   "source": "Val!C28"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "現金流折現企業價值 基準",
-  "value": -2350.6508960544,
+  "value": -2378.19685590109,
   "source": "Val!D28"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "現金流折現企業價值 保守",
-  "value": -666.388221077772,
+  "value": -672.444080054825,
   "source": "Val!E28"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "同業比較每股（分部加總） 樂觀",
-  "value": 20.9720211417843,
+  "value": 26.5130223585659,
   "source": "Val!C71"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "同業比較每股（分部加總） 基準",
-  "value": 20.553530721659,
+  "value": 25.5889578601766,
   "source": "Val!D71"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "同業比較每股（分部加總） 保守",
-  "value": 19.887571457027,
+  "value": 25.4251854117612,
   "source": "Val!E71"
  },
  {
@@ -185,77 +185,77 @@
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "雲端分部企業價值每股 樂觀",
-  "value": 12.6696886289706,
+  "value": 15.4092345496936,
   "source": "Val!C72"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "雲端分部企業價值每股 基準",
-  "value": 10.1938294804275,
+  "value": 12.3980244521802,
   "source": "Val!D72"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "雲端分部企業價值每股 保守",
-  "value": 6.20803472685362,
+  "value": 8.24017659765042,
   "source": "Val!E72"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "託管分部企業價值每股 樂觀",
-  "value": 22.5094102199868,
+  "value": 24.5917660752407,
   "source": "Val!C73"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "託管分部企業價值每股 基準",
-  "value": 22.5094102199868,
+  "value": 24.5917660752407,
   "source": "Val!D73"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "託管分部企業價值每股 保守",
-  "value": 22.5094102199868,
+  "value": 26.8384219589982,
   "source": "Val!E73"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "淨負債、非上市投資與 0 下限每股 樂觀",
-  "value": -14.2070777071731,
+  "value": -13.4879782663684,
   "source": "Val!C74"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "淨負債、非上市投資與 0 下限每股 基準",
-  "value": -12.1497089787553,
+  "value": -11.4008326672444,
   "source": "Val!D74"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "淨負債、非上市投資與 0 下限每股 保守",
-  "value": -8.82987348981342,
+  "value": -9.65341314488739,
   "source": "Val!E74"
  },
  {
   "page": "WhiteFiber",
   "fig": "表3",
   "label": "新雲同業中位數倍數（雲端分部）",
-  "value": 4.76722149799879,
+  "value": 5.71531067328451,
   "source": "Val!D46"
  },
  {
   "page": "WhiteFiber",
   "fig": "表3",
   "label": "託管分部倍數",
-  "value": 19.128100861415,
+  "value": 20.5995078233742,
   "source": "Val!D53"
  },
  {
@@ -290,7 +290,7 @@
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "折現率",
-  "value": 0.122619471707606,
+  "value": 0.121112230235957,
   "source": "Val!C9"
  },
  {
@@ -325,84 +325,84 @@
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "五年自由現金流 樂觀",
-  "value": -2147.38091662367,
+  "value": -2103.8387449399,
   "source": "Fund!C5"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "五年自由現金流 基準",
-  "value": -1518.97377247129,
+  "value": -1507.33801003211,
   "source": "Fund!D5"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "五年自由現金流 保守",
-  "value": -762.011881991594,
+  "value": -757.346749907416,
   "source": "Fund!E5"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "外部融資合計 樂觀",
-  "value": 1695.34491662367,
+  "value": 1651.8027449399,
   "source": "Fund!C6"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "外部融資合計 基準",
-  "value": 1066.93777247129,
+  "value": 1055.30201003211,
   "source": "Fund!D6"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "外部融資合計 保守",
-  "value": 309.975881991594,
+  "value": 305.310749907417,
   "source": "Fund!E6"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "累計稀釋（2030 年底） 樂觀",
-  "value": 1.35549289573066,
+  "value": 1.10460369400614,
   "source": "Fund!C16"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "累計稀釋（2030 年底） 基準",
-  "value": 1.10791110599698,
+  "value": 0.643368258522294,
   "source": "Fund!D16"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "累計稀釋（2030 年底） 保守",
-  "value": 0.290123456790124,
+  "value": 0.182126665495945,
   "source": "Fund!E16"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "淨負債 ÷ 調整後 EBITDA 最差年 樂觀",
-  "value": 6.65560565559115,
+  "value": 6.50748587249788,
   "source": "Fund!C12"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "淨負債 ÷ 調整後 EBITDA 最差年 基準",
-  "value": 6.52923671150172,
+  "value": 6.38111692840845,
   "source": "Fund!D12"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "淨負債 ÷ 調整後 EBITDA 最差年 保守",
-  "value": 6.27649882332286,
+  "value": 6.12837904022959,
   "source": "Fund!E12"
  },
  {
@@ -430,140 +430,154 @@
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：融資受限：建置延後一年（低）的加權目標價",
-  "value": 10.1506009289493,
+  "value": 12.673067717891,
   "source": "Sens!C47"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：定價倍數 k 調整（高）的加權目標價",
-  "value": 14.3053561807183,
+  "value": 17.6940396667835,
   "source": "Sens!E6"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：定價倍數 k 調整（低）的加權目標價",
-  "value": 9.01694778976682,
+  "value": 11.2613896338559,
   "source": "Sens!C6"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：新增 MW 每 MW 年收入改用公司合約換算值（高）的加權目標價",
-  "value": 21.7416520400612,
+  "value": 26.2186364905532,
   "source": "Sens!E10"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：託管與代管 EBITDA 率（低）的加權目標價",
-  "value": 6.29257567108235,
+  "value": 8.4217834914431,
   "source": "Sens!C36"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：託管與代管 EBITDA 率（高）的加權目標價",
-  "value": 13.4245250767535,
+  "value": 16.1811280791441,
   "source": "Sens!E36"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：託管分部倍數折價（高）的加權目標價",
-  "value": 7.094514324468,
+  "value": 9.36803522986981,
   "source": "Sens!E46"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
+  "label": "敏感度：營業費用率（一般及管理，扣 SBC）（高）的加權目標價",
+  "value": 3.31926491870146,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（高）的加權目標價",
+  "value": 7.73370926180102,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖1",
   "label": "敏感度：Comparable 倍數 ±20%（低）的加權目標價",
-  "value": 7.01325617535049,
+  "value": 9.16303593042441,
   "source": "Sens!C45"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數 ±20%（高）的加權目標價",
-  "value": 13.4784073351818,
+  "value": 16.6159949422457,
   "source": "Sens!E45"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔（對最新收盤）",
-  "value": -0.054812568702389375,
+  "value": 0.18906968969880067,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "量：只看保守情境（只計已具名合約） 上檔（對最新收盤）",
-  "value": -0.08267659331056454,
+  "value": 0.1727484046015313,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "量：建置延後一年 上檔（對最新收盤）",
-  "value": -0.06359770028142986,
+  "value": 0.16910218799732468,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "量：只看樂觀情境（建得多） 上檔（對最新收盤）",
-  "value": -0.03265585139371774,
+  "value": 0.22292538554270291,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "價格：每 MW 年收入 −10% 上檔（對最新收盤）",
-  "value": -0.16817824817649252,
+  "value": 0.038873582459031386,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "價格：每 MW 年收入 +20% 上檔（對最新收盤）",
-  "value": 0.31968230449430823,
+  "value": 0.6322914821755996,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "價格：新增產能用公司合約換算值 上檔（對最新收盤）",
-  "value": 1.0056874575702217,
+  "value": 1.4186934031875649,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "託管：EBITDA 率低案 上檔（對最新收盤）",
-  "value": -0.419504089383547,
+  "value": -0.22308270374141148,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "託管：分部倍數打折 上檔（對最新收盤）",
-  "value": -0.3455245088129151,
+  "value": -0.13579010794558954,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "同業倍數 −20% 上檔（對最新收盤）",
-  "value": -0.35302064803039757,
+  "value": -0.1547014824331725,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "同業倍數 +20% 上檔（對最新收盤）",
-  "value": 0.24339551062562736,
+  "value": 0.532840861830784,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -682,7 +696,7 @@
   "page": "WhiteFiber",
   "fig": "圖8",
   "label": "每 MW 年收入（基準） 2027",
-  "value": 9.45756160638201,
+  "value": 9.45756160638202,
   "source": "Thesis!F56"
  },
  {
@@ -724,7 +738,7 @@
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "合併營收（基準） 2027",
-  "value": 351.148677777318,
+  "value": 351.148677777319,
   "source": "PL!E38"
  },
  {
@@ -843,21 +857,21 @@
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "利息費用淨額（基準） 2027",
-  "value": 48.5597144188821,
+  "value": 47.3398325330421,
   "source": "PL!E50"
  },
  {
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "利息費用淨額（基準） 2028",
-  "value": 77.9688088846971,
+  "value": 71.1977867061263,
   "source": "PL!F50"
  },
  {
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "利息費用淨額（基準） 2029",
-  "value": 91.2615768464019,
+  "value": 89.2285438893168,
   "source": "PL!G50"
  },
  {
@@ -878,21 +892,21 @@
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "淨利（基準） 2027",
-  "value": -97.1843065129555,
+  "value": -95.9644246271155,
   "source": "PL!E56"
  },
  {
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "淨利（基準） 2028",
-  "value": -173.821332870154,
+  "value": -167.050310691584,
   "source": "PL!F56"
  },
  {
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "淨利（基準） 2029",
-  "value": -228.407168223243,
+  "value": -226.374135266157,
   "source": "PL!G56"
  },
  {
@@ -906,21 +920,21 @@
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "每股盈餘（基準） 2027",
-  "value": -1.82994215799707,
+  "value": -1.80697226326023,
   "source": "PL!E58"
  },
  {
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "每股盈餘（基準） 2028",
-  "value": -2.74276780357954,
+  "value": -2.85953768958559,
   "source": "PL!F58"
  },
  {
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "每股盈餘（基準） 2029",
-  "value": -3.11978286541602,
+  "value": -3.71426375927425,
   "source": "PL!G58"
  },
  {
@@ -934,21 +948,21 @@
   "page": "WhiteFiber",
   "fig": "圖5",
   "label": "每股盈餘（樂觀） 2027",
-  "value": -2.19072546541371,
+  "value": -2.16775557067687,
   "source": "PL!E32"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖5",
   "label": "每股盈餘（樂觀） 2028",
-  "value": -3.68363890559216,
+  "value": -3.57932426090317,
   "source": "PL!F32"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖5",
   "label": "每股盈餘（樂觀） 2029",
-  "value": -4.36357831097055,
+  "value": -4.34174148609767,
   "source": "PL!G32"
  },
  {
@@ -962,21 +976,21 @@
   "page": "WhiteFiber",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2027",
-  "value": -1.25700033129063,
+  "value": -1.29358819066801,
   "source": "PL!E84"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2028",
-  "value": -1.37143587312714,
+  "value": -1.47718825504153,
   "source": "PL!F84"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2029",
-  "value": -1.39859741872929,
+  "value": -1.5049749902217,
   "source": "PL!G84"
  },
  {
@@ -1095,42 +1109,42 @@
   "page": "WhiteFiber",
   "fig": "表4",
   "label": "所需同業比較 ÷ 模型同業比較 − 1",
-  "value": 0.057991216225901754,
+  "value": -0.15900639915116932,
   "source": "本頁計算：上一列 ÷ Comparable 目標價 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖1",
   "label": "託管分部占兩分部企業價值（基準）",
-  "value": 0.6882929772765491,
+  "value": 0.6648257728577992,
   "source": "本頁計算：Val 託管分部每股 ÷（雲端＋託管分部每股）"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖2",
   "label": "共識 ÷ 模型目標價",
-  "value": 3.947946927706452,
+  "value": 3.1382095160825956,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "情境目標價相對最新收盤 樂觀",
-  "value": -0.03265585139371774,
+  "value": 0.22292538554270291,
   "source": "本頁計算：情境目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "情境目標價相對最新收盤 基準",
-  "value": -0.05195891505262906,
+  "value": 0.180302484325489,
   "source": "本頁計算：情境目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "表2",
   "label": "情境目標價相對最新收盤 保守",
-  "value": -0.08267659331056454,
+  "value": 0.1727484046015313,
   "source": "本頁計算：情境目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -1144,112 +1158,112 @@
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時 低",
-  "value": -0.01791356086424745,
+  "value": -0.0213472791868844,
   "source": "Sens!D5"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時 高",
-  "value": -0.012999897837083,
+  "value": -0.0134944928178895,
   "source": "Sens!F5"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "定價倍數 k 調整 低",
-  "value": -0.1199398931050828,
+  "value": -0.126313965061051,
   "source": "Sens!D6"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "定價倍數 k 調整 高",
-  "value": 0.3962122863637407,
+  "value": 0.372746691229738,
   "source": "Sens!F6"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "長約價格證據 低",
-  "value": -0.09801685903546231,
+  "value": -0.105558559758735,
   "source": "Sens!D7"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "長約價格證據 高",
-  "value": 0.618565954938336,
+  "value": 0.555735914102763,
   "source": "Sens!F7"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "隨需占計費產能比例 高",
-  "value": 0.4189374117539686,
+  "value": 0.392363942787411,
   "source": "Sens!F8"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "計費比例 低",
-  "value": -0.09125861431908366,
+  "value": -0.0991602616137308,
   "source": "Sens!D9"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "計費比例 高",
-  "value": 0.06799153600657659,
+  "value": 0.0610828072423852,
   "source": "Sens!F9"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "新增 MW 每 MW 年收入改用公司合約換算值 高",
-  "value": 1.121999712603766,
+  "value": 1.03410567449603,
   "source": "Sens!F10"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2026-09-30 雲端在役 MW 假設 低",
-  "value": -0.01310686660176485,
+  "value": -0.0152576169188885,
   "source": "Sens!D11"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2026-09-30 雲端在役 MW 假設 高",
-  "value": 0.02951465469386361,
+  "value": 0.0237693247294031,
   "source": "Sens!F11"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "雲端承租機房每 MW 年租金 低",
-  "value": 0.09152940675628396,
+  "value": 0.0803253497845993,
   "source": "Sens!D12"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "雲端承租機房每 MW 年租金 高",
-  "value": -0.08454374700808198,
+  "value": -0.0927193016121338,
   "source": "Sens!F12"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "營業費用率 低",
-  "value": 0.2524660574574815,
+  "value": 0.227744397287815,
   "source": "Sens!D13"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "營業費用率 高",
-  "value": -0.8151729946777662,
+  "value": -0.742483343528602,
   "source": "Sens!F13"
  },
  {
@@ -1270,14 +1284,14 @@
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "成長型資本支出提前比例 λ 低",
-  "value": -0.03424552032195338,
+  "value": -0.0403777477912377,
   "source": "Sens!D15"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "成長型資本支出提前比例 λ 高",
-  "value": 0.06193592908513645,
+  "value": 0.0455320264558583,
   "source": "Sens!F15"
  },
  {
@@ -1304,134 +1318,141 @@
  {
   "page": "WhiteFiber",
   "fig": "圖3",
+  "label": "在建工程折舊年限 高",
+  "value": 0.0,
+  "source": "Sens!F17"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
   "label": "2026-06-30 世代占比：H100 低",
-  "value": 0.0009191663390588634,
+  "value": 0.00119177107138535,
   "source": "Sens!D18"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2026-06-30 世代占比：H100 高",
-  "value": -0.0009191663390489824,
+  "value": -0.00118952401351558,
   "source": "Sens!F18"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2026-06-30 世代占比：GB200 低",
-  "value": 0.00159861588070509,
+  "value": 0.00207418323413733,
   "source": "Sens!D19"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2026-06-30 世代占比：GB200 高",
-  "value": -0.001598615880695098,
+  "value": -0.00206738622295932,
   "source": "Sens!F19"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2027 年新增 GB300 占比 低",
-  "value": 0.003765860815630573,
+  "value": 0.00432286834962237,
   "source": "Sens!D20"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2027 年新增 GB300 占比 高",
-  "value": -0.002510573877077205,
+  "value": -0.00288248311145689,
   "source": "Sens!F20"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "2028 年起新增 GB300 占比 高",
-  "value": -0.00134362890884121,
+  "value": -0.00164207249384529,
   "source": "Sens!F21"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "Q4 資本支出改用其他值 高",
-  "value": -0.06704930346672944,
+  "value": -0.0668307625081315,
   "source": "Sens!F22"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "Q4 額外客戶預付 高",
-  "value": 0.1602297804688735,
+  "value": 0.116737975344801,
   "source": "Sens!F23"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "客戶預付覆蓋比 低",
-  "value": -0.130763169042839,
+  "value": -0.118209709147192,
   "source": "Sens!D24"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "客戶預付覆蓋比 高",
-  "value": 0.09182296996631356,
+  "value": 0.075315300113922,
   "source": "Sens!F24"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "營運資金增加 ÷ 營收增量 低",
-  "value": 0.003787756037576306,
+  "value": 0.00424340695477321,
   "source": "Sens!D25"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "營運資金增加 ÷ 營收增量 高",
-  "value": -0.003787756037566425,
+  "value": -0.00421689379426782,
   "source": "Sens!F25"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "每年新股上限占市值 低",
-  "value": 0.09345488122845258,
+  "value": 0.0653761445538177,
   "source": "Sens!D26"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "每年新股上限占市值 高",
-  "value": -0.06129944649399111,
+  "value": -0.0489816145827525,
   "source": "Sens!F26"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "高息債利率 低",
-  "value": -0.001361241704152527,
+  "value": 0.000782376230984871,
   "source": "Sens!D27"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "高息債利率 高",
-  "value": -0.002722483408315046,
+  "value": -0.00234321811847627,
   "source": "Sens!F27"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "投資級債上限 低",
-  "value": 0.0,
+  "value": -0.0127621142813398,
   "source": "Sens!D28"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "投資級債上限 高",
-  "value": 0.0335492270386275,
+  "value": 0.018280856572588,
   "source": "Sens!F28"
  },
  {
@@ -1451,8 +1472,15 @@
  {
   "page": "WhiteFiber",
   "fig": "圖3",
+  "label": "長期現金稅率 低",
+  "value": 0.0,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
   "label": "長期現金稅率 高",
-  "value": 0.0004962559552950108,
+  "value": 9.45555130851261e-05,
   "source": "Sens!F30"
  },
  {
@@ -1466,98 +1494,105 @@
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "RSU＋選擇權淨股數 高",
-  "value": -0.03281111237002443,
+  "value": -0.0337656958728583,
   "source": "Sens!F32"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "託管核心營收 低",
-  "value": -0.1169627211702859,
+  "value": -0.112172402438909,
   "source": "Sens!D33"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "託管核心營收 高",
-  "value": 0.07772606236651192,
+  "value": 0.0679084589475603,
   "source": "Sens!F33"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "代管服務營收 FY2027 低",
-  "value": -0.01056634508734311,
+  "value": -0.0212828291289514,
   "source": "Sens!D34"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "代管服務營收 FY2027 高",
-  "value": 0.02276261113688793,
+  "value": 0.0160119709572562,
   "source": "Sens!F34"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "代管服務營收 FY2028 起 低",
-  "value": -0.3525246184312864,
+  "value": -0.313136130331904,
   "source": "Sens!D35"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "代管服務營收 FY2028 起 高",
-  "value": 0.07050492368626049,
+  "value": 0.0626272260663841,
   "source": "Sens!F35"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "託管與代管 EBITDA 率 低",
-  "value": -0.3858404255127336,
+  "value": -0.346617525457749,
   "source": "Sens!D36"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "託管與代管 EBITDA 率 高",
-  "value": 0.3102425842444303,
+  "value": 0.255371325560477,
   "source": "Sens!F36"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
+  "label": "託管資本支出 FY2027 低",
+  "value": 0.00291081036766028,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
   "label": "託管資本支出 FY2027 高",
-  "value": -0.02211560599676421,
+  "value": -0.0254969355750387,
   "source": "Sens!F37"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "無槓桿 β 低",
-  "value": 0.003073177225374257,
+  "value": 0.000776689905050976,
   "source": "Sens!D38"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "無槓桿 β 高",
-  "value": -0.002982357498061972,
+  "value": -0.000759524993569793,
   "source": "Sens!F38"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "股權風險溢酬 低",
-  "value": 0.002703571496776025,
+  "value": 0.000683600020576547,
   "source": "Sens!D39"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "股權風險溢酬 高",
-  "value": -0.00263303369146517,
+  "value": -0.00067026791612701,
   "source": "Sens!F39"
  },
  {
@@ -1599,77 +1634,175 @@
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "DCF 權重 低",
-  "value": 0.4000000000000059,
+  "value": 0.4,
   "source": "Sens!D43"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "DCF 權重 高",
-  "value": -0.399999999999997,
+  "value": -0.399999999999999,
   "source": "Sens!F43"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "同業淨負債改用共識年底預估 高",
-  "value": 0.2061040164985859,
+  "value": 0.185214935905838,
   "source": "Sens!F44"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "Comparable 倍數 ±20% 低",
-  "value": -0.3155015285366312,
+  "value": -0.289109355919292,
   "source": "Sens!D45"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "Comparable 倍數 ±20% 高",
-  "value": 0.31550152853664,
+  "value": 0.289109355919301,
   "source": "Sens!F45"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "託管分部倍數折價 高",
-  "value": -0.3075706790889282,
+  "value": -0.273205010991979,
   "source": "Sens!F46"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "融資受限：建置延後一年 低",
-  "value": -0.009294592044013616,
+  "value": -0.0167925411558795,
   "source": "Sens!D47"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
+  "label": "2026 年底雲端在役 MW 低",
+  "value": -0.00637654845877356,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "2026 年底雲端在役 MW 高",
+  "value": 0.00405325218208952,
+  "source": "Sens!F48"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "2025 年新增批次世代占比 低",
+  "value": 0.0,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "2025 年新增批次世代占比 高",
+  "value": 0.0,
+  "source": "Sens!F49"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "2026 年新增 GB300 占比 低",
+  "value": 0.0,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "2026 年新增 GB300 占比 高",
+  "value": 0.0,
+  "source": "Sens!F50"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "機房折舊年限 低",
+  "value": 0.0,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "機房折舊年限 高",
+  "value": 0.0,
+  "source": "Sens!F51"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "最低現金 低",
+  "value": 0.00415680715263056,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "最低現金 高",
+  "value": -0.00975753115686262,
+  "source": "Sens!F52"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "新股發行折價 低",
+  "value": 0.0112643611229411,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "新股發行折價 高",
+  "value": -0.0123313779162433,
+  "source": "Sens!F53"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "託管維護資本支出 低",
+  "value": 0.0,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
+  "label": "託管維護資本支出 高",
+  "value": 0.0,
+  "source": "Sens!F54"
+ },
+ {
+  "page": "WhiteFiber",
+  "fig": "圖3",
   "label": "升到買進所需的目標價變動",
-  "value": 0.3224890202823838,
+  "value": 0.051242001061042375,
   "source": "本頁計算：最新收盤 × 1.25 ÷ 加權目標價 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖3",
   "label": "降到放空所需的目標價變動",
-  "value": -0.20650658783056985,
+  "value": -0.3692547993633747,
   "source": "本頁計算：最新收盤 × 0.75 ÷ 加權目標價 − 1"
  },
  {
   "page": "WhiteFiber",
   "fig": "表4",
   "label": "模型用現價下支持現價所需的價格倍數",
-  "value": 0.6829780626453891,
+  "value": 0.871209245938628,
   "source": "RevDCF!D5"
  },
  {
   "page": "WhiteFiber",
   "fig": "表4",
   "label": "模型用現價下支持現價所需的 2030 年每 MW 年收入",
-  "value": 6.904372064238857,
+  "value": 8.8072415627329,
   "source": "RevDCF!G5"
  },
  {
@@ -1690,7 +1823,7 @@
   "page": "WhiteFiber",
   "fig": "表5",
   "label": "營業利益率 2027（基準）",
-  "value": -0.1384729465645567,
+  "value": -0.13847294656455633,
   "source": "本頁計算：PL 營業利益 ÷ 合併營收"
  },
  {
@@ -1732,21 +1865,21 @@
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新增投資級債 2027",
-  "value": 147.222053799329,
+  "value": 157.387736181329,
   "source": "Fund!E24"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新增投資級債 2028",
-  "value": 139.923873281104,
+  "value": 189.797444033585,
   "source": "Fund!F24"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新增投資級債 2029",
-  "value": 144.859296296296,
+  "value": 149.293059868988,
   "source": "Fund!G24"
  },
  {
@@ -1760,49 +1893,49 @@
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新股 2026",
-  "value": 14.37685593,
+  "value": 24.542538312,
   "source": "Fund!D25"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新股 2027",
-  "value": 60.7022805933333,
+  "value": 103.624050650667,
   "source": "Fund!E25"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新股 2028",
-  "value": 56.6445929310516,
+  "value": 0.0,
   "source": "Fund!F25"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新股 2029",
-  "value": 55.8048414451445,
+  "value": 49.3380449153668,
   "source": "Fund!G25"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "新股 2030",
-  "value": 99.180439475451,
+  "value": 106.713388525113,
   "source": "Fund!H25"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "高息債 2026",
-  "value": 57.5642868240178,
+  "value": 47.3986044420178,
   "source": "Fund!D26"
  },
  {
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "高息債 2027",
-  "value": 128.524994623989,
+  "value": 74.2176602988158,
   "source": "Fund!E26"
  },
  {
@@ -1823,7 +1956,7 @@
   "page": "WhiteFiber",
   "fig": "圖9",
   "label": "高息債 2030",
-  "value": 9.14477446734061,
+  "value": 0.0,
   "source": "Fund!H26"
  },
  {
@@ -1922,6 +2055,6 @@
   "fig": "表7",
   "label": "模型狀態",
   "value": "CURRENT",
-  "source": "Sens!D63"
+  "source": "Sens!D70"
  }
 ]

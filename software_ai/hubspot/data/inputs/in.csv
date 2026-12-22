@@ -3,14 +3,16 @@ tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目�
 sh_basic,48.836461,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm（10-Q 2026Q3） 封面,,流通股數（10-Q 封面，2026-10-30）,,source
 rsu_dil,2.525,百萬股,Derived,1.471,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm（10-Q 2026Q3） 每股盈餘附註；低＝2025 年底未歸屬 1.471（10-K）,,RSU 與 PSU 潛在股數（Q3 反稀釋排除之 3 個月加權；2026-09-30 期末餘額未找到）,,source
 forfeit,0.0,%,Assumed,0.0,0.15,10-K 附註未取得沒收率；工作單 G2.4 要求扣除預期沒收,,RSU 預期沒收率,,
-opt_dil,0.0,百萬股,Assumed,,0.093,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm（10-Q 2026Q3）：潛在稀釋選擇權 93 千股；履約價未載（未找到），基準 0，高案＝全數視為價內（上界）,,選擇權庫藏股法淨增股數,,source
+opt_dil,0.0,百萬股,Derived,0.0,0.093,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm（10-K FY2025）：流通選擇權 174 千股、加權平均履約價 286.89 美元（2025-12-31）；https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm（10-Q 2026Q3）：反稀釋排除之選擇權 93 千股,,選擇權庫藏股法淨增股數,,source
 cash_0,=h_cashinv_q326,US$M,Derived,,,"https://www.sec.gov/Archives/edgar/data/1404655/000119312526447249/hubs-ex99_1.htm（Q3 2026 新聞稿，2026-11-04） 資產負債表：現金 1,121.342＋短期投資 175.414＋長期投資 13.747",,現金、短期與長期投資（2026-09-30）,,source
+inv_st,148.411,US$M,Verified,0.0,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm（10-Q 2026Q3） 策略投資附註：替代衡量法 107.349＋公允價值 27.688＋權益法 13.374,,策略投資（帳面，2026-09-30）,,source
+sh_q3dil,49.535,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm（10-Q 2026Q3） 每股盈餘附註,,對照：Q3 2026 稀釋加權平均股數（不進估值）,,source
 debt_0,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm（10-Q 2026Q3） Revolving Credit Facility 附註：5 億美元額度未動用,,債務本金與融資租賃,,source
 sh_eps0,48.9,百萬股,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447249/hubs-ex99_1.htm（Q3 2026 新聞稿，2026-11-04） Business Outlook：Q4 非 GAAP EPS 以 48.9 百萬稀釋股計,,Q4 2026 稀釋股數（EPS 用）,,source
 bb_q4,200,US$M,Assumed,0,400,Q3 回購 230.8；2026 年授權 10 億美元已用約 936（剩餘 964.1 為 Q3 後；法說）,,Q4 2026 回購金額,,
-beta_sa,1.24,x,Analogy,,,https://stockanalysis.com/stocks/hubs/statistics/（2026-10-26）,,原始 β：StockAnalysis（5 年）,,
-beta_mb,1.19,x,Analogy,,,https://www.marketbeat.com/instant-alerts/hubspot-nysehubs-releases-quarterly-earnings-results-beats-estimates-by-024-eps-2026-08-05/（Q2 後，無日期）,,原始 β：MarketBeat,,
-blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta_sa,1.24,x,Analogy,1.05,1.45,https://stockanalysis.com/stocks/hubs/statistics/（2026-10-26）,,原始 β：StockAnalysis（5 年）,,
+beta_mb,1.19,x,Analogy,1.0,1.4,https://www.marketbeat.com/instant-alerts/hubspot-nysehubs-releases-quarterly-earnings-results-beats-estimates-by-024-eps-2026-08-05/（Q2 後，無日期）,,原始 β：MarketBeat,,
+blume_a,0.67,x,Assumed,0.5,0.8,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
 beta,"=AVERAGE(blume_a*beta_sa+1-blume_a,blume_a*beta_mb+1-blume_a)",x,Derived,,,兩來源 Blume 調整後平均,,β（Blume 調整後兩來源平均）,,
 erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
 tax,0.15,%,Assumed,0.12,0.21,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447249/hubs-ex99_1.htm（Q3 2026 新聞稿，2026-11-04）：non-GAAP 稅率 15%；GAAP 有效稅率 FY2025 33.9%、9M26 11.3%（扭曲，不採）,,稅率（NOPAT 與損益；公司 non-GAAP 稅率 15%）,,source
@@ -26,17 +28,17 @@ t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有
 wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
 tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
 sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
-pe_crm,13.6,x,Analogy,,,https://chartrow.com/quote/crm（2026-11-13；只一個資料商）,,同業前瞻 P/E：Salesforce（美國 GAAP；分母＝前瞻一年每股盈餘）,,source
-pe_now,21.3,x,Analogy,,,https://chartrow.com/quote/now（2026-11-13；只一個資料商）,,同業前瞻 P/E：ServiceNow（美國 GAAP）,,source
-pe_wday,14.4,x,Analogy,,,https://chartrow.com/quote/wday（2026-11-13；只一個資料商）,,同業前瞻 P/E：Workday（美國 GAAP）,,source
-pe_adbe,8.9,x,Analogy,,,https://chartrow.com/quote/adbe（2026-11-13；只一個資料商）,,同業前瞻 P/E：Adobe（美國 GAAP）,,source
-pe_intu,12.6,x,Analogy,,,https://chartrow.com/quote/intu（2026-11-13；只一個資料商）,,同業前瞻 P/E：Intuit（美國 GAAP）,,source
-pe_team,22.4,x,Analogy,,,https://chartrow.com/quote/team（2026-11-13；只一個資料商）,,同業前瞻 P/E：Atlassian（美國 GAAP）,,source
-pe_mndy,10.2,x,Analogy,,,https://chartrow.com/quote/mndy（2026-11-13；只一個資料商）,,同業前瞻 P/E：monday.com（美國 GAAP；以色列公司）,,source
-pe_docu,15.4,x,Analogy,,,https://chartrow.com/quote/docu（2026-11-13；只一個資料商）,,同業前瞻 P/E：DocuSign（美國 GAAP）,,source
-pe_twlo,30.8,x,Analogy,,,https://chartrow.com/quote/twlo（2026-11-13；只一個資料商）,,同業前瞻 P/E：Twilio（美國 GAAP）,,source
-pe_zm,15.4,x,Analogy,,,https://chartrow.com/quote/zm（2026-11-13；只一個資料商）,,同業前瞻 P/E：Zoom（美國 GAAP）,,source
-pe_ddog,57.9,x,Analogy,,,https://chartrow.com/quote/ddog（2026-11-13；只一個資料商）,,同業前瞻 P/E：Datadog（美國 GAAP）,,source
+pe_crm,13.6,x,Analogy,11.56,15.64,https://chartrow.com/quote/crm（2026-11-13；只一個資料商）,,同業前瞻 P/E：Salesforce（美國 GAAP；分母＝前瞻一年每股盈餘）,,source
+pe_now,21.3,x,Analogy,18.11,24.49,https://chartrow.com/quote/now（2026-11-13；只一個資料商）,,同業前瞻 P/E：ServiceNow（美國 GAAP）,,source
+pe_wday,14.4,x,Analogy,12.24,16.56,https://chartrow.com/quote/wday（2026-11-13；只一個資料商）,,同業前瞻 P/E：Workday（美國 GAAP）,,source
+pe_adbe,8.9,x,Analogy,7.57,10.23,https://chartrow.com/quote/adbe（2026-11-13；只一個資料商）,,同業前瞻 P/E：Adobe（美國 GAAP）,,source
+pe_intu,12.6,x,Analogy,10.71,14.49,https://chartrow.com/quote/intu（2026-11-13；只一個資料商）,,同業前瞻 P/E：Intuit（美國 GAAP）,,source
+pe_team,22.4,x,Analogy,19.04,25.76,https://chartrow.com/quote/team（2026-11-13；只一個資料商）,,同業前瞻 P/E：Atlassian（美國 GAAP）,,source
+pe_mndy,10.2,x,Analogy,8.67,11.73,https://chartrow.com/quote/mndy（2026-11-13；只一個資料商）,,同業前瞻 P/E：monday.com（美國 GAAP；以色列公司）,,source
+pe_docu,15.4,x,Analogy,13.09,17.71,https://chartrow.com/quote/docu（2026-11-13；只一個資料商）,,同業前瞻 P/E：DocuSign（美國 GAAP）,,source
+pe_twlo,30.8,x,Analogy,26.18,35.42,https://chartrow.com/quote/twlo（2026-11-13；只一個資料商）,,同業前瞻 P/E：Twilio（美國 GAAP）,,source
+pe_zm,15.4,x,Analogy,13.09,17.71,https://chartrow.com/quote/zm（2026-11-13；只一個資料商）,,同業前瞻 P/E：Zoom（美國 GAAP）,,source
+pe_ddog,57.9,x,Analogy,49.21,66.58,https://chartrow.com/quote/ddog（2026-11-13；只一個資料商）,,同業前瞻 P/E：Datadog（美國 GAAP）,,source
 pe_med,"=MEDIAN(pe_crm,pe_now,pe_wday,pe_adbe,pe_intu,pe_team,pe_mndy,pe_docu,pe_twlo,pe_zm,pe_ddog)",x,Derived,,,11 家中位數；少於約 8 家才不做迴歸，此處 11 家但分母口徑未核，不做迴歸,,同業前瞻 P/E 中位數,,
 na_q4,4000,戶,Assumed,2000,5000,"https://ppc.land/hubspot-forecasts-q4-revenue-below-q3-as-growth-slows-to-12-from-17/（法說摘要，第二來源）：Q4 淨增「低於 5,000」（管理層說法）",,Q4 2026 客戶淨增,,source
 q4_asrpc,-0.01,%,Assumed,-0.02,0.0,指引中點隱含約 −1.8%（只在 Recon 對照）；基準取持平與指引之間,,"Q4 2026 ASRPC 季增（相對 Q3 12,038 美元）",,
@@ -44,27 +46,27 @@ na_27,0.06,%,Assumed,0.04,0.08,FY2026 約 +9.4%（Q3 後含 Q4 假設）；Q3 �
 na_32,0.03,%,Assumed,0.02,0.04,收斂假設，無直接證據,,客戶淨增率：FY2032,,
 g_up,0.03,%,Assumed,0.01,0.05,ASRPC 年變動：FY2022 +6.5%、FY2023 +2.0%、FY2024 −0.4%、FY2025 +0.6%（Derived，10-K）；Q4 2025 至 Q3 2026 季增 +3.0%（含匯率）,,每客戶訂閱營收的年增（不含席位被取代；價格、升級、交叉銷售）,,
 seat_sh,0.6,%,Assumed,0.4,0.8,HubSpot 為席位加用量混合；占比未揭露（未找到）,,訂閱營收中按席位計價的占比,,
-repl_A,0.008,%,Assumed,,,情境設定：取代慢,,情境 A：每年被 AI 代理取代的席位占比,,
-repl_B,0.025,%,Assumed,,,情境設定：NRR 由 103.5% 降至 101%（約 2pt）全數歸因 AI 之上界的一半,,情境 B：每年被 AI 代理取代的席位占比,,
-repl_C,0.05,%,Assumed,,,情境設定：取代快,,情境 C：每年被 AI 代理取代的席位占比,,
+repl_A,0.008,%,Assumed,0.0,0.025,情境設定：取代慢,,情境 A：每年被 AI 代理取代的席位占比,,
+repl_B,0.025,%,Assumed,0.008,0.05,情境設定：NRR 由 103.5% 降至 101%（約 2pt）全數歸因 AI 之上界的一半,,情境 B：每年被 AI 代理取代的席位占比,,
+repl_C,0.05,%,Assumed,0.025,0.08,情境設定：取代快,,情境 C：每年被 AI 代理取代的席位占比,,
 tk_ref,8000,戶,Interested-party,,,https://www.hubspot.com/company-news/hubspots-customer-agent-and-prospecting-agent-now-you-pay-when-the-task-is-complete（HubSpot 官網）,,"Customer Agent 啟用客戶數對照（8,000 以上；2026-04）",,source
 ai_rev_26,3.0,US$M,Assumed,1.5,6.0,Q3 解決件數逾 200 萬件 × 0.50＝約 1.0 的季營收（Derived，PPC＋HSP）；前幾季較少,,FY2026 代理按任務計價營收（Customer Agent＋Prospecting Agent）,,
 tasks_0,1000,次,Assumed,600,1500,"Q3 200 萬件 ÷ 8,000 客戶 ÷ 1 季 ＝ 250 件/季（Derived；客戶數為 2026-04 說法，日期不一致）",,每採用客戶每年任務數（FY2026）,,
 g_tasks,0.25,%,Assumed,0.1,0.4,agent 動作 5 倍、credits 消耗約 2.5 倍（Q3 法說，基期未載）,,每採用客戶任務數年增,,
 price_0,0.5,US$,Verified,,,https://www.hubspot.com/company-news/hubspots-customer-agent-and-prospecting-agent-now-you-pay-when-the-task-is-complete（HubSpot 官網）,,Customer Agent 單價（每次解決對話；2026-04-14 起）,,source
-adopt_A,0.25,%,Assumed,,,情境設定,,情境 A：FY2032 付費採用 agent 的客戶占比,,
-adopt_B,0.15,%,Assumed,,,情境設定,,情境 B：FY2032 付費採用占比,,
-adopt_C,0.08,%,Assumed,,,情境設定,,情境 C：FY2032 付費採用占比,,
-dp_A,0.0,%,Assumed,,,情境設定：價格持平,,情境 A：每任務單價年變動,,
-dp_B,-0.05,%,Assumed,,,情境設定：年降 5%（單價 2026-04 已由 1.00 降到 0.50）,,情境 B：每任務單價年變動,,
-dp_C,-0.1,%,Assumed,,,情境設定：年降 10%,,情境 C：每任務單價年變動,,
+adopt_A,0.25,%,Assumed,0.15,0.4,情境設定,,情境 A：FY2032 付費採用 agent 的客戶占比,,
+adopt_B,0.15,%,Assumed,0.08,0.25,情境設定,,情境 B：FY2032 付費採用占比,,
+adopt_C,0.08,%,Assumed,0.03,0.15,情境設定,,情境 C：FY2032 付費採用占比,,
+dp_A,0.0,%,Assumed,-0.05,0.02,情境設定：價格持平,,情境 A：每任務單價年變動,,
+dp_B,-0.05,%,Assumed,-0.1,0.0,情境設定：年降 5%（單價 2026-04 已由 1.00 降到 0.50）,,情境 B：每任務單價年變動,,
+dp_C,-0.1,%,Assumed,-0.2,-0.05,情境設定：年降 10%,,情境 C：每任務單價年變動,,
 ctx_m,4,x,Assumed,2,10,多輪對話與知識庫檢索使每解決對話的 token 高於基礎任務；無揭露,,客服對話相對 0.1 小時任務的 token 倍數,,
-mix_L,0.2,%,Analogy,,,選哪一層價格屬類比（工作單 G2.1）；HubSpot 不揭露所用模型,,模型組合：Luna 占比,,
-mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,
-mix_S,0.2,%,Analogy,,,同上,,模型組合：Sol 占比,,
+mix_L,0.2,%,Analogy,0.0,0.4,選哪一層價格屬類比（工作單 G2.1）；HubSpot 不揭露所用模型,,模型組合：Luna 占比,,
+mix_T,0.6,%,Analogy,0.4,0.8,同上,,模型組合：Terra 占比,,
+mix_S,0.2,%,Analogy,0.0,0.4,同上,,模型組合：Sol 占比,,
 route,0,0／1,Assumed,0,1,工作單 G2.2：模型組合案例,,路由到便宜模型（0＝基準組合；1＝全部走 Luna）,,
 tk_pscale,1.0,x,Assumed,0.5,2.0,Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）,,token 價格倍數（基準 1；只動成本一邊）,,
-link_pass,0,0／1,Assumed,,1,工作單 G2.2：價格與成本聯動案例,,token 價格是否同步傳導到任務售價（0＝否；1＝是）,,
+link_pass,0,0／1,Assumed,0,1,工作單 G2.2：價格與成本聯動案例,,token 價格是否同步傳導到任務售價（0＝否；1＝是）,,
 pd_tok,-0.25,%,Assumed,-0.4,0.0,Tokenomics 無年降幅登錄；待 AI供應鏈 登錄,,token 價格年變動（待 AI供應鏈 登錄）,,
 emb_pct,0.01,%,Assumed,0.005,0.02,非 GAAP 訂閱毛利率 85.4% 對去年同期 86.7%（−1.3pt，含 AI 功能使用）；訂閱與託管成本年增 23.2（Q3 10-Q，部分因 AI 使用）,,內嵌 AI 推論成本占營收（FY2026；已含於近四季成本率）,,
 emb_g,0.6,%,Assumed,0.3,1.5,credits 消耗約 2.5 倍、agent 動作 5 倍（Q3 法說，基期未載）,,內嵌 AI 使用量年增,,
@@ -90,4 +92,4 @@ g_m27,0.235,%,Interested-party,,,https://ppc.land/hubspot-forecasts-q4-revenue-b
 c_rev26,3690.0,US$M,Interested-party,,,https://twelvedata.com/markets/402519/stock/mta/1hubs/analysis（無日期，Q3 後）,,賣方共識 FY2026 營收,,
 c_rev27,4100.0,US$M,Interested-party,,,"同上（32 位；區間 3,980–4,220）",,賣方共識 FY2027 營收,,
 c_tp,243.18,US$,Interested-party,,,https://tickflow.io/stock/HUBS/forecast（2026-11-16）,,賣方平均目標價（49 位；低 190、高 300）,,
-c_pe_hubs,13.2,x,Analogy,,,https://chartrow.com/quote/hubs（2026-11-13；只一個資料商）,,HUBS 現行前瞻 P/E（ChartRow）,,source
+c_pe_hubs,13.2,x,Analogy,11.22,15.18,https://chartrow.com/quote/hubs（2026-11-13；只一個資料商）,,HUBS 現行前瞻 P/E（ChartRow）,,source
