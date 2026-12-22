@@ -58,6 +58,8 @@ jobs:
           if grep -q '^沿用原值' /tmp/upd.txt; then echo "::warning::$(grep '^沿用原值' /tmp/upd.txt | tr '\n' '；')"; fi
           # 個股模型以新收盤重算（地圖讀模型目標價，所以在地圖重建之前）
           bash tools/physical_px/rebuild_models.sh
+          # 獨立核對：重算後的模型價格格＝合併收盤（weekly-px 的 verify.py 不核這些模型，2026-12-22）
+          PHYSICAL_SKIP=/tmp/physical_models_skipped.txt python3 tools/weekly_px/verify.py --physical
           python3 physical_ai/map/build_xlsx.py
           python3 physical_ai/map/build_html.py
           python3 tools/physical_px/update_prices.py --prune

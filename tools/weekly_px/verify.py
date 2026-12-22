@@ -13,6 +13,10 @@
   H. 觀察名單（markets/prices/observe_list.csv；2026-12-19）：A、D 改對凍結收盤檔核（價格應停在凍結當週）；
      地圖（AI 算力、實體 AI）上該列的收盤不得晚於列入名單時的收盤日。
   G. 地圖抽數（models_extract.json）每格＝成品現值、檔案＝dist 現行檔；data.json 的 center、model_px＝抽數（2026-12-19）。
+  --physical（2026-12-22）：只核實體 AI 個股模型（physical_ai/* 有 px_inputs.json、Tesla 除外）的 A、B、D，收盤用
+     tools/physical_px/build_with_px.py 的合併收盤（closes_latest.csv＋physical_ai/map/data/prices.csv，同代號取較新者）；
+     由 physical-px 在重算後執行。不加參數時（weekly-px）不核這些模型：它們由 physical-px 在 weekly-px 之後重算，
+     weekly-px 當下的 closes_latest.csv 可能比它們用的收盤新或舊（2026-12-22：Mobileye In!E121 QCOM 同業價格因此誤報不符）。
 任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
 """
 import csv
@@ -33,7 +37,13 @@ def tier(u):
     return "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
 
 
+def physical(f):
+    return f.startswith("physical_ai/") and f != "physical_ai/tesla"
+
+
 def main():
+    PHYS = "--physical" in sys.argv[1:]
+    merged = None
     px = {r["symbol"]: float(r["close"]) for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/closes_latest.csv"), encoding="utf-8"))}
     import hook as H
     latest = {r["symbol"]: r for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/closes_latest.csv"), encoding="utf-8"))}
@@ -53,20 +63,29 @@ def main():
     # F. 模型隔離：換價失敗、資料夾已還原成上週版本者不核（只列出）
     sp = os.path.join(ROOT, "markets/prices/model_skipped.csv")
     skipped = {r["folder"] for r in (csv.DictReader(open(sp, encoding="utf-8")) if os.path.exists(sp) else [])}
+    ps = os.environ.get("PHYSICAL_SKIP")   # tools/physical_px/rebuild_models.sh 隔離的實體 AI 模型（一行一個資料夾名稱）
+    if PHYS and ps and os.path.exists(ps):
+        skipped |= {f"physical_ai/{x.strip()}" for x in open(ps, encoding="utf-8") if x.strip()}
     for d in sorted(skipped):
         print(f"模型隔離中（沿用上週版本，不核）：{d}")
     for man in sorted(glob.glob(os.path.join(ROOT, "*", "px_inputs.json")) + glob.glob(os.path.join(ROOT, "physical_ai", "*", "px_inputs.json"))):   # physical_ai/tesla：2026-12-18 接入
         m = json.load(open(man, encoding="utf-8"))
         f = m["folder"]
-        if f in skipped:
+        if f in skipped or physical(f) != PHYS:
             continue
         # H. 觀察名單：對凍結收盤核（停止每週換價）
         cf = H.closes_file(f)
+        if cf != H.LATEST:
+            print(f"觀察名單（價格凍結於 {os.path.relpath(cf, ROOT)}）：{f}")
+        elif PHYS:
+            if merged is None:
+                sys.path.insert(0, os.path.join(ROOT, "tools", "physical_px"))
+                from build_with_px import merged_closes
+                merged = merged_closes()
+            cf = merged
         fl = {r["symbol"]: r for r in csv.DictReader(open(cf, encoding="utf-8"))}
         px = {k: float(r["close"]) for k, r in fl.items()}
         latest = fl
-        if cf != H.LATEST:
-            print(f"觀察名單（價格凍結於 {os.path.relpath(cf, ROOT)}）：{f}")
         xs = glob.glob(os.path.join(ROOT, f, "dist", "*.xlsx"))
         if len(xs) != 1:
             bad.append(f"{f}：dist 應有一個 xlsx"); continue
@@ -79,7 +98,7 @@ def main():
                     s = sb["symbol"]
                     if s in px and not H.same(px[s], sb["anchor_close"]):
                         n += 1
-                        if not (isinstance(v, str) and any(H._near(t, px[s] * sb.get("unit", 1)) for t in H._TOK.findall(v))):
+                        if not (isinstance(v, str) and any(H._near(t, px[s] * sb.get("unit", 1)) or float(t) == px[s] * sb.get("unit", 1) for t in H._TOK.findall(v))):
                             bad.append(f"{f} {it['sheet']}!{it['cell']}（{s}）公式未換成新收盤 {px[s]}")
                 continue
             if it["kind"] in ("date", "datefn"):
@@ -109,6 +128,11 @@ def main():
                 for c in row:
                     if isinstance(c.value, str) and c.value.strip() in ERR:
                         bad.append(f"{f} {ws.title}!{c.coordinate}＝{c.value}")
+    if PHYS:
+        print(f"實體 AI 個股模型：核對 {n} 格；不符 {len(bad)}")
+        for b in bad:
+            print("不符：", b)
+        sys.exit(1 if bad else 0)
     # 地圖
     d = json.load(open(os.path.join(ROOT, "markets/invest_map/dist/data.json"), encoding="utf-8"))
     prices = {r["ticker"]: float(r["close"]) for r in csv.DictReader(open(os.path.join(ROOT, "markets/invest_map/data/prices.csv"), encoding="utf-8"))}
