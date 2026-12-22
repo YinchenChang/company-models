@@ -18,6 +18,16 @@ for name, folder in PAGES:
     n = len(json.load(open(os.path.join(tmp, "ledger", name + ".json"), encoding="utf-8")))
     print(f"{name}：登錄數字 {n} 個")
 
+# 「本頁最後更新」不得早於該頁所讀模型的日期（模型換版而沒改 lib.UPDATED 時擋下）
+for name, _ in PAGES:
+    led = json.load(open(os.path.join(tmp, "ledger", name + ".json"), encoding="utf-8"))
+    up = [e["value"] for e in led if e["fig"] == "頁首" and e["label"] == "本頁最後更新"]
+    mds = [e["value"].split("｜")[1] for e in led if e["fig"] == "頁首" and e["label"].endswith("模型版本與日期")]
+    if len(up) != 1 or not mds:
+        bad.append(f"{name}：頁首缺模型版本或本頁最後更新日期")
+    elif up[0] < max(mds):
+        bad.append(f"{name}：本頁最後更新 {up[0]} 早於所讀模型日期 {max(mds)}；改 lib.py 的 UPDATED")
+
 # 公開檔字樣：頁面、登錄清單、產生程式與說明不寫人名（公開 repo、公開網站；決策者寫「專案負責人」）
 BANNED = ("Andy",)
 pub = [os.path.join(HERE, "site", folder, "index.html") for _, folder in PAGES] + [os.path.join(HERE, "ledger", name + ".json") for name, _ in PAGES]

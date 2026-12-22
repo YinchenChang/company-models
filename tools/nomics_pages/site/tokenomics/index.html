@@ -3,7 +3,7 @@
 :root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
-header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}header .meta{color:var(--ink2);font-size:14px;margin:-8px 0 14px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:6px;display:inline-block}header .meta .sep{margin:0 6px;color:#c0c4c9}
 .lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
 .lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
@@ -18,7 +18,7 @@ svg{width:100%;height:auto;display:block;overflow:visible}
 .lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
 .fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
-details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}.src.small{font-size:12px;margin-top:2px}h3.sub2{font-size:16px;margin:18px 0 6px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
@@ -27,7 +27,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 #tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
 @media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
 </style></head><body><div class="wrap">
-<header><h1>Tokenomics｜一 GW 算力的產出、成本與營收</h1><p class="sub">第 0 層：物理與單位經濟。版本 v22.6。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。</p></header>
+<header><h1>Tokenomics｜一 GW 算力的產出、成本與營收</h1><p class="sub">第 0 層：物理與單位經濟。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。</p><p class="meta">模型版本：Tokenomics <b>v22.6</b>（2026-12-12）<span class="sep">｜</span><span style="white-space:nowrap">本頁最後更新：<b>2026-12-22</b></span></p></header>
 <div class="lead"><h3>先講結論</h3><ol><li><b>物理面持續進步</b>：同樣 1 GW，VR200 的 token 產出是 H100 的 9.5 倍，每 token 成本降 87%；最大的一跳已經發生在 H100→GB200，之後每代的倍數小得多。</li><li><b>錢的面勉強打平</b>：2025 年單年每上線 GW 營收是模型估計的全部算力持有成本（自有口徑，不含雲端業者加價）的 1.24 倍（區間 1.12–1.40）；若改用報導的實際算力支出當分母只有 0.64 倍，方向相反。把壽命期內的降價算進去（估計 L 0.76，回本需要 0.81），依模型估計整個壽命期略低於回本；但估計 L 的區間是 0.48–1.14，橫跨回本線，還不能下定論。理論產能只有 7.3% 變成付費 token，利用率與免費占比是關鍵。</li><li><b>最該追蹤</b>：模型推算的新機營收遠高於實績（2026 年第二季，模型的付費 token 是需求面看到的 3.2 倍），之後每季要看實際每 GW 營收有沒有往模型靠近。</li></ol></div>
 <div class="tiles"><div class="tile"><div class="k">VR200 蓋 1 GW</div><div class="v">$50B <span class="u"></span></div><div class="n">資本支出合計</div></div><div class="tile"><div class="k">VR200 養 1 GW</div><div class="v">$12.2B <span class="u">／年</span></div><div class="n">經濟持有成本</div></div><div class="tile"><div class="k">2025 回本比</div><div class="v">1.24 <span class="u">倍</span></div><div class="n">營收 ÷ 模型估計的算力持有成本</div></div><div class="tile"><div class="k">理論產能變現比例</div><div class="v">7.3% <span class="u"></span></div><div class="n">VR200，圖 3</div></div></div>
 <nav><a href="#c1">圖1 產出</a><a href="#c2">圖2 單位成本</a><a href="#c3">圖3 漏斗</a><a href="#c4">圖4 回本</a><a href="#c5">圖5 層級</a><a href="#t1">表1 每GW成本</a><a href="#t2">表2 四道折扣</a><a href="#t3">表3 四層級</a><a href="#t4">表4 診斷</a><a href="#t5">表5 其他晶片</a></nav>
