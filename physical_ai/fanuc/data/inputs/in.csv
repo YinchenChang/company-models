@@ -5,6 +5,8 @@ tp_date,"=EDATE(px_date,12)",日期,Derived,,,"＝EDATE(px_date,12)（原則第 
 val_date,"=DATE(2026,9,30)",日期,Verified,,,Fanuc 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-10-26）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202609.pdf：中間期末 2026-09-30,,評價日（資產負債表日）,,source
 sh_v,=h_shout_h1,十億股,Derived,,,＝Hist 頁期末流通股數 924.91 百萬股（2026-09-30）,,評價日股數（期末流通股數）,,
 payout,0.6,%,Interested-party,,,Fanuc 2026年3月期 決算短信〔日本基準〕（連結）（2026-04）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202603.pdf：配當性向 60%（FY2024、FY2025 實績皆 60.0%）,,配當性向（公司方針）,,source
+inv_v,55.401,¥B,Verified,0.0,,Fanuc 2026年3月期 有価証券報告書 金融商品附註：投資有価証券中第 1 級公允價值 55.401 十億日圓（2026-03-31；關係會社投資 167.210 另以 eq_pe 估值、不含在內）,,投資有価証券：政策保有上市股票（市值；股權橋加項）,,
+lease_v,7.611,¥B,Verified,,,Fanuc 2026年3月期 有価証券報告書 借入金等明細表（2026-03-31；平均利率 4.5%）,,租賃負債（流動 2.783＋非流動 4.828；海外子公司 IFRS）,,
 div_int,72.54,¥/股,Verified,,,Fanuc 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-10-26）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202609.pdf：2027年3月期 第2四半期末 72.54 円（期末予想未定）,,FY2026 中間配當（已決議，2026-09-30 基準、評價日後支付）,,source
 h2_fa,0.25,%,Assumed,0.1,0.4,"上半 FA 訂單 202.4 對營收 119.9（訂單÷營收 1.69，Q 頁）；7–9 月 FA 訂單 1,122 億、2.3 倍，AI、資料中心、半導體、人形零件加工需求（日刊工業新聞／ニュースイッチ（2026-10-27）https://newswitch.jp/p/50631）",,FA 下半營收 ÷ 上半 − 1,,source
 h2_rb,0.08,%,Assumed,0.0,0.15,上半 Robot 訂單÷營收 1.04（Q 頁）；FY2025 下半 ÷ 上半＝(96.6＋109.4)÷(81.0＋91.6)−1＝19%（季節性）,,Robot 下半營收 ÷ 上半 − 1,,
@@ -30,7 +32,7 @@ wc_r,=h_wc_25/h_rev_25,%,Derived,0.3,0.55,＝FY2025 末營運資金水準 416.7 
 rf,0.02817,%,Verified,,,日本財務省 國債金利情報（jgbcme.csv）10 年：2026-11-02 2.817%（https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv；沿用 accretech v0.3.6 同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,,source
 crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 A1、CRP 0.91%（https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html；沿用 accretech v0.3.6）,,日本國家風險溢酬,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%（敏感度 4–6%）,,股權風險溢酬,,
-beta,1.1,x,Assumed,0.85,1.35,未取得：本輪無法讀取股價序列自算 β（規格要求兩來源 Blume 調整中位數）；以日本 FA／機械大型股常見區間假設,,β（槓桿；公司無有息負債＝無槓桿）,,
+beta,1.1,x,Assumed,0.85,1.35,未取得：本輪無法讀取股價序列自算 β（規格要求兩來源 Blume 調整中位數）；以日本 FA／機械大型股常見區間假設,,β（槓桿；只有租賃負債 7.6 十億日圓，視為無槓桿）,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.01,Sens 用 ±1pt；基準 0,,WACC 調整,,
 g_tv,"=MIN(0.03,rf)",%,Derived,0.02,0.03,"＝MIN(3%, rf)，同 accretech 慣例",,永續成長率 g,,
 tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節替代法,,永續價值改用 FCFF×(1＋g) 法（0＝NOPAT 法）,,

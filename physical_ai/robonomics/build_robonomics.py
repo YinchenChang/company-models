@@ -19,8 +19,8 @@ import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter as L
 
-VERSION = "v0.2.3"
-DATE = "20261206"
+VERSION = "v0.2.4"
+DATE = "20261222"
 HERE = os.path.dirname(os.path.abspath(__file__))
 PA = os.path.dirname(HERE)  # physical_ai/
 OUT = os.path.join(HERE, "dist", f"{DATE}_Robonomics_{VERSION}.xlsx")
@@ -549,7 +549,7 @@ s.head(["模型", "變數", "現況", "應讀"])
 for r in [("tesla", "Optimus 對外交付量", "Tesla v0.4 已改讀：線 2b 出貨 × 個股份額。份額初值是前版自設路徑 ÷ 線出貨，不是獨立估計", "已完成；份額的值待專案負責人判斷"),
           ("tesla", "FSD 營收", "Tesla v0.5 已改讀線 1b v0.2 的基準路徑；該路徑目前選 Tesla 模型自己的原檔假設，數值沒有變", "已完成；基準路徑選哪一條待專案負責人判斷"),
           ("lines/smart_car（線 1b）", "Tesla 交付與在用車隊（線自估用）", "自設（年增率）；與 Tesla 模型的交付差 −1% 到 +7%", "Tesla 模型（線自估改讀後才是同一個分母）"),
-          ("harmonic_drive", "全球人形出貨、每台諧波用量", "自設（每台 12 顆）", "線 2b（每台 8 顆，出貨平均）"),
+          ("harmonic_drive", "每台諧波用量", "CY2032 全球人形出貨 v0.1.2 已改讀線 2b；每台用量仍自設（每台 12 顆）", "線 2b（每台 8 顆，出貨平均）"),
           ("hiwin", "全球人形出貨", "自設", "線 2b"),
           ("lines/components（線 6）", "全球輕型車、LiDAR／EMB／SBW 搭載率、AMR 銷量；Robotaxi 美國以外", "自設（人形、工業、Robotaxi 美國已在 v0.2 改讀）", "線 1b、線 3；線 1a 的中國層"),
           ("讀線 6 的個股（Schaeffler、THK、NSK 等）", "線 6 成品檔名", "寫死 v0.1 檔名", "線 6 v0.2"),

@@ -134,7 +134,7 @@
    "code": "OMC"
   },
   "palantir": {
-   "make": "make_v03.sh",
+   "make": "make_v04.sh",
    "code": "PLTR"
   },
   "paloalto": {
@@ -158,7 +158,7 @@
    "code": "RELX"
   },
   "salesforce": {
-   "make": "make_v04.sh",
+   "make": "make_v05.sh",
    "code": "CRM"
   },
   "samsungsds": {
@@ -178,7 +178,7 @@
    "code": "SHOP"
   },
   "snowflake": {
-   "make": "make_v03.sh",
+   "make": "make_v04.sh",
    "code": "SNOW"
   },
   "spgi": {
@@ -206,7 +206,7 @@
    "code": "TRI"
   },
   "trendmicro": {
-   "make": "make_v03.sh",
+   "make": "make_v04.sh",
    "code": "TRENDMICRO"
   },
   "veeva": {
