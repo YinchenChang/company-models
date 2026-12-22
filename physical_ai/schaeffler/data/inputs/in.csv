@@ -32,13 +32,13 @@ px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
 sh_out,944.88,百萬股,Derived,,,stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/,,流通股數（資料商 944.88 百萬）,公司原文未取得；FY2025 加權股數 945（stockanalysis.com Schaeffler 損益表（資料商；頁面 2026-11 下旬）https://stockanalysis.com/quote/etr/SHA0/financials/income-statement/）；庫藏股、股票報酬未取得，視為 0,source;source2
 sh_v,=sh_out,百萬股,Derived,,,＝流通股數,,評價日股數,,
-cash_v,2280,€M,Derived,,,stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/：現金 2.28B,,現金及約當現金（資料商）,,source
-debt_v,=5296+2280,€M,Derived,,,"公司 2026 年前九個月業績新聞稿（2026-11 初；經 industrial-production.de／computer-automation.de／menafn 轉載，未取得公司原文）https://www.computer-automation.de/robotics-en/financial-results-for-q3-2026-schaeffler-cuts-3-460-jobs-in-europe.htm：2026-09-30 淨財務負債 5,296（2025 年底 4,915；槓桿 2.3x）",,"借款（淨財務負債 5,296 ＋ 現金 2,280）",資料商總負債 8.06B 減現金 2.28B ＝ 5.78B，與公司淨財務負債差 約 484（疑為租賃，未查核）,source
-lease_v,0,€M,Assumed,0,484,見 debt_v 說明,,額外租賃負債代理（資料商與公司淨財務負債差）,基準 0（假設已含在公司淨財務負債內）；高案 484,
+cash_v,2377,€M,Verified,,,"Schaeffler Q3 2026 Factbook（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/presentations/2026_q3_schaeffler_factbook.pdf）：2026-09-30 現金及約當現金 2,377",,現金及約當現金（2026-09-30）,"v0.1 原值 2,280（資料商 stockanalysis）",source
+debt_v,=6482+1091,€M,Derived,,,"Schaeffler 2026 年前九個月中期報告（Interim Statement 9M 2026）合併財務狀況表 p.16（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/reports/2026_9m_schaeffler_interim_statement_en_y5om7w.pdf）：Financial debt 非流動 6,482、流動 1,091",,"金融負債（2026-09-30；非流動 6,482＋流動 1,091）","v0.1 原為「淨財務負債 5,296 ＋ 現金 2,280」（轉載報導，圖表讀數）；改用公司財務狀況表",source
+lease_v,=362+125,€M,Derived,,,Schaeffler 2026 年前九個月中期報告（Interim Statement 9M 2026）合併財務狀況表 p.16（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/reports/2026_9m_schaeffler_interim_statement_en_y5om7w.pdf）：Lease liabilities 非流動 362、流動 125,,租賃負債（2026-09-30；非流動 362＋流動 125）,v0.1 原為代理值 0（區間 0–484，Assumed）,
 pens_v,800,€M,Assumed,0,1500,未找到 2026-09-30 退休金準備；德國公司大型退休金義務為常識性存在（Assumed）,,退休金負債（淨額；未找到本期值）,"區間 0–1,500；Vitesco 併入後可能更高——此為承重未取得資料",
 inv_v,0,€M,Assumed,,,未取得,,其他非流動金融資產,,
 inv_k,1.0,x,Assumed,,,基準無金額（0）,,其他非流動金融資產計入比例,,
-mi_v,150,€M,Assumed,0,300,未取得（Vitesco 併入後有少數股東）；由非支配損益 32 以 5–10% 報酬倒推約 300–600（Derived 粗估），基準取較低值,,非支配股東權益,,
+mi_v,158,€M,Verified,,,Schaeffler 2026 年前九個月中期報告（Interim Statement 9M 2026）合併財務狀況表 p.16（https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/reports/2026_9m_schaeffler_interim_statement_en_y5om7w.pdf）：Non-controlling interests 158（2025-12-31 152；資料商 stockanalysis 同值）,,非支配股東權益（2026-09-30，帳面）,v0.1 原為 150（Assumed，區間 0–300）,
 stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
 rf,0.0326,%,Verified,,,德國 10 年期公債殖利率：2026-11-09 約 3.26%（Trading Economics 新聞頁 https://tradingeconomics.com/germany/government-bond-yield/news/600706；11-20 值未取得；逾期）,,無風險利率（德國 10 年期公債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,

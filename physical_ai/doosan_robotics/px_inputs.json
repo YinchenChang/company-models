@@ -1,0 +1,102 @@
+{
+ "folder": "physical_ai/doosan_robotics",
+ "own_symbol": "454910.KS",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E52",
+   "kind": "value",
+   "symbol": "454910.KS",
+   "anchor": 47500,
+   "anchor_close": 47500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B52",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "454910.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H52",
+   "kind": "note",
+   "symbol": "454910.KS",
+   "anchor": 47500.0,
+   "anchor_close": 47500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E53",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "454910.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "E83",
+   "kind": "value",
+   "symbol": "277810.KQ",
+   "anchor": 408000,
+   "anchor_close": 408000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H83",
+   "kind": "note",
+   "symbol": "277810.KQ",
+   "anchor": 408000.0,
+   "anchor_close": 408000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E88",
+   "kind": "value",
+   "symbol": "9880.HK",
+   "anchor": 57.900002,
+   "anchor_close": 57.900002
+  },
+  {
+   "sheet": "In",
+   "cell": "H88",
+   "kind": "note",
+   "symbol": "9880.HK",
+   "anchor": 57.900002,
+   "anchor_close": 57.900002
+  },
+  {
+   "sheet": "In",
+   "cell": "E93",
+   "kind": "value",
+   "symbol": "2432.HK",
+   "anchor": 14.4,
+   "anchor_close": 14.4
+  },
+  {
+   "sheet": "In",
+   "cell": "H93",
+   "kind": "note",
+   "symbol": "2432.HK",
+   "anchor": 14.4,
+   "anchor_close": 14.4
+  },
+  {
+   "sheet": "In",
+   "cell": "E98",
+   "kind": "value",
+   "symbol": "4585.TW",
+   "anchor": 171,
+   "anchor_close": 171.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H98",
+   "kind": "note",
+   "symbol": "4585.TW",
+   "anchor": 171.0,
+   "anchor_close": 171.0
+  }
+ ]
+}

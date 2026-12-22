@@ -1,12 +1,12 @@
-"""Ouster（OUST）個股閱讀頁 v2.0。用法：python3 ouster.py 輸出.html 清單.json（在 company-models 根目錄執行）。
+"""Ouster（OUST）個股閱讀頁 v2.1。用法：python3 ouster.py 輸出.html 清單.json（在 company-models 根目錄執行）。
 模型 v0.1（2026-11-29，已含 2026 年第三季財報）。圖 1 回答「現價要成立，市場要給多高的倍數、出貨要長多快」。本頁不改模型任何輸入。
 會計年度＝日曆年（FY2026＝2026 年）。"""
 import sys
 from swp import *
 
 P = "Ouster"
-s = S(P, "physical_ai/ouster/dist/*Ouster個股模型_v*.xlsx", "美元", "百萬美元", 26.37, "2026-12-16",
-      "Yahoo Finance 日線 OUST（physical_ai/map/data/prices.csv，每週換價 2026-12-17 抓取）")
+s = S(P, "physical_ai/ouster/dist/*Ouster個股模型_v*.xlsx", "美元", "百萬美元", 30.75, "2026-12-21",
+      "Yahoo Finance 日線 OUST（physical_ai/map/data/prices.csv，每週換價 2026-12-22 抓取）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
@@ -16,7 +16,7 @@ In = lambda key, col="E": N("輸入", f"In {key}（{col} 欄）", "In", f"{col}{
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 9, '加權目標價')}")
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 10, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價（EV ÷ 營收）", "Val", f"B{A('Val', 11, 'Comparable 目標價（EV')}")
-px = N("橫幅", "模型現價（2026-11-20）", "Val", f"B{A('Val', 13, '現價')}")
+px = N("橫幅", "模型現價（2026-12-21）", "Val", f"B{A('Val', 13, '現價')}")
 rate_m = Sx("橫幅", "模型投資建議（模型現價）", "Val", f"B{A('Val', 19, '投資建議')}")
 gate = Sx("對帳", "入不敷出判定", "Val", f"B{A('Val', 18, '入不敷出判定')}")
 gate_v = N("對帳", "收支關卡：情境 B FY2026–FY2030 自由現金流合計", "Val", f"B{A('Val', 17, '入不敷出判定用')}")
@@ -33,7 +33,7 @@ liqB = N("命題", "情境 B 最低年末淨現金（FY2026–FY2030）", "Val",
 liqC = N("命題", "情境 C 最低年末淨現金（FY2026–FY2032）", "Val", f"B{A('Val', 21, '期間流動性：情境 C')}")
 wacc_s = Sx("估值", "折現率／股權成本／永續成長／RONIC", "Val", f"B{A('Val', 31, 'WACC')}")
 peer = N("命題", "同業 EV ÷ 營收中位數（4 家）", "Val", f"B{A('Val', 33, '同業 EV ÷ 營收中位數')}")
-rel_now = N("命題", "現行相對倍數（2026-11-20）", "Val", f"B{A('Val', 34, '現行相對倍數')}")
+rel_now = N("命題", "現行相對倍數（2026-12-21）", "Val", f"B{A('Val', 34, '現行相對倍數')}")
 ev_tp = N("命題", "加權目標價隱含 EV ÷ FY2027 營收", "Val", f"B{A('Val', 37, '隱含 EV ÷ FY2027 營收')}")
 ev_px = N("命題", "模型現價隱含 EV ÷ FY2027 營收", "Val", f"B{A('Val', 38, '現價隱含 EV ÷ FY2027 營收')}")
 cons = N("估值", "賣方平均目標價（2026-11-21）", "Val", f"B{A('Val', 40, '市場共識目標價')}")
@@ -81,7 +81,7 @@ rr = [[str(raw("Recon", f"A{i}")).split("（")[0].split(" vs")[0] + "　vs　" +
 for i, k in ((19, "rel_k"), (20, "rel_k"), (21, "oxg_adj"), (22, "oxg_adj"), (23, "lug_B"), (24, "lug_B")):
     assert raw("Recon", f"B{i}") == k, (i, raw("Recon", f"B{i}"))
 k_need = N("表4", "目標價＝模型現價所需相對倍數係數", "Recon", "C19"); k_up = N("表4", "升一級所需相對倍數係數（模型現價）", "Recon", "C20")
-ox_need = Sx("表4", "目標價＝模型現價所需營業費用年增平移", "Recon", "C21"); ox_up = N("表4", "升一級所需營業費用年增平移（模型現價）", "Recon", "C22")
+ox_need = Sx("表4", "目標價＝模型現價所需營業費用年增平移", "Recon", "C21"); ox_up = Sx("表4", "升一級所需營業費用年增平移（模型現價）", "Recon", "C22")
 lu_need = N("表4", "目標價＝模型現價所需 FY2027 出貨年增", "Recon", "C23"); lu_up = N("表4", "升一級所需 FY2027 出貨年增（模型現價）", "Recon", "C24")
 assert "無解" in ox_need
 
@@ -108,7 +108,7 @@ k_chk = calc("圖1", "核對：模型現價所需係數（本頁算法）", 1 + 
 assert abs(k_chk - k_need) < 0.02, (k_chk, k_need)
 k_now = calc("圖1", "目標價＝收盤所需相對倍數係數", 1 + ((s.px2 - w_dcf * tp_dcf) / (1 - w_dcf) - tp_cmp) / evp, "1 ＋（（收盤 − DCF 權重 × DCF）÷（1 − DCF 權重）− Val!B11）÷ 企業價值部分")
 ev_now = calc("命題", "收盤隱含 EV ÷ FY2027 營收（基準）", (ev_px * rev[4] + (s.px2 - px) * sh_v) / rev[4], "（Val!B38 × FY2027 營收 ＋（收盤 − 模型現價）× 股數）÷ FY2027 營收")
-ev_self = N("命題", "Ouster EV ÷ 未來 12 個月營收（2026-11-20）", "Val", f"B{A('Val', 32, '現行 EV ÷ 未來 12 個月營收')}")
+ev_self = N("命題", "Ouster EV ÷ 未來 12 個月營收（2026-12-21）", "Val", f"B{A('Val', 32, '現行 EV ÷ 未來 12 個月營收')}")
 ev_ntm_now = calc("命題", "收盤的 EV ÷ 未來 12 個月營收", ev_self * ev_now / ev_px, "Val!B32 × 收盤 EV ÷ 模型現價 EV（分母不變）")
 rel_close = calc("命題", "收盤的相對同業倍數", ev_ntm_now / peer, "上一列 ÷ Val!B33")
 k_up_now = calc("表4", "改為放空所需相對倍數係數（收盤）", 1 + ((0.5 * s.px2 - w_dcf * tp_dcf) / (1 - w_dcf) - tp_cmp) / evp, "同 k_now，目標改為收盤 × 0.5")
@@ -122,7 +122,7 @@ ways = [("現金流折現", tp_dcf), ("同業比較（EV ÷ 營收）", tp_cmp),
         ("同業倍數取最高的一家（Ambarella）", tp_evh), ("Ouster 維持現行相對同業的溢價", tp_k), ("只看樂觀情境", tp_A)]
 c0 = card("c0", "圖 1｜本頁最重要的一張", "現價要成立，市場要給多高的倍數、出貨要長多快？",
           f"<b>倍數要到同業中位數的 {fmt(k_now, 1)} 倍，現在約 {rng} 倍。</b>收盤 {fmt(s.px2, 2)} {UN} 的企業價值約是未來 12 個月營收的 {fmt(ev_ntm_now, 1)} 倍，同業中位數 {fmt(peer, 2)} 倍，溢價約 {fmt(rel_close, 1)} 倍（分母改用模型 FY2027 營收是 {fmt(rel_m, 1)} 倍）。"
-          f"就算 Ouster 永遠保有 11-20 的溢價（{fmt(rel_now, 1)} 倍），目標價也只有 {fmt(tp_k, 1)} {UN}（{spct(U(tp_k))}），因為另一半的現金流折現只值 {fmt(tp_dcf, 1)}。"
+          f"就算 Ouster 永遠保有 12-21 的溢價（{fmt(rel_now, 1)} 倍），目標價也只有 {fmt(tp_k, 1)} {UN}（{spct(U(tp_k))}），因為另一半的現金流折現只值 {fmt(tp_dcf, 1)}。"
           f"要等於收盤，溢價要到 {fmt(k_now, 1)} 倍。最寬鬆的換法（只看樂觀情境）{fmt(tp_A, 1)}，仍低 {pct(-U(tp_A), 0)}。",
           hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"收盤 {fmt(s.px2, 2)}"), ml=320),
           f"長條顏色＝該算法照評等規則的評等（用收盤算）。除前三列外，每一列是模型改一項輸入後整本重算的加權目標價。收盤的溢價是本頁把 Val!B32 按收盤換算（未來 12 個月營收不變）。「溢價要到 {fmt(k_now, 1)} 倍」是本頁由基準與高案兩點反推（相對倍數只放大企業價值、不放大淨現金）；用模型現價 {fmt(px, 2)} 算得 {fmt(k_chk, 2)}，與模型反解 {fmt(k_need, 2)} 一致。",
@@ -162,11 +162,14 @@ picks = [("只看樂觀情境", R("w_A", "組合")), ("FY2027 出貨年增取高
 cases, rates, flips, up_fl, ch1 = fig1(s, tp, rate, picks)
 op_fl = [x for x in flips if not x["val"]]
 assert all(rating(U(x["tp"])) in ("強力放空", "放空", "中立") for x in s.sens_rows)
-assert {x["key"] for x in op_fl} == {"lug_B", "fade_lu"}, {x["key"] for x in op_fl}
+assert {x["key"] for x in op_fl} <= {"lug_B", "fade_lu"} and op_fl, {x["key"] for x in op_fl}
+OPN = {"lug_B": "FY2027 年增 70%", "fade_lu": "衰減係數取高"}
+op_txt = "、".join(OPN[x["key"]] for x in op_fl)
+op_n = "兩項" if len(op_fl) == 2 else "一項"
 neu = [x for x in flips if rating(U(x["tp"])) == "中立"]
 assert [x["key"] for x in neu] == ["w_A"]
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
-          f"<b>只有「只看樂觀情境」會回到中立；其餘最多改為放空。</b>會改為放空的單項共 {len(flips) - len(neu)} 個，營運面只有出貨增速兩項（FY2027 年增 70%、衰減係數取高），其餘是倍數與折現率。距放空邊界 {fmt(dist, 1)} 個百分點（加權目標價到 {fmt(px_up1, 1)} {UN}）。",
+          f"<b>只有「只看樂觀情境」會回到中立；其餘最多改為放空。</b>會改為放空的單項共 {len(flips) - len(neu)} 個，營運面只有出貨增速{op_n}（{op_txt}），其餘是倍數與折現率。距放空邊界 {fmt(dist, 1)} 個百分點（加權目標價到 {fmt(px_up1, 1)} {UN}）。",
           ch1, f"每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝照評等規則的評等，用收盤 {fmt(s.px2, 2)} {UN} 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。", "Val!B9；Sens 頁各案。")
 sec1 = sec("s1", "1　命題與核心問題",
            f"<b>命題：</b>Ouster 賣數位 LiDAR 給工業、機器人、智慧基礎設施與國防客戶，2026 前九個月營收年增 {pct(g9, 0)}。收盤的企業價值約是未來 12 個月營收的 {fmt(ev_ntm_now, 1)} 倍，同業中位數 {fmt(peer, 2)} 倍；本頁的推論是，這等於相信出貨會快速放大、而且很快轉為賺錢。"
@@ -175,7 +178,7 @@ sec1 = sec("s1", "1　命題與核心問題",
 
 four = [("現金流折現", tp_dcf), ("同業比較（EV ÷ 營收）", tp_cmp), ("兩法各半（主要目標價）", tp), ("賣方平均（2026-11-21，只作對照）", cons)]
 c2 = card("c2", "圖 2", "四個目標價對收盤，各在哪裡？",
-          f"<b>兩個方法接近：現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}</b>，各半 {fmt(tp, 1)}（{spct(up)}，{rate}）。賣方平均 {fmt(cons, 1)} {UN}，約是收盤的兩倍。",
+          f"<b>兩個方法：現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}</b>，各半 {fmt(tp, 1)}（{spct(up)}，{rate}）。賣方平均 {fmt(cons, 1)} {UN}，約是收盤的 {fmt(cons / s.px2, 1)} 倍。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(s.px2, f"收盤 {fmt(s.px2, 2)}"), ml=300),
           f"目標價是 12 個月後的價值。折現率／股權成本／永續成長／新投資報酬率：{esc(wacc_s)}（只有租賃負債）。同業比較＝同業 EV ÷ 未來 12 個月營收中位數 × FY2027 營收＋淨現金，相對倍數 1（沒有歷史讀數）。兩法各 50%。", "Val!B9:B11、B31、B40。")
 t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
@@ -189,11 +192,11 @@ c3, c4 = (c.replace("Sens 頁 D、E 欄", "Sens 頁 E、F 欄") for c in (c3, c4
 sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動。") + c3 + c4
 t4 = tcard("t4", "表 4", "股價要成立，哪一項要變成多少？",
            f"<b>相對倍數係數要由 1 變成 {fmt(k_need, 1)}（模型現價 {fmt(px, 2)}；收盤 {fmt(s.px2, 2)} 要 {fmt(k_now, 1)}），或 FY2027 出貨年增由 {pct(lug_b, 0)} 變成 {pct(lu_need, 0)}</b>；營業費用年增在搜尋範圍內無解。"
-           f"要改為放空，係數要 {fmt(k_up_now, 2)}（收盤；模型現價 {fmt(k_up, 2)}）、或出貨年增 {pct(lu_up, 0)}、或費用年增每年少 {fmt(-ox_up * 100, 1)} 個百分點。",
+           f"要改為放空，係數要 {fmt(k_up_now, 2)}（收盤；模型現價 {fmt(k_up, 2)}）、或出貨年增 {pct(lu_up, 0)}（只靠壓費用年增，在 −10 到 +4 個百分點的區間內做不到）。",
            table(["要改的那一項", "模型", "現價成立要", "改為放空要"], [["相對倍數係數（同業比較的企業價值部分）", "1", f"{fmt(k_need, 2)}（收盤 {fmt(k_now, 2)}）", f"{fmt(k_up, 2)}（收盤 {fmt(k_up_now, 2)}）"],
                                                                 ["FY2027 LiDAR 出貨年增（基準情境）", pct(lug_b, 0), pct(lu_need, 1), pct(lu_up, 1)],
-                                                                ["營業費用年增平移（三情境）", "0", esc(ox_need), f"{fmt(ox_up * 100, 1)} 個百分點"]]),
-           "反解是模型整本重算（Recon 頁），用模型現價 2026-11-20 收盤；括號內「收盤」的相對倍數係數是本頁換算（係數與目標價是線性關係）。出貨年增與費用的反解沒有用收盤重算，收盤較高，所需值會更大。", "Recon!B19:D24；Sens 頁 rel_k 案。")
+                                                                ["營業費用年增平移（三情境）", "0", esc(ox_need), esc(ox_up)]]),
+           "反解是模型整本重算（Recon 頁），用模型現價 2026-12-21 收盤；括號內「收盤」的相對倍數係數是本頁換算（係數與目標價是線性關係）。出貨年增與費用的反解沒有用收盤重算，收盤較高，所需值會更大。", "Recon!B19:D24；Sens 頁 rel_k 案。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 pc = lambda arr: [v * 100 for v in arr]
 c5 = card("c5", "圖 5", "營業利益率：三個情境，什麼時候開始賺錢？",
@@ -211,7 +214,7 @@ t8 = tcard("t8", "表 8", "模型和公司數字對得上嗎？",
            f"模型 FY2027 營收 {fmt(rev[4], 0)} 比現價隱含的未來 12 個月營收 {fmt(r_ntm, 0)} 高；毛利率與費用年增都取公司長期框架的上緣；FY2027 出貨 {fmt(units[2], 1)} 千顆，不到公司 2027 年底產能 {fmt(cap27, 0)} 千顆的一半。",
            table(["項目", "模型（基準）", "公司或對照"], rr), "公司指引與長期框架是公司說法（Interested-party）；未來 12 個月營收由資料商共識倍數換算。只作對照。", "Recon!B3:C15。")
 sec8 = sec("s8", "6　對帳") + t8
-t9, bad = checks_card(s, "t9", "表 9", [["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）；模型用 2026-11-20 收盤 {fmt(px, 2)}"],
+t9, bad = checks_card(s, "t9", "表 9", [["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）；模型用 2026-12-21 收盤 {fmt(px, 2)}"],
                                          ["最新一季", "已含 2026 年第三季（2026-11-03）；第四季財報預計 2027 年 2–3 月"],
                                          ["收支關卡", f"不通過（基準情境 FY2026–FY2030 自由現金流 {fmt(gate_v, 0)} 百萬美元）；只影響買進評等，對放空沒有作用"]], "", "", "Val；Recon。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
@@ -220,17 +223,17 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>每季可觀察</b>：LiDAR 出貨顆數、產品毛利率、營業費用與股份支付、股數與 ATM 增資、國防與機器人訂單公告。"])
 pend = box("之後要滾進模型的事項（本頁沒有改模型）", [
     "<b>2026 年第四季與全年財報</b>（預計 2027 年 2–3 月）公布後滾入；相機（StereoLabs）營收公司未揭露。",
-    "<b>同業倍數</b>是 2026-11-20 的值；國防、機器人相關營收未揭露，無法建模。"], cls="pend")
+    "<b>同業倍數</b>是 2026-12-21 的值；國防、機器人相關營收未揭露，無法建模。"], cls="pend")
 sec9 = sec("s9", "7　資料狀態") + t9 + inval + pend
 
 banner = (f"<p>Ouster 收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。營收倍數是同業的 {fmt(rel_close, 1)} 倍；模型認為出貨會長，但單價降、費用跟著長，基準情境到 FY2032 都不賺錢。</p>")
 obs = [f"<b>評等：{rate}。</b>現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}，兩種方法都遠低於收盤；連樂觀情境也只有 {fmt(tpS[0], 1)}。",
        f"<b>為什麼看空：營收會長，利潤跟不上。</b>費用含股份支付每年 +{pct(oxg_b, 0)}，基準情境營業利益率最高 {pct(om_maxB, 1)}；2026 前九個月股份支付就占營收 {pct(sbc_r, 0)}。",
-       f"<b>現價要成立，倍數要到同業的 {fmt(k_now, 1)} 倍。</b>現在約 {rng} 倍；就算維持 11-20 的 {fmt(rel_now, 1)} 倍，目標價也只有 {fmt(tp_k, 1)}。",
+       f"<b>現價要成立，倍數要到同業的 {fmt(k_now, 1)} 倍。</b>現在約 {rng} 倍；就算維持 12-21 的 {fmt(rel_now, 1)} 倍，目標價也只有 {fmt(tp_k, 1)}。",
        f"<b>放空的主要風險是倍數與出貨。</b>FY2027 出貨年增到 70%，或同業倍數往 Ambarella 靠，評等改為放空。",
        "<b>最需要觀察：</b>季度 LiDAR 出貨顆數、營業費用與股份支付、增資與股數、國防與機器人訂單。"]
 tiles = [("收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("相對同業倍數", fmt(rel_close, 1), "倍", "EV ÷ 未來 12 個月營收"),
          ("FY2027 出貨年增", pct(lug_b, 0), "", "模型基準"), ("股份支付 ÷ 營收", pct(sbc_r, 0), "", "2026 前九個月"), ("基準最高營業利益率", pct(om_maxB, 1), "", "FY2026–FY2032")]
 foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；收盤取自 Yahoo Finance（地圖每週換價檔）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s8", "6 對帳"), ("s9", "7 資料狀態")]
-build(s, "Ouster（OUST）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.0", rec=False, navs=navs)
+build(s, "Ouster（OUST）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.1", rec=False, navs=navs)

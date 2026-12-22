@@ -40,7 +40,7 @@ stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2
 rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與 AI半導體 勝宏科技、中際旭創 模型同一取值，跨模型一致）,,無風險利率（中國 10 年期國債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
 crp,0.0091,%,Verified,,,Damodaran Country Risk Premium 表（2026-01 更新）：China CRP 0.91%（與 AI半導體 中國個股模型同值）,,中國國家風險溢酬,,source
-beta,1.5,x,Assumed,1.2,2.0,stockanalysis.com（資料商；S&P Global 彙整；讀取 2026-11-23）：9880 5 年 β 3.18（上市 2023-12，未滿 3 年，不採用）,,β,以高成長虧損型硬體股 1.5 為基準，區間 1.2–2.0,source
+beta,"=MEDIAN(0.67*3.18+0.33,0.67*3.06+0.33)",x,Derived,1.5,3.18,stockanalysis.com 9880 statistics（資料商；2026-10-18 頁面）β 3.18；Simply Wall St 9880（資料商；2026-12-05 頁面）β 3.06；investing.com 亦為 3.18（疑與 stockanalysis 同源，不另計）。上市 2023-12-29，實際約 3 年資料，非完整 5 年,,β（兩資料商原始 β 各自 Blume 調整後取中位數）,v0.1 原為 1.5（Assumed，因未滿 5 年不採用實測）；本版依完整判準改用實測，低案保留 1.5、高案 3.18（原始 β）,source
 kd,=rf+0.02,%,Assumed,,,rf ＋ 2pt（2025 利息費用 0.026 ÷ 平均借款約 13.3 億 ≈ 2%）,,稅前負債成本,,
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC；高案 +5pt,,RONIC − WACC,,

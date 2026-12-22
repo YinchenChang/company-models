@@ -1,0 +1,139 @@
+{
+ "folder": "physical_ai/lges",
+ "own_symbol": "373220.KS",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E104",
+   "kind": "value",
+   "symbol": "373220.KS",
+   "anchor": 299500,
+   "anchor_close": 299500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B104",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "373220.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H104",
+   "kind": "note",
+   "symbol": "373220.KS",
+   "anchor": 299500.0,
+   "anchor_close": 299500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E105",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "373220.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "E128",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "300750.SZ",
+     "anchor_close": 227.779999,
+     "text": "227.779999"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B128",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300750.SZ"
+  },
+  {
+   "sheet": "In",
+   "cell": "H128",
+   "kind": "note",
+   "symbol": "300750.SZ",
+   "anchor": 227.779999,
+   "anchor_close": 227.779999
+  },
+  {
+   "sheet": "In",
+   "cell": "E129",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6752.T",
+     "anchor_close": 2687.0,
+     "text": "2687"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B129",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6752.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H129",
+   "kind": "note",
+   "symbol": "6752.T",
+   "anchor": 2687.0,
+   "anchor_close": 2687.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E130",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "006400.KS",
+     "anchor_close": 402500.0,
+     "text": "402500"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H130",
+   "kind": "note",
+   "symbol": "006400.KS",
+   "anchor": 402500.0,
+   "anchor_close": 402500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E134",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "373220.KS",
+     "anchor_close": 299500.0,
+     "text": "299500"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B134",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "373220.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H134",
+   "kind": "note",
+   "symbol": "373220.KS",
+   "anchor": 299500.0,
+   "anchor_close": 299500.0
+  }
+ ]
+}

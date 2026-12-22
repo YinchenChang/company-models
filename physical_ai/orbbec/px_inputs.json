@@ -1,0 +1,143 @@
+{
+ "folder": "physical_ai/orbbec",
+ "own_symbol": "688322.SS",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "688322.SS"
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "value",
+   "symbol": "688322.SS",
+   "anchor": 85.09,
+   "anchor_close": 85.089996
+  },
+  {
+   "sheet": "In",
+   "cell": "B6",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "688322.SS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H6",
+   "kind": "note",
+   "symbol": "688322.SS",
+   "anchor": 85.089996,
+   "anchor_close": 85.089996
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C5",
+   "kind": "value",
+   "symbol": "2382.HK",
+   "anchor": 58.5,
+   "anchor_close": 58.5
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2382.HK"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C6",
+   "kind": "value",
+   "symbol": "603501.SS",
+   "anchor": 83.91,
+   "anchor_close": 83.910004
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D6",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "603501.SS"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C7",
+   "kind": "value",
+   "symbol": "011070.KS",
+   "anchor": 267500,
+   "anchor_close": 267500.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D7",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "011070.KS"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C8",
+   "kind": "value",
+   "symbol": "002475.SZ",
+   "anchor": 45.7,
+   "anchor_close": 45.700001
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D8",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "002475.SZ"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C9",
+   "kind": "value",
+   "symbol": "HSAI",
+   "anchor": 11.83,
+   "anchor_close": 11.83
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D9",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "HSAI"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C10",
+   "kind": "value",
+   "symbol": "2498.HK",
+   "anchor": 13.32,
+   "anchor_close": 13.32
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D10",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2498.HK"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C13",
+   "kind": "value",
+   "symbol": "688322.SS",
+   "anchor": 85.09,
+   "anchor_close": 85.089996
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D13",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "688322.SS"
+  }
+ ]
+}
