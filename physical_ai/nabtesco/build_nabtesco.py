@@ -650,7 +650,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
     eps = lambda s: " | ".join(f"{P[f'{COL[y]}{PR[s]['eps']}'].value:,.0f}" if isinstance(P[f'{COL[y]}{PR[s]['eps']}'].value, (int, float)) else "—" for y in YRS)
     scn = "\n".join(f"| 情境 {s}（{SCN[s]}） | {f0(g(chr(66+i)+str(VR['dcfr'])))} | {f0(g(chr(66+i)+str(VR['cu'])))} | {f0(g(chr(66+i)+str(VR['tps'])))} |" for i, s in enumerate(SC))
     inv = lambda k: wb['In']['E' + str([r for r in range(1, 400) if wb['In']['A' + str(r)].value == k][0])].value
-    px_, pxp = inv("px"), inv("px_prev")
+    px_, pxp = inv("px"), inv("px_prev"); pxd = f"{inv('px_date'):%Y-%m-%d}"
     tiers = [(0.5, "強力買進"), (0.25, "買進"), (-0.25, "中立"), (-0.5, "放空")]
     rt_at = lambda u: next((n for t, n in tiers if (u > t if t > 0 else u >= t)), "強力放空")
     rts = sorted(set(c['rt'] for c in sens['cases']))
@@ -674,10 +674,10 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 |---|---|---|---|
 {scn}
 
-- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、分部本益比加總 {f0(cmp_)}），現價 {f0(px_)}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、分部本益比加總 {f0(cmp_)}），現價 {f0(px_)}（{pxd} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
 - 方法：DCF 標準版 FCFF（WACC {V['B' + str(VR['pe'] - 1)].value}，為 WACC／ke／g／RONIC）50%＋分部本益比加總 50%（CMP 用機器人與 FA 同業 6 家中位數、TRS 用 Knorr-Bremse 與川崎重工、ACB 用 ASSA ABLOY 與 dormakaba、MFR 與全社費用用全體 10 家中位數；FY2028 分部營業利益 × 稅後）。相對倍數係數 1.00（未調整：缺 Nabtesco 對同業的歷史相對倍數）。
-- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行前瞻 P/E {inv("pe_self"):.2f} 倍（資料商 2026-11-13 NTM 18.40 倍 × 2026-11-20 收盤 ÷ 11-13 收盤；Derived，EPS 不變）。
-- **現價改用 2026-11-20 收盤 {f0(px_)}**（Yahoo Finance 日線；第 3 季決算 11-13 盤後公布，11-16 收盤 3,574、11-20 收盤 {f0(px_)}，較前版 2026-11-13 收盤 {f0(pxp)} {pc(px_/pxp-1)}）。對照：若以前版 11-13 收盤計，上檔約 {pc(tp/pxp-1)}，評等為{rt_at(tp/pxp-1)}（目標價受現價影響僅經評價日股數與 WACC 權重，幅度小）。
+- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行前瞻 P/E {inv("pe_self"):.2f} 倍（資料商 2026-11-13 NTM 18.40 倍 × {pxd} 收盤 ÷ 11-13 收盤；Derived，EPS 不變）。
+- **現價用 {pxd} 收盤 {f0(px_)}**（Yahoo Finance 日線；第 3 季決算 11-13 盤後公布，11-16 收盤 3,574、11-20 收盤 3,105，其後回升；較前版 2026-11-13 收盤 {f0(pxp)} {pc(px_/pxp-1)}）。對照：若以前版 11-13 收盤計，上檔約 {pc(tp/pxp-1)}，評等為{rt_at(tp/pxp-1)}（目標價受現價影響僅經評價日股數與 WACC 權重，幅度小）。
 
 ## 營收分部（官方報告分部；PL 頁三情境，情境 B 摘要，¥B）
 | 列 | {" | ".join(f"FY{y}" for y in YRS)} |
@@ -745,7 +745,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 ## 版本紀錄
 - v0.1（2026-11-16）：初版；現價 4,149（2026-11-13 收盤）；加權目標價 4,214、上檔 +1.6%、估值評等 中立、投資建議 中立。
-- v0.1.1（2026-11-23）：現價 4,149 → 4,270（2026-11-20 收盤，Yahoo Finance 日線）；加權目標價 4,214 → 4,208；上檔 +1.6% → -1.5%；估值評等 中立 → 中立、投資建議 中立 → 中立；Fanuc 前瞻 P/E 與 pe_self 依新收盤等比例換算（Derived）；其他假設不變。新增 HTML 展示層。
+- v0.1.1（2026-11-23）：現價 4,149 → 3,105（2026-11-20 收盤，Yahoo Finance 日線）；加權目標價 4,214 → 4,279；上檔 +1.6% → +37.8%；估值評等 中立 → 買進、投資建議 中立 → 買進；Fanuc 前瞻 P/E 與 pe_self 依新收盤等比例換算（Derived）；其他假設不變。新增 HTML 展示層。
 - v0.1.2（2026-12-22，Gemini 稽核成立項目）：股數改用 10 月買回實績（113.908 百萬股）；計入其他金融資產 26.258 十億日圓；前推年數改為（目標價時點 − 評價日）÷ 365；FY2025 改用訂正後數字；同業前瞻 P/E 換算到同一天；Q 頁補標記、Sens 補 build_id 與模型狀態。加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
@@ -755,7 +755,7 @@ def main():
     if "--raw" in sys.argv:
         ov = json.loads(os.environ.get("NAB_OVERRIDE", "{}"))
         build(sys.argv[sys.argv.index("--raw") + 1], ov); return
-    base = run_case({}, "base"); print("基準", base); px0 = in_val("px", "base")
+    base = run_case({}, "base"); print("基準", base); px0 = base["tp"] / (1 + base["up"])  # 現價＝本次實際使用的收盤（含每週換價）
     cases = []
     # β 低／高為公式（基準 ± 0.3）：以數值覆寫
     import statistics

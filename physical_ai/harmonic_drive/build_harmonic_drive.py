@@ -772,7 +772,7 @@ def write_readme(path, meta, sens):
     sv = {a: b for a, b, _ in sens["solve"]}
     t = open(os.path.join(HERE, "README_template.md"), encoding="utf-8").read()
     rep = dict(
-        build_id=sens["build_id"], tp=f"{g('tp'):,.0f}", dcf=f"{g('dcf_tp'):,.0f}", cmp=f"{g('cmp_tp'):,.0f}", px=f"{I['px']:,.0f}",
+        build_id=sens["build_id"], tp=f"{g('tp'):,.0f}", dcf=f"{g('dcf_tp'):,.0f}", cmp=f"{g('cmp_tp'):,.0f}", px=f"{I['px']:,.0f}", px_date=f"{I['px_date']:%Y-%m-%d}", tp_date=f"{I['tp_date']:%Y-%m-%d}",
         up=f"{g('up'):+.1%}", rating=g("rating"), rec=g("rec"), gate=f"{g('gate_b'):,.1f}", gate_t=g("gate_t"), dist=f"{g('dist') * 100:.1f}",
         up_b=f"{g('up_b'):,.0f}" if isinstance(g("up_b"), (int, float)) else str(g("up_b")),
         wacc=f"{g('wacc'):.2%}", ke=f"{g('ke'):.2%}", gtv=f"{I['g_tv']:.2%}", beta=f"{I['beta']:.2f}",

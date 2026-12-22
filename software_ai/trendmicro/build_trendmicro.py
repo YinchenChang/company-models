@@ -502,7 +502,7 @@ rc("sb0", "DCF 每股價值（評價日；現行）", *[f"=Val!{c}{VR['ps0']}" f
 rc("sb1", "DCF 每股價值（評價日；股票薪酬加回）", *[f"=Val!{c}{VR['ps0s']}" for c in "BCD"], None, "加回現值見 Val 頁；sbc_ab 為合併株式報酬費用占營收", fmts=[None, "#,##0", "#,##0", "#,##0"])
 rc("sb2", "DCF 目標價（現行）", *[f"=Val!{c}{VR['dcf']}" for c in "BCD"], f"=Val!B{VR['tpdcf']}", "", fmts=[None, "#,##0", "#,##0", "#,##0", "#,##0"])
 rc("sb3", "DCF 目標價（股票薪酬加回）", *[f"=Val!{c}{VR['dcfs']}" for c in "BCD"], f"=Val!B{VR['tpdcfs']}", "對照；不進加權目標價", fmts=[None, "#,##0", "#,##0", "#,##0", "#,##0"])
-rc("sbs", "摘要（公式組字）", f'="DCF 目標價（股票薪酬加回）"&TEXT(Val!B{VR["tpdcfs"]},"#,##0")&" 日圓，較現行 DCF "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&" 日圓多 "&TEXT(Val!B{VR["sbcd"]},"#,##0.0")&" 日圓；加回合併株式報酬費用（占營收 "&TEXT(sbc_ab,"0.000%")&"，下限），故差距極小；只作對照，不進加權目標價。"')
+rc("sbs", "摘要（公式組字）", f'="DCF 目標價（股票薪酬加回）"&TEXT(Val!B{VR["tpdcfs"]},"#,##0")&" 日圓，較現行 DCF "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&" 日圓多 "&TEXT(Val!B{VR["sbcd"]},"#,##0.0")&" 日圓；加回合併株式報酬費用（占營收 "&TEXT(sbc_ab,"0.000%")&"），比重低，故差距極小；只作對照，不進加權目標價。"')
 RC.column_dimensions["A"].width = 70
 for c in "BCDEFG": RC.column_dimensions[c].width = 16
 # ================= Sens =================
@@ -633,7 +633,7 @@ rd("na1", '"不適用：Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattono
 rd("na2", '"不適用：三層協調（Coord 頁、對帳中旗標、兩讀數）：非 Siliconomics 覆蓋。"')
 rd("na3", '"股數：RSU 與選擇權庫藏股法：新株予約權標的 4,032,800 股，稀釋低於 1%，未計入；以流通股數為準；ASR、可轉債：無。淨債務：只計有利息負債與融資租賃（資料未見，基準 0），營業租賃不計。"')
 rd("na4", '"本版未做先驗。"')
-rd("nf", '"未找到：FY2021–2022 分部營收與單季分部（Q2–Q4；Q3 分部短信未取）；受保護單位數、模組數、單價；AI 營收、訂單與付費客戶；漲價日期與幅度；股票薪酬；有利息負債與租賃負債；EPS 共識；第二個 beta 來源；EDINET 有價證券報告書與四半期報告書原文（第3四半期決算短信已讀）；同業 NTM 倍數與本公司 5 年歷史相對倍數；私募談判 2025-02 後進展。"')
+rd("nf", '"未找到：FY2021–2022 分部營收與單季分部（Q2–Q4；Q3 分部短信未取）；受保護單位數、模組數、單價；AI 營收、訂單與付費客戶；漲價日期與幅度；有利息負債與租賃負債；EPS 共識；第二個 beta 來源；EDINET 有價證券報告書與四半期報告書原文（第3四半期決算短信已讀）；同業 NTM 倍數與本公司 5 年歷史相對倍數；私募談判 2025-02 後進展。"')
 rd("sp5", '""')
 rd("h_ws", '"工作表：README、In、Hist、PL、CF、Val、Recon、RevDCF、Sens、Sources"', formula=True)
 RD.column_dimensions["A"].width = 160; RD.column_dimensions["B"].width = 16; RD.column_dimensions["C"].width = 50; RD.column_dimensions["D"].width = 40
