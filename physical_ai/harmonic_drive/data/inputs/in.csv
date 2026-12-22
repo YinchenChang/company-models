@@ -19,9 +19,9 @@ g_op26,10.2,十億日圓,Interested-party,,,"公司「業績予想及び配当�
 g_ord26,10.0,十億日圓,Interested-party,,,"公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：経常利益 10,000",,FY2026 經常利益指引,發行公司：公司預測與政策，有達標與股價誘因,source;source2
 g_ni26,7.2,十億日圓,Interested-party,,,"公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：親会社株主に帰属する当期純利益 7,200；EPS 76.05 円",,FY2026 歸屬母公司淨利指引,發行公司：公司預測與政策，有達標與股價誘因,source;source2
 payout,0.35,%,Interested-party,,,公司「業績予想及び配当予想の修正に関するお知らせ」（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf）：連結配當性向 35% を目標,,配當性向目標,發行公司：公司預測與政策，有達標與股價誘因,source;source2
-mix_rob,0.28,%,Assumed,0.25,0.35,"Investing.com 日文版報導（2026-11-11 20:09；https://jp.investing.com/news/earnings/article-93CH-1752424）；原文寫「2,630億円」等，與 Q2 營收 194 億對照可知單位多一位數，本模型除以 10：第 2 四半期受注 263 億中產業機器人 72 億（27%）",,FY2026 營收中產業機器人（含協作）占比,,source
-mix_semi,0.22,%,Assumed,0.18,0.26,"Investing.com 日文版報導（2026-11-11 20:09；https://jp.investing.com/news/earnings/article-93CH-1752424）；原文寫「2,630億円」等，與 Q2 營收 194 億對照可知單位多一位數，本模型除以 10：第 2 四半期受注中半導體設備 65 億（25%，年增 178%）",,FY2026 營收中半導體設備占比,,source
-hum_26,0.8,十億日圓,Assumed,0.4,1.6,"Investing.com 日文版報導（2026-11-11 20:09；https://jp.investing.com/news/earnings/article-93CH-1752424）；原文寫「2,630億円」等，與 Q2 營收 194 億對照可知單位多一位數，本模型除以 10：第 2 四半期「AI ロボット」受注 2 億 × 4 季",,FY2026 人形／AI 機器人營收,,source
+mix_rob,0.2934,%,Derived,0.25,0.35,公司 2027年3月期 第2四半期 決算説明資料（2026-11；用途別売上高、設備投資頁）：上半年產業機器人營收 106 億日圓 ÷ 上半年營收 361.24 億日圓＝29.3%,,FY2026 營收中產業機器人（含協作）占比,,source
+mix_semi,0.1883,%,Derived,0.17,0.26,公司 2027年3月期 第2四半期 決算説明資料（2026-11；用途別売上高、設備投資頁）：上半年半導體設備營收 68 億日圓 ÷ 361.24 億日圓＝18.8%,,FY2026 營收中半導體設備占比,,source
+hum_26,2.314,十億日圓,Derived,1.6,3.0,公司 2027年3月期 第2四半期 決算説明資料（2026-11；用途別売上高、設備投資頁）：上半年 AI・人形機器人營收 11.57 億日圓 × 2,,FY2026 人形／AI 機器人營收,,source
 ifr_25,603,千台,Verified,,,IFR World Robotics 2026（https://ifr.org/ifr-press-releases/news/presidents-report-by-jane-heffner-3-2026 ；經線 2a 工業機器人框架 v0.1 引用）：60.3 萬台（+11%）,,全球工業機器人裝機 CY2025,,source
 ifr_26,655,千台,Interested-party,,,IFR World Robotics 2026（https://ifr.org/ifr-press-releases/news/presidents-report-by-jane-heffner-3-2026 ；經線 2a 工業機器人框架 v0.1 引用）：2026 年 65.5 萬台,,全球工業機器人裝機 CY2026（IFR 預測）,IFR 為機器人產業協會，對產業成長有推廣立場,source;source2
 ifr_29,806,千台,Interested-party,,,IFR World Robotics 2026（https://ifr.org/ifr-press-releases/news/presidents-report-by-jane-heffner-3-2026 ；經線 2a 工業機器人框架 v0.1 引用）：2029 年 80.6 萬台,,全球工業機器人裝機 CY2029（IFR 預測）,IFR 為機器人產業協會，對產業成長有推廣立場,source;source2
@@ -53,9 +53,9 @@ g27_oth_C,-0.1,%,Assumed,,,同上,,情境 C：FY2027 其他用途營收年增,,
 goth_A,0.05,%,Assumed,,,醫療、工具機、航太等,,情境 A：FY2028 起其他用途營收年增,,
 goth_B,0.03,%,Assumed,,,同上,,情境 B：FY2028 起其他用途營收年增,,
 goth_C,0.01,%,Assumed,,,同上,,情境 C：FY2028 起其他用途營收年增,,
-hu32_A,1500,千台,Assumed,,,線 2b 人形機器人框架 v0.1（2026-11-16）：Tesla Fremont 設計產能 100 萬台／年、Hyundai 2028 年 3 萬台（Interested-party）,,情境 A：CY2032 全球人形出貨,,source
-hu32_B,400,千台,Assumed,,,同上,,情境 B：CY2032 全球人形出貨,,
-hu32_C,100,千台,Assumed,,,同上,,情境 C：CY2032 全球人形出貨,,
+hu32_A,1971.5,千台,Assumed,,,線 2b 人形機器人單位經濟 v0.4「下游取數」SHIP_2032（physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx） 高欄,,情境 A：CY2032 全球人形出貨,,source
+hu32_B,1023.8,千台,Assumed,,,線 2b 人形機器人單位經濟 v0.4「下游取數」SHIP_2032（physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx） 基準欄,,情境 B：CY2032 全球人形出貨,,source
+hu32_C,380.7,千台,Assumed,,,線 2b 人形機器人單位經濟 v0.4「下游取數」SHIP_2032（physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx） 低欄,,情境 C：CY2032 全球人形出貨,,source
 shr_hum_A,0.1,%,Assumed,,,線 2b 人形機器人框架 v0.1（2026-11-16）：中國整機多用國產諧波；候選 A 論點：量增利潤落在中國量產廠,,情境 A：HDS 占全球人形諧波用量份額,,source
 shr_hum_B,0.04,%,Assumed,,,同上,,情境 B：HDS 占全球人形諧波用量份額,,
 shr_hum_C,0.015,%,Assumed,,,同上,,情境 C：HDS 占全球人形諧波用量份額,,
@@ -67,7 +67,7 @@ nonop,=g_ord26-g_op26,十億日圓,Derived,,,＝FY2026 經常利益指引 − �
 tax,=1-g_ni26/g_ord26,%,Derived,0.26,0.32,＝1 − 淨利指引 ÷ 經常利益指引（＝28%）；用於淨利、NOPAT 與 WACC,,有效稅率,,
 da_26,=2*3.523/g_rev26,%,Derived,,,"公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）：上半年減価償却費 3,523 × 2 ÷ 營收指引",,FY2026 折舊攤銷 ÷ 營收,,source
 da_ss,0.9,x,Assumed,,,穩態資本支出高於折舊（成長 g）,,穩態折舊 ÷ 資本支出,,
-cx_r,0.08,%,Assumed,0.06,0.11,"Quartr FY2026/3 摘要（https://quartr.com/events/harmonic-drive-systems-inc-6324-q4-2026_F9xDWNfe ；設備投資 5,838 百萬日圓）：FY2025 設備投資 5.838 ÷ 59.557＝9.8%；公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）：上半年取得有形固定資產 2.051 ÷ 36.124＝5.7%",,資本支出 ÷ 營收,,source
+cx_r,=6.6/78,%,Interested-party,0.06,0.11,"公司 2027年3月期 第2四半期 決算説明資料（2026-11；用途別売上高、設備投資頁）：FY2026 設備投資計畫 6,600 百萬日圓 ÷ 營收指引 78,000＝8.5%；FY2025 實績 4,796、上半年實績 1,937",,資本支出 ÷ 營收,發行公司：公司預測與政策，有達標與股價誘因,source
 nwc_r,0.3,%,Assumed,0.2,0.4,公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）英文版（2026-11-11；https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf）：上半年存貨 12.404→14.176（+1.77）,,營運資金增加 ÷ 營收增量,,source
 rf,0.02817,%,Verified,,,日本財務省 國債金利情報 jgbcme.csv 10 年：2026-11-02 2.817%（https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv ；與 accretech 模型同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,,source
 crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 CRP 0.91%（https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html ；與 accretech 模型同一取值）,,日本國家風險溢酬,,source

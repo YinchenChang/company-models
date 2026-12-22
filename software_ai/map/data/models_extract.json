@@ -6,66 +6,66 @@
    "ticker": "SNOW",
    "status": "ok",
    "html": {
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.html",
-    "name": "20261203_Snowflake個股模型_v0.3.html",
-    "date": "20261203",
-    "version": "v0.3",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.html",
+    "name": "20261222_Snowflake個股模型_v0.4.html",
+    "date": "20261222",
+    "version": "v0.4",
     "title": "Snowflake個股模型"
    },
-   "xlsx": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.3",
+   "xlsx": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.4",
    "title": "Snowflake個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 294.880005,
     "cell": "Val!B5",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 35.9198109243375,
+    "value": 32.3357213355809,
     "cell": "Val!B8",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 381.341047877418,
+    "value": 392.513050938247,
     "cell": "Val!B9",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（情境加權；US$）"
    },
    "tp": {
-    "value": 208.630429400878,
+    "value": 212.424386136914,
     "cell": "Val!B10",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.292490416904064,
+    "value": -0.279624313161165,
     "cell": "Val!B11",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "放空",
     "cell": "Val!B12",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "放空",
     "cell": "Val!B16",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
      "value": 11215.6774670762,
      "cell": "Val!B14",
-     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+     "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
      "label": "入不敷出判定用（情境 B 期間合計；US$M）"
     },
     "abc": {
@@ -79,48 +79,48 @@
       "Val!D13",
       "Val!E13"
      ],
-     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+     "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
      "label": "收支關卡（FY2026–FY2030 公司口徑自由現金流合計，未扣股利因無股利；情境 A／B／C；US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B15",
-     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+     "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
      "label": "入不敷出判定"
     }
    },
    "scen": {
     "values": [
-     224.771065873493,
-     209.14124096518,
-     191.468169799658
+     229.136774503887,
+     212.95194467739,
+     194.656880688989
     ],
     "cells": [
      "Val!C55",
      "Val!D55",
      "Val!E55"
     ],
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 85.9137946709044,
+    "value": 84.3405451060635,
     "cell": "Recon!B37",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權；SBC 加回；US$）"
    },
    "sbc_abc": {
     "values": [
-     108.981496649686,
-     86.4736810626519,
-     61.7263199086273
+     108.375005343972,
+     84.9229564595969,
+     59.1412621610881
     ],
     "cells": [
      "Recon!B36",
      "Recon!C36",
      "Recon!D36"
     ],
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "DCF 情境目標價（12 個月後；SBC 加回；US$）"
    },
    "sbc_note": null,
@@ -135,13 +135,13 @@
      "Seg!K65",
      "Seg!K94"
     ],
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "label": "AI 淨效果（AI 營收增量−核心侵蝕−推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A28",
-    "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
+    "file": "software_ai/snowflake/dist/20261222_Snowflake個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_a（Derived）：股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）｜US$M｜Derived｜Q 頁迴歸：最近三點截距；「全期持平」（占營收比固定為最近四季）為 Sens 下緣案例"
    },
@@ -351,66 +351,66 @@
    "ticker": "PLTR",
    "status": "ok",
    "html": {
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.html",
-    "name": "20261203_Palantir個股模型_v0.3.html",
-    "date": "20261203",
-    "version": "v0.3",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.html",
+    "name": "20261222_Palantir個股模型_v0.4.html",
+    "date": "20261222",
+    "version": "v0.4",
     "title": "Palantir個股模型"
    },
-   "xlsx": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.3",
+   "xlsx": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.4",
    "title": "Palantir個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 204.259995,
     "cell": "Val!B5",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 39.8968561624524,
+    "value": 39.9931046585236,
     "cell": "Val!B8",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 102.355860461425,
     "cell": "Val!B9",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 71.1263583119387,
+    "value": 71.1744825599743,
     "cell": "Val!B10",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.651785175496853,
+    "value": -0.651549572592645,
     "cell": "Val!B13",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "強力放空",
     "cell": "Val!B19",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "估值評等（依上檔空間五級）"
    },
    "rec": {
     "value": "強力放空",
     "cell": "Val!B21",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
      "value": 43897.7081133938,
      "cell": "Val!B20",
-     "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+     "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
      "label": "入不敷出判定用：FY2026–30 自由現金流扣股利合計（B）"
     },
     "abc": null,
@@ -418,22 +418,22 @@
    },
    "scen": {
     "values": [
-     82.374941879168,
-     71.3978502900837,
-     59.3347907884192
+     82.4230661272036,
+     71.4459745381193,
+     59.3829150364548
     ],
     "cells": [
      "Val!B11",
      "Val!C11",
      "Val!D11"
     ],
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "情境加權目標價（各情境，B／C／D＝情境 A／B／C；各情境內 DCF 與 Comparable 依 In 頁權重加權，"
    },
    "sbc_dcf": {
-    "value": 50.3749634488722,
+    "value": 50.4712119449434,
     "cell": "Val!B16",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": null,
@@ -449,13 +449,13 @@
      "Seg!L40",
      "Seg!L86"
     ],
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "label": "AI 淨效果＝增量＋侵蝕－增量推論成本｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
-    "cell": "In!A77",
-    "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
+    "cell": "In!A78",
+    "file": "software_ai/palantir/dist/20261222_Palantir個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_r（Derived）：股票薪酬占營收（只用於現金流加回；損益表已含）｜%｜Derived｜10-Q 現金流量表：前三季 785.690 ÷ 5,881.458（FY2025：15.3%）｜現金流加回非現金股票薪酬；DCF 不加回（NOPAT 已扣）"
    },
@@ -669,121 +669,121 @@
    "ticker": "PANW",
    "status": "ok",
    "html": {
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.html",
-    "name": "20261219_Palo Alto Networks個股模型_v0.4.html",
-    "date": "20261219",
-    "version": "v0.4",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.html",
+    "name": "20261222_Palo Alto Networks個股模型_v0.5.html",
+    "date": "20261222",
+    "version": "v0.5",
     "title": "Palo Alto Networks個股模型"
    },
-   "xlsx": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
-   "date": "2026-12-19",
-   "version": "v0.4",
+   "xlsx": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.5",
    "title": "Palo Alto Networks個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 487.450012,
     "cell": "Val!B15",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "現價（2026-12-18 收盤）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 47.9511012750313,
+    "value": 48.4010752602877,
     "cell": "Val!B17",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
     "value": 325.786930203365,
     "cell": "Val!B18",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 186.869015739198,
+    "value": 187.094002731826,
     "cell": "Val!B16",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.616639632497951,
+    "value": -0.616178073390167,
     "cell": "Val!B20",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "加權目標價上檔空間"
    },
    "rating": {
     "value": "強力放空",
     "cell": "Val!B24",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "強力放空",
     "cell": "Val!B28",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 29038.3041293,
+     "value": 29043.0554341251,
      "cell": "Val!B25",
-     "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+     "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
      "label": "入不敷出判定用（收支關卡：FY2027–FY2031 自由現金流扣股利合計，情境 B）"
     },
     "abc": {
      "values": [
-      30335.9768439389,
-      29038.3041293,
-      26168.9019254028
+      30340.728148764,
+      29043.0554341251,
+      26173.6532302279
      ],
      "cells": [
       "Val!B26",
       "Val!C26",
       "Val!D26"
      ],
-     "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+     "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
      "label": "收支關卡 A／B／C（FY2027–FY2031 自由現金流扣股利合計，US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+     "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
      "label": "入不敷出判定"
     }
    },
    "scen": {
     "values": [
-     192.033922862698,
-     187.807303270301,
-     179.827533553492
+     192.255940273737,
+     188.031152614537,
+     180.057765424493
     ],
     "cells": [
      "Val!B29",
      "Val!C29",
      "Val!D29"
     ],
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 80.1254123277888,
+    "value": 80.5410956239694,
     "cell": "Val!B32",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     87.4240599127654,
-     81.9200639666966,
-     69.2374614649966
+     87.8303569002307,
+     82.3333787999982,
+     69.6672679956505
     ],
     "cells": [
      "Val!B33",
      "Val!C33",
      "Val!D33"
     ],
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "情境 DCF（股票薪酬加回）目標價 A／B／C"
    },
    "sbc_note": null,
@@ -798,13 +798,13 @@
      "PL!K40",
      "PL_C!K40"
     ],
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
-    "cell": "In!A67",
-    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
+    "cell": "In!A69",
+    "file": "software_ai/paloalto/dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬（SBC-related charges）占營收｜%｜Derived｜PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）（網址見模型） 1,712÷11,480｜DCF 以 NOPAT 扣股票薪酬、不加回；敏感度上緣 v0.3 由 17% 放寬到 19%，涵蓋 FY2027 Q"
    },
@@ -851,94 +851,94 @@
    "ticker": "4704",
    "status": "ok",
    "html": {
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.html",
-    "name": "20261203_趨勢科技個股模型_v0.3.html",
-    "date": "20261203",
-    "version": "v0.3",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.html",
+    "name": "20261222_趨勢科技個股模型_v0.4.html",
+    "date": "20261222",
+    "version": "v0.4",
     "title": "趨勢科技個股模型"
    },
-   "xlsx": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.3",
+   "xlsx": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.4",
    "title": "趨勢科技個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 7844,
     "cell": "Val!B29",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "現價（2026-12-18 收盤）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 9542.65185299214,
+    "value": 9659.51158239252,
     "cell": "Val!B25",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 7949.2248623179,
     "cell": "Val!B26",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 8745.93835765502,
+    "value": 8804.36822235521,
     "cell": "Val!B27",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；目標時點 12 個月）"
    },
    "upside": {
-    "value": 0.114984492306861,
+    "value": 0.122433480667416,
     "cell": "Val!B30",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "加權目標價上檔空間（持有期間 12 個月，非年化）"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B33",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "估值評等（只看上檔空間；> +50%、> +25%、≥ −25%、≥ −50%）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B36",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "投資建議（收支不足＝入不敷出且估值評等為買進以上）"
    },
    "gate": {
     "basis": {
      "value": 137.762445050506,
      "cell": "Val!B34",
-     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+     "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
      "label": "入不敷出判定用（基準情境 B；FY2026–FY2030 自由現金流扣股利合計，¥B）"
     },
     "abc": null,
     "verdict": {
      "value": "通過",
      "cell": "Val!B35",
-     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+     "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
      "label": "入不敷出判定"
     }
    },
    "scen": {
     "values": [
-     10895.6281078925,
-     9011.16919089663,
-     6065.7869409343
+     10954.0579725927,
+     9069.59905559682,
+     6124.21680563449
     ],
     "cells": [
      "Val!B23",
      "Val!C23",
      "Val!D23"
     ],
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "各情境加權目標價（w_dcf×DCF＋(1−w_dcf)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 9575.65475034375,
+    "value": 9850.57362793491,
     "cell": "Val!B41",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）"
    },
    "sbc_abc": null,
@@ -954,15 +954,15 @@
      "PL!L69",
      "PL!L118"
     ],
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（¥B）"
    },
    "sbc_status": {
-    "status": "只有下限",
+    "status": "完整",
     "cell": "In!A99",
-    "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
+    "file": "software_ai/trendmicro/dist/20261222_趨勢科技個股模型_v0.4.xlsx",
     "zero": false,
-    "basis": "sbc_dir（Verified）：董事股票選擇權報酬（FY2025；僅董事，合併股票薪酬未找到）｜¥B｜Verified｜（網址見模型） p.11（事實總帳 sbc.dir.fy25）｜只作 SBC 加回對照的下限；不進加權目標價"
+    "basis": "sbc_dir（Verified）：董事股票選擇權報酬（FY2025；僅董事；對照）｜¥B｜Verified｜（網址見模型） p.11（事實總帳 sbc.dir.fy25）｜v0.3 用此值當加回下限；v0.4 改用合併數，此列只留對照"
    },
    "missing": [],
    "relmult": {
@@ -1008,102 +1008,102 @@
    "ticker": "CRM",
    "status": "ok",
    "html": {
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.html",
-    "name": "20261203_Salesforce個股模型_v0.4.html",
-    "date": "20261203",
-    "version": "v0.4",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.html",
+    "name": "20261222_Salesforce個股模型_v0.5.html",
+    "date": "20261222",
+    "version": "v0.5",
     "title": "Salesforce個股模型"
    },
-   "xlsx": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.4",
+   "xlsx": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.5",
    "title": "Salesforce個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 157.660004,
     "cell": "Val!B5",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 138.509552871832,
+    "value": 136.990488937159,
     "cell": "Val!B8",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 148.362354835198,
+    "value": 146.932356234377,
     "cell": "Val!B9",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 143.435953853515,
+    "value": 141.961422585768,
     "cell": "Val!B10",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.0902197753748956,
+    "value": -0.0995723773686575,
     "cell": "Val!B11",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B12",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "估值評等（依上檔空間五級；未套收支關卡）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B15",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 55763.9170036541,
+     "value": 56163.2970036541,
      "cell": "Val!B14",
-     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+     "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
      "label": "入不敷出判定用（情境 B 收支合計；US$M）"
     },
     "abc": {
      "values": [
-      59185.9477131227,
-      55763.9170036541,
-      52321.6871270681
+      59585.3277131227,
+      56163.2970036541,
+      52721.0671270681
      ],
      "cells": [
       "Val!C13",
       "Val!D13",
       "Val!E13"
      ],
-     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+     "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
      "label": "收支關卡（FY2027–FY2031 自由現金流扣股利合計；US$M；情境 A／B／C）"
     },
     "verdict": null
    },
    "scen": {
     "values": [
-     151.905400291616,
-     143.385183679598,
-     135.068047763247
+     150.344193879801,
+     141.911278760866,
+     133.678938941538
     ],
     "cells": [
      "Val!C58",
      "Val!D58",
      "Val!E58"
     ],
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 210.808364676637,
+    "value": 208.540349119653,
     "cell": "Val!B97",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
    },
    "sbc_abc": null,
@@ -1119,13 +1119,13 @@
      "Seg!K42",
      "Seg!K64"
     ],
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A68",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
+    "file": "software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）｜比例｜Derived｜現金流量表口徑：前三季 2,753÷34,108＝8.07%（Q3 單季 990÷11,630＝8.5%）；FY2026 8.4%（Derived）。費用別附註口徑另有數字：non-GAAP 調節（不含重組）Q3"
    },
@@ -1660,108 +1660,108 @@
    "ticker": "4307",
    "status": "ok",
    "html": {
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.html",
-    "name": "20261203_野村總研個股模型_v0.3.html",
-    "date": "20261203",
-    "version": "v0.3",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.html",
+    "name": "20261222_野村總研個股模型_v0.4.html",
+    "date": "20261222",
+    "version": "v0.4",
     "title": "野村總研個股模型"
    },
-   "xlsx": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.3",
+   "xlsx": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.4",
    "title": "野村總研個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 7142,
     "cell": "Val!B68",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "現價（日圓）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 5669.29048115379,
+    "value": 5798.06231229337,
     "cell": "Val!B69",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 6148.5352922076,
     "cell": "Val!B80",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（相對倍數調整後）"
    },
    "tp": {
-    "value": 5908.9128866807,
+    "value": 5973.29880225049,
     "cell": "Val!B81",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.172652914214408,
+    "value": -0.163637804221439,
     "cell": "Val!B82",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B85",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B88",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 335.848327443653,
+     "value": 321.651533411155,
      "cell": "Val!B86",
-     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+     "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
      "label": "入不敷出判定用：收支關卡合計（情境 B，¥B）"
     },
     "abc": null,
     "verdict": {
      "value": "通過",
      "cell": "Val!B87",
-     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+     "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
      "label": "入不敷出判定"
     }
    },
    "scen": {
     "values": [
-     6483.08899845989,
-     5917.99074504561,
-     5316.58105817169
+     6550.67741297313,
+     5982.40463073347,
+     5377.70853456187
     ],
     "cells": [
      "Val!B90",
      "Val!C90",
      "Val!D90"
     ],
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "情境目標價 A／B／C（加權＝w×DCF＋(1−w)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 5669.29048115379,
+    "value": 5970.67350847881,
     "cell": "Recon!E28",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（目標時點，日圓）"
    },
    "sbc_abc": {
     "values": [
-     6774.26489540578,
-     5684.41983909479,
-     4534.0573510198
+     7090.15886258379,
+     5986.4243374908,
+     4819.68649634985
     ],
     "cells": [
      "Recon!B28",
      "Recon!C28",
      "Recon!D28"
     ],
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（目標時點，日圓）"
    },
    "sbc_note": null,
@@ -1776,15 +1776,15 @@
      "Thesis!M70",
      "Thesis!M89"
     ],
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
     "label": "AI 淨效果（營收口徑）＝AI 新專案增量 − 價格侵蝕 − 推論成本｜FY2032E，情境 A／B／C（¥B）"
    },
    "sbc_status": {
-    "status": "未揭露",
+    "status": "完整",
     "cell": "In!A12",
-    "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
-    "zero": true,
-    "basis": "sbc_r（Assumed）：股票薪酬占營收（DCF 加回對照用）｜%｜Assumed｜NRI 決算短信與說明資料未單列股票薪酬金額（未找到），以 0 計｜只作對照，不進模型"
+    "file": "software_ai/nri/dist/20261222_野村總研個股模型_v0.4.xlsx",
+    "zero": false,
+    "basis": "sbc_r（Verified）：股票薪酬占營收（DCF 加回對照用）｜%｜Verified｜決算短信 FY3/26 權益變動表「Share-based payment transactions」2.878 ÷ 營收 814.708｜只作對照，不進模型"
    },
    "missing": [],
    "relmult": {
@@ -1991,66 +1991,66 @@
    "ticker": "035420",
    "status": "ok",
    "html": {
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.html",
-    "name": "20261203_Naver個股模型_v0.3.html",
-    "date": "20261203",
-    "version": "v0.3",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.html",
+    "name": "20261222_Naver個股模型_v0.4.html",
+    "date": "20261222",
+    "version": "v0.4",
     "title": "Naver個股模型"
    },
-   "xlsx": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.3",
+   "xlsx": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.4",
    "title": "Naver個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 150900,
     "cell": "Val!B9",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "現價（2026-12-18 收盤）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 202742.453678214,
+    "value": 315904.332688299,
     "cell": "Val!B6",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 136067.873617258,
     "cell": "Val!B7",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 169405.163647736,
+    "value": 225986.103152779,
     "cell": "Val!B8",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.122631965856435,
+    "value": 0.497588490078056,
     "cell": "Val!B11",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
-    "value": "中立",
+    "value": "買進",
     "cell": "Val!B14",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "估值評等（依加權目標價上檔空間）"
    },
    "rec": {
-    "value": "中立",
+    "value": "買進",
     "cell": "Val!B16",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 3296.05621178954,
+     "value": 3347.71843838419,
      "cell": "Val!B15",
-     "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+     "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
      "label": "入不敷出判定用收支合計（十億韓元，FY2026–FY2030）"
     },
     "abc": null,
@@ -2058,22 +2058,22 @@
    },
    "scen": {
     "values": [
-     179134.918621796,
-     170387.839902897,
-     157710.056163353
+     236032.113289287,
+     227000.414010149,
+     213911.47130153
     ],
     "cells": [
-     "Val!B109",
      "Val!B110",
-     "Val!B111"
+     "Val!B111",
+     "Val!B112"
     ],
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 202742.453678214,
+    "value": 343482.81060931,
     "cell": "Recon!B39",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "DCF 目標價（股票薪酬加回，情境加權）"
    },
    "sbc_abc": null,
@@ -2085,19 +2085,19 @@
      -672.808669295911
     ],
     "cells": [
-     "Val!B117",
-     "Val!C117",
-     "Val!D117"
+     "Val!B118",
+     "Val!C118",
+     "Val!D118"
     ],
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
     "label": "AI 淨效果（營業利益，相對 FY2026）FY2032E：A／B／C（十億韓元）"
    },
    "sbc_status": {
-    "status": "未揭露",
-    "cell": "In!A106",
-    "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
-    "zero": true,
-    "basis": "sbc_pct（Assumed）：股票薪酬占營收（只作對照，不進模型）｜%｜Assumed｜未找到：股票薪酬金額未取得；0＝DCF（股票薪酬加回）讀數與標準 DCF 相同｜只作對照，不進模型；Recon 並列加回讀數（G4 第 2 條）"
+    "status": "完整",
+    "cell": "In!A108",
+    "file": "software_ai/naver/dist/20261222_Naver個股模型_v0.4.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Verified）：股票薪酬占營收（只作對照，不進模型）｜%｜Verified｜Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；費用性質附註：股票薪酬 166.879 ÷ 營收 12,0"
    },
    "missing": [],
    "relmult": {
@@ -6265,73 +6265,73 @@
    "ticker": "0700-GAM",
    "status": "ok",
    "html": {
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.html",
-    "name": "20261215_騰訊個股模型_v0.1.html",
-    "date": "20261215",
-    "version": "v0.1",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.html",
+    "name": "20261222_騰訊個股模型_v0.1.1.html",
+    "date": "20261222",
+    "version": "v0.1.1",
     "title": "騰訊個股模型"
    },
-   "xlsx": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
-   "date": "2026-12-15",
-   "version": "v0.1",
+   "xlsx": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
+   "date": "2026-12-22",
+   "version": "v0.1.1",
    "title": "騰訊個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 341,
     "cell": "Val!B9",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "現價（2026-12-18 收盤）",
     "date": "2026-12-18"
    },
    "dcf": {
     "value": 665.891908271868,
     "cell": "Val!B6",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 174.590611501562,
     "cell": "Val!B7",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
     "value": 420.241259886715,
     "cell": "Val!B8",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
     "value": 0.232379061251363,
     "cell": "Val!B11",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B14",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "估值評等（依加權目標價上檔空間）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B17",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
      "value": 240136.307803089,
      "cell": "Val!B15",
-     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+     "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
      "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
     },
     "abc": null,
     "verdict": {
      "value": "通過",
      "cell": "Val!B16",
-     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+     "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
      "label": "入不敷出判定"
     }
    },
@@ -6346,13 +6346,13 @@
      "Val!B105",
      "Val!B106"
     ],
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
     "value": 757.130956761269,
     "cell": "Recon!B41",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "DCF 目標價（股票薪酬加回，情境加權）"
    },
    "sbc_abc": null,
@@ -6368,13 +6368,13 @@
      "Val!C112",
      "Val!D112"
     ],
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "label": "AI 淨效果（EBITDA 層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A119",
-    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "file": "software_ai/tencent/dist/20261222_騰訊個股模型_v0.1.1.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季以股份為基礎的薪酬（非 IFRS 調節項）÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數（G4 第 2 條）；低於 15%，G13 延伸期收斂不適用"
    },

@@ -1,12 +1,13 @@
-# Tesla Robotaxi 分部模型 v0.3（Tesla 分部，視同未上市）— 建置腳本
-# v0.3：對帳 2（2026-11-17）：美國叫車趟數、滲透率、Tesla 份額改讀線 1a v0.2 情境頁（與 Waymo v0.2 共用，三家合計 100%）；
-#       每趟英里由 Obi 實測 4.11 收斂至全美叫車平均 6.0（tl_end）；誘發倍數改為 (2026 價 ÷ 當年價)^ε、ε 讀線 P_ELAST。
+# Tesla Robotaxi 分部模型 v0.4（Tesla 分部，視同未上市）— 建置腳本
+# v0.4：Gemini 稽核成立項目（2026-12-22）：Obi 1.99 美元是每公里，每趟付費英里起點 4.11 → 2.55；線成品改讀 v0.2.1；企業價值不為正時終值占比顯示 N/M。
+# v0.3：對帳 2（2026-11-17）：美國叫車趟數、滲透率、Tesla 份額改讀線 1a v0.2.1 情境頁（與 Waymo v0.2 共用，三家合計 100%）；
+#       每趟英里由 Obi 實測（v0.3 誤為 4.11，v0.4 更正為 2.55）收斂至全美叫車平均 6.0（tl_end）；誘發倍數改為 (2026 價 ÷ 當年價)^ε、ε 讀線 P_ELAST。
 # v0.2：價格、營運成本（第 3–8 項）、稼動率改讀 Robotaxi 線 v0.2 成品（Tesla 車隊加權；建置時由線 xlsx 讀值，不手打）；
 #       自有車閘門便利溢價基準 cf＝1.0（對帳 1 判斷題預設乙）；新增輸出 RT_VAL_A/B/C、RT_REV_<情境>_<年>。
 # 規格：/home/claude/model_brief.md「Robotaxi 分部模型特別規格」＋ 2026-11-16 22:38 補充（滲透頁最上方「價格」區塊）；
 #       docs/plan/個股DCF標準規格.md（FCFF、WACC、RONIC＝WACC）；docs/plan/個股模型原則_命題加營收分部.md 第 8–10 節（In 頁版面、Sens 覆蓋、治理）。
 # 不讀 Siliconomics／Tokenomics／Wattonomics 協調檔（實體 AI 線不適用）。
-# 用法：python3 physical_ai/tesla_robotaxi/build_tesla_robotaxi.py   → dist/20261117_TeslaRobotaxi個股模型_v0.3.xlsx
+# 用法：python3 physical_ai/tesla_robotaxi/build_tesla_robotaxi.py   → dist/20261222_TeslaRobotaxi個股模型_v0.4.xlsx
 #       之後以 LibreOffice 重算並跑 check_tesla_robotaxi.py（公式值＝Python 引擎值、0 錯誤值、三支 repo 核對程式）。
 import glob, hashlib, json, math, os, sys
 import openpyxl
@@ -16,8 +17,8 @@ from openpyxl.utils import get_column_letter as CL
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.3"
-DATE = "20261117"
+VER = "v0.4"
+DATE = "20261222"
 OUT = os.path.join(HERE, "dist", f"{DATE}_TeslaRobotaxi個股模型_{VER}.xlsx")
 YEARS = list(range(2026, 2036))           # 2026＝觀察／校準欄；2027–2035 明確期
 DCF_YEARS = list(range(2027, 2036))
@@ -67,10 +68,11 @@ S = {
 }
 
 # ---------------------------------------------------------------- 讀線 1a v0.2（權威：physical_ai/lines/robotaxi/dist）
-LINE_GLOB = os.path.join(HERE, "..", "lines", "robotaxi", "dist", "*Robotaxi單位經濟_v0.2.xlsx")
+LINE_GLOB = os.path.join(HERE, "..", "lines", "robotaxi", "dist", "*Robotaxi單位經濟_v0.2.1.xlsx")
 LINE_ANCH = [2026, 2028, 2030, 2032]            # 線錨點年
 CASE_IDX = {"A": 0, "B": 1, "C": 2}              # A＝低成本＋低價；B＝基準；C＝高成本＋高價
 ST_MY, ST_CC = 28, 51                            # 堆疊頁 Tesla Model Y／Cybercab 區塊第 1 項所在列
+KM_PER_MI = 1.609344      # 公里／英里換算
 MKT_BLK = {"A": 85, "B": 44, "C": 3}               # 情境頁區塊首列（v0.3 對帳 2）
 MKT_BLK_LAB = {"A": "高（高滲透）", "B": "基準（基準）", "C": "低（低滲透）"}
 MKT_OFF = {"trips": (2, "美國叫車趟數"), "pen": (6, "Robotaxi 滲透率"), "tsh": (28, "Tesla 份額")}
@@ -134,9 +136,10 @@ def load_line():
     el = [inp.cell(row["P_ELAST"], c).value for c in (4, 5, 6)]
     L["eps"] = {"A": -el[2], "B": -el[1], "C": -el[0]}
     L["eps_src"] = f"{L['file']}｜輸入!D{row['P_ELAST']}:F{row['P_ELAST']}（P_ELAST，Analogy：NBER w31330；高／基準／低滲透）"
-    rr = next(r for r in range(1, pr.max_row + 1) if str(pr.cell(r, 1).value or "").startswith("Tesla 隱含每趟英里"))
-    L["tl0"] = pr.cell(rr, 2).value
-    L["tl0_src"] = f"{L['file']}｜每英里價格!B{rr}（Obi 灣區 8.17 ÷ 1.99，有安全員）"
+    rk, rt = row["X_TSLA_SF_KM"], row["X_TSLA_SF_TRIP"]
+    assert inp.cell(rk, 3).value == "US$/公里" and inp.cell(rt, 3).value == "US$/趟"
+    L["tl0"] = inp.cell(rt, 5).value / inp.cell(rk, 5).value / KM_PER_MI
+    L["tl0_src"] = f"{L['file']}｜輸入!E{rt} ÷ E{rk} ÷ 1.609344（Obi 灣區每趟 8.17 美元 ÷ 每公里 1.99 美元＝4.11 公里＝2.55 英里，有安全員）"
     return L
 
 
@@ -162,7 +165,7 @@ IN = [
     ("mi_ytd", "Tesla 無人里程累計（2026-01-22～10-18，不含 Bay Area）", "英里", None, 3100000, None, "Interested-party", S["safety"], "Tesla 自揭安全報告；有推升估值誘因"),
     ("fleet26", "Tesla Robotaxi 車隊（2026 年底，含 Bay Area 有安全員）", "台", 1100, 1500, 2000, "Derived", "德州 TxDMV 名錄 1,302 台（2026-11-11）＋ Bay Area 約 100–170 台（Obi 抽樣期 156 台）", "名錄＝已登記，不等於在營運；低／高為 Assumed"),
     ("p26", "Tesla 2026 實收每英里價格（混合）", "US$/英里", 1.40, 1.80, 2.10, "Derived", "Austin 3＋1.40×英里（5 英里＝2.00）、Cybercab 單趟 1.41、Bay Area 1.99/公里＝3.20/英里（有安全員）", "推算；混合權重 Assumed"),
-    ("tl_end", "Tesla 每趟付費英里 2035（2026 讀線 Obi 實測 tl0，線性收斂至此值）", "英里/趟", 4.11, 6.0, 7.1, "Assumed", "線 1a M_TRIP_MI 6.0（4.5–7.1）；Obi 灣區 Tesla 每趟 4.1 英里", "對帳 2 判斷題 2 預設丙（收斂至全美叫車平均）；低＝乙（維持 4.11）；高＝線上緣 7.1"),
+    ("tl_end", "Tesla 每趟付費英里 2035（2026 讀線 Obi 實測 tl0，線性收斂至此值）", "英里/趟", 2.55, 6.0, 7.1, "Assumed", "線 1a M_TRIP_MI 6.0（4.5–7.1）；Obi 灣區 Tesla 每趟 2.55 英里（4.11 公里）", "對帳 2 判斷題 2 預設丙（收斂至全美叫車平均）；低＝乙（維持 2.55）；高＝線上緣 7.1"),
     ("sec", "3. 情境驅動（2035 年終點，2026/2027 起線性或 S 曲線）"),
 ]
 SCN_IN = [
@@ -617,8 +620,8 @@ def build():
             ("tv", "終值（2035 年底）", f"={L_}{VR[(s,'nopat')]}*(1+g)*(1-g/ronic)/(wacc-g)"),
             ("pvtv", "終值現值", f"=C{rv+1}*(1+wacc)^-(frac0+9)"),
             ("ev", "分部價值（EV，評價日）", f"=C{rv}+C{rv+2}"),
-            ("tvsh", "終值占 EV（>80% 標示）", f"=IF(C{rv+3}=0,0,C{rv+2}/C{rv+3})"),
-            ("tvflag", "終值占比旗標", f'=IF(C{rv+4}>0.8,"終值占比超過 80%","—")'),
+            ("tvsh", "終值占 EV（>80% 標示；企業價值不為正時無意義，顯示 N/M）", f'=IF(C{rv+3}<=0,"N/M",C{rv+2}/C{rv+3})'),
+            ("tvflag", "終值占比旗標", f'=IF(ISNUMBER(C{rv+4}),IF(C{rv+4}>0.8,"終值占比超過 80%","—"),"企業價值不為正，不適用")'),
             ("v12", "推到 12 個月後（× (1＋WACC)）", f"=C{rv+3}*(1+wacc)"),
             ("ps", "每股（÷ 隱含股數，只作對照）", f"=C{rv+3}/sh_d"),
         ):
@@ -634,7 +637,7 @@ def build():
         wsV.cell(rv, 1, lab)
         for j, s in enumerate(SCN):
             wsV.cell(rv, 3 + j, f"=C{VR[(s,key)]}")
-        wsV.cell(rv, 6, f"=w_A*C{rv}+w_B*D{rv}+w_C*E{rv}")
+        wsV.cell(rv, 6, f"=w_A*C{rv}+w_B*D{rv}+w_C*E{rv}" if key != "tvsh" else f'=IF(F{VS["ev"]}<=0,"N/M",F{VS["pvtv"]}/F{VS["ev"]})')
         VS[key] = rv; rv += 1
     wsV.cell(rv, 1, "分部價值 ÷ TSLA 市值（只作對照）")
     for j in range(4):
@@ -885,9 +888,9 @@ def write_rec(ws, rowof):
             return f"{fn}｜每英里成本堆疊!C:N 第 {ST_MY + 15} 列（Model Y）、第 {ST_CC + 15} 列（Cybercab）「備忘：每車每日付費英里」"
         return f"{fn}｜每英里成本堆疊!C{ST_FLEET}:I{ST_FLEET + 2}（Tesla 合計車隊加權單位營運成本，2026–2032）；Model Y 第 {ST_MY}–{ST_MY + 7} 列、Cybercab 第 {ST_CC}–{ST_CC + 7} 列"
     rows = [
-        ("美國叫車年趟數 2026", "1a", E("lt_2026_B"), "百萬趟", "Lyft 趟數 ÷ 趟數份額（線）", "線 1a v0.2 情境頁", "Derived", "市場天花板與情境 rh 列 → 全部", "v0.2 自建 26.9 十億英里（3.79 十億趟 × 7.1 英里）；v0.3 改讀線（對帳 2：與 Waymo 同一市場基準）"),
+        ("美國叫車年趟數 2026", "1a", E("lt_2026_B"), "百萬趟", "Lyft 趟數 ÷ 趟數份額（線）", "線 1a v0.2.1 情境頁", "Derived", "市場天花板與情境 rh 列 → 全部", "v0.2 自建 26.9 十億英里（3.79 十億趟 × 7.1 英里）；v0.3 改讀線（對帳 2：與 Waymo 同一市場基準）"),
         ("Tesla 每趟付費英里", "1a", E("tl0"), "英里/趟", "2026 Obi 實測 → 2035 tl_end（基準＝線 M_TRIP_MI 6.0）", "線 1a 每英里價格頁", "Derived／Assumed", "市場天花板 L 列", "v0.2 以人類叫車 7.1 換算全部里程；對帳 2 判斷題 2 預設丙"),
-        ("Tesla 份額 2035（Tesla／Waymo／其他）", "1a", E("lts_2035_B"), "比例", "占美國 Robotaxi 趟數；三家合計 100%", "線 1a v0.2 情境頁", "Assumed（線）", "市場天花板 sig 列", "v0.2 自設 45／30／12%，與 Waymo v0.1 在情境 A 合計 100%；v0.3 改讀線：A 50%／B 35%／C 20%"),
+        ("Tesla 份額 2035（Tesla／Waymo／其他）", "1a", E("lts_2035_B"), "比例", "占美國 Robotaxi 趟數；三家合計 100%", "線 1a v0.2.1 情境頁", "Assumed（線）", "市場天花板 sig 列", "v0.2 自設 45／30／12%，與 Waymo v0.1 在情境 A 合計 100%；v0.3 改讀線：A 50%／B 35%／C 20%"),
         ("人類叫車每英里乘客價（含小費）", "1a", E("p_h"), "US$/英里", "UberX 乘客實付", S["gridwise"], "Derived", "滲透頁錨 1（v0.3 起不進誘發）", "框架給司機每英里 2.65（司機端），本模型換成乘客端；線 RT_PRICE_HUMAN 3.84（每趟 6.0 英里）"),
         ("Uber 平台抽成", "1a", E("rh_take"), "比例", "中位數", S["gridwise"], "Verified", "trip_mi、p_h", "同框架"),
         ("司機每英里毛收入", "1a", E("drv_pm"), "US$/英里", "UberX", S["gridwise"], "Verified", "trip_mi", "同框架"),
@@ -917,7 +920,7 @@ SENS_CASES = [
     ("小客車 VMT 占比", "ldv_sh", "ldv_sh"),
     ("自有車成本", "p_own 0.56（小轎車）", "p_own"),
     ("便利溢價", "cf 1.0（基準）／1.5（v0.1 設定）", "cf"),
-    ("Tesla 每趟英里 2035", "tl_end 4.11（乙：維持實測）／7.1（線上緣）", "tl_end"),
+    ("Tesla 每趟英里 2035", "tl_end 2.55（乙：維持實測）／7.1（線上緣）", "tl_end"),
     ("S 曲線斜率", "lk 0.6／1.2", "lk"),
     ("S 曲線中點", "lmid 2030／2032（高＝提早）", "lmid"),
     ("2026 車隊", "fleet26", "fleet26"),
@@ -1016,7 +1019,7 @@ def write_sens(ws, P, base_w, base_r, rows, build_id, fp):
 
 def write_readme(ws, build_id, VS):
     lines = [
-        f"Tesla Robotaxi 分部模型 {VER}｜build_id {build_id}｜資料截止 2026-11-16｜成品日 2026-11-16｜股價基準 2026-11-10（逾期，只作對照）",
+        f"Tesla Robotaxi 分部模型 {VER}｜build_id {build_id}｜資料截止 2026-12-06（線 1a v0.2.1）｜成品日 2026-12-22｜股價基準 2026-11-10（逾期，只作對照）",
         "命題：Tesla Robotaxi 的價值取決於「每英里實收價格能否壓到自有車成本附近」——價格一旦低於自有車每英里全成本 × 便利溢價，私人里程開始轉入（傑文斯效應），市場天花板從叫車（百億英里量級，見 In 頁 lt_*）跳到小客車 VMT（兆英里量級，見 In 頁 vmt）；否則只是在叫車市場與 Waymo 分份額。",
         "主頁＝滲透（最上方價格區塊）；市場天花板與情境 → 每英里經濟 → 估值（分部 DCF）→ 給Tesla模型（RT_VAL_LO／BASE／HI、RT_VAL_A／B／C、RT_REV_<情境>_<年>）。v0.2：價格、營運成本（第 3–8 項）、稼動率讀 Robotaxi 線 v0.2（Tesla 車隊加權；In 頁第 8 節），自有車閘門 cf＝1.0；判斷題預設見 README.md。",
         "分部價值（十億美元，評價日現值）：低（情境 C）／基準（加權）／高（情境 A）見下列公式；評等：未上市。",
@@ -1045,6 +1048,7 @@ def write_log(ws):
         (5, "自有車閘門便利溢價 cf", "1.5（價格 ≤ 1.155 全開、≥ 1.73 關閉）", "1.0（價格 ≤ 0.77 全開、≥ 1.155 關閉、中間線性；區間 1.0–1.5，Assumed）", "對帳 1 判斷題 1 預設乙"),
         (6, "負值", "—", "不歸零（對帳 1 判斷題 3 預設）", "分部虧損是補貼訂價的一部分"),
         (7, "給Tesla模型輸出", "RT_VAL_LO／BASE／HI", "另加 RT_VAL_A／B／C 與 RT_REV_<A/B/C>_<2027–2035>（百萬美元）", "Tesla 模型 SOTP 與 DCF 腿讀取，避免兩條 Robotaxi 路徑並存"),
+        (9, "v0.4 每趟付費英里起點", "—", "2026 起點由 4.11 改為 2.55 英里（Obi 1.99 美元是每公里）；終值占比在企業價值不為正時顯示 N/M", "Gemini 稽核；情境 A 約 −0.9、加權約 −0.05 十億美元"),
         (8, "結果（十億美元）", "A 260.9／B 48.3／C 2.2／加權 89.9", "見 README 頁與 README.md 結果表", "與對帳 1 變體乙（2032 後持平）一致：加權 29.8、A 133.2、B −1.0、C −12.0"),
     ]
     for i, row in enumerate(rows):

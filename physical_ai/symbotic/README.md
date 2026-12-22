@@ -1,6 +1,6 @@
-# physical_ai/symbotic — Symbotic（SYM，Nasdaq）個股模型 v0.2
+# physical_ai/symbotic — Symbotic（SYM，Nasdaq）個股模型 v0.2.1
 
-資料截止日 2026-12-18（v0.2 滾入第 4 季 FY2026 與 FY2026 10-K〔2026-11-23〕、Walmart EMAA〔2026-10-29〕）；成品日 2026-12-18；股價基準日 2026-12-21（收盤 34.42 美元）；目標價時點 2027-12-21｜build_id `v0.2-ac64101a19`｜成品 `dist/20261218_Symbotic個股模型_v0.2.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026-12-18（v0.2 滾入第 4 季 FY2026 與 FY2026 10-K〔2026-11-23〕、Walmart EMAA〔2026-10-29〕）；成品日 2026-12-18；股價基準日 2026-12-21（收盤 34.42 美元）；目標價時點 2027-12-21｜build_id `v0.2.1-ac64101a19`｜成品 `dist/20261222_Symbotic個股模型_v0.2.1.xlsx`（LibreOffice 重算，錯誤值 0）
 
 線 5 倉儲物流自動化。本 README 的數字由 `build_symbotic.py` 從重算後的成品讀出產生，不手寫。
 
@@ -99,9 +99,10 @@
 
 ## 檔案
 - `build_symbotic.py`：建置＋整本重算 Sens／反解＋產生本 README 與 `segments.json`、`sens.json`。
-- `dist/20261218_Symbotic個股模型_v0.2.xlsx`：成品（工作表 README、In、Hist、Q、PL、DCF、Val、Recon、Sens、對帳、Risk、Sources）。
-- `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/20261218_Symbotic個股模型_v0.2.html`。
+- `dist/20261222_Symbotic個股模型_v0.2.1.xlsx`：成品（工作表 README、In、Hist、Q、PL、DCF、Val、Recon、Sens、對帳、Risk、Sources）。
+- `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/20261222_Symbotic個股模型_v0.2.1.html`。
 
 ## 版本紀錄
 - v0.1（2026-11-23）：初版；現價 31.10（2026-11-20 收盤）；加權目標價 7.92、上檔 -74.5%、估值評等 強力放空、投資建議 強力放空。
 - v0.2（2026-12-18）：滾入第 4 季 FY2026 與 FY2026 10-K（FY2026 改全年實績：營收 2.805、營業利益 0.100、淨利 0.133 十億美元；Q4 營收 777.6 百萬高於指引中點 1%）；RPO 改 2026-09-26 的 22.3 十億美元、FY2027 認列比例 16%；資產負債表、股數、RSU＋PSU、TRA 改 2026-09-26／11-20 值；新增 Walmart EMAA（2026-10-29，初始約 60 億）為 FY2027 新簽訂單（emaa_A／B／C），FY2027 一般新單只計非 Walmart 部分；現價 34.42（12-18 版用 2026-12-16 收盤 31.41；之後每週換價）；加權目標價 13.82、上檔 -59.9%、估值評等 強力放空、投資建議 強力放空。
+- v0.2.1（2026-12-22，Gemini 稽核成立項目）：「對帳」頁 backlog 列由固定文字改為讀 In 頁現值（223 億、16%、60 套），數值假設與目標價不變。

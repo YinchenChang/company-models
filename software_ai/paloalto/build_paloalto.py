@@ -12,7 +12,7 @@ from openpyxl.workbook.defined_name import DefinedName
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SCR = os.path.join(__import__("tempfile").gettempdir(), "scratch", "paloalto")  # 外部稽核優化 W3-9（2026-11-23）：寫死的容器路徑改為系統暫存資料夾（換機器也能跑）
-VER, VDATE = "0.4", "20261219"
+VER, VDATE = "0.5", "20261222"
 # 市場輸入（現價、rf）一律讀共用資料檔（工作單 G14 第 1 節）；不寫死
 import importlib.util
 _px_spec = importlib.util.spec_from_file_location("swai_px", os.path.join(ROOT, "software_ai", "data", "tools", "px.py"))
@@ -84,8 +84,10 @@ inp("rsu", "未歸屬 RSU（全額計入 DCF 股數）", "百萬股", None, 16, 
 inp("psu", "未歸屬 PSU（績效型，達標機率無證據）", "百萬股", None, 10, None, "Verified", SRC["Q27Q1"] + "；Note 12（2026-10-31；最大可得股數）", "只作敏感度（psu_in）；上一版 8", "", N0)
 inp("psu_in", "PSU 計入比例", "比例", 0, 0, 1, "Assumed", "DCF 標準規格第 3 節（績效型獎酬只作敏感度）", "基準 0，高案全數計入", "", "0.00")
 inp("cash_0", "現金、短期與長期投資（2026-10-31）", "US$M", None, "=h_q127_cash+h_q127_sti+h_q127_lti", None, "Derived", SRC["Q27Q1"] + "；資產負債表 2,594＋461＋6,080（v0.3 為 2026-07-31：2,514＋557＋4,835）", "", "", N0)
-inp("conv", "可轉換票據（2026-10-31，視為債務）", "US$M", None, "=h_q127_conv", None, "Verified", SRC["Q27Q1"] + "；資產負債表（可轉換票據 1,930，已重分類為短期；Note 9 公允價值約 1.9 十億）；v0.3 為 2026-07-31 的 1,774", "CyberArk 2030 可轉債剩餘本金約 1,100，換股價約 211.24，現價在價內；以帳面（約等於公允價值）視為債務，換股 5.4 百萬股不再計入股數（避免重複）", "", N0)
-inp("capcall", "Capped call 公允價值（非營業資產）", "US$M", None, 169, None, "Verified", SRC["Q27Q1"] + "；Note 3（2026-10-31）；v0.3 為 153（10-K，2026-07-31）", "", "", N0)
+inp("conv", "可轉換票據本金（2026-10-31，視為債務）", "US$M", None, 1097, None, "Verified", SRC["Q27Q1"] + "；Note 9：CyberArk 2030 可轉債剩餘本金 1,097（帳面為公允價值 1,930）", "DCF 規格第 3a 節：現價未達轉換價 211.24 的 3 倍（633.72），以本金計債務、不加股數。v0.4 以公允價值 1,930 計債務，已更正。未計入的一項：公允價值高於本金 833，加上 capped call 169，淨額約 664（每股約 0.8 美元），方向是本模型略高估", "", N0)
+inp("capcall", "Capped call 公允價值計入額（非營業資產）", "US$M", None, 0, 169, "Assumed", SRC["Q27Q1"] + "；Note 3 公允價值 169（2026-10-31）", "Capped call 是轉換價差的避險；可轉債改以本金計債務後價差不再扣除，避險資產也不計入（基準 0），高案計入 169", "", N0)
+inp("earnout", "併購或有對價負債（2026-10-31）", "US$M", 0, 144, None, "Verified", SRC["Q27Q1"] + "；資產負債表附註：流動 92＋非流動 52（2026-07-31 為 116＋90）", "已發生、尚未支付的併購對價，屬類債務，自股權價值扣除；v0.4 漏列", "", N0)
+inp("litacc", "已提列訴訟準備（2026-10-31）", "US$M", 0, 153, None, "Verified", SRC["Q27Q1"] + "；承諾與或有事項附註（2026-07-31 為 151）", "已入帳、待支付，且損益預測不含此項現金流出，自股權價值扣除（全額，未計稅盾）；v0.4 漏列", "", N0)
 inp("q1_sbccf", "FY2027 Q1 股票薪酬（現金流量表：equity-based awards）", "US$M", None, "=h_q127_sbccf", None, "Verified", SRC["Q27Q1"] + "；現金流量表", "口徑同模型 FCFF（股票薪酬費用化、不加回）：已實現段自營業現金流扣回", "", N0)
 inp("q1_fcff", "FY2027 Q1 已實現 FCFF（模型口徑：營業現金流 − 資本支出 − 股票薪酬 − 稅後其他收入）", "US$M", None, "=h_q127_ocf-h_q127_cx-q1_sbccf-h_q127_oth*(1-tax_dcf)", None, "Derived", SRC["Q27Q1"] + "；現金流量表與損益表", "評價日前已實現、已在 2026-10-31 現金內，DCF 的 FY2027 扣除；Q1 併購現金 624（10-Q）不在模型 FCFF 內，已反映在期末現金", "", N0)
 inp("sh_q4", "FY2026 Q4 稀釋股數（期末水準）", "百萬股", None, 832, None, "Interested-party", SRC["R26Q4"] + "；調節表 non-GAAP 稀釋股數", "預測股數起點（年度滾動的起點為 FY2026 年底，不改為 Q1，否則重複計入一季稀釋）；FY2027 Q1 實績 837 見 Recon 1c", INC_CO, N0)
@@ -141,7 +143,7 @@ inp("nm0", "Non-GAAP 營業利益率（扣 AI 增量後的核心率）", "%", 0.
 inp("nm_up", "Non-GAAP 營業利益率每年改善", "pt/年", 0, 0.003, 0.01, "Derived", "FY2025 28.8% → FY2026 29.2%（+0.4pt）、FY2027 指引 29.5%（+0.3pt）：取最近兩年斜率 0.3pt；高案接近管理層 FY2028 調整後自由現金流率 40% 目標（Interested-party）", "G3 第 1 條：仍在擴張期的公司費用率不凍結在虧損水準；低案＝全期持平（下緣）", INC_CO, PCT)
 inp("sbc_pct", "股票薪酬（SBC-related charges）占營收", "%", 0.12, "=h_sbc_26/h_rev_26", SBC_HI, "Derived", SRC["R26Q4"] + "；調節表 1,712÷11,480", "DCF 以 NOPAT 扣股票薪酬、不加回；敏感度上緣 v0.3 由 17% 放寬到 19%，涵蓋 FY2027 Q1 實績 18.1%（基準不改，等下一季確認）", "", PCT)
 inp("sbc_dn", "SBC 占營收每年下降", "pt/年", 0, 0.005, 0.012, "Derived", "SBC-related charges ÷ 營收：FY2021 21.8%、FY2022 19.5%、FY2023 16.6%、FY2024 14.5%、FY2025 15.0%、FY2026 14.9%；六年回歸斜率約 −1.3pt、最近兩年約 +0.2pt（含 CyberArk 併購），取兩者平均約 0.5pt；高案＝公司自揭 1.2pt／年", "G3 第 1 條：規模經濟有歷史證據，基準延伸；低案＝全期持平（下緣）", INC_CO, PCT)
-inp("amort_run", "收購無形資產年攤銷（年化最近一季）", "US$M", 900, "=4*h_q127_amort", 1300, "Derived", SRC["R27Q1"] + "；調節表 Q1 FY2027 282×4", "預測以最近一季年化為起點：由 FY2026 Q4 的 281×4＝1,124 隨實績更新為 282×4＝1,128；受剩餘餘額限制（MIN）；終值年排除", "", N0)
+inp("amort_run", "收購無形資產年攤銷（年化最近一季）", "US$M", 900, "=4*h_q127_amq", 1300, "Derived", SRC["Q27Q1"] + "；無形資產附註 Q1 FY2027 攤銷 283×4", "預測以最近一季年化為起點：283×4＝1,132（v0.4 用調節表 282×4＝1,128，差 1 為捨入或分類）；受剩餘餘額限制（MIN）；終值年排除", "", N0)
 inp("acq27", "併購整合與交易費用 FY2027", "US$M", 100, 250, 400, "Assumed", SRC["K26"] + "；FY2026 295，Embrace、Console 已完成", "", "", N0)
 inp("acq28", "併購整合與交易費用 FY2028", "US$M", 0, 100, 200, "Assumed", "同上", "FY2029 起 0", "", N0)
 inp("ysd", "現金與投資收益率（占期初餘額）", "%", 0.035, "=(h_oth_26+562)/AVERAGE(h_cashinv_25,h_cashinv_26)", 0.055, "Derived", SRC["R26Q4"] + "；其他收入淨額 −159＋公允價值損失 562＝403，除以平均現金與投資", "公允價值變動不預測", "", PCT)
@@ -149,7 +151,7 @@ inp("tax", "有效稅率（GAAP 與 non-GAAP 預測用）", "%", 0.18, 0.22, 0.2
 inp("tax_dcf", "DCF 現金稅率（NOPAT 用）", "%", 0.12, 0.22, 0.25, "Assumed", SRC["K26"] + "；FY2026 已付所得稅 199（約 5% 稅前）", "CyberArk 商譽大部分可抵稅，現金稅率可能長期低於模型稅率；第 40 條：差距大於 3 個百分點故列 Sens", "", PCT)
 inp("dep_pct", "折舊（不含無形資產攤銷）占營收", "%", 0.015, "=(h_da_26-h_amort_26)/h_rev_26", 0.025, "Derived", SRC["K26"] + "；折舊與攤銷 855 減攤銷 638", "", "", PCT)
 inp("cx_pct", "資本支出占營收（不含總部購地）", "%", 0.025, "=(h_cx_26-91)/h_rev_26", 0.04, "Derived", SRC["R26Q4"] + "；FCF 調節表 440 減總部購地 91", "", "", PCT)
-inp("nwc_r", "營運資金淨流入 ÷ 營收增量（含遞延收入）", "比率", 0.15, 0.30, 0.45, "Assumed", "對照：OCF 減淨利、SBC、折舊攤銷所得殘差 ÷ 營收增量，FY2025 0.79、FY2026 0.72（Derived，含遞延稅項雜訊，未取得 10-K 現金流量表逐項）", "基準取低於對照；逐項待補（第 23 條）", "", "0.00")
+inp("nwc_r", "營運資金淨流入 ÷ 營收增量（含遞延收入）", "比率", 0.15, 0.30, 0.45, "Assumed", "對照：OCF 減淨利、SBC、折舊攤銷所得殘差 ÷ 營收增量，FY2025 0.79、FY2026 0.72（Derived，含遞延稅項雜訊，10-K 現金流量表的營運資產負債變動逐項未拆入本模型）", "基準取低於對照；逐項待補（第 23 條）", "", "0.00")
 inp("bb", "年度買回（占用現金，不計入 DCF）", "US$M", 0, 1000, 2000, "Assumed", SRC["K26"] + "；FY2026 買回 1,000，授權剩餘 1,000（至 2026-12-31）", "股數以 ke 推算買回價", "", N0)
 inp("dil", "年度淨發行（股票薪酬）占股數", "%", 0.008, 0.018, 0.030, "Assumed", "無直接揭露；不以公司指引股數校準", "", "", PCT)
 inp("cogs_sh", "營業成本占總成本（營業成本＋營業費用）", "比例", None, "=h_cogs_26/(h_cogs_26+h_opex_26)", None, "Derived", SRC["R26Q4"] + "；3,403÷(3,403＋7,382)", "只決定營業成本與營業費用的切分，不影響營業利益", "", "0.0000")
@@ -332,7 +334,7 @@ def build(ov=None, sens=None, fp=None, rec_tp=None, build_id="BUILD"):
      ("tax", "所得稅費用（負值＝利益）", "US$M", 78, -457, True, "Verified", "Q1 FY2027 含 369 單次聯邦稅利益（10-Q MD&A）"),
      ("ni", "GAAP 淨利", "US$M", 334, 482, True, "Verified", ""),
      ("ngebit", "Non-GAAP 營業利益", "US$M", 746, 1059, True, "Interested-party", INC_CO), ("ngni", "Non-GAAP 淨利", "US$M", 662, 881, True, "Interested-party", INC_CO),
-     ("sbc", "SBC-related charges（調節項）", "US$M", 387, 622, True, "Interested-party", INC_CO), ("amort", "收購無形資產攤銷", "US$M", 39, 282, True, "Interested-party", INC_CO),
+     ("sbc", "SBC-related charges（調節項）", "US$M", 387, 622, True, "Interested-party", INC_CO), ("amort", "收購無形資產攤銷", "US$M", 39, 282, True, "Interested-party", INC_CO), ("amq", "無形資產攤銷（10-Q 附註）", "US$M", 40, 283, False, "Verified", "10-Q 無形資產附註"),
      ("acq", "併購相關費用（調節項）", "US$M", 5, 55, True, "Interested-party", INC_CO), ("lit", "訴訟相關費用（調節項）", "US$M", 6, 4, True, "Interested-party", INC_CO),
      ("ocf", "營業活動現金流", "US$M", 1771, 1929, True, "Verified", ""), ("cx", "資本支出", "US$M", 84, 87, True, "Verified", ""),
      ("fcf", "自由現金流（OCF − 資本支出）", "US$M", 1687, 1842, True, "Verified", ""),
@@ -545,7 +547,7 @@ def scenario(wb, ws, sc):
         ("pvtv", "永續價值現值（FY2032 年底價值，折 tv_n＝stub0＋5 年；v0.3 為 6.0）", "US$M", "=C{tv}/(1+wacc)^tv_n"),
         ("pvx", "明確期 FCFF 現值合計（FY2027–FY2032）", "US$M", "=SUM(F{pv}:K{pv})"),
         ("ev", "企業價值 EV", "US$M", "=C{pvx}+C{pvtv}"),
-        ("ncash", "淨現金（現金與投資 − 可轉債公允價值＋capped call）", "US$M", "=cash_0-conv+capcall"),
+        ("ncash", "淨現金（現金與投資 − 可轉債本金 − 或有對價 − 訴訟準備＋capped call）", "US$M", "=cash_0-conv-earnout-litacc+capcall"),
         ("eqv", "股權價值", "US$M", "=C{ev}+C{ncash}"),
         ("shv", "評價日股數（流通股＋RSU＋PSU×計入比例）", "百萬股", "=sh_out+rsu+psu*psu_in"),
         ("vps", "每股價值（評價日 2026-10-31）", "US$", "=C{eqv}/C{shv}"),
@@ -705,7 +707,7 @@ def valuation(wb, S, RW):
     put("ke", "股權成本 ke＝rf＋β×ERP", "=B{rf}+B{beta}*B{erp}", fmt="0.00%")
     put("kdat", "稅後債務成本", "=kd*(1-tax)", fmt="0.00%")
     put("ew", "股權市值（現價 × 評價日股數）", "=px*(sh_out+rsu)", fmt="#,##0")
-    put("dw", "債務（可轉債公允價值）", "=conv", fmt="#,##0")
+    put("dw", "債務（可轉債本金）", "=conv", fmt="#,##0")
     put("wacc", "WACC（含 Sens 加減）", "=B{ew}/(B{ew}+B{dw})*B{ke}+B{dw}/(B{ew}+B{dw})*B{kdat}+wacc_adj", fmt="0.00%", bold=True)
     put("gg", "永續成長率 g", "=g", fmt="0.00%")
     put("ronic", "RONIC（預設＝WACC）", "=B{wacc}+ronic_x", fmt="0.00%")
@@ -910,10 +912,10 @@ def recon(wb, ws, R, V):
     _q4 = "%.1f%%" % (487 / 3410 * 100)
     row("c_sbc", ["SBC-related charges ÷ 營收", "=h_q127_sbc/h_q127_rev", "=h_ttm_sbc/h_ttm_rev", "=PL!F%d/PL!F%d" % (R["sbcx"], R["rev"]), "Sens 區間 12%–19%（In 頁「股票薪酬占營收」；v0.3 上緣由 17% 放寬）", '=IF(B{r}>0.19,"Q1 高於 Sens 區間上緣 19%",IF(B{r}>0.17,"Q1 高於原區間上緣 17%、在 v0.3 放寬後的區間（上緣 19%）內","Q1 在 Sens 區間內"))&"：Q1 "&TEXT(B{r},"0.0%")&"、上一季 FY2026 Q4 <<Q4>>、FY2026 全年 "&TEXT(h_sbc_26/h_rev_26,"0.0%")&"、TTM "&TEXT(C{r},"0.0%")&"，模型 FY2027 "&TEXT(D{r},"0.0%")&"；分不出是 CyberArk 併入後的階梯上移還是單季波動（FY2026 各季 12%–17%）"'.replace("<<Q4>>", _q4), "不改股票薪酬占營收基準：證據只有一季；已在 README 與回報列為重判觸發點（下一季 SBC 占營收仍高於 17%（原區間上緣）即重判）"], [None, "0.0%", "0.0%", "0.0%"])
     row("c_sh", ["稀釋股數（百萬；non-GAAP）", "=h_q127_ngsh", "=sh_q4", "=" + P("shavg"), '="指引 "&TEXT(g_sh_lo,"0")&"–"&TEXT(g_sh_hi,"0")', '="Q1 "&TEXT(B{r},"0")&" 對 FY2026 Q4 "&TEXT(C{r},"0")&"（+"&TEXT(B{r}-C{r},"0")&"）；模型 FY2027 加權 "&TEXT(D{r},"0.0")&"。年度滾動起點仍為 FY2026 年底，不改為 Q1（否則重複計入一季稀釋）"', "只影響 EPS 對照列，不影響目標價（每股價值用評價日股數）"], [None, "#,##0", "#,##0", "#,##0.0"])
-    row("c_am", ["收購無形資產攤銷（US$M）", "=h_q127_amort", "=4*h_q127_amort", "=" + P("amortx"), "—", '="Q1 年化 "&TEXT(C{r},"#,##0")&"；模型 FY2027 "&TEXT(D{r},"#,##0")&"（已改以 Q1 年化為起點，受剩餘餘額限制）"', "輸入：收購無形資產年攤銷，新值 4×282，舊值 4×281"], [None, N0, N0, N0])
+    row("c_am", ["收購無形資產攤銷（US$M）", "=h_q127_amq", "=4*h_q127_amq", "=" + P("amortx"), "—", '="Q1 年化 "&TEXT(C{r},"#,##0")&"；模型 FY2027 "&TEXT(D{r},"#,##0")&"（已改以 Q1 年化為起點，受剩餘餘額限制）"', "輸入：收購無形資產年攤銷，新值 4×283（10-Q），舊值 4×282"], [None, N0, N0, N0])
     row("c_acq", ["併購相關費用（US$M）", "=h_q127_acq", "=4*h_q127_acq", "=" + P("acqx"), "In 頁 FY2027 併購費用區間 100–400", '="Q1 已 "&TEXT(B{r},"0")&"，模型全年 "&TEXT(D{r},"0")&"，隱含 Q2–Q4 平均每季 "&TEXT((D{r}-B{r})/3,"0")&"；擬收購 Applied Compute 的交易與整合費用未入模型"', "不改 FY2027 併購費用（Assumed；Q1 年化 220 在區間內）"], [None, N0, N0, N0])
     row("c_fcf", ["自由現金流（OCF − 資本支出；US$M）", "=h_q127_fcf", "=h_ttm_fcf", "=" + P("fcf"), '="調整後 FCF 率指引 "&TEXT(g_fcfm,"0.0%")', '="Q1 FCF 率 "&TEXT(B{r}/h_q127_rev,"0.0%")&"（季節性高點）、TTM "&TEXT(C{r}/h_ttm_rev,"0.0%")&"，模型 FY2027 "&TEXT(D{r}/<<REV>>,"0.0%")'.replace("<<REV>>", "PL!F%d" % R["rev"]), "FCF 率的口徑與指引不同（見第 1 節）"], [None, N0, N0, N0])
-    row("c_nc", ["淨現金（現金與投資 − 可轉債公允價值＋capped call；US$M）", "=h_q127_cash+h_q127_sti+h_q127_lti-h_q127_conv+h_q127_capc", "=h_cash_26+h_sti_26+h_lti_26-h_conv_26+153", "=B{r}-C{r}", "v0.4 評價日改 2026-10-31", '="2026-10-31 淨現金較 2026-07-31 多 "&TEXT(D{r},"#,##0")&"（每股約 "&TEXT(D{r}/(sh_out+rsu),"0.0")&" 美元，約占情境 B DCF 每股價值的 "&TEXT(D{r}/(sh_out+rsu)/<<VPS>>,"0%")&"）；v0.4 評價日改 2026-10-31，DCF 的 FY2027 扣 Q1 已實現 FCFF "&TEXT(q1_fcff,"#,##0")&"（模型口徑），不重複計入；Q1 併購現金 "&TEXT(h_q127_acqcash,"#,##0")&" 已反映在期末現金"', "評價日 v0.4 已前移"], [None, N0, N0, N0])
+    row("c_nc", ["淨現金（現金與投資 − 可轉債本金；US$M；兩期同口徑，未扣或有對價與訴訟準備）", "=h_q127_cash+h_q127_sti+h_q127_lti-conv", "=h_cash_26+h_sti_26+h_lti_26-conv", "=B{r}-C{r}", "v0.4 評價日改 2026-10-31", '="2026-10-31 淨現金較 2026-07-31 多 "&TEXT(D{r},"#,##0")&"（每股約 "&TEXT(D{r}/(sh_out+rsu),"0.0")&" 美元，約占情境 B DCF 每股價值的 "&TEXT(D{r}/(sh_out+rsu)/<<VPS>>,"0%")&"）；v0.4 評價日改 2026-10-31，DCF 的 FY2027 扣 Q1 已實現 FCFF "&TEXT(q1_fcff,"#,##0")&"（模型口徑），不重複計入；Q1 併購現金 "&TEXT(h_q127_acqcash,"#,##0")&" 已反映在期末現金"', "評價日 v0.4 已前移"], [None, N0, N0, N0])
     ws.cell(RC["c_nc"], 6).value = ws.cell(RC["c_nc"], 6).value.replace("<<VPS>>", "PL!C%d" % R["vps"])
     r += 1
     head("2. 逐分部（單一應報導分部；官方營收線 Product、Subscription and support）", ["項目", "FY2026 模型欄", "公司揭露", "差額", None, "指引／共識", "說明"])
@@ -952,7 +954,7 @@ def recon(wb, ws, R, V):
         ("兩家經銷商合計占 FY2026 營收 30%", "Sens（經銷商流失案）", "單一經銷商占比未揭露", "10-K Item 1 經銷商集中度揭露"),
         ("記憶體與儲存成本上升壓縮硬體利潤（硬體約占營收一成）", "只在 nm0 低案", "管理層口述，無量化", "Product 毛利率（FY2026 75.1%；FY2027 Q1 已降至 65.4%，上年同期 79.5%，原因含硬體供應鏈成本與攤銷）"),
         ("併購整合（CyberArk、Chronosphere、Koi、Portkey、Embrace、Console）失敗或續做大型併購", "否", "無可觀察量化", "有機 NGS ARR 成長、併購費用與員工數"),
-        ("可轉債（CyberArk 2030，換股價約 211.24）在價內，稀釋 5.4 百萬股；10-Q：2026 年第四曆季可轉換（價格條件已達），全數轉換則以現金支付本金約 1,100", "以公允價值視為債務，不計股數", "避免重複", "轉換或贖回公告；10-Q 的票據公允價值（1,930）"),
+        ("可轉債（CyberArk 2030，換股價約 211.24）在價內，稀釋股數 4.735 百萬股（10-Q 每股盈餘附註）；10-Q：2026 年第四曆季可轉換（價格條件已達），全數轉換則以現金支付本金約 1,100", "以本金 1,097 視為債務，不計股數（現價未達轉換價 3 倍）", "DCF 規格第 3a 節", "轉換或贖回公告；10-Q 的票據公允價值（1,930）"),
         ("擬收購 Applied Compute：全股票 4,500（約 %.1f 百萬股，約占流通股 %.1f%%；以 " % (4500 / PXC["close"], 4500 / PXC["close"] / 821 * 100) + PXD + " 收盤估），預計 FY2027 第三季交割，含主管機關核准；標的營收與 ARR 未揭露", "否（未交割）", "可能不成；是否含於 FY2027 指引未找到", "交割公告、交割時股價與調整條款、併購後 NGS ARR 與營業利益率口徑變化"),
         ("AI 原生競爭或雲端／模型商內建基礎安全功能，價格侵蝕高於基準", "情境 C", "無直接量測", "NGS ARR 淨新增、模組加購、同業價格公告"),
     ]:
@@ -993,7 +995,7 @@ def make_cases():
         try: bv = val(base, k)
         except Exception: bv = None
         if k in ("nm0", "sbc_pct", "amort_run", "ysd", "dep_pct", "cx_pct", "beta"):
-            bv = {"nm0": 3356 / 11480, "sbc_pct": 1712 / 11480, "amort_run": 4 * 282, "ysd": None, "dep_pct": (855 - 638) / 11480, "cx_pct": (440 - 91) / 11480, "beta": (0.67 * 0.97 + 0.33 + 0.67 * 0.93 + 0.33) / 2}[k]
+            bv = {"nm0": 3356 / 11480, "sbc_pct": 1712 / 11480, "amort_run": 4 * 283, "ysd": None, "dep_pct": (855 - 638) / 11480, "cx_pct": (440 - 91) / 11480, "beta": (0.67 * 0.97 + 0.33 + 0.67 * 0.93 + 0.33) / 2}[k]
         has_lo = lo is not None and lov != bv
         has_hi = hi is not None and hiv != bv
         if not (has_lo or has_hi): continue
@@ -1085,7 +1087,7 @@ def readme(wb, ws, RW, V, build_id, sens):
     put("o4", '="4. Comparable 主腿改為同業 P/S：中位 "&TEXT(ps_med,"0.00")&" 倍（3 家，價格日 "&TEXT(ps_date,"yyyy-mm-dd")&"，與現價日相差 "&(NETWORKDAYS(ps_date,px_date)-1)&" 個交易日，"&IF(NETWORKDAYS(ps_date,px_date)-1>2,"逾期","未逾期")&"）× 歷史相對倍數（共用庫：PS 讀數 "&TEXT(rel_ps,"0.00")&"、PSG 讀數 "&TEXT(rel_psg,"0.00")&"，幾何平均 "&TEXT(rel_med,"0.00")&"，Sens "&TEXT(rel_lo,"0.00")&"–"&TEXT(rel_hi,"0.00")&"），與 PS／PSG 相對值同口徑；前瞻本益比 Comparable（中位 "&' + tx(v("pemed"), "0.0") + '&" 倍）只作對照、不進目標價。"&IF(rel_div=1,"兩讀數差異超過 30%，原因：成長比 "&TEXT(rel_gr,"0.00")&"。","")&"DCF（RONIC＝WACC）假設無持續競爭優勢，Comparable 沿用同業級倍數，隱含優勢延續，兩法假設相反，加權值是折衷。"')
     put("o5", '="5. AI 推論成本不是重點：FY2032 推論成本增量只占營業成本 "&TEXT(PL!K' + str(R["infsh"]) + ',"0.00%")&"；全成本對照（模型商自做）占 "&TEXT(PL!K' + str(R["infsh2"]) + ',"0.000%")&"。可證偽指標：Subscription and support 毛利率走勢（FY2026 "&TEXT(0.692,"0.0%")&"）。"')
     put("drv", '="驅動因子：Product＝上年 ×（1＋成長）；Subscription and support＝NGS ARR 相關營收（年平均 NGS ARR × 列入比例）＋其他；NGS ARR＝受保護單位 × 每單位營收（R0 ×（1 − 侵蝕 ＋ 加購 ＋ 代理身分數 × 代理單價比））；三項相加為合併營收。"')
-    put("ver", '="v' + VER + '（2026-12-19）：評價日由 2026-07-31 前移到 FY2027 Q1 季底 2026-10-31（10-Q）：淨現金改 10-31 值（現金與投資 "&TEXT(cash_0,"#,##0")&"、可轉債 "&TEXT(conv,"#,##0")&"、capped call "&TEXT(capcall,"#,##0")&"），DCF 的 FY2027 只計全年 FCFF 減 Q1 已實現 "&TEXT(q1_fcff,"#,##0")&"，折現與終值年數改自 10-31 起算（終值 "&TEXT(tv_n,"0.000")&" 年）；預測輸入不改。v0.3（2026-12-03；工作單 G14）：(1) 市場輸入改讀共用資料檔：現價與 rf 讀共用資料檔（現價日 2026-12-02，來源見 In 頁），同業 P/S 讀價格日同日的共用庫檔，相對倍數讀共用庫（方法 v2，PANW 讀數不變）；(2) 終值折現慣例：量測前一版折 5.5 年（FY2032 期中），評價日至 FY2032 年底為 6.0 年，改折 6.0 年（In 頁終值折現年數；Sens 加「終值以最後一年期中折現」對照案）；(3) Sens 的股票薪酬占營收上緣由 17% 放寬到 19%，涵蓋 FY2027 Q1 實績 18.1%，基準不改；(4) 財報實績：截至 2026-12-02 無新季度實績（FY2027 Q1 已於 v0.2.2 納入）。影響拆解（整本重算；建置時量測）：v0.2.2 加權目標價 133.92（DCF 49.15、Comparable 218.68）→ 終值改年底後 133.37（DCF 48.06、Comparable 不變）→ 換 2026-12-02 現價、rf、同業 P/S 後 175.07（DCF 48.23、Comparable 301.91），評等不變（強力放空）。v0.2.2：納入 FY2027 Q1；v0.2.1：同業 P/S（G7）；v0.2：相對倍數讀共用庫、Comparable 主腿改 P/S（G6）；v0.1 為 2026-11-16 首版。命題原型 P；DCF 標準 FCFF 至 FY2032；同業前瞻本益比 4 家（對照列，2026-11-13，逾期未更新）；Sens 整本重算 "&COUNTA(Sens!C12:C60)&" 個鍵；未做先驗。"')
+    put("ver", '="v' + VER + '（2026-12-22，Gemini 稽核成立項目）：可轉債改以本金 "&TEXT(conv,"#,##0")&" 計債務（前版用公允價值 1,930，並加回 capped call 169）；扣除併購或有對價 "&TEXT(earnout,"#,##0")&" 與訴訟準備 "&TEXT(litacc,"#,##0")&"；攤銷起點改 10-Q 的 283×4。v0.4（2026-12-19）：評價日由 2026-07-31 前移到 FY2027 Q1 季底 2026-10-31（10-Q）：淨現金改 10-31 值（現金與投資 "&TEXT(cash_0,"#,##0")&"、可轉債公允價值 1,930、capped call 169），DCF 的 FY2027 只計全年 FCFF 減 Q1 已實現 "&TEXT(q1_fcff,"#,##0")&"，折現與終值年數改自 10-31 起算（終值 "&TEXT(tv_n,"0.000")&" 年）；預測輸入不改。v0.3（2026-12-03；工作單 G14）：(1) 市場輸入改讀共用資料檔：現價與 rf 讀共用資料檔（現價日 2026-12-02，來源見 In 頁），同業 P/S 讀價格日同日的共用庫檔，相對倍數讀共用庫（方法 v2，PANW 讀數不變）；(2) 終值折現慣例：量測前一版折 5.5 年（FY2032 期中），評價日至 FY2032 年底為 6.0 年，改折 6.0 年（In 頁終值折現年數；Sens 加「終值以最後一年期中折現」對照案）；(3) Sens 的股票薪酬占營收上緣由 17% 放寬到 19%，涵蓋 FY2027 Q1 實績 18.1%，基準不改；(4) 財報實績：截至 2026-12-02 無新季度實績（FY2027 Q1 已於 v0.2.2 納入）。影響拆解（整本重算；建置時量測）：v0.2.2 加權目標價 133.92（DCF 49.15、Comparable 218.68）→ 終值改年底後 133.37（DCF 48.06、Comparable 不變）→ 換 2026-12-02 現價、rf、同業 P/S 後 175.07（DCF 48.23、Comparable 301.91），評等不變（強力放空）。v0.2.2：納入 FY2027 Q1；v0.2.1：同業 P/S（G7）；v0.2：相對倍數讀共用庫、Comparable 主腿改 P/S（G6）；v0.1 為 2026-11-16 首版。命題原型 P；DCF 標準 FCFF 至 FY2032；同業前瞻本益比 4 家（對照列，2026-11-13，逾期未更新）；Sens 整本重算 "&COUNTA(Sens!C12:C60)&" 個鍵；未做先驗。"')
     put("dx", '="合理性關卡診斷（G3 第 3 條）：DCF 目標價 "&' + tx(v("tpdcf"), "0") + '&" 美元為現價的 "&TEXT(' + v("tpdcf") + '/' + v("px") + ',"0%")&"，評等"&' + v("vrate") + '&"，觸發診斷。結論：經濟判斷，不是建模錯誤。依據：(1) 企業價值為正（情境 B "&TEXT(' + v("d_ev", "C") + ',"#,##0")&" 百萬美元），FY2027 營收與利益率和指引差距都在 10% 內；(2) 費用率已依歷史規模經濟延伸，全期持平只列 Sens 下緣；(3) 費用率改善、折現率下調、終值替代法同時取最樂觀，DCF 目標價仍只有 "&TEXT(IFERROR(INDEX(Sens!G:G,MATCH("best_stack",Sens!C:C,0)),0),"0")&" 美元；(4) 反向 DCF："&RevDCF!B{note}&"現價依賴 FY2032 之後長期高成長與高報酬，終值只給 RONIC＝WACC、永續成長 "&TEXT(g,"0%")&"；(5) Comparable（P/S）也只到 "&' + tx(v("tpcmp"), "0") + '&" 美元。"')
     put("ev", '="FY2027 Q1 事件（2026-11-18）：實績營收 "&TEXT(h_q127_rev,"#,##0")&" 百萬美元（年增 "&TEXT(h_q127_rev/h_q126_rev-1,"0%")&"），NGS ARR "&TEXT(h_q127_arr,"0.00")&" 十億美元（對 Q1 指引上緣 "&TEXT(h_q127_arr/g1_arr_hi-1,"+0.0%")&"）；全年營收指引由 "&TEXT(g0_rev_lo,"#,##0")&"–"&TEXT(g0_rev_hi,"#,##0")&" 上調至 "&TEXT(g_rev_lo,"#,##0")&"–"&TEXT(g_rev_hi,"#,##0")&"；模型 FY2027 營收 "&TEXT(PL!F' + str(R["rev"]) + ',"#,##0")&"，"&Recon!F{rev}&"（模型由 FY2026 年底 NGS ARR 與 Assumed 單位成長推得，未向指引收斂；模型 FY2027 年底 NGS ARR "&TEXT(PL!F' + str(R["ARR"]) + ',"0.00")&" 對新指引："&Recon!F{arr}&"）。擬收購 Applied Compute：對價 "&TEXT(ac_val,"#,##0")&" 百萬美元全股票，預計 FY2027 第三季交割，未交割，不入模型；若交割以現價約發行 "&TEXT(ac_val/px,"0.0")&" 百萬股（約占流通股 "&TEXT(ac_val/px/sh_out,"0.0%")&"），標的營收與 ARR 未揭露、是否含於指引未找到。"')
     r = put.r + 1

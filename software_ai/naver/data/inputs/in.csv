@@ -1,8 +1,11 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(E6,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,value
-dil,0.005,%,Assumed,0.0,0.02,RSU、選擇權明細未找到（G2 第 4 條要求庫藏股法，但資料缺）；ASR、可轉債：未發現,,稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）,,
+dil,0.005,%,Assumed,0.0,0.02,"FY2025 合併財務諸表：現行 RSU 三次授予合計 0.796 百萬股（占約 0.5%）；選擇權 2.886 百萬股、加權履約價 276,797 韓元，高於現價，庫藏股法稀釋為 0",,稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）,,
 sh_val,=(E11+E12)*(1+E14),百萬股,Derived,,,（流通股＋NVIDIA 新股）×（1＋稀釋係數）,,評價日完全稀釋股數,,value
-eqm_inc,150,十億韓元,Assumed,50,300,權益法損益 1Q25–3Q26 各季 −131.5 至 +276.2，無穩定基準（facts_naver.csv）；權益法投資帳面價值未找到,,權益法投資年化收益（採計 NAVER 以外的投資組合）,,
+eqm_inc,150,十億韓元,Assumed,50,300,權益法損益 1Q25–3Q26 各季 −131.5 至 +276.2，無穩定基準（facts_naver.csv）,,權益法投資年化收益（採計 NAVER 以外的投資組合）,,
+eqm_bv,16648.89,十億韓元,Verified,11681.1,,"Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；附註 15：合計 16,648,890 百萬韓元",,"權益法投資帳面值（2025-12-31；其中 A Holdings 50% 為 14,322.3）",,source
+fvoci_v,2242.764,十億韓元,Verified,0,,"Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；附註 7：上市 1,934.734＋非上市 308.030",,透過其他綜合損益按公允價值衡量之權益工具（2025-12-31）,,source
+lease_v,1187.801,十億韓元,Verified,,,Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；財務狀況表與租賃附註,,租賃負債（流動 233.036＋非流動 954.765；2025-12-31）,,source
 q0,120,十億次,Assumed,50,300,公司未揭露查詢量（未找到）；只影響每查詢營收與推論成本的拆分，不影響校準年營收；推論成本與 q0 成正比,,搜尋查詢量 FY2026（十億次／年）,,
 gq,0.025,%,Assumed,0.0,0.05,無證據；韓國搜尋占有率 81.34%（Internet Trend）已高,,查詢量年增（FY2027 起）,,
 al0,1.0,個,Assumed,,,未揭露；僅作四因子分解，CPC 由校準反推（Derived）,,每查詢廣告曝光數（FY2026，分解用）,,
@@ -20,7 +23,7 @@ al_R,0.8,倍,Assumed,0.6,1.0,AI 簡報版面擠壓廣告位，無揭露,,AI 回�
 ctr_R,1.3,倍,Interested-party,1.0,1.3,https://www.navercorp.com/api/article/download/07b3b329-bbbe-481c-ac47-b3d0d7fea855（公司稱 +30%，非隨機對照）,,AI 簡報廣告 CTR 相對值,,source
 cpc_R,1.0,倍,Assumed,0.9,1.1,公司稱轉換 3 倍，但價格影響未揭露,,AI 回答查詢的每次點擊價格相對值,,
 rai_A,1.15,倍,Assumed,,,無證據；A＝AI 簡報的廣告變現高於傳統搜尋,,情境 A：AI 回答查詢的每查詢營收相對值 R,,
-rai_B,=E35*E36*E37,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,value
+rai_B,=E37*E38*E39,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,value
 rai_C,0.85,倍,Assumed,,,無證據；C＝AI 回答取代搜尋結果頁而廣告位被壓縮,,情境 C：同上,,
 lam_A,0.0,%,Assumed,,,無證據；Naver 韓國搜尋占有率一年內由 59.26% 升至 81.34%（第三方統計）,,情境 A：FY2032 外部 AI（ChatGPT、Gemini）分流占查詢比例,,
 lam_B,0.03,%,Assumed,,,同上,,情境 B：同上,,
@@ -59,6 +62,8 @@ m_inc,0.75,%,Assumed,0.5,0.9,廣告增量邊際利益高；無揭露,,AI 增量�
 m_lost,0.85,%,Assumed,0.7,0.95,損失的搜尋廣告固定成本不減；無揭露,,AI 侵蝕（損失營收）的流出營業利益比（邊際）,,
 tax,=Q!L{tax}/Q!L{pbt},%,Derived,0.22,0.27,FY2025 所得稅 ÷ 稅前利益（Q 頁）,,稅率（FY2025 有效稅率）,,
 fin_inc,=(E15+E8*E9/1000)*E{rf},十億韓元,Derived,,,（淨現金＋新股 x 認購價）x 無風險利率；不入 EBIT,,預測期淨財務收益（淨現金加 NVIDIA 增資款 x 無風險利率）,,
+da25,745.298,十億韓元,Verified,,,Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；費用性質附註：折舊 490.481＋使用權資產折舊 189.558＋無形資產攤銷 65.259,,折舊攤銷 FY2025,,source
+capex25,1319.384,十億韓元,Verified,,,"Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；現金流量表：取得有形資產 1,234.693＋無形資產 84.691",,資本支出 FY2025,,source
 capex26,1800,十億韓元,Assumed,1455,2400,"共識 1,455（財報前，Interested-party）；CFO 稱 GPU 單項 2026 起逾 2 兆韓元（2025-11）；3Q26 稱基礎設施投資 2026 年達高峰",,資本支出 FY2026E,,
 capex_pct,0.09,%,Assumed,0.07,0.13,"共識 FY2027E 資本支出 1,485 ÷ 營收 15,791＝9.4%（財報前，Interested-party）",,資本支出占營收（FY2027 起，持平）,,
 wc_k,0.03,%,Assumed,0.0,0.08,歷史比率未找到；金融事業營運資金不在 FCFF,,營運資金增加占營收增量,,
@@ -67,7 +72,7 @@ beta,"=0.67*AVERAGE(1.19,1.2)+0.33",倍,Derived,0.9,1.4,StockAnalysis 1.19、Yah
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%,,股權風險溢酬,,
 kd_sp,0.006,%,Assumed,0.003,0.015,未逐檔查證公司債利率,,負債成本相對無風險利率的利差,,
 g_tv,0.03,%,Assumed,0.02,0.04,DCF 標準規格預設 3%,,永續成長率,,
-sbc_pct,0.0,%,Assumed,0.0,0.03,未找到：股票薪酬金額未取得；0＝DCF（股票薪酬加回）讀數與標準 DCF 相同,,股票薪酬占營收（只作對照，不進模型）,,
+sbc_pct,0.01387,%,Verified,0.0,0.03,"Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；費用性質附註：股票薪酬 166.879 ÷ 營收 12,035.007",,股票薪酬占營收（只作對照，不進模型）,,source
 w_dcf,0.5,%,Assumed,0.3,0.7,預設 DCF 50%＋Comparable 50%（個股模型原則第 4 節）,,加權目標價：DCF 權重,,
 tpw_A,0.25,%,Assumed,,,DCF 標準規格第 3 節預設 25／50／25,,情境權重 A（樂觀）,,
 tpw_B,0.5,%,Assumed,,,同上,,情境權重 B（基準）,,

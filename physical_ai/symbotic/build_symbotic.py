@@ -11,8 +11,8 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.2"
-DATE = "20261218"
+VER = "v0.2.1"
+DATE = "20261222"
 NAME = f"{DATE}_Symbotic個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -586,7 +586,7 @@ def build(path, ov=None, sens=None, rev=None):
            ("Symbotic 營收 ÷ AS/RS 市場 2026（隱含份額）", "5 倉儲", "—", "=TEXT(PL!F" + str(PR['B']['rev']) + "/10.69434,\"0%\")", "比例", "口徑不同：線模型 AS/RS 市場以立方格與堆垛機為主，Symbotic 整箱棧板系統是否全數計入未確認", "Derived", "只作量級對照，未進公式；份額看似偏高反映口徑差，不據以下結論"),
            ("美國倉儲全負擔時薪 2026（WH_W_LOADED_US）", "5 倉儲", "33.83／35.13／36.43", "未進公式", "美元/時", "BLS NAICS 493 × 全負擔係數", "Derived", "客戶端回本期的背景；Symbotic 系統未在線模型單獨建模（線模型說明）"),
            ("AS/RS（立方格）回本期（WH_ASRS_PAYBACK）", "5 倉儲", "20.05／2.16／0.71 年", "未進公式", "年", "每埠＝每座倉，美國 2026", "Derived", "Symbotic 整箱棧板系統屬不同方案，線模型未單獨建模；本模型不以此推需求"),
-           ("Symbotic backlog、12 個月交付比例、運作中系統（追蹤指標 D8）", "5 倉儲", "225 億；約 12%；運作 56、部署 77", "225 億；15%（10-Q 新值）；56、77", "—", "線模型追蹤頁（框架 v0.1，2026-08）", "Verified", "不一致：12 個月比例線模型 12%（FY2025 10-K）、本模型 15%（2026-06-27 10-Q 新值）；r12 低案即 12%"),
+           ("Symbotic backlog、12 個月交付比例、運作中系統（追蹤指標 D8）", "5 倉儲", "225 億；約 12%；運作 56、部署 77", "=TEXT(rpo0*10,\"0\")&\" 億美元；\"&TEXT(r12,\"0%\")&\"（10-K，FY2027 認列）；年末運作 \"&TEXT(ops_26,\"0\")&\" 套（Assumed）\"", "—", "線模型追蹤頁（框架 v0.1，2026-08）", "Verified", "不一致：12 個月比例線模型 12%（FY2025 10-K）、本模型 16%（FY2026 10-K，2026-09-26）；r12 低案 13%；RPO 本模型 223 億（2026-09-26）、線模型 225 億（2026-06-27）"),
            ("人形每人工當量小時成本（WH_HUMANOID_COST_HR）", "5 倉儲", "155.6／40.0／12.5", "未進公式", "美元/時", "Agility 示意 RaaS", "Derived", "人形進倉經濟性未過關（40 > 35.1），對 Symbotic 整箱作業的替代威脅列風險登錄")]
     for i, row in enumerate(rec, 3):
         for j, v in enumerate(row): RE.cell(i, 1 + j, v)
@@ -787,6 +787,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 ## 版本紀錄
 - v0.1（2026-11-23）：初版；現價 31.10（2026-11-20 收盤）；加權目標價 7.92、上檔 -74.5%、估值評等 強力放空、投資建議 強力放空。
 - v0.2（2026-12-18）：滾入第 4 季 FY2026 與 FY2026 10-K（FY2026 改全年實績：營收 2.805、營業利益 0.100、淨利 0.133 十億美元；Q4 營收 777.6 百萬高於指引中點 1%）；RPO 改 2026-09-26 的 22.3 十億美元、FY2027 認列比例 16%；資產負債表、股數、RSU＋PSU、TRA 改 2026-09-26／11-20 值；新增 Walmart EMAA（2026-10-29，初始約 60 億）為 FY2027 新簽訂單（emaa_A／B／C），FY2027 一般新單只計非 Walmart 部分；現價 {f2(Iv['px'])}（12-18 版用 2026-12-16 收盤 31.41；之後每週換價）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2.1（2026-12-22，Gemini 稽核成立項目）：「對帳」頁 backlog 列由固定文字改為讀 In 頁現值（223 億、16%、60 套），數值假設與目標價不變。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

@@ -1,4 +1,4 @@
-# Nabtesco（ナブテスコ，6268.T）個股模型 v0.1.1 — AI實體應用 Project（線 2a 工業機器人：減速機）
+# Nabtesco（ナブテスコ，6268.T）個股模型 v0.1.2 — AI實體應用 Project（線 2a 工業機器人：減速機）
 # 用法：python3 physical_ai/nabtesco/build_nabtesco.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品與 README.md
 #       python3 physical_ai/nabtesco/build_nabtesco.py --raw OUT  → 只寫一本（讀環境變數 NAB_OVERRIDE 的 JSON 覆寫 In 頁基準值），供重算
 # 會計年度＝曆年（12 月決算，IFRS）。金額：十億日圓（¥B）；股數：百萬股；EPS、股價：日圓。
@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1.1"
-DATE = "20261123"
+VER = "v0.1.2"
+DATE = "20261222"
 NAME = f"{DATE}_Nabtesco個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
@@ -24,6 +24,8 @@ TS3Q = "公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（202
 TS2Q = "公司 2026年12月期 中間期決算短信（訂正版，2026-09-30 訂正後再訂正）https://www.nabtesco.com/cms/wp-content/uploads/Revision-of-Summary_of_Consolidated_Financial_Statements_for_FY2026_Q2_2-.pdf"
 TS2QX = "JPX 適時開示 iXBRL 中間期サマリー（2026-08-14 訂正）https://www2.jpx.co.jp/disc/62680/081220260814521255_tse-scedifsy-62680-20260814362680-ixbrl.htm"
 TS25 = "公司 2025年12月期 決算短信サマリー（2026-02-12；JPX iXBRL）https://www2.jpx.co.jp/disc/62680/081220260212556894_tse-acedifsm-62680-20260212362680-ixbrl.htm"
+TCORR = "公司 過年度決算短信等訂正公告（2026-09-30；FY2025 通期訂正前後對照表）https://www.nabtesco.com/"
+BBN = "公司 自己株式の取得状況及び取得終了に関するお知らせ（2026-11-02）：10 月買回 1,445,500 股、6,422,216,300 円；累計 3,306,600 股、149.998 億円，取得終了"
 BR3Q = "公司 2026年12月期 第3四半期 決算説明会資料（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3.pdf"
 BR2Q = "公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf"
 QA2Q = "公司 2026年12月期 第2四半期 決算説明会 Q&A https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_QA_for_FY2026_Q2.pdf"
@@ -32,7 +34,7 @@ REF = "公司 セグメント別参考データ（2026-07-31 修正）https://ww
 ENV = "envalith.com 分部頁（轉載第 1 四半期決算短信分部表；百萬日圓）https://envalith.com/en/companies/6268/segments"
 SA = "stockanalysis.com（資料商；讀取 2026-11-16）"
 EDN = "EDINET 自己株券買付状況報告書（2026-10-15 提出；報告期間 2026-09）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z80C.pdf"
-TRD = "トレーダーズ・ウェブ 6268 時系列 https://www.traders.co.jp/stocks/61_6268/historical"
+TRD = "トレーダーズ・ウェブ 6268 時系列 traders.co.jp/stocks/61_6268/historical"
 YCL = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）"
 YCD = "Yahoo Finance 日線（physical_ai/data/closes_20261109_20261120.csv）"
 JGB10 = "日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 AI半導體 東京精密 v0.3.6 同一取值，跨模型一致）"
@@ -51,8 +53,8 @@ def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row(
 
 sec("A. FY2025 實績（2025-01～12；持續營業口徑，油壓機器事業已列停業單位）")
 inp("a25_rev", "合併營收 FY2025", "¥B", None, 307.912, None, "Verified", TS25 + "：売上収益 307,912 百萬日圓（+9.8%）", "FY2024 重編（持續營業）280,458")
-inp("a25_op", "營業利益 FY2025", "¥B", None, 20.726, None, "Verified", TS25 + "：20,726（+60.3%）", "FY2024 12,933")
-inp("a25_ni", "歸屬母公司淨利 FY2025（含停業單位）", "¥B", None, 15.695, None, "Verified", TS25 + "：15,695；基本 EPS 131.56", "2026-09-30 公司公告過年度訂正（持分法 TMT マシナリー），未取得訂正後 FY2025 淨利；本列為原公告值")
+inp("a25_op", "營業利益 FY2025（訂正後）", "¥B", None, 20.956, None, "Verified", TCORR + "：營業利益 20,956（訂正前 20,726）", "FY2024 12,933；v0.1.1 用訂正前數字")
+inp("a25_ni", "歸屬母公司淨利 FY2025（訂正後；含停業單位）", "¥B", None, 15.255, None, "Verified", TCORR + "：親会社の所有者に帰属する当期利益 15,255（訂正前 15,695）", "訂正原因：持分法 TMT マシナリー；v0.1.1 用訂正前數字")
 inp("a25_cmp", "コンポーネントソリューション（CMP）營收 FY2025", "¥B", None, 79.3, None, "Verified", BR1Q + "：10 年圖表 2025/12 通期実績 793 億、營業利益 54 億", "億日圓取整（決算短信分部注記原文未取得）")
 inp("a25_trs", "トランスポートソリューション（TRS）營收 FY2025", "¥B", None, 100.5, None, "Verified", BR1Q + "：1,005 億、營業利益 136 億", "同上")
 inp("a25_acb", "アクセシビリティソリューション（ACB）營收 FY2025", "¥B", None, 110.7, None, "Verified", BR1Q + "：1,107 億、營業利益 91 億", "同上")
@@ -133,13 +135,14 @@ inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Ve
 inp("px_prev", "對照：前版股價（2026-11-13 收盤；只作對照，不進模型）", "¥", None, 4149, None, "Verified", TRD + "：2026-11-13 終値 4,149；" + YCD + " 同日 4,149", "v0.1 現價；同業 P/E、pe_self 換算的舊收盤口徑")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
 inp("sh_out", "流通股數（2026-09-30；發行 118,064,699 − 自己株式 2,711,630）", "百萬股", None, "=(118.064699-2.71163)", None, "Derived", TS3Q + "：期末發行済株式数、自己株式数（Verified）", "RSU／選擇權：公司以 BBT（株式給付信託）方式，股份已在自己株式內；無選擇權揭露 → 不另加")
-inp("bb_rem", "評價日前尚待執行的庫藏股買回金額", "¥B", 0.0, "=15-8.5775835", None, "Derived", EDN + "：截至 2026-09-30 累計 1,861,100 股、8,577,583,500 円；上限 150 億円或 400 萬股、期間 2026-08-03～11-30", "Assumed：剩餘額度以現價全數執行（低案＝不再買回）。已買回股份 2026-12-15 註銷")
-inp("sh_v", "評價日股數", "百萬股", None, "=sh_out-bb_rem/px*1000", None, "Derived", "＝流通股數 − 尚待買回金額 ÷ 股價", "DCF 標準規格第 3 節")
+inp("bb_rem", "2026-10 已執行的庫藏股買回金額", "¥B", None, 6.4222163, None, "Verified", BBN, "9 月底現金尚未扣除，故自股權價值扣除；買回計畫已於 2026-10-30 終了，不再有待執行額度。v0.1.1 以剩餘額度 ÷ 現價估算")
+inp("sh_v", "評價日股數（2026-09-30 流通股數 − 10 月買回 1.4455 百萬股）", "百萬股", None, "=sh_out-1.4455", None, "Derived", BBN, "DCF 標準規格第 3 節：最新流通股數")
 inp("cash_v", "現金及約當現金（2026-09-30）", "¥B", None, 85.115, None, "Verified", TS3Q + "：85,115", "")
 inp("debt_v", "借款（2026-09-30；流動 43,297＋非流動 26）", "¥B", None, 43.323, None, "Verified", TS3Q, "")
 inp("lease_v", "租賃負債（2026-09-30；流動 3,514＋非流動 9,904）", "¥B", None, 13.418, None, "Verified", TS3Q, "")
 inp("inv_v", "持分法投資（2026-09-30）", "¥B", None, 33.971, None, "Verified", TS3Q + "：33,971（2025 年底 24,976；增加主因コムテスコ 30% 轉為持分法）", "")
 inp("inv_k", "持分法投資計入比例", "x", 0.5, 1.0, None, "Assumed", "基準按帳面全額；低案 50%（TMT 訂正事項、コムテスコ 剩餘 30% 處分價值不確定）", "")
+inp("ofa_v", "其他金融資產（2026-09-30；流動 4.602＋非流動 21.656）", "¥B", 0.0, "=4.602+21.656", None, "Verified", TS3Q + "：その他の金融資産 流動 4,602、非流動 21,656", "DCF 標準規格第 3a 節：以最近帳面值計入，低案 0；v0.1.1 漏列")
 inp("mi_v", "非支配股東權益（2026-09-30）", "¥B", None, 12.049, None, "Verified", TS3Q, "")
 inp("stub_frac", "Stub 期（2026-09-30 → 評價日 2026-12-31）", "年", None, "=(DATE(2026,12,31)-DATE(2026,9,30))/365", None, "Derived", "", "Stub FCFF＝FY2026 FCFF × stub_frac")
 inp("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.02817, None, "Verified", JGB10, "")
@@ -155,31 +158,30 @@ inp("fc_da", "折舊攤銷 ÷ 營收", "%", 0.042, "=16.5/344", 0.055, "Interest
 inp("fc_cx", "資本支出 ÷ 營收", "%", 0.04, 0.05, 0.065, "Assumed", "FY2026 計畫 130 億（3.8%，" + BR2Q + "）；FY2025 13.201、FY2024 24.898（" + SA + "，含油壓）", "精密減速機產能 115 萬台／年、津 85%、常州 95%（" + BR3Q + "）→ 量增超過約一成需擴產；基準 5% 高於折舊")
 inp("fc_wc", "營運資金增加 ÷ 營收增量", "%", 0.20, 0.30, 0.35, "Derived", "（應收＋存貨 − 應付）÷ 營收：FY2025 (76.945＋52.838 − 45.161) ÷ 307.912 ＝ 27.5%；FY2024 (90.293＋53.387 − 51.178) ÷ 280.458 ＝ 33.0%（" + SA + "）", "取兩年平均約 30%")
 inp("dps_tgt", "評價日到目標時點之每股股利", "¥", None, "=dps_26", None, "Assumed", "FY2026 期末 41（2027-03 支付）＋FY2027 中間（假設同 41）", "")
-inp("t_tgt", "評價日到目標時點（年）", "年", None, 1.0, None, "Derived", "2026-12-31 → 2027-12-31", "")
+inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,12,31))/365", None, "Derived", "＝（目標價時點 − 評價日 2026-12-31）÷ 365", "v0.1.1 固定為 1.0")
 inp("w_dcf", "DCF 權重（其餘為分部本益比加總）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺 Nabtesco 對同業 10 年前瞻 P/E 比值歷史）", "第 10 節第 18、47 條：列為承重輸入")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("G. 同業前瞻 P/E（資料商頁面日期各異；舊報價日在 csv 期間者以 2026-11-20 收盤等比例換算（Derived），其餘報價日未更新；Interested-party：賣方共識）")
-PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", "=23.22*5047/5541", "2026-11-13", "CMP"),
-         ("pe_yask", "安川電機 6506（伺服、機器人）", 21.49, "2026-09-16", "CMP"),
-         ("pe_hds", "哈默納科 6324（諧波減速機）", 84.44, "2026-10-02", "CMP"),
-         ("pe_thk", "THK 6481（線性傳動）", 15.37, "2026-10-19", "CMP"),
-         ("pe_smc", "SMC 6273（氣動元件）", 21.35, "2026-10-09", "CMP"),
-         ("pe_nidec", "Nidec 6594（馬達）", 12.67, "2026-10-16", "CMP"),
-         ("pe_kbx", "Knorr-Bremse KBX（鐵道與商用車煞車）", 20.01, "2026-09-30", "TRS"),
-         ("pe_khi", "川崎重工 7012（鐵道、航空、船舶）", 15.44, "2026-10-09", "TRS"),
-         ("pe_assa", "ASSA ABLOY ASSA-B（自動門、門禁）", 20.45, "2026-10-20", "ACB"),
-         ("pe_doka", "dormakaba DOKA（自動門、門禁）", 16.75, "2026-08-28", "ACB")]
-# 2026-11-20 換算：csv 內有、且舊報價日在 csv 期間（可取得舊收盤）者 → 新收盤 ÷ 舊收盤 等比例（分母 EPS 不變）
-PX_CONV = {"pe_fanuc": "Derived：資料商 2026-11-13 頁面值 23.22 × 2026-11-20 收盤 5,047 ÷ 2026-11-13 收盤 5,541（" + YCD + "；分母 EPS 不變）"}
-for k, lab, v, d, g in PEERS:
-    if k in PX_CONV:
-        inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, v, None, "Derived", PX_CONV[k], f"群組 {g}；原值 Interested-party（賣方共識 EPS）；會計口徑：日本公司 IFRS 或日本基準、歐洲 IFRS（租賃資本化），P/E 為股權口徑不受租賃處理影響", DV)
-        continue
-    upd = "報價日未更新（csv 有 2026-11-20 收盤，但舊報價日不在 csv 期間 2026-11-09～11-20，無舊收盤可等比例換算）" if g == "CMP" else "報價日未更新（csv 無此檔）"
-    inp(k, f"前瞻 P/E：{lab}", "x", None, v, None, "Interested-party", f"{SA}：{d} 頁面值；{upd}", f"群組 {g}；會計口徑：日本公司 IFRS 或日本基準、歐洲 IFRS（租賃資本化），P/E 為股權口徑不受租賃處理影響", DV)
+sec("G. 同業前瞻 P/E（資料商頁面日期各異；七家日本同業以最新收盤 ÷ 報價日收盤等比例換算（Derived），三家歐洲同業用資料商頁面值；Interested-party：賣方共識）")
+# (鍵, 名稱, 資料商前瞻 P/E, 報價日, 群組, 2026-11-20 收盤, 報價日收盤, 報價日收盤出處)；有兩個收盤者以新收盤 ÷ 舊收盤等比例換算（分母 EPS 不變），新收盤由每週換價掛鉤更新
+PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", 23.22, "2026-11-13", "CMP", 5047, 5541, YCD),
+         ("pe_yask", "安川電機 6506（伺服、機器人）", 21.49, "2026-09-16", "CMP", 3180, 4360, "同一資料商頁面股價"),
+         ("pe_hds", "哈默納科 6324（諧波減速機）", 84.44, "2026-10-02", "CMP", 3722, 6570, "同一資料商頁面股價"),
+         ("pe_thk", "THK 6481（線性傳動）", 15.37, "2026-10-19", "CMP", 4249, 6116, "同一資料商頁面股價"),
+         ("pe_smc", "SMC 6273（氣動元件）", 21.35, "2026-10-09", "CMP", 55300, 73120, "traders.co.jp/stocks/61_6273/historical 終値"),
+         ("pe_nidec", "Nidec 6594（馬達）", 12.67, "2026-10-16", "CMP", 1644, 1800, "同一資料商頁面股價"),
+         ("pe_kbx", "Knorr-Bremse KBX（鐵道與商用車煞車）", 20.01, "2026-09-30", "TRS", None, None, "12 月收盤未取得，沿用報價日數值"),
+         ("pe_khi", "川崎重工 7012（鐵道、航空、船舶）", 15.44, "2026-10-09", "TRS", 1529, 2278, "traders.co.jp/stocks/61_7012/historical 終値"),
+         ("pe_assa", "ASSA ABLOY ASSA-B（自動門、門禁）", 20.91, "2026-12-18", "ACB", None, None, "資料商最新頁面值，直接採用（391.00 瑞典克朗）"),
+         ("pe_doka", "dormakaba DOKA（自動門、門禁）", 20.57, "2026-11-27", "ACB", None, None, "資料商最新頁面值，直接採用（70.10 瑞士法郎）")]
+for k, lab, v, d, g, p1, p0, s0 in PEERS:
+    tail = f"群組 {g}；原值 Interested-party（賣方共識 EPS）；會計口徑：日本公司 IFRS 或日本基準、歐洲 IFRS（租賃資本化），P/E 為股權口徑不受租賃處理影響"
+    if p1:
+        inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, f"={v}*{p1}/{p0}", None, "Derived", f"Derived：資料商 {d} 頁面值 {v} × 2026-11-20 收盤 {p1:,} ÷ {d} 收盤 {p0:,}（{s0}；分母 EPS 不變）", tail, DV)
+    else:
+        inp(k, f"前瞻 P/E：{lab}", "x", None, v, None, "Interested-party", f"stockanalysis.com（資料商）：{d} 頁面值；{s0}", tail, DV)
 inp("pe_cmp", "CMP 群組前瞻 P/E 中位數（6 家）", "x", None, "=MEDIAN(pe_fanuc,pe_yask,pe_hds,pe_thk,pe_smc,pe_nidec)", None, "Derived", "少於 8 家，不做迴歸（第 10 節第 7 條）", "")
 inp("pe_trs", "TRS 群組前瞻 P/E 中位數（2 家）", "x", None, "=MEDIAN(pe_kbx,pe_khi)", None, "Derived", "", "")
 inp("pe_acb", "ACB 群組前瞻 P/E 中位數（2 家）", "x", None, "=MEDIAN(pe_assa,pe_doka)", None, "Derived", "", "")
@@ -271,6 +273,8 @@ def build(path, ov=None, sens=None, rev=None):
             if x is None: x = "未取得（合併單季 Q1 未單獨取得；以分部合計代）" if i == 4 else "未取得"
             c = Q.cell(3 + i, 2 + j, x)
             if isinstance(x, (int, float)): c.font = BLUE
+    Q.cell(14, 1, "標記")
+    for j in range(len(cum)): Q.cell(14, 2 + j, "Verified")
     # 單季
     q0 = 16
     QS = ["Q1'25", "Q2'25", "Q3'25", "Q4'25", "Q1'26", "Q2'26", "Q3'26"]
@@ -391,7 +395,7 @@ def build(path, ov=None, sens=None, rev=None):
     D["A7"] = "WACC"; D["B7"] = "=(B4*ke+B5*B6)/(B4+B5)+wacc_adj"; dn("wacc", "DCF!$B$7")
     D["A8"] = "永續成長率 g＝MIN(g_cap, rf)"; D["B8"] = "=MIN(g_cap,rf)"; dn("g_tv", "DCF!$B$8")
     D["A9"] = "RONIC"; D["B9"] = "=wacc+ronic_sp"; dn("ronic", "DCF!$B$9")
-    D["A10"] = "淨現金與投資（資產負債表 2026-09-30）＝現金 − 借款 − 租賃 − 非支配 ＋ 持分法投資 × inv_k"; D["B10"] = "=cash_v-debt_v-lease_v-mi_v+inv_k*inv_v"; dn("dcf_nc", "DCF!$B$10")
+    D["A10"] = "淨現金與投資（資產負債表 2026-09-30）＝現金 − 借款 − 租賃 − 非支配 ＋ 持分法投資 × inv_k ＋ 其他金融資產"; D["B10"] = "=cash_v-debt_v-lease_v-mi_v+inv_k*inv_v+ofa_v"; dn("dcf_nc", "DCF!$B$10")
     D["A11"] = "檢查：WACC 由 In 頁輸入重算 − WACC"; D["B11"] = "=ROUND(((px*sh_v/1000)*(rf+beta*(erp+crp))+(debt_v+lease_v)*kd*(1-tax_w))/((px*sh_v/1000)+debt_v+lease_v)+wacc_adj-wacc,9)"
     for rr_ in range(3, 11): D[f"B{rr_}"].number_format = "0.00%" if rr_ in (3, 6, 7, 8, 9) else "#,##0.0"
     DR = {}; rr = 13
@@ -415,7 +419,7 @@ def build(path, ov=None, sens=None, rev=None):
                  ("企業價值 EV", f"=B{t}+B{t+3}"),
                  ("＋淨現金與投資（2026-09-30）", "=dcf_nc"),
                  ("＋Stub 期 FCFF（FY2026 FCFF × stub_frac）", f"=PL!D{R['fcff']}*stub_frac"),
-                 ("− 尚待買回金額", "=-bb_rem"),
+                 ("− 2026-10 已執行買回金額", "=-bb_rem"),
                  ("股權價值", f"=B{t+4}+B{t+5}+B{t+6}+B{t+7}"),
                  ("每股價值（評價日）", f"=MAX(0,B{t+8})/sh_v*1000"),
                  ("DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", f"=B{t+9}*(1+ke)^t_tgt-dps_tgt"),
@@ -475,7 +479,7 @@ def build(path, ov=None, sens=None, rev=None):
     r_a2 = one("上檔三段歸因：未調整 Comparable 貢獻", f"=(1-w_dcf)*(E{r_cu}/px-1)")
     r_a3 = one("上檔三段歸因：相對倍數調整貢獻", f"=(1-w_dcf)*(E{r_ca}-E{r_cu})/px")
     one("檢查：三段合計 − 上檔空間", f"=ROUND(B{r_a1}+B{r_a2}+B{r_a3}-B{r_up},9)")
-    r_pd1 = one("期間：模型折現（評價日 2026-12-31 → 2027-12-31，年）", "=t_tgt")
+    r_pd1 = one("期間：模型折現（評價日 2026-12-31 → 目標價時點，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
     r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2028 EPS", f"=B{r_tp}/PL!F{PR['B']['eps']}", "分母：模型情境 B FY2028 EPS")
@@ -526,6 +530,8 @@ def build(path, ov=None, sens=None, rev=None):
             SE[f"E{sr}"].number_format = "0.0%"; SE[f"G{sr}"].number_format = "0.0%"; SE[f"D{sr}"].number_format = "#,##0"; SE[f"F{sr}"].number_format = "#,##0"
             sr += 1
     SE.cell(sr + 1, 1, "說明：相對倍數係數 rel_k 基準即為 1.00（未調整），故「相對倍數係數＝1」案例＝基準。nci_r、pay_r 等無區間的鍵不列案例。")
+    SE.cell(sr + 2, 1, "build_id"); SE.cell(sr + 2, 4, f"{VER}-{fingerprint()}")
+    SE.cell(sr + 3, 1, "模型狀態"); SE.cell(sr + 3, 4, '=IF(ABS(D2-B2)>0.5,"STALE","CURRENT")')
     SE.column_dimensions["A"].width = 46; SE.column_dimensions["B"].width = 34
 
     # ---------------- 對帳（線層級變數） ----------------
@@ -574,7 +580,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"Nabtesco（6268.T）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-11-16（財報與資料商；股價更新至 2026-11-20）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-16（財報與資料商；股價更新至 2026-11-20）；成品日 2026-12-22；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：Nabtesco 的股價由精密減速機（RV，CMP 分部約 99%）的工業機器人循環決定——RV 營收＝機器人用（全球裝機 × 份額）＋非機器人用＋RV mini 新品；TRS、ACB、MFR 三個官方分部以成長路徑建模"
     RD["A4"] = (f'="在 FY2027 全球工業機器人需求情境 B 年增 "&TEXT(rg27_B,"0.0%")&"、RV 份額每年 "&TEXT(shr_B,"0.0%")&"、CMP 邊際利益率 "&TEXT(mm_cmp,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、分部本益比加總 "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&"）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 日圓。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
@@ -625,7 +631,7 @@ CASES = [  # (鍵, 驅動)
     ("mm_cmp", "CMP 邊際營業利益率"), ("madj_B", "CMP 利益率調整（情境 B）"), ("gtrs_B", "TRS 年增（情境 B）"), ("gacb_B", "ACB 年增（情境 B）"), ("gmfr_B", "MFR 年增（情境 B）"),
     ("m_trs", "TRS 營業利益率"), ("m_acb", "ACB 營業利益率"), ("m_mfr", "MFR 營業利益率"), ("nonop", "營業外"), ("tax_w", "有效稅率"),
     ("beta", "β"), ("erp", "ERP"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"),
-    ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("inv_k", "持分法投資計入比例"), ("bb_rem", "尚待買回金額"), ("w_dcf", "DCF 權重")]
+    ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("inv_k", "持分法投資計入比例"), ("ofa_v", "其他金融資產"), ("w_dcf", "DCF 權重")]
 
 def num(v, r=None):
     if isinstance(v, str) and v.startswith("="):
@@ -644,7 +650,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
     eps = lambda s: " | ".join(f"{P[f'{COL[y]}{PR[s]['eps']}'].value:,.0f}" if isinstance(P[f'{COL[y]}{PR[s]['eps']}'].value, (int, float)) else "—" for y in YRS)
     scn = "\n".join(f"| 情境 {s}（{SCN[s]}） | {f0(g(chr(66+i)+str(VR['dcfr'])))} | {f0(g(chr(66+i)+str(VR['cu'])))} | {f0(g(chr(66+i)+str(VR['tps'])))} |" for i, s in enumerate(SC))
     inv = lambda k: wb['In']['E' + str([r for r in range(1, 400) if wb['In']['A' + str(r)].value == k][0])].value
-    px_, pxp = inv("px"), inv("px_prev")
+    px_, pxp = inv("px"), inv("px_prev"); pxd = f"{inv('px_date'):%Y-%m-%d}"
     tiers = [(0.5, "強力買進"), (0.25, "買進"), (-0.25, "中立"), (-0.5, "放空")]
     rt_at = lambda u: next((n for t, n in tiers if (u > t if t > 0 else u >= t)), "強力放空")
     rts = sorted(set(c['rt'] for c in sens['cases']))
@@ -668,10 +674,10 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 |---|---|---|---|
 {scn}
 
-- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、分部本益比加總 {f0(cmp_)}），現價 {f0(px_)}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、分部本益比加總 {f0(cmp_)}），現價 {f0(px_)}（{pxd} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
 - 方法：DCF 標準版 FCFF（WACC {V['B' + str(VR['pe'] - 1)].value}，為 WACC／ke／g／RONIC）50%＋分部本益比加總 50%（CMP 用機器人與 FA 同業 6 家中位數、TRS 用 Knorr-Bremse 與川崎重工、ACB 用 ASSA ABLOY 與 dormakaba、MFR 與全社費用用全體 10 家中位數；FY2028 分部營業利益 × 稅後）。相對倍數係數 1.00（未調整：缺 Nabtesco 對同業的歷史相對倍數）。
-- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行前瞻 P/E {inv("pe_self"):.2f} 倍（資料商 2026-11-13 NTM 18.40 倍 × 2026-11-20 收盤 ÷ 11-13 收盤；Derived，EPS 不變）。
-- **現價改用 2026-11-20 收盤 {f0(px_)}**（Yahoo Finance 日線；第 3 季決算 11-13 盤後公布，11-16 收盤 3,574、11-20 收盤 {f0(px_)}，較前版 2026-11-13 收盤 {f0(pxp)} {pc(px_/pxp-1)}）。對照：若以前版 11-13 收盤計，上檔約 {pc(tp/pxp-1)}，評等為{rt_at(tp/pxp-1)}（目標價受現價影響僅經評價日股數與 WACC 權重，幅度小）。
+- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行前瞻 P/E {inv("pe_self"):.2f} 倍（資料商 2026-11-13 NTM 18.40 倍 × {pxd} 收盤 ÷ 11-13 收盤；Derived，EPS 不變）。
+- **現價用 {pxd} 收盤 {f0(px_)}**（Yahoo Finance 日線；第 3 季決算 11-13 盤後公布，11-16 收盤 3,574、11-20 收盤 3,105，其後回升；較前版 2026-11-13 收盤 {f0(pxp)} {pc(px_/pxp-1)}）。對照：若以前版 11-13 收盤計，上檔約 {pc(tp/pxp-1)}，評等為{rt_at(tp/pxp-1)}（目標價受現價影響僅經評價日股數與 WACC 權重，幅度小）。
 
 ## 營收分部（官方報告分部；PL 頁三情境，情境 B 摘要，¥B）
 | 列 | {" | ".join(f"FY{y}" for y in YRS)} |
@@ -725,8 +731,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 ## 限制與未取得資料
 - **精密減速機用途別（機器人／非機器人）與地區別營收未取得**（公司不揭露），以 Assumed 70% 拆分；每台機器人 RV 用量、RV 平均單價（只有 Derived 粗估 8–10 萬日圓）未取得。
 - FY2025 分部營收與營業利益只取得億日圓取整值（第 1 季簡報 10 年圖表）；FY2024 及以前持續營業口徑分部值未取得；FY2025 精密減速機營收未取得。
-- 2026-09-30 公司公告過年度訂正（持分法 TMT マシナリー），訂正後 FY2025 淨利未取得；營收與營業利益不受影響（持分法在營業外）。
-- 同業前瞻 P/E 取自資料商頁面，日期由 2026-08-28 到 2026-11-13 不一；v0.1.1 只有 Fanuc（舊報價日 11-13 在收盤 csv 期間）以 2026-11-20 收盤等比例換算（Derived），其餘 9 家報價日未更新（安川、哈默納科、THK、SMC、Nidec 在 csv 但舊報價日早於 11-09、無舊收盤；Knorr-Bremse、川崎重工、ASSA ABLOY、dormakaba 不在 csv），未換算到同一估值日（違反第 10 節第 7 條的同日要求，列為限制）；各群組少於 8 家，不做迴歸；哈默納科 84 倍為離群值（中位數不受影響）。
+- FY2025 淨利與營業利益用 2026-09-30 訂正後數字（15.255、20.956 十億日圓）；分部營業利益仍為訂正前的億日圓取整值，與訂正後合計差約 2 億日圓。
+- 同業前瞻 P/E 取自資料商頁面，報價日由 2026-09-30 到 2026-12-18 不一；七家日本同業已以最新收盤 ÷ 報價日收盤換算到同一天（Derived，共識 EPS 不變），Knorr-Bremse 的 12 月收盤未取得，沿用 2026-09-30 頁面值。
 - 共識 EPS 逐年值未取得（資料商付費牆），Recon 以現行前瞻 P/E 反推的 NTM EPS 對照。
 - 折舊、資本支出、營運資金比率取自資料商（含油壓事業），法定原文未逐項核對。
 - 未做：tools/model_governance/check_governance.py 與 check_display.py、未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）。
@@ -739,7 +745,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 ## 版本紀錄
 - v0.1（2026-11-16）：初版；現價 4,149（2026-11-13 收盤）；加權目標價 4,214、上檔 +1.6%、估值評等 中立、投資建議 中立。
-- v0.1.1（2026-11-23）：現價 4,149 → {f0(px_)}（2026-11-20 收盤，Yahoo Finance 日線）；加權目標價 4,214 → {f0(tp)}；上檔 +1.6% → {pc(up)}；估值評等 中立 → {g(f"B{VR['rt']}")}、投資建議 中立 → {g(f"B{VR['rec']}")}；Fanuc 前瞻 P/E 與 pe_self 依新收盤等比例換算（Derived）；其他假設不變。新增 HTML 展示層。
+- v0.1.1（2026-11-23）：現價 4,149 → 3,105（2026-11-20 收盤，Yahoo Finance 日線）；加權目標價 4,214 → 4,279；上檔 +1.6% → +37.8%；估值評等 中立 → 買進、投資建議 中立 → 買進；Fanuc 前瞻 P/E 與 pe_self 依新收盤等比例換算（Derived）；其他假設不變。新增 HTML 展示層。
+- v0.1.2（2026-12-22，Gemini 稽核成立項目）：股數改用 10 月買回實績（113.908 百萬股）；計入其他金融資產 26.258 十億日圓；前推年數改為（目標價時點 − 評價日）÷ 365；FY2025 改用訂正後數字；同業前瞻 P/E 換算到同一天；Q 頁補標記、Sens 補 build_id 與模型狀態。加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -748,7 +755,7 @@ def main():
     if "--raw" in sys.argv:
         ov = json.loads(os.environ.get("NAB_OVERRIDE", "{}"))
         build(sys.argv[sys.argv.index("--raw") + 1], ov); return
-    base = run_case({}, "base"); print("基準", base); px0 = in_val("px", "base")
+    base = run_case({}, "base"); print("基準", base); px0 = base["tp"] / (1 + base["up"])  # 現價＝本次實際使用的收盤（含每週換價）
     cases = []
     # β 低／高為公式（基準 ± 0.3）：以數值覆寫
     import statistics

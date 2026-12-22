@@ -32,12 +32,20 @@ with ThreadPoolExecutor(max_workers=int(os.environ.get("JOBS", "4"))) as ex:
     for k, f in futs.items():
         res[k] = {**f.result(), "set": jobs[k]}; print(k, round(res[k]["tp"], 1), flush=True)
 kreq = {}
+# 評等邊界隨基準案現行評等決定（升一級、降一級各自的上檔空間；最高或最低一級沒有對應邊界）
+UPB = {"強力買進": None, "買進": 0.5, "中立": 0.25, "放空": -0.25, "強力放空": -0.5}
+DNB = {"強力買進": 0.5, "買進": 0.25, "中立": -0.25, "放空": -0.5, "強力放空": None}
 if os.environ.get("KREQ", "1") == "1":
     px = PX.close("TRENDMICRO")["close"]      # 現價讀 px.py（G14），不寫死
+    up0 = base["tp"] / px - 1
+    vr0 = "強力買進" if up0 > 0.5 else "買進" if up0 > 0.25 else "中立" if up0 >= -0.25 else "放空" if up0 >= -0.5 else "強力放空"
+    UB, DB = UPB[vr0], DNB[vr0]
+    res["kreq_bounds"] = {"up": "無" if UB is None else f"{UB:+.0%}", "down": "無" if DB is None else f"{DB:+.0%}"}
     BND = {"s_b26": (-0.2, 0.6), "tpm": (0.0, 40.0), "fx": (80.0, 300.0)}
     for var, (a, b) in BND.items():
         kreq[var] = {}
-        for tag, mult in (("px", 1.0), ("up", 1.5), ("down", 1.25)):
+        for tag, mult in (("px", 1.0), ("up", UB and 1 + UB), ("down", DB and 1 + DB)):
+            if mult is None: kreq[var][tag] = None; continue
             tgt = px * mult; lo, hi = a, b
             flo = run("k_lo", [(var, lo)])["tp"] - tgt; fhi = run("k_hi", [(var, hi)])["tp"] - tgt
             if flo * fhi > 0: kreq[var][tag] = None; continue
