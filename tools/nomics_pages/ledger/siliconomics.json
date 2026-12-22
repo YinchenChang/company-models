@@ -1388,6 +1388,20 @@
  {
   "page": "Siliconomics",
   "fig": "圖2",
+  "label": "AMD＋Intel＋NVIDIA 伺服器 CPU 營收 2027（低：NVIDIA 用本庫上限）",
+  "value": 90.842126,
+  "source": "SIF_scpu_rev_amd27 ＋ SIF_scpu_rev_intc27 ＋ SIF_CpuMktNV_Base 2027 ＋ SIF_CpuMktX_Base 2027（另配全算 Vera）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AMD＋Intel＋NVIDIA 伺服器 CPU 營收 2027（高：NVIDIA 用公司說法）",
+  "value": 99.9,
+  "source": "SIF_scpu_rev_amd27 ＋ SIF_scpu_rev_intc27 ＋ 2 × SIF_scpu_rev_nv27（FY2028 至少倍增）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
   "label": "DIGITIMES 2027 全部伺服器 CPU（百萬顆）",
   "value": 52.6,
   "source": "SIF_scpu_tot_27b"
