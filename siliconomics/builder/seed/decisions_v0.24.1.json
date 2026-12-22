@@ -1,0 +1,11 @@
+[
+ {
+  "id": "S63",
+  "cat": "範圍",
+  "item": "v0.24 r1（原地修補、不升版、不改任何既有數值）：新增伺服器 CPU 環節（In 頁 M34、CPU 頁、Interface G 節）",
+  "decision": "（1）AI 相關 CPU 顆數＝各平台基準顆數 × 每顆加速器配的 CPU：NVIDIA 整櫃 0.5（36:72，Verified）、Rubin Ultra 0.5（Kyber 72:144；高 1.0）、HGX／AMD 0.25（2:8、Helios 18:72）、自研 ASIC 0.25（Assumed，0.125–0.5）；另加 AI 叢集另配的 CPU（Agent 編排、沙箱、獨立 CPU 機櫃）cpx：2026 年 Wolfe 130 萬顆 Vera ÷ 本庫加速器顆數、2027 年對齊 DIGITIMES AI 伺服器 CPU 984.5 萬顆（將就）、2028、2029 年 0.25、0.30（Assumed，給區間）。（2）金額＝顆數 × 每顆金額：Grace 4、Vera 5、x86／ASIC 主機 4、另配 5 千美元（區間見 In 頁）。（3）NVIDIA 整櫃的 Grace／Vera 已含在 SIF_GpuAsicMkt_Base（每封裝 NVIDIA 營收口徑）；不改它（Recon F、D1 與 NVIDIA 個股都用這個口徑對公司營收），另給 SIF_CpuMktNV_Base 與扣除後的 SIF_GpuAsicMktExCpu_Base，兩者與 SIF_CpuMkt_Base 相加不重複。（4）一般企業伺服器 CPU 不屬本環節，DIGITIMES 10 月更新的全部伺服器顆數與 AMD、Intel、NVIDIA、BofA 金額只列對照。（5）沒有任何基準、對帳點或個股計算讀取新名稱；AMD、Arm、ABF 載板是否改讀於各自改版處理。（6）不升版理由同 S51、S60。",
+  "date": "2026-12-22",
+  "quote": "Andy 2026-12-22：「為啥各硬體環節中沒有估算CPU這一項?」「市場不是認為agentic時代CPU很受惠?」；範圍由協調端建議，依 Andy 常設指示（建議附預設時直接執行、事後回報）照做",
+  "status": "已採用"
+ }
+]
