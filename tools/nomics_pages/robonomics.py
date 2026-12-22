@@ -2,7 +2,7 @@
 資料：company-models physical_ai/lines/*/dist/ 各線單位經濟模型現行成品的「下游取數」表（計算程式的輸出）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
-import glob, os, sys
+import csv, glob, os, sys
 import openpyxl
 from lib import *
 
@@ -151,17 +151,42 @@ cards.append(card("t2", "表 2｜錢落在哪些零件", "一台人形機器人�
 
 # ---------- 表3 Robotaxi 每英里
 rows = []
+opx_rows = []
 for i, y in enumerate(y3):
     wl, wh = g(T, f"RT_CPM_WAYMO_{y}", "表3", f"Waymo 全成本 {y}", 2, FR), g(T, f"RT_CPM_WAYMO_{y}", "表3", f"Waymo 全成本 {y}", 4, FR)
     tl, th = g(T, f"RT_CPM_TSLA_MY_{y}", "表3", f"Tesla 全成本 {y}", 2, FR), g(T, f"RT_CPM_TSLA_MY_{y}", "表3", f"Tesla 全成本 {y}", 4, FR)
     wo = g(T, f"RT_OPEX_WAYMO_{y}", "表3", f"Waymo 單位營運成本 {y}", 3, FR)
-    rows.append([str(y), fmt(price[i], 2), f"{fmt(way[i], 2)}（{fmt(wl, 1)}–{fmt(wh, 1)}）", fmt(wo, 2), f"{fmt(tsl[i], 2)}（{fmt(tl, 1)}–{fmt(th, 1)}）",
+    to = g(T, f"RT_OPEX_TSLA_MY_{y}", "表3", f"Tesla（Model Y）單位營運成本 {y}", 3, FR)
+    opx_rows.append((y, wo, to, price[i]))
+    rows.append([str(y), fmt(price[i], 2), f"{fmt(way[i], 2)}（{fmt(wl, 1)}–{fmt(wh, 1)}）", fmt(wo, 2), f"{fmt(tsl[i], 2)}（{fmt(tl, 1)}–{fmt(th, 1)}）", fmt(to, 2),
                  f'<span class="{"good" if way[i] <= price[i] else "bad"}">{"是" if way[i] <= price[i] else "否"}</span>／<span class="{"good" if tsl[i] <= price[i] else "bad"}">{"是" if tsl[i] <= price[i] else "否"}</span>'])
-cards.append(card("t3", "表 3｜Robotaxi 每英里逐年", "圖 3 的數字，加上只算營運成本的版本",
-    f"只看每英里的營運成本（不攤研發與總部），Waymo 2026 年是 ${fmt(T['RT_OPEX_WAYMO_2026'][3], 2)}，已經低於實收價格 ${fmt(price[0], 2)}：<b>每多跑一英里是賺的，虧損來自規模還不夠攤固定費用。</b>",
-    table(["年", "每英里實收價格", "Waymo 全成本（低–高）", "Waymo 單位營運成本", "Tesla 全成本（低–高）", "全成本低於價格？Waymo／Tesla"], rows),
-    "單位：美元／付費英里。",
-    f"{FR}｜下游取數：RT_PRICE_*、RT_CPM_WAYMO_*、RT_OPEX_WAYMO_*、RT_CPM_TSLA_MY_*。"))
+# 2026 年營運成本堆疊（計算程式「每英里成本堆疊」頁，欄 D＝2026 基準）：看 Tesla 營運成本主要高在哪幾項
+_ws = openpyxl.load_workbook(sorted(glob.glob(PA + "robotaxi/dist/*.xlsx"))[-1], data_only=True)["每英里成本堆疊"]
+STK, _blk = {}, None
+for r in _ws.iter_rows(min_row=1, max_row=94, values_only=True):
+    if r[0] in ("Waymo", "Tesla Model Y（現行）", "Tesla Cybercab", "中國（百度／小馬平均）"):
+        _blk = r[0]
+    elif _blk and isinstance(r[0], str) and isinstance(r[3], (int, float)):
+        STK[(_blk, r[0])] = r[3]
+def stk(op, item, label):
+    return reg(P, "表3", f"{label}（2026 基準）", STK[(op, item)], f"{FR}｜每英里成本堆疊｜{op}｜{item}｜2026 基準")
+TM = "Tesla Model Y（現行）"
+t_safe, t_remote, t_depot = stk(TM, "7 安全員／追車（過渡）", "Tesla 安全員／追車每英里"), stk(TM, "6 遠端營運", "Tesla 遠端營運每英里"), stk(TM, "8 場站與充電", "Tesla 場站與充電每英里")
+t_veh, w_veh = stk(TM, "1 車輛（含感測器）攤提", "Tesla 車輛攤提每英里"), stk("Waymo", "1 車輛（含感測器）攤提", "Waymo 車輛攤提每英里")
+t_util, w_util = stk(TM, "備忘：每車每日付費英里（稼動率）", "Tesla 每車每日付費英里"), stk("Waymo", "備忘：每車每日付費英里（稼動率）", "Waymo 每車每日付費英里")
+assert abs(STK[(TM, "＝單位營運成本（1–8，不含研發、平台）")] - T["RT_OPEX_TSLA_MY_2026"][3]) < 1e-6
+assert t_safe + t_remote > 0.5 * T["RT_OPEX_TSLA_MY_2026"][3] and t_veh < w_veh, "表3：Tesla 營運成本主因變了，重點句要改"
+ow = next((y for y, w, t, pr in opx_rows if w <= pr), None)
+ot = next((y for y, w, t, pr in opx_rows if t <= pr), None)
+assert ow == 2026 and ot is not None and ot > 2027, "表3：營運成本跨過價格的年份變了，重點句要改"
+to26, to_ot = opx_rows[0][2], opx_rows[y3.index(ot)][2]
+assert all(opx_rows[y3.index(y)][2] > opt[y] for y in yo) and opx_rows[0][1] < opw[2026], "表3：對自家定價的營運成本比較變了，重點句要改"
+tl26, th26 = g(T, "RT_OPEX_TSLA_MY_2026", "表3", "Tesla（Model Y）單位營運成本 2026", 2, FR), g(T, "RT_OPEX_TSLA_MY_2026", "表3", "Tesla（Model Y）單位營運成本 2026", 4, FR)
+cards.append(card("t3", "表 3｜Robotaxi 每英里逐年", "圖 3 的數字，加上只算營運成本的版本（Waymo 與 Tesla）",
+    f"只看每英里的營運成本（不攤研發與總部），Waymo 2026 年是 ${fmt(opx_rows[0][1], 2)}，已經低於實收價格 ${fmt(price[0], 2)}：<b>每多跑一英里是賺的，虧損主要來自研發攤提（每英里 ${fmt(stk("Waymo", "9 軟體與研發攤提", "Waymo 軟體與研發攤提每英里"), 2)}），要靠規模攤薄。</b>Tesla（現行 Model Y）2026 年的營運成本是 <b>${fmt(to26, 2)}</b>（區間 ${fmt(tl26, 1)}–{fmt(th26, 1)}），是 Waymo 的 {fmt(to26 / opx_rows[0][1], 1)} 倍。差在哪裡：Tesla 的車比較便宜（車輛攤提每英里 ${fmt(t_veh, 2)}，Waymo ${fmt(w_veh, 2)}），但 2026 年還靠安全員與追車（每英里 ${fmt(t_safe, 2)}）和遠端營運（${fmt(t_remote, 2)}）撐著，兩項就占 {pct((t_safe + t_remote) / to26)}；加上每台車一天只跑約 {fmt(t_util, 0)} 付費英里（Waymo {fmt(w_util, 0)}），場站與充電等固定支出攤不開（${fmt(t_depot, 2)}）。對全美平均價格，依基準路徑要到 <b>{ot} 年</b>（${fmt(to_ot, 2)}）營運成本才低於當年價格；若對 Tesla 自家較低的定價（2026 年 ${fmt(opt[2026], 2)}），到 2032 年營運成本（${fmt(opx_rows[-1][2], 2)}）仍{"略" if opx_rows[-1][2] - opt[2032] < 0.1 else ""}高於價格（${fmt(opt[2032], 2)}）。<b>Tesla 連「多跑一英里賺不賺」這一關都還沒過。</b>",
+    table(["年", "每英里實收價格", "Waymo 全成本（低–高）", "Waymo 單位營運成本", "Tesla 全成本（低–高）", "Tesla 單位營運成本", "全成本低於價格？Waymo／Tesla"], rows),
+    f"單位：美元／付費英里。表中「每英里實收價格」是全美營運商平均。單位營運成本＝車輛折舊、充電、保險、清潔維修、遠端監控等跑一英里的直接成本，不含研發攤提與平台抽成。Tesla 用的是現行 Model Y 車型的序列；模型另有 Cybercab 專用車序列（2026 年營運成本基準約 ${fmt(g(T, 'RT_OPEX_TSLA_CC_2026', '表3', 'Tesla Cybercab 單位營運成本 2026', 3, FR), 2)}），本表不列。Tesla 營運成本的各項拆解來自 Robotaxi 模型的成本堆疊，多數輸入是估計，不是 Tesla 揭露的數字；安全員與追車是過渡期成本，模型假設它隨無人化逐年下降。",
+    f"{FR}｜下游取數：RT_PRICE_*、RT_CPM_WAYMO_*、RT_OPEX_WAYMO_*、RT_CPM_TSLA_MY_*、RT_OPEX_TSLA_MY_*、RT_OPEX_TSLA_CC_2026。"))
 
 # ---------- 表4 智慧車
 rows = []
@@ -175,11 +200,59 @@ for nm, unit, f_ in [("中國城市 NOA 滲透率", "", pct), ("中國 L3 滲透
             cells.append("—")
     rows.append([nm + (f"（{unit}）" if unit else "")] + cells)
 noa26, noa30 = S[("中國城市 NOA 滲透率", 2026)][3], S[("中國城市 NOA 滲透率", 2030)][3]
-cards.append(card("t4", "表 4｜智慧車", "車上的自駕功能普及到哪裡？每台車多了多少內容？",
-    f"中國新車的城市領航輔助（城市 NOA）滲透率 2026 年 <b>{pct(noa26)}</b>，基準情境 2030 年 {pct(noa30)}；每車智能內容（感測器、運算、線控）從 {fmt(S[('每車智能內容（中國新車平均）', 2026)][3], 0)} 增到 {fmt(S[('每車智能內容（中國新車平均）', 2030)][3], 0)} 美元。這是亞洲車用零組件與晶片供應商的成長來源。",
-    table(["項目", "2026", "2028", "2030", "2032"], rows),
-    "括號內為低–高情境；城市 NOA 2026 年的括號是兩種統計口徑（只算標配、含選裝與預埋硬體），基準取中點。城市 NOA＝在市區道路可自動導航駕駛的輔助駕駛功能；L3＝車廠負責任的有條件自動駕駛。",
-    f"{FS}｜下游取數。"))
+avg26, avg30 = S[("每車智能內容（中國新車平均）", 2026)][3], S[("每車智能內容（中國新車平均）", 2030)][3]
+
+# 每車智能內容拆成環節（基準情境）：照智慧車模型式 A，用輸入頁的內容單價與計算頁的滲透率、價格指數重算，再驗證加總等於下游取數。
+_wb = openpyxl.load_workbook(sorted(glob.glob(PA + "smart_car/dist/*.xlsx"))[-1], data_only=True)
+INP = {r[0]: r[4] for r in _wb["輸入"].iter_rows(values_only=True) if isinstance(r[0], str) and isinstance(r[4], (int, float))}  # E 欄＝基準
+CAL, _blk = {}, None
+for r in _wb["計算"].iter_rows(values_only=True):
+    if isinstance(r[0], str) and r[0].startswith("情境："):
+        _blk = r[0]
+    elif _blk and _blk.startswith("情境：基準") and isinstance(r[0], str) and isinstance(r[2], (int, float)):
+        CAL[r[0]] = dict(zip(range(2026, 2033), r[2:9]))
+def cal(item, y):
+    return reg(P, "表4b", f"{item} {y}（基準）", CAL[item][y], f"{FS}｜計算｜情境：基準｜{item}")
+def inp(k, label):
+    return reg(P, "表4b", f"{label}（基準，2026 年價）", INP[k], f"{FS}｜輸入｜{k}")
+fxr = inp("fx", "人民幣兌美元")
+u = {k: inp(k, lab) for k, lab in [("sens_city", "城市 NOA 相機＋雷達"), ("sens_hwy", "高速 NOA 感測"), ("comp_city", "城市 NOA 運算"), ("comp_hwy", "高速 NOA 運算"),
+                                    ("lic_city", "城市 NOA 方案授權"), ("lic_hwy", "高速 NOA 方案授權"), ("lidar_att", "城市 NOA 車搭 LiDAR 比例"), ("lidar_n", "每車 LiDAR 數"), ("lidar_asp", "LiDAR 單價")]}
+def parts(y):
+    c, h, idx = cal("城市 NOA 滲透率", y), cal("高速 NOA（不含城市）滲透率", y), cal("電子內容價格指數（2026＝1）", y)
+    return {"sens": (c * u["sens_city"] + h * u["sens_hwy"]) * idx, "lidar": c * u["lidar_att"] * u["lidar_n"] * u["lidar_asp"] * idx,
+            "comp": (c * u["comp_city"] + h * u["comp_hwy"]) * idx, "lic": (c * u["lic_city"] + h * u["lic_hwy"]) * idx,
+            "l3": cal("L3 滲透率（城市 NOA 子集）", y) * cal("L3 冗餘增量", y),
+            "sbw": cal("SBW 滲透率", y) * cal("SBW 每套價值", y) / fxr, "emb": cal("EMB 滲透率", y) * cal("EMB 每車價值", y) / fxr}
+pa = {y: parts(y) for y in (2026, 2030)}
+for y, tot in ((2026, avg26), (2030, avg30)):
+    assert abs(sum(pa[y].values()) - tot) < 1e-6 * tot, f"表4：{y} 環節加總不等於下游取數的每車智能內容"
+SUP = {r["環節鍵"]: r for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "robonomics_smartcar_suppliers.csv"), encoding="utf-8"))}
+assert set(SUP) == set(pa[2026]), "表4：供應商表的環節與模型拆解對不上"
+order = sorted(pa[2026], key=lambda k: -(pa[2030][k] - pa[2026][k]))
+drows = []
+for k in order:
+    a, b = pa[2026][k], pa[2030][k]
+    reg(P, "表4b", f"{SUP[k]['環節']} 每車內容 2026（基準）", a, f"式 A 環節拆解｜{k}")
+    reg(P, "表4b", f"{SUP[k]['環節']} 每車內容 2030（基準）", b, f"式 A 環節拆解｜{k}")
+    tag = SUP[k]["標記"]
+    srcs = f'{esc(SUP[k]["口徑與期間"])}；{esc(SUP[k]["出處"])} [{esc(tag)}]'
+    drows.append([esc(SUP[k]["環節"]), fmt(a, 0), fmt(b, 0), ("+" if b >= a else "") + fmt(b - a, 0), pct((b - a) / (avg30 - avg26)),
+                  f'<span>{esc(SUP[k]["供應商與份額"])}</span><div class="src small">{srcs}</div>'])
+drows.append(["<b>合計</b>", f"<b>{fmt(avg26, 0)}</b>", f"<b>{fmt(avg30, 0)}</b>", f"<b>+{fmt(avg30 - avg26, 0)}</b>", "100%", ""])
+inc = {k: pa[2030][k] - pa[2026][k] for k in pa[2026]}
+wire = reg(P, "表4b", "線控底盤（SBW＋EMB）占 2026→2030 增量", (inc["sbw"] + inc["emb"]) / (avg30 - avg26), "式 A 環節拆解")
+assert order[0] == "sbw" and order[1] == "comp" and wire > 0.5, "表4：增量排序或線控占比變了，重點句要改"
+sbw_pen26 = S[("中國線控轉向（SBW）滲透率", 2026)][3]
+cards.append(card("t4", "表 4｜智慧車", "車上的自駕功能普及到哪裡？每台車多出來的錢給了哪些供應商？",
+    f"中國新車的城市領航輔助（城市 NOA）滲透率 2026 年 <b>{pct(noa26)}</b>，基準情境 2030 年 {pct(noa30)}；每車智能內容（感測、運算、方案授權、L3 冗餘、線控底盤）從 {fmt(avg26, 0)} 增到 {fmt(avg30, 0)} 美元（第二張表拆開）。<b>增加的 {fmt(avg30 - avg26, 0)} 美元有 {pct(wire)} 來自線控底盤</b>，最大一塊是線控轉向（已知份額以耐世特為首，另有浙江世寶、Hyundai Mobis），其次是運算（晶片與域控）。各環節的供應商：<b>LiDAR 幾乎全是中國公司</b>（華為、禾賽、圖達通、速騰）；相機由中、日、歐供應商並列（舜宇、博世、電裝、采埃孚）；運算晶片最大單一供應商是美國的英偉達，但地平線加華為合計與它相當；智駕方案的錢約七成留在自研的中國車廠，第三方方案商（Momenta、華為等）也都是中國公司。所以亞洲供應商的成長來源最明確的是 LiDAR 與線控，晶片是中美分食，方案主要歸車廠。",
+    table(["項目", "2026", "2028", "2030", "2032"], rows) +
+    '<h3 class="sub2">每車智能內容拆解（中國新車平均，基準情境，美元／車）與主要供應商</h3>' +
+    table(["環節", "2026", "2030", "增加", "占增量", "主要供應商（份額）"], drows, num_from=1, text_cols=(5,)),
+    "上表括號內為低–高情境；城市 NOA 2026 年的括號是兩種統計口徑（只算標配、含選裝與預埋硬體），基準取中點。城市 NOA＝在市區道路可自動導航駕駛的輔助駕駛功能；L3＝車廠負責任的有條件自動駕駛。"
+    f"下表：每車智能內容＝各功能滲透率 × 每車內容單價 × 電子降價指數，加上線控轉向、線控煞車的滲透率 × 每套價值 ÷ 匯率（智慧車模型式 A），本頁照模型輸入重算並驗證加總與模型相同；各數分別四捨五入，相減或加總可能差 1。耐世特總部在美國密西根、母公司為中國航空工業集團、港股上市。運算列的份額只涵蓋城區 NOA 晶片，不含高速 NOA 晶片與域控。每車內容單價多為模型假設 [Assumed]，所以各環節金額只能看大小順序。"
+    f"<b>線控轉向是增量最大的一項，但它的起點有疑問</b>：模型 2026 年滲透率用產業媒體預估的 {pct(sbw_pen26)}，{esc(SUP["sbw"]["疑點"])}；若起點較低，2030 年的路徑也可能偏高。供應商份額取自外部報告（見各列），不是本專案模型的輸出；口徑與期間各不相同，不能互相加總。",
+    f"{FS}｜下游取數、輸入、計算（基準情境）；供應商份額：tools/nomics_pages/data/robonomics_smartcar_suppliers.csv（各列附出處與網址）。"))
 
 # ---------- 表5 門檻總表
 amr, amr_lo, amr_hi = tri(W_, "WH_AMR_PAYBACK", "表5", "倉儲 AMR 回本期", FW)
@@ -204,7 +277,7 @@ lead = [f"<b>已經跨過門檻的</b>：倉儲機器人（基準回本 {fmt(amr
 tiles = [("人形每台 BOM", f"${fmt(bom26 / 1000, 0)}K", "", f"門檻 ${fmt(req / 1000, 1)}K"), ("人形回本期", fmt(pay, 1), "年", "對美國工人，2026"), ("Waymo 每英里全成本", f"${fmt(way[0], 0)}", "", f"價格 ${fmt(price[0], 2)}"), ("FSD 採用率", pct(ad26), "", "2026 年底")]
 navs = [("c1", "圖1 人形成本"), ("c2", "圖2 人形出貨"), ("c3", "圖3 Robotaxi每英里"), ("c4", "圖4 Robotaxi滲透"), ("c5", "圖5 FSD"), ("t1", "表1 人形經濟"), ("t2", "表2 零件價值"), ("t3", "表3 Robotaxi"), ("t4", "表4 智慧車"), ("t5", "表5 門檻總表")]
 foot = f"資料：physical_ai/lines/ 各線單位經濟模型現行成品的下游取數表（{FH}、{FR}、{FS}、{FW}）。本頁所有數字由程式自各檔讀出或換算，未手寫。基準、低、高為各線模型的情境值；多數輸入是估計或假設，區間很寬。圖上灰底的「預估」區從 2027 年起；2026 年的值多數也是模型估計而不是全年實績。"
-out = page("Robonomics｜實體 AI 的單位經濟：跨過商業化門檻了沒", "需求層（機器人、自駕、Tesla）。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs)
+out = page("Robonomics｜實體 AI 的單位經濟：跨過商業化門檻了沒", "需求層（機器人、自駕、Tesla）。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs, meta_line(P, [("人形", FH), ("Robotaxi", FR), ("智慧車", FS), ("倉儲", FW)]))
 open(sys.argv[1], "w").write(out)
 write_ledger(sys.argv[2])
 print("ok", len(LEDGER))
