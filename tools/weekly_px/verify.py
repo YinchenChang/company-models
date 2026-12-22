@@ -60,6 +60,10 @@ def main():
         f = m["folder"]
         if f in skipped:
             continue
+        # 實體 AI 個股模型（Tesla 以外）由 physical-px 在 weekly-px 之後以 physical_ai/map/data/prices.csv 重算並核對
+        # （tools/physical_px/rebuild_models.sh），本週 weekly-px 跑的時候還停在上一輪收盤，不在這裡核（2026-12-22）
+        if f.startswith("physical_ai/") and f != "physical_ai/tesla":
+            continue
         # H. 觀察名單：對凍結收盤核（停止每週換價）
         cf = H.closes_file(f)
         fl = {r["symbol"]: r for r in csv.DictReader(open(cf, encoding="utf-8"))}
