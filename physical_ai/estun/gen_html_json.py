@@ -34,8 +34,8 @@ for s, nm in (("A", "情境 A（樂觀）"), ("B", "情境 B（基準）"), ("C"
     h = find(P, nm); pre = "" if s == "B" else f"（情境 {s}）"
     lab = lambda t, h=h, pre=pre: find(P, t + pre, h)
     PR[s] = dict(hdr=h + 1, rob=lab("機器人及智能製造系統 營收"), core=lab("自動化核心部件及運動控制系統 營收"), rev=lab("營收（合併）"),
-                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用（銷售＋管理＋研發＋財務）"),
-                 op=lab("營業利益（毛利 − 期間費用；不含減值、公允價值、補助）"), opm=lab("營業利益率"),
+                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用（銷售＋管理＋研發；不含財務費用）"), fin=lab("財務費用（利息為主）"),
+                 op=lab("營業利益（毛利 − 期間費用；息前，不含減值、公允價值、補助）"), opm=lab("營業利益率"),
                  nonop=lab("業外與其他損益淨額（公允價值、補助、減值、稅金及附加）"), pbt=lab("稅前利益"), tax=lab("所得稅"), nit=lab("稅後淨利（含少數股東）"),
                  nci=lab("少數股東損益"), ni=lab("歸屬母公司淨利"), nim=lab("淨利率"), niy=lab("淨利年增率"), sh=lab("股數（百萬股）"), eps=lab("EPS（元）"),
                  da=lab("折舊攤銷"), cx=lab("資本支出"), fcff=lab("FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加）"), gate=lab("FCFF 扣股利（收支）"))
@@ -164,11 +164,11 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "bars": [{"name": ["情境 ", s, "：合併營收"], "y": pl("rev", s, "D"), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm", "B", "D"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。歷史與 FY2026 三情境相同，分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：GAAP（中國會計準則，公司法定財報口徑），未做 Non-GAAP 調整。營業費用含財務費用；營業利益＝毛利 − 期間費用，不含減值、公允價值變動、補助與稅金及附加（歸入業外與其他損益淨額）。2024–2025 年讀自年報原文；FY2023 的分部與毛利率取自券商點評，FY2023 稅前利益、所得稅與少數股東損益未讀取，標「未揭露」。"]},
+    {"type": "note", "parts": ["會計口徑：GAAP（中國會計準則，公司法定財報口徑），未做 Non-GAAP 調整。營業費用不含財務費用（財務費用另列一行，在營業利益之下）；營業利益＝毛利 − 期間費用（息前），不含減值、公允價值變動、補助與稅金及附加（歸入業外與其他損益淨額）。2024–2025 年讀自年報原文；FY2023 的分部與毛利率取自券商點評，FY2023 少數股東損益、折舊與資本支出未讀取，標「未揭露」。"]},
     {"type": "table", "caption": "標準損益表（GAAP，中國會計準則；百萬元，EPS 為元）：FY2024–FY2025 實績、FY2026 一至九月實績加第四季假設、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [prow("rev", "n1"), prow("yoy", "p1"), prow("cogs", "n1"), prow("gp", "n1"), prow("gm", "p1"), prow("opex", "n1"),
-              prow("op", "n1"), prow("opm", "p1"), prow("nonop", "n1"), prow("pbt", "n1"), prow("tax", "n1"), prow("nit", "n1"), prow("nci", "n1"), prow("ni", "n1"),
+              prow("op", "n1"), prow("opm", "p1"), prow("fin", "n1"), prow("nonop", "n1"), prow("pbt", "n1"), prow("tax", "n1"), prow("nit", "n1"), prow("nci", "n1"), prow("ni", "n1"),
               prow("sh", "n1"), prow("eps", "n2"), prow("nim", "p1"), prow("niy", "p1")]},
     {"type": "pl", "collapse": True, "summary": "展開：三情境損益（A／B／C 並列，含折線；FY2026 起）", "years": f"@PL!F{B['hdr']}:L{B['hdr']}",
      "metrics": [{"name": "合併營收（百萬元）", "fmt": "n0", "chart": True, "rows": {s: pl("rev", s, "F") for s in "ABC"}},
