@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 T=software_ai/tencent
 WD="${WD:-/home/claude/scratch/tencent/wd}"; mkdir -p "$WD" $T/dist
 LO="${LO_PROFILE:-$WD/lo}"
-VDATE="${VDATE:-20261215}"; VER="${VER:-0.1}"; export VDATE
+VDATE="${VDATE:-20261222}"; VER="${VER:-0.1.1}"; export VDATE
 OUT="${VDATE}_騰訊個股模型_v${VER}.xlsx"
 SJ="$T/data/sens_v${VER//./}_${VDATE}.json"
 python3 $T/facts_tencent.py

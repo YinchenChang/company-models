@@ -1,7 +1,7 @@
-# Tesla（TSLA）個股模型 v0.5（AI實體應用）
+# Tesla（TSLA）個股模型 v0.6（AI實體應用）
 
-- 成品：`physical_ai/tesla/dist/20261202_Tesla個股模型_v0.5.xlsx`（LibreOffice 重算後的成品，含公式與快取值；全部工作表 0 錯誤值；原檔隱藏頁 `Non-GAAP_legacy` 的失效參照在建置時改成文字）；HTML 展示層 `dist/20261202_Tesla個股模型_v0.5.html`（`html.json` 由 `gen_html_json.py` 依標籤找列產生，勿手改）。v0.3、v0.3.1、v0.4 在 `dist/_待刪除/`；v0.2 以前不放公開 repo（含原檔個人字樣），存於私人備份
-- 建置：`python3 physical_ai/tesla/build_tesla.py [--nosens]`（約 3.5 分鐘；Sens 為整本重算快照，重算由 `tools/textdb` 的程式執行，4 個平行）。建置時讀三份上游成品：`tesla_robotaxi/dist` 分部 v0.3、`lines/humanoid/dist` 線 2b v0.4（`SHIP_<年>`、`LEAD_SHARE_<年>`）、`lines/smart_car/dist` 線 1b v0.2（`FSD_REV_FY` 基準路徑進 PL；線自估供對帳頁）。線 2b 或線 1b 升版後要重建本模型。線 1b 的「Tesla 模型路徑」讀本模型成品的引擎年度欄（不受 In 頁影響，沒有循環）；順序：本模型 → 線 1b → 本模型
+- 成品：`physical_ai/tesla/dist/20261222_Tesla個股模型_v0.6.xlsx`（LibreOffice 重算後的成品，含公式與快取值；全部工作表 0 錯誤值；原檔隱藏頁 `Non-GAAP_legacy` 的失效參照在建置時改成文字）；HTML 展示層 `dist/20261222_Tesla個股模型_v0.6.html`（`html.json` 由 `gen_html_json.py` 依標籤找列產生，勿手改）。v0.3、v0.3.1、v0.4 在 `dist/_待刪除/`；v0.2 以前不放公開 repo（含原檔個人字樣），存於私人備份
+- 建置：`python3 physical_ai/tesla/build_tesla.py [--nosens]`（約 3.5 分鐘；Sens 為整本重算快照，重算由 `tools/textdb` 的程式執行，4 個平行）。建置時讀三份上游成品：`tesla_robotaxi/dist` 分部 v0.4、`lines/humanoid/dist` 線 2b v0.4（`SHIP_<年>`、`LEAD_SHARE_<年>`）、`lines/smart_car/dist` 線 1b v0.2（`FSD_REV_FY` 基準路徑進 PL；線自估供對帳頁）。線 2b 或線 1b 升版後要重建本模型。線 1b 的「Tesla 模型路徑」讀本模型成品的引擎年度欄（不受 In 頁影響，沒有循環）；順序：本模型 → 線 1b → 本模型
 - 輸入與底稿（2026-12-19 起，不讀任何 xlsx）：原檔 `20261028_TeslaTSLA.US_post_3Q26.xlsx`（post-3Q26 版）的 10 張工作表（Non-GAAP 季度引擎等）存成文字檔 `data/base/`：`inputs.csv`（常數 4,757 格）、`formulas.csv`（公式 26,447 格）、`format.csv`／`styles.csv`（格式）、`sheets.csv`、`extras.csv`（註解、超連結、表格）；`base_text.py` 在建置時把它們組回活頁簿。In 頁寫死的輸入由 `data/inputs/in.csv` 擁有（51 列，`tools/textdb/textdb_inputs.py`；讀上游或程式算出的列照舊由程式產生）。改原檔引擎的常數或公式＝改 `data/base/` 的 CSV；改 In 頁輸入＝改 `data/inputs/in.csv`。原 `data/base_post3Q26.xlsx` 與 `make_base.py` 已刪除（git 歷史可查）。搬家驗收（2026-12-19）：文字底稿讀回與原 xlsx 逐格相同（值、公式、格式、註解）；新舊做法建置的成品 189,192 格只差 build_id 3 格
 - 資料截止日 2026-11-16；股價基準日 2026-11-20（收盤 345.82，Yahoo Finance 日線，`physical_ai/data/closes_20261109_20261120.csv`）；市場共識目標價 412.48、forward P/E 為 2026-11-14 對照值，未更新；財報 3Q26 10-Q（2026-09-30）
 - 目標價、評等以成品 Val 頁為準；本檔數字為建置當時快照（build_id 見 README 頁 A1、Sens 頁底部）
@@ -23,8 +23,9 @@ Tesla 的價值有多少來自「AI 進入實體世界」（FSD、Robotaxi、Opt
 ## 估值（DCF 50%＋分部加總 50%；三情境 25／50／25）
 
 - DCF：標準 FCFF，明確期 FY2027–FY2035（原檔引擎期間）＋4Q26 stub；WACC 約 12.7%（rf 5.00%、β 兩來源 Blume 中位數 1.556、ERP 5%）；g 3%、RONIC＝WACC；淨現金與投資含 SpaceX 持股 2,865、比特幣 962（百萬美元）。
-- 分部加總：沿用原檔「長期評價分析」2035 年倍數法（車輛 P/E 12、非汽車業務 P/E 15、成長分部 P/S＝年增率×100×0.8，折現 15%、10 年）；Robotaxi 讀 `tesla_robotaxi` 分部 v0.3 的 `RT_VAL_A/B/C`（Derived）：164.1／−0.6／−6.9 十億美元（v0.2 為 133.2／−1.0／−12.0；v0.1 暫定 1,200／627／150 已取代）。
-- DCF 腿的 Robotaxi 營收 FY2027–FY2035 同樣讀分部 v0.3（`RT_REV_<情境>_<年>`，百萬美元），取代「原檔第 131 列 × `rt_k_*`」；兩條 Robotaxi 路徑不再並存。
+- 分部加總：沿用原檔「長期評價分析」2035 年倍數法（車輛 P/E 12、非汽車業務 P/E 15、成長分部 P/S＝年增率×100×0.8，折現 15%、10 年）；Robotaxi 讀 `tesla_robotaxi` 分部 v0.4 的 `RT_VAL_A/B/C`（Derived）：163.2／−0.5／−6.5 十億美元（v0.3 為 164.1／−0.6／−6.9；v0.2 為 133.2／−1.0／−12.0；v0.1 暫定 1,200／627／150 已取代）。
+- DCF 腿的 Robotaxi 營收 FY2027–FY2035 同樣讀分部 v0.4（`RT_REV_<情境>_<年>`，百萬美元），取代「原檔第 131 列 × `rt_k_*`」；兩條 Robotaxi 路徑不再並存。
+- **v0.6（2026-12-22）**：Robotaxi 分部改讀 v0.4，加權目標價 83.56 → 83.48 美元（現價口徑 2026-12-18 的 393.33），評等強力放空不變。
 - 建置快照（v0.5 與 v0.4 數值相同：Val、SOTP、DCF、PL、Optimus、Recon 六頁依座標比對 1,921 個數值格差異 0；v0.4 與 v0.3.1 數值相同：Val、SOTP、DCF、PL 四頁依座標比對 1,450 個數值格，相對容差 1e-9 內差異 0；獨立核對）：DCF 37.00（A／B／C 105.56／21.23／0）、分部加總 129.90（190.73／118.22／92.43），加權目標價 **83.45**，現價 345.82，上檔空間 −75.9%，估值評等**強力放空**（距放空邊界 25.9pt）；收支關卡情境 B −46,290 百萬美元＝不通過；投資建議強力放空。v0.3 為 83.40（現價 390.22、−78.6%）；v0.2 為 79.81。
 - Robotaxi 在加權目標價的占比約 7.6%（v0.2 約 6%、v0.1 約 55%）；評等不再依附 Robotaxi 輸入，承重變數轉為 DCF 腿與 SOTP 非 Robotaxi 部分（Optimus、FSD、車輛）。
 - 與對帳 1 預估（91.4）的差：對帳 1 只換 SOTP 腿、DCF 腿維持 55.8；v0.2 DCF 腿改讀分部營收後降為 32.7（−23.1，對加權 −11.5）。SOTP 腿與預估一致。情境 C 的 DCF 每股價值為 0（股權價值為負，原檔 MAX(0,·) 限責處理）。
@@ -109,6 +110,7 @@ DCF 到 FY2035 截斷、終值價值中性；FY2035 時 Robotaxi 年增仍約 30
 
 | 版本 | 內容 |
 |---|---|
+| v0.6（2026-12-22） | Gemini 稽核成立項目：Robotaxi 分部改讀 v0.4（每趟英里起點 4.11 → 2.55）；FY2024 歷史列說明更正。加權目標價約 −0.08 美元，評等不變 |
 | v0.5（2026-12-02） | FY2027 起 FSD 營收改讀線 1b v0.2 的基準路徑 × `fsd_k`（新增 In `fsd_rev_<年>`）；線 1b 基準路徑選原檔路徑，各頁數值與 v0.4 相同，加權目標價 83.45。對帳頁 B 表改為會計年度同口徑、逐年到 FY2035，新增對引擎的檢查列 |
 | v0.4（2026-12-02） | Optimus 對外交付量改為「線 2b v0.4 全球人形出貨 × Tesla 份額」，`opt_u_*`、`opt_k_*` 移除，新增 `hum_ship_*`（Derived）、`opt_sh_*`（Assumed）；份額初值重現前版量路徑，加權目標價 83.45、評等、各頁數值不變。Sens 的 Optimus 案例改為份額路徑、高值加 100% 上限。對帳頁新增份額對線 2b 龍頭占比的檢查、FSD 路徑對線 1b v0.1 的量測。現價仍為 2026-11-20 收盤 |
 | v0.3.1（2026-11-23） | 現價由 390.22（2026-11-13）改為 345.82（2026-11-20 收盤，Yahoo Finance 日線）；股價日改 2026-11-20，其他假設不變（rf、β 逾期照舊標示；共識目標價為 2026-11-14 對照值未更新；本模型無同業倍數）。加權目標價 83.40 → 83.45（只因 WACC 權益市值權重隨股價變動），上檔空間 −78.6% → −75.9%，評等強力放空 → 強力放空。新增 HTML 展示層（版面 v1.3；`gen_html_json.py`） |

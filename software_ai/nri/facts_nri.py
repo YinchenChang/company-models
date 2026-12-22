@@ -83,9 +83,9 @@ Q1 = {"rev": 210455, "oi": 41711, "ni": 29214, "eps": 51.42}
 M9_26 = {"rev": 602333, "oi": 118780, "ni": 83201, "eps": 145.21}      # 2025 年 4～12 月
 H1_26OLD_EXT = {"Consulting": 29321, "Financial IT Solutions": 193547, "Industrial IT Solutions": 137036, "IT Platform Services": 35685, "Others／Adjustments": 1474}
 M9_26OLD_EXT = {"Consulting": 46475, "Financial IT Solutions": 295450, "Industrial IT Solutions": 203246, "IT Platform Services": 54901, "Others／Adjustments": 2259}
-BS27 = {"cash": 142837, "ofa": 14040, "debt": 218810, "mi": 3916, "eqo": 383746, "sh_iss": 561.197409, "sh_tre": 5.811620, "lease_mar26": 31736, "ofa_mar26": 61975}
+BS27 = {"cash": 142837, "ofa": 14040, "debt": 218810, "mi": 3916, "eqo": 383746, "sh_iss": 561.197409, "sh_tre": 5.811620, "lease_mar26": 31736, "lease": 30858, "ofa_nc": 85665, "ofa_mar26": 61975}
 OTHER = {"emp": 16894, "sub_jp": 9500, "sub_off": 7000, "turnover": 0.036, "ai_inv_fy26": 18100, "backlog_mar26": 470600, "backlog_sep26": 341087, "orders_h1": 294549,
-         "fx_usd_h1": 146.03, "fx_aud_h1": 94.50, "capex_guide27": 49500, "da_guide27": 40600, "guid_rev27": 870000, "guid_oi27": 180000, "guid_ni27": 123000, "guid_eps27": 218.50, "guid_dps27": 88,
+         "fx_usd_h1": 146.03, "fx_aud_h1": 94.50, "capex_guide27": 48000, "da_guide27": 43000, "guid_rev27": 870000, "guid_oi27": 180000, "guid_ni27": 123000, "guid_eps27": 218.50, "guid_dps27": 88,
          "px": _PXC["close"], "px_val": 4952.0, "rf": _RFC["value"], "beta_raw": 0.34, "tp_cons_avg": 5978, "tp_cons_n": 14, "tp_cons_hi": 6700, "tp_cons_lo": 5190, "rev27_cons": 867500, "rev27_cons_hi": 884600, "rev27_cons_lo": 855800,
          "rev27_kb": 858121, "oi27_kb": 178992, "ni27_kb": 122488}
 PEERS = [  # 代號, 名稱, 前瞻 P/E, EV/EBITDA, 資料日, 會計準則
