@@ -898,6 +898,62 @@
  {
   "page": "Siliconomics",
   "fig": "圖1b",
+  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2026",
+  "value": 15.05,
+  "source": "SIF_CpuMktNV_Base［第1格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2027",
+  "value": 14.5484035,
+  "source": "SIF_CpuMktNV_Base［第2格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2028",
+  "value": 15.3502271415948,
+  "source": "SIF_CpuMktNV_Base［第3格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2029",
+  "value": 14.6906223622357,
+  "source": "SIF_CpuMktNV_Base［第4格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2026",
+  "value": 0.8347273236346848,
+  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2027",
+  "value": 0.7846969034610501,
+  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2028",
+  "value": 0.857926956054064,
+  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2029",
+  "value": 0.8565680031580442,
+  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
   "label": "NVIDIA 金額占比 2027（其他廠商每顆金額全取高值）",
   "value": 0.7132880236181135,
   "source": "NVIDIA 金額 ÷（NVIDIA 金額＋其他四類基準顆數 × SIF_pa_*_hi）"
@@ -913,29 +969,57 @@
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2026",
-  "value": 575.941261875,
-  "source": "SIF_GpuAsicMkt_Base［第1格］"
+  "value": 560.891261875,
+  "source": "SIF_GpuAsicMktExCpu_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2027",
-  "value": 790.199114913658,
-  "source": "SIF_GpuAsicMkt_Base［第2格］"
+  "value": 775.650711413658,
+  "source": "SIF_GpuAsicMktExCpu_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2028",
-  "value": 971.659998921311,
-  "source": "SIF_GpuAsicMkt_Base［第3格］"
+  "value": 956.309771779716,
+  "source": "SIF_GpuAsicMktExCpu_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2029",
-  "value": 943.57756329934,
-  "source": "SIF_GpuAsicMkt_Base［第4格］"
+  "value": 928.886940937105,
+  "source": "SIF_GpuAsicMktExCpu_Base［第4格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 伺服器 CPU 市場（十億美元） 2026",
+  "value": 29.65,
+  "source": "SIF_CpuMkt_Base［第1格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 伺服器 CPU 市場（十億美元） 2027",
+  "value": 44.942126,
+  "source": "SIF_CpuMkt_Base［第2格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 伺服器 CPU 市場（十億美元） 2028",
+  "value": 48.091935034039,
+  "source": "SIF_CpuMkt_Base［第3格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 伺服器 CPU 市場（十億美元） 2029",
+  "value": 50.769676903044,
+  "source": "SIF_CpuMkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
@@ -1178,8 +1262,15 @@
  {
   "page": "Siliconomics",
   "fig": "圖2",
+  "label": "AI 伺服器 CPU 2029÷2026",
+  "value": 1.7122993896473526,
+  "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
   "label": "GPU／ASIC 晶片 2029÷2026",
-  "value": 1.6383225612755807,
+  "value": 1.6560909468119265,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
@@ -1195,6 +1286,111 @@
   "label": "（對照）部署 GW 2029÷2026",
   "value": 1.4315077284129587,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 相關 CPU 顆數（百萬） 2026",
+  "value": 6.875,
+  "source": "SIF_CpuUnits_Base［第1格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 相關 CPU 顆數（百萬） 2027",
+  "value": 9.845,
+  "source": "SIF_CpuUnits_Base［第2格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 相關 CPU 顆數（百萬） 2028",
+  "value": 10.2062680462731,
+  "source": "SIF_CpuUnits_Base［第3格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 相關 CPU 顆數（百萬） 2029",
+  "value": 10.7123182779791,
+  "source": "SIF_CpuUnits_Base［第4格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "每顆加速器配的 CPU 2026",
+  "value": 0.452302631578947,
+  "source": "SIF_CpuPerAccel_Base［第1格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "每顆加速器配的 CPU 2027",
+  "value": 0.489010039532575,
+  "source": "SIF_CpuPerAccel_Base［第2格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "每顆加速器配的 CPU 2028",
+  "value": 0.589622641509434,
+  "source": "SIF_CpuPerAccel_Base［第3格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "每顆加速器配的 CPU 2029",
+  "value": 0.637893864013267,
+  "source": "SIF_CpuPerAccel_Base［第4格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 叢集另配的 CPU 金額（十億美元） 2026",
+  "value": 6.5,
+  "source": "SIF_CpuMktX_Base［第1格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 叢集另配的 CPU 金額（十億美元） 2027",
+  "value": 16.3937225,
+  "source": "SIF_CpuMktX_Base［第2格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 叢集另配的 CPU 金額（十億美元） 2028",
+  "value": 21.637288258099,
+  "source": "SIF_CpuMktX_Base［第3格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 叢集另配的 CPU 金額（十億美元） 2029",
+  "value": 25.1898918040611,
+  "source": "SIF_CpuMktX_Base［第4格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 伺服器 CPU 2029÷2026（cpx_29 取低值）",
+  "value": 1.2875120067795423,
+  "source": "（SIF_CpuMkt_Base 2029 − SIF_CpuMktX_Base 2029 ＋ 另配顆數 ÷ cpx_29 × cpx_29 低／高 × cpp_x）÷ SIF_CpuMkt_Base 2026"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 伺服器 CPU 2029÷2026（cpx_29 取高值）",
+  "value": 2.5618741553829683,
+  "source": "（SIF_CpuMkt_Base 2029 − SIF_CpuMktX_Base 2029 ＋ 另配顆數 ÷ cpx_29 × cpx_29 低／高 × cpp_x）÷ SIF_CpuMkt_Base 2026"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "DIGITIMES 2027 全部伺服器 CPU（百萬顆）",
+  "value": 52.6,
+  "source": "SIF_scpu_tot_27b"
  },
  {
   "page": "Siliconomics",
@@ -1860,6 +2056,34 @@
   "label": "每 GW IT 資本支出（十億美元） 2029",
   "value": 37.586352,
   "source": "SIF_ITCapexPerGW［第4格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表2",
+  "label": "每 GW AI 伺服器 CPU（百萬美元） 2026",
+  "value": 1267.11903229457,
+  "source": "SIF_CpuPerGW［第1格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表2",
+  "label": "每 GW AI 伺服器 CPU（百萬美元） 2027",
+  "value": 1475.79282810303,
+  "source": "SIF_CpuPerGW［第2格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表2",
+  "label": "每 GW AI 伺服器 CPU（百萬美元） 2028",
+  "value": 1394.6205348471,
+  "source": "SIF_CpuPerGW［第3格］"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表2",
+  "label": "每 GW AI 伺服器 CPU（百萬美元） 2029",
+  "value": 1515.66568768299,
+  "source": "SIF_CpuPerGW［第4格］"
  },
  {
   "page": "Siliconomics",
