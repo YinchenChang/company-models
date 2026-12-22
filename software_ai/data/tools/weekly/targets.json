@@ -2,7 +2,7 @@
  "說明": "每週換價的建置目標。make＝該公司資料夾內的建置腳本；code＝data/px/closes_<日期>.csv 的代號；pre＝建置前要先以同一份資料檔重建的上游公司（Zscaler 讀 CrowdStrike 現行成品的目標價）。模型改版換腳本名稱時改這裡。",
  "targets": {
   "accenture": {
-   "make": "make_v03.sh",
+   "make": "make_v04.sh",
    "code": "ACN"
   },
   "adobe": {

@@ -1,10 +1,10 @@
 {
  "source": {
-  "file": "20261105_Tokenomics_v22.0.xlsx",
-  "current": "20261105_Tokenomics_v22.0.xlsx",
-  "version": "v22.0",
-  "commit": "79f6b300735444bc0892be8fa2f3c89a478e6e9c",
-  "extractedAt": "2026-11-16",
+  "file": "20261212_Tokenomics_v22.6.xlsx",
+  "current": "20261212_Tokenomics_v22.6.xlsx",
+  "version": "v22.6",
+  "commit": "58468b7d378cb6bc8025199942c5f9bfcb583ebb",
+  "extractedAt": "2026-12-22",
   "repo": "YinchenChang/Tokenomics",
   "recalculated": false,
   "optional": [],
@@ -33,42 +33,6 @@
   "note": "主值取「基準」成本情境；低成本／高成本只作敏感度。每 GW＝IT 關鍵電力（Tokenomics Interface 第 1 列）。"
  },
  "items": {
-  "IF_PriceFresh_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C86",
-   "label": "新鮮輸入 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.08,
-   "cell": "Interface!C86"
-  },
-  "IF_PriceCached_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C87",
-   "label": "快取輸入 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.008,
-   "cell": "Interface!C87"
-  },
-  "IF_PriceThink_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C88",
-   "label": "思考 $/M — OpenAI 有效（依輸出計費）",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.4,
-   "cell": "Interface!C88"
-  },
-  "IF_PriceOut_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C89",
-   "label": "可見輸出 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.4,
-   "cell": "Interface!C89"
-  },
   "IF_PriceRef_Luna": {
    "sheet": "Interface",
    "ref": "Interface!C90",
@@ -78,206 +42,6 @@
    "values": 0.0803555555555556,
    "cell": "Interface!C90"
   },
-  "IF_FullCost_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C97:Q97",
-   "label": "全成本 $/M（服務＋快取儲存＋自下而上攤提；基準利用率）",
-   "unit": "$/M",
-   "kind": "gen_cost",
-   "values": {
-    "Hopper H100": {
-     "低成本": 0.128216760962725,
-     "基準": 0.183191459753761,
-     "高成本": 0.28433721670477
-    },
-    "GB200 NVL72": {
-     "低成本": 0.0192836140973719,
-     "基準": 0.0257440501112886,
-     "高成本": 0.037961583095738
-    },
-    "GB300 NVL72": {
-     "低成本": 0.0196643482915325,
-     "基準": 0.0253944855344765,
-     "高成本": 0.0389246431163337
-    },
-    "VR200 NVL72": {
-     "低成本": 0.0139144873985707,
-     "基準": 0.0184485602857667,
-     "高成本": 0.0267765878800076
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": 0.0109282274643146,
-     "基準": 0.0166037759393361,
-     "高成本": 0.0269774980609197
-    }
-   },
-   "cells": {
-    "Hopper H100": {
-     "低成本": "Interface!C97",
-     "基準": "Interface!D97",
-     "高成本": "Interface!E97"
-    },
-    "GB200 NVL72": {
-     "低成本": "Interface!F97",
-     "基準": "Interface!G97",
-     "高成本": "Interface!H97"
-    },
-    "GB300 NVL72": {
-     "低成本": "Interface!I97",
-     "基準": "Interface!J97",
-     "高成本": "Interface!K97"
-    },
-    "VR200 NVL72": {
-     "低成本": "Interface!L97",
-     "基準": "Interface!M97",
-     "高成本": "Interface!N97"
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": "Interface!O97",
-     "基準": "Interface!P97",
-     "高成本": "Interface!Q97"
-    }
-   }
-  },
-  "IF_FullCostDefault_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C100:Q100",
-   "label": "全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）　[IF_FullCostDefault_Luna]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-   "unit": "$/M",
-   "kind": "gen_cost",
-   "values": {
-    "Hopper H100": {
-     "低成本": 0.179777401500454,
-     "基準": 0.256857088481771,
-     "高成本": 0.398672932073868
-    },
-    "GB200 NVL72": {
-     "低成本": 0.0321021303988127,
-     "基準": 0.0428567499832247,
-     "高成本": 0.063195148076591
-    },
-    "GB300 NVL72": {
-     "低成本": 0.0334955164813938,
-     "基準": 0.0432556671159345,
-     "高成本": 0.0663016031047471
-    },
-    "VR200 NVL72": {
-     "低成本": 0.024630401927332,
-     "基準": 0.0326560779859989,
-     "高成本": 0.0473973610094285
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": 0.0193627494706178,
-     "基準": 0.0294186832097818,
-     "高成本": 0.0477988384920865
-    }
-   },
-   "cells": {
-    "Hopper H100": {
-     "低成本": "Interface!C100",
-     "基準": "Interface!D100",
-     "高成本": "Interface!E100"
-    },
-    "GB200 NVL72": {
-     "低成本": "Interface!F100",
-     "基準": "Interface!G100",
-     "高成本": "Interface!H100"
-    },
-    "GB300 NVL72": {
-     "低成本": "Interface!I100",
-     "基準": "Interface!J100",
-     "高成本": "Interface!K100"
-    },
-    "VR200 NVL72": {
-     "低成本": "Interface!L100",
-     "基準": "Interface!M100",
-     "高成本": "Interface!N100"
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": "Interface!O100",
-     "基準": "Interface!P100",
-     "高成本": "Interface!Q100"
-    }
-   }
-  },
-  "IF_TaskSucc_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C162:G162",
-   "label": "成功率 p（現行）",
-   "unit": "%",
-   "kind": "vector",
-   "values": [
-    0.962243725044712,
-    0.884017511243649,
-    0.695076124968439,
-    0.446267899285204,
-    0.221752565013566
-   ],
-   "cells": [
-    "Interface!C162",
-    "Interface!D162",
-    "Interface!E162",
-    "Interface!F162",
-    "Interface!G162"
-   ]
-  },
-  "IF_CostSuccVR_Luna": {
-   "sheet": "Interface",
-   "ref": "Interface!C164:G164",
-   "label": "每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）",
-   "unit": "$",
-   "kind": "vector",
-   "values": [
-    7.5443058777214e-05,
-    0.000532193032829353,
-    0.00049921056867855,
-    0.00311014391289319,
-    0.0234859310798811
-   ],
-   "cells": [
-    "Interface!C164",
-    "Interface!D164",
-    "Interface!E164",
-    "Interface!F164",
-    "Interface!G164"
-   ]
-  },
-  "IF_PriceFresh_Terra": {
-   "sheet": "Interface",
-   "ref": "Interface!C405",
-   "label": "Terra（中低層）｜新鮮輸入 $/M — OpenAI 有效（對應 D 節）",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.8,
-   "cell": "Interface!C405"
-  },
-  "IF_PriceCached_Terra": {
-   "sheet": "Interface",
-   "ref": "Interface!C406",
-   "label": "Terra（中低層）｜快取輸入 $/M — OpenAI 有效（對應 D 節）",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.04,
-   "cell": "Interface!C406"
-  },
-  "IF_PriceThink_Terra": {
-   "sheet": "Interface",
-   "ref": "Interface!C407",
-   "label": "Terra（中低層）｜思考 $/M — OpenAI 有效（依輸出計費）（對應 D 節）",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 4,
-   "cell": "Interface!C407"
-  },
-  "IF_PriceOut_Terra": {
-   "sheet": "Interface",
-   "ref": "Interface!C408",
-   "label": "Terra（中低層）｜可見輸出 $/M — OpenAI 有效（對應 D 節）",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 4,
-   "cell": "Interface!C408"
-  },
   "IF_PriceRef_Terra": {
    "sheet": "Interface",
    "ref": "Interface!C409",
@@ -286,6 +50,24 @@
    "kind": "single",
    "values": 0.784,
    "cell": "Interface!C409"
+  },
+  "IF_PriceRef_Sol": {
+   "sheet": "Interface",
+   "ref": "Interface!C108",
+   "label": "參考請求混合 $/M — OpenAI 有效",
+   "unit": "$/M",
+   "kind": "single",
+   "values": 1.568,
+   "cell": "Interface!C108"
+  },
+  "IF_PriceRef_Astra": {
+   "sheet": "Interface",
+   "ref": "Interface!C126",
+   "label": "參考請求混合 $/M — OpenAI 有效",
+   "unit": "$/M",
+   "kind": "single",
+   "values": 6.272,
+   "cell": "Interface!C126"
   },
   "IF_FullCost_Terra": {
    "sheet": "Interface",
@@ -348,154 +130,6 @@
     }
    }
   },
-  "IF_FullCostDefault_Terra": {
-   "sheet": "Interface",
-   "ref": "Interface!C419:Q419",
-   "label": "Terra（中低層）｜全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）（對應 D 節）",
-   "unit": "$/M",
-   "kind": "gen_cost",
-   "values": {
-    "Hopper H100": {
-     "低成本": 0.84909747620719,
-     "基準": 1.21315634649029,
-     "高成本": 1.88297375011958
-    },
-    "GB200 NVL72": {
-     "低成本": 0.156944300486118,
-     "基準": 0.209528772784709,
-     "高成本": 0.308972916089273
-    },
-    "GB300 NVL72": {
-     "低成本": 0.164437089871361,
-     "基準": 0.212357464257912,
-     "高成本": 0.32550836961014
-    },
-    "VR200 NVL72": {
-     "低成本": 0.114512141178217,
-     "基準": 0.151830528989995,
-     "高成本": 0.220375647518355
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": 0.0897606207709003,
-     "基準": 0.13638532606641,
-     "高成本": 0.221605589599533
-    }
-   },
-   "cells": {
-    "Hopper H100": {
-     "低成本": "Interface!C419",
-     "基準": "Interface!D419",
-     "高成本": "Interface!E419"
-    },
-    "GB200 NVL72": {
-     "低成本": "Interface!F419",
-     "基準": "Interface!G419",
-     "高成本": "Interface!H419"
-    },
-    "GB300 NVL72": {
-     "低成本": "Interface!I419",
-     "基準": "Interface!J419",
-     "高成本": "Interface!K419"
-    },
-    "VR200 NVL72": {
-     "低成本": "Interface!L419",
-     "基準": "Interface!M419",
-     "高成本": "Interface!N419"
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": "Interface!O419",
-     "基準": "Interface!P419",
-     "高成本": "Interface!Q419"
-    }
-   }
-  },
-  "IF_TaskSucc_Terra": {
-   "sheet": "Interface",
-   "ref": "Interface!C425:G425",
-   "label": "Terra（中低層）｜成功率 p（現行）（對應 E 節）",
-   "unit": "%",
-   "kind": "vector",
-   "values": [
-    0.98631717866191,
-    0.955670313721164,
-    0.865725304209211,
-    0.695076124968439,
-    0.446267899285204
-   ],
-   "cells": [
-    "Interface!C425",
-    "Interface!D425",
-    "Interface!E425",
-    "Interface!F425",
-    "Interface!G425"
-   ]
-  },
-  "IF_CostSuccVR_Terra": {
-   "sheet": "Interface",
-   "ref": "Interface!C427:G427",
-   "label": "Terra（中低層）｜每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）（對應 E 節）",
-   "unit": "$",
-   "kind": "vector",
-   "values": [
-    0.000177092590856546,
-    0.00118732072064164,
-    0.000963091195274562,
-    0.00479816462145432,
-    0.0277868210739721
-   ],
-   "cells": [
-    "Interface!C427",
-    "Interface!D427",
-    "Interface!E427",
-    "Interface!F427",
-    "Interface!G427"
-   ]
-  },
-  "IF_PriceFresh_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C104",
-   "label": "新鮮輸入 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 1.6,
-   "cell": "Interface!C104"
-  },
-  "IF_PriceCached_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C105",
-   "label": "快取輸入 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.08,
-   "cell": "Interface!C105"
-  },
-  "IF_PriceThink_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C106",
-   "label": "思考 $/M — OpenAI 有效（依輸出計費）",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 8,
-   "cell": "Interface!C106"
-  },
-  "IF_PriceOut_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C107",
-   "label": "可見輸出 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 8,
-   "cell": "Interface!C107"
-  },
-  "IF_PriceRef_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C108",
-   "label": "參考請求混合 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 1.568,
-   "cell": "Interface!C108"
-  },
   "IF_FullCost_Sol": {
    "sheet": "Interface",
    "ref": "Interface!C115:Q115",
@@ -557,154 +191,6 @@
     }
    }
   },
-  "IF_FullCostDefault_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C118:Q118",
-   "label": "全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）　[IF_FullCostDefault_Sol]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-   "unit": "$/M",
-   "kind": "gen_cost",
-   "values": {
-    "Hopper H100": {
-     "低成本": 0.694129520779168,
-     "基準": 0.991749640634667,
-     "高成本": 1.53932903567708
-    },
-    "GB200 NVL72": {
-     "低成本": 0.134805834937012,
-     "基準": 0.179977031128122,
-     "高成本": 0.265401695689939
-    },
-    "GB300 NVL72": {
-     "低成本": 0.137726321056283,
-     "基準": 0.177866200315954,
-     "高成本": 0.272645586685596
-    },
-    "VR200 NVL72": {
-     "低成本": 0.0965259292413494,
-     "基準": 0.127986967883279,
-     "高成本": 0.185773510903655
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": 0.0766038021370404,
-     "基準": 0.116401064298725,
-     "高成本": 0.189142181863326
-    }
-   },
-   "cells": {
-    "Hopper H100": {
-     "低成本": "Interface!C118",
-     "基準": "Interface!D118",
-     "高成本": "Interface!E118"
-    },
-    "GB200 NVL72": {
-     "低成本": "Interface!F118",
-     "基準": "Interface!G118",
-     "高成本": "Interface!H118"
-    },
-    "GB300 NVL72": {
-     "低成本": "Interface!I118",
-     "基準": "Interface!J118",
-     "高成本": "Interface!K118"
-    },
-    "VR200 NVL72": {
-     "低成本": "Interface!L118",
-     "基準": "Interface!M118",
-     "高成本": "Interface!N118"
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": "Interface!O118",
-     "基準": "Interface!P118",
-     "高成本": "Interface!Q118"
-    }
-   }
-  },
-  "IF_TaskSucc_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C169:G169",
-   "label": "成功率 p（現行）",
-   "unit": "%",
-   "kind": "vector",
-   "values": [
-    0.988943278022254,
-    0.963963460360214,
-    0.888888888888889,
-    0.738796125036259,
-    0.5
-   ],
-   "cells": [
-    "Interface!C169",
-    "Interface!D169",
-    "Interface!E169",
-    "Interface!F169",
-    "Interface!G169"
-   ]
-  },
-  "IF_CostSuccVR_Sol": {
-   "sheet": "Interface",
-   "ref": "Interface!C171:G171",
-   "label": "每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）",
-   "unit": "$",
-   "kind": "vector",
-   "values": [
-    0.000282271466750481,
-    0.00186329714942528,
-    0.00149769640054521,
-    0.00720786503479934,
-    0.0399390829605138
-   ],
-   "cells": [
-    "Interface!C171",
-    "Interface!D171",
-    "Interface!E171",
-    "Interface!F171",
-    "Interface!G171"
-   ]
-  },
-  "IF_PriceFresh_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C122",
-   "label": "新鮮輸入 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 8,
-   "cell": "Interface!C122"
-  },
-  "IF_PriceCached_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C123",
-   "label": "快取輸入 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 0.8,
-   "cell": "Interface!C123"
-  },
-  "IF_PriceThink_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C124",
-   "label": "思考 $/M — OpenAI 有效（依輸出計費）",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 40,
-   "cell": "Interface!C124"
-  },
-  "IF_PriceOut_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C125",
-   "label": "可見輸出 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 40,
-   "cell": "Interface!C125"
-  },
-  "IF_PriceRef_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C126",
-   "label": "參考請求混合 $/M — OpenAI 有效",
-   "unit": "$/M",
-   "kind": "single",
-   "values": 8.03555555555555,
-   "cell": "Interface!C126"
-  },
   "IF_FullCost_Astra": {
    "sheet": "Interface",
    "ref": "Interface!C133:Q133",
@@ -765,109 +251,6 @@
      "高成本": "Interface!Q133"
     }
    }
-  },
-  "IF_FullCostDefault_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C136:Q136",
-   "label": "全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）　[IF_FullCostDefault_Astra]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-   "unit": "$/M",
-   "kind": "gen_cost",
-   "values": {
-    "Hopper H100": {
-     "低成本": 7.46946083459327,
-     "基準": 10.6720097236922,
-     "高成本": 16.5642517674693
-    },
-    "GB200 NVL72": {
-     "低成本": 1.49972466710797,
-     "基準": 2.00216522140605,
-     "高成本": 2.9523462976737
-    },
-    "GB300 NVL72": {
-     "低成本": 1.58160361651434,
-     "基準": 2.04248225240584,
-     "高成本": 3.13072155721515
-    },
-    "VR200 NVL72": {
-     "低成本": 1.02424295489554,
-     "基準": 1.3579882514228,
-     "高成本": 1.97100001988734
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": 0.808837053323836,
-     "基準": 1.22889808839497,
-     "高成本": 1.9966822895362
-    }
-   },
-   "cells": {
-    "Hopper H100": {
-     "低成本": "Interface!C136",
-     "基準": "Interface!D136",
-     "高成本": "Interface!E136"
-    },
-    "GB200 NVL72": {
-     "低成本": "Interface!F136",
-     "基準": "Interface!G136",
-     "高成本": "Interface!H136"
-    },
-    "GB300 NVL72": {
-     "低成本": "Interface!I136",
-     "基準": "Interface!J136",
-     "高成本": "Interface!K136"
-    },
-    "VR200 NVL72": {
-     "低成本": "Interface!L136",
-     "基準": "Interface!M136",
-     "高成本": "Interface!N136"
-    },
-    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
-     "低成本": "Interface!O136",
-     "基準": "Interface!P136",
-     "高成本": "Interface!Q136"
-    }
-   }
-  },
-  "IF_TaskSucc_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C176:G176",
-   "label": "成功率 p（現行）",
-   "unit": "%",
-   "kind": "vector",
-   "values": [
-    0.993396032445753,
-    0.978254868861662,
-    0.930816639357101,
-    0.826293243415818,
-    0.627115119175411
-   ],
-   "cells": [
-    "Interface!C176",
-    "Interface!D176",
-    "Interface!E176",
-    "Interface!F176",
-    "Interface!G176"
-   ]
-  },
-  "IF_CostSuccVR_Astra": {
-   "sheet": "Interface",
-   "ref": "Interface!C178:G178",
-   "label": "每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）",
-   "unit": "$",
-   "kind": "vector",
-   "values": [
-    0.00129917760034516,
-    0.00884075209631596,
-    0.00664194467737183,
-    0.0299285159241019,
-    0.142811041402312
-   ],
-   "cells": [
-    "Interface!C178",
-    "Interface!D178",
-    "Interface!E178",
-    "Interface!F178",
-    "Interface!G178"
-   ]
   },
   "IF_TaskLen": {
    "sheet": "Interface",
@@ -989,7 +372,7 @@
    "label": "付費層級組合的有效牌價 — 2026 快照（＝表列 ×（1 − IF_Disc）；Luna／Sol／Astra／Terra 依 IF_MixPaid_* 加權（v22.0 起四項）；基準）",
    "unit": "$/M",
    "kind": "single",
-   "values": 1.82547555555556,
+   "values": 1.56094222222222,
    "cell": "Interface!C357"
   },
   "IFC_Use": {

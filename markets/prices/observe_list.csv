@@ -2,7 +2,7 @@ folder,name,map,map_ticker,yahoo,since,frozen_closes,reason,map_close,map_close_
 gfs,GlobalFoundries,AI 算力地圖,GFS,GFS,2026-12-19,markets/prices/closes_frozen_20261219.csv,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,40.119999,2026-12-18
 besi,BESI,AI 算力地圖,BESI,BESI.AS,2026-12-19,markets/prices/closes_frozen_20261219.csv,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,144.350006,2026-12-17
 accretech,東京精密,AI 算力地圖,7729,7729.T,2026-12-19,markets/prices/closes_frozen_20261219.csv,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,13665.0,2026-12-18
-whitefiber,WhiteFiber,AI 算力地圖,WYFI,WYFI,2026-12-19,,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,10.84,2026-12-18
+whitefiber,WhiteFiber,AI 算力地圖,WYFI,WYFI,2026-12-19,markets/prices/closes_frozen_20261219.csv,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,10.84,2026-12-18
 bester,貝斯特,實體 AI 地圖,300580,300580.SZ,2026-12-19,,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,17.93,2026-12-18
 dobot,越疆 Dobot,實體 AI 地圖,2432,2432.HK,2026-12-19,,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,18.67,2026-12-18
 hiwin_mikro,大銀微系統,實體 AI 地圖,4576,4576.TW,2026-12-19,,200 檔重新檢視 v1.0：次產業追隨者＋公司重要性 3＋評等中立,147.5,2026-11-20

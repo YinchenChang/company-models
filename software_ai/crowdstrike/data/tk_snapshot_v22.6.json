@@ -1,10 +1,10 @@
 {
  "source": {
-  "file": "20261105_Tokenomics_v22.0.xlsx",
-  "current": "20261105_Tokenomics_v22.0.xlsx",
-  "version": "v22.0",
-  "commit": "79f6b300735444bc0892be8fa2f3c89a478e6e9c",
-  "extractedAt": "2026-11-16",
+  "file": "20261212_Tokenomics_v22.6.xlsx",
+  "current": "20261212_Tokenomics_v22.6.xlsx",
+  "version": "v22.6",
+  "commit": "58468b7d378cb6bc8025199942c5f9bfcb583ebb",
+  "extractedAt": "2026-12-22",
   "repo": "YinchenChang/Tokenomics",
   "recalculated": false,
   "optional": [],
@@ -226,6 +226,5 @@
     "Interface!G331"
    ]
   }
- },
- "note": "取自 software_ai/unit_economics/data/tk_snapshot.json（Tokenomics v22.0 快照，2026-11-16）的子集；本模型只讀，不自行估 token 價格。"
+ }
 }

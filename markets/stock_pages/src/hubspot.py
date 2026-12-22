@@ -4,8 +4,8 @@ import sys
 from swp import *
 
 P = "HubSpot"
-s = S(P, "software_ai/hubspot/dist/*HubSpot個股模型_v*.xlsx", "美元", "百萬美元", 162.61, "2026-12-16",
-      "stockanalysis.com 歷史頁 HUBS 收盤（2026-12-17 抓取）")
+s = S(P, "software_ai/hubspot/dist/*HubSpot個股模型_v*.xlsx", "美元", "百萬美元", 160.559998, "2026-12-18",
+      "Yahoo Finance 日線收盤（AI 軟體地圖每週換價）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
@@ -15,7 +15,7 @@ U = lambda v: v / s.px2 - 1
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 6, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價", "Val", f"B{A('Val', 7, 'Comparable 目標價')}")
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 8, '目標價（DCF 與 Comparable 加權）')}")
-px = N("橫幅", "模型現價（2026-12-11）", "Val", f"B{A('Val', 9, '現價')}")
+px = N("橫幅", "模型現價（2026-12-18）", "Val", f"B{A('Val', 9, '現價')}")
 cons = N("估值", "賣方平均目標價（11-16）", "Val", f"B{A('Val', 10, '賣方平均目標價')}")
 rate_m = Sx("橫幅", "模型投資建議", "Val", f"B{A('Val', 17, '投資建議')}")
 gate_v = N("對帳", "收支關卡（情境 B，FY2026–FY2030）", "Val", f"B{A('Val', 16, '入不敷出判定用')}")
@@ -23,9 +23,9 @@ up = calc("橫幅", "上檔空間（最新收盤）", U(tp), "加權目標價 ÷
 rate = rating(up)
 assert gate_v > 0 and rate_m == rating(tp / px - 1), (rate_m, tp / px - 1)
 tvs = s.row("表2", "終值占企業價值", "Val", A("Val", 20, "DCF 終值占 EV"), "BCD", SC)
-rel_now = N("圖1", "現行股價營收比 ÷ 同業中位（12-11）", "Val", f"B{A('Val', 24, '現行相對倍數')}")
+rel_now = N("圖1", "現行股價營收比 ÷ 同業中位（12-18）", "Val", f"B{A('Val', 24, '現行相對倍數')}")
 relm = N("圖1", "模型相對倍數係數（歷史讀數）", "Recon", f"C{A('Recon', 57, 'HUBS 現行 P/S 相對值')}")
-ps_peer = N("圖1", "同業中位股價營收比（12-11）", "Recon", f"B{A('Recon', 56, '同業中位 P/S')}")
+ps_peer = N("圖1", "同業中位股價營收比（12-18）", "Recon", f"B{A('Recon', 56, '同業中位 P/S')}")
 tp_sbc = N("圖1", "現金流折現（股票薪酬加回）目標價", "Val", f"B{A('Val', 31, '對照：DCF（股票薪酬加回）目標價')}")
 pe_rel = N("命題", "現行前瞻本益比 ÷ 同業中位數（模型現價日）", "Recon", f"B{A('Recon', 54, '現行倍數 ÷ 同業中位數')}")
 pe_now = N("命題", "現價 ÷ 模型 12 個月後起算非 GAAP 每股盈餘", "Val", f"B{A('Val', 33, '現價隱含 P/E')}")
@@ -35,7 +35,7 @@ dcfS = s.row("表2", "現金流折現每股（目標時點）", "Val", A("Val", 
 cmpS = s.row("表2", "同業比較每股（目標時點）", "Val", A("Val", 82, "主腿每股價值"), "BCD", SC)
 
 # 同業比較在「相對倍數停在現況」時的值：同業比較與相對倍數係數成正比（Sens 相對倍數低案可驗證）
-cmp_now = calc("圖1", "同業比較（相對倍數停在 12-11 現況）", tp_cmp * rel_now / relm, "Val!B7 × Val!B24 ÷ Recon!C57（同業比較與相對倍數係數成正比）")
+cmp_now = calc("圖1", "同業比較（相對倍數停在 12-18 現況）", tp_cmp * rel_now / relm, "Val!B7 × Val!B24 ÷ Recon!C57（同業比較與相對倍數係數成正比）")
 tp_now = calc("圖1", "兩法各半（相對倍數停在現況）", 0.5 * tp_dcf + 0.5 * cmp_now, "0.5 × 現金流折現 ＋ 0.5 × 上一列")
 rel_now2 = calc("圖1", "現行相對倍數（最新收盤）", rel_now * s.px2 / px, "Val!B24 × 最新收盤 ÷ 模型現價")
 
@@ -62,7 +62,7 @@ c0 = card("c0", "圖 1｜本頁最重要的一張", "強力買進靠的是現金
           f"強力買進來自同業比較：模型假設 HubSpot 的股價營收比回到同業的 {fmt(relm, 2)} 倍（過去 20 季的讀數），現在只有 {fmt(rel_now2, 2)} 倍。"
           f"倍數若停在現況，兩法各半只有 {fmt(tp_now, 0)} {UN}（{spct(U(tp_now), 0)}，{rating(U(tp_now))}）。",
           hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"最新收盤 {fmt(s.px2, 2)}"), ml=300),
-          f"長條顏色＝該算法照評等規則的評等。同業比較＝同業中位股價營收比 {fmt(ps_peer, 2)} 倍 × 相對倍數 × 一年後的近四季營收；同業比較的值與相對倍數成正比，「停在現況」一列是本頁按比例換算（相對倍數 {fmt(rel_now, 3)}，12-11 讀數）。"
+          f"長條顏色＝該算法照評等規則的評等。同業比較＝同業中位股價營收比 {fmt(ps_peer, 2)} 倍 × 相對倍數 × 一年後的近四季營收；同業比較的值與相對倍數成正比，「停在現況」一列是本頁按比例換算（相對倍數 {fmt(rel_now, 3)}，12-18 讀數）。"
           f"相對倍數歷史低 {fmt(rlo, 2)} 是模型敏感度的低案（整本重算）。",
           "Val!B6:B8、B24、B31；Recon!B56:C57；Sens 頁 rel_mult、w_dcf 案。")
 
@@ -153,7 +153,7 @@ t4 = tcard("t4", "表 4", "只看現金流，股價要成立，哪一項要變�
            f"<b>現金流折現要等於現價，企業價值要是模型的 {fmt(ev_k, 2)} 倍</b>：FY2028–FY2032 的 GAAP 營業利益率要由 {pct(om_mod, 1)} 提高到 {pct(om_need, 1)}，或營收規模放大到 {fmt(rev_k, 2)} 倍。另一方向：加權目標價要跌到現價，增量利益率要由 {pct(im_b, 1)} 降到 {pct(im_n, 1)}，等於營收越多越虧。但單項營運輸入仍可能改評等：內嵌 AI 使用量年增取高，目標價 {fmt(tp_emb, 1)} {UN}，降為{rating(U(tp_emb))}（圖 1b）。",
            table(["要改的那一項", "模型", "現價成立要"], [["企業價值（只看現金流折現）", "1 倍", f"{fmt(ev_k, 2)} 倍"], ["FY2028–FY2032 GAAP 營業利益率", pct(om_mod, 1), pct(om_need, 1)],
                                                     ["FY2028–FY2032 營收規模", "1 倍", f"{fmt(rev_k, 2)} 倍"], ["增量公司口徑營業利益率（加權目標價＝現價）", pct(im_b, 1), pct(im_n, 1)]]),
-           f"以模型現價 {fmt(px, 2)} 反解；最新收盤低 3%，所需變動略小。", "RevDCF!B12、B26:B27、B32；Recon!B23:B24。")
+           f"以模型現價 {fmt(px, 2)} 反解（即最新收盤）。", "RevDCF!B12、B26:B27、B32；Recon!B23:B24。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 
 Y5 = Y[:8]
@@ -184,9 +184,9 @@ t8 = tcard("t8", "表 8", "模型和公司指引、賣方對得上嗎？",
            "營收與指引差不到 1%；第四季公司口徑營業利益比指引低 8%（模型讓第四季成本率持平於近四季）。",
            table(["項目", "模型（基準）", "指引或共識", "差距"], rr), "公司指引 2026-11-04（第三季財報）；賣方共識為第三季財報後。只作對照。", "Recon!B5:D11。")
 sec8 = sec("s8", "6　對帳") + t8
-t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-11 收盤 {fmt(px, 2)}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"],
+t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-18 收盤 {fmt(px, 2)}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"],
                                          ["最新一季", "已含 2026 第三季（2026-11-04 公布）"], ["同業前瞻本益比", "2026-11-13，只作對照，未進目標價"]],
-                      "本頁的上檔與評等用最新收盤；目標價是模型用 12-11 資料算的。", "", "Val；Recon。")
+                      "本頁的上檔與評等用最新收盤；目標價是模型用 同一收盤算的。", "", "Val；Recon。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     f"<b>倍數不回來</b>：股價營收比持續停在同業的 {fmt(rel_now2, 2)} 倍上下，兩法各半只值圖 1 的 {fmt(tp_now, 0)} {UN}，評等降為{rating(U(tp_now))}。",
     f"<b>內嵌 AI 推論成本失控</b>：內嵌 AI 使用量年增取高案，加權目標價 {fmt(tp_emb, 0)} {UN}（{rating(U(tp_emb))}）；這是營運面影響最大的一項（token 價格每年不降則降為買進）。",
@@ -205,6 +205,6 @@ obs = [f"<b>評等：{rate}，但全靠倍數。</b>同業比較 {fmt(tp_cmp, 0)
        f"<b>最需要觀察：</b>淨營收留存率（Q3 2026 已降到 {pct(nrr_q3, 0)}）與每客戶訂閱營收，它們決定市場會不會繼續把 HubSpot 當 AI 輸家。"]
 tiles = [("最新收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, "股票薪酬當成本"),
          ("同業比較", fmt(tp_cmp, 0), UN, f"相對倍數 {fmt(relm, 2)}"), ("倍數停在現況", fmt(tp_now, 0), UN, rating(U(tp_now))), ("現行相對倍數", fmt(rel_now2, 2), "倍", "股價營收比 ÷ 同業")]
-foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 stockanalysis.com。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
+foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance 日線（AI 軟體地圖每週換價）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s8", "6 對帳"), ("s9", "7 資料狀態")]
-build(s, "HubSpot（HUBS）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.0", rec=False, navs=navs)
+build(s, "HubSpot（HUBS）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.1", rec=False, navs=navs)

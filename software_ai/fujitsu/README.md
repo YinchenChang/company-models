@@ -1,5 +1,7 @@
 # software_ai/fujitsu/ — 富士通（6702）個股模型 v0.3（原型 L：按人力計價，套用於 Service Solutions）
 
+**同版重建（2026-12-22，版本與目標價不變）：** Tokenomics 快照改 v22.6（採用值相同），補輸入區間與敏感度案例，更正歷史財報數字。
+
 **本版未做事前驗證**（專案負責人 2026-11-16 23:27 指示）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md` C 節與 G、G2、G3 節。
 
 **建置：** `bash software_ai/fujitsu/make_v03.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數）。成品 `dist/20261203_Fujitsu個股模型_v0.3.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
@@ -17,7 +19,7 @@
 | 收支關卡 A／B／C（FY2026–FY2030，¥百萬） | 1,294,356.2／1,152,885.3／858,042.1 | 1,294,356.2／1,152,885.3／858,042.1 |
 <!-- /version-table -->
 
-**命題：** AI 進入按人力計價的 IT 服務後，每單位營收＝AI 新專案增量 − 定價侵蝕 − 推論成本。Service 的 AI 前營收 R0＝交付人力 × 利用率 × 可用工時 × 時薪；AI 後營收＝R0 −（被自動化工時 × 時薪 ×（1−價格保留率））＋ R0 × 新專案占比；推論成本＝被自動化工時 ÷ 任務長度 × 每成功任務成本，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`，任務 5）。變數名稱沿用 `software_ai/unit_economics`（L_util、L_hrs、L_rate、a、r、n、tier），v0.2 改讀 unit_economics／待 AI供應鏈 登錄。Hardware 與 Ubiquitous 為不按人力計價的獨立分部，以年增率預測。
+**命題：** AI 進入按人力計價的 IT 服務後，每單位營收＝AI 新專案增量 − 定價侵蝕 − 推論成本。Service 的 AI 前營收 R0＝交付人力 × 利用率 × 可用工時 × 時薪；AI 後營收＝R0 −（被自動化工時 × 時薪 ×（1−價格保留率））＋ R0 × 新專案占比；推論成本＝被自動化工時 ÷ 任務長度 × 每成功任務成本，只讀 Tokenomics v22.6 快照（`data/tokenomics_snapshot_v22.6.json`，任務 5）。變數名稱沿用 `software_ai/unit_economics`（L_util、L_hrs、L_rate、a、r、n、tier），v0.2 改讀 unit_economics／待 AI供應鏈 登錄。Hardware 與 Ubiquitous 為不按人力計價的獨立分部，以年增率預測。
 
 **結構：** README、In、Q（決算短信歷史與半年度）、Seg、PL、DCF（含收支關卡）、Val、RevDCF、Recon（含整本重算反解）、Sens、Sources。官方報告分部四列（Service Solutions、Hardware Solutions、Ubiquitous Solutions、Elimination/Corporate）；分部營收與分部調整後營業利益合計與合併值差 0。
 
@@ -44,7 +46,7 @@
 - 三層協調（Coord 頁、C0、兩讀數）：不適用：非 Siliconomics 覆蓋。
 - 事前驗證：未做。
 - 分部員工、利用率、計費工時、時薪、token 量與代理任務量：公司不揭露，未找到；時薪由 Service 營收反推（Derived），每任務 token 取 Tokenomics 任務 5（類比）。
-- Blume β 第二來源、債券有效利率、退休金淨負債、稀釋證券明細、歷史營運資金比率、決算後賣方目標價與共識：未找到。
+- Blume β 第二來源、債券有效利率、稀釋證券明細、歷史營運資金比率、決算後賣方目標價與共識：未找到。
 - 本公司歷史相對倍數（G3 第 4 條、G5 第 1 條）：已由共用資料庫取得，只用 PS（PSG 有效點 6 少於 12，參考讀數不進基準）；psg_only 案缺。
 - 股票報酬費用金額：未找到，加回 DCF 讀數無法計算。
 - G3 第 1 條：費用率（毛利率、折舊、資本支出）持平於 LTM，因公司以分部利益率持平加 AI 路徑建模，未發現可用的歷史規模經濟證據；Sens 涵蓋毛利率區間。

@@ -61,6 +61,7 @@ python3 physical_ai/map/check_map.py                          # 全部通過才�
 
 ## 版本
 
+- v0.8.18（2026-12-22）：補上模型原本停在 2026-11-20 的同業與子公司收盤（`tools/physical_px/peer_prices.csv`，12 檔；缺代號時建置直接報錯）。現代汽車 252,014 → 298,387 韓元（起亞、摩比斯與電裝股價更新；上檔 −19.7% → −5.0%，仍中立）；其餘 9 檔的目標價變動都在 0.01% 以內，評等不變。Qualcomm 讀 v0.1.1。
 - v0.8.17（2026-12-22）：Gemini 稽核成立項目修正後的 8 檔模型重讀（Fanuc、安川、Nabtesco、哈默納科、上銀、Symbotic、Tesla、Tesla Robotaxi）。評等都沒有變；安川目標價 2,844 → 3,211 日圓（計入股票與出資金 87.9 十億日圓），上檔 −35.5% → −27.2%。
 - v0.8.12（2026-12-21）：**27 檔實體 AI 個股模型以 2026-12-18 收盤重算**（之前模型現價停在 2026-11-20，只換上檔空間的分母）：各模型新增 `px_inputs.json`（`tools/physical_px/make_px_inputs.py` 掃描產生：現價列、模型內 11-20 日期、引用同業收盤的公式與同業表；匯率屬營運假設不換），以 `tools/physical_px/build_with_px.py` 重建活頁簿、README、sens.json 與 HTML（版本與檔名不變，比照每週換價）。評等改變 2 家：Fanuc 放空 → 中立（目標價 4,197 → 4,857 日圓）、恒立液壓 強力放空 → 放空（53.99 → 57.33 人民幣）；其餘 25 家評等不變（目標價變動較大者：SMC 62,710 → 71,671、Daifuku 4,245 → 4,854、Geek+ 10.18 → 11.83、Mobileye 6.05 → 7.12）。之後由 physical-px 每週重算（`tools/physical_px/rebuild_models.sh`；一檔失敗只隔離該檔）。Symbotic（模型價 12-16）、Unitree（無報價）未接。
 - v0.8.11（2026-12-21）：**Qualcomm 改為跨圖列**：整家公司模型 `qualcomm/` v0.1 建好（主圖 AI 算力地圖 v0.6.85，「運算」次產業），QCOM 列加入 `CROSS`（`build_xlsx.py`、`build_html.py`、`check_map.py`），目標價與收支關卡改讀 AI 算力地圖 data.json；地位列（重要性 2、市場位置 2）不變，依據改為「車用 SoC（FY2026 車用營收 60.04 億美元，SEC 10-K）；整家公司模型在 AI 算力地圖」，地圖歸屬改「跨圖」。公司檔案 `profiles/QCOM.md` 移到 `markets/invest_map/profiles/`（跨圖公司的檔案在 AI 算力地圖）。`data/prices.csv` 加 QCOM（2026-12-18 收盤，之後由 tools/physical_px 每週換價）。Qualcomm 中立（加權目標價 192.67 美元，對 168.85 上檔 +14.1%）；**其他 86 家目標價、上檔空間與評等 0 改變**（data.json 逐家比對 v0.8.10）。

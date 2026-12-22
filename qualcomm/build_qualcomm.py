@@ -1,4 +1,4 @@
-# Qualcomm（QCOM）個股模型 v0.1 建置：把 model_qualcomm.py 的推導量寫成活頁簿（每個計算格都是公式，引用 In 頁具名輸入），
+# Qualcomm（QCOM）個股模型建置：把 model_qualcomm.py 的推導量寫成活頁簿（每個計算格都是公式，引用 In 頁具名輸入），
 # 再由 LibreOffice 重算存檔（make_v01.sh）。同時寫出 expected.json（程式值），check_qualcomm.py 比對「成品值＝程式值」。
 # 用法：python3 qualcomm/build_qualcomm.py raw.xlsx expected.json rowmap.json --sens qualcomm/data/sens_v01.json
 import json, os, re, sys, argparse
@@ -10,7 +10,7 @@ from model_qualcomm import Model, X, w, YF, YA, SC, rating, SUM
 
 ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("expected", nargs="?"); ap.add_argument("rowmap", nargs="?"); ap.add_argument("--sens", required=True)   # expected、rowmap 省略時不寫（ai-semis-build 只需活頁簿）
 A = ap.parse_args()
-VER, VDATE = "v0.1", "2026-12-21"
+VER, VDATE = "v0.1.1", "2026-12-22"
 HERE = os.path.dirname(os.path.abspath(__file__))
 m = Model(); O = m.run(); I, H, S, V = O["I"], O["H"], O["S"], O["V"]
 PXD = next(r["date"] for r in m.rows if r["name"] == "px")   # 現價日（每週換價時為最新收盤日）
@@ -482,7 +482,7 @@ README = [
     "D2（2026-12-21）：車用 FY2027 基準年增由 25% 改為 38%：FY2026 第四季車用 19.90 億美元已年化約 80 億美元，25% 會低於現有出貨速度（論點與數據不符時改假設，不另加關卡）。",
     "D3（2026-12-21）：Comparable 用 non-GAAP EPS（同業共識前瞻 P/E 同口徑）；DCF 用 GAAP 營業利益、股票薪酬不加回（docs/plan/個股DCF標準規格.md 預設）。",
     "D4（2026-12-21）：Apple FY2026 晶片營收 65 億美元為推論（兩大客戶各占 22%、20% 扣 QTL 權利金），公司未揭露，標 [Assumed]，Sens 5.5／7.5。",
-    f"D5（2026-12-21，獨立核對後修正）：β 改用自算產業 β（US 半導體 β_u 1.884，依市值 D/E 重新加槓桿＝{V['beta'].v:.3f}）；rf 改 2026-12-18 美國 10 年期公債 4.98%；WACC {V['wacc'].v * 100:.2f}%、DCF {f2(V['dcf_tp'].v)}、加權目標價 {f2(V['tp'].v)}。同業名單案例的相對倍數調整改用同一份名單。遞延稅資產（FY2026 備抵迴轉 57 億美元）未計入估值橋（同專案其他美股模型），計入約每股 +4–5 美元。細節見 qualcomm/README.md 決策紀錄。",
+    f"D5（2026-12-21，獨立核對後修正）：β 改用自算產業 β（US 半導體 β_u 1.884，依市值 D/E 重新加槓桿＝2.025）；rf 改 2026-12-18 美國 10 年期公債 4.98%；WACC 14.25%、DCF 60.84、加權目標價 192.67（v0.1.0 當時值）。同業名單案例的相對倍數調整改用同一份名單。遞延稅資產（FY2026 備抵迴轉 57 億美元）未計入估值橋（同專案其他美股模型），計入約每股 +4–5 美元。細節見 qualcomm/README.md 決策紀錄。",
     "整合待辦（由主持者整合；本版沒有改共用檔）：見 qualcomm/README.md 最後一節。",
 ]
 for i, t in enumerate(README, 1):

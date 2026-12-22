@@ -1,10 +1,10 @@
 {
  "source": {
-  "file": "20261105_Tokenomics_v22.0.xlsx",
-  "current": "20261105_Tokenomics_v22.0.xlsx",
-  "version": "v22.0",
-  "commit": "79f6b300735444bc0892be8fa2f3c89a478e6e9c",
-  "extractedAt": "2026-11-16",
+  "file": "20261212_Tokenomics_v22.6.xlsx",
+  "current": "20261212_Tokenomics_v22.6.xlsx",
+  "version": "v22.6",
+  "commit": "58468b7d378cb6bc8025199942c5f9bfcb583ebb",
+  "extractedAt": "2026-12-22",
   "repo": "YinchenChang/Tokenomics",
   "recalculated": false,
   "optional": [],
@@ -57,7 +57,7 @@
    "label": "參考請求混合 $/M — OpenAI 有效",
    "unit": "$/M",
    "kind": "single",
-   "values": 8.03555555555555,
+   "values": 6.272,
    "cell": "Interface!C126"
   },
   "IF_FullCost_Luna": {

@@ -1,4 +1,4 @@
-"""實體 AI 地圖每週換價：抓 physical_ai/map/data/prices.csv 每個 Yahoo 代號最近一個交易日的收盤。
+"""實體 AI 地圖每週換價：抓 physical_ai/map/data/prices.csv 與 tools/physical_px/peer_prices.csv 每個 Yahoo 代號最近一個交易日的收盤。
 
 在 GitHub Actions 執行（雲端工作環境連不到 Yahoo）。輸出 tools/physical_px/out/closes.csv（symbol,date,close）。
 未還原股利的日線收盤，取迄日以前最後一筆；抓不到的代號不寫（update_prices.py 會沿用原值並列出，不臆造）。
@@ -16,12 +16,13 @@ import yfinance as yf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PRICES = os.path.join(ROOT, "physical_ai", "map", "data", "prices.csv")
+PEERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "peer_prices.csv")   # 只在模型裡當同業或子公司的代號
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 
 
 def main():
     end = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=22)).date().isoformat()
-    rows = list(csv.DictReader(open(PRICES, encoding="utf-8")))
+    rows = list(csv.DictReader(open(PRICES, encoding="utf-8"))) + list(csv.DictReader(open(PEERS, encoding="utf-8")))
     rows = [r for r in rows if r["source"].startswith("Yahoo")]   # 非 Yahoo 來源（例：宇樹）不抓，update_prices 沿用
     syms = sorted({r["yahoo"] for r in rows})
     since_of = {r["yahoo"]: r["date"] for r in rows}            # 各代號原收盤日；之後的分割要列出

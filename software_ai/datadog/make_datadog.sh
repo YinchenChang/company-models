@@ -10,7 +10,7 @@ VDATE="${VDATE:-20261203}"; VER="${VER:-0.3}"
 OUTNAME="${VDATE}_Datadog個股模型_v${VER}.xlsx"
 SJ="$D/data/sens_v03_20261203.json"
 python3 $D/facts_datadog.py
-if [ -n "${TOKENOMICS_DIR:-}" ]; then python3 tools/tokenomics/import_tokenomics.py --check $D/data/tokenomics_snapshot_v22.0.json --tokenomics "$TOKENOMICS_DIR"; fi
+if [ -n "${TOKENOMICS_DIR:-}" ]; then python3 tools/tokenomics/import_tokenomics.py --check $D/data/tokenomics_snapshot_v22.6.json --tokenomics "$TOKENOMICS_DIR"; fi
 if [ "${SENS:-0}" = "1" ]; then python3 $D/sens_datadog.py "$WD/sens" "$SJ" "${JOBS:-4}"; fi
 ROWMAP="$WD/rowmap.json" python3 $D/build_datadog.py "$WD/raw.xlsx" --sens "$SJ"
 mkdir -p "$WD/out" $D/dist
