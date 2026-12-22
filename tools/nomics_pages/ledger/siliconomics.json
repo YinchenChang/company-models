@@ -954,6 +954,34 @@
  {
   "page": "Siliconomics",
   "fig": "圖1b",
+  "label": "整櫃 CPU 占 NVIDIA 金額 2026",
+  "value": 0.031143863712310618,
+  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "整櫃 CPU 占 NVIDIA 金額 2027",
+  "value": 0.02334471142824973,
+  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "整櫃 CPU 占 NVIDIA 金額 2028",
+  "value": 0.01836603783599868,
+  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
+  "label": "整櫃 CPU 占 NVIDIA 金額 2029",
+  "value": 0.018128839102246563,
+  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1b",
   "label": "NVIDIA 金額占比 2027（其他廠商每顆金額全取高值）",
   "value": 0.7132880236181135,
   "source": "NVIDIA 金額 ÷（NVIDIA 金額＋其他四類基準顆數 × SIF_pa_*_hi）"
