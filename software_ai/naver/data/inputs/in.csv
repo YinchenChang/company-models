@@ -23,7 +23,7 @@ al_R,0.8,倍,Assumed,0.6,1.0,AI 簡報版面擠壓廣告位，無揭露,,AI 回�
 ctr_R,1.3,倍,Interested-party,1.0,1.3,https://www.navercorp.com/api/article/download/07b3b329-bbbe-481c-ac47-b3d0d7fea855（公司稱 +30%，非隨機對照）,,AI 簡報廣告 CTR 相對值,,source
 cpc_R,1.0,倍,Assumed,0.9,1.1,公司稱轉換 3 倍，但價格影響未揭露,,AI 回答查詢的每次點擊價格相對值,,
 rai_A,1.15,倍,Assumed,,,無證據；A＝AI 簡報的廣告變現高於傳統搜尋,,情境 A：AI 回答查詢的每查詢營收相對值 R,,
-rai_B,=E35*E36*E37,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,value
+rai_B,=E37*E38*E39,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,value
 rai_C,0.85,倍,Assumed,,,無證據；C＝AI 回答取代搜尋結果頁而廣告位被壓縮,,情境 C：同上,,
 lam_A,0.0,%,Assumed,,,無證據；Naver 韓國搜尋占有率一年內由 59.26% 升至 81.34%（第三方統計）,,情境 A：FY2032 外部 AI（ChatGPT、Gemini）分流占查詢比例,,
 lam_B,0.03,%,Assumed,,,同上,,情境 B：同上,,
