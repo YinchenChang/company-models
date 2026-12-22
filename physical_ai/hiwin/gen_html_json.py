@@ -3,10 +3,12 @@
 # 台股模型對外不公開目標價（README「網站不公開本檔目標價」）：本頁不引用任何目標價儲存格
 #（Val 每股價值、DCF／Comparable／情境／加權目標價、升降級價格、Sens 加權目標價與 DCF 目標價欄、PRS敏感度 第一表、
 #  Recon 目標價列的模型值與差、README 含目標價的列），只列投資建議、上檔空間與相對基準百分比。建置時以 FORBID 檢查。
-import json, re, sys
+import glob, json, os, re, sys
 import openpyxl
 
-X, OUT = sys.argv[1], sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 不帶參數時讀 dist/ 的現行成品、寫同資料夾的 html.json（每週換價 tools/physical_px/rebuild_models.sh 這樣呼叫）
+X, OUT = sys.argv[1:3] if len(sys.argv) > 2 else (sorted(glob.glob(os.path.join(HERE, "dist", "*.xlsx")))[-1], os.path.join(HERE, "html.json"))
 wb = openpyxl.load_workbook(X, data_only=True)
 V, PL, S, RC, IN, TH, CP, H, RD = (wb[n] for n in ("Val", "PL", "Sens", "Recon", "In", "Thesis", "Comps", "Hist", "README"))
 
@@ -101,7 +103,7 @@ cfg = {
              "tiles": [["上檔空間（加權，持有期間）", v("up", "sp1"), ["估值評等 ", v("rate")]],
                        [["現價（", v("pxd"), " 收盤）"], v("px", "n2"), "Yahoo Finance 日線"],
                        ["收支關卡（情境 B，FY2026–FY2030）", v("gateB", "n0"), ["百萬元，", v("gatej")]]],
-             "note": ["上檔空間 ", v("up", "sp1"), "，落在中立區間，距最近評等級距邊界 ", v("dist", "n1"), " 個百分點；估值主要由工業循環的分部利益率決定，人形子列在 FY2028 分部淨利只占 ",
+             "note": ["上檔空間 ", v("up", "sp1"), "，落在", v("rate"), "區間，距最近評等級距邊界 ", v("dist", "n1"), " 個百分點；估值主要由工業循環的分部利益率決定，人形子列在 FY2028 分部淨利只占 ",
                       v("humsh", "p1"), "。台股模型網站不公開目標價，本頁只列投資建議與上檔空間。"]},
     "sections": [],
 }
@@ -125,7 +127,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
         ["兩者合起來是否支持現價？答：投資建議「", v("rec"), "」，上檔空間 ", v("up", "sp1"), "；", "@README!A6"]]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
-        ["估值落在中立：上檔空間 ", v("up", "sp1"), "，距最近級距邊界 ", v("dist", "n1"), " 個百分點；DCF 貢獻 ", v("a_dcf", "sp1"), "、Comparable 貢獻 ", v("a_cu", "sp1"), "。"],
+        ["估值落在", v("rate"), "：上檔空間 ", v("up", "sp1"), "，距最近級距邊界 ", v("dist", "n1"), " 個百分點；DCF 貢獻 ", v("a_dcf", "sp1"), "、Comparable 貢獻 ", v("a_cu", "sp1"), "。"],
         ["利潤率是最大槓桿：", f"@Sens!A{find(S, '分部利益率 ±2pt（高）', SE0)}", " 時加權目標價相對基準 ", f"@Sens!E{find(S, '分部利益率 ±2pt（高）', SE0)}|sp1",
          "；情境 A 權重全給時 ", f"@Sens!E{find(S, '情境 A 權重 100%', SE0)}|sp1", "、情境 C 全給時 ", f"@Sens!E{find(S, '情境 C 權重 100%', SE0)}|sp1", "。"],
         ["人形命題目前占比小：情境 B 人形子列在 FY2028 分部淨利占 ", v("humsh", "p1"), "；行星滾柱絲杠占 BOM 是本模型最大不確定（兩來源互相矛盾），但對估值影響有限。"],
@@ -161,7 +163,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
         [f"@Val!A{VX[k]}", f"@Val!C{VX[k]}:E{VX[k]}|n0"] for k in ("niLG", "niBS", "niRB", "niOT")] + [
         [f"@In!B{inr['pe_lin']}", f"@In!E{inr['pe_lin']}|n2", "", ""], [f"@In!B{inr['pe_rob']}", f"@In!E{inr['pe_rob']}|n2", "", ""],
         [f"@Val!A{VX['relnow']}", v("relnow", "n2"), "", ""]]},
-    {"type": "table", "collapse": True, "summary": "展開：同業倍數（Comps 頁；部分前瞻本益比依最新收盤等比例換算）", "head": [f"@Comps!{c}4" for c in "ABCDEFGJKP"],
+    {"type": "table", "collapse": True, "summary": "展開：同業倍數（Comps 頁；前瞻本益比都依最新收盤等比例換算）", "head": [f"@Comps!{c}4" for c in "ABCDEFGJKP"],
      "rows": [[f"@Comps!A{r}", f"@Comps!B{r}", f"@Comps!C{r}", f"@Comps!D{r}", f"@Comps!E{r}", f"@Comps!F{r}|n2", f"@Comps!G{r}|n2", f"@Comps!J{r}|n2", f"@Comps!K{r}|tag", f"@Comps!P{r}"]
               for r in cmp_rows + [hw_row]] + [[f"@Comps!A{lin_med}", "", "", "", "", f"@Comps!F{lin_med}|n2", "", "", "", ""], [f"@Comps!A{rob_med}", "", "", "", "", f"@Comps!F{rob_med}|n2", "", "", "", ""]]},
     {"type": "table", "collapse": True, "summary": "展開：上檔空間歸因與評等規則", "head": ["項目", "值"], "rows": [
