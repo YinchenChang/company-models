@@ -6,6 +6,31 @@ C = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"
 GRAY = "#9aa0a6"
 LEDGER = []
 
+# 各頁「本頁最後更新」日期：頁上的數字或文字有任何改動，就把該頁改成當天日期（check.py 檢查它不早於所讀模型的日期）。
+UPDATED = {"Tokenomics": "2026-12-22", "Wattonomics": "2026-12-22", "Siliconomics": "2026-12-22",
+           "Adoptonomics": "2026-12-22", "Robonomics": "2026-12-22"}
+
+
+def model_ver(filename):
+    """從成品檔名 YYYYMMDD_<名稱>_vX.xlsx 取出（版本, 日期 YYYY-MM-DD）。"""
+    import re
+    m = re.match(r"(\d{4})(\d{2})(\d{2})_.*_(v[0-9.]+)\.xlsx$", filename)
+    if not m:
+        raise SystemExit(f"停止：檔名不是 YYYYMMDD_名稱_vX.xlsx 格式：{filename}")
+    return m.group(4), f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+
+
+def meta_line(page_name, models):
+    """頁首的版本與日期列。models＝[(模型名稱, 檔名)]；回傳 HTML。日期也寫進 ledger 供 check.py 比對。"""
+    parts = []
+    for nm, fn in models:
+        v, d = model_ver(fn)
+        LEDGER.append({"page": page_name, "fig": "頁首", "label": f"{nm} 模型版本與日期", "value": f"{v}｜{d}", "source": fn})
+        parts.append(f"{esc(nm)} <b>{v}</b>（{d}）")
+    up = UPDATED[page_name]
+    LEDGER.append({"page": page_name, "fig": "頁首", "label": "本頁最後更新", "value": up, "source": "lib.UPDATED"})
+    return f'模型版本：{"、".join(parts)}<span class="sep">｜</span><span style="white-space:nowrap">本頁最後更新：<b>{up}</b></span>'
+
 
 def reg(page, fig, label, value, source):
     LEDGER.append({"page": page, "fig": fig, "label": label, "value": value, "source": source})
@@ -278,15 +303,15 @@ def tag(t):
     return f'<span class="tg tg-{k}">{esc(t)}</span>'
 
 
-def table(headers, rows, num_from=1):
+def table(headers, rows, num_from=1, text_cols=()):
     o = ['<div class="tw"><table><thead><tr>']
     for j, hd in enumerate(headers):
-        o.append(f'<th class="{"n" if j >= num_from else ""}">{hd}</th>')
+        o.append(f'<th class="{"n" if j >= num_from and j not in text_cols else ""}">{hd}</th>')
     o.append("</tr></thead><tbody>")
     for r in rows:
         o.append("<tr>")
         for j, c in enumerate(r):
-            cls = "n" if j >= num_from and not str(c).startswith("<span") else ""
+            cls = "n" if j >= num_from and j not in text_cols and not str(c).startswith("<span") else ""
             o.append(f'<td class="{cls}">{c if isinstance(c, str) else fmt(c)}</td>')
         o.append("</tr>")
     o.append("</tbody></table></div>")
@@ -307,7 +332,7 @@ CSS = """
 :root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
-header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}header .meta{color:var(--ink2);font-size:14px;margin:-8px 0 14px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:6px;display:inline-block}header .meta .sep{margin:0 6px;color:#c0c4c9}
 .lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
 .lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
@@ -322,7 +347,7 @@ svg{width:100%;height:auto;display:block;overflow:visible}
 .lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
 .fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
-details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}.src.small{font-size:12px;margin-top:2px}h3.sub2{font-size:16px;margin:18px 0 6px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
@@ -339,13 +364,13 @@ tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(
 """
 
 
-def page(title, sub, lead, tiles, cards, foot, navs):
+def page(title, sub, lead, tiles, cards, foot, navs, meta=""):
     tl = "".join(f'<div class="tile"><div class="k">{esc(k)}</div><div class="v">{v} <span class="u">{esc(u)}</span></div><div class="n">{esc(n)}</div></div>' for k, v, u, n in tiles)
     nv = "".join(f'<a href="#{cid}">{esc(t)}</a>' for cid, t in navs)
     ld = "".join(f"<li>{x}</li>" for x in lead)
     return f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><style>{CSS}</style></head><body><div class="wrap">
-<header><h1>{esc(title)}</h1><p class="sub">{sub}</p></header>
+<header><h1>{esc(title)}</h1><p class="sub">{sub}</p>{f'<p class="meta">{meta}</p>' if meta else ""}</header>
 <div class="lead"><h3>先講結論</h3><ol>{ld}</ol></div>
 <div class="tiles">{tl}</div>
 <nav>{nv}</nav>

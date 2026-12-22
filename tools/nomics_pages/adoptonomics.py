@@ -2,7 +2,7 @@
 資料：company-models software_ai/adoptonomics/data/*.csv（底層輸入 CSV；比值由本程式照指標表的算式計算）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
-import csv, re, sys, statistics
+import csv, glob, re, sys, statistics
 from lib import *
 
 P = "Adoptonomics"
@@ -254,7 +254,7 @@ lead = [f"<b>用的人很多</b>：美國成人使用率 {fmt(us_now, 0)}%，日
 tiles = [("美國成人使用率", f"{fmt(us_now, 0)}%", "", f"{IND['C1_PEW']['前值期間']} 年 {fmt(us_prev, 0)}%"), ("AI 輔助工時占比", f"{fmt(hrs[-1], 1)}%", "", "美國全體就業者"), ("AI 營收占比中位數", f"{fmt(med, 1)}%", "", "應用層公司"), ("Google 月 token", f"{fmt(gv[-1], 0)}", "兆", f"兩年 {fmt(gv[-1] / gv[0], 0)} 倍")]
 navs = [("c1", "圖1 觸及"), ("c2", "圖2 工時"), ("c3", "圖3 AI營收"), ("c4", "圖4 用量"), ("c5", "圖5 留存率"), ("t1", "表1 主指標"), ("t2", "表2 速度"), ("t3", "表3 籃子"), ("t4", "表4 替代風險"), ("t5", "表5 IT服務")]
 foot = "資料：software_ai/adoptonomics/data/ 的輸入 CSV（indicators、timeseries、ai_rev_basket、velocity、subst_nrr、subst_risk、subst_it、bridge_inputs）。本頁所有數字由程式自 CSV 讀出或依登錄算式計算，未手寫。"
-out = page("Adoptonomics｜AI 在軟體端：用了多少、付了多少、誰被替代", "需求層（軟體與網路服務）。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs)
+out = page("Adoptonomics｜AI 在軟體端：用了多少、付了多少、誰被替代", "需求層（軟體與網路服務）。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs, meta_line(P, [("Adoptonomics", os.path.basename(sorted(glob.glob(os.path.join(ROOT, "software_ai/adoptonomics/dist/*_Adoptonomics_v*.xlsx")))[-1]))]))
 open(sys.argv[1], "w").write(out)
 write_ledger(sys.argv[2])
 print("ok", len(LEDGER))
