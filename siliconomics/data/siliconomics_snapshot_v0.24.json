@@ -2,7 +2,7 @@
  "source": {
   "file": "20261218_Siliconomics_v0.24.xlsx",
   "version": "v0.24",
-  "sha256": "2d8ac70347e81b426cf456f2daaf51ff3b8065b7af7a6d413d73db8392201ddc",
+  "sha256": "96d8fb0c6c1c4b970663c1c130eca0b54004c5192c9efc31b2f0eb8d6305a96a",
   "note": "Siliconomics 快照；下游只讀本檔。SGOV_Errors 須為 0"
  },
  "scen": [
