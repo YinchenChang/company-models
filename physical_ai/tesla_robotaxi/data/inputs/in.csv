@@ -14,7 +14,7 @@ mi_day,80600,英里/日,Interested-party,,,Basenor 轉述 Sawyer Merritt（2026-
 mi_ytd,3100000,英里,Interested-party,,,Not a Tesla App，Tesla Robotaxi 里程與安全報告（資料 2026-01-22～10-18）https://notateslaapp.com/news/4860/tesla-names-next-robotaxi-cities-shares-miles-driven-safety-data,,Tesla 無人里程累計（2026-01-22～10-18，不含 Bay Area）,Tesla 自揭安全報告；有推升估值誘因,source
 fleet26,1500,台,Assumed,1100,2000,"德州 TxDMV 名錄 1,302 台（2026-11-11）＋ Bay Area 約 100–170 台（Obi 抽樣期 156 台）",,Tesla Robotaxi 車隊（2026 年底，含 Bay Area 有安全員）,"名錄＝已登記，不等於在營運；基準 1,500 高於兩者相加的上限約 1,472，含 11-11 至年底的增車，屬 Assumed；低／高亦為 Assumed",
 p26,1.8,US$/英里,Derived,1.4,2.1,Austin 3＋1.40×英里（5 英里＝2.00）、Cybercab 單趟 1.41、Bay Area 1.99/公里＝3.20/英里（有安全員）,,Tesla 2026 實收每英里價格（混合）,推算；混合權重 Assumed,
-tl_end,6.0,英里/趟,Assumed,4.11,7.1,線 1a M_TRIP_MI 6.0（4.5–7.1）；Obi 灣區 Tesla 每趟 4.1 英里,,Tesla 每趟付費英里 2035（2026 讀線 Obi 實測 tl0，線性收斂至此值）,對帳 2 判斷題 2 預設丙（收斂至全美叫車平均）；低＝乙（維持 4.11）；高＝線上緣 7.1,
+tl_end,6.0,英里/趟,Assumed,2.55,7.1,線 1a M_TRIP_MI 6.0（4.5–7.1）；Obi 灣區 Tesla 每趟 2.55 英里（4.11 公里）,,Tesla 每趟付費英里 2035（2026 讀線 Obi 實測 tl0，線性收斂至此值）,對帳 2 判斷題 2 預設丙（收斂至全美叫車平均）；低＝乙（維持 2.55）；高＝線上緣 7.1,
 take,0.3,比例,Assumed,0.25,0.5,原檔（先前研究假設）2035 情境 75%（Tesla）／25%（車主）作上緣對照,,車主車輛里程的 Tesla 抽成,區間,
 tsla_opx_tgt,0.3,US$/英里,Interested-party,,,Not a Tesla App，Tesla Q3 2026 法說摘要（2026-10-22）https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,,Tesla 法說每英里營運成本目標（對照）,只作對照，不進模型；v0.2 營運成本讀線（見第 8 節），是否含折舊未明，有推升估值誘因,source
 veh27,32000,US$/台,Assumed,28000,38000,"Cybercab 個人版售價 29,990（法說後媒體）、Musk「低於 3 萬」為 Interested-party",,單車取得成本 2027（Cybercab 與 Model Y 混合）,區間,

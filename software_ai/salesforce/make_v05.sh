@@ -1,18 +1,18 @@
 #!/bin/bash
-# Salesforce 個股模型 v0.4：影響拆解（整本重算）→ 建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/salesforce/make_v04.sh            # 沿用已提交的敏感度與反解
-#   SENS=1 bash software_ai/salesforce/make_v04.sh     # 改了輸入或公式後重跑敏感度與反解
+# Salesforce 個股模型 v0.5：影響拆解（整本重算）→ 建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/salesforce/make_v05.sh            # 沿用已提交的敏感度與反解
+#   SENS=1 bash software_ai/salesforce/make_v05.sh     # 改了輸入或公式後重跑敏感度與反解
 # 影響拆解（data/impact_v04.json）每次都重跑（約 8 次整本重算），README 頁與資料夾 README.md 的拆解表由它產生；
 # build_salesforce.py 的環境變數 G15_STEPS 為分組開關（預設全開＝v0.4；設為空字串＝以 v0.3 的輸入重建，用來確認回復方式）。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" software_ai/salesforce/dist
 export LO_PROFILE="${LO_PROFILE:-$WD/lo}"   # LibreOffice 設定檔路徑（多代理同時建置時各用各的）
-S=software_ai/salesforce/data/sens_v04_20261203.json; K=software_ai/salesforce/data/kreq_v04.json; IMP=software_ai/salesforce/data/impact_v04.json
-OUT=software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx
+S=software_ai/salesforce/data/sens_v05_20261222.json; K=software_ai/salesforce/data/kreq_v05.json; IMP=software_ai/salesforce/data/impact_v04.json
+OUT=software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx
 V03=software_ai/salesforce/dist/_待刪除/20261203_Salesforce個股模型_v0.3.xlsx
-# 每週換價（WEEKLY_PX=1）時不重跑：影響拆解是 v0.4 建置當時（2026-12-02 市場輸入）的紀錄，沿用已提交的 json
-[ "${WEEKLY_PX:-0}" = 1 ] || python3 software_ai/salesforce/impact_v04.py "$WD/impact" "$IMP" "$V03"
+# v0.5 起預設不重跑（IMPACT=1 才跑；輸入已改用 Q3 10-Q，不能再重現 v0.3）：影響拆解是 v0.4 建置當時（2026-12-02 市場輸入）的紀錄，沿用已提交的 json
+[ "${IMPACT:-0}" = 0 ] || python3 software_ai/salesforce/impact_v04.py "$WD/impact" "$IMP" "$V03"
 python3 - "$IMP" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -29,7 +29,7 @@ LC_ALL=C.UTF-8 soffice -env:UserInstallation=file://$LO_PROFILE --headless --cal
 cp "$WD/out/raw.xlsx" "$OUT"
 python3 tools/model_governance/excel_names.py --fix "$OUT"   # G11-8：最後一次重算存檔後修具名範圍
 # 每週換價（WEEKLY_PX=1）時略過：影響拆解停在 v0.4 建置當時的市場輸入，換價後成品的數字本來就不會等於它的最後一步
-[ "${WEEKLY_PX:-0}" = 1 ] || python3 - "$OUT" "$IMP" "$WD/rowmap.json" <<'PY'
+[ "${IMPACT:-0}" = 0 ] || python3 - "$OUT" "$IMP" "$WD/rowmap.json" <<'PY'
 import json, sys, openpyxl
 out, imp, rm = sys.argv[1:4]
 VR = json.load(open(rm, encoding="utf-8"))["VR"]; V = openpyxl.load_workbook(out, data_only=True)["Val"]
