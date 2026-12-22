@@ -505,7 +505,7 @@
     {
      "type": "table",
      "collapse": true,
-     "summary": "展開：同業倍數（Comps 頁；部分前瞻本益比依最新收盤等比例換算）",
+     "summary": "展開：同業倍數（Comps 頁；前瞻本益比都依最新收盤等比例換算）",
      "head": [
       "@Comps!A4",
       "@Comps!B4",
