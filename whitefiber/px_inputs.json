@@ -1,0 +1,228 @@
+{
+ "folder": "whitefiber",
+ "own_symbol": "WYFI",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 pre.xlsx → post.xlsx（px1120）並以現行成品驗證；CRWV、NBIS、ORCL 與說明列 2026-12-22 補列",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B149",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRWV"
+  },
+  {
+   "sheet": "In",
+   "cell": "B156",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NBIS"
+  },
+  {
+   "sheet": "In",
+   "cell": "B162",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "IREN"
+  },
+  {
+   "sheet": "In",
+   "cell": "B168",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ORCL"
+  },
+  {
+   "sheet": "In",
+   "cell": "B179",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "DLR"
+  },
+  {
+   "sheet": "In",
+   "cell": "B181",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "EQIX"
+  },
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "WYFI"
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "datefn",
+   "symbol": "WYFI",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "E179",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "DLR",
+     "text": "162.46",
+     "anchor_close": 162.460007
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E181",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "EQIX",
+     "text": "968.22",
+     "anchor_close": 968.219971
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E162",
+   "kind": "value",
+   "symbol": "IREN",
+   "anchor": 11.82,
+   "anchor_close": 11.82
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "WYFI",
+   "anchor": 6.35,
+   "anchor_close": 6.35
+  },
+  {
+   "sheet": "Val",
+   "cell": "A54",
+   "kind": "date",
+   "anchor": "11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E38",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E39",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E40",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E41",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E45",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E50",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E51",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "E149",
+   "kind": "value",
+   "symbol": "CRWV",
+   "anchor": 39.51,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "E156",
+   "kind": "value",
+   "symbol": "NBIS",
+   "anchor": 81.31,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "In",
+   "cell": "E168",
+   "kind": "value",
+   "symbol": "ORCL",
+   "anchor": 101.19,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "WYFI",
+   "anchor": 6.35,
+   "anchor_close": 6.35
+  },
+  {
+   "sheet": "In",
+   "cell": "H149",
+   "kind": "note",
+   "symbol": "CRWV",
+   "anchor": 39.509998,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "H156",
+   "kind": "note",
+   "symbol": "NBIS",
+   "anchor": 81.309998,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "In",
+   "cell": "H162",
+   "kind": "note",
+   "symbol": "IREN",
+   "anchor": 11.82,
+   "anchor_close": 11.82
+  },
+  {
+   "sheet": "In",
+   "cell": "H168",
+   "kind": "note",
+   "symbol": "ORCL",
+   "anchor": 101.190002,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "Val",
+   "cell": "A36",
+   "kind": "date",
+   "anchor": "11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A42",
+   "kind": "date",
+   "anchor": "11-20"
+  }
+ ]
+}

@@ -68,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A physical_ai
+          git add -A physical_ai tools/physical_px/peer_prices.csv
           git commit -m "實體 AI 地圖每週換價：收盤 $(grep -o 'CLOSE_DATE = "[^"]*"' physical_ai/map/build_html.py | cut -d'"' -f2)（tools/physical_px）"
           # 淺層 checkout 要加深歷史，rebase 才找得到共同祖先（同 weekly-px S01-729-03）
           ok=no

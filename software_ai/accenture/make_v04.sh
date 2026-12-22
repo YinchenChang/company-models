@@ -1,14 +1,14 @@
 #!/bin/bash
-# Accenture 個股模型 v0.4：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/accenture/make_v04.sh            # 沿用已提交的 data/sens_v04_20261219.json 與 data/rev_solve_v04.json
+# Accenture 個股模型 v0.4.1：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/accenture/make_v04.sh            # 沿用已提交的 data/sens_v041_20261222.json 與 data/rev_solve_v041.json
 #   SENS=1 bash software_ai/accenture/make_v04.sh     # 改了輸入或公式後重跑敏感度與反解（約 70 次整本重算）
 #   WD=/tmp/g14/accenture/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 F=software_ai/accenture
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
-S=$F/data/sens_v04_20261219.json; RV=$F/data/rev_solve_v04.json
-OUT=$F/dist/20261219_Accenture個股模型_v0.4.xlsx
+S=$F/data/sens_v041_20261222.json; RV=$F/data/rev_solve_v041.json
+OUT=$F/dist/20261222_Accenture個股模型_v0.4.1.xlsx
 python3 $F/build_accenture.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then python3 $F/sens_accenture.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "$RV" "${JOBS:-4}"; fi
 python3 $F/build_accenture.py "$WD/raw.xlsx" --rowmap "$WD/rowmap.json" --sens "$S" --rev "$RV"

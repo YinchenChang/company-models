@@ -1,16 +1,16 @@
 #!/bin/bash
-# LY 個股模型 v0.3：建置 → LibreOffice 重算 → 核對 → HTML。市場輸入（現價、匯率、rf、同業 P/S、相對倍數）由建置程式讀 software_ai/data/ 的共用檔。
-#   bash software_ai/lycorp/make_lycorp.sh              # 沿用 data/sens_v03_20261203.json
+# LY 個股模型 v0.3.1：建置 → LibreOffice 重算 → 核對 → HTML。市場輸入（現價、匯率、rf、同業 P/S、相對倍數）由建置程式讀 software_ai/data/ 的共用檔。
+#   bash software_ai/lycorp/make_lycorp.sh              # 沿用 data/sens_v031_20261222.json
 #   SENS=1 bash software_ai/lycorp/make_lycorp.sh       # 重跑敏感度（整本重算約 90 次；JOBS 預設 1）
 #   WD=/tmp/g14/lycorp/wd bash ...                      # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-VDATE="${VDATE:-20261203}"; VER="${VER:-0.3}"
+VDATE="${VDATE:-20261222}"; VER="${VER:-0.3.1}"
 OUTNAME="${VDATE}_LY個股模型_v${VER}.xlsx"
 SJ="software_ai/lycorp/data/sens_v${VER//./}_${VDATE}.json"
 export LO_PROFILE="$WD/lo"
-python3 tools/tokenomics/import_tokenomics.py --check software_ai/lycorp/data/tokenomics_snapshot_v22.0.json
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/lycorp/data/tokenomics_snapshot_v22.6.json
 if [ "${SENS:-0}" = "1" ]; then python3 software_ai/lycorp/sens_lycorp.py "$WD/sens" "$SJ" "${JOBS:-1}"; fi
 ROWMAP="$WD/rowmap.json" python3 software_ai/lycorp/build_lycorp.py "$WD/raw.xlsx" --sens "$SJ"
 mkdir -p "$WD/out" software_ai/lycorp/dist

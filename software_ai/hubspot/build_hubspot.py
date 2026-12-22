@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HubSpot（HUBS）個股模型 v0.3 建置腳本（AI 軟體應用 Project；原型 S：按席位計價，AI 代理按任務計價）。
+"""HubSpot（HUBS）個股模型 v0.3.1 建置腳本（AI 軟體應用 Project；原型 S：按席位計價，AI 代理按任務計價）。
 
 用法（由 make_v03.sh 呼叫；敏感度與反解由 敏感度程式 呼叫本檔）：
   python3 build_hubspot.py <輸出 raw.xlsx> [--sens data/sens_v01.json] [--kreq data/kreq_v01.json] [--set 鍵=值 ...]
@@ -21,9 +21,9 @@ from hs_inputs import D, HCOLS, HIST, HLAB, HSUF, INP, SCN_ROWS, SEC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-VERSION = "v0.3"
-BUILD_DATE = "2026-12-03"
-FILE_DATE = "20261203"
+VERSION = "v0.3.1"
+BUILD_DATE = "2026-12-22"
+FILE_DATE = "20261222"
 YEARS = list(range(2023, 2033))
 YC = {y: L_(3 + i) for i, y in enumerate(YEARS)}          # C..L；FY2026E＝F
 FC = list(range(2027, 2033))
@@ -497,7 +497,7 @@ def build(out, ov=None, sens=None, kreq=None):
               "int": "稅後其他收入（現金收益）", "fcf": "自由現金流（現金口徑近似）＝FCFF＋非現金 SBC＋稅後其他收入", "bb": "回購", "cash": "年末現金與投資",
               "t": "折現時點（自評價日，年；期中）", "cf": "DCF 現金流（FY2026 欄＝Q4 2026 單季）", "df": "折現因子", "pv": "現值",
               "spv": "明確期現值合計", "n33": "FY2032 NOPAT × (1＋g)（即 FY2033 NOPAT）", "tv": "終值", "tvdf": "終值折現因子", "tvpv": "終值現值", "ev": "企業價值 EV",
-              "nc": "＋淨現金（現金與投資 − 債務）", "eq": "股權價值", "shv": "評價股數（百萬股；含 RSU 扣預期沒收與選擇權）", "ps0": "每股價值（評價日，US$）",
+              "nc": "＋淨現金與策略投資（現金與投資 ＋ 策略投資 − 債務）", "eq": "股權價值", "shv": "評價股數（百萬股；含 RSU 扣預期沒收與選擇權）", "ps0": "每股價值（評價日，US$）",
               "ps1": "每股價值（目標時點，US$）", "tvsh": "終值占 EV", "gate": "收支關卡：FY2026–FY2030 自由現金流減股利合計（US$M）", "mincash": "預測期最低年末現金與投資（US$M）",
               "sbcpv": "對照：SBC 稅後現值（含終值；每股，US$，目標時點）"}
         for k, lab in cl.items():
@@ -542,7 +542,7 @@ def build(out, ov=None, sens=None, kreq=None):
         f_(cf, X("tvdf"), "=1/(1+wacc)^((DATE(2026,12,31)-val_date)/365+6)", "0.0000")
         f_(cf, X("tvpv"), f"={X('tv')}*{X('tvdf')}", "#,##0.0")
         f_(cf, X("ev"), f"={X('spv')}+{X('tvpv')}", "#,##0.0")
-        f_(cf, X("nc"), "=cash_0-debt_0", "#,##0.0")
+        f_(cf, X("nc"), "=cash_0+inv_st-debt_0", "#,##0.0")
         f_(cf, X("eq"), f"={X('ev')}+{X('nc')}", "#,##0.0")
         f_(cf, X("shv"), "=sh_val", "0.000")
         f_(cf, X("ps0"), f"={X('eq')}/{X('shv')}", "0.00")
@@ -681,7 +681,7 @@ def build(out, ov=None, sens=None, kreq=None):
     f_(V, f"A{d0}", "DCF 彙總（三情境）", bold=True)
     for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"], 1):
         f_(V, f"{L_(j)}{d0 + 1}", h, bold=True, fill=HDR)
-    dsum = {"spv": ("明確期現值合計（US$M）", "#,##0"), "tvpv": ("終值現值（US$M）", "#,##0"), "ev": ("企業價值 EV（US$M）", "#,##0"), "nc": ("淨現金（US$M）", "#,##0"),
+    dsum = {"spv": ("明確期現值合計（US$M）", "#,##0"), "tvpv": ("終值現值（US$M）", "#,##0"), "ev": ("企業價值 EV（US$M）", "#,##0"), "nc": ("淨現金與策略投資（US$M）", "#,##0"),
             "eq": ("股權價值（US$M）", "#,##0"), "shv": ("評價股數（百萬股）", "0.000"), "ps0": ("每股價值：評價日（US$）", "0.00"), "ps1": ("每股價值：目標時點（US$）", "0.00"),
             "tvsh": ("終值占 EV", "0.0%")}
     for i, k in enumerate(dsum_keys):
@@ -784,7 +784,7 @@ def revdcf(wb, RV, VR, vw):
     kv("px", "現價（美元）", "=px", "0.00")
     kv("v0", "支持現價所需的評價日每股價值（美元）", "=px/(1+ke)^t_tgt", "0.00", "＝現價 ÷（1＋股權成本）^目標時點年數")
     kv("sh", "評價股數（百萬股）", "=sh_val", "0.000")
-    kv("oth", "淨現金（US$M）", "=cash_0-debt_0", "#,##0.0")
+    kv("oth", "淨現金與策略投資（US$M）", "=cash_0+inv_st-debt_0", "#,##0.0")
     kv("evr", "支持現價所需的企業價值 EV（US$M）", f"=B{A['v0']}*B{A['sh']}-B{A['oth']}", "#,##0.0")
     kv("ev", "模型企業價值 EV（情境 B）", f"=CF!C{CBB['ev']}", "#,##0.0")
     kv("evx", "現價所需 EV 為模型的倍數", f"=B{A['evr']}/B{A['ev']}", "0.00")
@@ -1020,7 +1020,7 @@ def recon(wb, RC, VR, kreq, keyrow):
 def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     TBB, PBB = TB["B"], PB["B"]
     f_(RD, "A1", tf(f"HubSpot（HUBS）個股模型 {VERSION}｜build_id {build_id}｜資料截止日 ", ("data_date", "yyyy-mm-dd"), f"｜成品日 {BUILD_DATE}｜股價基準日 ", ("px_date", "yyyy-mm-dd"), "｜評價日 ", ("val_date", "yyyy-mm-dd"), "｜本版未做先驗"))
-    f_(RD, "A2", tf(f"{VERSION} 要點（工作單 G14 全批更新；預測驅動與公式不變，只換市場輸入與口徑量測）：（1）現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "；v0.2.2 為 217.25，2026-11-13）、rf ", ("rf", "0.00%"), "（v0.2.2 為 5.10%）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家；v0.2.2 為 4.95）一律讀共用資料檔（來源見 In 頁與 Sources 頁）；相對倍數係數 ", ("rel_mult", "0.00"), f"（方法 {HI.RM_METHOD[:2]}；HubSpot 數值與 v0.2.2 相同）。（2）終值折現年數量測：", ("((DATE(2026,12,31)-val_date)/365+6)", "0.000"), " 年＝評價日到最後一個預測年度（FY2032）年底，與共用 DCF 工具同慣例（永續價值為最後一年年底價值、明確期各年期中折現），故不修改。（3）財報實績：截至 2026-12-02 無新季度實績（最近實績季為 Q3 2026，2026-09-30；Q4 2026 預計 2027-02 公布），Hist、TTM、資產負債表、公司指引不變。（4）2026-10-06 重組費用 US$M ", ("restr_q4", "0"), "（8-K，Verified）、2026-11-12 執行長與財務長異動的處理沿用 v0.2.2。（5）加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "（v0.2.2 為 289.86）、DCF ", (f"Val!B{VR['tpdcf']}", "0.00"), "（v0.2.2 為 90.69）、Comparable ", (f"Val!B{VR['tpcomp']}", "0.00"), "（v0.2.2 為 489.03）；拆解與評等邊界見資料夾 README.md 與 Val 頁。"))
+    f_(RD, "A2", tf(f"{VERSION}（2026 年 12 月 22 日）：淨現金加計策略投資 148.4 百萬美元（帳面）；歷史頁補 10-Q 的前九個月與 Q3 損益、更正前九個月 EPS；選擇權履約價補 10-K 值。v0.3 要點（工作單 G14 全批更新；預測驅動與公式不變，只換市場輸入與口徑量測）：（1）現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "；v0.2.2 為 217.25，2026-11-13）、rf ", ("rf", "0.00%"), "（v0.2.2 為 5.10%）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家；v0.2.2 為 4.95）一律讀共用資料檔（來源見 In 頁與 Sources 頁）；相對倍數係數 ", ("rel_mult", "0.00"), f"（方法 {HI.RM_METHOD[:2]}；HubSpot 數值與 v0.2.2 相同）。（2）終值折現年數量測：", ("((DATE(2026,12,31)-val_date)/365+6)", "0.000"), " 年＝評價日到最後一個預測年度（FY2032）年底，與共用 DCF 工具同慣例（永續價值為最後一年年底價值、明確期各年期中折現），故不修改。（3）財報實績：截至 2026-12-02 無新季度實績（最近實績季為 Q3 2026，2026-09-30；Q4 2026 預計 2027-02 公布），Hist、TTM、資產負債表、公司指引不變。（4）2026-10-06 重組費用 US$M ", ("restr_q4", "0"), "（8-K，Verified）、2026-11-12 執行長與財務長異動的處理沿用 v0.2.2。（5）加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "（v0.2.2 為 289.86）、DCF ", (f"Val!B{VR['tpdcf']}", "0.00"), "（v0.2.2 為 90.69）、Comparable ", (f"Val!B{VR['tpcomp']}", "0.00"), "（v0.2.2 為 489.03）；拆解與評等邊界見資料夾 README.md 與 Val 頁。"))
     f_(RD, "A3", tf("命題：AI 進入 CRM 後，HubSpot 的價值被重新分配：按任務計價的 AI 代理（Customer Agent 每次解決 0.50 美元）是增量，但席位被取代是侵蝕。情境 B 下 FY2032 AI 淨效果 US$M ", (f"Thesis!L{TB['B']['net']}", "#,##0"),
                     "（按任務營收 ", (f"Thesis!L{TB['B']['aiRev']}", "#,##0"), " − 席位取代損失 ", (f"Thesis!L{TB['B']['loss']}", "#,##0"), " − 增量推論成本 ", (f"Thesis!L{TB['B']['inc']}", "#,##0"), "）。"))
     f_(RD, "A4", tf("核心問題：FY2032 的 AI 淨效果在情境 A／B／C 各為 US$M ", (f"Thesis!L{TB['A']['net']}", "#,##0"), "／", (f"Thesis!L{TB['B']['net']}", "#,##0"), "／", (f"Thesis!L{TB['C']['net']}", "#,##0"),
@@ -1049,7 +1049,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
         for j, v in enumerate(rw):
             f_(RD, f"{L_(j + 1)}{12 + i}", v)
     f_(RD, "A20", "版本要點", bold=True)
-    f_(RD, "A21", "版本沿革：v0.1 → v0.2：rel_mult 1.00 → geo_base；rf 5.15% → 5.10%；新增股票薪酬加回對照。v0.2.1：同業 P/S 改現價日。v0.2.2：文字與財報後事件查證。v0.3（本版，工作單 G14）：市場輸入換到 " + HI.PXC["date"] + "（現價、rf、同業 P/S 改讀資料檔）、終值折現年數量測（不改）、Val 頁新增各情境加權目標價列；數值皆為本版輸入的函數。")
+    f_(RD, "A21", "版本沿革：v0.3.1（2026 年 12 月 22 日）：淨現金加計策略投資 148.4（帳面，DCF 標準規格第 3a 節）、前九個月 EPS 更正為 3.12、選擇權履約價補 10-K 值。更早：v0.1 → v0.2：rel_mult 1.00 → geo_base；rf 5.15% → 5.10%；新增股票薪酬加回對照。v0.2.1：同業 P/S 改現價日。v0.2.2：文字與財報後事件查證。v0.3（本版，工作單 G14）：市場輸入換到 " + HI.PXC["date"] + "（現價、rf、同業 P/S 改讀資料檔）、終值折現年數量測（不改）、Val 頁新增各情境加權目標價列；數值皆為本版輸入的函數。")
     f_(RD, "A22", "官方分部：單一應報導分部；營收線訂閱、專業服務與其他；對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
     f_(RD, "A23", "推論成本讀 Tokenomics v22.0 快照（data/tokenomics_snapshot_v22.0.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/research_hubspot.md、facts_hubspot.csv、segments.json。")
@@ -1081,7 +1081,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A49", "未做先驗：本版未套用任何先驗（依工作單先跳過）；公開 repo，內容只含公司與市場事實。")
     f_(RD, "A50", "不適用：算力 MW、Tokenomics 自用 AI 讀法 2、Wattonomics（HubSpot 不自建算力，推論成本向模型商購買）。")
     f_(RD, "A51", "不適用：三層協調（Coord 頁、C0、兩讀數）：非 Siliconomics 覆蓋。")
-    f_(RD, "A52", "未做：現金稅率橋（原則第 10 節第 40 條）；事件型尾端 Sens；選擇權庫藏股法（履約價未找到）與期末未歸屬 RSU（用 Q3 反稀釋加權代理）；每任務 token 公司揭露（未找到，以 Tokenomics 類比）。")
+    f_(RD, "A52", "未做：現金稅率橋（原則第 10 節第 40 條）；事件型尾端 Sens；期末未歸屬 RSU（用 Q3 反稀釋加權代理）；每任務 token 公司揭露（未找到，以 Tokenomics 類比）。")
     f_(RD, "A53", "後續待辦：改讀 software_ai/unit_economics 的 S 原型；補 seats-and-credits 揭露；以 10-K 核對 FY2021–FY2022 欄位；Q4 2026 財報（預計 2027-02）滾入。")
     f_(RD, "A54", "工作單 G2 十條落實：見 data/research_hubspot.md 末節與 README.md。")
     f_(RD, "A57", tf("相對倍數與口徑（G5.1、G6）：係數 ", ("rel_mult", "0.00"), "（幾何平均基準；P/S 單讀數 ", ("rm_ps", "0.00"), "、PSG 單讀數 ", ("rm_psg", "0.00"), f"，兩讀數相差 {HI.RM['divergence']:.1%}，{'超過' if HI.RM['divergence_gt_30pct'] else '未超過'} 30%，不需寫分歧原因；HUBS 成長對同業成長比 {HI.RM['growth_ratio']['value']:.2f}）。Comparable 主腿改為 P/S 口徑：同業中位 P/S ", ("ps_peer", "0.00"), f"（價格日 {HI.PPD}；逾期 {HI.PP['n_stale']} 家，最舊 ", ("ps_peer_date", "yyyy-mm-dd"), "）× 係數 × 目標時點 TTM 營收 ÷ 稀釋股數，與 P/S／PSG 相對值同口徑；前瞻 P/E 法只作對照列（係數 1.00 與現行相對值兩讀數），不進加權目標價。HUBS 現價日 P/S 相對值 ", (f"Val!B{VR['perel']}", "0.00"), "，低於係數：主腿隱含倍數相對同業回升；Sens 另有同業 P/S 取資料庫最近一季中位（v0.2 的值）對照案，以及 P/S 單讀數、PSG 單讀數、歷史低、歷史高四案。"))

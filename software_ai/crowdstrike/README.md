@@ -1,16 +1,16 @@
-# software_ai/crowdstrike/ — CrowdStrike（CRWD）個股模型 v0.3（原型 P：按防護範圍計價）
+# software_ai/crowdstrike/ — CrowdStrike（CRWD）個股模型 v0.3.1（原型 P：按防護範圍計價）
 
 **本版未做先驗**（專案負責人 2026-11-16 23:27 指示）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md` F、G、G2、G3、G5、G6、G7、G8、G9 節；G13 見 `software_ai/docs/workorders/20261202_G13_延伸期股票薪酬收斂.md`；本版（v0.3）依 `software_ai/docs/workorders/20261203_G14_12月全批更新.md`。公開 repo：只含公司與市場事實，無任何個人情境。
 
 **建置：** 一鍵：`bash software_ai/crowdstrike/make_crowdstrike.sh`（`SENS=1` 重跑敏感度、反解與影響拆解；含全部核對與「HTML 無外部網址」檢查）。多個建置同時跑時先 `export LO_PROFILE=/tmp/<專屬資料夾>/lo TMPDIR=/tmp/<專屬資料夾>/tmp`（`build_crowdstrike.py` 的重算讀 `LO_PROFILE`）。市場輸入（現價、rf、同業 P/S、相對倍數）建置時讀 `software_ai/data/` 的共用資料檔（`px.py`、`peer_ps_<日期>_crowdstrike.json`、`crowdstrike.json`），之後換價只換資料檔、不改本資料夾程式。分步：
-1. `python3 software_ai/crowdstrike/build_crowdstrike.py`（全部活公式；含整本重算敏感度，約 2 分鐘；`--quick` 沿用 `data/sens_v01.json`；`--reverse` 重算 `data/reverse_v01.json` 整本重算反解）。成品 `dist/20261203_CrowdStrike個股模型_v0.3.xlsx`（LibreOffice 重算後存檔）。
+1. `python3 software_ai/crowdstrike/build_crowdstrike.py`（全部活公式；含整本重算敏感度，約 2 分鐘；`--quick` 沿用 `data/sens_v01.json`；`--reverse` 重算 `data/reverse_v01.json` 整本重算反解）。成品 `dist/20261222_CrowdStrike個股模型_v0.3.1.xlsx`（LibreOffice 重算後存檔）。
 2. `python3 software_ai/crowdstrike/gen_html_json.py <xlsx> <layout.json> software_ai/crowdstrike/html.json`（layout.json 由步驟 1 寫到暫存目錄）。
-3. `python3 tools/company_html/build_company_html.py software_ai/crowdstrike` → `dist/…_v0.3.html`。
+3. `python3 tools/company_html/build_company_html.py software_ai/crowdstrike` → `dist/…_v0.3.1.html`。
 4. `python3 software_ai/crowdstrike/impact_v03.py`（影響拆解；每步整本重算；讀 `dist/_待刪除/` 內的前一版成品，寫 `data/impact_v03.json`，成品 Recon 頁 44 列起引用）。
 
 投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
-**命題：** ARR＝受保護單位 × 每單位模組數 × 每模組年費；AI 代理（非人類身分）另計單位與價格保留率；AI 淨效果＝增量營收 − 定價侵蝕 − 增量推論成本。推論成本＝任務數 × 每任務 token × 市場價，只讀 Tokenomics v22.0 快照（`data/tk_snapshot_v22.0.json`），基期推論成本已含在實績毛利，只扣增量。三情境 A／B／C 在 AI 淨效果上分化：AI 代理單位數與價格保留率、每模組年費變動、任務數。
+**命題：** ARR＝受保護單位 × 每單位模組數 × 每模組年費；AI 代理（非人類身分）另計單位與價格保留率；AI 淨效果＝增量營收 − 定價侵蝕 − 增量推論成本。推論成本＝任務數 × 每任務 token × 市場價，只讀 Tokenomics v22.6 快照（`data/tk_snapshot_v22.6.json`），基期推論成本已含在實績毛利，只扣增量。三情境 A／B／C 在 AI 淨效果上分化：AI 代理單位數與價格保留率、每模組年費變動、任務數。
 
 ## 版本
 | 版本 | 日期 | 變更 |
@@ -23,6 +23,7 @@
 | v0.2.2 | 2026-11-24 | G8／G9：(1) 情境 DCF 企業價值為負（情境 A，原始 EV US$M −460）者，加權用每股價值以企業價值下限 0 計（公式 `MAX(0, EV)`；CF 頁新增「加權用企業價值」「加權用每股價值」兩列，Val 頁 54–55 列；原始 EV 與每股價值照列在 CF、Val 與 README 診斷）。這是預設、可撤回：In 頁 `ev_floor` 改 0 即回到原始讀數（Sens 有「ev_floor 低」案）；(2) HTML 成品不含任何外部網址，出處改寫為文件名與日期（xlsx 的 Sources 頁網址欄保留）；(3) 檔案內去人名，決策者寫「專案負責人」；(4) Comparable 標籤統一 P/S 用語，EV／營收只作對照列；P/S 主腿股權價值只扣一次非控制權益（本公司無，數字不變）；(5) 新增 `make_crowdstrike.sh`。數字變動僅限 DCF 加權：DCF 5.18 → 5.30、加權目標價 61.39 → 61.46，Comparable 117.61 不變，評等仍為強力放空 |
 | v0.2.3 | 2026-12-02 | G13（專案負責人 2026-12-02）：股票薪酬維持費用化，延伸期 FY2033–FY2037 的 SBC（含雇主薪資稅）占營收由 FY2032 占比（約 24%）線性收斂到 `sbc_term`（成熟同業區間 8%–15% 的中點 11.5%，Analogy），終值期沿用；CF 頁新增「SBC 占營收」列；加回對照列同步。三情境 DCF 企業價值轉正（US$M A 11,636／B 9,197／C 7,288）、排序恢復、DCF 有效性檢查通過；DCF 目標價 5.30 → 14.85（`sbc_term` 15%／8%：12.29／17.41），加權目標價 61.46 → 66.23，評等不變（強力放空）。可撤回：`sbc_conv` 改 0 即回到 v0.2.2 讀數（已驗證 5.30／61.46 完全相同）。**證據邊界：** 類比只有 2 家（Adobe 近四季 8.0%；HubSpot 近四季 14.0%、FY2025 16.9%）；本公司 FY2023–FY2026 占比 23.5%、21.2%、21.8%、22.8% 沒有下降；並假設下降部分全數變成 GAAP 營業利益（`sbc_cash`＝0；改發現金 50% 案見 Sens）。未參與製作的代理已獨立重算（三情境 EV、目標價與活頁簿逐格一致）。股價基準日、同業 P/S、相對倍數未更新（留待全批更新）。`make_crowdstrike.sh` 暫存路徑改用系統暫存資料夾 |
 | v0.3 | 2026-12-03 | G14（12 月全批更新；專案負責人對待決定事項「照預設」）：(1) 市場輸入改讀共用資料檔：現價 US$239.25（2026-12-02 收盤）、rf 5.08%（^TNX，2026-12-02）、同業 P/S 中位 12.43（6 家、逾期 0 家；上一版 9.88）、相對倍數 geo_base 1.7082（方法 v2，與上一版相同）；(2) 終值折現慣例量測：現行即為 FY2037 年底折現，不需修改；(3) 股票薪酬口徑統一為現金流量表口徑（不含雇主薪資稅），歷史列、明確期預測列、`sbc_term`、延伸期起點同一口徑，雇主薪資稅另列 `ptx_pct` 為現金費用；DCF 目標價單獨 14.85 → 13.93；(4) 財報實績滾入 Q3 FY2027（2026-11-23 公布）；(5) Zscaler 全股票收購（2026-11-23 公告，未交割）不入模型；(6) Val 頁新增第 67 列各情境加權目標價（地圖擷取欄 `scen`）。加權目標價 66.23 → 81.60，DCF 14.85 → 14.85（巧合持平）、Comparable 117.61 → 148.35，評等不變（強力放空）。逐步影響見下節 |
+| v0.3.1 | 2026-12-22 | Gemini 稽核修正：(1) 淨現金補策略投資 68.423 百萬美元（Q3 10-Q）；(2) 流通股數改 10-Q 封面 1,030.597 百萬股（2026-11-19）；(3) Tokenomics 快照改 v22.6（採用值不變）；(4) 補 14 列輸入區間（情境權重除外：單獨改一個權重會讓合計不等於 1）。加權目標價 87.54 美元、上檔 −65.7%，強力放空不變 |
 
 ## v0.3（G14）：量測、改值與影響拆解（2026-12-03）
 本節適用高不確定性預估工作原則（`docs/plan/高不確定性預估工作原則.md`）：量測與改值分開、改值附影響拆解與回復方式、公司指引只作參照。證據等級與獨立路徑：市場輸入為單一資料商（Yahoo Finance 日線、Trading Economics 等見共用資料檔標記），獨立路徑 1；Q3 FY2027 實績只讀 8-K Ex.99.1 新聞稿（法定申報），獨立路徑 1（Form 10-Q 未取得）。

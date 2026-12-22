@@ -126,6 +126,7 @@ python3 markets/invest_map/build_html.py
 
 ## 版本
 
+- v0.6.90（2026-12-22）：Gemini 稽核修正。WhiteFiber v0.4.7：現價與同業一次換到 2026-12-18 收盤（之後停在這天；觀察名單），加權目標價 10.25 → 12.89，估值評等 強力買進 → 中立，投資建議 收支不足 → 中立。Qualcomm v0.1.1：租賃負債修正，192.67 → 192.43（中立不變）。Nebius、Meta、SpaceX 只補來源、標籤與區間，數字不變。
 - v0.6.89（2026-12-21）：Meta 接入每週換價，模型 v0.2.4 以 2026-12-18 收盤重算（現價 560.84 → 712.46〔11-20 → 12-18 收盤〕；同業倍數同步換價；k 反解與敏感度重跑）：加權目標價 709.96 → 781.87，上檔 +9.7%，評等中立不變。其他公司不變。
 - v0.6.88（2026-12-21）：Anthropic 接入每週換價，模型以 2026-12-18 收盤重算（現價 88.91 → 155.07；五家同業倍數同步換價）：加權目標價 76.42 → 93.05，上檔空間 −50.7% → −40.0%，評等強力放空 → 放空。收盤、其他公司不變。
 - v0.6.87（2026-12-21）：**新增 Celestica（CLS，伺服器組裝）**：個股模型 `celestica/` v0.1（2026-12-21；已依獨立核對修正，含三層協調兩讀數）。地圖改動：`universe_ai_semis_v0.2.7.csv` 一列（次產業內優先序 7）、`judgement.csv` 地位兩鍵（公司重要性 2、市場位置 4，市場位置依優先序 7 換算〔≥6→4〕，標 [判斷]；依據：雲端大客戶 800G／1.6T 白牌與 JDM 交換器、AI 客製 ASIC 整機櫃主要供應者〔公司法說，Interested-party〕、CCS 占 2026E 營收約 83%、2026 年營收約 21.0 十億美元〔公司法說與第四季指引，Interested-party〕、AI 約占營收 69%〔個股模型 v0.1，Assumed〕）、`model_status.csv`、`prices.csv`、`extract_models.py` SEMIS_V2、`profiles/CLS.md`；`tools/target_summary/universe.csv`、`peers.csv`。重抽後 85 檔；Celestica 中立（加權目標價 212.86 美元，對 12-18 收盤 243.80 上檔 −12.7%）；**其他 84 檔目標價、上檔空間與評等 0 改變**（`data.json` 估值欄逐家比對 v0.6.86；6 格上檔衍生欄位只有末位浮點差 1e-15；地位只有排名因新增一家而順移）。閱讀頁 `markets/stock_pages/` 加 Celestica、電通、美圖（220 頁）。每週換價：Celestica 由 `tools/weekly_px/run_buyers.sh` 重建（含兩讀數快照重跑）；代號原已在抓價清單。Siliconomics coord_meta 硬體個股清單加 `celestica`。舊活頁簿移 `dist/_待刪除/`。

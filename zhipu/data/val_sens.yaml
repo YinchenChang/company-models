@@ -1,6 +1,6 @@
 note: tools/val_snapshots.py sens 產生；值＝改寫 Inputs 後整本 LibreOffice 重算的加權目標價（港元）；勿手改
 model: 1_20261213_Zhipu_v0.1.9.xlsx
-date: '2026-12-19'
+date: '2026-12-22'
 base_tp: 150.684615490932
 cases:
 - key: wacc

@@ -39,12 +39,12 @@ def build(wb, D, Z):
     mmx_fx = S("peer_mmx_hkdusd")
     cfg = dict(
         I=I, unit="RMB 億", ps_unit="RMB／股", cur="人民幣",
-        title="Val — 估值頁（v0.1.8；Andy 2026-11-15 決定給目標價與評等）：DCF（FCFF）50%＋同業 EV／NTM 營收 50%；情境 A／B／C 25／50／25；評價日 2026-06-30、現價 2026-11-20 收盤（v0.1.7 為 11-13、v0.1.6 為 11-05）",
+        title="Val — 估值頁（v0.1.9；Andy 2026-11-15 決定給目標價與評等）：DCF（FCFF）50%＋同業 EV／NTM 營收 50%；情境 A／B／C 25／50／25；評價日 2026-06-30、現價與收盤日見 SRC_ZP_1055（每週換價；2026-11-20 為錨點）",
         sub="FCFF＝EBIT（Funding F06：營收 − 算力 − 本地化交付 − 非算力 − 股權報酬；股權報酬不加回）− 稅（25% × 正 EBIT，扣評價日起自身虧損）− 非算力資本支出 − 已承諾併購 − 營運資金增加。"
             "終值＝NOPAT(2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)。情境 A、C 為快照值（藍字；tools/val_snapshots.py），B 為活公式。判斷類參數（WACC 組成、同業、權重）依樣板慣例預設，待 Andy 確認。",
         sub2="本頁不被任何既有計算頁引用。單位：人民幣億元、億股、人民幣元／股；目標價以港元表示（÷ HKD/CNY 中間價）。",
         val_date="2026-06-30（pro forma：計入其後完成的配售與可換股債券）", px_date="2026-11-20",
-        px=S("price_20261105"), px_note="SRC_ZP_1055（Yahoo Finance 日線收盤 2026-11-20；v0.1.7 為 11-13 收盤 408.4；v0.1.6 為 11-05 收盤 476.0）",
+        px=S("price_20261105"), px_note="SRC_ZP_1055（Yahoo Finance 日線收盤，收盤日見該列 H 欄；每週換價）",
         pxfx=hk, pxfx_note="HKD/CNY 中間價 2026-09-28（Inputs fx_hkdcny）",
         shares=f"{S('shares_total_post_placing2')}/{yi}", shares_unit="億股", shares_label="評價股數＝2026-09 配售後已發行股份總數（億股）",
         shares_note="SRC_ZP 2026-09 配售完成後總股本；受限制股份有揭露（SRC_ZP_876，招股章程附註 29(b)：1H25 尚未行使 6,620 千份〔拆股前〕，1 拆 10 後約 6,620 萬股，行使價 0.10–2.00 元），未計入評價股數；若全部為增量約占 13.6%，加權目標價約降至 138–140 港元，評等不變（是否已含在已發行股數內未查證）；可換股債券價外，不計換股股數",

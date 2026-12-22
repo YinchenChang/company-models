@@ -1,5 +1,5 @@
 #!/bin/bash
-# CrowdStrike 個股模型 v0.3：建置（含敏感度整本重算）→ 反解 → 影響拆解 → 建置 → HTML → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# CrowdStrike 個股模型 v0.3.1：建置（含敏感度整本重算）→ 反解 → 影響拆解 → 建置 → HTML → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   多個建置同時跑時，先 export LO_PROFILE=/tmp/<專屬資料夾>/lo（LibreOffice 設定檔隔離；build_crowdstrike.py 的 recalc 讀此變數）與 TMPDIR。
 #   bash software_ai/crowdstrike/make_crowdstrike.sh            # 沿用已存的敏感度與反解（--quick）
 #   SENS=1 bash software_ai/crowdstrike/make_crowdstrike.sh     # 改了輸入或公式後重跑敏感度與反解
@@ -15,7 +15,7 @@ if [ "${SENS:-0}" = "1" ]; then
 else
   python3 $N/build_crowdstrike.py --quick
 fi
-OUT=$(ls $N/dist/*_CrowdStrike個股模型_v0.3.xlsx)
+OUT=$(ls $N/dist/*_CrowdStrike個股模型_v0.3.1.xlsx)
 # Excel 具名範圍相容（Gemini S01-747-01、G-T07）：像儲存格位址的名稱前加底線；只改名稱與公式文字，數值不變
 python3 tools/model_governance/excel_names.py --fix "$OUT"
 rm -f "$N/dist/_待刪除/$(basename "$OUT")" "$N/dist/_待刪除/$(basename "${OUT%.xlsx}.html")"

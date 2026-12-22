@@ -30,6 +30,7 @@ CASES = [
     one("beta_u", "無槓桿 β（自算產業 β ±0.3）"), one("erp", "股權風險溢酬"), one("wacc_adj", "WACC ±1pt"), one("ronic_adj", "RONIC − WACC"), one("tp_g", "永續成長率 g"),
     one("w_dcf", "DCF 權重"), one("peer_nd_mode", "同業淨負債改用共識年底預估（替代口徑）"), one("mult_adj", "Comparable 倍數 ±20%"), one("colo_disc", "託管分部倍數折價（小型、單一主要承租人、非 REIT）"),
     ("mwB_27 mwB_28 mwB_29 mwB_30", "融資受限：建置延後一年（情境 B 路徑後移；原則 9）", "B 路徑 25／35／43／51", {"mwB_27": 25, "mwB_28": 35, "mwB_29": 43, "mwB_30": 51}, None),
+    one("mw_ye26", "2026 年底雲端在役 MW"), ("v25_h100 v25_gb200", "2025 年新增批次世代占比（H100 與 GB200 合計維持 1）", "H100 15%／35%（GB200 85%／65%）", {"v25_h100": 0.15, "v25_gb200": 0.85}, {"v25_h100": 0.35, "v25_gb200": 0.65}), one("v26_gb300", "2026 年新增 GB300 占比"), one("fac_life", "機房折舊年限"), one("min_cash", "最低現金"), one("eq_disc", "新股發行折價"), one("cxo_28", "託管維護資本支出（FY2028 起）"),
 ]
 runs = [("base", {}, {})]
 for i, (k, lab, st, lo, hi) in enumerate(CASES):

@@ -2,36 +2,36 @@
  {
   "page": "HubSpot",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 162.61,
-  "source": "stockanalysis.com 歷史頁 HUBS 收盤（2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 160.559998,
+  "source": "Yahoo Finance 日線收盤（AI 軟體地圖每週換價）"
  },
  {
   "page": "HubSpot",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 91.5179922633192,
+  "value": 94.9716552109517,
   "source": "Val!B6"
  },
  {
   "page": "HubSpot",
   "fig": "估值",
   "label": "同業比較目標價",
-  "value": 436.617805727456,
+  "value": 446.374451336524,
   "source": "Val!B7"
  },
  {
   "page": "HubSpot",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 264.067898995388,
+  "value": 270.673053273738,
   "source": "Val!B8"
  },
  {
   "page": "HubSpot",
   "fig": "橫幅",
-  "label": "模型現價（2026-12-11）",
-  "value": 167.279999,
+  "label": "模型現價（2026-12-18）",
+  "value": 160.559998,
   "source": "Val!B9"
  },
  {
@@ -59,7 +59,7 @@
   "page": "HubSpot",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.6239339462234057,
+  "value": 0.6858062820462789,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -86,8 +86,8 @@
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "現行股價營收比 ÷ 同業中位（12-11）",
-  "value": 0.518721814786134,
+  "label": "現行股價營收比 ÷ 同業中位（12-18）",
+  "value": 0.487793992948632,
   "source": "Val!B24"
  },
  {
@@ -100,15 +100,15 @@
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "同業中位股價營收比（12-11）",
-  "value": 4.3906,
+  "label": "同業中位股價營收比（12-18）",
+  "value": 4.4814,
   "source": "Recon!B56"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "現金流折現（股票薪酬加回）目標價",
-  "value": 209.12146656049,
+  "value": 212.806669290275,
   "source": "Val!B31"
  },
  {
@@ -122,7 +122,7 @@
   "page": "HubSpot",
   "fig": "命題",
   "label": "現價 ÷ 模型 12 個月後起算非 GAAP 每股盈餘",
-  "value": 9.04098431510638,
+  "value": 8.65594340871188,
   "source": "Val!B33"
  },
  {
@@ -136,1190 +136,1960 @@
   "page": "HubSpot",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 271.403943386806,
+  "value": 278.122467677079,
   "source": "Val!B40"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 264.522628283175,
+  "value": 271.137683411066,
   "source": "Val!C40"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 255.822396028393,
+  "value": 262.294378595741,
   "source": "Val!D40"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 樂觀（A）",
-  "value": 101.171121185619,
+  "value": 104.643789382723,
   "source": "Val!B70"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 基準（B）",
-  "value": 91.9705609735945,
+  "value": 95.4251149464387,
   "source": "Val!C70"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 保守（C）",
-  "value": 80.9597259204687,
+  "value": 84.3926015682061,
   "source": "Val!D70"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "同業比較每股（目標時點） 樂觀（A）",
-  "value": 441.636765587993,
+  "value": 451.601145971434,
   "source": "Val!B82"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "同業比較每股（目標時點） 基準（B）",
-  "value": 437.074695592756,
+  "value": 446.850251875692,
   "source": "Val!C82"
  },
  {
   "page": "HubSpot",
   "fig": "表2",
   "label": "同業比較每股（目標時點） 保守（C）",
-  "value": 430.685066136318,
+  "value": 440.196155623277,
   "source": "Val!D82"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "同業比較（相對倍數停在 12-11 現況）",
-  "value": 178.1247150163885,
+  "label": "同業比較（相對倍數停在 12-18 現況）",
+  "value": 171.2474070800344,
   "source": "本頁計算：Val!B7 × Val!B24 ÷ Recon!C57（同業比較與相對倍數係數成正比）"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "兩法各半（相對倍數停在現況）",
-  "value": 134.82135363985384,
+  "value": 133.10953114549307,
   "source": "本頁計算：0.5 × 現金流折現 ＋ 0.5 × 上一列"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "現行相對倍數（最新收盤）",
-  "value": 0.504240523712421,
+  "value": 0.48779399294863207,
   "source": "本頁計算：Val!B24 × 最新收盤 ÷ 模型現價"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：RSU 與 PSU 潛在股數：低",
-  "value": 269.60042955862,
+  "value": 276.343969525117,
   "source": "Sens!D4"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 與 PSU 潛在股數：低",
-  "value": 0.0209511666669078,
+  "value": 0.0209511666669096,
   "source": "Sens!E4"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收率：高",
-  "value": 266.029656516373,
+  "value": 272.683880413303,
   "source": "Sens!D5"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收率：高",
-  "value": 0.0074289890155097,
+  "value": 0.00742898901551059,
   "source": "Sens!E5"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：選擇權庫藏股法淨增股數：高",
-  "value": 263.590616479367,
+  "value": 270.183832446909,
   "source": "Sens!D6"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：選擇權庫藏股法淨增股數：高",
-  "value": -0.00180742346130025,
+  "value": -0.00180742346130003,
   "source": "Sens!E6"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 回購金額：低",
-  "value": 264.067898995388,
+  "label": "敏感度：策略投資：低",
+  "value": 269.036312913804,
   "source": "Sens!D7"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：策略投資：低",
+  "value": -0.0060469276129913,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 回購金額：低",
+  "value": 270.673053273738,
+  "source": "Sens!D8"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 回購金額：低",
   "value": 0.0,
-  "source": "Sens!E7"
+  "source": "Sens!E8"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 回購金額：高",
-  "value": 264.067898995388,
-  "source": "Sens!D8"
+  "value": 270.673053273738,
+  "source": "Sens!D9"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 回購金額：高",
   "value": 0.0,
-  "source": "Sens!E8"
- },
- {
-  "page": "HubSpot",
-  "fig": "圖1",
-  "label": "敏感度：股權風險溢酬：低",
-  "value": 267.616818958356,
-  "source": "Sens!D9"
- },
- {
-  "page": "HubSpot",
-  "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.013439422120106,
   "source": "Sens!E9"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬：高",
-  "value": 261.251858914738,
+  "label": "敏感度：原始 β：StockAnalysis：低",
+  "value": 271.569859232349,
   "source": "Sens!D10"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0106640757599191,
+  "label": "敏感度相對基準：原始 β：StockAnalysis：低",
+  "value": 0.00331324432840541,
   "source": "Sens!E10"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：稅率：低",
-  "value": 265.225399498885,
+  "label": "敏感度：原始 β：StockAnalysis：高",
+  "value": 269.746953761932,
   "source": "Sens!D11"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅率：低",
-  "value": 0.00438334423798215,
+  "label": "敏感度相對基準：原始 β：StockAnalysis：高",
+  "value": -0.00342146918802844,
   "source": "Sens!E11"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：稅率：高",
-  "value": 261.752897988393,
+  "label": "敏感度：原始 β：MarketBeat：低",
+  "value": 271.569859232349,
   "source": "Sens!D12"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅率：高",
-  "value": -0.00876668847596263,
+  "label": "敏感度相對基準：原始 β：MarketBeat：低",
+  "value": 0.00331324432840541,
   "source": "Sens!E12"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：永續成長率：低",
-  "value": 263.879709219146,
+  "label": "敏感度：原始 β：MarketBeat：高",
+  "value": 269.746953761932,
   "source": "Sens!D13"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.000712656771070908,
+  "label": "敏感度相對基準：原始 β：MarketBeat：高",
+  "value": -0.00342146918802844,
   "source": "Sens!E13"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：永續成長率：高",
-  "value": 264.256088771629,
+  "label": "敏感度：Blume 調整權重：低",
+  "value": 271.18084235086,
   "source": "Sens!D14"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.000712656771070686,
+  "label": "敏感度相對基準：Blume 調整權重：低",
+  "value": 0.00187602375257079,
   "source": "Sens!E14"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 266.427029839872,
+  "label": "敏感度：Blume 調整權重：高",
+  "value": 270.297274664237,
   "source": "Sens!D15"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.0089338039703406,
+  "label": "敏感度相對基準：Blume 調整權重：高",
+  "value": -0.00138831185799859,
   "source": "Sens!E15"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：目標價中 DCF 的權重：低",
-  "value": 333.087861688215,
+  "label": "敏感度：股權風險溢酬：低",
+  "value": 274.198592698334,
   "source": "Sens!D16"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：目標價中 DCF 的權重：低",
-  "value": 0.261372029525001,
+  "label": "敏感度相對基準：股權風險溢酬：低",
+  "value": 0.0130250846249955,
   "source": "Sens!E16"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：目標價中 DCF 的權重：高",
-  "value": 195.04793630256,
+  "label": "敏感度：股權風險溢酬：高",
+  "value": 267.880526977965,
   "source": "Sens!D17"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：目標價中 DCF 的權重：高",
-  "value": -0.261372029525001,
+  "label": "敏感度相對基準：股權風險溢酬：高",
+  "value": -0.0103169719408621,
   "source": "Sens!E17"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：WACC 調整：低",
-  "value": 267.65347696024,
+  "label": "敏感度：稅率：低",
+  "value": 271.832832684521,
   "source": "Sens!D18"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：WACC 調整：低",
-  "value": 0.0135782424841997,
+  "label": "敏感度相對基準：稅率：低",
+  "value": 0.00428479819751559,
   "source": "Sens!E18"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：WACC 調整：高",
-  "value": 261.110569069649,
+  "label": "敏感度：稅率：高",
+  "value": 268.353494452171,
   "source": "Sens!D19"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：WACC 調整：高",
-  "value": -0.0111991269555645,
+  "label": "敏感度相對基準：稅率：高",
+  "value": -0.00856959639503097,
   "source": "Sens!E19"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：終值方法開關：高",
-  "value": 268.746761503096,
+  "label": "敏感度：永續成長率：低",
+  "value": 270.484492986165,
   "source": "Sens!D20"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：終值方法開關：高",
-  "value": 0.0177184069911891,
+  "label": "敏感度相對基準：永續成長率：低",
+  "value": -0.000696634871081847,
   "source": "Sens!E20"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：DCF 是否加回股票薪酬：高",
-  "value": 294.96063018505,
+  "label": "敏感度：永續成長率：高",
+  "value": 270.861613561311,
   "source": "Sens!D21"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
-  "value": 0.116987832702081,
+  "label": "敏感度相對基準：永續成長率：高",
+  "value": 0.000696634871084401,
   "source": "Sens!E21"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：相對倍數係數：低（歷史低／高）",
-  "value": 156.761084109082,
+  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
+  "value": 273.036828816391,
   "source": "Sens!D22"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
-  "value": -0.406360694709734,
+  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
+  "value": 0.00873295481047687,
   "source": "Sens!E22"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：相對倍數係數：高（歷史低／高）",
-  "value": 316.981290770596,
+  "label": "敏感度：目標價中 DCF 的權重：低",
+  "value": 340.953612498852,
   "source": "Sens!D23"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
-  "value": 0.200377978453688,
+  "label": "敏感度相對基準：目標價中 DCF 的權重：低",
+  "value": 0.259651111830619,
   "source": "Sens!E23"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 客戶淨增：低",
-  "value": 262.98299920324,
+  "label": "敏感度：目標價中 DCF 的權重：高",
+  "value": 200.392494048623,
   "source": "Sens!D24"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 客戶淨增：低",
-  "value": -0.00410841225410152,
+  "label": "敏感度相對基準：目標價中 DCF 的權重：高",
+  "value": -0.25965111183062,
   "source": "Sens!E24"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 客戶淨增：高",
-  "value": 264.60877501849,
+  "label": "敏感度：WACC 調整：低",
+  "value": 274.265690587353,
   "source": "Sens!D25"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 客戶淨增：高",
-  "value": 0.00204824601990694,
+  "label": "敏感度相對基準：WACC 調整：低",
+  "value": 0.013272977380508,
   "source": "Sens!E25"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 ASRPC 季增：低",
-  "value": 263.328951694885,
+  "label": "敏感度：WACC 調整：高",
+  "value": 267.70990090499,
   "source": "Sens!D26"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 ASRPC 季增：低",
-  "value": -0.00279832309536199,
+  "label": "敏感度相對基準：WACC 調整：高",
+  "value": -0.0109473489618155,
   "source": "Sens!E26"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 ASRPC 季增：高",
-  "value": 264.80684629589,
+  "label": "敏感度：終值方法開關：高",
+  "value": 275.361127607986,
   "source": "Sens!D27"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 ASRPC 季增：高",
-  "value": 0.00279832309536188,
+  "label": "敏感度相對基準：終值方法開關：高",
+  "value": 0.0173200629968409,
   "source": "Sens!E27"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：客戶淨增率：FY2027：低",
-  "value": 258.548050717171,
+  "label": "敏感度：DCF 是否加回股票薪酬：高",
+  "value": 301.626606614212,
   "source": "Sens!D28"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：客戶淨增率：FY2027：低",
-  "value": -0.0209031400606285,
+  "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
+  "value": 0.114357720379244,
   "source": "Sens!E28"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：客戶淨增率：FY2027：高",
-  "value": 269.729067155206,
+  "label": "敏感度：同業前瞻 P/E：Salesforce：低",
+  "value": 270.673053273738,
   "source": "Sens!D29"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：客戶淨增率：FY2027：高",
-  "value": 0.0214383050016895,
+  "label": "敏感度相對基準：同業前瞻 P/E：Salesforce：低",
+  "value": 0.0,
   "source": "Sens!E29"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：客戶淨增率：FY2032：低",
-  "value": 262.802729050279,
+  "label": "敏感度：同業前瞻 P/E：Salesforce：高",
+  "value": 270.673053273738,
   "source": "Sens!D30"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：客戶淨增率：FY2032：低",
-  "value": -0.00479107816558411,
+  "label": "敏感度相對基準：同業前瞻 P/E：Salesforce：高",
+  "value": 0.0,
   "source": "Sens!E30"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：客戶淨增率：FY2032：高",
-  "value": 265.355215435296,
+  "label": "敏感度：同業前瞻 P/E：ServiceNow：低",
+  "value": 270.673053273738,
   "source": "Sens!D31"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：客戶淨增率：FY2032：高",
-  "value": 0.00487494483352924,
+  "label": "敏感度相對基準：同業前瞻 P/E：ServiceNow：低",
+  "value": 0.0,
   "source": "Sens!E31"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：每客戶訂閱營收的年增：低",
-  "value": 253.349999056708,
+  "label": "敏感度：同業前瞻 P/E：ServiceNow：高",
+  "value": 270.673053273738,
   "source": "Sens!D32"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：每客戶訂閱營收的年增：低",
-  "value": -0.0405876669578332,
+  "label": "敏感度相對基準：同業前瞻 P/E：ServiceNow：高",
+  "value": 0.0,
   "source": "Sens!E32"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：每客戶訂閱營收的年增：高",
-  "value": 275.402190248454,
+  "label": "敏感度：同業前瞻 P/E：Workday：低",
+  "value": 270.673053273738,
   "source": "Sens!D33"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：每客戶訂閱營收的年增：高",
-  "value": 0.0429218821984283,
+  "label": "敏感度相對基準：同業前瞻 P/E：Workday：低",
+  "value": 0.0,
   "source": "Sens!E33"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：訂閱營收中按席位計價的占比：低",
-  "value": 267.030402605598,
+  "label": "敏感度：同業前瞻 P/E：Workday：高",
+  "value": 270.673053273738,
   "source": "Sens!D34"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：訂閱營收中按席位計價的占比：低",
-  "value": 0.0112187192062381,
+  "label": "敏感度相對基準：同業前瞻 P/E：Workday：高",
+  "value": 0.0,
   "source": "Sens!E34"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：訂閱營收中按席位計價的占比：高",
-  "value": 261.162309487813,
+  "label": "敏感度：同業前瞻 P/E：Adobe：低",
+  "value": 270.673053273738,
   "source": "Sens!D35"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：訂閱營收中按席位計價的占比：高",
-  "value": -0.011003190916535,
+  "label": "敏感度相對基準：同業前瞻 P/E：Adobe：低",
+  "value": 0.0,
   "source": "Sens!E35"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：FY2026 代理按任務計價營收：低",
-  "value": 264.077622439828,
+  "label": "敏感度：同業前瞻 P/E：Adobe：高",
+  "value": 270.673053273738,
   "source": "Sens!D36"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 代理按任務計價營收：低",
-  "value": 3.68217586366182e-05,
+  "label": "敏感度相對基準：同業前瞻 P/E：Adobe：高",
+  "value": 0.0,
   "source": "Sens!E36"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：FY2026 代理按任務計價營收：高",
-  "value": 264.048452106507,
+  "label": "敏感度：同業前瞻 P/E：Intuit：低",
+  "value": 270.673053273738,
   "source": "Sens!D37"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 代理按任務計價營收：高",
-  "value": -7.364351727146e-05,
+  "label": "敏感度相對基準：同業前瞻 P/E：Intuit：低",
+  "value": 0.0,
   "source": "Sens!E37"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：每採用客戶每年任務數：低",
-  "value": 263.632291068781,
+  "label": "敏感度：同業前瞻 P/E：Intuit：高",
+  "value": 270.673053273738,
   "source": "Sens!D38"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：每採用客戶每年任務數：低",
-  "value": -0.0016496057576999,
+  "label": "敏感度相對基準：同業前瞻 P/E：Intuit：高",
+  "value": 0.0,
   "source": "Sens!E38"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：每採用客戶每年任務數：高",
-  "value": 264.612408903645,
+  "label": "敏感度：同業前瞻 P/E：Atlassian：低",
+  "value": 270.673053273738,
   "source": "Sens!D39"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：每採用客戶每年任務數：高",
-  "value": 0.00206200719712246,
+  "label": "敏感度相對基準：同業前瞻 P/E：Atlassian：低",
+  "value": 0.0,
   "source": "Sens!E39"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：每採用客戶任務數年增：低",
-  "value": 263.587750258998,
+  "label": "敏感度：同業前瞻 P/E：Atlassian：高",
+  "value": 270.673053273738,
   "source": "Sens!D40"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：每採用客戶任務數年增：低",
-  "value": -0.00181827756503594,
+  "label": "敏感度相對基準：同業前瞻 P/E：Atlassian：高",
+  "value": 0.0,
   "source": "Sens!E40"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：每採用客戶任務數年增：高",
-  "value": 264.883881026941,
+  "label": "敏感度：同業前瞻 P/E：monday.com：低",
+  "value": 270.673053273738,
   "source": "Sens!D41"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：每採用客戶任務數年增：高",
-  "value": 0.00309004628982845,
+  "label": "敏感度相對基準：同業前瞻 P/E：monday.com：低",
+  "value": 0.0,
   "source": "Sens!E41"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：客服對話相對 0.1 小時任務的 token 倍數：低",
-  "value": 264.157406366673,
+  "label": "敏感度：同業前瞻 P/E：monday.com：高",
+  "value": 270.673053273738,
   "source": "Sens!D42"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：客服對話相對 0.1 小時任務的 token 倍數：低",
-  "value": 0.000338955895911708,
+  "label": "敏感度相對基準：同業前瞻 P/E：monday.com：高",
+  "value": 0.0,
   "source": "Sens!E42"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：客服對話相對 0.1 小時任務的 token 倍數：高",
-  "value": 263.799376881531,
+  "label": "敏感度：同業前瞻 P/E：DocuSign：低",
+  "value": 270.673053273738,
   "source": "Sens!D43"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：客服對話相對 0.1 小時任務的 token 倍數：高",
-  "value": -0.00101686768773523,
+  "label": "敏感度相對基準：同業前瞻 P/E：DocuSign：低",
+  "value": 0.0,
   "source": "Sens!E43"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 264.229320366524,
+  "label": "敏感度：同業前瞻 P/E：DocuSign：高",
+  "value": 270.673053273738,
   "source": "Sens!D44"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 0.000611287368705638,
+  "label": "敏感度相對基準：同業前瞻 P/E：DocuSign：高",
+  "value": 0.0,
   "source": "Sens!E44"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：token 價格倍數：低",
-  "value": 268.168026752949,
+  "label": "敏感度：同業前瞻 P/E：Twilio：低",
+  "value": 270.673053273738,
   "source": "Sens!D45"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：token 價格倍數：低",
-  "value": 0.0155267935752885,
+  "label": "敏感度相對基準：同業前瞻 P/E：Twilio：低",
+  "value": 0.0,
   "source": "Sens!E45"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": 255.867643480264,
+  "label": "敏感度：同業前瞻 P/E：Twilio：高",
+  "value": 270.673053273738,
   "source": "Sens!D46"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": -0.0310535871505788,
+  "label": "敏感度相對基準：同業前瞻 P/E：Twilio：高",
+  "value": 0.0,
   "source": "Sens!E46"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
-  "value": 264.067898995388,
+  "label": "敏感度：同業前瞻 P/E：Zoom：低",
+  "value": 270.673053273738,
   "source": "Sens!D47"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
+  "label": "敏感度相對基準：同業前瞻 P/E：Zoom：低",
   "value": 0.0,
   "source": "Sens!E47"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：token 價格年變動：低",
-  "value": 269.548017943966,
+  "label": "敏感度：同業前瞻 P/E：Zoom：高",
+  "value": 270.673053273738,
   "source": "Sens!D48"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：token 價格年變動：低",
-  "value": 0.0207526888706537,
+  "label": "敏感度相對基準：同業前瞻 P/E：Zoom：高",
+  "value": 0.0,
   "source": "Sens!E48"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：token 價格年變動：高",
-  "value": 231.825770729995,
+  "label": "敏感度：同業前瞻 P/E：Datadog：低",
+  "value": 270.673053273738,
   "source": "Sens!D49"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：token 價格年變動：高",
-  "value": -0.122097870994746,
+  "label": "敏感度相對基準：同業前瞻 P/E：Datadog：低",
+  "value": 0.0,
   "source": "Sens!E49"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 推論成本占營收：低",
-  "value": 265.835647166485,
+  "label": "敏感度：同業前瞻 P/E：Datadog：高",
+  "value": 270.673053273738,
   "source": "Sens!D50"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：低",
-  "value": 0.00669429407293598,
+  "label": "敏感度相對基準：同業前瞻 P/E：Datadog：高",
+  "value": 0.0,
   "source": "Sens!E50"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 推論成本占營收：高",
-  "value": 260.532402653193,
+  "label": "敏感度：相對倍數係數：低（歷史低／高）",
+  "value": 160.968364204222,
   "source": "Sens!D51"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：高",
-  "value": -0.0133885881458703,
+  "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
+  "value": -0.405303327178893,
   "source": "Sens!E51"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 使用量年增：低",
-  "value": 269.205773448972,
+  "label": "敏感度：相對倍數係數：高（歷史低／高）",
+  "value": 324.768845777346,
   "source": "Sens!D52"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
-  "value": 0.0194566415423112,
+  "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
+  "value": 0.199856586569406,
   "source": "Sens!E52"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 使用量年增：高",
-  "value": 166.803977618501,
+  "label": "敏感度：Q4 2026 客戶淨增：低",
+  "value": 269.557540155871,
   "source": "Sens!D53"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
-  "value": -0.368329212853644,
+  "label": "敏感度相對基準：Q4 2026 客戶淨增：低",
+  "value": -0.00412125663923602,
   "source": "Sens!E53"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：非 GAAP 營業成本率：高",
-  "value": 263.964410155796,
+  "label": "敏感度：Q4 2026 客戶淨增：高",
+  "value": 271.229186731424,
   "source": "Sens!D54"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：非 GAAP 營業成本率：高",
-  "value": -0.000391902385656229,
+  "label": "敏感度相對基準：Q4 2026 客戶淨增：高",
+  "value": 0.00205463178162746,
   "source": "Sens!E54"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：增量非 GAAP 營業利益率：低",
-  "value": 256.919579496719,
+  "label": "敏感度：Q4 2026 ASRPC 季增：低",
+  "value": 269.92108286172,
   "source": "Sens!D55"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
-  "value": -0.0270700055775934,
+  "label": "敏感度相對基準：Q4 2026 ASRPC 季增：低",
+  "value": -0.00277815025516115,
   "source": "Sens!E55"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：增量非 GAAP 營業利益率：高",
-  "value": 278.112997058806,
+  "label": "敏感度：Q4 2026 ASRPC 季增：高",
+  "value": 271.425023685755,
   "source": "Sens!D56"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
-  "value": 0.0531874495796394,
+  "label": "敏感度相對基準：Q4 2026 ASRPC 季增：高",
+  "value": 0.00277815025515982,
   "source": "Sens!E56"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：增量股票薪酬率：低",
-  "value": 271.248476656906,
+  "label": "敏感度：客戶淨增率：FY2027：低",
+  "value": 265.062994150294,
   "source": "Sens!D57"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：增量股票薪酬率：低",
-  "value": 0.0271921641700339,
+  "label": "敏感度相對基準：客戶淨增率：FY2027：低",
+  "value": -0.0207263303664369,
   "source": "Sens!E57"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：增量股票薪酬率：高",
-  "value": 258.64193212092,
+  "label": "敏感度：客戶淨增率：FY2027：高",
+  "value": 276.424710511845,
   "source": "Sens!D58"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：增量股票薪酬率：高",
-  "value": -0.02054762012009,
+  "label": "敏感度相對基準：客戶淨增率：FY2027：高",
+  "value": 0.0212494637664968,
   "source": "Sens!E58"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：非 GAAP 調節其他項：低",
-  "value": 266.147419430635,
+  "label": "敏感度：客戶淨增率：FY2032：低",
+  "value": 269.405392439859,
   "source": "Sens!D59"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：非 GAAP 調節其他項：低",
-  "value": 0.00787494596336313,
+  "label": "敏感度相對基準：客戶淨增率：FY2032：低",
+  "value": -0.00468336547929893,
   "source": "Sens!E59"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：非 GAAP 調節其他項：高",
-  "value": 261.558054819567,
+  "label": "敏感度：客戶淨增率：FY2032：高",
+  "value": 271.962904204824,
   "source": "Sens!D60"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：非 GAAP 調節其他項：高",
-  "value": -0.00950454101149312,
+  "label": "敏感度相對基準：客戶淨增率：FY2032：高",
+  "value": 0.0047653466626465,
   "source": "Sens!E60"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 重組費用：低",
-  "value": 264.122226048132,
+  "label": "敏感度：每客戶訂閱營收的年增：低",
+  "value": 259.773169203059,
   "source": "Sens!D61"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 重組費用：低",
-  "value": 0.000205731377994844,
+  "label": "敏感度相對基準：每客戶訂閱營收的年增：低",
+  "value": -0.0402695574562989,
   "source": "Sens!E61"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 重組費用：高",
-  "value": 264.013571942643,
+  "label": "敏感度：每客戶訂閱營收的年增：高",
+  "value": 282.19054222083,
   "source": "Sens!D62"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 重組費用：高",
-  "value": -0.000205731377994733,
+  "label": "敏感度相對基準：每客戶訂閱營收的年增：高",
+  "value": 0.0425512950321083,
   "source": "Sens!E62"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：低",
-  "value": 262.594631839477,
+  "label": "敏感度：訂閱營收中按席位計價的占比：低",
+  "value": 273.684827799522,
   "source": "Sens!D63"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：低",
-  "value": -0.00557912249658266,
+  "label": "敏感度相對基準：訂閱營收中按席位計價的占比：低",
+  "value": 0.0111269832344134,
   "source": "Sens!E63"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：高",
-  "value": 265.349083053871,
+  "label": "敏感度：訂閱營收中按席位計價的占比：高",
+  "value": 267.718304904072,
   "source": "Sens!D64"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：高",
-  "value": 0.00485172208874163,
+  "label": "敏感度相對基準：訂閱營收中按席位計價的占比：高",
+  "value": -0.0109163004367393,
   "source": "Sens!E64"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：折舊與攤銷占營收：低",
-  "value": 262.369785938027,
+  "label": "敏感度：情境 A：每年被 AI 代理取代的席位占比：低",
+  "value": 271.371057596625,
   "source": "Sens!D65"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：折舊與攤銷占營收：低",
-  "value": -0.0064305925249557,
+  "label": "敏感度相對基準：情境 A：每年被 AI 代理取代的席位占比：低",
+  "value": 0.00257877285693997,
   "source": "Sens!E65"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：折舊與攤銷占營收：高",
-  "value": 265.897498173375,
+  "label": "敏感度：情境 A：每年被 AI 代理取代的席位占比：高",
+  "value": 269.220374327667,
   "source": "Sens!D66"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：折舊與攤銷占營收：高",
-  "value": 0.00692851794916383,
+  "label": "敏感度相對基準：情境 A：每年被 AI 代理取代的席位占比：高",
+  "value": -0.00536691380431398,
   "source": "Sens!E66"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：資本支出：低",
-  "value": 265.933562583845,
+  "label": "敏感度：情境 B：每年被 AI 代理取代的席位占比：低",
+  "value": 273.57841116588,
   "source": "Sens!D67"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出：低",
-  "value": 0.00706509043906944,
+  "label": "敏感度相對基準：情境 B：每年被 AI 代理取代的席位占比：低",
+  "value": 0.010733827608632,
   "source": "Sens!E67"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：資本支出：高",
-  "value": 261.229946270048,
+  "label": "敏感度：情境 B：每年被 AI 代理取代的席位占比：高",
+  "value": 266.546065635003,
   "source": "Sens!D68"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出：高",
-  "value": -0.0107470568597552,
+  "label": "敏感度相對基準：情境 B：每年被 AI 代理取代的席位占比：高",
+  "value": -0.015247131507254,
   "source": "Sens!E68"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：營運資金流入 ÷ 營收增量：低",
-  "value": 262.802088068423,
+  "label": "敏感度：情境 C：每年被 AI 代理取代的席位占比：低",
+  "value": 272.736547093105,
   "source": "Sens!D69"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：低",
-  "value": -0.00479350550286539,
+  "label": "敏感度相對基準：情境 C：每年被 AI 代理取代的席位占比：低",
+  "value": 0.00762356575362722,
   "source": "Sens!E69"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：營運資金流入 ÷ 營收增量：高",
-  "value": 265.768082318317,
+  "label": "敏感度：情境 C：每年被 AI 代理取代的席位占比：高",
+  "value": 268.305240589375,
   "source": "Sens!D70"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：高",
-  "value": 0.00643843242362152,
+  "label": "敏感度相對基準：情境 C：每年被 AI 代理取代的席位占比：高",
+  "value": -0.00874787000672739,
   "source": "Sens!E70"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
-  "label": "敏感度：現金與投資收益率：低",
-  "value": 264.067898995388,
+  "label": "敏感度：FY2026 代理按任務計價營收：低",
+  "value": 270.682876621456,
   "source": "Sens!D71"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 代理按任務計價營收：低",
+  "value": 3.62923002474869e-05,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 代理按任務計價營收：高",
+  "value": 270.653406578301,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 代理按任務計價營收：高",
+  "value": -7.25846004951958e-05,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：每採用客戶每年任務數：低",
+  "value": 270.232339488842,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每採用客戶每年任務數：低",
+  "value": -0.0016282144807741,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：每採用客戶每年任務數：高",
+  "value": 271.223945504857,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每採用客戶每年任務數：高",
+  "value": 0.00203526810096699,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：每採用客戶任務數年增：低",
+  "value": 270.189892711219,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每採用客戶任務數年增：低",
+  "value": -0.00178503385052531,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：每採用客戶任務數年增：高",
+  "value": 271.4927083259,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每採用客戶任務數年增：高",
+  "value": 0.00302821075924919,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：FY2032 付費採用 agent 的客戶占比：低",
+  "value": 270.461216780879,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：FY2032 付費採用 agent 的客戶占比：低",
+  "value": -0.000782628674323216,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：FY2032 付費採用 agent 的客戶占比：高",
+  "value": 270.990808013026,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：FY2032 付費採用 agent 的客戶占比：高",
+  "value": 0.00117394301148632,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：FY2032 付費採用占比：低",
+  "value": 270.45006616023,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：FY2032 付費採用占比：低",
+  "value": -0.00082382457659036,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：FY2032 付費採用占比：高",
+  "value": 270.991606293035,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：FY2032 付費採用占比：高",
+  "value": 0.00117689225227435,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：FY2032 付費採用占比：低",
+  "value": 270.614075960521,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：FY2032 付費採用占比：低",
+  "value": -0.000217891336072529,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：FY2032 付費採用占比：高",
+  "value": 270.755621512241,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：FY2032 付費採用占比：高",
+  "value": 0.000305047870501785,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：每任務單價年變動：低",
+  "value": 270.538812662954,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：每任務單價年變動：低",
+  "value": -0.000495951145339513,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：每任務單價年變動：高",
+  "value": 270.73599407153,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：每任務單價年變動：高",
+  "value": 0.000232534406477081,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：每任務單價年變動：低",
+  "value": 270.543524981817,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：每任務單價年變動：低",
+  "value": -0.000478541511074182,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：每任務單價年變動：高",
+  "value": 270.836414528884,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：每任務單價年變動：高",
+  "value": 0.000603537194303394,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：每任務單價年變動：低",
+  "value": 270.621944824029,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：每任務單價年變動：低",
+  "value": -0.000188819866220435,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：每任務單價年變動：高",
+  "value": 270.708892101447,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：每任務單價年變動：高",
+  "value": 0.000132406337741919,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：客服對話相對 0.1 小時任務的 token 倍數：低",
+  "value": 270.762736868705,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客服對話相對 0.1 小時任務的 token 倍數：低",
+  "value": 0.000331335513020781,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：客服對話相對 0.1 小時任務的 token 倍數：高",
+  "value": 270.404002488836,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客服對話相對 0.1 小時任務的 token 倍數：高",
+  "value": -0.000994006539060788,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：模型組合：Luna 占比：低",
+  "value": 270.676578875652,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合：Luna 占比：低",
+  "value": 1.3025315493076e-05,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：模型組合：Luna 占比：高",
+  "value": 270.669527671823,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合：Luna 占比：高",
+  "value": -1.30253154940752e-05,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：模型組合：Terra 占比：低",
+  "value": 270.708221591342,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合：Terra 占比：低",
+  "value": 0.000129929142110852,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：模型組合：Terra 占比：高",
+  "value": 270.637884956134,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合：Terra 占比：高",
+  "value": -0.000129929142108298,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：模型組合：Sol 占比：低",
+  "value": 270.743389908946,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合：Sol 占比：低",
+  "value": 0.000259858284220371,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：模型組合：Sol 占比：高",
+  "value": 270.60271663853,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合：Sol 占比：高",
+  "value": -0.000259858284217596,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": 270.8347924541,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": 0.000597544448574183,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：token 價格倍數：低",
+  "value": 274.781253434716,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：低",
+  "value": 0.0151777212814148,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": 262.45665295178,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": -0.0303554425628334,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
+  "value": 270.673053273738,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
+  "value": 0.0,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：token 價格年變動：低",
+  "value": 276.163961576586,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格年變動：低",
+  "value": 0.0202861283620106,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：token 價格年變動：高",
+  "value": 238.367446140911,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格年變動：高",
+  "value": -0.11935287514622,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 推論成本占營收：低",
+  "value": 272.444281818428,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：低",
+  "value": 0.0065437934189152,
+  "source": "Sens!E103"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 推論成本占營收：高",
+  "value": 267.130596184357,
+  "source": "Sens!D104"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：高",
+  "value": -0.0130875868378302,
+  "source": "Sens!E104"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 使用量年增：低",
+  "value": 275.82104326463,
+  "source": "Sens!D105"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
+  "value": 0.0190192186796152,
+  "source": "Sens!E105"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 使用量年增：高",
+  "value": 173.217636983104,
+  "source": "Sens!D106"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
+  "value": -0.360048461093299,
+  "source": "Sens!E106"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 營業成本率：高",
+  "value": 270.569360683504,
+  "source": "Sens!D107"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非 GAAP 營業成本率：高",
+  "value": -0.000383091663464508,
+  "source": "Sens!E107"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：增量非 GAAP 營業利益率：低",
+  "value": 263.510660038308,
+  "source": "Sens!D108"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
+  "value": -0.0264614195938676,
+  "source": "Sens!E108"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：增量非 GAAP 營業利益率：高",
+  "value": 284.745803572478,
+  "source": "Sens!D109"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
+  "value": 0.0519916930353177,
+  "source": "Sens!E109"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：增量股票薪酬率：低",
+  "value": 277.867768182455,
+  "source": "Sens!D110"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量股票薪酬率：低",
+  "value": 0.0265808318253282,
+  "source": "Sens!E110"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：增量股票薪酬率：高",
+  "value": 265.236403660554,
+  "source": "Sens!D111"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量股票薪酬率：高",
+  "value": -0.0200856699528396,
+  "source": "Sens!E111"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 調節其他項：低",
+  "value": 272.756667905279,
+  "source": "Sens!D112"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非 GAAP 調節其他項：低",
+  "value": 0.00769790197561404,
+  "source": "Sens!E112"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 調節其他項：高",
+  "value": 268.158267672698,
+  "source": "Sens!D113"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非 GAAP 調節其他項：高",
+  "value": -0.00929086058114692,
+  "source": "Sens!E113"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 重組費用：低",
+  "value": 270.727487286536,
+  "source": "Sens!D114"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 重組費用：低",
+  "value": 0.000201106139454899,
+  "source": "Sens!E114"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 重組費用：高",
+  "value": 270.618619260939,
+  "source": "Sens!D115"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 重組費用：高",
+  "value": -0.000201106139456009,
+  "source": "Sens!E115"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：低",
+  "value": 269.159085526388,
+  "source": "Sens!D116"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：低",
+  "value": -0.0055933449194091,
+  "source": "Sens!E116"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：高",
+  "value": 271.98963142128,
+  "source": "Sens!D117"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：高",
+  "value": 0.00486409020631573,
+  "source": "Sens!E117"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收：低",
+  "value": 268.971596941617,
+  "source": "Sens!D118"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收：低",
+  "value": -0.00628602039080672,
+  "source": "Sens!E118"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收：高",
+  "value": 272.506254598665,
+  "source": "Sens!D119"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收：高",
+  "value": 0.00677275149023937,
+  "source": "Sens!E119"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：資本支出：低",
+  "value": 272.542390013379,
+  "source": "Sens!D120"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出：低",
+  "value": 0.00690625356692176,
+  "source": "Sens!E120"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：資本支出：高",
+  "value": 267.829513137314,
+  "source": "Sens!D121"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出：高",
+  "value": -0.0105054422744769,
+  "source": "Sens!E121"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入 ÷ 營收增量：低",
+  "value": 269.404750196027,
+  "source": "Sens!D122"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：低",
+  "value": -0.0046857382453509,
+  "source": "Sens!E122"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入 ÷ 營收增量：高",
+  "value": 272.376583947403,
+  "source": "Sens!D123"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：高",
+  "value": 0.00629368403341779,
+  "source": "Sens!E123"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：現金與投資收益率：低",
+  "value": 270.673053273738,
+  "source": "Sens!D124"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：現金與投資收益率：低",
   "value": 0.0,
-  "source": "Sens!E71"
+  "source": "Sens!E124"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：高",
-  "value": 264.067898995388,
-  "source": "Sens!D72"
+  "value": 270.673053273738,
+  "source": "Sens!D125"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：現金與投資收益率：高",
   "value": 0.0,
-  "source": "Sens!E72"
+  "source": "Sens!E125"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：低",
-  "value": 264.067898995388,
-  "source": "Sens!D73"
+  "value": 270.673053273738,
+  "source": "Sens!D126"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：回購占自由現金流比例：低",
   "value": 0.0,
-  "source": "Sens!E73"
+  "source": "Sens!E126"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：高",
-  "value": 264.067898995388,
-  "source": "Sens!D74"
+  "value": 270.673053273738,
+  "source": "Sens!D127"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：回購占自由現金流比例：高",
   "value": 0.0,
-  "source": "Sens!E74"
+  "source": "Sens!E127"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：HUBS 現行前瞻 P/E：低",
+  "value": 270.673053273738,
+  "source": "Sens!D128"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：HUBS 現行前瞻 P/E：低",
+  "value": 0.0,
+  "source": "Sens!E128"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖1",
+  "label": "敏感度：HUBS 現行前瞻 P/E：高",
+  "value": 270.673053273738,
+  "source": "Sens!D129"
+ },
+ {
+  "page": "HubSpot",
+  "fig": "圖3",
+  "label": "敏感度相對基準：HUBS 現行前瞻 P/E：高",
+  "value": 0.0,
+  "source": "Sens!E129"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：token 價格與任務售價聯動（價格 2 倍）",
-  "value": 257.346988616135,
-  "source": "Sens!D75"
+  "value": 263.956131488944,
+  "source": "Sens!D130"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與任務售價聯動（價格 2 倍）",
-  "value": -0.0254514479223766,
-  "source": "Sens!E75"
+  "value": -0.024815627945057,
+  "source": "Sens!E130"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：token 價格與任務售價聯動（價格 0.5 倍）",
-  "value": 267.428354185014,
-  "source": "Sens!D76"
+  "value": 274.031514166135,
+  "source": "Sens!D131"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與任務售價聯動（價格 0.5 倍）",
-  "value": 0.0127257239611891,
-  "source": "Sens!E76"
+  "value": 0.0124078139725305,
+  "source": "Sens!E131"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 246.138187709308,
-  "source": "Sens!D77"
+  "value": 248.191972882196,
+  "source": "Sens!D132"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": -0.0678981101235356,
-  "source": "Sens!E77"
+  "value": -0.0830562190053179,
+  "source": "Sens!E132"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": 261.954055782998,
-  "source": "Sens!D78"
+  "value": 268.511974197795,
+  "source": "Sens!D133"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": -0.00800492305362122,
-  "source": "Sens!E78"
+  "value": -0.00798409390888688,
+  "source": "Sens!E133"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
-  "value": 266.202410270839,
-  "source": "Sens!D79"
+  "value": 272.855262260528,
+  "source": "Sens!D134"
  },
  {
   "page": "HubSpot",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
-  "value": 0.00808319104128885,
-  "source": "Sens!E79"
+  "value": 0.00806215823997603,
+  "source": "Sens!E134"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "相對倍數取歷史低時的同業比較",
-  "value": 222.004175954845,
-  "source": "Sens!I22"
+  "value": 226.965073197493,
+  "source": "Sens!I51"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "相對倍數歷史低（敏感度低案）",
   "value": 0.646504,
-  "source": "Sens!B22"
+  "source": "Sens!B51"
  },
  {
   "page": "HubSpot",
   "fig": "命題",
   "label": "增量利益率取高案時的現金流折現",
-  "value": 119.608188390157,
-  "source": "Sens!H56"
+  "value": 123.117155808432,
+  "source": "Sens!H109"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "相對倍數停在現況 相對最新收盤",
-  "value": -0.17089137420912714,
+  "value": -0.17096703535401725,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "相對倍數取歷史低 相對最新收盤",
-  "value": -0.03596898032665896,
+  "value": 0.0025433869538413756,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
   "page": "HubSpot",
   "fig": "圖1",
   "label": "現金流折現權重 70% 相對最新收盤",
-  "value": 0.1994830348844474,
+  "value": 0.248084806581917,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
@@ -1676,49 +2446,49 @@
   "page": "HubSpot",
   "fig": "命題",
   "label": "非 GAAP 每股盈餘（基準） FY2026",
-  "value": 13.3914505734153,
+  "value": 13.3614505734153,
   "source": "PL!F74"
  },
  {
   "page": "HubSpot",
   "fig": "命題",
   "label": "非 GAAP 每股盈餘（基準） FY2027",
-  "value": 15.5979410632375,
+  "value": 15.6006999189346,
   "source": "PL!G74"
  },
  {
   "page": "HubSpot",
   "fig": "命題",
   "label": "非 GAAP 每股盈餘（基準） FY2028",
-  "value": 17.0862497812126,
+  "value": 17.0957544961217,
   "source": "PL!H74"
  },
  {
   "page": "HubSpot",
   "fig": "命題",
   "label": "非 GAAP 每股盈餘（基準） FY2029",
-  "value": 18.5845062911801,
+  "value": 18.6027792581555,
   "source": "PL!I74"
  },
  {
   "page": "HubSpot",
   "fig": "命題",
   "label": "非 GAAP 每股盈餘（基準） FY2030",
-  "value": 20.0714383930965,
+  "value": 20.1005191076527,
   "source": "PL!J74"
  },
  {
   "page": "HubSpot",
   "fig": "命題",
   "label": "非 GAAP 每股盈餘（基準） FY2031",
-  "value": 21.51899126185,
+  "value": 21.5606887429739,
   "source": "PL!K74"
  },
  {
   "page": "HubSpot",
   "fig": "命題",
   "label": "非 GAAP 每股盈餘（基準） FY2032",
-  "value": 22.8957816474031,
+  "value": 22.951533056949,
   "source": "PL!L74"
  },
  {
@@ -1886,14 +2656,14 @@
   "page": "HubSpot",
   "fig": "表4",
   "label": "現價隱含營收倍數（模型＝1）",
-  "value": 2.22187801890918,
+  "value": 2.05472168950402,
   "source": "RevDCF!B32"
  },
  {
   "page": "HubSpot",
   "fig": "表4",
   "label": "現價隱含營業利益率（GAAP）",
-  "value": 0.165026018197929,
+  "value": 0.15261078062703,
   "source": "RevDCF!B27"
  },
  {
@@ -1907,7 +2677,7 @@
   "page": "HubSpot",
   "fig": "表4",
   "label": "現價所需企業價值為模型倍數",
-  "value": 2.19308171340205,
+  "value": 2.02986479910586,
   "source": "RevDCF!B12"
  },
  {
@@ -1921,7 +2691,7 @@
   "page": "HubSpot",
   "fig": "表4",
   "label": "使加權目標價＝現價所需的增量利益率",
-  "value": -0.391059238797763,
+  "value": -0.474495997090635,
   "source": "Recon!B24"
  },
  {
@@ -2278,7 +3048,7 @@
   "page": "HubSpot",
   "fig": "表8",
   "label": "FY2026 公司口徑每股盈餘 模型",
-  "value": 13.3914505734153,
+  "value": 13.3614505734153,
   "source": "Recon!B9"
  },
  {
@@ -2292,7 +3062,7 @@
   "page": "HubSpot",
   "fig": "表8",
   "label": "FY2026 公司口徑每股盈餘 差距",
-  "value": -0.0153345166606372,
+  "value": -0.0175403990135785,
   "source": "Recon!D9"
  },
  {
