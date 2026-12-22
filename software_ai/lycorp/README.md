@@ -1,9 +1,16 @@
-# LY Corporation（東證 4689）個股模型 v0.3
+# LY Corporation（東證 4689）個股模型 v0.3.1
 
-現價日 2026-12-02；財報事實截止 FY2026 第 2 季（4 月制，2026-11-05 發布；截至 2026-12-02 無新季度實績）；Kakaku.com 公開收購事實為 2026-11-24 重查版（v0.3 未再查，未入模型）。本版沒有做先驗（未預先設定任何投資觀點，結論全由 Assumed 輸入與公開資料推出）。
+現價日 2026-12-18；財報事實截止 FY2026 第 2 季（4 月制，2026-11-05 發布；截至 2026-12-02 無新季度實績）；Kakaku.com 公開收購事實為 2026-11-24 重查版（v0.3 未再查，未入模型）。本版沒有做先驗（未預先設定任何投資觀點，結論全由 Assumed 輸入與公開資料推出）。
+
+## v0.3.1（2026-12-22，Gemini 稽核修正）
+
+- **權益法投資** 220.82 十億日圓加回股權價值（敏感度低 59.7）；現金流折現、分部 EV／EBITDA 對照與反向 DCF 同步；同業 P/S 主腿直接給股權價值，不受影響。
+- **非控制權益改市值口徑**：PayPay 519.7（31.0%）、ZOZO 507.4（52.8%）、ASKUL 51.7（46.9%）、Kurashiru 28.0（53.9%）、LINE Pay Taiwan 50.3（57.9%）合計約 1,729.4 十億日圓（第二季說明資料附錄 p.8），＝帳面的 2.42 倍（原假設 1.5 倍；區間 1.0–3.05）。
+- 庫藏股法選擇權 9.25 百萬股（29.342 − 信託持股 20.089）、年度股利 7.3 日圓、Tokenomics 快照 v22.6、債務說明含租賃 201.7；補 20 列輸入區間（情境權重除外：單獨改一個權重會讓合計不等於 1）。
+- **結果（同一收盤 524.6）：** DCF 684.28、Comparable 532.90、加權目標價 641.11 → **608.59 日圓**；上檔 +22.2% → **+16.0%**；中立不變。兩項修正方向相反：權益法投資加分，少數股權市值扣得更多。限制：少數股權按 PayPay 全部市值扣除，但淨債務不含金融事業、其他金融資產 882.0 十億日圓未計入，現金流折現因此偏保守。
 
 ## 命題
-原型 A（按廣告計價）單位經濟：搜尋廣告 = 查詢量 x 廣告負載 x CTR x CPC。LY 不揭露查詢量與 ARPU，故以「查詢分流占比」與「AI 轉換率帶動的價格提升」兩個 Assumed 區間取代，另加官方帳號 AI Mode 增量與 Agent i 訂閱／廣告。推論成本只讀 Tokenomics 快照（`data/tokenomics_snapshot_v22.0.json`，只用 IF_／L1_／SRC_ 名稱），不自行估價。
+原型 A（按廣告計價）單位經濟：搜尋廣告 = 查詢量 x 廣告負載 x CTR x CPC。LY 不揭露查詢量與 ARPU，故以「查詢分流占比」與「AI 轉換率帶動的價格提升」兩個 Assumed 區間取代，另加官方帳號 AI Mode 增量與 Agent i 訂閱／廣告。推論成本只讀 Tokenomics 快照（`data/tokenomics_snapshot_v22.6.json`，只用 IF_／L1_／SRC_ 名稱），不自行估價。
 
 ## 情境分化依據
 A／B／C 只在四個 AI 驅動分化：查詢分流占比（10%／20%／35%）、價格提升（15%／8%／2%）、AI Mode 增量（12%／6%／0%）、Agent i 付費占比（6%／3%／1%）。依據：公司只揭露 AI 功能使用者購前轉換 1.7 倍（非隨機對照）與 Agent i 計費起點，沒有量化 AI 營收；分化幅度為判斷，不是觀測值。FY2032E AI 淨效果（營業利益，十億日圓）A／B／C = +52.3／+10.4／-33.4。其他分部成長三情境相同。權重 25／50／25（Assumed）。
@@ -15,9 +22,9 @@ A／B／C 只在四個 AI 驅動分化：查詢分流占比（10%／20%／35%）
 ## 與標準規格的偏離（現行 v0.3）
 1. 永續成長率 2%（標準 3%）：JGB 10 年期 2.724%（2026-12-01），3% 偏高。
 2. beta 0.9 為 Assumed，未取兩來源 Blume 調整中位數。
-3. 資產負債表取 2026-09-30，現價取 2026-12-02。
+3. 資產負債表取 2026-09-30，現價取 2026-12-18。
 4. 非控制權益：DCF 腿以帳面 x 1.5（Assumed），P/S 主腿只扣帳面一次、不乘倍數（G8；v0.3 修正，見 v0.3 節）。
-5. 同業倍數（Analogy）：Comparable 主腿的同業現價 P/S 價格日 2026-12-02（逾期 0 家；Media 4 家、Commerce 4 家、Strategic 3 家）；EV／EBITDA 對照列（Peers 頁 11 列）資料日 2026-08-28 至 2026-11-13，全部逾期，v0.3 未更新（共用資料檔沒有 EV／EBITDA 現價；該倍數不進加權目標價）；會計準則與租賃處理多數未取得。歷史相對倍數讀 `software_ai/data/relmult_hist/out/lycorp.json`（方法 v2）。
+5. 同業倍數（Analogy）：Comparable 主腿的同業現價 P/S 價格日 2026-12-18（逾期 0 家；Media 4 家、Commerce 4 家、Strategic 3 家）；EV／EBITDA 對照列（Peers 頁 11 列）資料日 2026-08-28 至 2026-11-13，全部逾期，v0.3 未更新（共用資料檔沒有 EV／EBITDA 現價；該倍數不進加權目標價）；會計準則與租賃處理多數未取得。歷史相對倍數讀 `software_ai/data/relmult_hist/out/lycorp.json`（方法 v2）。
 6. PayPay 銀行未模擬存放款，營運資金只以營收增量比率估計（歷史比率未取得）。
 7. 股數：封面發行股數 − 庫藏 + 股票交付信託股（視同 RSU）；選擇權、可轉債、ASR 未取得，記 0。
 8. 淨債務含全部 IFRS 16 租賃負債（與 FCFF 資本支出含使用權資產一致），租賃負債金額未單獨取得。
@@ -38,7 +45,7 @@ Comparable 主腿為 P/S：Σ（同業中位 P/S x rel_mult x 目標時點 TTM �
 ## v0.3 改動（G14，2026-12-03）
 適用高不確定性預估工作原則（`docs/plan/高不確定性預估工作原則.md`）：本版會改值（目標價），故附影響拆解與回復方式；量測到的事實與自訂假設分列；公司指引與賣方預估只作參照。
 
-**現行結果（情境 B 模型、三情境 25／50／25 加權；現價 527.7 日圓，2026-12-02 收盤）：** DCF 目標價 746.37、Comparable（P/S 主腿）555.55、加權目標價 650.96，上檔空間 +23.4%，評等**中立**（與前版相同，未跨級）。
+**v0.3 當時的結果（現行結果見上方 v0.3.1；情境 B 模型、三情境 25／50／25 加權；現價 527.7 日圓，2026-12-02 收盤）：** DCF 目標價 746.37、Comparable（P/S 主腿）555.55、加權目標價 650.96，上檔空間 +23.4%，評等**中立**（與前版相同，未跨級）。
 
 ### 量測到的事實
 1. **市場輸入改讀共用資料檔（建置時讀，程式不寫死）：** 現價 527.700012 與 USD/JPY 160.710007 讀 `software_ai/data/px/closes_20261202.csv`（Yahoo Finance 日線收盤，單一來源）；rf 2.724%（日本財務省 jgbcme.csv，2026-12-01，早現價日 1 個交易日，Verified）讀 `software_ai/data/market_params_20261202.json`；同業現價 P/S 讀 `relmult_hist/out/peer_ps_20261202_lycorp.json`；歷史相對倍數讀 `relmult_hist/out/lycorp.json`（方法 v2）。
@@ -106,4 +113,4 @@ v0.2 起改讀 AI 軟體專案的 unit_economics 模型輸出，取代本版內�
 ## 目錄與建置
 - `build_lycorp.py` 建模型；`sens_lycorp.py` 逐案重算敏感度；`gen_html_json.py` 產 html.json；`check_lycorp.py` LY 專屬核對；`segments.json` 分部對帳設定。
 - `data/`：研究包（research_lycorp.md、facts_lycorp.csv、segments.json）、Tokenomics 快照、敏感度結果。
-- 建置：`WD=/tmp/g14/lycorp/wd SENS=1 JOBS=1 bash software_ai/lycorp/make_lycorp.sh`（不加 SENS=1 沿用 `data/sens_v03_20261203.json`；LibreOffice 設定檔在 `$WD/lo`）。成品在 `dist/`（xlsx 與 html）。換價時只換 `software_ai/data/` 的資料檔再重建，不改程式。公開 repo，不含個人情境。
+- 建置：`WD=/tmp/g14/lycorp/wd SENS=1 JOBS=1 bash software_ai/lycorp/make_lycorp.sh`（不加 SENS=1 沿用 `data/sens_v031_20261222.json`；LibreOffice 設定檔在 `$WD/lo`）。成品在 `dist/`（xlsx 與 html）。換價時只換 `software_ai/data/` 的資料檔再重建，不改程式。公開 repo，不含個人情境。

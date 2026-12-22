@@ -61,12 +61,12 @@
 |---|---|---|---|---|---|
 | 只看情境 A | w_A＝1，其餘 0 | `w_A` | 2.81 | +111.8% | 放空 |
 | 只看情境 C | w_C＝1，其餘 0 | `w_C` | 0.71 | -46.5% | 強力放空 |
-| 同業 EV／營收倍數（高） | ev_med＝MAX(ev_mbly,ev_amba,ev_hsai,ev_rs) | `ev_med` | 1.90 | +43.2% | 放空 |
 | 只看情境 B | w_B＝1，其餘 0 | `w_B` | 0.89 | -32.6% | 強力放空 |
 | 研發費用年增 FY2028 起（低） | g_rndlt＝-0.02 | `g_rndlt` | 1.57 | +18.1% | 強力放空 |
 | DCF 權重（低） | w_dcf＝0.3 | `w_dcf` | 1.51 | +14.2% | 強力放空 |
 | DCF 權重（高） | w_dcf＝0.7 | `w_dcf` | 1.14 | -14.2% | 強力放空 |
 | 同業 EV／營收倍數（低） | ev_med＝MIN(ev_mbly,ev_amba,ev_hsai,ev_rs) | `ev_med` | 1.16 | -12.4% | 強力放空 |
+| 同業 EV／營收倍數（高） | ev_med＝MAX(ev_mbly,ev_amba,ev_hsai,ev_rs) | `ev_med` | 1.48 | +11.9% | 強力放空 |
 
 全部 65 案見 xlsx Sens 頁；各案例估值評等出現「強力放空、放空」。
 
@@ -99,7 +99,7 @@
 - `tools/model_governance/check_cached_values.py`：通過（[通過] physical_ai/horizon/dist/20261123_地平線個股模型_v0.1.xlsx：公式格 1560，全部有快取值（其中刻意回傳空字串 0） 掃描 1 檔；公式格 1560；無快取值的檔 0；刻意回傳空字串的格 0）
 - `tools/segment_check/check_segments.py`：通過（[符合] physical_ai/horizon - 3 個官方分部、0 條子列、1 個核對列皆通過（20261123_地平線個股模型_v0.1.xlsx））
 - `tools/company_html/check_company_html.py`：通過（horizon：數字 1275、圖上資料點 148、標籤 930、空格 15、未標記文字節點 194 全部通過）
-- `tools/company_html/check_layout_v13.py`：通過（ok   physical_ai/horizon/dist/20261123_地平線個股模型_v0.1.html（章節 ['thesis', 'valuation', 'sens', 'revdcf', 'pl', 'drivers', 'recon', 'status']；個別模組 []） 警告 全頁）
+- `tools/company_html/check_layout_v13.py`：通過（ok   physical_ai/horizon/dist/20261123_地平線個股模型_v0.1.html（章節 ['thesis', 'valuation', 'sens', 'revdcf', 'pl', 'drivers', 'recon', 'status']；個別模組 []） 警告 全頁 sens 可見文字含參數代號 ['bu）
 
 ## 檔案
 - `build_horizon.py`：建置＋整本重算 Sens／反解＋產生本 README、`segments.json`、`sens.json`，最後跑核對。

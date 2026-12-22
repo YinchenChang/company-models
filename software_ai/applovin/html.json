@@ -620,7 +620,7 @@
      "type": "tornado",
      "title": "加權目標價相對基準：輸入取低值",
      "sheet": "Sens",
-     "rows": "81-119",
+     "rows": "118-172",
      "label_col": "A",
      "value_col": "B",
      "fmt": "sp1"
@@ -629,7 +629,7 @@
      "type": "tornado",
      "title": "加權目標價相對基準：輸入取高值",
      "sheet": "Sens",
-     "rows": "81-119",
+     "rows": "118-172",
      "label_col": "A",
      "value_col": "C",
      "fmt": "sp1"
@@ -662,7 +662,7 @@
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "4-70",
+      "rows": "4-107",
       "cols": [
        "A",
        "B",
@@ -689,20 +689,20 @@
      "type": "kv",
      "items": [
       [
-       "@Sens!A72",
-       "@Sens!D72|n2"
+       "@Sens!A109",
+       "@Sens!D109|n2"
       ],
       [
-       "@Sens!A73",
-       "@Sens!D73|n2"
+       "@Sens!A110",
+       "@Sens!D110|n2"
       ],
       [
        "模型狀態",
-       "@Sens!D76"
+       "@Sens!D113"
       ],
       [
        "build_id",
-       "@Sens!D77"
+       "@Sens!D114"
       ]
      ]
     }
@@ -2131,7 +2131,7 @@
       ],
       [
        "build_id",
-       "@Sens!D77"
+       "@Sens!D114"
       ],
       [
        "來源 xlsx",

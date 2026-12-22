@@ -443,9 +443,9 @@ inp("icr_min", "融資可行性檢查：利息保障倍數（合併調整後 EBI
     "只影響 CF 頁檢查列的 WARN，不進目標價（Sens 豁免）", judg=True)
 for p, v in (("2H", fb("debt.maturity.2026Q4")), (27, fb("debt.maturity.2027")), (28, fb("debt.maturity.2028")), (29, fb("debt.maturity.2029")), (30, fb("debt.maturity.2030")), (31, 5.0), (32, 5.0)):
     inp(f"mat_{p}", f"債務到期（推定主要為 Valor 失敗售後租回本金）{YH[p]}", "US$B", None, v, None, "Verified" if p not in (31, 32) else "Assumed",
-        "10-Q 附註 9 到期表；SpaceX Notes 2031-07-15 前無重大本金（MD&A）→ 2026Q4–2030 推定主要為失敗售後租回與設備融資攤還" if p == "2H" else ("FY2031 起 5.0／年（其後 25.2 未分年）" if p == 31 else ""))
+        "10-Q 附註 9 到期表；SpaceX Notes 2031-07-15 前無重大本金（MD&A）→ 2026Q4–2030 推定主要為失敗售後租回與設備融資攤還" if p == "2H" else ("判斷：FY2031 起 5.0／年（其後 25.2 未分年）" if p in (31, 32) else "10-Q 附註 9 到期表（同 Q4 26E 列）"))
 for p, v in (("2H", fb("debt.finLease.principal.20260930") / 8), (27, 0.25), (28, 0.2), (29, 0.15), (30, 0.1), (31, 0.1), (32, 0.1)):
-    inp(f"lease_{p}", f"融資租賃本金 {YH[p]}", "US$B", None, round(v, 3), None, "Assumed", "判斷：融資租賃負債 0.983；9M26 本金 0.270" if p == "2H" else "")
+    inp(f"lease_{p}", f"融資租賃本金 {YH[p]}", "US$B", None, round(v, 3), None, "Assumed", "判斷：融資租賃負債 0.983；9M26 本金 0.270" if p == "2H" else "判斷：10-Q 融資租賃負債 0.983（2026-09-30）分年攤還、逐年遞減；公司未揭露分年本金，六年合計 0.90 不超過負債餘額")
 
 sec("I2. 2026 年 9M 實績（CF 頁；10-Q 現金流量表）")
 inp("cfo_9m", "9M26 營運現金流", "US$B", None, fb("cf.cfo.9m2026"), None, "Verified", fs("cf.cfo.9m2026"))

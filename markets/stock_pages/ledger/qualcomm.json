@@ -17,14 +17,14 @@
   "page": "Qualcomm",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 192.673488357283,
+  "value": 192.425481978529,
   "source": "Val!B56"
  },
  {
   "page": "Qualcomm",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 0.141092616862797,
+  "value": 0.139623819831381,
   "source": "Val!B58"
  },
  {
@@ -38,7 +38,7 @@
   "page": "Qualcomm",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 60.8402604320762,
+  "value": 60.344247674567,
   "source": "Val!B25"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Qualcomm",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 99.2744608032009,
+  "value": 98.7992526011733,
   "source": "Val!B22"
  },
  {
   "page": "Qualcomm",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 61.2630819418812,
+  "value": 60.7671895374991,
   "source": "Val!C22"
  },
  {
   "page": "Qualcomm",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 21.5604170413416,
+  "value": 21.0433590220967,
   "source": "Val!D22"
  },
  {
   "page": "Qualcomm",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.142523825741544,
+  "value": 0.142482029302033,
   "source": "Val!B11"
  },
  {
@@ -577,224 +577,203 @@
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "同業不含 Arm、AMD 的加權目標價",
-  "value": 131.340196341092,
+  "value": 131.092189962337,
   "source": "Sens!C86"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "同業不含 AMD 的加權目標價",
-  "value": 170.306555206043,
+  "value": 170.058548827289,
   "source": "Sens!C87"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "產業部署改讀 Wattonomics 換算值的加權目標價",
-  "value": 184.400906516358,
+  "value": 184.152829613323,
   "source": "Sens!C11"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "營運單項：資料中心份額 ×0.6（相對基準）",
-  "value": -0.0975639744100706,
+  "value": -0.0977008464174933,
   "source": "Sens!B103"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "營運單項：資料中心份額 ×0.6 的目標價",
-  "value": 173.875497069694,
+  "value": 173.6253495169326,
   "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B103）"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "營運單項：資料中心毛利率 +10pt（相對基準）",
-  "value": 0.065289918076757,
+  "value": 0.06538231352748,
   "source": "Sens!C104"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "營運單項：資料中心毛利率 +10pt 的目標價",
-  "value": 205.25312462769298,
+  "value": 205.00670517192566,
   "source": "本頁計算：Val!B56 ×（1 ＋ Sens!C104）"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
-  "label": "營運單項：資料中心份額 ×1.4（相對基準）",
-  "value": 0.0959471285316957,
-  "source": "Sens!C103"
- },
- {
-  "page": "Qualcomm",
-  "fig": "圖1",
-  "label": "營運單項：資料中心份額 ×1.4 的目標價",
-  "value": 211.1599563093494,
-  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!C103）"
- },
- {
-  "page": "Qualcomm",
-  "fig": "圖1",
   "label": "折現率低一個百分點的目標價（相對基準）",
-  "value": 0.014589595947218,
+  "value": 0.0146203788080379,
   "source": "Sens!B127"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 195.48451670215675,
+  "value": 195.23881541737438,
   "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B127）"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價（相對基準）",
-  "value": -0.0126121265192237,
+  "value": -0.0126382137930901,
   "source": "Sens!C127"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 190.24346594522075,
+  "value": 189.99356759804596,
   "source": "本頁計算：Val!B56 ×（1 ＋ Sens!C127）"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 223.8384038223741,
+  "value": 223.59039744361948,
   "source": "本頁計算：In!E5 × Val!B25 ＋（1 − 權重）× Val!B36"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": 0.14109261686279528,
+  "value": 0.13962381983138306,
   "source": "本頁計算：目標價 ÷ In!E4 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "營運單項：資料中心份額 ×0.6 上檔",
-  "value": 0.0297630859916731,
+  "value": 0.02828160803631996,
   "source": "本頁計算：目標價 ÷ In!E4 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "營運單項：資料中心毛利率 +10pt 上檔",
-  "value": 0.21559446033575957,
-  "source": "本頁計算：目標價 ÷ In!E4 − 1"
- },
- {
-  "page": "Qualcomm",
-  "fig": "圖1",
-  "label": "營運單項：資料中心份額 ×1.4 上檔",
-  "value": 0.2505771768394991,
+  "value": 0.2141350617229829,
   "source": "本頁計算：目標價 ÷ In!E4 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": 0.15774069708117722,
+  "value": 0.1562855517759809,
   "source": "本頁計算：目標價 ÷ In!E4 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": 0.12670101240876974,
+  "value": 0.1252210103526561,
   "source": "本頁計算：目標價 ÷ In!E4 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": 0.32566422163088005,
+  "value": 0.32419542459946404,
   "source": "本頁計算：目標價 ÷ In!E4 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 0.9614711477921795,
+  "value": 0.9627103338666464,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 101.426270671612,
+  "value": 101.459187213599,
   "source": "Val!B16"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 66.1903327400738,
+  "value": 66.2106908979428,
   "source": "Val!C16"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 29.4743245775324,
+  "value": 29.4819746449761,
   "source": "Val!D16"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.548714521293585,
+  "value": 0.54881263750576,
   "source": "Val!B23"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.514359462019709,
+  "value": 0.514460161022703,
   "source": "Val!C23"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.417739695456745,
+  "value": 0.417841537144063,
   "source": "Val!D23"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.41205531061178025,
+  "value": -0.4148696914351596,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.6371745221090839,
+  "value": -0.6401114033905887,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.8723102336906035,
+  "value": -0.8753724665555422,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Qualcomm",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.639678647130138,
+  "value": -0.6426162411929701,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -906,595 +885,595 @@
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "情境權重 全押C／全押A 低案",
-  "value": -0.381336440377182,
+  "value": -0.381882607649065,
   "source": "Sens!B97"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "情境權重 全押C／全押A 高案",
-  "value": 0.363131810651231,
+  "value": 0.363653889546802,
   "source": "Sens!C97"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "同業比較法：同業不含 Arm、AMD 低案",
-  "value": -0.318327614967235,
+  "value": -0.318737889522527,
   "source": "Sens!B98"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 低案",
-  "value": 0.273692512756592,
+  "value": 0.274560797137459,
   "source": "Sens!B99"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 高案",
-  "value": -0.273692512756592,
+  "value": -0.274560797137459,
   "source": "Sens!C99"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "同業比較法：同業不含 Arm 低案",
-  "value": -0.176141696931071,
+  "value": -0.176368716055329,
   "source": "Sens!B100"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "同業比較不加歷史倍數調整 低案",
-  "value": 0.161749889571214,
+  "value": 0.161958359904581,
   "source": "Sens!B101"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "同業比較法：同業不含 AMD 低案",
-  "value": -0.116087238269979,
+  "value": -0.116236856580854,
   "source": "Sens!B102"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 ×0.6／×1.4 低案",
-  "value": -0.0975639744100706,
+  "value": -0.0977008464174933,
   "source": "Sens!B103"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 ×0.6／×1.4 高案",
-  "value": 0.0959471285316957,
+  "value": 0.0960816805581404,
   "source": "Sens!C103"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心毛利率 −10pt／+10pt 低案",
-  "value": -0.0652899180767569,
+  "value": -0.0653823135274798,
   "source": "Sens!B104"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心毛利率 −10pt／+10pt 高案",
-  "value": 0.065289918076757,
+  "value": 0.06538231352748,
   "source": "Sens!C104"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "手機年增 −4pt／+4pt 低案",
-  "value": -0.0601706122358047,
+  "value": -0.0602579025930761,
   "source": "Sens!B105"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "手機年增 −4pt／+4pt 高案",
-  "value": 0.064406575821699,
+  "value": 0.0645011163697098,
   "source": "Sens!C105"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QCT 毛利率 FY2028 起 −2pt／+2pt 低案",
-  "value": -0.0564798057486742,
+  "value": -0.056558787743085,
   "source": "Sens!B106"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QCT 毛利率 FY2028 起 −2pt／+2pt 高案",
-  "value": 0.0564798057486744,
+  "value": 0.0565587877430851,
   "source": "Sens!C106"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 FY2028 ×0.6／×1.4 低案",
-  "value": -0.0535568531838612,
+  "value": -0.0536273210771038,
   "source": "Sens!B107"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 FY2028 ×0.6／×1.4 高案",
-  "value": 0.038620127902413,
+  "value": 0.0386689509941665,
   "source": "Sens!C107"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "每年股數淨減少率 低／高 低案",
-  "value": -0.0472034843871703,
+  "value": -0.0472643223027471,
   "source": "Sens!B108"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "每年股數淨減少率 低／高 高案",
-  "value": 0.0303357442091163,
+  "value": 0.0303748422432788,
   "source": "Sens!C108"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 FY2029 起 ×0.6／×1.4 低案",
-  "value": -0.0453325126842537,
+  "value": -0.045401646174161,
   "source": "Sens!B109"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 FY2029 起 ×0.6／×1.4 高案",
-  "value": 0.0387645557326937,
+  "value": 0.0388235296042525,
   "source": "Sens!C109"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QCT 毛利率 −1.5pt／+1.5pt 低案",
-  "value": -0.0434963537148349,
+  "value": -0.0435572820602868,
   "source": "Sens!B110"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QCT 毛利率 −1.5pt／+1.5pt 高案",
-  "value": 0.0434963537148352,
+  "value": 0.0435572820602872,
   "source": "Sens!C110"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "量：改用資料中心層讀數 低案",
-  "value": -0.0429357557775912,
+  "value": -0.0429914597596233,
   "source": "Sens!B111"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "手機 FY2027 年增 −6pt／+6pt 低案",
-  "value": -0.0407042578310661,
+  "value": -0.0407603182045706,
   "source": "Sens!B112"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "手機 FY2027 年增 −6pt／+6pt 高案",
-  "value": 0.040673860536155,
+  "value": 0.0407298772443219,
   "source": "Sens!C112"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "車用年增 −5pt／+5pt 低案",
-  "value": -0.0364830562852418,
+  "value": -0.036537544625677,
   "source": "Sens!B113"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "車用年增 −5pt／+5pt 高案",
-  "value": 0.040211279786033,
+  "value": 0.040272244704159,
   "source": "Sens!C113"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2028 資料中心毛利率 低／高 低案",
-  "value": -0.0349698394585857,
+  "value": -0.0350152442384174,
   "source": "Sens!B114"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2028 資料中心毛利率 低／高 高案",
-  "value": 0.0349698394585858,
+  "value": 0.0350152442384177,
   "source": "Sens!C114"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2026 Apple 數據機 低／高 低案",
-  "value": 0.03339960903771,
+  "value": 0.0334455800115741,
   "source": "Sens!B115"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2026 Apple 數據機 低／高 高案",
-  "value": -0.0333839759475202,
+  "value": -0.0334299259044076,
   "source": "Sens!C115"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "IoT 年增 −4pt／+4pt 低案",
-  "value": -0.0296858263063791,
+  "value": -0.0297298966835085,
   "source": "Sens!B116"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "IoT 年增 −4pt／+4pt 高案",
-  "value": 0.0322474179190282,
+  "value": 0.0322958630901229,
   "source": "Sens!C116"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2028 起營業費用年增對營收年增的彈性 低／高 低案",
-  "value": 0.0118170290848219,
+  "value": 0.0118339368872462,
   "source": "Sens!B117"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2028 起營業費用年增對營收年增的彈性 低／高 高案",
-  "value": -0.0316747611796767,
+  "value": -0.031720716047691,
   "source": "Sens!C117"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2027 non-GAAP 營業費用年增 低／高 低案",
-  "value": 0.0265947529991841,
+  "value": 0.0266319512949262,
   "source": "Sens!B118"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2027 non-GAAP 營業費用年增 低／高 高案",
-  "value": -0.0265947529991841,
+  "value": -0.0266319512949262,
   "source": "Sens!C118"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "車用 FY2027 年增 −10pt／+10pt 低案",
-  "value": -0.0257548887764104,
+  "value": -0.0257907567856014,
   "source": "Sens!B119"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "車用 FY2027 年增 −10pt／+10pt 高案",
-  "value": 0.0257565153780377,
+  "value": 0.0257923856198266,
   "source": "Sens!C119"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 低案",
-  "value": 0.0256520723348979,
+  "value": 0.0257136162513554,
   "source": "Sens!B120"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 高案",
-  "value": -0.0196192600063823,
+  "value": -0.0196725617640443,
   "source": "Sens!C120"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營業費用年增下限 低／高 低案",
-  "value": 0.0119918219028532,
+  "value": 0.0120117713828911,
   "source": "Sens!B121"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營業費用年增下限 低／高 高案",
-  "value": -0.0248751401069821,
+  "value": -0.0249147701118483,
   "source": "Sens!C121"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QTL 授權年增 −2pt／+2pt 低案",
-  "value": -0.0222909657750865,
+  "value": -0.0223236457435271,
   "source": "Sens!B122"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QTL 授權年增 −2pt／+2pt 高案",
-  "value": 0.0233328430932918,
+  "value": 0.0233672529343674,
   "source": "Sens!C122"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "Amazon 認股權證全數計入股數 低案",
-  "value": -0.0230463129978904,
+  "value": -0.0230482812500603,
   "source": "Sens!B123"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "無槓桿 β −0.3／+0.3 低案",
-  "value": 0.0198047924265112,
+  "value": 0.0198529568256893,
   "source": "Sens!B124"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "無槓桿 β −0.3／+0.3 高案",
-  "value": -0.0160050059550088,
+  "value": -0.0160479757802159,
   "source": "Sens!C124"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "non-GAAP 稅率 低／高 低案",
-  "value": 0.00967949012581326,
+  "value": 0.00969196547611317,
   "source": "Sens!B125"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "non-GAAP 稅率 低／高 高案",
-  "value": -0.019358980251626,
+  "value": -0.0193839309522256,
   "source": "Sens!C125"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "IoT FY2027 年增 −6pt／+6pt 低案",
-  "value": -0.01802319950457,
+  "value": -0.0180482841668219,
   "source": "Sens!B126"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "IoT FY2027 年增 −6pt／+6pt 高案",
-  "value": 0.018022825002143,
+  "value": 0.0180479091492662,
   "source": "Sens!C126"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 低案",
-  "value": 0.014589595947218,
+  "value": 0.0146203788080379,
   "source": "Sens!B127"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 高案",
-  "value": -0.0126121265192237,
+  "value": -0.0126382137930901,
   "source": "Sens!C127"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "股票薪酬占營收 低／高 低案",
-  "value": 0.0142386855752241,
+  "value": 0.0142638197648461,
   "source": "Sens!B128"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "股票薪酬占營收 低／高 高案",
-  "value": -0.00949245705014934,
+  "value": -0.00950921317656406,
   "source": "Sens!C128"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 FY2027 ×0.6／×1.4 低案",
-  "value": -0.0139012000192067,
+  "value": -0.0139207038167193,
   "source": "Sens!B129"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資料中心份額 FY2027 ×0.6／×1.4 高案",
-  "value": 0.00675447826569897,
+  "value": 0.00676400512810971,
   "source": "Sens!C129"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "CY2030–CY2032 AI IT 資本支出年增 低／高 低案",
-  "value": -0.0137300990555226,
+  "value": -0.0137564739743531,
   "source": "Sens!B130"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "CY2030–CY2032 AI IT 資本支出年增 低／高 高案",
-  "value": 0.0109930180170226,
+  "value": 0.0110141901450482,
   "source": "Sens!C130"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "Apple 晶片營收留存 歸零／加倍 低案",
-  "value": -0.0132731016030506,
+  "value": -0.0132916099773223,
   "source": "Sens!B131"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "Apple 晶片營收留存 歸零／加倍 高案",
-  "value": 0.0108127337130941,
+  "value": 0.0108278070485057,
   "source": "Sens!C131"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營業外：利息收入 低／高 低案",
-  "value": -0.00954136257013438,
+  "value": -0.00955365989559809,
   "source": "Sens!B132"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營業外：利息收入 低／高 高案",
-  "value": 0.0095413625701346,
+  "value": 0.00955365989559853,
   "source": "Sens!C132"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "有效稅率 低／高 低案",
-  "value": 0.00692307119253943,
+  "value": 0.00693533630218735,
   "source": "Sens!B133"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "有效稅率 低／高 高案",
-  "value": -0.00923076159005276,
+  "value": -0.0092471150695832,
   "source": "Sens!C133"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00885101131341237,
+  "value": 0.00886491522407829,
   "source": "Sens!B134"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00885101131341237,
+  "value": -0.00886491522407829,
   "source": "Sens!C134"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "永續期 RONIC 高於 WACC 5pt 低案",
-  "value": 0.00655654798320704,
+  "value": 0.00657341721367644,
   "source": "Sens!B135"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.00556774256283166,
+  "value": -0.00557597589932091,
   "source": "Sens!B136"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營業外：利息費用 低／高 低案",
-  "value": 0.00318045419004509,
+  "value": 0.00318455329853307,
   "source": "Sens!B137"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營業外：利息費用 低／高 高案",
-  "value": -0.00318045419004476,
+  "value": -0.00318455329853273,
   "source": "Sens!C137"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "折舊攤銷占營收 低／高 低案",
-  "value": -0.0029503371044709,
+  "value": -0.00295497174135939,
   "source": "Sens!B138"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "折舊攤銷占營收 低／高 高案",
-  "value": 0.00295033710447079,
+  "value": 0.0029549717413595,
   "source": "Sens!C138"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "購併無形資產攤銷 低／高 低案",
-  "value": 0.00270937515156411,
+  "value": 0.00271411485107942,
   "source": "Sens!B139"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "購併無形資產攤銷 低／高 高案",
-  "value": -0.00270937515156422,
+  "value": -0.00271411485107931,
   "source": "Sens!C139"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00255864113518767,
+  "value": 0.00256266409389516,
   "source": "Sens!B140"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00255864113518789,
+  "value": -0.00256266409389527,
   "source": "Sens!C140"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QCT 毛利率 FY2027 −2pt／+2pt 低案",
-  "value": -0.00151533253777236,
+  "value": -0.00151758833729787,
   "source": "Sens!B141"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "QCT 毛利率 FY2027 −2pt／+2pt 高案",
-  "value": 0.00151533253777236,
+  "value": 0.00151758833729798,
   "source": "Sens!C141"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2027 資料中心毛利率 低／高 低案",
-  "value": -0.000974104316391666,
+  "value": -0.000975554416617119,
   "source": "Sens!B142"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "FY2027 資料中心毛利率 低／高 高案",
-  "value": 0.000974104316391555,
+  "value": 0.000975554416617008,
   "source": "Sens!C142"
  },
  {
   "page": "Qualcomm",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.000919339103182204,
+  "value": -0.000921162066947923,
   "source": "Sens!B143"
  },
  {
@@ -2110,42 +2089,42 @@
   "page": "Qualcomm",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.0529699322744514,
+  "value": 0.0528358170375833,
   "source": "RevDCF!B8"
  },
  {
   "page": "Qualcomm",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.561019410408557,
+  "value": 0.562311737360292,
   "source": "RevDCF!B11"
  },
  {
   "page": "Qualcomm",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.20593890528785,
+  "value": 0.205939482983126,
   "source": "RevDCF!B10"
  },
  {
   "page": "Qualcomm",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 2.87230905397501,
+  "value": 2.87904199586523,
   "source": "RevDCF!B12"
  },
  {
   "page": "Qualcomm",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 2.82343036071627,
+  "value": 2.83002325610921,
   "source": "RevDCF!B13"
  },
  {
   "page": "Qualcomm",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -1.13686837721616e-13,
+  "value": 2.8421709430404e-14,
   "source": "RevDCF!B9"
  },
  {
@@ -3657,7 +3636,7 @@
   "page": "Qualcomm",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.639678647130138,
+  "value": -0.6426162411929701,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]
