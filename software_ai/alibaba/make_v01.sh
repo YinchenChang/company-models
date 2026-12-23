@@ -1,5 +1,5 @@
 #!/bin/bash
-# 阿里巴巴個股模型 v0.1：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → 重算 → 具名範圍修正 → 核對 → HTML → 治理。
+# 阿里巴巴個股模型 v0.1.1：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → 重算 → 具名範圍修正 → 核對 → HTML → 治理。
 #   bash software_ai/alibaba/make_v01.sh                # 沿用 data/sens_v01_<VDATE>.json
 #   SENS=1 JOBS=1 bash software_ai/alibaba/make_v01.sh   # 重跑敏感度與反解（JOBS＝並行數，預設 1）
 # 市場輸入（現價、匯率、rf、同業 P/S、相對倍數）建置時讀 software_ai/data 下的檔案，不寫死（G14）。
@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 T=software_ai/alibaba
 WD="${WD:-/home/claude/scratch/alibaba/wd}"; mkdir -p "$WD" $T/dist
 LO="${LO_PROFILE:-$WD/lo}"
-VDATE="${VDATE:-20261221}"; VER="${VER:-0.1}"; export VDATE
+VDATE="${VDATE:-20261223}"; VER="${VER:-0.1.1}"; export VDATE
 OUT="${VDATE}_阿里巴巴個股模型_v${VER}.xlsx"
 SJ="$T/data/sens_v${VER//./}_${VDATE}.json"
 python3 $T/facts_alibaba.py

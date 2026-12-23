@@ -19,7 +19,7 @@ bb_q4,250,US$M,Assumed,150,400,"https://www.sec.gov/Archives/edgar/data/769397/0
 tx_q4adj,-163.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24） 指引附註：Q4 含約 1.63 億美元稅務準備迴轉,,Q4 FY2027 稅務準備迴轉（GAAP 稅費減項）,,source
 beta_sa,1.24,x,Verified,,,https://stockanalysis.com/stocks/adsk/statistics/（頁面 2026-12-05；價格 2026-12-04 收盤）,,原始 β：StockAnalysis（5 年）,,source
 beta_yh,1.33,x,Verified,,,https://finance.yahoo.com/quote/ADSK/key-statistics/（頁面 2026-10-23 存檔）,,原始 β：Yahoo Finance（5 年月報酬）,,source
-blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+blume_a,0.67,x,Assumed,0.5,0.8,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
 beta,"=AVERAGE(blume_a*beta_sa+1-blume_a,blume_a*beta_yh+1-blume_a)",x,Derived,0.89,1.49,兩來源 Blume 調整後平均；低／高＝基準 ∓ 0.3（Analogy）,,β（Blume 調整後兩來源平均）,,
 erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
 tax,0.21,%,Assumed,0.17,0.25,GAAP 有效稅率 FY2024 20.2%、FY2025 19.7%、FY2026 29.9%（含一次性）、9M FY2027 9.9%（含稅務準備迴轉；Hist 頁 Derived）,,稅率（NOPAT 與損益）,,
@@ -56,17 +56,17 @@ g_mfg_33,0.06,%,Assumed,0.04,0.08,收斂假設；無直接證據,,FY2033 MFG 年
 g_oth_28,0.22,%,Assumed,0.12,0.3,"其他產品 9M 年增 20.6%；MaintainX FY2027 貢獻約 6,000 萬美元（約半年；法說會分析師問答，Interested-party）",,FY2028 其他產品年增（M&E＋營運維護；含 MaintainX 由 6 個月變 12 個月）,,
 g_oth_33,0.08,%,Assumed,0.05,0.12,收斂假設；無直接證據,,FY2033 其他產品年增,,
 acad_exp,0.6,%,Assumed,0.4,0.8,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026）：AutoCAD LT 以 2D 製圖為主；AutoCAD 含 3D 與產業工具組；席位數未揭露（未找到）,,AutoCAD 與 LT 中以 2D 製圖與文件為主、可被 AI 自動化取代的席位占比,,source
-repl_A,0.01,%,Assumed,,,情境設定：侵蝕慢,,情境 A：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
-repl_B,0.03,%,Assumed,,,情境設定：基準；公司未揭露席位數（未找到）；AutoCAD 與 LT 營收 Q3 仍年增 11%（尚未見席位萎縮），NR3 在 100–110% 上緣（Interested-party）,,情境 B：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
-repl_C,0.06,%,Assumed,,,情境設定：侵蝕快,,情境 C：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
+repl_A,0.01,%,Assumed,0.0,0.03,情境設定：侵蝕慢,,情境 A：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
+repl_B,0.03,%,Assumed,0.01,0.06,情境設定：基準；公司未揭露席位數（未找到）；AutoCAD 與 LT 營收 Q3 仍年增 11%（尚未見席位萎縮），NR3 在 100–110% 上緣（Interested-party）,,情境 B：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
+repl_C,0.06,%,Assumed,0.03,0.1,情境設定：侵蝕快,,情境 C：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
 plat_fac,0.25,x,Assumed,0.0,0.5,BIM 與 CAD／CAM 檔案格式（RVT、DWG、Fusion 資料模型）承載工程資料與跨團隊協作，模型需要可稽核的設計紀錄；AI 生成設計也在 Autodesk 平台上執行；無量化證據,,AEC 與 MFG 席位受 AI 侵蝕的比例（相對 AutoCAD 可取代席位的減少率）,,
 ntm_27,0.015,%,Interested-party,,,Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：NTM 使 FY2027 全年營收年增約多 1.5 個百分點（Q1 約 3.5 個百分點，Q3、Q4 無效果）；新交易模式（NTM）：通路夥伴從『轉售』改為『代理』，公司直接向客戶開票並以總額認列營收，夥伴佣金改列營業費用,,對照：NTM 對 FY2027 營收年增的墊高（已含於實績）,,source
 ntm_28,-0.007,%,Assumed,-0.015,0.0,Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：NTM 在 FY2028 上半年轉為營收年增逆風（Interested-party；幅度未揭露，未找到）；以 Q1 FY2027 墊高 3.5 與 Q2 約 2 個百分點的一半延續推得全年約 −0.7%（Assumed）,,NTM 對 FY2028 三大家族營收的水準效果（Q1–Q2 FY2028 轉為逆風）,,source
 ai_rev_27,10.0,US$M,Assumed,0.0,30.0,Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：尚未對無頭代理自動化收費；AI 營收未揭露（未找到）,,FY2027 AI 計價營收（AI 功能點數、代理自動化與用量計價）,,source
 ai_px,0.1,%,Assumed,0.05,0.15,公司未揭露 AI 計價結構（未找到）；以 Veeva 公開的 10% 加價作量級類比（Analogy，不同公司、不同產業）,,AI 計價加價率（占所適用產品訂閱的比例）,,
-ad_A,0.4,%,Assumed,,,情境設定：工程資料與代理自動化放量,,情境 A：FY2033 AI 計價採用率（占三大家族訂閱）,,
-ad_B,0.2,%,Assumed,,,情境設定：基準；無採用率揭露（未找到）；Fusion 限制條件統計 380 萬次（法說會，Interested-party）只顯示使用量,,情境 B：FY2033 AI 計價採用率,,
-ad_C,0.08,%,Assumed,,,情境設定：慢,,情境 C：FY2033 AI 計價採用率,,
+ad_A,0.4,%,Assumed,0.2,0.6,情境設定：工程資料與代理自動化放量,,情境 A：FY2033 AI 計價採用率（占三大家族訂閱）,,
+ad_B,0.2,%,Assumed,0.08,0.4,情境設定：基準；無採用率揭露（未找到）；Fusion 限制條件統計 380 萬次（法說會，Interested-party）只顯示使用量,,情境 B：FY2033 AI 計價採用率,,
+ad_C,0.08,%,Assumed,0.0,0.2,情境設定：慢,,情境 C：FY2033 AI 計價採用率,,
 price_0,0.5,US$,Assumed,0.25,1.0,公司未揭露每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy）,,每 AI 任務的等效售價（只用於換算任務數與推論成本）,,
 ctx_m,6,x,Assumed,2,20,多步驟設計與檔案檢索（圖紙、BIM 模型、限制條件）使每任務 token 高於基礎任務；無揭露,,設計代理任務相對 0.1 小時任務的 token 倍數,,
 mix_L,0.2,%,Analogy,,,選哪一層價格屬類比（工作單 G2.1）；公司未揭露所用模型與用量（未找到）,,模型組合：Luna 占比,,

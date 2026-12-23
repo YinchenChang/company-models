@@ -149,7 +149,7 @@ def main():
         p = pos_by_tk[tk]
         rm = m.get("relmult")
         rec = {"tk": tk, "score": p["score"], "rank_all": p["rank_all"], "folder": m["folder"], "name": p["short"], "sub": p["sub"], "sub_name": p["sub_name"], "layer": p["layer"],
-               "status": m["status"], "ccy": rm["ccy"] if rm else None}
+               "status": m["status"], "ccy": m.get("ccy")}   # 現價幣別（extract_models.price_ccy，讀模型 In 頁），不用相對倍數檔幣別
         if m["status"] == "ok":
             for k in ("price", "dcf", "comp", "tp", "upside", "rating", "rec", "scen", "sbc_dcf", "sbc_abc", "ai_net", "sbc_status"):   # sbc_status：外部稽核優化 W3-8(d)（2026-11-23）
                 rec[k] = m.get(k)

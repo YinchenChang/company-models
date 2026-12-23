@@ -2880,6 +2880,30 @@
   "incentive": ""
  },
  {
+  "id": "mi.h127",
+  "metric": "非控制權益（2026-09-30；百萬日圓位為 10）",
+  "value": 0.01,
+  "unit": "十億日圓",
+  "period": "期末",
+  "basis": "J-GAAP 資產負債表",
+  "source": "Capcom 決算短信英文版 FY3/2027 上半期（Consolidated Financial Results for the Six Months Ended September 30, 2026；第 1、8、11 頁，2026-12-23 讀原檔）",
+  "date": "2026-11-29",
+  "tag": "Verified",
+  "incentive": ""
+ },
+ {
+  "id": "sec.buy.h127",
+  "metric": "投資有價證券購入（FY3/2027 上半期現金流量表）",
+  "value": 14.527,
+  "unit": "十億日圓",
+  "period": "FY3/2027 上半期",
+  "basis": "J-GAAP 現金流量表",
+  "source": "Capcom 決算短信英文版 FY3/2027 上半期（Consolidated Financial Results for the Six Months Ended September 30, 2026；第 1、8、11 頁，2026-12-23 讀原檔）",
+  "date": "2026-11-29",
+  "tag": "Verified",
+  "incentive": ""
+ },
+ {
   "id": "ta.h127",
   "metric": "總資產（2026-09-30）",
   "value": 365.399,

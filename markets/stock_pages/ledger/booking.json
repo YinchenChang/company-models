@@ -122,7 +122,7 @@
   "page": "Booking",
   "fig": "資料狀態",
   "label": "模型失效條件（模型原文）",
-  "value": "失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B 36,137 百萬美元）通過；敏感度 84 案中收支關卡不通過 0 案。估值評等（中立）的推翻條件見重判觸發點與 Recon 頁反解。",
+  "value": "失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B 36,137 百萬美元）通過；敏感度 96 案中收支關卡不通過 0 案。估值評等（中立）的推翻條件見重判觸發點與 Recon 頁反解。",
   "source": "README!A52"
  },
  {
@@ -1017,758 +1017,926 @@
  {
   "page": "Booking",
   "fig": "圖1",
+  "label": "敏感度：情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：低",
+  "value": 145.24143658788,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：低",
+  "value": -0.0010431898089982,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：高",
+  "value": 145.537828549977,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：高",
+  "value": 0.000995365963916583,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：低",
+  "value": 147.643738856715,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：低",
+  "value": 0.0154796170976794,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：高",
+  "value": 141.978052635559,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）：高",
+  "value": -0.0234884347750696,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：低",
+  "value": 144.997905271781,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：低",
+  "value": -0.0027181750778521,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：高",
+  "value": 145.788313123606,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：高",
+  "value": 0.00271817507785066,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：低",
+  "value": 145.110583312967,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：低",
+  "value": -0.00194318620934397,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：高",
+  "value": 145.958160967147,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）：高",
+  "value": 0.00388637241868928,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：低",
+  "value": 145.901944685526,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：低",
+  "value": 0.00349972217143057,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：高",
+  "value": 144.629855965946,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：高",
+  "value": -0.00524958325713898,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：低",
+  "value": 147.980718873582,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：低",
+  "value": 0.0177973336574704,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：高",
+  "value": 143.452401940777,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）：高",
+  "value": -0.0133480002431049,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Booking",
+  "fig": "圖1",
   "label": "敏感度：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：低",
   "value": 154.479105541091,
-  "source": "Sens!D34"
+  "source": "Sens!D46"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：低",
   "value": 0.0624926201354083,
-  "source": "Sens!E34"
+  "source": "Sens!E46"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：高",
   "value": 136.307112854296,
-  "source": "Sens!D35"
+  "source": "Sens!D47"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：行銷費用占總預訂額 FY2032（由 FY2026E 線性）：高",
   "value": -0.0624926201354096,
-  "source": "Sens!E35"
+  "source": "Sens!E47"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：低",
   "value": 148.421774645493,
-  "source": "Sens!D36"
+  "source": "Sens!D48"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：低",
   "value": 0.0208308733784712,
-  "source": "Sens!E36"
+  "source": "Sens!E48"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：高",
   "value": 142.364443749894,
-  "source": "Sens!D37"
+  "source": "Sens!D49"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）：高",
   "value": -0.0208308733784726,
-  "source": "Sens!E37"
+  "source": "Sens!E49"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
   "value": 149.625416477463,
-  "source": "Sens!D38"
+  "source": "Sens!D50"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
   "value": 0.0291094076130847,
-  "source": "Sens!E38"
+  "source": "Sens!E50"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
   "value": 141.160801917924,
-  "source": "Sens!D39"
+  "source": "Sens!D51"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：固定費用（人事＋一般及行政＋資訊科技）占營收 FY2032（由 FY2026E 線性；以代理效果前營",
   "value": -0.0291094076130861,
-  "source": "Sens!E39"
+  "source": "Sens!E51"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷占營收（近四季，剔除 FTC）：低",
   "value": 145.704418422453,
-  "source": "Sens!D40"
+  "source": "Sens!D52"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷占營收（近四季，剔除 FTC）：低",
   "value": 0.00214115528911418,
-  "source": "Sens!E40"
+  "source": "Sens!E52"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷占營收（近四季，剔除 FTC）：高",
   "value": 144.441198946153,
-  "source": "Sens!D41"
+  "source": "Sens!D53"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷占營收（近四季，剔除 FTC）：高",
   "value": -0.00654714832630943,
-  "source": "Sens!E41"
+  "source": "Sens!E53"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：低",
   "value": 145.898370640745,
-  "source": "Sens!D42"
+  "source": "Sens!D54"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：低",
   "value": 0.00347514023078199,
-  "source": "Sens!E42"
+  "source": "Sens!E54"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：高",
   "value": 144.635217033116,
-  "source": "Sens!D43"
+  "source": "Sens!D55"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：高",
   "value": -0.00521271034617665,
-  "source": "Sens!E43"
+  "source": "Sens!E55"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：現金收益率（EPS 用）：低",
   "value": 145.393109197694,
-  "source": "Sens!D44"
+  "source": "Sens!D56"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：現金收益率（EPS 用）：低",
   "value": 0.0,
-  "source": "Sens!E44"
+  "source": "Sens!E56"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：現金收益率（EPS 用）：高",
   "value": 145.393109197694,
-  "source": "Sens!D45"
+  "source": "Sens!D57"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：現金收益率（EPS 用）：高",
   "value": 0.0,
-  "source": "Sens!E45"
+  "source": "Sens!E57"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
   "value": 149.352886252259,
-  "source": "Sens!D46"
+  "source": "Sens!D58"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
   "value": 0.0272349706008503,
-  "source": "Sens!E46"
+  "source": "Sens!E58"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
   "value": 142.405044422849,
-  "source": "Sens!D47"
+  "source": "Sens!D59"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
   "value": -0.0205516258049182,
-  "source": "Sens!E47"
+  "source": "Sens!E59"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（負＝現金流入）：低",
   "value": 146.573981424198,
-  "source": "Sens!D48"
+  "source": "Sens!D60"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（負＝現金流入）：低",
   "value": 0.00812192705019288,
-  "source": "Sens!E48"
+  "source": "Sens!E60"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（負＝現金流入）：高",
   "value": 144.999485122192,
-  "source": "Sens!D49"
+  "source": "Sens!D61"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（負＝現金流入）：高",
   "value": -0.00270730901673188,
-  "source": "Sens!E49"
+  "source": "Sens!E61"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
   "value": 157.291412946707,
-  "source": "Sens!D50"
+  "source": "Sens!D62"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
   "value": 0.0818354034429174,
-  "source": "Sens!E50"
+  "source": "Sens!E62"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
   "value": 136.30261774504,
-  "source": "Sens!D51"
+  "source": "Sens!D63"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
   "value": -0.0625235370700622,
-  "source": "Sens!E51"
+  "source": "Sens!E63"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
   "value": 153.705766230155,
-  "source": "Sens!D52"
+  "source": "Sens!D64"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
   "value": 0.0571736657832838,
-  "source": "Sens!E52"
+  "source": "Sens!E64"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
   "value": 138.572486168347,
-  "source": "Sens!D53"
+  "source": "Sens!D65"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
   "value": -0.0469115975783452,
-  "source": "Sens!E53"
+  "source": "Sens!E65"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：低",
   "value": 145.929410431111,
-  "source": "Sens!D54"
+  "source": "Sens!D66"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：低",
   "value": 0.0036886289616942,
-  "source": "Sens!E54"
+  "source": "Sens!E66"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：高",
   "value": 144.34032238074,
-  "source": "Sens!D55"
+  "source": "Sens!D67"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：高",
   "value": -0.00724096776499994,
-  "source": "Sens!E55"
+  "source": "Sens!E67"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：永續成長率（美元名目）：低",
   "value": 144.904735364519,
-  "source": "Sens!D56"
+  "source": "Sens!D68"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（美元名目）：低",
   "value": -0.00335898885352637,
-  "source": "Sens!E56"
+  "source": "Sens!E68"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：永續成長率（美元名目）：高",
   "value": 145.881483030868,
-  "source": "Sens!D57"
+  "source": "Sens!D69"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（美元名目）：高",
   "value": 0.00335898885352504,
-  "source": "Sens!E57"
+  "source": "Sens!E69"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
   "value": 104.821625293479,
-  "source": "Sens!D58"
+  "source": "Sens!D70"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
   "value": -0.279046814034693,
-  "source": "Sens!E58"
+  "source": "Sens!E70"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
   "value": 175.930046721597,
-  "source": "Sens!D59"
+  "source": "Sens!D71"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
   "value": 0.210030156810126,
-  "source": "Sens!E59"
+  "source": "Sens!E71"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
   "value": 140.331259107929,
-  "source": "Sens!D60"
+  "source": "Sens!D72"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
   "value": -0.0348149242952218,
-  "source": "Sens!E60"
+  "source": "Sens!E72"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
   "value": 145.393109197694,
-  "source": "Sens!D61"
+  "source": "Sens!D73"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
   "value": 0.0,
-  "source": "Sens!E61"
+  "source": "Sens!E73"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
   "value": 139.062275077079,
-  "source": "Sens!D62"
+  "source": "Sens!D74"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
   "value": -0.0435428759694964,
-  "source": "Sens!E62"
+  "source": "Sens!E74"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
   "value": 151.723943318308,
-  "source": "Sens!D63"
+  "source": "Sens!D75"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
   "value": 0.0435428759694947,
-  "source": "Sens!E63"
+  "source": "Sens!E75"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾",
   "value": 168.736344683734,
-  "source": "Sens!D64"
+  "source": "Sens!D76"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾",
   "value": 0.160552557235021,
-  "source": "Sens!E64"
+  "source": "Sens!E76"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：低",
   "value": 149.123813657687,
-  "source": "Sens!D65"
+  "source": "Sens!D77"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：低",
   "value": 0.0256594310458049,
-  "source": "Sens!E65"
+  "source": "Sens!E77"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
   "value": 141.865548815959,
-  "source": "Sens!D66"
+  "source": "Sens!D78"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
   "value": -0.0242622253640516,
-  "source": "Sens!E66"
+  "source": "Sens!E78"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
   "value": 136.012865704288,
-  "source": "Sens!D67"
+  "source": "Sens!D79"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
   "value": -0.064516424094426,
-  "source": "Sens!E67"
+  "source": "Sens!E79"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：相對倍數的 TTM 成長比剔除 FTC 一次性減項（本公司 TTM 營收加回 900；同業不變）：高",
   "value": 157.886155704034,
-  "source": "Sens!D68"
+  "source": "Sens!D80"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數的 TTM 成長比剔除 FTC 一次性減項（本公司 TTM 營收加回 900；同業不變）：高",
   "value": 0.0859259876570448,
-  "source": "Sens!E68"
+  "source": "Sens!E80"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：AI 代理不利組合：情境 B 的代理占比與抽成流失改用情境 C 值（agp_B＝0.25、agc_B",
   "value": 138.204196734582,
-  "source": "Sens!D69"
+  "source": "Sens!D81"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 代理不利組合：情境 B 的代理占比與抽成流失改用情境 C 值（agp_B＝0.25、agc_B",
   "value": -0.0494446573347345,
-  "source": "Sens!E69"
+  "source": "Sens!E81"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：AI 代理有利組合：情境 B 的新增需求比例與抽成流失改用情境 A 值（agu_B＝0.30、agc",
   "value": 148.905758874993,
-  "source": "Sens!D70"
+  "source": "Sens!D82"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 代理有利組合：情境 B 的新增需求比例與抽成流失改用情境 A 值（agu_B＝0.30、agc",
   "value": 0.0241596709547163,
-  "source": "Sens!E70"
+  "source": "Sens!E82"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：AI 代理極端不利組合：FY2032 代理占四成總預訂額、無新增需求、抽成流失六成（壓力測試，超出情",
   "value": 123.266071794555,
-  "source": "Sens!D71"
+  "source": "Sens!D83"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 代理極端不利組合：FY2032 代理占四成總預訂額、無新增需求、抽成流失六成（壓力測試，超出情",
   "value": -0.152187662298714,
-  "source": "Sens!E71"
+  "source": "Sens!E83"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：情境 B 代理占比改用 A 值 10%：低",
   "value": 146.318231799866,
-  "source": "Sens!D72"
+  "source": "Sens!D84"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 代理占比改用 A 值 10%：低",
   "value": 0.00636290541743967,
-  "source": "Sens!E72"
+  "source": "Sens!E84"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：情境 B 代理占比改用 C 值 25%：高",
   "value": 143.490714561879,
-  "source": "Sens!D73"
+  "source": "Sens!D85"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 代理占比改用 C 值 25%：高",
   "value": -0.0130844896729451,
-  "source": "Sens!E73"
+  "source": "Sens!E85"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：情境 B 新增需求比例改用 C 值 5%：低",
   "value": 144.624794471641,
-  "source": "Sens!D74"
+  "source": "Sens!D86"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 新增需求比例改用 C 值 5%：低",
   "value": -0.00528439573438044,
-  "source": "Sens!E74"
+  "source": "Sens!E86"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：情境 B 新增需求比例改用 A 值 30%：高",
   "value": 146.545581286773,
-  "source": "Sens!D75"
+  "source": "Sens!D87"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 新增需求比例改用 A 值 30%：高",
   "value": 0.00792659360157399,
-  "source": "Sens!E75"
+  "source": "Sens!E87"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：情境 B 抽成流失比例改用 A 值 10%：低",
   "value": 147.709429114047,
-  "source": "Sens!D76"
+  "source": "Sens!D88"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 抽成流失比例改用 A 值 10%：低",
   "value": 0.0159314284503254,
-  "source": "Sens!E76"
+  "source": "Sens!E88"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：情境 B 抽成流失比例改用 C 值 45%：高",
   "value": 142.304682642556,
-  "source": "Sens!D77"
+  "source": "Sens!D89"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 抽成流失比例改用 C 值 45%：高",
   "value": -0.021241904600432,
-  "source": "Sens!E77"
+  "source": "Sens!E89"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：旅遊需求同時轉弱：FY2027 間夜年增 2%、每間夜總預訂額持平：低",
   "value": 132.121153569382,
-  "source": "Sens!D78"
+  "source": "Sens!D90"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：旅遊需求同時轉弱：FY2027 間夜年增 2%、每間夜總預訂額持平：低",
   "value": -0.0912832506406167,
-  "source": "Sens!E78"
+  "source": "Sens!E90"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：旅遊需求同時轉強：FY2027 間夜年增 8%、每間夜總預訂額 +4%：高",
   "value": 157.310919441049,
-  "source": "Sens!D79"
+  "source": "Sens!D91"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：旅遊需求同時轉強：FY2027 間夜年增 8%、每間夜總預訂額 +4%：高",
   "value": 0.0819695672588618,
-  "source": "Sens!E79"
+  "source": "Sens!E91"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：抽成率同時下滑：FY2032 商家與代理抽成率皆 13.0%：低",
   "value": 137.500687637451,
-  "source": "Sens!D80"
+  "source": "Sens!D92"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：抽成率同時下滑：FY2032 商家與代理抽成率皆 13.0%：低",
   "value": -0.0542833261066805,
-  "source": "Sens!E80"
+  "source": "Sens!E92"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：成本同時不利：FY2032 行銷占總預訂額 5.2%、固定費用占營收 18.5%：低",
   "value": 132.074805574527,
-  "source": "Sens!D81"
+  "source": "Sens!D93"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：成本同時不利：FY2032 行銷占總預訂額 5.2%、固定費用占營收 18.5%：低",
   "value": -0.0916020277484916,
-  "source": "Sens!E81"
+  "source": "Sens!E93"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：成本同時有利：FY2032 行銷占總預訂額 4.0%、固定費用占營收 14.5%：高",
   "value": 158.71141282086,
-  "source": "Sens!D82"
+  "source": "Sens!D94"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：成本同時有利：FY2032 行銷占總預訂額 4.0%、固定費用占營收 14.5%：高",
   "value": 0.0916020277484901,
-  "source": "Sens!E82"
+  "source": "Sens!E94"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：抽成率同時上升：FY2032 商家 14.0%、代理 14.5%（付款與廣告變現提高）：高",
   "value": 150.995606100544,
-  "source": "Sens!D83"
+  "source": "Sens!D95"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：抽成率同時上升：FY2032 商家 14.0%、代理 14.5%（付款與廣告變現提高）：高",
   "value": 0.0385334417412628,
-  "source": "Sens!E83"
+  "source": "Sens!E95"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：長期需求轉弱：FY2032 間夜年增 2%、每間夜總預訂額持平：低",
   "value": 139.19802702406,
-  "source": "Sens!D84"
+  "source": "Sens!D96"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：長期需求轉弱：FY2032 間夜年增 2%、每間夜總預訂額持平：低",
   "value": -0.0426091869677954,
-  "source": "Sens!E84"
+  "source": "Sens!E96"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：長期需求轉強：FY2032 間夜年增 6%、每間夜總預訂額 +3.5%：高",
   "value": 151.311415651411,
-  "source": "Sens!D85"
+  "source": "Sens!D97"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：長期需求轉強：FY2032 間夜年增 6%、每間夜總預訂額 +3.5%：高",
   "value": 0.0407055498460396,
-  "source": "Sens!E85"
+  "source": "Sens!E97"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：被代理侵蝕的完整空方情境：AI 極端不利組合＋抽成率同時降到 13.0%：低",
   "value": 116.325443027665,
-  "source": "Sens!D86"
+  "source": "Sens!D98"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：被代理侵蝕的完整空方情境：AI 極端不利組合＋抽成率同時降到 13.0%：低",
   "value": -0.199924647945349,
-  "source": "Sens!E86"
+  "source": "Sens!E98"
  },
  {
   "page": "Booking",
   "fig": "圖1",
   "label": "敏感度：代理後端的完整多方情境：AI 有利組合＋FY2027 間夜 8%＋商家抽成率 14.0%：高",
   "value": 161.549330623924,
-  "source": "Sens!D87"
+  "source": "Sens!D99"
  },
  {
   "page": "Booking",
   "fig": "圖3",
   "label": "敏感度相對基準：代理後端的完整多方情境：AI 有利組合＋FY2027 間夜 8%＋商家抽成率 14.0%：高",
   "value": 0.111120956937942,
-  "source": "Sens!E87"
+  "source": "Sens!E99"
  },
  {
   "page": "Booking",

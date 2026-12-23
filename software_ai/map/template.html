@@ -426,7 +426,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 const nf = (v, d = 0) => v == null ? DASH : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
 const pct = (v, d = 1) => v == null ? DASH : (v > 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
 const pct0 = (v, d = 1) => v == null ? DASH : (v * 100).toFixed(d) + "%";
-const SYM = {USD: "US$", JPY: "¥", KRW: "₩", TWD: "NT$", HKD: "HK$", CNY: "¥"};
+const SYM = {USD: "US$", JPY: "¥", KRW: "₩", TWD: "NT$", HKD: "HK$", CNY: "¥", EUR: "€", INR: "₹"};
 const srcOf = o => (o && o.cell) ? ((o.file ? o.file.split("/").pop() + " " : D.ue.file_name + " ") + o.cell + (o.label ? "｜" + o.label : "")) : "";
 const sv = (o, txt) => (o && o.value != null) ? `<span class="sv" title="${esc(srcOf(o))}">${txt}</span>` : DASH;
 const LAYERS = D.layers, SUBS = Object.fromEntries(D.subs.map(s => [s.code, s]));

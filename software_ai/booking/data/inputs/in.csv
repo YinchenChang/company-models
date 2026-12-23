@@ -16,15 +16,15 @@ ta32,0.138,%,Assumed,0.13,0.145,FY2024 13.88%、FY2025 14.21%、9M 2026 13.79%�
 g_adv27,0.08,%,Assumed,0.03,0.12,FY2024 5.7%、FY2025 11.3%、9M 2026 8.5%（KAYAK 廣告、OpenTable、Booking.com 廣告；Hist、Q 頁 Derived）,,廣告及其他營收年增 FY2027,,
 g_adv32,0.05,%,Assumed,0.0,0.08,無直接證據,,廣告及其他營收年增 FY2032（FY2027 起線性）,,
 ag26,0.005,%,Assumed,0.002,0.01,公司法說：LLM 轉介的間夜「遠低於」Booking.com 間夜的 1%（Interested-party，PhocusWire 整理）,,AI 代理（大型語言模型與消費者代理）帶來的總預訂額占比 FY2026E,,
-agp_A,0.1,%,Assumed,,,Google AI Mode 2026-08 起在美國提供對話內訂房，Booking.com、Priceline 為夥伴且仍是交易方（Interested-party，Skift）；OpenAI 付費轉介合作,,情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）,,
+agp_A,0.1,%,Assumed,0.05,0.15,Google AI Mode 2026-08 起在美國提供對話內訂房，Booking.com、Priceline 為夥伴且仍是交易方（Interested-party，Skift）；OpenAI 付費轉介合作,,情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）,,
 agp_B,0.15,%,Assumed,0.1,0.25,同上；基準＝FY2032 約七分之一總預訂額經 AI 代理,,情境 B：同上,,
-agp_C,0.25,%,Assumed,,,同上；C＝代理成為主要旅遊搜尋與比價入口,,情境 C：同上,,
-agu_A,0.3,%,Assumed,,,Priceline、Agoda 的 AI 助理使用者轉換率約為兩倍（Interested-party）；代理把長尾住宿與連結行程（機票＋住宿）帶給新旅客,,情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）,,
+agp_C,0.25,%,Assumed,0.15,0.4,同上；C＝代理成為主要旅遊搜尋與比價入口,,情境 C：同上,,
+agu_A,0.3,%,Assumed,0.15,0.45,Priceline、Agoda 的 AI 助理使用者轉換率約為兩倍（Interested-party）；代理把長尾住宿與連結行程（機票＋住宿）帶給新旅客,,情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）,,
 agu_B,0.15,%,Assumed,0.05,0.3,同上；基準,,情境 B：同上,,
-agu_C,0.05,%,Assumed,,,同上；C＝代理主要是把既有訂房搬到模型商介面,,情境 C：同上,,
-agc_A,0.1,%,Assumed,,,Google AI Mode 夥伴同時有 Marriott、Hilton、IHG 等直訂連鎖；是否向夥伴收費未揭露（Interested-party，Skift）,,情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）,,
+agu_C,0.05,%,Assumed,0.0,0.15,同上；C＝代理主要是把既有訂房搬到模型商介面,,情境 C：同上,,
+agc_A,0.1,%,Assumed,0.0,0.25,Google AI Mode 夥伴同時有 Marriott、Hilton、IHG 等直訂連鎖；是否向夥伴收費未揭露（Interested-party，Skift）,,情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）,,
 agc_B,0.25,%,Assumed,0.1,0.45,同上；基準＝四分之一抽成流失（付費轉介分潤＋部分轉飯店直訂）,,情境 B：同上,,
-agc_C,0.45,%,Assumed,,,同上；C＝代理掌握比價與結帳、對 OTA 收高額通路費或直接導向飯店,,情境 C：同上,,
+agc_C,0.45,%,Assumed,0.25,0.6,同上；C＝代理掌握比價與結帳、對 OTA 收高額通路費或直接導向飯店,,情境 C：同上,,
 ftc_ga,100,百萬美元,Verified,,,https://www.sec.gov/Archives/edgar/data/1075531/000107553126000045/bkng-20260930.htm,,FTC 案認列於一般及行政費用的損失（Q3 2026，一次性）,,source
 mk32,0.046,%,Assumed,0.04,0.052,FY2024 4.40%、FY2025 4.40%、9M 2026 4.41%、Q3 2026 4.8%（上年 4.7%）：聯盟行銷成長較快、SEO 下降（Verified，10-Q）,,行銷費用占總預訂額 FY2032（由 FY2026E 線性）,,source
 so32,0.019,%,Assumed,0.017,0.021,FY2024 1.88%、FY2025 1.86%、9M 2026 1.79%（Hist、Q 頁 Derived）；商家模式交易成本隨商家占比上升,,銷售及其他費用占總預訂額 FY2032（由 FY2026E 線性）,,source

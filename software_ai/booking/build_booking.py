@@ -150,15 +150,15 @@ inp("ta32", "代理抽成率 FY2032（代理營收 ÷ 代理總預訂額；代�
 inp("g_adv27", "廣告及其他營收年增 FY2027", "%", 0.03, 0.08, 0.12, "Assumed", "FY2024 5.7%、FY2025 11.3%、9M 2026 8.5%（KAYAK 廣告、OpenTable、Booking.com 廣告；Hist、Q 頁 Derived）", "KAYAK 為比價搜尋，最易被 AI 對話取代（2025 年已認列 KAYAK 商譽減損 457）", "0.0%")
 inp("g_adv32", "廣告及其他營收年增 FY2032（FY2027 起線性）", "%", 0.0, 0.05, 0.08, "Assumed", "無直接證據", "", "0.0%")
 inp("ag26", "AI 代理（大型語言模型與消費者代理）帶來的總預訂額占比 FY2026E", "%", 0.002, 0.005, 0.01, "Assumed", "公司法說：LLM 轉介的間夜「遠低於」Booking.com 間夜的 1%（Interested-party，PhocusWire 整理）", "只作代理效果的起點；FY2026E 實績已含", "0.0%")
-inp("agp_A", "情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）", "%", None, 0.10, None, "Assumed", "Google AI Mode 2026-08 起在美國提供對話內訂房，Booking.com、Priceline 為夥伴且仍是交易方（Interested-party，Skift）；OpenAI 付費轉介合作", "A＝代理普及較慢（執行長稱消費端代理在歐洲等地可能比預期慢）", "0%")
+inp("agp_A", "情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）", "%", 0.05, 0.10, 0.15, "Assumed", "Google AI Mode 2026-08 起在美國提供對話內訂房，Booking.com、Priceline 為夥伴且仍是交易方（Interested-party，Skift）；OpenAI 付費轉介合作", "A＝代理普及較慢（執行長稱消費端代理在歐洲等地可能比預期慢）", "0%")
 inp("agp_B", "情境 B：同上", "%", 0.10, 0.15, 0.25, "Assumed", "同上；基準＝FY2032 約七分之一總預訂額經 AI 代理", "", "0%")
-inp("agp_C", "情境 C：同上", "%", None, 0.25, None, "Assumed", "同上；C＝代理成為主要旅遊搜尋與比價入口", "", "0%")
-inp("agu_A", "情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）", "%", None, 0.30, None, "Assumed", "Priceline、Agoda 的 AI 助理使用者轉換率約為兩倍（Interested-party）；代理把長尾住宿與連結行程（機票＋住宿）帶給新旅客", "受益端：Booking 成為代理的後端（庫存、評論、會員價、支付）", "0%")
+inp("agp_C", "情境 C：同上", "%", 0.15, 0.25, 0.40, "Assumed", "同上；C＝代理成為主要旅遊搜尋與比價入口", "", "0%")
+inp("agu_A", "情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）", "%", 0.15, 0.30, 0.45, "Assumed", "Priceline、Agoda 的 AI 助理使用者轉換率約為兩倍（Interested-party）；代理把長尾住宿與連結行程（機票＋住宿）帶給新旅客", "受益端：Booking 成為代理的後端（庫存、評論、會員價、支付）", "0%")
 inp("agu_B", "情境 B：同上", "%", 0.05, 0.15, 0.30, "Assumed", "同上；基準", "", "0%")
-inp("agu_C", "情境 C：同上", "%", None, 0.05, None, "Assumed", "同上；C＝代理主要是把既有訂房搬到模型商介面", "", "0%")
-inp("agc_A", "情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）", "%", None, 0.10, None, "Assumed", "Google AI Mode 夥伴同時有 Marriott、Hilton、IHG 等直訂連鎖；是否向夥伴收費未揭露（Interested-party，Skift）", "侵蝕端：代理繞過 Booking 的搜尋入口、壓低抽成", "0%")
+inp("agu_C", "情境 C：同上", "%", 0.0, 0.05, 0.15, "Assumed", "同上；C＝代理主要是把既有訂房搬到模型商介面", "", "0%")
+inp("agc_A", "情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）", "%", 0.0, 0.10, 0.25, "Assumed", "Google AI Mode 夥伴同時有 Marriott、Hilton、IHG 等直訂連鎖；是否向夥伴收費未揭露（Interested-party，Skift）", "侵蝕端：代理繞過 Booking 的搜尋入口、壓低抽成", "0%")
 inp("agc_B", "情境 B：同上", "%", 0.10, 0.25, 0.45, "Assumed", "同上；基準＝四分之一抽成流失（付費轉介分潤＋部分轉飯店直訂）", "", "0%")
-inp("agc_C", "情境 C：同上", "%", None, 0.45, None, "Assumed", "同上；C＝代理掌握比價與結帳、對 OTA 收高額通路費或直接導向飯店", "", "0%")
+inp("agc_C", "情境 C：同上", "%", 0.25, 0.45, 0.60, "Assumed", "同上；C＝代理掌握比價與結帳、對 OTA 收高額通路費或直接導向飯店", "", "0%")
 
 sec("C. 成本：行銷與銷售及其他費用占總預訂額、固定費用（人事＋一般及行政＋資訊科技）占營收")
 inp("ftc_ga", "FTC 案認列於一般及行政費用的損失（Q3 2026，一次性）", "百萬美元", None, 100, None, "Verified", sg("ftc_liab")[5], "計算 FY2026E 固定費用率與 Q4 季節性時剔除", "#,##0")
@@ -1091,14 +1091,19 @@ put(SE, "A2", "相對基準＝案例加權目標價 ÷ 基準加權目標價 −
 for j, h in enumerate(["驅動", "設定", "方向", "加權目標價", "相對基準", "鍵", "說明", "收支關卡 B（五年，百萬美元）", "DCF 目標價", "投資建議"]):
     put(SE, f"{L(j+1)}3", h, BOLD, HDR)
 SENS_DEF = []
+SCN_RANGED = {r_[0] for r_ in IN_ROWS if r_[0] in NAMES_SCN and not r_[0].endswith("_B") and (r_[3] is not None or r_[5] is not None)}   # 情境 A、C 的區間各跑低／高案；情境 B 已在下方逐項列案
+_FULL = {}
+for r_ in IN_ROWS:   # 「情境 C：同上」在 Sens 頁寫全名
+    if r_[0] != "#" and r_[0].endswith("_A"): _last = r_[1].split("：", 1)[-1]
+    if r_[0] != "#" and r_[0][-2:] in ("_B", "_C") and "同上" in r_[1]: _FULL[r_[0]] = r_[1].replace("同上", _last)
 for row_ in IN_ROWS:
     if row_[0] == "#": continue
     k, lab, unit, lo, base, hi = row_[:6]
-    if k in NAMES_SCN or k in SENS_SKIP or k in SENS_NOMODEL: continue
+    if k in NAMES_SCN and k not in SCN_RANGED or k in SENS_SKIP or k in SENS_NOMODEL: continue
     for side, v in (("低", lo), ("高", hi)):
         if v is None or (not isinstance(base, str) and base == v): continue
         if isinstance(v, str): continue
-        SENS_DEF.append((k, side, {k: v}, lab, f"基準 → {v}"))
+        SENS_DEF.append((k, side, {k: v}, _FULL.get(k, lab), f"基準 → {v}"))
 SENS_DEF.append(("rel_adj,fwd", "高", {"rel_adj": round(_fwd, 6)}, "相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾何平均）", f"rel_adj＝{_fwd:.3f}"))
 SENS_DEF.append(("rel_adj,ps_only", "低", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
 SENS_DEF.append(("rel_adj,psg_only", "高", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數（資料庫 TTM 成長比）", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
