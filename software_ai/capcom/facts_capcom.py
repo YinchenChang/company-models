@@ -16,6 +16,7 @@ EXP_FY26 = CP + "explanation/2025/full/explanation_2025_full_01.pdf（決算說�
 RES_Q1 = CP + "result/2026/1st/result_2026_1st_01.pdf（決算短信 2026Q1＝FY3/2027 第 1 季）"
 RES_9M26 = CP + "result/2025/3rd/result_2025_3rd_01.pdf（決算短信 FY3/2026 第 3 季累計）"
 RES_H126 = "https://www.capcom.co.jp/ir/data/pdf/result/2026/2nd/result_2026_2nd_01.pdf（決算短信 FY3/2026 上半期；日文站路徑以結束年命名）"
+RES_H127E = "Capcom 決算短信英文版 FY3/2027 上半期（Consolidated Financial Results for the Six Months Ended September 30, 2026；第 1、8、11 頁，2026-12-23 讀原檔）"
 RES_H127 = CP + "result/2026/2nd/result_2026_2nd_01.pdf（決算短信 FY3/2027 上半期；原檔本代理抓取失敗，數值為 2026-11-29 獨立核對者讀自該短信的回報，未由本代理重新開啟原檔）"
 EXP_H127 = CP + "explanation/2026/2nd/explanation_2026_2nd_01.pdf（決算說明資料 FY3/2027 上半期，2026-10-27）"
 GAM = "https://gaming.net/capcom-half-year-net-sales-rise-49-as-operating-profit-climbs（轉載 FY3/2027 上半期決算短信，2026-10-27；公司短信原檔 result_2026_2nd_01.pdf 抓取失敗）"
@@ -185,7 +186,8 @@ f("ae.units.h127", "新作柏青嫂（pachislo）販售台數（FY3/2027 上半�
 bs = {"cash.fy26": (148.002, "現金及存款（2026-03-31）", RES_FY26), "cash.fy25": (166.783, "現金及存款（2025-03-31）", RES_FY26), "cash.q127": (161.208, "現金及存款（2026-06-30）", RES_Q1),
       "cash.h127": (151.634, "現金及存款（2026-09-30；決算短信，百萬日圓位；決算說明資料 100 百萬日圓位為 151.6，互核一致）", RES_H127), "sec.fy26": (15.053, "投資有價證券（2026-03-31；FY3/2025 為 0.015）", RES_FY26),
       "lease.fy26": (5.097, "租賃負債（流動 1.544＋非流動 3.553；2026-03-31）", RES_FY26), "debt.fy26": (0.0, "借款（2026-03-31；FY3/2025 為 6.591）", RES_FY26),
-      "debt.h127": (0.0, "借款（2026-09-30；資料商彙總總債務為零）", SA_BS), "mi.fy26": (0.014, "非控制權益（2026-03-31）", RES_FY26),
+      "debt.h127": (0.0, "借款（2026-09-30；資料商彙總總債務為零）", SA_BS), "mi.fy26": (0.014, "非控制權益（2026-03-31）", RES_FY26), "mi.h127": (0.010, "非控制權益（2026-09-30；百萬日圓位為 10）", RES_H127E),
+      "sec.buy.h127": (14.527, "投資有價證券購入（FY3/2027 上半期現金流量表）", RES_H127E),
       "ta.h127": (365.399, "總資產（2026-09-30）", GAM), "na.h127": (299.456, "淨資產（2026-09-30）", GAM), "defrev.fy26": (9.065, "遞延收益（流動；2026-03-31；FY3/2025 為 20.590）", RES_FY26)}
 for k, (v, nm, s) in bs.items():
     f(k, nm, v, "十億日圓", "期末", "J-GAAP 資產負債表", s, "Verified")

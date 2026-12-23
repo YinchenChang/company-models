@@ -1,11 +1,18 @@
-# 阿里巴巴集團（港交所 9988；美國 ADS BABA）個股模型 v0.1
+# 阿里巴巴集團（港交所 9988；美國 ADS BABA）個股模型 v0.1.1
 
-資料截止 2026-12-21（最新財報 FY27Q2＝2026-09 季，2026-11 發布；之後到 2026-12-21 沒有新的季度實績）。成品日 2026-12-21。現價 2026-12-18 收盤 81.45 港元（9988.HK，Yahoo Finance，本批收盤檔 `markets/invest_map/data/closes_extra_20261221_b1.csv`，單一來源；ADS 對照 83.64 美元）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬人民幣，US GAAP。**會計年度到 3 月底**：FY2027＝2026-04～2027-03；季別寫會計年度季（FY27Q2＝2026-09 季）。目標價為每股普通股港元（1 ADS＝8 股），先以人民幣算出，再用 In 頁港元兌人民幣匯率（美元兌港元 ÷ 美元兌人民幣，同日收盤交叉）換算。公開 repo，不含私人情境。
+資料截止 2026-12-21（最新財報 FY27Q2＝2026-09 季，2026-11 發布；之後到 2026-12-21 沒有新的季度實績）。成品日 2026-12-23。現價 2026-12-18 收盤 81.45 港元（9988.HK，Yahoo Finance，本批收盤檔 `markets/invest_map/data/closes_extra_20261221_b1.csv`，單一來源；ADS 對照 83.64 美元）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬人民幣，US GAAP。**會計年度到 3 月底**：FY2027＝2026-04～2027-03；季別寫會計年度季（FY27Q2＝2026-09 季）。目標價為每股普通股港元（1 ADS＝8 股），先以人民幣算出，再用 In 頁港元兌人民幣匯率（美元兌港元 ÷ 美元兌人民幣，同日收盤交叉）換算。公開 repo，不含私人情境。
 
-- 成品：`dist/20261221_阿里巴巴個股模型_v0.1.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/alibaba.html`（登錄清單 `markets/stock_pages/ledger/alibaba.json`）。
-- 建置：`SENS=1 JOBS=4 TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/alibaba/make_v01.sh`（不加 `SENS=1` 沿用 `data/sens_v01_20261221.json`；`WD` 指定工作目錄）。資料是 CSV：`data/inputs/in.csv` 一個輸入一列，`data/facts_alibaba.csv` 是事實總帳；xlsx 只是成品。
+- 成品：`dist/20261223_阿里巴巴個股模型_v0.1.1.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/alibaba.html`（登錄清單 `markets/stock_pages/ledger/alibaba.json`）。
+- 建置：`SENS=1 JOBS=4 TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/alibaba/make_v01.sh`（不加 `SENS=1` 沿用 `data/sens_v011_20261223.json`；`WD` 指定工作目錄）。資料是 CSV：`data/inputs/in.csv` 一個輸入一列，`data/facts_alibaba.csv` 是事實總帳；xlsx 只是成品。
 
-## 結果（以 xlsx Val 頁為準；建置當時的讀數）
+**v0.1.1（2026-12-23，Gemini 稽核修正）：** 預測不變，只改股權橋與區間。單位百萬人民幣。
+- 股權投資 342,561 → 336,357：改用 FY2027 期中報告附註 7 的明細（上市股權 170,246＋非上市股權 154,667＋債權投資 11,444）。
+- 有息債務 267,209 → 269,787：優先票據、可轉債、可交換債由帳面改用面額。優先票據面額為 146.5 億美元＋170 億人民幣（20-F FY2026 附註 22）。
+- 股數不變；補列未行使購股權 27.424 與未歸屬股份單位 193.600 百萬股。兩者全部另加時，加權目標價約 167.38 港元。
+- 21 列情境輸入補低／高區間，敏感度 92 → 134 案：134 案估值評等都是強力買進，投資建議 133 案為收支不足、1 案通過（FY2028 雲端資本支出占雲營收取低值 31%）。
+- 結果：DCF 255.35、Comparable 83.11、加權目標價 169.23 港元（上檔 +107.8%），估值評等強力買進、投資建議收支不足，都沒有改變；收支合計（情境 B）−72,016 → −72,269。
+
+## 結果（以 xlsx Val 頁為準；以下為 v0.1 建置當時的讀數，v0.1.1 的變動見上段）
 - DCF 目標價（情境加權）255.54 港元；Comparable（P/S 主腿，情境加權）83.11 港元；加權目標價 169.33 港元（DCF 50%＋Comparable 50%），上檔空間 +107.9%，估值評等「強力買進」。
 - **收支關卡不通過 → 投資建議「收支不足」**：FY2027–FY2031 FCFF − 稅後利息 − 股利，A／B／C＝+28,194／−72,016／−165,621 百萬人民幣；評等依情境 B，不通過。資產負債表另有現金及其他流動投資 487,929（公司定義），關卡規則不計。
 - 三情境目標價 A／B／C＝232.37／166.30／112.34 港元，連保守情境也高於現價；市場共識目標價 154.36 港元（StockAnalysis 2026-11-24，40 位分析師，Interested-party，只作對照）。
@@ -48,7 +55,7 @@
 
 ## 折現率與股權橋
 - rf 用人民幣口徑（中國 10 年期 1.56%，2026-12-02，Interested-party，逾期標示）。β 用港股同業快手（Blume 1.18）與騰訊（Blume 0.83）的中位數 1.01（Analogy，0.80–1.30），沿用 2026-12-19 專案預設（美團同法）；資料商對美國大盤的 ADS β 0.43 明顯偏低，只作對照。ERP 5%；永續成長 2.0%（人民幣名目，1.5%–2.5%）。
-- 股權橋（DCF 規格 v1.1.4 第 3a 節）：加現金及其他流動投資 487,929（公司定義，不含受限現金 40,635）；加股權投資（權益證券扣除其他財務投資後的帳面 x 0.8，Assumed 0.6–1.0）；加權益法投資（含螞蟻集團）192,558 x 1.0（Assumed 0.5–1.5，另有設 0 案）；減有息債務 267,209（銀行借款、優先票據、可轉債、可交換債帳面）；減非控制性權益與夾層權益 63,744。非營運淨資產每股 36.58 港元。租賃負債不另扣：US GAAP 下營業租賃成本已在營業費用內，已反映在 EBIT 與 FCFF；再從股權價值扣租賃負債會重複計算。
+- 股權橋（DCF 規格 v1.1.4 第 3a 節）：加現金及其他流動投資 487,929（公司定義，不含受限現金 40,635）；加股權投資（權益證券扣除其他財務投資後的帳面 x 0.8，Assumed 0.6–1.0）；加權益法投資（含螞蟻集團）192,558 x 1.0（Assumed 0.5–1.5，另有設 0 案）；減有息債務 269,787（銀行借款帳面，優先票據、可轉債、可交換債面額；帳面口徑 267,209）；減非控制性權益與夾層權益 63,744。非營運淨資產每股 36.14 港元。租賃負債不另扣：US GAAP 下營業租賃成本已在營業費用內，已反映在 EBIT 與 FCFF；再從股權價值扣租賃負債會重複計算。
 - 股數：2026-11-30 港交所月報表已發行股份 19,916 百萬股（含 2026-08 配售 710 百萬股，Verified）；Sens 低案為配售後基本股數推估、高案加 FY27Q2 攤薄差。
 
 ## 承重最大的輸入（Sens，加權目標價相對基準）
@@ -72,7 +79,7 @@
 - Assumed（區間見 In 頁）：下半年調整、各分部成長、情境雲成長與利益率、AI 實驗室虧損、電商利益率、資本支出路徑、雲端占比、折舊年限、投資係數、ERP、永續成長、情境權重。Analogy：β、Tokenomics 單位成本。
 
 ## 未找到
-新口徑 FY2026 第三、四季分部；即時零售單獨虧損；雲端占資本支出與折舊比例；AI 相關收入毛利與推論成本；千問 App 使用者與 token；票據面額；財報後 FY2028 共識；第二個股價來源；中國 10 年期國債官方收盤；對恒生指數迴歸的阿里 β。詳見 `data/research_alibaba.md`。
+新口徑 FY2026 第三、四季分部；即時零售單獨虧損；雲端占資本支出與折舊比例；AI 相關收入毛利與推論成本；千問 App 使用者與 token；財報後 FY2028 共識；第二個股價來源；中國 10 年期國債官方收盤；對恒生指數迴歸的阿里 β。詳見 `data/research_alibaba.md`。
 
 ## 決策紀錄
 - 2026-12-21（本版）：
@@ -101,7 +108,7 @@
 
 ## 目錄與建置
 - `build_alibaba.py` 建模型；`facts_alibaba.py` 事實總帳（寫出 `data/facts_alibaba.csv`；建置時讀共用市場輸入，不寫死）；`sens_alibaba.py` 逐案重算敏感度並反解；`gen_html_json.py` 產 `html.json`；`check_alibaba.py` 專屬核對（無錯誤值、分部與 Hist 對帳、AI 淨效果分化、權重、落差分解、終值自洽、Tokenomics 快照版本、成品值＝程式值〔`tools/textdb/engine.py` 逐格重算〕、無私人情境字樣）；`segments.json` 分部對帳設定。
-- `data/`：研究包 `research_alibaba.md`、`facts_alibaba.csv`、輸入表 `inputs/in.csv`（寫死的輸入由此擁有；改輸入請改這裡，或刪除後以 `TEXTDB_INPUTS_EXPORT=1` 重新匯出）、Tokenomics 快照 `tokenomics_snapshot_v22.6.json` 與名稱檔 `tk_names.txt`、敏感度結果 `sens_v01_20261221.json`。
+- `data/`：研究包 `research_alibaba.md`、`facts_alibaba.csv`、輸入表 `inputs/in.csv`（寫死的輸入由此擁有；改輸入請改這裡，或刪除後以 `TEXTDB_INPUTS_EXPORT=1` 重新匯出）、Tokenomics 快照 `tokenomics_snapshot_v22.6.json` 與名稱檔 `tk_names.txt`、敏感度結果 `sens_v011_20261223.json`。
 - 共用位置（只讀）：`software_ai/data/px/closes_20261218.csv`（ADS、匯率）、`markets/invest_map/data/closes_extra_20261221_b1.csv`（9988.HK）、`software_ai/data/market_params_20261218.json`、`software_ai/data/relmult_hist/out/alibaba.json`、`out/peer_ps_20261218_alibaba.json`。
 - 重算由 `tools/textdb/bin/soffice`（`tools/textdb/recalc.py`）執行；設 `USE_LO=1` 改用 LibreOffice。本版 make 全部步驟通過：重算錯誤 0、G11-8、專屬核對、In 版面、敏感度覆蓋（44 鍵）、分部、收支關卡評等、HTML 三項、治理、Excel 名稱、輸入對成品、engine 2,189 格一致。
 - 閱讀頁：`markets/stock_pages/src/pai_cfg/alibaba.py`（通用產生程式 `pai.py` 的設定檔；`pai.py` 本版只加兩個可選欄位 `px_src`、`px_foot`，其他公司輸出不變）。產生方式：在 repo 根目錄 `python3 markets/stock_pages/src/pai.py alibaba markets/stock_pages/site/alibaba.html markets/stock_pages/ledger/alibaba.json`（`stocklib.py` 的 REPO 指向 company-models 主目錄；在其他工作目錄產生時要把 REPO 改指該目錄）。
