@@ -1,14 +1,14 @@
 tk,yahoo,ccy,close,date,source
-000270,000270.KS,KRW,103200.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/000270.KS/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-7203,7203.T,JPY,3440.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/7203.T/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
+000270,000270.KS,KRW,107000.0,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/000270.KS/history/；每週換價 tools/physical_px，2026-12-23 抓取）
+7203,7203.T,JPY,3573.0,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/7203.T/history/；每週換價 tools/physical_px，2026-12-23 抓取）
 GM,GM,USD,91.43,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/GM/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
 F,F,USD,12.5,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/F/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-8729,8729.T,JPY,142.5,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/8729.T/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-7974,7974.T,JPY,9260.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/7974.T/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-UMG,UMG.AS,EUR,17.82,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/UMG.AS/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-6103,6103.T,JPY,4250.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/6103.T/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-6141,6141.T,JPY,2723.0,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/6141.T/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
+8729,8729.T,JPY,144.600006,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/8729.T/history/；每週換價 tools/physical_px，2026-12-23 抓取）
+7974,7974.T,JPY,9181.0,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/7974.T/history/；每週換價 tools/physical_px，2026-12-23 抓取）
+UMG,UMG.AS,EUR,18.1,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/UMG.AS/history/；每週換價 tools/physical_px，2026-12-23 抓取）
+6103,6103.T,JPY,4140.0,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/6103.T/history/；每週換價 tools/physical_px，2026-12-23 抓取）
+6141,6141.T,JPY,2714.0,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/6141.T/history/；每週換價 tools/physical_px，2026-12-23 抓取）
 AMBA,AMBA,USD,34.919998,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/AMBA/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-2026,2026.HK,HKD,24.34,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/2026.HK/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
-9888,9888.HK,HKD,62.75,2026-12-21,Yahoo Finance 日線（https://finance.yahoo.com/quote/9888.HK/history/；markets/invest_map/data/closes_extra_20261222_phpeers.csv，2026-12-22 抓取）
+2026,2026.HK,HKD,23.540001,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/2026.HK/history/；每週換價 tools/physical_px，2026-12-23 抓取）
+9888,9888.HK,HKD,61.400002,2026-12-22,Yahoo Finance 日線（https://finance.yahoo.com/quote/9888.HK/history/；每週換價 tools/physical_px，2026-12-23 抓取）
 6480,6480.T,JPY,1714.0,2026-12-21,トレーダーズ・ウェブ 日線終値（https://www.traders.co.jp/stocks/61_6480/historical；2026-12-22 讀取；下次每週換價起改由 Yahoo Finance 抓取）
