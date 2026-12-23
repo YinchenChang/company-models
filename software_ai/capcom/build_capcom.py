@@ -706,7 +706,7 @@ rd("na2", '"不適用：三層協調（Coord 頁、對帳中旗標、兩讀數�
 rd("na3", '"股數：RSU 與選擇權庫藏股法：員工股份給付權利 0.388 十億日圓未見重大揭露，稀釋影響約 0.02%，以流通股數為準；ASR、可轉債：無。淨債務：只計借款（零）與融資租賃（5.1 十億日圓）；營業租賃不計。"')
 rd("na4", '"本版未做先驗。"')
 rd("unit", '"本次產業的單位經濟原型（遊戲）：營收恆等式＝銷售本數（新作＋舊作目錄）× 平均售價（數位比率、折扣）；AI 增量＝開發人員 × 每人成本 × AI 節省與在製週期縮短；AI 侵蝕＝AI 生成內容增加供給造成單價與注意力（目錄成長）下降；推論成本＝開發工具用量（遊戲內 AI 功能公司表示不實裝，不重大）。變數待 unit_economics 擴充；詳見 repo README。"')
-rd("nf", '"未找到／未查：FY2022–FY2024 連結開發人員數與員工數；FY2026 全年 USD/JPY 平均；新作與舊作目錄各自營收；AI 營收、AI 專案成本與推論成本；股票薪酬；FY2027 上半期決算短信原檔（改用轉載與說明資料二源）；2026-09-30 投資有價證券期末餘額（以期初加購入推估）；EPS 共識；IR「Platinum Titles」頁本身（因網頁抓取額度用盡，改用說明資料的主要作品累計）；盈餘型同業倍數；2024-03-28 以前的股票分割紀錄。"')
+rd("nf", '"未找到／未查：FY2022–FY2024 連結開發人員數與員工數；FY2026 全年 USD/JPY 平均；新作與舊作目錄各自營收；AI 營收、AI 專案成本與推論成本；股票薪酬；2026-09-30 投資有價證券期末餘額（以期初加購入推估）；EPS 共識；IR「Platinum Titles」頁本身（因網頁抓取額度用盡，改用說明資料的主要作品累計）；盈餘型同業倍數；2024-03-28 以前的股票分割紀錄。"')
 rd("sp5", '""')
 rd("h_ws", '"工作表：README、In、Hist、PL、CF、Val、Recon、RevDCF、Sens、Sources"', formula=True)
 RD.column_dimensions["A"].width = 160; RD.column_dimensions["B"].width = 16; RD.column_dimensions["C"].width = 50; RD.column_dimensions["D"].width = 40
@@ -714,7 +714,7 @@ RD.column_dimensions["A"].width = 160; RD.column_dimensions["B"].width = 16; RD.
 SO["A1"] = "Sources — 來源與版本"
 SO["A2"] = "Tokenomics 快照"; SO["B2"] = f"{TKV}（{TK['source']['file']}；commit {TK['source']['commit'][:8]}；擷取 {TK['source']['extractedAt']}；names：data/tk_names.txt；重現檢查 import_tokenomics.py --check）"
 SO["A3"] = "事實總帳"; SO["B3"] = f"data/facts_capcom.csv／json（{len(FJ)} 列）；研究包 data/research_capcom.md"
-SO["A4"] = "公開資料局限"; SO["B4"] = "決算短信、決算說明資料、Integrated Report 經 WebFetch 摘要模型轉錄，PDF 原文未逐字人工核對；FY2027 上半期決算短信原檔抓取失敗，改用轉載與說明資料二源互核；資料商只作第二來源。"
+SO["A4"] = "公開資料局限"; SO["B4"] = "決算短信、決算說明資料、Integrated Report 經 WebFetch 摘要模型轉錄，PDF 原文未逐字人工核對；FY2027 上半期決算短信原檔於 2026-12-23 讀到，股數、現金、投資有價證券購入、非控制權益與股利支付日已對原檔；資料商只作第二來源。"
 dn("tk_version_note", "Sources!$B$2")
 # ================= 輸出 =================
 def split_lits(f, mx=240):
