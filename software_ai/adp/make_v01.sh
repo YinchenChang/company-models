@@ -1,5 +1,5 @@
 #!/bin/bash
-# ADP（Automatic Data Processing）個股模型 v0.1：事實總帳 → Tokenomics --check →（敏感度與反解）→ 建置 → LibreOffice 重算 → 具名範圍修正 → 全部核對 → HTML → 治理。需要 python3＋openpyxl、LibreOffice。
+# ADP（Automatic Data Processing）個股模型 v0.1.1：事實總帳 → Tokenomics --check →（敏感度與反解）→ 建置 → LibreOffice 重算 → 具名範圍修正 → 全部核對 → HTML → 治理。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/adp/make_v01.sh                  # 沿用已提交的 data/sens_v01.json 與 data/kreq_v01.json
 #   SENS=1 JOBS=1 bash software_ai/adp/make_v01.sh     # 改了輸入或公式後重跑敏感度與反解（約 110 案＋反解，整本重算）
 # 市場輸入（現價、rf、同業 P/S、相對倍數）建置時讀 software_ai/data 與 markets/invest_map/data 下的檔案，不寫死。
@@ -15,8 +15,8 @@ TKDIR="${TOKENOMICS_DIR:-/tmp/tk_adp}"
 python3 tools/tokenomics/import_tokenomics.py --check $F/data/tokenomics_snapshot_v22.5.json --tokenomics "$TKDIR"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
 export LO_PROFILE="${LO_PROFILE:-$WD/lo}"
-VDATE="${VDATE:-20261221}"; export VDATE
-OUT=$F/dist/${VDATE}_ADP個股模型_v0.1.xlsx
+VDATE="${VDATE:-20261223}"; export VDATE
+OUT=$F/dist/${VDATE}_ADP個股模型_v0.1.1.xlsx
 if [ "${SENS:-0}" = "1" ]; then (cd $F && JOBS="${JOBS:-1}" python3 sens_adp.py "$WD/sens" --kreq); fi
 ROWMAP="$WD/rowmap.json" python3 $F/build_adp.py "$WD/raw.xlsx" --sens $F/data/sens_v01.json --kreq $F/data/kreq_v01.json
 rm -rf "$WD/out"; LC_ALL=C.UTF-8 soffice -env:UserInstallation=file://$LO_PROFILE --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" >/dev/null 2>&1

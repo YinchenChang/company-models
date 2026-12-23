@@ -1,5 +1,7 @@
 # software_ai/autodesk/ — Autodesk（ADSK）個股模型 v0.1（按席位＋平台＋AI 計價；「設計、文件與協作生產力」次產業）
 
+**同版重建（2026-12-23，版本與目標價不變，Gemini 稽核修正）：** 補 7 列輸入區間（Blume 權重、席位被取代比例、AI 計價採用率），敏感度 104 → 118 案，仍沒有任何一案改變評等。
+
 **本版未做先驗。** 樣板：`software_ai/adobe/` v0.3（產品家族拆分、同設計群組）與 `software_ai/veeva/` v0.1（一月底會計年度的建置骨架）。沿用個股 DCF 標準規格 v1.1.4、高不確定性預估工作原則；評等規則為常設五級規則加收支關卡。公開 repo：只含公司與市場事實。
 
 **建置：** `WD=<工作目錄> TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/autodesk/make_v01.sh`（`VDATE` 預設 20261221；`SENS=1 JOBS=1` 重跑敏感度與反解，約 100 案＋反解，每案整本以 LibreOffice 重算；`BANNED_WORDS_FILE` 指定非公開字樣清單，清單不進 repo）。成品 `dist/20261221_Autodesk個股模型_v0.1.xlsx`／`.html`；閱讀頁 `markets/stock_pages/site/autodesk.html`（v2.0）。輸入值的事實來源是 `data/inputs/in.csv`（一個輸入一列）；`autodesk_inputs.py` 只放公式列、市場資料讀檔與結構；事實總帳 `data/facts_autodesk.csv`（`facts_autodesk.py` 產生）；研究包 `data/research_autodesk.md`。

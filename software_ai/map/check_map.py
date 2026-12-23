@@ -5,6 +5,7 @@
 (4) 不含個人情境字樣；頁面骨架（lang、charset、viewport、站際切換、不用 .tab）。
 用法：python3 software_ai/map/check_map.py   （全部通過結束碼 0）
 """
+import csv
 import glob
 import zipfile
 import json
@@ -48,6 +49,19 @@ def main():
 
     # ---- (1) 模型值 ----
     import extract_models as E
+    # 現價幣別對每週收盤檔（2026-12-23：阿里巴巴、SAP 曾沿用相對倍數檔幣別，頁面把港元、歐元標成美元）
+    px_file = sorted(glob.glob(os.path.join(ROOT, "software_ai", "data", "px", "closes_*.csv")))[-1]
+    with open(px_file, encoding="utf-8-sig") as f:
+        px_rows = [(r["幣別"], float(r["收盤價"])) for r in csv.DictReader(f)]
+    wrong, seen = [], 0
+    for tk, mm in data["models"].items():
+        if mm["status"] != "ok" or not mm.get("price"):
+            continue
+        cand = {c for c, v in px_rows if abs(v / mm["price"]["value"] - 1) < 1e-6}      # 收盤價相同的列
+        seen += bool(cand)
+        if not mm.get("ccy") or (cand and mm["ccy"] not in cand):
+            wrong.append((tk, mm.get("ccy"), sorted(cand)))
+    ok(not wrong, f"現價幣別與收盤檔 {os.path.basename(px_file)} 一致（對到 {seen} 家）{wrong if wrong else ''}")
     for tk, mm in data["models"].items():
         x = ext["models"][tk]
         latest = E.latest(x["folder"], "xlsx")

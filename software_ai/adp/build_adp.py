@@ -21,8 +21,8 @@ from adp_inputs import D, HCOLS, HIST, HLAB, HSUF, INP, SCN_ROWS, SEC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-VERSION = "v0.1"
-FILE_DATE = os.environ.get("VDATE", "20261221")
+VERSION = "v0.1.1"
+FILE_DATE = os.environ.get("VDATE", "20261223")
 BUILD_DATE = f"{FILE_DATE[:4]}-{FILE_DATE[4:6]}-{FILE_DATE[6:]}"
 YEARS = list(range(2024, 2034))
 YC = {y: L_(3 + i) for i, y in enumerate(YEARS)}          # C..L；FY2027E＝F
@@ -1128,7 +1128,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
         for j, v in enumerate(rw):
             f_(RD, f"{L_(j + 1)}{12 + i}", v)
     f_(RD, "A20", "版本要點", bold=True)
-    f_(RD, "A21", "版本沿革：v0.1（2026-12-21）：新建（樣板 workday/，結構沿用 veeva/；市場輸入讀 2026-12-18 收盤檔與同業 P/S 檔）。數值皆為本版輸入的函數。")
+    f_(RD, "A21", "版本沿革：v0.1.1（2026-12-23）：現金扣除受限現金 22.2（3,544.4 → 3,522.2）、債務計入附買回義務 198.3（5,015.2 → 5,213.5），單位百萬美元；7 列輸入補區間；預測不變。v0.1（2026-12-21）：新建（樣板 workday/，結構沿用 veeva/；市場輸入讀 2026-12-18 收盤檔與同業 P/S 檔）。數值皆為本版輸入的函數。")
     f_(RD, "A22", "官方分部：雇主服務（Employer Services）與 PEO 服務（10-K FY2026）；營收線＝雇主服務核心、客戶資金利息、PEO；分部與營收線的對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
     f_(RD, "A23", "推論成本讀 Tokenomics v22.5 快照（data/tokenomics_snapshot_v22.5.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/facts_adp.csv、segments.json、README.md。")

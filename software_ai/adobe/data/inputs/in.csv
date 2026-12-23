@@ -3,7 +3,7 @@ tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目�
 sh_basic,389.2,百萬股,Verified,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） 封面,,流通股數（10-Q 封面，2026-09-18）,,source
 rsu_dil,13.4,百萬股,Verified,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9：RSU 12.8M、PSU 0.6M,,RSU＋PSU 流通在外（2026-08-28；RSU 12.8＋PSU 0.6）,,source
 forfeit,0.0896,%,Derived,0.0,0.15,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9：RSU 預期歸屬 11.7M、PSU 0.5M,,RSU／PSU 預期沒收率（1 −（預期歸屬 11.7＋0.5）÷ 流通在外 13.4）,,source
-opt_dil,0.0,百萬股,Assumed,,1.0,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9 摘錄未見選擇權表（未找到）,,選擇權庫藏股法淨增股數,,source
+opt_dil,0.0,百萬股,Assumed,0.0,1.0,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9 摘錄未見選擇權表（未找到）,,選擇權庫藏股法淨增股數,,source
 cash_0,=h_cashinv_q326,US$M,Derived,,,"https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10） 資產負債表：現金 4,359＋短期投資 1,280",,現金、約當現金與短期投資（2026-08-28）,,source
 debt_0,6400.0,US$M,Verified,,,"https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 14：債券面額合計 6,150；商業本票 250（帳面 248）",,"債務本金（優先債券面額 6,150＋商業本票 250）",,source
 sh_eps0,388.0,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（8-K 附件 99.1，Q4 FY2026 新聞稿與 FY2027 目標，2026-12-09） 損益表：Q4 稀釋加權股數 388,,Q4 FY2026 稀釋加權股數（EPS 用；實績）,,source
@@ -11,7 +11,7 @@ bb_q4,2024.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/796343/000
 ie_0,260.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（8-K 附件 99.1，Q4 FY2026 新聞稿與 FY2027 目標，2026-12-09） 損益表：FY2026 利息費用 260,,利息費用（年；FY2026 實績 260）,,source
 beta_y,1.41,x,Analogy,0.96,1.86,https://finance.yahoo.com/quote/ADBE/key-statistics/（WebFetch；頁面載流通股 389.2M，即 2026-09 後；無日期標示；本版未換）,,原始 β：Yahoo Finance（5 年月報酬）,,
 beta_fx,1.37,x,Analogy,0.92,1.82,https://www.foxbusiness.com/quote?stockTicker=ADBE（頁面標示 2026-11-27 13:00）,,原始 β：Fox Business（2026-11-27）,,
-blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+blume_a,0.67,x,Assumed,0.5,0.8,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
 beta,"=AVERAGE(blume_a*beta_y+1-blume_a,blume_a*beta_fx+1-blume_a)",x,Derived,,,兩來源 Blume 調整後平均,,β（Blume 調整後兩來源平均）,,
 erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
 kd_pre,0.053,%,Verified,0.045,0.06,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 14：5.30% 2035 年債券（2025-01 發行）,,稅前債務成本（2035 年到期 5.30% 債券票面）,,source
@@ -43,25 +43,25 @@ sg_b32,0.03,%,Assumed,0.015,0.045,線性收斂假設，無直接證據；v0.3 �
 pg_b,0.01,%,Assumed,0.0,0.025,無單價揭露（未找到）；v0.3 由 2% 下修（FY2027 不假設全面調價，同 pg_c）,,BP&C 每席位單價年增,,
 exp_c,0.65,%,Assumed,0.5,0.75,"v0.3 由 0.5 改為 0.65，錨點是 Creativity 占 CMP（Derived）：FY2026 Creativity 訂閱 11,890 ÷ CMP 18,280＝0.650（Q4 8-K 新揭露的三分類；CMP＝Creativity＋CXO）；CXO（AEM、Analytics、GenStudio 等）按合約或用量，不屬席位",,CMP 營收中按席位計價且可被生成式工具替代的占比,,
 exp_b,0.3,%,Assumed,0.15,0.5,Acrobat 與 Express 多為個人或團隊席位；AI 工具對文件工作的取代未揭露,,BP&C 營收中按席位計價且可被取代的占比,,
-repl_A,0.02,%,Assumed,,,情境設定：取代慢（Adobe 以自有 Firefly 與合作模型吸收需求）；v0.3 由 1% 上調,,情境 A：每年被生成式工具取代的席位占比,,
-repl_B,0.04,%,Assumed,,,情境設定：中度；v0.3 由 3% 上調：FY2027 Creativity 目標約持平（扣第 53 週推算約 −2%，Derived），而 AI-first 營收由 FY2026 實績「超過 450」到 FY2027 目標「超過 850」（法說第二來源）；推論：AI 方案在長而 Creativity 整體持平，席位營收很可能在縮（AI-first 橫跨三類，無法直接分到 Creativity）；公司不揭露席位流失（未找到），法說稱 AI 在部分 Creativity 領域是逆風（第二來源轉述）,,情境 B：每年被生成式工具取代的席位占比,,
-repl_C,0.07,%,Assumed,,,情境設定：取代快（第三方生成模型與 Canva、Figma 類工具奪席）；v0.3 由 6% 上調,,情境 C：每年被生成式工具取代的席位占比,,
+repl_A,0.02,%,Assumed,0.0,0.04,情境設定：取代慢（Adobe 以自有 Firefly 與合作模型吸收需求）；v0.3 由 1% 上調,,情境 A：每年被生成式工具取代的席位占比,,
+repl_B,0.04,%,Assumed,0.02,0.07,情境設定：中度；v0.3 由 3% 上調：FY2027 Creativity 目標約持平（扣第 53 週推算約 −2%，Derived），而 AI-first 營收由 FY2026 實績「超過 450」到 FY2027 目標「超過 850」（法說第二來源）；推論：AI 方案在長而 Creativity 整體持平，席位營收很可能在縮（AI-first 橫跨三類，無法直接分到 Creativity）；公司不揭露席位流失（未找到），法說稱 AI 在部分 Creativity 領域是逆風（第二來源轉述）,,情境 B：每年被生成式工具取代的席位占比,,
+repl_C,0.07,%,Assumed,0.04,0.1,情境設定：取代快（第三方生成模型與 Canva、Figma 類工具奪席）；v0.3 由 6% 上調,,情境 C：每年被生成式工具取代的席位占比,,
 sem_arr,480,US$M,Interested-party,400,520,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000109/adbeex991q226.htm（8-K 附件 99.1，Q2 FY2026 新聞稿，2026-06-11）：Total ARR 27.10B「包含約 4.8 億美元 Semrush」,,Semrush ARR（2026-05-29 季末 Total ARR 含約 480）,,source
 sem_mo,7.0,月,Derived,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 3（交割日 2026-04-28）；FY2026 結束日,,Semrush 計入 FY2026 的月數（2026-04-28 至 2026-11-27）,,source
 wk_extra,520,US$M,Interested-party,450,560,https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（8-K 附件 99.1，Q4 FY2026 新聞稿與 FY2027 目標，2026-12-09）：FY2027 為 53 週，多出的一週在 Q1，約貢獻 5.2 億美元營收,,FY2027 第 53 週的營收增量（只在 FY2027；FY2028 起回到 52 週）,,source
 ai_arr_26,650,US$M,Assumed,600,750,Q2 超過 500、Q3 超過 650（公司法說，Interested-party）；Q4 新聞稿與法說摘要未揭露年底 AI-first ARR（未找到）；FY2026 AI-first 營收「超過 450」,,AI-first ARR：FY2026 年底,,
 ai_rev_26,460,US$M,Interested-party,450,480,https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（8-K 附件 99.1，Q4 FY2026 新聞稿與 FY2027 目標，2026-12-09）：FY2026 AI-first 營收「超過 4.5 億美元」、年增逾三倍（more than triples）,,AI-first 營收：FY2026（含於訂閱營收；實績）,,source
 ai_sh_c,0.75,%,Assumed,0.6,0.9,Firefly 應用、點數包與 GenStudio 屬 CMP；Acrobat AI Assistant 屬 BP&C；占比未揭露（未找到）,,AI-first 營收中屬 CMP 客群的占比（其餘屬 BP&C）,,
-g_ai27_A,0.8,%,Assumed,,,情境設定：Q3 年增逾 150%、Q2→Q3 季增約 30%；樂觀＝高成長延續,,情境 A：AI-first ARR 年增 FY2027,,
-g_ai27_B,0.6,%,Assumed,,,情境設定：成長自 150% 逐年減速,,情境 B：AI-first ARR 年增 FY2027,,
-g_ai27_C,0.3,%,Assumed,,,情境設定：免費增值與第三方模型壓縮定價,,情境 C：AI-first ARR 年增 FY2027,,
-g_ai32_A,0.25,%,Assumed,,,線性收斂假設，無直接證據,,情境 A：AI-first ARR 年增 FY2032,,
-g_ai32_B,0.15,%,Assumed,,,同上,,情境 B：AI-first ARR 年增 FY2032,,
-g_ai32_C,0.05,%,Assumed,,,同上,,情境 C：AI-first ARR 年增 FY2032,,
+g_ai27_A,0.8,%,Assumed,0.6,1.2,情境設定：Q3 年增逾 150%、Q2→Q3 季增約 30%；樂觀＝高成長延續,,情境 A：AI-first ARR 年增 FY2027,,
+g_ai27_B,0.6,%,Assumed,0.3,0.8,情境設定：成長自 150% 逐年減速,,情境 B：AI-first ARR 年增 FY2027,,
+g_ai27_C,0.3,%,Assumed,0.1,0.6,情境設定：免費增值與第三方模型壓縮定價,,情境 C：AI-first ARR 年增 FY2027,,
+g_ai32_A,0.25,%,Assumed,0.15,0.35,線性收斂假設，無直接證據,,情境 A：AI-first ARR 年增 FY2032,,
+g_ai32_B,0.15,%,Assumed,0.05,0.25,同上,,情境 B：AI-first ARR 年增 FY2032,,
+g_ai32_C,0.05,%,Assumed,0.0,0.15,同上,,情境 C：AI-first ARR 年增 FY2032,,
 price_0,0.0725,US$,Assumed,0.04,0.15,"https://www.adobe.com/products/firefly/plans.html（Firefly 方案頁；個人方案 Standard 9.99 美元／月、2,000 點，圖像最多 400 張、5 秒影片最多 20 支）；Standard 2,000 點＝9.99 美元：圖像 5 點（約 0.025 美元）、5 秒影片 100 點（約 0.50 美元）；以 90% 圖像／10% 影片加權 ≈ 0.0725",,每生成請求單價（FY2026；US$；圖像與短影片的加權）,,source
-dp_A,0.0,%,Assumed,,,情境設定：價格持平,,情境 A：每請求單價年變動,,
-dp_B,-0.05,%,Assumed,,,情境設定：年降 5%,,情境 B：每請求單價年變動,,
-dp_C,-0.1,%,Assumed,,,情境設定：年降 10%（模型成本下降、競品壓價）,,情境 C：每請求單價年變動,,
+dp_A,0.0,%,Assumed,-0.05,0.02,情境設定：價格持平,,情境 A：每請求單價年變動,,
+dp_B,-0.05,%,Assumed,-0.1,0.0,情境設定：年降 5%,,情境 B：每請求單價年變動,,
+dp_C,-0.1,%,Assumed,-0.2,-0.05,情境設定：年降 10%（模型成本下降、競品壓價）,,情境 C：每請求單價年變動,,
 ctx_m,1.0,x,Assumed,0.5,4.0,媒體生成成本與文字 token 無對應（無公開換算）；基準取 1；Adobe 稱 Q3 訂閱成本年增 24%（託管與資料中心貢獻 22 個百分點，含 AI 推論）,,每生成請求相對 0.1 小時文字任務的 token 當量倍數,,
 mix_L,0.2,%,Analogy,,,選哪一層價格屬類比（工作單 G2.1）；Adobe 稱混用自有 Firefly 與合作模型，比例不揭露,,模型組合：Luna 占比,,
 mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,

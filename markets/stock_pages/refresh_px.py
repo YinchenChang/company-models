@@ -30,23 +30,23 @@ def load(p):
 
 
 def quotes():
-    """{地圖: {資料夾: (幣別, 收盤, 收盤日, 目標價, 模型現價日, 模型版本)}}"""
+    """{地圖: {資料夾: (幣別, 收盤, 收盤日, 目標價, 模型現價日, 模型版本, 收支關卡不通過)}}"""
     hw, ph, sw = {}, {}, {}
     d = load("markets/invest_map/dist/data.json")
     ver = {m["folder"]: m["ver"] for m in d["models"].values()}
     for v in d["valuation"]:
         if v.get("center") and v.get("price"):
-            hw[v["mfolder"]] = (v["ccy"], v["price"], v["price_date"], v["center"], v.get("model_date"), ver.get(v["mfolder"], ""))
+            hw[v["mfolder"]] = (v["ccy"], v["price"], v["price_date"], v["center"], v.get("model_date"), ver.get(v["mfolder"], ""), False)
     d = load("physical_ai/map/dist/data.json")
     for tk, m in d["models"].items():
         v = d["valuation"].get(tk)
         if v and v.get("tp") and v.get("close"):
-            ph[m["folder"]] = (v["ccy"], v["close"], v["close_date"], v["tp"], v.get("mpd"), m["ver"])
+            ph[m["folder"]] = (v["ccy"], v["close"], v["close_date"], v["tp"], v.get("mpd"), m["ver"], v.get("tier") == "收支不足")
     d = load("software_ai/map/dist/data.json")
     for m in d["models"].values():
         p, t = m.get("price") or {}, m.get("tp") or {}
         if p.get("value") and t.get("value"):
-            sw[m["folder"]] = (m["ccy"], p["value"], p["date"], t["value"], p["date"], m["version"])
+            sw[m["folder"]] = (m["ccy"], p["value"], p["date"], t["value"], p["date"], m["version"], (m.get("rec") or {}).get("value") == "收支不足")
     return {"AI 算力地圖": hw, "實體 AI 地圖": ph, "AI 軟體地圖": sw}
 
 
@@ -65,20 +65,22 @@ def num(x):
 
 
 def box(q, body_date):
-    ccy, px, day, tp, mday, ver = q
+    ccy, px, day, tp, mday, ver, short = q
     u = tp / px - 1
     r = rating(u)
     up = f"{u * 100:+.1f}%".replace("-", "−")
     un = UNIT.get(ccy, ccy)
     note = []
+    if short:
+        note.append(f"評等是投資建議：估值面為{r}，但收支關卡不通過，列為收支不足")
     if mday and mday < day:
         note.append(f"目標價是模型用 {mday} 的股價算的（每週重算者下次換價時更新），之後同業股價的變動還沒反映")
     if body_date[:10] != day:
         note.append(f"下方內文寫於現價日 {body_date[:10] or '不明'}；現價、上檔空間與評等以本框為準")
     n = f'<div style="font-size:13.5px;color:#5f6368;margin-top:4px">{"；".join(note)}。</div>' if note else ""
-    return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid {RCOL[r]};border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
+    return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid {RCOL['放空' if short else r]};border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
             f'<b>最新價格（自動更新）</b>　收盤 <b>{num(px)}</b> {un}（{day}）｜目標價 <b>{num(tp)}</b> {un}（模型 {ver}）｜'
-            f'上檔空間 <b>{up}</b>｜評等 <b style="color:{RCOL[r]}">{r}</b>{n}</div>{B}')
+            f'上檔空間 <b>{up}</b>｜評等 <b style="color:{RCOL['放空' if short else r]}">{'收支不足' if short else r}</b>{n}</div>{B}')
 
 
 def main():
@@ -95,7 +97,7 @@ def main():
         st = "觀察名單（凍結）" if f in obs else "未上市或無目標價" if not q else "模型落後" if (q[4] or "") < q[2] else "最新"
         if q:
             u = q[3] / q[1] - 1
-            rows.append([f, m["name"], m["home"], q[2], q[1], q[4] or "", q[3], round(u, 6), rating(u), m["price_date"], st])
+            rows.append([f, m["name"], m["home"], q[2], q[1], q[4] or "", q[3], round(u, 6), "收支不足" if q[6] else rating(u), m["price_date"], st])
         else:
             rows.append([f, m["name"], m["home"], "", "", "", "", "", "", m["price_date"], st])
         if not os.path.exists(fp):

@@ -158,6 +158,23 @@ def iso(d):
     return d.strftime("%Y-%m-%d") if isinstance(d, (datetime.datetime, datetime.date)) else None
 
 
+PX_UNIT = {"US$": "USD", "USD": "USD", "美元": "USD", "EUR": "EUR", "歐元": "EUR", "€": "EUR", "日圓": "JPY", "¥": "JPY", "JPY": "JPY", "港元": "HKD", "HK$": "HKD",
+           "HKD": "HKD", "韓元": "KRW", "KRW": "KRW", "INR": "INR", "人民幣": "CNY", "CNY": "CNY", "新台幣": "TWD", "TWD": "TWD"}
+
+
+def price_ccy(b, value):
+    """現價幣別：讀 In 頁現價列的單位欄。不得用相對倍數檔的幣別（那是資料商掛牌：阿里巴巴 ADS、SAP ADR 都是美元，模型現價是港元、歐元）。"""
+    for r in b.wb["In"].iter_rows(values_only=True):
+        i = next((i for i, x in enumerate(r[:3]) if isinstance(x, str) and "現價" in x), None)
+        if i is None or value not in r[i + 1:]:
+            continue
+        for x in r[i + 1:i + 3]:
+            u = x.split("/")[0].split("／")[0].strip() if isinstance(x, str) else None
+            if u in PX_UNIT:
+                return PX_UNIT[u]
+    raise SystemExit(f"{b.rel}：In 頁找不到現價列的幣別單位（PX_UNIT 沒有對照就補上）")
+
+
 def price_block(b):
     h = b.find("Val", r"^現價(?!隱含)")
     if not h:
@@ -426,6 +443,7 @@ def read_model(folder, tk, tmp):
     b = Book(path, tmp)
     rec["recalculated"] = b.recalculated
     rec["price"] = price_block(b)
+    rec["ccy"] = price_ccy(b, rec["price"]["value"]) if rec["price"] else None
     rec["dcf"] = b.one("Val", r"^DCF 目標價（(三)?情境加權", r"加回", single=True)
     rec["comp"] = (b.one("Val", r"^Comparable 目標價（相對倍數調整後", single=True)       # 有「調整後」列者以調整後為進加權的那一列
                    or b.one("Val", r"^Comparable 目標價（", r"只看|A／B／C", single=True))
