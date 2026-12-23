@@ -21,8 +21,8 @@ from adp_inputs import D, HCOLS, HIST, HLAB, HSUF, INP, SCN_ROWS, SEC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-VERSION = "v0.1"
-FILE_DATE = os.environ.get("VDATE", "20261221")
+VERSION = "v0.1.1"
+FILE_DATE = os.environ.get("VDATE", "20261223")
 BUILD_DATE = f"{FILE_DATE[:4]}-{FILE_DATE[4:6]}-{FILE_DATE[6:]}"
 YEARS = list(range(2024, 2034))
 YC = {y: L_(3 + i) for i, y in enumerate(YEARS)}          # C..L；FY2027E＝F
@@ -1100,7 +1100,7 @@ def recon(wb, RC, VR, kreq, keyrow):
 def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     TBB, PBB = TB["B"], PB["B"]
     f_(RD, "A1", tf(f"ADP（Automatic Data Processing）個股模型 {VERSION}｜build_id {build_id}｜資料截止日 ", ("data_date", "yyyy-mm-dd"), f"｜成品日 {BUILD_DATE}｜股價基準日 ", ("px_date", "yyyy-mm-dd"), "｜評價日 ", ("val_date", "yyyy-mm-dd"), "｜Tokenomics 快照 v22.5｜本版未做先驗"))
-    f_(RD, "A2", tf(f"{VERSION} 要點（新建）：（1）市場輸入讀資料檔（來源見 In 頁與 Sources 頁）：現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "）、rf ", ("rf", "0.00%"), "（美國財政部 2026-12-18）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）、相對倍數係數 ", ("rel_mult", "0.00"), "（歷史相對倍數的 P/S 讀數 ", ("rm_ps", "0.00"), " 與 PSG 讀數 ", ("rm_psg", "0.00"), " 的幾何平均）；（2）三條營收線分開推導：雇主服務核心（按受薪人數）、PEO（按 WSE）、客戶資金利息（餘額 × 收益率，收益率依情境再投資利率滾動）；（3）收支關卡含股利（FY2027–FY2031）。"))
+    f_(RD, "A2", tf(f"{VERSION} 要點：（1）市場輸入讀資料檔（來源見 In 頁與 Sources 頁）：現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "）、rf ", ("rf", "0.00%"), "（美國財政部 2026-12-18）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）、相對倍數係數 ", ("rel_mult", "0.00"), "（歷史相對倍數的 P/S 讀數 ", ("rm_ps", "0.00"), " 與 PSG 讀數 ", ("rm_psg", "0.00"), " 的幾何平均）；（2）三條營收線分開推導：雇主服務核心（按受薪人數）、PEO（按 WSE）、客戶資金利息（餘額 × 收益率，收益率依情境再投資利率滾動）；（3）收支關卡含股利（FY2027–FY2031）。"))
     f_(RD, "A3", tf("命題：ADP 的薪資、稅務與合規處理是受法規約束的必要流程，AI 不易取代；但 ADP 按受薪人數收費，AI 減少白領人數會拖慢每客戶受薪人數與 PEO 共同雇用員工的成長，客戶資金餘額也跟著變慢；客戶資金利息另受降息壓縮。情境 B 下 FY2033 AI 淨效果 US$M ", (f"Thesis!L{TBB['net']}", "#,##0"),
                     "（AI 計價營收 ", (f"Thesis!L{TBB['aiRev']}", "#,##0"), " − 人數侵蝕 ", (f"Thesis!L{TBB['loss']}", "#,##0"), (f'IF(Thesis!L{TBB["inc"]}<0," ＋ 推論成本低於基期的節省 "&TEXT(-Thesis!L{TBB["inc"]},"#,##0")," − 增量推論成本 "&TEXT(Thesis!L{TBB["inc"]},"#,##0"))', "@"), "）。"))
     f_(RD, "A4", tf("核心問題：每客戶受薪人數成長與降息下的客戶資金利息。情境 B 每客戶受薪人數年增 ", (f"Thesis!G{TBB['ppc']}", "0.0%"), "（基礎值 ", ("ppc0", "0.0%"), "）；FY2033 客戶資金利息 US$M ", (f"PL!L{PBB['fhc']}", "#,##0"),
@@ -1128,7 +1128,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
         for j, v in enumerate(rw):
             f_(RD, f"{L_(j + 1)}{12 + i}", v)
     f_(RD, "A20", "版本要點", bold=True)
-    f_(RD, "A21", "版本沿革：v0.1（2026-12-21）：新建（樣板 workday/，結構沿用 veeva/；市場輸入讀 2026-12-18 收盤檔與同業 P/S 檔）。數值皆為本版輸入的函數。")
+    f_(RD, "A21", "版本沿革：v0.1.1（2026-12-23）：現金扣除受限現金 22.2（3,544.4 → 3,522.2）、債務計入附買回義務 198.3（5,015.2 → 5,213.5），單位百萬美元；7 列輸入補區間；預測不變。v0.1（2026-12-21）：新建（樣板 workday/，結構沿用 veeva/；市場輸入讀 2026-12-18 收盤檔與同業 P/S 檔）。數值皆為本版輸入的函數。")
     f_(RD, "A22", "官方分部：雇主服務（Employer Services）與 PEO 服務（10-K FY2026）；營收線＝雇主服務核心、客戶資金利息、PEO；分部與營收線的對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
     f_(RD, "A23", "推論成本讀 Tokenomics v22.5 快照（data/tokenomics_snapshot_v22.5.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/facts_adp.csv、segments.json、README.md。")

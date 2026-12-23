@@ -1,5 +1,5 @@
 folder,name,version,date,model_version,price_date,source_file,home
-adobe,Adobe,v2.0,20261218,v0.3,2026-12-16,20261218_Adobe_個股閱讀頁_v2.0.html,AI 軟體地圖
+adobe,Adobe,v2.1,20261223,v0.3,2026-12-18,20261223_Adobe_個股閱讀頁_v2.1.html,AI 軟體地圖
 advantest,Advantest,v2.2,20261219,v0.7.9,2026-12-18,20261219_Advantest_個股閱讀頁_v2.2.html,AI 算力地圖
 alphabet,Alphabet,v2.1,20261219,v0.3.13,2026-12-18,20261219_Alphabet_個股閱讀頁_v2.1.html,AI 算力地圖
 amat,應用材料,v2.2,20261219,v0.4.9,2026-12-18,20261219_應用材料_個股閱讀頁_v2.2.html,AI 算力地圖
@@ -114,7 +114,7 @@ applovin,AppLovin,v2.2,20261222,v0.3.1,2026-12-18,20261222_AppLovin_個股閱讀
 fortinet,Fortinet,v2.1,20261219,v0.2,2026-12-18,20261219_Fortinet_個股閱讀頁_v2.1.html,AI 軟體地圖
 samsungsds,三星 SDS,v2.1,20261219,v0.3,2026-12-18,20261219_三星 SDS_個股閱讀頁_v2.1.html,AI 軟體地圖
 recruit,瑞可利,v2.1,20261219,v0.2,2026-12-18,20261219_瑞可利_個股閱讀頁_v2.1.html,AI 軟體地圖
-capcom,卡普空,v2.1,20261219,v0.2,2026-12-18,20261219_卡普空_個股閱讀頁_v2.1.html,AI 軟體地圖
+capcom,卡普空,v2.2,20261223,v0.2.1,2026-12-18,20261223_卡普空_個股閱讀頁_v2.2.html,AI 軟體地圖
 workday,Workday,v2.1,20261219,v0.1,2026-12-18,20261219_Workday_個股閱讀頁_v2.1.html,AI 軟體地圖
 abb,ABB,v2.2,20261221,v0.1.5,2026-12-17,20261221_ABB_個股閱讀頁_v2.2.html,AI 算力地圖
 accton,智邦科技,v2.0,20261219,v0.4.9,2026-12-18,20261219_智邦科技_個股閱讀頁_v2.0.html,AI 算力地圖
@@ -144,7 +144,7 @@ fujitsu,富士通 Fujitsu,v2.0,20261219,v0.3,2026-12-18,20261219_富士通 Fujit
 zscaler,Zscaler,v2.0,20261219,v0.3,2026-12-18,20261219_Zscaler_個股閱讀頁_v2.0.html,AI 軟體地圖
 naver,Naver,v2.1,20261222,v0.4,2026-12-18,20261222_Naver_個股閱讀頁_v2.1.html,AI 軟體地圖
 lycorp,LY Corporation,v2.1,20261222,v0.3.1,2026-12-18,20261222_LY Corporation_個股閱讀頁_v2.1.html,AI 軟體地圖
-atlassian,Atlassian,v2.1,20261221,v0.1,2026-12-18,20261221_Atlassian_個股閱讀頁_v2.1.html,AI 軟體地圖
+atlassian,Atlassian,v2.2,20261223,v0.1,2026-12-18,20261223_Atlassian_個股閱讀頁_v2.2.html,AI 軟體地圖
 nri,野村總合研究所 NRI,v2.0,20261219,v0.3,2026-12-18,20261219_野村總合研究所 NRI_個股閱讀頁_v2.0.html,AI 軟體地圖
 nec,NEC,v2.0,20261219,v0.2,2026-12-18,20261219_NEC_個股閱讀頁_v2.0.html,AI 軟體地圖
 mongodb,MongoDB,v2.0,20261219,v0.2,2026-12-18,20261219_MongoDB_個股閱讀頁_v2.0.html,AI 軟體地圖
@@ -153,7 +153,7 @@ kakao,Kakao,v2.0,20261219,v0.2,2026-12-18,20261219_Kakao_個股閱讀頁_v2.0.ht
 kuaishou,快手 Kuaishou,v2.0,20261219,v0.2,2026-12-18,20261219_快手 Kuaishou_個股閱讀頁_v2.0.html,AI 軟體地圖
 cognizant,Cognizant 高知特,v2.0,20261219,v0.2,2026-12-18,20261219_Cognizant 高知特_個股閱讀頁_v2.0.html,AI 軟體地圖
 nexon,Nexon,v2.0,20261219,v0.1,2026-12-18,20261219_Nexon_個股閱讀頁_v2.0.html,AI 軟體地圖
-bandainamco,萬代南夢宮 Bandai Namco,v2.0,20261219,v0.1,2026-12-18,20261219_萬代南夢宮 Bandai Namco_個股閱讀頁_v2.0.html,AI 軟體地圖
+bandainamco,萬代南夢宮 Bandai Namco,v2.1,20261223,v0.1.1,2026-12-18,20261223_萬代南夢宮 Bandai Namco_個股閱讀頁_v2.1.html,AI 軟體地圖
 teco,東元電機 TECO,v2.1,20261219,v0.1,2026-12-18,20261219_東元電機 TECO_個股閱讀頁_v2.1.html,實體 AI 地圖
 gseo,玉晶光電 Genius Electronic Optical,v2.1,20261219,v0.1,2026-12-18,20261219_玉晶光電 Genius Electronic Optical_個股閱讀頁_v2.1.html,實體 AI 地圖
 smc,SMC,v2.1,20261221,v0.1,2026-12-18,20261221_SMC_個股閱讀頁_v2.1.html,實體 AI 地圖
@@ -203,18 +203,18 @@ teleperformance,Teleperformance,v2.0,20261219,v0.1,2026-12-18,20261219_Teleperfo
 tcs,TCS 塔塔顧問服務,v2.0,20261219,v0.1,2026-12-18,20261219_TCS 塔塔顧問服務_個股閱讀頁_v2.0.html,AI 軟體地圖
 omnicom,Omnicom 宏盟,v2.0,20261219,v0.1,2026-12-18,20261219_Omnicom 宏盟_個股閱讀頁_v2.0.html,AI 軟體地圖
 meituan,美團 Meituan,v2.0,20261219,v0.1,2026-12-18,20261219_美團 Meituan_個股閱讀頁_v2.0.html,AI 軟體地圖
-alibaba,阿里巴巴 Alibaba,v2.0,20261221,v0.1,2026-12-18,20261221_阿里巴巴 Alibaba_個股閱讀頁_v2.0.html,AI 軟體地圖
+alibaba,阿里巴巴 Alibaba,v2.1,20261223,v0.1.1,2026-12-18,20261223_阿里巴巴 Alibaba_個股閱讀頁_v2.1.html,AI 軟體地圖
 pdd,PDD Holdings 拼多多（含 Temu）,v2.0,20261221,v0.1,2026-12-18,20261221_PDD Holdings 拼多多（含 Temu）_個股閱讀頁_v2.0.html,AI 軟體地圖
 qualcomm,Qualcomm,v2.1,20261222,v0.1.1,2026-12-18,20261222_Qualcomm_個股閱讀頁_v2.1.html,AI 算力地圖
 amphenol,Amphenol,v2.0,20261221,v0.1,2026-12-18,20261221_Amphenol_個股閱讀頁_v2.0.html,AI 算力地圖
 netflix,Netflix 網飛,v2.1,20261221,v0.1,2026-12-18,20261221_Netflix 網飛_個股閱讀頁_v2.1.html,AI 軟體地圖
 spgi,S&P Global,v2.0,20261221,v0.1,2026-12-18,20261221_S&P Global_個股閱讀頁_v2.0.html,AI 軟體地圖
 veeva,Veeva Systems,v2.0,20261221,v0.1,2026-12-18,20261221_Veeva Systems_個股閱讀頁_v2.0.html,AI 軟體地圖
-autodesk,Autodesk,v2.0,20261221,v0.1,2026-12-18,20261221_Autodesk_個股閱讀頁_v2.0.html,AI 軟體地圖
-adp,ADP,v2.0,20261221,v0.1,2026-12-18,20261221_ADP_個股閱讀頁_v2.0.html,AI 軟體地圖
+autodesk,Autodesk,v2.1,20261223,v0.1,2026-12-18,20261223_Autodesk_個股閱讀頁_v2.1.html,AI 軟體地圖
+adp,ADP,v2.1,20261223,v0.1.1,2026-12-18,20261223_ADP_個股閱讀頁_v2.1.html,AI 軟體地圖
 publicis,Publicis 陽獅集團,v2.0,20261221,v0.1,2026-12-18,20261221_Publicis 陽獅集團_個股閱讀頁_v2.0.html,AI 軟體地圖
 shopify,Shopify,v2.0,20261221,v0.1,2026-12-18,20261221_Shopify_個股閱讀頁_v2.0.html,AI 軟體地圖
-booking,Booking Holdings,v2.0,20261221,v0.1,2026-12-18,20261221_Booking Holdings_個股閱讀頁_v2.0.html,AI 軟體地圖
+booking,Booking Holdings,v2.1,20261223,v0.1,2026-12-18,20261223_Booking Holdings_個股閱讀頁_v2.1.html,AI 軟體地圖
 spotify,Spotify,v2.0,20261221,v0.1,2026-12-18,20261221_Spotify_個股閱讀頁_v2.0.html,AI 軟體地圖
 celestica,Celestica,v2.0,20261221,v0.1,2026-12-18,20261221_Celestica_個股閱讀頁_v2.0.html,AI 算力地圖
 dentsu,電通集團,v2.0,20261221,v0.1,2026-12-18,20261221_電通集團_個股閱讀頁_v2.0.html,AI 軟體地圖

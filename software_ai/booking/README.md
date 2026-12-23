@@ -1,5 +1,7 @@
 # Booking Holdings（BKNG）個股模型 v0.1
 
+**同版重建（2026-12-23，版本與目標價不變，Gemini 稽核修正）：** AI 代理占總預訂額比例、新增需求比例、抽成流失比例在樂觀與保守情境的 6 列輸入補區間，敏感度 84 → 96 案，改變評等的仍是 1 案（相對倍數取低值）。
+
 資料截止 2026-12-21（最新財報 Q3'26，2026-11-03 發布；Q4'26 預計 2027-02 公布）。成品日 2026-12-21。現價 2026-12-18 收盤 153.22 美元（BKNG，Yahoo Finance，本批收盤檔 `markets/invest_map/data/closes_extra_20261221_b2.csv`；2026-04-02 一拆二十五後；尚未接上 AI 軟體地圖每週換價，單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。
 
 - 成品：`dist/20261221_Booking個股模型_v0.1.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/booking.html`（登錄清單 `markets/stock_pages/ledger/booking.json`）。
