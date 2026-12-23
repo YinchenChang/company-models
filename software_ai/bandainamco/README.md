@@ -3,7 +3,7 @@
 - 遊戲次產業樣板（Capcom 樣板逐檔複製）＋多分部結構（參照 Recruit）；3 月制，年度以結束年標示（FY2027＝2026-04～2027-03）；金額十億日圓。
 - 官方報告分部（決算短信 FY3/2026）＝Toys and Hobby、Digital、Visual and Music（FY3/2024 以前名 IP Production，即工作單的「IP Production」）、Amusement、Other，另有 Adjustments（分部間消除）。命題子列只在 Digital 之下：家庭用遊戲（本數 × 單價）與網路內容及其他數位。
 - 本版未做先驗。不適用：Meta 的算力、自用 AI 讀法 2、Wattonomics、三層協調（萬代南夢宮不自建 AI 算力，非 Siliconomics 覆蓋）。
-- 建置：`bash software_ai/bandainamco/make_v01.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；多代理同機時設 `WD`、`LO_PROFILE`，並 `JOBS=1`）；研究包 `data/research_bandainamco.md`、事實總帳 `data/facts_bandainamco.csv`／`json`（226 列）；Tokenomics 快照 `data/tokenomics_snapshot_v22.5.json`（v22.5，只讀 IF_ 名稱，`import_tokenomics.py --check`）；相對倍數讀 `software_ai/data/relmult_hist/out/bandainamco.json`（方法 v2）、同業 P/S 讀 `out/peer_ps_20261204_bandainamco.json`；現價、rf、USD/JPY 讀 `software_ai/data/tools/px.py`（`data/px/closes_20261204.csv`），程式不寫死。
+- 建置：`bash software_ai/bandainamco/make_v01.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；多代理同機時設 `WD`、`LO_PROFILE`，並 `JOBS=1`）；研究包 `data/research_bandainamco.md`、事實總帳 `data/facts_bandainamco.csv`／`json`（229 列）；Tokenomics 快照 `data/tokenomics_snapshot_v22.5.json`（v22.5，只讀 IF_ 名稱，`import_tokenomics.py --check`）；相對倍數讀 `software_ai/data/relmult_hist/out/bandainamco.json`（方法 v2）、同業 P/S 讀 `out/peer_ps_20261204_bandainamco.json`；現價、rf、USD/JPY 讀 `software_ai/data/tools/px.py`（`data/px/closes_20261204.csv`），程式不寫死。
 - 成品：`dist/20261223_萬代南夢宮個股模型_v0.1.1.xlsx`、`.html`。
 
 ## 版本表
@@ -34,7 +34,7 @@
 - 租賃負債 12.125 → 16.194：補流動部分 4.069（有價證券報告書附屬明細表，2026-03-31）。
 - 借款 0 → 0.478：短期 0.211＋一年內到期長期 0.110＋長期 0.157（2026-03-31）。
 - 股利政策補上公司原文（總還元性向 50% 以上、DOE 下限 3.60%）；無風險利率「逾期」改由程式依現價日計算；情境輸入與 Digital 分部相對倍數補低／高區間。
-- 目標價見版本表，評等仍為中立，距放空分界約 2 個百分點。
+- 目標價見版本表，評等仍為中立，距放空分界約 2 個百分點。改變評等的敏感度案由 14 增為 16：新增投資有價證券按 0 計（剛好跨過 −25%）與 Digital 分部相對倍數取低值，兩案都降為放空。
 
 ## v0.1（2026-12-07，G16 第三批新建）
 - 市場輸入全部讀共用資料檔：現價 7,135 日圓（2026-12-04 收盤）、rf 日本 10 年期 2.724%（2026-12-01，財務省；較現價日早 3 個營業日，超過 2 個營業日門檻，標示逾期）、同業 P/S 七家皆 2026-12-04（逾期 0 家，中位 6.78；對照案資料庫最近一季中位 4.55）；本公司現行 P/S 3.32（共用檔 TTM 營收季末 2026-06-30）。
@@ -103,7 +103,7 @@
 其餘：同業 P/S 改資料庫最近一季中位 4.55：加權 −13.2%；Digital 相關（pi、g_hu、g_nd、dev_sh、vc_d、ai_dev）各 ≤ ±3%、推論成本相關（tok_mult、ptok、tpd、dev_hc）≤ ±0.03%；扣除美國關稅一次性退還後的 Toys and Hobby 利益率（20.7%）：加權 −1.1%；投資有價證券按 0 計：加權 −2.6%；稅率、配息率、資本支出、折舊攤銷、營運資金各 ≤ ±2%。
 
 ## 實測事實與自設假設（分列）
-- 實測（Verified）：合併與分部營收、分部利益（FY2022–FY2026、上半期 FY2027 與去年同期，來源決算短信 2022–2026 各期與 2026-11-10 說明資料）；現金、有價證券、股數、股利、折舊、資本支出；現價、rf、USD/JPY、同業 P/S、Tokenomics 快照。事實總帳 226 列，其中 Verified 197、Derived 13、Interested-party 11、Assumed 5（含 AI「未找到」兩列）。
+- 實測（Verified）：合併與分部營收、分部利益（FY2022–FY2026、上半期 FY2027 與去年同期，來源決算短信 2022–2026 各期與 2026-11-10 說明資料）；現金、有價證券、股數、股利、折舊、資本支出；現價、rf、USD/JPY、同業 P/S、Tokenomics 快照。事實總帳 229 列，其中 Verified 200、Derived 13、Interested-party 11、Assumed 5（含 AI「未找到」兩列）。
 - 公司立場（Interested-party，不進基準）：FY2027 指引（營收 1,480.0、營業利益 226.0、各分部指引）、賣方共識目標價 6,730。
 - 自設（Assumed／Analogy，有區間）：Toys and Hobby、Visual and Music、Amusement、Other 的下半期與長期年增；Digital 的下半期本數、本數與單價長期路徑、成本占比、變動成本率、開發人員數；AI 節省、侵蝕、注意力分流；token 用量與模型層；情境權重；ERP、g、DCF 權重；sbc_ab。**這些假設大多沒有公司揭露可校準**，只能以區間與 Sens 表示。
 - 衍生（Derived）：最近四季分部利益率、相對倍數 geo_base、Beta（Blume 調整）。

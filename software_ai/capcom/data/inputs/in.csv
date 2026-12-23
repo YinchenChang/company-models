@@ -1,6 +1,6 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
-div_pay,=23*sh_now/1000,¥B,Derived,,,https://www.capcom.co.jp/ir/english/data/pdf/result/2025/full/result_2025_full_01.pdf（事實總帳 dps.fy27f）,,已宣告未付中間股利（每股 23 日圓 × 流通股；2026-09-29 除息，12 月支付；現金 cash_0 內含）,,source
+div_pay,=23*sh_now/1000,¥B,Derived,,,https://www.capcom.co.jp/ir/english/data/pdf/result/2025/full/result_2025_full_01.pdf（事實總帳 dps.fy27f）,,已宣告未付中間股利（每股 23 日圓 × 流通股；2026-09-29 除息，2026-11-16 起支付；現金 cash_0 內含）,,source
 div_int,23.0,日圓,Interested-party,,,https://www.capcom.co.jp/ir/english/data/pdf/result/2025/full/result_2025_full_01.pdf（事實總帳 dps.fy27f）,,中間股利（每股；FY2027）,,source
 fx_26,151.0,日圓/US$,Assumed,148.0,154.0,https://www.capcom.co.jp/ir/english/data/pdf/explanation/2026/2nd/explanation_2026_2nd_01.pdf（事實總帳 fx.h126）,,USD/JPY：FY2026 全年平均（上半期 148 Verified；下半期未找到）,,source
 h2n,3.0,百萬本,Assumed,1.0,7.3,公司未預告下半期新作量；已公布下半期發售：Dragon's Dogma 2 Dark Arisen、既有作 Switch 2 版,,FY2027 下半期新作銷售本數（估）,,
