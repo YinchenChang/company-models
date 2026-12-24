@@ -11,7 +11,7 @@
 - 之後照常 `build_xlsx.py` → `build_html.py` → `check_map.py` → `publish_physical_map.sh`。
 
 ## 範圍與限制
-- **個股模型以新收盤重算（2026-12-21 起）**：有 `physical_ai/<模型>/px_inputs.json` 的 27 檔，在 `update_prices.py` 之後由 `rebuild_models.sh` 逐檔重建
+- **個股模型以新收盤重算（2026-12-21 起）**：有 `physical_ai/<模型>/px_inputs.json` 的 各檔（2026-12-24 起 24 檔接入，僅 Unitree 等無報價者未接），在 `update_prices.py` 之後由 `rebuild_models.sh` 逐檔重建
   （`build_with_px.py`：合併 `markets/prices/closes_latest.csv` 與本圖 `prices.csv` 取最新收盤，建置時以 `tools/weekly_px/hook.py` 換現價、同業收盤、同業倍數與 11-20 日期；
   接著 gen_html_json → build_company_html → check_company_html）。一檔失敗只隔離該檔（還原成已提交版本，目標價沿用上一版）；失敗達一成整份停下。
   匯率是營運假設，不換。Symbotic（模型價 12-16）與 Unitree（無報價）未接，仍只換分母。個股閱讀頁本身不隨週重出，只換頁首最新價格框。

@@ -1,0 +1,146 @@
+{
+ "folder": "physical_ai/nexteer",
+ "own_symbol": "1316.HK",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E58",
+   "kind": "value",
+   "symbol": "1316.HK",
+   "anchor": 4.18,
+   "anchor_close": 4.18
+  },
+  {
+   "sheet": "In",
+   "cell": "B58",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "1316.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H58",
+   "kind": "note",
+   "symbol": "1316.HK",
+   "anchor": 4.18,
+   "anchor_close": 4.18
+  },
+  {
+   "sheet": "In",
+   "cell": "E59",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "1316.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "E85",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "012330.KS",
+     "anchor_close": 323000.0,
+     "text": "323000"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B85",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "012330.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H85",
+   "kind": "note",
+   "symbol": "012330.KS",
+   "anchor": 323000.0,
+   "anchor_close": 323000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E86",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6902.T",
+     "anchor_close": 1900.0,
+     "text": "1900.0"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B86",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6902.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H86",
+   "kind": "note",
+   "symbol": "6902.T",
+   "anchor": 1900.0,
+   "anchor_close": 1900.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E87",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6471.T",
+     "anchor_close": 892.5,
+     "text": "892.5"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B87",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6471.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H87",
+   "kind": "note",
+   "symbol": "6471.T",
+   "anchor": 892.5,
+   "anchor_close": 892.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E88",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "601689.SS",
+     "anchor_close": 48.110001,
+     "text": "48.11"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B88",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "601689.SS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H88",
+   "kind": "note",
+   "symbol": "601689.SS",
+   "anchor": 48.110001,
+   "anchor_close": 48.110001
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "folder": "physical_ai/uber",
+ "own_symbol": "UBER",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E95",
+   "kind": "value",
+   "symbol": "UBER",
+   "anchor": 63.47,
+   "anchor_close": 63.470001
+  },
+  {
+   "sheet": "In",
+   "cell": "B95",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "UBER"
+  },
+  {
+   "sheet": "In",
+   "cell": "H95",
+   "kind": "note",
+   "symbol": "UBER",
+   "anchor": 63.470001,
+   "anchor_close": 63.470001
+  },
+  {
+   "sheet": "In",
+   "cell": "E96",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "UBER"
+  },
+  {
+   "sheet": "In",
+   "cell": "E116",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "WRD",
+     "anchor_close": 2.985,
+     "text": "2.985"
+    },
+    {
+     "symbol": "RIVN",
+     "anchor_close": 10.33,
+     "text": "10.33"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B116",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "WRD"
+  },
+  {
+   "sheet": "In",
+   "cell": "H116",
+   "kind": "note",
+   "symbol": "WRD",
+   "anchor": 2.985,
+   "anchor_close": 2.985
+  },
+  {
+   "sheet": "In",
+   "cell": "E144",
+   "kind": "value",
+   "symbol": "LYFT",
+   "anchor": 16.48,
+   "anchor_close": 16.48
+  },
+  {
+   "sheet": "In",
+   "cell": "B144",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "LYFT"
+  },
+  {
+   "sheet": "In",
+   "cell": "H144",
+   "kind": "note",
+   "symbol": "LYFT",
+   "anchor": 16.48,
+   "anchor_close": 16.48
+  },
+  {
+   "sheet": "In",
+   "cell": "E114",
+   "kind": "value",
+   "symbol": "GRAB",
+   "anchor": 2.75,
+   "anchor_close": 2.75
+  },
+  {
+   "sheet": "In",
+   "cell": "B114",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GRAB"
+  },
+  {
+   "sheet": "In",
+   "cell": "H114",
+   "kind": "note",
+   "symbol": "GRAB",
+   "anchor": 2.75,
+   "anchor_close": 2.75
+  },
+  {
+   "sheet": "In",
+   "cell": "E115",
+   "kind": "value",
+   "symbol": "AUR",
+   "anchor": 3.505,
+   "anchor_close": 3.505
+  },
+  {
+   "sheet": "In",
+   "cell": "B115",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AUR"
+  },
+  {
+   "sheet": "In",
+   "cell": "H115",
+   "kind": "note",
+   "symbol": "AUR",
+   "anchor": 3.505,
+   "anchor_close": 3.505
+  },
+  {
+   "sheet": "In",
+   "cell": "E121",
+   "kind": "value",
+   "symbol": "DHER.DE",
+   "anchor": 36.37,
+   "anchor_close": 36.369999
+  },
+  {
+   "sheet": "In",
+   "cell": "B121",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DHER.DE"
+  },
+  {
+   "sheet": "In",
+   "cell": "H121",
+   "kind": "note",
+   "symbol": "DHER.DE",
+   "anchor": 36.369999,
+   "anchor_close": 36.369999
+  },
+  {
+   "sheet": "In",
+   "cell": "E149",
+   "kind": "value",
+   "symbol": "DASH",
+   "anchor": 152.6,
+   "anchor_close": 152.600006
+  },
+  {
+   "sheet": "In",
+   "cell": "B149",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DASH"
+  },
+  {
+   "sheet": "In",
+   "cell": "H149",
+   "kind": "note",
+   "symbol": "DASH",
+   "anchor": 152.600006,
+   "anchor_close": 152.600006
+  }
+ ]
+}
