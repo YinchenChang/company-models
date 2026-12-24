@@ -58,6 +58,14 @@ for _k in set(_OWN) & set(_SILV):
     assert all(_OWN[_k][f] == _SILV[_k][f] for f in ("lo", "base", "hi")), f"markets/scen 與 Siliconomics 快照不一致：{_k}"
     del _SILV[_k]
 
+# v0.2：帶 derive 的列（um29_C）由同一情境前一年的係數 × 基準走勢算出，基準改版時自動跟隨（決策 S64）
+for _r in OWN:
+    _d = _r.pop("derive", None)
+    if _d:
+        _k = _SILV[_d["ratio"][0]]["base"] / _SILV[_d["ratio"][1]]["base"]
+        for _f in ("lo", "base", "hi"):
+            _r[_f] = _OWN[_d["from"]][_f] * _k
+
 
 class _V(dict):
     def __missing__(self, k):
@@ -69,6 +77,25 @@ V = _V(_OWN)
 
 def base(k):
     return V[k]["base"]
+
+
+def _check_order():
+    """情境順序：A 不低於 B、B 不低於 C（v0.2；決策 S64）。季價比累計水準，HBM 單價比 2028、2029 水準；其餘逐鍵比。
+    已知未改：一般 DRAM 情境 C 2027Q1–Q2 高於 B（年均仍低於 B），只列入 KNOWN_ORDER，不中止。"""
+    from itertools import accumulate
+    bad = []
+    lv = lambda keys: list(accumulate((1 + base(k) for k in keys), lambda a, b: a * b))
+    sets = {"NAND 季價": lambda s: lv(f"nq{s}_{i}" for i in range(8, 20)), "一般 DRAM 季價": lambda s: lv(f"cq{s}_{i}" for i in range(8, 20)),
+            "HBM 單價": lambda s: lv(f"hbm_p{y}_{s}" for y in (28, 29)), "顆數係數": lambda s: [base(f"um{y}_{s}") for y in (28, 29)],
+            "世芯份額": lambda s: [base(f"al{y}_{s}") for y in (27, 28)], "CPO": lambda s: [base(f"cpo_{s}_{y}") for y in range(26, 30)]}
+    for nm, fn in sets.items():
+        a, b, c = fn("A"), fn("B"), fn("C")
+        bad += [(nm, i) for i in range(len(a)) if a[i] < b[i] - 1e-9 or b[i] < c[i] - 1e-9]
+    bad += [("設備係數", y) for y in (28, 29) if base(f"eq_ck_B_{y}") < base(f"eq_ck_C_{y}")]
+    return bad
+
+
+KNOWN_ORDER = {("一般 DRAM 季價", 0), ("一般 DRAM 季價", 1)}
 
 
 def row8(k):
@@ -106,3 +133,11 @@ def merged_rows(sil_rows):
             key = add[-1]["id"]   # 連續搬出的列（例如 cqA_8 … cqC_19）依原順序接續
     assert placed == len(OWN) and not pend, f"markets/scen：{len(OWN) - placed} 列找不到錨點 {list(pend)[:3]}"
     return out
+
+
+# 讀到舊的 Siliconomics 快照（升版建置的第一輪）時 A／C 已是新值、B 還是舊值，順序不成立屬暫時現象，只提示
+_bad = set(_check_order()) - KNOWN_ORDER
+if _bad:
+    if tuple(int(x) for x in _SNAP["source"]["version"].lstrip("v").split("-")[0].split(".")) >= (0, 25):
+        raise AssertionError(f"markets/scen 情境順序顛倒：{sorted(_bad)}")
+    print(f"markets/scen 提示：Siliconomics 快照 {_SNAP['source']['version']} 較舊，情境順序未對齊：{sorted(_bad)}", file=_sys.stderr)
