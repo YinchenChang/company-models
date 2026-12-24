@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261129"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_盟立個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -45,8 +45,8 @@ L5 = "physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xl
 # 同業前瞻 P/E：2026-11-20 收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS（同口徑；補充工作單第 4 點）
 PEERS = [("pe_daifuku", "Daifuku 大福 6383.T（物料搬運系統、半導體無塵室搬運）", "=4129/266.562469868503", 4129 / 266.562469868503,
           "收盤 4,129 日圓 ÷ physical_ai/daifuku 成品（20261124 v0.1）PL 頁情境 B FY2027 EPS 266.56 日圓（README 損益表列 267）"),
-         ("pe_kion", "KION KGX.DE（堆高機、供應鏈解決方案 Dematic）", "=29.200001/3.57063615560641", 29.200001 / 3.57063615560641,
-          "收盤 29.20 歐元 ÷ physical_ai/kion 成品（20261124 v0.1）PL 頁情境 B FY2027 EPS 3.57 歐元（README 損益表列 3.57）"),
+         ("pe_kion", "KION KGX.DE（堆高機、供應鏈解決方案 Dematic）", "=29.200001/3.09635", 29.200001 / 3.09635,
+          "收盤 29.20 歐元 ÷ physical_ai/kion 成品（20261224 v0.2）PL 頁情境 B FY2027 EPS 3.10 歐元（v0.1 用 3.57，KION 改版後更新）"),
          ("pe_autostore", "AutoStore AUTO.OL（立方格自動倉儲）", "=14.79/0.526922226385583", 14.79 / 0.526922226385583,
           "收盤 14.79 挪威克朗 ÷ physical_ai/autostore 成品（20261124 v0.1）PL 頁情境 B FY2027 EPS 0.527 挪威克朗（README：現價為情境 B FY2027 EPS 的 28.1 倍）"),
          ("pe_fanuc", "Fanuc 6954.T（機器人、工廠自動化）", "=5047/287.83", 5047 / 287.83,
@@ -55,7 +55,18 @@ PEERS = [("pe_daifuku", "Daifuku 大福 6383.T（物料搬運系統、半導體�
           "收盤 3,180 日圓 ÷ physical_ai/yaskawa 成品 PL 頁基本 EPS FY2027E 193.79 日圓（取自 physical_ai/techman In 頁同業列）"),
          ("pe_hiwin", "上銀 2049.TW（線性傳動、機器人；台股）", "=242.5/12.04", 242.5 / 12.04,
           "收盤 242.5 元 ÷ physical_ai/hiwin 成品 PL 頁情境 B FY2027E EPS 12.04 元")]
-PEV = [p[3] for p in PEERS]
+def _live(sym, anchor):
+    """最新收盤（建置時由 tools/physical_px/build_with_px.py 提供合併收盤檔）；沒有時用錨點。只用於區間端點與反解表的基準欄。"""
+    f = os.environ.get("WEEKLY_PX_FILE")
+    if f and os.path.exists(f):
+        import csv as _csv
+        for r_ in _csv.DictReader(open(f, encoding="utf-8")):
+            if r_["symbol"] == sym: return float(r_["close"])
+    return anchor
+
+SYM = dict(pe_daifuku="6383.T", pe_kion="KGX.DE", pe_autostore="AUTO.OL", pe_fanuc="6954.T", pe_yask="6506.T", pe_hiwin="2049.TW")
+ANC = dict(pe_daifuku=4129, pe_kion=29.200001, pe_autostore=14.79, pe_fanuc=5047, pe_yask=3180, pe_hiwin=242.5)
+PEV = [p[3] * _live(SYM[p[0]], ANC[p[0]]) / ANC[p[0]] for p in PEERS]
 PE_MED = statistics.median(PEV)
 BETA_B = 0.67 * 1.32 + 0.33
 
@@ -74,7 +85,7 @@ for (k, n), v in zip(SEG, (0.57, 0.16, 0.11, 0.11, 0.05)):
     inp(f"mix25_{k}", f"FY2025 營收占比：{n}", "%", None, v, None, "Interested-party", VOC + "；" + FUG + "（半導體 57%、智慧物流約 16%）",
         "公司法說會口徑（百分比取整）；二手整理，公司簡報原文未直接讀取；半導體占比 2023 年 38%、2024 年 47%", CO)
 
-sec("B. FY2026 錨點：前三季實績（Verified）＋ 10 月營收（Verified）＋ 第 4 季假設（Assumed，給區間）")
+sec("B. FY2026 錨點：前三季實績（Verified）＋ 10、11 月營收（Verified）＋ 12 月假設（Assumed，給區間）")
 inp("ytd_rev", "前三季營收（2026-01-01～09-30）", "百萬元", None, 6822.670, None, "Verified", MOPS3Q + "：營業收入 6,822,670 千元", "年增 36.7%（" + UDN3Q + "）")
 inp("ytd_gp", "前三季營業毛利", "百萬元", None, 1457.679, None, "Verified", MOPS3Q + "：1,457,679 千元", "毛利率 21.37%")
 inp("ytd_op", "前三季營業利益", "百萬元", None, 336.381, None, "Verified", MOPS3Q + "：336,381 千元", "第 3 季單季 160.342（" + WG + "）")
@@ -83,9 +94,9 @@ inp("ytd_ni_all", "前三季本期淨利（含非控制權益）", "百萬元", 
 inp("ytd_ni", "前三季歸屬母公司淨利", "百萬元", None, 746.015, None, "Verified", MOPS3Q + "：746,015 千元", "")
 inp("ytd_eps", "前三季基本 EPS", "元", None, 3.57, None, "Verified", MOPS3Q + "：3.57 元", "第 3 季單季 2.81 元（" + UDN3Q + "）；另有資料商頁面寫 2.91 元，與公告轉載不符，不採用")
 inp("oct_rev", "2026 年 10 月營收", "百萬元", None, 1105.0, None, "Verified", WIN + "：11.05 億元（月增 10.71%、年增 96%）；1–10 月累計 79.28 億元", "公司說明：營收增加主係半導體訂單增加")
-inp("qtr4_k", "第 4 季營收 ÷（10 月營收 × 3）", "x", 0.9, 1.0, 1.12, "Assumed", "基準：11、12 月維持 10 月水準。" + DJ1 + "：第 4 季營收預期優於第 3 季（27.89 億元），先進封裝設備專案自第 4 季起陸續認列",
-       "低值 0.9 對應第 4 季 29.8 億元，仍高於第 3 季（符合公司說法）；高值 1.12 對應月營收續增到約 13 億元")
-inp("qtr4_rev", "第 4 季營收（推算）", "百萬元", None, "=oct_rev*3*qtr4_k", None, "Derived", "＝10 月營收 × 3 × qtr4_k", "")
+inp("qtr4_k", "12 月營收 ÷ 10、11 月平均營收", "x", 0.85, 1.0, 1.2, "Assumed", "基準：12 月等於 10、11 月平均（兩個月都是公司公告實績）。" + DJ1 + "：第 4 季營收預期優於第 3 季（27.89 億元），先進封裝設備專案自第 4 季起陸續認列",
+       "低值 0.85 對應第 4 季約 32.5 億元；高值 1.2 對應 12 月約 13.7 億元。公司稱第 4 季優於第 3 季（符合）；高值 1.12 對應月營收續增到約 13 億元")
+inp("qtr4_rev", "第 4 季營收（推算）", "百萬元", None, "=oct_rev+nov_rev+(oct_rev+nov_rev)/2*qtr4_k", None, "Derived", "＝10 月＋11 月實績＋12 月（10、11 月平均 × qtr4_k）", "")
 inp("rev_fy26", "FY2026 營收（前三季實績＋第 4 季推算）", "百萬元", None, "=ytd_rev+qtr4_rev", None, "Derived", "＝ytd_rev＋qtr4_rev", "媒體 2026-09-04 報導「可望重回百億」，公司同日澄清未提供財務預測")
 inp("qtr4_gm", "第 4 季毛利率", "%", 0.21, 0.2254, 0.24, "Assumed", "基準＝第 3 季 22.54%（" + UDN3Q + "）；前三季 21.37%、第 2 季 22.17%", "半導體占比提高有利毛利率；專案認列組合會波動")
 inp("gm_fy26", "FY2026 毛利率（推算）", "%", None, "=(ytd_gp+qtr4_rev*qtr4_gm)/rev_fy26", None, "Derived", "＝（前三季毛利＋第 4 季營收 × 第 4 季毛利率）÷ FY2026 營收", "")
@@ -113,9 +124,9 @@ inp("part_log", "智慧物流營收成長 ÷ 線 3 AS/RS 市場成長（參與�
     "線模型沒有盟立的份額；FY2025 智慧物流因美國關稅政策遞延（" + FUG + "），同期亞太倉儲自動化營收 −8%（Interact，線模型追蹤指標）", "1.0＝與全球市場同速；全球市場口徑含製造與汽車，與盟立（台灣、東南亞、EMS 客戶）對照不完全")
 GTXT = {
     "gsemi_fy27": ("半導體設備系統營收年增 FY2027", {
-        "A": (0.70, "樂觀：2026 年接單逾 200 億元大多於 2027 年認列，產能照公司規劃擴充"),
-        "B": (0.45, "基準：" + DJ1 + "：2026 全年接單有把握突破 200 億元（已達 170–180 億元），能見度到 2028 年第 1 季；2026 年營收約 101 億元，推估年底在手訂單約 159 億元（＝2025 年底約 60 億＋接單 200 億 − 營收，Derived）。產能 2026 年擴充三到四成（" + FUG + "）是認列速度的限制"),
-        "C": (0.15, "保守：客戶廠務進度遞延、專案驗收延後，認列速度受產能限制")}, (0.15, 0.75)),
+        "A": (1.00, "樂觀：11 月底在手的半導體訂單約 156 億元，八成五在 2027 年認列，加上短單"),
+        "B": (0.70, "基準：11 月底在手訂單逾 200 億元、半導體占 78%（12 月法說會整理）＝約 156 億元；能見度到 2028 年第 1 季（" + DJ1 + "），攤在 16 個月約每年 117 億元，等於 FY2026 半導體營收的 1.7 倍（Derived）。全公司營收約為第 4 季年化的 1.1 倍，與公司「2027 年逐季成長」的說法一致。v0.1 用 45%，會低於 10、11 月已經做到的水準。產能（" + FUG + "）是認列速度的限制"),
+        "C": (0.40, "保守：客戶廠務進度遞延、驗收延後，全年停在略低於第 4 季年化的水準；v0.1 用 15%，等於假設營收從現在的水準倒退兩成多")}, (0.30, 1.0)),
     "gsemi_fy28": ("半導體設備系統營收年增 FY2028", {
         "A": (0.25, "樂觀：先進封裝與載板擴產延續"),
         "B": (0.12, "基準：在手訂單消化、新增接單趨緩；公司稱 2027 年接單有機會再增（Interested-party）"),
@@ -158,8 +169,8 @@ sec("F. 估值輸入（評價日 2026-12-31；資產負債表明細最新一期�
 inp("px", "股價（2026-11-20 收盤）", "元", None, 117.5, None, "Verified", YCL + "：2464.TW 2026-11-20 收盤 117.5", "未還原股利。2026-09-03 收 222.0、11-09（財報日）收 148.5、11-20 收 117.5；個別原因未查核")
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同上", "")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
-inp("sh_out", "已發行股數（資本額 22.74 億元 ÷ 面額 10 元）", "百萬股", None, 227.4, 231.4, "Derived", WIN + "：資本額 22.74 億元（資料商公司概況，登記日未標示）",
-    "核對：2026-07-13 登記 216.68（" + REG + "）＋現金增資 8.5（" + SPO + "）＋盟立二轉換約 2.2 ＝ 227.4；高值 231.4＝盟立二 2026-06-30 餘額全數轉換（Assumed）。盟立三（轉換價 202.3 元，約 4.9 百萬股）價外，不計稀釋")
+inp("sh_out", "已發行股數（資本額 22.93 億元 ÷ 面額 10 元）", "百萬股", None, 229.3, 231.4, "Derived", "Win 投資 2026-12（引公司月營收公告；公司概況：資本額 22.93 億元）https://winvest.tw/News/Detail/100251",
+    "核對：2026-07-13 登記 216.68（" + REG + "）＋現金增資 8.5（" + SPO + "）＋盟立二轉換約 4.1 ＝ 229.3（v0.1 用 11 月頁面的 227.4）；高值 231.4＝盟立二 2026-06-30 餘額全數轉換（Assumed）。盟立三（轉換價 202.3 元，約 4.9 百萬股）價外，不計稀釋")
 inp("sh_v", "評價日股數", "百萬股", None, "=sh_out", None, "Derived", "＝已發行股數", "限制員工權利新股已含在發行股數；員工認股權未取得")
 inp("cash_jun", "現金及約當現金＋交易目的金融資產（2026-06-30）", "百萬元", None, "=1568+22", None, "Derived", SAB + "：現金 1,568、交易目的證券 22", "")
 inp("debt_jun", "借款與公司債（2026-06-30，不含租賃）", "百萬元", None, "=1250+486.37+54.96", None, "Derived", SAB + "：短期借款 1,250、一年內到期長期負債 486.37、長期借款 54.96", "一年內到期長期負債推定主要是盟立二（第 1 季 1,304 → 第 2 季 486，減少數與可轉債轉換 10.3 百萬股相符，Derived）")
@@ -191,11 +202,11 @@ inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00�
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("G. 同業前瞻 P/E（2026-11-20 收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS，同口徑；Comparable 取用年度 FY2027）")
+sec("G. 同業前瞻 P/E（最新收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS，同口徑；Comparable 乘 FY2028 EPS）")
 for k, lab, f, v, src in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, f, None, "Derived", src + "；收盤取自 " + YCL, "分母為本專案模型值，不是賣方共識；各模型會計準則不同（J-GAAP／IFRS），只看量級")
 inp("pe_med", "同業前瞻 P/E 中位數（6 家；進 Comparable）", "x", min(PEV), "=MEDIAN(" + ",".join(p[0] for p in PEERS) + ")", max(PEV), "Derived",
-    "6 家中位數（報價日皆為 2026-11-20）。台股半導體自動化與設備同業（迅得、家登、弘塑、萬潤、均豪等）不在收盤檔，報價日未取得，未納入；Symbotic、極智嘉依本專案模型 FY2027 EPS 計算逾 50 倍（獲利剛轉正），視為離群不納入",
+    "6 家中位數（同一收盤日）。台股半導體自動化與設備同業（迅得、家登、弘塑、萬潤、均豪等）不在收盤檔，報價日未取得，未納入；Symbotic、極智嘉依本專案模型 FY2027 EPS 計算逾 50 倍（獲利剛轉正），視為離群不納入",
     "低＝KION、高＝AutoStore（Derived）；少於約 8 家，不做迴歸，區間寬。未納入的台股設備同業倍數通常高於本組，方向上本組偏保守（未查核，不作依據）")
 inp("fwd_vendor", "資料商前瞻 P/E 隱含 EPS（195.50 ÷ 81.12；2026-09-24 報價，第 3 季財報前）", "元", None, "=195.5/81.12", None, "Derived", SAS, "只作對照，不進模型；年度基準未標示", DV)
 inp("cons_tp", "賣方平均目標價（2 位；資料商 2026-09-28 頁面，第 3 季財報前）", "元", None, 126.5, None, "Interested-party", SAS, "只作對照，不進模型", DV)
@@ -205,6 +216,12 @@ inp("ord_fy26", "公司說法：2026 全年接單", "百萬元", None, 20000.0, 
 inp("bklg_fy25", "公司說法：2025 年底在手訂單", "百萬元", None, 6000.0, None, "Interested-party", FUG + "：在手訂單約 60 億元，半導體占 58%", "只作對照，不進模型；法說會日 2025-12-22", CO)
 inp("tgt_semi27", "公司說法：2027 年半導體營收占比", "%", None, 0.70, None, "Interested-party", DJ1 + "：2027 年占比有機會突破七成", "只作對照，不進模型", CO)
 inp("tgt_log27", "公司說法：2027 年智慧自動化物流營收占比（15%–20% 中值）", "%", None, 0.175, None, "Interested-party", DJ1 + "：期望 2027 年占比達 15%–20%", "只作對照，不進模型", CO)
+
+sec("I. v0.2 補充：11 月營收、在手訂單與第 3 季業外")
+inp("nov_rev", "2026 年 11 月營收", "百萬元", None, 1178.0, None, "Verified", "Win 投資「盟立 2026 年 11 月營收 11.78 億元」（引公司月營收公告；月增 6.59%、年增 109.94%、累計 91.05 億元；公司概況：資本額 22.93 億元）https://winvest.tw/News/Detail/100251", "1–11 月 91.05 億元 − 1–10 月 79.28 億元 ＝ 11.77 億元（取整差）")
+inp("bklg_nov", "公司說法：2026 年 11 月底在手訂單", "百萬元", None, 20000.0, None, "Interested-party", "盟立 2026 年 12 月法說會整理 https://blog.wistock.ai/investor-conference/2464-investor-conference-2026-q3/：逾 200 億元，半導體設備系統占 78%；接單出貨比 2.5 以上、接近 3", "用來定 FY2027 半導體年增的情境（見 D 節），不直接進公式；另有週刊引分析師稱在手約 60 億元（理財周刊 2026-11-30），與 2025 年底數字相同，應是舊值（推論）；由 2025 年底 60 億＋2026 年接單 200 億 − 營收推得約 159 億元，低於公司說法", CO)
+inp("q3_gain", "第 3 季業外淨額（2026-06-30 之後才入帳，加回非營業資產）", "百萬元", None, 470.4, None, "Derived", "第 3 季稅前淨利 630.8 − 營業利益 160.3（公司第 3 季財報與前兩季相減）", "2026-06-30 的現金與長期投資不含這筆，Stub 期自由現金流也不含業外；來源未找到，但第 3 季歸屬母公司權益增加 2,213.5 百萬元與它相符")
+inp("gain_k", "第 3 季業外淨額計入淨資產的比例", "x", 0.0, 1.0, None, "Assumed", "第 3 季稅額只有約 20 百萬元，這筆幾乎沒有課稅；全數計入", "低值 0＝若是無法變現的評價利益或已含在其他科目")
 
 
 def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
@@ -437,7 +454,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
     D["A7"] = "WACC"; D["B7"] = "=(B4*ke+B5*B6)/(B4+B5)+wacc_adj"; dn("wacc", "DCF!$B$7")
     D["A8"] = "永續成長率 g＝MIN(上限, 無風險利率)"; D["B8"] = "=MIN(g_cap,rf)"; dn("g_tv", "DCF!$B$8")
     D["A9"] = "RONIC"; D["B9"] = "=wacc+ronic_sp"; dn("ronic", "DCF!$B$9")
-    D["A10"] = "淨現金與非營業資產＝現金 − 借款與公司債 − 租賃 − 非控制權益 ＋ 長期投資 × 計入比例"; D["B10"] = "=cash_v-debt_v-lease_v-mi_v+inv_v*inv_k"; dn("dcf_nc", "DCF!$B$10")
+    D["A10"] = "淨現金與非營業資產＝現金 − 借款與公司債 − 租賃 − 非控制權益 ＋ 長期投資 × 計入比例 ＋ 第 3 季業外淨額 × 計入比例"; D["B10"] = "=cash_v-debt_v-lease_v-mi_v+inv_v*inv_k+q3_gain*gain_k"; dn("dcf_nc", "DCF!$B$10")
     D["A11"] = "檢查：WACC 由 In 頁輸入重算 − WACC（應為 0）"; D["B11"] = "=ROUND(((px*sh_v)*(rf+beta*(erp+crp))+(debt_v+lease_v)*kd*(1-tax_w))/((px*sh_v)+debt_v+lease_v)+wacc_adj-wacc,9)"
     for rr_ in range(3, 11): D[f"B{rr_}"].number_format = "0.00%" if rr_ in (3, 6, 7, 8, 9) else "#,##0.0"
     DR = {}; rr = 13
@@ -478,7 +495,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 目標價：DCF（權重見 In 頁「DCF 權重」）＋ Comparable（同業前瞻 P/E 中位數 × 情境 FY2027 EPS，其餘權重）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）。台股：對外不公開目標價"
+    V["A1"] = "Val — 目標價：DCF（權重見 In 頁「DCF 權重」）＋ Comparable（同業前瞻 P/E 中位數 × 情境 FY2028 EPS，其餘權重）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）。台股：對外不公開目標價"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -488,8 +505,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2027 EPS", [f"=pe_med*MAX(0,PL!G{PR[s]['eps']})" for s in SC],
-                "Comparable 取用年度 FY2027（預設）；分母：模型各情境 FY2027 基本 EPS（不含 FY2026 的一次性業外利益）")
+    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2028 EPS", [f"=pe_med*MAX(0,PL!H{PR[s]['eps']})" for s in SC],
+                "同業倍數＝12 月 23 日股價 ÷ FY2027 每股盈餘（未來 12 個月）；目標價是 12 個月後的價格，所以乘那時的未來 12 個月，也就是 FY2028（不含 FY2026 的一次性業外利益）")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -529,6 +546,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
     r_semi = one("半導體設備系統占 FY2027 合併營收（情境 B）", f"=PL!G{PR['B']['c_semi']}/PL!G{PR['B']['rev']}")
     r_paiv = one("實體 AI 分部占加權目標價（智慧物流營收歸零時加權目標價的降幅；建置時整本重算的快照）", extra.get("pai_val", 0), "Sens 頁 log_k 低值案例")
     r_g1 = one("檢查：收支關卡情境 B 合計 − PL 頁 FY2026–FY2030 五格相加（應為 0）", "=ROUND(C{0}-(PL!F{1}+PL!G{1}+PL!H{1}+PL!I{1}+PL!J{1}),6)".format(r_gate, PR["B"]["fcfad"]))
+    r_o1 = one("對照（舊年度口徑）：同業前瞻 P/E 中位數 × FY2027 EPS（情境加權）", "=" + "+".join(f"w_{s}*pe_med*MAX(0,PL!G{PR[s]['eps']})" for s in SC), "v0.1 的算法，少算一年；只作對照")
+    r_o2 = one("對照（舊年度口徑）：加權目標價的上檔", f"=(w_dcf*B{r_dcft}+(1-w_dcf)*B{r_o1}*rel_k)/px-1", "只作對照"); V[f"B{r_o2}"].number_format = "0.0%"; V[f"B{r_o1}"].number_format = "#,##0.0"
     for rr_ in (r_up, r_a1, r_a2, r_a3, r_pai, r_pai30, r_semi, r_paiv): V[f"B{rr_}"].number_format = "0.0%"
     for rr_ in (r_dcf, r_cu, r_ca, r_tps):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "#,##0.0"
@@ -536,7 +555,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
     V.column_dimensions["A"].width = 70; V.column_dimensions["F"].width = 60
     VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, ca=r_ca, pd1=r_pd1, pd2=r_pd2, pe=r_pe, pe1=r_pe1, pe2=r_pe2, pea=r_pea, gj=r_gj, cons=r_cons, wk=r_wk,
-              pai=r_pai, pai30=r_pai30, semi=r_semi, paiv=r_paiv, core=r_core, vg=r_vg)
+              pai=r_pai, pai30=r_pai30, semi=r_semi, paiv=r_paiv, core=r_core, vg=r_vg, o1=r_o1, o2=r_o2)
 
     # ---------------- Recon ----------------
     RC = wb.create_sheet("Recon")
@@ -546,6 +565,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
     rc = [("FY2026 第 4 季營收 vs 第 3 季實績（公司：第 4 季優於第 3 季）", "=qtr4_rev", "=Q!H3", "公司說法為方向，無金額（Interested-party）"),
           ("FY2026 營收 vs 媒體報導「重回百億」", f"=PL!F{B_['rev']}", "=10000", "公司 2026-09-04 澄清未主動提供財務預測數字；只作量級對照"),
           ("2026 全年接單（公司說法）÷ FY2026 營收（模型）", f"=ord_fy26/PL!F{B_['rev']}", "=1", "接單 ÷ 營收大於 1 表示在手訂單增加"),
+          ("2026 年 11 月底在手訂單（公司法說會）vs FY2027 營收（模型）", "=bklg_nov", f"=PL!G{B_['rev']}", "Interested-party；差為正＝在手訂單足以涵蓋模型 FY2027 營收，瓶頸在產能與驗收"),
+          ("FY2027 營收 vs 第 4 季年化（模型）", f"=PL!G{B_['rev']}", "=qtr4_rev*4", "10、11 月為實績；v0.1 的 FY2027 營收低於這個水準"),
           ("推估 2026 年底在手訂單（2025 年底＋接單 − 營收）vs FY2027 營收（模型）", f"=bklg_fy25+ord_fy26-PL!F{B_['rev']}", f"=PL!G{B_['rev']}", "左：Derived（兩個公司說法相加減）；差為正＝在手訂單足以涵蓋模型 FY2027 營收"),
           ("FY2027 半導體占營收 vs 公司說法（有機會突破七成）", f"=PL!G{B_['c_semi']}/PL!G{B_['rev']}", "=tgt_semi27", "Interested-party"),
           ("FY2027 智慧物流占營收 vs 公司期望（15%–20% 中值）", f"=PL!G{B_['pai']}", "=tgt_log27", "模型低於公司期望：半導體成長更快，且物流額外年增只取基準值"),
@@ -613,7 +634,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
              ("接單轉營收速度受產能限制", "部分（半導體 FY2027 年增區間）", "公司 2026 年擴產三到四成，接單卻約為營收兩倍", "季營收、產能與人力擴充、銅鑼二期決策"),
              ("專案毛利率波動（新機種、海外專案）", "是（毛利率情境與區間）", "歷史毛利率 17%–22%", "季毛利率"),
              ("營運資金吃緊、再度籌資", "是（營運資金比率、收支關卡）", "應收款高，成長期自由現金流為負；2026 年已辦現金增資與可轉債", "營運現金流、應收帳款天數、籌資公告"),
-             ("第 3 季一次性業外利益不可持續", "是（FY2027 起業外為零）", "來源未找到；Comparable 用 FY2027 EPS，不含該利益", "季報業外明細"),
+             ("第 3 季一次性業外利益不可持續", "是（FY2027 起業外為零）", "來源未找到；Comparable 用 FY2028 EPS，不含該利益", "季報業外明細"),
              ("盟立三可轉債轉換（稀釋）", "否", "轉換價 202.3 元高於現價，視為負債；全數轉換約增 4.9 百萬股（約 2%）", "股價對轉換價、轉換公告"),
              ("轉投資（盟英諧波減速機、鞍新盟機器人、泰國合資）虧損或評價變動", "部分（長期投資計入比例）", "盟英 2027 年可能仍虧損（公司發言人）；帳面 2026-09-30 值未找到", "權益法損益、轉投資公告"),
              ("人形機器人與機器狗業務", "否", "無營收、出貨量與單價揭露；證據不足以建模", "公司法說會、出貨公告"),
@@ -634,7 +655,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}", extra=None):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"盟立自動化 Mirle（2464.TW）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-29（第 3 季財報 2026-11-09、10 月營收 2026-11-12）；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.0")&" 元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-12-24（第 3 季財報 2026-11-09、11 月營收 2026-12-09、法說會 2026-12-10）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.0")&" 元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：盟立是台灣的廠內搬運與自動倉儲系統整合商，營收約六成五來自半導體廠（先進封裝、載板、晶圓廠）的搬運設備，倉儲物流自動化（線 3）只占一成多；股價由先進封裝擴產帶來的接單能多快轉成營收、營業利益率能拉到多高決定"
     RD["A4"] = (f'="在 FY2027 半導體營收情境 B 年增 "&TEXT(gsemi_fy27_B,"0%")&"、FY2027 起毛利率 "&TEXT(gm_B,"0.0%")&"、同業前瞻 P/E 中位數 "&TEXT(pe_med,"0.0")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.0")&" 元（DCF "&TEXT(Val!B{r_dcft},"0.0")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–FY2030 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬元）；投資建議 "&Val!B{r_rec}&"（台股：對外不公開目標價）"')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
@@ -670,7 +691,7 @@ def recalc_many(srcs, outdir):
 
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
-    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value)
+    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value, pe=next(r_[4].value for r_ in wb["In"].iter_rows() if r_[0].value == "pe_med"))
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -702,14 +723,14 @@ def rating(u):
     return "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
 
 CASES = [  # (鍵, 驅動白話)
-    ("qtr4_k", "第 4 季營收相對 10 月營收的三倍"), ("qtr4_gm", "第 4 季毛利率"), ("qtr4_opex", "第 4 季營業費用率"), ("qtr4_nonop", "第 4 季業外淨額"),
+    ("qtr4_k", "12 月營收相對 10、11 月平均"), ("qtr4_gm", "第 4 季毛利率"), ("qtr4_opex", "第 4 季營業費用率"), ("qtr4_nonop", "第 4 季業外淨額"),
     ("mix26_semi", "FY2026 半導體營收占比"), ("mix26_log", "FY2026 智慧物流營收占比"), ("capex_fy26", "FY2026 資本支出"),
     ("gsemi_fy27_B", "半導體營收年增 FY2027（情境 B）"), ("gsemi_fy28_B", "半導體營收年增 FY2028（情境 B）"), ("gsemi_mid_B", "半導體營收年增 FY2029–30（情境 B）"),
     ("gsemi_lt_B", "半導體營收年增 FY2031–32（情境 B）"), ("part_log", "智慧物流參與度（相對線 3 市場成長）"), ("glog_x27_B", "智慧物流 FY2027 額外年增（情境 B）"),
     ("gpanel", "面板自動化營收年增"), ("goth", "其他自動化與數位科技營收年增"), ("log_k", "智慧物流營收歸零（實體 AI 分部占估值）"),
     ("gm_B", "FY2027 起毛利率（情境 B）"), ("opex_el", "營業費用彈性"), ("nonop", "業外淨額（FY2027 起）"), ("tax_w", "有效稅率"),
     ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("pay", "配息率"),
-    ("sh_out", "已發行股數（盟立二全數轉換）"), ("spo_px", "現金增資發行價格"), ("inv_k", "長期投資計入比例"),
+    ("sh_out", "已發行股數（盟立二全數轉換）"), ("spo_px", "現金增資發行價格"), ("inv_k", "長期投資計入比例"), ("gain_k", "第 3 季業外淨額計入比例"),
     ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"), ("pe_med", "同業前瞻 P/E 中位數")]
 
 
@@ -752,7 +773,7 @@ def main():
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
     res = run_cases(jobs)
     base = res["base"]; print("基準", base)
-    px0 = in_val("px", "base")
+    px0 = base["tp"] / (1 + base["up"])   # 換價後的現價（v0.1 誤用 2026-11-20 錨點價算替代法上檔）
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
     up_ = base["alt_tp"] / px0 - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
@@ -763,7 +784,7 @@ def main():
     revs = []
     for key, b0, lo_, hi_, note in (("gsemi_fy27_B", in_val("gsemi_fy27_B", "base"), -0.3, 3.7, "情境 B 的 FY2027 半導體營收年增（其他不變，整本重算；情境 A／C 不動；之後年度在此基礎上成長）"),
                                     ("gm_B", in_val("gm_B", "base"), 0.15, 0.47, "情境 B 的 FY2027 起毛利率（情境 A／C 不動）"),
-                                    ("pe_med", PE_MED, 0.0, 80.0, "同業前瞻 P/E 中位數（Comparable；三情境同動，DCF 不受影響）")):
+                                    ("pe_med", base["pe"], 0.0, 80.0, "同業前瞻 P/E 中位數（Comparable；三情境同動，DCF 不受影響）")):
         sol = solve_batch(key, lo_, hi_, [0.0, upper, lower])
         for lab, tgt in (("目標價＝現價（上檔 0%）", 0.0), (f"升一級邊界（上檔 {upper:+.0%}）" if upper is not None else None, upper), (f"降一級邊界（上檔 {lower:+.0%}）" if lower is not None else None, lower)):
             if lab is None or (tgt != 0.0 and tgt is None): continue
@@ -853,10 +874,10 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks, nn, gate_chk):
 **沒有做與缺口：**
 1. **法定財報原文未直接讀取**：年度與季度數字取自資料商轉錄與公告轉載；法定應報導部門資訊、前十大客戶未找到。產品別占比是法說會資料的二手整理（百分比取整），FY2026 各產品別金額為假設。
 2. **2026-09-30 資產負債表明細未找到**（只有總資產、總負債、歸屬母公司權益）：淨現金以 2026-06-30 明細加期後籌資事件（現金增資、盟立三、盟立二贖回與轉換、股利）推算，下半年營運現金流以 Stub 期代。
-3. **第 3 季業外利益 {Q['H11'].value:,.0f} 百萬元的來源未找到**：視為一次性，不進 FY2027 起的獲利。
+3. **第 3 季業外利益 {Q['H11'].value:,.0f} 百萬元的來源未找到**：視為一次性，不進 FY2027 起的獲利；v0.2 起把這筆加回淨資產（每股約 {inv('q3_gain') * inv('gain_k') / inv('sh_v'):.1f} 元）。
 4. **現金增資發行價格未找到**（假設 {inv('spo_px'):.0f} 元，區間 150–190）；盟立二轉換價未找到（由負債與股數變動推得約 79 元）；已發行股數取資料商公司概況的資本額。
 5. 台股半導體自動化與設備同業不在收盤檔，報價日未取得，未納入 Comparable；賣方共識 EPS 只有資料商前瞻 P/E 的隱含值（財報前）。
-6. 未建季度模型、反向 DCF 頁（以整本重算反解代替）；數字尚未由未參與製作的代理獨立核對。
+6. 未建季度模型、反向 DCF 頁（以整本重算反解代替）。v0.2 由沒有參與 v0.1 的代理檢查。
 
 ## 命題
 {RD['A3'].value}
@@ -873,14 +894,14 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks, nn, gate_chk):
 
 **評等穩健性（高不確定性原則第三節第 3 項）：** 單一輸入取區間兩端與只看單一情境的 {len(sens['cases'])} 個案例中，有 {nflip} 個改變評等；全部案例出現的評等：{'、'.join(rts)}。
 
-## 估值（評價日 2026-12-31；目標時點 2027-11-20）
-| 情境 | DCF（推到目標時點） | Comparable（P/E × FY2027 EPS） | 情境目標價 | 收支關卡（FY2026–FY2030 FCF 扣股利，百萬元） |
+## 估值（評價日 2026-12-31；目標時點＝股價基準日後 12 個月）
+| 情境 | DCF（推到目標時點） | Comparable（P/E × FY2028 EPS） | 情境目標價 | 收支關卡（FY2026–FY2030 FCF 扣股利，百萬元） |
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f1(tp)} 元**（DCF {f1(dcf)}、Comparable {f1(cmp_)}），現價 {inv('px'):.1f}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。賣方平均目標價 {inv('cons_tp'):.1f}（2 位，2026-09 頁面，財報前），只作對照。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 6 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2027 EPS）。相對倍數係數 1.00（未調整）。
-- **Comparable 取用年度 FY2027（預設）。** 同業倍數口徑：2026-11-20 收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS（Daifuku {inv('pe_daifuku'):.1f}、KION {inv('pe_kion'):.1f}、AutoStore {inv('pe_autostore'):.1f}、Fanuc {inv('pe_fanuc'):.1f}、安川 {inv('pe_yask'):.1f}、上銀 {inv('pe_hiwin'):.1f}；出處見 In 頁 G 節）。
+- 加權目標價 **{f1(tp)} 元**（DCF {f1(dcf)}、Comparable {f1(cmp_)}），現價 {inv('px'):.1f}（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。賣方平均目標價 {inv('cons_tp'):.1f}（2 位，2026-09 頁面，財報前），只作對照。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 6 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2028 EPS）。相對倍數係數 1.00（未調整）。
+- **Comparable 取用年度 FY2028（v0.2 起）。** 同業倍數＝12 月 23 日股價 ÷ FY2027 每股盈餘（未來 12 個月）；目標價是 12 個月後的價格，所以乘那時的未來 12 個月，也就是 FY2028。改用 v0.1 的 FY2027 口徑，同業比較為 {f1(g(f"B{VR['o1']}"))} 元、加權上檔 {pc(g(f"B{VR['o2']}"))}。同業倍數口徑：最新收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS（Daifuku {inv('pe_daifuku'):.1f}、KION {inv('pe_kion'):.1f}、AutoStore {inv('pe_autostore'):.1f}、Fanuc {inv('pe_fanuc'):.1f}、安川 {inv('pe_yask'):.1f}、上銀 {inv('pe_hiwin'):.1f}；出處見 In 頁 G 節）。
 - 收支關卡三情境公式為 `SUM(PL!F:J)` 單一工作表前綴寫法（補充 7），數值核對：{gt}。情境 B 合計 {g(f"B{VR['vg']}"):,.0f} 百萬元。
 
 ## 營收與標準損益（情境 B，新台幣百萬元；FY2023–FY2025 實績、FY2026 前三季實績＋第 4 季推算、FY2027 起模型）
@@ -898,8 +919,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks, nn, gate_chk):
 - FY2023、FY2024 只有半導體占比（38%、47%），其餘產品別未取得。FY2026 淨利含第 3 季一次性業外利益。
 
 ## 主要假設（In 頁；Assumed／Analogy 皆給區間）
-- FY2026：前三季實績＋第 4 季營收＝10 月營收 × 3 × {inv('qtr4_k'):.2f}（區間 0.90–1.12）、第 4 季毛利率 {p1(inv('qtr4_gm'))}、費用率 {p1(inv('qtr4_opex'))}；半導體占比 {inv('mix26_semi'):.0%}（60–70%）、智慧物流 {inv('mix26_log'):.0%}（10–16%）。
-- 半導體營收年增（A／B／C）：FY2027 {inv('gsemi_fy27_A'):.0%}／{inv('gsemi_fy27_B'):.0%}／{inv('gsemi_fy27_C'):.0%}；FY2028 {inv('gsemi_fy28_A'):.0%}／{inv('gsemi_fy28_B'):.0%}／{inv('gsemi_fy28_C'):.0%}；FY2029–30 {inv('gsemi_mid_A'):.0%}／{inv('gsemi_mid_B'):.0%}／{inv('gsemi_mid_C'):.0%}；FY2031–32 {inv('gsemi_lt_A'):.0%}／{inv('gsemi_lt_B'):.0%}／{inv('gsemi_lt_C'):.0%}。依據：公司稱 2026 全年接單可突破 200 億元、能見度到 2028 年第 1 季（Interested-party，單一來源）；有效獨立路徑 1 條（公司說法），月營收年增（10 月 +96%）為方向佐證。
+- FY2026：前三季實績＋第 4 季營收＝10 月 {inv('oct_rev'):,.0f}＋11 月 {inv('nov_rev'):,.0f} 百萬元實績＋12 月（兩個月平均 × {inv('qtr4_k'):.2f}，區間 0.85–1.20）、第 4 季毛利率 {p1(inv('qtr4_gm'))}、費用率 {p1(inv('qtr4_opex'))}；半導體占比 {inv('mix26_semi'):.0%}（60–70%）、智慧物流 {inv('mix26_log'):.0%}（10–16%）。
+- 半導體營收年增（A／B／C）：FY2027 {inv('gsemi_fy27_A'):.0%}／{inv('gsemi_fy27_B'):.0%}／{inv('gsemi_fy27_C'):.0%}；FY2028 {inv('gsemi_fy28_A'):.0%}／{inv('gsemi_fy28_B'):.0%}／{inv('gsemi_fy28_C'):.0%}；FY2029–30 {inv('gsemi_mid_A'):.0%}／{inv('gsemi_mid_B'):.0%}／{inv('gsemi_mid_C'):.0%}；FY2031–32 {inv('gsemi_lt_A'):.0%}／{inv('gsemi_lt_B'):.0%}／{inv('gsemi_lt_C'):.0%}。依據：公司 12 月法說會稱 11 月底在手訂單逾 200 億元、半導體占 78%，能見度到 2028 年第 1 季；FY2027 情境 B 合併營收是第 4 季年化的 {P[f"G{PR['B']['rev']}"].value / (4 * inv('qtr4_rev')):.2f} 倍（Interested-party，單一來源）；有效獨立路徑 1 條（公司說法），月營收年增（10、11 月 +96%、+110%）為方向佐證。
 - 智慧物流：線 3 AS/RS 市場成長（Derived）× 參與度 {inv('part_log'):.1f}（0.5–1.5）＋ FY2027 額外年增 {inv('glog_x27_A'):.0%}／{inv('glog_x27_B'):.0%}／{inv('glog_x27_C'):.0%}（A／B／C）。面板年增 {inv('gpanel'):.0%}、其他 {inv('goth'):.0%}。
 - 毛利率 FY2027 起 {p1(inv('gm_A'))}／{p1(inv('gm_B'))}／{p1(inv('gm_C'))}；營業費用彈性 {inv('opex_el'):.1f}；業外 0；稅率 {inv('tax_w'):.0%}。
 - 現金流：折舊 {p1(inv('fc_da'))}、資本支出 {p1(inv('fc_cx'))}（占營收）、營運資金 {inv('fc_wc'):.0%} × 營收增量；配息率 {inv('pay'):.0%}。
@@ -953,7 +974,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks, nn, gate_chk):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3；不引用任何目標價儲存格）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-29）：初版；現價 {inv('px'):.1f}（2026-11-20 收盤）；加權目標價 {f1(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- {VER}（2026-12-24）：FY2027 半導體營收年增由 70%／45%／15% 改為 100%／70%／40%（11 月底在手訂單逾 200 億元、半導體占 78%；前版 FY2027 營收低於 10、11 月的年化水準）；滾入 11 月營收 11.78 億元；同業比較改乘 FY2028 每股盈餘，與 DCF 同一時點；KION 同業盈餘更新、股數 229.3 百萬股、第 3 季業外利益加回淨資產；修正「終值替代法」案例誤用舊股價算上檔。現價 {inv('px'):.1f}（{str(inv('px_date'))[:10]} 收盤）；加權目標價 {f1(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}。同一收盤下前版為 85.7、-51.3%、強力放空。
+- v0.1（2026-11-29）：初版；現價 117.5（2026-11-20 收盤）；加權目標價 76.2、上檔 -35.2%、估值評等 放空、投資建議 放空。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

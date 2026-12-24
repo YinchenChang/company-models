@@ -117,8 +117,10 @@ sec("B. ASIC 每顆規格（權威在 Broadcom 模型 Units／In 頁，唯讀；
 for k, lab in (("core_tpu", "TPU 每顆核心售價（不含 HBM）"), ("core_oth", "其他 ASIC 每顆核心售價（不含 HBM）")):
     lo, b_, hi = AV[k][0]
     inp(k, lab, "US$K", lo, b_, hi, "Assumed", AV[k][1], "Broadcom 模型的 ASIC 每顆規格（本專案權威，規則第 13 條）；本模型不另訂")
-lo, b_, hi = AV["f_hbm"][0]
-inp("f_hbm", "HBM 由 ASIC 設計夥伴代購並計入營收的比例", "x", lo, b_, hi, "Assumed", AV["f_hbm"][1], "沿用 Broadcom 模型；Marvell 客戶是否自購 HBM：未找到")
+lo, b_, hi = AV["f_hbm"][0]   # v0.5：Broadcom 的 0.6 只放高值
+inp("f_hbm", "HBM 由 Marvell 代購並計入營收的比例", "x", 0.0, 0.0 * b_, b_, "Assumed",
+    "由 Marvell 自己的說法反推：Q3 FY27 法說稱 FY2028 客製營收倍增以上、毛利率仍 59–60%（二手）。代購 60% 會使 FY2028 客製為 FY2027 的 2.6 倍、毛利率 55.9%；不代購為 2.1 倍、58% 左右，較接近公司說法。同業：世芯的 Trainium 不含 HBM",
+    "v0.4.1 以前借用 Broadcom 模型的 60%（" + AV["f_hbm"][1] + "），改放高值；Marvell 是否代購 HBM 公司未揭露：未找到")
 lo, b_, hi = AV["m_hbm"][0]
 inp("m_hbm", "代購 HBM 的毛利率", "x", lo, b_, hi, "Assumed", AV["m_hbm"][1], "沿用 Broadcom 模型")
 inp("pa_trn", "AWS Trainium 每顆（含 HBM，模組層級）", "US$K", None, AV["pa_trn"][0][1], None, "Derived", AV["pa_trn"][1], "Broadcom 模型讀自 NVIDIA 模型 In 頁")
@@ -149,8 +151,8 @@ for y, (lo, b_, hi) in zip((26, 27, 28, 29), ((550, 650, 750), (650, 800, 950), 
     inp(f"asp_{y}", f"光模組平均單價 CY20{y}", "US$", lo, b_, hi, "Assumed", "無：800G 約 $500–600、1.6T 約 $1,000 的組合（市場轉述，二手）；1.6T 占比上升" if y == 26 else "同上", "市場別單價：未找到")
 for y, (lo, b_, hi) in zip((26, 27, 28, 29), ((0.0, 0.03, 0.08), (0.02, 0.06, 0.15), (0.04, 0.10, 0.25), (0.06, 0.15, 0.30))):
     inp(f"lpo_{y}", f"不用 DSP 的線性直驅（LPO／LRO）占模組數 CY20{y}", "%", lo, b_, hi, "Assumed", "LightCounting 2026-04：線性直驅 2027–2031 年壓抑 DSP 銷售（未量化，Interested-party）" if y == 26 else "同上", "第二來源：未找到")
-for y, (lo, b_, hi) in zip((26, 27, 28, 29), ((100, 125, 160), (110, 135, 170), (110, 135, 170), (105, 130, 165))):
-    inp(f"dsp_{y}", f"每模組光晶片組金額（PAM4 DSP＋TIA／驅動器）CY20{y}", "US$", lo, b_, hi, "Assumed", "LightCounting：2025 年 800G PAM4 晶片組出貨近三倍、2026 年 1.6T 晶片組 >$2B（Interested-party）" if y == 26 else "同上", "約為模組單價 15–20%（Assumed）；第二來源：未找到")
+for y, (lo, b_, hi) in zip((26, 27, 28, 29), ((100, 125, 160), (123, 154, 197), (131, 163, 209), (131, 163, 209))):
+    inp(f"dsp_{y}", f"每模組光晶片組金額（PAM4 DSP＋TIA／驅動器）CY20{y}", "US$", lo, b_, hi, "Assumed", "LightCounting：2025 年 800G PAM4 晶片組出貨近三倍、2026 年 1.6T 晶片組 >$2B（Interested-party）" if y == 26 else "同上", "約為模組單價 15–20%（Assumed）；第二來源：未找到" if y == 26 else "占模組單價比重維持 2026 年基準 19.2%（125 ÷ 650；低 15.4%、高 24.6%）。v0.4.1 以前 135／135／130：模組單價漲 23% 而晶片組只漲 8%，等於假設速率升級時 DSP 占比下降，沒有依據")
 for y, (lo, b_, hi) in zip((26, 27, 28, 29), ((0.50, 0.65, 0.75), (0.45, 0.63, 0.72), (0.40, 0.60, 0.70), (0.35, 0.58, 0.70))):
     inp(f"msh_dsp_{y}", f"Marvell 占光晶片組金額 CY20{y}", "%", lo, b_, hi, "Assumed", "PAM4 DSP 主要供應商：Marvell、Broadcom、Credo、MaxLinear；Marvell 份額未揭露" if y == 26 else "同上", "第二來源：未找到（LightCounting 份額為付費資料）")
 inp("coh27", "相干 DSP／DCI 與前端光學（非 AI 後端）FY2027", "US$B", 0.6, 0.9, 1.2, "Assumed", "公司：1.6T ZR／ZR+ 相干 DCI 模組（Q2 FY27 法說，二手）；LightCounting：2025 年相干 DSP +16%", "金額未揭露：未找到")
@@ -273,6 +275,16 @@ inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "
 inp("sbc_rev", "股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排除股票薪酬，標準版 DCF 視為費用）", "%", None, "=(0.6098/5.5077+0.5974/5.7673+0.5908/8.1946)/3", None, "Derived",
     "股票薪酬 ÷ 營收：FY2024 609.8／5,507.7、FY2025 597.4／5,767.3、FY2026 590.8／8,194.6（" + XB + "：ShareBasedCompensation）；三年平均 9.5%",
     "FY2027 上半年 533.8 ÷ 5,157.1＝10.4%（Celestial AI 併購後）；規格第 1 節：股票薪酬不加回（預設）")
+sec("O. Marvell 用的自研晶片顆數係數（v0.5 新增；情境 B；其餘平台仍用 um28_B／um29_B）")
+_GW = SIL.NAMES["SIF_DeployGW_Base"]   # 2026–2029（GW）
+_SA = lambda y: f"(u_trn_{y}+u_oth_{y}+u_tpu_{y})" if y < 29 else "(u_trn_28*(1+g29_trn)+u_oth_28*(1+g29_oth)+u_tpu_28*(1+g29_tpu))"
+for _y, _i, _lo in ((28, 2, "=um28_B"), (29, 3, "=um29_B")):
+    inp(f"uma{_y}_B", f"情境 B：自研晶片（TPU、Trainium、其他 ASIC）20{_y} 顆數 ÷ 原始顆數", "x", _lo, f"={_GW[_i]!r}/{_GW[1]!r}*{_SA(27)}/{_SA(_y)}", 1.0, "Assumed",
+        f"自研晶片占產業部署電力維持 2027 年的比重（假設）：產業部署 GW 2027 年 {_GW[1]:.1f} → 20{_y} 年 {_GW[_i]:.1f}（Siliconomics {SIL.VERSION} SIF_DeployGW_Base，讀入不改）× 2027 年原始顆數 ÷ 20{_y} 年原始顆數",
+        "方向依據（公司說法，Interested-party）：Marvell 於 12 月 1 日重申 FY2029 客製營收超過 120 億美元、為 FY2028 的三倍以上（見 co_cus29 列）；自研晶片大客戶 2028 年部署承諾見 Broadcom 模型。低＝全產業同乘的係數（v0.4.1 以前的做法：等於假設自研晶片 2028 年顆數比 2027 年少 22%、電力占比下降）；高＝原始顆數不打折")
+inp("opt_x", "Marvell 光互連相對市場層推估的倍數（FY2028 起）", "x", 1.0, 1.18, 1.56, "Assumed",
+    "以 Marvell 自己的季度走勢推算：資料中心營收 Q4 FY26 1.651 → Q4 FY27 指引隱含 3.393（十億美元），四季平均季增約 20%；假設 FY2028 季增減半為 10%，全年約 17.3，扣掉客製、交換器、AEC、儲存後光互連約 9.7，是市場層推估的 1.18 倍",
+    "低 1.0＝只用市場層（FY2028 光互連低於 Q4 FY27 年化水準）；高 1.56＝對齊公司 FY2028 資料中心年增約 100% 的說法（不是獨立推導）。季增減半是假設")
 r = 4
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
 rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
@@ -362,6 +374,7 @@ def uexp(k, c, s):
     if c == 2028: return f"u_{k}_28*um28_{s}"
     return f"u_{k}_28*(1+g29_{k})*um29_{s}"
 umx = lambda c, s: {2026: "1", 2027: "1", 2028: f"um28_{s}", 2029: f"um29_{s}"}[c]
+ASB = lambda t, s: t.replace("um28_B", "uma28_B").replace("um29_B", "uma29_B") if s == "B" else t   # v0.5：客製 XPU 與 attach 用自研晶片係數；光模組、交換器、AEC 服務所有平台，仍用產業係數
 mk = lambda b, y, s: f"{b}_{y % 100}" if s == "A" else f"{b}{s}_{y % 100}"   # 網通 CPO 三情境：情境 A 讀 A 節，B、C 讀同字母列
 DEFP = dict(scn="A", uf="1", sht="0", sho="0", shp="0", pfc="1", fh="f_hbm", mh="m_hbm", of="1", dspf="1", lpoa="0", shd="0",
             a28="att28", gsw28="g_sw28", gco28="g_co28", opxa="0", flat=False, wta=None)
@@ -389,7 +402,7 @@ def engine(ws, r0, title, **over):
     yc = lambda y: min(cy(y), 2028) if (P["flat"] and cy(y) == 2029) else cy(y)
     sec_("A. XPU（由下而上；D 欄＝FY2027≈CY2026 校準年，E–G＝FY2028–FY2030≈CY2027–CY2029）")
     for k in XP:
-        row("u_" + k, f"{PNAME[k]} 市場顆數（CY）", "百萬顆", {c_(y): "=" + uexp(k, yc(y), s) for y in BU})
+        row("u_" + k, f"{PNAME[k]} 市場顆數（CY）", "百萬顆", {c_(y): "=" + ASB(uexp(k, yc(y), s), s) for y in BU})
     shx = {"trn": P["sht"], "oth": P["sho"], "tpu": P["shp"]}
     for k in XP:
         row("s_" + k, f"Marvell 份額：{PNAME[k]}", "%", {c_(y): (f"=msh_{k}_26" if y == 2027 else f"=MIN(1,MAX(0,msh_{k}_{min(cy(y), 2028) % 100}+{shx[k]}))") for y in BU}, fmt="0.0%")
@@ -411,7 +424,7 @@ def engine(ws, r0, title, **over):
     row("xh", "  其中代購 HBM", "US$B", {c_(y): f"=$D${R['kx']}*{P['fh']}*(" + "+".join(f"{c_(y)}{R['b_' + k]}*{c_(y)}{R['h_' + k]}" for k in XP) + ")" for y in BU})
     row("xc", "  其中核心（設計＋邏輯晶片＋封裝）", "US$B", {c_(y): f"={c_(y)}{R['xpu']}-{c_(y)}{R['xh']}" for y in BU})
     row("xu", "Marvell XPU 顆數（未乘 k_x）", "百萬顆", {c_(y): "=" + "+".join(f"{c_(y)}{R['b_' + k]}" for k in XP) for y in BU}, fmt="0.000")
-    row("att", "XPU attach（客製 NIC、CXL 等）", "US$B", {"C": "=a26_att", "D": "=a27_att", "E": f"={P['a28']}", "F": f"={P['a28']}*(1+g_att)*{umx(yc(2029), s)}" + _wx(2028), "G": f"={P['a28']}*(1+g_att)^2*{umx(yc(2030), s)}" + _wx(2029)}, note="FY2029 起乘情境顆數係數")
+    row("att", "XPU attach（客製 NIC、CXL 等）", "US$B", {"C": "=a26_att", "D": "=a27_att", "E": f"={P['a28']}", "F": f"={P['a28']}*(1+g_att)*{ASB(umx(yc(2029), s), s)}" + _wx(2028), "G": f"={P['a28']}*(1+g_att)^2*{ASB(umx(yc(2030), s), s)}" + _wx(2029)}, note="FY2029 起乘情境顆數係數")
     row("cus", "客製合計（XPU＋attach）", "US$B", {"C": "=a26_cus", **{c_(y): f"={c_(y)}{R['xpu']}+{c_(y)}{R['att']}" for y in BU}})
     sec_("B. 光互連（AI 後端可插拔光模組 × 每模組晶片組 × Marvell 份額 × k_o；另加相干 DSP／DCI）")
     row("plug", "AI 後端可插拔光模組市場（markets/network × 情境係數）", "US$B", {c_(y): f"={mk('plug', yc(y), s)}*{umx(yc(y), s)}" + _wx(cy(y)) for y in BU})
@@ -420,7 +433,7 @@ def engine(ws, r0, title, **over):
     row("dsp", "每模組光晶片組金額", "US$", {c_(y): f"=dsp_{yc(y) % 100}" + ("" if y == 2027 else f"*{P['dspf']}") for y in BU}, fmt="0")
     row("cs", "光晶片組市場 ＝ 模組數 ×（1 − 線性直驅）× 每模組金額", "US$B", {c_(y): f"={c_(y)}{R['mod']}*(1-{c_(y)}{R['lpo']})*{c_(y)}{R['dsp']}/1000" for y in BU})
     row("sd", "Marvell 份額：光晶片組", "%", {c_(y): f"=msh_dsp_{yc(y) % 100}" + ("" if y == 2027 else f"+{P['shd']}") for y in BU}, fmt="0.0%")
-    row("oraw", "Marvell AI 光晶片組（未校準）", "US$B", {c_(y): f"={c_(y)}{R['cs']}*{c_(y)}{R['sd']}" + ("" if y == 2027 else f"*{P['of']}") for y in BU})
+    row("oraw", "Marvell AI 光晶片組（未校準）", "US$B", {c_(y): f"={c_(y)}{R['cs']}*{c_(y)}{R['sd']}" + ("" if y == 2027 else f"*{P['of']}*opt_x") for y in BU})
     row("coh", "相干 DSP／DCI 與前端光學", "US$B", {"D": "=coh27", **{c_(y): f"={c_(y - 1)}{r}*(1+g_coh)" for y in BU[1:]}})
     row("ko", "光互連校準係數 k_o ＝（錨點光互連 − 相干）÷ 未校準（FY2027）", "x", {"D": f"=(a27_ic-D{r - 1})/D{r - 2}"}, fmt="0.000",
         note="Derived：錨點光互連為資料中心差額；k_o 吸收 scale-up 光學、前端資料中心光學與份額、單價的合併誤差；FY2028 起沿用")
@@ -459,7 +472,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — Marvell 損益（US$B；non-GAAP）。FY2026A 實績、FY2027 錨點（Q1、Q2、Q3 實績＋Q4 指引），FY2028 起為由下而上。FY(t)≈CY(t−1)。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2027 三情境相同；FY2028（≈CY2027）只差在網通 CPO 情境（A 替代快、C 慢）；顆數係數從 CY2028＝FY2029 開始；HBM 價格 2027 三情境相同"
 PB = {}; r0 = 70
-SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）；網通 CPO 情境 A（替代快）", "B": "情境 B：CY2028（FY2029）顆數 ×0.8、CY2029 ×0.85；網通 CPO 情境 B", "C": "情境 C：CY2028–29（FY2029–30）顆數 ×0.6；網通 CPO 情境 C（替代慢）"}
+SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）；網通 CPO 情境 A（替代快）", "B": "情境 B：CY2028（FY2029）產業顆數 ×0.8、CY2029 ×0.85（光模組、交換器用；客製 XPU 另用自研晶片係數，見 In 頁 O 節）；網通 CPO 情境 B", "C": "情境 C：CY2028–29（FY2029–30）顆數 ×0.6；網通 CPO 情境 C（替代慢）"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -783,8 +796,8 @@ XH, XR, XC = TP.extend_pl(PL, PB, FC, FYS, 2030, {"rev": "rev", "ni": "ni", "sh"
 _h = next(r for r in range(1, V.max_row + 1) if V.cell(r, 1).value == "P/E（non-GAAP）：十年歷史倍數")
 TPL, TPN = TP.add_tp_section(wb, V,
     eps={s: [f"PL!{XC[y]}{XR[(s, 'eps')]}" for y in range(2027, 2033)] for s in SC}, e_mon=1,
-    fwd={s: [(f"PL!{XC[2028]}{XR[(s, 'eps')]}", 0.25), (f"PL!{XC[2029]}{XR[(s, 'eps')]}", 0.75)] for s in SC},
-    fwd_note="會計年度 FY(t)＝t−1 年 2 月～t 年 1 月：約 12 個月後（2027-10 底）的未來 12 個月＝2027-11～2028-10＝FY2028 的 3 個月＋FY2029 的 9 個月（3/12 × FY2028＋9/12 × FY2029）",
+    fwd={s: [(f"PL!{XC[2028]}{XR[(s, 'eps')]}", "1/12"), (f"PL!{XC[2029]}{XR[(s, 'eps')]}", "11/12")] for s in SC},
+    fwd_note="目標時點 2027 年 12 月下旬（同 DCF）的未來 12 個月＝2028 年 1–12 月；會計年度 FY(t)＝t−1 年 2 月～t 年 1 月 → 1/12 × FY2028＋11/12 × FY2029（前版以 2027-10 底為準，用 3/12、9/12）",
     peers=[("Broadcom", "AVGO", 17.50, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 18.74（2026-10-30 頁面，價格 326.08）→ 前瞻 EPS 17.4；P/E＝v0.3.6 倍數 19.95（2026-11-13 收盤基準；其前為 2026-11-05 基準，v0.3.5）× Yahoo Finance 日線收盤 2026-11-20 304.41 ÷ 2026-11-13 收盤 347.01（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
            ("NVIDIA", "NVDA", 10.38, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 16.92（2026-10-30 頁面，價格 204.64）→ 前瞻 EPS 12.09；P/E＝v0.3.6 倍數 13.47（2026-11-13 收盤基準；其前為 2026-11-05 基準，v0.3.5）× Yahoo Finance 日線收盤 2026-11-20 125.53 ÷ 2026-11-13 收盤 162.85（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
            ("AMD", "AMD", 37.90, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 45.09（2026-10-30 頁面，價格 504.8）→ 前瞻 EPS 11.2；P/E＝v0.3.6 倍數 47.70（2026-11-13 收盤基準；其前為 2026-11-05 基準，v0.3.5）× Yahoo Finance 日線收盤 2026-11-20 424.39 ÷ 2026-11-13 收盤 534.06（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
@@ -987,7 +1000,7 @@ SE.cell(_w0 + 1, 1, WTA_NOTE)
 SE.cell(_w0 + 2, 1, '做法：FY(t)≈CY(t−1)，wta 依日曆年套用（FY2028＝wta_27、FY2029＝wta_28、FY2030＝wta_29）；FY2027 為錨點不變。乘 wta 的項目：Marvell XPU 顆數、AI 後端可插拔光模組市場，以及模型中隨情境顆數係數變動的 attach、交換器、AEC（FY2029 起）；相干 DSP、儲存、通訊不乘。FY2031 起沿用 PL 延伸表情境 B 的收斂法。')
 _t0 = _w0 + 4
 SB_W = engine(SE, _t0 + 6, "案例區塊：Wattonomics 錨定（情境 B × wta）", scn="B", wta=WTA_D)
-_W = _wta_tp(SE, SB_W["end"] + 1, SB_W, FYS, 2030, {'rev': 'rev', 'ni': 'ni', 'sh': 'sh', 'eps': 'eps'}, TPL, XC, XR, [(2028, 0.25), (2029, 0.75)], 'nm10_k', '#,##0.00', 'US$', mTf=None)
+_W = _wta_tp(SE, SB_W["end"] + 1, SB_W, FYS, 2030, {'rev': 'rev', 'ni': 'ni', 'sh': 'sh', 'eps': 'eps'}, TPL, XC, XR, [(2028, "1/12"), (2029, "11/12")], 'nm10_k', '#,##0.00', 'US$', mTf=None)
 _e = lambda s_, y: f"PL!{XC[y]}{XR[(s_, 'eps')]}"
 _wta_table(SE, _t0, [("FY2027 EPS", "0.00"), ("FY2028 EPS", "0.00"), ("FY2029 EPS", "0.00"), ("目標價", '#,##0.00')],
            [("基準（Sens 主表基準＝情境 A；目標價＝情境加權）", [_e("A", 2027), _e("A", 2028), _e("A", 2029), _W["tp_base"]]),
@@ -1129,6 +1142,10 @@ def _g867(wb):
 print("g867:", _g867(wb))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.0", ver="v0.4.1", built="2026-12-21", note="權益投資 302.9 百萬美元（上市 29.2＋非上市 273.7，Q3 FY27 10-Q）計入評價（原為 0；Gemini G-A01R2 mrvl-01）", short="權益投資 302.9 百萬美元計入評價"))  # v0.4.1
+# v0.5（2026-12-24）：光互連、代購 HBM、自研晶片係數與展示文字（見 README.md v0.5）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import v050_post; print(v050_post.apply(wb))
+print(_vn.apply(wb, prev="v0.4.1", ver="v0.5", built="2026-12-24", note="(1) 每模組光晶片組金額 FY2028 起改為模組單價的 19.2%（135 → 154 美元）；(2) FY2028 起光互連乘 1.18（由 Marvell 過去四季資料中心季增約 20% 減半推算，假設）；(3) HBM 代購比例由借用 Broadcom 的 60% 改為 0%（由公司 FY2028 毛利率與客製營收說法反推）；(4) 情境 B 客製 XPU 改用自研晶片顆數係數（2028 年 0.65 → 0.94、2029 年 0.56 → 0.80），產業部署量不變。(5) 同業前瞻本益比改用 12 月的未來 12 個月共識每股盈餘（前版停在 10 月底）；同業法盈餘與 DCF 對齊到 2027 年 12 月起的 12 個月（1/12 × FY2028＋11/12 × FY2029）。折現率、相對倍數係數與情境權重不變", short="光互連改用公司季度走勢、代購 HBM 不再借用 Broadcom、自研晶片係數；同業盈餘更新到 12 月"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peer_eps as _pe; _pe.apply(wb)   # 同業前瞻 P/E 改用未來 12 個月共識每股盈餘（data/peer_eps.csv）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mrvl")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 

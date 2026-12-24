@@ -115,7 +115,7 @@ YDATA = {
 YOPX = {}
 
 SINGLE_BASE = {
-  "px": ("股價（收盤，美元／ADS）", PXC["close"], "美元", PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）；與 markets/invest_map/data/closes_extra_20261221_b1.csv 同日收盤 87.510002 一致", "Yahoo Finance（GitHub Actions）", "Verified", ""),
+  "px": ("股價（收盤，美元／ADS）", PXC["close"], "美元", PXC["date"], "收盤（Yahoo Finance 日線，未還原股利；software_ai/data/px 每週收盤檔）", "Yahoo Finance（GitHub Actions）", "Verified", ""),
   "fxu": ("美元兌人民幣（1 美元折合人民幣）", PXUSDCNY["rate"], "人民幣/US$", PXUSDCNY["date"], "收盤（Yahoo Finance 日線 CNY=X）", "Yahoo Finance（GitHub Actions）", "Verified", ""),
   "sh_b": ("加權平均普通股（基本，3Q26）", 5631, "百萬股", "3Q26", "公告損益表下方 Weighted-average number of ordinary shares（basic 5,631、diluted 5,897）", DOC["3Q26"], "Verified", ""),
   "sh_d": ("加權平均普通股（稀釋，3Q26）", 5897, "百萬股", "3Q26", "同上；稀釋含未歸屬 RSU 與購股權（庫藏股法）", DOC["3Q26"], "Verified", ""),

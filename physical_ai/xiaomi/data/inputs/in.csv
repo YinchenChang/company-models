@@ -7,7 +7,7 @@ g_anc,0.0,%,Assumed,-0.05,0.05,基準＝上列第四季假設,,FY2026 第四季�
 dlv_q1,80856,台,Verified,,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：Q1 2026 交付 80,856",,Q1'26 汽車交付,,source
 dlv_q2,104199,台,Verified,,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：Q2 2026 交付 104,199",,Q2'26 汽車交付,,source
 dlv_q3,100975,台,Interested-party,,,"The Next Web 2026-11-24（轉述公司 2026 年第三季業績：營收 1,072 億元、毛利率 20.2%、淨利 39 億元、創新業務經營虧損 34 億元、汽車營收 227 億元、交付 100,975 輛）https://thenextweb.com/news/xiaomi-q3-2026-earnings-profit-falls-memory-costs-ev-ai-loss",,Q3'26 汽車交付,公司財報數字，經媒體轉述（原文公告本輪未取得）,source
-dlv_q4,140000,台,Assumed,120000,160000,公司稱 2026 年 10 月單月交付逾 5 萬輛（Pokde 2026-11（轉述公司第三季業績：手機 456 億元、IoT 272 億元、互聯網服務 95 億元、創新業務 239 億元、手機毛利率 9.2%、IoT 毛利率 21.7%）https://pokde.net/?p=267565）,,Q4'26 汽車交付,未給全年或第四季交付指引（未找到）,source
+dlv_q4,152000,台,Assumed,145000,165000,"10 月公司稱逾 5 萬、11 月乘聯分會 51,254 輛（鳳凰科技（乘聯分會 2026 年 11 月零售、批發均 51,254 輛）https://tech.ifeng.com/c/8ygvGw8MJS1）、12 月假設約 5 萬",,Q4'26 汽車交付,全年目標已由 55 萬下調為 45 萬輛（海豚研究 2026-11-24（解讀第三季財報與電話會）https://cn.investing.com/analysis/article-200502696）；達標要 12 月約 6.3 萬輛，未採用；高案接近達標,source
 asp_fy26,=(23900+22700)/(104199+100975)*1000,千元/台,Derived,,,"Q2 汽車營收 23,900（公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf，公司揭露 ASP 229,312 元）＋Q3 22,700（The Next Web 2026-11-24（轉述公司 2026 年第三季業績：營收 1,072 億元、毛利率 20.2%、淨利 39 億元、創新業務經營虧損 34 億元、汽車營收 227 億元、交付 100,975 輛）https://thenextweb.com/news/xiaomi-q3-2026-earnings-profit-falls-memory-costs-ev-ai-loss）÷ Q2＋Q3 交付",,FY2026 汽車平均售價（Q2–Q3 汽車營收 ÷ 交付）,Q1 汽車營收未取得,source
 new_r,0.05,%,Assumed,0.03,0.08,"Q2'26（24,900 − 23,900）÷ 23,900＝4.2%；Q3'26（23,900 − 22,700）÷ 22,700＝5.3%（Derived）",,AI 與其他新業務營收 ÷ 汽車營收,,
 gmph_fy26,=(8075.9+45600*0.092)/(86392+45600),%,Derived,,,"H1 手機毛利 8,075.9 ÷ 營收 86,392.0（公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf）；Q3 9.2%（Pokde 2026-11（轉述公司第三季業績：手機 456 億元、IoT 272 億元、互聯網服務 95 億元、創新業務 239 億元、手機毛利率 9.2%、IoT 毛利率 21.7%）https://pokde.net/?p=267565）",,FY2026 手機毛利率（上半年實績＋Q3 9.2%）,FY2025 10.9%,source
@@ -19,7 +19,7 @@ evop_q1,-2500,RMB m,Assumed,-3500,-1500,Q1 分部損益本輪未取得（中期�
 evop_q2,-2600,RMB m,Verified,,,公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：Q2 2026 經營虧損 26 億元（MD&A）,,Q2'26 創新業務經營損益,,source
 evop_q3,-3400,RMB m,Interested-party,,,"The Next Web 2026-11-24（轉述公司 2026 年第三季業績：營收 1,072 億元、毛利率 20.2%、淨利 39 億元、創新業務經營虧損 34 億元、汽車營收 227 億元、交付 100,975 輛）https://thenextweb.com/news/xiaomi-q3-2026-earnings-profit-falls-memory-costs-ev-ai-loss：經營虧損 34 億元，公司稱主要來自 AI 投入",,Q3'26 創新業務經營損益,,source
 evop_q4,-2000,RMB m,Assumed,-3500,-500,交付增加（10 月單月逾 5 萬）抵銷部分 AI 投入,,Q4'26 創新業務經營損益,,
-aiopx_fy26,=(18185.7+16925.0+3112.1-(8785.9-(evop_q1+evop_q2)))/163303.0,%,Derived,,,"H1 研發＋銷售＋行政 38,222.8 − 創新業務營業費用（H1 毛利 − Q1、Q2 經營損益）÷ 手機×AIoT 營收 163,303.0（公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf）",,FY2026 手機×AIoT 營業費用率（上半年推算）,FY2025 13.7%（Derived）,source
+aiopx_fy26,=(18185.7+16925.0+3112.1-(8785.9-(evop_q1+evop_q2))+0.138*(107200-23900))/(163303.0+107200-23900),%,Derived,0.138,0.149,"H1 研發＋銷售＋行政 38,222.8 − 創新業務營業費用（H1 毛利 − Q1、Q2 經營損益）÷ 手機×AIoT 營收 163,303.0（公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf）",,FY2026 手機×AIoT 營業費用率（上半年推算＋第三季 13.8%）,FY2025 13.7%（Derived）；低案＝第三季單季、高案＝上半年；第四季費用通常較高，單季不直接外推,source
 oth_h1,=16182.8-(43419.0-18185.7-16925.0-3112.1),RMB m,Derived,,,"H1 經營利潤 16,182.8 − 核心營業利益（毛利 − 三項費用）（公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf）",,FY2026 上半年其他營業項目（投資公允價值變動、其他收入、權益法等）,主要為投資公允價值變動；不進 FCFF,source
 oth_h2,1000,RMB m,Assumed,0,3000,"公允價值變動不可預測；其他收入（政府補助等）FY2025 2,736.9",,FY2026 下半年其他營業項目,,
 fin_h2,1100,RMB m,Assumed,,,"H1 財務收入 2,566.2 − 財務成本 1,454.9＝1,111.3（公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf）",,FY2026 下半年財務收入淨額,,source
@@ -32,7 +32,7 @@ shr_fy26,=(dlv_q1+dlv_q2+dlv_q3+dlv_q4)/(cnsales_fy26*10000),%,Derived,,,四季�
 asp_lt,-0.01,%/年,Assumed,-0.03,0.0,,,汽車平均售價年變動 FY2031–FY2035,,
 opg_lt,0.02,%/年,Assumed,0.0,0.04,,,創新業務營業費用年增 FY2031–FY2035,,
 cxev_lt,0.05,%,Assumed,0.04,0.07,產能建成後以維持性為主,,創新業務資本支出 ÷ 營收 FY2029 起,,
-ev_prem,0.02,pt,Assumed,0.0,0.04,汽車與 AI 投入尚未穩定獲利,,創新業務分部折現率溢酬（加在集團 WACC 上）,,
+ev_prem,0.027,pt,Assumed,0.0,0.047,集團 β 0.77 反映手機與鉅額淨現金，不代表汽車；汽車業 β 1.15（Damodaran 全球汽車業，扣除現金後無槓桿；小鵬、理想模型同一取值）對應約 8.4%–8.6%，換算溢酬約 2.7 個百分點,,創新業務分部折現率溢酬（加在集團 WACC 上）,高案＝再加 2 個百分點,
 hpm,0.4,x,Assumed,0.25,0.6,線 4 出貨含小型機；小米未公布售價（未找到）,,小米人形售價 ÷ 線 4 全尺寸售價,,
 hdecl,0.08,%/年,Assumed,0.04,0.12,學習曲線；線 4 未提供逐年售價,,人形售價年降幅,,
 hcx,0.3,x,Assumed,0.15,0.5,未揭露（未找到）,,人形每增加 1 元營收所需資本支出,,
@@ -51,7 +51,7 @@ fx_hkd,7.8426,HKD/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2
 fx_cny,6.6665,RMB/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 收盤 6.6665,,人民幣兌美元（2026-11-20）,,source
 fx,=fx_cny/fx_hkd,RMB/HK$,Derived,,,兩個 Verified 匯率相除,,人民幣兌港元（＝fx_cny ÷ fx_hkd）,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
-sh_v,26451.879,百萬股,Verified,25748.943,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：稀釋加權 26,451,879 千股；基本加權 25,748,943 千股",,評價日股數（H1'26 稀釋加權）,"兩者差 2.7%（超過 DCF 標準規格 3a 的 1% 門檻，並列請專案負責人決定）；基準用稀釋加權（2026-12-04 預設），低案用基本加權；資料商流通股 25,720（stockanalysis.com 1810.HK 統計頁（資料商；報價日 2026-11-23）https://stockanalysis.com/quote/hkg/1810/statistics/）",source;source2
+sh_v,26451.879,百萬股,Verified,25748.943,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：稀釋加權 26,451,879 千股；基本加權 25,748,943 千股",,評價日股數（H1'26 稀釋加權）,"可轉債（約 1.6 億股，占 0.6%）已列負債；稀釋股數是否也含這些股數未查到，若含則每股最多少算 0.6%。同業市值用各模型股數（舜宇、Apple 為基本股數）。兩者差 2.7%（超過 DCF 標準規格 3a 的 1% 門檻，並列口徑待決定）；基準用稀釋加權（2026-12-04 預設），低案用基本加權；資料商流通股 25,720（stockanalysis.com 1810.HK 統計頁（資料商；報價日 2026-11-23）https://stockanalysis.com/quote/hkg/1810/statistics/）",source;source2
 ltd_v,65710.8,RMB m,Verified,,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：非流動定期存款 65,710.8",,長期定期存款（2026-06-30）,,source
 ltd_k,1.0,x,Assumed,0.0,,基準全數計入（定存到期可收回本金；DCF 標準規格 3a 計入原始到期日超過 90 天的定存）,,長期定期存款計入淨現金的比例,低案 0＝不計（第六批補充第 3 節第 1 點要求的敏感度案）,
 cash_v,=37252.4+62465.6+21505.6+500.0+ltd_k*ltd_v,RMB m,Derived,,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：現金 37,252.4、短期定存 62,465.6、短期投資（公允價值）21,505.6、短期投資（攤銷成本）500.0、長期定存 65,710.8；受限現金 4,138.1 不計",,現金、短期定存、短期投資、長期定存（2026-06-30；不含受限現金）,"公司口徑現金資源 2,193 億元（含長期投資）",source
@@ -67,8 +67,7 @@ ltac_v,16008.6,RMB m,Verified,,,"公司公告：截至 2026 年 6 月 30 日止�
 eqm_v,6614.9,RMB m,Verified,,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：6,614.9",,權益法投資（帳面值，2026-06-30）,以帳面值計入（逐檔市值未取得）,source
 mi_v,119.5,RMB m,Verified,,,公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：非控制性權益 119.5,,少數股東權益（帳面值，2026-06-30）,未見可贖回少數股東權益（夾層權益）；基金投資人負債另列 fund_v,source
 hd,0.1,%,Assumed,0.0,0.2,大型集團分部加總慣用 10–20%；同股不同權,,控股折價（套用於分部價值與投資，不含淨現金）,基準 10%,
-evn_bidu,=(61.900002*2743/8*6.6665+105149+9454+21922-233701-43127*0.7)/(10069.13*(1-0.2)),x,Derived,,,百度模型（physical_ai/baidu/dist/20261207_百度個股模型_v0.1.xlsx）淨現金橋與 FY2027 營業利益,,對照（剔除，不進中位數）：百度 BIDU EV／前瞻 NOPAT,剔除理由：百度市值幾乎全由淨現金支撐（EV／NOPAT 約 1.8 倍），倍數反映的是市場對其現金與本業的折價，與小米手機×AIoT 業務不可比,
-peer_k,1,x,Assumed,0,,Apple 前瞻 NOPAT 來自資料商共識（Interested-party），倍數明顯高於其他三家；低案＝三家,,同業組成：1＝含 Apple（四家）、0＝不含 Apple（三家）,聯想 0992.HK：資料商前瞻 P/E 5.18 隱含淨利與公司量級不符、有效稅率 94.7%（stockanalysis.com 0992.HK 統計頁（資料商；報價日 2026-11-23：前瞻 P/E 5.18、有效稅率 94.73%）https://stockanalysis.com/quote/hkg/0992/statistics/），前瞻 NOPAT 視為未取得，不納入,source2
+peer_k,1,x,Assumed,0,,Apple 前瞻 NOPAT 來自資料商共識（Interested-party），倍數明顯高於其他三家；低案＝三家,,同業是否含 Apple（1＝含，四家；0＝不含，三家）,聯想 0992.HK：資料商前瞻 P/E 5.18 隱含淨利與公司量級不符、有效稅率 94.7%（stockanalysis.com 0992.HK 統計頁（資料商；報價日 2026-11-23：前瞻 P/E 5.18、有效稅率 94.73%）https://stockanalysis.com/quote/hkg/0992/statistics/），前瞻 NOPAT 視為未取得，不納入,source2
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺同期歷史倍數）,,相對倍數調整係數,第五批補充第 4 節統一口徑,
 stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
 rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與比亞迪、理想、小鵬等中國模型同一取值，跨模型一致；逾期：與股價基準日相差逾 2 個交易日）,,無風險利率（人民幣 10 年期國債；現金流為人民幣）,,source
@@ -80,9 +79,14 @@ g_cap,0.03,%,Assumed,0.01,0.04,"DCF 標準規格：3%，且不超過 rf → g＝
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝折現率（新投資價值中性）；高案 +5pt,,RONIC − 折現率,,
 tv_floor,1,x,Assumed,0,,基準：明確期虧損照計、終值以 0 為下限（虧損事業可停止投入）,,分部終值下限 0（1＝設下限、0＝不設）,低案＝終值照公式（負值也計入）,
 ev_stop,0,x,Assumed,,1,基準 0：分部價值照 DCF（含明確期虧損）,,創新業務停損讀法（1＝分部價值為負時以 0 計）,高案＝停損下限：情境 B、C 分部價值設 0（假設虧損時停止投入）,
-wacc_adj,0.0,pt,Assumed,-0.01,0.01,只影響創新業務與人形 DCF（手機×AIoT 用倍數）,,WACC 調整（只用於 Sens）,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.02,只影響創新業務與人形 DCF（手機×AIoT 用倍數）,,WACC 調整（只用於 Sens）,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
 cons_tp,34.0,HK$,Interested-party,,,stockanalysis.com 1810.HK 統計頁（資料商；報價日 2026-11-23）https://stockanalysis.com/quote/hkg/1810/statistics/：29 位分析師平均 34.00,,對照：賣方平均目標價（只作對照，不進模型）,頁面報價日 2026-11-23（股價日之後）,source
 cons_rev26,433100,RMB m,Interested-party,,,Simply Wall St 1810.HK 頁（資料商；資料日 2026-12-04）https://simplywall.st/stocks/hk/tech/hkg-1810/xiaomi-shares,,對照：共識 FY2026 營收（只作對照，不進模型）,口徑：資料商估計,source
 cons_rev27,501700,RMB m,Interested-party,,,Simply Wall St 1810.HK 頁（資料商；資料日 2026-12-04）https://simplywall.st/stocks/hk/tech/hkg-1810/xiaomi-shares,,對照：共識 FY2027 營收（只作對照，不進模型）,,source
 cons_ni27,28500,RMB m,Interested-party,,,Simply Wall St 1810.HK 頁（資料商；資料日 2026-12-04）https://simplywall.st/stocks/hk/tech/hkg-1810/xiaomi-shares,,對照：共識 FY2027 盈餘（只作對照，不進模型）,資料商未載明 IFRS 或經調整口徑,source
+mult_w28,1.0,x,Derived,0.0,,個股模型原則第 26 條：目標價是 12 個月後的價格，前瞻倍數要乘那時的前瞻年度,,手機×AIoT EV／前瞻 NOPAT 倍數取用年度（1＝FY2028、0＝FY2027）,目標時點 2027 年底的前瞻十二個月＝FY2028；低案＝舊作法 FY2027,source
+inv_build,25400.0,RMB m,Interested-party,0.0,,虎嗅 2026-11（第三季財報）https://www.huxiu.com/article/4908690.html：第三季經營現金流淨流出 230 億元，主要因存貨增加 254 億元,,第三季 2026 備料增加的存貨（占用現金；6 月底資產負債表未反映）,"第三季帳上現金儲備 1,969 億元（含借款等，淨額未取得）；低案＝不扣",source
+inv_rec,0.5,x,Assumed,0.0,1.0,公司判斷記憶體高價延續到 2027 年第二季（東方財富轉載時代財經 2026-11-25（第三季電話會）https://finance.eastmoney.com/a/202611253939644613.html），備料會用掉，但仍需維持較高庫存,,上列存貨在 FY2027 年底前變回現金的比例,0＝庫存水位不降；1＝全數回收,source
+ev_exit,1.0,x,Assumed,0.0,,終值已假設虧損事業會停止投入；讓它在明確期末段再虧五年，與該假設矛盾。FY2027–FY2030 的虧損仍全額計入,,虧損停損：FY2031 起分部仍虧損就不再計入（1＝是；0＝虧到 FY2035）,低案＝舊作法,source
+gd_beta,1.0,x,Assumed,0.7689,1.3,統計 β 0.769 使集團折現率只有約 5.9%；取下限 1.0，與美的同口徑,,對照用：整家公司現金流折現的 β（下限 1.0；不進目標價）,低案＝集團統計 β（折現率約 5.9%）；高案 1.3。只用於 GDCF 頁的對照列,

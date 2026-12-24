@@ -180,6 +180,26 @@
    "symbol": "DASH",
    "anchor": 152.600006,
    "anchor_close": 152.600006
+  },
+  {
+   "sheet": "In",
+   "cell": "E122",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "EURUSD=X",
+     "anchor_close": 1.096972,
+     "text": "1.096972"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H122",
+   "kind": "note",
+   "symbol": "EURUSD=X",
+   "anchor": 1.096972,
+   "anchor_close": 1.096972
   }
  ]
 }

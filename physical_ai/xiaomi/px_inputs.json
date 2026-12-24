@@ -36,6 +36,52 @@
   },
   {
    "sheet": "In",
+   "cell": "E137",
+   "kind": "value",
+   "symbol": "HKD=X",
+   "anchor": 7.8426,
+   "anchor_close": 7.8426
+  },
+  {
+   "sheet": "In",
+   "cell": "B137",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "HKD=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H137",
+   "kind": "note",
+   "symbol": "HKD=X",
+   "anchor": 7.8426,
+   "anchor_close": 7.8426
+  },
+  {
+   "sheet": "In",
+   "cell": "E138",
+   "kind": "value",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "B138",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CNY=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H138",
+   "kind": "note",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
    "cell": "E157",
    "kind": "sub",
    "subs": [
@@ -123,6 +169,11 @@
      "symbol": "BIDU",
      "anchor_close": 61.900002,
      "text": "61.900002"
+    },
+    {
+     "symbol": "CNY=X",
+     "anchor_close": 6.6665,
+     "text": "6.6665"
     }
    ]
   },

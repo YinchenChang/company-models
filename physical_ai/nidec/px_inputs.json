@@ -1,23 +1,23 @@
 {
  "folder": "physical_ai/nidec",
  "own_symbol": "6594.T",
- "anchor_date": "2026-12-18",
- "anchor_file": "physical_ai/map/data/prices.csv（2026-12-18 收盤，2026-12-19 抓取）",
- "source": "人工列出（2026-12-25）：v0.2 滾入中間期後錨點為 2026-12-18，不是 11-20，make_px_inputs.py 掃不到",
+ "anchor_date": "2026-12-23",
+ "anchor_file": "physical_ai/map/data/prices.csv（2026-12-23 收盤，2026-12-24 抓取）",
+ "source": "人工列出（2026-12-25）：v0.3 建檔錨點為 2026-12-23，不是 11-20，make_px_inputs.py 掃不到",
  "items": [
   {
    "sheet": "In",
    "cell": "E130",
    "kind": "value",
    "symbol": "6594.T",
-   "anchor": 2105,
-   "anchor_close": 2105
+   "anchor": 2085,
+   "anchor_close": 2085
   },
   {
    "sheet": "In",
    "cell": "B130",
    "kind": "date",
-   "anchor": "2026-12-18",
+   "anchor": "2026-12-23",
    "symbol": "6594.T"
   },
   {
@@ -25,21 +25,21 @@
    "cell": "H130",
    "kind": "note",
    "symbol": "6594.T",
-   "anchor": 2105,
-   "anchor_close": 2105
+   "anchor": 2085,
+   "anchor_close": 2085
   },
   {
    "sheet": "In",
    "cell": "E131",
    "kind": "datefn",
-   "anchor": "2026-12-18",
+   "anchor": "2026-12-23",
    "symbol": "6594.T"
   },
   {
    "sheet": "In",
    "cell": "A157",
    "kind": "date",
-   "anchor": "2026-12-18",
+   "anchor": "2026-12-23",
    "symbol": "6594.T"
   },
   {
@@ -48,9 +48,9 @@
    "kind": "sub",
    "subs": [
     {
-     "symbol": "6954.T",
-     "anchor_close": 5777,
-     "text": "5777"
+     "symbol": "RRX",
+     "anchor_close": 171.270004,
+     "text": "171.270004"
     }
    ]
   },
@@ -58,9 +58,9 @@
    "sheet": "In",
    "cell": "H158",
    "kind": "note",
-   "symbol": "6954.T",
-   "anchor": 5777,
-   "anchor_close": 5777
+   "symbol": "RRX",
+   "anchor": 171.270004,
+   "anchor_close": 171.270004
   },
   {
    "sheet": "In",
@@ -68,9 +68,9 @@
    "kind": "sub",
    "subs": [
     {
-     "symbol": "6506.T",
-     "anchor_close": 4091,
-     "text": "4091"
+     "symbol": "SHA0.DE",
+     "anchor_close": 5.45,
+     "text": "5.45"
     }
    ]
   },
@@ -78,9 +78,9 @@
    "sheet": "In",
    "cell": "H159",
    "kind": "note",
-   "symbol": "6506.T",
-   "anchor": 4091,
-   "anchor_close": 4091
+   "symbol": "SHA0.DE",
+   "anchor": 5.45,
+   "anchor_close": 5.45
   },
   {
    "sheet": "In",
@@ -88,9 +88,9 @@
    "kind": "sub",
    "subs": [
     {
-     "symbol": "6268.T",
-     "anchor_close": 4080,
-     "text": "4080"
+     "symbol": "6902.T",
+     "anchor_close": 2039,
+     "text": "2039"
     }
    ]
   },
@@ -98,9 +98,9 @@
    "sheet": "In",
    "cell": "H160",
    "kind": "note",
-   "symbol": "6268.T",
-   "anchor": 4080,
-   "anchor_close": 4080
+   "symbol": "6902.T",
+   "anchor": 2039,
+   "anchor_close": 2039
   },
   {
    "sheet": "In",
@@ -108,9 +108,9 @@
    "kind": "sub",
    "subs": [
     {
-     "symbol": "6481.T",
-     "anchor_close": 5137,
-     "text": "5137"
+     "symbol": "6471.T",
+     "anchor_close": 1064.5,
+     "text": "1064.5"
     }
    ]
   },
@@ -118,9 +118,9 @@
    "sheet": "In",
    "cell": "H161",
    "kind": "note",
-   "symbol": "6481.T",
-   "anchor": 5137,
-   "anchor_close": 5137
+   "symbol": "6471.T",
+   "anchor": 1064.5,
+   "anchor_close": 1064.5
   },
   {
    "sheet": "In",
@@ -128,9 +128,9 @@
    "kind": "sub",
    "subs": [
     {
-     "symbol": "6273.T",
-     "anchor_close": 65500,
-     "text": "65500"
+     "symbol": "6481.T",
+     "anchor_close": 5477,
+     "text": "5477"
     }
    ]
   },
@@ -138,16 +138,29 @@
    "sheet": "In",
    "cell": "H162",
    "kind": "note",
-   "symbol": "6273.T",
-   "anchor": 65500,
-   "anchor_close": 65500
+   "symbol": "6481.T",
+   "anchor": 5477,
+   "anchor_close": 5477
   },
   {
    "sheet": "In",
-   "cell": "B163",
-   "kind": "date",
-   "anchor": "2026-12-18",
-   "symbol": "6594.T"
+   "cell": "E163",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6273.T",
+     "anchor_close": 64980,
+     "text": "64980"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H163",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 64980,
+   "anchor_close": 64980
   },
   {
    "sheet": "In",
@@ -155,9 +168,9 @@
    "kind": "sub",
    "subs": [
     {
-     "symbol": "6594.T",
-     "anchor_close": 2105,
-     "text": "2105"
+     "symbol": "6268.T",
+     "anchor_close": 4330,
+     "text": "4330"
     }
    ]
   },
@@ -165,9 +178,76 @@
    "sheet": "In",
    "cell": "H164",
    "kind": "note",
+   "symbol": "6268.T",
+   "anchor": 4330,
+   "anchor_close": 4330
+  },
+  {
+   "sheet": "In",
+   "cell": "E165",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6954.T",
+     "anchor_close": 6034,
+     "text": "6034"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H165",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 6034,
+   "anchor_close": 6034
+  },
+  {
+   "sheet": "In",
+   "cell": "E166",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6506.T",
+     "anchor_close": 4366,
+     "text": "4366"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H166",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 4366,
+   "anchor_close": 4366
+  },
+  {
+   "sheet": "In",
+   "cell": "B167",
+   "kind": "date",
+   "anchor": "2026-12-23",
+   "symbol": "6594.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "E168",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6594.T",
+     "anchor_close": 2085,
+     "text": "2085"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H168",
+   "kind": "note",
    "symbol": "6594.T",
-   "anchor": 2105,
-   "anchor_close": 2105
+   "anchor": 2085,
+   "anchor_close": 2085
   }
  ]
 }

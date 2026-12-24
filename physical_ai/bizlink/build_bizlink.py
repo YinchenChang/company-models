@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261129"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_貿聯個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -22,7 +22,7 @@ NA = "未取得"
 
 # ---------------- 出處 ----------------
 SAI = "stockanalysis.com 貿聯損益表（資料商，源自 S&P Global；讀取 2026-11-29）https://stockanalysis.com/quote/tpe/3665/financials/income-statement/"
-SAB = "stockanalysis.com 貿聯資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly"
+SAB = "stockanalysis.com 貿聯資產負債表（季；資料截至 2026-09-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly"
 SAC = "stockanalysis.com 貿聯現金流量表 https://stockanalysis.com/quote/tpe/3665/financials/cash-flow-statement/"
 SAS = "stockanalysis.com 貿聯統計頁（2026-09-23 資料：5 年 β 0.62、流通股數 195.08 百萬、前瞻 P/E 26.33）https://stockanalysis.com/quote/tpe/3665/statistics/"
 SAO = "stockanalysis.com 貿聯總覽頁（2026-10-22 報價 1,875、前瞻 P/E 18.44、β 0.59）https://stockanalysis.com/quote/tpe/3665/"
@@ -86,7 +86,7 @@ inp("fx", "美元兌新台幣（Interplex、海外可轉債、人形線束換算
 
 sec("B. FY2026 錨點（前三季實績＋第 4 季模型）")
 inp("oct_rev", "2026 年 10 月合併營收", "NT$M", None, 11846.0, None, "Verified", OCT + "：118.46 億元（月增 26.9%、年增 80.0%）；前 10 月 838.11 億元", "10 月為 Interplex Datacom 第一個完整併表月（貢獻約 21.5 億元）")
-inp("q4_adj", "第 4 季營收相對「10 月營收 × 3」的偏離", "%", -0.06, 0.0, 0.06, "Assumed", "基準＝10 月營收 × 3（" + OCT + "）", "11、12 月營收未公布（資料截止日）；區間 ±6%")
+inp("q4_adj", "12 月營收相對 10、11 月平均的偏離", "%", -0.15, 0.0, 0.15, "Assumed", "基準＝10、11 月實績平均（" + OCT + "；11 月見 J 節）", "區間 ±15%")
 inp("gm_q4", "第 4 季毛利率", "%", 0.31, 0.325, 0.335, "Assumed", "第 3 季 32.53%（" + UA3 + "）；Interplex 毛利率高於集團平均（" + MSN + "；Interested-party）", "併購價格分攤的攤銷金額未揭露（公司稱會計作業完成後說明）")
 inp("opx_q4", "第 4 季營業費用率", "%", 0.115, 0.125, 0.135, "Assumed", "第 3 季營業費用 33.49 億元 ÷ 營收 278.75 億元＝12.0%（" + MSN + "）；自由時報稱 11.75%（" + LTN + "）", "基準略高於第 3 季：含 Interplex 全季費用與攤銷（未揭露）")
 inp("da_est", "FY2026 折舊與攤銷", "NT$M", 2800.0, 3000.0, 3300.0, "Assumed", "FY2025 2,479（" + SAC + "）；截至 2026-06 近四季 2,714；加 Interplex 一季", "前三季現金流量表未取得")
@@ -101,7 +101,7 @@ sec("C. 命題模組一：資訊與數據通訊（HPC 電力與資料連接；In
 FAM = {
     "itg_fy27": ("資訊與數據通訊既有業務（不含 Interplex）營收年增 FY2027", "%/年", (0.25, 0.70),
                  {"A": (0.70, "樂觀：前三季 HPC 年增 77%（電力連接 +97%、資料連接 +49%）延續到 FY2027（" + SDG + "）；賣方 FY2027 EPS 預估 132.6–138.6 元需要接近此成長（" + CTB + "；" + MSN + "）"),
-                  "B": (0.45, "基準：第 3 季 HPC 季增 30%（" + UAC + "），以第 4 季水準年化即比 FY2026 高約兩成，再加 FY2027 成長；公司稱對 2027 年「仍然非常樂觀」但未給數字（Interested-party）"),
+                  "B": (0.45, "基準：第 3 季 HPC 季增 30%（" + UAC + "），以第 4 季水準年化即比 FY2026 高約一成多，再加 FY2027 成長；公司 12 月稱 2027 年 HPC 仍高成長、但基期高，難再有今年近倍增的幅度（MoneyDJ 2026-12-21，Interested-party）。10–11 月扣掉 Interplex 後與第 3 季大致持平，是反向證據"),
                   "C": (0.15, "保守：只有第 4 季水準年化的基期效果，雲端業者資本支出放緩或高壓直流（HVDC）導入延後")}),
     "itg_fy28": ("資訊與數據通訊既有業務營收年增 FY2028", "%/年", (0.05, 0.30),
                  {"A": (0.30, "樂觀：HVDC 與光通訊產品放量（賣方 FY2028 EPS 169.5 元，" + MSN + "）"), "B": (0.20, "基準"), "C": (0.0, "保守：循環停滯")}),
@@ -165,22 +165,17 @@ inp("acq_usd", "Interplex Datacom 併購現金對價（2026-09-23 交割）", "U
 inp("earn_usd", "Interplex Datacom 或有對價上限", "US$M", None, 50.0, None, "Verified", IPX + "：最高 5,000 萬美元，後續年度條件達成才付", "")
 inp("earn_k", "或有對價計入淨負債的比例", "x", 0.0, 0.5, 1.0, "Assumed", "條件未揭露；基準計一半", "")
 
-sec("G. 估值輸入（評價日 2026-12-31；資產負債表為 2026-06-30 加併購與募資後的推算，2026-09-30 報表未取得）")
-inp("cash_base", "現金與短期投資（2026-06-30）", "NT$M", None, "=12907+6370", None, "Verified", SAB + "：現金 12,907＋短期投資 6,370", "2026-09-30 資產負債表未取得（資料商頁未更新）")
-inp("debt_base", "有息負債含租賃（2026-06-30）", "NT$M", None, 17944.0, None, "Verified", SAB + "：短借 2,564＋一年內到期 2,357＋長借 11,643＋租賃 1,379", "含 2025 年發行的海外可轉債 3 億美元")
-inp("sh_base", "流通股數（2026-06-30）", "百萬股", None, 195.08, None, "Verified", SAB + "；" + SAS, "")
-inp("gdr_sh", "2026 年現金增資發行海外存託憑證的新股（假設已於第 3 季完成）", "百萬股", 4.5, 5.25, 6.0, "Assumed", FIN + "：董事會通過 450–600 萬股；" + FUG + "：公司稱「完成募資與收購」",
-    "實際發行股數與價格未找到。佐證（Derived）：前三季加權股數 195.80 百萬（淨利 ÷ EPS）高於上半年 195.1 百萬，第 3 季加權約多 2 百萬股，與第 3 季中後段發行約 500 萬股相符")
-inp("gdr_px", "現金增資每股發行價（假設）", "元", 1700.0, 2000.0, 2300.0, "Assumed", "未找到定價公告；2026-08-24 收盤 2,050（" + CT8 + "）、09-24 報價 2,335（" + SAS + "）", "只影響淨負債")
-inp("fcf_q3", "2026 年第 3 季自由現金流（營運現金流 − 資本支出；假設）", "NT$M", 1000.0, 2500.0, 4000.0, "Assumed", "第 3 季淨利 4,293＋折舊約 700 − 營運資金增加約 1,200 − 資本支出約 950（皆為估計）", "第 3 季現金流量表未取得")
-inp("div_q3", "2026 年第 3 季發放現金股利（FY2025 每股 15 元）", "NT$M", None, "=h_dps_25*sh_base", None, "Derived", "每股 15 元 × 195.08 百萬股；除息日 2026-07-15（" + SAO + "）", "")
+sec("G. 估值輸入（評價日 2026-12-31；資產負債表為 2026-09-30 實績，已含併購與募資）")
+inp("cash_base", "現金與短期投資（2026-09-30）", "NT$M", None, 16513.0, None, "Verified", SAB + "：現金 16,513，無短期投資", "v0.1 用 2026-06-30 加推算")
+inp("debt_base", "有息負債含租賃（2026-09-30）", "NT$M", None, "=4080+747.64+24328+539.38+1210", None, "Verified", SAB + "：短借 4,080＋一年內到期 748＋長借 24,328＋租賃 1,749", "含併購融資與 2025、2026 年海外可轉債")
+inp("sh_base", "流通股數（2026-09-30）", "百萬股", None, 199.58, None, "Verified", SAB + "：199.58", "已含 2026 年第 3 季發行的海外存託憑證；v0.1 推算 200.33")
 inp("cb_amt", "2025 年海外可轉債面額（3 億美元 × 固定匯率 30.287）", "NT$M", None, "=300*30.287", None, "Derived", ECB + "：3 億美元、票面 0%、5 年期、轉換價 1,423.5 元、固定匯率 30.287、第 3 年可賣回（106.15%）", "已含在 debt_base")
 inp("cb_sh", "2025 年海外可轉債全數轉換的新股", "百萬股", None, "=cb_amt/1423.5", None, "Derived", "面額 ÷ 轉換價 1,423.5 元（公告稱稀釋約 3.17%）", "")
-inp("cb_conv", "2025 年海外可轉債是否視為轉換（0＝否、1＝是）", "x", None, 0.0, 1.0, "Assumed", "現價 1,300 低於轉換價 1,423.5 → 基準視為負債；高案＝全數轉換（股數增加、負債減少）", "2026 年發行的海外可轉債（上限 5 億美元、5 年期）轉換價未找到，一律視為負債（已含在併購融資內）")
-inp("nd_v", "淨負債（推算至 2026-09-30）", "NT$M", None, "=debt_base-cash_base+acq_usd*fx-gdr_sh*gdr_px+div_q3-fcf_q3+earn_usd*earn_k*fx-cb_conv*cb_amt", None, "Derived",
-    "＝6 月底有息負債 − 現金與短期投資 ＋ 併購現金對價 − 現金增資所得 ＋ 第 3 季股利 − 第 3 季自由現金流 ＋ 或有對價 × 計入比例 − 視為轉換的可轉債", "承重推算：2026-09-30 資產負債表未取得；取得被併購公司的現金與負債未揭露")
-inp("debt_w", "WACC 權重用有息負債（推算）", "NT$M", None, "=debt_base+acq_usd*fx-gdr_sh*gdr_px-cb_conv*cb_amt", None, "Derived", "假設併購對價扣除增資所得後全數以負債支應", "")
-inp("sh_v", "評價日股數", "百萬股", None, "=sh_base+gdr_sh+cb_conv*cb_sh", None, "Derived", "＝6 月底流通股數 ＋ 現金增資新股 ＋ 視為轉換的可轉債股數", "員工認股權與限制型股票：FY2025 股票報酬 98 百萬元（" + SAC + "），稀釋未取得、以 0 計")
+inp("cb_conv", "2025 年海外可轉債是否視為轉換（0＝否、1＝是）", "x", 0.0, 1.0, None, "Assumed", "模型價值高於轉換價 1,423.5 元 → 持有人會轉換，基準視為全數轉換（股數增加、負債減少）；低案＝視為負債。v0.1 用當時股價判斷，與自己的目標價不一致", "2026 年發行的海外可轉債（上限 5 億美元、5 年期）轉換價未找到，一律視為負債（已含在併購融資內）")
+inp("nd_v", "淨負債與其他調整（2026-09-30）", "NT$M", None, "=debt_base-cash_base+earn_usd*earn_k*fx-cb_conv*cb_amt+mi_v-inv_v", None, "Derived",
+    "＝第 3 季底有息負債 − 現金 ＋ 或有對價 × 計入比例 − 視為轉換的可轉債 ＋ 非控制權益 − 長期投資", "v0.1 是推算值 17,491（不含後兩項、可轉債視為負債）")
+inp("debt_w", "WACC 權重用有息負債（2026-09-30）", "NT$M", None, "=debt_base-cb_conv*cb_amt", None, "Derived", "第 3 季底有息負債 − 視為轉換的可轉債", "")
+inp("sh_v", "評價日股數", "百萬股", None, "=sh_base+cb_conv*cb_sh", None, "Derived", "＝第 3 季底流通股數 ＋ 視為轉換的可轉債股數", "員工認股權與限制型股票：FY2025 股票報酬 98 百萬元（" + SAC + "），稀釋未取得、以 0 計")
 inp("stub_frac", "Stub 期（2026-09-30 → 評價日 2026-12-31）占 FY2026 比例", "年", None, "=(DATE(2026,12,31)-DATE(2026,9,30))/365", None, "Derived", "", "Stub FCFF＝FY2026 FCFF × 本值")
 inp("rf", "無風險利率（台灣 10 年期公債）", "%", None, 0.0198, None, "Verified", RFT, "")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
@@ -195,26 +190,42 @@ inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONI
 inp("wacc_adj", "WACC 調整（只用於 Sens ±1pt）", "pt", -0.01, 0.0, 0.01, "Assumed", "", "")
 inp("dps_tgt", "評價日到目標時點之每股股利（FY2026 盈餘，2027 年發放）", "元", None, "=payout*PL!F§EPSB§", None, "Derived", "發放率 × 情境 B FY2026 EPS", "")
 inp("t_tgt", "評價日到目標時點（年）", "年", None, 1.0, None, "Derived", "2026-12-31 → 2027-12-31", "")
-inp("w_dcf", "DCF 權重（其餘為 Comparable：同業前瞻 P/E × FY2027 EPS）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
+inp("w_dcf", "DCF 權重（其餘為 Comparable：同業前瞻 P/E × FY2028 EPS）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺貿聯對同業 10 年前瞻 P/E 比值歷史）", "第 10 節第 18、47 條：列為承重輸入")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("H. 同業前瞻 P/E（資料商統計頁；physical_ai/ 內沒有這些同業的個股模型，分母為資料商彙整的未來 12 個月共識 EPS；只有立訊在收盤檔內）")
-PEERS = [("pe_aph", "Amphenol APH（連接器、資料中心互連）", "22.44", "Interested-party", "2026-11-13 頁面值 22.44（收盤 78.23 美元）；收盤檔無此檔，2026-11-20 報價日未取得"),
-         ("pe_tel", "TE Connectivity TEL（連接器、車用）", "17.09", "Interested-party", "2026-10-26 頁面值 17.09（收盤 213.86 美元）；收盤檔無此檔，2026-11-20 報價日未取得"),
-         ("pe_lux", "立訊精密 002475.SZ（連接器、線束；換算至 2026-11-20）", "13.30*45.700001/44.67", "Derived", "2026-10-16 頁面值 13.30（報價 44.67 元人民幣）× 2026-11-20 收盤 45.70 ÷ 44.67（" + YCL + "；分母 EPS 不變）"),
-         ("pe_lotes", "嘉澤 3533.TW（連接器）", "17.51", "Interested-party", "2026-09-03 頁面值 17.51（報價 1,670 元）；收盤檔無此檔，2026-11-20 報價日未取得（逾期）"),
-         ("pe_sinbon", "信邦 3023.TW（線束、連接線組）", "16.93", "Interested-party", "2026-10-22 頁面值 16.93（報價 298 元）；收盤檔無此檔，2026-11-20 報價日未取得"),
-         ("pe_delta", "台達電 2308.TW（資料中心電源）", "31.74", "Interested-party", "2026-09-11 頁面值 31.74（報價 1,620 元）；收盤檔無此檔，2026-11-20 報價日未取得（逾期）")]
-PEV = dict(pe_aph=22.44, pe_tel=17.09, pe_lux=13.30 * 45.700001 / 44.67, pe_lotes=17.51, pe_sinbon=16.93, pe_delta=31.74)
+sec("H. 同業前瞻 P/E（資料商統計頁；physical_ai/ 內沒有這些同業的個股模型，分母為資料商彙整的未來 12 個月共識 EPS；股價換到同一收盤日）")
+def _live(sym, anchor):
+    """最新收盤（建置時由 tools/physical_px/build_with_px.py 提供合併收盤檔）；沒有時用錨點。只用於區間端點與反解表的基準欄。"""
+    f = os.environ.get("WEEKLY_PX_FILE")
+    if f and os.path.exists(f):
+        import csv as _csv
+        for r_ in _csv.DictReader(open(f, encoding="utf-8")):
+            if r_["symbol"] == sym: return float(r_["close"])
+    return anchor
+
+# 同業前瞻 P/E：資料商頁面的前瞻 P/E × 最新收盤 ÷ 頁面收盤（分母 EPS 停在頁面日）。寫在公式裡的收盤是錨點，建置時由 px_inputs.json 換成最新收盤
+PEERS = [("pe_aph", "Amphenol APH（連接器、資料中心互連）", "22.60*78.620003/79.33", "Derived", "2026-12-04 頁面 22.60（收盤 79.33 美元）× 最新收盤 ÷ 79.33"),
+         ("pe_tel", "TE Connectivity TEL（連接器、車用）", "16.01*214.399994/217.82", "Derived", "2026-11-27 頁面 16.01（收盤 217.82 美元）× 最新收盤 ÷ 217.82"),
+         ("pe_lux", "立訊精密 002475.SZ（連接器、線束）", "13.30*45.700001/44.67", "Derived", "2026-10-16 頁面 13.30（報價 44.67 元人民幣）× 最新收盤 ÷ 44.67；分母為第 3 季財報前的共識"),
+         ("pe_lotes", "嘉澤 3533.TW（連接器）", "18.27*1770/1640", "Derived", "2026-12-04 頁面 18.27（收盤 1,640 元）× 最新收盤 ÷ 1,640"),
+         ("pe_sinbon", "信邦 3023.TW（線束、連接線組；只列不計）", "16.93", "Interested-party", "2026-10-22 頁面 16.93（報價 298 元）；收盤檔沒有這一檔，無法換到同一天，v0.2 起不進中位數"),
+         ("pe_delta", "台達電 2308.TW（資料中心電源）", "900/59.9605", "Derived", "最新收盤 ÷ 未來 12 個月共識 EPS 59.96 元（Yahoo Finance 2026-11-17：2026 年 37.67、2027 年 60.46，按時間加權）；v0.1 用 9 月頁面 31.74 倍（報價 1,620 元），之後股價跌約四成")]
+_ANC = dict(pe_aph=("APH", 78.620003, 22.60 / 79.33), pe_tel=("TEL", 214.399994, 16.01 / 217.82), pe_lux=("002475.SZ", 45.700001, 13.30 / 44.67), pe_lotes=("3533.TW", 1770.0, 18.27 / 1640), pe_delta=("2308.TW", 900.0, 1 / 59.9605))
+PEV = {k: _live(sy, a) * m for k, (sy, a, m) in _ANC.items()}
 for k, lab, f, tag, src in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, "=" + f, None, tag, SAP + "：" + src, "股權口徑 P/E；美股為美國 GAAP 調整後 EPS 共識、台股與陸股為 IFRS／中國準則 EPS 共識，口徑未逐一查核", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（6 家；進 Comparable）", "x", "=pe_lux", "=MEDIAN(pe_aph,pe_tel,pe_lux,pe_lotes,pe_sinbon,pe_delta)", "=pe_aph", "Derived",
-    "6 家中位數；少於約 8 家不做迴歸", "低＝6 家最低（立訊）；高＝Amphenol（全球連接器龍頭，資料中心比重高）。各頁資料日 2026-09-03～11-13 不一，違反同一估值日要求，列為限制")
-inp("pe_self", "貿聯現行前瞻 P/E（換算至 2026-11-20）", "x", None, "=18.44*px/1875", None, "Derived", SAO + "：2026-10-22 頁面值 18.44 × 2026-11-20 收盤 ÷ 當時報價 1,875（分母 EPS 不變；為第 3 季財報前的共識）", "只作對照，不進模型", DV)
+inp("pe_med", "同業前瞻 P/E 中位數（5 家；進 Comparable）", "x", "=pe_lux", "=MEDIAN(pe_aph,pe_tel,pe_lux,pe_lotes,pe_delta)", "=pe_aph", "Derived",
+    "5 家中位數，股價同一收盤日；少於約 8 家不做迴歸", "低＝立訊；高＝Amphenol（全球連接器龍頭，資料中心比重高）。分母 EPS 停在各家頁面日（10 月 16 日至 12 月 4 日）")
+inp("pe_self", "貿聯現行前瞻 P/E（換算至現價）", "x", None, "=18.44*px/1875", None, "Derived", SAO + "：2026-10-22 頁面值 18.44 × 最新收盤 ÷ 當時報價 1,875（分母 EPS 不變；為第 3 季財報前的共識）", "只作對照，不進模型", DV)
 inp("cons_e26", "賣方 FY2026 EPS 預估平均（三家）", "元", None, "=AVERAGE(75.18,77.15,76.4)", None, "Interested-party", CTB + "：元大 75.18、富邦 77.15；" + MSN + "：76.4", "只作對照，不進模型", SELL)
 inp("cons_e27", "賣方 FY2027 EPS 預估平均（三家）", "元", None, "=AVERAGE(132.56,133.76,138.6)", None, "Interested-party", CTB + "：元大 132.56、富邦 133.76；" + MSN + "：138.6", "只作對照，不進模型；第 3 季財報後（2026-11-16）", SELL)
+
+sec("J. v0.2 補充：11 月營收與第 3 季底資產負債表")
+inp("nov_rev", "2026 年 11 月合併營收", "NT$M", None, 11043.0, None, "Verified", "貿聯 2026 年 11 月營收（月減 6.78%、年增 68.88%、1–11 月 948.54 億元；公司 2026-12-04 公告）https://www.aiposthub.com/bizlink-3665-nov-2026-revenue-110-4b-20261208/", "")
+inp("mi_v", "非控制權益（2026-09-30 帳面）", "NT$M", None, 187.64, None, "Verified", "同資產負債表頁：187.64", "v0.1 未扣")
+inp("inv_v", "長期投資（2026-09-30 帳面）", "NT$M", None, 1399.0, None, "Verified", "同資產負債表頁：1,399", "v0.1 未計入；以帳面計")
 
 FAMS = list(FAM.items()) + list(FAM2.items())
 FAM_LIST = [(f, v[0]) for f, v in FAMS] + [(f"hum_fy{y % 100}", f"全球人形機器人出貨 {y}（線 4）") for y in range(2027, 2033)] + [("gm_fy27", "FY2027 毛利率"), ("gm_lt", "FY2032 毛利率")]
@@ -366,7 +377,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                 w("gr", NA if y == 2023 else f"={cell('rev')}/{prev('rev')}-1"); w("nig", NA if y == 2023 else f"={cell('ni')}/{prev('ni')}-1")
                 continue
             if y == 2026:
-                q4 = "(3*oct_rev*(1+q4_adj))"
+                q4 = "(oct_rev+nov_rev+(oct_rev+nov_rev)/2*(1+q4_adj))"
                 w("rev", f"=h_rev_9m+{q4}")
                 w("it_ipx", "=ipx_est*fx"); w("ind_core", f"=mix_ind*{cell('rev')}"); w("hum", 0); w("app", f"=mix_app*{cell('rev')}"); w("auto", f"=mix_auto*{cell('rev')}")
                 w("it_core", f"={cell('rev')}-{cell('ind_core')}-{cell('app')}-{cell('auto')}-{cell('it_ipx')}")
@@ -425,12 +436,12 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     D["A1"] = "DCF — 標準版 FCFF（NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加），WACC 折現，評價日 2026-12-31，明確期 FY2027–FY2032，期中慣例；終值＝NOPAT(FY2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)"
     D["A3"] = "ke（股權成本）"; D["B3"] = "=rf+beta*(erp+crp)"; dn("ke", "DCF!$B$3")
     D["A4"] = "股權市值 E（新台幣百萬元）"; D["B4"] = "=px*sh_v"
-    D["A5"] = "負債 D（有息負債含租賃；推算）"; D["B5"] = "=debt_w"
+    D["A5"] = "負債 D（有息負債含租賃）"; D["B5"] = "=debt_w"
     D["A6"] = "稅後 kd"; D["B6"] = "=kd*(1-tax_w)"
     D["A7"] = "WACC"; D["B7"] = "=(B4*ke+B5*B6)/(B4+B5)+wacc_adj"; dn("wacc", "DCF!$B$7")
     D["A8"] = "永續成長率 g＝MIN(上限, 無風險利率)＋加減"; D["B8"] = "=MIN(g_cap,rf)+g_adj"; dn("g_tv", "DCF!$B$8")
     D["A9"] = "RONIC"; D["B9"] = "=wacc+ronic_sp"; dn("ronic", "DCF!$B$9")
-    D["A10"] = "淨現金（負值＝淨負債；推算至 2026-09-30）"; D["B10"] = "=-nd_v"; dn("dcf_nc", "DCF!$B$10")
+    D["A10"] = "淨現金（負值＝淨負債；2026-09-30）"; D["B10"] = "=-nd_v"; dn("dcf_nc", "DCF!$B$10")
     D["A11"] = "檢查：WACC 由 In 頁輸入重算 − WACC（應為 0）"; D["B11"] = "=ROUND(((px*sh_v)*(rf+beta*(erp+crp))+debt_w*kd*(1-tax_w))/((px*sh_v)+debt_w)+wacc_adj-wacc,9)"
     for rr_ in range(3, 11): D[f"B{rr_}"].number_format = "0.00%" if rr_ in (3, 6, 7, 8, 9) else "#,##0.0"
     DR = {}; rr = 13
@@ -453,7 +464,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                  ("終值（FY2032 年底）", f"=B{t+1}*(1-g_tv/ronic)/(wacc-g_tv)"),
                  ("終值現值", f"=B{t+2}/(1+wacc)^6"),
                  ("企業價值 EV", f"=B{t}+B{t+3}"),
-                 ("＋淨現金（負值＝淨負債；推算至 2026-09-30）", "=dcf_nc"),
+                 ("＋淨現金（負值＝淨負債；2026-09-30）", "=dcf_nc"),
                  ("＋Stub 期 FCFF（FY2026 FCFF × Stub 比例）", f"=PL!F{R['fcff']}*stub_frac"),
                  ("− 尚待買回金額（無）", 0),
                  ("股權價值", f"=B{t+4}+B{t+5}+B{t+6}+B{t+7}"),
@@ -473,7 +484,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 目標價：DCF 與 Comparable（同業前瞻 P/E 中位數 × 各情境 FY2027 EPS）加權；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）。台股：對外不公開目標價"
+    V["A1"] = "Val — 目標價：DCF 與 Comparable（同業前瞻 P/E 中位數 × 各情境 FY2028 EPS）加權；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）。台股：對外不公開目標價"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -483,8 +494,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2027 EPS", [f"=pe_med*PL!G{PR[s]['eps']}" for s in SC],
-                "取用年度 FY2027（補充工作單預設）：同業前瞻 P/E 的分母為未來 12 個月共識，約等於 FY2027；整家公司用同一倍數（事業群利益未揭露，不做分部加總）")
+    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2028 EPS", [f"=pe_med*PL!H{PR[s]['eps']}" for s in SC],
+                "同業倍數＝12 月 23 日股價 ÷ FY2027 每股盈餘（未來 12 個月）；目標價是 12 個月後的價格，所以乘那時的未來 12 個月，也就是 FY2028；整家公司用同一倍數（事業群利益未揭露，不做分部加總）")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "相對倍數係數 1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ 其餘 × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -516,20 +527,22 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS", f"=B{r_tp}/PL!G{PR['B']['eps']}", "分母：模型情境 B FY2027 EPS")
     r_pe1 = one("現價 ÷ 情境 B FY2027 EPS", f"=px/PL!G{PR['B']['eps']}", "分母：模型情境 B FY2027")
     r_pe0 = one("現價 ÷ 情境 B FY2026 EPS", f"=px/PL!F{PR['B']['eps']}", "分母：模型情境 B FY2026（前三季實績加第 4 季模型）")
-    r_pe2 = one("貿聯現行前瞻 P/E（資料商，換算至 2026-11-20）÷ 同業中位數", "=pe_self/pe_med", "只作對照")
+    r_pe2 = one("貿聯現行前瞻 P/E（資料商，換算至現價）÷ 同業中位數", "=pe_self/pe_med", "只作對照")
     r_pec = one("現價 ÷ 賣方 FY2027 EPS 預估平均", "=px/cons_e27", "只作對照（Interested-party）")
     r_pai = one("實體 AI 分部（汽車＋人形線束）占 FY2026 合併營收（情境 B）", f"=PL!F{PR['B']['pai']}", "工業之下的工廠自動化未單獨揭露，未計入")
     r_paiv = one("實體 AI 分部占估值比重（以 FY2027 營收占比代；情境 B）", f"=PL!G{PR['B']['pai']}", "事業群利益未揭露，假設各事業群利益率相同；汽車事業群利益率實際可能低於 HPC，故為上限")
     r_hum = one("人形機器人線束占 FY2030 合併營收（情境 B）", f"=PL!J{PR['B']['hum']}/PL!J{PR['B']['rev']}")
     r_its = one("資訊與數據通訊占 FY2027 合併營收（情境 B）", f"=PL!G{PR['B']['it']}/PL!G{PR['B']['rev']}", "評等主要由此事業群決定")
     r_tvs = one("終值占企業價值（情境 B）", f"=DCF!B{DR['B']['tvs']}")
+    r_o1 = one("對照（舊年度口徑）：同業前瞻 P/E 中位數 × FY2027 EPS（情境加權）", "=" + "+".join(f"w_{s}*pe_med*MAX(0,PL!G{PR[s]['eps']})" for s in SC), "v0.1 的算法，少算一年；只作對照")
+    r_o2 = one("對照（舊年度口徑）：加權目標價的上檔", f"=(w_dcf*B{r_dcft}+(1-w_dcf)*B{r_o1}*rel_k)/px-1", "只作對照"); V[f"B{r_o2}"].number_format = "0.0%"; V[f"B{r_o1}"].number_format = "#,##0.0"
     for rr_ in (r_up, r_a1, r_a2, r_a3, r_pai, r_paiv, r_hum, r_its, r_tvs): V[f"B{rr_}"].number_format = "0.0%"
     for rr_ in (r_dcf, r_cu, r_ca, r_tps):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "#,##0"
     for rr_ in (r_tp, r_dcft, r_cmpt, r_vg): V[f"B{rr_}"].number_format = "#,##0"
     for rr_ in (r_pe, r_pe1, r_pe0, r_pe2, r_pec, r_pd2, r_dist): V[f"B{rr_}"].number_format = "0.00"
     V.column_dimensions["A"].width = 70; V.column_dimensions["F"].width = 60
-    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3, vg=r_vg,
+    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3, vg=r_vg, o1=r_o1, o2=r_o2,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, ca=r_ca, pd2=r_pd2, pe=r_pe, pe1=r_pe1, pe0=r_pe0, pe2=r_pe2, pec=r_pec, gj=r_gj, wk=r_wk, hum=r_hum, pai=r_pai, paiv=r_paiv, its=r_its, tvs=r_tvs, px=r_px)
 
     # ---------------- Recon ----------------
@@ -608,7 +621,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
              ("高壓直流供電世代交替時程與客戶認證", "部分（情境 A／C）", "公司稱各客戶導入時間不同；產品轉換期稼動下降會壓毛利率", "客戶平台量產時程、季度毛利率"),
              ("銅纜被光通訊取代（資料連接約占營收 15%）", "部分（毛利率與成長情境）", "公司稱銅與光將並存一段時間；光通訊產品尚在放量初期", "主動式電纜出貨、光通訊子公司月營收"),
              ("Interplex Datacom 整合、併購價格分攤與攤銷", "部分（第 4 季與 FY2027 營業費用率區間）", "攤銷金額未揭露；商譽與無形資產金額未取得", "第 4 季財報的攤銷與商譽、Interplex 營收"),
-             ("併購後資產負債表：2026-09-30 淨負債、增資股數與可轉債條件未取得", "是（淨負債各組成的 Sens）", "淨負債為推算值", "第 3 季與年度財務報告"),
+             ("2026 年海外可轉債的轉換價與到期條件未取得", "是（可轉債轉換 Sens）", "2026 年這檔視為負債", "年度財務報告"),
              ("海外可轉債稀釋：2025 年發行轉換價 1,423.5 元，接近現價", "是（視為轉換的 Sens 案）", "2026 年發行者轉換價未找到", "股價相對轉換價、轉換公告"),
              ("客戶集中（美系雲端業者、電動車客戶）", "否", "客戶別營收未揭露（未找到）", "年報主要客戶揭露"),
              ("原物料（銅）漲價與缺料", "部分（情境 C 毛利率）", "公司稱線材價格上漲、缺貨不明顯", "銅價、毛利率"),
@@ -626,20 +639,20 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"貿聯-KY BizLink（3665.TW）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-29（第 3 季財報 2026-11-13、10 月營收 2026-11-05）；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-12-24（第 3 季財報 2026-11-13、11 月營收 2026-12-04）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：貿聯的股價由資料中心（HPC）電力與資料連接的成長能走多久、併入 Interplex Datacom 後的獲利與負債能否消化決定；汽車線束與人形機器人線束（實體 AI）只占營收約一成以下，不是承重項"
     RD["A4"] = (f'="在資訊與數據通訊既有業務 FY2027 年增（情境 B）"&TEXT(itg_fy27_B,"0%")&"、Interplex Datacom FY2027 營收 "&TEXT(ipx_rev_B,"#,##0")&" 百萬美元、FY2027 毛利率 "&TEXT(gm_fy27_B,"0.0%")&"、營業費用率 "&TEXT(opx_r,"0.0%")&"、同業前瞻 P/E 中位數 "&TEXT(pe_med,"0.0")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 元（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–FY2030 自由現金流扣利息、併購與股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
-    RD["A6"] = "失效條件（可觀察）：月營收年增率連續兩個月低於三成；單季毛利率跌破三成；Interplex Datacom 季營收低於一億五千萬美元；美系雲端業者下修資本支出指引；第 3 季與年度財報揭露的淨負債或股數明顯高於本模型推算"
+    RD["A6"] = "失效條件（可觀察）：月營收年增率連續兩個月低於三成；單季毛利率跌破三成；Interplex Datacom 季營收低於一億五千萬美元；美系雲端業者下修資本支出指引；年度財報揭露的淨負債或股數明顯高於第 3 季底"
     RD["A7"] = (f'="範圍與多角化：四個事業群（資訊與數據通訊、工業、電器、汽車）加 Interplex Datacom 與人形機器人線束兩條子列。實體 AI 分部（汽車事業群＋人形線束）占 FY2026 合併營收 "&TEXT(Val!B{r_pai},"0.0%")&"、占估值約 "&TEXT(Val!B{r_paiv},"0.0%")&"（以 FY2027 營收占比代，為上限）；資訊與數據通訊占 FY2027 營收 "&TEXT(Val!B{r_its},"0%")&"，評等主要由它決定。不讀 Siliconomics／Tokenomics／Wattonomics（算力線）；資料中心需求以公司實績與賣方說法為依據"')
     RD["A8"] = (f'="命題回覆：問：資料中心連接的成長與併購能否支持高於現價的價值？答：情境 B 的 FY2027 EPS "&TEXT(PL!G{B_["eps"]},"0.0")&" 元（賣方三家平均 "&TEXT(cons_e27,"0.0")&" 元），現價是它的 "&TEXT(Val!B{r_pe1},"0.0")&" 倍，低於同業中位數 "&TEXT(pe_med,"0.0")&" 倍；上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，投資建議 "&Val!B{r_rec}&"。問：實體 AI（汽車與人形線束）有多重要？答：占 FY2026 營收 "&TEXT(Val!B{r_pai},"0.0%")&"，情境 B FY2030 人形線束只占合併營收 "&TEXT(Val!B{r_hum},"0.00%")&"，結論不靠實體 AI（模型輸出，非獨立證據）。"')
     RD["A9"] = (f'="結論（條件式；台股對外不公開目標價）：在資訊與數據通訊既有業務 FY2027 年增 "&TEXT(itg_fy27_B,"0%")&"、FY2027 毛利率 "&TEXT(gm_fy27_B,"0.0%")&"、同業前瞻本益比中位數 "&TEXT(pe_med,"0.0")&" 倍的基準假設下，上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"（DCF 貢獻 "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、Comparable 貢獻 "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"），估值評等 "&Val!B{r_rt}&"，收支關卡 "&Val!B{r_gj}&"，投資建議 "&Val!B{r_rec}&"；距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點"')
-    RD["A10"] = "限制：2026-09-30 資產負債表、增資實際股數與價格、2026 年海外可轉債條件、Interplex 攤銷、前三季稅前與現金流量、各事業群年度金額與利益皆未取得；淨負債與評價日股數為推算，FY2027 起成長率與毛利率為假設。同業前瞻本益比各頁資料日不同"
+    RD["A10"] = "限制：2026 年海外可轉債條件、Interplex 攤銷、前三季稅前與現金流量、各事業群年度金額與利益皆未取得；FY2027 起成長率與毛利率為假設。同業股價為同一收盤日，但共識每股盈餘停在各家頁面日"
     if sens:
         brt = sens["base"]["rt"]; fl = [c for c in sens["cases"] if c["rt"] != brt]
         RD["A11"] = (f"穩健性：敏感度 {len(sens['cases'])} 案中有 {len(fl)} 案的估值評等與基準（{brt}）不同（" + "、".join(dict.fromkeys(c["rt"] for c in fl)) + "）；"
                      + "只看情境 C 時為" + next(c["rt"] for c in sens["cases"] if c["key"] == "w_C") + "、只看情境 A 時為" + next(c["rt"] for c in sens["cases"] if c["key"] == "w_A")
-                     + "。評等只在基準點值附近成立，依高不確定性原則標為「不穩健」") if fl else f"穩健性：敏感度 {len(sens['cases'])} 案的估值評等都與基準（{brt}）相同"
+                     + "") if fl else f"穩健性：敏感度 {len(sens['cases'])} 案的估值評等都與基準（{brt}）相同"
     RD.column_dimensions["A"].width = 160
     wb.save(path)
     return VR, PR, DR
@@ -669,7 +682,7 @@ def recalc_many(srcs, outdir):
 
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
-    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value)
+    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value, pe=next(r_[4].value for r_ in wb["In"].iter_rows() if r_[0].value == "pe_med"))
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -701,8 +714,8 @@ def rating(u):
 
 BETA_B = statistics.median([0.67 * 0.62 + 0.33, 0.67 * statistics.median(PBETA) + 0.33])
 FXD = {"pe_med": statistics.median(PEV.values()), "beta": BETA_B}
+PXN = None
 SIDEV = {("pe_med", "lo"): PEV["pe_lux"], ("pe_med", "hi"): PEV["pe_aph"], ("beta", "lo"): BETA_B - 0.3, ("beta", "hi"): BETA_B + 0.3}
-PXN = 1300.0
 
 
 def short(lab):
@@ -793,7 +806,7 @@ def main():
     res = run_cases(jobs)
     base = res["base"]; print("基準", base)
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
-    up_ = base["alt_tp"] / PXN - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1   # 換價後的現價（v0.1 誤用 2026-11-20 錨點價）
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     for c in cases: print(c["key"], c["drv"], round(c["tp"]), f"{c['tp']/base['tp']-1:+.1%}", c["rt"])
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -801,7 +814,7 @@ def main():
     revs = []
     for key, b0, lo_, hi_, note in (("itg_adj", 0.0, -1.10, 0.50, "FY2027 資訊與數據通訊既有業務年增加減（三情境同動；基準年增 A／B／C 為 70%／45%／15%；之後年度在此基礎上成長；−1.10 表示情境 C 的年增為 −95%）"),
                                     ("gm_adj", 0.0, -0.12, 0.08, "毛利率加減（全部情境、FY2027 起每年）"),
-                                    ("pe_med", FXD["pe_med"], 2.0, 40.0, "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）")):
+                                    ("pe_med", base["pe"], 2.0, 40.0, "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）")):
         sol = solve_batch(key, lo_, hi_, [0.0, upper, lower])
         for lab, tgt in (("目標價＝現價（上檔 0%）", 0.0), (f"升一級邊界（上檔 {upper:+.0%}）" if upper is not None else None, upper), (f"降一級邊界（上檔 {lower:+.0%}）" if lower is not None else None, lower)):
             if lab is None: continue
@@ -842,12 +855,13 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, nn):
 
 ## 先看：多角化、未完成與限制
 - **多角化（補充工作單第 5 點）：** 實體 AI 分部（汽車事業群＋人形機器人線束命題子列）占 FY2026 合併營收 **{p1(g(f"B{VR['pai']}"))}**、占估值約 **{p1(g(f"B{VR['paiv']}"))}**（以 FY2027 營收占比代；事業群利益未揭露，為上限）；工業事業群內的工廠自動化未單獨揭露，未計入。資訊與數據通訊（HPC 電力與資料連接、Interplex Datacom）占 FY2027 營收 {p1(g(f"B{VR['its']}"))}，**評等主要由它決定**。情境 B 的人形線束 FY2030 只占合併營收 {g(f"B{VR['hum']}")*100:.2f}%。
-- **資產負債表為推算：** 2026-09-30 資產負債表未取得（資料商只到 2026-06-30）。淨負債 {f0(inv('nd_v'))} 百萬元＝6 月底數字 ＋ 併購現金對價 8.5 億美元 − 假設的現金增資所得（{inv('gdr_sh'):.2f} 百萬股 × {f0(inv('gdr_px'))} 元）＋ 第 3 季股利 − 假設的第 3 季自由現金流 ＋ 一半的或有對價。現金增資實際股數與價格、2026 年海外可轉債條件皆**未找到**；評價日股數 {inv('sh_v'):.2f} 百萬股為推算。
+- **資產負債表：** v0.2 起用 2026-09-30 實績（現金 {f0(inv('cash_base'))}、有息負債含租賃 {f0(inv('debt_base'))} 百萬元、流通股數 {inv('sh_base'):.2f} 百萬股），取代 v0.1 的推算（淨負債 17,491、股數 200.33）。模型價值高於 2025 年海外可轉債的轉換價 1,423.5 元，視為全數轉換；評價日股數 {inv('sh_v'):.2f} 百萬股。2026 年海外可轉債條件**未找到**，視為負債。
 - **未取得：** 前三季稅前利益、所得稅、現金流量表；Interplex Datacom 的獲利、併購價格分攤與攤銷；四個事業群的年度金額與利益（只有第 3 季整數占比）；年報應報導部門附註；客戶別營收；公司對資本支出與 2027 年的數字指引；人形機器人營收、客戶或份額。
 - **來源分歧（照實列）：** 第 3 季營業利益 57.20 億元（營業利益率 20.52%）與 57.93 億元（20.78%）；第 3 季 EPS 21.83／21.93／22.01 元。模型採 57.20 億元與 21.83 元所屬的一組。
-- **同業倍數：** 6 家前瞻 P/E 取自資料商統計頁，資料日 2026-09-03～11-13 不一；只有立訊在收盤檔內並換算到 2026-11-20，其餘 5 家**報價日未取得**（違反同一估值日要求）。`physical_ai/` 內沒有這些同業的個股模型，分母為資料商彙整的未來 12 個月共識 EPS。**Comparable 取用年度：FY2027**（預設）。
+- **同業倍數：** 5 家前瞻 P/E，股價換到同一收盤日，分母共識 EPS 停在各家頁面日（2026-10-16～12-04）；信邦沒有同一天的收盤，只列不計。v0.1 的台達電用 9 月的 31.7 倍，換到現在的股價只有 {inv('pe_delta'):.1f} 倍。**Comparable 取用年度：FY2028**：同業倍數＝12 月 23 日股價 ÷ FY2027 每股盈餘（未來 12 個月）；目標價是 12 個月後的價格，所以乘那時的未來 12 個月，也就是 FY2028。改用 v0.1 的 FY2027 口徑，同業比較為 {f0(g(f"B{VR['o1']}"))} 元、加權上檔 {pc(g(f"B{VR['o2']}"))}。
 - 歷史財務取自資料商轉錄（源自 S&P Global），營收、毛利率、營業利益、淨利、EPS 與媒體轉述的公司財報核對一致；未讀取公司財務報告原文。
-- 尚未由未參與製作的代理獨立核對數字。
+- **股價：** 2026-12-18 收 1,335 元、12-22 收 1,265 元、12-23 收 1,145 元（單日跌 9.5%）；原因沒有查到（查過新聞搜尋），這是本模型最大的未解問題。
+- v0.2 由沒有參與 v0.1 的代理檢查。
 
 ## 命題
 {RD['A3'].value}
@@ -858,15 +872,15 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, nn):
 
 {RD['A8'].value}
 
-**{RD['A11'].value}。** 上檔空間距「買進」邊界只有 {g(f"B{VR['dist']}"):.1f} 個百分點；評等變動最可能來自折現率、同業倍數與資訊與數據通訊成長三項。
+**{RD['A11'].value}。** 上檔空間距「買進」邊界 {g(f"B{VR['dist']}"):.1f} 個百分點；評等變動最可能來自折現率、同業倍數與資訊與數據通訊成長三項。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月）
-| 情境 | DCF（推到 12 個月後） | Comparable（P/E × FY2027 EPS） | 情境目標價 | 收支關卡（FY2026–FY2030，百萬元） |
+| 情境 | DCF（推到 12 個月後） | Comparable（P/E × FY2028 EPS） | 情境目標價 | 收支關卡（FY2026–FY2030，百萬元） |
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f0(tp)} 元**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(inv('px'))}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC；情境 B 終值占企業價值 {p1(g(f"B{VR['tvs']}"))}）50%＋Comparable 50%（同業 6 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2027 EPS）。相對倍數係數 1.00（未調整）。
+- 加權目標價 **{f0(tp)} 元**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(inv('px'))}（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC；情境 B 終值占企業價值 {p1(g(f"B{VR['tvs']}"))}）50%＋Comparable 50%（同業 5 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2028 EPS）。相對倍數係數 1.00（未調整）。
 - 現價 ÷ 情境 B FY2026 EPS {g(f"B{VR['pe0']}"):.1f} 倍、÷ FY2027 EPS {g(f"B{VR['pe1']}"):.1f} 倍；現價 ÷ 賣方 FY2027 EPS 平均 {g(f"B{VR['pec']}"):.1f} 倍；資料商現行前瞻 P/E（換算）{inv('pe_self'):.1f} 倍＝同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍。
 - 收支關卡含 FY2026 併購現金對價（較嚴格口徑）。
 
@@ -890,7 +904,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, nn):
 FY2027 EPS：情境 A {P[f"G{PR['A']['eps']}"].value:.1f}／B {P[f"G{PR['B']['eps']}"].value:.1f}／C {P[f"G{PR['C']['eps']}"].value:.1f} 元；賣方三家平均 {inv('cons_e27'):.1f} 元（Interested-party）。
 
 ## 主要假設（In 頁；Assumed 皆給區間；以下數字由 In 頁讀出）
-- FY2026：前三季實績（營收 {f0(P[f"F{PR['B']['rev']}"].value - 3 * inv('oct_rev') * (1 + inv('q4_adj')))} 百萬元、淨利 9,549 百萬元為原文）＋第 4 季＝10 月營收 {f0(inv('oct_rev'))} 百萬元 × 3、毛利率 {p1(inv('gm_q4'))}、營業費用率 {p1(inv('opx_q4'))}。
+- FY2026：前三季實績（營收 {f0(P[f"F{PR['B']['rev']}"].value - inv('oct_rev') - inv('nov_rev') - (inv('oct_rev') + inv('nov_rev')) / 2 * (1 + inv('q4_adj')))} 百萬元、淨利 9,549 百萬元為原文）＋第 4 季＝10 月 {f0(inv('oct_rev'))}＋11 月 {f0(inv('nov_rev'))} 百萬元實績＋12 月（兩個月平均）、毛利率 {p1(inv('gm_q4'))}、營業費用率 {p1(inv('opx_q4'))}。
 - 資訊與數據通訊既有業務年增（A／B／C）：FY2027 {abc('itg_fy27')}，FY2028 {abc('itg_fy28')}，FY2029–30 {abc('itg_mid')}，FY2031–32 {abc('itg_lt')}。Interplex Datacom FY2027 營收 {abc('ipx_rev', '{:,.0f}')} 百萬美元（基準＝10 月 {inv('ipx_oct'):.0f} 百萬美元 × 12）。
 - 工業 FY2027 {abc('indg_fy27')}、FY2028 {abc('indg_fy28')}；汽車 FY2027 {abc('autg_fy27')}、FY2028 {abc('autg_fy28')}；電器 FY2027–28 {abc('appg')}；三者 FY2029–30 {abc('nitg_mid')}、FY2031–32 {abc('nitg_lt')}。
 - 人形線束（命題子列）＝線 4 全球人形出貨（高／基準／低）× 每台線束與其他電子 {inv('hval'):,.0f} 美元（敏感度 400–1,500）× 貿聯份額 {abc('hshr')} × 匯率 {inv('fx'):.2f}。
@@ -903,7 +917,7 @@ FY2027 EPS：情境 A {P[f"G{PR['A']['eps']}"].value:.1f}／B {P[f"G{PR['B']['ep
 | 資訊與數據通訊年增（FY2027、FY2028） | 月營收年增率、公司法說的 HPC 年增與占比、美系雲端業者資本支出指引 |
 | Interplex Datacom 營收 | 公司是否再揭露；月營收扣除既有業務的差額 |
 | 毛利率與營業費用率 | 季度毛利率、營業費用率；第 4 季起的攤銷 |
-| 淨負債與股數（推算） | 第 3 季與年度財務報告的資產負債表、股本 |
+| 淨負債與股數 | 年度財務報告的資產負債表、股本 |
 | 同業 P/E | 換算到同一估值日後的同業中位數 |
 
 失效條件：{RD['A6'].value.split('：', 1)[1]}。
@@ -933,7 +947,8 @@ FY2027 EPS：情境 A {P[f"G{PR['A']['eps']}"].value:.1f}／B {P[f"G{PR['B']['ep
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3；不引用任何目標價儲存格）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-29）：初版；現價 {f0(inv('px'))}（2026-11-20 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- {VER}（2026-12-24）：資產負債表改用 2026-09-30 實績（原為推算）；滾入 11 月營收 110.43 億元；同業倍數全部換到同一收盤日（台達電 31.7 → {inv('pe_delta'):.1f} 倍），中位數 17.3 → {inv('pe_med'):.1f} 倍；同業比較改乘 FY2028 每股盈餘，與 DCF 同一時點；可轉債視為轉換；修正「終值替代法」案例誤用舊股價算上檔。現價 {f0(inv('px'))}（{str(inv('px_date'))[:10]} 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}。同一收盤下前版為 2,052、+79.2%、強力買進。
+- v0.1（2026-11-29）：初版；現價 1,300（2026-11-20 收盤）；加權目標價 2,040、上檔 +56.9%、估值評等 強力買進、投資建議 強力買進。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

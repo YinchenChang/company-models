@@ -20,9 +20,9 @@ mp27_rev,800.0,¥B,Interested-party,,,"LNEWS 報導公司 FY2025（2025 年 12 �
 mp30_rev,1000.0,¥B,Interested-party,,,"LNEWS 報導公司 FY2025（2025 年 12 月期）決算（2026-02-12）https://www.lnews.jp/2026/02/s0212505.html：2030 營收 1 兆、營業利益 1,500 億（利益率 15%）",,公司長期願景：2030 年營收目標,Recon 對照用，不進公式,source
 mp30_op,150.0,¥B,Interested-party,,,LNEWS 報導公司 FY2025（2025 年 12 月期）決算（2026-02-12）https://www.lnews.jp/2026/02/s0212505.html,,公司長期願景：2030 年營業利益目標,Recon 對照用，不進公式,source
 cap_il,0.5,x,Assumed,0.2,1.0,9M'26 商業與零售營收 95.1 vs 9M'25 99.6（−4.5%）、運輸與倉儲 21.4 vs 21.5（−0.7%），同期線 5 市場 2026 年成長約 +2%～+8%（physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx 下游取數!D8:D9）,,倉儲物流（商業與零售、運輸與倉儲）營收成長 ÷ 線 5 AS/RS 市場成長（參與度）,市場是 AS/RS 全市場（含製造、汽車）；大福主力為堆垛機式與系統整合，對照不完全；1.0＝與市場同速,source
-aud27,0.08,pt,Assumed,0.0,0.15,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：Eisenmann 等 9 家 2026-07 納入合併；其全年營收未揭露,,汽車營收 FY2027 額外年增（Eisenmann 2026-07 納入，全年化）,9M'26 其他分部汽車營收 28.0 vs 11.8（Derived，主要為 Eisenmann）；全年化效果以區間處理,source
+aud27,0.2,pt,Assumed,0.1,0.25,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year：Eisenmann 計入 FY2026 指引的營收約 1.1 億歐元,,汽車營收 FY2027 額外年增（Eisenmann 2026-07 納入，全年化）,FY2027 上半年多併約 20 ÷ FY2026 汽車營收 97.6 ≈ 20pt（假設上下半年營收相同）；前版 8pt 未用此數字,source
 mm_gp,0.25,x,Assumed,0.2,0.3,9M'26 vs 9M'25：(139.070 − 119.429) ÷ (553.776 − 486.014) ＝ 29.0%（Derived，公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf；含無塵室獲利改善）,,邊際毛利率（Δ毛利 ÷ Δ營收，相對 FY2026）,FY2025 毛利率 24.5%、FY2023（2024 年 3 月期）19.1%（stockanalysis.com Daifuku 財務頁（資料商，2026-11-24 查閱；FY2023＝2024 年 3 月期）https://stockanalysis.com/quote/tyo/6383/financials/）；基準取 25%（接近平均毛利率）以保守看待無塵室比重回落,source;source2
-sga_el,0.7,x,Assumed,0.4,1.0,9M'26：SG&A +25.7% ÷ 營收 +13.9% ＝ 1.8（含 Eisenmann、研發）；FY2025 銷管 60.8 ÷ 營收 660.7（Derived）,,銷管費用對營收的彈性（費用年增 ÷ 營收年增）,公司 2026 研發（實體 AI 與機器人）計畫 18.2（LNEWS，Interested-party）；基準 0.7,
+sga_el,1.0,x,Assumed,0.7,1.3,公司實績都高於 1：9M'26 銷管 +25.7% ÷ 營收 +13.9% ＝ 1.8；FY2026 指引隱含 74.4 ÷ 60.8 → +22% ÷ +16.5% ＝ 1.4（Derived；含 Eisenmann、研發）,,銷管費用對營收的彈性（費用年增 ÷ 營收年增）,基準 1.0＝費用率不再下降，營業利益率大致持平在 FY2026 指引水準；前版 0.7 沒有實績支持,
 nonop,2.5,¥B,Assumed,0.5,4.5,FY2026 指引隱含 ＋5.1（稅前 124.1 − 營業利益 119.0，Derived）；9M'26 利息收入 3.0、匯損 1.8,,業外與特別損益淨額（FY2027 起；經常外收支＋特別損益）,"現金 2,566 億之利息約 4／年，扣匯損與其他；不假設證券出售益",
 tax_w,0.28,%,Assumed,0.25,0.31,9M'26 28.1%（24.700 ÷ 87.992，Derived，公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf）,,有效稅率（FY2027 起）,日本法定實效約 30.6%,source
 fc_da,=da_26/g26_rev,%,Derived,0.015,0.025,FY2026 推估折舊 ÷ 指引營收（見 da_26）,,折舊攤銷 ÷ 營收（FY2027 起）,,
@@ -34,7 +34,7 @@ px,4129,¥,Verified,,,"Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data
 px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
 sh_out,=379.830231-7.604739,百萬股,Derived,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：期末發行済株式数、自己株式数（Verified）,,流通股數（2026-09-30；發行 379.830231 − 自己株式 7.604739）,含董事報酬信託 0.375 在自己株式內（未另調）；可轉債 449.58 億日圓視為負債，未計稀釋,source
-sh_v,=sh_out,百萬股,Derived,,,＝流通股數,,評價日股數,DCF 標準規格第 3 節,
+sh_v,"=sh_out-MIN(bb_sh,bb_cap/px*1000)",百萬股,Derived,,,買回上限見 H 節 bb_sh、bb_cap；股數與金額兩個上限取先到者,,評價日股數（流通股數 − 庫藏股買回，視為全數執行）,DCF 標準規格第 3 節；買回金額同時自股權價值扣除,
 cash_v,256.621,¥B,Verified,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：256,621",,現金及銀行存款（2026-09-30）,,source
 debt_v,=1.844+44.958,¥B,Verified,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf（原值相加）；與資料商總負債 46.8 一致（stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/）",,借款及附新股預約權可轉債（2026-09-30；短期借款 1.844＋可轉債 44.958）,可轉債轉換則減債增股；稀釋 EPS 約 −4%（9M 164.07 vs 171.15）,source
 lease_v,=15.514-8.052,¥B,Derived,0.0,15.514,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：2026 年起適用新租賃會計準則，租賃負債併入「其他」；增加數為代理,,租賃負債代理（其他非流動負債 15.514 − 2025 年底 8.052）,低案 0；高案＝其他非流動負債全額,source
@@ -52,6 +52,10 @@ dps_tgt,=dps_q4+45,¥,Assumed,,,FY2026 期末 50（2027-03 支付）＋FY2027 �
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺大福對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
-pe_med,"=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_kion,pe_auto)",x,Derived,13.7701,21.1499,5 家中位數（報價日皆為 2026-11-20）。SMC 6273（21.35）報價日 2026-10-09、收盤檔無該日價，列「報價日未取得」不納入；Symbotic（SYM）、Ocado（OCDO.L）虧損，前瞻 P/E 不適用；半導體搬運同業（Murata Machinery 等）無上市報價,,同業前瞻 P/E 中位數（5 家；進 Comparable）,低＝Nabtesco 13.77、高＝Fanuc 21.15（Derived）；同業少於約 8 家，不做迴歸，區間寬,
+pe_med,"=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_kion,pe_auto,pe_smc)",x,Derived,=pe_self,=pe_fanuc,6 家中位數（全部換算到同一收盤日；SMC 自 v0.2 起納入，見 H 節）。Symbotic（SYM）、Ocado（OCDO.L）虧損，前瞻 P/E 不適用；半導體搬運同業（Murata Machinery 等）無上市報價,,同業前瞻 P/E 中位數（6 家；進 Comparable）,低＝大福自己現行前瞻 P/E、高＝Fanuc（跟著每週換價；前版寫死 2026-11-20 的值，換價後高案反而低於基準）；同業少於約 8 家，不做迴歸，區間寬；沒有半導體搬運同業,
 pe_self,=4129/(4372/13.85),x,Derived,,,"stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/：2026-11-24 價 4,372、前瞻 P/E 13.85 → 隱含 EPS 315.7；以 2026-11-20 收盤 4,129 換算",,大福現行前瞻 P/E（換算至 2026-11-20）,只作對照，不進模型,source
 cons_tp,7328.67,¥,Interested-party,,,"stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/",,賣方平均目標價（15 位；資料商 2026-11-24 頁面，第 3 季決算後）,只作對照，不進模型,source
+bb_sh,6.6,百萬股,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,庫藏股買回上限：股數,視為全數執行（Assumed）；設 0 即還原前版,source
+bb_cap,40.0,¥B,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,庫藏股買回上限：金額,,source
+o9_el,412.7,¥B,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,電子訂單 9M'26,,source;source2
+bl_9,929.4,¥B,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,受注殘（2026-09-30）,,source;source2

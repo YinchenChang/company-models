@@ -147,7 +147,7 @@ scn_table_fix(SEC["drivers"])
 def vda_table():
     """第三輪修正追加：VSMC 建廠折舊假設 [Assumed] 敏感度表（Sens 頁）。"""
     ws = WB["Sens"]
-    t = next(r for r in range(1, ws.max_row + 1) if str(ws.cell(r, 1).value or "").startswith("VSMC 建廠折舊假設"))
+    t = next(r for r in range(1, ws.max_row + 1) if str(ws.cell(r, 1).value or "").startswith("VSMC 折舊與現金毛利率假設"))
     h = t + 1; rows = []; r = h + 1
     while str(ws.cell(r, 1).value or "") and not str(ws.cell(r, 1).value).startswith("讀法"):
         rows.append(r); r += 1

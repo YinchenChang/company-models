@@ -35,16 +35,31 @@
    "anchor_close": 43.810001
   },
   {
-   "sheet": "Comp",
-   "cell": "C5",
+   "sheet": "In",
+   "cell": "E12",
    "kind": "value",
-   "symbol": "NOVT",
-   "anchor": 101.99,
-   "anchor_close": 101.989998
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "B12",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CNY=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H12",
+   "kind": "note",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
   },
   {
    "sheet": "Comp",
-   "cell": "L5",
+   "cell": "C5",
    "kind": "value",
    "symbol": "NOVT",
    "anchor": 101.99,
@@ -59,13 +74,6 @@
   },
   {
    "sheet": "Comp",
-   "cell": "M5",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "NOVT"
-  },
-  {
-   "sheet": "Comp",
    "cell": "C6",
    "kind": "value",
    "symbol": "6861.T",
@@ -74,22 +82,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L6",
-   "kind": "value",
-   "symbol": "6861.T",
-   "anchor": 14025,
-   "anchor_close": 14025.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D6",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6861.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M6",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6861.T"

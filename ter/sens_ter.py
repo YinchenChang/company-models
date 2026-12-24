@@ -15,7 +15,7 @@ _G = lambda s: ";".join(f"g_pt_{x}={s}" for x in "ABC")
 _RM = lambda s: ";".join(f"rm_{y}={s}" for y in (2027, 2028, 2029))
 CASES = [
     ("soc_mk", "SoC 測試機市場 −15%（2027 起）", "m_soc=@lo", None, "測試對 WFE 比回到公司說的 7–9% 區間（市場乘數 0.85；三情境）；只有低案"),
-    ("soc_sh", "泰瑞達 SoC 市占 ±5 個百分點", "s_soc=@lo", "s_soc=@hi", "A、B 情境 FY2027 起市占 −5／＋5 個百分點（C 情境與 Advantest 互補，不變）"),
+    ("soc_sh", "泰瑞達 SoC 市占 ±5 個百分點", "s_soc=@lo", "s_soc=@hi", "三情境 FY2027 起市占 −5／＋5 個百分點"),
     ("mem_sh", "泰瑞達記憶體市占 ±5 個百分點", "s_mem=@lo", "s_mem=@hi", "三情境 FY2027 起"),
     ("inc", "測試事業增量利益率 40%／56%", "t_inc=@lo", "t_inc=@hi", "固定成本重新推導（FY2026 錨點不變；基準由兩點推得）"),
     ("pt", "Product Test 成長 低／高", _G("@lo"), _G("@hi"), "A 4%／12%、B 1%／9%、C −2%／6%（基準 8%／5%／2%）"),

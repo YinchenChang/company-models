@@ -51,6 +51,7 @@ cfg = {
                   "25": {"B": ""}, "26": {"B": "n0"}, "27": {"B": ""}, "28": {"B": ""}}}},
     {"type": "table", "caption": "DCF 彙總（三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": "46-55", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {"51": {c: "n2" for c in "BCD"}, "52": {c: "n2" for c in "BCD"}, "53": {c: "p1" for c in "BCD"}, "54": {c: "n1" for c in "BCD"}, "55": {c: "n2" for c in "BCD"}}}},
     {"type": "table", "caption": "Comparable 主腿（P/S 股權口徑；EV／營收口徑為對照列，不進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": "60-65", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {"64": {c: "n2" for c in "BCD"}, "65": {c: "n2" for c in "BCD"}}}},
+    {"type": "table", "caption": "對照：Zscaler 收購完成後的每股價值（不進加權目標價）", "head": ["項目", "數值", "說明"], "rowgen": {"sheet": "Val", "rows": "70-78", "cols": ["A", "B", "E"], "fmts": ["", "n0", ""], "row_fmt": {"70": {"B": "n1"}, "75": {"B": "n2"}, "76": {"B": "sp1"}, "77": {"B": "n2"}, "78": {"B": "sp1"}}}},
     {"type": "table", "caption": "DCF 讀數並列：股票薪酬加回（只作對照，不進加權目標價）", "head": ["項目", "US$"], "rowgen": {"sheet": "Recon", "rows": "38-40", "cols": ["A", "B"], "fmts": ["", "n2"]}},
     {"type": "note", "parts": ["@Recon!A41"]},
     {"type": "table", "caption": "各情境加權目標價（DCF 與 Comparable 各依權重；情境 A／B／C）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": "67-67", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"]}},

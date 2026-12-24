@@ -1,6 +1,9 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 vpg_28,1.0,x,Assumed,0.85,1.2,Rubin Ultra（Kyber）每櫃價格與每 GW 架數：未找到,,每 GW ODM 整櫃價值 2028 ÷ 2027（Rubin Ultra）,"每 GW 價值 GB300 約 27.1B → VR200 約 27.4B（4.0 × 6,764 vs 6.75 × 4,052）：換世代時每 GW 大致持平",
 vpg_29,1.0,x,Assumed,0.85,1.2,同上,,每 GW ODM 整櫃價值 2029 ÷ 2027,—,
+rel_27,1.27,x,Interested-party,1.0,1.36,對齊公司指引，不是獨立推導：公司 11 月 11 日法說稱 2027 年 AI 伺服器營收高雙位數年增（只計入已談成的客供）https://statementdog.com/news/18042 ；取基準使情境 B 的 AI 伺服器年增約 50%,,廣達 AI 伺服器有效份額 2027 ÷ 2026（相對值）,低＝份額不變（AI 年增約 18%，等於 2027 年營收只比第四季年化略高）；高＝AI 年增約 61%（伺服器占營收 90% 上限推得）,
+rel_28,1.1,x,Assumed,0.95,1.21,公司未給 2028 年指引；假設 2027 年增幅約一半回吐（鴻海、緯創產能開出後分單）,,廣達份額 2028 ÷ 2026,低＝增幅全部回吐並再流失；高＝2027 年高值約六成保留,
+rel_29,1.0,x,Assumed,0.9,1.14,公司未給 2029 年指引；假設回到 2026 年份額,,廣達份額 2029 ÷ 2026,低＝同先前上游預設值；高＝保留約四成增幅,
 cs_27,0.1,%,Assumed,0.0,0.25,https://blog.fugle.tw/post/earnings-call-2382-2026-08-13：3Q26 起部分高價關鍵料件改客供，GPU 與 ASIC 客戶都有；比重仍低（公司）,,客供比例 2027（AI 毛額價值中改為客戶供料、不計營收的比例）,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/quanta-computer-2382-tt-20260813en.pdf：2H26 客供比重小，營益率持平 1H26,source;source2
 cs_28,0.2,%,Assumed,0.0,0.4,同上；公司與客戶協商轉換以提高利潤率（Taipei Times 2026-05-15）,,客供比例 2028,—,
 cs_29,0.25,%,Assumed,0.0,0.5,同上,,客供比例 2029,—,
@@ -15,7 +18,7 @@ nbsh_26,0.11,%,Interested-party,0.1,0.13,凱基：2026F 11%、1H26 13%；公司�
 g_nai28,0.02,%,Assumed,-0.05,0.06,同上,,非 AI 營收年增 2028,—,
 g_nai29,0.02,%,Assumed,-0.05,0.06,同上,,非 AI 營收年增 2029,—,
 d_ai,-0.02,pt,Assumed,-0.035,-0.005,公司：高價 AI 機櫃稀釋毛利率；FY2025 6.98% → 1H26 4.92%（AI 占比上升）,,AI 伺服器毛利率（毛額基礎）減其他營收毛利率,部門別毛利率未揭露：未找到,
-vrd,-0.003,pt,Assumed,-0.006,0.0,凱基 2026-08-13（網址見 Sources）：VR 每櫃價格較高，毛利金額增加、毛利率可能被稀釋；凱基毛利率 2026F 4.9% → 2027F 4.7%,,VR 世代起 AI 毛利率（毛額基礎）變動（FY2027 起）,每櫃加工費與每櫃價格不同比例上升：未找到量化,
+vrd,-0.006,pt,Interested-party,-0.009,-0.003,公司 11 月法說：未來幾季利潤率走勢與近期類似（https://statementdog.com/news/18042）；取 −0.6 個百分點使 2027 年營業利益率約 2.9%，與第三季相同（對齊公司說法，不是獨立推導）,,VR 世代起 AI 毛利率（毛額基礎）變動（FY2027 起）,凱基 2026-08-13：毛利率 2026F 4.9% → 2027F 4.7%；前版 −0.3 個百分點會讓 2027 年營業利益率升到約 3.1%,
 q3_rev,1115.544521,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計）https://mops.twse.com.tw/mops/#/web/t164sb04 （2026-11-15 讀取；[Verified]）：115Q3 營業收入合計 1,115,544,521 千元",,3Q26 營收（財報單季）,"v0.4.8 為月營收合計 1,115.5（https://statementdog.com/news/17848）",source;source2
 q3_gp,53.02438,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計）https://mops.twse.com.tw/mops/#/web/t164sb04 （2026-11-15 讀取；[Verified]）：營業毛利淨額 53,024,380 千元（毛利率 4.75%）",,3Q26 毛利（財報單季）,—,source
 q3_oi,32.203723,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計）https://mops.twse.com.tw/mops/#/web/t164sb04 （2026-11-15 讀取；[Verified]）：營業利益 32,203,723 千元（營業費用 20,820,657）",,3Q26 營業利益（財報單季）,—,source
@@ -25,9 +28,9 @@ ytd_gp,143.800264,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合�
 ytd_oi,89.471802,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計）https://mops.twse.com.tw/mops/#/web/t164sb04 （2026-11-15 讀取；[Verified]）：1–9 月營業利益 89,471,802 千元",,1–3Q26 累計營業利益（財報）,v0.4.8 1H26 營業利益 57.3（公司 573 億）,source
 ytd_ni,78.265833,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計）https://mops.twse.com.tw/mops/#/web/t164sb04 （2026-11-15 讀取；[Verified]）：1–9 月母公司業主淨利 78,265,833 千元",,1–3Q26 累計歸屬母公司淨利（財報）,v0.4.8 1H26 49.84,source
 ytd_eps,20.03,NT$,Verified,,,公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計）https://mops.twse.com.tw/mops/#/web/t164sb04 （2026-11-15 讀取；[Verified]）：1–9 月基本每股盈餘 20.03 元（3Q26 單季 7.08；稀釋 19.12）,,1–3Q26 累計基本 EPS（財報）,1–3Q 加權股數＝ytd_ni ÷ ytd_eps（Q 頁 1H26、3Q26 EPS 換算用）,source
-q4g,-0.07,%,Interested-party,-0.15,0.05,https://statementdog.com/news/17848：法人估全年接近 4 兆（4Q 約 1.04 兆，季減約 7%）,,4Q26 營收季增（對 3Q26 財報營收）,公司：GB300 為 4Q 主要動能、VR 4Q 小量；9 月月減 23%（出貨時點）,source
-q_gm,0.05,%,Interested-party,0.047,0.053,https://blog.fugle.tw/post/earnings-call-2382-2026-08-13：全年利潤率維持 1H26 水準；2Q26 5.02%（公司）；3Q26 4.75%（MOPS）,,4Q26 毛利率,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/quanta-computer-2382-tt-20260813en.pdf：2026F 4.9%,source;source2
-q_opx,0.0175,%,Assumed,0.0165,0.019,2Q26 1.72%（新低）、1H26 1.81%（公司）；3Q26 1.87%（MOPS）,,4Q26 營業費用 ÷ 營收,—,
+q4g,-0.027,%,Derived,-0.05,0.01,https://statementdog.com/news/17848：法人估全年接近 4 兆（4Q 約 1.04 兆，季減約 7%）,,4Q26 營收季增（對 3Q26 財報營收）,"低＝12 月約 3,360 億（季底拉貨遞延）；高＝12 月約 4,030 億。公司法說：第四季 AI 伺服器營收季增",source
+q_gm,0.0465,%,Interested-party,0.045,0.048,https://blog.fugle.tw/post/earnings-call-2382-2026-08-13：全年利潤率維持 1H26 水準；2Q26 5.02%（公司）；3Q26 4.75%（MOPS）,,4Q26 毛利率,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/quanta-computer-2382-tt-20260813en.pdf：2026F 4.9%,source;source2
+q_opx,0.0176,%,Assumed,0.0165,0.019,公司 11 月法說：第四季營業利益率目標持平第三季（2.89%），由毛利率 4.65% 倒推費用率（https://statementdog.com/news/18042）,,4Q26 營業費用 ÷ 營收,2Q26 1.72%、3Q26 1.87%,
 q_nio,0.87,%,Derived,0.84,0.89,1H26 49.84 ÷ 57.3＝0.870；3Q26 28.42 ÷ 32.20＝0.883（MOPS）；FY2025 74.98 ÷ 87.5＝0.857（公司）,,4Q26 淨利 ÷ 營業利益,業外收益與稅前利益：未找到（公開摘要未列）,
 q_sh,=sh_v,十億股,Derived,,,＝評價用股數 sh_v（2026-09-30 流通股數 4.0995，含 2026-08 GDR 現金增資 245 百萬股；MOPS）,,股數（十億股；4Q26 EPS 換算、FY2027 起基數）,v0.4.8 為 1H26 淨利 49.84 ÷ EPS 12.93＝3.855（GDR 前）；1–3Q 加權 78.266 ÷ 20.03＝3.907；FY2025 3.855,
 q_shw,=ytd_ni/ytd_eps,十億股,Derived,,,1–3Q26 淨利 ÷ 基本 EPS 20.03（MOPS）,,1–3Q26 累計加權股數（參考；Q 頁各期改用淨利 ÷ 揭露 EPS）,3Q26 單季 28.422 ÷ 7.08＝4.014,

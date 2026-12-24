@@ -23,7 +23,7 @@ SW = os.path.join(ROOT, "software_ai")
 sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))   # 公司檔案解析程式沿用 AI 算力地圖的 profiles_md.py（唯讀引用，不複製）
 from profiles_md import load_all  # noqa: E402
 BUILT = "2026-12-25"          # 頁首日期集中在此維護
-VERSION = "v0.2.2"
+VERSION = "v0.2.3"
 
 RATING_BANDS = [   # 個股模型原則第 24 條（各模型 Val 頁同文）；這是規則常數，不是模型輸出
     {"name": "強力買進", "rule": "加權目標價上檔空間 > +50%"},

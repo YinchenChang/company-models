@@ -21,10 +21,10 @@ def apply(wb, G):
         T("。總資本支出 FY2026 "), tx(f"PL!D{PB['cx']}", "0.0"), T("、FY2029 "), tx(f"PL!G{PB['cx']}", "0.0"), T(" 十億美元（占營收 "), tx(f"PL!D{PB['cxs']}", "0%"), T(" → "), tx(f"PL!G{PB['cxs']}", "0%"),
         T("），公司口徑未扣政府補助與夥伴挹注。"))
     RD.cell(r0 + 2, 1).value = _F(
-        T("重點觀察 3：AI 與 CPU 成長有限且已被反映。DCAI 營收 FY2026 "), tx(f"PL!D{PB['dcr']}", "0.0"), T(" → FY2029 "), tx(f"PL!G{PB['dcr']}", "0.0"), T(" 十億美元（情境 B；AI 相關 "), tx(f"PL!G{PB['dai']}", "0.0"),
+        T("重點觀察 3：伺服器 CPU 缺貨帶動的成長已放進模型，仍撐不起現價。DCAI 營收 FY2026 "), tx(f"PL!D{PB['dcr']}", "0.0"), T(" → FY2029 "), tx(f"PL!G{PB['dcr']}", "0.0"), T(" 十億美元（情境 B；AI 相關 "), tx(f"PL!G{PB['dai']}", "0.0"),
         T("）；DCAI 中 AI 相關營收 ±30% 使目標價 "), tx(f"Sens!J{SR[('ai_adj', 'lo')]}", SP), T("／"), tx(f"Sens!J{SR[('ai_adj', 'hi')]}", SP),
         T("，DCAI 營業利益率 ±3 個百分點 "), tx(f"Sens!J{SR[('dcm_adj', 'lo')]}", SP), T("／"), tx(f"Sens!J{SR[('dcm_adj', 'hi')]}", SP),
-        T("；CCPG（客戶端）FY2029 營收 "), tx(f"PL!G{PB['ccg']}", "0.0"), T(" 十億美元，年增僅 1–2%。"))
+        T("；CCPG（客戶端）FY2029 營收 "), tx(f"PL!G{PB['ccg']}", "0.0"), T(" 十億美元；公司預期 2027 年個人電腦出貨再減約一成，基準 2027 年營收減 12%、之後年增 1–2%。"))
     apply2(wb, G)
 
 
@@ -55,7 +55,7 @@ def apply2(wb, G):
         T("Foundry 虧損能收斂多快？答：緩慢，而且是假設。FY2026 Foundry 營業利益率 "), tx(f"PL!D{PB['fm']}", "0%"), T("，FY2029 情境 A／B／C 為 "), tx(f"PL!G{PA['fm']}", "0%"), T("／"), tx(f"PL!G{PB['fm']}", "0%"), T("／"), tx(f"PL!G{PC['fm']}", "0%"),
         T("；外部代工營收 FY2029 為 "), tx(f"PL!G{PA['ext']}", "0.0"), T("／"), tx(f"PL!G{PB['ext']}", "0.0"), T("／"), tx(f"PL!G{PC['ext']}", "0.0"), T(" 十億美元。基準情境到 FY2029 仍虧損 "), tx(f"-PL!G{PB['fndoi']}", "0.0"), T(" 十億美元。")); r += 1
     RD.cell(r, 1).value = _F(
-        T("Intel Products 能撐多少？答：獲利夠付利息但不夠付 Foundry。FY2026 CCPG 與 DCAI 營業利益合計 "), tx(f"PL!D{PB['ccoi']}+PL!D{PB['dcoi']}", "0.0"), T(" 十億美元，FY2029 情境 B 為 "), tx(f"PL!G{PB['ccoi']}+PL!G{PB['dcoi']}", "0.0"),
+        T("Intel Products 能撐多少？答：夠付 Foundry 虧損與總部費用，但再扣掉資本支出，剩下的自由現金流很薄。FY2026 CCPG 與 DCAI 營業利益合計 "), tx(f"PL!D{PB['ccoi']}+PL!D{PB['dcoi']}", "0.0"), T(" 十億美元，FY2029 情境 B 為 "), tx(f"PL!G{PB['ccoi']}+PL!G{PB['dcoi']}", "0.0"),
         T("；同期 Foundry 虧損 "), tx(f"-PL!G{PB['fndoi']}", "0.0"), T("、Corporate 未分攤費用 "), tx(f"-PL!G{PB['cu']}", "0.0"), T(" 十億美元，資本支出 "), tx(f"PL!G{PB['cx']}", "0.0"), T(" 十億美元。")); r += 1
     RD.cell(r, 1).value = _F(
         T("每股值多少？答：加權目標價 "), tx(tp, "#,##0.0"), T(" 美元（DCF "), tx(dcf, "#,##0.0"), T("、Comparable 相對倍數調整後 "), tx(cadj, "#,##0.0"), T("，權重各半），比現價 "), tx("px", "#,##0.0"), T(" 美元"),

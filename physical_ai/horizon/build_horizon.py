@@ -1,4 +1,4 @@
-# 地平線 Horizon Robotics（9660.HK）個股模型 v0.1 — AI實體應用 Project（線 2 智慧車：ADAS／自駕晶片與方案）
+# 地平線 Horizon Robotics（9660.HK）個股模型 v0.2 — AI實體應用 Project（線 2 智慧車：ADAS／自駕晶片與方案）
 # 用法：python3 physical_ai/horizon/build_horizon.py          → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/horizon/build_horizon.py --quick  → 沿用既有 sens.json 重建成品（不重跑敏感度）
 # 會計年度＝曆年（12 月決算，IFRS）。金額：十億人民幣（RMB bn）；出貨：百萬套；股數：百萬股；EPS：人民幣；股價、目標價：港元。
@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261123"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_地平線個股模型_{VER}.xlsx"
 LINE_X = os.path.join(ROOT, "physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx")
 LINE_R = "physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx"
@@ -39,6 +39,7 @@ ETN = "經濟通 etnet 9660 基本資料（2026-11 讀取）https://content.etne
 SA_HZ = "stockanalysis.com 9660 statistics（2026-10-02 收盤頁）https://stockanalysis.com/quote/hkg/9660/statistics/"
 SA_IS = "stockanalysis.com 9660 income statement（讀取 2026-11-23）https://stockanalysis.com/quote/hkg/9660/financials/income-statement/"
 SA_MB = "stockanalysis.com MBLY statistics（2026-10-26 頁）https://stockanalysis.com/stocks/mbly/statistics/"
+TEC = "新浪財經（2026-12-21，轉述地平線技術生態大會與 2026 中報）https://finance.sina.com.cn/roll/2026-12-21/doc-inkewuyp7603890.shtml"
 SA_AM = "stockanalysis.com AMBA statistics（2026-10-23 頁）https://stockanalysis.com/stocks/amba/statistics/"
 SA_HS = "stockanalysis.com HSAI statistics（2026-11-20 收盤頁）https://stockanalysis.com/stocks/hsai/statistics/"
 SA_RS = "stockanalysis.com 2498 statistics（2026-10-23 頁）https://stockanalysis.com/quote/hkg/2498/statistics/"
@@ -99,7 +100,7 @@ inp("h1_cityn", "中國城區 NOA（含選裝、預埋）新車 H1'26", "百萬�
 inp("h1_retail", "中國乘用車國內零售 H1'26", "百萬台", None, 8.61, None, "Interested-party", "新浪汽車 2026-08-26：H1 城市 NOA 162 萬／861 萬（線模型 追蹤指標!F8 轉述）", "分母 861 萬", MED)
 
 sec("B. FY2026 錨點：下半年相對上半年（公司無數字指引；Assumed）")
-inp("k2_p", "產品方案 H2 ÷ H1（FY2026）", "x", 0.90, 1.05, 1.20, "Assumed", "H2'25 ÷ H1'25＝(1,622.3 − 806.6) ÷ 806.6＝1.01（" + AR25 + "、" + IR26 + "，Derived 參照）", "中國乘用車 1–10 月零售 −22.3%（線模型追蹤指標）；華興：全年 HSD 距年初 30 萬套預期仍有差距")
+inp("k2_p", "產品方案 H2 ÷ H1（FY2026）", "x", 1.05, 1.20, 1.35, "Assumed", "公司稱 2026 年交付超過 500 萬顆，下半年約為上半年 1.25 倍，均價略降，取 1.20（v0.1 為 1.05）；H2'25 ÷ H1'25＝(1,622.3 − 806.6) ÷ 806.6＝1.01（" + AR25 + "、" + IR26 + "，Derived 參照）", "中國乘用車 1–10 月零售 −22.3%（線模型追蹤指標）；華興：全年 HSD 距年初 30 萬套預期仍有差距")
 inp("k2_l", "授權及服務 H2 ÷ H1（FY2026）", "x", 1.10, 1.35, 1.62, "Assumed", "H2'25 ÷ H1'25＝(1,934.9 − 739.5) ÷ 739.5＝1.62（Derived 參照；授權認列集中下半年）", "低 1.10：授權費隨新車型定點時點波動")
 inp("k2_x", "營業費用 H2 ÷ H1（FY2026）", "x", 1.00, 1.10, 1.25, "Assumed", "FY2025 研發 5,153.7 含 D-Robotics，H2／H1 無同口徑拆分（未取得）", "")
 inp("cont25", "FY2025 車載營收（持續經營口徑：產品方案＋授權及服務）", "RMB bn", None, "=1.622274+1.934913", None, "Derived", AR25 + "：產品方案 1,622,274＋授權及服務 1,934,913", "非車載 201,081 隨 D-Robotics 轉停業單位；FY2026 年增率以此為基期")
@@ -112,7 +113,7 @@ for s, v, lo, hi, note in (("A", 0.32, None, None, "樂觀：份額由 17.9%（2
     inp(f"s_city30_{s}", f"情境 {s}：地平線城區 NOA 份額 2030（2026→2030 線性，之後持平）", "%", lo, v, hi, "Assumed", note, "區間見情境 A／B／C 三列（A 32%、C 15%）" if s == "B" else "")
 for s, v, lo, hi in (("A", 0.01, None, None), ("B", 0.0, -0.02, 0.01), ("C", -0.02, None, None)):
     inp(f"d_soth_{s}", f"情境 {s}：其他 ADAS（非城區 NOA 新車）份額每年變化 FY2027 起", "pt/年", lo, v, hi, "Assumed",
-        CNF + "：國產品牌 ADAS 份額首次突破 50%（2026H1）", "基期份額＝H1'26 出貨推得（s_oth26）；含出口與海外車型，口徑為「相當於中國非城區 NOA 新車」")
+        CNF + "：國產品牌 ADAS 份額首次突破 50%（2026H1）", "基期份額＝FY2026 全年出貨推得；含出口與海外車型，口徑為「相當於中國非城區 NOA 新車」")
 inp("p_oth", "其他 ADAS 每套產品方案營收 2026（J2／J3／J6E/M 入門）", "RMB/套", 150, 200, 260, "Assumed", HXS + "：公司稱 2026 年晶片均價 40–50 美元，低階 20–30、中階 90 以上、高階約 500（Interested-party）", "產品方案含晶片＋參考硬體；入門款以 25–35 美元×匯率估；城區 NOA 每套營收由產品方案總額減去本項校準（Derived）")
 for s, v, lo, hi in (("A", 0.10, None, None), ("B", 0.05, 0.0, 0.10), ("C", 0.0, None, None)):
     inp(f"mix_{s}", f"情境 {s}：城區 NOA 每套營收的組合上移（J6P／HSD、J7）每年", "%/年", lo, v, hi, "Assumed",
@@ -127,8 +128,8 @@ for s, v, lo, hi in (("A", 0.12, None, None), ("B", 0.08, 0.04, 0.12), ("C", 0.0
     inp(f"g_lslt_{s}", f"情境 {s}：其他授權及服務年增 FY2031–FY2032", "%/年", lo, v, hi, "Assumed", "長期收斂", "")
 
 sec("D. 毛利率與費用")
-for s, v, lo, hi in (("A", 0.40, None, None), ("B", 0.36, 0.30, 0.42), ("C", 0.30, None, None)):
-    inp(f"gm_p_{s}", f"情境 {s}：產品方案毛利率 FY2028 起（FY2026 H1 實績線性到 FY2028）", "%", lo, v, hi, "Assumed", "H1'26 36.2%、H1'25 約 44%（年減 8pt，" + CXG + "）", "C：中高階晶片價格戰；A：J6P／J7 高階占比")
+for s, v, lo, hi in (("A", 0.50, None, None), ("B", 0.44, 0.36, 0.50), ("C", 0.36, None, None)):
+    inp(f"gm_p_{s}", f"情境 {s}：產品方案毛利率 FY2028 起（FY2026 H1 實績線性到 FY2028）", "%", lo, v, hi, "Assumed", "H1'26 帳面 36.2%，剔除一次性捆綁影響為 48.1%（" + TEC + "）；H1'25 約 44%（" + CXG + "）", "基準取 H1'25 的 44%，低於剔除一次性後的 48.1%，為降價競爭留餘地；v0.1 為 36%（直接沿用含一次性的帳面值）。C：中高階晶片價格戰；A：J6P／J7 高階占比")
 inp("gm_l", "授權及服務毛利率", "%", 0.85, "=1-(h1_cogs-h1_p*(1-gm_p_h1))/h1_l", 0.93, "Derived", "＝1 −（營業成本 − 產品方案 ×(1 − 36.2%)）÷ 授權及服務＝90.4%（與財新轉述一致）", "低／高 Assumed")
 inp("g_rnd27", "研發費用年增 FY2027", "%", 0.0, 0.05, 0.12, "Assumed", "H1'26 +21.9%（" + IR26 + "，Derived）；創辦人目標約 2028 年損益兩平（" + CXG + "，Interested-party）", "研發費用全期三情境相同（不隨營收情境分化：研發是爭奪份額的成本）")
 inp("g_rndlt", "研發費用年增 FY2028 起", "%/年", -0.02, 0.03, 0.07, "Assumed", "同上", "")
@@ -185,9 +186,17 @@ PEERS = [("ev_mbly", "Mobileye MBLY（ADAS 晶片＋方案）", "=(850.19*4.57-1
          ("ev_rs", "速騰聚創 2498.HK（光達；TTM 營收，資料商無前瞻）", "=(471.24*13.32-2300)/2510", SA_RS + "：股數 471.24M、淨現金 2.30B、TTM 營收 2.51B（港元）；2026-11-20 收盤 13.32；分母為 TTM，非 NTM")]
 for k, lab, f, src in PEERS:
     inp(k, f"EV／營收：{lab}", "x", None, f, None, "Derived", src, "會計口徑：MBLY、AMBA 美國 GAAP；禾賽、速騰 IFRS（中國公司）；EV 含租賃與否依資料商（未逐家核對）", "")
-inp("ev_med", "同業 EV／營收中位數（4 家；少於 8 家不做迴歸）", "x", "=MIN(ev_mbly,ev_amba,ev_hsai,ev_rs)", "=MEDIAN(ev_mbly,ev_amba,ev_hsai,ev_rs)", "=MAX(ev_mbly,ev_amba,ev_hsai,ev_rs)", "Derived", "黑芝麻智能 2533.HK 不在收盤檔（報價日未取得），未列", "同業以硬體為主，毛利率低於地平線（授權占營收過半），倍數可能偏低：不調整（rel_k＝1.00）；敏感度低＝4 家最低、高＝4 家最高（Ambarella，唯一無晶圓廠視覺晶片同業）")
+inp("ev_med", "同業 EV／營收中位數（4 家；少於 8 家不做迴歸）", "x", None, "=MEDIAN(ev_mbly,ev_amba,ev_hsai,ev_rs)", None, "Derived", "黑芝麻智能 2533.HK 不在收盤檔（報價日未取得），未列", "同業以硬體為主，毛利率低於地平線（授權占營收過半），倍數可能偏低；v0.2 起只作對照（cmp_gp＝0 時才用），改用 EV／毛利")
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "HKD", None, 8.14, None, "Interested-party", SA_HZ + "：18 位分析師平均 8.14、共識 Strong Buy（2026-10-02 頁）", "個別：高盛 13.12（09-09）、華興 5.80（09-25）、國泰海通 5.18（07-03）、滙豐 10.7（07-28）", BRK)
 inp("cons_rev26", "國泰海通 FY2026 營收預測（只作對照，不進模型）", "RMB bn", None, 6.2, None, "Interested-party", GTJ + "：2026／2027／2028 營收 62／88／127 億元", "2026-07 財報前，只作歷史對照；滙豐 07-28 將 2026–28 營收預測下修 22%／26%／30%（" + HSB + "）", BRK)
+inp("u_fy26", "征程系列出貨 FY2026 全年", "百萬套", 4.7, 5.0, 5.3, "Interested-party", TEC + "：執行長稱 2026 年交付超過 500 萬顆（12 月）", "隱含下半年 278 萬、為上半年 221.8 萬的 1.25 倍；公司說的是「顆」，與中報的「套」口徑可能略有差異。低／高為 Assumed", CO)
+inp("gmv_mbly", "同業毛利率：Mobileye（調整後，2026 年前三季）", "%", None, "=1017/1558", None, "Verified", "physical_ai/mobileye 模型 In 頁：調整後毛利 1,017 ÷ 營收 1,558 百萬美元", "不含併購無形資產攤銷")
+inp("gmv_amba", "同業毛利率：Ambarella（Non-GAAP）", "%", 0.57, 0.60, 0.62, "Assumed", "公司長期 Non-GAAP 毛利率區間約 59–62%，本輪未逐季回查", "")
+inp("gmv_hsai", "同業毛利率：禾賽（FY2026）", "%", None, 0.402, None, "Derived", "physical_ai/hesai 模型：FY2026 毛利率 40.2%", "")
+inp("gmv_rs", "同業毛利率：速騰聚創（FY2026）", "%", None, 0.22, None, "Derived", "physical_ai/robosense 模型：FY2026 毛利率 22.0%", "")
+inp("egp_med", "同業 EV／毛利中位數（4 家；進 Comparable）", "x", "=ev_mbly/gmv_mbly", "=MEDIAN(ev_mbly/gmv_mbly,ev_amba/gmv_amba,ev_hsai/gmv_hsai,ev_rs/gmv_rs)", "=ev_rs/gmv_rs", "Derived", "各家 EV／營收 ÷ 毛利率", "同業以硬體為主、毛利率 22–65%，地平線因授權占營收過半約 70%；用毛利當分母，才不會把高毛利的授權收入當成硬體評價。低＝Mobileye（業務最接近）、高＝速騰")
+inp("cmp_gp", "Comparable 的分母（1＝毛利；0＝營收，v0.1 的做法）", "x", 0, 1, None, "Assumed", "見 egp_med 說明", "")
+
 
 
 def build(path, ov=None, sens=None, rev=None, bid="未建置"):
@@ -376,7 +385,7 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
                 else: w("pen", f"=(ln_pen{y-1}_{s}+ln_pen{y+1}_{s})/2")
             w("cityc", f"={cell('retail')}*{cell('pen')}"); w("othc", f"={cell('retail')}-{cell('cityc')}")
             if y == 2026:
-                w("scity", "=s_city26"); w("soth", "=(h1_units-s_city26*h1_cityn)/(h1_retail-h1_cityn)")
+                w("scity", "=s_city26"); w("soth", f"=(u_fy26-s_city26*{cell('cityc')})/{cell('othc')}")
             else:
                 w("scity", f"=s_city26+(s_city30_{s}-s_city26)*MIN({n},4)/4")
                 w("soth", f"=MAX(0,{prev('soth')}+d_soth_{s})")
@@ -438,7 +447,7 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
             else:
                 w("nc", f"={prev('nc')}+{cell('fcfad')}+{cell('fin')}*(1-tax_w)")
         P.cell(R["retail"], 2, "FY2026＝線模型 2026 城市 NOA 新車 ÷ 滲透率；之後 ×(1＋線模型銷量年增)")
-        P.cell(R["soth"], 2, "FY2026＝(H1 出貨 − 份額 × H1 城區 NOA 新車) ÷ (H1 零售 − H1 城區 NOA 新車)")
+        P.cell(R["soth"], 2, "FY2026＝(全年出貨 − 份額 × 城區 NOA 新車) ÷ 其他新車")
         P.cell(R["pcity"], 2, "FY2026 以產品方案總額校準；之後 ×(1＋組合上移)(1 − 線模型降價率)")
         P.cell(R["prod"], 2, "FY2026＝H1 實績 ×(1＋H2÷H1)；之後＝套數 × 每套營收")
         P.cell(R["lic"], 2, "FY2026＝H1 實績 ×(1＋H2÷H1)；之後＝權利金＋其他授權及服務")
@@ -509,7 +518,7 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 目標價（港元）：DCF（權重見 In 頁，基準 50%）＋ EV／營收 Comparable（其餘權重）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
+    V["A1"] = "Val — 目標價（港元）：DCF（權重見 In 頁，基準 50%）＋ EV／毛利 Comparable（其餘權重）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -518,8 +527,8 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
         for j, f in enumerate(fs): V.cell(vr, 2 + j, f)
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}"); V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    comp_f = [f"=MAX(0,ev_med*PL!H{PR[s]['rev']}+PL!G{PR[s]['nc']}+inv_k*(fvtpl_v+inv_v))/sh_v*1000/fx" for s in SC]
-    r_cu = vrow("Comparable（未調整）：同業 EV／營收中位數 × FY2028 營收 ＋ FY2027 年底淨現金與投資", comp_f,
+    comp_f = [f"=MAX(0,IF(cmp_gp=1,egp_med*PL!H{PR[s]['gp']},ev_med*PL!H{PR[s]['rev']})+PL!G{PR[s]['nc']}+inv_k*(fvtpl_v+inv_v))/sh_v*1000/fx" for s in SC]
+    r_cu = vrow("Comparable（未調整）：同業 EV／毛利中位數 × FY2028 毛利 ＋ FY2027 年底淨現金與投資", comp_f,
                 "目標時點（2027-11）的未來 12 個月約為 FY2028；淨現金取 FY2027 年底（含 2027 年燒錢）")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋（1 − DCF 權重）× Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
@@ -529,7 +538,7 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
         V.cell(vr, 1, lab); V.cell(vr, 2, f); V.cell(vr, 6, note); vr += 1; return vr - 1
     r_tp = one("加權目標價（港元）", f"=E{r_tps}"); dn("tp", f"Val!$B${r_tp}")
     r_dcft = one("DCF 目標價（情境加權，港元）", f"=E{r_dcf}")
-    r_cmpt = one("Comparable 目標價（情境加權，進加權；EV／營收，港元）", f"=E{r_ca}")
+    r_cmpt = one("Comparable 目標價（情境加權，進加權；EV／毛利，港元）", f"=E{r_ca}")
     r_px = one("現價（In 頁 px，港元）", "=px")
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
@@ -566,7 +575,7 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "0.00"
     for rr_ in (r_tp, r_dcft, r_cmpt): V[f"B{rr_}"].number_format = "0.00"
     V.column_dimensions["A"].width = 72; V.column_dimensions["F"].width = 60
-    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
+    VR = dict(px=r_px, tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, pd2=r_pd2, gj=r_gj, beA=r_beA, beC=r_beC, wk=r_wk, evs=r_evs, evr=r_evr, ievs=r_ievs, minc=r_minc, be=r_be)
 
     # ---------------- Recon ----------------
@@ -575,7 +584,7 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
     hdr(RC, 2, ["項目", "模型（情境 B）", "公司或外部", "差", "說明"])
     B_ = PR["B"]
     rc = [("FY2026 營收（RMB bn）", f"=PL!F{B_['rev']}", "=cons_rev26", "國泰海通 2026-07 預測（財報前，只作歷史對照）；滙豐 07-28 已下修 22%"),
-          ("FY2026 征程出貨（百萬套）", f"=PL!F{B_['units']}", "=h1_units*2", "對照：H1 實績 × 2（無公司全年指引）"),
+          ("FY2026 征程出貨（百萬套）", f"=PL!F{B_['units']}", "=h1_units*2", "對照：H1 實績 × 2；模型用執行長 2026-12 所說的全年超過 500 萬顆"),
           ("FY2026 城區 NOA 每套產品方案營收（RMB）÷ 線模型城市 NOA 每車內容（RMB）", f"=PL!F{B_['pcity']}", "=ln_cont26*cny", "隱含地平線占每車智能內容的比例＝B ÷ C（線模型內容含感測與授權，口徑不同，只看量級）"),
           ("FY2030 中國城市 NOA 新車（百萬台）", f"=PL!J{B_['cityc']}", "=ln_cars30/100", "本模型以 2026 零售 × 線模型銷量年增推得，應與線模型一致"),
           ("FY2026 授權及服務中城區 NOA 權利金占比", f"=PL!F{B_['roy']}/PL!F{B_['lic']}", 0, "權利金以線模型每車授權費推得；公司未揭露拆分（未取得）"),
@@ -631,9 +640,9 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"地平線 Horizon Robotics（9660.HK）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-23（財報 2026-08-31 中期業績；股價 2026-11-20）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-23（財報 2026-08-31 中期業績；股價 2026-11-20）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：地平線的股價取決於兩件事——征程晶片在中國城區 NOA 的份額與每套價值能否上移（產品方案），以及高毛利的授權及服務能否持續高成長，讓營業虧損在研發費用仍上升下收斂；營收線＝產品方案（征程套數 × 每套營收）＋授權及服務（城區 NOA 權利金＋其他授權）"
-    RD["A4"] = (f'="在城區 NOA 份額 2030 年情境 B "&TEXT(s_city30_B,"0%")&"、其他授權及服務 FY2028–30 年增 "&TEXT(g_ls28_B,"0%")&"、研發費用 FY2028 起年增 "&TEXT(g_rndlt,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、EV／營收 Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&" 十億人民幣）；投資建議 "&Val!B{r_rec}')
+    RD["A4"] = (f'="在城區 NOA 份額 2030 年情境 B "&TEXT(s_city30_B,"0%")&"、其他授權及服務 FY2028–30 年增 "&TEXT(g_ls28_B,"0%")&"、研發費用 FY2028 起年增 "&TEXT(g_rndlt,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、EV／毛利 Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&" 十億人民幣）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 港元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"。情境 B 營業利益轉正："&Val!B{r_be}&"；最低年末淨現金 "&TEXT(Val!B{r_minc},"0.0")&" 十億人民幣"'
     RD["A6"] = "失效條件（可觀察）：城區 NOA 晶片份額（高工半年報）連兩期下滑；征程半年出貨年增轉負；授權及服務半年年增低於 15%；半年研發費用年增高於 20% 而營收年增低於 25%"
     RD["A7"] = "範圍：只建持續經營（車載）業務；非車載（D-Robotics）2026-03-31 起列停業單位與權益法投資。車用晶片規格與產量屬 AI半導體 權威、本模型只讀；Robotaxi 試營運（2026Q3 目標）未建模。HTML 展示層見 dist/ 同名 .html"
@@ -658,7 +667,7 @@ def recalc_many(srcs, outdir):
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
     d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value,
-             fp=wb["Sens"]["C3"].value)
+             fp=wb["Sens"]["C3"].value, px=V[f"B{VR['px']}"].value, egp=next(x[4].value for x in wb["In"].iter_rows() if x[0].value == "egp_med"))
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -695,8 +704,9 @@ CASES = [("k2_p", "產品方案 H2÷H1（FY2026）"), ("k2_l", "授權及服務 
          ("gm_p_B", "產品方案毛利率（情境 B）"), ("gm_l", "授權及服務毛利率"), ("g_rnd27", "研發費用年增 FY2027"), ("g_rndlt", "研發費用年增 FY2028 起"),
          ("g_sga", "銷售及管理費用年增"), ("oi", "其他收入及利得"), ("assoc27", "權益法投資損益 FY2027"), ("y_cash", "淨現金收益率"), ("tax_w", "有效稅率"),
          ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("sh_rsu", "RSU／選擇權股數"), ("inv_k", "金融資產與投資計入比例"),
-         ("ev_med", "同業 EV／營收倍數"), ("beta", "β"), ("erp", "ERP"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重")]
-SOLVE = [("s_city30_B", 0.0, 1.0, "情境 B 城區 NOA 份額 2030（其他不變，整本重算；情境 A／C 不動）"),
+         ("egp_med", "同業 EV／毛利倍數"), ("cmp_gp", "Comparable 分母改回營收（v0.1 做法）"), ("gmv_amba", "Ambarella 毛利率"), ("u_fy26", "征程出貨 FY2026 全年"), ("beta", "β"), ("erp", "ERP"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重")]
+SOLVE = [("egp_med", 0.5, 30.0, "同業 EV／毛利倍數（其他不變）"),
+         ("s_city30_B", 0.0, 1.0, "情境 B 城區 NOA 份額 2030（其他不變，整本重算；情境 A／C 不動）"),
          ("g_ls28_B", -0.3, 1.2, "情境 B 其他授權及服務年增 FY2028–FY2030（情境 A／C 不動）"),
          ("g_rndlt", -0.4, 0.3, "研發費用年增 FY2028 起（三情境同動）")]
 
@@ -720,7 +730,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks):
 
 港交所主板上市（亞太掛牌）。報表人民幣、股價港元（匯率 CNY=X ÷ HKD=X＝{inv('fx'):.5f} 人民幣／港元）。本 README 的數字由 `build_horizon.py` 從重算後的成品讀出產生，不手寫。
 
-**未做與縮小範圍（高不確定性原則）：** 公司仍虧損、無數字指引，FY2027 起的營收、毛利率、費用全部是 Assumed 路徑（給情境與區間）；DCF 的價值幾乎全來自終值期利潤率，Comparable 以硬體為主的同業 EV／營收，兩法都在證據邊界外。未做：客戶集中度（年報未讀）、FY2023 營收拆分、現金流量表科目（中期公告無現金流量表；折舊、資本支出用資料商與假設）、RSU／選擇權股數（暫值 400 百萬股）、未參與製作者的獨立核對。
+**未做與縮小範圍（高不確定性原則）：** 公司仍虧損、無數字指引，FY2027 起的營收、毛利率、費用全部是 Assumed 路徑（給情境與區間）；DCF 的價值幾乎全來自終值期利潤率，Comparable 用硬體為主同業的 EV／毛利，兩法都在證據邊界外。未做：客戶集中度（年報未讀）、FY2023 營收拆分、現金流量表科目（中期公告無現金流量表；折舊、資本支出用資料商與假設）、RSU／選擇權股數（暫值 400 百萬股）、未參與製作者的獨立核對。
 
 ## 命題
 {RD['A3'].value}
@@ -730,13 +740,13 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks):
 {RD['A5'].value}
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；港元）
-| 情境 | DCF（推到 12 個月後） | EV／營收 Comparable | 情境目標價 | 收支關卡（FY2026–30 FCFF 扣股利，RMB bn） |
+| 情境 | DCF（推到 12 個月後） | EV／毛利 Comparable | 情境目標價 | 收支關卡（FY2026–30 FCFF 扣股利，RMB bn） |
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 港元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）50%＋EV／營收 Comparable 50%（同業 Mobileye、Ambarella、禾賽、速騰中位數 {inv('ev_med'):.2f} 倍 × FY2028 營收）；相對倍數係數 1.00（未調整）。
-- 現行 EV／FY2027 營收（情境 B）{g(f"B{VR['evs']}"):.2f} 倍，為同業中位數的 {g(f"B{VR['evr']}"):.2f} 倍；加權目標價隱含 EV／FY2028 營收 {g(f"B{VR['ievs']}"):.2f} 倍（接近零：情境 B、C 的 DCF 股權價值為負、以零計，加權目標價約等於每股淨現金與投資）。同業以硬體為主（毛利率較低），地平線授權占營收過半，倍數差有部分是商業模式差，不是錯價（判斷題，未調整）。
+- 加權目標價 **{f2(tp)} 港元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（{str(inv("px_date"))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
+- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）50%＋EV／毛利 Comparable 50%（同業 Mobileye、Ambarella、禾賽、速騰EV／毛利中位數 {inv('egp_med'):.2f} 倍 × FY2028 毛利；若改用營收當分母為 {inv('ev_med'):.2f} 倍）；相對倍數係數 1.00（未調整）。
+- 現行 EV／FY2027 營收（情境 B）{g(f"B{VR['evs']}"):.2f} 倍，為同業中位數的 {g(f"B{VR['evr']}"):.2f} 倍；加權目標價隱含 EV／FY2028 營收 {g(f"B{VR['ievs']}"):.2f} 倍（情境 B、C 的 DCF 股權價值為負、以零計）。v0.2 起 Comparable 改用毛利當分母，處理「同業是硬體、地平線一半以上是授權」的差別。
 - 賣方平均目標價 {inv('cons_tp'):.2f} 港元（資料商 18 位、2026-10-02），遠高於本模型：個別賣方以 2030 年獲利倍數折現（高盛 2026-09-09：29 倍 EV／EBITDA，經轉述），公司目標約 2028 年損益兩平（Interested-party）；本模型情境 B 營業利益轉正年度：{g(f"B{VR['be']}")}。
 
 ## 營收線與損益（情境 B，RMB bn）
@@ -789,7 +799,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks):
 - 客戶集中度（比亞迪占比）未取得；比亞迪 250 萬顆的說法出自程式產生稿，未查核、不作依據，只用於尾端 Sens（byd_k）。
 - 中期公告無現金流量表：折舊、資本支出、營業現金流未取得；FY2023 營收拆分、減值、經調整淨虧損未取得（FY2023 用資料商）。
 - 支付 CARIAD 的現金以可轉債募資用途（約 3.989 億美元）代替，公告未列金額。
-- 同業倍數：MBLY、AMBA、速騰的資料商頁面日期為 2026-10 下旬，市值以 2026-11-20 收盤重算，淨現金與前瞻營收沿用頁面值；速騰分母為 TTM；黑芝麻智能不在收盤檔（報價日未取得）；4 家少於 8 家不做迴歸。
+- 同業倍數：MBLY、AMBA、速騰的資料商頁面日期為 2026-10 下旬，市值以最新收盤重算，淨現金與前瞻營收沿用頁面值；速騰分母為 TTM；黑芝麻智能不在收盤檔（報價日未取得）；4 家少於 8 家不做迴歸。
 - 賣方共識逐年營收、EPS 未取得（只有國泰海通 2026-07 的 62／88／127 億元，財報前）。
 
 ## 核對
@@ -801,7 +811,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-23）：初版；現價 {f2(inv('px'))}（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（2026-12-24）：(1) FY2026 出貨改用執行長 12 月說法（超過 500 萬顆），下半年產品方案營收比率 1.05→1.20；(2) 產品方案毛利率剔除一次性捆綁影響，情境 A／B／C 由 40%／36%／30% 改為 50%／44%／36%；(3) 同業比較的分母由營收改為毛利。加權目標價 {f2(tp)}、對 {str(inv("px_date"))[:10]} 收盤 {f2(inv('px'))} 上檔 {pc(up)}、{g(f"B{VR['rec']}")}。
+- v0.1（2026-11-23）：初版。換到 2026-12-23 收盤 3.54 時加權目標價 1.30、上檔 -63.2%、強力放空。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -848,13 +859,13 @@ def main():
         cases = []
         for (m, _), r in zip(specs, res):
             cases.append(dict(m, tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], rt=r["rt"])); print(m["key"], round(r["tp"], 3), r["rt"])
-        up_ = base["alt_tp"] / px0 - 1
+        up_ = base["alt_tp"] / base["px"] - 1
         cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
         up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
         upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)
         revs = []
         for key, lo_, hi_, note in SOLVE:
-            b0 = in_val(key, "base")
+            b0 = base["egp"] if key == "egp_med" else in_val(key, "base")
             for lab, tgt in (("目標價＝現價（上檔 0%）", 0.0), (f"升一級邊界（上檔 {upper:+.0%}）" if upper is not None else None, upper),
                              (f"降一級邊界（上檔 {lower:+.0%}）" if lower is not None else None, lower)):
                 if lab is None: continue
@@ -863,7 +874,7 @@ def main():
                 if fa * fb > 0:
                     x = f"區間 {lo_:+.0%}～{hi_:+.0%} 內無解"
                 else:
-                    for _ in range(10):
+                    for _ in range(8):
                         m_ = (a + b) / 2; fm = f(m_)
                         if fa * fm <= 0: b, fb = m_, fm
                         else: a, fa = m_, fm

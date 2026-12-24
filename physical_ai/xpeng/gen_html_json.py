@@ -42,7 +42,7 @@ VL = dict(dcfr="DCF 情境價值推到 12 個月後（港元）", cu="Comparable
           lq="期間流動性：情境 B 最低年末淨現金（2026-12 至 FY2030，百萬人民幣；不含新增舉債）", dist="距最近級距邊界（百分點）", bnd="翻轉目標價：升一級／降一級（港元）",
           a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻", a3="上檔三段歸因：相對倍數調整貢獻", pd2="期間：持有（股價日 → 目標價時點，年）", wk="WACC／ke／g／RONIC",
           evs="現行 EV ÷ 近四季營收：小鵬汽車", evm="同業 EV ÷ 近四季營收中位數（4 家）", rel="現行相對倍數（小鵬汽車 ÷ 同業中位數）",
-          sg1="子群中位數（純展示）：中國車廠（比亞迪、理想）", sg2="子群中位數（純展示）：智慧車敘事（小米、Tesla）",
+          sg1="對照（不進估值）：理想汽車", sg2="對照（不進估值）：智慧車敘事中位數（小米、Tesla）",
           ipe="隱含 EV ÷ FY2027 營收（加權目標價，情境 B 營收）", pe="隱含 P/E：加權目標價 ÷ 情境 B FY2030 EPS（港元換算）",
           cons="市場共識目標價（顯示用；賣方平均，港元；2026-09-29，第三季財報前）", pai="實體 AI 狹義分部（人形機器人）占合併營收：情境 B FY2030",
           pav="人形機器人占加權目標價（近似：情境 B FY2027 人形營收 ÷ 合併營收 × Comparable 權重）")
@@ -119,7 +119,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 港元（DCF ", vv("dcf", "B", "n2"), "、Comparable ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 港元上檔 ", vv("up", "B", "sp1"),
          "，估值評等", vv("rt"), "、投資建議", vv("rec"), "。"],
         ["上檔來源：DCF 貢獻 ", vv("a1", "B", "sp1"), "、Comparable 貢獻 ", vv("a2", "B", "sp1"), "。市場給小鵬的營收倍數 ", vv("evs", "B", "n2"), " 倍，為同業中位數 ", vv("evm", "B", "n2"),
-         " 倍的 ", vv("rel", "B", "n2"), "；中國車廠兩家的中位數只有 ", vv("sg1", "B", "n2"), " 倍。結論承重在這個類比。"],
+         " 倍的 ", vv("rel", "B", "n2"), "；同為重估中的理想現行只有 ", vv("sg1", "B", "n2"), " 倍。結論承重在這個類比。"],
         ["獲利拐點：情境 B 的營業利益 FY2025 ", f"@PL!E{B['op']}|n0", " → FY2026 ", f"@PL!F{B['op']}|n0", " → FY2028 ", f"@PL!H{B['op']}|n0", " → FY2030 ", f"@PL!J{B['op']}|n0", " 百萬人民幣；情境 C 到 FY2032 仍為 ", f"@PL!L{PR['C']['op']}|n0", "。"],
         ["收支：情境 B FY2026–FY2030 自由現金流合計 ", vv("gate", "C", "n0"), " 百萬人民幣，收支關卡", vv("gj"), "；情境 C 合計 ", vv("gate", "D", "n0"), "。"],
         "@README!A6"]},
@@ -152,7 +152,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("evs", "n2"), ("evm", "n2"), ("rel", "n2"), ("sg1", "n2"), ("sg2", "n2"), ("ipe", "n2"), ("pe", "n1"), ("wk", ""), ("pai", "p1"), ("pav", "p2"))]},
     {"type": "table", "collapse": True, "summary": "展開：同業 EV ÷ 近四季營收", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("ev_byd", "ev_li", "ev_xm", "ev_tsla", "ev_med", "ev_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("ev_byd", "ev_geely", "ev_leap", "ev_nio", "ev_med", "ev_li", "ev_xm", "ev_tsla", "ev_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("tp_cons", "n2"))]}]}
 

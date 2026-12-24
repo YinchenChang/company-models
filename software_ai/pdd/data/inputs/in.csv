@@ -12,7 +12,7 @@ cash_like,=@cash_c@+@st_inv@,百萬人民幣,Derived,,,上列兩項相加；受�
 rcash,82197,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,受限制現金（不計入類現金）,,source
 pay_m,111966,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,應付商家款,,source
 m_dep,18895,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,商家保證金,,source
-flt_in,0,旗標,Assumed,,1,"基準比照樣板（應付商家款列營運負債）；高案＝扣除 48,664 百萬",,商家浮存扣減旗標（1＝應付商家款＋商家保證金 − 受限制現金 視為類債，自類現金扣除；0＝視為營運負債）,,
+flt_in,1,旗標,Assumed,0,,"DCF 標準規格第 3a 節（客戶預付款與保證金屬類債務，自現金扣除）；現金與短期投資裡有 48,664 百萬是商家的錢（應付商家款 111,966＋商家保證金 18,895 − 已另列、未計入的受限制現金 82,197）。v0.1 為 0；低案＝視為營運負債、不扣",,商家浮存扣減旗標（1＝應付商家款＋商家保證金 − 受限制現金 視為類債，自類現金扣除；0＝視為營運負債）,,
 cash_hc,1.0,%,Assumed,0.5,1.0,DCF 規格 3a 預設全額（高案＝全額 100%，為上限、與基準同，不另列敏感度案）；公司 2023–2025 年未派息、未回購（20-F），市場可能不給全額價值；無折價實證,,類現金計入比例（現金不分配折價：公司未派息、未回購，資金留在集團）,,
 inv_v,115747,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；同上；公告文字：mainly included time deposits, held-to-maturity debt securities, and available-for-sale debt securities",,其他非流動資產（主要為長期定存、持有至到期與可供出售債券、權益法投資）,,source
 fv_hc,0.95,倍,Assumed,0.85,1.0,多為定存與債券，帳面接近可變現價值；權益法投資金額未拆出,,其他非流動資產估值係數（相對帳面）,,

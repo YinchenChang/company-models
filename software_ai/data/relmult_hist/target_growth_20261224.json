@@ -1,0 +1,17 @@
+{
+ "說明": "目標日口徑的營收年增：2027 年 12 月底往前四季 ÷ 2026 年 12 月底往前四季 − 1。有本庫模型的公司取該模型基準情境（會計年度不同者按日數內插）；沒有模型的同業以歷史庫最近一季往前四季年增代替（model=0），只用來排序。標記 Derived；本公司與同業同一口徑、同一時點。",
+ "讀數日": "2026-12-24",
+ "growth": {
+  "HUBS": {"g": 0.0937, "model": 1}, "CRM": {"g": 0.0781, "model": 1}, "NOW": {"g": 0.1728, "model": 1}, "WDAY": {"g": 0.1043, "model": 1},
+  "ADBE": {"g": 0.0471, "model": 1}, "INTU": {"g": 0.0799, "model": 1}, "TEAM": {"g": 0.1219, "model": 1}, "DDOG": {"g": 0.2207, "model": 1},
+  "SNOW": {"g": 0.2924, "model": 1}, "NET": {"g": 0.4623, "model": 1}, "MDB": {"g": 0.2160, "model": 1}, "CRWD": {"g": 0.2504, "model": 1},
+  "PANW": {"g": 0.2028, "model": 1, "note": "2026 年底往前四季＝12,451＋第二季指引中點 3,540−去年同季 2,594（避免收購 CyberArk 使年度內插失真）"},
+  "FTNT": {"g": 0.1046, "model": 1}, "PLTR": {"g": 0.5951, "model": 1}
+ },
+ "ttm_fix": {
+  "MDB": {"ttm": 2936.2, "q": "2026-10-31", "src": "software_ai/mongodb 模型 LTM（Q3 FY27 新聞稿，2026-12-01）"},
+  "SNOW": {"ttm": 5957.0, "q": "2026-10-31", "src": "5,434.7 − 1,213 ＋ Q3 FY27 合併營收 1,735.4（software_ai/snowflake 研究包）"},
+  "OKTA": {"ttm": 3165.0, "q": "2026-10-31", "src": "3,073 − 742 ＋ Q3 FY27 營收 834（https://stockstofind.com/news/okta-reports-q3-fy2027-revenue-of-834-million-up-12-year-over-year，搜尋結果標題）"},
+  "DOCU": {"ttm": 3433.9, "q": "2026-10-31", "src": "3,355.4 ＋ Q3 FY27 營收 896.9 − 去年同季 818.4（年增 9.6%；https://www.heygotrade.com/en/news/docusign-q3-fiscal-2027-results/，搜尋結果標題）"}
+ }
+}

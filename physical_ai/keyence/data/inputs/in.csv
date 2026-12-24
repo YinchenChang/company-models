@@ -37,10 +37,10 @@ stub_frac,0.5,x,Derived,,,半年 ÷ 一年；上半現金流量表未取得，�
 stub_div,=325*(sh_iss-sh_trs)/1000,¥B,Derived,,,公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：中間配當 325 円（分割前）,,Stub 期支付的股利（FY2026 中間 325 円 × 分割前流通股；2026-12 支付）,,source
 rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 physical_ai/fanuc、harmonic_drive 同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,與現價日相差逾 2 個交易日：逾期（跨模型一致，下次全面改版更新）,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
-crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 Nabtesco v0.1.1 同值）,,日本國家風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 Nabtesco v0.2 同值）,,日本國家風險溢酬,,
 beta,"=MEDIAN(0.67*1.02+0.33,0.67*MEDIAN(1.48,1.14,1.70,0.85,0.83,0.98)+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com statistics 頁：Keyence 5 年 β 1.02（2026-10-23）；同業 6 家 5 年 β 中位數 1.06（Cognex 1.48、Omron 1.14、Novanta 1.70、Hexagon 0.85、SMC 0.83、Fanuc 0.98）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
-ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+ronic_sp,0.0,pt,Assumed,,0.05,DCF 標準規格第 3 節預設：RONIC＝WACC（新投資價值中性）,,RONIC − WACC,高 +5pt；+10pt 另列 Sens。資本需求低的公司用預設值偏保守：FY2023→FY2025 增加的 NOPAT 70.6 ÷ 淨再投資 92.9 ≈ 76%，但只有兩年，不足以支持 2033 年以後永遠維持,
 wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
 fc_da,0.015,%,Derived,0.012,0.018,"FY2025 17.227 ÷ 1,169.289 ＝ 1.5%；FY2024 1.4%（公司 2026年3月期 決算短信〔日本基準〕(連結)（2026-04）https://www.keyence.co.jp/pdf/EarningsRelease_202604_ja.pdf）",,折舊攤銷 ÷ 營收,,source
 fc_cx,0.02,%,Assumed,0.012,0.03,有形固定資產取得：FY2025 28.371（2.4%）、FY2024 14.342（1.4%）、FY2023 12.492（1.3%）,,資本支出 ÷ 營收,補足資料「設備投資額」FY2025 四季合計含無形；FY2026 上半 100 億（公司 2026年度 第2四半期 決算補足資料（2026-10-29）https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf）,source2
@@ -58,3 +58,23 @@ kshr,0.25,%,Assumed,,,未取得（線 6 份額頁 F18「未取得」）,,Keyence
 kshr_lo,0.1,%,Assumed,,,Cognex、Omron、Sick、Basler 等分食,,同上（低端）,只用於實體AI 頁,
 kshr_hi,0.4,%,Assumed,,,感測器（光電、位移）Keyence 一般被視為日本龍頭；全球份額未取得,,同上（高端）,只用於實體AI 頁,
 usdjpy,159.707001,¥/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv；分割調整後）：JPY=X 2026-11-20 收盤 159.707,,美元兌日圓（2026-11-20）,,source
+mcash,1,x,Assumed,,,淨現金與投資占市值約兩成，利息收益率低；用本益比乘利息等於只算到帳面現金的一小部分,,本益比法是否把淨現金分開計（1＝是；0＝v0.1 舊作法，只用本益比 × EPS）,0 案列在 Sens,
+y_nc,0.01,%,Assumed,0.005,0.02,"Keyence 32 × 70% ÷ 3,194 ＝ 0.7%；SMC 22 × 72% ÷ 812 ＝ 2.0%（Derived）；其他同業未取得",,同業淨現金的稅後收益率（把利息從同業 EPS 扣除用）,,
+nc_na,0.0,%,Assumed,-0.1,0.1,淨現金已取得（nc_cgnx、nc_hexa），但頁面是 10 月底、11 月中，給 ±10 個百分點區間,,淨現金 ÷ 市值的調整：報價較舊的同業（Cognex、Hexagon）,,
+nc_omron,=-67.65/985.33,%,Derived,,,stockanalysis.com 統計頁 2026-12-17：現金 171.17、負債 238.82、市值 985.33（十億日圓）,,淨現金 ÷ 市值：omron,,
+nc_novt,=(149.2-829.8)/(101.99*42.709),%,Derived,,,physical_ai/novanta v0.2 In 頁（2026-10-02）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：novt,,
+nc_smc,=(689.169+46.678+76.636)/(55300*0.061566),%,Derived,,,physical_ai/smc In 頁（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：smc,,
+g_smc,=3972/3789.21-1,%,Derived,,,physical_ai/smc v0.2 情境 B FY2027 EPS 對公司 FY2026 財測（本庫模型，非共識）,,FY2026→FY2027 EPS 成長：smc,,
+nc_fanuc,=(787.085+55.401-7.611)/(5047*0.9249),%,Derived,,,physical_ai/fanuc v0.2：現金與有價證券、政策持股、租賃負債（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：fanuc,,
+g_fanuc,=287.83/248.89-1,%,Derived,,,physical_ai/fanuc v0.2 情境 B EPS（本庫模型，非共識）,,FY2026→FY2027 EPS 成長：fanuc,,
+pe_x_cgnx,=pe_cgnx*(1-nc_cgnx-nc_na)/(1-y_nc*pe_cgnx*(nc_cgnx+nc_na)),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：cgnx,原倍數已是前瞻 12 個月口徑,
+pe_x_omron,=pe_omron*(1-nc_omron)/(1-y_nc*pe_omron*nc_omron),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：omron,原倍數已是前瞻 12 個月口徑,
+pe_x_hexa,=pe_hexa*(1-nc_hexa-nc_na)/(1-y_nc*pe_hexa*(nc_hexa+nc_na)),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：hexa,原倍數已是前瞻 12 個月口徑,
+pe_x_novt,=pe_novt*(1-nc_novt)/(1-y_nc*pe_novt*nc_novt),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：novt,原倍數已是前瞻 12 個月口徑,
+pe_x_smc,=pe_smc*(1-nc_smc)/(1+g_smc*t_tgt)/(1-y_nc*pe_smc*nc_smc),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：smc,原倍數分母是本期財測，換成前瞻 12 個月,
+pe_x_fanuc,=pe_fanuc*(1-nc_fanuc)/(1+g_fanuc*t_tgt)/(1-y_nc*pe_fanuc*nc_fanuc),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：fanuc,原倍數分母是本期財測，換成前瞻 12 個月,
+pe_x,"=MEDIAN(pe_x_cgnx,pe_x_omron,pe_x_hexa,pe_x_novt,pe_x_smc,pe_x_fanuc)",x,Derived,,,本列進目標價；pe_med 為未調整對照,,扣淨現金、前瞻 12 個月同業本益比中位數（6 家；進 Comparable）,,
+pe_alt,18.06,x,Derived,,,physical_ai/smc v0.2 In 頁 pe_x（2026-12-23 收盤）,,對照：改用 SMC 模型的同業組中位數（只進 Sens）,只作對照；不進目標價,
+roic_own,=h_op_25*(1-tax_r)/(h_rec_25+h_inv_25-h_ap_25),%,Derived,,,分母只有營運資金，有形固定資產餘額未取得，所以偏高；近三年資本支出合計只有 55，只作粗估,,自家報酬率（FY2025 NOPAT ÷ 營運資金）,只作對照，不進模型,
+nc_cgnx,=331.89/9450,%,Interested-party,,,"stockanalysis.com 統計頁 2026-10-31：淨現金 331.89、市值 9,450（百萬美元；與倍數同一頁同一日）https://stockanalysis.com/stocks/cgnx/statistics/",,淨現金 ÷ 市值：cgnx,,
+nc_hexa,=-5/289.51,%,Interested-party,,,stockanalysis.com 統計頁 2026-11-14：淨負債 5.00、市值 289.51（十億瑞典克朗；與倍數同一頁同一日，收盤 107.85）https://stockanalysis.com/quote/sto/HEXA.B/statistics,,淨現金 ÷ 市值：hexa,,

@@ -17,7 +17,7 @@ h1_wsh,14054.233,百萬股,Verified,,,"公司 2026 中期業績公告（港交�
 h1_units,2.218,百萬套,Interested-party,,,中國金融信息網轉述 2026 中報（2026-08-31）https://www.cnfin.com/gs-lb/detail/20260831/4463004_1.html：221.8 萬套（+12.1%）,,征程系列出貨 H1'26,公司中報揭露、媒體轉述,source
 h1_cityn,2.0469,百萬台,Interested-party,,,高工智能汽車研究院 2026H1：204.69 萬輛（線模型 追蹤指標!F8 轉述）,,中國城區 NOA（含選裝、預埋）新車 H1'26,研究機構,
 h1_retail,8.61,百萬台,Interested-party,,,新浪汽車 2026-08-26：H1 城市 NOA 162 萬／861 萬（線模型 追蹤指標!F8 轉述）,,中國乘用車國內零售 H1'26,分母 861 萬,
-k2_p,1.05,x,Assumed,0.9,1.2,"H2'25 ÷ H1'25＝(1,622.3 − 806.6) ÷ 806.6＝1.01（公司 2025 年度業績公告（港交所 2026-03-19）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031900927.pdf、公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf，Derived 參照）",,產品方案 H2 ÷ H1（FY2026）,中國乘用車 1–10 月零售 −22.3%（線模型追蹤指標）；華興：全年 HSD 距年初 30 萬套預期仍有差距,source
+k2_p,1.2,x,Assumed,1.05,1.35,"公司稱 2026 年交付超過 500 萬顆，下半年約為上半年 1.25 倍，均價略降，取 1.20（v0.1 為 1.05）；H2'25 ÷ H1'25＝(1,622.3 − 806.6) ÷ 806.6＝1.01（公司 2025 年度業績公告（港交所 2026-03-19）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031900927.pdf、公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf，Derived 參照）",,產品方案 H2 ÷ H1（FY2026）,中國乘用車 1–10 月零售 −22.3%（線模型追蹤指標）；華興：全年 HSD 距年初 30 萬套預期仍有差距,source
 k2_l,1.35,x,Assumed,1.1,1.62,"H2'25 ÷ H1'25＝(1,934.9 − 739.5) ÷ 739.5＝1.62（Derived 參照；授權認列集中下半年）",,授權及服務 H2 ÷ H1（FY2026）,低 1.10：授權費隨新車型定點時點波動,
 k2_x,1.1,x,Assumed,1.0,1.25,"FY2025 研發 5,153.7 含 D-Robotics，H2／H1 無同口徑拆分（未取得）",,營業費用 H2 ÷ H1（FY2026）,,
 cont25,=1.622274+1.934913,RMB bn,Derived,,,"公司 2025 年度業績公告（港交所 2026-03-19）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031900927.pdf：產品方案 1,622,274＋授權及服務 1,934,913",,FY2025 車載營收（持續經營口徑：產品方案＋授權及服務）,"非車載 201,081 隨 D-Robotics 轉停業單位；FY2026 年增率以此為基期",source
@@ -65,6 +65,13 @@ wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 EV/營收 Comparable）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺地平線對同業 10 年 EV/營收比值歷史，上市僅約 2 年）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
-ev_med,"=MEDIAN(ev_mbly,ev_amba,ev_hsai,ev_rs)",x,Derived,"=MIN(ev_mbly,ev_amba,ev_hsai,ev_rs)","=MAX(ev_mbly,ev_amba,ev_hsai,ev_rs)",黑芝麻智能 2533.HK 不在收盤檔（報價日未取得），未列,,同業 EV／營收中位數（4 家；少於 8 家不做迴歸）,同業以硬體為主，毛利率低於地平線（授權占營收過半），倍數可能偏低：不調整（rel_k＝1.00）；敏感度低＝4 家最低、高＝4 家最高（Ambarella，唯一無晶圓廠視覺晶片同業）,
+ev_med,"=MEDIAN(ev_mbly,ev_amba,ev_hsai,ev_rs)",x,Derived,,,黑芝麻智能 2533.HK 不在收盤檔（報價日未取得），未列,,同業 EV／營收中位數（4 家；少於 8 家不做迴歸）,同業以硬體為主，毛利率低於地平線（授權占營收過半），倍數可能偏低；v0.2 起只作對照（cmp_gp＝0 時才用），改用 EV／毛利,
 cons_tp,8.14,HKD,Interested-party,,,stockanalysis.com 9660 statistics（2026-10-02 收盤頁）https://stockanalysis.com/quote/hkg/9660/statistics/：18 位分析師平均 8.14、共識 Strong Buy（2026-10-02 頁）,,賣方平均目標價（只作對照，不進模型）,個別：高盛 13.12（09-09）、華興 5.80（09-25）、國泰海通 5.18（07-03）、滙豐 10.7（07-28）,source
 cons_rev26,6.2,RMB bn,Interested-party,,,國泰海通 2026-07-03（智通財經轉述）https://www.zhitongcaijing.com/content/detail/1462860.html：2026／2027／2028 營收 62／88／127 億元,,國泰海通 FY2026 營收預測（只作對照，不進模型）,2026-07 財報前，只作歷史對照；滙豐 07-28 將 2026–28 營收預測下修 22%／26%／30%（滙豐 2026-07-28（長橋轉述）https://longbridge.com/news/294004940）,source;source2
+u_fy26,5.0,百萬套,Interested-party,4.7,5.3,新浪財經（2026-12-21，轉述地平線技術生態大會與 2026 中報）https://finance.sina.com.cn/roll/2026-12-21/doc-inkewuyp7603890.shtml：執行長稱 2026 年交付超過 500 萬顆（12 月）,,征程系列出貨 FY2026 全年,隱含下半年 278 萬、為上半年 221.8 萬的 1.25 倍；公司說的是「顆」，與中報的「套」口徑可能略有差異。低／高為 Assumed,source
+gmv_mbly,=1017/1558,%,Verified,,,"physical_ai/mobileye 模型 In 頁：調整後毛利 1,017 ÷ 營收 1,558 百萬美元",,同業毛利率：Mobileye（調整後，2026 年前三季）,不含併購無形資產攤銷,
+gmv_amba,0.6,%,Assumed,0.57,0.62,公司長期 Non-GAAP 毛利率區間約 59–62%，本輪未逐季回查,,同業毛利率：Ambarella（Non-GAAP）,,
+gmv_hsai,0.402,%,Derived,,,physical_ai/hesai 模型：FY2026 毛利率 40.2%,,同業毛利率：禾賽（FY2026）,,
+gmv_rs,0.22,%,Derived,,,physical_ai/robosense 模型：FY2026 毛利率 22.0%,,同業毛利率：速騰聚創（FY2026）,,
+egp_med,"=MEDIAN(ev_mbly/gmv_mbly,ev_amba/gmv_amba,ev_hsai/gmv_hsai,ev_rs/gmv_rs)",x,Derived,=ev_mbly/gmv_mbly,=ev_rs/gmv_rs,各家 EV／營收 ÷ 毛利率,,同業 EV／毛利中位數（4 家；進 Comparable）,同業以硬體為主、毛利率 22–65%，地平線因授權占營收過半約 70%；用毛利當分母，才不會把高毛利的授權收入當成硬體評價。低＝Mobileye（業務最接近）、高＝速騰,
+cmp_gp,1,x,Assumed,0,,見 egp_med 說明,,Comparable 的分母（1＝毛利；0＝營收，v0.1 的做法）,,

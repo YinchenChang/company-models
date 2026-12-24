@@ -95,7 +95,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n2"), ""],
                   [il("px"), iv("px", "n2"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等", vv("rt"), "；收支關卡", vv("gj"), "（情境 B 自由現金流扣股利，FY2026–FY2030 合計 ", vv("gate", "C", "n2"),
-                 " 十億元人民幣）。基準情境的全尺寸人形出貨以已交付量與已公告訂單為錨，明顯低於賣方共識營收；結論建立在出貨占比與毛利率的假設上。"]}
+                 " 十億元人民幣）。基準情境的全尺寸人形銷量由公司訂單推算；結論建立在 2027 年新增訂單、毛利率與折現率上。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "theme", "title": "合併營收依產品類別堆疊（十億元人民幣）與營業利益率：FY2023–FY2032（情境 B）", "x": f"@PL!C{B['hdr']}:L{B['hdr']}", "fmt": "n1", "fmt_r": "p0", "stack": True, "pad": 1.3,
@@ -106,16 +106,16 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：下半年全尺寸人形銷量（情境 B ", iv("u26h2_B", "n0"), " 台）、FY2027 起占全球人形出貨（情境 B ", iv("shr27_B", "p1"), "）、全尺寸毛利率（由 ", iv("gm_fs26", "p0"),
+        ["承重變數：下半年全尺寸人形銷量（情境 B ", iv("u26h2_B", "n0"), " 台）、FY2027 全尺寸銷量（情境 B ", iv("u27_B", "n0"), " 台）、全尺寸毛利率（由 ", iv("gm_fs26", "p0"),
          " 收斂到 ", iv("gm_fslt_B", "p0"), "）、核心營業費用年增（", iv("gop_B", "p0"), "）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 港元（DCF ", vv("dcf", "B", "n2"), "、分部 EV／營收加總 ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 港元上檔 ", vv("up", "B", "sp1"),
          "，估值評等", vv("rt"), "；評等邊界：", "@README!A5"],
-        ["營收差距來自出貨假設：模型情境 B 的 FY2027 營收 ", f"@PL!G{B['rev']}|n2", " 十億元，賣方共識 ", iv("cons_rev27", "n2"), "；上半年全尺寸人形只交付 ", iv("u_h126", "n0"),
+        ["銷量由公司訂單推算，不是全球市占：模型情境 B 的 FY2027 營收 ", f"@PL!G{B['rev']}|n2", " 十億元，賣方共識 ", iv("cons_rev27", "n2"), "；上半年全尺寸人形只交付 ", iv("u_h126", "n0"),
          " 台，下半年假設 ", iv("u26h2_B", "n0"), " 台。"],
-        ["倍數不是主因：現價對共識營收的 EV／營收約為系統與整機同業中位數的 ", vv("self", "B", "n2"), " 倍；目標價低主要因為模型營收低於共識，以及非人形業務套用零組件群組倍數。"],
+        ["差距主要來自 DCF：擴產期營運資金與資本支出吃掉現金，折現率又高；同業法的差距小得多。現價對共識營收的 EV／營收約為系統與整機同業中位數的 ", vv("self", "B", "n2"), " 倍，倍數本身不貴。"],
         ["現金：情境 B 的 FY2026–FY2030 自由現金流合計 ", vv("gate", "C", "n2"), " 十億元，為上半年末淨現金的 ", vv("cov", "B", "n1"), " 倍，需要再融資。"],
         "@README!A6"]},
     {"type": "h3", "text": "範圍"},
@@ -151,7 +151,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
 
 RV0 = find(RC, "反解目標")
 try:
-    RU0 = find(RC, "對照：反解占比對應", exact=False)
+    RU0 = find(RC, "對照：反解銷量", exact=False)
 except KeyError:
     RU0 = None
 RV_END = (RU0 - 2) if RU0 else RC.max_row
@@ -207,8 +207,8 @@ drivers = {"id": "drivers", "title": "驅動因子：全球人形出貨 → 優�
     {"type": "note", "parts": ["@PL!A1"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@In!B{inr(f + '_scn')}", f"@In!D{inr(f + '_scn')}|{fm}", f"@In!E{inr(f + '_scn')}|{fm}", f"@In!F{inr(f + '_scn')}|{fm}"]
-              for f, fm in (("u26h2", "n0"), ("shr27", "p1"), ("dshr", "p2"), ("gm_fslt", "p0"), ("ne27", "n2"), ("gne", "p0"), ("gor", "p0"), ("ghw", "p0"), ("gop", "p0"))]},
-    {"type": "table", "caption": "分部營收推導（情境 B；十億元人民幣）：全球出貨 × 占比 × 每台營收 → 全尺寸人形 → 六個產品類別 → 合併營收；核對列應為零",
+              for f, fm in (("u26h2", "n0"), ("u27", "n0"), ("dshr", "p2"), ("gm_fslt", "p0"), ("ne27", "n2"), ("gne", "p0"), ("gor", "p0"), ("ghw", "p0"), ("gop", "p0"))]},
+    {"type": "table", "caption": "分部營收推導（情境 B；十億元人民幣）：銷量（訂單推算，2028 年起全球出貨 × 占比）× 每台營收 → 全尺寸人形 → 六個產品類別 → 合併營收；核對列應為零",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in ALL],
      "rowgen": {"sheet": "PL", "rows": f"{B['u']}-{B['gr']}", "cols": ["A"] + list(ALL), "fmts": [""] + ["n2"] * len(ALL),
                 "row_fmt": {str(B["u"]): {c: "n0" for c in ALL}, str(B["glob"]): {c: "n0" for c in ALL}, str(B["shr"]): {c: "p1" for c in ALL},
@@ -218,7 +218,7 @@ drivers = {"id": "drivers", "title": "驅動因子：全球人形出貨 → 優�
                 "row_fmt": {str(B["gmfs"]): {c: "p1" for c in ALL}, str(B["gm"]): {c: "p1" for c in ALL}, str(B["opm"]): {c: "p1" for c in ALL}}}},
     {"type": "h3", "text": "一、全尺寸人形（命題模組）"},
     {"type": "table", "caption": "有敏感度區間的參數（基準進主模型；低／高只用於敏感度頁）", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
-     "rows": ptab((("u26h2_B", "n0"), ("asp_adj", "p0"), ("shr27_B", "p1"), ("dshr_B", "p2"), ("gm_fs26", "p0"), ("gm_fslt_B", "p0")))},
+     "rows": ptab((("u26h2_B", "n0"), ("asp_adj", "p0"), ("u27_B", "n0"), ("dshr_B", "p2"), ("gm_fs26", "p0"), ("gm_fslt_B", "p0")))},
     {"type": "table", "collapse": True, "summary": "展開：實績錨點（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("u_h126", "n0"), ("asp_h1", "n1"), ("bl_25", "n2"))]},
     {"type": "h3", "text": "二、其他產品類別（非具身人形、其他智能機器人、硬件、鋒龍零部件）"},

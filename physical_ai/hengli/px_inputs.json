@@ -2,7 +2,7 @@
  "folder": "physical_ai/hengli",
  "own_symbol": "601100.SS",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；12 月 25 日移除 Comp 頁 L、M 欄（原報價與原報價日不可換價，否則倍數停在舊價）；艾迪精密（Comp 第 12 列）不在收盤檔，未列",
  "items": [
   {
    "sheet": "In",
@@ -44,22 +44,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L5",
-   "kind": "value",
-   "symbol": "6268.T",
-   "anchor": 3105,
-   "anchor_close": 3105.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D5",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6268.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M5",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6268.T"
@@ -74,22 +59,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L6",
-   "kind": "value",
-   "symbol": "6273.T",
-   "anchor": 55300,
-   "anchor_close": 55300.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D6",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6273.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M6",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6273.T"
@@ -171,7 +141,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "C12",
+   "cell": "C13",
    "kind": "value",
    "symbol": "2049.TW",
    "anchor": 242.5,
@@ -179,14 +149,14 @@
   },
   {
    "sheet": "Comp",
-   "cell": "D12",
+   "cell": "D13",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "2049.TW"
   },
   {
    "sheet": "Comp",
-   "cell": "C13",
+   "cell": "C14",
    "kind": "value",
    "symbol": "601100.SS",
    "anchor": 88.82,
@@ -194,7 +164,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "D13",
+   "cell": "D14",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "601100.SS"

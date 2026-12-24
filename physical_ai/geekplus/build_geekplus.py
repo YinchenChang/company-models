@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1.1"
-DATE = "20261123"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_極智嘉個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -143,11 +143,11 @@ PEERS = [("ev_sym", "Symbotic SYM（美國倉儲系統）", "591.52*31.1/1000", 
 for k, lab, mc, nd, rv, grp, d, gm in PEERS:
     inp(k, f"EV ÷ 近四季營收：{lab}", "x", None, f"=({mc}+({nd}))/{rv}", None, "Derived",
         f"{SA}（{d} 頁面）：股數、淨負債、近四季營收；× 2026-11-20 收盤（{YCL}）", f"群組 {grp}；毛利率 {gm}；會計口徑：IFRS（KION、Ocado、AutoStore、越疆）、US GAAP（Symbotic）、日本基準（大福）；EV 含租賃與否依資料商口徑，未逐家核對")
-inp("ev_med", "同業 EV ÷ 近四季營收中位數（6 家，進 Comparable）", "x", "=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo)", "=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo,ev_auto,ev_dobot)", "=MEDIAN(ev_auto,ev_dobot)", "Derived",
-    "少於 8 家，不做迴歸（第 10 節第 7 條）", "敏感度低＝系統群組 4 家中位數；高＝標準化產品群組 2 家中位數（第 18 條：依商業模式並列子群中位數）")
+inp("ev_med", "同業 EV ÷ 近四季營收中位數（系統整合群組 4 家，進 Comparable）", "x", "=ev_kgx", "=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo)", "=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo,ev_auto,ev_dobot)", "Analogy",
+    "系統整合群組：Symbotic、KION、大福、Ocado；少於 8 家，不做迴歸", "v0.2 改：原取 6 家合併中位數 5.0 倍，剛好落在兩群中間的空檔（系統 4 家中位數約 2.1、標準化產品 2 家約 8.4），沒有一家公司真的是這個倍數；且 AutoStore 毛利率約 7 成、越疆是協作機器人廠不做倉儲，與極智嘉（毛利率約 36%、賣倉儲系統）不同類。低＝KION（群組最低）；高＝原 6 家合併中位數")
 inp("ev_self", "極智嘉現行 EV ÷ 近四季營收（2026-11-20；只作對照，不進模型）", "x", None,
     "=(px*sh_v/hkcny-(cash_v-debt_v-lease_v-bb_post))/(3171.013-1024.722+1283.899)", None, "Derived", "市值（現價 × 評價日股數 ÷ 匯率）− 淨現金，÷ TTM 營收 3,430.2", "")
-inp("rel_k", "相對倍數調整係數", "x", 0.31, 1.0, None, "Assumed", "1.00（未調整：缺極智嘉對同業的歷史相對倍數；上市未滿 2 年）", "低＝現行相對倍數（極智嘉 ÷ 同業中位數，約 0.31；建置時寫入常數）：市場維持現行折價")
+inp("rel_k", "相對倍數調整係數", "x", 0.66, 1.0, None, "Assumed", "1.00（未調整：缺極智嘉對同業的歷史相對倍數；上市未滿 2 年）", "低＝現行相對倍數（極智嘉 ÷ 同業中位數；建置時寫入常數）：市場維持現行折價")
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "HK$", None, 21.92, None, "Interested-party", SAFC + "：平均 21.92、中位數 20.31、區間 12.56–38.26（10 位）", "財報前（2026-09-05 更新），只作歷史對照", SELL)
 inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "RMB m", None, 4200.0, None, "Interested-party", SAFC + "：平均 4.2B（區間 4.0–4.2B，9 位）", "日期未標示", SELL)
 inp("cons_eps26", "共識 FY2026 EPS（只作對照，不進模型）", "RMB", None, 0.14, None, "Interested-party", SAFC + "：平均 0.14（0.06–0.26）", "日期未標示；上半年 EPS −0.13", SELL)
@@ -438,10 +438,10 @@ def build(path, ov=None, sens=None, rev=None):
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬", "0.00")
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
     r_evs = one("現行 EV ÷ 近四季營收：極智嘉", "=ev_self", "分母：TTM 營收 3,430.2（2025 下半年＋2026 上半年）", "0.00")
-    r_evm = one("同業 EV ÷ 近四季營收中位數（6 家）", "=ev_med", "", "0.00")
+    r_evm = one("同業 EV ÷ 近四季營收中位數（系統整合 4 家）", "=ev_med", "", "0.00")
     r_rel = one("現行相對倍數（極智嘉 ÷ 同業中位數）", "=ev_self/ev_med", "上市未滿 2 年，無 10 年比值；調整後 Comparable 需要的相對重估倍數＝rel_k ÷ 本列", "0.00")
-    r_sg1 = one("子群中位數（純展示）：系統（Symbotic、KION、大福、Ocado）", "=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo)", "第 10 節第 18 條", "0.00")
-    r_sg2 = one("子群中位數（純展示）：標準化產品（AutoStore、越疆）", "=MEDIAN(ev_auto,ev_dobot)", "", "0.00")
+    r_sg1 = one("對照（不進模型）：6 家合併中位數（v0.1.1 採用）", "=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo,ev_auto,ev_dobot)", "第 10 節第 18 條", "0.00")
+    r_sg2 = one("對照（不進模型）：標準化產品 2 家中位數（AutoStore、越疆）", "=MEDIAN(ev_auto,ev_dobot)", "", "0.00")
     r_ipe = one("隱含 EV ÷ FY2027 營收（加權目標價，情境 B 營收）", f"=(B{r_tp}/hkcny*sh_v-dcf_nc)/PL!G{PR['B']['rev']}", "分母：模型情境 B FY2027 營收", "0.00")
     r_pe = one("隱含 P/E：加權目標價 ÷ 情境 B FY2028 EPS（港元換算）", f'=IF(PL!H{PR["B"]["eps"]}>0,B{r_tp}/(PL!H{PR["B"]["eps"]}*hkcny),"N/M")', "分母：模型情境 B FY2028 EPS × 匯率", "0.0")
     V.cell(r_up, 2).number_format = "0.0%"
@@ -536,8 +536,8 @@ def build(path, ov=None, sens=None, rev=None):
         SO.cell(i, 1, s_)
 
     # ---------------- README（工作表；文字由公式組字） ----------------
-    RD["A1"] = f'="極智嘉 Geek+（2590.HK）個股模型 {VER}｜build_id "&Sens!D2&"｜資料截止日 2026-11-23｜成品日 2026-11-23｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
-    RD["A2"] = '="資料截止日 2026-11-23（財報為 2026 中期業績，2026-08-28）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.000")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A1"] = f'="極智嘉 Geek+（2590.HK）個股模型 {VER}｜build_id "&Sens!D2&"｜資料截止日 2026-11-23｜成品日 2026-12-24｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-23（財報為 2026 中期業績，2026-08-28）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.000")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：極智嘉的股價由倉儲 AMR（貨到人）營收能否跟上行動機器人市場成長、並把毛利率 35% 左右的營收轉成正的營業利益決定——倉儲履約營收＝行動機器人市場（線 5）× 份額；工業搬運與其他以成長路徑建模；具身智能無營收，只在費用與 Sens 呈現"
     RD["A4"] = (f'="在情境 B FY2026 營收年增 "&TEXT(g26_B,"0%")&"、倉儲履約跟隨行動機器人市場（份額年變化 "&TEXT(shr_B,"0.0%")&"）、毛利率 "&TEXT(gm0,"0.0%")&" 持平、營業費用彈性 "&TEXT(e_ox,"0.00")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬人民幣）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 港元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"；現行 EV ÷ 營收 "&TEXT(Val!B{r_evs},"0.00")&" 倍、同業中位數 "&TEXT(Val!B{r_evm},"0.00")&" 倍（相對 "&TEXT(Val!B{r_rel},"0.00")&"）"'
@@ -599,7 +599,7 @@ CASES = [("g26_B", "FY2026 營收年增（情境 B）"), ("gimt26", "FY2026 工�
          ("gimt_B", "工業搬運年增（情境 B）"), ("gm0", "毛利率起點"), ("gmd_B", "毛利率每年變化（情境 B）"), ("e_ox", "營業費用彈性"), ("emb_rd", "具身智能額外研發"),
          ("imp_r", "應收款減值率"), ("oi_lt", "FY2027 起其他收入淨額"), ("tax_w", "所得稅率"), ("us_cut", "尾端：美國營收流失"), ("cust_cut", "尾端：最大客戶流失"),
          ("beta", "β"), ("erp", "ERP"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"),
-         ("fc_wc", "營運資金 ÷ 營收增量"), ("sh_v", "評價日股數"), ("bb_post", "6-30 後買回現金"), ("ev_med", "同業 EV ÷ 營收倍數（子群）"), ("rel_k", "相對倍數係數"), ("w_dcf", "DCF 權重")]
+         ("fc_wc", "營運資金 ÷ 營收增量"), ("sh_v", "評價日股數"), ("bb_post", "6-30 後買回現金"), ("ev_med", "同業 EV ÷ 營收倍數（低＝KION、高＝6 家合併中位數）"), ("rel_k", "相對倍數係數"), ("w_dcf", "DCF 權重")]
 MKK = [f"mk{y % 100}_B" for y in MKY]
 
 def write_readme(path, VR, PR, DR, sens, revs):
@@ -643,15 +643,15 @@ def write_readme(path, VR, PR, DR, sens, revs):
 
 {RD['A5'].value}
 
-**結論的證據邊界：** 加權目標價的上檔主要來自 {'Comparable' if g(f"B{VR['a2']}") > g(f"B{VR['a1']}") else 'DCF'}（Comparable 用同業 EV ÷ 營收中位數 {g(f"B{VR['evm']}"):.2f} 倍，Analogy；極智嘉現行 {g(f"B{VR['evs']}"):.2f} 倍）。只看 DCF 為 {f2(dcf)} 港元（{pc(dcf/IV['px']-1)}）。改用系統子群中位數 {g(f"B{VR['sg1']}"):.2f} 倍：{sc('ev_med_lo')}；維持現行相對折價（相對倍數係數 {sens['rel_now']:.2f}）：{sc('rel_k_lo')}；只看情境 C：{sc('w_C')}。{robust}股價自 52 週高點 33.50 港元跌到 {IV['px']:.3f}，跌幅主因未找到。
+**結論的證據邊界：** 加權目標價的上檔主要來自 {'Comparable' if g(f"B{VR['a2']}") > g(f"B{VR['a1']}") else 'DCF'}（Comparable 用同業 EV ÷ 營收中位數 {g(f"B{VR['evm']}"):.2f} 倍，Analogy；極智嘉現行 {g(f"B{VR['evs']}"):.2f} 倍）。只看 DCF 為 {f2(dcf)} 港元（{pc(dcf/IV['px']-1)}）。改用群組最低的 KION 倍數：{sc('ev_med_lo')}；改回 6 家合併中位數 {g(f"B{VR['sg1']}"):.2f} 倍：{sc('ev_med_hi')}；維持現行相對折價（相對倍數係數 {sens['rel_now']:.2f}）：{sc('rel_k_lo')}；只看情境 C：{sc('w_C')}。{robust}股價自 52 週高點 33.50 港元跌到 {IV['px']:.3f}，跌幅主因未找到。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；港元）
 | 情境 | DCF（推到 12 個月後） | Comparable（EV ÷ 營收） | 情境目標價 |
 |---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 港元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {IV['px']:.3f}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 A／B／C FY2026–FY2030 自由現金流扣股利 {f0(gate[0])}／{f0(gate[1])}／{f0(gate[2])} 百萬人民幣）→ 投資建議 **{g(f"B{VR['rec']}")}**。情境 B 期間最低年末淨現金 {f0(g(f"B{VR['lq']}"))} 百萬人民幣（不需新增舉債）。
-- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）50%＋Comparable 50%（同業 6 家 EV ÷ 近四季營收中位數 × FY2027 營收＋淨現金；目標時點的近四季營收以 FY2027 代）。相對倍數係數 1.00（未調整：缺歷史相對倍數）。
+- 加權目標價 **{f2(tp)} 港元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {IV['px']:.3f}（{str(IV['px_date'])[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 A／B／C FY2026–FY2030 自由現金流扣股利 {f0(gate[0])}／{f0(gate[1])}／{f0(gate[2])} 百萬人民幣）→ 投資建議 **{g(f"B{VR['rec']}")}**。情境 B 期間最低年末淨現金 {f0(g(f"B{VR['lq']}"))} 百萬人民幣（不需新增舉債）。
+- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）{IV['w_dcf']:.0%}＋Comparable {1-IV['w_dcf']:.0%}（系統整合同業 4 家 EV ÷ 近四季營收中位數 × FY2027 營收＋淨現金；目標時點的近四季營收以 FY2027 代）。相對倍數係數 1.00（未調整：缺歷史相對倍數）。
 - 隱含 EV ÷ FY2027 營收（加權目標價）{g(f"B{VR['ipe']}"):.2f} 倍；隱含 P/E（÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍。賣方平均目標價 {IV['cons_tp']:.2f} 港元（10 位，2026-09-05 更新，財報前，只作對照）。
 
 ## 營收與損益（情境 B，百萬人民幣；FY2023–FY2025 實績，FY2026 起模型）
@@ -720,7 +720,8 @@ def write_readme(path, VR, PR, DR, sens, revs):
 
 ## 版本紀錄
 - v0.1（2026-11-23）：初版；現價 5.405 港元（2026-11-20 收盤）；加權目標價 12.17、上檔 +125.2%、估值評等 強力買進、投資建議 強力買進。
-- v0.1.1（2026-11-24）：獨立核對後 DCF 權重由一半改為七成（Comparable 三成），其餘輸入不變；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.1.1（2026-11-24）：獨立核對後 DCF 權重由一半改為七成（Comparable 三成），其餘輸入不變；加權目標價 11.81、上檔 +96.7%、估值評等 強力買進、投資建議 強力買進。
+- v0.2（2026-12-24）：Comparable 的同業倍數由 6 家合併中位數（約 5.0 倍）改為系統整合 4 家中位數（約 2.1 倍），6 家合併值改放敏感度高端；README 的權重說明更正為 DCF 七成、Comparable 三成（原文誤寫各半）。加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -731,7 +732,7 @@ def main():
     base0 = run_cases([("base", {})])["base"]
     tmpd = tempfile.mkdtemp(prefix="gkp0_"); p0 = os.path.join(tmpd, "b.xlsx"); VR0, _, _ = build(p0); o0 = recalc_many([p0], os.path.join(tmpd, "o"))[0]
     wv = openpyxl.load_workbook(o0, data_only=True); rel_now = wv["Val"][f"B{VR0['rel']}"].value
-    evmed = wv["Val"][f"B{VR0['evm']}"].value; sg1 = wv["Val"][f"B{VR0['sg1']}"].value; sg2 = wv["Val"][f"B{VR0['sg2']}"].value
+    evmed = wv["Val"][f"B{VR0['evm']}"].value; sg1 = wv["Val"][f"B{VR0['sg1']}"].value; sg2 = wv["Val"][f"B{VR0['sg2']}"].value; kgx = [r_ for r_ in wv["In"].iter_rows(values_only=True) if r_[0] == "ev_kgx"][0][4]
     shutil.rmtree(tmpd, ignore_errors=True)
     for i, row in enumerate(ROWS):
         if row[0] == "rel_k": ROWS[i] = row[:3] + (round(rel_now, 4),) + row[4:]
@@ -742,7 +743,7 @@ def main():
         for side in ("lo", "hi"):
             v = in_val(k, side)
             if k == "beta": v = beta_b + (-0.3 if side == "lo" else 0.3)
-            if k == "ev_med": v = sg1 if side == "lo" else sg2
+            if k == "ev_med": v = kgx if side == "lo" else sg1
             if v is None: continue
             b_ = in_val(k, "base")
             if isinstance(b_, (int, float)) and abs(v - b_) < 1e-12: continue
@@ -761,7 +762,7 @@ def main():
     for tag, _ in jobs:
         r = res[tag]; cases.append(dict(**meta[tag], tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], rt=r["rt"]))
         print(tag, round(r["tp"], 3), r["rt"])
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", val=None, tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     # 反解：分批格點搜尋（每輪 9 點、3 輪）
     tiers = [0.5, 0.25, -0.25, -0.5]; up0 = base["up"]

@@ -34,6 +34,46 @@
    "symbol": "6506.T",
    "anchor": 3180.0,
    "anchor_close": 3180.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C42",
+   "kind": "value",
+   "symbol": "6954.T",
+   "anchor": 5047,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C43",
+   "kind": "value",
+   "symbol": "6273.T",
+   "anchor": 55300,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C44",
+   "kind": "value",
+   "symbol": "6861.T",
+   "anchor": 14025,
+   "anchor_close": 14025.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C45",
+   "kind": "value",
+   "symbol": "6481.T",
+   "anchor": 4249,
+   "anchor_close": 4249.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C46",
+   "kind": "value",
+   "symbol": "6268.T",
+   "anchor": 3105,
+   "anchor_close": 3105.0
   }
  ]
 }

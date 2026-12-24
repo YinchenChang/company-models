@@ -88,17 +88,17 @@ hero = {"rec": vv("rec"),
                   [va("tpb"), vv("tpb", "B", "n0"), ""],
                   [va("dcf"), vv("dcf", "B", "n0"), ""],
                   [il("px"), iv("px", "n0"), ["股價基準日 ", iv("px_date")]]],
-        "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。", vv("ban"), "評等取決於本業車輛的利益率、同業倍數與淨現金；機器人與自駕持股的價值很小，不是承重項。"]}
+        "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。", vv("ban"), "評等取決於本業車輛的利益率、同業倍數與淨現金；機器人與自駕持股以集團自己的交易價計，價值很小；市場給的價格可能高很多。"]}
 
 QV, QF, QO = find(Q, "車輛分部營收"), find(Q, "金融分部營收"), find(Q, "其他分部營收", exact=False)
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "theme", "title": "分部加總：情境 B 各分部價值（十億韓元）", "x": f"@Val!A{VR['seg']}:A{VR['tabsum'] - 1}", "fmt": "n0", "stack": False, "pad": 1.2,
      "bars": [{"name": ["情境 B 分部價值"], "y": f"@Val!B{VR['seg']}:B{VR['tabsum'] - 1}", "color": "#0b7a80"}],
-     "caption": "本業（車輛＋其他）占分部加總股權價值的大部分；實體 AI（Boston Dynamics、Motional）在情境 B 的價值接近零；少數股東權益為扣除項。"},
+     "caption": "本業（車輛＋其他）占分部加總股權價值的大部分；實體 AI（Boston Dynamics、Motional）在情境 B 以集團自己的交易價計，占比很小；少數股東權益為扣除項。"},
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：車輛＋其他營業利益率（FY2028 起情境 B ", iv("indm28_B", "p1"), "）、本業同業企業價值倍數（", iv("evx_med", "n1"), " 倍，兩家同業中位數，證據薄）、車輛＋其他淨現金（", iv("nc_ind", "n0"),
+        ["承重變數：車輛＋其他營業利益率（FY2028 起情境 B ", iv("indm28_B", "p1"), "）、本業同業企業價值倍數（", iv("evx_med", "n1"), " 倍，三家同業中位數，證據薄）、車輛＋其他淨現金（", iv("nc_ind", "n0"),
          " 十億韓元，公司揭露值未取得）、控股折價（", iv("hold_disc", "p0"), "）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
@@ -129,7 +129,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[va(k), vv(k, "B", f)] for k, f in (("paips", "n0"), ("paish", "p1"), ("paiw", "p1"), ("pairng", "n0"), ("pairev", "p2"), ("indsh", "p1"), ("mul", "x1"), ("pe", "x1"), ("pe1", "x1"), ("pe0", "x1"), ("ncps", "n0"), ("pd2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：本業同業倍數、金融倍數與估值輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("pe_mob", "n2"), ("pe_den", "n2"), ("pe_toy", "n2"), ("pe_gm", "n2"), ("pe_ford", "n2"), ("pe_med", "n2"), ("ev_mob", "n2"), ("ev_den", "n2"), ("evx_med", "n2"), ("kia_px", "n0"), ("kia_sh", "n1"), ("kia_dps", "n0"), ("pefin_B", "n1"), ("rel_k", "n2"), ("nc_ind", "n0"), ("mi_v", "n0"), ("hold_disc", "p0"), ("bd_own", "p0"), ("mot_own", "p0"),
+              (("pe_mob", "n2"), ("pe_den", "n2"), ("pe_toy", "n2"), ("pe_gm", "n2"), ("pe_ford", "n2"), ("pe_med", "n2"), ("ev_mob", "n2"), ("ev_den", "n2"), ("ev_kia", "n2"), ("pe_kia", "n2"), ("evx_med", "n2"), ("kia_px", "n0"), ("kia_sh", "n1"), ("kia_dps", "n0"), ("pefin_B", "n1"), ("rel_k", "n2"), ("nc_ind", "n0"), ("mi_v", "n0"), ("hold_disc", "p0"), ("bd_own", "p0"), ("bd_tx", "n0"), ("mot_own", "p0"),
                ("sh_v", "n2"), ("sh_c", "n2"), ("pref_k", "n2"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"))]}]}
 
 RV0 = find(RC, "反解目標")

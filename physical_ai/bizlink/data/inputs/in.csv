@@ -4,7 +4,7 @@ px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
 fx,33.026299,元／美元,Verified,31.0,34.5,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：TWD=X 2026-11-20 33.0263,,美元兌新台幣（Interplex、海外可轉債、人形線束換算）,預測期固定；低／高為 Assumed 區間,source
 oct_rev,11846.0,NT$M,Verified,,,科技新報 2026-11-05 貿聯 10 月營收（公開資訊觀測站月營收申報）https://finance.technews.tw/2026/11/05/bhi-bizlink-3665-202610-financial-report/：118.46 億元（月增 26.9%、年增 80.0%）；前 10 月 838.11 億元,,2026 年 10 月合併營收,10 月為 Interplex Datacom 第一個完整併表月（貢獻約 21.5 億元）,source
-q4_adj,0.0,%,Assumed,-0.06,0.06,基準＝10 月營收 × 3（科技新報 2026-11-05 貿聯 10 月營收（公開資訊觀測站月營收申報）https://finance.technews.tw/2026/11/05/bhi-bizlink-3665-202610-financial-report/）,,第 4 季營收相對「10 月營收 × 3」的偏離,11、12 月營收未公布（資料截止日）；區間 ±6%,source
+q4_adj,0.0,%,Assumed,-0.15,0.15,基準＝10 月營收 × 3（科技新報 2026-11-05 貿聯 10 月營收（公開資訊觀測站月營收申報）https://finance.technews.tw/2026/11/05/bhi-bizlink-3665-202610-financial-report/）,,12 月營收相對 10、11 月平均的偏離,區間 ±15%,source
 gm_q4,0.325,%,Assumed,0.31,0.335,第 3 季 32.53%（優分析 2026-11-13「貿聯 Q3 純益季增 44%」（轉述公司第 3 季財報）https://uanalyze.com.tw/articles/3430559450）；Interplex 毛利率高於集團平均（科技新報 2026-11-16（轉述美系外資報告：第 3 季營業費用、2026–2028 年 EPS 預估、Interplex 10 月營收）https://finance.technews.tw/2026/11/16/morgan-stanley-lowered-its-target-price-for-tradelink-ky-to-nt2500/；Interested-party）,,第 4 季毛利率,併購價格分攤的攤銷金額未揭露（公司稱會計作業完成後說明）,source
 opx_q4,0.125,%,Assumed,0.115,0.135,第 3 季營業費用 33.49 億元 ÷ 營收 278.75 億元＝12.0%（科技新報 2026-11-16（轉述美系外資報告：第 3 季營業費用、2026–2028 年 EPS 預估、Interplex 10 月營收）https://finance.technews.tw/2026/11/16/morgan-stanley-lowered-its-target-price-for-tradelink-ky-to-nt2500/）；自由時報稱 11.75%（自由時報 2026-11-13「貿聯-KY 第三季每股大賺 21.93 元」https://ec.ltn.com.tw/article/breakingnews/5639620）,,第 4 季營業費用率,基準略高於第 3 季：含 Interplex 全季費用與攤銷（未揭露）,source
 da_est,3000.0,NT$M,Assumed,2800.0,3300.0,"FY2025 2,479（stockanalysis.com 貿聯現金流量表 https://stockanalysis.com/quote/tpe/3665/financials/cash-flow-statement/）；截至 2026-06 近四季 2,714；加 Interplex 一季",,FY2026 折舊與攤銷,前三季現金流量表未取得,source
@@ -28,19 +28,15 @@ fc_wc,0.26,%,Derived,0.19,0.29,（應收＋存貨 − 應付）÷ 營收：2025 
 acq_usd,850.0,US$M,Verified,,,優分析 2026-09-23 併購交割 https://uanalyze.com.tw/articles/7276755909：現金對價 8.5 億美元；科技新報 2026-06-10 併購 Interplex Datacom https://finance.technews.tw/2026/06/10/interplex-datacom/,,Interplex Datacom 併購現金對價（2026-09-23 交割）,資金來源：自有現金與花旗承諾融資,source
 earn_usd,50.0,US$M,Verified,,,"科技新報 2026-06-10 併購 Interplex Datacom https://finance.technews.tw/2026/06/10/interplex-datacom/：最高 5,000 萬美元，後續年度條件達成才付",,Interplex Datacom 或有對價上限,,source
 earn_k,0.5,x,Assumed,0.0,1.0,條件未揭露；基準計一半,,或有對價計入淨負債的比例,,
-cash_base,=12907+6370,NT$M,Verified,,,"stockanalysis.com 貿聯資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly：現金 12,907＋短期投資 6,370",,現金與短期投資（2026-06-30）,2026-09-30 資產負債表未取得（資料商頁未更新）,source
-debt_base,17944.0,NT$M,Verified,,,"stockanalysis.com 貿聯資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly：短借 2,564＋一年內到期 2,357＋長借 11,643＋租賃 1,379",,有息負債含租賃（2026-06-30）,含 2025 年發行的海外可轉債 3 億美元,source
-sh_base,195.08,百萬股,Verified,,,stockanalysis.com 貿聯資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly；stockanalysis.com 貿聯統計頁（2026-09-23 資料：5 年 β 0.62、流通股數 195.08 百萬、前瞻 P/E 26.33）https://stockanalysis.com/quote/tpe/3665/statistics/,,流通股數（2026-06-30）,,source
-gdr_sh,5.25,百萬股,Assumed,4.5,6.0,聯合新聞網（中央社）2026-07-03 董事會通過海外可轉債與現金增資發行海外存託憑證 https://udn.com/news/story/7240/9605502：董事會通過 450–600 萬股；富果 2026-11-13 法說會摘要 https://blog.fugle.tw/post/earnings-call-3665-2026-11-13：公司稱「完成募資與收購」,,2026 年現金增資發行海外存託憑證的新股（假設已於第 3 季完成）,實際發行股數與價格未找到。佐證（Derived）：前三季加權股數 195.80 百萬（淨利 ÷ EPS）高於上半年 195.1 百萬，第 3 季加權約多 2 百萬股，與第 3 季中後段發行約 500 萬股相符,source
-gdr_px,2000.0,元,Assumed,1700.0,2300.0,"未找到定價公告；2026-08-24 收盤 2,050（旺得富理財網 2026-08-24（第 2 季財報與投顧預估）https://wantrich.chinatimes.com/news/20260824900244-420101）、09-24 報價 2,335（stockanalysis.com 貿聯統計頁（2026-09-23 資料：5 年 β 0.62、流通股數 195.08 百萬、前瞻 P/E 26.33）https://stockanalysis.com/quote/tpe/3665/statistics/）",,現金增資每股發行價（假設）,只影響淨負債,source
-fcf_q3,2500.0,NT$M,Assumed,1000.0,4000.0,"第 3 季淨利 4,293＋折舊約 700 − 營運資金增加約 1,200 − 資本支出約 950（皆為估計）",,2026 年第 3 季自由現金流（營運現金流 − 資本支出；假設）,第 3 季現金流量表未取得,
-div_q3,=h_dps_25*sh_base,NT$M,Derived,,,"每股 15 元 × 195.08 百萬股；除息日 2026-07-15（stockanalysis.com 貿聯總覽頁（2026-10-22 報價 1,875、前瞻 P/E 18.44、β 0.59）https://stockanalysis.com/quote/tpe/3665/）",,2026 年第 3 季發放現金股利（FY2025 每股 15 元）,,source
+cash_base,16513.0,NT$M,Verified,,,"stockanalysis.com 貿聯資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly：現金 12,907＋短期投資 6,370",,現金與短期投資（2026-09-30）,v0.1 用 2026-06-30 加推算,source
+debt_base,=4080+747.64+24328+539.38+1210,NT$M,Verified,,,"stockanalysis.com 貿聯資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly：短借 2,564＋一年內到期 2,357＋長借 11,643＋租賃 1,379",,有息負債含租賃（2026-09-30）,含併購融資與 2025、2026 年海外可轉債,source
+sh_base,199.58,百萬股,Verified,,,stockanalysis.com 貿聯資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/3665/financials/balance-sheet/?p=quarterly；stockanalysis.com 貿聯統計頁（2026-09-23 資料：5 年 β 0.62、流通股數 195.08 百萬、前瞻 P/E 26.33）https://stockanalysis.com/quote/tpe/3665/statistics/,,流通股數（2026-09-30）,已含 2026 年第 3 季發行的海外存託憑證；v0.1 推算 200.33,source
 cb_amt,=300*30.287,NT$M,Derived,,,"鉅亨網 2025-09-15 公告：海外第六次無擔保可轉債定價 https://news.cnyes.com/news/id/6155642：3 億美元、票面 0%、5 年期、轉換價 1,423.5 元、固定匯率 30.287、第 3 年可賣回（106.15%）",,2025 年海外可轉債面額（3 億美元 × 固定匯率 30.287）,已含在 debt_base,source
 cb_sh,=cb_amt/1423.5,百萬股,Derived,,,"面額 ÷ 轉換價 1,423.5 元（公告稱稀釋約 3.17%）",,2025 年海外可轉債全數轉換的新股,,
-cb_conv,0.0,x,Assumed,,1.0,"現價 1,300 低於轉換價 1,423.5 → 基準視為負債；高案＝全數轉換（股數增加、負債減少）",,2025 年海外可轉債是否視為轉換（0＝否、1＝是）,2026 年發行的海外可轉債（上限 5 億美元、5 年期）轉換價未找到，一律視為負債（已含在併購融資內）,
-nd_v,=debt_base-cash_base+acq_usd*fx-gdr_sh*gdr_px+div_q3-fcf_q3+earn_usd*earn_k*fx-cb_conv*cb_amt,NT$M,Derived,,,＝6 月底有息負債 − 現金與短期投資 ＋ 併購現金對價 − 現金增資所得 ＋ 第 3 季股利 − 第 3 季自由現金流 ＋ 或有對價 × 計入比例 − 視為轉換的可轉債,,淨負債（推算至 2026-09-30）,承重推算：2026-09-30 資產負債表未取得；取得被併購公司的現金與負債未揭露,
-debt_w,=debt_base+acq_usd*fx-gdr_sh*gdr_px-cb_conv*cb_amt,NT$M,Derived,,,假設併購對價扣除增資所得後全數以負債支應,,WACC 權重用有息負債（推算）,,
-sh_v,=sh_base+gdr_sh+cb_conv*cb_sh,百萬股,Derived,,,＝6 月底流通股數 ＋ 現金增資新股 ＋ 視為轉換的可轉債股數,,評價日股數,員工認股權與限制型股票：FY2025 股票報酬 98 百萬元（stockanalysis.com 貿聯現金流量表 https://stockanalysis.com/quote/tpe/3665/financials/cash-flow-statement/），稀釋未取得、以 0 計,source2
+cb_conv,1.0,x,Assumed,0.0,,"現價 1,300 低於轉換價 1,423.5 → 基準視為負債；高案＝全數轉換（股數增加、負債減少）",,2025 年海外可轉債是否視為轉換（0＝否、1＝是）,2026 年發行的海外可轉債（上限 5 億美元、5 年期）轉換價未找到，一律視為負債（已含在併購融資內）,
+nd_v,=debt_base-cash_base+earn_usd*earn_k*fx-cb_conv*cb_amt+mi_v-inv_v,NT$M,Derived,,,＝第 3 季底有息負債 − 現金 ＋ 或有對價 × 計入比例 − 視為轉換的可轉債 ＋ 非控制權益 − 長期投資,,淨負債與其他調整（2026-09-30）,"v0.1 是推算值 17,491（不含後兩項、可轉債視為負債）",
+debt_w,=debt_base-cb_conv*cb_amt,NT$M,Derived,,,第 3 季底有息負債 − 視為轉換的可轉債,,WACC 權重用有息負債（2026-09-30）,,
+sh_v,=sh_base+cb_conv*cb_sh,百萬股,Derived,,,＝第 3 季底流通股數 ＋ 視為轉換的可轉債股數,,評價日股數,員工認股權與限制型股票：FY2025 股票報酬 98 百萬元（stockanalysis.com 貿聯現金流量表 https://stockanalysis.com/quote/tpe/3665/financials/cash-flow-statement/），稀釋未取得、以 0 計,source2
 stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）占 FY2026 比例,Stub FCFF＝FY2026 FCFF × 本值,
 rf,0.0198,%,Verified,,,Trading Economics 台灣 10 年期公債殖利率 2026-11-04 1.98%（與 physical_ai/hiwin 同一取值，跨模型一致；逾期）https://tradingeconomics.com/taiwan/government-bond-yield,,無風險利率（台灣 10 年期公債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
@@ -53,9 +49,12 @@ ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；�
 wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
 dps_tgt,=payout*PL!F§EPSB§,元,Derived,,,發放率 × 情境 B FY2026 EPS,,評價日到目標時點之每股股利（FY2026 盈餘，2027 年發放）,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
-w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E × FY2027 EPS）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E × FY2028 EPS）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺貿聯對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
-pe_med,"=MEDIAN(pe_aph,pe_tel,pe_lux,pe_lotes,pe_sinbon,pe_delta)",x,Derived,=pe_lux,=pe_aph,6 家中位數；少於約 8 家不做迴歸,,同業前瞻 P/E 中位數（6 家；進 Comparable）,低＝6 家最低（立訊）；高＝Amphenol（全球連接器龍頭，資料中心比重高）。各頁資料日 2026-09-03～11-13 不一，違反同一估值日要求，列為限制,
-pe_self,=18.44*px/1875,x,Derived,,,"stockanalysis.com 貿聯總覽頁（2026-10-22 報價 1,875、前瞻 P/E 18.44、β 0.59）https://stockanalysis.com/quote/tpe/3665/：2026-10-22 頁面值 18.44 × 2026-11-20 收盤 ÷ 當時報價 1,875（分母 EPS 不變；為第 3 季財報前的共識）",,貿聯現行前瞻 P/E（換算至 2026-11-20）,只作對照，不進模型,source
+pe_med,"=MEDIAN(pe_aph,pe_tel,pe_lux,pe_lotes,pe_delta)",x,Derived,=pe_lux,=pe_aph,5 家中位數，股價同一收盤日；少於約 8 家不做迴歸,,同業前瞻 P/E 中位數（5 家；進 Comparable）,低＝立訊；高＝Amphenol（全球連接器龍頭，資料中心比重高）。分母 EPS 停在各家頁面日（10 月 16 日至 12 月 4 日）,
+pe_self,=18.44*px/1875,x,Derived,,,"stockanalysis.com 貿聯總覽頁（2026-10-22 報價 1,875、前瞻 P/E 18.44、β 0.59）https://stockanalysis.com/quote/tpe/3665/：2026-10-22 頁面值 18.44 × 最新收盤 ÷ 當時報價 1,875（分母 EPS 不變；為第 3 季財報前的共識）",,貿聯現行前瞻 P/E（換算至現價）,只作對照，不進模型,source
 cons_e26,"=AVERAGE(75.18,77.15,76.4)",元,Interested-party,,,旺得富理財網 2026-11-16（元大投顧、富邦投顧預估）https://wantrich.chinatimes.com/news/20261116900230-420101：元大 75.18、富邦 77.15；科技新報 2026-11-16（轉述美系外資報告：第 3 季營業費用、2026–2028 年 EPS 預估、Interplex 10 月營收）https://finance.technews.tw/2026/11/16/morgan-stanley-lowered-its-target-price-for-tradelink-ky-to-nt2500/：76.4,,賣方 FY2026 EPS 預估平均（三家）,只作對照，不進模型,source
 cons_e27,"=AVERAGE(132.56,133.76,138.6)",元,Interested-party,,,旺得富理財網 2026-11-16（元大投顧、富邦投顧預估）https://wantrich.chinatimes.com/news/20261116900230-420101：元大 132.56、富邦 133.76；科技新報 2026-11-16（轉述美系外資報告：第 3 季營業費用、2026–2028 年 EPS 預估、Interplex 10 月營收）https://finance.technews.tw/2026/11/16/morgan-stanley-lowered-its-target-price-for-tradelink-ky-to-nt2500/：138.6,,賣方 FY2027 EPS 預估平均（三家）,只作對照，不進模型；第 3 季財報後（2026-11-16）,source
+nov_rev,11043.0,NT$M,Verified,,,貿聯 2026 年 11 月營收（月減 6.78%、年增 68.88%、1–11 月 948.54 億元；公司 2026-12-04 公告）https://www.aiposthub.com/bizlink-3665-nov-2026-revenue-110-4b-20261208/,,2026 年 11 月合併營收,,
+mi_v,187.64,NT$M,Verified,,,同資產負債表頁：187.64,,非控制權益（2026-09-30 帳面）,v0.1 未扣,
+inv_v,1399.0,NT$M,Verified,,,"同資產負債表頁：1,399",,長期投資（2026-09-30 帳面）,v0.1 未計入；以帳面計,

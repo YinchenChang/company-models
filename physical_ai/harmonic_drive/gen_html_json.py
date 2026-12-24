@@ -26,7 +26,7 @@ def find(sh, text, col="A", start=1, end=None, exact=True):
 # ---- Val ----
 VL = {k: find("Val", t, exact=False) for k, t in dict(
     ke="股權成本 ke", kd_at="稅後債務成本", e_mv="股權市值", d_bv="負債（借款", wacc="WACC", g_show="永續成長率 g", ronic="RONIC",
-    ev="企業價值 EV", tvs="終值占 EV", dcf="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", cmpu="Comparable 未調整（同業",
+    ev="企業價值 EV", tvs="終值占 EV", dcf="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", eps28="目標時點未來 12 個月 EPS（FY2027 剩餘月份＋FY2028）", cmpu="Comparable 未調整（同業",
     cmp="Comparable（× 相對倍數係數", wt="情境加權前", w="情境權重", dcf_tp="DCF 目標價（情境加權）", cmp_tp="Comparable 目標價（情境加權",
     cmpu_tp="Comparable 未調整（情境加權）", tp="目標價（DCF 與 Comparable 加權）", px="現價（股價基準日）", up="上檔空間：加權目標價",
     rating="估值評等", gate="收支關卡：", gate_b="入不敷出判定用", gate_t="入不敷出判定", rec="投資建議", dist="距最近級距邊界",
@@ -175,8 +175,8 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[va(k)] + [v(k, f, c) for c in "BCD"] for k, f in (("ev", "n1"), ("tvs", "p1"), ("dcf", "n0"))]},
     {"type": "table", "collapse": True, "summary": "展開：股權市值、負債與 DCF 明細",
      "head": ["項目", "數值"], "rows": [[va(k), v(k, "n1")] for k in ("e_mv", "d_bv")]},
-    {"type": "table", "caption": "Comparable（同業前瞻 P/E × 模型 FY2027 EPS）與情境加權", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[va(k)] + [v(k, f, c) for c in "BCD"] for k, f in (("eps27", "n1"), ("cmpu", "n0"), ("cmp", "n0"), ("wt", "n0"), ("w", "p0"))]},
+    {"type": "table", "caption": "Comparable（同業前瞻 P/E × 模型目標時點之後一年的 EPS）與情境加權", "head": ["項目", "情境 A", "情境 B", "情境 C"],
+     "rows": [[va(k)] + [v(k, f, c) for c in "BCD"] for k, f in (("eps27", "n1"), ("eps28", "n1"), ("cmpu", "n0"), ("cmp", "n0"), ("wt", "n0"), ("w", "p0"))]},
     {"type": "table", "caption": "上檔空間三段歸因與相對倍數", "head": ["項目", "數值", "說明"],
      "rows": [[va(k), v(k, f), f"@Val!E{VL[k]}"] for k, f in (("att_d", "sp1"), ("att_c", "sp1"), ("att_r", "sp1"), ("relnow", "n2"), ("relreq", "n2"), ("relflip", "n2"))]},
     {"type": "table", "collapse": True, "summary": "展開：同業倍數（Comp 頁）",

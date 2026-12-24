@@ -2,7 +2,7 @@
  "folder": "physical_ai/sunny",
  "own_symbol": "2382.HK",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；2026-12-24 補豪威",
  "items": [
   {
    "sheet": "In",
@@ -145,6 +145,26 @@
    "symbol": "2382.HK",
    "anchor": 58.5,
    "anchor_close": 58.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E119",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "603501.SS",
+     "anchor_close": 83.910004,
+     "text": "83.91"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H119",
+   "kind": "note",
+   "symbol": "603501.SS",
+   "anchor": 83.910004,
+   "anchor_close": 83.910004
   }
  ]
 }
