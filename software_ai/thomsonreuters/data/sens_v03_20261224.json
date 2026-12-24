@@ -1,6 +1,6 @@
 {
- "fingerprint": "3b07470f45e2",
- "build_id": "thomsonreuters-v0.3-3b07470f45e2",
+ "fingerprint": "ed467592b32d",
+ "build_id": "thomsonreuters-v0.3-ed467592b32d",
  "base_tp": 102.248140935972,
  "base_dcf": 78.5453548474893,
  "base_rec": "中立",
@@ -964,7 +964,7 @@
    "side": "資料庫",
    "label": "同業 P／S＝資料庫最近一季中位（對照）",
    "setting": "同業 P／S＝資料庫最近一季中位（對照）",
-   "tp": 76.7203986077322,
+   "tp": 90.8731758627134,
    "dcf": 78.5453548474893,
    "rec": "中立"
   },
