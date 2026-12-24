@@ -193,7 +193,7 @@ add("oth_net", "FY2027 起財務收支與權益法淨額", "JPY M", -22000, -150
 add("nci_pct", "非控制權益占淨利比例（也用於估值：非控制權益分走的價值比例）", "比例", 0.09, 0.12, 0.15, DE, "2026 前三季 6,691 ÷（53,040＋6,691）＝11.2%（SAQ）；電通綜研利益占比上升；基準 12%")
 add("capex_pct", "資本支出占淨營收", "比例", 0.02, 0.024, 0.028, DE, "2026 前三季 21,165 ÷ 867,156＝2.44%；FY2025 26,916 ÷ 1,197,530＝2.25%（StockAnalysis 季度現金流量表）")
 add("lease_pct", "租賃付款（本金＋利息）占淨營收", "比例", 0.034, 0.037, 0.040, DE, YSR + "：FY2025 租賃債務償還（本金）37,040＋租賃債務利息費用 7,152＝44,192 ÷ 淨營收 1,197,530＝3.69%（另有短期與少額租賃 6,765 已在營業費用內；三者合計與揭露的租賃現金流出總額 50,958 相符）；2026 前三季本金 26,926 ÷ 867,156＝3.11%（前一版只計本金，漏了利息）；FCFF 扣租賃付款、租賃負債不列債務")
-add("li_pct", "租賃付款中的利息比例（現金財務收支用）", "比例", 0.14, 0.16, 0.18, DE, YSR + "：FY2025 租賃債務利息費用 7,152 ÷（本金 37,040＋利息 7,152）＝16.2%；FY2024 7,080 ÷（39,482＋7,080）＝15.2%")
+add("li_pct", "租賃付款中的利息比例（現金財務收支與終值用）", "比例", 0.14, 0.16, 0.18, DE, YSR + "：FY2025 租賃債務利息費用 7,152 ÷（本金 37,040＋利息 7,152）＝16.2%；FY2024 7,080 ÷（39,482＋7,080）＝15.2%")
 add("wc_k", "營運資金增加占營收增量比例（負值＝流入）", "比例", -0.10, 0.0, 0.10, AS, "代理商應付媒體款大於應收；年度營運資金變動方向不穩（FY2024 全年 −114,899、FY2025 全年 −28,649、2026 前三季 −19,575，負值為流出；有價證券報告書、決算短信）；基準 0")
 add("m9_wc", "2026 前三季營運資金流出", "JPY M", None, 19575.0, None, D0, Q3T + "現金流量表「營運資金增減額」−19,575：應收減少 244,907、存貨增加 12,359、其他流動資產增加 12,529、應付減少 210,597、其他流動負債減少 28,996（各項捨去尾數，加總差 1）")
 add("wc_q4r", "前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）", "比例", 0.5, 1.0, 1.0, AS, "公司口徑：2025 前三季流出 77,348、全年流出 28,649，即第四季流入 48,699（回流 63%；有價證券報告書、決算短信）；基準假設全數回流、比 2025 年樂觀，低案回流一半；資產負債表日用 9-30 現金，口徑一致")
@@ -989,8 +989,8 @@ for i, rk in enumerate(risks, 25):
 Rm.cell(31, 1, "工作表：README、In、Q、Seg、PL、DCF、Val、RevDCF、Recon、Sens、Sources")
 Rm["A33"] = "頁"; Rm["B33"] = "輸入"; Rm["C33"] = "推導量"; Rm["D33"] = "因果方向"
 mp = [("Seg", "m9_jp/am/em/ap、y9_*、f25_*、m25_*、o9_*、g4_*、om_q4d、g_jp、g_am27、g_am、g_em、g_ap、mi_d、cen_cut、salr、k_jp、hc26、hrs、hg、a27、a32_A/B/C、r_A/B/C、n27、n32_A/B/C、d27、d32_A/B/C、u27、u32_A/B/C、c_u、cs、tlen、cps、fxj、px_dec", "四分部淨營收、分部利益率、定價侵蝕、自製流失、新服務、日本淨增量、推論成本、AI 後人力、總部費用", "AI 前成長 → 自動化與流失 → 侵蝕；重組 → 國際利益率"),
-      ("PL", "am_h1、am_run、h1_gain、m9_opu、m9_op、rx_q4、rx27、rx_run、oth9、q4_fin、oth_net、m9_ebt、m9_tax、m9_nci、tax、nci_pct、dep_r、capex_pct、lease_pct、wc_k、m9_wc、wc_q4r、m9_acq、acq_q4、acq_run、dps_f", "調整後營業利益、IFRS 營業利益、EBITA、FCFF、淨利、EPS", "分部利益 − 總部 − 推論成本 → 調整後營業利益 → NOPAT → FCFF"),
-      ("Val", "rf、beta_raw、erp、kd_sp、g_tv、ronic_sp、w_dcf、cm_adj、股數與淨現金", "WACC、DCF、P/S Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × TTM 營收 → 加權"),
+      ("PL", "am_h1、am_run、h1_gain、m9_opu、m9_op、rx_q4、rx27、rx_run、oth9、q4_fin、oth_net、m9_ebt、m9_tax、m9_nci、tax、nci_pct、dep_r、capex_pct、lease_pct、li_pct、wc_k、m9_wc、wc_q4r、m9_acq、acq_q4、acq_run、dps_f", "調整後營業利益、IFRS 營業利益、EBITA、FCFF、淨利、EPS", "分部利益 − 總部 − 推論成本 → 調整後營業利益 → NOPAT → FCFF"),
+      ("Val", "rf、beta_raw、erp、kd_sp、g_tv、ronic_sp、li_pct、w_dcf、cm_adj、股數與淨現金", "WACC、DCF、P/S Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × TTM 營收 → 加權"),
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)

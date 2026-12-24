@@ -180,7 +180,7 @@ def write():
         w = csv.writer(f)
         w.writerow(["指標", "數值", "單位", "期間", "口徑", "出處", "擷取日", "標記", "來源誘因"])
         for m, v, u, per, basis, src, tag, inc in R:
-            w.writerow([m, v, u, per, basis, src, D, tag, inc])
+            w.writerow([m, v, u, per, basis, src, "2026-12-24" if "2026-12-24 讀取" in src else D, tag, inc])
     return p
 
 
