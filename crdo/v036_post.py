@@ -380,8 +380,8 @@ def sens_tor(wb, here):
     tp, dcf, cadj, cu = f"Val!$B${r_tp}", f"Val!$B${lab(V, 'DCF 目標價（情境加權）')}", f"Val!$B${lab(V, 'Comparable 目標價（相對倍數調整後）')}", f"Val!$B${lab(V, 'Comparable 目標價（市場主流同業法）')}"
     r_dcfs = lab(V, "DCF 情境價值推到 12 個月後")
     P = wb["PL"]
-    eps_s = {k: lab(P, "EPS（non-GAAP）", lab(P, f"情境 {k}", exact=True), exact=True) for k in "ABC"}   # PL 頁頂端摘要；Val 前瞻 EPS＝FY2028、FY2029 各半（同 Val 頁公式）
-    fwd = lambda k: f"(PL!F{eps_s[k]}+PL!G{eps_s[k]})/2"
+    eps_s = {k: lab(P, "EPS（non-GAAP）", lab(P, f"情境 {k}", exact=True), exact=True) for k in "ABC"}   # PL 頁頂端摘要；Val 前瞻 EPS＝w_f28 × FY2028＋其餘 FY2029（同 Val 頁公式）
+    fwd = lambda k: f"(w_f28*PL!F{eps_s[k]}+(1-w_f28)*PL!G{eps_s[k]})"
     pmed, coef = f"Val!$B${lab(V, '同業前瞻 P/E 中位數')}", f"Val!$B${lab(V, '相對倍數調整係數')}"
     r_par = lab(SE, "目標價參數敏感度"); hr = r_par + 1
     assert SE.cell(hr, 1).value == "參數", SE.cell(hr, 1).value
@@ -398,7 +398,7 @@ def sens_tor(wb, here):
     frame = [
         ("情境權重 全押保守情境 C／全押樂觀情境 A（基準＝A 30%、B 50%、C 20%）",
          f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*{fwd('C')}", f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*{fwd('A')}",
-         "Val 頁單一情境 DCF 價值；前瞻 EPS＝PL 頁該情境 FY2028、FY2029 EPS 各半（同 Val 頁）"),
+         "Val 頁單一情境 DCF 價值；前瞻 EPS＝In 頁 w_f28 × 該情境 FY2028 EPS＋其餘 FY2029（同 Val 頁）"),
         ("DCF 在加權中的權重 100%（只看現金流折現）／0%（只看同業比較法）（基準＝50%）",
          f"={dcf}", f"={cadj}", "Val 頁：DCF 與 Comparable（調整後）目標價"),
     ]
@@ -605,9 +605,10 @@ def readme13(wb, RVA, PLA, SEN, CO):
     def put(key, *parts):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
-    put("hero", T("現金流折現 "), f'TEXT({dcf},"0")', T(" 美元遠低於現價 "), 'TEXT(px,"0")', T(" 美元，同業比較法 "), f'TEXT({cadj},"0")',
-        T(" 美元高於現價；兩者各半加權 "), f'TEXT({tp},"0")', T(" 美元，評等「"), rec, T("」。這個評等取決於同業本益比："),
-        T("只看現金流折現是「"), "Method!D5", T("」；營收不再成長的情境改用較低本益比時 "), 'TEXT(Method!B8,"0")', T(" 美元，「"), "Method!D8", T("」。"))
+    gate = 'IF(OR(Method!D12<>Method!D4,Method!D11<>Method!D4),"在門檻上，"&Method!D4&"與"&IF(Method!D12<>Method!D4,Method!D12,Method!D11)&"都站得住，不宜單獨作為方向依據：","換幾種讀法評等不變：")'
+    put("hero", T("目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等「"), rec, T("」。"), gate,
+        T("自研晶片改用較高的顆數係數是 "), 'TEXT(Method!B12,"0")', T(" 美元（"), "Method!D12", T("），同業剔除 Broadcom 是 "), 'TEXT(Method!B11,"0")', T(" 美元（"), "Method!D11",
+        T("）。只看現金流折現是"), "Method!D5", T("，只看同業比較是"), "Method!D6", T("。模型 FY2028 每股盈餘比共識"), f'IF(Recon!F{reps28}<0,"低 ","高 ")', f'TEXT(ABS(Recon!F{reps28}),"0%")', T("。"))
     put("rec", T("投資建議「"), rec, T("」成立的前提：現金流折現與同業比較法各占一半；AEC 與光學營收跟著層級的銅纜與光模組市場成長，份額以 FY2027 錨點校準。現金流折現權重提高到七成時評等為"),
         REC5(w70), T("（"), f'TEXT({w70},"+0.0%;-0.0%")', T("），降到三成時為"), REC5(w30), T("（"), f'TEXT({w30},"+0.0%;-0.0%")', T("）。"))
     put("o1", T("目標價：加權目標價 "), f'TEXT({tp},"0.00")', T(" 美元，比現價 "), 'TEXT(px,"0.00")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0.0%")', T("，評等「"), rec,

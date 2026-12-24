@@ -55,6 +55,9 @@ jobs = {"base": {}}
 for k, _, lo, hi in CASES:
     if lo is not None: jobs[f"{k}__lo"] = lo
     if hi is not None: jobs[f"{k}__hi"] = hi
+# Method 頁「自研晶片讀法」（只供對照，不進敏感度表）
+METHOD = {"cst": dict(cst="cst_sh"), "cstf": dict(cst="cst_sh", cstf=1), "cst_lo": dict(cst="cst_sh_lo"), "cst_hi": dict(cst="cst_sh_hi")}
+jobs.update({f"m__{k}": v for k, v in METHOD.items()})
 rc = run(jobs, "cases")
 R = {nm: read(rc, nm) for nm in jobs}
 b = R["base"]
@@ -63,5 +66,6 @@ for k, label, lo, hi in CASES:
     out["biz"][k] = {"label": label, "低": R.get(f"{k}__lo"), "高": R.get(f"{k}__hi")}
     f = lambda nm: f"{R[nm]['tp'] / b['tp'] - 1:+.2%}" if nm in R else "—"
     print(f"{k:7s} 低 {f(k + '__lo')}  高 {f(k + '__hi')}")
-print("基準", b)
+out["method"] = {"_base": b["tp"], **{k: R[f"m__{k}"] for k in METHOD}}
+print("基準", b); print("Method", out["method"])
 json.dump(out, open(os.path.join(HERE, "sens.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
