@@ -102,6 +102,7 @@ SPEC = {
     ["雷射晶片：模組單價、每模組雷射數、雷射單價與份額", ["asp_26", "asp_27", "asp_28", "asp_29", "lpm_26", "lpm_27", "lpm_28", "lpm_29",
                                                        "lasp_26", "lasp_27", "lasp_28", "lasp_29", "lrel_27", "lrel_28", "lrel_29"]],
     ["光模組、OCS、CPO", ["mrel_27", "mrel_28", "mrel_29", "ocsk_27", "ocsk_28", "ocsk_29", "cpo_27", "cpo_28", "cpo_29"]],
+    ["市場路徑以外的 CPO／NPO／scale-up 與長約營收", ["lt_27", "lt_28", "lt_29", "lt_k"]],
     ["錨點的 AI 產品拆分（雷射晶片＝殘差）", ["ocs_1h", "ocs_2h", "cpo_a26", "xcvr_a26"]],
     ["對帳參考（AI IT 資本支出）", ["itc_26", "itc_27", "itc_28", "itc_29"]],
     ["市場量敏感度係數（只進敏感度）", ["mf", "wta_27", "wta_28", "wta_29"]]]],
@@ -183,7 +184,7 @@ def _v13():
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = row(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.6（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "十億股": "n3", "百萬股": "n1", "x": "n2"}.get(str(u).strip(), "n2")
     # ---- 橫幅：200 字內白話＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -204,7 +205,7 @@ def _v13():
     th = S["thesis"]["blocks"]
     chart1 = {"type": "theme", "title": "營收組成（情境 B）與三情境營收（十億美元）", "x": f"@PL!E{hdr0}:G{hdr0}", "fmt": "n1", "stack": True, "pad": 1.35,
               "total": f"@PL!E{r_rvB}:G{r_rvB}",
-              "bars": [{"name": ["AI 相關（雷射晶片、光模組、OCS、CPO）"], "y": f"@PL!E{r_aiB}:G{r_aiB}", "color": "#0b7a80"},
+              "bars": [{"name": ["AI 相關（雷射晶片、光模組、OCS、CPO、長約）"], "y": f"@PL!E{r_aiB}:G{r_aiB}", "color": "#0b7a80"},
                        {"name": ["電信與 DCI、工業與三維感測"], "y": f"@PL!E{r_otB}:G{r_otB}", "color": "#8a8c8c"}],
               "lines": [{"name": ["情境 A 營收"], "y": f"@PL!E{revA}:G{revA}", "color": "#0b7a80", "dash": True},
                         {"name": ["情境 C 營收"], "y": f"@PL!E{revC}:G{revC}", "color": "#b4472f", "dash": True}],

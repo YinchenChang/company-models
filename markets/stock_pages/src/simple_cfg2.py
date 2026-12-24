@@ -228,14 +228,48 @@ def _towa(m):
             f"同業前瞻本益比中位數 {fmt(m.pe_peer, 1)} 倍{_ntm(m, '\u20622027 年 4 月至 \u20622028 年 3 月')}，TOWA 十年倍數只有同業的 {fmt(m.rm, 2)} 倍；市場在定價壓縮成形設備隨 HBM 一起成長（推論）。{_top(m, '日圓')}。")
 
 
+def _twoway(m, un="美元"):
+    """兩種估值方法各自的評等（讀模型，登錄為本頁計算）。"""
+    U = m.U
+    cr = m.calc("重點觀察", "加權目標價（同業比較不調整）", 0.5 * m.tp_dcf + 0.5 * m.tp_craw, "0.5 × 現金流折現 ＋ 0.5 × 同業比較（未調整）")
+    a, b, c = rating(U(m.tp_dcf)), rating(U(m.tp_cadj)), rating(U(cr))
+    return (f"兩種估值方法{'一致' if a == b else '不一致'}：只看現金流折現 {fmt(m.tp_dcf, 0)}（{spct(U(m.tp_dcf), 0)}，{a}）；只看同業比較 {fmt(m.tp_cadj, 0)}（{spct(U(m.tp_cadj), 0)}，{b}）；"
+            f"同業不做歷史倍數調整時加權 {fmt(cr, 0)}（{spct(U(cr), 0)}，{c}）")
+
+
+def _lite_deal(m):
+    if not hasattr(m, "_deal"):
+        mv = _other_px(m, "Marvell", "mrvl/dist/*邁威爾個股模型_v*.xlsx")
+        m._deal = m.calc("重點觀察", "合併條件換算的每股價值（4.5 股 Marvell）", 4.5 * mv, "4.5 × Marvell 現價")
+    return m._deal
+
+
 def _lite(m):
-    c = _B(m, "元件營收（Components）"); e = _B(m, "EPS（non-GAAP）"); a = _B(m, "AI 相關營收", cols="EFG")
-    mv = _other_px(m, "Marvell", "mrvl/dist/*邁威爾個股模型_v*.xlsx")
-    deal = m.calc("重點觀察", "合併條件換算的每股價值（4.5 股 Marvell）", 4.5 * mv, "4.5 × Marvell 現價")
-    return (f"Lumentum 的雷射晶片與光模組營收跟 AI 可插拔光模組市場走，基準情境 AI 相關營收 FY2027 {fmt(a[2], 2)} → FY2028 {fmt(a[3], 2)} 十億美元（\u20602028 年顆數打折），"
-            f"每股盈餘 FY2027 {fmt(e[2], 2)} → FY2028 {fmt(e[3], 2)} 美元；現價是 FY2027 每股盈餘的 {fmt(_pe(m, lab='EPS（non-GAAP）'), 1)} 倍。"
-            f"但現價主要跟著合併條件走：公司與 Marvell 簽約、每股換 4.5 股 Marvell（公司公告），以 Marvell 現價換算是 {fmt(deal, 0)} 美元（推論：現價約為其 {pct(m.px / deal, 0)}）。"
-            f"模型評的是獨立經營的價值，沒有納入合併條件；合併若完成，股價跟 Marvell 連動，放空的理由要改看 Marvell。")
+    d = _lite_deal(m); r = m.B("營收") if hasattr(m, "B") else _B(m, "營收")
+    return (f"已簽併購，股價主要跟著 Marvell 換股價值走，獨立估值僅供參考。每股換 4.5 股 Marvell，現在值 {fmt(d, 0)} 美元，比現價高 {pct(d / m.px - 1, 0)}。"
+            f"</b>獨立來看，已簽長約與 CPO 讓基準營收由 FY2027 {fmt(r[2], 1)} 增到 FY2028 {fmt(r[3], 1)} 十億美元，所以不再看空；但現金流折現仍低於現價，也不到買進。{_twoway(m)}。<b>")
+
+
+def _lite_hook(m):
+    """頁首第一句寫已簽併購與換股價值（取代通用橫幅）。"""
+    _hook("lite")(m)
+    def banner(name, key=""):
+        d = _lite_deal(m)
+        return (f"<p><b>已簽併購，股價主要跟著 Marvell 換股價值走，獨立估值僅供參考：</b>每股換 4.5 股 Marvell，值 <b>{fmt(d, 0)} 美元</b>，比現價 {fmt(m.px, 0)}（{m.px_date}）高 {pct(d / m.px - 1, 0)}。"
+                f"獨立估值目標價 <b>{fmt(m.tp, 0)} 美元（{spct(m.up)}）</b>，{m.rate}；換成較低的量是 {fmt(m.tp_alt, 0)}，{'仍' if m.rate_alt == m.rate else '變成'}{m.rate_alt}。</p>")
+    m.std_banner = banner
+    return ()
+
+
+def _cohr_hook(m):
+    _hook("cohr")(m)
+    b0 = m.std_banner
+    m.std_banner = lambda name, key="": b0(name, "美國對中國的晶片出口管制法案等待簽署，公司曝險未揭露，影響沒有入模。")
+    return ()
+
+
+def _lite_watch(m):
+    return ("⁢2027 年 2 月 9 日 Lumentum 股東會；美國聯邦貿易委員會 12 月 21 日發出的第二次資料要求何時結案；長約出貨是否讓每季營收續增；毛利率能否守住五成以上。")
 
 
 class SndkM(M):
@@ -368,10 +402,9 @@ def _sndk(m):
 
 
 def _cohr(m):
-    d = _B(m, "資料中心"); e = _B(m, "EPS")
-    return (f"Coherent 的資料中心營收跟 AI 可插拔光模組市場走，本庫對年新增量偏空已算進去：基準情境資料中心營收 FY2027 {fmt(d[2], 1)} → FY2028 {fmt(d[3], 1)} 十億美元，每股盈餘 FY2027 {fmt(e[2], 2)} → FY2028 {fmt(e[3], 2)} 美元。"
-            f"現價是 FY2027 每股盈餘的 {fmt(_pe(m), 1)} 倍，同業中位數 {fmt(m.pe_peer, 1)} 倍；市場在定價雷射產能擴張後份額與毛利率續升（推論）。"
-            f"偏空的一側較近：量換成資料中心層讀數是 {_cs(m, '資料中心層', '美元')}，有效份額下修是 {_cs(m, '有效份額', '美元')}。")
+    r = _B(m, "營收"); g = _B(m, "毛利率"); w7 = m.calc("重點觀察", "加權目標價（現金流折現權重 70%）", 0.7 * m.tp_dcf + 0.3 * m.tp_cadj, "0.7 × 現金流折現 ＋ 0.3 × 同業比較")
+    return (f"公司的全年指引與五年 200 億美元長約已放進模型，基準營收 FY2027 {fmt(r[2], 1)} → FY2028 {fmt(r[3], 1)} 十億美元、毛利率升到 {pct(g[3], 1)}；但資本支出也照實際水準上調，兩邊抵掉後仍接近現價。"
+            f"</b>{_twoway(m)}。現金流折現權重提高到七成是 {fmt(w7, 0)}（{spct(m.U(w7), 0)}，{rating(m.U(w7))}）。<b>")
 
 
 def _fabrinet(m):
@@ -572,18 +605,18 @@ CFG2 = {
                  watch="季報與全年指引、HBM 與 CoWoS 擴產計畫、壓縮成形設備占比、面板級封裝的量產投資。",
                  inval="HBM 位元與 CoWoS 擴產的速度、TOWA 在壓縮成形的份額、首台機成本與營益率。",
                  limits=["AI 錨點、HBM 比重與汰換比例是假設；設備需求按產能增量推，對成長率很敏感。", "面板級封裝（公司稱 FY2026 下半開始）沒有建模。"]),
-    "lite": dict(name="Lumentum", why=_T("lite", _lite), relabel=_hook("lite"), v01="LiteM", title="Lumentum", code="LITE", glob="lite/dist/*Lumentum個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP", basis="公司公布的非 GAAP 口徑（排除股票薪酬等項目，明細見模型損益頁的註記）。",
+    "lite": dict(name="Lumentum", why=_T("lite", _lite), relabel=_lite_hook, foot_note="合併的時程、破局費、公司預測與股東會日期取自公司公告與媒體報導", watch_top=_lite_watch, core="已簽長約與 CPO 能放大多少營收、毛利率能不能守住（獨立估值；股價主要看併購）", v01="LiteM", title="Lumentum", code="LITE", glob="lite/dist/*Lumentum個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP", basis="公司公布的非 GAAP 口徑（排除股票薪酬等項目，明細見模型損益頁的註記）。",
                  fy="會計年度到 6 月底前後（FY2027＝\u20622026 年 7 月至 \u20622027 年 6 月）",
-                 intro="Lumentum 的營收先按日曆年推：雷射晶片＝AI 可插拔光模組市場（讀上游網通模型、乘情境顆數係數）÷ 模組單價 × 每模組雷射數 × 雷射單價 × Lumentum 有效份額；光模組、光路交換器（OCS，按 Google TPU 顆數）與共同封裝光學另列；再換成會計年度，分成元件與系統兩塊（公司揭露的口徑）。",
+                 intro="Lumentum 的營收先按日曆年推：雷射晶片＝AI 可插拔光模組市場（讀上游網通模型、乘情境顆數係數）÷ 模組單價 × 每模組雷射數 × 雷射單價 × Lumentum 有效份額；光模組、光路交換器（OCS，按 Google TPU 顆數）與共同封裝光學另列；另加一條上游市場沒有涵蓋的 CPO／NPO／scale-up 與長約營收（公司自己的預測打四折 [Assumed]）；再換成會計年度，分成元件與系統兩塊（公司揭露的口徑）。",
                  seg=[("元件（雷射晶片等）", "元件營收（Components）", "blk"), ("系統（光模組、OCS 等）", "系統營收（Systems）", "blk")], key=("元件營收（Components）", "元件"),
                  key_basis="公司揭露元件與系統兩塊；元件裡的雷射份額由殘差推得，份額相對值、雷射單價與每模組雷射數是假設",
                  seg_pre="FY2025、FY2026 的元件與系統營收是實績；AI 相關的產品拆分不是公司揭露；",
-                 charts=[("元件營收：三個情境差多少？", "元件營收（Components）", None, 1, 2, "＝雷射晶片＋電信與 DCI＋共同封裝光學＋工業與 3D 感測的一半（日曆年換成會計年度）。雷射份額相對值與單價是假設。"),
+                 charts=[("元件營收：三個情境差多少？", "元件營收（Components）", None, 1, 2, "＝雷射晶片＋電信與 DCI＋共同封裝光學＋CPO／NPO 與長約＋工業與 3D 感測的一半（日曆年換成會計年度）。長約金額、雷射份額相對值與單價是假設。"),
                          ("系統營收：三個情境差多少？", "系統營收（Systems）", None, 1, 2, "＝光模組＋光路交換器（OCS）＋工業與 3D 感測的一半；OCS 跟 Google TPU 顆數走（假設）。"),
-                         ("毛利率往哪裡走？", "毛利率", "%", 100, 1, "毛利率路徑 52%、51%、49% 是假設；雷射供給缺口收斂後價格回落是下行路徑。")],
-                 watch="與 Marvell 的合併進度與條件、季報營收與指引、雷射單價與每模組雷射數（矽光替代 EML）、OCS 與共同封裝光學訂單。",
+                         ("毛利率往哪裡走？", "毛利率", "%", 100, 1, "毛利率路徑 54.5%、53.5%、51.5%（FY2027–FY2029）是假設：起點接最近一季實績與第二季指引，之後隨雷射供給缺口收斂、價格回落而下降。")],
+                 watch="與 Marvell 的合併進度（股東會 \u20622027 年 2 月 9 日、反托拉斯審查）、季報營收與指引、雷射單價與每模組雷射數（矽光替代 EML）、OCS 與共同封裝光學訂單。",
                  inval="雷射晶片的份額與單價、AI 光模組市場、合併案的完成與條件。",
-                 limits=["產品拆分、雷射單價、每模組雷射數與份額相對值是假設；雷射份額由殘差推得。", "模型是獨立經營的估值，沒有納入與 Marvell 的合併條件（換股比例 4.5）。", "上游網通模型\u20602028 年的模組數比券商出貨預測低。"]),
+                 limits=["產品拆分、雷射單價、每模組雷射數與份額相對值是假設；雷射份額由殘差推得。", "模型是獨立經營的估值，換股價值只作對照、不進目標價；因監管沒過而破局時 Marvell 付 32 億美元（約每股 35 美元），也沒有入模。", "長約與 CPO 營收依公司為併購所做的內部預測打折（FY2027 營收 75 億、FY2028 營收 140 億美元，媒體整理申報文件，原文表格沒有讀到）。", "同業共識新舊不一：Ciena、Corning 是 11 月資料，Coherent、Fabrinet、AAOI 是 10 月 23 日資料。", "上游網通模型\u20602028 年的模組數比券商出貨預測低。"]),
 
     # ───── 任務 C14（2026-12-19）：AI 算力地圖新增閱讀頁 ─────
     "cbrs": dict(name="Cerebras", v01="CbrsM", noadj_why="上市未滿一年，沒有十年倍數", why=_T("cbrs", _cbrs), relabel=_negfix("cbrs"), title="Cerebras Systems", code="CBRS", glob="cbrs/dist/*Cerebras個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", gaap="非 GAAP",
@@ -634,18 +667,18 @@ CFG2 = {
                  watch="NAND 合約價（每季）、企業級 SSD 出貨、Kioxia 合資的產能與資本支出、季報毛利率。",
                  inval="NAND 合約價能維持多久、AI 企業級 SSD 的位元需求、產業擴產。",
                  limits=["NAND 價格路徑是假設，是每股盈餘最敏感的輸入。", "FY2025 只有部分實績（分拆上市前的期間）。", "同業比較用股價淨值比，沒有本公司的十年倍數。"]),
-    "cohr": dict(name="Coherent", core="份額、單價與毛利率能否撐到 FY2028", why=_T("cohr", _cohr), relabel=_hook("cohr"), title="Coherent", code="COHR", glob="cohr/dist/*Coherent個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP",
+    "cohr": dict(name="Coherent", core="五年長約能不能如期放量、毛利率能不能升上去，足以付得起擴產", why=_T("cohr", _cohr), relabel=_cohr_hook, foot_note="長約金額、公司目標與出口管制法案取自公司法說與媒體報導", title="Coherent", code="COHR", glob="cohr/dist/*Coherent個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP",
                  basis="公司公布的非 GAAP 口徑（排除股票薪酬、併購攤銷等項目，明細見模型損益頁的註記）。",
                  fy="會計年度到 6 月底（FY2027＝\u20622026 年 7 月至 \u20622027 年 6 月）",
-                 intro="Coherent 的資料中心營收＝AI 可插拔光模組市場（網通模型）× Coherent 有效份額（光模組加自製雷射與元件）× 單價係數＋CPO 光學 × CPO 份額；通訊、工業另依成長率推。",
+                 intro="Coherent 的資料中心營收＝AI 可插拔光模組市場（網通模型）× Coherent 有效份額（光模組加自製雷射與元件）× 單價係數＋共同封裝光學（公司的 PhotonLink 產品線，依五年 200 億美元長約推）；通訊、工業另依成長率推。",
                  seg=[("資料中心", "資料中心"), ("通訊", "通訊"), ("工業", "工業")], key=("資料中心", "資料中心"),
                  seg_pre="FY2025 的分部營收是實績；",
-                 key_basis="AI 光模組市場 × 有效份額 × 單價係數；份額相對值與 CPO 份額是假設",
-                 charts=[("資料中心營收：三個情境差多少？", "資料中心", None, 1, 1, "＝AI 可插拔光模組市場 × 有效份額 × 單價係數＋CPO；市場讀網通模型的同字母情境，份額相對值是假設 [Assumed]。"),
-                         ("毛利率往哪裡走？", "毛利率", "%", 100, 1, "非 GAAP 毛利率路徑是假設：光模組占比上升與降價壓低、雷射自製提高 [Assumed]。")],
-                 watch="季報資料中心營收與指引、磷化銦雷射產能、1.6T 光模組份額（對新易盛、中際旭創）、毛利率。",
+                 key_basis="AI 光模組市場 × 有效份額 × 單價係數＋PhotonLink 與長約；份額相對值與長約放量速度是假設",
+                 charts=[("資料中心營收：三個情境差多少？", "資料中心", None, 1, 1, "＝AI 可插拔光模組市場 × 有效份額 × 單價係數＋PhotonLink 與五年長約；市場讀網通模型的同字母情境，份額相對值與長約逐年金額是假設 [Assumed]。"),
+                         ("毛利率往哪裡走？", "毛利率", "%", 100, 1, "非 GAAP 毛利率路徑是假設：FY2028 42.5%、FY2029 44%；公司說 \u20602028 年底前會有單季超過 45%，只採一部分 [Assumed]。")],
+                 watch="PhotonLink 能否如公司所說在 \u20622027 年底前單季超過 2.5 億美元、長約 \u20622028 年初能否放量；季報資料中心營收、資本支出與客戶預付款、1.6T 光模組份額（對新易盛、中際旭創）、毛利率。",
                  inval="可插拔光模組份額、單價與毛利率、AI 光模組市場。",
-                 limits=["份額相對值、CPO 份額、毛利率路徑都是假設，是 FY2028 每股盈餘最敏感的輸入。", "資料中心金額是推導值；有效份額含賣給其他模組廠的雷射元件，與同業份額有部分重疊。", "十年本益比是 GAAP 倍數、有效年數少，套在非 GAAP 每股盈餘上偏高估。"]),
+                 limits=["份額相對值、長約逐年金額、毛利率路徑都是假設；公司只說長約五年 200 億美元，沒有給逐年金額。", "美國對中國的晶片出口管制法案與 11 月核准的 20 億美元買回沒有入模。", "同業共識新舊不一：Ciena、Corning 是 11 月資料，Fabrinet、AAOI 是 10 月 23 日資料。", "資料中心金額是推導值；有效份額含賣給其他模組廠的雷射元件，與同業份額有部分重疊。", "十年本益比是 GAAP 倍數、有效年數少，套在非 GAAP 每股盈餘上偏高估。"]),
     "fabrinet": dict(name="Fabrinet", core="主要客戶的光模組份額下滑後，DCI 與 HPC 能否接上成長", why=_T("fabrinet", _fabrinet), relabel=_hook("fabrinet"), title="Fabrinet", code="FN", glob="fabrinet/dist/*Fabrinet個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP",
                      basis="公司公布的非 GAAP 口徑（排除股票薪酬與全球最低稅補充稅等，明細見模型損益頁的註記）。",
                      fy="會計年度到 6 月底（FY2027＝\u20622026 年 7 月至 \u20622027 年 6 月）",

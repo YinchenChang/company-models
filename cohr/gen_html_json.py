@@ -96,6 +96,7 @@ SPEC = {
                                   "mcpB_26", "mcpB_27", "mcpB_28", "mcpB_29", "mcpC_26", "mcpC_27", "mcpC_28", "mcpC_29"]],
     ["情境顆數係數", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
     ["Coherent 份額、CPO 份額與單價", ["rel_27", "rel_28", "rel_29", "cpo_27", "cpo_28", "cpo_29", "pxr_27", "pxr_28", "pxr_29"]],
+    ["PhotonLink（CPO）與五年長約營收", ["ph_27", "ph_28", "ph_29", "ph_k"]],
     ["會計年度換算與 FY2027 第二季", ["hw", "q2_dg"]],
     ["校準：FY2026 資料中心與通訊拆分（公司只揭露合計）", ["q3_dcc", "q4_dcc", "q4_dcc25", "q4_dg", "q4_cg", "q4_dy", "q4_cy", "h1r26", "q1_dcc"]],
     ["對帳參考（AI IT 資本支出、中際旭創份額）", ["itc_26", "itc_27", "itc_28", "itc_29", "inl_26", "inl_27", "inl_28", "inl_29"]],
@@ -174,7 +175,7 @@ def _v13():
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = row(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "十億股": "n3", "x": "n2"}.get(str(u).strip(), "n2")
     # ---- 橫幅：200 字內白話＋對帳中揭露句；評等規則與歸因移到估值章 ----
