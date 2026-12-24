@@ -94,6 +94,13 @@
    "cell": "A40",
    "kind": "date",
    "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "E66",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "MSFT"
   }
  ]
 }

@@ -33,12 +33,13 @@ for _s in ARGS.set:
         OVR[_k] = float(_v)
     except ValueError:
         OVR[_k] = _v if _v.startswith("=") else "=" + _v
-# v0.4.0（2026-12-25）變動拆解用開關（環境變數 AMZN_OLD，逗號分隔：awso、plong、ant、q4、cx、peers）：把該項還原成 v0.3.11 口徑；
+# v0.4.0（2026-12-25）變動拆解用開關（環境變數 AMZN_OLD，逗號分隔：awso、plong、ant、q4、cx、peers、tp〔目標價時點〕）：把該項還原成 v0.3.11 口徑；
 # AMZN_OLDPEERS（v0.3.2 → v0.3.3 拆解鏈用）時全部還原。正式建置不設。
 OLD = set(filter(None, os.environ.get("AMZN_OLD", "").split(",")))
 if os.environ.get("AMZN_OLDPEERS"):
-    OLD = {"awso", "plong", "ant", "q4", "cx", "peers"}
-for _o, _kv in (("awso", {"awso_g0": 0}), ("plong", {"p_long": 9.5715, "k_long": "=p_long/tk_he_vr200"}), ("ant", {"ant_v": "=965*0.18*(1-liq_disc)"}), ("cx", {"cx_C": 1.0})):
+    OLD = {"awso", "plong", "ant", "q4", "cx", "peers", "tp"}
+for _o, _kv in (("awso", {"awso_g0": 0}), ("plong", {"p_long": 9.5715, "k_long": "=p_long/tk_he_vr200"}), ("ant", {"ant_v": "=965*0.18*(1-liq_disc)"}), ("cx", {"cx_C": 1.0}),
+                ("tp", {"tp_yf": "=(DATE(2027,10,31)-DATE(2026,12,31))/365+0*DATE(2026,11,20)"})):      # 末項為 0，只留每週換價要找的錨點
     if _o in OLD:
         for _k, _v in _kv.items(): OVR.setdefault(_k, _v)
 SENS = json.load(open(ARGS.sens, encoding="utf-8")) if ARGS.sens else {}
@@ -198,7 +199,7 @@ inp("ronic", "永續期新投資報酬率（RONIC；預設＝WACC：永續成長
 inp("w_dcf", "目標價中 DCF 的權重；其餘為分部加總（SOTP）", "%", 0.3, 0.5, 0.7, "Assumed", "工作單第 2 節（[判斷] 預設 DCF 50%＋分部加總 50%）", "Andy 可改；低／高只用於 Sens")
 for s, w in (("A", 0.25), ("B", 0.5), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {SCN[s]}", "%", None, w, None, "Assumed", "工作單第 2 節（[判斷] 預設 A 25%／B 50%／C 25%）", "三者合計 100%")
-inp("tp_yf", "目標價時點（2027-10-31，約 12 個月後）距 DCF 基準日（2026-12-31）年數", "年", None, "=(DATE(2027,10,31)-DATE(2026,12,31))/365", None, "Derived", "目標價約 12 個月後", "v0.3 為 2027-10-27；DCF 情境價值以 ke 推到目標價時點")
+inp("tp_yf", "目標價時點（股價日＋12 個月，隨每週換價移動）距 DCF 基準日（2026-12-31）年數", "年", None, "=(EDATE(DATE(2026,11,20),12)-DATE(2026,12,31))/365", None, "Derived", "EDATE 括號內是股價日（錨點 2026-11-20；每週換價換成最新收盤日）", "v0.4.0：與 Alphabet、Meta、Microsoft 同一規則；以前寫死 2027-10-31，股價換到 12 月後只剩 10 個月")
 KEYFILL |= {"w_dcf", "w_A", "w_B", "w_C", "tg", "ronic"}
 
 TRN = SNAP["items"]["IF_NonNV_Hold_Trn"]["values"]; TRO = SNAP["items"]["IF_NonNV_Out_Trn"]["values"]
@@ -302,7 +303,7 @@ inp("dps", "每股股利", "US$", None, 0, None, "Verified", S_PR26Q3, "Amazon �
 sec("G. 持股（分部加總與 DCF 都加；預測期業外評價損益設 0）")
 inp("ant_shs", "Amazon 持有的 Anthropic 普通股（含可轉換票據全數轉換）", "十億股", 1.936452353, 3.484128662, None, "Verified", "Anthropic 424B4（2026-11-19；SEC EDGAR accession 0001628280-26-074944）：發行後持有 1,936,452,353 股；可轉換票據全數轉換後 3,484,128,662 股（占全部股本 23.6%）", "交叉核對：Amazon 10-Q（2026-09-30）1.64 億＋1.84 億股優先股 × 10＝34.8 億股。低＝未轉換的票據完全不計（極端值；票據仍有價值）")
 inp("ant_px", "Anthropic 股價（最新收盤；每週換價）", "US$", None, 88.910004, None, "Verified", "markets/prices/closes_latest.csv｜ANT（錨點 2026-11-20 收盤 88.910004）", "每週換價自動跟著收盤走；v0.3.11 以前用 Series H 投後估值 9,650 億美元 × 持股 18%")
-inp("ant_disc", "Anthropic 持股折價（鎖定期＋處分稅）", "%", 0.0, 0.20, 0.35, "Assumed", "424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11，晚於目標價時點）；處分利得約課 21% 稅（成本約 180 億美元）", "市價本來就是少數股東成交的價格，不另打少數股權折價；與 Microsoft 模型同一個折價")
+inp("ant_disc", "Anthropic 持股折價（約等於處分稅）", "%", 0.0, 0.20, 0.30, "Assumed", "424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11）；處分利得約課 21% 聯邦稅（成本約 180 億美元，稅約占市值兩成）", "扣掉兩成大約只夠付處分稅，鎖定期沒有另外打折；市價是少數股東成交的價格，不另打少數股權折價。Microsoft、Amazon、Alphabet、Meta 四檔同一規則（低–高 0%–30%）")
 inp("ant_v", "Anthropic 持股價值（扣折價）", "US$bn", None, "=ant_shs*ant_px*(1-ant_disc)", None, "Derived", "股數 × 市價 ×（1 − 折價）", "")
 inp("inv_oth", "Anthropic、OpenAI 以外的非營業權益投資（帳面，2026-09-30）", "US$bn", None, 0.0 if os.environ.get("AMZN_OLDPEERS") else "=4.3+0.395+1.2", None, "Derived", "Amazon 10-Q（2026-09-30）附註 1 Non-Marketable Investments：認股權證公允價值 4.3＋權益法投資 0.395＋其他非上市股權約 1.2（＝非權益法私人股權 143.7 − Anthropic 無表決權優先股約 92.5 − OpenAI Series C 50.0，推算）", "規格 3a 非營業權益投資以帳面計入（上市權益證券已在現金與有價證券內）。v0.3.10 以前未計（Gemini G-A01 第 18 批 A01-amzn-01）")
 inp("oai_val", "OpenAI 投後估值（投前 730＋該輪 110）", "US$bn", None, 840, None, "Derived", S_OAI, "")
@@ -977,9 +978,9 @@ def engine(eid, s, sheets, over=None, tag=""):
     V.row("eq", "股權價值", "US$bn", {"C": f"={v('ev', 'C')}-{v('nd26', 'C')}+{v('hold', 'C')}"})
     V.row("ps", "每股價值（2026-12-31；÷ 稀釋股數 sh_val＝流通股數＋未歸屬獎勵：未來 SBC 視為現金成本，既有未歸屬獎勵另計稀釋，規格 §3）", "US$", {"C": f"={v('eq', 'C')}/" + ("sh_out" if os.environ.get("AMZN_OLDPEERS") else "sh_val")}, "0.00")
     V.row("dcf12", "DCF 情境價值推到目標價時點（×（1＋ke）^tp_yf − 期間股利）", "US$", {"C": f"={v('ps', 'C')}*(1+ke)^tp_yf-dps*tp_yf"}, "0.00", bold=True)
-    V.sec("分部加總（SOTP）：目標價時點的未來 12 個月 EBITDA（FY2027 權重 1 − tp_yf、FY2028 權重 tp_yf）× 同業 NTM EV/EBITDA 中位數；EBITDA 用 SBC 加回口徑（與同業倍數同口徑，SBC 按營收比例分攤）；AWS AI 用自身 DCF（F3）")
+    V.sec("分部加總（SOTP）：目標價時點的未來 12 個月 EBITDA（目標價時點在 2027 年內：FY2027 權重 1 − tp_yf、FY2028 權重 tp_yf；跨進 2028 年後改用 FY2028、FY2029）× 同業 NTM EV/EBITDA 中位數；EBITDA 用 SBC 加回口徑（與同業倍數同口徑，SBC 按營收比例分攤）；AWS AI 用自身 DCF（F3）")
     sbcw = lambda num, c: f"{P('sbc_ab')}*{k_('sbc', c)}*{num}/{S.t('tot', c)}"
-    fw = lambda f: f"=(1-tp_yf)*({f('H')})+tp_yf*({f('I')})"
+    fw = lambda f: f"=MAX(0,1-tp_yf)*({f('H')})+(1-ABS(tp_yf-1))*({f('I')})+MAX(0,tp_yf-1)*({f('J')})"
     for k, lab, mult, extra in (("ads", "廣告", f"m_ads*{P('m_x')}", lambda c: sbcw(S.t('rev_ad', c), c)),
                                 ("rt", "零售本業（讀法 2：加回自用 AI 營運成本，自用 AI 價值中性）", f"m_retail*{P('m_x')}",
                                  lambda c: sbcw(f"({S.t('rt', c)}-{S.t('rev_ad', c)})", c) + f"+{rd}*(1-{P('ext_sh')})*{T.t('opex', c)}"),
@@ -1025,7 +1026,7 @@ SH["Seg"]["A1"] = ("Seg — 營收分部層：官方分部 North America、Inter
 SH["PL"]["A1"] = "PL — 分部營收 → 分部營業利益 → 合併營業利益 → 業外、稅 → 淨利 → EPS。廣告利潤率 m_ad 驅動北美／國際利益率（廣告營收依零售地區比例分攤；零售本業利益率＝分部利益扣廣告利潤後的殘差）"
 SH["PL"]["A2"] = "第 4–10 列：跨情境核對（三情境絕對值合計；tools/segment_check 讀本區）；實績欄為公司揭露值的核對"
 SH["CF"]["A1"] = "CF — 營運現金（淨利＋分部折舊＋SBC＋其他）− 資本支出（AI＋AWS 其他＋零售）− 融資租賃本金 → 自由現金流；股利 0、回購 0（Amazon 無）；現金低於最低現金即舉債。FY2026＝9M 實績＋Q4 模型"
-SH["Val"]["A1"] = "Val — 目標價約 12 個月後（2027-10-31）：DCF（FCFF、WACC；基準日 2026-12-31）50%＋分部加總（同業 NTM EV/EBITDA）50%；情境權重 A 25%／B 50%／C 25%；五級投資建議"
+SH["Val"]["A1"] = '="Val — 目標價（股價日＋12 個月，"&TEXT(DATE(2026,12,31)+ROUND(tp_yf*365,0),"yyyy-mm-dd")&"）：DCF（FCFF、WACC；基準日 2026-12-31）50%＋分部加總（同業 NTM EV/EBITDA）50%；情境權重 A 25%／B 50%／C 25%；五級投資建議"'
 
 # PL 頁：跨情境核對（第一個同名列，segment_check 讀取）
 PLS = SH["PL"]
@@ -1081,7 +1082,7 @@ def vrow(r_, key, label, cells, fmt="#,##0.00", note=""):
     if note: V.cell(r_, 5, note)
     VR[key] = r_; REG[("VX", key)] = ("Val", r_)
 sc3 = lambda blk, key, col: {c: f"={tk_(s, blk, key, col)}" for c, s in zip("BCD", SC)}
-vrow(5, "dcf12", "DCF 情境價值推到 12 個月後", sc3("V", "dcf12", "C"), note="FCFF 以 WACC 折到 2026-12-31，再以 ke 推到 2027-10-31")
+vrow(5, "dcf12", "DCF 情境價值推到 12 個月後", sc3("V", "dcf12", "C"), note='="FCFF 以 WACC 折到 2026-12-31，再以 ke 推到 "&TEXT(DATE(2026,12,31)+ROUND(tp_yf*365,0),"yyyy-mm-dd")')
 vrow(6, "sotp", "Comparable（分部加總）情境價值", sc3("V", "sotp", "C"), note="廣告、零售本業、AWS 其他、AWS AI 各乘同業倍數；＋持股 − 淨負債")
 vrow(7, "tps", "情境目標價（DCF 50%＋分部加總 50%）", sc3("V", "tp", "C"))
 vrow(8, "tvsh", "永續價值占 DCF 企業價值", sc3("V", "tvsh", "C"), "0.0%")
@@ -1227,9 +1228,9 @@ case("sbc_ab", "分部加總計入未來授予的稀釋（EBITDA 不加回 SBC�
 case("ant_shs", "Anthropic 持股股數（低＝未轉換票據不計）")
 case("ant_disc", "Anthropic 持股折價")
 def _ant_own():
-    """本專案自己的 Anthropic 目標價（閱讀頁登錄清單）；只作並列，不進主值。"""
-    j = json.load(open(os.path.join(ROOT, "markets", "stock_pages", "ledger", "anthropic.json"), encoding="utf-8"))
-    return next(float(x["value"]) for x in j if x.get("label") == "加權目標價" and x.get("fig") == "橫幅")
+    """本專案自己的 Anthropic 目標價（anthropic/dist 現行成品）；只作並列，不進主值。"""
+    sys.path.insert(0, os.path.join(ROOT, "microsoft")); import peers_evsep as _E
+    return _E.ant_tp()
 ANT_OWN = _ant_own()
 case("ant_v", "Anthropic 改用本專案自己的目標價（不用市價）", f"市價 → {ANT_OWN:.2f} 美元", sets={"基準": [("ant_v", f"=ant_shs*{ANT_OWN}*(1-ant_disc)")]})
 case("liq_disc", "OpenAI 持股流動性折價")
@@ -1360,7 +1361,7 @@ for k, lab, prv in CHAIN:
 s3 = SENS.get("chain|S3", {}).get("tp")
 sP = SENS.get("chain|P", {}).get("tp")
 CH_ROWS.append(rec("(d) 2026Q3 分部折舊：推導（Q2 × 現金流量表 D&A 季增比）→ 10-Q（北美 4.57、國際 1.35、AWS 9.23；只進 9M26 實績欄）", f"=IF({_ok},{sP}-{s3},\"快照過期\")" if (s3 and sP) else None, None, "重算快照 chain|P（本版輸入、同業倍數仍為 2026-10-07／10-08 原值）− chain|S3", fmt="0.00", gap=False))
-CH_ROWS.append(rec("(e) 同業倍數（非 AI 雲端、數位廣告、零售）由 2026-10-07／10-08 換到 2026-11-20 收盤（v0.3.8、v0.3.9 原地修改，工作單 px1113、px1120；倍數 × 收盤比，近似）；另含 v0.3.11 淨現金橋更正（其他非營業權益投資、DCF 每股分母）與 v0.4.0 假設修正（Anthropic 市價、AWS 其他起點、長約口徑、Q4 指引、情境 C 資本支出；單項影響見 README）；拆解鏈以 AMZN_OLDPEERS 一併還原", f"=Val!B19-{sP}" if sP else None, None, "活公式＝本版 − chain|P；(a)–(d) 以原同業倍數重算（AMZN_OLDPEERS=1）", fmt="0.00", gap=False))
+CH_ROWS.append(rec("(e) 同業倍數（非 AI 雲端、數位廣告、零售）由 2026-10-07／10-08 換到 2026-11-20 收盤（v0.3.8、v0.3.9 原地修改，工作單 px1113、px1120；倍數 × 收盤比，近似）；另含 v0.3.11 淨現金橋更正（其他非營業權益投資、DCF 每股分母）與 v0.4.0 假設修正（Anthropic 市價 × 80%、目標時點＝股價日＋12 個月、AWS 其他起點、長約口徑、Q4 指引、情境 C 資本支出；單項影響見 README）；拆解鏈以 AMZN_OLDPEERS 一併還原", f"=Val!B19-{sP}" if sP else None, None, "活公式＝本版 − chain|P；(a)–(d) 以原同業倍數重算（AMZN_OLDPEERS=1）", fmt="0.00", gap=False))
 RC_SUM = rec("拆解合計（(a)–(d)）", "=" + "+".join(f"B{x}" for x in CH_ROWS) if SENS else None, None, "", fmt="0.00", gap=False)
 RC_TOT = rec("總變動＝v0.3.3 − v0.3.2", f"=Val!B19-B{RC_B0}", None, "", fmt="0.00", gap=False)
 rec("檢查：拆解合計 − 總變動（應為 0）", f"=B{RC_SUM}-B{RC_TOT}" if SENS else 0, None, "", fmt="0.000000", gap=False, check=True)

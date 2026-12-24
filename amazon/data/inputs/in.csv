@@ -19,7 +19,7 @@ wacc,=px_val*sh_out/(px_val*sh_out+debt_q3+fin_debt)*ke+(debt_q3+fin_debt)/(px_v
 tg,0.03,%,Assumed,0.02,0.04,工作單第 2 節（g 3%）,,永續成長率 g,,
 ronic,=wacc,%,Assumed,,=wacc+0.05,判斷（v0.3 報告第 5 節；F5）,,永續期新投資報酬率（RONIC；預設＝WACC：永續成長不創造價值）,高值＝WACC＋5pt（Sens）,
 w_dcf,0.5,%,Assumed,0.3,0.7,工作單第 2 節（[判斷] 預設 DCF 50%＋分部加總 50%）,,目標價中 DCF 的權重；其餘為分部加總（SOTP）,Andy 可改；低／高只用於 Sens,
-tp_yf,"=(DATE(2027,10,31)-DATE(2026,12,31))/365",年,Derived,,,目標價約 12 個月後,,目標價時點（2027-10-31，約 12 個月後）距 DCF 基準日（2026-12-31）年數,v0.3 為 2027-10-27；DCF 情境價值以 ke 推到目標價時點,
+tp_yf,"=(EDATE(DATE(2026,11,20),12)-DATE(2026,12,31))/365",年,Derived,,,EDATE 括號內是股價日（錨點 2026-11-20；每週換價換成最新收盤日）,,目標價時點（股價日＋12 個月，隨每週換價移動）距 DCF 基準日（2026-12-31）年數,v0.4.0：與 Alphabet、Meta、Microsoft 同一規則；以前寫死 2027-10-31，股價換到 12 月後只剩 10 個月,
 mw_ye23,120,MW,Assumed,,,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役 MW（2023 年底）,公司未揭露 AI 在役 MW；只用於歷史分拆與折舊年份,
 mw_ye24,360,MW,Assumed,,,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役 MW（2024 年底）,同上,
 mw_ye25,1440,MW,Assumed,1100,1800,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役 MW（2025 年底）,"Trainium2 1.4M 顆 × 0.871 kW ≈ 1,220 MW-IT（事實總帳 chip.trn2.mwFromLanded）",
@@ -85,7 +85,7 @@ inv_q4,0,US$bn,Assumed,,15.0,S02；S14,,2026Q4 策略投資,Q3 收購與投資 2
 dps,0,US$,Verified,,,S14,,每股股利,Amazon 未發放現金股利；9M26 無回購（現金流量表融資段無買回列）,source
 ant_shs,3.484128662,十億股,Verified,1.936452353,,"Anthropic 424B4（2026-11-19；SEC EDGAR accession 0001628280-26-074944）：發行後持有 1,936,452,353 股；可轉換票據全數轉換後 3,484,128,662 股（占全部股本 23.6%）",,Amazon 持有的 Anthropic 普通股（含可轉換票據全數轉換）,交叉核對：Amazon 10-Q（2026-09-30）1.64 億＋1.84 億股優先股 × 10＝34.8 億股。低＝未轉換的票據完全不計（極端值；票據仍有價值）,
 ant_px,88.910004,US$,Verified,,,markets/prices/closes_latest.csv｜ANT（錨點 2026-11-20 收盤 88.910004）,,Anthropic 股價（最新收盤；每週換價）,"每週換價自動跟著收盤走；v0.3.11 以前用 Series H 投後估值 9,650 億美元 × 持股 18%",
-ant_disc,0.2,%,Assumed,0.0,0.35,424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11，晚於目標價時點）；處分利得約課 21% 稅（成本約 180 億美元）,,Anthropic 持股折價（鎖定期＋處分稅）,市價本來就是少數股東成交的價格，不另打少數股權折價；與 Microsoft 模型同一個折價,
+ant_disc,0.2,%,Assumed,0.0,0.3,424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11）；處分利得約課 21% 聯邦稅（成本約 180 億美元，稅約占市值兩成）,,Anthropic 持股折價（約等於處分稅）,扣掉兩成大約只夠付處分稅，鎖定期沒有另外打折；市價是少數股東成交的價格，不另打少數股權折價。Microsoft、Amazon、Alphabet、Meta 四檔同一規則（低–高 0%–30%）,
 ant_v,=ant_shs*ant_px*(1-ant_disc),US$bn,Derived,,,股數 × 市價 ×（1 − 折價）,,Anthropic 持股價值（扣折價）,,
 oai_val,840,US$bn,Derived,,,S36,,OpenAI 投後估值（投前 730＋該輪 110）,,source
 oai_sh,0.0595,%,Derived,,,沿用 v0.2.2,,Amazon 持有 OpenAI 比例（投入 50 ÷ 840）,資本結構（PBC＋基金會）可能使比例不同,

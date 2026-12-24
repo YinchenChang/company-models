@@ -24,21 +24,21 @@
   "page": "Amazon",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 262.896029079816,
+  "value": 267.198289420703,
   "source": "Val!B19"
  },
  {
   "page": "Amazon",
   "fig": "橫幅",
   "label": "現金流折現目標價",
-  "value": 187.857501830677,
+  "value": 190.902624546663,
   "source": "Val!B17"
  },
  {
   "page": "Amazon",
   "fig": "橫幅",
   "label": "分部加總目標價",
-  "value": 337.934556328955,
+  "value": 343.493954294743,
   "source": "Val!B18"
  },
  {
@@ -52,7 +52,7 @@
   "page": "Amazon",
   "fig": "橫幅",
   "label": "上檔（對模型用現價）",
-  "value": -0.03785668752287674,
+  "value": -0.022111333627617857,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
@@ -73,63 +73,63 @@
   "page": "Amazon",
   "fig": "表2",
   "label": "情境目標價 樂觀",
-  "value": 308.49126923775,
+  "value": 313.506287579281,
   "source": "Val!B7"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "情境目標價 基準",
-  "value": 254.760126509118,
+  "value": 258.934948399073,
   "source": "Val!C7"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "情境目標價 保守",
-  "value": 233.572594063277,
+  "value": 237.416973305385,
   "source": "Val!D7"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 樂觀",
-  "value": 233.601303714271,
+  "value": 237.387921919517,
   "source": "Val!B5"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 基準",
-  "value": 179.633492140503,
+  "value": 182.545305733989,
   "source": "Val!C5"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 保守",
-  "value": 158.561719327431,
+  "value": 161.131964799156,
   "source": "Val!D5"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "分部加總每股 樂觀",
-  "value": 383.38123476123,
+  "value": 389.624653239045,
   "source": "Val!B6"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "分部加總每股 基準",
-  "value": 329.886760877733,
+  "value": 335.324591064157,
   "source": "Val!C6"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "分部加總每股 保守",
-  "value": 308.583468799123,
+  "value": 313.701981811615,
   "source": "Val!D6"
  },
  {
@@ -213,105 +213,105 @@
   "page": "Amazon",
   "fig": "圖1",
   "label": "自用 AI 只計成本的加權目標價",
-  "value": 244.115125628552,
+  "value": 247.910217254903,
   "source": "Val!B33"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "敏感度：量：AI 容量新增速度低案 的加權目標價",
-  "value": 261.297503523732,
+  "value": 265.546848357782,
   "source": "Sens!D17"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "敏感度：量：AI 容量新增速度高案 的加權目標價",
-  "value": 264.49432565025,
+  "value": 268.84949882482,
   "source": "Sens!D18"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "敏感度：折現率低案 的加權目標價",
-  "value": 274.210873085638,
+  "value": 278.677666266213,
   "source": "Sens!D77"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "敏感度：折現率高案 的加權目標價",
-  "value": 253.528637902014,
+  "value": 257.693158827098,
   "source": "Sens!D78"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.03785668752287674,
+  "value": -0.022111333627617857,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "只看樂觀情境 上檔",
-  "value": 0.12901215242230823,
+  "value": 0.14736604835654177,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "只看保守情境 上檔",
-  "value": -0.14517419626871964,
+  "value": -0.1311045893926983,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "量：AI 容量新增速度低案 上檔",
-  "value": -0.043706949616957425,
+  "value": -0.028155255174098004,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "量：AI 容量新增速度高案 上檔",
-  "value": -0.032007263467364266,
+  "value": -0.016068259902878745,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "折現率低案 上檔",
-  "value": 0.0035532247151599528,
+  "value": 0.019900733659860892,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "折現率高案 上檔",
-  "value": -0.07213933838156694,
+  "value": -0.05689808132734153,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "自用 AI 只計成本、不計價值 上檔",
-  "value": -0.10659078259901844,
+  "value": -0.09270155786895251,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "只看現金流折現 上檔",
-  "value": -0.31248166920706955,
+  "value": -0.30133717049739683,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖1",
   "label": "只看分部加總 上檔",
-  "value": 0.23676829416131606,
+  "value": 0.2571145032421609,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
@@ -920,56 +920,56 @@
   "page": "Amazon",
   "fig": "重點",
   "label": "分部加總企業價值：AWS AI（基準）",
-  "value": 165.383059888298,
+  "value": 167.950990942832,
   "source": "Val!C173"
  },
  {
   "page": "Amazon",
   "fig": "重點",
   "label": "分部加總企業價值：AWS 其他（基準）",
-  "value": 1474.52632627121,
+  "value": 1504.94850377935,
   "source": "Val!C166"
  },
  {
   "page": "Amazon",
   "fig": "重點",
   "label": "分部加總企業價值：廣告（基準）",
-  "value": 516.667846715154,
+  "value": 526.613471496382,
   "source": "Val!C160"
  },
  {
   "page": "Amazon",
   "fig": "重點",
   "label": "分部加總企業價值：零售本業（基準）",
-  "value": 54.7566343019368,
+  "value": 55.6007777359031,
   "source": "Val!C161"
  },
  {
   "page": "Amazon",
   "fig": "重點",
   "label": "分部加總企業價值合計（基準）",
-  "value": 3263.5426237554,
+  "value": 3323.5436420324,
   "source": "Val!C174"
  },
  {
   "page": "Amazon",
   "fig": "重點",
   "label": "非 AI 業務占分部加總企業價值",
-  "value": 0.9493240692845649,
+  "value": 0.9494662898904714,
   "source": "本頁計算：1 − AWS AI ÷ 合計"
  },
  {
   "page": "Amazon",
   "fig": "重點",
   "label": "AWS 其他起點改回 2025 年增率的加權目標價",
-  "value": 249.679712689517,
+  "value": 253.36816930685,
   "source": "Sens!D45"
  },
  {
   "page": "Amazon",
   "fig": "重點",
   "label": "Anthropic 改用本專案目標價的加權目標價",
-  "value": 246.516896026755,
+  "value": 250.680291197581,
   "source": "Sens!D99"
  },
  {
@@ -1032,273 +1032,273 @@
   "page": "Amazon",
   "fig": "圖2",
   "label": "共識目標價 ÷ 模型",
-  "value": 1.264416207287328,
+  "value": 1.2440573654894225,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "情境目標價相對現價 樂觀",
-  "value": 0.12901215242230823,
+  "value": 0.14736604835654177,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "情境目標價相對現價 基準",
-  "value": -0.06763235312254978,
+  "value": -0.052353396737157665,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "表2",
   "label": "情境目標價相對現價 保守",
-  "value": -0.14517419626871964,
+  "value": -0.1311045893926983,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "自用 AI 讀法 1（只計成本；C16） 低",
-  "value": -0.0714385208365466,
+  "value": -0.0721863609517007,
   "source": "Sens!E4"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時取低／高（每 MW 年持有成本；k_長約的分母同步變動） 低",
-  "value": -0.0409011968720464,
+  "value": -0.0405576395090395,
   "source": "Sens!E5"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時取低／高（每 MW 年持有成本；k_長約的分母同步變動） 高",
-  "value": 0.0918886871866218,
+  "value": 0.0914526222146945,
   "source": "Sens!E6"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Tokenomics IF_NonNV_Hold_Trn（cf_chip、cf_cx 同時跟隨） 低",
-  "value": -0.0176008922397604,
+  "value": -0.0176150773075614,
   "source": "Sens!E7"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Tokenomics IF_NonNV_Hold_Trn（cf_chip、cf_cx 同時跟隨） 高",
-  "value": 0.00992702547911395,
+  "value": 0.00993499459212277,
   "source": "Sens!E8"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "自研晶片係數改回舊 C2 口徑 1.0（收入與資本支出） 高",
-  "value": 0.0431261772053853,
+  "value": 0.0431606689586261,
   "source": "Sens!E9"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Trainium 收入係數改用產出比 IF_NonNV_Out_Trn（資本支出仍用持有比） 低",
-  "value": -0.132323573103637,
+  "value": -0.132236264737203,
   "source": "Sens!E11"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Trainium 收入係數改用產出比 IF_NonNV_Out_Trn（資本支出仍用持有比） 高",
-  "value": -0.0309693468970081,
+  "value": -0.030948913024026,
   "source": "Sens!E12"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Trainium 收入係數改用產出比 IF_NonNV_Out_Trn（資本支出仍用持有比）（單一案例）",
-  "value": -0.0929080406902695,
+  "value": -0.0928467390712968,
   "source": "Sens!E10"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "C10 校準視窗（基準＝下半年：Q4 公式＝（指引 − 上半年）÷ 2） 低",
-  "value": 0.0153330960360889,
+  "value": 0.0154697741580521,
   "source": "Sens!E13"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "C10 校準視窗（基準＝下半年：Q4 公式＝（指引 − 上半年）÷ 2） 高",
-  "value": 0.0074410226999182,
+  "value": 0.00750624017733603,
   "source": "Sens!E14"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "2026 資本支出指引 ±10（約 220 → 210／230；C10 速度隨之重解） 低",
-  "value": 0.0105740335772255,
+  "value": 0.0105923596106521,
   "source": "Sens!E15"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "2026 資本支出指引 ±10（約 220 → 210／230；C10 速度隨之重解） 高",
-  "value": -0.0105354999559536,
+  "value": -0.0105523653250506,
   "source": "Sens!E16"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "MW 速度乘數（三情境同乘） 低",
-  "value": -0.0060804477027625,
+  "value": -0.00618058246742992,
   "source": "Sens!E17"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "MW 速度乘數（三情境同乘） 高",
-  "value": 0.00607957669055925,
+  "value": 0.00617971547533869,
   "source": "Sens!E18"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "對外比例（C23） 低",
-  "value": 0.0165944667509401,
+  "value": 0.016673220929722,
   "source": "Sens!E19"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "對外比例（C23） 高",
-  "value": -0.0116253905028703,
+  "value": -0.0116640253310596,
   "source": "Sens!E20"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "k_長約改用長約下緣價格（新產能與期初機隊） 低",
-  "value": -0.0473277068326402,
+  "value": -0.0467511622066767,
   "source": "Sens!E21"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "k_現貨改用 AWS 牌價 高",
-  "value": 0.0886431965125387,
+  "value": 0.0876507700090858,
   "source": "Sens!E22"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "長約占比 低",
-  "value": 0.0517350946643396,
+  "value": 0.0515129048584122,
   "source": "Sens!E23"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "長約占比 高",
-  "value": -0.0505465646854231,
+  "value": -0.0503163949382722,
   "source": "Sens!E24"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "期初 k 對上公司 AI run-rate（>25）；只作對照 高",
-  "value": -0.0178154450730439,
+  "value": -0.0181036856738727,
   "source": "Sens!E25"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "對外 AI 在役 MW（2025 年底） 低",
-  "value": -0.000127582306062912,
+  "value": -9.57708775467525e-05,
   "source": "Sens!E26"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "對外 AI 在役 MW（2025 年底） 高",
-  "value": 0.000127401266517779,
+  "value": 9.35552376601922e-05,
   "source": "Sens!E27"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "對外 AI 在役 MW（2026-06-30；MW 速度沿用基準） 低",
-  "value": 0.0162942612650216,
+  "value": 0.0168438127748374,
   "source": "Sens!E28"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "對外 AI 在役 MW（2026-06-30；MW 速度沿用基準） 高",
-  "value": -0.0191748782861809,
+  "value": -0.0198129835387136,
   "source": "Sens!E29"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "新增 MW 中自研晶片比例 低",
-  "value": 0.00853006549868573,
+  "value": 0.00853990068742694,
   "source": "Sens!E30"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "新增 MW 中自研晶片比例 高",
-  "value": -0.0085161943920653,
+  "value": -0.00852603480406233,
   "source": "Sens!E31"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "機房租用比例 低",
-  "value": -0.00280754352659207,
+  "value": -0.0027947256817431,
   "source": "Sens!E32"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "機房租用比例 高",
-  "value": 0.00278437955328714,
+  "value": 0.00277157974788955,
   "source": "Sens!E33"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AI IT 折舊年限 低",
-  "value": -0.0501757566161715,
+  "value": -0.050149290925489,
   "source": "Sens!E34"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AI IT 折舊年限 高",
-  "value": 0.0310153135638831,
+  "value": 0.0309985828077963,
   "source": "Sens!E35"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "機房折舊年限 低",
-  "value": -0.00371875191324,
+  "value": -0.0037163772072335,
   "source": "Sens!E36"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "機房折舊年限 高",
-  "value": 0.00371875191323801,
+  "value": 0.00371637720723461,
   "source": "Sens!E37"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "實績期 AI 在建延後轉入在役 高",
-  "value": -0.0119316898894407,
+  "value": -0.0119324779102153,
   "source": "Sens!E38"
  },
  {
@@ -1319,217 +1319,217 @@
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS 其他長期成長 低",
-  "value": -0.0168364871531892,
+  "value": -0.0172727298970659,
   "source": "Sens!E41"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS 其他長期成長 高",
-  "value": 0.0180498508096847,
+  "value": 0.0184913450000266,
   "source": "Sens!E42"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS 其他資本支出率 低",
-  "value": 0.012811051688874,
+  "value": 0.0127856612133104,
   "source": "Sens!E43"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS 其他資本支出率 高",
-  "value": -0.0179328803429528,
+  "value": -0.0178973348448028,
   "source": "Sens!E44"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS 其他成長起點改回 FY2025 年增 低",
-  "value": -0.0502720274496282,
+  "value": -0.0517597629230229,
   "source": "Sens!E45"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "情境 C：2028 起擴產倍數 低",
-  "value": 0.00517534852525725,
+  "value": 0.00517290443939511,
   "source": "Sens!E46"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "情境 C：2028 起擴產倍數 高",
-  "value": -0.00459428038141685,
+  "value": -0.00459211078085886,
   "source": "Sens!E47"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "2026Q4 北美零售本業利益率 低",
-  "value": -0.0156113512573853,
+  "value": -0.015550007856416,
   "source": "Sens!E48"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "2026Q4 北美零售本業利益率 高",
-  "value": 0.0146555542416256,
+  "value": 0.0145979665590852,
   "source": "Sens!E49"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Online stores 長期成長 低",
-  "value": -0.00174243464159252,
+  "value": -0.0018498018504064,
   "source": "Sens!E50"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Online stores 長期成長 高",
-  "value": 0.0017924287405009,
+  "value": 0.00190080006421556,
   "source": "Sens!E51"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Physical stores 長期成長 低",
-  "value": -0.000128759551341617,
+  "value": -0.000136777872557059,
   "source": "Sens!E52"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Physical stores 長期成長 高",
-  "value": 0.000132359919916114,
+  "value": 0.000140458212227079,
   "source": "Sens!E53"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Third-party seller services 長期成長 低",
-  "value": -0.00122669440089129,
+  "value": -0.00130112213262523,
   "source": "Sens!E54"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Third-party seller services 長期成長 高",
-  "value": 0.00126268097961058,
+  "value": 0.00133777345672059,
   "source": "Sens!E55"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Advertising services 長期成長 低",
-  "value": -0.011431228936434,
+  "value": -0.0116057395086698,
   "source": "Sens!E56"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Advertising services 長期成長 高",
-  "value": 0.0123500130519032,
+  "value": 0.0125266349309114,
   "source": "Sens!E57"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Subscription services 長期成長 低",
-  "value": -0.000352598736817034,
+  "value": -0.000373988581994555,
   "source": "Sens!E58"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Subscription services 長期成長 高",
-  "value": 0.000362939847897925,
+  "value": 0.000384521092443579,
   "source": "Sens!E59"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Other 長期成長 低",
-  "value": -7.00865449480004e-05,
+  "value": -7.44697899300872e-05,
   "source": "Sens!E60"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Other 長期成長 高",
-  "value": 7.31757142036216e-05,
+  "value": 7.76142406602176e-05,
   "source": "Sens!E61"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "廣告營業利益率 低",
-  "value": -0.00019141014893953,
+  "value": -0.000359363429938253,
   "source": "Sens!E62"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "廣告營業利益率 高",
-  "value": 0.00019141014893731,
+  "value": 0.000359363429939252,
   "source": "Sens!E63"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "北美零售本業利益率每年改善 低",
-  "value": -0.0183946581710543,
+  "value": -0.0190274084600444,
   "source": "Sens!E64"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "北美零售本業利益率每年改善 高",
-  "value": 0.0183946581710561,
+  "value": 0.0190274084600455,
   "source": "Sens!E65"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "國際零售本業利益率每年改善 低",
-  "value": -0.00703487293518334,
+  "value": -0.00727686263900607,
   "source": "Sens!E66"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "國際零售本業利益率每年改善 高",
-  "value": 0.00703487293518124,
+  "value": 0.00727686263900362,
   "source": "Sens!E67"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "其他營運項目 ÷ 營收（FY2027 起） 低",
-  "value": -0.0202237356151416,
+  "value": -0.0201758360978308,
   "source": "Sens!E68"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "其他營運項目 ÷ 營收（FY2027 起） 高",
-  "value": 0.00954405096970645,
+  "value": 0.0095214460739883,
   "source": "Sens!E69"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "融資租賃本金償還 低",
-  "value": 0.000110271922967753,
+  "value": 0.0001099091026735,
   "source": "Sens!E70"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "融資租賃本金償還 高",
-  "value": -0.00154380692155132,
+  "value": -0.00153872743741812,
   "source": "Sens!E71"
  },
  {
@@ -1564,224 +1564,224 @@
   "page": "Amazon",
   "fig": "圖3",
   "label": "2026Q4 策略投資（Anthropic 額度） 高",
-  "value": -0.00550961842656073,
+  "value": -0.00546612554554649,
   "source": "Sens!E76"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "WACC 低",
-  "value": 0.0430392351129314,
+  "value": 0.0429620147284548,
   "source": "Sens!E77"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "WACC 高",
-  "value": -0.0356315430498869,
+  "value": -0.0355733212746697,
   "source": "Sens!E78"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "β（Blume 調整後的單一來源） 低",
-  "value": 0.00609659687511543,
+  "value": 0.00600085598629918,
   "source": "Sens!E79"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "β（Blume 調整後的單一來源） 高",
-  "value": -0.00590844284010916,
+  "value": -0.00581564124616152,
   "source": "Sens!E80"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "股權風險溢酬 低",
-  "value": 0.0509608156849708,
+  "value": 0.050160461488612,
   "source": "Sens!E81"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "股權風險溢酬 高",
-  "value": -0.0402478392394712,
+  "value": -0.039614956278308,
   "source": "Sens!E82"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AA 公司債利差（債務成本） 低",
-  "value": 0.000354006770098225,
+  "value": 0.000353400012129246,
   "source": "Sens!E83"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AA 公司債利差（債務成本） 高",
-  "value": -0.000823668102739039,
+  "value": -0.000822258351990901,
   "source": "Sens!E84"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "稅率 低",
-  "value": 0.0204573444526481,
+  "value": 0.0204348155285574,
   "source": "Sens!E85"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "稅率 高",
-  "value": -0.0300142559556241,
+  "value": -0.0299810748698535,
   "source": "Sens!E86"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "永續成長 g 低",
-  "value": -0.00203081431644858,
+  "value": -0.00203032054575658,
   "source": "Sens!E87"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "永續成長 g 高",
-  "value": 0.00206663140420527,
+  "value": 0.00206612114272153,
   "source": "Sens!E88"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高",
-  "value": 0.0283418413805598,
+  "value": 0.0283342124868091,
   "source": "Sens!E89"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "分部倍數乘數（零售、廣告、非 AI 雲端） 低",
-  "value": -0.106803817354819,
+  "value": -0.107032158253791,
   "source": "Sens!E90"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "分部倍數乘數（零售、廣告、非 AI 雲端） 高",
-  "value": 0.106803817354817,
+  "value": 0.107032158253792,
   "source": "Sens!E91"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS AI 腿改用 EBITDA × 倍數（6×／4×／10×） 低",
-  "value": 0.00720043322523711,
+  "value": 0.00947184887110675,
   "source": "Sens!E93"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS AI 腿改用 EBITDA × 倍數（6×／4×／10×） 高",
-  "value": 0.0830967414506927,
+  "value": 0.0887216277718854,
   "source": "Sens!E94"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "AWS AI 腿改用 EBITDA × 倍數（6×／4×／10×）（單一案例）",
-  "value": 0.0324992026337236,
+  "value": 0.0358884418380305,
   "source": "Sens!E92"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "分部加總計入未來授予的稀釋（EBITDA 不加回 SBC） 低",
-  "value": -0.073657877823939,
+  "value": -0.0734246428358226,
   "source": "Sens!E95"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Anthropic 持股股數（低＝未轉換票據不計） 低",
-  "value": -0.0684192621637806,
+  "value": -0.0678883615178129,
   "source": "Sens!E96"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Anthropic 持股折價 低",
-  "value": 0.0385063580400327,
+  "value": 0.038207567177476,
   "source": "Sens!E97"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Anthropic 持股折價 高",
-  "value": -0.0288797685300249,
+  "value": -0.019103783588737,
   "source": "Sens!E98"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "Anthropic 改用本專案自己的目標價（不用市價）（單一案例）",
-  "value": -0.0623027023663717,
+  "value": -0.061819251384182,
   "source": "Sens!E99"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "OpenAI 持股流動性折價 低",
-  "value": 0.00361242311469812,
+  "value": 0.00358439244461328,
   "source": "Sens!E100"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "OpenAI 持股流動性折價 高",
-  "value": -0.0036124231147,
+  "value": -0.00358439244461584,
   "source": "Sens!E101"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "DCF 權重 低",
-  "value": 0.114172172948807,
+  "value": 0.114215798371244,
   "source": "Sens!E102"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "DCF 權重 高",
-  "value": -0.114172172948809,
+  "value": -0.114215798371242,
   "source": "Sens!E103"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "升一級所需的目標價變動",
-  "value": 0.29918275561440444,
+  "value": 0.27826412452151006,
   "source": "本頁計算：現價 ×（1＋門檻）÷ 加權目標價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "圖3",
   "label": "降一級所需的目標價變動",
-  "value": -0.22049034663135736,
+  "value": -0.2330415252870941,
   "source": "本頁計算：現價 ×（1＋門檻）÷ 加權目標價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "表4",
   "label": "企業價值需放大倍數",
-  "value": 1.67078579823871,
+  "value": 1.639552703195,
   "source": "RevDCF!B12"
  },
  {
   "page": "Amazon",
   "fig": "表4",
   "label": "現價隱含營業利益率",
-  "value": 0.267801499441218,
+  "value": 0.263331210221912,
   "source": "RevDCF!B29"
  },
  {
@@ -1795,14 +1795,14 @@
   "page": "Amazon",
   "fig": "表4",
   "label": "現價隱含營收倍數",
-  "value": 1.55885105558802,
+  "value": 1.53282986047582,
   "source": "RevDCF!B34"
  },
  {
   "page": "Amazon",
   "fig": "表4",
   "label": "現價隱含折現率",
-  "value": 0.0747792045409688,
+  "value": 0.0759369676793404,
   "source": "RevDCF!B82"
  },
  {
@@ -2306,14 +2306,14 @@
   "page": "Amazon",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.31248166920706955,
+  "value": -0.30133717049739683,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
   "page": "Amazon",
   "fig": "橫幅",
   "label": "分部加總相對現價",
-  "value": 0.23676829416131606,
+  "value": 0.2571145032421609,
   "source": "本頁計算：分部加總目標價 ÷ 現價 − 1"
  }
 ]

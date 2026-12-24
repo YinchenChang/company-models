@@ -1,6 +1,6 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 px,265.29,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）GOOGL 265.29,,現價（2026-11-20 收盤）,,
-px_val,344.08,US$,Verified,,,FinancialContent GOOGL 歷史股價 https://www.financialcontent.com/quote/NQ%3AGOOGL/historical（2026-10-29 讀取：9/30 收盤 344.08；同頁 10/07 350.50、10/23 320.21 與 StockAnalysis 相同）,,評價日股價（2026-09-30 收盤；WACC 權益權重與回購價用）,,
+px_val,344.08,US$,Verified,,,FinancialContent GOOGL 歷史股價 https://www.financialcontent.com/quote/NQ%3AGOOGL/historical（2026-10-29 讀取：9/30 收盤 344.08；同頁 10/07 350.50、10/23 320.21 與 StockAnalysis 相同）,,評價日股價（2026-09-30 收盤；WACC 權益權重用）,,
 conv_sh,0.0546,十億股,Interested-party,0.0436,0.0546,8-K 2026-06-05：A 系列每股轉 2.2520–2.8160 股、B 系列 2.2740–2.8420 股 → 43.6–54.6M 股；沿用 v0.2.2（legacy_v0.2/company.json） debt.convertibles,,強制轉換特別股 2029-05-15 轉換股數（上限）,,source
 cash_ye25,120.53,US$B,Derived,,,10-K 2025：30.708＋96.135 − 6.313（沿用 v0.2.2（legacy_v0.2/company.json） ytdActual.cash1231）,,現金＋債權類有價證券（2025-12-31）,,source
 ant_sh,1.774959745,十億股,Verified,,,"Anthropic 424B4（SEC accession 0001628280-26-074944）Certain Stockholders 摘要：Google 1,774,959,745 股 Class N，占 Class N 31.5%、全部股本 13.4%（上市與同時私募後） https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",,Google 持有 Anthropic 股數（上市與同時私募後）,,
@@ -28,8 +28,8 @@ w_dcf,0.5,%,Assumed,0.3,0.7,工作單第 2 節 Val 0.3（DCF 50%＋分部加總 
 t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,(tp_date − 2026-09-30) ÷ 365,,折現期間：評價日（2026-09-30）→ 目標時點 tp_date,,
 w_ntm27,"=MAX(0,(DATE(2027,12,31)-tp_date)/365)",%,Derived,,,(2027-12-31 − tp_date) ÷ 365；FY2028 權重＝1 − 本值,,目標時點 NTM 中 FY2027 的權重,,
 cons_tp,429.12,US$,Interested-party,,,StockAnalysis 預測頁 https://stockanalysis.com/stocks/googl/forecast/（2026-10-29 讀取，頁面仍為 2026-10-26 更新；61 位分析師；中位數 430、低 340、高 500）,,市場共識目標價（平均）,,
-dps_tgt,=dps/4+dps*(1+dps_g)*(1-w_ntm27),US$,Derived,,,Q4 26 一季＋2027 年至目標時點（修正一 F6）,,評價日到目標時點的每股股利（推到目標價時扣除）,,
-t_px0,"=2026+(px_date-DATE(2025,12,31))/365",年,Derived,,,只供對照（v0.3.1 起回購均價改用評價日股價 px_val × (1＋ke)^(期中 − t_val)）,,現價日（2026-11-20）的年份小數,,
+dps_tgt,"=dps/4+dps*(1+dps_g)*(tp_date-DATE(2026,12,31))/365",US$,Derived,,,Q4 26 一季＋2027 年至目標時點（修正一 F6）,,評價日到目標時點的每股股利（推到目標價時扣除）,,
+t_px0,"=2026+(px_date-DATE(2025,12,31))/365",年,Derived,,,只供對照（v0.3.14 起回購均價＝現價 ×（1＋bb_up））,,現價日（2026-11-20）的年份小數,,
 mb_ttm,2,x,Interested-party,0,1,2026Q3 新聞稿分部表（[Interested-party]）：Google Services 營業利益 39.157 ÷ 營收 96.302、Google Cloud 11.121 ÷ 30.709；折舊按營收分攤（[Derived]）,,分部利益率起點（2＝2026Q3 單季；1＝近四季；0＝9M26）,,
 internal_ai_reading,2,x,Assumed,1,,修正一 F1；Andy 2026-10-27 15:03 決定讀法 2 為主值：自用增量 MW × Tokenomics IF_HoldEcon（k＝1）＝自用 AI 影子效益（非財報營收），進評價口徑 NOPAT、FCF、EPS；對照表 r1 C16,,自用 AI 讀法（2＝主值：自用 AI 價值中性，計影子效益；1＝敏感度：只計成本）,,
 sbc_add,0,x,Assumed,,1,判斷：股權報酬視為真實成本、不加回（稀釋已在股數 dil）；1＝加回（稅後）,,DCF 加回股權報酬（1＝是；Sens 用）,,
@@ -44,7 +44,8 @@ tp_date,"=EDATE(px_date,12)",日期,Derived,,,與 Meta 模型 tp_date 同一規�
 spx_px,127.790001,US$,Verified,,,Yahoo Finance 日線收盤 SPCX（markets/prices/closes_latest.csv；錨點 2026-11-20 127.790001）,,SpaceX 股價（2026-11-20 收盤；每週換價）,,
 spx_px0,150.86,US$,Verified,,,spacex/data/inputs/in.csv px_val（2026-09-30 收盤）,,SpaceX 股價（2026-09-30 收盤；與 10-Q 公允價值同日）,,
 ant_pp,10.0,US$B,Verified,,,"Anthropic 424B4：Google LLC will purchase 120,481,927 shares … for approximately $10.0 billion（每股 83 美元）",,Anthropic 上市時同時私募的付款（2026-11；評價日 9-30 之後，尚未從現金扣除）,,
-hold_hc,0.0,%,Assumed,,0.21,基準 0：與 SpaceX 既有口徑、10-Q 公允價值一致；高＝市值全額乘 21% 聯邦稅率（上限，未扣取得成本）,,上市持股（Anthropic、SpaceX）變現折讓：稅與大額賣出的折價,,
+hold_hc,0.2,%,Assumed,0.0,0.3,424B4：持股超過 0.5% 的股東鎖定最長 365 天；處分利得約課 21% 聯邦稅，持股成本相對市值很小,,上市持股（Anthropic、SpaceX）折價（約等於處分稅）,,
+bb_up,0.15,%,Assumed,,,跨檔一致：預測期回購均價＝現價 × 1.15（與記憶體三檔相同）,,回購均價高於現價的幅度,v0.3.13 以前由 9-30 股價 344.08 按股權成本逐年上推，股價下跌後偏高；影響約 0.1 美元,
 meta_px,560.840027,US$,Verified,,,Yahoo Finance 日線收盤 META（markets/prices/closes_latest.csv）,,META 股價（2026-11-20 收盤；每週換價）,,
 meta_nc,32.624,US$B,Verified,,,Meta 10-Q（2026-09-30）資產負債表 Non-marketable equity investments,,META 非本業持股（非上市權益投資帳面）,,
 ext_sh,0.3,%,Assumed,0.25,0.4,事實總帳 mw.extShare（v0.1a 區間 25%–40%）,,對外比例（Google Cloud 客戶 MW ÷ AI 總 MW）,,source
@@ -64,7 +65,7 @@ am_27,0.5,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json）（2027 Ironwoo
 tpu_sh,0.75,%,Derived,,,Epoch 2025 年新增功耗 TPU 約 77%（沿用 v0.2.2（legacy_v0.2/company.json） pricing.mixNote）,,TPU 占 AI MW 比例,,source
 tpu_f,=tpu_hold,x,Derived,0.65,1.0,v0.3.1（工作單第 1 節第 3 項預設：改讀 Tokenomics）：TPU MW 的每 MW 收入＝k × TPU 持有成本＝k × IF_NonNV_Hold_TPU × 錨世代 IF_HoldEcon（持有成本比套用到各錨世代，近似）,,TPU 每 MW 收入錨係數（＝Tokenomics TPU 持有成本比）,,
 tpu_cf,=tpu_hold,x,Derived,0.65,1.0,v0.3.1：IT 資本支出與持有成本同比例（持有成本以資本回收為主）；Tokenomics 未單列 TPU 每 GW 資本支出,,TPU 每 MW IT 資本支出係數（＝Tokenomics TPU 持有成本比）,,
-kl_px,9.5715,US$m/MW-年,Assumed,7.6572,,legacy_v0.2/company.json pricing.kEvidence long.base／long.low（data/kevidence_alphabet_20261008.json kspecInputs）,,長約證據價格（判斷倍數 0.75 × v5.27 VR200 12.762）,,
+kl_px,9.7,US$m/MW-年,Analogy,6.534,,microsoft/data/kevidence_microsoft_20261008.json｜lc.iren：合約總額 97 億美元 ÷ 5 年 ÷ 200 MW,,長約證據價格：IREN–Microsoft GB300 五年約（與 Amazon、Microsoft 模型同一筆）,,
 ks_px,2.82,US$/GPU-hr,Verified,,4.858,Silicon Data H100 Index（2026-10-06）https://www.silicondata.com/products/silicon-index/h100；高＝GCP a3-highgpu-8g 3 年預留 4.858（Interested-party）,,現貨證據價格（Silicon Data H100 指數）,,
 long_sh,0.6,%,Assumed,0.4,0.8,沿用 v0.2.2（legacy_v0.2/company.json） pricing.longShare（Cloud 積壓以多年期大客戶為主）,,長約占比,,source
 selfb,0.85,%,Assumed,0.75,0.95,沿用 v0.2.2（legacy_v0.2/company.json） capexModel.selfBuild,,自建機房比例（租用部分不計機房資本支出）,,source

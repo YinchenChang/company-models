@@ -27,3 +27,27 @@ def ntm(ticker):
     ev0, mc0 = {"ORCL": (566120.0, 434050.0), "CRM": (214520.0, 823.0 * c0)}[ticker]     # US$M；與 px1120_peers.py SEP 相同
     c20 = _wpx._anchor()[ticker]
     return round(anchor * (ev0 + mc0 * (c20 * r / c0 - 1)) / (ev0 + mc0 * (c20 / c0 - 1)), 2)
+
+
+def ant_tp():
+    """本專案自己的 Anthropic 目標價（12 個月後）：讀 anthropic/dist 現行成品 Val 頁「加權目標價」。只作並列，不進主值。"""
+    import glob
+    import tempfile
+    import openpyxl
+    f = sorted(glob.glob(os.path.join(ROOT, "anthropic", "dist", "*.xlsx")))[-1]
+    s = os.stat(f)
+    cache = os.path.join(tempfile.gettempdir(), f"msft_amzn_ant_tp_{s.st_size}_{int(s.st_mtime)}.txt")
+    if os.path.exists(cache):
+        t = open(cache).read().strip()
+        if t:
+            return float(t)
+    v = None
+    for rw in openpyxl.load_workbook(f, data_only=True, read_only=True)["Val"].iter_rows(min_row=1, max_row=40, max_col=3, values_only=True):
+        if str(rw[0] or "").startswith("加權目標價"):
+            v = rw[2]
+            break
+    assert isinstance(v, (int, float)), "anthropic/dist 找不到加權目標價"
+    tmp = f"{cache}.{os.getpid()}"
+    open(tmp, "w").write(repr(round(v, 4)))
+    os.replace(tmp, cache)
+    return round(v, 4)
