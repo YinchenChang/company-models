@@ -175,6 +175,20 @@
    "symbol": "KLAC",
    "anchor": 19.819412,
    "anchor_close": 126.870003
+  },
+  {
+   "sheet": "In",
+   "cell": "E181",
+   "kind": "datefn",
+   "symbol": "6857.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H137",
+   "kind": "note",
+   "symbol": "6857.T",
+   "anchor": 24255.0,
+   "anchor_close": 24255.0
   }
  ]
 }
