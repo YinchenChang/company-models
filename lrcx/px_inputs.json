@@ -2,7 +2,7 @@
  "folder": "lrcx",
  "own_symbol": "LRCX",
  "anchor_file": "markets/prices/anchor_20261120.csv",
- "source": "make_manifest.py：比對 20261116_科林研發模型_v0.3.6.xlsx → 20261121_科林研發模型_v0.3.7.xlsx（px1120）並以現行成品驗證",
+ "source": "make_manifest.py：比對 20261116_科林研發模型_v0.3.6.xlsx → 20261121_科林研發模型_v0.3.7.xlsx（px1120）並以現行成品驗證；2026-12-25 v0.4：同業倍數錨點改為 11-20 收盤 ÷ 未來 12 個月 EPS（lrcx/v040_post.py）",
  "items": [
   {
    "sheet": "In",
@@ -110,7 +110,7 @@
    "cell": "C118",
    "kind": "scale",
    "symbol": "AMAT",
-   "anchor": 17.17,
+   "anchor": 15.0032,
    "anchor_close": 302.630005
   },
   {
@@ -118,7 +118,7 @@
    "cell": "C119",
    "kind": "scale",
    "symbol": "KLAC",
-   "anchor": 23.22,
+   "anchor": 19.8194,
    "anchor_close": 126.870003
   },
   {
@@ -126,7 +126,7 @@
    "cell": "C120",
    "kind": "scale",
    "symbol": "ASML",
-   "anchor": 19.93,
+   "anchor": 21.088,
    "anchor_close": 1266.219971
   },
   {
@@ -134,7 +134,7 @@
    "cell": "C121",
    "kind": "scale",
    "symbol": "8035.T",
-   "anchor": 22.15,
+   "anchor": 17.3294,
    "anchor_close": 8309.0
   }
  ]

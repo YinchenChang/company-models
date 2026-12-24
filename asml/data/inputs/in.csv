@@ -35,9 +35,9 @@ fx_f,1.16,US$/€,Assumed,1.05,1.25,無：模型以指數連結設備市場，�
 px,1407.2,€,Interested-party,,,"stockanalysis.com（AMS:ASML）2026-10-23 收盤 €1,407.20",,股價（Euronext Amsterdam，2026-10-23 收盤）,"eulerpool 同為 €1,407.20",
 sa_fpe,24.48,x,Interested-party,,,stockanalysis.com 2026-10-23,,前瞻 P/E（stockanalysis）,近 12 月 P/E 40.24、EPS 34.97（同站）,
 cons_rev26,44460,€M,Interested-party,,,stockanalysis.com（35 位分析師；2026-10-17 更新）,,共識營收 FY2026,第二來源：未找到（eulerpool 只有 EPS）,
-cons_eps26,41.21,€,Interested-party,,,stockanalysis.com（non-GAAP 調整後）,,共識 EPS FY2026,eulerpool：41.24,
+cons_eps26,41.41,€,Interested-party,,,Yahoo Finance 共識 2026-11-17（第三季財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）,,共識 EPS FY2026,前版 stockanalysis 2026-10-17：41.21,
 cons_rev27,57210,€M,Interested-party,,,stockanalysis.com 摘要「Next Year」,,共識營收 FY2027,第二來源：未找到,
-cons_eps27,55.93,€,Interested-party,,,stockanalysis.com 摘要「Next Year」,,共識 EPS FY2027,eulerpool：P/E 2027 24.81 → 隱含 €56.7（Derived）,
+cons_eps27,56.43,€,Interested-party,,,Yahoo Finance 共識 2026-11-17（第三季財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）,,共識 EPS FY2027,前版 stockanalysis 2026-10-17：55.93,
 eul_pe28,18.8,x,Interested-party,,,eulerpool.com（ASML.AS）,,eulerpool P/E 2028（共識）,隱含 FY2028 EPS＝現價 ÷ 18.80；第二來源：未找到,
 t30_rev_lo,44000,€M,Interested-party,,,2024 投資人日（Q4 2025 簡報重申）：約 €44–60B,,公司 2030 營收目標 下緣,—,
 t30_rev_hi,60000,€M,Interested-party,,,同上,,公司 2030 營收目標 上緣,下次更新：2027-06-10 投資人日,
@@ -46,3 +46,6 @@ t30_gm_hi,0.6,%,Interested-party,,,同上,,公司 2030 毛利率目標 上緣,�
 beta_u,1.824,x,Derived,,,自算產業 β：EU 半導體設備 同業中位數（Yahoo Finance 月報酬 2021-11～2026-10，對本地大盤迴歸，Hamada 去槓桿、現金修正）；見 In 頁 beta 列來源,,產業無槓桿 β（採用）：自算 EU 半導體設備 同業中位數 Blume 調整,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的「中位數 × 0.8 再 Blume／中位數未調整」,
+g_ibm27_A,=4*g_q4_ibm/a26_ibm-1,%,Derived,0.142,0.3,"第四季指引 × 4 ÷ FY2026 − 1：Q3 2026 實績 3,288.8（6-K）、Q4 指引約 3,700（公司 2026-10-14）；FY2026 錨點 12,238.8",,IBM 年成長 FY2027（情境 A）,公司稱升級銷售能否延續是 2027 年最大變數，未給 2027 年數字（Q3 2026 法說 https://www.benzinga.com/news/26/10/62356129）；第四季有認列集中，只放樂觀情境,source
+g_ibm27_B,=2*(Q!$I$5+g_q4_ibm)/a26_ibm-1,%,Derived,0.08,0.21,"（第三季實績＋第四季指引）× 2 ÷ FY2026 − 1，等於 2027 年維持 2026 下半年水準：Q3 2026 實績 3,288.8（6-K）、Q4 指引約 3,700（公司 2026-10-14）；FY2026 錨點 12,238.8",,IBM 年成長 FY2027（情境 B）,低＝前版 8%；高＝第四季年化,source
+g_ibm27_C,0.03,%,Assumed,-0.05,0.08,升級銷售退潮：比 2026 下半年年化低約 10%,,IBM 年成長 FY2027（情境 C）,公司列為主要變數，沒有量化,
