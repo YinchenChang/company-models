@@ -15,7 +15,7 @@
 - **報告分部（IFRS 8）：** 日本、Americas、EMEA、APAC 四個。
 - **口徑：** 公司以淨營收（net revenue＝營收扣轉嫁成本）與調整後營業利益（underlying operating profit）管理；調整後營業利益率以淨營收為分母。
 - **FY2025 分部（Integrated Report 2026，十億位）：** 淨營收日本 495.6、Americas 315.7、EMEA 271.9、APAC 107.3；調整後營業利益率 24.4%、22.9%、12.4%、2.5%。
-- **2026 前三季（BigGo Finance 轉載 Q3 決算）：** 淨營收日本 347,676、Americas 233,687、EMEA 204,627、APAC 76,280；調整後營業利益 82,192、45,710、18,339、−1,924。
+- **2026 前三季（第三季決算短信分部資訊；Verified）：** 淨營收日本 347,676、Americas 233,687、EMEA 204,627、APAC 76,280；調整後營業利益 82,192、45,710、18,339、−1,924。
 
 ## (3) 使用的來源
 
@@ -27,7 +27,7 @@
 | Integrated Report 2026（2026-08-31） | FY2024／FY2025 分部淨營收、利益率、有機成長 | Verified |
 | 2026 半期報告書英文版（2026-06-30 止） | 銀座大樓出售利益、Americas 商譽測試假設、待售資產 | Verified |
 | 中期經營計畫更新（2026-09-17，MTMP2026E.pdf） | FY2027 成本削減、FY2028 目標利益率 16%、總部費用 −30% | Interested-party |
-| BigGo Finance 轉載 Q3 決算（2026-11-16） | 前三季分部淨營收與利益、指引 | Interested-party |
+| BigGo Finance 轉載 Q3 決算（2026-11-16） | 指引（前三季分部數字已改取決算短信原檔） | Interested-party |
 | medianews4u、MediaPost（2026-11-17） | Q3 有機成長、各分部、指引下修 | Interested-party |
 | StockAnalysis（季度報表、統計、預測頁） | 2026-09-30 資產負債表、現金流、股數；β 0.35；共識 | Interested-party |
 | GuruFocus 摘要頁 | β 0.1357 | Interested-party |

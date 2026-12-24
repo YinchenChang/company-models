@@ -624,7 +624,7 @@ P.cell(CK + 5, 1, "註：電通的報告分部為日本、Americas、EMEA、APAC
 
 # ---------------- DCF 頁
 Dp = SH["DCF"]
-Dp["A1"] = "DCF（FCFF 標準規格）：FY2026E～FY2032E；永續價值＝NOPAT(FY2033)×(1−g÷RONIC)÷(WACC−g)；期中折現。現金流自資產負債表日（2026-09-30）起算：FY2026 只計全年 FCFF 減前三季已實現 FCFF（同口徑：前三季 NOPAT＋折舊攤銷−資本支出−租賃−營運資金流出−併購，In 頁 m9_*；前三季營運資金流出 19,575，第四季回流比例 wc_q4r 基準 100%）；折現到股價基準日；三情境各算一次。"
+Dp["A1"] = "DCF（FCFF 標準規格）：FY2026E～FY2032E；永續價值＝〔NOPAT−租賃利息×(1−稅率)〕(FY2033)×(1−g÷RONIC)÷(WACC−g)（IFRS 16 的營業利益不含租賃利息，租賃負債又不列債務，故在終值扣除）；期中折現。現金流自資產負債表日（2026-09-30）起算：FY2026 只計全年 FCFF 減前三季已實現 FCFF（同口徑：前三季 NOPAT＋折舊攤銷−資本支出−租賃−營運資金流出−併購，In 頁 m9_*；前三季營運資金流出 19,575，第四季回流比例 wc_q4r 基準 100%）；折現到股價基準日；三情境各算一次。"
 Dp["A2"] = "WACC 由 Val 頁推出（讀 In 頁基準欄）。年度起訖日：FY(y)＝y-01-01～y-12-31。租賃：FCFF 扣租賃付款（本金＋利息），租賃負債不列債務。銀座大樓出售價款（第一季）已在 9-30 現金內，不進 FCFF。"
 DR = {}
 KEYS = ["start", "end", "fcff", "ytd", "frac", "t", "df", "pv"]
@@ -713,7 +713,7 @@ vrow("nciv", "非控制權益（帳面；只作對照，估值改按 nci_pct 比
 vrow("nci_r", "非控制權益分走的價值比例（＝非控制權益占淨利 nci_pct；DCF 與 Comparable 的股權價值 × (1 − 本列)）", f"={I('nci_pct')}")
 vrow("assocv", "加：權益法投資帳面值（權益法損益不在 FCFF 內）", f"={I('assoc_bs')}")
 vrow("netcash", "淨現金加權益法投資（負值＝淨債務；非控制權益另按比例扣）", f"=B{VR['cashx']}-B{VR['ndebt']}+B{VR['assocv']}")
-vrow("oncfav", "對照（不計入）：其他非流動金融資產（JPY M；含上市與未上市股票、押金等）；C 欄＝若計入，評價日每股價值增加（JPY）", f"={I('oncfa')}", f"=B{VR['oncfav']}/B{VR['sh']}")
+vrow("oncfav", "對照（不計入）：其他非流動金融資產（JPY M；含上市與未上市股票、押金等）；C 欄＝若計入，評價日每股價值增加（JPY）", f"={I('oncfa')}", f"=B{VR['oncfav']}*(1-B{VR['nci_r']})/B{VR['sh']}")
 vrow("sh_dil", "稀釋股（股票報酬計畫；M）", f"={I('sh_dil')}")
 vrow("sh", "評價股數（M；流通＋稀釋股）", f"={I('sh_basic')}+B{VR['sh_dil']}")
 vrow("dps", "期間股利（JPY/股；持有期間）", f"={I('dps')}")
@@ -722,7 +722,8 @@ for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['
 for si, s in enumerate("ABC"):
     col = "CDE"[si]; pvr = DR[s]["pv"]
     V[f"{col}{VR['pvx']}"] = f"=SUM(DCF!E{pvr}:K{pvr})"
-    V[f"{col}{VR['tvpv']}"] = f"=PL!K{PR[s]['nopat']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
+    # 終值基礎＝NOPAT − 租賃利息×(1−稅率)：IFRS 16 下營業利益不含租賃利息，而租賃負債不列債務，須在終值扣除
+    V[f"{col}{VR['tvpv']}"] = f"=(PL!K{PR[s]['nopat']}-PL!K{PR[s]['lease']}*{I('li_pct')}*(1-{I('tax')}))*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
     V[f"{col}{VR['ev']}"] = f"={col}{VR['pvx']}+{col}{VR['tvpv']}"
     V[f"{col}{VR['eq']}"] = f"=({col}{VR['ev']}+$B${VR['netcash']})*(1-$B${VR['nci_r']})"
     V[f"{col}{VR['vps0']}"] = f"={col}{VR['eq']}/$B${VR['sh']}"
@@ -803,7 +804,7 @@ for s in "ABC":
     for y in FC:
         c = YC[y]
         Dp[f"{c}{DR[s]['df']}"] = f"=1/(1+Val!$B${VR['wacc']})^{c}{DR[s]['t']}"
-tv_rows = [("終值隱含 EV／FY2032 NOPAT（倍）", f"=Val!D{VR['tvpv']}*(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1}/PL!K{PR['B']['nopat']}"),
+tv_rows = [("終值隱含 EV／FY2032 NOPAT（扣稅後租賃利息；倍）", f"=Val!D{VR['tvpv']}*(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1}/(PL!K{PR['B']['nopat']}-PL!K{PR['B']['lease']}*{I('li_pct')}*(1-{I('tax')}))"),
            ("規格公式值 (1+g)×(1−g÷RONIC)÷(WACC−g)（倍）", f"=(1+Val!B{VR['g']})*(1-Val!B{VR['g']}/Val!B{VR['ronic']})/(Val!B{VR['wacc']}-Val!B{VR['g']})"),
            ("檢查：兩者之差（應為 0）", f"=ROUND(B{TVC}-B{TVC+1},6)"),
            ("終值隱含 FY2033 再投資率（g÷RONIC）", f"=Val!B{VR['g']}/Val!B{VR['ronic']}"),
@@ -813,8 +814,8 @@ for i, (lab, f) in enumerate(tv_rows):
     Dp.cell(TVC + i, 1, lab); Dp.cell(TVC + i, 2, f)
 TV_END = TVC + len(tv_rows) - 1
 YTD_OLD = TV_END + 2
-Dp.cell(YTD_OLD, 1, "對照（不進 DCF）：前三季已實現現金流的舊算法（營業現金流−資本支出−租賃付款−併購；營業現金流已扣已付利息與實付稅金，與 FCFF 口徑不同）；C 欄＝同口徑 FCFF（情境 B，上方 DCF 頁 E 欄）")
-Dp.cell(YTD_OLD, 2, f"={I('m9_ocf')}-{I('m9_capex')}-{I('m9_lease')}-{I('m9_acq')}"); Dp.cell(YTD_OLD, 3, f"=E{DR['B']['ytd']}")
+Dp.cell(YTD_OLD, 1, "對照（不進 DCF）：前三季已實現現金流的舊算法（營業現金流−資本支出−租賃本金〔付款×(1−利息比例)〕−併購；營業現金流已扣已付利息與實付稅金，與 FCFF 口徑不同）；C 欄＝同口徑 FCFF（情境 B，上方 DCF 頁 E 欄）")
+Dp.cell(YTD_OLD, 2, f"={I('m9_ocf')}-{I('m9_capex')}-{I('m9_lease')}*(1-{I('li_pct')})-{I('m9_acq')}"); Dp.cell(YTD_OLD, 3, f"=E{DR['B']['ytd']}")
 
 # ---------------- RevDCF 頁
 RD = SH["RevDCF"]
@@ -993,7 +994,7 @@ mp = [("Seg", "m9_jp/am/em/ap、y9_*、f25_*、m25_*、o9_*、g4_*、om_q4d、g_
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.1.1（2026-12-24，Gemini 稽核第 26 批）：前三季數字改取決算短信原檔（權益法投資 62,797、營運資金流出 19,575、2025 前三季分部營業利益等）；租賃付款補上利息（原只計本金）；股票薪酬改用實際金額；推論價格上界改讀 Tokenomics v22.6；15 列情境輸入補區間；營運預測不變。v0.1（2026-12-21）：首版；結構以 Publicis（淨營收口徑、四條業務線）為樣板，改為四個報告分部（日本、Americas、EMEA、APAC；原型 L＋A）；季報處理參照 Omnicom；資料為 CSV（data/inputs/in.csv）＋建置程式。"
+Rm["A39"] = "版本沿革：v0.1.1（2026-12-24，Gemini 稽核第 26 批）：前三季數字改取決算短信原檔（權益法投資 62,797、營運資金流出 19,575、2025 前三季分部營業利益等）；租賃付款補上利息（原只計本金），終值也扣稅後租賃利息；股票薪酬改用實際金額；推論價格上界改讀 Tokenomics v22.6；15 列情境輸入補區間；營收與營業利益預測幾乎不變。v0.1（2026-12-21）：首版；結構以 Publicis（淨營收口徑、四條業務線）為樣板，改為四個報告分部（日本、Americas、EMEA、APAC；原型 L＋A）；季報處理參照 Omnicom；資料為 CSV（data/inputs/in.csv）＋建置程式。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14
