@@ -214,9 +214,10 @@ def delete_wta(wb):
 def relabel(wb):
     """只改文字（數值不變）：情境 B 標籤與情境 C 說明改為讀 Siliconomics 基準係數（SIF_UnitsCoef_Base；2029 連續法）。標籤以公式帶入係數。"""
     lab = '"情境 B：{p}2028 顆數 ×"&TEXT(um28_B,"0.0#")&"、{p}2029 ×"&TEXT(um29_B,"0.000")&"（Siliconomics 基準係數；2029 連續法）"'
+    labn = '"情境 B：NVIDIA {p}2028 顆數 ×"&TEXT(unv28_B,"0.0#")&"、{p}2029 ×"&TEXT(unv29_B,"0.000")&"（NVIDIA 係數：維持 2027 年電力占比；產業平均為 "&TEXT(um28_B,"0.0#")&"／"&TEXT(um29_B,"0.000")&"）"'
     T = [("Units", "A38", "情境 B：2028 顆數 ×0.8、2029 ×0.85", "=" + lab.format(p="")),
-         ("PL", "A127", "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85", "=" + lab.format(p="CY")),
-         ("Sens", "B20", "CY2028 ×0.8、CY2029 ×0.85；記憶體 B 路徑", '="CY2028 ×"&TEXT(um28_B,"0.0#")&"、CY2029 ×"&TEXT(um29_B,"0.000")&"（Siliconomics 基準係數）；記憶體 B 路徑"')]
+         ("PL", "A127", "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85", "=" + labn.format(p="CY")),
+         ("Sens", "B20", "CY2028 ×0.8、CY2029 ×0.85；記憶體 B 路徑", '="NVIDIA CY2028 ×"&TEXT(unv28_B,"0.0#")&"、CY2029 ×"&TEXT(unv29_B,"0.000")&"；記憶體 B 路徑"')]
     n = 0
     for sh, c, old, new in T:
         assert wb[sh][c].value == old, (sh, c, wb[sh][c].value)
@@ -224,7 +225,7 @@ def relabel(wb):
     RD = wb["README"]; v = RD["A19"].value; o = "B＝基準（CY2028 顆數 ×0.8、CY2029 ×0.85）"
     assert isinstance(v, str) and o in v, v
     i = v.index(o)
-    RD["A19"].value = '="' + v[:i].replace('"', '""') + 'B＝基準（CY2028 顆數 ×"&TEXT(um28_B,"0.0#")&"、CY2029 ×"&TEXT(um29_B,"0.000")&"，Siliconomics 基準係數；2029 連續法）' + v[i + len(o):].replace('"', '""') + '"'; n += 1
+    RD["A19"].value = '="' + v[:i].replace('"', '""') + 'B＝基準（NVIDIA CY2028 顆數 ×"&TEXT(unv28_B,"0.0#")&"、CY2029 ×"&TEXT(unv29_B,"0.000")&"，維持 2027 年電力占比）' + v[i + len(o):].replace('"', '""') + '"'; n += 1
     IN = wb["In"]
     r = next(r for r in range(4, IN.max_row + 1) if IN.cell(r, 1).value == "um29_C")
     old = IN.cell(r, 9).value
@@ -476,7 +477,7 @@ def write_c0(ws, wb, r, L):
        "同上（公司實績加指引的錨點）", "Verified／Assumed",
        f"{SL} Recon 快照 nv_dc.implied（R4 n3）換成 FY 月數加權：11/12 × CY2026＋1/12 × CY2027；R4 本身以 FY2027≈CY2026 比（差距 −16%，口徑差約 4 個百分點）", "Derived（顆數、每 GW 內容多屬 Interested-party）", sub=True, status="參考（實績＋指引混合，不判定；判定見 F3）")
     f2("資料中心營收 FY2028 公司指引推得 vs R4 公司值", "FY2028（CY2027）", "US$B", "=a27_dc*(1+g28_gr)", "=" + C1(CMP, 2027), "#,##0.0",
-       "FY2027 錨點 ×（1＋公司 FY2028 營收年增指引 70%）；假設資料中心占比同 FY2027", "Interested-party（指引二手報導）",
+       "FY2027 錨點 ×（1＋公司 FY2028 營收年增說法 75%）；假設資料中心占比同 FY2027", "Interested-party（第三季法說逐字稿）",
        f"{SL} Recon 快照 nv_dc.company（nv_dc_27＝FY2028 營收約 +70% × 資料中心 92.5%）", "Derived（Interested-party 指引）", status="讀取層級（同源，不判定）")
     f2("資料中心營收 FY2028 情境 B（運算＋網通）vs Siliconomics 隱含（未加權）", "FY2028（CY2027）", "US$B", f"=PL!E{r_comp}+PL!E{r_net}", "=" + C1(IMP, 2027), "#,##0.0",
        "PL 頁情境 B：運算營收（認列顆數 × 每顆售價）＋網通營收（中國為 0）", "Derived（情境 B 為模型基準）",
@@ -576,7 +577,7 @@ def write_c0(ws, wb, r, L):
     r += 1
     return {"F1": (F1a, F1b), "F1chk": RF_chk, "F2h": RF_h, "F2": (F2a, F2b), "n": RF_n, "sum": RF_s, "F3": (F3h, F3hh, F3a, F3b, rd1, rd2, rjd, RF3N, RF3S, RF_read, RF3K, RF3S1)}
 
-VER = "0.3.16"
+VER = "0.4"
 NOTE_VER = "0.3.8"   # In 頁既有說明欄的版本字樣維持 v0.3.8（本版只新增 Coord 頁 F 節）
 
 
@@ -600,7 +601,7 @@ def stamp(wb):
     assert "個股模型 v0.3.7" in a1, a1[:80]
     RD["A1"].value = a1.replace("個股模型 v0.3.7", f"個股模型 v{VER}", 1).replace(
         "標準損益表、反向 DCF 頁）", f"標準損益表、反向 DCF 頁）；v0.3.8：三層協調——對帳中標示與兩讀數目標價（規則 v1.4 C4；Coord 頁、In 頁 Z 節；基準數值不變）；v0.3.9：Coord 頁新增 F 節「三層協調：讀取層級與 C0 由下往上對帳」（只新增；數值不變）；v0.3.10：Coord 頁 F3 新增「C0（實績）」（公司已公布實績 vs 層級隱含值），F2 既有列改標讀取層級／參考、不判定（只新增與改標；數值不變）；v0.3.11：現價與同業報價改 2026-11-13 收盤（工作單 px1113）；v0.3.12：Siliconomics v0.21（2027 年 NVIDIA 顆數自建估計、每封裝售價）；v0.3.13：Recon I 節供應承諾對採購恆等式（只新增對照與揭露，數值不變）；v0.3.14：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；v0.3.15：FY2027 第三季財報滾入（Q 頁第三季改實績、第四季改公司指引），執行長異動的三案合併、評等、檢驗指標與風險登錄列（外部稽核優化 W3-4）；v0.3.16：Coord 頁 C0（實績）判定納入第三季實績（Andy 2026-11-25 解除樣本外保留），目標價不變", 1)
-    HS = wb["Hist"]; HS.cell(V7.lab(HS, "h_built"), 3).value = "=DATE(2026,11,25)"   # 成品日（v0.3.16）
+    HS = wb["Hist"]; HS.cell(V7.lab(HS, "h_built"), 3).value = "=DATE(2026,12,24)"   # 成品日（v0.4）
     return f"build_id {old} → {new}（{n} 格）"
 
 

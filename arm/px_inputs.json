@@ -148,7 +148,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "QCOM",
-   "anchor": 16.2,
+   "anchor": 14.70100908885904,
    "anchor_close": 149.940002
   },
   {
@@ -156,7 +156,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "AVGO",
-   "anchor": 17.5,
+   "anchor": 14.260016770427834,
    "anchor_close": 304.410004
   },
   {
@@ -164,7 +164,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "MRVL",
-   "anchor": 21.66,
+   "anchor": 14.8936687291418,
    "anchor_close": 122.279999
   },
   {
@@ -172,7 +172,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "RMBS",
-   "anchor": 17.81,
+   "anchor": 17.673538436950615,
    "anchor_close": 66.349998
   },
   {
@@ -180,7 +180,7 @@
    "cell": "C32",
    "kind": "scale",
    "symbol": "SNPS",
-   "anchor": 22.43,
+   "anchor": 19.981943923253844,
    "anchor_close": 396.170013
   },
   {
@@ -188,7 +188,7 @@
    "cell": "C33",
    "kind": "scale",
    "symbol": "CDNS",
-   "anchor": 29.88,
+   "anchor": 29.024675510751027,
    "anchor_close": 281.579987
   }
  ]

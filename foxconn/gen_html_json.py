@@ -84,7 +84,7 @@ SPEC = {
     ["部署規模（讀上游網通模型與橋接表）", ["itc_26", "itc_27", "itc_28", "itc_29", "itpg_gb", "itpg_vr", "vr26", "racks_gb", "racks_vr", "rack_gb", "rack_vr", "mf"]],
     ["情境顆數係數（2028 年起三情境不同）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
     ["ODM 整櫃價格與每 GW 價值（讀廣達模型）", ["odm_gb", "odm_vr", "vpg_28", "vpg_29"]],
-    ["鴻海有效份額（FY2026 以公司揭露比例校準）", ["cl_25", "ais_25", "cl_26", "ais_26", "rel_27", "rel_28", "rel_29"]],
+    ["鴻海有效份額（FY2026 以公司揭露比例校準）", ["cl_25", "ais_25", "cl_26", "ais_26", "rel_27", "rel_28", "rel_29", "rel_co"]],
     ["客供比例與保留毛利", ["cs_27", "cs_28", "cs_29", "keep"]],
     ["AI 伺服器毛利率", ["d_ai", "vrd"]],
     ["Wattonomics 錨定係數（只用於敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
@@ -303,7 +303,7 @@ S = {s_["id"]: s_ for s_ in cfg["sections"]}
 RD, PLW, RV = WBF["README"], WBF["PL"], WBF["RevDCF"]
 r13 = find("README", "v1.3 展示層")
 RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.9"), RD[f"A{RM['ver']}"].value
+assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5（"), RD[f"A{RM['ver']}"].value
 cfg["layout"] = "v1.3"
 old_note = cfg["hero"]["note"]
 cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]            # 橫幅只留 ≤200 字白話；評等規則與相對倍數調整說明移到估值章

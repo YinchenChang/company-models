@@ -32,7 +32,7 @@ F.update({it["id"]: it for it in FD2["items"]})
 STAGE = int(os.environ.get("SPCX_STAGE", "99"))   # 歸因瀑布：1 讀法 2 加回小修、2 融資租賃重扣小修、3 G5 原文、4 G1 Q4 資本支出、5 G1 年底 GW、6 G3 pace（9M 占比）、7 pace 改用 Q4 拆法（二修）、8 v0.2.1 pace 季速改 ÷(1 − fin_sh)、9 v0.2.1 pace 分母改 FY2027 世代組合（預設全部）
 G2C = os.path.join(HERE, "data", "g2cal_v021_20261030.json")   # v0.2.1 重解（pace 改變 FY2027 營收）
 G2CAL = json.load(open(G2C, encoding="utf-8")) if (os.path.exists(G2C) and not os.environ.get("SPCX_NO_G2CAL")) else None   # G2 校準 k0（g2cal_v02.py 解出；只用於 Sens）
-VER = "v0.2.13"
+VER = "v0.3"
 # v0.2.6（驗收報告 2026-11-09 採用項）：build_id＝版本＋建置輸入雜湊（建置腳本與 data/ 下非敏感度 json），README、Sens、HTML 三處相同（A1）
 import hashlib
 def _build_id():
@@ -220,8 +220,8 @@ inp("tp_wA", "情境權重 A", "%", None, 0.25, None, "Assumed", "工作單 S9�
 inp("tp_wB", "情境權重 B", "%", None, 0.50, None, "Assumed", "同上", judg=True)
 inp("tp_wC", "情境權重 C", "%", None, 0.25, None, "Assumed", "同上", judg=True)
 inp("w_dcf", "目標價中 DCF 的權重（其餘＝分部加總 SOTP）", "%", 0.3, 0.5, 0.7, "Assumed", "工作單 S9（DCF 50%＋分部加總 50%）", judg=True)
-inp("t_tgt", "目標時點距評價日（2026-09-30 → 2027-10-30）", "年", None, round(395 / 365, 4), None, "Derived", "395 天 ÷ 365（工作單 S9：目標價時點 2027-10-30）")
-inp("w_ntm27", "目標時點 NTM 中 FY2027 的權重", "%", None, round(62 / 365, 4), None, "Derived", "(2027-12-31 − 2027-10-30) ÷ 365＝62 天；FY2028 權重＝1 − 本值")
+inp("t_tgt", "目標時點距評價日（2026-09-30 → 2027-12-23）", "年", None, round(449 / 365, 4), None, "Derived", "449 天 ÷ 365（現價日 2026-12-23 起 12 個月；v0.3 前為 2027-10-30，工作單 S9）")
+inp("w_ntm27", "目標時點 NTM 中 FY2027 的權重", "%", None, round(8 / 365, 4), None, "Derived", "(2027-12-31 − 2027-12-23) ÷ 365＝8 天；FY2028 權重＝1 − 本值")
 pt = CONS["priceTarget"]
 inp("cons_tp", "市場共識目標價（平均）", "US$", pt["low"], pt["mean"], pt["high"], "Interested-party",
     f"{pt['source']} {pt['url']}（{pt['pageDate']}；{pt['nRatings']} 位分析師；data/consensus_spcx_20261030.json）", "賣方多有承銷關係，只作對照；低／高＝最低／最高目標價（只作對照，不進模型）")
@@ -364,21 +364,21 @@ inp("da_si0", "SI 評價日在役資產年折舊（2026Q3 × 4）", "US$B/年", 
 inp("it_sh_da", "SI 基礎折舊中 IT 占比（汰換遞減上限）", "%", None, 0.8, None, "Assumed", "判斷：伺服器 43.2 對資料中心 6.3（PP&E 附註）")
 
 sec("E. 命題模組：SI 每 GW 年營收（審查第 4 條；情境軸）")
-inp("k30_A", "情境 A：FY2030 每 GW 年營收 ÷ Tokenomics 持有成本（k）", "x", None, 1.6, None, "Assumed",
-    "判斷：維持 2026Q3 校準值附近（供給吃緊、對外合約三年固定月費；Q2 新簽雲端合約 14.1B）", "FY2026Q4＝校準 k0，線性到 FY2030，之後持平", judg=True)
-inp("k30_B", "情境 B：FY2030 每 GW 年營收 ÷ Tokenomics 持有成本（k）", "x", 1.0, 1.25, 1.5, "Assumed",
-    "判斷：MAG 長約與現貨證據混合 k 約 1.2（Alphabet v0.3.2 Thesis k_blend）；合約到期後重新議價向持有成本收斂", "", judg=True)
+inp("k30_A", "情境 A：FY2030 每 GW 年營收 ÷ Tokenomics 持有成本（k）", "x", 1.6, 2.3, 3.05, "Assumed",
+    "判斷：公司已簽長約訂價的外部上緣——Tokenomics AL_SpendBasis 2026 新約倍數 1.36–2.30 的上緣；前版 1.6 的理由是「維持 2026Q3 校準值附近」，起點改用已簽合約後不再成立", "FY2026Q4＝校準 k0，線性到 FY2030，之後持平", judg=True)
+inp("k30_B", "情境 B：FY2030 每 GW 年營收 ÷ Tokenomics 持有成本（k）", "x", 1.0, 1.25, 2.3, "Analogy",
+    "借用 Alphabet：MAG 長約與現貨證據混合 k 約 1.2（Alphabet Thesis k_blend），不是 SpaceX 自己的續約資料（公司未揭露任何續約價）；合約到期後重新議價向持有成本收斂。高＝Tokenomics 2026 新約倍數上緣 2.30（續約能維持長約上緣）", "", judg=True)
 inp("k30_C", "情境 C：FY2030 每 GW 年營收 ÷ Tokenomics 持有成本（k）", "x", None, 1.0, None, "Assumed",
     "判斷：算力供給追上後租金收斂到打平持有成本（報酬＝Tokenomics WACC 10%）", "", judg=True)
-inp("conv_k", "k 收斂年數（Q4 26 校準值 → 情境值）", "年", 2, 4, 6, "Assumed", "同成長率收斂（FY2030 到位）",
+inp("conv_k", "k 收斂年數（Q4 26 起始值 → 情境值）", "年", 2, 4, 6, "Assumed", "同成長率收斂（FY2030 到位）",
     "Sens：2／6 年；另列「k 不收斂」一案（conv_k 極大，k 維持 k0）。注意：k0 隨 Tokenomics 持有成本重新校準、FY2030 k 為固定值，故持有成本同時推動營收")
 inp("k0_ovr", "G2 校準 k0（0＝不用；Sens 高＝使情境 B 的 2027Q1 合併營收＝指引中值 35 的 k0，三情境同一 k0）", "x", None, 0,
     round(G2CAL["k0"], 4) if G2CAL else None, "Derived",
     "chat 端 10-30 二修：G2 只作 Sens，不改基準；k0 由 spacex/g2cal_v02.py 以整本重算解出（data/g2cal_v021_20261030.json；v0.2.1 重解）",
-    "FY2030 k 仍為 1.6／1.25／1.0；另列「G2 校準＋k 不收斂」一案（k0 維持到 FY2030）", judg=True)
-inp("k0_cal", "k0 校準季（3＝2026Q3，基準；2＝2026Q2，G4 Sens）", "季", 2, 3, None, "Assumed",
-    "G4：維持 2026Q3；CFO 稱 Q3 有一次性利益與客戶組合、Q4 毛利率回到 Q2 水準（2026Q3 法說逐字稿第 8 頁：「" + F["guide.gm.q4"]["quote"] + "」）",
-    "低＝以 2026Q2 10-Q 的 SI S&I 2.194 × 4 ÷ Q2 平均在役 GW（1.0、1.4）校準（雲端服務自 Q2 才開始，Q2 只部分認列）", judg=True)
+    "FY2030 k 仍為情境值；另列「G2 校準＋k 不收斂」一案（k0 維持到 FY2030）", judg=True)
+inp("k0_cal", "k0 校準方式（4＝已簽合約月費，基準；3＝2026Q3 實績；2＝2026Q2 實績）", "—", 3, 4, None, "Assumed",
+    "v0.3：改用公司已簽合約的月費（ct_*），因新約在 2026Q4 才上線，2026Q3 實績看不到；3＝前版口徑。G4 背景：CFO 稱 Q3 有一次性利益與客戶組合、Q4 毛利率回到 Q2 水準（2026Q3 法說逐字稿第 8 頁：「" + F["guide.gm.q4"]["quote"] + "」）",
+    "2＝以 2026Q2 10-Q 的 SI S&I 2.194 × 4 ÷ Q2 平均在役 GW（1.0、1.4）校準（雲端服務自 Q2 才開始，Q2 只部分認列）", judg=True)
 
 sec("F. SI 其他收入（Grok／Cursor／X 訂閱、資料授權、API；X 廣告）")
 inp("cur_pf", "Cursor 備考補足（2026Q3 備考營收 − 實際營收）", "US$B/季", None, round((fv("cursor.proforma.rev.2026q3") - fv("is.rev.2026q3")) / 1000, 3), None, "Interested-party",
@@ -485,6 +485,15 @@ for y in ("2026", "2027", "2028"):
         inp(f"c_{k_}_{y[2:]}", f"過期共識 {lab} FY{y}（Simply Wall St，2026-06-22）", "US$B", None, SWS[f"FY{y}"][k_] / 1000, None, "Interested-party",
             SWS["source"] + "（網址見 data/consensus_spcx_20261030.json）" if (y == "2026" and k_ == "revenue") else "同上", "Q3 後年度共識未找到（A 段已搜尋 MarketBeat、StockAnalysis、S&P MI、Chartmill）；只作方向對照" if (y == "2026" and k_ == "revenue") else "")
 
+sec("H. 已簽算力合約月費（v0.3；起始倍數 k0 的來源）")
+inp("ct_ant", "Anthropic 合約：滿載月費（預計 2026-12 達成）", "US$B/月", None, 3.1, None, "Interested-party",
+    "Anthropic S-1 揭露，經 https://teslanorth.com/2026/11/09/cheaper-ai-compute-spacex-revenue/ 與 https://capefearadvisors.substack.com/p/anthropic-and-spacex-one-relationship 轉述（S-1 原文本次未直接讀取）",
+    "上限 120.5 至 2029 年；不可取消期分別到 2027-01、2027-03，之後任一方 90 天通知可終止")
+inp("ct_goog", "Google 合約：月費（2026-10 至 2029-06，約 11 萬顆 GPU）", "US$B/月", None, 0.92, None, "Interested-party",
+    "https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/", "2026-12-31 後任一方 90 天通知可終止")
+inp("ct_4th", "第四份代管合約：月費（2026-12-01 起；對手方未具名）", "US$B/月", 0.0, 1.11, None, "Interested-party",
+    "https://sectorplaybook.substack.com/p/spacexs-fastest-growing-business（單一二手來源）", "可能與 Anthropic 增補合約重複；低＝0（視為重複）", judg=True)
+
 # v0.2.6（驗收 M8，A2）：每列單一主要標記。來源字串以「事實總帳 …；標記）」結尾時，若事實總帳標記較弱（Derived／Interested-party），主要標記不得寫 Verified
 TAG_RANK = {"Verified": 0, "Interested-party": 1, "Derived": 2}
 def norm_tag(tag, src, item=""):
@@ -534,7 +543,7 @@ for row in ROWS:
     dn(key, f"In!$E${r}")
     r += 1
 IN_LAST = r - 1   # v0.2.6：輸入指紋範圍 In!D4:F{IN_LAST}（情境驅動對照以上）
-SCN_ROWS = [("scn_k", "SI 每 GW 年營收 ÷ Tokenomics 持有成本（k）FY2030 到達", "x", ("k30_A", "k30_B", "k30_C"), "0.00", "Q4 26 起由 2026Q3 校準值 k0 線性收斂"),
+SCN_ROWS = [("scn_k", "SI 每 GW 年營收 ÷ Tokenomics 持有成本（k）FY2030 到達", "x", ("k30_A", "k30_B", "k30_C"), "0.00", "Q4 26 起由已簽合約起始值 k0 線性收斂"),
             ("scn_n", "Starlink 消費訂戶 FY2027 淨增", "百萬", ("nadd_A", "nadd_B", "nadd_C"), "0.0", "FY2028 起每年遞減 nadd_dec"),
             ("scn_w", "情境權重", "%", ("tp_wA", "tp_wB", "tp_wC"), "0%", "[判斷] 黃底，Andy 可改")]
 r += 1
@@ -723,7 +732,7 @@ def QA(k, p):
 # =====================================================================================================
 # Thesis：命題模組（SI 名目算力 GW × 每 GW 年營收；GW → SI 投資 → 折舊；自用 GW → 影子效益）
 TH["A1"] = ("Thesis — 命題模組：SI 名目算力（IT 口徑 GW；2026-09-30 1.7）由 SI 投資季速 ÷ Tokenomics 每 GW 資本支出推進；對外出租 GW（× ext_sh）× 每 GW 年營收（k × Tokenomics 持有成本，"
-            "k 由 2026Q3 校準值收斂，情境軸，見 Seg 頁）→ SI 對外雲端服務子列；同一套 GW 推出 SI 投資、AI 折舊、營運成本；自用 GW → 讀法 2 影子效益")
+            "k 由已簽合約月費算出的起始值收斂，情境軸，見 Seg 頁）→ SI 對外雲端服務子列；同一套 GW 推出 SI 投資、AI 折舊、營運成本；自用 GW → 讀法 2 影子效益")
 TH["A2"] = ("三情境共用（情境軸是 k 與 Starlink 淨增，在 Seg 頁）。名目算力為 IT 口徑，與 Tokenomics Interface 第 1 列 IT 關鍵電力同口徑，不乘 PUE（審查第 3 條）；"
             "含對外出租、推定不含第三方雲（S6）。對外出租占比以 Customer B 衍生 72% 為起點，營收與 GW 同比例（審查第 4 條）")
 T = {}
@@ -736,9 +745,10 @@ def tscal(key, label, unit, formula, fmt="0.000", note=""):
     dn(key, f"Thesis!$C${r}"); T[key] = r; r += 1
 tscal("he0", "評價日機隊每 GW 年持有成本（Tokenomics IF_HoldEcon 依機隊占比加權）", "US$B/GW-年", "=mix0_h*he_h+mix0_b2*he_b2+mix0_b3*he_b3", "0.00")
 tscal("opex0", "評價日機隊每 GW 年營運費用（IF_OpexGW 加權，不含折舊）", "US$B/GW-年", "=mix0_h*opx_h+mix0_b2*opx_b2+mix0_b3*opx_b3", "0.00")
-tscal("rev_gw0", "校準季每 GW 年營收＝SI S&I × 4 ÷ 平均在役 GW（k0_cal＝3：2026Q3；＝2：2026Q2）", "US$B/GW-年", "=IF(k0_cal=2,ssi_q2*4/avg_gw_q2,ssi_q3*4/avg_gw_q3)", "0.00",
+tscal("rev_gw0", "校準季每 GW 年營收＝SI S&I × 4 ÷ 平均在役 GW（k0_cal＝2：2026Q2；其餘 2026Q3）", "US$B/GW-年", "=IF(k0_cal=2,ssi_q2*4/avg_gw_q2,ssi_q3*4/avg_gw_q3)", "0.00",
       "審查第 4 條：2026Q3 年化 ÷ 平均在役 GW 校準；對外出租營收與 GW 同比例，故＝對外每 GW 年營收。G4：k0 以 2026Q2 校準只在 Sens")
-tscal("k0", "校準 k0＝2026Q3 每 GW 年營收 ÷ 評價日機隊持有成本（k0_ovr＞0 時用 G2 校準值，Sens 用）", "x", "=IF(k0_ovr>0,k0_ovr,rev_gw0/he0)", "0.00", "S2 核心問題比值的起點（FY2028 比值見 Seg 頁各情境）")
+tscal("ct_rev_gw", "已簽合約每 GW 年營收＝合約月費合計 × 12 ÷（2026 年底名目算力 × 對外出租占比）", "US$B/GW-年", "=(ct_ant+ct_goog+ct_4th)*12/(gw_ye26*ext_sh)", "0.00", "v0.3：公司自己的合約；月費與年底算力同一時點（2026-12）；未含未具名客戶以外的小客戶與現貨")
+tscal("k0", "起始倍數 k0＝每 GW 年營收 ÷ 評價日機隊持有成本（k0_cal＝4：已簽合約，基準；3、2：季實績；k0_ovr＞0 時用 G2 校準值，Sens 用）", "x", "=IF(k0_ovr>0,k0_ovr,IF(k0_cal=4,ct_rev_gw,rev_gw0)/he0)", "0.00", "S2 核心問題比值的起點（FY2028 比值見 Seg 頁各情境）")
 tscal("rent_q3", "2026Q3 對外雲端服務營收（SI S&I × ext_sh）", "US$B", "=ext_sh*ssi_q3", "#,##0.000", "Customer B 衍生 5.028（事實總帳 cust.B.rev.2026q3）")
 tscal("rent_9m", "9M26 對外雲端服務營收（(Q2＋Q3 SI S&I) × ext_sh；雲端服務自 Q2 開始）", "US$B", "=ext_sh*ssi_h2", "#,##0.000", "Customer B 9M 衍生 6.554")
 tscal("nr_q3", "2026Q3 SI 其他收入（Grok／Cursor／X 訂閱、資料授權、API）", "US$B", "=ssi_q3-rent_q3", "#,##0.000", "含 Cursor 約 1.5 月 0.608")
@@ -1209,7 +1219,7 @@ for s in "ABC":
 
 # =====================================================================================================
 # Val：0.0 折現率、0.1 DCF、0.15 SI 對外出租模組 DCF、0.2 分部加總、0.3 結論
-V["A1"] = ("Val — 目標價（2027-10-30）＝DCF 50%＋分部加總（SOTP）50%；情境權重 A 25%／B 50%／C 25%（In 頁，黃底＝判斷題）。分部加總即本模型的 Comparable（在分部層做）。"
+V["A1"] = ("Val — 目標價（2027-12-23）＝DCF 50%＋分部加總（SOTP）50%；情境權重 A 25%／B 50%／C 25%（In 頁，黃底＝判斷題）。分部加總即本模型的 Comparable（在分部層做）。"
            "主值＝自用 AI 讀法 2（In 頁 internal_ai_reading），讀法 1 並列")
 V["A2"] = ("DCF：無槓桿自由現金流（NOPAT＋折舊 − 全部投資〔現金資本支出＋以其他融資取得 PP&E〕＋營運資金；股權報酬視為成本、不加回）以 WACC 折現到評價日 2026-09-30（期中慣例），"
            "終值＝NOPAT(FY2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)，以 ke 推到目標時點。SOTP：目標時點 NTM 分部調整後 EBITDA × 同業倍數；SI 對外出租用自身 DCF；Space 用 EV／營收")
@@ -1391,10 +1401,10 @@ vput("cons", "市場共識目標價", ["=cons_tp"], "#,##0.00", note="MarketBeat
 vput("up", "上檔空間：加權目標價", [f"=B{VR_['tp']}/px-1"], "0.0%", bold=True, fill=KEY)
 vput("upc", "上檔空間：Comparable 目標價", [f"=B{VR_['tpcomp']}/px-1"], "0.0%")
 # v0.2.6（驗收 M9，A3）：期間並列——模型折現期間由評價日起算，讀者的持有期間由現價日起算（顯示用，不被引用）
-vput("days_disc", "模型折現期間（評價日 2026-09-30 → 目標日 2027-10-30；t_tgt 的天數）", ["=DATE(2027,10,30)-DATE(2026,9,30)"], "0",
+vput("days_disc", "模型折現期間（評價日 2026-09-30 → 目標日 2027-12-23；t_tgt 的天數）", ["=DATE(2027,12,23)-DATE(2026,9,30)"], "0",
      note="天；t_tgt＝本列 ÷ 365。顯示用")
-vput("days_hold", "持有期間（現價日 2026-11-20 → 目標日 2027-10-30）", ["=DATE(2027,10,30)-DATE(2026,11,20)"], "0",
-     note="天；上檔空間是這段期間（不足 12 個月）的報酬，不是年化。顯示用")
+vput("days_hold", "持有期間（現價日 2026-11-20 → 目標日 2027-12-23）", ["=DATE(2027,12,23)-DATE(2026,11,20)"], "0",
+     note="天；上檔空間是這段期間（12 個月左右）的報酬，不是年化。顯示用")
 def tier(u): return f'IF({u}>=0.5,"大於 50%",IF({u}>=0.25,"25%–50%",IF({u}>=0,"0%–25%",IF({u}>-0.25,"0%～−25%",IF({u}>-0.5,"−25%～−50%","小於 −50%")))))'
 def recf(u): return f'IF({u}>=0.5,"強力買進",IF({u}>=0.25,"買進",IF({u}>-0.25,"中立",IF({u}>-0.5,"放空","強力放空"))))'
 U = f"B{VR_['up']}"
@@ -1414,7 +1424,7 @@ vput("tp_r1", "讀法 1（自用 AI 只計成本）：目標價／上檔空間�
 vput("tp_dcf12", "讀法 1／2 的 DCF 目標價（情境加權）", [f"={W3(VR_['dcf1'])}", f"={W3(VR_['dcf2'])}"], "#,##0.00")
 vput("tp_sotp12", "讀法 1／2 的分部加總目標價（情境加權）", [f"={W3(VR_['sotp1'])}", f"={W3(VR_['sotp2'])}"], "#,##0.00")
 vput("s2", "S2 核心問題：FY2028 SI 每 GW 年營收 ÷ Tokenomics 每 GW 年持有成本（A／B／C）", S3(lambda s: f"=Seg!I{SR[s]['s2']}"), "0.00",
-     note='="假設路徑內插、非模型產出；2026Q3 校準 k0＝"&TEXT(k0,"0.00")&"；FY2028 情境 B 每 GW 年營收 "&TEXT(Seg!I' + str(SR["B"]["rev_gw"]) + ',"0.0")&"、持有成本 "&TEXT(Thesis!I' + str(T["he_fl"]) + ',"0.0")&"（US$B/GW-年）"')
+     note='="假設路徑內插、非模型產出；已簽合約起始 k0＝"&TEXT(k0,"0.00")&"；FY2028 情境 B 每 GW 年營收 "&TEXT(Seg!I' + str(SR["B"]["rev_gw"]) + ',"0.0")&"、持有成本 "&TEXT(Thesis!I' + str(T["he_fl"]) + ',"0.0")&"（US$B/GW-年）"')
 vput("gate", "收支關卡：FY2026–FY2030 自由現金流（收支關卡口徑；A／B／C）", S3(lambda s: f"=CF!{X3(s)}{GATE}"), "#,##0.0", note="CF 頁；公司口徑對照見 CF 頁")
 vput("meth", "目標價方法", ["DCF（無槓桿 FCF、WACC、RONIC＝WACC）50%＋分部加總（Connectivity、SI 其他同業倍數；SI 對外出租自身 DCF；Space EV／營收）50%；情境 25／50／25；自用 AI 讀法 2"], "@")
 vput("wsum", "檢查：情境權重合計（應為 1）", ["=ROUND(tp_wA+tp_wB+tp_wC,6)"], "0.000")
@@ -1482,7 +1492,7 @@ RC.cell(r, 5, "與 Tokenomics Interface 第 1 列 IT 關鍵電力同口徑，不
 RC.cell(r, 1, "比值（讀法 B：若名目算力實為設施功率，IT ＝ GW ÷ IF_FacilityGW 1.2）")
 for j, s in enumerate("ABC"): RC.cell(r, 2 + j, f"={'BCD'[j]}{r - 1}*{tk('IF_FacilityGW', 'GB300')}").number_format = "0.00"
 RC.cell(r, 5, "10-Q 定義明確排除冷卻與設施負載 → 讀法 B 不採，只列對照（S6）"); r += 1
-RC.cell(r, 1, "2026Q3 校準 k0（Q3 年化 SI S&I ÷ 平均在役 GW ÷ 評價日機隊持有成本）"); RC.cell(r, 2, "=k0").number_format = "0.00"
+RC.cell(r, 1, "2026Q3 實績 k（Q3 年化 SI S&I ÷ 平均在役 GW ÷ 評價日機隊持有成本；v0.3 起只作對照）"); RC.cell(r, 2, "=rev_gw0/he0").number_format = "0.00"
 RC.cell(r, 5, "含 Grok／Cursor／X 收入的 GW 平均；對外出租與 GW 同比例時與對外每 GW 相同"); r += 2
 RC.cell(r, 1, "4. 每 GW 投資對照").font = BOLD; r += 1
 RC.cell(r, 1, "Tokenomics 每 GW 投資（GB300 錨 IT＋自建 × 機房）"); RC.cell(r, 2, "=cxgw26").number_format = "0.00"; r += 1
@@ -1532,8 +1542,8 @@ rc3("x_mid", "  （到指引中值的倍數 x；k、GW 同乘）", lambda s: f"=
 r += 1
 rc3("gw27", "G3：FY2027 年底名目算力：本模型 vs Musk「13 GW」（說明欄：20 GW 以上機率上升）", lambda s: f"=Thesis!H{T['end']}", "0.00",
     f'="管理層 "&TEXT(gw27_mgmt,"0")&" GW（高度有信心）；"&TEXT(g_gw27x,"0")&" GW 以上「機率上升」。管理層路徑案見 Sens（mgmt_gw27）"')
-rc3("ppw", "定價對照：每瓦 50 美元 ÷ 3 年合約 vs 2026Q3 校準每 GW 年營收（US$B/GW-年）", lambda s: "=g_ppw/3" if s == "A" else ("=rev_gw0" if s == "B" else None), "0.00",
-    "A 欄＝法說「略高於每瓦 30–50 美元上緣」÷ 3 年（口徑未說明，推定為合約總價 ÷ IT 瓦）；B 欄＝k0 校準的 rev_gw0")
+rc3("ppw", "定價對照：法說每瓦 50 美元（讀為每年）vs 2026Q3 實績每 GW 年營收 vs 已簽合約每 GW 年營收（US$B/GW-年）", lambda s: "=g_ppw" if s == "A" else ("=rev_gw0" if s == "B" else "=ct_rev_gw"), "0.00",
+    "A 欄＝法說「略高於每瓦 30–50 美元上緣」；v0.3 更正：前版推定為三年合約總價而除以 3，但 Google 合約月費 0.92 × 12 ÷ 11 萬顆 GPU ≈ 每顆每年 10 萬美元，與每瓦每年約 50 美元一致，改讀為每年；B 欄＝2026Q3 實績；C 欄＝已簽合約（分母含尚未計費的算力，故低於單約定價）")
 rc3("bl", "G7：Backlog（法說 63、其中遞延收入 17.5）vs 10-Q 62.959", lambda s: "=g_backlog" if s == "A" else ("=g_backlog_dr" if s == "B" else "=backlog"), "#,##0.0",
     "A＝法說總額、B＝已列遞延收入、C＝10-Q；未分分部")
 rc3("bl1", "G7：Backlog 一年內約 42 vs 本模型 2026-10～2027-09 SI 對外出租營收（Q4 26＋0.75 × FY2027）", lambda s: f"=PL!F{PR_[s]['rent']}+0.75*PL!H{PR_[s]['rent']}", "#,##0.0",
@@ -1559,7 +1569,7 @@ def rc6(key, label, vals, fmt="0.00", note=""):
 RC.cell(r, 1, "6a. 支持現價所需的 k（what must be true；整本重算反解，spacex/kreq_v02.py）").font = BOLD; r += 1
 if KRQ and KRQ["flat"]["solved"]:
     rc6("kreq_flat", "k 不收斂：三情境 k 由 Q4 26 起維持同一值，加權目標價＝現價所需的 k（B）", [KRQ["flat"]["k"]], "0.00",
-        f"Derived；{os.path.basename(KRQ_F)}（該點加權目標價 {KRQ['flat']['tp']:.2f}）。這是目標價＝現價的點，不是評等門檻：k 只要不收斂、維持 2026Q3 約 1.87 倍，目標價已升到 Sens「k 不收斂」案、離開強力放空。結論承重的是「收斂」本身")
+        f"Derived；{os.path.basename(KRQ_F)}（該點加權目標價 {KRQ['flat']['tp']:.2f}）。這是目標價＝現價的點，不是評等門檻：k 若一直維持已簽合約水準，目標價升到 Sens「k 不收斂」案。結論承重的是「收斂」本身")
 else:
     rc6("kreq_flat", "k 不收斂：支持現價所需的 k（B）", ["未解（kreq 檔不存在）"], "@", "Derived")
 if KRQ and KRQ["conv"]["solved"]:
@@ -1567,20 +1577,20 @@ if KRQ and KRQ["conv"]["solved"]:
 elif KRQ:
     rc6("kreq_conv", "k 依基準收斂（FY2030 情境值不變）：搜尋上限 k0（B）與該點加權目標價（C）", [KRQ["conv"]["k_cap"], KRQ["conv"]["tp_at_cap"]], "0.00",
         "Derived；收斂路徑下即使起始 k0 達上限，加權目標價仍低於現價——只要 k 向 FY2030 情境值收斂，起點多高都不足以支持現價")
-rc6("k_obs", "對照：2026Q3 校準 k0（B）、2026Q2 校準 k0（C）、2027Q1 營收指引反解 k0（D）", ["=k0", (SENS.get("k0_cal|低") or {}).get("k0"), G2CAL["k0"] if G2CAL else None], "0.00",
-    "B Derived（10-Q）；C Derived（Sens k0_cal 低案的 k0）；D Derived from Interested-party（公司指引，g2cal_v021_20261030.json）")
+rc6("k_obs", "對照：基準起始 k0＝已簽合約（B）、2026Q3 實績 k（C）、2027Q1 營收指引反解 k0（D）", ["=k0", "=rev_gw0/he0", G2CAL["k0"] if G2CAL else None], "0.00",
+    "B Derived（合約月費，Interested-party）；C Derived（10-Q）；D Derived from Interested-party（公司指引，g2cal_v021_20261030.json）")
 RC.cell(r, 1, "6b. k 的分項（k＝每 GW 年營收 ÷ Tokenomics 每 GW 年持有成本；每 GW 年營收＝實收價 × 可售量 × 利用率）——可觀察到哪裡").font = BOLD; r += 1
-rc6("kd_ppw", "公司定價陳述：每瓦 50 美元 ÷ 3 年（B）vs 2026Q3 校準每 GW 年營收（C）（US$B/GW-年）", ["=g_ppw/3", "=rev_gw0"], "0.00",
+rc6("kd_ppw", "公司定價陳述：每瓦每年 50 美元（B）vs 2026Q3 實績每 GW 年營收（C）vs 已簽合約（D）（US$B/GW-年）", ["=g_ppw", "=rev_gw0", "=ct_rev_gw"], "0.00",
     "B Interested-party（法說口頭，口徑未說明）；C Derived。同 Recon 第 5 節定價對照")
 rc6("kd_tk_spot", "Tokenomics v21.8 並列：SpaceX CFO 現貨價約當持有成本倍數（B 低、C 高）", [4.6, 5.2], "0.0",
     "Derived from Interested-party（CFO 法說；短約、可 90 天終止、短缺期）；Tokenomics docs/workorders/20261102_v21.8_財報季與月度證據.md。只作參照")
-rc6("kd_tk_real", "Tokenomics v21.8 並列：已實現粗估倍數（B 低、C 高）", [1.4, 2.8], "0.0", "Derived；同上。2026Q3 校準 k0 落在此區間內")
+rc6("kd_tk_real", "Tokenomics v21.8 並列：已實現粗估倍數（B 低、C 高）", [1.4, 2.8], "0.0", "Derived；同上。2026Q3 實績 k 1.87 落在此區間內；已簽合約起始 k0 略高於上緣")
 rc6("kd_tk_new", "Tokenomics 計價倍數 AL_SpendBasis：2026 新約區間（B 低、C 高）", [1.36, 2.30], "0.00", "Derived；Tokenomics v21.10。出租方新約相對持有成本的倍數，作長約鎖價的外部參照")
 for lab in ("每 GPU-hour 實收價", "可售利用率（對外出租在役 GW 中實際計費的比例）", "合約期限結構與終止權（法說：雲端合約可 90 天通知終止）", "客戶集中度（Customer B；10-Q 只揭露占比，模型以 72% 衍生）"):
     rc6("kd_na", f"  未揭露：{lab}", ["未揭露"], "@", "2026Q3 10-Q、新聞稿、法說皆無數字（已查）；以 k 整體校準代替，無法拆分")
 RC.cell(r, 1, "6c. 三條 k 路徑與本模型案例的對應（加權目標價；B）").font = BOLD; r += 1
 rc6("kp_lock_g", "長約鎖價於公司指引水準（k0＝指引反解值且不收斂）＝Sens「G2 校準＋k 不收斂」", [SV("k0_ovr_flat|高")], "#,##0.00", "Sens 案例值；高於現價")
-rc6("kp_lock", "長約鎖價於目前水準（k 維持 2026Q3 校準值）＝Sens「k 不收斂」", [SV("k_flat|高")], "#,##0.00", "Sens 案例值")
+rc6("kp_lock", "長約鎖價於目前水準（k 維持已簽合約起始值）＝Sens「k 不收斂」", [SV("k_flat|高")], "#,##0.00", "Sens 案例值")
 rc6("kp_spot", "現貨收斂（基準：情境 B，FY2030 k＝k30_B）", [f"=Val!C{VR_['scen']}"], "#,##0.00", "情境 B 目標價（Val 頁）")
 rc6("kp_glut", "供給過剩：收斂到持有成本（情境 C，FY2030 k＝k30_C）", [f"=Val!D{VR_['scen']}"], "#,##0.00", "情境 C 目標價（Val 頁）")
 RC.cell(r, 1, "6d. 自用 AI：讀法 2 影子效益 vs 可歸因現金流（情境 B；B＝FY2027、C＝FY2028、D＝FY2029）").font = BOLD; r += 1
@@ -1619,13 +1629,16 @@ SENS_CASES = [
     ("cx_q4", "2026Q4 合併資本支出指引（G1；同時動 FY2027–28 pace）", "lo", "hi", "37.5 → 35／40"),
     ("gw_ye26", "2026 年底名目算力指引（G1）", "lo", "hi", "2.75 → 2.5／3.0 GW"),
     ("mgmt_gw27", "管理層路徑：2027 年底 13 GW（G3）", None, "hi", "FY2027 新增＝13 − 2026 年底；SI 投資＝新增 GW × 每 GW 投資；缺口以新債補"),
-    ("k0_cal", "k0 以 2026Q2 校準（G4）", "lo", None, "2026Q3 → 2026Q2（SI S&I 2.194 × 4 ÷ 平均 1.2 GW）"),
-] + ([("k0_ovr", "G2 校準：k0 使 2027Q1 合併營收＝35（情境 B）", None, "hi", f"k0 1.87 → {G2CAL['k0']:.2f}（三情境同一 k0；FY2030 k 不變）"),
+    ("k0_cal", "起始倍數改用 2026Q3 實績（前版口徑）", "lo", None, "已簽合約約 3.20 → 2026Q3 實績 1.87"),
+    ("ct_4th", "第四份代管合約視為重複、不計", "lo", None, "每月 1.11 → 0（起始倍數約 2.51）"),
+] + ([("k0_ovr", "G2 校準：k0 使 2027Q1 合併營收＝35（情境 B）", None, "hi", f"k0 約 3.20 → {G2CAL['k0']:.2f}（三情境同一 k0；FY2030 k 不變）"),
       ("k0_ovr_flat", "G2 校準＋k 不收斂（k0_ovr、conv_k）", None, "hi", f"k0 {G2CAL['k0']:.2f} 維持到 FY2030（conv_k 極大）")] if G2CAL else []) + [
     ("ext_sh", "對外出租占比", "lo", "hi", "72% → 60%／85%（審查第 4 條區間）"),
     ("pace", "SI 名目算力新增速度（只動 pace，不動 Q4）", "lo", "hi", f"{pace0:.2f} → {_plo:.2f}／{_phi:.2f}（Q4 指引 35／40 以同一式推得）" if _plo is not None else "基準 × 2/3／× 1.5"),
     ("selfb", "自建機房比例", "lo", "hi", "90% → 75%／100%"),
-    ("k30_B", "情境 B 的 FY2030 k", "lo", "hi", "1.25 → 1.0／1.5（只影響情境 B）"),
+    ("k30_B", "情境 B 的 FY2030 k", "lo", "hi", "1.25 → 1.0／2.3（只影響情境 B）"),
+    ("k30_A", "情境 A 的 FY2030 k", "lo", "hi", "2.3 → 1.6／3.05（只影響情境 A）"),
+    ("k30_all", "三情境 FY2030 k 都維持新約上緣", None, "hi", "2.3／1.25／1.0 → 三情境皆 2.3"),
     ("m_so_adj", "SI 其他 EBITDA 率", "lo", "hi", "校準值 ±10pt"),
     ("g27_nr", "SI 其他收入 FY2027 年增", "lo", "hi", "50% → 25%／80%"),
     ("gl_nr", "SI 其他收入長期成長", "lo", "hi", "15% → 8%／25%"),
@@ -1652,7 +1665,7 @@ SENS_CASES = [
     ("he_all", "Tokenomics IF_HoldEcon 四世代同時", "lo", "hi", "低成本／高成本（k0 隨之重新校準、FY2030 k 固定 → 持有成本同時推動營收）"),
     ("tk_all", "Tokenomics 一致低／高成本（持有成本、營運費用、IT 與機房資本支出、IT 折舊同動）", "lo", "hi", "Tokenomics 低成本／高成本欄"),
     ("conv_k", "k 收斂年數", "lo", "hi", "4 → 2／6 年"),
-    ("k_flat", "k 不收斂（三情境 k 維持 2026Q3 校準值 k0）", None, "hi", "conv_k 極大"),
+    ("k_flat", "k 不收斂（三情境 k 維持已簽合約起始值 k0）", None, "hi", "conv_k 極大"),
     ("tax_tv", "終值期稅率 12% 永續（舊口徑）", "lo", None, "21% → 12%"),
     ("tv_alt", "終值改用 FY2032 自由現金流", None, "hi", "價值驅動 → UFCF ×(1＋g)"),
     ("life_fac", "機房折舊年限", "lo", "hi", "20 → 15／25 年"),
@@ -1678,14 +1691,14 @@ def _tkset(case):
     out += [("cit_b3", tk("IF_CapexIT", "GB300", case)), ("cit_vr", tk("IF_CapexIT", "VR200", case)), ("cfac", tk("IF_CapexFacility", "VR200", case))]
     out += [(f"dpi_{nm}", tk("IF_DeprIT", code, case)) for code, nm in (("H100", "h"), ("GB200", "b2"), ("GB300", "b3"))]
     return out
-SE_SPECIAL = {"he_all|低": [(f"he_{nm}", tk("IF_HoldEcon", code, "低成本")) for code, nm in (("H100", "h"), ("GB200", "b2"), ("GB300", "b3"), ("VR200", "vr"))],
+SE_SPECIAL = {"k30_all|高": [("k30_A", 2.3), ("k30_B", 2.3), ("k30_C", 2.3)], "he_all|低": [(f"he_{nm}", tk("IF_HoldEcon", code, "低成本")) for code, nm in (("H100", "h"), ("GB200", "b2"), ("GB300", "b3"), ("VR200", "vr"))],
               "he_all|高": [(f"he_{nm}", tk("IF_HoldEcon", code, "高成本")) for code, nm in (("H100", "h"), ("GB200", "b2"), ("GB300", "b3"), ("VR200", "vr"))],
               "tk_all|低": _tkset("低成本"), "tk_all|高": _tkset("高成本"), "k_flat|高": [("conv_k", 1000000)], "fin_constr|高": [("pace", round(pace0 * 0.5, 6))],
               **({"k0_ovr_flat|高": [("k0_ovr", round(G2CAL["k0"], 4)), ("conv_k", 1000000)]} if G2CAL else {})}
 SE["A1"] = "Sens — 一次改一個輸入（In 頁敏感度低／高值），整本活頁簿以 LibreOffice 重算後的加權目標價（Val 頁「目標價（DCF 與 Comparable 加權）」）；由 spacex/make_v02.sh 產生，建置時寫入（數值，屬建置快照）；模型狀態（CURRENT／STALE）與 build_id 見本頁底部"
 SE["A2"] = ("相對基準＝情境目標價 ÷ 基準加權目標價 − 1；龍捲風依絕對值排序（HTML）。基準與各案例的其他輸入相同。"
             "lev_max 不列：只影響 CF 頁融資可行性檢查的 WARN 文字，對加權目標價結構上恆為 0。icr_min 不列：只影響 CF 頁融資可行性檢查的 WARN 文字，對加權目標價結構上恆為 0。"
-            "v0.2：gw_ye25、gw_ye24 改用 424B4 原文 KPI、不再給區間，故不列；新增 G1（cx_q4、gw_ye26）、G3（管理層 13 GW）、G4（k0 以 2026Q2 校準）、G2 校準（k0_ovr，二修）")
+            "v0.2：gw_ye25、gw_ye24 改用 424B4 原文 KPI、不再給區間，故不列；新增 G1（cx_q4、gw_ye26）、G3（管理層 13 GW）、起始倍數口徑、G2 校準（k0_ovr，二修）")
 hdr(SE, 3, ["驅動", "設定", "方向", "加權目標價", "相對基準", "鍵", "說明", "收支關卡 B（五年）", "FY2028 S2 比值（B）", "FY2027 新增舉債（B）", "投資建議"])
 r = 4
 SE_ROWS = []
@@ -1759,7 +1772,7 @@ for col, w in zip("ABCDEF", [6, 80, 12, 70, 18, 60]): SO.column_dimensions[col].
 
 # =====================================================================================================
 # README
-RD["A1"] = f"SpaceX（Nasdaq: SPCX，含 xAI）個股模型 {VER}（2026-12-07；build_id {BUILD_ID}；v0.2.13 Gemini G-A01 第 20 批〔會改值〕：淨現金橋加計非營業投資 0.950〔10-Q 附註 7、8〕、Apollo GPU 融資租賃 8-K 寫入 r_debt 說明並新增新債利率 8.28% 敏感度；v0.2.12 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.2.11 只換現價與同業倍數為 2026-11-20 收盤〔工作單 px1120〕；v0.2.10 只換現價與同業倍數為 2026-11-13 收盤〔工作單 px1113〕；v0.2.9 只改 Coord 頁：改讀 Wattonomics v0.3.3〔xai 2025 年底 GW 吸收公司揭露 0.8 GW〕，名目算力 C0 改「無可比實績（層級值吸收公司揭露）」，對帳中 1→0〔估值不讀層級 GW，數值不變〕；v0.2.8 只改展示層與新增頁〔版面 v1.3、RevDCF、Coord 三層協調；數值不變〕；v0.2.7 依驗收報告：評價股數計入 RSU 與選擇權〔庫藏股法〕、同業統一為 2026-11-06 NTM 口徑、Sens 加融資受限案〔目標價會變〕；v0.2.6 補治理與揭露〔數值不變〕；v0.2.5 只換現價為 2026-11-05 收盤 123.62，目標價不變；v0.2.4 只改展示層：README 頁新增命題分項、白話重點、命題回覆，供 HTML 新版面；v0.2.2／v0.2.3 換 Tokenomics 快照 v21.9／v21.10、外部稽核優化 W3-5〔2026-11-23〕換 " + TKV + "，基準數值同 v0.2.1；2026Q3＋424B4 原文＋2026Q3 法說指引）— 命題模組＋官方營收分部 → 損益表"
+RD["A1"] = f"SpaceX（Nasdaq: SPCX，含 xAI）個股模型 {VER}（2026-12-24；build_id {BUILD_ID}；v0.3 起始租金倍數由 2026Q3 實績改用公司已簽合約月費、情境 A 長期倍數 1.6 → 2.3〔會改值〕；v0.2.13 Gemini G-A01 第 20 批〔會改值〕：淨現金橋加計非營業投資 0.950〔10-Q 附註 7、8〕、Apollo GPU 融資租賃 8-K 寫入 r_debt 說明並新增新債利率 8.28% 敏感度；v0.2.12 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.2.11 只換現價與同業倍數為 2026-11-20 收盤〔工作單 px1120〕；v0.2.10 只換現價與同業倍數為 2026-11-13 收盤〔工作單 px1113〕；v0.2.9 只改 Coord 頁：改讀 Wattonomics v0.3.3〔xai 2025 年底 GW 吸收公司揭露 0.8 GW〕，名目算力 C0 改「無可比實績（層級值吸收公司揭露）」，對帳中 1→0〔估值不讀層級 GW，數值不變〕；v0.2.8 只改展示層與新增頁〔版面 v1.3、RevDCF、Coord 三層協調；數值不變〕；v0.2.7 依驗收報告：評價股數計入 RSU 與選擇權〔庫藏股法〕、同業統一為 2026-11-06 NTM 口徑、Sens 加融資受限案〔目標價會變〕；v0.2.6 補治理與揭露〔數值不變〕；v0.2.5 只換現價為 2026-11-05 收盤 123.62，目標價不變；v0.2.4 只改展示層：README 頁新增命題分項、白話重點、命題回覆，供 HTML 新版面；v0.2.2／v0.2.3 換 Tokenomics 快照 v21.9／v21.10、外部稽核優化 W3-5〔2026-11-23〕換 " + TKV + "，基準數值同 v0.2.1；2026Q3＋424B4 原文＋2026Q3 法說指引）— 命題模組＋官方營收分部 → 損益表"
 RD["A3"] = ("命題：SI 分部的算力投入（9M26 SI 資本支出約 400 億美元、名目算力 1.7 GW）能否由 SI 營收（對外算力出租＋Grok／Cursor／X）回本；"
             "Connectivity（Starlink）現金流與 IPO 資金能支撐多久；加計 AI 折舊與 Cursor 收購獎酬後的每股價值是否高於現價。")
 RD["A4"] = "核心問題：FY2028 SI 每 GW 年營收 ÷ Tokenomics 每 GW 年持有成本（與 OpenAI PxQ 頁同口徑）；收支關卡＝FY2026–FY2030 自由現金流合計（扣融資租賃本金與以融資取得 PP&E；Valor 失敗售後租回本金列融資，不扣）。"
@@ -1769,13 +1782,13 @@ RD["A5"] = f'="投資建議："&{VB("rec")}&"（加權目標價 US$"&TEXT({VB("t
 RD["A6"] = (f'="重點觀察 1：目標價 "&TEXT({VB("tp")},"0.0")&"＝DCF "&TEXT({VB("tpdcf")},"0.0")&"、分部加總 "&TEXT({VB("tpcomp")},"0.0")&" 各半；情境 A／B／C 為 "'
             f'&TEXT({VB("scen")},"0.0")&"／"&TEXT({VB("scen", "C")},"0.0")&"／"&TEXT({VB("scen", "D")},"0.0")&"；市場共識目標價 "&TEXT(cons_tp,"0")&"，現價隱含 NTM EV/EBITDA "&TEXT({VB("mkt_imp")},"0")&" 倍。"')
 RD["A7"] = (f'="重點觀察 2：S2 核心問題比值（FY2028 SI 每 GW 年營收 ÷ Tokenomics 持有成本）A／B／C＝"&TEXT({VB("s2")},"0.00")&"／"&TEXT({VB("s2", "C")},"0.00")&"／"&TEXT({VB("s2", "D")},"0.00")'
-            f'&"（2026Q3 校準 "&TEXT(k0,"0.00")&"）；SI 名目算力 FY2028 年底 "&TEXT(Thesis!I{T["end"]},"0.0")&" GW，FY2027 SI 投資 "&TEXT(Thesis!H{T["si_inv"]},"0")&"。"')
+            f'&"（已簽合約起始值 "&TEXT(k0,"0.00")&"）；SI 名目算力 FY2028 年底 "&TEXT(Thesis!I{T["end"]},"0.0")&" GW，FY2027 SI 投資 "&TEXT(Thesis!H{T["si_inv"]},"0")&"。"')
 RD["A8"] = (f'="重點觀察 3：收支關卡（FY2026–2030 自由現金流，收支關卡口徑）B "&TEXT(CF!C{GATE},"0.0")&"（公司口徑 "&TEXT(CF!C{GATE + 1},"0.0")&"），"&CF!C{GATE + 4}'
             f'&"；情境 B 合併營業利益率 FY2028 "&TEXT(PL!I{PB_["om"]},"0.0%")&"（新增 AI 折舊 "&TEXT(PL!I{PB_["da_ai"]},"0.0")&"）。"')
 r = 10
 RD.cell(r, 1, "驅動 → 推導對照表（每頁輸入、推導量、因果方向）").font = BOLD; r += 1
 hdr(RD, r, ["頁", "輸入（In 頁鍵）", "推導量", "因果方向"]); r += 1
-DRV = [("Thesis", "gw_0、gw_ye26（G1）、cx_q4 − Space − Connectivity（Q4）→ si_cx_rr → pace（G3）、ext_sh、mix0_*、selfb、k0_cal、Tokenomics IF_HoldEcon／OpexGW／CapexIT／Facility", "SI 名目算力、對外／自用 GW、SI 投資、AI 折舊、自用增量成本、影子效益",
+DRV = [("Thesis", "gw_0、gw_ye26（G1）、cx_q4 − Space − Connectivity（Q4）→ si_cx_rr → pace（G3）、ext_sh、mix0_*、selfb、k0_cal、ct_ant／ct_goog／ct_4th、Tokenomics IF_HoldEcon／OpexGW／CapexIT／Facility", "SI 名目算力、對外／自用 GW、SI 投資、AI 折舊、自用增量成本、影子效益",
         "SI 投資 ÷ 每 GW 投資 → GW；GW → 投資 → 折舊 → SI 營業利益"),
        ("Seg", "k30_A／B／C、conv_k、g27_nr、gl_nr、gl_ads、nl_*、g_rpl、gl_ld、nadd_A／B／C、g_arpu、gl_eg", "三分部、六條子列、兩條 SI 命題子列、合併營收；非 AI 資本支出",
         "對外 GW × k × 持有成本；發射 × 每次收入；訂戶 × ARPU"),
@@ -1811,7 +1824,7 @@ RD.cell(r, 1, "xAI 算力能否回本：SI 分部已投入大量算力（9M26 SI
 RD.cell(r, 1, "Starlink 撐得住多久：Connectivity（Starlink）賺的現金加上 IPO 募得的資金，能支撐 xAI 的投資多久、何時需要再舉債。"); r += 1
 RD.cell(r, 1, "每股值多少：把新增 AI 折舊與 Cursor 收購的獎酬成本算進去之後，每股價值是否仍高於現價。"); r += 1
 RD.cell(r, 1, f'="合理價值遠低於現價：我們估每股約 "&TEXT({VB("tp")},"0.0")&" 美元，比現價 "&TEXT(px,"0.00")&" 低 "&TEXT(-{VB("up")},"0%")&"。這是兩種算法各占一半：未來現金流折現約 "&TEXT({VB("tpdcf")},"0.0")&"、分部加總約 "&TEXT({VB("tpcomp")},"0.0")&"（Starlink 用同業倍數、xAI 對外出租用自身現金流折現）；樂觀、基準、保守三種情境分別約 "&TEXT({VB("scen")},"0.0")&"、"&TEXT({VB("scen", "C")},"0.0")&"、"&TEXT({VB("scen", "D")},"0.0")&"。市場分析師平均目標價約 "&TEXT(cons_tp,"0")&"；以現價計，約為 2028 年 EBITDA 的 "&TEXT({VB("mkt_imp")},"0")&" 倍。"'); r += 1
-RD.cell(r, 1, f'="xAI 算力仍賺錢，但利潤會被壓縮：每 1 GW 算力一年的收入，目前約是持有成本的 "&TEXT(k0,"0.00")&" 倍（2026Q3）；我們假設租金逐步向成本靠攏，到 2028 年三種情境為 "&TEXT({VB("s2")},"0.00")&"、"&TEXT({VB("s2", "C")},"0.00")&"、"&TEXT({VB("s2", "D")},"0.00")&" 倍。規模擴張很快：2028 年底算力約 "&TEXT(Thesis!I{T["end"]},"0.0")&" GW，光 2027 年 xAI 就要投入約 "&TEXT(Thesis!H{T["si_inv"]}*10,"#,##0")&" 億美元（含以融資取得的設備）。"'); r += 1
+RD.cell(r, 1, f'="xAI 算力仍賺錢，但利潤會被壓縮：每 1 GW 算力一年的收入，以公司已簽合約的月費算，2026 年底約是持有成本的 "&TEXT(k0,"0.00")&" 倍（2026Q3 實績 "&TEXT(rev_gw0/he0,"0.00")&" 倍）；這些合約 2027 年起任一方 90 天通知就能終止，我們假設租金逐步向成本靠攏，到 2028 年三種情境為 "&TEXT({VB("s2")},"0.00")&"、"&TEXT({VB("s2", "C")},"0.00")&"、"&TEXT({VB("s2", "D")},"0.00")&" 倍。規模擴張很快：2028 年底算力約 "&TEXT(Thesis!I{T["end"]},"0.0")&" GW，光 2027 年 xAI 就要投入約 "&TEXT(Thesis!H{T["si_inv"]}*10,"#,##0")&" 億美元（含以融資取得的設備）。"'); r += 1
 RD.cell(r, 1, f'="錢不夠，需要再舉債：2026–2030 五年自由現金流合計約 "&TEXT(CF!C{GATE}*10,"#,##0")&" 億美元（依公司口徑、即營運現金減資本支出約 "&TEXT(CF!C{GATE + 1}*10,"#,##0")&" 億），Starlink 的現金與 IPO 資金補不上，結論："&CF!C{GATE + 4}&"。獲利面也被 AI 折舊壓低：2028 年新增 AI 折舊約 "&TEXT(PL!I{PB_["da_ai"]}*10,"#,##0")&" 億美元，整體營業利益率約 "&TEXT(PL!I{PB_["om"]},"0.0%")&"。"'); r += 1
 # 命題回覆（Andy 2026-11-05 19:13：敏感度之後、資料狀態之前逐一回答三個命題，與開頭前後呼應）
 CB_ = CR["B"]; _ch = CB_["ni"] - 1
@@ -1822,11 +1835,11 @@ _first = lambda row, cond: f'INDEX(CF!H{_ch}:M{_ch},MATCH(1,INDEX((CF!H{row}:M{r
 RD.cell(r, 1, "命題回覆（HTML 用；依本模型計算回答開頭三個命題）").font = BOLD; r += 1
 RD.cell(r, 1, f'="xAI 算力能否回本？答：在我們假設的租金路徑下，以每 GW 看可以回本，但利潤空間逐年收窄；整體能否回本取決於 xAI 自用算力的價值。2028 年每 GW 收入是持有成本（已含折舊與資金成本）的 "&TEXT({VB("s2")},"0.00")&"／"&TEXT({VB("s2", "C")},"0.00")&"／"&TEXT({VB("s2", "D")},"0.00")&" 倍（樂觀／基準／保守），三種情境都大於 1（保守情境到 2030 年降到 1、即打平）；對外出租算力的價值約 "&TEXT({VB("r_v", "C")}*10,"#,##0")&" 億美元（2027 年底時點；基準；樂觀 "&TEXT({VB("r_v")}*10,"#,##0")&"、保守 "&TEXT({VB("r_v", "D")}*10,"#,##0")&"），2028 年 SI 分部營業利益約 "&TEXT(PL!I{PB_["oi_si"]}*10,"#,##0")&" 億美元。但 xAI 自用的算力（訓練 Grok 等）若只算成本、不算效益，基準情境的 DCF 企業價值是 "&TEXT({VB("ev1", "C")}*10,"#,##0")&" 億美元；租金若再往下壓到持有成本以下（k < 1），對外出租也無法回本。"'); r += 1
 RD.cell(r, 1, f'="Starlink 撐得住多久？答：撐不住，"&{_first(CB_["plug"], ">0")}&" 就要開始舉債。IPO 後 2026-09-30 現金約 "&TEXT(CF!E{CB_["cend"]}*10,"#,##0")&" 億美元；Connectivity（Starlink）"&CF!H{_ch}&" 的調整後 EBITDA 約 "&TEXT(PL!H{PB_["e_cn"]}*10,"#,##0")&" 億美元，但同年全公司資本支出約 "&TEXT(CF!H{CB_["cx"]}*10,"#,##0")&" 億美元，缺口主要來自 xAI。基準情境需新增舉債 "&CF!H{_ch}&" 約 "&TEXT(CF!H{CB_["plug"]}*10,"#,##0")&" 億、"&CF!I{_ch}&" 約 "&TEXT(CF!I{CB_["plug"]}*10,"#,##0")&" 億、"&CF!J{_ch}&" 約 "&TEXT(CF!J{CB_["plug"]}*10,"#,##0")&" 億美元，"&CF!J{_ch}&" 年底債務本金約 "&TEXT(CF!J{CB_["dend"]}*10,"#,##0")&" 億美元（評價日 "&TEXT(CF!E{CB_["dend"]}*10,"#,##0")&" 億）；自由現金流（收支關卡口徑）要到 "&{_first(CB_["fcf"], ">0")}&" 才轉正，五年合計約 "&TEXT(CF!C{GATE}*10,"#,##0")&" 億美元。"'); r += 1
-RD.cell(r, 1, f'="每股值多少？答：每股約 "&TEXT({VB("tp")},"0.00")&" 美元（DCF "&TEXT({VB("tpdcf")},"0.00")&"、Comparable "&TEXT({VB("tpcomp")},"0.00")&" 各半），比現價 "&TEXT(px,"0.00")&" 低 "&TEXT(-{VB("up")},"0%")&"；在 k 依情境路徑收斂、自用 AI 採讀法 2（假設自用打平資金成本）的基準假設下，投資建議為"&{VB("rec")}&"；樂觀、基準、保守三種情境 "&TEXT({VB("scen")},"0.0")&"、"&TEXT({VB("scen", "C")},"0.0")&"、"&TEXT({VB("scen", "D")},"0.0")&" 都低於現價。這已計入新增 AI 折舊（2028 年約 "&TEXT(PL!I{PB_["da_ai"]}*10,"#,##0")&" 億美元）與 Cursor 收購獎酬（尚未認列約 "&TEXT(In!E{IN_ROW["sbc_cur_left"]}*10,"#,##0")&" 億美元，約 "&TEXT(In!E{IN_ROW["sbc_cur_yrs"]},"0.0")&" 年攤完）。若 xAI 每 GW 收入只維持目前約 "&TEXT(k0,"0.00")&" 倍、不向成本收斂，目標價約 "&TEXT(Sens!D{_kf},"0.0")&"，仍低於現價。反過來算，每 GW 收入要長期維持在持有成本約 "&{_kreq}&" 倍，目標價才等於現價（Recon 第 6 節）；公司 2027Q1 營收指引隱含約 "&TEXT(In!F{IN_ROW["k0_ovr"]},"0.0")&" 倍，若長期維持，目標價 "&TEXT(Sens!D{_g2},"0.0")&"（敏感度「G2 校準＋k 不收斂」）。"'); r += 1
+RD.cell(r, 1, f'="每股值多少？答：每股約 "&TEXT({VB("tp")},"0.00")&" 美元（DCF "&TEXT({VB("tpdcf")},"0.00")&"、Comparable "&TEXT({VB("tpcomp")},"0.00")&" 各半），比現價 "&TEXT(px,"0.00")&" 低 "&TEXT(-{VB("up")},"0%")&"；在 k 依情境路徑收斂、自用 AI 採讀法 2（假設自用打平資金成本）的基準假設下，投資建議為"&{VB("rec")}&"；樂觀、基準、保守三種情境 "&TEXT({VB("scen")},"0.0")&"、"&TEXT({VB("scen", "C")},"0.0")&"、"&TEXT({VB("scen", "D")},"0.0")&" 都低於現價。這已計入新增 AI 折舊（2028 年約 "&TEXT(PL!I{PB_["da_ai"]}*10,"#,##0")&" 億美元）與 Cursor 收購獎酬（尚未認列約 "&TEXT(In!E{IN_ROW["sbc_cur_left"]}*10,"#,##0")&" 億美元，約 "&TEXT(In!E{IN_ROW["sbc_cur_yrs"]},"0.0")&" 年攤完）。若 xAI 每 GW 收入一直維持已簽合約約 "&TEXT(k0,"0.00")&" 倍、不向成本收斂，目標價約 "&TEXT(Sens!D{_kf},"0.0")&"，仍低於現價。反過來算，每 GW 收入要長期維持在持有成本約 "&{_kreq}&" 倍，目標價才等於現價（Recon 第 6 節）；公司 2027Q1 營收指引隱含約 "&TEXT(In!F{IN_ROW["k0_ovr"]},"0.0")&" 倍，若長期維持，目標價 "&TEXT(Sens!D{_g2},"0.0")&"（敏感度「G2 校準＋k 不收斂」）。"'); r += 1
 # v0.2.6（驗收 A6、§8、B5、A1）：主要失效條件、風險登錄、模型狀態（HTML 用）
 r += 1
 RD.cell(r, 1, "主要失效條件（HTML 用；出現下列任一可觀察證據，本模型結論須重估）").font = BOLD; RD_INV = r; r += 1
-RD.cell(r, 1, f'="算力出租價格不收斂：公司揭露可驗證的長約單價、利用率與續約條件，顯示每 GW 收入不會向持有成本收斂。只要維持目前 2026Q3 約 "&TEXT(k0,"0.00")&" 倍不收斂，目標價即升到約 "&TEXT(Sens!D{_kf},"0.0")&"、離開強力放空；長期維持約 "&{_kreq}&" 倍時目標價等於現價。"'); r += 1
+RD.cell(r, 1, f'="算力出租價格不收斂：公司揭露可驗證的長約單價、利用率與續約條件，顯示每 GW 收入不會向持有成本收斂。只要維持已簽合約約 "&TEXT(k0,"0.00")&" 倍不收斂，目標價即升到約 "&TEXT(Sens!D{_kf},"0.0")&"、離開強力放空；長期維持約 "&{_kreq}&" 倍時目標價等於現價。"'); r += 1
 RD.cell(r, 1, f'="自用 AI 有可歸因的回報：Grok／API／Cursor／X 的增量利潤足以覆蓋自用算力全成本（2027 年讀法 2 影子效益約為已可觀察 AI 產品調整後 EBITDA 的 "&TEXT(Recon!B{RCR["ia_gap"]},"0.0")&" 倍）。"'); r += 1
 RD.cell(r, 1, f'="融資條件優於模型：外部融資成本與可得量顯著優於模型（模型新債利率 "&TEXT(r_debt,"0.0%")&"、以新債補足最低現金；CF 頁融資可行性檢查情境 B 的 WARN 年數 "&TEXT(CF!D{FINCHK["n"]},"0")&"）。"'); r += 1
 r += 1

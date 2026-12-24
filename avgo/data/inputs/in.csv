@@ -26,7 +26,7 @@ sh_g,-0.005,%,Derived,-0.015,0.0,FY2025 4.943 → Q3 FY26 4.937（公司）,,稀
 uk,1.0,x,Assumed,0.9,1.1,無,,Broadcom XPU 顆數係數（Sens 用；FY2027 起）,±10%,
 co_ai26,58.0,US$B,Interested-party,,,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）,,公司 FY2026 AI 營收展望,Q1–Q3 實績＋Q4 指引合計 57.6（Q 頁）,source
 co_ai27,125.0,US$B,Interested-party,,,https://www.benzinga.com/content/64020567/broadcom-q4-2026-earnings-call-transcript：Q4 FY26 法說（2026-12-09）FY2027 AI 營收展望由約 $115B 上調到約 $125B（二手逐字稿）,,公司 FY2027 AI 營收展望,v0.5.9 為 Q3 法說約 115（法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手））；JPMorgan：FY2027 超過 $150B（KuCoin 轉述，Interested-party）,source;source2
-co_ai28,230.0,US$B,Interested-party,,,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）：約 $230B,,公司 FY2028 AI 營收展望,top1markets 2026-10-22（二手）同值；Q4 FY26 法說只說動能「與先前提供的一致」，未重申金額、也未說是否變動（https://www.benzinga.com/content/64020567/broadcom-q4-2026-earnings-call-transcript，二手）,source;source2
+co_ai28,230.0,US$B,Interested-party,,,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）：約 $230B,,公司 FY2028 AI 營收展望,"Q4 FY26 法說逐字稿（https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/；2026-12-09）：FY2028 動能「與先前提供的一致」；分析師問 2,300 億是否仍有效，執行長不回答；約 40 個機房只當六成在 FY2028 完成。金額未重申",source;source2
 jpm_ai27,150.0,US$B,Interested-party,,,JPMorgan（KuCoin 2026-06-22 轉述）：超過 $150B,,JPMorgan FY2027 AI 營收估計,—,
 cons_rev26,105.98,US$B,Interested-party,,,StockAnalysis（S&P Global，40 位分析師，2026-10-22）,,共識 FY2026 營收,—,
 cons_eps26,11.66,US$,Interested-party,,,同上（區間 11.35–12.38）,,共識 FY2026 non-GAAP EPS,—,

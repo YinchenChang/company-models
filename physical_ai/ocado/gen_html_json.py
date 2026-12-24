@@ -42,7 +42,7 @@ YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
 VR = {k: find(V, t, exact=False) for k, t in dict(
-    dcfr="DCF 情境價值推到目標時點", evts="Comparable 組成：技術解決方案 EV", evlg="Comparable 組成：物流 EV", ocr="Comparable 組成：Ocado Retail", nd="Comparable 組成：FY2026 年底淨負債",
+    dcfr="DCF 情境價值推到目標時點", evts="Comparable 組成：技術解決方案 EV", evlg="Comparable 組成：物流 EV", ocr="Comparable 組成：Ocado Retail", nd="Comparable 組成：FY2027 年底淨負債",
     cu="Comparable（未調整）", ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價", tp="加權目標價（便士）",
     dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（分部 EV 加總", cons="市場共識目標價", px="現價（In 頁 px", up="上檔空間", rt="估值評等（只看上檔空間）",
     gate="收支關卡：", gate2="參考：扣利息與租賃本金後", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻",

@@ -123,8 +123,8 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 歐元（DCF ", vv("dcf", "B", "n2"), "、Comparable ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 歐元上檔 ", vv("up", "B", "sp1"),
          "，估值評等", vv("rt"), "、投資建議", vv("rec"), "。"],
-        ["Comparable 倍數是混合：IAS 占 FY2028 調整後 EBIT ", vv("wi", "C", "p0"), "，適用同業中位數 ", iv("pe_med", "n1"), " 倍；其餘適用 ITS 倍數 ", iv("pe_its", "n1"), " 倍；混合 ",
-         vv("mx", "C", "n1"), " 倍。同業皆為自動化高成長公司，ITS 倍數為自我參照的類比。"],
+        ["Comparable 倍數是混合：IAS 占 FY2028 調整後 EBIT ", vv("wi", "C", "p0"), "，適用大福與 Kardex 平均的 ", iv("pe_med", "n1"), " 倍；其餘適用 ITS 倍數 ", iv("pe_its", "n1"), " 倍；混合 ",
+         vv("mx", "C", "n1"), " 倍。自動化只有兩家同業（大福、Kardex），堆高機只有一家（Jungheinrich），是最弱的一環。"],
         ["下檔：情境 C（IAS 營收下滑、兩分部利潤率不回升）目標價 ", f"@Val!D{VR['tps']}|n2", " 歐元，情境 A ", f"@Val!B{VR['tps']}|n2", " 歐元。"],
         ["評等邊界：", "@README!A5"],
         "@README!A6"]},
@@ -156,7 +156,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因、期間與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd1", "n2"), ("pd2", "n2"), ("pe", "x1"), ("pe3", "x1"), ("pe4", "x1"), ("evs", "x1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（換算至股價基準日）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_auto", "pe_daif", "pe_geek", "pe_med", "pe_its", "cons_pe")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_auto", "pe_daif", "pe_geek", "pe_kdx", "pe_med", "pe_its", "cons_pe")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [prow_in(k, f) for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 

@@ -40,9 +40,9 @@ YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 STD = list(YC)
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VT = dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業 EV／營收中位數 × FY2028 營收 ＋ FY2027 年底淨現金與投資",
+VT = dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業 EV／毛利中位數 × FY2028 毛利 ＋ FY2027 年底淨現金與投資",
           ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價（DCF 權重 × DCF ＋（1 − DCF 權重）× Comparable）", tp="加權目標價（港元）",
-          dcf="DCF 目標價（情境加權，港元）", cmp="Comparable 目標價（情境加權，進加權；EV／營收，港元）", px="現價（In 頁 px，港元）", up="上檔空間",
+          dcf="DCF 目標價（情境加權，港元）", cmp="Comparable 目標價（情境加權，進加權；EV／毛利，港元）", px="現價（In 頁 px，港元）", up="上檔空間",
           rt="估值評等（只看上檔空間）", gate="收支關卡：FY2026–FY2030 自由現金流扣股利合計（RMB bn；情境 A／B／C）", gj="入不敷出判定", rec="投資建議",
           dist="距最近級距邊界（百分點）", bnd="翻轉目標價：升一級／降一級（港元）", minc="期間流動性：情境 B 最低年末淨現金（FY2026–FY2030，RMB bn）",
           be="情境 B 營業利益轉正的第一個年度", beA="情境 A 營業利益轉正的第一個年度", beC="情境 C 營業利益轉正的第一個年度", a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻", a3="上檔三段歸因：相對倍數調整貢獻",
@@ -156,7 +156,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("evs", "n2"), ("evr", "n2"), ("ievs", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業 EV／營收與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("ev_mbly", "ev_amba", "ev_hsai", "ev_rs", "ev_med")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("ev_mbly", "ev_amba", "ev_hsai", "ev_rs", "ev_med", "gmv_mbly", "gmv_amba", "gmv_hsai", "gmv_rs", "egp_med")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -217,7 +217,7 @@ drivers = {"id": "drivers", "title": "驅動因子：征程套數 × 每套營�
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
               (("k2_x", "n2"), ("g_rnd27", "p0"), ("g_rndlt", "p0"), ("g_sga", "p0"), ("oi", "n2"), ("assoc27", "n2"), ("y_cash", "p1"), ("tax_w", "p0"), ("fc_da", "p0"),
-               ("fc_cx", "p0"), ("fc_wc", "p0"), ("sh_rsu", "n0"), ("inv_k", "p0"), ("ev_med", "n2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"))]},
+               ("fc_cx", "p0"), ("fc_wc", "p0"), ("sh_rsu", "n0"), ("inv_k", "p0"), ("egp_med", "n2"), ("cmp_gp", "n0"), ("u_fy26", "n2"), ("gmv_amba", "p1"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"))]},
     {"type": "table", "collapse": True, "summary": "展開：上半年實績與錨點（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n3"), f"@In!G{inr(k)}|tag"] for k in ("h1_p", "h1_l", "h1_cogs", "gm_p_h1", "h1_rnd", "h1_sga", "h1_imp", "h1_oi", "h1_fin", "h1_assoc", "h1_fv", "h1_tax",
                                                                   "h1_disc", "h1_ni", "h1_units", "h1_cityn", "h1_retail", "s_city26", "cont25")]}]}

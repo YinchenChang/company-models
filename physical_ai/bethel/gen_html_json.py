@@ -53,7 +53,7 @@ TR = {k: find(TH, t, TB) for k, t in dict(car="中國乘用車國內零售（萬
                                        st="機械轉向產品營收", tot="合併營收", ecsh="智能電控占合併營收", embsh="EMB 占合併營收").items()}
 THDR = 3
 
-VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × FY2027 EPS）",
+VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2028 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × FY2028 EPS）",
                                        cmp3="Comparable（× 相對倍數係數）", wt="情境目標價：DCF × w ＋ Comparable ×（1 − w）", w="情境權重",
                                        ev="企業價值 EV（百萬元）", tvs="終值占 EV",
                                        dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權；同業 P/E × 相對倍數係數）", cmpu="Comparable 未調整（情境加權）",
@@ -62,7 +62,7 @@ VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後",
                                        gb="入不敷出判定用（情境 B 合計）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）", upb="升一級所需目標價（上一級邊界）",
                                        a1="DCF 貢獻＝w ×（DCF − 現價）÷ 現價", a2="未調整 Comparable 貢獻＝(1 − w) ×（未調整 − 現價）÷ 現價", a3="相對倍數調整貢獻",
                                        relnow="本公司現行前瞻倍數 ÷ 同業中位數（同為模型 FY2027 EPS 口徑）", relreq="支持現價所需的相對倍數係數（DCF 不變）",
-                                       relflip="評等降一級所需的相對倍數係數", pei="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS", penow="現價 ÷ 情境 B FY2027 EPS", dnb="降一級門檻目標價（下一級邊界）",
+                                       relflip="評等降一級所需的相對倍數係數", pei="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2028 EPS", penow="現價 ÷ 情境 B FY2027 EPS", dnb="降一級門檻目標價（下一級邊界）",
                                        ke="股權成本 ke＝rf＋β ×（ERP＋CRP）", kd="稅後債務成本", wacc="WACC", g="永續成長率 g", ronic="RONIC",
                                        tm="模型折現期間（評價日→目標時點，年）", th="持有期間（股價基準日→目標時點，年；上檔空間不是年化報酬）").items()}
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
@@ -105,7 +105,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n1"), ""],
                   [il("px"), iv("px", "n2"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等", vv("rt"), "；收支關卡", vv("gj"), "（情境 B 自由現金流扣股利，FY2026–FY2030 合計 ", vv("gb", "B", "n1"),
-                 " 百萬元）。上檔來自偏低的折現率與高於本公司現行倍數的同業本益比，不是來自 EMB；可轉債以全數轉股計。折現率、毛利率或同業倍數略為不利，評等即降為買進，強力買進不穩健。"]}
+                 " 百萬元）。現金流折現因折現率偏低而高於現價，同業比較低於現價，兩種方法方向相反；EMB 都不是主因，可轉債視為負債（目標價低於轉股價）。評等最敏感的是同業名單：改用倍數高的那一群，評等會跳到最高一級。"]}
 
 RD = wb["README"]
 SEGC = (("mb", "#0b7a80"), ("ec", "#c29a2b"), ("st", "#7fb8bb"), ("ot", "#b8b8b8"))
@@ -125,7 +125,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n1"), " 元（DCF ", vv("dcf", "B", "n1"), "、同業本益比 ", vv("cmp", "B", "n1"), "），對現價 ", iv("px", "n2"), " 元 ", vv("up", "B", "sp1"),
          "；資料商平均目標價 ", iv("cons_tp", "n2"), " 元。降一級的門檻目標價是 ", vv("dnb", "B", "n2"), " 元，距離不遠。"],
-        ["本益比：本公司現價是模型 FY2027 盈餘的 ", vv("penow", "B", "n1"), " 倍，同業中位數 ", iv("pe_peer", "n1"), " 倍；同業分成倍數高的國內零部件與倍數低的海外底盤兩群，中位數落在中間。"],
+        ["本益比：本公司現價是模型 FY2027 盈餘的 ", vv("penow", "B", "n1"), " 倍，同業中位數 ", iv("pe_peer", "n1"), " 倍；有機器人題材的 A 股中位數 ", "@Comp!F26|n1", " 倍，其他汽車零件同業 ", "@Comp!F27|n1", " 倍。"],
         ["EMB 量級：情境 B 的 EMB 營收由 FY2026 的 ", f"@Thesis!E{TR['emb']}|n0", " 百萬元增至 FY2030 的 ", f"@Thesis!I{TR['emb']}|n0", " 百萬元，占合併營收 ", f"@Thesis!I{TR['embsh']}|p1",
          "；其中一部分替代自家線控制動與電子駐車。目標價主要由既有智能電控的成長與毛利率決定。"],
         "@README!A7"]},
@@ -152,10 +152,10 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n2"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n2"), ("cash_v", "n0"), ("ltinv_v", "n0"), ("debt_v", "n0"), ("nci_v", "n0"), ("cb_face", "n0"), ("cb_px", "n2"))]},
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("penow", "n1"), ("relnow", "n2"), ("relreq", "n2"), ("relflip", "n2"), ("pei", "n1"), ("tm", "n2"), ("th", "n2"))]},
-    {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（股價皆為股價基準日收盤）", "head": [f"@Comp!{c}4" for c in "ABEFHJ"],
-     "rowgen": {"sheet": "Comp", "rows": "5-13", "cols": list("ABEFHJ"), "fmts": ["", "", "", "n1", "n2", ""]}},
+    {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（報價日見表；五家不在每週換價清單）", "head": [f"@Comp!{c}4" for c in "ABEFHJ"],
+     "rowgen": {"sheet": "Comp", "rows": "5-19", "cols": list("ABEFHJ"), "fmts": ["", "", "", "n1", "n2", ""]}},
     {"type": "table", "collapse": True, "summary": "展開：同業倍數彙總與子群中位數（純展示）", "head": ["項目", "數值"],
-     "rows": [[f"@Comp!A{r}", f"@Comp!F{r}|n2"] for r in (15, 18, 19, 20, 21)]},
+     "rows": [[f"@Comp!A{r}", f"@Comp!F{r}|n2"] for r in (21, 24, 25, 26, 27, 28)]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{IN[k]}|{f}", iv(k, f), f"@In!F{IN[k]}|{f}", f"@In!G{IN[k]}|tag"] for k, f in (("w_dcf", "p0"), ("tp_wA", "p0"), ("tp_wB", "p0"), ("tp_wC", "p0"), ("rel_k", "n2"), ("pe_peer", "n1"))]}]}
 

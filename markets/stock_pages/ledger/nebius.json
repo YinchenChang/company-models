@@ -3,28 +3,28 @@
   "page": "Nebius",
   "fig": "橫幅",
   "label": "現價（模型用）",
-  "value": 106.169998,
+  "value": 95.309998,
   "source": "Val!C4"
  },
  {
   "page": "Nebius",
   "fig": "橫幅",
   "label": "現價說明",
-  "value": "In 頁 px（2026-12-18 收盤）；v0.5.3 為 120.37",
+  "value": "In 頁 px（2026-12-23 收盤）；v0.5.3 為 120.37",
   "source": "Val!F4"
  },
  {
   "page": "Nebius",
   "fig": "橫幅",
   "label": "NBIS 最新收盤",
-  "value": 106.169998,
+  "value": 95.309998,
   "source": "markets/prices/closes_latest.csv NBIS"
  },
  {
   "page": "Nebius",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 19.3842516815861,
+  "value": 18.4449049738671,
   "source": "Val!C64"
  },
  {
@@ -38,7 +38,7 @@
   "page": "Nebius",
   "fig": "橫幅",
   "label": "同業比較目標價",
-  "value": 38.7685033631722,
+  "value": 36.8898099477342,
   "source": "Val!C62"
  },
  {
@@ -59,14 +59,14 @@
   "page": "Nebius",
   "fig": "橫幅",
   "label": "上檔（對模型用現價）",
-  "value": -0.817422510626909,
+  "value": -0.8064746053832977,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "橫幅",
   "label": "上檔（對最新收盤）",
-  "value": -0.817422510626909,
+  "value": -0.8064746053832977,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -80,70 +80,70 @@
   "page": "Nebius",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "Nebius（NBIS）個股模型 v0.6.6（CoreWeave 新雲樣板重建＋2026Q3 滾入＋三層協調）　資料截止日 2026-11-12；成品日 2026-12-07；股價基準日 2026-12-18；build_id v0.6.6-16c823b0df",
+  "value": "Nebius（NBIS）個股模型 v0.6.7（CoreWeave 新雲樣板重建＋2026Q3 滾入＋三層協調）　資料截止日 2026-11-12；成品日 2026-12-07；股價基準日 2026-12-23；build_id v0.6.7-f498db0fe0",
   "source": "README!A1"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "情境目標價 樂觀",
-  "value": 23.4344274512564,
+  "value": 22.4760523018982,
   "source": "Val!C60"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "情境目標價 基準",
-  "value": 19.4026206826227,
+  "value": 18.4126010014334,
   "source": "Val!D60"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "情境目標價 保守",
-  "value": 15.2973379098427,
+  "value": 14.4783655907033,
   "source": "Val!E60"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "現金流折現企業價值 樂觀",
-  "value": -210.376708670116,
+  "value": -210.752709986628,
   "source": "Val!C28"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "現金流折現企業價值 基準",
-  "value": -141.146427940454,
+  "value": -141.389646778503,
   "source": "Val!D28"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "現金流折現企業價值 保守",
-  "value": -76.7097241743771,
+  "value": -76.8276498008179,
   "source": "Val!E28"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "同業比較每股 樂觀",
-  "value": 46.8688549025128,
+  "value": 44.9521046037965,
   "source": "Val!C56"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "同業比較每股 基準",
-  "value": 38.8052413652453,
+  "value": 36.8252020028668,
   "source": "Val!D56"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "同業比較每股 保守",
-  "value": 30.5946758196854,
+  "value": 28.9567311814066,
   "source": "Val!E56"
  },
  {
@@ -171,91 +171,91 @@
   "page": "Nebius",
   "fig": "表2",
   "label": "2027 年底淨負債 樂觀",
-  "value": 33.6477683628581,
+  "value": 34.55853609892,
   "source": "Val!C51"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "2027 年底淨負債 基準",
-  "value": 25.1562717145803,
+  "value": 26.0670394506422,
   "source": "Val!D51"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "2027 年底淨負債 保守",
-  "value": 17.5501890866533,
+  "value": 18.2321283233053,
   "source": "Val!E51"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "同業中位數倍數",
-  "value": 4.80143850638317,
+  "value": 4.80972018905787,
   "source": "Val!D45"
  },
  {
   "page": "Nebius",
   "fig": "表4",
   "label": "升一級所需同業倍數",
-  "value": 8.15424637725488,
+  "value": 7.71324229281478,
   "source": "Val!C89"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "折現率",
-  "value": 0.112569158530204,
+  "value": 0.112311200003308,
   "source": "Val!C9"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "每多 1 GW 的現金流折現企業價值（樂觀對基準）",
-  "value": -57.6919006080514,
+  "value": -57.8025526734378,
   "source": "Val!C81"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "五年自由現金流 樂觀",
-  "value": -144.993511380286,
+  "value": -145.934230981727,
   "source": "Fund!C5"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "五年自由現金流 基準",
-  "value": -105.306076509753,
+  "value": -105.914139407959,
   "source": "Fund!D5"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "五年自由現金流 保守",
-  "value": -71.5612560420637,
+  "value": -71.7044632817607,
   "source": "Fund!E5"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "外部融資合計 樂觀",
-  "value": 128.368311380286,
+  "value": 129.309030981727,
   "source": "Fund!C6"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "外部融資合計 基準",
-  "value": 88.6808765097526,
+  "value": 89.2889394079589,
   "source": "Fund!D6"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "外部融資合計 保守",
-  "value": 54.9360560420637,
+  "value": 55.0792632817607,
   "source": "Fund!E6"
  },
  {
@@ -269,126 +269,168 @@
   "page": "Nebius",
   "fig": "圖9",
   "label": "累計稀釋（2030 年底） 基準",
-  "value": 1.00161569347443,
+  "value": 1.13832156958553,
   "source": "Fund!D16"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "累計稀釋（2030 年底） 保守",
-  "value": 0.650234086357494,
+  "value": 0.729641728122867,
   "source": "Fund!E16"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "敏感度：融資受限：建置延後一年（低）的加權目標價",
-  "value": 16.7229194902955,
-  "source": "Sens!C44"
+  "value": 15.8697245737164,
+  "source": "Sens!C47"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "敏感度：定價倍數 k 調整（高）的加權目標價",
-  "value": 34.6206123578956,
-  "source": "Sens!E6"
+  "value": 33.8474140812863,
+  "source": "Sens!E9"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "敏感度：定價倍數 k 調整（低）的加權目標價",
-  "value": 11.6021605417501,
-  "source": "Sens!C6"
+  "value": 10.6440189744849,
+  "source": "Sens!C9"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "敏感度：新增 MW 每 MW 年收入改用公司宣稱 ACV（高）的加權目標價",
-  "value": 224.329994618889,
-  "source": "Sens!E10"
+  "value": 225.466388377983,
+  "source": "Sens!E13"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "敏感度：定價倍數改以公司說法（高）的加權目標價",
-  "value": 375.788883661887,
-  "source": "Sens!E11"
+  "value": 378.172268319411,
+  "source": "Sens!E14"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數 ±20%（高）的加權目標價",
-  "value": 29.0365832258002,
-  "source": "Sens!E43"
+  "value": 28.122281204617,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖1",
+  "label": "敏感度：第二種讀法：本公司微軟合約 174（低）的加權目標價",
+  "value": 33.53786035686,
+  "source": "Sens!C5"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖1",
+  "label": "敏感度：第二種讀法：本公司微軟合約 174（高）的加權目標價",
+  "value": 54.3313905239049,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖1",
+  "label": "敏感度：第二種讀法：本公司微軟合約，容量照（高）的加權目標價",
+  "value": 86.5880162869011,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖1",
+  "label": "敏感度：第二種讀法：對齊公司 2027（高）的加權目標價",
+  "value": 67.8624652460644,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "Nebius",
+  "fig": "表1b",
+  "label": "微軟合約（300 MW 當 IT）的五年自由現金流",
+  "value": -93.8195084127933,
+  "source": "Sens!J5"
+ },
+ {
+  "page": "Nebius",
+  "fig": "表1b",
+  "label": "對齊指引的五年自由現金流",
+  "value": -71.9761612351013,
+  "source": "Sens!K7"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "敏感度：同業淨負債改用共識年底預估（高）的加權目標價",
-  "value": 50.7286223797596,
-  "source": "Sens!E42"
+  "value": 48.3979893662921,
+  "source": "Sens!E45"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "新增產能用公司宣稱價時的五年自由現金流（基準）",
-  "value": -40.284855572159,
-  "source": "Sens!K10"
+  "value": -40.3199510593837,
+  "source": "Sens!K13"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.817422510626909,
+  "value": -0.8064746053832977,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "量：只看保守情境（建得少） 上檔",
-  "value": -0.8559165659036492,
+  "value": -0.848091848761729,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "量：建置延後一年 上檔",
-  "value": -0.8424892172429399,
+  "value": -0.8334936008107313,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "量：只看樂觀情境（建得多） 上檔",
-  "value": -0.7792744853281772,
+  "value": -0.7641794903626145,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "價格：每 MW 年收入高 20% 上檔",
-  "value": -0.673913412356892,
+  "value": -0.6448702676367037,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "價格：新增產能用公司宣稱的新約價 上檔",
-  "value": 1.1129320791631643,
+  "value": 1.365611091272744,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "同業倍數高 20% 上檔",
-  "value": -0.7265085827184419,
+  "value": -0.7049388123519109,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "同業淨負債改用另一個口徑 上檔",
-  "value": -0.5221943737838293,
+  "value": -0.492204486602842,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
@@ -703,28 +745,28 @@
   "page": "Nebius",
   "fig": "表5",
   "label": "利息費用淨額（基準） 2027",
-  "value": 0.517781558233535,
+  "value": 0.538239735333095,
   "source": "PL!E50"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "利息費用淨額（基準） 2028",
-  "value": 1.74774623218245,
+  "value": 1.86471017692221,
   "source": "PL!F50"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "利息費用淨額（基準） 2029",
-  "value": 2.81924065962902,
+  "value": 3.09679912249758,
   "source": "PL!G50"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "利息費用淨額（基準） 2030",
-  "value": 3.9668521471238,
+  "value": 4.1599344606223,
   "source": "PL!H50"
  },
  {
@@ -745,28 +787,28 @@
   "page": "Nebius",
   "fig": "表5",
   "label": "淨利（基準） 2027",
-  "value": -4.67675811636204,
+  "value": -4.6972162934616,
   "source": "PL!E56"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "淨利（基準） 2028",
-  "value": -7.95041574726205,
+  "value": -8.06737969200181,
   "source": "PL!F56"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "淨利（基準） 2029",
-  "value": -11.0406963720218,
+  "value": -11.3182548348903,
   "source": "PL!G56"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "淨利（基準） 2030",
-  "value": -13.9268834166055,
+  "value": -14.119965730104,
   "source": "PL!H56"
  },
  {
@@ -787,28 +829,28 @@
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（基準） 2027",
-  "value": -12.5138033994512,
+  "value": -12.568544226273,
   "source": "PL!E58"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（基準） 2028",
-  "value": -17.4520447992286,
+  "value": -17.7087936370734,
   "source": "PL!F58"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（基準） 2029",
-  "value": -20.4054382323366,
+  "value": -20.3722506710273,
   "source": "PL!G58"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（基準） 2030",
-  "value": -22.9153694338159,
+  "value": -21.9349707485818,
   "source": "PL!H58"
  },
  {
@@ -829,28 +871,28 @@
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（樂觀） 2027",
-  "value": -14.482807691414,
+  "value": -14.5375485182358,
   "source": "PL!E32"
  },
  {
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（樂觀） 2028",
-  "value": -22.7157293982208,
+  "value": -22.9724782360656,
   "source": "PL!F32"
  },
  {
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（樂觀） 2029",
-  "value": -27.4559586632535,
+  "value": -27.9555489856054,
   "source": "PL!G32"
  },
  {
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（樂觀） 2030",
-  "value": -29.6122405595603,
+  "value": -30.3878820971647,
   "source": "PL!H32"
  },
  {
@@ -864,35 +906,35 @@
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2026",
-  "value": -1.30070238501456,
+  "value": -1.2999174257631,
   "source": "PL!D84"
  },
  {
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2027",
-  "value": -10.9629161691082,
+  "value": -10.912003792847,
   "source": "PL!E84"
  },
  {
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2028",
-  "value": -13.3311479685397,
+  "value": -13.2065826767133,
   "source": "PL!F84"
  },
  {
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2029",
-  "value": -15.5959780772931,
+  "value": -15.0174313023023,
   "source": "PL!G84"
  },
  {
   "page": "Nebius",
   "fig": "圖5",
   "label": "每股盈餘（保守） 2030",
-  "value": -17.8620137328005,
+  "value": -17.1232024716547,
   "source": "PL!H84"
  },
  {
@@ -1004,14 +1046,14 @@
   "page": "Nebius",
   "fig": "表4",
   "label": "支持現價所需的價格倍數",
-  "value": 1.884312334667649,
+  "value": 1.825397004508766,
   "source": "RevDCF!D5"
  },
  {
   "page": "Nebius",
   "fig": "表4",
   "label": "支持現價所需的 2030 年每 MW 年收入",
-  "value": 19.74127628607315,
+  "value": 19.12404113415399,
   "source": "RevDCF!G5"
  },
  {
@@ -1025,42 +1067,77 @@
   "page": "Nebius",
   "fig": "表4",
   "label": "升一級所需的 2030 年每 MW 年收入",
-  "value": 14.89644545417282,
+  "value": 14.350103746825,
   "source": "RevDCF!G6"
  },
  {
   "page": "Nebius",
   "fig": "圖1",
   "label": "現價成立所需 ÷ 模型 2030 年每 MW 年收入",
-  "value": 1.884312334667649,
+  "value": 1.825397004508766,
   "source": "本頁計算：RevDCF 反解值 ÷ 模型值"
+ },
+ {
+  "page": "Nebius",
+  "fig": "表1b",
+  "label": "第一種讀法（模型採用）：比照 CoreWeave，借 IREN–Microsoft 長約 上檔",
+  "value": -0.8064746053832977,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Nebius",
+  "fig": "表1b",
+  "label": "第二種讀法甲：自己的微軟合約，300 MW 當 IT 電力 上檔",
+  "value": -0.6481181296755456,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Nebius",
+  "fig": "表1b",
+  "label": "第二種讀法乙：自己的微軟合約，300 MW 當設施電力 上檔",
+  "value": -0.4299507746930715,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Nebius",
+  "fig": "表1b",
+  "label": "第二種讀法丙：自己的微軟合約，照約 10 萬顆 GB300 換算 上檔",
+  "value": -0.09151171856177043,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Nebius",
+  "fig": "表1b",
+  "label": "第二種讀法丁：對齊公司 2027 年營收指引中點 上檔",
+  "value": -0.28798167380021966,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "圖2",
   "label": "共識 ÷ 模型目標價",
-  "value": 14.629401467655535,
+  "value": 15.374435401091985,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "情境目標價相對現價 樂觀",
-  "value": -0.7792744853281772,
+  "value": -0.7641794903626145,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "情境目標價相對現價 基準",
-  "value": -0.8172494956379042,
+  "value": -0.8068135412044243,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "表2",
   "label": "情境目標價相對現價 保守",
-  "value": -0.8559165659036492,
+  "value": -0.848091848761729,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
@@ -1074,483 +1151,609 @@
   "page": "Nebius",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時 低",
-  "value": -0.08633786950815947,
-  "source": "Sens!D5"
+  "value": -0.09095556244672076,
+  "source": "Sens!D8"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時 高",
-  "value": -0.1097079970833206,
-  "source": "Sens!F5"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "定價倍數 k 調整 低",
-  "value": -0.4014646150735098,
-  "source": "Sens!D6"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "定價倍數 k 調整 高",
-  "value": 0.7860174809215437,
-  "source": "Sens!F6"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "長約價格證據 低",
-  "value": -0.3281080055727995,
-  "source": "Sens!D7"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "長約價格證據 高",
-  "value": 1.213449602105148,
-  "source": "Sens!F7"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "隨需占計費產能比例 高",
-  "value": 0.8238795040921303,
+  "value": -0.1155970521442309,
   "source": "Sens!F8"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "計費比例 低",
-  "value": -0.1745901742148389,
+  "label": "定價倍數 k 調整 低",
+  "value": -0.4229290424881321,
   "source": "Sens!D9"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "計費比例 高",
-  "value": 0.1746524383818557,
+  "label": "定價倍數 k 調整 高",
+  "value": 0.8350549449423357,
   "source": "Sens!F9"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "新增 MW 每 MW 年收入改用公司宣稱 ACV 高",
-  "value": 10.5727962215838,
+  "label": "長約價格證據 低",
+  "value": -0.3456530936162056,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "長約價格證據 高",
+  "value": 1.297974864444227,
   "source": "Sens!F10"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "定價倍數改以公司說法：全部在役 MW 的長約價改用公司宣稱 ACV 高",
-  "value": 18.38629820922436,
+  "label": "隨需占計費產能比例 高",
+  "value": 0.8771966805821658,
   "source": "Sens!F11"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "2026-09-30 在役 MW 假設 低",
-  "value": -0.1014611025512578,
+  "label": "計費比例 低",
+  "value": -0.1839291311362137,
   "source": "Sens!D12"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "2026-09-30 在役 MW 假設 高",
-  "value": 0.08318450057727267,
+  "label": "計費比例 高",
+  "value": 0.1840016029086513,
   "source": "Sens!F12"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "每 MW 年租金 低",
-  "value": 0.02729393562131088,
-  "source": "Sens!D13"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "每 MW 年租金 高",
-  "value": -0.04093760869509966,
+  "label": "新增 MW 每 MW 年收入改用公司宣稱 ACV 高",
+  "value": 11.22377608870448,
   "source": "Sens!F13"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "自建機房比例 低",
-  "value": -0.008867373540737855,
-  "source": "Sens!D14"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "自建機房比例 高",
-  "value": 0.008167264431455434,
+  "label": "定價倍數改以公司說法：全部在役 MW 的長約價改用公司宣稱 ACV 高",
+  "value": 19.50280382876511,
   "source": "Sens!F14"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "營業費用率 低",
-  "value": 0.2517004774700995,
+  "label": "2026-09-30 在役 MW 假設 低",
+  "value": -0.1095401204371668,
   "source": "Sens!D15"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "營業費用率 高",
-  "value": -0.5331682023505486,
+  "label": "2026-09-30 在役 MW 假設 高",
+  "value": 0.09664090203335318,
   "source": "Sens!F15"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "每 MW 年租金 低",
+  "value": 0.02875397748774655,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "每 MW 年租金 高",
+  "value": -0.0431271312964604,
+  "source": "Sens!F16"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "自建機房比例 低",
+  "value": -0.009303572462836196,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "自建機房比例 高",
+  "value": 0.005999618471826507,
+  "source": "Sens!F17"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "營業費用率 低",
+  "value": 0.2651757413139244,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "營業費用率 高",
+  "value": -0.561664237786279,
+  "source": "Sens!F18"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "股票薪酬 ÷ 營收 低",
   "value": 0.0,
-  "source": "Sens!D16"
+  "source": "Sens!D19"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "股票薪酬 ÷ 營收 高",
   "value": 0.0,
-  "source": "Sens!F16"
+  "source": "Sens!F19"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "成長型資本支出提前比例 λ 低",
-  "value": 0.009060763004911099,
-  "source": "Sens!D17"
+  "value": 0.006808851027350515,
+  "source": "Sens!D20"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "成長型資本支出提前比例 λ 高",
-  "value": -0.01119856885688353,
-  "source": "Sens!F17"
+  "value": -0.01160530913536728,
+  "source": "Sens!F20"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "AI 設備折舊年限 低",
   "value": 0.0,
-  "source": "Sens!D18"
+  "source": "Sens!D21"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "AI 設備折舊年限 高",
   "value": 0.0,
-  "source": "Sens!F18"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "2026-06-30 世代占比：H100 低",
-  "value": 0.003059205758963124,
-  "source": "Sens!D19"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "2026-06-30 世代占比：H100 高",
-  "value": -0.006118131593083942,
-  "source": "Sens!F19"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "2026-06-30 世代占比：GB200 低",
-  "value": 0.005320636724649663,
-  "source": "Sens!D20"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "2026-06-30 世代占比：GB200 高",
-  "value": -0.005320354466655575,
-  "source": "Sens!F20"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "2027 年新增 GB300 占比 低",
-  "value": 0.01324328611419956,
-  "source": "Sens!D21"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "2027 年新增 GB300 占比 高",
-  "value": -0.01324893134002003,
   "source": "Sens!F21"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "2028 年起新增 GB300 占比 高",
-  "value": -0.009624903313674604,
+  "label": "2026-06-30 世代占比：H100 低",
+  "value": 0.003221955949049393,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026-06-30 世代占比：H100 高",
+  "value": -0.0064435859426758,
   "source": "Sens!F22"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "Q4 資本支出改用指引隱含值 高",
-  "value": -0.19182698978774,
+  "label": "2026-06-30 世代占比：GB200 低",
+  "value": 0.005603702045656522,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026-06-30 世代占比：GB200 高",
+  "value": -0.005603373371184661,
   "source": "Sens!F23"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "Q4 客戶預付流入 低",
-  "value": -0.0683740388149382,
+  "label": "2027 年新增 GB300 占比 低",
+  "value": 0.01397532705034332,
   "source": "Sens!D24"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "Q4 客戶預付流入 高",
-  "value": 0.02969785584613271,
+  "label": "2027 年新增 GB300 占比 高",
+  "value": -0.01398187416664864,
   "source": "Sens!F24"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "客戶預付覆蓋比 低",
-  "value": -0.3021510375512189,
-  "source": "Sens!D25"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "客戶預付覆蓋比 高",
-  "value": 0.3021510375512189,
+  "label": "2028 年起新增 GB300 占比 高",
+  "value": -0.01016961140578176,
   "source": "Sens!F25"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "營運資金增加 ÷ 營收增量 低",
-  "value": 0.006347562890734793,
-  "source": "Sens!D26"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "營運資金增加 ÷ 營收增量 高",
-  "value": -0.006347650776036162,
+  "label": "Q4 資本支出改用指引隱含值 高",
+  "value": -0.2046704187047009,
   "source": "Sens!F26"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "每年新股上限占市值 低",
-  "value": -0.186650601891218,
+  "label": "Q4 客戶預付流入 低",
+  "value": -0.07470858900101429,
   "source": "Sens!D27"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "每年新股上限占市值 高",
-  "value": 0.1399661198943121,
+  "label": "Q4 客戶預付流入 高",
+  "value": 0.03732533800653459,
   "source": "Sens!F27"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "高息債利率 低",
-  "value": -0.001231307901045864,
+  "label": "客戶預付覆蓋比 低",
+  "value": -0.3178615832604638,
   "source": "Sens!D28"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "高息債利率 高",
-  "value": -0.002462615802091839,
+  "label": "客戶預付覆蓋比 高",
+  "value": 0.3178615832604583,
   "source": "Sens!F28"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "營運資金增加 ÷ 營收增量 低",
+  "value": 0.0066761310704051,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "營運資金增加 ÷ 營收增量 高",
+  "value": -0.006676233140510579,
+  "source": "Sens!F29"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "每年新股上限占市值 低",
+  "value": -0.1717899638834665,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "每年新股上限占市值 高",
+  "value": 0.1339444658986402,
+  "source": "Sens!F30"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "高息債利率 低",
+  "value": 0.001032521273228726,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "高息債利率 高",
+  "value": -0.003097563819691618,
+  "source": "Sens!F31"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "投資級債上限 低",
   "value": 0.0,
-  "source": "Sens!D29"
+  "source": "Sens!D32"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "投資級債上限 高",
   "value": 0.0,
-  "source": "Sens!F29"
+  "source": "Sens!F32"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "稅前債務成本 kd 低",
   "value": 0.0,
-  "source": "Sens!D30"
+  "source": "Sens!D33"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "稅前債務成本 kd 高",
   "value": 0.0,
-  "source": "Sens!F30"
+  "source": "Sens!F33"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "長期現金稅率 高",
-  "value": 3.679811169998715e-05,
-  "source": "Sens!F31"
+  "value": 2.517419679093358e-05,
+  "source": "Sens!F34"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "NOL 可用餘額 高",
   "value": 0.0,
-  "source": "Sens!F32"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "未歸屬 RSU＋選擇權淨股數 高",
-  "value": -0.0161636718838436,
-  "source": "Sens!F33"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "可轉債以到期累加本金計 低",
-  "value": -0.1335880713071053,
-  "source": "Sens!D34"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "非上市權益證券投資 高",
-  "value": 0.1346085904547281,
   "source": "Sens!F35"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "無槓桿 β 低",
-  "value": 0.0006227512317469319,
-  "source": "Sens!D36"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "無槓桿 β 高",
-  "value": -0.0006116677488130495,
+  "label": "未歸屬 RSU＋選擇權淨股數 高",
+  "value": -0.0161529951683147,
   "source": "Sens!F36"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "股權風險溢酬 低",
-  "value": 0.0005482588567344848,
+  "label": "可轉債以到期累加本金計 低",
+  "value": -0.1404353055136951,
   "source": "Sens!D37"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
+  "label": "非上市權益證券投資 高",
+  "value": 0.1415394707436246,
+  "source": "Sens!F38"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "無槓桿 β 低",
+  "value": 0.0003928888200652736,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "無槓桿 β 高",
+  "value": -0.0003858163468763998,
+  "source": "Sens!F39"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "股權風險溢酬 低",
+  "value": 0.0003458877412347849,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
   "label": "股權風險溢酬 高",
-  "value": -0.0005396500762284706,
-  "source": "Sens!F37"
+  "value": -0.0003403944060159647,
+  "source": "Sens!F40"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "WACC ±1pt 低",
   "value": 0.0,
-  "source": "Sens!D38"
+  "source": "Sens!D41"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "WACC ±1pt 高",
   "value": 0.0,
-  "source": "Sens!F38"
+  "source": "Sens!F41"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "RONIC − WACC 高",
   "value": 0.0,
-  "source": "Sens!F39"
+  "source": "Sens!F42"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "永續成長率 g 低",
   "value": 0.0,
-  "source": "Sens!D40"
+  "source": "Sens!D43"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
   "label": "永續成長率 g 高",
   "value": 0.0,
-  "source": "Sens!F40"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "DCF 權重 低",
-  "value": 0.4000000000000032,
-  "source": "Sens!D41"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "DCF 權重 高",
-  "value": -0.3999999999999979,
-  "source": "Sens!F41"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "同業淨負債改用共識年底預估 高",
-  "value": 1.617001843199798,
-  "source": "Sens!F42"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "Comparable 倍數 ±20% 低",
-  "value": -0.4979470811031235,
-  "source": "Sens!D43"
- },
- {
-  "page": "Nebius",
-  "fig": "圖3",
-  "label": "Comparable 倍數 ±20% 高",
-  "value": 0.4979470811031228,
   "source": "Sens!F43"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
-  "label": "融資受限：建置延後一年 低",
-  "value": -0.1372935223400298,
+  "label": "DCF 權重 低",
+  "value": 0.3999999999999979,
   "source": "Sens!D44"
  },
  {
   "page": "Nebius",
   "fig": "圖3",
+  "label": "DCF 權重 高",
+  "value": -0.4000000000000032,
+  "source": "Sens!F44"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "同業淨負債改用共識年底預估 高",
+  "value": 1.623921859985876,
+  "source": "Sens!F45"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "Comparable 倍數 ±20% 低",
+  "value": -0.5246639245071163,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "Comparable 倍數 ±20% 高",
+  "value": 0.5246639245071141,
+  "source": "Sens!F46"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "融資受限：建置延後一年 低",
+  "value": -0.1396147285008644,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026-06-30 在役 MW 假設 低",
+  "value": 0.009105961835784049,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026-06-30 在役 MW 假設 高",
+  "value": -0.009105093970635303,
+  "source": "Sens!F48"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026 年底在役 MW 低",
+  "value": -0.004275373705569518,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026 年底在役 MW 高",
+  "value": -0.06681554845488691,
+  "source": "Sens!F49"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026 下半年新增 GB300 占比 低",
+  "value": -0.01486908766465167,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026 下半年新增 GB300 占比 高",
+  "value": 0.007397460831021663,
+  "source": "Sens!F50"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2025 年新增批次世代占比 低",
+  "value": 0.0,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2025 年新增批次世代占比 高",
+  "value": 0.0,
+  "source": "Sens!F51"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026 年新增 GB300 占比 低",
+  "value": 0.0,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "2026 年新增 GB300 占比 高",
+  "value": 0.0,
+  "source": "Sens!F52"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "機房折舊年限 低",
+  "value": 0.0,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "機房折舊年限 高",
+  "value": 0.0,
+  "source": "Sens!F53"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "最低現金 低",
+  "value": -0.01509652769316061,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "最低現金 高",
+  "value": -0.01281926349270457,
+  "source": "Sens!F54"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "新股發行折價 低",
+  "value": 0.01109972111527635,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "新股發行折價 高",
+  "value": -0.01215118970817941,
+  "source": "Sens!F55"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "預付認列年數 低",
+  "value": -0.5914965715016625,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
+  "label": "預付認列年數 高",
+  "value": 0.1145507663526673,
+  "source": "Sens!F56"
+ },
+ {
+  "page": "Nebius",
+  "fig": "圖3",
   "label": "升到放空所需的目標價變動",
-  "value": 1.7385632353519034,
+  "value": 1.5836402555349571,
   "source": "本頁計算：現價 × 0.5 ÷ 加權目標價 − 1"
  },
  {
   "page": "Nebius",
   "fig": "表4",
   "label": "升一級所需價格倍數",
-  "value": 1.421871387910409,
+  "value": 1.369722864016584,
   "source": "RevDCF!D6"
  },
  {
@@ -1907,28 +2110,28 @@
   "page": "Nebius",
   "fig": "表5",
   "label": "利息淨額 2027",
-  "value": -0.517781558233535,
+  "value": -0.538239735333095,
   "source": "PL!G97"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "利息淨額 2028",
-  "value": -1.74774623218245,
+  "value": -1.86471017692221,
   "source": "PL!H97"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "利息淨額 2029",
-  "value": -2.81924065962902,
+  "value": -3.09679912249758,
   "source": "PL!I97"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "利息淨額 2030",
-  "value": -3.9668521471238,
+  "value": -4.1599344606223,
   "source": "PL!J97"
  },
  {
@@ -2019,28 +2222,28 @@
   "page": "Nebius",
   "fig": "表5",
   "label": "稅後淨利 2027",
-  "value": -4.67675811636204,
+  "value": -4.6972162934616,
   "source": "PL!G101"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "稅後淨利 2028",
-  "value": -7.95041574726205,
+  "value": -8.06737969200181,
   "source": "PL!H101"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "稅後淨利 2029",
-  "value": -11.0406963720218,
+  "value": -11.3182548348903,
   "source": "PL!I101"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "稅後淨利 2030",
-  "value": -13.9268834166055,
+  "value": -14.119965730104,
   "source": "PL!J101"
  },
  {
@@ -2075,28 +2278,28 @@
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（標準損益表） 2027",
-  "value": -12.5138033994512,
+  "value": -12.568544226273,
   "source": "PL!G103"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（標準損益表） 2028",
-  "value": -17.4520447992286,
+  "value": -17.7087936370734,
   "source": "PL!H103"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（標準損益表） 2029",
-  "value": -20.4054382323366,
+  "value": -20.3722506710273,
   "source": "PL!I103"
  },
  {
   "page": "Nebius",
   "fig": "表5",
   "label": "每股盈餘（標準損益表） 2030",
-  "value": -22.9153694338159,
+  "value": -21.9349707485818,
   "source": "PL!J103"
  },
  {
@@ -2208,91 +2411,91 @@
   "page": "Nebius",
   "fig": "圖9",
   "label": "新增投資級債 2027",
-  "value": 4.76965274593747,
+  "value": 4.59916793677447,
   "source": "Fund!E24"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新增投資級債 2028",
-  "value": 10.1206360907107,
+  "value": 9.20986835464882,
   "source": "Fund!F24"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新增投資級債 2029",
-  "value": 15.3014864999304,
+  "value": 13.3939690138184,
   "source": "Fund!G24"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新增投資級債 2030",
-  "value": 18.0027714100529,
+  "value": 17.5145408926501,
   "source": "Fund!H24"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新股 2026",
-  "value": 1.66670090680167,
+  "value": 1.49621609763867,
   "source": "Fund!D25"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新股 2027",
-  "value": 7.03718160649592,
+  "value": 6.31735685669659,
   "source": "Fund!E25"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新股 2028",
-  "value": 8.6009997412728,
+  "value": 7.7212139359625,
   "source": "Fund!F25"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新股 2029",
-  "value": 7.74019382348759,
+  "value": 9.43703925506528,
   "source": "Fund!G25"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "新股 2030",
-  "value": 5.00401204439302,
+  "value": 5.68532487529434,
   "source": "Fund!H25"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "高息債 2026",
-  "value": 0.564846318612793,
+  "value": 0.735331127775793,
   "source": "Fund!D26"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "高息債 2027",
-  "value": 7.26867265003,
+  "value": 8.17944038609189,
   "source": "Fund!E26"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "高息債 2028",
-  "value": 2.60372267202728,
+  "value": 4.51124015813923,
   "source": "Fund!F26"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "高息債 2029",
-  "value": 0.0,
+  "value": 0.488230517402823,
   "source": "Fund!G26"
  },
  {
@@ -2327,21 +2530,21 @@
   "page": "Nebius",
   "fig": "圖9",
   "label": "累計稀釋 2029",
-  "value": 0.834818718685223,
+  "value": 0.927221460143271,
   "source": "Fund!G32"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "累計稀釋 2030",
-  "value": 1.00161569347443,
+  "value": 1.13832156958553,
   "source": "Fund!H32"
  },
  {
   "page": "Nebius",
   "fig": "圖9",
   "label": "淨負債 ÷ EBITDA 最差年（基準）",
-  "value": 6.55872756066583,
+  "value": 6.64531060474299,
   "source": "Fund!D12"
  },
  {
@@ -2440,13 +2643,13 @@
   "fig": "表7",
   "label": "模型狀態",
   "value": "CURRENT",
-  "source": "Sens!D60"
+  "source": "Sens!D72"
  },
  {
   "page": "Nebius",
   "fig": "表4",
   "label": "升一級所需價格倍數（重列）",
-  "value": 1.421871387910409,
+  "value": 1.369722864016584,
   "source": "RevDCF!D6"
  }
 ]

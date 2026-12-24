@@ -119,7 +119,7 @@
    "cell": "C27",
    "kind": "scale",
    "symbol": "AVGO",
-   "anchor": 17.5,
+   "anchor": 14.260016770427834,
    "anchor_close": 304.410004
   },
   {
@@ -127,7 +127,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "NVDA",
-   "anchor": 10.38,
+   "anchor": 7.907252083425195,
    "anchor_close": 125.529999
   },
   {
@@ -135,7 +135,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "AMD",
-   "anchor": 37.9,
+   "anchor": 24.34741288309066,
    "anchor_close": 424.390015
   },
   {
@@ -143,7 +143,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "ALAB",
-   "anchor": 32.11,
+   "anchor": 25.16219128008371,
    "anchor_close": 180.350006
   },
   {
@@ -151,7 +151,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "CRDO",
-   "anchor": 13.69,
+   "anchor": 11.547579240722966,
    "anchor_close": 99.860001
   }
  ]

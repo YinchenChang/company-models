@@ -1,7 +1,7 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 g_anc,0.0,%,Assumed,-0.03,0.03,公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf：1H26 營收 +3.9%（北美 +2.7%、亞太 +3.2%、EMEASA +11.6%）,,2H26 相對 2H25 的額外年增（各分部同加，於 1H26 分部年增之上）,公司無量化指引（中期公告「未來前景」為定性）；低／高 ±3pt,source
 fx_cny,6.6665,RMB/US$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 收盤 6.6665,,匯率 USD/CNY（預測期固定）,,source
-sbw26,0.02,%,Assumed,0.01,0.04,公司 2026 中期業績簡報（地區分部 EBITDA、SbW 專案）https://www.nexteer.com/wp-content/uploads/2026-Interim-Results-Announcement.pdf：2 個 SbW 專案量產（1H26 新增 1 個，首個 ASIL D 全線控）；累計 7 個專案、3 地區、8 家客戶（含 3 個開發中）,,耐世特 2026 中國 SBW 有效份額（÷ 線模型 2026 市場）,"SBW 營收公司未揭露；以 2% × 線模型 2026 市場約 1,098 百萬美元 ≈ 22 百萬美元。線模型 2026 市場 × 媒體所稱份額 35% ≈ 384 百萬美元，與公司 2 個量產專案的規模不符（見對帳頁）",source
+sbw26,0.02,%,Assumed,0.01,0.06,公司 2026 中期業績簡報（地區分部 EBITDA、SbW 專案）https://www.nexteer.com/wp-content/uploads/2026-Interim-Results-Announcement.pdf：2 個 SbW 專案量產（1H26 新增 1 個，首個 ASIL D 全線控）；累計 7 個專案、3 地區、8 家客戶（含 3 個開發中）,,耐世特 2026 中國 SBW 有效份額（÷ 線模型 2026 市場）,"SBW 營收公司未揭露；以 2% × 線模型 2026 市場約 1,098 百萬美元 ≈ 22 百萬美元。線模型 2026 市場 × 媒體所稱份額 35% ≈ 384 百萬美元，與公司 2 個量產專案的規模不符（見對帳頁）。高案 6%：蓋世汽車報導標題稱耐世特今年線控轉向出貨超過 5 萬套（只取得標題，內文未讀到；https://autonews.gasgoo.com/articles/news/nexteer-steer-by-wire-shipments-exceed-50000-units-this-year-emb-essentially-ready-for-mass-production-2123034828609605633），若全在中國約為線模型 2026 市場的 5.5%；基準可能偏低",source
 cann,0.3,%,Assumed,0.15,0.45,"SBW 整套價值（線模型 2030 每套 5,249 元）高於 EPS；車型若原用耐世特 EPS，改用 SBW 後原 EPS 營收消失",,SBW 替代自家 EPS 的營收抵減率（÷ SBW 營收）,EPS 單價未取得；以 EPS 約為 SBW 價值的三到四成、且約一半 SBW 車型原為耐世特 EPS 估,
 os26,10.0,US$M,Assumed,5.0,20.0,公司 2026 中期業績簡報（地區分部 EBITDA、SbW 專案）https://www.nexteer.com/wp-content/uploads/2026-Interim-Results-Announcement.pdf：已量產 2 個專案（含北美 Cybertruck 類全線控）,,海外（北美＋EMEASA）SBW 營收 FY2026,公司未揭露 SBW 營收,source
 os_na,0.6,%,Assumed,0.4,0.8,北美為最大客戶（GM）所在；只改分部歸屬,,海外 SBW 中北美占比（其餘歸 EMEASA）,SBW 利益率與抵減率不分地區,
@@ -45,8 +45,12 @@ t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（�
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,,
 rel_k,1.0,x,Assumed,0.75,,1.00（未調整：缺耐世特對同業的歷史相對 P/E）,,相對倍數調整係數,低案 0.75 ≈ 現行前瞻 P/E 對同業中位數比（控股股東、港股流動性、客戶集中折價持續）；第 10 節第 18 條：列為承重輸入,
 pe_jtekt,11.28,x,Interested-party,,,"stockanalysis.com（資料商）：2026-11-13 頁面值 11.28（報價 2,088.5 日圓）",,前瞻 P/E：捷太格特 6473.T（轉向；報價日未取得 2026-11-20）,報價日未更新：6473.T 不在收盤 csv，未換算到 2026-11-20,source
-pe_med,"=MEDIAN(pe_mobis,pe_denso,pe_nsk,pe_tuopu,pe_jtekt)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；伯特利 603596.SS 資料商頁面日期不明，不列,,同業前瞻 P/E 中位數（5 家）,,
+pe_med,"=MEDIAN(pe_mobis,pe_denso,pe_nsk,pe_tuopu,pe_jtekt,pe_mando,pe_sha,pe_bwa,pe_aptv)",x,Derived,,,v0.2 由 5 家補到 9 家：原名單缺業務最接近的 HL 萬都與舍弗勒，中位數剛好落在電裝（12.6 倍）；不做迴歸；伯特利 603596.SS 資料商頁面日期不明，不列,,同業前瞻 P/E 中位數（9 家）,,
 pe_self,=9.22*px/px_prev,x,Derived,,,stockanalysis.com（資料商）：2026-11-13 forward P/E 9.22 × 2026-11-20 收盤 ÷ 11-13 收盤,,耐世特現行前瞻 P/E（換算至 2026-11-20；只作對照，不進模型）,,source
+pe_mando,=39700/4500,x,Interested-party,,,"stockanalysis.com 預估頁（2026-12-11 收盤 39,700 韓元、2027 年 EPS 共識 4,500 韓元）https://stockanalysis.com/quote/krx/204320/forecast/",,前瞻 P/E：HL 萬都 204320.KS（煞車、轉向、線控底盤；資料商 2027 年 EPS）,停在 2026-12-11，未換算到最新收盤；K-IFRS,
+pe_bwa,9.01,x,Interested-party,,,stockanalysis.com 統計頁（2026-12-18 收盤 49.22 美元、Forward PE 9.01）https://stockanalysis.com/stocks/bwa/statistics/,,前瞻 P/E：BorgWarner BWA（傳動與底盤電動化；資料商 NTM）,停在 2026-12-18，未換算到最新收盤；US GAAP 調整後盈餘,
+pe_aptv,7.25,x,Interested-party,,,stockanalysis.com 統計頁（2026-10-27 盤中 43.63 美元、Forward PE 7.25）https://stockanalysis.com/stocks/aptv/statistics/,,前瞻 P/E：Aptiv APTV（汽車電子、ADAS；資料商 NTM）,停在 2026-10-27（第三季財報前），未換算到最新收盤；US GAAP 調整後盈餘,
+pe_sha,=9.66*5.45/5.07,x,Derived,,,physical_ai/schaeffler 模型所引資料商頁面：價格 5.07 歐元時前瞻 P/E 9.66；× 2026-12-23 收盤 5.45 ÷ 5.07（EPS 不變）,,前瞻 P/E：舍弗勒 SHA0.DE（底盤、線控轉向；資料商 NTM）,不在本檔換價清單，下次換價需手動更新；IFRS,
 cons_tp,7.19,HK$,Interested-party,,,stockanalysis.com（資料商） forecast 頁（2026-11-18）：15 位分析師平均 7.19（5.00–11.40）,,賣方平均目標價（只作對照，不進模型）,,source
 cons_rev26,4800.0,US$M,Interested-party,,,stockanalysis.com（資料商） forecast 頁（2026-11-18）：4.8B（4.7–5.2B）,,共識 FY2026 營收（只作對照，不進模型）,取整到億美元,source
 cons_eps26,0.06,US$,Interested-party,,,stockanalysis.com（資料商） forecast 頁（2026-11-18）：0.06（0.06–0.07）,,共識 FY2026 EPS（美元；只作對照，不進模型）,取整到美分,source

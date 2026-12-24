@@ -72,7 +72,7 @@ px_tok,0.784,US$/百萬 tok,Derived,0.0803555555555556,1.568,data/tk_snapshot_v2
 fc_tok,0.212357464257912,US$/百萬 tok,Derived,,,data/tk_snapshot_v22.6.json（Tokenomics v22.6 快照，2026-12-22 以 import_tokenomics.py 取出）,,對照：模型商全成本（IF_FullCostDefault_Terra，GB300 基準）,,source
 gmsub_ng,0.8125,%,Interested-party,0.79,0.83,CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：近四季（Q4 FY2026–Q3 FY2027）各季 81%、81%、81%、82%（整數百分點四捨五入值）的簡單平均＝81.25%；上一版為 81%,,Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）,,source
 gmps_ng,0.32,%,Interested-party,0.25,0.35,"CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：Q3 FY2027 為 32%（25,682 ÷ 80,493）；前三季沿用前一版敘述（30%–35%）。前一版敘述涵蓋的 Q3 FY2026 實為 39%（25,494 ÷ 65,539），不在該區間內，屬前一版文字不精確",,Non-GAAP 專業服務毛利率,,source
-opx_27,=Q!M11-Q!M17,%,Derived,0.53,0.57,最近四季：non-GAAP 毛利率 − non-GAAP 營業利益率（Q 頁）,,Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027,,
+opx_27,0.532,%,Derived,0.52,0.55,"FY2027 前九個月實績加第四季公司指引：全年非 GAAP 營業利益約 1,543 ÷ 營收 6,081＝25.4%（第四季部分對齊公司指引，不是獨立推導）；由此反推費用率 53.2%",,Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027,,
 fix_ng,"=INTERCEPT(Hist!C45:F45,Hist!C5:F5)",US$M,Derived,0,400,G3-1：FY2023–FY2026 四年 non-GAAP 總成本（營收 − non-GAAP 營業利益）對營收的最小平方回歸截距（Hist 頁）；非 GAAP 營業利益率由 FY2023 15.9% 升至 FY2026 21.7%，FY2024 起大致持平，故固定部分不大；FY2027 以近四季費用率為起點，之後只吸收固定成本的稀釋（營業費用率 ＝ 起點費用率 − 固定成本 ×（1／FY2027 營收 − 1／當年營收））；低值 0＝全期持平（下緣，G2-3）,,Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）,,
 sbc_27,=Q!M22,%,Derived,0.21,0.26,最近四季 SBC（現金流量表口徑：FY2026 全年 − 前九個月 FY2026 ＋ 前九個月 FY2027）÷ 營收（Q 頁 M22）,,SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027,,
 fix_sbc,"=MAX(0,INTERCEPT(Hist!C22:F22,Hist!C5:F5))",US$M,Derived,0,400,G3-1：FY2023–FY2026 SBC（現金流量表）對營收的回歸截距為負（約 −3）：歷史 SBC 占營收 23.5%、21.2%、21.8%、22.8% 無下降趨勢，固定部分取 0（即基準＝近四季占營收比持平）；低值 0；高值 400 為 SBC 規模經濟案（Assumed，無歷史證據）,,SBC（現金流量表口徑）固定部分（US$M）,,

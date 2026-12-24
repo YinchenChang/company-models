@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""電通集團個股模型 v0.1.1 專屬核對：
+"""電通集團個股模型 v0.2 專屬核對：
 1. 無錯誤值（#… 或 Err:）。
 2. 成品值＝程式值：(a) tools/textdb/engine.py 照活頁簿公式文字由 repo 程式整本重算，逐格對照 LibreOffice 存下的值（相對誤差 ≤ 1e-9）；
    (b) 本檔以 data/inputs/in.csv 與成品 In 頁基準欄，獨立重算關鍵數字（股權成本、WACC、評價股數、淨現金、同業中位 P/S、Comparable 每股、
@@ -63,15 +63,18 @@ def near(a, b, tol, what):
 
 
 vv = lambda k, col=2: V.cell(VR[k], col).value
-ke = E["rf"] + (0.67 * E["beta_raw"] + 0.33) * E["erp"]
-near(vv("ke"), ke, 1e-9, "股權成本 ke")
 sh = E["sh_basic"] + E["sh_dil"]
 near(vv("sh"), sh, 1e-9, "評價股數")
 emkt = E["px"] * sh
+b_un = statistics.median(E["b_" + k] / (1 + (1 - E["tx_peer"]) * E["de_" + k]) for k in ("omc", "pub", "wpp", "hav"))
+beta = {1: (0.67 * b_un + 0.33 + E["beta_adj"]) * (1 + (1 - E["tax"]) * E["debt"] / emkt), 0: 0.67 * E["beta_raw"] + 0.33, 2: 0.67 * E["beta_peer"] + 0.33}[int(E["beta_src"])]
+near(vv("beta_l"), beta, 1e-9, "採用 β")
+ke = E["rf"] + beta * E["erp"]
+near(vv("ke"), ke, 1e-9, "股權成本 ke")
 ewt = emkt / (emkt + E["debt"])
-wacc = ewt * ke + (1 - ewt) * (E["rf"] + E["kd_sp"]) * (1 - E["tax"])
+wacc = ewt * ke + (1 - ewt) * (E["rf"] + E["kd_sp"]) * (1 - E["tax"]) + E["wacc_adj"]
 near(vv("wacc"), wacc, 1e-9, "WACC")
-netcash = E["cash"] - E["debt"] + E["assoc_bs"]   # 9-30 資產負債表；權益法投資加回；非控制權益另按比例扣
+netcash = E["cash"] - E["debt"] + E["assoc_bs"] + E["inv_eq"] - E["pens"] - E["putl"]   # 9-30 資產負債表；權益投資加回、類債扣除；非控制權益另按比例扣
 near(vv("netcash"), netcash, 1e-9, "淨現金加權益法投資")
 nr_ = E["nci_pct"]
 near(vv("nci_r"), nr_, 1e-9, "非控制權益比例")
@@ -83,7 +86,7 @@ near(Seg.cell(SR["B"]["rev"], 5).value, core26, 1e-9, "情境 B FY2026 核心淨
 comp = []
 for j, col in enumerate((3, 4, 5)):
     ttm = V.cell(VR["ttm_rev"], col).value
-    cv = ttm * psm * E["cm_adj"] * (1 - nr_) / sh
+    cv = ttm * psm * E["cm_adj"] / E["sh_basic"]   # 同業市值不含非控制權益：不再扣；每股用流通股數
     near(V.cell(VR["comp12"], col).value, cv, 1e-9, f"Comparable 每股（情境 {'ABC'[j]}）")
     comp.append(cv)
     # DCF 情境目標價＝(EV＋淨現金)/股數×(1+ke)−股利
@@ -108,7 +111,10 @@ for c in range(5, 10):
 want = "收支不足" if gate < 0 and tier in ("買進", "強力買進") else tier
 if vv("rec") != want:
     fail.append(f"投資建議 {vv('rec')} 對程式 {want}")
-print(f"程式重算：ke {ke:.4%}、WACC {wacc:.4%}、加權目標價 {tp:.2f}、上檔 {up:+.1%}、收支關卡 B {gate:,.1f}、評等 {want}")
+_rm = json.load(open(os.path.join(HERE, "..", "data", "relmult_hist", "out", "dentsu.json"), encoding="utf-8"))["ps_stats"]
+if not (_rm["min"] <= E["cm_adj"] <= _rm["max"]):
+    fail.append("相對倍數超出本公司近 20 季範圍")
+print(f"程式重算：β {beta:.3f}、ke {ke:.4%}、WACC {wacc:.4%}、加權目標價 {tp:.2f}、上檔 {up:+.1%}、收支關卡 B {gate:,.1f}、評等 {want}")
 
 if "收支不足" in str(vv("rec")) and tier not in ("買進", "強力買進"):
     fail.append("收支不足只能出現在買進以上")

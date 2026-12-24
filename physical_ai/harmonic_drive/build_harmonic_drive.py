@@ -1,5 +1,5 @@
-# 哈默納科 Harmonic Drive Systems（6324.T）個股模型 v0.1.2 建置腳本
-# 產出：physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx（LibreOffice 重算後的成品，含公式與快取值）
+# 哈默納科 Harmonic Drive Systems（6324.T）個股模型 v0.2 建置腳本
+# 產出：physical_ai/harmonic_drive/dist/20261224_哈默納科個股模型_v0.2.xlsx（LibreOffice 重算後的成品，含公式與快取值）
 # 結構：命題模組（Thesis：諧波減速機需求＝工業機器人循環＋協作＋人形，另有半導體設備與其他用途）→ 官方分部（日本／中國／北美／歐洲）→ 損益 → FCFF DCF＋同業 P/E。
 # 敏感度：每個案例覆寫 In 頁基準欄後整本重建、LibreOffice 重算（整本重算，不用閉式近似）；反解同法以二分搜尋。
 # 規格：docs/plan/個股模型原則_命題加營收分部.md、docs/plan/個股DCF標準規格.md。實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics 協調檔。
@@ -19,8 +19,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1.2"
-OUT = os.path.join(HERE, "dist", f"20261222_哈默納科個股模型_{VER}.xlsx")
+VER = "v0.2"
+OUT = os.path.join(HERE, "dist", f"20261224_哈默納科個股模型_{VER}.xlsx")
 TMP = "/tmp/hds_build"
 LO = ["soffice", "-env:UserInstallation=file:///tmp/lo_hds_profile", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML"]
 
@@ -59,7 +59,7 @@ IP_L2B = "產業網站與賣方彙整（PICEA、MS 等），有推廣或銷售�
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源, 來源誘因, 說明)
 IN = [
     ("sec", "1. 市場資料與日期"),
-    ("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", S_PX, "", "資料截止日 2026-11-16（財報、同業 EPS、β）；股價 2026-11-20；成品日 2026-12-22"),
+    ("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", S_PX, "", "資料截止日 2026-11-16（財報、同業 EPS、β）；股價 2026-11-20；成品日 2026-12-24"),
     ("px", "現價（2026-11-20 收盤）", "日圓", None, 3722, None, "Verified", S_PX, "", "v0.1 用 2026-11-13 收盤 4,775（" + S_PX_OLD + "；與 csv 同日值一致）；11-06 收盤 4,265（TipRanks）；11-11 決算後當日 −7.1%（Investing.com）"),
     ("val_date", "評價日", "日期", None, "=DATE(2026,12,31)", None, "Assumed", "本專案慣例（與 accretech 同）：評價日 2026-12-31，FY2026 只計 2027-01～03", "", "折現期間由評價日起算"),
     ("tp_date", "目標時點（px_date 後 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "＝EDATE(px_date,12)（原則第 10 節第 26 條）", "", ""),
@@ -147,7 +147,7 @@ IN = [
     ("ronic_sp", "RONIC − WACC", "pt", None, 0, 0.05, "Assumed", "RONIC 預設＝WACC（新投資價值中性）", "", ""),
     ("tv_alt", "終值改用 FCFF ×（1＋g）（0＝否，1＝是）", "開關", None, 0, 1, "Assumed", "DCF 標準規格第 4 節敏感度", "", ""),
     ("sec", "7. 同業倍數與權重"),
-    ("pe_peer", "同業前瞻 P/E 中位數", "x", "=MIN(Comp!F5:F8)", "=MEDIAN(Comp!F5:F8)", "=MAX(Comp!F5:F8)", "Derived", "＝Comp 頁核心同業 4 家（Nabtesco、Fanuc、安川、THK）前瞻 P/E 中位數；股價皆為 2026-11-20 收盤、P/E 由原報價日等比例換算（EPS 分母不變，見 Comp）", "", "敏感度＝同業最低／最高"),
+    ("pe_peer", "同業前瞻 P/E 中位數", "x", "=MIN(Comp!Q5:Q8)", "=MEDIAN(Comp!Q5:Q8)", "=MAX(Comp!Q5:Q8)", "Derived", "＝Comp 頁核心同業 4 家（Nabtesco、Fanuc、安川、THK）前瞻 P/E 中位數；股價皆為 2026-11-20 收盤、P/E 由原報價日等比例換算（EPS 分母不變，見 Comp）", "", "敏感度＝同業最低／最高"),
     ("rel_k", "相對倍數係數（HDS ÷ 同業）", "x", None, 1.0, 2.5, "Assumed", "1.00（未調整：缺 HDS 對同業十年相對倍數歷史）", "", "高案 2.5 倍＝v0.1（2026-11-13 現價口徑）現價對 FY2026 指引 EPS 約 63 倍 ÷ 同業約 20 倍的一半以上（未查核，不作依據；v0.1.1 維持不改）"),
     ("w_dcf", "DCF 權重（Comparable＝1 − 本值）", "%", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設 DCF 50%＋同業倍數 50%", "", ""),
 ]
@@ -525,7 +525,12 @@ def make(over=None, sens=None):
         CP.cell(r, 12, px0).font = BLUE; CP.cell(r, 13, d0); CP.cell(r, 14, mc0).font = BLUE; CP.cell(r, 15, pe0).font = BLUE
         CP.cell(r, 16, "股價 Verified（Yahoo Finance 日線 2026-11-20 收盤）；P/E、市值 Derived：＝原值 × 2026-11-20 收盤 ÷ 原報價（分母 EPS、股數不變）"
                 + ("；原報價與 csv 同日收盤一致" if d0 == "2026-11-13" else ""))
-    CP.cell(12, 1, "核心同業前瞻 P/E 中位數"); CP["F12"] = "=MEDIAN(F5:F8)"
+    # 逾 100 倍不進中位數：用公式判斷，換價後自動更新（不靠文字標示）
+    CP.cell(4, 17, "進中位數的倍數（逾 100 倍留空）").font = BOLD
+    for rr in range(5, 9):
+        CP.cell(rr, 17, f'=IF(F{rr}<=100,F{rr},"")').number_format = "0.0"
+        CP.cell(rr, 10, f'=IF(F{rr}<=100,"是","否（逾 100 倍）")')
+    CP.cell(12, 1, "核心同業前瞻 P/E 中位數"); CP["F12"] = "=MEDIAN(Q5:Q8)"
     CP.cell(13, 1, "核心同業 EV/EBITDA 中位數（只作對照）"); CP["G13"] = "=MEDIAN(G5:G8)"
     CP.cell(14, 1, "HDS 現價 ÷ FY2026 指引 EPS（分母：公司 2026-11-11 指引 76.05 円，FY2026）"); CP["F14"] = "=px/(g_ni26/sh_v*1000)"
     CP.cell(15, 1, "HDS 現價 ÷ 模型 FY2027 EPS（分母：情境 B，FY2027）"); CP["F15"] = f"=px/PL!F{PR['B']['eps']}"
@@ -562,7 +567,8 @@ def make(over=None, sens=None):
     row3("tvs", "終值占 EV", [f"=DCF!B{DR[s]['tvs']}" for s in SC], "0.0%")
     row3("dcf", "DCF 情境價值推到 12 個月後", [f"=DCF!B{DR[s]['v12']}" for s in SC])
     row3("eps27", "FY2027 EPS（模型）", [f"=PL!F{PR[s]['eps']}" for s in SC], "#,##0.0", "分母：模型各情境 FY2027（2028年3月期）EPS")
-    row3("cmpu", "Comparable 未調整（同業 P/E × FY2027 EPS）", [f"=MAX(0,{c}{r - 1}*pe_peer)" for c in "BCD"], "#,##0", "同業 P/E＝In 頁 pe_peer（核心同業前瞻 P/E 中位數）")
+    row3("eps28", "目標時點未來 12 個月 EPS（FY2027 剩餘月份＋FY2028）", [f"=PL!F{PR[s]['eps']}*(DATE(2028,3,31)-tp_date)/365+PL!G{PR[s]['eps']}*(1-(DATE(2028,3,31)-tp_date)/365)" for s in SC], "#,##0.0", "目標時點 2027-12 起算：FY2027（到 2028 年 3 月）約 3 個月＋FY2028 約 9 個月，與 DCF 同一時點")
+    row3("cmpu", "Comparable 未調整（同業 P/E × 目標時點未來 12 個月 EPS）", [f"=MAX(0,{c}{r - 1}*pe_peer)" for c in "BCD"], "#,##0", "同業 P/E＝In 頁 pe_peer（核心同業前瞻 P/E 中位數）")
     row3("cmp", "Comparable（× 相對倍數係數 rel_k）", [f"={c}{VR['cmpu']}*rel_k" for c in "BCD"], "#,##0", "rel_k＝1.00（未調整：缺十年相對倍數歷史）")
     row3("wt", "情境加權前：DCF × w ＋ Comparable ×（1 − w）", [f"=w_dcf*{c}{VR['dcf']}+(1-w_dcf)*{c}{VR['cmp']}" for c in "BCD"])
     row3("w", "情境權重", ["=tp_wA", "=tp_wB", "=tp_wC"], "0%")
@@ -600,6 +606,7 @@ def make(over=None, sens=None):
     row1("relreq", "支持現價所需的相對倍數係數（DCF 不變）", f"=(px-w_dcf*B{VR['dcf_tp']})/((1-w_dcf)*B{VR['cmpu_tp']})", "0.00",
          "反解：目標價＝現價；DCF 以 RONIC＝WACC（無超額報酬）而高相對倍數隱含持續超額報酬，兩法對競爭優勢的假設相反")
     row1("relflip", "評等升一級所需的相對倍數係數", f'=IF(ISNUMBER(B{VR["up_b"]}),(B{VR["up_b"]}-w_dcf*B{VR["dcf_tp"]})/((1-w_dcf)*B{VR["cmpu_tp"]}),"—")', "0.00")
+    row1("tp_fy27", "對照：年度口徑改用 FY2027 EPS 的加權目標價（舊口徑，不進評等）", f"=w_dcf*B{VR['dcf_tp']}+(1-w_dcf)*(B{VR['cmp_tp']}+pe_peer*rel_k*(SUMPRODUCT(B{VR['eps27']}:D{VR['eps27']},B{VR['w']}:D{VR['w']})-SUMPRODUCT(B{VR['eps28']}:D{VR['eps28']},B{VR['w']}:D{VR['w']})))", "#,##0")
     r += 1
     V.cell(r, 1, "4. 期間").font = BOLD; r += 1
     row1("t_model", "模型折現期間（評價日→目標時點，年）", "=(tp_date-val_date)/365", "0.00")
@@ -645,6 +652,15 @@ def make(over=None, sens=None):
     rrow("FY2026 下半年隱含營收（指引 − 上半年實績）", "=g_rev26-36.124", "=Q!E9*2", "對照＝Q2 營收 × 2（下半年若維持 Q2 水準）；模型隱含下半年需求略高於 Q2 年化")
     rrow("FY2026Q2 受注 ÷ 營收", "=Q!E7", None, "> 1 表示受注殘增加；線 2a 候選 1 證偽條件：< 1.0", "0.00", False)
     rrow("FY2026Q1 受注 ÷ 營收", "=Q!D7", None, "", "0.00", False)
+    rrow("2026 年上半年受注（扣除醫療整批）", "=Q!D4+Q!E5-2*2.0", None, "Q1＋Q2 受注，扣兩季各約 2.0 的醫療機器人整批（媒體轉述）", "#,##0.0", False)
+    r_ox = rr - 1
+    rrow("2027 年 3 月底受注殘（推算）", f"=Q!E6+B{r_ox}-(g_rev26-36.124)", "=Q!E6", "＝9 月底受注殘＋下半年受注（假設與上半年相同）− 指引隱含的下半年營收；對照＝9 月底實績", "#,##0.0")
+    r_bl = rr - 1
+    rrow("正常受注殘 ÷ 年營收", f"=(Q!D6-(Q!D4-Q!D9))/Hist!F{HR['h_rev']}", None, "＝2026 年 3 月底受注殘（由 6 月底倒推）÷ FY2025 營收", "0.00", False)
+    r_nb = rr - 1
+    for s_, col_, f_, t_ in (("A", "A", 1.1, "新受注比上半年年化多一成"), ("B", "B", 0.9, "新受注少一成（上一輪高峰後 FY2023 營收年減 22%，見 Hist）"), ("C", "C", 0.7, "新受注少三成")):
+        rrow(f"FY2027 營收（情境 {s_}）vs 受注推算 FY2027 營收", f"=PL!F{PR[s_]['rev']}", f"=(B{r_bl}+2*B{r_ox}*{f_})/(1+B{r_nb})", "受注推算＝（期初受注殘＋FY2027 新受注）÷（1＋正常受注殘比率）；" + t_ + "；乘數為假設", "#,##0.0")
+    rrow("FY2027 營收（情境 B）÷ 第二季受注年化", f"=PL!F{PR['B']['rev']}/(4*Q!E5)", None, "第二季受注含醫療整批", "0.00", False)
     rrow("FY2027 營收（情境 B）vs 賣方共識（Stockopedia 2028E）", f"=PL!F{PR['B']['rev']}", 87.202, "共識為決算前（2026-10-27 頁面），只作歷史對照；Stockopedia 年度標籤 2028E＝2028年3月期（推定）")
     rrow("FY2026 營收 vs 賣方共識（Stockopedia 2027E）", f"=PL!E{PR['B']['rev']}", 75.436, "財報前，只作歷史對照")
     rrow("加權目標價 vs 賣方平均目標價（TipRanks，4 家，近 3 個月）", f"=Val!B{VR['tp']}", 8317.5, S_TR + "；區間 6,470–11,000；只作對照，不進模型", "#,##0")
@@ -709,14 +725,14 @@ def make(over=None, sens=None):
         return T(x, fmt)
     v = lambda k: f"Val!B{VR[k]}"
     lines = [
-        ('="哈默納科 Harmonic Drive Systems（6324.T）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-11-16｜成品日 2026-12-22｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
+        ('="哈默納科 Harmonic Drive Systems（6324.T）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-11-16｜成品日 2026-12-24｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
         "命題：諧波減速機需求＝工業機器人循環＋協作＋人形；訂單 ÷ 營收看循環位置；中國廠（綠的諧波）份額是主要威脅。",
         (f'="結論（條件式）：在 FY2026 以公司 11-11 上修指引為錨、增量營業利益率 "&{S("inc_m","0%")}&"、情境 B 的 CY2032 全球人形出貨 "&{S("hu32_B","#,##0")}&" 千台且 HDS 份額 "&{S("shr_hum_B","0.0%")}&"、同業 P/E 未加溢價（rel_k＝"&{S("rel_k","0.00")}&"）的假設下，加權目標價約 "&{S(v("tp"))}&" 日圓，相對現價 "&{S("px")}&" 日圓 "&{S(v("up"),"+0.0%;-0.0%")}&"，估值評等 "&{v("rating")}&"，投資建議 "&{v("rec")}&"。"'),
         (f'="DCF 目標價 "&{S(v("dcf_tp"))}&"、Comparable 目標價 "&{S(v("cmp_tp"))}&"（各半）；WACC "&{S("wacc","0.00%")}&"、ke "&{S("ke","0.00%")}&"、g "&{S("g_tv","0.00%")}&"；情境 B 終值占 EV "&{S(f"Val!C{VR['tvs']}","0%")}&"。"'),
         (f'="上檔空間歸因：DCF 貢獻 "&{S(v("att_d"),"+0.0%;-0.0%")}&"、未調整 Comparable 貢獻 "&{S(v("att_c"),"+0.0%;-0.0%")}&"、相對倍數調整貢獻 "&{S(v("att_r"),"+0.0%;-0.0%")}&"。HDS 現價對 FY2026 指引 EPS 的倍數是同業中位數的 "&{S(v("relnow"),"0.0")}&" 倍；支持現價需要相對倍數係數 "&{S(v("relreq"),"0.0")}&"，升一級需要 "&{S(v("relflip"),"0.0")}&"。"'),
         (f'="收支關卡：情境 B FY2026–FY2030 FCFF 扣股利合計 "&{S(v("gate_b"),"#,##0.0")}&" 十億日圓，"&{v("gate_t")}&"；距最近級距邊界 "&{S(v("dist"),"0.0%")}&"（不到 5 個百分點時須揭露）：目標價達 "&{S(v("up_b"))}&" 日圓即升一級。"'),
         "主要失效條件（可觀察）：(1) HDS 受注 ÷ 營收連兩季 < 1.0；(2) 中國分部營收續跌且綠的諧波營收加速；(3) Tesla／Figure 等非中國整機的旋轉關節改用行星減速機或中國諧波；(4) 人形出貨若遠超情境 B（Sens 與 Recon 反解）則本評等翻轉。",
-        "方法：DCF（FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，WACC 折現，明確期到 FY2032，RONIC＝WACC）50%＋同業前瞻 P/E × 模型 FY2027 EPS 50%；三情境 25／50／25。",
+        "方法：DCF（FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，WACC 折現，明確期到 FY2032，RONIC＝WACC）50%＋同業前瞻 P/E × 模型目標時點未來 12 個月 EPS 50%；三情境 25／50／25。",
         "限制：分部預測以 2026 年 4–6 月地區占比固定；用途拆分以上半年實績占比代全年；同業 P/E 由原報價日按 2026-11-20 收盤等比例換算（EPS 未更新）；Siliconomics／Tokenomics／Wattonomics 協調不適用（實體 AI 模型）。詳見 repo README.md。",
     ]
     for i, t in enumerate(lines):
@@ -778,7 +794,7 @@ def write_readme(path, meta, sens):
         wacc=f"{g('wacc'):.2%}", ke=f"{g('ke'):.2%}", gtv=f"{I['g_tv']:.2%}", beta=f"{I['beta']:.2f}",
         dA=f"{g('dcf', 'B'):,.0f}", dB=f"{g('dcf', 'C'):,.0f}", dC=f"{g('dcf', 'D'):,.0f}",
         cA=f"{g('cmp', 'B'):,.0f}", cB=f"{g('cmp', 'C'):,.0f}", cC=f"{g('cmp', 'D'):,.0f}",
-        tvB=f"{g('tvs', 'C'):.0%}", tvA=f"{g('tvs', 'B'):.0%}", pe=f"{I['pe_peer']:.2f}", relnow=f"{g('relnow'):.1f}", relreq=f"{g('relreq'):.1f}",
+        tvB=f"{g('tvs', 'C'):.0%}", tvA=f"{g('tvs', 'B'):.0%}", pe=f"{I['pe_peer']:.2f}", relnow=f"{g('relnow'):.1f}", relreq=f"{g('relreq'):.1f}", tp27=f"{g('tp_fy27'):,.0f}",
         relflip=f"{g('relflip'):.2f}" if isinstance(g("relflip"), (int, float)) else str(g("relflip")),
         att_d=f"{g('att_d'):+.1%}", att_c=f"{g('att_c'):+.1%}", att_r=f"{g('att_r'):+.1%}",
         rev=" → ".join(f"{x:.1f}" for x in rev), opm=" → ".join(f"{x:.1%}" for x in opm), eps=" → ".join(f"{x:.0f}" for x in eps),

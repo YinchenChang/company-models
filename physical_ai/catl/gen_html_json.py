@@ -169,7 +169,7 @@ revdcf = {"id": "revdcf", "title": "反向檢驗：現價隱含什麼（整本�
      "rowgen": {"sheet": "Recon", "rows": f"{RV0 + 1}-{RC.max_row}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n3", "n3", ""]}}]}
 
 STD = list(YC)
-STDROWS = ["rev", "gr", "cogs", "gp", "gm", "opex", "op", "opm", "nonop", "pbt", "tax", "nci", "ni", "nim", "sh", "eps", "nig"]
+STDROWS = ["rev", "gr", "cogs", "gp", "gm", "opex", "txc", "op", "opm", "nonop", "pbt", "tax", "nci", "ni", "nim", "sh", "eps", "nig"]
 PCT = {"gr", "gm", "opm", "nim", "nig", "rp"}
 def fm(k): return "p1" if k in PCT else "n2" if k in ("eps", "sh") else "n0" if k in ("ship", "rtv") else "n3" if k in ("hum", "rtx") else "n1"
 pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
@@ -215,7 +215,7 @@ drivers = {"id": "drivers", "title": "驅動因子：分部成長與毛利率、
     {"type": "h3", "text": "一、分部成長（情境 B）"},
     prm([(f"{fam}_{k}_B", "p0") for fam in ("gh2", "gnx", "glt") for k, _ in SEGS] + [("tail_ev", "p0")]),
     {"type": "h3", "text": "二、分部毛利率與損益結構"},
-    prm([(f"{fam}_{k}_B", "p1") for fam in ("gmn", "gml") for k, _ in SEGS] + [("q4gm_B", "p1"), ("q4ox", "p1"), ("opex_r", "p1"), ("nonop_q4", "n1"), ("nonop_run", "n1"), ("tax_w", "p1"), ("nci_k", "p1")]),
+    prm([(f"{fam}_{k}_B", "p1") for fam in ("gmn", "gml") for k, _ in SEGS] + [("q4gm_B", "p1"), ("q4ox", "p1"), ("opex_r", "p1"), ("tx_pass_B", "p0"), ("ct_sur", "n2"), ("dom_sh", "p0"), ("exp_sh", "p0"), ("nonop_q4", "n1"), ("nonop_run", "n1"), ("tax_w", "p1"), ("nci_k", "p1")]),
     {"type": "h3", "text": "三、實體 AI 電池（命題子列）"},
     prm([("hum_kwh", "n2"), ("hum_usd", "n0"), ("shr_hum_B", "p1"), ("ramp_fy27", "p0"), ("rt_kwh", "n0"), ("rt_usd", "n0"), ("shr_rt_B", "p1"), ("fx_usd", "n3")]),
     {"type": "h3", "text": "四、全公司（現金流、資產負債、折現、倍數）"},
@@ -225,7 +225,7 @@ drivers = {"id": "drivers", "title": "驅動因子：分部成長與毛利率、
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in (["act_h1_pw", "act_h1_es", "act_h1_mt", "act_h1_rev", "act_h1_mo", "h2b_pw", "h2b_es", "h2b_mt", "h2b_mo",
               "act_9m_rev", "act_q3_rev", "q4b_rev", "act_9m_gp", "act_9m_op", "act_9m_nonop", "act_9m_pbt", "act_9m_tax", "act_9m_nci", "act_9m_ni", "div_fy26",
               "cash_v", "sti_v", "debt_v", "lease_v", "adv_v", "nci_v", "sh_out", "rf", "crp", "kd", "dps_tgt"])]
-             + [[il(k), iv(k, "p1"), f"@In!G{inr(k)}|tag"] for k in ("mn_sh",)]}]}
+             + [[il(k), iv(k, "p1"), f"@In!G{inr(k)}|tag"] for k in ("mn_sh", "ct_27", "ct_28", "rb_lost")]}]}
 
 RE = wb["對帳"]
 RE2 = find(RE, "實體 AI 分部比重", exact=False)
@@ -255,7 +255,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "寧德時代", "ticker": "300750.SZ", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "動力電池與儲能在擴產與價格競爭下守得住多少毛利率，儲能能否持續高成長，以及這些能否支持現價；人形機器人與 Robotaxi 電池對結論有多重要",
+       "question": "電池恢復課稅、出口退稅取消與價格競爭之後留得住多少利潤，儲能能否持續高成長，以及這些能否支持現價；人形機器人與 Robotaxi 電池對結論有多重要",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：儲能放量、毛利率守住）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：成長放緩、毛利率下滑）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}

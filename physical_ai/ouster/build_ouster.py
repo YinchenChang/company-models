@@ -1,4 +1,4 @@
-# Ouster（OUST，Nasdaq）個股模型 v0.1 — AI實體應用 Project（線 6 共用零組件：感知 LiDAR；下游為 Robotaxi、智慧車、倉儲與機器人）
+# Ouster（OUST，Nasdaq）個股模型 v0.2 — AI實體應用 Project（線 6 共用零組件：感知 LiDAR；下游為 Robotaxi、智慧車、倉儲與機器人）
 # 用法：python3 physical_ai/ouster/build_ouster.py   → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json
 # 會計年度＝曆年（12 月決算，US GAAP）。金額：百萬美元；LiDAR 出貨：千顆；ASP：美元／顆；股數：百萬股；EPS、股價與目標價：美元。
 # 結構：README、In、Hist、Q（季度）、PL（三情境：命題模組→分部營收→標準損益表→現金流）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
@@ -12,8 +12,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261129"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_Ouster個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -474,10 +474,10 @@ def build(path, ov=None, sens=None, rev=None):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後（美元）", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    cf = lambda s, k: f"PL!G{PR[s][k]}"
-    r_cu = vrow("Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2027 營收 ＋ 淨現金（美元）", [f"=MAX(0,ev_med*{cf(s,'rev')}+dcf_nc+DCF!B{DR[s]['stub']})/sh_v" for s in SC],
-                "取用年度 FY2027（預設）：同業倍數以未來 12 個月營收為分母（速騰為近四季），套用目標時點（2027-11）的近四季營收約等於 FY2027")
-    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"=MAX(0,ev_med*rel_k*{cf(s,'rev')}+dcf_nc+DCF!B{DR[s]['stub']})/sh_v" for s in SC], "相對倍數係數基準 1.00（未調整）")
+    cf = lambda s, k: f"PL!H{PR[s][k]}"
+    r_cu = vrow("Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2028 營收 ＋ FY2027 年底淨現金（美元）", [f"=MAX(0,ev_med*{cf(s,'rev')}+PL!G{PR[s]['ncash']})/sh_v" for s in SC],
+                "取用年度 FY2028：目標價是 2027 年 12 月的價格，同業倍數的分母是「未來 12 個月」營收，到那時就是 FY2028；淨現金同步取 FY2027 年底（已扣 2027 年燒掉的現金）。速騰是近四季倍數，嚴格說應乘 FY2027，但中位數由其他三家與它共同決定，未另拆")
+    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"=MAX(0,ev_med*rel_k*{cf(s,'rev')}+PL!G{PR[s]['ncash']})/sh_v" for s in SC], "相對倍數係數基準 1.00（未調整）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ (1 − DCF 權重) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
     def one(lab, f, note="", fmt=None):
@@ -622,8 +622,8 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     Bp = PR["B"]
-    RD["A1"] = f'="Ouster（OUST）個股模型 {VER}｜build_id "&Sens!D2&"｜資料截止日 2026-11-29｜成品日 2026-11-29｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
-    RD["A2"] = '="資料截止日 2026-11-29（財報為 2026 年第三季業績，2026-11-03）；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A1"] = f'="Ouster（OUST）個股模型 {VER}｜build_id "&Sens!D2&"｜資料截止日 2026-11-29｜成品日 2026-12-24｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-29（財報為 2026 年第三季業績，2026-11-03）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：Ouster 的股價由「LiDAR 出貨成長能否快過單價下滑、並讓營收增速遠高於營業費用增速，使 GAAP 虧損收斂」決定——LiDAR 營收＝出貨量 × ASP（ASP 年降幅讀線 6），相機（StereoLabs）與權利金為次要；現價對應的營收倍數遠高於同業，等於市場已預付高成長"
     RD["A4"] = (f'="在情境 B FY2026 營收 "&TEXT(PL!F{Bp["rev"]},"#,##0.0")&" 百萬美元（前九個月實績＋第四季指引中點）、FY2027 LiDAR 出貨年增 "&TEXT(lug_B,"0%")&"、ASP 年降 "&TEXT(asd_B,"0%")&"（線 6 基準）、產品毛利率 "&TEXT(pgm_B,"0%")&"、營業費用年增 "&TEXT(oxg_B,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 美元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&" 百萬美元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 美元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"；現行 EV ÷ 未來 12 個月營收 "&TEXT(Val!B{r_evs},"0.00")&" 倍、同業中位數 "&TEXT(Val!B{r_evm},"0.00")&" 倍（相對 "&TEXT(Val!B{r_rel},"0.00")&"）"'
@@ -739,6 +739,9 @@ def write_readme(path, VR, PR, DR, sens, revs, scan, checks=None):
     tpl = lambda k: g(f"B{VR[k]}")
     pev = tpl("pe"); pes = pev if isinstance(pev, str) else format(pev, ".1f") + " 倍"
     ck = "\n".join(f"| {a} | {b} | {c} |" for a, b, c in (checks or []))
+    _P = lambda s, r, c: wb["PL"][f"{c}{PR[s][r]}"].value
+    old_c = sum(w * max(0, tpl("evm") * _P(s, "rev", "G") + wb["DCF"][f"B{DR[s]['stub']}"].value + wb["DCF"]["B10"].value) / IV["sh_v"] for s, w in (("A", 0.25), ("B", 0.5), ("C", 0.25)))
+    old_t = (dcf + old_c) / 2
     txt = f"""# physical_ai/ouster — Ouster（OUST，Nasdaq）個股模型 {VER}
 
 {RD['A2'].value}｜build_id `{sens['build_id']}`｜成品 `dist/{NAME}`（LibreOffice 重算，錯誤值 0）
@@ -769,12 +772,12 @@ def write_readme(path, VR, PR, DR, sens, revs, scan, checks=None):
 結論主要建立在 Analogy（同業倍數）與 Assumed（出貨年增、產品毛利率、營業費用增速）輸入上；Verified 的實績錨定 FY2023–FY2025 與 2026 前三季，Interested-party 的第四季指引錨定 FY2026。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；美元）
-| 情境 | DCF（推到 12 個月後） | Comparable（EV ÷ 營收 × FY2027 營收） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，百萬美元） |
+| 情境 | DCF（推到 12 個月後） | Comparable（EV ÷ 營收 × FY2028 營收） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，百萬美元） |
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {IV['px']:.2f}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{tpl('rt')}**；收支關卡 {tpl('gj')}（情境 B {f1(gate[1])} 百萬美元）→ 投資建議 **{tpl('rec')}**。情境 B 期間最低年末淨現金 {f1(tpl('lq'))} 百萬美元、情境 C 到 FY2032 最低 {f1(tpl('lqc'))}（皆不含新增增資）。賣方平均目標價 {IV['tp_cons']:.2f} 美元（6 位，資料商頁面 2026-11-21，只作對照）。
-- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC＝{tpl('wk')}）50%＋Comparable 50%（同業 4 家 EV ÷ 未來 12 個月營收中位數 × 相對倍數係數 1.00〔未調整〕× FY2027 營收＋淨現金）。Comparable 取用年度 FY2027（預設）；Ouster 在情境 B FY2027 仍虧損，前瞻 P/E 不可用，故用 EV ÷ 營收。同業組與 `physical_ai/horizon` 模型相同（股數、淨現金、前瞻營收沿用該模型輸入；禾賽、Mobileye 在本專案另有模型）。
+- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {IV['px']:.2f}（{str(IV['px_date'])[:10]} 收盤），上檔 {pc(up)}，估值評等 **{tpl('rt')}**；收支關卡 {tpl('gj')}（情境 B {f1(gate[1])} 百萬美元）→ 投資建議 **{tpl('rec')}**。情境 B 期間最低年末淨現金 {f1(tpl('lq'))} 百萬美元、情境 C 到 FY2032 最低 {f1(tpl('lqc'))}（皆不含新增增資）。賣方平均目標價 {IV['tp_cons']:.2f} 美元（6 位，資料商頁面 2026-11-21，只作對照）。
+- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC＝{tpl('wk')}）50%＋Comparable 50%（同業 4 家 EV ÷ 未來 12 個月營收中位數 × 相對倍數係數 1.00〔未調整〕× FY2028 營收＋FY2027 年底淨現金）。取 FY2028 是因為目標價在 2027 年 12 月、倍數看的是之後 12 個月；若照舊版乘 FY2027 營收、加現在的淨現金，Comparable 為 {old_c:.2f} 美元、加權目標價 {old_t:.2f} 美元；Ouster 在情境 B FY2027 仍虧損，前瞻 P/E 不可用，故用 EV ÷ 營收。同業組與 `physical_ai/horizon` 模型相同（股數、淨現金、前瞻營收沿用該模型輸入；禾賽、Mobileye 在本專案另有模型）。
 - 隱含 EV ÷ FY2027 營收（加權目標價）{tpl('ipe'):.2f} 倍；現價隱含 {tpl('pxrev'):.2f} 倍；隱含 P/E（÷ 情境 B FY2030 EPS）{pes}。
 
 ## 營收與標準損益（情境 B，百萬美元；FY2023–FY2025 實績、FY2026 起模型；US GAAP）
@@ -848,7 +851,7 @@ def write_readme(path, VR, PR, DR, sens, revs, scan, checks=None):
 - 賣方共識：同一資料商 statistics 頁（2026-11-21）平均目標價 50.83（6 位），forecast 頁（2025-04-24，過期）平均 14.33；兩頁不一致，只作對照。
 - β：Ouster 自身 5 年 β 3.49（資料商）與同業 β 差距大，兩來源中位數 {IV['beta']:.2f}；ke 對 β 敏感。
 - rf 沿用本專案其他美股模型取值（逾期，跨模型一致）。DCF 為本模型自寫，公式與 `docs/plan/個股DCF標準規格.md` 相同。
-- 現價：2026-11-20 收盤 {IV['px']:.2f}，兩週內自 38.57 下跌約 38%；依規定不採用較新價格。
+- 現價：{str(IV['px_date'])[:10]} 收盤 {IV['px']:.2f}；2026-11-09 收盤 38.57、11-20 收盤 23.80，兩個月內波動很大。
 - 具名儲存格掃描：{scan}。
 - 未做：獨立核對（待外層流程）；check_display（無 display_check.json）。
 
@@ -858,7 +861,8 @@ def write_readme(path, VR, PR, DR, sens, revs, scan, checks=None):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-29）：初版；現價 {IV['px']:.2f} 美元（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {tpl('rt')}、投資建議 {tpl('rec')}。
+- v0.2（2026-12-24）：Comparable 改乘 FY2028 營收、淨現金改取 FY2027 年底（舊版乘 FY2027，等於少推一年）；現價 {IV['px']:.2f} 美元；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {tpl('rt')}、投資建議 {tpl('rec')}。
+- v0.1（2026-11-29）：初版；同一收盤價（2026-12-23）下加權目標價 11.50 美元、上檔 -60.1%、強力放空。
 """
     open(os.path.join(HERE, "README.md"), "w", encoding="utf-8").write(txt)
 
@@ -905,7 +909,7 @@ def main():
     for tag, _ in jobs:
         r = res[tag]; cases.append(dict(**meta[tag], tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], rt=r["rt"], gate=r["gate"], rec=r["rec"]))
         print(tag, round(r["tp"], 3), r["rt"])
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", val=None, tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), gate=base["gate"], rec=("收支不足" if base["gate"] < 0 and rating(up_) in ("買進", "強力買進") else rating(up_))))
     tiers = [0.5, 0.25, -0.25, -0.5]; up0 = base["up"]
     upper = min([t for t in tiers if t > up0], default=None)

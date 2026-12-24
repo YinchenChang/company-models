@@ -95,7 +95,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "2383.TW",
-   "anchor": 16.69,
+   "anchor": 12.024039521006767,
    "anchor_close": 2810.0
   },
   {
@@ -103,7 +103,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "6213.TW",
-   "anchor": 12.57,
+   "anchor": 6.216806537527302,
    "anchor_close": 355.5
   },
   {
@@ -111,7 +111,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "2368.TW",
-   "anchor": 12.48,
+   "anchor": 10.590916538811017,
    "anchor_close": 711.0
   }
  ]

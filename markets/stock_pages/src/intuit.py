@@ -45,7 +45,7 @@ peers = [[str(raw("Val", f"A{j}")), fmt(N("表3", f"同業股價營收比 {raw('
 s.sens()
 byk = {x["key"]: x for x in s.sens_rows}
 R = lambda key, side: next(x["r"] for x in s.sens_rows if x["key"] == key and x["side"] == side)
-picks = [("相對倍數取區間低值 0.92（基準 1.13）", R("cm_adj", "低")), ("相對倍數取區間高值 1.56", R("cm_adj", "高")),
+picks = [("相對倍數取自身近 20 季最低 0.98（基準 1.14）", R("cm_adj", "低")), ("相對倍數取自身近 20 季最高 1.43", R("cm_adj", "高")),
          ("2028 年起費用彈性 1.0（費用跟營收同速）", R("opx_eta", "高")), ("2028 年起費用彈性 0.6", R("opx_eta", "低")),
          ("QuickBooks Online 2027 年後三季年增 12%（基準 16%）", R("g_q_qbo", "低")), ("TurboTax 2027 年後三季年增 −2%（基準 +2%）", R("g_q_tt", "低")),
          ("現金流折現權重 70%", R("w_dcf", "高"))]
@@ -265,12 +265,13 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>營運面（模型說明的失效條件）</b>：TurboTax 美國聯邦申報件數連兩個稅季年減超過 4%；Credit Karma 營收年增轉負；QuickBooks Online 單季年增低於 12%；每任務推論成本占單價超過基準的兩倍。",
     "<b>每季可觀察</b>：QuickBooks Online 年增、營業費用年增對營收年增、TurboTax 稅季件數（2027 年 4 月）、Credit Karma 各垂直營收。"])
 pend = box("之後要滾進模型的事項（本頁沒有改模型）", [
-    "<b>Mailchimp 出售</b>（2026-11-19 簽約、約 36.8 億美元，未交割）：基準不建模；敏感度表的量化案目標價約低 1.8%，不改評等。預設：交割後再滾入。",
+    "<b>Mailchimp 出售</b>（2026-11-19 簽約、約 36.8 億美元，未交割）：基準不建模；敏感度表的量化案目標價約低 " + pct(1 - next(x["tp"] for x in s.sens_rows if x["key"] == "mc_sale") / tp, 1) + "，不改評等。預設：交割後再滾入。",
     f"<b>現價</b>：模型與本頁都用 {MD} 收盤（AI 軟體地圖每週換價寫入模型）；之後的週次由每週換價更新模型，本頁不會自動重出。",
-    "<b>模型未做事前驗證</b>（v0.1）。"], cls="pend")
+    "<b>模型未做事前驗證</b>。"], cls="pend")
 sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
 
-banner = (f"<p>Intuit 最新收盤 {fmt(s.px2, 2)} {UN}（{s.px2_date}），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}。"
+near = f"（離強力買進界線 +50% 只差 {fmt(abs(up - 0.5) * 100, 1)} 個百分點）" if abs(up - 0.5) <= 0.05 else ""
+banner = (f"<p>Intuit 最新收盤 {fmt(s.px2, 2)} {UN}（{s.px2_date}），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}{near}。"
           f"市場把它當成會被 AI 取代的報稅軟體；但會被取代的只占營收約 {pct(risk_sh, 0)}，現價連模型保守的侵蝕情境（每股 {fmt(vps[2], 0)} {UN}）都不到。</p>")
 obs = [f"<b>評等：{rate}。上檔約三分之一來自現金流，三分之二靠倍數回升。</b>以模型現價算的 {spct(tp / px - 1, 0)} 裡，現金流折現占 {fmt(upD * 100, 0)} 點、同業倍數占 {fmt((upC + upR) * 100, 0)} 點。只看現金流折現是 {fmt(tp_dcf, 0)} {UN}（{spct(dcf_only, 0)}，剛過買進門檻）；倍數要由現在的 {fmt(rel_now, 2)} 回到同業的 {fmt(rel_buy2, 2)} 倍以上，買進才守得住。",
        f"<b>為什麼看多：被 AI 取代的那一塊小。</b>自助報稅加比價轉介約占營收 {pct(risk_sh, 0)}；企業分部占 {pct(gbs_sh, 0)}，其中 QuickBooks Online 最新一季年增 {pct(qbo_q1, 0)}。",
