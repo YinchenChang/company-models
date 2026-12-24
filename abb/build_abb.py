@@ -201,6 +201,12 @@ for it in dcf_rows:
     if key == "beta_de": continue
     if key in LOHI: lo, hi = LOHI[key]
     inrow(key, lab, unit, lo, b, hi, tag, s1, "—", s2, yellow=key in FD.JUDG)
+sec("H. 終值所在年份的設施市場、目標時點與同業法期間（v0.2.0 複核後新增；放在最後以免位移既有列）")
+inrow("mk_lt", "2031–2032 年配電＋UPS 設施支出：1＝由 2030 年起依 mk_g 推（基準）；0＝照 Wattonomics 原路徑", "x", None, 1, None, "Assumed", "Wattonomics 自己註明 2031–2032 年增率是線性收斂到長期成長的假設，不是證據（wattonomics/builder/build.py，2032 年毛額的說明）", note="與 Vertiv 模型同一處理；原路徑的結果並列在 Sens")
+inrow("mk_g", "2031–2032 年配電＋UPS 設施支出年增（mk_lt＝1 時使用）", "%", -0.15, 0.0, 0.05, "Assumed", "沒有 2031 年以後的外部證據，取持平；低＝−15% 約為原路徑兩年平均的較緩版本，高＝5% 約為 2030 年年增", note="與 Vertiv 模型同值")
+inrow("px_date", "現價日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "markets/prices/closes_latest.csv 收盤日", note="每週換價時自動改成最新收盤日；目標時點＝現價日＋12 個月")
+inrow("ntm_w27", "同業法：目標時點起 12 個月落在 FY2027 的比例", "%", None, "=MAX(0,DATE(2027,12,31)-EDATE(px_date,12))/365", None, "Derived", "由現價日自動算", note="全專案統一：同業法的 EPS＝目標時點（現價日＋12 個月）起算的未來 12 個月")
+inrow("ntm_w29", "同業法：目標時點起 12 個月落在 FY2029 的比例", "%", None, "=MAX(0,EDATE(px_date,12)-DATE(2027,12,31))/365", None, "Derived", "由現價日自動算", note="其餘比例為 FY2028")
 IN.freeze_panes = "D4"
 for col, w in zip("ABCDEFGHIJ", [12, 62, 9, 10, 11, 10, 15, 70, 40, 60]): IN.column_dimensions[col].width = w
 
@@ -351,8 +357,10 @@ wrow("dist", "WIF_Spend_fac_dist", "US$B", 5); wrow("ups", "WIF_Spend_fac_ups", 
 W.cell(7, 1, "配電＋UPS 設施支出（本模型採用）"); W.cell(7, 2, "US$B"); WR["sum"] = 7
 for y in YEARS:
     if f"WIF_Spend_fac_dist_{y}" in WN:
-        W[f"{YC[y]}7"] = f"={YC[y]}5+{YC[y]}6"; W[f"{YC[y]}7"].number_format = "#,##0.00"
-W.cell(7, 13, "Derived"); W.cell(7, 14, "＝上兩列相加")
+        W[f"{YC[y]}7"] = f"={YC[y]}5+{YC[y]}6" if y < 2031 else f"=IF(mk_lt=1,{YC[y - 1]}7*(1+mk_g),{YC[y]}5+{YC[y]}6)"; W[f"{YC[y]}7"].number_format = "#,##0.00"
+        W[f"{YC[y]}12"] = f"={YC[y]}5+{YC[y]}6"; W[f"{YC[y]}12"].number_format = "#,##0.00"
+W.cell(12, 1, "配電＋UPS 設施支出（Wattonomics 原路徑，對照）"); W.cell(12, 2, "US$B"); W.cell(12, 13, "Derived"); W.cell(12, 14, "＝第 5、6 列相加；2031–2032 年的下降是上游的收斂假設")
+W.cell(7, 13, "Derived"); W.cell(7, 14, "2030 年以前＝上兩列相加；2031–2032 年依 In 頁 mk_lt、mk_g（基準持平，Assumed）")
 wrow("fdist", "WIF_Facility_dist", "US$B/GW", 8); wrow("fups", "WIF_Facility_ups", "US$B/GW", 9); wrow("gw", "WIF_MktGW_Add", "GW", 10)
 W.cell(11, 1, "說明：WIF_Facility_dist／ups 為每 IT GW 的配電、UPS 支出（2027 年 2.55、0.75 US$B/GW）；WIF_MktGW_Add 為全市場新增 IT GW。支出＝新增 GW × 每 GW。")
 W.column_dimensions["A"].width = 44
@@ -522,7 +530,7 @@ V.cell(S["ronic"], 5, "終值再投資率＝g ÷ RONIC；基準加成 0"); V.cel
 q = S["dcf"] + 2
 V.cell(q, 1, "0.2 Comparable（美國、歐洲電氣設備同業前瞻 P/E＝2026-11-20 收盤 ÷ 未來 12 個月共識 EPS〔調整後口徑，3Q26 財報後〕；來源單一 Yahoo）").font = BOLD
 hdr(V, q + 1, ["同業", "代號", "前瞻 P/E（未來 12 個月 EPS）", "日期", "來源", "標記", "來源誘因"])
-PEERS = [("Eaton", "ETN", 16.44), ("Schneider Electric", "SU.PA", 12.59), ("nVent Electric", "NVT", 7.032), ("Vertiv", "VRT", 9.874)]
+PEERS = [("Eaton", "ETN", 16.44), ("Schneider Electric", "SU.PA", 12.5413), ("nVent Electric", "NVT", 7.032), ("Vertiv", "VRT", 9.8152)]
 for i, (nm, tk, eps_) in enumerate(PEERS, q + 2):
     V.cell(i, 1, nm); V.cell(i, 2, tk); c = V.cell(i, 3, f"={close(tk, PX_DATE)}/{eps_}"); c.font = BLUE; c.number_format = "0.0"
     V.cell(i, 4, "2026-11-20"); V.cell(i, 5, f"收盤 ÷ 未來 12 個月共識 EPS {eps_}（Yahoo 2026-11-17，3Q26 財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md 的本年度與下年度共識依月份加權）；共識 EPS 為調整後口徑，價格與 EPS 同幣別")
@@ -538,8 +546,8 @@ def tset(rr, key, label, fs, fmt, note=""):
     if note: V[f"E{rr}"] = note
 tset(q2, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{p1}:C{pl_})", None, None], "0.0", "ETN、SU.PA、NVT、VRT 中位數")
 tset(q2 + 1, "pmed_a", "同業前瞻 P/E 中位數（含 pe_adj）", [f"=B{q2}+pe_adj", None, None], "0.0", "基準 pe_adj＝0；Sens 用")
-tset(q2 + 2, "feps", "12 個月後的前瞻 EPS（情境加權；美元＝FY2028 EPS）", ["=" + "+".join(f"tp_w{s}*PL!{YC[2028]}{PB[s]['eps']}" for s in SC), None, None], "0.000",
-     "目標時點 2027-12-31 起算的未來 12 個月＝FY2028 全年；同業倍數同樣用未來 12 個月 EPS，期間口徑一致")
+tset(q2 + 2, "feps", "12 個月後的前瞻 EPS（情境加權；美元）", ["=" + "+".join(f"tp_w{s}*(ntm_w27*PL!{YC[2027]}{PB[s]['eps']}+(1-ntm_w27-ntm_w29)*PL!{YC[2028]}{PB[s]['eps']}+ntm_w29*PL!{YC[2029]}{PB[s]['eps']})" for s in SC), None, None], "0.000",
+     "目標時點＝現價日＋12 個月，起算未來 12 個月；FY2027／28／29 的比例由現價日自動算（In 頁 ntm_w27、ntm_w29；全專案統一）；同業倍數同樣用未來 12 個月 EPS")
 AM = lambda s: f"amort_pct*PL!{YC[2028]}{PB[s]['rev']}*(1-tax_f)*(1-nci_pct)/PL!{YC[2028]}{PB[s]['sh']}"
 tset(q2 + 3, "feps_a", "調整後前瞻 EPS（上列＋每股收購攤銷，稅後；與同業口徑一致）", [f"=B{q2+2}+" + "+".join(f"tp_w{s}*{AM(s)}" for s in SC), None, None], "0.000", "同業共識 EPS 排除收購攤銷，ABB 的 GAAP EPS 含攤銷；amort_pct 見 In 頁（Assumed）")
 tset(q2 + 4, "rob_ps", "每股 Robotics 價值（不在 EPS 內，另加；美元）", ["=inv_k*inv_v/sh_v", None, None], "0.00", "EPS 已排除 Robotics（停業單位），DCF 有加回這筆價值，同業法也要加回（v0.1.5 以前漏加）")
@@ -630,7 +638,7 @@ SE.cell(4, 4, f'=IF(ISNUMBER(D5),IF(ABS(Val!$B${q2+6}-D5)<=0.000001*MAX(1,ABS(D5
 SE.cell(5, 1, "快照基準加權目標價（美元；sens.json 的 _base）"); SE.cell(5, 4, snapb); SE["D5"].number_format = "#,##0.00"
 SE.column_dimensions["A"].width = 50; SE.column_dimensions["B"].width = 56; SE.column_dimensions["H"].width = 28
 for c in "CDEFG": SE.column_dimensions[c].width = 15
-SJ_MAP = {cs["key"]: rr for cs, rr in zip(SNAP["cases"], SJ_ROWS)} if SNAP else {k: 1 for k in ("wts", "dc_sh", "wif")}
+SJ_MAP = {k: 1 for k in ("wts", "dc_sh", "wif", "wpath", "rob0", "rob0w")} | ({cs["key"]: rr for cs, rr in zip(SNAP["cases"], SJ_ROWS)} if SNAP else {})
 T.update(first=first, last=last, nxt=nxt, SE_ROWS=SE_ROWS, SJ_ROWS=SJ_ROWS, SJ_MAP=SJ_MAP)
 
 # =============================================================== RevDCF

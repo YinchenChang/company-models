@@ -47,8 +47,14 @@ DV = "資料商彙整（立場：中立彙整，但來源為賣方或公司）"
 SELL = "賣方分析師（立場：券商研究與交易關係）"
 L4 = "physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx"
 L2 = "physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx"
+def cur(pattern):
+    """現行成品檔（檔名帶日期與版本，會隨換版改名，所以用樣式找；必須剛好一個）。"""
+    import glob
+    fs = glob.glob(os.path.join(ROOT, pattern))
+    if len(fs) != 1: raise SystemExit(f"{pattern} 應剛好一個檔案，找到 {fs}")
+    return os.path.relpath(fs[0], ROOT)
 PEERM = {"hh": ("鴻海 2317.TW", "foxconn/dist/20261121_鴻海個股模型_v0.4.9.xlsx"),
-         "dl": ("台達電 2308.TW", "delta/dist/20261121_台達電個股模型_v0.5.9.xlsx"),
+         "dl": ("台達電 2308.TW", cur("delta/dist/*_台達電個股模型_v*.xlsx")),
          "sn": ("舜宇光學 2382.HK", "physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx"),
          "lg": ("LG Innotek 011070.KS", "physical_ai/lg_innotek/dist/20261129_LG Innotek個股模型_v0.1.xlsx"),
          "bz": ("貿聯 3665.TW", "physical_ai/bizlink/dist/20261129_貿聯個股模型_v0.1.xlsx")}

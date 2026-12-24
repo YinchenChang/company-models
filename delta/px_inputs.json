@@ -252,6 +252,13 @@
    "anchor": "2026-11-20",
    "symbol": "2308.TW",
    "need_px_formula": true
+  },
+  {
+   "sheet": "In",
+   "cell": "E168",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "2308.TW"
   }
  ]
 }

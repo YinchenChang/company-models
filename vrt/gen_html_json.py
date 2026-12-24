@@ -139,7 +139,7 @@ for r in range(4, IW.max_row + 1):
     if a and not b: cur = {"title": str(a), "rows": []}; secs.append(cur)
     elif a and cur is not None: cur["rows"].append(r)
 fm = lambda u: {"%": "p1", "pt": "p1", "x": "n2", "US$B": "n3", "US$": "n2", "十億股": "n3", "年": "n3", "日期": ""}.get(u, "n2")
-SEC_NAMES = ["一、機房設施市場（Wattonomics 讀取）", "二、情境（個股自訂）", "三、營收結構：份額與其餘營收", "四、損益", "五、FY2026 錨點（實績與第四季假設）", "六、長期收斂與目標價規則", "七、折現率與自由現金流", "八、公司訂單、預收款與長期目標（對照）"]
+SEC_NAMES = ["一、機房設施市場（Wattonomics 讀取）", "二、情境（個股自訂）", "三、營收結構：份額與其餘營收", "四、損益", "五、FY2026 錨點（實績與第四季假設）", "六、長期收斂與目標價規則", "七、折現率與自由現金流", "八、公司訂單、預收款與長期目標（對照）", "九、終值所在年份的設施市場與同業法期間"]
 def in_tbl(rows, collapse, title, summary=None):
     b = {"type": "table", "caption": title, "head": [c("In", "B3"), c("In", "D3"), c("In", "E3"), c("In", "F3"), c("In", "C3"), c("In", "G3")],
          "rows": [[c("In", f"B{r}"), c("In", f"D{r}", fm(IW.cell(r, 3).value)), c("In", f"E{r}", fm(IW.cell(r, 3).value)), c("In", f"F{r}", fm(IW.cell(r, 3).value)), c("In", f"C{r}"), c("In", f"G{r}", "tag")] for r in rows]}
@@ -152,7 +152,7 @@ drv = [
      "lines": [{"name": ["Vertiv 資料中心設施產品營收"], "y": c("PL", f"C{PB['B']['dcp']}:J{PB['B']['dcp']}"), "axis": "r", "color": "#0b7a80", "labels": True}],
      "caption": "營收＝市場 × 份額：份額 FY2026 由實績校準，FY2027 起乘以份額相對值；市場讀 Wattonomics，情境以 FY2028 起的倍數表達。"},
     {"type": "table", "caption": "機房設施市場與 Vertiv 份額（Wattonomics 讀取；本專案推導份額）", "head": [c("Units", f"{x}3") for x in "ABCDEFGHIJ"],
-     "rowgen": {"sheet": "Units", "rows": "4-13", "cols": list("ABCDEFGHIJ"), "fmts": ["", ""] + ["n2"] * 8, "row_fmt": {str(k): {x: "p1" for x in "CDEFGHIJ"} for k in (10, 12, 13)}}},
+     "rowgen": {"sheet": "Units", "rows": "4-15", "cols": list("ABCDEFGHIJ"), "fmts": ["", ""] + ["n2"] * 8, "row_fmt": {str(k): {x: "p1" for x in "CDEFGHIJ"} for k in (10, 12, 13, 15)}}},
     {"type": "note", "parts": [c("Units", "A2")], "collapse": True, "summary": "展開：機房設施邊界與 Wattonomics 後期下降的處理"}]
 for s_ in secs:
     rngs = [r for r in s_["rows"] if isinstance(IW.cell(r, 4).value, (int, float)) and isinstance(IW.cell(r, 6).value, (int, float)) and IW.cell(r, 4).value != IW.cell(r, 6).value]

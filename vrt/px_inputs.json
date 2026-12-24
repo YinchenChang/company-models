@@ -133,6 +133,13 @@
      "anchor_close": 900.0
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E127",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "VRT"
   }
  ]
 }
