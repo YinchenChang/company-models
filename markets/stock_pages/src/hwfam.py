@@ -395,6 +395,9 @@ class M:
             tk += "這一項樂觀情境反而較低（原因在情境設定，見模型說明頁）。"
         if B[last] < Cc[last] - 1e-9 and A[last] >= Cc[last] - 1e-9 and (take or "基準不在樂觀與保守之間" not in tk):
             bc = [X[i] for i in range(len(cols)) if B[i] < Cc[i] - 1e-9]
+            if self._cons_cut():   # 保守情境的 2029 年顆數係數已不高於基準（2026-12-25 起）：不能再用「保守沒跟著調整」解釋
+                tk += ("最後一年" if len(bc) == 1 else "、".join(bc) + " 年") + "基準低於保守，原因在各情境的推導路徑，本頁沒有拆解。"
+                return card(cid, kind, title, tk, line_chart(X, ser, unit, ref=ref, ymin=ymin), how or "三個情境的設定見模型說明頁；各情境從圖上數字不同的那一年起分開。", f"PL 三情境{'摘要' if src == 'summ' else '推導區塊'}的「{label}」列。")
             tk += ("最後一年" if len(bc) == 1 else "、".join(bc) + " 年") + "基準低於保守" + ("" if len(bc) == 1 else "（最後一年以外的年份，原因在各情境的推導路徑，本頁沒有拆解）") + "：Siliconomics v0.23 下修後，基準的 ⁠2029 年顆數係數已低於這個模型保守情境原本設定的係數（本頁推論；保守情境的設定還沒跟著調整）。"
             self.base_below_cons = True
         return card(cid, kind, title, tk, line_chart(X, ser, unit, ref=ref, ymin=ymin), how or ("三個情境的設定見模型說明頁；" + (f"{2025 + self.na} 年是錨點年（三情境相同）。" if (2025 + self.na - y0) < len(cols) and abs(A[2025 + self.na - y0] - Cc[2025 + self.na - y0]) < 1e-9 * max(1, abs(A[2025 + self.na - y0])) else "各情境從圖上數字不同的那一年起分開。")), f"PL 三情境{'摘要' if src == 'summ' else '推導區塊'}的「{label}」列。")
@@ -727,6 +730,14 @@ class M:
         if abs(raw - self.rm) < 0.005:
             return f"{fmt(self.rm, 2)} 倍（{fmt(own10, pd_)} 對 {fmt(peer10, pd_)}）"
         return f"{fmt(raw, 2)} 倍（{fmt(own10, pd_)} 對 {fmt(peer10, pd_)}），模型對這個係數設了上下限、只取 {fmt(self.rm, 2)} 倍"
+
+    def _cons_cut(self):
+        """保守情境 2029 年顆數係數是否已降到基準以下（讀 In 頁；沒有這兩列就回 False）。"""
+        try:
+            b, c = (self.wb.raw("In", f"E{self.r('In', f'um29_{x}', exact=True)}") for x in "BC")
+            return c <= b
+        except Exception:
+            return False
 
     def _bbc_dcf(self):
         if self.noalt or not (self.dcfS[1] < self.dcfS[2] - 1e-9):
