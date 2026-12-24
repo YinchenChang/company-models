@@ -334,6 +334,82 @@
    "cell": "A9",
    "kind": "date",
    "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "E17",
+   "kind": "value",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "In",
+   "cell": "B17",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "In",
+   "cell": "H17",
+   "kind": "note",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "In",
+   "cell": "E79",
+   "kind": "value",
+   "symbol": "SPCX",
+   "anchor": 127.790001,
+   "anchor_close": 127.790001
+  },
+  {
+   "sheet": "In",
+   "cell": "B79",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SPCX"
+  },
+  {
+   "sheet": "In",
+   "cell": "H79",
+   "kind": "note",
+   "symbol": "SPCX",
+   "anchor": 127.790001,
+   "anchor_close": 127.790001
+  },
+  {
+   "sheet": "In",
+   "cell": "E83",
+   "kind": "value",
+   "symbol": "META",
+   "anchor": 560.840027,
+   "anchor_close": 560.840027
+  },
+  {
+   "sheet": "In",
+   "cell": "B83",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "META"
+  },
+  {
+   "sheet": "In",
+   "cell": "H83",
+   "kind": "note",
+   "symbol": "META",
+   "anchor": 560.840027,
+   "anchor_close": 560.840027
+  },
+  {
+   "sheet": "In",
+   "cell": "E77",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "GOOGL"
   }
  ]
 }
