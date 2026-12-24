@@ -14,7 +14,7 @@ a25_rev,=p1_rev+p2_rev+p3_rev+p4_rev,¥B,Derived,,,四季合計,,FY2025 營收�
 a25_ni,=p1_ni+p2_ni+p3_ni+p4_ni,¥B,Derived,,,四季合計,,FY2025 淨利,公司 554.0（storagenewsletter）、MarketScreener 554.5,
 a25_eps,341.4,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）：341.4",,FY2025 EPS（分割後）,"≈ 554.5 ÷ 平均約 1,624 百萬股（分割後，Derived）",source
 kx_k,=q1_rev/160/Units!H4,x,Derived,,,第一季營收 ÷ 平均匯率 160 ÷ 市場層 2026Q2 Kioxia 營收（Units 頁）,,公司營收 ÷ 市場層 Kioxia 營收（TrendForce 口徑 × 匯率）,公司營收含其他（¥66.7B）,
-fx,157,¥／$,Interested-party,145,170,公司 FY2026 第三季指引假設 1 美元＝157 日圓（2026-10-30 財報；v0.6 前為 160，沿用第一、二季平均）,,匯率（FY2026 第三季起）,營收以美元計價（TrendForce 口徑 × 匯率）；成本以日圓計，不隨匯率；第一季平均 160、第二季平均 161,
+fx,161,¥／$,Derived,145,170,公司 FY2026 上半年實際平均：第一季 160、第二季 161；2026-12-23 市價 161.6（Yahoo Finance）；取 161，在兩者之間,,匯率（FY2026 第三季起）,營收以美元計價（TrendForce 口徑 × 匯率）；成本以日圓計，不隨匯率。公司第三季指引假設 157，低於上半年實際與市價，屬保守假設，只作對照（改 157 的結果見 README）,
 ox_var,0.01,%,Assumed,0.005,0.02,"FY2025 營業費用（毛利 − 營業利益）143.8 ÷ 營收 2,337.6 ≈ 6%，多為固定",,營業費用變動率（÷ 營收）,固定部分＝第二季營業費用 − 變動率 × 第二季營收（Derived）,
 ox_g,0.1,%,Assumed,0.05,0.15,研發（BiCS10、CBA）與人事,,營業費用固定部分年增,,
 nonop_q,-15,¥B,Assumed,-40,0,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf：第一季稅前 − 營業利益＝−35.3；第二季指引 −20.0,,每季業外淨額（利息、匯兌等；FY2026 第三季起）,2026 年第一季已提前償還長期借款 ¥433.2B,source

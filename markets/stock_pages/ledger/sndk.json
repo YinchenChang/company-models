@@ -17,14 +17,14 @@
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 92.0179138408398,
+  "value": 95.022970660473,
   "source": "Val!B49"
  },
  {
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 0.0538614411397456,
+  "value": 0.0882777126944689,
   "source": "Val!B52"
  },
  {
@@ -45,14 +45,14 @@
   "page": "SanDisk",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 84.7066917611795,
+  "value": 90.7168054004459,
   "source": "Val!B180"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 84.7066917611795,
+  "value": 90.7168054004459,
   "source": "Val!B34"
  },
  {
@@ -143,7 +143,7 @@
   "page": "SanDisk",
   "fig": "估值",
   "label": "同業前瞻股價淨值比中位數",
-  "value": 1.21064071385933,
+  "value": 1.29653815732378,
   "source": "Val!B32"
  },
  {
@@ -157,21 +157,21 @@
   "page": "SanDisk",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 87.7429670571752,
+  "value": 90.5961064658737,
   "source": "Coord!C11"
  },
  {
   "page": "SanDisk",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.046457766811132,
+  "value": -0.046587305825419,
   "source": "Coord!D11"
  },
  {
   "page": "SanDisk",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": 0.00490139205603124,
+  "value": 0.0375777860701845,
   "source": "Coord!C14"
  },
  {
@@ -388,112 +388,112 @@
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案）（相對基準）",
-  "value": 0.247806921383071,
+  "value": 0.249525988744993,
   "source": "Sens!C788"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案） 的目標價",
-  "value": 114.82058978183098,
+  "value": 118.73367136801399,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C788）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：SanDisk 份額 ×1.1（相對基準）",
-  "value": 0.110270816520758,
+  "value": 0.110965081457552,
   "source": "Sens!C789"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：SanDisk 份額 ×1.1 的目標價",
-  "value": 102.16480433460596,
+  "value": 105.56720234015097,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C789）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價（相對基準）",
-  "value": 0.0195045169913748,
-  "source": "Sens!B799"
+  "value": 0.0188876958018123,
+  "source": "Sens!B800"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 93.81267880485932,
-  "source": "本頁計算：Val!B49 ×（1 ＋ Sens!B799）"
+  "value": 96.81773562449256,
+  "source": "本頁計算：Val!B49 ×（1 ＋ Sens!B800）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價（相對基準）",
-  "value": -0.0172837781589219,
-  "source": "Sens!C799"
+  "value": -0.0167371867919665,
+  "source": "Sens!C800"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 90.42749663136793,
-  "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C799）"
+  "value": 93.43255345100113,
+  "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C800）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 92.01791384083975,
+  "value": 95.02297066047295,
   "source": "本頁計算：In!E94 × Val!B24 ＋（1 − 權重）× Val!B34"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": 0.05386144113974578,
+  "value": 0.08827771269446916,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": 0.004901392056031684,
+  "value": 0.03757778607018403,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案） 上檔",
-  "value": 0.31501560043291255,
+  "value": 0.359831284983696,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：SanDisk 份額 ×1.1 上檔",
-  "value": 0.17007160275396838,
+  "value": 0.2090385377320494,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": 0.07441649952501073,
+  "value": 0.10883277107973433,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": 0.0356467337808446,
+  "value": 0.07006300533556797,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 2.912476373497777,
+  "value": 2.820370676029399,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
@@ -619,7 +619,7 @@
   "page": "SanDisk",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 31",
-  "value": 1.17699795081967,
+  "value": 1.34879283774859,
   "source": "Val!C31"
  },
  {
@@ -647,274 +647,281 @@
   "page": "SanDisk",
   "fig": "圖3",
   "label": "NAND 價格 低案",
-  "value": -0.206463264034482,
+  "value": -0.207217187139682,
   "source": "Sens!B788"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "NAND 價格 高案",
-  "value": 0.247806921383071,
+  "value": 0.249525988744993,
   "source": "Sens!C788"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "SanDisk 份額 ×0.9／×1.1 低案",
-  "value": -0.104190138944909,
+  "value": -0.104658902512684,
   "source": "Sens!B789"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "SanDisk 份額 ×0.9／×1.1 高案",
-  "value": 0.110270816520758,
+  "value": 0.110965081457552,
   "source": "Sens!C789"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "每位元成本年降 −4／+4 個百分點 低案",
-  "value": -0.00634779738555058,
+  "value": -0.00645527913151922,
   "source": "Sens!B790"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "每位元成本年降 −4／+4 個百分點 高案",
-  "value": 0.0108770534074647,
+  "value": 0.0109104386713605,
   "source": "Sens!C790"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "FQ1 FY27 毛利率±0.5 個百分點 低案",
-  "value": -0.006430318139788,
+  "value": -0.00646964012516227,
   "source": "Sens!B791"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "FQ1 FY27 毛利率±0.5 個百分點 高案",
-  "value": 0.00592002320505602,
+  "value": 0.00595675249594607,
   "source": "Sens!C791"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "營業費用變動率 0.5%／2% 低案",
-  "value": -0.00100611792266481,
+  "value": -0.000997466113690337,
   "source": "Sens!B792"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "營業費用變動率 0.5%／2% 高案",
-  "value": 0.00201426256505433,
+  "value": 0.00199703410536411,
   "source": "Sens!C792"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "有效稅率 12%／20% 低案",
-  "value": 0.0351100447022894,
+  "value": 0.0353683800147453,
   "source": "Sens!B793"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "有效稅率 12%／20% 高案",
-  "value": -0.0567705849767157,
+  "value": -0.0571377894764133,
   "source": "Sens!C793"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "折舊攤銷 1.2／2.5 億美元／年 低案",
-  "value": -0.00053294809747606,
+  "value": -0.000509673296303914,
   "source": "Sens!B794"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "折舊攤銷 1.2／2.5 億美元／年 高案",
-  "value": 0.00119877518832689,
+  "value": 0.00114639360857716,
   "source": "Sens!C794"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.0230740223244332,
+  "value": 0.0221436057269115,
   "source": "Sens!B795"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0231598232000555,
+  "value": -0.0222325884161911,
   "source": "Sens!C795"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "買回 30%／80% 自由現金流 低案",
-  "value": 0.0274478282242923,
+  "value": 0.0283715485760196,
   "source": "Sens!B796"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "買回 30%／80% 自由現金流 高案",
-  "value": -0.0567324397022785,
+  "value": -0.0586963249540471,
   "source": "Sens!C796"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "已簽保底長約：完全不計／全額履約 低案",
-  "value": -0.0164057474698365,
+  "value": -0.0162435364215809,
   "source": "Sens!B797"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "已簽保底長約：完全不計／全額履約 高案",
-  "value": 0.0111439145378829,
+  "value": 0.0110430808995945,
   "source": "Sens!C797"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "情境權重 低案",
-  "value": -0.322807880557164,
-  "source": "Sens!B798"
- },
- {
-  "page": "SanDisk",
-  "fig": "圖3",
-  "label": "情境權重 高案",
-  "value": 0.319832498369305,
+  "label": "長約底價固定在簽約時、不隨成本下降 高案",
+  "value": 0.0241225625040535,
   "source": "Sens!C798"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "WACC ±1pt 低案",
-  "value": 0.0195045169913748,
+  "label": "情境權重 低案",
+  "value": -0.320882132402643,
   "source": "Sens!B799"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "WACC ±1pt 高案",
-  "value": -0.0172837781589219,
+  "label": "情境權重 高案",
+  "value": 0.31773833045785,
   "source": "Sens!C799"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "β 低／高 低案",
-  "value": 0.0227492551092243,
+  "label": "WACC ±1pt 低案",
+  "value": 0.0188876958018123,
   "source": "Sens!B800"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "β 低／高 高案",
-  "value": -0.0184542514801448,
+  "label": "WACC ±1pt 高案",
+  "value": -0.0167371867919665,
   "source": "Sens!C800"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "ERP 低／高 低案",
-  "value": 0.0291440465442019,
+  "label": "β 低／高 低案",
+  "value": 0.0220298206005747,
   "source": "Sens!B801"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "ERP 低／高 高案",
-  "value": -0.0224500367991698,
+  "label": "β 低／高 高案",
+  "value": -0.0178706444441178,
   "source": "Sens!C801"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "永續成長率低一個百分點 低案",
-  "value": -0.00102293834737743,
+  "label": "ERP 低／高 低案",
+  "value": 0.0282223797597327,
   "source": "Sens!B802"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "永續成長率低一個百分點 高案",
-  "value": 0.00102293834737766,
+  "label": "ERP 低／高 高案",
+  "value": -0.0217400649290478,
   "source": "Sens!C802"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.00721387542094432,
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.000990588402564385,
+  "source": "Sens!B803"
+ },
+ {
+  "page": "SanDisk",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.000990588402564496,
   "source": "Sens!C803"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00861042280067825,
-  "source": "Sens!B804"
- },
- {
-  "page": "SanDisk",
-  "fig": "圖3",
-  "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00861042280067814,
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.00698573999875096,
   "source": "Sens!C804"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "營運資金占營收 低／高 低案",
-  "value": 0.00710783710476015,
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00833812222348862,
   "source": "Sens!B805"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "營運資金占營收 低／高 高案",
-  "value": -0.00772417472441922,
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00833812222348851,
   "source": "Sens!C805"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
-  "label": "淨現金不含權益投資 低案",
-  "value": -0.0117736935278815,
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00688305509451537,
   "source": "Sens!B806"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00747990132641541,
+  "source": "Sens!C806"
+ },
+ {
+  "page": "SanDisk",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.0114013559995733,
+  "source": "Sens!B807"
+ },
+ {
+  "page": "SanDisk",
+  "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": -0.00871904857065509,
-  "source": "Sens!C807"
+  "value": -0.00844331275450638,
+  "source": "Sens!C808"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": -0.0317817336841877,
-  "source": "Sens!B808"
+  "value": -0.0181268391425624,
+  "source": "Sens!B809"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": 0.0317817336841879,
-  "source": "Sens!C808"
+  "value": 0.0181268391425626,
+  "source": "Sens!C809"
  },
  {
   "page": "SanDisk",
@@ -2418,28 +2425,28 @@
   "page": "SanDisk",
   "fig": "表2b",
   "label": "三情境權重全給保守的加權目標價（整本重算）",
-  "value": 62.3138061005866,
-  "source": "Sens!E798"
+  "value": 64.5317972077066,
+  "source": "Sens!E799"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "完全不計長約的目標價",
-  "value": 90.5082911836658,
+  "value": 93.4794615756628,
   "source": "Sens!E797"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "長約全額履約的目標價",
-  "value": 93.0433536086364,
+  "value": 96.0723170127964,
   "source": "Sens!F797"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "長約對目標價的貢獻",
-  "value": 0.01667938525223689,
+  "value": 0.01651174556200119,
   "source": "本頁計算：加權目標價 ÷ 不計長約 − 1"
  },
  {
@@ -2465,16 +2472,23 @@
  },
  {
   "page": "SanDisk",
+  "fig": "重點觀察",
+  "label": "底價不隨成本下降的目標價",
+  "value": 97.3151682095511,
+  "source": "Sens!F798"
+ },
+ {
+  "page": "SanDisk",
   "fig": "表2b",
   "label": "不做歷史倍數調整的加權目標價",
-  "value": 92.01791384083975,
+  "value": 95.02297066047295,
   "source": "本頁計算：權重 × 現金流折現 ＋（1 − 權重）× 未調整同業比較"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "模型：兩法各半：對現價",
-  "value": 0.05386144113974578,
+  "value": 0.08827771269446916,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
@@ -2488,28 +2502,35 @@
   "page": "SanDisk",
   "fig": "表2b",
   "label": "只看同業比較：對現價",
-  "value": -0.029872418016098856,
+  "value": 0.038960125093347564,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "價格落在保守情境（三情境權重全給保守）：對現價",
-  "value": -0.2863333370754937,
+  "value": -0.26093116040120345,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "已簽保底長約完全不計：對現價",
-  "value": 0.03657205646820927,
+  "value": 0.07060023403152171,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "已簽保底長約全額履約：對現價",
-  "value": 0.06560558297457741,
+  "value": 0.10029565151697972,
+  "source": "本頁計算：目標價 ÷ In!E76 − 1"
+ },
+ {
+  "page": "SanDisk",
+  "fig": "表2b",
+  "label": "長約底價固定在簽約時、不隨成本下降：對現價",
+  "value": 0.11452975984070979,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
