@@ -13,7 +13,7 @@ hdr(RC, r, ["項目", "期間", "模型情境 B", "指引下緣", "指引上緣"
 PB_ = P_["B"]
 G1 = [("q4rev", "營收", "Q4 26E", f"=PL!G{PB_['rev']}", "guid.g_q4lo", "guid.g_q4hi", "#,##0.0", "模型 Q4 季增 q4_g 高於指引上緣，依近三季超出指引 3.8%–4.7% 的紀錄；指引已假設最大客戶以最低承諾計"),
       ("fyrev", "營收", "FY2026E", f"=PL!H{PB_['rev']}", "guid.g_fylo", "guid.g_fyhi", "#,##0.0", "9M26 實績＋Q4 26E"),
-      ("q4oi", "營業利益（non-GAAP）", "Q4 26E", f"=PL!G{PB_['oin']}", "guid.g_ng_q4lo", "guid.g_ng_q4hi", "#,##0.0", "模型 non-GAAP 費用率持平於近四季；指引中點 285"),
+      ("q4oi", "營業利益（non-GAAP）", "Q4 26E", f"=PL!G{PB_['oin']}", "guid.g_ng_q4lo", "guid.g_ng_q4hi", "#,##0.0", "模型第四季用近四季費用率；指引中點 285"),
       ("fyoi", "營業利益（non-GAAP）", "FY2026E", f"=PL!H{PB_['oin']}", "guid.g_ng_fylo", "guid.g_ng_fyhi", "#,##0.0", ""),
       ("fyeps", "EPS（non-GAAP，稀釋，US$）", "FY2026E", f"=PL!H{PB_['ngeps']}", "guid.g_ngeps_fylo", "guid.g_ngeps_fyhi", "#,##0.00", "公司稀釋股數假設約 375；模型 9M26 實績加權與 Q4 假設見 PL 頁")]
 for k, lab, per, f, lo, hi, fm, note in G1:
@@ -120,8 +120,10 @@ for row_ in ROWS:
         SENS_DEF.append((key, side, v, item))
 COMBO = {"@link": ("tk_px、pt_k", "tk_px=%r;pt_k=1.0" % tkv("IF_PriceRef_Astra"), "價格與成本聯動：token 價格取 Astra 層，同時 credit 價格完全轉嫁（pt_k＝1）"),
          "@route": ("tk_px、route_sh", "tk_px=%r;route_sh=0.7" % tkv("IF_PriceRef_Astra"), "模型組合：高價 Astra 層，但 70% 任務路由到 Terra 層便宜模型")}
-COMBO["@ps_only"] = ("rel_m", "rel_m=%r" % _R0["ps_reading"], "相對倍數只用 PS 讀數（近 20 財季中位）")
-COMBO["@psg_only"] = ("rel_m", "rel_m=%r" % _R0["psg_reading"], "相對倍數只用 PSG 讀數（成長調整後）")
+COMBO["@ps_only"] = ("rel_m", "rel_m=%r" % RG5["sens"]["ps_only"], "相對倍數只用 PS 讀數（近 20 財季中位）")
+COMBO["@rel_today"] = ("rel_m", "rel_m=%r" % RG5["today"]["base"], "相對倍數的成長比兩邊都用今日往前四季")
+COMBO["@rel_now"] = ("rel_m", "rel_m=%r" % RG5["rel_now"], "相對倍數停在現況")
+COMBO["@psg_only"] = ("rel_m", "rel_m=%r" % RG5["sens"]["psg_only"], "相對倍數只用 PSG 讀數（成長調整後）")
 for ck, (kt, vv_, lab_) in COMBO.items(): SENS_DEF.append((ck, "聯動", vv_, lab_))
 r = 4
 SE_ROWS = []
@@ -172,8 +174,8 @@ VB = lambda k, c="B": f"Val!{c}{VR[k]}"
 TB = T["B"]
 RD["A1"] = (f'="Datadog（DDOG）個股模型 {VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"｜成品日 {VDATE}｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
             f'&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（Tokenomics 快照 v22.6；命題＝原型 U 按用量計價，單位經濟在 In 頁自建，v0.2 改讀 unit_economics）"')
-RD["A2"] = ("v0.3 要點（G14，2026-12-03）：市場輸入改讀全批共用檔並換到 2026-12-02（現價、rf、同業現價 P/S；相對倍數方法 v2 讀數與前一版相同）；終值折現年數量測＝評價日至 FY2032 年底，已是年底慣例，不修改；財報實績截至 2026-12-02 無新季度；本公司 P/S 對照改為與同業同口徑的共用檔值；rf 敏感度改 ±50bp。v0.2.2 要點（G8：P/S 主腿股數改評價日稀釋股數、並列扣非控制權益＝0；v0.2.1：同業 P/S 改現價日 peer_ps_20261113，G7；相對倍數改讀歷史相對倍數 geo_base、無風險利率統一為 5.10%、並列股票薪酬加回 DCF 對照）：命題＋官方單一分部 → 損益表；套用共通必修 G2 十條與 G3 四條；DCF 為 FCFF（股票薪酬視為費用）到 FY2032，Comparable 主腿為同業 P/S（與 PS／PSG 相對值同口徑，G6），Forward P/E 只列對照；"
-            "股票薪酬占營收依歷史規模經濟斜率延伸（下限 sbc_floor），其餘比率持平；三情境只在 AI 驅動分化（非 AI 與 AI 原生客戶用量、AI 原生客戶價格讓利、AI credits）。")
+RD["A2"] = ("v0.4 要點（2026-12-24）：non-GAAP 營業費用率由全期持平改為依歷史斜率每年 −0.42 個百分點（FY2024 56.9% → 近四季 56.2%；FY2025 曾回升，低案為持平），其餘不變。第三季 27.9% 的營業利益率是單季高點，第四季指引約 24%。同業比較法：每股改除以流通股數（與同業市值同口徑）；相對倍數的成長比兩邊都用目標日往前四季；MongoDB、Snowflake 補到最新一季。v0.3 要點（G14，2026-12-03）：市場輸入改讀全批共用檔並換到 2026-12-02（現價、rf、同業現價 P/S；相對倍數方法 v2 讀數與前一版相同）；終值折現年數量測＝評價日至 FY2032 年底，已是年底慣例，不修改；財報實績截至 2026-12-02 無新季度；本公司 P/S 對照改為與同業同口徑的共用檔值；rf 敏感度改 ±50bp。v0.2.2 要點（G8：P/S 主腿股數改評價日稀釋股數、並列扣非控制權益＝0；v0.2.1：同業 P/S 改現價日 peer_ps_20261113，G7；相對倍數改讀歷史相對倍數 geo_base、無風險利率統一為 5.10%、並列股票薪酬加回 DCF 對照）：命題＋官方單一分部 → 損益表；套用共通必修 G2 十條與 G3 四條；DCF 為 FCFF（股票薪酬視為費用）到 FY2032，Comparable 主腿為同業 P/S（與 PS／PSG 相對值同口徑，G6），Forward P/E 只列對照；"
+            "股票薪酬占營收依歷史規模經濟斜率延伸（下限 sbc_floor），non-GAAP 費用率依歷史斜率小幅下降，其餘比率持平；三情境只在 AI 驅動分化（非 AI 與 AI 原生客戶用量、AI 原生客戶價格讓利、AI credits）。")
 RD["A3"] = "命題：Datadog 的營收按用量計價（營收＝客戶用量 × 單價）。AI 原生客戶帶來用量爆發，但也以大額承諾換取較低單價；AI 產品 credits 帶來新營收卻需向模型商買推論。本模型檢驗 AI 淨效果（增量 − 價格讓利 − 推論成本）的正負，以及它是否足以支持現價。"
 RD["A4"] = (f'="核心問題：FY2032E 的 AI 淨效果（營業利益前毛利）在情境 A／B／C 分別為 "&TEXT({VB("ai_net")},"#,##0")&"／"&TEXT({VB("ai_net","C")},"#,##0")&"／"&TEXT({VB("ai_net","D")},"#,##0")&" 百萬美元；基準下 AI 增量是否大於價格讓利與推論成本。"')
 RD["A5"] = (f'="投資建議："&{VB("rec")}&"——加權目標價 "&TEXT({VB("tp")},"#,##0.00")&" 美元（DCF "&TEXT({VB("tpdcf")},"#,##0.00")&" 與 Comparable "&TEXT({VB("tpcomp")},"#,##0.00")&" 各 "&TEXT(w_dcf,"0%")&"／"&TEXT(1-w_dcf,"0%")&"），上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")&"（現價 "&TEXT(px,"#,##0.00")&"，"&TEXT(px_date,"yyyy-mm-dd")&" 收盤）；收支關卡："&{VB("gate_chk")}&"。"')
@@ -184,13 +186,13 @@ RD["A9"] = (f'="重點觀察 4：FY2026E 營收模型 "&TEXT(Recon!C{RCR["fyrev"
 RD["A10"] = (f'="重點觀察 5：收支關卡（FY2026–FY2030 自由現金流）A／B／C＝"&TEXT({VB("gate_A")},"#,##0")&"／"&TEXT({VB("fcf_gate")},"#,##0")&"／"&TEXT({VB("gate_C")},"#,##0")&" 百萬美元；WACC "&TEXT({VB("wacc")},"0.00%")&"，終值占 EV "&TEXT({VB("tvsh","C")},"0%")&"。"')
 RD["A11"] = (f'="橫幅："&{VB("rec")}&"；加權目標價 "&TEXT({VB("tp")},"#,##0")&" 美元，上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")&"。DCF 因股票薪酬視為成本而遠低於現價，Comparable 因同業倍數而偏高，兩法差距大，結論取決於如何看待股票薪酬與倍數。"')
 RD["A13"] = (f'="情境分化依據：A／B／C 只在四個 AI 驅動分化——非 AI 客戶 FY2027 用量成長（"&TEXT(vn_27_A,"0%")&"／"&TEXT(vn_27_B,"0%")&"／"&TEXT(vn_27_C,"0%")&"，依近五季非 AI 成長 high 20s 的延續或減速）、AI 原生客戶用量成長（"&TEXT(va_27_A,"0%")&"／"&TEXT(va_27_B,"0%")&"／"&TEXT(va_27_C,"0%")&"，依代理工作負載放大 vs 最大客戶停留最低承諾）、AI 原生客戶單價變動（"&TEXT(pa_A,"0%")&"／"&TEXT(pa_B,"0%")&"／"&TEXT(pa_C,"0%")&"，依提前續約讓利）、AI credits FY2027 營收（"&TEXT(ai_27_A,"#,##0")&"／"&TEXT(ai_27_B,"#,##0")&"／"&TEXT(ai_27_C,"#,##0")&" 百萬美元，公司未揭露，Assumed）。"')
-RD["A14"] = ("與標準規格的偏離：(1) 2029 可轉換票據預設視為債務（現價與基準每股價值皆低於轉換價約 217.60），conv_if＝1 為 Sens；(2) 費用率基準：股票薪酬占營收依歷史斜率延伸（FY2023 至近四季），non-GAAP 費用率三項合計歷史無一致下降→持平；"
+RD["A14"] = ("與標準規格的偏離：(1) 2029 可轉換票據預設視為債務（現價與基準每股價值皆低於轉換價約 217.60），conv_if＝1 為 Sens；(2) 費用率基準：股票薪酬占營收依歷史斜率延伸（FY2023 至近四季），non-GAAP 費用率三項合計依 FY2024 至近四季斜率每年 −0.42 個百分點（v0.4；趨勢不穩，低案持平）；"
              f"(3) Comparable 主腿為同業 P/S（{PXDATE} 現價，五家同日），乘相對倍數 geo_base；盈餘型倍數只作對照；(4) RSU 預期沒收率未找到，基準 0。")
 RD["A15"] = ("不適用：Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照——Datadog 不自建 GPU 算力，只向模型商購買推論，推論成本讀 Tokenomics 快照的市場價名稱。"
              "不適用：三層協調（Coord 頁、C0、兩讀數、Siliconomics）——非 Siliconomics 覆蓋；對帳中兩讀數目標價亦不適用。")
 RD["A16"] = ("已知限制（未找到）：AI 產品營收與推論成本金額、最大客戶身分與占比、FY2027 公司指引、財報後 FY2027 營收與 EPS 共識金額、RSU 預期沒收率、同業倍數分母期間與租賃處理、賣方目標價家數；"
              "Forward P/E 對照列為 2026-11-06／11-13（對現價日逾期）。詳見 data/research_datadog.md 第九節。")
-RD["A17"] = ("共通必修 G2 十條：(1) 每任務 token 由公司揭露校準（In 頁 tk_tokens），聊天基數類推只列 Recon 第 5 節對照，token 價格層級標 Analogy；(2) token 價格高案標上界，另列聯動與路由組合案；(3) 比率基準持平於近四季，歷史有證據者（股票薪酬）延伸，收斂只放 Sens；"
+RD["A17"] = ("共通必修 G2 十條：(1) 每任務 token 由公司揭露校準（In 頁 tk_tokens），聊天基數類推只列 Recon 第 5 節對照，token 價格層級標 Analogy；(2) token 價格高案標上界，另列聯動與路由組合案；(3) 比率基準持平於近四季，歷史有證據者（股票薪酬、v0.4 起含 non-GAAP 費用率）延伸，其餘收斂只放 Sens；"
              "(4) 股數取封面、含 RSU 與選擇權庫藏股法、票據 if-converted 為 Sens；(5) 淨債務只計票據本金與融資租賃，營業租賃不計；(6) Comparable 倍數標分母期間、同業標準，並揭露現行倍數 ÷ 同業中位數；"
              "(7) Val 頁有估值評等、入不敷出判定用、投資建議，check_rating_gate 已跑；(8) README 文字數字由公式組字，落差以公式分解；(9) 主導變數整本重算反解在 Recon 第 6 節；(10) rf、同業倍數逾期標示在 Val 0.6（P/S 五家同日、無逾期；對照用 Forward P/E 與共識逾期）。")
 RD["A18"] = f'="合理性關卡（G3 第 3 條）：觸發 "&TEXT(Recon!B{RCR["gt_n"]},"0")&" 項。診斷結論："&Recon!B{RCR["diag"]}'
@@ -218,9 +220,9 @@ RISKS = [("最大 AI 原生客戶降低用量或自建", "是（情境 C、事�
          ("內建可觀察性與雲端原生替代（雲端大廠自有監控）", "否", "無可量化輸入；反映於非 AI 用量成長的區間", "新客戶數、淨營收留存率")]
 for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv): RD.cell(35 + i_, j + 1, v)
-RD["A41"] = "工作表：README／In／Hist／Q／Thesis／Seg／PL／CF／DCF／Val／RevDCF／Recon／Sens／Sources。成品 dist/20261203_Datadog個股模型_v0.3.xlsx 與 .html。"
+RD["A41"] = "工作表：README／In／Hist／Q／Thesis／Seg／PL／CF／DCF／Val／RevDCF／Recon／Sens／Sources。成品 dist/20261224_Datadog個股模型_v0.4.xlsx 與 .html。"
 RD["A42"] = (f'="DCF 與 Comparable 落差歸因（情境 B）：Comparable "&TEXT({VB("comp","C")},"#,##0.00")&" − DCF "&TEXT({VB("dcf12","C")},"#,##0.00")&" ＝ "&TEXT({VB("g_tot")},"+#,##0.00;-#,##0.00")&" 美元／股：股票薪酬 "&TEXT({VB("g_sbc")},"+#,##0.00;-#,##0.00")&"、倍數與成長殘差 "&TEXT({VB("g_mult")},"+#,##0.00;-#,##0.00")&"；槓桿 兩法皆為股權每股價值（每股淨現金 "&TEXT({VB("g_lev")},"0.00")&" 已含）；時點 兩法皆在目標時點（DCF 評價日起以 ke 滾動 "&TEXT({VB("g_time")},"+0.00")&" 已含在 DCF 內）。"')
-RD["A44"] = (f'="評等邊界（五級規則 −50% 為放空與強力放空的分界）：本版加權目標價 "&TEXT({VB("tp")},"#,##0.00")&" 美元，上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")&"，距 −50% 邊界（目標價 "&TEXT(0.5*px,"#,##0.00")&" 美元）"&TEXT(ABS({VB("up")}+0.5)*100,"0.0")&" 個百分點，評等為"&{VB("valrate")}&"；前一版（v0.2.2，現價 184.16）為 −43.7%、放空。跨級的唯一原因：同業現價 P/S 中位數由 9.05 降到 "&TEXT({VB("m_ps")},"0.00")&"（2026-12-02），使 Comparable 目標價下降；此處屬邊界附近的點值，放空與強力放空同屬空方，評等跨級不改變方向（見 Sens 各案例的評等欄）。"')
+RD["A44"] = (f'="評等邊界（五級規則 −50% 為放空與強力放空的分界）：本版加權目標價 "&TEXT({VB("tp")},"#,##0.00")&" 美元，上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")&"，距 −50% 邊界（目標價 "&TEXT(0.5*px,"#,##0.00")&" 美元）"&TEXT(ABS({VB("up")}+0.5)*100,"0.0")&" 個百分點，評等為"&{VB("valrate")}&"；現金流折現與同業比較都低於現價，方向是空方；但放空與強力放空只差在同業倍數：歷史相對倍數由 "&TEXT(rel_m,"0.00")&" 提高到約 "&TEXT((0.5*px-w_dcf*{VB("tpdcf")})/(1-w_dcf)/{VB("tpcomp")}*rel_m,"0.00")&" 就回到放空，停在現況約 ' + f"{RG5['rel_now']:.2f}" + ' 倍也仍是放空；成長比若兩邊都用今日往前四季，係數約 ' + f"{RG5['today']['base']:.2f}" + '，剛好落在邊界上（見 Sens 各案例的評等欄）。"')
 RD["A43"] = "無預設觀點：本版未預先設定任何投資觀點，結論全由 Assumed 輸入與公開資料推出。"
 for rr_ in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 30, 32, 42, 43, 44):
     RD[f"A{rr_}"].alignment = openpyxl.styles.Alignment(wrap_text=True, vertical="top")

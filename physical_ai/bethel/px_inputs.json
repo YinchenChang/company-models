@@ -126,7 +126,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "C11",
+   "cell": "C18",
    "kind": "value",
    "symbol": "603009.SS",
    "anchor": 41.1,
@@ -134,14 +134,14 @@
   },
   {
    "sheet": "Comp",
-   "cell": "D11",
+   "cell": "D18",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "603009.SS"
   },
   {
    "sheet": "Comp",
-   "cell": "C13",
+   "cell": "C19",
    "kind": "value",
    "symbol": "603596.SS",
    "anchor": 17.66,
@@ -149,10 +149,40 @@
   },
   {
    "sheet": "Comp",
-   "cell": "D13",
+   "cell": "D19",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "603596.SS"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C12",
+   "kind": "value",
+   "symbol": "SHA0.DE",
+   "anchor": 4.83,
+   "anchor_close": 4.83
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D12",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SHA0.DE"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C13",
+   "kind": "value",
+   "symbol": "6902.T",
+   "anchor": 1900,
+   "anchor_close": 1900.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D13",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6902.T"
   }
  ]
 }

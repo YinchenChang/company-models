@@ -92,7 +92,7 @@ SPEC = {
     ["目標價規則（情境權重、DCF 權重）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf"]],
     ["收斂法（FY2030 起）", ["tp_g", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta", "beta_u", "beta_de", "beta_du", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
-    ["資本結構、淨現金與股數（評價用；非控制權益：緯穎、緯軟少數股權市值＋其餘帳面）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "wy_eq", "ws_hold", "ws_sh", "ws_px", "ws_eq", "bs_date", "stub_frac", "stub_div", "wy_px", "wy_sh", "sh_v"]],
+    ["資本結構、淨現金與股數（評價用；非控制權益：緯穎少數股權按緯穎模型價值、緯軟按市值＋其餘帳面）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "wy_eq", "ws_hold", "ws_sh", "ws_px", "ws_eq", "bs_date", "stub_frac", "stub_div", "wy_px", "wy_sh", "wy_dA", "wy_dB", "wy_dC", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]]]]],
  "blocks_to": {"組裝市場": AI, "@Units!A19": AI, "FY2026 錨點": CO, "@Q!A2": CO},
  "main": {"本模型與共識": ["FY2026 EPS vs 共識", "FY2027 EPS vs 法人下限說法", "FY2027 EPS vs 法人樂觀說法中點", "FY2027 緯穎淨利 vs 凱基", "FY2027 緯穎對歸屬母公司淨利"]},
@@ -262,7 +262,7 @@ S = {s_["id"]: s_ for s_ in cfg["sections"]}
 RD, PLW, RV = WBF["README"], WBF["PL"], WBF["RevDCF"]
 r13 = find("README", "v1.3 展示層")
 RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.9"), RD[f"A{RM['ver']}"].value
+assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5（"), RD[f"A{RM['ver']}"].value
 cfg["layout"] = "v1.3"
 old_note = cfg["hero"]["note"]
 cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]            # 橫幅只留 ≤200 字白話；評等規則與相對倍數調整說明移到估值章

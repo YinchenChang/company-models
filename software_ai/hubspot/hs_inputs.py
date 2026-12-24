@@ -28,6 +28,10 @@ PP_OWN = _PPJ["companies"]["hubspot"]["own_ps"]
 _RMJ = json.load(open(os.path.join(_SA, "data", "relmult_hist", "out", "hubspot.json"), encoding="utf-8"))
 RM = _RMJ["groups"]["all"]
 RM_GEN, RM_METHOD = _RMJ["generated"], _RMJ["method_version"]
+_rts = importlib.util.spec_from_file_location("rel_target", os.path.join(_SA, "data", "tools", "rel_target.py")); _RT = importlib.util.module_from_spec(_rts); _rts.loader.exec_module(_RT)
+RM = _RT.get("hubspot", PXD)            # 公司層修正：同業最近四季營收補新季、成長比兩邊同為目標日口徑、夾在近 20 季範圍
+PP = {**PP, "peers": RM["peer_ps"], "peer_median_ps": RM["peer_median_ps"]}; PP_OWN = RM["own_ps"]
+RG = RM["growth_ratio"]
 PXDATE = dt.datetime.fromisoformat(PXC["date"])
 RFDATE = dt.datetime.fromisoformat(PXR["date"])
 assert PXC["date"] == PPD, (PXC["date"], PPD)
@@ -114,11 +118,11 @@ INP = [
     ("pe_ddog", "同業前瞻 P/E：Datadog（美國 GAAP）", "x", 49.21, 57.9, 66.58, "Analogy", CR.format("ddog"), "同上；成長 35% 遠高於 HubSpot，倍數不可比（中位數不受影響）", None),
     ("pe_date", "同業倍數資料日", "日期", None, D(2026, 11, 13), None, "Verified", "同上", "供逾期核對", None),
     ("pe_med", "同業前瞻 P/E 中位數", "x", None, "=MEDIAN(pe_crm,pe_now,pe_wday,pe_adbe,pe_intu,pe_team,pe_mndy,pe_docu,pe_twlo,pe_zm,pe_ddog)", None, "Derived", "11 家中位數；少於約 8 家才不做迴歸，此處 11 家但分母口徑未核，不做迴歸", "股權倍數（有槓桿）配本公司非 GAAP EPS（有槓桿）；本益比法只作對照列（工作單 G6）", None),
-    ("ps_peer", "同業中位 P/S（價格日 " + PPD + "；" + str(PP_N) + " 家）", "x", None, PP["peer_median_ps"], None, "Derived", f"software_ai/data/relmult_hist/out/{PPF}：hubspot.groups.all.peer_median_ps（價格日 {PPD}；市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_{PXD}.csv）", f"Comparable 主腿；{PP_N} 家同業中位；逾期同業 {PP['n_stale']} 家（{PP_STALE}）；v0.2.2 為 4.95（2026-11-13）；已知限制：部分同業 TTM 營收落後一季（資料商頁面快照早於最近財報），P/S 因此略偏高（見 peer_fundamentals 備註）", None),
+    ("ps_peer", "同業中位 P/S（價格日 " + PPD + "；" + str(PP_N) + " 家）", "x", None, PP["peer_median_ps"], None, "Derived", f"software_ai/data/relmult_hist/out/{PPF}：hubspot.groups.all.peer_median_ps（價格日 {PPD}；市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_{PXD}.csv）", f"Comparable 主腿；{PP_N} 家同業中位；逾期同業 {PP['n_stale']} 家（{PP_STALE}）；v0.2.2 為 4.95（2026-11-13）；中位同業 DocuSign 已補到 2026 年 10 月季（營收 896.9 百萬美元）；其餘落後一季的同業不在中位，不影響", None),
     ("ps_peer_date", "同業 P/S 最舊資料日", "日期", None, dt.datetime.fromisoformat(PPD), None, "Verified", f"同上（as_of {PPD}；stale 清單：{PP_STALE}）", "供逾期核對（Recon）", None),
     ("ps_peer_db", "同業中位 P/S：資料庫最近一季（" + PP["db_last_quarter"]["q"] + "；v0.2 的值，只供 Sens 對照案）", "x", None, PP["db_last_quarter"]["median"], None, "Derived", f"software_ai/data/relmult_hist/out/{PPF}：hubspot.groups.all.db_last_quarter.median", "只供 Sens 對照案；不進主模型", None),
     ("rel_ps_now", "HUBS 現行 P/S 相對值（" + PPD + "：HUBS " + f"{PP_OWN:.2f}" + " ÷ 同業中位 " + f"{PP['peer_median_ps']:.2f}" + "）", "x", None, PP_OWN / PP["peer_median_ps"], None, "Derived", f"{PPF}：own_ps ÷ peer_median_ps", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),
-    ("rel_mult", "相對倍數係數（HUBS 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], "Derived", f"software_ai/data/relmult_hist/out/hubspot.json（方法 {RM_METHOD}，生成日 {RM_GEN}）：geo_base（base_source：{RM['base_source']}）；低／高＝sens.low／sens.high；窗口 2021-09-30 至 2026-06-30，同業 {len(RM['peers'])} 家", f"P/S 相對值與 PSG 相對值（PSG＝P/S÷TTM 營收年增）的歷史中位數；本模型 Comparable 主腿為 P/S 口徑（工作單 G6），與 P/S／PSG 相對值同口徑；P/E 只作對照列；P/S 與 PSG 兩讀數相差 {RM['divergence']:.1%}（{'超過' if RM['divergence_gt_30pct'] else '未超過'} 30%）；HUBS 成長／同業成長比 {RM['growth_ratio']['value']:.2f}（TTM）；方法 v1→v2 對 HubSpot 數值無變（工作單 G14 第 1 節）；現行前瞻 P/E 相對值見 Recon", None),
+    ("rel_mult", "相對倍數係數（HUBS 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], "Derived", f"software_ai/data/relmult_hist/out/hubspot.json（方法 {RM_METHOD}，生成日 {RM_GEN}）：geo_base（base_source：{RM['base_source']}）；低／高＝sens.low／sens.high；窗口 2021-09-30 至 2026-06-30，同業 {len(RM['peers'])} 家", f"P/S 相對值與 PSG 相對值（PSG＝P/S÷TTM 營收年增）的歷史中位數；本模型 Comparable 主腿為 P/S 口徑（工作單 G6），與 P/S／PSG 相對值同口徑；P/E 只作對照列；P/S 與 PSG 兩讀數相差 {RM['divergence']:.1%}（{'超過' if RM['divergence_gt_30pct'] else '未超過'} 30%）；成長比兩邊都用目標日往前四季：HUBS {RG['company_g']:.1%} ÷ 同業中位 {RG['peer_median_g']:.1%}＝{RG['value']:.2f}（今日往前四季為 {RM['today']['value']:.2f}，係數 {RM['today']['base']:.2f}）；係數與高低案夾在近 20 季範圍 {RM['ps_stats']['min']:.2f}–{RM['ps_stats']['max']:.2f}；方法 v1→v2 對 HubSpot 數值無變（工作單 G14 第 1 節）；現行前瞻 P/E 相對值見 Recon", None),
     ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, RM["sens"]["ps_only"], None, "Derived", "software_ai/data/relmult_hist/out/hubspot.json：sens.ps_only", "只供 Sens 案例；不進主模型", None),
     ("rm_psg", "relmult_hist：psg_only 讀數（PSG 相對值歷史中位數）", "x", None, RM["sens"]["psg_only"], None, "Derived", "software_ai/data/relmult_hist/out/hubspot.json：sens.psg_only", "只供 Sens 案例；不進主模型", None),
     (SEC, "C. 命題驅動：客戶數 × 每客戶訂閱營收；AI 代理按任務計價（增量）與席位被代理取代（侵蝕）；v0.2 改讀 unit_economics"),
@@ -126,7 +130,7 @@ INP = [
     ("q4_asrpc", "Q4 2026 ASRPC 季增（相對 Q3 12,038 美元）", "%", -0.02, -0.01, 0.0, "Assumed", "指引中點隱含約 −1.8%（只在 Recon 對照）；基準取持平與指引之間", "Q4 指引營收 945–947 低於 Q3 947.6", None),
     ("na_27", "客戶淨增率：FY2027（期末客戶年增）", "%", 0.04, 0.06, 0.08, "Assumed", "FY2026 約 +9.4%（Q3 後含 Q4 假設）；Q3 淨增 5.3k、Q4 低於 5k，換算年化約 6–7%", "線性收斂到 FY2032 值", None),
     ("na_32", "客戶淨增率：FY2032", "%", 0.02, 0.03, 0.04, "Assumed", "收斂假設，無直接證據", "承重 Assumed 之一", None),
-    ("g_up", "每客戶訂閱營收的年增（不含席位被取代；價格、升級、交叉銷售）", "%", 0.01, 0.03, 0.05, "Assumed", "ASRPC 年變動：FY2022 +6.5%、FY2023 +2.0%、FY2024 −0.4%、FY2025 +0.6%（Derived，10-K）；Q4 2025 至 Q3 2026 季增 +3.0%（含匯率）", "承重 Assumed 之一；NRR 101%（Q3 法說）", None),
+    ("g_up", "每客戶訂閱營收的年增（不含席位被取代；價格、升級、交叉銷售）", "%", 0.006, 0.03, 0.05, "Assumed", "這是扣掉席位流失之前的年增；基準情境 2027 年席位流失約 1.5%，扣後淨年增約 1.5%。對照：公司口徑每客戶訂閱營收 FY2022 +6.5%、FY2023 +2.0%、FY2024 −0.4%、FY2025 +0.6%（Derived，10-K）、2026 年第三季年增 4%（報告匯率）；公司稱 2026 全年固定匯率低到中個位數成長", "承重 Assumed 之一；NRR 101%（Q3 法說）", None),
     ("seat_sh", "訂閱營收中按席位計價的占比", "%", 0.4, 0.6, 0.8, "Assumed", "HubSpot 為席位加用量混合；占比未揭露（未找到）", "承重 Assumed 之一；新試點方案改為 seats and credits（PPC）", None),
     ("repl_A", "情境 A：每年被 AI 代理取代的席位占比", "%", 0.0, 0.008, 0.025, "Assumed", "情境設定：取代慢", "席位被取代率 × 席位占比 ＝ 每客戶訂閱營收年侵蝕", None),
     ("repl_B", "情境 B：每年被 AI 代理取代的席位占比", "%", 0.008, 0.025, 0.05, "Assumed", "情境設定：NRR 由 103.5% 降至 101%（約 2pt）全數歸因 AI 之上界的一半", "公司稱 FY2026 NRR 較 FY2025 降約 2 個百分點（PPC）", None),
@@ -167,7 +171,7 @@ INP = [
     ("emb_g", "內嵌 AI 使用量年增", "%", 0.3, 0.6, 1.5, "Assumed", "credits 消耗約 2.5 倍、agent 動作 5 倍（Q3 法說，基期未載）", "成本＝使用量 ×（1＋token 價格年變動）", None),
     (SEC, "D. 損益與現金流驅動（GAAP；公司 non-GAAP 只作起點與對照；比率基準全期持平於近四季，工作單 G2.3）"),
     ("ng_cogs", "非 GAAP 營業成本率（含內嵌 AI 推論）", "%", None, "=h_ngcogs_ltm/h_rev_ltm", 0.1639, "Derived", "近四季＝Q4 2025＋9M 2026（Hist 頁）", "基準全期持平；高案＝毛利下降 1pt（公司預期毛利率隨時間小幅下降，10-Q）", None),
-    ("ng_opex", "非 GAAP 營業費用率（只用於 Q4 2026 單季；FY2027 起改依增量利益率 inc_m）", "%", None, "=h_ngopx_ltm/h_rev_ltm", None, "Derived", "近四季＝Q4 2025＋9M 2026（Hist 頁）", "Q4 為單季預測，持平於近四季", None),
+    ("ng_opex", "非 GAAP 營業費用率（只用於 Q4 2026 單季；FY2027 起改依增量利益率 inc_m）", "%", 0.61, 0.6169, 0.6377, "Interested-party", "對齊公司第四季指引，不是獨立推導：營收 945–947、非 GAAP 營業利益 216–217 百萬美元（22.9%）；前版用近四季費用率，第四季利益只有 199", "只影響第四季單季；高案＝近四季費用率（前版）", "公司指引，有對資本市場溝通的動機"),
     ("inc_m", "增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2027 起", "%", 0.2083, "=(h_ngoi_25-h_ngoi_23)/(h_rev_25-h_rev_23)", 0.367, "Derived", "FY2023 至 FY2025 斜率：非 GAAP 營業利益 330.3→581.9、營收 2,170.2→3,131.3（Hist 頁）；非 GAAP 營業利益率 FY2022 9.8%、FY2023 15.2%、FY2024 17.5%、FY2025 18.6%、近四季 20.8%（歷史有規模經濟，工作單 G3.1）", "固定加變動成本拆分：營業利益＝近四季營業利益＋斜率×營收增量。低案＝0.2083＝全期持平於近四季費用率（下緣，工作單 G2.3）；高案＝FY2022→FY2023 斜率 36.7%。管理層 2027 目標 23–24%、2030 目標 30%（Interested-party）只在 Recon 對照；承重 Assumed 之一", None),
     ("sbc_pct", "股票薪酬占營收（只用於 Q4 2026 單季；FY2027 起改依增量 sbc_inc）", "%", None, "=h_sbc_ltm/h_rev_ltm", None, "Derived", "近四季現金流量表 SBC ÷ 營收（Hist 頁）", "Q4 為單季預測", None),
     ("sbc_inc", "增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2027 起", "%", 0.046, "=(h_sbc_25-h_sbc_23)/(h_rev_25-h_rev_23)", 0.1404, "Derived", "FY2023 至 FY2025 斜率：SBC 432.3→528.2（Hist 頁）；SBC 占營收 FY2021 12.8%、FY2022 15.9%、FY2023 19.9%、FY2024 19.2%、FY2025 16.9%、近四季 14.0%", "SBC＝近四季 SBC＋斜率×營收增量。低案＝FY2024→FY2025 斜率 4.6%；高案＝0.1404＝全期持平於近四季占比（下緣）。DCF 不加回 SBC", None),

@@ -214,9 +214,9 @@ drivers = {"id": "drivers", "title": "驅動因子：半導體接單、智慧物
     ptab("有敏感度區間的參數", (("mix26_log", "p0"), ("part_log", "n2"), ("glog_x27_B", "p0"), ("gpanel", "p0"), ("goth", "p0"), ("log_k", "n2"))),
     {"type": "h3", "text": "三、利潤結構與全公司（現金流、資產負債、折現）"},
     ptab("有敏感度區間的參數", (("gm_B", "p1"), ("opex_el", "n2"), ("nonop", "n0"), ("tax_w", "p1"), ("capex_fy26", "n0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("pay", "p0"),
-                             ("sh_out", "n1"), ("spo_px", "n0"), ("inv_k", "n2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
+                             ("sh_out", "n1"), ("spo_px", "n0"), ("inv_k", "n2"), ("gain_k", "n2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（前三季實績、十月營收、推算的淨現金與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["ytd_rev", "ytd_gp", "ytd_op", "ytd_pbt", "ytd_ni", "ytd_eps", "oct_rev", "qtr4_rev", "rev_fy26", "gm_fy26",
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["ytd_rev", "ytd_gp", "ytd_op", "ytd_pbt", "ytd_ni", "ytd_eps", "oct_rev", "nov_rev", "bklg_nov", "q3_gain", "qtr4_rev", "rev_fy26", "gm_fy26",
                                                                   "mix25_semi", "mix25_log", "mix25_panel", "mix25_oth", "mix25_dig", "cash_v", "debt_v", "sh_v", "kd"]]}]}
 
 RC_TP = find(RC, "加權目標價 vs", exact=False)

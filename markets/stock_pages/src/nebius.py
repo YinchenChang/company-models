@@ -48,6 +48,8 @@ c_k_hi, _ = sens("定價倍數 k 調整", "E"); c_k_lo, _ = sens("定價倍數 k
 c_new, jn = sens("新增 MW 每 MW 年收入改用公司宣稱 ACV", "E")
 c_all, _ = sens("定價倍數改以公司說法", "E")
 c_m_hi, _ = sens("Comparable 倍數 ±20%", "E")
+c_ms1, jm1 = sens("第二種讀法：本公司微軟合約 174", "C"); c_ms2, _ = sens("第二種讀法：本公司微軟合約 174", "E"); c_ms3, _ = sens("第二種讀法：本公司微軟合約，容量照", "E"); c_gd, jgd = sens("第二種讀法：對齊公司 2027", "E")
+gate_ms1 = N("表1b", "微軟合約（300 MW 當 IT）的五年自由現金流", "Sens", f"J{jm1}"); gate_gd = N("表1b", "對齊指引的五年自由現金流", "Sens", f"K{jgd}")
 c_nd, _ = sens("同業淨負債改用共識年底預估", "E")
 gate_new = N("圖1", "新增產能用公司宣稱價時的五年自由現金流（基準）", "Sens", f"K{jn}")
 cases = [("模型目標價（三情境加權）", tp), ("量：只看保守情境（建得少）", tpS[2]), ("量：建置延後一年", c_delay), ("量：只看樂觀情境（建得多）", tpS[0]),
@@ -89,7 +91,8 @@ c0 = card("c0", "圖 1｜本頁最重要的一張", "現價要成立，每 MW �
           "RevDCF 反解各列（G、H 欄）；Recon 每 MW 年收入各列。")
 c1 = card("c1", "圖 1b", "把量換掉、把價格換掉，評等會變嗎？",
           f"<b>量怎麼換都不變：建得少（{fmt(tpS[2], 1)} {UN}）、延後一年（{fmt(c_delay, 1)}）或建得多（{fmt(tpS[0], 1)}），都是{rate}。</b>"
-          f"會翻盤的只有價格：新增產能若照公司宣稱的新約價（每 MW 每年 {fmt(p_claim, 0)} 百萬美元，模型 2027 年 {fmt(pmw[1], 1)}），目標價 {fmt(c_new, 0)} {UN}，估值上是強力買進，但五年自由現金流仍是 {fmt(gate_new, 0)} {MU}，照規則收支不過不列買進。",
+          f"翻盤主要看價格：新增產能若照公司宣稱的新約價（每 MW 每年 {fmt(p_claim, 0)} 百萬美元，模型 2027 年 {fmt(pmw[1], 1)}），目標價 {fmt(c_new, 0)} {UN}，估值上是強力買進，但五年自由現金流仍是 {fmt(gate_new, 0)} {MU}，照規則收支不過不列買進。"
+          + (f"另外，同業淨負債改用年底預估值，目標價 {fmt(c_nd, 1)} {UN}（{spct(c_up[7])}），剛過線變{c_rate[7]}；但那是拿現在的市值配年底的債，時點不一致，只作對照。" if c_rate[7] != rate else ""),
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 2)}"), ml=300)
           + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等"),
           f"相對 {px_date} 收盤 {fmt(px, 2)} {UN}。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空；五年自由現金流合計為負的個股不列買進（紫色）。"
@@ -103,7 +106,17 @@ props = [["在役產能（量）", f"⁠2026 年底 {fmt(mw['基準'][0], 0)} MW
 t1 = tcard("t1", "表 1", "模型的命題拆成哪幾項？每一項怎麼設？",
            f"核心問題：每 MW 一年能收多少錢。<b>模型用 {fmt(pmw[1], 1)} 百萬美元（2027 年），公司宣稱新約超過 {fmt(p_claim, 0)}</b>；現價要成立，2030 年要 {fmt(p_need, 1)}（模型 {fmt(p_base30, 1)}）。",
            table(["命題的一項", "基準情境怎麼設", "依據與疑點"], props, num_from=9), "標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。", "Thesis、PL、Fund、Val、Recon 各列。")
-sec1 = sec("s1", "1　命題與核心問題", intro) + c0 + c1 + t1
+two = [("第一種讀法（模型採用）：比照 CoreWeave，借 IREN–Microsoft 長約", p_iren, tp, "已決定的口徑；和 CoreWeave 可比，但不是 Nebius 自己的合約"),
+       ("第二種讀法甲：自己的微軟合約，300 MW 當 IT 電力", 11.6, c_ms1, "174 億美元 ÷ 5 年 ÷ 300 MW；容量公司未證實"),
+       ("第二種讀法乙：自己的微軟合約，300 MW 當設施電力", 13.92, c_ms2, "同上，換成 IT 電力約 250 MW"),
+       ("第二種讀法丙：自己的微軟合約，照約 10 萬顆 GB300 換算", 16.96, c_ms3, "約 205 MW；晶片數是報導數字"),
+       ("第二種讀法丁：對齊公司 2027 年營收指引中點", None, c_gd, "對齊公司指引，不是獨立推導；每 MW 年收入約為模型的 1.57 倍")]
+two_up = [calc("表1b", f"{a} 上檔", U(v), "目標價 ÷ 現價 − 1") for a, _, v, _ in two]
+t1b = tcard("t1b", "表 1b｜兩種讀法", "照自己的合約算，目標價會差多少？",
+           f"<b>模型採用第一種讀法：{fmt(tp, 1)} {UN}（{rate}）。改用 Nebius 自己的證據，是 {fmt(c_ms1, 1)}～{fmt(c_ms3, 1)} {UN}，評等從強力放空到中立；對齊公司指引是 {fmt(c_gd, 1)}（{rating(U(c_gd))}）。</b>沒有一種到買進，而且五年自由現金流都是負的（{fmt(gate_ms1, 0)}、對齊指引 {fmt(gate_gd, 0)} {MU}）。建議改用第二種讀法當基準：第一種讀法讓 2027 年營收 {fmt(rev[2], 1)} {MU}遠低於公司指引 120～130 億美元，而且價格低於持有成本是借來的假設。是否更換由使用者決定，本頁沒有改。",
+           table(["讀法", "每 MW 年收入（百萬美元）", f"目標價（{UN}）", "相對現價", "照評等規則", "依據與疑點"], [[esc(a), "—" if b is None else fmt(b, 1), fmt(v, 1), spct(u), rspan(rating(u)), esc(d)] for (a, b, v, d), u in zip(two, two_up)], num_from=9),
+           "第二種讀法只換長約價格證據（丁是整條價格路徑同乘一個倍數），其餘不動、整本重算。所有讀法的現金流折現仍是 0，差別全來自同業比較。", "Sens「第二種讀法」各列；In 長約價格。")
+sec1 = sec("s1", "1　命題與核心問題", intro) + c0 + t1b + c1 + t1
 
 # ───────── 2 估值 ─────────
 ratio = calc("圖2", "共識 ÷ 模型目標價", tp_cons / tp, "市場共識目標價 ÷ 加權目標價")
@@ -111,7 +124,7 @@ four = [("現金流折現（DCF）", tp_dcf), ("同業比較", tp_cmp), ("兩法
 c2 = card("c2", "圖 2", "四個目標價對現價，各在哪裡？",
           f"現金流折現是 <b>0</b>（三個情境的企業價值都是負的），同業比較 {fmt(tp_cmp, 1)} {UN}，各半得 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>：目標價等於同業比較打對折。市場共識目標價 {fmt(tp_cons, 0)} {UN}是 {cons_date} 的舊資料，只能粗略對照。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(px, f"現價 {fmt(px, 2)}"), ml=260),
-          f"目標價都是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}；企業價值為負時每股價值取 0（股東有限責任）。同業比較：同業未來 12 個月企業價值 ÷ EBITDA 中位數 {fmt(mult, 2)} 倍 × 2028 年調整後 EBITDA，減 2027 年底淨負債。權重各半是假設。", "Val 結論各列。")
+          f"目標價都是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}；企業價值為負時每股價值取 0（股東有限責任）。同業比較：同業未來 12 個月企業價值 ÷ EBITDA 中位數 {fmt(mult, 2)} 倍 × 2028 年調整後 EBITDA，減 2027 年底淨負債。權重各半是假設。<b>現金流折現是 0 不能當成獨立證據：</b>模型的每 MW 年收入低於持有成本，擴產越多虧越多，折現必然是負的；它和同業比較是同一個價格假設的兩個結果。", "Val 結論各列。")
 rel = [calc("表2", f"情境目標價相對現價 {s}", U(v), "情境目標價 ÷ 現價 − 1") for s, v in zip(SC, tpS)]
 t2 = tcard("t2", "表 2", "三個情境各值多少？建得多是不是比較值錢？",
            f"情境目標價：樂觀 {fmt(tpS[0], 1)}、<b>基準 {fmt(tpS[1], 1)}</b>、保守 {fmt(tpS[2], 1)} {UN}，建得多目標價略高；但那全來自同業倍數乘上較大的 EBITDA。照現金流折現，<b>多建 1 GW 企業價值少 {fmt(-dgw, 0)} {MU}</b>：模型裡擴產賺不回資金成本。",
@@ -124,21 +137,21 @@ sec2 = sec("s2", "2　估值") + c2 + t2
 tv = []
 for j in sorted(k.idx["Sens"]):
     d = k.idx["Sens"][j]
-    if 3 < j < r("Sens", "快照檢查") and isinstance(d.get("A"), str) and isinstance(d.get("G"), float):
+    if 3 < j < r("Sens", "快照檢查") and isinstance(d.get("A"), str) and isinstance(d.get("G"), float) and not d["A"].startswith("第二種讀法"):
         a = re.sub(r"（.*", "", d["A"].strip())
         lo = N("圖3", f"{a} 低", "Sens", f"D{j}") if isinstance(d.get("D"), float) else None
         hi = N("圖3", f"{a} 高", "Sens", f"F{j}") if isinstance(d.get("F"), float) else None
         if lo is not None or hi is not None:
             tv.append(({"定價倍數 k 調整": "每 MW 年收入 −10%／+20%", "IF_HoldEcon 四世代同時": "四個晶片世代的持有成本同時取低／高", "長約價格證據": "長約價格的類比來源取低／高"}.get(a, a), lo, hi))
 tv.sort(key=lambda x: -max(abs(x[1] or 0), abs(x[2] or 0)))
-bigs = [x for x in tv if max(abs(x[1] or 0), abs(x[2] or 0)) >= 2]
-tv_show = [x for x in tv if x not in bigs][:8]
 need = calc("圖3", "升到放空所需的目標價變動", px * 0.5 / tp - 1, "現價 × 0.5 ÷ 加權目標價 − 1")
+bigs = [x for x in tv if max(abs(x[1] or 0), abs(x[2] or 0)) >= min(2, need)]
+tv_show = [x for x in tv if x not in bigs][:8]
 f2 = lambda x: "／".join(spct(v) for v in x[1:] if v is not None)
 c3 = card("c3", "圖 3", "哪幾項最能推動目標價？",
           f"目標價要多 <b>{pct(need, 0)}</b> 才會由{rate}升到放空。圖上各項沒有一項做得到。另有 {len(bigs)} 項超出刻度、不在圖上：" + "、".join(f"{x[0]}（目標價變為基準的 {fmt(1 + x[2], 1)} 倍，{'做得到' if x[2] >= need else '仍不夠'}）" for x in bigs) + f"。圖上最大的是 {tv_show[0][0]}（{f2(tv_show[0])}）、{tv_show[1][0]}（{f2(tv_show[1])}）。",
           tornado(tv_show),
-          f"一次只改一項、其餘不動，整本重算；共 {len(tv)} 項，圖上是扣掉超出刻度的 {len(bigs)} 項後影響最大的 8 項。括號內依序是輸入取低值／取高值的結果。", "Sens 主表「低：相對基準」「高：相對基準」欄。")
+          f"一次只改一項、其餘不動，整本重算；共 {len(tv)} 項（第二種讀法另見表 1b），圖上是扣掉超出刻度的 {len(bigs)} 項後影響最大的 8 項。括號內依序是輸入取低值／取高值的結果。", "Sens 主表「低：相對基準」「高：相對基準」欄。")
 assert all(max(abs(x[1] or 0), abs(x[2] or 0)) < need for x in tv_show)
 sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動。") + c3
 
@@ -233,7 +246,7 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>壽命</b>：晶片實際汰換若早於 5 年，折舊與汰換支出低估（往下）。",
     "<b>每季可觀察</b>：季報的 AI 雲端營收、在役與已簽約電力、資本支出、遞延收入（客戶預付）、股數。"])
 pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", [
-    f"<b>每 MW 年收入要不要採用公司宣稱的新約價。</b>模型 2027 年 {fmt(pmw[1], 1)}、公司宣稱超過 {fmt(p_claim, 0)}；新增產能改用宣稱值，目標價 {fmt(c_new, 0)} {UN}。模型說明頁記載已決定比照 CoreWeave、不改基準。預設：維持，等公司揭露在役 MW 後檢驗。",
+    f"<b>每 MW 年收入要不要採用公司宣稱的新約價。</b>模型 2027 年 {fmt(pmw[1], 1)}、公司宣稱超過 {fmt(p_claim, 0)}；新增產能改用宣稱值，目標價 {fmt(c_new, 0)} {UN}。模型說明頁記載已決定比照 CoreWeave、不改基準。建議：改用自己的微軟合約（表 1b），目標價會到 {fmt(c_ms1, 0)}～{fmt(c_ms3, 0)} {UN}；由使用者決定。",
         f"<b>量的對照。</b>模型基準 2030 年底 {fmt(mw['基準'][4], 0)} MW，資料中心層 {fmt(w30, 0)} MW。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。",
     f"<b>現金流折現是 0 時，權重各半還合不合理。</b>現在的目標價等於同業比較打對折；同業只有三家。這是估值方法的判斷，尚未決定。預設：維持。"], cls="pend")
 limits = box("模型的已知限制", [
@@ -249,7 +262,7 @@ banner = (f"<p>Nebius 現價 {fmt(px, 2)} {UN}（{px_date}" + ("" if SAMEPX else
           f"五年自由現金流 {fmt(gate[1], 0)} {MU}。量換了評等不變；會翻盤的是每 MW 收多少錢。</p>")
 assert textlen(banner) <= 200, textlen(banner)
 obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 1)} {UN}，比現價低 {pct(-up, 1)}" + ("" if SAMEPX else f"；用最新股價 {fmt(px2, 2)} {UN}算是 {spct(up2)}，也是{rate2}") + "。現金流折現三個情境都是 0，目標價全來自同業倍數。",
-       f"<b>為什麼看空：現價要的價格是模型的 {fmt(need_x, 1)} 倍。</b>每 MW 年收入：2030 年模型 {fmt(p_base30, 1)}、現價成立要 {fmt(p_need, 1)}，公司宣稱新約超過 {fmt(p_claim, 0)} 百萬美元。新增產能用宣稱值，目標價 {fmt(c_new, 0)} {UN}，但五年收支仍為負。",
+       f"<b>為什麼看空：現價要的價格是模型的 {fmt(need_x, 1)} 倍。</b>每 MW 年收入：2030 年模型 {fmt(p_base30, 1)}、現價成立要 {fmt(p_need, 1)}，公司宣稱新約超過 {fmt(p_claim, 0)} 百萬美元。改用自己的微軟合約，目標價 {fmt(c_ms1, 0)}～{fmt(c_ms3, 0)} {UN}（強力放空到中立，表 1b），五年收支仍為負。",
        f"<b>量換了，評等不變。</b>建得少 {fmt(tpS[2], 1)}、延後一年 {fmt(c_delay, 1)}、建得多 {fmt(tpS[0], 1)} {UN}，都是{rate}。照現金流折現，由基準到樂觀每多建 1 GW 企業價值少 {fmt(-dgw, 0)} {MU}。",
        f"<b>越做越缺錢。</b>基準情境 2028 年每股盈餘 {fmt(eps[3], 1)} {UN}；五年要對外籌 {fmt(extf[1], 0)} {MU}，股數增加 {pct(dil[1], 0)}。",
        f"<b>最需要觀察：</b>季報的每 MW 年營收與在役 MW（公司目前不揭露在役 MW）；2027 年營收模型 {fmt(g27[1], 1)} 對指引 {fmt(g27[0], 1)} {MU}，哪一邊對；新約的客戶與年限。"]
@@ -257,7 +270,7 @@ assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for
 tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤" + ("" if SAMEPX else f"；最新 {fmt(px2, 2)}")), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, "三情境企業價值皆為負"),
          ("同業比較", fmt(tp_cmp, 1), UN, f"中位數 {fmt(mult, 2)} 倍"), ("五年自由現金流", fmt(gate[1], 0), MU, "基準情境 2026–2030 年"), ("變成放空的目標價", fmt(px * 0.5, 1), UN, f"還差 {pct(need, 0)}")]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：美元"
+sub = f"個股閱讀頁 v2.1（從底層資料重做；12-24 並列兩種每 MW 年收入讀法）｜模型 {ver}｜現價日 {px_date}｜金額：美元"
 foot = (f"資料：{k.wb.rel}（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 body = (sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9).replace("⁠", "").replace("⁡", "")

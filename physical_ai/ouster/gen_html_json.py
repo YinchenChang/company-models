@@ -34,7 +34,7 @@ B = PR["B"]
 STD = list("CDEFGHIJKL")   # FY2023 … FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VL = dict(dcfr="DCF 情境價值推到 12 個月後（美元）", cu="Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2027 營收 ＋ 淨現金（美元）", ca="Comparable（相對倍數調整後，進加權）",
+VL = dict(dcfr="DCF 情境價值推到 12 個月後（美元）", cu="Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2028 營收 ＋ FY2027 年底淨現金（美元）", ca="Comparable（相對倍數調整後，進加權）",
           tps="各情境目標價（DCF 權重 × DCF ＋ (1 − DCF 權重) × Comparable）", tp="加權目標價（美元）", dcf="DCF 目標價（情境加權，美元）", cmp="Comparable 目標價（EV ÷ 營收，情境加權，進加權，美元）",
           cmpu="Comparable 目標價（未調整，情境加權，美元）", px="現價（In 頁 px，美元）", up="上檔空間", rt="估值評等（只看上檔空間）",
           gate="收支關卡：FY2026–FY2030 自由現金流扣股利合計（百萬美元；情境 A／B／C）", gj="入不敷出判定", rec="投資建議",

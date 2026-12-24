@@ -1237,7 +1237,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值，變動達兩位數百分比的案例",
-     "rows": "3598,3599,3600,3601,3602,3603,3610,3618,3620,3622,3623"
+     "rows": "3980,3981,3983,3985,3986,4001,4004,4005,4007,4009"
     },
     {
      "type": "tornado",
@@ -1246,7 +1246,7 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值，變動達兩位數百分比的案例",
-     "rows": "3598,3599,3600,3601,3602,3603,3604"
+     "rows": "3980,3981,3983,3985,4001"
     },
     {
      "type": "note",
@@ -1269,7 +1269,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值",
-     "rows": "3604,3605,3606,3607,3608,3609,3611,3612,3614,3615,3616,3617,3619,3621",
+     "rows": "3982,3984,3987,3988,3989,3990,3991,3992,3993,3994,3996,3997,3998,3999,4000,4002,4003,4006,4008",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取低值，變動未達兩位數百分比的案例"
     },
@@ -1280,177 +1280,201 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值",
-     "rows": "3605,3606,3607,3608,3609,3610,3611,3613,3614,3615,3619",
+     "rows": "3982,3984,3986,3987,3988,3989,3990,3991,3992,3993,3995,3996,3997",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取高值，變動未達兩位數百分比的案例"
     },
     {
      "type": "table",
-     "caption": "@Sens!A3596",
+     "caption": "@Sens!A3978",
      "collapse": true,
      "summary": "展開：全部案例的加權目標價相對基準（低案、高案與設定）",
      "head": [
-      "@Sens!A3597",
-      "@Sens!B3597",
-      "@Sens!C3597",
-      "@Sens!D3597"
+      "@Sens!A3979",
+      "@Sens!B3979",
+      "@Sens!C3979",
+      "@Sens!D3979"
      ],
      "rows": [
       [
-       "@Sens!A3598",
-       "@Sens!B3598|sp1",
-       "@Sens!C3598|sp1",
-       "@Sens!D3598"
+       "@Sens!A3980",
+       "@Sens!B3980|sp1",
+       "@Sens!C3980|sp1",
+       "@Sens!D3980"
       ],
       [
-       "@Sens!A3599",
-       "@Sens!B3599|sp1",
-       "@Sens!C3599|sp1",
-       "@Sens!D3599"
+       "@Sens!A3981",
+       "@Sens!B3981|sp1",
+       "@Sens!C3981|sp1",
+       "@Sens!D3981"
       ],
       [
-       "@Sens!A3600",
-       "@Sens!B3600|sp1",
-       "@Sens!C3600|sp1",
-       "@Sens!D3600"
+       "@Sens!A3982",
+       "@Sens!B3982|sp1",
+       "@Sens!C3982|sp1",
+       "@Sens!D3982"
       ],
       [
-       "@Sens!A3601",
-       "@Sens!B3601|sp1",
-       "@Sens!C3601|sp1",
-       "@Sens!D3601"
+       "@Sens!A3983",
+       "@Sens!B3983|sp1",
+       "@Sens!C3983|sp1",
+       "@Sens!D3983"
       ],
       [
-       "@Sens!A3602",
-       "@Sens!B3602|sp1",
-       "@Sens!C3602|sp1",
-       "@Sens!D3602"
+       "@Sens!A3984",
+       "@Sens!B3984|sp1",
+       "@Sens!C3984|sp1",
+       "@Sens!D3984"
       ],
       [
-       "@Sens!A3603",
-       "@Sens!B3603|sp1",
-       "@Sens!C3603|sp1",
-       "@Sens!D3603"
+       "@Sens!A3985",
+       "@Sens!B3985|sp1",
+       "@Sens!C3985|sp1",
+       "@Sens!D3985"
       ],
       [
-       "@Sens!A3604",
-       "@Sens!B3604|sp1",
-       "@Sens!C3604|sp1",
-       "@Sens!D3604"
+       "@Sens!A3986",
+       "@Sens!B3986|sp1",
+       "@Sens!C3986|sp1",
+       "@Sens!D3986"
       ],
       [
-       "@Sens!A3605",
-       "@Sens!B3605|sp1",
-       "@Sens!C3605|sp1",
-       "@Sens!D3605"
+       "@Sens!A3987",
+       "@Sens!B3987|sp1",
+       "@Sens!C3987|sp1",
+       "@Sens!D3987"
       ],
       [
-       "@Sens!A3606",
-       "@Sens!B3606|sp1",
-       "@Sens!C3606|sp1",
-       "@Sens!D3606"
+       "@Sens!A3988",
+       "@Sens!B3988|sp1",
+       "@Sens!C3988|sp1",
+       "@Sens!D3988"
       ],
       [
-       "@Sens!A3607",
-       "@Sens!B3607|sp1",
-       "@Sens!C3607|sp1",
-       "@Sens!D3607"
+       "@Sens!A3989",
+       "@Sens!B3989|sp1",
+       "@Sens!C3989|sp1",
+       "@Sens!D3989"
       ],
       [
-       "@Sens!A3608",
-       "@Sens!B3608|sp1",
-       "@Sens!C3608|sp1",
-       "@Sens!D3608"
+       "@Sens!A3990",
+       "@Sens!B3990|sp1",
+       "@Sens!C3990|sp1",
+       "@Sens!D3990"
       ],
       [
-       "@Sens!A3609",
-       "@Sens!B3609|sp1",
-       "@Sens!C3609|sp1",
-       "@Sens!D3609"
+       "@Sens!A3991",
+       "@Sens!B3991|sp1",
+       "@Sens!C3991|sp1",
+       "@Sens!D3991"
       ],
       [
-       "@Sens!A3610",
-       "@Sens!B3610|sp1",
-       "@Sens!C3610|sp1",
-       "@Sens!D3610"
+       "@Sens!A3992",
+       "@Sens!B3992|sp1",
+       "@Sens!C3992|sp1",
+       "@Sens!D3992"
       ],
       [
-       "@Sens!A3611",
-       "@Sens!B3611|sp1",
-       "@Sens!C3611|sp1",
-       "@Sens!D3611"
+       "@Sens!A3993",
+       "@Sens!B3993|sp1",
+       "@Sens!C3993|sp1",
+       "@Sens!D3993"
       ],
       [
-       "@Sens!A3612",
-       "@Sens!B3612|sp1",
-       "@Sens!C3612|sp1",
-       "@Sens!D3612"
+       "@Sens!A3994",
+       "@Sens!B3994|sp1",
+       "@Sens!C3994|sp1",
+       "@Sens!D3994"
       ],
       [
-       "@Sens!A3613",
-       "@Sens!B3613|sp1",
-       "@Sens!C3613|sp1",
-       "@Sens!D3613"
+       "@Sens!A3995",
+       "@Sens!B3995|sp1",
+       "@Sens!C3995|sp1",
+       "@Sens!D3995"
       ],
       [
-       "@Sens!A3614",
-       "@Sens!B3614|sp1",
-       "@Sens!C3614|sp1",
-       "@Sens!D3614"
+       "@Sens!A3996",
+       "@Sens!B3996|sp1",
+       "@Sens!C3996|sp1",
+       "@Sens!D3996"
       ],
       [
-       "@Sens!A3615",
-       "@Sens!B3615|sp1",
-       "@Sens!C3615|sp1",
-       "@Sens!D3615"
+       "@Sens!A3997",
+       "@Sens!B3997|sp1",
+       "@Sens!C3997|sp1",
+       "@Sens!D3997"
       ],
       [
-       "@Sens!A3616",
-       "@Sens!B3616|sp1",
-       "@Sens!C3616|sp1",
-       "@Sens!D3616"
+       "@Sens!A3998",
+       "@Sens!B3998|sp1",
+       "@Sens!C3998|sp1",
+       "@Sens!D3998"
       ],
       [
-       "@Sens!A3617",
-       "@Sens!B3617|sp1",
-       "@Sens!C3617|sp1",
-       "@Sens!D3617"
+       "@Sens!A3999",
+       "@Sens!B3999|sp1",
+       "@Sens!C3999|sp1",
+       "@Sens!D3999"
       ],
       [
-       "@Sens!A3618",
-       "@Sens!B3618|sp1",
-       "@Sens!C3618|sp1",
-       "@Sens!D3618"
+       "@Sens!A4000",
+       "@Sens!B4000|sp1",
+       "@Sens!C4000|sp1",
+       "@Sens!D4000"
       ],
       [
-       "@Sens!A3619",
-       "@Sens!B3619|sp1",
-       "@Sens!C3619|sp1",
-       "@Sens!D3619"
+       "@Sens!A4001",
+       "@Sens!B4001|sp1",
+       "@Sens!C4001|sp1",
+       "@Sens!D4001"
       ],
       [
-       "@Sens!A3620",
-       "@Sens!B3620|sp1",
-       "@Sens!C3620|sp1",
-       "@Sens!D3620"
+       "@Sens!A4002",
+       "@Sens!B4002|sp1",
+       "@Sens!C4002|sp1",
+       "@Sens!D4002"
       ],
       [
-       "@Sens!A3621",
-       "@Sens!B3621|sp1",
-       "@Sens!C3621|sp1",
-       "@Sens!D3621"
+       "@Sens!A4003",
+       "@Sens!B4003|sp1",
+       "@Sens!C4003|sp1",
+       "@Sens!D4003"
       ],
       [
-       "@Sens!A3622",
-       "@Sens!B3622|sp1",
-       "@Sens!C3622|sp1",
-       "@Sens!D3622"
+       "@Sens!A4004",
+       "@Sens!B4004|sp1",
+       "@Sens!C4004|sp1",
+       "@Sens!D4004"
       ],
       [
-       "@Sens!A3623",
-       "@Sens!B3623|sp1",
-       "@Sens!C3623|sp1",
-       "@Sens!D3623"
+       "@Sens!A4005",
+       "@Sens!B4005|sp1",
+       "@Sens!C4005|sp1",
+       "@Sens!D4005"
+      ],
+      [
+       "@Sens!A4006",
+       "@Sens!B4006|sp1",
+       "@Sens!C4006|sp1",
+       "@Sens!D4006"
+      ],
+      [
+       "@Sens!A4007",
+       "@Sens!B4007|sp1",
+       "@Sens!C4007|sp1",
+       "@Sens!D4007"
+      ],
+      [
+       "@Sens!A4008",
+       "@Sens!B4008|sp1",
+       "@Sens!C4008|sp1",
+       "@Sens!D4008"
+      ],
+      [
+       "@Sens!A4009",
+       "@Sens!B4009|sp1",
+       "@Sens!C4009|sp1",
+       "@Sens!D4009"
       ]
      ]
     },
@@ -1527,6 +1551,46 @@
        "@Sens!J2833|sp1",
        "@Sens!K2833|sp1",
        "@Sens!L2833"
+      ],
+      [
+       "@Sens!A2834",
+       "@Sens!B2834",
+       "@Sens!G2834|n2",
+       "@Sens!H2834|n2",
+       "@Sens!I2834|n2",
+       "@Sens!J2834|sp1",
+       "@Sens!K2834|sp1",
+       "@Sens!L2834"
+      ],
+      [
+       "@Sens!A2835",
+       "@Sens!B2835",
+       "@Sens!G2835|n2",
+       "@Sens!H2835|n2",
+       "@Sens!I2835|n2",
+       "@Sens!J2835|sp1",
+       "@Sens!K2835|sp1",
+       "@Sens!L2835"
+      ],
+      [
+       "@Sens!A2836",
+       "@Sens!B2836",
+       "@Sens!G2836|n2",
+       "@Sens!H2836|n2",
+       "@Sens!I2836|n2",
+       "@Sens!J2836|sp1",
+       "@Sens!K2836|sp1",
+       "@Sens!L2836"
+      ],
+      [
+       "@Sens!A2837",
+       "@Sens!B2837",
+       "@Sens!G2837|n2",
+       "@Sens!H2837|n2",
+       "@Sens!I2837|n2",
+       "@Sens!J2837|sp1",
+       "@Sens!K2837|sp1",
+       "@Sens!L2837"
       ]
      ],
      "collapse": true,
@@ -1535,14 +1599,14 @@
     {
      "type": "note",
      "parts": [
-      "@Sens!A2834"
+      "@Sens!A2838"
      ]
     },
     {
      "type": "tornado",
      "title": "FY2028 EPS 相對基準的變動（情境 A）（變動達兩位數百分比的案例）",
      "sheet": "Sens",
-     "rows": "5,6,7,8,11,12,15,16",
+     "rows": "5,6,11,12",
      "label_col": "A",
      "value_col": "F",
      "fmt": "sp1",
@@ -1553,7 +1617,7 @@
      "type": "tornado",
      "title": "FY2028 EPS 相對基準的變動（情境 A）（未達兩位數百分比的案例）",
      "sheet": "Sens",
-     "rows": "9,10,13,14,17,18,19,20,21,22,23,24,25,26",
+     "rows": "7,8,9,10,13,14,15,16,17,18,19,20,21,22,23,24,25,26",
      "label_col": "A",
      "value_col": "F",
      "fmt": "sp1",
@@ -2673,21 +2737,21 @@
        "@In!C173"
       ],
       [
-       "FY2027 VSMC 毛利率原假設（情境 C；現金毛利率＝本值＋八吋折舊強度）",
+       "@In!B174",
        "@In!D174|p1",
        "@In!E174|p1",
        "@In!F174|p1",
        "@In!C174"
       ],
       [
-       "FY2028 VSMC 毛利率原假設（情境 C；現金毛利率＝本值＋八吋折舊強度）",
+       "@In!B175",
        "@In!D175|p1",
        "@In!E175|p1",
        "@In!F175|p1",
        "@In!C175"
       ],
       [
-       "FY2029 VSMC 毛利率原假設（情境 C；現金毛利率＝本值＋八吋折舊強度）",
+       "@In!B176",
        "@In!D176|p1",
        "@In!E176|p1",
        "@In!F176|p1",
@@ -3180,6 +3244,14 @@
        "@In!G65|tag"
       ],
       [
+       "@In!B68",
+       "@In!D68|p1",
+       "@In!E68|p1",
+       "@In!F68|p1",
+       "@In!C68",
+       "@In!G68|tag"
+      ],
+      [
        "@In!B66",
        "@In!D66|p1",
        "@In!E66|p1",
@@ -3365,14 +3437,6 @@
        "@In!F53|n1",
        "@In!C53",
        "@In!G53|tag"
-      ],
-      [
-       "@In!B68",
-       "@In!D68|p1",
-       "@In!E68|p1",
-       "@In!F68|p1",
-       "@In!C68",
-       "@In!G68|tag"
       ],
       [
        "@In!B69",

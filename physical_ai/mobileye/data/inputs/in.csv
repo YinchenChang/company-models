@@ -81,8 +81,12 @@ wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Mobileye 對同業的 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入；Sens 另列「改用現行相對倍數」,
-cmp_sbc,0,x,Assumed,,1,同業前瞻 P/E 為賣方 non-GAAP 口徑（多數不含股票報酬）,,Comparable 的 EPS 是否扣股票報酬（0＝調整後 EPS，同業倍數口徑；1＝扣稅後股票報酬）,Mobileye 股票報酬占營收約 17%，高於多數同業（同業比率未取得）；高案只作 Sens,
-pe_med,"=MEDIAN(pe_qcom,pe_hsai,pe_amba,pe_denso)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；Ambarella 為離群值（中位數不受影響）,,同業前瞻 P/E 中位數（4 家）,,
+cmp_sbc,1,x,Assumed,0,,DCF 標準規格：股票報酬是真成本，不加回。兩種方法用同一口徑：本公司 EPS 扣稅後股票報酬，同業倍數也換成扣股票報酬後的倍數（pe_med_x）,,Comparable 的口徑（1＝本公司與同業都扣股票報酬；0＝兩邊都用調整後 EPS，不扣）,v0.1 基準為 0（不扣），與 DCF 口徑相反，是兩法方向相反的主因；0 保留為 Sens 低案,
+pe_med,"=MEDIAN(pe_qcom,pe_hsai,pe_amba,pe_denso)",x,Derived,,,只在 cmp_sbc＝0（不扣股票報酬）時使用；少於 8 家，不做迴歸（第 10 節第 7 條）,,同業前瞻 P/E 中位數（4 家）,,
 pe_self,=15.77*px/6.66,x,Derived,,,stockanalysis.com（資料商） MBLY 統計頁（2026-10-26 收盤、10-27 更新）https://stockanalysis.com/stocks/mbly/statistics/：Forward PE 15.77 於收盤 6.66（Interested-party）× 2026-11-20 收盤 ÷ 6.66（分母 EPS 不變）,,Mobileye 現行前瞻 P/E（換算至 2026-11-20；只作對照，不進模型）,隱含 NTM 調整後 EPS ＝ 6.66 ÷ 15.77（第 3 季財報前）,source
+sb_qcom,=3.452*(1-0.13)/11.311,%,Derived,0.22,0.31,qualcomm/ 個股模型 Hist 頁（FY2026 10-K）：股票薪酬 34.52 億美元、non-GAAP 淨利 113.11 億美元、non-GAAP 稅率 13%,,Qualcomm 稅後股票報酬 ÷ non-GAAP 淨利（FY2026）,低／高 ±5 個百分點（Assumed）,
+sb_hsai,0.2,%,Assumed,0.1,0.3,本輪未取得公司揭露值,,禾賽稅後股票報酬 ÷ non-GAAP 淨利,以 Qualcomm 約 27% 的略低值設定；中位數落在 Qualcomm 或禾賽，區間列 Sens,
+sb_denso,0.0,%,Assumed,,,日本公司，IFRS 淨利已含股份報酬費用，不需調整,,DENSO 股票報酬 ÷ 淨利,,
+pe_med_x,"=MEDIAN(pe_qcom/(1-sb_qcom),pe_hsai/(1-sb_hsai),pe_denso/(1-sb_denso))",x,Derived,=pe_denso/(1-sb_denso),=pe_hsai/(1-sb_hsai),各家前瞻 P/E ÷（1 − 稅後股票報酬占 non-GAAP 淨利比）,,同業前瞻 P/E 中位數（扣股票報酬口徑，3 家；進 Comparable）,Ambarella 扣股票報酬後虧損（GAAP 淨損），倍數無意義、不列；低＝DENSO、高＝禾賽,
 cons_tp,11.11,US$,Interested-party,,,stockanalysis.com（資料商） MBLY 統計頁（2026-10-26 收盤、10-27 更新）https://stockanalysis.com/stocks/mbly/statistics/：24 位分析師平均 11.11、評等 Buy（第 3 季財報前，只作歷史對照）,,賣方平均目標價（只作對照，不進模型）,,source
 pipe,24500,US$M,Interested-party,,,Mobileye 8-K 附件 99.1 第 4 季及 2025 全年財報新聞稿（2026-01-22）https://www.sec.gov/Archives/edgar/data/1910139/000110465926005578/tm263599d1_ex99-1.htm：8-year future expected automotive revenue pipeline 245 億美元,,公司 8 年預期車用營收管線（2025 年底；只作對照，不進模型）,年均約 30.6 億美元（Derived）,source

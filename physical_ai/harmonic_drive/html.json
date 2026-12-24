@@ -20,19 +20,19 @@
   }
  ],
  "hero": {
-  "rec": "@Val!B35",
+  "rec": "@Val!B36",
   "tiles": [
    [
-    "@Val!A28",
-    "@Val!B28|n0",
+    "@Val!A29",
+    "@Val!B29|n0",
     [
      "上檔空間 ",
-     "@Val!B30|sp1"
+     "@Val!B31|sp1"
     ]
    ],
    [
-    "@Val!A26",
-    "@Val!B26|n0",
+    "@Val!A27",
+    "@Val!B27|n0",
     ""
    ],
    [
@@ -43,19 +43,19 @@
   ],
   "note": [
    "加權目標價相對現價 ",
-   "@Val!B30|sp1",
+   "@Val!B31|sp1",
    "，估值評等",
-   "@Val!B31",
+   "@Val!B32",
    "；現價對 FY2026 指引 EPS 的倍數是核心同業中位數的 ",
-   "@Val!B45|n1",
+   "@Val!B46|n1",
    " 倍。其他輸入不變時，情境 B 的 CY2032 全球人形出貨須達 ",
-   "@Recon!B15|n0",
+   "@Recon!B22|n0",
    " 千台（基準 ",
    "@In!E63|n0",
    " 千台）目標價才等於現價。收支關卡（情境 B，FY2026–FY2030 自由現金流扣股利）",
-   "@Val!B33|n1",
+   "@Val!B34|n1",
    " 十億日圓，",
-   "@Val!B34",
+   "@Val!B35",
    "。"
   ]
  },
@@ -83,11 +83,11 @@
         },
         {
          "name": "評等升一級所需",
-         "v": "@Recon!B16"
+         "v": "@Recon!B23"
         },
         {
          "name": "支持現價所需",
-         "v": "@Recon!B15"
+         "v": "@Recon!B22"
         }
        ]
       },
@@ -106,7 +106,7 @@
         },
         {
          "name": "支持現價所需",
-         "v": "@Recon!B17"
+         "v": "@Recon!B24"
         }
        ]
       }
@@ -161,29 +161,29 @@
      "fmt": "n0",
      "items": [
       {
-       "label": "@Val!A25",
-       "value": "@Val!B25",
+       "label": "@Val!A26",
+       "value": "@Val!B26",
        "series": 1
       },
       {
-       "label": "@Val!A26",
-       "value": "@Val!B26",
+       "label": "@Val!A27",
+       "value": "@Val!B27",
        "series": 2
       },
       {
-       "label": "@Val!A28",
-       "value": "@Val!B28",
+       "label": "@Val!A29",
+       "value": "@Val!B29",
        "series": 0
       },
       {
        "label": "市場共識目標價（賣方平均，見對帳章）",
-       "value": "@Recon!C12",
+       "value": "@Recon!C19",
        "series": 1
       }
      ],
      "ref": {
-      "label": "@Val!A29",
-      "value": "@Val!B29"
+      "label": "@Val!A30",
+      "value": "@Val!B30"
      }
     },
     {
@@ -201,11 +201,6 @@
       "說明"
      ],
      "rows": [
-      [
-       "@Val!A25",
-       "@Val!B25|n0",
-       "@Val!E25"
-      ],
       [
        "@Val!A26",
        "@Val!B26|n0",
@@ -228,27 +223,27 @@
       ],
       [
        "@Val!A30",
-       "@Val!B30|sp1",
+       "@Val!B30|n0",
        "@Val!E30"
       ],
       [
        "@Val!A31",
-       "@Val!B31",
+       "@Val!B31|sp1",
        "@Val!E31"
       ],
       [
-       "@Val!A35",
-       "@Val!B35",
-       "@Val!E35"
+       "@Val!A32",
+       "@Val!B32",
+       "@Val!E32"
       ],
       [
        "@Val!A36",
-       "@Val!B36|p1",
+       "@Val!B36",
        "@Val!E36"
       ],
       [
        "@Val!A37",
-       "@Val!B37|n0",
+       "@Val!B37|p1",
        "@Val!E37"
       ],
       [
@@ -257,8 +252,13 @@
        "@Val!E38"
       ],
       [
-       "@Recon!A12",
-       "@Recon!C12|n0",
+       "@Val!A39",
+       "@Val!B39|n0",
+       "@Val!E39"
+      ],
+      [
+       "@Recon!A19",
+       "@Recon!C19|n0",
        "來源與區間見對帳頁（只作對照，不進模型）"
       ]
      ]
@@ -275,11 +275,11 @@
      ],
      "rows": [
       [
-       "@Val!A32",
-       "@Val!B32|n1",
-       "@Val!C32|n1",
-       "@Val!D32|n1",
-       "@Val!E32"
+       "@Val!A33",
+       "@Val!B33|n1",
+       "@Val!C33|n1",
+       "@Val!D33|n1",
+       "@Val!E33"
       ]
      ]
     },
@@ -379,7 +379,7 @@
     },
     {
      "type": "table",
-     "caption": "Comparable（同業前瞻 P/E × 模型 FY2027 EPS）與情境加權",
+     "caption": "Comparable（同業前瞻 P/E × 模型目標時點之後一年的 EPS）與情境加權",
      "head": [
       "項目",
       "情境 A",
@@ -395,9 +395,9 @@
       ],
       [
        "@Val!A19",
-       "@Val!B19|n0",
-       "@Val!C19|n0",
-       "@Val!D19|n0"
+       "@Val!B19|n1",
+       "@Val!C19|n1",
+       "@Val!D19|n1"
       ],
       [
        "@Val!A20",
@@ -413,9 +413,15 @@
       ],
       [
        "@Val!A22",
-       "@Val!B22|p0",
-       "@Val!C22|p0",
-       "@Val!D22|p0"
+       "@Val!B22|n0",
+       "@Val!C22|n0",
+       "@Val!D22|n0"
+      ],
+      [
+       "@Val!A23",
+       "@Val!B23|p0",
+       "@Val!C23|p0",
+       "@Val!D23|p0"
       ]
      ]
     },
@@ -429,11 +435,6 @@
      ],
      "rows": [
       [
-       "@Val!A41",
-       "@Val!B41|sp1",
-       "@Val!E41"
-      ],
-      [
        "@Val!A42",
        "@Val!B42|sp1",
        "@Val!E42"
@@ -444,9 +445,9 @@
        "@Val!E43"
       ],
       [
-       "@Val!A45",
-       "@Val!B45|n2",
-       "@Val!E45"
+       "@Val!A44",
+       "@Val!B44|sp1",
+       "@Val!E44"
       ],
       [
        "@Val!A46",
@@ -457,6 +458,11 @@
        "@Val!A47",
        "@Val!B47|n2",
        "@Val!E47"
+      ],
+      [
+       "@Val!A48",
+       "@Val!B48|n2",
+       "@Val!E48"
       ]
      ]
     },
@@ -554,16 +560,16 @@
      ],
      "rows": [
       [
-       "@Val!A50",
-       "@Val!B50|n2"
-      ],
-      [
-       "@Val!A51",
-       "@Val!B51|n2"
-      ],
-      [
        "@Val!A52",
-       "@Val!B52"
+       "@Val!B52|n2"
+      ],
+      [
+       "@Val!A53",
+       "@Val!B53|n2"
+      ],
+      [
+       "@Val!A54",
+       "@Val!B54"
       ]
      ]
     }
@@ -580,7 +586,7 @@
      "value_col": "F",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取敏感度低值，變動達兩位數百分比的案例",
-     "rows": "14,16,18,20,30,32,38,41"
+     "rows": "14,16,18,20,30,38"
     },
     {
      "type": "tornado",
@@ -589,7 +595,7 @@
      "value_col": "F",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取敏感度高值，變動達兩位數百分比的案例",
-     "rows": "15,17,21,31,40,42"
+     "rows": "15,17,21,31,39,40"
     },
     {
      "type": "note",
@@ -613,7 +619,7 @@
      "value_col": "F",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取敏感度低值，其餘案例",
-     "rows": "8,10,12,22,24,26,28,34",
+     "rows": "8,10,12,22,24,26,28,32,34,41",
      "collapse": true,
      "summary": "展開：輸入取敏感度低值，變動未達兩位數百分比的案例"
     },
@@ -624,7 +630,7 @@
      "value_col": "F",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取敏感度高值，其餘案例",
-     "rows": "9,11,13,19,23,25,27,29,33,35,36,37,39",
+     "rows": "9,11,13,19,23,25,27,29,33,35,36,37,42",
      "collapse": true,
      "summary": "展開：輸入取敏感度高值，變動未達兩位數百分比的案例"
     },
@@ -692,7 +698,7 @@
     {
      "type": "note",
      "parts": [
-      "@Recon!A14"
+      "@Recon!A21"
      ]
     },
     {
@@ -705,19 +711,19 @@
      ],
      "rows": [
       [
-       "@Recon!A15",
-       "@Recon!B15|n0",
-       "@Recon!E15"
+       "@Recon!A22",
+       "@Recon!B22|n0",
+       "@Recon!E22"
       ],
       [
-       "@Recon!A16",
-       "@Recon!B16|n0",
-       "@Recon!E16"
+       "@Recon!A23",
+       "@Recon!B23|n0",
+       "@Recon!E23"
       ],
       [
-       "@Recon!A17",
-       "@Recon!B17|p1",
-       "@Recon!E17"
+       "@Recon!A24",
+       "@Recon!B24|p1",
+       "@Recon!E24"
       ]
      ]
     },
@@ -738,16 +744,16 @@
        "@Comp!F12|n2"
       ],
       [
-       "@Val!A45",
-       "@Val!B45|n2"
-      ],
-      [
        "@Val!A46",
        "@Val!B46|n2"
       ],
       [
        "@Val!A47",
        "@Val!B47|n2"
+      ],
+      [
+       "@Val!A48",
+       "@Val!B48|n2"
       ]
      ]
     }
@@ -2038,9 +2044,58 @@
       ],
       [
        "@Recon!A12",
-       "@Recon!B12|n0",
-       "@Recon!C12|n0",
-       "@Recon!D12|n0",
+       "@Recon!B12|n2",
+       "@Recon!C12|n2",
+       "@Recon!D12|n2",
+       "@Recon!E12"
+      ],
+      [
+       "@Recon!A13",
+       "@Recon!B13|n2",
+       "@Recon!C13|n2",
+       "@Recon!D13|n2",
+       "@Recon!E13"
+      ],
+      [
+       "@Recon!A14",
+       "@Recon!B14|n2",
+       "@Recon!C14|n2",
+       "@Recon!D14|n2",
+       "@Recon!E14"
+      ],
+      [
+       "@Recon!A15",
+       "@Recon!B15|n2",
+       "@Recon!C15|n2",
+       "@Recon!D15|n2",
+       "@Recon!E15"
+      ],
+      [
+       "@Recon!A16",
+       "@Recon!B16|n2",
+       "@Recon!C16|n2",
+       "@Recon!D16|n2",
+       "@Recon!E16"
+      ],
+      [
+       "@Recon!A17",
+       "@Recon!B17|n2",
+       "@Recon!C17|n2",
+       "@Recon!D17|n2",
+       "@Recon!E17"
+      ],
+      [
+       "@Recon!A18",
+       "@Recon!B18|n2",
+       "@Recon!C18|n2",
+       "@Recon!D18|n2",
+       "@Recon!E18"
+      ],
+      [
+       "@Recon!A19",
+       "@Recon!B19|n0",
+       "@Recon!C19|n0",
+       "@Recon!D19|n0",
        "TipRanks 賣方平均（近三個月）；只作對照，不進模型；網址見 xlsx 對帳頁"
       ]
      ]
@@ -2055,24 +2110,24 @@
      ],
      "rows": [
       [
-       "@Recon!A20",
-       "@Recon!B20|n2",
-       "@Recon!E20"
+       "@Recon!A27",
+       "@Recon!B27|n2",
+       "@Recon!E27"
       ],
       [
-       "@Recon!A21",
-       "@Recon!B21|n2",
+       "@Recon!A28",
+       "@Recon!B28|n2",
        "公司下半年匯率假設（業績予想修正公告，網址見 xlsx 對帳頁）"
       ],
       [
-       "@Recon!A22",
-       "@Recon!B22|p1",
-       "@Recon!E22"
+       "@Recon!A29",
+       "@Recon!B29|p1",
+       "@Recon!E29"
       ],
       [
-       "@Recon!A23",
-       "@Recon!B23|n1",
-       "@Recon!E23"
+       "@Recon!A30",
+       "@Recon!B30|n1",
+       "@Recon!E30"
       ]
      ]
     },

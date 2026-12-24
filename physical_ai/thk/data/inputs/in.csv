@@ -49,6 +49,6 @@ dps_tgt,=2*dps_q4,¥,Assumed,,,FY2026 期末 99（2027-03 支付）＋FY2027 中
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 THK 對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
-pe_med,"=MEDIAN(pe_nsk,pe_iko,pe_cdg,pe_hiwin,pe_fanuc,pe_yask,pe_nab,pe_smc)",x,Derived,13.77,21.85,8 家中位數；不含哈默納科 84.44 倍（人形溢價離群，physical_ai/hiwin/dist/20261123_上銀個股模型_v0.1.1.xlsx Comps!F14）,,同業前瞻 P/E 中位數（8 家；進 Comparable）,低＝Nabtesco 換算值 13.77（Analogy：已反映 11 月回落的同業）；高＝線性傳動 4 家中位數 21.85（Derived）；少於約 8 家不做迴歸,source
+pe_med,"=MEDIAN(pe_nsk,pe_iko,pe_cdg,pe_hiwin,pe_fanuc,pe_yask,pe_nab,pe_smc)",x,Derived,13.15,25.28,8 家中位數；不含哈默納科 84.44 倍（人形溢價離群，physical_ai/hiwin/dist/20261123_上銀個股模型_v0.1.1.xlsx Comps!F14）,,同業前瞻 P/E 中位數（8 家；進 Comparable）,低＝NSK 13.15 倍（業務最接近的大型同業，12 月 23 日收盤口徑）；高＝Fanuc 25.28 倍；線性傳動 4 家（NSK、IKO、直得、上銀）分布 10–52 倍，太分散，不單獨採用；少於約 8 家不做迴歸,source
 pe_self,10.6781,x,Derived,,,"physical_ai/hiwin/dist/20261123_上銀個股模型_v0.1.1.xlsx Comps!F5：資料商 2026-10-19 頁面 15.37 × 4,249 ÷ 6,116（分母 EPS 不變）",,THK 現行前瞻 P/E（換算至 2026-11-20）,只作對照，不進模型,source
 cons_tp,8251.67,¥,Interested-party,,,"stockanalysis.com THK statistics（資料商；頁面 2026-10-19）https://stockanalysis.com/quote/tyo/6481/statistics：平均 8,251.67、評等 Buy",,賣方平均目標價（12 位；資料商 2026-10-19 頁面，第 3 季決算前）,只作對照，不進模型,source

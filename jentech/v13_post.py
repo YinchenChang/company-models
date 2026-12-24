@@ -132,7 +132,7 @@ def c0_actuals(wb, G):
     R["j_lc"] = S.row("液冷冷板元件：判定", "無可比實績", "無可比實績", "", "缺液冷營收揭露；CY2026 層級值為 0（新產品）；不計入對帳中", fmt="General")
     S.skip()
     S.bold("參考：本模型 FY2026 營收錨點對月營收實績（模型對實績，不是層級對帳；不計入 C0）")
-    R["anc"] = S.row("FY2026 營收錨點（Q 頁）", f"=Q!F{lab(Q, '營收')}", None, "NT$B", "Derived／Interested-party：1–3Q26 財報實績＋4Q 假設（季增 10%）", fmt="#,##0.0")
+    R["anc"] = S.row("FY2026 營收錨點（Q 頁）", f"=Q!F{lab(Q, '營收')}", None, "NT$B", "Derived／Interested-party：1–3Q26 財報實績＋4Q 依 10、11 月月營收推估（季增 5.5%）", fmt="#,##0.0")
     R["imp"] = S.row("錨點隱含 11–12 月月均營收（錨點 − 1～10 月累計）÷ 2", f"=(B{R['anc']}-B{R['cum10']})/2", None, "NT$B", "Derived", fmt="#,##0.00")
     R["impg"] = S.row("隱含月均 ÷ 10 月實績 − 1", f"=B{R['imp']}/B{R['oct']}-1", None, "%", "Derived：正值＝錨點假設 11–12 月高於 10 月水準", fmt="+0.0%;-0.0%")
     S.skip()

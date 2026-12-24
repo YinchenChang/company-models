@@ -59,8 +59,8 @@ VR["pe2"] = find(V, "貿聯現行前瞻 P/E", exact=False)
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
-DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（新台幣百萬元）", dd="負債 D（有息負債含租賃；推算）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(上限, 無風險利率)＋加減", ronic="RONIC",
-                                       nc="淨現金（負值＝淨負債；推算至 2026-09-30）").items()}
+DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（新台幣百萬元）", dd="負債 D（有息負債含租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(上限, 無風險利率)＋加減", ronic="RONIC",
+                                       nc="淨現金（負值＝淨負債；2026-09-30）").items()}
 DT = dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）", stub="＋Stub 期 FCFF（FY2026 FCFF × Stub 比例）")
 DBR = {k: find(D, t, DB) for k, t in DT.items()}
@@ -122,7 +122,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A9"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
-        ["估值：上檔空間 ", vv("up", "B", "sp1"), "（DCF 貢獻 ", vv("a1", "B", "sp1"), "、Comparable 貢獻 ", vv("a2", "B", "sp1"), "），投資建議", vv("rec"), "；距評等邊界只有 ", vv("dist", "B", "n1"),
+        ["估值：上檔空間 ", vv("up", "B", "sp1"), "（DCF 貢獻 ", vv("a1", "B", "sp1"), "、Comparable 貢獻 ", vv("a2", "B", "sp1"), "），投資建議", vv("rec"), "；距評等邊界 ", vv("dist", "B", "n1"),
          " 個百分點。"], 
         ["本益比：現價是模型 FY2026 每股盈餘的 ", vv("pe0", "B", "x1"), "、FY2027 的 ", vv("pe1", "B", "x1"), "，是賣方 FY2027 預估平均的 ", vv("pec", "B", "x1"), "；同業前瞻本益比中位數 ", iv("pe_med", "n1"), " 倍。"],
         ["財報：最近一季營收 ", f"@Q!E{QR['rev']}|n0", " 百萬元、毛利率 ", f"@Q!E{QR['gm']}|p1", "、每股盈餘 ", f"@Q!E{QR['eps']}|n2", " 元；高效能運算占營收 ", f"@Q!E{QR['hpc']}|p0", "，汽車占 ", f"@Q!E{QR['auto']}|p0", "。"],
@@ -142,14 +142,14 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("px", "n0"), ("up", "sp1"), ("rt", ""), ("vg", "n0"), ("gj", ""), ("rec", ""), ("dist", "n1"))]},
-    {"type": "note", "parts": ["@README!A9", "。同業倍數各頁資料日不同，只有立訊換算到股價基準日，其餘報價日未取得。"]},
+    {"type": "note", "parts": ["@README!A9", "。同業股價為同一收盤日，共識每股盈餘停在各家頁面日。"]},
     {"type": "h3", "text": "DCF 折現率"},
     {"type": "kv", "items": [[f"@DCF!A{DK['ke']}", f"@DCF!B{DK['ke']}|p2"], [f"@DCF!A{DK['kd']}", f"@DCF!B{DK['kd']}|p2"], [f"@DCF!A{DK['wacc']}", f"@DCF!B{DK['wacc']}|p2"],
                              [f"@DCF!A{DK['ronic']}", f"@DCF!B{DK['ronic']}|p2"], [f"@DCF!A{DK['g']}", f"@DCF!B{DK['g']}|p2"]]},
     {"type": "table", "caption": "DCF 彙總（新台幣百萬元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("pvtv", "n0"), ("ev", "n0"), ("tvsh", "p1"))]},
-    {"type": "table", "collapse": True, "summary": "展開：折現率組成、淨負債與股數（淨負債與股數為推算）", "head": ["項目", "數值"],
-     "rows": [[il(k), iv(k, f)] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("kd", "p1"), ("sh_v", "n2"), ("nd_v", "n0"), ("debt_w", "n0"), ("gdr_sh", "n2"), ("gdr_px", "n0"), ("fcf_q3", "n0"))]
+    {"type": "table", "collapse": True, "summary": "展開：折現率組成、淨負債與股數（第三季底資產負債表）", "head": ["項目", "數值"],
+     "rows": [[il(k), iv(k, f)] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("kd", "p1"), ("sh_v", "n2"), ("nd_v", "n0"), ("debt_w", "n0"))]
              + [[f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0"], [f"@DCF!A{DBR['stub']}", f"@DCF!B{DBR['stub']}|n0"]]},
     {"type": "table", "caption": "上檔歸因、倍數與實體 AI 比重", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe0", "x1"), ("pe1", "x1"), ("pec", "x1"), ("pe2", "n2"), ("wk", ""),
@@ -216,10 +216,10 @@ drivers = {"id": "drivers", "title": "驅動因子：四個事業群、Interplex
                              ("nitg_mid_B", "p0"), ("nitg_lt_B", "p0"), ("hshr_B", "p0"), ("hval", "n0"))),
     {"type": "h3", "text": "三、利潤結構與全公司（現金流、資產負債、折現）"},
     ptab("有敏感度區間的參數", (("gm_fy27_B", "p1"), ("gm_lt_B", "p1"), ("gm_adj", "p1"), ("opx_r", "p1"), ("nonop_x", "n0"), ("tax_w", "p1"), ("da_est", "n0"), ("cx_est", "n0"), ("fc_da", "p1"), ("fc_cx", "p1"),
-                             ("fc_cx_lt", "p1"), ("fc_wc", "p0"), ("earn_k", "n2"), ("gdr_sh", "n2"), ("gdr_px", "n0"), ("fcf_q3", "n0"), ("cb_conv", "n0"), ("beta", "n3"), ("erp", "p1"), ("kd", "p1"),
+                             ("fc_cx_lt", "p1"), ("fc_wc", "p0"), ("earn_k", "n2"), ("cb_conv", "n0"), ("beta", "n3"), ("erp", "p1"), ("kd", "p1"),
                              ("g_adj", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
-    {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、併購對價、推算的淨負債與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["oct_rev", "ipx_oct", "ipx_est", "acq_usd", "earn_usd", "cash_base", "debt_base", "sh_base", "div_q3", "cb_amt", "cb_sh", "nd_v", "debt_w", "sh_v", "payout"]]}]}
+    {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、併購對價、淨負債與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["oct_rev", "nov_rev", "ipx_oct", "ipx_est", "acq_usd", "earn_usd", "cash_base", "debt_base", "sh_base", "mi_v", "inv_v", "cb_amt", "cb_sh", "nd_v", "debt_w", "sh_v", "payout"]]}]}
 
 RE = wb["對帳"]
 RC_END = find(RC, "人形機器人線束營收 FY2030", exact=False)

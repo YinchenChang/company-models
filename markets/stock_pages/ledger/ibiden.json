@@ -3,28 +3,28 @@
   "page": "Ibiden",
   "fig": "橫幅",
   "label": "現價",
-  "value": 6027.0,
+  "value": 5533.0,
   "source": "In!E92"
  },
  {
   "page": "Ibiden",
   "fig": "橫幅",
   "label": "現價標籤",
-  "value": "股價（2026-12-18 收盤，分割後）",
+  "value": "股價（2026-12-23 收盤，分割後）",
   "source": "In!B92"
  },
  {
   "page": "Ibiden",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 2908.21715334099,
+  "value": 2528.54998635791,
   "source": "Val!B96"
  },
  {
   "page": "Ibiden",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.517468532712629,
+  "value": -0.54300560521274,
   "source": "Val!B99"
  },
  {
@@ -38,21 +38,21 @@
   "page": "Ibiden",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 1404.85403103973,
+  "value": 1941.23732569431,
   "source": "Val!B81"
  },
  {
   "page": "Ibiden",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 4411.58027564225,
+  "value": 3115.86264702151,
   "source": "Val!B130"
  },
  {
   "page": "Ibiden",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 3405.12641213002,
+  "value": 2405.01261067899,
   "source": "Val!B92"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Ibiden",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 2195.1081853549,
+  "value": 3033.86093864859,
   "source": "Val!B78"
  },
  {
   "page": "Ibiden",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 1083.55411634876,
+  "value": 1488.96541958066,
   "source": "Val!C78"
  },
  {
   "page": "Ibiden",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 1022.72258629437,
+  "value": 1432.98167154704,
   "source": "Val!D78"
  },
  {
   "page": "Ibiden",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.108774593247176,
+  "value": 0.108648512367474,
   "source": "Val!B67"
  },
  {
@@ -143,35 +143,35 @@
   "page": "Ibiden",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 18.634914893617,
+  "value": 10.6649578666474,
   "source": "Val!B90"
  },
  {
   "page": "Ibiden",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 182.728304989274,
+  "value": 225.506058322106,
   "source": "Val!B91"
  },
  {
   "page": "Ibiden",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 2591.81293147639,
+  "value": 2246.97025101332,
   "source": "Coord!C11"
  },
  {
   "page": "Ibiden",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.108796628718426,
+  "value": -0.111360161698909,
   "source": "Coord!D11"
  },
  {
   "page": "Ibiden",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.56996632960405,
+  "value": -0.593896574911745,
   "source": "Coord!C14"
  },
  {
@@ -199,7 +199,7 @@
   "page": "Ibiden",
   "fig": "橫幅",
   "label": "升一級（到放空）的目標價邊界",
-  "value": 3013.5,
+  "value": 2766.5,
   "source": "本頁計算：In!E92 × 0.5"
  },
  {
@@ -213,21 +213,21 @@
   "page": "Ibiden",
   "fig": "表1",
   "label": "AI 伺服器載板（情境 B） FY2027",
-  "value": 313.35232280625,
+  "value": 344.687555086875,
   "source": "PL!E18"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "AI 伺服器載板（情境 B） FY2028",
-  "value": 295.28485725955,
+  "value": 326.367473813187,
   "source": "PL!F18"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "AI 伺服器載板（情境 B） FY2029",
-  "value": 307.242397394284,
+  "value": 341.380441549204,
   "source": "PL!G18"
  },
  {
@@ -248,21 +248,21 @@
   "page": "Ibiden",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 634.40732280625,
+  "value": 665.742555086875,
   "source": "PL!E16"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 626.31800725955,
+  "value": 657.400623813187,
   "source": "PL!F16"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 648.696366894284,
+  "value": 682.834411049204,
   "source": "PL!G16"
  },
  {
@@ -283,21 +283,21 @@
   "page": "Ibiden",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "PL!E23"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 165.440435348671,
+  "value": 204.16448724759,
   "source": "PL!F23"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 158.878615276346,
+  "value": 201.133005583315,
   "source": "PL!G23"
  },
  {
@@ -318,21 +318,21 @@
   "page": "Ibiden",
   "fig": "表1",
   "label": "營業利益率（情境 B） FY2027",
-  "value": 0.247198469247623,
+  "value": 0.282631401463076,
   "source": "PL!E21"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "營業利益率（情境 B） FY2028",
-  "value": 0.22629015502442,
+  "value": 0.262871998065056,
   "source": "PL!F21"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "營業利益率（情境 B） FY2029",
-  "value": 0.209818063490301,
+  "value": 0.249322905956485,
   "source": "PL!G21"
  },
  {
@@ -346,259 +346,259 @@
   "page": "Ibiden",
   "fig": "表1",
   "label": "AI 伺服器載板 ÷ 營收 FY2027（基準）",
-  "value": 0.493929233698251,
+  "value": 0.5177490194267296,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "AI 伺服器載板 ÷ 營收 FY2028（基準）",
-  "value": 0.47146154802664353,
+  "value": 0.4964514209313111,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "AI 伺服器載板 ÷ 營收 FY2029（基準）",
-  "value": 0.4736305197225721,
+  "value": 0.4999461597500022,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "AI 伺服器載板營收 FY2028 ÷ FY2026 − 1（基準）",
-  "value": 0.16483178406134114,
+  "value": 0.2874456560677989,
   "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "現價 ÷ FY2027 每股盈餘（基準）",
-  "value": 32.92350936328487,
+  "value": 24.890187913917874,
   "source": "本頁計算：In!E92 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Ibiden",
   "fig": "表1",
   "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
-  "value": 0.05262095405402434,
+  "value": 0.2990041817623592,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：短缺溢價路徑（低案）（相對基準）",
-  "value": -0.252046861965054,
+  "value": -0.356412131410119,
   "source": "Sens!B593"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：短缺溢價路徑（低案） 的目標價",
-  "value": 2175.2101459284513,
+  "value": 1627.3440963430598,
   "source": "本頁計算：Val!B96 ×（1 ＋ Sens!B593）"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：Ibiden 份額相對值（低案）（相對基準）",
-  "value": -0.114136917142322,
+  "value": -0.135421505941153,
   "source": "Sens!B594"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：Ibiden 份額相對值（低案） 的目標價",
-  "value": 2576.28221307823,
+  "value": 2186.1299393578397,
   "source": "本頁計算：Val!B96 ×（1 ＋ Sens!B594）"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：短缺溢價路徑（高案）（相對基準）",
-  "value": 0.212469947806752,
+  "value": 0.164162673591692,
   "source": "Sens!C593"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：短缺溢價路徑（高案） 的目標價",
-  "value": 3526.125900122051,
+  "value": 2943.6435124286604,
   "source": "本頁計算：Val!B96 ×（1 ＋ Sens!C593）"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：Ibiden 份額相對值（高案）（相對基準）",
-  "value": 0.0962991525733818,
+  "value": 0.125895355313012,
   "source": "Sens!C594"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：Ibiden 份額相對值（高案） 的目標價",
-  "value": 3188.2760007071,
+  "value": 2846.8826853171504,
   "source": "本頁計算：Val!B96 ×（1 ＋ Sens!C594）"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 3009.36498292865,
+  "value": 2659.90528207038,
   "source": "Sens!C532"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 2825.4652807112,
+  "value": 2420.84292883685,
   "source": "Sens!E532"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "改用美元利率折現的目標價",
-  "value": 2763.14838081703,
+  "value": 2341.22100843372,
   "source": "Sens!C541"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 2404.990221584875,
+  "value": 2173.1249681866498,
   "source": "本頁計算：In!E104 × Val!B81 ＋（1 − 權重）× Val!B92"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.5174685327126282,
+  "value": -0.5430056052127399,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.56996632960405,
+  "value": -0.593896574911744,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：短缺溢價路徑（低案） 上檔",
-  "value": -0.6390890748418033,
+  "value": -0.7058839515013446,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：Ibiden 份額相對值（低案） 上檔",
-  "value": -0.57254318681297,
+  "value": -0.6048924743614965,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：短缺溢價路徑（高案） 上檔",
-  "value": -0.4149450970429648,
+  "value": -0.46798418354804616,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "營運單項：Ibiden 份額相對值（高案） 上檔",
-  "value": -0.47100116132286374,
+  "value": -0.485472133504943,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.5006860821422515,
+  "value": -0.5192652662081366,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.5311987256161937,
+  "value": -0.5624719087589283,
   "source": "本頁計算：目標價 ÷ In!E92 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 4.274904295134078,
+  "value": 4.916790281811828,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 1057.15100430583,
+  "value": 1483.04831543161,
   "source": "Val!B72"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 492.2996404513,
+  "value": 698.153952602081,
   "source": "Val!C72"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 461.387268597625,
+  "value": 669.711039991289,
   "source": "Val!D72"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.855110692637737,
+  "value": 0.793884042572412,
   "source": "Val!B79"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.929674081209766,
+  "value": 0.823857071633307,
   "source": "Val!C79"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.965047334034433,
+  "value": 0.84297341686649,
   "source": "Val!D79"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.6357875916119297,
+  "value": -0.45167884716273454,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.8202166722500813,
+  "value": -0.7308936527054655,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.8303098413316128,
+  "value": -0.741011807058189,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.7669065818749411,
+  "value": -0.6491528419131918,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -612,7 +612,7 @@
   "page": "Ibiden",
   "fig": "表3",
   "label": "同業前瞻本益比 85",
-  "value": 24.67167597765363,
+  "value": 12.3267706409689,
   "source": "Val!C85"
  },
  {
@@ -626,7 +626,7 @@
   "page": "Ibiden",
   "fig": "表3",
   "label": "同業前瞻本益比 86",
-  "value": 16.21780604133545,
+  "value": 8.477643786553886,
   "source": "Val!C86"
  },
  {
@@ -640,7 +640,7 @@
   "page": "Ibiden",
   "fig": "表3",
   "label": "同業前瞻本益比 87",
-  "value": 18.63491489361702,
+  "value": 10.66495786664741,
   "source": "Val!C87"
  },
  {
@@ -654,7 +654,7 @@
   "page": "Ibiden",
   "fig": "表3",
   "label": "同業前瞻本益比 88",
-  "value": 29.84015503875969,
+  "value": 21.68653508108224,
   "source": "Val!C88"
  },
  {
@@ -668,14 +668,14 @@
   "page": "Ibiden",
   "fig": "表3",
   "label": "同業前瞻本益比 89",
-  "value": 12.07995875979487,
+  "value": 9.28006134744294,
   "source": "Val!C89"
  },
  {
   "page": "Ibiden",
   "fig": "表3",
   "label": "同業資料日",
-  "value": "2026-12-18",
+  "value": "2026-12-23",
   "source": "Val!D85"
  },
  {
@@ -710,238 +710,238 @@
   "page": "Ibiden",
   "fig": "圖3",
   "label": "短缺溢價路徑 低案",
-  "value": -0.252046861965054,
+  "value": -0.356412131410119,
   "source": "Sens!B593"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "短缺溢價路徑 高案",
-  "value": 0.212469947806752,
+  "value": 0.164162673591692,
   "source": "Sens!C593"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "Ibiden 份額相對值 低案",
-  "value": -0.114136917142322,
+  "value": -0.135421505941153,
   "source": "Sens!B594"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "Ibiden 份額相對值 高案",
-  "value": 0.0962991525733818,
+  "value": 0.125895355313012,
   "source": "Sens!C594"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "每顆載板金額年增 低案",
-  "value": -0.102262567571666,
+  "value": -0.130948041156835,
   "source": "Sens!B595"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "每顆載板金額年增 高案",
-  "value": 0.0554908501995237,
+  "value": 0.0723204624619971,
   "source": "Sens!C595"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "非 NVIDIA 加速器權重 低案",
-  "value": -0.0740464114342808,
+  "value": -0.074391745473777,
   "source": "Sens!B596"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "非 NVIDIA 加速器權重 高案",
-  "value": 0.0555795195180246,
+  "value": 0.0558652545741034,
   "source": "Sens!C596"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "AI 占電子事業比率 低案",
-  "value": 0.00593747965770808,
+  "value": -0.0250949938204101,
   "source": "Sens!B597"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "AI 占電子事業比率 高案",
-  "value": -0.00605868778096852,
+  "value": 0.0250681588454973,
   "source": "Sens!C597"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "電子事業非 AI 營益率 低案",
-  "value": 0.0159176487476871,
+  "value": 0.0151128457749188,
   "source": "Sens!B598"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "電子事業非 AI 營益率 高案",
-  "value": -0.0159176487476904,
+  "value": -0.0151128457749186,
   "source": "Sens!C598"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "電子事業非 AI 營收年增 低案",
-  "value": -0.0136735895877469,
+  "value": -0.0135069017874523,
   "source": "Sens!B599"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "電子事業非 AI 營收年增 高案",
-  "value": 0.0146877207658782,
+  "value": 0.0147399090243037,
   "source": "Sens!C599"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "陶瓷事業營收年增 低案",
-  "value": -0.0038718709874962,
+  "value": -0.00384720746361111,
   "source": "Sens!B600"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "陶瓷事業營收年增 高案",
-  "value": 0.00247893700019874,
+  "value": 0.0025131674590595,
   "source": "Sens!C600"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "陶瓷事業營益率 低案",
-  "value": -0.016044197513888,
+  "value": -0.0131656416148491,
   "source": "Sens!B601"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "陶瓷事業營益率 高案",
-  "value": 0.0136672793636807,
+  "value": 0.0112151761904289,
   "source": "Sens!C601"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "其他事業營收年增 低案",
-  "value": -0.00409736340232059,
+  "value": -0.00407112487401406,
   "source": "Sens!B602"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "其他事業營收年增 高案",
-  "value": 0.0028345453659675,
+  "value": 0.00284327190473133,
   "source": "Sens!C602"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "其他事業營益率 低案",
-  "value": -0.017021094862226,
+  "value": -0.0140899905981557,
   "source": "Sens!B603"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "其他事業營益率 高案",
-  "value": 0.0102126569173349,
+  "value": 0.00845399435889349,
   "source": "Sens!C603"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "淨利 ÷ 營業利益 低案",
-  "value": -0.0470456806466913,
+  "value": -0.0451280666353132,
   "source": "Sens!B604"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "淨利 ÷ 營業利益 高案",
-  "value": 0.0447507693956271,
+  "value": 0.0285504095039755,
   "source": "Sens!C604"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "CB 轉換稀釋 高案",
-  "value": -0.0327957344103241,
+  "value": -0.0310749807296307,
   "source": "Sens!C605"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "情境權重 低案",
-  "value": -0.12093219396537,
+  "value": -0.172587765590144,
   "source": "Sens!B606"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "情境權重 高案",
-  "value": 0.231337173344392,
+  "value": 0.340655364072334,
   "source": "Sens!C606"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0347800127206666,
+  "value": 0.0519488625580515,
   "source": "Sens!B607"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0284545026270554,
+  "value": -0.0425963726650306,
   "source": "Sens!C607"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0610385015474628,
+  "value": 0.0905521518793984,
   "source": "Sens!B608"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0432409350171543,
+  "value": -0.0643478056354128,
   "source": "Sens!C608"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0458081966602508,
+  "value": 0.0679811687490866,
   "source": "Sens!B609"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0349971412683944,
+  "value": -0.052063155266732,
   "source": "Sens!C609"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00193844298098156,
+  "value": -0.00285315643138651,
   "source": "Sens!B610"
  },
  {
@@ -955,210 +955,210 @@
   "page": "Ibiden",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0219348167441515,
+  "value": 0.0323617067921989,
   "source": "Sens!C611"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.0117990827816652,
+  "value": 0.0143116643856767,
   "source": "Sens!B612"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0117990827816651,
+  "value": -0.014311664385677,
   "source": "Sens!C612"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00803474564019302,
+  "value": 0.0106998412871335,
   "source": "Sens!B613"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00698443426957318,
+  "value": -0.00930114548878969,
   "source": "Sens!C613"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.0131992401771793,
+  "value": -0.0151843327418499,
   "source": "Sens!B614"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0329644848353521,
+  "value": 0.0575693464254994,
   "source": "Sens!C615"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "改用美元利率折現 低案",
-  "value": -0.0498823729023481,
+  "value": -0.0740855347669097,
   "source": "Sens!B616"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": 0.206774534779727,
+  "value": 0.0929090053718187,
   "source": "Sens!B617"
  },
  {
   "page": "Ibiden",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": -0.206774534779727,
+  "value": -0.0929090053718187,
   "source": "Sens!C617"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "溢價快速回落 FY2028 每股盈餘相對基準",
-  "value": -0.243198301595226,
+  "value": -0.293434645080149,
   "source": "Sens!L5"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "溢價延續 FY2028 每股盈餘相對基準",
-  "value": 0.243198301595227,
+  "value": 0.195623096720099,
   "source": "Sens!L6"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "份額流失（低）／份額持平（高） 前者 FY2028 每股盈餘相對基準",
-  "value": -0.117418294214245,
+  "value": -0.123347430449387,
   "source": "Sens!L7"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "份額流失（低）／份額持平（高） 後者 FY2028 每股盈餘相對基準",
-  "value": 0.108386117736226,
+  "value": 0.113859166568665,
   "source": "Sens!L8"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "每顆金額年增 10%／22% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.104120418761833,
+  "value": -0.109378067510949,
   "source": "Sens!L9"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "每顆金額年增 10%／22% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.054800220400965,
+  "value": 0.0575674039531311,
   "source": "Sens!L10"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "非 NVIDIA 權重 0.2／0.6 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0609533381952194,
+  "value": -0.0640312286429098,
   "source": "Sens!L11"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "非 NVIDIA 權重 0.2／0.6 後者 FY2028 每股盈餘相對基準",
-  "value": 0.045715003646414,
+  "value": 0.048023421482182,
   "source": "Sens!L12"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "AI 占電子事業 55%／75% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.00445230210065684,
+  "value": -0.0336771900100546,
   "source": "Sens!L13"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "AI 占電子事業 55%／75% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.00445230210065706,
+  "value": 0.0336771900100548,
   "source": "Sens!L14"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "非 AI 營益率 10%／20% 前者 FY2028 每股盈餘相對基準",
-  "value": 0.0270198410554667,
+  "value": 0.0217341360753112,
   "source": "Sens!L15"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "非 AI 營益率 10%／20% 後者 FY2028 每股盈餘相對基準",
-  "value": -0.0270198410554662,
+  "value": -0.0217341360753114,
   "source": "Sens!L16"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "淨利 ÷ 營業利益 0.62 FY2028 每股盈餘相對基準",
-  "value": -0.0620272314674736,
+  "value": -0.0732436472346787,
   "source": "Sens!L17"
  },
  {
   "page": "Ibiden",
   "fig": "圖4",
   "label": "CB 轉換：股數 +3%／年 FY2028 每股盈餘相對基準",
-  "value": -0.0574040908662458,
+  "value": -0.0574040908662459,
   "source": "Sens!L18"
  },
  {
   "page": "Ibiden",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.0291700000003373,
+  "value": 0.0368888711922465,
   "source": "RevDCF!B87"
  },
  {
   "page": "Ibiden",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.828397137168006,
+  "value": 0.721859960164542,
   "source": "RevDCF!B32"
  },
  {
   "page": "Ibiden",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.195482013198676,
+  "value": 0.231725939978713,
   "source": "RevDCF!B31"
  },
  {
   "page": "Ibiden",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 5.63620802636402,
+  "value": 3.79589404726049,
   "source": "RevDCF!B39"
  },
  {
   "page": "Ibiden",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 6.1027448676952,
+  "value": 3.94290170021315,
   "source": "RevDCF!B12"
  },
  {
   "page": "Ibiden",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -374.381220322926,
+  "value": -3.29655449604616e-08,
   "source": "RevDCF!B90"
  },
  {
@@ -1179,21 +1179,21 @@
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "PL!E12"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 228.397420764678,
+  "value": 287.379815514795,
   "source": "PL!F12"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 246.616990848688,
+  "value": 322.011452872497,
   "source": "PL!G12"
  },
  {
@@ -1214,21 +1214,21 @@
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "PL!E23"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 165.440435348671,
+  "value": 204.16448724759,
   "source": "PL!F23"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 158.878615276346,
+  "value": 201.133005583315,
   "source": "PL!G23"
  },
  {
@@ -1249,21 +1249,21 @@
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "PL!E34"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 155.782432200902,
+  "value": 191.39872508416,
   "source": "PL!F34"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 167.396694228309,
+  "value": 212.868487929361,
   "source": "PL!G34"
  },
  {
@@ -1277,21 +1277,21 @@
   "page": "Ibiden",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2027 增",
-  "value": 0.16473041696652668,
+  "value": 0.41436936694804993,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2028 增",
-  "value": -0.09625357188188233,
+  "value": -0.08156651853583885,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Ibiden",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2029 增",
-  "value": -0.03966273455758107,
+  "value": -0.014848231958179525,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1326,28 +1326,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 634.40732280625,
+  "value": 665.742555086875,
   "source": "PL!G209"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 626.31800725955,
+  "value": 657.400623813187,
   "source": "PL!H209"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 648.696366894284,
+  "value": 682.834411049204,
   "source": "PL!I209"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 672.797611146408,
+  "value": 709.550723273899,
   "source": "PL!J209"
  },
  {
@@ -1382,28 +1382,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 390.451967504125,
+  "value": 388.175622396005,
   "source": "PL!G211"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 398.013073884015,
+  "value": 395.741374849397,
   "source": "PL!H211"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 424.466147440552,
+  "value": 422.022442557781,
   "source": "PL!I211"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 440.236487492249,
+  "value": 438.534327663099,
   "source": "PL!J211"
  },
  {
@@ -1438,28 +1438,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 243.955355302125,
+  "value": 277.56693269087,
   "source": "PL!G212"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 228.304933375535,
+  "value": 261.65924896379,
   "source": "PL!H212"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 224.230219453731,
+  "value": 260.811968491423,
   "source": "PL!I212"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 232.561123654159,
+  "value": 271.0163956108,
   "source": "PL!J212"
  },
  {
@@ -1494,28 +1494,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.384540572802672,
+  "value": 0.416928331484908,
   "source": "PL!G213"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.364519191096679,
+  "value": 0.398020992809622,
   "source": "PL!H213"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.345662826088054,
+  "value": 0.381954928268296,
   "source": "PL!I213"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.345662826088054,
+  "value": 0.381954928268296,
   "source": "PL!J213"
  },
  {
@@ -1550,28 +1550,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 87.1308362249377,
+  "value": 89.4071813330578,
   "source": "PL!G214"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 86.5753344181855,
+  "value": 88.8470334528031,
   "source": "PL!H214"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 88.1220039587793,
+  "value": 90.5657088415506,
   "source": "PL!I214"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 96.1015348255743,
+  "value": 100.006055635631,
   "source": "PL!J214"
  },
  {
@@ -1606,28 +1606,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 156.824519077187,
+  "value": 188.159751357813,
   "source": "PL!G215"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 141.72959895735,
+  "value": 172.812215510987,
   "source": "PL!H215"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 136.108215494952,
+  "value": 170.246259649873,
   "source": "PL!I215"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 136.459588828585,
+  "value": 171.010339975168,
   "source": "PL!J215"
  },
  {
@@ -1662,28 +1662,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.247198469247623,
+  "value": 0.282631401463076,
   "source": "PL!G216"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.22629015502442,
+  "value": 0.262871998065056,
   "source": "PL!H216"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.209818063490301,
+  "value": 0.249322905956485,
   "source": "PL!I216"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.202824128040624,
+  "value": 0.241012142424602,
   "source": "PL!J216"
  },
  {
@@ -1718,28 +1718,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "業外 FY2027",
-  "value": -2.73824298909949,
+  "value": -1.04786212451637,
   "source": "PL!G217"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "業外 FY2028",
-  "value": -2.47467732071814,
+  "value": -0.96239165911399,
   "source": "PL!H217"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "業外 FY2029",
-  "value": -2.37652485103084,
+  "value": -0.948101844524871,
   "source": "PL!I217"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "業外 FY2030",
-  "value": -2.38266002410862,
+  "value": -0.952357009761784,
   "source": "PL!J217"
  },
  {
@@ -1774,28 +1774,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 154.086276088088,
+  "value": 187.111889233296,
   "source": "PL!G218"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 139.254921636631,
+  "value": 171.849823851873,
   "source": "PL!H218"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 133.731690643921,
+  "value": 169.298157805348,
   "source": "PL!I218"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 134.076928804477,
+  "value": 170.057982965407,
   "source": "PL!J218"
  },
  {
@@ -1830,28 +1830,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 50.4252689780671,
+  "value": 61.2330155749195,
   "source": "PL!G219"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 45.5716567258234,
+  "value": 56.2384516750225,
   "source": "PL!H219"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 43.7641602017579,
+  "value": 55.4034100995829,
   "source": "PL!I219"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 43.8771405887817,
+  "value": 55.652065522019,
   "source": "PL!J219"
  },
  {
@@ -1886,28 +1886,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2027",
-  "value": 103.661007110021,
+  "value": 125.878873658377,
   "source": "PL!G220"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2028",
-  "value": 93.6832649108081,
+  "value": 115.61137217685,
   "source": "PL!H220"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2029",
-  "value": 89.9675304421634,
+  "value": 113.894747705765,
   "source": "PL!I220"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2030",
-  "value": 90.1997882156948,
+  "value": 114.405917443388,
   "source": "PL!J220"
  },
  {
@@ -1998,28 +1998,28 @@
   "page": "Ibiden",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2027",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "PL!G224"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2028",
-  "value": 165.440435348671,
+  "value": 204.16448724759,
   "source": "PL!H224"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2029",
-  "value": 158.878615276346,
+  "value": 201.133005583315,
   "source": "PL!I224"
  },
  {
   "page": "Ibiden",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2030",
-  "value": 159.288772065851,
+  "value": 202.035708366036,
   "source": "PL!J224"
  },
  {
@@ -2033,21 +2033,21 @@
   "page": "Ibiden",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 634.40732280625,
+  "value": 665.742555086875,
   "source": "PL!E16"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 626.31800725955,
+  "value": 657.400623813187,
   "source": "PL!F16"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 648.696366894284,
+  "value": 682.834411049204,
   "source": "PL!G16"
  },
  {
@@ -2061,21 +2061,21 @@
   "page": "Ibiden",
   "fig": "圖6",
   "label": "電子事業（情境 B） FY2027",
-  "value": 456.67732280625,
+  "value": 488.012555086875,
   "source": "PL!E19"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "電子事業（情境 B） FY2028",
-  "value": 445.77610725955,
+  "value": 476.858723813187,
   "source": "PL!F19"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "電子事業（情境 B） FY2029",
-  "value": 465.258209894284,
+  "value": 499.396254049204,
   "source": "PL!G19"
  },
  {
@@ -2089,56 +2089,56 @@
   "page": "Ibiden",
   "fig": "圖6",
   "label": "陶瓷與其他 FY2027（基準）",
-  "value": 177.73000000000002,
+  "value": 177.72999999999996,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "陶瓷與其他 FY2028（基準）",
-  "value": 180.5419,
+  "value": 180.54190000000006,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "陶瓷與其他 FY2029（基準）",
-  "value": 183.438157,
+  "value": 183.43815700000005,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "電子事業 營收變動 FY2026→FY2028（基準）",
-  "value": 55.776107259549974,
+  "value": 86.858723813187,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "陶瓷與其他 營收變動 FY2026→FY2028（基準）",
-  "value": 5.541899999999998,
+  "value": 5.541900000000055,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "營收變動 FY2026→FY2028（基準）",
-  "value": 61.31800725954997,
+  "value": 92.40062381318705,
   "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "電子事業 占營收（2028，基準）",
-  "value": 0.711740844255844,
+  "value": 0.7253700506811437,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Ibiden",
   "fig": "圖6",
   "label": "陶瓷與其他 占營收（2028，基準）",
-  "value": 0.28825915574415595,
+  "value": 0.27462994931885626,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
@@ -2152,21 +2152,21 @@
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 A） FY2027",
-  "value": 313.35232280625,
+  "value": 344.687555086875,
   "source": "PL!E7"
  },
  {
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 A） FY2028",
-  "value": 452.058075857143,
+  "value": 499.643136473684,
   "source": "PL!F7"
  },
  {
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 A） FY2029",
-  "value": 551.611635740188,
+  "value": 612.901817489098,
   "source": "PL!G7"
  },
  {
@@ -2180,21 +2180,21 @@
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 B） FY2027",
-  "value": 313.35232280625,
+  "value": 344.687555086875,
   "source": "PL!E18"
  },
  {
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 B） FY2028",
-  "value": 295.28485725955,
+  "value": 326.367473813187,
   "source": "PL!F18"
  },
  {
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 B） FY2029",
-  "value": 307.242397394284,
+  "value": 341.380441549204,
   "source": "PL!G18"
  },
  {
@@ -2208,21 +2208,21 @@
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 C） FY2027",
-  "value": 313.35232280625,
+  "value": 344.687555086875,
   "source": "PL!E29"
  },
  {
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 C） FY2028",
-  "value": 271.234845514286,
+  "value": 299.785881884211,
   "source": "PL!F29"
  },
  {
   "page": "Ibiden",
   "fig": "圖 8",
   "label": "AI 伺服器載板（情境 C） FY2029",
-  "value": 330.966981444113,
+  "value": 367.741090493459,
   "source": "PL!G29"
  },
  {
@@ -2243,21 +2243,21 @@
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 A） FY2027",
-  "value": 0.30563717992278,
+  "value": 0.350222139935287,
   "source": "PL!E9"
  },
  {
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 A） FY2028",
-  "value": 0.295566348036813,
+  "value": 0.347125715955828,
   "source": "PL!F9"
  },
  {
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 A） FY2029",
-  "value": 0.272493102597908,
+  "value": 0.330332005524528,
   "source": "PL!G9"
  },
  {
@@ -2278,21 +2278,21 @@
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 B） FY2027",
-  "value": 0.30563717992278,
+  "value": 0.350222139935287,
   "source": "PL!E20"
  },
  {
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 B） FY2028",
-  "value": 0.278523856338175,
+  "value": 0.325551131306982,
   "source": "PL!F20"
  },
  {
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 B） FY2029",
-  "value": 0.254062851393446,
+  "value": 0.305054093537239,
   "source": "PL!G20"
  },
  {
@@ -2313,21 +2313,21 @@
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 C） FY2027",
-  "value": 0.30563717992278,
+  "value": 0.350222139935287,
   "source": "PL!E31"
  },
  {
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 C） FY2028",
-  "value": 0.274788443224182,
+  "value": 0.320772438562237,
   "source": "PL!F31"
  },
  {
   "page": "Ibiden",
   "fig": "圖 9",
   "label": "電子事業營益率（情境 C） FY2029",
-  "value": 0.256659541685442,
+  "value": 0.308652550087636,
   "source": "PL!G31"
  },
  {
@@ -2348,21 +2348,21 @@
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2027",
-  "value": 0.247198469247623,
+  "value": 0.282631401463076,
   "source": "PL!E10"
  },
  {
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2028",
-  "value": 0.249860572810623,
+  "value": 0.292832101786364,
   "source": "PL!F10"
  },
  {
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2029",
-  "value": 0.236569376174535,
+  "value": 0.285598053241153,
   "source": "PL!G10"
  },
  {
@@ -2383,21 +2383,21 @@
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2027",
-  "value": 0.247198469247623,
+  "value": 0.282631401463076,
   "source": "PL!E21"
  },
  {
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2028",
-  "value": 0.22629015502442,
+  "value": 0.262871998065056,
   "source": "PL!F21"
  },
  {
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2029",
-  "value": 0.209818063490301,
+  "value": 0.249322905956485,
   "source": "PL!G21"
  },
  {
@@ -2418,21 +2418,21 @@
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2027",
-  "value": 0.247198469247623,
+  "value": 0.282631401463076,
   "source": "PL!E32"
  },
  {
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2028",
-  "value": 0.221588689333265,
+  "value": 0.25681979131068,
   "source": "PL!F32"
  },
  {
   "page": "Ibiden",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2029",
-  "value": 0.213267429635282,
+  "value": 0.254062115000873,
   "source": "PL!G32"
  },
  {
@@ -2467,14 +2467,14 @@
   "page": "Ibiden",
   "fig": "表6",
   "label": "FY2027 每股盈餘 模型基準 前瞻 P/E 隱含未來 12 月 EPS",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "Recon!E7"
  },
  {
   "page": "Ibiden",
   "fig": "表6",
   "label": "FY2027 每股盈餘差距（基準）前瞻 P/E 隱含未來 12 月 EPS",
-  "value": 0.0118583449284033,
+  "value": 0.228731924495296,
   "source": "Recon!F7"
  },
  {
@@ -2488,7 +2488,7 @@
   "page": "Ibiden",
   "fig": "表7",
   "label": "不為 0 的核對格數",
-  "value": 1.0,
+  "value": 0.0,
   "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
  },
  {
@@ -2502,21 +2502,21 @@
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "AI 伺服器載板（情境 B） FY2027",
-  "value": 313.35232280625,
+  "value": 344.687555086875,
   "source": "PL!E18"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "AI 伺服器載板（情境 B） FY2028",
-  "value": 295.28485725955,
+  "value": 326.367473813187,
   "source": "PL!F18"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "AI 伺服器載板（情境 B） FY2029",
-  "value": 307.242397394284,
+  "value": 341.380441549204,
   "source": "PL!G18"
  },
  {
@@ -2537,21 +2537,21 @@
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2027",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "PL!E23"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2028",
-  "value": 165.440435348671,
+  "value": 204.16448724759,
   "source": "PL!F23"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2029",
-  "value": 158.878615276346,
+  "value": 201.133005583315,
   "source": "PL!G23"
  },
  {
@@ -2572,29 +2572,22 @@
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "電子事業營益率（情境 B） FY2027",
-  "value": 0.30563717992278,
+  "value": 0.350222139935287,
   "source": "PL!E20"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "電子事業營益率（情境 B） FY2028",
-  "value": 0.278523856338175,
+  "value": 0.325551131306982,
   "source": "PL!F20"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "電子事業營益率（情境 B） FY2029",
-  "value": 0.254062851393446,
+  "value": 0.305054093537239,
   "source": "PL!G20"
- },
- {
-  "page": "Ibiden",
-  "fig": "重點觀察",
-  "label": "輸入 um28_B",
-  "value": 0.65320115496148,
-  "source": "In!E43"
  },
  {
   "page": "Ibiden",
@@ -2614,42 +2607,42 @@
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2027",
-  "value": 183.060679634629,
+  "value": 222.296433403225,
   "source": "PL!E23"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2028",
-  "value": 165.440435348671,
+  "value": 204.16448724759,
   "source": "PL!F23"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2029",
-  "value": 158.878615276346,
+  "value": 201.133005583315,
   "source": "PL!G23"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
-  "value": 32.92350936328487,
+  "value": 24.890187913917874,
   "source": "本頁計算：In!E92 ÷ PL 摘要 EPS"
  },
  {
   "page": "Ibiden",
   "fig": "重點觀察",
   "label": "圖 3 最有利一項（情境權重 高案）的目標價",
-  "value": 3580.9958890665694,
+  "value": 3389.9141025357585,
   "source": "本頁計算：Val!B96 ×（1＋Sens 該列高案）"
  },
  {
   "page": "Ibiden",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.7669065818749411,
+  "value": -0.6491528419131918,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

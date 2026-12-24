@@ -946,14 +946,14 @@
        "series": 1
       },
       {
-       "label": "@Sens!A36",
-       "value": "@Sens!D36",
-       "series": 1
-      },
-      {
        "label": "@Sens!A30",
        "value": "@Sens!D30",
        "series": 0
+      },
+      {
+       "label": "@Sens!A36",
+       "value": "@Sens!D36",
+       "series": 1
       },
       {
        "label": "@Sens!A13",
@@ -969,11 +969,16 @@
        "label": "@Sens!A31",
        "value": "@Sens!D31",
        "series": 0
+      },
+      {
+       "label": "@Sens!A14",
+       "value": "@Sens!D14",
+       "series": 1
       }
      ],
      "ref": {
-      "label": "@Sens!A39",
-      "value": "@Sens!D39"
+      "label": "@Sens!A40",
+      "value": "@Sens!D40"
      }
     },
     {
@@ -1015,11 +1020,16 @@
        "label": "@Sens!A16",
        "value": "@Sens!E16",
        "series": 1
+      },
+      {
+       "label": "@Sens!A14",
+       "value": "@Sens!E14",
+       "series": 0
       }
      ],
      "ref": {
-      "label": "@Sens!A39",
-      "value": "@Sens!D39"
+      "label": "@Sens!A40",
+      "value": "@Sens!D40"
      }
     },
     {
@@ -1045,11 +1055,6 @@
      "title": "加權目標價相對基準：輸入取低值，其餘案例",
      "fmt": "n2",
      "items": [
-      {
-       "label": "@Sens!A14",
-       "value": "@Sens!D14",
-       "series": 1
-      },
       {
        "label": "@Sens!A19",
        "value": "@Sens!D19",
@@ -1096,16 +1101,6 @@
        "series": 0
       },
       {
-       "label": "@Sens!A18",
-       "value": "@Sens!D18",
-       "series": 0
-      },
-      {
-       "label": "@Sens!A26",
-       "value": "@Sens!D26",
-       "series": 0
-      },
-      {
        "label": "@Sens!A34",
        "value": "@Sens!D34",
        "series": 1
@@ -1114,6 +1109,16 @@
        "label": "@Sens!A35",
        "value": "@Sens!D35",
        "series": 1
+      },
+      {
+       "label": "@Sens!A26",
+       "value": "@Sens!D26",
+       "series": 0
+      },
+      {
+       "label": "@Sens!A18",
+       "value": "@Sens!D18",
+       "series": 0
       },
       {
        "label": "@Sens!A11",
@@ -1129,6 +1134,11 @@
        "label": "@Sens!A27",
        "value": "@Sens!D27",
        "series": 0
+      },
+      {
+       "label": "@Sens!A38",
+       "value": "@Sens!D38",
+       "series": 1
       },
       {
        "label": "@Sens!A20",
@@ -1157,8 +1167,8 @@
       }
      ],
      "ref": {
-      "label": "@Sens!A39",
-      "value": "@Sens!D39"
+      "label": "@Sens!A40",
+      "value": "@Sens!D40"
      },
      "collapse": true,
      "summary": "展開：輸入取低值，變動未達百分之十的案例"
@@ -1168,11 +1178,6 @@
      "title": "加權目標價相對基準：輸入取高值，其餘案例",
      "fmt": "n2",
      "items": [
-      {
-       "label": "@Sens!A14",
-       "value": "@Sens!E14",
-       "series": 0
-      },
       {
        "label": "@Sens!A19",
        "value": "@Sens!E19",
@@ -1184,14 +1189,14 @@
        "series": 1
       },
       {
-       "label": "@Sens!A5",
-       "value": "@Sens!E5",
-       "series": 1
-      },
-      {
        "label": "@Sens!A32",
        "value": "@Sens!E32",
        "series": 0
+      },
+      {
+       "label": "@Sens!A5",
+       "value": "@Sens!E5",
+       "series": 1
       },
       {
        "label": "@Sens!A12",
@@ -1204,14 +1209,14 @@
        "series": 1
       },
       {
-       "label": "@Sens!A10",
-       "value": "@Sens!E10",
-       "series": 0
-      },
-      {
        "label": "@Sens!A7",
        "value": "@Sens!E7",
        "series": 1
+      },
+      {
+       "label": "@Sens!A10",
+       "value": "@Sens!E10",
+       "series": 0
       },
       {
        "label": "@Sens!A34",
@@ -1219,13 +1224,13 @@
        "series": 0
       },
       {
-       "label": "@Sens!A28",
-       "value": "@Sens!E28",
+       "label": "@Sens!A27",
+       "value": "@Sens!E27",
        "series": 1
       },
       {
-       "label": "@Sens!A27",
-       "value": "@Sens!E27",
+       "label": "@Sens!A28",
+       "value": "@Sens!E28",
        "series": 1
       },
       {
@@ -1239,13 +1244,13 @@
        "series": 1
       },
       {
-       "label": "@Sens!A9",
-       "value": "@Sens!E9",
+       "label": "@Sens!A35",
+       "value": "@Sens!E35",
        "series": 0
       },
       {
-       "label": "@Sens!A35",
-       "value": "@Sens!E35",
+       "label": "@Sens!A9",
+       "value": "@Sens!E9",
        "series": 0
       },
       {
@@ -1274,6 +1279,11 @@
        "series": 1
       },
       {
+       "label": "@Sens!A38",
+       "value": "@Sens!E38",
+       "series": 0
+      },
+      {
        "label": "@Sens!A8",
        "value": "@Sens!E8",
        "series": 0
@@ -1285,8 +1295,8 @@
       }
      ],
      "ref": {
-      "label": "@Sens!A39",
-      "value": "@Sens!D39"
+      "label": "@Sens!A40",
+      "value": "@Sens!D40"
      },
      "collapse": true,
      "summary": "展開：輸入取高值，變動未達百分之十的案例"
@@ -1307,7 +1317,7 @@
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "5-37",
+      "rows": "5-38",
       "cols": [
        "A",
        "B",
@@ -1334,20 +1344,20 @@
      "type": "kv",
      "items": [
       [
-       "@Sens!A39",
-       "@Sens!D39|n2"
+       "@Sens!A40",
+       "@Sens!D40|n2"
       ],
       [
-       "@Sens!A41",
-       "@Sens!D41|n2"
+       "@Sens!A42",
+       "@Sens!D42|n2"
       ],
       [
        "模型狀態",
-       "@Sens!D44"
+       "@Sens!D45"
       ],
       [
        "建置編號",
-       "@Sens!D45"
+       "@Sens!D46"
       ]
      ]
     }
@@ -2339,27 +2349,13 @@
      "type": "table",
      "caption": "三情境驅動（In 頁情境驅動對照）",
      "head": [
-      "@In!B159",
-      "@In!C159",
-      "@In!D159",
-      "@In!E159",
-      "@In!F159"
+      "@In!B161",
+      "@In!C161",
+      "@In!D161",
+      "@In!E161",
+      "@In!F161"
      ],
      "rows": [
-      [
-       "@In!B160",
-       "@In!C160",
-       "@In!D160|n0",
-       "@In!E160|n0",
-       "@In!F160|n0"
-      ],
-      [
-       "@In!B161",
-       "@In!C161",
-       "@In!D161|n0",
-       "@In!E161|n0",
-       "@In!F161|n0"
-      ],
       [
        "@In!B162",
        "@In!C162",
@@ -2412,16 +2408,16 @@
       [
        "@In!B169",
        "@In!C169",
-       "@In!D169|p1",
-       "@In!E169|p1",
-       "@In!F169|p1"
+       "@In!D169|n0",
+       "@In!E169|n0",
+       "@In!F169|n0"
       ],
       [
        "@In!B170",
        "@In!C170",
-       "@In!D170|p1",
-       "@In!E170|p1",
-       "@In!F170|p1"
+       "@In!D170|n0",
+       "@In!E170|n0",
+       "@In!F170|n0"
       ],
       [
        "@In!B171",
@@ -2475,16 +2471,16 @@
       [
        "@In!B178",
        "@In!C178",
-       "@In!D178|n0",
-       "@In!E178|n0",
-       "@In!F178|n0"
+       "@In!D178|p1",
+       "@In!E178|p1",
+       "@In!F178|p1"
       ],
       [
        "@In!B179",
        "@In!C179",
-       "@In!D179|n0",
-       "@In!E179|n0",
-       "@In!F179|n0"
+       "@In!D179|p1",
+       "@In!E179|p1",
+       "@In!F179|p1"
       ],
       [
        "@In!B180",
@@ -2538,16 +2534,30 @@
       [
        "@In!B187",
        "@In!C187",
-       "@In!D187|n1",
-       "@In!E187|n1",
-       "@In!F187|n1"
+       "@In!D187|n0",
+       "@In!E187|n0",
+       "@In!F187|n0"
       ],
       [
        "@In!B188",
        "@In!C188",
-       "@In!D188|p1",
-       "@In!E188|p1",
-       "@In!F188|p1"
+       "@In!D188|n0",
+       "@In!E188|n0",
+       "@In!F188|n0"
+      ],
+      [
+       "@In!B189",
+       "@In!C189",
+       "@In!D189|n1",
+       "@In!E189|n1",
+       "@In!F189|n1"
+      ],
+      [
+       "@In!B190",
+       "@In!C190",
+       "@In!D190|p1",
+       "@In!E190|p1",
+       "@In!F190|p1"
       ]
      ]
     },
@@ -4340,7 +4350,7 @@
       ],
       [
        "build_id",
-       "@Sens!D45"
+       "@Sens!D46"
       ],
       [
        "來源 xlsx",
@@ -4407,15 +4417,15 @@
      "collapse": true,
      "summary": "展開：改版紀錄",
      "head": [
-      "@改版紀錄_v0.6!B3",
-      "@改版紀錄_v0.6!C3",
-      "@改版紀錄_v0.6!D3",
-      "@改版紀錄_v0.6!E3",
-      "@改版紀錄_v0.6!F3"
+      "@改版紀錄_v0.7!B3",
+      "@改版紀錄_v0.7!C3",
+      "@改版紀錄_v0.7!D3",
+      "@改版紀錄_v0.7!E3",
+      "@改版紀錄_v0.7!F3"
      ],
      "rowgen": {
-      "sheet": "改版紀錄_v0.6",
-      "rows": "4-35",
+      "sheet": "改版紀錄_v0.7",
+      "rows": "4-36",
       "cols": [
        "B",
        "C",

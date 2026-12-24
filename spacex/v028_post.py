@@ -14,7 +14,7 @@ import re
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 
-VER, BUILT = "0.2.13", "2026-12-07"   # v0.2.9：只換 Coord 讀的 Wattonomics 快照（v0.3.2 → v0.3.3）
+VER, BUILT = "0.3", "2026-12-24"   # v0.2.9：只換 Coord 讀的 Wattonomics 快照（v0.3.2 → v0.3.3）
 BOLD = Font(bold=True)
 BLUE = Font(color="0000FF")
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -605,21 +605,19 @@ def readme13(wb, C, RVA, PLA, CRD):
     srow = lambda pre: next(x for x in range(1, SEw.max_row + 1) if str(SEw.cell(x, 1).value or "").startswith(pre))
     r_knc, r_he = srow("k 不收斂（三情境"), srow("Tokenomics IF_HoldEcon 四世代同時")
     put("o3", T("核心問題：FY2028 每 GW 年營收 ÷ 持有成本，情境 A／B／C 為 "), f'TEXT({vb("s2")},"0.00")', T("／"), f'TEXT({vb("s2", "C")},"0.00")', T("／"), f'TEXT({vb("s2", "D")},"0.00")',
-        T("；若這個倍數不收斂（維持 2026Q3 校準值），加權目標價相對基準 "), f'TEXT(Sens!E{r_knc},"+0%;-0%")', T("，是影響最大的單一假設之一。"))
+        T("；若這個倍數不收斂（維持已簽合約的起始水準），加權目標價相對基準 "), f'TEXT(Sens!E{r_knc},"+0%;-0%")', T("，是影響最大的單一假設之一。"))
     put("o4", T("資金：FY2026–FY2030 自由現金流合計（收支關卡）情境 A／B／C 為 "), f'TEXT(CF!B{C["GATE"]},"0")', T("／"), f'TEXT({G_},"0")', T("／"), f'TEXT(CF!D{C["GATE"]},"0")',
         T(" 十億美元，三情境皆為負，需外部融資；Tokenomics 四個世代的持有成本同時取低值時，加權目標價相對基準 "), f'TEXT(Sens!E{r_he},"+0%;-0%")', T("。"))
     put("o5", T("實績對帳：公司揭露 2025 年底名目算力 "), f'TEXT(Coord!D{CRD["rg"][0]},"0.00")', T(" GW，原層級 Epoch 推得 "), f'TEXT(Coord!E{CRD["rg"][1]},"0.00")', T(" GW（相差 "), f'TEXT(Coord!F{CRD["rg"][1]},"+0%;-0%")',
         T("）；對帳單已由 Wattonomics v0.3.3 吸收，層級改讀公司揭露，判定："), f'Coord!G{CRD["rg"][2]}', T("，對帳中 "), f'TEXT(Coord!D{CRD["rncount"]},"0")', T(" 項；資本支出與 2026 年底 GW 也同源，無可比實績。"))
     put("drv", T("營收推導（情境 B）：Space＝客戶發射 × 每次收入＋發射與開發；Connectivity＝平均訂戶 × ARPU ×（含 Kits 的調整）＋企業與政府；SI＝對外雲端服務（在役 GW × 對外比例 × 每 GW 年營收）＋Grok／Cursor／X 訂閱、資料授權與 API＋廣告，加總為合併營收。FY2028 Space "),
         f'TEXT(PL!I{PRB["space"]},"0.0")', T("、Connectivity "), f'TEXT(PL!I{PRB["conn"]},"0")', T("、SI "), f'TEXT(PL!I{PRB["si"]},"0")', T("，合計 "), f'TEXT(PL!I{PRB["rev"]},"0")', T(" 十億美元。"))
-    # v0.2.13（2026-12-07；Gemini G-A01 第 20 批，會改值）；v0.2.12 列凍結為固定文字
-    RD.cell(r, 1, F(T("v0.2.13（2026-12-07）：Gemini G-A01 第 20 批修正（會改值；現價不變，2026-11-20 收盤 127.79"),   # 歷史紀錄：固定為當時現價（每週換價後 px 會變）
-                    T("）。(1) 淨現金橋加計非營業投資 "), 'TEXT(inv_nop,"0.000")',
-                    T(" 十億美元（A01-spacex-01：10-Q 附註 7 Other assets 內長期政府與公司債券 0.297、附註 8 未合併關聯企業權益法投資 0.653，含 The Boring Company；個股 DCF 標準規格 v1.1.3 第 3a 節）；DCF 與分部加總兩邊都加。"
-                      "(2) Apollo GPU 設備融資租賃（A01-spacex-02：8-K 2026-10-26 承諾約 40；8-K 2026-12-04 正式簽約上限約 51.3、加權利率約 8.28%）寫入 In 頁 r_debt 說明，Sens 新增新債利率 8.28% 案；基準新債利率維持 2026Q3 實績 "),
-                    'TEXT(r_debt,"0.00%")', T("。(3) 文字更正：現價日、同業檔名。加權目標價 32.81 → "), f'TEXT({vb("tp")},"0.00")',
-                    T("；上檔空間 −74.3% → "), f'TEXT({vb("up")},"+0.0%;-0.0%")', T("；投資建議 強力放空 → "), f'{vb("rec")}', T("。")))
+    RD.cell(r, 1, F(T("v0.3（2026-12-24）：目標價與論述一致性檢查（會改值）。(1) 對外出租的起始租金倍數由 2026Q3 實績 1.87 倍，改用公司已簽合約月費（Anthropic 3.1、Google 0.92、第四份 1.11 十億美元）除以年底對外算力，得 "), 'TEXT(k0,"0.00")',
+                    T(" 倍；不以公司營收指引反推。(2) 情境 A 的長期倍數 1.6 → 2.3（Tokenomics 2026 新約倍數上緣）。(3) 情境 B 長期倍數 1.25 不變，標記改為借用 Alphabet、高值放寬到 2.3。(4) 法說每瓦 30–50 美元改讀為每年。同一收盤（2026-12-18，154.00）下加權目標價 32.85 → "), f'TEXT({vb("tp")},"0.00")',
+                    T("，投資建議 強力放空 → "), f'{vb("rec")}', T("。")))
     out["ver"] = r; r += 1
+    RD.cell(r, 1, "v0.2.13（2026-12-07）：Gemini G-A01 第 20 批修正（會改值）。(1) 淨現金橋加計非營業投資 0.950 十億美元（10-Q 附註 7、8）；(2) Apollo GPU 設備融資租賃寫入新債利率說明，新增新債利率 8.28% 敏感度；(3) 文字更正。加權目標價 32.81 → 32.84（以 2026-11-20 收盤 127.79 計，上檔空間 −74.3%）；投資建議維持強力放空。")
+    r += 1
     RD.cell(r, 1, "v0.2.12（2026-11-24）：外部稽核優化第三波（會改值；現價不變，2026-11-20 收盤 127.79）。(1) 同業 EV／NTM EBITDA 的換價改為分離淨負債（W3-7）：企業價值只有市值部分隨股價變、淨負債不變，由 2026-11-06 原值直接換到 11-20；原式為整個倍數 × 收盤比，對照見 Recon 第 7 節 H 欄（[Derived]）。Connectivity 同業中位數 6.46x → 6.42x；SI 同業（CRWV、NBIS、ORCL）中位數 5.40x → 6.29x。(2) Tokenomics 快照 v21.10 → v22.0（W3-5）：本模型讀的名稱數值相同，只有版本與出處文字改變。加權目標價 32.84 → 32.81；上檔空間 −74.3% → −74.3%；投資建議 強力放空 → 強力放空。")
     r += 1
     RD.cell(r, 1, "v0.2.11（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。現價 139.11（11-13）→ 127.79；Connectivity 同業 EV／NTM EBITDA 中位數 6.63x → 6.46x；SI 同業（CRWV、NBIS、ORCL）中位數 7.70x → 5.40x（同業倍數＝上一版 11-13 近似值 × 11-20÷11-13 收盤比，無市值，近似 [Derived]）；加權目標價 32.97 → 32.84；上檔空間 −76.3% → -74.3%；投資建議 強力放空 → 強力放空。評價股數的庫藏股法與其他隨現價的公式自動重算；評價日股價（WACC 權益權重用 px_val）、共識與其他假設不變。")

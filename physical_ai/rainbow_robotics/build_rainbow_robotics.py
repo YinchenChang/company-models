@@ -1,4 +1,4 @@
-# Rainbow Robotics（레인보우로보틱스，277810.KQ）個股模型 v0.1 — AI實體應用 Project（線 2b 人形機器人：輪式雙臂移動機器人；線 2a 工業機器人：協作）
+# Rainbow Robotics（레인보우로보틱스，277810.KQ）個股模型 v0.2 — AI實體應用 Project（線 2b 人形機器人：輪式雙臂移動機器人；線 2a 工業機器人：協作）
 # 用法：python3 physical_ai/rainbow_robotics/build_rainbow_robotics.py
 #   → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、sens.json、segments.json、HTML，並跑核對程式
 #   --base-only 只算基準並列印；--post 沿用 sens.json 只重跑展示層、核對與 README
@@ -15,8 +15,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261129"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_RainbowRobotics個股模型_{VER}.xlsx"
 OUT = os.path.join(HERE, "dist", NAME)
 TMP = os.path.join(tempfile.gettempdir(), "rbr_build")
@@ -40,6 +40,7 @@ ED = "edaily 2026-08-14：第 2 季營收 123.1417 億韓元（+97.9%）、營�
 ST1 = "SmartToday 2026-10-13（轉述 iM 證券 2026-08-19 報告）：目標價 65 萬韓元＝2028 年每股營收 16,167 韓元 × 40 倍；營收預估 2026 年 710 億、2027 年 1,590 億、2028 年 3,140 億韓元，2028 年營業利益 1,310 億（利益率 41.7%）；上半年毛利率 36.3%、有形資產取得約 69 億、營業現金流出約 65 億 https://www.smarttoday.co.kr/ko-kr/articles/112529"
 ST2 = "SmartToday 2026-10-01：三星電子持股 35%（2023 年 868 億韓元取得 14.7%，2024 年底行使買權）；上半年三星相關營收約 56.8 億韓元（占 26.6%）https://www.smarttoday.co.kr/ko-kr/articles/112188"
 SEG = "世界日報（韓）2024-12-31：三星電子行使買權，持股 14.7% → 35.0%，成為最大股東 https://www.segye.com/newsView/20241231510133"
+IM12 = "The Power News 2026-12-10（轉述 iM 證券）：2026 年第 4 季營收估 183.8 億、2027 年營收 1,369.7 億與營業利益 138.4 億、2028 年營收 2,973.9 億韓元、目標價 68 萬 https://www.thepowernews.co.kr/view.php?ud=202612101428478716de3f0aa1be_7"
 TOP = "TopStarNews 2025-12-10：RB-Y1 累計銷售逾 130 台；發行股數約 1,940 萬股 https://www.topstarnews.net/news/articleView.html?idxno=15901529"
 ASIAE = "亞洲經濟 2025-09-29：RB-Y2 硬體開發完成、軟體與安全認證進行中 https://view.asiae.co.kr/en/article/2025092922404483201"
 AD = "alphadistill.com 2026-11-18（AI 分析站，非券商；只作對照）：2027 年營收估 800 億韓元、目標價 47 萬韓元 https://alphadistill.com/report/4245"
@@ -48,7 +49,7 @@ SBS = "SBS Biz 2026-10-01 債市收盤：韓國國庫債 10 年期 4.436% https:
 CSV = "Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）"
 LINE_H = "physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx"
 LINE_I = "physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx"
-UBT = "physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx"
+UBT = "physical_ai/ubtech/dist/20261224_優必選個股模型_v0.2.xlsx"
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方，賣方有承銷與交易誘因）"
 SELL = "賣方券商（立場：承銷與交易誘因；單一券商，非共識）"
@@ -213,16 +214,16 @@ inp("sh_2432", "股數：越疆", "百萬股", None, 439.96, None, "Interested-p
 inp("nc_2432", "淨現金（港元十億）：越疆", "HK$B", None, 2.31, None, "Interested-party", "同上", "", DV)
 inp("rv_2432", "FY2027 營收共識（人民幣十億）：越疆", "¥B", None, 1.08, None, "Interested-party", "stockanalysis.com forecast 頁「Revenue Next Year」；與 " + UBT + " In 頁同一取值", "賣方共識", DV)
 inp("evs_2432", "EV／營收 FY2027：越疆", "x", None, "=(pxp_2432*sh_2432/1000-nc_2432)/(rv_2432*fx_hc)", None, "Derived", "＝(股價 × 股數 − 淨現金) ÷ (營收 × 港元／人民幣)", "港股")
-inp("ms_all", "同業 3 家 EV／營收中位數（進 Comparable）", "x", None, "=MEDIAN(evs_454910,evs_9880,evs_2432)", None, "Derived", "少於 8 家，不做迴歸（第 10 節第 7 條）；三家差距大（韓國與港股掛牌地差異）",
+inp("ms_all", "港股同業 2 家（優必選、越疆）EV／營收中位數（進 Comparable）", "x", None, "=MEDIAN(evs_454910,evs_9880,evs_2432)", None, "Derived", "少於 8 家，不做迴歸（第 10 節第 7 條）；三家差距大（韓國與港股掛牌地差異）",
     "ROBOTIS（108490.KQ）、Neuromeka（348340.KQ）不在收盤檔：報價日未取得，未納入")
 inp("ms_kr", "韓國同業（斗山機器人 1 家）EV／營收（只作對照，不進模型）", "x", None, "=evs_454910", None, "Derived", "韓國機器人股的掛牌地溢價", "另作 Sens 案例")
 inp("ms_hk", "港股同業（優必選、越疆）EV／營收中位數（只作對照，不進模型）", "x", None, "=MEDIAN(evs_9880,evs_2432)", None, "Derived", "", "另作 Sens 案例")
-inp("cons_rev26", "券商預估 FY2026 營收（iM 證券；只作對照，不進模型）", "₩B", None, 71.0, None, "Interested-party", ST1, "2026-08-19，第 3 季財報前，只作歷史對照；彙整共識未找到（資料商 forecast 頁無法擷取）", SELL)
-inp("cons_rev27", "券商預估 FY2027 營收（iM 證券；只作對照，不進模型）", "₩B", None, 159.0, None, "Interested-party", ST1, "同上", SELL)
-inp("cons_rev28", "券商預估 FY2028 營收（iM 證券；只作對照，不進模型）", "₩B", None, 314.0, None, "Interested-party", ST1, "同上", SELL)
+inp("cons_rev26", "券商預估 FY2026 營收（iM 證券；只作對照，不進模型）", "₩B", None, 53.7, None, "Interested-party", IM12, "由 2027 年 +155.2% 反推；v0.1 用 2026-08 的 710 億，三個月內下修約兩成半；彙整共識未找到", SELL)
+inp("cons_rev27", "券商預估 FY2027 營收（iM 證券；只作對照，不進模型）", "₩B", None, 136.97, None, "Interested-party", IM12, "v0.1 用 2026-08 的 1,590 億", SELL)
+inp("cons_rev28", "券商預估 FY2028 營收（iM 證券；只作對照，不進模型）", "₩B", None, 297.39, None, "Interested-party", IM12, "v0.1 用 2026-08 的 3,140 億", SELL)
 inp("cons_opm28", "券商預估 FY2028 營業利益率（iM 證券；只作對照，不進模型）", "%", None, "=131/314", None, "Interested-party", ST1, "營業利益 1,310 億 ÷ 營收 3,140 億", SELL)
 inp("alt_rev27", "AI 分析站預估 FY2027 營收（alphadistill；只作對照，不進模型）", "₩B", None, 80.0, None, "Interested-party", AD, "非券商；2026-11-18（第 3 季財報後）", "付費訂閱分析站（立場：訂閱與流量誘因）")
-inp("cons_tp", "券商目標價（iM 證券，1 家；只作對照，不進模型）", "₩", None, 650000.0, None, "Interested-party", ST1, "2026-08-19；以 2028 年營收 × 40 倍；彙整共識目標價未找到", SELL)
+inp("cons_tp", "券商目標價（iM 證券，1 家；只作對照，不進模型）", "₩", None, 680000.0, None, "Interested-party", IM12, "2028 年每股營收 × 44.4 倍；1 家；彙整共識目標價未找到", SELL)
 inp("ev_self", "Rainbow 現行 EV／券商 FY2027 營收預估（只作對照，不進模型）", "x", None, "=(px*sh_v/1000-(cash_v+sti_v-debt_v))/cons_rev27", None, "Derived", "＝(市值 − 淨現金) ÷ iM 證券 FY2027 營收預估", "")
 
 
@@ -517,7 +518,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = '="Val — 目標價（韓元）：DCF（權重 "&TEXT(w_dcf,"0%")&"）＋ 同業 EV／營收法（Comparable，權重 "&TEXT(1-w_dcf,"0%")&"；FY2027 營收 × 同業中位數）；三情境權重 "&TEXT(w_A,"0%")&"／"&TEXT(w_B,"0%")&"／"&TEXT(w_C,"0%")&"；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"'
+    V["A1"] = '="Val — 目標價（韓元）：DCF（權重 "&TEXT(w_dcf,"0%")&"）＋ 同業 EV／營收法（Comparable，權重 "&TEXT(1-w_dcf,"0%")&"；FY2028 營收 × 同業中位數）；三情境權重 "&TEXT(w_A,"0%")&"／"&TEXT(w_B,"0%")&"／"&TEXT(w_C,"0%")&"；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"'
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -527,8 +528,8 @@ def build(path, ov=None, sens=None, rev=None):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}"); V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後（韓元）", [f"=dcf_{s}" for s in SC], "DCF 頁")
     cf = lambda s, k, c="G": f"PL!{c}{PR[s][k]}"
-    r_ev = vrow("EV（FY2027 營收 × 同業 EV／營收中位數，₩B）", [f"={cf(s,'rev')}*ms_all" for s in SC],
-                "四個產品類別同屬機器人整機，用同一組同業（斗山機器人、優必選、越疆）；Comparable 取用年度 FY2027（預設）")
+    r_ev = vrow("EV（FY2028 營收 × 同業 EV／營收中位數，₩B）", [f"={cf(s,'rev','H')}*ms_all" for s in SC],
+                "四個產品類別同屬機器人整機，用同一組同業（斗山機器人、優必選、越疆）；取用年度 FY2028：目標價在 12 個月後，前瞻倍數乘那時的未來 12 個月，與 DCF 同一時點；改用 FY2027 的結果見下方對照列")
     r_nct = vrow("目標時點淨現金（₩B）＝2026-06-30 淨現金 ＋ Stub FCFF ＋ FY2027 FCFF", [f"=dcf_nc+{cf(s,'fcff','F')}*stub_frac+{cf(s,'fcff','G')}" for s in SC], "虧損期現金消耗計入")
     r_cu = vrow("Comparable（未調整）：同業 EV／營收法（韓元／股）", [f"=MAX(0,{L}{r_ev}+{L}{r_nct})/sh_v*1000" for L in "BCD"], "股權價值 ÷ 評價日股數")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "相對倍數係數 1.00（未調整：缺歷史相對倍數）")
@@ -560,9 +561,10 @@ def build(path, ov=None, sens=None, rev=None):
     r_pd1 = one("期間：模型折現（評價日 2026-12-31 → 2027-12-31，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
-    r_evs = one("隱含 EV／營收：加權目標價隱含 EV ÷ 情境 B FY2027 營收", f"=(B{r_tp}*sh_v/1000-dcf_nc)/PL!G{PR['B']['rev']}", "分母：模型情境 B FY2027 營收")
+    r_evs = one("隱含 EV／營收：加權目標價隱含 EV ÷ 情境 B FY2028 營收", f"=(B{r_tp}*sh_v/1000-dcf_nc)/PL!H{PR['B']['rev']}", "分母：模型情境 B FY2028 營收")
     r_pxs = one("現價 EV ÷ 情境 B FY2027 營收（倍）", f"=(px*sh_v/1000-dcf_nc)/PL!G{PR['B']['rev']}", "分母：模型情境 B FY2027 營收")
     r_self = one("現價 EV／營收（情境 B FY2027）÷ 同業中位數", f"=B{r_pxs}/ms_all", "只作對照")
+    r_y27 = one("對照：Comparable 改用 FY2027 營收時的加權目標價（韓元）", "=" + "+".join(f"w_{s}*(w_dcf*dcf_{s}+(1-w_dcf)*rel_k*MAX(0,{cf(s,'rev')}*ms_all+{'BCD'[SC.index(s)]}{r_nct})/sh_v*1000)" for s in SC), "少算一年的舊口徑；只作對照")
     r_need = one("支持現價所需 FY2027 營收（以同業中位數倍數，₩B）", "=(px*sh_v/1000-dcf_nc)/ms_all", "反向檢驗：市值 − 淨現金 ＝ 營收 × 同業中位數")
     r_needk = one("支持現價所需 FY2027 營收（以韓國同業斗山機器人倍數，₩B）", "=(px*sh_v/1000-dcf_nc)/ms_kr", "反向檢驗：改用韓國掛牌同業的倍數")
     r_b27 = one("模型情境 B FY2027 營收（₩B）", f"=PL!G{PR['B']['rev']}", "對照上兩列")
@@ -575,7 +577,7 @@ def build(path, ov=None, sens=None, rev=None):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "#,##0.00"
     for rr_ in (r_tp, r_dcft, r_cmpt, r_px): V[f"B{rr_}"].number_format = "#,##0"
     V.column_dimensions["A"].width = 72; V.column_dimensions["F"].width = 60
-    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
+    VR = dict(y27=r_y27, tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, ca=r_ca, ev=r_ev, nct=r_nct, pd2=r_pd2, evs=r_evs, gj=r_gj, cov=r_cov, wk=r_wk, self=r_self, px=r_px,
               pxs=r_pxs, need=r_need, needk=r_needk, b27=r_b27, a27=r_a27, im27=r_im27)
 
@@ -584,7 +586,7 @@ def build(path, ov=None, sens=None, rev=None):
     RC["A1"] = "Recon — 與券商預估、公司揭露、線模型對照；反解（整本重算）"
     hdr(RC, 2, ["項目", "模型（情境 B）", "券商、公司或線模型", "差", "說明"])
     B_ = PR["B"]
-    rc = [("FY2026 營收 vs 券商（iM 證券）預估", f"=PL!F{B_['rev']}", "=cons_rev26", "單一券商（2026-08-19，第 3 季財報前，只作歷史對照；Interested-party）；彙整共識未找到。前三季實績 353 億，全年要到 710 億需第 4 季 357 億（去年同季 130 億）"),
+    rc = [("FY2026 營收 vs 券商（iM 證券）預估", f"=PL!F{B_['rev']}", "=cons_rev26", "單一券商（iM 證券 2026-12-10；Interested-party）；彙整共識未找到。券商第 4 季估 184 億韓元，本模型約 141 億"),
           ("FY2027 營收 vs 券商（iM 證券）預估", f"=PL!G{B_['rev']}", "=cons_rev27", "同上"),
           ("FY2028 營收 vs 券商（iM 證券）預估", f"=PL!H{B_['rev']}", "=cons_rev28", "同上"),
           ("FY2028 營業利益率 vs 券商（iM 證券）預估", f"=PL!H{B_['opm']}", "=cons_opm28", "券商假設毛利率約 63%、費用率約 22%；公司歷史毛利率 33%–52%"),
@@ -592,7 +594,7 @@ def build(path, ov=None, sens=None, rev=None):
           ("FY2026 移動型人形銷量（台）vs 現有年產能", f"=PL!F{B_['u']}", "=cap_mh", "產能約 120 台為媒體轉述（edaily 2026-08-14）；世宗新廠產能未找到；銷量由 Assumed 每台營收換算"),
           ("FY2027 移動型人形銷量（台）vs 現有年產能", f"=PL!G{B_['u']}", "=cap_mh", "基準已假設擴產到現有產能的兩倍以上"),
           ("移動型人形每台營收（美元）vs 線模型 2026 全尺寸出廠售價", f"=對帳!B{RE_ASP}", f"=對帳!C{RE_ASP}", "口徑不同（輪式雙臂 vs 全尺寸雙足）；只看量級"),
-          ("加權目標價 vs 券商目標價（韓元）", "=tp", "=cons_tp", "iM 證券 1 家（2026-08-19；2028 年營收 × 40 倍）；彙整共識目標價未找到")]
+          ("加權目標價 vs 券商目標價（韓元）", "=tp", "=cons_tp", "iM 證券 1 家（2026-12-10；2028 年營收 × 44.4 倍）；彙整共識目標價未找到")]
     for i, (l, a, b_, n) in enumerate(rc, 3):
         RC.cell(i, 1, l); RC.cell(i, 2, a); RC.cell(i, 3, b_); RC.cell(i, 4, f"=B{i}-C{i}"); RC.cell(i, 5, n)
     i = 3 + len(rc) + 1
@@ -660,7 +662,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README（工作表；文字由公式組字）----------------
     RD["A1"] = f"Rainbow Robotics（277810.KQ）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-11-29（第 3 季財報報導、資料商；2026-06-30 資產負債表）；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 韓元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-29（第 3 季財報報導、資料商；2026-06-30 資產負債表）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 韓元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：Rainbow Robotics 的股價由輪式雙臂移動型人形（RB-Y1、RB-Y2）能否從研究機構與三星電子內部試用走到工廠規模部署決定——移動型人形營收＝全球人形出貨（線模型）× Rainbow 占比 × 每台營收（借用線模型售價學習曲線）；協作機器人營收隨全球協作裝機（線模型）並扣份額與價格流失；其他機器人與零組件服務以成長路徑建模"
     RD["A4"] = (f'="在 FY2027 Rainbow 占全球人形出貨情境 B "&TEXT(shr27_B,"0.00%")&"（約 "&TEXT(PL!G{B_["u"]},"#,##0")&" 台）、之後每年 "&TEXT(dshr_B*100,"+0.00;-0.00")&" 個百分點、合併毛利率由 "&TEXT(gm_fy26,"0%")&" 收斂到 "&TEXT(gm_lt_B,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 韓元（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、同業 EV／營收法 "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&" 十億韓元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 韓元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'

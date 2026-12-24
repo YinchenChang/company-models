@@ -130,7 +130,7 @@ inp("gm_adj_C28", "情境 C：FY2028 毛利率額外調整（韓華、ASMPT 價�
 inp("gm_adj_C29", "情境 C：FY2029 毛利率額外調整", "pt", -0.08, -0.05, 0.0, "Assumed", "無", "—")
 inp("nioi", "淨利 ÷ 營業利益", "x", 0.72, "=a25_ni/a25_oi", 0.95, "Derived", "基準＝FY2025 實績 0.851；低＝FY2024–25 平均 0.72（FY2024 有金融資產評價損失）；高＝近 12 月（2026-06）0.95（含 SpaceX 等投資評價益，一次性）", "valueline 近 12 月：淨利 2,220、營業利益 2,342")
 inp("shares", "股數（2026 第三季稀釋加權＝第三季淨利 ÷ 稀釋 EPS）", "百萬股", None, "=Q!J9/Q!J10*100", None, "Derived", "DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13）：第三季淨利 349.378 億 ÷ 稀釋 EPS 367 ≈ 95.20M（規格 3a：稀釋明細未取得、與期末流通差 1% 內，用最近一季稀釋加權）", "期末流通 94,853,002 股（發行 95,312,200 − 自己株式 459,198；DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13）「4. 주식의 총수」）；v0.4.8 前＝FY2025 淨利 ÷ 2,231.7 ≈ 95.89M（Gemini A01-hanmi-02）")
-inp("fx", "匯率（只用於對帳的美元換算）", "₩/US$", *SIL.vals("fx_krw"), "Assumed", "無：本模型以韓元建模，匯率不進損益", "—")
+inp("fx", "匯率（只用於對帳的美元換算）", "₩/US$", 1250, 1336, 1423, "Assumed", "Yahoo Finance 2026-12-23 收盤 1,336.33；10 月中到 12 月都在 1,320–1,363。本模型以韓元建模，匯率不進損益", "—")
 sec("H. 估值、共識與對帳來源")
 for s in SC:
     inp(f"pk_{s}", f"情境 {s}：設備市場見頂年度（日曆年；循環位置規則用）", "年", None, PEAK[s], None, "Derived", PEAK_SRC[s], "設備股共用規則（tools/cycle_position.py）：FY(t) 早於見頂年＝中段、等於＝見頂、晚於＝谷底；本公司會計年度＝日曆年" if s == "A" else "同上")
@@ -535,7 +535,7 @@ lines = [("韓美半導體 Hanmi Semiconductor（042700.KS）收支與估值模�
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
-CFG_V2 = dict(cols=COL, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('BE Semiconductor（BESI）', 'BESI.AS', '=25.82*152/145.1', '2026-11-04', 'stockanalysis.com statistics：Forward PE 25.82（2026-10-23，收盤 145.10）× Yahoo Finance 日線收盤 2026-11-04 152.00 ÷ 145.10（v0.4.2 第三輪修正）'),('ASMPT', '0522.HK', 30.26, '2026-09-23', 'stockanalysis.com statistics：Forward PE（2026-09-23）；2026-09-23 收盤未取得，未換算到 2026-11-04，沿用原值'),('Kulicke & Soffa', 'KLIC', '=12.61*68.44/73.71', '2026-11-04', 'stockanalysis.com statistics：Forward PE 12.61（2026-10-23，收盤 73.71）× Yahoo Finance 日線收盤 2026-11-04 68.44 ÷ 73.71'),('Disco', '6146.T', '=26.01*47370/49290', '2026-11-04', 'stockanalysis.com statistics：Forward PE 26.01（2026-10-23，收盤 49,290）× Yahoo Finance 日線收盤 2026-11-04 47,370 ÷ 49,290')], fwd={2027: "2/12", 2028: "10/12"}, fwd_note='約 2027-10 時的未來 12 月 ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
+CFG_V2 = dict(cols=COL, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('BE Semiconductor（BESI）', 'BESI.AS', '=25.82*152/145.1', '2026-11-04', 'stockanalysis.com statistics：Forward PE 25.82（2026-10-23，收盤 145.10）× Yahoo Finance 日線收盤 2026-11-04 152.00 ÷ 145.10（v0.4.2 第三輪修正）'),('ASMPT', '0522.HK', 30.26, '2026-09-23', 'stockanalysis.com statistics：Forward PE（2026-09-23）；2026-09-23 收盤未取得，未換算到 2026-11-04，沿用原值'),('Kulicke & Soffa', 'KLIC', '=12.61*68.44/73.71', '2026-11-04', 'stockanalysis.com statistics：Forward PE 12.61（2026-10-23，收盤 73.71）× Yahoo Finance 日線收盤 2026-11-04 68.44 ÷ 73.71'),('Disco', '6146.T', '=26.01*47370/49290', '2026-11-04', 'stockanalysis.com statistics：Forward PE 26.01（2026-10-23，收盤 49,290）× Yahoo Finance 日線收盤 2026-11-04 47,370 ÷ 49,290')], fwd={2027: "0/12", 2028: "12/12"}, fwd_note='目標日 2027-12-23 之後的 12 個月 ≈ FY2028 全年（會計年度＝日曆年），與 DCF 推到 2027 年底同一時點；前版用 2／12 × FY2027＋10／12 × FY2028，等於 2027 年 10 月的時點', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
     cur='₩',
     unit_rev='₩億',
     unit_ni='₩億',
@@ -1056,6 +1056,9 @@ print(P1120.apply(wb, _HERE, dict(ver="v0.4.7", old_ver="v0.4.6", tk="042700.KS"
 # v0.4.8（2026-12-07，Gemini G-A01 第 09 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-07", note='依 DART 原文更正（Gemini G-A01 第 09 批 hanmi-02、03）——FY2025 EPS 2,231.7（口徑不明）→ 稀釋 2,248（基本 2,256）；評價與 EPS 股數 95.89 → 95.20 百萬股（第三季淨利 ÷ 稀釋 EPS）；補第二、三季淨利與稀釋 EPS；資產負債表日 6 月 30 日 → 9 月 30 日（現金 895.8 → 1,400.7、投資 666.6 → 1,117.6 含投資性不動產 578.6、租賃 22.8 → 18.9），stub 期改第四季；12 個月內股利改 2026 年 4 月支付的 758.8 億 ÷ 評價用股數（每股約 797 韓元）；情境 B 係數文字改讀現行值', short='DART 原文更正 EPS、股數、9 月 30 日淨現金橋與股利（Gemini G-A01 第 09 批）'))
+# v0.5（2026-12-24）：相對倍數剔除停更年度（tools/relative_multiple.py 共用規則）；其他假設不變
+print(_vn.apply(wb, prev='v0.4.8', ver='v0.5', built="2026-12-24", note='相對倍數調整係數 0.67 → 0.84：Bloomberg 前瞻本益比在 2018 年 11 月到 2020 年 10 月兩個年度窗口都停在 7.992 倍、沒有更新，改為剔除（全部個股同一條規則）。營收、獲利與現金流折現的假設不變。承重假設是 2028 年 HBM 鍵合機採購量：模型推得的全市場金額遠低於競爭者 ASMPT 的估計，壓力測試見 README.md。同日第二輪複核：同業比較法的前瞻每股盈餘改用目標日之後的 12 個月（2028 年全年；前版的權重等於 2027 年 10 月的時點，與現金流折現差兩個月）；同業前瞻本益比改用 2026-12-23 收盤與最新共識', short='相對倍數剔除停更年度，係數 0.67 → 0.84；同業倍數與時點更新'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "hanmi")  # 每週換價（tools/weekly_px/README.md）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peerfix as _pf; print(_pf.apply(wb, os.path.dirname(os.path.abspath(__file__))))  # 同業前瞻本益比改最新共識（data/inputs/peers.csv）
 wb.save(sys.argv[1])
 print("PB", {s: PB[s] for s in SC}); print("SUMR", SUMR); print("VAL", VAL, "fwd rows to", fr, "SENS_LAST", SENS_LAST, "Recon last", rr_)

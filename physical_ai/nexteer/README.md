@@ -1,28 +1,28 @@
-# physical_ai/nexteer — 耐世特 Nexteer（1316.HK）個股模型 v0.1
+# physical_ai/nexteer — 耐世特 Nexteer（1316.HK）個股模型 v0.2
 
-資料截止日 2026-11-18（財報與資料商）；成品日 2026-11-23；股價基準日 2026-12-23（收盤 4.96 港元）；目標價時點 2027-12-23｜build_id `nexteer-v0.1-4034457a63`｜成品 `dist/20261123_耐世特個股模型_v0.1.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026-11-18（財報與資料商）；成品日 2026-12-24；股價基準日 2026-12-23（收盤 4.96 港元）；目標價時點 2027-12-23｜build_id `nexteer-v0.2-2870e8c94e`｜成品 `dist/20261224_耐世特個股模型_v0.2.xlsx`（LibreOffice 重算，錯誤值 0）
 
 港交所主板上市；財報美元（IFRS），股價與目標價港元（USD/HKD 7.8426，2026-11-20）。本 README 的數字由 `build_nexteer.py` 從重算後的成品讀出產生，不手寫。
 
 ## 命題
 命題：耐世特是電動轉向（EPS）為主的轉向與傳動軸 Tier 1；實體 AI 的切入點是線控轉向（SBW）——SBW 營收＝中國 SBW 市場（線模型）× 份額 ＋ 海外 SBW，扣除替代自家 EPS 的抵減；北美、亞太、EMEASA 三個官方地區分部的傳統業務以成長路徑建模
 
-**結論（條件式）：** 在北美／亞太傳統業務 EBITDA 率維持近四季 7.5%／16.6%、中國 SBW 市場依線模型基準且耐世特 FY2030 份額 15% 的基準假設下：加權目標價 6.88 港元（DCF 7.75、Comparable 6.01），上檔空間 +38.8%，估值評等 買進；收支關卡 通過（情境 B FY2026–30 自由現金流扣股利 457 百萬美元）；投資建議 買進
+**結論（條件式）：** 在北美／亞太傳統業務 EBITDA 率維持近四季 7.5%／16.6%、中國 SBW 市場依線模型基準且耐世特 FY2030 份額 15% 的基準假設下：加權目標價 6.35 港元（DCF 7.75、Comparable 4.95），上檔空間 +28.1%，估值評等 買進；收支關卡 通過（情境 B FY2026–30 自由現金流扣股利 457 百萬美元）；投資建議 買進
 
-距最近級距邊界 11.2 個百分點；翻轉目標價（升一級／降一級）7.44／6.20 港元。上檔三段歸因：DCF +28.1%、未調整 Comparable +10.6%、相對倍數調整 +0.0%。SBW 在 FY2030 占營收 12.9%（情境 B）
+距最近級距邊界 3.1 個百分點；翻轉目標價（升一級／降一級）7.44／6.20 港元。上檔三段歸因：DCF +28.1%、未調整 Comparable -0.1%、相對倍數調整 +0.0%。SBW 在 FY2030 占營收 12.9%（情境 B）
 
-**一句話：** 耐世特 FY2025 營收 4.58 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 10.1 倍、EV／EBITDA 約 2.3 倍、淨現金約占市值 26%）。把 SBW 全部拿掉，加權目標價 6.66 港元（-3.2%），上檔仍有 +34.3%、評等 買進：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境是加分項，在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
+**一句話：** 耐世特 FY2025 營收 4.58 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 10.1 倍、EV／EBITDA 約 2.3 倍、淨現金約占市值 26%）。把 SBW 全部拿掉，加權目標價 6.14 港元（-3.3%），上檔仍有 +23.8%、評等 中立：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境貢獻不大，但離買進門檻很近，拿掉它就降到中立；在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；港元）
 | 情境 | DCF（推到 12 個月後） | Comparable（P/E） | 情境目標價 |
 |---|---|---|---|
-| 情境 A（樂觀） | 10.57 | 7.63 | 9.10 |
-| 情境 B（基準） | 7.59 | 6.12 | 6.86 |
-| 情境 C（保守） | 5.25 | 4.19 | 4.72 |
+| 情境 A（樂觀） | 10.57 | 6.29 | 8.43 |
+| 情境 B（基準） | 7.59 | 5.04 | 6.32 |
+| 情境 C（保守） | 5.25 | 3.45 | 4.35 |
 
-- 加權目標價 **6.88 港元**（DCF 7.75、Comparable 6.01），現價 4.96（2026-11-20 收盤），上檔 +38.8%，估值評等 **買進**；收支關卡 通過（情境 B FY2026–30 自由現金流扣股利 457 百萬美元；情境 A／C 525／364）→ 投資建議 **買進**。
-- 方法：DCF 標準版 FCFF（11.59%／11.96%／3.00%／11.59%，為 WACC／ke／g／RONIC；美元現金流、美國 10 年期 rf）50%＋Comparable 50%（同業 5 家前瞻 P/E 中位數 12.61 倍 × FY2028 EPS）。相對倍數係數 1.00（未調整：缺歷史相對倍數）；Sens 另列 0.75（現行折價持續）。
-- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）14.2 倍；賣方 15 位平均目標價 7.19 港元（2026-11-18，Interested-party）。
+- 加權目標價 **6.35 港元**（DCF 7.75、Comparable 4.95），現價 4.96（2026-12-23 收盤），上檔 +28.1%，估值評等 **買進**；收支關卡 通過（情境 B FY2026–30 自由現金流扣股利 457 百萬美元；情境 A／C 525／364）→ 投資建議 **買進**。
+- 方法：DCF 標準版 FCFF（11.59%／11.96%／3.00%／11.59%，為 WACC／ke／g／RONIC；美元現金流、美國 10 年期 rf）50%＋Comparable 50%（同業 9 家前瞻 P/E 中位數 10.38 倍 × FY2028 EPS）。相對倍數係數 1.00（未調整：缺歷史相對倍數）；Sens 另列 0.75（現行折價持續）。
+- 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）13.1 倍；賣方 15 位平均目標價 7.19 港元（2026-11-18，Interested-party）。
 
 ## 營收分部（官方地區分部；PL 頁三情境，情境 B，US$M）
 | 列 | FY2023 | FY2024 | FY2025 | FY2026 | FY2027 | FY2028 | FY2029 | FY2030 | FY2031 | FY2032 |
@@ -55,38 +55,38 @@
 | 北美傳統業務年增與 EBITDA 率（gna、m_na） | 北美分部半年 EBITDA 率（1H26 7.3%）、GM 北美產量 |
 | 亞太 EBITDA 率（m_ap） | 亞太分部半年 EBITDA 率（1H26 16.9%）、中國車廠訂單占比 |
 | 中國 SBW 份額（shr30） | 公司 SbW 量產專案數（1H26 2 個、累計獲 7 個）、中國 SBW 定點車型 |
-| 相對倍數（rel_k） | 耐世特前瞻 P/E ÷ 同業中位數（現行 0.80） |
+| 相對倍數（rel_k） | 耐世特前瞻 P/E ÷ 同業中位數（現行 0.98） |
 
 失效條件：北美分部 EBITDA 率連兩個半年低於 6.5%；GM 營收占比下降且無新專案遞補；亞太分部 EBITDA 率跌破 14%；SBW 量產專案到 2028 年仍不超過 4 個。各 Sens 案例的估值評等出現「中立、強力買進、買進」。
 
-**區間穩健性：** 強力買進只在點值成立，**不穩健**——距下緣 11.2 個百分點，Sens 共 71 案中有 7 案降到買進或以下（最低 4.72 港元，只看情境 C）；除「只看情境 C」為中立外，其餘案例都在買進以上。反解：北美 EBITDA 率降到 6.39%、或亞太降到 14.78%（其他不變）即降為買進；中國 SBW 份額在 0–60% 內都不會使評等降級。
+**區間穩健性：** 評等 買進，距最近評等邊界 3.1 個百分點；Sens 共 73 案中有 21 案評等不同，其中降到中立的是：SBW 替代自家 EPS 抵減率（高）、SBW EBITDA 率（低）、亞太傳統業務年增（情境 B）（低）、北美 EBITDA 率（低）、亞太 EBITDA 率（低）、EMEASA EBITDA 率（低）、FY2028 起 EBITDA 率調整（情境 B）（低）、其他與未分配 EBITDA（低）、折舊攤銷 ÷ 營收（高）、減損與其他調整（低）、有效稅率（高）、β（高）、ERP（高）、WACC ±1pt（高）、資本支出 ÷ 營收（高）、DCF 權重（低）、相對倍數係數（低）、只看情境 C、SBW 全無（中國與海外 SBW 皆為 0）、同業去掉拓普與 NSK（轉向、底盤 7 家）；最低 4.35 港元（只看情境 C）。反解：北美 EBITDA 率降到 7.24%、或亞太降到 16.15%（其他不變）即降一級；中國 SBW 份額（FY2030，情境 B）降到 1.3% 也會降級，因為上檔離買進門檻只有約 3 個百分點。
 
 ## 敏感度（整本重算；Sens 頁；影響最大的 8 項）
 | 驅動 | 設定 | 鍵 | 加權目標價 | 相對基準 | 估值評等 |
 |---|---|---|---|---|---|
-| 只看情境 A | w_A＝1，其餘 0 | `w_A` | 9.10 | +32.2% | 強力買進 |
-| 只看情境 C | w_C＝1，其餘 0 | `w_C` | 4.72 | -31.5% | 中立 |
-| 亞太 EBITDA 率（低） | m_ap＝0.14 | `m_ap` | 5.91 | -14.2% | 中立 |
-| 北美 EBITDA 率（高） | m_na＝0.09 | `m_na` | 7.79 | +13.2% | 強力買進 |
-| SBW EBITDA 率（低） | m_sbw＝0.08 | `m_sbw` | 5.99 | -13.0% | 中立 |
-| SBW EBITDA 率（高） | m_sbw＝0.2 | `m_sbw` | 7.78 | +13.0% | 強力買進 |
-| 相對倍數係數（低） | rel_k＝0.75 | `rel_k` | 6.13 | -10.9% | 中立 |
-| 北美 EBITDA 率（低） | m_na＝0.065 | `m_na` | 6.26 | -9.0% | 買進 |
+| 只看情境 A | w_A＝1，其餘 0 | `w_A` | 8.43 | +32.7% | 強力買進 |
+| 只看情境 C | w_C＝1，其餘 0 | `w_C` | 4.35 | -31.5% | 中立 |
+| 亞太 EBITDA 率（低） | m_ap＝0.14 | `m_ap` | 5.47 | -13.9% | 中立 |
+| SBW EBITDA 率（低） | m_sbw＝0.08 | `m_sbw` | 5.50 | -13.4% | 中立 |
+| SBW EBITDA 率（高） | m_sbw＝0.2 | `m_sbw` | 7.20 | +13.4% | 買進 |
+| 北美 EBITDA 率（高） | m_na＝0.09 | `m_na` | 7.18 | +13.0% | 買進 |
+| 相對倍數係數（低） | rel_k＝0.75 | `rel_k` | 5.73 | -9.7% | 中立 |
+| 北美 EBITDA 率（低） | m_na＝0.065 | `m_na` | 5.79 | -8.8% | 中立 |
 
-全部 71 案見 xlsx Sens 頁。
+全部 73 案見 xlsx Sens 頁。
 
 ## 反解（整本重算，格點搜尋；Recon 頁）
 | 反解目標 | 鍵 | 反解值 | 基準 | 說明 |
 |---|---|---|---|---|
 | 目標價＝現價（上檔 0%） | `shr30_B` | 區間 +0%～+60% 內無解 | 0.1500 | 情境 B 耐世特中國 SBW 份額 FY2030（情境 A／C 不動） |
 | 升一級邊界（上檔 +50%） | `shr30_B` | 區間 +0%～+60% 內無解 | 0.1500 | 情境 B 耐世特中國 SBW 份額 FY2030（情境 A／C 不動） |
-| 降一級邊界（上檔 +25%） | `shr30_B` | 區間 +0%～+60% 內無解 | 0.1500 | 情境 B 耐世特中國 SBW 份額 FY2030（情境 A／C 不動） |
-| 目標價＝現價（上檔 0%） | `m_na` | 0.0437 | LTM | 北美傳統業務調整後 EBITDA 率（三情境同動） |
-| 升一級邊界（上檔 +50%） | `m_na` | 0.0842 | LTM | 北美傳統業務調整後 EBITDA 率（三情境同動） |
-| 降一級邊界（上檔 +25%） | `m_na` | 0.0639 | LTM | 北美傳統業務調整後 EBITDA 率（三情境同動） |
-| 目標價＝現價（上檔 0%） | `m_ap` | 0.1149 | LTM | 亞太傳統業務調整後 EBITDA 率（三情境同動） |
-| 升一級邊界（上檔 +50%） | `m_ap` | 0.1807 | LTM | 亞太傳統業務調整後 EBITDA 率（三情境同動） |
-| 降一級邊界（上檔 +25%） | `m_ap` | 0.1478 | LTM | 亞太傳統業務調整後 EBITDA 率（三情境同動） |
+| 降一級邊界（上檔 +25%） | `shr30_B` | 0.0134 | 0.1500 | 情境 B 耐世特中國 SBW 份額 FY2030（情境 A／C 不動） |
+| 目標價＝現價（上檔 0%） | `m_na` | 0.0500 | LTM | 北美傳統業務調整後 EBITDA 率（三情境同動） |
+| 升一級邊界（上檔 +50%） | `m_na` | 0.0947 | LTM | 北美傳統業務調整後 EBITDA 率（三情境同動） |
+| 降一級邊界（上檔 +25%） | `m_na` | 0.0724 | LTM | 北美傳統業務調整後 EBITDA 率（三情境同動） |
+| 目標價＝現價（上檔 0%） | `m_ap` | 0.1251 | LTM | 亞太傳統業務調整後 EBITDA 率（三情境同動） |
+| 升一級邊界（上檔 +50%） | `m_ap` | 0.1978 | LTM | 亞太傳統業務調整後 EBITDA 率（三情境同動） |
+| 降一級邊界（上檔 +25%） | `m_ap` | 0.1615 | LTM | 亞太傳統業務調整後 EBITDA 率（三情境同動） |
 
 ## 對帳（線層級變數；xlsx「對帳」頁）
 讀線 2 智慧車模型 `physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`「下游取數」：中國 SBW 市場 2026／2030／2032（D44、C45:E45、C46:E46 等；情境 A＝高、B＝基準、C＝低）→ In `lmk26_*`、`lmk30_*`、`lmk32_*`。SBW 滲透率、每套價值、L3 滲透率只作說明。**與線模型不一致的地方：** (1) 線模型 2026 滲透率 5%（約 90 萬套）× 媒體所稱耐世特份額 35% 會推得 2026 年中國 SBW 營收約 3.8 億美元，與耐世特 1H26 只有 2 個量產專案不符；本模型不改線值，以 2026 有效份額 2%（Assumed）吸收，並建議線模型複核 2026 滲透率口徑（量產裝車 vs 定點）。(2) 線模型未建海外 SBW，本模型自設 `os26`、`os30_*`。
@@ -96,7 +96,7 @@
 - FY2023 地區分部 EBITDA、折舊攤銷、資本支出未取得（本版只取 2024 年度公告的比較期損益）；FY2025 工程研發、銷管費為年報管理層討論取整值。
 - 1H 分部 EBITDA 取自中期簡報（百萬美元取整）；1H 其他與未分配 EBITDA 由合計減分部推得。
 - 合資權益帳面值未取得，DCF 未計合資價值（年應佔利益約 5 百萬美元，估計影響低於 1%）；國家風險溢酬未查 Damodaran 當期值（Assumed 0.8%）。
-- 同業前瞻 P/E 頁面日期 2026-09-18 到 11-13 不一，已用頁面報價與 2026-11-20 收盤等比例換算（Derived）；捷太格特不在收盤 csv，報價日未取得 11-20；伯特利頁面日期不明，不列；同業 5 家少於 8 家，不做迴歸。
+- 同業前瞻 P/E 頁面日期 2026-09-18 到 11-13 不一，已用頁面報價與最新收盤等比例換算（Derived）；捷太格特不在收盤檔，停在 2026-11-13 頁面值；HL 萬都停在 2026-12-11、BorgWarner 2026-12-18、Aptiv 2026-10-27；伯特利頁面日期不明，不列；同業 9 家，不做迴歸。
 - β 兩來源差距大（耐世特 5 年 β 1.85 vs 同業 0.67）；Sens 已列 ±0.3。
 - 共識 FY2027 起逐年值未取得（資料商付費牆）。
 - 未做：未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）。
@@ -106,21 +106,22 @@ in_layout 通過；sens_coverage（--require-keycol）通過；check_governance 
 
 ## 檔案
 - `build_nexteer.py`：建置＋整本重算 Sens／反解＋產生本 README、`segments.json`、`sens.json`。
-- `dist/20261123_耐世特個股模型_v0.1.xlsx`：成品（工作表 README、In、Hist、PL、DCF、Val、Recon、Sens、對帳、Risk、Sources）。
-- `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/20261123_耐世特個股模型_v0.1.html`。
+- `dist/20261224_耐世特個股模型_v0.2.xlsx`：成品（工作表 README、In、Hist、PL、DCF、Val、Recon、Sens、對帳、Risk、Sources）。
+- `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/20261224_耐世特個股模型_v0.2.html`。
 
 ## 核對指令
 ```
-python3 tools/in_layout/check_in_layout.py physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx
-python3 tools/sens_coverage/check_sens_coverage.py physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx --require-keycol
-python3 tools/model_governance/check_governance.py physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx --html physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.html
-python3 tools/model_governance/check_rating_gate.py physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx --strict
-python3 tools/model_governance/check_zero_rows.py physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx
-python3 tools/model_governance/check_cached_values.py physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx
+python3 tools/in_layout/check_in_layout.py physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.xlsx
+python3 tools/sens_coverage/check_sens_coverage.py physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.xlsx --require-keycol
+python3 tools/model_governance/check_governance.py physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.xlsx --html physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.html
+python3 tools/model_governance/check_rating_gate.py physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.xlsx --strict
+python3 tools/model_governance/check_zero_rows.py physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.xlsx
+python3 tools/model_governance/check_cached_values.py physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.xlsx
 python3 tools/segment_check/check_segments.py physical_ai/nexteer
 python3 tools/company_html/check_company_html.py physical_ai/nexteer
-python3 tools/company_html/check_layout_v13.py physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.html --xlsx physical_ai/nexteer/dist/20261123_耐世特個股模型_v0.1.xlsx
+python3 tools/company_html/check_layout_v13.py physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.html --xlsx physical_ai/nexteer/dist/20261224_耐世特個股模型_v0.2.xlsx
 ```
 
 ## 版本紀錄
-- v0.1（2026-11-23）：初版。
+- v0.2（2026-12-24）：接上每週換價（v0.1 沒有換價清單，現價與同業倍數一直停在 2026-11-20）；同業由 5 家補到 9 家（加入 HL 萬都、舍弗勒、BorgWarner、Aptiv），中位數由 12.6 降到 10.4 倍；營運假設未改。現價 4.96 港元（2026-12-23），加權目標價 6.35、上檔 +28.1%、買進。
+- v0.1（2026-11-23）：初版。現價 4.18（2026-11-20 收盤）；加權目標價 6.70、上檔 +60.2%、強力買進。

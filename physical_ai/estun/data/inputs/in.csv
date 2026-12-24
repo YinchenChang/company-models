@@ -55,6 +55,6 @@ g_cap,0.03,%,Assumed,,,DCF 標準規格：3%，且不超過計價幣別 10 年�
 g_tv,"=MIN(g_cap,rf)",%,Derived,0.01,0.03,"＝MIN(g_cap, rf)",,永續成長率,,
 ronic_sp,0,pt,Assumed,,0.05,RONIC 預設＝WACC（新投資價值中性）,,RONIC − WACC,,
 tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節敏感度,,終值改用 FCFF ×（1＋g）（0＝否，1＝是）,,
-pe_peer,=MEDIAN(Comp!F5:F9),x,Derived,=MIN(Comp!F5:F9),=MAX(Comp!F5:F9),＝Comp 頁 5 家核心同業（匯川＋4 家日本同業；2026-11-20 收盤 ÷ 本專案模型 FY2027 EPS）中位數,,同業前瞻 P/E 中位數,,
+pe_peer,=MEDIAN(Comp!J5:J9),x,Derived,=MIN(Comp!J5:J9),=MAX(Comp!J5:J9),＝Comp 頁 5 家核心同業（匯川＋4 家日本同業；2026-11-20 收盤 ÷ 本專案模型 FY2027 EPS）中位數；前瞻 P/E 逾 100 倍者由公式自動排除（見 Comp 頁進中位數欄）,,同業前瞻 P/E 中位數,,
 rel_k,1.0,x,Assumed,,3.0,1.00（未調整：缺本公司對同業十年相對倍數歷史；同業已含 A 股的匯川）；高案 3 倍反映 A 股機器人題材溢價（未查核，不作依據）,,相對倍數係數（本公司 ÷ 同業）,,
 w_dcf,0.5,%,Assumed,0.3,0.7,個股模型原則第 4 節預設 DCF 50%＋同業倍數 50%,,DCF 權重（Comparable＝1 − 本值）,,

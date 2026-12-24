@@ -1,12 +1,12 @@
 # HTML 一頁摘要的敏感度情境（Z5；r2：招股章程 P1 後依 tools/sensitivity_r2.yaml 重設）。
 # 只定義「改哪些輸入格」，不含數值參數：值一律取自 Excel（Inputs 低／高欄），
-# 翻轉點取自 docs/reports/20261213_v0.1.9_敏感度.json（v0.1.9 重算）（tools/sensitivity_z4.py --yaml tools/sensitivity_r2.yaml，以 engine 執行 Excel 二分搜尋的結果）。
+# 翻轉點取自 docs/reports/20261224_v0.2_敏感度.json（v0.2 重算）（tools/sensitivity_z4.py --yaml tools/sensitivity_r2.yaml，以 engine 執行 Excel 二分搜尋的結果）。
 # 覆寫寫法（鍵＝INP_nnn 或 SRC_ZP_nnn 具名範圍）：
 #   lo / hi          → 該 Inputs 列的「低」「高」欄
 #   {flip: f_xxx}    → 敏感度 JSON flips[id＝f_xxx].value
 #   0                → 歸零（只用於「只計部分已到位融資」情境：把該筆 SRC_ZP 融資淨額設為 0）
 # 計算一律由 Excel 執行：build_html.py 以 LibreOffice 重算；tests/test_html.py 以 engine（pycel）重算比對。
-flips_json: docs/reports/20261213_v0.1.9_敏感度.json
+flips_json: docs/reports/20261224_v0.2_敏感度.json
 
 scenarios:
   base: {label: 基準, set: {}}
@@ -31,7 +31,7 @@ scenarios:
   only_pl1: {label: 只計 IPO＋2026-07 配售, set: {SRC_ZP_544: 0, SRC_ZP_547: 0, SRC_ZP_545: 0}}
   ipo_only: {label: 只計 IPO, set: {SRC_ZP_536: 0, SRC_ZP_544: 0, SRC_ZP_547: 0, SRC_ZP_545: 0}}
   # 翻轉點（r2：P1 後重算；每一點在該值以 LibreOffice 重算 Excel 驗證）
-  # 命題 1（2030 每 VR 等值 GW 差額＝0）：只剩研發項下算力費占比；每 GW 價格、最低毛利、研發占比路徑、2H26 任務成長、營業成本計算服務費占比在搜尋範圍內不存在
+  # 命題 1（2030 每 VR 等值 GW 差額＝0）：v0.2 重算後為研發項下算力費占比、營業成本計算服務費占比；每 GW 價格、研發占比路徑在搜尋範圍內不存在
   flip_rdfee: {label: 翻轉點：研發項下算力費占研發開支（命題 1）, set: {INP_137: {flip: f_rdfee}}}
   flip_util: {label: 只列：Coding Plan 額度使用率（η 同步重校準的假象，不列入翻轉點）, set: {INP_060: {flip: f_util}}}
   # 命題 2（2030 前累計外部資金需求＝0；v0.1.9 起往「變差」方向的翻轉點）：

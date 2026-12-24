@@ -67,7 +67,7 @@
    "cell": "D29",
    "kind": "date",
    "anchor": "2026-11-20",
-   "symbol": "4585.TW"
+   "symbol": "3231.TW"
   },
   {
    "sheet": "Val",
@@ -108,9 +108,9 @@
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
-   "symbol": "4585.TW",
-   "anchor": 171.0,
-   "anchor_close": 171.0
+   "symbol": "3231.TW",
+   "anchor": 147.0,
+   "anchor_close": 147.0
   },
   {
    "sheet": "Val",
@@ -153,11 +153,6 @@
    "cell": "C29",
    "kind": "sub",
    "subs": [
-    {
-     "symbol": "4585.TW",
-     "text": "171",
-     "anchor_close": 171.0
-    },
     {
      "symbol": "3231.TW",
      "text": "147",

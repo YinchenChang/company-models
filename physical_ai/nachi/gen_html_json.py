@@ -48,7 +48,7 @@ VR = {k: find(V, t, exact=False) for k, t in dict(
     gate="收支關卡：", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻",
     a3="上檔三段歸因：相對倍數調整貢獻", pd2="期間：持有", wk="WACC／ke／g／RONIC", pe="隱含前瞻 P/E", pe1="現價 ÷ 情境 B FY2027 EPS", pe2="現行前瞻 P/E（現價",
     pb="現價 ÷ 每股淨資產", tvb="DCF 終值占 EV（情境 B）", rob1="實體 AI 分部（機器人）占 FY2026 合併營收", rob2="實體 AI 分部（機器人）占估值比重",
-    mt="機械工具事業占情境 B", pt="部品事業占情境 B", g1="同業子群中位數（純展示）：機器人與 FA", g2="同業子群中位數（純展示）：軸承與線性").items()}
+    mt="機械工具事業占情境 B", pt="部品事業占情境 B", g1="同業子群中位數：機器人與 FA", g2="同業子群中位數：軸承與線性", y27="年度口徑對照：Comparable", y27t="年度口徑對照：用 FY2027", m7="同業挑法對照").items()}
 VR["gj"] = find(V, "入不敷出判定")
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
@@ -140,10 +140,10 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n3"), ("cash_v", "n1"), ("debt_v", "n1"), ("inv_v", "n1"), ("inv_k", "n2"), ("mi_v", "n1"))]
              + [[f"@DCF!A{DK['nc']}", f"@DCF!B{DK['nc']}|n1", "", ""], [f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n1", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n1", "", ""]]},
     {"type": "table", "caption": "上檔三段歸因、倍數與多角化比重", "head": ["項目", "數值"],
-     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("pb", "n2"), ("tvb", "p1"),
+     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("y27", "n0"), ("y27t", "n0"), ("m7", "n0"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("pb", "n2"), ("tvb", "p1"),
                                                              ("rob1", "p1"), ("rob2", "p1"), ("mt", "p1"), ("pt", "p1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E、中位數與子群", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_nab", "pe_nsk", "pe_thk", "pe_nidec", "pe_smc", "pe_sha", "pe_med", "pe_self")]
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_nab", "pe_nsk", "pe_thk", "pe_nidec", "pe_smc", "pe_sha", "pe_med", "w_fa", "pe_self")]
              + [[f"@Val!A{VR[k]}", vv(k, "B", "n2"), "", f"@Val!F{VR[k]}"] for k in ("g1", "g2")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0"))]}]}
@@ -203,7 +203,7 @@ drivers = {"id": "drivers", "title": "驅動因子：機器人（線層級裝機
     {"type": "h3", "text": "三、損益結構與全公司（利益率、現金流、折現）"},
     rng_tab("有敏感度區間的參數", (("mm_mt", "p0"), ("mm_pt", "p0"), ("mm_ot", "p0"), ("madj_B", "p1"), ("gm_fy26", "p1"), ("sga_el", "n2"), ("nci_fc", "n1"), ("extr_fy26", "n1"), ("nonop", "n1"), ("extr_fc", "n1"),
                          ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("pay_r", "p0"), ("lease_v", "n1"), ("inv_k", "n2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"),
-                         ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
+                         ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"), ("w_fa", "p0"))),
     {"type": "table", "collapse": True, "summary": "展開：FY2026 公司計畫（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ("guid_tool", "guid_mach", "guid_robo", "guid_bear", "guid_hydr", "guid_carh", "guid_stel", "guid_misc", "guid_rev",
                                                                    "guid_op_mt", "guid_op_pt", "guid_op_ot", "guid_op", "guid_ord", "guid_ni", "guid_eps", "guid_da", "guid_cx", "divd_fy26")]}]}

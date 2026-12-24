@@ -477,8 +477,8 @@ def coord_c0(wb, SIL, CR, HR):
     rd = [("硬體股基準：Siliconomics 現行基準", f"{SIL.VERSION}", f"siliconomics/data/{SIL.FILE}（讀 SIF_TestSoCMkt_Base、ts_tw_lo／ts_tw_hi、SIF_WTAnchor_Base；不讀 Wattonomics 覆蓋 Siliconomics；C4）", SIL.VERSION, "本模型屬硬體供應鏈個股（測試機），讀 Siliconomics"),
           ("Wattonomics 現行版本（另一側讀數來源）", wat_ver, "wattonomics/model/CURRENT；經 Siliconomics SIF_DeployGW_AltRatio_<年> 換算成另一側讀數", wat_ver, "只用於兩讀數（本頁上方）與 Sens 頁敏感度案例；不改基準"),
           ("SoC、記憶體測試機市場（CY，三情境）", "唯讀上游", f"advantest/dist/{advf}（基準情境市場與 Siliconomics SIF_TestSoCMkt_Base 核對一致，建置時斷言）", adv_ver, "PL 引擎：SoC 測試機營收＝市場 × 泰瑞達市占；記憶體同式"),
-          ("泰瑞達 SoC 測試機市占（FY2026 錨點隱含）", "=s_soc", "本模型自算：Q 頁 FY2026 錨點 SoC 營收 ÷ CY2026 SoC 測試機市場；非 Siliconomics 輸入", "v0.4.5", "A、B 情境維持；C 情境與 Advantest 互補（同源，不作 C0 比較基準）"),
-          ("Advantest SoC 市占 FY2026（互補基準）", "=adv_sh26", "Advantest 模型（Siliconomics recon 快照 markets.soc 同值）", adv_ver, "Advantest 自己的 CY2026 推得值；C 情境互補與 C0（實績）層級隱含值使用"),
+          ("泰瑞達 SoC 測試機市占（FY2026 下半年隱含）", "=s_soc", "本模型自算：Q 頁 FY2026 下半年 SoC 營收 ÷（CY2026 SoC 測試機市場 ÷ 2）；非 Siliconomics 輸入", "v0.5", "2027 年起三情境相同（同源，不作 C0 比較基準）"),
+          ("Advantest SoC 市占 FY2026（互補基準）", "=adv_sh26", "Advantest 模型（Siliconomics recon 快照 markets.soc 同值）", adv_ver, "Advantest 自己的 CY2026 推得值；C0（實績）層級隱含值使用"),
           ("顆數情境係數（CY2028、CY2029；說明用）", "=um28_B", "經台積電模型與 Advantest 模型讀入 In 頁 um28_B／um29_B（Siliconomics SIF_UnitsCoef_Base 為基準）", SIL.VERSION, "情境 B 的市場已含係數；本模型不另乘"),
           ("測試對 WFE 比長期區間（下緣、上緣）", "=tw_lo", "Siliconomics ts_tw_lo／ts_tw_hi（SIL.row9 讀入 In 頁 tw_lo、tw_hi）", SIL.VERSION, "Recon 頁 D 節（同源，不判定）")]
     for y in (2027, 2028, 2029):
@@ -700,14 +700,14 @@ def readme13(wb, HR, PLA, RVA, SNS, CR, CO):
         T(" 美元（"), TX(f"Sens!C{sd}/px-1", "+0.0%;-0.0%"), T("，評等"), REC5(f"(Sens!C{sd}/px-1)"), T("）。"))
     put("o1", T("目標價：加權目標價 "), TX(tp, "#,##0"), T(" 美元，比現價 "), TX("px", "#,##0"), T(" 美元高 "), TX(up, "0.0%"), T("，評等"), rec, T("。同業比較法（中位數 "), TX(pmed, "0.0"), T(" 倍 × 係數 "), TX(coef, "0.00"),
         T(" × 12 個月後 EPS "), TX(feps, "0.0"), T(" 美元）得 "), TX(cadj, "#,##0"), T("，DCF 得 "), TX(dcf, "#,##0"), T("，各占一半；分析師共識 "), TX(cons, "#,##0"), T(" 美元更高。"))
-    put("o2", T("模型盈餘高於共識：FY2027 EPS 基準情境 "), TX(f"Recon!E{r_e27}", "0.00"), T(" 美元（GAAP），比共識 "), TX(f"Recon!B{r_e27}", "0.00"), T("（Non-GAAP）高 "), TX(f"Recon!F{r_e27}", "0.0%"),
-        T("；測試機市場取自 Advantest 模型，FY2027 比 FY2026 高約四成，SoC＋記憶體測試機占晶圓前段設備 "), TX("Recon!E17", "0.0%"), T("，高於公司說的長期上緣。"))
+    put("o2", T("模型盈餘與共識相近：FY2027 EPS 基準情境 "), TX(f"Recon!E{r_e27}", "0.00"), T(" 美元（GAAP），比共識 "), TX(f"Recon!B{r_e27}", "0.00"), T("（Non-GAAP）差 "), TX(f"Recon!F{r_e27}", "0.0%"),
+        T("；測試機市場取自 Advantest 模型，FY2027 比 FY2026 高約四分之一，SoC＋記憶體測試機占晶圓前段設備 "), TX("Recon!E17", "0.0%"), T("，高於公司說的長期上緣。"))
     put("o3", T("最大變數是市場規模、市占與增量利益率（加權目標價相對基準）：SoC 測試機市場少一成半 "), TX(f"Sens!B{s_mk}", "+0.0%;-0.0%"), T("；SoC 市占 ±5 個百分點 "), TX(f"Sens!B{s_sh}", "+0.0%;-0.0%"), T("／"), TX(f"Sens!C{s_sh}", "+0.0%;-0.0%"),
         T("；增量利益率 40%／56% "), TX(f"Sens!B{s_inc}", "+0.0%;-0.0%"), T("／"), TX(f"Sens!C{s_inc}", "+0.0%;-0.0%"), T("；情境權重全給保守 "), TX(f"Sens!B{s_wts}", "+0.0%;-0.0%"), T("。這些是測試案例，不是門檻。"))
     put("o4", T("DCF 偏低的原因：基準與保守情境 FY2028 起營收近乎持平、淨利率下滑，終值年權重大。WACC "), TX("wacc", "0.0%"), T("；要支持現價，折現率須降到 "), TX(rv("w1"), "0.0%"),
         T("，或 FY2028 起現金流放大 "), TX(rv("s1"), "0.00"), T(" 倍。現價隱含 FY2028 營收約 "), TX(rv("rv1"), "#,##0"), T(" 百萬美元，模型 "), TX(rv("rv0"), "#,##0"), T("。"))
     put("o5", T("對帳中：CY2027–CY2029 的 AI SoC 測試機市場，Wattonomics 換算值只有 Siliconomics 基準的 "), TX(f"Coord!C{CR['ratio']}", "0.00"), T("～"), TX(f"Coord!D{CR['ratio']}", "0.00"),
-        T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 美元（"), f"Coord!C{CR['rec']}", T("），與現行基準讀數（"), f"Coord!B{CR['rec']}", T("）評等不同。個股不裁決。公司實績（SoC 營收 2026 年 Q1–Q3）對層級隱含值："),
+        T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 美元（"), f"Coord!C{CR['rec']}", T("），與現行基準讀數（"), f"Coord!B{CR['rec']}", T("）"), f'IF(Coord!C{CR["rec"]}=Coord!B{CR["rec"]},"評等相同","評等不同")', T("。個股不裁決。公司實績（SoC 營收 2026 年 Q1–Q3）對層級隱含值："),
         T("無可比實績（層級值同源；標參考）"), T("。"))
     put("drv", T("分部營收推導（情境 B）：SoC 測試機＝SoC 測試機市場 × 泰瑞達市占；記憶體測試機＝記憶體測試機市場 × 市占；IST 隨 SoC 市場；Product Test 與機器人逐年成長；五項相加為合併營收。FY2028 SoC "),
         TX(f"PL!F{rb['rsoc']}", "#,##0"), T("、記憶體 "), TX(f"PL!F{rb['rmem']}", "#,##0"), T("、IST "), TX(f"PL!F{rb['rist']}", "#,##0"), T("、Product Test "), TX(f"PL!F{rb['rpt']}", "#,##0"),

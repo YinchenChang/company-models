@@ -86,7 +86,7 @@ IN_GROUPS = {
         ("機隊組成與機房", ["mix0_h", "mix0_b2", "mix0_b3", "am_27", "selfb"]),
         ("每 GW 成本（Tokenomics 快照）", ["he_h", "he_b2", "he_b3", "he_vr", "opx_h", "opx_b2", "opx_b3", "opx_vr", "cit_b3", "cit_vr", "cfac"]),
         ("折舊與在建工程", ["dpi_h", "dpi_b2", "dpi_b3", "life_it", "life_fac", "phi_0", "cip_0", "cip_si", "cip_it", "da_si0", "it_sh_da"]),
-        ("對外出租與定價（k＝每 GW 年營收 ÷ 持有成本）", ["ext_sh", "k30_A", "k30_B", "k30_C", "conv_k", "k0_ovr", "k0_cal"]),
+        ("對外出租與定價（k＝每 GW 年營收 ÷ 持有成本）", ["ext_sh", "k30_A", "k30_B", "k30_C", "conv_k", "k0_ovr", "k0_cal", "ct_ant", "ct_goog", "ct_4th"]),
         ("Grok／Cursor／X 其他收入", ["cur_pf", "g27_nr", "gl_nr", "gl_ads", "conv_n", "m_so_adj", "sbc_cur_left", "sbc_cur_yrs"]),
         ("自用 AI 與估值倍數", ["internal_ai_reading", "evs_si", "pm_si_crwv", "pm_si_nbis", "pm_si_orcl", "mult_si_adj"])],
  "co": [("股價、股數與資產負債（評價日）", ["px", "px_val", "sh_out", "sh_dil_9m", "dil_perf", "dil_opt", "dil_rsu", "dil_echo", "opt_cla", "opt_clb", "opt_cur", "rsu_cur", "optk_cla", "optk_clb", "dil_cur_net", "dil_inc", "dil_base", "dil_x", "cash_0", "cash_ye25", "debt_0", "debt_ye25", "slb_0", "fin_lease", "btc", "inv_nop", "legal"]),
@@ -147,7 +147,7 @@ def thr(prefix, start):
     raise KeyError(prefix)
 TA = T["he0"]
 CAL_GROUPS = [("每 GW 持有成本與營運費用（評價日機隊）", ["評價日機隊每 GW 年持有成本", "評價日機隊每 GW 年營運費用"]),
-              ("每 GW 年營收與 k 校準（最近一季）", ["校準季每 GW 年營收", "校準 k0"]),
+              ("每 GW 年營收與 k 校準（實績與已簽合約）", ["校準季每 GW 年營收", "已簽合約每 GW 年營收", "起始倍數 k0"]),
               ("對外出租與其他收入（實績）", ["2026Q3 對外雲端服務營收", "9M26 對外雲端服務營收", "2026Q3 SI 其他收入", "SI 其他 EBITDA 率（2026Q3", "SI 其他 EBITDA 率（預測期"]),
               ("每 GW 投資", ["每 GW 投資（2026", "每 GW 投資（FY2027", "對照：PP&E"])]
 cal_rows = []
@@ -312,7 +312,7 @@ cfg = {
     + rec_tbl(R2_MAIN, R2_ALL, ["A", "B", "C", "D", "E", "F", "G"], ["", "n1", "n1", "n1", "", "", ""],
               ["分部／項目", "FY2026E", "FY2027E", "FY2028E", "共識", "公司指引或原文", "說明"], "@Recon!A" + str(r2), "展開：子列與公司營運數字對照（算力、Backlog、雲端合約、承諾、Cursor）")
     + rec_tbl(R3_MAIN, R3_ALL, ["A", "B", "C", "D", "E"], ["", "n2", "n2", "n2", ""], ["項目", "情境 A", "情境 B", "情境 C", "說明"],
-              "@Recon!A" + str(r3), "展開：讀法 B 與最近一季校準值")
+              "@Recon!A" + str(r3), "展開：讀法 B 與最近一季實績值")
     + rec_tbl(R4_MAIN, R4_ALL, ["A", "B", "E"], ["", "n1", ""], ["項目", "數值", "說明"], "@Recon!A" + str(r4), "展開：近四季與最近一季的每 GW 投資")
     + rec_tbl(R5_MAIN, R5_ALL, ["A", "B", "C", "D", "E"], ["", "n2", "n2", "n2", ""], ["項目", "情境 A", "情境 B", "情境 C", "說明"],
               "@Recon!A" + str(r5), "展開：法說指引的換算細節、須為真條件、定價、Backlog、Cursor 對照", R5_RF)
@@ -355,7 +355,7 @@ def _v13():
     V28 = rm["V28"]; PLA, RVA, CRD, RMA = V28["PL"], V28["RV"], V28["CRD"], V28["RM"]
     S = {x["id"]: x for x in cfg["sections"]}
     PLW = wb["PL"]
-    assert str(wb["README"][f"A{RMA['ver']}"].value).startswith("v0.2.13"), wb["README"][f"A{RMA['ver']}"].value
+    assert str(wb["README"][f"A{RMA['ver']}"].value).startswith("v0.3（"), wb["README"][f"A{RMA['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = cfg["hero"]["note"]
     cfg["hero"]["note"] = [f"@README!A{RMA['hero']}"]

@@ -3,56 +3,56 @@
   "page": "Astera Labs",
   "fig": "橫幅",
   "label": "現價",
-  "value": 240.619995,
+  "value": 211.970001,
   "source": "In!E120"
  },
  {
   "page": "Astera Labs",
   "fig": "橫幅",
   "label": "現價標籤",
-  "value": "股價（2026-12-18 收盤）",
+  "value": "股價（2026-12-23 收盤）",
   "source": "In!B120"
  },
  {
   "page": "Astera Labs",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 118.421504057543,
+  "value": 107.538400759666,
   "source": "Val!B39"
  },
  {
   "page": "Astera Labs",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.507848447683897,
+  "value": -0.492671603281891,
   "source": "Val!B42"
  },
  {
   "page": "Astera Labs",
   "fig": "橫幅",
   "label": "投資建議",
-  "value": "強力放空",
+  "value": "放空",
   "source": "Val!B130"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 44.3767406404184,
+  "value": 51.7254391450529,
   "source": "Val!B24"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 192.466267474668,
+  "value": 163.351362374279,
   "source": "Val!B150"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 192.466267474668,
+  "value": 163.351362374279,
   "source": "Val!B35"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Astera Labs",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 91.3493679671519,
+  "value": 97.3517998386927,
   "source": "Val!B21"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 27.570849230717,
+  "value": 38.460315343209,
   "source": "Val!C21"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 15.9325281745714,
+  "value": 16.4487076092032,
   "source": "Val!D21"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.144195365964092,
+  "value": 0.144194739712217,
   "source": "Val!B10"
  },
  {
@@ -143,35 +143,35 @@
   "page": "Astera Labs",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 28.7118286658494,
+  "value": 20.0457969355192,
   "source": "Val!B33"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 6.7033789353721,
+  "value": 8.14890836716181,
   "source": "Val!B34"
  },
  {
   "page": "Astera Labs",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 105.613262444419,
+  "value": 95.2875311495133,
   "source": "Coord!C11"
  },
  {
   "page": "Astera Labs",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.10815807242999,
+  "value": -0.113920883364556,
   "source": "Coord!D11"
  },
  {
   "page": "Astera Labs",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.561078610925833,
+  "value": -0.550466902391941,
   "source": "Coord!C14"
  },
  {
@@ -198,8 +198,15 @@
  {
   "page": "Astera Labs",
   "fig": "橫幅",
-  "label": "升一級（到放空）的目標價邊界",
-  "value": 120.3099975,
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 158.97750075,
+  "source": "本頁計算：In!E120 × 0.75"
+ },
+ {
+  "page": "Astera Labs",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 105.9850005,
   "source": "本頁計算：In!E120 × 0.5"
  },
  {
@@ -213,28 +220,28 @@
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X 營收（情境 B） FY2026",
-  "value": 0.38,
+  "value": 0.42,
   "source": "PL!D19"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X 營收（情境 B） FY2027",
-  "value": 1.44512592592593,
+  "value": 1.59724444444444,
   "source": "PL!E19"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X 營收（情境 B） FY2028",
-  "value": 1.27660472479174,
+  "value": 2.0791321862473,
   "source": "PL!F19"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X 營收（情境 B） FY2029",
-  "value": 1.30876064051984,
+  "value": 2.11140740941328,
   "source": "PL!G19"
  },
  {
@@ -255,21 +262,21 @@
   "page": "Astera Labs",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 3.18887687604487,
+  "value": 3.51128200043352,
   "source": "PL!E17"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 2.68216866406108,
+  "value": 3.633385292817,
   "source": "PL!F17"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 2.5814710853615,
+  "value": 3.5305793979785,
   "source": "PL!G17"
  },
  {
@@ -290,21 +297,21 @@
   "page": "Astera Labs",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 6.64620983085749,
+  "value": 7.37854032257929,
   "source": "PL!E25"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 4.83814080519263,
+  "value": 7.47331940685819,
   "source": "PL!F25"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 4.38729852367598,
+  "value": 6.95511077696291,
   "source": "PL!G25"
  },
  {
@@ -353,259 +360,217 @@
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X  ÷ 營收 FY2026（基準）",
-  "value": 0.18759317950692617,
+  "value": 0.20733982998133943,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X  ÷ 營收 FY2027（基準）",
-  "value": 0.45317708462871237,
+  "value": 0.45488925248591155,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X  ÷ 營收 FY2028（基準）",
-  "value": 0.47595989838268743,
+  "value": 0.5722300330652045,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X  ÷ 營收 FY2029（基準）",
-  "value": 0.5069824906973791,
+  "value": 0.5980342520047011,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "Scorpio X 營收 2028 ÷ 2026 − 1（基準）",
-  "value": 2.359486117873,
+  "value": 3.9503147291602376,
   "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "現價 ÷ 2027 年每股盈餘（基準）",
-  "value": 36.204092426157324,
+  "value": 28.727904400189335,
   "source": "本頁計算：In!E120 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Astera Labs",
   "fig": "表1",
   "label": "基準每股盈餘 2028 ÷ 2026 − 1",
-  "value": 0.10413848558331029,
+  "value": 0.705526958478057,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "營運單項：Scorpio X 有效份額低（相對基準）",
-  "value": -0.300660276138405,
+  "value": -0.348383027659278,
   "source": "Sens!B572"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "營運單項：Scorpio X 有效份額低 的目標價",
-  "value": 82.81686194687688,
+  "value": 70.07384711337676,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B572）"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "營運單項：PCIe 等有效份額低（相對基準）",
-  "value": -0.191499862192938,
+  "value": -0.184403134108083,
   "source": "Sens!B573"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "營運單項：PCIe 等有效份額低 的目標價",
-  "value": 95.74380234984307,
+  "value": 87.70798262261255,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B573）"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
-  "label": "營運單項：Scorpio X 高路徑，三情境同用（相對基準）",
-  "value": 0.199445426788747,
-  "source": "Sens!C572"
- },
- {
-  "page": "Astera Labs",
-  "fig": "圖1",
-  "label": "營運單項：Scorpio X 高路徑，三情境同用 的目標價",
-  "value": 142.04013147526499,
-  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C572）"
- },
- {
-  "page": "Astera Labs",
-  "fig": "圖1",
-  "label": "營運單項：PCIe 高路徑，三情境同用（相對基準）",
-  "value": 0.125950295424895,
-  "source": "Sens!C573"
- },
- {
-  "page": "Astera Labs",
-  "fig": "圖1",
-  "label": "營運單項：PCIe 高路徑，三情境同用 的目標價",
-  "value": 133.33672747825094,
-  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C573）"
- },
- {
-  "page": "Astera Labs",
-  "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 119.973596296446,
+  "value": 109.409176255927,
   "source": "Sens!C484"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 117.083010298858,
+  "value": 105.924704650395,
   "source": "Sens!E484"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 118.4215040575432,
+  "value": 107.53840075966596,
   "source": "本頁計算：In!E125 × Val!B24 ＋（1 − 權重）× Val!B35"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.5078484476838967,
+  "value": -0.49267160328189075,
   "source": "本頁計算：目標價 ÷ In!E120 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.5610786109258334,
+  "value": -0.5504669023919413,
   "source": "本頁計算：目標價 ÷ In!E120 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "營運單項：Scorpio X 有效份額低 上檔",
-  "value": -0.655818869305201,
+  "value": -0.6694162061480731,
   "source": "本頁計算：目標價 ÷ In!E120 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "營運單項：PCIe 等有效份額低 上檔",
-  "value": -0.602095402130471,
-  "source": "本頁計算：目標價 ÷ In!E120 − 1"
- },
- {
-  "page": "Astera Labs",
-  "fig": "圖1",
-  "label": "營運單項：Scorpio X 高路徑，三情境同用 上檔",
-  "value": -0.4096910712874672,
-  "source": "本頁計算：目標價 ÷ In!E120 − 1"
- },
- {
-  "page": "Astera Labs",
-  "fig": "圖1",
-  "label": "營運單項：PCIe 高路徑，三情境同用 上檔",
-  "value": -0.4458618142758629,
+  "value": -0.586224549658739,
   "source": "本頁計算：目標價 ÷ In!E120 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.501398060055458,
+  "value": -0.483845941690933,
   "source": "本頁計算：目標價 ÷ In!E120 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.5134111348524548,
+  "value": -0.5002844546366021,
   "source": "本頁計算：目標價 ÷ In!E120 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 3.2794719429613846,
+  "value": 3.6113611254823557,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 13.7810994377401,
+  "value": 14.5386284371354,
   "source": "Val!B15"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 3.19247873236384,
+  "value": 4.90594420249286,
   "source": "Val!C15"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 1.26026441079602,
+  "value": 1.30557874023737,
   "source": "Val!D15"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.614297371016189,
+  "value": 0.615900815799813,
   "source": "Val!B22"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.465536831443566,
+  "value": 0.495417834620701,
   "source": "Val!C22"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.338800834760859,
+  "value": 0.342142615665325,
   "source": "Val!D22"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.6203583664476765,
+  "value": -0.5407284078906397,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.8854174640361163,
+  "value": -0.8185577432572215,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.9337855186366727,
+  "value": -0.9224007759041186,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.8155733456796955,
+  "value": -0.7559775491766266,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -619,7 +584,7 @@
   "page": "Astera Labs",
   "fig": "表3",
   "label": "同業前瞻本益比 28",
-  "value": 14.038006522914,
+  "value": 11.21569874070562,
   "source": "Val!C28"
  },
  {
@@ -633,7 +598,7 @@
   "page": "Astera Labs",
   "fig": "表3",
   "label": "同業前瞻本益比 29",
-  "value": 31.0055922221347,
+  "value": 20.04579693551923,
   "source": "Val!C29"
  },
  {
@@ -647,7 +612,7 @@
   "page": "Astera Labs",
   "fig": "表3",
   "label": "同業前瞻本益比 30",
-  "value": 22.5138204978861,
+  "value": 18.72151224288077,
   "source": "Val!C30"
  },
  {
@@ -661,7 +626,7 @@
   "page": "Astera Labs",
   "fig": "表3",
   "label": "同業前瞻本益比 31",
-  "value": 28.7118286658494,
+  "value": 28.50830652763049,
   "source": "Val!C31"
  },
  {
@@ -675,14 +640,14 @@
   "page": "Astera Labs",
   "fig": "表3",
   "label": "同業前瞻本益比 32",
-  "value": 32.8947165713681,
+  "value": 27.82333377777777,
   "source": "Val!C32"
  },
  {
   "page": "Astera Labs",
   "fig": "表3",
   "label": "同業資料日",
-  "value": "2026-12-18",
+  "value": "2026-12-23",
   "source": "Val!D28"
  },
  {
@@ -703,245 +668,245 @@
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
-  "value": -0.624071161168048,
+  "value": -0.7239168622072,
   "source": "Sens!B570"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
-  "value": 0.850288165388555,
+  "value": 0.690349769620439,
   "source": "Sens!C570"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 100%／0% 低案",
-  "value": -0.625264507543706,
+  "value": -0.519004943539635,
   "source": "Sens!B571"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 100%／0% 高案",
-  "value": 0.625264507543706,
+  "value": 0.519004943539635,
   "source": "Sens!C571"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "Scorpio X 有效份額低／高路徑，三情境同用 低案",
-  "value": -0.300660276138405,
+  "value": -0.348383027659278,
   "source": "Sens!B572"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "Scorpio X 有效份額低／高路徑，三情境同用 高案",
-  "value": 0.199445426788747,
+  "value": 0.234885832468906,
   "source": "Sens!C572"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "PCIe 等有效份額低／高路徑，三情境同用 低案",
-  "value": -0.191499862192938,
+  "value": -0.184403134108083,
   "source": "Sens!B573"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "PCIe 等有效份額低／高路徑，三情境同用 高案",
-  "value": 0.125950295424895,
+  "value": 0.077989429428577,
   "source": "Sens!C573"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "GAAP 與 non-GAAP 營業利益比 低／高 低案",
-  "value": -0.0306181039045337,
+  "value": -0.0403564342354322,
   "source": "Sens!B574"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "GAAP 與 non-GAAP 營業利益比 低／高 高案",
-  "value": 0.0172541682286871,
+  "value": 0.0227419930241075,
   "source": "Sens!C574"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "最大終端客戶轉單 15%／50% 低案",
-  "value": -0.0553738871406466,
+  "value": -0.0476327586827869,
   "source": "Sens!B575"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "最大終端客戶轉單 15%／50% 高案",
-  "value": -0.187299413844277,
+  "value": -0.159288004687071,
   "source": "Sens!C575"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "評價股數用公司 4Q26 稀釋股數指引的原口徑 低案",
-  "value": -0.000362799982941642,
+  "value": -0.000494207882529185,
   "source": "Sens!B576"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 低案",
-  "value": 0.0131065067215257,
+  "value": 0.0173963484954722,
   "source": "Sens!B577"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 高案",
-  "value": -0.0113027930977391,
+  "value": -0.0150057662925229,
   "source": "Sens!C577"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.018096262088255,
+  "value": 0.0237274427489651,
   "source": "Sens!B578"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0144374134771369,
+  "value": -0.0189455836564985,
   "source": "Sens!C578"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 低案",
-  "value": 0.0234785820829575,
+  "value": 0.0307811843106942,
   "source": "Sens!B579"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 高案",
-  "value": -0.0176691679560262,
+  "value": -0.0231887602917286,
   "source": "Sens!C579"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.000831642448296033,
+  "value": -0.00110139788403574,
   "source": "Sens!B580"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.000831642448295922,
+  "value": 0.00110139788403574,
   "source": "Sens!C580"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "永續期新投資報酬率高於折現率 高案",
-  "value": 0.00579399063840058,
+  "value": 0.00767342337854071,
   "source": "Sens!C581"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00406073314658939,
+  "value": 0.0051533597908755,
   "source": "Sens!B582"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0040607331465895,
+  "value": -0.0051533597908755,
   "source": "Sens!C582"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00322808090848925,
+  "value": 0.00456974080799077,
   "source": "Sens!B583"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00477279460647562,
+  "value": -0.00675647076379404,
   "source": "Sens!C583"
  },
  {
   "page": "Astera Labs",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": -0.00123080769453376,
+  "value": -0.000484365841351142,
   "source": "Sens!C584"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "Scorpio X 份額 低／高 前者 2028 年每股盈餘相對基準",
-  "value": -0.296363415597828,
+  "value": -0.328689808716289,
   "source": "Sens!L5"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "Scorpio X 份額 低／高 後者 2028 年每股盈餘相對基準",
-  "value": 0.343525870297924,
+  "value": 0.346311670832535,
   "source": "Sens!L6"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "PCIe 等份額 低／高 前者 2028 年每股盈餘相對基準",
-  "value": -0.181600656120946,
+  "value": -0.163258122755282,
   "source": "Sens!L7"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "PCIe 等份額 低／高 後者 2028 年每股盈餘相對基準",
-  "value": 0.221292725916711,
+  "value": 0.0825249398303227,
   "source": "Sens!L8"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "最大客戶部分轉單 2028 年每股盈餘相對基準",
-  "value": -0.120235220699704,
+  "value": -0.0960572192700584,
   "source": "Sens!L9"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "毛利率 低／高 前者 2028 年每股盈餘相對基準",
-  "value": -0.115878883871735,
+  "value": -0.101623613280729,
   "source": "Sens!L10"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "毛利率 低／高 後者 2028 年每股盈餘相對基準",
-  "value": 0.0643771577065195,
+  "value": 0.056457562933738,
   "source": "Sens!L11"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "稅率 15%／10% 前者 2028 年每股盈餘相對基準",
-  "value": -0.0340909090909091,
+  "value": -0.0340909090909092,
   "source": "Sens!L12"
  },
  {
@@ -955,28 +920,28 @@
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "非 NVIDIA scale-up 交換市場 ×0.8／×1.2 前者 2028 年每股盈餘相對基準",
-  "value": -0.109812514549945,
+  "value": -0.124864107571296,
   "source": "Sens!L14"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "非 NVIDIA scale-up 交換市場 ×0.8／×1.2 後者 2028 年每股盈餘相對基準",
-  "value": 0.109812514549945,
+  "value": 0.125213650826028,
   "source": "Sens!L15"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "營業費用彈性 0.9 2028 年每股盈餘相對基準",
-  "value": -0.0632903739177305,
+  "value": -0.0577490851509112,
   "source": "Sens!L16"
  },
  {
   "page": "Astera Labs",
   "fig": "圖4",
   "label": "營業費用率 +2pt 2028 年每股盈餘相對基準",
-  "value": -0.0515017261652156,
+  "value": -0.0451660503469906,
   "source": "Sens!L17"
  },
  {
@@ -990,35 +955,35 @@
   "page": "Astera Labs",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 2.58618317383408,
+  "value": 1.63187032340362,
   "source": "RevDCF!B32"
  },
  {
   "page": "Astera Labs",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.206024766206272,
+  "value": 0.243216055987924,
   "source": "RevDCF!B31"
  },
  {
   "page": "Astera Labs",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 15.9098141619179,
+  "value": 8.0520565240089,
   "source": "RevDCF!B39"
  },
  {
   "page": "Astera Labs",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 12.0794129010218,
+  "value": 6.78490112917088,
   "source": "RevDCF!B12"
  },
  {
   "page": "Astera Labs",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -134.91032410472,
+  "value": -62.8033063782603,
   "source": "RevDCF!B90"
  },
  {
@@ -1039,21 +1004,21 @@
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 8.94944372351544,
+  "value": 9.31284476469453,
   "source": "PL!E13"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 12.7077645134109,
+  "value": 13.2797525045524,
   "source": "PL!F13"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 15.8575414673826,
+  "value": 16.6675220142028,
   "source": "PL!G13"
  },
  {
@@ -1074,21 +1039,21 @@
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 6.64620983085749,
+  "value": 7.37854032257929,
   "source": "PL!E25"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 4.83814080519263,
+  "value": 7.47331940685819,
   "source": "PL!F25"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 4.38729852367598,
+  "value": 6.95511077696291,
   "source": "PL!G25"
  },
  {
@@ -1109,21 +1074,21 @@
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 4.91878441136403,
+  "value": 5.08243353616268,
   "source": "PL!E37"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 2.07157991437857,
+  "value": 2.1416145618349,
   "source": "PL!F37"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 1.7138497892753,
+  "value": 1.77800031002101,
   "source": "PL!G37"
  },
  {
@@ -1137,21 +1102,21 @@
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "基準每股盈餘 2027 年增",
-  "value": 0.5167677736116907,
+  "value": 0.6838969070193726,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "基準每股盈餘 2028 年增",
-  "value": -0.2720451312370895,
+  "value": 0.01284523498351886,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Astera Labs",
   "fig": "圖5",
   "label": "基準每股盈餘 2029 年增",
-  "value": -0.09318502699069331,
+  "value": -0.06934115908651306,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1186,28 +1151,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 3.18887687604487,
+  "value": 3.51128200043352,
   "source": "PL!G166"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 2.68216866406108,
+  "value": 3.633385292817,
   "source": "PL!H166"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 2.5814710853615,
+  "value": 3.5305793979785,
   "source": "PL!I166"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 2.55127932987156,
+  "value": 3.51105577459194,
   "source": "PL!J166"
  },
  {
@@ -1242,28 +1207,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 0.956663062813462,
+  "value": 1.05338460013006,
   "source": "PL!G168"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 0.818061442538629,
+  "value": 1.10818251430919,
   "source": "PL!H168"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 0.800256036462064,
+  "value": 1.09447961337333,
   "source": "PL!I168"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 0.790896592260183,
+  "value": 1.0884272901235,
   "source": "PL!J168"
  },
  {
@@ -1298,28 +1263,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 2.23221381323141,
+  "value": 2.45789740030347,
   "source": "PL!G169"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 1.86410722152245,
+  "value": 2.52520277850782,
   "source": "PL!H169"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 1.78121504889943,
+  "value": 2.43609978460516,
   "source": "PL!I169"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 1.76038273761138,
+  "value": 2.42262848446844,
   "source": "PL!J169"
  },
  {
@@ -1410,28 +1375,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 0.872523234431691,
+  "value": 0.94287627657348,
   "source": "PL!G171"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 0.872523234431691,
+  "value": 0.966301727872072,
   "source": "PL!H171"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 0.872523234431691,
+  "value": 0.966301727872072,
   "source": "PL!I171"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 0.894486008658256,
+  "value": 1.01161449675029,
   "source": "PL!J171"
  },
  {
@@ -1466,28 +1431,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1.35969057879972,
+  "value": 1.51502112372999,
   "source": "PL!G172"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 0.991583987090758,
+  "value": 1.55890105063574,
   "source": "PL!H172"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 0.908691814467741,
+  "value": 1.46979805673309,
   "source": "PL!I172"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 0.86589672895312,
+  "value": 1.41101398771815,
   "source": "PL!J172"
  },
  {
@@ -1522,28 +1487,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.426385411432419,
+  "value": 0.431472357829116,
   "source": "PL!G173"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.369694866835629,
+  "value": 0.42904919930116,
   "source": "PL!H173"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.35200542032819,
+  "value": 0.416305056777551,
   "source": "PL!I173"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.339397069860129,
+  "value": 0.401877406200459,
   "source": "PL!J173"
  },
  {
@@ -1634,28 +1599,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 1.40969057879972,
+  "value": 1.56502112372999,
   "source": "PL!G175"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 1.04158398709076,
+  "value": 1.60890105063574,
   "source": "PL!H175"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 0.958691814467741,
+  "value": 1.51979805673309,
   "source": "PL!I175"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 0.91589672895312,
+  "value": 1.46101398771815,
   "source": "PL!J175"
  },
  {
@@ -1690,28 +1655,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 0.169162869455966,
+  "value": 0.187802534847598,
   "source": "PL!G176"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 0.124990078450891,
+  "value": 0.193068126076289,
   "source": "PL!H176"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 0.115043017736129,
+  "value": 0.182375766807971,
   "source": "PL!I176"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 0.109907607474374,
+  "value": 0.175321678526178,
   "source": "PL!J176"
  },
  {
@@ -1746,28 +1711,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 1.24052770934375,
+  "value": 1.37721858888239,
   "source": "PL!G177"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 0.916593908639867,
+  "value": 1.41583292455946,
   "source": "PL!H177"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 0.843648796731612,
+  "value": 1.33742228992512,
   "source": "PL!I177"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 0.805989121478745,
+  "value": 1.28569230919197,
   "source": "PL!J177"
  },
  {
@@ -1858,28 +1823,28 @@
   "page": "Astera Labs",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2027",
-  "value": 6.64620983085749,
+  "value": 7.37854032257929,
   "source": "PL!G180"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2028",
-  "value": 4.83814080519263,
+  "value": 7.47331940685819,
   "source": "PL!H180"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2029",
-  "value": 4.38729852367598,
+  "value": 6.95511077696291,
   "source": "PL!I180"
  },
  {
   "page": "Astera Labs",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2030",
-  "value": 4.1295110487316,
+  "value": 6.58728567742526,
   "source": "PL!J180"
  },
  {
@@ -1900,21 +1865,21 @@
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 3.18887687604487,
+  "value": 3.51128200043352,
   "source": "PL!E17"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 2.68216866406108,
+  "value": 3.633385292817,
   "source": "PL!F17"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 2.5814710853615,
+  "value": 3.5305793979785,
   "source": "PL!G17"
  },
  {
@@ -1928,28 +1893,28 @@
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "Scorpio X 營收（情境 B） FY2026",
-  "value": 0.38,
+  "value": 0.42,
   "source": "PL!D19"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "Scorpio X 營收（情境 B） FY2027",
-  "value": 1.44512592592593,
+  "value": 1.59724444444444,
   "source": "PL!E19"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "Scorpio X 營收（情境 B） FY2028",
-  "value": 1.27660472479174,
+  "value": 2.0791321862473,
   "source": "PL!F19"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "Scorpio X 營收（情境 B） FY2029",
-  "value": 1.30876064051984,
+  "value": 2.11140740941328,
   "source": "PL!G19"
  },
  {
@@ -1963,231 +1928,231 @@
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "PCIe 與訊號調節營收（情境 B） FY2026",
-  "value": 1.64566,
+  "value": 1.60566,
   "source": "PL!D20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "PCIe 與訊號調節營收（情境 B） FY2027",
-  "value": 1.74375095011895,
+  "value": 1.91403755598908,
   "source": "PL!E20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "PCIe 與訊號調節營收（情境 B） FY2028",
-  "value": 1.40556393926934,
+  "value": 1.5542531065697,
   "source": "PL!F20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "PCIe 與訊號調節營收（情境 B） FY2029",
-  "value": 1.27271044484166,
+  "value": 1.41917198856522,
   "source": "PL!G20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "Scorpio X（scale-up 交換晶片） 營收變動 2026→2028（基準）",
-  "value": 0.89660472479174,
+  "value": 1.6591321862472999,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "PCIe 與訊號調節 營收變動 2026→2028（基準）",
-  "value": -0.24009606073065992,
+  "value": -0.05140689343030003,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "營收變動 2026→2028（基準）",
-  "value": 0.65650866406108,
+  "value": 1.6077252928170003,
   "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "Scorpio X（scale-up 交換晶片） 占營收（2028，基準）",
-  "value": 0.47595989838268743,
+  "value": 0.5722300330652045,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Astera Labs",
   "fig": "圖6",
   "label": "PCIe 與訊號調節 占營收（2028，基準）",
-  "value": 0.5240401016173126,
+  "value": 0.4277699669347954,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 A） FY2026",
-  "value": 0.38,
+  "value": 0.42,
   "source": "PL!D7"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 A） FY2027",
-  "value": 2.0231762962963,
+  "value": 2.23614222222222,
   "source": "PL!E7"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 A） FY2028",
-  "value": 3.02040888888889,
+  "value": 3.33834666666667,
   "source": "PL!F7"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 A） FY2029",
-  "value": 4.08643555555556,
+  "value": 4.51658666666667,
   "source": "PL!G7"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 B） FY2026",
-  "value": 0.38,
+  "value": 0.42,
   "source": "PL!D19"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 B） FY2027",
-  "value": 1.44512592592593,
+  "value": 1.59724444444444,
   "source": "PL!E19"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 B） FY2028",
-  "value": 1.27660472479174,
+  "value": 2.0791321862473,
   "source": "PL!F19"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 B） FY2029",
-  "value": 1.30876064051984,
+  "value": 2.11140740941328,
   "source": "PL!G19"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 C） FY2026",
-  "value": 0.38,
+  "value": 0.42,
   "source": "PL!D31"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 C） FY2027",
-  "value": 1.01158814814815,
+  "value": 1.11807111111111,
   "source": "PL!E31"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 C） FY2028",
-  "value": 0.639616,
+  "value": 0.706944,
   "source": "PL!F31"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 8",
   "label": "Scorpio X 營收（情境 C） FY2029",
-  "value": 0.612965333333333,
+  "value": 0.677488,
   "source": "PL!G31"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 A） FY2026",
-  "value": 1.64566,
+  "value": 1.60566,
   "source": "PL!D8"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 A） FY2027",
-  "value": 2.17968868764868,
+  "value": 2.12670839554342,
   "source": "PL!E8"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 A） FY2028",
-  "value": 2.86907828947368,
+  "value": 2.79934144736842,
   "source": "PL!F8"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 A） FY2029",
-  "value": 3.26425322368421,
+  "value": 3.18491111842105,
   "source": "PL!G8"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 B） FY2026",
-  "value": 1.64566,
+  "value": 1.60566,
   "source": "PL!D20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 B） FY2027",
-  "value": 1.74375095011895,
+  "value": 1.91403755598908,
   "source": "PL!E20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 B） FY2028",
-  "value": 1.40556393926934,
+  "value": 1.5542531065697,
   "source": "PL!F20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 B） FY2029",
-  "value": 1.27271044484166,
+  "value": 1.41917198856522,
   "source": "PL!G20"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 C） FY2026",
-  "value": 1.64566,
+  "value": 1.60566,
   "source": "PL!D32"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 C） FY2027",
-  "value": 1.41679764697164,
+  "value": 1.38236045710322,
   "source": "PL!E32"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 C） FY2028",
-  "value": 0.946795835526316,
+  "value": 0.923782677631579,
   "source": "PL!F32"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 9",
   "label": "PCIe 與訊號調節營收（情境 C） FY2029",
-  "value": 0.881348370394737,
+  "value": 0.859926001973684,
   "source": "PL!G32"
  },
  {
@@ -2208,21 +2173,21 @@
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2027",
-  "value": 0.439751623844642,
+  "value": 0.441293054142985,
   "source": "PL!E10"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2028",
-  "value": 0.456033560253553,
+  "value": 0.457655188918507,
   "source": "PL!F10"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2029",
-  "value": 0.464597998088754,
+  "value": 0.466416861589654,
   "source": "PL!G10"
  },
  {
@@ -2243,21 +2208,21 @@
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2027",
-  "value": 0.426385411432419,
+  "value": 0.431472357829116,
   "source": "PL!E22"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2028",
-  "value": 0.369694866835629,
+  "value": 0.42904919930116,
   "source": "PL!F22"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2029",
-  "value": 0.35200542032819,
+  "value": 0.416305056777551,
   "source": "PL!G22"
  },
  {
@@ -2278,21 +2243,21 @@
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2027",
-  "value": 0.409035495421895,
+  "value": 0.4111317042019,
   "source": "PL!E34"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2028",
-  "value": 0.249608674759967,
+  "value": 0.252071448098901,
   "source": "PL!F34"
  },
  {
   "page": "Astera Labs",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2029",
-  "value": 0.2171581408651,
+  "value": 0.220188091859067,
   "source": "PL!G34"
  },
  {
@@ -2306,7 +2271,7 @@
   "page": "Astera Labs",
   "fig": "圖8",
   "label": "情境 B 設定",
-  "value": "情境 B：基準（CY2028 顆數 ×0.8、CY2029 ×0.85）",
+  "value": "情境 B：基準（CY2028 顆數 ×0.65、CY2029 ×0.56；Scorpio X 的市場另用非 NVIDIA 平台係數，見 In 頁 L 節）",
   "source": "PL!A94"
  },
  {
@@ -2320,7 +2285,7 @@
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2026 年每股盈餘對照 共識",
-  "value": 4.03,
+  "value": 4.38,
   "source": "Recon!B8"
  },
  {
@@ -2334,50 +2299,57 @@
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2026 年每股盈餘差距（基準）共識",
-  "value": 0.0873013058096166,
+  "value": 0.000416498267752363,
   "source": "Recon!F8"
  },
  {
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2027 年每股盈餘對照 共識",
-  "value": 6.4,
+  "value": 7.23,
   "source": "Recon!B10"
  },
  {
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2027 年每股盈餘 模型基準 共識",
-  "value": 6.64620983085749,
+  "value": 7.37854032257929,
   "source": "Recon!E10"
  },
  {
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2027 年每股盈餘差距（基準）共識",
-  "value": 0.0384702860714834,
+  "value": 0.0205449962073707,
   "source": "Recon!F10"
  },
  {
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2028 年每股盈餘對照 共識（推導）",
-  "value": 8.57106759317751,
+  "value": 8.96850636179237,
   "source": "Recon!B12"
  },
  {
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2028 年每股盈餘 模型基準 共識（推導）",
-  "value": 4.83814080519263,
+  "value": 7.47331940685819,
   "source": "Recon!E12"
  },
  {
   "page": "Astera Labs",
   "fig": "表6",
   "label": "2028 年每股盈餘差距（基準）共識（推導）",
-  "value": -0.435526467082847,
+  "value": -0.166715269479428,
   "source": "Recon!F12"
+ },
+ {
+  "page": "Astera Labs",
+  "fig": "表7",
+  "label": "反向 DCF 搜尋邊界列（隱含折現率下的每股價值 − 支持現價所需值）",
+  "value": -62.8033063782603,
+  "source": "RevDCF!B90"
  },
  {
   "page": "Astera Labs",
@@ -2411,21 +2383,21 @@
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "營收（情境 B） FY2027",
-  "value": 3.18887687604487,
+  "value": 3.51128200043352,
   "source": "PL!E17"
  },
  {
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "營收（情境 B） FY2028",
-  "value": 2.68216866406108,
+  "value": 3.633385292817,
   "source": "PL!F17"
  },
  {
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "營收（情境 B） FY2029",
-  "value": 2.5814710853615,
+  "value": 3.5305793979785,
   "source": "PL!G17"
  },
  {
@@ -2446,22 +2418,36 @@
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "EPS（non-GAAP）（情境 B） FY2027",
-  "value": 6.64620983085749,
+  "value": 7.37854032257929,
   "source": "PL!E25"
  },
  {
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "EPS（non-GAAP）（情境 B） FY2028",
-  "value": 4.83814080519263,
+  "value": 7.47331940685819,
   "source": "PL!F25"
  },
  {
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "EPS（non-GAAP）（情境 B） FY2029",
-  "value": 4.38729852367598,
+  "value": 6.95511077696291,
   "source": "PL!G25"
+ },
+ {
+  "page": "Astera Labs",
+  "fig": "重點觀察",
+  "label": "Scorpio X 份額三情境都走高路徑的加權目標價",
+  "value": 132.797647544475,
+  "source": "Sens!E572"
+ },
+ {
+  "page": "Astera Labs",
+  "fig": "重點觀察",
+  "label": "輸入 uma28_B",
+  "value": 0.96251366579766,
+  "source": "In!E168"
  },
  {
   "page": "Astera Labs",
@@ -2474,7 +2460,7 @@
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "輸入 rel_p_28",
-  "value": 0.75,
+  "value": 0.85,
   "source": "In!E40"
  },
  {
@@ -2495,35 +2481,35 @@
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "EPS（non-GAAP）（情境 B） FY2027",
-  "value": 6.64620983085749,
+  "value": 7.37854032257929,
   "source": "PL!E25"
  },
  {
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "EPS（non-GAAP）（情境 B） FY2028",
-  "value": 4.83814080519263,
+  "value": 7.47331940685819,
   "source": "PL!F25"
  },
  {
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "EPS（non-GAAP）（情境 B） FY2029",
-  "value": 4.38729852367598,
+  "value": 6.95511077696291,
   "source": "PL!G25"
  },
  {
   "page": "Astera Labs",
   "fig": "重點觀察",
   "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
-  "value": 36.204092426157324,
+  "value": 28.727904400189335,
   "source": "本頁計算：In!E120 ÷ PL 摘要 EPS"
  },
  {
   "page": "Astera Labs",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.8155733456796955,
+  "value": -0.7559775491766266,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

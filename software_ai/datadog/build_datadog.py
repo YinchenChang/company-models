@@ -22,6 +22,11 @@ assert _PSJ["as_of"] == PX.close("DDOG")["date"] and _PG["n_stale"] == 0 and not
 RELN = {"as_of": _PSJ["as_of"], "source": "software_ai/data/relmult_hist/out/" + os.path.basename(_PSF) + "（由 peer_ps.d/" + PX.DATE + "/datadog.csv 產生；Derived）", "median": _PG["peer_median_ps"], "own_ps": _PSJ["companies"]["datadog"]["own_ps"],
         "n_peers": _PG["n_peers"], "n_stale": _PG["n_stale"], "peers": {k_.lower(): {"ps": v_, "date": _PSJ["as_of"]} for k_, v_ in _PG["peers"].items()}}
 RELJ = {"geo_base": _R0["geo_base"], "base_source": _R0["base_source"], "sens": _R0["sens"], "div30": _R0["divergence_gt_30pct"]}
+_rs = importlib.util.spec_from_file_location("rel_target", os.path.join(SWAI, "data", "tools", "rel_target.py")); _RT = importlib.util.module_from_spec(_rs); _rs.loader.exec_module(_RT)
+RG5 = _RT.get("datadog", PX.DATE)            # 公司層修正：同業補新季營收、成長比同為目標日口徑、夾在近 20 季範圍
+RELJ = {"geo_base": RG5["geo_base"], "base_source": RG5["base_source"], "sens": RG5["sens"], "div30": RG5["divergence_gt_30pct"]}
+RELN["median"] = RG5["peer_median_ps"]; RELN["own_ps"] = RG5["own_ps"]
+for k_, v_ in RG5["peer_ps"].items(): RELN["peers"][k_.lower()]["ps"] = v_
 _PXD = PX.close("DDOG"); _RF = PX.rf("US")
 PXDATE = datetime.date.fromisoformat(_PXD["date"]); RFDATE = datetime.date.fromisoformat(_RF["date"])
 ap = argparse.ArgumentParser()
@@ -35,7 +40,7 @@ for s_ in A.set:
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC"); SUB = PatternFill("solid", fgColor="E2EFDA")
 wb = openpyxl.Workbook()
-VER = "v0.3"; VDATE = "2026-12-03"
+VER = "v0.4"; VDATE = "2026-12-24"
 
 
 def _build_id():
@@ -260,8 +265,8 @@ inp("uc_g", "單位成本年變動（工程效率；基準持平）", "%", 0.0, 
 inp("rd_ng", "non-GAAP 研發費用率（近四季）", "%", None, round(ttm("ngrd") / rv_t, 6), None, "Derived", "近四季 non-GAAP 研發 ÷ 營收", "全期持平")
 inp("sm_ng", "non-GAAP 銷售與行銷費用率（近四季）", "%", None, round(ttm("ngsm") / rv_t, 6), None, "Derived", "近四季", "全期持平")
 inp("ga_ng", "non-GAAP 一般及行政費用率（近四季）", "%", None, round(ttm("ngga") / rv_t, 6), None, "Derived", "近四季", "全期持平")
-inp("opx_st", "non-GAAP 營業費用率每年變動（三項合計）", "%", None, 0.0, -0.01, "Assumed", "歷史檢視（G3 第 1 條）：三項合計占營收 FY2024 56.9%、FY2025 58.6%、近四季 56.2%，無一致下降趨勢（研發上升、銷售與行銷下降）→基準持平；高＝每年 −1.0 百分點", "歷史規模經濟主要在股票薪酬（見 sbc_st），非 non-GAAP 費用率", judg=True)
-inp("opx_floor", "non-GAAP 營業費用率（三項合計）下限", "%", 0.40, 0.45, 0.50, "Assumed", "判斷：僅在 opx_st 為負的 Sens 案例生效；基準持平不觸發", "", judg=True)
+inp("opx_st", "non-GAAP 營業費用率每年變動（三項合計）", "%", 0.0, -0.0042, -0.01, "Derived", "歷史斜率：三項合計占營收 FY2024 56.9% → 近四季 56.2%，÷1.75 年約每年 −0.42 個百分點；FY2025 曾回升到 58.6%，趨勢不穩，所以低＝持平，高＝每年 −1.0", "毛利率依歷史逐年下滑已進基準，費用率也用同一段歷史才對稱；第四季指引利益率約 24%，第三季的 27.9% 是單季高點，不作基準", judg=True)
+inp("opx_floor", "non-GAAP 營業費用率（三項合計）下限", "%", 0.40, 0.45, 0.50, "Assumed", "判斷：費用率每年下降時的下限；基準到 FY2032 仍高於下限，不觸發", "", judg=True)
 inp("sbc_0", "股票薪酬占營收（近四季）", "%", None, round(ttm("sbc") / rv_t, 6), None, "Derived", "近四季 SBC ÷ 營收", "全期持平；DCF 不加回（預設）")
 inp("sbc_st", "股票薪酬占營收每年變動（歷史規模經濟：FY2023 22.7% → 近四季 20.1%，斜率 ÷ 2.5 年；G3 第 1 條）", "%", 0.0, round((ttm("sbc") / rv_t - fv("is.sbc.fy2023") / fv("is.rev.fy2023")) / 2.5, 6), -0.02, "Derived", "近四季與 FY2023 的 SBC 占營收差 ÷ 2.5 年（事實 is.sbc.*、is.rev.*）", "基準＝歷史斜率延伸（固定＋變動成本）；下限 sbc_floor；Sens 低＝全期持平（下緣）", judg=True)
 inp("sbc_floor", "股票薪酬占營收下限（成熟大型軟體公司區間下緣）", "%", 0.08, 0.12, 0.16, "Assumed", "判斷：延伸斜率的下限，避免無限下降", "G3 第 1 條", judg=True)
@@ -292,7 +297,7 @@ inp("ronic_sp", "RONIC − WACC（基準 0＝新投資價值中性）", "%", -0.
 inp("sbc_add", "DCF 加回股票薪酬（稅後；0＝不加回，預設）", "x", 0, 0, 1, "Assumed", "DCF 規格第 1 節預設不加回", "加回只作敏感度", judg=True)
 inp("w_dcf", "DCF 權重（Comparable＝1−本值）", "%", 0.3, 0.5, 0.7, "Assumed", "原則第 4 節預設各半", "", judg=True)
 inp("ps_db", "同業 P/S 取值開關（0＝" + _PXD["date"] + " 現價中位；1＝資料庫最近一季中位，G7 第 2 條對照）", "0/1", 0, 0, 1, "Assumed", "G7：主腿預設用現價日同業 P/S", "Sens 高案＝資料庫最近一季中位（v0.2 的值）")
-inp("rel_m", "Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平均）", "x", RELJ["sens"]["low"], RELJ["geo_base"], RELJ["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/datadog.json（方法 v2，建置時直接讀共用檔）：geo_base；base_source＝" + RELJ["base_source"], "低／高＝該檔 sens.low／sens.high；Sens 另有 ps_only（PS 讀數）與 psg_only（PSG 讀數）兩案；divergence_gt_30pct 為否，PS 與 PSG 兩讀數相近；近似說明：本模型 Comparable 為 P/S 與 P/E 兩腿，以 PS／PSG 相對值近似套用於 P/E 腿", judg=True)
+inp("rel_m", "Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平均，成長比兩邊都用目標日往前四季）", "x", RELJ["sens"]["low"], RELJ["geo_base"], RELJ["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/datadog.json 的歷史序列＋software_ai/data/tools/rel_target.py：base_source＝" + RELJ["base_source"], f"成長比＝DDOG {RG5['growth_ratio']['company_g']:.1%} ÷ 同業中位 {RG5['growth_ratio']['peer_median_g']:.1%}＝{RG5['growth_ratio']['value']:.2f}；兩邊都用今日往前四季則為 {RG5['today']['value']:.2f}、係數 {RG5['today']['base']:.2f}；近 20 季範圍 {RG5['ps_stats']['min']:.2f}–{RG5['ps_stats']['max']:.2f}；MongoDB、Snowflake 的最近四季營收補到 2026 年 10 月季；" + "低／高＝該檔 sens.low／sens.high；Sens 另有 ps_only（PS 讀數）與 psg_only（PSG 讀數）兩案；divergence_gt_30pct 為否，PS 與 PSG 兩讀數相近；近似說明：本模型 Comparable 為 P/S 與 P/E 兩腿，以 PS／PSG 相對值近似套用於 P/E 腿", judg=True)
 sec("F. 同業倍數（P/S 主腿讀共用檔 " + _PXD["date"] + "；Forward P/E 對照列為 stockanalysis 2026-11-06／11-13，逾期；逾期標示見 Val 0.6）")
 PEER = [("snow", "Snowflake（SNOW）", "2026-11-13"), ("net", "Cloudflare（NET）", "2026-11-13"), ("mdb", "MongoDB（MDB）", "2026-11-06"), ("dt", "Dynatrace（DT）", "2026-11-06"), ("estc", "Elastic（ESTC）", "2026-11-06")]  # 第三欄＝Forward P/E（對照列）的資料日，P/S 主腿價格日讀共用檔
 for k, nm, dt in PEER:
