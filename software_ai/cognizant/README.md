@@ -1,5 +1,7 @@
 # software_ai/cognizant/ — Cognizant（CTSH）個股模型 v0.3（原型 L：按人力計價）
 
+**現行結果（2026-12-23 收盤 59.72 美元）：加權目標價 62.25 美元（DCF 74.95、Comparable 49.56），上檔 +4.2%，評等中立。**
+
 **本版未做事前驗證**（工作單 G11）。工作單：`software_ai/docs/workorders/20261203_G14_12月全批更新.md`（G14，本版）、`20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（共通規則、研究包格式、G、G2–G10）。樣板：`software_ai/accenture/`（v0.3）。
 
 **建置：** `bash software_ai/cognizant/make_v02.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；`WD=`、`TMPDIR=` 指定暫存與 LibreOffice 設定檔位置）。成品 `dist/20261224_Cognizant個股模型_v0.3.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。

@@ -1,5 +1,7 @@
 # software_ai/thomsonreuters/ — Thomson Reuters（TRI）個股模型 v0.3（垂直資訊樣板；原型 S 為底）
 
+**現行結果（2026-12-23 收盤 100.86 美元）：加權目標價 102.25 美元（DCF 78.55、Comparable 125.95），上檔 +1.4%，評等中立。**
+
 **本版未做事前驗證。** 工作單：`software_ai/docs/workorders/20261129_第二批_個股模型.md` 與 `20261116_第一批_研究包與單位經濟.md`。
 
 **建置：** `bash software_ai/thomsonreuters/make_v02.sh`（`SENS=1` 重跑敏感度與反解；`WD`＝暫存與 LibreOffice 設定檔 `$WD/lo`；`JOBS`；`TMPDIR`＝敏感度與反解腳本的暫存；`TOKENOMICS_DIR`）。成品 `dist/20261224_ThomsonReuters個股模型_v0.3.xlsx`／`.html`；v0.1、v0.2 成品在 `dist/_待刪除/`（git 原始版）。`build_thomsonreuters.py` 支援 `--set key=value`（數值或 YYYY-MM-DD 日期）覆寫 In 頁基準欄、環境變數 `TR_PEER_DATE=20261127` 改讀前一版同業 P/S 檔，只供影響拆解與回復用（成品不使用）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。

@@ -25,7 +25,10 @@ tpS = [N("表2", f"情境目標價 {nm}", "Val", f"B{A('Val', r, f'情境 {c} �
 cmpS = s.row("表2", "同業比較每股", "Val", A("Val", 75, "每股價值（日圓，目標時點"), "BCD", SC)
 dcfS = s.row("表2", "現金流折現每股（12 個月後）", "Val", A("Val", 52, "DCF 情境價值推到 12 個月後"), "BCD", SC)
 tvs = N("表2", "終值占企業價值（基準）", "Val", f"C{A('Val', 45, '永續價值占 EV')}")
-wacc = N("估值", "折現率", "Val", f"B{A('Val', 30, 'WACC')}")
+_wr = A("Val", 39, "本情境 WACC")          # 三情境 DCF 實際用的折現率（可轉債換股的情境，可轉債算股權）；第 30 列只供換股判斷與反向 DCF
+wacc = N("估值", "折現率", "Val", f"B{_wr}")
+assert all(abs(raw("Val", f"{c}{_wr}") - wacc) < 1e-9 for c in "CD")
+_conv = all(raw("Val", f"{c}{A('Val', 38, '轉換公司債是否轉換')}") == 1 for c in "BCD")
 beta = N("估值", "β", "Val", f"B{A('Val', 22, 'β')}")
 ps_own = N("估值", "現行股價營收比", "Val", f"B{A('Val', 109, '本公司現行 P/S')}")
 ps_peer = N("估值", "同業中位股價營收比（分部加權）", "Val", f"B{A('Val', 110, '同業中位 P/S 依三營運分部營收加權')}")
@@ -97,7 +100,7 @@ s_35 = next(x["r"] for x in s.sens_rows if x["name"].startswith("遊戲成長 FY
 tp_all, tp_35 = byr[s_all]["tp"], byr[s_35]["tp"]
 RT = lambda v: f"{fmt(v, 0)} {UN}（{spct(U(v), 0)}，{rating(U(v))}）"
 RT1 = lambda v: f"{fmt(v, 0)} {UN}（{spct(U(v), 1)}，{rating(U(v))}）"
-tp_inv, tp_pso, tp_cbd = (next(x["tp"] for x in s.sens_rows if x["name"].startswith(p)) for p in ("β 只用 Investing.com", "相對倍數只用 P/S 讀數", "轉換公司債三情境都當債務"))
+tp_inv, tp_pso, tp_psg, tp_cbd = (next(x["tp"] for x in s.sens_rows if x["name"].startswith(p)) for p in ("β 只用 Investing.com", "相對倍數只用 P/S 讀數", "相對倍數只用 PSG 讀數", "轉換公司債三情境都當債務"))
 picks = [("2027 年遊戲成長取低", r_gm), ("遊戲分部營業利益率取低", R("om_game", "低")), ("β 取高（折現率升）", R("beta", "高")),
          ("現金流折現權重降低", R("w_dcf", "低")), ("公司指引的利益率全期不回升", s_all), ("2027 年遊戲成長 3.5%", s_35), ("廣告分部營業利益率取低", R("om_ad", "低")), ("搜尋型廣告占比取高（AI 分流多）", R("srch_sh", "高")),
          ("2027 年遊戲成長取高", R("gmg27", "高"))]
@@ -153,7 +156,7 @@ banner = (f"<p>CyberAgent 最新收盤 {fmt(s.px2, 1)} {UN}，模型加權目標
           f"少數股權按獲利占比扣掉整個股權價值的 {pct(nci_sh, 0)}；若淨現金全算母公司股東的，是 {RT1(alt_eq)}。轉換公司債視為轉換；若當債務，是 {RT1(tp_cbd)}。</p>")
 obs = [f"<b>評等最弱的輸入是遊戲成長率，它是假設，不是公司數據。</b>FY2027 用 {pct(gm_base, 1)}、之後逐年放慢；成長率{gm_txt(pct(gm_flip, 1))}。3.5% 時 {RT(tp_35)}，−8% 時 {RT(tp_gm)}。",
        f"<b>少數股權要扣整個股權價值，不只扣企業價值。</b>最大的一塊是遊戲子公司 Cygames：母公司表決權 {fmt(cy_v, 1)}%，2025-09-30 淨資產 {fmt(cy_na / 100, 0)} 億日圓（有價證券報告書），少數股東對應約 {fmt(cy_min, 0)} 億。資產這麼大，集團現金不能全算母公司股東的（推論，公司未列 Cygames 的現金）。所以按獲利占比 {pct(nci_sh, 0)} 扣。",
-       f"<b>{rate}是兩個方法平均出來的。</b>上檔全靠現金流折現 {fmt(tp_dcf, 0)} {UN}（{spct(U(tp_dcf), 0)}），同業比較只有 {fmt(tp_cmp, 0)} {UN}（{spct(U(tp_cmp), 0)}）。現金流折現的 β 只有 {fmt(beta, 2)}，{"降到約 " + fmt(be_beta, 2) + " 才升為買進" if up <= 0.25 else "升到約 " + fmt(be_beta, 2) + " 就不到買進"}；每股價值高於轉換價 1,507 日圓，所以轉換公司債視為轉換。相對倍數只用股價營收比讀數是 {RT1(tp_pso)}。目標價是 FY2027 每股盈餘的 {fmt(pe_tp, 1)} 倍，現價是 {fmt(pe_px, 1)} 倍。",
+       f"<b>{rate}是兩個方法平均出來的。</b>上檔全靠現金流折現 {fmt(tp_dcf, 0)} {UN}（{spct(U(tp_dcf), 0)}），同業比較只有 {fmt(tp_cmp, 0)} {UN}（{spct(U(tp_cmp), 0)}）。現金流折現的 β 只有 {fmt(beta, 2)}，{"降到約 " + fmt(be_beta, 2) + " 才升為買進" if up <= 0.25 else "升到約 " + fmt(be_beta, 2) + " 就不到買進"}；每股價值高於轉換價 1,507 日圓，所以轉換公司債視為轉換。相對倍數只用股價營收比讀數是 {RT1(tp_pso)}，只看成長調整後的讀數是 {RT1(tp_psg)}。目標價是 FY2027 每股盈餘的 {fmt(pe_tp, 1)} 倍，現價是 {fmt(pe_px, 1)} 倍。",
        f"<b>公司指引過去兩年都偏低，但不能當成慣例。</b>FY2025 上修靠兩款新作命中，FY2027 新作只有 1 款。指引的利益率如果全期不回升，目標價是 {RT(tp_all)}。",
        "<b>最需要觀察：</b>2027 年 2 月前後的 FY2027 第一季財報，看 hololive Dreams 上市半年後的營收、遊戲利潤率，以及公司是否說明減益的原因。"]
 
@@ -162,7 +165,7 @@ four = [("現金流折現", tp_dcf), ("同業比較（分部股價營收比加�
 c2 = card("c2", "圖 2", "四個目標價對最新收盤，各在哪裡？",
           f"<b>兩個方法差很大：現金流折現 {fmt(tp_dcf, 0)}（{spct(U(tp_dcf), 0)}）、同業比較 {fmt(tp_cmp, 0)} {UN}（{spct(U(tp_cmp), 0)}）</b>，各半 {fmt(tp, 0)}（{spct(up)}，{rate}）。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(s.px2, f"最新收盤 {fmt(s.px2, 1)}"), ml=270),
-          f"目標價是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 2)}、永續成長 2%。同業比較：每個分部用該組同業中位股價營收比 × 公司歷史相對倍數後加總，除以基本流通股數。兩法落差 {fmt(gap_all, 0)} {UN}／股，其中倍數造成 {fmt(gap_mul, 0)}。", "Val!B6:B10、B98:B99。")
+          f"目標價是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 2)}{'（可轉債視為換股後）' if _conv else ''}、永續成長 2%。同業比較：每個分部用該組同業中位股價營收比 × 公司歷史相對倍數後加總，除以基本流通股數。兩法落差 {fmt(gap_all, 0)} {UN}／股，其中倍數造成 {fmt(gap_mul, 0)}。", "Val!B6:B10、B98:B99。")
 t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
            f"樂觀 {fmt(tpS[0], 0)}、基準 {fmt(tpS[1], 0)}、保守 {fmt(tpS[2], 0)} {UN}：三個情境差不多，因為情境只在 AI 相關驅動不同，而 AI 對利益影響小。基準終值占企業價值 {pct(tvs, 0)}。",
            table(["項目"] + SC, [["現金流折現（每股，12 個月後）"] + [fmt(v, 0) for v in dcfS], ["同業比較（每股）"] + [fmt(v, 0) for v in cmpS], ["兩法各半"] + [fmt(v, 0) for v in tpS], ["相對最新收盤"] + [spct(U(v), 0) for v in tpS]]),

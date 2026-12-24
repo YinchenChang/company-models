@@ -282,7 +282,7 @@ FY2026 營業利益率指引,0.1,比例,FY2026,公司稱 2026 年營業利益率
 庫藏股買回並註銷,150.0,十億韓元,2026-11-05,董事會決議，2026-11-06 起於 KOSPI 買進，股數與期限未定；資金來自 Kakao Investment 現金股利,https://www.kakaocorp.com/page/detail/12191,2026-11-29,Verified,
 人的分割比例（Kakao X : Kakao AI，淨資產帳面）,0.611,比例,2026-11-05,原 0.635 : 0.364，調整後約 0.611 : 0.388；臨時股東會 2027-01-15、分割基準日 2027-02-01、變更上市 2027-02-25（日期可能調整）；尚未交割，未入模型,https://www.kakaocorp.com/page/detail/12191,2026-11-29,Verified,
 Kakao Games 持股,0.1468,比例,2026-06-19,由 37.93% 降至 14.68%，2026-06-19 完成最大股東變更，自 2026 年第 2 季起列停業單位,https://www.mt.co.kr/tech/2026/08/06/2026080611005238450,2026-11-29,Verified,
-同業 P/S（TTM 營收口徑）：NAVER,1.7671,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_kakao.json（data/relmult_hist/peer_ps.d/20261223/kakao.csv（Derived））,2026-12-03,Derived,
+同業 P/S（TTM 營收口徑）：NAVER,1.8445,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_kakao.json（data/relmult_hist/peer_ps.d/20261223/kakao.csv（Derived））,2026-12-03,Derived,
 同業 P/S（TTM 營收口徑）：LYCORP,1.6948,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_kakao.json（data/relmult_hist/peer_ps.d/20261223/kakao.csv（Derived））,2026-12-03,Derived,
 同業 P/S（TTM 營收口徑）：GOOGL,7.5475,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_kakao.json（data/relmult_hist/peer_ps.d/20261223/kakao.csv（Derived））,2026-12-03,Derived,
 同業 P/S（TTM 營收口徑）：META,7.7409,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_kakao.json（data/relmult_hist/peer_ps.d/20261223/kakao.csv（Derived））,2026-12-03,Derived,
