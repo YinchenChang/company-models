@@ -84,7 +84,7 @@ asof: 2026-11-30
 ## 需要觀察的事項
 - 領先指標｜Q3 bookings −7%、Q2 −6%，全年固定匯率成長指引上緣下調 [本專案：data/research_cognizant.md (8)]｜2026 Q4 財報與 2027 指引（2027 年初）
 - AI 對單價的壓力｜公司不揭露價量拆分，無法驗證以量補價 [本專案：data/research_cognizant.md (4)(8)]｜公司揭露按成果計價占比時
-- HS 與 P&R 停滯｜兩分部合計約占營收 54%，Q3 年增分別 −1.1%、−0.9%，成長靠 FS 與併購（約 150 bps）[本專案：data/research_cognizant.md (8)]｜2026 Q4 財報
+- HS 與 P&R 停滯｜兩分部合計約占近四季營收 53%，Q3 年增分別 −1.1%、−0.9%，成長靠 FS 與併購（約 150 bps）[本專案：data/research_cognizant.md (8)]｜2026 Q4 財報
 - Project Leap 效益｜2026 年內節省約 US$200M，執行至 2027 Q1 [本專案：data/research_cognizant.md (5)]｜2026 Q4 財報
 - 利用率假設｜模型為 Assumed 區間 72%–88%，是承重輸入 [本專案：data/research_cognizant.md (4)]｜公司揭露利用率時
 - 資料缺口｜2027 指引、FY2027–FY2028 共識、合約型態占比未找到 [本專案：data/research_cognizant.md (7)(9)]｜2027 年初

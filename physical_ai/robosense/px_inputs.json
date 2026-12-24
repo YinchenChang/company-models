@@ -1,0 +1,118 @@
+{
+ "folder": "physical_ai/robosense",
+ "own_symbol": "2498.HK",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E72",
+   "kind": "value",
+   "symbol": "2498.HK",
+   "anchor": 13.32,
+   "anchor_close": 13.32
+  },
+  {
+   "sheet": "In",
+   "cell": "B72",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2498.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H72",
+   "kind": "note",
+   "symbol": "2498.HK",
+   "anchor": 13.32,
+   "anchor_close": 13.32
+  },
+  {
+   "sheet": "In",
+   "cell": "E73",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "2498.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "E102",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HSAI",
+     "anchor_close": 11.83,
+     "text": "11.83"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H102",
+   "kind": "note",
+   "symbol": "HSAI",
+   "anchor": 11.83,
+   "anchor_close": 11.83
+  },
+  {
+   "sheet": "In",
+   "cell": "E103",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "OUST",
+     "anchor_close": 23.799999,
+     "text": "23.8"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H103",
+   "kind": "note",
+   "symbol": "OUST",
+   "anchor": 23.799999,
+   "anchor_close": 23.799999
+  },
+  {
+   "sheet": "In",
+   "cell": "E104",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MBLY",
+     "anchor_close": 4.57,
+     "text": "4.57"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H104",
+   "kind": "note",
+   "symbol": "MBLY",
+   "anchor": 4.57,
+   "anchor_close": 4.57
+  },
+  {
+   "sheet": "In",
+   "cell": "E105",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9660.HK",
+     "anchor_close": 3.12,
+     "text": "3.12"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H105",
+   "kind": "note",
+   "symbol": "9660.HK",
+   "anchor": 3.12,
+   "anchor_close": 3.12
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 #   2H26＝FY2026 − 1H26 實績（營收 S004；營業虧損＝營收 − 銷售成本 − 三項費用，S004、S020、S024–S026）。
 #   算力為雲端租用（合約價口徑），已在 EBIT 扣除（折舊 − 資本支出＝0）。
 # - 評價日 2026-06-30（中期報告）；其後完成的 2026-07 配售與可轉債淨額計入淨現金；股數取 2026-09-30 FF301（352.48M 股）；
-#   現價 2026-11-20 收盤 HK$102.4（S113；v0.2.4 為 11-13 收盤 152.4，v0.2.3 為 11-05 收盤 170.2）。可轉債轉換價 HK$335 高於現價 → 視為債務。
+#   現價 見 data/inputs/px.csv（S113；v0.2.4 為 11-13 收盤 152.4，v0.2.3 為 11-05 收盤 170.2）。可轉債轉換價 HK$335 高於現價 → 視為債務。
 # - 情境 A／C：API token 量年增（I09）取高／低端（與 Sensitivity 頁同兩案），快照 data/val_scenarios.json（scripts/val_snapshots.py）。
 # - 同業：智譜（2513.HK），市值與 MiniMax 同日（2026-11-20 收盤；v0.2.4 為 11-13、v0.2.3 為 11-05）；其餘候選找不到同日可查證市值，未納入（README 列待確認）。
 # 兩頁不被任何既有計算頁引用；新增後既有工作表數值不變（tools/xlsx_diff.py 逐格驗證）。
@@ -12,6 +12,7 @@ import json
 import os
 
 import valcore
+import px as PX  # noqa: E402  現價與同業報價（data/inputs/px.csv）
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SNAP_JSON = os.path.join(HERE, 'data', 'val_scenarios.json')
@@ -23,8 +24,8 @@ ZPSRC = '智譜模型 zhipu/data/zhipu_src.yaml'
 SRC_ADD = [
     ('S142', '已發行股份（A 類 271,377,649＋B 類 81,102,534）', '2026-09-30', 352.480183, 'M 股', 'Verified', '一手',
      'MiniMax FF301 月報表 https://pdf.dfcfw.com/pdf/H2_AN202610021830089929_1.pdf（智譜模型 SRC_ZP_597 同一文件）'),
-    ('S143', f'{ZP} 收盤價', '2026-11-20', 334.0, 'HK$/股', 'Verified', '二手',
-     '工作單 px1120；Yahoo Finance 2513.HK 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）：334.0；v0.2.4 為 2026-11-13 收盤 408.4；v0.2.3 為 2026-11-05 收盤 476.0（Yahoo Finance 日線；StockAnalysis HKG:2513 歷史頁同值，智譜模型 SRC_ZP_1055）'),
+    ('S143', f'{ZP} 收盤價', PX.D, PX.ZP, 'HK$/股', 'Verified', '二手',
+     'Yahoo Finance 2513.HK 日線收盤 ' + PX.D + '：' + PX.ZP_T + '；v0.2.5 為 2026-11-20 收盤 334.0；v0.2.4 為 2026-11-13 收盤 408.4；v0.2.3 為 2026-11-05 收盤 476.0（Yahoo Finance 日線；StockAnalysis HKG:2513 歷史頁同值，智譜模型 SRC_ZP_1055）'),
     ('S144', f'{ZP} 已發行股份總數（2026-09 配售後）', '2026-09-16', 487.58809, 'M 股', 'Verified', '一手', f'智譜 2026-09-13 配售公告（{ZPSRC} shares_total_post_placing2）'),
     ('S145', f'{ZP} 現金及現金等價物', '2026-06-30', 39.9372, 'RMB 億', 'Verified', '一手', f'智譜 2026 中期業績公告（{ZPSRC} SRC_ZP_211）'),
     ('S146', f'{ZP} 2026-07 H 股配售淨額', '2026-07-13', 31374.95, 'HK$M', 'Verified', '一手', f'智譜 2026-09-13 公告（{ZPSRC} SRC_ZP_536）'),
@@ -105,11 +106,11 @@ def build(wb, REG, YCOL):
     zfx, zufx = S('S154'), S('S155')
     cfg = dict(
         I=I, unit='$M', ps_unit='$／股', cur='美元',
-        title='Val — 估值頁（v0.2.7；Andy 2026-11-15 決定給目標價與評等）：DCF（FCFF）50%＋同業 EV／NTM 營收 50%；情境 A／B／C 25／50／25；評價日 2026-06-30、現價 2026-11-20 收盤',
+        title='Val — 估值頁（v0.2.7；Andy 2026-11-15 決定給目標價與評等）：DCF（FCFF）50%＋同業 EV／NTM 營收 50%；情境 A／B／C 25／50／25；評價日 2026-06-30、現價 ' + PX.D + ' 收盤',
         sub=('FCFF＝EBIT（PnL P16 營業虧損，含股份支付不加回）− 稅（25% × 正 EBIT，扣評價日起自身虧損）− 資本支出（Inputs I22 算力預付與自建）− 營運資金增加。'
              '終值＝NOPAT(2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)。情境 A、C 為快照值（藍字；scripts/val_snapshots.py），B 為活公式。判斷類參數（WACC 組成、同業、權重）依樣板慣例預設，待 Andy 確認。'),
         sub2='本頁不被任何既有計算頁引用。單位：百萬美元、百萬股、美元／股；目標價以港元表示（× 港幣兌美元 I01）。',
-        val_date='2026-06-30（pro forma：計入其後完成的配售與可轉債）', px_date='2026-11-20',
+        val_date='2026-06-30（pro forma：計入其後完成的配售與可轉債）', px_date=PX.D,
         px=S('S113'), px_note='S113（Yahoo Finance 0100.HK 日線；StockAnalysis 同值）',
         pxfx=f"1/{fx}", pxfx_note='÷ 港幣兌美元 7.78（Inputs I01）',
         shares=S('S142'), shares_unit='M 股', shares_label='評價股數＝2026-09-30 已發行股份（FF301；百萬股）',
@@ -138,13 +139,13 @@ def build(wb, REG, YCOL):
         ebit_note='PnL P16（含股份支付）；1H26 營業虧損＝營收 − 銷售成本 − 銷售及分銷 − 行政 − 研發（S004、S020、S024–S026）；理財收益不計（FCFF）',
         cx_note='Inputs I22：2026 年 322（1H26 物業廠房設備與預付款已增 322.3，2H26 取差額下限 0）；2027 起 0',
         ma_note='無已承諾併購',
-        peer_date_note='市值一律 2026-11-20 收盤；淨現金為 2026-06-30 pro forma；共識營收為最近一次彙整',
+        peer_date_note='市值一律 ' + PX.D + ' 收盤；淨現金為 2026-06-30 pro forma；共識營收為最近一次彙整',
         peers=[dict(name='智譜（2513.HK）', unit='RMB 億', px=S('S143'), pxfx=zfx, shares=f"{S('S144')}/100",
                     netcash=(f"{S('S145')}+{S('S146')}*{zfx}/100+{S('S147')}*{zfx}/100+{S('S148')}*{zufx}/100-{S('S149')}-{S('S150')}-{S('S151')}"),
                     c26=S('S152'), c27=S('S153'),
-                    note='收盤價 2026-11-20 HK$334.0（v0.2.4 為 11-13 收盤 408.4；v0.2.3 為 11-05 收盤 476.0）；股數 2026-09 配售後；淨現金＝6-30 現金＋07／09 配售與可換股債券淨額 − 銀行借款 − 可換股債券本金 − 租賃負債（智譜模型同一匯率）；'
+                    note='收盤價 ' + PX.D + ' HK$' + PX.ZP_T + '（v0.2.4 為 11-13 收盤 408.4；v0.2.3 為 11-05 收盤 476.0）；股數 2026-09 配售後；淨現金＝6-30 現金＋07／09 配售與可換股債券淨額 − 銀行借款 − 可換股債券本金 − 租賃負債（智譜模型同一匯率）；'
                          '共識 FY2026 60.48、FY2027 180.13 億元（Simply Wall St）；與智譜模型 v0.1.6 同一組數字')],
-        mult_note='同業只有智譜一家（中國與海外上市 AI 模型／應用公司中，取得 2026-11-20 同日可查證市值者）；其餘候選未納入，見 README（判斷類，待 Andy 確認）',
+        mult_note='同業只有智譜一家（中國與海外上市 AI 模型／應用公司中，取得 ' + PX.D + ' 同日可查證市值者）；其餘候選未納入，見 README（判斷類，待 Andy 確認）',
         self=dict(c26=S('S062'), c27=S('S083'), note='stockanalysis 共識 FY2026 452（S062）、FY2027 1,030（S083）'),
         gate=f"SUM(Funding!$E${REG['F06']['row']}:$I${REG['F06']['row']})+SUM(Funding!$E${REG['F07']['row']}:$I${REG['F07']['row']})",
         gate_note='Funding F06 營運燒錢（經調整淨利）＋F07 算力預付與自建，FY2026–FY2030 合計',
