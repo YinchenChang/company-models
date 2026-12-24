@@ -2,36 +2,36 @@
  {
   "page": "Thomson Reuters",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 100.230003,
+  "label": "最新收盤（2026-12-23）",
+  "value": 100.860001,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Thomson Reuters",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Val!B10"
  },
  {
   "page": "Thomson Reuters",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 78.4848057860508,
+  "value": 78.5453548474893,
   "source": "Val!B8"
  },
  {
   "page": "Thomson Reuters",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 126.65758529752,
+  "value": 130.365043482344,
   "source": "Val!B9"
  },
  {
   "page": "Thomson Reuters",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 100.230003,
+  "value": 100.860001,
   "source": "Val!B5"
  },
  {
@@ -59,70 +59,70 @@
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 107.332222499298,
+  "value": 109.270778133942,
   "source": "Val!C57"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 103.435200566393,
+  "value": 105.329025625767,
   "source": "Val!D57"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 96.0821585350571,
+  "value": 97.8919672741895,
   "source": "Val!E57"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 85.5877649051719,
+  "value": 85.6536271911823,
   "source": "Val!C45"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 79.7775251964272,
+  "value": 79.8390410689417,
   "source": "Val!D45"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 68.7964078461769,
+  "value": 68.8497100608915,
   "source": "Val!E45"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "同業比較 樂觀（A）",
-  "value": 129.076680093424,
+  "value": 132.887929076702,
   "source": "Val!C52"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "同業比較 基準（B）",
-  "value": 127.092875936359,
+  "value": 130.819010182592,
   "source": "Val!D52"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表2",
   "label": "同業比較 保守（C）",
-  "value": 123.367909223937,
+  "value": 126.934224487488,
   "source": "Val!E52"
  },
  {
   "page": "Thomson Reuters",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.02335820085513718,
+  "value": 0.03564543058963476,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -486,1561 +486,1561 @@
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：PRSU（績效型 RSU）流通——基準不計入；只放 Sens（假設全數達標）",
-  "value": 102.520085794299,
+  "value": 104.404060676531,
   "source": "Sens!D10"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：PRSU（績效型 RSU）流通——基準不計入；只放 Sens（假設全數達標）",
-  "value": -0.000498285578287461,
+  "value": -0.000489573413236299,
   "source": "Sens!E10"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Global Print 51% 出售總收入（2026-10-01 交割，現金；稅與交易成本未揭露）",
-  "value": 102.447600589021,
+  "value": 104.331604212152,
   "source": "Sens!D11"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Global Print 51% 出售總收入（2026-10-01 交割，現金；稅與交易成本未揭露）",
-  "value": -0.00120496745807985,
+  "value": -0.00118323409224763,
   "source": "Sens!E11"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：保留 Westbridge Print 49% 股權與特許權利金的價值（不入營運預測）",
-  "value": 102.274567655151,
+  "value": 104.158571278282,
   "source": "Sens!D12"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：保留 Westbridge Print 49% 股權與特許權利金的價值（不入營運預測）",
-  "value": -0.00289192189939269,
+  "value": -0.00283976182139223,
   "source": "Sens!E12"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：保留 Westbridge Print 49% 股權與特許權利金的價值（不入營運預測）",
-  "value": 102.867823428419,
+  "value": 104.75182705155,
   "source": "Sens!D13"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：保留 Westbridge Print 49% 股權與特許權利金的價值（不入營運預測）",
-  "value": 0.00289192189938925,
+  "value": 0.00283976182138357,
   "source": "Sens!E13"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年美債）",
-  "value": 106.123265522194,
+  "value": 108.006295164751,
   "source": "Sens!D14"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": 0.0346302873983932,
+  "value": 0.0339963546881759,
   "source": "Sens!E14"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年美債）",
-  "value": 100.335196726293,
+  "value": 102.219794854436,
   "source": "Sens!D15"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": -0.0217994808745432,
+  "value": -0.0214006035922744,
   "source": "Sens!E15"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年；兩來源中位數）",
-  "value": 102.658783253196,
+  "value": 104.542803493896,
   "source": "Sens!D16"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年；兩來源中位數）",
-  "value": 0.000853921132031088,
+  "value": 0.000838678492597111,
   "source": "Sens!E16"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年；兩來源中位數）",
-  "value": 93.1241851013622,
+  "value": 95.0072679264068,
   "source": "Sens!D17"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年；兩來源中位數）",
-  "value": -0.0921019823403978,
+  "value": -0.0904496024519854,
   "source": "Sens!E17"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 105.126236638106,
+  "value": 107.010783851333,
   "source": "Sens!D18"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0249099280048846,
+  "value": 0.0244658447530384,
   "source": "Sens!E18"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 100.302173178534,
+  "value": 102.185796796801,
   "source": "Sens!D19"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0221214381997413,
+  "value": -0.0217260833951641,
   "source": "Sens!E19"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 102.842862856145,
+  "value": 104.725220679258,
   "source": "Sens!D20"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": 0.00264857314887346,
+  "value": 0.00258504618726763,
   "source": "Sens!E20"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 102.119094572246,
+  "value": 104.005792501083,
   "source": "Sens!D21"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": -0.00440767963316768,
+  "value": -0.0043023867402131,
   "source": "Sens!E21"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 102.286879616248,
+  "value": 104.170684023596,
   "source": "Sens!D22"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": -0.00277188857978516,
+  "value": -0.0027238006685647,
   "source": "Sens!E22"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 102.855511467322,
+  "value": 104.739714306237,
   "source": "Sens!D23"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": 0.00277188857978161,
+  "value": 0.0027238006685657,
   "source": "Sens!E23"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 94.3947442273076,
+  "value": 96.2774982028687,
   "source": "Sens!D24"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.0797148875109551,
+  "value": -0.0782890753875889,
   "source": "Sens!E24"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 107.178140011229,
+  "value": 109.063339442096,
   "source": "Sens!D25"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.0449146024389182,
+  "value": 0.0441159493641297,
   "source": "Sens!E25"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：稅率（用於 NOPAT）",
-  "value": 104.060146262872,
+  "value": 105.945833323353,
   "source": "Sens!D26"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（用於 NOPAT）",
-  "value": 0.0145162656360016,
+  "value": 0.0142705597265973,
   "source": "Sens!E26"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：稅率（用於 NOPAT）",
-  "value": 100.075001990699,
+  "value": 101.956282475547,
   "source": "Sens!D27"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（用於 NOPAT）",
-  "value": -0.0243362041156019,
+  "value": -0.0239233346865205,
   "source": "Sens!E27"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 112.205751444079,
+  "value": 114.819136891887,
   "source": "Sens!D28"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.0939304241449435,
+  "value": 0.0992189743528966,
   "source": "Sens!E28"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 92.9366396394914,
+  "value": 94.0912614379456,
   "source": "Sens!D29"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.0939304241449431,
+  "value": -0.0992189743528994,
   "source": "Sens!E29"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
-  "value": 76.920876910921,
+  "value": 78.0540570951879,
   "source": "Sens!D30"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
-  "value": -0.25007331244779,
+  "value": -0.252750866216298,
   "source": "Sens!E30"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
-  "value": 146.859569793214,
+  "value": 150.039960799899,
   "source": "Sens!D31"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
-  "value": 0.431781788420188,
+  "value": 0.436404908510224,
   "source": "Sens!E31"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal Professionals Q4 調整後 EBITDA 利益率（取 Q4 2025 重編",
-  "value": 102.567230119164,
+  "value": 104.451233313719,
   "source": "Sens!D32"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal Professionals Q4 調整後 EBITDA 利益率（取 Q4 2025 重編",
-  "value": -3.86601969514233e-05,
+  "value": -3.79670062300441e-05,
   "source": "Sens!E32"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal Professionals Q4 調整後 EBITDA 利益率（取 Q4 2025 重編",
-  "value": 102.575160964406,
+  "value": 104.459165016114,
   "source": "Sens!D33"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal Professionals Q4 調整後 EBITDA 利益率（取 Q4 2025 重編",
-  "value": 3.86601969477596e-05,
+  "value": 3.79670062309323e-05,
   "source": "Sens!E33"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": 102.568446906379,
+  "value": 104.452450232443,
   "source": "Sens!D34"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": -2.67973419991741e-05,
+  "value": -2.6316856369335e-05,
   "source": "Sens!E34"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": 102.573944177191,
+  "value": 104.45794809739,
   "source": "Sens!D35"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": 2.67973419953993e-05,
+  "value": 2.63168563703342e-05,
   "source": "Sens!E35"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting Professionals Q4 調整後 EBITD",
-  "value": 102.568957522443,
+  "value": 104.452960903693,
   "source": "Sens!D36"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting Professionals Q4 調整後 EBITD",
-  "value": -2.18191796474976e-05,
+  "value": -2.14279541980167e-05,
   "source": "Sens!E36"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting Professionals Q4 調整後 EBITD",
-  "value": 102.573433561127,
+  "value": 104.45743742614,
   "source": "Sens!D37"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting Professionals Q4 調整後 EBITD",
-  "value": 2.18191796439449e-05,
+  "value": 2.14279541990159e-05,
   "source": "Sens!E37"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": 102.569969983496,
+  "value": 104.453973474171,
   "source": "Sens!D38"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": -1.19483670120157e-05,
+  "value": -1.17341286528516e-05,
   "source": "Sens!E38"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": 102.572421100075,
+  "value": 104.456424855662,
   "source": "Sens!D39"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）",
-  "value": 1.19483670180109e-05,
+  "value": 1.17341286536288e-05,
   "source": "Sens!E39"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporate Center 成本：Q4 2026（假設）",
-  "value": 102.571943076526,
+  "value": 104.455946780449,
   "source": "Sens!D40"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporate Center 成本：Q4 2026（假設）",
-  "value": 7.28795971283169e-06,
+  "value": 7.15728406563976e-06,
   "source": "Sens!E40"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporate Center 成本：Q4 2026（假設）",
-  "value": 102.565464442107,
+  "value": 104.44946744583,
   "source": "Sens!D41"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporate Center 成本：Q4 2026（假設）",
-  "value": -5.58743577855347e-05,
+  "value": -5.48725112036186e-05,
   "source": "Sens!E41"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Big 3 Q4 2026 營收年增（相對 Q4 2025 重編）",
-  "value": 102.209821440898,
+  "value": 104.087733946203,
   "source": "Sens!D42"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Big 3 Q4 2026 營收年增（相對 Q4 2025 重編）",
-  "value": -0.00352315383454782,
+  "value": -0.00351792176599353,
   "source": "Sens!E42"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Big 3 Q4 2026 營收年增（相對 Q4 2025 重編）",
-  "value": 102.932569642673,
+  "value": 104.82266438363,
   "source": "Sens!D43"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Big 3 Q4 2026 營收年增（相對 Q4 2025 重編）",
-  "value": 0.00352315383455393,
+  "value": 0.00351792176599441,
   "source": "Sens!E43"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters Q4 2026 營收年增",
-  "value": 102.50502899409,
+  "value": 104.387441874378,
   "source": "Sens!D44"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters Q4 2026 營收年增",
-  "value": -0.000645079228585477,
+  "value": -0.00064867322143991,
   "source": "Sens!E44"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters Q4 2026 營收年增",
-  "value": 102.63736208948,
+  "value": 104.522956455455,
   "source": "Sens!D45"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters Q4 2026 營收年增",
-  "value": 0.000645079228581924,
+  "value": 0.000648673221440799,
   "source": "Sens!E45"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷：Q4 2026（軟體＋其他無形＋折舊；以 Q3 2026 計）",
-  "value": 102.570261123359,
+  "value": 104.4542646455,
   "source": "Sens!D46"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷：Q4 2026（軟體＋其他無形＋折舊；以 Q3 2026 計）",
-  "value": -9.10994964276046e-06,
+  "value": -8.94660508921064e-06,
   "source": "Sens!E46"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷：Q4 2026（軟體＋其他無形＋折舊；以 Q3 2026 計）",
-  "value": 102.572129960211,
+  "value": 104.456133684333,
   "source": "Sens!D47"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷：Q4 2026（軟體＋其他無形＋折舊；以 Q3 2026 計）",
-  "value": 9.10994963909673e-06,
+  "value": 8.94660509009881e-06,
   "source": "Sens!E47"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：已收購攤銷逐年衰減率（不含新併購）",
-  "value": 101.932791225287,
+  "value": 103.816360644189,
   "source": "Sens!D48"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：已收購攤銷逐年衰減率（不含新併購）",
-  "value": -0.00622401165479358,
+  "value": -0.00611590926861216,
   "source": "Sens!E48"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：已收購攤銷逐年衰減率（不含新併購）",
-  "value": 103.112290615299,
+  "value": 104.9966589436,
   "source": "Sens!D49"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：已收購攤銷逐年衰減率（不含新併購）",
-  "value": 0.00527531214446442,
+  "value": 0.00518365560558331,
   "source": "Sens!E49"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：內部開發軟體攤銷＋折舊占營收（不含收購攤銷）",
-  "value": 103.223446265911,
+  "value": 105.10788969,
   "source": "Sens!D50"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：內部開發軟體攤銷＋折舊占營收（不含收購攤銷）",
-  "value": 0.0063590047935056,
+  "value": 0.00624852118708863,
   "source": "Sens!E50"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：內部開發軟體攤銷＋折舊占營收（不含收購攤銷）",
-  "value": 101.825766142785,
+  "value": 103.70926713625,
   "source": "Sens!D51"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：內部開發軟體攤銷＋折舊占營收（不含收購攤銷）",
-  "value": -0.00726743404971342,
+  "value": -0.00714116707095402,
   "source": "Sens!E51"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：資本支出＋租賃本金占營收（現金）",
-  "value": 103.084603405305,
+  "value": 104.969059262653,
   "source": "Sens!D52"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出＋租賃本金占營收（現金）",
-  "value": 0.00500538051455846,
+  "value": 0.00491943054864374,
   "source": "Sens!E52"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：資本支出＋租賃本金占營收（現金）",
-  "value": 102.178589528506,
+  "value": 104.062247325471,
   "source": "Sens!D53"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出＋租賃本金占營收（現金）",
-  "value": -0.00382764392289114,
+  "value": -0.00376191747837307,
   "source": "Sens!E53"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：營運資金流入占營收增量比例",
-  "value": 102.196941307178,
+  "value": 104.080620355931,
   "source": "Sens!D54"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入占營收增量比例",
-  "value": -0.00364872645415082,
+  "value": -0.00358602359652826,
   "source": "Sens!E54"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：營運資金流入占營收增量比例",
-  "value": 102.945449776392,
+  "value": 104.829777973901,
   "source": "Sens!D55"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入占營收增量比例",
-  "value": 0.00364872645414716,
+  "value": 0.00358602359651972,
   "source": "Sens!E55"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D56"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E56"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D57"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E57"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外淨額（淨利息＋其他財務＋權益法；不含營業利得）",
-  "value": 102.565845404104,
+  "value": 104.449510410926,
   "source": "Sens!D58"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 業外淨額（淨利息＋其他財務＋權益法；不含營業利得）",
-  "value": -5.21602351706285e-05,
+  "value": -5.44611856176935e-05,
   "source": "Sens!E58"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外淨額（淨利息＋其他財務＋權益法；不含營業利得）",
-  "value": 102.576545679467,
+  "value": 104.460887918907,
   "source": "Sens!D59"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 業外淨額（淨利息＋其他財務＋權益法；不含營業利得）",
-  "value": 5.21602351766237e-05,
+  "value": 5.44611856185817e-05,
   "source": "Sens!E59"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年業外淨額（淨利息）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D60"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年業外淨額（淨利息）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E60"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年業外淨額（淨利息）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D61"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年業外淨額（淨利息）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E61"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2026 加權稀釋股數（僅用於 EPS 顯示）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D62"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 加權稀釋股數（僅用於 EPS 顯示）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E62"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2026 加權稀釋股數（僅用於 EPS 顯示）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D63"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 加權稀釋股數（僅用於 EPS 顯示）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E63"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D64"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E64"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D65"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E65"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占年化合約值（ACV）比例：近四季平均（已內含於 TTM 利潤率）",
-  "value": 102.451804803289,
+  "value": 104.335717043901,
   "source": "Sens!D66"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 產品占年化合約值（ACV）比例：近四季平均（已內含於 TTM 利潤率）",
-  "value": -0.00116397920357236,
+  "value": -0.00114385997030952,
   "source": "Sens!E66"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占年化合約值（ACV）比例：近四季平均（已內含於 TTM 利潤率）",
-  "value": 102.690586280281,
+  "value": 104.574681285932,
   "source": "Sens!D67"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 產品占年化合約值（ACV）比例：近四季平均（已內含於 TTM 利潤率）",
-  "value": 0.0011639792035687,
+  "value": 0.00114385997031041,
   "source": "Sens!E67"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 102.650789367449,
+  "value": 104.53485391226,
   "source": "Sens!D68"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 0.000775986135711726,
+  "value": 0.000762573313538795,
   "source": "Sens!E68"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 102.451804803289,
+  "value": 104.335717043901,
   "source": "Sens!D69"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": -0.00116397920357236,
+  "value": -0.00114385997030952,
   "source": "Sens!E69"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占 ACV 比例上限",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D70"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 產品占 ACV 比例上限",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E70"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占 ACV 比例上限",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D71"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 產品占 ACV 比例上限",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E71"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 占比年增點數逐年衰減係數",
-  "value": 102.021283415309,
+  "value": 103.904878687677,
   "source": "Sens!D72"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 占比年增點數逐年衰減係數",
-  "value": -0.00536127246612983,
+  "value": -0.00526848334634444,
   "source": "Sens!E72"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：GenAI 占比年增點數逐年衰減係數",
-  "value": 103.540580271376,
+  "value": 105.425298704249,
   "source": "Sens!D73"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 占比年增點數逐年衰減係數",
-  "value": 0.00945084752566716,
+  "value": 0.00928723076580362,
   "source": "Sens!E73"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Big 3 經常性營收占比（用於把 ACV 占比轉為營收占比）",
-  "value": 102.636244862596,
+  "value": 104.520297578655,
   "source": "Sens!D74"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Big 3 經常性營收占比（用於把 ACV 占比轉為營收占比）",
-  "value": 0.00063418701973017,
+  "value": 0.000623218511466961,
   "source": "Sens!E74"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Big 3 經常性營收占比（用於把 ACV 占比轉為營收占比）",
-  "value": 102.506146220974,
+  "value": 104.390100751178,
   "source": "Sens!D75"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Big 3 經常性營收占比（用於把 ACV 占比轉為營收占比）",
-  "value": -0.000634187019733834,
+  "value": -0.000623218511466073,
   "source": "Sens!E75"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal Professionals 席位／客戶毛成長（未扣替代）",
-  "value": 100.009080776546,
+  "value": 101.870677951017,
   "source": "Sens!D76"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal Professionals 席位／客戶毛成長（未扣替代）",
-  "value": -0.0249788915075621,
+  "value": -0.0247428680866228,
   "source": "Sens!E76"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal Professionals 席位／客戶毛成長（未扣替代）",
-  "value": 105.333484376262,
+  "value": 107.240040999877,
   "source": "Sens!D77"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal Professionals 席位／客戶毛成長（未扣替代）",
-  "value": 0.0269304537193538,
+  "value": 0.0266606340060083,
   "source": "Sens!E77"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 席位／客戶毛成長",
-  "value": 101.084990824829,
+  "value": 102.953128146298,
   "source": "Sens!D78"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 席位／客戶毛成長",
-  "value": -0.014489493947165,
+  "value": -0.0143800503050782,
   "source": "Sens!E78"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 席位／客戶毛成長",
-  "value": 104.16567516901,
+  "value": 106.065624458352,
   "source": "Sens!D79"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 席位／客戶毛成長",
-  "value": 0.0155451013201386,
+  "value": 0.0154173780368076,
   "source": "Sens!E79"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting 席位／客戶毛成長",
-  "value": 101.323837105187,
+  "value": 103.197341675799,
   "source": "Sens!D80"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting 席位／客戶毛成長",
-  "value": -0.0121609037508981,
+  "value": -0.0120420764037941,
   "source": "Sens!E80"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting 席位／客戶毛成長",
-  "value": 103.915925645547,
+  "value": 105.810499573695,
   "source": "Sens!D81"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting 席位／客戶毛成長",
-  "value": 0.0131102118548867,
+  "value": 0.0129749444701051,
   "source": "Sens!E81"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 100.698455420142,
+  "value": 102.566366831614,
   "source": "Sens!D82"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": -0.0182579535292662,
+  "value": -0.0180827029042404,
   "source": "Sens!E82"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 104.549206307651,
+  "value": 106.449379203917,
   "source": "Sens!D83"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 0.0192842713338564,
+  "value": 0.0190912472997355,
   "source": "Sens!E83"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 101.470105462501,
+  "value": 103.342542770213,
   "source": "Sens!D84"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 每客戶年費的非 GenAI 價格與組合提升",
-  "value": -0.0107348858855373,
+  "value": -0.0106519962969652,
   "source": "Sens!E84"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 103.730960718754,
+  "value": 105.626573660805,
   "source": "Sens!D85"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 0.0113069285274769,
+  "value": 0.0112141329991544,
   "source": "Sens!E85"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 101.355903486824,
+  "value": 103.229766369391,
   "source": "Sens!D86"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax 每客戶年費的非 GenAI 價格與組合提升",
-  "value": -0.0118482781500396,
+  "value": -0.0117316591737162,
   "source": "Sens!E86"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 103.543108547056,
+  "value": 105.434761953461,
   "source": "Sens!D87"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 0.009475496508909,
+  "value": 0.00937782701460366,
   "source": "Sens!E87"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": 103.296332316966,
+  "value": 105.18660530735,
   "source": "Sens!D88"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": 0.00706959464936152,
+  "value": 0.00700210375625998,
   "source": "Sens!E88"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": 101.867530774855,
+  "value": 103.74528076048,
   "source": "Sens!D89"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": -0.00686025704598059,
+  "value": -0.00679639127694942,
   "source": "Sens!E89"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 對替代的暴露係數",
-  "value": 102.995895827769,
+  "value": 104.884341019478,
   "source": "Sens!D90"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 對替代的暴露係數",
-  "value": 0.0041405414428537,
+  "value": 0.00410838194740326,
   "source": "Sens!E90"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 對替代的暴露係數",
-  "value": 102.158357861902,
+  "value": 104.03792861495,
   "source": "Sens!D91"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 對替代的暴露係數",
-  "value": -0.00402488903149234,
+  "value": -0.00399473222302371,
   "source": "Sens!E91"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting 對替代的暴露係數",
-  "value": 102.930251615072,
+  "value": 104.817197499726,
   "source": "Sens!D92"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting 對替代的暴露係數",
-  "value": 0.00350055462832688,
+  "value": 0.00346558464972158,
   "source": "Sens!E92"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting 對替代的暴露係數",
-  "value": 102.222910574592,
+  "value": 104.103979820445,
   "source": "Sens!D93"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting 對替代的暴露係數",
-  "value": -0.00339554360611205,
+  "value": -0.00336239217654388,
   "source": "Sens!E93"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters 營收成長（FY2027 起）",
-  "value": 102.28790477146,
+  "value": 104.165973806121,
   "source": "Sens!D94"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters 營收成長（FY2027 起）",
-  "value": -0.00276189400765803,
+  "value": -0.00276889385217494,
   "source": "Sens!E94"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters 營收成長（FY2027 起）",
-  "value": 102.945044723499,
+  "value": 104.836481188996,
   "source": "Sens!D95"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters 營收成長（FY2027 起）",
-  "value": 0.00364477746153891,
+  "value": 0.00365019670756239,
   "source": "Sens!E95"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：分部間沖銷占分部營收合計",
-  "value": 102.625292596383,
+  "value": 104.512446722903,
   "source": "Sens!D96"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：分部間沖銷占分部營收合計",
-  "value": 0.000527409808495305,
+  "value": 0.000548058482911395,
   "source": "Sens!E96"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：分部間沖銷占分部營收合計",
-  "value": 102.490049959889,
+  "value": 104.369327827936,
   "source": "Sens!D97"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：分部間沖銷占分部營收合計",
-  "value": -0.000791114712737517,
+  "value": -0.00082208772437331,
   "source": "Sens!E97"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": 103.308421177643,
+  "value": 105.192981187286,
   "source": "Sens!D98"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": 0.00718745289029488,
+  "value": 0.00706314312995282,
   "source": "Sens!E98"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": 99.9909058162825,
+  "value": 101.872962086623,
   "source": "Sens!D99"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": -0.0251560851160356,
+  "value": -0.0247210009548356,
   "source": "Sens!E99"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": 103.619202911774,
+  "value": 105.503997469372,
   "source": "Sens!D100"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": 0.0102173652598392,
+  "value": 0.0100406520004779,
   "source": "Sens!E100"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": 98.6815482896318,
+  "value": 100.562616383719,
   "source": "Sens!D101"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": -0.0379214381933262,
+  "value": -0.0372655723440989,
   "source": "Sens!E101"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：每百萬 token 市場價逐年變動（FY2027 起）",
-  "value": 104.320951514653,
+  "value": 106.206261828077,
   "source": "Sens!D102"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：每百萬 token 市場價逐年變動（FY2027 起）",
-  "value": 0.0170589409982553,
+  "value": 0.0167637674061196,
   "source": "Sens!E102"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal Professionals 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論",
-  "value": 101.381568468286,
+  "value": 103.264660194708,
   "source": "Sens!D103"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal Professionals 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論",
-  "value": -0.0115980618848744,
+  "value": -0.011397603754781,
   "source": "Sens!E103"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Legal Professionals 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論",
-  "value": 103.760822615284,
+  "value": 105.645738135125,
   "source": "Sens!D104"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal Professionals 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論",
-  "value": 0.0115980618848708,
+  "value": 0.011397603754782,
   "source": "Sens!E104"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 101.644551567948,
+  "value": 103.527846594771,
   "source": "Sens!D105"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": -0.00903415397415053,
+  "value": -0.00887799341305473,
   "source": "Sens!E105"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporates 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 103.497839515623,
+  "value": 105.382551735062,
   "source": "Sens!D106"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporates 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 0.00903415397415652,
+  "value": 0.00887799341305562,
   "source": "Sens!E106"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting Professionals 調整後 EBITDA 利",
-  "value": 101.962369246165,
+  "value": 103.845907553451,
   "source": "Sens!D107"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting Professionals 調整後 EBITDA 利",
-  "value": -0.00593564589360929,
+  "value": -0.00583304245587135,
   "source": "Sens!E107"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Tax, Audit & Accounting Professionals 調整後 EBITDA 利",
-  "value": 103.180021837405,
+  "value": 105.064490776381,
   "source": "Sens!D108"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Tax, Audit & Accounting Professionals 調整後 EBITDA 利",
-  "value": 0.00593564589360551,
+  "value": 0.0058330424558628,
   "source": "Sens!E108"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 102.259828831025,
+  "value": 104.143593017221,
   "source": "Sens!D109"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": -0.00303561549727027,
+  "value": -0.00298315593849463,
   "source": "Sens!E109"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Reuters 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 102.882562252545,
+  "value": 104.766805312612,
   "source": "Sens!D110"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Reuters 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 0.00303561549726661,
+  "value": 0.00298315593849541,
   "source": "Sens!E110"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporate Center 成本占營收（全期持平於 2026 指引換算值）",
-  "value": 102.72238108702,
+  "value": 104.606500484139,
   "source": "Sens!D111"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporate Center 成本占營收（全期持平於 2026 指引換算值）",
-  "value": 0.00147395713227527,
+  "value": 0.0014484805010393,
   "source": "Sens!E111"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：Corporate Center 成本占營收（全期持平於 2026 指引換算值）",
-  "value": 101.210525634674,
+  "value": 103.093487291911,
   "source": "Sens!D112"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：Corporate Center 成本占營收（全期持平於 2026 指引換算值）",
-  "value": -0.0132656141904565,
+  "value": -0.0130363245093769,
   "source": "Sens!E112"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 單價取高端、同時每客戶年費的價格提升取高端（成本漲價可轉嫁）",
-  "value": 102.478257611091,
+  "value": 104.394523427305,
   "source": "Sens!D113"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 單價取高端、同時每客戶年費的價格提升取高端（成本漲價可轉嫁）",
-  "value": -0.000906082162767885,
+  "value": -0.000580878099860294,
   "source": "Sens!E113"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 單價取低端、同時每客戶年費的價格提升取低端（降價同步讓利）",
-  "value": 99.3456826518571,
+  "value": 101.19261568573,
   "source": "Sens!D114"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 單價取低端、同時每客戶年費的價格提升取低端（降價同步讓利）",
-  "value": -0.0314465759406507,
+  "value": -0.0312342851793849,
   "source": "Sens!E114"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：成本雙高：token 單價與每 1,000 美元營收的 token 量同取高端（只動成本一邊）",
-  "value": 87.0254149757714,
+  "value": 88.8976861493,
   "source": "Sens!D115"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：成本雙高：token 單價與每 1,000 美元營收的 token 量同取高端（只動成本一邊）",
-  "value": -0.151560879093788,
+  "value": -0.148939575435148,
   "source": "Sens!E115"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：同業 P／S＝資料庫最近一季中位（對照）",
-  "value": 77.9658800288496,
+  "value": 78.0328034172388,
   "source": "Sens!D116"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P／S＝資料庫最近一季中位（對照）",
-  "value": -0.239885236619982,
+  "value": -0.252954337925883,
   "source": "Sens!E116"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：β＝0.51（Motley Fool；方法不明，區間參照）",
-  "value": 97.7239209968451,
+  "value": 99.6072325388509,
   "source": "Sens!D117"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：β＝0.51（Motley Fool；方法不明，區間參照）",
-  "value": -0.047257658637365,
+  "value": -0.0464119226694639,
   "source": "Sens!E117"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：同業 P／S＝只用 RELX、WKL、FDS 三家中位（換組後 rel_mult 未重算，只作方向）",
-  "value": 78.4541019691127,
+  "value": 78.4737930379053,
   "source": "Sens!D118"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P／S＝只用 RELX、WKL、FDS 三家中位（換組後 rel_mult 未重算，只作方向）",
-  "value": -0.235125401876083,
+  "value": -0.248732531599419,
   "source": "Sens!E118"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：相對倍數只取 6 月底與 12 月底的季點（每點有五到六家同業）",
-  "value": 108.275885003031,
+  "value": 110.32687347421,
   "source": "Sens!D119"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只取 6 月底與 12 月底的季點（每點有五到六家同業）",
-  "value": 0.0556168759768607,
+  "value": 0.0562123700518076,
   "source": "Sens!E119"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖1",
   "label": "敏感度：相對倍數僅 PS 讀數（ps_only；PSG 讀數有效點不足，psg_only 為 null，不列",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Sens!D120"
  },
  {
   "page": "Thomson Reuters",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數僅 PS 讀數（ps_only；PSG 讀數有效點不足，psg_only 為 null，不列",
-  "value": 0.0,
+  "value": -4.32986979603811e-15,
   "source": "Sens!E120"
  },
  {
   "page": "Thomson Reuters",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 27.71219795112197,
+  "value": 27.88638361172512,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
@@ -2075,21 +2075,21 @@
   "page": "Thomson Reuters",
   "fig": "命題",
   "label": "本公司現行 P／S ÷ 同業中位數",
-  "value": 0.828895328823766,
+  "value": 0.811151800427836,
   "source": "Val!B71"
  },
  {
   "page": "Thomson Reuters",
   "fig": "命題",
   "label": "同業中位 P／S",
-  "value": 6.966850000000001,
+  "value": 7.164,
   "source": "In!E31"
  },
  {
   "page": "Thomson Reuters",
   "fig": "命題",
   "label": "現價隱含 FY2032 營業利益率",
-  "value": 0.361959251101439,
+  "value": 0.363954115821307,
   "source": "RevDCF!B11"
  },
  {
@@ -2103,42 +2103,42 @@
   "page": "Thomson Reuters",
   "fig": "命題",
   "label": "RONIC＝WACC＋2 點的加權目標價（Sens）",
-  "value": 107.178140011229,
+  "value": 109.063339442096,
   "source": "Sens!D25"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；US$）",
-  "value": 76.7321953809624,
+  "value": 76.7894816639855,
   "source": "RevDCF!B5"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：現價（US$）",
-  "value": 100.230003,
+  "value": 100.860001,
   "source": "RevDCF!B6"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
-  "value": 10207.8235946319,
+  "value": 10456.6187278741,
   "source": "RevDCF!B7"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（US$M）",
-  "value": 1242.58609229789,
+  "value": 1242.69495448529,
   "source": "RevDCF!B8"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
-  "value": 8.21498297615317,
+  "value": 8.41446944813993,
   "source": "RevDCF!B9"
  },
  {
@@ -2152,42 +2152,42 @@
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 營業利益率",
-  "value": 0.361959251101439,
+  "value": 0.363954115821307,
   "source": "RevDCF!B11"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：情境 B 企業價值（US$M）",
-  "value": 35153.8259161778,
+  "value": 35155.3026604049,
   "source": "RevDCF!B12"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：現價隱含的企業價值（US$M）",
-  "value": 45361.6495108096,
+  "value": 45611.921388279,
   "source": "RevDCF!B13"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B；FCFF 與營收同比例）",
-  "value": 1.29037589305277,
+  "value": 1.29744072548268,
   "source": "RevDCF!B14"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 P／S（現價市值÷目標日 TTM 營收，情境 B）",
-  "value": 5.26931593769018,
+  "value": 5.29718242143156,
   "source": "RevDCF!B15"
  },
  {
   "page": "Thomson Reuters",
   "fig": "表4",
   "label": "RevDCF：同業中位數 P／S（TTM）",
-  "value": 6.96688057627614,
+  "value": 7.16402588854761,
   "source": "RevDCF!B16"
  },
  {
@@ -3118,7 +3118,7 @@
   "page": "Thomson Reuters",
   "fig": "表8",
   "label": "賣方平均目標價：121.79（低 100、高 146、中位 122；18 家；2026-10-22；財報前） 模型",
-  "value": 102.571195541785,
+  "value": 104.455199164916,
   "source": "Recon!B12"
  },
  {
@@ -3146,7 +3146,7 @@
   "page": "Thomson Reuters",
   "fig": "表8",
   "label": "每 1,000 美元 GenAI 營收的年 token 量（M token） 對照",
-  "value": 93.51359551028824,
+  "value": 127.459630511741,
   "source": "Recon!C27"
  },
  {
@@ -3160,7 +3160,7 @@
   "page": "Thomson Reuters",
   "fig": "表8",
   "label": "每百萬 token 市場價（US$/M） 對照",
-  "value": 3.570349076582805,
+  "value": 4.866408692938271,
   "source": "Recon!C28"
  },
  {
@@ -3174,7 +3174,7 @@
   "page": "Thomson Reuters",
   "fig": "表8",
   "label": "客戶替代年縮減率（三情境同時平移；基準為情境 B） 對照",
-  "value": 0.02602063498557293,
+  "value": 0.03177051603123472,
   "source": "Recon!C29"
  },
  {
@@ -3188,7 +3188,7 @@
   "page": "Thomson Reuters",
   "fig": "表8",
   "label": "相對倍數 rel_mult（乘在同業中位 P／S 上） 對照",
-  "value": 0.9216475388919182,
+  "value": 0.9042420623728316,
   "source": "Recon!C30"
  },
  {
@@ -3209,28 +3209,28 @@
   "page": "Thomson Reuters",
   "fig": "投資建議",
   "label": "相對倍數取歷史最低的加權目標價（Sens）",
-  "value": 76.920876910921,
+  "value": 78.0540570951879,
   "source": "Sens!D30"
  },
  {
   "page": "Thomson Reuters",
   "fig": "投資建議",
   "label": "Comparable 目標價",
-  "value": 126.65758529752,
+  "value": 130.365043482344,
   "source": "Val!B9"
  },
  {
   "page": "Thomson Reuters",
   "fig": "投資建議",
   "label": "DCF 目標價",
-  "value": 78.4848057860508,
+  "value": 78.5453548474893,
   "source": "Val!B8"
  },
  {
   "page": "Thomson Reuters",
   "fig": "投資建議",
   "label": "Comparable 目標價",
-  "value": 126.65758529752,
+  "value": 130.365043482344,
   "source": "Val!B9"
  },
  {
@@ -3258,21 +3258,21 @@
   "page": "Thomson Reuters",
   "fig": "風險",
   "label": "同業只用 RELX、WKL、FDS 的加權目標價（Sens）",
-  "value": 78.4541019691127,
+  "value": 78.4737930379053,
   "source": "Sens!D118"
  },
  {
   "page": "Thomson Reuters",
   "fig": "風險",
   "label": "β 取 0.9 的加權目標價（Sens）",
-  "value": 93.1241851013622,
+  "value": 95.0072679264068,
   "source": "Sens!D17"
  },
  {
   "page": "Thomson Reuters",
   "fig": "風險",
   "label": "相對倍數只取半年點的加權目標價（Sens）",
-  "value": 108.275885003031,
+  "value": 110.32687347421,
   "source": "Sens!D119"
  }
 ]

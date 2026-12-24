@@ -175,7 +175,7 @@ inp("af_ext", "FY2029 起新增容量（MW）", "MW", 0, 0, 300, "Assumed", "無
 inp("af_rev", "每 MW 每年營收（十億韓元）", "十億韓元", 15, 22, 25, "Interested-party", sg("af_contract")[5] + "：約 2 兆韓元 ÷ 4.5 年 ÷ 20MW≈22", "來源誘因：管理層宣布合約，Naver 並保證使用費最長 8 年", "0.0")
 inp("af_decl", "FY2029 起每 MW 營收年降幅", "%", 0.0, 0.02, 0.05, "Assumed", "算力租金隨世代更替下降；無揭露", "", "0.0%")
 inp("af_m27", "AI Factory 營業利益率 FY2027", "%", 0.0, 0.03, 0.10, "Assumed", "公司稱 2027 年營業利益轉正（Interested-party）；利益率無揭露", "", "0.0%")
-inp("af_m28", "AI Factory 營業利益率 FY2028 起", "%", 0.0, 0.08, 0.15, "Assumed", "無揭露；Naver 保證使用費，資產由 Asset Co 持有（預期合併，未入模型的資本支出與負債見 README）", "", "0.0%")
+inp("af_m28", "AI Factory 營業利益率 FY2028 起", "%", 0.0, 0.08, 0.20, "Assumed", "公司目標：第一年利益率低、之後兩位數，中長期約 20%，沒有說明是哪一種利益率（財務長，https://www.mt.co.kr/tech/2026/08/07/2026080710314243467 、https://news.bizwatch.co.kr/article/mobile/2026/11/12/0010 ）；尚無實績。基準 8% 是低於公司目標的判斷，低案＝不賺錢、高案＝公司目標", "Hana 證券估新雲業務 2028 年營業利益 1.07 兆韓元（https://news.mtn.co.kr/article/2026102816124970226 ），遠高於本模型；反方向：Naver 為 Naver Cloud 的使用費保證最高 18.74 兆韓元，Asset Co 預期併表，資本支出、負債與少數股權都沒入模型", "0.0%")
 
 sec("E. 推論成本（只讀 Tokenomics 快照；不自行估 token 價格）")
 inp("tok_base", "每次 AI 回答 token 數（一般聊天總 token＝新鮮輸入＋快取輸入＋decode）", "token", None, tk_tok, None, "Analogy", f"Tokenomics {TKV} IF_TaskTokFresh／IF_TaskTokCached／IF_TaskTokDec 第 1 項（{SNAPSRC}）", "G2 第 1 條不適用：Naver 未揭露 token 量與查詢量，無可校準的揭露；類比聊天基數，AI 簡報實際 token 未找到", "#,##0")
@@ -190,7 +190,7 @@ inp("route_pen", "路由到低價模型的品質代價：R 下修量（全數改
 inp("fx", f"韓元兌美元（{FXQ['date']} 收盤）", "韓元/US$", 1300, sg("fx")[1], 1600, "Verified", sg("fx")[5], "僅換算推論成本；低／高案 1,300／1,600 維持前版區間（基準 1,327 位於其內）", "#,##0")
 
 sec("F. 損益與現金流（比率參數基準＝持平於最近四季實績；收斂只放敏感度，G2 第 3 條）")
-inp("m_np", "Naver Platform 營業利益率（財務長 2026-11-12 說明：未來穩定維持約 25%）", "%", 0.24, 0.25, 0.286, "Interested-party", "https://m.ddaily.co.kr/page/view/2026111210130056027 ：財務長稱回到 30% 短期不容易、未來穩定維持約 25%", "低案＝3Q26 單季 24.0%；高案＝近四季營收加權 28.6%（v0.4 的基準，含已過去的 4Q25 33.3%）。來源誘因：管理層說法", "0.0%")
+inp("m_np", "Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25% 水準）", "%", 0.24, 0.25, 0.286, "Interested-party", "https://m.ddaily.co.kr/page/view/2026111210130056027 ：財務長稱回到 30% 短期不容易、會盡力把利益率維持在 25% 水準（努力目標，不是指引）", "低案＝3Q26 單季 24.0%；高案＝近四季營收加權 28.6%（v0.4 的基準，含已過去的 4Q25 33.3%）。來源誘因：管理層說法", "0.0%")
 inp("m_fin", "Financial Platform 營業利益率（近四季；含未分攤調整的殘差）", "%", 0.02, "=Q!N{seg_oi_fin}/Q!N{fin}", 0.06, "Derived", "合併營業利益 − Naver Platform − Global Opportunities（Q 頁）；Financial 分部各季利益率只取得 3Q25 6.6%、3Q26 2.2%", "", "0.0%")
 inp("m_glob", "Global Opportunities（不含 AI Factory）營業利益率（近四季）", "%", -0.05, "=Q!N{glob_oi}/Q!N{glob}", 0.02, "Derived", "分部損益 −31.2／−14.8／−35.6／−26.1 ÷ 近四季營收", "", "0.0%")
 inp("cogs_pct", "營業成本率（Partner＋Infrastructure，近四季）", "%", 0.42, "=Q!N{cogs}/Q!N{rev}", 0.46, "Derived", "公司未揭露毛利；以 Partner 加 Infrastructure 為營業成本（模型分類，非公司口徑）；2026 起費用重分類", "", "0.0%")
@@ -1074,6 +1074,8 @@ _gorg = (sum(FN.QDATA["rev"][3:7]) - 2 * (FN.QDATA["c2c"][5] - FN.QDATA["c2c"][4
 REL_ORG = REL_BASE * (_gorg / RMG["growth_ratio"]["company_g"]) ** 0.5
 SENS_DEF.append(("rel_adj,organic", "低", {"rel_adj": REL_ORG}, "本公司成長剔除 Wallapop 併入（上限估計）後的係數", f"rel_adj＝{REL_ORG:.3f}（TTM 成長 {_gorg:.1%}）"))
 SENS_DEF.append(("m_np,ps_nci_on", "低", {"m_np": 0.24, "ps_nci_on": 1}, "Naver Platform 利益率停在最近一季 24.0% 且 P/S 法仍扣非控制權益", "m_np＝24%；ps_nci_on＝1"))
+SENS_DEF.append(("m_np,ly_disc", "低", {"m_np": 0.24, "ly_disc": 0.10}, "Naver Platform 利益率 24% 且 LY 持股打九折（兩項小幅同時變動）", "m_np＝24%；ly_disc＝10%"))
+SENS_DEF.append(("af_mw27,af_mw28", "低", {"af_mw27": 0, "af_mw28": 0}, "AI Factory 整塊不計（容量為 0）", "af_mw27＝0；af_mw28＝0"))
 SENS_DEF.append(("rel_adj,ps_only", "高", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
 SENS_DEF.append(("rel_adj,psg_only", "低", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
 SENS_DEF.append(("ptok_idx,r_link", "高", {"ptok_idx": 3, "r_link": 0.08}, "價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）", "ptok_idx＝3；r_link＝0.08"))
@@ -1172,7 +1174,7 @@ for j, h in enumerate(["風險", "是否建模", "理由", "觀察指標"]):
 RISKS = [("外部 AI 取代搜尋入口", "是（情境外部分流）", "Naver 韓國搜尋占有率一年內升至 81.34%，但 ChatGPT、Gemini 持續滲透", "廣告營收年增、占有率"),
          ("AI 簡報壓縮廣告位", "是（R 與廣告負載相對值）", "公司稱 CTR +30% 為 Interested-party", "AI 簡報廣告營收揭露"),
          ("推論成本", "是", "讀 Tokenomics 全成本，三級距差距小；自用 GPU 折舊年限 6 年", "基礎設施費用、GPU 折舊"),
-         ("AI Factory 資金與保證責任", "部分（營收與利益率，不含資本支出與負債）", "Asset Co 預期合併；Naver 保證使用費最長 8 年", "Asset Co 合併後負債"),
+         ("AI Factory 資金與保證責任", "部分（營收與利益率，不含資本支出與負債）", "Asset Co 由 Brookfield 出資、預期併入 Naver；Naver 為 Naver Cloud 的使用費保證最高約 18.74 兆韓元、到 2034 年底，約為自有資本的 65%（sateconomy 2026-10-27 引 Naver 公告；MTN、Bizwatch 同金額；公告原文未取得）", "Asset Co 合併後負債"),
          ("利益率下行（行銷費用、基礎設施）", "部分（基準取財務長說的 25%，低案 24% 入 Sens）", "近四季單季利益率由 33.3% 降至 24.0%", "Naver Platform 單季利益率")]
 for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):

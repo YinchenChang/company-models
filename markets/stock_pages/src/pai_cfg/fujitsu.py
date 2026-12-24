@@ -49,12 +49,13 @@ def _read(K):
     f_lo, f_hi = _flip(K, cell, a["dcf"], a["one"])
     g = lambda nm, p: s.N("命題", nm, "Seg", f"K{s.find('Seg', p, nth=1)}")
     fy26 = lambda nm, p: s.N("命題", nm, "PL", f"E{s.find('PL', p)}")
-    t = lambda v: f"{v / 1000:,.0f}"
+    t = lambda v: f"{v / 1000:,.0f}".replace("-", "−")
+    eps = cell("情境 B FY2027E 每股盈餘", "PL", "情境 B｜EPS", "F")
     return dict(net=t(g("情境 B FY2032 Service AI 淨效果", "AI 淨效果（增量")), new=t(g("情境 B FY2032 AI 新專案", "AI 淨效果之二")), ero=t(g("情境 B FY2032 定價侵蝕", "AI 淨效果之一")),
                 imp=pct(cell("現價隱含 FY2032 營業利益率", "RevDCF", "現價隱含的 FY2032 營業利益率"), 1), mm=pct(cell("情境 B FY2032E 營業利益率", "RevDCF", "情境 B FY2032E 營業利益率"), 1),
                 rm=f"{inp('相對倍數基準', 'cm_adj'):.2f}", rml=f"{inp('相對倍數歷史最低', 'cm_adj', 'D'):.2f}", rmh=f"{inp('相對倍數歷史最高', 'cm_adj', 'F'):.2f}",
                 tlo=say(a["lo"]), thi=say(a["hi"]), tnow=say(a["now"]), tdcf=say(a["dcf"]), tcmp=say(a["cmp"]), flo=f"{f_lo:.2f}", fhi=f"{f_hi:.2f}",
-                two=_two(K, a["dcf"], a["cmp"]), bb=f"{inp('10 至 11 月買回股數', 'bb_sh'):.1f}", bl=f"{inp('β 原始值', 'beta_raw'):.2f}", lp=pct(inp("租賃負債償還占營收", "lease_pct"), 1))
+                pe=f"{K.px2 / eps:.1f}", pet=f"{K.tp / eps:.1f}", peb=f"{0.75 * K.px2 / eps:.1f}", two=_two(K, a["dcf"], a["cmp"]), bb=f"{inp('10 至 11 月買回股數', 'bb_sh'):.1f}", bl=f"{inp('β 原始值', 'beta_raw'):.2f}", lp=pct(inp("租賃負債償還占營收", "lease_pct"), 1))
 
 
 C = dict(
@@ -77,7 +78,7 @@ C = dict(
     rate_note=_f("支撐評等最弱的輸入是同業比較的相對倍數 {rm}，取自富士通近 20 季股價對營收倍數相對四家同業的中位數，由公開數字推算，不是公司說法。取歷史最低 {rml}，目標價 {tlo}；取歷史最高 {rmh}，目標價 {thi}；低於 {flo} 才變成放空，高於 {fhi} 才變成買進。{two}：現金流折現 {tdcf}，同業比較 {tcmp}。"),
     why="模型 FY2026 營收 3,521,533 百萬日圓，年增 0.5%；調整後營業利益 384 十億日圓，低於公司指引的 425，因為模型沒有採用指引隱含的下半年回升。之後營收每年約增 2.6%。",
     evid="上半年決算（2026-10-29，公司公告）：Service 營收年增 5.9%，但第二季調整後營業利益 59.0 十億日圓，年減 31.6%，Service 毛利率年減約 2 個百分點。營收成長，利潤率還沒跟上。",
-    risk=_f("往上是下半年 Service 毛利率回到公司的 43% 目標，模型就低估獲利。往下是價值導向定價推進慢、日本以外的 Service 繼續萎縮，結果接近保守情境的 {tpC} 日圓。"),
+    risk=_f("往上是下半年 Service 毛利率回到公司的 43% 目標，模型就低估獲利。往下是價值導向定價推進慢、日本以外的 Service 繼續萎縮，結果接近保守情境的 {tpC} 日圓。用本益比對照：現價約為模型 FY2027 每股盈餘的 {pe} 倍，目標價隱含 {pet} 倍；市場若只給 {peb} 倍以下，才相當於放空。"),
     watch="往上推翻：全年決算（2027 年 4 月）Service 毛利率回到 43% 以上，且調整後營業利益達到 425 十億日圓。往下推翻：Service 毛利率繼續年減，或價值導向定價占比沒有從 FY2025 的 20% 往 FY2030 的 60% 前進。",
     pend=[_f("模型自由現金流每年扣營收 {lp} 的租賃負債償還，取自 FY2025 與 FY2024 現金流量表；之後年度的實際金額要逐年更新。"),
           _f("模型已計入 2026 年 10 月到 11 月淨買回的 {bb} 百萬股，股數與現金同時調整；其中 10 月的金額以計畫平均價推算。12 月以後的買回尚未計入。"),

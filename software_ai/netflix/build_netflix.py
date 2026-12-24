@@ -1288,7 +1288,7 @@ _SC = list((SENS or {}).get("cases", {}).items())
 _NG = [(k, v) for k, v in _SC if isinstance(v.get("gate"), (int, float)) and v["gate"] < 0]
 put(RD, "A52", FX("失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B ", T0(Vv("gate_B"), "#,##0"), " 百萬美元）", e(Vv("gate_chk")), "；敏感度 ", str(len(_SC)), " 案中收支關卡不通過 ", str(len(_NG)), " 案。",
                   "估值評等（", e(Vv("val_rating")), "）的推翻條件見重判觸發點與 Recon 頁反解。"))
-put(RD, "A53", "待判斷（交專案負責人）：(0) 評等由相對倍數決定：採用值回到歷史中位附近，現行只有約 0.83 倍；停在現行水準或只用 1.00 倍時的目標價見 Sens；(1) 相對倍數 PSG 成長比用前瞻對前瞻（本版）或 TTM 對 TTM（資料庫讀法，Sens 列）；(2) 同業名單是否加入 WBD、Paramount Skydance、Roku、Comcast（需補收盤檔）。（原第 3 項 Spotify 歷史序列換匯表：2026-12-21 已加入，見 README 決策紀錄第 14 項。）")
+put(RD, "A53", FX("待判斷（交專案負責人）：(0) 評等由相對倍數決定：採用值 ", T0(Vv("rel"), "0.00"), " 倍回到歷史中位附近，現行只有約 ", T0(Vv("own_ratio"), "0.00"), " 倍；停在現行水準或只用 1.00 倍時的目標價見 Sens；(1) 相對倍數 PSG 成長比用前瞻對前瞻（本版）或 TTM 對 TTM（資料庫讀法，Sens 列）；(2) 同業名單是否加入 WBD、Paramount Skydance、Roku、Comcast（需補收盤檔）。（原第 3 項 Spotify 歷史序列換匯表：2026-12-21 已加入，見 README 決策紀錄第 14 項。）"))
 for rr_ in list(range(1, 18)) + [29, 30, 31, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]:
     RD[f"A{rr_}"].alignment = Alignment(wrap_text=True, vertical="top")
 RD.column_dimensions["A"].width = 120

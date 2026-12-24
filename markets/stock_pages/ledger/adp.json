@@ -2319,142 +2319,170 @@
  {
   "page": "ADP",
   "fig": "圖1",
+  "label": "敏感度：同業只用薪資公司 Paychex、Paycom（兩家平均，係數取 ADP 對兩家的歷史中位）",
+  "value": 214.761378185986,
+  "source": "Sens!D126"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業只用薪資公司 Paychex、Paycom（兩家平均，係數取 ADP 對兩家的歷史中位）",
+  "value": 0.0882051215785693,
+  "source": "Sens!E126"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：終值每年只需再投資 2%（與明確期最後一年相同；基準再投資 34%）",
+  "value": 225.81182782474,
+  "source": "Sens!D127"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值每年只需再投資 2%（與明確期最後一年相同；基準再投資 34%）",
+  "value": 0.144198224222119,
+  "source": "Sens!E127"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
   "label": "敏感度：白領職務減少率加倍（三情境同動）",
   "value": 193.936981146904,
-  "source": "Sens!D126"
+  "source": "Sens!D128"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：白領職務減少率加倍（三情境同動）",
   "value": -0.0173129920744811,
-  "source": "Sens!E126"
+  "source": "Sens!E128"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：白領職務不因 AI 減少（三情境同動）",
   "value": 200.788302733689,
-  "source": "Sens!D127"
+  "source": "Sens!D129"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：白領職務不因 AI 減少（三情境同動）",
   "value": 0.0174029484884657,
-  "source": "Sens!E127"
+  "source": "Sens!E129"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：白領職務每年減少 5%（三情境同動；壓力案）",
   "value": 184.126121590268,
-  "source": "Sens!D128"
+  "source": "Sens!D130"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：白領職務每年減少 5%（三情境同動；壓力案）",
   "value": -0.0670250385643932,
-  "source": "Sens!E128"
+  "source": "Sens!E130"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：再投資利率再降 100bp（三情境同動）",
   "value": 189.676396618565,
-  "source": "Sens!D129"
+  "source": "Sens!D131"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：再投資利率再降 100bp（三情境同動）",
   "value": -0.038901556758778,
-  "source": "Sens!E129"
+  "source": "Sens!E131"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：再投資利率維持 5%（三情境同動）",
   "value": 203.361217249567,
-  "source": "Sens!D130"
+  "source": "Sens!D132"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：再投資利率維持 5%（三情境同動）",
   "value": 0.0304400167789176,
-  "source": "Sens!E130"
+  "source": "Sens!E132"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：情境 B 再投資利率＝5.0%（只動 B；約等於 10 年期公債）",
   "value": 201.165492354729,
-  "source": "Sens!D131"
+  "source": "Sens!D133"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 再投資利率＝5.0%（只動 B；約等於 10 年期公債）",
   "value": 0.0193141844885742,
-  "source": "Sens!E131"
+  "source": "Sens!E133"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：情境 B 再投資利率＝5.3%（只動 B；公司揭露的新買入混合殖利率）",
   "value": 202.68182643026,
-  "source": "Sens!D132"
+  "source": "Sens!D134"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 再投資利率＝5.3%（只動 B；公司揭露的新買入混合殖利率）",
   "value": 0.0269975143356569,
-  "source": "Sens!E132"
+  "source": "Sens!E134"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：模型組合偏便宜（三列同動）",
   "value": 197.351450114765,
-  "source": "Sens!D133"
+  "source": "Sens!D135"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合偏便宜（三列同動）",
   "value": -1.17312533682856e-05,
-  "source": "Sens!E133"
+  "source": "Sens!E135"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：模型組合偏貴（三列同動）",
   "value": 197.355336428783,
-  "source": "Sens!D134"
+  "source": "Sens!D136"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合偏貴（三列同動）",
   "value": 7.96086657528505e-06,
-  "source": "Sens!E134"
+  "source": "Sens!E136"
  },
  {
   "page": "ADP",
   "fig": "圖1",
   "label": "敏感度：情境權重偏 C（A／B／C＝10%／40%／50%）",
   "value": 194.881898983325,
-  "source": "Sens!D135"
+  "source": "Sens!D137"
  },
  {
   "page": "ADP",
   "fig": "圖3",
   "label": "敏感度相對基準：情境權重偏 C（A／B／C＝10%／40%／50%）",
   "value": -0.0125250528381545,
-  "source": "Sens!E135"
+  "source": "Sens!E137"
  },
  {
   "page": "ADP",
@@ -3337,6 +3365,27 @@
   "label": "對照：同業 GAAP EV／EBIT 中位",
   "value": 225.126793960232,
   "source": "Val!C49"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "現價隱含本益比（未來 12 個月調整後 EPS）",
+  "value": 22.9466873981844,
+  "source": "Val!B35"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "目標價隱含本益比（未來 12 個月調整後 EPS）",
+  "value": 14.49156851102,
+  "source": "Val!C35"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "只看本益比的每股價值",
+  "value": 287.412135260305,
+  "source": "Val!B48"
  },
  {
   "page": "ADP",

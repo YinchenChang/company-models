@@ -100,5 +100,6 @@ def solve(key, target, step):          # 割線法：整本重算，找出讓加
 
 
 rgame = solve("gmg27", px * 1.25, -0.03 if base["tp"] > px * 1.25 else 0.03)     # 買進與中立的分界
-json.dump({"reverse_game": rgame, "base_tp": base["tp"], "fp": fp, "cases": res, "reverse": {"x": xs, "tp": tps, "px": px, "var": "opm_adj"}}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+rbeta = solve("beta", px * 1.25, 0.03 if base["tp"] > px * 1.25 else -0.03)     # β 的買進與中立分界
+json.dump({"reverse_game": rgame, "reverse_beta": rbeta, "base_tp": base["tp"], "fp": fp, "cases": res, "reverse": {"x": xs, "tp": tps, "px": px, "var": "opm_adj"}}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("base", base["tp"], "fp", fp)

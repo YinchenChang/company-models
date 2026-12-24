@@ -176,7 +176,7 @@ PFD = dict(
     fc_da=(0.004, 0.0058, 0.008, "Derived", "非 GAAP 營業利益已排除被併購無形資產攤銷，故只加回其餘折舊攤銷：FY2026（22.394−12.121＋融資使用權資產攤銷 3.974）÷2,463.8＝0.58%、FY2025（11.751−3.163＋3.974）÷2,006.4＝0.63%（10-K 與 Q4 FY26 新聞稿現金流量表；FY2024 融資使用權資產攤銷未取得）", "—"),
     fc_cx=(0.005, 0.0099, 0.018, "Derived", "資本支出＋融資租賃本金（公司 FCF 口徑）÷營收：FY2024（6.074＋5.483）÷1,683.0＝0.69%、FY2025（29.550＋6.179）÷2,006.4＝1.78%、FY2026（4.960＋7.539）÷2,463.8＝0.51%，三年平均 0.99%（現金流量表）；FY2025 含一次性設施支出", "—"),
     fc_cx_ss=(0.0075, "Assumed", "長期穩態：資本支出占營收略高於折舊（終值要求資本支出 ≥ 折舊×(1+g)；FY2030–FY2032 線性收斂）", "—"),
-    fc_wc=(0.0016, "=Q!$F$@@WCRAT@@", 0.45, "Derived", "營運資金增加÷營收增量，正值＝流出（原則第 23 條）：現金流量表營運資產負債變動 FY2023 −74.5、FY2024 −149.0、FY2025 −200.3、FY2026 −0.7（流出為負）；四年合計 −424.5 ÷營收增量 1,590.0＝26.7%（基準，Q 頁）；低案＝FY2026 單年 0.2%（遞延收入大幅流入 +112.4）；高案 45% 為假設（FY2024 37%、FY2025 62%）；遞延收入與遞延佣金變動大，單年比率不穩", "FY2022 以前未取得"),
+    fc_wc=(0.0016, "=Q!$F$@@WCRAT@@", 0.45, "Derived", "營運資金增加÷營收增量，正值＝流出（原則第 23 條）：現金流量表營運資產負債變動 FY2023 −74.5、FY2024 −149.0、FY2025 −200.3、FY2026 −0.7（流出為負）；FY2027 前九個月 +5.4（流入）；四年加前九個月合計 −419.1 ÷營收增量 2,062.3＝20.3%（基準，Q 頁；2026-12-24 滾入前九個月，前值 26.7% 只到 FY2026）；低案＝FY2026 單年 0.2%（遞延收入大幅流入 +112.4）；高案 45% 為假設（FY2024 37%、FY2025 62%）；遞延收入與遞延佣金變動大，單年比率不穩", "FY2022 以前未取得"),
 )
 FDROWS = FD.in_rows(PFD)
 for tup in FDROWS:
@@ -363,16 +363,17 @@ for key, lab, f in (("opxv", "營業費用變動部分（最近三點＝FY2025�
 rr += 1
 Q.cell(rr, 1, "營運資金（現金流量表營運資產負債變動；現金流入為正，流出為負；原則第 23 條）").font = BOLD; rr += 1
 WCR = rr
-for j, h in enumerate(["指標", "FY2023", "FY2024", "FY2025", "FY2026", "四年合計", "標記", "來源"], 1): Q.cell(rr, j, h).font = BOLD
+for j, h in enumerate(["指標", "FY2023", "FY2024", "FY2025", "FY2026", "四年加 9M FY27 合計", "標記", "來源", "9M FY27"], 1): Q.cell(rr, j, h).font = BOLD
 rr += 1
 Q.cell(rr, 1, "營運資產負債變動合計（現金流入為正；US$M）")
 for j, v in zip((2, 3, 4, 5), (-74.470, -148.976, -200.315, -0.747)): Q.cell(rr, j, v).font = BLUE
-Q.cell(rr, 6, f"=SUM(B{rr}:E{rr})")
-Q.cell(rr, 8, "FY2023、FY2024：" + PR24 + "（Changes in operating assets and liabilities 九項相加）；FY2025、FY2026：" + PR4 + "（同）"); Q.cell(rr, 7, DE); WC1 = rr; rr += 1
+Q.cell(rr, 9, 5.366).font = BLUE   # 9M FY27：16.284−27.446＋9.058−29.658＋39.615＋42.604−8.109−33.669−3.313（Q3 FY27 新聞稿現金流量表，九項相加）
+Q.cell(rr, 6, f"=SUM(B{rr}:E{rr})+I{rr}")
+Q.cell(rr, 8, "9M FY27：" + Q3PR + "（現金流量表九項相加）；FY2023、FY2024：" + PR24 + "（Changes in operating assets and liabilities 九項相加）；FY2025、FY2026：" + PR4 + "（同）"); Q.cell(rr, 7, DE); WC1 = rr; rr += 1
 Q.cell(rr, 1, "營收增量（US$M）")
-Q.cell(rr, 2, f"=B{QG[1]}-B{QG[0]}"); Q.cell(rr, 3, f"=B{QR['rev']}-B{QG[1]}"); Q.cell(rr, 4, f"=C{QR['rev']}-B{QR['rev']}"); Q.cell(rr, 5, f"=D{QR['rev']}-C{QR['rev']}"); Q.cell(rr, 6, f"=SUM(B{rr}:E{rr})"); Q.cell(rr, 7, DE); rr += 1
+Q.cell(rr, 2, f"=B{QG[1]}-B{QG[0]}"); Q.cell(rr, 3, f"=B{QR['rev']}-B{QG[1]}"); Q.cell(rr, 4, f"=C{QR['rev']}-B{QR['rev']}"); Q.cell(rr, 5, f"=D{QR['rev']}-C{QR['rev']}"); Q.cell(rr, 9, f"=C{LT['rev']}-D{LT['rev']}"); Q.cell(rr, 6, f"=SUM(B{rr}:E{rr})+I{rr}"); Q.cell(rr, 7, DE); rr += 1
 Q.cell(rr, 1, "營運資金增加÷營收增量（正值＝流出）")
-for j, col in zip((2, 3, 4, 5, 6), "BCDEF"): Q.cell(rr, j, f"=-{col}{WC1}/{col}{WC1+1}")
+for j, col in zip((2, 3, 4, 5, 6, 9), "BCDEFI"): Q.cell(rr, j, f"=-{col}{WC1}/{col}{WC1+1}")
 Q.cell(rr, 7, DE); WCRAT = rr; rr += 1
 Q.cell(rr, 1, "其中遞延收入變動（現金流入為正；US$M）")
 for j, v in zip((2, 3, 4, 5), (85.759, -82.411, -16.362, 112.366)): Q.cell(rr, j, v).font = BLUE
@@ -380,7 +381,7 @@ Q.cell(rr, 8, PR24 + "；" + PR4); Q.cell(rr, 7, D0); rr += 1
 Q.cell(rr, 1, "其中遞延佣金變動（現金流入為正；US$M）")
 for j, v in zip((2, 3, 4, 5), (-49.077, -41.830, -69.127, -9.791)): Q.cell(rr, j, v).font = BLUE
 Q.cell(rr, 8, PR24 + "；" + PR4); Q.cell(rr, 7, D0); rr += 1
-Q.cell(rr, 1, "核對：In 頁 fc_wc 基準 − 四年合計比率（應為 0；容許四捨五入 0.001）"); Q.cell(rr, 6, f"=ROUND(In!$E${IR['fc_wc']}-F{WCRAT},3)"); WCCK = rr; rr += 1
+Q.cell(rr, 1, "核對：In 頁 fc_wc 基準 − 四年加 9M FY27 合計比率（應為 0；容許四捨五入 0.001）"); Q.cell(rr, 6, f"=ROUND(In!$E${IR['fc_wc']}-F{WCRAT},3)"); WCCK = rr; rr += 1
 
 
 def QH(key, y):
@@ -607,6 +608,10 @@ for s in "ABC":
 FRAC0 = (datetime.date(2027, 1, 31) - PX_DATE).days / 365   # 股價基準日 → 2027-01-31（FY2027 年底）；讀現價日，不寫死
 FDR = FD.write_detail(Dp, 4, DPATHS, DYR, FRAC0)
 DCOL = FDR["col"]
+# FY2027 的營運資金增加＝前九個月實績（Q 頁）＋第四季營收年增量 × fc_wc；整年套比率會把已經實現的流入改寫成流出
+for s in "ABC":
+    _r27 = FDR["paths"][s]
+    Dp[f"{DCOL[2027]}{_r27['dwc']}"] = f"=-Q!$I${WC1}+fc_wc*({DCOL[2027]}{_r27['drev']}-Q!$I${WC1 + 1})"
 for s in "ABC":
     pr = PR[s]; D = FDR["paths"][s]
     for y in ("FY2027", "FY2028", "FY2029", "FY2030", "FY2031", "FY2032"):
@@ -616,7 +621,7 @@ for s in "ABC":
 # ---------------------------------------------------------------- Val 頁
 V = SH["Val"]
 VR = {}
-vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_use", "gate_res", "rec", "tp_ref", "alt_h", "alt_cur", "alt_dil", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
+vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_use", "gate_res", "rec", "tp_ref", "alt_h", "alt_cur", "alt_lo", "alt_hi", "alt_dil", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
          "sp2", "ndh", "cashx", "ndebt", "netcash", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ntm", "mult", "eqc", "comp12", "sp5", "scenh", "wa", "wb", "wc", "chk_w", "dec_h", "dec_gap", "dec_sbc", "dec_nc", "dec_rr", "dec_res", "rerate",
          "sp6", "cu_h", "cu1", "cu2", "cu3", "cu4", "cu5", "cu_med", "cu_own", "cu_db", "cu_pe", "rmx"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
@@ -649,6 +654,21 @@ def alt_row(k_, lab_, cmp_):
     V[f"B{r_}"] = f"={I('w_dcf')}*B{VR['dcf_tp']}+(1-{I('w_dcf')})*({cmp_})"; V[f"C{r_}"] = f"=B{r_}/B{VR['px']}-1"; V[f"D{r_}"] = _rate(f"C{r_}")
 V.cell(VR["alt_h"], 1, "並列結果：換一種做法的加權目標價（欄：目標價、上檔空間、評等；不進主結果）").font = BOLD
 alt_row("alt_cur", "對照：相對倍數維持現況（自身 P/S ÷ 同業中位），不回到歷史中位", f"B{VR['comp_tp']}/{I('rel_mult')}*B{VR['cu_own']}/B{VR['cu_med']}")
+# 五家逐一拿掉一家：各組合用共用程式與同一批歷史資料重算自己的相對倍數（只讀共用庫、不寫檔）
+def _loo():
+    import statistics
+    sp = importlib.util.spec_from_file_location("swai_rmh", os.path.join(HERE, "../data/tools/relmult_hist.py"))
+    rm = importlib.util.module_from_spec(sp); sp.loader.exec_module(rm); rm.write_csv = lambda R: None
+    base = list(PPG["peers"]); ps = PPG["peers"]
+    res = rm.analyse("mongodb_alt", "MDB", {"all": base, **{"x" + k: [q for q in base if q != k] for k in base}})[0]["groups"]
+    if abs(res["all"]["geo_base"] - RMG["geo_base"]) > 1e-9: raise SystemExit("共用庫重算的五家係數與 out/mongodb.json 不同")
+    f = lambda g, q: (statistics.median([ps[x] for x in q]), min(max(g["geo_base"], g["ps_stats"]["min"]), g["ps_stats"]["max"]))
+    loo = sorted(((k,) + f(res["x" + k], [q for q in base if q != k]) for k in base), key=lambda x: x[1] * x[2])
+    return loo[0], loo[-1]
+_ALO, _AHI = _loo()
+_c0 = f"B{VR['comp_tp']}/{I('rel_mult')}/{I('peer_ps')}"
+alt_row("alt_lo", f"對照：五家同業拿掉一家，結果最低（拿掉 {_ALO[0]}；中位 {_ALO[1]:.2f} 倍 × {_ALO[2]:.2f}）", f"{_c0}*{_ALO[1]!r}*{_ALO[2]!r}")
+alt_row("alt_hi", f"對照：五家同業拿掉一家，結果最高（拿掉 {_AHI[0]}；中位 {_AHI[1]:.2f} 倍 × {_AHI[2]:.2f}）", f"{_c0}*{_AHI[1]!r}*{_AHI[2]!r}")
 alt_row("alt_dil", "對照：同業法除以稀釋股數（前版做法）", f"B{VR['comp_tp']}*{I('sh_out')}/B{VR['sh']}")
 V.cell(VR["wh"], 1, "折現率（DCF）").font = BOLD
 vrow("ke", "股權成本 ke（rf＋β×(ERP＋CRP)；β＝Blume 調整；DCF 摘要區，見下）", "=ke")
@@ -904,7 +924,7 @@ Rm["A7"] = (f'="二、情境 B FY2027 合併營收 "&TEXT(PL!F{SPR["營收合計
 Rm["A8"] = (f'="三、情境 B FY2032 推論成本（市場價）占訂閱營業成本 "&TEXT(Seg!K{SB["infc"]}/(Seg!K{SB["infc"]}+Seg!K{SB["cogsx"]}),"0%")&"，訂閱毛利率由 FY2027 的 "&TEXT(Seg!F{SB["pgm"]},"0.0%")&" 變為 "&TEXT(Seg!K{SB["pgm"]},"0.0%")&"；以全成本計的推論成本僅 "&TEXT(Seg!K{SB["inf_full"]}/1000,"0.0")&" 十億美元（對照用）。"')
 Rm["A9"] = (f'="四、現價隱含 FY2032 EBIT 率（扣股票薪酬）"&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"。"')
 Rm["A10"] = (f'="五、情境 A／B／C 加權目標價 "&TEXT(Val!C{VR["wb"]},"0.00")&"／"&TEXT(Val!D{VR["wb"]},"0.00")&"／"&TEXT(Val!E{VR["wb"]},"0.00")&" 美元；分化來自 AI 工作負載、被替代、轉售加成與股票薪酬占比。"')
-Rm["A11"] = (f'="評等最弱的一環：相對倍數。模型假設 MongoDB 的 P/S 在 12 個月內由現在的 "&TEXT({VB("cu_own")},"0.0")&" 倍回到 "&TEXT({VB("mult","D")},"0.0")&" 倍（同業中位 "&TEXT({VB("cu_med")},"0.0")&" 倍 × 歷史中位相對倍數 "&TEXT({I("rel_mult")},"0.00")&"）。相對倍數若維持現況 "&TEXT({VB("cu_own")}/{VB("cu_med")},"0.00")&"，加權目標價是 "&TEXT({VB("alt_cur")},"0.00")&" 美元、評等"&{VB("alt_cur","D")}&"；同業法若照前版除以稀釋股數，是 "&TEXT({VB("alt_dil")},"0.00")&" 美元、評等"&{VB("alt_dil","D")}&"。"')
+Rm["A11"] = (f'="評等最弱的一環：相對倍數。模型假設 MongoDB 的 P/S 在 12 個月內由現在的 "&TEXT({VB("cu_own")},"0.0")&" 倍回到 "&TEXT({VB("mult","D")},"0.0")&" 倍（同業中位 "&TEXT({VB("cu_med")},"0.0")&" 倍 × 歷史中位相對倍數 "&TEXT({I("rel_mult")},"0.00")&"）。相對倍數若維持現況 "&TEXT({VB("cu_own")}/{VB("cu_med")},"0.00")&"，加權目標價是 "&TEXT({VB("alt_cur")},"0.00")&" 美元（上檔 "&TEXT({VB("alt_cur","C")},"+0.0%;-0.0%")&"）、評等"&{VB("alt_cur","D")}&IF(ABS({VB("alt_cur","C")}+0.25)<0.01,"，剛好在放空界線（−25%）上","")&"；同業中位就是 "&"Datadog 一家，五家各拿掉一家時落在 "&TEXT({VB("alt_lo")},"0")&"–"&TEXT({VB("alt_hi")},"0")&" 美元；同業法若照前版除以稀釋股數，是 "&TEXT({VB("alt_dil")},"0.00")&" 美元、評等"&{VB("alt_dil","D")}&"。"')
 Rm["A12"] = "v1.3 展示層"
 Rm["A13"] = (f'="MongoDB："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元（上檔 "&TEXT({VB("up")},"0.0%")&"）；本版未做事前驗證。"')
 Rm["A14"] = "本版要點"

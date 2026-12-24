@@ -46,6 +46,8 @@ mo33,-0.03,%,Assumed,-0.08,0.02,無證據,,所有其他經調整 EBITA 利益率
 capex_2h,110000,百萬人民幣,Assumed,85000,140000,"FY27Q1 67,660、FY27Q2 50,463（Q 頁）；管理層稱投資高峰在 2027 上半年至 2028 年（Interested-party）",,資本支出 FY2027E 下半年（購置物業及設備）,,
 cxi28,0.60,%,Assumed,0.50,0.67,公司指引：投資高峰在曆年 2027–2028 年（FY27Q2 電話會議，https://quartr.com/events/alibaba-group-holding-limited-baba-q2-2027_337hVsuz ）、自由現金流 2028 年下半年才整體轉正（https://www.tikr.com/blog/alibaba-is-down-44-this-year-wu-now-sees-positive-cash-flow-in-the-second-half-of-2028 ）；公司沒有給年度金額，基準 60% 使 FY2028E 資本支出約等於 FY2027E，不低於高峰年,2026-12-24,雲端資本支出占雲營收：FY2028（高峰後路徑起點）,,
 cxi33,0.35,%,Assumed,0.25,0.45,無證據；成熟雲端大廠資本支出約占雲營收 30%–50%（Analogy，未逐家量測）,,雲端資本支出占雲營收：FY2033（FY2028 起線性）,,
+cx_mode,0,0／1,Assumed,,1,公司說投資高峰在曆年 2027–2028 年、自由現金流 2028 年下半年轉正（Interested-party，FY27Q2 電話會議）；基準的金額到 FY2032 仍在增加，比公司說法保守,2026-12-24,高峰後雲端資本支出的算法（0＝雲營收 x 資本密集度，金額隨營收上升；1＝FY2029 高峰後金額依 cx_chg 變動）,,
+cx_chg,0,%,Assumed,,,沒有公司數據；只供敏感度組合案使用,2026-12-24,高峰後雲端資本支出金額的年變動（FY2030、FY2031 兩年，之後持平；cx_mode＝1 時才作用）,,
 ncx_pct,0.025,%,Assumed,0.015,0.035,"FY2026 資本支出 122,021 x (1 − 雲端占比) ÷ 非雲端營收約 2.8%（推得）",,非雲端資本支出占非雲端營收（FY2028 起）,,
 dep_sl,0,0／1,Assumed,,1,計算方式；PL 頁雲端折舊與非雲端折舊,2026-12-24,折舊滾動法（0＝餘額遞減滾動；1＝直線，每年資本支出自次年起按年限平均攤提）,,
 da_g2h,0.1,%,Assumed,0.05,0.2,"折舊 FY27Q1 11,814、FY27Q2 13,419（季增 13.6%；Q 頁）",,FY2027E 下半年折舊相對『FY27Q2 x 2』的成長,,
@@ -57,6 +59,8 @@ wc_k,0.0,%,Assumed,-0.03,0.03,平台與雲端預收款通常為負營運資金�
 dps0,=@dps_usd@*@fxu@*@fxh@,港元,Derived,,,上列換算,,每股股利（港元）＝美元股利 x 人民幣兌美元 x 港元兌人民幣,,
 dps_g,0.05,%,Assumed,0.0,0.1,無揭露政策；FY2025、FY2026 常規股利同為每股 0.13125 美元,,每股股利年增,,
 nci_pl,0.0,%,Assumed,-0.02,0.02,"FY2026 非控制性權益分攤虧損 1,465（占淨利 −1.4%）；FY27 上半年 −0.4%（Q 頁）",,非控制性權益占淨利比（EPS 用）,,
+lfl_q3,0.09,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1577552/000110465926032060/tm269353d1_ex99-1.htm（公司業績公告：同口徑年增 9%，帳面 2%）,2026-03-19,同口徑營收年增 FY26Q3（剔除高鑫零售與銀泰）,,
+lfl_q4,0.11,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm（公司業績公告：同口徑年增 11%，帳面 3%）,2026-05-13,同口徑營收年增 FY26Q4（剔除高鑫零售與銀泰）,,
 beta,=(0.67*1.27+0.33+0.67*0.75+0.33)/2,倍,Analogy,0.8,1.3,software_ai/kuaishou/data/inputs/in.csv beta 列（StockAnalysis 1.27，Blume 1.18）；software_ai/tencent/data/inputs/in.csv beta 列（StockAnalysis 0.75，Blume 0.83）；兩家中位數＝平均（沿用 2026-12-19 專案預設，美團同法）；資料商 ADS β 0.43（https://stockanalysis.com/stocks/baba/statistics/）只作對照,,β（港股同業快手、騰訊 Blume β 的中位數；資料商對美國大盤的阿里 ADS β 0.43 不用）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%,,股權風險溢酬,,
 kd_sp,0.01,%,Assumed,0.005,0.02,公司為投資級發行人；票據殖利率未逐檔查證（未找到）,,負債成本相對無風險利率的利差,,

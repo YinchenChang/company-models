@@ -162,7 +162,7 @@ add("公司指引：營業利益", 66000, MJ, "FY2027", "合併；年增 −14.6
 add("公司指引：歸屬母公司淨利", 35000, MJ, "FY2027", "合併", U_TAN, "Interested-party", "公司指引")
 add("公司指引：營業利益（期初）", 55000, MJ, "FY2026", "期初指引 50,000–60,000 區間中點；實績 77,249", U_GB25, "Interested-party", "公司指引；區間式指引因遊戲事業難預測")
 add("公司指引：營業利益（期初）", 42000, MJ, "FY2025", "期初指引 420 億（第三方簡報轉載，未回原檔）；實績 71,702", U_DK, "Interested-party", "公司指引")
-add("5 年 Beta", 0.64, "倍", "2026-10-22 頁面", "資料商 5 年月報酬；第二來源未找到", "https://stockanalysis.com/quote/tyo/4751/statistics/", "Verified")
+add("5 年 Beta", 0.64, "倍", "2026-10-22 頁面", "資料商 5 年月報酬；Investing.com 2026-12-24 頁面為 0.68", "https://stockanalysis.com/quote/tyo/4751/statistics/", "Verified")
 add("AI：公司自建 AI 代理", "極（創意製作）、審查 AI、CA-GAS（搜尋廣告帳戶設定，新）、自動績效 AI（新）、CA Assistant", "文字", "FY2026", "公司簡報揭露；無營收、token 量或任務量", U_DK, "Interested-party", "管理層對市場說明 AI 投資")
 add("AI：ChatGPT 廣告銷售", "極予測TD 開始販售 ChatGPT 廣告", "文字", "FY2026 Q3（2026-08-07 報導）", "僅文字，無金額", U_GB3Q, "Interested-party", "管理層對市場說明 AI 機會")
 add("AI：組織", "2026-06 設 AI 搜尋行銷部門與 Next（趨勢媒體）部門", "文字", "2026-06", "僅文字", U_DK + "；" + U_GB3Q, "Interested-party", "管理層對市場說明")

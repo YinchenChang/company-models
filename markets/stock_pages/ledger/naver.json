@@ -1613,14 +1613,14 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI Factory 營業利益率 FY2028 起：高",
-  "value": 210433.916469694,
+  "value": 216129.256728681,
   "source": "Sens!D77"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI Factory 營業利益率 FY2028 起：高",
-  "value": 0.039382885655902,
+  "value": 0.0675135182672599,
   "source": "Sens!E77"
  },
  {
@@ -1710,28 +1710,28 @@
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：Naver Platform 營業利益率（財務長 2026-11-12 說明：未來穩定維持約 25%",
+  "label": "敏感度：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
   "value": 199044.583577112,
   "source": "Sens!D84"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：Naver Platform 營業利益率（財務長 2026-11-12 說明：未來穩定維持約 25%",
+  "label": "敏感度相對基準：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
   "value": -0.01687172332626,
   "source": "Sens!E84"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：Naver Platform 營業利益率（財務長 2026-11-12 說明：未來穩定維持約 25%",
+  "label": "敏感度：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
   "value": 214757.523615111,
   "source": "Sens!D85"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：Naver Platform 營業利益率（財務長 2026-11-12 說明：未來穩定維持約 25%",
+  "label": "敏感度相對基準：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
   "value": 0.0607382039745303,
   "source": "Sens!E85"
  },
@@ -2228,86 +2228,114 @@
  {
   "page": "Naver",
   "fig": "圖1",
+  "label": "敏感度：Naver Platform 利益率 24% 且 LY 持股打九折（兩項小幅同時變動）：低",
+  "value": 195690.514849886,
+  "source": "Sens!D121"
+ },
+ {
+  "page": "Naver",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Naver Platform 利益率 24% 且 LY 持股打九折（兩項小幅同時變動）：低",
+  "value": -0.0334382620804557,
+  "source": "Sens!E121"
+ },
+ {
+  "page": "Naver",
+  "fig": "圖1",
+  "label": "敏感度：AI Factory 整塊不計（容量為 0）：低",
+  "value": 194277.580708247,
+  "source": "Sens!D122"
+ },
+ {
+  "page": "Naver",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI Factory 整塊不計（容量為 0）：低",
+  "value": -0.0404170779957599,
+  "source": "Sens!E122"
+ },
+ {
+  "page": "Naver",
+  "fig": "圖1",
   "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：高",
   "value": 210621.199787763,
-  "source": "Sens!D121"
+  "source": "Sens!D123"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：高",
   "value": 0.0403079222604352,
-  "source": "Sens!E121"
+  "source": "Sens!E123"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數：低",
   "value": 195092.902787252,
-  "source": "Sens!D122"
+  "source": "Sens!D124"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數：低",
   "value": -0.0363900094060954,
-  "source": "Sens!E122"
+  "source": "Sens!E124"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
   "value": 202829.65802555,
-  "source": "Sens!D123"
+  "source": "Sens!D125"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
   "value": 0.00182365462725764,
-  "source": "Sens!E123"
+  "source": "Sens!E125"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：模型組合：50% 查詢路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
   "value": 200802.963906863,
-  "source": "Sens!D124"
+  "source": "Sens!D126"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：50% 查詢路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
   "value": -0.00818666698231085,
-  "source": "Sens!E124"
+  "source": "Sens!E126"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
   "value": 198800.724476724,
-  "source": "Sens!D125"
+  "source": "Sens!D127"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
   "value": -0.0180762011010737,
-  "source": "Sens!E125"
+  "source": "Sens!E127"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）：低",
   "value": 201789.063911234,
-  "source": "Sens!D126"
+  "source": "Sens!D128"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）：低",
   "value": -0.00331608582655862,
-  "source": "Sens!E126"
+  "source": "Sens!E128"
  },
  {
   "page": "Naver",
@@ -2462,6 +2490,41 @@
   "label": "評等由買進轉中立的 LY 持股折價",
   "value": 0.19261501872846656,
   "source": "本頁計算：以敏感度高案線性內插"
+ },
+ {
+  "page": "Naver",
+  "fig": "命題",
+  "label": "AI Factory 營業利益率",
+  "value": 0.08,
+  "source": "In!E77"
+ },
+ {
+  "page": "Naver",
+  "fig": "命題",
+  "label": "AI Factory 營業利益率（低案）",
+  "value": 0.0,
+  "source": "In!D77"
+ },
+ {
+  "page": "Naver",
+  "fig": "命題",
+  "label": "AI Factory 營業利益率（高案）",
+  "value": 0.2,
+  "source": "In!F77"
+ },
+ {
+  "page": "Naver",
+  "fig": "命題",
+  "label": "買進與中立分界的 AI Factory 利益率",
+  "value": 0.0232831067738416,
+  "source": "本頁計算：以敏感度低案或高案線性內插到最新收盤的 1.25 倍"
+ },
+ {
+  "page": "Naver",
+  "fig": "命題",
+  "label": "使用費保證上限占市值",
+  "value": 0.756967019178765,
+  "source": "本頁計算：18.74 兆韓元（公告金額，媒體轉引）÷ 股權市值"
  },
  {
   "page": "Naver",

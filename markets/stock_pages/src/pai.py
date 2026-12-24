@@ -242,6 +242,10 @@ def blocks(s):
 def page_ver(key):
     """頁首版本讀 manifest.csv（出新版前先把該列版本加一）；還沒列入的新頁用 v2.0。"""
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manifest.csv")
+    if not os.path.exists(p):   # 模型建置時會把本程式複製到暫存目錄執行（標普全球的頁面核對）
+        p = "markets/stock_pages/manifest.csv"
+    if not os.path.exists(p):
+        return "v2.0"
     return next((r["version"] for r in csv.DictReader(open(p, encoding="utf-8")) if r["folder"] == key), "v2.0")
 
 

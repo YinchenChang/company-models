@@ -253,7 +253,7 @@ inp("rel_adj", "同業倍數相對調整：相對倍數（本公司 ÷ 同業；
 _dbm = PSP["db_last_quarter"]["median"]
 _pb = PSP["peer_median_ps"]
 inp("ps_med_in", f"同業 P/S＝{PXD} 現價中位（高案：資料庫最近一季中位）", "倍", None, _pb, _dbm, "Derived", PSP["source"] + "；Val 同業表 P/S 欄之中位數", f"G7：主腿同業中位 P/S 取 {PXD} 現價口徑；高案改取歷史資料庫最近一季中位 {_dbm:.2f}（季末日 {PSP['db_last_quarter']['q']}）", "0.00")
-inp("ev_floor", "情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）", "0／1", 0, 1, None, "Assumed", "工作單 G9 第 1 條（原則第 56 條）：企業價值為負的情境不以負值拉低加權；比照 software_ai/crowdstrike、zscaler；預設、可撤回（本列基準改 0，或 Sens『ev_floor 低』案）", "只影響 EV 小於 0 的情境（目前情境 B、C）；原始 EV 與每股價值照列在 Val 頁", "0")
+inp("ev_floor", "情境 DCF 企業價值下限（0＝不設下限，燒錢從股權扣；1＝舊版做法，加權用每股價值以 MAX(0, EV) 計）", "0／1", None, 0, 1, "Assumed", "2026-12-24 稽核改定：燒掉的現金要從股權扣；下限改放在股權價值（不低於 0）", "只影響 EV 小於 0 的情境（目前情境 B、C）；股權價值下限 0 固定生效", "0")
 inp("comp_nci", "同業比較是否扣非控制權益與可靈贖回負債（0＝不扣；1＝舊版做法）", "0／1", None, 0, 1, "Derived", "市值 ÷ 營收得到的已是母公司股東的市值，同業市值本來就不含少數股權", "v0.3 新增；DCF 股權橋照常扣除", "0")
 inp("kl_usd", "北京可靈 2026 年增資投前估值", "百萬美元", None, sg("kl_val")[1], None, "Interested-party", sg("kl_val")[5], "談判價，且投資人附 8% 單利贖回保護，高於普通股公允價值；只作 Recon 對照，不進目標價", "#,##0")
 inp("kl_hc", "可靈增資估值折數（對照用）", "倍", 0.3, 0.5, 1.0, "Assumed", "贖回保護與變現折價沒有揭露", "只作 Recon 對照，不進目標價", "0.00")
@@ -796,7 +796,7 @@ for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
 for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝MAX(0, FY2032 NOPAT x (1 + g))（持續虧損不外推到永續）"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
-               ("tvsh", "永續價值占 EV（EV ≤ 0 時顯示 N/M）"), ("evf", "加權用企業價值 EV（下限 0＝MAX(0, EV)；G9 第 1 條，預設、可撤回：In 頁 ev_floor 改 0；原始讀數見 EV 列）"), ("ncash", "＋類現金（現金、定存、流動金融資產；2026-09-30）"), ("fvnc", "＋非流動金融資產（帳面 x 估值係數）"), ("debt", "− 借款"), ("kl", "− 北京可靈贖回金融負債（外部投資人求償）"),
+               ("tvsh", "永續價值占 EV（EV ≤ 0 時顯示 N/M）"), ("evf", "加權用企業價值 EV（v0.3 起不設下限，負值照扣；In 頁 ev_floor 改 1 為舊版的 MAX(0, EV)）"), ("ncash", "＋類現金（現金、定存、流動金融資產；2026-09-30）"), ("fvnc", "＋非流動金融資產（帳面 x 估值係數）"), ("debt", "− 借款"), ("kl", "− 北京可靈贖回金融負債（外部投資人求償）"),
                ("lease", "− 租賃負債（僅旗標 lease_in＝1 時）"), ("nci", "− 非控制權益"), ("eqv", "股權價值"), ("shr", "每股價值（人民幣，評價日）"), ("shv", "每股價值（港元，評價日）"), ("shvf", "加權用每股價值（港元，評價日；以加權用 EV 計）"),
                ("nonop_ps", "其中非營運資產每股（港元；類現金、金融資產 − 借款 − 贖回負債 − 租賃 − 非控制權益）"), ("dcf12", "DCF 情境價值推到 12 個月後（港元；加權用每股價值 x (1+ke) − 股利）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
@@ -896,7 +896,7 @@ for s in "ABC":
     put(V, f"{c}{VR['eqv']}", f"={c}{VR['ev']}+{c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['kl']}+{c}{VR['lease']}+{c}{VR['nci']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['shr']}", f"={c}{VR['eqv']}/{I('sh_val')}", None, None, "0.00")
     put(V, f"{c}{VR['shv']}", f"={c}{VR['shr']}*{I('fxh')}", None, None, "0.00")
-    put(V, f"{c}{VR['shvf']}", f"=({c}{VR['evf']}+{c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['kl']}+{c}{VR['lease']}+{c}{VR['nci']})/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
+    put(V, f"{c}{VR['shvf']}", f"=MAX(0,{c}{VR['evf']}+{c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['kl']}+{c}{VR['lease']}+{c}{VR['nci']})/{I('sh_val')}*{I('fxh')}", None, None, "0.00")   # 股東責任有限：股權價值不低於 0；企業價值不設下限（燒錢從股權扣）
     put(V, f"{c}{VR['nonop_ps']}", f"=({c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['kl']}+{c}{VR['lease']}+{c}{VR['nci']})/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
     put(V, f"{c}{VR['dcf12']}", f"={c}{VR['shvf']}*(1+$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
     put(V, f"{c}{VR['ttm_t']}", f"=$B${VR['ttm_el']}*PL!{CL[4]}{R['rev']}+(1-$B${VR['ttm_el']})*PL!{CL[3]}{R['rev']}", None, None, "#,##0.0")
@@ -1028,12 +1028,12 @@ put(RC, f"A{r}", "分部加總每股：可靈依 kl_hc 打折（港元）"); put
 RCR["rv"] = r
 put(RC, f"A{r}", "整本重算反解（G2 第 9 條）：主導變數需變到多少，加權目標價才等於現價", BOLD); r += 1
 SOL = (SENS or {}).get("solve")
-SOL_OK = bool(SOL) and abs(SOL["tp"] - sg("px")[1]) < 0.01 * sg("px")[1]   # 企業價值下限與同業比較都不隨資本支出變動，單一變數可能到不了現價
+SOL_OK = bool(SOL) and abs(SOL["tp"] - sg("px")[1]) < 0.01 * sg("px")[1]   # 股權價值下限與同業比較都不隨資本支出變動，單一變數可能到不了現價
 RCR["solve_key"] = r
 put(RC, f"A{r}", "主導變數（敏感度最大的營運輸入）"); put(RC, f"C{r}", SOL["label"] if SOL else "待 sens_kuaishou.py 反解"); put(RC, f"F{r}", "取 Sens 頁相對基準絕對值最大者（排除折現率與估值規則參數）")
 r += 1
 RCR["solve_val"] = r
-put(RC, f"A{r}", "反解值（整本以 LibreOffice 重算，割線法）"); put(RC, f"C{r}", (SOL["x"] if SOL_OK else "到不了現價") if SOL else None, None, None, SOL.get("fmt", "0.0000") if SOL_OK else None); put(RC, f"D{r}", SOL["base"] if SOL else None, None, None, SOL.get("fmt", "0.0000") if SOL else None); put(RC, f"E{r}", "=IF(ISNUMBER(C{0}),C{0}/D{0}-1,\"\")".format(r), None, None, "0.0%"); put(RC, f"F{r}", "C＝反解值、D＝基準、E＝相對基準" if SOL_OK or not SOL else "單靠這一項到不了現價：三個情境的企業價值都以 0 為下限後，剩下淨金融資產與同業比較，兩者不隨這個變數變動")
+put(RC, f"A{r}", "反解值（整本以 LibreOffice 重算，割線法）"); put(RC, f"C{r}", (SOL["x"] if SOL_OK else "到不了現價") if SOL else None, None, None, SOL.get("fmt", "0.0000") if SOL_OK else None); put(RC, f"D{r}", SOL["base"] if SOL else None, None, None, SOL.get("fmt", "0.0000") if SOL else None); put(RC, f"E{r}", "=IF(ISNUMBER(C{0}),C{0}/D{0}-1,\"\")".format(r), None, None, "0.0%"); put(RC, f"F{r}", "C＝反解值、D＝基準、E＝相對基準" if SOL_OK or not SOL else "單靠這一項到不了現價：現金流折現的股權價值以 0 為下限，同業比較不隨這個變數變動")
 r += 1
 RCR["solve_chk"] = r
 put(RC, f"A{r}", "反解後加權目標價（核對：應等於現價）" if SOL_OK or not SOL else "這一項再惡化時加權目標價的下限（高於現價）"); put(RC, f"C{r}", SOL["tp"] if SOL else None, None, None, "0.00"); put(RC, f"D{r}", f"=Val!B{VR['px']}", None, None, "0.00"); put(RC, f"F{r}", "本列為重算靜態值，In 頁改動後須重跑敏感度與反解腳本")
@@ -1051,7 +1051,7 @@ for s_, c_ in zip("ABC", "BCD"):
     put(RC, f"{c_}{SB['pv']}", "=" + "+".join(f"{I('sbc_pct')}*PL!{CL[j]}{Rr['rev']}*DCF!{CL[j]}$5*DCF!{CL[j]}$7" for j in range(3, 10)), None, None, "#,##0.0")
     put(RC, f"{c_}{SB['tv']}", f"={I('sbc_pct')}*PL!{CL[9]}{Rr['rev']}*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
     put(RC, f"{c_}{SB['eqv']}", f"=Val!{c_}{VR['eqv']}-Val!{c_}{VR['ev']}+IF({I('ev_floor')}=1,MAX(0,Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']}),Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']})", None, None, "#,##0.0")
-    put(RC, f"{c_}{SB['shv']}", f"={c_}{SB['eqv']}/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
+    put(RC, f"{c_}{SB['shv']}", f"=MAX(0,{c_}{SB['eqv']})/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
     put(RC, f"{c_}{SB['d12']}", f"={c_}{SB['shv']}*(1+Val!$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
 put(RC, f"E{SB['pv']}", "股票薪酬加回＝占營收比 x 營收，加到 FCFF（FY2026 取 Q4 約四分之一年）；永續價值同比例")
 RCR["sbc_tp"] = r
@@ -1179,13 +1179,13 @@ DIR_UNDET = False      # v0.3：PSG 讀數停用，只剩一個讀數；方法�
 _cs = (SENS or {}).get("cases", {})
 _alt = lambda key: (lambda x: f"{x['tp']:.2f} 港元（{x['tp'] / sg('px')[1] - 1:+.1%}，估值評等 {_tier(x['tp'] / sg('px')[1] - 1)}，投資建議 {x['rec']}）" if x else "待重跑")(_cs.get(key))
 ALT_TXT = ("方法選擇會改變評等，兩種結果並列。基準：成長調整後讀數停用、相對倍數取歷史 PS 讀數 " + f"{RMG['ps_reading']:.3f}" + "，加權目標價 " + (f"{SENS['base_tp']:.2f} 港元（{SENS['base_tp'] / sg('px')[1] - 1:+.1%}，估值評等 {_tier(SENS['base_tp'] / sg('px')[1] - 1)}）" if SENS else "待重跑")
-           + "。改取兩讀數幾何平均 " + f"{RMG['geo_base']:.3f}：{_alt('rel_adj,geo|低')}；夾在近 20 季最低 {RMG['sens']['ps_low']:.3f}：{_alt('rel_adj|低')}；同業比較整套用 v0.2 做法：{_alt('rel_adj,comp_nci|低')}。"
-           + "停用的理由：成長比用 3% 除以 27.5% 算出，而模型 FY2027 營收年減約 5%，成長為負時讀數沒有意義；停用後兩法都高於現價，但收支關卡不通過，所以不能列買進。")
+           + "。改取兩讀數幾何平均 " + f"{RMG['geo_base']:.3f}：{_alt('rel_adj,geo|低')}；夾在近 20 季最低 {RMG['sens']['ps_low']:.3f}：{_alt('rel_adj|低')}；同業比較整套用 v0.2 做法：{_alt('rel_adj,comp_nci|低')}；企業價值改回以 0 為下限：{_alt('ev_floor|高')}。"
+           + "停用的理由：成長比用 3% 除以 27.5% 算出，而模型 FY2027 營收年減約 5%，成長為負時讀數沒有意義；停用後加權目標價高於現價，但收支關卡不通過，所以不能列買進。")
 put(RD, "A1", FX("快手（1024）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), f"（本版未預設投資觀點；Tokenomics 快照 {TKV}）"))
-put(RD, "A2", f"v{VER}（{BUILDDATE.isoformat()}）改七處：(1) EBITDA 利益率由近四季 11.8% 改為 2026 年前三季 9.8%，第四季改為 3Q26 單季 3.3%，和公司『第四季可能持續承壓』一致；(2) 相對倍數停用成長調整後讀數，只用歷史 PS 讀數；(3) 同業比較不再扣非控制權益與可靈贖回負債，並除以流通股數；(4) 可靈推論成本乘 0.7，避免自有 GPU 重複計算；(5) NOPAT 扣租賃利息；(6) 折舊改直線法；(7) 共識目標價更新為 2026-12-04 的 32.09 港元，並補可靈增資估值對照。逐項影響見 README.md。命題與結構：命題＝原型 A（按廣告計價）的單位經濟：用戶日、廣告負載、點擊率、每次點擊價格；營收分類＝線上營銷服務、直播、其他服務（IFRS 8 營運分部為國內／海外，營收按服務類型分列；詳見 segments.json）；可靈 AI 為其他服務中獨立的 AI 增量項（營收與推論成本分列）。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%，三情境只在 AI 驅動分化。貨幣：模型以人民幣計算，目標價以 In 頁港元兌人民幣轉為港元。無風險利率讀 CN（現金流人民幣，G11 第 5 條，Interested-party）。不適用項目：算力與 Wattonomics、三層協調（非 Siliconomics 覆蓋）；廣告端推論成本只讀 Tokenomics v22.0（類比），可靈影片生成成本不在 Tokenomics，為 Assumed，待 AI供應鏈 登錄。")
+put(RD, "A2", f"v{VER}（{BUILDDATE.isoformat()}）改八處：(1) EBITDA 利益率由近四季 11.8% 改為 2026 年前三季 9.8%，第四季改為 3Q26 單季 3.3%，和公司『第四季可能持續承壓』一致；(2) 相對倍數停用成長調整後讀數，只用歷史 PS 讀數；(3) 同業比較不再扣非控制權益與可靈贖回負債，並除以流通股數；(4) 可靈推論成本乘 0.7，避免自有 GPU 重複計算；(5) NOPAT 扣租賃利息；(6) 折舊改直線法；(7) 共識目標價更新為 2026-12-04 的 32.09 港元，並補可靈增資估值對照；(8) 企業價值不再以 0 為下限，營運事業燒掉的現金從股權扣，股權價值本身仍不低於 0。逐項影響見 README.md。命題與結構：命題＝原型 A（按廣告計價）的單位經濟：用戶日、廣告負載、點擊率、每次點擊價格；營收分類＝線上營銷服務、直播、其他服務（IFRS 8 營運分部為國內／海外，營收按服務類型分列；詳見 segments.json）；可靈 AI 為其他服務中獨立的 AI 增量項（營收與推論成本分列）。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%，三情境只在 AI 驅動分化。貨幣：模型以人民幣計算，目標價以 In 頁港元兌人民幣轉為港元。無風險利率讀 CN（現金流人民幣，G11 第 5 條，Interested-party）。不適用項目：算力與 Wattonomics、三層協調（非 Siliconomics 覆蓋）；廣告端推論成本只讀 Tokenomics v22.0（類比），可靈影片生成成本不在 Tokenomics，為 Assumed，待 AI供應鏈 登錄。")
 put(RD, "A3", FX("命題：快手的核心廣告與直播正在縮小，可靈 AI 是主要成長線，但還補不上缺口。3Q26 營收年減 11.1%（線上營銷 −11.1%、直播 −19.0%），EBITDA 利益率前三季合計 9.8%，第三季單季只剩 3.3%，公司說第四季可能持續承壓；同時 2026 年資本支出約 ", T0(f"PL!{CL[3]}{PR['B']['capex']}/1000", "0.0"), " 十億人民幣，折舊隨後上升。",
-                 "模型情境 B 因此假設 FY2027 營收再減 ", T0(f"1-PL!{CL[4]}{PR['B']['rev']}/PL!{CL[3]}{PR['B']['rev']}", "0.0%"), "，FY2028–FY2032 平均 EBIT 利益率 ", T0(f"RevDCF!B{RVR['m0']}", "0.0%"), "（Assumed），營運事業在基準情境的價值以 0 計。",
+                 "模型情境 B 因此假設 FY2027 營收再減 ", T0(f"1-PL!{CL[4]}{PR['B']['rev']}/PL!{CL[3]}{PR['B']['rev']}", "0.0%"), "，FY2028–FY2032 平均 EBIT 利益率 ", T0(f"RevDCF!B{RVR['m0']}", "0.0%"), "（Assumed），所以營運事業在基準情境的價值是負的（企業價值 ", T0(f"{Vv('ev', 'C')}/1000", "#,##0.0"), " 十億人民幣），燒掉的現金從股權扣。",
                  "市場的看法：現價隱含企業價值約 ", T0(f"RevDCF!B{RVR['evr']}/1000", "0.0"), " 十億人民幣，也就是只付了淨金融資產的錢，營運事業與可靈幾乎沒有價格；我們在這一點與市場相近。",
                  "差異來自兩處：可靈成功的情境 A（權重 25%）目標價 ", T0(Vv("t_A"), "0.00"), " 港元，以及同業比較認為營收仍值歷史折價後的 P/S ", T0(Vv("ps_x"), "0.00"), " 倍。結論：加權目標價 ", T0(Vv("tp"), "0.00"), " 港元，上檔 ", T0(Vv("up"), "+0.0%;-0.0%"), "，但五年現金收支合計為 ", T0(Vv("gate_B"), "#,##0"), " 百萬人民幣，投資建議為", e(Vv("rec")), "。"))
 put(RD, "A4", FX("核心問題：FY2032E 的 AI 淨效果（營收層）三情境為 ", T0(Vv("ai_net"), "#,##0"), "／", T0(Vv("ai_net", "C"), "#,##0"), "／", T0(Vv("ai_net", "D"), "#,##0"), " 百萬人民幣（A／B／C），其中可靈 AI 營收 ",
@@ -1231,10 +1231,10 @@ put(RD, "A29", f"市場資料日期：現價 {PXD} 收盤（Yahoo Finance 日線
 put(RD, "A30", FX("合理性關卡診斷（G3 第 3 條）：DCF 目標價 ", T0(Vv("tpdcf"), "0.00"), " 港元為現價的 ", T0(f"{Vv('tpdcf')}/{Vv('px')}", "0.00"), " 倍（界線 0.25 至 4 倍：",
                   e(f'IF(OR({Vv("tpdcf")}/{Vv("px")}<0.25,{Vv("tpdcf")}/{Vv("px")}>4),"觸發","未觸發")'), "）；DCF 企業價值為負："
                   , e(f'IF({Vv("ev","C")}<0,"是","否")'), "（情境 B 企業價值 ", T0(Vv("ev", "C"), "#,##0"), " 百萬人民幣）；現價隱含企業價值為負：", e(f'IF(RevDCF!B{RVR["evr"]}<0,"是","否")'), "（",
-                  T0(f"RevDCF!B{RVR['evr']}", "#,##0"), " 百萬人民幣）；G9：情境 B、C 企業價值為負（原始 EV 照列），加權用每股價值以 MAX(0, EV) 計，In 頁 ev_floor 可撤回；評等 ", e(Vv("val_rating")), "（強力評等：", e(f'IF(OR({Vv("val_rating")}="強力買進",{Vv("val_rating")}="強力放空"),"是","否")'),
+                  T0(f"RevDCF!B{RVR['evr']}", "#,##0"), " 百萬人民幣）；情境 B、C 企業價值為負時照數從股權扣，不以 0 為下限（舊版做法列在 Sens「ev_floor 高」案）；評等 ", e(Vv("val_rating")), "（強力評等：", e(f'IF(OR({Vv("val_rating")}="強力買進",{Vv("val_rating")}="強力放空"),"是","否")'),
                   "）；FY2027 營收與營業利益對公司指引：公司只給定性指引（4Q26 營收與獲利可能持續承壓），無數值，故不適用 10% 界線，改以模型 FY2027E 營收對 FY2026E 的增減 ", T0(f"PL!{CL[4]}{PR['B']['rev']}/PL!{CL[3]}{PR['B']['rev']}-1", "+0.0%;-0.0%"),
                   "、營業利益 ", T0(f"PL!{CL[4]}{PR['B']['oi']}", "#,##0"), " 百萬人民幣對照。診斷：市值接近或低於類現金加非流動金融資產扣借款與贖回負債後的淨額（企業價值趨近零甚至為負），故估值主要由資產負債表承重；"
-                  "營運事業的現金流在基準（前三季利益率、資本支出占營收 13%、折舊隨資本支出上升）下接近零或為負，DCF 目標價因此主要等於股權橋淨額加折現，不是建模錯誤（恆等式與分部對帳為零），而是 3Q26 營業損失、營收年減 11% 與 AI 資本支出高峰是否為暫時的經濟判斷；"
+                  "營運事業的現金流在基準（前三季利益率、資本支出占營收 13%、折舊隨資本支出上升）下接近零或為負，情境 B、C 的 DCF 每股價值因此等於淨金融資產減去燒掉的現金，不是建模錯誤（恆等式與分部對帳為零），而是 3Q26 營業損失、營收年減 11% 與 AI 資本支出高峰是否為暫時的經濟判斷；"
                   "Comparable 主腿 P/S ", T0(Vv("ps_x"), "0.00"), " 倍（同業中位 ", T0(Vv("ps_med"), "0.00"), " x 相對倍數 ", T0(Vv("rel"), "0.00"), "），與 DCF 隱含 P/S ", T0(Vv("gp_dcfmult"), "0.00"), " 倍的落差即 Val 頁落差分解。"))
 put(RD, "A31", "(1) 4Q26 營銷與直播營收年減幅擴大，或 EBITDA 利益率低於 3Q26 單季 3.3%：以前三季平均為準的基準失效。(2) 可靈 AI 披露毛利、GPU 成本或單季營收後與 Assumed 顯著不同；北京可靈重組、分拆上市或贖回條款變動。(3) 折舊年限與 Q4 26E 資本支出公布後與 Assumed 顯著不同。(4) 港元兌人民幣與股價第二來源核對後與本版差超過 2%。")
 put(RD, "A32", "風險登錄", BOLD)

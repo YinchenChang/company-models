@@ -2,36 +2,36 @@
  {
   "page": "Omnicom",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 86.290001,
+  "label": "最新收盤（2026-12-23）",
+  "value": 89.519997,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Omnicom",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 111.611783363826,
+  "value": 112.026586652154,
   "source": "Val!B10"
  },
  {
   "page": "Omnicom",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 144.199001039798,
+  "value": 143.163342219919,
   "source": "Val!B8"
  },
  {
   "page": "Omnicom",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 79.0245656878547,
+  "value": 80.8898310843882,
   "source": "Val!B9"
  },
  {
   "page": "Omnicom",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 86.290001,
+  "value": 89.519997,
   "source": "Val!B5"
  },
  {
@@ -59,70 +59,70 @@
   "page": "Omnicom",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 127.124176739864,
+  "value": 127.45539390665,
   "source": "Val!C77"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 114.31528525325,
+  "value": 114.714706878819,
   "source": "Val!D77"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 90.6923862089409,
+  "value": 91.2215389443261,
   "source": "Val!E77"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 175.052962691718,
+  "value": 173.843502701171,
   "source": "Val!C44"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 149.606004818645,
+  "value": 148.53958267325,
   "source": "Val!D44"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 102.531031830182,
+  "value": 101.730700832005,
   "source": "Val!E44"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "同業比較 樂觀（A）",
-  "value": 79.19539078801,
+  "value": 81.0672851121296,
   "source": "Val!C51"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "同業比較 基準（B）",
-  "value": 79.0245656878547,
+  "value": 80.8898310843883,
   "source": "Val!D51"
  },
  {
   "page": "Omnicom",
   "fig": "表2",
   "label": "同業比較 保守（C）",
-  "value": 78.8537405876995,
+  "value": 80.7123770566469,
   "source": "Val!E51"
  },
  {
   "page": "Omnicom",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.29344978642225295,
+  "value": 0.25141410194812663,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -520,386 +520,386 @@
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：類債務項目計入股權橋的比例（退休金短絀、離職後給付、遣散負債〔稅後〕與未付股利）",
-  "value": 112.98928066682,
+  "label": "敏感度：類債務項目計入股權橋的比例（退休金短絀、離職後給付、遣散負債〔稅後〕、未付股利與或有對價）",
+  "value": 114.365744949448,
   "source": "Sens!D10"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：類債務項目計入股權橋的比例（退休金短絀、離職後給付、遣散負債〔稅後〕與未付股利）",
-  "value": 0.0123418626732585,
+  "label": "敏感度相對基準：類債務項目計入股權橋的比例（退休金短絀、離職後給付、遣散負債〔稅後〕、未付股利與或有對價）",
+  "value": 0.0208803853370756,
   "source": "Sens!E10"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年美債）",
-  "value": 117.417752552388,
+  "value": 117.794331641213,
   "source": "Sens!D11"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": 0.0520193210212925,
+  "value": 0.051485501445905,
   "source": "Sens!E11"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年美債）",
-  "value": 107.889540589213,
+  "value": 108.326788536242,
   "source": "Sens!D12"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": -0.033349908606689,
+  "value": -0.0330260719930683,
   "source": "Sens!E12"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：Beta（Blume 調整後用；兩來源 0.69／0.70）",
-  "value": 113.743221666765,
+  "value": 114.166224394985,
   "source": "Sens!D13"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（Blume 調整後用；兩來源 0.69／0.70）",
-  "value": 0.0190968931657591,
+  "value": 0.0190993745928802,
   "source": "Sens!E13"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：Beta（Blume 調整後用；兩來源 0.69／0.70）",
-  "value": 105.086317389723,
+  "value": 105.479285141004,
   "source": "Sens!D14"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（Blume 調整後用；兩來源 0.69／0.70）",
-  "value": -0.0584657441843016,
+  "value": -0.0584441756801832,
   "source": "Sens!E14"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 117.48206609289,
+  "value": 117.920816792317,
   "source": "Sens!D15"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0525955463853507,
+  "value": 0.0526145651341234,
   "source": "Sens!E15"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 106.529580540881,
+  "value": 106.926974736494,
   "source": "Sens!D16"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0455346440113628,
+  "value": -0.0455214433292893,
   "source": "Sens!E16"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 112.597437977155,
+  "value": 112.977956956781,
   "source": "Sens!D17"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": 0.00883109814772731,
+  "value": 0.0084923617960555,
   "source": "Sens!E17"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 110.176328187968,
+  "value": 110.63974082898,
   "source": "Sens!D18"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": -0.0128611436229716,
+  "value": -0.0123796133098293,
   "source": "Sens!E18"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 111.091358987316,
+  "value": 111.509668950987,
   "source": "Sens!D19"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": -0.00466280853889511,
+  "value": -0.00461424128516719,
   "source": "Sens!E19"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 112.132207740336,
+  "value": 112.543504353321,
   "source": "Sens!D20"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": 0.00466280853889223,
+  "value": 0.00461424128517196,
   "source": "Sens!E20"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 99.399259531824,
+  "value": 100.066682017511,
   "source": "Sens!D21"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.109419663981109,
+  "value": -0.106759520146576,
   "source": "Sens!E21"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 118.765323075604,
+  "value": 119.050679682713,
   "source": "Sens!D22"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.0640930508964193,
+  "value": 0.0627002325114956,
   "source": "Sens!E22"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 113.054585799083,
+  "value": 113.471701795017,
   "source": "Sens!D23"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": 0.012926972330096,
+  "value": 0.0128997516219109,
   "source": "Sens!E23"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 110.159303749556,
+  "value": 110.57208498874,
   "source": "Sens!D24"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": -0.0130136762489982,
+  "value": -0.012983539951369,
   "source": "Sens!E24"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 98.5768962934376,
+  "value": 99.5718844250475,
   "source": "Sens!D25"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.116787732240584,
+  "value": -0.111176307332995,
   "source": "Sens!E25"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 124.646670434215,
+  "value": 124.48128887926,
   "source": "Sens!D26"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.116787732240586,
+  "value": 0.111176307332995,
   "source": "Sens!E26"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 99.3324475485895,
+  "value": 99.4574141261524,
   "source": "Sens!D27"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": -0.110018274461301,
+  "value": -0.112198121014157,
   "source": "Sens!E27"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 117.306192587525,
+  "value": 117.85540451684,
   "source": "Sens!D28"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 0.0510197852957559,
+  "value": 0.0520306655667813,
   "source": "Sens!E28"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 Q4 核心營收相對 2025 Q4 核心營收估計的成長",
-  "value": 110.586285556098,
+  "value": 110.996602071742,
   "source": "Sens!D29"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 Q4 核心營收相對 2025 Q4 核心營收估計的成長",
-  "value": -0.00918807832668789,
+  "value": -0.00919410839151846,
   "source": "Sens!E29"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 Q4 核心營收相對 2025 Q4 核心營收估計的成長",
-  "value": 112.637281171555,
+  "value": 113.056571232565,
   "source": "Sens!D30"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 Q4 核心營收相對 2025 Q4 核心營收估計的成長",
-  "value": 0.00918807832669399,
+  "value": 0.00919410839151436,
   "source": "Sens!E30"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 Q4 已處分與待售業務營收（估計）",
-  "value": 111.590291601679,
+  "value": 112.008214894799,
   "source": "Sens!D31"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 Q4 已處分與待售業務營收（估計）",
-  "value": -0.000192558182473546,
+  "value": -0.000163994618632701,
   "source": "Sens!E31"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 Q4 已處分與待售業務營收（估計）",
-  "value": 111.633275125973,
+  "value": 112.044958409509,
   "source": "Sens!D32"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 Q4 已處分與待售業務營收（估計）",
-  "value": 0.000192558182470659,
+  "value": 0.000163994618637364,
   "source": "Sens!E32"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：處分與待售業務調整後營業利益率",
-  "value": 111.598010756301,
+  "value": 112.012828084267,
   "source": "Sens!D33"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：處分與待售業務調整後營業利益率",
-  "value": -0.000123397432691075,
+  "value": -0.000122815202157844,
   "source": "Sens!E33"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：處分與待售業務調整後營業利益率",
-  "value": 111.624667416027,
+  "value": 112.039457570499,
   "source": "Sens!D34"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：處分與待售業務調整後營業利益率",
-  "value": 0.000115436308000039,
+  "value": 0.000114891640724757,
   "source": "Sens!E34"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：自營媒體與製作的毛利加成（毛額營收＝第三方服務成本 ×〔1＋加成〕）",
-  "value": 109.720942563922,
+  "value": 110.145224391742,
   "source": "Sens!D35"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：自營媒體與製作的毛利加成（毛額營收＝第三方服務成本 ×〔1＋加成〕）",
-  "value": -0.0169412291687923,
+  "value": -0.0167938907774939,
   "source": "Sens!E35"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：自營媒體與製作的毛利加成（毛額營收＝第三方服務成本 ×〔1＋加成〕）",
-  "value": 115.393464963634,
+  "value": 115.789311172976,
   "source": "Sens!D36"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：自營媒體與製作的毛利加成（毛額營收＝第三方服務成本 ×〔1＋加成〕）",
-  "value": 0.0338824583375799,
+  "value": 0.0335877815549772,
   "source": "Sens!E36"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：每人年可計費工時",
-  "value": 111.611783363826,
+  "value": 112.026586652154,
   "source": "Sens!D37"
  },
  {
@@ -913,7 +913,7 @@
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：每人年可計費工時",
-  "value": 111.611783363826,
+  "value": 112.026586652154,
   "source": "Sens!D38"
  },
  {
@@ -927,203 +927,203 @@
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 前人力服務量成長（不含併購）",
-  "value": 107.969112307158,
+  "value": 108.391371158005,
   "source": "Sens!D39"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前人力服務量成長（不含併購）",
-  "value": -0.0326369756568979,
+  "value": -0.0324495782901625,
   "source": "Sens!E39"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 前人力服務量成長（不含併購）",
-  "value": 115.409933965681,
+  "value": 115.816367894795,
   "source": "Sens!D40"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前人力服務量成長（不含併購）",
-  "value": 0.034030014460694,
+  "value": 0.0338293020960163,
   "source": "Sens!E40"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 104.543212250448,
+  "value": 104.971927483903,
   "source": "Sens!D41"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": -0.0633317639082642,
+  "value": -0.0629730796864827,
   "source": "Sens!E41"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 115.371923442363,
+  "value": 115.778443975888,
   "source": "Sens!D42"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 0.0336894543318937,
+  "value": 0.0334907760367982,
   "source": "Sens!E42"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 前自營媒體與商務毛額成長",
-  "value": 108.85766313916,
+  "value": 109.271418332629,
   "source": "Sens!D43"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前自營媒體與商務毛額成長",
-  "value": -0.0246758912156114,
+  "value": -0.0245938790233753,
   "source": "Sens!E43"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 前自營媒體與商務毛額成長",
-  "value": 116.626058334277,
+  "value": 117.03709556418,
   "source": "Sens!D44"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前自營媒體與商務毛額成長",
-  "value": 0.0449260357582997,
+  "value": 0.0447260696033172,
   "source": "Sens!E44"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 112.216509473873,
+  "value": 112.645531912773,
   "source": "Sens!D45"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 0.0054181206663062,
+  "value": 0.00552498544422408,
   "source": "Sens!E45"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 110.704694198756,
+  "value": 111.098168761224,
   "source": "Sens!D46"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": -0.00812718099945842,
+  "value": -0.00828747816634368,
   "source": "Sens!E46"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 新服務營收占 AI 前人力服務營收 FY2027（Omni、資料、AI 製作；情境共同）",
-  "value": 111.182589374321,
+  "value": 111.586432842833,
   "source": "Sens!D47"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 新服務營收占 AI 前人力服務營收 FY2027（Omni、資料、AI 製作；情境共同）",
-  "value": -0.00384541825755169,
+  "value": -0.00392901205396379,
   "source": "Sens!E47"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 新服務營收占 AI 前人力服務營收 FY2027（Omni、資料、AI 製作；情境共同）",
-  "value": 112.470171342837,
+  "value": 112.906894270796,
   "source": "Sens!D48"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 新服務營收占 AI 前人力服務營收 FY2027（Omni、資料、AI 製作；情境共同）",
-  "value": 0.00769083651510805,
+  "value": 0.00785802410793468,
   "source": "Sens!E48"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：客戶自製或改用平台 AI 工具流失的人力服務營收占比 FY2027（情境共同）",
-  "value": 112.040977353332,
+  "value": 112.466740461475,
   "source": "Sens!D49"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：客戶自製或改用平台 AI 工具流失的人力服務營收占比 FY2027（情境共同）",
-  "value": 0.0038454182575578,
+  "value": 0.00392901205396856,
   "source": "Sens!E49"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：客戶自製或改用平台 AI 工具流失的人力服務營收占比 FY2027（情境共同）",
-  "value": 110.753395384815,
+  "value": 111.146279033511,
   "source": "Sens!D50"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：客戶自製或改用平台 AI 工具流失的人力服務營收占比 FY2027（情境共同）",
-  "value": -0.00769083651511093,
+  "value": -0.00785802410793901,
   "source": "Sens!E50"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 對自營媒體與商務毛額的淨效果 FY2027（資料與身分帶來的增量 − 平台自助投放的分流；情境",
-  "value": 111.260455790488,
+  "value": 111.663835688347,
   "source": "Sens!D51"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 對自營媒體與商務毛額的淨效果 FY2027（資料與身分帶來的增量 − 平台自助投放的分流；情境",
-  "value": -0.00314776417641249,
+  "value": -0.00323807923321884,
   "source": "Sens!E51"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：AI 對自營媒體與商務毛額的淨效果 FY2027（資料與身分帶來的增量 − 平台自助投放的分流；情境",
-  "value": 111.846001746051,
+  "value": 112.268420628025,
   "source": "Sens!D52"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 對自營媒體與商務毛額的淨效果 FY2027（資料與身分帶來的增量 − 平台自助投放的分流；情境",
-  "value": 0.00209850945093626,
+  "value": 0.00215871948881352,
   "source": "Sens!E52"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）",
-  "value": 111.611783363826,
+  "value": 112.026586652154,
   "source": "Sens!D53"
  },
  {
@@ -1137,7 +1137,7 @@
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一邊）",
-  "value": 111.611783363826,
+  "value": 112.026586652154,
   "source": "Sens!D54"
  },
  {
@@ -1151,7 +1151,7 @@
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：每件推論成本逐年變動（FY2028 起）",
-  "value": 111.611783363826,
+  "value": 112.026586652154,
   "source": "Sens!D55"
  },
  {
@@ -1165,511 +1165,539 @@
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：自動化工時省下的人力成本比例（相對人力成本全額）",
-  "value": 100.901528248004,
+  "value": 101.375788311882,
   "source": "Sens!D56"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：自動化工時省下的人力成本比例（相對人力成本全額）",
-  "value": -0.0959598959270227,
+  "value": -0.0950738450448626,
   "source": "Sens!E56"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：自動化工時省下的人力成本比例（相對人力成本全額）",
-  "value": 125.892123518256,
+  "value": 126.22765110585,
   "source": "Sens!D57"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：自動化工時省下的人力成本比例（相對人力成本全額）",
-  "value": 0.127946527902699,
+  "value": 0.126765126726489,
   "source": "Sens!E57"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：自營媒體與商務毛額的增量營業費用（銷管；占該毛額；辦公室與折舊不隨毛額增加）",
-  "value": 112.028046914501,
+  "value": 112.440546627564,
   "source": "Sens!D58"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：自營媒體與商務毛額的增量營業費用（銷管；占該毛額；辦公室與折舊不隨毛額增加）",
-  "value": 0.00372956634263177,
+  "value": 0.00369519404081831,
   "source": "Sens!E58"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：自營媒體與商務毛額的增量營業費用（銷管；占該毛額；辦公室與折舊不隨毛額增加）",
-  "value": 111.195519813152,
+  "value": 111.612626676744,
   "source": "Sens!D59"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：自營媒體與商務毛額的增量營業費用（銷管；占該毛額；辦公室與折舊不隨毛額增加）",
-  "value": -0.00372956634262567,
+  "value": -0.00369519404081375,
   "source": "Sens!E59"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年無形資產攤銷",
-  "value": 112.230326976253,
+  "value": 112.640112361915,
   "source": "Sens!D60"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年無形資產攤銷",
-  "value": 0.00554192034017187,
+  "value": 0.00547660808113593,
   "source": "Sens!E60"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年無形資產攤銷",
-  "value": 111.199420955542,
+  "value": 111.617569512313,
   "source": "Sens!D61"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年無形資產攤銷",
-  "value": -0.00369461356011103,
+  "value": -0.00365107205408977,
   "source": "Sens!E61"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：辦公室與其他成本率逐年變動（FY2027 起）",
-  "value": 115.452077031114,
+  "value": 115.845901190242,
   "source": "Sens!D62"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：辦公室與其他成本率逐年變動（FY2027 起）",
-  "value": 0.0344076006273411,
+  "value": 0.0340929296538095,
   "source": "Sens!E62"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：辦公室與其他成本率逐年變動（FY2027 起）",
-  "value": 107.771489696538,
+  "value": 108.207272114065,
   "source": "Sens!D63"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：辦公室與其他成本率逐年變動（FY2027 起）",
-  "value": -0.0344076006273439,
+  "value": -0.0340929296538136,
   "source": "Sens!E63"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 之後綜效增量的實現比例（扣再投資）",
-  "value": 108.695504087561,
+  "value": 109.124214946849,
   "source": "Sens!D64"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 之後綜效增量的實現比例（扣再投資）",
-  "value": -0.0261287759085331,
+  "value": -0.025907883048483,
   "source": "Sens!E64"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 之後綜效增量的實現比例（扣再投資）",
-  "value": 114.528062640091,
+  "value": 114.928958357458,
   "source": "Sens!D65"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 之後綜效增量的實現比例（扣再投資）",
-  "value": 0.0261287759085302,
+  "value": 0.0259078830484787,
   "source": "Sens!E65"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 Q4 重組與整合費用（估計）",
-  "value": 111.685829640841,
+  "value": 112.100557447243,
   "source": "Sens!D66"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 Q4 重組與整合費用（估計）",
-  "value": 0.000663427057459254,
+  "value": 0.000660296785788494,
   "source": "Sens!E66"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：2026 Q4 重組與整合費用（估計）",
-  "value": 111.463690809797,
+  "value": 111.878645061976,
   "source": "Sens!D67"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 Q4 重組與整合費用（估計）",
-  "value": -0.00132685411491384,
+  "value": -0.00132059357156977,
   "source": "Sens!E67"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2027 重組與整合費用",
-  "value": 111.68295368055,
+  "value": 112.09774376973,
   "source": "Sens!D68"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 重組與整合費用",
-  "value": 0.000637659524638456,
+  "value": 0.000635180627230891,
   "source": "Sens!E68"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2027 重組與整合費用",
-  "value": 111.327102096932,
+  "value": 111.74195818185,
   "source": "Sens!D69"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 重組與整合費用",
-  "value": -0.00255063809854361,
+  "value": -0.00254072250891235,
   "source": "Sens!E69"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2028 重組與整合費用",
-  "value": 111.677885628117,
+  "value": 112.092654384477,
   "source": "Sens!D70"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 重組與整合費用",
-  "value": 0.000592251662849597,
+  "value": 0.00058975047171983,
   "source": "Sens!E70"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2028 重組與整合費用",
-  "value": 111.413476570953,
+  "value": 111.828383455184,
   "source": "Sens!D71"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 重組與整合費用",
-  "value": -0.00177675498855479,
+  "value": -0.00176925141515893,
   "source": "Sens!E71"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收",
-  "value": 112.225179383196,
+  "value": 112.639378411968,
   "source": "Sens!D72"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收",
-  "value": 0.00549579982402326,
+  "value": 0.00547005651182597,
   "source": "Sens!E72"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收",
-  "value": 110.691689334772,
+  "value": 111.107399012433,
   "source": "Sens!D73"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收",
-  "value": -0.00824369973602967,
+  "value": -0.00820508476773318,
   "source": "Sens!E73"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 111.875152873479,
+  "value": 112.289428272725,
   "source": "Sens!D74"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 0.00235969269296876,
+  "value": 0.00234624323052346,
   "source": "Sens!E74"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 111.348413854173,
+  "value": 111.763745031582,
   "source": "Sens!D75"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": -0.00235969269297165,
+  "value": -0.00234624323052768,
   "source": "Sens!E75"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年併購與買回非控制權益現金",
-  "value": 113.052873925749,
+  "value": 113.466301200632,
   "source": "Sens!D76"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年併購與買回非控制權益現金",
-  "value": 0.0129116345827505,
+  "value": 0.0128515434728778,
   "source": "Sens!E76"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年併購與買回非控制權益現金",
-  "value": 108.249238719341,
+  "value": 108.667252705705,
   "source": "Sens!D77"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年併購與買回非控制權益現金",
-  "value": -0.0301271473597382,
+  "value": -0.0299869347700433,
   "source": "Sens!E77"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
-  "value": 110.092926251507,
+  "label": "敏感度：每年併購現金中屬於買回既有非控制權益的部分（FY2027–FY2032 不進 FCFF，因為非控制權",
+  "value": 111.201150311026,
   "source": "Sens!D78"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
-  "value": -0.0136083939037878,
+  "label": "敏感度相對基準：每年併購現金中屬於買回既有非控制權益的部分（FY2027–FY2032 不進 FCFF，因為非控制權",
+  "value": -0.00736821825778511,
   "source": "Sens!E78"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
-  "value": 112.394224906536,
+  "label": "敏感度：每年併購現金中屬於買回既有非控制權益的部分（FY2027–FY2032 不進 FCFF，因為非控制權",
+  "value": 112.321248229742,
   "source": "Sens!D79"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
-  "value": 0.0070103847383145,
+  "label": "敏感度相對基準：每年併購現金中屬於買回既有非控制權益的部分（FY2027–FY2032 不進 FCFF，因為非控制權",
+  "value": 0.00263028256411313,
   "source": "Sens!E79"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起業外淨額（利息淨額＋權益法投資）",
-  "value": 111.611783363826,
+  "label": "敏感度：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
+  "value": 110.50927784536,
   "source": "Sens!D80"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起業外淨額（利息淨額＋權益法投資）",
-  "value": 0.0,
+  "label": "敏感度相對基準：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
+  "value": -0.0135441849308953,
   "source": "Sens!E80"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起業外淨額（利息淨額＋權益法投資）",
-  "value": 111.611783363826,
+  "label": "敏感度：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
+  "value": 112.808230582926,
   "source": "Sens!D81"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起業外淨額（利息淨額＋權益法投資）",
-  "value": 0.0,
+  "label": "敏感度相對基準：前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）",
+  "value": 0.00697730738864055,
   "source": "Sens!E81"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：非控制權益占淨利比例",
-  "value": 111.611783363826,
+  "label": "敏感度：FY2027 起業外淨額（利息淨額＋權益法投資）",
+  "value": 112.026586652154,
   "source": "Sens!D82"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：非控制權益占淨利比例",
+  "label": "敏感度相對基準：FY2027 起業外淨額（利息淨額＋權益法投資）",
   "value": 0.0,
   "source": "Sens!E82"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：非控制權益占淨利比例",
-  "value": 111.611783363826,
+  "label": "敏感度：FY2027 起業外淨額（利息淨額＋權益法投資）",
+  "value": 112.026586652154,
   "source": "Sens!D83"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：非控制權益占淨利比例",
+  "label": "敏感度相對基準：FY2027 起業外淨額（利息淨額＋權益法投資）",
   "value": 0.0,
   "source": "Sens!E83"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 111.611783363826,
+  "label": "敏感度：非控制權益占淨利比例",
+  "value": 112.026586652154,
   "source": "Sens!D84"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "label": "敏感度相對基準：非控制權益占淨利比例",
   "value": 0.0,
   "source": "Sens!E84"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 111.611783363826,
+  "label": "敏感度：非控制權益占淨利比例",
+  "value": 112.026586652154,
   "source": "Sens!D85"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "label": "敏感度相對基準：非控制權益占淨利比例",
   "value": 0.0,
   "source": "Sens!E85"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：Comparable 倍數調整係數改用併購前歷史相對倍數中位（2021-12～2025-06 共 8",
-  "value": 110.95318561278,
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 112.026586652154,
   "source": "Sens!D86"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：Comparable 倍數調整係數改用併購前歷史相對倍數中位（2021-12～2025-06 共 8",
-  "value": -0.00590079050076009,
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
   "source": "Sens!E86"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：Comparable 倍數調整係數改用 PS 參考讀數（10 點中位，含 IPG 併入後失真點）",
-  "value": 114.436292480442,
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 112.026586652154,
   "source": "Sens!D87"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：Comparable 倍數調整係數改用 PS 參考讀數（10 點中位，含 IPG 併入後失真點）",
-  "value": 0.025306549465379,
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
   "source": "Sens!E87"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（報告 TTM 只含 IPG ",
-  "value": 115.876600966628,
+  "label": "敏感度：Comparable 倍數調整係數改用併購前歷史相對倍數中位（2021-12～2025-06 共 8",
+  "value": 111.352443613582,
   "source": "Sens!D88"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（報告 TTM 只含 IPG ",
-  "value": 0.0382111769408757,
+  "label": "敏感度相對基準：Comparable 倍數調整係數改用併購前歷史相對倍數中位（2021-12～2025-06 共 8",
+  "value": -0.00601770578501137,
   "source": "Sens!E88"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（備考 TTM：2025 Q4",
-  "value": 113.064158839329,
+  "label": "敏感度：Comparable 倍數調整係數改用 PS 參考讀數（10 點中位，含 IPG 併入後失真點）",
+  "value": 114.917764393539,
   "source": "Sens!D89"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（備考 TTM：2025 Q4",
-  "value": 0.013012743204438,
+  "label": "敏感度相對基準：Comparable 倍數調整係數改用 PS 參考讀數（10 點中位，含 IPG 併入後失真點）",
+  "value": 0.0258079606617174,
   "source": "Sens!E89"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 117.039344847203,
+  "label": "敏感度：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（報告 TTM 只含 IPG ",
+  "value": 116.96859752266,
   "source": "Sens!D90"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 0.048628928951743,
+  "label": "敏感度相對基準：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（報告 TTM 只含 IPG ",
+  "value": 0.0441146250920896,
   "source": "Sens!E90"
  },
  {
   "page": "Omnicom",
   "fig": "圖1",
-  "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": 108.898002622138,
+  "label": "敏感度：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（備考 TTM：2025 Q4",
+  "value": 114.052732776729,
   "source": "Sens!D91"
  },
  {
   "page": "Omnicom",
   "fig": "圖3",
-  "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": -0.0243144644758693,
+  "label": "敏感度相對基準：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（備考 TTM：2025 Q4",
+  "value": 0.0180862970579163,
   "source": "Sens!E91"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "圖1",
+  "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 117.432147408357,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 0.0482524811095755,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "圖1",
+  "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": 109.323806274052,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": -0.0241262405547886,
+  "source": "Sens!E93"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 9.703436372163202,
+  "value": 10.066654129784293,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
@@ -1677,34 +1705,34 @@
   "fig": "命題",
   "label": "採用的相對倍數",
   "value": 1.4509,
-  "source": "In!E29"
+  "source": "In!E32"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "現金流折現目標價（情境加權）",
-  "value": 144.199001039798,
+  "value": 143.163342219919,
   "source": "Val!B8"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "同業比較目標價（情境加權）",
-  "value": 79.0245656878547,
+  "value": 80.8898310843882,
   "source": "Val!B9"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "對照：相對倍數 1.00 的加權目標價",
-  "value": 99.3324475485895,
+  "value": 99.4574141261524,
   "source": "Val!B103"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "升為買進所需的相對倍數",
-  "value": 1.3132255092489125,
+  "value": 1.4463587613295164,
   "source": "本頁計算：（2 x 1.25 x 最新收盤 − 現金流折現）÷ 同業比較 x 相對倍數"
  },
  {
@@ -1745,29 +1773,71 @@
  {
   "page": "Omnicom",
   "fig": "命題",
+  "label": "加權目標價",
+  "value": 112.026586652154,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "命題",
+  "label": "上檔距離買進門檻（百分點）",
+  "value": 0.14141019481266337,
+  "source": "本頁計算：上檔 − 25%"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "命題",
+  "label": "剛好是買進的收盤價",
+  "value": 89.62126932172319,
+  "source": "本頁計算：加權目標價 ÷ 1.25"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "命題",
+  "label": "股權成本",
+  "value": 0.090415,
+  "source": "Val!B18"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "命題",
+  "label": "評價股數",
+  "value": 274.554022984462,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "命題",
+  "label": "股權價值變動多少會跨過買進門檻（百萬美元）",
+  "value": 63.7480302134507,
+  "source": "本頁計算：｜目標價 − 1.25 x 最新收盤｜x 2 ÷（1＋股權成本）x 評價股數"
+ },
+ {
+  "page": "Omnicom",
+  "fig": "命題",
   "label": "人力服務量成長",
   "value": 0.01,
-  "source": "In!E48"
+  "source": "In!E51"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "每工時價格成長",
   "value": 0.02,
-  "source": "In!E49"
+  "source": "In!E52"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "媒體與商務毛額成長",
   "value": 0.06,
-  "source": "In!E50"
+  "source": "In!E53"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "現價隱含的 FY2032 營業利益率",
-  "value": 0.100260426608842,
+  "value": 0.104073547825917,
   "source": "RevDCF!B11"
  },
  {
@@ -1781,14 +1851,14 @@
   "page": "Omnicom",
   "fig": "命題",
   "label": "同業中位 P/S",
-  "value": 0.5916,
+  "value": 0.60595,
   "source": "Val!B88"
  },
  {
   "page": "Omnicom",
   "fig": "命題",
   "label": "現行 P/S ÷ 同業中位",
-  "value": 1.60750507099391,
+  "value": 1.62818714415381,
   "source": "Val!B72"
  },
  {
@@ -1802,35 +1872,35 @@
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；US$）",
-  "value": 140.135640851093,
+  "value": 139.157644266862,
   "source": "RevDCF!B5"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：現價（US$）",
-  "value": 86.290001,
+  "value": 89.519997,
   "source": "RevDCF!B6"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
-  "value": -14768.4668731381,
+  "value": -13628.2157486007,
   "source": "RevDCF!B7"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（US$M）",
-  "value": 2858.09845647431,
+  "value": 2847.56265439257,
   "source": "RevDCF!B8"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
-  "value": -5.16723517333136,
+  "value": -4.78592305162387,
   "source": "RevDCF!B9"
  },
  {
@@ -1844,42 +1914,42 @@
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 營業利益率",
-  "value": 0.100260426608842,
+  "value": 0.104073547825917,
   "source": "RevDCF!B11"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：情境 B 企業價值（US$M）",
-  "value": 46217.2521851691,
+  "value": 46472.9376625077,
   "source": "RevDCF!B12"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：現價隱含的企業價值（US$M）",
-  "value": 31448.785312031,
+  "value": 32844.721913907,
   "source": "RevDCF!B13"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B）",
-  "value": 0.680455540412304,
+  "value": 0.706749423770658,
   "source": "RevDCF!B14"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 P/S（目標日 TTM 營收；情境 B）",
-  "value": 0.937268459006992,
+  "value": 0.972972131193772,
   "source": "RevDCF!B15"
  },
  {
   "page": "Omnicom",
   "fig": "表4",
   "label": "RevDCF：同業中位數 P/S",
-  "value": 0.5916,
+  "value": 0.60595,
   "source": "RevDCF!B16"
  },
  {
@@ -2544,7 +2614,7 @@
   "page": "Omnicom",
   "fig": "表8",
   "label": "賣方平均目標價（US$；本模型欄為加權目標價） 模型",
-  "value": 111.611783363826,
+  "value": 112.026586652154,
   "source": "Recon!B14"
  },
  {

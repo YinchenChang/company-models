@@ -2,36 +2,36 @@
  {
   "page": "Spotify",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 598.789978,
+  "label": "最新收盤（2026-12-23）",
+  "value": 612.73999,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Spotify",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 364.286919777732,
+  "value": 370.349526636968,
   "source": "Val!B8"
  },
  {
   "page": "Spotify",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 365.025037877264,
+  "value": 364.453022863109,
   "source": "Val!B6"
  },
  {
   "page": "Spotify",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 363.5488016782,
+  "value": 376.246030410826,
   "source": "Val!B7"
  },
  {
   "page": "Spotify",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 598.789978,
+  "value": 612.73999,
   "source": "Val!B9"
  },
  {
@@ -59,28 +59,28 @@
   "page": "Spotify",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 409.613408702326,
+  "value": 408.970576816017,
   "source": "Val!B50"
  },
  {
   "page": "Spotify",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 366.899615280684,
+  "value": 366.324631214365,
   "source": "Val!C50"
  },
  {
   "page": "Spotify",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 316.687512245363,
+  "value": 316.19225220769,
   "source": "Val!D50"
  },
  {
   "page": "Spotify",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.39162822832393496,
+  "value": -0.3955845339277302,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -94,21 +94,21 @@
   "page": "Spotify",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 388.657521104116,
+  "value": 394.784129167594,
   "source": "Val!B96"
  },
  {
   "page": "Spotify",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 365.507232517574,
+  "value": 371.581904793995,
   "source": "Val!B97"
  },
  {
   "page": "Spotify",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 337.475692971665,
+  "value": 343.450167792287,
   "source": "Val!B98"
  },
  {
@@ -479,49 +479,49 @@
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS FY2026",
-  "value": 11.5185799042992,
+  "value": 11.5163265023059,
   "source": "PL!F75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 13.2835624142417,
+  "value": 13.2809637253173,
   "source": "PL!G75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 15.8322748095977,
+  "value": 15.8291775111538,
   "source": "PL!H75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 18.634422750664,
+  "value": 18.6307772626161,
   "source": "PL!I75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 21.6553057352986,
+  "value": 21.6510692660885,
   "source": "PL!J75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 24.8457474962161,
+  "value": 24.8408868747335,
   "source": "PL!K75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 28.1425726702202,
+  "value": 28.1370670844728,
   "source": "PL!L75"
  },
  {
@@ -668,259 +668,259 @@
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：低",
-  "value": 367.343553241329,
+  "value": 373.437522352275,
   "source": "Sens!D4"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：低",
-  "value": 0.00839073076096652,
+  "value": 0.00833805768120821,
   "source": "Sens!E4"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：高",
-  "value": 362.727994240994,
+  "value": 368.828569931922,
   "source": "Sens!D5"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：高",
-  "value": -0.00427938927285498,
+  "value": -0.0041068142272439,
   "source": "Sens!E5"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 分部營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：低",
-  "value": 361.249531480769,
+  "value": 367.263343685895,
   "source": "Sens!D6"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 分部營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：低",
-  "value": -0.00833790106660015,
+  "value": -0.00833316294230879,
   "source": "Sens!E6"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 分部營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：高",
-  "value": 367.324305813069,
+  "value": 373.435707329723,
   "source": "Sens!D7"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 分部營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：高",
-  "value": 0.00833789485823422,
+  "value": 0.00833315684450819,
   "source": "Sens!E7"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 Premium 訂閱淨增相對 Q4'25 淨增（9 百萬）的調整：低",
-  "value": 360.269799609081,
+  "value": 366.204945584412,
   "source": "Sens!D8"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 Premium 訂閱淨增相對 Q4'25 淨增（9 百萬）的調整：低",
-  "value": -0.011027352206613,
+  "value": -0.01119099864982,
   "source": "Sens!E8"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 Premium 訂閱淨增相對 Q4'25 淨增（9 百萬）的調整：高",
-  "value": 368.24656375493,
+  "value": 374.434994183321,
   "source": "Sens!D9"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 Premium 訂閱淨增相對 Q4'25 淨增（9 百萬）的調整：高",
-  "value": 0.0108695749482679,
+  "value": 0.011031383200222,
   "source": "Sens!E9"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium 訂閱數年增 FY2027（情境侵蝕前）：低",
-  "value": 338.019070759692,
+  "value": 343.573621573497,
   "source": "Sens!D10"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium 訂閱數年增 FY2027（情境侵蝕前）：低",
-  "value": -0.0721075822158738,
+  "value": -0.0722990125209951,
   "source": "Sens!E10"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium 訂閱數年增 FY2027（情境侵蝕前）：高",
-  "value": 368.077267016285,
+  "value": 374.211570613801,
   "source": "Sens!D11"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium 訂閱數年增 FY2027（情境侵蝕前）：高",
-  "value": 0.010404840340865,
+  "value": 0.0104281056112134,
   "source": "Sens!E11"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium 訂閱數年增 FY2032（FY2027 起線性；情境侵蝕前）：低",
-  "value": 356.499065446369,
+  "value": 362.574082234526,
   "source": "Sens!D12"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium 訂閱數年增 FY2032（FY2027 起線性；情境侵蝕前）：低",
-  "value": -0.0213783529096102,
+  "value": -0.0209948814382139,
   "source": "Sens!E12"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium 訂閱數年增 FY2032（FY2027 起線性；情境侵蝕前）：高",
-  "value": 369.70851225197,
+  "value": 375.762478948334,
   "source": "Sens!D13"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium 訂閱數年增 FY2032（FY2027 起線性；情境侵蝕前）：高",
-  "value": 0.0148827536205409,
+  "value": 0.0146157937895037,
   "source": "Sens!E13"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium ARPU 年增（歐元，固定匯率） FY2027（情境侵蝕前）：低",
-  "value": 317.215894652505,
+  "value": 322.095266567583,
   "source": "Sens!D14"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium ARPU 年增（歐元，固定匯率） FY2027（情境侵蝕前）：低",
-  "value": -0.129214151180469,
+  "value": -0.130293834874226,
   "source": "Sens!E14"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium ARPU 年增（歐元，固定匯率） FY2027（情境侵蝕前）：高",
-  "value": 375.897631825124,
+  "value": 382.247297439286,
   "source": "Sens!D15"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium ARPU 年增（歐元，固定匯率） FY2027（情境侵蝕前）：高",
-  "value": 0.0318724374031216,
+  "value": 0.0321257891439968,
   "source": "Sens!E15"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium ARPU 年增（歐元，固定匯率） FY2032（FY2027 起線性；情境侵蝕前）：",
-  "value": 356.311972621514,
+  "value": 362.387282281793,
   "source": "Sens!D16"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium ARPU 年增（歐元，固定匯率） FY2032（FY2027 起線性；情境侵蝕前）：",
-  "value": -0.0218919393567141,
+  "value": -0.0214992696965959,
   "source": "Sens!E16"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Premium ARPU 年增（歐元，固定匯率） FY2032（FY2027 起線性；情境侵蝕前）：",
-  "value": 370.969832893818,
+  "value": 377.021793699993,
   "source": "Sens!D17"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Premium ARPU 年增（歐元，固定匯率） FY2032（FY2027 起線性；情境侵蝕前）：",
-  "value": 0.018345190983424,
+  "value": 0.0180161349836574,
   "source": "Sens!E17"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：廣告 MAU 年增 FY2027（情境侵蝕前）：低",
-  "value": 362.017381628047,
+  "value": 368.035079953343,
   "source": "Sens!D18"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告 MAU 年增 FY2027（情境侵蝕前）：低",
-  "value": -0.00623008410807058,
+  "value": -0.00624935774764335,
   "source": "Sens!E18"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：廣告 MAU 年增 FY2027（情境侵蝕前）：高",
-  "value": 366.616582051097,
+  "value": 372.723930248872,
   "source": "Sens!D19"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告 MAU 年增 FY2027（情境侵蝕前）：高",
-  "value": 0.0063951301759233,
+  "value": 0.0064112505650149,
   "source": "Sens!E19"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：廣告 MAU 年增 FY2032（FY2027 起線性；情境侵蝕前）：低",
-  "value": 363.772204208405,
+  "value": 369.835631273442,
   "source": "Sens!D20"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告 MAU 年增 FY2032（FY2027 起線性；情境侵蝕前）：低",
-  "value": -0.00141294002442161,
+  "value": -0.00138759557273449,
   "source": "Sens!E20"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：廣告 MAU 年增 FY2032（FY2027 起線性；情境侵蝕前）：高",
-  "value": 364.819802570391,
+  "value": 370.881560205498,
   "source": "Sens!D21"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告 MAU 年增 FY2032（FY2027 起線性；情境侵蝕前）：高",
-  "value": 0.00146281066853549,
+  "value": 0.00143657148251664,
   "source": "Sens!E21"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：2025 年平均 EURUSD（換算版稅用）：低",
-  "value": 364.286919777732,
+  "value": 370.349526636968,
   "source": "Sens!D22"
  },
  {
@@ -934,7 +934,7 @@
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：2025 年平均 EURUSD（換算版稅用）：高",
-  "value": 364.286919777732,
+  "value": 370.349526636968,
   "source": "Sens!D23"
  },
  {
@@ -948,175 +948,175 @@
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：其他營收成本占營收（播客、有聲書、影音內容、交付與支付）FY2027 相對 FY2026E 的變動（",
-  "value": 365.400543217446,
+  "value": 371.461458668279,
   "source": "Sens!D24"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收成本占營收（播客、有聲書、影音內容、交付與支付）FY2027 相對 FY2026E 的變動（",
-  "value": 0.0030569954045927,
+  "value": 0.00300238545302967,
   "source": "Sens!E24"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：其他營收成本占營收（播客、有聲書、影音內容、交付與支付）FY2027 相對 FY2026E 的變動（",
-  "value": 362.89489047809,
+  "value": 368.959611597828,
   "source": "Sens!D25"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收成本占營收（播客、有聲書、影音內容、交付與支付）FY2027 相對 FY2026E 的變動（",
-  "value": -0.00382124425574093,
+  "value": -0.00375298181628902,
   "source": "Sens!E25"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：其他營收成本占營收 FY2032 相對 FY2026E 的變動（百分點；FY2027 起線性）：低",
-  "value": 373.427904111272,
+  "value": 379.475964090817,
   "source": "Sens!D26"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收成本占營收 FY2032 相對 FY2026E 的變動（百分點；FY2027 起線性）：低",
-  "value": 0.0250928151335137,
+  "value": 0.024642767973065,
   "source": "Sens!E26"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：其他營收成本占營收 FY2032 相對 FY2026E 的變動（百分點；FY2027 起線性）：高",
-  "value": 355.145935444192,
+  "value": 361.223089183119,
   "source": "Sens!D27"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收成本占營收 FY2032 相對 FY2026E 的變動（百分點；FY2027 起線性）：高",
-  "value": -0.025092815133515,
+  "value": -0.0246427679730638,
   "source": "Sens!E27"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 營業費用相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：低",
-  "value": 364.693023928693,
+  "value": 370.755015234987,
   "source": "Sens!D28"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 營業費用相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：低",
-  "value": 0.00111479201945697,
+  "value": 0.00109488083244336,
   "source": "Sens!E28"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 營業費用相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：高",
-  "value": 363.880815626771,
+  "value": 369.944038038949,
   "source": "Sens!D29"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 營業費用相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：高",
-  "value": -0.0011147920194583,
+  "value": -0.00109488083244202,
   "source": "Sens!E29"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 裁員費用（約 400 人；公司估 40–45 百萬歐元）：低",
-  "value": 364.307154833578,
+  "value": 370.369731021499,
   "source": "Sens!D30"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 裁員費用（約 400 人；公司估 40–45 百萬歐元）：低",
-  "value": 5.55470283096771e-05,
+  "value": 5.45549084798314e-05,
   "source": "Sens!E30"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：Q4'26 裁員費用（約 400 人；公司估 40–45 百萬歐元）：高",
-  "value": 364.266684721886,
+  "value": 370.329322252436,
   "source": "Sens!D31"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 裁員費用（約 400 人；公司估 40–45 百萬歐元）：高",
-  "value": -5.55470283110093e-05,
+  "value": -5.45549084812746e-05,
   "source": "Sens!E31"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：營業費用占營收 FY2032（研發＋行銷＋管理；由 FY2026E 線性）：低",
-  "value": 376.938908655666,
+  "value": 382.981414921813,
   "source": "Sens!D32"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用占營收 FY2032（研發＋行銷＋管理；由 FY2026E 線性）：低",
-  "value": 0.034730834929932,
+  "value": 0.0341080179028486,
   "source": "Sens!E32"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：營業費用占營收 FY2032（研發＋行銷＋管理；由 FY2026E 線性）：高",
-  "value": 338.982942021864,
+  "value": 345.085750067277,
   "source": "Sens!D33"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用占營收 FY2032（研發＋行銷＋管理；由 FY2026E 線性）：高",
-  "value": -0.0694616698598658,
+  "value": -0.0682160358056982,
   "source": "Sens!E33"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（FY2027 起）：低",
-  "value": 364.654916517393,
+  "value": 370.716961961794,
   "source": "Sens!D34"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（FY2027 起）：低",
-  "value": 0.0010101837855867,
+  "value": 0.00099213121227093,
   "source": "Sens!E34"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（FY2027 起）：高",
-  "value": 363.18292955875,
+  "value": 369.24722066249,
   "source": "Sens!D35"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（FY2027 起）：高",
-  "value": -0.00303055135675978,
+  "value": -0.00297639363680968,
   "source": "Sens!E35"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：現金與短期投資收益率（EPS 用）：低",
-  "value": 364.286919777732,
+  "value": 370.349526636968,
   "source": "Sens!D36"
  },
  {
@@ -1130,7 +1130,7 @@
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：現金與短期投資收益率（EPS 用）：高",
-  "value": 364.286919777732,
+  "value": 370.349526636968,
   "source": "Sens!D37"
  },
  {
@@ -1144,259 +1144,259 @@
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 372.152268722611,
+  "value": 378.202745695557,
   "source": "Sens!D38"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.0215910825172581,
+  "value": 0.0212048848283997,
   "source": "Sens!E38"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 356.420405130308,
+  "value": 362.495173292728,
   "source": "Sens!D39"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0215942824744406,
+  "value": -0.0212079475720215,
   "source": "Sens!E39"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（負＝流入）：低",
-  "value": 366.777179201408,
+  "value": 372.835991177598,
   "source": "Sens!D40"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（負＝流入）：低",
-  "value": 0.00683598363947624,
+  "value": 0.00671383210128296,
   "source": "Sens!E40"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（負＝流入）：高",
-  "value": 361.440909007818,
+  "value": 367.507852876247,
   "source": "Sens!D41"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（負＝流入）：高",
-  "value": -0.00781255273082748,
+  "value": -0.00767295097289622,
   "source": "Sens!E41"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：無風險利率（德國 10 年期公債，2026-12-18；歐元現金流以歐元 rf 折現）：低",
-  "value": 372.322087066351,
+  "value": 378.359709213209,
   "source": "Sens!D42"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（德國 10 年期公債，2026-12-18；歐元現金流以歐元 rf 折現）：低",
-  "value": 0.0220572489770463,
+  "value": 0.0216287101781369,
   "source": "Sens!E42"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：無風險利率（德國 10 年期公債，2026-12-18；歐元現金流以歐元 rf 折現）：高",
-  "value": 357.073097273006,
+  "value": 363.158320650159,
   "source": "Sens!D43"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（德國 10 年期公債，2026-12-18；歐元現金流以歐元 rf 折現）：高",
-  "value": -0.0198025844823847,
+  "value": -0.0194173489355041,
   "source": "Sens!E43"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
-  "value": 391.354411948513,
+  "value": 397.336027805716,
   "source": "Sens!D44"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
-  "value": 0.0743026738025507,
+  "value": 0.0728676540072954,
   "source": "Sens!E44"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
-  "value": 344.725246546452,
+  "value": 350.848366373007,
   "source": "Sens!D45"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
-  "value": -0.0536985331321138,
+  "value": -0.0526560960966924,
   "source": "Sens!E45"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 387.334779246598,
+  "value": 393.328275331771,
   "source": "Sens!D46"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0632684244686257,
+  "value": 0.0620461133121091,
   "source": "Sens!E46"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 346.914890668318,
+  "value": 353.0311222558,
   "source": "Sens!D47"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.047687765237395,
+  "value": -0.0467623235229458,
   "source": "Sens!E47"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：負債（租賃）成本相對無風險利率的利差：低",
-  "value": 364.312229422154,
+  "value": 370.374153253106,
   "source": "Sens!D48"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：負債（租賃）成本相對無風險利率的利差：低",
-  "value": 6.94772253617693e-05,
+  "value": 6.64956058182842e-05,
   "source": "Sens!E48"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：負債（租賃）成本相對無風險利率的利差：高",
-  "value": 364.236324135662,
+  "value": 370.300295828049,
   "source": "Sens!D49"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：負債（租賃）成本相對無風險利率的利差：高",
-  "value": -0.000138889538227382,
+  "value": -0.000132930665163289,
   "source": "Sens!E49"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：永續成長率（名目）：低",
-  "value": 363.34183381187,
+  "value": 369.405961402005,
   "source": "Sens!D50"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（名目）：低",
-  "value": -0.00259434504658818,
+  "value": -0.00254776951797664,
   "source": "Sens!E50"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：永續成長率（名目）：高",
-  "value": 365.232005743594,
+  "value": 371.293091871931,
   "source": "Sens!D51"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（名目）：高",
-  "value": 0.00259434504658684,
+  "value": 0.00254776951797786,
   "source": "Sens!E51"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：相對倍數讀法（1＝前瞻成長比，基準；0＝近四季成長比，資料庫 geo_base）：低",
-  "value": 337.880236817057,
+  "value": 343.020569439453,
   "source": "Sens!D52"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數讀法（1＝前瞻成長比，基準；0＝近四季成長比，資料庫 geo_base）：低",
-  "value": -0.0724886937384058,
+  "value": -0.073792337324367,
   "source": "Sens!E52"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整：相對倍數（成長比用模型 FY2027E 年增 ÷ 同業共識 FY2027 年增；限",
-  "value": 312.416688207524,
+  "value": 316.667686304412,
   "source": "Sens!D53"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整：相對倍數（成長比用模型 FY2027E 年增 ÷ 同業共識 FY2027 年增；限",
-  "value": -0.142388399786236,
+  "value": -0.144949126356457,
   "source": "Sens!E53"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整：相對倍數（成長比用模型 FY2027E 年增 ÷ 同業共識 FY2027 年增；限",
-  "value": 517.387829303084,
+  "value": 528.797606221588,
   "source": "Sens!D54"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整：相對倍數（成長比用模型 FY2027E 年增 ÷ 同業共識 FY2027 年增；限",
-  "value": 0.42027561576673,
+  "value": 0.427833892548586,
   "source": "Sens!E54"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：高",
-  "value": 379.369556932002,
+  "label": "敏感度：同業 P/S＝2026-12-23 現價中位（低案：資料庫最近一季中位）：高",
+  "value": 378.903822441503,
   "source": "Sens!D55"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：高",
-  "value": 0.0414031806672399,
+  "label": "敏感度相對基準：同業 P/S＝2026-12-23 現價中位（低案：資料庫最近一季中位）：高",
+  "value": 0.0230978985776333,
   "source": "Sens!E55"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
-  "value": 364.286919777732,
+  "value": 370.349526636968,
   "source": "Sens!D56"
  },
  {
@@ -1410,406 +1410,406 @@
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
-  "value": 363.991672537919,
+  "value": 372.708128146511,
   "source": "Sens!D57"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
-  "value": -0.000810479937060071,
+  "value": 0.00636858248736272,
   "source": "Sens!E57"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
-  "value": 364.582167017545,
+  "value": 367.990925127424,
   "source": "Sens!D58"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
-  "value": 0.000810479937058739,
+  "value": -0.00636858248736405,
   "source": "Sens!E58"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：高",
-  "value": 375.331221541354,
+  "value": 381.779559353456,
   "source": "Sens!D59"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：高",
-  "value": 0.0303175907890418,
+  "value": 0.0308628252350718,
   "source": "Sens!E59"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：低",
-  "value": 307.703319586665,
+  "value": 311.789699565699,
   "source": "Sens!D60"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：低",
-  "value": -0.155327015929069,
+  "value": -0.158120431806766,
   "source": "Sens!E60"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：高",
-  "value": 542.410955109825,
+  "value": 554.694684439963,
   "source": "Sens!D61"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：高",
-  "value": 0.488966322043004,
+  "value": 0.49775993904185,
   "source": "Sens!E61"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝現行本公司÷同業中位（市場現在給的相對倍數；診斷案）：高",
-  "value": 515.706491145922,
+  "value": 542.701209269092,
   "source": "Sens!D62"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝現行本公司÷同業中位（市場現在給的相對倍數；診斷案）：高",
-  "value": 0.415660192961574,
+  "value": 0.465375733559586,
   "source": "Sens!E62"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 廣告 ARPU 年增 FY2027（低＝C 值、高＝A 值）：低",
-  "value": 360.498502468404,
+  "value": 366.450895325886,
   "source": "Sens!D63"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 廣告 ARPU 年增 FY2027（低＝C 值、高＝A 值）：低",
-  "value": -0.0103995425134663,
+  "value": -0.0105268969734728,
   "source": "Sens!E63"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 廣告 ARPU 年增 FY2027（低＝C 值、高＝A 值）：高",
-  "value": 368.10651592072,
+  "value": 374.278274477821,
   "source": "Sens!D64"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 廣告 ARPU 年增 FY2027（低＝C 值、高＝A 值）：高",
-  "value": 0.0104851311853806,
+  "value": 0.0106082161803447,
   "source": "Sens!E64"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 廣告 ARPU 年增 FY2032（低＝C 值、高＝A 值）：低",
-  "value": 363.973691298021,
+  "value": 370.036797041761,
   "source": "Sens!D65"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 廣告 ARPU 年增 FY2032（低＝C 值、高＝A 值）：低",
-  "value": -0.000859840040104531,
+  "value": -0.000844417429250011,
   "source": "Sens!E65"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 廣告 ARPU 年增 FY2032（低＝C 值、高＝A 值）：高",
-  "value": 364.613457721448,
+  "value": 370.675544442092,
   "source": "Sens!D66"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 廣告 ARPU 年增 FY2032（低＝C 值、高＝A 值）：高",
-  "value": 0.000896375702742702,
+  "value": 0.000880297615295289,
   "source": "Sens!E66"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 訂閱數年增侵蝕（低＝C 值 1.5 個百分點、高＝A 值 0）：低",
-  "value": 357.573670404312,
+  "value": 363.509566375803,
   "source": "Sens!D67"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 訂閱數年增侵蝕（低＝C 值 1.5 個百分點、高＝A 值 0）：低",
-  "value": -0.0184284667083745,
+  "value": -0.0184689321011866,
   "source": "Sens!E67"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 訂閱數年增侵蝕（低＝C 值 1.5 個百分點、高＝A 值 0）：高",
-  "value": 367.673786147587,
+  "value": 373.799164595617,
   "source": "Sens!D68"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 訂閱數年增侵蝕（低＝C 值 1.5 個百分點、高＝A 值 0）：高",
-  "value": 0.00929724946457378,
+  "value": 0.00931454669315857,
   "source": "Sens!E68"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B ARPU 年增侵蝕（低＝C 值、高＝A 值）：低",
-  "value": 353.622405547278,
+  "value": 359.429660751375,
   "source": "Sens!D69"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B ARPU 年增侵蝕（低＝C 值、高＝A 值）：低",
-  "value": -0.0292750402264269,
+  "value": -0.0294852972670243,
   "source": "Sens!E69"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B ARPU 年增侵蝕（低＝C 值、高＝A 值）：高",
-  "value": 369.61303046622,
+  "value": 375.801216510529,
   "source": "Sens!D70"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B ARPU 年增侵蝕（低＝C 值、高＝A 值）：高",
-  "value": 0.0146206476250572,
+  "value": 0.0147203910939657,
   "source": "Sens!E70"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 版稅占比每年下降（低＝C 值 0、高＝A 值 0.6 個百分點）：低",
-  "value": 358.537885791826,
+  "value": 364.60962658685,
   "source": "Sens!D71"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 版稅占比每年下降（低＝C 值 0、高＝A 值 0.6 個百分點）：低",
-  "value": -0.0157816096976909,
+  "value": -0.0154986023669047,
   "source": "Sens!E71"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境 B 版稅占比每年下降（低＝C 值 0、高＝A 值 0.6 個百分點）：高",
-  "value": 370.035953763638,
+  "value": 376.089426687086,
   "source": "Sens!D72"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B 版稅占比每年下降（低＝C 值 0、高＝A 值 0.6 個百分點）：高",
-  "value": 0.0157816096976897,
+  "value": 0.0154986023669061,
   "source": "Sens!E72"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境權重改為 A／B／C＝0／50／50：低",
-  "value": 351.49146274462,
+  "value": 357.516036293141,
   "source": "Sens!D73"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境權重改為 A／B／C＝0／50／50：低",
-  "value": -0.0351246677781331,
+  "value": -0.0346523740974204,
   "source": "Sens!E73"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：情境權重改為 A／B／C＝50／50／0：高",
-  "value": 377.082376810845,
+  "value": 383.183016980795,
   "source": "Sens!D74"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：情境權重改為 A／B／C＝50／50／0：高",
-  "value": 0.0351246677781345,
+  "value": 0.0346523740974216,
   "source": "Sens!E74"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：成長組合案：訂閱數與 ARPU 年增 FY2027、FY2032 全取高值：高",
-  "value": 392.646763530119,
+  "value": 399.047563174282,
   "source": "Sens!D75"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：成長組合案：訂閱數與 ARPU 年增 FY2027、FY2032 全取高值：高",
-  "value": 0.0778502938554324,
+  "value": 0.0774890595862574,
   "source": "Sens!E75"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：成長組合案：訂閱數與 ARPU 年增 FY2027、FY2032 全取低值：低",
-  "value": 279.04470729844,
+  "value": 283.41977323894,
   "source": "Sens!D76"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：成長組合案：訂閱數與 ARPU 年增 FY2027、FY2032 全取低值：低",
-  "value": -0.233997455992387,
+  "value": -0.234723543965104,
   "source": "Sens!E76"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：利潤率組合案：營業費用率 FY2032 13%、其他營收成本率 FY2032 較 FY2026E 降",
-  "value": 391.828926975112,
+  "value": 397.847752425781,
   "source": "Sens!D77"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：利潤率組合案：營業費用率 FY2032 13%、其他營收成本率 FY2032 較 FY2026E 降",
-  "value": 0.0756052597611365,
+  "value": 0.074249388242821,
   "source": "Sens!E77"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：多頭全組合：成長與利潤率全取高值、β 取低值（檢查現價需要多少條件同時成立）：高",
-  "value": 461.461769032654,
+  "value": 467.704400652311,
   "source": "Sens!D78"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：多頭全組合：成長與利潤率全取高值、β 取低值（檢查現價需要多少條件同時成立）：高",
-  "value": 0.266753605411395,
+  "value": 0.262872953826601,
   "source": "Sens!E78"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：公司 2030 目標達成：成長與營業費用率全取高值：高",
-  "value": 406.950236308633,
+  "value": 413.328300103694,
   "source": "Sens!D79"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：公司 2030 目標達成：成長與營業費用率全取高值：高",
-  "value": 0.117114599000512,
+  "value": 0.116049219387435,
   "source": "Sens!E79"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：公司 2030 目標達成，且相對倍數取獲利期窗口：高",
-  "value": 461.137033661748,
+  "value": 469.414875232084,
   "source": "Sens!D80"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：公司 2030 目標達成，且相對倍數取獲利期窗口：高",
-  "value": 0.265862177931363,
+  "value": 0.267491495114625,
   "source": "Sens!E80"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：侵蝕組合案：情境 B 的訂閱數與 ARPU 侵蝕改用情境 C 值（erm_B＝era_B＝0.015",
-  "value": 347.014239902177,
+  "value": 352.692875293686,
   "source": "Sens!D81"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：侵蝕組合案：情境 B 的訂閱數與 ARPU 侵蝕改用情境 C 值（erm_B＝era_B＝0.015",
-  "value": -0.0474150427528226,
+  "value": -0.0476756417204486,
   "source": "Sens!E81"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：版稅組合案：情境 B 版稅占比每年降 0.6 個百分點（A 值）且其他營收成本率取低值（drr_B＝",
-  "value": 379.176938097178,
+  "value": 385.215864140935,
   "source": "Sens!D82"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：版稅組合案：情境 B 版稅占比每年降 0.6 個百分點（A 值）且其他營收成本率取低值（drr_B＝",
-  "value": 0.0408744248312041,
+  "value": 0.0401413703399705,
   "source": "Sens!E82"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：美國 rf 版本：rf 改用美國 10 年期 4.98%（2026-12-18；初版基準）：低",
-  "value": 341.389445873592,
+  "value": 347.52467024315,
   "source": "Sens!D83"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：美國 rf 版本：rf 改用美國 10 年期 4.98%（2026-12-18；初版基準）：低",
-  "value": -0.0628556027158784,
+  "value": -0.0616305807140713,
   "source": "Sens!E83"
  },
  {
   "page": "Spotify",
   "fig": "圖1",
   "label": "敏感度：相對倍數只取獲利期窗口（2024-03 以後 11 季）：高",
-  "value": 425.724324235965,
+  "value": 433.932680919004,
   "source": "Sens!D84"
  },
  {
   "page": "Spotify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只取獲利期窗口（2024-03 以後 11 季）：高",
-  "value": 0.168651140413492,
+  "value": 0.171684178617469,
   "source": "Sens!E84"
  },
  {
   "page": "Spotify",
   "fig": "命題",
   "label": "歐元兌美元匯率",
-  "value": 1.073065,
+  "value": 1.070297,
   "source": "In!E11"
  },
  {
   "page": "Spotify",
   "fig": "命題",
   "label": "最新收盤 ÷（FY2027 每股盈餘 × 歐元兌美元匯率）（基準）",
-  "value": 42.008186409689,
+  "value": 43.106456770118044,
   "source": "本頁計算：最新收盤 ÷（PL 該列 FY2027 × 歐元兌美元匯率）"
  },
  {
@@ -1844,14 +1844,14 @@
   "page": "Spotify",
   "fig": "命題",
   "label": "WACC（Val!B30）",
-  "value": 0.0969573002701049,
+  "value": 0.0969637143475462,
   "source": "Val!B30"
  },
  {
   "page": "Spotify",
   "fig": "命題",
   "label": "現價隱含 FY2028（RevDCF!B9）",
-  "value": 0.413565987240586,
+  "value": 0.425942405140612,
   "source": "RevDCF!B9"
  },
  {
@@ -1879,7 +1879,7 @@
   "page": "Spotify",
   "fig": "命題",
   "label": "敏感度 tgt2030 高",
-  "value": 406.950236308633,
+  "value": 413.328300103694,
   "source": "Sens!D79"
  },
  {
@@ -1893,28 +1893,28 @@
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：現價（美元）",
-  "value": 598.789978,
+  "value": 612.73999,
   "source": "RevDCF!B4"
  },
  {
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：現價隱含股權價值（百萬美元）",
-  "value": 125122.670881217,
+  "value": 128062.707292429,
   "source": "RevDCF!B5"
  },
  {
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：現價隱含企業價值 EV（百萬歐元；扣現金、短期投資與長期投資，加租賃負債）",
-  "value": 106101.067737013,
+  "value": 109149.561475393,
   "source": "RevDCF!B6"
  },
  {
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：現價隱含 FY2028–FY2032 EBIT 利益率",
-  "value": 0.413565987240586,
+  "value": 0.425942405140612,
   "source": "RevDCF!B9"
  },
  {
@@ -1928,21 +1928,21 @@
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：Comparable：現價 ÷ 模型每股價值",
-  "value": 1.6445085346115,
+  "value": 1.62599863592868,
   "source": "RevDCF!B11"
  },
  {
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：Comparable 主腿：現價隱含 P/S（現價市值 ÷（目標時點 TTM 營收 x EURUSD",
-  "value": 5.16928606106095,
+  "value": 5.29444577512089,
   "source": "RevDCF!B12"
  },
  {
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：Comparable 主腿：模型 P/S（同業中位 x 相對倍數）",
-  "value": 3.14336225824583,
+  "value": 3.25611944446496,
   "source": "RevDCF!B13"
  },
  {
@@ -1956,7 +1956,7 @@
   "page": "Spotify",
   "fig": "表4",
   "label": "RevDCF：模型 WACC",
-  "value": 0.0969573002701049,
+  "value": 0.0969637143475462,
   "source": "RevDCF!B15"
  },
  {
@@ -2243,35 +2243,35 @@
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS（淨利 ÷ 評價日股數，歐元／股；不預測買回） FY2026",
-  "value": 11.5185799042992,
+  "value": 11.5163265023059,
   "source": "PL!F75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS（淨利 ÷ 評價日股數，歐元／股；不預測買回） FY2027",
-  "value": 13.2835624142417,
+  "value": 13.2809637253173,
   "source": "PL!G75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS（淨利 ÷ 評價日股數，歐元／股；不預測買回） FY2028",
-  "value": 15.8322748095977,
+  "value": 15.8291775111538,
   "source": "PL!H75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS（淨利 ÷ 評價日股數，歐元／股；不預測買回） FY2029",
-  "value": 18.634422750664,
+  "value": 18.6307772626161,
   "source": "PL!I75"
  },
  {
   "page": "Spotify",
   "fig": "表5",
   "label": "EPS（淨利 ÷ 評價日股數，歐元／股；不預測買回） FY2030",
-  "value": 21.6553057352986,
+  "value": 21.6510692660885,
   "source": "PL!J75"
  },
  {
@@ -2537,7 +2537,7 @@
   "page": "Spotify",
   "fig": "表8",
   "label": "EPS（歐元／股） 模型",
-  "value": 13.2835624142417,
+  "value": 13.2809637253173,
   "source": "Recon!C12"
  },
  {
@@ -2628,7 +2628,7 @@
   "page": "Spotify",
   "fig": "命題",
   "label": "敏感度 tgt2030 高",
-  "value": 406.950236308633,
+  "value": 413.328300103694,
   "source": "Sens!D79"
  },
  {
@@ -2642,21 +2642,21 @@
   "page": "Spotify",
   "fig": "重點觀察",
   "label": "敏感度 rel_adj,prof 高",
-  "value": 425.724324235965,
+  "value": 433.932680919004,
   "source": "Sens!D84"
  },
  {
   "page": "Spotify",
   "fig": "重點觀察",
   "label": "敏感度 tgt2030 高",
-  "value": 406.950236308633,
+  "value": 413.328300103694,
   "source": "Sens!D79"
  },
  {
   "page": "Spotify",
   "fig": "重點觀察",
   "label": "敏感度 tgt2030,prof 高",
-  "value": 461.137033661748,
+  "value": 469.414875232084,
   "source": "Sens!D80"
  },
  {
@@ -2684,28 +2684,28 @@
   "page": "Spotify",
   "fig": "為什麼",
   "label": "現價隱含 FY2028（RevDCF!B9）",
-  "value": 0.413565987240586,
+  "value": 0.425942405140612,
   "source": "RevDCF!B9"
  },
  {
   "page": "Spotify",
   "fig": "風險",
   "label": "敏感度 rel_adj,now 高",
-  "value": 515.706491145922,
+  "value": 542.701209269092,
   "source": "Sens!D62"
  },
  {
   "page": "Spotify",
   "fig": "風險",
   "label": "敏感度 all_bull 高",
-  "value": 461.461769032654,
+  "value": 467.704400652311,
   "source": "Sens!D78"
  },
  {
   "page": "Spotify",
   "fig": "風險",
   "label": "敏感度 rf_us 低",
-  "value": 341.389445873592,
+  "value": 347.52467024315,
   "source": "Sens!D83"
  }
 ]

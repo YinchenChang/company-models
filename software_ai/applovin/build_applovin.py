@@ -212,7 +212,7 @@ S("E. 估值（同業 P/S 主腿；前瞻本益比只作對照；權重）",
   E("rm_psgh", "相對倍數 PSG 歷史中位（未乘成長比）", "x", None, REL["psg_stats"]["median"], None, "Derived", "software_ai/data/relmult_hist/out/applovin.json psg_stats.median"),
   E("rm_min", "本公司近 20 季相對 P/S 最低值（相對倍數下限）", "x", None, REL["ps_stats"]["min"], None, "Derived", "software_ai/data/relmult_hist/out/applovin.json ps_stats.min", "相對倍數不得低於自己近 20 季走過的最低值"),
   E("rm_max", "本公司近 20 季相對 P/S 最高值（相對倍數上限）", "x", None, REL["ps_stats"]["max"], None, "Derived", "software_ai/data/relmult_hist/out/applovin.json ps_stats.max", "相對倍數不得高於自己近 20 季走過的最高值"),
-  E("pg_peer", "同業中位營收年增（成長比的分母）", "%", 0.16, REL["growth_ratio"]["peer_median_g"], 0.2776, "Analogy", "relmult_hist/out/applovin.json growth_ratio.peer_median_g（近四季，22.2%）借作未來 12 個月；高案＝Alphabet FY2027E 共識 27.8%（StockAnalysis，頁面 2026-12-16；Meta 22.0%，頁面 2026-12-11）；低案＝同業成長放慢約四分之一的判斷值", "PINS、TTD、RDDT、Unity 的 FY2027 共識本版未取得，所以同業端仍是近四季值；同業若放慢，本公司相對倍數會提高，方向見 Sens"),
+  E("pg_peer", "同業中位營收年增（成長比的分母）", "%", 0.16, REL["growth_ratio"]["peer_median_g"], 0.2776, "Analogy", "relmult_hist/out/applovin.json growth_ratio.peer_median_g（近四季，22.2%）借作未來 12 個月；高案＝Alphabet FY2027E 共識 27.8%（StockAnalysis，頁面 2026-12-16；Meta 22.0%，頁面 2026-12-11）；低案＝同業成長放慢約四分之一的判斷值", "PINS、TTD、RDDT、Unity 的 FY2027 共識本版未取得，所以同業端仍是近四季值，和分子的未來一年不同期間。已知的線索偏高：Meta 22.0%、Alphabet 27.8%、Unity 2026Q3 實績年增 32%（公司新聞稿 2026-11-05），未來一年中位多半不低於 22%（推論），補齊後相對倍數會更低、評等不會更好；以 2026-12-23 收盤計，中位要降到約 19.6% 才由放空回到中立"),
   E("rel_sw", "相對倍數的成長率取法（0＝與 DCF 同一個 FY2027E 年增，基準；1＝近四季年增，資料庫 geo_base）", "0／1", None, 0, 1, "Assumed", "歷史相對倍數規格第 5 節：DCF 與同業比較用同一個自家成長率", "目標時點是 2027-12，屆時市場看的是模型假設的成長，不是 2026 年的 58%；取 1 的結果並列在 Val 頁「另一種算法」"),
   E("pe_rel", "相對倍數調整係數（＝√(PS 讀數 × PSG 歷史中位 × 成長比)，限制在本公司近 20 季相對 P/S 的最低到最高；套到同業中位 P/S）", "x", max(REL["sens"]["low"], REL["ps_stats"]["min"]),
     "=MAX({rm_min},MIN({rm_max},IF({rel_sw}=1," + repr(REL["geo_base"]) + ",SQRT({rm_ps}*{rm_psgh}*{g_app27}/{pg_peer}))))", min(REL["sens"]["high"], REL["ps_stats"]["max"]), "Derived",
@@ -900,14 +900,22 @@ def rcw(r, vals, fmts=None):
         if fmts and j < len(fmts) and fmts[j] and not isinstance(v, str) or (fmts and j < len(fmts) and fmts[j] and isinstance(v, str) and v.startswith("=")): c.number_format = fmts[j]
 RC.cell(r, 1, "1. 賣方共識對照（營收；US$M）").font = BOLD; RCR["s1"] = r; r += 1
 hdr(RC, r, ["項目", "年度", "情境 A", "情境 B", "情境 C", "共識", "B 對共識", "說明"]); r += 1
-cons_rows = [("營收", "FY2026E", "F", 8340.0, "Q3 財報後共識；9M26 實績＋Q4 指引已隱含較高值（另一來源 8,050 疑含過期預估）"), ("營收", "FY2027E", "G", 10189.0, "財報前共識（四季相加 10,490 為推導值）；財報後未取得官方彙總（未找到）"),
+cons_rows = [("營收", "FY2026E", "F", 8340.0, "Q3 財報後共識；9M26 實績＋Q4 指引已隱含較高值（另一來源 8,050 疑含過期預估）"), ("營收", "FY2027E", "G", 10189.0, "財報前共識（四季相加 10,490 為推導值）；財報後的年增預期見下方成長率一列"),
              ("營收", "FY2028E", "H", 12421.0, "財報前共識")]
 for lab, yr, col, cv, note in cons_rows:
     RCR[("cons", col)] = r
     rcw(r, [lab, yr] + [f"=PL!{col}{PLR[X]['rev']}" for X in "ABC"] + [cv, f"=D{r}/F{r}-1", note], [None, None, "#,##0", "#,##0", "#,##0", "#,##0", "+0.0%;-0.0%", None])
     RC.cell(r, 6).font = BLUE; r += 1
+# 財報後的 FY2027 共識（挑戰第一條補入；二手資料，只作對照）
+CN_SRC = "財報後共識（247wallst 2026-12-21 轉述，Interested-party，二手；https://247wallst.com/investing/2026/12/21/applovin-has-lost-27-in-2026-the-bull-case-for-655-rests-on-one-profit-margin-number/）"
+RCR["cons_g27"] = r
+rcw(r, ["FY2027 營收年增：財報後共識", "FY2027E"] + [f"=PL!G{PLR[X]['yoy']}" for X in "ABC"] + [0.26, f"=D{r}-F{r}", CN_SRC + "。差＝情境 B − 共識（百分點）；本模型高於共識，FY2027 AI 提升的上修沒有共識支持"], [None, None] + ["0.0%"] * 4 + ["+0.0%;-0.0%", None])
+RC.cell(r, 6).font = BLUE; r += 1
+RCR["cons_eps27"] = r
+rcw(r, ["FY2027 每股盈餘（US$）：財報後共識", "FY2027E"] + [f"=PL!G{PLR[X]['eps']}" for X in "ABC"] + [20.8357, f"=D{r}/F{r}-1", "同上來源（年增 28%；90 天前為 20.02）；頁面未載 GAAP 或 non-GAAP，本模型為 GAAP 稀釋"], [None, None] + ["0.00"] * 4 + ["+0.0%;-0.0%", None])
+RC.cell(r, 6).font = BLUE; r += 1
 RCR["eps_note"] = r
-RC.cell(r, 1, "EPS：賣方共識為 non-GAAP（排除股票薪酬），本模型為 GAAP 稀釋，口徑不同，不直接比較。FY2026 共識 17.35、FY2027 財報前 19.89（Interested-party）；本模型 FY2026E／FY2027E GAAP EPS 見 PL 頁。"); r += 2
+RC.cell(r, 1, "EPS：賣方共識多為 non-GAAP（排除股票薪酬），本模型為 GAAP 稀釋，口徑不同，不直接比較。FY2026 共識 17.35、FY2027 財報前 19.89（Interested-party）；本模型 FY2026E／FY2027E GAAP EPS 見 PL 頁。"); r += 2
 RC.cell(r, 1, "2. 公司指引對照（2026Q4；US$M；指引為 Interested-party，不用於校準）").font = BOLD; RCR["s2"] = r; r += 1
 hdr(RC, r, ["項目", "本模型（情境 B）", "指引低", "指引高", "情境 A", "說明"]); r += 1
 RCR["g_rev"] = r
@@ -955,6 +963,13 @@ for key, lab, fmt in (("pe_rel", "相對倍數調整係數", "0.000"), ("beta", 
     else:
         RC.cell(r, 5, "尚未重跑（KREQ＝1）")
     r += 1
+if KREQ.get("u0_B", {}).get("req", {}).get("solved"):
+    RCR["g27_req"] = r   # 營收與（1＋AI 提升）成正比，所以可直接換算
+    RC.cell(r, 1, "現價要求的情境 B FY2027 營收年增（由 u0_B 反解值換算；FY2028 起的 AI 提升逐年衰減，也同步高於模型）")
+    RC.cell(r, 2, "=g_app27").number_format = "0.0%"
+    RC.cell(r, 3, f"=(1+g_app27)*(1+C{RCR['kreq']['u0_B']})/(1+u0_B)-1").number_format = "0.0%"
+    RC.cell(r, 4, f"=(1+g_app27)*(1+D{RCR['kreq']['u0_B']})/(1+u0_B)-1").number_format = "0.0%"
+    RC.cell(r, 5, "換算（Derived）"); r += 1
 RCR["kreq_chk"] = r
 RC.cell(r, 1, "反解快照檢查：反解時的基準加權目標價 − 目前加權目標價（應約為 0；不為 0＝反解已過期）")
 if KREQ.get("base_tp") is not None:
@@ -1016,7 +1031,7 @@ RC.cell(r, 1, fx("PS 與 PSG 讀數差異大的原因：本公司 TTM 營收年�
 r += 2
 RC.cell(r, 1, "9. 未找到清單").font = BOLD; RCR["s7"] = r; r += 1
 NF = ["電商（e-commerce）廣告營收：未找到（公司未分項揭露）", "廣告主數量：未找到", "AI 歸因營收：未找到（公司不揭露 AI 帶來的營收）", "產品線營收（AXON 廣告、MAX 變現、Adjust 等）：未找到（單一應報導分部）",
-      "安裝量與單次安裝淨收入的絕對值：未找到（只揭露年增率）", "每任務 token 與代理任務量：未找到（G2-1 無揭露可校準，採快照倍數，標 Assumed）", "FY2027 財報後官方共識彙總：未找到（僅取得財報前與資料商相加值）",
+      "安裝量與單次安裝淨收入的絕對值：未找到（只揭露年增率）", "每任務 token 與代理任務量：未找到（G2-1 無揭露可校準，採快照倍數，標 Assumed）", "FY2027 財報後共識的營收金額與分析師人數：未找到（只取得二手轉述的年增 26%、每股盈餘 20.84 美元）",
       "SEC 調查現況的主要文件確認：未找到（僅管理層口頭說已結束；10-Q 載證券集體訴訟，損失未估）", "2026-09-30 融資租賃負債：未找到（季報未單列，採 2025-12-31 的 122.653 百萬美元，10-K 附註 8）", "RSU 沒收率與 2026-09-30 未歸屬 RSU：未找到（取 2025-12-31）",
       "2025Q4 單季資料中心成本與股票薪酬：未找到", "法定申報封面流通股數（10-Q）：A 類 301,258＋B 類 30,064＝331,322 千股，與採用值相同"]
 for t in NF: RC.cell(r, 1, t); r += 1
@@ -1038,7 +1053,7 @@ for k, lab, a_, b_, c_, fmt in (("tp", "加權目標價（美元）", 350.62, 60
 VC["rate"] = r; RC.cell(r, 1, "投資建議"); RC.cell(r, 2, "中立").font = BLUE; RC.cell(r, 3, "買進").font = BLUE; RC.cell(r, 4, f"=Val!B{VR['rec']}"); RC.cell(r, 6, "中立").font = BLUE; RC.cell(r, 7, "中立").font = BLUE; r += 1
 RC.cell(VC["tp"], 5, "舊版數值為各版成品之輸出（Derived；v0.1：本益比 × 相對倍數 1.00；v0.2：相對值 geo_base 套到本益比；v0.2.1：P/S 主腿）")
 RCR["ver_txt"] = r
-RC.cell(r, 1, fx("版次對照：v0.4 加權目標價 ", T(f"D{VC['tp']}", "0.00"), " 美元（", ("f", f"D{VC['rate']}"), "；v0.3.1 為 368.38 美元、DCF 264.94、Comparable 471.81、放空，同一收盤；v0.3 為 368.09 美元、DCF 264.36，同一收盤）；v0.2.3 與 v0.2.2 數字相同，為 ", T(f"G{VC['tp']}", "0.00"), " 美元（中立），v0.2.1 為 ", T(f"F{VC['tp']}", "0.00"), " 美元（中立），v0.2 為 ", T(f"C{VC['tp']}", "0.00"), " 美元（", ("f", f"C{VC['rate']}"), "），v0.1 為 ", T(f"B{VC['tp']}", "0.00"),
+RC.cell(r, 1, fx("版次對照：v0.4 加權目標價 ", T(f"D{VC['tp']}", "0.00"), " 美元（", ("f", f"D{VC['rate']}"), "；v0.3.1 為 368.38 美元、DCF 264.94、Comparable 471.81、放空；v0.3 為 368.09 美元、DCF 264.36；兩版現價皆為 491.71 美元）；v0.2.3 與 v0.2.2 數字相同，為 ", T(f"G{VC['tp']}", "0.00"), " 美元（中立），v0.2.1 為 ", T(f"F{VC['tp']}", "0.00"), " 美元（中立），v0.2 為 ", T(f"C{VC['tp']}", "0.00"), " 美元（", ("f", f"C{VC['rate']}"), "），v0.1 為 ", T(f"B{VC['tp']}", "0.00"),
                  " 美元（", ("f", f"B{VC['rate']}"), "）；Comparable 依序（v0.1、v0.2、v0.2.1、v0.2.2／v0.2.3、v0.4）為 ", T(f"B{VC['cmp']}", "0.00"), "、", T(f"C{VC['cmp']}", "0.00"), "、", T(f"F{VC['cmp']}", "0.00"), "、", T(f"G{VC['cmp']}", "0.00"), "、", T(f"D{VC['cmp']}", "0.00"), " 美元；DCF 為 ", T(f"D{VC['dcf']}", "0.00"), " 美元（v0.2 至 v0.2.3 為 ", T(f"C{VC['dcf']}", "0.00"),
                  "）。v0.3 與 v0.2.3 的差來自市場輸入換到 2026-12-02（現價、rf、同業 P/S、目標時點起算日）；終值折現慣例實測與共用工具相同、未修改；截至 2026-12-02 無新季度實績。"))
 r += 1
@@ -1111,7 +1126,7 @@ SE.column_dimensions["A"].width = 56; SE.column_dimensions["B"].width = 36; SE.c
 SO["A1"] = "Sources — 來源與版本。逐筆數字的來源見 In 頁（來源欄）、Hist 頁與 data/facts_applovin.csv。"
 hdr(SO, 3, ["類別", "內容", "網址或路徑"])
 SRCL = [("財報", "AppLovin 2026Q3 財報新聞稿（8-K 附件 99.1，2026-11-04）、10-Q（2026-09-30 止季度）、10-K FY2025", "https://www.sec.gov/ （EDGAR；逐件網址見事實總帳）"),
-        ("事實總帳", "228 筆事實（指標、數值、單位、期間、口徑、出處、擷取日、標記、來源誘因）", "software_ai/applovin/data/facts_applovin.csv"),
+        ("事實總帳", "230 筆事實（指標、數值、單位、期間、口徑、出處、擷取日、標記、來源誘因）", "software_ai/applovin/data/facts_applovin.csv"),
         ("Tokenomics 快照", "Tokenomics v22.0（commit 79f6b30），45 個名稱，只讀；推論價格取 IF_PriceRef", "software_ai/applovin/data/tokenomics_snapshot.json"),
         ("市場資料", "現價、β、共識目標價、同業預估本益比：StockAnalysis、Yahoo Finance（皆 Interested-party 或第三方，日期見 In 頁）", "https://stockanalysis.com/stocks/app/"),
         ("研究包", "公司概述、分部、AI 揭露、正反論點與未找到清單", "software_ai/applovin/data/research_applovin.md")]

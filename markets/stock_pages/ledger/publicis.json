@@ -2,36 +2,36 @@
  {
   "page": "Publicis",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 101.699997,
+  "label": "最新收盤（2026-12-23）",
+  "value": 104.849998,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Publicis",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Val!B10"
  },
  {
   "page": "Publicis",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 123.712864669428,
+  "value": 123.627963163753,
   "source": "Val!B8"
  },
  {
   "page": "Publicis",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 95.0738820148262,
+  "value": 97.4773623272481,
   "source": "Val!B9"
  },
  {
   "page": "Publicis",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 101.699997,
+  "value": 104.849998,
   "source": "In!E5"
  },
  {
@@ -59,70 +59,70 @@
   "page": "Publicis",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 122.835935978097,
+  "value": 123.985328680725,
   "source": "Val!C79"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 111.458037795184,
+  "value": 112.615222278913,
   "source": "Val!D79"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 91.8214818000436,
+  "value": 92.9948777434504,
   "source": "Val!E79"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 150.416094222519,
+  "value": 150.304340788548,
   "source": "Val!C46"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 127.842193575542,
+  "value": 127.753082230578,
   "source": "Val!D46"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 88.7509773041103,
+  "value": 88.7013474053074,
   "source": "Val!E46"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "同業比較 樂觀（A）",
-  "value": 95.2557777336754,
+  "value": 97.6663165729026,
   "source": "Val!C53"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "同業比較 基準（B）",
-  "value": 95.0738820148262,
+  "value": 97.4773623272481,
   "source": "Val!D53"
  },
  {
   "page": "Publicis",
   "fig": "表2",
   "label": "同業比較 保守（C）",
-  "value": 94.891986295977,
+  "value": 97.2884080815935,
   "source": "Val!E53"
  },
  {
   "page": "Publicis",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.07564775387483058,
+  "value": 0.05438879212473613,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -521,1302 +521,1302 @@
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：無風險利率（法國 10 年期公債）",
-  "value": 113.585240470523,
+  "value": 114.733001962803,
   "source": "Sens!D10"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（法國 10 年期公債）",
-  "value": 0.0383192052711079,
+  "value": 0.0378131029455691,
   "source": "Sens!E10"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：無風險利率（法國 10 年期公債）",
-  "value": 105.980215240147,
+  "value": 107.148550493267,
   "source": "Sens!D11"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（法國 10 年期公債）",
-  "value": -0.0312007756750078,
+  "value": -0.030791770796784,
   "source": "Sens!E11"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Beta（Blume 調整後用；單一來源）",
-  "value": 112.774036713067,
+  "value": 113.934220883428,
   "source": "Sens!D12"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（Blume 調整後用；單一來源）",
-  "value": 0.0309037308902333,
+  "value": 0.0305877583944942,
   "source": "Sens!E12"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Beta（Blume 調整後用；單一來源）",
-  "value": 102.159914591397,
+  "value": 103.319693514058,
   "source": "Sens!D13"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（Blume 調整後用；單一來源）",
-  "value": -0.0661233722824096,
+  "value": -0.0654255542274307,
   "source": "Sens!E13"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 115.060608143499,
+  "value": 116.221798648383,
   "source": "Sens!D14"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0518060155586177,
+  "value": 0.0512799580045675,
   "source": "Sens!E14"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 104.628405823957,
+  "value": 105.787646284986,
   "source": "Sens!D15"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0435581002083891,
+  "value": -0.0431017792080142,
   "source": "Sens!E15"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 109.680441943326,
+  "value": 110.831098271296,
   "source": "Sens!D16"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": 0.00262418638742501,
+  "value": 0.00251857819504875,
   "source": "Sens!E16"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 108.967478959981,
+  "value": 110.139447861587,
   "source": "Sens!D17"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": -0.00389323748902148,
+  "value": -0.00373771986718097,
   "source": "Sens!E17"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 108.985108006239,
+  "value": 110.144965779537,
   "source": "Sens!D18"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": -0.00373208470874409,
+  "value": -0.00368780774554611,
   "source": "Sens!E18"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 109.801638678015,
+  "value": 110.960359711465,
   "source": "Sens!D19"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": 0.00373208470874253,
+  "value": 0.00368780774555333,
   "source": "Sens!E19"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 100.396525662687,
+  "value": 101.61315623726,
   "source": "Sens!D20"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.0822430774787657,
+  "value": -0.0808619737076793,
   "source": "Sens!E20"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 114.725224101801,
+  "value": 115.855419668515,
   "source": "Sens!D21"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.0487401621942729,
+  "value": 0.0479658905658535,
   "source": "Sens!E21"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 111.057686918568,
+  "value": 112.218910108063,
   "source": "Sens!D22"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": 0.0152140255446349,
+  "value": 0.0150719785591975,
   "source": "Sens!E22"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 108.427643063627,
+  "value": 109.585874350305,
   "source": "Sens!D23"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": -0.00882805099610351,
+  "value": -0.00874504847903312,
   "source": "Sens!E23"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 103.665576811207,
+  "value": 105.3225425782,
   "source": "Sens!D24"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.0523596298013997,
+  "value": -0.0473088574930184,
   "source": "Sens!E24"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 115.121169873047,
+  "value": 115.782782912802,
   "source": "Sens!D25"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.052359629801398,
+  "value": 0.0473088574930254,
   "source": "Sens!E25"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 85.5918935963173,
+  "value": 86.149478443579,
   "source": "Sens!D26"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": -0.217576979469961,
+  "value": -0.220738096178645,
   "source": "Sens!E26"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 123.034308614005,
+  "value": 124.53844266529,
   "source": "Sens!D27"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 0.124696175418377,
+  "value": 0.126507852207826,
   "source": "Sens!E27"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：2026 第四季淨營收相對 2025 第四季的報告成長（有機＋小型併購＋匯率；LiveRamp 另列",
-  "value": 108.785216627787,
+  "value": 109.938963004569,
   "source": "Sens!D28"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 第四季淨營收相對 2025 第四季的報告成長（有機＋小型併購＋匯率；LiveRamp 另列",
-  "value": -0.00555935607212776,
+  "value": -0.00555119818637373,
   "source": "Sens!E28"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：2026 第四季淨營收相對 2025 第四季的報告成長（有機＋小型併購＋匯率；LiveRamp 另列",
-  "value": 110.001530056467,
+  "value": 111.166362486432,
   "source": "Sens!D29"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 第四季淨營收相對 2025 第四季的報告成長（有機＋小型併購＋匯率；LiveRamp 另列",
-  "value": 0.0055593560721261,
+  "value": 0.00555119818637184,
   "source": "Sens!E29"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2026 下半年營業利潤率相對 2025 下半年的變動",
-  "value": 107.917647131197,
+  "value": 109.077878401206,
   "source": "Sens!D30"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 下半年營業利潤率相對 2025 下半年的變動",
-  "value": -0.0134900877982322,
+  "value": -0.0133401069469459,
   "source": "Sens!E30"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2026 下半年營業利潤率相對 2025 下半年的變動",
-  "value": 110.658281522925,
+  "value": 111.816763612039,
   "source": "Sens!D31"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 下半年營業利潤率相對 2025 下半年的變動",
-  "value": 0.0115629323984909,
+  "value": 0.0114343773830978,
   "source": "Sens!E31"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：每人年可計費工時",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D32"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：每人年可計費工時",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E32"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：每人年可計費工時",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D33"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：每人年可計費工時",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E33"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前員工數成長（任務數與所需人力換算用）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D34"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前員工數成長（任務數與所需人力換算用）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E34"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前員工數成長（任務數與所需人力換算用）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D35"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前員工數成長（任務數與所需人力換算用）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E35"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前 Connected Media 淨營收成長（媒體、資料、商務；不含 LiveRamp）",
-  "value": 102.284537378595,
+  "value": 103.419273925133,
   "source": "Sens!D36"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前 Connected Media 淨營收成長（媒體、資料、商務；不含 LiveRamp）",
-  "value": -0.0649841553134964,
+  "value": -0.0645248033219167,
   "source": "Sens!E36"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前 Connected Media 淨營收成長（媒體、資料、商務；不含 LiveRamp）",
-  "value": 117.387549116456,
+  "value": 118.570408854031,
   "source": "Sens!D37"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前 Connected Media 淨營收成長（媒體、資料、商務；不含 LiveRamp）",
-  "value": 0.0730773311956217,
+  "value": 0.072524224287458,
   "source": "Sens!E37"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前 Intelligent Creativity 淨營收成長（創意與製作）",
-  "value": 107.948283769938,
+  "value": 109.100609657705,
   "source": "Sens!D38"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前 Intelligent Creativity 淨營收成長（創意與製作）",
-  "value": -0.0132100284326143,
+  "value": -0.0131344922115385,
   "source": "Sens!E38"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前 Intelligent Creativity 淨營收成長（創意與製作）",
-  "value": 110.95416624861,
+  "value": 112.120292882837,
   "source": "Sens!D39"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前 Intelligent Creativity 淨營收成長（創意與製作）",
-  "value": 0.0142677098145747,
+  "value": 0.014179940115465,
   "source": "Sens!E39"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前 Technology（Publicis Sapient）淨營收成長",
-  "value": 107.946264964623,
+  "value": 109.098251770972,
   "source": "Sens!D40"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前 Technology（Publicis Sapient）淨營收成長",
-  "value": -0.0132284829811242,
+  "value": -0.0131558203883045,
   "source": "Sens!E40"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 前 Technology（Publicis Sapient）淨營收成長",
-  "value": 110.634793319848,
+  "value": 111.799389449778,
   "source": "Sens!D41"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前 Technology（Publicis Sapient）淨營收成長",
-  "value": 0.0113482191817815,
+  "value": 0.0112772200444184,
   "source": "Sens!E41"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Connected Media 的自動化強度（相對創意與科技顧問的工時自動化比例）",
-  "value": 110.74800302159,
+  "value": 111.908823110077,
   "source": "Sens!D42"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Connected Media 的自動化強度（相對創意與科技顧問的工時自動化比例）",
-  "value": 0.0123831054667847,
+  "value": 0.0122670981493982,
   "source": "Sens!E42"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Connected Media 的自動化強度（相對創意與科技顧問的工時自動化比例）",
-  "value": 107.361428822933,
+  "value": 108.518422198636,
   "source": "Sens!D43"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Connected Media 的自動化強度（相對創意與科技顧問的工時自動化比例）",
-  "value": -0.0185746582001746,
+  "value": -0.0184006472240977,
   "source": "Sens!E43"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 自動化工時占比 FY2027（創意與科技顧問；相對 FY2026 基期的增量；情境共同）",
-  "value": 109.921715254426,
+  "value": 111.096407024529,
   "source": "Sens!D44"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 自動化工時占比 FY2027（創意與科技顧問；相對 FY2026 基期的增量；情境共同）",
-  "value": 0.00482974330306574,
+  "value": 0.00491841865699905,
   "source": "Sens!E44"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 自動化工時占比 FY2027（創意與科技顧問；相對 FY2026 基期的增量；情境共同）",
-  "value": 108.600860473679,
+  "value": 109.737046326959,
   "source": "Sens!D45"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 自動化工時占比 FY2027（創意與科技顧問；相對 FY2026 基期的增量；情境共同）",
-  "value": -0.00724461495459605,
+  "value": -0.00737762798548969,
   "source": "Sens!E45"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 新服務營收占 AI 前創意與科技淨營收 FY2027（情境共同）",
-  "value": 109.187238061043,
+  "value": 110.340126527787,
   "source": "Sens!D46"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 新服務營收占 AI 前創意與科技淨營收 FY2027（情境共同）",
-  "value": -0.00188434888500422,
+  "value": -0.00192248845423904,
   "source": "Sens!E46"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 新服務營收占 AI 前創意與科技淨營收 FY2027（情境共同）",
-  "value": 109.805643904296,
+  "value": 110.977735180928,
   "source": "Sens!D47"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 新服務營收占 AI 前創意與科技淨營收 FY2027（情境共同）",
-  "value": 0.00376869777001509,
+  "value": 0.00384497690847962,
   "source": "Sens!E47"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：客戶自製或改用平台 AI 工具流失的創意與科技淨營收占比 FY2027（情境共同）",
-  "value": 109.599508623211,
+  "value": 110.765198963214,
   "source": "Sens!D48"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：客戶自製或改用平台 AI 工具流失的創意與科技淨營收占比 FY2027（情境共同）",
-  "value": 0.00188434888500244,
+  "value": 0.00192248845423704,
   "source": "Sens!E48"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：客戶自製或改用平台 AI 工具流失的創意與科技淨營收占比 FY2027（情境共同）",
-  "value": 108.981102779958,
+  "value": 110.127590310073,
   "source": "Sens!D49"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：客戶自製或改用平台 AI 工具流失的創意與科技淨營收占比 FY2027（情境共同）",
-  "value": -0.00376869777001687,
+  "value": -0.00384497690848162,
   "source": "Sens!E49"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 對 Connected Media 淨營收的淨效果 FY2027（資料與身分帶來的增量 − 平",
-  "value": 107.898167153186,
+  "value": 109.024537872353,
   "source": "Sens!D50"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 對 Connected Media 淨營收的淨效果 FY2027（資料與身分帶來的增量 − 平",
-  "value": -0.0136681605408113,
+  "value": -0.0138225967172356,
   "source": "Sens!E50"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：AI 對 Connected Media 淨營收的淨效果 FY2027（資料與身分帶來的增量 − 平",
-  "value": 110.390177468088,
+  "value": 111.571412660933,
   "source": "Sens!D51"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 對 Connected Media 淨營收的淨效果 FY2027（資料與身分帶來的增量 − 平",
-  "value": 0.0091121070272091,
+  "value": 0.009215064478163,
   "source": "Sens!E51"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Connected Media AI 增量的人事成本強度（相對整體人事成本率）",
-  "value": 110.168101683563,
+  "value": 111.326707555883,
   "source": "Sens!D52"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Connected Media AI 增量的人事成本強度（相對整體人事成本率）",
-  "value": 0.00708204087475162,
+  "value": 0.00700159354971208,
   "source": "Sens!E52"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Connected Media AI 增量的人事成本強度（相對整體人事成本率）",
-  "value": 107.456552488536,
+  "value": 108.617550719545,
   "source": "Sens!D53"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Connected Media AI 增量的人事成本強度（相對整體人事成本率）",
-  "value": -0.017705102186891,
+  "value": -0.0175039838742769,
   "source": "Sens!E53"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：每成功任務推論成本（美元；Sol 層級市場價；Terra 為低、Astra 為高）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D54"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：每成功任務推論成本（美元；Sol 層級市場價；Terra 為低、Astra 為高）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E54"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：每成功任務推論成本（美元；Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D55"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：每成功任務推論成本（美元；Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E55"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：每件推論成本逐年變動（FY2028 起）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D56"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：每件推論成本逐年變動（FY2028 起）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E56"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：自動化工時實際省下的人力成本比例（Publicis 成本端；相對被自動化工時的人力成本全額；讓價給客",
-  "value": 102.278685083449,
+  "value": 103.444826525904,
   "source": "Sens!D57"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：自動化工時實際省下的人力成本比例（Publicis 成本端；相對被自動化工時的人力成本全額；讓價給客",
-  "value": -0.0650376530251695,
+  "value": -0.0642936682218076,
   "source": "Sens!E57"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：自動化工時實際省下的人力成本比例（Publicis 成本端；相對被自動化工時的人力成本全額；讓價給客",
-  "value": 118.879624353697,
+  "value": 120.029777704962,
   "source": "Sens!D58"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：自動化工時實際省下的人力成本比例（Publicis 成本端；相對被自動化工時的人力成本全額；讓價給客",
-  "value": 0.0867168707002179,
+  "value": 0.0857248909624033,
   "source": "Sens!E58"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：美元換歐元匯率（EURUSD；LiveRamp 收購價、營收與推論成本換算）",
-  "value": 109.468084335185,
+  "value": 110.632268563038,
   "source": "Sens!D59"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：美元換歐元匯率（EURUSD；LiveRamp 收購價、營收與推論成本換算）",
-  "value": 0.000682957210070168,
+  "value": 0.000720071462418259,
   "source": "Sens!E59"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：美元換歐元匯率（EURUSD；LiveRamp 收購價、營收與推論成本換算）",
-  "value": 109.376291982603,
+  "value": 110.534462270123,
   "source": "Sens!D60"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：美元換歐元匯率（EURUSD；LiveRamp 收購價、營收與推論成本換算）",
-  "value": -0.000156146199739915,
+  "value": -0.000164631723249542,
   "source": "Sens!E60"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：LiveRamp 營收成長",
-  "value": 108.709995130438,
+  "value": 109.866571424453,
   "source": "Sens!D61"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：LiveRamp 營收成長",
-  "value": -0.00624697996607004,
+  "value": -0.00620601353245598,
   "source": "Sens!E61"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：LiveRamp 營收成長",
-  "value": 109.984270264091,
+  "value": 111.145528024538,
   "source": "Sens!D62"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：LiveRamp 營收成長",
-  "value": 0.00540157876031366,
+  "value": 0.00536274083603216,
   "source": "Sens!E62"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：LiveRamp 營業利益率（併入後，含股票薪酬，不含收購攤銷）",
-  "value": 107.82292700652,
+  "value": 108.983342192512,
   "source": "Sens!D63"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：LiveRamp 營業利益率（併入後，含股票薪酬，不含收購攤銷）",
-  "value": -0.0143559549141566,
+  "value": -0.0141952307073896,
   "source": "Sens!E63"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：LiveRamp 營業利益率（併入後，含股票薪酬，不含收購攤銷）",
-  "value": 111.636868107281,
+  "value": 112.794549249769,
   "source": "Sens!D64"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：LiveRamp 營業利益率（併入後，含股票薪酬，不含收購攤銷）",
-  "value": 0.0205085070202324,
+  "value": 0.0202789010105471,
   "source": "Sens!E64"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：LiveRamp 收購無形資產攤銷（每年）",
-  "value": 109.921698804251,
+  "value": 111.079966912871,
   "source": "Sens!D65"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：LiveRamp 收購無形資產攤銷（每年）",
-  "value": 0.00482959292672658,
+  "value": 0.00476971023831663,
   "source": "Sens!E65"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：LiveRamp 收購無形資產攤銷（每年）",
-  "value": 108.759382787579,
+  "value": 109.919897744656,
   "source": "Sens!D66"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：LiveRamp 收購無形資產攤銷（每年）",
-  "value": -0.00579551151206659,
+  "value": -0.00572365228598137,
   "source": "Sens!E66"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年收購無形資產攤銷（不含 LiveRamp）",
-  "value": 109.819753798976,
+  "value": 110.978226166547,
   "source": "Sens!D67"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年收購無形資產攤銷（不含 LiveRamp）",
-  "value": 0.00389768085417197,
+  "value": 0.00384941810063921,
   "source": "Sens!E67"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年收購無形資產攤銷（不含 LiveRamp）",
-  "value": 108.966992885278,
+  "value": 110.127099324455,
   "source": "Sens!D68"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年收購無形資產攤銷（不含 LiveRamp）",
-  "value": -0.00389768085417375,
+  "value": -0.00384941810063211,
   "source": "Sens!E68"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：其他營業費用率逐年變動（FY2027 起）",
-  "value": 113.260141355658,
+  "value": 114.415782376247,
   "source": "Sens!D69"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營業費用率逐年變動（FY2027 起）",
-  "value": 0.0353473697299527,
+  "value": 0.0349437049710828,
   "source": "Sens!E69"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：其他營業費用率逐年變動（FY2027 起）",
-  "value": 105.526605328596,
+  "value": 106.689543114754,
   "source": "Sens!D70"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營業費用率逐年變動（FY2027 起）",
-  "value": -0.0353473697299542,
+  "value": -0.0349437049710848,
   "source": "Sens!E70"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：2026 下半年財務收支淨額（含 LiveRamp 收購的利息）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D71"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 下半年財務收支淨額（含 LiveRamp 收購的利息）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E71"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：2026 下半年財務收支淨額（含 LiveRamp 收購的利息）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D72"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 下半年財務收支淨額（含 LiveRamp 收購的利息）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E72"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2027 起財務收支淨額（淨債務利息＋租賃利息＋其他）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D73"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起財務收支淨額（淨債務利息＋租賃利息＋其他）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E73"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2027 起財務收支淨額（淨債務利息＋租賃利息＋其他）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D74"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起財務收支淨額（淨債務利息＋租賃利息＋其他）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E74"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：非控制權益占淨利比例",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D75"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益占淨利比例",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E75"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：非控制權益占淨利比例",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D76"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益占淨利比例",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E76"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：資本支出占淨營收",
-  "value": 110.270233987215,
+  "value": 111.430026927824,
   "source": "Sens!D77"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占淨營收",
-  "value": 0.00801566510199403,
+  "value": 0.00793616508670758,
   "source": "Sens!E77"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：資本支出占淨營收",
-  "value": 108.735727858311,
+  "value": 109.894639608758,
   "source": "Sens!D78"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占淨營收",
-  "value": -0.00601174882649713,
+  "value": -0.0059521238150313,
   "source": "Sens!E78"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：租賃付款（本金＋利息）占淨營收",
-  "value": 110.162616078465,
+  "value": 111.322066436139,
   "source": "Sens!D79"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃付款（本金＋利息）占淨營收",
-  "value": 0.00703189519471259,
+  "value": 0.00695961247364618,
   "source": "Sens!E79"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：租賃付款（本金＋利息）占淨營收",
-  "value": 108.624130605789,
+  "value": 109.783259054862,
   "source": "Sens!D80"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃付款（本金＋利息）占淨營收",
-  "value": -0.00703189519471425,
+  "value": -0.00695961247364818,
   "source": "Sens!E80"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：租賃付款中的利息比例（兩處使用：終值另扣稅後租賃利息；現金財務收支扣回租賃利息以免重複）",
-  "value": 109.547492266792,
+  "value": 110.706567112245,
   "source": "Sens!D81"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃付款中的利息比例（兩處使用：終值另扣稅後租賃利息；現金財務收支扣回租賃利息以免重複）",
-  "value": 0.00140885064566842,
+  "value": 0.00139213622650303,
   "source": "Sens!E81"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：租賃付款中的利息比例（兩處使用：終值另扣稅後租賃利息；現金財務收支扣回租賃利息以免重複）",
-  "value": 109.239254417462,
+  "value": 110.398758378756,
   "source": "Sens!D82"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃付款中的利息比例（兩處使用：終值另扣稅後租賃利息；現金財務收支扣回租賃利息以免重複）",
-  "value": -0.00140885064567009,
+  "value": -0.00139213622650514,
   "source": "Sens!E82"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 110.314881315653,
+  "value": 111.474837702,
   "source": "Sens!D83"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 0.00842380068712112,
+  "value": 0.00834149927824268,
   "source": "Sens!E83"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 108.471865368601,
+  "value": 109.630487789001,
   "source": "Sens!D84"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": -0.00842380068712278,
+  "value": -0.00834149927824468,
   "source": "Sens!E84"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：上半年營運資金流出在下半年回流的比例（FY2026 FCFF 的季節性承重假設）",
-  "value": 108.493227158046,
+  "value": 109.65251656142,
   "source": "Sens!D85"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：上半年營運資金流出在下半年回流的比例（FY2026 FCFF 的季節性承重假設）",
-  "value": -0.00822852570114918,
+  "value": -0.00814223883646115,
   "source": "Sens!E85"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：2026 下半年小型併購現金（不含 LiveRamp）",
-  "value": 109.608822404856,
+  "value": 110.768111808229,
   "source": "Sens!D86"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 下半年小型併購現金（不含 LiveRamp）",
-  "value": 0.00196948915776729,
+  "value": 0.00194883648550692,
   "source": "Sens!E86"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：2026 下半年小型併購現金（不含 LiveRamp）",
-  "value": 108.96247521667,
+  "value": 110.121764620043,
   "source": "Sens!D87"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 下半年小型併購現金（不含 LiveRamp）",
-  "value": -0.00393897831552792,
+  "value": -0.00389767297102173,
   "source": "Sens!E87"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年併購現金",
-  "value": 102.135488652919,
+  "value": 103.289784425366,
   "source": "Sens!D88"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年併購現金",
-  "value": -0.0663466576399386,
+  "value": -0.0656960957770346,
   "source": "Sens!E88"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D89"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E89"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D90"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E90"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Sens!D91"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E91"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數改用 2021-12～2023-06 歷史相對倍數中位（重估前 4",
-  "value": 90.2262317640923,
+  "value": 90.9009732932029,
   "source": "Sens!D92"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數改用 2021-12～2023-06 歷史相對倍數中位（重估前 4",
-  "value": -0.175213004156017,
+  "value": -0.177758626199146,
   "source": "Sens!E92"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位",
-  "value": 117.711306419169,
+  "value": 119.456876999651,
   "source": "Sens!D93"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位",
-  "value": 0.07603690080045,
+  "value": 0.080542738935637,
   "source": "Sens!E93"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數改用規格退路值 1.00",
-  "value": 85.3366735827517,
+  "value": 85.8878064343134,
   "source": "Sens!D94"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數改用規格退路值 1.00",
-  "value": -0.219910027677254,
+  "value": -0.223105040608269,
   "source": "Sens!E94"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（2026-06-30，對照）",
-  "value": 106.854212869114,
+  "value": 106.856743281075,
   "source": "Sens!D95"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（2026-06-30，對照）",
-  "value": -0.0232112823239474,
+  "value": -0.0334313020839114,
   "source": "Sens!E95"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 112.773748634232,
+  "value": 113.937552106203,
   "source": "Sens!D96"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 0.0309010974689738,
+  "value": 0.0306178908462351,
   "source": "Sens!E96"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": 107.703185696075,
+  "value": 108.860218065149,
   "source": "Sens!D97"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": -0.0154505487344836,
+  "value": -0.0153089454231213,
   "source": "Sens!E97"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：營運組合：Technology 續衰退且 Connected Media 成長放緩（兩者同取低值）",
-  "value": 100.837429001091,
+  "value": 101.964862950604,
   "source": "Sens!D98"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：營運組合：Technology 續衰退且 Connected Media 成長放緩（兩者同取低值）",
-  "value": -0.0782126382946199,
+  "value": -0.0776806237102247,
   "source": "Sens!E98"
  },
  {
   "page": "Publicis",
   "fig": "圖1",
   "label": "敏感度：營運組合：自動化省下的人力成本全額實現且 Connected Media AI 淨效果取高值（兩者同",
-  "value": 119.876428479658,
+  "value": 121.048527620394,
   "source": "Sens!D99"
  },
  {
   "page": "Publicis",
   "fig": "圖3",
   "label": "敏感度相對基準：營運組合：自動化省下的人力成本全額實現且 Connected Media AI 淨效果取高值（兩者同",
-  "value": 0.0958289777274279,
+  "value": 0.0949399554405628,
   "source": "Sens!E99"
  },
  {
   "page": "Publicis",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 13.720964276219087,
+  "value": 14.145950042846538,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；EUR）",
-  "value": 121.491398688574,
+  "value": 121.40912738019,
   "source": "RevDCF!B5"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：現價（EUR）",
-  "value": 101.699997,
+  "value": 104.849998,
   "source": "RevDCF!B6"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；EUR M）",
-  "value": -4974.92505965335,
+  "value": -4162.43523403948,
   "source": "RevDCF!B7"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（EUR M）",
-  "value": 2327.83192925272,
+  "value": 2326.28506037172,
   "source": "RevDCF!B8"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
-  "value": -2.13714959277597,
+  "value": -1.7893057497323,
   "source": "RevDCF!B9"
  },
  {
@@ -1830,42 +1830,42 @@
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 營業利益率",
-  "value": 0.119827890096236,
+  "value": 0.123306328526672,
   "source": "RevDCF!B11"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：情境 B 企業價值（EUR M）",
-  "value": 32622.0499055493,
+  "value": 32601.3695313035,
   "source": "RevDCF!B12"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：現價隱含的企業價值（EUR M）",
-  "value": 27647.124845896,
+  "value": 28438.934297264,
   "source": "RevDCF!B13"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B）",
-  "value": 0.847498085679556,
+  "value": 0.872323301325033,
   "source": "RevDCF!B14"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 P/S（目標日 TTM 營收；情境 B）",
-  "value": 1.28119889377687,
+  "value": 1.31956298339665,
   "source": "RevDCF!B15"
  },
  {
   "page": "Publicis",
   "fig": "表4",
   "label": "RevDCF：同業中位數 P/S",
-  "value": 0.5916,
+  "value": 0.60595,
   "source": "RevDCF!B16"
  },
  {
@@ -2747,7 +2747,7 @@
   "page": "Publicis",
   "fig": "表8",
   "label": "賣方平均目標價（EUR；本模型欄為加權目標價） 模型",
-  "value": 109.393373342127,
+  "value": 110.552662745501,
   "source": "Recon!B15"
  },
  {

@@ -1,4 +1,6 @@
 # NEC JPY millions; FY Mar; 6701.T; source https://stockanalysis.com/quote/tyo/6701/financials/ratios/?p=quarterly ; fetched 2026-11-17
+# 2026-12-24 補 2026-09-30：收盤 4,759 日圓（https://www.traders.co.jp/stocks/61_6701/historical/2）× 流通股 1,329.755 百萬（公司 2026-12-15 公告）÷ TTM 營收 3,766,811 百萬日圓（Derived）
+2026-09-30,6328304,1.68
 2026-06-30,5205898,1.41
 2026-03-31,5109408,1.43
 2025-12-31,7079004,2.01
