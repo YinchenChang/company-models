@@ -78,7 +78,7 @@ cfg = {
     {"type": "theme", "title": "營收（十億日圓）與毛利率、營業利益率、淨利率：FY2023A–FY2032E（情境 B）", "x": rg("PL", ph), "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.6,
      "bars": [{"name": [f"@PL!A{IX['rev']}"], "y": rg("PL", IX["rev"]), "color": "#6fc7cb"}],
      "lines": [{"name": [f"@PL!A{IX[k]}"], "y": rg("PL", IX[k]), "axis": "r", "color": c, "labels": k == "gm"} for k, c in (("gm", "#0b7a80"), ("opm", "#c29a2b"), ("nm", "#6f6bae"))],
-     "caption": "長條＝營收；線＝毛利率、營業利益率、淨利率（右軸）。成本率（權利金、支付手續費、廣告宣傳費與其他）持平於最近四季（TTM）；人事與研發成本＝員工數 × 每人成本 × AI 節省；FY2026E＝前三季實績加第四季估。"},
+     "caption": "長條＝營收；線＝毛利率、營業利益率、淨利率（右軸）。成本率（權利金、支付手續費、廣告宣傳費與其他）持平於 FY2026 全年；人事與研發成本＝員工數 × 每人成本 × AI 節省；FY2026E＝前三季實績加第四季估。"},
     {"type": "table", "caption": "標準損益表（GAAP：IFRS 國際財務報導準則，財報口徑；十億日圓，EPS 為日圓）：FY2023A–FY2025A 實績、FY2026E（前三季實績加第四季估）與 FY2027E–FY2032E 情境 B", "head": head,
      "rows": [rowx(IX[k]) for k in ("rev", "yoy", "cogs", "gp", "gm", "opx", "oi", "opm", "non", "pti", "tax", "ni", "nm", "eps")] + [{"sub": f"@PL!A{IX['ratio']}"}, rowx(IX["niy"])]},
     {"type": "theme", "title": "營業利益（十億日圓）× 情境 A／B／C", "x": rg("PL", ph), "fmt": "n0", "stack": False,

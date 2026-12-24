@@ -1,13 +1,13 @@
 #!/bin/bash
-# Samsung SDS 個股模型 v0.3：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# Samsung SDS 個股模型 v0.4：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/samsungsds/make_v03.sh            # 沿用已存的敏感度與反解
 #   SENS=1 bash software_ai/samsungsds/make_v03.sh     # 改了輸入、公式或 facts 後重跑敏感度與反解
 #   WD=/tmp/g14/samsungsds/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-${TMPDIR:-/tmp}/scratch/samsungsds/make}"; mkdir -p "$WD/out" software_ai/samsungsds/dist; export ROWMAP="$WD/rowmap.json"
-N=software_ai/samsungsds; S=$N/data/sens_v03_20261219.json; K=$N/data/kreq_v03.json
-OUT=$N/dist/20261219_SamsungSDS個股模型_v0.3.xlsx
+N=software_ai/samsungsds; S=$N/data/sens_v04_20261224.json; K=$N/data/kreq_v04.json
+OUT=$N/dist/20261224_SamsungSDS個股模型_v0.4.xlsx
 python3 $N/facts_samsungsds.py
 TK="${TOKENOMICS_DIR:-/home/claude/yinchenchang/tokenomics}"   # Tokenomics clone；找不到就失敗，不得略過 --check
 [ -d "$TK" ] || { echo "找不到 Tokenomics clone：$TK（設 TOKENOMICS_DIR 或 clone 到該路徑）" >&2; exit 1; }

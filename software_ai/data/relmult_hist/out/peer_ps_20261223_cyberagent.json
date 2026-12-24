@@ -8,7 +8,7 @@
    "own_ps": 0.6526,
    "groups": {
     "all": {
-     "peer_median_ps": 2.0747999999999998,
+     "peer_median_ps": 2.1135,
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
@@ -16,22 +16,22 @@
      "stale": [],
      "peers": {
       "LYCORP": 1.6948,
-      "NAVER": 1.7671,
-      "KAKAO": 1.6037,
+      "NAVER": 1.8445,
+      "KAKAO": 1.6627,
       "META": 7.7409,
       "PINS": 2.5073,
       "TTD": 2.3825
      },
      "db_last_quarter": {
       "q": "2026-09-30",
-      "median": 4.79,
-      "n_peers": 2
+      "median": 2.055,
+      "n_peers": 6
      },
-     "change_vs_db": -0.566847599164927,
+     "change_vs_db": 0.02846715328467142,
      "note": ""
     },
     "Media": {
-     "peer_median_ps": 2.0747999999999998,
+     "peer_median_ps": 2.1135,
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
@@ -39,18 +39,18 @@
      "stale": [],
      "peers": {
       "LYCORP": 1.6948,
-      "NAVER": 1.7671,
-      "KAKAO": 1.6037,
+      "NAVER": 1.8445,
+      "KAKAO": 1.6627,
       "META": 7.7409,
       "PINS": 2.5073,
       "TTD": 2.3825
      },
      "db_last_quarter": {
       "q": "2026-09-30",
-      "median": 4.79,
-      "n_peers": 2
+      "median": 2.055,
+      "n_peers": 6
      },
-     "change_vs_db": -0.566847599164927,
+     "change_vs_db": 0.02846715328467142,
      "note": ""
     },
     "Game": {

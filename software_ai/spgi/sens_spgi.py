@@ -34,6 +34,9 @@ COMBO = [(",".join(Q4KEYS), "全低", Q4LO, "Q4 2026 單季：四分部成長率
          ("ps_peer", "只用 MCO、MSCI、ICE", {"ps_peer": ("in", "ps_peer_sub")}, "同業 P／S＝只用 MCO、MSCI、ICE 三家中位（評等與指數、交易所資料；換組後 rel_mult 未重算，只作方向）"),
          ("ps_peer", "只用 FDS、LSEG", {"ps_peer": ("in", "ps_peer_sub2")}, "同業 P／S＝只用 FDS、LSEG 兩家中位（終端與資料平台；換組後 rel_mult 未重算，只作方向）"),
          ("cm_adj", "1.00", {"cm_adj": ("in", "rel_one")}, "相對倍數＝1.00（對照；非量測值）"),
+         ("cm_adj", "含PSG", {"cm_adj": ("in", "rel_geo")}, "相對倍數＝PS 與 PSG 兩讀數平均，不剔除併購季"),
+         ("cm_adj", "含PSG剔併購", {"cm_adj": ("in", "rel_geox")}, "相對倍數＝PS 與 PSG 兩讀數平均，剔除併購季"),
+         ("cm_adj", "半年點", {"cm_adj": ("in", "rel_half")}, "相對倍數只取 6 月底與 12 月底的季點（同業家數一致）"),
          ("sh_out,cash", "買回", {"sh_out": ("in", "sh_pb"), "cash": ("in", "cash_pb")}, "2026-10-01 至評價日的買回（Q4 約 29 億美元）：評價股數與現金同步調整（Assumed）")]
 WD = tempfile.mkdtemp(prefix="spgisens_")  # 外部稽核優化 W3-9（2026-11-23）：寫死的容器路徑改為系統暫存資料夾（換機器也能跑）
 

@@ -168,7 +168,7 @@ SINGLE_BASE = {
   "tencent": ("騰訊減持（B 類股）", 272.9477, "百萬股", "2026-07-06", "場外大宗交易；持股由約 15.68% 降至 9.37%；同公告：2024-05 起回購計畫累計 174.84 百萬股、總價 8.35 十億港元（計畫上限 16 十億港元）", HKEX0706, "Verified", ""),
   "beta_ss": ("β（StockAnalysis，5 年月）", 1.27, "倍", "2026-10-15", "頁面資料日 2026-10-15", "https://stockanalysis.com/quote/hkg/1024/statistics/", "Verified", ""),
   "rf": ("無風險利率（中國 10 年期國債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）", PXRF["tag"], PXRF.get("note") or ""),
-  "cons_tp": ("共識平均目標價（財報前）", 47.82, "港元", "2026-10-15", "StockAnalysis 32 位分析師，頁面資料日 2026-10-15（Q3 財報 2026-11-19 之前，只作歷史對照）", "https://stockanalysis.com/quote/hkg/1024/statistics/", "Interested-party", "賣方預估"),
+  "cons_tp": ("共識平均目標價（財報後）", 32.09, "港元", "2026-12-04", "31 家券商平均，範圍 10–61.24 港元；FY2026 每股盈餘共識 1.2884 港元", "https://longbridge.com/news/307815510", "Interested-party", "賣方預估"),
   "guide_q4": ("公司展望（4Q26）", 0, "—", "4Q26", "「營收與獲利可能持續承壓」；無數值指引；稱將加強核心業務成本控制並持續股東回報", DECK["3Q26"], "Interested-party", "管理層說法"),
   **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], f"{PSP['as_of']} 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS.get("peers", {}).items()},
 }

@@ -169,6 +169,8 @@ recon = {"id": "recon", "title": "對帳：公司指引、市場共識與反解"
     {"type": "table", "caption": "模型情境 B 與公司指引、共識", "head": ["項目", "年度", "模型情境 B", "指引或共識", "差距", "說明"],
      "rowgen": {"sheet": "Recon", "rows": f"{RCR['q4rev']}-{RCR['eps27']}", "cols": list("ABCDEF"), "fmts": ["", "", "n1", "n1", "sp1", ""],
                 "row_fmt": {str(RCR["q4gm"]): {"C": "p1", "D": "p1"}, str(RCR["eps27"]): {"C": "n2", "D": "n2"}}}},
+    {"type": "table", "caption": "公司長期目標（投資人日，有立場的一方）與模型同年預估對照", "head": ["項目", "情境 A", "情境 B", "情境 C", "公司目標", "說明"],
+     "rows": [[f"@Recon!A{RCR[k]}"] + [f"@Recon!{c}{RCR[k]}|p1" for c in "BCDE"] + [f"@Recon!F{RCR[k]}"] for k in ("t30g", "t30m", "t30gm")]},
     {"type": "table", "caption": "推得 Premium ARPU（期初期末平均訂閱數）vs 公司揭露 ARPU（日平均訂閱數）：FY2026 前三季，同為重編後口徑", "head": ["季別", "推得 ARPU（歐元／月）", "公司揭露 ARPU（歐元／月）", "差距", "說明"],
      "rows": [[f"@Recon!A{RCR['arm'] + i}", f"@Recon!C{RCR['arm'] + i}|n2", f"@Recon!D{RCR['arm'] + i}|n2", f"@Recon!E{RCR['arm'] + i}|sp1", f"@Recon!F{RCR['arm'] + i}"] for i in range(1, 4)]},
     {"type": "table", "caption": "共識目標價", "head": ["項目", "模型", "共識", "差距", "說明"],

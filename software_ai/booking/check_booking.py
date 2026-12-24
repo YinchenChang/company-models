@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Booking 個股模型 v0.1 專屬核對：無 #錯誤、類別對帳與總預訂額推導為零（PL 三情境、Seg 頁各季與年度）、Hist 恆等式為零、
+"""Booking 個股模型 v0.2 專屬核對：無 #錯誤、類別對帳與總預訂額推導為零（PL 三情境、Seg 頁各季與年度）、Hist 恆等式為零、
 三情境 AI 淨效果分化、權重合計 1、落差分解合計為零、終值自洽檢查列存在、合理性關卡診斷存在、
 成品值＝程式值（PL 情境 B 關鍵列與 Val 結論列，由 tools/textdb/engine.py 由文字資料重算比對）、無私人情境字樣。"""
 import json, os, subprocess, sys

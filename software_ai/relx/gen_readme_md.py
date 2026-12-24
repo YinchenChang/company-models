@@ -33,16 +33,15 @@ ttm_m = 3417 / 9720
 fx = inn("fx"); px_date = inn("px_date"); bs = datetime.datetime(2026, 6, 30)
 days = (px_date - bs).days
 fcff26 = P.cell(PR["B"]["fcff"], 5).value; sh = v("sh")
-gap_ps = fcff26 * days / 365 / sh * fx
 lines = []; A = lines.append
 A("未觸發：DCF 目標價約 %.1f 美元，為現價 %.2f 的 %.0f%%（在 25%%–400%%）；EV 為正（情境 B 約 %.1fB 英鎊）；評等%s、非強力買進或放空；FY2026E 營收 %.2fB 英鎊對賣方共識 %.2fB 差 %+.1f%%（未滿 10%%；共識為 Interested-party 對照，公司無數字指引）；調整後營業利益率 %.1f%% 對近四季 %.1f%%（H2 利潤率取 H2 2025 實績）。" % (dcf, px, dcf / px * 100, ev / 1000, vrec, rev26 / 1000, cons / 1000, (rev26 / cons - 1) * 100, aop26 / rev26 * 100, ttm_m * 100))
 A("")
-A("**評等邊界：** 加權上檔空間 %+.1f%%，距放空邊界（−25%%）%.1f 個百分點（3 點內）；評等中立在邊界附近成立，成立條件、反解與重判觸發點見成品 README 頁與 HTML 估值章（只動相對倍數：低於約 %.3f 轉放空）。" % (up * 100, min(abs(up - .5), abs(up - .25), abs(up + .25), abs(up + .5)) * 100, wb["README"]["B31"].value))
+A("**評等邊界：** 加權上檔空間 %+.1f%%，距放空邊界（−25%%）%.1f 個百分點；評等%s，成立條件、反解與重判觸發點見成品 README 頁與 HTML 估值章（只動相對倍數：低於約 %.3f 轉放空）。" % (up * 100, min(abs(up - .5), abs(up - .25), abs(up + .25), abs(up + .5)) * 100, vrec, wb["README"]["B31"].value))
 A("")
 A("DCF 與 Comparable 的落差（%.1f 對 %.1f 美元）：主要來自 (a) Comparable 的相對倍數基準＝%.2f（歷史 PS 讀數，半年報公司以涵蓋期間計；量測值）套在同業中位 P/S %.2f 上，而本公司自身現行 P/S 約為同業中位的 %.2f 倍（Val 頁對照列），同業含 MCO、SPGI 等高利潤高倍數公司；(b) RELX 淨債務 8.7B 英鎊約占市值 %.0f%%，P/S 讀法把債務槓桿差異帶進股權價值；(c) 利潤率持平於近四季實績，不外推改善。" % (dcf, comp, inn("cm_adj"), inn("ps_peer"), v("pe_ratio"), 8733 / (px / fx * sh) * 100))
 A("")
 A("Sens 實測（先寫 DCF 變動，再寫加權目標價變動，兩者不是同一個數）：")
-for k, s_, nm in (("beta_raw", "高", "β 拉高至 0.9"), ("beta_raw", "低", "β 低端 0.26"), ("ltip", "高", "LTIP 4.373M 全數達標計入股數"), ("kd_sp", "高", "稅前債務利差 2.0%"), ("rf", "US", "rf 改用美國 10 年期（幣別錯配案）"), ("sh_out,cash", "買回", "2026-07-01 起買回 £500M（股數與現金同步調整）"), ("ptok", "高", "token 價格高端"), ("tok_k", "高", "tok_k＝100"), ("wacc_adj", "低", "WACC −1 點（DCF 規格 4 節）"), ("wacc_adj", "高", "WACC ＋1 點（DCF 規格 4 節）"), ("tv_alt", "高", "終值改用最後預測年度 FCFF×(1+g) 的替代法（DCF 規格 4 節）"), ("sh_out", "稀釋", "評價股數改用 H1 2026 加權稀釋股數 1,794.1M"), ("beta_raw", "LSE", "β 改用倫敦普通股 β 0.28")):
+for k, s_, nm in (("beta_raw", "高", "β 拉高至 0.9"), ("beta_raw", "低", "β 低端 0.26"), ("ltip", "高", "LTIP 4.373M 全數達標計入股數"), ("kd_sp", "高", "稅前債務利差 2.0%"), ("rf", "US", "rf 改用美國 10 年期（幣別錯配案）"), ("sh_out,bb_h2", "舊口徑", "股數與買回改回 2026-06-30 口徑（v0.1）"), ("usd_rev,usd_debt", "舊口徑", "營收與淨債務不做匯率換算（v0.1 口徑）"), ("ronic_sp", "ROIC", "RONIC 改用公司揭露的投入資本報酬率 15.4%（對照）"), ("ptok", "高", "token 價格高端"), ("tok_k", "高", "tok_k＝100"), ("wacc_adj", "低", "WACC −1 點（DCF 規格 4 節）"), ("wacc_adj", "高", "WACC ＋1 點（DCF 規格 4 節）"), ("tv_alt", "高", "終值改用最後預測年度 FCFF×(1+g) 的替代法（DCF 規格 4 節）"), ("sh_out", "稀釋", "評價股數改用 H1 2026 加權稀釋股數 1,794.1M"), ("beta_raw", "LSE", "β 改用倫敦普通股 β 0.28")):
     A("- " + two(k, s_, nm))
 sub = sc("ps_peer", "只用 TRI、WKL、FDS") if has("ps_peer", "只用 TRI、WKL、FDS") else None
 if sub: A("- " + two("ps_peer", "只用 TRI、WKL、FDS", "同業 P/S 只用 TRI、WKL、FDS 三家中位 %.2f（換組後 rel_mult 未重算，只作方向）" % inn("ps_peer_sub")))
@@ -50,7 +49,7 @@ if has("ps_peer", "資料庫"): A("- " + two("ps_peer", "資料庫", "同業 P/S
 if has("cm_adj", "1.00"): A("- " + two("cm_adj", "1.00", "相對倍數改為 1.00（對照；基準為歷史 PS 讀數 %.3f）" % inn("cm_adj")))
 if has("cm_adj", "低") and has("cm_adj", "高"):
     A("- 結論對 `cm_adj` 敏感：相對倍數低端 %.2f 評等%s（加權目標價 %.2f）、高端 %.2f 評等%s（%.2f）；基準 %.3f 為歷史 PS 讀數（量測值）。" % (In.cell(IR["cm_adj"], 4).value, sc("cm_adj", "低")["rec"], sc("cm_adj", "低")["tp"], In.cell(IR["cm_adj"], 6).value, sc("cm_adj", "高")["rec"], sc("cm_adj", "高")["tp"], inn("cm_adj")))
-A("- 時點：資產負債表日 2026-06-30 至 %s（%d 天）的 FCFF 在明確期與淨債務都未計，低估 DCF 約 FY2026E FCFF %.0fM 英鎊 × %d÷365 ÷ 評價股數 %.1fM × 匯率 %.3f ≈ %.2f 美元／股；同期買回與已發放股利使股數與現金高估（Sens 買回案見上）；兩者方向相反、均未納入基準。永續價值折現期用實際日數。" % (px_date.strftime("%m-%d"), days, fcff26, days, sh, fx, gap_ps))
+A("- 時點：資產負債表日 2026-06-30 至 %s（%d 天）的自由現金流與已支付買回已滾進淨現金（合計 %+.0fM 英鎊），美元債依現匯重估使淨債務增加 %.0fM；永續價值折現期用實際日數。" % (px_date.strftime("%m-%d"), days, v("cashr"), v("debtfx")))
 A("")
 Vr = lambda k, c: V.cell(VR[k], c).value
 A("**終值自洽檢查（Val 頁讀出）：** %s；終端年營業利益為正（情境 A／B／C）＝%s／%s／%s；情境 EV 排序（A≥B≥C）%s；終端年 FCFF÷NOPAT 為 %.2f／%.2f／%.2f（A／B／C），永續價值公式隱含 1−g÷RONIC＝%.2f，兩者不連續（本模型無延伸期，與前批相同的既有現象，只標示）。" % (Vr("tv_flag", 2), Vr("tv_ebit", 3), Vr("tv_ebit", 4), Vr("tv_ebit", 5), Vr("tv_rank", 2), Vr("tv_ratio", 3), Vr("tv_ratio", 4), Vr("tv_ratio", 5), Vr("tv_ratio", 2)))
@@ -61,12 +60,12 @@ if has("tv_alt", "高"):
 A("")
 A("無須阻擋發布。")
 txt = "\n".join(lines)
-kq = json.load(open(os.path.join(HERE, "data", "kreq_v01.json"), encoding="utf-8"))
+kq = json.load(open(os.path.join(HERE, "data", "kreq_v02.json"), encoding="utf-8"))
 def kr(prefix):
     rr = [r for r in kq["rows"] if r["label"].startswith(prefix)]
     return rr[0] if rr else None
 rr = kr("相對倍數")
-if rr: txt += "\n\n- 反解（`kreq_v01.json`）：加權目標價＝現價需 `rel_mult`＝%s（基準 %s）。" % (("%.2f" % rr["solved"]) if isinstance(rr["solved"], (int, float)) else rr["solved"], ("%.2f" % rr["base"]) if isinstance(rr["base"], (int, float)) else rr["base"])
+if rr: txt += "\n\n- 反解（`kreq_v02.json`）：加權目標價＝現價需 `rel_mult`＝%s（基準 %s）。" % (("%.2f" % rr["solved"]) if isinstance(rr["solved"], (int, float)) else rr["solved"], ("%.2f" % rr["base"]) if isinstance(rr["base"], (int, float)) else rr["base"])
 others = [r for r in kq["rows"] if not r["label"].startswith("相對倍數")]
 rng = {"每 1,000": ("tok_k", "%.0f"), "每百萬 token": ("ptok", "%.2f")}
 parts = []

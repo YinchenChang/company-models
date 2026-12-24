@@ -2,8 +2,12 @@ name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(E6,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,value
 dil,0.005,%,Assumed,0.0,0.02,"FY2025 合併財務諸表：現行 RSU 三次授予合計 0.796 百萬股（占約 0.5%）；選擇權 2.886 百萬股、加權履約價 276,797 韓元，高於現價，庫藏股法稀釋為 0",,稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）,,
 sh_val,=(E11+E12)*(1+E14),百萬股,Derived,,,（流通股＋NVIDIA 新股）×（1＋稀釋係數）,,評價日完全稀釋股數,,value
+ps_nci_on,0,旗標,Derived,,1,software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 2 條：市值型 P/S 乘合併營收得到的已是母公司股東的市值,,同業 P/S 法是否仍扣非控制權益（0＝不扣；1＝前版扣法，只作對照）,,
 eqm_inc,150,十億韓元,Assumed,50,300,權益法損益 1Q25–3Q26 各季 −131.5 至 +276.2，無穩定基準（facts_naver.csv）,,權益法投資年化收益（採計 NAVER 以外的投資組合）,,
-eqm_bv,16648.89,十億韓元,Verified,11681.1,,"Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；附註 15：合計 16,648,890 百萬韓元",,"權益法投資帳面值（2025-12-31；其中 A Holdings 50% 為 14,322.3）",,source
+ah_sh,2145.8,百萬股,Verified,,,"LY Corporation 東證公司治理報告（2026-05-31）https://www2.jpx.co.jp/disc/46890/100920260531556304.html ：A Holdings 持有 4,291.6 百萬股（62.39%），Naver 與 SoftBank 各持 A Holdings 50%",,A Holdings 持有的 LY Corporation 股數中屬於 Naver 的一半（2026-03-31）,,
+ly_disc,0.0,%,Assumed,,0.3,未找到折價率與 A Holdings 稅負、負債的揭露；基準不打折，高案打 7 折,,LY 持股相對市價的折價（控股公司折價、出售稅負）,,
+eqm_oth,2326.59,十億韓元,Verified,,,"Naver FY2025 合併財務諸表附註 15：合計 16,648.89 減 A Holdings 14,322.3",,LY 以外的權益法投資帳面值（2025-12-31）,,
+eqm_bv,=@ah_sh@*@ly_px@*@krwjpy@/1000*(1-@ly_disc@)+@eqm_oth@,十億韓元,Derived,,16648.89,"上列各項相乘相加；高案＝全部按 2025-12-31 帳面值 16,648.89（其中 A Holdings 14,322.3）",,權益法投資價值（LY 持股按市價，其餘按帳面）,,
 fvoci_v,2242.764,十億韓元,Verified,0,,"Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；附註 7：上市 1,934.734＋非上市 308.030",,透過其他綜合損益按公允價值衡量之權益工具（2025-12-31）,,source
 lease_v,1187.801,十億韓元,Verified,,,Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；財務狀況表與租賃附註,,租賃負債（流動 233.036＋非流動 954.765；2025-12-31）,,source
 q0,120,十億次,Assumed,50,300,公司未揭露查詢量（未找到）；只影響每查詢營收與推論成本的拆分，不影響校準年營收；推論成本與 q0 成正比,,搜尋查詢量 FY2026（十億次／年）,,
@@ -23,7 +27,7 @@ al_R,0.8,倍,Assumed,0.6,1.0,AI 簡報版面擠壓廣告位，無揭露,,AI 回�
 ctr_R,1.3,倍,Interested-party,1.0,1.3,https://www.navercorp.com/api/article/download/07b3b329-bbbe-481c-ac47-b3d0d7fea855（公司稱 +30%，非隨機對照）,,AI 簡報廣告 CTR 相對值,,source
 cpc_R,1.0,倍,Assumed,0.9,1.1,公司稱轉換 3 倍，但價格影響未揭露,,AI 回答查詢的每次點擊價格相對值,,
 rai_A,1.15,倍,Assumed,,,無證據；A＝AI 簡報的廣告變現高於傳統搜尋,,情境 A：AI 回答查詢的每查詢營收相對值 R,,
-rai_B,=E37*E38*E39,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,value
+rai_B,=E43*E44*E45,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,value
 rai_C,0.85,倍,Assumed,,,無證據；C＝AI 回答取代搜尋結果頁而廣告位被壓縮,,情境 C：同上,,
 lam_A,0.0,%,Assumed,,,無證據；Naver 韓國搜尋占有率一年內由 59.26% 升至 81.34%（第三方統計）,,情境 A：FY2032 外部 AI（ChatGPT、Gemini）分流占查詢比例,,
 lam_B,0.03,%,Assumed,,,同上,,情境 B：同上,,
@@ -32,14 +36,14 @@ oa27,0.12,%,Assumed,0.06,0.18,商務廣告 2025 各季年增約 15% 至 19%（�
 oa32,0.06,%,Assumed,0.02,0.09,線性收斂；無證據,,其他廣告年增：FY2032,,
 g_q4svc,0.1,%,Assumed,0.06,0.14,3Q26 +13.1%；4Q25 基期偏高（434.9）,,Services Q4 26E 年增,,
 g_q4fin,0.11,%,Assumed,0.07,0.15,3Q26 +14.1%；支付總額 3Q26 26.2 兆,,Financial Platform Q4 26E 年增,,
-g_q4c2c,0.3,%,Assumed,0.15,0.45,3Q26 +47.8%（FY2026 起 Poshmark 等併入後基期墊高），4Q25 基期 285.7 已高,,C2C Q4 26E 年增,,
+g_q4c2c,0.3,%,Assumed,0.15,0.45,3Q26 +47.8%（2026 年起 Wallapop 併入，基期墊高），4Q25 基期 285.7 已高,,C2C Q4 26E 年增,,
 g_q4cont,0.0,%,Assumed,-0.04,0.05,3Q26 +5.9%、2Q26 +0.5%,,Contents Q4 26E 年增,,
 g_q4ent,0.2,%,Assumed,0.1,0.3,3Q26 +33.0%（單季波動大）,,Enterprise（不含 AI Factory）Q4 26E 年增,,
 svc27,0.131,%,Derived,0.08,0.16,以 3Q26 年增 13.1% 為起點（facts_naver.csv）,,Services 年增：FY2027,,
 svc32,0.06,%,Assumed,0.03,0.09,線性收斂,,Services 年增：FY2032,,
 fin27,0.141,%,Derived,0.08,0.18,以 3Q26 年增 14.1% 為起點,,Financial Platform 年增：FY2027,,
-fin32,0.07,%,Assumed,0.03,0.1,線性收斂；NAVER Financial 與 Dunamu 合併未入模型,,Financial Platform 年增：FY2032,,
-c2c27,0.15,%,Assumed,0.05,0.25,FY2026 起 Poshmark 效應消化後的有機成長，無揭露,,C2C 年增：FY2027,,
+fin32,0.07,%,Assumed,0.03,0.1,線性收斂；NAVER Financial 與 Dunamu 換股（1 比 2.54，2025-11-26 公布）未入模型,,Financial Platform 年增：FY2032,,
+c2c27,0.15,%,Assumed,0.05,0.25,2026 年 Wallapop 併入效應消化後的有機成長，無揭露,,C2C 年增：FY2027,,
 c2c32,0.08,%,Assumed,0.03,0.12,線性收斂,,C2C 年增：FY2032,,
 cont27,0.03,%,Assumed,-0.02,0.08,近四季 Contents 營收持平（444.9／440.1／464.3／472.6）,,Contents 年增：FY2027,,
 cont32,0.03,%,Assumed,-0.02,0.08,持平於 FY2027 假設,,Contents 年增：FY2032,,
@@ -49,12 +53,12 @@ af_ext,0,MW,Assumed,0,300,無揭露；高案＝Brookfield 合作擴建,,FY2029 �
 af_rev,22,十億韓元,Interested-party,15,25,https://www.navercorp.com/en/media/pressReleasesDetail?seq=10034796：約 2 兆韓元 ÷ 4.5 年 ÷ 20MW≈22,,每 MW 每年營收（十億韓元）,,source
 af_decl,0.02,%,Assumed,0.0,0.05,算力租金隨世代更替下降；無揭露,,FY2029 起每 MW 營收年降幅,,
 af_m27,0.03,%,Assumed,0.0,0.1,公司稱 2027 年營業利益轉正（Interested-party）；利益率無揭露,,AI Factory 營業利益率 FY2027,,
-af_m28,0.08,%,Assumed,0.0,0.15,無揭露；Naver 保證使用費，資產由 Asset Co 持有（預期合併，未入模型的資本支出與負債見 README）,,AI Factory 營業利益率 FY2028 起,,
+af_m28,0.08,%,Assumed,0.0,0.2,公司目標：第一年利益率低、之後兩位數，中長期約 20%，沒有說明是哪一種利益率（財務長，https://www.mt.co.kr/tech/2026/08/07/2026080710314243467 、https://news.bizwatch.co.kr/article/mobile/2026/11/12/0010 ）；尚無實績。基準 8% 是低於公司目標的判斷，低案＝不賺錢、高案＝公司目標,,AI Factory 營業利益率 FY2028 起,,
 ptok_idx,2,級,Analogy,1,3,選擇哪一層 token 價格屬類比（G2 第 1 條）,,採用的單價級距（1／2／3）,,
 r_link,0.0,倍,Assumed,0.0,0.08,高價模型品質較佳換得較高變現（G2 第 2 條聯動案）；無證據,,價格與成本聯動：單價級距每高於 2 一級，R 上調量,,
 route,0.0,%,Assumed,0.0,0.5,路由到便宜模型（G2 第 2 條模型組合案）,,模型組合：改走低價模型（級距 1）的查詢比例,,
 route_pen,0.1,倍,Assumed,0.05,0.2,無證據,,路由到低價模型的品質代價：R 下修量（全數改走時）,,
-m_np,=Q!N{seg_oi_np}/Q!N{np},%,Derived,0.24,0.3,公司揭露各季利益率 33.3%／28.8%／28.5%／24.0% 乘營收（Q 頁）；低案＝3Q26 單季 24.0%,,Naver Platform 營業利益率（近四季 4Q25–3Q26，營收加權）,,
+m_np,0.25,%,Interested-party,0.24,0.286,https://m.ddaily.co.kr/page/view/2026111210130056027 ：財務長稱回到 30% 短期不容易、會盡力把利益率維持在 25% 水準（努力目標，不是指引）,,Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25% 水準）,,
 m_fin,=Q!N{seg_oi_fin}/Q!N{fin},%,Derived,0.02,0.06,合併營業利益 − Naver Platform − Global Opportunities（Q 頁）；Financial 分部各季利益率只取得 3Q25 6.6%、3Q26 2.2%,,Financial Platform 營業利益率（近四季；含未分攤調整的殘差）,,
 m_glob,=Q!N{glob_oi}/Q!N{glob},%,Derived,-0.05,0.02,分部損益 −31.2／−14.8／−35.6／−26.1 ÷ 近四季營收,,Global Opportunities（不含 AI Factory）營業利益率（近四季）,,
 cogs_pct,=Q!N{cogs}/Q!N{rev},%,Derived,0.42,0.46,公司未揭露毛利；以 Partner 加 Infrastructure 為營業成本（模型分類，非公司口徑）；2026 起費用重分類,,營業成本率（Partner＋Infrastructure，近四季）,,
@@ -62,7 +66,7 @@ m_inc,0.75,%,Assumed,0.5,0.9,廣告增量邊際利益高；無揭露,,AI 增量�
 m_lost,0.85,%,Assumed,0.7,0.95,損失的搜尋廣告固定成本不減；無揭露,,AI 侵蝕（損失營收）的流出營業利益比（邊際）,,
 tax,=Q!L{tax}/Q!L{pbt},%,Derived,0.22,0.27,FY2025 所得稅 ÷ 稅前利益（Q 頁）,,稅率（FY2025 有效稅率）,,
 fin_inc,=(E15+E8*E9/1000)*E{rf},十億韓元,Derived,,,（淨現金＋新股 x 認購價）x 無風險利率；不入 EBIT,,預測期淨財務收益（淨現金加 NVIDIA 增資款 x 無風險利率）,,
-da25,745.298,十億韓元,Verified,,,Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；費用性質附註：折舊 490.481＋使用權資產折舊 189.558＋無形資產攤銷 65.259,,折舊攤銷 FY2025,,source
+da25,555.74,十億韓元,Verified,,,Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；費用性質附註：折舊 490.481＋無形資產攤銷 65.259；使用權資產折舊 189.558 不加回,,折舊攤銷 FY2025（不含使用權資產折舊）,,source
 capex25,1319.384,十億韓元,Verified,,,"Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；現金流量表：取得有形資產 1,234.693＋無形資產 84.691",,資本支出 FY2025,,source
 capex26,1800,十億韓元,Assumed,1455,2400,"共識 1,455（財報前，Interested-party）；CFO 稱 GPU 單項 2026 起逾 2 兆韓元（2025-11）；3Q26 稱基礎設施投資 2026 年達高峰",,資本支出 FY2026E,,
 capex_pct,0.09,%,Assumed,0.07,0.13,"共識 FY2027E 資本支出 1,485 ÷ 營收 15,791＝9.4%（財報前，Interested-party）",,資本支出占營收（FY2027 起，持平）,,

@@ -93,7 +93,7 @@ a("|---|---|---|")
 a(f"| 現價 | {F.HI.PXC['close']:.2f}（{F.HI.PXC['date']}） | {F.HI.CLOSES} |")
 a(f"| 無風險利率 | {F.HI.PXR['value']:.2%}（{F.HI.PXR['date']}） | 美國財政部 10 年期（In 頁 rf） |")
 a(f"| 同業中位 P/S（{F.HI.PP_N} 家） | {F.HI.PP['peer_median_ps']:.2f}（{F.HI.PPD}；逾期 {F.HI.PP['n_stale']} 家） | data/relmult_hist/out/{F.HI.PPF} |")
-a(f"| 相對倍數 geo_base | {F.HI.RM['geo_base']:.4f}（方法 {F.HI.RM_METHOD[:2]}） | data/relmult_hist/out/veeva.json |")
+a(f"| 相對倍數 geo_base（工具版，成長比用過去四季；模型基準用未來 12 個月） | {F.HI.RM['geo_base']:.4f}（方法 {F.HI.RM_METHOD[:2]}） | data/relmult_hist/out/veeva.json |")
 a("")
 a("季度實績：最近實績季為 Q3 FY2027（期末 2026-10-31；8-K 新聞稿 2026-12-03）；Q4 FY2027 期末 2027-01-31，晚於今日。")
 a("")
@@ -102,7 +102,7 @@ a("**多方**")
 for t in ["R&D 與品質訂閱 FY2024→FY2026 由 905.8 升到 1,426.6（年複合約 25%），Q3 年增 18.0%；IQVIA 的 CRO 臨床營運標準化於 Veeva（新聞稿與 10-Q）。", "前 20 大藥廠的 CRM 決定已全部完成，14 家承諾 Vault CRM（Q3 新聞稿；Interested-party）；轉換是一次性風險，不是持續流失。", "無債務、現金與短期投資 7,727；近四季營業現金流 1,709（Verified）；非 GAAP 營業利益率約 45%。"]:
     a("- " + t)
 a("**空方**")
-for t in ["Salesforce 已宣布部分大型 Veeva CRM 客戶承諾轉用其 CRM，另有客戶告知轉移意向；IQVIA 把 CRM 軟體授權給 Salesforce（10-Q 風險因子，Verified）。前 20 大中 6 家未承諾 Vault CRM。", "商業端按業務代表席位計價；生技醫藥若以 AI 減少業務代表，計價基礎縮小（量化證據未找到）。", "現價日 P/S 為同業中位的 2.7 倍，高於模型相對倍數係數約 1.96 倍（近 20 季 P/S 與 PSG 兩讀數的幾何平均，合成值）；單看 P/S，近 20 季相對值中位 1.83、最高 2.77；股票薪酬占營收約 14%，費用化後 GAAP 營業利益率約 30%。"]:
+for t in ["Salesforce 已宣布部分大型 Veeva CRM 客戶承諾轉用其 CRM，另有客戶告知轉移意向；IQVIA 把 CRM 軟體授權給 Salesforce（10-Q 風險因子，Verified）。前 20 大中 6 家未承諾 Vault CRM。", "商業端按業務代表席位計價；生技醫藥若以 AI 減少業務代表，計價基礎縮小（量化證據未找到）。", "現價日 P/S 為同業中位的 2.7 倍，高於模型的相對倍數係數（近 20 季 P/S 讀數與未來 12 個月 PSG 讀數的幾何平均，見 In 頁）；單看 P/S，近 20 季相對值中位 1.77、最高 2.63；股票薪酬占營收約 14%，費用化後 GAAP 營業利益率約 30%。"]:
     a("- " + t)
 a("")
 a("## (9) 未找到清單")

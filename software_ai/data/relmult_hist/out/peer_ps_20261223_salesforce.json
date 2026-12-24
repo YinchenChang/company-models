@@ -5,7 +5,7 @@
  "companies": {
   "salesforce": {
    "ticker": "CRM",
-   "own_ps": 2.8807,
+   "own_ps": 2.702,
    "groups": {
     "all": {
      "peer_median_ps": 3.53385,
@@ -16,7 +16,7 @@
      "stale": [],
      "peers": {
       "NOW": 5.2522,
-      "ADBE": 3.0731,
+      "ADBE": 2.9956,
       "WDAY": 3.7142,
       "INTU": 3.3535,
       "HUBS": 2.1363,
