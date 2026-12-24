@@ -220,19 +220,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 154.768645262516,
+    "value": 154.677691498425,
     "cell": "Val!B9",
     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 90.1495363822056,
+    "value": 90.10405950016,
     "cell": "Val!B10",
     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.538168351599895,
+    "value": -0.538401327433627,
     "cell": "Val!B13",
     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
@@ -266,9 +266,9 @@
    },
    "scen": {
     "values": [
-     96.4052216526022,
-     90.65423909451,
-     82.8844456872003
+     96.356848533261,
+     90.6084794423494,
+     82.84243058268
     ],
     "cells": [
      "Val!B20",
@@ -379,19 +379,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 118.805521153162,
+    "value": 118.763923790976,
     "cell": "Val!B9",
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 89.831004074853,
+    "value": 89.8102053937599,
     "cell": "Val!B10",
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.567766909443358,
+    "value": -0.567866984893933,
     "cell": "Val!B13",
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
     "label": "上檔空間：加權目標價"
@@ -420,9 +420,9 @@
    },
    "scen": {
     "values": [
-     103.072539463193,
-     91.0921241727932,
-     74.0672284906324
+     103.04990479507,
+     91.0711053302811,
+     74.0487061194069
     ],
     "cells": [
      "Val!B11",
@@ -1208,19 +1208,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 349.200646193778,
+    "value": 345.575228916244,
     "cell": "Val!B7",
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 222.368561872908,
+    "value": 220.555853234141,
     "cell": "Val!B8",
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.417172622549346,
+    "value": 0.40562008547359,
     "cell": "Val!B11",
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
@@ -1262,9 +1262,9 @@
    },
    "scen": {
     "values": [
-     229.282491189786,
-     222.784145139116,
-     214.623466023616
+     227.44828067709,
+     220.969479125005,
+     212.836174009466
     ],
     "cells": [
      "Val!B40",
@@ -9279,7 +9279,7 @@
       "cell": "L!D25"
      },
      "2030": {
-      "value": 0.38655375268435,
+      "value": 0.386553752684349,
       "cell": "L!H25"
      },
      "2032": {
@@ -9486,7 +9486,7 @@
       "cell": "A!D26"
      },
      "2030": {
-      "value": 0.0343602605209827,
+      "value": 0.0343602605209826,
       "cell": "A!H26"
      },
      "2032": {
@@ -9719,7 +9719,7 @@
     "erosr_label": "　侵蝕 ÷ R0",
     "infr": {
      "2026": {
-      "value": 0.00273869781612279,
+      "value": 0.00273869781612278,
       "cell": "P!D32"
      },
      "2030": {
@@ -9838,7 +9838,7 @@
     "net_unit": "$B",
     "xfer": {
      "2026": {
-      "value": 0.5776135009849,
+      "value": 0.577613500984899,
       "cell": "次產業!D26"
      },
      "2030": {
@@ -9948,7 +9948,7 @@
       "cell": "次產業!H41"
      },
      "2032": {
-      "value": 285.177901555385,
+      "value": 285.177901555384,
       "cell": "次產業!J41"
      }
     },

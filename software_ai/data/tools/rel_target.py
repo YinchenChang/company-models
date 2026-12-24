@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""公司層的相對倍數與同業現價 P/S（2026-12-24；五家先用：HubSpot、CrowdStrike、Palo Alto、Datadog、Palantir）。
+"""公司層的相對倍數與同業現價 P/S（2026-12-24；七家使用：HubSpot、CrowdStrike、Palo Alto、Datadog、Palantir、Cloudflare、Intuit）。
 
 不改共用的 relmult_hist.py、peer_fundamentals_*.csv 與 out/*.json，只在讀取後修正四件事：
 1. 同業名單可移除被收購對象或增列直接對手，歷史相對值以同一份名單重算；
@@ -40,7 +40,7 @@ def load(company, ticker, peers, date):
             g[t] = list(csv.DictReader(open(os.path.join(DATA, "relmult_hist", t + ".csv"), encoding="utf-8-sig")))[-1]
             g[t] = float(next(v for k, v in g[t].items() if k and "年增" in k)); prox.append(t)
     use = {t: v for t, v in g.items() if v >= 0.02}           # 與共用庫同：年增低於 2% 不進成長中位
-    med = st.median(use.values()); og = TG["growth"][ticker]["g"]
+    med = st.median(use.values()); og = TG.get("growth_core", {}).get(ticker, TG["growth"][ticker])["g"]   # 同業法只套核心營收的公司，成長比也用核心
     old = dict(base=clip(G["geo_base"]), value=G["growth_ratio"]["value"], company_g=G["growth_ratio"]["company_g"], peer_g=G["growth_ratio"]["peer_median_g"], psg=G["psg_reading"])
     v = og / med; a = G["ps_reading"]; m = G["psg_stats"]
     b = m["median"] * v
@@ -56,7 +56,7 @@ def load(company, ticker, peers, date):
     return G
 
 
-SET = {"hubspot": ("HUBS", "CRM NOW WDAY ADBE INTU TEAM MNDY DOCU TWLO ZM DDOG"), "crowdstrike": ("CRWD", "PANW FTNT OKTA S CHKP"), "paloalto": ("PANW", "CRWD FTNT OKTA S CHKP"),
+SET = {"intuit": ("INTU", "SAP CRM NOW ADBE WDAY ADSK"), "cloudflare": ("NET", "CRWD PANW FTNT OKTA DDOG S"), "hubspot": ("HUBS", "CRM NOW WDAY ADBE INTU TEAM MNDY DOCU TWLO ZM DDOG"), "crowdstrike": ("CRWD", "PANW FTNT OKTA S CHKP"), "paloalto": ("PANW", "CRWD FTNT OKTA S CHKP"),
        "datadog": ("DDOG", "SNOW NET MDB DT ESTC"), "palantir": ("PLTR", "SNOW DDOG NET MDB NOW BAH LDOS CACI")}
 
 

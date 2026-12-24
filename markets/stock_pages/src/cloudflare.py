@@ -1,4 +1,4 @@
-"""Cloudflare（NET）個股閱讀頁 v2.1（2026-12-24 依模型 v0.4 重寫：CPU 運算合約、第四季新指引、核心成長與利益率起點）。用法：python3 cloudflare.py 輸出.html 清單.json（在 company-models 根目錄執行）。
+"""Cloudflare（NET）個股閱讀頁 v2.2（2026-12-24 依模型 v0.5：同業法移出 Zscaler、成長比與股數改同口徑）。用法：python3 cloudflare.py 輸出.html 清單.json（在 company-models 根目錄執行）。
 樣板同 CrowdStrike v2.0：圖 1 回答「看空靠的是什麼」。現價與日期讀模型 Val 頁，換價後重跑即可。本頁不改模型任何輸入。"""
 import re, sys
 from swp import *
@@ -36,7 +36,7 @@ cmpS = s.row("表2", "情境同業比較", "Val", A("Val", 31, "情境 Comparabl
 evS = s.row("表2", "情境企業價值（原始讀數）", "Val", A("Val", 40, "企業價值 EV"), "BCD", SC)
 tp_sbc = N("圖1", "現金流折現（股票薪酬加回）", "Val", f"B{A('Val', 32, 'DCF（股票薪酬加回）目標價')}")
 wacc = N("估值", "折現率", "Val", f"B{A('Val', 11, 'WACC')}")
-ps_peer = N("圖1", "同業中位股價營收比（7 家）", "Val", f"B{A('Val', 57, '同業中位 P/S')}")
+ps_peer = N("圖1", "同業中位股價營收比（6 家）", "Val", f"B{A('Val', 57, '同業中位 P/S')}")
 rel_ps = N("圖1", "歷史相對股價營收比（PS 讀數，歷史中位）", "RelHist", f"B{A('RelHist', s.find('RelHist', 'PS 讀數'), 'PS 讀數')}")
 relm = N("圖1", "歷史相對倍數", "Val", f"B{A('Val', 58, '歷史相對倍數')}")
 ps_own = N("圖1", f"Cloudflare 股價營收比（{PXD}）", "Val", f"B{A('Val', 62, 'Cloudflare 自身 P/S')}")
@@ -53,13 +53,14 @@ ev_need = N("表4", "現價隱含企業價值", "RevDCF", f"B{A('RevDCF', 7, '�
 evs_need = N("表4", "現價隱含 EV ÷ FY2027 營收", "RevDCF", f"B{A('RevDCF', 21, '現價隱含 EV')}")
 
 EXV = {"g", "ronic_x", "tax_c0", "tax_T", "tax_g", "tax_floor", "tax_ng", "ps_db", "tv_mid", "psu", "opt_perf", "dil", "bb", "ysd", "best_stack",
-       "scn_collapse", "ev_floor", "ext_on", "sbc_basis_old", "ext_only", "sbc_nc", "amort_run"}
+       "scn_collapse", "ev_floor", "ext_on", "sbc_basis_old", "ext_only", "sbc_nc", "amort_run", "cmp_sh", "rel_today", "rel_now"}
 sens_wide(s, extra_val=EXV)
 R = lambda key, side: next(x["r"] for x in s.sens_rows if x["key"] == key and x["side"] == side)
 byr = {x["r"]: x for x in s.sens_rows}
 tp_relhi = byr[R("rel_adj", "高")]["tp"]
 tp_w30 = byr[R("w_dcf", "低")]["tp"]
 tp_best = byr[R("best_stack", "高")]["tp"]
+tp_psonly = byr[R("rel_ps_only", "高")]["tp"]
 tp_gu = byr[R("gu_27", "高")]["tp"]
 op_rows = [x for x in s.sens_rows if not x["val"]]
 op_max = max(op_rows, key=lambda x: x["tp"])
@@ -69,11 +70,11 @@ up_w30, up_relhi = U(tp_w30), U(tp_relhi)
 ways = [("現金流折現（股票薪酬當成本）", tp_dcf), ("現金流折現（股票薪酬加回）", tp_sbc), ("模型目標價（兩法各半）", tp), ("現金流折現權重取低", tp_w30),
         ("兩法各半，相對倍數取高", tp_relhi), ("只看同業比較（歷史相對倍數）", tp_cmp), ("兩法各半，相對倍數停在現況", tp_now), ("只看同業比較，相對倍數停在現況", cmp_now)]
 c0 = card("c0", "圖 1｜本頁最重要的一張", "看空靠的是什麼：現金流撐不起價格，還是倍數回落？",
-          f"<b>主要靠現金流。</b>同業比較 {fmt(tp_cmp, 0)} {UN}（{spct(U(tp_cmp), 0)}），幾乎就是現價；現金流折現每股只有 {fmt(tp_dcf, 1)} {UN}，股票薪酬加回也只有 {fmt(tp_sbc, 1)}。兩法各半才得到 {fmt(tp, 0)}（{rate}）。"
+          f"<b>主要靠現金流。</b>同業比較 {fmt(tp_cmp, 0)} {UN}（{spct(U(tp_cmp), 0)}），{"高於現價" if tp_cmp > s.px2 else "接近現價"}；現金流折現每股只有 {fmt(tp_dcf, 1)} {UN}，股票薪酬加回也只有 {fmt(tp_sbc, 1)}。兩法各半才得到 {fmt(tp, 0)}（{rate}）。"
           f"所以相信看空，就要相信「股票薪酬是真的成本、現金流最後要撐得起價格」。只看同業倍數的人會得到{rating(U(tp_cmp))}；倍數停在現況（同業的 {fmt(rel_own, 1)} 倍）則兩法各半是 {fmt(tp_now, 0)}（{rating(U(tp_now))}）。"
           f"離{OTH}只有 {fmt(dist, 1)} 個百分點。",
           hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"收盤 {fmt(s.px2, 2)}"), ml=300),
-          f"長條顏色＝該算法照評等規則的評等。同業比較＝同業中位股價營收比 {fmt(ps_peer, 1)} 倍（Zscaler、CrowdStrike、Palo Alto、Fortinet、Okta、Datadog、SentinelOne）× 相對倍數 × 一年後的近四季核心營收，再加 CPU 運算合約的現值（每股約 {fmt(cc_ps, 1)} {UN}）；「停在現況」兩列是本頁按比例換算，合約部分不動。",
+          f"長條顏色＝該算法照評等規則的評等。同業比較＝同業中位股價營收比 {fmt(ps_peer, 1)} 倍（CrowdStrike、Palo Alto、Fortinet、Okta、Datadog、SentinelOne；Zscaler 已宣布被收購，不計入）× 相對倍數 × 一年後的近四季核心營收，再加 CPU 運算合約的現值（每股約 {fmt(cc_ps, 1)} {UN}）；「停在現況」兩列是本頁按比例換算，合約部分不動。",
           "Val!B16:B18、B32、B57:B63；Sens 頁 w_dcf、rel_adj 案。")
 
 Y = [f"FY{y}" for y in range(2024, 2033)]
@@ -143,15 +144,15 @@ one_fl = [x for x in one if rating(U(x["tp"])) != rate]
 tp_sbcx = N("圖1", "對照：股票薪酬加回的加權目標價", "Sens", f"G{s.find('Sens', '股票薪酬加回')}")
 rset = lambda xs: "、".join(f"{k} {n} 個" for k in ("強力放空", "放空", "中立", "買進") for n in [sum(rating(U(x["tp"])) == k for x in xs)] if n)
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
-          f"<b>方向不變，但「放空」與「強力放空」之間很容易換。</b>營運面單獨換一項，目標價落在 {fmt(min(x['tp'] for x in one), 0)}～{fmt(max(x['tp'] for x in one), 0)} {UN}，{'都仍是' + rate if not one_fl else '其中 ' + str(len(one_fl)) + ' 個會改評等（' + rset(one_fl) + '）'}。"
+          f"<b>換營運假設，評等不變；換估值方法，評等就會變。</b>營運面單獨換一項，目標價落在 {fmt(min(x['tp'] for x in one), 0)}～{fmt(max(x['tp'] for x in one), 0)} {UN}，{'都仍是' + rate if not one_fl else '其中 ' + str(len(one_fl)) + ' 個會改評等（' + rset(one_fl) + '）'}。"
           f"核心成長取公司歷史最低、又不計合約時是 {fmt(byr[R('low_combo', '低')]['tp'], 0)}（{rating(U(byr[R('low_combo', '低')]['tp']))}）。"
-          f"估值面影響大得多：相對倍數低高是 {fmt(byr[R('rel_adj', '低')]['tp'], 0)}～{fmt(tp_relhi, 0)}，現金流折現權重降到三成是 {fmt(tp_w30, 0)}（{rating(U(tp_w30))}）。"
+          f"估值面影響大得多：相對倍數停在現況、相對倍數取高、現金流折現權重降到三成，都會變成中立；只用歷史中位倍數則是強力放空。相對倍數低高是 {fmt(byr[R('rel_adj', '低')]['tp'], 0)}～{fmt(tp_relhi, 0)}，現金流折現權重降到三成是 {fmt(tp_w30, 0)}（{rating(U(tp_w30))}）。"
           f"另一個對照：現金流折現把股票薪酬加回，加權 {fmt(tp_sbcx, 1)} {UN}（{rating(U(tp_sbcx))}）。",
           ch1, f"每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝照評等規則的評等，用收盤 {fmt(s.px2, 2)} {UN} 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。", "Val!B16；Sens 頁各案。")
 sec1 = sec("s1", "1　命題與核心問題",
            f"<b>命題：</b>AI 代理會讓網路流量、資安與開發者平台的用量變大，Cloudflare 是受惠者，模型的核心營收 2027 年增 {pct(gc[3], 0)}，另外還有 79 億美元的運算合約。分歧在價格：市值約 {fmt(mcap / 1000, 0)} 十億美元，是近四季營收的 {fmt(ps_own, 0)} 倍；"
            f"但扣掉股票薪酬（約占營收 {pct(sbcr[3], 0)}）與資本支出後，2028 年起每年的無槓桿自由現金流只有約 {fmt(fcff[1], 0)} {MU}。"
-           f"<b>核心問題：看空靠的是什麼？</b>靠現金流撐不起價格；只看同業倍數，現價並不貴（圖 1）。") + c0 + t1 + c1
+           f"<b>核心問題：看空靠的是什麼？</b>靠現金流撐不起價格；只看同業倍數，現價並不貴（圖 1）。這個「不貴」本身靠一個假設：相對倍數 {fmt(relm, 2)} 倍。只用歷史中位 {fmt(rel_ps, 2)} 倍時，目標價是 {fmt(tp_psonly, 0)} {UN}（{rating(U(tp_psonly))}）。") + c0 + t1 + c1
 
 four = [("現金流折現", tp_dcf), ("同業比較（股價營收比）", tp_cmp), ("兩法各半（主要目標價）", tp), ("賣方平均（11-09，只作對照）", cons)]
 c2 = card("c2", "圖 2", "四個目標價對收盤，各在哪裡？",
@@ -201,8 +202,8 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
 pend = box("之後要滾進模型的事項（本頁沒有改模型）", ["<b>第四季財報與 2027 年指引</b>（預計 2027-02）。", "<b>賣方共識</b>仍是合約公布前（11-09）的數字，新的平均值沒有取得。", "<b>無風險利率</b>停在 12-02，尚未更新。"], cls="pend")
 sec9 = sec("s9", "7　資料狀態") + t9 + inval + pend
 
-banner = (f"<p>Cloudflare 收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}，離{OTH}只差 {fmt(dist, 1)} 個百分點。看空的是價格不是生意：股價是營收的 {fmt(ps_own, 0)} 倍，但扣掉股票薪酬後，現金流撐不起這個價格。</p>")
-obs = [f"<b>評等：{rate}，貼近{OTH}的界線。</b>現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 0)} {UN}；同業比較幾乎等於現價，看空全部來自現金流。",
+banner = (f"<p>Cloudflare 收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。看空的是價格不是生意：股價是營收的 {fmt(ps_own, 0)} 倍，但扣掉股票薪酬後，現金流撐不起這個價格。</p>")
+obs = [f"<b>評等：{rate}，離{OTH}差 {fmt(dist, 1)} 個百分點；這一級由估值方法決定，信心不高。</b>現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 0)} {UN}；同業比較{"高於" if tp_cmp > s.px2 else "接近"}現價，看空全部來自現金流。",
        f"<b>為什麼看空：現金流撐不起價格。</b>核心營收 2027 年增 {pct(gc[3], 0)}，但股票薪酬約占營收 {pct(sbcr[3], 0)}；2028 年起扣掉股票薪酬後的現金流每年約 {fmt(fcff[1], 0)} {MU}，市值約 {fmt(mcap / 1000, 0)} 十億美元。",
        f"<b>新合約沒有改變結論。</b>79 億美元的合約每股只值約 {fmt(cc_ps, 1)} {UN}，因為要先花 23 億美元買設備。",
        f"<b>最大的風險是倍數。</b>股價營收比是同業的 {fmt(rel_own, 1)} 倍，歷史中位是 {fmt(rel_ps, 2)} 倍；停在現況是{rating(U(tp_now))}。",
@@ -211,4 +212,4 @@ tiles = [("收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 
          ("同業比較", fmt(tp_cmp, 0), UN, f"相對倍數 {fmt(relm, 2)}"), ("股價營收比", fmt(ps_own, 1), "倍", f"同業的 {fmt(rel_own, 1)} 倍"), (f"離{OTH}", fmt(dist, 1), "百分點", "")]
 foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；收盤取自 Yahoo Finance 日線。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s8", "6 對帳"), ("s9", "7 資料狀態")]
-build(s, "Cloudflare（NET）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.1", rec=False, navs=navs)
+build(s, "Cloudflare（NET）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.2", rec=False, navs=navs)
