@@ -14,7 +14,7 @@ base_raw = os.path.join(WD, "base_raw.xlsx")
 subprocess.run([sys.executable, os.path.join(HERE, "build_tencent.py"), base_raw], check=True, env=dict(os.environ, ROWMAP=rm_path), stdout=subprocess.DEVNULL)
 rm = json.load(open(rm_path, encoding="utf-8"))
 VR = rm["VR"]
-NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "sh_val", "fxh", "fxu", "ptok_idx", "tok_mult", "route", "ps_med_in", "hc_l", "hc_u", "pp_k", "lease_in", "dps_g", "fin_net", "og_y", "life", "nci_pl"}
+NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "sh_val", "fxh", "fxu", "ptok_idx", "tok_mult", "route", "ps_med_in", "hc_l", "hc_u", "pp_k", "lease_in", "dps_g", "fin_net", "og_y", "life", "nci_pl", "dep_sl", "comp_nci", "lease_r", "tax"}
 
 
 def recalc(raw, tag):
@@ -47,6 +47,8 @@ def run(case):
 
 bx = recalc(base_raw, "base")
 base = read(bx)
+_bv = openpyxl.load_workbook(bx, data_only=True)["Val"]
+base_rm = {"base_" + k: _bv.cell(VR["rm_" + v], 2).value for k, v in (("rel", "geo"), ("cg", "cg"), ("pg", "pg"))}
 fp = openpyxl.load_workbook(bx, data_only=True)["Sens"].cell(rm["SE_FP"], 4).value
 res = {}
 if os.environ.get("SOLVE_ONLY") and os.path.exists(OUT):   # 只重做反解，沿用既有案例
@@ -83,5 +85,5 @@ for it in range(7):
 fmt = "0.0%" if abs(b0) < 1 else "0.00"
 lab = [x for x in rm["SENS_DEF"] if x[0] == k][0][3]
 sol.update({"base": b0, "label": lab.split("（")[0], "fmt": fmt})
-json.dump({"base_tp": base["tp"], "fp": fp, "cases": res, "solve": sol}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump({"base_tp": base["tp"], **base_rm, "fp": fp, "cases": res, "solve": sol}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("base", base["tp"], "solve", sol)

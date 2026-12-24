@@ -1,14 +1,14 @@
 #!/bin/bash
-# Cognizant 個股模型 v0.2.1：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/cognizant/make_v02.sh            # 沿用已提交的 data/sens_v021_20261224.json 與 data/rev_solve_v021.json
+# Cognizant 個股模型 v0.3：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/cognizant/make_v02.sh            # 沿用已提交的 data/sens_v03_20261224.json 與 data/rev_solve_v03.json
 #   SENS=1 bash software_ai/cognizant/make_v02.sh     # 改了輸入或公式後重跑敏感度與反解（約 90 次整本重算）
 #   WD=/tmp/g14/cognizant/wd TMPDIR=/tmp/g14/cognizant/tmp JOBS=1 SENS=1 bash ...   # 指定暫存與 LibreOffice 設定檔位置（$WD/lo；敏感度的設定檔在 TMPDIR 下）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 F=software_ai/cognizant
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
-S=$F/data/sens_v021_20261224.json; RV=$F/data/rev_solve_v021.json
-OUT=$F/dist/20261224_Cognizant個股模型_v0.2.1.xlsx
+S=$F/data/sens_v03_20261224.json; RV=$F/data/rev_solve_v03.json
+OUT=$F/dist/20261224_Cognizant個股模型_v0.3.xlsx
 # Tokenomics 重現檢查：找不到目錄就失敗，不得靜默略過
 TKDIR="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
 [ -d "$TKDIR" ] || { echo "找不到 Tokenomics clone：$TKDIR（設 TOKENOMICS_DIR）；--check 不得略過"; exit 1; }

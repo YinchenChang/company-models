@@ -63,6 +63,12 @@ for y, pbt, tax, nci, nio, src in (("FY2024", 31213, 10837, 4398, 15977, U_Y25 +
     add("所得稅", tax, MJ, FY[y], JG, src, "Verified")
     add("非控制權益淨利", nci, MJ, FY[y], JG, src, "Verified")
     add("歸屬母公司淨利", nio, MJ, FY[y], JG, src, "Verified")
+# ---- 子公司 Cygames（少數股權主要在這裡；2026-12-24 補）----
+_CY = "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf 有價證券報告書 FY2025「関係会社の状況」（2026-12-24 讀取）"
+add("Cygames：母公司表決權比例", 64.5, "%", "2025-09-30", JG, _CY, "Verified")
+add("Cygames：淨資產", 219861, MJ, "2025-09-30", JG + "；單體", _CY, "Verified")
+add("Cygames：總資產", 258991, MJ, "2025-09-30", JG + "；單體", _CY, "Verified")
+add("Cygames：淨利", 21782, MJ, FY["FY2025"], JG + "；單體", _CY, "Verified")
 add("經常利益", 78884, MJ, FY["FY2026"], JG, U_TAN, "Verified")
 add("基本 EPS", 31.56, "日圓", FY["FY2024"], JG, U_SA + "income-statement", "Verified")
 add("基本 EPS", 62.52, "日圓", FY["FY2025"], JG, U_TAN, "Verified")
@@ -162,7 +168,7 @@ add("公司指引：營業利益", 66000, MJ, "FY2027", "合併；年增 −14.6
 add("公司指引：歸屬母公司淨利", 35000, MJ, "FY2027", "合併", U_TAN, "Interested-party", "公司指引")
 add("公司指引：營業利益（期初）", 55000, MJ, "FY2026", "期初指引 50,000–60,000 區間中點；實績 77,249", U_GB25, "Interested-party", "公司指引；區間式指引因遊戲事業難預測")
 add("公司指引：營業利益（期初）", 42000, MJ, "FY2025", "期初指引 420 億（第三方簡報轉載，未回原檔）；實績 71,702", U_DK, "Interested-party", "公司指引")
-add("5 年 Beta", 0.64, "倍", "2026-10-22 頁面", "資料商 5 年月報酬；第二來源未找到", "https://stockanalysis.com/quote/tyo/4751/statistics/", "Verified")
+add("5 年 Beta", 0.64, "倍", "2026-10-22 頁面", "資料商 5 年月報酬；Investing.com 2026-12-24 頁面為 0.68", "https://stockanalysis.com/quote/tyo/4751/statistics/", "Verified")
 add("AI：公司自建 AI 代理", "極（創意製作）、審查 AI、CA-GAS（搜尋廣告帳戶設定，新）、自動績效 AI（新）、CA Assistant", "文字", "FY2026", "公司簡報揭露；無營收、token 量或任務量", U_DK, "Interested-party", "管理層對市場說明 AI 投資")
 add("AI：ChatGPT 廣告銷售", "極予測TD 開始販售 ChatGPT 廣告", "文字", "FY2026 Q3（2026-08-07 報導）", "僅文字，無金額", U_GB3Q, "Interested-party", "管理層對市場說明 AI 機會")
 add("AI：組織", "2026-06 設 AI 搜尋行銷部門與 Next（趨勢媒體）部門", "文字", "2026-06", "僅文字", U_DK + "；" + U_GB3Q, "Interested-party", "管理層對市場說明")

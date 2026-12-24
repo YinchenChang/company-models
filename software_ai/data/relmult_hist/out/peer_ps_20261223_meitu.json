@@ -8,7 +8,7 @@
    "own_ps": 3.2634,
    "groups": {
     "all": {
-     "peer_median_ps": 3.0731,
+     "peer_median_ps": 2.9956,
      "n_peers": 3,
      "n_listed": 3,
      "missing": [],
@@ -17,14 +17,14 @@
      "peers": {
       "KUAISHOU": 0.5968,
       "TENCENT": 3.4549,
-      "ADBE": 3.0731
+      "ADBE": 2.9956
      },
      "db_last_quarter": {
       "q": "2026-06-30",
       "median": 4.16,
       "n_peers": 3
      },
-     "change_vs_db": -0.2612740384615384,
+     "change_vs_db": -0.2799038461538461,
      "note": ""
     }
    }

@@ -13,7 +13,7 @@ from openpyxl.workbook.defined_name import DefinedName
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SCR = os.environ.get("ZS_SCRATCH") or ("/home/claude/scratch/zscaler" if os.path.isdir("/home/claude/scratch") else os.path.join(__import__("tempfile").gettempdir(), "scratch", "zscaler"))
-VER, VDATE = "0.3", "20261203"
+VER, VDATE = "0.4", "20261224"
 # 市場輸入（現價、rf、同業 P/S、CrowdStrike 收盤與目標價）一律在建置時讀共用資料檔，不寫死（工作單 G14 第 1 節）
 import csv, importlib.util
 _px_spec = importlib.util.spec_from_file_location("swai_px", os.path.join(ROOT, "software_ai", "data", "tools", "px.py"))
@@ -63,6 +63,39 @@ RELJ = json.load(open(os.path.join(ROOT, "software_ai", "data", "relmult_hist", 
 RELG = RELJ["groups"]["all"] if "groups" in RELJ else RELJ
 PSJ = json.load(open(os.path.join(ROOT, "software_ai", "data", "relmult_hist", "out", PSFILE), encoding="utf-8"))
 PSG = PSJ["companies"]["zscaler"]["groups"]["all"]
+# v0.4：同業中位剛好落在哪一家會左右結果，故並列其他同業組合；每種組合用同一支共用程式、同一批歷史資料重算自己的相對倍數。只讀共用庫，不寫檔。
+def _alt_peers():
+    import importlib.util, statistics
+    sp = importlib.util.spec_from_file_location("swai_rmh", os.path.join(ROOT, "software_ai", "data", "tools", "relmult_hist.py"))
+    rm = importlib.util.module_from_spec(sp); sp.loader.exec_module(rm); rm.write_csv = lambda R: None
+    P7 = ["PANW", "CRWD", "FTNT", "CHKP", "NET", "OKTA", "S"]
+    sets = [("p4", "Fortinet 模型那組換成 ZS 看的 4 家（PANW、CRWD、FTNT、CHKP）", P7[:4]), ("xCRWD", "7 家拿掉 CRWD（併購買方）", [q for q in P7 if q != "CRWD"]), ("xFTNT", "7 家拿掉 FTNT", [q for q in P7 if q != "FTNT"])]
+    res = rm.analyse("zscaler_alt", "ZS", {"all": P7, **{k: q for k, _, q in sets}})[0]
+    if abs(res["groups"]["all"]["geo_base"] - RELG["geo_base"]) > 1e-9: raise SystemExit("共用庫重算的 7 家係數與 out/zscaler.json 不同")
+    res["groups"]["all"] = _org(res["groups"]["all"], rm)
+    out = []
+    for k, lab, q in sets:
+        g = _org(res["groups"][k], rm); st = g["ps_stats"]
+        out.append(dict(key=k, label=lab, peers=q, ps_med=statistics.median([PSG["peers"][x] for x in q]), geo=g["geo_base"], rel=min(max(g["geo_base"], st["min"]), st["max"]), lo=st["min"], hi=st["max"]))
+    return out, res["groups"]["all"]
+# 2026-12-24（獨立挑戰後；規格第 5 節第 4 條）：成長比兩邊都剔除併購。本公司用不含 Red Canary 的 ARR 年增 20.4%（3,630÷3,015−1，營收口徑未揭露，以 ARR 代理）；
+# 同業 PANW 用不含 CyberArk、Chronosphere 的營收年增 14.4%（FY2026 營收 11,480 − 併入後貢獻 930，10-K 附註 8；FY2025 9,221）。其餘同業的併購金額小或未揭露，沿用近四季。
+OWN_G, PEER_G = 3630 / 3015 - 1, {"PANW": (11480 - 930) / 9221 - 1}
+def _org(g, rm):
+    import copy, statistics
+    g = copy.deepcopy(g); gr = g["growth_ratio"]; q = gr["quarter"]; gg = {}
+    for t in gr["peers_used"]:
+        gg[t] = PEER_G.get(t) or next(x["g"] for x in rm.build_points(t, True)["pts"] if str(x["qe"]) == q)
+    m = statistics.median(gg.values()); k = OWN_G / m / gr["value"]
+    gr.update(company_g_raw=gr["company_g"], value_raw=gr["value"], company_g=OWN_G, peer_median_g=m, value=OWN_G / m)
+    g["geo_raw"] = g["geo_base"]
+    g["psg_reading"] *= k; g["geo_base"] *= k ** 0.5
+    for x in ("low", "high"): g["sens"][x] *= k ** 0.5
+    for x in ("psg_only", "psg_low", "psg_high"): g["sens"][x] *= k
+    g["divergence"] = abs(g["psg_reading"] / g["ps_reading"] - 1); g["divergence_gt_30pct"] = g["divergence"] > 0.30
+    g["base_source"] = "PS 與 PSG 兩讀數幾何平均；成長比兩邊剔除併購（Derived）"
+    return g
+ALT, RELG = _alt_peers()
 OUTNAME = f"{VDATE}_Zscaler個股模型_v{VER}.xlsx"
 TKJ = os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json")
 TK = json.load(open(TKJ, encoding="utf-8"))
@@ -84,6 +117,7 @@ SRC = {  # 出處縮寫
     "Q27Q1": "ZS 10-Q FY2027 Q1（季度截至 2026-10-31；2026-12-02 提交；accession 0001713683-26-000257）" + PAIR + "1713683/000171368326000257/zs-20261031.htm",
     "R24Q4B": "（FY2022–FY2023 現金流量表 SBC 取自 R23Q4 與 R24Q4 新聞稿）",
     "CALL4": "Nasdaq.com「Zscaler Q4 Earnings Call Highlights」（法說會摘要，媒體轉述）https://www.nasdaq.com/articles/zscaler-q4-earnings-call-highlights",
+    "R27Q1": "ZS 8-K（Item 2.02）附件 99.1 FY2027 Q1 財報新聞稿（2026-11-23；accession 0001193125-26-470942）" + PAIR + "1713683/000119312526470942/d255961dex991.htm",
     "DEAL1": "ZS 8-K 附件 99.1 併購聯合新聞稿（2026-11-23）" + PAIR + "0001713683/000119312526471211/d115803dex991.htm",
     "DEAL2": "ZS 8-K 合併協議摘要（協議日 2026-11-22）" + PAIR + "0001713683/000119312526471211/d115803d8k.htm",
     "SAZ": ("StockAnalysis.com ZS 報價頁 https://stockanalysis.com/stocks/zs/（At close: Nov 27, 2026, 1:00 PM EST）；第二來源 Fox Business 報價頁 https://www.foxbusiness.com/quote?stockTicker=ZS" if MKT_OLD else "software_ai/data/px/closes_" + PX.DATE + ".csv（代號 ZS；Yahoo Finance 日線收盤，未還原股利、交易所當地日期；tools/px.py 讀取）"),
@@ -122,7 +156,7 @@ def inp(key, item, unit, lo, base, hi, tag, src, note="", inc="", fmt="0.00"):
 PCT, PCT1, N0, N2 = "0.0%", "0.00%", "#,##0", "#,##0.00"
 
 sec("A. 日期、現價、股數與資產負債（評價日＝FY2026 年底 2026-07-31，最近一期法定資產負債表）")
-inp("data_date", "資料截止日（本版最晚一筆輸入）", "日期", None, (D(2026, 11, 27) if MKT_OLD else D(2026, 12, 2)), None, "Derived", ("研究包 data/facts_zscaler.csv 擷取日 2026-11-29；最晚資料為 2026-11-27 報價" if MKT_OLD else "FY2027 Q1 10-Q（2026-12-02 提交）與 2026-12-02 收盤（共用資料檔）；研究包 data/facts_zscaler.csv 擷取日 2026-12-03"), "README 首列分列資料截止日、成品日、股價基準日（原則第 10 節第 41 條）", "", "yyyy-mm-dd")
+inp("data_date", "資料截止日（本版最晚一筆輸入）", "日期", None, (D(2026, 11, 27) if MKT_OLD else datetime.datetime.strptime(PXD, "%Y-%m-%d")), None, "Derived", ("研究包 data/facts_zscaler.csv 擷取日 2026-11-29；最晚資料為 2026-11-27 報價" if MKT_OLD else "FY2027 Q1 10-Q（2026-12-02 提交）與共用資料檔收盤；研究包 data/facts_zscaler.csv 擷取日 2026-12-03"), "README 首列分列資料截止日、成品日、股價基準日（原則第 10 節第 41 條）", "", "yyyy-mm-dd")
 inp("px_date", "股價基準日（現價日" + ("；2026-11-27 為感恩節次日半日交易）" if MKT_OLD else "）"), "日期", None, D.strptime(PXD, "%Y-%m-%d"), None, "Verified", SRC["SAZ"], "目標時點＝本值加 12 個月（第 26 條）", "", "yyyy-mm-dd")
 inp("val_date", "評價日（FY2026 年底資產負債表日）", "日期", None, D(2026, 7, 31), None, "Verified", SRC["K26"] + "；資產負債表", ("FY2027 Q1（至 2026-10-31）預定 2026-12-02 發布（StockAnalysis 頁面所列），尚未發布，不在模型內" if not Q1ON else "FY2027 Q1（至 2026-10-31）10-Q 已於 2026-12-02 提交（現金與短期投資 3,891.2、可轉債帳面 1,696.7；淨現金比 7 月底多約 0.15 十億美元），本版仍沿用 FY2026 年底為評價日：FY2027 全年 FCFF 已含 Q1 現金流（Q1 FCF 416.5），改評價日須拆出期初段，否則重複計入；留待下一版（Recon 1c）。比照 Palo Alto v0.2.2 做法"), "", "yyyy-mm-dd")
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "公式", "折現期間自評價日起、持有期間自現價日起，Val 頁並列", "", "yyyy-mm-dd")
@@ -221,7 +255,7 @@ inp("ps_date", "同業 P/S 目標價格日", "日期", None, D.strptime(PXD, "%Y
 _stale = "、".join(PSG["stale"]) or "無"
 for tk, nm, kps, kpe, pev, pdt, psrc in PEERS:
     inp(kps, f"同業 P/S {nm}（{tk}；價格日 {PS_DATE[tk]}）", "x", None, PSG["peers"][tk], None, "Derived", SRC["PSF"], f"股權口徑（市值÷最新 TTM 營收）；價格日 {PS_DATE[tk]}，與現價日相差 {NSTALE[tk]} 個交易日" + ("；逾期（相差超過 2 個交易日）" if NSTALE[tk] > 2 else "；未逾期") + ("；收購方，價格受併購交易影響" if tk == "CRWD" else ""), "", "0.00")
-inp("rel_adj", "相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）", "x", "=rel_lo", "=rel_med", "=rel_hi", "Derived", "共用庫 software_ai/data/relmult_hist/out/zscaler.json（" + RELJ["generated"] + "）的 geo_base；base_source：" + RELG["base_source"] + "；同業 " + "、".join(RELG["peers"]) + "；RelHist 頁逐點", "基準＝PS 與 PSG 兩讀數的幾何平均；低／高＝共用庫 sens.low／sens.high；ps_only、psg_only 另列 Sens 案；列入承重輸入（第 18 條）", "", "0.00")
+inp("rel_adj", "相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）", "x", "=rel_lo", "=rel_med", "=rel_hi", "Derived", "共用庫 software_ai/data/relmult_hist/out/zscaler.json（" + RELJ["generated"] + "）；成長比兩邊剔除併購（本公司用不含 Red Canary 的 ARR 年增 20.4%，PANW 用不含 CyberArk 與 Chronosphere 的 14.4%）；base_source：" + RELG["base_source"] + "；同業 " + "、".join(RELG["peers"]) + "；RelHist 頁逐點", "基準＝PS 與 PSG 兩讀數的幾何平均；低／高＝共用庫 sens.low／sens.high；ps_only、psg_only 另列 Sens 案；列入承重輸入（第 18 條）", "", "0.00")
 
 sec("G. 只作對照的公司指引與共識（不進模型；指引為 Interested-party，只作參照，不作基準值）")
 for k, it, u, v, f in [
@@ -233,7 +267,7 @@ for k, it, u, v, f in [
     ("g_q1_rev_lo", "FY2027 Q1 營收指引（低）", "US$M", 935, N0), ("g_q1_rev_hi", "FY2027 Q1 營收指引（高）", "US$M", 939, N0),
     ("g_q1_op_lo", "FY2027 Q1 Non-GAAP 營業利益指引（低）", "US$M", 215, N0), ("g_q1_op_hi", "FY2027 Q1 Non-GAAP 營業利益指引（高）", "US$M", 217, N0),
     ("g_q1_eps_lo", "FY2027 Q1 Non-GAAP 稀釋 EPS 指引（低）", "US$", 1.15, N2), ("g_q1_eps_hi", "FY2027 Q1 Non-GAAP 稀釋 EPS 指引（高）", "US$", 1.16, N2)]:
-    inp(k, it, u, None, v, None, "Interested-party", SRC["R26Q4"] + "；Financial Outlook（約 2026-09-03）", "只作對照，不進模型", INC_CO + "；只作對照，不進模型", f)
+    inp(k, it, u, None, v, None, "Interested-party", SRC["R26Q4"] + "；Financial Outlook（約 2026-09-03）", "公司已於 2026-11-23 撤回（FY2027 Q1 新聞稿），只作歷史對照；只作對照，不進模型", INC_CO + "；只作對照，不進模型", f)
 for k, it, u, v, f in [
     ("g0_rev_lo", "FY2026 營收指引（低；2025-09 初始）", "US$M", 3265, N0), ("g0_rev_hi", "FY2026 營收指引（高；初始）", "US$M", 3284, N0),
     ("g1_rev_lo", "FY2026 營收指引（低；Q1 後 2025-11-25）", "US$M", 3282, N0), ("g1_rev_hi", "FY2026 營收指引（高；Q1 後）", "US$M", 3301, N0),
@@ -261,7 +295,9 @@ inp("dl_val", "公告隱含每股價值（2026-11-20 CRWD 收盤）", "US$", Non
 inp("dl_crwd", "CRWD 收盤價（" + PXD + "）", "US$", None, CRWD_CL, None, "Verified", ("StockAnalysis.com CRWD 報價頁 https://stockanalysis.com/stocks/crwd/（Nov 27, 2026, 1:00 PM EST；前收 209.30）；歷史價頁 https://stockanalysis.com/stocks/crwd/history/（11-20 收盤 229.44，× 1.135＝260.41，與公告值一致；11-27 收盤 217.20）" if MKT_OLD else "software_ai/data/px/closes_" + PX.DATE + ".csv（代號 CRWD；Yahoo Finance 日線收盤，未還原股利）；2026-11-20 收盤 229.44 × 1.135 ＝ 260.41 與公告值一致（上一版 StockAnalysis 歷史價頁）；上一版 11-27 收盤 217.20"), ("半日交易收盤；兩個頁面（報價頁、歷史價頁）同值，同一資料商" if MKT_OLD else "共用資料檔單一來源，非交易所原始資料"), "", N2)
 inp("dl_unaff", "ZS 未受干擾價格（2026-11-20 收盤；Derived）", "US$", None, 194.34, None, "Derived", "facts_zscaler.csv：併購隱含價 260.41 ÷ 1.34（溢價約 34%）反推，ZS 8-K 附件 99.1（accession 0001193125-26-471211）", "溢價為四捨五入，誤差約 ±0.5；未取得 11-20 原始收盤", INC_DEAL, N2)
 inp("dl_crwd_tp", ("CRWD 個股模型 v0.2.2 加權目標價（獨立經營口徑；本欄為 v0.2.2 讀數，已過時；現行 v0.2.3 為 66.23，全批更新時改）" if MKT_OLD else "CRWD 個股模型現行成品加權目標價（獨立經營口徑；建置時讀 " + CRWD_FILE + " Val 頁，不寫死）"), "US$", None, CRWD_TP, None, "Derived", ("software_ai/crowdstrike/dist/_待刪除/20261124_CrowdStrike個股模型_v0.2.2.xlsx（該檔已移入 _待刪除；已過時，現行 v0.2.3 為 66.23，全批更新時改），Val 頁「目標價（DCF 與 Comparable 加權）」（現價 226.61，上檔 −72.9%）" if MKT_OLD else "software_ai/crowdstrike/dist/" + CRWD_FILE + "，Val 頁「目標價（DCF 與 Comparable 加權）」（該檔現價 " + f"{CRWD_PX_AT:.2f}" + "，上檔 " + f"{CRWD_UP:+.1%}" + "）；建置時讀取"), "本模型內他公司輸出，非市場資料；CRWD 模型由 AI 軟體應用另一版本維護，改版時須重讀（重建本模型即重讀）", "", N2)
-inp("dl_fee", "ZS 付 CRWD 終止費（特定情形）", "US$M", None, 1400, None, "Verified", SRC["DEAL2"], "未載 CRWD 付 ZS 之費用；外部期限 2027-11-23（反壟斷條件未滿足時自動延至 2028-02-23）", INC_DEAL, N0)
+inp("dl_fee", "ZS 付 CRWD 終止費（特定情形）", "US$M", None, 1400, None, "Verified", SRC["DEAL2"], "合併協議全文（附件 2.1，https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803dex21.htm ）第 11.04(b) 條：終止費只有 Zscaler 付給 CrowdStrike 一種；反壟斷不過或期限屆滿，CrowdStrike 都沒有約定費用，Zscaler 股東沒有補償。公司預期 CrowdStrike FY2028 下半年（約 2027 年 8 月至 2028 年 1 月）交割；外部期限 2027-11-23（反壟斷條件未滿足時自動延至 2028-02-23；美國政府停擺另逐日延長，合計最多 60 天）", INC_DEAL, N0)
+inp("dl_p", "併購交割機率（只用於併購加權對照）", "%", 0.80, 0.90, 0.95, "Assumed", "參考 2026-12-18 現價對換股價值折讓約 2%：市價隱含約九成；沒有監管審查結果或股東表決可佐證", "區間 80%–95%；只影響 Val 頁併購加權對照，不影響加權目標價，所以 Sens 案的目標價不變", "", PCT)
+inp("dl_csh", "CRWD 流通股數（2026-11-19，10-Q 封面）", "百萬股", None, 1030.596521, None, "Verified", "CrowdStrike 10-Q（季度截至 2026-10-31；accession 0001535527-26-000038）封面；同 software_ai/crowdstrike/data/inputs/in.csv 的 sh_out", "算 20% 發行上限用；只作對照，不進模型", "", "#,##0.0")
 
 # ====================================================================== 歷史（Hist 頁）
 # 鍵: (項目, 單位, {年: 值}, 標記, 來源縮寫, 誘因)
@@ -686,7 +722,9 @@ def scenario(wb, ws, sc):
         ("tpdcfs", "DCF（股票薪酬加回）目標價（目標時點；對照，不進加權目標價）", "US$", "=MAX(0,C{vpss}*C{roll})"),
         ("tvsh", "永續價值占 EV", "%", '=IF(C{ev}>0,C{pvtv}/C{ev},"N/M")'),
         ("ttmt", "目標時點 TTM 營收（FY2027 ＋ 目標日距 FY2027 年底的比例 × FY2028 增量）", "US$M", "=F{rev}+MIN(1,MAX(0,(tp_date-DATE(2027,7,31))/365))*(G{rev}-F{rev})"),
-        ("tpcmp", "Comparable 目標價（同業中位 P/S × 歷史相對倍數 × 目標時點 TTM 營收 ÷ 評價日稀釋股數）", "US$", "=ps_med*rel_adj*C{ttmt}/C{shv}"),
+        # v0.4：同業與歷史 P/S 的市值都是「收盤 × 基本流通股數」，所以每股要除以基本股數（目標時點、含模型自己的淨發行與買回），不除以含未歸屬 RSU 的稀釋股數；DCF 仍用稀釋股數
+        ("shb", "目標時點基本股數（流通股 × (1＋年淨發行)^持有年數 − 年買回 ÷ 現價 × 持有年數；不含未歸屬 RSU、PSA 與選擇權）", "百萬股", "=sh_out*(1+dil)^((tp_date-px_date)/365)-bb/px*(tp_date-px_date)/365"),
+        ("tpcmp", "Comparable 目標價（同業中位 P/S × 歷史相對倍數 × 目標時點 TTM 營收 ÷ 目標時點基本股數）", "US$", "=ps_med*rel_use*C{ttmt}/C{shb}"),
         ("tps", "情境目標價（DCF 與 Comparable 依權重）", "US$", "=w_dcf*C{tpdcf}+(1-w_dcf)*C{tpcmp}"),
         ("gate", "收支關卡：FY2027–FY2031 自由現金流（扣股利）合計", "US$M", "=SUM(F{fcf}:J{fcf})"),
     ]
@@ -873,9 +911,16 @@ def valuation(wb, S, RW):
     for tk, nm, kps, kpe, pev, pdt, psrc in PEERS:
         put("ps_" + tk, f"同業 P/S：{nm}（價格日 {PS_DATE[tk]}）", "=" + kps, fmt="0.00")
     put("psmed", "同業中位 P/S（7 家；不做迴歸）", "=MEDIAN(B{ps_PANW}:B{ps_S})", fmt="0.00", bold=True)
-    put("adj", "歷史相對倍數（geo_base；PS 與 PSG 兩讀數幾何平均）", "=rel_adj", fmt="0.00", note="共用庫 relmult_hist（RelHist 頁；Derived）；主腿用 P/S 是為與 PS／PSG 相對值同口徑，避免重複計入利潤率差")
+    put("adj", "歷史相對倍數（geo_base；PS 與 PSG 兩讀數幾何平均）", "=MIN(MAX(rel_adj,rel_pmin),rel_pmax)", fmt="0.00", note="夾在本公司近 20 季相對 P/S 最低到最高之間（規格第 5 節第 3 條；基準未觸界）。共用庫 relmult_hist（RelHist 頁；Derived）；主腿用 P/S 是為與 PS／PSG 相對值同口徑，避免重複計入利潤率差")
     put("ttm", "目標時點 TTM 營收（A／B／C；US$M）", "=PL_A!C%d" % R["ttmt"], "=PL!C%d" % R["ttmt"], "=PL_C!C%d" % R["ttmt"], fmt="#,##0")
     put("cmp", "Comparable 目標價（A／B／C）", "=PL_A!C%d" % R["tpcmp"], "=PL!C%d" % R["tpcmp"], "=PL_C!C%d" % R["tpcmp"])
+    put("medwho", "同業中位數落在哪一家", '=IFERROR(' + "&".join('IF(ABS(B{ps_%s}-B{psmed})<0.000001,"%s","")' % (k[0], k[1]) for k in PEERS) + ',"")', note="7 家時中位數就是排序第 4 的那一家，同業比較等於拿這一家的 P/S 當尺")
+    wt = "(tp_wA*B{ttm}+tp_wB*C{ttm}+tp_wC*D{ttm})/PL!C%d" % R["shb"]
+    for a in ALT:
+        q = ALTROW[a["key"]]
+        put("alt_" + a["key"], "對照同業組合：" + a["label"] + "：加權目標價", f"=w_dcf*B{{tpdcf}}+(1-w_dcf)*RelHist!$B${q}*RelHist!$C${q}*" + wt, note=f'="同業中位 P/S "&TEXT(RelHist!$B${q},"0.00")&" × 係數 "&TEXT(RelHist!$C${q},"0.00")&"；上檔 "&TEXT(B{{alt_{a["key"]}}}/B{{px}}-1,"+0.0%;-0.0%")&"，"&' + tier_f("(B{alt_" + a["key"] + "}/B{px}-1)"))
+    put("alt_now", "對照：相對倍數改用現行值（ZS 現價 P/S ÷ 同業中位）：加權目標價", "=w_dcf*B{tpdcf}+(1-w_dcf)*px*sh_out/ttm_rev*" + wt, note='="現行相對值 "&TEXT(px*sh_out/ttm_rev/B{psmed},"0.00")&"（現價已含收購溢價）；上檔 "&TEXT(B{alt_now}/B{px}-1,"+0.0%;-0.0%")&"，"&' + tier_f("(B{alt_now}/B{px}-1)"))
+    put("brk", "跌破 −25%（中立變放空）的相對倍數臨界值（其餘不動）", "=(0.75*B{px}-w_dcf*B{tpdcf})/(1-w_dcf)/(B{psmed}*" + wt + ")")
     put("sec4b", "對照：前瞻本益比 Comparable（不進加權目標價；盈餘型倍數與 PS 相對值口徑不同）", bold=True)
     for tk, nm, kps, kpe, pev, pdt, psrc in PEERS:
         put("pe_" + tk, f"同業前瞻本益比：{nm}（價格日 {pdt}）", "=" + kpe, fmt="0.00")
@@ -891,15 +936,33 @@ def valuation(wb, S, RW):
     put("bdist", "加權上檔空間距最近評等邊界（百分點）", "=MIN(ABS(B{up}-0.5),ABS(B{up}-0.25),ABS(B{up}+0.25),ABS(B{up}+0.5))*100", fmt="0.0")
     put("bflag", "距邊界揭露（不到 5 個百分點才顯示）", '=IF(B{bdist}<5,"加權上檔空間距最近評等邊界只差 "&TEXT(B{bdist},"0.0")&" 個百分點","距最近評等邊界 "&TEXT(B{bdist},"0.0")&" 個百分點（未貼近）")')
     put("attr_d", "上檔空間歸因：DCF 貢獻（w × (DCF − 現價) ÷ 現價）", "=w_dcf*(B{tpdcf}-B{px})/B{px}", fmt="+0.0%;-0.0%")
-    put("attr_c1", "上檔空間歸因：Comparable 同業中位倍數貢獻（(1 − w) × (Comparable ÷ 調整係數 − 現價) ÷ 現價）", "=(1-w_dcf)*(B{tpcmp}/rel_adj-B{px})/B{px}", fmt="+0.0%;-0.0%")
-    put("attr_c2", "上檔空間歸因：歷史相對倍數調整貢獻（(1 − w) × (Comparable − Comparable ÷ 調整係數) ÷ 現價）", "=(1-w_dcf)*(B{tpcmp}-B{tpcmp}/rel_adj)/B{px}", fmt="+0.0%;-0.0%", note="三段相加＝加權上檔空間")
+    put("attr_c1", "上檔空間歸因：Comparable 同業中位倍數貢獻（(1 − w) × (Comparable ÷ 調整係數 − 現價) ÷ 現價）", "=(1-w_dcf)*(B{tpcmp}/rel_use-B{px})/B{px}", fmt="+0.0%;-0.0%")
+    put("attr_c2", "上檔空間歸因：歷史相對倍數調整貢獻（(1 − w) × (Comparable − Comparable ÷ 調整係數) ÷ 現價）", "=(1-w_dcf)*(B{tpcmp}-B{tpcmp}/rel_use)/B{px}", fmt="+0.0%;-0.0%", note="三段相加＝加權上檔空間")
+    # v0.4：併購加權對照。目標價與評等仍是獨立經營口徑；這裡把「交割換到 1.135 股 CRWD」與「破局回到獨立價值」按機率加權，CRWD 用市價與本庫模型目標價各算一次。
+    IP = wb.defined_names["dl_p"].attr_text; ILO, IHI = IP.replace("$E$", "$D$"), IP.replace("$E$", "$F$")
+    put("sec6", "併購加權對照（不進加權目標價；B 欄＝基準機率，C 欄＝低，D 欄＝高）", bold=True)
+    put("dp", "交割機率（Assumed）", "=dl_p", "=" + ILO, "=" + IHI, fmt="0%")
+    put("dmv", "交割價值：1.135 × CRWD 市價", "=dl_ratio*dl_crwd")
+    put("dtv", "交割價值：1.135 × 本庫 CrowdStrike 模型目標價", "=dl_ratio*dl_crwd_tp")
+    put("dmt", "併購加權價值（CRWD 用市價；破局用本模型獨立經營目標價）", *["=%s{dp}*$B{dmv}+(1-%s{dp})*$B{tp}" % (c, c) for c in "BCD"])
+    put("dmr", "上列對應的評等（CRWD 用市價）", *["=" + tier_f("(%s{dmt}/$B{px}-1)" % c) for c in "BCD"])
+    put("dtt", "併購加權價值（CRWD 用本庫模型目標價；破局用本模型獨立經營目標價）", *["=%s{dp}*$B{dtv}+(1-%s{dp})*$B{tp}" % (c, c) for c in "BCD"])
+    put("dtr", "上列對應的評等（CRWD 用本庫模型目標價）", *["=" + tier_f("(%s{dtt}/$B{px}-1)" % c) for c in "BCD"])
+    put("dbe", "CRWD 用本庫模型目標價時，交割機率超過多少就變放空", "=IF(B{tp}>0.75*B{px},(B{tp}-0.75*B{px})/(B{tp}-B{dtv}),0)", fmt="0%")
+    put("dcr", "本庫對 CrowdStrike 的估值評等（目標價 ÷ 市價 − 1 的級距）", "=" + tier_f("(dl_crwd_tp/dl_crwd-1)"))
+    put("dcp", "換股需發行的 CRWD 股數 ÷ 20% 上限（流通股＋未歸屬 RSU、PSA、選擇權）", "=dl_ratio*(sh_out+rsu+psu+opt)/(0.2*dl_csh)", fmt="0.0%", note="Derived，粗算；另計可轉債 if-converted 約 3.9 百萬股時更接近上限。超過時降低換股比例、差額以現金補足，總值大致不變")
+    put("dm2", "破局改回到未受干擾價 194.34：併購加權價值（CRWD 用市價）", *["=%s{dp}*$B{dmv}+(1-%s{dp})*dl_unaff" % (c, c) for c in "BCD"])
+    put("dm2r", "上列對應的評等（破局回未受干擾價，CRWD 用市價）", *["=" + tier_f("(%s{dm2}/$B{px}-1)" % c) for c in "BCD"])
+    put("dt2", "破局改回到未受干擾價 194.34：併購加權價值（CRWD 用本庫模型目標價）", *["=%s{dp}*$B{dtv}+(1-%s{dp})*dl_unaff" % (c, c) for c in "BCD"])
+    put("dt2r", "上列對應的評等（破局回未受干擾價，CRWD 用本庫模型目標價）", *["=" + tier_f("(%s{dt2}/$B{px}-1)" % c) for c in "BCD"])
     for r in range(3, put.r):
-        for col in (2, 3, 4):
+        for col in (2, 3, 4, 5):
             c = ws.cell(r, col)
             if isinstance(c.value, str) and "{" in c.value:
                 c.value = re.sub(r"\{(\w+)\}", lambda m: str(rows[m.group(1)]), c.value)
     for k in ("ke", "wacc"): bname(wb, k, f"Val!$B${rows[k]}")
     bname(wb, "pe_med", f"Val!$B${rows['pemed']}"); bname(wb, "ps_med", f"Val!$B${rows['psmed']}")
+    bname(wb, "rel_use", f"Val!$B${rows['adj']}")
     bname(wb, "pe_rel_live", f"Val!$B${rows['pxpe']}")
     ws.column_dimensions["A"].width = 78; ws.column_dimensions["E"].width = 70
     for c in "BCD": ws.column_dimensions[c].width = 14
@@ -907,12 +970,13 @@ def valuation(wb, S, RW):
 
 
 # ====================================================================== RelHist
+ALTROW = {a["key"]: 63 + i for i, a in enumerate(ALT)}   # RelHist 頁對照同業組合表的列號（上方逐季與讀數區少於 60 列）
 def relhist(wb, ws):
     g = RELG
     ws["A1"] = "RelHist — 歷史相對倍數（共用庫讀值）：本公司 ÷ 同業中位數的 PS 與 PSG 相對值；基準＝兩讀數幾何平均（Derived）"
     ws["A2"] = "來源：software_ai/data/relmult_hist/out/zscaler.json（" + RELJ["generated"] + "）；同業 " + "、".join(g["peers"]) + "；資料為共用庫自 StockAnalysis 季度比率頁取得。本頁數值為庫內讀值的逐點複製，改版時重讀 JSON。"
     ws["A3"] = RELJ["method"] + "。" + RELJ["align"] + "。" + RELJ["ttm_growth_method"]
-    ws["A4"] = "套用（G6）：Comparable 主腿為同業 P/S × 本頁相對倍數 × 目標時點 TTM 營收 ÷ 稀釋股數，與 PS／PSG 相對值同口徑（相對值已內含利潤率差，不再套到盈餘型倍數）；前瞻本益比 Comparable 只作對照列。"
+    ws["A4"] = "套用（G6）：Comparable 主腿為同業 P/S × 本頁相對倍數 × 目標時點 TTM 營收 ÷ 目標時點基本股數，與 PS／PSG 相對值同口徑（相對值已內含利潤率差，不再套到盈餘型倍數）；前瞻本益比 Comparable 只作對照列。"
     for j, h in enumerate(["財季末（對齊日曆季末）", "實際財季末", "ZS 市銷率", "同業中位市銷率", "同業家數", "PS 相對值", "PSG 相對值"]):
         ws.cell(6, 1 + j, h).font = BOLD
     r0 = 7
@@ -926,9 +990,10 @@ def relhist(wb, ws):
     items = [("PS 讀數（歷史中位）", g["ps_reading"], "rel_ps"), ("PSG 讀數（歷史中位 × 現行 TTM 成長比）", g["psg_reading"], "rel_psg"),
              ("相對倍數基準 geo_base（兩讀數幾何平均）", g["geo_base"], "rel_med"), ("Sens 低（sens.low）", g["sens"]["low"], "rel_lo"), ("Sens 高（sens.high）", g["sens"]["high"], "rel_hi"),
              ("PS 單獨（ps_only）", g["sens"]["ps_only"], None), ("PSG 單獨（psg_only）", g["sens"]["psg_only"], None),
-             ("PS 歷史最低／最高", g["sens"]["ps_low"], None), ("", g["sens"]["ps_high"], None), ("PSG 歷史最低／最高", g["sens"]["psg_low"], None), ("", g["sens"]["psg_high"], None),
+             ("PS 歷史最低／最高（係數的上下界）", g["ps_stats"]["min"], "rel_pmin"), ("", g["ps_stats"]["max"], "rel_pmax"), ("PSG 歷史最低／最高", g["sens"]["psg_low"], None), ("", g["sens"]["psg_high"], None),
              ("兩讀數差異（|PSG ÷ PS − 1|）", g["divergence"], None), ("差異是否超過 30%（1＝是）", 1 if g["divergence_gt_30pct"] else 0, "rel_div"),
-             ("成長比（本公司 ÷ 同業中位，TTM；NTM 未取得）", g["growth_ratio"]["value"], "rel_gr"), ("本公司 TTM 營收年增", g["growth_ratio"]["company_g"], None), ("同業中位 TTM 營收年增", g["growth_ratio"]["peer_median_g"], None),
+             ("成長比（本公司 ÷ 同業中位；兩邊剔除併購）", g["growth_ratio"]["value"], "rel_gr"), ("本公司年增（不含 Red Canary；ARR 代理）", g["growth_ratio"]["company_g"], None), ("同業中位年增（PANW 剔除 CyberArk、Chronosphere）", g["growth_ratio"]["peer_median_g"], None),
+             ("對照：未剔除併購的本公司 TTM 營收年增", g["growth_ratio"]["company_g_raw"], None), ("對照：未剔除併購的相對倍數", g["geo_raw"], None),
              ("有效點數 PS", g["valid_points"]["ps"], None), ("有效點數 PSG", g["valid_points"]["psg"], None)]
     for lab, v, nm in items:
         ws.cell(r, 1, lab); c = ws.cell(r, 2, v); c.font = BLUE; c.number_format = "0.00"
@@ -936,6 +1001,12 @@ def relhist(wb, ws):
         r += 1
     ws.cell(r, 1, "base_source"); ws.cell(r, 2, g["base_source"]); r += 1
     ws.cell(r, 1, "本公司現行前瞻本益比相對值（資料商，Val 頁；對照，不進基準）"); c = ws.cell(r, 2, "=pe_rel_live"); c.number_format = "0.00"
+    assert r < 60, r
+    ws.cell(61, 1, "對照同業組合：各組合的同業中位 P/S（價格日 " + PXD + "）與以同一批歷史資料重算的相對倍數（Derived；data/tools/relmult_hist.py；只作對照）").font = BOLD
+    for j, h in enumerate(["組合", "同業中位 P/S", "相對倍數（已夾在歷史範圍內）", "未夾住的相對倍數", "歷史最低", "歷史最高", "同業"]): ws.cell(62, 1 + j, h).font = BOLD
+    for a in ALT:
+        rr = ALTROW[a["key"]]; ws.cell(rr, 1, a["label"]); ws.cell(rr, 7, "、".join(a["peers"]))
+        for j, k in enumerate(("ps_med", "rel", "geo", "lo", "hi")): c = ws.cell(rr, 2 + j, a[k]); c.font = BLUE; c.number_format = "0.00"
     ws.column_dimensions["A"].width = 70
     for c in "BCDEFG": ws.column_dimensions[c].width = 18
 
@@ -1024,8 +1095,8 @@ def recon(wb, ws, R, V):
     def rng(m, lo, hi, dec="0.0"):
         return (f'=IF({m}>{hi},"高於指引上緣 "&TEXT(({m}/{hi}-1)*100,"{dec}")&" 個百分點",IF({m}<{lo},"低於指引下緣 "&TEXT((1-{m}/{lo})*100,"{dec}")&" 個百分點","落在指引區間內"))')
     P = lambda k, col="F": f"PL!{col}{R[k]}"
-    head("1. 合併層：FY2027 模型（情境 B）對公司指引與共識（指引只作對照，不進基準；X3）", ["項目", "模型（情境 B）", "指引低", "指引高", "共識", "判定（模型對指引）", "說明"])
-    row("rev", ["FY2027 營收（US$M）", "=" + P("rev"), "=g_rev_lo", "=g_rev_hi", "=cons_rev27", rng("B{r}", "C{r}", "D{r}", "0.00"), "指引 2026-09-03（FY2026 Q4 財報）；共識 44 家 2026-11-26；模型不向指引收斂；指引不含 CrowdStrike 併購"], [None, N0, N0, N0, N0])
+    head("1. 合併層：FY2027 模型（情境 B）對公司舊指引與共識（公司已於 2026-11-23 撤回指引，下列指引只作歷史對照；X3）", ["項目", "模型（情境 B）", "指引低", "指引高", "共識", "判定（模型對指引）", "說明"])
+    row("rev", ["FY2027 營收（US$M）", "=" + P("rev"), "=g_rev_lo", "=g_rev_hi", "=cons_rev27", rng("B{r}", "C{r}", "D{r}", "0.00"), "舊指引 2026-09-03 發布、2026-11-23 撤回；共識 44 家 2026-11-26；模型不向指引收斂；指引不含 CrowdStrike 併購"], [None, N0, N0, N0, N0])
     row("arr", ["FY2027 年底 ARR（US$B；模型）對指引（US$M 換算）", "=" + P("ARR"), "=g_arr_lo/1000", "=g_arr_hi/1000", None, rng("B{r}", "C{r}", "D{r}"), "ARR 為公司自訂指標；單位成長為 Assumed，不以指引校準"], [None, "0.000", "0.000", "0.000"])
     row("ngop", ["FY2027 Non-GAAP 營業利益（US$M）", "=" + P("ngebit"), "=g_ngop_lo", "=g_ngop_hi", None, rng("B{r}", "C{r}", "D{r}"), "指引約 23.7% 營業利益率；模型基準為 FY2026 實績起點加每年改善，扣 AI 增量成本"], [None, N0, N0, N0])
     row("nm", ["FY2027 Non-GAAP 營業利益率（指引為中點營業利益 ÷ 中點營收）", "=" + P("ngm"), "=(g_ngop_lo+g_ngop_hi)/(g_rev_lo+g_rev_hi)", "=(g_ngop_lo+g_ngop_hi)/(g_rev_lo+g_rev_hi)", None, '=IF(B{r}>D{r},"高於指引 "&TEXT((B{r}-D{r})*100,"0.0")&" 個百分點",IF(B{r}<C{r},"低於指引 "&TEXT((C{r}-B{r})*100,"0.0")&" 個百分點","與指引相同"))', "Derived"], [None, "0.0%", "0.0%", "0.0%"])
@@ -1042,7 +1113,7 @@ def recon(wb, ws, R, V):
     if Q1ON:
         row("q1_rev", ["FY2027 Q1 營收（US$M；Q4 財報時對 Q1 的指引中點對實績）", "=(g_q1_rev_lo+g_q1_rev_hi)/2", None, None, None, "=Q!C%d" % Q1R["rev"], "=F{r}/B{r}-1"], [None, "#,##0.0", None, None, None, "#,##0.0", "+0.0%;-0.0%"])
         row("q1_op", ["FY2027 Q1 Non-GAAP 營業利益（US$M；同上）", "=(g_q1_op_lo+g_q1_op_hi)/2", None, None, None, "=Q!C%d" % Q1R["ngebit"], "=F{r}/B{r}-1"], [None, "#,##0.0", None, None, None, "#,##0.0", "+0.0%;-0.0%"])
-        row("q1_new", ["FY2027 新指引（Q1 財報同時發布者）與 Q1 稀釋 EPS", "未取得", None, None, None, "缺 FY2027 Q1 財報新聞稿（8-K 附件 99.1）：SEC 申報索引（2026-12-02 擷取）查無該 8-K，公司 IR 頁面連不上；10-Q 不含指引與 non-GAAP EPS。本表與 Recon 第 1 節仍用 2026-09-03 的 FY2027 指引（舊指引），不得視為最新", "未找到"])
+        row("q1_new", ["FY2027 指引現況與 Q1 Non-GAAP 稀釋 EPS（US$）", "已撤回", None, None, None, 1.23, "公司 2026-11-23 的 FY2027 Q1 新聞稿寫明因與 CrowdStrike 的交易撤回先前指引、取消原定法說會；沒有新指引。來源：ZS 8-K（Item 2.02）附件 99.1，accession 0001193125-26-470942（網址見 Sources 頁）"], [None, None, None, None, None, "0.00"])
     ws.cell(RC["h_rev"], 8, '="管理層指引每一季都上調，實績高於初始中點 "&TEXT(G{r},"0.0%")&"；模型不套用此歷史慣性（指引保守度只是觀察，不是證據）"'.replace("{r}", str(RC["h_rev"])))
     r += 1
     if not Q1ON:
@@ -1060,7 +1131,7 @@ def recon(wb, ws, R, V):
             return t
         row("c_rev", ["營收（US$M）", "=Q!C" + str(q["rev"]), "=h_rev_26", "=" + P("rev"), '="指引 "&TEXT(g_rev_lo,"#,##0")&"–"&TEXT(g_rev_hi,"#,##0")',
              Z('="Q1 年增 "&TEXT(Q!E@1,"0.0%")&"（FY2026 全年 "&TEXT(h_rev_26/h_rev_25-1,"0.0%")&"）；模型 FY2027 年增 "&TEXT(D{r}/C{r}-1,"0.0%")&"，需 Q2–Q4 平均單季 "&TEXT((D{r}-B{r})/3,"#,##0")&"（Q1 為 "&TEXT(B{r},"#,##0")&"，即單季平均環比成長約 "&TEXT(((D{r}-B{r})/3/B{r})^(1/2)-1,"0.0%")&"）"', q["rev"]),
-             "Q1 為 10-Q 實績；舊指引不含 CrowdStrike 併購，新指引未取得（見 1b）"], [None, "#,##0.0", "#,##0.0", "#,##0.0"])
+             "Q1 為 10-Q 實績；舊指引已於 2026-11-23 撤回（見 1b）"], [None, "#,##0.0", "#,##0.0", "#,##0.0"])
         row("c_arr", ["年底 ARR（US$B）", "=Q!C" + str(q["arr"]), "=h_arr_26", "=" + P("ARR"), '="指引 "&TEXT(g_arr_lo/1000,"0.00")&"–"&TEXT(g_arr_hi/1000,"0.00")',
              Z('="Q1 淨新增 "&TEXT(B{r}-C{r},"0.00")&"（FY2026 Q1 "&TEXT(Q!D@1-Q!C11,"0.00")&"；FY2026 全年 "&TEXT(h_arr_26-h_arr_25,"0.00")&"）；模型 FY2027 全年淨新增 "&TEXT(D{r}-C{r},"0.00")&"，Q2–Q4 需再淨新增 "&TEXT(D{r}-B{r},"0.00")&"；指引中點隱含全年淨新增 "&TEXT((g_arr_lo+g_arr_hi)/2000-C{r},"0.00")', q["arr"]),
              "ARR 為公司自訂指標；Q1 數字取自 10-Q MD&A"], [None, "0.000", "0.000", "0.000"])
@@ -1115,7 +1186,7 @@ def recon(wb, ws, R, V):
     row("d1", ["公告隱含每股價值（2026-11-20 CRWD 收盤 × 交換比例）", "=dl_val", None, None, None, "每 1 ZS 換 1.135 CRWD", "ZS 8-K 附件 99.1"], [None, "0.00"])
     row("d2", ["(b1) 交割路徑價值 1：1.135 × CRWD " + PXD + " 收盤（" + f"{CRWD_CL:.2f}" + "）＝以該收盤計的隱含每股價值", "=dl_ratio*dl_crwd", None, None, None, '="現價 "&TEXT(px,"0.00")&" 對本讀數折讓 "&TEXT(1-px/B{r},"0.0%")&"（市場對交割、反壟斷與時間的折價）；CRWD 收盤 ' + f"{CRWD_CL:.2f}" + '（共用資料檔）；11-20 收盤 229.44 × 1.135 ＝ 260.41 與公告一致"', "Derived；共用資料檔 software_ai/data/px（Yahoo Finance 日線收盤）"], [None, "0.00"])
     row("d3", ["模型加權目標價 ÷ 隱含每股價值 − 1", "=Val!B%d/B%d-1" % (V["tp"], RC["d2"]), None, None, None, '="模型目標價 "&TEXT(Val!B%d,"0")&"，隱含併購價值 "&TEXT(B%d,"0")&"；兩者是不同命題（獨立經營價值 vs 交易對價）"' % (V["tp"], RC["d2"]), "Derived"], [None, "+0.0%;-0.0%"])
-    row("d4", ["ZS 付 CRWD 終止費 ÷ 股權市值", "=dl_fee/(px*(sh_out+rsu))", None, None, None, "特定情形；CRWD 付 ZS 之費用未載", "ZS 8-K 合併協議摘要"], [None, "0.0%"])
+    row("d4", ["ZS 付 CRWD 終止費 ÷ 股權市值", "=dl_fee/(px*(sh_out+rsu))", None, None, None, "特定情形；協議沒有 CRWD 付 ZS 的終止費", "ZS 8-K 合併協議摘要"], [None, "0.0%"])
     row("d5", ["同業 P/S 中位數：排除 CRWD（6 家）", "=MEDIAN(Val!B%d:B%d,Val!B%d:B%d)" % (V["ps_PANW"], V["ps_PANW"], V["ps_FTNT"], V["ps_S"]), None, None, None, '="含 CRWD（7 家）"&TEXT(ps_med,"0.00")&"，排除後 "&TEXT(B{r},"0.00")&"；CRWD 同為被併購方的買方，其股價與 P/S 受交易影響"', "Sens 案 ps_ex_crwd"], [None, "0.00"])
     row("d7", ["(a) 獨立經營加權目標價 ÷ 未受干擾價格（ZS 2026-11-20 收盤 194.34）− 1", "=Val!B%d/dl_unaff-1" % V["tp"], None, None, None, '="未受干擾價格 "&TEXT(dl_unaff,"0.00")&"（Derived：260.41 ÷ 1.34）；對照現價上檔 "&TEXT(Val!B%d,"+0.0%%;-0.0%%")&"，評等 "&Val!B%d' % (V["up"], V["vrate"]), "Derived；本模型加權目標價為『獨立價值』"], [None, "+0.0%;-0.0%"])
     row("d8", ["(a) 上列讀數對應的評等（同 Val 頁級距）", "=" + tier_f("B%d" % RC["d7"]), None, None, None, "以未受干擾價格為分母重算上檔空間的評等；現價分母的評等見 Val 頁", "Derived"])
@@ -1191,6 +1262,7 @@ def make_cases():
     out.append(("同業 P/S＝資料庫最近一季中位（對照）", "ps_db", f"7 家 ps_ 都取共用庫最近一季中位 {dbm}（季末 {PSG['db_last_quarter']['q']}）", {f"ps_{t}": dbm for t in PSG["peers"]}, None))
     sv = sorted(v for t, v in PSG["peers"].items() if t != "CRWD"); med6 = (sv[2] + sv[3]) / 2
     out.append(("同業 P/S 排除 CRWD（6 家中位；CRWD 為併購買方）", "ps_ex_crwd", f"ps_CRWD 取 {med6:.3f}（使 7 家中位數等於其餘 6 家中位數）", {"ps_CRWD": med6}, None))
+    out.append(("歷史相對倍數：成長比不剔除併購（前一版做法）", "rel_raw_ma", "rel_adj 取共用庫 geo_base", None, {"rel_adj": RELG["geo_raw"]}))
     out.append(("歷史相對倍數：PS 單獨（共用庫 ps_only）", "rel_ps_only", "rel_adj 取 PS 讀數", None, {"rel_adj": RELG["sens"]["ps_only"]}))
     out.append(("歷史相對倍數：PSG 單獨（共用庫 psg_only）", "rel_psg_only", "rel_adj 取 PSG 讀數", None, {"rel_adj": RELG["sens"]["psg_only"]}))
     out.append(("價格與成本聯動（路由到便宜模型）", "cost_link", "P_tier 取 1（最低層級）且 g_px 取低值；低案＝聯動降本，高案＝層級 3 且單價不降", {"P_tier": 1.0, "g_px": -0.5}, {"P_tier": 3.0, "g_px": 0.0}))
@@ -1252,7 +1324,7 @@ def sensitivity(wb, ws, V, sens, fp, rec_tp, build_id):
 def readme(wb, ws, RW, V, build_id, sens):
     R = RW["PL"]
     ws["A1"] = f"{build_id}｜Zscaler（ZS）個股模型 v{VER}｜命題（原型 P 按防護範圍計價）＋營收線 → 損益表｜FCFF DCF 與同業 P/S 各半｜獨立經營口徑（CrowdStrike 併購未入模型）"
-    ws["A2"] = '="資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"；成品日 2026-12-03；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤；已含 CrowdStrike 併購公告的影響）；無風險利率 "&TEXT(rf_date,"yyyy-mm-dd")&"，相差 "&(NETWORKDAYS(rf_date,px_date)-1)&" 個交易日，"&IF(NETWORKDAYS(rf_date,px_date)-1>2,"逾期","未逾期")&"；同業 P/S 目標價格日 "&TEXT(ps_date,"yyyy-mm-dd")&"，各家實際價格日見 Val 頁各列，逾期者見 Recon 第 4 節；共識為 2026-11-26 資料（早於現價日，已過時，只作對照）；前瞻本益比常數（PEERS）為 2026-11 資料，只作對照"'
+    ws["A2"] = '="資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"；成品日 ' + VDATE[:4] + "-" + VDATE[4:6] + "-" + VDATE[6:] + '；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤；已含 CrowdStrike 併購公告的影響）；無風險利率 "&TEXT(rf_date,"yyyy-mm-dd")&"，相差 "&(NETWORKDAYS(rf_date,px_date)-1)&" 個交易日，"&IF(NETWORKDAYS(rf_date,px_date)-1>2,"逾期","未逾期")&"；同業 P/S 目標價格日 "&TEXT(ps_date,"yyyy-mm-dd")&"，各家實際價格日見 Val 頁各列，逾期者見 Recon 第 4 節；共識為 2026-11-26 資料（早於現價日，已過時，只作對照）；前瞻本益比常數（PEERS）為 2026-11 資料，只作對照"'
     rows = {}
     def put(key, f):
         r = put.r; rows[key] = r; put.r += 1
@@ -1297,30 +1369,30 @@ def readme(wb, ws, RW, V, build_id, sens):
     upx = lambda k_, col: 'TEXT(Sens!' + col + str(SR[k_]) + '/px-1,"+0.0%;-0.0%")'
     sw = lambda k_, col: 'TEXT(Sens!' + col + str(SR[k_]) + ',"0.00")'
     RV = lambda k_: 'RevDCF!B{' + k_ + '}'
-    put("hero", '="估值評等"&' + v("vrate") + '&"；投資建議"&' + v("rec") + '&"。加權目標價 "&' + tx(v("tp"), "0.00") + '&" 美元對現價 "&' + tx(v("px"), "0.00") + '&" 美元（"&TEXT(px_date,"yyyy-mm-dd")&" 收盤）"&' + tx(v("up"), "+0.0%;-0.0%") + '&"；DCF "&' + tx(v("tpdcf"), "0") + '&"、Comparable（P/S）"&' + tx(v("tpcmp"), "0") + '&"、賣方共識 "&' + tx("cons_tp", "0") + '&"（2026-11-26，早於現價日）。評等"&IF(' + v("vrate") + '="中立","未跨級","跨級")&"：前一版（2026-12-02）中立（上檔 ' + K["pv_up"] + '，現價 ' + K["pv_px"] + '，加權目標價 ' + K["pv_tp"] + '）→ 本版"&' + v("vrate") + '&"，距 −25% 邊界 "&TEXT(' + v("bdist") + ',"0.0")&" 個百分點"&IF(ABS(' + v("bdist") + ')<5,"，仍貼邊界、不穩健","")&"。建版時唯一原因：現價由 ' + K["pv_px"] + ' 升到 ' + K["fin_px"] + '（' + K["pxch"] + '），加權目標價只變動 ' + K["tpch"] + '（' + K["pv_tp"] + ' → '+ K["fin_tp"] + '）；只換現價、其餘照前一版，上檔 ' + K["pxonly_up"] + '（放空）；現價維持前一版 ' + K["pv_px"] + '時，本版目標價的上檔為 ' + K["tp_oldpx"] + '（中立）。依據等級：現價為 Verified（共用資料檔）；目標價承重為 Analogy（延伸期股票薪酬收斂，只有 2 家同業類比）加 Assumed。不收斂讀數（sbc_conv＝0）：加權 "&' + sw("sbc_conv", "D") + '&"（上檔 "&' + upx("sbc_conv", "D") + '&"，"&' + sv("sbc_conv", "J") + '&"）；區間兩端 sbc_term 8%／15%：加權 "&' + sw("sbc_term", "D") + '&"／"&' + sw("sbc_term", "E") + '&"（"&' + sv("sbc_term", "J") + '&"／"&' + sv("sbc_term", "K") + '&"）；兩個端點一起取：加權 "&' + sw("end_term15_cash", "E") + '&"（"&' + sv("end_term15_cash", "K") + '&"）／"&' + sw("end_cash_cx0", "E") + '&"（"&' + sv("end_cash_cx0", "K") + '&"）。' + ("回到 −25% 之上" if thr_side(sens) == "below" else "跌破 −25%") + '的成立條件（各自單獨動，整本重算）：加權目標價' + ("不低於" if thr_side(sens) == "below" else "低於") + ' "&TEXT(0.75*px,"0.00")&"（現價不變）；或' + thr_clause(sens, "px", "th4", "0.00", "現價", "不高於", "高於") + '；或' + thr_clause(sens, "sbc_term", "th1", "0.0%", "sbc_term ", "不高於", "高於") + '；或' + thr_clause(sens, "rel_adj", "th3", "0.000", "rel_adj ", "不低於", "低於") + '。重判觸發點：FY2027 Q2 財報（季末 2027-01-31，約 2027-03 發布）的股票薪酬占營收高於 27.5% 連兩季、新的 FY2027 指引（Q1 新聞稿未取得）、CRWD 股價與併購交割進度、同業 P/S 中位數。條件：獨立經營、核心營業利益率每年小幅改善、股票薪酬占營收小幅下降，延伸期（FY2033–FY2037）向 "&TEXT(sbc_term,"0.0%")&" 收斂（G13b；區間 8%–15% 為同業類比）；"&IF(RevDCF!B{mh}>1,"反向 DCF 無解（所需營業利益率 "&TEXT(RevDCF!B{mh},"0%")&"，超過 100%）","現價隱含核心營業利益率 "&TEXT(RevDCF!B{mh},"0.0%")&"（整本重算），模型 "&TEXT(nm_0,"0%"))&"。現價已含 CrowdStrike 全股票併購的影響，本模型不預測交易結果。"')
+    put("hero", '="評等"&' + v("vrate") + '&"是獨立經營口徑：加權目標價 "&' + tx(v("tp"), "0") + '&" 美元，來自兩個方向相反的方法平均（DCF "&' + tx(v("tpdcf"), "0") + '&"、同業比較 "&' + tx(v("tpcmp"), "0") + '&"）。ZS 已簽約由 CrowdStrike 換股收購，每股換 "&TEXT(dl_ratio,"0.000")&" 股 CRWD，股價跟著 CRWD 走。按 "&TEXT(dl_p,"0%")&" 交割機率加權：CRWD 用市價是 "&' + tx(v("dmt"), "0") + '&" 美元、"&' + v("dmr") + '&"；用本庫 CrowdStrike 模型目標價是 "&' + tx(v("dtt"), "0") + '&" 美元、"&' + v("dtr") + '&"。"')
     put("rec", '="上檔空間 "&' + tx(v("up"), "+0%;-0%") + '&"：DCF 貢獻 "&' + tx(v("attr_d"), "+0%;-0%") + '&"、同業中位倍數 "&' + tx(v("attr_c1"), "+0%;-0%") + '&"、歷史相對倍數調整 "&' + tx(v("attr_c2"), "+0%;-0%") + '&"（三段相加）。DCF（RONIC＝WACC）假設無持續競爭優勢，Comparable 以同業倍數隱含優勢延續，兩法假設相反。失效條件：費用率、同業估值與併購結果。"')
     put("t1", '="命題：AI 讓零信任與資安的受保護範圍從人與端點擴大到代理（非人類流量），ARR ＝ 受保護單位 × 每單位營收；問的是 AI 帶來的營收增量，能否大於定價侵蝕與推論成本。"')
     put("t2", '="營收線：單一應報導分部、單一營收線（合併營收）；地理（美國、EMEA、亞太、其他）為揭露細項，不建模。命題模組驅動 ARR，營收＝年初年末 ARR 平均 × 轉換率。"')
     put("t3", '="未做先驗（工作單 G 節：先驗跳過）；單位數、每單位年價、模組數公司不揭露，只作比例尺（Assumed）。"')
     put("a1", '="問題一：AI 增量是否大於侵蝕與推論成本？答：情境 B 下 FY2032 AI 淨效果（增量 − 侵蝕 − 推論成本）為 "&TEXT(PL!K' + str(R["ainet"]) + ',"#,##0")&" 百萬美元（情境 A "&TEXT(PL_A!K' + str(R["ainet"]) + ',"#,##0")&"、情境 C "&TEXT(PL_C!K' + str(R["ainet"]) + ',"#,##0")&"）；推論成本增量占營業成本的 "&TEXT(PL!K' + str(R["infsh"]) + ',"0.00%")&"，約為 AI 營收增量的一成，結果主要由代理單位數、加購與侵蝕三個 Assumed 決定，推論成本是次要項。"')
     put("a2", '="問題二：現價要求什麼？答：DCF 單法下，"&RevDCF!B{note}&"現價隱含 EV 為 FY2027E 營收的 "&TEXT(RevDCF!B{evs},"0.0")&" 倍。這是模型輸出，不是獨立證據；現價另含併購交易預期。"')
-    put("a3", '="問題三：與公司指引的差距？答：模型 FY2027 營收 "&TEXT(PL!F' + str(R["rev"]) + ',"#,##0")&"，"&Recon!F{rev}&"；Non-GAAP 營業利益 "&TEXT(PL!F' + str(R["ngebit"]) + ',"#,##0")&"，"&Recon!F{ngop}&"；年底 ARR "&TEXT(PL!F' + str(R["ARR"]) + ',"0.00")&" 十億美元，"&Recon!F{arr}&"。指引為 Interested-party，只作對照，不校準。"')
-    put("o1", '="1. 評等"&' + v("vrate") + '&"（前一版中立，"&IF(' + v("vrate") + '="中立","未跨級","跨級")&"）：加權目標價 "&' + tx(v("tp"), "0.00") + '&" 美元、上檔空間 "&' + tx(v("up"), "+0.0%;-0.0%") + '&"，距 −25% 邊界 "&TEXT(' + v("bdist") + ',"0.0")&" 個百分點；建版時唯一原因是現價 ' + K["pv_px"] + ' → ' + K["fin_px"] + '（' + K["pxch"] + '）而目標價只變 ' + K["tpch"] + '；不收斂時為"&' + sv("sbc_conv", "J") + '&"，兩個區間端點一起取時為"&' + sv("end_term15_cash", "K") + '&"（第 26 列）。DCF "&' + tx(v("tpdcf"), "0") + '&"、Comparable "&' + tx(v("tpcmp"), "0") + '&" 美元，兩者"&IF(MAX(' + v("tpdcf") + ',' + v("tpcmp") + ')<' + v("px") + ',"都低於",IF(MIN(' + v("tpdcf") + ',' + v("tpcmp") + ')>' + v("px") + ',"都高於","一高一低於"))&"現價 "&' + tx(v("px"), "0.00") + '&"；收支關卡"&' + v("gtxt") + '&"。"')
+    put("a3", '="問題三：與公司舊指引（已於 2026-11-23 撤回）的差距？答：模型 FY2027 營收 "&TEXT(PL!F' + str(R["rev"]) + ',"#,##0")&"，"&Recon!F{rev}&"；Non-GAAP 營業利益 "&TEXT(PL!F' + str(R["ngebit"]) + ',"#,##0")&"，"&Recon!F{ngop}&"；年底 ARR "&TEXT(PL!F' + str(R["ARR"]) + ',"0.00")&" 十億美元，"&Recon!F{arr}&"。舊指引只作歷史對照，不校準。"')
+    put("o1", '="1. 評等"&' + v("vrate") + '&"：兩法方向相反，不是有把握的中立。DCF "&' + tx(v("tpdcf"), "0") + '&"（股票薪酬全額當費用）、同業比較 "&' + tx(v("tpcmp"), "0") + '&" 美元（P/S 不看股票薪酬），平均 "&' + tx(v("tp"), "0.00") + '&"，上檔 "&' + tx(v("up"), "+0.0%;-0.0%") + '&"。最弱的輸入是相對倍數 "&TEXT(rel_use,"0.00")&"（回到歷史水準的假設，現行只有 "&TEXT(px*sh_out/ttm_rev/ps_med,"0.00")&"）：低於 "&' + tx(v("brk"), "0.00") + '&" 就是放空。同業中位剛好是 "&' + v("medwho") + '&" 一家的倍數。"')
     put("o2", '="2. DCF 對股票薪酬最敏感：FY2032 占營收 "&TEXT(RevDCF!B{sbc},"0.0%")&"，延伸期向 "&TEXT(sbc_term,"0.0%")&" 收斂（同業類比；公司自身 FY2024 起持平，FY2022–FY2024 曾降約 13 個百分點（現金流量表口徑）；明確期已假設每年降 "&TEXT(sbc_dn*100,"0.0")&" 個百分點），DCF "&' + tx(v("tpdcf"), "0.00") + '&" 美元（不收斂 "&' + sw("sbc_conv", "F") + '&"，不含延伸期 "&' + sw("ext_on", "F") + '&"）；加回讀數 "&' + tx(v("tpsb"), "0") + '&" 美元只作對照。"')
     put("o3", '="3. 營收成長含併購：FY2026 ARR 年增 "&TEXT(Recon!B{orgg},"0.0%")&"，不含 Red Canary 年增 "&TEXT(Recon!B{org},"0.0%")&"；模型 FY2027 營收 "&TEXT(PL!F' + str(R["rev"]) + '/1000,"0.00")&" 十億美元。"')
-    put("o4", '="4. Comparable 主腿為同業 P/S：中位 "&TEXT(ps_med,"0.00")&" 倍（7 家含 CRWD，價格日同為 2026-12-02，無逾期；見 Recon 第 4 節）× 歷史相對倍數 "&TEXT(rel_med,"0.00")&"（PS 讀數 "&TEXT(rel_ps,"0.00")&"、PSG 讀數 "&TEXT(rel_psg,"0.00")&"取幾何平均；Sens "&TEXT(rel_lo,"0.00")&"–"&TEXT(rel_hi,"0.00")&"）；前瞻本益比只作對照。"&IF(rel_div=1,"兩讀數差異超過 30%（ZS 成長高於同業，歷史 P/S 相對同業低於 1）。","")&"DCF 與 Comparable 假設相反，加權值是折衷。"')
+    put("o4", '="4. Comparable 主腿為同業 P/S：中位 "&TEXT(ps_med,"0.00")&" 倍（7 家含 CRWD，價格日見 Val 頁各列；見 Recon 第 4 節）× 歷史相對倍數 "&TEXT(rel_med,"0.00")&"（PS 讀數 "&TEXT(rel_ps,"0.00")&"、PSG 讀數 "&TEXT(rel_psg,"0.00")&"取幾何平均；Sens "&TEXT(rel_lo,"0.00")&"–"&TEXT(rel_hi,"0.00")&"）；前瞻本益比只作對照。"&IF(rel_div=1,"兩讀數差異超過 30%（ZS 成長高於同業，歷史 P/S 相對同業低於 1）。","")&"DCF 與 Comparable 假設相反，加權值是折衷。"')
     put("o5", '="5. AI 推論成本是次要項：FY2032 推論成本增量（市場價）占營業成本 "&TEXT(PL!K' + str(R["infsh"]) + ',"0.00%")&"；全成本對照占 "&TEXT(PL!K' + str(R["infsh2"]) + ',"0.000%")&"。可證偽：毛利率走勢（FY2026 GAAP "&TEXT(1-h_cogs_26/h_rev_26,"0.0%")&"）。"')
     put("drv", '="驅動因子：營收＝年初年末 ARR 平均 × 轉換率；ARR＝受保護單位 × 每單位營收（R0 ×（1 − 侵蝕 ＋ 加購 ＋ 代理單位數 × 代理單價比））；受保護單位數年增由 FY2027 的 "&TEXT(gu_27,"0%")&" 線性降至 FY2032 的 "&TEXT(gu_32,"0%")&"（Assumed）。"')
-    put("ver", '="v' + VER + '（2026-12-03）：G14 十二月全批更新（工作單 G14）。(1) 市場輸入改讀共用資料檔：現價（2026-12-02 收盤）、無風險利率、同業 P/S（7 家，中位數 13.00 → 13.78，0 家逾期）、歷史相對倍數；(2) 終值折現：量測後由「最後一年期中」改為年底（折現年數 5.5 → 6、10.5 → 11；延伸期 10.5 → 11），Sens 加 tv_end 對照案；(3) 股票薪酬統一現金流量表口徑（歷史列、明確期預測列、sbc_term 同口徑；調節表含雇主薪資稅口徑退出，Sens sbc_pct 區間由 20%／28% 改 19.5%／27.5%），雇主薪資稅另列為現金費用（In 頁 ptax，基準 FY2026 實績 0.588%，低／高 0／1.0%；預測期、延伸期、終值期的 GAAP EBIT 與 DCF 都扣；Sens ptax 低案＝0 回到不扣的讀數）；(4) 滾入 FY2027 Q1 10-Q（2026-12-02 提交；評價日仍為 2026-07-31，預測未動，Q 頁與 Recon 1c）；(5) In 頁 dl_crwd_tp 在建置時讀 CrowdStrike 現行成品 v0.3 Val 頁；(6) 併購橫幅、未受干擾價格讀數、交割路徑價值依新 CRWD 收盤與目標價重算。拆解 — ' + K["chain"] + '。前版紀錄：v0.2（2026-12-02）G13b 延伸期 FY2033–FY2037 與股票薪酬收斂；v0.1（2026-11-29）首版，沿用 PANW v0.2.2 樣板結構；命題原型 P；Comparable 主腿同業 P/S；未做先驗；CrowdStrike 全股票併購（2026-11-23 公告）未入模型。"')
+    put("ver", '="v' + VER + '（2026-12-24）：(1) 同業比較每股改除以目標時點基本股數（前版除以含未歸屬 RSU 的稀釋股數，與 P/S 的市值口徑不符）；(2) 相對倍數夾在本公司近 20 季範圍內（本版未觸界）；(3) Val 頁新增併購加權對照：交割換到 1.135 股 CRWD，CRWD 用市價與本庫模型目標價各算一次；目標價與評等仍是獨立經營口徑；(4) 公司已於 2026-11-23 撤回 FY2027 指引（前版誤記為新指引未取得），Recon 改標歷史對照；(5) 並列其他同業組合與現行相對倍數的結果。逐項影響見 software_ai/zscaler/README.md。前版：v0.3（2026-12-03）全批換價、終值改年底、股票薪酬統一現金流量表口徑、滾入 FY2027 Q1；v0.2（2026-12-02）延伸期 FY2033–FY2037 與股票薪酬收斂；v0.1（2026-11-29）首版。"')
     put("dx", '="合理性關卡診斷（G3 第 3 條）：DCF 目標價 "&' + tx(v("tpdcf"), "0") + '&" 美元為現價的 "&TEXT(' + v("tpdcf") + '/' + v("px") + ',"0%")&"，評等"&' + v("vrate") + '&"。結論見 README.md「G3 合理性關卡診斷」：以下為活公式數字。(1) 企業價值情境 B "&TEXT(' + v("d_ev", "C") + ',"#,##0")&" 百萬美元（情境 C 原始 "&TEXT(' + v("d_ev", "D") + ',"#,##0")&"，加權用 "&TEXT(' + v("d_evf", "D") + ',"#,##0")&"）；FY2027 營收"&Recon!F{rev}&"、營業利益"&Recon!F{ngop}&"；(2) 最樂觀疊加案 DCF 目標價 "&TEXT(IFERROR(INDEX(Sens!G:G,MATCH("best_stack",Sens!C:C,0)),0),"0")&" 美元；(3) 反向 DCF："&RevDCF!B{note}&"(4) Comparable（P/S）"&' + tx(v("tpcmp"), "0") + '&" 美元；(5) 現價隱含併購預期（見 Recon 6b）。"')
     put("ev", '="CrowdStrike 全股票併購事件（2026-11-23 公告，未交割，不入模型）：每 1 股 ZS 換 "&TEXT(dl_ratio,"0.000")&" 股 CRWD；以 "&TEXT(px_date,"yyyy-mm-dd")&" CRWD 收盤 "&TEXT(dl_crwd,"0.00")&" 計隱含 "&TEXT(dl_ratio*dl_crwd,"0.00")&" 美元，現價 "&TEXT(px,"0.00")&" 對隱含價值折讓 "&TEXT(1-px/(dl_ratio*dl_crwd),"0.0%")&"；公告價值 "&TEXT(dl_val,"0.00")&" 美元（2026-11-20 CRWD 收盤）。ZS 付 CRWD 終止費 "&TEXT(dl_fee,"#,##0")&" 百萬美元（特定情形）。現價已混入交易預期，CRWD 也是同業之一（Sens 有排除 CRWD 案）；模型目標價是獨立經營價值，不是交易結果的預測。"')
-    put("bn", "併購進行中：評等為獨立經營口徑，現價受換股條款錨定，不宜單獨據以操作")
-    put("dq", '="併購錨定價格量化（Recon 6b；未交割不入模型）：(a) 對未受干擾價格 "&TEXT(dl_unaff,"0.00")&"（ZS 2026-11-20）的上檔 "&TEXT(Recon!B{d7},"+0.0%;-0.0%")&"，評等"&Recon!B{d8}&"（對現價 "&TEXT(px,"0.00")&" 的上檔 "&TEXT(Val!B' + str(V["up"]) + ',"+0.0%;-0.0%")&"，評等"&Val!B' + str(V["vrate"]) + '&"）；(b) 交割路徑價值：1.135 × CRWD "&TEXT(px_date,"yyyy-mm-dd")&" 收盤 "&TEXT(dl_crwd,"0.00")&" ＝ "&TEXT(Recon!B{d2},"0.00")&"，1.135 × CRWD 個股模型現行成品加權目標價（建置時讀取）"&TEXT(dl_crwd_tp,"0.00")&" ＝ "&TEXT(Recon!B{d9},"0.00")&"；(c) 損益兩平交割機率＝（現價 − 獨立價值）÷（交割路徑價值 − 獨立價值），獨立價值取本模型加權目標價 "&TEXT(Val!B' + str(V["tp"]) + ',"0.00")&"：讀數 b1 為 "&IF(ISNUMBER(Recon!B{d10}),TEXT(Recon!B{d10},"0%"),"N/M")&"，讀數 b2 為 "&IF(AND(ISNUMBER(Recon!B{d11}),Recon!B{d11}>=0,Recon!B{d11}<=1),TEXT(Recon!B{d11},"0%"),"無解（現價高於兩個價值）")&"；(d) 交易期間放空 ZS 大致等於放空 1.135 股 CRWD 再加價差風險。"')
+    put("bn", "併購進行中：股價跟著 CrowdStrike 走；評等只回答「ZS 自己值多少」，不代表併購後的看法")
+    put("dq", '="併購錨定價格量化（Recon 6b；加權結果見 Val 頁併購加權對照）：(a) 對未受干擾價格 "&TEXT(dl_unaff,"0.00")&"（ZS 2026-11-20）的上檔 "&TEXT(Recon!B{d7},"+0.0%;-0.0%")&"，評等"&Recon!B{d8}&"（對現價 "&TEXT(px,"0.00")&" 的上檔 "&TEXT(Val!B' + str(V["up"]) + ',"+0.0%;-0.0%")&"，評等"&Val!B' + str(V["vrate"]) + '&"）；(b) 交割路徑價值：1.135 × CRWD "&TEXT(px_date,"yyyy-mm-dd")&" 收盤 "&TEXT(dl_crwd,"0.00")&" ＝ "&TEXT(Recon!B{d2},"0.00")&"，1.135 × CRWD 個股模型現行成品加權目標價（建置時讀取）"&TEXT(dl_crwd_tp,"0.00")&" ＝ "&TEXT(Recon!B{d9},"0.00")&"；(c) 損益兩平交割機率＝（現價 − 獨立價值）÷（交割路徑價值 − 獨立價值），獨立價值取本模型加權目標價 "&TEXT(Val!B' + str(V["tp"]) + ',"0.00")&"：讀數 b1 為 "&IF(ISNUMBER(Recon!B{d10}),TEXT(Recon!B{d10},"0%"),"N/M")&"，讀數 b2 為 "&IF(AND(ISNUMBER(Recon!B{d11}),Recon!B{d11}>=0,Recon!B{d11}<=1),TEXT(Recon!B{d11},"0%"),"無解（現價高於兩個價值）")&"；(d) 交易期間放空 ZS 大致等於放空 1.135 股 CRWD 再加價差風險。"')
 
     put("g13", '="G13b 延伸期與股票薪酬收斂（專案負責人 2026-12-02 決定，v0.2 引入；本版沿用）：明確期（至 FY2032）不動，新增 5 年延伸期 FY2033–FY2037（In 頁 ext_on）：營收年增由 FY2032 的 "&TEXT(' + pl("K", "yoy") + ',"0.0%")&" 線性降到永續成長率 "&TEXT(g,"0.0%")&"（FY2037 營收年增 "&TEXT(' + pl("P", "yoy") + ',"0.0%")&"）；股票薪酬（現金流量表口徑）占營收由 FY2032 的 "&TEXT(' + pl("K", "sbcp") + ',"0.0%")&" 線性收斂到 sbc_term "&TEXT(sbc_term,"0.0%")&"（成熟同業區間 8%–15% 的中點，Analogy）；GAAP 營業利益率由 FY2032 的 "&TEXT(' + pl("K", "ebitgm") + ',"0.0%")&" 升到 FY2037 的 "&TEXT(' + pl("P", "ebitgm") + ',"0.0%")&"（情境 B）。證據邊界：(1) 收斂只有 2 家同業類比（Adobe、HubSpot）；本公司自身占比（現金流量表口徑）FY2022–FY2026 為 37.5%、27.5%、24.3%、24.7%、24.5%，FY2024 起持平（FY2022–FY2024 曾降約 13 個百分點），明確期已假設每年降 "&TEXT(sbc_dn*100,"0.0")&" 個百分點（sbc_dn，Assumed）；(2) 延伸期內 non-GAAP 營業利益率鎖在 FY2032 水準、占比下降的部分全數變成 GAAP 營業利益（sbc_cash＝0），皆為 Assumed；(3) 區間 8%–15% 由專案負責人指定。拆解（DCF 目標價／加權目標價，美元；評等；本版輸入下重算）：不含延伸期（ext_on＝0）"&' + sw("ext_on", "F") + '&"／"&' + sw("ext_on", "D") + '&"（"&' + sv("ext_on", "J") + '&"）→ 只加延伸期、資本支出維持 FY2032 比率（sbc_conv＝0、ext_cx＝0）"&' + sw("ext_only_cx0", "G") + '&"／"&' + sw("ext_only_cx0", "E") + '&"（"&' + sv("ext_only_cx0", "K") + '&"）→ 加延伸期與資本支出規則（sbc_conv＝0、ext_cx＝1）"&' + sw("sbc_conv", "F") + '&"／"&' + sw("sbc_conv", "D") + '&"（"&' + sv("sbc_conv", "J") + '&"）→ 基準（收斂到 "&TEXT(sbc_term,"0.0%")&"）"&' + tx(v("tpdcf"), "0.00") + '&"／"&' + tx(v("tp"), "0.00") + '&"（"&' + v("vrate") + '&"，上檔 "&' + tx(v("up"), "+0.0%;-0.0%") + '&"，距 −25% 邊界 "&TEXT(' + v("bdist") + ',"0.0")&" 個百分點）。收斂到 15%／8%：DCF "&' + sw("sbc_term", "G") + '&"／"&' + sw("sbc_term", "F") + '&"、加權 "&' + sw("sbc_term", "E") + '&"／"&' + sw("sbc_term", "D") + '&"；一半改發現金薪酬（sbc_cash＝0.5）DCF "&' + sw("sbc_cash", "G") + '&"、加權 "&' + sw("sbc_cash", "E") + '&"；資本支出維持 FY2032 比率（ext_cx＝0）DCF "&' + sw("ext_cx", "F") + '&"、加權 "&' + sw("ext_cx", "D") + '&"。三情境 DCF 企業價值 A／B／C（US$M，原始讀數）：不含延伸期 "&TEXT(PL_A!C' + str(R["pvx"]) + '+PL_A!C' + str(R["pvtv0"]) + ',"#,##0")&"／"&TEXT(PL!C' + str(R["pvx"]) + '+PL!C' + str(R["pvtv0"]) + ',"#,##0")&"／"&TEXT(PL_C!C' + str(R["pvx"]) + '+PL_C!C' + str(R["pvtv0"]) + ',"#,##0")&" → 基準 "&' + tx(v("d_ev", "B"), "#,##0") + '&"／"&' + tx(v("d_ev", "C"), "#,##0") + '&"／"&' + tx(v("d_ev", "D"), "#,##0") + '&"；排序 "&IF(AND(' + v("d_ev", "B") + '>=' + v("d_ev", "C") + ',' + v("d_ev", "C") + '>=' + v("d_ev", "D") + '),"A ≥ B ≥ C，與情境好壞一致","與情境好壞不一致（見 PL 頁）")&"；永續價值占 EV（情境 B）不含延伸期 "&TEXT(PL!C' + str(R["pvtv0"]) + '/(PL!C' + str(R["pvx"]) + '+PL!C' + str(R["pvtv0"]) + '),"0.0%")&" → 基準 "&TEXT(' + v("d_tvsh", "C") + ',"0.0%")&"，但 FY2033 起（延伸期加永續價值）占 EV "&TEXT(RevDCF!B{shx},"0.0%")&"，明確期只貢獻其餘；終值占比下降不代表對遠期的依賴降低。"')
     put("g13b", '="資本支出（工程決定，工作單 1.2 第 5 點定稿）：延伸期占營收由 FY2032 比率 c32 線性走到 FY2037 目標 c37（可升可降）；c37＝折舊占營收＋FY2037 營運資金淨流入占營收＋(g÷RONIC)×FY2037 NOPAT÷營收。情境 B：c32 "&TEXT(' + pl("K", "cxx") + '/' + pl("K", "rev") + ',"0.0%")&"、c37 "&TEXT(PL!C' + str(R["c37"]) + ',"0.0%")&"，FY2037 FCFF ÷ NOPAT＝"&TEXT(PL!C' + str(R["fn37"]) + ',"0.000")&"（等於 1 − g÷RONIC，與永續價值公式的再投資率一致，FY2037 到終值年沒有斷點）。營運資金：本規則已把 FY2037 營運資金流入併入 c37，延伸期營運資金不另設收斂（前一版核對指出的 FY2037 FCFF 高於 NOPAT 的斷點由此消除）。偏向：此規則假設 FY2037 淨再投資剛好等於 g÷RONIC×NOPAT，沒有證據可比，屬 Assumed；ext_cx＝0 讀數見上（DCF "&' + sw("ext_cx", "F") + '&"、加權 "&' + sw("ext_cx", "D") + '&"）。可撤回：In 頁 sbc_conv 改 0（不收斂）、ext_cx 改 0、ext_on 改 0（回到 v0.1 口徑；Sens 對應案）。股票薪酬加回對照 DCF "&' + tx(v("tpsb"), "0") + '&" 美元含 FY2037 年底終值的加回，與 CrowdStrike 樣板（不含終值）口徑不同，跨模型比較時勿直接相比。"')
-    put("rk0", '="評等穩健度：評等"&' + v("vrate") + '&"，距 −25% 邊界 "&TEXT(' + v("bdist") + ',"0.0")&" 個百分點（"&IF(' + v("vrate") + '="中立","未跨級","跨級")&"：前一版中立）；建版時唯一原因現價 ' + K["pv_px"] + ' → ' + K["fin_px"] + '；不收斂 "&' + sw("sbc_conv", "D") + '&"（"&' + sv("sbc_conv", "J") + '&"）；' + ("回到 −25% 之上" if thr_side(sens) == "below" else "跌破 −25%") + '：加權目標價' + ("不低於" if thr_side(sens) == "below" else "低於") + ' "&TEXT(0.75*px,"0.00")&" 或' + thr_clause(sens, "px", "th4", "0.00", "現價", "不高於", "高於") + ' 或' + thr_clause(sens, "sbc_term", "th1", "0.0%", "終點股票薪酬占營收", "不高於", "高於") + '；重判看 FY2027 Q2 起股票薪酬占營收、新指引、CRWD 價格與交割。"')
-    put("rk", '="評等穩健度細節：(1) 建版時唯一原因：現價 ' + K["pv_px"] + ' → ' + K["fin_px"] + '（' + K["pxch"] + '）而目標價只變 ' + K["tpch"] + '；前一版中立（' + K["pv_up"] + '）→ 本版"&' + v("vrate") + '&"（"&' + tx(v("up"), "+0.0%;-0.0%") + '&"）。拆解見 ver 列；只換現價即 ' + K["pxonly_up"] + '。(2) 依據等級：現價 Verified；目標價承重為延伸期收斂目標（Analogy，2 家同業類比，公司自身 FY2024 起持平）與 non-GAAP 營業利益率鎖在 FY2032 水準、資本支出規則（Assumed）。(3) 不收斂的讀法：加權 "&' + sw("sbc_conv", "D") + '&"（上檔 "&' + upx("sbc_conv", "D") + '&"，"&' + sv("sbc_conv", "J") + '&"）。(4) 區間兩端：sbc_term 8% 加權 "&' + sw("sbc_term", "D") + '&"（"&' + sv("sbc_term", "J") + '&"）、15% 加權 "&' + sw("sbc_term", "E") + '&"（"&' + sv("sbc_term", "K") + '&"）。(5) 兩個端點一起取（整本重算）：sbc_term 15% 加 sbc_cash 0.5 加權 "&' + sw("end_term15_cash", "E") + '&"（上檔 "&' + upx("end_term15_cash", "E") + '&"，"&' + sv("end_term15_cash", "K") + '&"）；sbc_cash 0.5 加 ext_cx 0 加權 "&' + sw("end_cash_cx0", "E") + '&"（上檔 "&' + upx("end_cash_cx0", "E") + '&"，"&' + sv("end_cash_cx0", "K") + '&"）。(5b) 兩案的情境 C 企業價值為負或近零，DCF 取下限。(6) 成立條件（靜態值，整本重算反解，其餘輸入為基準時有效；RevDCF 頁）：' + ("回到中立需加權上檔不低於 −25%：" if thr_side(sens) == "below" else "加權上檔跌破 −25% 需：") + thr_clause(sens, "px", "th4", "0.00", "現價", "不高於", "高於") + '、或' + thr_clause(sens, "sbc_term", "th1", "0.0%", "sbc_term ", "不高於", "高於", '（基準 "&TEXT(sbc_term,"0.0%")&"，區間 8%–15%）') + '、或' + (thr_clause(sens, "sbc_cash", "th2", "0.0%", "sbc_cash ", "不高於", "高於") if ((sens or {}).get("thr") or {}).get("sbc_cash") and ((sens or {}).get("thr") or {})["sbc_cash"]["x"] >= 0 else "sbc_cash 單獨調整不會跨過邊界（比例不能小於 0）") + '（基準 0）、或' + thr_clause(sens, "rel_adj", "th3", "0.000", "rel_adj ", "不低於", "低於") + '；兩者同時偏離時門檻更低，見 (5)。(7) 重判觸發點：FY2027 Q2 財報起股票薪酬占營收連兩季高於 27.5%（Sens 高值）、新的 FY2027 指引（FY2027 Q1 新聞稿本版未取得）、non-GAAP 營業利益率是否隨股票薪酬下降、CRWD 收盤與併購交割進度、同業 P/S 中位數。"')
+    put("rk0", '="評等穩健度：評等"&' + v("vrate") + '&"，距最近評等邊界 "&TEXT(' + v("bdist") + ',"0.0")&" 個百分點。"&"按併購條件加權：CRWD 用市價 "&' + tx(v("dmt"), "0") + '&" 美元（"&' + v("dmr") + '&"），用本庫 CrowdStrike 模型目標價 "&' + tx(v("dtt"), "0") + '&" 美元（"&' + v("dtr") + '&"）。股票薪酬不收斂時加權 "&' + sw("sbc_conv", "D") + '&"（"&' + sv("sbc_conv", "J") + '&"）。"')
+    put("rk", '="評等穩健度細節：(1) 評等由兩法平均得到，權重與相對倍數最要緊。(2) 依據等級：現價 Verified；目標價承重為延伸期收斂目標（Analogy，2 家同業類比，公司自身 FY2024 起持平）與 non-GAAP 營業利益率鎖在 FY2032 水準、資本支出規則（Assumed）。(3) 不收斂的讀法：加權 "&' + sw("sbc_conv", "D") + '&"（上檔 "&' + upx("sbc_conv", "D") + '&"，"&' + sv("sbc_conv", "J") + '&"）。(4) 區間兩端：sbc_term 8% 加權 "&' + sw("sbc_term", "D") + '&"（"&' + sv("sbc_term", "J") + '&"）、15% 加權 "&' + sw("sbc_term", "E") + '&"（"&' + sv("sbc_term", "K") + '&"）。(5) 兩個端點一起取（整本重算）：sbc_term 15% 加 sbc_cash 0.5 加權 "&' + sw("end_term15_cash", "E") + '&"（上檔 "&' + upx("end_term15_cash", "E") + '&"，"&' + sv("end_term15_cash", "K") + '&"）；sbc_cash 0.5 加 ext_cx 0 加權 "&' + sw("end_cash_cx0", "E") + '&"（上檔 "&' + upx("end_cash_cx0", "E") + '&"，"&' + sv("end_cash_cx0", "K") + '&"）。(5b) 兩案的情境 C 企業價值為負或近零，DCF 取下限。(6) 成立條件（靜態值，整本重算反解，其餘輸入為基準時有效；RevDCF 頁）：' + ("回到中立需加權上檔不低於 −25%：" if thr_side(sens) == "below" else "加權上檔跌破 −25% 需：") + thr_clause(sens, "px", "th4", "0.00", "現價", "不高於", "高於") + '、或' + thr_clause(sens, "sbc_term", "th1", "0.0%", "sbc_term ", "不高於", "高於", '（基準 "&TEXT(sbc_term,"0.0%")&"，區間 8%–15%）') + '、或' + (thr_clause(sens, "sbc_cash", "th2", "0.0%", "sbc_cash ", "不高於", "高於") if ((sens or {}).get("thr") or {}).get("sbc_cash") and ((sens or {}).get("thr") or {})["sbc_cash"]["x"] >= 0 else "sbc_cash 單獨調整不會跨過邊界（比例不能小於 0）") + '（基準 0）、或' + thr_clause(sens, "rel_adj", "th3", "0.000", "rel_adj ", "不低於", "低於") + '；兩者同時偏離時門檻更低，見 (5)。(7) 重判觸發點：FY2027 Q2 財報起股票薪酬占營收連兩季高於 27.5%（Sens 高值）、CRWD 模型目標價、non-GAAP 營業利益率是否隨股票薪酬下降、CRWD 收盤與併購交割進度、同業 P/S 中位數。"')
     r = put.r + 1
     ws.cell(r, 1, "不適用與未做項目（工作單 G 節）").font = BOLD; r += 1
     for t in ["不適用：Wattonomics 對照與自用算力——理由：ZS 不自建算力，推論成本以向模型商購買的市場價計（Tokenomics 快照，只讀）。",
@@ -1330,9 +1402,9 @@ def readme(wb, ws, RW, V, build_id, sens):
               "不適用：收支模組之外的融資瀑布——理由：淨現金為正（現金與短期投資 3.5 十億美元，可轉債本金 1.7 十億美元），不以新債補缺口。",
               "未做：先驗（工作單 G 節：先驗跳過）。",
               "與 unit_economics 的差異：本模型的成本不隨價格侵蝕下降（侵蝕不減成本）；推論成本與 AI 增量取相對 FY2026 的差。",
-              "承重 Assumed 與可證偽指標：(1) 受保護代理單位數與加購（n32、m32）——可證偽：公司揭露非人類流量產品營收或客戶採用；(2) 價格侵蝕（e32）——ARR 淨新增與毛利率；(3) 核心 Non-GAAP 營業利益率改善與股票薪酬占營收——FY2027 Q2（2027-01-31 季末）財報起逐季重判；FY2027 Q1 已滾入，指引新聞稿未取得；(4) 延伸期終點股票薪酬占營收 sbc_term（Analogy，8%–15%，只有 2 家同業類比；公司自身 FY2024 起持平，FY2022–FY2024 曾降約 13 個百分點）與延伸期 non-GAAP 營業利益率鎖在 FY2032 水準（Assumed）——可證偽：FY2028 起 SBC 占營收是否下降、non-GAAP 營業利益率是否隨之下降（sbc_cash）。",
+              "承重 Assumed 與可證偽指標：(1) 受保護代理單位數與加購（n32、m32）——可證偽：公司揭露非人類流量產品營收或客戶採用；(2) 價格侵蝕（e32）——ARR 淨新增與毛利率；(3) 核心 Non-GAAP 營業利益率改善與股票薪酬占營收——FY2027 Q2（2027-01-31 季末）財報起逐季重判；FY2027 Q1 已滾入，公司已撤回指引；(4) 延伸期終點股票薪酬占營收 sbc_term（Analogy，8%–15%，只有 2 家同業類比；公司自身 FY2024 起持平，FY2022–FY2024 曾降約 13 個百分點）與延伸期 non-GAAP 營業利益率鎖在 FY2032 水準（Assumed）——可證偽：FY2028 起 SBC 占營收是否下降、non-GAAP 營業利益率是否隨之下降（sbc_cash）。",
               "公司指標與模型參數的差異：ARR 為公司自訂 KPI（含 Red Canary），模型以其為 FY2026 錨點並標 Interested-party；FCF 採公司定義（OCF − 資本支出 − 資本化軟體），與模型同口徑。",
-              "併購未入模型：CrowdStrike 交易（全股票；外部期限 2027-11-23，可延至 2028-02-23）；交割機率與條款調整無可觀察量化，現價已含交易預期，故以獨立經營口徑估值並在此與 Recon 6b、HTML 揭露。"]:
+              "併購未入模型：CrowdStrike 交易（全股票；外部期限 2027-11-23，可延至 2028-02-23）；交割機率沒有監管或表決結果可佐證，故目標價用獨立經營口徑，按交割機率加權的結果另列在 Val 頁併購加權對照。"]:
         ws.cell(r, 1, t); r += 1
     res = {"note": RW_REV["note"], "m1": RW_REV["m1"], "mh": RW_REV["mh"], "shx": RW_REV["shx"], "th1": RW_REV["th1"], "th2": RW_REV["th2"], "th3": RW_REV["th3"], "th4": RW_REV["th4"], "evs": RW_REV["evs"], "sbc": RW_REV["sbc"], "orgg": RW_RC["orgg"], "org": RW_RC["org"], "rev": RW_RC["rev"], "arr": RW_RC["arr"], "ngop": RW_RC["ngop"], "d2": RW_RC["d2"], "d7": RW_RC["d7"], "d8": RW_RC["d8"], "d9": RW_RC["d9"], "d10": RW_RC["d10"], "d11": RW_RC["d11"]}
     for rr in range(1, r + 1):
@@ -1347,7 +1419,7 @@ def sources(ws):
     r = 3
     for k, v in SRC.items():
         ws.cell(r, 1, k); ws.cell(r, 2, v); r += 1
-    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29；v0.3 補：SEC EDGAR 10-Q（2026-12-03 讀取）、共用資料檔 software_ai/data（2026-12-02 收盤）", "software_ai/unit_economics/data/tk_snapshot.json（Tokenomics v22.0）；本模型副本 data/tokenomics_snapshot_v22.0.json"]:
+    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29；v0.3 補：SEC EDGAR 10-Q（2026-12-03 讀取）、共用資料檔 software_ai/data 收盤；v0.4 補：2026-12-24 以網頁讀取工具再讀合併協議 8-K、聯合新聞稿與 FY2027 Q1 新聞稿，並查 SEC 申報清單到 2026-12-23（沒有 S-4、股東會日期或反壟斷結果）；合併協議全文（附件 2.1）的終止條款已讀", "software_ai/unit_economics/data/tk_snapshot.json（Tokenomics v22.0）；本模型副本 data/tokenomics_snapshot_v22.0.json"]:
         ws.cell(r, 2, t); r += 1
     ws.column_dimensions["B"].width = 160
 

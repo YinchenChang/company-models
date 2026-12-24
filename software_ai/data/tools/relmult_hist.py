@@ -53,7 +53,7 @@ COMPANIES = {
                                  "Strategic": ["RAKUTEN", "PYPL", "XYZ"]}),
     "naver":      ("NAVER",     {"all": ["GOOGL", "META", "PINS", "KAKAO", "LYCORP"]}),
     "applovin":   ("APP",       {"all": ["PINS", "TTD", "RDDT", "U", "META", "GOOGL"]}),
-    "snowflake":  ("SNOW",      {"all": ["DDOG", "MDB", "NET", "CRWD", "NOW", "PLTR", "ESTC", "ZS"]}),
+    "snowflake":  ("SNOW",      {"all": ["DDOG", "MDB", "NET", "CRWD", "NOW", "PLTR", "ESTC"]}),   # 2026-12-24 移出 ZS（併購標的，規格第 5 節第 6 條）
     "datadog":    ("DDOG",      {"all": ["SNOW", "NET", "MDB", "DT", "ESTC"]}),
     "palantir":   ("PLTR",      {"all": ["SNOW", "DDOG", "NET", "MDB", "NOW", "BAH", "LDOS", "CACI"],
                                  "商業": ["SNOW", "DDOG", "NET", "MDB", "NOW"],

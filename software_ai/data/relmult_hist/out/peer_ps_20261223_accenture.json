@@ -5,7 +5,7 @@
  "companies": {
   "accenture": {
    "ticker": "ACN",
-   "own_ps": 1.7829,
+   "own_ps": 1.7664,
    "groups": {
     "all": {
      "peer_median_ps": 1.4732,

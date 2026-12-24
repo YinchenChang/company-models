@@ -1,5 +1,5 @@
 #!/bin/bash
-# NEC 個股模型 v0.2：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# NEC 個股模型 v0.3：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/nec/make_v02.sh            # 沿用已存的敏感度與反解
 #   SENS=1 bash software_ai/nec/make_v02.sh     # 改了輸入、公式或 facts 後重跑敏感度與反解
 #   WD=/tmp/g14/nec/wd JOBS=1 SENS=1 bash ...   # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
@@ -11,8 +11,8 @@ TKDIR="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
 [ -d "$TKDIR" ] || { echo "找不到 Tokenomics clone：$TKDIR（設 TOKENOMICS_DIR）；--check 不得略過"; exit 1; }
 python3 tools/tokenomics/import_tokenomics.py --check software_ai/nec/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKDIR"
 WD="${WD:-${TMPDIR:-/tmp}/scratch/nec/wd}"; mkdir -p "$WD/out" software_ai/nec/dist; export ROWMAP="$WD/rowmap.json"
-N=software_ai/nec; S=$N/data/sens_v02_20261203.json; K=$N/data/kreq_v02.json
-OUT=$N/dist/20261203_NEC個股模型_v0.2.xlsx
+N=software_ai/nec; S=$N/data/sens_v03_20261224.json; K=$N/data/kreq_v03.json
+OUT=$N/dist/20261224_NEC個股模型_v0.3.xlsx
 python3 $N/facts_nec.py
 python3 $N/build_nec.py "$WD/raw0.xlsx"
 if [ "${SENS:-0}" = "1" ]; then

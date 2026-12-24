@@ -40,7 +40,7 @@ if os.environ.get("KREQ", "1") == "1":
             tgt = px * mult; lo, hi = a, b
             flo = run("k_lo", [(var, lo)])["tp"] - tgt; fhi = run("k_hi", [(var, hi)])["tp"] - tgt
             if flo * fhi > 0: kreq[var][tag] = None; continue
-            for _ in range(6):
+            for _ in range(12):
                 mid = (lo + hi) / 2; fm = run("k_m", [(var, mid)])["tp"] - tgt
                 if fm * flo <= 0: hi = mid
                 else: lo, flo = mid, fm

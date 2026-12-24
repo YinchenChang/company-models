@@ -1,13 +1,13 @@
 #!/bin/bash
-# Kakao 個股模型 v0.2：建置 → LibreOffice 重算 → 具名範圍修正 → 核對 → HTML。
-#   bash software_ai/kakao/make_kakao.sh              # 沿用 data/sens_v02_20261203.json
+# Kakao 個股模型 v0.3：建置 → LibreOffice 重算 → 具名範圍修正 → 核對 → HTML。
+#   bash software_ai/kakao/make_kakao.sh              # 沿用 data/sens_v03_20261224.json
 #   SENS=1 JOBS=1 bash software_ai/kakao/make_kakao.sh   # 重跑敏感度與反解（JOBS＝並行數，預設 1）
 # 市場輸入（現價、匯率、rf、同業 P/S、相對倍數）建置時讀 software_ai/data 下的檔案，不寫死（G14）。
 # WD 指定工作目錄；LibreOffice 設定檔放 $WD/lo，多個建置同時進行時請各用不同的 WD。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-VDATE="${VDATE:-20261203}"; VER="${VER:-0.2}"
+VDATE="${VDATE:-20261224}"; VER="${VER:-0.3}"
 N=software_ai/kakao
 OUTNAME="${VDATE}_Kakao個股模型_v${VER}.xlsx"
 SJ="$N/data/sens_v${VER//./}_${VDATE}.json"

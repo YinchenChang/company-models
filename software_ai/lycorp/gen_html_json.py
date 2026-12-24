@@ -139,7 +139,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "逾期核對", "head": ["項目", "資料日", "狀態"],
      "rows": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}", f"@Val!C{VR[k]}"] for k in ("o_rf", "o_peer", "o_cons", "o_ly")]},
     {"type": "table", "caption": "情境目標價與收支關卡", "head": ["項目", "數值"],
-     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("t_A", "n2"), ("t_B", "n2"), ("t_C", "n2"), ("wsum", "p0"), ("per", "n1"), ("gate_A", "n0"), ("fcf_gate", "n0"), ("gate_C", "n0"))]}]}
+     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("t_A", "n2"), ("t_B", "n2"), ("t_C", "n2"), ("wsum", "p0"), ("per", "n1"), ("gate_A", "n0"), ("fcf_gate", "n0"), ("gate_C", "n0"), ("alt_c", "n1"), ("alt_tp", "n1"), ("alt_up", "sp1"), ("alt_rt", ""), ("buy_px", "n1"), ("alt_buy", "n1"))]}]}
 # ---------- 3. 敏感度 ----------
 _main = [b for b in sens_blocks if not b.get("collapse") and b["type"] == "tornado"]
 sens = {"id": "sens", "title": "敏感度", "blocks": _main + [{"type": "note", "parts": ["@Sens!A2"]}] + [b for b in sens_blocks if b not in _main]}
