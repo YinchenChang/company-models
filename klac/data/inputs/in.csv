@@ -14,7 +14,8 @@ kla_sh_pc,0.58,%,Interested-party,0.53,0.63,handsoff substack 2026-05-31（引 B
 chn_sh26,0.3,%,Verified,,,KLA FY2026 10-K：中國 30%（FY2025 33%、FY2024 43%）,,中國占營收 FY2026,handsoff substack：FQ3-26 單季 24%（約 US$820M）,
 chn_sh25,0.33,%,Verified,,,KLA FY2026 10-K,,中國占營收 FY2025,—,
 chn_sh24,0.43,%,Verified,,,KLA FY2026 10-K,,中國占營收 FY2024,—,
-chn_cut,0.0,%,Assumed,0.25,0.5,無：10-K 稱出口許可未獲准已傷及訂單；BIS 關係企業規則暫停到 2027-01-10；2026 年 12 月 21 日美國國會通過的出口管制法案待總統簽署，影響未能量化，不放進基準,,CY2027 起中國系統營收下降比例（出口管制）,基準 0（設備模型的 WFE 已含中國）；Sens 列 25%／50%,
+chn_cut,0.0,%,Assumed,0.2,0.4,無：美國國會 2026 年 12 月 21 日通過限制對中國出售晶圓設備的法案，待總統簽署；適用機台與寬限期沒有查證到條文，樂觀與基準不放,,CY2027 起中國系統營收下降比例（樂觀、基準情境）,基準 0（設備模型的 WFE 已含中國）；改成 0.4 就是三情境都執行,
+chn_cut_C,0.4,%,Assumed,0.2,0.6,無：美國國會 2026 年 12 月 21 日通過限制對中國出售晶圓設備的法案，待總統簽署；適用機台與寬限期沒有查證到條文；減幅是假設（設備股共用 −40%，−20%～−60%）,,CY2027 起中國系統營收下降比例（保守情境）,只扣新機台，不扣服務；服務也同比例減，約等於把本值提高到 0.55，仍在區間內,
 gm_inc,=(a26_gp-a25_gp)/(a26_rev-a25_rev),%,Derived,0.6,0.65,兩點：FY2025、FY2026 實績（Q 頁）,,增量毛利率（毛利變動 ÷ 營收變動；相對 FY2026）,公司：增量毛利率 60–65% 至 2027（非 GAAP；KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿））＝低／高；記憶體定價逆風約 100bp,source2
 opex_q1,690,US$M,Interested-party,,,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：約 US$690M,,營業費用 FQ1-27（R&D＋SG&A）,第二來源：未找到,source
 opex_step,17.5,US$M／季,Interested-party,15,20,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：每季增加約 US$15–20M,,之後每季營業費用增加,取中點,source
@@ -35,6 +36,12 @@ px,145.61,US$,Verified,,,stockanalysis.com 歷史股價：2026-10-23 收盤 145.
 tp_wA,0.3,%,Assumed,,,Andy 可改,,目標價情境權重 A,三個權重合計應為 100%（Val 第 0 節檢查）,
 tp_wB,0.5,%,Assumed,,,Andy 可改,,目標價情境權重 B,—,
 tp_wC,0.2,%,Assumed,,,Andy 可改,,目標價情境權重 C,—,
+px_d,"=DATE(2026,11,20)",日期,Derived,,,markets/prices/closes_latest.csv 的收盤日（建置時換上）,,股價日,目標時點、折現年數與每股盈餘權重都由這一格推出,
+px_m,"=VALUE(TEXT(px_d,""yyyymm""))-YEAR(px_d)*100",月,Derived,,,由 px_d 算,,股價日的月份,—,
+tgt_d,"=DATE(YEAR(px_d)+1,px_m+1,1)-1",日期,Derived,,,由 px_d 算,,目標時點（股價日加 12 個月的月底）,—,
+tgt_m,"=VALUE(TEXT(tgt_d,""yyyymm""))-YEAR(tgt_d)*100",月,Derived,,,由 tgt_d 算,,目標時點的月份,—,
+fw_28,"=MAX(0,MIN(24342,YEAR(tgt_d)*12+tgt_m+12)-MAX(24342-12,YEAR(tgt_d)*12+tgt_m))/12",%,Derived,,,月份重疊數 ÷ 12；24342＝FY2028 截止月（年×12＋月）,,目標時點後 12 個月中落在 FY2028 的比例,—,
+fw_29,=1-fw_28,%,Derived,,,其餘月份,,目標時點後 12 個月中落在 FY2029 的比例,超過 FY2029（股價日晚於 2027 年 6 月）要滾入 FY2030,
 beta_u,1.503,x,Derived,,,自算產業 β：US 半導體設備 同業中位數（Yahoo Finance 月報酬 2021-11～2026-10，對本地大盤迴歸，Hamada 去槓桿、現金修正）；見 In 頁 beta 列來源,,產業無槓桿 β（採用）：自算 US 半導體設備 同業中位數 Blume 調整,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的「中位數 × 0.8 再 Blume／中位數未調整」,

@@ -515,7 +515,7 @@ SPEC = {
     ["設備總額（對帳用）", [f"tot_{s}_{y}" for s in "ABC" for y in range(25, 30)]],
     ["新設備的終端市場構成（公司揭露）", ["mx25_h1_dr", "mx25_h1_nd", "mx25_h2_dr", "mx25_h2_nd", "mx26_h1_dr", "mx26_h1_nd", "mx26_h2_dr", "mx26_h2_nd",
                                          "ne26_dr", "ne26_nd", "ne26_nm", "ne25_dr", "ne25_nd", "ne25_nm", "fyw"]],
-    ["公司特有情境變數（超額成長、中國）", ["exc_A", "exc_B", "exc_C", "chn", "chh_A", "chh_B", "chh_C"]],
+    ["公司特有情境變數（超額成長、中國）", ["exc_A", "exc_B", "exc_C", "chn", "chh_A", "chh_B", "chh_C", "chh_ph", "chh_ph_C"]],
     ["對帳用的外部說法（SEMI 預測、公司對市場的說法）", ["semi_wfe26", "semi_fl26", "semi_dr26", "semi_nd26", "co_wfe26", "co_wfe27", "co_dr26", "co_nd26"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["Field Solutions 與其他", [
@@ -525,7 +525,7 @@ SPEC = {
     ["FY2026 錨點：公司指引與上半實績", ["g26_rev", "g26_ne", "ne_h1", "ne_h2", "g26_gp", "g26_sga", "g26_rd", "g26_oi", "g26_pbt", "g26_ni", "g26_eps", "g26_cx", "g26_da",
                                          "h1_rev", "h1_oi", "h1_ni", "h1_eps", "shares", "g_anc"]],
     ["利潤率（兩點推導）與淨利、股數", ["cogs25", "cogs26", "cv", "mm", "cF", "opex25", "opex26", "ov", "oF", "nioi", "bb", "dm", "madjC"]],
-    ["股價、循環位置與對帳輸入", ["pk_A", "pk_B", "pk_C", "px", "sa_fpe", "cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27"]],
+    ["股價、循環位置與對帳輸入", ["pk_A", "pk_B", "pk_C", "px", "sa_fpe", "cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27", "px_d", "px_m", "tgt_d", "tgt_m", "fw_27", "fw_28", "fw_29"]],
     ["目標價規則（情境權重、DCF 權重、延伸期收斂與共識）", ["tp_wA", "tp_wB", "tp_wC", "tp_g", "tp_w_dcf", "nim10", "cons_tp", "cons_feps"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
