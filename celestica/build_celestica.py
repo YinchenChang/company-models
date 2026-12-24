@@ -1,4 +1,4 @@
-# Celestica（CLS）個股模型 v0.1 建置：把 model_celestica.py 的推導量寫成活頁簿（每個計算格都是公式，引用 In 頁具名輸入），
+# Celestica（CLS）個股模型 v0.2 建置：把 model_celestica.py 的推導量寫成活頁簿（每個計算格都是公式，引用 In 頁具名輸入），
 # 再由 LibreOffice 重算存檔（make_v01.sh）。同時寫出 expected.json（程式值），check_celestica.py 比對「成品值＝程式值」。
 # 用法：python3 celestica/build_celestica.py raw.xlsx expected.json rowmap.json --sens celestica/data/sens_v01.json
 import json, os, re, sys, argparse, csv as _csv
@@ -6,11 +6,13 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from model_celestica import Model, X, w, YF, SC, SUM, PE
+from model_celestica import Model, X, w, YF, SC, SUM, PE, upstream_versions
+UV = upstream_versions()   # 現行上游版本（文字與核對都讀它，不寫死）
+_v = lambda t: t.replace("v0.24", UV["sil"]).replace("20261026_AI網通市場模型_v0.2.3.xlsx", UV["nwf"]).replace("v0.2.3", UV["nw"]) if isinstance(t, str) else t
 
 ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("expected", nargs="?"); ap.add_argument("rowmap", nargs="?"); ap.add_argument("--sens", required=True)
 A = ap.parse_args()
-VER, VDATE = "v0.1", "2026-12-21"
+VER, VDATE = "v0.2", "2026-12-25"
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 m = Model(); O = m.run(); I, H, S, V = O["I"], O["H"], O["S"], O["V"]
 PXD = next(r["date"] for r in m.rows if r["name"] == "px")
@@ -24,13 +26,13 @@ sys.path.insert(0, os.path.join(ROOT, "siliconomics")); sys.path.insert(0, os.pa
 import reader as SIL  # noqa: E402
 import coord as COORD  # noqa: E402
 # 上游核對（只讀）：Siliconomics 快照、網通模型交換器強度
-SNAP = json.load(open(os.path.join(ROOT, "siliconomics", "data", "siliconomics_snapshot_v0.24.json"), encoding="utf-8"))["names"]
+SNAP = json.load(open(os.path.join(ROOT, "siliconomics", "data", UV["silf"]), encoding="utf-8"))["names"]
 for i, y in enumerate(range(2026, 2030)):
     assert abs(m.base[f"aic_{y}"] - SNAP["SIF_AIITCapex_Base"][i]) < 1e-9, y
     assert abs(m.base[f"u_tpu_{y}"] - SNAP["SIF_UnitsPlat_tpu"][i + 1]) < 1e-12 and abs(m.base[f"u_oth_{y}"] - SNAP["SIF_UnitsPlat_oth"][i + 1]) < 1e-12, y
     assert abs(m.base[f"ucoef_{y}"] - SNAP["SIF_UnitsCoef_Base"][i + 1]) < 1e-12, y
 assert m.base["it_tpu"] == SNAP["SIF_it_TPU"] and m.base["it_asic"] == SNAP["SIF_it_ASIC"]
-_nw = openpyxl.load_workbook(os.path.join(ROOT, "markets", "network", "dist", "20261026_AI網通市場模型_v0.2.3.xlsx"), data_only=True)["Mkt"]
+_nw = openpyxl.load_workbook(os.path.join(ROOT, "markets", "network", "dist", UV["nwf"]), data_only=True)["Mkt"]
 for j, y in enumerate(range(2026, 2030)):
     assert abs(m.base[f"swint_{y}"] - _nw.cell(17, 3 + j).value / _nw.cell(27, 3 + j).value) < 1e-12, y
 
@@ -49,7 +51,7 @@ def put(ws, addr, x, fmt=None):
         ws[addr] = x
         if fmt: ws[addr].number_format = fmt
 def text(ws, r, c, v, bold=False):
-    ws.cell(r, c, v)
+    ws.cell(r, c, _v(v))
     if bold: ws.cell(r, c).font = BOLD
 COL = lambda i: openpyxl.utils.get_column_letter(i)
 RM = {}
@@ -320,41 +322,41 @@ vrow(22, "ps12", "DCF 情境價值推到 12 個月後（×（1＋ke）^t_tgt；�
 vrow(23, "tvsh", "  其中：終值現值占 EV", D3("tvsh"), P1)
 vrow(24, "evebitda", "  隱含終值 EV／EBITDA", [V["S"][s]["tv"] / V["S"][s]["ebitda33"] for s in SC], "0.00", "終值 ÷ FY2033 EBITDA（GAAP 營業利益＋折舊攤銷，各 ×（1＋g））")
 vrow(25, "dcf_tp", "DCF 目標價（情境加權）", [V["dcf_tp"]], N, "Σ 情境權重 × 情境價值（已推到 12 個月後）")
-text(VA, 27, 1, "0.2 Comparable（市場主流同業前瞻 P/E；名單在看結果前定好：美股 EMS 兩家、台灣伺服器代工三家）", True)
+text(VA, 27, 1, "0.2 Comparable（市場主流同業前瞻 P/E；名單在看結果前定好：美股 EMS 兩家、台灣伺服器代工三家；v0.2 補智邦）", True)
 for j, h in enumerate(["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "日期", "來源"], 1):
     text(VA, 28, j, h, True); VA.cell(28, j).fill = HDR
 PEERS = [("pe_flex", "Flex（EMS；資料中心電源與機櫃）", "FLEX"), ("pe_jbl", "Jabil（EMS；AI 資料中心基礎設施）", "JBL"), ("pe_hh", "鴻海（AI 伺服器整櫃與網通代工）", "2317.TW"),
-         ("pe_qci", "廣達（超大規模業者伺服器與 ASIC 機櫃）", "2382.TW"), ("pe_wiw", "緯穎（超大規模業者客製 ASIC 機櫃）", "6669.TW")]
+         ("pe_qci", "廣達（超大規模業者伺服器與 ASIC 機櫃）", "2382.TW"), ("pe_wiw", "緯穎（超大規模業者客製 ASIC 機櫃）", "6669.TW"), ("pe_acc", "智邦（超大規模業者白牌交換器）", "2345.TW")]
 for i, (k, nm, tk) in enumerate(PEERS):
     rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, m.rows[IR[k] - 4]["date"]); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
-vrow(34, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "5 家中位數；缺：Sanmina（SANM）、智邦（2345.TW，白牌交換器最直接對手）收盤檔沒有")
-vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；公司調整後；＝FY2028）", [V["feps"]], N, "目標時點 2027-12-31 起算的 12 個月＝2028 曆年")
-vrow(36, "comp", "Comparable 目標價（市場主流同業法）", [V["comp"]], N, "同業中位數 × 前瞻 EPS（未調整，不進加權）")
-text(VA, 37, 1, "  各情境前瞻 EPS（A／B／C）"); [put(VA, f"{c}37", V["S"][s]["feps"], N) for c, s in zip("BCD", SC)]
-text(VA, 39, 1, "0.5 相對倍數調整（Comparable 目標倍數＝同業中位數 × 本公司 10 年相對同業的前瞻 P/E 比；tools/relative_multiple.py 同法）", True)
+vrow(35, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "6 家中位數（v0.2 加入智邦：白牌交換器最直接的對手）；缺：Sanmina（SANM）收盤檔沒有")
+vrow(36, "feps", "12 個月後的前瞻 EPS（情境加權；公司調整後）", [V["feps"]], N, f"目標時點＝股價日＋12 個月（{int(PXD[:4]) + 1}{PXD[4:]}）起算的 12 個月；由 In 頁 ntm_x 依天數在兩個曆年間加權（2028 年占 {(I['ntm_x'].v % 1) * 100:.0f}%）")
+vrow(37, "comp", "Comparable 目標價（市場主流同業法）", [V["comp"]], N, "同業中位數 × 前瞻 EPS（未調整，不進加權）")
+text(VA, 38, 1, "  各情境前瞻 EPS（A／B／C）"); [put(VA, f"{c}38", V["S"][s]["feps"], N) for c, s in zip("BCD", SC)]
+text(VA, 40, 1, "0.5 相對倍數調整（Comparable 目標倍數＝同業中位數 × 本公司 10 年相對同業的前瞻 P/E 比；tools/relative_multiple.py 同法）", True)
 for j, h in enumerate(["公司", "代號", "10 年中位數（2017–2026 年度窗口）", "納入"], 1):
-    text(VA, 40, j, h, True); VA.cell(40, j).fill = HDR
-for i, (k, nm, tk, inc) in enumerate([("h10_own", "Celestica（本公司）", "CLS", "本公司"), ("h10_flex", "Flex", "FLEX", "是"), ("h10_jbl", "Jabil", "JBL", "是"), ("h10_hh", "鴻海", "2317.TW", "是"), ("h10_qci", "廣達", "2382.TW", "是"), ("h10_wiw", "緯穎", "6669.TW", "是（9 年）")]):
-    text(VA, 41 + i, 1, nm); text(VA, 41 + i, 2, tk); put(VA, f"C{41 + i}", I[k], "0.00"); text(VA, 41 + i, 4, inc)
-vrow(47, "own10", "本公司 10 年中位數（納入值）", [I["h10_own"]], "0.00")
-put(VA, "B48", w(5.0)); text(VA, 48, 1, "納入的同業家數"); VR["npeer"] = 48
-vrow(49, "h10p", "同業 10 年中位數的中位數", [V["h10_peer"]], "0.00")
-vrow(50, "rmraw", "原始比值（本公司 ÷ 同業）", [V["rm_raw"]], "0.000", "＜1＝本公司長期比同業便宜（折價）")
-vrow(51, "rm", "相對倍數調整係數", [V["rm"]], "0.000", "夾在 rm_lo～rm_hi")
-vrow(52, "comp_adj", "Comparable 目標價（相對倍數調整後）", [V["comp_adj"]], N, "＝Comparable 目標價 × 調整係數；加權目標價使用本列")
-text(VA, 54, 1, "0.3 結論", True)
+    text(VA, 41, j, h, True); VA.cell(41, j).fill = HDR
+for i, (k, nm, tk, inc) in enumerate([("h10_own", "Celestica（本公司）", "CLS", "本公司"), ("h10_flex", "Flex", "FLEX", "是"), ("h10_jbl", "Jabil", "JBL", "是"), ("h10_hh", "鴻海", "2317.TW", "是"), ("h10_qci", "廣達", "2382.TW", "是"), ("h10_wiw", "緯穎", "6669.TW", "是（9 年）"), ("h10_acc", "智邦", "2345.TW", "是")]):
+    text(VA, 42 + i, 1, nm); text(VA, 42 + i, 2, tk); put(VA, f"C{42 + i}", I[k], "0.00"); text(VA, 42 + i, 4, inc)
+vrow(49, "own10", "本公司 10 年中位數（納入值）", [I["h10_own"]], "0.00")
+put(VA, "B50", w(float(len(PE)))); text(VA, 50, 1, "納入的同業家數"); VR["npeer"] = 50
+vrow(51, "h10p", "同業 10 年中位數的中位數", [V["h10_peer"]], "0.00")
+vrow(52, "rmraw", "原始比值（本公司 ÷ 同業）", [V["rm_raw"]], "0.000", "＜1＝本公司長期比同業便宜（折價）")
+vrow(53, "rm", "相對倍數調整係數", [V["rm"]], "0.000", "夾在 rm_lo～rm_hi")
+vrow(54, "comp_adj", "Comparable 目標價（相對倍數調整後）", [V["comp_adj"]], N, "＝Comparable 目標價 × 調整係數；加權目標價使用本列")
+text(VA, 56, 1, "0.3 結論", True)
 for j, h in enumerate(["項目", "數值", "", "", "說明"], 1):
-    text(VA, 55, j, h, True); VA.cell(55, j).fill = HDR
-vrow(56, "tp", "目標價（DCF 與 Comparable 加權）", [V["tp"]], N, "tp_w_dcf × DCF＋（1 − tp_w_dcf）× Comparable（相對倍數調整後）")
-vrow(57, "cons", "市場共識目標價", [I["cons_tp"]], N, "stockanalysis：23 位分析師平均 450.29（中位數 450，340–535），頁面日期 2026-12-10")
-vrow(58, "up", "上檔空間：加權目標價", [V["up"]], P1, f"現價＝In 頁 px（{PXD} 收盤）")
-vrow(59, "up_comp", "上檔空間：Comparable 目標價（未調整）", [V["up_comp"]], P1, "市場主流同業法；不進加權")
-vrow(60, "gate", "收支關卡（FY2026–FY2030 FCFF − 稅後淨利息 − 股利，情境 B；十億美元）", [O["gateB"]], N, "2026 為前三季實績＋第四季指引差額；不配息；≥ 0 為通過")
-vrow(61, "rate", "投資建議", [V["rate"]], None, "上檔 >50% 強力買進、>25% 買進、下檔 >25% 放空、>50% 強力放空，其餘中立；收支關卡未過且買進以上＝收支不足")
-vrow(62, "px", f"現價（{PXD} 收盤）", [I["px"]], N)
-vrow(63, "pe_own", "本公司前瞻 P/E（2027 年共識 EPS）", [I["pe_own"]], "0.00")
-vrow(64, "pe27", "現價 ÷ FY2027／FY2028 調整後 EPS（情境 B）", [I["px"] / S["B"]["eps_adj"][2027], I["px"] / S["B"]["eps_adj"][2028]], "0.00", "B 欄 FY2027、C 欄 FY2028")
-vrow(65, "w_sum", "核對：情境權重合計 − 1（應為 0）", [I["tp_wA"] + I["tp_wB"] + I["tp_wC"] - 1], "0.000")
+    text(VA, 57, j, h, True); VA.cell(57, j).fill = HDR
+vrow(58, "tp", "目標價（DCF 與 Comparable 加權）", [V["tp"]], N, "tp_w_dcf × DCF＋（1 − tp_w_dcf）× Comparable（相對倍數調整後）")
+vrow(59, "cons", "市場共識目標價", [I["cons_tp"]], N, "stockanalysis：23 位分析師平均 450.29（中位數 450，340–535），頁面日期 2026-12-10")
+vrow(60, "up", "上檔空間：加權目標價", [V["up"]], P1, f"現價＝In 頁 px（{PXD} 收盤）")
+vrow(61, "up_comp", "上檔空間：Comparable 目標價（未調整）", [V["up_comp"]], P1, "市場主流同業法；不進加權")
+vrow(62, "gate", "收支關卡（FY2026–FY2030 FCFF − 稅後淨利息 − 股利，情境 B；十億美元）", [O["gateB"]], N, "2026 為前三季實績＋第四季指引差額；不配息；≥ 0 為通過")
+vrow(63, "rate", "投資建議", [V["rate"]], None, "上檔 >50% 強力買進、>25% 買進、下檔 >25% 放空、>50% 強力放空，其餘中立；收支關卡未過且買進以上＝收支不足")
+vrow(64, "px", f"現價（{PXD} 收盤）", [I["px"]], N)
+vrow(65, "pe_own", "本公司前瞻 P/E（未來 12 個月共識 EPS）", [I["pe_own"]], "0.00")
+vrow(66, "pe27", "現價 ÷ FY2027／FY2028 調整後 EPS（情境 B）", [I["px"] / S["B"]["eps_adj"][2027], I["px"] / S["B"]["eps_adj"][2028]], "0.00", "B 欄 FY2027、C 欄 FY2028")
+vrow(67, "w_sum", "核對：情境權重合計 − 1（應為 0）", [I["tp_wA"] + I["tp_wB"] + I["tp_wC"] - 1], "0.000")
 RM["VR"] = VR
 
 # ───────── RevDCF ─────────
@@ -445,14 +447,14 @@ RM.update(SE_ROWS=SE_ROWS, SE_END=SE_END, H0=H0)
 
 # ───────── Coord（三層協調 C4 兩讀數：tools/coord/coord.py add_sheet，於公式寫入後建立；本段只準備說明文字）─────────
 _cs = lambda pre: [o for o in SJ["cases"] if o["group"].startswith(pre)][0]
-_alt = _cs("產業部署 GW 改用另一側讀數（情境 B、C"); _alt3 = _cs("產業部署 GW 改用另一側讀數，三個情境都乘"); _uc = _cs("ASIC 顆數不乘基準顆數係數")
+_alt = _cs("產業部署 GW 改用另一側讀數（情境 B、C"); _alt3 = _cs("三個情境（含樂觀）的產業量都乘另一側讀數"); _uc = _cs("2028、2029 年產業量三個情境都不打折")
 CO_TXT = [
     ("Coord（續）— 讀取的上游層級（AI 算力：Siliconomics v0.24 快照、markets/network v0.2.3 成品；只讀）", True),
     ("讀取項目：SIF_AIITCapex_Base（CY2026–CY2029 AI IT 資本支出）→ aic_*；SIF_UnitsPlat_tpu、SIF_UnitsPlat_oth（TPU 與其他 ASIC 顆數）、SIF_UnitsCoef_Base（基準顆數係數）、SIF_it_TPU、SIF_it_ASIC（每顆 IT 資本支出）→ u_*、ucoef_*、it_*；網通模型 Mkt 頁「交換晶片與交換器」÷「AI IT 資本支出」→ swint_*。建置時逐值核對。", False),
-    ("用途：AI 交換器營收＝AI IT 資本支出 × 交換器強度 × Celestica 份額；AI 運算平台營收＝ASIC 系統市場 × Celestica 份額。份額以 2026 年校準，之後的份額倍數是本模型假設（Assumed），不是上游的值。網通模型的 AI IT 資本支出 CY2028–CY2029 高於 Siliconomics v0.24，所以只讀它的強度（比例），不讀金額。", False),
+    (f"用途：AI 交換器營收＝AI IT 資本支出 × 交換器強度 × Celestica 份額；AI 運算平台營收＝ASIC 系統市場 × Celestica 份額。份額以 2026 年校準，之後的份額倍數是本模型假設（Assumed），不是上游的值。三個情境的 2028、2029 年產業量各乘自己的顆數係數（樂觀＝原始顆數、基準＝Siliconomics 基準、保守 {I['um28_C'].v:.3f}、{I['um29_C'].v:.3f}；um28_*／um29_*，與台積電、智邦、Arista 同一組）；AI IT 資本支出的上游基準已含基準係數，所以情境量＝基準量 × um ÷ ucoef。網通模型的 AI IT 資本支出 CY2028–CY2029 高於 Siliconomics v0.24，所以只讀它的強度（比例），不讀金額。", False),
     (f"兩讀數的算法（tools/coord/README.md 固定規格）：另一側讀數＝情境 B、C 的 AI IT 資本支出與 ASIC 系統市場 CY2027 起 × wta_27／28／29（＝SIF_DeployGW_AltRatio，CY2030 起沿 wta_29），情境 A 不縮放；2026 年校準份額不重算。"
-     f"Sens 頁同算法一案 {_alt['tp']:,.2f}（{_alt['rate']}），與上表另一側讀數相同。本公司三情境的上游市場相同（情境 A 不是供給側讀數），若情境 A 也縮放為 {_alt3['tp']:,.2f}（{pc(_alt3['tp'] / I['px'].v - 1)}，{_alt3['rate']}），只供對照、不進兩讀數表。"
-     f"ASIC 顆數不乘基準顆數係數（2028、2029 年 0.653、0.557 → 1）：{_uc['tp']:,.2f}（{pc(_uc['rel'])}），{_uc['rate']}。", False),
+     f"Sens 頁同算法一案 {_alt['tp']:,.2f}（{_alt['rate']}），與上表另一側讀數相同。若情境 A 也縮放為 {_alt3['tp']:,.2f}（{pc(_alt3['tp'] / I['px'].v - 1)}，{_alt3['rate']}），只供對照、不進兩讀數表。"
+     f"三個情境的 2028、2029 年產業量都不打折（顆數係數＝1；基準 {I['ucoef_2028'].v:.3f}、{I['ucoef_2029'].v:.3f}）：{_uc['tp']:,.2f}（{pc(_uc['rel'])}），{_uc['rate']}。", False),
     ("ATS（航太國防、工業、醫療、資本設備）與 Networking 非 AI、儲存用公司揭露與成長假設，未讀實體 AI 地圖或其他層級。", False)]
 
 # ───────── Sources ─────────
@@ -466,7 +468,7 @@ for i, (a_, b_) in enumerate([
     ("SEC XBRL companyfacts（CIK 1030894）", "https://data.sec.gov/api/xbrl/companyfacts/CIK0001030894.json"),
     ("2026 第三季法說暨投資人日逐字稿（roic.ai）", "https://www.roic.ai/quote/CLS/transcripts/2026-year/3-quarter"),
     ("stockanalysis：CLS 預測與統計頁", "https://stockanalysis.com/stocks/cls/forecast/ ；https://stockanalysis.com/stocks/cls/statistics/"),
-    ("stockanalysis：同業統計頁（FLEX、JBL、2317、2382、6669）", "https://stockanalysis.com/stocks/<代號>/statistics/ ；https://stockanalysis.com/quote/tpe/<代號>/statistics/"),
+    ("同業未來 12 個月共識（FLEX、JBL、2317、2382、6669、2345）", "https://stockanalysis.com/stocks/<代號>/forecast/ ；https://stockanalysis.com/quote/tpe/<代號>/forecast/；逐家出處與日期見 In 頁 pe_*"),
     ("TIKR：2027 年共識 EPS 22.24（2026-11-03）", "https://www.tikr.com/blog/celestica-lost-36-in-a-month-cibc-sees-101-upside-from-here"),
     ("Siliconomics v0.24 快照", "siliconomics/data/siliconomics_snapshot_v0.24.json"),
     ("AI 網通市場模型 v0.2.3", "markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx"),
@@ -511,11 +513,11 @@ README = [
     f"Celestica（CLS）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤 {I['px'].v:.2f} 美元）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable（相對倍數調整後）{f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（AI IT 資本支出、TPU 與其他 ASIC 顆數、基準顆數係數）與 AI 網通模型 v0.2.3（交換器強度）。",
     "命題與核心問題",
     f"(1) 對上投資主軸：算力硬體多屬「靠出貨量」的段落，12-15 方向表為偏空；代工毛利薄（2026E 調整後營業利益率 {SBv['opm_adj'][2026].v * 100:.1f}%）、客戶集中（2026 前三季前三大客戶占 34%、16%、15%）。Celestica 的差異在設計參與（HPS，客戶出規格、Celestica 做設計與製造）：超大規模業者的白牌交換器（800G 以上出貨第一）與客製 ASIC 運算平台（Google TPU 等）[Interested-party：公司法說]。2026E AI 營收約 {f2(SBv['ai'][2026].v)} 十億美元、占營收 {SBv['ai_sh'][2026].v * 100:.0f}%（Assumed 拆分）。核心問題：超大規模業者自研 ASIC 與白牌交換器的出貨量、Celestica 的份額能否持續，以及利益率能否守住；Siliconomics 與網通模型的量是否支持現價。",
-    f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是 2027 年共識 EPS 的 {I['pe_own'].v:.1f} 倍，與 5 家同業中位數 {V['peer_med'].v:.1f} 倍相近；Celestica 十年來倍數是同業的 {V['rm_raw'].v:.2f} 倍。模型基準接受公司 2027 年指引（營收 {f2(SBv['rev'][2027].v)}、調整後 EPS {SBv['eps_adj'][2027].v:.2f}；指引 40.0、21.50），差在 2028 年以後：Siliconomics 基準的 ASIC 系統市場 2028 年比 2027 年少 {(1 - O['asm'][2028].v / O['asm'][2027].v) * 100:.0f}%（基準顆數係數 0.653），AI 交換器市場只增 {(O['swm'][2028].v / O['swm'][2027].v - 1) * 100:.0f}%；即使份額在 2028 年再升（[Assumed]），基準營收 FY2028 {f2(SBv['rev'][2028].v)}、FY2029 {f2(SBv['rev'][2029].v)}，與公司說的「2028 年客戶需求預測明顯高於 2027 年」[Interested-party] 不同。最主要證據可驗證：2027 年指引、各案（OpenAI 推論系統、AMD Helios 交換器、1.6T 十案）與 Siliconomics 的量；承重而沒有實證的是 2028 年以後的份額路徑與 AI 占比 [Assumed]。",
+    f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是未來 12 個月共識 EPS 的 {I['pe_own'].v:.1f} 倍，與 6 家同業中位數 {V['peer_med'].v:.1f} 倍相近；Celestica 十年來倍數是同業的 {V['rm_raw'].v:.2f} 倍。模型基準接受公司 2027 年指引（營收 {f2(SBv['rev'][2027].v)}、調整後 EPS {SBv['eps_adj'][2027].v:.2f}；指引 40.0、21.50），差在 2028 年以後：Siliconomics 基準的 ASIC 系統市場 2028 年比 2027 年少 {(1 - O['asm'][2028].v / O['asm'][2027].v) * 100:.0f}%（基準顆數係數 {I['ucoef_2028'].v:.3f}），AI 交換器市場只增 {(O['swm'][2028].v / O['swm'][2027].v - 1) * 100:.0f}%；即使份額在 2028 年再升（[Assumed]），基準營收 FY2028 {f2(SBv['rev'][2028].v)}、FY2029 {f2(SBv['rev'][2029].v)}，與公司說的「2028 年客戶需求預測明顯高於 2027 年」[Interested-party] 不同。最主要證據可驗證：2027 年指引、各案（OpenAI 推論系統、AMD Helios 交換器、1.6T 十案）與 Siliconomics 的量；承重而沒有實證的是 2028 年以後的份額路徑與 AI 占比 [Assumed]。",
     f"(3) 上檔空間：DCF {f2(V['dcf_tp'].v)}、同業法（相對倍數調整後）{f2(V['comp_adj'].v)}，各半得 {f2(V['tp'].v)}（{pc(V['up'].v)}），{V['rate'].v}。"
     f"Siliconomics 把 2027–2029 年標為對帳中，並列兩讀數：另一側讀數（情境 B、C 的產業量 × Wattonomics 換算比值）{f2(_alt['tp'])}（{pc(_alt['tp'] / I['px'].v - 1)}，{_alt['rate']}）；情境 A 也縮放時 {f2(_alt3['tp'])}（{pc(_alt3['tp'] / I['px'].v - 1)}，{_alt3['rate']}，只供對照）。"
-    f"分析師平均目標價 {f2(I['cons_tp'].v)} 約是 2027 年共識 EPS 的 {I['cons_tp'].v / I['cons_eps27'].v:.1f} 倍；模型低一半以上，主因是估值水準而不是量：同業法用 5 家同業中位數 {V['peer_med'].v:.2f} 倍 × 相對倍數調整 {V['rm'].v:.3f}（約 {V['peer_med'].v * V['rm'].v:.1f} 倍）× 2028 年 EPS，DCF 用 WACC {V['wacc'].v * 100:.2f}%。"
-    f"ASIC 顆數不乘 Siliconomics 基準顆數係數只到 {f2(_uc['tp'])}（{pc(_uc['tp'] / I['px'].v - 1)}，{_uc['rate']}）；同業法改用本公司現價倍數為 {f2(own['tp'])}（{pc(own['tp'] / I['px'].v - 1)}，{own['rate']}）。",
+    f"分析師平均目標價 {f2(I['cons_tp'].v)} 約是 2027 年共識 EPS 的 {I['cons_tp'].v / I['cons_eps27'].v:.1f} 倍；模型低約一半，主因是估值水準：同業法用 6 家同業中位數 {V['peer_med'].v:.2f} 倍 × 相對倍數調整 {V['rm'].v:.3f}（約 {V['peer_med'].v * V['rm'].v:.1f} 倍）× 股價日＋12 個月起算的 12 個月 EPS，DCF 用 WACC {V['wacc'].v * 100:.2f}%。"
+    f"三個情境的 2028–2029 年產業量都不打折時是 {f2(_uc['tp'])}（{pc(_uc['tp'] / I['px'].v - 1)}，{_uc['rate']}）；同業法改用本公司現價倍數為 {f2(own['tp'])}（{pc(own['tp'] / I['px'].v - 1)}，{own['rate']}）。",
     "重點觀察",
     f"1. 2026E 營收 {f2(O['rev26'].v)}（年增 {(O['rev26'].v / H['rev'][2025].v - 1) * 100:.0f}%）：Networking {f2(O['m26']['net'].v)}、Compute & Storage {f2(O['m26']['cs'].v)}、ATS {f2(O['m26']['ats'].v)}；2027 年指引 40.0（CCS 年增約 110%）。",
     f"2. AI 營收基準 FY2027 {f2(SBv['ai'][2027].v)}、FY2028 {f2(SBv['ai'][2028].v)}、FY2029 {f2(SBv['ai'][2029].v)}；樂觀 FY2029 {f2(SA['ai'][2029].v)}、保守 {f2(SCc['ai'][2029].v)}。2026 校準：交換器份額 {O['sh_sw'].v * 100:.1f}%、ASIC 系統份額 {O['sh_as'].v * 100:.1f}%（Assumed）。",
@@ -525,13 +527,14 @@ README = [
     "決策紀錄",
     "D1（2026-12-21）：同業名單在看結果前依業務重疊定為 5 家（Flex、Jabil、鴻海、廣達、緯穎）；收盤檔沒有 Sanmina、智邦。本公司與 5 家同業都在 tools/data/fwd_mult_hist.csv，做相對倍數調整。",
     "D2（2026-12-21）：營收拆成 AI 交換器、Networking 其他、AI 客製 ASIC 運算平台、儲存、ATS 五塊；AI 兩塊讀 Siliconomics（量）× 份額，份額以 2026 年校準。",
-    "D3（2026-12-21）：基準接受公司 2027 年指引（份額倍數使營收約 400 億美元，Assumed）；2028 年以後的量照 Siliconomics 基準（含顆數係數），不採用公司「2028 年明顯更高」的說法作為量。",
+    "D3（2026-12-21）：基準接受公司 2027 年指引（份額倍數使營收約 400 億美元，Assumed）；2028 年以後的量照 Siliconomics 基準（含顆數係數），不採用公司「2028 年明顯更高」的說法作為量；v0.2 起樂觀情境反映這個說法。",
     "D4（2026-12-21）：β 用自算產業 β「US 伺服器／EMS」（含本公司，Analogy）；調整後利益＝兩分部利益（公司口徑），GAAP 另扣股票薪酬、攤銷、重組。細節見 celestica/README.md。",
     f"D5（2026-12-21，獨立核對後修正）：Siliconomics 把 2027–2029 年標為對帳中，依三層協調規則 C4 並列兩讀數（Coord 頁；tools/coord 固定規格：情境 B、C 的產業量 × 另一側讀數比值、情境 A 不縮放、2026 年校準份額不重算），另一側讀數 {f2(_alt['tp'])}（{_alt['rate']}）；刪除原「AI 營收 × 讀數比 ÷ 2026 讀數比」重新校準的敏感度一案（189.85）；營運資金比率 nwc_r 改標 Assumed（區間 0.04–0.12）。",
+    f"D6（2026-12-25，v0.2）：(1) 樂觀情境的 2028、2029 年 AI 市場改用原始顆數、保守用上游的保守係數（{I['um28_C'].v:.3f}、{I['um29_C'].v:.3f}；前版三情境共用基準係數，樂觀情境也先打折）；ASIC 系統市場與 AI 交換器市場同一口徑，因為上游 AI IT 資本支出已含同一個係數。(2) 同業補智邦（6 家），相對倍數同步重算；Jabil 改用 12 月財報後全年指引。(3) 獨立挑戰後：同業本益比的每股盈餘改用全庫共用同業表的未來 12 個月共識；同業法的每股盈餘改為股價日＋12 個月起算、依天數加權；敏感度加列非 NVIDIA 平台係數讀法、樂觀情境只留產業量不打折、情境權重 30／50／20。只換回 v0.1 的共用係數是 {f2(_cs('2028、2029 年產業量三個情境都用基準係數')['tp'])}；只用 Flex、Jabil 兩家同業是 {f2(_cs('同業比較法：只用美股 EMS')['tp'])}（{_cs('同業比較法：只用美股 EMS')['rate']}；買進線 {f2(I['px'].v * 1.25)}）；ASIC 系統市場改用非 NVIDIA 平台係數是 {f2(_cs('ASIC 系統市場改用非 NVIDIA')['tp'])}（{_cs('ASIC 系統市場改用非 NVIDIA')['rate']}）；樂觀情境的份額與利益率改用基準值是 {f2(_cs('樂觀情境的份額與利益率')['tp'])}。",
     "整合待辦（由主持者整合；本版沒有改共用檔）：見 celestica/README.md 最後一節。",
 ]
 for i, t in enumerate(README, 1):
-    RD.cell(i, 1, t)
+    RD.cell(i, 1, _v(t))
 RD["A1"].font = BOLD
 RD.column_dimensions["A"].width = 160
 wb.save(A.out)

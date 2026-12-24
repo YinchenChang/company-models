@@ -43,6 +43,7 @@ CASES = [  # (白話標籤, [In 鍵])
     ("有效稅率", ["tax"]),
     ("資本支出（2026–2029 四年一起）", ["cap_0", "cap_1", "cap_2", "cap_3"]),
     ("新增資本支出轉折舊的年數", ["da_life"]),
+    ("長期資本支出占營收（低＝只夠長期成長，約 21%；基準約 33%）", ["fc_cx_ss"]),
     ("股東回饋占自由現金流比例", ["payout"]),
     ("匯率", ["fx"]),
     ("基準年第四季資本支出", ["capex_rem"]),
@@ -111,7 +112,7 @@ def main():
             continue
         cases.append({"label": label, "keys": "、".join(keys), "lo": lo, "hi": hi})
     cases.sort(key=lambda c: -max(abs((c[s] or base_tp) / base_tp - 1) for s in ("lo", "hi")))
-    snap = {"snapshot": "Siliconomics v0.24（現行基準）", "base_tp": base_tp, "cases": cases}
+    snap = {"snapshot": "Siliconomics v0.25（現行基準）", "base_tp": base_tp, "cases": cases}
     json.dump(snap, open(os.path.join(HERE, "sens_snapshot.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for c in cases:
         print(f"{c['label']:<40} lo {((c['lo'] or base_tp) / base_tp - 1):+.1%}  hi {((c['hi'] or base_tp) / base_tp - 1):+.1%}")

@@ -102,12 +102,12 @@ SPEC = {
     ["AI IT 資本支出（對帳參考）", ["itc_26", "itc_27", "itc_28", "itc_29"]],
     ["情境顆數係數", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
     ["乙太網路占比", ["eth_26", "eth_27", "eth_28", "eth_29"]],
-    ["Arista 份額相對值", ["rel_27", "rel_28", "rel_29"]],
+    ["Arista 份額相對值", ["rel_27", "ai27_t", "rel_28", "rel_29"]],
     ["AI 營收校準", ["ai25", "ai26"]],
     ["AI 毛利率", ["d_ai"]],
     ["市場量敏感度係數（只進敏感度）", ["mf", "wta_27", "wta_28", "wta_29"]]]],
   ["非 AI 產品與服務", [
-    ["非 AI 產品營收成長", ["g_nai27", "g_nai28", "g_nai29"]],
+    ["非 AI 產品營收成長", ["g_nai27", "rev27_t", "g_nai28", "g_nai29"]],
     ["服務營收", ["svc25", "g_svc26", "g_svc27", "g_svc28", "g_svc29"]]]],
   ["全公司營運：FY2026 錨點與營業費用", [
     ["FY2026 錨點（第三季實績與第四季指引）", ["q3_rev", "q3_gp", "q3_oi", "q4_rev", "q4_gm", "q4_oim", "q_oth", "q_tx", "q_sh"]],
@@ -116,13 +116,14 @@ SPEC = {
     ["股價與市場倍數", ["px", "pe_ttm_gaap", "pe_fwd_sa", "g2n"]],
     ["共識與先驗（只作對帳）", ["cons_rev26", "cons_eps26", "erste_eps27", "dell_top2", "idc_anet", "pe_fair_andy", "cons_tp"]],
     ["目標價規則（情境權重、DCF 權重、PL 延伸期收斂）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf", "tp_g", "tp_gd", "nm10_k"]],
+    ["scale-up 交換器與目標時點（2028 年起的份額是假設）", ["su_28", "su_29", "su_sh28", "su_sh29", "px_date", "wf27", "wf28", "wf29", "wn26", "cons_eps27"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta_u", "beta_u_med", "beta_du", "beta_de", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（股票薪酬、折舊、資本支出、營運資金）", ["fc_sbc", "fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc", "fcf_da", "fcf_capex"]]]]],
  "blocks_to": {"Arista 份額": "AI 後端乙太網路（AI 營收）", "@Units!A13": "AI 後端乙太網路（AI 營收）"},
  "main": {"DCF 彙總": ["明確期 FCFF 現值", "終值現值", "企業價值 EV", "＋淨現金與投資", "淨現金滾到評價日", "DCF 情境價值推到 12 個月後", "DCF 目標價（情境加權）"],
           "DCF 折現率": ["股權成本", "稅後債務成本", "權益占資本", "WACC", "永續成長率", "永續期 RONIC"],
-          "對帳要點": ["FY2026 營收 vs 共識", "FY2026 EPS vs 共識", "FY2027 EPS vs 前瞻", "FY2026 Arista 有效份額 vs IDC", "3Q26 EPS"]},
+          "對帳要點": ["FY2026 營收 vs 共識", "FY2026 EPS vs 共識", "FY2027 EPS vs 共識", "FY2026 Arista 有效份額 vs IDC", "3Q26 EPS"]},
 }
 # 第三輪修正 15／21：情境驅動表依 In 頁 C 欄單位格式化（% 與 pt 用百分比，避免 0.06 顯示成小數）；DCF 彙總主表直接顯示 stub 兩列
 def _uf3(r_):
@@ -187,7 +188,7 @@ S = {s_["id"]: s_ for s_ in cfg["sections"]}
 RD, PLW, RV = WBF["README"], WBF["PL"], WBF["RevDCF"]
 r13 = find("README", "v1.3 展示層")
 RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5.7"), RD[f"A{RM['ver']}"].value
+assert str(RD[f"A{RM['ver']}"].value).startswith("v0.6"), RD[f"A{RM['ver']}"].value
 cfg["layout"] = "v1.3"
 old_note = cfg["hero"]["note"]
 cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]            # 橫幅只留 ≤200 字白話；評等規則與相對倍數調整說明移到估值章
@@ -202,7 +203,7 @@ core_chart = {"type": "theme", "title": "AI 份額下滑撐不撐得住 EPS：AI
               "bars": [{"name": ["AI 營收"], "y": f"@PL!C{r_aisw}:G{r_aisw}", "color": "#0b7a80"},
                        {"name": ["非 AI 營收"], "y": f"@PL!C{r_nap}:G{r_nap}", "color": "#6fc7cb"}],
               "lines": [{"name": ["EPS（non-GAAP，美元）"], "y": f"@PL!C{r_epsB}:G{r_epsB}", "axis": "r", "color": "#3b3838", "labels": True}],
-              "caption": "回答核心問題：AI 營收＝交換器市場 × 乙太網路占比 × Arista 份額；份額相對值逐年下修，情境 B 的顆數自 FY2028 起下修（顆數係數縮減），非 AI 營收以成長率推。FY2025 為實績、FY2026 為錨點，FY2027 起為對帳中年份。"}
+              "caption": "回答核心問題：AI 營收＝交換器市場 × 乙太網路占比 × Arista 份額；FY2027 份額由公司的 AI 營收目標倒算、FY2028 起逐年下修，情境 B 的顆數自 FY2028 起下修（顆數係數縮減），非 AI 營收以成長率推。FY2025 為實績、FY2026 為錨點，FY2027 起為對帳中年份。"}
 th = S["thesis"]["blocks"]
 i_obs = next(i for i, b in enumerate(th) if b["type"] == "h3" and b.get("text") == "重點觀察")
 th[i_obs + 1] = {"type": "list", "ordered": True, "items": [f"@README!A{RM[k]}" for k in ("o1", "o2", "o3", "o4", "o5")]}
@@ -437,5 +438,10 @@ if len(va) > n_before:                                           # inject_html �
     inj, rest = va[:4], va[4:]
     assert inj[0].get("type") == "h3" and inj[3].get("type") == "bars", inj
     S["valuation"]["blocks"] = rest[:3] + inj + rest[3:]
+_rc = row(wb["Sens"], "讀法與事件試算")   # 第二輪（2026-12-25）：讀法與事件試算表放在敏感度章兩張主圖之後
+_rn = _rc + 2
+while wb["Sens"].cell(_rn, 1).value: _rn += 1
+S["sens"]["blocks"].insert(2, {"type": "table", "caption": f"@Sens!A{_rc}", "head": [f"@Sens!{c}{_rc + 1}" for c in "ACDE"],
+                              "rows": [[f"@Sens!A{r}", f"@Sens!C{r}|n2", f"@Sens!D{r}|sp1", f"@Sens!E{r}"] for r in range(_rc + 2, _rn)]})
 json.dump(cfg, open(os.path.join(HERE, "html.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok")

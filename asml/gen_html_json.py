@@ -271,7 +271,7 @@ def _v13(cfg):
     fx_ = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip() == p)
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n1", "€B": "n2", "百萬股": "n1", "€": "n2", "x": "n3"}.get(str(u).strip(), "n2")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -308,7 +308,10 @@ def _v13(cfg):
             "rows": [[f"@Val!A{r}", f"@Val!B{r}|n2", f"@Val!C{r}|sp1", f"@Val!D{r}"] for r in gr] + [[f"@Val!A{r_pxg}", f"@Val!B{r_pxg}|n2", "", f"@Val!D{r_pxg}"]]}
     keep = [b for b in va if not (b.get("type") == "bars" and b.get("title") == "目標價與現價")]
     head_note = {"type": "note", "parts": old_note[:i_cd]}
-    S["valuation"]["blocks"] = [four, head_note, tbl4] + keep
+    g8 = fnd(wb["Val"], "0.8 相對倍數係數")   # v0.4：係數與單一方法並列
+    tbl8 = {"type": "table", "caption": f"@Val!A{g8}", "head": [f"@Val!{c}{g8 + 1}" for c in "ABCDEF"],
+            "rows": [[f"@Val!A{r}", (f"@Val!B{r}|n2" if r != g8 + 7 else "—"), f"@Val!C{r}|n2", f"@Val!D{r}|sp1", f"@Val!E{r}", f"@Val!F{r}"] for r in range(g8 + 2, g8 + 10)]}
+    S["valuation"]["blocks"] = [four, head_note, tbl4, tbl8] + keep
     v_intro = S["valuation"].pop("intro", None)
     if v_intro:
         S["valuation"]["blocks"].insert(2, {"type": "note", "parts": [v_intro]})
@@ -490,18 +493,18 @@ SPEC = {
     ["晶圓前段設備支出合計與 SEMI 對照、見頂年度", _eq("wf") + [f"semi_wfe_{y}" for y in range(25, 30)] + ["pk_A", "pk_B", "pk_C"]],
     ["微影強度與價格、產能上限", ["g_int", "cap_27", "cap_28", "cap_29"]],
     ["邏輯與記憶體組成（FY2026 錨點拆分）", ["a25_log", "a25_mem", "log_sh26", "g_log", "g_mem", "g_euv"]],
-    ["中國", ["cn_sh26", "cn_tot25", "g_cn_A", "g_cn_B", "g_cn_C"]],
+    ["中國", ["cn_sh26", "cn_tot25", "g_cn_A", "g_cn_B", "g_cn_C", "cn_cut_C", "cn_cut_AB"]],
     ["EUV 顯示與產能核對（不影響每股盈餘）", ["euv_sh_27", "euv_sh_28", "euv_sh_29", "hna_n_27", "hna_n_28", "hna_n_29", "hna_asp", "lna_asp", "euv_cap27"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["裝機基礎管理（IBM：服務與升級）", [
-    ["IBM 指引與年成長", ["g_q4_ibm", "g_ibm26", "g_ibm_A", "g_ibm_B", "g_ibm_C"]]]],
+    ["IBM 指引與年成長", ["g_q4_ibm", "g_ibm26", "g_ibm27_A", "g_ibm27_B", "g_ibm27_C", "g_ibm_A", "g_ibm_B", "g_ibm_C"]]]],
   ["全公司（指引、利潤率、股價與目標價規則）", [
     ["FY2026 公司指引（錨點）", ["g_q4_rev", "g_q4_gm", "g_q4_rd", "g_q4_sga", "g_fy_rev", "g_fy_gm", "g_tax", "sh_q4"]],
     ["毛利率、營業費用、稅後與買回", ["gm_b", "opex25", "opex26", "phi", "nioi", "bb"]],
     ["匯率與股價", ["fx_25", "fx_f", "px"]],
     ["共識與公司長期目標", ["sa_fpe", "cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27", "eul_pe28", "t30_rev_lo", "t30_rev_hi", "t30_gm_lo", "t30_gm_hi"]],
     ["目標價規則（情境權重、DCF 權重、延伸期收斂與共識）", ["tp_g", "tp_w_dcf", "tp_wA", "tp_wB", "tp_wC", "nim10", "cons_tp", "cons_feps"]],
-    ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
+    ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "px_date", "t_tgt", "wf27", "wf28", "wf29", "wn26", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]]]]],
  "in_skip": [],

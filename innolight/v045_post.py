@@ -144,7 +144,7 @@ def pl_standard(wb, HR, CR):
     P.cell(r, 1, "口徑：GAAP（中國企業會計準則；公司只有一套報表，無 Non-GAAP）。營業利益＝稅前利益 − 非營業損益（投資收益＋公允價值變動 − 財務費用＋營業外收支），與 DCF 頁 EBIT 同一口徑；"
                  "營業費用＝毛利 − 營業利益（含稅金及附加、銷售、管理、研發、減值與其他收益）。其他收入（淨額）＝非營業損益。淨利＝歸屬母公司股東淨利。")
     r_note = r; r += 1
-    P.cell(r, 1, "FY2026E–FY2029E＝情境 B 由下而上（FY2026E＝錨點：前三季實績＋第四季季增假設；預測期非營業損益＝營收 × 0.55%，FY2025 年報比率）；FY2030E–FY2032E＝延伸期（收斂法只推營收與歸母淨利；"
+    P.cell(r, 1, "FY2026E–FY2029E＝情境 B 由下而上（FY2026E＝錨點：前三季實績＋第四季季增假設；預測期非營業損益＝營收 × In 頁 fc_nonop，2026 年前三季實際損失）；FY2030E–FY2032E＝延伸期（收斂法只推營收與歸母淨利；"
                  "稅前利益＝歸母淨利 ÷（（1 − 稅率）× 歸母比例），營業利益＝稅前 − 非營業損益，與 DCF 頁 EBIT 相同）。延伸期毛利率沿用 FY2029E，營業費用為毛利 − 營業利益（殘差）。"
                  "歷史 EPS 為券商財務摘要的最新股本攤薄口徑；預測 EPS＝歸母淨利 ÷ 模型股數（FY2025 模型以 1H26 加權股數近似為 9.74，與攤薄口徑 9.72 不同）")
     r_note2 = r; r += 1
@@ -187,7 +187,7 @@ def pl_standard(wb, HR, CR):
     assert L["oi"] == rc + 4
     row("opm", "營業利益率", "%", [f"={c}{L['oi']}/{c}{L['rev']}" for c in COLS], PCT)
     row("oth", "其他收入（淨額）＝非營業損益（投資收益＋公允價值變動 − 財務費用＋營業外收支）", "RMB B",
-        [f"=Hist!{c}{HR['pti']}-{c}{L['oi']}" for c in "CDE"] + [f"=fc_nonop*{c}{L['rev']}" for c in FCST + EXT], M, "歷史＝利潤總額 − 營業利益；預測＝營收 × 0.55%（In 頁 fc_nonop）")
+        [f"=Hist!{c}{HR['pti']}-{c}{L['oi']}" for c in "CDE"] + [f"=fc_nonop*{c}{L['rev']}" for c in FCST + EXT], M, "歷史＝利潤總額 − 營業利益；預測＝營收 × fc_nonop（In 頁；損失為負）")
     row("pti", "稅前利益", "RMB B", [f"={c}{L['oi']}+{c}{L['oth']}" for c in COLS], M)
     row("tax", "所得稅", "RMB B", [f"=Hist!{c}{HR['tax']}" for c in "CDE"] + [f"={c}{L['pti']}*tx" for c in FCST + EXT], M, "預測＝稅前利益 × 有效稅率（In 頁 tx）")
     row("mi", "少數股東損益", "RMB B", [f"=Hist!{c}{HR['mi']}" for c in "CDE"] + [f"={c}{L['pti']}*(1-tx)*(1-attr)" for c in FCST + EXT], M, "預測＝稅後利益 ×（1 − 歸母比例 attr）")
@@ -213,7 +213,7 @@ def pl_standard(wb, HR, CR):
         [None, None, f"=E{L['ni']}-a25_ni_in"] + [f"={c}{L['ni']}-PL!{s}{R['ni']}" for c, s in zip("FGHIJKL", "DEFGHIJ")], "0.000")
     row("c6", "核對：EPS − PL 情境 B（FY2026E–FY2032E）", "RMB", [None] * 3 + [f"={c}{L['eps']}-PL!{s}{R['eps']}" for c, s in zip("FGHIJKL", "DEFGHIJ")], "0.000")
     row("c7", "參考：FY2025A 模型營業利益（PL 情境 B 稅前 − 非營業）− 公司報表口徑（模型毛利率以光模組代用，差額為代用誤差）", "RMB B",
-        [None, None, f"=(PL!C{R['pre']}-fc_nonop*a25_rev_in)-E{L['oi']}"] + [None] * 7, "0.000")
+        [None, None, f"=(PL!C{R['pre']}-(Hist!E{HR['pti']}-E{L['oi']}))-E{L['oi']}"] + [None] * 7, "0.000")
     P.column_dimensions["A"].width = max(P.column_dimensions["A"].width or 0, 66)
     for col in COLS: P.column_dimensions[col].width = max(P.column_dimensions[col].width or 0, 13)
     L.update(hdr=r_hdr, note=r_note, note2=r_note2, ratio=r_ratio, chk=r_chk, start=s0, R=R)
@@ -397,9 +397,9 @@ def sens_tor(wb, here):
     r_dcfs = lab(V, "DCF 情境價值推到 12 個月後")               # B、C、D＝情境 A、B、C
     pmed, coef = f"Val!$B${lab(V, '同業前瞻 P/E 中位數')}", f"Val!$B${lab(V, '相對倍數調整係數')}"
     e_ = {}
-    for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：2／12 × FY2027 ＋ 10／12 × FY2028；PL 頁摘要區 E、F 欄）
+    for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：目標時點起算未來 12 個月；PL 頁摘要區 E、F 欄）
         h = lab(P, f"情境 {s}", 1, exact=True); er = lab(P, "EPS", h, exact=True)
-        e_[s] = f"(2/12*PL!$E${er}+10/12*PL!$F${er})"
+        e_[s] = f"(fe_w*INDEX(PL!$E${er}:$J${er},YEAR(fe_t)-2026)+(1-fe_w)*INDEX(PL!$E${er}:$J${er},YEAR(fe_t)-2025))"
     r_par = lab(SE, "目標價參數敏感度"); hr = r_par + 1
     assert SE.cell(hr, 1).value == "參數", SE.cell(hr, 1).value
     src = []; rr = hr + 1
@@ -515,7 +515,7 @@ def coord_c0(wb, SIL, HR):
     inp("oth", "其他營收 CY2026（本模型 Q 頁：營收 × 8%，非層級值）", "=a26_oth", "RMB B", "CY2026", "Q 頁「其他營收」列（In 頁 oth_s，Assumed）", "Assumed（非公司揭露）", GREEN)
     inp("L", "層級隱含：營業收入 CY2026（AI 營收層級隱含＋其他營收）", f"=B{IN['ai']}+B{IN['oth']}", "RMB B", "CY2026（日曆年）", "上兩列加總", "Derived")
     inp("chk", "核對：層級隱含營收 − 本模型 FY2026 錨點營收（應為 0；同源校準的恆等式）", f"=B{IN['L']}-a26_rev", "RMB B", "CY2026", "Q 頁 G4（具名 a26_rev）", "Derived", fmt="0.000000")
-    inp("g", "參考：同花順一致預期 FY2026 營收（不判定）", "=cons_rev26", "RMB B", "FY2026（預測）", "In 頁 cons_rev26（同花順 15 家，2026-10-23）", "Interested-party", GREEN)
+    inp("g", "參考：同花順一致預期 FY2026 營收（不判定）", "=cons_rev26", "RMB B", "FY2026（預測）", "In 頁 cons_rev26（同花順 15 家，2026-12-24）", "Interested-party", GREEN)
     r += 1
     for j, h in enumerate(["項目", "公司實績", "層級隱含", "差距", "判定", "單位與口徑", "出處", "證據等級", "說明"], 1):
         c = C.cell(r, j, h); c.font = BOLD; c.fill = HDR
@@ -605,8 +605,8 @@ def readme13(wb, RVA, PLA, SEN, CO):
     def put(key, *parts):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
-    put("hero", T("加權目標價 "), f'TEXT({tp},"0")', T(" 元，比現價 "), 'TEXT(px,"0")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("。現金流折現只有 "), f'TEXT({dcf},"0")',
-        T(" 元，同業比較法 "), f'TEXT({cadj},"0")', T(" 元（已含相對倍數調整 "), f'TEXT({coef},"0.00")', T(" 倍），上檔主要來自後者。"))
+    put("hero", T("加權目標價 "), f'TEXT({tp},"0")', T(" 元，比現價 "), 'TEXT(px,"0")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("。現金流折現 "), f'TEXT({dcf},"0")',
+        T(" 元，同業比較法 "), f'TEXT({cadj},"0")', T(" 元（已含相對倍數調整 "), f'TEXT({coef},"0.00")', T(" 倍）。上檔來自本益比回升的假設，不是光模組的量。"))
     put("rec", T("投資建議「"), rec, T("」依加權目標價判定，且取決於同業比較法：不做相對倍數調整時加權目標價 "), f'TEXT({noadj},"0")', T(" 元（"), f'TEXT({noadj}/px-1,"+0%;-0%")', T("），評等"), REC5(f"({noadj}/px-1)"),
         T("；現金流折現權重提高到七成時為 "), f'TEXT(0.7*{dcf}+0.3*{cadj},"0")', T(" 元（"), f'TEXT((0.7*{dcf}+0.3*{cadj})/px-1,"+0%;-0%")', T("），評等"), REC5(f"((0.7*{dcf}+0.3*{cadj})/px-1)"),
         T("。評等依上檔空間五級固定規則；現價隱含的條件見反向 DCF。"))
@@ -618,8 +618,8 @@ def readme13(wb, RVA, PLA, SEN, CO):
         T("，FY2028 EPS "), f'TEXT(Recon!E{reps28},"0.00")', T(" 比共識 "), f'TEXT(Recon!B{reps28},"0.00")', f'IF(Recon!F{reps28}>=0," 高 "," 低 ")', f'TEXT(ABS(Recon!F{reps28}),"0%")',
         T("（顆數係數 CY2028 起下修）；共識只作對照，未用於校準。"))
     put("o4", T("最敏感：AI 光模組市場 ×0.8／×1.2（"), f'TEXT({SB("AI 光模組市場", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("AI 光模組市場", "C")},"+0%;-0%")',
-        T("）、有效份額（"), f'TEXT({SB("中際旭創可插拔有效份額", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("中際旭創可插拔有效份額", "C")},"+0%;-0%")',
-        T("）、毛利率路徑（低案 "), f'TEXT({SB("毛利率 FY2027", "B")},"+0%;-0%")', T("）；同業比較法的倍數調整夾值 0.5／2.0 為 "),
+        T("）、有效份額（"), f'TEXT({SB("份額相對值 0", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("份額相對值 0", "C")},"+0%;-0%")',
+        T("）、毛利率路徑（低案 "), f'TEXT({SB("毛利率 43", "B")},"+0%;-0%")', T("）；同業比較法的倍數調整夾值 0.5／2.0 為 "),
         f'TEXT({SB("同業比較法的相對倍數調整係數", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("同業比較法的相對倍數調整係數", "C")},"+0%;-0%")', T("（加權目標價相對基準）。"))
     put("o5", T("對帳中：產業部署 GW 換另一側讀數後，加權目標價 "), f'TEXT(Coord!C{CO["tp_row"]},"0.00")', T(" 元、評等"), f'Coord!C{CO["rec_row"]}', T("（現行 "), f'TEXT({tp},"0.00")', T("）。C0 實績：2026 年前三季營收 "), f'TEXT(Coord!B{CO["rm"]},"0.0")',
         T(" 對層級隱含 "), f'TEXT(Coord!C{CO["rm"]},"0.0")', T(" 十億元（"), f'TEXT(Coord!D{CO["rm"]},"+0%;-0%")', T("），但份額由本模型校準，無可比實績。"))

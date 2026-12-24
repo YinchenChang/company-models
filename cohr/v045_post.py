@@ -393,7 +393,7 @@ def sens_tor(wb, here):
     e_ = {}
     for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：8／12 × FY2028 ＋ 4／12 × FY2029；PL 頁摘要區 F、G 欄）
         h = lab(P, f"情境 {s}", 1, exact=True); er = lab(P, "EPS", h, exact=True)
-        e_[s] = f"(8/12*PL!$F${er}+4/12*PL!$G${er})"
+        e_[s] = f"(Val!$C$36*PL!$F${er}+Val!$D$36*PL!$G${er})"
     r_par = lab(SE, "目標價參數敏感度"); hr = r_par + 1
     assert SE.cell(hr, 1).value == "參數", SE.cell(hr, 1).value
     src = []; rr = hr + 1
@@ -595,8 +595,8 @@ def readme13(wb, RVA, PLA, SEN, CO):
     def put(key, *parts):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
-    put("hero", T("加權目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("。現金流折現只有 "), f'TEXT({dcf},"0")',
-        T(" 美元，同業比較法 "), f'TEXT({cadj},"0")', T(" 美元（已含相對倍數調整 "), f'TEXT({coef},"0.00")', T(" 倍），上檔主要來自後者。"))
+    put("hero", T("加權目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("。現金流折現 "), f'TEXT({dcf},"0")',
+        T(" 美元、同業比較法 "), f'TEXT({cadj},"0")', T(" 美元（已含相對倍數調整 "), f'TEXT({coef},"0.00")', T(" 倍）"), f'IF(({dcf}-px)*({cadj}-px)<0,"，兩種方法方向相反，評等是平均的結果。","。")')
     put("rec", T("投資建議「"), rec, T("」依加權目標價判定，且取決於同業比較法：不做相對倍數調整時加權目標價 "), f'TEXT({noadj},"0")', T(" 美元（"), f'TEXT({noadj}/px-1,"+0%;-0%")', T("），評等"), REC5(f"({noadj}/px-1)"),
         T("；現金流折現權重提高到七成時為 "), f'TEXT(0.7*{dcf}+0.3*{cadj},"0")', T(" 美元（"), f'TEXT((0.7*{dcf}+0.3*{cadj})/px-1,"+0%;-0%")', T("），評等"), REC5(f"((0.7*{dcf}+0.3*{cadj})/px-1)"),
         T("。評等依上檔空間五級固定規則；現價隱含的條件見反向 DCF。"))
@@ -604,14 +604,14 @@ def readme13(wb, RVA, PLA, SEN, CO):
         T("，評等"), rec, T("；市場共識 "), 'TEXT(cons_tp,"0")', T("。"))
     put("o2", T("現價隱含：現金流折現要支持現價，折現率須"), f'IF({rv("w1")}<wacc,"降到","升到")', f'TEXT({rv("w1")},"0.0%")', T("（模型 "), 'TEXT(wacc,"0.0%")', T("），或 FY2028 起營收"), f'IF({rv("s1")}>=1,"放大","縮小")', f'TEXT({rv("s1")},"0.00")',
         T(" 倍（FY2028 營收 "), f'TEXT({rv("rv1")},"0.0")', T("，模型 "), f'TEXT({rv("rv0")},"0.0")', T(" 十億美元）。"))
-    put("o3", T("盈餘高於共識：情境 B 的 FY2027 EPS "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元比共識 "), f'TEXT(Recon!B{reps27},"0.00")', T(" 高 "), f'TEXT(Recon!F{reps27},"0%")', T("，FY2028 EPS "), f'TEXT(Recon!E{reps28},"0.00")', T(" 比共識 "),
+    put("o3", T("盈餘對共識：情境 B 的 FY2027 EPS "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元比共識 "), f'TEXT(Recon!B{reps27},"0.00")', f'IF(Recon!F{reps27}>=0," 高 "," 低 ")', f'TEXT(ABS(Recon!F{reps27}),"0%")', T("，FY2028 EPS "), f'TEXT(Recon!E{reps28},"0.00")', T(" 比共識 "),
         f'TEXT(Recon!B{reps28},"0.00")', f'IF(Recon!F{reps28}>=0," 高 "," 低 ")', f'TEXT(ABS(Recon!F{reps28}),"0%")', T("；共識只作對照，未用於校準。"))
     put("o4", T("最敏感：毛利率路徑（低案 "), f'TEXT({SB("non-GAAP 毛利率", "B")},"+0%;-0%")', T("）、有效份額（"), f'TEXT({SB("Coherent 可插拔有效份額", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("Coherent 可插拔有效份額", "C")},"+0%;-0%")',
         T("）、AI 光模組市場 ×0.8／×1.2（"), f'TEXT({SB("AI 光模組市場", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("AI 光模組市場", "C")},"+0%;-0%")', T("）；同業比較法的倍數調整夾值 0.5／2.0 為 "),
         f'TEXT({SB("同業比較法的相對倍數調整係數", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("同業比較法的相對倍數調整係數", "C")},"+0%;-0%")', T("（加權目標價相對基準）。"))
     put("o5", T("對帳中：產業部署 GW 換另一側讀數後，加權目標價 "), f'TEXT(Coord!C{CO["tp_row"]},"0.00")', T(" 美元、評等"), f'Coord!C{CO["rec_row"]}', T("（現行 "), f'TEXT({tp},"0.00")', T("）。C0 實績：DCC 營收 2026 年前三季 "), f'TEXT(Coord!B{CO["rm"]},"0.0")',
         T(" 對層級隱含 "), f'TEXT(Coord!C{CO["rm"]},"0.0")', T("（"), f'TEXT(Coord!D{CO["rm"]},"+0%;-0%")', T("），但份額由本模型校準，無可比實績。"))
-    put("drv", T("分部營收推導（情境 B）：資料中心＝AI 可插拔光模組市場 × 情境顆數係數 × Coherent 有效份額（CY2026 校準；份額相對值與單價係數為假設）＋AI CPO 光學市場 × CPO 份額，日曆年再以上半年比重換成會計年度；"
+    put("drv", T("分部營收推導（情境 B）：資料中心＝AI 可插拔光模組市場 × 情境顆數係數 × Coherent 有效份額（CY2026 校準；份額相對值與單價係數為假設）＋CPO（市場 × 份額與公司 PhotonLink、長約說法取較大者），日曆年再以上半年比重換成會計年度；"
                  "通訊與工業各以固定年增率推算；三者相加為合併營收。FY2028：資料中心 "), f'TEXT(PL!F{dc_b},"0.0")', T("、通訊 "), f'TEXT(PL!F{com_b},"0.0")', T("、工業 "), f'TEXT(PL!F{ind_b},"0.0")', T("，合計 "), f'TEXT(PL!F{rev_b},"0.0")', T(" 十億美元。"))
     put("coord", T("三層協調：本模型讀市場層 markets/network 的光學市場、Siliconomics 的 CPO 份額與情境顆數係數（Coord 頁 F 節）。C0 改以公司實績對層級隱含值（Coord 頁 G 節）：DCC 營收 2026 年前三季累計 "), f'TEXT(Coord!B{CO["rm"]},"0.00")',
         T(" 十億美元對層級隱含依月數折算 "), f'TEXT(Coord!C{CO["rm"]},"0.00")', T("，差 "), f'TEXT(Coord!D{CO["rm"]},"+0.0%;-0.0%")', T("；最近一季年化差 "), f'TEXT(Coord!D{CO["rs"]},"+0.0%;-0.0%")', T("；層級份額由本模型校準，判定「"), f'Coord!E{CO["rv"]}',

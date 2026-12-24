@@ -1,182 +1,182 @@
 [
 {
-"key": "設備合計 2026 SEMI 2026-07",
+"key": "設備合計 2026 SEMI 2026-12-09",
 "item": "設備合計",
 "year": 2026,
-"source": "SEMI 2026-07",
-"value": 165.9,
-"model_a": 182.0,
-"gap_a": 0.097,
-"model_c": 182.0
+"source": "SEMI 2026-12-09",
+"value": 182,
+"model_a": 181.5,
+"gap_a": -0.002,
+"model_c": 181.5
 },
 {
-"key": "晶圓前段 2026 SEMI 2026-07",
+"key": "晶圓前段 2026 SEMI 2026-12-09",
 "item": "晶圓前段",
 "year": 2026,
-"source": "SEMI 2026-07",
-"value": 143.9,
-"model_a": 160.0,
-"gap_a": 0.112,
-"model_c": 160.0
+"source": "SEMI 2026-12-09",
+"value": 156.7,
+"model_a": 156.1,
+"gap_a": -0.004,
+"model_c": 156.1
 },
 {
-"key": "代工與邏輯 2026 SEMI 2026-07",
+"key": "代工與邏輯 2026 SEMI 2026-12-09",
 "item": "代工與邏輯",
 "year": 2026,
-"source": "SEMI 2026-07",
-"value": 78,
+"source": "SEMI 2026-12-09",
+"value": 80.4,
 "model_a": 82.3,
-"gap_a": 0.055,
+"gap_a": 0.023,
 "model_c": 82.3
 },
 {
-"key": "DRAM 2026 SEMI 2026-07",
+"key": "DRAM 2026 SEMI 2026-12-09",
 "item": "DRAM",
 "year": 2026,
-"source": "SEMI 2026-07",
-"value": 38.8,
-"model_a": 41.9,
-"gap_a": 0.079,
-"model_c": 41.9
+"source": "SEMI 2026-12-09",
+"value": 46.1,
+"model_a": 44.4,
+"gap_a": -0.038,
+"model_c": 44.4
 },
 {
-"key": "NAND 2026 SEMI 2026-07",
+"key": "NAND 2026 SEMI 2026-12-09",
 "item": "NAND",
 "year": 2026,
-"source": "SEMI 2026-07",
-"value": 13.9,
-"model_a": 18.5,
-"gap_a": 0.328,
-"model_c": 18.5
+"source": "SEMI 2026-12-09",
+"value": 16.6,
+"model_a": 16.0,
+"gap_a": -0.038,
+"model_c": 16.0
 },
 {
-"key": "晶圓前段年增 2027 SEMI 2026-07（+21.8%）",
+"key": "設備合計 2027 SEMI 2026-12-09",
+"item": "設備合計",
+"year": 2027,
+"source": "SEMI 2026-12-09",
+"value": 240,
+"model_a": 247.8,
+"gap_a": 0.032,
+"model_c": 220.8
+},
+{
+"key": "晶圓前段 2027 SEMI 2026-12-09",
+"item": "晶圓前段",
+"year": 2027,
+"source": "SEMI 2026-12-09",
+"value": 206.844,
+"model_a": 214.6,
+"gap_a": 0.038,
+"model_c": 191.5
+},
+{
+"key": "代工與邏輯 2027 SEMI 2026-12-09",
+"item": "代工與邏輯",
+"year": 2027,
+"source": "SEMI 2026-12-09",
+"value": 103.716,
+"model_a": 107.5,
+"gap_a": 0.037,
+"model_c": 98.5
+},
+{
+"key": "DRAM 2027 SEMI 2026-12-09",
+"item": "DRAM",
+"year": 2027,
+"source": "SEMI 2026-12-09",
+"value": 66.0152,
+"model_a": 67.9,
+"gap_a": 0.029,
+"model_c": 58.7
+},
+{
+"key": "NAND 2027 SEMI 2026-12-09",
+"item": "NAND",
+"year": 2027,
+"source": "SEMI 2026-12-09",
+"value": 19.9532,
+"model_a": 20.5,
+"gap_a": 0.029,
+"model_c": 17.7
+},
+{
+"key": "設備合計 2028 SEMI 2026-12-09",
+"item": "設備合計",
+"year": 2028,
+"source": "SEMI 2026-12-09",
+"value": 279,
+"model_a": 288.2,
+"gap_a": 0.033,
+"model_c": 188.5
+},
+{
+"key": "晶圓前段 2028 SEMI 2026-12-09",
+"item": "晶圓前段",
+"year": 2028,
+"source": "SEMI 2026-12-09",
+"value": 239.6,
+"model_a": 249.1,
+"gap_a": 0.04,
+"model_c": 166.6
+},
+{
+"key": "代工與邏輯 2028 SEMI 2026-12-09",
+"item": "代工與邏輯",
+"year": 2028,
+"source": "SEMI 2026-12-09",
+"value": 123.4,
+"model_a": 124.2,
+"gap_a": 0.007,
+"model_c": 94.8
+},
+{
+"key": "DRAM 2028 SEMI 2026-12-09",
+"item": "DRAM",
+"year": 2028,
+"source": "SEMI 2026-12-09",
+"value": 78.8,
+"model_a": 81.7,
+"gap_a": 0.037,
+"model_c": 45.4
+},
+{
+"key": "NAND 2028 SEMI 2026-12-09",
+"item": "NAND",
+"year": 2028,
+"source": "SEMI 2026-12-09",
+"value": 20.8,
+"model_a": 21.6,
+"gap_a": 0.037,
+"model_c": 12.0
+},
+{
+"key": "晶圓前段年增 2027 SEMI 2026-12-09（+32.0%）",
 "item": "晶圓前段年增",
 "year": 2027,
-"source": "SEMI 2026-07（+21.8%）",
-"value": 0.218,
-"model_a": 0.2,
-"gap_a": -0.016,
+"source": "SEMI 2026-12-09（+32.0%）",
+"value": 0.32,
+"model_a": 0.4,
+"gap_a": 0.055,
 "model_c": 0.2
 },
 {
-"key": "晶圓前段 2027 SEMI 2026-07（由 2026 值連乘年增）",
-"item": "晶圓前段",
-"year": 2027,
-"source": "SEMI 2026-07（由 2026 值連乘年增）",
-"value": 175.2702,
-"model_a": 192.3,
-"gap_a": 0.097,
-"model_c": 192.3
-},
-{
-"key": "晶圓前段 2028 SEMI 2026-07（連乘）",
-"item": "晶圓前段",
+"key": "晶圓前段年增 2028 SEMI 2026-12-09（+15.8%）",
+"item": "晶圓前段年增",
 "year": 2028,
-"source": "SEMI 2026-07（連乘）",
-"value": 199.9832982,
-"model_a": 216.7,
-"gap_a": 0.084,
-"model_c": 153.9
+"source": "SEMI 2026-12-09（+15.8%）",
+"value": 0.158360890332811,
+"model_a": 0.2,
+"gap_a": 0.002,
+"model_c": -0.1
 },
 {
-"key": "設備合計 2028 SEMI 2026-07",
-"item": "設備合計",
-"year": 2028,
-"source": "SEMI 2026-07",
-"value": 229.5,
-"model_a": 246.1,
-"gap_a": 0.072,
-"model_c": 174.2
-},
-{
-"key": "晶圓前段 2026 Lam Research（低 150B）",
-"item": "晶圓前段",
-"year": 2026,
-"source": "Lam Research（低 150B）",
-"value": 150,
-"model_a": 160.0,
-"gap_a": 0.067,
-"model_c": 160.0
-},
-{
-"key": "晶圓前段 2026 KLA（低 150B；含先進封裝）",
-"item": "晶圓前段",
-"year": 2026,
-"source": "KLA（低 150B；含先進封裝）",
-"value": 150,
-"model_a": 160.0,
-"gap_a": 0.067,
-"model_c": 160.0
-},
-{
-"key": "晶圓前段 2027 KLA 規劃（約 190B）",
-"item": "晶圓前段",
+"key": "晶圓前段年增 2027 Lam 2026-10-21（逾 200 ÷ 約 155）",
+"item": "晶圓前段年增",
 "year": 2027,
-"source": "KLA 規劃（約 190B）",
-"value": 190,
-"model_a": 192.3,
-"gap_a": 0.012,
-"model_c": 192.3
-},
-{
-"key": "晶圓前段 2027 Lam Research（>200B；額外對照）",
-"item": "晶圓前段",
-"year": 2027,
-"source": "Lam Research（>200B；額外對照）",
-"value": 200,
-"model_a": 192.3,
-"gap_a": -0.038,
-"model_c": 192.3
-},
-{
-"key": "晶圓前段 2027 Morgan Stanley（itiger 二手轉述）",
-"item": "晶圓前段",
-"year": 2027,
-"source": "Morgan Stanley（itiger 二手轉述）",
-"value": 202,
-"model_a": 192.3,
-"gap_a": -0.048,
-"model_c": 192.3
-},
-{
-"key": "晶圓前段 2028 Morgan Stanley（itiger 二手轉述）",
-"item": "晶圓前段",
-"year": 2028,
-"source": "Morgan Stanley（itiger 二手轉述）",
-"value": 227,
-"model_a": 216.7,
-"gap_a": -0.045,
-"model_c": 153.9
-},
-{
-"key": "晶圓前段 2026 Goldman Sachs",
-"item": "晶圓前段",
-"year": 2026,
-"source": "Goldman Sachs",
-"value": 150,
-"model_a": 160.0,
-"gap_a": 0.067,
-"model_c": 160.0
-},
-{
-"key": "晶圓前段 2027 Goldman Sachs",
-"item": "晶圓前段",
-"year": 2027,
-"source": "Goldman Sachs",
-"value": 218,
-"model_a": 192.3,
-"gap_a": -0.118,
-"model_c": 192.3
-},
-{
-"key": "晶圓前段 2028 Goldman Sachs",
-"item": "晶圓前段",
-"year": 2028,
-"source": "Goldman Sachs",
-"value": 281,
-"model_a": 216.7,
-"gap_a": -0.229,
-"model_c": 153.9
+"source": "Lam 2026-10-21（逾 200 ÷ 約 155）",
+"value": 0.29,
+"model_a": 0.4,
+"gap_a": 0.085,
+"model_c": 0.2
 }
 ]

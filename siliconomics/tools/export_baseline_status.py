@@ -132,7 +132,7 @@ def main():
             rec["c0_recon_doc"] = m.get("recon_doc"); rec["c0_deadline"] = m.get("deadline")
         c0a[yr] = rec
     st = {
-        "_note": "由 siliconomics/tools/export_baseline_status.py 自 " + os.path.basename(x) + " 匯出；換算值與 Wattonomics 證據比例（含 v0.3.6 起的低／高區間）取自 Wattonomics " + wt_ver + "（" + wt_file + "）；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
+        "_note": "由 siliconomics/tools/export_baseline_status.py 自 " + os.path.basename(x) + " 匯出；換算值與 Wattonomics 證據比例（含低／高區間）是 Siliconomics In 頁 crd_x2、crd_ew 的值，依哪一版 Wattonomics 算出見該兩組輸入的來源欄；現行 Wattonomics 為 " + wt_ver + "（" + wt_file + "），兩者版本不同時，新版的換算值要等 Siliconomics 跟進後才會更新；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
         "source": os.path.basename(x),
         "source_sha256": sha256(x),
         "method": "export_baseline_status.py：只讀 Siliconomics Interface 的 SIF_ 名稱（Coord 頁推導）、Wattonomics 快照 WIF_Recon_NV_*、協調橋接檔 Bridge 頁 g2c／g2p；判斷類欄位讀 builder/seed/coord_meta_v*.json；本程式不做判定或計算（規則 v1.4.3 C3）",

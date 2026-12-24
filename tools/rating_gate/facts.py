@@ -278,8 +278,10 @@ def model_facts(u):
     f["n_in"] = len(I)
     # 模型自己用的現價與日期（In 頁 px、px_date）
     for r in d.get("In", []):
-        if len(r) > 4 and r[0] in ("px", "px_date"):
-            if r[0] == "px" and num(r[4]):
+        if len(r) > 4 and r[0] in ("px", "px_date", "px_chf"):
+            if r[0] == "px_chf" and num(r[4]):      # ABB：px 是換算成美元的現價，px_chf 才是掛牌幣別（與地圖同口徑）
+                f["model_px"] = r[4]
+            elif r[0] == "px" and num(r[4]) and f["model_px"] is None:
                 f["model_px"] = r[4]
                 m = re.search(r"(20\d\d-\d\d-\d\d)", str(r[1]))
                 if m:

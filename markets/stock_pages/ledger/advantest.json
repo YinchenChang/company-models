@@ -3,28 +3,28 @@
   "page": "Advantest",
   "fig": "橫幅",
   "label": "現價",
-  "value": 29285.0,
+  "value": 27155.0,
   "source": "In!E137"
  },
  {
   "page": "Advantest",
   "fig": "橫幅",
   "label": "現價標籤",
-  "value": "股價（2026-12-18 收盤）",
+  "value": "股價（2026-12-23 收盤）",
   "source": "In!B137"
  },
  {
   "page": "Advantest",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 21601.9188560145,
+  "value": 19636.5378323447,
   "source": "Val!B146"
  },
  {
   "page": "Advantest",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.262355511148556,
+  "value": -0.276872110758802,
   "source": "Val!B149"
  },
  {
@@ -38,21 +38,21 @@
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 11922.6514450855,
+  "value": 12048.6324877709,
   "source": "Val!B131"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 31281.1862669436,
+  "value": 27224.4431769185,
   "source": "Val!B178"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 29938.9815073961,
+  "value": 26056.3040630031,
   "source": "Val!B142"
  },
  {
@@ -74,7 +74,7 @@
   "fig": "估值",
   "label": "現金流折現權重",
   "value": 0.5,
-  "source": "In!E179"
+  "source": "In!E194"
  },
  {
   "page": "Advantest",
@@ -101,28 +101,28 @@
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 17866.4487978509,
+  "value": 17882.68772352,
   "source": "Val!B128"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 10154.3841307543,
+  "value": 10313.2288825219,
   "source": "Val!C128"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 7427.62370176526,
+  "value": 7636.05864727002,
   "source": "Val!D128"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.123168679922262,
+  "value": 0.123156803488661,
   "source": "Val!B117"
  },
  {
@@ -143,35 +143,35 @@
   "page": "Advantest",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 25.8570345716234,
+  "value": 21.8520171056832,
   "source": "Val!B140"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 1157.86601222448,
+  "value": 1192.39811761938,
   "source": "Val!B141"
  },
  {
   "page": "Advantest",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 19741.4910750814,
+  "value": 17968.4449673405,
   "source": "Coord!C11"
  },
  {
   "page": "Advantest",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0861232649438988,
+  "value": -0.0849484200955521,
   "source": "Coord!D11"
  },
  {
   "page": "Advantest",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.325883862896315,
+  "value": -0.338300682476875,
   "source": "Coord!C14"
  },
  {
@@ -199,14 +199,14 @@
   "page": "Advantest",
   "fig": "橫幅",
   "label": "升一級（到中立）的目標價邊界",
-  "value": 21963.75,
+  "value": 20366.25,
   "source": "本頁計算：In!E137 × 0.75"
  },
  {
   "page": "Advantest",
   "fig": "橫幅",
   "label": "降一級（到強力放空）的目標價邊界",
-  "value": 14642.5,
+  "value": 13577.5,
   "source": "本頁計算：In!E137 × 0.5"
  },
  {
@@ -227,7 +227,7 @@
   "page": "Advantest",
   "fig": "表1",
   "label": "SoC 測試機（情境 B） FY2027",
-  "value": 1493.30188289893,
+  "value": 1619.46161483998,
   "source": "PL!E18"
  },
  {
@@ -255,28 +255,28 @@
   "page": "Advantest",
   "fig": "表1",
   "label": "營收（情境 B） FY2026",
-  "value": 1859.49858376441,
+  "value": 1863.62076332667,
   "source": "PL!D16"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 2076.83377033753,
+  "value": 2225.56636134438,
   "source": "PL!E16"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 2080.01980993451,
+  "value": 2122.49297952474,
   "source": "PL!F16"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 2120.73820018012,
+  "value": 2168.15503399276,
   "source": "PL!G16"
  },
  {
@@ -290,28 +290,28 @@
   "page": "Advantest",
   "fig": "表1",
   "label": "EPS（情境 B） FY2026",
-  "value": 1004.41174696291,
+  "value": 1004.88516566564,
   "source": "PL!D24"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 1110.50583728014,
+  "value": 1211.29209877374,
   "source": "PL!E24"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 1079.77422753829,
+  "value": 1084.6521307311,
   "source": "PL!F24"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 1083.96362170642,
+  "value": 1089.40928840093,
   "source": "PL!G24"
  },
  {
@@ -325,28 +325,28 @@
   "page": "Advantest",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2026",
-  "value": 0.679520984844323,
+  "value": 0.678482389796695,
   "source": "PL!D20"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.667881726820509,
+  "value": 0.673380562761481,
   "source": "PL!E20"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.652830121913243,
+  "value": 0.643968182900837,
   "source": "PL!F20"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.644106878520794,
+  "value": 0.634612587393297,
   "source": "PL!G20"
  },
  {
@@ -360,28 +360,28 @@
   "page": "Advantest",
   "fig": "表1",
   "label": "SoC 測試機 ÷ 營收 FY2026（基準）",
-  "value": 0.7373047216239406,
+  "value": 0.7356738627526267,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "SoC 測試機 ÷ 營收 FY2027（基準）",
-  "value": 0.7190281207032937,
+  "value": 0.7276626943003061,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "SoC 測試機 ÷ 營收 FY2028（基準）",
-  "value": 0.695393265668509,
+  "value": 0.6814777632901425,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "SoC 測試機 ÷ 營收 FY2029（基準）",
-  "value": 0.6816955507547904,
+  "value": 0.666787094424788,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
@@ -395,217 +395,203 @@
   "page": "Advantest",
   "fig": "表1",
   "label": "現價 ÷ FY2027 每股盈餘（基準）",
-  "value": 26.370865435273227,
+  "value": 22.41820947027604,
   "source": "本頁計算：In!E137 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Advantest",
   "fig": "表1",
   "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
-  "value": 0.07503146075626588,
+  "value": 0.07937918459829385,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
-  "label": "營運單項：Advantest SoC 市占 ±5 個百分點（低案）（相對基準）",
-  "value": -0.06438147619992,
-  "source": "Sens!B753"
+  "label": "營運單項：FY2027～FY2029 SoC 營收整段 +25%（相對基準）",
+  "value": 0.242622501591388,
+  "source": "Sens!C755"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
-  "label": "營運單項：Advantest SoC 市占 ±5 個百分點（低案） 的目標價",
-  "value": 20211.1554313134,
-  "source": "本頁計算：Val!B146 ×（1 ＋ Sens!B753）"
+  "label": "營運單項：FY2027～FY2029 SoC 營收整段 +25% 的目標價",
+  "value": 24400.803763822103,
+  "source": "本頁計算：Val!B146 ×（1 ＋ Sens!C755）"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
-  "label": "營運單項：每顆測試時間係數 高（相對基準）",
-  "value": 0.0348092036850669,
-  "source": "Sens!C758"
+  "label": "營運單項：基準情境 FY2028、FY2029 顆數係數 0.8（高案）（相對基準）",
+  "value": 0.0709426027054414,
+  "source": "Sens!C756"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
-  "label": "營運單項：每顆測試時間係數 高 的目標價",
-  "value": 22353.8644494618,
-  "source": "本頁計算：Val!B146 ×（1 ＋ Sens!C758）"
- },
- {
-  "page": "Advantest",
-  "fig": "圖1",
-  "label": "營運單項：Advantest SoC 市占 ±5 個百分點（高案）（相對基準）",
-  "value": 0.064376273808431,
-  "source": "Sens!C753"
- },
- {
-  "page": "Advantest",
-  "fig": "圖1",
-  "label": "營運單項：Advantest SoC 市占 ±5 個百分點（高案） 的目標價",
-  "value": 22992.5698990768,
-  "source": "本頁計算：Val!B146 ×（1 ＋ Sens!C753）"
+  "label": "營運單項：基準情境 FY2028、FY2029 顆數係數 0.8（高案） 的目標價",
+  "value": 21029.6049342951,
+  "source": "本頁計算：Val!B146 ×（1 ＋ Sens!C756）"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 22072.8654148881,
+  "value": 20110.4937851321,
   "source": "Sens!C691"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 21203.0358349003,
+  "value": 19235.0468202476,
   "source": "Sens!E691"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "改用美元利率折現的目標價",
-  "value": 20911.9529566834,
+  "value": 18942.7474882157,
   "source": "Sens!C700"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 20930.816476240798,
-  "source": "本頁計算：In!E179 × Val!B131 ＋（1 − 權重）× Val!B142"
+  "value": 19052.468275387,
+  "source": "本頁計算：In!E194 × Val!B131 ＋（1 − 權重）× Val!B142"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.26235551114855726,
+  "value": -0.27687211075880314,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.32588386289631543,
+  "value": -0.3383006824768735,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
-  "label": "營運單項：Advantest SoC 市占 ±5 個百分點（低案） 上檔",
-  "value": -0.30984615225154855,
+  "label": "營運單項：FY2027～FY2029 SoC 營收整段 +25% 上檔",
+  "value": -0.10142501330060383,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
-  "label": "營運單項：每顆測試時間係數 高 上檔",
-  "value": -0.23667869388896023,
-  "source": "本頁計算：目標價 ÷ In!E137 − 1"
- },
- {
-  "page": "Advantest",
-  "fig": "圖1",
-  "label": "營運單項：Advantest SoC 市占 ±5 個百分點（高案） 上檔",
-  "value": -0.21486870756097665,
+  "label": "營運單項：基準情境 FY2028、FY2029 顆數係數 0.8（高案） 上檔",
+  "value": -0.22557153620714043,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.2462740169066724,
+  "value": -0.25941838390233474,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.27597623920436054,
+  "value": -0.291657270475139,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.2852717610981459,
+  "value": -0.29838084053076785,
+  "source": "本頁計算：目標價 ÷ In!E137 − 1"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖1",
+  "label": "改用美元利率折現 上檔",
+  "value": -0.3024213777125502,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 1.9760281614110025,
+  "value": 2.1738047900525994,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 10703.6573084191,
+  "value": 10714.1082617624,
   "source": "Val!B122"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 5748.91936279883,
+  "value": 5850.98705055109,
   "source": "Val!C122"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 3997.06898947792,
+  "value": 4130.91846151517,
   "source": "Val!D122"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.563923552417349,
+  "value": 0.564237745470411,
   "source": "Val!B129"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.45654989077317,
+  "value": 0.454416888330722,
   "source": "Val!C129"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.366494346377406,
+  "value": 0.35218935176412,
   "source": "Val!D129"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.38991125839675944,
+  "value": -0.3414587470624194,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.6532564749614376,
+  "value": -0.6202088424775585,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.746367638662617,
+  "value": -0.7187973247184674,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.5928751427322692,
+  "value": -0.5563015103012006,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -619,7 +605,7 @@
   "page": "Advantest",
   "fig": "表3",
   "label": "同業前瞻本益比 135",
-  "value": 25.85703457162337,
+  "value": 18.63399530060896,
   "source": "Val!C135"
  },
  {
@@ -633,7 +619,7 @@
   "page": "Advantest",
   "fig": "表3",
   "label": "同業前瞻本益比 136",
-  "value": 22.94173787459381,
+  "value": 16.81217352593573,
   "source": "Val!C136"
  },
  {
@@ -647,7 +633,7 @@
   "page": "Advantest",
   "fig": "表3",
   "label": "同業前瞻本益比 137",
-  "value": 34.21266115702479,
+  "value": 33.8907438016529,
   "source": "Val!C137"
  },
  {
@@ -661,7 +647,7 @@
   "page": "Advantest",
   "fig": "表3",
   "label": "同業前瞻本益比 138",
-  "value": 24.61748246674728,
+  "value": 21.8520171056832,
   "source": "Val!C138"
  },
  {
@@ -675,14 +661,14 @@
   "page": "Advantest",
   "fig": "表3",
   "label": "同業前瞻本益比 139",
-  "value": 27.96942128660626,
+  "value": 21.95960288245508,
   "source": "Val!C139"
  },
  {
   "page": "Advantest",
   "fig": "表3",
   "label": "同業資料日",
-  "value": "2026-12-18",
+  "value": "2026-12-23",
   "source": "Val!D135"
  },
  {
@@ -717,476 +703,532 @@
   "page": "Advantest",
   "fig": "圖3",
   "label": "SoC 測試機市場 CY2026 取 11.0／12.0 十億美元 低案",
-  "value": -0.00820337522686154,
+  "value": -0.00473959725033601,
   "source": "Sens!B751"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "SoC 測試機市場 CY2026 取 11.0／12.0 十億美元 高案",
-  "value": 0.00783387091645249,
+  "value": 0.00434495560594006,
   "source": "Sens!C751"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "非 AI SoC 市場 3.7／4.9 十億美元 低案",
-  "value": 0.0139899404056856,
+  "value": 0.0145517451704713,
   "source": "Sens!B752"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "非 AI SoC 市場 3.7／4.9 十億美元 高案",
-  "value": -0.013986872433417,
+  "value": -0.0145482616591984,
   "source": "Sens!C752"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "Advantest SoC 市占 ±5 個百分點 低案",
-  "value": -0.06438147619992,
+  "value": -0.0697676315601209,
   "source": "Sens!B753"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "Advantest SoC 市占 ±5 個百分點 高案",
-  "value": 0.064376273808431,
+  "value": 0.0697618634916575,
   "source": "Sens!C753"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "Advantest 記憶體測試機市占 ±5 個百分點 低案",
-  "value": -0.00346582046030397,
+  "label": "FY2027 SoC 營收 1,524／1,905 十億日圓 低案",
+  "value": -0.0135605342013443,
   "source": "Sens!B754"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "Advantest 記憶體測試機市占 ±5 個百分點 高案",
-  "value": 0.0034636280417315,
+  "label": "FY2027 SoC 營收 1,524／1,905 十億日圓 高案",
+  "value": 0.0404517630413086,
   "source": "Sens!C754"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "記憶體 HBM 比重 30%／70% 低案",
-  "value": -0.00389406563986705,
+  "label": "FY2027～FY2029 SoC 營收整段 −10%／+25% 低案",
+  "value": -0.0970677751329143,
   "source": "Sens!B755"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "記憶體 HBM 比重 30%／70% 高案",
-  "value": 0.00387679606629865,
+  "label": "FY2027～FY2029 SoC 營收整段 −10%／+25% 高案",
+  "value": 0.242622501591388,
   "source": "Sens!C755"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "匯率 ¥140／¥160 低案",
-  "value": -0.00559960837330542,
-  "source": "Sens!B756"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "匯率 ¥140／¥160 高案",
-  "value": 0.00559950503968398,
+  "label": "基準情境 FY2028、FY2029 顆數係數 0.8 高案",
+  "value": 0.0709426027054414,
   "source": "Sens!C756"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "淨利÷營業利益 0.72／指引隱含 0.78 低案",
-  "value": -0.0294404038964962,
+  "label": "保守情境市占改回前版 61%／56% 低案",
+  "value": -0.0165372006781516,
   "source": "Sens!B757"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "淨利÷營業利益 0.72／指引隱含 0.78 高案",
-  "value": 0.0134563372190042,
-  "source": "Sens!C757"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "每顆測試時間係數 低／高 低案",
-  "value": -0.0290762689909893,
+  "label": "Advantest 記憶體測試機市占 ±5 個百分點 低案",
+  "value": -0.00366639168207195,
   "source": "Sens!B758"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "每顆測試時間係數 低／高 高案",
-  "value": 0.0348092036850669,
+  "label": "Advantest 記憶體測試機市占 ±5 個百分點 高案",
+  "value": 0.0036639295622567,
   "source": "Sens!C758"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "非 AI SoC 市場年增 0%／8% 低案",
-  "value": -0.0248082490939963,
+  "label": "記憶體 HBM 比重 30%／70% 低案",
+  "value": -0.00268704100357176,
   "source": "Sens!B759"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "非 AI SoC 市場年增 0%／8% 高案",
-  "value": 0.0263796596780492,
+  "label": "記憶體 HBM 比重 30%／70% 高案",
+  "value": 0.00267485705668458,
   "source": "Sens!C759"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "其他系統與服務成長 低／高 低案",
-  "value": -0.00315098347137577,
+  "label": "匯率 ¥140／¥160 低案",
+  "value": 0.0,
   "source": "Sens!B760"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "其他系統與服務成長 低／高 高案",
-  "value": 0.00340470616574495,
+  "label": "匯率 ¥140／¥160 高案",
+  "value": 0.0,
   "source": "Sens!C760"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "FY2030 顆數與記憶體變化 −10%／+10% 低案",
-  "value": -0.00578837859638504,
+  "label": "淨利÷營業利益 0.72／指引隱含 0.78 低案",
+  "value": -0.0279511663195702,
   "source": "Sens!B761"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "FY2030 顆數與記憶體變化 −10%／+10% 高案",
-  "value": 0.00589969626131226,
+  "label": "淨利÷營業利益 0.72／指引隱含 0.78 高案",
+  "value": 0.0127825429008086,
   "source": "Sens!C761"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "情境權重 低案",
-  "value": -0.228619868118784,
+  "label": "每顆測試時間係數 低／高 低案",
+  "value": -0.0292998769244089,
   "source": "Sens!B762"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "情境權重 高案",
-  "value": 0.28866947283777,
+  "label": "每顆測試時間係數 低／高 高案",
+  "value": 0.0348757864942797,
   "source": "Sens!C762"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "WACC ±1pt 低案",
-  "value": 0.0218011447044406,
+  "label": "非 AI SoC 市場年增 0%／8% 低案",
+  "value": -0.0260227206484334,
   "source": "Sens!B763"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "WACC ±1pt 高案",
-  "value": -0.0184651661629227,
+  "label": "非 AI SoC 市場年增 0%／8% 高案",
+  "value": 0.0277778702444957,
   "source": "Sens!C763"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "β 低／高 低案",
-  "value": 0.0364265214714217,
+  "label": "其他系統與服務成長 低／高 低案",
+  "value": -0.00330680947858042,
   "source": "Sens!B764"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "β 低／高 高案",
-  "value": -0.0269634930760811,
+  "label": "其他系統與服務成長 低／高 高案",
+  "value": 0.00358328620669579,
   "source": "Sens!C764"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "ERP 低／高 低案",
-  "value": 0.0325571759009038,
+  "label": "FY2030 顆數與記憶體變化 −10%／+10% 低案",
+  "value": -0.00640130266207373,
   "source": "Sens!B765"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "ERP 低／高 高案",
-  "value": -0.0247831496876105,
+  "label": "FY2030 顆數與記憶體變化 −10%／+10% 高案",
+  "value": 0.00652476244118017,
   "source": "Sens!C765"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "永續成長率低一個百分點 低案",
-  "value": -0.00119700753100493,
+  "label": "中國出口管制：三情境都執行／完全不計入 低案",
+  "value": -0.0516756931307801,
   "source": "Sens!B766"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "中國出口管制：三情境都執行／完全不計入 高案",
+  "value": 0.00904333527874734,
+  "source": "Sens!C766"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "情境權重 低案",
+  "value": -0.230970097546572,
+  "source": "Sens!B767"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "情境權重 高案",
+  "value": 0.298743420421111,
+  "source": "Sens!C767"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0241364316273034,
+  "source": "Sens!B768"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0204461201625765,
+  "source": "Sens!C768"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.040298453627893,
+  "source": "Sens!B769"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0298342626928259,
+  "source": "Sens!C769"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0360180883855346,
+  "source": "Sens!B770"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0274215882556148,
+  "source": "Sens!C770"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00132372299499017,
+  "source": "Sens!B771"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
   "value": 0.0,
-  "source": "Sens!C766"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0105373582425181,
-  "source": "Sens!C767"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00390680339245875,
-  "source": "Sens!B768"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00390680339245864,
-  "source": "Sens!C768"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "營運資金占營收 低／高 低案",
-  "value": 0.00449188923711152,
-  "source": "Sens!B769"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "營運資金占營收 低／高 高案",
-  "value": -0.0043190486978647,
-  "source": "Sens!C769"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "淨現金不含權益投資 低案",
-  "value": -0.0155847595734481,
-  "source": "Sens!B770"
- },
- {
-  "page": "Advantest",
-  "fig": "圖3",
-  "label": "終值改用另一種算法 高案",
-  "value": 0.0250874888227381,
   "source": "Sens!C771"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "改用美元利率折現 低案",
-  "value": -0.0319400282877685,
-  "source": "Sens!B772"
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0116551014843718,
+  "source": "Sens!C772"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "現金流折現權重 30%／70% 低案",
-  "value": 0.179229770752224,
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00438940156088541,
   "source": "Sens!B773"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
-  "label": "現金流折現權重 30%／70% 高案",
-  "value": -0.179229770752224,
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.0043894015608853,
   "source": "Sens!C773"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00515089537367519,
+  "source": "Sens!B774"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00495269735787496,
+  "source": "Sens!C774"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.0171450799891862,
+  "source": "Sens!B775"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.02761899443449,
+  "source": "Sens!C776"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "改用美元利率折現 低案",
+  "value": -0.0353316022433587,
+  "source": "Sens!B777"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": 0.154567071025631,
+  "source": "Sens!B778"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": -0.154567071025631,
+  "source": "Sens!C778"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "市占 −5 個百分點／+5 個百分點 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0714327750473737,
+  "value": -0.0712006364876605,
   "source": "Sens!H5"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "市占 −5 個百分點／+5 個百分點 後者 FY2028 每股盈餘相對基準",
-  "value": 0.071432775047374,
+  "value": 0.0712006364876605,
   "source": "Sens!H6"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "平行測試效率每年 −5%（Assumed）／−10%（Assumed） 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0840103887457836,
+  "value": -0.0837373761037374,
   "source": "Sens!H7"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "平行測試效率每年 −5%（Assumed）／−10%（Assumed） 後者 FY2028 每股盈餘相對基準",
-  "value": -0.162254218189415,
+  "value": -0.161726932773261,
   "source": "Sens!H8"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "每顆測試時間係數 低／高 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0336279320703275,
+  "value": -0.0335186497456281,
   "source": "Sens!H9"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "每顆測試時間係數 低／高 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0395710635135897,
+  "value": 0.0394424675058851,
   "source": "Sens!H10"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "營業費用變動比例 低（35%）／高（75%） 前者 FY2028 每股盈餘相對基準",
-  "value": 0.0330845894433178,
+  "value": 0.0338459091858141,
   "source": "Sens!H11"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "營業費用變動比例 低（35%）／高（75%） 後者 FY2028 每股盈餘相對基準",
-  "value": -0.0570681955129398,
+  "value": -0.0583814094486027,
   "source": "Sens!H12"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "CY2026 SoC 市場 低（10.5）／高（11.5） 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0530786719438172,
+  "value": -0.0529061796047146,
   "source": "Sens!H13"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "CY2026 SoC 市場 低（10.5）／高（11.5） 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0530786719438174,
+  "value": 0.0529061796047141,
   "source": "Sens!H14"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "非 AI SoC 低（3.7）／高（4.9） 前者 FY2028 每股盈餘相對基準",
-  "value": 0.0280693297779144,
+  "value": 0.0279781115131548,
   "source": "Sens!H15"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "非 AI SoC 低（3.7）／高（4.9） 後者 FY2028 每股盈餘相對基準",
-  "value": -0.0280693297779143,
+  "value": -0.0279781115131551,
   "source": "Sens!H16"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "記憶體市占 −5pt／+5pt 前者 FY2028 每股盈餘相對基準",
-  "value": -0.00325902741560846,
+  "value": -0.00356997675342852,
   "source": "Sens!H17"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "記憶體市占 −5pt／+5pt 後者 FY2028 每股盈餘相對基準",
-  "value": 0.00325902741560857,
+  "value": 0.00356997675342807,
   "source": "Sens!H18"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "記憶體 HBM 比重 低（30%）／高（70%） 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0041995518677217,
+  "value": -0.00288600494552693,
   "source": "Sens!H19"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "記憶體 HBM 比重 低（30%）／高（70%） 後者 FY2028 每股盈餘相對基準",
-  "value": 0.00419955186772158,
+  "value": 0.00288600494552704,
   "source": "Sens!H20"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "匯率 ¥140／¥160 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0701722872354131,
+  "value": -0.0701608948499265,
   "source": "Sens!H21"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "匯率 ¥140／¥160 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0701722872354134,
+  "value": 0.0701608948499266,
   "source": "Sens!H22"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "淨利÷營業利益 低（0.72） FY2028 每股盈餘相對基準",
-  "value": -0.0427490676611614,
+  "value": -0.0427490676611613,
   "source": "Sens!H23"
  },
  {
   "page": "Advantest",
   "fig": "圖4",
   "label": "淨利÷營業利益 0.780（指引隱含） FY2028 每股盈餘相對基準",
-  "value": 0.0194782924411823,
+  "value": 0.0194782924411825,
   "source": "Sens!H24"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.0375380760703007,
+  "value": 0.0412799674567574,
   "source": "RevDCF!B87"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 1.39802479381498,
+  "value": 1.25369415387003,
   "source": "RevDCF!B32"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.405780482992743,
+  "value": 0.400468320667257,
   "source": "RevDCF!B31"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 3.48598393158422,
+  "value": 3.15678020452046,
   "source": "RevDCF!B39"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 3.1379264561642,
+  "value": 2.84925437186333,
   "source": "RevDCF!B12"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -8.75697878655046e-08,
+  "value": 1.28933606902137e-07,
   "source": "RevDCF!B90"
  },
  {
@@ -1200,28 +1242,28 @@
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2026",
-  "value": 1004.41174696291,
+  "value": 1005.21028582561,
   "source": "PL!D13"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 1212.49251896359,
+  "value": 1216.1406066966,
   "source": "PL!E13"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 1533.06343783943,
+  "value": 1538.06175184285,
   "source": "PL!F13"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 1679.91852457916,
+  "value": 1684.88212685395,
   "source": "PL!G13"
  },
  {
@@ -1235,28 +1277,28 @@
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2026",
-  "value": 1004.41174696291,
+  "value": 1004.88516566564,
   "source": "PL!D24"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 1110.50583728014,
+  "value": 1211.29209877374,
   "source": "PL!E24"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 1079.77422753829,
+  "value": 1084.6521307311,
   "source": "PL!F24"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 1083.96362170642,
+  "value": 1089.40928840093,
   "source": "PL!G24"
  },
  {
@@ -1270,56 +1312,56 @@
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2026",
-  "value": 1004.41174696291,
+  "value": 1004.58672463194,
   "source": "PL!D35"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 1092.30140388669,
+  "value": 1206.11569976559,
   "source": "PL!E35"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 863.174539510375,
+  "value": 907.327556075727,
   "source": "PL!F35"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 840.507689233797,
+  "value": 891.50601593366,
   "source": "PL!G35"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2026 增",
-  "value": 0.949746184534427,
+  "value": 0.9506651764838203,
   "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2027 增",
-  "value": 0.10562808592993056,
+  "value": 0.20540350296779963,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2028 增",
-  "value": -0.027673523821466928,
+  "value": -0.10454948741995829,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2029 增",
-  "value": 0.003879879757531457,
+  "value": 0.004385883303085869,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1347,35 +1389,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "營收 FY2026",
-  "value": 1859.49858376441,
+  "value": 1863.62076332667,
   "source": "PL!F166"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 2076.83377033753,
+  "value": 2225.56636134438,
   "source": "PL!G166"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 2080.01980993451,
+  "value": 2122.49297952474,
   "source": "PL!H166"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 2120.73820018012,
+  "value": 2168.15503399276,
   "source": "PL!I166"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 2176.69170413911,
+  "value": 2228.16003498723,
   "source": "PL!J166"
  },
  {
@@ -1403,35 +1445,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "營業成本 FY2026",
-  "value": 595.930274808195,
+  "value": 599.18689415005,
   "source": "PL!F168"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 689.754445485354,
+  "value": 726.913232479282,
   "source": "PL!G168"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 722.120223833003,
+  "value": 755.675032280408,
   "source": "PL!H168"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 754.756137902298,
+  "value": 792.216558000812,
   "source": "PL!I168"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 774.669605083961,
+  "value": 814.141630057645,
   "source": "PL!J168"
  },
  {
@@ -1459,35 +1501,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利 FY2026",
-  "value": 1263.56830895622,
+  "value": 1264.43386917662,
   "source": "PL!F169"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 1387.07932485218,
+  "value": 1498.6531288651,
   "source": "PL!G169"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 1357.8995861015,
+  "value": 1366.81794724433,
   "source": "PL!H169"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 1365.98206227782,
+  "value": 1375.93847599195,
   "source": "PL!I169"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 1402.02209905515,
+  "value": 1414.01840492959,
   "source": "PL!J169"
  },
  {
@@ -1515,35 +1557,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利率 FY2026",
-  "value": 0.679520984844323,
+  "value": 0.678482389796695,
   "source": "PL!F170"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.667881726820509,
+  "value": 0.673380562761481,
   "source": "PL!G170"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.652830121913243,
+  "value": 0.643968182900837,
   "source": "PL!H170"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.644106878520794,
+  "value": 0.634612587393297,
   "source": "PL!I170"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.644106878520794,
+  "value": 0.634612587393297,
   "source": "PL!J170"
  },
  {
@@ -1571,35 +1613,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "營業費用 FY2026",
-  "value": 299.490763290387,
+  "value": 299.901915901186,
   "source": "PL!F171"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 321.168113349644,
+  "value": 336.002933662512,
   "source": "PL!G171"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 321.485893902049,
+  "value": 325.722233998888,
   "source": "PL!H171"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 325.547209573576,
+  "value": 330.276638440872,
   "source": "PL!I171"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 420.144298747976,
+  "value": 424.369631058744,
   "source": "PL!J171"
  },
  {
@@ -1627,35 +1669,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 964.077545665829,
+  "value": 964.531953275434,
   "source": "PL!F172"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1065.91121150254,
+  "value": 1162.65019520259,
   "source": "PL!G172"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 1036.41369219945,
+  "value": 1041.09571324544,
   "source": "PL!H172"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1040.43485270425,
+  "value": 1045.66183755108,
   "source": "PL!I172"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 981.877800307173,
+  "value": 989.648773870844,
   "source": "PL!J172"
  },
  {
@@ -1683,35 +1725,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.518461027119541,
+  "value": 0.517558063451541,
   "source": "PL!F173"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.513238578227327,
+  "value": 0.52240643792813,
   "source": "PL!G173"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.498271068020303,
+  "value": 0.490506080957008,
   "source": "PL!H173"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.490600326158071,
+  "value": 0.482281857688673,
   "source": "PL!I173"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.451087215722867,
+  "value": 0.444155158665035,
   "source": "PL!J173"
  },
  {
@@ -1739,35 +1781,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "業外 FY2026",
-  "value": 6.99824713909379,
+  "value": 7.0015456878134,
   "source": "PL!F174"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "業外 FY2027",
-  "value": 7.73745858926077,
+  "value": 8.43968769827939,
   "source": "PL!G174"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "業外 FY2028",
-  "value": 7.52333584467328,
+  "value": 7.55732267543976,
   "source": "PL!H174"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "業外 FY2029",
-  "value": 7.55252548312637,
+  "value": 7.590468210778,
   "source": "PL!I174"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "業外 FY2030",
-  "value": 7.12745933958433,
+  "value": 7.18386890306226,
   "source": "PL!J174"
  },
  {
@@ -1795,35 +1837,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "稅前利益 FY2026",
-  "value": 971.075792804923,
+  "value": 971.533498963247,
   "source": "PL!F175"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 1073.6486700918,
+  "value": 1171.08988290087,
   "source": "PL!G175"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 1043.93702804413,
+  "value": 1048.65303592088,
   "source": "PL!H175"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 1047.98737818738,
+  "value": 1053.25230576185,
   "source": "PL!I175"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 989.005259646757,
+  "value": 996.832642773906,
   "source": "PL!J175"
  },
  {
@@ -1851,35 +1893,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "所得稅 FY2026",
-  "value": 245.941129124394,
+  "value": 246.057050837425,
   "source": "PL!F176"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 271.919419845249,
+  "value": 296.59803100936,
   "source": "PL!G176"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 264.394451302643,
+  "value": 265.588858897562,
   "source": "PL!H176"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 265.420269982256,
+  "value": 266.753700639286,
   "source": "PL!I176"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 250.482065426535,
+  "value": 252.464480659871,
   "source": "PL!J176"
  },
  {
@@ -1907,35 +1949,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2026",
-  "value": 725.134663680529,
+  "value": 725.476448125822,
   "source": "PL!F177"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2027",
-  "value": 801.729250246547,
+  "value": 874.491851891509,
   "source": "PL!G177"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2028",
-  "value": 779.542576741485,
+  "value": 783.06417702332,
   "source": "PL!H177"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2029",
-  "value": 782.567108205119,
+  "value": 786.498605122568,
   "source": "PL!I177"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2030",
-  "value": 738.523194220222,
+  "value": 744.368162114035,
   "source": "PL!J177"
  },
  {
@@ -1991,7 +2033,7 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "股數（百萬股） FY2030",
-  "value": 721.949604704599,
+  "value": 721.9496047046,
   "source": "PL!J179"
  },
  {
@@ -2019,35 +2061,35 @@
   "page": "Advantest",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2026",
-  "value": 1004.41174696291,
+  "value": 1004.88516566564,
   "source": "PL!F180"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2027",
-  "value": 1110.50583728014,
+  "value": 1211.29209877374,
   "source": "PL!G180"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2028",
-  "value": 1079.77422753829,
+  "value": 1084.6521307311,
   "source": "PL!H180"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2029",
-  "value": 1083.96362170642,
+  "value": 1089.40928840093,
   "source": "PL!I180"
  },
  {
   "page": "Advantest",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2030",
-  "value": 1022.95671250129,
+  "value": 1031.05280100348,
   "source": "PL!J180"
  },
  {
@@ -2061,28 +2103,28 @@
   "page": "Advantest",
   "fig": "圖6",
   "label": "營收（情境 B） FY2026",
-  "value": 1859.49858376441,
+  "value": 1863.62076332667,
   "source": "PL!D16"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 2076.83377033753,
+  "value": 2225.56636134438,
   "source": "PL!E16"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 2080.01980993451,
+  "value": 2122.49297952474,
   "source": "PL!F16"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 2120.73820018012,
+  "value": 2168.15503399276,
   "source": "PL!G16"
  },
  {
@@ -2103,7 +2145,7 @@
   "page": "Advantest",
   "fig": "圖6",
   "label": "SoC 測試機（情境 B） FY2027",
-  "value": 1493.30188289893,
+  "value": 1619.46161483998,
   "source": "PL!E18"
  },
  {
@@ -2131,28 +2173,28 @@
   "page": "Advantest",
   "fig": "圖6",
   "label": "記憶體測試機（情境 B） FY2026",
-  "value": 229.481498101885,
+  "value": 233.603677664144,
   "source": "PL!D19"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "記憶體測試機（情境 B） FY2027",
-  "value": 298.6318874386,
+  "value": 321.204746504401,
   "source": "PL!E19"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "記憶體測試機（情境 B） FY2028",
-  "value": 320.198041648957,
+  "value": 362.671211239188,
   "source": "PL!F19"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "記憶體測試機（情境 B） FY2029",
-  "value": 330.311404801612,
+  "value": 377.72823861425,
   "source": "PL!G19"
  },
  {
@@ -2166,28 +2208,28 @@
   "page": "Advantest",
   "fig": "圖6",
   "label": "其他 FY2026（基準）",
-  "value": 258.999999999995,
+  "value": 258.9999999999959,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "其他 FY2027（基準）",
-  "value": 284.9000000000001,
+  "value": 284.8999999999987,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "其他 FY2028（基準）",
-  "value": 313.3900000000026,
+  "value": 313.3900000000017,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "其他 FY2029（基準）",
-  "value": 344.7289999999982,
+  "value": 344.7289999999998,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
@@ -2201,42 +2243,42 @@
   "page": "Advantest",
   "fig": "圖6",
   "label": "記憶體測試機 營收變動 FY2026→FY2028（基準）",
-  "value": 90.71654354707198,
+  "value": 129.067533575044,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "其他 營收變動 FY2026→FY2028（基準）",
-  "value": 54.3900000000076,
+  "value": 54.390000000005784,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "營收變動 FY2026→FY2028（基準）",
-  "value": 220.5212261700999,
+  "value": 258.87221619806996,
   "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "SoC 測試機 占營收（2028，基準）",
-  "value": 0.695393265668509,
+  "value": 0.6814777632901425,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "記憶體測試機 占營收（2028，基準）",
-  "value": 0.1539399000527012,
+  "value": 0.170870393795317,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Advantest",
   "fig": "圖6",
   "label": "其他 占營收（2028，基準）",
-  "value": 0.15066683427878977,
+  "value": 0.1476518429145404,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
@@ -2292,7 +2334,7 @@
   "page": "Advantest",
   "fig": "圖 8",
   "label": "SoC 測試機（情境 B） FY2027",
-  "value": 1493.30188289893,
+  "value": 1619.46161483998,
   "source": "PL!E18"
  },
  {
@@ -2327,21 +2369,21 @@
   "page": "Advantest",
   "fig": "圖 8",
   "label": "SoC 測試機（情境 C） FY2027",
-  "value": 1473.94817528163,
+  "value": 1619.46161483998,
   "source": "PL!E29"
  },
  {
   "page": "Advantest",
   "fig": "圖 8",
   "label": "SoC 測試機（情境 C） FY2028",
-  "value": 1201.84854916708,
+  "value": 1266.04250428189,
   "source": "PL!F29"
  },
  {
   "page": "Advantest",
   "fig": "圖 8",
   "label": "SoC 測試機（情境 C） FY2029",
-  "value": 1190.24505453004,
+  "value": 1266.93376062005,
   "source": "PL!G29"
  },
  {
@@ -2355,28 +2397,28 @@
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 A） FY2026",
-  "value": 229.481498101885,
+  "value": 236.434583310703,
   "source": "PL!D8"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 A） FY2027",
-  "value": 323.16211677241,
+  "value": 354.926963847058,
   "source": "PL!E8"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 A） FY2028",
-  "value": 439.687286172997,
+  "value": 483.208903954532,
   "source": "PL!F8"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 A） FY2029",
-  "value": 513.905630892047,
+  "value": 557.12500463985,
   "source": "PL!G8"
  },
  {
@@ -2390,28 +2432,28 @@
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 B） FY2026",
-  "value": 229.481498101885,
+  "value": 233.603677664144,
   "source": "PL!D19"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 B） FY2027",
-  "value": 298.6318874386,
+  "value": 321.204746504401,
   "source": "PL!E19"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 B） FY2028",
-  "value": 320.198041648957,
+  "value": 362.671211239188,
   "source": "PL!F19"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 B） FY2029",
-  "value": 330.311404801612,
+  "value": 377.72823861425,
   "source": "PL!G19"
  },
  {
@@ -2425,28 +2467,28 @@
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 C） FY2026",
-  "value": 229.481498101885,
+  "value": 231.005074096991,
   "source": "PL!D30"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 C） FY2027",
-  "value": 288.273503852549,
+  "value": 293.122496348987,
   "source": "PL!E30"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 C） FY2028",
-  "value": 288.138027467059,
+  "value": 259.864250769857,
   "source": "PL!F30"
  },
  {
   "page": "Advantest",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 C） FY2029",
-  "value": 326.371951106625,
+  "value": 272.649331751223,
   "source": "PL!G30"
  },
  {
@@ -2460,28 +2502,28 @@
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2026",
-  "value": 0.518461027119541,
+  "value": 0.516940263501907,
   "source": "PL!D11"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2027",
-  "value": 0.520479723008988,
+  "value": 0.514733421820368,
   "source": "PL!E11"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2028",
-  "value": 0.529224744841434,
+  "value": 0.522767558631642,
   "source": "PL!F11"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2029",
-  "value": 0.525201460848692,
+  "value": 0.519440987246173,
   "source": "PL!G11"
  },
  {
@@ -2495,28 +2537,28 @@
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2026",
-  "value": 0.518461027119541,
+  "value": 0.517558063451541,
   "source": "PL!D22"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2027",
-  "value": 0.513238578227327,
+  "value": 0.52240643792813,
   "source": "PL!E22"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2028",
-  "value": 0.498271068020303,
+  "value": 0.490506080957008,
   "source": "PL!F22"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2029",
-  "value": 0.490600326158071,
+  "value": 0.482281857688673,
   "source": "PL!G22"
  },
  {
@@ -2530,28 +2572,28 @@
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2026",
-  "value": 0.518461027119541,
+  "value": 0.518126821700202,
   "source": "PL!D33"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2027",
-  "value": 0.516438330094318,
+  "value": 0.530926297442729,
   "source": "PL!E33"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2028",
-  "value": 0.468790076957956,
+  "value": 0.48863559396846,
   "source": "PL!F33"
  },
  {
   "page": "Advantest",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2029",
-  "value": 0.447207896329017,
+  "value": 0.474016367593888,
   "source": "PL!G33"
  },
  {
@@ -2565,7 +2607,7 @@
   "page": "Advantest",
   "fig": "圖8",
   "label": "情境 C 設定",
-  "value": "情境 C：2028–29 顆數 ×0.6；Teradyne 搶回市占、價格壓力",
+  "value": "情境 C：2028 顆數 ×0.60、2029 ×0.51；價格壓力（市占不變，與 Teradyne 模型合計一致）",
   "source": "PL!A102"
  },
  {
@@ -2585,36 +2627,225 @@
  {
   "page": "Advantest",
   "fig": "重點觀察",
-  "label": "同業比較相對現價",
-  "value": 0.06816412043515796,
-  "source": "本頁計算：同業比較 ÷ In!E137 − 1"
+  "label": "EPS（情境 B） FY2025",
+  "value": 515.15,
+  "source": "PL!C24"
  },
  {
   "page": "Advantest",
   "fig": "重點觀察",
-  "label": "現金流折現 ÷ 現價",
-  "value": 0.4071248572677309,
-  "source": "本頁計算：現金流折現目標價 ÷ 現價"
+  "label": "EPS（情境 B） FY2026",
+  "value": 1004.88516566564,
+  "source": "PL!D24"
  },
  {
   "page": "Advantest",
   "fig": "重點觀察",
-  "label": "到中立邊界的目標價變動",
-  "value": 0.016749953853509414,
-  "source": "本頁計算：中立邊界目標價 ÷ Val!B146 − 1"
+  "label": "EPS（情境 B） FY2027",
+  "value": 1211.29209877374,
+  "source": "PL!E24"
  },
  {
   "page": "Advantest",
   "fig": "重點觀察",
-  "label": "到強力放空邊界的目標價變動",
-  "value": 0.3221666974309937,
-  "source": "本頁計算：強力放空邊界目標價 ÷ Val!B146 − 1"
+  "label": "EPS（情境 B） FY2028",
+  "value": 1084.6521307311,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 1089.40928840093,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "SoC 測試機（情境 B） FY2025",
+  "value": 767.4,
+  "source": "PL!C18"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "SoC 測試機（情境 B） FY2026",
+  "value": 1371.01708566253,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "SoC 測試機（情境 B） FY2027",
+  "value": 1619.46161483998,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "SoC 測試機（情境 B） FY2028",
+  "value": 1446.43176828555,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "SoC 測試機（情境 B） FY2029",
+  "value": 1445.69779537851,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "FY2027～FY2029 SoC 營收整段 +25% 的加權目標價",
+  "value": 24400.8037638221,
+  "source": "Sens!F755"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "FY2027 SoC 營收只守住公司下半年速度的加權目標價",
+  "value": 19370.2558894732,
+  "source": "Sens!E754"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "FY2027 SoC 營收只守住公司下半年速度的上檔",
+  "value": -0.2866781112328043,
+  "source": "本頁計算：加權目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "中立界線目標價",
+  "value": 20366.25,
+  "source": "本頁計算：In!E137 × 0.75"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "到中立界線要多少",
+  "value": 0.037160938139173316,
+  "source": "本頁計算：中立界線 ÷ Val!B146 − 1"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "變成中立要的 SoC 營收上修",
+  "value": 0.038290902426022635,
+  "source": "本頁計算：（中立界線 − 目標價）÷（+25% 案例目標價 − 目標價）× 25%"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "cons_e27",
+  "value": 1382.2,
+  "source": "In!E190"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "FY2027、FY2028 每股盈餘都用市場共識的加權目標價",
+  "value": 21803.28503086417,
+  "source": "本頁計算：（現金流折現＋同業比較 × 共識 ÷ 模型每股盈餘）÷ 2"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "FY2027、FY2028 每股盈餘都用市場共識的上檔",
+  "value": -0.19708027873820044,
+  "source": "本頁計算：加權目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "g_soc",
+  "value": 1375.0,
+  "source": "In!E129"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "SoC 營收 FY2026 第一季",
+  "value": 259.6,
+  "source": "Q!G4"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "SoC 營收 FY2026 第二季",
+  "value": 353.3,
+  "source": "Q!H4"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "FY2026 下半年 SoC 指引年化",
+  "value": 1524.2000000000003,
+  "source": "本頁計算：（全年指引 − 第一季 − 第二季）× 2"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "基準 FY2027 SoC 營收比公司下半年速度高多少",
+  "value": 0.06249941926255076,
+  "source": "本頁計算：基準 FY2027 SoC 營收 ÷ 下半年指引年化 − 1"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "變成中立要的同業本益比中位數",
+  "value": 23.023441084216426,
+  "source": "本頁計算：中位數 ×（2 × 中立界線目標價 − 現金流折現）÷ 同業比較目標價"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "中國占營收比重",
+  "value": 0.189,
+  "source": "In!E187"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "保守情境中國營收折損",
+  "value": 0.4,
+  "source": "In!E188"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "中國折損三情境都執行的加權目標價",
+  "value": 18621.8061291695,
+  "source": "Sens!E766"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "完全不計中國折損的加權目標價",
+  "value": 19814.1176276764,
+  "source": "Sens!F766"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "中國折損三情境都執行的上檔",
+  "value": -0.31424024565754005,
+  "source": "本頁計算：加權目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Advantest",
+  "fig": "重點觀察",
+  "label": "完全不計中國折損的上檔",
+  "value": -0.2703326228069821,
+  "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
   "page": "Advantest",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.5928751427322692,
+  "value": -0.5563015103012006,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

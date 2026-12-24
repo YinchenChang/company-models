@@ -142,6 +142,7 @@ SPEC = {
     ["每顆規格（讀 Broadcom、Marvell 模型）與 HBM 代購", ["gb_trn_26", "gb_trn_27", "gb_trn_28", "pa_trn", "core_trn", "f_hbm_ref", "f_al", "m_hbm"]],
     ["HBM 價格路徑（讀 Broadcom 模型；只在代購 HBM 時有作用）", [k for k in I if re.match(r"^hbm_[ABC]_2\d$", k)]],
     ["世芯份額（Marvell 份額讀 Marvell 模型；兩者合計不超過全部）", ["mv_trn_26", "mv_trn_27", "mv_trn_28", "al_trn_26", "al27_A", "al27_B", "al27_C", "al28_A", "al28_B", "al28_C"]],
+    ["美系新客戶量產（公司說法打折）", ["new27_A", "new27_B", "new27_C", "new_an"]],
     ["二奈米每顆營收係數與 Trainium 毛利率", ["pfc_A", "pfc_B", "pfc_C", "m_trn", "gta_A", "gta_B", "gta_C"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["其他營收（NRE＋非 Trainium 量產）", [
@@ -203,7 +204,7 @@ def _v13():
     RD, PLW, RVW, CW, SEW = WB["README"], WB["PL"], WB["RevDCF"], WB["Coord"], WB["Sens"]
     r13 = row_of("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.2.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     cr = lambda p, start=1: next(r for r in range(start, CW.max_row + 1) if str(CW.cell(r, 1).value or "").startswith(p))
     # ---- 橫幅：只留 ≤200 字白話與對帳中揭露；規則與歸因移到估值章 ----
@@ -333,14 +334,14 @@ def _v13():
                           {"name": f"@PL!A{opm2}", "y": f"@PL!C{opm2}:K{opm2}", "axis": "r", "color": "#c29a2b"},
                           {"name": f"@PL!A{nm_}", "y": f"@PL!C{nm_}:K{nm_}", "axis": "r", "color": "#6f6bae", "dash": True}],
                 "caption": "長條＝營收；三條線＝毛利率、營業利益率、淨利率（右軸；TIFRS，歸屬母公司淨利）。FY2026E 為錨點；FY2030E、FY2031E 為延伸期：營收與淨利由收斂法推得，毛利率與營業費用率沿用 FY2029E。"}
-    assert str(PLW.cell(pa + 1, 1).value) == "營收" and str(PLW.cell(pa + 9, 1).value) == "EPS", (PLW.cell(pa + 1, 1).value, PLW.cell(pa + 9, 1).value)
+    assert str(PLW.cell(pa + 1, 1).value) == "營收" and str(PLW.cell(pa + 10, 1).value) == "EPS", (PLW.cell(pa + 1, 1).value, PLW.cell(pa + 10, 1).value)
     sc_chart = {"type": "theme", "title": "三情境並列：營收（長條，十億新台幣）與 EPS（折線，新台幣，右軸）", "x": "@PL!C3:J3", "fmt": "n0", "fmt_r": "n0", "stack": False, "pad": 1.1,
                 "bars": [{"name": [f"@PL!A{pa}", " 營收"], "y": f"@PL!C{pa + 1}:J{pa + 1}", "color": "#b7e3e4"},
                          {"name": [f"@PL!A{pb}", " 營收"], "y": f"@PL!C{pb + 1}:J{pb + 1}", "color": "#10a0a7"},
                          {"name": [f"@PL!A{pc}", " 營收"], "y": f"@PL!C{pc + 1}:J{pc + 1}", "color": "#8a8c8c"}],
-                "lines": [{"name": [f"@PL!A{pa}", " EPS"], "y": f"@PL!C{pa + 9}:J{pa + 9}", "axis": "r", "color": "#0b7a80", "dash": True},
-                          {"name": [f"@PL!A{pb}", " EPS"], "y": f"@PL!C{pb + 9}:J{pb + 9}", "axis": "r", "color": "#3b3838", "labels": True},
-                          {"name": [f"@PL!A{pc}", " EPS"], "y": f"@PL!C{pc + 9}:J{pc + 9}", "axis": "r", "color": "#b4472f", "dash": True}],
+                "lines": [{"name": [f"@PL!A{pa}", " EPS"], "y": f"@PL!C{pa + 10}:J{pa + 10}", "axis": "r", "color": "#0b7a80", "dash": True},
+                          {"name": [f"@PL!A{pb}", " EPS"], "y": f"@PL!C{pb + 10}:J{pb + 10}", "axis": "r", "color": "#3b3838", "labels": True},
+                          {"name": [f"@PL!A{pc}", " EPS"], "y": f"@PL!C{pc + 10}:J{pc + 10}", "axis": "r", "color": "#b4472f", "dash": True}],
                 "caption": "三情境在 FY2026 相同（錨點）；差異來自 Trainium 顆數係數、世芯份額、二奈米每顆營收係數與毛利率；FY2030 起為收斂法。"}
     old_pl = S["pl"]["blocks"]
     pls = [b for b in old_pl if b["type"] == "pl"]

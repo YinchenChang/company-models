@@ -116,7 +116,7 @@ inp("v_vr", "每顆系統價值（VR200 NVL72 機架價 ÷ 72；AMD Helios 假�
 inp("mf", "AI 部署係數（Sens 用；FY2028 起）", "x", 0.8, 1.0, 1.2, "Assumed", "無", "±20%")
 
 sec("B. Dell 份額（FY2027 以公司 AI 伺服器營收指引校準）")
-inp("rel_28", "Dell 份額相對值 FY2028 ÷ FY2027（全部情境）", "x", 0.75, 0.90, 1.05, "Assumed", K3 + "：3Q FY27 AI 訂單 602 億美元、季末 AI 在手訂單 1,323 億美元（公司；v0.2.9 以前：2Q 訂單 609 億、在手 950 億）", PUL + "：近四季 AI 訂單 1,317 億美元；份額下檔：雲端與 neocloud 直接向 ODM 採購、Supermicro／HPE 競價")
+inp("rel_28", "Dell 份額相對值 FY2028 ÷ FY2027（全部情境）", "x", 0.90, 1.00, 1.05, "Assumed", K3 + "：3Q FY27 AI 訂單 602 億美元、季末 AI 在手訂單 1,323 億美元（公司；v0.2.9 以前：2Q 訂單 609 億、在手 950 億）", PUL + "：近四季 AI 訂單 1,317 億美元；份額下檔：雲端與 neocloud 直接向 ODM 採購、Supermicro／HPE 競價")
 inp("rel_29", "Dell 份額相對值 FY2029 ÷ FY2027", "x", 0.65, 0.85, 1.0, "Assumed", "同上；客戶集中於 neocloud 與大型 AI 實驗室（xAI、CoreWeave 等，媒體）", "—")
 inp("rel_30", "Dell 份額相對值 FY2030 ÷ FY2027", "x", 0.55, 0.80, 1.0, "Assumed", "同上", "—")
 inp("srel_A", "情境 A：FY2029 起份額額外乘數", "x", None, 1.0, None, "Assumed", "公司特有變數依情境調整，方向 A 最有利", "—")
@@ -165,7 +165,7 @@ sec("H. 價格與市場倍數")
 inp("px", "股價（2026-11-20 收盤）", "US$", None, 278.02, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（DELL；markets/invest_map/data/closes_20261109_20261120.csv）", "v0.2.7 為 2026-11-13 收盤 344.53；v0.2.6 為 2026-11-05 收盤 316.91；v0.2.4 為 2026-11-04 收盤 372.36（Yahoo Finance）")
 inp("pe_ttm", "近 12 月 P/E（GAAP，stockanalysis）", "x", None, 15.00, None, "Interested-party", SA + "（2026-12-05 讀取，12-04 收盤 355.17）", "v0.2.9 以前 26.63（2026-10-23）")
 inp("fpe", "前瞻 P/E（stockanalysis，12-04）", "x", None, 10.51, None, "Interested-party", SA + "（2026-12-05 讀取，12-04 收盤 355.17）", "v0.2.9 以前 16.22（2026-10-23，股價 456.44）")
-inp("cons_feps", "共識前瞻 12 月 EPS（2026-12-04 股價 355.17 ÷ 前瞻 P/E）", "US$", None, "=355.17/fpe", None, "Derived", "stockanalysis 前瞻 P/E 10.51（2026-12-04 收盤 355.17）", "共識前瞻 EPS 的直接數字：未找到；v0.2.9 以前＝456.44 ÷ 16.22（10-23）")
+inp("cons_feps", "共識前瞻 12 月 EPS（2026-12-05 共識，依天數加權）", "US$", None, 34.2543, None, "Interested-party", "https://stockanalysis.com/stocks/dell/forecast/（2026-12-05）：FY2027 29.86 × 39/365＋FY2028 34.78 × 326/365", "第一輪用 355.17 ÷ 10.51＝33.79；v0.2.9 以前＝456.44 ÷ 16.22（10-23）")
 inp("cons_tp", "市場共識目標價（賣方平均）", "US$", 325, 476.16, 700, "Interested-party", SAF + "：29 位平均 476.16、中位數 500、最高 700、最低 325（2026-12-01 更新；2026-12-05 讀取；3Q 財報後）", "v0.2.9 以前：stockanalysis 29 位平均 593、中位數 600、最高 735、最低 480（2026-10-21）；" + MS + "：29 位平均 593；" + ALP + "：599.25；" + INV + "：23 位 502.78（皆為 3Q 財報前）")
 inp("so", "流通股數", "十億股", None, 0.623532, None, "Verified", Q3Q + "：封面 2026-12-01 流通股 623,532,152 股（Class C 305.58、A 276.74、B 41.21 百萬股）", "v0.2.9 以前 0.63581（stockanalysis，2026-10-23，Interested-party）")
 
@@ -198,32 +198,32 @@ _FD = FD.in_rows(dict(
                 "自算產業 β：US 伺服器／EMS 同業 8 家中位數（DELL SMCI HPE HPQ NTAP CLS FLEX JBL；Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）無槓桿 β 1.48，Blume 調整後 βU 1.322（In 頁 beta_u）；依 Dell D/E（市值；In 頁 beta_de）與 tax_w 以 Hamada 重新加槓桿：βL＝βU ×（1＋(1−t) × D/E）",
                 "Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。Sens 低／高（Analogy；v0.2.2 起）：β_u ∓ beta_du（0.3），各自同式重新加槓桿（工作單第二輪修正，Andy 2026-11-05 23:16 定案；tools/fcff_dcf.py v2 write_sens）"),
     kd=("=1.56/((25.369+32.26)/2)", "Derived", SA_IS + "：FY2026 利息費用 1,560 ÷ 平均總債務（FY2025 25,369、FY2026 32,260；" + SA_BY + "）", "含 Dell Financial Services 債務與租賃"),
-    tax_w=("=(0.1749+0.0935+0.1827)/3", "Derived", SA_IS + "：有效稅率 FY2024 17.49%、FY2025 9.35%、FY2026 18.27%（所得稅 715／472／1,327 ÷ 稅前 4,087／5,048／7,263）",
-           "NOPAT 亦用本稅率（GAAP 口徑）"),
-    debt=("=6.492+31.205", "Verified", Q3BS + "：合併資產負債表 Short-term debt 6,492＋Long-term debt 31,205（帳面值 37,697；NOTE 6 本金 38,022：Senior Notes 27,323、Legacy Notes 952、DFS 債務 9,640、其他 107；不含營業租賃）",
-          "v0.2.9 以前＝stockanalysis 2Q FY27 總債務 35,284 − 租賃 805（" + SA_BS + "）"),
+    tax_w=("=2.922/16.166", "Derived", Q3BS + "：FY2027 前三季所得稅 2,922 ÷ 稅前利益 16,166＝18.07%（第三季單季 1,414 ÷ 7,087＝19.95%）",
+           "NOPAT 亦用本稅率（GAAP 口徑）。v0.3.0 用三年平均 15.04%（FY2024 17.49%、FY2025 9.35%、FY2026 18.27%；" + SA_IS + "），被 FY2025 一次性低稅率拉低。低 15.0%、高 20.0%"),
+    debt=("=6.492+31.205-20.940*7/8", "Derived", Q3BS + "：合併資產負債表 Short-term debt 6,492＋Long-term debt 31,205＝37,697，扣掉替客戶融資業務（DFS）借的錢。融資應收款 20,940（短期 13,182＋長期 7,758）從未計入本模型資產與自由現金流，替它借的錢也不該扣。10-Q 附註：DFS 債務本金 9,640（資產擔保 6,275、海外 3,365，多數對母公司無追索權），並寫明此表不含公司其他借款中撥給 DFS 的部分；該部分金額本次讀不到，依公司以往揭露的 7:1 負債權益比（本次沒有重新讀到原文）推算：20,940 × 7／8＝18,323（Assumed）",
+          "區間：高（最保守）全部債務 37.697；只扣 10-Q 標明的 DFS 債務＝28.057；低（基準）19.4。v0.2.9 以前＝stockanalysis 2Q FY27 總債務 35,284 − 租賃 805（" + SA_BS + "）"),
     lease=("=0.257+0.566", "Verified", Q3BS + "：NOTE 5 營業租賃負債 流動 257（Accrued and other）＋非流動 566（Other non-current liabilities）", "v0.2.9 以前 0.253＋0.552（stockanalysis 2Q FY27）"),
     cash=(13.553, "Verified", Q3BS + "：合併資產負債表 Cash and cash equivalents 13,553（未另列短期投資）", "v0.2.9 以前 11.57（stockanalysis 2Q FY27 現金及短期投資）"),
-    inv=(2.703, "Verified", Q3BS + "：合併資產負債表 Long-term investments 2,703（US$M；帳面計入）。v0.2.9＝2Q FY27 10-Q 2,679；v0.2.8 以前用 stockanalysis 2,721（Gemini G-A01 第 16 批 A01-dell-02）", "Sens 測不計；融資應收款未另計（債務已含 DFS 借款，偏保守）"),
+    inv=(2.703, "Verified", Q3BS + "：合併資產負債表 Long-term investments 2,703（US$M；帳面計入）。v0.2.9＝2Q FY27 10-Q 2,679；v0.2.8 以前用 stockanalysis 2,721（Gemini G-A01 第 16 批 A01-dell-02）", "Sens 測不計；融資應收款 209.4 億未計入資產（v0.4 起債務也不含替它借的部分）"),
     mi=(0.0, "Verified", Q3BS + "：合併資產負債表未列非控制權益（股東權益合計 −456）", NO2),
     stub=dict(bs_date="2026-10-30", val_date="2026-12-31", bs_src=Q3BS + "（v0.3.0 起；v0.2.9 以前為 2Q FY27 2026-07-31）",
               div=(0, "Verified", Q3BS + "：NOTE 股利表最後一筆每股 0.63 美元於 2026-10-30 發放（已在資產負債表日付出、含在 3Q 現金流量表股利 398 百萬）；2026-10-30～12-31 之間無已宣告未付股利",
                    "下一筆（約 2027-01 底發放）在評價日後，不扣；11-24 新增回購授權 250 億美元無已宣告金額，不扣。v0.2.9 以前＝0.63 × sh_v（10-30 發放那筆，當時落在 07-31～12-31）")),
     dps=("=4*0.63", "Assumed", "評價日 2026-12-31 到目標時點 2027-12-31 之間四次季度股息，每次 0.63 美元（年化 2.52，stockanalysis 統計頁 2026-10-30；最近除息日 2026-10-20）；假設金額不變",
          "FY2026 每股股利 2.10（stockanalysis 損益表）；Dell 通常於 2 月宣布調升，不調升為保守"),
-    sh=(0.643, "Verified", Q3BS + "：合併損益表 Weighted-average shares outstanding — Diluted 643 百萬股（三個月；與資產負債表日同期；規格 3a 稀釋明細未取得時用最近一季稀釋加權股數）。v0.2.9＝2Q FY27 652；v0.2.8 以前＝h2_sh（Gemini G-A01 第 16 批 A01-dell-01）",
-        "封面流通股 623.53 百萬股（2026-12-01；3Q 回購後）；用流通股時評價股數低 3%、每股價值約高 3%（偏樂觀，不採）"),
-    fc_da=("=2.739/113.538", "=(2.887/88.425+2.798/95.567+2.739/113.538)/3", "=2.887/88.425", "Derived",
-           SA_CF + "：折舊攤銷 2,887／2,798／2,739 ÷ 營收 88,425／95,567／113,538（" + SA_IS + "）近三年平均；含無形資產攤銷（EBIT 用 GAAP，攤銷先扣再加回）", "低＝FY2026、高＝FY2024"),
-    fc_cx=("=2.633/113.538", "=(2.756/88.425+2.652/95.567+2.633/113.538)/3", "=2.756/88.425", "Derived",
-           SA_CF + "：資本支出 2,756／2,652／2,633 ÷ 同年營收，近三年平均", "Sens 用 fc_cx_d ±1pt"),
-    fc_cx_ss=("=MAX(fc_cx,fc_da_ss*(1+g_tv))", "Derived", "長期穩態：資本支出 ≥ 折舊 ×（1＋g）（規格一致性檢查；近三年資本支出略低於折舊）", "—"),
-    fc_wc=(-0.30, "=((9.343+3.622-19.226)/88.425+(10.298+6.716-20.832)/95.567+(17.585+10.437-33.63)/113.538)/3", 0.05, "Derived",
-           SA_BY + "：營運資金＝應收＋存貨 − 應付（不含合約負債：Dell 的遞延收入主要是服務合約，AI 伺服器增量不帶來同比例預收）；FY2024 9,343＋3,622 − 19,226、FY2025 10,298＋6,716 − 20,832、FY2026 17,585＋10,437 − 33,630，各 ÷ 同年營收後平均（−7.1%、−4.0%、−4.9%；負值＝營收成長釋出現金）",
-           "含流動與長期遞延收入時約 −33%（Sens 低 −30%）；Sens 高 +5%（AI 伺服器以應收與存貨為主，Assumed）"),
+    sh=("=0.631+0.008", "Derived", Q3BS + "：資產負債表日流通股 631 百萬股（合併資產負債表）＋3Q 稀釋加股 8 百萬股（每股盈餘附註）；與淨現金同一天。XBRL CommonStockSharesOutstanding 631,000,000、IncrementalCommonSharesAttributableToShareBasedPaymentArrangements 8,000,000",
+        "v0.3.0＝0.643（3Q 加權平均，早於季末，但淨現金已扣掉整季買回的現金，兩邊不同步）。封面 12-01 流通股 623.5 百萬股：之後買回的現金沒有從 10-30 淨現金扣，不採（低值 0.6235＋0.008＝0.632）"),
+    fc_da=("=2.288/145.750*0.9", "=2.288/145.750", "=2.739/113.538", "Derived",
+           Q3BS + "：FY2027 前三季折舊攤銷 2,288 ÷ 營收 145,750＝1.57%；含無形資產攤銷（EBIT 用 GAAP，攤銷先扣再加回）", "v0.3.0 用三年平均 2.87%（FY2024–FY2026；" + SA_CF + "）；營收一年增加約八成、折舊沒有等比增加，舊比例會多加回現金。高＝FY2026 2.41%、低＝基準 × 0.9（Assumed）"),
+    fc_cx=("=2.633/113.538*0.8", "=3.187/145.750", "=2.633/113.538*1.2", "Derived",
+           Q3BS + "：FY2027 前三季資本支出與資本化軟體 3,187 ÷ 營收 145,750＝2.19%", "v0.3.0 用三年平均 2.74%。Sens 用 fc_cx_d ±1pt"),
+    fc_cx_ss=("=MAX(fc_cx,fc_da_ss*(1+g_tv))", "Derived", "長期穩態：資本支出 ≥ 折舊 ×（1＋g）（規格一致性檢查）", "折舊比例沿用近期（共用預設），不假設折舊追上資本支出；若追上，目標價約高 1%"),
+    fc_wc=("=((9.343+3.622-19.226)/88.425+(10.298+6.716-20.832)/95.567+(17.585+10.437-33.63)/113.538)/3", "=(28.948+29.444-57.799)/202.0", 0.05, "Derived",
+           Q3BS + "：應收帳款 28,948＋存貨 29,444 − 應付帳款 57,799＝593 百萬美元，÷ FY2027 營收指引 202,000＝+0.3%（不含合約負債）；" "SEC XBRL companyfacts（https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json；accession 0001571996-26-000054，2026-12-08 申報）",
+           "v0.3.0 用 FY2024–FY2026 年底平均 −5.3%（低值；等於假設營收成長會釋出現金）。今年前三季應收＋存貨 − 應付由 −5,608 變 +593，實際多占用 62 億美元；高值 +5%（AI 伺服器以應收與存貨為主，Assumed）"),
 ))
 _FD[0] = ("sec", "I2. 折現率與無槓桿自由現金流（標準版 DCF；tools/fcff_dcf.py；評價日 2026-12-31；黃底＝Andy 可改）")
-inp("gaap_k", "GAAP 營業利益 ÷ non-GAAP 分部營業利益（FY2026；EBIT 換成 GAAP 口徑，股權報酬視為費用）", "x", None, "=8.718/a26_oi", None, "Derived", SA_IS + "：FY2026 GAAP 營業利益 8,718 ÷ 本模型 FY2026 分部營業利益（Q 頁）", "差額為股權報酬（FY2026 723）、無形資產攤銷與其他；各年沿用 FY2026 比例")
+inp("gaap_k", "GAAP 營業利益 ÷ non-GAAP 分部營業利益（9M FY2027；EBIT 換成 GAAP 口徑，股權報酬視為費用）", "x", 0.82, "=16.483/17.970", 0.951, "Derived", Q3Q + "：9M FY27 GAAP 營業利益 16,483 ÷ 分部營業利益 17,970（ISG 14,954＋CSG 3,016；8-K " + K3 + "）", "x")
 rows += _FD
 inp("beta_u", "產業無槓桿 β（採用）：自算 US 伺服器／EMS 同業中位數 Blume 調整（0.67 × 中位數＋0.33）", "x", None, 1.322, None, "Analogy",
     "自算產業 β：US 伺服器／EMS 同業 8 家（DELL SMCI HPE HPQ NTAP CLS FLEX JBL）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）1.48 → Blume 調整 1.322",
@@ -236,6 +236,8 @@ r = 4; INROW = {}
 _OVR = dict(kv.split("=") for kv in os.environ.get("DELL_OVR", "").split(";") if kv)   # v0.2.6：敏感度快照（dell/sens_dell.py）以環境變數 DELL_OVR 把 In 輸入改為敏感度低／高值；mf＝引擎 AI 部署係數；正式建置不設
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
 rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+rows += [("px_date", "股價日（同業比較法的時點由本列推算；每週換價自動更新）", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同 px", "目標時點＝股價日＋12 個月"),
+         ("ntm_x", "目標時點距 FY2027 年底（2027-01-31）的年數", "年", None, "=(px_date+365-DATE(2027,1,31))/365", None, "Derived", "＝(股價日＋365 − 2027-01-31) ÷ 365", "目標時點起算未來 12 個月的 EPS＝（1 − 小數部分）× 該會計年度＋小數部分 × 下一會計年度")]
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue
@@ -397,7 +399,7 @@ PL = wb.create_sheet("PL")
 PL["A1"] = "PL — Dell 損益（十億美元；EPS 美元；non-GAAP）。FY2026A 實績、FY2027 錨點（公司指引＋9M FY27 實績＋4Q 假設；v0.2.9 以前為 1H 實績＋2H 假設；三情境相同），FY2028 起為模型。FY(t)≈CY(t−1)。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2027–FY2028 三情境相同（顆數係數從 CY2028＝FY2029 開始）"
 PB = {}; r0 = 60
 _CNT_B = f"CY2028 顆數 ×{TS['um28_B'][0]:.3f}、CY2029 ×{TS['um29_B'][0]:.3f}（In 頁 um28_B／um29_B，讀 tsmc 成品＝Siliconomics 基準係數）"   # 2026-12-19 文字更正：原寫死「×0.8／0.85」（v0.2.9 報告列為未處理），改讀實際係數
-_CNT_C = (f"CY2028–29 顆數 ×{TS['um28_C'][0]:g}" if TS['um28_C'][0] == TS['um29_C'][0] else f"CY2028 顆數 ×{TS['um28_C'][0]:g}、CY2029 ×{TS['um29_C'][0]:g}")
+_CNT_C = (f"CY2028–29 顆數 ×{TS['um28_C'][0]:g}" if TS['um28_C'][0] == TS['um29_C'][0] else f"CY2028 顆數 ×{TS['um28_C'][0]:.3g}、CY2029 ×{TS['um29_C'][0]:.3g}")
 SCN_T = {"A": "情境 A（順利）：顆數係數 1.0", "B": "情境 B（平平）：" + _CNT_B + "；份額 ×0.95、AI 營益率 −1pt", "C": "情境 C（不如預期）：" + _CNT_C + "；份額 ×0.85、AI 營益率 −2.5pt"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
@@ -483,7 +485,7 @@ for k, y, lab in ((3, 2027, "現價 ÷ FY2026 EPS（實績）"), (4, 2027, "現�
     yy = 2026 if k == 3 else y
     for j, s in enumerate(SC):
         c = "BCD"[j]; V[f"{c}{O + k}"] = f"=px/PL!{FC[yy]}{SUMR[(s, 'eps')]}"; V[f"{c}{O + k}"].number_format = "0.0"
-V.cell(O + 7, 1, "未來 12 月 EPS（模型 B）≈ 3/12 × FY2027＋9/12 × FY2028（2026-11～2027-10）"); V[f"B{O + 7}"] = f"=3/12*PL!D{SUMR[('B', 'eps')]}+9/12*PL!E{SUMR[('B', 'eps')]}"; V[f"B{O + 7}"].number_format = "0.00"
+V.cell(O + 7, 1, "未來 12 月 EPS（模型 B）：股價日起算，依天數在兩個會計年度間加權"); V[f"B{O + 7}"] = f"=(1-ntm_x+INT(ntm_x))*INDEX(PL!D{SUMR[('B', 'eps')]}:H{SUMR[('B', 'eps')]},INT(ntm_x)+1)+(ntm_x-INT(ntm_x))*INDEX(PL!D{SUMR[('B', 'eps')]}:H{SUMR[('B', 'eps')]},INT(ntm_x)+2)"; V[f"B{O + 7}"].number_format = "0.00"
 V.cell(O + 8, 1, "  現價 ÷ 未來 12 月 EPS（模型 B）"); V[f"B{O + 8}"] = f"=px/B{O + 7}"; V[f"B{O + 8}"].number_format = "0.0"
 V.cell(O + 9, 1, "近 12 月 P/E（GAAP，stockanalysis）"); V[f"B{O + 9}"] = "=pe_ttm"; V[f"B{O + 9}"].number_format = "0.0"
 V.cell(O + 10, 1, "前瞻 P/E（stockanalysis，10-23）"); V[f"B{O + 10}"] = "=fpe"; V[f"B{O + 10}"].number_format = "0.0"
@@ -572,7 +574,7 @@ def tset(r, key, label, fs, fmt, note=""):
 DCFW = wb.create_sheet("DCF")
 DCFW["A1"] = "DCF — 標準版（v0.2）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（期中慣例；FY2027 只計 2027-01 一個月）；終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py"
 DCFW["A2"] = ("EBIT（GAAP 口徑）＝本模型 non-GAAP 分部營業利益 × gaap_k（FY2026 GAAP ÷ non-GAAP，股權報酬與攤銷視為費用）；FY2027–FY2030 取 PL 推導區塊，FY2031–FY2032（收斂期只有淨利）由淨利 ÷ nio_f 還原後再 × gaap_k。"
-              "NOPAT＝EBIT ×（1 − tax_w，近三年 GAAP 有效稅率）。折舊、資本支出、營運資金：近三年（FY2024–FY2026）實績占營收比例（In 頁 I2 節）。")
+              "NOPAT＝EBIT ×（1 − tax_w，FY2027 前三季 GAAP 有效稅率）。折舊、資本支出：FY2027 前三季實績占營收比例；營運資金：2026-10-30 實績（In 頁 I2 節）。")
 FY_X = list(range(2027, 2033))
 _ebit = lambda s_, y: f"=PL!{FC[y]}{PB[s_]['oi']}*gaap_k" if y <= 2030 else f"=PL!{FC[y]}{PB[s_]['ni']}/nio_f*gaap_k"
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s] }）", rev={y: f"PL!{FC[y]}{PB[s]['rev']}" for y in FY_X}, rev0=f"PL!{FC[2026]}{PB[s]['rev']}",
@@ -593,18 +595,18 @@ _E = lambda s_, y: f"PL!{FC[y]}{SUMR[(s_, 'eps')]}"
 V.cell(26, 1, "0.2 Comparable（市場主流同業前瞻 P/E）").font = BOLD
 hdr(V, 27, ["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "日期", "來源", "標記"])
 # v0.2.4（第三輪修正）：同業前瞻 P/E 換算到 2026-11-04 收盤＝原 P/E × 11-04 收盤 ÷ 原報價日收盤（共識 EPS 不變）
-PEERS = [('Hewlett Packard Enterprise', 'HPE', '=12.19*50.09/56.69*48.29/50.09*40.91/48.29', '2026-11-20', 'stockanalysis.com forward PE 12.19（2026-10-23，收盤 56.69）× 2026-11-04 收盤 50.09 ÷ 56.69 × 2026-11-13 收盤 48.29 × 2026-11-20 收盤 40.91 ÷ 2026-11-13 收盤 48.29（v0.2.7 為 2026-11-13 收盤倍數；v0.2.6 為 2026-11-05 收盤 44.16）÷ 2026-11-04 收盤 50.09（工作單 px1120；Yahoo Finance 日線收盤 2026-11-20，closes_20261109_20261120.csv；共識 EPS 不變）'),
-         ('Super Micro Computer（美超微）', 'SMCI', '=7.06*29.6/32.94*26.87/29.6*21.65/26.87', '2026-11-20', 'stockanalysis.com forward PE 7.06（2026-10-23，收盤 32.94）× 2026-11-04 收盤 29.6 ÷ 32.94 × 2026-11-13 收盤 26.87 × 2026-11-20 收盤 21.65 ÷ 2026-11-13 收盤 26.87（v0.2.7 為 2026-11-13 收盤倍數；v0.2.6 為 2026-11-05 收盤 27.08）÷ 2026-11-04 收盤 29.6（工作單 px1120；Yahoo Finance 日線收盤 2026-11-20，closes_20261109_20261120.csv；共識 EPS 不變）'),
-         ('Lenovo（聯想）', '0992.HK', '=9.6*20.84/25.94*17.62/20.84*16.35/17.62', '2026-11-20', 'stockanalysis.com forward PE 9.6（2026-10-20，收盤 25.94）× 2026-11-04 收盤 20.84 ÷ 25.94 × 2026-11-13 收盤 17.62 × 2026-11-20 收盤 16.35 ÷ 2026-11-13 收盤 17.62（v0.2.7 為 2026-11-13 收盤倍數；v0.2.6 為 2026-11-05 收盤 19.41）÷ 2026-11-04 收盤 20.84（工作單 px1120；Yahoo Finance 日線收盤 2026-11-20，closes_20261109_20261120.csv；共識 EPS 不變）'),
-         ('HP Inc.', 'HPQ', '=11.26*29.93/33.64*29.36/29.93*27.96/29.36', '2026-11-20', 'stockanalysis.com forward PE 11.26（2026-10-23，收盤 33.64）× 2026-11-04 收盤 29.93 ÷ 33.64 × 2026-11-13 收盤 29.36 × 2026-11-20 收盤 27.96 ÷ 2026-11-13 收盤 29.36（v0.2.7 為 2026-11-13 收盤倍數；v0.2.6 為 2026-11-05 收盤 29.44）÷ 2026-11-04 收盤 29.93（工作單 px1120；Yahoo Finance 日線收盤 2026-11-20，closes_20261109_20261120.csv；共識 EPS 不變）'),
-         ('NetApp', 'NTAP', '=21.69*187.67/215.48*181.37/187.67*157.65/181.37', '2026-11-20', 'stockanalysis.com forward PE 21.69（2026-10-23，收盤 215.48）× 2026-11-04 收盤 187.67 ÷ 215.48 × 2026-11-13 收盤 181.37 × 2026-11-20 收盤 157.65 ÷ 2026-11-13 收盤 181.37（v0.2.7 為 2026-11-13 收盤倍數；v0.2.6 為 2026-11-05 收盤 169.38）÷ 2026-11-04 收盤 187.67（工作單 px1120；Yahoo Finance 日線收盤 2026-11-20，closes_20261109_20261120.csv；共識 EPS 不變）')]
+PEERS = [('Hewlett Packard Enterprise', 'HPE', '=40.91/5.3475', '2026-11-20', '收盤 ÷ 未來 12 個月 non-GAAP EPS 5.348 美元＝FY2027（2027-10-31 止）共識 5.24 × 312/365＋FY2028 5.98 × 53/365（stockanalysis 2026-12-10，4Q FY26 財報後；https://stockanalysis.com/stocks/hpe/forecast/；公司 FY2027 指引 5.05–5.35）；v0.3.0 用 2026-10-23 頁面 EPS 4.65'),
+         ('Super Micro Computer（美超微）', 'SMCI', '=21.65/6.7273', '2026-11-20', '收盤 ÷ 未來 12 個月 non-GAAP EPS 6.727 美元＝FY2027（2027-06-30 止）共識 6.52 × 6.21/12＋FY2028 6.95 × 5.79/12（stockanalysis 2026-12-11，1Q FY27 財報後；https://stockanalysis.com/stocks/smci/forecast/）'),
+         ('Lenovo（聯想）', '0992.HK', '=16.35/2.8928', '2026-11-20', '收盤 ÷ 未來 12 個月 EPS 2.893 港元＝FY2027（2027-03-31 止）0.34 美元 × 26.85%＋FY2028 0.38 美元 × 73.15%，× 7.834（stockanalysis 2026-12-01，上半年財報後；https://stockanalysis.com/quote/hkg/0992/forecast/）；共識本年度年增 128% 偏高，倍數可能低估，但它不是中位數'),
+         ('HP Inc.', 'HPQ', '=27.96/3.3385', '2026-11-20', '收盤 ÷ 未來 12 個月 non-GAAP EPS 3.339 美元＝FY2027（2027-10-31 止）公司指引 3.15–3.45 中值 3.30 × 10.26/12＋FY2028 3.565 × 1.74/12（FY2028 由 GAAP 共識加調整差額推得，Derived；4Q FY26 財報 2026-11-24 後；https://finviz.com/news/427100/hp-inc-reports-fiscal-2026-full-year-and-fourth-quarter-results-announces-dividend-increase）'),
+         ('NetApp', 'NTAP', '=157.65/12.1396', '2026-11-20', '收盤 ÷ 未來 12 個月 non-GAAP EPS 12.140 美元＝FY2027（2027-04-30 止）公司展望中點 11.25 × 4.21/12＋FY2028 12.62 × 7.79/12（FY2028 由 GAAP 共識加調整差額推得，Derived；2Q FY27 財報 2026-12-01 後；https://www.marketscreener.com/quote/stock/NETAPP-INC-4889/finances/）')]
 for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
     V.cell(i, 1, nm); V.cell(i, 2, tk); c = V.cell(i, 3, pe); c.font = BLUE; c.number_format = "0.0"
     V.cell(i, 4, dt); V.cell(i, 5, src); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "伺服器、儲存與 PC 品牌同業：HPE、Supermicro、Lenovo、HP Inc.、NetApp（不含 A 股）")
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(3/12*{_E(s_, 2028)}+9/12*{_E(s_, 2029)})" for s_ in SC), None, None], "0.00",
-     "約 2027-10 時的未來 12 月（2027-11～2028-10）EPS ≈ 3／12 × FY2028＋9／12 × FY2029（會計年度 1 月底結束，依月份調整）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*((1-ntm_x+INT(ntm_x))*INDEX({_E(s_, 2028)}:{_E(s_, 2032).split('!')[1]},INT(ntm_x)+1)+(ntm_x-INT(ntm_x))*INDEX({_E(s_, 2028)}:{_E(s_, 2032).split('!')[1]},INT(ntm_x)+2))" for s_ in SC), None, None], "0.00",
+     '="目標時點（股價日＋12 個月＝"&TEXT(px_date+365,"yyyy-mm-dd")&"）起算未來 12 個月的 EPS；會計年度 1 月底結束，依天數在兩個會計年度間加權（後一年度占 "&TEXT(ntm_x-INT(ntm_x),"0%")&"）"')
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "對照", "對照", "說明"])
@@ -613,7 +615,7 @@ tset(40, "comp2", "Comparable 目標價（市場主流同業法）", ["=B35", No
 tset(41, "cons", "市場共識目標價", ["=cons_tp", None, None], "0.00", '="stockanalysis：29 位分析師平均 "&TEXT(cons_tp,"0.00")&"（中位數 500、最高 "&TEXT(cons_tp_hi,"0")&"、最低 "&TEXT(cons_tp_lo,"0")&"），2026-12-01 更新（3Q FY27 財報後；v0.2.9 以前為 10-21 的平均 593）"')
 tset(42, "upw", "上檔空間：加權目標價", ["=B39/px-1", None, None], "0.0%", "現價＝In 頁 px（2026-11-20 收盤）")
 tset(43, "upc", "上檔空間：Comparable 目標價", ["=B40/px-1", None, None], "0.0%")
-tset(44, "geps", "與市場共識目標價的差距：EPS 因素", ["=B34/C44-1", "=cons_feps", None], "0.0%", "B＝本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；C＝共識前瞻 EPS（12-04 股價 355.17 ÷ 前瞻 P/E 10.51）；兩者期間差約一年")
+tset(44, "geps", "與市場共識目標價的差距：EPS 因素", ["=B34/C44-1", "=cons_feps", None], "0.0%", "B＝本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；C＝共識未來 12 個月 EPS（2026-12-05 共識）；兩者期間差約一年")
 V["C44"].number_format = "0.00"
 tset(45, "gmul", "與市場共識目標價的差距：倍數因素", ["=C45/D45-1", "=cons_tp/cons_feps", "=B33"], "0.0%")
 V["C45"].number_format = "0.0"; V["D45"].number_format = "0.0"
@@ -629,9 +631,9 @@ tset(49, "rec", "投資建議", ['=IF(B42>0.5,"強力買進",IF(B42>0.25,"買進
 V.cell(50, 1, "目標價方法")
 V["B50"] = ("DCF（v0.2 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（EBIT 換成 GAAP 口徑，股權報酬視為費用），以 WACC 折現到 2026 年底（期中慣例；FY2027 只計 2027-01 一個月），終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 美國 10 年期公債殖利率)、RONIC＝WACC；"
             "EV 加淨現金與投資（淨負債）÷ 股數，以股權成本推到 12 個月後並扣除期間股利（DCF 頁、tools/fcff_dcf.py）。β 為自算產業 β（美國伺服器／EMS 同業 8 家無槓桿 β 中位數，Blume 調整）依 Dell D/E 重新加槓桿。"
-            "Comparable：HPE、Supermicro、Lenovo、HP Inc.、NetApp 前瞻 P/E 中位數（不含 A 股）× 2027-11～2028-10 的 EPS（3/12 × FY2028＋9/12 × FY2029）。"
+            "Comparable：HPE、Supermicro、Lenovo、HP Inc.、NetApp 前瞻 P/E 中位數（不含 A 股）× 目標時點（股價日＋12 個月）起算未來 12 個月的 EPS（FY2028、FY2029 依天數加權）。"
             "偏誤：non-GAAP EPS 排除攤銷與股票薪酬（偏高）；同業多為成長較低的 PC／伺服器公司，未給 Dell 的 AI 份額溢價（Comparable 偏低）；淨負債高、股東權益為負（v0.2 起以市值 D/E 重新加槓桿 β 反映）。"
-            "情境對應：A＝順利（原始顆數）、B＝平平（顆數 × In 頁 um28_B／um29_B＝" + f"{TS['um28_B'][0]:.3f}／{TS['um29_B'][0]:.3f}" + "，讀 tsmc 成品＝Siliconomics 基準係數）、C＝不如預期（顆數 ×" + f"{TS['um28_C'][0]:g}" + "）")   # Gemini G-A01 第 16 批 A01-dell-03／A01-smci-03：原寫死「×0.8／0.85」，改讀實際情境 B 係數（tsmc 成品 In 頁，與本模型 In 頁 um28_B、um29_B 同值）
+            "情境對應：A＝順利（原始顆數）、B＝平平（顆數 × In 頁 um28_B／um29_B＝" + f"{TS['um28_B'][0]:.3f}／{TS['um29_B'][0]:.3f}" + "，讀 tsmc 成品＝Siliconomics 基準係數）、C＝不如預期（顆數 ×" + f"{TS['um28_C'][0]:.3g}／{TS['um29_C'][0]:.3g}" + "）")   # Gemini G-A01 第 16 批 A01-dell-03／A01-smci-03：原寫死「×0.8／0.85」，改讀實際情境 B 係數（tsmc 成品 In 頁，與本模型 In 頁 um28_B、um29_B 同值）
 for r_ in (T["dcftp"], 35, 39):
     V[f"B{r_}"].fill = KEY
 V.column_dimensions["A"].width = 58
@@ -754,9 +756,9 @@ OBS = ["目標價 US$367（DCF 412、Comparable 321 各半），比現價 456.44
        "FY2028 EPS 30.20（三情境相同）比共識 29.93 高 0.9%，前提是 AI 伺服器營收由 FY2027 指引 740 億美元升到 1,221 億美元（+65%；份額相對值 0.90 為 Assumed），2Q FY27 在手訂單 950 億美元可支撐約八成。追蹤 3Q FY27 財報（約 2026-11 下旬）的 AI 訂單、在手訂單與出貨。",
        "AI 伺服器營益率是最大的不確定：公司不揭露，本模型以非 AI ISG 營益率 16% 拆分得 FY2027 約 11.1%（FY2026 約 5.4%）；拆分改用 19% 時 FY2028 EPS −11%，AI 營益率 −3pt 時 −10%。3Q FY27 的 ISG 營益率（2Q 為 15.0%）是第一個檢驗點。"]   # 重點觀察（與 README.md 相同文字）
 lines = [("Dell Technologies（DELL US）收支與估值模型 v0.1（AI 半導體 Project：AI 伺服器品牌，樣板＝wiwynn/）　2026-10-25", True),
- ("版本：v0.3.0（現行；v0.1 初版 2026-10-25，各版變更見下方版本紀錄與 dell/README.md）。Dell 是企業與 neocloud 的 AI 伺服器品牌（ISG：AI 伺服器、傳統伺服器與網通、儲存）兼 PC 大廠（CSG）。AI 伺服器以加速器顆數 × 每顆系統價值 × Dell 份額推；傳統伺服器、儲存、PC 另列，不隨 AI 情境。", False),
+ ("版本：v0.4.0（現行；v0.1 初版 2026-10-25，各版變更見下方版本紀錄與 dell/README.md）。Dell 是企業與 neocloud 的 AI 伺服器品牌（ISG：AI 伺服器、傳統伺服器與網通、儲存）兼 PC 大廠（CSG）。AI 伺服器以加速器顆數 × 每顆系統價值 × Dell 份額推；傳統伺服器、儲存、PC 另列，不隨 AI 情境。", False),
  ("模型命題：Dell 的 AI 伺服器營收＝商用 GPU 顆數（NVIDIA、AMD；tsmc 成品，同字母情境係數）× 每顆系統價值（橋接表機架價 ÷ 72）× Dell 有效份額（FY2027 以公司 AI 營收指引 780 億美元校準；v0.3.0 由 740 億改）× 份額相對值；營業利益＝AI 營益率（FY2027 殘差校準）× AI 營收＋非 AI ISG 與 CSG 營益率 × 營收。", False),
- ("核心問題（v0.3.0 依 3Q FY27 財報改寫）：FY2027 non-GAAP EPS 指引已上修到 29.68 美元（年初指引的兩倍多）；3Q 季末 AI 在手訂單 1,323 億美元能否在 FY2028 轉成 AI 營收再成長、同時守住約 13% 的 AI 營益率（公司不揭露，本模型拆分推得）？現價約 10.5 倍前瞻 P/E，與 OEM 同業中位數約 10 倍相當，隱含什麼路徑？", False),
+ ("核心問題（v0.3.0 依 3Q FY27 財報改寫）：FY2027 non-GAAP EPS 指引已上修到 29.68 美元（年初指引的兩倍多）；3Q 季末 AI 在手訂單 1,323 億美元能否在 FY2028 轉成 AI 營收再成長、同時守住約 13% 的 AI 營益率（公司不揭露，本模型拆分推得）？現價約 10.4 倍前瞻 P/E（2026-12-23 收盤），略高於 OEM 同業中位數約 9.3 倍，隱含什麼路徑？", False),
  ("重點觀察 1：" + OBS[0], False), ("重點觀察 2：" + OBS[1], False), ("重點觀察 3：" + OBS[2], False),
  ("會計年度：FY(t)＝t−1 年 2 月～t 年 1 月底，FY(t) 直接取 CY(t−1)（FY2027≈CY2026、FY2030≈CY2029）。金額：十億美元。口徑：non-GAAP（公司指引、共識、同業倍數一致）；GAAP EPS 只在 Q 頁對照。", False), ("", False),
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
@@ -977,7 +979,11 @@ VER_NOTE_Q3 = ('滾入 3Q FY27 財報（8-K 11 月 24 日、10-Q 12 月 8 日）
                '(3) 4Q 假設改相對 3Q（st_q4、csg_q4、isg_q4m、csg_q4m、q4_sh，取代 2H 的 st_h2 等）；(4) 資產負債表改 10-30（現金 135.53、長期投資 27.03、債務 376.97、租賃 8.23 億美元，評價股數 6.43 億，stub 期股利 0）；'
                '(5) 共識改 3Q 財報後（目標價平均 476.16、FY27／FY28 EPS 29.86／34.78、前瞻 P/E 10.51）；(6) Coord 頁 C0 實績加 3Q（9 個月累計）')
 print(_vn.apply(wb, prev='v0.2.9', ver='v0.3.0', built="2026-12-19", note=VER_NOTE_Q3, short='滾入 3Q FY27 財報與上修後全年指引'))
-FD.sync_nc_check(wb, note="3Q FY27 資產負債表（10-Q，2026-10-30；US$B）：現金 13.553＋長期投資 2.703 − 債務（短期 6.492＋長期 31.205）− 營業租賃 0.823（流動 0.257＋非流動 0.566）− 非控制權益 0；核對式由 In 頁 cash_v、inv_v、debt_v、lease_v、mi_v 的來源式產生（tools/fcff_dcf.py sync_nc_check）")
+VER_NOTE_04 = ('改用公司自己的 3Q FY27 數字（2026-12-25）——(1) GAAP 折算比 0.877 → 0.917（9M FY27 實績 164.83 ÷ 179.70 億）；(2) 現金流折現稅率 15.04% → 18.07%（前三季實績；不利）；(3) 折舊占營收 2.87% → 1.57%、資本支出 2.74% → 2.19%（前三季實績；合計不利）；'
+               '(4) 債務扣掉替客戶融資業務借的錢（融資應收款 209.4 億 × 7／8＝183.2 億）：376.97 → 193.7 億；(5) 評價股數 6.43 → 6.39 億股（10-30 流通股＋稀釋）；(6) 營運資金占營收 −5.3% → +0.3%（10-30 實績；不利）；(7) FY2028 份額相對值 0.90 → 1.00；'
+               '(8) 五家同業前瞻 EPS 全部改用財報後的未來 12 個月值，同業中位數 10.7 → 9.3 倍（不利）；(9) 同業法 EPS 改為目標時點（股價日＋12 個月）起算未來 12 個月，由股價日自動推算；(10) 保守情境 2029 年顆數係數 0.60 → 0.512（上游，不利）；(11) 展示用營業費用率改用 3Q FY27 實績約 7.0%（不影響目標價）。評等落在中立與放空的分界線上')
+print(_vn.apply(wb, prev='v0.3.0', ver='v0.4.0', built="2026-12-25", note=VER_NOTE_04, short='稅率、折舊、資本支出、GAAP 折算比、債務、股數、營運資金與同業 EPS 改用財報後數字'))
+FD.sync_nc_check(wb, note="3Q FY27 資產負債表（10-Q，2026-10-30；US$B）：現金 13.553＋長期投資 2.703 − 債務（短期 6.492＋長期 31.205 − 融資業務債務 18.323（融資應收款 20.940 × 7/8））− 營業租賃 0.823（流動 0.257＋非流動 0.566）− 非控制權益 0；核對式由 In 頁 cash_v、inv_v、debt_v、lease_v、mi_v 的來源式產生（tools/fcff_dcf.py sync_nc_check）")
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "dell")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

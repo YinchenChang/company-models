@@ -13,12 +13,6 @@
   },
   {
    "sheet": "In",
-   "cell": "B101",
-   "kind": "date",
-   "anchor": "2026-11-20"
-  },
-  {
-   "sheet": "In",
    "cell": "B98",
    "kind": "date",
    "anchor": "2026-11-20",
@@ -26,26 +20,10 @@
   },
   {
    "sheet": "In",
-   "cell": "I100",
-   "kind": "note",
-   "symbol": "300476.SZ",
-   "anchor": 108.220001,
-   "anchor_close": 108.220001
-  },
-  {
-   "sheet": "In",
    "cell": "I98",
    "kind": "note",
    "symbol": "300476.SZ",
    "anchor": 108.220001,
-   "anchor_close": 108.220001
-  },
-  {
-   "sheet": "In",
-   "cell": "E100",
-   "kind": "scale",
-   "symbol": "300476.SZ",
-   "anchor": 8.75,
    "anchor_close": 108.220001
   },
   {
@@ -133,7 +111,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "002463.SZ",
-   "anchor": 15.51,
+   "anchor": 12.760752,
    "anchor_close": 80.32
   },
   {
@@ -141,7 +119,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "002916.SZ",
-   "anchor": 21.96,
+   "anchor": 15.501473,
    "anchor_close": 210.0
   },
   {
@@ -149,7 +127,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "688183.SS",
-   "anchor": 19.97,
+   "anchor": 14.272032,
    "anchor_close": 71.529999
   },
   {
@@ -157,8 +135,15 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "002938.SZ",
-   "anchor": 15.3,
+   "anchor": 12.788484,
    "anchor_close": 43.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E156",
+   "kind": "datefn",
+   "symbol": "300476.SZ",
+   "anchor": "2026-11-20"
   }
  ]
 }

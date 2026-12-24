@@ -1,4 +1,4 @@
-# Celestica（CLS）個股模型 v0.1：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
+# Celestica（CLS）個股模型 v0.2：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
 # 金額：十億美元（US$B）；每股：美元；股數：十億股。曆年制（FY2027＝2027 日曆年）。
 # 輸入：data/inputs/in.csv（一個輸入一列）；歷史：data/facts_celestica.csv。本檔不含任何價格、規格、效率或比例參數。
 # 用法：from model_celestica import Model；m = Model()；m.run(overrides) 回傳全部推導量（X 物件，.v 為數值）。
@@ -74,7 +74,7 @@ def RATING(up, gate):
 # 每週換價（同 amphenol/model_amphenol.py）：現價與同業前瞻 P/E 隨 markets/prices/closes_latest.csv 的最新收盤換算。
 # in.csv 的值是建置當日（px 列的 date）的收盤口徑；最新收盤日不晚於該日時不動任何值。
 # 換算法同 tools/weekly_px：現價＝最新收盤；前瞻 P/E＝原值 × 最新收盤 ÷ 建置日收盤（共識 EPS 不變）。
-PX_SYM = {"px": "CLS", "pe_own": "CLS", "pe_flex": "FLEX", "pe_jbl": "JBL", "pe_hh": "2317.TW", "pe_qci": "2382.TW", "pe_wiw": "6669.TW"}
+PX_SYM = {"px": "CLS", "pe_own": "CLS", "pe_flex": "FLEX", "pe_jbl": "JBL", "pe_hh": "2317.TW", "pe_qci": "2382.TW", "pe_wiw": "6669.TW", "pe_acc": "2345.TW"}
 ROOT = os.path.dirname(HERE)
 PX_REF = os.path.join("markets", "prices", "closes_frozen_20261219.csv")   # 建置日（2026-12-18）收盤：六個代號都在這一檔
 
@@ -103,9 +103,55 @@ def _weekly_px(rows):
     return rows
 
 
+def _upstream(rows):
+    """上游值一律讀現行 Siliconomics 快照、記憶體市場（情境顆數係數）與網通模型成品；in.csv 的同名列只作紀錄，上游更新時以上游為準並改寫出處版本。"""
+    import glob, re, sys
+    import openpyxl
+    for q in ("siliconomics", os.path.join("markets", "memory")):
+        sys.path.insert(0, os.path.join(ROOT, q))
+    import reader as SIL
+    import market as MEM
+    nw = max(glob.glob(os.path.join(ROOT, "markets", "network", "dist", "*AI網通市場模型_v*.xlsx")))
+    M = openpyxl.load_workbook(nw, data_only=True)["Mkt"]
+    U = {"it_tpu": SIL.NAMES["SIF_it_TPU"], "it_asic": SIL.NAMES["SIF_it_ASIC"]}
+    for i, y in enumerate(range(2026, 2030)):
+        U[f"aic_{y}"] = SIL.NAMES["SIF_AIITCapex_Base"][i]
+        U[f"u_tpu_{y}"] = SIL.NAMES["SIF_UnitsPlat_tpu"][i + 1]; U[f"u_oth_{y}"] = SIL.NAMES["SIF_UnitsPlat_oth"][i + 1]
+        U[f"ucoef_{y}"] = SIL.NAMES["SIF_UnitsCoef_Base"][i + 1]
+        U[f"swint_{y}"] = M.cell(17, 3 + i).value / M.cell(27, 3 + i).value
+    for s in SC:
+        U[f"um28_{s}"], U[f"um29_{s}"] = MEM.SCEN_UNITS[s]
+    by = {r["name"]: r for r in rows}
+    for k, v in U.items():
+        r = by[k]
+        if abs(float(r["value"]) - v) > 1e-12 * max(1.0, abs(v)):
+            r["value"] = repr(float(v))
+        r["source"] = re.sub(r"siliconomics_snapshot_v[\d.]+\.json（Siliconomics v[\d.]+，[\d-]+）", f"{SIL.FILE}（Siliconomics {SIL.VERSION}）", r["source"])
+        r["source"] = re.sub(r"dist/\S*AI網通市場模型_v[\d.]+\.xlsx", "dist/" + os.path.basename(nw), r["source"])
+    return rows
+
+
+def upstream_versions():
+    import glob, re, sys
+    sys.path.insert(0, os.path.join(ROOT, "siliconomics"))
+    import reader as SIL
+    nw = os.path.basename(max(glob.glob(os.path.join(ROOT, "markets", "network", "dist", "*AI網通市場模型_v*.xlsx"))))
+    return dict(sil=SIL.VERSION, silf=SIL.FILE, nw=re.search(r"_(v[\d.]+)\.xlsx", nw)[1], nwf=nw)
+
+
+def _ntm(rows):
+    """同業法時點：目標時點＝股價日＋365 天，取其後 12 個月的 EPS；ntm_x＝目標時點距 2026 年底的年數（隨股價日自動推算）。"""
+    import datetime as dt
+    by = {r["name"]: r for r in rows}
+    d = dt.date.fromisoformat(by["px"]["date"])
+    by["ntm_x"]["value"] = repr((d + dt.timedelta(365) - dt.date(2026, 12, 31)).days / 365)
+    by["ntm_x"]["date"] = d.isoformat()
+    return rows
+
+
 def load_inputs(path=None):
     rows = list(csv.DictReader(open(path or os.path.join(HERE, "data", "inputs", "in.csv"), encoding="utf-8")))
-    return _weekly_px(rows) if path is None else rows
+    return _ntm(_weekly_px(_upstream(rows))) if path is None else rows
 
 
 def load_facts(path=None):
@@ -116,7 +162,7 @@ def load_facts(path=None):
 
 
 SEG = ["nai", "noth", "cai", "stor", "ats"]     # AI 交換器、Networking 其他、AI 運算平台、儲存、ATS
-PE = ["pe_flex", "pe_jbl", "pe_hh", "pe_qci", "pe_wiw"]
+PE = ["pe_flex", "pe_jbl", "pe_hh", "pe_qci", "pe_wiw", "pe_acc"]
 
 
 class Model:
@@ -153,15 +199,24 @@ class Model:
         O.update(cy=cy, asm=asm, swm=swm)
         # 三層協調 C4 兩讀數：情境 B、C 的產業量（AI IT 資本支出、ASIC 系統市場）CY2027 起 × wta_<yy>（現行讀數＝1；CY2030 起 × wta_29）；
         # 情境 A 不縮放；2026 年校準份額讀未縮放值（tools/coord/README.md 固定規格）
+        # v0.2：三個情境的 2028、2029 年產業量各用自己的顆數係數（um28_s／um29_s，與台積電、智邦、Arista 等下游同一組：A 原始顆數、B Siliconomics 基準、C 保守）。
+        # 上游基準的 AI IT 資本支出（ASIC 與交換器兩個市場的共同底數）已含情境 B 係數，所以情境量＝基準量 × um_s ÷ ucoef；CY2030 起沿 CY2029 的比值。
+        # 前版三情境共用情境 B 係數，樂觀情境的市場也先打折（口徑錯誤）。
         cyS, asmS, swmS = {}, {}, {}
         for s in SC:
-            if s == "A":
-                cyS[s], asmS[s], swmS[s] = cy, asm, swm; continue
             c_, a_ = dict(cy), dict(asm)
-            for y in range(2027, 2030):
-                c_[y] = cy[y] * I[f"wta_{y % 100}"]; a_[y] = asm[y] * I[f"wta_{y % 100}"]
-            for y in range(2030, 2033):   # 延伸期沿 CY2029 的係數（＝現行延伸值 × wta_29；不改延伸期年增）
-                c_[y] = cy[y] * I["wta_29"]; a_[y] = asm[y] * I["wta_29"]
+            for y in range(2028, 2033):
+                t2 = "28" if y == 2028 else "29"
+                k_ = I[f"um{t2}_{s}"] / I[f"ucoef_20{t2}"]
+                c_[y] = cy[y] * k_; a_[y] = asm[y] * k_
+            if s != "A":
+                for y in range(2027, 2033):   # CY2030 起沿 CY2029 的係數（不改延伸期年增）
+                    c_[y] = c_[y] * I[f"wta_{min(y, 2029) % 100}"]; a_[y] = a_[y] * I[f"wta_{min(y, 2029) % 100}"]
+            if "asic_uc" in ex:   # 敏感度：ASIC 系統市場改用非 NVIDIA 平台自己的顆數係數（產業總電力不變，交換器市場不變）；樂觀不變、保守依同比例
+                for y in range(2028, 2033):
+                    a_[y] = a_[y] * (1.0 if s == "A" else ex["asic_uc"][min(y, 2029)] / I[f"ucoef_{min(y, 2029)}"])
+            if s == "A" and ex.get("sw_disc_A"):   # 敏感度：樂觀情境只有 ASIC 市場不打折，交換器市場仍用基準
+                c_ = dict(cy)
             cyS[s], asmS[s] = c_, a_
             swmS[s] = {y: c_[y] * I[f"swint_{min(y, 2029)}"] for y in c_}
         O.update(cyS=cyS, asmS=asmS, swmS=swmS)
@@ -264,7 +319,8 @@ class Model:
             d["ps_vd"] = (d["ev"] + d["nc_vd"]) / I["sh_v"]
             d["ps12"] = d["ps_vd"] * (1 + V["ke"]) ** I["t_tgt"]
             d["tvsh"] = d["pv_tv"] / d["ev"]
-            d["feps"] = R["eps_adj"][2028]
+            n_ = int(I["ntm_x"].v); fr_ = I["ntm_x"] - n_   # 目標時點起算未來 12 個月：兩個曆年依天數加權
+            d["feps"] = R["eps_adj"][2027 + n_] * (1 - fr_) + R["eps_adj"][2028 + n_] * fr_
             d["ebitda33"] = R["ebit"][2032] * (1 + V["g"]) + R["da"][2032] * (1 + V["g"])
         W = [I["tp_wA"], I["tp_wB"], I["tp_wC"]]
         V["dcf_tp"] = SUM(*[W[i] * D[s]["ps12"] for i, s in enumerate(SC)])

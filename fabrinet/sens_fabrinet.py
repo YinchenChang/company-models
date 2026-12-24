@@ -30,6 +30,8 @@ CASES = [
     ("opx", "營業費用額外占營收比 −0.2／＋0.5 個百分點", *LH(["opx_adj"])),
     ("int", "業外淨收益 每年 0.02／0.04 十億美元", *LH(["int_f"])),
     ("tx", "non-GAAP 稅率 4%／6%", *LH(["tx"])),
+    ("p2", "Pillar Two 補充稅占稅前 12.2%／9%（基準 10.9%；兩種方法都扣）", {"p2": "@hi"}, {"p2": "@lo"}),
+    ("cx", "資本支出占營收（近期起點）8%／3.5%（基準 5.4%，都在 FY2032 收斂到 3.5%）", {"fc_cx": "@hi"}, {"fc_cx": "@lo"}),
 ]
 
 
@@ -63,6 +65,7 @@ jobs = {"base": {}}
 for k, _, lo, hi in CASES:
     if lo is not None: jobs[f"{k}__lo"] = lo
     if hi is not None: jobs[f"{k}__hi"] = hi
+jobs["m__cu"] = {"P.cu": "1"}; jobs["m__cxflat"] = {"fc_cx_ss": "=fc_cx"}   # Method 頁對照（不進敏感度表）
 rc = run(jobs, "cases")
 R = {nm: read(rc, nm) for nm in jobs}
 b = R["base"]
@@ -71,5 +74,6 @@ for k, label, lo, hi in CASES:
     out["biz"][k] = {"label": label, "低": R.get(f"{k}__lo"), "高": R.get(f"{k}__hi")}
     f = lambda s: f"{R[f'{k}__{s}']['tp'] / b['tp'] - 1:+.2%}" if f"{k}__{s}" in R else "—"
     print(f"{k:5s} 低 {f('lo')}  高 {f('hi')}")
-print("基準", b)
+out["method"] = {"_base": b["tp"], "cu": R["m__cu"], "cxflat": R["m__cxflat"]}
+print("基準", b); print("Method", out["method"])
 json.dump(out, open(os.path.join(HERE, "sens.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

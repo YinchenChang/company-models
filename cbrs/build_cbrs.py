@@ -59,7 +59,7 @@ SSA = "stockanalysis.com"
 # ---------------- In ----------------
 IN = wb.active; IN.title = "In"
 IN["A1"] = "In — 輸入（藍字；基準欄 E，低 D、高 F）。金額：十億美元（US$B）；每 MW 年營收與每 MW 資本支出：百萬美元／MW（＝十億美元／GW）；股數：十億股。每個輸入附兩個來源（找不到者寫「未找到」）；公司原文算一個"
-IN["A2"] = "標記：Verified／Interested-party／Analogy／Assumed／Derived；Analogy、Assumed 給低／高區間。公司原文＝Cerebras 8-K 財報新聞稿與 10-Q（sec.gov）；S-1／424B4 與 OpenAI 合約條款只經二手摘要（待人工複核）"
+IN["A2"] = "標記：Verified／Interested-party／Analogy／Assumed／Derived；Analogy、Assumed 給低／高區間。公司原文＝Cerebras 8-K 財報新聞稿與 10-Q（sec.gov）；OpenAI 承諾容量、選擇權與期間取自 10-Q 原文，單價與 S-1／424B4 內容仍只經二手摘要"
 hdr(IN, 3, ["鍵", "項目", "單位", "低", "基準", "高", "標記", "來源1", "來源2／說明"])
 rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(a)
 
@@ -67,12 +67,12 @@ sec("A. 推論雲端（OpenAI 等）：營收＝平均計費 MW × 每 MW 年營
 inp("p_mw", "每 MW 年營收（FY2026–FY2027 合約價；＝US$B／GW／年）", "US$M/MW/年", 5.33, "=oai_val/(oai_mw/1000)/oai_yr", 8.89, "Derived",
     "OpenAI 主合作協議（MRA）：750 MW、逾 200 億美元、期間三或四年可延至五年（S-1 經 " + SFUT + "；" + SAPI + "）",
     "＝200 億 ÷ 0.75 GW ÷ 3.5 年；低＝延至 5 年（5.33）、高＝3 年（8.89）。單價與 MW 口徑（IT 或設施）合約未公開：未找到")
-for s, (g, note) in zip(SC, ((0.0, "每 MW 產出隨新世代 WSE 提升，抵銷每 token 降價；OpenAI 選擇權以原價續約"), (-0.04, "合約期內固定；續約與新客戶每 MW 價格溫和下降（每 token 降價大於每 MW 產出提升）"), (-0.10, "續約時大幅降價（GPU、ASIC 競爭）"))):
+for s, (g, note) in zip(SC, ((0.0, "每 MW 產出隨新世代 WSE 提升，抵銷每 token 降價；OpenAI 選擇權以原價續約"), (-0.04, "全部客戶平均：OpenAI 合約價固定，但新客戶與續約的每 MW 價格較低（每 token 降價大於每 MW 產出提升），混合後每年約 −4%"), (-0.10, "續約時大幅降價（GPU、ASIC 競爭）"))):
     inp(f"pg{s}", f"情境 {s}：FY2028 起每 MW 年營收年變化", "%", None, g, None, "Assumed", note,
         "每 MW 營收＝每 token 價格 × 每 MW 產出；參考：Tokenomics token 牌價年變化 −9%（v21.8 Cap_In，經 AI 投資地圖轉述；非 Interface 名稱，只作參考），產出隨世代提升未另計")
-MW = {"A": (330, 800, 1300, 1700, 2000, 2200), "B": (320, 680, 900, 1050, 1200, 1300), "C": (250, 420, 520, 580, 600, 600)}
-MWN = {"A": "OpenAI 750 MW 於 2028 全數上線、1.25 GW 選擇權 2029 起部分執行，AWS Bedrock 等客戶擴大",
-       "B": "OpenAI 750 MW 分批上線（2028 年平均約九成，接近 RPO 認列時程）、其他客戶溫和成長；未執行選擇權",
+MW = {"A": (330, 910, 1300, 1700, 2000, 2200), "B": (320, 820, 900, 1050, 1200, 1300), "C": (250, 420, 520, 580, 600, 600)}
+MWN = {"A": "OpenAI 750 MW 於 2028 全數上線、1.25 GW 選擇權 2029 起部分執行，AWS、微軟等客戶擴大；FY2028＝基準的 820 MW（已簽約、含在 RPO 內的量）＋ 90 MW 未簽在 RPO 內的新需求（微軟等 9 月底後的新約；公司沒有揭露 MW，90 為 Assumed，0–180）",
+       "B": "FY2028 對齊公司 RPO 認列時程（10-Q：261 億美元的 33% 在 2028-09-30 前認列；扣代墊機房收入與硬體；10-Q 的 RPO 是全部未履行合約，沒有把硬體排除，情境 A、B 用同一前提）；FY2029 起其他客戶溫和成長、未執行選擇權。9-30 之後簽的新約（含微軟）不在 RPO 內，基準沒有另外加",
        "C": "OpenAI 上線延後、不續約擴大，其他客戶有限"}
 for s in SC:
     for y, v in zip(FC, MW[s]):
@@ -80,7 +80,7 @@ for s in SC:
             MWN[s] if y == 2027 else "同上",
             "公司：700 gross MW 已簽約、2027 年底前交付（" + S8K3 + "）；OpenAI 承諾 750 MW、選擇權再 1.25 GW" if y == 2027 else "同上")
 inp("mw_k", "平均計費 MW 係數（Sens 用；FY2027 起乘在各情境 MW）", "x", 0.8, 1.0, 1.2, "Assumed", "上線時程、OpenAI 實際使用量的不確定", "±20%")
-for s, (v, note) in zip(SC, ((0.72, "規模化、利用率高"), (0.66, "約等於 FY2026 錨點（指引推得）：機房租金與電力約占營收三分之一"), (0.58, "價格競爭、利用率不足"))):
+for s, (v, note) in zip(SC, ((0.72, "規模化、利用率高"), (0.70, "使 FY2028 核心毛利率約 48%＝4Q26 公司指引中點；低於財務長說的「近期超過 50%、長期 60%」。v0.1.6 為 66%，算出的 FY2028 核心毛利率約 44%，比公司指引低"), (0.58, "價格競爭、利用率不足"))):
     inp(f"gmc{s}", f"情境 {s}：雲端現金毛利率（不含折舊；FY2029 起，FY2027–FY2028 由 FY2026 線性收斂）", "%", None, v, None, "Assumed", note,
         "公司：1Q26 核心雲端毛利率 53%、2Q26 41.8%、3Q26 46.9%（含折舊；" + S8K1 + "；" + S8K2 + "；" + S8K3 + "）。雲端毛利（含折舊）＝雲端營收 × 本值 − 雲端折舊（PL 頁），故每 MW 資本支出同時影響毛利與現金流")
 inp("gm_adj", "雲端現金毛利率加減（Sens 用；基準 0）", "pt", -0.05, 0.0, 0.05, "Assumed", "Sens：±5 個百分點", "—")
@@ -123,8 +123,8 @@ sec("D. 費用、股票薪酬、稅、股數（FY2027 起）")
 inp("phi", "核心營業費用成長對營收成長的彈性", "x", 0.4, 0.6, 0.8, "Assumed／Derived", "2Q26 核心營業費用年增 56%、核心營收年增 103%（" + S8K2 + "）比值約 0.55", "—")
 inp("g_opx_min", "核心營業費用年增下限", "%", None, 0.05, None, "Assumed", "研發人力持續擴充", "—")
 inp("g_opx_max", "核心營業費用年增上限", "%", 0.4, 0.6, 0.8, "Assumed", "4Q26 核心營業費用 0.1536、年化約 6.1 億（Q 頁 G23），FY2026 合計約 4.93 億（Q 頁 H23）；高成長年度費用不與營收同比例增加", "—")
-inp("sbc_27", "股票薪酬 ÷ 營收：FY2027", "%", 0.10, 0.14, 0.18, "Derived",
-    "2Q26 股票薪酬 3.77 億扣 IPO 一次性 2.74 億＝每季約 1.03 億，年化 4.1 億 ÷ FY2027 營收約 29 億（情境 B）", "低／高 Assumed")
+inp("sbc_27", "股票薪酬 ÷ 營收：FY2027", "%", 0.18, 0.22, 0.24, "Derived",
+    "最新一季 3Q26 股票薪酬 1.551 億（" + S8K3 + "；10-Q 同值）× 4＝6.20 億 ÷ FY2027 營收 28.2 億（情境 B）＝22%", "低／高 Assumed。v0.1.6 用 2Q26 每季 1.03 億推得 14%，換算金額 3.95 億，低於 2026 年的 4.23 億")
 inp("sbc_ss", "股票薪酬 ÷ 營收：FY2032（FY2028–FY2032 由 FY2027 線性收斂）", "%", 0.04, 0.06, 0.08, "Assumed", "大型半導體同業約 3%–8%（NVIDIA 約 4%、AMD 約 5%：本專案模型 In 頁）", "—")
 inp("oth_27", "其他收益淨額 FY2027（利息收入扣利息費用）", "US$B", None, 0.15, None, "Assumed", "現金隨資本支出下降", "—")
 inp("oth_28", "其他收益淨額 FY2028", "US$B", None, 0.05, None, "Assumed", "—", "—")
@@ -135,17 +135,17 @@ inp("sh_g", "稀釋股數年增（新授予股票報酬；FY2027 起）", "%", 0
 
 sec("E. 公司揭露、合約、共識與 Tokenomics（只作 Recon 對帳，不作校準）")
 inp("oai_val", "OpenAI 主合作協議金額（逾）", "US$B", None, 20, None, "Interested-party", SFUT, "letsdatascience、devtake 轉述（10B 為首次公布值、S-1 時倍增至 20B；二手）")
-inp("oai_mw", "OpenAI 承諾容量", "MW", None, 750, None, "Interested-party", SAPI + "：750 MW 承諾＋1.25 GW 選擇權（合計 2 GW）", SFUT)
-inp("oai_opt", "OpenAI 選擇權容量", "MW", None, 1250, None, "Interested-party", SAPI, "—")
-inp("oai_yr", "OpenAI 合約期間（三或四年，可延至五年）", "年", 3, 3.5, 5, "Interested-party", SAPI, "基準取三、四年中點")
-inp("rpo", "剩餘履約義務 RPO（2026-09-30）", "US$B", None, 26.1, None, "Verified", S8K3 + "：261 億美元", "2026-06-30 254 億（" + S8K2 + "）；2025-12-31 246 億、2026-03-31 250 億（" + SAPI + "）")
-inp("rpo_24", "RPO 中 24 個月內認列比例（2026-09-30 起算，至 2028-09-30）", "%", None, 0.33, None, "Verified", SQ3 + "：約 33%", "2026-06-30：22%（" + SAPI + "）")
-inp("rpo_48", "RPO 中第 25–48 個月認列比例", "%", None, 0.44, None, "Verified", SQ3 + "：約 44%", "其餘約 23% 在 48 個月後；2026-06-30：43%（" + SAPI + "）")
+inp("oai_mw", "OpenAI 承諾容量", "MW", None, 750, None, "Verified", SQ3 + "：750 MW 為合約承諾，選擇權 1.25 GW（2030 年底前部署，合計 2.0 GW）", SFUT)
+inp("oai_opt", "OpenAI 選擇權容量", "MW", None, 1250, None, "Verified", SQ3, "—")
+inp("oai_yr", "OpenAI 合約期間（三或四年，可延至五年）", "年", 3, 3.5, 5, "Verified", SQ3 + "：期間三或四年，OpenAI 可延長至最多五年", "基準取三、四年中點（中點為推算）")
+inp("rpo", "剩餘履約義務 RPO（2026-09-30）", "US$B", None, 26.1, None, "Verified", S8K3 + "：261 億美元；" + SQ3 + "：RPO「$26.1 billion as of September 30, 2026」（2026-12-24 重讀原文）", "2026-06-30 254 億（" + S8K2 + "）；2025-12-31 246 億、2026-03-31 250 億（" + SAPI + "）")
+inp("rpo_24", "RPO 中 24 個月內認列比例（2026-09-30 起算，至 2028-09-30）", "%", None, 0.33, None, "Verified", SQ3 + "：「approximately 33% of this revenue over the initial 24 months ending September 30, 2028」（2026-12-24 重讀原文）", "2026-06-30：22%（" + SAPI + "）")
+inp("rpo_48", "RPO 中第 25–48 個月認列比例", "%", None, 0.44, None, "Verified", SQ3 + "：「44% between months 25 and 48」", "其餘約 23% 在 48 個月後；2026-06-30：43%（" + SAPI + "）")
 inp("mw_co27", "公司：已簽約、2027 年底前交付的資料中心容量（gross MW）", "MW", None, 700, None, "Interested-party", S8K3 + "：700 gross MW", "2Q26：逾 600 MW 上線或簽約（" + S8K2 + "）；gross 口徑可能為設施電力")
 inp("cfo_x27", "公司：2027 年營收三倍（倍數）", "x", None, 3, None, "Interested-party", S8K3 + "：執行長「expect to triple revenue in 2027」", "2Q26：財務長逾三倍（" + S8K2 + "）")
 inp("cons_rev26", "共識 FY2026 營收", "US$B", 0.8849, 0.8871, 0.8911, "Interested-party", SSA + " 預測頁（https://stockanalysis.com/stocks/cbrs/forecast/；分析師資料 2026-10-05 更新）", "FY2027、FY2028 共識：未找到（付費）")
 inp("cons_eps26", "共識 FY2026 調整後 EPS", "US$", -0.71, -0.47, -0.16, "Interested-party", SSA + " 預測頁（同上）", "口徑為公司核心（不含股票薪酬），與本模型不同")
-inp("cons_tp", "市場共識目標價（賣方平均，11 位）", "US$", 175, 282.55, 330, "Interested-party", SSA + " 預測頁（分析師資料 2026-10-05 更新；股價當時約 165–200）", "股價其後跌至 80–110，共識目標價可能尚未更新；只作對照")
+inp("cons_tp", "市場共識目標價（賣方平均）", "US$", None, 210.18, None, "Interested-party", "TIKR 2026-12-05（https://www.tikr.com/blog/cerebras-is-up-12-in-a-week-is-its-nvidia-deal-really-that-good；二手）", "v0.1.6 用 2026-10-05 的 282.55（stockanalysis.com，11 位，175–330）；只作對照")
 inp("tk_out_cs", "Tokenomics：Cerebras WSE-3 每 GW 產出 ÷ VR200", "比", tkv("IF_NonNV_Out_CS")[0], tkv("IF_NonNV_Out_CS")[1], tkv("IF_NonNV_Out_CS")[2], "Derived",
     TKV + "：IF_NonNV_Out_CS（" + "、".join(TKI["IF_NonNV_Out_CS"]["cells"]) + "；Tokenomics 標記 Assumed）", "只作 Recon")
 inp("tk_hold_cs", "Tokenomics：Cerebras WSE-3 每 GW 持有成本 ÷ VR200", "比", tkv("IF_NonNV_Hold_CS")[0], tkv("IF_NonNV_Hold_CS")[1], tkv("IF_NonNV_Hold_CS")[2], "Derived",
@@ -189,6 +189,27 @@ inp("beta_u", "產業無槓桿 β（採用）：自算 US 半導體 同業中位
     "自算產業 β：US 半導體 同業 13 家無槓桿 β 中位數 2.32 → Blume 調整 1.884（docs/plan/自算產業β_20261105.md；同 NVIDIA、AMD）", "Cerebras 一半以上營收為推論雲端；新雲同業 β 未另算")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）", "—")
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 ＋ 租賃) ÷ (股價 × 評價股數)", "—")
+
+inp("pt_sh", "代墊機房收入占 GAAP 營收（RPO 含代墊，核心營收不含）", "%", None, "=Q!F14/Q!F7", None, "Derived", "Q 頁：3Q26 代墊收入 0.01636 ÷ GAAP 營收 0.210809（" + S8K3 + "）", "把 RPO 認列額換成核心營收口徑用（Recon）")
+inp("peer_gm", "晶片同業 2027 年毛利率中位數（毛利率差距打折對照用）", "%", 0.555, 0.610, 0.664, "Derived", "本專案同業模型標準損益表、最接近日曆年 2027 的會計年度（2026-12-24 讀）：NVIDIA FY2028 70.7%、AMD FY2027 49.0%、Broadcom FY2027 66.4%、Marvell FY2028 55.5%，四家中位數", "只作對照，不進目標價；低／高＝中間兩家")
+inp("px_d", "現價日（每週換價自動更新；同業未來 12 個月與目標時點由此起算）", "日期", None, "=DATE(2026,11,20)", None, "Derived", "markets/prices/closes_latest.csv 的收盤日", "2026-12-25 起取代寫死的 12 月 23 日天數")
+inp("fr_27", "目標時點（現價日＋365 天）後 12 個月中，屬 FY2027 的比例", "%", None, "=MAX(0,(DATE(2027,12,31)-(px_d+365))/365)", None, "Derived", "日曆計算", "其餘屬 FY2028（與 fr_29）")
+inp("fr_29", "目標時點（現價日＋365 天）後 12 個月中，屬 FY2029 的比例", "%", None, "=MAX(0,(px_d+365-DATE(2027,12,31))/365)", None, "Derived", "日曆計算", "2027 年起才大於 0")
+inp("psh_nv", "NVIDIA 稀釋股數", "十億股", None, 24.186, None, "Verified", "NVIDIA 3Q FY27 稀釋股數", "—")
+inp("pr1_nv", "NVIDIA 營收共識 FY2027（2027-01-31 止）", "US$B", None, 411.7, None, "Interested-party", "本專案 NVIDIA 模型 In 頁 cons_rev27（2026-11 財報後摘要，二手）", "—")
+inp("pr2_nv", "NVIDIA 營收共識 FY2028", "US$B", None, 671.1, None, "Interested-party", "同上：FY2028 年增 63%（cons_g28）", "—")
+inp("psh_amd", "AMD 評價股數（含 OpenAI、Meta 認股權證，尚未歸屬的也算）", "十億股", 1.661, 1.820, 1.981, "Derived", "本專案 AMD 模型 v0.5 In 頁 sh_v：流通股＋庫藏股法稀釋＋到期前會歸屬的認股權證 1.55 億股（營收共識已計入這兩家的訂單）", "低＝3Q26 稀釋股數（不含尚未歸屬的認股權證）；高＝兩家 3.2 億股全數歸屬")
+inp("pr1_amd", "AMD 營收共識 FY2026", "US$B", None, 51.0, None, "Interested-party", "finance.yahoo.com/quote/amd/analysis（50 位分析師，2026-12-24 查）", "—")
+inp("pr2_amd", "AMD 營收共識 FY2027", "US$B", None, 96.0, None, "Interested-party", "同上", "—")
+inp("psh_avgo", "Broadcom 稀釋股數", "十億股", None, 4.932, None, "Verified", "Broadcom 4Q FY26 non-GAAP 稀釋股數", "沒有查到對客戶發行的認股權證")
+inp("pr1_avgo", "Broadcom 營收共識 FY2027（2027-10-31 止）", "US$B", None, 179.15, None, "Interested-party", "stockanalysis.com 預測頁（2026-12-10，財報後）", "—")
+inp("pr2_avgo", "Broadcom 營收共識 FY2028", "US$B", None, 280.09, None, "Interested-party", "同上", "—")
+inp("psh_mrvl", "Marvell 稀釋股數", "十億股", None, 0.9223, None, "Verified", "Marvell 3Q FY27 稀釋股數", "Amazon 認股權證 420 萬股（履約價 87.77）占不到 0.5%，未另加")
+inp("pr1_mrvl", "Marvell 營收共識 FY2027（2027-01-30 止）", "US$B", None, 12.2, None, "Interested-party", "stockanalysis.com 預測頁（2026-12-10，財報後）", "—")
+inp("pr2_mrvl", "Marvell 營收共識 FY2028", "US$B", None, 21.98, None, "Interested-party", "同上", "—")
+inp("pw_mrvl", "Marvell 給 Google 的認股權證股數", "十億股", None, 0.058970907, None, "Verified", "Marvell 8-K 2026-08-18 https://www.sec.gov/Archives/edgar/data/0001835632/000119312526356217/d412696d8k.htm：最多 58,970,907 股、履約價 206.58 美元；每採購 5 億美元歸屬一批，到 2033 年", "依採購額分批歸屬到 2033 會計年度")
+inp("pk_mrvl", "Marvell 給 Google 的認股權證履約價", "US$", None, 206.58, None, "Verified", "同上", "股價高於此價時，庫藏股法才會增加股數")
+inp("w_oai", "OpenAI 尚未歸屬或有認股權證（已含在 sh_v）", "十億股", None, 0.02341, None, "Verified", "Cerebras 10-Q（2026-09-30）附註 5、12：或有認股權證 26.108 百萬股扣 AWS 2.697 百萬股", "只用於認股權證讀法甲（兩邊都不計）")
 
 IKEY = {}
 r = 4
@@ -365,7 +386,7 @@ PL = wb.create_sheet("PL")
 PL["A1"] = "PL — 三情境收支（US$B；FY＝日曆年）。FY2025 為 GAAP 實績（只列可得項目）；FY2026 為錨點（核心口徑，1Q26–3Q26 實績＋4Q26 指引中點）；FY2027–FY2032 為模型"
 PL["A2"] = "口徑：營收、毛利、營業費用為公司核心（non-GAAP）口徑；EBIT 再扣經常性股票薪酬（標準版 DCF 視為費用），不扣客戶認股權證攤銷（認股權證已計入評價股數）、代墊資料中心收入與 IPO 一次性費用"
 SDEF = {"A": "情境 A（樂觀）：OpenAI 750 MW 2028 全數上線、選擇權部分執行（FY2032 平均計費 2,200 MW）；每 MW 年營收持平；雲端現金毛利率 72%；硬體年增 25%",
-        "B": "情境 B（基準）：OpenAI 750 MW 分批上線（接近 RPO 認列時程）、其他客戶溫和成長（FY2032 平均計費 1,300 MW）；每 MW 年營收年降 4%；雲端現金毛利率 66%；硬體年增 5%",
+        "B": "情境 B（基準）：FY2028 對齊公司 RPO 認列時程、其他客戶溫和成長（FY2032 平均計費 1,300 MW）；每 MW 年營收年降 4%；雲端現金毛利率 70%；硬體年增 5%",
         "C": "情境 C（保守）：OpenAI 上線延後、不續約擴大（FY2032 平均計費 600 MW）；每 MW 年營收年降 10%；雲端現金毛利率 58%；硬體年減 15%"}
 PR = {}
 rr = 4
@@ -402,24 +423,31 @@ SV = FD.write_summary(wb, V, 4, RD_, ["A", "B", "C"], ["tp_wA", "tp_wB", "tp_wC"
 r = 4 + FD.summary_rows(True) + 2
 V.cell(r, 1, "0.2 Comparable（市場主流同業前瞻 P/S）").font = BOLD; R_C0 = r; r += 1
 hdr(V, r, ["同業與前瞻 P/S", "代號", "前瞻 P/S（11-20）", "日期", "來源", "標記"]); R_PH = r; r += 1
-PEERS = [("NVIDIA", "NVDA", 8.37, 186.64, "11-06", 125.53), ("AMD", "AMD", 8.76, 449.04, "11-06", 424.39), ("Broadcom", "AVGO", 8.91, 293.69, "11-06", 304.41),
-         ("Marvell", "MRVL", 7.90, 141.20, "11-06", 122.28)]   # px1120：最後一欄由 11-13 收盤（162.85、534.06、347.01、156.76）改 11-20 收盤；px1113：最後一欄由 11-05 收盤（181.60、404.40、291.53、133.55）改 11-13 收盤（共識 P/S 與頁面價格不變）
+# v0.2：前瞻 P/S 改為自算＝收盤 × 稀釋股數 ÷ 未來 12 個月營收（財報後共識；由現價日 px_d 起算，兩個會計年度按剩餘天數加權）。
+# 第三欄 11-20 收盤是每週換價（px_inputs.json）替換的文字，不可改。舊口徑：資料商統計頁 Forward PS（NVDA 8.37、AMD 8.76、AVGO 8.91、MRVL 7.90，11-06 頁面）× 股價變動，營收預估停在 11 月初。
+PEERS = [("NVIDIA", "NVDA", "125.53", "nv", (2027, 1, 31), "", "3Q FY27 稀釋股數；FY2027 營收共識、FY2028 年增 63%（本專案 NVIDIA 模型 In 頁 cons_rev27、cons_g28，2026-11 財報後摘要，二手）"),
+         ("AMD", "AMD", "424.39", "amd", (2026, 12, 31), "", "股數含 OpenAI、Meta 認股權證（尚未歸屬的也算，見 In 頁 psh_amd）；營收共識 finance.yahoo.com/quote/amd/analysis，50 位分析師，2026-12-24 查"),
+         ("Broadcom", "AVGO", "304.41", "avgo", (2027, 10, 31), "", "4Q FY26 稀釋股數；營收共識 stockanalysis.com 預測頁，2026-12-10，財報後"),
+         ("Marvell", "MRVL", "122.28", "mrvl", (2027, 1, 30), "+pw_mrvl*MAX(0,1-pk_mrvl/122.28)", "3Q FY27 稀釋股數；Google 認股權證（履約價 206.58 美元）照庫藏股法計，股價低於履約價時為 0；營收共識 stockanalysis.com 預測頁，2026-12-10，財報後。交叉核對：同站統計頁 12-18 的 Forward PS 7.99，依股價換到 12-23 為 7.51（該站未來 12 個月起點較早）")]
+def frev(sheet, R):
+    return f"(fr_27*{sheet}!E{R['rev']}+(1-fr_27-fr_29)*{sheet}!F{R['rev']}+fr_29*{sheet}!G{R['rev']})"
+def peer_f(px5, k, fy, ext, sh=None):
+    w = f"MAX(0,MIN(1,(DATE({fy[0]},{fy[1]},{fy[2]})-px_d)/365))"   # 未來 12 個月中，仍屬第一個會計年度的比例；隨每週換價的現價日自動算
+    return f"{px5}*({sh or 'psh_' + k}{ext})/({w}*pr1_{k}+(1-{w})*pr2_{k})"
 R_P1 = r
-for nm, tk_, fps, ppx, pdt, px5 in PEERS:
+for nm, tk_, px5, k5, fy5, ext5, nt5 in PEERS:
     V.cell(r, 1, nm); V.cell(r, 2, tk_)
-    c = V.cell(r, 3, f"={fps}*{px5}/{ppx}"); c.number_format = "0.00"
+    c = V.cell(r, 3, "=" + peer_f(px5, k5, fy5, ext5)); c.number_format = "0.00"
     V.cell(r, 4, "2026-11-20")
-    src5 = {"NVDA": "本專案 NVIDIA 模型 In 頁 px", "AMD": "本專案 AMD 模型 In 頁 px", "AVGO": "本專案 Broadcom 模型 In 頁 px", "MRVL": "本專案 Marvell 模型 In 頁 px",
-            "CRWV": "本專案 CoreWeave README（v4.13 現價）；equibles 11-06 收盤 46.40 − 2.74", "NBIS": "equibles 11-06 收盤 129.49 − 9.12"}[tk_]
-    V.cell(r, 5, f"stockanalysis.com 統計頁 Forward PS {fps}（2026-{pdt} 頁面，價格 {ppx}）× 11-20 收盤 {px5}（{src5}；工作單 px1120，closes_20261109_20261120.csv）÷ 頁面價格；v0.1.4 為 11-13 收盤、v0.1.3 為 11-05 收盤換算")
-    V.cell(r, 6, "Interested-party（資料商彙整賣方營收預估）"); r += 1
+    V.cell(r, 5, f"收盤（每週換價；儲存格公式第一個數）× 稀釋股數 ÷ 未來 12 個月營收（US$B；由現價日起算，兩個會計年度依剩餘天數加權，每週自動算；營收與股數在 In 頁）。{nt5}")
+    V.cell(r, 6, "Derived（營收共識為 Interested-party）"); r += 1
 R_P2 = r - 1
-V.cell(r, 1, "  同業選擇"); V.cell(r, 5, "只用 AI 運算晶片同業（NVIDIA、AMD、Broadcom、Marvell；Andy 2026-11-08 21:21 定：Comparable 只用晶片同業）。推論雲端同業（CoreWeave 前瞻 P/S 1.2、Nebius 4.6）不納入；Cerebras 2Q26 營收七成為雲端服務，此選擇使倍數偏高。前瞻 P/S＝股價 ÷ 資料商次一會計年度營收預估"); R_PNOTE = r; r += 1
+V.cell(r, 1, "  同業選擇"); V.cell(r, 5, "只用 AI 運算晶片同業（NVIDIA、AMD、Broadcom、Marvell；Andy 2026-11-08 21:21 定：Comparable 只用晶片同業）。推論雲端同業（CoreWeave 前瞻 P/S 1.2、Nebius 4.6）不納入；Cerebras 2Q26 營收七成為雲端服務，此選擇使倍數偏高。前瞻 P/S＝股價 × 稀釋股數 ÷ 未來 12 個月營收共識（v0.2 起；以前用資料商 11 月初頁面的 Forward PS 按股價換算，營收預估沒有跟著財報更新）"); R_PNOTE = r; r += 1
 V.cell(r, 1, "同業前瞻 P/S 中位數"); V.cell(r, 2, f"=MEDIAN(C{R_P1}:C{R_P2})").number_format = "0.00"; R_MED = r; r += 1
-V.cell(r, 1, "  各情境 12 個月後的前瞻營收（FY2028）")
+V.cell(r, 1, "  各情境 12 個月後的前瞻營收（現價日＋12 個月起算的一年，≈ FY2028）")
 for j, s in enumerate(SC):
-    V.cell(r, 2 + j, f"=PL!F{PR[s]['rev']}").number_format = "#,##0.000"
-V.cell(r, 5, "目標時點 2027-12-31 的未來 12 個月＝日曆年 2028（US$B）"); R_FR = r; r += 1
+    V.cell(r, 2 + j, "=" + frev("PL", PR[s])).number_format = "#,##0.000"
+V.cell(r, 5, "目標時點＝現價日＋12 個月；再往後 12 個月的營收，FY2027、FY2028、FY2029 依天數加權（In 頁 fr_27、fr_29；US$B）"); R_FR = r; r += 1
 V.cell(r, 1, "12 個月後的前瞻營收（情境加權）"); V.cell(r, 2, f"=tp_wA*B{R_FR}+tp_wB*C{R_FR}+tp_wC*D{R_FR}").number_format = "#,##0.000"; R_FRW = r; r += 1
 V.cell(r, 1, "評價用稀釋股數"); V.cell(r, 2, "=sh_v").number_format = "0.0000"; R_SH = r; r += 1
 V.cell(r, 1, "Comparable 目標價"); V.cell(r, 2, f"=B{R_MED}*B{R_FRW}/B{R_SH}").number_format = "#,##0.00"
@@ -437,7 +465,7 @@ def vrow(key, lab, b, c=None, d=None, e=None, fmt="#,##0.00"):
     T[key] = r; r += 1
 vrow("tp", "目標價（DCF 與 Comparable 加權）", f"=tp_w_dcf*B{SV['dcf']}+(1-tp_w_dcf)*tp_comp_adj", e='="DCF 權重 "&TEXT(tp_w_dcf,"0%")&"、Comparable 權重 "&TEXT(1-tp_w_dcf,"0%")&"（In 頁 tp_w_dcf，Andy 可改）"')
 vrow("comp", "Comparable 目標價（市場主流同業法）", f"=B{R_COMP}")
-vrow("cons", "市場共識目標價", "=cons_tp", e="stockanalysis.com：11 位分析師平均（分析師資料 2026-10-05 更新，股價當時約 165–200）；Interested-party")
+vrow("cons", "市場共識目標價", "=cons_tp", e="TIKR：賣方平均（2026-12-05）；Interested-party；v0.1.6 用 2026-10-05 的 282.55")
 vrow("up", "上檔空間：加權目標價", f"=B{T['tp']}/px-1", fmt="0.0%")
 vrow("upc", "上檔空間：Comparable 目標價", f"=B{T['comp']}/px-1", fmt="0.0%")
 vrow("geps", "與市場共識目標價的差距：EPS 因素", "不適用", e="本模型 Comparable 用營收倍數；共識 FY2027–FY2028 營收與 EPS 未取得（付費），無法拆分")
@@ -445,7 +473,7 @@ vrow("gmul", "與市場共識目標價的差距：倍數因素", f"=C{r}/D{r}-1"
 vrow("band", "價格帶（DCF 保守～樂觀）", f"=D{SV['v12']}", f"=B{SV['v12']}", e="B＝C 情境 DCF 價值、C＝A 情境 DCF 價值（皆已推到 12 個月後）")
 vrow("ps", "  檢查用：現價隱含 P/S（市值 ÷ 各情境 FY2028 營收）", f"=px*sh_v/PL!F{PR['A']['rev']}", f"=px*sh_v/PL!F{PR['B']['rev']}", f"=px*sh_v/PL!F{PR['C']['rev']}", fmt="0.00")
 vrow("meth", "目標價方法", "DCF（標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（股票薪酬視為費用），以 WACC 折現到 2026 年底，終值 RONIC＝WACC、g＝MIN(3%, rf)；"
-     "Comparable：同業前瞻 P/S 中位數 × FY2028 營收（情境加權）÷ 稀釋股數；兩者各半。十年 P/E 規則值不適用（上市未滿一年、FY2026–FY2027 虧損）")
+     "Comparable：同業前瞻 P/S 中位數 × 12 個月後起算一年的營收（≈ FY2028，情境加權）÷ 稀釋股數；兩者各半。十年 P/E 規則值不適用（上市未滿一年、FY2026–FY2027 虧損）")
 vrow("wchk", "  檢查：情境權重合計（應為 1）", "=ROUND(tp_wA+tp_wB+tp_wC,6)", fmt="0.000")
 vrow("tier", "上檔空間級距（六級，供分組）", f'=IF(B{T["up"]}>0.5,"大於 50%",IF(B{T["up"]}>0.25,"25%–50%",IF(B{T["up"]}>=0,"0%–25%",IF(B{T["up"]}>=-0.25,"0%～−25%",IF(B{T["up"]}>=-0.5,"−25%～−50%","小於 −50%")))))',
      e="以「上檔空間：加權目標價」分六級（Andy 2026-10-25 14:00）；投資建議另依五級固定規則（下一列）")
@@ -496,7 +524,9 @@ rec("om26", "FY2026 核心營業利益率 vs 指引中點", "=Q!H25", "=Q!H25", 
 RC.cell(rr, 1, "B. 2027 年營收、RPO 與容量").font = BOLD; rr += 1
 rec("x27", "FY2027 營收 ÷ FY2026（公司：三倍）", "=PL!E%d/PL!D%d" % (pa["rev"], pa["rev"]), "=PL!E%d/PL!D%d" % (pb["rev"], pb["rev"]), "=PL!E%d/PL!D%d" % (pc["rev"], pc["rev"]), "=cfo_x27", "In cfo_x27", "公司說法無區間；情境 C 低於三倍", fmt="0.00")
 rec("rpo24", "雲端營收 4Q26–3Q28（≈ 4Q26＋FY2027＋FY2028 × 0.75）vs RPO 24 個月內認列", f"=Q!G19+PL!E{pa['cl']}+0.75*PL!F{pa['cl']}", f"=Q!G19+PL!E{pb['cl']}+0.75*PL!F{pb['cl']}", f"=Q!G19+PL!E{pc['cl']}+0.75*PL!F{pc['cl']}", "=rpo*rpo_24", "In rpo、rpo_24（10-Q 附註；2026-09-30 起算）",
-    "RPO 含硬體與支援服務；模型雲端營收亦含 RPO 以外的新合約，故高於 RPO 認列額屬合理，低於則表示上線時程比合約慢")
+    "只看雲端、未扣代墊，故低於 RPO 是口徑差；同口徑比較見下一列")
+rec("rpo24c", "核心營收 4Q26–3Q28（含硬體）vs RPO 24 個月內認列 ×（1 − 代墊占比）", *[f"=Q!G20+PL!E{x['rev']}+0.75*PL!F{x['rev']}" for x in (pa, pb, pc)], "=rpo*rpo_24*(1-pt_sh)", "In rpo、rpo_24（10-Q 原文）、pt_sh",
+    "情境 B 的 FY2028 計費 MW 由此反推（差距應接近 0）。前提（情境 A、B 相同）：硬體在 RPO 內——10-Q 對 RPO 的定義是全部未履行的合約義務，沒有排除硬體，但也沒有拆分；若模型的硬體營收全部是尚未簽約的新單，情境 B 需約 960 MW（加權目標價約高 6%）。情境 A＝基準 820＋RPO 以外新約 90（Assumed）。RPO 也只含已起租機房的代墊款。FY2028 前三季以全年 75% 計，產能逐季上線時實際需要更高。9-30 之後簽的合約（微軟等）不在 RPO 內")
 rec("rpo48", "雲端營收 4Q28–3Q30（≈ FY2028 × 0.25＋FY2029＋FY2030 × 0.75）vs RPO 第 25–48 個月", f"=0.25*PL!F{pa['cl']}+PL!G{pa['cl']}+0.75*PL!H{pa['cl']}", f"=0.25*PL!F{pb['cl']}+PL!G{pb['cl']}+0.75*PL!H{pb['cl']}", f"=0.25*PL!F{pc['cl']}+PL!G{pc['cl']}+0.75*PL!H{pc['cl']}", "=rpo*rpo_48", "In rpo、rpo_48", "同上")
 rec("mw28", "FY2028 平均計費 MW vs 公司：700 gross MW 已簽約、2027 年底前交付", f"=PL!F{pa['mw']}", f"=PL!F{pb['mw']}", f"=PL!F{pc['mw']}", "=mw_co27", "In mw_co27", "公司口徑為容量（含尚未計費），可能為設施電力，與計費 MW 不同", fmt="#,##0")
 rec("oai", "OpenAI 承諾 750 MW 是否在 FY2028 前上線（FY2028 平均計費 MW ÷ 750）", f"=PL!F{pa['mw']}/oai_mw", f"=PL!F{pb['mw']}/oai_mw", f"=PL!F{pc['mw']}/oai_mw", None, "In oai_mw", "含 OpenAI 以外客戶，比值為上限", fmt="0.00", rel=False)
@@ -524,7 +554,7 @@ CASES = [("mw_k", "平均計費 MW 係數 ×0.8／×1.2", "mw_k_lo", "mw_k_hi"),
          ("phi", "營業費用彈性 0.4／0.8", "phi_lo", "phi_hi"),
          ("g_opx_max", "營業費用年增上限 40%／80%", "g_opx_max_lo", "g_opx_max_hi"),
          ("sbc_ss", "長期股票薪酬率 4%／8%", "sbc_ss_lo", "sbc_ss_hi"),
-         ("sbc_27", "FY2027 股票薪酬率 10%／18%", "sbc_27_lo", "sbc_27_hi"),
+         ("sbc_27", "FY2027 股票薪酬率 18%／24%", "sbc_27_lo", "sbc_27_hi"),
          ("tx_f", "FY2029 起稅率 10%／21%", "tx_f_lo", "tx_f_hi"),
          ("oth_cx", "其他資本支出 2%／5%", "oth_cx_lo", "oth_cx_hi")]
 # 基準列
@@ -532,7 +562,7 @@ SR = {}
 SR["base"] = 4
 SE.cell(4, 1, "基準（情境 B）"); SE.cell(4, 2, "—")
 SE["C4"] = f"=PL!F{pb['rev']}"; SE["E4"] = f"=PL!F{pb['eps']}"; SE["G4"] = f"=Val!C{SV['v12']}"
-SE["I4"] = f"=tp_w_dcf*G4+(1-tp_w_dcf)*Val!$B${R_MED}*C4/sh_v*Val!$B${T['rmk']}"
+SE["I4"] = f"=tp_w_dcf*G4+(1-tp_w_dcf)*Val!$B${R_MED}*{frev('PL', pb)}/sh_v*Val!$B${T['rmk']}"
 rr = 5
 case_rows = []
 for k, lab, lo, hi in CASES:
@@ -555,7 +585,7 @@ for (row_, k, nm, side, lab) in case_rows:
     dcf_r = DCFW.max_row + 3
     vexpr = FD.value_expr(Rd, f"S{row_}")
     SE[f"C{row_}"] = f"=F{Rk['rev']}"; SE[f"E{row_}"] = f"=F{Rk['eps']}"; SE[f"G{row_}"] = f"={vexpr}"
-    SE[f"I{row_}"] = f"=tp_w_dcf*G{row_}+(1-tp_w_dcf)*Val!$B${R_MED}*C{row_}/sh_v*Val!$B${T['rmk']}"
+    SE[f"I{row_}"] = f"=tp_w_dcf*G{row_}+(1-tp_w_dcf)*Val!$B${R_MED}*{frev('Sens', Rk)}/sh_v*Val!$B${T['rmk']}"
 for row_ in [4] + [x[0] for x in case_rows]:
     for c, f in (("C", "#,##0.000"), ("E", "#,##0.00"), ("G", "#,##0.00"), ("I", "#,##0.00")):
         SE[f"{c}{row_}"].number_format = f
@@ -568,7 +598,7 @@ SE.cell(CASE_END + 1, 1, "  檢查：Sens 基準列取自 PL 情境 B 與 Val（
 
 # ---------------- Sources ----------------
 SO = wb.create_sheet("Sources")
-SO["A1"] = "來源（公司原文＝Cerebras 8-K 財報新聞稿與 10-Q，sec.gov；S-1／424B4 與合約條款只經二手摘要）"; SO["A1"].font = BOLD
+SO["A1"] = "來源（公司原文＝Cerebras 8-K 財報新聞稿與 10-Q，sec.gov；S-1／424B4 內容只經二手摘要）"; SO["A1"].font = BOLD
 hdr(SO, 2, ["來源", "用途"])
 for i, (s_, u_) in enumerate((
         (S8K3, "3Q26 GAAP 與核心損益、分部調節表、2026-09-30 資產負債、9M26 現金流、4Q26 與 FY2026 指引、RPO 261 億、700 gross MW、2027 年營收三倍說法（v0.1.3）"),
@@ -581,7 +611,7 @@ for i, (s_, u_) in enumerate((
         (SFUT, "S-1：OpenAI 主合作協議 750 MW、逾 200 億美元、AWS 條款書、2025 客戶集中"),
         ("Yahoo Finance 日線收盤 2026-11-20（工作單 px1120；closes_20261109_20261120.csv）；v0.1.4 為 11-13 收盤 108.72；v0.1.3 的 2026-11-05 收盤 81.71 見 " + SPX, "現價（2026-11-20 收盤）"),
         ("stockanalysis.com 預測頁 https://stockanalysis.com/stocks/cbrs/forecast/ ；統計頁 https://stockanalysis.com/stocks/cbrs/statistics/", "共識營收、EPS、目標價；股數與現金（對照）"),
-        ("stockanalysis.com 各同業統計頁（NVDA、AMD、AVGO、MRVL；2026-11-08 讀取）", "同業前瞻 P/S"),
+        ("stockanalysis.com 預測頁（AVGO、MRVL，2026-12-10 更新）、Yahoo Finance 分析頁（AMD，2026-12-24 查）、本專案 NVIDIA 模型 In 頁共識", "同業未來 12 個月營收共識"),
         (TKV, "Cerebras 產出比、持有成本比、VR200 持有成本與 IT 資本支出（Recon 與 capex_mw 高值）"),
         ("docs/plan/自算產業β_20261105.md", "自算產業 β"),
         ("docs/plan/個股DCF標準規格.md；tools/fcff_dcf.py v2", "標準版 DCF"),), 3):
@@ -602,11 +632,11 @@ RL = [
     "驅動因子 → 推導量",
     "平均計費 MW（各情境 FY2027–FY2032，In 頁 A 節）× 每 MW 年營收（OpenAI 合約：200 億 ÷ 0.75 GW ÷ 3.5 年；FY2028 起逐年調整）→ 雲端營收；硬體＝FY2026 × 情境年增",
     "毛利率：雲端現金毛利率（不含折舊）由 FY2026 錨點（指引推得）線性收斂到情境長期值（FY2029），再扣雲端折舊得含折舊毛利；硬體 40%。營業費用依營收成長彈性 0.6（年增下限 5%、上限 60%）",
-    "EBIT＝核心營業損益 − 經常性股票薪酬（FY2027 占營收 14%，收斂到 FY2032 的 6%）；不扣客戶認股權證攤銷（認股權證已計入評價股數 3.15 億股）",
+    "EBIT＝核心營業損益 − 經常性股票薪酬（FY2027 占營收 22%，收斂到 FY2032 的 6%）；不扣客戶認股權證攤銷（認股權證已計入評價股數，見 In 頁 sh_v）",
     "資本支出＝新增平均計費 MW × 每 MW 資本支出 9（百萬美元，以 FY2026 折舊與不動產廠房設備推估；Tokenomics 隱含約 22.6 為高值）＋營收 × 3%；FY2031 起含 5 年汰換；折舊直線 5 年，雲端折舊列入雲端成本",
     "估值：DCF（標準版 FCFF、WACC）與 Comparable（同業前瞻 P/S 中位數 × FY2028 營收）各半；情境權重 0.3／0.5／0.2",
     "",
-    "標記：Verified、Interested-party、Analogy、Assumed、Derived。S-1 與 OpenAI 合約條款只經二手摘要，待人工複核",
+    "標記：Verified、Interested-party、Analogy、Assumed、Derived。OpenAI 承諾容量與期間已對 10-Q 原文；S-1 內容與合約單價只經二手摘要",
     "已知限制：(1) OpenAI 合約單價與 MW 口徑未公開（Interested-party 推得）；(2) 每 MW 資本支出無公司揭露；(3) FY2026 錨點含 4Q26 指引（未實現）；(4) 共識 FY2027–FY2028 未取得；(5) 上市未滿一年，β 用產業值、無十年倍數",
     "",
     "",
@@ -621,7 +651,7 @@ RM_["A1"].font = BOLD
 up, tpv, dcf_, cmp_ = f"Val!B{T['up']}", f"Val!B{T['tp']}", f"Val!B{SV['dcf']}", f"tp_comp_adj"
 RM_["A21"] = f'="投資建議："&Val!B{T["rec"]}&"（依上檔空間固定規則）"'
 RM_["A22"] = (f'="重點觀察 1：目標價 US$"&TEXT({tpv},"0.00")&"（DCF "&TEXT({dcf_},"0.00")&"、Comparable "&TEXT({cmp_},"0.00")&"；DCF 權重 "&TEXT(tp_w_dcf,"0%")&"），比現價 "&TEXT(px,"0.00")&" "&IF({up}>=0,"高 ","低 ")&TEXT(ABS({up}),"0.0%")&"；Comparable 單獨為 "&TEXT(Val!B{T["upc"]},"+0.0%;-0.0%")&"。'
-               f'"&IF(ABS({up})>0.25,"上檔空間大的主因："&IF({up}>0,"同業前瞻 P/S 中位數 "&TEXT(Val!B{R_MED},"0.0")&" 倍套在 FY2028 營收（情境加權 "&TEXT(Val!B{R_FRW},"0.00")&" 十億美元），而現價只隱含 "&TEXT(Val!C{T["ps"]},"0.0")&" 倍（情境 B）","DCF 偏低：擴建資本支出使 FY2027–FY2029 自由現金流為負"),"兩種方法分歧：DCF 只有 "&TEXT({dcf_},"0.00")&"（擴建期自由現金流為負），Comparable 為 "&TEXT({cmp_},"0.00")&"。")')
+               f'"&IF(ABS({up})>0.25,"偏離現價的主因："&IF({up}>0,"同業前瞻 P/S 中位數 "&TEXT(Val!B{R_MED},"0.0")&" 倍套在 FY2028 營收（情境加權 "&TEXT(Val!B{R_FRW},"0.00")&" 十億美元），而現價只隱含 "&TEXT(Val!C{T["ps"]},"0.0")&" 倍（情境 B）","DCF 偏低：擴建資本支出使 FY2027–FY2029 自由現金流為負"),"兩種方法分歧：DCF 只有 "&TEXT({dcf_},"0.00")&"（擴建期自由現金流為負），Comparable 為 "&TEXT({cmp_},"0.00")&"。")')
 RM_["A23"] = (f'="重點觀察 2：FY2027 營收（情境 B）"&TEXT(PL!E{pB["rev"]},"0.00")&" 十億美元，為 FY2026 的 "&TEXT(PL!E{pB["rev"]}/PL!D{pB["rev"]},"0.0")&" 倍（公司：三倍）；'
                f'FY2028 營收 A／B／C 為 "&TEXT(PL!F{PR["A"]["rev"]},"0.00")&"／"&TEXT(PL!F{pB["rev"]},"0.00")&"／"&TEXT(PL!F{PR["C"]["rev"]},"0.00")&"，差異主要來自平均計費 MW（"&TEXT(PL!F{PR["A"]["mw"]},"#,##0")&"／"&TEXT(PL!F{pB["mw"]},"#,##0")&"／"&TEXT(PL!F{PR["C"]["mw"]},"#,##0")&"）。"')
 RM_["A24"] = (f'="重點觀察 3：最敏感的是每 MW 年營收與平均計費 MW：合約期以 5 年計（每 MW 年營收 "&TEXT(p_mw_lo,"0.0")&"）時情境 B 加權價值 "&TEXT(Sens!J{[x[0] for x in case_rows if x[1]=="p_mw" and x[3]=="低"][0]},"+0.0%;-0.0%")&"，MW ×0.8 時 "&TEXT(Sens!J{[x[0] for x in case_rows if x[1]=="mw_k" and x[3]=="低"][0]},"+0.0%;-0.0%")&"，每 MW 資本支出改用 Tokenomics 隱含值時 "&TEXT(Sens!J{[x[0] for x in case_rows if x[1]=="capex_mw" and x[3]=="高"][0]},"+0.0%;-0.0%")&"。'
@@ -632,7 +662,7 @@ RM_["A32"] = "命題：Cerebras 的營收＝推論雲端（平均計費 MW × �
 RM_["A33"] = "命題 1：2027 年營收能否達到公司說的「三倍」（FY2026 錨點約 9.52 億美元的三倍約 28.6 億）。"
 RM_["A34"] = "命題 2：OpenAI 合約隱含的每 MW 年營收，是否足以覆蓋自建成本——毛利率能否回到 45% 以上，以及與 Tokenomics 持有成本的差距。"
 RM_["A35"] = "命題 3：擴建數百 MW 的資本支出，2026-09-30 約 78 億美元的現金與投資（含受限現金）是否足夠，不需再融資或稀釋。"
-RM_["A36"] = "命題 4：現價（11-20 收盤 82.67 美元）相對同業前瞻 P/S 是低估，還是反映客戶集中（UAE、OpenAI）與解禁賣壓的合理折價。"
+RM_["A36"] = '="命題 4：現價 "&TEXT(px,"0.00")&" 美元相對晶片同業的前瞻 P/S 是低估，還是合理反映毛利率較低、獲利較少與客戶集中（OpenAI、阿聯客戶）。"'
 RM_["A37"] = (f'="重點 1：加權目標價約 "&TEXT({tpv},"0.00")&" 美元，比現價 "&TEXT(px,"0.00")&" "&IF({up}>=0,"高 ","低 ")&TEXT(ABS({up}),"0.0%")&"，投資建議「"&Val!B{T["rec"]}&"」。'
                f'兩種方法差距大：Comparable（同業 P/S）"&TEXT({cmp_},"0.00")&"，DCF 只有 "&TEXT({dcf_},"0.00")&"，因為擴建期自由現金流為負、長期營業利益率有限。"')
 RM_["A38"] = (f'="重點 2：情境 B 的 FY2027 營收 "&TEXT(PL!E{pB["rev"]},"0.00")&" 十億美元（FY2026 的 "&TEXT(PL!E{pB["rev"]}/PL!D{pB["rev"]},"0.0")&" 倍）、FY2028 "&TEXT(PL!F{pB["rev"]},"0.00")&"；'
@@ -665,10 +695,13 @@ import px1113_post  # noqa: E402   v0.1.4：現價與同業報價改 2026-11-13 
 print(px1113_post.apply(wb))
 import px1120_post  # noqa: E402   v0.1.5：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
 print(px1120_post.apply(wb))
+import v020_post  # noqa: E402   v0.2：毛利率差距打折對照、兩法各自評等（Val 0.8）
+print(v020_post.apply(wb, PR))
 out = sys.argv[1]
 # v0.1.6（2026-12-06，Gemini G-A01 第 17 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.1.5', ver='v0.1.6', built="2026-12-06", note='依 10-Q（2026-09-30）更正（Gemini G-A01 第 17 批 A01-cbrs-01、02）——(1) 受限現金 0.444 不再計入非營業投資（規格 3a）；(2) 評價用股數 0.3153 → 0.3028 十億股：創辦人市值條件 PRSU 9.000 百萬股改只作敏感度，選擇權 19.503 百萬股（履約價 4.97）與 AWS 認股權證 2.697 百萬股（履約價 100）改庫藏股法。以 12 月 4 日收盤 105.36 計加權目標價 89.25 → 92.26，中立不變', short='受限現金不計、評價用股數改規格 3a（Gemini G-A01 第 17 批）'))
+print(_vn.apply(wb, prev='v0.1.6', ver='v0.2', built='2026-12-25', note=v020_post.NOTE, short=v020_post.SHORT))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "cbrs")  # 每週換價（tools/weekly_px/README.md）
 wb.save(out)
 
@@ -708,8 +741,9 @@ if "--html" in sys.argv:
     hw_keys = ["hw_gm", "hw_26", "q4_hw"]
     co_keys = ["q4_rev", "q4_gm", "q4_om", "fy_rev", "fy_gm", "fy_om", "q4_da", "q4_cx", "q4_oth", "gp_26", "opx_26", "sbc_26", "da_26", "cx_26", "oth_26",
                "phi", "g_opx_min", "sbc_27", "sbc_ss", "oth_27", "oth_28", "oth_f", "tx_e", "tx_f", "sh_g", "px", "tp_w_dcf"]
-    ref_keys = ["oai_val", "oai_mw", "oai_opt", "oai_yr", "rpo", "rpo_24", "rpo_48", "mw_co27", "cfo_x27", "cons_rev26", "cons_eps26", "cons_tp", "tk_out_cs", "tk_hold_cs", "tk_hold_vr", "tk_capit"]
-    fm = PCT(["oth_cx", "gm_adj", "gmc_26", "hw_gm", "q4_gm", "q4_om", "fy_gm", "fy_om", "g_opx_min", "sbc_27", "sbc_ss", "tx_e", "tx_f", "sh_g", "tp_w_dcf", "rpo_24", "rpo_48"])
+    ref_keys = ["oai_val", "oai_mw", "oai_opt", "oai_yr", "rpo", "rpo_24", "rpo_48", "mw_co27", "cfo_x27", "cons_rev26", "cons_eps26", "cons_tp", "tk_out_cs", "tk_hold_cs", "tk_hold_vr", "tk_capit", "psh_nv", "pr1_nv", "pr2_nv", "psh_amd", "pr1_amd", "pr2_amd", "psh_avgo", "pr1_avgo", "pr2_avgo", "psh_mrvl", "pr1_mrvl", "pr2_mrvl", "pw_mrvl", "pk_mrvl", "fr_27", "fr_29", "w_oai"]
+    fm = PCT(["oth_cx", "gm_adj", "gmc_26", "hw_gm", "q4_gm", "q4_om", "fy_gm", "fy_om", "g_opx_min", "sbc_27", "sbc_ss", "tx_e", "tx_f", "sh_g", "tp_w_dcf", "rpo_24", "rpo_48", "fr_27", "fr_29"])
+    fm.update({k: "n3" for k in ("psh_nv", "psh_amd", "psh_avgo", "psh_mrvl", "pw_mrvl", "w_oai")})
     fm.update({"oai_mw": "n0", "oai_opt": "n0", "mw_co27": "n0", "q4_rev": "n3", "fy_rev": "n3", "q4_hw": "n3", "q4_da": "n3", "q4_cx": "n3", "q4_oth": "n3", "hw_26": "n3", "cl_26": "n3", "cons_rev26": "n3", "da_old": "n3",
                "gp_26": "n3", "opx_26": "n3", "sbc_26": "n3", "da_26": "n3", "oth_26": "n3", "oth_27": "n3", "oth_28": "n3", "oth_f": "n3", "life": "n0", "oai_val": "n0", "rpo": "n1", "cons_tp": "n2", "px": "n2"})
     drivers = [{"type": "table", "caption": "情境驅動（三情境並排，進加權目標價；取自 In 頁最後一節「情境驅動對照」）",
@@ -805,8 +839,8 @@ if "--html" in sys.argv:
         n = RCR[k]; rel = RC[f"F{n}"].value is not None
         return [f"@Recon!A{n}", f"@Recon!B{n}|{f}", f"@Recon!C{n}|{f}", f"@Recon!D{n}|{f}", f"@Recon!E{n}|{f}" if RC[f"E{n}"].value is not None else "",
                 f"@Recon!F{n}|sp1" if rel else "", f"@Recon!G{n}", f"@Recon!H{n}"]
-    RF = {"rev26": "n3", "gm26": "p1", "om26": "p1", "x27": "x1", "rpo24": "n2", "rpo48": "n2", "mw28": "n0", "oai": "n2", "tkhold": "n2", "tkcx": "n2", "rev27": "n2", "ebit28": "n2", "cx27": "n2"}
-    main_r = ["x27", "rpo24", "rpo48", "tkhold", "cx27"]
+    RF = {"rev26": "n3", "gm26": "p1", "om26": "p1", "x27": "x1", "rpo24": "n2", "rpo24c": "n2", "rpo48": "n2", "mw28": "n0", "oai": "n2", "tkhold": "n2", "tkcx": "n2", "rev27": "n2", "ebit28": "n2", "cx27": "n2"}
+    main_r = ["x27", "rpo24c", "rpo24", "rpo48", "tkhold", "cx27"]
     recon = [{"type": "table", "head": RH, "caption": "對帳要點：公司指引、RPO、容量、Tokenomics 與現金", "rows": [rrow(k, RF[k]) for k in main_r]},
              {"type": "table", "collapse": True, "summary": "展開：其他對帳項目", "head": RH, "rows": [rrow(k, RF[k]) for k in RF if k not in main_r]}]
     # 敏感度
@@ -837,7 +871,7 @@ if "--html" in sys.argv:
                                           ["Tokenomics 快照版本", f"@In!H{inrow('tk_hold_cs')}"]]},
                  {"type": "h3", "text": "上游成品"}, {"type": "upstream", "sheets": ["In"]},
                  {"type": "h3", "text": "待複核項目"},
-                 {"type": "list", "items": ["公司原文為財報新聞稿與季報（sec.gov）；招股說明書、OpenAI 合約條款與客戶集中只經二手摘要，原文待人工複核。", "@Q!A2",
+                 {"type": "list", "items": ["公司原文為財報新聞稿與季報（sec.gov）；OpenAI 承諾容量與期間已對季報原文；合約單價、招股說明書與客戶集中只經二手摘要。", "@Q!A2",
                                             "標為「未找到」的項目（見下方清單）待找到來源後補上。"]},
                  {"type": "h3", "text": "已知限制"}, {"type": "note", "parts": ["@README!A16"]},
                  {"type": "h3", "text": "附錄：版本要點"},

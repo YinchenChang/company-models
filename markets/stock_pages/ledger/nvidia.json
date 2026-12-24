@@ -17,14 +17,14 @@
   "page": "NVIDIA",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 364.816368416389,
+  "value": 363.842499005707,
   "source": "Val!B40"
  },
  {
   "page": "NVIDIA",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 1.59084137204795,
+  "value": 1.58392517700133,
   "source": "Val!B43"
  },
  {
@@ -38,21 +38,21 @@
   "page": "NVIDIA",
   "fig": "估值",
   "label": "DCF 目標價",
-  "value": 144.420516906493,
+  "value": 143.153847465945,
   "source": "Val!B214"
  },
  {
   "page": "NVIDIA",
   "fig": "估值",
   "label": "Comparable 目標價（調整後）",
-  "value": 585.212219926284,
+  "value": 584.53115054547,
   "source": "Val!B215"
  },
  {
   "page": "NVIDIA",
   "fig": "估值",
   "label": "Comparable 目標價（未調整）",
-  "value": 331.541382362419,
+  "value": 331.155534841961,
   "source": "Val!B216"
  },
  {
@@ -80,7 +80,7 @@
   "page": "NVIDIA",
   "fig": "估值",
   "label": "現行相對倍數",
-  "value": 0.424713189637594,
+  "value": 0.42520804632542,
   "source": "Val!B205"
  },
  {
@@ -94,42 +94,42 @@
   "page": "NVIDIA",
   "fig": "估值",
   "label": "12 個月後前瞻 EPS（情境加權）",
-  "value": 17.7091133483885,
+  "value": 17.6885035004525,
   "source": "Val!B35"
  },
  {
   "page": "NVIDIA",
   "fig": "估值",
   "label": "現價 ÷ 12 個月前瞻 EPS",
-  "value": 7.95127317951316,
+  "value": 7.96053764505277,
   "source": "Val!B204"
  },
  {
   "page": "NVIDIA",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 319.700154874106,
+  "value": 318.9395529974,
   "source": "Coord!C32"
  },
  {
   "page": "NVIDIA",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": 1.27043647052751,
+  "value": 1.26503485212322,
   "source": "Coord!C33"
  },
  {
   "page": "NVIDIA",
   "fig": "對帳",
   "label": "另一側讀數 DCF 目標價",
-  "value": 129.872133277583,
+  "value": 128.882806894869,
   "source": "Coord!C30"
  },
  {
   "page": "NVIDIA",
   "fig": "資料狀態",
   "label": "build_id",
-  "value": "nvidia-v0.4-65e5abcc65",
+  "value": "nvidia-v0.4-93feb42eb1",
   "source": "Sens!D984"
  },
  {
@@ -150,98 +150,98 @@
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "校準缺口全額延續案",
-  "value": 307.965176823542,
+  "value": 307.181269259344,
   "source": "Sens!C1018"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "顆數 ×0.9",
-  "value": 329.221645152928,
+  "value": 328.345133211217,
   "source": "Sens!C996"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "三案同時成立",
-  "value": 271.120737566171,
+  "value": 269.844152291302,
   "source": "Sens!C1077"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "相對倍數係數＝1",
-  "value": 237.980949634456,
+  "value": 237.154691153953,
   "source": "Sens!C990"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "倍數比停在現況的加權目標價",
-  "value": 142.61525745324656,
+  "value": 141.98192273297246,
   "source": "本頁計算：In!E165 × Val!B214 ＋（1 − In!E165）× Val!B33 × Val!B205 × Val!B35"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "模型基準 上檔",
-  "value": 1.5908413720479495,
+  "value": 1.5839251770013303,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "營收校準缺口全額延續（前一版的做法） 上檔",
-  "value": 1.1870973737499946,
+  "value": 1.1815302437497652,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "出貨量少一成 上檔",
-  "value": 1.338055889702718,
+  "value": 1.3318311048567515,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "出貨量改用資料中心層讀數 上檔",
-  "value": 1.2704364705275117,
+  "value": 1.2650348521232138,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "執行長異動三項保守假設同時成立 上檔",
-  "value": 0.9254366977987669,
+  "value": 0.9163706847812185,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "同業比較法不加歷史溢價 上檔",
-  "value": 0.6900855977176847,
+  "value": 0.6842177013165853,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "同業比較的倍數比停在現況 上檔",
-  "value": 0.012820534613220858,
+  "value": 0.008322738084070247,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "只看現金流折現 上檔",
-  "value": 0.025641069226440827,
+  "value": 0.01664547616814116,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "只看現金流折現＋資料中心層讀數 上檔",
-  "value": -0.07767818249963332,
+  "value": -0.08470414938242532,
   "source": "本頁計算：目標價 ÷ Val!B57 − 1"
  },
  {
@@ -269,21 +269,21 @@
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "現金流折現 保守 情境每股（12 個月後）",
-  "value": 96.39120030203,
+  "value": 90.0578530992895,
   "source": "Val!D20"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "同業比較：與同業同倍數",
-  "value": 331.54138236241903,
+  "value": 331.15553484196136,
   "source": "本頁計算：Val!B33 × Val!B35"
  },
  {
   "page": "NVIDIA",
   "fig": "圖1",
   "label": "同業比較：倍數比停在現況",
-  "value": 140.80999800000015,
+  "value": 140.80999799999995,
   "source": "本頁計算：Val!B33 × Val!B205 × Val!B35"
  },
  {
@@ -444,28 +444,28 @@
   "page": "NVIDIA",
   "fig": "命題",
   "label": "EPS C FY2029",
-  "value": 14.732411773722,
+  "value": 14.6199944213439,
   "source": "PL!F325"
  },
  {
   "page": "NVIDIA",
   "fig": "命題",
   "label": "EPS C FY2030",
-  "value": 15.7538833031932,
+  "value": 14.3871162079769,
   "source": "PL!G325"
  },
  {
   "page": "NVIDIA",
   "fig": "命題",
   "label": "EPS C FY2031",
-  "value": 12.8355294983573,
+  "value": 11.3471910586959,
   "source": "PL!H325"
  },
  {
   "page": "NVIDIA",
   "fig": "命題",
   "label": "EPS C FY2032",
-  "value": 9.43095916995352,
+  "value": 8.39662419387694,
   "source": "PL!I325"
  },
  {
@@ -486,7 +486,7 @@
   "page": "NVIDIA",
   "fig": "圖5",
   "label": "保守情境 NVIDIA 顆數係數 2029",
-  "value": 0.479464658196746,
+  "value": 0.440413787901235,
   "source": "In!E210"
  },
  {
@@ -521,28 +521,28 @@
   "page": "NVIDIA",
   "fig": "圖2",
   "label": "上檔歸因：DCF",
-  "value": 0.012820534613220379,
+  "value": 0.00832273808407056,
   "source": "本頁計算：In!E165 ×（Val!B214 − 現價）÷ 現價"
  },
  {
   "page": "NVIDIA",
   "fig": "圖2",
   "label": "上檔歸因：未調整同業比較",
-  "value": 0.6772650631044642,
+  "value": 0.675894963232515,
   "source": "本頁計算"
  },
  {
   "page": "NVIDIA",
   "fig": "圖2",
   "label": "上檔歸因：歷史溢價調整",
-  "value": 0.900755774330261,
+  "value": 0.8997074756847486,
   "source": "本頁計算"
  },
  {
   "page": "NVIDIA",
   "fig": "圖2",
   "label": "同業比較 ÷ DCF",
-  "value": 4.052140460798846,
+  "value": 4.083237446234372,
   "source": "本頁計算：Val!B215 ÷ Val!B214"
  },
  {
@@ -584,7 +584,7 @@
   "page": "NVIDIA",
   "fig": "表2",
   "label": "明確期現金流現值（十億美元） 保守（C）",
-  "value": 1116.95457346746,
+  "value": 1067.31836012038,
   "source": "Val!D12"
  },
  {
@@ -605,7 +605,7 @@
   "page": "NVIDIA",
   "fig": "表2",
   "label": "終值現值（十億美元） 保守（C）",
-  "value": 773.635630385131,
+  "value": 688.393158620194,
   "source": "Val!D13"
  },
  {
@@ -626,7 +626,7 @@
   "page": "NVIDIA",
   "fig": "表2",
   "label": "企業價值（十億美元） 保守（C）",
-  "value": 1890.59020385259,
+  "value": 1755.71151874058,
   "source": "Val!D14"
  },
  {
@@ -647,7 +647,7 @@
   "page": "NVIDIA",
   "fig": "表2",
   "label": "每股價值，評價日（美元） 保守（C）",
-  "value": 85.3012647922171,
+  "value": 79.7541257787681,
   "source": "Val!D19"
  },
  {
@@ -668,7 +668,7 @@
   "page": "NVIDIA",
   "fig": "表2",
   "label": "每股價值，推到 12 個月後（美元） 保守（C）",
-  "value": 96.39120030203,
+  "value": 90.0578530992895,
   "source": "Val!D20"
  },
  {
@@ -689,7 +689,7 @@
   "page": "NVIDIA",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.409203236538854,
+  "value": 0.392087852287942,
   "source": "Val!D21"
  },
  {
@@ -752,7 +752,7 @@
   "page": "NVIDIA",
   "fig": "表2",
   "label": "DCF 保守",
-  "value": 96.39120030203,
+  "value": 90.0578530992895,
   "source": "Val!D20"
  },
  {
@@ -885,546 +885,546 @@
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "同業比較法不加歷史溢價（相對倍數係數＝1） 低案",
-  "value": -0.347669210492133,
+  "value": -0.348194090019613,
   "source": "Sens!B1027"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長異動：相對倍數溢價保留 25%／75% 低案",
-  "value": -0.2607519078691,
+  "value": -0.26114556751471,
   "source": "Sens!B1028"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長異動：相對倍數溢價保留 25%／75% 高案",
-  "value": -0.0869173026230334,
+  "value": -0.0870485225049035,
   "source": "Sens!C1028"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長異動：相對倍數溢價保留 50% 低案",
-  "value": -0.173834605246067,
+  "value": -0.174097045009807,
   "source": "Sens!B1029"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長交接期情境權重偏保守 10／45／45、20／55／25 低案",
-  "value": -0.12026236730304,
+  "value": -0.123930043860261,
   "source": "Sens!B1030"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長交接期情境權重偏保守 10／45／45、20／55／25 高案",
-  "value": -0.0565378734008506,
+  "value": -0.0573583598996411,
   "source": "Sens!C1030"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長交接期情境權重偏保守 15／55／30 低案",
-  "value": -0.0860045801848324,
+  "value": -0.0875730938596246,
   "source": "Sens!B1031"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長異動：治理風險溢酬 WACC ＋0.5pt／＋2pt 低案",
-  "value": -0.00625385388762301,
+  "value": -0.00620090194096368,
   "source": "Sens!B1032"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "執行長異動：治理風險溢酬 WACC ＋0.5pt／＋2pt 高案",
-  "value": -0.0226846503045919,
+  "value": -0.0224930069704152,
   "source": "Sens!C1032"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "NVIDIA 顆數係數 ×0.9／×1.1（FY2028 起，三情境同乘） 低案",
-  "value": -0.0975688766871184,
+  "value": -0.097562450487493,
   "source": "Sens!B1033"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "NVIDIA 顆數係數 ×0.9／×1.1（FY2028 起，三情境同乘） 高案",
-  "value": 0.0975709469436621,
+  "value": 0.097564527233261,
   "source": "Sens!C1033"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Blackwell 低／高 低案",
-  "value": 0.00623465145668289,
+  "value": 0.00624052596870328,
   "source": "Sens!B1034"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Blackwell 低／高 高案",
-  "value": -0.00354625765420813,
+  "value": -0.00354929047721764,
   "source": "Sens!C1034"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Rubin 低／高 低案",
-  "value": -0.166805176841885,
+  "value": -0.166816060455653,
   "source": "Sens!B1035"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Rubin 低／高 高案",
-  "value": 0.229228026954098,
+  "value": 0.229239750446403,
   "source": "Sens!C1035"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Rubin Ultra 低／高 低案",
-  "value": -0.0442017372718619,
+  "value": -0.0442038724888341,
   "source": "Sens!B1036"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Rubin Ultra 低／高 高案",
-  "value": 0.0736629030402127,
+  "value": 0.0736664609883508,
   "source": "Sens!C1036"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Hopper 低／高 低案",
-  "value": 0.000586084013642463,
+  "value": 0.000586866447926049,
   "source": "Sens!B1037"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "GPU 模組售價：Hopper 低／高 高案",
-  "value": -0.000579780152642706,
+  "value": -0.000580554171132341,
   "source": "Sens!C1037"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "匣級加價保留比例 0／1（全不保留／全保留） 低案",
-  "value": 0.00671528629359575,
+  "value": 0.00671561067105486,
   "source": "Sens!B1038"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "匣級加價保留比例 0／1（全不保留／全保留） 高案",
-  "value": -0.00671535446679528,
+  "value": -0.00671567885137769,
   "source": "Sens!C1038"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "HBM／LPDDR 漲價吸收比例 0／1（全額轉嫁／全額吸收） 低案",
-  "value": 0.032670007925216,
+  "value": 0.0327783850425865,
   "source": "Sens!B1039"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "HBM／LPDDR 漲價吸收比例 0／1（全額轉嫁／全額吸收） 高案",
-  "value": -0.03266884188062,
+  "value": -0.0327772181727153,
   "source": "Sens!C1039"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "中國恢復 10／40（FY2028 起每年；基準 0） 低案",
-  "value": 0.0128849450977808,
+  "value": 0.012919609715184,
   "source": "Sens!B1040"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "中國恢復 10／40（FY2028 起每年；基準 0） 高案",
-  "value": 0.0515340286680277,
+  "value": 0.0516726383916137,
   "source": "Sens!C1040"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Edge Computing 毛利率 低／高 低案",
-  "value": 0.00433846416726147,
+  "value": 0.00433573942077126,
   "source": "Sens!B1041"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Edge Computing 毛利率 低／高 高案",
-  "value": -0.00433846416726436,
+  "value": -0.00433573942076859,
   "source": "Sens!C1041"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Edge Computing 營收年增 低／高 低案",
-  "value": -0.00591285884129245,
+  "value": -0.00592478468964175,
   "source": "Sens!B1042"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Edge Computing 營收年增 低／高 高案",
-  "value": 0.00565985018901416,
+  "value": 0.00567064283368834,
   "source": "Sens!C1042"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Edge Computing 季增（Q4 FY27）低／高 低案",
-  "value": -0.000738605072666321,
+  "value": -0.00074024830886732,
   "source": "Sens!B1043"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Edge Computing 季增（Q4 FY27）低／高 高案",
-  "value": 0.000739070239179185,
+  "value": 0.0007407141665845,
   "source": "Sens!C1043"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營業費用彈性（營業費用年增 ÷ 營收年增）低／高 低案",
-  "value": 0.0123698239686749,
+  "value": 0.0124023884428801,
   "source": "Sens!B1044"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營業費用彈性（營業費用年增 ÷ 營收年增）低／高 高案",
-  "value": -0.0130553829066597,
+  "value": -0.0130897823640753,
   "source": "Sens!C1044"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營業費用年增下限 低／高 低案",
-  "value": 0.0023249216650989,
+  "value": 0.00234776779257606,
   "source": "Sens!B1045"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營業費用年增下限 低／高 高案",
-  "value": -0.00327093676532641,
+  "value": -0.00327905518403793,
   "source": "Sens!C1045"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營業費用率 −2pt／＋2pt 低案",
-  "value": 0.0301732614324288,
+  "value": 0.030216458323816,
   "source": "Sens!B1046"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營業費用率 −2pt／＋2pt 高案",
-  "value": -0.0301732614324316,
+  "value": -0.0302164583238131,
   "source": "Sens!C1046"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "有效稅率 16%／18% 低案",
-  "value": 0.0116471607000792,
+  "value": 0.0116610243945099,
   "source": "Sens!B1047"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "有效稅率 16%／18% 高案",
-  "value": -0.0116471607000821,
+  "value": -0.0116610243945072,
   "source": "Sens!C1047"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "其他收益淨額 低／高 低案",
-  "value": -0.00104546139636663,
+  "value": -0.00104817381847966,
   "source": "Sens!B1048"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "其他收益淨額 低／高 高案",
-  "value": 0.00179221953662645,
+  "value": 0.00179686940311163,
   "source": "Sens!C1048"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "稀釋股數年變動 低／高 低案",
-  "value": 0.020765463357602,
+  "value": 0.0207959199013425,
   "source": "Sens!B1049"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "稀釋股數年變動 低／高 高案",
-  "value": -0.0184623133244601,
+  "value": -0.0184894022067347,
   "source": "Sens!C1049"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 營收指引 −3%／＋3%（錨點） 低案",
-  "value": -0.000293580011036632,
+  "value": -0.000294979589424815,
   "source": "Sens!B1050"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 營收指引 −3%／＋3%（錨點） 高案",
-  "value": 0.000290557801066127,
+  "value": 0.000291937172826939,
   "source": "Sens!C1050"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 毛利率指引 71%／72%（錨點） 低案",
-  "value": -0.00236756213716038,
+  "value": -0.00237074690506522,
   "source": "Sens!B1051"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 毛利率指引 71%／72%（錨點） 高案",
-  "value": 0.00236756213699296,
+  "value": 0.00237074690490302,
   "source": "Sens!C1051"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 其他收益 低／高（錨點） 低案",
-  "value": 1.01695298848625e-08,
+  "value": 1.01967527754709e-08,
   "source": "Sens!B1052"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 其他收益 低／高（錨點） 高案",
-  "value": -2.90086765719622e-09,
+  "value": -2.90862933738367e-09,
   "source": "Sens!C1052"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 稅率 16%／18%（錨點） 低案",
-  "value": 2.72656179385322e-05,
+  "value": 2.7338597737181e-05,
   "source": "Sens!B1053"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 稅率 16%／18%（錨點） 高案",
-  "value": -2.72656179414188e-05,
+  "value": -2.73385977344054e-05,
   "source": "Sens!C1053"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 股數季變動 低／高（錨點） 低案",
-  "value": 0.000600561759575235,
+  "value": 0.000601468433401919,
   "source": "Sens!B1054"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "Q4 FY27 股數季變動 低／高（錨點） 高案",
-  "value": -0.000599663738800049,
+  "value": -0.000600569056872557,
   "source": "Sens!C1054"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "FY2027 校準缺口：全額延續／補回較多 低案",
-  "value": -0.15583508996493,
+  "value": -0.155730102726329,
   "source": "Sens!B1055"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "FY2027 校準缺口：全額延續／補回較多 高案",
-  "value": 0.101887385560464,
+  "value": 0.101892519331428,
   "source": "Sens!C1055"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "折舊 ÷ 營收 低／高（原則 35） 低案",
-  "value": -4.52849026558733e-05,
+  "value": -4.50403404104183e-05,
   "source": "Sens!B1056"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "折舊 ÷ 營收 低／高（原則 35） 高案",
-  "value": 0.00019964858465138,
+  "value": 0.000198570377496932,
   "source": "Sens!C1056"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "資本支出 ÷ 營收 低／高（原則 35） 低案",
-  "value": 0.00108735771515112,
+  "value": 0.00108148541271391,
   "source": "Sens!B1057"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "資本支出 ÷ 營收 低／高（原則 35） 高案",
-  "value": -0.000742908659922548,
+  "value": -0.000738896563185154,
   "source": "Sens!C1057"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "評價股數只計流通股（原則 11 原口徑） 低案",
-  "value": 0.00139523714681577,
+  "value": 0.00138682870843265,
   "source": "Sens!B1058"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "WACC ±1pt 低案",
-  "value": 0.0139364189333862,
+  "value": 0.0138181508108659,
   "source": "Sens!B1059"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "WACC ±1pt 高案",
-  "value": -0.0120937985231151,
+  "value": -0.0119914759100609,
   "source": "Sens!C1059"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "β 低／高 低案",
-  "value": 0.0188340615626812,
+  "value": 0.0186678285378765,
   "source": "Sens!B1060"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "β 低／高 高案",
-  "value": -0.0151837084390426,
+  "value": -0.0150491571605605,
   "source": "Sens!C1060"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "ERP 低／高 低案",
-  "value": 0.0244019066755248,
+  "value": 0.0241866424458292,
   "source": "Sens!B1061"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "ERP 低／高 高案",
-  "value": -0.0186064335581864,
+  "value": -0.0184414682484368,
   "source": "Sens!C1061"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "永續成長率 g ±1pt 低案",
-  "value": -0.000941760098017164,
+  "value": -0.000933600242503774,
   "source": "Sens!B1062"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "永續成長率 g ±1pt 高案",
-  "value": 0.000941760098017053,
+  "value": 0.000933600242503996,
   "source": "Sens!C1062"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.006581490649191,
+  "value": 0.00652446549716723,
   "source": "Sens!C1063"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "資本支出 ÷ 營收 ±1pt 低案",
-  "value": 0.00200399237809701,
+  "value": 0.00199316976731456,
   "source": "Sens!B1064"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "資本支出 ÷ 營收 ±1pt 高案",
-  "value": -0.00200399237809712,
+  "value": -0.00199316976731445,
   "source": "Sens!C1064"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營運資金 ÷ 營收 低／高 低案",
-  "value": 0.00153213286617859,
+  "value": 0.00150528615991496,
   "source": "Sens!B1065"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "營運資金 ÷ 營收 低／高 高案",
-  "value": -0.00175916478144611,
+  "value": -0.00172833992206234,
   "source": "Sens!C1065"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.006045555578989,
+  "value": -0.00606173725557979,
   "source": "Sens!B1066"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "終值改用 FCFF ×（1＋g） 高案",
-  "value": 0.0205476612985114,
+  "value": 0.0203798431244753,
   "source": "Sens!C1067"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "DCF 權重 0.3／0.7 低案",
-  "value": 0.241651275096674,
+  "value": 0.242619982154752,
   "source": "Sens!B1068"
  },
  {
   "page": "NVIDIA",
   "fig": "圖3-4",
   "label": "DCF 權重 0.3／0.7 高案",
-  "value": -0.241651275096674,
+  "value": -0.242619982154752,
   "source": "Sens!C1068"
  },
  {
   "page": "NVIDIA",
   "fig": "圖4",
   "label": "DCF 金額占比",
-  "value": 0.197935906129157,
+  "value": 0.19672502230656,
   "source": "Val!B206"
  },
  {
@@ -1802,14 +1802,14 @@
   "page": "NVIDIA",
   "fig": "表4",
   "label": "FY2029 EPS 21",
-  "value": 14.732411773722,
+  "value": 14.6199944213439,
   "source": "Sens!I21"
  },
  {
   "page": "NVIDIA",
   "fig": "表4",
   "label": "FY2029 相對基準 21",
-  "value": -0.397671750133513,
+  "value": -0.402267884707573,
   "source": "Sens!J21"
  },
  {
@@ -1928,7 +1928,7 @@
   "page": "NVIDIA",
   "fig": "表5",
   "label": "隱含本益比",
-  "value": 7.95127317951316,
+  "value": 7.96053764505277,
   "source": "RevDCF!B95"
  },
  {
@@ -1942,14 +1942,14 @@
   "page": "NVIDIA",
   "fig": "表5",
   "label": "本益比差距",
-  "value": -0.759386435885196,
+  "value": -0.759106083792798,
   "source": "RevDCF!D95"
  },
  {
   "page": "NVIDIA",
   "fig": "表5",
   "label": "降級所需係數",
-  "value": 0.838536278978309,
+  "value": 0.84333830224923,
   "source": "Recon!B51"
  },
  {
@@ -2922,28 +2922,28 @@
   "page": "NVIDIA",
   "fig": "圖5",
   "label": "營收 C F",
-  "value": 619.136503669465,
+  "value": 614.964808387398,
   "source": "PL!F320"
  },
  {
   "page": "NVIDIA",
   "fig": "圖5",
   "label": "營收 C G",
-  "value": 652.629957062825,
+  "value": 602.608324205363,
   "source": "PL!G320"
  },
  {
   "page": "NVIDIA",
   "fig": "圖5",
   "label": "營收 C H",
-  "value": 676.808931706271,
+  "value": 602.580304737433,
   "source": "PL!H320"
  },
  {
   "page": "NVIDIA",
   "fig": "圖5",
   "label": "營收 C I",
-  "value": 690.345110340396,
+  "value": 614.631910832182,
   "source": "PL!I320"
  },
  {
@@ -3489,28 +3489,28 @@
   "page": "NVIDIA",
   "fig": "表8",
   "label": "顆數 低",
-  "value": -0.09756887668711844,
+  "value": -0.09756245048749301,
   "source": "Sens!D996"
  },
  {
   "page": "NVIDIA",
   "fig": "表8",
   "label": "顆數 高",
-  "value": 0.09757094694366208,
+  "value": 0.09756452723326103,
   "source": "Sens!F996"
  },
  {
   "page": "NVIDIA",
   "fig": "表8",
   "label": "校準缺口延續",
-  "value": -0.15583508996493,
+  "value": -0.155730102726329,
   "source": "Sens!D1018"
  },
  {
   "page": "NVIDIA",
   "fig": "表8",
   "label": "校準高值",
-  "value": 0.1018873855604643,
+  "value": 0.101892519331428,
   "source": "Sens!F1018"
  },
  {
@@ -3538,14 +3538,14 @@
   "page": "NVIDIA",
   "fig": "表8",
   "label": "Rubin 低",
-  "value": -0.166805176841885,
+  "value": -0.1668160604556533,
   "source": "Sens!D998"
  },
  {
   "page": "NVIDIA",
   "fig": "表8",
   "label": "Rubin 高",
-  "value": 0.2292280269540976,
+  "value": 0.2292397504464032,
   "source": "Sens!F998"
  },
  {
@@ -3580,14 +3580,14 @@
   "page": "NVIDIA",
   "fig": "表8",
   "label": "RU 低",
-  "value": -0.04420173727186194,
+  "value": -0.04420387248883406,
   "source": "Sens!D999"
  },
  {
   "page": "NVIDIA",
   "fig": "表8",
   "label": "RU 高",
-  "value": 0.07366290304021272,
+  "value": 0.07366646098835083,
   "source": "Sens!F999"
  },
  {
@@ -3601,14 +3601,14 @@
   "page": "NVIDIA",
   "fig": "表8",
   "label": "吸收 0",
-  "value": 0.03267000792521602,
+  "value": 0.03277838504258646,
   "source": "Sens!D1002"
  },
  {
   "page": "NVIDIA",
   "fig": "表8",
   "label": "吸收 1",
-  "value": -0.03266884188062003,
+  "value": -0.03277721817271528,
   "source": "Sens!F1002"
  },
  {
@@ -3622,7 +3622,7 @@
   "page": "NVIDIA",
   "fig": "表8",
   "label": "不加溢價",
-  "value": -0.347669210492133,
+  "value": -0.348194090019613,
   "source": "Sens!D990"
  },
  {
@@ -4322,7 +4322,7 @@
   "page": "NVIDIA",
   "fig": "表9",
   "label": "超出正常水位的存貨，承諾全額執行（十億美元） 保守（C）",
-  "value": 35.6178205166908,
+  "value": 35.9468491505161,
   "source": "Recon!D95"
  },
  {
@@ -4357,7 +4357,7 @@
   "page": "NVIDIA",
   "fig": "表9",
   "label": "要回到正常水位需取消或改期的承諾比例 保守（C）",
-  "value": 0.130947869546657,
+  "value": 0.132157533641603,
   "source": "Recon!D97"
  },
  {
@@ -4406,14 +4406,14 @@
   "page": "NVIDIA",
   "fig": "表10",
   "label": "991 低",
-  "value": 269.689804329939,
+  "value": 268.826643116892,
   "source": "Sens!C991"
  },
  {
   "page": "NVIDIA",
   "fig": "表10",
   "label": "991 高",
-  "value": 333.107513720905,
+  "value": 332.170547042769,
   "source": "Sens!E991"
  },
  {
@@ -4427,14 +4427,14 @@
   "page": "NVIDIA",
   "fig": "表10",
   "label": "993 低",
-  "value": 320.942688319736,
+  "value": 318.751482145703,
   "source": "Sens!C993"
  },
  {
   "page": "NVIDIA",
   "fig": "表10",
   "label": "993 高",
-  "value": 344.190426764305,
+  "value": 342.973090000953,
   "source": "Sens!E993"
  },
  {
@@ -4448,14 +4448,14 @@
   "page": "NVIDIA",
   "fig": "表10",
   "label": "995 低",
-  "value": 362.534860152499,
+  "value": 361.586347347418,
   "source": "Sens!C995"
  },
  {
   "page": "NVIDIA",
   "fig": "表10",
   "label": "995 高",
-  "value": 356.540636673472,
+  "value": 355.658587139439,
   "source": "Sens!E995"
  },
  {
@@ -4756,84 +4756,84 @@
   "page": "NVIDIA",
   "fig": "表11",
   "label": "12 個月後前瞻 EPS（美元，情境加權） 現行",
-  "value": 17.7091133483885,
+  "value": 17.6885035004525,
   "source": "Coord!B29"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "12 個月後前瞻 EPS（美元，情境加權） 另一側",
-  "value": 15.4188376866988,
+  "value": 15.4027425398027,
   "source": "Coord!C29"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "12 個月後前瞻 EPS（美元，情境加權） 差",
-  "value": -0.129327517229885,
+  "value": -0.129222970195944,
   "source": "Coord!D29"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "DCF 目標價（美元） 現行",
-  "value": 144.420516906493,
+  "value": 143.153847465945,
   "source": "Coord!B30"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "DCF 目標價（美元） 另一側",
-  "value": 129.872133277583,
+  "value": 128.882806894869,
   "source": "Coord!C30"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "DCF 目標價（美元） 差",
-  "value": -0.100736266152055,
+  "value": -0.099690234134089,
   "source": "Coord!D30"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "同業比較目標價（美元） 現行",
-  "value": 585.212219926284,
+  "value": 584.53115054547,
   "source": "Coord!B31"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "同業比較目標價（美元） 另一側",
-  "value": 509.52817647063,
+  "value": 508.996299099932,
   "source": "Coord!C31"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "同業比較目標價（美元） 差",
-  "value": -0.129327517229883,
+  "value": -0.129222970195944,
   "source": "Coord!D31"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "加權目標價（美元） 現行",
-  "value": 364.816368416389,
+  "value": 363.842499005707,
   "source": "Coord!B32"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "加權目標價（美元） 另一側",
-  "value": 319.700154874106,
+  "value": 318.9395529974,
   "source": "Coord!C32"
  },
  {
   "page": "NVIDIA",
   "fig": "表11",
   "label": "加權目標價（美元） 差",
-  "value": -0.123668282040428,
+  "value": -0.123413142035403,
   "source": "Coord!D32"
  },
  {
@@ -5141,7 +5141,7 @@
   "page": "NVIDIA",
   "fig": "待決定",
   "label": "溢價用最近一年共識口徑的加權目標價",
-  "value": 207.02168466124058,
+  "value": 206.23145654153308,
   "source": "本頁計算：In!E165 × Val!B214 ＋（1 − In!E165）× Val!B33 × 圖 8 最近一年比值 × Val!B35"
  },
  {
@@ -5155,14 +5155,14 @@
   "page": "NVIDIA",
   "fig": "待決定",
   "label": "同業中位數改用 Broadcom 最新值",
-  "value": 381.67249110346063,
+  "value": 380.67900455449916,
   "source": "本頁計算"
  },
  {
   "page": "NVIDIA",
   "fig": "待決定",
   "label": "同業中位數與溢價都改用最新值",
-  "value": 214.78774921835927,
+  "value": 213.9884829606923,
   "source": "本頁計算"
  },
  {
@@ -5176,14 +5176,14 @@
   "page": "NVIDIA",
   "fig": "風險",
   "label": "中國 10",
-  "value": 0.01288494509778082,
+  "value": 0.01291960971518402,
   "source": "Sens!D1003"
  },
  {
   "page": "NVIDIA",
   "fig": "風險",
   "label": "中國 40",
-  "value": 0.0515340286680277,
+  "value": 0.05167263839161373,
   "source": "Sens!F1003"
  },
  {

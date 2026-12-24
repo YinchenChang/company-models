@@ -120,6 +120,13 @@
      "anchor_close": 122.279999
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E130",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "CBRS"
   }
  ]
 }

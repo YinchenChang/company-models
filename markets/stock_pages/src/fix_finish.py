@@ -26,7 +26,8 @@ f = lambda v: f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.1f}" if abs(v) >= 100 el
 p = lambda u: f"{u:+.1%}".replace("-", "−")
 e = H.escape
 b0 = d["prev"]; u0, u1 = b0["tp"] / px - 1, tp / px - 1
-r1 = re.search(r"<b>評等：([^。<]+)。</b>", t)[1]            # 頁首的投資建議（收支關卡已套用）
+_r = re.search(r"<b>評等：([^。<]+)。</b>", t)
+r1 = d.get("rating") or (_r[1] if _r else rating(u1))   # 註記檔指定的評等優先；否則讀頁首的投資建議（收支關卡已套用）
 r0 = b0.get("rating") or rating(u0)
 if r1 == "收支不足" and "rating" not in b0:
     raise SystemExit(f"{key}：本版是收支不足，fix_notes 的 prev 要寫 rating（前版投資建議）")

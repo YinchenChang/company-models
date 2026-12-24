@@ -167,7 +167,7 @@
    "cell": "C27",
    "kind": "scale",
    "symbol": "NVDA",
-   "anchor": 10.38,
+   "anchor": 7.907252,
    "anchor_close": 125.529999
   },
   {
@@ -175,7 +175,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "AVGO",
-   "anchor": 17.5,
+   "anchor": 14.260017,
    "anchor_close": 304.410004
   },
   {
@@ -183,7 +183,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "INTC",
-   "anchor": 33.23,
+   "anchor": 28.737951,
    "anchor_close": 51.279999
   },
   {
@@ -191,7 +191,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "QCOM",
-   "anchor": 16.2,
+   "anchor": 14.701009,
    "anchor_close": 149.940002
   },
   {
@@ -199,7 +199,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "MRVL",
-   "anchor": 21.66,
+   "anchor": 14.893669,
    "anchor_close": 122.279999
   }
  ]

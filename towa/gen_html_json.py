@@ -46,10 +46,13 @@ def _shift_scn(blocks):
             d = new_h - old_h
             if d:
                 blocks[i_] = json.loads(re.sub(r"In!([A-Z]+)(\d+)", lambda m: f"In!{m.group(1)}{int(m.group(2)) + d}" if int(m.group(2)) >= old_h else m.group(0), json.dumps(b, ensure_ascii=False)))
+            _r0 = new_h + 1   # v0.4.0：情境專屬輸入增加（次年營收、延續比例），列數改依 In 頁實際列
+            while wb["In"].cell(_r0 + len(blocks[i_]["rows"]), 1).value:
+                _q = _r0 + len(blocks[i_]["rows"]); blocks[i_]["rows"].append([f"@In!{c_}{_q}" for c_ in "BDEFC"])
             nb_ = len(blocks[i_]["rows"])
             assert wb["In"].cell(new_h + nb_, 1).value and not wb["In"].cell(new_h + nb_ + 1, 1).value, ("情境驅動表列數與 In 頁不符", new_h, nb_)
             # v0.3.3（第三輪修正第 15、31、39 項）：三情境欄依單位格式化（% 與 pt 列顯示百分比、年度列不加千分位）
-            _UF = {"%": "p1", "pt": "p1", "x": "n2", "年": "yr", "EB": "n2", "US$B": "n1", "千片": "n0"}
+            _UF = {"%": "p1", "pt": "p1", "x": "n2", "年": "yr", "EB": "n2", "US$B": "n1", "¥B": "n1", "千片": "n0"}
             for row_ in blocks[i_]["rows"]:
                 r_ = int(re.search(r"In!B(\d+)", row_[0]).group(1)); f_ = _UF.get(str(wb["In"].cell(r_, 3).value or ""))
                 if f_:
@@ -153,12 +156,15 @@ SPEC = {
   [B_CO, [
     ["FY2025 實績與訂單", ["a25_rev", "a25_gp", "a25_oi", "a25_ni", "a25_eps", "ord_25", "bl_25", "sh"]],
     ["FY2026 實績、公司指引與錨點", ["q1_rev", "q1_oi", "q1_ni", "q1_eps", "h1_rev", "h1_oi", "h1_ni", "h1_eps", "ord_26q1", "ord_26h1", "h1g_rev", "h1g_oi", "g26o_rev", "g26o_oi", "g26_rev", "g26_oi", "g26_ni", "g26_eps", "h2g_rev", "h2g_oi", "h2g_ni", "g26_semi", "g26_las", "g_anc"]],
+    ["次年營收：在手訂單、接單與公司說法", ["bl_26h1", "ord_yoy25", "rev27_A", "rev27_B", "rev27_C", "ord_h2C", "carry_A", "carry_B", "carry_C"]],
     ["利潤率與股數", ["im", "ima_A", "ima_B", "ima_C", "nioi", "shares"]],
-    ["共識與市場倍數", ["cons_rev26", "cons_oi26", "cons_ni26", "cons_tp", "cons_feps", "sa_fpe", "sa_ttm", "px"]],
+    ["共識與市場倍數", ["cons_rev26", "cons_oi26", "cons_ni26", "cons_tp", "cons_feps", "sa_fpe", "sa_ttm", "px", "peps_6146", "peps_7729", "peps_0522", "peps_BESI", "peps_KLIC"]],
     ["循環位置（設備市場見頂年）", ["pk_A", "pk_B", "pk_C"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta", "beta_u", "beta_u_med", "beta_du", "beta_de", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]],
+    ["目標時點與每股盈餘的年度權重（由股價日自動算）", ["px_d", "tgt_d", "ntm_a", "ntm_b", "ntm_c"]],
+    ["中國營收與出口管制法案（折損只進保守情境）", ["cn_sh", "cn_cutC", "cn_cutAB"]],
     ["目標價規則、情境權重與收斂期", ["tp_w_dcf", "tp_wA", "tp_wB", "tp_wC", "tp_g", "nim10"]]]]],
  "blocks_to": {},
  "main": {
@@ -209,7 +215,7 @@ def _v13(cfg):
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver", "ver36"], range(r13 + 1, r13 + 11)))
     assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.5"), RD[f"A{RM['ver']}"].value
-    assert str(RD[f"A{RM['ver36']}"].value).startswith("v0.3.10"), RD[f"A{RM['ver36']}"].value   # v0.3.6：滾入第二季
+    assert str(RD[f"A{RM['ver36']}"].value).startswith("v0.4.0"), RD[f"A{RM['ver36']}"].value   # v0.3.6：滾入第二季
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n2", "¥B": "n1", "百萬股": "n1", "¥": "n1", "x": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -223,17 +229,17 @@ def _v13(cfg):
     pa, pbb, pc = fnd(PLW, "情境 A"), fnd(PLW, "情境 B"), fnd(PLW, "情境 C")
     revA, revB, revC = pa + 1, pbb + 1, pc + 1
     assert all(PLW.cell(x, 1).value == "營收" for x in (revA, revB, revC)) and PLW.cell(revA, 2).value == "¥B"
-    segs = [revB + i for i in (2, 3, 4, 5, 6, 7)]
-    assert [PLW.cell(x, 1).value.strip() for x in segs] == ["AI 封膠（HBM＋2.5D）", "非 AI 封膠設備與模具", "其他半導體（切割等）", "新事業（TSS 等）", "醫療器材", "雷射"], [PLW.cell(x, 1).value for x in segs]
+    segs = [revB + i for i in (2, 3, 4, 5, 6, 7, 14)]
+    assert [PLW.cell(x, 1).value.strip() for x in segs] == ["AI 封膠（HBM＋2.5D）", "非 AI 封膠設備與模具", "其他半導體（切割等）", "新事業（TSS 等）", "醫療器材", "雷射", "訂單補足（不拆產品）"], [PLW.cell(x, 1).value for x in segs]
     rb = fnd(PLW, "情境 B（基準）：")
     prow = lambda lab_, start=rb: next(r for r in range(start, PLW.max_row + 1) if str(PLW.cell(r, 1).value or "").strip().startswith(lab_))
     th = S["thesis"]["blocks"]
     chart1 = {"type": "theme", "title": "營收組成（情境 B）與三情境營收（十億日圓）", "x": f"@PL!C{hdr}:G{hdr}", "fmt": "n0", "stack": True, "pad": 1.3,
               "total": f"@PL!C{revB}:G{revB}",
-              "bars": [{"name": f"@PL!A{r}", "y": f"@PL!C{r}:G{r}", "color": c} for r, c in zip(segs, ("#0b7a80", "#6fc7cb", "#c29a2b", "#8a8c8c", "#b9b9b9", "#6f6bae"))],
+              "bars": [{"name": f"@PL!A{r}", "y": f"@PL!C{r}:G{r}", "color": c} for r, c in zip(segs, ("#0b7a80", "#6fc7cb", "#c29a2b", "#8a8c8c", "#b9b9b9", "#6f6bae", "#d98c6a"))],
               "lines": [{"name": [f"@PL!A{pa}", "營收"], "y": f"@PL!C{revA}:G{revA}", "color": "#0b7a80", "dash": True},
                         {"name": [f"@PL!A{pc}", "營收"], "y": f"@PL!C{revC}:G{revC}", "color": "#b4472f", "dash": True}],
-              "caption": "堆疊＝情境 B（基準）的 AI 封膠、非 AI 封膠、其他半導體、新事業、醫療器材與雷射，頂端數字＝情境 B 營收；虛線＝情境 A、情境 C 的營收。FY2026 為上半實績加下半公司指引的錨點；三情境的差異來自 HBM 位元、CoWoS 片數（加速器顆數）、設備市場與 AI 封膠市占。"}
+              "caption": "堆疊＝情境 B（基準）的 AI 封膠、非 AI 封膠、其他半導體、新事業、醫療器材、雷射與訂單補足（公司訂單高於產能推導的部分），頂端數字＝情境 B 營收；虛線＝情境 A、情境 C 的營收。FY2026 為上半實績加下半公司指引的錨點；FY2027 對齊公司說法與在手訂單；三情境的差異來自次年接單、HBM 位元、CoWoS 片數（加速器顆數）、設備市場與 AI 封膠市占。"}
     i_obs = next(i for i, b in enumerate(th) if b["type"] == "h3" and b.get("text") == "重點觀察")
     th[i_obs + 1] = {"type": "list", "ordered": True, "items": [f"@README!A{RM[k]}" for k in ("o1", "o2", "o3", "o4", "o5")]}
     th.insert(0, chart1)
@@ -351,17 +357,18 @@ def _v13(cfg):
     cy = [prow(x) for x in ("HBM 出貨位元", "HBM 堆疊數", "HBM 封膠新機需求", "CoWoS 片數需求", "2.5D 封膠新機需求", "非 AI 封裝設備指數", "設備總額")]
     e0 = prow("E. 損益")
     fy = [prow(x, e0) for x in ("HBM 封膠", "CoWoS 等 2.5D 封膠", "非 AI 封膠設備與模具", "其他半導體（切割等）", "新事業（TSS 等）", "醫療器材", "雷射", "AI 封膠合計", "半導體製造裝置事業營收")]
+    r_sup = prow("訂單補足", e0)
     r_rev = next(r for r in range(fy[-1], PLW.max_row + 1) if PLW.cell(r, 1).value == "營收")
     r_aish = prow("AI 封膠占營收", r_rev)
     pr = [next(r for r in range(r_rev, PLW.max_row + 1) if PLW.cell(r, 1).value == "營業利益")] + [prow(x, r_rev) for x in ("營業利益率", "淨利", "EPS")]
     seg_tbl = {"type": "table", "caption": "營收推導（情境 B）：上半段為日曆年堆疊數、片數與設備市場，下半段為會計年度營收（FY＝四分之三當年＋四分之一次年）", "head": [f"@PL!A{bh}", f"@PL!B{bh}"] + [f"@PL!{c}{bh}" for c in "CDEFG"],
                "rows": [{"sub": "一、日曆年：HBM 位元 → 堆疊數 → 封膠新機需求；CoWoS 片數 → 新機需求；非 AI 封裝設備與設備總額"}] + seg(cy)
-                       + [{"sub": "二、會計年度營收：AI 封膠（校準後）＋非 AI 封膠＋其他半導體＋其他事業"}] + seg(fy + [r_rev, r_aish])
+                       + [{"sub": "二、會計年度營收：AI 封膠（校準後）＋非 AI 封膠＋其他半導體＋訂單補足＋其他事業"}] + seg(fy[:4] + [r_sup] + fy[4:] + [r_rev, r_aish])
                        + [{"sub": "三、營業利益與每股盈餘"}] + seg(pr)}
     seg_chart = {"type": "theme", "title": "營收組成（十億日圓；情境 B）與 AI 封膠占營收（右軸）", "x": f"@PL!C{bh}:G{bh}", "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.25,
-                 "bars": [{"name": f"@PL!A{r}", "y": f"@PL!C{r}:G{r}", "color": c} for r, c in zip(fy[:7], ("#0b7a80", "#6fc7cb", "#c29a2b", "#8a8c8c", "#b9b9b9", "#6f6bae", "#3b3838"))],
+                 "bars": [{"name": f"@PL!A{r}", "y": f"@PL!C{r}:G{r}", "color": c} for r, c in zip(fy[:7] + [r_sup], ("#0b7a80", "#6fc7cb", "#c29a2b", "#8a8c8c", "#b9b9b9", "#6f6bae", "#3b3838", "#d98c6a"))],
                  "lines": [{"name": f"@PL!A{r_aish}", "y": f"@PL!C{r_aish}:G{r_aish}", "axis": "r", "color": "#b4472f", "labels": True}],
-                 "caption": "長條＝HBM 封膠、CoWoS 等先進封裝封膠、非 AI 封膠、其他半導體、新事業、醫療器材與雷射（會計年度）；折線＝AI 封膠占營收。FY2025 為實績校準、FY2026 為錨點、FY2027 起為情境 B 推導。"}
+                 "caption": "長條＝HBM 封膠、CoWoS 等先進封裝封膠、非 AI 封膠、其他半導體、新事業、醫療器材、雷射與訂單補足（會計年度）；折線＝AI 封膠占營收。FY2025 為實績校準、FY2026 為錨點、FY2027 對齊公司說法、FY2028 起為情境 B 推導加延續的訂單補足。"}
     dr = S["drivers"]["blocks"]
     d_intro = S["drivers"].pop("intro", None)
     S["drivers"].update(title="驅動因子：營收推導")

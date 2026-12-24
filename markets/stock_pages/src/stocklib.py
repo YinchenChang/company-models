@@ -1,6 +1,6 @@
 """個股閱讀頁共用元件：讀個股模型（計算程式輸出的活頁簿，經 tools/textdb/export_cells.py 轉成文字）、龍捲風圖、頁面骨架。
 只用標準函式庫與 lib.py（Nomics 閱讀頁 v3 的共用元件）。頁上每個數字都經 reg() 登錄來源格。"""
-import csv, os, subprocess, sys, glob, statistics
+import csv, os, subprocess, sys, glob, statistics, tempfile
 import lib
 from lib import reg, esc, fmt, pct, C, tag, table, card, line_chart, bar_chart, hbar_chart
 
@@ -14,7 +14,7 @@ class WB:
         assert len(paths) == 1, paths
         self.path = paths[0]
         self.rel = os.path.relpath(self.path, REPO)
-        out = "/tmp/x/wb_" + page
+        out = tempfile.mkdtemp(prefix="wb_" + page + "_")   # 每次執行用自己的暫存資料夾，並行時不互相覆蓋
         os.makedirs(out, exist_ok=True)
         subprocess.run([sys.executable, os.path.join(REPO, "tools/textdb/export_cells.py"), self.path, "--out", out], check=True, capture_output=True)
         self.cells = {}

@@ -17,14 +17,14 @@
   "page": "Supermicro",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 69.2462359710146,
+  "value": 68.9372939298279,
   "source": "Val!B39"
  },
  {
   "page": "Supermicro",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 1.52723488945309,
+  "value": 1.51595963247547,
   "source": "Val!B42"
  },
  {
@@ -38,21 +38,21 @@
   "page": "Supermicro",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 81.6820536769945,
+  "value": 81.3245151610433,
   "source": "Val!B24"
  },
  {
   "page": "Supermicro",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 56.8104182650347,
+  "value": 56.5500726986126,
   "source": "Val!B156"
  },
  {
   "page": "Supermicro",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 61.0021477896093,
+  "value": 60.7225927501594,
   "source": "Val!B35"
  },
  {
@@ -115,7 +115,7 @@
   "page": "Supermicro",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 36.2449067860522,
+  "value": 34.4572142062962,
   "source": "Val!D21"
  },
  {
@@ -150,28 +150,28 @@
   "page": "Supermicro",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 6.71445056758515,
+  "value": 6.68368020028956,
   "source": "Val!B34"
  },
  {
   "page": "Supermicro",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 63.6075955422077,
+  "value": 63.3674912878927,
   "source": "Coord!C11"
  },
  {
   "page": "Supermicro",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0814288365243008,
+  "value": -0.0807952027766685,
   "source": "Coord!D11"
  },
  {
   "page": "Supermicro",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": 1.3214450927813,
+  "value": 1.31268216379171,
   "source": "Coord!C14"
  },
  {
@@ -402,105 +402,105 @@
   "page": "Supermicro",
   "fig": "圖1",
   "label": "營運單項：每顆系統價值 2028–29（高案）（相對基準）",
-  "value": 0.178455899779364,
+  "value": 0.17852465162813,
   "source": "Sens!C889"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "營運單項：每顆系統價值 2028–29（高案） 的目標價",
-  "value": 81.60363531755617,
+  "value": 81.24430031283643,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C889）"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "營運單項：AI 部署（高案）（相對基準）",
-  "value": 0.175326583050404,
+  "value": 0.175206515636817,
   "source": "Sens!C886"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "營運單項：AI 部署（高案） 的目標價",
-  "value": 81.38694191291457,
+  "value": 81.01555699670415,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C886）"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 75.329072436243,
+  "value": 74.9664881525827,
   "source": "Sens!C798"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 64.2650923419133,
+  "value": 63.9991556670722,
   "source": "Sens!E798"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 71.3421007333019,
+  "value": 71.02355395560134,
   "source": "本頁計算：In!E72 × Val!B24 ＋（1 − 權重）× Val!B35"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": 1.5272348894530876,
+  "value": 1.5159596324754712,
   "source": "本頁計算：目標價 ÷ In!E61 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": 1.3214450927813028,
+  "value": 1.3126821637917043,
   "source": "本頁計算：目標價 ÷ In!E61 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "營運單項：每顆系統價值 2028–29（高案） 上檔",
-  "value": 1.97823486560424,
+  "value": 1.9651204493735923,
   "source": "本頁計算：目標價 ÷ In!E61 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "營運單項：AI 部署（高案） 上檔",
-  "value": 1.970326347186663,
+  "value": 1.9567721531643851,
   "source": "本頁計算：目標價 ÷ In!E61 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": 1.7492362203008396,
+  "value": 1.7360032172475437,
   "source": "本頁計算：目標價 ÷ In!E61 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": 1.345441326347201,
+  "value": 1.3357356082873069,
   "source": "本頁計算：目標價 ÷ In!E61 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": 1.603726304135106,
+  "value": 1.592100509328516,
   "source": "本頁計算：目標價 ÷ In!E61 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 0.6248715095230902,
+  "value": 0.6276718671905668,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
@@ -521,7 +521,7 @@
   "page": "Supermicro",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 30.4911341726026,
+  "value": 29.2042000930989,
   "source": "Val!D15"
  },
  {
@@ -542,7 +542,7 @@
   "page": "Supermicro",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.667035202030529,
+  "value": 0.609594084937502,
   "source": "Val!D22"
  },
  {
@@ -563,14 +563,14 @@
   "page": "Supermicro",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": 0.32280681700920444,
+  "value": 0.257562562273584,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Supermicro",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": 1.981096849525347,
+  "value": 1.9680479985782227,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -682,259 +682,259 @@
   "page": "Supermicro",
   "fig": "圖3",
   "label": "AI 部署 低案",
-  "value": -0.175063236984242,
+  "value": -0.174936268923271,
   "source": "Sens!B886"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "AI 部署 高案",
-  "value": 0.175326583050404,
+  "value": 0.175206515636817,
   "source": "Sens!C886"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "FY2027 營收指引 低案",
-  "value": -0.0233883891157264,
+  "value": -0.0234932040317409,
   "source": "Sens!B887"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "FY2027 營收指引 高案",
-  "value": 0.023389076986029,
+  "value": 0.0234938949847288,
   "source": "Sens!C887"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "美超微份額 低案",
-  "value": -0.0373328845662023,
+  "value": -0.037500191649259,
   "source": "Sens!B888"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "美超微份額 高案",
-  "value": 0.0244895470139928,
+  "value": 0.0245992967620754,
   "source": "Sens!C888"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "每顆系統價值 2028–29 低案",
-  "value": -0.131960986283098,
+  "value": -0.131767286743382,
   "source": "Sens!B889"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "每顆系統價值 2028–29 高案",
-  "value": 0.178455899779364,
+  "value": 0.17852465162813,
   "source": "Sens!C889"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "AI 毛利率變動 低案",
-  "value": -0.0721189282579864,
+  "value": -0.0724421287730348,
   "source": "Sens!B890"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "AI 毛利率變動 高案",
-  "value": 0.0472185103822169,
+  "value": 0.0474301198340485,
   "source": "Sens!C890"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "非 AI 毛利率 低案",
-  "value": 0.0435632024195438,
+  "value": 0.0435297816495674,
   "source": "Sens!B891"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "非 AI 毛利率 高案",
-  "value": -0.0653448036293156,
+  "value": -0.0652946724743518,
   "source": "Sens!C891"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "非 AI 營收成長 低案",
-  "value": -0.0350749790851934,
+  "value": -0.0353042815800416,
   "source": "Sens!B892"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "非 AI 營收成長 高案",
-  "value": 0.0426776103619904,
+  "value": 0.0430136540024419,
   "source": "Sens!C892"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "營業費用彈性 低案",
-  "value": 0.0291110518338022,
+  "value": 0.0292217830400379,
   "source": "Sens!B893"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "營業費用彈性 高案",
-  "value": -0.0631547555490304,
+  "value": -0.0633945275412154,
   "source": "Sens!C893"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "淨利 ÷ 營業利益 低案",
-  "value": -0.0266057129792264,
+  "value": -0.0271918312315385,
   "source": "Sens!B894"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "淨利 ÷ 營業利益 高案",
-  "value": 0.0204126529543118,
+  "value": 0.0207687151909537,
   "source": "Sens!C894"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "股數年變動 低案",
-  "value": 0.00537513450271021,
+  "value": 0.00536689333129114,
   "source": "Sens!B895"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "股數年變動 高案",
-  "value": -0.0104059612634169,
+  "value": -0.0103902072325199,
   "source": "Sens!C895"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 低案",
-  "value": 0.087843568389401,
+  "value": 0.0874591078218412,
   "source": "Sens!B896"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 高案",
-  "value": -0.0719337818042021,
+  "value": -0.0716323194783701,
   "source": "Sens!C896"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "β取低／高 低案",
-  "value": 0.120484062010379,
+  "value": 0.119904199180315,
   "source": "Sens!B897"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "β取低／高 高案",
-  "value": -0.0911121524174046,
+  "value": -0.0906893768870094,
   "source": "Sens!C897"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 低案",
-  "value": 0.104200578720234,
+  "value": 0.103700170055474,
   "source": "Sens!B898"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 高案",
-  "value": -0.081482581455706,
+  "value": -0.081103668453063,
   "source": "Sens!C898"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.0050201137515653,
+  "value": -0.00499299942662057,
   "source": "Sens!B899"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.00502011375156552,
+  "value": 0.00499299942662068,
   "source": "Sens!C899"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "永續期新投資報酬率高於折現率 高案",
-  "value": 0.0653663895291994,
+  "value": 0.0650133366674768,
   "source": "Sens!C900"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.0474272921799206,
+  "value": 0.0472140487249924,
   "source": "Sens!B901"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0474272921799206,
+  "value": -0.047214048724992,
   "source": "Sens!C901"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.0923973859093279,
+  "value": 0.0909050700272496,
   "source": "Sens!B902"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.0464856870876251,
+  "value": -0.0457348938866325,
   "source": "Sens!C902"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.00159810459124365,
+  "value": -0.00160526648673287,
   "source": "Sens!B903"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0126983873744546,
+  "value": 0.0122120160528922,
   "source": "Sens!C904"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": -0.0718353425661166,
+  "value": -0.0718752972452006,
   "source": "Sens!B905"
  },
  {
   "page": "Supermicro",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": 0.0718353425661167,
+  "value": 0.0718752972452008,
   "source": "Sens!C905"
  },
  {
@@ -1207,7 +1207,7 @@
   "page": "Supermicro",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 3.60575771818753,
+  "value": 3.29805404523165,
   "source": "PL!G40"
  },
  {
@@ -2229,7 +2229,7 @@
   "page": "Supermicro",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 71.2843543242105,
+  "value": 66.6456101802831,
   "source": "PL!G31"
  },
  {
@@ -2334,7 +2334,7 @@
   "page": "Supermicro",
   "fig": "圖 8",
   "label": "AI GPU 平台營收（情境 C） FY2029",
-  "value": 59.2361096400105,
+  "value": 54.5973654960831,
   "source": "PL!G33"
  },
  {
@@ -2439,7 +2439,7 @@
   "page": "Supermicro",
   "fig": "圖 9",
   "label": "AI GPU 平台 ÷ 營收（情境 C） FY2029",
-  "value": 0.830983323080924,
+  "value": 0.819219230619867,
   "source": "PL!G35"
  },
  {
@@ -2544,7 +2544,7 @@
   "page": "Supermicro",
   "fig": "圖 10",
   "label": "毛利率（情境 C） FY2029",
-  "value": 0.0921917105463643,
+  "value": 0.0930100928691608,
   "source": "PL!G36"
  },
  {
@@ -2565,7 +2565,7 @@
   "page": "Supermicro",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": 1.981096849525347,
+  "value": 1.9680479985782227,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

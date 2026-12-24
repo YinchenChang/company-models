@@ -100,13 +100,14 @@ for s in SC:
     inp(f"um29_{s}", f"情境 {s}（個股自訂）：2029 顆數 ÷ 原始顆數", "x", None, TS[f"um29_{s}"][0], None, "Assumed", TS[f"um29_{s}"][1], SIL.scen_note(s, 29, TS[f"um29_{s}"][0]))
 
 sec("B. Coherent 份額與單價（資料中心＝光模組＋自製 EML／VCSEL／CW 雷射＋矽光元件；有效份額＝資料中心營收 ÷ 可插拔市場）")
-inp("rel_27", "可插拔有效份額 CY2027 ÷ CY2026（相對值）", "x", 0.90, 1.10, 1.25, "Assumed", F4 + "：磷化銦雷射內部產能 CY2026 底較前一年倍增、CY2027 底再倍增以上；FY2027 訂單近乎滿載、訂單延伸到 CY2028（公司，Interested-party）",
+inp("rel_27", "可插拔有效份額 CY2027 ÷ CY2026（相對值）", "x", 0.90, 1.16, 1.30, "Derived", "v0.5：使 FY2027 營收約 112 億美元，對齊公司「全年同口徑年增逾 60%」（2026-11-04 法說；基期扣除已出售事業約 70 億，由第一季同口徑年增 56% 反推）；" + F4 + "：磷化銦雷射內部產能 CY2026 底較前一年倍增、CY2027 底再倍增以上；FY2027 訂單近乎滿載、訂單延伸到 CY2028（公司，Interested-party）",
     LC + "：LightCounting 2025 光模組排名新易盛首次超過 Coherent 升到第二（Interested-party）")
-inp("rel_28", "可插拔有效份額 CY2028 ÷ CY2026", "x", 0.85, 1.15, 1.35, "Assumed", "同上；1.6T 放量較三個月前預期提前（公司）", "中際旭創模型同期份額相對值 0.90（新易盛、Coherent 搶 1.6T）")
-inp("rel_29", "可插拔有效份額 CY2029 ÷ CY2026", "x", 0.80, 1.15, 1.40, "Assumed", "同上", "—")
+inp("rel_28", "可插拔有效份額 CY2028 ÷ CY2026", "x", 0.85, 1.20, 1.55, "Assumed", "同上；1.6T 放量較三個月前預期提前（公司）", "中際旭創模型同期份額相對值 0.90（新易盛、Coherent 搶 1.6T）")
+inp("rel_29", "可插拔有效份額 CY2029 ÷ CY2026", "x", 0.80, 1.20, 1.60, "Assumed", "同上", "—")
 inp("cpo_27", *SIL.row9("cposh_cohr_27")[1:])
 inp("cpo_28", *SIL.row9("cposh_cohr_28")[1:])
 inp("cpo_29", *SIL.row9("cposh_cohr_29")[1:])
+CALL1 = "https://www.fool.com/earnings/call-transcripts/2026/11/05/coherent-cohr-q1-2027-earnings-call-transcript/"   # v0.5：FY2027 Q1 法說逐字稿（2026-12-24 讀取）
 inp("pxr_27", "單價係數 CY2027（相對網通模型每顆內容；基準 1）", "x", 0.90, 1.0, 1.05, "Assumed", "網通模型每顆光學內容已含世代單價；本係數只在 Sens 動（降價快於模型）", F4 + "：長約含固定價格與最低採購承諾（公司）")
 inp("pxr_28", "單價係數 CY2028", "x", 0.80, 1.0, 1.05, "Assumed", "同上（與中際旭創模型相同）", "—")
 inp("pxr_29", "單價係數 CY2029", "x", 0.72, 1.0, 1.05, "Assumed", "同上", "—")
@@ -141,7 +142,7 @@ inp("q_cg", "通訊季增（FY2027 Q1、Q2）", "%", 0.0, 0.05, 0.10, "Assumed",
 inp("q_ig", "工業季增（FY2027 Q2）", "%", -0.03, 0.0, 0.03, "Assumed", F4 + "：工業剔除出售事業約持平；半導體與顯示器設備季增（公司）", "v0.3：Q1 改實績（季減 2.8%），本列只用於 Q2")
 
 sec("E. 通訊與工業（年增；FY2028 起）——已出售事業排除")
-inp("g_com_27", "通訊營收年增 FY2027", "%", 0.10, 0.20, 0.30, "Assumed", F4 + "：通訊 FY2026 Q4 年增 56%（DCI、scale-across、ZR／ZR+）", "OCS 光路交換潛在市場逾 40 億美元（約 2030，公司說法）")
+inp("g_com_27", "通訊營收年增 FY2027", "%", 0.31, 0.364, 0.45, "Derived", "v0.5：本模型 Q 頁第一、二季通訊營收，再以同一季增 5% 延伸兩季 ÷ FY2026；前版 20% 等於下半年比上半年少 15%，與自己的 Q 頁矛盾；" + F4 + "：通訊 FY2026 Q4 年增 56%（DCI、scale-across、ZR／ZR+）", "OCS 光路交換潛在市場逾 40 億美元（約 2030，公司說法）")
 inp("g_com_28", "通訊營收年增 FY2028", "%", 0.0, 0.12, 0.20, "Assumed", "同上", "—")
 inp("g_com_29", "通訊營收年增 FY2029", "%", -0.05, 0.08, 0.15, "Assumed", "同上", "—")
 inp("ind_run", "工業營收基期（FY2026 Q4 × 4；已排除出售事業）", "US$B", None, "=q4_ind*4", None, "Derived", F2 + "：慕尼黑工具事業 2026-01 出售（每季約 2,500 萬美元）；A&D 於 FY2026 出售（約 4 億美元，10-K）", AB + "：A&D 出售約 4 億美元（10-K 摘要）")
@@ -151,8 +152,8 @@ inp("g_ind_29", "工業營收年增 FY2029", "%", -0.05, 0.05, 0.10, "Assumed", 
 
 sec("F. 毛利率、費用、稅率、股數（non-GAAP）")
 inp("gm_27", "non-GAAP 毛利率 FY2027", "%", 0.385, 0.410, 0.425, "Assumed", PR + "：FY2026 39.4%、Q4 40.2%；Q1 指引 39.5%–41.5%", INV + "：Barclays 指出低毛利光模組占比上升壓毛利（Interested-party）")
-inp("gm_28", "non-GAAP 毛利率 FY2028", "%", 0.375, 0.420, 0.440, "Assumed", F4 + "：長期目標 42% 以上；六吋磷化銦產出 4 倍、成本約一半（公司）", F2 + "：1.6T 毛利率高於 800G（公司）")
-inp("gm_29", "non-GAAP 毛利率 FY2029", "%", 0.365, 0.420, 0.450, "Assumed", "同上", "—")
+inp("gm_28", "non-GAAP 毛利率 FY2028", "%", 0.375, 0.425, 0.440, "Assumed", CALL1 + "：公司說 2028 年底前會有第一個毛利率高於 45% 的季度，基準不全採；" + F4 + "：長期目標 42% 以上；六吋磷化銦產出 4 倍、成本約一半（公司）", F2 + "：1.6T 毛利率高於 800G（公司）")
+inp("gm_29", "non-GAAP 毛利率 FY2029", "%", 0.365, 0.440, 0.450, "Assumed", "同上", "—")
 inp("phi", "營業費用成長對營收成長的彈性", "x", 0.40, "=Q!B24", 0.90, "Derived", "FY2026 non-GAAP 營業費用年增 ÷ 營收年增（Q 頁）", WB4 + "：目標營業費用率 18%；FY2026 19.0%、Q4 18.4%（公司）")
 inp("opx_adj", "營業費用額外占營收比（Sens 用；基準 0）", "pt", -0.01, 0.0, 0.02, "Assumed", "無", "Sens 用 +2 個百分點")
 # 外部稽核優化 W3（2026-11-23；Andy 已同意調整）：int_f 基準 0.08（Assumed，區間 0.04–0.12）改為 FY2027 Q1 實績 × 4（Derived）。
@@ -185,11 +186,11 @@ for k, lab, v25, v26, n in (
     inp(f"a26_{k}_in", f"FY2026 {lab}", "US$" if k == "eps" else ("十億股" if k == "sh" else "US$B"), None, v26, None, "Verified", PR + "：" + n.split("／")[-1], WB4 + "：同值（法說會轉述）" if k in ("rev", "eps", "dcc") else "—")
 
 sec("H. 共識、市場資料（只作 Recon 對帳，不作校準）")
-inp("cons_rev27", "共識 FY2027 營收", "US$B", None, 10.63, None, "Interested-party", TK + "：106.3 億美元（2026-09-30，TIKR 彙整）", "06-30 時為 95.7")
+inp("cons_rev27", "共識 FY2027 營收", "US$B", None, 11.21, None, "Interested-party", "stockanalysis（2026-11-17 更新，22 家，第一季財報後）：112.1 億美元；前版 106.3 億（9 月底）", "06-30 時為 95.7")
 inp("cons_rev28", "共識 FY2028 營收", "US$B", None, 14.76, None, "Interested-party", TK + "：147.6 億美元（2026-09-30）", "06-30 時為 129.2")
-inp("cons_eps27", "共識 FY2027 EPS", "US$", None, 8.67, None, "Interested-party", MB + "：8.67（2026-10-23，MarketBeat 未標年度，以下一年度判讀）", BZ + "：四季加總 1.93＋2.16＋2.26＋2.50＝8.85")
+inp("cons_eps27", "共識 FY2027 EPS", "US$", None, 10.37, None, "Interested-party", "stockanalysis（2026-11-17 更新，22 家，第一季財報後）：10.37；前版 8.67（10 月，財報前）", BZ + "：四季加總 1.93＋2.16＋2.26＋2.50＝8.85")
 inp("cons_eps27b", "共識 FY2027 EPS（四季加總）", "US$", None, "=1.93+2.16+2.26+2.5", None, "Interested-party", BZ + "：各季共識（2026-10-23）", "—")
-inp("cons_eps28", "共識 FY2028 EPS", "US$", None, 13.07, None, "Interested-party", "MarketBeat（網址見 Sources）：13.07（2026-10-23）", "第二來源：未找到")
+inp("cons_eps28", "共識 FY2028 EPS", "US$", None, 15.78, None, "Interested-party", "stockanalysis（2026-11-17，第一季財報後，經全部個股共用同業表轉錄）：15.78；前版 13.07（10 月，財報前）", "—")
 inp("cons_q1eps", "共識 FY2027 Q1 EPS", "US$", None, 1.93, None, "Interested-party", BZ, "—")
 inp("lc_eo25", "新易盛 2025 光模組營收（LightCounting；Coherent 低於此值）", "US$B", None, 3.5, None, "Interested-party", "LightCounting（網址見 Sources）：新易盛 35 億美元，2025 年首次超過 Coherent", "Coherent 光模組營收金額：未找到")
 
@@ -208,8 +209,8 @@ inp("fade_gC", "收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt�
 inp("fade_mA", "收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）", "%", None, None, None, "Derived", "PL 頁情境 A FY2029（公式於建置時連結）", "—")
 inp("fade_mB", "收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2", "Andy 可改")
 inp("fade_mC", "收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替", "Andy 可改")
-inp("cons_tp", "市場共識目標價（賣方平均）", 'US$', None, 394.79, None, "Interested-party", 'stockanalysis 統計頁：25 位分析師平均 394.79（2026-10-24 更新）', '多數目標價訂於 10 月股價下跌前；第二來源：未找到')
-inp("cons_feps", '共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）', 'US$', None, '=cons_eps28', None, "Derived", 'MarketBeat FY2028 共識 13.07（In 頁 cons_eps28）；本模型前瞻 EPS 含 4／12 的 FY2029，口徑略前', "共識只放 Recon 與本列，不作校準")
+inp("cons_tp", "市場共識目標價（賣方平均）", 'US$', None, 371.92, None, "Interested-party", 'stockanalysis 統計頁：25 位分析師平均 394.79（2026-10-24 更新）', '多數目標價訂於 10 月股價下跌前；第二來源：未找到')
+inp("cons_feps", '共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）', 'US$', None, '=cons_eps28', None, "Derived", 'FY2028 共識 15.78（In 頁 cons_eps28）；本模型前瞻 EPS 含約一半的 FY2029，口徑略前', "共識只放 Recon 與本列，不作校準")
 # v0.4：標準版 DCF（無槓桿自由現金流＋WACC；tools/fcff_dcf.py）。評價日沿用 v0.2 的 2026 年底；股價、rf 為 2026-10-23；資產負債為 10-Q 2026-09-30
 Q10 = "Coherent 10-Q（季度結束 2026-09-30；SEC XBRL companyfacts CIK0000820318，2026-11-05 讀取；網址見 Sources）"
 K10 = "Coherent 10-K FY2024–FY2026（會計年度 6 月底結束；SEC XBRL companyfacts，同上）"
@@ -223,7 +224,7 @@ for _row in FD.in_rows(dict(
         kd=("=46.33*4/((3222.2+4000.6)/2)", "Derived", Q10 + "：FY2027 Q1 利息費用 46.33 百萬美元 × 4 ÷ 平均借款（3,222.2 與 4,000.6 的平均），約 5.1%", "借款以定期貸款、優先票據與海外子公司其他信用額度為主（循環額度 2026-09-30 無餘額）"),
         tax_w=("=tx", "Interested-party", "＝In 頁 tx（non-GAAP 稅率，公司指引 18%–20%）", "GAAP 稅前近三年有虧損年度（FY2024 −147.6），有效稅率不具代表性；NOPAT 亦用 tx"),
         debt=("=4.0334", "Verified", Q10 + " 債務附註：本金合計 4,033.4（Term A 1,140.6＋Term B 1,080.0＋其他信用額度 802.8＋當地額度 6.7＋德國廠房貸款 13.2＋5.00% 優先票據 990.0；US$M）；帳面 4,000.6（扣發行成本與折價 32.8）", "v0.4.8 用帳面 4.0006；FY2026 年底帳面 3,222.2；Q1 海外子公司其他信用額度新增借款 773（循環額度無餘額）"),
-        lease=("=0.0683+0.2781+0.0142", "Verified", Q10 + "：營業租賃負債 68.3＋278.1；融資租賃 14.2（FY2026 年底；US$M）", "—"),
+        lease=("=0.0142", "Verified", Q10 + "：融資租賃 14.2（FY2026 年底；US$M）", "營業租賃 68.3＋278.1 不列：租金已在營業利益裡扣掉，再列負債會扣兩次（2026-12-25 更正，影響約 +0.9 美元）"),
         cash=("=1.5529+0.2", "Verified", Q10 + "：現金及約當現金 1,552.9＋短期投資 200.0（US$M）", "受限現金（流動 44.6、非流動 538.8）不計入"),
         inv=(0.0, "Verified", Q10 + "：無重大權益法或權益證券投資科目", "—"),
         mi=("=0.3317", "Verified", Q10 + "：非控制權益帳面 331.7（US$M；SiC 子公司，DENSO、三菱電機持股）", "帳面值；SiC 事業的市值口徑：未找到"),
@@ -234,9 +235,10 @@ for _row in FD.in_rows(dict(
         fc_da=(None, "=(271.6/4707.7+250.8/5810.1+241.6/7118.2)/3", None, "Derived",
                K10 + "：折舊（不含無形資產攤銷）÷ 營收，FY2024 271.6 ÷ 4,707.7＝5.77%、FY2025 250.8 ÷ 5,810.1＝4.32%、FY2026 241.6 ÷ 7,118.2＝3.39%，平均",
                "本模型 EBIT 為 non-GAAP（已排除收購無形資產攤銷 FY2024–FY2026 288.0／303.0／280.0），故只加回折舊，避免重複"),
-        fc_cx=(None, "=(346.8/4707.7+440.8/5810.1+1102.9/7118.2)/3", None, "Derived",
-               K10 + "：購置不動產廠房設備 ÷ 營收，FY2024 346.8 ÷ 4,707.7＝7.37%、FY2025 440.8 ÷ 5,810.1＝7.59%、FY2026 1,102.9 ÷ 7,118.2＝15.49%，平均",
-               Q10 + "：FY2027 Q1 775.5（磷化銦擴產）；Sens 用 fc_cx_d ±1pt"),
+        fc_da_ss=(0.06, "Assumed", "v0.5：資本支出大增後折舊會跟著上升；FY2028 起由近期 4.5% 升到 6.0%", "FY2024 5.77% 為近三年最高"),
+        fc_cx=("=(775.5-269)/2370.3", "=775.5*4/11200", "=775.5/2370.3", "Derived",
+               Q10 + "：FY2027 Q1 購置不動產廠房設備 775.5 百萬美元（XBRL），× 4 ÷ FY2027 營收約 11,200＝27.7%；高＝第一季 32.7%；低＝第一季扣掉客戶預付款（合約負債季增 269）後 21.4%",
+               "v0.4.9 以前用 FY2024–FY2026 三年平均 10.1%，只有實際的三分之一；公司說第二季資本支出還會增加，也說幾乎每份長約都有客戶預付款可支應擴產"),
         fc_cx_ss=("=(346.8/4707.7+440.8/5810.1)/2", "Assumed", "長期穩態：擴產前（FY2024–FY2025）平均 7.48%（FY2028 起線性收斂，FY2032 達到）", "≥ 折舊 ×（1＋g）（DCF 頁一致性檢查）"),
         fc_wc=(0.20, "=((848.5+1286.4+398.2-631.5-212.5-294.7-90.7-62.1-13)/4707.7+(964.1+1437.6+551.6-847-258.6-335.6-123.8-63-9)/5810.1+(1343.3+2581+900.1-1905.4-358-348-173.2-48-15)/7118.2)/3", 0.30, "Derived",
                K10 + "：營運資金＝應收＋存貨＋預付及其他流動資產 − 應付 − 應付薪酬 − 其他應計 − 應付所得稅 − 合約負債（流動＋非流動）；÷ 營收 FY2024 26.1%、FY2025 22.7%、FY2026 27.8%，平均",
@@ -251,6 +253,11 @@ inp("beta_u", "產業無槓桿 β（自算 US 網通／光通訊，Blume 調整�
 inp("beta_u_med", "產業無槓桿 β 中位數（自算 US 網通／光通訊，Blume 調整前；β 低／高案例用）", "x", None, 1.67, None, "Derived",
     "自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）", "β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（第二輪修正起）")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）")
+sec("L. PhotonLink（CPO）與五年長約營收（v0.5 新增；放在最後一節，避免移動每週換價的儲存格）")
+inp("ph_27", "PhotonLink（CPO）營收 CY2027（三情境各讀一欄：保守＝低、樂觀＝高）", "US$B", 0.4, 0.6, 0.8, "Derived", CALL1 + "：公司說 PhotonLink 2027 年 3 月季逾 1 億、2027 年底前單季逾 2.5 億美元；四季約 1.0＋1.5＋2.0＋2.5 億＝7 億，基準打約八五折", "CPO 營收取「市場 × 份額」與本列較大者，不重複計")
+inp("ph_28", "PhotonLink（CPO）與五年長約營收 CY2028", "US$B", 1.2, 2.0, 3.0, "Assumed", "同上：新簽五年 200 億美元長約全部是 PhotonLink，2028 年初開始放量，平均每年 40 億。基準＝2027 年底水準（每季 2.5 億）10 億＋長約年平均的四分之一 10 億；低只認五分之一以下的長約，高認一半", "長約逐年金額：公司沒說")
+inp("ph_29", "PhotonLink（CPO）與五年長約營收 CY2029", "US$B", 1.5, 3.0, 5.0, "Assumed", "同上：基準＝10 億＋長約年平均的一半 20 億；高＝10 億＋長約年平均全數 40 億", "—")
+inp("ph_k", "PhotonLink 與長約營收的倍數（Sens 用；三情境同乘）", "x", 0.0, 1.0, 1.5, "Assumed", "0＝回到「CPO 市場 × 份額」（v0.4.9 的做法）", "—")
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v)", "與 WACC 權重同一口徑")
 
 r = 4
@@ -366,7 +373,8 @@ def engine(ws, r0, title, **over):
     row("sh", "可插拔有效份額（日曆年）", "%", {c_(y): f"=$D${R['sh0']}*{c_(y)}{R['rel']}" for y in BU}, fmt="0.0%")
     row("pxr", "單價係數（相對網通模型）", "x", {"D": "=1", **{c_(y): f"={P['pxr']}_{y % 100}" for y in F}}, fmt="0.00")
     row("cps", "Coherent 占 CPO 光學金額", "%", {"D": "=0", **{c_(y): f"={P['cpo']}_{y % 100}" for y in F}}, fmt="0.0%")
-    row("dcy", "資料中心營收（日曆年）", "US$B", {"D": "=dc_cy26", **{c_(y): f"={c_(y)}{R['mpl']}*{c_(y)}{R['sh']}*{c_(y)}{R['pxr']}+{c_(y)}{R['mcp']}*{c_(y)}{R['cps']}" for y in F}})
+    row("phl", "PhotonLink 與長約營收（公司說法推得）", "US$B", {"D": "=0", **{c_(y): f"=ph_{y % 100}{dict(A='_hi', B='', C='_lo')[s]}*ph_k" for y in F}}, note="v0.5：不乘顆數係數（訂單已簽）")
+    row("dcy", "資料中心營收（日曆年）", "US$B", {"D": "=dc_cy26", **{c_(y): f"={c_(y)}{R['mpl']}*{c_(y)}{R['sh']}*{c_(y)}{R['pxr']}+MAX({c_(y)}{R['mcp']}*{c_(y)}{R['cps']},{c_(y)}{R['phl']})" for y in F}}, note="CPO 取「市場 × 份額」與公司說法較大者")
     sec_("B. 會計年度營收（本節起 C–G 欄＝FY2025–FY2029）")
     row("dc", "資料中心", "US$B", {"C": "=a25_dc", "D": "=a26_dc",
         "E": f"=h1_27+{hw}*E{R['dcy']}", "F": f"=(1-{hw})*E{R['dcy']}+{hw}*F{R['dcy']}", "G": f"=(1-{hw})*F{R['dcy']}+{hw}*G{R['dcy']}"},
@@ -466,7 +474,7 @@ for j, s in enumerate(SC):
     c = "BCD"[j]
     for rr_, y in ((18, 2026), (19, 2027), (20, 2028), (21, 2029)):
         V[f"{c}{rr_}"] = f"=px/PL!{FC[y]}{SUMR[(s, 'eps')]}"; V[f"{c}{rr_}"].number_format = "0.0"
-V.cell(22, 1, "現價 ÷ 共識未來 12 月 EPS（9/12 × FY2027＋3/12 × FY2028）"); V["B22"] = "=px/(cons_eps27*9/12+cons_eps28*3/12)"; V["B22"].number_format = "0.0"
+V.cell(22, 1, "現價 ÷ 共識未來 12 月 EPS（股價日起算，按天數加權）"); V["B22"] = "=px/(cons_eps27*0.75+cons_eps28*0.25)"; V["B22"].number_format = "0.0"
 V.cell(23, 1, "現價 ÷ 52 週高點 − 1"); V["B23"] = "=px/px_hi-1"; V["B23"].number_format = "0%"
 V.cell(24, 1, "現價 ÷ FY2027 Q1 EPS 實績年化"); V["B24"] = "=px/(q1_eps*4)"; V["B24"].number_format = "0.0"
 V["E19"] = "FY2027 三情境只差在網通 CPO 情境（顆數係數從 CY2028 開始）"; V["E24"] = '="FY2027 Q1 實績 "&TEXT(q1_eps,"0.00")&" × 4（原指引中點 1.95）"'
@@ -588,7 +596,7 @@ for c in "CDEFGHIJKL": SE.column_dimensions[c].width = 14
 
 # ---------------- Recon ----------------
 RC = wb.create_sheet("Recon")
-RC["A1"] = "Recon — 本模型 vs 共識、研調與公司指引。只作事後對照，不為對上數字而調參數。共識來自彙整網站（MarketBeat、Benzinga、TIKR），家數與區間未找到"
+RC["A1"] = "Recon — 本模型 vs 共識、研調與公司指引。只作事後對照，不為對上數字而調參數。共識來自彙整網站（stockanalysis、Benzinga、TIKR）"
 hdr(RC, 3, ["項目", "對照值", "模型 A", "差距 A", "模型 B", "差距 B", "模型 C", "差距 C", "對照來源", "說明"])
 rr_ = 4; RCR = {}
 def rec(label, ref, getter, src, note="", fmt="#,##0.00", pt=False, gap=True, key=None):
@@ -606,14 +614,18 @@ def rec(label, ref, getter, src, note="", fmt="#,##0.00", pt=False, gap=True, ke
     rr_ += 1
 pl = lambda key, y: (lambda s: f"=PL!{FC[y]}{PB[s][key]}")
 RC.cell(rr_, 1, "A. 共識（校準未使用）").font = BOLD; rr_ += 1
-rec("FY2027 營收 vs 共識", "=cons_rev27", pl("rev", 2027), "TIKR（2026-09-30）", "", key="rev27")
-rec("FY2027 EPS vs 共識", "=cons_eps27", pl("eps", 2027), "MarketBeat（2026-10-23）", "", key="eps27")
+rec("FY2027 營收 vs 共識", "=cons_rev27", pl("rev", 2027), "stockanalysis（2026-11-17 更新）", "", key="rev27")
+rec("FY2027 EPS vs 共識", "=cons_eps27", pl("eps", 2027), "stockanalysis（2026-11-17 更新）", "", key="eps27")
 rec("FY2027 EPS vs 共識（四季加總）", "=cons_eps27b", pl("eps", 2027), "Benzinga 各季共識", "", key="eps27b")
 rec("FY2028 營收 vs 共識", "=cons_rev28", pl("rev", 2028), "TIKR（2026-09-30）", "")
-rec("FY2028 EPS vs 共識", "=cons_eps28", pl("eps", 2028), "MarketBeat（2026-10-23）", "", key="eps28")
+rec("FY2028 EPS vs 共識", "=cons_eps28", pl("eps", 2028), "stockanalysis（2026-11-17 更新）", "", key="eps28")
 RC.cell(rr_, 1, "B. 公司指引與校準").font = BOLD; rr_ += 1
 rec("FY2027 Q1 EPS（Q 頁實績各列相除）vs 公司實績 EPS", "=q1_eps", lambda s: "=Q!F19", "公司 8-K（2026-11-04）", "Q 頁實績欄的利息、所得稅、歸屬淨利取公司新聞稿（W2-4）；實績利息與其他 0.033／季；全年假設 int_f 已改為 Q1 實績 × 4＝0.132（W3，2026-11-23；原 0.08）", key="q1")
 rec("FY2027 Q1 EPS（Q 頁實績各列相除）vs 共識", "=cons_q1eps", lambda s: "=Q!F19", "Benzinga", "")
+rec("FY2027 營收 vs 公司全年指引（同口徑年增逾 60%；基期約 7.0）", 11.2, pl("rev", 2027), "公司 2026-11-04 法說", "基期扣除已出售事業，由第一季同口徑年增 56% 反推（推導）")
+rec("FY2027 下半年每季平均營收 vs 公司「FY2027 底前首個 30 億季度」", 3.0, lambda s: f"=(PL!E{PB[s]['rev']}-q1_rev-2.65)/2", "公司 2026-11-04 法說", "平均值應略低於 3.0")
+rec("PhotonLink 與長約營收 CY2029 vs 五年 200 億美元長約平均每年 4.0", 4.0, lambda s: f"=PL!G{PB[s]['phl']}", "公司 2026-11-04 法說", "長約全部是 PhotonLink、2028 年初開始放量；逐年金額公司沒說，基準只認到年平均的一半再加原有 10 億")
+rec("FY2028 平均每季營收 vs 公司「FY2028 首個 40 億季度」", 4.0, lambda s: f"=PL!F{PB[s]['rev']}/4", "公司 2026-11-04 法說", "平均值應低於 4.0；情境 B 明顯低於公司說法，因為共用的顆數下修還在")
 rec("FY2025 Q4 DCC 由年增率回推 vs 實績（季增拆分的一致性）", "=q4_dcc25", lambda s: "=E6/(1+q4_dy)+E7/(1+q4_cy)".replace("E6", "Q!E6").replace("E7", "Q!E7"), "公司", "差距小＝資料中心、通訊拆分與兩組成長率一致", fmt="#,##0.000")
 RC.cell(rr_, 1, "C. 份額與市場").font = BOLD; rr_ += 1
 rec("CY2026 Coherent＋中際旭創可插拔有效份額", None, lambda s: f"=Units!C{UR['tot']}", "Units 頁", "須低於 100%", fmt="0.0%")
@@ -820,12 +832,12 @@ def _rule_pe_range(V, ncols=1):
 
 _fade_all(lambda c, R: f"({c}{R['ni']}-{c}{R['pref']})/{c}{R['sh_']}", None)
 _shift_rows(wb, "Val", 4, 47)
-TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2028, '8/12'), (2029, '4/12')],
-    '約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 8／12 × FY2028＋4／12 × FY2029（會計年度 6 月底結束）',
-    [('Fabrinet', 'FN', '=17.27*285.04/314.94', '2026-11-20', '前瞻 P/E＝資料商頁面前瞻 P/E 17.27（頁面價格 314.94，2026-10-23）× 2026-11-20 收盤 285.04 ÷ 頁面價格（收盤：工作單 px1120；Yahoo Finance 日線收盤 2026-11-20；v0.4.6 為 2026-11-13 收盤 327.98，v0.4.5 為 2026-11-05 收盤 292.97；共識 EPS 不變）；原：stockanalysis forward PE（分析師共識；價格日期如左）'), ('Applied Optoelectronics', 'AAOI', '=29.34*32.93/67.51', '2026-11-20', '前瞻 P/E＝資料商頁面前瞻 P/E 29.34（頁面價格 67.51，2026-10-23）× 2026-11-20 收盤 32.93 ÷ 頁面價格（收盤：工作單 px1120；Yahoo Finance 日線收盤 2026-11-20；v0.4.6 為 2026-11-13 收盤 49.89，v0.4.5 為 2026-11-05 收盤 46.89；共識 EPS 不變）；原：stockanalysis forward PE（分析師共識；價格日期如左）'), ('Ciena', 'CIEN', '=30.77*234.37/320.26', '2026-11-20', '前瞻 P/E＝資料商頁面前瞻 P/E 30.77（頁面價格 320.26，2026-10-23）× 2026-11-20 收盤 234.37 ÷ 頁面價格（收盤：工作單 px1120；Yahoo Finance 日線收盤 2026-11-20；v0.4.6 為 2026-11-13 收盤 280.54，v0.4.5 為 2026-11-05 收盤 230.81；共識 EPS 不變）；原：stockanalysis forward PE（分析師共識；價格日期如左）'), ('Corning', 'GLW', '=32.89*94.38/123.69', '2026-11-20', '前瞻 P/E＝資料商頁面前瞻 P/E 32.89（頁面價格 123.69，2026-10-23）× 2026-11-20 收盤 94.38 ÷ 頁面價格（收盤：工作單 px1120；Yahoo Finance 日線收盤 2026-11-20；v0.4.6 為 2026-11-13 收盤 114.08，v0.4.5 為 2026-11-05 收盤 103.43；共識 EPS 不變）；原：stockanalysis forward PE（分析師共識；價格日期如左）')],
-    '美股光通訊同業（不放 A 股；中際旭創、新易盛另見各自模型）；Lumentum 已與 Marvell 簽換股合併協議（8-K 2026-11-02），股價跟隨換股價值，第三輪修正起剔除',
-    'stockanalysis：25 位分析師平均 394.79（2026-10-24 擷取）',
-    'DCF（v0.4 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（EBIT＝non-GAAP 營業利益 − 股票薪酬），以 WACC 折現到 2026 年底（期中慣例；會計年度 6 月底結束，FY2027 只計 2027-01～06 半年），終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, rf)、RONIC＝WACC；EV 減淨負債與非控制權益 ÷ 稀釋股數，以 ke 推到 12 個月後（DCF 頁、tools/fcff_dcf.py）。Comparable：美股光通訊同業（Lumentum、Fabrinet、AAOI、Ciena、Corning）前瞻 P/E 中位數 × 12 個月後前瞻 EPS（non-GAAP）。情境對應：顆數情境 A＝順利、B＝平平、C＝不如預期。',
+TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2028, 'Val!$C$36'), (2029, 'Val!$D$36')],
+    '目標時點起算的未來 12 個月：目標時點＝股價日＋12 個月（第 36 列，每週換價自動更新），FY2028（到 2028-06-30）與 FY2029 的權重按天數算',
+    [('Fabrinet', 'FN', '=285.04/20.945', '2026-11-20', '前瞻 P/E＝收盤 ÷ 未來 12 個月共識 EPS 20.945（stockanalysis 統計頁 2026-12-24 的前瞻本益比 16.91 反推；第一季財報後）；全部個股共用同一張同業共識表；收盤：Yahoo Finance 日線，每週換價'), ('Applied Optoelectronics（列示，不納入中位數）', 'AAOI', '=32.93/3.4386', '2026-11-20', '前瞻 P/E＝收盤 ÷ 未來 12 個月共識 EPS 3.4386（stockanalysis 預測頁 2026-12-15；FY2026 0.7、FY2027 3.5 按月加權）。不納入中位數：營收只有本公司的零頭，獲利剛轉正、一年內每股盈餘要變五倍，倍數沒有參考性；全部個股共用同一張同業共識表；收盤：Yahoo Finance 日線，每週換價'), ('Ciena', 'CIEN', '=234.37/12.7414', '2026-11-20', '前瞻 P/E＝收盤 ÷ 未來 12 個月共識 EPS 12.7414（MarketScreener 2026-12-18 的 GAAP 共識加非 GAAP 調整差額；FY2027 11.95、FY2028 17.4 按月加權，12 月財報後，推導值）；全部個股共用同一張同業共識表；收盤：Yahoo Finance 日線，每週換價'), ('Corning', 'GLW', '=94.38/4.5244', '2026-11-20', '前瞻 P/E＝收盤 ÷ 未來 12 個月共識 EPS 4.5244（stockanalysis 預測頁 2026-11-30；FY2026 3.38、FY2027 4.55 按月加權，core 口徑）；全部個股共用同一張同業共識表；收盤：Yahoo Finance 日線，每週換價')],
+    '美股光通訊同業（不放 A 股；中際旭創、新易盛另見各自模型）；AAOI 規模與獲利階段不可比，列示不納入；Lumentum 已簽換股合併，股價跟隨換股價值，剔除',
+    'stockanalysis：27 位分析師平均 371.92（2026-11-17 更新）',
+    'DCF（v0.4 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（EBIT＝non-GAAP 營業利益 − 股票薪酬），以 WACC 折現到 2026 年底（期中慣例；會計年度 6 月底結束，FY2027 只計 2027-01～06 半年），終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, rf)、RONIC＝WACC；EV 減淨負債與非控制權益 ÷ 稀釋股數，以 ke 推到 12 個月後（DCF 頁、tools/fcff_dcf.py）。Comparable：美股光通訊同業（Fabrinet、Ciena、Corning）前瞻 P/E 中位數 × 12 個月後前瞻 EPS（non-GAAP）。情境對應：顆數情境 A＝順利、B＝平平、C＝不如預期。',
     _rule_pe_range(V, 2), '#,##0.00',
     "本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；共識前瞻 EPS＝In 頁 cons_feps")
 # ---------------- v0.4：標準版 DCF（FCFF＋WACC）——DCF 明細頁＋Val 0.1 節摘要（取代 v0.2 股東現金流法；tools/fcff_dcf.py） ----------------
@@ -842,8 +854,8 @@ def _ebit(s_, y):
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s] }）", rev={y: _rev(s, y) for y in FY_X}, rev0=_rev(s, 2026),
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: "tx" for y in FY_X}, ebit_note="non-GAAP 營業利益 − fc_sbc × 營收；FY2030 起營業利益＝（淨利 − nci）÷（1 − tx）＋ int_f") for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 0.5, title="三情境 FCFF 明細（US$B；FY2027＝2026-07～2027-06，評價日後只計 2027-01～06）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="1.5529+0.2+0-4.0334-(0.0683+0.2781+0.0142)-0.3317",
-                             nc_note="2026-09-30 資產負債表（US$B）：現金 1.5529＋短期投資 0.2 − 借款本金 4.0334 − 租賃（0.0683＋0.2781＋0.0142）− 非控制權益 0.3317") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="1.5529+0.2+0-4.0334-0.0142-0.3317",
+                             nc_note="2026-09-30 資產負債表（US$B）：現金 1.5529＋短期投資 0.2 − 借款本金 4.0334 − 融資租賃 0.0142− 非控制權益 0.3317") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = 5, max(TPT["dcftp"], 5 + FD.summary_rows(stub=True) - 1)   # 第二輪修正：stub 多兩列（用原空白列）
@@ -860,7 +872,15 @@ TPT.update(dcftp=SDCF["dcf"], dcf12=SDCF["v12"])
 V[f"B{TPT['dcftp']}"].fill = KEY
 # Comparable 前瞻 EPS 與歷史分位檢查原本讀 0.1 節的 EPS 列（第 8–13 列，已改寫）；改為直接讀 PL 頁（同一儲存格來源，數值不變）
 _epl = lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}"
-_fw = [(2028, '8/12'), (2029, '4/12')]
+_fw = [(2028, 'Val!$C$36'), (2029, 'Val!$D$36')]
+# 2026-12-25 第二輪：同業法時點＝股價日＋12 個月起算（自動）；AAOI 列示不納入
+V["A36"] = "目標時點（股價日＋12 個月）；C＝FY2028 權重、D＝FY2029 權重"; V["B36"] = "=DATE(2026,11,20)+365"; V["B36"].number_format = "yyyy-mm-dd"
+V["C36"] = "=MAX(0,MIN(1,(DATE(2028,6,30)-B36)/365))"; V["D36"] = "=1-C36"
+for _c in "CD": V[f"{_c}36"].number_format = "0.0%"
+V["E36"] = "目標時點到 2028-06-30 的天數 ÷ 365＝FY2028 權重，其餘為 FY2029；股價日過了 2027-06-30 之後要改接 FY2030"
+for _q in range(40, V.max_row + 1):
+    if str(V.cell(_q, 1).value or "").startswith("現價 ÷ 共識未來 12 月 EPS"): V.cell(_q, 2).value = "=px/(cons_eps27*C36+cons_eps28*D36)"
+V.cell(TPT["pmed"], 2).value = "=MEDIAN(C28,C30:C31)"
 V.cell(TPT["feps"], 2).value = "=" + "+".join(f"tp_w{s_}*(" + "+".join(f"{w}*{_epl(s_, y)}" for y, w in _fw) + ")" for s_ in SC)
 _pe_rng = _rule_pe_range(V, 2)
 for _c, s_ in zip("BCD", SC):
@@ -981,6 +1001,9 @@ import os, sys  # noqa: E401
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 import relative_multiple as RMX  # noqa: E402
 RMX.apply(wb, "cohr")
+# 2026-12-25 第二輪：AAOI 不在同業中位數裡，歷史倍數係數也不納入（兩邊用同一份名單）；它 2019、2020 年度的倍數相同（資料停更），剔除後有效年數本來也不足
+_rA = next(r for r in range(120, V.max_row + 1) if V.cell(r, 2).value == "AAOI" and V.cell(r, 3).value == "同業")
+V.cell(_rA, 16).value = '=""'; V.cell(_rA, 17).value = "不納入（與同業中位數同一份名單；2019、2020 年度數值相同，資料停更）"
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "in_layout")); import apply_in_layout  # noqa: E402
 apply_in_layout.apply(wb, "v0.2.4", "2026-10-30")  # v0.2.4：In 頁版面（個股模型原則第 8 節；數值不變）
 
@@ -1056,7 +1079,7 @@ _fade(SE, SB_W, "B", lambda c, R: f"({c}{R['ni']}-{c}{R['pref']})/{c}{R['sh_']}"
 for _y in FADE:
     _c = SE[f"{FCX[_y]}{SB_W['nim']}"]; assert "fade_mB" in _c.value; _c.value = _c.value.replace("fade_mB", '(($G{n}+$G{n}*0.8)/2)'.format(n=SB_W['nim']))
 _ew = lambda y: f"{FCX[y]}{SB_W['eps']}"; _eb = lambda y: f"PL!{FCX[y]}{SUMR[('B', 'eps')]}"
-_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, TPT, [(2028, '8/12'), (2029, '4/12')], '#,##0.00', floor=False)
+_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, TPT, [(2028, 'Val!$C$36'), (2029, 'Val!$D$36')], '#,##0.00', floor=False)
 _e = lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}"
 _wta_table(SE, _t0, [("FY2027 EPS", '0.00'), ("FY2028 EPS", '0.00'), ("目標價", '#,##0.00')],
            [("基準（Sens 主表基準＝情境 A；目標價＝情境加權）", [_e("A", 2027), _e("A", 2028), _W["tp_base"]]),
@@ -1105,7 +1128,7 @@ _upa = f"({_v('tp')}-px)"   # 加權上檔（美元）
 _sh = lambda num: _N(f"({num})/{_upa}", "0%")   # 占加權上檔比例
 _e28 = lambda c: f"PL!{FC[2028]}{SUMR[({'B': 'A', 'C': 'B', 'D': 'C'}[c], 'eps')]}"   # PL 頁 FY2028 EPS（B＝A、C＝B、D＝C 情境；v0.4 起 Val 0.1 節不再列 EPS）
 _e28w = f"(tp_wA*{_e28('B')}+tp_wB*{_e28('C')}+tp_wC*{_e28('D')})"
-RD.cell(_r, 1, f'="重點 2｜上檔主要來自 "&IF((1-tp_w_dcf)*({_v('compadj')}-px)>tp_w_dcf*({_v('dcf')}-px),"Comparable","標準版 DCF")&IF({_v("dcf")}<px,"（標準版 DCF 低於現價，反而拉低加權目標價）","")&"，Comparable 內"&IF(ABS({_v("med")}/{_v("curpe")}-1)>ABS({_v("epsgap")}),"倍數差大於盈餘差","盈餘差大於倍數差")&"：加權目標價比現價高 "&{_N(_upa)}&" 美元，其中 Comparable 貢獻 "&{_sh(f"(1-tp_w_dcf)*({_v('compadj')}-px)")}&"（未調整的同業倍數法 "&{_sh(f"(1-tp_w_dcf)*({_v('comp')}-px)")}&"、相對倍數調整 ×"&{_N(_v("coef"), "0.00")}&" "&{_sh(f"(1-tp_w_dcf)*({_v('compadj')}-{_v('comp')})")}&"），DCF 只貢獻 "&{_sh(f"tp_w_dcf*({_v('dcf')}-px)")}&"（標準版 DCF 每股 "&{_N(_v("dcf"))}&" 美元，相對現價 "&{_P(_v("dcf") + "/" + _v("px") + "-1")}&"；WACC "&{_N("wacc", "0.0%")}&"＝rf "&{_N("rf", "0.0%")}&" ＋ β "&{_N("beta", "0.00")}&" × ERP "&{_N("erp", "0%")}&"，β 取自算 US 網通／光通訊產業 β（同業中位數 Blume 調整後依 D/E 重新加槓桿），ERP 與 RONIC＝WACC 為假設；擴產期資本支出高，終值現值占情境 B 企業價值 "&{_N(_v("tvsh", "C"), "0%")}&"）。Comparable 內部用同一時間窗拆：倍數差——美股光通訊同業前瞻 P/E 中位數 "&{_N(_v("med"), "0.0")}&" 倍，比 Coherent 目前的前瞻 P/E "&{_N(_v("curpe"), "0.0")}&" 倍（現價 ÷ 共識未來 12 月 EPS）高 "&{_N(_v("med") + "/" + _v("curpe") + "-1", "0.0%")}&"；盈餘差——本模型 12 個月後的前瞻 EPS "&{_N(_v("fwd"))}&" 比共識 "&{_N("cons_feps")}&" 高 "&{_N(_v("epsgap"), "0.0%")}&"，但共識是 FY2028、本模型的時間窗晚 4 個月，同一會計年度 FY2028 比只高 "&{_N(_e28w + "/cons_eps28-1", "0.0%")}&"（情境加權 "&{_N(_e28w)}&"；情境 A／B／C "&{_N(_e28("B"))}&"／"&{_N(_e28("C"))}&"／"&{_N(_e28("D"))}&"；低於共識的情境："&IF(AND({_e28("B")}>=cons_eps28,{_e28("C")}>=cons_eps28,{_e28("D")}>=cons_eps28),"無",IF({_e28("B")}<cons_eps28,"A ","")&IF({_e28("C")}<cons_eps28,"B ","")&IF({_e28("D")}<cons_eps28,"C",""))&"），且本模型 EPS 建立在份額上升、毛利率路徑等假設（Assumed）上。其餘是 12 個月目標價本來就含的 EPS 往後滾（共識 FY2028 EPS 比共識未來 12 月 EPS 高 "&{_N("cons_eps28/(cons_eps27*9/12+cons_eps28*3/12)-1", "0.0%")}&"）。"'); _r += 1
+RD.cell(_r, 1, f'="重點 2｜兩種方法"&IF(({_v('compadj')}-px)*({_v('dcf')}-px)<0,"方向相反，評等是平均的結果","方向相同")&"，Comparable 內"&IF(ABS({_v("med")}/{_v("curpe")}-1)>ABS({_v("epsgap")}),"倍數差大於盈餘差","盈餘差大於倍數差")&"：加權目標價比現價"&IF({_upa}<0,"低 ","高 ")&{_N(f"ABS({_upa})")}&" 美元，其中 Comparable 貢獻 "&{_N(f"(1-tp_w_dcf)*({_v('compadj')}-px)", "+0.0;-0.0")}&" 美元（未調整的同業倍數法 "&{_N(f"(1-tp_w_dcf)*({_v('comp')}-px)", "+0.0;-0.0")}&"、相對倍數調整 ×"&{_N(_v("coef"), "0.00")}&" "&{_N(f"(1-tp_w_dcf)*({_v('compadj')}-{_v('comp')})", "+0.0;-0.0")}&"），DCF 貢獻 "&{_N(f"tp_w_dcf*({_v('dcf')}-px)", "+0.0;-0.0")}&" 美元（標準版 DCF 每股 "&{_N(_v("dcf"))}&" 美元，相對現價 "&{_P(_v("dcf") + "/" + _v("px") + "-1")}&"；WACC "&{_N("wacc", "0.0%")}&"＝rf "&{_N("rf", "0.0%")}&" ＋ β "&{_N("beta", "0.00")}&" × ERP "&{_N("erp", "0%")}&"，β 取自算 US 網通／光通訊產業 β（同業中位數 Blume 調整後依 D/E 重新加槓桿），ERP 與 RONIC＝WACC 為假設；擴產期資本支出高，終值現值占情境 B 企業價值 "&{_N(_v("tvsh", "C"), "0%")}&"）。Comparable 內部用同一時間窗拆：倍數差——美股光通訊同業前瞻 P/E 中位數 "&{_N(_v("med"), "0.0")}&" 倍，比 Coherent 目前的前瞻 P/E "&{_N(_v("curpe"), "0.0")}&" 倍（現價 ÷ 共識未來 12 月 EPS）差 "&{_N(_v("med") + "/" + _v("curpe") + "-1", "+0.0%;-0.0%")}&"；盈餘差——本模型 12 個月後的前瞻 EPS "&{_N(_v("fwd"))}&" 比共識 "&{_N("cons_feps")}&" 高 "&{_N(_v("epsgap"), "0.0%")}&"，但共識是 FY2028、本模型的時間窗晚 4 個月，同一會計年度 FY2028 比只高 "&{_N(_e28w + "/cons_eps28-1", "0.0%")}&"（情境加權 "&{_N(_e28w)}&"；情境 A／B／C "&{_N(_e28("B"))}&"／"&{_N(_e28("C"))}&"／"&{_N(_e28("D"))}&"；低於共識的情境："&IF(AND({_e28("B")}>=cons_eps28,{_e28("C")}>=cons_eps28,{_e28("D")}>=cons_eps28),"無",IF({_e28("B")}<cons_eps28,"A ","")&IF({_e28("C")}<cons_eps28,"B ","")&IF({_e28("D")}<cons_eps28,"C",""))&"），且本模型 EPS 建立在份額上升、毛利率路徑等假設（Assumed）上。其餘是 12 個月目標價本來就含的 EPS 往後滾（共識 FY2028 EPS 比共識未來 12 月 EPS 高 "&{_N("cons_eps28/(cons_eps27*9/12+cons_eps28*3/12)-1", "0.0%")}&"）。"'); _r += 1
 RD.cell(_r, 1, f'="重點 3｜EPS 最敏感的是毛利率、份額與 AI 市場：以情境 A 為基準一次改一個輸入，FY2028 EPS 在毛利率低案例變動 "&{_P(_s("gm", "L"))}&"、份額流失 "&{_P(_s("sh", "L"))}&"、AI 市場 ×0.8 "&{_P(_s("mkt", "L"))}&"、降價快於模型 "&{_P(_s("px", "L"))}&"；顆數情境 C 為 "&{_P(_s("scC", "L"))}&"。目標價參數（以情境加權目標價為基準，一次動一個）：DCF 權重 0.3／0.7 時加權目標價 "&{_N(_s("wdcf", "C"))}&"／"&{_N(_s("wdcf", "E"))}&"（"&{_P(_s("wdcf", "D"))}&"／"&{_P(_s("wdcf", "F"))}&"）；DCF 參數中 WACC ±1pt 為 "&{_P(_s("swacc", "D"))}&"／"&{_P(_s("swacc", "F"))}&"、β 低／高 "&{_P(_s("sbeta", "D"))}&"／"&{_P(_s("sbeta", "F"))}&"。"&IF(MAX({_v("tvsh")},{_v("tvsh", "C")},{_v("tvsh", "D")})>0.8,"注意：有情境終值現值占企業價值超過 80%（A／B／C "&{_N(_v("tvsh"), "0%")}&"／"&{_N(_v("tvsh", "C"), "0%")}&"／"&{_N(_v("tvsh", "D"), "0%")}&"）。","三情境終值現值占企業價值 "&{_N(_v("tvsh"), "0%")}&"／"&{_N(_v("tvsh", "C"), "0%")}&"／"&{_N(_v("tvsh", "D"), "0%")}&"，皆未超過 80%。")'); _r += 1
 _r += 1
 RD.cell(_r, 1, "命題回覆（HTML 用；依本模型計算回答開頭三個命題）").font = BOLD; _r += 1
@@ -1146,6 +1169,10 @@ _a1 = wb["README"]["A1"].value; _h, _t = _a1.split("；", 1)
 import re as _re
 assert _re.search(r"v0\.4\.[456]", _h)
 wb["README"]["A1"] = _re.sub(r"v0\.4\.[4567]", "v0.4.9", _h, count=1) + "；v0.4.9（2026-12-05）：借款由帳面 4.0006 改本金 4.0334（Gemini G-A01 第 14 批）；v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）；v0.4.8（2026-11-24）：全年利息與其他淨支出假設改為 FY2027 Q1 實績 × 4（外部稽核優化 W3；會改值，現價與同業報價不變）；" + _t
+# v0.5（2026-12-25）：對齊公司第一季法說的指引與實際資本支出（見 README.md v0.5）
+if _CR and not OVR:
+    sys.path.insert(0, os.path.join(ROOT, "tools")); import ver_note as _vn
+    print(_vn.apply(wb, prev="v0.4.9", ver="v0.5", built="2026-12-25", note="兩個方向都改：(1) 份額相對值 1.10／1.15／1.15 → 1.16／1.20／1.20，使 FY2027 營收約 112 億美元（公司：全年同口徑年增逾 60%）；(2) 通訊 FY2027 年增 20% → 36.4%；(3) CPO 改取「市場 × 份額」與公司說法（PhotonLink 與五年長約的一部分，日曆年 2027／2028／2029 為 0.6／2.0／3.0 十億美元）較大者；(4) 毛利率 FY2028／FY2029 42／42% → 42.5／44%；(5) 資本支出占營收 10.1% → 27.7%（第一季 7.76 億美元 × 4），長期折舊 4.5% → 6.0%；(6) 同業改用財報後的共用共識，AAOI 規模與獲利階段不可比、列示不納入中位數；(7) 同業法改用股價日＋12 個月起算的未來 12 個月盈餘；(8) 營業租賃不再重複扣；(9) 上游改 Siliconomics v0.25。現行目標價與評等見 Val 頁", short="對齊公司指引、長約與實際資本支出"))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "cohr")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

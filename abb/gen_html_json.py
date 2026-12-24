@@ -113,7 +113,7 @@ for r in range(1, D.max_row + 1):
 q0 = row("Val", "0.2 Comparable")
 comp_t = {"type": "table", "caption": f"@Val!A{q0}", "head": [f"@Val!{c}{q0 + 1}" for c in "ABC"],
           "rows": [[f"@Val!A{r}", f"@Val!B{r}", f"@Val!C{r}|n1"] for r in range(q0 + 2, q0 + 6)] +
-                  [[f"@Val!A{vr(l)}", "", f"@Val!B{vr(l)}|{f}"] for l, f in (("同業前瞻 P/E 中位數", "n1"), ("12 個月後的前瞻 EPS", "n3"), ("Comparable 目標價（美元）", "n2"), ("加權目標價（美元）", "n2"))]}
+                  [[f"@Val!A{vr(l)}", "", f"@Val!B{vr(l)}|{f}"] for l, f in (("同業前瞻 P/E 中位數", "n1"), ("12 個月後的前瞻 EPS", "n3"), ("調整後前瞻 EPS", "n3"), ("每股 Robotics 價值", "n2"), ("Comparable 目標價（美元）", "n2"), ("加權目標價（美元）", "n2"))]}
 pe_t = {"type": "table", "caption": f"@Val!A{row('Val', '3. 現價隱含倍數')}", "head": ["項目", "情境 A", "情境 B", "情境 C"], "collapse": True, "summary": "展開：現價隱含倍數（對模型 EPS 與共識 EPS）",
         "rows": [[f"@Val!A{r}"] + [f"@Val!{c}{r}|n1" for c in "BCD"] for r in range(row("Val", "現價 ÷ FY2026 EPS"), row("Val", "Yahoo 前瞻 P/E（幣別錯置）") + 1)]}
 sections.append({"id": "valuation", "title": "估值", "blocks": [bars4, {"type": "note", "parts": [RDa("估值：")]}, conc, sc_t, rate_t, sum_t] + dcf_blocks + [

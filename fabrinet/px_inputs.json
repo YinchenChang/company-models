@@ -154,6 +154,13 @@
      "anchor_close": 66.239998
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E180",
+   "kind": "datefn",
+   "symbol": "FN",
+   "anchor": "2026-11-20"
   }
  ]
 }

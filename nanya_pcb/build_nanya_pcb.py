@@ -113,7 +113,10 @@ inp("v26", "FY2026 每顆 NVIDIA 加速器載板金額（全市場；Ibiden 模�
 inp("g_asp", "每顆載板金額年增（面積、層數；Ibiden 模型）", "%", IB["g_asp"][0], IB["g_asp"][1], IB["g_asp"][2], "Analogy", IB["g_asp"][3], "Ibiden 路線圖 2026 年 90×90 mm → 2028 年 110×110 mm（經 Ibiden 模型）")
 for y in (27, 28, 29):
     k = f"pp_{y}"
-    inp(f"ibpp_{y}", f"ABF 價格溢價指數 20{y}（FY2026＝1；Ibiden 模型）", "x", IB[k][0], IB[k][1], IB[k][2], "Assumed", IB[k][3], "全市場短缺溢價；新產能到位後回落（Ibiden 模型；欣興模型同值）" if y == 27 else "同上")
+    _lo, _b, _hi = {27: (0.95, 1.00, 1.10), 28: (0.85, 0.95, 1.05), 29: (0.75, 0.90, 1.00)}[y]   # 第二輪（2026-12-25）：自存，不跟 Ibiden 新值（本模型另有漲價年度化 15%，兩者相乘會把同一段漲價算兩次）
+    inp(f"ibpp_{y}", f"ABF 價格溢價指數 20{y}（FY2026＝1；本模型自存）", "x", _lo, _b, _hi, "Assumed",
+        "與漲價年度化 15% 一起看：2027 年合計漲 15%、2028 年 +9%、2029 年 +4%（欣興模型 2027 年為 1.10 × 1.05＝+15.5%）",
+        "不跟 Ibiden 的 1.10／1.05／1.00，否則 2027 年合計漲 26.5%；高案＝照用 Ibiden 路徑，低案＝新產能到位後快速回落（README 三種讀法並列）")
     k = f"rel_{y}"
     inp(f"ibrel_{y}", f"Ibiden NVIDIA 份額 20{y} ÷ 2026（Ibiden 模型）", "x", None, IB[k][1], None, "Assumed", IB[k][3], "Units 頁份額合計檢查用")
 inp("ib_sh26", "Ibiden 占 NVIDIA 加速器載板 FY2026（Ibiden 模型假設）", "%", *SIL.vals("abf_ibsh26"), "Interested-party", IB_V26[1] + "（列標籤：假設 FY2026 份額 70%）", "BofA：Ibiden 70–80%")
@@ -123,6 +126,11 @@ for y in (26, 27, 28, 29):
     inp(f"un_nv_{y}", f"欣興占 NVIDIA 加速器載板 20{y}（欣興模型）", "%", None, UNS[f"sh_nv_{y}"][0], None, "Assumed", UNS[f"sh_nv_{y}"][1], "Units 頁份額合計檢查用")
     inp(f"un_ot_{y}", f"欣興占非 NVIDIA 加速器載板（金額）20{y}（欣興模型）", "%", None, UNS[f"sh_ot_{y}"][0], None, "Assumed", UNS[f"sh_ot_{y}"][1], "同上")
 for y in (26, 27, 28, 29):
+    if y >= 27:   # v0.4（2026-12-25）：維持 2026 年水準；前版 3%／4%／4% 是把上游兩家合計後的剩餘分給南電，沒有南電自己的證據
+        inp(f"sh_nv_{y}", f"南電占 NVIDIA 加速器載板 20{y}", "%", 0.01, SIL.base(f"abf_np_nv_{y}"), {27: 0.05, 28: 0.06, 29: 0.06}[y], "Assumed",
+            "沒有找到南電取得 NVIDIA GPU 載板新增份額的公司說法；輝達 2026-11-18 點名出資擴產的是景碩等廠（https://www.cna.com.tw/news/afe/202611180031.aspx），剩餘份額改歸景碩",
+            "前版 3%／4%／4%（剩餘分配）；四家合計 ≤ 100% 見景碩模型 Units 頁")
+        continue
     inp(f"sh_nv_{y}", *SIL.row9(f"abf_np_nv_{y}")[1:])
 for y in (26, 27, 28, 29):
     inp(f"sh_ot_{y}", *SIL.row9(f"abf_np_ot_{y}")[1:])
@@ -136,7 +144,10 @@ sec("D. 需求與產能（FY2027 起）")
 inp("el_o", "其他 AI 載板（交換器、伺服器 CPU、網通 ASIC）對交換晶片與交換器市場的彈性", "x", 0.3, 0.5, 0.8, "Assumed", "其他 AI 載板＝FY2026 AI 載板 − 加速器載板（校準殘差）；隨交換器市場成長但低於等比例（單價已由溢價另計）", "研究報告 A：南電占高階 800G／1.6T 交換晶片 ABF 逾 70%（" + BRO + "）")
 inp("g_nai", "非 AI ABF（PC、一般伺服器、車用）年增", "%", -0.02, 0.03, 0.06, "Assumed", FG1Q + "：電腦 17%（零組件缺貨限制）、車用 6%（需求弱）", "—")
 for y in (27, 28, 29):
-    inp(f"cap_{y}", *SIL.row9(f"abfcap_np_{y}")[1:])
+    _lo, _b, _hi = {27: (1.05, 1.10, 1.20), 28: (1.10, 1.18, 1.35), 29: (1.20, 1.35, 1.60)}[y]   # 第二輪（2026-12-25）：基準改用公司說法；高＝前版
+    inp(f"cap_{y}", f"ABF 產能指數 20{y}（FY2026 平均＝1）", "x", _lo, _b, _hi, "Interested-party" if y < 29 else "Assumed",
+        "工商時報 2026-11-06（公司說法）：未來兩年 ABF 產能靠製程與良率年增約 5–10%" if y < 29 else "2029 年嘉義新廠加入（MoneyDJ 標題，內文未讀到）；幅度為假設",
+        "前版 1.20／1.35／1.60 取自券商，高於公司說法，改列高案")
 inp("g_mix", "每單位產能營收年增（層數、尺寸組合）", "%", 0.0, 0.05, 0.08, "Assumed", "公司：產品朝 140 mm 以上大尺寸、30 層以上（2028 年後）發展（" + VC4Q + "）", "與欣興模型同值")
 inp("carry", "南電漲價年度化（CY2026 基期含上半年低價；FY2027 起 ×(1＋此值)）", "%", 0.08, 0.15, 0.22, "Assumed",
     "FY2026 毛利率由 1Q26 15.8% 升到 4Q26 約 32%（美銀估），季營收由 111.8 億升到約 180 億；4Q26 年化 ÷ FY2026 營收約 1.22（Q 頁，Derived；含量增）", "研究報告：ABF 每平方呎單價 2026 +35%、2027 +57%（" + BRO + "，Interested-party）")
@@ -170,15 +181,15 @@ sec("F. FY2026 錨點（1Q–3Q26 財報實績＋4Q26 假設；v0.3.4 滾入 3Q2
 inp("q3_rev", "3Q26 營收（財報實績）", "NT$B", None, 16.378, None, "Verified", FBQ + "：營業收入淨額 16,378", "v0.3.3 以前為月營收加總 16.379（" + TN9 + "：前 9 月 411.31 億 − 1H26 247.52 億）；" + WV7 + "：7 月 54.40 億；" + DAIWA + "：8 月 53.53 億；9 月 55.86 億")
 inp("q3_gm", "3Q26 毛利率（財報實績）", "%", None, "=4.801/16.378", None, "Derived", FBQ + "：營業毛利 4,801 ÷ 營收 16,378", CTEE1106 + "；v0.3.3 假設 30%（低 28%、高 31.5%）")
 inp("q3_opx", "3Q26 營業費用（財報實績）", "NT$B", None, 0.478, None, "Verified", FBQ + "：營業費用 478（推銷 97、管理 381）", "v0.3.3 假設 0.50（低 0.46、高 0.55）")
-inp("q4_g", "4Q26 營收季增", "%", 0.03, 0.10, 0.15, "Assumed", BOFA + "：4Q26 季增約 10%", DAIWA + "：法人估 4Q26 184.1 億（季增 12%）；工商時報 2026-11-06：法人估 4Q26 營收季增約 15%（v0.3.4 未改基準）")
+inp("q4_g", "4Q26 營收季增", "%", 0.159, 0.201, 0.225, "Derived", "公司月營收：10 月 62.89 億、11 月 66.88 億；12 月假設與 11 月相同 → 196.65 億 ÷ 163.78 億 − 1（TechNews 2026-12-03 https://finance.technews.tw/2026/12/03/n-p-c-8046-202611-financial-report/；鉅亨 https://news.cnyes.com/news/id/6679528）", "低＝12 月 60 億、高＝12 月月增 6%；前版假設 10%（10 月初券商）")
 inp("q4_gm", "4Q26 毛利率", "%", 0.29, 0.325, 0.34, "Assumed", BOFA + "：4Q26 毛利率 32–33%", "—")
 inp("q4_opx", "4Q26 營業費用", "NT$B", 0.48, 0.52, 0.58, "Assumed", "同上", "—")
 inp("q_nonop", "4Q26 營業外淨額", "NT$B", 0.0, 0.15, 0.40, "Assumed", "1Q26 0.246、2Q26 0.077（stockanalysis 推得）；3Q26 0.131（" + FBQ + "）", "v0.3.4 起 3Q26 改用財報實績（Q 頁 E 欄），本參數只用於 4Q26")
 inp("q_sh", "4Q26 加權股數", "十億股", None, 0.64617, None, "Interested-party", SA + "：流通股數 646.17M", KGI + "：約 6.46 億股")
 
 sec("G. 共識與券商（只作 Recon 與 Val 對照，不作校準）")
-inp("cons_eps26", "共識 EPS FY2026（FactSet 平均，2026-06）", "NT$", 8.56, 13.19, 20.48, "Interested-party", CNYES_FS, "中位數 12.57；凱基 2026-07：17.27；美銀 2026-10：18.44")
-inp("cons_eps27", "共識 EPS FY2027（FactSet 平均，2026-06）", "NT$", 21.66, 32.12, 52.88, "Interested-party", CNYES_FS, "中位數 28.9；凱基 38.88；美銀 43.80")
+inp("cons_eps26", "共識 EPS FY2026（stockanalysis，2026-12-23）", "NT$", None, 18.22, None, "Interested-party", "stockanalysis 預測頁（分析師平均；https://stockanalysis.com/quote/tpe/8046/forecast/；頁面 2026-12-23）", "中位數 12.57；凱基 2026-07：17.27；美銀 2026-10：18.44")
+inp("cons_eps27", "共識 EPS FY2027（stockanalysis，2026-12-23）", "NT$", None, 53.25, None, "Interested-party", "stockanalysis 預測頁（分析師平均；https://stockanalysis.com/quote/tpe/8046/forecast/；頁面 2026-12-23）", "中位數 28.9；凱基 38.88；美銀 43.80")
 inp("cons_eps28", "共識 EPS FY2028（FactSet 平均，2026-06）", "NT$", 42.03, 59.21, 80.8, "Interested-party", CNYES_FS, "中位數 54.25；凱基 61.35；美銀 70.09")
 inp("cons_rev27", "共識營收 FY2027（FactSet 平均，2026-06）", "NT$B", 69.31, 90.26, 127.93, "Interested-party", CNYES_FS, "美銀 90.33；凱基 88.41")
 inp("cons_rev28", "共識營收 FY2028（FactSet 平均，2026-06）", "NT$B", 109.36, 133.54, 178.55, "Interested-party", CNYES_FS, "美銀 120.65；凱基 123.31")
@@ -336,7 +347,7 @@ FADE = (2030, 2031, 2032); FADEFILL = PatternFill("solid", fgColor="E7E6E6")
 BU = (2026, 2027, 2028, 2029); F3 = (2027, 2028, 2029)
 def units_f(g, y):
     return f"u_{g}_{y % 100}" if y <= 2028 else f"u_{g}_28*(1+g29_{g})"
-DEFP = dict(scn="A", ga="g_asp", pp="ibpp_{y}", vot="v_ot", shnv="sh_nv_{y}", shot="sh_ot_{y}", aiabf="ai_abf", elo="el_o", gnai="g_nai",
+DEFP = dict(scn="A", ga="g_asp", pp="ibpp_{y}", vot="v_ot", shnv="sh_nv_{y}", shot="sh_ot_{y}", aiabf="ai_abf", elo="el_o", gnai="g_nai", naicy="nai_cy",
             cap="cap_{y}", gmix="g_mix", carry="carry", gbt="g_bt{y}_{s}", gpcb="g_pcb", ftabf="ft_abf", ftoth="ft_oth",
             cx="cx{y}", life="life", phi="phi", nonop="nonop{y}", tax="tax", mf="1", fg="fade_g{s}", fm="fade_m{s}")
 def engine(ws, r0, title, **over):
@@ -362,7 +373,7 @@ def engine(ws, r0, title, **over):
     row("unv", "NVIDIA 加速器顆數 × 情境係數", "百萬顆", {FC[y]: "=(" + "+".join(units_f(g, y) for g in NV) + f")*{um(y)}{mf(y)}" for y in BU}, note="markets/network In：Blackwell、Rubin、Rubin Ultra、Hopper")
     row("uot", "非 NVIDIA 加速器顆數 × 情境係數", "百萬顆", {FC[y]: "=(" + "+".join(units_f(g, y) for g in OT) + f")*{um(y)}{mf(y)}" for y in BU}, note="AMD、TPU、Trainium、其他 ASIC")
     row("idx", "每顆載板面積與層數指數（FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"={FC[y - 1]}{r}*(1+{P['ga']})" for y in F3}}, "0.000", note="Ibiden 模型 g_asp（Analogy）")
-    row("pp", "ABF 價格溢價指數（全市場；FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"={p('pp', y)}" for y in F3}}, "0.00", note="Ibiden 模型 pp（Assumed）")
+    row("pp", "ABF 價格溢價指數（全市場；FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"={p('pp', y)}" for y in F3}}, "0.00", note="In 頁 ibpp（本模型自存；Assumed）")
     row("cy", "南電漲價年度化（CY2026 基期；FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"=1+{P['carry']}" for y in F3}}, "0.00", note="In 頁 carry（Assumed）")
     row("v", "每顆 NVIDIA 加速器載板金額（全市場）＝ FY2026 金額 × 面積層數 × 溢價", "US$／顆", {FC[y]: f"=v26*{FC[y]}{R['idx']}*{FC[y]}{R['pp']}" for y in BU}, "#,##0.0", note="FY2026 金額取自 Ibiden 模型 Units 頁（權威）")
     row("shnv", "南電份額：NVIDIA 加速器載板", "%", {FC[y]: f"={p('shnv', y)}" for y in BU}, "0.0%")
@@ -375,7 +386,8 @@ def engine(ws, r0, title, **over):
     row("oai", "其他 AI 載板需求（交換器為主，另含伺服器 CPU、網通 ASIC）", "NT$B", {"D": f"=D{R['ai0']}-D{R['acc']}",
         **{FC[y]: f"=$D{r}*(swm_{y % 100}/swm_26)^{P['elo']}*{um(y)}{mf(y)}*{FC[y]}{R['pp']}*{FC[y]}{R['cy']}" for y in F3}}, "#,##0.00",
         note="FY2026＝校準殘差（Derived）；之後 × 交換晶片與交換器市場成長 ^ 彈性 × 情境係數 × 溢價")
-    row("nai", "非 AI ABF 需求（PC、一般伺服器、車用）", "NT$B", {"D": f"=a26_abf-D{R['ai0']}", **{FC[y]: f"={FC[y - 1]}{r}*(1+{P['gnai']})" for y in F3}}, "#,##0.00")
+    row("nai", "非 AI ABF 需求（PC、一般伺服器、車用；含漲價年度化）", "NT$B", {"D": f"=a26_abf-D{R['ai0']}", **{FC[y]: f"=$D{r}*(1+{P['gnai']})^{y - 2026}*(1+{P['carry']}*{P['naicy']})" for y in F3}}, "#,##0.00",
+        note="v0.4：漲價年度化由全公司 4Q26 年化 ÷ 全年營收推得，非 AI ABF 也適用（In 頁 nai_cy，Assumed）；不乘全市場溢價")
     row("dem", "ABF 需求合計", "NT$B", {FC[y]: f"={FC[y]}{R['acc']}+{FC[y]}{R['oai']}+{FC[y]}{R['nai']}" for y in BU}, "#,##0.00")
     row("cap", "ABF 產能上限（FY2026 營收 × 產能指數 × 組合 × 溢價）", "NT$B", {"D": "=a26_abf", **{FC[y]: f"=$D{R['dem']}*{p('cap', y)}*(1+{P['gmix']})^{y - 2026}*{FC[y]}{R['pp']}*{FC[y]}{R['cy']}" for y in F3}}, "#,##0.00",
         note="1H26 ABF 稼動率約 80–85%（昆山約 50%），以 FY2026 營收為產能基準")
@@ -396,7 +408,7 @@ def engine(ws, r0, title, **over):
     row("da", "折舊攤提 ＝ 前一年 ×（1 − 1／年限）＋ 前一年資本支出 ÷ 年限", "NT$B", {"C": "=a25_da", "D": "=da26",
         **{FC[y]: f"={FC[y - 1]}{r}*(1-1/{P['life']})+{FC[y - 1]}{R['cx']}/{P['life']}" for y in F3}}, "#,##0.0", note="新產能前一年投入、當年開始折舊（近似）")
     row("dar", "折舊 ÷ 營收", "%", {FC[y]: f"={FC[y]}{R['da']}/{FC[y]}{R['rev']}" for y in FYS}, "0.0%")
-    row("prem", "漲價溢價營收（相對 FY2026 價格；全數落在毛利）", "NT$B", {FC[y]: f"={FC[y]}{R['aisub']}*(1-1/({FC[y]}{R['pp']}*{FC[y]}{R['cy']}))" for y in F3}, "#,##0.00",
+    row("prem", "漲價溢價營收（相對 FY2026 價格；全數落在毛利）", "NT$B", {FC[y]: f"={FC[y]}{R['aisub']}*(1-1/({FC[y]}{R['pp']}*{FC[y]}{R['cy']}))+{FC[y]}{R['fill']}*{FC[y]}{R['nai']}*(1-1/(1+{P['carry']}*{P['naicy']}))" for y in F3}, "#,##0.00",
         note="AI 載板營收 ×（1 − 1／價格指數）")
     row("gp", "毛利 ＝ FY2026 ＋ ABF 現金毛利增量 ＋ 其他產品現金毛利增量 ＋ 溢價 − 折舊增量", "NT$B", {"C": "=a25_gp", "D": "=a26_gp",
         **{FC[y]: (f"=$D{r}+{P['ftabf']}*({FC[y]}{R['abf']}-{FC[y]}{R['prem']}-$D{R['abf']})+{P['ftoth']}*(({FC[y]}{R['rev']}-{FC[y]}{R['abf']})-($D{R['rev']}-$D{R['abf']}))"
@@ -447,7 +459,7 @@ PL["A1"] = "PL — 南電損益（十億新台幣；EPS 新台幣、基本；歸
 PB = {}; r0 = 60
 SCN_T = {"A": "情境 A（順利）：tsmc 顆數係數 A（基準）；BT 年增 30%／10%／5%",
          "B": "情境 B（平平）：tsmc 顆數係數 B（CY2028 ×0.8、CY2029 ×0.85）；BT 年增 25%／5%／3%",
-         "C": "情境 C（不如預期）：tsmc 顆數係數 C（CY2028–29 ×0.6）；BT 年增 15%／0%／0%"}
+         "C": "情境 C（不如預期）：tsmc 顆數係數 C（CY2028 ×"+f"{TS['um28_C'][0]:.2f}、CY2029 ×{TS['um29_C'][0]:.2f}"+"）；BT 年增 15%／0%／0%"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -650,8 +662,9 @@ for i, (nm, tk, pe, dt) in enumerate(PEERS, 28):
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "ABF 載板同業：欣興、景碩、Ibiden、三星電機、AT&S（無中國 A 股）；報價統一為 2026-11-04 收盤（第三輪修正）")
 EPSPL = lambda s_, y: f"PL!{FC[y]}{SUMR[(s_, 'eps')]}"   # v0.3：0.1 節改為 FCFF 摘要後，EPS 直接讀 PL 摘要
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(2/12*{EPSPL(s_, 2027)}+10/12*{EPSPL(s_, 2028)})" for s_ in SC), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+EPSRNG = lambda s_: f"PL!$E${SUMR[(s_, 'eps')]}:$J${SUMR[(s_, 'eps')]}"   # FY2027–FY2032
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(w_fe*INDEX({EPSRNG(s_)},y_fe)+(1-w_fe)*INDEX({EPSRNG(s_)},y_fe+1))" for s_ in SC), None, None], "0.00",
+     "目標時點（股價日＋12 個月）起算的未來 12 個月 EPS，依日數由股價日自動分配到兩個會計年度（In 頁 w_fe、y_fe；會計年度＝日曆年）")
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -670,9 +683,9 @@ V.cell(48, 1, "目標價方法")
 V["B48"] = ("DCF（v0.3 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（股權報酬視為費用），以 WACC 折現到 2026 年底（期中慣例），"
             "終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 台灣 10 年期公債殖利率)、RONIC＝WACC；EV 加淨現金與投資 ÷ 股數，以 ke 推到 12 個月後並扣除期間股利（DCF 頁、tools/fcff_dcf.py；規格 docs/plan/個股DCF標準規格.md）。"
             "β＝自算 TW PCB／載板／CCL 產業無槓桿 β（Blume 調整 1.683）以市值 D/E 重新加槓桿，ERP 5%＋台灣 CRP。EBIT FY2027–29 取 PL 推導區塊營業利益，FY2030 起由淨利 ÷（1 − tax）− FY2029 業外還原；"
-            "折舊、資本支出 FY2027–FY2029 讀本模型自己的資本支出排程與折舊（PL 推導區塊），FY2030 起收斂到折舊 ×（1＋g）＋0.5pt；淨現金用 2026-09-30 資產負債表（南電無金融負債，僅租賃；非流動合約負債類債務扣除），stub 期滾到 2026-12-31；ABF 溢價沿用 Ibiden 模型（2027 持平、之後回落），比券商保守。"
-            "Comparable：欣興、景碩、Ibiden、三星電機、AT&S 前瞻 P/E 中位數（無 A 股）；同業同處 ABF 短缺溢價期，倍數偏高。"
-            "情境對應：A＝順利（原始顆數）、B＝平平（顆數 ×0.8／0.85）、C＝不如預期（顆數 ×0.6），皆讀 tsmc 同字母係數；BT 年增 A 最高、C 最低")
+            "折舊、資本支出 FY2027–FY2029 讀本模型自己的資本支出排程與折舊（PL 推導區塊），FY2030 起收斂到折舊 ×（1＋g）＋0.5pt；淨現金用 2026-09-30 資產負債表（南電無金融負債，僅租賃；非流動合約負債類債務扣除），stub 期滾到 2026-12-31；ABF 溢價為本模型自存值（2027 持平、之後回落），比券商保守。"
+            "Comparable：欣興、景碩、Ibiden、三星電機、AT&S 前瞻 P/E 中位數（無 A 股）；同業倍數＝股價 ÷ 股價日起算未來 12 個月的共識 EPS。"
+            "情境對應：A＝順利（原始顆數）、B＝平平、C＝不如預期，顆數係數皆讀 tsmc 同字母係數（In 頁 um28、um29）；BT 年增 A 最高、C 最低")
 for r_ in (24, 35, 39):
     V[f"B{r_}"].fill = KEY
 # ---------------- v0.3：標準版 DCF（FCFF＋WACC）——DCF 明細頁＋Val 0.1 節摘要（取代 v0.2 股東現金流法；tools/fcff_dcf.py） ----------------
@@ -711,15 +724,15 @@ SE = wb.create_sheet("Sens")
 SE["A1"] = "Sens — 一次動一個輸入（情境 A；FY2026 恆等於錨點，其他 AI 載板在每個案例內重新校準）：對 FY2027、FY2028 營收、毛利率與 EPS 的影響。每個案例是一個完整推導區塊（本頁下方）"
 hdr(SE, 3, ["案例", "設定", "FY2027 營收", "FY2027 毛利率", "FY2027 EPS", "FY2027 EPS 相對基準", "FY2028 營收", "FY2028 毛利率", "FY2028 EPS", "FY2028 EPS 相對基準"])
 cases = [("AI 部署 ×0.8", "FY2027 起顆數與其他 AI ×0.8", dict(mf="0.8")), ("AI 部署 ×1.2", "×1.2", dict(mf="1.2")),
-         ("ABF 產能 低", "產能指數 1.10／1.20／1.35", dict(cap="cap_{y}_lo")), ("ABF 產能 高", "1.30／1.50／1.85", dict(cap="cap_{y}_hi")),
-         ("ABF 溢價 低（Ibiden 低值）", "0.95／0.85／0.75", dict(pp="ibpp_{y}_lo")), ("ABF 溢價 高（Ibiden 高值）", "1.05／1.05／1.00", dict(pp="ibpp_{y}_hi")),
+         ("ABF 產能 低", "產能指數 1.05／1.10／1.20", dict(cap="cap_{y}_lo")), ("ABF 產能 高", "1.20／1.35／1.60（前版）", dict(cap="cap_{y}_hi")),
+         ("ABF 溢價 低（快速回落）", "0.95／0.85／0.75", dict(pp="ibpp_{y}_lo")), ("ABF 溢價 高（照用 Ibiden 路徑）", "1.10／1.05／1.00", dict(pp="ibpp_{y}_hi")),
          ("漲價年度化 8%", "基準 15%", dict(carry="carry_lo")), ("漲價年度化 22%", "", dict(carry="carry_hi")),
          ("ABF 現金毛利率 40%", "基準 50%", dict(ftabf="ft_abf_lo")), ("ABF 現金毛利率 60%", "", dict(ftabf="ft_abf_hi")),
          ("其他產品現金毛利率 25%", "基準 40%", dict(ftoth="ft_oth_lo")), ("其他產品現金毛利率 55%", "", dict(ftoth="ft_oth_hi")),
          ("BT 年增 走 C 路徑", "15%／0%／0%", dict(gbt="g_bt{y}_C")),
          ("折舊年限 6 年", "基準 8 年", dict(life="life_lo")), ("折舊年限 10 年", "", dict(life="life_hi")),
          ("資本支出 低", "每年 60 億", dict(cx="cx{y}_lo")), ("資本支出 高", "200／240／200 億", dict(cx="cx{y}_hi")),
-         ("南電 NVIDIA 份額 低", "1%", dict(shnv="sh_nv_{y}_lo")), ("南電 NVIDIA 份額 高", "3%→6%", dict(shnv="sh_nv_{y}_hi")),
+         ("南電 NVIDIA 份額 低", "1%", dict(shnv="sh_nv_{y}_lo")), ("南電 NVIDIA 份額 高", "5%→6%", dict(shnv="sh_nv_{y}_hi")),
          ("南電 ASIC 份額 低", "3%", dict(shot="sh_ot_{y}_lo")), ("南電 ASIC 份額 高", "8%→10%", dict(shot="sh_ot_{y}_hi")),
          ("交換器載板彈性 0.3", "基準 0.5", dict(elo="el_o_lo")), ("交換器載板彈性 0.8", "", dict(elo="el_o_hi")),
          ("營業費用彈性 1.0", "基準 0.6", dict(phi="phi_hi")), ("稅率 24%", "基準 22.7%（4Q25–3Q26 實績；v0.3.4）", dict(tax="tax_hi")), ("業外 0", "每年 0（基準 6 億）", dict(nonop="nonop{y}_lo"))]
@@ -753,7 +766,7 @@ for c in "CDEFGHIJ": SE.column_dimensions[c].width = 14
 
 # ---------------- Recon ----------------
 RC = wb.create_sheet("Recon")
-RC["A1"] = "Recon — 本模型 vs 券商、共識與市場口徑。只作事後對照，不為對上數字而調參數。FactSet 共識為 2026-06（2Q26 財報前），10 月券商數字只取得美銀一家完整年度預估"
+RC["A1"] = "Recon — 本模型 vs 券商、共識與市場口徑。只作事後對照，不為對上數字而調參數。FY2028 共識（FactSet）為 2026-06（2Q26 財報前），10 月券商數字只取得美銀一家完整年度預估"
 hdr(RC, 3, ["項目", "對照值", "模型 A", "差距 A", "模型 B", "差距 B", "模型 C", "差距 C", "對照來源", "說明"])
 rr_ = 4
 def rec(label, ref, getter, src, note="", fmt="#,##0.00", pt=False, gap=True):
@@ -772,7 +785,7 @@ RC.cell(rr_, 1, "A. EPS 與營收 vs 共識、券商").font = BOLD; rr_ += 1
 rec("FY2026 EPS vs 美銀 18.44（2026-10-02）", 18.44, pl("eps", 2026), "TechNews（美銀）", "FactSet 2026-06 平均 13.19 為 2Q26 財報之前")
 rec("FY2026 EPS vs 凱基 17.27（2026-07-20）", 17.27, pl("eps", 2026), "凱基", "")
 rec("FY2027 EPS vs 券商平均（美銀 43.80、凱基 38.88）", "=bk_eps27", pl("eps", 2027), "TechNews（美銀）、凱基", "差距超過 30% 的原因見 README")
-rec("FY2027 EPS vs FactSet 平均 32.12（2026-06）", "=cons_eps27", pl("eps", 2027), "鉅亨（FactSet 14 位）", "")
+rec("FY2027 EPS vs 共識 53.25（stockanalysis 12-23）", "=cons_eps27", pl("eps", 2027), "stockanalysis", "FactSet 2026-06 平均 32.12")
 rec("FY2028 EPS vs FactSet 平均 59.21（2026-06）", "=cons_eps28", pl("eps", 2028), "鉅亨（FactSet）", "")
 rec("FY2028 EPS vs 券商平均（美銀 70.09、凱基 61.35）", "=bk_eps28", pl("eps", 2028), "TechNews（美銀）、凱基", "")
 rec("FY2027 營收 vs FactSet 平均（2026-06）", "=cons_rev27", pl("rev", 2027), "鉅亨（FactSet）", "美銀 90.33", fmt="#,##0.0")
@@ -830,17 +843,17 @@ lines = [("南電（8046.TW）收支與估值模型 v0.1（AI 半導體 Project�
  ("版本：v0.1（初版）。樣板：unimicron/。AI 加速器載板的每顆金額、Ibiden 份額與非 NVIDIA 權重讀 ibiden/dist，欣興份額讀 unimicron/dist（本專案權威）；三家份額合計在 Units 頁檢查。", False),
  ("模型命題：南電的 ABF 載板營收＝MIN（需求, 產能）；需求以網通交換器載板為主（隨 markets/network 的交換晶片與交換器市場），加上 AI 加速器顆數 × 每顆載板金額（與 Ibiden、欣興同口徑）× 南電份額（個位數）與非 AI ABF；產能 2026–28 年靠去瓶頸與昆山廠爬坡，新廠約 2029 年。BT 載板（約三成營收）以漲價為主。資本支出低（2026 年約 40 億）、折舊約 70 億。", False),
  ("核心問題：2026 年下半年的漲價與交換器載板需求，能不能讓毛利率從 FY2026 約 27% 再升、EPS 在 FY2027–28 倍增；目前股價隱含什麼路徑。", False), ("", False),
- ("會計年度＝日曆年，FY(t)＝CY(t)，不平移。預測期 FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（延伸到 FY2032；PL 頁灰底）。金額：十億新台幣；EPS：新台幣（基本、歸屬母公司）。3Q26 財報約 10 月底公布，本版只納入 3Q26 營收實績。", False), ("", False),
+ ("會計年度＝日曆年，FY(t)＝CY(t)，不平移。預測期 FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（延伸到 FY2032；PL 頁灰底）。金額：十億新台幣；EPS：新台幣（基本、歸屬母公司）。3Q26 財報實績與 10、11 月月營收已納入。", False), ("", False),
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
- ("加速器載板：markets/network 的 NVIDIA 與非 NVIDIA 顆數 × tsmc 同字母情境係數 × 每顆 NVIDIA 載板金額（Ibiden 模型 US$215 × 面積層數 +18%／年 × Ibiden 溢價指數）× 南電份額（NVIDIA 2%→4%、非 NVIDIA 金額 5%→7%，Assumed）× 漲價年度化 1.15。", False),
- ("其他 AI 載板（交換器為主）＝FY2026 AI 載板（ABF × 65%）− 加速器載板（校準殘差），之後 × 交換晶片與交換器市場成長 ^ 0.5 × 情境係數 × 溢價 × 漲價年度化；非 AI ABF +3%。ABF 產能指數 1.20／1.35／1.60（Assumed）× 組合 +5%／年。BT 年增依情境（A 30%／10%／5%、B 25%／5%／3%、C 15%／0%／0%），PCB 持平。", False),
+ ("加速器載板：markets/network 的 NVIDIA 與非 NVIDIA 顆數 × tsmc 同字母情境係數 × 每顆 NVIDIA 載板金額（Ibiden 模型 US$215 × 面積層數 +18%／年 × 本模型 ABF 溢價指數）× 南電份額（NVIDIA 維持 2%、非 NVIDIA 金額 5%→7%，Assumed）× 漲價年度化 1.15。", False),
+ ("其他 AI 載板（交換器為主）＝FY2026 AI 載板（ABF × 65%）− 加速器載板（校準殘差），之後 × 交換晶片與交換器市場成長 ^ 0.5 × 情境係數 × 溢價 × 漲價年度化；非 AI ABF 量 +3%／年 × 漲價年度化。ABF 產能指數 1.10／1.18／1.35（Assumed）× 組合 +5%／年。BT 年增依情境（A 30%／10%／5%、B 25%／5%／3%、C 15%／0%／0%），PCB 持平。", False),
  ("毛利＝FY2026 錨點＋ABF 現金毛利增量（50%）＋其他產品現金毛利增量（40%）＋漲價溢價營收 − 折舊增量；折舊＝前一年 ×（1 − 1／8 年）＋前一年資本支出 ÷ 8 年；資本支出 140／180／120 億（三情境相同）。營業費用彈性 0.6；業外每年 6 億；稅率 22.7%（最近四季 4Q25–3Q26 實績；v0.3.4，原 21%）；股數持平 6.46 億股。", False),
- ("校準：FY2026 ＝ 1Q26、2Q26 財報實績（EPS 2.03、3.50）＋3Q26 財報實績（營收 163.8 億、毛利率 29.3%、EPS 5.10；v0.3.4）＋4Q26 營收季增 10%、毛利率 32.5%（Assumed）。不用券商數字（只在 Recon 對帳）。", False),
- ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（股東現金流＝每股（淨利＋折舊－資本支出），FY2027–32 明確期＋永續，r 10%、g 4%，三情境權重 0.3／0.5／0.2，負值取 0）＋0.5 × Comparable 目標價（欣興、景碩、Ibiden、三星電機、AT&S 前瞻 P/E 中位數 × 12 個月後前瞻 EPS；無 A 股）；另列 Comparable 單獨目標價、市場共識目標價與差距拆解。十年 P/E 規則值 × FY2027 EPS 保留為參考（不是目標價）。本版未做先驗，無 Andy 合理 P/E 對照。", False),
+ ("校準：FY2026 ＝ 1Q26、2Q26 財報實績（EPS 2.03、3.50）＋3Q26 財報實績（營收 163.8 億、毛利率 29.3%、EPS 5.10；v0.3.4）＋4Q26 營收季增 20.1%（10、11 月月營收，12 月假設持平）、毛利率 32.5%（Assumed）。不用券商數字（只在 Recon 對帳）。", False),
+ ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（標準版無槓桿自由現金流折現，折現率與永續成長率見 DCF 頁；三情境權重 0.3／0.5／0.2）＋0.5 × Comparable 目標價（欣興、景碩、Ibiden、三星電機、AT&S 前瞻 P/E 中位數 × 12 個月後前瞻 EPS；無 A 股）；另列 Comparable 單獨目標價、市場共識目標價與差距拆解。十年 P/E 規則值 × FY2027 EPS 保留為參考（不是目標價）。本版未做先驗，無 Andy 合理 P/E 對照。", False),
  ("情境與行業一致：A／B／C 讀 tsmc 同字母顆數係數（＝markets/memory SCEN_UNITS，建置時核對）；交換器市場讀 markets/network（單一路徑 × 同字母係數）；公司特有變數只有 BT 年增隨情境，A 最有利、C 最不利。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司數字經資料商與媒體轉載（公司原文待人工複核）；券商與資料商為 Interested-party。", False),
  ("", False),
- ("已知限制：(1) 加速器、交換器與 CPU 載板的拆分公司未揭露，其他 AI 載板為校準殘差；(2) 份額、產能指數、漲價年度化皆為 Assumed，與 Ibiden、欣興合計只做上限檢查；(3) 毛利用現金流通率近似，未建分廠稼動率；(4) AMD 伺服器 CPU 認證（美銀：成功則 2027 年逾兩成營收）未建入；(5) 新廠資本支出未定，DCF 現金流可能偏高；(6) 十年 P/E 2016–2018 年虧損不計，其餘與盈餘反向；(7) FactSet 共識為 2026-06；(8) 3Q26 財報（約 10 月底）後更新錨點。", False)]
+ ("已知限制：(1) 加速器、交換器與 CPU 載板的拆分公司未揭露，其他 AI 載板為校準殘差；(2) 份額、產能指數、漲價年度化皆為 Assumed，與 Ibiden、欣興合計只做上限檢查；(3) 毛利用現金流通率近似，未建分廠稼動率；(4) AMD 伺服器 CPU 認證（美銀：成功則 2027 年逾兩成營收）未建入；(5) 新廠資本支出未定，DCF 現金流可能偏高；(6) 十年 P/E 2016–2018 年虧損不計，其餘與盈餘反向；(7) FY2028 共識（FactSet）為 2026-06，FY2026、FY2027 共識取 stockanalysis 2026-12-23 頁面；(8) 3Q26 財報（約 10 月底）後更新錨點。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
@@ -849,7 +862,7 @@ RD.column_dimensions["A"].width = 170
 VER_PREV, VER_NOW = 'v0.1', 'v0.1.1'
 OBS = [
  "目標價 NT$1,264（DCF 299、Comparable 相對倍數調整後 2,229 各半），比現價 1,265（2026-10-22）低 0.1%，級距 0%～−25%，投資建議維持中立。Comparable 單獨為 +6.4%。",
- "ABF 漲價路徑最敏感：漲價年度化 8%（基準 15%）時 FY2027 EPS −9.7%；ABF 溢價取 Ibiden 低值時 FY2028 EPS −17.4%、高值 +17.8%；ABF 產能低值 −8.1%（FY2027）。",
+ "ABF 漲價路徑最敏感：漲價年度化 8%（基準 15%）時 FY2027 EPS −9.7%；ABF 溢價取低值時 FY2028 EPS −17.4%、高值 +17.8%；ABF 產能低值 −8.1%（FY2027）。",
  "FY2028 EPS 三情境 35.90／30.54／23.27，比 2026-06 FactSet 共識 FY2028 EPS 59.21 低 39%～61%（共識在 2Q26 財報前）。下一個檢驗點是 3Q26 財報與法說（約 10 月底，stockanalysis 估 2026-11-03）。"
 ]   # 重點觀察（數字取自重算後的 Val／PL／Sens；與 README.md 相同文字）
 UPW_ROW = next(r_ for r_ in range(1, V.max_row + 1) if V.cell(r_, 1).value == "上檔空間：加權目標價")
@@ -905,6 +918,14 @@ def wta_in_rows():
         wb.defined_names[key] = DefinedName(key, attr_text=f"In!$E${r}")
         r += 1
     SIL.wta_rows(_inp)
+    # v0.4：放在 In 頁最後，既有列號（每週換價清單）不動
+    _inp("nai_cy", "非 AI ABF 適用漲價年度化的比例（0＝不漲、1＝與 AI 載板同幅）", "x", 0.0, float(OVR.get("nai_cy", 1.0)) if not str(OVR.get("nai_cy", "")).startswith("@") else {"@lo": 0.0, "@hi": 1.0}[OVR["nai_cy"]], 1.0, "Assumed",
+         "漲價年度化 15% 由全公司 4Q26 年化 ÷ FY2026 營收推得（Q 頁），本來就含非 AI；ABF 產能上限也對全部 ABF 乘同一係數；景碩模型同一做法", "沒有讀到南電說「非 AI 產品同幅漲價」的原文；低＝0（前版做法）")
+    # 第二輪（2026-12-25）：同業法時點由股價日自動算；放在 In 頁最後，既有列號不動
+    _inp("px_date", "股價日", "日期", None, "=DATE(2026,11,20)", None, "Derived", "同 In 頁 px 的收盤日（每週換價自動更新）", "—")
+    IN.cell(r - 1, 5).number_format = "yyyy-mm-dd"
+    _inp("w_fe", "目標時點起算 12 個月中，落在目標時點當年的比例", "x", None, "=(DATE(YEAR(EDATE(px_date,12)),12,31)-EDATE(px_date,12))/365", None, "Derived", "目標時點＝股價日＋12 個月", "會計年度＝日曆年")
+    _inp("y_fe", "目標時點所在年度的欄序（FY2027＝1）", "序", None, "=YEAR(EDATE(px_date,12))-2026", None, "Derived", "同上", "—")
 def wta_sens():
     t0 = SE.max_row + 3; b0 = t0 + 11
     RW = engine(SE, b0, "案例區塊：Wattonomics 錨定（情境 B；FY2027 起 mf＝wta_27／wta_28／wta_29）", scn="B", mf=WTA_MF)
@@ -946,7 +967,7 @@ _se = lambda lab: _row(SE, lab, 4, 40)
 _s_pl, _s_ph, _s_cl, _s_ch = _se("ABF 溢價 低"), _se("ABF 溢價 高"), _se("漲價年度化 8%"), _se("漲價年度化 22%")
 _s_cap, _s_ai, _s_c = _se("ABF 產能 低"), _se("AI 部署 ×0.8"), _se("情境 C")
 _rc = lambda lab: _row(RC, lab, 4)
-_rk27f, _rk27b, _rk28f, _rk28b, _rkf = _rc("FY2027 EPS vs FactSet"), _rc("FY2027 EPS vs 券商平均"), _rc("FY2028 EPS vs FactSet"), _rc("FY2028 EPS vs 券商平均"), _rc("模型前瞻 12 月 EPS")
+_rk27f, _rk27b, _rk28f, _rk28b, _rkf = _rc("FY2027 EPS vs 共識"), _rc("FY2027 EPS vs 券商平均"), _rc("FY2028 EPS vs FactSet"), _rc("FY2028 EPS vs 券商平均"), _rc("模型前瞻 12 月 EPS")
 _rgm28, _rai26 = _rc("FY2028 毛利率 vs 美銀"), _rc("FY2026 AI 載板占營收")
 _u = lambda lab: _row(UN, lab, 4, 30)
 _uacc = _u("南電加速器載板營收")
@@ -961,17 +982,17 @@ for t_ in (
     "命題 1：AI 載板能長多大——交換器與 AI 加速器載板需求，能讓南電的 AI 載板營收成長多少。",
     "命題 2：漲價能否推升獲利——ABF 漲價延續到 FY2027 後，毛利率能否續升、EPS 能否在 FY2027–FY2028 倍增。",
     "命題 3：現價隱含什麼——以標準版 DCF（自由現金流折現）與同業倍數估出的每股價值，和現價相比是高還是低；本模型與市場預估的差距在哪裡。",
-    f'="重點 1：目標價和現價差不多，投資建議"&Val!B{_vrec}&"。DCF 與同業倍數法各半的加權目標價約 "&{_T(f"Val!B{_vt}", "#,##0")}&" 元，比現價 "&{_T(f"Val!B{_vp}", "#,##0")}&" 元"&{_hi(f"Val!B{_vup}")}&"；只看市場主流同業法（同業前瞻本益比中位數 × 12 個月後的前瞻 EPS）約 "&{_T(f"Val!B{_vc0}", "#,##0")}&" 元（"&{_hi(f"Val!B{_vup0}")}&"），進加權的是乘上南電長期相對同業倍數比 "&{_T(f"Val!B{_vrm}", "0.00")}&" 後的約 "&{_T(f"Val!B{_vc}", "#,##0")}&" 元；DCF 只有約 "&{_T(f"Val!B{_vd}", "#,##0")}&" 元。市場分析師平均目標價約 "&{_T(f"Val!B{_vcons}", "#,##0")}&" 元。"',
-    f'="重點 2：漲價與 AI 部署是最大變數。敏感度測試（以情境 A 為基準、一次改一個輸入）中，ABF 溢價用 Ibiden 模型的低值或高值（假設）時 FY2028 EPS "&{_sg(f"Sens!J{_s_pl}")}&"／"&{_sg(f"Sens!J{_s_ph}")}&"；AI 部署 ×0.8 時 FY2028 EPS "&{_sg(f"Sens!J{_s_ai}")}&"；漲價年度化 "&{_T(f"In!D{_inr['carry']}", "0%")}&" 或 "&{_T(f"In!F{_inr['carry']}", "0%")}&"（基準 "&{_T(_I("carry"), "0%")}&"，假設）時 FY2027 EPS "&{_sg(f"Sens!F{_s_cl}")}&"／"&{_sg(f"Sens!F{_s_ch}")}&"；ABF 產能低值時 FY2028 EPS "&{_sg(f"Sens!J{_s_cap}")}&"。顆數最少、BT 載板年增也最低的情境 C（Sens 頁情境 C 案例同時改兩者，非只動顆數），FY2028 EPS 比情境 A "&{_sg(f"Sens!J{_s_c}")}&"。這些是測試案例，不是門檻。"',
-    f'="重點 3：本模型 FY2028 的 EPS 遠低於市場預估。FY2028 EPS 三情境 "&{_abc("F")}&" 元（A／B／C），都"&IF({_E("F", "A")}<{_fs28},"低於","不全低於")&" FactSet 共識 "&{_T(_fs28, "0.00")}&" 元（2026-06，情境 A "&{_hi(f"Recon!D{_rk28f}")}&"）與券商平均 "&{_T(f"Recon!B{_rk28b}", "0.00")}&" 元；營收與毛利率都比市場低：情境 A FY2028 營收約 "&{_T(f"PL!F{_P('A', '營收')}*10", "#,##0")}&" 億元，比 FactSet 共識"&{_hi(f"Recon!D{_rc('FY2028 營收 vs FactSet')}")}&"；情境 A FY2028 毛利率 "&{_T(f"PL!F{_P('A', '毛利率')}", "0.0%")}&"，美銀估 "&{_T(f"Recon!B{_rgm28}", "0.0%")}&"。FY2027 則較接近：情境 A "&{_T(_E("E", "A"), "0.00")}&" 元，"&{_cmp("E", "A", _fs27)}&" FactSet 共識 "&{_T(_fs27, "0.00")}&" 元、"&{_cmp("E", "A", f"Recon!B{_rk27b}")}&"券商平均 "&{_T(f"Recon!B{_rk27b}", "0.00")}&" 元。"',
-    f'="重點 4：v0.3.1 起 DCF 的資本支出、折舊 FY2027–FY2029 改讀本模型自己的排程（PL 資本支出 "&TEXT(cx27*10,"#,##0")&"／"&TEXT(cx28*10,"#,##0")&"／"&TEXT(cx29*10,"#,##0")&" 億元為假設），淨現金改用 2026-09-30 資產負債表並滾到評價日；DCF 目標價為 "&{_T(f"Val!B{_vd}", "#,##0")}&" 元、加權目標價為 "&{_T(f"Val!B{_vt}", "#,##0")}&" 元，投資建議維持"&Val!B{_vrec}&"。WACC "&TEXT(wacc,"0.0%")&"（股權成本 "&TEXT(ke,"0.0%")&"＝台灣 10 年期公債 "&TEXT(rf,"0.00%")&" ＋ β "&TEXT(beta,"0.00")&" ×（ERP "&TEXT(erp,"0%")&" ＋ 台灣國家風險溢酬 "&TEXT(crp,"0.00%")&"）；β 為 自算 TW PCB／載板／CCL 產業 β 重新加槓桿，南電無金融負債，僅租賃）。終值現值占企業價值：情境 A "&TEXT(Val!B{SDCF["tvsh"]},"0%")&"、B "&TEXT(Val!C{SDCF["tvsh"]},"0%")&"、C "&TEXT(Val!D{SDCF["tvsh"]},"0%")&IF(MAX(Val!B{SDCF["tvsh"]}:Val!D{SDCF["tvsh"]})>0.8,"（情境 "&IF(Val!B{SDCF["tvsh"]}>0.8,"A ","")&IF(Val!C{SDCF["tvsh"]}>0.8,"B ","")&IF(Val!D{SDCF["tvsh"]}>0.8,"C ","")&"超過 80%）","（三情境皆未超過 80%）")&"，隱含終值 EV／EBITDA 約 "&TEXT(Val!C{SDCF["mult"]},"0.0")&" 倍（情境 B）。DCF 參數中 β 與 ERP 對加權目標價的影響最大（以情境加權目標價為基準：β_u ∓ 0.3 時 "&TEXT(Sens!D{_tvs[0] + 1},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0] + 1},"+0.0%;-0.0%")&"；ERP 4%／6% 時 "&TEXT(Sens!D{_tvs[0] + 2},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0] + 2},"+0.0%;-0.0%")&"；WACC ±1pt 時 "&TEXT(Sens!D{_tvs[0]},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0]},"+0.0%;-0.0%")&"）；加權目標價主要由相對倍數調整後的 Comparable 撐起。美元口徑折現（Sens 案例：rf 改用美國 10 年期 "&TEXT(rf_us,"0.00%")&"，ke＝"&TEXT(rf_us,"0.00%")&"＋β "&TEXT(beta,"0.00")&" ×（ERP "&TEXT(erp,"0%")&"＋CRP "&TEXT(crp,"0.00%")&"）＝"&TEXT(rf_us+beta*(erp+crp),"0.0%")&"，g＝MIN(3%, "&TEXT(rf_us,"0.00%")&")＝"&TEXT(MIN(g_cap,rf_us),"0.0%")&"，其他不變）時加權目標價 "&TEXT(Sens!C{_tvs[0] + 9},"#,##0")&" 元（相對基準 "&TEXT(Sens!D{_tvs[0] + 9},"+0.0%;-0.0%")&"）；基準維持新台幣利率＋固定匯率。"'):
+    f'="重點 1：投資建議"&Val!B{_vrec}&"。DCF 與同業倍數法各半的加權目標價約 "&{_T(f"Val!B{_vt}", "#,##0")}&" 元，比現價 "&{_T(f"Val!B{_vp}", "#,##0")}&" 元"&{_hi(f"Val!B{_vup}")}&"；只看市場主流同業法（同業前瞻本益比中位數 × 12 個月後的前瞻 EPS）約 "&{_T(f"Val!B{_vc0}", "#,##0")}&" 元（"&{_hi(f"Val!B{_vup0}")}&"），進加權的是乘上南電長期相對同業倍數比 "&{_T(f"Val!B{_vrm}", "0.00")}&" 後的約 "&{_T(f"Val!B{_vc}", "#,##0")}&" 元；DCF 只有約 "&{_T(f"Val!B{_vd}", "#,##0")}&" 元。市場分析師平均目標價約 "&{_T(f"Val!B{_vcons}", "#,##0")}&" 元。"',
+    f'="重點 2：漲價與 AI 部署是最大變數。敏感度測試（以情境 A 為基準、一次改一個輸入）中，ABF 溢價用低值或高值（假設）時 FY2028 EPS "&{_sg(f"Sens!J{_s_pl}")}&"／"&{_sg(f"Sens!J{_s_ph}")}&"；AI 部署 ×0.8 時 FY2028 EPS "&{_sg(f"Sens!J{_s_ai}")}&"；漲價年度化 "&{_T(f"In!D{_inr['carry']}", "0%")}&" 或 "&{_T(f"In!F{_inr['carry']}", "0%")}&"（基準 "&{_T(_I("carry"), "0%")}&"，假設）時 FY2027 EPS "&{_sg(f"Sens!F{_s_cl}")}&"／"&{_sg(f"Sens!F{_s_ch}")}&"；ABF 產能低值時 FY2028 EPS "&{_sg(f"Sens!J{_s_cap}")}&"。顆數最少、BT 載板年增也最低的情境 C（Sens 頁情境 C 案例同時改兩者，非只動顆數），FY2028 EPS 比情境 A "&{_sg(f"Sens!J{_s_c}")}&"。這些是測試案例，不是門檻。"',
+    f'="重點 3：本模型 FY2028 的 EPS 遠低於市場預估。FY2028 EPS 三情境 "&{_abc("F")}&" 元（A／B／C），都"&IF({_E("F", "A")}<{_fs28},"低於","不全低於")&" FactSet 共識 "&{_T(_fs28, "0.00")}&" 元（2026-06，情境 A "&{_hi(f"Recon!D{_rk28f}")}&"）與券商平均 "&{_T(f"Recon!B{_rk28b}", "0.00")}&" 元；營收與毛利率都比市場低：情境 A FY2028 營收約 "&{_T(f"PL!F{_P('A', '營收')}*10", "#,##0")}&" 億元，比 FactSet 共識"&{_hi(f"Recon!D{_rc('FY2028 營收 vs FactSet')}")}&"；情境 A FY2028 毛利率 "&{_T(f"PL!F{_P('A', '毛利率')}", "0.0%")}&"，美銀估 "&{_T(f"Recon!B{_rgm28}", "0.0%")}&"。FY2027 也有差距：情境 A "&{_T(_E("E", "A"), "0.00")}&" 元，"&{_cmp("E", "A", _fs27)}&"共識 "&{_T(_fs27, "0.00")}&" 元、"&{_cmp("E", "A", f"Recon!B{_rk27b}")}&"券商平均 "&{_T(f"Recon!B{_rk27b}", "0.00")}&" 元。"',
+    f'="重點 4：v0.3.1 起 DCF 的資本支出、折舊 FY2027–FY2029 改讀本模型自己的排程（PL 資本支出 "&TEXT(cx27*10,"#,##0")&"／"&TEXT(cx28*10,"#,##0")&"／"&TEXT(cx29*10,"#,##0")&" 億元為假設），淨現金改用 2026-09-30 資產負債表並滾到評價日；DCF 目標價為 "&{_T(f"Val!B{_vd}", "#,##0")}&" 元、加權目標價為 "&{_T(f"Val!B{_vt}", "#,##0")}&" 元，投資建議"&Val!B{_vrec}&"。WACC "&TEXT(wacc,"0.0%")&"（股權成本 "&TEXT(ke,"0.0%")&"＝台灣 10 年期公債 "&TEXT(rf,"0.00%")&" ＋ β "&TEXT(beta,"0.00")&" ×（ERP "&TEXT(erp,"0%")&" ＋ 台灣國家風險溢酬 "&TEXT(crp,"0.00%")&"）；β 為 自算 TW PCB／載板／CCL 產業 β 重新加槓桿，南電無金融負債，僅租賃）。終值現值占企業價值：情境 A "&TEXT(Val!B{SDCF["tvsh"]},"0%")&"、B "&TEXT(Val!C{SDCF["tvsh"]},"0%")&"、C "&TEXT(Val!D{SDCF["tvsh"]},"0%")&IF(MAX(Val!B{SDCF["tvsh"]}:Val!D{SDCF["tvsh"]})>0.8,"（情境 "&IF(Val!B{SDCF["tvsh"]}>0.8,"A ","")&IF(Val!C{SDCF["tvsh"]}>0.8,"B ","")&IF(Val!D{SDCF["tvsh"]}>0.8,"C ","")&"超過 80%）","（三情境皆未超過 80%）")&"，隱含終值 EV／EBITDA 約 "&TEXT(Val!C{SDCF["mult"]},"0.0")&" 倍（情境 B）。DCF 參數中 β 與 ERP 對加權目標價的影響最大（以情境加權目標價為基準：β_u ∓ 0.3 時 "&TEXT(Sens!D{_tvs[0] + 1},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0] + 1},"+0.0%;-0.0%")&"；ERP 4%／6% 時 "&TEXT(Sens!D{_tvs[0] + 2},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0] + 2},"+0.0%;-0.0%")&"；WACC ±1pt 時 "&TEXT(Sens!D{_tvs[0]},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0]},"+0.0%;-0.0%")&"）；加權目標價主要由相對倍數調整後的 Comparable 撐起。美元口徑折現（Sens 案例：rf 改用美國 10 年期 "&TEXT(rf_us,"0.00%")&"，ke＝"&TEXT(rf_us,"0.00%")&"＋β "&TEXT(beta,"0.00")&" ×（ERP "&TEXT(erp,"0%")&"＋CRP "&TEXT(crp,"0.00%")&"）＝"&TEXT(rf_us+beta*(erp+crp),"0.0%")&"，g＝MIN(3%, "&TEXT(rf_us,"0.00%")&")＝"&TEXT(MIN(g_cap,rf_us),"0.0%")&"，其他不變）時加權目標價 "&TEXT(Sens!C{_tvs[0] + 9},"#,##0")&" 元（相對基準 "&TEXT(Sens!D{_tvs[0] + 9},"+0.0%;-0.0%")&"）；基準維持新台幣利率＋固定匯率。"'):
     RD.cell(r, 1, t_); r += 1
 r += 1
 RD.cell(r, 1, "命題回覆（HTML 用；依本模型計算逐一回答上方三個命題）").font = BOLD; r += 1
 for t_ in (
     f'="AI 載板能長多大？答：情境 A 的 AI 載板營收由 FY2026 約 "&{_T(f"PL!D{_P('A', '  AI 載板')}*10", "#,##0")}&" 億元增至 FY2028 約 "&{_T(f"PL!F{_P('A', '  AI 載板')}*10", "#,##0")}&" 億元（情境 B 約 "&{_T(f"PL!F{_P('B', '  AI 載板')}*10", "#,##0")}&" 億、情境 C 約 "&{_T(f"PL!F{_P('C', '  AI 載板')}*10", "#,##0")}&" 億）；FY2026 AI 載板約占營收 "&{_T(f"Recon!C{_rai26}", "0.0%")}&"（AI 占 ABF 比率為法說與券商說法）。其中 AI 加速器載板（南電份額個位數，假設）由 CY2026 約 "&{_T(f"Units!C{_uacc}", "#,##0")}&" 百萬美元增至 CY2028 約 "&{_T(f"Units!E{_uacc}", "#,##0")}&" 百萬美元，其餘以交換器載板為主。產能大致夠用：情境 A ABF 需求滿足率 FY2027 "&{_T(f"PL!E{_P('A', '  ABF 需求滿足率')}", "0.0%")}&"、FY2028 "&{_T(f"PL!F{_P('A', '  ABF 需求滿足率')}", "0.0%")}&"（產能指數為假設）。"',
     f'="漲價能否推升獲利？答："&IF(PL!F{_P("A", "毛利率")}<PL!E{_P("A", "毛利率")},"FY2027 可以，FY2028 毛利率略降。","FY2027、FY2028 毛利率都上升。")&"情境 A 毛利率由 FY2026 的 "&{_T(f"PL!D{_P('A', '毛利率')}", "0.0%")}&" 升到 FY2027 的 "&{_T(f"PL!E{_P('A', '毛利率')}", "0.0%")}&"，FY2028 為 "&{_T(f"PL!F{_P('A', '毛利率')}", "0.0%")}&"；EPS 由 FY2026 的 "&{_T(_E("D", "A"), "0.00")}&" 元到 FY2027 的 "&{_T(_E("E", "A"), "0.00")}&" 元（"&IF({_E("E", "A")}>=2*{_E("D", "A")},"已倍增","成長 "&TEXT({_E("E", "A")}/{_E("D", "A")}-1,"0%")&"，未倍增")&"），FY2028 三情境 "&{_abc("F")}&" 元（A／B／C），相對 FY2026 是否倍增：A "&IF({_E("F", "A")}>=2*{_E("D", "A")},"是","否")&"、B "&IF({_E("F", "B")}>=2*{_E("D", "A")},"是","否")&"、C "&IF({_E("F", "C")}>=2*{_E("D", "A")},"是","否")&"。漲價年度化 "&{_T(_I("carry"), "0%")}&" 與 ABF 溢價指數都是假設（見重點 2）。"',
-    f'="現價隱含什麼？答：現價約為情境 A FY2027 EPS 的 "&{_T(f"Val!B{_vpe27}", "0.0")}&" 倍、FY2028 EPS 的 "&{_T(f"Val!B{_vpe28}", "0.0")}&" 倍。同一時間窗（未來 12 個月）比較，本模型情境 A 的未來 12 個月 EPS 比共識前瞻 12 個月 EPS "&{_hi(f"Recon!D{_rkf}")}&"，差距不大；分歧在 FY2028 以後（見重點 3）。加權目標價約 "&{_T(f"Val!B{_vt}", "#,##0")}&" 元，比現價"&{_hi(f"Val!B{_vup}")}&"，投資建議"&Val!B{_vrec}&"。同業倍數法（市場主流約 "&{_T(f"Val!B{_vc0}", "#,##0")}&" 元、相對倍數調整後約 "&{_T(f"Val!B{_vc}", "#,##0")}&" 元）"&IF(MIN(Val!B{_vc0},Val!B{_vc})>=Val!B{_vp},"不低於現價",IF(MAX(Val!B{_vc0},Val!B{_vc})<Val!B{_vp},"低於現價","一個低於、一個高於現價"))&"，DCF 約 "&{_T(f"Val!B{_vd}", "#,##0")}&" 元遠低於現價（標準版 DCF：WACC "&TEXT(wacc,"0.0%")&"、永續成長率 "&TEXT(g_tv,"0.0%")&"，ERP 5% 與 RONIC＝WACC 為假設；終值現值只占情境 B 企業價值 "&TEXT(Val!C{SDCF["tvsh"]},"0%")&"）；現價要往上，需要 FY2028 起的營收與毛利率接近市場預估。"'):
+    f'="現價隱含什麼？答：現價約為情境 A FY2027 EPS 的 "&{_T(f"Val!B{_vpe27}", "0.0")}&" 倍、FY2028 EPS 的 "&{_T(f"Val!B{_vpe28}", "0.0")}&" 倍。同一時間窗（未來 12 個月）比較，本模型情境 A 的未來 12 個月 EPS 比共識前瞻 12 個月 EPS "&{_hi(f"Recon!D{_rkf}")}&"；FY2028 的差距見重點 3。加權目標價約 "&{_T(f"Val!B{_vt}", "#,##0")}&" 元，比現價"&{_hi(f"Val!B{_vup}")}&"，投資建議"&Val!B{_vrec}&"。同業倍數法（市場主流約 "&{_T(f"Val!B{_vc0}", "#,##0")}&" 元、相對倍數調整後約 "&{_T(f"Val!B{_vc}", "#,##0")}&" 元）"&IF(MIN(Val!B{_vc0},Val!B{_vc})>=Val!B{_vp},"不低於現價",IF(MAX(Val!B{_vc0},Val!B{_vc})<Val!B{_vp},"低於現價","一個低於、一個高於現價"))&"，DCF 約 "&{_T(f"Val!B{_vd}", "#,##0")}&" 元遠低於現價（標準版 DCF：WACC "&TEXT(wacc,"0.0%")&"、永續成長率 "&TEXT(g_tv,"0.0%")&"，ERP 5% 與 RONIC＝WACC 為假設；終值現值只占情境 B 企業價值 "&TEXT(Val!C{SDCF["tvsh"]},"0%")&"）；現價要往上，需要 FY2028 起的營收與毛利率接近市場預估。"'):
     RD.cell(r, 1, t_); r += 1
 r += 1
 RD.cell(r, 1, "HTML 輔助數字（展示層用；只引用 Val 頁）").font = BOLD; r += 1
@@ -1030,11 +1051,9 @@ if _CR:
             hist_sh=[0.646, 0.646, 0.646, None],
             sil_reads=[*[(f"sh_nv_{y}", f"南電占 NVIDIA 加速器載板 20{y}", f"abf_np_nv_{y}") for y in (26, 27, 28, 29)],
                        *[(f"sh_ot_{y}", f"南電占非 NVIDIA 加速器載板（金額）20{y}", f"abf_np_ot_{y}") for y in (26, 27, 28, 29)],
-                       *[(f"cap_{y}", f"南電 ABF 產能指數 20{y}", f"abfcap_np_{y}") for y in (27, 28, 29)],
                        ("v_ot", "非 NVIDIA 加速器每顆載板金額 ÷ NVIDIA", "abf_vot"), ("ib_sh26", "Ibiden 占 NVIDIA 加速器載板 2026", "abf_ibsh26"), ("fx", "匯率（新台幣 ÷ 美元）", "fx_twd")],
             sil_use="PL 引擎 A、B 節（份額、產能、每顆金額、匯率）",
             peer_reads=[("v26", "FY2026 每顆 NVIDIA 加速器載板金額（US$）", "ibiden/dist Units 頁（Ibiden 模型權威）"), ("g_asp", "每顆載板金額年增", "ibiden/dist In 頁 g_asp"),
-                        *[(f"ibpp_{y}", f"ABF 價格溢價指數 20{y}", f"ibiden/dist In 頁 pp_{y}") for y in (27, 28, 29)],
                         *[(f"un_nv_{y}", f"欣興占 NVIDIA 加速器載板 20{y}（份額合計檢查用）", "unimicron/dist In 頁") for y in (26, 27, 28, 29)],
                         *[(f"swm_{y}", f"交換晶片與交換器市場 20{y}（US$B）", "markets/network/dist Mkt 頁") for y in (26, 27, 28, 29)]],
             c0_nocomp_note="無可比層級量的項目：南電 ABF、AI 載板營收（層級 abfrev_np26 由本模型推得，見本頁 4. C0（實績））；交換器市場 swm_* 與 AI IT 資本支出 itc_*（唯讀 markets/network，Siliconomics 無獨立對應值）。",
@@ -1074,6 +1093,9 @@ for _r7, _new7 in zip(_vr7, ['v0.3.8（2026-12-06）：依 115 年第三季合�
 # v0.3.9（2026-12-07，Gemini G-A01 ibiden-01 連動）：上游 Ibiden v0.5.9 FY2026 營收預測 550 → 565 十億日圓（每顆 NVIDIA 加速器載板金額讀 Ibiden Units 頁），本模型公式不改；版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev="v0.3.8", ver="v0.3.9", built="2026-12-07", note="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）：Ibiden FY2026 營收預測 550 → 565 十億日圓（公司中間期決算短信上修，預設全數歸電子事業），本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 v26 215.31 → 223.92 美元，加權目標價 746.40 → 749.82 元、評等中立不變；欣興成品同批改 v0.4.8（份額讀數不變）；本模型公式與自身假設不變。現行數字見 Val 頁", short="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）"))
+# v0.4（2026-12-25）：4Q26 用公司月營收、非 AI ABF 也乘漲價年度化、NVIDIA 份額維持 2%（見 README.md v0.4）
+print(_vn.apply(wb, prev="v0.3.9", ver="v0.4", built="2026-12-25", note="(1) 4Q26 營收季增 10% → 20.1%（10、11 月月營收，12 月假設持平）；(2) 非 AI ABF 也乘漲價年度化 15%（原只乘 AI 載板，與產能上限、景碩模型不一致；Assumed）；(3) NVIDIA 加速器載板份額 2027–29 年 3%／4%／4% → 維持 2%（沒有南電自己的證據，輝達出資的是景碩）；(4) ABF 產能指數改用公司說的年增 5–10%；(5) 同業與本公司共識換第三季財報後的未來 12 個月每股盈餘、同業法時點由股價日自動算、ABF 溢價改自存、保守情境顆數係數隨上游。各項影響見 nanya_pcb/README.md；現行目標價與評等見 Val 頁", short="4Q26 用月營收、非 AI ABF 計入漲價、NVIDIA 份額維持 2%"))
+import r2_post; r2_post.apply(wb, "nanya_pcb", "8046.TW", UN_F, rel(UN_F))   # 第二輪：同業倍數改讀 data/inputs/peers_ntm.csv、Val 0.8 其他讀法
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "nanya_pcb")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("NANYA_PCB_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

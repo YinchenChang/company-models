@@ -69,6 +69,19 @@ VER46 = ("v0.4.6（2026-11-15）：滾入 3Q26 財報（公開資訊觀測站 t1
          "DCF 資產負債表日 2026-06-30 → 09-30（t164sb03；借款含一年內到期長期借款、2026-07 已發放股利不再扣）；評價用股數改 9-30 股本 ÷ 面額 − 庫藏股。")
 
 
+VER50 = ("4Q26 改用公司實績：10 月 446.63 億、11 月 466.0 億，12 月取兩月平均，季增由假設 3% 改 13.4%；4Q26 毛利率 18.5% → 19.9%（法說後外資估計；3Q26 實績 17.63%）；"
+         "同業前瞻 P/E 改為收盤價 ÷ 三季財報後的未來 12 個月共識每股盈餘；同業法的每股盈餘改用「股價日＋12 個月」起算的一年，由股價日自動算；保守情境 2029 年顆數係數改讀上游 0.512（原 0.60）；寫入 2026-12-18 出口管制名單事件，斷料沒有計入目標價，試算列在 Sens 頁最後的「讀法與事件試算」。各項單獨影響見 repo accton/README.md")
+BIS = ["出口管制事件（v0.5 新增）：2026-12-18 美國商務部工業安全局把華運國際物流列入實體清單，別名欄列有「Accton Technology Corporation」，也就是智邦的英文公司名（聯邦公報文件 2026-26009 原文）。名單 12 月 18 日生效：受美國出口管制規則管轄的所有品項都要許可，審查政策為推定拒絕。智邦股價 12 月 22 日、23 日連兩天跌停。",
+       "公司說法（Interested-party）：與華運沒有股權或控制關係，往來只有倉庫租賃與報關貨運，已即刻暫停；12 月 24 日公告已向美國商務部最終用戶審查委員會遞交書面申請，要求把智邦的名稱從別名欄移除，對方已確認收件、審查中，時程未說明。",
+       "目標價沒有計入斷料：假設美國晶片與設計軟體供應不中斷、客戶不轉單。Sens 頁最後的「讀法與事件試算」列出停供一季、兩季與永久失去份額時的目標價；傷害主要來自客戶轉單，不是單純晚一兩季出貨。"]
+BIS_SRC = ("[Verified／實體清單原文；Interested-party／公司重大訊息經媒體轉述] v0.5：實體清單別名與公司申請更正（聯邦公報 2026-26009；中央社 2026-12-19、經濟日報 2026-12-24）", "https://public-inspection.federalregister.gov/2026-26009.pdf；https://cna.com.tw/news/afe/202612190163.aspx；https://udn.com/news/story/7240/9960916")
+
+
+def _umv(wb, key):   # In 頁顆數係數（讀台積電成品的值；v0.5／v0.6 起不寫死）
+    ws = wb["In"]
+    return next(ws.cell(r, 5).value for r in range(1, ws.max_row + 1) if ws.cell(r, 1).value == key)
+
+
 def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接
     t = t.replace('"', '""')
     return "&".join('"' + t[i:i + 200] + '"' for i in range(0, len(t), 200)) or '""'
@@ -440,11 +453,45 @@ def val_g(wb):
 
 
 # ---------- Sens：業務主因快照與加權目標價相對基準 ----------
+CASES = [  # (白話標籤, ACCTON_OVR 設定, 鍵)
+    ("斷料一季，之後完全恢復", "cut_27=@0.25", "cut1"),
+    ("斷料兩季，之後完全恢復", "cut_27=@0.5", "cut2"),
+    ("斷料一季，之後永久少一成份額", "cut_27=@0.25;cut_sh=@0.1", "cut1s10"),
+    ("斷料一季，之後永久少兩成份額", "cut_27=@0.25;cut_sh=@0.2", "cut1s20"),
+    ("斷料兩季，之後永久少兩成份額", "cut_27=@0.5;cut_sh=@0.2", "cut2s20"),
+    ("份額長期走低案（交換器與 Trainium 都是）", "rel_27=lo;rel_28=lo;rel_29=lo;nrel_27=lo;nrel_28=lo;nrel_29=lo", "cutlong"),
+    ("非 NVIDIA scale-up 市場改和 scale-out 同步成長", "su_k=@0", "susync"),
+    ("Trainium 與非 NVIDIA scale-up 改用非 NVIDIA 平台係數", "asic_k=@1", "asic"),
+    ("三個情境 2028 年起都不打折", "um28_B=@1;um29_B=@1;um28_C=@1;um29_C=@1", "nodisc"),
+    ("第四季毛利率停在第三季的 17.6%", "q4_gm=lo", "gm176"),
+    ("廣達共識每股盈餘上修一成", "peer_q=x1.1", "qhi"),
+    ("廣達共識每股盈餘下修一成", "peer_q=x0.9", "qlo"),
+    ("情境權重改 25%／50%／25%", "tp_wA=@0.25;tp_wC=@0.25", "w25"),
+]
 BIZ = K['BIZ']   # (白話標籤, 低案設定, 高案設定, 鍵)；設定＝{ENV}_OVR 覆寫的 In 輸入（lo／hi 取 In 頁敏感度低／高欄；x＝基準 × 倍數；mf＝引擎 AI 部署係數）
 TOR_LABEL = {"WACC ±1pt": "折現率 WACC 低一個百分點／高一個百分點", "β 低／高": "β（風險係數）取低／高", "ERP 低／高": "股權風險溢酬 4%／6%",
              "永續成長率": "永續成長率低一個百分點／上限", "RONIC": "永續期新投資報酬率提高（只有高）", "資本支出 ÷ 營收": "資本支出占營收 −1／＋1 個百分點",
              "營運資金 ÷ 營收": "營運資金占營收 −5%／5%", "淨現金不含權益投資": "淨現金不含權益投資（只有低）", "終值改用 FCFF": "終值改用 FCFF ×（1＋g）替代法（只有高）",
              "美元口徑折現": "改用美元口徑折現（只有低）", "DCF 權重": "DCF 權重 0.3／0.7"}
+
+
+def cases_post(wb, here):
+    """讀法與事件試算（整本重算快照；每週換價的快照步驟會一起重跑）。放在 Sens 頁最後；相對現價與評等是公式。"""
+    SE = wb["Sens"]; f = os.path.join(here, "sens.json")
+    S = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    r = SE.max_row + 3; tpc = f"Val!$B${lab(wb['Val'], '目標價（DCF 與 Comparable 加權）')}"
+    SE.cell(r, 1, "讀法與事件試算（整本重算；一次換一種讀法或事件，不進目標價）").font = BOLD; r += 1
+    for j, h in enumerate(["試算", "設定（In 輸入；@＝直接給值）", "加權目標價", "相對現價", "照評等規則", "DCF 目標價", "快照狀態"], 1):
+        c = SE.cell(r, j, h); c.font = BOLD; c.fill = HDR
+    r += 1
+    for lab_, ovr, key in CASES:
+        SE.cell(r, 1, lab_); SE.cell(r, 2, ovr); e = S.get("cases", {}).get(key)
+        if e:
+            SE[f"C{r}"] = e["tp"]; SE[f"F{r}"] = e["dcf"]
+            for c in "CF": SE[f"{c}{r}"].number_format = "#,##0.00"; SE[f"{c}{r}"].font = BLUE
+            SE[f"D{r}"] = f"=C{r}/px-1"; SE[f"D{r}"].number_format = "+0.0%;-0.0%"
+            SE[f"E{r}"] = f'=IF(D{r}>0.5,"強力買進",IF(D{r}>0.25,"買進",IF(D{r}>=-0.25,"中立",IF(D{r}>=-0.5,"放空","強力放空"))))'
+        SE[f"G{r}"] = f'=IF(ABS({tpc}-{S.get("_base", {}).get("tp", 0)!r})<=1E-6*ABS({tpc}),"CURRENT","STALE")'; r += 1
 
 
 def sens_post(wb, here):
@@ -523,7 +570,7 @@ def readme13(wb, SIL, PLA, RVA, coord_rows):
     e27 = f"Recon!F{rc_('FY2027 EPS vs 共識')}"; e28b = f"Recon!F{rc_('FY2028 EPS vs 共識')}"
     put("hero", F(f'{REC}', T("：加權目標價 "), f'TEXT({TPW},"0")', T(" 元，比現價 "), f'TEXT({PX},"0")', T(" 元高 "), f'TEXT({UP},"0%")',
                   T("；DCF "), f'TEXT({DCF},"0")', T(" 元與 Comparable（相對倍數調整後）"), f'TEXT({CMP},"0")', T(" 元各占一半。FY2027 盈餘比法人高 "), f'TEXT({e27},"0%")',
-                  T("，白牌 AI 交換器與 Trainium 加速卡兩條線放量是上檔的主因。")))
+                  T("；上檔靠兩件事：樂觀情境（2028 年 AI 建置不放慢）與智邦長期高於同業的本益比。沒有計入出口管制斷料。")))
     put("rec", F(T("投資建議依加權目標價相對現價的上檔空間判定：大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、低於 −50% 強力放空。目前上檔空間 "),
                  f'TEXT({UP},"+0.0%;-0.0%")', T("，投資建議 "), f'{REC}', T("。")))
     put("o1", F(T("1｜目標價 "), f'TEXT({TPW},"0")', T(" 元、上檔 "), f'TEXT({UP},"0%")', T("：DCF "), f'TEXT({DCF},"0")', T(" 元、Comparable（調整後）"), f'TEXT({CMP},"0")',
@@ -546,9 +593,7 @@ def readme13(wb, SIL, PLA, RVA, coord_rows):
                    "FY2027 為 "), f'TEXT(PL!E{pr("AI 交換器營收")},"#,##0")', T(" 十億元。網路應用產品（Trainium 加速卡等）＝Trainium 顆數 × 每顆營收（FY2026 校準）× 相對值；FY2027 為 "),
                  f'TEXT(PL!E{pr("網路應用產品營收")},"#,##0")', T(" 十億元。非 AI 由 FY2026 錨點乘成長率；FY2027 為 "), f'TEXT(PL!E{pr("非 AI 營收")},"#,##0")',
                  T(" 十億元。三者相加＝合併營收 "), f'TEXT(PL!E{PLA["R"]["rev"]},"#,##0")', T(" 十億元。")))
-    put("ver", F(T("v0.4.8（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線收盤，closes_20261109_20261120.csv）。現價 1,520 → "), f'TEXT({PX},"#,##0")',
-                 T("；同業前瞻 P/E 中位數 12.80 → "), f'TEXT({vb("同業前瞻 P/E 中位數")},"0.00")', T("；加權目標價 2,243.78 → "), f'TEXT({TPW},"#,##0.00")',
-                 T("；上檔空間 +47.6%（買進）→ "), f'TEXT({UP},"+0.0%;-0.0%")', T("（"), f'{REC}', T("）。共識 EPS、rf、β、預測用匯率、營運假設、情境權重與三層基準讀數不變；DCF 只經市值 D/E 對 WACC 微幅變動。未換價同業：無（四家同業與本公司皆取自收盤檔）。")))
+    put("ver", "v0.4.8（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。現價 1,520 → 1,230；同業前瞻 P/E 中位數 12.80 → 10.88；加權目標價 2,243.78 → 2,064.45；上檔空間 +47.6%（買進）→ +67.8%（強力買進）。共識 EPS 與營運假設不變。")
     put("ver_prev", F(T(VER47 + VER46 + "v0.4.5（2026-11-15）：版面規格 v1.3 全面改版（章節順序、橫幅 ≤200 字、重點觀察 ≤5 點、標準損益表 FY2023A–FY2031E、反向 DCF 頁、四個目標價與現價圖、敏感度改加權目標價相對基準低案／高案主圖）；"
                  "三層協調：Coord 頁並列兩讀數目標價，並新增 C0（實績）：2026 年 1–10 月月營收對層級隱含值，列兩讀數但不判定（層級份額與每顆營收由本模型錨點校準，無可比實績）；同源列標「讀取層級（同源，不判定）」。"
                  "xlsx 只新增 Hist、RevDCF、Coord 頁與各頁末新增區塊，既有數值、加權目標價與投資建議不變。"
@@ -578,7 +623,7 @@ def srcname(u):
     return "Yahoo 股市營收頁（公司月營收公告彙整）" if "yahoo" in u else "TechNews 月營收報導（內文已讀）"
 
 
-def c0_actuals(wb, C, r, lay):
+def c0_actuals(wb, C, r, lay, SIL):
     out = {"sec": r}
     C.cell(r, 1, "4. C0（實績）：公司實績 vs 層級隱含值（規則 v1.4.2 C0 第 2 點；v0.4.5 新增）。結論：無可比實績（層級值同源）——層級沒有智邦份額的獨立來源，白牌份額與每顆 Trainium 營收由本模型 FY2026 錨點校準；下表只作參考，不判定、不計對帳中").font = BOLD; r += 1
     C.cell(r, 1, ("方法：公司實績側＝公司月營收（法定揭露；合併營收）。智邦未揭露 AI 營收金額（只在法說給產品別比例），所以比合併營收。"
@@ -632,9 +677,9 @@ def c0_actuals(wb, C, r, lay):
     a_rev = row2("　公司實績：合併營收（主：1–10 月累計；第二：3Q26 × 4）", f"=B{cum}", f"=B{q3}*4", "#,##0.0", "NT$B；合併營收；主讀數為 10 個月累計、第二讀數為年化", VERIF, True)
     l_wm = row2("　層級：白牌 AI 乙太網路交換器市場 CY2026", f"=PL!D{lay['wmk']}", f"=PL!D{lay['wmk']}", "#,##0.00", "US$B；markets/network 市場層 × 乙太網路占比 × 白牌占比（後兩者為本模型 Assumed）", "markets/network v0.2.3；Derived／Assumed")
     l_sh = row2("　× 智邦白牌有效份額（FY2026 校準）", f"=PL!D{lay['sh0']}", f"=PL!D{lay['sh0']}", "0.0%", "＝本模型錨點 AI 交換器營收 ÷ 匯率 ÷ 白牌市場（同源）", "Derived（由本模型 FY2026 錨點校準）")
-    l_fx = row2("　× 匯率（新台幣 ÷ 美元；In 頁 fx）", "=fx", "=fx", "0.0", "NT$/US$", "Siliconomics v0.24（匯率基準值）")
+    l_fx = row2("　× 匯率（新台幣 ÷ 美元；In 頁 fx）", "=fx", "=fx", "0.0", "NT$/US$", f"Siliconomics {SIL.VERSION}（匯率基準值）")
     l_sw = row2("　＝ 層級隱含 AI 交換器營收", f"=B{l_wm}*B{l_sh}*B{l_fx}", f"=C{l_wm}*C{l_sh}*C{l_fx}", "#,##0.0", "NT$B；全年", "Derived")
-    l_tr = row2("　層級：Trainium 顆數 CY2026", f"=PL!D{lay['trn']}", f"=PL!D{lay['trn']}", "0.00", "百萬顆；市場層，與 Siliconomics 相同（見下方讀取層級）", "markets/network v0.2.3＝Siliconomics v0.24；Assumed")
+    l_tr = row2("　層級：Trainium 顆數 CY2026", f"=PL!D{lay['trn']}", f"=PL!D{lay['trn']}", "0.00", "百萬顆；市場層，與 Siliconomics 相同（見下方讀取層級）", f"markets/network 成品＝Siliconomics {SIL.VERSION}；Assumed")
     l_vp = row2("　× 每顆 Trainium 的智邦營收（FY2026 校準）", f"=PL!D{lay['vpc0']}", f"=PL!D{lay['vpc0']}", "#,##0.0", "千新台幣／顆＝錨點網路應用產品營收 ÷ 顆數（同源）", "Derived（由本模型 FY2026 錨點校準）")
     l_np = row2("　＝ 層級隱含網路應用產品營收", f"=B{l_tr}*B{l_vp}", f"=C{l_tr}*C{l_vp}", "#,##0.0", "NT$B；全年", "Derived")
     l_na = row2("　＋ 非 AI 營收（本模型 FY2026）", f"=PL!D{lay['nai']}", f"=PL!D{lay['nai']}", "#,##0.0", "NT$B；FY2025 依公司揭露比例推得 × 成長率（層級無此量）", "Derived／Assumed（本模型）")
@@ -655,7 +700,7 @@ def c0_actuals(wb, C, r, lay):
     C.cell(r, 1, "　實際檢驗 (a)：1–10 月累計 ÷ 本模型 FY2026 營收錨點（Q 頁）"); C[f"B{r}"] = f"=B{cum}/a26_rev"; C[f"B{r}"].number_format = "0.0%"
     C.cell(r, 4, "NT$B 比；錨點全年中已實現的比例（10 個月線性＝83.3%）"); C.cell(r, 5, "Derived"); out["ref_a"] = r; r += 1
     C.cell(r, 1, "　實際檢驗 (b)：錨點隱含 11–12 月月均營收 ÷ 10 月實績 − 1"); C[f"B{r}"] = f"=(a26_rev-B{cum})/2/B{m1}-1"; C[f"B{r}"].number_format = "+0.0%;-0.0%"
-    C.cell(r, 4, "NT$B 比；錨點＝1Q–3Q 財報實績＋4Q 假設（4Q 營收＝3Q ×（1＋季增 3%））；負值＝錨點假設 11–12 月低於 10 月實績")
+    C.cell(r, 4, "NT$B 比；錨點＝1Q–3Q 財報實績＋4Q 估計（v0.5：10、11 月實績＋12 月取兩月平均）；正值＝錨點 11–12 月月均高於 10 月實績")
     C.cell(r, 5, "Derived"); out["ref_b"] = r; r += 1
     C.cell(r, 1, "　實際檢驗 (c)：3Q26 月營收合計 − 錨點 3Q 營收（財報單季，Q 頁；NT$B）"); C[f"B{r}"] = f"=B{q3}-Q!E4"; C[f"B{r}"].number_format = "+0.000;-0.000"
     C.cell(r, 4, "NT$B；月營收自結數與財報單季營收同值；3Q 獲利實績已滾入錨點（v0.4.6）"); C.cell(r, 5, "Derived"); out["ref_c"] = r; r += 1
@@ -689,7 +734,7 @@ def coord_c0(wb, SIL, R):
         ("非 NVIDIA scale-up 乙太網路交換匣市場", "US$B；In 頁 su_26–su_29（公式）", NET + "（Units 頁顆數 × In 頁每顆內容）", "PL 白牌市場的一部分", "每顆內容與 Siliconomics c_TRN／c_ASIC／c_AMD 同值"),
         ("AWS Trainium 顆數", "／".join(f"{N['SIF_UnitsPlat_trn'][i]:.2f}" for i in (1, 2, 3, 4)) + " 百萬顆", NET + "（Units!B10:E10）＝" + ver + " SIF_UnitsPlat_trn", "In 頁 trn_26–trn_29；網路應用產品營收", "同源（見第 2 節）"),
         ("AI IT 資本支出（情境 B＝原始 × 顆數係數）", "／".join(f"{v:,.0f}" for v in N["SIF_AIITCapex_Base"]) + " US$B", NET + "（Mkt!C27:F27）；" + ver + " SIF_AIITCapex_Base", "In 頁 itc_26–itc_29（只用於 Units、Recon 對照）", "同源（見第 2 節）"),
-        ("情境顆數係數（2028、2029）", f"A 1.0／1.0；B {SIL.COEF_B_TXT}；C 0.6／0.6", "tsmc v0.5.4（In!E37:E42；Siliconomics v0.24 基準係數）", "In 頁 um28_A–um29_C", "情境 B＝Siliconomics 基準"),
+        ("情境顆數係數（2028、2029）", f"A 1.0／1.0；B {SIL.COEF_B_TXT}；C {_umv(wb, 'um28_C'):g}／{_umv(wb, 'um29_C'):.3g}", f"tsmc v0.5.4（In!E37:E42；Siliconomics {SIL.VERSION} 基準係數）", "In 頁 um28_A–um29_C", "情境 B＝Siliconomics 基準"),
         ("匯率（Siliconomics 基準值）", f"{SIL.base('fx_twd'):.1f} NT$/US$", ver, "In 頁 fx", "唯讀"),
         ("Wattonomics 錨定 SIF_WTAnchor_Base（wta_27–29）", wt, ver, "只用於 Sens「Wattonomics 錨定」案例，不進目標價", "Wattonomics 現行版本 v0.4.0（本模型不直接讀）"),
         ("對帳中旗標 SIF_RecoFlag_<yyyy>、SIF_DeployGW_AltRatio_<yyyy>", f"旗標 {flg}；比值 {alt}", ver, "C4 兩讀數（本頁上方）", "另一側讀數＝Wattonomics 換算的產業 GW；本模型交換器市場與 Trainium 顆數同乘比值")):
@@ -746,7 +791,7 @@ def coord_c0(wb, SIL, R):
     n_other = r; r += 1
     C.cell(r, 1, "C0 結論（白話）")
     c0_concl = r; r += 2
-    A4 = c0_actuals(wb, C, r, lay)
+    A4 = c0_actuals(wb, C, r, lay, SIL)
     C[f"B{n_other}"] = f'=IF(B{A4["judge"]}="對帳中",1,0)'
     C[f"B{c0_concl}"] = F(T("C0（實績）：無可比實績（層級值同源）——層級沒有智邦份額或 AI 營收的獨立來源，不判定、不計對帳中（對帳中項目數 0）。"
                           "白牌有效份額與每顆 Trainium 營收是本模型以自己的 FY2026 錨點反推，層級隱含值恆等於錨點營收，交換器市場、Trainium 顆數與匯率在比式中消去，不得讀成層級獲得獨立驗證。"
@@ -775,7 +820,7 @@ def apply(wb, SIL, here, coord_rows):
     PLA = pl_standard(wb, SIL)
     RVA = revdcf(wb)
     VG = val_g(wb)
-    ST = sens_post(wb, here)
+    ST = sens_post(wb, here); cases_post(wb, here)
     C0 = coord_c0(wb, SIL, coord_rows) if coord_rows else None
     RMA = readme13(wb, SIL, PLA, RVA, coord_rows)
     if coord_rows:
@@ -789,6 +834,6 @@ def apply(wb, SIL, here, coord_rows):
     SO.cell(rs + 2, 2, "https://mops.twse.com.tw/mops/#/web/t164sb03")
     SO.cell(rs + 3, 1, "[Verified／資料商轉載財報科目] 一年內到期長期借款 2026-09-30 480,000 千元（MOPS 摘要未單列；財報狗季表）")
     SO.cell(rs + 3, 2, "https://statementdog.com/analysis/2345/liabilities-and-equity")
-    SO.cell(rs + 4, 1, "待補（人工）：3Q26 法說產品別比例與 4Q26 指引——截至 2026-11-15 未取得")
+    SO.cell(rs + 4, 1, "待補（人工）：3Q26 法說產品別比例與 4Q26 公司指引原文——截至 2026-12-24 未取得")
     wb._v045 = dict(HR=HR, PL=PLA, RV=RVA, VG=VG, ST=ST, C0=C0, RM=RMA)
     return f"v045_post：Hist {len(HR)} 列；PL 標準損益表 {PLA['start']} 起；RevDCF；Val 0.7；Sens 主圖表 {ST}；README v1.3 {len(RMA)} 列；C0 {'有' if C0 else '無（無 Coord 頁）'}"

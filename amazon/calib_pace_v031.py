@@ -1,7 +1,7 @@
 # C10 速度重解（v0.3.1）：解 In 頁 pace_B，使情境 B 的 Q4 26 公式資本支出（AI＝新增總 MW ×（IT＋自建機房）＋非 AI）等於指引隱含的季速。
 # 預設視窗＝下半年：（2026 指引 − 上半年實績）÷ 2（Thesis 頁 c10_gap＝0）。判斷替代（Sens）：只校準 Q4（指引 − 9M 實績）、全年平均（指引 ÷ 4）、指引 210／230。
 # 另解舊 Trainium 口徑（cf_chip＝cf_cx＝1.0）的速度 pace_trn1（變動拆解 (c)／(d) 用）。這是把支出換算成容量（實體換算），不是由營收倒推價格（工作單第 2 節）。
-# 用法：python3 amazon/calib_pace_v031.py [工作資料夾]  → 寫 amazon/data/pace_v031.json
+# 用法：python3 amazon/calib_pace_v031.py [工作資料夾]  → 寫 amazon/data/pace_v040.json
 import json, os, subprocess, sys, tempfile, shutil
 import openpyxl
 
@@ -56,5 +56,5 @@ for k, extra, tg in (("pace", [], "h2"), ("pace_trn1", ["cf_chip=1", "cf_cx=1"],
     print(k, x, gap, flush=True)
 res["note"] = ("C10 v0.3.1：情境 B 的 Q4 26 公式資本支出（AI＋非 AI）＝（2026 指引 − 上半年實績）÷ 2（下半年視窗）；pace_q4＝只校準 Q4（指引 − 9M 實績）；pace_fy＝指引 ÷ 4；"
                "pace_g210／g230＝指引 210／230；pace_trn1＝舊 Trainium 口徑 1.0。*_gap＝四捨五入到 0.1 MW／年後的落差（US$bn）")
-json.dump(res, open(os.path.join(HERE, "data", "pace_v031.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(res, open(os.path.join(HERE, "data", "pace_v040.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(res)

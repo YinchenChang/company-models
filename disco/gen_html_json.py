@@ -285,7 +285,7 @@ def _v13(cfg):
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n2", "¥B": "n1", "百萬股": "n1", "¥": "n1", "x": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -511,16 +511,19 @@ SPEC = {
     ["HBM 晶粒容量、堆疊層數、工序與汰換", [f"den_{y}" for y in range(25, 31)] + [f"stk_{y}" for y in range(25, 31)] + ["s_stk", "dlt", "g_tail"]],
     ["先進封裝（台積電模型 CoWoS 需求）與情境顆數係數", [f"cw_{y}" for y in range(25, 30)] + ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
     ["混合鍵合情境開關", ["hb_on"] + [f"hbp_{y}" for y in range(25, 31)] + ["hb_eff"]],
+    ["基準情境 AI 裝置 FY2028 起的兩種推法與權重", ["ai_alt", "ai_alt_28"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["非 AI 後段（功率、手機、車用、中國後段）與消耗品", [
     ["非 AI 裝置與消耗品成長、AI 消耗品比例", ["g_non", "g_nonB_28", "g_nonC_28", "g_tl", "g_tlC_28", "w_tlai"]],
     ["市占", ["sh", "sh_loss"]]]],
   ["全公司（實績錨點、利潤率、指引、股價與目標價規則）", [
     ["FY2025 實績與產品別構成", ["a25_rev", "a25_gp", "a25_sga", "a25_oi", "a25_ni", "a25_eps", "mix_eq", "mix_tl", "eq_25", "tl_25", "ot_25", "r_ot"]],
-    ["利潤率、稅率與股數（Hist 頁迴歸）", ["gm_b", "gm_a", "gm_b2", "gm_a2", "gm_adjC", "sg_v", "sg_f", "etr_25", "etr_h1", "def_t", "etr", "pbt_oi", "nioi", "nioi_v01", "shares"]],
-    ["FY2026 實績、公司指引與對帳參考", ["q26h1_rev", "q26h1_oi", "q26h1_ni", "q26h1_eps", "q26h1_gp", "g9_rev", "g9_oi", "g9_ni", "g3_rev", "g3_oi", "g3_ni", "q26h1_sga", "gm_q3", "q2_sga", "g_q4", "m_q4", "anc_carry", "cons_rev26", "cons_oi26", "cons_rev27"]],
+    ["利潤率、稅率與股數（Hist 頁迴歸）", ["gm_b", "gm_a", "gm_b2", "gm_a2", "gm_adjC", "sg_v", "sg_f", "etr_25", "etr_h1", "def_t", "etr", "pbt_oi", "nioi", "nioi_v01", "shares", "gm_rc", "sg_rc"]],
+    ["FY2026 實績、公司指引與對帳參考", ["q26h1_rev", "q26h1_oi", "q26h1_ni", "q26h1_eps", "q26h1_gp", "g9_rev", "g9_oi", "g9_ni", "g3_rev", "g3_oi", "g3_ni", "q26h1_sga", "gm_q3", "q2_sga", "g_q4", "m_q4", "anc_carry", "cons_rev26", "cons_oi26", "cons_rev27", "ship9", "cl_mar", "cl_sep"]],
     ["股價與循環位置", ["px", "sa_fpe", "sa_ttm", "pk_A", "pk_B", "pk_C", "semi_pk"]],
-    ["目標價規則（情境權重、DCF 權重、延伸期收斂與共識）", ["tp_wA", "tp_wB", "tp_wC", "tp_g", "tp_w_dcf", "nim10", "cons_tp", "cons_feps"]],
+    ["目標時點與每股盈餘的年度權重（由股價日自動算）", ["px_d", "tgt_d", "ntm_a", "ntm_b", "ntm_c"]],
+    ["中國營收與出口管制法案（折損只進保守情境）", ["cn_sh", "cn_cutC", "cn_cutAB"]],
+    ["目標價規則（情境權重、DCF 權重、延伸期收斂與共識）", ["cons_e27", "tp_wA", "tp_wB", "tp_wC", "tp_g", "tp_w_dcf", "nim10", "cons_tp", "cons_feps"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc", "da_rev", "cx_rev"]]]]],

@@ -286,7 +286,7 @@ def _v13(cfg):
     fx_ = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip() == p)
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n2", "US$M": "n0", "百萬股": "n1", "US$": "n2", "x": "n3"}.get(str(u).strip(), "n0")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -506,7 +506,7 @@ SPEC = {
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]],
     ["前段 WFE 三情境小計（Units 頁設備市場；純展示）", [f"wfe_{s}_{y}" for y in range(26, 30) for s in "ABC"]]]],
   ["中國與出口管制", [
-    ["中國占營收與出口管制下修", ["chn_sh26", "chn_sh25", "chn_sh24", "chn_cut"]]]],
+    ["中國占營收與出口管制下修", ["chn_sh26", "chn_sh25", "chn_sh24", "chn_cut", "chn_cut_C"]]]],
   ["服務", [
     ["服務營收成長", ["g_svc_h2", "g_svc_A", "g_svc_B", "g_svc_C"]]]],
   ["SPTS＋PCB 兩事業", [
@@ -515,7 +515,7 @@ SPEC = {
     ["增量毛利率與營業費用", ["gm_inc", "opex_q1", "opex_step", "opex27", "g_opex_A", "g_opex_B", "g_opex_C"]],
     ["營業外、稅率與股數", ["oth_exp", "tax", "shares27", "bb"]],
     ["下一季（FQ 第二季）公司指引", ["g_q2_rev", "g_q2_gm", "g_q2_eps"]],
-    ["共識與股價", ["cons_q2_rev", "cons_rev27", "cons_eps27", "cons_rev28", "cons_eps28", "px"]],
+    ["共識與股價", ["cons_q2_rev", "cons_rev27", "cons_eps27", "cons_rev28", "cons_eps28", "px", "px_d", "px_m", "tgt_d", "tgt_m", "fw_28", "fw_29"]],
     ["目標價規則（情境權重、DCF 權重、延伸期收斂與共識）", ["tp_g", "tp_w_dcf", "tp_wA", "tp_wB", "tp_wC", "nim10", "cons_tp", "cons_feps"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],

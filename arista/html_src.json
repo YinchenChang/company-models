@@ -2,7 +2,7 @@
   "company": "Arista Networks",
   "ticker": "ANET",
   "thesis": "@README!A3",
-  "question": "在 NVIDIA 與白牌夾擊下，Arista 在 AI 乙太網路的份額路徑能否支撐目前的前瞻倍數",
+  "question": "就算 FY2027 達到公司指引，FY2028 以後的獲利撐不撐得住現價的倍數",
   "scenarios": [
     {
       "key": "A",

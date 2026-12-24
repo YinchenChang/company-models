@@ -17,14 +17,14 @@
   "page": "Teradyne",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 239.653333192677,
+  "value": 247.544507578956,
   "source": "Val!B126"
  },
  {
   "page": "Teradyne",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 0.0585862195824176,
+  "value": 0.0934427698767559,
   "source": "Val!B129"
  },
  {
@@ -38,21 +38,21 @@
   "page": "Teradyne",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 140.487186011195,
+  "value": 142.972758624761,
   "source": "Val!B111"
  },
  {
   "page": "Teradyne",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 338.81948037416,
+  "value": 352.116256533151,
   "source": "Val!B158"
  },
  {
   "page": "Teradyne",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 278.233598124025,
+  "value": 289.152716086428,
   "source": "Val!B122"
  },
  {
@@ -101,21 +101,21 @@
   "page": "Teradyne",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 211.434281060063,
+  "value": 217.413851080196,
   "source": "Val!B108"
  },
  {
   "page": "Teradyne",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 113.930099712823,
+  "value": 119.176321142444,
   "source": "Val!C108"
  },
  {
   "page": "Teradyne",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 100.45925918382,
+  "value": 90.8022136474028,
   "source": "Val!D108"
  },
  {
@@ -150,28 +150,28 @@
   "page": "Teradyne",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 13.2092463745131,
+  "value": 13.7276356716011,
   "source": "Val!B121"
  },
  {
   "page": "Teradyne",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 224.748262105647,
+  "value": 232.780448758133,
   "source": "Coord!C11"
  },
  {
   "page": "Teradyne",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0621942991089003,
+  "value": -0.0596420375681892,
   "source": "Coord!D11"
  },
  {
   "page": "Teradyne",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.00725180839085049,
+  "value": 0.0282276151171008,
   "source": "Coord!C14"
  },
  {
@@ -262,21 +262,21 @@
   "page": "Teradyne",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 6242.99887203384,
+  "value": 6338.23575079618,
   "source": "PL!E16"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 6304.95119136188,
+  "value": 6540.75316987006,
   "source": "PL!F16"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 6435.71533887113,
+  "value": 6709.58934077373,
   "source": "PL!G16"
  },
  {
@@ -297,21 +297,21 @@
   "page": "Teradyne",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 11.8329329886623,
+  "value": 12.0839048522797,
   "source": "PL!E24"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 12.0612846771551,
+  "value": 12.6889557761164,
   "source": "PL!F24"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 12.4490109045473,
+  "value": 13.185388049158,
   "source": "PL!G24"
  },
  {
@@ -332,21 +332,21 @@
   "page": "Teradyne",
   "fig": "表1",
   "label": "毛利率（參考）（情境 B） FY2027",
-  "value": 0.578274675477236,
+  "value": 0.575813962150098,
   "source": "PL!E20"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "毛利率（參考）（情境 B） FY2028",
-  "value": 0.570229212803703,
+  "value": 0.564615294095051,
   "source": "PL!F20"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "毛利率（參考）（情境 B） FY2029",
-  "value": 0.56623490845971,
+  "value": 0.560041694285676,
   "source": "PL!G20"
  },
  {
@@ -367,21 +367,21 @@
   "page": "Teradyne",
   "fig": "表1",
   "label": "SoC 測試機 ÷ 營收 FY2027（基準）",
-  "value": 0.5282620900607755,
+  "value": 0.520324544881971,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "SoC 測試機 ÷ 營收 FY2028（基準）",
-  "value": 0.5023097685321929,
+  "value": 0.48420090030743,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "SoC 測試機 ÷ 營收 FY2029（基準）",
-  "value": 0.48942530497494746,
+  "value": 0.4694477981413575,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
@@ -395,189 +395,189 @@
   "page": "Teradyne",
   "fig": "表1",
   "label": "現價 ÷ 2027 年每股盈餘（基準）",
-  "value": 19.132196490668466,
+  "value": 18.73483793256533,
   "source": "本頁計算：In!E108 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Teradyne",
   "fig": "表1",
   "label": "基準每股盈餘 2028 ÷ 2026 − 1",
-  "value": 0.323315397956796,
+  "value": 0.3921809336224267,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "營運單項：泰瑞達 SoC 市占 ±5 個百分點（低案）（相對基準）",
-  "value": -0.139872969656995,
+  "value": -0.134906276391987,
   "source": "Sens!B644"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "營運單項：泰瑞達 SoC 市占 ±5 個百分點（低案） 的目標價",
-  "value": 206.13230979081996,
+  "value": 214.14919982019103,
   "source": "本頁計算：Val!B126 ×（1 ＋ Sens!B644）"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "營運單項：SoC 測試機市場 −15%（低案）（相對基準）",
-  "value": -0.108554594463938,
+  "value": -0.104700181930445,
   "source": "Sens!B643"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "營運單項：SoC 測試機市場 −15%（低案） 的目標價",
-  "value": 213.63786279601493,
+  "value": 221.6265525995569,
   "source": "本頁計算：Val!B126 ×（1 ＋ Sens!B643）"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 245.352637544587,
+  "value": 253.34394845978,
   "source": "Sens!C584"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 234.821829906063,
+  "value": 242.627773377895,
   "source": "Sens!E584"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 209.36039206761,
+  "value": 216.0627373555945,
   "source": "本頁計算：In!E150 × Val!B111 ＋（1 − 權重）× Val!B122"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": 0.05858621958241628,
+  "value": 0.09344276987675593,
   "source": "本頁計算：目標價 ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.0072518083908511555,
+  "value": 0.02822761511710148,
   "source": "本頁計算：目標價 ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "營運單項：泰瑞達 SoC 市占 ±5 個百分點（低案） 上檔",
-  "value": -0.0894813785885481,
+  "value": -0.0540695226550576,
   "source": "本頁計算：目標價 ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "營運單項：SoC 測試機市場 −15%（低案） 上檔",
-  "value": -0.056328178189466116,
+  "value": -0.02104088705987006,
   "source": "本頁計算：目標價 ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": 0.0837609374457704,
+  "value": 0.11905980643508896,
   "source": "本頁計算：目標價 ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": 0.0372447146221464,
+  "value": 0.07172478664967441,
   "source": "本頁計算：目標價 ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.0752224347701419,
+  "value": -0.045617128362660075,
   "source": "本頁計算：目標價 ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 1.8629826426868268,
+  "value": 1.8035948539783109,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 27600.9886468323,
+  "value": 28437.8327918934,
   "source": "Val!B102"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 13955.2243185123,
+  "value": 14689.4359210675,
   "source": "Val!C102"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 12069.972705471,
+  "value": 10718.4638196263,
   "source": "Val!D102"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.587761164023045,
+  "value": 0.586866985790882,
   "source": "Val!B109"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.495290018438556,
+  "value": 0.49764399752889,
   "source": "Val!C109"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.465841658328752,
+  "value": 0.441716791510136,
   "source": "Val!D109"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.0660617430363476,
+  "value": -0.03964904792372914,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.49675294749737153,
+  "value": -0.4735795676979353,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.5562557549911027,
+  "value": -0.5989124340806116,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.37944614765780793,
+  "value": -0.3684669850422102,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -689,364 +689,364 @@
   "page": "Teradyne",
   "fig": "圖3",
   "label": "SoC 測試機市場 −15% 低案",
-  "value": -0.108554594463938,
+  "value": -0.104700181930445,
   "source": "Sens!B643"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "泰瑞達 SoC 市占 ±5 個百分點 低案",
-  "value": -0.139872969656995,
+  "value": -0.134906276391987,
   "source": "Sens!B644"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "泰瑞達 SoC 市占 ±5 個百分點 高案",
-  "value": 0.139847961853577,
+  "value": 0.134883984192536,
   "source": "Sens!C644"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "泰瑞達記憶體市占 ±5 個百分點 低案",
-  "value": -0.0432668131198178,
+  "value": -0.045814511146565,
   "source": "Sens!B645"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "泰瑞達記憶體市占 ±5 個百分點 高案",
-  "value": 0.0432745653215179,
+  "value": 0.0458216209697406,
   "source": "Sens!C645"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "測試事業增量利益率 40%／56% 低案",
-  "value": -0.0493872745857835,
+  "value": -0.0535274279023973,
   "source": "Sens!B646"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "測試事業增量利益率 40%／56% 高案",
-  "value": 0.0496010970741225,
+  "value": 0.0537591752082416,
   "source": "Sens!C646"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "Product Test 成長 低／高 低案",
-  "value": -0.00821370916486441,
+  "value": -0.00794458316442637,
   "source": "Sens!B647"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "Product Test 成長 低／高 高案",
-  "value": 0.00867278721529385,
+  "value": 0.00838756517927486,
   "source": "Sens!C647"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "機器人成長 0%／20% 低案",
-  "value": -0.00289170011092588,
+  "value": -0.00278614508770714,
   "source": "Sens!B648"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "機器人成長 0%／20% 高案",
-  "value": 0.00358033934250424,
+  "value": 0.00344666116459025,
   "source": "Sens!C648"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "機器人利益率 低／高 低案",
-  "value": -0.012549830938391,
+  "value": -0.0121453090368691,
   "source": "Sens!B649"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "機器人利益率 低／高 高案",
-  "value": 0.00896416495599839,
+  "value": 0.00867522074062199,
   "source": "Sens!C649"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "稅率 12%／17% 低案",
-  "value": 0.0188119593532896,
+  "value": 0.0187766610624738,
   "source": "Sens!B650"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "稅率 12%／17% 高案",
-  "value": -0.0209587615502795,
+  "value": -0.0209194360160437,
   "source": "Sens!C650"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "回購 0%／2%／年 低案",
-  "value": -0.0140672102691456,
+  "value": -0.014153239701299,
   "source": "Sens!B651"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "回購 0%／2%／年 高案",
-  "value": 0.0145000325608791,
+  "value": 0.0145887089610668,
   "source": "Sens!C651"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "情境權重 低案",
-  "value": -0.225776622241357,
+  "value": -0.269094713058682,
   "source": "Sens!B652"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "情境權重 高案",
-  "value": 0.345252172525862,
+  "value": 0.349193410762621,
   "source": "Sens!C652"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0237814524671234,
+  "value": 0.0234278713656144,
   "source": "Sens!B653"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.020160384261085,
+  "value": -0.0198620209721,
   "source": "Sens!C653"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0328862147058608,
+  "value": 0.0323963802418883,
   "source": "Sens!B654"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0255694313801071,
+  "value": -0.0251915393937889,
   "source": "Sens!C654"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0329613338307315,
+  "value": 0.0324703766338001,
   "source": "Sens!B655"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0256148212877396,
+  "value": -0.0252362614239008,
   "source": "Sens!C655"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00136736102693735,
+  "value": -0.00134638955549116,
   "source": "Sens!B656"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.00136736102693757,
+  "value": 0.00134638955549105,
   "source": "Sens!C656"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0126837247442215,
+  "value": 0.0124891920889343,
   "source": "Sens!C657"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00471567192331412,
+  "value": 0.00461826255308151,
   "source": "Sens!B658"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00471567192331412,
+  "value": -0.0046182625530814,
   "source": "Sens!C658"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00179181666798911,
+  "value": 0.00176376662069044,
   "source": "Sens!B659"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00410095160904123,
+  "value": -0.00403675314015872,
   "source": "Sens!C659"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.0229037486360878,
+  "value": -0.0221736275101758,
   "source": "Sens!B660"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0240649364873808,
+  "value": 0.0239716652499751,
   "source": "Sens!C661"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": 0.165515990719403,
+  "value": 0.168974460353705,
   "source": "Sens!B662"
  },
  {
   "page": "Teradyne",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": -0.165515990719403,
+  "value": -0.168974460353705,
   "source": "Sens!C662"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "泰瑞達 SoC 市占 −5 個百分點／+5 個百分點 前者 2028 年每股盈餘相對基準",
-  "value": -0.143714466688386,
+  "value": -0.138227235600375,
   "source": "Sens!H5"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "泰瑞達 SoC 市占 −5 個百分點／+5 個百分點 後者 2028 年每股盈餘相對基準",
-  "value": 0.143714466688386,
+  "value": 0.138227235600374,
   "source": "Sens!H6"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "SoC 測試機市場 −15%（2027 起） 2028 年每股盈餘相對基準",
-  "value": -0.111538672133378,
+  "value": -0.107279960513393,
   "source": "Sens!H7"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "記憶體市占 −5 個百分點／+5 個百分點 前者 2028 年每股盈餘相對基準",
-  "value": -0.0431241084756762,
+  "value": -0.0458379927113458,
   "source": "Sens!H8"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "記憶體市占 −5 個百分點／+5 個百分點 後者 2028 年每股盈餘相對基準",
-  "value": 0.0431241084756757,
+  "value": 0.0458379927113461,
   "source": "Sens!H9"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "測試事業增量利益率 40%／56% 前者 2028 年每股盈餘相對基準",
-  "value": -0.073988665836988,
+  "value": -0.0775157901289915,
   "source": "Sens!H10"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "測試事業增量利益率 40%／56% 後者 2028 年每股盈餘相對基準",
-  "value": 0.0743090001897242,
+  "value": 0.0778513951865629,
   "source": "Sens!H11"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "Product Test 成長 低／高 前者 2028 年每股盈餘相對基準",
-  "value": -0.00619533940995576,
+  "value": -0.00595879217992057,
   "source": "Sens!H12"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "Product Test 成長 低／高 後者 2028 年每股盈餘相對基準",
-  "value": 0.00642912580278421,
+  "value": 0.00618365226218187,
   "source": "Sens!H13"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "機器人成長 0%／20% 前者 2028 年每股盈餘相對基準",
-  "value": -0.00105694426044123,
+  "value": -0.0010165885639144,
   "source": "Sens!H14"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "機器人成長 0%／20% 後者 2028 年每股盈餘相對基準",
-  "value": 0.00115760561857847,
+  "value": 0.00111340652238257,
   "source": "Sens!H15"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "機器人利益率 低／高 前者 2028 年每股盈餘相對基準",
-  "value": -0.0106575212927816,
+  "value": -0.010250601352803,
   "source": "Sens!H16"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "機器人利益率 低／高 後者 2028 年每股盈餘相對基準",
-  "value": 0.00761251520912953,
+  "value": 0.00732185810914499,
   "source": "Sens!H17"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "稅率 12%／17% 前者 2028 年每股盈餘相對基準",
-  "value": 0.0277582429547396,
+  "value": 0.0277529056426893,
   "source": "Sens!H18"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "稅率 12%／17% 後者 2028 年每股盈餘相對基準",
-  "value": -0.0309246911661342,
+  "value": -0.0309187450143158,
   "source": "Sens!H19"
  },
  {
   "page": "Teradyne",
   "fig": "圖4",
   "label": "回購 0%／年／2%／年 前者 2028 年每股盈餘相對基準",
-  "value": -0.0199000000000003,
+  "value": -0.0198999999999999,
   "source": "Sens!H20"
  },
  {
@@ -1060,42 +1060,42 @@
   "page": "Teradyne",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.0583675593647813,
+  "value": 0.0615798324486159,
   "source": "RevDCF!B87"
  },
  {
   "page": "Teradyne",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.659070459146861,
+  "value": 0.630443171693238,
   "source": "RevDCF!B32"
  },
  {
   "page": "Teradyne",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.298875213345042,
+  "value": 0.30215324182216,
   "source": "RevDCF!B31"
  },
  {
   "page": "Teradyne",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 2.26466256387905,
+  "value": 2.14075247869236,
   "source": "RevDCF!B39"
  },
  {
   "page": "Teradyne",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 2.1278088406481,
+  "value": 2.02145608842411,
   "source": "RevDCF!B12"
  },
  {
   "page": "Teradyne",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -7.60280727263307e-10,
+  "value": -4.95759877594537e-10,
   "source": "RevDCF!B90"
  },
  {
@@ -1116,21 +1116,21 @@
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 11.8695917876502,
+  "value": 12.2929185075058,
   "source": "PL!E13"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 16.8947796325171,
+  "value": 17.5654546960963,
   "source": "PL!F13"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 20.1957912626655,
+  "value": 20.8669824087894,
   "source": "PL!G13"
  },
  {
@@ -1151,21 +1151,21 @@
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 11.8329329886623,
+  "value": 12.0839048522797,
   "source": "PL!E24"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 12.0612846771551,
+  "value": 12.6889557761164,
   "source": "PL!F24"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 12.4490109045473,
+  "value": 13.185388049158,
   "source": "PL!G24"
  },
  {
@@ -1186,21 +1186,21 @@
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 11.7962741896745,
+  "value": 11.8890345124792,
   "source": "PL!E35"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 10.5508507309022,
+  "value": 10.5676068735699,
   "source": "PL!F35"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 12.0547191585588,
+  "value": 10.6754734619018,
   "source": "PL!G35"
  },
  {
@@ -1214,21 +1214,21 @@
   "page": "Teradyne",
   "fig": "圖5",
   "label": "基準每股盈餘 2027 年增",
-  "value": 0.2982615737895984,
+  "value": 0.32579719213113933,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "基準每股盈餘 2028 年增",
-  "value": 0.019297978676258376,
+  "value": 0.05007081164848404,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "圖5",
   "label": "基準每股盈餘 2029 年增",
-  "value": 0.03214634574761188,
+  "value": 0.039123177809162524,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1263,28 +1263,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 6242.99887203384,
+  "value": 6338.23575079618,
   "source": "PL!G163"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 6304.95119136188,
+  "value": 6540.75316987006,
   "source": "PL!H163"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 6435.71533887113,
+  "value": 6709.58934077373,
   "source": "PL!I163"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 6610.50899987267,
+  "value": 6914.51341963748,
   "source": "PL!J163"
  },
  {
@@ -1319,28 +1319,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 2632.83072530372,
+  "value": 2688.59111008883,
   "source": "PL!G165"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 2709.68383674583,
+  "value": 2847.74389526074,
   "source": "PL!H165"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 2791.58865309268,
+  "value": 2951.9395584057,
   "source": "PL!I165"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 2867.40804145768,
+  "value": 3042.09760894266,
   "source": "PL!J165"
  },
  {
@@ -1375,28 +1375,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 3610.16814673012,
+  "value": 3649.64464070734,
   "source": "PL!G166"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 3595.26735461605,
+  "value": 3693.00927460932,
   "source": "PL!H166"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 3644.12668577844,
+  "value": 3757.64978236804,
   "source": "PL!I166"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 3743.10095841499,
+  "value": 3872.41581069482,
   "source": "PL!J166"
  },
  {
@@ -1431,28 +1431,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.578274675477236,
+  "value": 0.575813962150098,
   "source": "PL!G167"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.570229212803703,
+  "value": 0.564615294095051,
   "source": "PL!H167"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.56623490845971,
+  "value": 0.560041694285676,
   "source": "PL!I167"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.56623490845971,
+  "value": 0.560041694285676,
   "source": "PL!J167"
  },
  {
@@ -1487,28 +1487,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 1441.26654939872,
+  "value": 1435.04579908806,
   "source": "PL!G168"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 1406.74854562408,
+  "value": 1391.34626396469,
   "source": "PL!H168"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 1408.15684629332,
+  "value": 1390.26774908059,
   "source": "PL!I168"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 1595.49664406334,
+  "value": 1595.04350084733,
   "source": "PL!J168"
  },
  {
@@ -1543,28 +1543,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 2168.9015973314,
+  "value": 2214.59884161928,
   "source": "PL!G169"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 2188.51880899197,
+  "value": 2301.66301064463,
   "source": "PL!H169"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 2235.96983948512,
+  "value": 2367.38203328745,
   "source": "PL!I169"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 2147.60431435165,
+  "value": 2277.3723098475,
   "source": "PL!J169"
  },
  {
@@ -1599,28 +1599,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.347413421304178,
+  "value": 0.349403040324131,
   "source": "PL!G170"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.347111142111673,
+  "value": 0.351895714586391,
   "source": "PL!H170"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.347431438736899,
+  "value": 0.352835607821931,
   "source": "PL!I170"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.324877299825629,
+  "value": 0.32936118156625,
   "source": "PL!J170"
  },
  {
@@ -1711,28 +1711,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 2169.96826399807,
+  "value": 2215.66550828595,
   "source": "PL!G172"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 2189.58547565864,
+  "value": 2302.72967731129,
   "source": "PL!H172"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 2237.03650615179,
+  "value": 2368.44869995411,
   "source": "PL!I172"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 2148.67098101832,
+  "value": 2278.43897651416,
   "source": "PL!J172"
  },
  {
@@ -1767,28 +1767,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 311.718187740891,
+  "value": 318.282644194244,
   "source": "PL!G173"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 314.536220506079,
+  "value": 330.789502214252,
   "source": "PL!H173"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 321.352610163553,
+  "value": 340.230107857294,
   "source": "PL!I173"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 308.658810991288,
+  "value": 327.300117896028,
   "source": "PL!J173"
  },
  {
@@ -1823,28 +1823,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 1845.05007625717,
+  "value": 1884.18286409171,
   "source": "PL!G175"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 1861.84925515256,
+  "value": 1958.74017509704,
   "source": "PL!H175"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 1902.48389598824,
+  "value": 2015.01859209682,
   "source": "PL!I175"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 1826.81217002703,
+  "value": 1937.93885861813,
   "source": "PL!J175"
  },
  {
@@ -1935,28 +1935,28 @@
   "page": "Teradyne",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2027",
-  "value": 11.8329329886623,
+  "value": 12.0839048522797,
   "source": "PL!G178"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2028",
-  "value": 12.0612846771551,
+  "value": 12.6889557761164,
   "source": "PL!H178"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2029",
-  "value": 12.4490109045473,
+  "value": 13.185388049158,
   "source": "PL!I178"
  },
  {
   "page": "Teradyne",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2030",
-  "value": 11.9538486886445,
+  "value": 12.6810124564819,
   "source": "PL!J178"
  },
  {
@@ -1977,21 +1977,21 @@
   "page": "Teradyne",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 6242.99887203384,
+  "value": 6338.23575079618,
   "source": "PL!E16"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 6304.95119136188,
+  "value": 6540.75316987006,
   "source": "PL!F16"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 6435.71533887113,
+  "value": 6709.58934077373,
   "source": "PL!G16"
  },
  {
@@ -2047,21 +2047,21 @@
   "page": "Teradyne",
   "fig": "圖6",
   "label": "記憶體測試機（情境 B） FY2027",
-  "value": 1689.83153907822,
+  "value": 1785.06841784055,
   "source": "PL!E18"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "記憶體測試機（情境 B） FY2028",
-  "value": 1829.95467385143,
+  "value": 2065.7566523596,
   "source": "PL!F18"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "記憶體測試機（情境 B） FY2029",
-  "value": 1907.83945348493,
+  "value": 2181.71345538754,
   "source": "PL!G18"
  },
  {
@@ -2117,21 +2117,21 @@
   "page": "Teradyne",
   "fig": "圖6",
   "label": "其他（IST、Product Test） FY2027（基準）",
-  "value": 833.7077005679594,
+  "value": 833.7077005679703,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "其他（IST、Product Test） FY2028（基準）",
-  "value": 844.2859439706899,
+  "value": 844.2859439707008,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "其他（IST、Product Test） FY2029（基準）",
-  "value": 868.0347429272506,
+  "value": 868.0347429272406,
   "source": "本頁計算：營收 − 其他各塊"
  },
  {
@@ -2145,7 +2145,7 @@
   "page": "Teradyne",
   "fig": "圖6",
   "label": "記憶體測試機 營收變動 2026→2028（基準）",
-  "value": 813.1546738514301,
+  "value": 1048.9566523596002,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
@@ -2159,42 +2159,42 @@
   "page": "Teradyne",
   "fig": "圖6",
   "label": "其他（IST、Product Test） 營收變動 2026→2028（基準）",
-  "value": 97.48594397068973,
+  "value": 97.48594397070065,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "營收變動 2026→2028（基準）",
-  "value": 1087.3511913618795,
+  "value": 1323.15316987006,
   "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "SoC 測試機 占營收（2028，基準）",
-  "value": 0.5023097685321929,
+  "value": 0.48420090030743,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "記憶體測試機 占營收（2028，基準）",
-  "value": 0.290240894546268,
+  "value": 0.3158285596031196,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "機器人 占營收（2028，基準）",
-  "value": 0.07354093408926868,
+  "value": 0.07088969541549164,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Teradyne",
   "fig": "圖6",
   "label": "其他（IST、Product Test） 占營收（2028，基準）",
-  "value": 0.13390840283227043,
+  "value": 0.12908084467395878,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
@@ -2299,7 +2299,7 @@
   "page": "Teradyne",
   "fig": "圖 8",
   "label": "SoC 測試機（情境 C） FY2029",
-  "value": 3305.59220206151,
+  "value": 2985.47947184463,
   "source": "PL!G28"
  },
  {
@@ -2320,21 +2320,21 @@
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 A） FY2027",
-  "value": 1689.83153907822,
+  "value": 1850.47231734976,
   "source": "PL!E7"
  },
  {
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 A） FY2028",
-  "value": 2396.68944165861,
+  "value": 2648.64704682759,
   "source": "PL!F7"
  },
  {
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 A） FY2029",
-  "value": 2968.25790369781,
+  "value": 3217.88787466564,
   "source": "PL!G7"
  },
  {
@@ -2355,21 +2355,21 @@
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 B） FY2027",
-  "value": 1689.83153907822,
+  "value": 1785.06841784055,
   "source": "PL!E18"
  },
  {
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 B） FY2028",
-  "value": 1829.95467385143,
+  "value": 2065.7566523596,
   "source": "PL!F18"
  },
  {
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 B） FY2029",
-  "value": 1907.83945348493,
+  "value": 2181.71345538754,
   "source": "PL!G18"
  },
  {
@@ -2390,21 +2390,21 @@
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 C） FY2027",
-  "value": 1689.83153907822,
+  "value": 1725.0315152412,
   "source": "PL!E29"
  },
  {
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 C） FY2028",
-  "value": 1590.63949923108,
+  "value": 1597.06839033329,
   "source": "PL!F29"
  },
  {
   "page": "Teradyne",
   "fig": "圖 9",
   "label": "記憶體測試機（情境 C） FY2029",
-  "value": 1885.08563670713,
+  "value": 1703.58088083994,
   "source": "PL!G29"
  },
  {
@@ -2425,21 +2425,21 @@
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 A） FY2027",
-  "value": 0.577910573776216,
+  "value": 0.573820377883612,
   "source": "PL!E9"
  },
  {
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 A） FY2028",
-  "value": 0.577532739502022,
+  "value": 0.57262691668063,
   "source": "PL!F9"
  },
  {
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 A） FY2029",
-  "value": 0.572708417978277,
+  "value": 0.568580335197921,
   "source": "PL!G9"
  },
  {
@@ -2460,21 +2460,21 @@
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 B） FY2027",
-  "value": 0.578274675477236,
+  "value": 0.575813962150098,
   "source": "PL!E20"
  },
  {
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 B） FY2028",
-  "value": 0.570229212803703,
+  "value": 0.564615294095051,
   "source": "PL!F20"
  },
  {
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 B） FY2029",
-  "value": 0.56623490845971,
+  "value": 0.560041694285676,
   "source": "PL!G20"
  },
  {
@@ -2495,21 +2495,21 @@
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 C） FY2027",
-  "value": 0.578640403425586,
+  "value": 0.577718121453994,
   "source": "PL!E31"
  },
  {
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 C） FY2028",
-  "value": 0.563375584838812,
+  "value": 0.563201181598372,
   "source": "PL!F31"
  },
  {
   "page": "Teradyne",
   "fig": "圖 10",
   "label": "毛利率（參考）（情境 C） FY2029",
-  "value": 0.551190084368742,
+  "value": 0.548630752744289,
   "source": "PL!G31"
  },
  {
@@ -2565,70 +2565,77 @@
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2027",
-  "value": 11.8329329886623,
+  "value": 12.0839048522797,
   "source": "PL!E24"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2028",
-  "value": 12.0612846771551,
+  "value": 12.6889557761164,
   "source": "PL!F24"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2029",
-  "value": 12.4490109045473,
+  "value": 13.185388049158,
   "source": "PL!G24"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "現價 ÷ 12 個月後前瞻每股盈餘",
-  "value": 17.13875209692611,
+  "value": 16.49155065124156,
   "source": "本頁計算：In!E108 ÷ 12 個月後前瞻每股盈餘"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "現價 ÷ 2027 年每股盈餘（基準）",
-  "value": 19.132196490668466,
+  "value": 18.73483793256533,
   "source": "本頁計算：In!E108 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "延後情境上檔",
-  "value": 0.044230972794480294,
+  "value": 0.07861484134368202,
   "source": "本頁計算：延後情境重算的加權目標價（按情境相對重算當時基準的變動率換到現行目標價） ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "持續偏低上檔",
-  "value": -0.03027364613940753,
+  "value": 0.0016569749095061148,
   "source": "本頁計算：持續偏低重算的加權目標價（按情境相對重算當時基準的變動率換到現行目標價） ÷ In!E108 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "到放空邊界的目標價變動",
-  "value": 0.29150787519616994,
+  "value": 0.31409304568858787,
   "source": "本頁計算：放空邊界目標價 ÷ Val!B126 − 1"
  },
  {
   "page": "Teradyne",
   "fig": "重點觀察",
   "label": "樂觀情境現金流價值相對現價",
-  "value": -0.0660617430363476,
+  "value": -0.03964904792372914,
   "source": "本頁計算：樂觀情境現金流價值 ÷ In!E108 − 1"
+ },
+ {
+  "page": "Teradyne",
+  "fig": "重點觀察",
+  "label": "每股盈餘 2029 ÷ 2027 − 1（基準）",
+  "value": 0.09115291872481923,
+  "source": "本頁計算：PL 摘要 EPS"
  },
  {
   "page": "Teradyne",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.37944614765780793,
+  "value": -0.3684669850422102,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

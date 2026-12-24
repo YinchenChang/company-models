@@ -286,7 +286,7 @@ def _v13(cfg):
     fx_ = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip() == p)
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n1", "US$M": "n0", "百萬股": "n1", "US$": "n2", "x": "n3"}.get(str(u).strip(), "n0")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -509,7 +509,7 @@ SPEC = {
     ["對帳用：SEMI 與公司說法（不進盈餘）", ["semi_wfe26", "semi_fl26", "semi_dr26", "semi_nd26", "ai_inc27", "co_ai27"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["中國與出口管制", [
-    ["關係企業規則與中國營收", ["aff_hit", "aff_A", "aff_B", "aff_C", "cn_sh", "cn_cut"]]]],
+    ["關係企業規則與中國營收", ["aff_hit", "aff_A", "aff_B", "aff_C", "cn_sh", "cn_cut", "cn_cut_C"]]]],
   ["AGS 服務與其他（含顯示器）", [
     ["AGS 服務", ["g_ags_A", "g_ags_B", "g_ags_C", "g_ags_q4", "q4g_ags"]],
     ["其他（主要為顯示器）", ["g_oth_A", "g_oth_B", "g_oth_C", "g_oth_q4"]]]],
@@ -517,7 +517,7 @@ SPEC = {
     ["FY2026 第四季公司指引（已由實績取代，只作對照）", ["g_rev_q4", "g_eps_q4", "g_gm_q4", "g_opx_q4"]],
     ["營業成本與營業費用（兩點推導）", ["cogs25", "cogs26", "cv", "cF", "phic", "opex25", "opex26", "ov", "oF", "phi"]],
     ["淨利、股數與回購", ["nioi", "sh_q4", "bb"]],
-    ["共識與股價", ["cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27", "px", "sa_fpe"]],
+    ["共識與股價", ["cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27", "px", "sa_fpe", "px_d", "px_m", "tgt_d", "tgt_m", "fw_28", "fw_29"]],
     ["目標價規則（情境權重、DCF 權重、延伸期收斂與共識）", ["tp_g", "tp_w_dcf", "tp_wA", "tp_wB", "tp_wC", "nim10", "cons_tp", "cons_feps"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],

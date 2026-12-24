@@ -2,7 +2,7 @@
 # 用法：python3 besi/build_besi.py raw.xlsx ；再以 LibreOffice headless 重算
 # 會計年度＝日曆年（FY2026＝2026-01～12）。金額：百萬歐元（€M）；EPS：歐元。
 # 樣板：hanmi/（鍵合設備；HBM 晶粒與混合鍵合比例口徑相同）、advantest/（設備股統一循環規則）
-import sys, os, glob
+import sys, os, glob, re
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
@@ -171,6 +171,13 @@ inp("lt_hi", "公司長期營收目標 上緣", "€M", None, 2200, None, "Inter
 inp("hb_cum25", "混合鍵合累計訂單 2025 年底", "台", None, 150, None, "Verified", "公司 Q4-25 新聞稿：18 家客戶、累計 150＋台", "—")
 inp("hb_cum26q3", "混合鍵合累計訂單 2026 年第三季", "台", None, 215, None, "Interested-party", "investing.com Q3-26 簡報摘要：23 家客戶、累計 215＋台", "gurufocus 法說摘要同")
 
+sec("O. 目標時點（由股價日自動算；觀察名單的股價日停在凍結日）")
+inp("px_d", "股價日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "錨點日；每週換價由 tools/weekly_px/hook.py 換成最新收盤日", "—")
+inp("tgt_d", "目標時點（股價日＋12 個月）", "日期", None, "=EDATE(px_d,12)", None, "Derived", "同業倍數用「現在起算未來 12 個月」的共識；本公司用「目標時點起算未來 12 個月」的每股盈餘", "前版寫死月份，現改由股價日自動算")
+inp("ntm_a", "目標時點起算 12 個月，落在 FY2027 的比例", "%", None, "=MAX(0,MIN(1,(DATE(2027,12,31)-tgt_d)/365))", None, "Derived", "（FY2027 會計年度底 − 目標時點）÷ 365", "—")
+inp("ntm_c", "目標時點起算 12 個月，落在 FY2029 的比例", "%", None, "=MAX(0,MIN(1,(tgt_d-DATE(2027,12,31))/365))", None, "Derived", "目標時點過了 FY2027 會計年度底才大於 0", "—")
+inp("ntm_b", "目標時點起算 12 個月，落在 FY2028 的比例", "%", None, "=1-ntm_a-ntm_c", None, "Derived", "其餘部分", "—")
+
 # BESI_OVERRIDE（v0.2.4 起，敏感度快照用，besi/sens_besi.py；「鍵=@lo／@hi／*倍數／數值；…」＝該鍵的基準欄改取 In 頁低／高欄、乘倍數或改數值；正式建置不設）
 OVR = dict(kv.split("=", 1) for kv in os.environ.get("BESI_OVERRIDE", "").split(";") if "=" in kv)
 r = 4
@@ -304,9 +311,10 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — BESI 損益（€M；FY2025 實績，FY2026 錨點＝前三季實績＋第四季指引，FY2027–FY2029 為模型）。三情境各一個完整推導區塊（見下方），本頁頂端為摘要"
 PB = {}; r0 = 40
+_um = lambda y, s: f"{TI[f'um{y}_{s}'][0][1]:.2f}"   # v0.2.8：標題的顆數係數改讀上游（原寫死 B ×0.8／0.85、C ×0.6）
 TITLES = {"A": "情境 A（順利）：markets/memory、台積電顆數係數、markets/equipment 皆取 A；HBM 混合鍵合取 Disco 高值；邏輯導入快；份額守住",
-          "B": "情境 B（平平）：上游皆取 B（2028 顆數 ×0.8、2029 ×0.85；設備 2028 見頂）；HBM 混合鍵合取 Disco 基準；份額小降",
-          "C": "情境 C（不如預期）：上游皆取 C（2028–29 顆數 ×0.6；設備 2027 見頂、2028 −20%）；HBM 混合鍵合取 Disco 低值；邏輯導入慢、份額流失、毛利率下調"}
+          "B": f"情境 B（平平）：上游皆取 B（2028 顆數 ×{_um(28, 'B')}、2029 ×{_um(29, 'B')}；設備 2028 見頂）；HBM 混合鍵合取 Disco 基準；份額小降",
+          "C": f"情境 C（不如預期）：上游皆取 C（2028 顆數 ×{_um(28, 'C')}、2029 ×{_um(29, 'C')}；設備 2027 見頂、2028 年下滑）；HBM 混合鍵合取 Disco 低值；邏輯導入慢、份額流失、毛利率下調"}
 for s in SC:
     PB[s] = engine(PL, r0, TITLES[s], scn=s); r0 = PB[s]["end"] + 2
 hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "說明"])
@@ -527,7 +535,7 @@ lines = [("BESI（BE Semiconductor Industries，BESI.AS）收支與估值模型 
  ("HBM：HBM 出貨位元（markets/memory 同字母情境）÷ 晶粒容量 → 核心晶粒數 × 層數加權 × 混合鍵合占比（Disco 模型，韓美用 1 − 此比例）→ 混合鍵合產能 ÷ 每台年產能 → 所需機台；新機＝下一年增量＋汰換；× 單價 × BESI 份額", False),
  ("邏輯：台積電 CoWoS 需求（基準）× 情境顆數係數（同字母）× 混合鍵合導入比例 → 需求指數；新機需求指數 × 校準係數 k（FY2026 混合鍵合營收）× 相對份額 → 邏輯混合鍵合營收；主流業務＝前一年 ×（1＋彈性 × markets/equipment 同字母設備總額年增）", False),
  ("毛利率：FY2026 錨點，之後加上混合鍵合占比變化 × 毛利溢價（C 扣價格競爭）；營業費用＝固定＋變動 × 營收；淨利＝（營業利益 − 財務費用）×（1 − 稅率）", False),
- ("情境 A／B／C＝順利／平平／不如預期：上游全部讀同字母（markets/memory HBM 位元、台積電情境顆數係數 2028 ×1.0／0.8／0.6、2029 ×1.0／0.85／0.6、markets/equipment 設備總額）；公司特有變數 A 最有利、C 最不利（HBM 混合鍵合 Disco 高／基準／低、邏輯導入快／中／慢、份額、C 另扣毛利率）。Val：十年 P/E 分位，循環位置依設備股共用規則（見頂年 " + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + CP.fy2027_text(PEAK) + "）；舊法規則值三情境 0.3／0.5／0.2 加權", False), ("", False),
+ ("情境 A／B／C＝順利／平平／不如預期：上游全部讀同字母（markets/memory HBM 位元、台積電情境顆數係數 2028 ×" + "／".join(_um(28, s_) for s_ in SC) + "、2029 ×" + "／".join(_um(29, s_) for s_ in SC) + "、markets/equipment 設備總額）；公司特有變數 A 最有利、C 最不利（HBM 混合鍵合 Disco 高／基準／低、邏輯導入快／中／慢、份額、C 另扣毛利率）。Val：十年 P/E 分位，循環位置依設備股共用規則（見頂年 " + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + CP.fy2027_text(PEAK) + "）；舊法規則值三情境 0.3／0.5／0.2 加權", False), ("", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司不揭露混合鍵合營收、產品別營收、機台單價與產能，相關輸入皆為 Assumed。", False),
  ("已知限制：(1) 混合鍵合營收、HBM／邏輯拆分、機台單價與產出皆未揭露（Assumed），FY2026 混合鍵合占比 25% 決定 k 與主流基期；(2) 邏輯導入比例無資料，水準被 k 吸收，只有斜率有作用；(3) 以台積電 CoWoS 需求代表 AI 邏輯先進封裝規模（Analogy），未含英特爾、消費性 CPU、共同封裝光學；(4) HBM 混合鍵合比例與晶粒、層數沿用 Disco 模型 Assumed，與韓美同進同退（方向相反）；(5) 機台假設比產能早一年購入；(6) 十年 P/E 2016–2020 只有一個來源、2025 只有一個來源；(7) 每年 €100M 回購與策略檢討（可能與應用材料合作）未建模。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
@@ -541,13 +549,13 @@ CFG_V2 = dict(cols=COL, scn={"A": "順利", "B": "平平", "C": "不如預期"},
            ('Kulicke & Soffa', 'KLIC', '=12.61*68.44/73.71', '2026-11-04', 'stockanalysis.com statistics：Forward PE 12.61（2026-10-23，收盤 73.71）× Yahoo Finance 日線收盤 2026-11-04 68.44 ÷ 73.71'),
            ('Disco', '6146.T', '=26.01*47370/49290', '2026-11-04', 'stockanalysis.com statistics：Forward PE 26.01（2026-10-23，收盤 49,290）× Yahoo Finance 日線收盤 2026-11-04 47,370 ÷ 49,290'),
            ('韓美半導體 Hanmi', '042700.KS', '=67.9*186100/272000', '2026-11-04', 'stockanalysis.com statistics：Forward PE 67.90（2026-10-02，股價 272,000；韓美模型 cons_eps26 說明）× Yahoo Finance 日線收盤 2026-11-04 186,100 ÷ 272,000（v0.2.1 為 2026-08-07 的 44.63）')],
-    fwd={2027: "2/12", 2028: "10/12"}, fwd_note='約 2027-10 時的未來 12 月 ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）',
+    fwd={2027: "ntm_a", 2028: "ntm_b", 2029: "ntm_c"}, fwd_note='目標時點（股價日＋12 個月）起算的未來 12 個月；FY2027／FY2028／FY2029 的權重 ntm_a／ntm_b／ntm_c 由股價日自動算（In 頁「目標時點」；會計年度＝日曆年）',
     a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（放在既有內容之後）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
     cur='€', unit_rev='€M', unit_ni='€M', fmt='#,##0.00', fmt_rev='#,##0.0', band_fmt='#,##0.0',
     roe=('FY2023–FY2025', [0.3373, 0.3945, 0.2869], 'stockanalysis 比率頁（2026-10-25 讀取）：FY2023 33.73%、FY2024 39.45%、FY2025 28.69%', '單一來源；近 12 月 56.8%（同站，2026-10-23）'),
     nim=('2016–2025', NIM, 'macrotrends 淨利率（近 12 月，年底）：2016 17.35%、2017 29.30%、2018 25.97%、2019 22.81%、2020 30.44%、2021 37.66%、2022 33.20%、2023 30.51%、2024 29.79%、2025 22.27%', '2021–2025 與 stockanalysis 淨利 ÷ 營收相符（例：FY2025 131.64 ÷ 591.33＝22.3%）'),
     cons_tp=(270.57, 'stockanalysis（S&P Global）：23 位分析師平均 €270.57（中位數 255；區間 159–400），2026-10-23 頁面', 'marketscreener 共識目標價：未找到；高盛 2026-10-23 由 325 降至 277（marketscreener 新聞標題）'),
-    cons_feps=("=2/12*cons_eps27+10/12*cons_eps28", '共識前瞻 EPS＝2／12 × 共識 FY2027 6.448＋10／12 × 共識 FY2028 8.483（marketscreener 2026-10-09，與本模型前瞻 EPS 同口徑）', 'Derived'),
+    cons_feps=("=ntm_a*cons_eps27+(1-ntm_a)*cons_eps28", '共識前瞻 EPS＝ntm_a × 共識 FY2027 6.448＋其餘 × 共識 FY2028 8.483（marketscreener 2026-10-09，與本模型前瞻 EPS 同口徑）', 'Derived'),
     peer_note='後段與鍵合設備同業：ASM International（前段沉積，券商常與 BESI 並列）、ASMPT（TC／混合鍵合）、Kulicke & Soffa、Disco、韓美（TC 鍵合）；不含 A 股；韓華 Semitech、SEMES 未上市',
     dcf_note='；任一情境 DCF < 0 時取 0（股東有限責任），仍照 tp_w_dcf 加權',
     pe10='B16:B25',
@@ -1036,6 +1044,13 @@ print(P1120.apply(wb, _HERE, dict(ver="v0.2.6", old_ver="v0.2.5", tk="BESI.AS", 
 # v0.2.7（2026-12-06，Gemini G-A01 第 17 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.2.6', ver='v0.2.7', built="2026-12-06", note='更正（Gemini G-A01 第 17 批 A01-besi-01、02、03）——(1) 12 個月內股利改 FY2025 股利（2026 年已付 125.368 百萬歐元，每股 1.58；原用 FY2024 的 172.81）；(2) 長期折舊與資本支出率改含資本化開發支出及其攤銷（年度財報現金流量表）；(3) 債務改票據本金 350（原帳面 345.29）。以 12 月 3 日收盤 146.65 計加權目標價 144.49 → 144.36，中立不變', short='股利、折舊與資本支出率、債務本金更正（Gemini G-A01 第 17 批）'))
+# v0.2.8（2026-12-25）：上游成品更新後重建；股價與同業報價停在觀察名單凍結日
+print(_vn.apply(wb, prev='v0.2.7', ver='v0.2.8', built="2026-12-25", note='上游成品更新後重建（SK 海力士、台積電與設備市場模型；設備市場採 SEMI 12 月預測），本模型的營運假設不變；同業法的目標時點改由股價日＋12 個月自動算；情境標題的顆數係數改讀上游。股價與同業報價停在觀察名單的凍結日（12 月 17 日）', short='上游成品更新後重建，假設不變'))
+if not os.environ.get("COORD_RUN"):   # A1 歷史段落：前兩次改版時版號被一併往上改，改回當時的 v0.2.6
+    import re; wb["README"]["A1"].value = re.sub(r"v0\.2\.[78](?=（2026-11-21）)", "v0.2.6", wb["README"]["A1"].value)
+for _r in range(4, wb["In"].max_row + 1):   # 目標時點與權重的顯示格式
+    if wb["In"].cell(_r, 1).value in ("px_d", "tgt_d"): wb["In"].cell(_r, 5).number_format = "yyyy-mm-dd"
+    elif wb["In"].cell(_r, 1).value in ("ntm_a", "ntm_b", "ntm_c", "cn_sh", "cn_cutC", "cn_cutAB"): wb["In"].cell(_r, 5).number_format = "0.0%"
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "besi")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("PB", {s: PB[s] for s in SC}); print("SUMR", SUMR); print("VAL", VAL, "PXROW", PXROW, "fwd rows to", fr, "SENS_LAST", SENS_LAST, "Recon last", rr_)
