@@ -48,6 +48,8 @@ UO = {f"um{t2}_{s}": B[f"um{t2}_B"] for t2 in ("28", "29") for s in "AC"}
 one("2028、2029 年產業量三個情境都不打折（顆數係數＝1）", "係數＝1", UB, kind="量")
 one("2028、2029 年產業量三個情境都用基準係數（v0.1 口徑：樂觀情境也打折）", "同基準", UO, kind="量")
 one("樂觀情境只有 ASIC 市場不打折，交換器市場仍用基準", "只改 ASIC", {}, {"sw_disc_A": True}, "量")
+one(f"ASIC 系統市場改用非 NVIDIA 平台的顆數係數（基準 2028 年 {B['asic_uc28']:g}、2029 年 {B['asic_uc29']:g}；保守同比例；交換器市場不變）", f"{B['asic_uc28']:g}／{B['asic_uc29']:g}", {}, {"asic_uc": {2028: B["asic_uc28"], 2029: B["asic_uc29"]}}, "量")
+one("樂觀情境的份額與利益率改用基準值（只留產業量不打折）", "A＝B", {f"{k}_A": B[f"{k}_B"] for k in ("cpk27", "cpk28", "cpk29", "swk27", "swk28", "swk29", "mccs27", "mccs28", "mccs29", "mats")})
 one("每顆 ASIC 的 IT 資本支出取上游低值（TPU 15、其他 12 千美元；2026 份額重新校準）", "低值", {"it_tpu": 15.0, "it_asic": 12.0}, kind="量")
 asb = m.run()["asm"]; cyb = m.run()["cy"]
 one("AI 兩個市場 2027 年起持平在 2026 年（極端案）", "持平", {}, {"cy_k": {y: cyb[2026].v / cyb[y].v for y in range(2027, 2033)}, "as_k": {y: asb[2026].v / asb[y].v for y in range(2027, 2033)}}, "量")
@@ -78,6 +80,7 @@ pair("情境權重 全押C／全押A", "C 100%", "A 100%", ({"tp_wA": 0, "tp_wB"
 one("同業比較法：只用美股 EMS（Flex、Jabil）", "2 家", {}, {"peer_set": ["pe_flex", "pe_jbl"]}, "估值")
 one("同業比較法：只用台灣伺服器代工（鴻海、廣達、緯穎）", "3 家", {}, {"peer_set": ["pe_hh", "pe_qci", "pe_wiw"]}, "估值")
 one("同業比較法：不加智邦（v0.1 的 5 家）", "5 家", {}, {"peer_set": ["pe_flex", "pe_jbl", "pe_hh", "pe_qci", "pe_wiw"]}, "估值")
+one("情境權重改 30／50／20（智邦、Arista、奇鋐、Dell 用的權重）", "30／50／20", {"tp_wA": 0.3, "tp_wB": 0.5, "tp_wC": 0.2}, kind="估值")
 one("現金流折現單獨看（權重 100%）", "DCF 100%", {"tp_w_dcf": 1.0}, kind="估值")
 one("同業比較法單獨看（權重 100%；含歷史倍數調整）", "同業 100%", {"tp_w_dcf": 0.0}, kind="估值")
 one("同業比較法不加歷史倍數調整（係數 1）", "係數 1", {}, {"rm_off": True}, "估值")
