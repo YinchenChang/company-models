@@ -53,16 +53,16 @@ TR = {k: find(TH, t, TB) for k, t in dict(ga="通用自動化 合計", hinc="人
                                        hsv="全球人形伺服驅動市場（百萬元）", hsh="匯川人形伺服份額", gab="通用自動化：基礎（子列）", gm="毛利率路徑", opex="營業費用率路徑").items()}
 THDR = 3
 
-VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × FY2027 EPS）",
-                                       cmp3="Comparable（× 相對倍數係數）", wt="情境目標價：DCF × w ＋ Comparable ×（1 − w）", w="情境權重",
+VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", eps28="FY2028 EPS（模型；目標時點的前瞻 12 個月）", hist="自身倍數法（本公司過去四季 P/E × FY2027 EPS）", cmpu3="Comparable 未調整（同業 P/E × FY2028 EPS）",
+                                       cmp3="Comparable（同業法 × 相對倍數係數 與 自身倍數法 加權）", wt="情境目標價：DCF × w ＋ Comparable ×（1 − w）", w="情境權重",
                                        ev="企業價值 EV（百萬元）", tvs="終值占 EV",
-                                       dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權；同業 P/E × 相對倍數係數）", cmpu="Comparable 未調整（情境加權）",
+                                       dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權；同業法與自身倍數法）", cmpu="Comparable 未調整（情境加權）",
                                        tp="加權目標價（DCF 與 Comparable 加權）", px="現價（股價基準日）", cons="市場共識目標價（資料商 23 家平均，2026-11-24 讀取；只作對照）",
                                        up="上檔空間：加權目標價", rt="估值評等（只看上檔空間）", gate="收支關卡：FY2026–FY2030 FCFF 扣股利合計（情境 A／B／C，百萬元）",
                                        gb="入不敷出判定用（情境 B 合計）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）", upb="升一級所需目標價（上一級邊界）",
-                                       a1="DCF 貢獻＝w ×（DCF − 現價）÷ 現價", a2="未調整 Comparable 貢獻＝(1 − w) ×（未調整 − 現價）÷ 現價", a3="相對倍數調整貢獻",
-                                       relnow="本公司現行前瞻倍數 ÷ 同業中位數（資料商 NTM 口徑）", relreq="支持現價所需的相對倍數係數（DCF 不變）",
-                                       relflip="評等升一級所需的相對倍數係數", pei="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS",
+                                       a1="DCF 貢獻＝w ×（DCF − 現價）÷ 現價", a2="未調整 Comparable 貢獻＝(1 − w) ×（未調整 − 現價）÷ 現價", a3="相對倍數調整貢獻（自身倍數法相對同業法）",
+                                       relnow="本公司現行前瞻倍數 ÷ 同業中位數（資料商 NTM 口徑）", relreq="支持現價所需的相對倍數係數（相對同業法；DCF 不變）",
+                                       relflip="評等升一級所需的相對倍數係數（相對同業法）", pei="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS",
                                        ke="股權成本 ke＝rf＋β ×（ERP＋CRP）", kd="稅後債務成本", wacc="WACC", g="永續成長率 g", ronic="RONIC",
                                        tm="模型折現期間（評價日→目標時點，年）", th="持有期間（股價基準日→目標時點，年；上檔空間不是年化報酬）").items()}
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
@@ -122,7 +122,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A3"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
-        ["估值：加權目標價 ", vv("tp", "B", "n1"), " 元（DCF ", vv("dcf", "B", "n1"), "、同業本益比 ", vv("cmp", "B", "n1"), "），對現價 ", iv("px", "n2"), " 元 ", vv("up", "B", "sp1"),
+        ["估值：加權目標價 ", vv("tp", "B", "n1"), " 元（DCF ", vv("dcf", "B", "n1"), "、Comparable ", vv("cmp", "B", "n1"), "），對現價 ", iv("px", "n2"), " 元 ", vv("up", "B", "sp1"),
          "；資料商共識目標價 ", iv("cons_tp", "n1"), " 元。"],
         ["實體 AI 曝險：情境 B 智能機器人營收由 FY2026 的 ", f"@Thesis!E{TR['rob']}|n0", " 百萬元增至 FY2032 的 ", f"@Thesis!K{TR['rob']}|n0", " 百萬元；人形伺服增量 FY2032 為 ", f"@Thesis!K{TR['hinc']}|n0",
          " 百萬元，占合併營收 ", f"@Thesis!K{TR['humsh']}|p1", "。"],
@@ -141,7 +141,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n1"), ("cmp", "n1"), ("tp", "n1"), ("cons", "n1"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gb", "n1"), ("gj", ""), ("rec", ""), ("dist", "p1"), ("upb", "n1"))]},
     {"type": "table", "caption": "情境價值（元／股，目標時點）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@Val!A{VR[k]}"] + [f"@Val!{c}{VR[k]}|{f}" for c in "BCD"] for k, f in (("dcf3", "n1"), ("eps27", "n2"), ("cmpu3", "n1"), ("cmp3", "n1"), ("wt", "n1"), ("w", "p0"))]},
+     "rows": [[f"@Val!A{VR[k]}"] + [f"@Val!{c}{VR[k]}|{f}" for c in "BCD"] for k, f in (("dcf3", "n1"), ("eps27", "n2"), ("eps28", "n2"), ("cmpu3", "n1"), ("hist", "n1"), ("cmp3", "n1"), ("wt", "n1"), ("w", "p0"))]},
     {"type": "h3", "text": "DCF 折現率"},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", vv(k, "B", "p2")] for k in ("ke", "kd", "wacc", "ronic", "g")]},
     {"type": "table", "caption": "DCF 彙總（百萬元；每股為元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
@@ -154,7 +154,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（股價皆為股價基準日收盤）", "head": [f"@Comp!{c}4" for c in "ABEFHJ"],
      "rowgen": {"sheet": "Comp", "rows": "5-11", "cols": list("ABEFHJ"), "fmts": ["", "", "", "n1", "n2", ""]}},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
-     "rows": [[il(k), f"@In!D{IN[k]}|{f}", iv(k, f), f"@In!F{IN[k]}|{f}", f"@In!G{IN[k]}|tag"] for k, f in (("w_dcf", "p0"), ("tp_wA", "p0"), ("tp_wB", "p0"), ("tp_wC", "p0"), ("rel_k", "n2"), ("pe_peer", "n1"))]}]}
+     "rows": [[il(k), f"@In!D{IN[k]}|{f}", iv(k, f), f"@In!F{IN[k]}|{f}", f"@In!G{IN[k]}|tag"] for k, f in (("w_dcf", "p0"), ("tp_wA", "p0"), ("tp_wB", "p0"), ("tp_wC", "p0"), ("rel_k", "n2"), ("pe_peer", "n1"), ("pe_hist", "n1"), ("w_hist", "p0"))]}]}
 
 revdcf = {"id": "revdcf", "title": "反向檢驗：現價隱含什麼（整本重算反解）", "blocks": [
     {"type": "note", "parts": ["本模型未建反向 DCF 頁；以整本重算的反解代替：單獨調整一個承重驅動（毛利率、通用自動化年增），求使加權目標價等於現價、或落在升一級邊界所需的值，其他輸入不變。負一表示在搜尋區間內無解。"]},
@@ -206,7 +206,7 @@ drivers = {"id": "drivers", "title": "驅動因子：成長路徑與線模型變
     {"type": "h3", "text": "三、全公司（損益下半段、現金流、折現）"},
     ptab("有敏感度區間的參數", (("gm26", "p1"), ("opex26", "p1"), ("opex30", "p1"), ("nonop26", "n0"), ("nonop_ss", "n0"), ("tax_r", "p1"), ("cx26", "n0"), ("cx_r", "p1"),
                               ("nwc_r", "p0"), ("da_ss", "n2"), ("h_iss", "p0"), ("inv_k", "p0"), ("erp", "p1"), ("beta", "n2"), ("wacc_adj", "p1"), ("g_tv", "p1"), ("ronic_sp", "p1"), ("tv_alt", "n0"),
-                              ("pe_peer", "n1"), ("rel_k", "n2"), ("w_dcf", "p0"))),
+                              ("pe_peer", "n1"), ("rel_k", "n2"), ("w_dcf", "p0"), ("pe_hist", "n1"), ("w_hist", "p0"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（換算值、市場資料）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{IN[k]}|tag"] for k, f in (("payout", "p0"), ("da26", "p1"), ("h_disc", "p0"), ("rf", "p2"), ("crp", "p2"), ("b_own", "n2"),
                                                                 ("b_peer", "n2"), ("kd", "p2"), ("g_cap", "p1"), ("debt_v", "n0"), ("nci_v", "n0"), ("fx", "n4"))]}]}

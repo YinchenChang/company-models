@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fanuc（ファナック，6954.T）個股模型 v0.1.2 建置腳本。
+"""Fanuc（ファナック，6954.T）個股模型 v0.2 建置腳本。
 
 用法：python3 build_fanuc.py            # 建置成品＋敏感度快照＋反解＋核對
       python3 build_fanuc.py --quick    # 只建置成品（不重跑敏感度，Sens 頁以上次 sens.json 填值）
@@ -22,8 +22,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1.2"
-DATE = "20261222"
+VER = "v0.2"
+DATE = "20261225"
 NAME = "發那科"
 OUT = os.path.join(HERE, "dist", f"{DATE}_{NAME}個股模型_{VER}.xlsx")
 
@@ -200,12 +200,12 @@ sec("E. 折現率與估值")
 inp("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.02817, None, "Verified", S_JGB, "與現價日相差逾 2 個交易日：逾期（跨模型一致，下次全面改版更新）", "")
 inp("crp", "日本國家風險溢酬", "%", None, 0.0091, None, "Verified", S_CRP, "", "")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%（敏感度 4–6%）", "", "")
-inp("beta", "β（槓桿；只有租賃負債 7.6 十億日圓，視為無槓桿）", "x", 0.85, 1.10, 1.35, "Assumed", "未取得：本輪無法讀取股價序列自算 β（規格要求兩來源 Blume 調整中位數）；以日本 FA／機械大型股常見區間假設", "承重：β 每 ±0.25 影響 ke 約 ±1.5pt", "")
+inp("beta", "β（槓桿；只有租賃負債 7.6 十億日圓，視為無槓桿）", "x", 0.68, "=MEDIAN(0.67*0.98+0.33,0.67*MEDIAN(1.24,0.83,1.02,0.93,0.76,0.96,1.07)+0.33)", 1.28, "Derived", "5 年 β（stockanalysis.com，讀取 2026-11-16；經 physical_ai/nabtesco、keyence 模型 In 頁）：Fanuc 0.98；日本 FA 同業 7 家（安川 1.24、SMC 0.83、Keyence 1.02、Nabtesco 0.93、THK 0.76、哈默納科 0.96、Nidec 1.07）中位數 0.96；兩來源 Blume 調整 0.67β＋0.33 後中位數 0.980", "低高 ±0.3（Assumed，日股模型同一做法）；v0.1.2 用 1.10（Assumed，沒有用公司自己的 β）。限制：Fanuc 淨現金約占市值 15–20%，扣掉現金後的營運 β 約 1.2，見高案", "")
 inp("wacc_adj", "WACC 調整", "pt", -0.01, 0.0, 0.01, "Assumed", "Sens 用 ±1pt；基準 0", "", "")
 inp("g_tv", "永續成長率 g", "%", 0.02, "=MIN(0.03,rf)", 0.03, "Derived", "＝MIN(3%, rf)，同 accretech 慣例", "", "")
 inp("tv_alt", "永續價值改用 FCFF×(1＋g) 法（0＝NOPAT 法）", "開關", None, 0, 1, "Assumed", "DCF 標準規格第 4 節替代法", "", "")
 inp("eq_pe", "持分法投資價值倍數（× FY2027 持分法利益）", "x", 8, 12, 16, "Assumed", "持分法利益為稅後；倍數低於同業中位數以反映少數股權與中國風險", "投資有価証券中的關係會社部分（2026-03 為 167.2）以本倍數估值；政策保有上市股票另列 inv_v", "")
-inp("peer_pe", "同業前瞻本益比中位數", "x", None, "=MEDIAN(Val!D40:D44)", None, "Derived", "Val 頁同業表（SMC、Keyence、Nabtesco、Okuma、DMG Mori；收盤 " + S_YF + "；PER 由 " + S_PX + " 按收盤比例換算）；安川 6506、哈默納科 6324 頁面讀取失敗，未取得", "少於 8 家，不做迴歸（原則第 10 節第 7 條）", "")
+inp("peer_pe", "同業前瞻本益比中位數", "x", None, "=MEDIAN(Val!D40:D44)", None, "Derived", "Val 頁同業表（SMC、Keyence、Nabtesco、Okuma、DMG Mori；收盤 " + S_YF + "；PER 由 " + S_PX + " 按收盤比例換算）；安川、THK 加入後中位數不變，見 Val 頁核對說明", "少於 8 家，不做迴歸（原則第 10 節第 7 條）", "")
 inp("rel_m", "相對倍數係數", "x", None, 1.0, "=Val!D46/peer_pe", "Assumed", "1.00（未調整：缺 Fanuc 對同業 10 年相對倍數歷史）", "高案＝現行 Fanuc PER ÷ 同業中位數（維持現行溢價）", "")
 inp("w_dcf", "DCF 權重（Comparable＝1−本值）", "%", 0.30, 0.50, 0.70, "Assumed", "個股模型原則第 4 節預設各半", "", "")
 for s in "ABC":
@@ -584,12 +584,12 @@ def build(over=None, sens=None, rev=None, path=OUT):
     V.cell(18, 1, "0.3 Comparable（同業前瞻本益比 × 目標時點 NTM EPS）").font = BOLD
     for j, h in enumerate(["情境 A", "情境 B", "情境 C", "加權"]):
         V.cell(18, 2 + j, h).font = BOLD
-    V["A19"] = "NTM EPS（目標時點 2027-11：FY2027 × 4/12＋FY2028 × 8/12）"
+    V["A19"] = "NTM EPS（目標時點後 12 個月：FY2027、FY2028 依 2028-03-31 年結日的剩餘天數加權）"
     V["A20"] = "Comparable（未調整）＝peer_pe × NTM EPS"
     V["A21"] = "Comparable（相對倍數調整後）＝× rel_m（進加權）"
     for j, s in enumerate("ABC"):
         R = blocks[s]; cl = "BCD"[j]
-        V[f"{cl}19"] = f"=PL!F{R['eps']}*4/12+PL!G{R['eps']}*8/12"
+        V[f"{cl}19"] = f"=PL!F{R['eps']}*MAX(0,MIN(1,(DATE(2028,3,31)-tp_date)/365))+PL!G{R['eps']}*(1-MAX(0,MIN(1,(DATE(2028,3,31)-tp_date)/365)))"
         V[f"{cl}20"] = f"=peer_pe*{cl}19"
         V[f"{cl}21"] = f"={cl}20*rel_m"
         for rr_ in (19, 20, 21): V[f"{cl}{rr_}"].number_format = "#,##0"
@@ -632,7 +632,7 @@ def build(over=None, sens=None, rev=None, path=OUT):
     V["A46"] = "Fanuc（現行）"; V["B46"] = "6954.T"; V["C46"] = "=px"; V["D46"] = f"={PE_OLD}*px/{PX_OLD}"; V["D46"].number_format = "0.00"
     V["E46"] = "Derived"; V["F46"] = f"＝2026-11-16 PER {PE_OLD}（traders.co.jp，≈ {PX_OLD:,} ÷ 公司 FY2026 EPS 予想 246.01）× 現價 ÷ {PX_OLD:,}（分母 EPS 不變）"
     V["A47"] = "Fanuc 現行 PER ÷ 同業中位數"; V["D47"] = "=D46/D45"; V["D47"].number_format = "0.00"
-    V["A48"] = "未取得：安川電機 6506、哈默納科 6324（頁面讀取失敗）；Fanuc 對同業 10 年相對倍數歷史。同業僅 5 家，不做迴歸；會計口徑皆為日本會計準則或 IFRS（Nabtesco、DMG Mori 為 IFRS），PER 為股權口徑、不受租賃處理影響。"
+    V["A48"] = "未取得：Fanuc 對同業 10 年相對倍數歷史。同業 5 家，不做迴歸。核對（2026-12-23 收盤）：再加安川（公司指引每股盈餘 183 円，約 23.8 倍）與 THK（持續營業，約 14.3 倍）成 7 家，中位數仍是 Nabtesco 的 20.5 倍；哈默納科約 84 倍為人形題材離群值，不納入。同業多半也是淨現金公司，Fanuc 的淨現金不另外加在本益比法上；會計口徑皆為日本會計準則或 IFRS（Nabtesco、DMG Mori 為 IFRS），PER 為股權口徑、不受租賃處理影響。"
     V.column_dimensions["A"].width = 60
     for cl in "BCDE": V.column_dimensions[cl].width = 14
 
@@ -724,7 +724,7 @@ def build(over=None, sens=None, rev=None, path=OUT):
     # ---------------- README（第一頁）
     RD = wb.create_sheet("README", 0)
     bid = sd.get("build_id", "未建置")
-    RD["A1"] = f'="Fanuc（ファナック，6954.T）個股模型 {VER}｜build_id {bid}｜資料截止日 2026-11-16｜成品日 2026-12-22｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤）"'
+    RD["A1"] = f'="Fanuc（ファナック，6954.T）個股模型 {VER}｜build_id {bid}｜資料截止日 2026-11-16｜成品日 2026-12-25｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤）"'
     RD["A1"].font = Font(bold=True, size=13)
     RB, XB = blocks["B"], dcf["B"]
     lines = [
@@ -735,10 +735,11 @@ def build(over=None, sens=None, rev=None, path=OUT):
         ("FY2026 對指引", "=Recon!B13"),
         ("DCF 情境", '="DCF 情境 A／B／C："&TEXT(tp_A,"#,##0")&"／"&TEXT(tp_B,"#,##0")&"／"&TEXT(tp_C,"#,##0")&" 円；WACC "&TEXT(wacc,"0.00%")&"、g "&TEXT(g_tv,"0.00%")&"、情境 B 永續價值占 EV "&TEXT(tvsh_B,"0%")&"。"'),
         ("失效條件", "（1）FA 訂單連兩季 QoQ 回落 20% 以上且中國訂單同步下滑（情境 C 路徑）；（2）下半營收明顯低於指引 540 十億日圓（零件短缺）；（3）營業利益率跌回 20% 以下；（4）Robot 訂單年增轉負（中國價格戰）。"),
-        ("可證偽指標", "lag_fa → 每季 FA 營收 ÷ 前兩季 FA 訂單；o_fa27_* → FY2027 每季 FA 訂單（5、8、11、2 月公布）；inc_m → 每季營業利益率；beta → 自算 β（下一版補）。"),
+        ("可證偽指標", "lag_fa → 每季 FA 營收 ÷ 前兩季 FA 訂單；o_fa27_* → FY2027 每季 FA 訂單（5、8、11、2 月公布）；inc_m → 每季營業利益率；beta → 自算 β。"),
         ("協調檔", "實體 AI 線模型不讀 Siliconomics／Tokenomics／Wattonomics 協調檔，DCF 規格中 coord、兩讀數、Wattonomics 相關條款不適用；自用 AI 讀法（第 7 節）不適用。"),
-        ("限制", "公司為單一報告分部，不揭露部門利益與受注殘；營業利益以合併增量利潤率推得。β 未自算（Assumed）。持分法投資（中國合資）以倍數估值，政策保有上市股票以市值加回。HTML 展示層見 dist 同名 .html（v0.1.1 起）。"),
+        ("限制", "公司為單一報告分部，不揭露部門利益與受注殘；營業利益以合併增量利潤率推得。β 取自資料商（未自算）。持分法投資（中國合資）以倍數估值，政策保有上市股票以市值加回。HTML 展示層見 dist 同名 .html（v0.1.1 起）。"),
     ]
+    lines.append(("修正紀錄 v0.2", "2026-12-25 論述與目標價一致性檢查：β 由假設 1.10 改為公司自身與 7 家日本同業 5 年 β 的 Blume 中位數 0.98；未來 12 個月每股盈餘的年度權重改由日期計算。評等不變。"))
     lines.append(("改版說明", "v0.1.2（2026-12-22，Gemini 稽核成立項目）：股權橋加入政策保有上市股票 55.401 十億日圓、扣除租賃負債 7.611 十億日圓；FY2026 上半損益五列改用決算短信數字。評等不變。"))
     # 展示層（HTML 讀取；v0.1.1 新增，白話、公式帶數字；上方原列保留）
     SENS_REL = 'INDEX(Sens!E:E,MATCH("rel_m",Sens!C:C,0))'
@@ -820,11 +821,14 @@ def main():
                 if v is None or v == b:
                     continue
                 cases.append((f"{it[1]}：敏感度{lab}", f"{k}＝" + ("現行 PER ÷ 同業中位數" if k == "rel_m" and isinstance(v, str) else (v if isinstance(v, str) else str(round(v, 4)))), k, {k: v}))
+        cases += [("WACC 加 2 個百分點", "wacc_adj＝0.02", "wacc_adj", {"wacc_adj": 0.02}),
+                  ("β 用前版假設 1.10", "beta＝1.10", "beta", {"beta": 1.10}),
+                  ("FA 訂單 FY2027、FY2028 持平（基準情境）", "o_fa27_B、o_fa28_B＝0", "o_fa27_B、o_fa28_B", {"o_fa27_B": 0.0, "o_fa28_B": 0.0})]
         out = run_cases([(c[0], c[3]) for c in cases], tmp)
         rows = []
         for c, o in zip(cases, out):
             rows.append(dict(name=c[0], set=c[1], key=c[2], dcf=o["dcf"], tp=o["tp"], rel=o["tp"] / base["tp"] - 1, up=o["up"], tier=o["tier"],
-                             note="整本重算" + ("；β 低／高 ±0.25" if c[2] == "beta" else "")))
+                             note="整本重算" + ("；β 低／高 ±0.3" if c[2] == "beta" else "")))
         # 加 DCF 單法顯示由 dcf 欄
         sens = dict(build_id=build_id, cases=rows, base=base)
         # 反解 o_shift

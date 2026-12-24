@@ -2,50 +2,50 @@
  {
   "page": "Uber",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 59.830002,
-  "source": "Yahoo Finance 日線 UBER（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
+  "label": "最新收盤（2026-12-23）",
+  "value": 61.220001,
+  "source": "Yahoo Finance 日線 UBER（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-24 抓取）"
  },
  {
   "page": "Uber",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Val!B9"
  },
  {
   "page": "Uber",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 46.4702427066023,
+  "value": 58.0086176096612,
   "source": "Val!B10"
  },
  {
   "page": "Uber",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 47.4252365913269,
+  "value": 70.5323641859632,
   "source": "Val!B11"
  },
  {
   "page": "Uber",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 63.47,
+  "value": 61.220001,
   "source": "In!E95"
  },
  {
   "page": "Uber",
   "fig": "橫幅",
   "label": "模型估值評等",
-  "value": "放空",
+  "value": "中立",
   "source": "Val!B15"
  },
  {
   "page": "Uber",
   "fig": "橫幅",
   "label": "模型投資建議",
-  "value": "放空",
+  "value": "中立",
   "source": "Val!B20"
  },
  {
@@ -59,77 +59,77 @@
   "page": "Uber",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 58.1658389642199,
+  "value": 77.7959026114552,
   "source": "Val!B7"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 47.2102702997891,
+  "value": 65.9337408357657,
   "source": "Val!C7"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 35.2045790320604,
+  "value": 47.4185793082622,
   "source": "Val!D7"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 65.5360687373674,
+  "value": 78.0394876615819,
   "source": "Val!B4"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 46.7679736923466,
+  "value": 60.1330811102027,
   "source": "Val!C4"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 26.8089547043485,
+  "value": 33.7288205566575,
   "source": "Val!D4"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "同業比較（未調整） 樂觀（A）",
-  "value": 50.7956091910723,
+  "value": 77.5523175613285,
   "source": "Val!B5"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "同業比較（未調整） 基準（B）",
-  "value": 47.6525669072316,
+  "value": 71.7344005613286,
   "source": "Val!C5"
  },
  {
   "page": "Uber",
   "fig": "表2",
   "label": "同業比較（未調整） 保守（C）",
-  "value": 43.6002033597723,
+  "value": 61.1083380598669,
   "source": "Val!D5"
  },
  {
   "page": "Uber",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.21531442287157876,
+  "value": 0.04982832159398676,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Uber",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": -0.057349897589412335,
+  "value": 0.0,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -143,7 +143,7 @@
   "page": "Uber",
   "fig": "資料狀態",
   "label": "模型失效條件（模型原文）",
-  "value": "失效條件（可觀察）：Mobility 營收年增持續低於訂單金額年增 10 個百分點以上（第三季 2026 為 −2% 對 +18%）；Waymo 或 Tesla 在 Uber 主要城市以自有 App 取得兩成以上訂單份額；自駕合作分潤揭露低於人類司機抽成的一半；Delivery Hero 交割後 Delivery 分部利益率下降；公司調節（G&A、平台研發）占營收持續高於 12%",
+  "value": "失效條件（可觀察）：Mobility 營收年增持續低於訂單金額年增 10 個百分點以上（須先扣除英國改制的影響；第三季加回後約 +12% 對 +18%）；Waymo 或 Tesla 在 Uber 主要城市以自有 App 取得兩成以上訂單份額；自駕合作分潤揭露低於人類司機抽成的一半；Delivery Hero 交割後 Delivery 分部利益率下降；公司調節（G&A、平台研發）占營收持續高於 12%",
   "source": "README!A6"
  },
  {
@@ -178,42 +178,42 @@
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 A FY2027",
-  "value": 65845.0611276998,
+  "value": 67747.0043542216,
   "source": "PL!G10"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 A FY2028",
-  "value": 73858.4975401624,
+  "value": 77978.931750398,
   "source": "PL!H10"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 A FY2029",
-  "value": 81865.054784771,
+  "value": 88455.2766594594,
   "source": "PL!I10"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 A FY2030",
-  "value": 89643.3272856704,
+  "value": 98859.8143506058,
   "source": "PL!J10"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 A FY2031",
-  "value": 96900.3460483927,
+  "value": 108774.448518301,
   "source": "PL!K10"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 A FY2032",
-  "value": 103411.419575176,
+  "value": 117833.7973524,
   "source": "PL!L10"
  },
  {
@@ -248,42 +248,42 @@
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 B FY2027",
-  "value": 63780.1435835739,
+  "value": 65483.1287794286,
   "source": "PL!G61"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 B FY2028",
-  "value": 69379.8306649855,
+  "value": 72951.9321991751,
   "source": "PL!H61"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 B FY2029",
-  "value": 74628.4162974729,
+  "value": 80168.2044301708,
   "source": "PL!I61"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 B FY2030",
-  "value": 79343.193658257,
+  "value": 86866.0147638895,
   "source": "PL!J61"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 B FY2031",
-  "value": 83374.1288347498,
+  "value": 92803.3180932192,
   "source": "PL!K61"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 B FY2032",
-  "value": 86644.9528694312,
+  "value": 97813.5308021511,
   "source": "PL!L61"
  },
  {
@@ -318,42 +318,42 @@
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 C FY2027",
-  "value": 61422.9725581793,
+  "value": 62349.0984632031,
   "source": "PL!G112"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 C FY2028",
-  "value": 64377.648066712,
+  "value": 66244.7330515184,
   "source": "PL!H112"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 C FY2029",
-  "value": 66686.7229830309,
+  "value": 69473.7926692417,
   "source": "PL!I112"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 C FY2030",
-  "value": 68129.3443184581,
+  "value": 71774.3283264075,
   "source": "PL!J112"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 C FY2031",
-  "value": 68946.9243634274,
+  "value": 73361.8570981006,
   "source": "PL!K112"
  },
  {
   "page": "Uber",
   "fig": "圖7",
   "label": "營收 情境 C FY2032",
-  "value": 69277.553008991,
+  "value": 74353.4972398565,
   "source": "PL!L112"
  },
  {
@@ -381,49 +381,49 @@
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 6924.0,
+  "value": 7650.0,
   "source": "PL!F70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 8118.624873311,
+  "value": 8981.13477884189,
   "source": "PL!G70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 8969.65642710667,
+  "value": 10229.0087277722,
   "source": "PL!H70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 9774.05079618478,
+  "value": 11476.6455233275,
   "source": "PL!I70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 10501.3972305417,
+  "value": 12678.7410257124,
   "source": "PL!J70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 11010.3435724285,
+  "value": 13450.565179036,
   "source": "PL!K70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 11399.1866748069,
+  "value": 14068.4631376669,
   "source": "PL!L70"
  },
  {
@@ -451,49 +451,49 @@
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利 FY2026",
-  "value": 4365.78,
+  "value": 4924.8,
   "source": "PL!F81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 6105.84115244947,
+  "value": 6769.97377970826,
   "source": "PL!G81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 6761.13544887213,
+  "value": 7730.83672038457,
   "source": "PL!H81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 7380.51911306228,
+  "value": 8691.51705296216,
   "source": "PL!I81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 7940.57586751712,
+  "value": 9617.13058979856,
   "source": "PL!J81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 8332.46455076991,
+  "value": 10211.4351878577,
   "source": "PL!K81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 8631.87373960129,
+  "value": 10687.2166160035,
   "source": "PL!L81"
  },
  {
@@ -521,49 +521,49 @@
   "page": "Uber",
   "fig": "表5",
   "label": "EPS FY2026",
-  "value": 2.12217252197381,
+  "value": 2.39390790104325,
   "source": "PL!F84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 2.97798843131596,
+  "value": 3.30190437204474,
   "source": "PL!G84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 3.29759367244988,
+  "value": 3.77054393373173,
   "source": "PL!H84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 3.59968430017026,
+  "value": 4.23909443237369,
   "source": "PL!I84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 3.87283954512415,
+  "value": 4.6905418801119,
   "source": "PL!J84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 4.06397454781289,
+  "value": 4.98040075025103,
   "source": "PL!K84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 4.21000473076513,
+  "value": 5.21245257627748,
   "source": "PL!L84"
  },
  {
@@ -647,7 +647,7 @@
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2024",
-  "value": 0.063645459093183,
+  "value": 0.0636454590931829,
   "source": "PL!D71"
  },
  {
@@ -661,168 +661,168 @@
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.119338635138531,
+  "value": 0.131851611613195,
   "source": "PL!F71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.127290790160621,
+  "value": 0.137151888528321,
   "source": "PL!G71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.129283342740032,
+  "value": 0.140215734106188,
   "source": "PL!H71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.1309695593328,
+  "value": 0.14315707336721,
   "source": "PL!I71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.132354103059839,
+  "value": 0.145957438708044,
   "source": "PL!J71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.132059473679795,
+  "value": 0.144936252877565,
   "source": "PL!K71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.131562039072083,
+  "value": 0.143829417283008,
   "source": "PL!L71"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季訂單金額指引（低）",
-  "value": 46.9073095960642,
+  "value": 63.9997696813139,
   "source": "Sens!D7"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季訂單金額指引（低）",
-  "value": -0.000861171447287923,
+  "value": -0.004212216410930059,
   "source": "Sens!E7"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季訂單金額指引（高）",
-  "value": 46.9917717925616,
+  "value": 64.5412121143105,
   "source": "Sens!D8"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季訂單金額指引（高）",
-  "value": 0.0009378969877194,
+  "value": 0.00421221641093017,
   "source": "Sens!E8"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季調整後 EBITDA 指引（低）",
-  "value": 46.9450958424661,
+  "value": 64.2654748256778,
   "source": "Sens!D9"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季調整後 EBITDA 指引（低）",
-  "value": -5.63138186899792e-05,
+  "value": -7.80462707585805e-05,
   "source": "Sens!E9"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季調整後 EBITDA 指引（高）",
-  "value": 46.9503834554631,
+  "value": 64.2755069699466,
   "source": "Sens!D10"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季調整後 EBITDA 指引（高）",
-  "value": 5.63138186899792e-05,
+  "value": 7.804627075880255e-05,
   "source": "Sens!E10"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季調節項（EBITDA − 營業利益）（低）",
-  "value": 43.4936949758532,
+  "value": 64.2750053627331,
   "source": "Sens!D11"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季調節項（EBITDA − 營業利益）（低）",
-  "value": -0.0735721186778706,
+  "value": 7.02416436819675e-05,
   "source": "Sens!E11"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季調節項（EBITDA − 營業利益）（高）",
-  "value": 50.1875800012629,
+  "value": 64.2243430341758,
   "source": "Sens!D12"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季調節項（EBITDA − 營業利益）（高）",
-  "value": 0.0690095066668401,
+  "value": -0.000718025690977897,
   "source": "Sens!E12"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季實績相對指引（低）",
-  "value": 46.2921703933301,
+  "value": 63.384847880424,
   "source": "Sens!D13"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季實績相對指引（低）",
-  "value": -0.0139638087059417,
+  "value": -0.01377993236112574,
   "source": "Sens!E13"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季實績相對指引（高）",
-  "value": 47.6033089045992,
+  "value": 65.1561339152003,
   "source": "Sens!D14"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：第四季實績相對指引（高）",
-  "value": 0.0139638087059439,
+  "value": 0.01377993236112429,
   "source": "Sens!E14"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季業外（低）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D15"
  },
  {
@@ -836,7 +836,7 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：第四季業外（高）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D16"
  },
  {
@@ -850,357 +850,357 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Mobility 美國比重（自駕曝險）（低）",
-  "value": 47.1941648250211,
+  "value": 64.5751282201794,
   "source": "Sens!D17"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Mobility 美國比重（自駕曝險）（低）",
-  "value": 0.00524892524962972,
+  "value": 0.004739925245810905,
   "source": "Sens!E17"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Mobility 美國比重（自駕曝險）（高）",
-  "value": 46.7008327413518,
+  "value": 63.965258413656,
   "source": "Sens!D18"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Mobility 美國比重（自駕曝險）（高）",
-  "value": -0.005259186266665,
+  "value": -0.004749185510991349,
   "source": "Sens!E18"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：海外自駕滲透（相對美國）（高）",
-  "value": 46.3295660358476,
+  "value": 63.5062899347252,
   "source": "Sens!D19"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：海外自駕滲透（相對美國）（高）",
-  "value": -0.0131672710494516,
+  "value": -0.01189038627854955,
   "source": "Sens!E19"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：自駕趟次每趟營收比（情境 B）（低）",
-  "value": 46.8716415120746,
+  "value": 64.1754836709247,
   "source": "Sens!D20"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：自駕趟次每趟營收比（情境 B）（低）",
-  "value": -0.00162091162341349,
+  "value": -0.001478240255524899,
   "source": "Sens!E20"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：自駕趟次每趟營收比（情境 B）（高）",
-  "value": 47.0238142111925,
+  "value": 64.3654686921359,
   "source": "Sens!D21"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：自駕趟次每趟營收比（情境 B）（高）",
-  "value": 0.00162040947650999,
+  "value": 0.001477782307197861,
   "source": "Sens!E21"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：自駕滲透率乘數（低）",
-  "value": 48.3458775838298,
+  "value": 66.0167377210443,
   "source": "Sens!D22"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：自駕滲透率乘數（低）",
-  "value": 0.0297807294945249,
+  "value": 0.0271702736176167,
   "source": "Sens!E22"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：自駕滲透率乘數（高）",
-  "value": 45.5496017140994,
+  "value": 62.5242440745801,
   "source": "Sens!D23"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：自駕滲透率乘數（高）",
-  "value": -0.0297807294945249,
+  "value": -0.02717027361761659,
   "source": "Sens!E23"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Mobility 年增起始值（情境 B）（低）",
-  "value": 45.426560699347,
+  "value": 61.7478409472557,
   "source": "Sens!D24"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Mobility 年增起始值（情境 B）（低）",
-  "value": -0.0324015375605234,
+  "value": -0.039250516299423,
   "source": "Sens!E24"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Mobility 年增起始值（情境 B）（高）",
-  "value": 48.1926936805003,
+  "value": 65.9287546683146,
   "source": "Sens!D25"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Mobility 年增起始值（情境 B）（高）",
-  "value": 0.0265178694617549,
+  "value": 0.02580132417440195,
   "source": "Sens!E25"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Delivery 年增起始值（情境 B）（低）",
-  "value": 46.296651024541,
+  "value": 63.1046407661671,
   "source": "Sens!D26"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Delivery 年增起始值（情境 B）（低）",
-  "value": -0.0138683700065624,
+  "value": -0.01813974213296043,
   "source": "Sens!E26"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Delivery 年增起始值（情境 B）（高）",
-  "value": 47.6656477610943,
+  "value": 65.303916508657,
   "source": "Sens!D27"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Delivery 年增起始值（情境 B）（高）",
-  "value": 0.0152916438043154,
+  "value": 0.0160793172171021,
   "source": "Sens!E27"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Freight 年增起始值（情境 B）（低）",
-  "value": 47.026717618516,
+  "value": 64.4910852399922,
   "source": "Sens!D28"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Freight 年增起始值（情境 B）（低）",
-  "value": 0.00168225286546142,
+  "value": 0.003432280337344107,
   "source": "Sens!E28"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Freight 年增起始值（情境 B）（高）",
-  "value": 46.8611903155393,
+  "value": 64.0449705736506,
   "source": "Sens!D29"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Freight 年增起始值（情境 B）（高）",
-  "value": -0.00184352503597507,
+  "value": -0.003508924873783292,
   "source": "Sens!E29"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：成長遞減比例（低）",
-  "value": 48.7640773775988,
+  "value": 66.8812674996496,
   "source": "Sens!D30"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：成長遞減比例（低）",
-  "value": 0.0386885021987264,
+  "value": 0.04062170002697574,
   "source": "Sens!E30"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：成長遞減比例（高）",
-  "value": 45.2538433989428,
+  "value": 61.8567968931093,
   "source": "Sens!D31"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：成長遞減比例（高）",
-  "value": -0.0360804644203815,
+  "value": -0.03755524457624859,
   "source": "Sens!E31"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：FY2030 Mobility 分部利益率（情境 B）（低）",
-  "value": 45.1959248644724,
+  "value": 61.4719271747307,
   "source": "Sens!D32"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2030 Mobility 分部利益率（情境 B）（低）",
-  "value": -0.0373141454219262,
+  "value": -0.04354352493636793,
   "source": "Sens!E32"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：FY2030 Mobility 分部利益率（情境 B）（高）",
-  "value": 48.2616007373338,
+  "value": 65.3899163870448,
   "source": "Sens!D33"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2030 Mobility 分部利益率（情境 B）（高）",
-  "value": 0.0279856090664459,
+  "value": 0.01741740997454744,
   "source": "Sens!E33"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：FY2030 Delivery 分部利益率（情境 B）（低）",
-  "value": 45.8578812295651,
+  "value": 62.3780098297266,
   "source": "Sens!D34"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2030 Delivery 分部利益率（情境 B）（低）",
-  "value": -0.0232142894961191,
+  "value": -0.0294455673459002,
   "source": "Sens!E34"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：FY2030 Delivery 分部利益率（情境 B）（高）",
-  "value": 48.0375980683642,
+  "value": 65.216731431855,
   "source": "Sens!D35"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2030 Delivery 分部利益率（情境 B）（高）",
-  "value": 0.0232142894961214,
+  "value": 0.01472278367295021,
   "source": "Sens!E35"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：FY2030 Freight 分部利益率（情境 B）（低）",
-  "value": 46.7742108625183,
+  "value": 64.0095003272775,
   "source": "Sens!D36"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2030 Freight 分部利益率（情境 B）（低）",
-  "value": -0.00369621173977275,
+  "value": -0.004060814953936953,
   "source": "Sens!E36"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：FY2030 Freight 分部利益率（情境 B）（高）",
-  "value": 47.121268435411,
+  "value": 64.5314814683469,
   "source": "Sens!D37"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2030 Freight 分部利益率（情境 B）（高）",
-  "value": 0.00369621173977497,
+  "value": 0.004060814953936953,
   "source": "Sens!E37"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：公司 G&A、平台研發與調節占營收（低）",
-  "value": 51.9174186320893,
+  "value": 67.5907087122881,
   "source": "Sens!D38"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：公司 G&A、平台研發與調節占營收（低）",
-  "value": 0.105855553862311,
+  "value": 0.05166006619982011,
   "source": "Sens!E38"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：公司 G&A、平台研發與調節占營收（高）",
-  "value": 39.2171278974373,
+  "value": 58.3678814498549,
   "source": "Sens!D39"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：公司 G&A、平台研發與調節占營收（高）",
-  "value": -0.164664194896927,
+  "value": -0.09184011768857092,
   "source": "Sens!E39"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：營業利益率額外調整（低）",
-  "value": 44.186806880562,
+  "value": 60.5813599928389,
   "source": "Sens!D40"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率額外調整（低）",
-  "value": -0.0588086410346166,
+  "value": -0.05740007355535659,
   "source": "Sens!E40"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：營業利益率額外調整（高）",
-  "value": 49.7086724173672,
+  "value": 67.9596218027855,
   "source": "Sens!D41"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率額外調整（高）",
-  "value": 0.0588086410346167,
+  "value": 0.05740007355535681,
   "source": "Sens!E41"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：營業成本率（拆分）（低）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D42"
  },
  {
@@ -1214,7 +1214,7 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：營業成本率（拆分）（高）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D43"
  },
  {
@@ -1228,7 +1228,7 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：業外（FY2027 起）（低）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D44"
  },
  {
@@ -1242,7 +1242,7 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：業外（FY2027 起）（高）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D45"
  },
  {
@@ -1256,35 +1256,35 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 48.0519606257055,
+  "value": 65.6807034608129,
   "source": "Sens!D46"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.0235202159890406,
+  "value": 0.02194183587679266,
   "source": "Sens!E46"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 45.8378034665124,
+  "value": 62.8531860110743,
   "source": "Sens!D47"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.0236419514709625,
+  "value": -0.02205218704477241,
   "source": "Sens!E47"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：非控制權益損益（低）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D48"
  },
  {
@@ -1298,7 +1298,7 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：非控制權益損益（高）",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Sens!D49"
  },
  {
@@ -1312,511 +1312,595 @@
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 46.7581785683289,
+  "value": 63.6901690615618,
   "source": "Sens!D50"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.00403770409508686,
+  "value": -0.009029366792500326,
   "source": "Sens!E50"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 47.1373007296003,
+  "value": 64.8508127340626,
   "source": "Sens!D51"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.00403770409508697,
+  "value": 0.009029366792500326,
   "source": "Sens!E51"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（低）",
-  "value": 47.1373007296003,
+  "value": 64.5144290707097,
   "source": "Sens!D52"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
-  "value": 0.00403770409508697,
+  "value": 0.003795492604613093,
   "source": "Sens!E52"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（高）",
-  "value": 46.663398028011,
+  "value": 63.904583638466,
   "source": "Sens!D53"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
-  "value": -0.00605655614263145,
+  "value": -0.005693238906918752,
   "source": "Sens!E53"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：自駕車隊與場站投資（低）",
-  "value": 47.3909584238482,
+  "value": 64.840045537501,
   "source": "Sens!D54"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：自駕車隊與場站投資（低）",
-  "value": 0.00944068400731557,
+  "value": 0.008861837395864436,
   "source": "Sens!E54"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：自駕車隊與場站投資（高）",
-  "value": 46.0613020991974,
+  "value": 63.1313816184345,
   "source": "Sens!D55"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：自駕車隊與場站投資（高）",
-  "value": -0.0188813680146314,
+  "value": -0.01772367479173043,
   "source": "Sens!E55"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 47.5819601011713,
+  "value": 65.3373379047624,
   "source": "Sens!D56"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.0135090732152146,
+  "value": 0.01659932874398695,
   "source": "Sens!E56"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 46.3135191967579,
+  "value": 63.203643890862,
   "source": "Sens!D57"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.0135090732152147,
+  "value": -0.01659932874398684,
   "source": "Sens!E57"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：調整項 ÷ 營收（調整後 EBITDA）（低）",
-  "value": 43.2467760661219,
+  "value": 63.3364996351913,
   "source": "Sens!D58"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：調整項 ÷ 營收（調整後 EBITDA）（低）",
-  "value": -0.0788315605930203,
+  "value": -0.0145321943176987,
   "source": "Sens!E58"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：調整項 ÷ 營收（調整後 EBITDA）（高）",
-  "value": 48.3828754723232,
+  "value": 65.7584620113326,
   "source": "Sens!D59"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：調整項 ÷ 營收（調整後 EBITDA）（高）",
-  "value": 0.0305687948789297,
+  "value": 0.0231516998350958,
   "source": "Sens!E59"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Stub 期 FCFF 比例（低）",
-  "value": 46.8606946171044,
+  "value": 64.0907744075858,
   "source": "Sens!D60"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Stub 期 FCFF 比例（低）",
-  "value": -0.00185408355143502,
+  "value": -0.002796252023531953,
   "source": "Sens!E60"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：Stub 期 FCFF 比例（高）",
-  "value": 47.0347846808248,
+  "value": 64.4502073880385,
   "source": "Sens!D61"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：Stub 期 FCFF 比例（高）",
-  "value": 0.00185408355143513,
+  "value": 0.00279625202353051,
   "source": "Sens!E61"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：評價日股數規則（11-09 規則）（高）",
-  "value": 45.6153294795207,
+  "value": 62.4565717656291,
   "source": "Sens!D62"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數規則（11-09 規則）（高）",
-  "value": -0.0283807096871229,
+  "value": -0.02822320332152373,
   "source": "Sens!E62"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：非流動投資計入比例（低）",
-  "value": 45.8049491079413,
+  "value": 63.1204273085428,
   "source": "Sens!D63"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：非流動投資計入比例（低）",
-  "value": -0.0243417585078243,
+  "value": -0.01789411552959741,
   "source": "Sens!E63"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：非流動投資計入比例（高）",
-  "value": 47.7096000096468,
+  "value": 65.0371999573251,
   "source": "Sens!D64"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：非流動投資計入比例（高）",
-  "value": 0.0162278390052162,
+  "value": 0.0119294103530645,
   "source": "Sens!E64"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：權益法投資計入比例（低）",
-  "value": 46.4518086108401,
+  "value": 63.7331069398244,
   "source": "Sens!D65"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法投資計入比例（低）",
-  "value": -0.0105634699739041,
+  "value": -0.008361286034709314,
   "source": "Sens!E65"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：權益法投資計入比例（高）",
-  "value": 47.4436706870891,
+  "value": 64.8078748558,
   "source": "Sens!D66"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法投資計入比例（高）",
-  "value": 0.0105634699739041,
+  "value": 0.008361286034709536,
   "source": "Sens!E66"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：尾端：Delivery Hero 收購溢價（低）",
-  "value": 45.3921043751066,
+  "value": 62.7070398429388,
   "source": "Sens!D67"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：尾端：Delivery Hero 收購溢價（低）",
-  "value": -0.0331354669146955,
+  "value": -0.02432611036625232,
   "source": "Sens!E67"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 49.3392809791059,
+  "value": 67.0966605307969,
   "source": "Sens!D68"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.0509404999691832,
+  "value": 0.04397305191706424,
   "source": "Sens!E68"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 45.009277411228,
+  "value": 61.9825696544049,
   "source": "Sens!D69"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.0412897884377561,
+  "value": -0.03559831598369168,
   "source": "Sens!E69"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 50.0543929843648,
+  "value": 67.9422688458458,
   "source": "Sens!D70"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.0661725859142341,
+  "value": 0.05713007473167742,
   "source": "Sens!E70"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 44.5653374346237,
+  "value": 61.4590811111495,
   "source": "Sens!D71"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.0507458342436608,
+  "value": -0.04374339992412279,
   "source": "Sens!E71"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 46.8213425631497,
+  "value": 64.1180910657548,
   "source": "Sens!D72"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.0026922933193374,
+  "value": -0.002371225580021008,
   "source": "Sens!E72"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 47.0741367347795,
+  "value": 64.4228907298696,
   "source": "Sens!D73"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.0026922933193374,
+  "value": 0.002371225580021008,
   "source": "Sens!E73"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 48.6977229417313,
+  "value": 66.3904123756496,
   "source": "Sens!D74"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.0372751341353512,
+  "value": 0.03298436729241749,
   "source": "Sens!E74"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（低）",
-  "value": 49.4839647636601,
+  "value": 67.3285726027699,
   "source": "Sens!D75"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（低）",
-  "value": 0.0540223050919861,
+  "value": 0.04758142752978101,
   "source": "Sens!E75"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（高）",
-  "value": 43.1286699102649,
+  "value": 59.669978803777,
   "source": "Sens!D76"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（高）",
-  "value": -0.0813472547827748,
+  "value": -0.07158047230959919,
   "source": "Sens!E76"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：WACC 指定值（高）",
-  "value": 50.3432531873368,
+  "value": 68.2814744345291,
   "source": "Sens!D77"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 指定值（高）",
-  "value": 0.0723253891190709,
+  "value": 0.06240785593335874,
   "source": "Sens!E77"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 47.1387384259095,
+  "value": 66.7752402130726,
   "source": "Sens!D78"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": 0.00406832742903118,
+  "value": 0.03897199601669254,
   "source": "Sens!E78"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 46.7567408720197,
+  "value": 61.7657415825518,
   "source": "Sens!D79"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": -0.00406832742903129,
+  "value": -0.03897199601669232,
   "source": "Sens!E79"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：同業 EV ÷ 調整後 EBITDA（低）",
-  "value": 40.4359724786126,
+  "value": 47.346396688673,
   "source": "Sens!D80"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 EV ÷ 調整後 EBITDA（低）",
-  "value": -0.138702464038556,
+  "value": -0.2633260454793772,
   "source": "Sens!E80"
  },
  {
   "page": "Uber",
   "fig": "圖1",
   "label": "敏感度：同業 EV ÷ 調整後 EBITDA（高）",
-  "value": 78.3868232173544,
+  "value": 83.5370723844129,
   "source": "Sens!D81"
  },
  {
   "page": "Uber",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 EV ÷ 調整後 EBITDA（高）",
-  "value": 0.669661283023733,
+  "value": 0.2997733674888821,
   "source": "Sens!E81"
  },
  {
   "page": "Uber",
   "fig": "圖1",
-  "label": "敏感度：只看情境 A",
-  "value": 58.1658389642199,
+  "label": "敏感度：英國增值稅爭議款（低）",
+  "value": 65.0522164252489,
   "source": "Sens!D82"
  },
  {
   "page": "Uber",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 A",
-  "value": 0.238948656509019,
+  "label": "敏感度相對基準：英國增值稅爭議款（低）",
+  "value": 0.01216305518312621,
   "source": "Sens!E82"
  },
  {
   "page": "Uber",
   "fig": "圖1",
-  "label": "敏感度：只看情境 B",
-  "value": 47.2102702997891,
+  "label": "敏感度：遞延所得稅資產計入比例（低）",
+  "value": 63.4288155923309,
   "source": "Sens!D83"
  },
  {
   "page": "Uber",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 B",
-  "value": 0.0055919763717589,
+  "label": "敏感度相對基準：遞延所得稅資產計入比例（低）",
+  "value": -0.0130958281743877,
   "source": "Sens!E83"
  },
  {
   "page": "Uber",
   "fig": "圖1",
-  "label": "敏感度：只看情境 C",
-  "value": 35.2045790320604,
+  "label": "敏感度：遞延所得稅資產計入比例（高）",
+  "value": 64.831607768133,
   "source": "Sens!D84"
  },
  {
   "page": "Uber",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 C",
-  "value": -0.250132609252535,
+  "label": "敏感度相對基準：遞延所得稅資產計入比例（高）",
+  "value": 0.008730552116257506,
   "source": "Sens!E84"
  },
  {
   "page": "Uber",
   "fig": "圖1",
-  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 54.2766536273658,
+  "label": "敏感度：同業倍數取用期間（0＝FY2027、1＝FY2028）（低）",
+  "value": 62.8349378209266,
   "source": "Sens!D85"
  },
  {
   "page": "Uber",
   "fig": "圖3",
-  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 0.156107919853025,
+  "label": "敏感度相對基準：同業倍數取用期間（0＝FY2027、1＝FY2028）（低）",
+  "value": -0.02233611501689126,
   "source": "Sens!E85"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖1",
+  "label": "敏感度：同業倍數取用期間（0＝FY2027、1＝FY2028）（高）",
+  "value": 66.6630793592881,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業倍數取用期間（0＝FY2027、1＝FY2028）（高）",
+  "value": 0.03722685836148409,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖1",
+  "label": "敏感度：同業倍數改用三家中位數（低）",
+  "value": 52.1872174928543,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業倍數改用三家中位數（低）",
+  "value": -0.1880065522475917,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 A",
+  "value": 77.7959026114552,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.2104451284672453,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 B",
+  "value": 65.9337408357657,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 B",
+  "value": 0.02587890515101265,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 47.4185793082622,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.2622029387692703,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖1",
+  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 73.26130249631628,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "Uber",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.139890196463555,
+  "source": "Sens!E91"
  },
  {
   "page": "Uber",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 20.0907435941789,
+  "value": 18.540815875321325,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
@@ -1837,49 +1921,49 @@
   "page": "Uber",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.0598430376144029,
+  "value": -0.008268857832341592,
   "source": "Recon!C12"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：升一級邊界（上檔 -25%）",
+  "label": "基準值：升一級邊界（上檔 +25%）",
   "value": 0.0,
   "source": "Recon!D13"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：升一級邊界（上檔 -25%）",
+  "label": "說明：升一級邊界（上檔 +25%）",
   "value": "FY2027 起營業利益率額外調整（三情境同動，其他不變，整本重算）",
   "source": "Recon!E13"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：升一級邊界（上檔 -25%）",
-  "value": 0.00237151863503814,
+  "label": "反解值：升一級邊界（上檔 +25%）",
+  "value": 0.03321787886590753,
   "source": "Recon!C13"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：降一級邊界（上檔 -50%）",
+  "label": "基準值：降一級邊界（上檔 -25%）",
   "value": 0.0,
   "source": "Recon!D14"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：降一級邊界（上檔 -50%）",
+  "label": "說明：降一級邊界（上檔 -25%）",
   "value": "FY2027 起營業利益率額外調整（三情境同動，其他不變，整本重算）",
   "source": "Recon!E14"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：降一級邊界（上檔 -50%）",
-  "value": -0.0551000003443268,
+  "label": "反解值：降一級邊界（上檔 -25%）",
+  "value": -0.04975559453059058,
   "source": "Recon!C14"
  },
  {
@@ -1900,48 +1984,48 @@
   "page": "Uber",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": "區間 +0.00～+6.00 內無解",
+  "value": 2.746883577526583,
   "source": "Recon!C15"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：升一級邊界（上檔 -25%）",
+  "label": "基準值：升一級邊界（上檔 +25%）",
   "value": 1.0,
   "source": "Recon!D16"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：升一級邊界（上檔 -25%）",
+  "label": "說明：升一級邊界（上檔 +25%）",
   "value": "自駕滲透率乘數（FY2027 起，三情境同動；0＝沒有自駕）",
   "source": "Recon!E16"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：升一級邊界（上檔 -25%）",
-  "value": 0.531691162432775,
+  "label": "反解值：升一級邊界（上檔 +25%）",
+  "value": "區間 +0.00～+6.00 內無解",
   "source": "Recon!C16"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：降一級邊界（上檔 -50%）",
+  "label": "基準值：降一級邊界（上檔 -25%）",
   "value": 1.0,
   "source": "Recon!D17"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：降一級邊界（上檔 -50%）",
+  "label": "說明：降一級邊界（上檔 -25%）",
   "value": "自駕滲透率乘數（FY2027 起，三情境同動；0＝沒有自駕）",
   "source": "Recon!E17"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：降一級邊界（上檔 -50%）",
+  "label": "反解值：降一級邊界（上檔 -25%）",
   "value": "區間 +0.00～+6.00 內無解",
   "source": "Recon!C17"
  },
@@ -1963,48 +2047,48 @@
   "page": "Uber",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": -0.0422738865094153,
+  "value": 0.01243358006842991,
   "source": "Recon!C18"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：升一級邊界（上檔 -25%）",
+  "label": "基準值：升一級邊界（上檔 +25%）",
   "value": 0.0,
   "source": "Recon!D19"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：升一級邊界（上檔 -25%）",
+  "label": "說明：升一級邊界（上檔 +25%）",
   "value": "WACC 調整（三情境同動；只影響 DCF 腿）",
   "source": "Recon!E19"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：升一級邊界（上檔 -25%）",
-  "value": -0.00276672271958582,
+  "label": "反解值：升一級邊界（上檔 +25%）",
+  "value": -0.03091588187033426,
   "source": "Recon!C19"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：降一級邊界（上檔 -50%）",
+  "label": "基準值：降一級邊界（上檔 -25%）",
   "value": 0.0,
   "source": "Recon!D20"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：降一級邊界（上檔 -50%）",
+  "label": "說明：降一級邊界（上檔 -25%）",
   "value": "WACC 調整（三情境同動；只影響 DCF 腿）",
   "source": "Recon!E20"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：降一級邊界（上檔 -50%）",
+  "label": "反解值：降一級邊界（上檔 -25%）",
   "value": "區間 -0.05～+0.08 內無解",
   "source": "Recon!C20"
  },
@@ -2012,7 +2096,7 @@
   "page": "Uber",
   "fig": "表4",
   "label": "基準值：目標價＝現價（上檔 0%）",
-  "value": "同業中位數",
+  "value": "業務加權",
   "source": "Recon!D21"
  },
  {
@@ -2026,49 +2110,49 @@
   "page": "Uber",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 11.6763800495415,
+  "value": 9.216822275096709,
   "source": "Recon!C21"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：升一級邊界（上檔 -25%）",
-  "value": "同業中位數",
+  "label": "基準值：升一級邊界（上檔 +25%）",
+  "value": "業務加權",
   "source": "Recon!D22"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：升一級邊界（上檔 -25%）",
+  "label": "說明：升一級邊界（上檔 +25%）",
   "value": "同業 EV ÷ 調整後 EBITDA（Comparable；DCF 不受影響）",
   "source": "Recon!E22"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：升一級邊界（上檔 -25%）",
-  "value": 7.07720778851439,
+  "label": "反解值：升一級邊界（上檔 +25%）",
+  "value": 13.86871118055359,
   "source": "Recon!C22"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "基準值：降一級邊界（上檔 -50%）",
-  "value": "同業中位數",
+  "label": "基準值：降一級邊界（上檔 -25%）",
+  "value": "業務加權",
   "source": "Recon!D23"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "說明：降一級邊界（上檔 -50%）",
+  "label": "說明：降一級邊界（上檔 -25%）",
   "value": "同業 EV ÷ 調整後 EBITDA（Comparable；DCF 不受影響）",
   "source": "Recon!E23"
  },
  {
   "page": "Uber",
   "fig": "表4",
-  "label": "反解值：降一級邊界（上檔 -50%）",
-  "value": 2.4780355274873,
+  "label": "反解值：降一級邊界（上檔 -25%）",
+  "value": 4.564933369639831,
   "source": "Recon!C23"
  },
  {
@@ -2103,28 +2187,28 @@
   "page": "Uber",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 63780.1435835739,
+  "value": 65483.1287794286,
   "source": "PL!G61"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 69379.8306649855,
+  "value": 72951.9321991751,
   "source": "PL!H61"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 74628.4162974729,
+  "value": 80168.2044301708,
   "source": "PL!I61"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 79343.193658257,
+  "value": 86866.0147638895,
   "source": "PL!J61"
  },
  {
@@ -2208,35 +2292,35 @@
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 6924.0,
+  "value": 7650.0,
   "source": "PL!F70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 8118.624873311,
+  "value": 8981.13477884189,
   "source": "PL!G70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 8969.65642710667,
+  "value": 10229.0087277722,
   "source": "PL!H70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 9774.05079618478,
+  "value": 11476.6455233275,
   "source": "PL!I70"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 10501.3972305417,
+  "value": 12678.7410257124,
   "source": "PL!J70"
  },
  {
@@ -2250,7 +2334,7 @@
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2024",
-  "value": 0.063645459093183,
+  "value": 0.0636454590931829,
   "source": "PL!D71"
  },
  {
@@ -2264,35 +2348,35 @@
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.119338635138531,
+  "value": 0.131851611613195,
   "source": "PL!F71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.127290790160621,
+  "value": 0.137151888528321,
   "source": "PL!G71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.129283342740032,
+  "value": 0.140215734106188,
   "source": "PL!H71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.1309695593328,
+  "value": 0.14315707336721,
   "source": "PL!I71"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.132354103059839,
+  "value": 0.145957438708044,
   "source": "PL!J71"
  },
  {
@@ -2313,35 +2397,35 @@
   "page": "Uber",
   "fig": "表5",
   "label": "EBITDA FY2026",
-  "value": 12469.9806049759,
+  "value": 11443.0,
   "source": "PL!F88"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EBITDA FY2027",
-  "value": 14215.2269042498,
+  "value": 13077.3095070739,
   "source": "PL!G88"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EBITDA FY2028",
-  "value": 15601.5200883117,
+  "value": 14792.3804942084,
   "source": "PL!H88"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EBITDA FY2029",
-  "value": 16907.6150812626,
+  "value": 16491.4177114542,
   "source": "PL!I88"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EBITDA FY2030",
-  "value": 18085.6365943847,
+  "value": 18112.4822205872,
   "source": "PL!J88"
  },
  {
@@ -2369,35 +2453,35 @@
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2026",
-  "value": 4365.78,
+  "value": 4924.8,
   "source": "PL!F81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 6105.84115244947,
+  "value": 6769.97377970826,
   "source": "PL!G81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 6761.13544887213,
+  "value": 7730.83672038457,
   "source": "PL!H81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 7380.51911306228,
+  "value": 8691.51705296216,
   "source": "PL!I81"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 7940.57586751712,
+  "value": 9617.13058979856,
   "source": "PL!J81"
  },
  {
@@ -2425,35 +2509,35 @@
   "page": "Uber",
   "fig": "表5",
   "label": "EPS（稀釋，美元） FY2026",
-  "value": 2.12217252197381,
+  "value": 2.39390790104325,
   "source": "PL!F84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS（稀釋，美元） FY2027",
-  "value": 2.97798843131596,
+  "value": 3.30190437204474,
   "source": "PL!G84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS（稀釋，美元） FY2028",
-  "value": 3.29759367244988,
+  "value": 3.77054393373173,
   "source": "PL!H84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS（稀釋，美元） FY2029",
-  "value": 3.59968430017026,
+  "value": 4.23909443237369,
   "source": "PL!I84"
  },
  {
   "page": "Uber",
   "fig": "表5",
   "label": "EPS（稀釋，美元） FY2030",
-  "value": 3.87283954512415,
+  "value": 4.6905418801119,
   "source": "PL!J84"
  },
  {
@@ -2467,28 +2551,28 @@
   "page": "Uber",
   "fig": "圖6",
   "label": "Mobility 子列｜人類司機與其他 FY2027",
-  "value": 32550.9219622598,
+  "value": 33142.7569070281,
   "source": "PL!G56"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Mobility 子列｜人類司機與其他 FY2028",
-  "value": 35154.1921278083,
+  "value": 36384.4422543161,
   "source": "PL!H56"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Mobility 子列｜人類司機與其他 FY2029",
-  "value": 37395.9458666872,
+  "value": 39278.050218597,
   "source": "PL!I56"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Mobility 子列｜人類司機與其他 FY2030",
-  "value": 39115.3974835234,
+  "value": 41621.5884809427,
   "source": "PL!J56"
  },
  {
@@ -2523,28 +2607,28 @@
   "page": "Uber",
   "fig": "圖6",
   "label": "Delivery FY2027",
-  "value": 24298.9769350875,
+  "value": 24949.8423887059,
   "source": "PL!G59"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Delivery FY2028",
-  "value": 26923.266444077,
+  "value": 28318.0711111812,
   "source": "PL!H59"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Delivery FY2029",
-  "value": 29507.9000227084,
+  "value": 31716.239644523,
   "source": "PL!I59"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Delivery FY2030",
-  "value": 31986.5636246159,
+  "value": 35046.4448071979,
   "source": "PL!J59"
  },
  {
@@ -2579,28 +2663,28 @@
   "page": "Uber",
   "fig": "圖6",
   "label": "Freight FY2027",
-  "value": 6894.53219044117,
+  "value": 7354.16766980391,
   "source": "PL!G60"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Freight FY2028",
-  "value": 7204.78613901102,
+  "value": 8148.41777814273,
   "source": "PL!H60"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Freight FY2029",
-  "value": 7492.97758457146,
+  "value": 8930.66588484443,
   "source": "PL!I60"
  },
  {
   "page": "Uber",
   "fig": "圖6",
   "label": "Freight FY2030",
-  "value": 7755.23180003146,
+  "value": 9680.84181917137,
   "source": "PL!J60"
  },
  {
@@ -2628,7 +2712,7 @@
   "page": "Uber",
   "fig": "表8",
   "label": "第四季 2026 調整後 EBITDA（模型 vs 指引中點） 模型",
-  "value": 3186.24,
+  "value": 3180.0,
   "source": "Recon!B4"
  },
  {
@@ -2642,14 +2726,14 @@
   "page": "Uber",
   "fig": "表8",
   "label": "第四季 2026 調整後 EBITDA（模型 vs 指引中點） 說明",
-  "value": "模型 FY2026 調整後 EBITDA 扣前三季推估值；前三季實際調整後 EBITDA 未找到，差額反映調整項比率假設",
+  "value": "模型 FY2026 調整後 EBITDA 扣前三季實績 8,263",
   "source": "Recon!E4"
  },
  {
   "page": "Uber",
   "fig": "表8",
   "label": "FY2026 營業利益（模型 B） 模型",
-  "value": 6924.0,
+  "value": 7650.0,
   "source": "Recon!B5"
  },
  {
@@ -2670,7 +2754,7 @@
   "page": "Uber",
   "fig": "表8",
   "label": "加權目標價 vs 賣方平均目標價 模型",
-  "value": 46.9477396489646,
+  "value": 64.2704908978122,
   "source": "Recon!B8"
  },
  {

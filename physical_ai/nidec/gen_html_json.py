@@ -111,7 +111,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：核心營收年增（情境 B：FY2027 ", iv("g27_B", "p0"), "、FY2028 ", iv("g28_B", "p0"), "）、FY2030 起毛利率（", iv("gmlt_B", "p1"),
+        ["承重變數：營收年增（情境 B：FY2027 上半年用實績、下半年對前年同期 ", iv("g27_B", "p1"), "，FY2028 核心 ", iv("g28_B", "p0"), "）、FY2030 起毛利率（", iv("gmlt_B", "p1"),
          "）、FY2027 營業費用率（", iv("opx_fy27", "p1"), "）、同業前瞻本益比中位數（", iv("pe_med", "n1"), " 倍）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
@@ -134,7 +134,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n0"), ("cmp", "n0"), ("tp", "n0"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數中有多家報價日早於十一月同業回落，未換算到同一估值日。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數為同一日收盤除以次一年度每股盈餘，多數分母是本專案模型值，不是賣方共識。"]},
     {"type": "table", "caption": "情境目標價（日圓）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
     {"type": "h3", "text": "DCF 折現率"},
@@ -149,7 +149,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_yask", "pe_nab", "pe_thk", "pe_smc", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_rrx", "pe_sch", "pe_denso", "pe_nsk", "pe_thk", "pe_smc", "pe_nab", "pe_fanuc", "pe_yask", "pe_med", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0"))]}]}
 

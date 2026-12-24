@@ -44,22 +44,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L5",
-   "kind": "value",
-   "symbol": "NOVT",
-   "anchor": 101.99,
-   "anchor_close": 101.989998
-  },
-  {
-   "sheet": "Comp",
    "cell": "D5",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "NOVT"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M5",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "NOVT"
@@ -74,22 +59,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L6",
-   "kind": "value",
-   "symbol": "6861.T",
-   "anchor": 14025,
-   "anchor_close": 14025.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D6",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6861.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M6",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6861.T"

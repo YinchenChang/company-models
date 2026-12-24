@@ -148,6 +148,18 @@
    "symbol": "6383.T",
    "anchor": 4129.0,
    "anchor_close": 4129.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E129",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6273.T",
+     "anchor_close": 55300.0,
+     "text": "55300"
+    }
+   ]
   }
  ]
 }

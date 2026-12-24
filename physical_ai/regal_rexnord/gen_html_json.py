@@ -28,13 +28,13 @@ def nourl(sh, coord, f=""):
 
 SEG = [("amc", "AMC"), ("ips", "IPS"), ("pes", "PES")]
 KEYS = ([f"c_{k}" for k, _ in SEG] + ["core", "hum", "rev", "chk1", "chk2", "gr", "cogs", "gp", "gm", "sga", "oth", "opex", "op", "opm", "fin", "pbt", "tax", "ni", "nim", "sh", "eps",
-        "nig", "am", "epsc", "da", "cx", "dwc", "fcff", "debt", "div", "fcfad", "mkt", "rp"])
-LABT = (["營收：AMC 自動化與運動控制（Kollmorgen 等；不含無框馬達增量）", "營收：IPS 工業動力傳動", "營收：PES 電力效率方案（含資料中心）"] +
+        "nig", "am", "epsc", "da", "cx", "dwc", "fcff", "debt", "div", "fcfad", "mkt", "rp", "epod", "amcx", "gmx"])
+LABT = (["營收：AMC 自動化與運動控制（含資料中心開關櫃與 E-Pod；不含無框馬達增量）", "營收：IPS 工業動力傳動", "營收：PES 電力效率方案（商用與住宅空調、泳池馬達等）"] +
         ["分部營收合計（不含無框馬達增量）", "無框力矩馬達增量（命題子列；列於 AMC）", "營收（合併）", "檢查：分部合計 − 核心營收", "檢查：核心＋無框增量＋已處分分部 − 合併營收",
          "營收年增率", "營業成本", "毛利", "毛利率", "營業費用（不含減損與處分損益）", "商譽減損與處分事業損失", "營業費用合計", "營業利益", "營業利益率", "業外：淨利息與其他",
          "稅前利益", "所得稅", "淨利", "淨利率", "稀釋股數（百萬股）", "EPS（GAAP 稀釋，US$）", "淨利年增率", "無形資產攤銷", "調整後 EPS（GAAP EPS ＋ 攤銷 ×(1 − 稅率) ÷ 股數；Comparable 用）",
          "折舊與攤銷", "資本支出", "營運資金增加", "FCFF（NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加）", "借款總額（年底）", "股利", "自由現金流扣股利（FCFF 扣稅後利息、股利；收支關卡用）",
-         "參考：無框力矩馬達市場（百萬美元，線 6）", "參考：2026 年市場基期"])
+         "參考：無框力矩馬達市場（百萬美元，線 6）", "參考：2026 年市場基期", "其中：資料中心 E-Pod（已含在 AMC）", "AMC 不含 E-Pod", "毛利率（不含 E-Pod 與 FY2026 關稅退款）"])
 LABS = dict(zip(KEYS, LABT))
 PR = {}
 for s, nm in (("A", "情境 A（樂觀）"), ("B", "情境 B（基準）"), ("C", "情境 C（保守）")):
@@ -57,7 +57,7 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（US$M）", dd="負債 D（借款＋租賃代理）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金（2026-09-30）＝現金 − 借款 − 租賃代理 − 非支配").items()}
+                                       nc="淨現金（2026-09-30）＝現金 − 借款 − 租賃代理 − 退休金 − 非支配").items()}
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）").items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
@@ -101,7 +101,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n2"), ""],
                   [il("px"), iv("px", "n2"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等 ", vv("rec"), "；收支關卡", vv("gj"), "（情境 B 自由現金流扣股利合計 ", vv("gate", "C", "n0"),
-                 " 百萬美元）。現價是模型下一年度調整後每股盈餘的 ", vv("pe1", "B", "x1"), "；只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 美元。Comparable 只用三家日本同業，可信度低。"]}
+                 " 百萬美元）。現價是模型下一年度調整後每股盈餘的 ", vv("pe1", "B", "x1"), "；只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 美元。Comparable 用日本自動化與歐美電氣設備共七家同業，假設現行折價會收斂，可能偏高。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "theme", "title": "三個官方分部營收（百萬美元）：九個月累計，去年同期（反推）與今年", "x": "@Q!A3:A5", "fmt": "n0", "fmt_r": "p1", "stack": False, "pad": 1.25,
@@ -111,7 +111,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：三分部營收年增（情境 B 下一年度：AMC ", iv("g27_amc_B", "p0"), "、IPS ", iv("g27_ips_B", "p1"), "、PES ", iv("g27_pes_B", "p0"), "）、毛利率路徑（每年 ", iv("dgm_B", "sp1"),
+        ["承重變數：三分部營收年增（情境 B 下一年度：AMC 不含 E-Pod ", iv("g27_amc_B", "p0"), "、IPS ", iv("g27_ips_B", "p1"), "、PES ", iv("g27_pes_B", "p0"), "；E-Pod ", iv("ep27_B", "n0"), " 百萬美元）、毛利率路徑（每年 ", iv("dgm_B", "sp1"),
          "）、同業前瞻本益比中位數（", iv("pe_med", "n1"), " 倍）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
@@ -133,7 +133,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n2"), ("cmp", "n2"), ("tp", "n2"), ("cons", "n2"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 美元；同業只有三家日本公司使用同一估值日報價，面窄，可信度低；其餘同業報價日未取得、未納入。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 美元；同業共七家，槓桿都低於本公司；純工業傳動同業的倍數未取得、未納入。"]},
     {"type": "table", "caption": "情境目標價（美元）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", "n2"]}},
     {"type": "h3", "text": "DCF 折現率"},
@@ -148,7 +148,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_yask", "pe_nab", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_yask", "pe_nab", "pe_etn", "pe_su", "pe_nvt", "pe_hubb", "pe_med", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n2"))]}]}
 
@@ -191,7 +191,7 @@ drivers = {"id": "drivers", "title": "驅動因子：三分部成長與無框馬
     {"type": "note", "parts": ["@PL!A1"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@In!B{inr(f + '_scn')}", f"@In!D{inr(f + '_scn')}|{fm}", f"@In!E{inr(f + '_scn')}|{fm}", f"@In!F{inr(f + '_scn')}|{fm}"]
-              for f, fm in ([(f"{g_}_{sg}", "p1") for sg in ("amc", "ips", "pes") for g_ in ("g27", "g28", "gm", "glt")] + [("shr", "p1"), ("mk30", "n0"), ("dgm", "sp2")])]
+              for f, fm in ([(f"{g_}_{sg}", "p1") for sg in ("amc", "ips", "pes") for g_ in ("g27", "g28", "gm", "glt")] + [("ep27", "n0"), ("ep28", "n0"), ("ep32", "n0"), ("shr", "p1"), ("mk30", "n0"), ("dgm", "sp2")])]
              + [[f"@In!B{inr('scn_w')}", f"@In!D{inr('scn_w')}|p0", f"@In!E{inr('scn_w')}|p0", f"@In!F{inr('scn_w')}|p0"]]},
     {"type": "table", "caption": "分部營收推導（情境 B；百萬美元）：三分部＋無框增量 → 合併營收；核對列應為零", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rowgen": {"sheet": "PL", "rows": f"{B['c_amc']}-{B['gr']}", "cols": ["A"] + STD, "fmts": [""] + ["n1"] * len(STD), "row_fmt": {str(B["gr"]): {c: "p1" for c in STD}}}},
@@ -200,6 +200,9 @@ drivers = {"id": "drivers", "title": "驅動因子：三分部成長與無框馬
     {"type": "h3", "text": "一、三分部營收成長（FY2026 第四季與 FY2027 起）"},
     prm([("q4g_amc", "p0"), ("q4g_ips", "p1"), ("q4g_pes", "p0"), ("g27_amc_B", "p0"), ("g27_ips_B", "p1"), ("g27_pes_B", "p0"), ("g28_amc_B", "p1"), ("g28_ips_B", "p1"), ("g28_pes_B", "p1"),
          ("gm_amc_B", "p0"), ("gm_ips_B", "p1"), ("gm_pes_B", "p0"), ("glt_amc_B", "p1"), ("glt_ips_B", "p1"), ("glt_pes_B", "p1")]),
+    {"type": "table", "caption": "資料中心 E-Pod 推導（情境 B；百萬美元）：AMC ＝ 不含 E-Pod ＋ E-Pod", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD[2:]],
+     "rows": [[f"@PL!A{B[k]}"] + [f"@PL!{c}{B[k]}|{f}" for c in STD[2:]] for k, f in (("amcx", "n1"), ("epod", "n1"), ("gmx", "p1"))]},
+    prm([("ep27_B", "n0"), ("ep28_B", "n0"), ("ep_k", "n2"), ("ep_gm", "p0"), ("ep_opx", "p0")]),
     {"type": "h3", "text": "二、無框力矩馬達（人形與協作）"},
     prm([("shr_B", "p1")]),
     {"type": "h3", "text": "三、損益結構與全公司（現金流、折現）"},
@@ -207,7 +210,7 @@ drivers = {"id": "drivers", "title": "驅動因子：三分部成長與無框馬
          ("am_f", "n0"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("lease_v", "n0"), ("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2")]),
     {"type": "table", "collapse": True, "summary": "展開：FY2025 與 FY2026 九個月實績、公司指引（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in (["a25_amc", "a25_ips", "a25_pes", "m9_amc", "m9_ips", "m9_pes", "m9_gp", "m9_opx", "imp26", "m9_ni", "g26_eps_lo", "g26_eps_hi", "g26_adj",
-                                                                  "fin_26", "dep_26", "am_26", "sh_26", "dps", "debt_v", "cash_v", "debt_25"])]}]}
+                                                                  "fin_26", "dep_26", "am_26", "sh_26", "dps", "debt_v", "cash_v", "debt_25", "ep26", "iepa26", "pens_v", "mi_v"])]}]}
 
 RE = wb["對帳"]
 recon = {"id": "recon", "title": "對帳：公司指引、共識、官方分部與線層級變數", "blocks": [
@@ -231,8 +234,8 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "Regal Rexnord", "ticker": "RRX", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "資料中心與自動化帶動的營收成長與償債，能否支撐高於現價的目標價；無框力矩馬達（人形機器人用）對結論有多重要",
-       "scenarios": [{"key": "A", "name": "情境 A（樂觀：資料中心與自動化延續高成長）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：需求回落、毛利率下滑）"}],
+       "question": "毛利率修復、償債與資料中心 E-Pod 訂單，能否支撐高於現價的目標價；無框力矩馬達（人形機器人用）對結論有多重要",
+       "scenarios": [{"key": "A", "name": "情境 A（樂觀：E-Pod 有後續大單、自動化延續高成長）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：E-Pod 只交完現有訂單、毛利率下滑）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}
 json.dump(cfg, open(os.path.join(HERE, "html.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

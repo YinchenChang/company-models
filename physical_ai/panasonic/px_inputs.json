@@ -2,7 +2,7 @@
  "folder": "physical_ai/panasonic",
  "own_symbol": "6752.T",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；12 月 25 日 v0.2 新增同業列 evw_abb",
  "items": [
   {
    "sheet": "In",
@@ -193,6 +193,26 @@
    "symbol": "000333.SZ",
    "anchor": 94.82,
    "anchor_close": 94.82
+  },
+  {
+   "sheet": "In",
+   "cell": "E212",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ABBN.SW",
+     "anchor_close": 65.339996,
+     "text": "65.339996"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H212",
+   "kind": "note",
+   "symbol": "ABBN.SW",
+   "anchor": 65.339996,
+   "anchor_close": 65.339996
   }
  ]
 }

@@ -101,7 +101,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n2"), ""],
                   [il("px"), iv("px", "n2"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。現金流折現腿以財報營業利益（已扣股票報酬）計、折現率 ", f"@DCF!B{DK['wacc']}|p1",
-                 "；同業倍數腿用叫車與外送同業三家的中位數。距級距邊界 ", vv("dist", "B", "n1"), " 個百分點，目標價達 ", vv("bnd"), " 美元即升或降一級。自駕對目標價的淨影響 ", vv("ai6", "B", "sp1"), "，評等不由自駕決定。"]}
+                 "；同業倍數腿用叫車（Lyft、Grab）與外送（DoorDash）同業，依 Uber 兩分部營業利益加權。距級距邊界 ", vv("dist", "B", "n1"), " 個百分點，目標價達 ", vv("bnd"), " 美元即升或降一級。自駕對目標價的淨影響 ", vv("ai6", "B", "sp1"), "，評等不由自駕決定。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
@@ -114,7 +114,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 美元（現金流折現 ", vv("dcf", "B", "n2"), "、同業倍數 ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 美元上檔 ", vv("up", "B", "sp1"),
          "，投資建議", vv("rec"), "；賣方平均目標價 ", iv("cons_tp", "n2"), " 美元（只作對照）。"],
-        ["分歧來源：現金流折現以財報營業利益扣股票報酬、折現率 ", f"@DCF!B{DK['wacc']}|p1", "；同業倍數用三家中位數 ", iv("evm_med", "n1"), " 倍，Uber 現行倍數是它的 ", vv("pe2", "B", "n2"), " 倍。"],
+        ["分歧來源：現金流折現以財報營業利益扣股票報酬、折現率 ", f"@DCF!B{DK['wacc']}|p1", "；同業倍數用三家業務加權 ", iv("evm_med", "n1"), " 倍，Uber 現行倍數是它的 ", vv("pe2", "B", "n2"), " 倍。"],
         ["盈利：FY2026 營業利益 ", f"@PL!F{B['op']}|n0", " 百萬美元（利益率 ", f"@PL!F{B['opm']}|p1", "），FY2025 實績 ", f"@PL!E{B['op']}|n0", "；情境 B FY2030 利益率 ", f"@PL!J{B['opm']}|p1", "。"],
         ["自駕雙向：情境 B FY2030 平台自駕營收占營收 ", vv("ai3", "B", "p1"), "，被分走的營收占叫車未計自駕營收 ", vv("ai4", "B", "p1"), "；對加權目標價淨影響 ", vv("ai6", "B", "sp1"), "。"],
         "@README!A6"]},
@@ -129,7 +129,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n2"), ("cmp", "n2"), ("tp", "n2"), ("cons", "n2"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 美元；同業倍數取美國叫車、美國外送與東南亞叫車三家的中位數（分子為同一日收盤市值扣淨現金、分母為各公司第四季指引年化）；收購標的與業務不可比的同業排除，理由見同業表。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 美元；同業倍數由美國叫車、美國外送與東南亞叫車三家依業務加權（分子為同一日收盤市值扣淨現金、分母為各公司第四季指引年化）；收購標的與業務不可比的同業排除，理由見同業表。"]},
     {"type": "table", "caption": "情境目標價（美元）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", "n2"]}},
     {"type": "table", "caption": "@Val!A" + str(VR["gate"]), "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3"],
@@ -142,14 +142,14 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目、淨現金橋與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("tv", "n0"), ("pvtv", "n0"), ("stub", "n0"), ("alt", "n2"))]
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("sh_v", "n1"), ("sh_dil", "n1"), ("cash_v", "n0"), ("sti_v", "n0"), ("debt_v", "n0"), ("lease_op", "n0"), ("lease_fin", "n0"),
-                                                     ("inv_v", "n0"), ("inv_k", "n2"), ("eqi_v", "n0"), ("eqi_k", "n2"), ("dh_pct", "p1"), ("mi_v", "n0"), ("rnci_v", "n0"))]
+                                                     ("inv_v", "n0"), ("inv_k", "n2"), ("eqi_v", "n0"), ("eqi_k", "n2"), ("dh_pct", "p1"), ("mi_v", "n0"), ("rnci_v", "n0"), ("vat_v", "n0"), ("dta_v", "n0"), ("dta_k", "n2"))]
              + [[f"@DCF!A{DK['nc']}", f"@DCF!B{DK['nc']}|n0", "", ""], [f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n0", "", ""]]},
     {"type": "table", "caption": "上檔三段歸因、倍數與實體 AI 比重", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("pb", "n2"), ("tvb", "p1"),
                                                              ("ncps", "n2"), ("invps", "n2"), ("ai1", "p2"), ("ai2", "p2"), ("ai3", "p2"), ("ai4", "p1"), ("ai5", "n3"), ("ai6", "sp1"),
                                                              ("smob", "p1"), ("sdel", "p1"), ("sfr", "p1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業 EV ÷ 調整後 EBITDA、納入與排除理由", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("lyft_px", "lyft_sh", "lyft_nc", "lyft_eb", "evm_lyft", "dash_px", "dash_sh", "dash_nc", "dash_eb", "evm_dash", "grab_ish", "grab_nc", "grab_eb", "evm_grab", "evm_med", "evm_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("lyft_px", "lyft_sh", "lyft_nc", "lyft_eb", "evm_lyft", "dash_px", "dash_sh", "dash_nc", "dash_eb", "evm_dash", "grab_ish", "grab_nc", "grab_eb", "evm_grab", "evm_med", "evm_mix", "cmp_w28", "evm_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n2"))]}]}
 

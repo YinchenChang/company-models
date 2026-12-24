@@ -46,7 +46,7 @@ debt_v,=199.578+1147.823,¥B,Verified,,,"公司 FY2027（本模型 FY2026）第 
 lease_v,=58.813+185.223,¥B,Verified,,,"公司 FY2027（本模型 FY2026）第 2 季決算短信英文版（2026-10-30；上半年分部營收與營業利益、通期預測、2026-09-30 財務狀態表、股數、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2026_2q/6752_2026_2q_news_release_e.pdf：流動 58,813、非流動 185,223（百萬日圓）",,租賃負債（流動＋非流動；2026-09-30）,WACC 的負債只算有息借款與融資租賃（第五批補充第 4 節）；本模型租賃全額列入,source
 inv_v,523.731,¥B,Verified,125.0,728.231,"公司 FY2027（本模型 FY2026）第 2 季決算短信英文版（2026-10-30；上半年分部營收與營業利益、通期預測、2026-09-30 財務狀態表、股數、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2026_2q/6752_2026_2q_news_release_e.pdf：523,731 百萬日圓（2026-03-31 為 567,487）",,權益法投資（帳面；2026-09-30）,組成未逐項查核（未找到持股明細）；收盤檔內沒有對應上市標的。帳面約為年化權益法損益（約 10）的 50 倍：低案 125＝年化 10 ÷ ke 約 8%（盈餘資本化，Derived）；高案＝帳面＋非流動其他金融資產 204.5（可能含 FVOCI 權益工具，組成未找到，基準不計）,source
 mi_v,161.336,¥B,Verified,,,"公司 FY2027（本模型 FY2026）第 2 季決算短信英文版（2026-10-30；上半年分部營收與營業利益、通期預測、2026-09-30 財務狀態表、股數、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2026_2q/6752_2026_2q_news_release_e.pdf：161,336 百萬日圓",,非支配股東權益（帳面；2026-09-30）,以帳面值扣除（第五批補充第 4 節）；財報未列可贖回非支配權益（夾層權益）,source
-stub_k,0.5,x,Derived,0.35,0.65,六個月 ÷ 十二個月；下期現金流季節性未建模,,Stub 期（2026-10 至 2027-03）自由現金流占 FY2026 FCFF 的比例,只用於整家 DCF（對照）,
+stub_k,0.5,x,Derived,0.35,0.65,六個月 ÷ 十二個月；下期現金流季節性未建模,,Stub 期（2026-10 至 2027-03）自由現金流占 FY2026 FCFF 的比例,用於整家 DCF 與淨現金推算,
 rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與本專案 Sony、Nabtesco、Fanuc 等日本模型同一取值，跨模型一致；逾期）,,無風險利率（日本 10 年期國債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
 crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與本專案日本個股同值）,,日本國家風險溢酬,,
@@ -54,9 +54,9 @@ kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt（未查核 Panasonic 公司債利率）,,
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC（整家 DCF 與車用電池 DCF）,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.02,檢驗結論對折現率的依賴,,WACC 調整（基準 0；Sens 用 −1pt／+2pt；另有 WACC＝9% 案）,,
-dps_tgt,40.0,¥,Verified,,,公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf：FY2025（2026年3月期）年度 40 日圓,,評價日到目標時點之每股股利（最近一次已發放的年度股利：FY2025 中間 20＋期末 20）,DCF 標準規格第 3a 節：用最近一次已發放年度股利；只用於整家 DCF（對照）,source
+dps_tgt,40.0,¥,Verified,,,公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf：FY2025（2026年3月期）年度 40 日圓,,評價日到目標時點之每股股利（最近一次已發放的年度股利：FY2025 中間 20＋期末 20）,DCF 標準規格第 3a 節：用最近一次已發放年度股利；用於整家 DCF 與淨現金推算,source
 t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 2027-11-20,,評價日到目標時點（年）,,
-hold_disc,0.1,%,Assumed,0.0,0.2,大型綜合企業常見折價 0–20%；基準 10%（第五批補充第 2 節：控股折價屬 Assumed，給區間）,,控股折價（套用於分部價值合計）,Panasonic 為控股公司架構（2022 起），事業公司全資持有,
+hold_disc,0.1,%,Assumed,0.0,0.3,沒有找到可引用的折價統計；基準 10% 為假設，區間 0–30%（12 月 25 日把高端由 20% 放寬，因為現價隱含的折價見 Val 頁）,,控股折價（套用於分部價值合計）,Panasonic 為控股公司架構（2022 起），事業公司全資持有,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Panasonic 各分部對同業的同期歷史倍數；第五批補充第 4 節統一口徑）,,相對倍數調整係數（套用於同業倍數）,第 10 節第 18 條：列為承重輸入,
 evx_q1_ind,"=QUARTILE({PEER_IND},1)",x,Derived,,,三情境用倍數區間的低、中、高（第五批補充第 2 節）,,FA 同業 EV/NOPAT 第一四分位（Industry 情境 C 用）,,
 evx_q3_ind,"=QUARTILE({PEER_IND},3)",x,Derived,,,同上,,FA 同業 EV/NOPAT 第三四分位（Industry 情境 A 用）,,
@@ -65,4 +65,8 @@ evx_q3_bat,"=QUARTILE({PEER_BAT},3)",x,Derived,,,同上,,電池同業 EV/NOPAT �
 prem_sl,0.02,pt,Assumed,0.0,0.03,FY2025 營業虧損 −37.3、FY2026 預測利益率 5.6%，盈餘波動高於集團；無加碼時零成長倍數＝1 ÷ WACC 約 14 倍，高於核對者判斷,,Smart Life 永續法折現率加碼（相對集團 WACC）,對照：三菱電機 EV/NOPAT 約 16 倍、美的 P/E 15.5 倍，但兩者利益率與成長高於 Smart Life,
 prem_hvac,0.01,pt,Assumed,0.0,0.02,FY2024–25 利益率 1.8%，FY2026 預測 4.0%,,HVAC & CC 永續法折現率加碼（相對集團 WACC）,,
 pe_self,=px/(guid_ni/sh_v*1000),x,Derived,,,"資料商 2026-10-15 頁面前瞻 P/E 19.17（價 3,963；stockanalysis.com Panasonic Holdings statistics（資料商；頁面報價日 2026-10-15，價 3,963；5 年 β 0.87；16 位分析師平均目標價 4,973.69）https://stockanalysis.com/quote/tyo/6752/statistics/）",,Panasonic 現行前瞻 P/E（現價 ÷ FY2026 公司預測淨利 ÷ 評價日股數）,只作對照，不進模型,source
-cons_tp,4973.69,¥,Interested-party,,,"stockanalysis.com Panasonic Holdings statistics（資料商；頁面報價日 2026-10-15，價 3,963；5 年 β 0.87；16 位分析師平均目標價 4,973.69）https://stockanalysis.com/quote/tyo/6752/statistics/：4,973.69、共識 Buy（16 位分析師）",,賣方平均目標價（16 位；資料商 2026-10-15 頁面）,只作對照，不進模型；第 2 季決算前，只作歷史對照,source
+cons_tp,4968.18,¥,Interested-party,,,MarketScreener Panasonic 共識頁（資料截至 2026-11-27；17 位分析師）https://www.marketscreener.com/quote/stock/PANASONIC-HOLDINGS-CORPOR-6492473/consensus/：平均目標價 4,968.18,,賣方平均目標價（17 位；11 月 27 日頁面，第 2 季決算後）,只作對照，不進模型；先前用的是決算前 4,973.69（16 位）,source
+f12_w,"=(DATE(2028,3,31)-tp_date)/365",x,Derived,,,個股模型原則第 26 條：目標價看 12 個月後，倍數應乘當時的未來 12 個月利益；3 月決算＝FY2027 尾段＋FY2028,,目標時點往後 12 個月中，落在 FY2027 的比例（其餘為 FY2028）,設 1＝修正前口徑（只用 FY2027）,
+roll_k,1.0,x,Derived,0.0,1.0,1＝加計評價日到目標時點的自由現金流、扣股利（整家 DCF 本來就有算）；0＝修正前口徑（停在 2026-09-30）,,分部加總的淨現金推到目標時點的比例,期間利息略過；實體 AI 部分自己的自由現金流已在它的 DCF 內，扣除以免重複,
+w_dcf,0.5,x,Assumed,0.0,1.0,個股模型原則第 4 節預設兩法各半；低＝只用分部加總，高＝只用整家 DCF,,整家 DCF 在目標價中的權重（其餘為分部加總）,修正前＝0（只用分部加總，而其中多數分部是永續法，等於只有一種方法）,
+w_peer,1.0,x,Assumed,0.0,1.0,有兩家以上真正同業的分部用市場倍數；Smart Life、HVAC & CC 保留永續法（美的集團約 14.5 倍可對照）,,Electric Works 與 Connect 採市場同業倍數的權重（其餘為永續法）,0＝修正前口徑,

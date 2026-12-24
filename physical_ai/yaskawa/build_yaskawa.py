@@ -1,8 +1,8 @@
-# 安川電機（Yaskawa Electric，6506.T）個股模型 v0.1.2 建置腳本（v0.1.1：現價換 2026-11-20 收盤）
+# 安川電機（Yaskawa Electric，6506.T）個股模型 v0.2 建置腳本（v0.1.1：現價換 2026-11-20 收盤）
 # 規格：docs/plan/個股模型原則_命題加營收分部.md、docs/plan/個股DCF標準規格.md（FCFF＋WACC，明確期到 FY2032）。
 # 實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics 協調檔（brief 第 2 條），相關規格條文不適用，見 README。
 # 會計年度：安川 2 月底年結；本模型沿用公司命名 FY2026＝2026-03～2027-02（＝2027年2月期）。單位：十億日圓（¥B），每股為日圓。
-# 用法：python3 build_yaskawa.py          → dist/20261222_安川電機個股模型_v0.1.2.xlsx（公式版）
+# 用法：python3 build_yaskawa.py          → dist/20261225_安川電機個股模型_v0.2.xlsx（公式版）
 #       之後以 LibreOffice 重算並核對（verify()：0 錯誤值、Python 鏡像與試算表目標價一致）。
 import hashlib, json, os, subprocess, sys, shutil, tempfile
 import openpyxl
@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.1.2"
-OUT = os.path.join(HERE, "dist", "20261222_安川電機個股模型_v0.1.2.xlsx")
+VER = "v0.2"
+OUT = os.path.join(HERE, "dist", "20261225_安川電機個股模型_v0.2.xlsx")
 BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -120,7 +120,7 @@ IN = [
     ("wc_r", "營運資金增加 ÷ 營收增量", "%", 0.15, 0.25, 0.35, "Assumed", "2026-08-31 營運資金＝營業債權 161.485＋存貨 218.108 − 營業債務 60.303＝319.290（Verified，2Q 決算短信），÷ FY2026 營收指引 600＝53%（Derived），高於本區間；基準取較低值，因存貨含系統切換備貨，營收增量不需等比例增加；FY2025 現金流量表營運資金三項合計 +1.59（流入）與營收 +4.4 不足以估比率", "原則第 23 條：期末存量比率 53% 為上限參考；基準 25% 未改（判斷題，可調）"),
     (SEC, "6. 折現率與永續"),
     ("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.0282, None, "Verified", S_RF, "逾期（2026-11-02，相差超過 2 交易日）；跨模型一致"),
-    ("beta_u", "無槓桿 β", "倍", 0.90, 1.10, 1.40, "Assumed", "自算產業 β 尚無「JP 工廠自動化」組（docs/plan/自算產業β_20261105.md）；未取得", "待自算：同業 6954、6506、6268、6324、6273、6861"),
+    ("beta_u", "無槓桿 β", "倍", 0.72, 1.02, 1.32, "Derived", "5 年 β（stockanalysis.com，讀取 2026-11-16；經 physical_ai/nabtesco、keyence 模型 In 頁）：安川 1.24 → Blume 調整 0.67β＋0.33＝1.161，以負債 125.3 ÷ 當時市值 1,130 十億日圓去槓桿＝1.074；日本 FA 同業 7 家（Fanuc 0.98、SMC 0.83、Keyence 1.02、Nabtesco 0.93、THK 0.76、哈默納科 0.96、Nidec 1.07）中位數 0.96 → Blume 0.973；兩者中位數 1.02", "低高 ±0.3（Assumed，日股模型同一做法）；v0.1.2 用 1.10（Assumed，沒有用公司自己的 β）；未修正同業的現金占比，修正後會較高"),
     ("erp", "股權風險溢酬 ERP", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節預設 5%（4–6%）", ""),
     ("crp", "國家風險溢酬 CRP", "%", None, 0.0091, None, "Analogy", S_CRP, ""),
     ("kd_sp", "債務利差（稅前 kd＝rf＋利差）", "%", 0.003, 0.005, 0.010, "Assumed", "公司債有效利率未取得", ""),
@@ -128,26 +128,26 @@ IN = [
     ("g_cap", "永續成長率上限", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 規格：g＝MIN(3%, rf)", ""),
     ("ronic_sp", "RONIC − WACC", "%", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）", ""),
     (SEC, "7. 同業倍數（分部加總，EV ÷ NTM EBIT）與權重"),
-    ("mult_mc", "運動控制 EV/EBIT", "倍", 12, 15, 18, "Assumed", "同日同業倍數未取得（Fanuc、Nabtesco、哈默納科、Keyence、SMC 同日報價與共識未能讀取）", "原則第 18 條：相對倍數調整 1.00（未調整：缺同日同業倍數）"),
-    ("mult_rob", "機器人 EV/EBIT", "倍", 10, 13, 16, "Assumed", "同上", ""),
-    ("mult_se", "系統工程 EV/EBIT", "倍", 8, 10, 12, "Assumed", "同上", ""),
-    ("mult_oth", "其他 EV/EBIT", "倍", 6, 8, 10, "Assumed", "同上", ""),
+    ("mult_mc", "運動控制 EV/EBIT", "倍", 12, "=MEDIAN(Comp!F42:F45)", 18, "Derived", "＝Comp 頁同業表中位數：Fanuc、SMC、Keyence、THK（伺服、CNC、FA 零組件）；EV ÷ 本會計年度營業利益（公司指引，Keyence 為本庫模型估計）", "v0.1.2 為假設 15 倍；低案約等於 THK，高案約等於 Keyence；相對倍數調整 1.00（未調整：缺 10 年歷史）"),
+    ("mult_rob", "機器人 EV/EBIT", "倍", 10, "=MEDIAN(Comp!F42,Comp!F45,Comp!F46)", 16, "Derived", "＝Comp 頁同業表中位數：Fanuc、Nabtesco、THK（機器人整機、減速機、線性傳動）；口徑同上", "v0.1.2 為假設 13 倍；哈默納科 6324 本益比約 80 倍（人形題材）為離群值，不納入"),
+    ("mult_se", "系統工程 EV/EBIT", "倍", 8, 10, 12, "Assumed", "無直接上市同業；占分部加總約 5%", ""),
+    ("mult_oth", "其他 EV/EBIT", "倍", 6, 8, 10, "Assumed", "同上；占分部加總約 1%", ""),
     ("w_dcf", "DCF 權重", "%", 0.3, 0.5, 0.7, "Assumed", "原則第 4 節預設 DCF 50%＋分部加總 50%", ""),
     (SEC, "8. 命題驅動：運動控制、機器人（情境專屬列）"),
     ("mc_g27_A", "情境 A：運動控制 FY2027 營收年增", "%", None, 0.15, None, "Assumed", "Q2 FY2026 受注 911 億（+56%）年化 3,644 億 vs FY2026 營收 2,903 億", "受注÷營收 1.31（Derived）"),
     ("mc_g27_B", "情境 B：運動控制 FY2027 營收年增", "%", 0.06, 0.10, 0.14, "Assumed", "同上；半導體、資料中心驅動器帶動", ""),
     ("mc_g27_C", "情境 C：運動控制 FY2027 營收年增", "%", None, 0.03, None, "Assumed", "訂單於 FY2027 上半見頂", ""),
     ("mc_g28_A", "情境 A：運動控制 FY2028 營收年增", "%", None, 0.10, None, "Assumed", "", ""),
-    ("mc_g28_B", "情境 B：運動控制 FY2028 營收年增", "%", 0.03, 0.06, 0.09, "Assumed", "", ""),
+    ("mc_g28_B", "情境 B：運動控制 FY2028 營收年增", "%", 0.03, 0.06, 0.09, "Assumed", "FY2026 受注約 3,372 億（H1 1,732＋H2 假設為 Q2 的 90% × 2）；1.10 × 1.06 ＝ 1.166 倍，FY2028 營收約等於 FY2026 受注（受注停在高檔、不再成長）", ""),
     ("mc_g28_C", "情境 C：運動控制 FY2028 營收年增", "%", None, -0.06, None, "Assumed", "循環下行（FY2023 型）", ""),
     ("mc_m_A", "情境 A：運動控制 營業利益率（FY2028 起）", "%", None, 0.17, None, "Assumed", "H2 FY2026 指引隱含 15.3%（Derived）", ""),
     ("mc_m_B", "情境 B：運動控制 營業利益率（FY2028 起）", "%", 0.13, 0.15, 0.17, "Assumed", "＝H2 FY2026 指引隱含水準", ""),
     ("mc_m_C", "情境 C：運動控制 營業利益率（FY2028 起）", "%", None, 0.115, None, "Assumed", "FY2024 9.6%、FY2025 10.3%", ""),
-    ("rob_g27_A", "情境 A：機器人 FY2027 營收年增", "%", None, 0.12, None, "Assumed", "Q2 FY2026 受注 776 億（+33%）年化 3,104 億 vs FY2026 營收 2,510 億", "受注÷營收 1.26（Derived）"),
-    ("rob_g27_B", "情境 B：機器人 FY2027 營收年增", "%", 0.04, 0.08, 0.12, "Assumed", "同上；半導體機器人約占受注 15%（" + S_QA1Q + "）", ""),
+    ("rob_g27_A", "情境 A：機器人 FY2027 營收年增", "%", None, 0.18, None, "Assumed", "Q2 FY2026 受注 776 億（+33%）年化 3,104 億 vs FY2026 營收 2,510 億；情境 A 假設 FY2028 營收達 FY2026 受注（約 2,948 億）的 1.09 倍，與運動控制情境 A 同一比例", "v0.1.2 為 12%"),
+    ("rob_g27_B", "情境 B：機器人 FY2027 營收年增", "%", 0.08, 0.13, 0.18, "Assumed", "FY2026 受注約 2,948 億（H1 1,473＋H2 假設為 Q2 的 95% × 2）；情境 B 假設受注停在這個水準、FY2028 營收追上（1.13 × 1.04 ＝ 1.175 倍），與運動控制情境 B 同一規則；半導體機器人約占受注 15%（" + S_QA1Q + "）", "v0.1.2 為 8%：等於假設機器人受注再掉約 4%，且只比公司下半年指引年化高 2%"),
     ("rob_g27_C", "情境 C：機器人 FY2027 營收年增", "%", None, 0.02, None, "Assumed", "", ""),
     ("rob_g28_A", "情境 A：機器人 FY2028 營收年增", "%", None, 0.08, None, "Assumed", "", ""),
-    ("rob_g28_B", "情境 B：機器人 FY2028 營收年增", "%", 0.02, 0.05, 0.08, "Assumed", "", ""),
+    ("rob_g28_B", "情境 B：機器人 FY2028 營收年增", "%", 0.01, 0.04, 0.07, "Assumed", "見 rob_g27_B：兩年合計追上 FY2026 受注水準", "v0.1.2 為 5%"),
     ("rob_g28_C", "情境 C：機器人 FY2028 營收年增", "%", None, -0.05, None, "Assumed", "", ""),
     ("rob_m_A", "情境 A：機器人 營業利益率（FY2028 起）", "%", None, 0.12, None, "Assumed", "回到 FY2022–23 高點附近（高點值未取得，假設）", ""),
     ("rob_m_B", "情境 B：機器人 營業利益率（FY2028 起）", "%", 0.08, 0.095, 0.11, "Assumed", "FY2024 10.0%、FY2025 8.3%、H2 FY2026 指引隱含 8.9%（Derived）", "命題承重變數；證偽測試見 Thesis 頁"),
@@ -155,6 +155,8 @@ IN = [
     ("scn_wA", "情境權重 A", "%", None, 0.25, None, "Assumed", "預設 25／50／25", ""),
     ("scn_wB", "情境權重 B", "%", None, 0.50, None, "Assumed", "", ""),
     ("scn_wC", "情境權重 C", "%", None, 0.25, None, "Assumed", "", ""),
+    (SEC, "9. 目標時點的未來 12 個月（v0.2 新增，放最後以免既有列位移）"),
+    ("ntm_w27", "未來 12 個月 EBIT 中 FY2027 的權重（其餘 FY2028）", "倍", None, "=MAX(0,MIN(1,(DATE(2028,2,29)-tp_date)/365))", 1.0, "Derived", "＝（FY2027 年結日 2028-02-29 − 目標時點）÷ 365；v0.1.2 固定 0.25", "高案 1.0＝只用 FY2027 EBIT：同業倍數的分母是「本會計年度指引」，嚴格對應到目標時點就是 FY2027"),
 ]
 # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -165,6 +167,24 @@ YEARS = list(range(2024, 2033))  # FY2024..FY2032
 YC = {y: CL(3 + i) for i, y in enumerate(YEARS)}  # C..K
 
 # ---------------------------------------------------------------- Python 鏡像（與試算表同式；Sens／反解用）
+# 同業 EV ÷ 本會計年度營業利益（Comp 頁同業表；收盤由每週換價更新，其餘取自各同業模型的公司揭露數字）
+# (名稱, 代號, 2026-11-20 收盤, 股數（百萬）, 淨現金與投資（十億日圓，帳面，已扣負債、租賃、非支配股東）, 本會計年度營業利益（十億日圓）, 說明)
+PEER_EV = [
+    ("Fanuc（CNC、機器人）", "6954.T", 5047, 924.913533, 787.085 + 242.860 - 7.611 - 18.676, 240.7, "FY2026（2027-03）公司指引 2026-10-26；淨現金＝現金 787.085＋投資有価証券 242.860（帳面，含持分法）− 租賃 7.611 − 非支配 18.676；出處 physical_ai/fanuc Hist"),
+    ("SMC（氣動元件）", "6273.T", 55300, 62.335133, 689.169 + 46.678 + 76.636, 294.0, "FY2026（2027-03）公司指引 2026-11-13；出處 physical_ai/smc In"),
+    ("Keyence（感測、FA 零組件）", "6861.T", 14025, 1212.624645, 698.507 + 803.618 + 1691.841, 841.5, "公司不給指引：營業利益為本庫 Keyence 模型 FY2026 估計（上半實績 408.3）；出處 physical_ai/keyence In／PL"),
+    ("THK（線性傳動）", "6481.T", 4249, 112.072459, 120.845 + 24.896 - 149.828 - 9.505, 52.0, "FY2026（2026-12）公司指引 2026-11-13（持續營業）；出處 physical_ai/thk In"),
+    ("Nabtesco（減速機）", "6268.T", 3105, 113.907569, 85.115 - 6.422 + 33.971 + 26.258 - 43.323 - 13.418 - 12.049, 32.6, "FY2026（2026-12）公司指引 2026-11-13；現金扣 10 月買回 6.422；出處 physical_ai/nabtesco In"),
+]
+PEER_ROW0 = 42      # Comp 頁同業表第一列（In 頁 mult_mc、mult_rob 引用 F42:F46）
+
+
+def peer_mults(closes=None):
+    import statistics
+    m = {t: ((closes or {}).get(t, p) * sh / 1000 - nc) / e for _, t, p, sh, nc, e, _n in PEER_EV}
+    return statistics.median([m[t] for t in ("6954.T", "6273.T", "6861.T", "6481.T")]), statistics.median([m[t] for t in ("6954.T", "6481.T", "6268.T")])
+
+
 H = {k: dict(zip(["fy24", "fy25", "h1_25", "q1_26", "h1_26"], v)) for k, _, *v in HIST}
 
 
@@ -191,6 +211,10 @@ def base_inputs():
         _now = {r["symbol"]: float(r["close"]) for r in _csv.DictReader(open(_pxf, encoding="utf-8"))}
         if _own in _now:
             P["px"] = _now[_own]
+        P["mult_mc"], P["mult_rob"] = peer_mults(_now)
+    else:
+        P["mult_mc"], P["mult_rob"] = peer_mults()
+    P["ntm_w27"] = max(0, min(1, (_dt.date(2028, 2, 29) - _tp_date()).days / 365))
     return P
 
 
@@ -215,7 +239,8 @@ def model(P, s):
     r["oth_op"][i] = H["oth_op"]["h1_26"] + o_h2 * P["oth_m"]
     r["corp"][i] = P["gd_op"] - r["mc_op"][i] - r["rob_op"][i] - r["se_op"][i] - r["oth_op"][i]
     r["da"][i], r["cx"][i] = P["da_26"], P["cx_26"]
-    m26 = {"mc": P["mc_fy26_op"] / P["mc_fy26_rev"], "rob": P["rob_fy26_op"] / P["rob_fy26_rev"]}
+    # FY2027 利益率由「公司 FY2026 下半年指引隱含值」走到穩態（v0.2；原用 FY2026 全年平均，會把上半年一次性費用帶進 FY2027）
+    m26 = {g: (P[g + "_fy26_op"] - H[g + "_op"]["h1_26"]) / (P[g + "_fy26_rev"] - H[g + "_rev"]["h1_26"]) for g in ("mc", "rob")}
     for i in range(3, n):
         for seg in ("mc", "rob"):
             g27, g28, mss = P[f"{seg}_g27_{s}"], P[f"{seg}_g28_{s}"], P[f"{seg}_m_{s}"]
@@ -268,6 +293,15 @@ def rates(P):
     return dict(E=E, D=D, bl=bl, ke=ke, kd=kd, wacc=w, g=g, ronic=ron)
 
 
+def _tp_date():
+    import csv as _csv, datetime as _dt
+    d = _dt.date(2026, 11, 20)
+    f = os.environ.get("WEEKLY_PX_FILE")
+    if f:
+        d = next((_dt.date.fromisoformat(r["date"]) for r in _csv.DictReader(open(f, encoding="utf-8")) if r["symbol"] == "6506.T"), d)
+    return d.replace(year=d.year + 1)
+
+
 def _t_tgt():
     """(目標時點 − 評價日) ÷ 365；股價基準日跟著每週換價，目標時點＝基準日後 12 個月。"""
     import csv as _csv, datetime as _dt
@@ -302,7 +336,7 @@ def valuation(P, tv_alt=False):
         dps_tgt = 36 + 0.5 * m["dps"][3]
         v12 = ps * (1 + R["ke"]) ** t_tgt - dps_tgt
         # 分部加總
-        ntm = {k: 0.25 * m[k][3] + 0.75 * m[k][4] for k in ("mc_op", "rob_op", "se_op", "oth_op", "corp")}
+        ntm = {k: P["ntm_w27"] * m[k][3] + (1 - P["ntm_w27"]) * m[k][4] for k in ("mc_op", "rob_op", "se_op", "oth_op", "corp")}
         segev = ntm["mc_op"] * P["mult_mc"] + ntm["rob_op"] * P["mult_rob"] + ntm["se_op"] * P["mult_se"] + ntm["oth_op"] * P["mult_oth"]
         wm = segev / (ntm["mc_op"] + ntm["rob_op"] + ntm["se_op"] + ntm["oth_op"])
         evc = segev + ntm["corp"] * wm
@@ -507,6 +541,17 @@ def build():
     th["C23"].number_format = "0.0%"
     th["B24"].number_format = "0.0%"
     th["B25"].number_format = "0.0%"
+    hdr(th, 29, ["受注對營收的檢查（¥B）", "FY2026 受注（H1 實績＋H2 假設）", "FY2026 營收（指引）", "FY2028 營收（情境 B）", "FY2028 營收 ÷ FY2026 受注", "說明"])
+    for j, (lab, rr0, f_, k_) in enumerate((("運動控制", 6, 0.90, "mc"), ("機器人", 7, 0.95, "rob"))):
+        r3 = 30 + j
+        th.cell(r3, 1, lab)
+        th.cell(r3, 2, f"=(J{rr0}+K{rr0}+2*K{rr0}*{f_})/10")
+        th.cell(r3, 3, f"={k_}_fy26_rev")
+        th.cell(r3, 4, f"=C{r3}*(1+{k_}_g27_B)*(1+{k_}_g28_B)")
+        th.cell(r3, 5, f"=D{r3}/B{r3}").number_format = "0.00"
+        th.cell(r3, 6, f"H2 受注假設為 Q2 的 {f_:.0%} × 2 [Assumed]；比率約 1 ＝ 受注停在 FY2026 水準、營收兩年追上")
+        for c in (2, 3, 4):
+            th.cell(r3, c).number_format = "#,##0.0"
     th.cell(27, 1, "人形機器人、AI 機器人（MOTOMAN NEXT）：Dash 35 列為成長方向，但無營收揭露，本版不另建子列（併入機器人分部成長率）。")
     th.column_dimensions["A"].width = 46
 
@@ -572,7 +617,7 @@ def build():
                 for seg in ("mc", "rob"):
                     if y == 2027:
                         g = f"{seg}_g27_{s}"
-                        m = f"({seg}_fy26_op/{seg}_fy26_rev+{seg}_m_{s})/2"
+                        m = f"(Thesis!$I${17 if seg == 'rob' else 19}+{seg}_m_{s})/2"
                     elif y == 2028:
                         g = f"{seg}_g28_{s}"
                         m = f"{seg}_m_{s}"
@@ -708,8 +753,8 @@ def build():
 
     # ---------------- Comp（分部加總）
     cp = wb["Comp"]
-    cp["A1"] = ("Comp：分部加總（EV ÷ NTM EBIT）。NTM＝目標時點（2027-11）往後 12 個月 ≈ 0.25 × FY2027＋0.75 × FY2028。"
-                "倍數為 [Assumed]：同日同業倍數未取得；相對倍數調整 1.00（未調整：缺同日同業倍數）。全社費用以分部加權倍數資本化。")
+    cp["A1"] = ("Comp：分部加總（EV ÷ NTM EBIT）。NTM＝目標時點往後 12 個月，FY2027 權重 ntm_w27、其餘 FY2028。"
+                "運動控制、機器人倍數＝本頁下方同業表中位數；系統工程、其他為假設值；相對倍數調整 1.00（未調整：缺 10 年歷史）。全社費用以分部加權倍數資本化。")
     CR = {}
     r0 = 3
     for s in "ABC":
@@ -720,13 +765,13 @@ def build():
         for j, (lab, k, mk) in enumerate(segs):
             rr_ = r0 + 2 + j
             cp.cell(rr_, 1, lab)
-            cp.cell(rr_, 2, f"=0.25*PL!F{P_[k]}+0.75*PL!G{P_[k]}").number_format = "#,##0.0"
+            cp.cell(rr_, 2, f"=ntm_w27*PL!F{P_[k]}+(1-ntm_w27)*PL!G{P_[k]}").number_format = "#,##0.0"
             cp.cell(rr_, 3, f"={mk}").number_format = "0.0"
             cp.cell(rr_, 4, f"=B{rr_}*C{rr_}").number_format = "#,##0.0"
         a, b = r0 + 2, r0 + 5
         rr_ = r0 + 6
         cp.cell(rr_, 1, "全社費用（分部加權倍數）")
-        cp.cell(rr_, 2, f"=0.25*PL!F{P_['corp']}+0.75*PL!G{P_['corp']}").number_format = "#,##0.0"
+        cp.cell(rr_, 2, f"=ntm_w27*PL!F{P_['corp']}+(1-ntm_w27)*PL!G{P_['corp']}").number_format = "#,##0.0"
         cp.cell(rr_, 3, f"=SUM(D{a}:D{b})/SUM(B{a}:B{b})").number_format = "0.0"
         cp.cell(rr_, 4, f"=B{rr_}*C{rr_}").number_format = "#,##0.0"
         cp.cell(rr_ + 1, 1, "企業價值（分部加總）")
@@ -739,6 +784,24 @@ def build():
         cp.cell(rr_ + 4, 4, f"=(D{rr_ + 1}+D{rr_ + 2})/sh_d*1000").number_format = "#,##0"
         CR[s] = rr_ + 4
         r0 = rr_ + 6
+    assert r0 <= PEER_ROW0 - 3, r0
+    cp.cell(PEER_ROW0 - 2, 1, "同業 EV ÷ 本會計年度營業利益（每週換價；淨現金與投資採帳面值）").font = BOLD
+    hdr(cp, PEER_ROW0 - 1, ["同業", "代號", "收盤（円）", "股數（百萬）", "本會計年度營業利益（¥B）", "EV ÷ 營業利益", "淨現金與投資（¥B）", "標記", "說明"])
+    for j, (nm, tk, p_, sh_, nc_, e_, note_) in enumerate(PEER_EV):
+        rr_ = PEER_ROW0 + j
+        cp.cell(rr_, 1, nm)
+        cp.cell(rr_, 2, tk)
+        cp.cell(rr_, 3, p_).font = BLUE
+        cp.cell(rr_, 4, sh_).font = BLUE
+        cp.cell(rr_, 5, e_).font = BLUE
+        cp.cell(rr_, 6, f"=(C{rr_}*D{rr_}/1000-G{rr_})/E{rr_}").number_format = "0.0"
+        cp.cell(rr_, 7, round(nc_, 3)).font = BLUE
+        cp.cell(rr_, 8, "Derived")
+        cp.cell(rr_, 9, note_)
+    cp.cell(PEER_ROW0 + 5, 1, "五家中位數（只作對照；運動控制與機器人都改用它的結果見 Sens）")
+    cp.cell(PEER_ROW0 + 5, 6, f"=MEDIAN(F{PEER_ROW0}:F{PEER_ROW0 + 4})").number_format = "0.0"
+    cp.cell(PEER_ROW0 + 6, 1, "安川現行（現價口徑，FY2026 公司指引營業利益；只作對照）")
+    cp.cell(PEER_ROW0 + 6, 6, "=(px*sh_b/1000-(cash_v-debt_v-lease_v-nci_v+inv_v+inv_f))/gd_op").number_format = "0.0"
     cp.column_dimensions["A"].width = 34
 
     # ---------------- Val
@@ -757,10 +820,10 @@ def build():
     va.cell(5, 5, "=SUMPRODUCT(B4:D4,B5:D5)").number_format = "#,##0"
     va.cell(6, 5, "=SUMPRODUCT(B4:D4,B6:D6)").number_format = "#,##0"
     va.cell(5, 6, "DCF 目標價（情境加權）")
-    va.cell(6, 6, "分部加總目標價（情境加權；倍數 Assumed，未做相對倍數調整）")
+    va.cell(6, 6, "分部加總目標價（情境加權；同業中位數，未做相對倍數調整）")
     rows_v = [
         ("DCF 目標價（情境加權）", "=E5", "#,##0"),
-        ("分部加總目標價（情境加權）", "=E6", "#,##0"),
+        ("Comparable 目標價（分部加總，情境加權）", "=E6", "#,##0"),
         ("DCF 權重", "=w_dcf", "0%"),
         ("加權目標價（円）", "=w_dcf*E5+(1-w_dcf)*E6", "#,##0"),
         ("現價（円）", "=px", "#,##0"),
@@ -787,7 +850,7 @@ def build():
         if fmt:
             cc.number_format = fmt
         VR[lab] = rr_
-    va.cell(VR["上檔空間三段歸因：相對倍數調整貢獻（百分點）"], 3, "1.00（未調整：缺同日同業倍數）")
+    va.cell(VR["上檔空間三段歸因：相對倍數調整貢獻（百分點）"], 3, "1.00（未調整：缺 10 年歷史）")
     rr_ = 7 + len(rows_v) + 1
     va.cell(rr_, 1, "收支關卡（FY2026–FY2030 FCFF − 股利合計，¥B）")
     for j, s in enumerate("ABC"):
@@ -803,7 +866,7 @@ def build():
     va.cell(rr_, 4, '=IF(AND(B10>=B' + str(rr_) + ',B10<=C' + str(rr_) + '),"基準在區間內","基準在區間外")')
     rr_ += 1
     va.cell(rr_, 1, "投資建議句（條件式）")
-    va.cell(rr_, 2, '="在機器人利益率依情境 B 回到 "&TEXT(rob_m_B,"0.0%")&"、運動控制 "&TEXT(mc_m_B,"0.0%")&"、分部倍數為假設值的條件下，加權目標價 "&TEXT(B10,"#,##0")&" 円，上檔空間 "&TEXT(B12,"0.0%")&"，投資建議："&B17')
+    va.cell(rr_, 2, '="在機器人利益率依情境 B 回到 "&TEXT(rob_m_B,"0.0%")&"、運動控制 "&TEXT(mc_m_B,"0.0%")&"、分部倍數取同業中位數的條件下，加權目標價 "&TEXT(B10,"#,##0")&" 円，上檔空間 "&TEXT(B12,"0.0%")&"，投資建議："&B17')
     va.column_dimensions["A"].width = 58
 
     # ---------------- Sens（Python 整本重算快照）
@@ -819,7 +882,7 @@ def build():
         if row[0] == SEC:
             continue
         k, item, unit, lo, base, hi = row[:6]
-        if (lo is not None or hi is not None) and not isinstance(base, str):
+        if (lo is not None or hi is not None) and (not isinstance(base, str) or k in ("mult_mc", "mult_rob", "ntm_w27")):
             cases.append((item, f"低 {lo}／高 {hi}", k, lo, hi))
     rr_ = 5
     se.cell(rr_, 1, "基準")
@@ -869,6 +932,27 @@ def build():
         se.cell(rr_, 6, Vx["tp"] / V0["tp"] - 1).number_format = "0.0%"
         se.cell(rr_, 8, round(Vx["dcf"], 4)).number_format = "#,##0"
         se.cell(rr_, 10, tier(Vx["up"]))
+        rr_ += 1
+    import statistics as _st
+    _cl = None
+    if os.environ.get("WEEKLY_PX_FILE"):
+        import csv as _csv2
+        _cl = {r["symbol"]: float(r["close"]) for r in _csv2.DictReader(open(os.environ["WEEKLY_PX_FILE"], encoding="utf-8"))}
+    _all5 = _st.median([((_cl or {}).get(t, p) * sh / 1000 - nc) / e for _, t, p, sh, nc, e, _n in PEER_EV])
+    for lab, key, ch in (("WACC 加 2 個百分點", "wacc_adj", {"wacc_adj": 0.02}),
+                         ("無槓桿 β 用前版假設 1.10", "beta_u", {"beta_u": 1.10}),
+                         ("兩個分部都用五家同業中位數（不分組）", "mult_all", {"mult_mc": _all5, "mult_rob": _all5}),
+                         ("機器人年增用前版假設（樂觀 12%、基準 8%／5%）", "rob_g27", {"rob_g27_A": 0.12, "rob_g27_B": 0.08, "rob_g28_B": 0.05})):
+        P = dict(P0)
+        P.update(ch)
+        Vx = valuation(P)
+        se.cell(rr_, 1, lab)
+        se.cell(rr_, 3, key)
+        hi_ = int(key in ("wacc_adj", "beta_u"))      # 輸入往上調的案例放高案欄
+        se.cell(rr_, 4 + hi_, round(Vx["tp"], 4)).number_format = "#,##0"
+        se.cell(rr_, 6 + hi_, Vx["tp"] / V0["tp"] - 1).number_format = "0.0%"
+        se.cell(rr_, 8 + hi_, round(Vx["dcf"], 4)).number_format = "#,##0"
+        se.cell(rr_, 10 + hi_, tier(Vx["up"]))
         rr_ += 1
     P = dict(P0)
     P["px"] = P0["px_alt"]
@@ -981,14 +1065,14 @@ def build():
     # ---------------- README 頁
     rd = RD
     rd["A1"] = f"安川電機（6506.T）個股模型 {VER}｜build_id {bid}"
-    rd["A2"] = '="資料截止日 2026-10-09（2Q 決算短信）｜成品日 2026-12-22｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    rd["A2"] = '="資料截止日 2026-10-09（2Q 決算短信）｜成品日 2026-12-25｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     rd["A3"] = ("命題：訂單創新高（Q2 FY2026 受注 1,854 億日圓 +38%，運動控制 +56%、機器人 +33%），但機器人利益率由 FY2024 10.0% 降到 H1 FY2026 5.0%。"
                 "本模型把「機器人利益率能否回到 9–10%」當成承重變數與證偽測試（線 2a）。")
     rd["A4"] = f'="加權目標價 "&TEXT(Val!B{VR["加權目標價（円）"]},"#,##0")&" 円（DCF "&TEXT(Val!E5,"#,##0")&"、分部加總 "&TEXT(Val!E6,"#,##0")&"）｜現價 "&TEXT(px,"#,##0")&"｜上檔空間 "&TEXT(Val!B{VR["上檔空間"]},"0.0%")&"｜投資建議："&Val!B{VR["投資建議"]}'
     rd["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{VR["距最近級距邊界（百分點）"]},"0.0")&" 個百分點｜收支關卡（情境 B）"&TEXT(Val!B{VR["入不敷出判定用（情境 B，FY2026–FY2030 FCFF − 股利合計，¥B）"]},"#,##0.0")&" ¥B："&Val!B{VR["入不敷出判定"]}'
     rd["A6"] = f'="WACC "&TEXT(wacc,"0.00%")&"｜ke "&TEXT(ke,"0.00%")&"｜g "&TEXT(g_tv,"0.00%")&"｜終值占 EV（情境 B）"&TEXT(DCF!B{DR["B"]["tvsh"]},"0.0%")'
     rd["A7"] = "分部：運動控制、機器人、系統工程、其他（官方應報導部門，IFRS 外部營收）。檢查列：Hist!chk_rev、PL「檢查：分部合計 − 合併營收」。"
-    rd["A8"] = "限制：同日同業倍數、β 自算、匯率敏感度、FY2025 Q3／Q4 分部季資料未取得（詳 README.md）。"
+    rd["A8"] = "限制：匯率敏感度、FY2025 Q3／Q4 分部季資料未取得；β 取自資料商、未自算（詳 README.md）。"
     rd["A9"] = "不適用：Siliconomics／Tokenomics／Wattonomics 協調（實體 AI 模型不讀算力線協調檔）；自用 AI 讀法 2 不適用（無自用算力）。"
     rd["A10"] = f"Sens 快照核對：Sens!F{SENS_CHK}"
     # 展示層（v0.1.1 新增；HTML 用白話列，公式帶數字；只新增，不改上方各列與數值格）
@@ -1041,13 +1125,13 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     a = L.append
     a(f"# physical_ai/yaskawa/ — 安川電機（Yaskawa Electric，6506.T）個股模型 {VER}")
     a("")
-    a(f"build_id `{bid}`｜資料截止日 2026-10-09（2Q 決算短信）｜成品日 2026-12-22｜股價基準日 {pxd}｜評價日 2026-11-30｜目標時點 {tpd}。本檔數字由 `build_yaskawa.py` 依 Python 鏡像產生，與 xlsx 同式（Sens 頁核對列＝0）。")
+    a(f"build_id `{bid}`｜資料截止日 2026-10-09（2Q 決算短信）｜成品日 2026-12-25｜股價基準日 {pxd}｜評價日 2026-11-30｜目標時點 {tpd}。本檔數字由 `build_yaskawa.py` 依 Python 鏡像產生，與 xlsx 同式（Sens 頁核對列＝0）。")
     a("")
     a(f"成品：`dist/{os.path.basename(OUT)}`（LibreOffice 重算後存檔，0 錯誤值）；HTML 展示層 `dist/{os.path.splitext(os.path.basename(OUT))[0]}.html`（`html.json` 由 `gen_html_json.py` 產生，版面規格 v1.3）。亞太掛牌（東證 Prime）。")
     a("")
     a("## 結論（條件式）")
     a("")
-    a(f"在機器人利益率依情境 B 回到 {pc(P0['rob_m_B'])}、運動控制 {pc(P0['mc_m_B'])}、分部倍數為假設值（同日同業倍數未取得）的條件下：")
+    a(f"在機器人利益率依情境 B 回到 {pc(P0['rob_m_B'])}、運動控制 {pc(P0['mc_m_B'])}、分部倍數取同業中位數（Comp 頁同業表）的條件下：")
     a("")
     a("| 項目 | 數值 |")
     a("|---|---|")
@@ -1063,7 +1147,7 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     a(f"| WACC／ke／g／RONIC | {R['wacc']:.2%}／{R['ke']:.2%}／{R['g']:.2%}／{R['ronic']:.2%}（β 重新加槓桿 {R['bl']:.3f}） |")
     a(f"| 終值占 EV（情境 B） | {pc(S['B']['tvsh'])} |")
     a("")
-    a("上檔空間歸因：DCF 貢獻 {:.1f} 個百分點、分部加總貢獻 {:.1f}、相對倍數調整 0（1.00，未調整：缺同日同業倍數）。DCF 以 RONIC＝WACC（成長價值中性）計，分部加總以假設倍數計，兩法對競爭優勢的隱含假設不同。".format(
+    a("上檔空間歸因：DCF 貢獻 {:.1f} 個百分點、分部加總貢獻 {:.1f}、相對倍數調整 0（1.00，未調整：直接用同業中位數）。DCF 以 RONIC＝WACC（成長價值中性）計，分部加總以同業中位數倍數計，兩法對競爭優勢的隱含假設不同。".format(
         P0["w_dcf"] * (V0["dcf"] / P0["px"] - 1) * 100, (1 - P0["w_dcf"]) * (V0["comp"] / P0["px"] - 1) * 100))
     a("")
     a("反解（整本重算，一次動一個驅動）：")
@@ -1099,7 +1183,7 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     a("")
     a(f"FY2029 情境 B 營業利益 {mB['op'][5]:.1f}、利益率 {mB['op'][5] / mB['rev'][5]:.1%}，低於 Dash 35 目標（1,000 億、15.4%；匯率假設 145 円／美元），差距主要在利益率；營收高於目標（模型營收含 FY2026 的 155 円匯率水準與訂單上行）。")
     a("")
-    a("## 主要假設（全為 Assumed，In 頁有低／高，Sens 頁皆有案例）")
+    a("## 主要假設（標記、低／高與來源見 In 頁，Sens 頁皆有案例）")
     a("")
     a("| 鍵 | 情境 A／B／C | 依據 | 可證偽指標 |")
     a("|---|---|---|---|")
@@ -1107,19 +1191,19 @@ def write_readme(P0, V0, RS, bid, SENS=()):
                         ("mc_m", "運動控制 穩態利益率", "運動控制分部季利益率"), ("rob_g27", "機器人 FY2027 年增", "機器人季受注、JARA 受注"),
                         ("rob_g28", "機器人 FY2028 年增", "IFR 裝機、中國工業機器人產量"), ("rob_m", "機器人 穩態利益率", "機器人分部季利益率；中國 6 軸均價")):
         a(f"| {k}_A／B／C | {lab}：{pc(P0[k + '_A'])}／{pc(P0[k + '_B'])}／{pc(P0[k + '_C'])} | 見 In 頁 | {ind} |")
-    a(f"| mult_mc／rob／se／oth | EV/NTM EBIT {P0['mult_mc']}／{P0['mult_rob']}／{P0['mult_se']}／{P0['mult_oth']} 倍（區間 12–18／10–16／8–12／6–10） | 同日同業倍數未取得 | Fanuc、Nabtesco、哈默納科同日 EV/EBIT |")
-    a(f"| beta_u | {P0['beta_u']}（0.9–1.4） | 自算產業 β 尚無 JP 工廠自動化組 | 依 docs/plan/自算產業β 方法自算 |")
+    a(f"| mult_mc／rob／se／oth | EV/NTM EBIT {P0['mult_mc']:.1f}／{P0['mult_rob']:.1f}／{P0['mult_se']}／{P0['mult_oth']} 倍（區間 12–18／10–16／8–12／6–10） | 運動控制、機器人＝Comp 頁同業中位數；其餘假設 | 同業股價與指引（每週換價） |")
+    a(f"| beta_u | {P0['beta_u']}（0.72–1.32） | 公司自身與 7 家日本同業 5 年 β，Blume 調整後中位數 | 依 docs/plan/自算產業β 方法自算 |")
     a(f"| wc_r | {pc(P0['wc_r'])}（15–35%） | 期末存量比率約 53% 為上限參考 | 有報營運資金三項 ÷ 營收 |")
     a("")
-    a("其他：rf 2.82%（日本 10 年期，2026-11-02，與 repo 其他日股模型同值，逾期）、ERP 5%、CRP 0.91%、稅率 27%、配息率 40%（Dash 35 ≥ 40%）、FY2026 資本支出 50（H1 27.3）。情境權重 25／50／25。")
+    a("其他：rf 2.82%（日本 10 年期，2026-11-02，與 repo 其他日股模型同值，逾期）、ERP 5%、CRP 0.91%、稅率 27%、配息率 40%（Dash 35 ≥ 40%）、FY2026 資本支出 58（H1 27.3）。情境權重 25／50／25。")
     a("")
     a(sens_line(P0, V0, SENS))
     a("")
     a("## 限制與未取得資料")
     a("")
-    a("- **同業倍數未取得**：Fanuc、Nabtesco、哈默納科、Keyence、SMC 同一日期的報價與共識 EPS 未能讀取（行情網站拒絕或快取過期），分部加總倍數全為 Assumed 區間；原則第 7、18 條未滿足，相對倍數調整 1.00（未調整）。待其他代理（Fanuc、Nabtesco、哈默納科）完成後以同日倍數替換。")
+    a("- **同業倍數**：Fanuc、SMC、Keyence、THK、Nabtesco 五家的 EV ÷ 本會計年度營業利益（公司指引；Keyence 為本庫模型估計），收盤每週更新。五家營業利益率差很大（9%–55%），倍數分散在約 11–19 倍，中位數對分組敏感：兩個分部都用五家中位數時見 Sens。")
     a(f"- **現價**：{pxd} 收盤 {f0(P0['px'])}（Yahoo Finance 日線，未還原股利）。v0.1 用的 gyokaidigest 2026-11-16 收盤 3,561 與 Yahoo 同日值一致；Sens 保留「對照：2026-11-16 收盤 {f0(P0['px_alt'])}」案例。")
-    a("- **β 未自算**：沿用 Assumed 1.10（0.9–1.4）；rf 為 2026-11-02 值（逾期）。")
+    a("- **β**：資料商 5 年 β 的 Blume 調整中位數（未自算；未修正同業現金占比，修正後會較高）；rf 為 2026-11-02 值（逾期）。")
     a("- **營運資金**（原則第 23 條）：2026-08-31 營運資金 319.3 十億日圓，約為 FY2026 營收指引的 53%；模型仍用 Assumed 25% 的營收增量比率（區間 15–35%）。權益法投資 7.580 與股票、出資金 87.949 十億日圓以帳面計入（低案 0）。")
     a("- **分部季資料**：FY2025 Q3、Q4 分部營收與利益未取得，歷史對帳以 FY2024、FY2025、H1／H2 FY2025、Q1／Q2 FY2026 代替最近四季。")
     a("- **受注**：系統工程受注、地區別受注絕對值未取得；Q2 FY2026 受注來自媒體轉述公司資料（YoY 與公司一致）；FY2026 運動控制、機器人分部預估亦來自媒體轉述（Interested-party）。")
@@ -1145,10 +1229,10 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     a("")
     a("## 版本紀錄")
     a("")
+    a("- 修正紀錄 v0.2（2026-12-25，論述與目標價一致性檢查）：(1) 無槓桿 β 1.10（假設）→ 1.02（公司自身與 7 家日本同業 5 年 β）；(2) 運動控制、機器人倍數由假設 15／13 倍改為同業表中位數；(3) FY2027 利益率起點由 FY2026 全年平均改為公司下半年指引隱含值；(4) 機器人年增改用公司受注推導（基準 FY2027 8% → 13%、FY2028 5% → 4%；樂觀 FY2027 12% → 18%）；(5) 未來 12 個月權重改由日期計算。評等由放空改為中立，但離放空界線很近，逐項影響見閱讀頁與 Sens。")
     a("- v0.1（2026-11-16）：初版。現價 3,561（2026-11-16 收盤），加權目標價 2,852 円，上檔空間 -19.9%，中立。")
     a("- v0.1.2（2026-12-22，Gemini 稽核成立項目）：計入權益法投資 7.580 與股票、出資金 87.949 十億日圓；FY2026 資本支出 50 → 58、折舊 26.3 → 26.0（公司計畫）；DCF 前推年數改用（目標時點 − 評價日）÷ 365；補 H1 所得稅與營運資金明細；Sens 補 build_id 與模型狀態。")
     a('- v0.1.1（2026-11-23）：現價由 3,561（2026-11-16 收盤，gyokaidigest）改為 3,180（2026-11-20 收盤，Yahoo Finance 日線）；股價基準日 2026-11-20、目標時點 2027-11-20（EDATE＋12 月），評價日仍 2026-11-30（最接近的季末）。加權目標價 2,852 → 2,857 円（只經 WACC 的市值權重變動），上檔空間 -19.9% → -10.1%，評等 中立 → 中立；其他假設不變。同業：模型無同業報價格（分部倍數全為 Assumed），無換算。新增 HTML 展示層（html.json、gen_html_json.py）與 README 頁展示層列。')
-      f"加權目標價 2,852 → {f0(V0['tp'])} 円（只經 WACC 的市值權重變動），上檔空間 -19.9% → {pc(V0['up'])}，評等 中立 → {tier(V0['up'])}；其他假設不變。同業：模型無同業報價格（分部倍數全為 Assumed），無換算。新增 HTML 展示層（html.json、gen_html_json.py）與 README 頁展示層列。")
     a("")
     a("## 出處")
     a("")

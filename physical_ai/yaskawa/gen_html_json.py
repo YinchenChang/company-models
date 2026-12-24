@@ -46,7 +46,7 @@ cfg = {"company": "安川電機", "ticker": "6506.T", "layout": "v1.3", "wide_te
        "scenarios": [{"key": "A", "name": "情境 A（樂觀）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守）"}],
        "hero": {"rec": V("投資建議"), "tiles": [
            [VA("加權目標價（円）"), V("加權目標價（円）", "n0"), ["上檔空間 ", V("上檔空間", "sp1")]],
-           [[VA("分部加總目標價（情境加權）"), "（円）"], V("分部加總目標價（情境加權）", "n0"), ""],
+           [[VA("Comparable 目標價（分部加總，情境加權）"), "（円）"], V("Comparable 目標價（分部加總，情境加權）", "n0"), ""],
            [["現價（", V("股價基準日"), " 收盤，円）"], V("現價（円）", "n0"), ""]],
            "note": [V("投資建議句（條件式）")]}}
 
@@ -79,14 +79,14 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "parts": [f"@Thesis!A{row('Thesis', '人形機器人')}"]}]}
 
 # ================= 2. 估值 =================
-vtp, vdc, vcp, vpx = (row("Val", p) for p in ("加權目標價（円）", "DCF 目標價（情境加權）", "分部加總目標價（情境加權）", "現價（円）"))
+vtp, vdc, vcp, vpx = (row("Val", p) for p in ("加權目標價（円）", "DCF 目標價（情境加權）", "Comparable 目標價（分部加總，情境加權）", "現價（円）"))
 rc_cons = row("Recon", "市場對照：")
 bars = {"type": "bars", "title": "目標價與現價（円；豎線＝現價）", "fmt": "n0",
         "items": [{"label": ["DCF 目標價（情境加權）"], "value": f"@Val!B{vdc}", "series": 1},
                   {"label": ["Comparable 目標價（分部加總，情境加權）"], "value": f"@Val!B{vcp}", "series": 2},
                   {"label": ["加權目標價（橫幅主值）"], "value": f"@Val!B{vtp}", "series": 0}],
         "ref": {"label": f"@Val!A{vpx}", "value": f"@Val!B{vpx}"}}
-conc_rows = [("DCF 目標價（情境加權）", "n0"), ("分部加總目標價（情境加權）", "n0"), ("DCF 權重", "p0"), ("加權目標價（円）", "n0"), ("現價（円）", "n0"), ("上檔空間", "sp1"),
+conc_rows = [("DCF 目標價（情境加權）", "n0"), ("Comparable 目標價（分部加總，情境加權）", "n0"), ("DCF 權重", "p0"), ("加權目標價（円）", "n0"), ("現價（円）", "n0"), ("上檔空間", "sp1"),
              ("估值評等（只看上檔空間）", ""), ("距最近級距邊界（百分點）", "n1"), ("投資建議", ""), ("股價基準日", ""), ("評價日", ""), ("目標時點", "")]
 conc = {"type": "table", "caption": "目標價、現價與投資建議（円）", "head": ["項目", "數值"],
         "rows": [[f"@Val!A{row('Val', l)}", V(l, f)] for l, f in conc_rows] + [["市場共識目標價", f"@Recon!A{rc_cons}"]]}
@@ -118,7 +118,7 @@ for s in "ABC":
                   "rowgen": {"sheet": "DCF", "rows": f"{h + 1}-{h + 4}", "cols": list("ABCDEFGHI"), "fmts": [""] + ["n1"] * 8,
                              "row_fmt": {str(h + 2): {c: "n3" for c in "BCDEFGHI"}, str(h + 3): {c: "n3" for c in "BCDEFGHI"}}}})
 csc = {s: row("Comp", f"情境 {s}", exact=True) for s in "ABC"}
-comp_main = {"type": "table", "caption": "分部加總（Comparable）：企業價值與每股價值（十億日圓，每股為円；倍數為假設值）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
+comp_main = {"type": "table", "caption": "分部加總（Comparable）：企業價值與每股價值（十億日圓，每股為円；運動控制與機器人倍數為同業中位數，系統工程與其他為假設）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
              "rows": [[f"@Comp!A{row('Comp', l, csc['B'])}"] + [f"@Comp!D{row('Comp', l, csc[s])}|{f}" for s in "ABC"]
                       for l, f in (("企業價值（分部加總）", "n1"), ("＋淨現金滾到評價日", "n1"), ("隱含 EV ÷ NTM EBIT", "x1"), ("分部加總每股價值（円）", "n0"))]}
 comp_x = []

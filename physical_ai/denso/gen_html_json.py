@@ -100,7 +100,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n0"), ""],
                   [il("px"), iv("px", "n0"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。現金流折現腿含持有股權（每股 ", vv("invps", "B", "n0"), " 日圓）且折現率 ", f"@DCF!B{DK['wacc']}|p1",
-                 " 偏低；同業倍數腿只有 ", vv("cmp", "B", "n0"), " 日圓。距級距邊界 ", vv("dist", "B", "n1"), " 個百分點，目標價達 ", vv("bnd"), " 日圓即升或降一級。ADAS 與工廠自動化只占營收 ", vv("ai1", "B", "p0"), "，評等不由實體 AI 決定。"]}
+                 "；同業倍數腿只有 ", vv("cmp", "B", "n0"), " 日圓。距級距邊界 ", vv("dist", "B", "n1"), " 個百分點，目標價達 ", vv("bnd"), " 日圓即升或降一級。ADAS 與工廠自動化只占營收 ", vv("ai1", "B", "p0"), "，評等不由實體 AI 決定。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
@@ -131,7 +131,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n0"), ("cmp", "n0"), ("tp", "n0"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數的分子為同一日收盤、分母為各同業在本專案模型的次年度每股盈餘（同口徑，不是賣方共識），取用年度 FY2027。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數的分子為同一日收盤、分母為各同業在本專案模型的次年度每股盈餘（同口徑，不是賣方共識），乘上電裝目標時點之後一年的每股盈餘。"]},
     {"type": "table", "caption": "情境目標價（日圓）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
     {"type": "table", "caption": "@Val!A" + str(VR["gate"]), "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3"],
