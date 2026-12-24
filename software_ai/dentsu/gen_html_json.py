@@ -41,7 +41,7 @@ cfg = {
      "items": [{"label": f"@Val!A{VR[k]}", "value": f"@Val!B{VR[k]}", "series": sr} for k, sr in (("dcf_tp", 1), ("comp_tp", 2), ("tp", 0))],
      "ref": {"label": f"@Val!A{VR['px']}", "value": f"@Val!B{VR['px']}"}},
     {"type": "note", "parts": [f"@Val!A{VR['intro']}"]}, {"type": "note", "parts": [f"@Val!A{VR['hint']}"]},
-    {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}"] for k, f in (("ke", "p2"), ("kdat", "p2"), ("wacc", "p2"), ("ronic", "p2"), ("g", "p2"))]},
+    {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}"] for k, f in (("b_un", "n2"), ("de_now", "p1"), ("beta_l", "n2"), ("ke", "p2"), ("kdat", "p2"), ("wacc", "p2"), ("ronic", "p2"), ("g", "p2"))]},
     {"type": "table", "caption": "結論（情境加權）", "head": ["項目", "數值"], "rowgen": {"sheet": "Val", "rows": f"{VR['dcf_tp']}-{VR['rec']}", "cols": ["A", "B"], "fmts": ["", "n2"], "row_fmt": {str(VR['up']): {"B": "sp1"}, str(VR['valr']): {"B": ""}, str(VR['gate']): {"B": "n0"}, str(VR['rec']): {"B": ""}}}},
     {"type": "table", "caption": "DCF 彙總（三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['pvx']}-{VR['tvsh']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['tvsh']): {c: "p1" for c in "CDE"}, str(VR['vps0']): {c: "n2" for c in "CDE"}, str(VR['dcf12']): {c: "n2" for c in "CDE"}}}},
     {"type": "table", "caption": "Comparable（P/S 主腿；本公司現行 P/S 相對值對照列不進加權）與情境加權", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['ttm_rev']}-{VR['ref1']},{VR['wa']}-{VR['wc']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['mult']): {c: "x2" for c in "CDE"}, str(VR['comp12']): {c: "n2" for c in "CDE"}, str(VR['ref1']): {c: "n2" for c in "CDE"}, str(VR['wa']): {c: "p0" for c in "CDE"}, str(VR['wb']): {c: "n2" for c in "CDE"}, str(VR['wc']): {c: "sp1" for c in "CDE"}}}},
@@ -49,6 +49,7 @@ cfg = {
     {"type": "table", "caption": "股票薪酬加回 DCF 對照讀數（只作對照，不進加權目標價）", "head": ["項目", "加權", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['sbc_pv']}-{VR['sbc_w']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n1", "n1", "n1"],
       "row_fmt": {str(VR['sbc_vps']): {c: "n2" for c in "CDE"}, str(VR['sbc_dcf12']): {c: "n2" for c in "BCDE"}, str(VR['sbc_cmp']): {"B": "sp1"}, str(VR['sbc_w']): {"B": "n2", "C": "sp1"}}}},
     {"type": "note", "parts": [f"@Val!A{VR['sbc_note']}"]},
+    {"type": "table", "caption": "企業價值口徑對照（不進加權）", "head": ["項目", "數值", "相對"], "rowgen": {"sheet": "Val", "rows": f"{VR['ev1']}-{VR['ev_tp']}", "cols": ["A", "B", "C"], "fmts": ["", "n2", "n2"], "row_fmt": {str(VR['ev_tp']): {"C": "sp1"}}}},
     {"type": "table", "collapse": True, "summary": "展開：同業倍數（含日期與逾期旗標）與淨現金", "head": ["項目", "數值", "日期", "準則與租賃", "旗標"], "rowgen": {"sheet": "Val", "rows": f"{VR['cashx']}-{VR['sh']},{VR['stale_rf']}-{VR['stale_rf']},{VR['ps1']}-{VR['ps_n']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "", "", ""]}}]},
   {"id": "sens", "title": "敏感度", "blocks": [
     {"type": "tornado", "title": "加權目標價相對基準：輸入取低值（一次改一個，整本重算）", "sheet": "Sens", "rows": ",".join(map(str, tornL)), "label_col": "A", "value_col": "E", "fmt": "sp1"},
@@ -60,7 +61,7 @@ cfg = {
   {"id": "revdcf", "title": "反向 DCF：現價隱含什麼", "blocks": [
     {"type": "note", "parts": ["@RevDCF!A1"]}, {"type": "note", "parts": ["@RevDCF!A2"]},
     {"type": "table", "caption": "現價隱含值與模型基準（情境 B）", "head": ["項目", "數值"], "rowgen": {"sheet": "RevDCF", "rows": f"{RV['v0']}-{RV['mult_peer']}", "cols": ["A", "B"], "fmts": ["", "n2"],
-      "row_fmt": {str(RV[k]): {"B": f} for k, f in (("m_fy32", "p1"), ("m_imp", "p1"), ("scale", "n2"), ("mult_imp", "x1"), ("mult_peer", "x1"), ("gap", "n0"), ("k_m", "n0"), ("ev0", "n0"), ("ev_imp", "n0"), ("d_m", "n2"))}}}]},
+      "row_fmt": {str(RV[k]): {"B": f} for k, f in (("m_fy32", "p1"), ("m_imp", "p1"), ("m_fy26", "p1"), ("scale", "n2"), ("mult_imp", "x1"), ("mult_peer", "x1"), ("gap", "n0"), ("k_m", "n0"), ("ev0", "n0"), ("ev_imp", "n0"), ("d_m", "n2"))}}}]},
   {"id": "pl", "title": "損益（標準損益表）", "blocks": [
     {"type": "note", "parts": ["@PL!A1"]}, {"type": "note", "parts": ["@PL!A2"]},
     {"type": "theme", "title": "營收（十億圓）與營業利益率：FY2024A–FY2032E（情境 B）", "x": yrs("PL", PHDR), "fmt": "n0", "fmt_r": "p0", "stack": False, "pad": 1.3,
