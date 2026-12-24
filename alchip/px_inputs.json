@@ -6,21 +6,21 @@
  "items": [
   {
    "sheet": "In",
-   "cell": "B101",
+   "cell": "B105",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "3661.TW"
   },
   {
    "sheet": "In",
-   "cell": "B103",
+   "cell": "B107",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "3661.TW"
   },
   {
    "sheet": "In",
-   "cell": "H101",
+   "cell": "H105",
    "kind": "note",
    "symbol": "3661.TW",
    "anchor": 3240.0,
@@ -28,7 +28,7 @@
   },
   {
    "sheet": "In",
-   "cell": "H103",
+   "cell": "H107",
    "kind": "note",
    "symbol": "3661.TW",
    "anchor": 3240.0,
@@ -36,7 +36,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E103",
+   "cell": "E107",
    "kind": "scale",
    "symbol": "3661.TW",
    "anchor": 15.89,
@@ -44,7 +44,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E101",
+   "cell": "E105",
    "kind": "value",
    "symbol": "3661.TW",
    "anchor": 3240,
@@ -156,7 +156,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "3443.TW",
-   "anchor": 66.44,
+   "anchor": 38.010716206361586,
    "anchor_close": 5400.0
   },
   {
@@ -164,7 +164,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "3035.TW",
-   "anchor": 32.86,
+   "anchor": 32.855939342881214,
    "anchor_close": 156.0
   },
   {
@@ -172,7 +172,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "2454.TW",
-   "anchor": 32.38,
+   "anchor": 21.912238541207437,
    "anchor_close": 3350.0
   },
   {
@@ -180,7 +180,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "AVGO",
-   "anchor": 17.5,
+   "anchor": 14.260016770427834,
    "anchor_close": 304.410004
   },
   {
@@ -188,8 +188,15 @@
    "cell": "C32",
    "kind": "scale",
    "symbol": "MRVL",
-   "anchor": 21.66,
+   "anchor": 14.8936687291418,
    "anchor_close": 122.279999
+  },
+  {
+   "sheet": "Val",
+   "cell": "F36",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "3661.TW"
   }
  ]
 }

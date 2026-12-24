@@ -108,7 +108,7 @@ def pl_standard(wb, HR, CR, X):
                  "預測期模型推毛利、營業費用（固定＋變動）、營業利益與淨利（淨利＝（營業利益＋淨現金收益）×（1 − 稅率））；稅前利益＝淨利 ÷（1 − 稅率），所得稅＝稅前利益 − 淨利，其他收入淨額＝稅前利益 − 營業利益，三者皆為由模型淨利反推的 Derived 列，不進 EPS、現金流與目標價。"
                  "歷史欄空白＝未找到（Hist 頁）。")
     r_note = r; r += 1
-    P.cell(r, 1, "FY2030E–FY2032E（收斂法延伸期，只推營收與淨利）：營業利益取 DCF 頁情境 B 的 EBIT（＝淨利 ÷（1 − 稅率）− 淨現金收益），毛利率沿用 FY2029，營業費用＝毛利 − 營業利益（推算）。")
+    P.cell(r, 1, "FY2030E–FY2032E（收斂法延伸期，只推營收與淨利）：營業利益取 DCF 頁情境 B 的 EBIT（＝淨利 ÷（1 − 稅率）；v0.6 起不再扣淨現金收益），毛利率沿用 FY2029，營業費用＝毛利 − 營業利益（推算）。")
     r_note2 = r; r += 1
     hdr(P, r, ["項目", "單位"] + YEARS + ["說明"])
     for col in "FGHIJK":
@@ -611,7 +611,7 @@ def apply(wb, here, SIL, CR, X):
                                 ("C0 實績：" + SRC_Q1 + "：營收 11.031", "In 頁 g_rev 來源"),
                                 ("C0 層級：markets/nand v0.3 Mkt 頁 SanDisk 營收（2026Q1–Q2＝Siliconomics nd_rv_sd_4／5，TrendForce 2026-08-18）", "https://www.trendforce.com/presscenter/news/20260818-13186.html"))):
         SO.cell(rr + i, 1, t); SO.cell(rr + i, 2, u)
-    order = [n for n in ["README", "In", "Q", "Units", "PL", "Val", "DCF", "RevDCF", "Recon", "Sens", "Sources", "Coord", "Hist"] if n in wb.sheetnames]
+    order = [n for n in ["README", "In", "Q", "Units", "PL", "LTA", "Val", "DCF", "RevDCF", "Recon", "Sens", "Sources", "Coord", "Hist"] if n in wb.sheetnames]
     assert len(order) == len(wb.sheetnames), (order, wb.sheetnames)
     wb._sheets = [wb[n] for n in order]
     return dict(hist=HR, coord=CO, pl=PLA, revdcf={k: v for k, v in RVA.items() if k in ("sum_dcf", "sum_cmp")}, val=VG, sens=SNS, readme=RMA)

@@ -44,9 +44,9 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 
 ## 市場定位與產業位置
 - AI 算力地圖：「網通」次產業，公司重要性 1、市場位置 4（次產業內優先序 10 換算，同滬電、Qualcomm 新增時的做法）[本專案：markets/invest_map/data/inputs/judgement.csv，判斷]。
-- NVIDIA 機櫃 scale-up 銅互連以 Amphenol 為主要供應商 [Interested-party：專家講座 2026-12-18，轉寫品質差，可信度中；本專案：amphenol/README.md D5]。
+- AI 機櫃銅互連（背板、線纜匣、高速線）是公司 AI 營收的主要來源之一；公司不揭露客戶與產品拆分 [本專案：amphenol/README.md 方法，Assumed]。
 - 模型校準：2026 年約占 AI 銅互連市場兩成（20.7%），份額是模型推論，公司不揭露 [本專案：amphenol/README.md 方法，Assumed]。
-- 份額風險：NVIDIA 把下一代連接器 IO 規格收回並授權多家，基準情境假設 2029 年份額降到 2026 年的 0.85 倍 [Interested-party：專家講座；本專案：amphenol/README.md D5，Assumed]。
+- 份額風險：新平台供應商增加會稀釋份額，基準情境假設 2029 年份額降到 2026 年的 0.90 倍 [本專案：amphenol/README.md D5，Assumed]。
 - 轉光風險：機櫃內 scale-up 改走光（CPO）會減少銅互連用量；網通模型已含 2029 年 scale-up 光學兩成 [本專案：amphenol/data/inputs/in.csv cpo*；markets/network 網通模型 v0.2.3]。
 
 ## 管理層與經營風格
@@ -67,15 +67,15 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 | 嘉澤 | AI 伺服器連接器與 CPU 插座 | 本專案未建立 | [本專案：amphenol 模型同業名單] |
 | Molex、鴻騰精密、貿聯 | 連接器、線纜組件 | 本專案未建立 | [本專案：amphenol/README.md 同業「缺」] |
 
-- 規格授權多家（FIT 等）會讓 AI 機櫃連接器的競爭變多 [Interested-party：專家講座；本專案：amphenol/README.md D5]。
-- 替代技術：共同封裝光學（CPO）與近封裝光學（NPO）；下一代機櫃預期「銅光並存」[Interested-party：專家講座；本專案：in.csv cpo27_A 說明]。
+- 新平台多家供應會讓 AI 機櫃連接器的競爭變多 [本專案：amphenol/README.md D5，Assumed]。
+- 替代技術：共同封裝光學（CPO）與近封裝光學（NPO）；網通模型已含 2029 年 scale-up 光學兩成，基準情境不再另外折減 [本專案：amphenol/data/inputs/in.csv cpo*，Assumed]。
 
 ## 主要客戶
 - 財報客戶集中度：本版未查（本專案模型未收錄）。
 
 | 客戶 | 關係 | 依據 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI 機櫃 scale-up 銅互連 | 專家講座 | [外部・未經本專案檢核：專家講座 2026-12-18，轉寫品質差] |
+| 公司不揭露客戶名單 | AI 機櫃銅互連 | — | [本專案：amphenol/README.md] |
 
 ## 前十大股東
 | 排名 | 股東 | 持股比例 | 標記 |
@@ -101,10 +101,10 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 - 2026-09｜完成併購 Empire Electronics（2026 年營收約 3.2 億美元）｜汽車與工業 [外部新聞：公司財報新聞稿]
 
 ## 需要觀察的事項
-- AI 銅互連份額｜NVIDIA 規格授權多家後的份額路徑是模型承重假設 [本專案：amphenol/README.md D5]｜NVIDIA 下一代機櫃（Rubin 世代）供應商名單。
+- AI 銅互連份額｜新平台多家供應後的份額路徑（假設），公司沒有揭露份額 [本專案：amphenol/data/inputs/in.csv cush*，Assumed]｜NVIDIA 下一代機櫃（Rubin 世代）供應商名單。
 - scale-up 轉光時點｜轉光折減直接乘在銅營收上 [本專案：in.csv cpo*]｜CPO 良率與導入時程。
 - AI IT 資本支出 2028–2029｜Siliconomics v0.24 的 2029 年比 2028 年少，是模型 2029 年 AI 營收下滑的主因 [本專案：amphenol/README.md 命題 2]｜Siliconomics 下一版。
-- 2027 年拉貨時點｜專家講座說 VR200 拉貨延後 [本專案：amphenol/README.md 待判斷]｜2027 年第一季財報。
+- 2027 年拉貨時點｜訂單延後交貨列為敏感度一案 [本專案：amphenol/README.md D5]｜2027 年第一季財報。
 - 非 AI 市場成長｜約六成八營收，決定 AI 放慢時營收撐不撐得住 [本專案：amphenol/README.md 命題 2]｜每季終端市場成長說法。
 
 ## 來源

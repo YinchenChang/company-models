@@ -93,7 +93,7 @@ SPEC = {
     ["網通 CPO 情境 B、C 的市場", ["mplB_26", "mplB_27", "mplB_28", "mplB_29", "mplC_26", "mplC_27", "mplC_28", "mplC_29",
                                   "mcpB_26", "mcpB_27", "mcpB_28", "mcpB_29", "mcpC_26", "mcpC_27", "mcpC_28", "mcpC_29"]],
     ["情境顆數係數", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
-    ["中際旭創份額、美國限制、CPO 份額與單價", ["rel_27", "rel_28", "rel_29", "us_27", "us_28", "us_29", "cpo_27", "cpo_28", "cpo_29", "pxr_27", "pxr_28", "pxr_29"]],
+    ["中際旭創份額、美國限制、CPO 份額與單價", ["rel_27", "rel_28", "rel_29", "usA_27", "usA_28", "usA_29", "usB_27", "usB_28", "usB_29", "usC_27", "usC_28", "usC_29", "cpo_27", "cpo_28", "cpo_29", "pxr_27", "pxr_28", "pxr_29"]],
     ["匯率", ["fx"]],
     ["對帳參考（AI IT 資本支出）", ["itc_26", "itc_27", "itc_28", "itc_29"]],
     ["市場量敏感度係數（只進敏感度）", ["mf", "wta_27", "wta_28", "wta_29"]]]],
@@ -167,7 +167,7 @@ def _v13():
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = row(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "十億股": "n3", "x": "n2"}.get(str(u).strip(), "n2")
     # ---- 橫幅：200 字內白話＋對帳中揭露句；評等規則與歸因移到估值章 ----

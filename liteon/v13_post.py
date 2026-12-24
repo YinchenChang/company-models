@@ -48,7 +48,7 @@ def layer_rows(ver, CR):
         ("每 kW AI 電源內容 CY2026／27／28／29（US$/kW；pwr_pkw_26–29）", '=TEXT(pkw_26,"0")&"／"&TEXT(pkw_27,"0")&"／"&TEXT(pkw_28,"0")&"／"&TEXT(pkw_29,"0")', ver, "AI 電源市場＝部署 GW × 每 kW 內容", None),
         ("光寶份額相對值 CY2027／28／29（÷ CY2026；pwr_lrel_27–29）", '=TEXT(rel_27,"0.00")&"／"&TEXT(rel_28,"0.00")&"／"&TEXT(rel_29,"0.00")', ver, "有效份額路徑；CY2026 有效份額由本模型以公司 AI 相關占比 ×（1 − 非電源占比）× 營收錨點校準後寫入 Siliconomics（pwr_lsh_26）", None),
         ("匯率（NT$/US$；fx_twd）", "=fx", ver, "AI 電源市場換算新台幣", "0.00"),
-        ("情境 B 顆數係數 CY2028／CY2029（÷ 原始顆數；SIF_UnitsCoef_Base）", '=TEXT(um28_B,"0.000")&"／"&TEXT(um29_B,"0.000")', f"{ver}，經 tsmc/dist 成品 In 頁 um28_B、um29_B 讀取", "基準情境 B 的 AI IT 資本支出係數；A（原始顆數）、C（0.6）為個股自訂情境", None),
+        ("情境 B 顆數係數 CY2028／CY2029（÷ 原始顆數；SIF_UnitsCoef_Base）", '=TEXT(um28_B,"0.000")&"／"&TEXT(um29_B,"0.000")', f"{ver}，經 tsmc/dist 成品 In 頁 um28_B、um29_B 讀取", "基準情境 B 的 AI IT 資本支出係數；A（原始顆數）、C（係數見 In 頁 um28_C、um29_C）讀上游", None),
         ("AI IT 資本支出 CY2026–29（US$B；markets/network）", '=TEXT(itc_26,"#,##0")&"／"&TEXT(itc_27,"#,##0")&"／"&TEXT(itc_28,"#,##0")&"／"&TEXT(itc_29,"#,##0")', "markets/network 成品（市場層；Tokenomics 經橋接表進入）", "部署 GW 的分子（原始顆數口徑）", None),
         ("每 GW IT 資本支出（US$B；GB300／VR200；markets/chip_bridge）", '=TEXT(itpg_gb,"0.0")&"／"&TEXT(itpg_vr,"0.0")', "markets/chip_bridge 成品（Tokenomics IF_CapexIT，經橋接表唯讀）", "部署 GW 的分母", None),
     ]

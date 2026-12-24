@@ -14,7 +14,8 @@ env0["COORD_RUN"] = "1"; env0["CRDO_SENS"] = "1"; env0["PYTHONDONTWRITEBYTECODE"
 # (鍵, 白話標籤, 低案覆寫, 高案覆寫)；覆寫與 build_crdo.py Sens 頁 cases 相同；None＝該側無案例
 CASES = [
     ("rela", "AEC 有效份額相對值 低／高（FY2028 0.75／1.15、FY2029 0.60／1.20）", dict(rela="RLO"), dict(rela="RHI")),
-    ("cl", "最大客戶流失（FY2028 起 AEC × (1 − 33%)；只有低）", dict(rela="cl"), None),
+    ("cl", "最大客戶流失（三情境全部流失，FY2028 起 AEC × (1 − 51%)；只有低）", dict(rela="cl"), None),
+    ("closs", "保守情境的最大客戶流失比例 100%／25%（基準 50%；只動情境 C）", dict(closs="closs_C_hi"), dict(closs="closs_C_lo")),
     ("relo", "光學有效份額相對值 低／高（0.90／FY2028 1.60、FY2029 2.00）", dict(relo="OLO"), dict(relo="OHI")),
     ("gm", "毛利率 低／高（FY2028 63%、FY2029 60%／69%）", dict(gm="GMLO"), dict(gm="GMHI")),
     ("tx", "non-GAAP 稅率 17%／5%（FY2028 起）", dict(tx="TXHI"), dict(tx="TXLO")),
@@ -54,6 +55,9 @@ jobs = {"base": {}}
 for k, _, lo, hi in CASES:
     if lo is not None: jobs[f"{k}__lo"] = lo
     if hi is not None: jobs[f"{k}__hi"] = hi
+# Method 頁「自研晶片讀法」（只供對照，不進敏感度表）
+METHOD = {"cst": dict(cst="cst_sh"), "cstf": dict(cst="cst_sh", cstf=1), "cst_lo": dict(cst="cst_sh_lo"), "cst_hi": dict(cst="cst_sh_hi")}
+jobs.update({f"m__{k}": v for k, v in METHOD.items()})
 rc = run(jobs, "cases")
 R = {nm: read(rc, nm) for nm in jobs}
 b = R["base"]
@@ -62,5 +66,6 @@ for k, label, lo, hi in CASES:
     out["biz"][k] = {"label": label, "低": R.get(f"{k}__lo"), "高": R.get(f"{k}__hi")}
     f = lambda nm: f"{R[nm]['tp'] / b['tp'] - 1:+.2%}" if nm in R else "—"
     print(f"{k:7s} 低 {f(k + '__lo')}  高 {f(k + '__hi')}")
-print("基準", b)
+out["method"] = {"_base": b["tp"], **{k: R[f"m__{k}"] for k in METHOD}}
+print("基準", b); print("Method", out["method"])
 json.dump(out, open(os.path.join(HERE, "sens.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

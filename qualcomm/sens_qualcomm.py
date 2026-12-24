@@ -1,9 +1,9 @@
-# Qualcomm 個股模型 v0.1：敏感度（整本重算：每案改輸入後由 model_qualcomm.py 從頭算全部情境與估值）。
+# Qualcomm 個股模型 v0.2：敏感度（整本重算：每案改輸入後由 model_qualcomm.py 從頭算全部情境與估值）。
 # 用法：python3 qualcomm/sens_qualcomm.py qualcomm/data/sens_v01.json
 # 案例的幅度（×0.6、−5pt 等）是測試設定，不是模型參數；單一輸入的低／高一律讀 in.csv 的 low、high 欄。
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from model_qualcomm import Model, rating, YF, SC
+from model_qualcomm import Model, rating, snapshot, YF, SC
 
 m = Model()
 B = m.base
@@ -21,7 +21,7 @@ def res(ov=None, ex=None):
 
 
 base = res()
-alt = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "siliconomics", "data", "siliconomics_snapshot_v0.24.json")))["names"]
+alt = snapshot()[1]
 # 案例：(群組名, 側名, 設定說明, ov, ex, 類別)
 C = []
 def pair(name, lo_txt, hi_txt, lo, hi, kind="營運"):
@@ -51,7 +51,7 @@ pair("資料中心份額 FY2028 ×0.6／×1.4", "×0.6", "×1.4", (scen(["dc_s28
 pair("QTL 授權年增 −2pt／+2pt", "−2pt", "+2pt", (scen(["qtl_g"], lambda v: v - 0.02), {}), (scen(["qtl_g"], lambda v: v + 0.02), {}))
 # 單一輸入：低／高讀 in.csv
 SINGLE = [("ap_fy26", "營運"), ("mkt_g30", "量"), ("gdc_27", "營運"), ("gdc_28", "營運"), ("opx_g27", "營運"), ("phi", "營運"), ("opx_gmin", "營運"), ("sbc_r", "營運"), ("amort", "營運"),
-          ("int_inc", "估值"), ("int_exp", "估值"), ("tax_r", "估值"), ("tax_ng", "營運"), ("bb_r", "營運"), ("dps_g", "估值"), ("da_r", "營運"), ("cx_r", "營運"), ("nwc_r", "營運")]
+          ("int_inc", "估值"), ("int_exp", "估值"), ("tax_r", "估值"), ("tax_ng", "營運"), ("bb_pay", "營運"), ("bb_px", "營運"), ("dps_g", "估值"), ("da_r", "營運"), ("cx_r", "營運"), ("nwc_r", "營運")]
 NAMES = {"int_inc": "營業外：利息收入", "int_exp": "營業外：利息費用", "tax_r": "有效稅率（GAAP）", "dps_g": "每股股利年增"}
 for k, kind in SINGLE:
     r = ROWS[k]; lo, hi = float(r["low"]), float(r["high"])
@@ -65,11 +65,19 @@ one("永續成長率 −1pt", "−1pt", {"g_adj": -0.01}, kind="估值")
 one("永續期 RONIC 高於 WACC 5pt", "+5pt", {"ronic_sp": 0.05}, kind="估值")
 pair("DCF 權重 30%／70%", "30%", "70%", ({"tp_w_dcf": 0.3}, {}), ({"tp_w_dcf": 0.7}, {}), "估值")
 pair("情境權重 全押C／全押A", "C 100%", "A 100%", ({"tp_wA": 0, "tp_wB": 0, "tp_wC": 1}, {}), ({"tp_wA": 1, "tp_wB": 0, "tp_wC": 0}, {}), "估值")
-one("同業比較法：同業不含 Arm、AMD（聯發科、NXP、Broadcom 中位數；相對倍數調整用聯發科、Broadcom）", "3 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi", "pe_avgo"]}, "估值")
-one("同業比較法：同業不含 AMD（聯發科、Arm、NXP、Broadcom 中位數；相對倍數調整用聯發科、Broadcom）", "4 家", {}, {"peer_set": ["pe_mtk", "pe_arm", "pe_nxpi", "pe_avgo"]}, "估值")
-one("同業比較法：同業不含 Arm", "4 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi", "pe_avgo", "pe_amd"]}, "估值")
+one("同業比較法：同業加回 Arm、AMD（前版五家；相對倍數調整用聯發科、Broadcom、AMD）", "5 家", {}, {"peer_set": ["pe_mtk", "pe_arm", "pe_nxpi", "pe_avgo", "pe_amd"]}, "估值")
+one("同業比較法：同業加回 Arm（只去掉 AMD；聯發科、Arm、NXP、Broadcom）", "4 家", {}, {"peer_set": ["pe_mtk", "pe_arm", "pe_nxpi", "pe_avgo"]}, "估值")
+one("同業比較法：同業加回 AMD（只去掉 Arm）", "4 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi", "pe_avgo", "pe_amd"]}, "估值")
+one("同業比較法：同業再去掉 Broadcom（只剩聯發科、NXP；相對倍數調整只用聯發科）", "2 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi"]}, "估值")
+one("同業比較法：目標倍數改用高通自己十年中位數", "自己十年", {}, {"own_mult": "h10_own"}, "估值")
+one("同業比較法：目標倍數改用高通現在的倍數", "自己現況", {}, {"own_mult": "pe_own"}, "估值")
 one("同業比較法不加歷史倍數調整", "係數 1", {}, {"rm_off": True}, "估值")
-one("Amazon 認股權證全數計入股數", "＋amzn_w", {"sh_v": B["sh_v"] + B["amzn_w"]}, kind="估值")
+one("Amazon 認股權證 25 百萬股全額計入（不用庫藏股法）", "履約價視為 0", {"amzn_k": 0.0}, kind="估值")
+one("買回：每年股數淨減 2.5%（前版假設，不看現金夠不夠）", "淨減 2.5%", {}, {"bb_fix": 0.025})
+one("買回：股數持平（買回只抵銷股票薪酬）", "淨減 0%", {}, {"bb_fix": 0.0})
+_mk27 = m.run()["mk"][2027].v
+one("公司說法：FY2027 資料中心營收 50 億美元、IoT 年增 16%（三情境）", "公司目標", {**{f"dc_s27_{s}": max(B["co_dc27"] / _mk27, B[f"dc_s27_{s}"]) for s in SC}, **{f"io_g27_{s}": B["io_g27_A"] for s in SC}})
+one("β 改用高通自己的（不用產業 β）", "β_u 1.385", {"beta_u": B["beta_own"]}, kind="估值")
 one("淨現金不含非上市權益投資（inv_v＝0）", "0", {"inv_v": 0.0}, kind="估值")
 
 out = []

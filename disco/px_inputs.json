@@ -2,7 +2,7 @@
  "folder": "disco",
  "own_symbol": "6146.T",
  "anchor_file": "markets/prices/anchor_20261120.csv",
- "source": "make_manifest.py：比對 20261116_Disco模型_v0.3.6.xlsx → 20261121_Disco模型_v0.3.7.xlsx（px1120）並以現行成品驗證",
+ "source": "make_manifest.py：比對 20261116_Disco模型_v0.3.6.xlsx → 20261121_Disco模型_v0.3.7.xlsx（px1120）並以現行成品驗證；2026-12-25 同業前瞻本益比錨點改為 11-20 收盤 ÷ 共用表未來 12 個月共識 EPS（build 檔 V08_PEERS）",
  "items": [
   {
    "sheet": "In",
@@ -149,7 +149,7 @@
    "cell": "C96",
    "kind": "scale",
    "symbol": "8035.T",
-   "anchor": 22.15,
+   "anchor": 17.329407,
    "anchor_close": 8309.0
   },
   {
@@ -157,7 +157,7 @@
    "cell": "C97",
    "kind": "scale",
    "symbol": "6857.T",
-   "anchor": 26.55,
+   "anchor": 18.814081,
    "anchor_close": 24255.0
   },
   {
@@ -175,6 +175,20 @@
    "symbol": "6525.T",
    "anchor": 17.46,
    "anchor_close": 4897.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E173",
+   "kind": "datefn",
+   "symbol": "6146.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H123",
+   "kind": "note",
+   "symbol": "6146.T",
+   "anchor": 41350.0,
+   "anchor_close": 41350.0
   }
  ]
 }

@@ -1,4 +1,4 @@
-# Celestica 個股模型 v0.1：敏感度（整本重算：每案改輸入後由 model_celestica.py 從頭算全部情境與估值）。
+# Celestica 個股模型 v0.2：敏感度（整本重算：每案改輸入後由 model_celestica.py 從頭算全部情境與估值）。
 # 用法：python3 celestica/sens_celestica.py celestica/data/sens_v01.json
 # 案例的幅度（×0.85、−3pt 等）是測試設定，不是模型參數；單一輸入的低／高一律讀 in.csv 的 low、high 欄。
 import json, sys, os
@@ -25,7 +25,9 @@ def res(ov=None, ex=None):
 
 
 base = res()
-alt = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "siliconomics", "data", "siliconomics_snapshot_v0.24.json")))["names"]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "siliconomics"))
+import reader as SIL  # noqa: E402
+alt = SIL.NAMES
 C = []
 def pair(name, lo_txt, hi_txt, lo, hi, kind="營運"):
     C.append((name, "低", lo_txt, lo[0], lo[1], kind)); C.append((name, "高", hi_txt, hi[0], hi[1], kind))
@@ -41,16 +43,22 @@ pair("AI 營收（2027–2032） ×0.8／×1.2", "×0.8", "×1.2", ({}, {"ai_k":
 one("AI 營收 2027 年 ×0.9（指引落空一成；2028 年起不變）", "2027 ×0.9", {}, {"ai_k": {y: (0.9 if y == 2027 else 1.0) for y in YF}}, "量")
 pair("AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2（交換器市場跟著變）", "×0.8", "×1.2", ({}, {"cy_k": {y: 0.8 for y in (2027, 2028, 2029)}}), ({}, {"cy_k": {y: 1.2 for y in (2027, 2028, 2029)}}), "量")
 pair("ASIC 系統市場 CY2027–CY2029 ×0.8／×1.2", "×0.8", "×1.2", ({}, {"as_k": {y: 0.8 for y in (2027, 2028, 2029)}}), ({}, {"as_k": {y: 1.2 for y in (2027, 2028, 2029)}}), "量")
-one("ASIC 顆數不乘基準顆數係數（2028、2029 年係數＝1；Siliconomics 打折前）", "係數＝1", {"ucoef_2028": 1.0, "ucoef_2029": 1.0}, kind="量")
+UB = {f"um{t2}_{s}": 1.0 for t2 in ("28", "29") for s in "BC"}
+UO = {f"um{t2}_{s}": B[f"um{t2}_B"] for t2 in ("28", "29") for s in "AC"}
+one("2028、2029 年產業量三個情境都不打折（顆數係數＝1）", "係數＝1", UB, kind="量")
+one("2028、2029 年產業量三個情境都用基準係數（v0.1 口徑：樂觀情境也打折）", "同基準", UO, kind="量")
+one("樂觀情境只有 ASIC 市場不打折，交換器市場仍用基準", "只改 ASIC", {}, {"sw_disc_A": True}, "量")
+one(f"ASIC 系統市場改用非 NVIDIA 平台的顆數係數（基準 2028 年 {B['asic_uc28']:g}、2029 年 {B['asic_uc29']:g}；保守同比例；交換器市場不變）", f"{B['asic_uc28']:g}／{B['asic_uc29']:g}", {}, {"asic_uc": {2028: B["asic_uc28"], 2029: B["asic_uc29"]}}, "量")
+one("樂觀情境的份額與利益率改用基準值（只留產業量不打折）", "A＝B", {f"{k}_A": B[f"{k}_B"] for k in ("cpk27", "cpk28", "cpk29", "swk27", "swk28", "swk29", "mccs27", "mccs28", "mccs29", "mats")})
 one("每顆 ASIC 的 IT 資本支出取上游低值（TPU 15、其他 12 千美元；2026 份額重新校準）", "低值", {"it_tpu": 15.0, "it_asic": 12.0}, kind="量")
 asb = m.run()["asm"]; cyb = m.run()["cy"]
-one("AI IT 資本支出與 ASIC 系統市場 2027 年起持平在 2026 年（極端案）", "持平", {}, {"cy_k": {y: cyb[2026].v / cyb[y].v for y in range(2027, 2033)}, "as_k": {y: asb[2026].v / asb[y].v for y in range(2027, 2033)}}, "量")
+one("AI 兩個市場 2027 年起持平在 2026 年（極端案）", "持平", {}, {"cy_k": {y: cyb[2026].v / cyb[y].v for y in range(2027, 2033)}, "as_k": {y: asb[2026].v / asb[y].v for y in range(2027, 2033)}}, "量")
 # 三層協調 C4 另一側讀數（tools/coord/README.md 固定規格）：情境 B、C 的產業量 CY2027 起 × 另一側讀數比值（只在對帳中年份），情境 A 不縮放，2026 年校準份額不重算。
 # 與 Coord 頁兩讀數表（coord_alt.json 整本重建）同一算法，建置時核對兩者相等。
 ar = {y: (alt[f"SIF_DeployGW_AltRatio_{y}"] if alt[f"SIF_RecoFlag_{y}"] == 1 else 1.0) for y in (2027, 2028, 2029)}
 one("產業部署 GW 改用另一側讀數（情境 B、C 的產業量 CY2027 起 × 另一側讀數比值；三層協調 C4 規格，＝Coord 頁另一側讀數）", "×AltRatio（B、C）", {f"wta_{y % 100}": ar[y] for y in ar}, kind="量")
 ak = {y: ar[min(y, 2029)] for y in YF}
-one("產業部署 GW 改用另一側讀數，三個情境都乘（情境 A 也縮放；只供對照，不是 C4 規格）", "×AltRatio（A、B、C）", {}, {"cy_k": ak, "as_k": ak}, "量")
+one("三個情境（含樂觀）的產業量都乘另一側讀數（情境 A 也縮放；只供對照，不是 C4 規格）", "×AltRatio（A、B、C）", {}, {"cy_k": ak, "as_k": ak}, "量")
 pair("CCS 分部利益率（三情境、各年） −0.5pt／+0.5pt", "−0.5pt", "+0.5pt", (scen(MC, lambda v: v - 0.005), {}), (scen(MC, lambda v: v + 0.005), {}))
 pair("CCS 分部利益率（三情境、各年） −1pt／+1pt", "−1pt", "+1pt", (scen(MC, lambda v: v - 0.01), {}), (scen(MC, lambda v: v + 0.01), {}))
 pair("ATS 分部利益率（三情境） −1pt／+1pt", "−1pt", "+1pt", (scen(["mats"], lambda v: v - 0.01), {}), (scen(["mats"], lambda v: v + 0.01), {}))
@@ -71,7 +79,10 @@ pair("DCF 權重 30%／70%", "30%", "70%", ({"tp_w_dcf": 0.3}, {}), ({"tp_w_dcf"
 pair("情境權重 全押C／全押A", "C 100%", "A 100%", ({"tp_wA": 0, "tp_wB": 0, "tp_wC": 1}, {}), ({"tp_wA": 1, "tp_wB": 0, "tp_wC": 0}, {}), "估值")
 one("同業比較法：只用美股 EMS（Flex、Jabil）", "2 家", {}, {"peer_set": ["pe_flex", "pe_jbl"]}, "估值")
 one("同業比較法：只用台灣伺服器代工（鴻海、廣達、緯穎）", "3 家", {}, {"peer_set": ["pe_hh", "pe_qci", "pe_wiw"]}, "估值")
-one("同業比較法：同業不含 Jabil（12 月財報後跳漲，倍數可能偏高）", "4 家", {}, {"peer_set": ["pe_flex", "pe_hh", "pe_qci", "pe_wiw"]}, "估值")
+one("同業比較法：不加智邦（v0.1 的 5 家）", "5 家", {}, {"peer_set": ["pe_flex", "pe_jbl", "pe_hh", "pe_qci", "pe_wiw"]}, "估值")
+one("情境權重改 30／50／20（智邦、Arista、奇鋐、Dell 用的權重）", "30／50／20", {"tp_wA": 0.3, "tp_wB": 0.5, "tp_wC": 0.2}, kind="估值")
+one("現金流折現單獨看（權重 100%）", "DCF 100%", {"tp_w_dcf": 1.0}, kind="估值")
+one("同業比較法單獨看（權重 100%；含歷史倍數調整）", "同業 100%", {"tp_w_dcf": 0.0}, kind="估值")
 one("同業比較法不加歷史倍數調整（係數 1）", "係數 1", {}, {"rm_off": True}, "估值")
 one(f"同業比較法：改用本公司現價前瞻 P/E（{B['pe_own']:.2f} 倍；不調整）", "本公司", {}, {"peer_set": ["pe_own"], "rm_off": True}, "估值")
 

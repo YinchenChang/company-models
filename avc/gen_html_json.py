@@ -249,7 +249,7 @@ SPEC = {
     ["FY2026 錨點（前三季財報實績與第四季假設）", ["q3_rev", "q3_gp", "q3_oi", "q3_pbt", "q3_ni", "ytd_rev", "ytd_gp", "ytd_oi", "ytd_pbt", "ytd_ni", "ytd_eps", "q4g", "q_gm", "q_opx", "q_nop", "q_nir", "sh_9m", "q_sh"]],
     ["營業費用、業外、稅與股數（FY2027 起）", ["phi", "opx_adj", "nop_f", "nir_f", "sh_g"]],
     ["匯率", ["fx"]],
-    ["股價、市場倍數與共識目標價", ["px", "pe_ttm", "cons_tp", "cons_feps"]],
+    ["股價、市場倍數與共識目標價", ["px", "px_date", "ntm_x", "pe_ttm", "cons_tp", "cons_feps"]],
     ["目標價規則", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf"]],
     ["延伸期收斂法（FY2030–FY2032）", ["tp_g", "fade_gA", "fade_gB", "fade_gC", "nim10_f"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_du", "beta_de", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
@@ -269,7 +269,7 @@ post(cfg)
 import html13  # noqa: E402
 _PL = wb["PL"]
 H = {
-    "ver": "v0.3.11",
+    "ver": "v0.4",
     "units_chart": lambda pB, hB: {
         "type": "theme", "title": "液冷、AI 氣冷與機構、一般伺服器與網通、非伺服器營收（情境 B，十億元）與奇鋐液冷有效份額（右軸）", "x": f"@PL!D{hB}:G{hB}",
         "fmt": "n0", "fmt_r": "p1", "stack": True, "pad": 1.25, "total": f"@PL!D{pB('營收')}:G{pB('營收')}",

@@ -181,6 +181,13 @@
      "anchor_close": 94.029999
     }
    ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C36",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "300502.SZ"
   }
  ]
 }

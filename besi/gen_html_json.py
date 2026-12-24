@@ -218,6 +218,7 @@ SPEC = {
     ["毛利、營業費用、稅與股數", SK["G"]],
     ["估值、共識與對帳來源", SK["H"]],
     ["目標價規則與收斂法", _J + [k for k in SK.get("M2", []) if k not in _DCFK + _CAPK + _FCK]],
+    ["目標時點與每股盈餘的年度權重（由股價日自動算）", ["px_d", "tgt_d", "ntm_a", "ntm_b", "ntm_c"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", [k for k in _DCFK if k in I]],
     ["資本結構、淨現金與股數（評價用）", _CAPK],
     ["自由現金流（折舊、資本支出、營運資金）", _FCK],
@@ -238,7 +239,7 @@ def _v13(cfg):
     fx_ = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip() == p)
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.2.7"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.2.8"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n1", "€M": "n1", "百萬股": "n1", "€": "n2", "x": "n3", "EB": "n2", "Gb": "n1", "層": "n1", "百萬顆": "n0", "百萬顆當量": "n0", "台": "n0", "千片": "n0", "千片當量": "n1", "€M／千片當量": "n3"}.get(str(u).strip(), "n2")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----

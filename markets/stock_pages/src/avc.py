@@ -19,6 +19,7 @@ shr = m.blk("表1", "B", "奇鋐有效份額", nth=1)
 lcB = m.summ("圖6", "B", "液冷營收")
 lcA = m.summ("圖6", "A", "液冷營收"); lcC = m.summ("圖6", "C", "液冷營收")
 epsB_ = m.summ("表1", "B", "EPS")
+rev27 = m.summ("表1", "B", "營收")[2]
 pe27 = calc("表1", "現價 ÷ 2027 年每股盈餘（基準）", px / epsB_[2], f"{m.px_cell} ÷ PL 摘要 EPS FY2027")
 tf27 = N("表1", "TrendForce 2027 年液冷滲透率（顆數口徑）", "Recon", f"B{r('Recon', 'CY2027 液冷滲透率')}")
 f_gw = calc("圖9", "部署量 2028 ÷ 2026", gwB[2] / gwB[0], "PL 情境 B 部署 GW FY2028 ÷ FY2026")
@@ -34,7 +35,7 @@ c1 = card("c1", "圖 1", "把量換低、把估值設定換掉，評等會變嗎
           f"<b>{m.vol_sentence()}</b>" + (f"測過的讀法裡會改變評等的：{flip_txt}。" if flip else "圖上其他讀法也都不改變評等。"),
           m.body1, m.how1, m.src1)
 props = [["部署量（產業每年新增的 AI 電力）", f"2026 年 {fmt(gwB[0], 1)} GW → 2028 年 {fmt(gwB[2], 1)} GW（{fmt(f_gw, 2)} 倍）", "讀自上游 Siliconomics；資料中心層的讀數較低（圖 7）"],
-         ["液冷滲透率", f"2026 年 {pct(penB[0], 0)} → 2027 年 {pct(penB[1], 0)} → 2028 年 {pct(penB[2], 0)}", f"假設值。TrendForce 2027 年是 {pct(tf27, 0)}，但它按顆數算、模型按 GW 算，口徑不同"],
+         ["液冷滲透率", f"2026 年 {pct(penB[0], 0)} → 2027 年 {pct(penB[1], 0)} → 2028 年 {pct(penB[2], 0)}", f"假設值。公司 11-10 法說：2027 年底前 GPU 與 ASIC 運算晶片專案 100% 採水冷 [Interested-party]，高於模型 2028 年的 {pct(penB[2], 0)}；TrendForce 2027 年是 {pct(tf27, 0)}（按顆數算，口徑不同）。這組數字與雙鴻共用，這次先不改；代價是基準 2027 年營收只有 {fmt(rev27, 0)} {m.munit}，低於 10、11 月營收年化的約 277 {m.munit}，等於假設明年零成長"],
          ["每 GW 液冷內容", f"2026 年 {fmt(cont[0], 0)} → 2027 年 {fmt(cont[1], 0)} → 2028 年 {fmt(cont[2], 0)} 百萬美元", "新一代機架每 GW 的機架數較少，模型另加內容調整（假設）後大致持平"],
          ["奇鋐份額", f"2026 年 {pct(shr[0], 1)} → 2028 年 {pct(shr[2], 1)}", "2026 年由券商說的液冷占營收比重反推（公司未揭露），之後每年下滑是假設"],
          ["估值", f"現價是基準情境 2027 年每股盈餘的 {fmt(pe27, 1)} 倍", f"同業比較法按十年歷史倍數乘上 {fmt(m.rm, 2)}（表 3）"]]
@@ -78,7 +79,7 @@ sec6 = sec("s6", "6　驅動因子（含分部營收推導）") + c6 + c7
 # ───────── 7 專屬模組：液冷 ─────────
 assert penA[0] == penB[0] == penC[0]
 c8 = card("c8", "圖 8", "液冷滲透率：三個情境差多少？",
-          f"2028 年：樂觀 {pct(penA[2], 0)}、<b>基準 {pct(penB[2], 0)}</b>、保守 {pct(penC[2], 0)}；2026 年三情境同為 {pct(penB[0], 0)}。這一項是假設值，沒有公司揭露。",
+          f"2028 年：樂觀 {pct(penA[2], 0)}、<b>基準 {pct(penB[2], 0)}</b>、保守 {pct(penC[2], 0)}；2026 年三情境同為 {pct(penB[0], 0)}。這一項是假設值；公司只說過 2027 年底前新專案 100% 採水冷，沒有揭露全年平均。",
           line_chart(Y4, [{"name": "樂觀", "y": [v * 100 for v in penA], "color": C[1], "dash": True, "label_pts": [1, 3]}, {"name": "基準", "y": [v * 100 for v in penB], "color": C[0], "label_pts": [0, 1, 2, 3]},
                           {"name": "保守", "y": [v * 100 for v in penC], "color": C[2], "dash": True, "label_pts": [1, 3]}], "%（按部署 GW 計）", ymin=0),
           f"滲透率＝當年新部署的 AI 電力中採用液冷的比重（按 GW 計）。研調 TrendForce 的 2027 年數字是 {pct(tf27, 0)}（按顆數計，口徑不同，不能直接相比）。", "PL 三情境推導區塊的液冷滲透率列；Recon 研調對照列。")
@@ -99,7 +100,10 @@ j = r("Recon", "FY2028 EPS vs")
 gs28 = N("表7", "2028 年每股盈餘 高盛", "Recon", f"B{j}"); d28 = N("表7", "2028 年每股盈餘差距（基準對高盛）", "Recon", f"F{j}"); d28A = N("表7", "2028 年每股盈餘差距（樂觀對高盛）", "Recon", f"D{j}")
 j2 = r("Recon", "FY2027 液冷 ÷ 營收 vs")
 kg = N("表7", "凱基 2027 年液冷占營收（超過）", "Recon", f"B{j2}"); mlc = N("表7", "模型基準 2027 年液冷占營收", "Recon", f"E{j2}")
-extra = [["2028 年每股盈餘（基準）對 高盛", f"{fmt(epsB[3], 1)} {un}", f"{fmt(gs28, 1)} {un}", f"模型低 {pct(abs(d28), 0)}；樂觀情境則高 {pct(d28A, 0)}"],
+cf = N("表7", "市場共識未來 12 個月每股盈餘", "In", f"E{r('In', 'cons_feps', exact=True)}")
+nx = N("表7", "現價日起算 12 個月落在 2027 年的比重", "In", f"E{r('In', 'ntm_x', exact=True)}")
+nb = calc("表7", "模型未來 12 個月每股盈餘（基準）", (1 - nx) * epsB[1] + nx * epsB[2], "PL 摘要 EPS FY2026、FY2027 依天數加權（In 頁 ntm_x）")
+extra = [["未來 12 個月每股盈餘（基準）對 市場共識", f"{fmt(nb, 1)} {un}", f"{fmt(cf, 1)} {un}", f"模型{'低' if nb < cf else '高'} {pct(abs(calc('表7', '模型 ÷ 共識 − 1（未來 12 個月）', nb / cf - 1, '模型未來 12 個月每股盈餘 ÷ In 頁 cons_feps − 1')), 0)}；共識是 10-01、第三季財報前的數字"],
          ["2027 年液冷占營收（基準）對 凱基", pct(mlc, 0), f"超過 {pct(kg, 0)}", "模型較低"]]
 sec8 = m.sec_recon(extra_rows=extra)
 
@@ -123,7 +127,7 @@ e27 = m.e27
 obs = [f"<b>評等：{m.rate}。</b>加權目標價 {fmt(tp, 0)} 元，比現價{'低' if m.up < 0 else '高'} {pct(abs(m.up), 1)}。{m.boundary_sentence()}",
        f"<b>量換低，評等不變。</b>改用資料中心層讀數，目標價 {fmt(m.tp_alt, 0)} 元（{spct(m.alt_d)}），比現價低 {pct(abs(m.up_alt), 1)}，仍在中立範圍。" if m.rate_alt == m.rate else f"<b>量換低，評等會變。</b>{m.vol_sentence()}",
        f"<b>{'評等的關鍵是歷史倍數折扣。' if rating(U(m.norm)) != m.rate else '目標價最敏感的是歷史倍數折扣。'}</b>同業前瞻本益比中位數 {fmt(m.pe_peer, 1)} 倍，模型按十年歷史乘上 {fmt(m.rm, 2)}；不乘，加權目標價 {fmt(m.norm, 0)} 元、{rating(U(m.norm))}。",
-       f"<b>成長靠液冷。</b>基準情境液冷營收 2026 → 2028 年是 {fmt(f_lc, 2)} 倍，來自部署量（{fmt(f_gw, 2)} 倍）與滲透率（{fmt(f_pen, 2)} 倍）；份額是減項（{fmt(f_shr, 2)} 倍）。滲透率與份額是模型假設，公司沒有揭露。",
+       f"<b>成長靠液冷。</b>基準情境液冷營收 2026 → 2028 年是 {fmt(f_lc, 2)} 倍，來自部署量（{fmt(f_gw, 2)} 倍）與滲透率（{fmt(f_pen, 2)} 倍）；份額是減項（{fmt(f_shr, 2)} 倍）。滲透率與份額是模型假設：公司給過 2027 年底的滲透率說法（新專案 100% 水冷），沒有給份額。",
        f"<b>模型比券商保守。</b>2027 年每股盈餘基準 {fmt(epsB[2], 1)} 元，相對 {len(e27)} 個券商來源是 {spct(min(d for _, _, d in e27), 0)}～{spct(max(d for _, _, d in e27), 0)}；2028 年基準 {fmt(epsB[3], 1)} 元，比高盛 {fmt(gs28, 1)} 元低 {pct(abs(d28), 0)}。券商數字是 8–10 月的。"]
-sec1, banner, obs = m.core(sec1, banner, obs, "液冷的成長是真的，但價格已經反映。", "液冷滲透率與奇鋐份額（公司不揭露，是模型假設）、每季液冷營收占比；券商是否續上修 2028 年獲利。", "情境差在產業部署量、液冷滲透率與奇鋐份額。")
+sec1, banner, obs = m.core(sec1, banner, obs, f"液冷的成長是真的，但價格已經反映大半。評等由估值倍數決定，不是液冷：同業本益比照十年歷史乘 {fmt(m.rm, 2)}，把同業比較由 {fmt(m.tp_craw, 0)} 壓到 {fmt(m.tp_cadj, 0)} 元；不壓的話上檔是 {spct(U(m.norm))}" + ("，離買進的 +25% 只差一點。" if 0 <= 0.25 - U(m.norm) < 0.05 else f"，{rating(U(m.norm))}。"), "液冷滲透率是否如公司所說在 2027 年底到 100%、奇鋐份額（公司不揭露，是模型假設）、每季液冷營收占比；券商是否續上修 2028 年獲利。", "情境差在產業部署量、液冷滲透率與奇鋐份額。")
 m.finish("奇鋐（3017）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)

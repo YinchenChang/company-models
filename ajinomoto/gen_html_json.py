@@ -148,7 +148,7 @@ SPEC = {
   [B_CO, [
     ["全公司錨點與實績", ["f_rev", "f_bp", "f_oi", "f_ni", "f_eps", "q1_rev", "q1_bp", "q1_ni", "q1_eps", "h1_rev", "h1_bp", "h1_ni", "h1_eps", "a_rev", "a_bp", "a_oi", "a_ni", "a_eps", "a_da", "a_cx"]],
     ["淨利與股數", ["ni_bp", "sh_g", "so"]],
-    ["股價與市場倍數", ["px", "pe_cf", "fpe", "cons_feps", "cons_tp"]],
+    ["股價與市場倍數", ["px", "pe_cf", "fpe", "cons_feps", "cons_tp", "px_d", "tgt_d", "ntm_a", "ntm_b", "ntm_c"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta", "beta_u", "beta_u_food", "beta_u_chem", "beta_w_fm", "beta_du", "beta_de", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金；da_rev、cx_rev 另供 PL 頁自由現金流列）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc", "da_rev", "cx_rev"]],
@@ -209,7 +209,7 @@ def _v13():
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.10"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "¥": "n2", "十億股": "n3", "x": "n3", "百萬顆": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：≤200 字白話＋對帳中揭露句；評等規則與 Comparable 說明移到估值章 ----
@@ -368,7 +368,7 @@ def _v13():
     seg_chart = {"type": "theme", "title": "FM 營收（情境 B，十億日圓）與有效加速器顆數（百萬顆，右軸）", "x": f"@PL!D{hdrB}:G{hdrB}", "fmt": "n0", "fmt_r": "n1", "stack": True, "pad": 1.25,
                  "bars": [{"name": f"@PL!A{r_fmai}", "y": f"@PL!D{r_fmai}:G{r_fmai}", "color": "#0b7a80"}, {"name": f"@PL!A{r_fmn}", "y": f"@PL!D{r_fmn}:G{r_fmn}", "color": "#6fc7cb"}],
                  "lines": [{"name": [f"@PL!A{r_eff}"], "y": f"@PL!D{r_eff}:G{r_eff}", "axis": "r", "color": "#3b3838", "labels": True}],
-                 "caption": "長條＝FM 營收的 AI 用與非 AI 部分；折線＝有效加速器顆數（NVIDIA ＋ 面積係數 × 非 NVIDIA；情境 B 在 CY2028 起顆數低於原始值）。FY2027 起需求高於可出貨量上限，出貨由上限決定。FY2026 為校準年。"}
+                 "caption": "長條＝FM 營收的 AI 用與非 AI 部分；折線＝有效加速器顆數（NVIDIA ＋ 面積係數 × 非 NVIDIA；情境 B 在 CY2028 起顆數低於原始值）。基準情境的需求低於可出貨量上限，出貨由需求決定。FY2026 為校準年。"}
     dr = S["drivers"]["blocks"]
     S["drivers"].update(title="驅動因子：分部營收推導")
     S["drivers"].pop("intro", None)

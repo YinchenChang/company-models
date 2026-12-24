@@ -1,17 +1,19 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2
 px,168.85,US$,Verified,,,markets/invest_map/data/closes_extra_20261221_b1.csv（Yahoo 日線收盤）,2026-12-18,股價（2026-12-18 收盤）,stockanalysis 統計頁同值 168.85
+px_date,46374,日期,Verified,,,股價日（px 列 date）的 Excel 日期序號,2026-12-18,股價日（同業法的目標時點由此自動推算）,每週換價時自動更新
+fy28_end,47020,日期,Derived,,,公司會計年度到 9 月最後一個週日；FY2028＝2028-09-24,,FY2028 結束日,同業法權重：目標時點（股價日＋12 個月）後 FY2028 剩幾天
 tp_w_dcf,0.5,%,Assumed,0.3,0.7,常設規則：DCF 與 Comparable 各半,,目標價中 DCF 的權重；其餘為 Comparable,Sens：0.3／0.7
 tp_wA,0.25,%,Assumed,0,1,docs/plan/個股DCF標準規格.md 第 3 節預設 25／50／25,,情境權重 A（樂觀）,三者合計應為 100%；低／高＝0／1（Sens：情境權重全押 C／全押 A）
 tp_wB,0.5,%,Assumed,0,1,同上,,情境權重 B（基準）,低／高＝0／1（Sens：情境權重全押 C／全押 A）
 tp_wC,0.25,%,Assumed,0,1,同上,,情境權重 C（保守）,低／高＝0／1（Sens：情境權重全押 C／全押 A）
-gw_2026,23.3995380420639,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
-cgw_2026,33.41403216,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與快照核對
-gw_2027,30.452869226752,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
-cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與快照核對
-gw_2028,34.4838856394092,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
-cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與快照核對
-gw_2029,33.4966195485075,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
-cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與快照核對
+gw_2026,23.3995380420639,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
+cgw_2026,33.41403216,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與現行快照逐值核對
+gw_2027,30.452869226752,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
+cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與現行快照逐值核對
+gw_2028,34.4838856394092,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
+cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與現行快照逐值核對
+gw_2029,33.4966195485075,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
+cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與現行快照逐值核對
 mkt_g30,0.05,%,Assumed,-0.1,0.15,無（Siliconomics 只到 CY2029）,,CY2030–CY2032 AI IT 資本支出年增,延伸期假設；Sens：−10%／＋15%
 ap_fy26,6.5,US$B,Assumed,5.5,7.5,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 附註 2 Concentrations：兩大客戶各占營收 22%、20%（約 95、86 億美元），Apple 與 Samsung 各 10% 以上,2026-11-04,FY2026 Apple 數據機（晶片）營收,推論：Apple 為兩大客戶之一（約 86–95 億美元）扣 QTL 權利金約 20–25 億美元（Assumed）；公司未揭露 Apple 晶片營收
 ap_r27_A,0.25,x,Assumed,0.08,0.25,MacRumors 2026-07-29 轉述執行長：Apple 份額遠低於原估 20%；Fierce 轉述 TechInsights：iPhone 18 只有美版 Pro Max 用高通數據機,2026-07-29,FY2027 Apple 晶片營收 ÷ FY2026（情境 A）,10-K：預期 Apple 往後主要用自研數據機
@@ -88,13 +90,15 @@ int_inc,0.35,US$B,Assumed,0.2,0.5,Qualcomm FY2026 10-K（2026-11-04 申報，SEC
 int_exp,0.9,US$B,Derived,0.85,0.95,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：利息費用 6.89 億美元；2026-11 新發 40 億美元優先債（票息 5.000–5.800%，8-K 2026-11-13）,2026-11-13,利息費用（每年）,＝6.89＋40 × 加權票息約 5.38%（Derived）
 tax_r,0.15,%,Assumed,0.12,0.19,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：FDDEI 13% 有效稅率；FY2026 GAAP −45%（遞延稅資產備抵迴轉 57 億美元，一次性）,,GAAP 有效稅率（FY2027 起）,
 tax_ng,0.13,%,Interested-party,0.12,0.15,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 non-GAAP 稅率約 13%（第一季 13.5%、其餘 12.5%）,,non-GAAP 稅率（只用於 non-GAAP EPS）,
-bb_r,0.025,%,Assumed,0,0.04,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：稀釋加權股數 FY2025 11.05 → FY2026 10.73 億股（−2.9%）；買回授權餘額 195.51 億美元,,每年股數淨減少率（買回）,
+bb_pay,1,x,Assumed,0.5,1.6,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：現金流量表買回 FY2025 87.91、FY2026 78.17 億美元；同期營業現金流 − 資本支出 − 股利約 90、48 億美元，相當於 98%、163%（Derived；FY2026 的差額由手上現金補）,2026-11-04,買回金額 ÷ 可用現金（自由現金流＋股票薪酬 − 稅後淨利息 − 股利）,取代前版「每年股數淨減 2.5%」：那個假設一年約需 88 億美元，超過模型自己的現金流。高＝FY2026 實際比例，不能長期維持
+bb_px,1.15,x,Assumed,1,1.3,買回分散在未來幾年，均價取現價與一年後價格的中間；與記憶體三檔同一規則,,未來買回均價 ÷ 現價,低＝現價、高＝現價 × 1.3
 dps_g,0.04,%,Assumed,0,0.07,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 每股股利 3.62 美元（FY2025 3.48）,,每股股利年增,
 da_r,0.037,%,Derived,0.032,0.042,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：折舊攤銷 FY2026 16.30 億美元 ÷ 營收 431.2 億＝3.8%,,折舊攤銷占營收,
 cx_r,0.045,%,Assumed,0.03,0.06,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：資本支出 FY2025 11.92、FY2026 24.94 億美元（占營收 2.7%、5.8%；資料中心投入）,,資本支出占營收,
 nwc_r,0.15,%,Assumed,0.05,0.25,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：存貨 FY2025 65.26 → FY2026 86.40 億美元,,營運資金增加 ÷ 營收增加,營收減少時營運資金同比例釋出
 rf,0.0498,%,Verified,,,美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）：2026-12-18 為 4.98%,2026-12-18,無風險利率（美國 10 年期公債殖利率）,與股價日同日；原值 5.08%（2026-12-02，software_ai/data/market_params_20261218.json）
 beta_u,1.884,x,Analogy,1.584,2.184,自算產業 β：US 半導體 同業 13 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 ^GSPC（S&P 500）迴歸，Hamada 去槓桿、現金修正）2.32；Blume 調整 0.67 × 2.32 ＋ 0.33＝1.884（docs/plan/自算產業β_20261105.md；同 arm/ 的 beta_u）,2026-11-05,產業無槓桿 β：自算 US 半導體（Blume 調整後）,低／高＝β_u ∓ 0.3，各自依本公司 D/E 重新加槓桿（專案 β 敏感度規則）；取代原 stockanalysis 原始 β 1.73 經 Blume（v0.1 修正）
+beta_own,1.385,x,Interested-party,,,stockanalysis 原始 β 1.73（2026-12-21 查）→ Blume 調整 1.489 → 以 D/E 0.088、稅率 15% 去槓桿 1.385,2026-12-21,高通自己的無槓桿 β（只用於 Sens）,基準用產業 β（共用規則）
 beta_adj,0.0,x,Assumed,-0.3,0.3,專案規則：β_u ± 0.3 後重新加槓桿,,無槓桿 β 調整（Sens 用；基準 0）,
 erp,0.05,%,Assumed,0.04,0.06,docs/plan/個股DCF標準規格.md：預設 5%,,股權風險溢酬 ERP,Sens：4%／6%
 kd,0.0538,%,Derived,,,8-K 2026-11-13：五檔優先債票息 5.000%、5.150%、5.350%、5.600%、5.800%（金額加權約 5.38%）,2026-11-13,稅前債務成本 kd,
@@ -107,18 +111,19 @@ debt_v,15.606,US$B,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC acc
 lease_v,0.88,US$B,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 營業租賃負債 1.21＋7.59 億美元,2026-09-27,租賃負債,
 cash_v,7.681,US$B,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：現金 46.36＋有價證券 30.45 億美元（無受限現金）,2026-09-27,現金與有價證券,
 inv_v,2.0,US$B,Verified,0,2.0,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 第 7A 項：非上市權益投資（含權益法）帳面 20 億美元,2026-09-27,非營業權益投資（帳面）,非上市帳面不等於可變現價值；Sens 設 0
-sh_v,1.073,十億股,Verified,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 第四季稀釋股數 10.73 億股,2026-09-27,評價用稀釋股數,"Amazon 認股權證 2,500 萬股（已既得約 400 萬股，履約價 161.26 美元）未計入"
-amzn_w,0.025,十億股,Verified,,,"Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 附註：Amazon 認股權證最多 2,500 萬股（履約價 161.26 美元；已既得約 400 萬股）",2026-09-27,Amazon 認股權證股數（只用於 Sens）,基準不計入（多數未既得；既得部分以庫藏股法稀釋不到 0.1%）
+sh_v,1.073,十億股,Verified,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 第四季稀釋股數 10.73 億股,2026-09-27,評價用稀釋股數,Amazon 認股權證另計（amzn_w、amzn_k）
+amzn_w,0.025,十億股,Verified,,,"Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 附註：Amazon 認股權證最多 2,500 萬股（履約價 161.26 美元；已既得約 400 萬股）",2026-09-27,Amazon 認股權證股數（含未歸屬；用庫藏股法計入評價股數）,模型的資料中心營收可能含 Amazon 訂單，所以連未歸屬的也算；股價只比履約價高一點，實際稀釋很小。Sens 另列「25 百萬股全額計入」
+amzn_k,161.26,US$,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 附註：Amazon 認股權證履約價 161.26 美元,2026-09-27,Amazon 認股權證履約價,
 stub_frac,0.2603,年,Derived,,,＝(2026-12-31 − 2026-09-27) ÷ 365,,Stub 期長度（資產負債表日 → 評價日 2026-12-31）,
 stub_div,0.987,US$B,Derived,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：每季股利 0.92 美元 × 10.73 億股,,Stub 期股利（一季）,stub 期買回未計（未揭露）
 dps_tgt,3.62,US$,Verified,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 每股股利 3.62 美元,,評價日到目標時點的每股股利,規格：最近一次已發放年度股利
 t_tgt,1.0,年,Derived,,,目標價為 12 個月後,,目標時點距評價日,
-pe_mtk,35.09,x,Interested-party,,,"mediatek/dist/20261207_聯發科個股模型_v0.3.8.xlsx Val!B61（前瞻 P/E，已換至 2026-12-18 收盤 3,630）",2026-12-18,同業前瞻 P/E：聯發科（2454.TW）,共識 EPS 未隨股價日更新（假設不變）
-pe_arm,75.86,x,Interested-party,,,stockanalysis 統計頁 Forward PE 60.98（2026-12-11 收盤 156.95）× 12-18 收盤 195.25 ÷ 156.95,2026-12-18,同業前瞻 P/E：Arm（ARM）,共識 EPS 未隨股價日更新（假設不變）
-pe_nxpi,16.26,x,Interested-party,,,stockanalysis 統計頁 Forward PE 14.73（2026-10-27 盤中 247.81）× 12-18 收盤 273.59 ÷ 247.81,2026-12-18,同業前瞻 P/E：NXP（NXPI）,共識 EPS 未隨股價日更新（假設不變）
-pe_avgo,19.8,x,Interested-party,,,stockanalysis 統計頁 Forward PE 19.80（2026-12-18 收盤 391.05）,2026-12-18,同業前瞻 P/E：Broadcom（AVGO）,共識 EPS 未隨股價日更新（假設不變）
-pe_amd,34.04,x,Interested-party,,,stockanalysis 統計頁 Forward PE 34.04（2026-12-18 收盤 512.84）,2026-12-18,同業前瞻 P/E：AMD（AMD）,共識 EPS 未隨股價日更新（假設不變）
-pe_own,17.55,x,Interested-party,,,stockanalysis 統計頁 Forward PE 17.55（2026-12-18 收盤 168.85）,2026-12-18,本公司前瞻 P/E,
+pe_mtk,23.7437,x,Interested-party,,,"stockanalysis 預測頁（S&P Global 共識，2026-12-16，23 家，第三季財報後）：FY2026 73.12、FY2027 154.67 元，折成未來 12 個月 152.88；前瞻 P/E＝12-18 收盤 3,630 ÷ 該值",2026-12-18,同業前瞻 P/E：聯發科（2454.TW）,v0.2 起用財報後的共識 EPS；每週按收盤換算。這是賣方共識，不是本專案的預估：聯發科模型 v0.4（2026-12-24）基準情境 FY2027 每股盈餘 128.5 元，比共識 154.67 低約 17%
+pe_arm,68.0361,x,Interested-party,,,stockanalysis 預測頁（2026-11-17，第二季財報後，39 位）：FY2027 2.27、FY2028 3.09 美元，折成未來 12 個月 2.87；前瞻 P/E＝12-18 收盤 195.25 ÷ 該值,2026-12-18,同業前瞻 P/E：Arm（ARM）,v0.2 起不進基準名單，只列對照（授權商，不賣晶片）
+pe_nxpi,14.9664,x,Interested-party,,,Yahoo Finance 共識（2026-11-17，第三季財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：FY2026 15.17、FY2027 18.35 美元，折成未來 12 個月 18.28；前瞻 P/E＝12-18 收盤 273.59 ÷ 該值,2026-12-18,同業前瞻 P/E：NXP（NXPI）,v0.2 起用財報後的共識 EPS；每週按收盤換算
+pe_avgo,18.3186,x,Interested-party,,,stockanalysis 預測頁（2026-12-10 更新，財報後）：FY2027 19.76、FY2028 30.69 美元，按月數折成未來 12 個月 21.35；前瞻 P/E＝12-18 收盤 391.05 ÷ 該值,2026-12-18,同業前瞻 P/E：Broadcom（AVGO）,v0.2 起用財報後的共識 EPS；每週按收盤換算
+pe_amd,29.4218,x,Interested-party,,,Yahoo Finance 共識（2026-11-17，第三季財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：FY2026 8.08、FY2027 17.64 美元，折成未來 12 個月 17.43；前瞻 P/E＝12-18 收盤 512.84 ÷ 該值；v0.2 起不進基準名單，只列對照,2026-12-18,同業前瞻 P/E：AMD（AMD）,v0.2 起用財報後的共識 EPS；每週按收盤換算
+pe_own,16.5551,x,Interested-party,,,stockanalysis 預測頁（2026-11-18，第四季財報後，27 位）：FY2027 9.57、FY2028 12.18 美元，折成未來 12 個月 10.20；前瞻 P/E＝12-18 收盤 168.85 ÷ 該值,2026-12-18,本公司前瞻 P/E,
 h10_own,15.20625,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：高通,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
 h10_mtk,18.127,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：聯發科,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
 h10_avgo,15.77675,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：Broadcom,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）

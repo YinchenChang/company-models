@@ -49,7 +49,7 @@ cfg = {
  "ticker": "GOOGL",
  "thesis": "@README!A3",
  "question": "Search & other 在 C 情境（AI 助理分流、每次查詢變現下降）下 FY2028 營收與利益率會掉多少，Google Cloud 的 AI 營收能否抵銷；加計 AI 折舊與股權發行後的每股價值",
- "scenarios": [{"key": "A", "name": "情境 A（AI 搜尋擴大變現）"}, {"key": "B", "name": "情境 B（近四季成長收斂；基準）"}, {"key": "C", "name": "情境 C（查詢分流、變現下降）"}],
+ "scenarios": [{"key": "A", "name": "情境 A（AI 搜尋擴大變現）"}, {"key": "B", "name": "情境 B（第三季實績起收斂；基準）"}, {"key": "C", "name": "情境 C（查詢分流、變現下降）"}],
  "sections": [
   {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "kv", "items": [["投資建議", "@README!A5"], ["重點觀察一", "@README!A6"], ["重點觀察二", "@README!A7"], ["重點觀察三", "@README!A8"]]},
@@ -140,21 +140,21 @@ SVC = "搜尋、YouTube 與訂閱（Google Services）"; CLD = "Google Cloud（�
 SPEC = {
  "in_skip": ["H", "J"],
  "in_groups": [
-  [SVC, [["成長路徑與搜尋情境軸", ["conv_n", "g0s_q", "gl_search", "gl_yt", "gl_net", "gl_subs", "dA", "mA", "dC", "mC", "inc_m"]],
+  [SVC, [["成長路徑與搜尋情境軸", ["conv_n", "g0s_q", "g0s_adj", "gl_search", "gl_yt", "gl_net", "gl_subs", "dA", "mA", "dC", "mC", "inc_m"]],
          ["利益率、非 AI 資本支出與 Alphabet 層級費用", ["m_yt", "m_net", "m_subs", "cx_svc", "abc_rate", "mb_ttm"]],
-         ["估值倍數（數位廣告、訂閱影音同業）", _sel("C2", lambda k: k.startswith(("pm_ads", "pm_subs"))) + ["mult_ads_own", "ads_mode"]]]],
+         ["估值倍數（數位廣告、訂閱影音同業）", _sel("C2", lambda k: k.startswith(("pm_ads", "pm_subs"))) + ["mult_meta_core", "mult_ads_own", "ads_mode", "meta_px", "meta_sh", "meta_nd", "meta_nc", "meta_e26", "meta_e27", "meta_e28"]]]],
   [CLD, [["AI 容量與擴產速度", _sel("D", lambda k: not k.startswith("tpu"))],
          ["TPU", _sel("D", lambda k: k.startswith("tpu")) + ["tpu_2h", "tpu_yr", "tpu_m"]],
          ["每 MW 價格（k）與 Tokenomics 成本", ["kl_px", "ks_px", "long_sh"] + _sel("E", lambda k: (k[:3] in ("he_", "opx", "cit", "dpi") or k.startswith("cap_")) or k in ("gpuhr_h", "cfac"))],
-         ["機房、折舊與在建工程", ["selfb", "life_it", "life_fac", "life_na", "phi_0", "da_base", "cip_0", "cip_it"]],
+         ["機房、折舊與在建工程", ["selfb", "life_it", "life_fac", "life_na", "phi_0", "phi_q4", "phi_c27", "da_base", "cip_0", "cip_f26", "cip_it"]],
          ["資本支出指引、自用 AI 與租用算力", ["capex_g", "capex_1h", "svc_sh", "ai_mw_ttm", "ai_mw_pttm"] + _sel("E", lambda k: k.startswith("rent_")) + ["internal_ai_reading"]],
          ["Cloud 其他與估值倍數", ["gl_co", "cx_co"] + _sel("C2", lambda k: k.startswith("pm_cloud")) + ["mult_ai"]]]],
   [OB, [["營收、利益與資本支出", _sel("F", lambda k: k.startswith("ob_")) + ["cx_ob"]],
         ["估值", ["waymo_val", "waymo_stake", "ob_val"]]]],
   [CO, [["股價、股數與資產負債（評價日）", _keys["A"]],
-        ["持股", _keys["B"] + ["eqm_oth"]],
+        ["持股", _keys["B"] + ["eqm_oth", "spx_px", "spx_px0", "ant_pp", "hold_hc", "bb_up"]],
         ["折現率", ["rf", "beta_sa", "beta_gf", "blume_a", "beta", "erp", "kd_sp", "kd", "fin_lease", "wacc_adj", "tax_w", "g_tv", "ronic_sp"]],
-        ["目標價規則", ["mid", "t_val", "t_q4", "tp_wA", "tp_wB", "tp_wC", "w_dcf", "t_tgt", "w_ntm27", "cons_tp", "dps_tgt", "t_px0", "sbc_add", "tv_alt"]],
+        ["目標價規則", ["mid", "t_val", "t_q4", "tp_wA", "tp_wB", "tp_wC", "w_dcf", "px_date", "tp_date", "t_tgt", "w_ntm27", "cons_tp", "dps_tgt", "t_px0", "sbc_add", "tv_alt"]],
         ["損益與現金流", _keys["G"]],
         ["今年以來實績", _keys["G2"]]]]],
  "blocks_to": {"命題模組": CLD, "@Thesis!A1": CLD, "@Seg!A2": SVC},
@@ -175,7 +175,7 @@ def _v13():
     PLW = wb["PL"]
     r13 = find("README", "v1.3 展示層")
     RM_ = {k: r13 + 1 + i for i, k in enumerate(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"])}
-    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.3.13"), wb["README"][f"A{RM_['ver']}"].value
+    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.3.14"), wb["README"][f"A{RM_['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = cfg["hero"]["note"]
     cfg["hero"]["note"] = [f"@README!A{RM_['hero']}"]

@@ -108,7 +108,7 @@ SPEC = {
     ["FY2027 第一季實績與第二季指引", ["q1_rev", "q1_eps", "q1_gm", "q1_opx", "q_dcig", "q_hpg", "q_cig", "q_aig", "q1_dc", "q1_ci", "q1_aio"]],
     ["FY2025、FY2026 全年實績", ["a25_rev_in", "a26_rev_in", "a25_dcp_in", "a26_dcp_in", "a25_cip_in", "a26_cip_in", "a25_aiop_in", "a26_aiop_in", "a25_gp_in", "a26_gp_in",
                                "a25_op_in", "a26_op_in", "a25_tax_in", "a26_tax_in", "a25_ni_in", "a26_ni_in", "a25_eps_in", "a26_eps_in", "a25_sh_in", "a26_sh_in"]],
-    ["毛利率、費用、稅率與股數", ["gm_27", "gm_28", "gm_29", "phi", "opx_adj", "int_f", "tx", "p2", "sh_q1", "sh_g"]]]],
+    ["毛利率、費用、稅率與股數", ["gm_27", "gm_28", "gm_29", "phi", "opx_adj", "int_f", "tx", "p2", "comp_ptax", "sh_q1", "sh_g"]]]],
   ["全公司：股價、折現率、目標價規則與收斂法", [
     ["股價", ["px", "px_hi"]],
     ["目標價規則（情境權重、DCF 權重）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf"]],
@@ -116,7 +116,8 @@ SPEC = {
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（股票薪酬、折舊、資本支出、營運資金）", ["fc_sbc", "fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]],
     ["收斂法（FY2030 起）與 ROE 參考", ["tp_g", "nim10", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC", "roe_24", "roe_25", "roe_26"]],
-    ["共識目標價與前瞻 EPS（只作對照）", ["cons_tp", "cons_feps"]]]]],
+    ["共識目標價與前瞻 EPS（只作對照）", ["cons_tp", "cons_feps", "cons_ntm"]],
+    ["同業比較的前瞻期間、Amazon 權證與自研晶片讀法", ["px_date", "w_f28", "wr_unv", "wr_x", "cu_b28", "cu_b29", "cu_c28", "cu_c29"]]]]],
  "blocks_to": {"Fabrinet 光模組有效份額": "資料中心（光模組代工、DCI、HPC）", "@Units!A14": "資料中心（光模組代工、DCI、HPC）"},
  "main": {"DCF 彙總": ["明確期 FCFF 現值", "終值現值", "企業價值 EV", "＋淨現金與投資", "淨現金滾到評價日", "DCF 情境價值推到 12 個月後", "DCF 目標價（情境加權）"],
           "DCF 折現率": ["股權成本", "稅後債務成本", "權益占資本", "WACC", "永續成長率", "永續期 RONIC"],
@@ -172,7 +173,7 @@ def _v13():
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = row(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "十億股": "n4", "x": "n2"}.get(str(u).strip(), "n2")
     # ---- 橫幅：200 字內白話＋對帳中揭露句；評等規則與歸因移到估值章 ----

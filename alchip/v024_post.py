@@ -395,8 +395,8 @@ def sens_tor(wb, here):
         ("同業比較法不做相對倍數調整（改用市場主流同業法；只有低案）", f"=tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}", None, "Val 頁：Comparable（未調整）取代調整後值"),
         ("DCF 在加權中的權重 0%（只看同業比較法）／100%（只看現金流折現）（基準＝50%）", f"={cadj}", f"={dcf}", "Val 頁：Comparable（調整後）與 DCF 目標價"),
         ("情境權重 全押保守情境 C／全押樂觀情境 A（基準＝A 30%、B 50%、C 20%）",
-         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['C']}+10/12*PL!F{epr['C']})",
-         f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['A']}+10/12*PL!F{epr['A']})", "Val 頁：單一情境的 DCF 價值與 PL 頁該情境前瞻 EPS"),
+         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(fwd_w27*PL!E{epr['C']}+fwd_w28*PL!F{epr['C']}+fwd_w29*PL!G{epr['C']})",
+         f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(fwd_w27*PL!E{epr['A']}+fwd_w28*PL!F{epr['A']}+fwd_w29*PL!G{epr['A']})", "Val 頁：單一情境的 DCF 價值與 PL 頁該情境前瞻 EPS"),
     ]
     for labl, lo, hi, note in frame:
         SE.cell(r, 1, labl)
@@ -457,7 +457,7 @@ def coord_c0(wb, SIL):
             if v is None: continue
             c = C.cell(r, 2 + j, v); c.number_format = fmt
         C.cell(r, 6, src); R[label] = r; r += 1
-    tsm = "經台積電個股模型成品（tsmc/dist；該模型讀 Siliconomics v0.24）"
+    tsm = "經台積電個股模型成品（tsmc/dist；該模型讀 Siliconomics " + SIL.VERSION + "）"
     arow("AWS Trainium 顆數（原始顆數；百萬顆）", [f"=In!E{ikey[f'u_trn_{y}']}" for y in (26, 27, 28)] + [None], f"{ver}：SIF_UnitsPlat_trn（AWS Trainium），{tsm}取得（In 頁 u_trn_26–u_trn_28，唯讀；CY2029 由 g29_trn 外推）")
     arow("情境 B 顆數係數（÷ 原始顆數）", [None, 1, f"=In!E{ikey['um28_B']}", f"=In!E{ikey['um29_B']}"], f"{ver}：SIF_UnitsCoef_Base，{tsm}取得（In 頁 um28_B、um29_B；CY2026–27 為 1）")
     arow("世芯占 AWS Trainium 顆數份額（情境 B；基準）", [f"=In!E{ikey['al_trn_26']}", f"=In!E{ikey['al27_B']}", f"=In!E{ikey['al28_B']}", f"=In!E{ikey['al28_B']}"],
@@ -550,7 +550,7 @@ def coord_c0(wb, SIL):
     C.cell(r, 1, "E. C0（實績）：公司實績 vs 層級隱含值（規則 v1.4.2 C0 第 2 點；Andy 11-14 17:40 固定規格；差距超過 ±15% 且兩讀數同號標「對帳中」）").font = BOLD
     R["E"] = r; r += 1
     C.cell(r, 1, "比較方法：個股側只用公司已公布實績（月營收公告與季報，Verified：合併營收；世芯不揭露 Trainium 營收金額，Trainium 與其他的拆分為模型假設 Assumed，不算實績）；"
-                 "層級側用 Siliconomics v0.24 同口徑隱含值（Trainium 顆數 × 世芯份額 × 每顆規格 × 校準係數 × 匯率）。時差：層級值為日曆年 CY2026，世芯會計年度＝日曆年；"
+                 "層級側用 Siliconomics " + SIL.VERSION + " 同口徑隱含值（Trainium 顆數 × 世芯份額 × 每顆規格 × 校準係數 × 匯率）。時差：層級值為日曆年 CY2026，世芯會計年度＝日曆年；"
                  f"主讀數＝2026 年 1–{MON} 月累計月營收 vs 層級 CY2026 × {MON} ÷ 12（線性時差近似，Derived）；第二讀數＝3Q26 × 4 vs 層級 CY2026（約等於 3Q 中點的年化速率；世芯 3Q 為 Trainium 3 奈米量產首個完整季，成長年中偏高，年化偏高）。"
                  "判定：兩讀數差距都超過 ±15% 且同號＝對帳中；只有一個超過＝時差邊界（參考）；都在內＝一致；層級側沒有同口徑隱含值＝無可比實績；層級隱含值由本公司模型校準＝參考（同源校準），不計入。"
                  "公司指引、賣方估計、本模型自己的推算只列參考，不判定。")
@@ -588,7 +588,7 @@ def coord_c0(wb, SIL):
 
     row("合併營收（NT$B）", f"=G{r_ann}", f"=D{r_rv}*4", "無同口徑隱含值",
         f"公司實績：月營收公告 1–{MON} 月累計 48.060（科技新報 2026-11-10：10 月 10.260、前 10 月累計 480.60 億元）與 3Q26 26.051（前 9 月累計 378.78 億 − 1H26 118.27 億；Q 頁）；輸入區；Verified。"
-        "層級側：Siliconomics v0.24 沒有世芯或 ASIC 設計服務的營收（層級內只有 AWS Trainium 顆數、設計夥伴份額與每顆規格；本模型取已扣 HBM 的核心價值，與世芯每顆營收口徑不同，需校準係數換算，校準係數為本模型校準）。",
+        "層級側：Siliconomics " + SIL.VERSION + " 沒有世芯或 ASIC 設計服務的營收（層級內只有 AWS Trainium 顆數、設計夥伴份額與每顆規格；本模型取已扣 HBM 的核心價值，與世芯每顆營收口徑不同，需校準係數換算，校準係數為本模型校準）。",
         "無可比實績：缺層級的 ASIC 設計服務（晶片與封裝轉售）營收市場口徑，或世芯 Trainium 營收、出貨顆數的揭露")
     row("Trainium 量產營收（NT$B）", "無實績", "無實績", f"=G{r_chc}",
         "公司實績：世芯不揭露 Trainium 營收金額（公司只說 3 奈米 AI 加速器 5 月底量產、6 月出貨，FY2026 3 奈米營收「超過 15 億美元」為媒體轉述外資報告（時報資訊 2026-08-14），Interested-party，不是公司說法，也不是已實現營收；Q 頁第 5 列 2Q26、3Q26 的 Trainium 金額為媒體口述與本模型假設，Interested-party／Assumed，不算實績）。"
@@ -697,7 +697,7 @@ def readme13(wb, RVA, PLA, TO, CR):
     rb = bl["B"]
     epr = {s: lab(P, "EPS（基本）", bl[s], exact=True) for s in "ABC"}
     bur = {s: lab(P, "世芯顆數：AWS Trainium", bl[s], exact=True) for s in "ABC"}
-    trr, otr = lab(P, "Trainium 量產營收", rb, exact=True), lab(P, "其他（NRE＋非 Trainium 量產）", rb)
+    nwr = lab(P, "美系新客戶量產", rb); trr, otr = lab(P, "Trainium 量產營收", rb, exact=True), lab(P, "其他（NRE＋非 Trainium 量產）", rb)
     revr = lab(P, "營收", rb, exact=True)
     tor = lab(SE, "加權目標價相對基準（HTML")
     tr = lambda k, col: f"Sens!{col}{lab(SE, k, tor)}"
@@ -711,7 +711,7 @@ def readme13(wb, RVA, PLA, TO, CR):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
     put("hero", T("加權目標價 "), f'TEXT({tp},"#,##0")', T(" 元，比現價 "), 'TEXT(px,"#,##0")', T(" 元"), f'IF({up}>=0,"高 ","低 ")', f'TEXT(ABS({up}),"0.0%")', T("，評等"), rec, T("。現金流折現 "),
-        f'TEXT({dcf},"#,##0")', T(" 元"), f'IF({dcf}<px,"低於","高於")', T("現價，同業比較法（相對倍數調整後）"), f'TEXT({cadj},"#,##0")', T(" 元"), f'IF({cadj}<px,"也低於","也高於")', T("現價；獲利高度取決於 AWS Trainium 量產的顆數與世芯份額。"))
+        f'TEXT({dcf},"#,##0")', T(" 元"), f'IF({dcf}<px,"低於","高於")', T("現價，同業比較法（相對倍數調整後）"), f'TEXT({cadj},"#,##0")', T(" 元"), f'IF({cadj}<px,"低於","高於")', T("現價，兩種方法的答案相反；獲利高度取決於 AWS Trainium 量產的顆數與世芯份額，其次是美系新客戶能否在 2027 年量產。"))
     put("rec", T("投資建議「"), rec, T("」成立的前提：現價相當於未來 12 個月前瞻 EPS（情境加權 "), f'TEXT({feps},"0.0")', T(" 元）的 "), f'TEXT(px/{feps},"0.0")', T(" 倍，同業中位數為 "), f'TEXT({pmed},"0.0")',
         T(" 倍；若 AWS Trainium 顆數、世芯份額或 2 奈米每顆營收明顯低於本模型（情境 C），EPS 下修、結論才會改變。只看現金流折現，目標價 "), f'TEXT({dcf},"#,##0")', T(" 元（"), f'TEXT({dcf}/px-1,"+0.0%;-0.0%")', T("），評等"), f'{REC5(f"({dcf}/px-1)")}', T("。"))
     put("o1", T("目標價："), f'TEXT({tp},"#,##0")', T(" 元，比現價 "), 'TEXT(px,"#,##0")', T(" 元"), f'IF({up}>=0,"高 ","低 ")', f'TEXT(ABS({up}),"0.0%")', T("，評等"), rec, T("。現金流折現 "), f'TEXT({dcf},"#,##0")',
@@ -726,8 +726,8 @@ def readme13(wb, RVA, PLA, TO, CR):
         T(" 倍。同業比較法：現價相當於前瞻 EPS 的 "), f'TEXT(RevDCF!B{RVA["pe1"]},"0.0")', T(" 倍，"), f'IF(RevDCF!B{RVA["pe1"]}<{pmed},"低於","高於")', T("同業中位數 "), f'TEXT({pmed},"0.0")', T(" 倍。"))
     put("o5", T("對帳中年份（CY2027–29，Siliconomics 標示；層與層的差距由對帳單處理，非本公司 C0 項目）：另一側讀數目標價 "), f'TEXT(Coord!C{rtp},"#,##0")', T(" 元，評等"), f'Coord!C{rrec}', f'IF(Coord!B{rrec}<>Coord!C{rrec},"（與現行基準讀數"&Coord!B{rrec}&"評等不同）","")',
         T("。公司實績（月營收 1–10 月累計 "), f'TEXT(Coord!B{CR["E_first"]},"0.0")', T(" 十億元）只能對本公司錨點，Trainium 隱含值與錨點同源，C0 無可判定項目。"))
-    put("drv", T("分部營收推導（情境 B）：合併營收＝Trainium 量產＋其他（NRE、非 Trainium 量產）。Trainium 量產營收＝AWS Trainium 顆數 × 世芯份額 × 每顆核心營收 × 校準係數（FY2026 由公司 3 奈米營收說法校準）× 匯率；其他營收依成長率。"
-                 "FY2028："), T("Trainium "), f'TEXT(PL!F{trr},"0.0")', T("、其他 "), f'TEXT(PL!F{otr},"0.0")', T("，合計營收 "), f'TEXT(PL!F{revr},"0.0")', T(" 十億元。"))
+    put("drv", T("分部營收推導（情境 B）：合併營收＝Trainium 量產＋美系新客戶量產＋其他（NRE、非 Trainium 量產）。Trainium 量產營收＝AWS Trainium 顆數 × 世芯份額 × 每顆核心營收 × 校準係數（FY2026 由公司 3 奈米營收說法校準）× 匯率；其他營收依成長率。"
+                 "FY2028："), T("Trainium "), f'TEXT(PL!F{trr},"0.0")', T("、美系新客戶 "), f'TEXT(PL!F{nwr},"0.0")', T("、其他 "), f'TEXT(PL!F{otr},"0.0")', T("，合計營收 "), f'TEXT(PL!F{revr},"0.0")', T(" 十億元。"))
     out["ver"] = r
     RD.cell(r, 1, f"v{VER}（{BUILT}）：只改展示層與新增列——個股 HTML 版面規格 v1.3（章節：命題→估值→敏感度→反向 DCF→損益→驅動因子→對帳→資料狀態）；三層協調（規則 v1.4.2）：Coord 頁新增 A 讀哪一層哪一版、B 讀取層級（同源，不判定）、C 口徑註記、D 摘要、E C0（實績）：公司實績 vs 層級隱含值，"
                   "並列兩讀數目標價（C4；主引擎情境 B、C 於 CY2027 起產業量 × 另一側讀數比值；情境 A 不縮放）。新增 Hist 頁（損益表歷史 FY2022–FY2025）、RevDCF 頁（反向 DCF）、PL 頁末標準損益表（FY2023A–FY2025A 實績＋FY2026E–FY2031E 情境 B，TIFRS）、Val 0.7（四個目標價）、"

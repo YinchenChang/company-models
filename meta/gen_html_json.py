@@ -60,7 +60,7 @@ cfg = {
  "ticker": "META",
  "thesis": "@README!A3",
  "question": "FY2028 AI 增量營業利益（主值讀法：自用 AI 影子效益＝自用增量在役 MW × Tokenomics 每 MW 持有成本 × k）能否覆蓋 AI 資本支出的資金成本；收支關卡＝FY2026 到 FY2030 自由現金流扣股利合計",
- "scenarios": [{"key": "A", "name": "情境 A（AI 提高每則廣告價格）"}, {"key": "B", "name": "情境 B（近四季成長收斂；基準）"}, {"key": "C", "name": "情境 C（AI 價格提升消退）"}],
+ "scenarios": [{"key": "A", "name": "情境 A（AI 提高每則廣告價格）"}, {"key": "B", "name": "情境 B（第三季實績起收斂；基準）"}, {"key": "C", "name": "情境 C（AI 價格提升消退）"}],
  "sections": [
   {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "kv", "items": [["投資建議", "@README!A5"], ["重點觀察一", "@README!A6"], ["重點觀察二", "@README!A7"], ["重點觀察三", "@README!A8"]]},
@@ -170,14 +170,14 @@ SPEC = {
     ["廣告曝光與價格", ["conv_n", "g0_q", "gl_impr", "gl_price", "pA", "pC", "inc_m", "mb_q3"]],
     ["其他營收", ["gl_other"]],
     ["一次性項目（評價口徑排除）", ["ot_legal_q2", "ot_sev_q2", "ot_legal_q3", "ot_tax_q1", "eps_x_q3", "ot_legal_at"]],
-    ["估值倍數（數位廣告同業 NTM EV/EBITDA）", ["pm_ads_googl", "pm_ads_pins", "pm_ads_ttd", "pm_ads_app", "pm_ads_rddt", "pm_ads_snap", "pm_meta_own", "ads_mode"]]]],
+    ["估值倍數（數位廣告同業 NTM EV/EBITDA）", ["pm_ads_googl", "pm_ads_pins", "pm_ads_ttd", "pm_ads_app", "pm_ads_rddt", "pm_ads_snap", "ads_mode", "mult_googl_core", "googl_px", "googl_sh", "googl_nd", "ant_px", "ant_sh_g", "spx_px", "spx_sh_g", "googl_oth", "hold_hc", "googl_e26", "googl_e27", "googl_e28", "pm_meta_own", "meta_e26", "meta_e27", "meta_e28"]]]],
   ["Reality Labs", [
     ["營收與虧損", ["gl_rl", "rl_loss26", "rl_loss27", "rl_loss32", "rl_da_sh", "rl_mode"]]]],
   ["自用 AI 算力", [
     ["資本支出與 AI 占比", ["cx_na", "cx_23", "ai_23", "cx_24", "cx_25", "capex_9m", "capex_g", "cx27_k", "cx27_up", "cx27_B", "cx27_A", "cx27_C", "a28", "conv_mw", "bd_delay"]],
     ["機隊組成與機房", ["selfb", "am_26", "am_27", "am_28"]],
     ["自用在役容量（Wattonomics 上線時程）", ["mw_src", "wif_2026", "wif_2027", "wif_2028", "wif_2029", "wif_2030", "wif_2031", "wif_2032"]],
-    ["在建工程與折舊", ["cip_0", "cip_q", "cipd_q4", "dep_lag", "cip_ai", "cip_it", "life_it", "ec_press", "life_fac", "life_na", "phi_0", "phi_q4", "da_base"]],
+    ["在建工程與折舊", ["cip_0", "cip_q", "cipd_q4", "dep_lag", "cip_ai", "cip_it", "life_it", "ec_press", "life_fac", "life_na", "phi_0", "phi_q4", "phi_c27", "da_base"]],
     ["租用算力（只進敏感度）", ["rent_l"]],
     ["每 MW 成本（Tokenomics 快照）", ["he_h", "he_b2", "he_b3", "he_vr", "opx_h", "opx_b2", "opx_b3", "opx_vr", "cit_h", "cit_b2", "cit_b3", "cit_vr", "dpi_h", "dpi_b2", "dpi_b3", "cfac"]],
     ["自用 AI 讀法", ["internal_ai_reading", "k_ai"]]]],
@@ -245,7 +245,7 @@ def _v13():
     PLW = wb["PL"]
     r13 = find("README", "v1.3 展示層")
     RM_ = {k: r13 + 1 + i for i, k in enumerate(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"])}
-    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.2.4"), wb["README"][f"A{RM_['ver']}"].value
+    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.2.5"), wb["README"][f"A{RM_['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = cfg["hero"]["note"]
     cfg["hero"]["note"] = [f"@README!A{RM_['hero']}"]
@@ -343,7 +343,7 @@ def _v13():
     seg_old.pop("summary", None)
     seg_chart = {"type": "theme", "title": "Advertising 營收（長條）× 情境 A／B／C（十億美元）", "x": f"@PL!G{hA}:M{hA}", "fmt": "n0", "stack": False, "pad": 1.2,
                  "bars": [{"name": ["情境 ", s, "：Advertising"], "y": f"@PL!G{PR[s]['ads']}:M{PR[s]['ads']}", "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#3b3838"), ("C", "#d9a08f"))],
-                 "caption": "Advertising＝廣告曝光數 × 每則廣告平均價格；三情境只調價格路徑（曝光路徑相同），Other revenue 與 Reality Labs 另依近四季年增收斂。"}
+                 "caption": "Advertising＝廣告曝光數 × 每則廣告平均價格；三情境只調價格路徑（曝光路徑相同），Other revenue 與 Reality Labs 另依最新一季年增收斂。"}
     S["drivers"]["blocks"] = [{"type": "note", "parts": [f"@README!A{RM_['drv']}"]}, seg_chart, seg_old] + S["drivers"]["blocks"]
     S["drivers"]["title"] = "驅動因子：分部營收推導"
     # ---- 7. 對帳：三層協調 ----

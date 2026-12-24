@@ -23,14 +23,14 @@ IN_GROUPS = lambda K: [
   [B_AI, [
     ["加速器顆數與 AI IT 資本支出（讀網通市場模型）", [k for k in K if re.match(r"^(u_|g29_|itc_)", k)]],
     ["情境顆數係數（個股自訂）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
-    ["每顆載板金額與 ABF 溢價（讀 Ibiden 模型）", ["v26", "g_asp", "ibpp_27", "ibpp_28", "ibpp_29", "ibrel_27", "ibrel_28", "ibrel_29", "ib_sh26", "ib_w_ot", "v_ot"]],
+    ["每顆載板金額（讀 Ibiden 模型）與 ABF 溢價（自存）", ["v26", "g_asp", "ibpp_27", "ibpp_28", "ibpp_29", "ibrel_27", "ibrel_28", "ibrel_29", "ib_sh26", "ib_w_ot", "v_ot"]],
     ["欣興份額（讀欣興模型；份額合計檢查用）", [k for k in K if re.match(r"^un_(nv|ot)_\d\d$", k)]],
     ["南電份額", ["sh_nv_26", "sh_nv_27", "sh_nv_28", "sh_nv_29", "sh_ot_26", "sh_ot_27", "sh_ot_28", "sh_ot_29"]],
     ["Wattonomics 錨定係數（只用於敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   [B_ABF, [
     ["FY2026 起點：ABF 占營收與 AI 占比", ["mx_abf", "ai_abf"]],
     ["交換器等其他 AI 載板（交換器市場，讀網通市場模型）與非 AI ABF", ["swm_26", "swm_27", "swm_28", "swm_29", "el_o", "g_nai"]],
-    ["產能、組合與漲價", ["cap_27", "cap_28", "cap_29", "g_mix", "carry"]],
+    ["產能、組合與漲價", ["cap_27", "cap_28", "cap_29", "g_mix", "carry", "nai_cy"]],
     ["ABF 增量現金毛利率", ["ft_abf"]]]],
   [B_OTH, [
     ["FY2026 起點：BT 占營收", ["mx_bt"]],
@@ -41,14 +41,14 @@ IN_GROUPS = lambda K: [
     ["營業費用、業外、稅與股數", ["phi", "nonop27", "nonop28", "nonop29", "tax", "sh_g"]],
     ["FY2026 錨點（季報實績與下半年假設）", ["q3_rev", "q3_gm", "q3_opx", "q4_g", "q4_gm", "q4_opx", "q_nonop", "q_sh"]],
     ["共識與券商（只作對照）", ["cons_eps26", "cons_eps27", "cons_eps28", "cons_rev27", "cons_rev28", "bk_eps27", "bk_eps28", "cons_feps", "cons_tp"]],
-    ["股價、市場倍數與匯率", ["px", "fpe", "pe_ttm", "fx", "nim5"]],
+    ["股價、市場倍數與匯率", ["px", "px_date", "w_fe", "y_fe", "fpe", "pe_ttm", "fx", "nim5"]],
     ["折現率（標準版 DCF：無風險利率、β、股權風險溢酬、WACC、永續成長率、RONIC）", FCFF_KEYS["rate"]],
     ["資本結構與淨現金（WACC 權重、EV 到每股價值）", FCFF_KEYS["bs"]],
     ["自由現金流假設（DCF：折舊、資本支出、營運資金）", FCFF_KEYS["fcf"]],
     ["目標價規則與收斂法", ["tp_w_dcf", "tp_wA", "tp_wB", "tp_wC", "tp_g", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC"]]]]]
 BLOCKS_TO = {"單一參數": B_AI, "AI 加速器載板份額": B_AI, "@Units!A": B_AI}
 RECON_CAP = "本模型對照券商、共識與市場口徑"
-RECON_MAIN = ["FY2027 EPS vs FactSet", "FY2028 EPS vs FactSet", "FY2028 營收 vs FactSet", "FY2028 毛利率 vs 美銀", "模型前瞻 12 月 EPS"]
+RECON_MAIN = ["FY2027 EPS vs 共識", "FY2028 EPS vs FactSet", "FY2028 營收 vs FactSet", "FY2028 毛利率 vs 美銀", "模型前瞻 12 月 EPS"]
 SUB_OVERRIDE = {"股東現金流＝EPS ×（1 − tp_g ÷ tp_roe）": "每股股東現金流（淨利＋折舊－資本支出；本模型 DCF 實際使用）"}
 # ===========================
 
@@ -276,7 +276,7 @@ def _v13(cfg):
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "元": "n2", "十億股": "n3", "x": "n3", "百萬顆": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：≤200 字白話＋對帳中揭露句；評等規則與相對倍數說明移到估值章 ----

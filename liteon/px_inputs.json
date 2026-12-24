@@ -154,6 +154,13 @@
      "anchor_close": 66.239998
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E181",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "2301.TW"
   }
  ]
 }

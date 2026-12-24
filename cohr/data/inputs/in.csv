@@ -1,7 +1,7 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
-rel_27,1.1,x,Assumed,0.9,1.25,https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：磷化銦雷射內部產能 CY2026 底較前一年倍增、CY2027 底再倍增以上；FY2027 訂單近乎滿載、訂單延伸到 CY2028（公司，Interested-party）,,可插拔有效份額 CY2027 ÷ CY2026（相對值）,https://lightcounting.com/newsletter/en/may-2026-optical-vendor-landscape-376：LightCounting 2025 光模組排名新易盛首次超過 Coherent 升到第二（Interested-party）,source;source2
-rel_28,1.15,x,Assumed,0.85,1.35,同上；1.6T 放量較三個月前預期提前（公司）,,可插拔有效份額 CY2028 ÷ CY2026,中際旭創模型同期份額相對值 0.90（新易盛、Coherent 搶 1.6T）,
-rel_29,1.15,x,Assumed,0.8,1.4,同上,,可插拔有效份額 CY2029 ÷ CY2026,—,
+rel_27,1.16,x,Derived,0.9,1.3,v0.5：使 FY2027 營收約 112 億美元，對齊公司「全年同口徑年增逾 60%」（2026-11-04 法說；基期扣除已出售事業約 70 億，由第一季同口徑年增 56% 反推）；https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：磷化銦雷射內部產能 CY2026 底較前一年倍增、CY2027 底再倍增以上；FY2027 訂單近乎滿載、訂單延伸到 CY2028（公司，Interested-party）,,可插拔有效份額 CY2027 ÷ CY2026（相對值）,https://lightcounting.com/newsletter/en/may-2026-optical-vendor-landscape-376：LightCounting 2025 光模組排名新易盛首次超過 Coherent 升到第二（Interested-party）,source;source2
+rel_28,1.2,x,Assumed,0.85,1.55,同上；1.6T 放量較三個月前預期提前（公司）,,可插拔有效份額 CY2028 ÷ CY2026,中際旭創模型同期份額相對值 0.90（新易盛、Coherent 搶 1.6T）,
+rel_29,1.2,x,Assumed,0.8,1.6,同上,,可插拔有效份額 CY2029 ÷ CY2026,—,
 pxr_27,1.0,x,Assumed,0.9,1.05,網通模型每顆光學內容已含世代單價；本係數只在 Sens 動（降價快於模型）,,單價係數 CY2027（相對網通模型每顆內容；基準 1）,https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：長約含固定價格與最低採購承諾（公司）,source2
 pxr_28,1.0,x,Assumed,0.8,1.05,同上（與中際旭創模型相同）,,單價係數 CY2028,—,
 pxr_29,1.0,x,Assumed,0.72,1.05,同上,,單價係數 CY2029,—,
@@ -28,7 +28,7 @@ q1_tax,0.0983,US$B,Verified,,,https://www.sec.gov/Archives/edgar/data/0000820318
 q1_ni,0.422,US$B,Verified,,,https://www.sec.gov/Archives/edgar/data/0000820318/000119312526447200/d176836dex991.htm：Table 6 non-GAAP 歸屬 Coherent 淨利 422.0 百萬美元；÷ 稀釋股數 202.0 百萬股＝2.09,,FY2027 Q1 non-GAAP 歸屬 Coherent 淨利（實績）,GAAP 歸屬淨利 384.7 百萬美元；少數股權淨損 3.1 百萬美元,source
 q_cg,0.05,%,Assumed,0.0,0.1,FY2026 Q4 通訊季增 11%（公司）,,通訊季增（FY2027 Q1、Q2）,v0.3：Q1 DCC 為實績，但資料中心與通訊拆分公司未揭露、法說會數字未找到，Q1 通訊仍依本假設，資料中心＝DCC − 通訊,
 q_ig,0.0,%,Assumed,-0.03,0.03,https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：工業剔除出售事業約持平；半導體與顯示器設備季增（公司）,,工業季增（FY2027 Q2）,v0.3：Q1 改實績（季減 2.8%），本列只用於 Q2,source
-g_com_27,0.2,%,Assumed,0.1,0.3,https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：通訊 FY2026 Q4 年增 56%（DCI、scale-across、ZR／ZR+）,,通訊營收年增 FY2027,OCS 光路交換潛在市場逾 40 億美元（約 2030，公司說法）,source
+g_com_27,0.364,%,Derived,0.31,0.45,v0.5：本模型 Q 頁第一、二季通訊營收，再以同一季增 5% 延伸兩季 ÷ FY2026；前版 20% 等於下半年比上半年少 15%，與自己的 Q 頁矛盾；https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：通訊 FY2026 Q4 年增 56%（DCI、scale-across、ZR／ZR+）,,通訊營收年增 FY2027,OCS 光路交換潛在市場逾 40 億美元（約 2030，公司說法）,source
 g_com_28,0.12,%,Assumed,0.0,0.2,同上,,通訊營收年增 FY2028,—,
 g_com_29,0.08,%,Assumed,-0.05,0.15,同上,,通訊營收年增 FY2029,—,
 ind_run,=q4_ind*4,US$B,Derived,,,"https://futurumgroup.com/insights/coherent-q2-fy-2026-ai-datacenter-demand-lifts-revenue-and-margins：慕尼黑工具事業 2026-01 出售（每季約 2,500 萬美元）；A&D 於 FY2026 出售（約 4 億美元，10-K）",,工業營收基期（FY2026 Q4 × 4；已排除出售事業）,https://www.autobound.ai/companies/coherent/10-k：A&D 出售約 4 億美元（10-K 摘要）,source;source2
@@ -36,8 +36,8 @@ g_ind_27,0.02,%,Assumed,-0.05,0.08,半導體設備回升；Thermadite（XPU 散�
 g_ind_28,0.05,%,Assumed,-0.05,0.1,同上,,工業營收年增 FY2028,SiC 子公司 25% 由 DENSO、三菱電機持有（2023 年投資 10 億美元）,
 g_ind_29,0.05,%,Assumed,-0.05,0.1,同上,,工業營收年增 FY2029,—,
 gm_27,0.41,%,Assumed,0.385,0.425,https://www.sec.gov/Archives/edgar/data/0000820318/000119312526346860/d128030dex991.htm：FY2026 39.4%、Q4 40.2%；Q1 指引 39.5%–41.5%,,non-GAAP 毛利率 FY2027,https://www.investing.com/news/stock-market-news/coherent-posts-a-blowout-q4-and-aggressive-guidance-yet-shares-take-a-5-haircut-4856014：Barclays 指出低毛利光模組占比上升壓毛利（Interested-party）,source;source2
-gm_28,0.42,%,Assumed,0.375,0.44,https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：長期目標 42% 以上；六吋磷化銦產出 4 倍、成本約一半（公司）,,non-GAAP 毛利率 FY2028,https://futurumgroup.com/insights/coherent-q2-fy-2026-ai-datacenter-demand-lifts-revenue-and-margins：1.6T 毛利率高於 800G（公司）,source;source2
-gm_29,0.42,%,Assumed,0.365,0.45,同上,,non-GAAP 毛利率 FY2029,—,
+gm_28,0.425,%,Assumed,0.375,0.44,https://www.fool.com/earnings/call-transcripts/2026/11/05/coherent-cohr-q1-2027-earnings-call-transcript/：公司說 2028 年底前會有第一個毛利率高於 45% 的季度，基準不全採；https://futurumgroup.com/insights/coherent-q4-fy-2026-earnings-1-6t-transceivers-ramp-cpo-revenue-approaches/：長期目標 42% 以上；六吋磷化銦產出 4 倍、成本約一半（公司）,,non-GAAP 毛利率 FY2028,https://futurumgroup.com/insights/coherent-q2-fy-2026-ai-datacenter-demand-lifts-revenue-and-margins：1.6T 毛利率高於 800G（公司）,source;source2
+gm_29,0.44,%,Assumed,0.365,0.45,同上,,non-GAAP 毛利率 FY2029,—,
 phi,=Q!B24,x,Derived,0.4,0.9,FY2026 non-GAAP 營業費用年增 ÷ 營收年增（Q 頁）,,營業費用成長對營收成長的彈性,https://www.webull.com/news/15393555909010432：目標營業費用率 18%；FY2026 19.0%、Q4 18.4%（公司）,source2
 opx_adj,0.0,pt,Assumed,-0.01,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 +2 個百分點,
 int_f,=q1_int*4,US$B,Derived,=a26_int_in,=4.0006*46.33*4/((3222.2+4000.6)/2)-(27.2-13.9)*4/1000,"https://www.sec.gov/Archives/edgar/data/0000820318/000119312526447200/d176836dex991.htm：FY2027 Q1 實績 0.0330／季（利息費用 46.3、其他淨額 −27.2、排除匯兌利益 13.9 百萬美元；In 頁 q1_int）× 4＝0.132。低＝FY2026 全年實績 1.181 億美元（https://www.sec.gov/Archives/edgar/data/0000820318/000119312526346860/d128030dex991.htm）；高＝Q1 期末借款 4,000.6 百萬 × 利息費用年化 ÷ 平均借款（約 5.1%）− 其他淨收益 13.3 百萬 × 4＝約 0.152（Coherent 10-Q，季度結束 2026-09-30；與 In 頁 kd、debt_v 同一來源）",,non-GAAP 利息與其他淨支出（FY2027 起，每年）,"證據只有一季：FY2026 年底借款 3,222.2 百萬、Q1 海外子公司其他信用額度新增借款 773 百萬後為 4,000.6 百萬（循環額度無餘額）；還款計畫、利率走勢、公司對利息的指引：沒找到，故 FY2028 以後沿用同值並給區間（不設下降路徑）。Q2 指引中點（營收 26.5 億、毛利率 41%、費用 4.4 億、稅率 19%、EPS 2.38）反推的利息與其他約 0.05／季，不低於 Q1，但指引區間寬、鑑別力低，只作方向對照。下次重判：FY2027 Q2 財報（借款餘額與利息費用）。原基準 0.08（Assumed，0.04–0.12）",source
@@ -46,11 +46,11 @@ nci,=Q!C15,US$B,Derived,,,FY2026 non-GAAP 歸屬淨利 − 稅後稅前利益（
 sh_q4,0.2022,十億股,Verified,,,https://www.sec.gov/Archives/edgar/data/0000820318/000119312526346860/d128030dex991.htm：202.2 百萬股,,FY2026 Q4 non-GAAP 稀釋股數,"https://www.sec.gov/Archives/edgar/data/820318/000082031826000020/iivi-20260630.htm：普通股 195,832,246 股（2026-08-10）",source;source2
 sh_g,0.01,%,Assumed,0.0,0.03,10-K 摘要（autobound，網址見 Sources）：NVIDIA 投資 20 億美元；FY2026 發行新股 19.99 億美元（8-K）,,股數年變動,股票薪酬稀釋；回購：未找到,
 mf,1.0,x,Assumed,0.8,1.2,網通模型 CY2027 可插拔光模組 +84%,,AI 市場係數（Sens 用；CY2027 起）,±20%,
-cons_rev27,10.63,US$B,Interested-party,,,https://www.tikr.com/blog/coherent-stock-fell-nearly-10-in-a-day-as-rising-yields-hit-optics-stocks-heres-where-the-stock-could-go-by-2031：106.3 億美元（2026-09-30，TIKR 彙整）,,共識 FY2027 營收,06-30 時為 95.7,source
+cons_rev27,11.21,US$B,Interested-party,,,https://stockanalysis.com/stocks/cohr/forecast/（2026-11-17 更新，22 家，第一季財報後）：112.1 億美元（109–115）；前版 106.3 億（9 月底）,,共識 FY2027 營收,06-30 時為 95.7,
 cons_rev28,14.76,US$B,Interested-party,,,https://www.tikr.com/blog/coherent-stock-fell-nearly-10-in-a-day-as-rising-yields-hit-optics-stocks-heres-where-the-stock-could-go-by-2031：147.6 億美元（2026-09-30）,,共識 FY2028 營收,06-30 時為 129.2,source
-cons_eps27,8.67,US$,Interested-party,,,https://www.marketbeat.com/stocks/NYSE/COHR：8.67（2026-10-23，MarketBeat 未標年度，以下一年度判讀）,,共識 FY2027 EPS,https://www.benzinga.com/quote/COHR/earnings-forecasts：四季加總 1.93＋2.16＋2.26＋2.50＝8.85,source;source2
+cons_eps27,10.37,US$,Interested-party,,,https://stockanalysis.com/stocks/cohr/forecast/（2026-11-17 更新，22 家）：10.37（9.55–11.12）；前版 8.67（10 月，財報前）,,共識 FY2027 EPS,https://www.benzinga.com/quote/COHR/earnings-forecasts：四季加總 1.93＋2.16＋2.26＋2.50＝8.85,
 cons_eps27b,=1.93+2.16+2.26+2.5,US$,Interested-party,,,https://www.benzinga.com/quote/COHR/earnings-forecasts：各季共識（2026-10-23）,,共識 FY2027 EPS（四季加總）,—,source
-cons_eps28,13.07,US$,Interested-party,,,MarketBeat（網址見 Sources）：13.07（2026-10-23）,,共識 FY2028 EPS,第二來源：未找到,
+cons_eps28,15.78,US$,Interested-party,,,stockanalysis（2026-11-17，第一季財報後，經全部個股共用同業表轉錄）：15.78；前版 13.07（10 月，財報前）,,共識 FY2028 EPS,—,
 cons_q1eps,1.93,US$,Interested-party,,,https://www.benzinga.com/quote/COHR/earnings-forecasts,,共識 FY2027 Q1 EPS,—,source
 lc_eo25,3.5,US$B,Interested-party,,,LightCounting（網址見 Sources）：新易盛 35 億美元，2025 年首次超過 Coherent,,新易盛 2025 光模組營收（LightCounting；Coherent 低於此值）,Coherent 光模組營收金額：未找到,
 px,187.22,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（COHR；`closes_20261109_20261120.csv`；本公司、同業統一同日）,,股價（2026-11-20 收盤）,v0.4.6 為 2026-11-13 收盤 218.15；v0.4.5 為 2026-11-05 收盤 169.76；原 v0.4.3：195.09（2026-11-04 收盤）；v0.4.2：209.17（2026-10-23）,
@@ -60,13 +60,17 @@ tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comp
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法；FY2030 起由 FY2029 年增線性收斂,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
 fade_gB,=tp_g,%,Assumed,,,同上,,收斂法：情境 B 於 FY2032 的營收年增（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt）,—,
-fade_mA,=PL!$G$88,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,value
-fade_mB,=(PL!$G$123+PL!$G$123*0.8)/2,%,Assumed,,,十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）,Andy 可改,value
-fade_mC,=PL!$G$158*0.8,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,value
-cons_tp,394.79,US$,Interested-party,,,stockanalysis 統計頁：25 位分析師平均 394.79（2026-10-24 更新）,,市場共識目標價（賣方平均）,多數目標價訂於 10 月股價下跌前；第二來源：未找到,
-cons_feps,=cons_eps28,US$,Derived,,,MarketBeat FY2028 共識 13.07（In 頁 cons_eps28）；本模型前瞻 EPS 含 4／12 的 FY2029，口徑略前,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
+fade_mA,=PL!$G$89,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=(PL!$G$125+PL!$G$125*0.8)/2,%,Assumed,,,十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）,Andy 可改,value
+fade_mC,=PL!$G$161*0.8,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,value
+cons_tp,371.92,US$,Interested-party,,,stockanalysis 預測頁：27 位分析師平均 371.92（2026-11-17 更新）,,市場共識目標價（賣方平均）,前版 394.79（10 月）,
+cons_feps,=cons_eps28,US$,Derived,,,FY2028 共識 15.78（In 頁 cons_eps28）；本模型前瞻 EPS 含約一半的 FY2029，口徑略前,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
 fc_sbc,=(126/4707.7+160.2/5810.1+186.5/7118.2)/3,%,Derived,,,"Coherent 10-K FY2024–FY2026（會計年度 6 月底結束；SEC XBRL companyfacts，同上）：股票薪酬 FY2024 126.0 ÷ 4,707.7＝2.68%、FY2025 160.2 ÷ 5,810.1＝2.76%、FY2026 186.5 ÷ 7,118.2＝2.62%，平均",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source
 beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 US 網通／光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
 beta_u_med,1.67,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 US 網通／光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（第二輪修正起）,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）,
+ph_27,0.6,US$B,Derived,0.4,0.8,https://www.fool.com/earnings/call-transcripts/2026/11/05/coherent-cohr-q1-2027-earnings-call-transcript/：公司說 PhotonLink 2027 年 3 月季逾 1 億、2027 年底前單季逾 2.5 億美元；四季約 1.0＋1.5＋2.0＋2.5 億＝7 億，基準打約八五折,,PhotonLink（CPO）營收 CY2027（三情境各讀一欄：保守＝低、樂觀＝高）,CPO 營收取「市場 × 份額」與本列較大者，不重複計,source
+ph_28,2.0,US$B,Assumed,1.2,3.0,同上：新簽五年 200 億美元長約全部是 PhotonLink，2028 年初開始放量，平均每年 40 億。基準＝2027 年底水準（每季 2.5 億）10 億＋長約年平均的四分之一 10 億；低只認五分之一以下的長約，高認一半,,PhotonLink（CPO）與五年長約營收 CY2028,長約逐年金額：公司沒說,
+ph_29,3.0,US$B,Assumed,1.5,5.0,同上：基準＝10 億＋長約年平均的一半 20 億；高＝10 億＋長約年平均全數 40 億,,PhotonLink（CPO）與五年長約營收 CY2029,—,
+ph_k,1.0,x,Assumed,0.0,1.5,0＝回到「CPO 市場 × 份額」（v0.4.9 的做法）,,PhotonLink 與長約營收的倍數（Sens 用；三情境同乘）,—,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

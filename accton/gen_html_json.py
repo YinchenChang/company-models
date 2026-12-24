@@ -111,7 +111,7 @@ SPEC = {
     ["營收結構（FY2025 公司揭露、FY2026 拆分）", ["sw25s", "nap25s", "af25", "ns26"]],
     ["非 AI 營收成長", ["g_nai26", "g_nai27", "g_nai28", "g_nai29"]]]],
   ["全公司營運：FY2026 錨點、情境與費用", [
-    ["FY2026 錨點（前三季財報實績與第四季假設）", ["q3_rev", "q3_gp", "q3_oi", "q3_ni", "ytd_rev", "ytd_ni", "q4_g", "q4_gm", "q_opx", "q_nio", "q_sh"]],
+    ["FY2026 錨點（前三季財報實績與第四季估計）", ["q3_rev", "q3_gp", "q3_oi", "q3_ni", "ytd_rev", "ytd_ni", "q4_g", "oct_rev", "nov_rev", "q4_gm", "q_opx", "q_nio", "q_sh"]],
     ["情境顆數係數（兩條 AI 線共用）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]],
     ["AI IT 資本支出（對帳參考）", ["itc_26", "itc_27", "itc_28", "itc_29"]],
@@ -121,6 +121,7 @@ SPEC = {
     ["股價與市場倍數", ["px", "pe_ttm"]],
     ["共識與法人資料（只作對帳）", ["cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27", "cons_eps28", "br_sw26", "dell_top2", "cons_tp"]],
     ["目標價規則（情境權重、DCF 權重、PL 延伸期收斂）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf", "tp_g", "tp_gd", "nm10_k"]],
+    ["目標時點與第二輪試算（同業法權重由股價日換算；其餘讀法開關基準不生效）", ["px_date", "wf27", "wf28", "wf29", "wn26", "su_k", "asic_k", "asic_base28", "asic_base29", "asic_cons28", "asic_cons29", "cut_27", "cut_sh"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_u_med", "beta_du", "beta_de", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]]]]],
@@ -192,7 +193,7 @@ S = {s_["id"]: s_ for s_ in cfg["sections"]}
 RD, PLW, RV = WBF["README"], WBF["PL"], WBF["RevDCF"]
 r13 = find("README", "v1.3 展示層")
 RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.9"), RD[f"A{RM['ver']}"].value
+assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5"), RD[f"A{RM['ver']}"].value
 cfg["layout"] = "v1.3"
 old_note = cfg["hero"]["note"]
 cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]            # 橫幅只留 ≤200 字白話；評等規則與相對倍數調整說明移到估值章
@@ -444,5 +445,10 @@ if len(va) > n_before:                                           # inject_html �
     inj, rest = va[:4], va[4:]
     assert inj[0].get("type") == "h3" and inj[3].get("type") == "bars", inj
     S["valuation"]["blocks"] = rest[:3] + inj + rest[3:]
+_rc = row(wb["Sens"], "讀法與事件試算")   # 第二輪（2026-12-25）：讀法與事件試算表放在敏感度章兩張主圖之後
+_rn = _rc + 2
+while wb["Sens"].cell(_rn, 1).value: _rn += 1
+S["sens"]["blocks"].insert(2, {"type": "table", "caption": f"@Sens!A{_rc}", "head": [f"@Sens!{c}{_rc + 1}" for c in "ACDE"],
+                              "rows": [[f"@Sens!A{r}", f"@Sens!C{r}|n2", f"@Sens!D{r}|sp1", f"@Sens!E{r}"] for r in range(_rc + 2, _rn)]})
 json.dump(cfg, open(os.path.join(HERE, "html.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok")

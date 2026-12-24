@@ -132,14 +132,14 @@ inp("q2_ic", "2Q26 資訊及消費性電子營收", "NT$B", None, 15.8, None, "V
 inp("g1_cl", "2Q26 雲端及物聯網季增", "%", None, 0.26, None, "Verified", SL, "1Q26＝2Q26 ÷（1＋季增）（Derived）")
 inp("g1_op", "2Q26 光電季增", "%", None, 0.12, None, "Verified", SL, "同上")
 inp("g1_ic", "2Q26 資訊及消費性電子季增", "%", None, 0.18, None, "Verified", SL, "同上；1Q26 三者合計 434.7 億 vs 公司 434.07 億（季增四捨五入，差額併入資訊及消費性電子）")
-inp("s2h_cl", "3Q、4Q26 雲端及物聯網 ÷ 營收", "%", 0.53, 0.55, 0.58, "Assumed", "沿用 2Q26 55%；3Q26 各事業群營收：未找到（月營收新聞稿未取得）", "公司：雲端運算全年年增超過 70%（富果 2026-07-31）")
-inp("s2h_op", "3Q、4Q26 光電 ÷ 營收", "%", 0.14, 0.152, 0.16, "Assumed", "沿用 2Q26 15.2%（80 ÷ 527）", "—")
+inp("s2h_cl", "4Q26 雲端及物聯網 ÷ 營收", "%", 0.57, "=33.753/57.403", 0.60, "Assumed", "沿用 3Q26 實績 58.8%（337.53 ÷ 574.03 億；股感 3Q26 法說整理（https://www.stockfeel.com.tw/光寶科-2301-2026q3-法說會/））；v0.5.0 前沿用 2Q26 55%", "公司：雲端運算全年年增超過 70%（富果 2026-07-31）")
+inp("s2h_op", "4Q26 光電 ÷ 營收", "%", 0.135, "=8.138/57.403", 0.152, "Assumed", "沿用 3Q26 實績 14.2%（81.38 ÷ 574.03 億；同上）；v0.5.0 前沿用 2Q26 15.2%", "—")
 for y, v in ((27, (0.0, 0.05, 0.10)), (28, (0.0, 0.05, 0.10)), (29, (0.0, 0.05, 0.10))):
     inp(f"g_cn{y}", f"雲端及物聯網：非 AI 部分年增 20{y}（一般伺服器與網通電源、車用、工控與 IoT）", "%", *v, "Assumed",
         "公司 2026：工控、標準電源、邊緣運算擴充；車用電源（富果 2026-02-25）" if y == 27 else "同上", "FY2026 由錨點反推（雲端及物聯網 − AI 相關）" if y == 27 else "—")
-for y, v in ((27, (0.0, 0.05, 0.10)), (28, (0.0, 0.05, 0.10)), (29, (0.0, 0.05, 0.10))):
-    inp(f"g_op{y}", f"光電年增 20{y}（光耦合器、感測、AI 伺服器與交換器指示燈）", "%", *v, "Assumed",
-        "公司：高階光耦合器用於工控、新能源與 AI 電能（technews 2026-03-10）；2Q26 季增 12%" if y == 27 else "同上",
+for y, v in ((27, (0.05, 0.10, 0.12)), (28, (0.0, 0.05, 0.10)), (29, (0.0, 0.05, 0.10))):
+    inp(f"g_op{y}", f"光電年增 20{y}（光耦合器、感測、AI 伺服器與交換器指示燈）", "%", *v, "Interested-party" if y == 27 else "Assumed",
+        "公司 3Q26 法說：2027 年光電約年增 10%（股感 3Q26 法說整理（https://www.stockfeel.com.tw/光寶科-2301-2026q3-法說會/））；v0.5.0 前假設 5%" if y == 27 else "同上",
         "Denselight（新加坡 InP，持股 21%，權益法）不併入營收" if y == 27 else "—")
 for y, v in ((27, (-0.05, 0.0, 0.05)), (28, (-0.05, 0.0, 0.05)), (29, (-0.05, 0.0, 0.05))):
     inp(f"g_ic{y}", f"資訊及消費性電子年增 20{y}（PC 與遊戲機電源、低軌衛星與高階電源、影像）", "%", *v, "Assumed",
@@ -154,10 +154,10 @@ for y, v in ((27, (-0.01, 0.0, 0.01)), (28, (-0.015, 0.0, 0.015)), (29, (-0.02, 
         "公司：2026 年毛利率目標約 25%（富果 2026-07-31）；800V HVDC 電源櫃與 110kW Power Shelf 2027 放量（Interested-party）" if y == 27 else "同上",
         "下檔：零組件漲價、新廠（高雄二期、越南、德州）爬坡" if y == 27 else "—")
 
-sec("E. FY2026 錨點（1H26 財報＋3Q26 月營收實績＋假設；3Q26 財報與法說預計 2026-10-30 前後，截至 2026-10-25 尚未公布）")
+sec("E. FY2026 錨點（1H26 財報＋3Q26 實績＋4Q26 假設；3Q26 財報與法說 2026-10-30 已公布）")
 inp("ytd9", "2026 年 1–9 月營收（月營收累計，實績）", "NT$B", None, 153.559, None, "Verified", TN9 + "：9 月 188.48 億元、前 9 月 1,535.59 億元（年增 26.1%）", NST + "：9 月 188.48 億、前 9 月 1,535.59 億（同值）")
 inp("q3_rev", "3Q26 營收（＝1–9 月累計 − 1H26）", "NT$B", None, "=ytd9-(43.407+52.703)", None, "Derived", "1H26 營收 961.1 億（優分析 2026-07-31）", "7、8 月個別營收：未找到")
-inp("q4g", "4Q26 營收季增", "%", -0.03, 0.03, 0.08, "Assumed", "公司：下半年「非常樂觀」；800V HVDC 電源櫃 11 月小量（富果 2026-07-31）", "9 月月減 3.8%（technews）；資訊與消費電子下半年與上半年持平；共識 FY2026 營收 2,198 億（MarketScreener，只作 Recon）")
+inp("q4g", "4Q26 營收季增", "%", 0.04, 0.07, 0.09, "Derived", "11 月營收 220.05 億（月增約 10%，反推 10 月約 200 億），兩月約 420 億，加 12 月估 190–200 億＝約 614 億，季增 7%（經濟日報、鉅亨 2026-12 月營收）；v0.5.0 前假設 3%", "9 月月減 3.8%（technews）；資訊與消費電子下半年與上半年持平；共識 FY2026 營收 2,198 億（MarketScreener，只作 Recon）")
 inp("q_gm", "3Q、4Q26 毛利率", "%", 0.25, 0.26, 0.275, "Assumed", "1Q26 21.7%、2Q26 27.2%、1H26 24.7%（stockanalysis、優分析）", "公司 2026 年毛利率目標約 25%（富果 2026-07-31，Interested-party）")
 inp("q_opx", "3Q、4Q26 營業費用 ÷ 營收", "%", 0.112, 0.118, 0.125, "Assumed", "1Q26 12.2%、2Q26 11.7%（毛利 − 營業利益；Q 頁）", "FY2025 12.8%；研發約占營收 5–5.5%（富果 2026-07-31）")
 inp("q_nop", "3Q、4Q26 營業外淨額（每季）", "NT$B", 0.5, 0.9, 1.2, "Assumed", "1H26 稅前 − 營業利益＝約 20.4 億（stockanalysis 稅前淨利率推算）", "FY2025 約 29.7 億（同上）")
@@ -185,9 +185,9 @@ inp("kgi_dsh", *SIL.row9("pwr_kgi_0926")[1:])   # Siliconomics M17（CF11 待 An
 sec("H. 價格與估值")
 inp("px", "股價（2026-11-20 收盤）", "NT$", None, 175.5, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）", "v0.4.6 為 2026-11-13 收盤 231.5；v0.4.5 為 2026-11-05 收盤 211.5；v0.4.3 為 2026-11-04 收盤 226（Yahoo Finance 日線收盤）；v0.4.2 為 2026-10-22 收盤 255.5（stockanalysis、nstock）")
 inp("pe_ttm", "近 12 月 P/E（stockanalysis，10-22）", "x", None, 30.09, None, "Interested-party", SA, "近 12 月 EPS 8.49")
-inp("fpe", "前瞻 P/E（stockanalysis，10-22）", "x", None, 19.70, None, "Interested-party", SA, "口徑：頁面未明示（約未來 12 月）")
-inp("cons_feps", "共識前瞻 12 月 EPS（2026-10-22 價格 ÷ 前瞻 P/E）", "NT$", None, "=255.5/fpe", None, "Derived", "stockanalysis 前瞻 P/E 19.70 與當日價格 255.5（2026-10-22）", "共識前瞻 EPS 的直接數字：未找到；第三輪修正：現價改 11-04 後，前瞻 EPS 固定用報價當日價格（原 px ÷ fpe 會隨現價變動）")
-inp("cons_tp", "市場共識目標價（賣方平均）", "NT$", None, 314.25, None, "Interested-party", SA + "：12 位分析師（S&P Global）平均 314.25（頁面時間 2026-10-22）",
+inp("fpe", "前瞻 P/E（stockanalysis，10-22；第三季財報前，只留作對照）", "x", None, 19.70, None, "Interested-party", SA, "口徑：頁面未明示（約未來 12 月）")
+inp("cons_feps", "共識前瞻 12 月 EPS（第三季財報後）", "NT$", None, 15.2308, None, "Interested-party", "stockanalysis（S&P Global）2026-12-23，11 位分析師，3Q26 財報後：FY2026 11.25 元、FY2027 15.32 元，依月份加權", "v0.5.0 複核前用 10-22 價格 255.5 ÷ 前瞻 P/E 19.70＝12.97（第三季財報前）")
+inp("cons_tp", "市場共識目標價（賣方平均）", "NT$", None, 314.25, None, "Interested-party", SA + "：12 位分析師（S&P Global）平均 314.25（頁面時間 2026-10-22，第三季財報前；沒有取得更新值）",
     SAF + "：2026-09-23 頁面平均 302.67、中位數 292.50、區間 176–400")
 inp("nim_avg", "十年平均淨利率（2016–2025）", "%", None, "=AVERAGE(0.041,0.0123,0.0385,0.0529,0.0626,0.0845,0.0818,0.0984,0.0872,0.091)", None, "Interested-party",
     WEARN + "：稅後淨利率 2016–2025：4.10%、1.23%、3.85%、5.29%、6.26%、8.45%、8.18%、9.84%、8.72%、9.10%（資料商）", "單一來源；2017 年 1.23% 含一次性損失（商譽減損）")
@@ -246,9 +246,9 @@ for _row in FD.in_rows(dict(
         fc_cx=(None, "=19.7/a26_rev", None, "Interested-party", UA1030 + "：2026 年資本支出由 180 億元上修到 197 億元；2027 年「不會比今年少」，另有越南新產線逾 100 億元未含在內（2027-Q1 起支出）",
                SA_CF + "：資本支出 FY2023 3,703、FY2024 3,548、FY2025 6,854（NT$M），占營收 2.5%、2.6%、4.1%；擴產期改用公司 2026 指引 ÷ FY2026 錨點營收，FY2029 起收斂"),
         fc_cx_ss=("=fc_da_ss*(1+5*g_tv)", "Assumed", "長期穩態（FY2032）資本支出 ÷ 營收＝折舊 ÷ 營收 ×（1＋5 × g）：設備平均年限約 10 年、以 g 成長時，資本支出 ÷ 折舊約 1＋g × 年限 ÷ 2", "滿足規格「資本支出 ≥ 折舊 ×（1＋g）」；FY2029 起由近期比例線性收斂"),
-        fc_wc=(0.10, "=((32.295+25.808-40.918)/148.333+(37.374+26.817-43.126)/137.134+(42.457+34.262-53.608)/166.085)/3", 0.18, "Derived",
-               SA_BS.replace("，2026-06-30 欄", "") + "：營運資金＝應收帳款＋存貨 − 應付帳款；FY2023 17,185、FY2024 21,065、FY2025 23,111（NT$M）÷ 營收＝11.6%、15.4%、13.9%，平均 13.6%",
-               "2026-06-30 38,683（存貨上升）；Sens 低／高 10%／18%（Assumed）"),
+        fc_wc=(0.136, 0.20, 0.23, "Derived",
+               "2026-06-30 營運資金 386.83 億 ÷ 近 12 月營收約 1,850 億＝21%；3Q26 存貨 661 億、季增 110 億，存貨天數 59 → 108 天（客戶因美國資料中心缺電延後拉貨；數位時代 3Q26 法說）。取 20%，介於三年平均 13.6% 與最近值之間",
+               "v0.5.0 前用 FY2023–FY2025 平均 13.6%（11.6%、15.4%、13.9%；" + SA_BS.replace("，2026-06-30 欄", "") + "）；存貨若只是暫時備貨，可回到 13.6%"),
         )):
     rows.append(_row)
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代第一輪的「中位數 × 0.8 再 Blume／中位數未調整」")
@@ -333,9 +333,9 @@ Q.cell(28, 1, "FY2026 EPS ÷ 共識（MarketScreener）− 1"); Q["B28"] = "=F15
 Q.cell(29, 1, "非 AI 營收 FY2026 年增"); Q["B29"] = "=F19/B19-1"
 for rr in range(24, 30): Q[f"B{rr}"].number_format = "0.0%" if rr != 26 else "0.00"
 Q.cell(31, 1, "營收分部（官方三大事業群；v0.2）").font = BOLD
-qrow(32, "雲端及物聯網", {"B": "=B4*s25_cl", "C": "=q2_cl/(1+g1_cl)+q2_cl", "D": 33.8, "E": "=E4*s2h_cl"}, tag="Interested-party／Verified／Assumed",
-     s1="FY2025＝營收 × 公司比例；1H26＝2Q26 實績＋2Q26 ÷（1＋季增）", s2="3Q26：公司法說 338 億（年增 57%；鉅亨網 AI 摘要 2026-10-30，Interested-party）；4Q26 比例 Assumed（In 頁 s2h_cl）")
-qrow(33, "光電", {"B": "=B4*s25_op", "C": "=q2_op/(1+g1_op)+q2_op", "D": "=D4*s2h_op", "E": "=E4*s2h_op"}, tag="Interested-party／Verified／Assumed", s1="同上", s2="同上")
+qrow(32, "雲端及物聯網", {"B": "=B4*s25_cl", "C": "=q2_cl/(1+g1_cl)+q2_cl", "D": 33.753, "E": "=E4*s2h_cl"}, tag="Interested-party／Verified／Assumed",
+     s1="FY2025＝營收 × 公司比例；1H26＝2Q26 實績＋2Q26 ÷（1＋季增）", s2="3Q26：公司法說 337.53 億（年增 57%）、光電 81.38 億、資訊及消費性電子 155.12 億（股感整理）；4Q26 比例 Assumed（In 頁 s2h_cl）")
+qrow(33, "光電", {"B": "=B4*s25_op", "C": "=q2_op/(1+g1_op)+q2_op", "D": 8.138, "E": "=E4*s2h_op"}, tag="Interested-party／Verified／Assumed", s1="同上", s2="同上")
 qrow(34, "資訊及消費性電子", {"B": "=B4*s25_ic", "C": "=C4-C32-C33", "D": "=D4-D32-D33", "E": "=E4-E32-E33"}, tag="Derived",
      s1="FY2025＝營收 × 公司比例；1H26 與 3Q、4Q＝營收 − 其餘兩事業群（1H26 公司值 158＋季增 18% 推得 291.9 億，差 0.6 億為季增四捨五入）", s2="—")
 qrow(35, "檢查：分部合計 − 合併營收", {c: f"={c}32+{c}33+{c}34-{c}4" for c in "BCDE"}, tag="Derived", s1="應為 0", s2="—")
@@ -446,7 +446,7 @@ PL["A2"] = "灰底＝FY2030–FY2032 收斂法（上游只到 2029）：營收�
 PB = {}; r0 = 75
 SCN_T = {"A": "情境 A（樂觀）：顆數基準（tsmc 係數 A＝1.0）；份額相對值、AI 毛利率額外改善取高值",
          "B": UMT("情境 B（基準）：tsmc 係數 B（CY2028 ×{28}、CY2029 ×{29}）；公司特有變數取基準"),
-         "C": "情境 C（保守）：tsmc 係數 C（CY2028–29 ×0.6）；份額相對值、AI 毛利率額外改善取低值"}
+         "C": '="情境 C（保守）：tsmc 係數 C（CY2028 ×"&TEXT(um28_C,"0.00")&"、CY2029 ×"&TEXT(um29_C,"0.00")&"）；份額相對值、AI 毛利率額外改善取低值"'}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s, **SCN_P[s])
     r0 = PB[s]["end"] + 2
@@ -625,27 +625,27 @@ EPSR = {}
 _D12, _DTP = SDCF["v12"], SDCF["dcf"]
 V.cell(26, 1, "0.2 Comparable（市場主流同業前瞻 P/E；非 A 股公司，同業不放 A 股）").font = BOLD
 hdr(V, 27, ["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "日期", "來源", "標記"])
-PEERS = [("台達電（Delta Electronics）", "2308.TW", "=900/(1560/30.51)", "2026-11-20"), ("Vertiv", "VRT", "=166.24/(207.93/26.21)", "2026-11-20"),
-         ("Eaton", "ETN", "=311.33/(376.52/24.81)", "2026-11-20"), ("Flex", "FLEX", "=66.24/(76.55/14.74)", "2026-11-20")]
-PEER_SRC = {"2308.TW": "stockanalysis 個股頁 2026-10-22：價格 1,560 ÷ Forward PE 30.51（台達電模型 cons_feps 同一筆）", "VRT": "stockanalysis 統計頁 2026-10-27：價格 207.93 ÷ Forward PE 26.21",
-            "ETN": "stockanalysis 統計頁 2026-10-27：價格 376.52 ÷ Forward PE 24.81", "FLEX": "stockanalysis 統計頁 2026-10-23 收盤 76.55 ÷ Forward PE 14.74"}
+PEERS = [("台達電（Delta Electronics）", "2308.TW", "=900/59.9605", "2026-11-20"), ("Vertiv", "VRT", "=166.24/9.8152", "2026-11-20"),
+         ("Eaton", "ETN", "=311.33/16.44", "2026-11-20"), ("Flex", "FLEX", "=66.24/7.1394", "2026-11-20")]
+PEER_SRC = {"2308.TW": "Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權到 12-23）：未來 12 個月 EPS 59.96 元", "VRT": "Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權到 12-23）：未來 12 個月 EPS 9.82 美元",
+            "ETN": "Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權）：未來 12 個月 EPS 16.44 美元", "FLEX": "stockanalysis 預測頁（S&P Global）2026-11-24，FY2027（2027-03 止）5.04、FY2028 7.91 依月份加權：未來 12 個月 EPS 7.14 美元"}
 for i, (nm, tk, pe, dt) in enumerate(PEERS, 28):
     V.cell(i, 1, nm); V.cell(i, 2, tk); c = V.cell(i, 3, pe); c.font = BLUE; c.number_format = "0.0"
     V.cell(i, 4, dt); V.cell(i, 5, f"第三輪修正；px1120：P/E＝Yahoo Finance 日線收盤 2026-11-20（v0.4.6 為 11-13 收盤；v0.4.5 為 11-05 收盤）÷ 資料商前瞻 EPS（{PEER_SRC[tk]}）"); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 V.cell(33, 1, "未列入（資料過舊）：群電 6412.TW 前瞻 P/E 13.6x（stockanalysis 快取 2026-09-04）；康舒 6282.TW 前瞻 P/E：未找到。麥格米特 002851.SZ 為 A 股，依規則不列")
 tset(34, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "AI 資料中心電源與電氣同業：台達電、Vertiv、Eaton、Flex（券商常用比較組；台達電模型的同業名單也含光寶）")
-tset(35, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(2/12*PL!{FC[2027]}{SUMR[(s, 'eps')]}+10/12*PL!{FC[2028]}{SUMR[(s, 'eps')]})" for s in SC), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(35, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(ntm_w27*PL!{FC[2027]}{SUMR[(s, 'eps')]}+(1-ntm_w27-ntm_w29)*PL!{FC[2028]}{SUMR[(s, 'eps')]}+ntm_w29*PL!{FC[2029]}{SUMR[(s, 'eps')]})" for s in SC), None, None], "0.00",
+     "目標時點＝現價日＋12 個月，起算未來 12 個月；FY2027／28／29 的比例由現價日自動算（In 頁 ntm_w27、ntm_w29；全專案統一）。前一版為 2／12 × FY2027＋10／12 × FY2028")
 tset(36, "comptp", "Comparable 目標價", ["=B34*B35", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(38, 1, "0.3 結論").font = BOLD
 hdr(V, 39, ["項目", "數值", "", "", "說明"])
 tset(40, "tpw", "目標價（DCF 與 Comparable 加權）", [f"=tp_w_dcf*B{_DTP}+(1-tp_w_dcf)*B36", None, None], "0.00", "tp_w_dcf × DCF＋（1 − tp_w_dcf）× Comparable；tp_w_dcf 見 In 頁")
 tset(41, "comp2", "Comparable 目標價（市場主流同業法）", ["=B36", None, None], "0.00")
-tset(42, "cons", "市場共識目標價", ["=cons_tp", None, None], "0.00", "stockanalysis（S&P Global）：12 位分析師平均 314.25（頁面時間 2026-10-22）")
+tset(42, "cons", "市場共識目標價", ["=cons_tp", None, None], "0.00", "stockanalysis（S&P Global）：12 位分析師平均 314.25（頁面時間 2026-10-22，第三季財報前；當時的 EPS 共識 12.97 元，現在是 15.23 元，兩者不同一時點）")
 tset(43, "upw", "上檔空間：加權目標價", ["=B40/px-1", None, None], "0.0%", "現價＝In 頁 px（2026-11-20 收盤；Yahoo Finance 日線收盤）")
 tset(44, "upc", "上檔空間：Comparable 目標價", ["=B41/px-1", None, None], "0.0%")
-tset(45, "geps", "與市場共識目標價的差距：EPS 因素", ["=B35/cons_feps-1", None, None], "0.0%", "本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；共識前瞻 EPS＝現價 ÷ 前瞻 P/E（In 頁 cons_feps；期間為現在起算 12 個月，與本模型不同）")
+tset(45, "geps", "與市場共識目標價的差距：EPS 因素", ["=B35/cons_feps-1", None, None], "0.0%", "本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；共識前瞻 EPS＝In 頁 cons_feps（2026-12-23，現在起算 12 個月；本模型是一年後起算 12 個月，期間不同）")
 tset(46, "gmul", "與市場共識目標價的差距：倍數因素", ["=(cons_tp/cons_feps)/B34-1", None, None], "0.0%")
 V["E46"] = '="共識目標價隱含 "&TEXT(cons_tp/cons_feps,"0.0")&"x，同業中位數 "&TEXT(B34,"0.0")&"x"'
 tset(47, "band", "價格帶（DCF 保守～樂觀）", [f'=TEXT(D{_D12},"0.00")&"～"&TEXT(B{_D12},"0.00")', None, None], "@", "C 情境價值～A 情境價值（推到 12 個月後）")
@@ -664,7 +664,7 @@ V["B49"] = _FT49("DCF（v0.4 標準版）：無槓桿自由現金流 FCFF＝NOPA
             "g＝MIN(3%, 台灣 10 年期公債殖利率)、RONIC＝WACC；ke＝rf＋β ×（ERP 5%＋台灣國家風險溢酬），β 為自算產業 β（TW 散熱／電源同業中位數，Blume 調整）依光寶 D／E 重新加槓桿；"
             "資本支出用公司 2026 年指引（197 億元，含德州廠；越南新產線未含）占營收比例，FY2029 起收斂到穩態（DCF 頁）。"
             "Comparable：台達電、Vertiv、Eaton、Flex 前瞻 P/E 中位數（不放 A 股）；台達電與 Vertiv 的 AI 占比與市占較高、歷來倍數高於光寶，光寶十年 P/E 中位數約 12x，Comparable 可能偏高估。"
-            "情境對應：A＝樂觀（顆數基準、份額與 AI 毛利率高值）、B＝基準（顆數 ×{28}／{29}、基準）、C＝保守（顆數 ×0.6、低值）")
+            "情境對應：A＝樂觀（顆數基準、份額與 AI 毛利率高值）、B＝基準（顆數 ×{28}／{29}、基準）、C＝保守（顆數打折更多，係數見 In 頁 um28_C、um29_C；低值）")
 for r_ in (_DTP, 36, 40):
     V[f"B{r_}"].fill = KEY
 V.column_dimensions["A"].width = 58
@@ -755,7 +755,7 @@ rec("4Q26 EPS（模型）", None, lambda s: "=Q!E15", "—", "3Q26 財報 10-30 
 RC.cell(rr_, 1, "D. 預留").font = BOLD; rr_ += 1
 RC.cell(rr_, 1, "R4 產業部署路徑（markets/deploy_path/，尚未建立）：上線後以部署路徑取代「AI IT 資本支出 ÷ 每 GW IT 資本支出」"); RC.cell(rr_, 10, "預留列：本版無數值"); rr_ += 1
 RC.cell(rr_, 1, "E. 目標價對帳（模型欄為情境加權值，只填 A 欄）").font = BOLD; rr_ += 1
-for lab, ref, mdl, src in (("12 個月後的前瞻 EPS（情境加權）vs 共識前瞻 EPS", "=cons_feps", f"=Val!B{T['feps']}", "stockanalysis 前瞻 P/E（10-22）"),
+for lab, ref, mdl, src in (("12 個月後的前瞻 EPS（情境加權）vs 共識前瞻 EPS", "=cons_feps", f"=Val!B{T['feps']}", "stockanalysis（S&P Global）2026-12-23"),
                            ("目標價（DCF 與 Comparable 加權）vs 市場共識目標價", "=cons_tp", f"=Val!B{T['tpw']}", "stockanalysis（S&P Global）12 位分析師"),
                            ("Comparable 目標價 vs 市場共識目標價", "=cons_tp", f"=Val!B{T['comptp']}", "同上")):
     RC.cell(rr_, 1, lab); RC.cell(rr_, 2, ref).number_format = "0.00"; RC.cell(rr_, 3, mdl).number_format = "0.00"
@@ -1033,6 +1033,42 @@ if _CR:
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-07", note='依 115 年第三季合併財務報告（勤業眾信 2026-10-30 核閱）更正（Gemini G-A01 第 07 批 A01-liteon-02、03、04）——(1) 非營業投資 14.151 → 14.578：按攤銷後成本衡量之金融資產 0.453 全額質押（附註三五）不計，透過損益－流動中的非衍生金融投資 0.879（國外認股權證與可轉債，附註七）計入；(2) 評價用股數 2.2690 → 2.2780 十億股：3Q26 稀釋加權股數（附註二七，含員工酬勞 8,869 千股）；(3) 12 個月內股利改最近一次已發放年度：FY2025 現金股利 11,383,879 千元 ÷ 評價用股數＝4.997 元（原 FY2025 發放率 × FY2026 錨點 EPS＝8.42 元；規格 3a）；(4) 借款利率改寫財報揭露值、情境 B 顆數係數說明改讀 um28_B／um29_B、Coord 頁讀取層級句「四項」改「五項」。以 12 月 4 日收盤 218 計加權目標價 274.86 → 276.13，買進不變', short='質押資產不計、稀釋股數、股利改最近一次已發放年度（Gemini G-A01 第 07 批）'))
 print(_vn.apply(wb, prev='v0.4.8', ver='v0.4.9', built="2026-12-17", note='依 Gemini G-A01R2 第 06 批 A02-liteon-01 更正兩項——(1) 淨現金橋扣除 2645 存入保證金 139,383 千元（規格 3a 保證金列類債務；115 年第三季核閱財報資產負債表）；(2) 有效稅率 tax_w 改用財報所得稅費用：原式 1 − 歸母淨利 ÷ 稅前 22.53% → 三年平均 22.45%（FY2024 23.50%、FY2025 23.34% 取 114 年度查核財報；FY2023 20.51% 取 Hist 頁）。加權目標價 252.41 → 252.51，買進不變', short='現金扣存入保證金、tax_w 改用財報所得稅費用'))  # v0.4.9（2026-12-17 Gemini G-A01R2 第 06 批）
+# v0.5.0：README 過期句子改讀儲存格；新增「看單一情境、單一方法」一列
+RD["A1"] = RD["A1"].value.replace("　2026-11-15；", "　2026-12-25；", 1)
+_v5 = {"光電＝FY2026 錨點 × 年增 5%（Assumed）": "光電＝FY2026 錨點 × 年增（2027 年 10%，公司法說；之後 5%，Assumed）", "＋3Q、4Q 依 2Q26 比例（Assumed）": "＋3Q26 實績＋4Q26 依 3Q26 比例（Assumed）",
+       "校準：FY2026 ＝ 1H26 財報＋3Q26 月營收實績（1–9 月累計 − 1H26）＋假設（3Q、4Q 毛利率 26%、營業費用率 11.8%、4Q 季增 3%）。3Q26 財報與法說預計 2026-10-30 前後，截至 2026-10-25 尚未公布。": "校準：FY2026 ＝ 1–3Q26 財報實績＋4Q26 假設（季增 7%，由 10、11 月營收推得；毛利率 26%、營業費用率 11.8%）。",
+       "FY2028 EPS A／B／C 為 30.47／21.21／13.88。": "FY2028 EPS A／B／C 為 \"&TEXT(PL!%s,\"0.00\")&\"／\"&TEXT(PL!%s,\"0.00\")&\"／\"&TEXT(PL!%s,\"0.00\")&\"。" % tuple(f"{FC[2028]}{PB[_s]['eps']}" for _s in "ABC"),
+       "未調整的 Comparable 為 534（同業前瞻 P/E 中位數 × 前瞻 EPS），相對倍數調整後降為 323。": "未調整的 Comparable 為 \"&TEXT(Val!B36,\"0\")&\"（同業前瞻 P/E 中位數 × 前瞻 EPS），相對倍數調整後降為 \"&TEXT(tp_comp_adj,\"0\")&\"。",
+       "下一個檢驗點是 10 月營收（11-10 前後）與 4Q26 財報（2027-02）。": "公司目標 2027 年 AI 占比 40–50%。3Q26 存貨 661 億元、季增 110 億，存貨天數 59 → 108 天，公司說美國資料中心缺電使客戶延後拉貨。10、11 月營收約 420 億元，下一個檢驗點是 12 月營收與 4Q26 財報（2027-02）。"}
+_hit = set()
+for _r in range(3, 48):
+    _t = RD.cell(_r, 1).value
+    if isinstance(_t, str):
+        for _k, _w in _v5.items():
+            if _k in _t: _t = _t.replace(_k, _w); _hit.add(_k)
+        RD.cell(_r, 1).value = _t
+assert len(_hit) == len(_v5) or os.environ.get("COORD_RUN"), set(_v5) - _hit
+_q = V.max_row + 2
+V.cell(_q, 1, "0.8 目標價靠哪個情境、哪個方法（只引用上方各格，不回饋計算）").font = BOLD
+for _k, (_a, _f, _n) in enumerate((
+        ("只看基準情境：加權目標價（NT$）", "=tp_w_dcf*C21+(1-tp_w_dcf)*B34*rm_factor*(ntm_w27*PL!%s+(1-ntm_w27-ntm_w29)*PL!%s+ntm_w29*PL!%s)" % tuple(f"{FC[_y]}{PB['B']['eps']}" for _y in (2027, 2028, 2029)), "DCF 與同業法都只用情境 B"),
+        ("只看基準情境：相對現價", f"=B{_q+1}/px-1", "三情境加權高於現價，靠的是樂觀情境"),
+        ("樂觀情境占 DCF 目標價", "=tp_wA*B21/B24", "權重 × 情境 A 價值 ÷ DCF 目標價"),
+        ("只看 DCF：相對現價", "=B24/px-1", ""), ("只看同業（調整後）：相對現價", "=tp_comp_adj/px-1", ""), ("同業法不做相對倍數調整：加權目標價相對現價", "=(tp_w_dcf*B24+(1-tp_w_dcf)*B36)/px-1", "")), 1):
+    V.cell(_q + _k, 1, _a); V.cell(_q + _k, 2, _f).number_format = "#,##0.0" if _k == 1 else "0.0%" if _k == 3 else "+0.0%;-0.0%"; V.cell(_q + _k, 5, _n)
+print(_vn.apply(wb, prev='v0.4.9', ver='v0.5.0', built="2026-12-25", note='依公司 3Q26 法說與 10、11 月營收更新輸入——(1) 4Q26 營收季增 3% → 7%；(2) 事業群比重改用 3Q26 實績（雲端及物聯網 58.8%、光電 14.2%）；(3) 光電 2027 年成長 5% → 10%（公司法說）；(4) 營運資金占營收增量 13.6% → 20%（存貨天數 59 → 108 天）；(5) 同業前瞻本益比改用 3Q26 財報後的未來 12 個月共識每股盈餘（台達電、Vertiv、Eaton、Flex）；(6) 本公司前瞻每股盈餘改取目標時點（現價日＋12 個月）起算的未來 12 個月，比例由日期自動算；(7) 市場共識每股盈餘 12.97 → 15.23 元（第三季財報後）；(8) 保守情境 2029 年顆數係數讀上游新值。情境權重、方法權重、相對倍數係數不變', short='4Q26 季增、事業群比重、光電成長、營運資金、同業 EPS 更新到 3Q26 財報後'))  # v0.5.0（2026-12-25）
+# 複核後新增：同業法的期間由現價日自動算（全專案統一：目標時點＝現價日＋12 個月，起算未來 12 個月）；放在輸入頁最後，不位移既有列
+from openpyxl.workbook.defined_name import DefinedName as _DN
+_r = IN.max_row + 2
+IN.cell(_r, 1, "ZB. 目標時點與同業法期間（由現價日自動算）").font = BOLD
+for _k, _l, _u, _f, _t, _s1, _s2 in (
+        ("px_date", "現價日", "日期", "=DATE(2026,11,20)", "Verified", "markets/prices/closes_latest.csv 收盤日", "每週換價時自動改成最新收盤日；目標時點＝現價日＋12 個月"),
+        ("ntm_w27", "同業法：目標時點起 12 個月落在 FY2027 的比例", "%", "=MAX(0,DATE(2027,12,31)-EDATE(px_date,12))/365", "Derived", "由現價日自動算", "全專案統一：同業法的 EPS＝目標時點起算的未來 12 個月"),
+        ("ntm_w29", "同業法：目標時點起 12 個月落在 FY2029 的比例", "%", "=MAX(0,EDATE(px_date,12)-DATE(2027,12,31))/365", "Derived", "由現價日自動算", "其餘比例為 FY2028")):
+    _r += 1
+    for _c, _v in ((1, _k), (2, _l), (3, _u), (5, _f), (7, _t), (8, _s1), (9, _s2)): IN.cell(_r, _c, _v)
+    IN.cell(_r, 5).number_format = "yyyy-mm-dd" if _k == "px_date" else "0.0%"
+    wb.defined_names[_k] = _DN(_k, attr_text=f"In!$E${_r}")
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "liteon")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LITEON_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

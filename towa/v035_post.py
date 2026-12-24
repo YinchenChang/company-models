@@ -566,17 +566,18 @@ def readme13(wb, HR, PLA, RVA, SNS, CR, CO):
         T(" 日圓（"), TX(f"Sens!C{sd}/px-1", "+0.0%;-0.0%"), T("，評等"), REC5(f"(Sens!C{sd}/px-1)"), T("）。"))
     put("o1", T("目標價：加權目標價 "), TX(tp, "#,##0"), T(" 日圓，比現價 "), TX("px", "#,##0"), T(" 日圓"), f'IF({up}<0,"低 ","高 ")', TX(f"ABS({up})", "0.0%"), T("，評等"), rec, T("。同業比較法（中位數 "), TX(pmed, "0.0"), T(" 倍 × 係數 "), TX(coef, "0.00"),
         T(" × 12 個月後 EPS "), TX(feps, "#,##0.0"), T(" 日圓）得 "), TX(cadj, "#,##0"), T("，DCF 得 "), TX(dcf, "#,##0"), T("，各占一半；分析師共識 "), TX(cons, "#,##0"), T(" 日圓。"))
-    put("o2", T("最大變數（加權目標價相對基準）：增量營益率調整 低／高 "), pc(f"Sens!B{s_ima}"), T("／"), pc(f"Sens!C{s_ima}"),
-        T("；增量營益率 ±5 個百分點 "), pc(f"Sens!B{s_im}"), T("／"), pc(f"Sens!C{s_im}"), T("；AI 相關封膠營收錨點 7／13 十億日圓 "), pc(f"Sens!B{s_ai}"), T("／"), pc(f"Sens!C{s_ai}"),
-        T("；情境權重全給保守 "), pc(f"Sens!B{s_wts}"), T("。這些是測試案例，不是門檻。"))
-    put("o3", T("DCF 低於現價的原因：WACC "), TX("wacc", "0.0%"), T("（股權成本 "), TX("ke", "0.0%"), T("）與基準、保守情境 FY2027 起 AI 封膠新機需求回落。要支持現價，折現率須降到 "), TX(rv("w1"), "0.0%"),
+    s_car, s_r27, s_peer = sens_r("FY2027 的營收水準"), sens_r("樂觀情境 FY2027 營收"), sens_r("東京精密每股盈餘")
+    put("o2", T("最大變數（加權目標價相對基準）：只改 FY2027、FY2028 回到產能推導的水準 "), pc(f"Sens!B{s_car}"),
+        T("；樂觀情境次年營收做到 100 十億日圓 "), pc(f"Sens!C{s_r27}"), T("；東京精密每股盈餘 −10%／+20%（決定同業中位數）"), pc(f"Sens!B{s_peer}"), T("／"), pc(f"Sens!C{s_peer}"),
+        T("；增量營益率 ±5 個百分點 "), pc(f"Sens!B{s_im}"), T("／"), pc(f"Sens!C{s_im}"), T("；情境權重全給保守 "), pc(f"Sens!B{s_wts}"), T("。這些是測試案例，不是門檻。"))
+    put("o3", T("DCF 低於現價的原因：WACC "), TX("wacc", "0.0%"), T("（股權成本 "), TX("ke", "0.0%"), T("），以及 FY2027 營收衝到約 "), TX("rev27_B", "#,##0"), T(" 十億日圓之後成長放慢。要支持現價，折現率須降到 "), TX(rv("w1"), "0.0%"),
         T("，或 FY2028 起現金流放大 "), TX(rv("s1"), "0.00"), T(" 倍（現價隱含 FY2028 營收約 "), TX(rv("rv1"), "#,##0"), T(" 十億日圓，模型 "), TX(rv("rv0"), "#,##0"), T("）。"))
     put("o4", T("對帳中：CY2027–CY2029 的 HBM 出貨位元與 CoWoS 片數，Wattonomics 換算值只有 Siliconomics 基準的 "), TX(f"Coord!C{CR['ratio']}", "0.00"), T("～"), TX(f"Coord!D{CR['ratio']}", "0.00"),
         T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 日圓（"), f"Coord!C{CR['rec']}", T("），現行基準讀數 "), TX(f"Coord!B{CR['tp']}", "#,##0"), T("（"), f"Coord!B{CR['rec']}", T("）"),
         f'IF(Coord!B{CR["rec"]}=Coord!C{CR["rec"]},"，評等相同","，評等不同")', T("。個股不裁決。公司實績（營收 FY2026 上半）對層級：無可比實績（層級無 TOWA 份額；標參考）。"))
     put("o5", T("第二季（11 月 6 日）：上半營收 "), TX("h1_rev", "#,##0.0"), T(" 十億日圓、營業利益 "), TX("h1_oi", "#,##0.0"), T("，上半接單 "), TX("ord_26h1", "#,##0.0"),
         T(" 創新高；公司把全年營收指引由 "), TX("g26o_rev", "#,##0"), T(" 上修為 "), TX("g26_rev", "#,##0"), T("、營業利益上修為 "), TX("g26_oi", "#,##0.0"),
-        T("。FY2026 改用上半實績加下半指引；FY2027 起 AI 封膠仍由 HBM 與 CoWoS 增量推導，非 AI 事業以 FY2026 錨點水準為基期。"))
+        T("。FY2026 改用上半實績加下半指引；9 月底在手訂單 "), TX("bl_26h1", "#,##0.0"), T(" 十億日圓，社長稱次年營收約 800 億日圓，FY2027 基準採用這個數字；FY2028 起水準延續、成長率由 HBM、CoWoS 與設備市場推導。"))
     put("drv", T("營收推導（情境 B）：HBM 封膠＝HBM 位元 → 堆疊數的新機需求 × 校準係數；2.5D 封膠＝CoWoS 片數的新機需求 × 校準係數；非 AI 封膠隨 SEMI 封裝設備、切割與雷射隨設備總額，新事業與醫療逐年成長。FY2028 AI 封膠 "),
         TX(f"PL!F{rb['eai']}", "#,##0.0"), T("、非 AI 封膠 "), TX(f"PL!F{rb['mn']}", "#,##0.0"), T("、半導體事業合計 "), TX(f"PL!F{rb['semi']}", "#,##0.0"), T("，合計營收 "), TX(f"PL!F{rb['rev']}", "#,##0.0"),
         T(" 十億日圓；AI 封膠占營收 "), TX(f"PL!F{rb['aish']}", "0.0%"), T("。"))
@@ -601,7 +602,7 @@ def apply(wb, here, SIL, CR, PB, EQ_F):
     rr = SO.max_row + 1
     for i, (t, u) in enumerate((("C0 實績（v0.3.5）：FY2026 Q1 營收、營業利益、淨利取自 2027年3月期 第1四半期 決算短信（2026-08-06，JPX iXBRL；In 頁 q1_*）；v0.3.6 起另滾入第二季（中間期）決算短信（2026-11-06，見本頁第 4 列）", ""),
                                 ("HistIS（v0.3.5）：營收、營業利益、淨利、EPS 取既有 Hist 頁；毛利、銷管費只有 FY2025；FY2023–FY2024 毛利與各年稅前、所得稅未取得", ""),
-                                ("層級：Siliconomics v0.24 SIF_SEMI_Pkg（SEMI 組裝與封裝設備）、SIF_HBM_ShipEB_Base、M22 晶粒容量與層數", "siliconomics/data/" + SIL.FILE))):
+                                ("層級：Siliconomics " + SIL.VERSION + " SIF_SEMI_Pkg（SEMI 組裝與封裝設備）、SIF_HBM_ShipEB_Base、M22 晶粒容量與層數", "siliconomics/data/" + SIL.FILE))):
         SO.cell(rr + i, 1, t); SO.cell(rr + i, 2, u)
     wb._v035 = dict(HR=HR, PL=PLA, RV=RVA, VG=VG, SNS=SNS, RM=RMA, CO=CO)
     return f"v035_post：HistIS 頁；PL 標準損益表 {PLA['start']} 起；RevDCF 頁；Val 0.7 {VG} 起；Sens 加權目標價相對基準 {SNS['t0']} 起；Coord 讀取層級與 C0 {CO['rd0']}–{CO['last']}；README v1.3 白話列 {len(RMA)} 列"

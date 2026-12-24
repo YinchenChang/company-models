@@ -63,7 +63,7 @@ cfg = {
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"]]},
     {"type": "list", "items": [f"@Coord!A{r}" for r in RM["CO_ROWS"][1:]]},
     {"type": "h3", "text": "決策紀錄"},
-    {"type": "list", "items": [f"@README!A{r}" for r in range(13, 18)]}]}]}
+    {"type": "list", "items": [f"@README!A{r}" for r in range(13, 19)]}]}]}
 # 三層協調 C4（tools/coord/）：橫幅加另一側讀數目標價一格與揭露句、估值章開頭加兩讀數表與長條圖（讀成品 xlsx 的 Coord 頁）
 if len(sys.argv) > 3:
     import os
