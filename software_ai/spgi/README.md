@@ -1,5 +1,7 @@
 # software_ai/spgi/ — S&P Global（NYSE：SPGI）個股模型 v0.2（垂直軟體與專業資訊；RELX／Thomson Reuters 樣板）
 
+**現行結果（2026-12-23 收盤 468.76 美元）：加權目標價 370.77 美元（DCF 252.46、Comparable 489.09），上檔 −20.9%，評等中立。**
+
 **本版未做事前驗證。** 樣板：`software_ai/relx/`、`software_ai/thomsonreuters/`。持續經營口徑：Mobility 已於 2026-07-01 分拆（Mobility Global，MBGL），所有期間都不含 Mobility。
 
 **建置：** `bash software_ai/spgi/make_v01.sh`（`SENS=1` 重跑敏感度與反解；`VDATE` 預設 20261224；`WD`＝暫存與 LibreOffice 設定檔 `$WD/lo`；`JOBS`；`TOKENOMICS_DIR`，預設 `/tmp/tk_spgi`；`BANNED_WORDS_FILE`＝非公開情境字樣清單，一行一詞，清單不放進 repo）。成品 `dist/20261224_SPGlobal個股模型_v0.2.xlsx`／`.html`。投資建議、目標價與各數字以成品 README 頁、Val 頁與 HTML 為準（由公式組字）；本檔「命題」一節的數字是 2026-12-24 建置（2026-12-23 市場輸入）的讀數。

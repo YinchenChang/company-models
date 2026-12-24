@@ -8,7 +8,7 @@
    "own_ps": 1.6948,
    "groups": {
     "all": {
-     "peer_median_ps": 2.19345,
+     "peer_median_ps": 2.23215,
      "n_peers": 10,
      "n_listed": 10,
      "missing": [],
@@ -17,7 +17,7 @@
      "peers": {
       "CYBERAGENT": 0.6526,
       "RECRUIT": 5.6167,
-      "NAVER": 1.7671,
+      "NAVER": 1.8445,
       "META": 7.7409,
       "RAKUTEN": 0.4967,
       "ZOZO": 4.1976,
@@ -31,11 +31,11 @@
       "median": 2.18,
       "n_peers": 7
      },
-     "change_vs_db": 0.006169724770642038,
+     "change_vs_db": 0.02392201834862373,
      "note": ""
     },
     "Media": {
-     "peer_median_ps": 3.6919,
+     "peer_median_ps": 3.7306,
      "n_peers": 4,
      "n_listed": 4,
      "missing": [],
@@ -44,7 +44,7 @@
      "peers": {
       "CYBERAGENT": 0.6526,
       "RECRUIT": 5.6167,
-      "NAVER": 1.7671,
+      "NAVER": 1.8445,
       "META": 7.7409
      },
      "db_last_quarter": {
@@ -52,7 +52,7 @@
       "median": 2.18,
       "n_peers": 3
      },
-     "change_vs_db": 0.6935321100917429,
+     "change_vs_db": 0.7112844036697246,
      "note": ""
     },
     "Commerce": {

@@ -1,5 +1,7 @@
 # software_ai/relx/ — RELX（NYSE ADR：RELX）個股模型 v0.2（垂直資訊樣板；原型 S 為底）
 
+**現行結果（2026-12-23 收盤 42.43 美元）：加權目標價 33.88 美元（DCF 30.88、Comparable 36.87），上檔 −20.2%，評等中立。**
+
 **本版未做事前驗證。** 工作單：`software_ai/docs/workorders/20261207_G16_第三批_個股模型.md`；承接 `20261129_第二批_個股模型.md`、G13／G14 與 `20261116_第一批_研究包與單位經濟.md`。樣板：`software_ai/thomsonreuters/`。
 
 **建置：** `bash software_ai/relx/make_v01.sh`（`SENS=1` 重跑敏感度與反解；`VDATE` 預設 20261224；`WD`＝暫存與 LibreOffice 設定檔 `$WD/lo`；`JOBS`；`TMPDIR`；`TOKENOMICS_DIR`）。成品 `dist/20261224_RELX個股模型_v0.2.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。

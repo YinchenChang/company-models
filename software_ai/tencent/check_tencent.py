@@ -35,6 +35,17 @@ if r is None or V.cell(r, 2).value not in ("自洽", "終值假設不自洽：�
 snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.5.json"), encoding="utf-8"))["source"]["version"]
 if snap not in str(wb["README"]["A1"].value): fail.append("README 未記 Tokenomics 快照版本")
 if "合理性關卡診斷" not in str(wb["README"]["A30"].value): fail.append("README 缺合理性關卡診斷")
+# 同業成長取自本庫模型者：那些模型改版後這裡的副本會過期，只提醒、不擋建置
+import glob
+ROOT = os.path.dirname(os.path.dirname(HERE)); In = {str(r[0].value): r[4].value for r in wb["In"].iter_rows(min_row=4, max_col=5)}
+for k, d, a_, b_ in (("gn_goog", "alphabet", "H83", "G83"), ("gn_meta", "meta", "H63", "G63"), ("gn_naver", "software_ai/naver", "G85", "F85"), ("gn_kakao", "software_ai/kakao", "G77", "F77"),
+                     ("gn_nexon", "software_ai/nexon", "G96", "F96"), ("gn_ks", "software_ai/kuaishou", "G73", "F73")):
+    fs = sorted(glob.glob(os.path.join(ROOT, d, "dist", "*個股模型_v*.xlsx")))
+    if not fs: continue
+    p_ = openpyxl.load_workbook(fs[-1], data_only=True)["PL"]
+    if not str(p_["A" + a_[1:]].value).startswith("合併營收"): print(f"提醒：{d} PL 第 {a_[1:]} 列已不是合併營收，{k} 要重新對列"); continue
+    g_ = p_[a_].value / p_[b_].value - 1
+    if abs(g_ - In[k]) > 0.0005: print(f"提醒：{k} 用 {In[k]:.2%}，{os.path.basename(fs[-1])} 現為 {g_:.2%}，下次改版更新")
 print("騰訊專屬核對：" + ("全部通過" if not fail else f"失敗 {len(fail)} 項"))
 for f in fail[:20]: print("  -", f)
 sys.exit(1 if fail else 0)

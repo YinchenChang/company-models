@@ -98,7 +98,8 @@ for j in range(4, S_END):
     SR[j] = (re.sub(r"（[^）]*）", "", nm).strip(), side.strip(), a)
 J_OP0 = row_of("Sens", "用戶月年增", "低"); J_BETA = row_of("Sens", "β（", "低"); J_BETAH = row_of("Sens", "β（", "高"); J_ERP = row_of("Sens", "股權風險溢酬", "低")
 J_W30 = row_of("Sens", "加權目標價：DCF 權重", "低"); J_W70 = row_of("Sens", "加權目標價：DCF 權重", "高"); J_PSO = row_of("Sens", "相對倍數只用 PS 讀數"); J_PDB = row_of("Sens", "同業 P/S＝", "高")
-J_CXL = row_of("Sens", "資本開支占營收", "低"); J_CXH = row_of("Sens", "資本開支占營收", "高"); J_M9 = row_of("Sens", "核心 EBITDA 利益率（含第四季）改用"); J_G0 = row_of("Sens", "FY2027 五條業務線都維持"); J_FIVE = next(j for j, t in SR.items() if "五家" in t[2] or "5 家" in t[2])
+J_CXL = row_of("Sens", "資本開支占營收", "低"); J_CXH = row_of("Sens", "資本開支占營收", "高"); J_M9 = row_of("Sens", "核心 EBITDA 利益率（含第四季）改用"); J_G0 = row_of("Sens", "FY2027 五條業務線都維持"); J_TTM = row_of("Sens", "成長比兩邊改用過去四季"); J_GTA = row_of("Sens", "同業成長中位剔除 Take-Two"); J_ALL9 = row_of("Sens", "同業成長中位納入微博與快手")
+g_co = N("估值", "騰訊 2027 年營收年增（成長比分子）", "Val", f"B{row_of('Val', '本公司 2027 年營收年增')}"); g_pe = N("估值", "同業中位 2027 年營收年增", "Val", f"B{row_of('Val', '同業中位 2027 年營收年增')}")
 J_SKIP = {row_of("Sens", "情境 DCF 企業價值下限"), row_of("Sens", "同業比較是否扣非控制權益"), row_of("Sens", "折舊滾動法")}
 
 
@@ -112,13 +113,15 @@ cases = [("模型目標價（三情境加權，兩法各半）", tp),
          ("現金流折現權重 70%（同業比較 30%）", stp("圖1", J_W70, "現金流折現權重 70% 的目標價")),
          (f"同業倍數用歷史檔最近一季中位（{ps_db:.2f} 倍）", stp("圖1", J_PDB, "同業倍數用資料庫最近一季中位的目標價")),
          ("歷史相對倍數只用營收倍數讀數", stp("圖1", J_PSO, "相對倍數只用營收倍數讀數的目標價")),
-         ("成長比只用補季前的五家同業", stp("圖1", J_FIVE, "成長比只用五家同業的目標價")),
+         ("成長比兩邊改用過去四季", stp("圖1", J_TTM, "成長比改用過去四季的目標價")),
          ("β 由基準調到 1.2", stp("圖1", J_BETAH, "β 1.2 的目標價")),
          ("股權風險溢酬 4%", stp("圖1", J_ERP, "股權風險溢酬 4% 的目標價")),
          ("2028 年起資本開支占營收 10%", stp("圖1", J_CXL, "資本開支占營收 10% 的目標價")),
          ("2028 年起資本開支占營收 22%", stp("圖1", J_CXH, "資本開支占營收 22% 的目標價")),
          ("核心利益率改用 2026 年前三季", stp("圖1", J_M9, "核心利益率改用前三季的目標價")),
-         ("2027 年各事業維持第三季水準（零成長）", stp("圖1", J_G0, "2027 年零成長的目標價"))]
+         ("2027 年各事業維持第三季水準（零成長）", stp("圖1", J_G0, "2027 年零成長的目標價")),
+         ("同業成長中位剔除 Take-Two", stp("圖1", J_GTA, "同業成長中位剔除 Take-Two 的目標價")),
+         ("同業成長中位九家全算", stp("圖1", J_ALL9, "同業成長中位九家全算的目標價"))]
 assert "1.2" in str(raw("Sens", f"B{J_BETAH}")) and "0.04" in str(raw("Sens", f"B{J_ERP}")) and "0.1" in str(raw("Sens", f"B{J_CXL}")) and "0.22" in str(raw("Sens", f"B{J_CXH}")) and "0.3" in str(raw("Sens", f"B{J_W30}"))
 capx_base = N("表4", "資本開支占營收（基準）", "Recon", f"D{A('Recon', 31, '反解值')}")
 rates = [rating(U(v)) for _, v in cases]
@@ -131,7 +134,7 @@ c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
           + "；".join(f"{nm} → {fmt(v, 0)}（{rt}）" for nm, v, rt in flips) + "。沒有一種換法掉到放空。",
           hbar_chart(cases, un, colors=[RCOL[x] for x in rates], ref=(px, f"現價 {fmt(px, 0)}"), ml=320) + fold(table(["換法", f"目標價（{un}）", "相對現價", "照評等規則"], rows1), "展開各換法的目標價與評等"),
           f"每一列都是模型換掉該項輸入後整本重算的加權目標價（長條顏色＝該讀法的評等）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。基準：β {fmt(beta, 2)}、股權風險溢酬 {pct(erp, 0)}、2028 年起資本開支占營收 {pct(capx_base, 0)}、兩法各半。"
-          "騰訊不在晶片層與資料中心層的覆蓋內，模型沒有「把量換低」的另一側讀數；資料中心投資在這個模型裡是騰訊自己的資本開支（圖 8）。",
+          "2027 年零成長那一列，騰訊成長低於 2%，照規則不看成長比、只用歷史營收倍數，同業比較反而變高，抵掉現金流折現的下降。騰訊不在晶片層與資料中心層的覆蓋內，模型沒有「把量換低」的另一側讀數；資料中心投資在這個模型裡是騰訊自己的資本開支（圖 8）。",
           "Val!B8；Sens 頁 D 欄各案。")
 
 im = N("表4", "現價隱含的營業利益率（2028–2032）", "RevDCF", f"B{A('RevDCF', 9, '現價隱含 FY2028–FY2032 EBIT 利益率')}")
@@ -181,7 +184,7 @@ four = [("現金流折現（DCF）", tp_dcf), ("同業比較（股價營收比�
 c2 = card("c2", "圖 2", "四個目標價對現價，各在哪裡？",
           f"<b>兩個方法一高一低：現金流折現 {fmt(tp_dcf, 0)}、同業比較 {fmt(tp_cmp, 0)} {un}，前者是後者的 {fmt(ratio_m, 1)} 倍</b>；各半得 {fmt(tp, 0)} {un}（{spct(up)}）。現價 {fmt(px, 0)} 落在兩者之間。市場共識目標價 {fmt(tp_cons, 0)} {un}（{cons_date}，只作對照）。",
           hbar_chart(four, un, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(px, f"現價 {fmt(px, 0)}"), ml=260),
-          f"目標價都是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}（無風險利率 {pct(rf, 2)}、β {fmt(beta, 2)}、股權風險溢酬 {pct(erp, 0)}）、永續成長率 {pct(g, 1)}。同業比較：同業中位股價營收比 {fmt(ps_peer, 2)} 倍 × 歷史相對倍數 {fmt(rel, 2)}＝{fmt(ps_tgt, 2)} 倍，乘 12 個月後的近四季營收。權重各 50% 是假設。", "Val!B6:B10。")
+          f"目標價都是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}（無風險利率 {pct(rf, 2)}、β {fmt(beta, 2)}、股權風險溢酬 {pct(erp, 0)}）、永續成長率 {pct(g, 1)}。同業比較：同業中位股價營收比 {fmt(ps_peer, 2)} 倍 × 歷史相對倍數 {fmt(rel, 2)}＝{fmt(ps_tgt, 2)} 倍，乘 12 個月後的近四季營收。歷史相對倍數有一半看成長比：騰訊 2027 年營收年增 {pct(g_co, 1)} ÷ 同業中位 {pct(g_pe, 1)}，騰訊的數字和現金流折現相同。權重各 50% 是假設。", "Val!B6:B10。")
 relS = [calc("表2", f"現金流折現相對現價 {s}", U(v), "Val 第 55 列 ÷ 現價 − 1") for s, v in zip(SC, dcfS)]
 t2 = tcard("t2", "表 2", "現金流折現為什麼這麼高？",
            f"<b>折現率只有 {pct(wacc, 1)}，永續價值占企業價值 {pct(tvs[1], 0)}（基準）。</b>三個情境 12 個月後每股：樂觀 {fmt(dcfS[0], 0)}、基準 {fmt(dcfS[1], 0)}、保守 {fmt(dcfS[2], 0)} {un}，連保守情境都比現價高 {pct(relS[2], 0)}。其中現金、投資等非營運資產每股 {fmt(nonop, 0)} {un}。",
@@ -357,12 +360,11 @@ sec9 = sec("s9", "9　資料狀態") + t7 + box(f"什麼情況會推翻「{rate}
 ebitda_up = calc("重點", "EBITDA 增加 2026→2028", (N("重點", "EBITDA FY2028", "PL", "H92") - N("重點", "EBITDA FY2026", "PL", "F92")) / 1000, "PL!H92 − PL!F92（÷1000）")
 da_up = calc("橫幅", "折舊攤銷增加 2026→2028", da[4] - da[2], "PL!H93 − PL!F93（÷1000）")
 nop_dn = calc("重點", "業外減少 2026→2028", isv["業外"][3] - isv["業外"][5], "PL!F167 − PL!H167（÷1000）")
-tp_psg = stp("橫幅", row_of("Sens", "相對倍數只用 PSG 讀數"), "相對倍數只用成長調整後讀數的目標價")
-banner = (f"<p>騰訊現價 {fmt(px, 1)} {un}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {un}（{spct(up)}）</b>，{rate}。現金流折現 {fmt(tp_dcf, 0)}、同業比較 {fmt(tp_cmp, 0)}，方向相反。目標價{edge}，評等在分界上，信心低；同業倍數只看成長調整後的讀數，是 {fmt(tp_psg, 0)} 港元（{rating(U(tp_psg))}）。"
+banner = (f"<p>騰訊現價 {fmt(px, 1)} {un}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {un}（{spct(up)}）</b>，{rate}。現金流折現 {fmt(tp_dcf, 0)}、同業比較 {fmt(tp_cmp, 0)}，方向相反。目標價{edge}，評等在分界上，信心低；同業成長中位剔除 Take-Two，是 {fmt(cases[12][1], 0)} 港元（{rates[12]}）。"
           f"基準每股盈餘 2026 年 {fmt(eps3['B'][0], 1)} → 2028 年 {fmt(eps3['B'][2], 1)} 人民幣，主因是折舊多 {fmt(da_up, 0)} 十億人民幣。</p>")
 tiles = [("現價", fmt(px, 1), un, f"{px_date} 收盤"), ("加權目標價", fmt(tp, 0), un, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), un, spct(calc("橫幅", "現金流折現相對現價", U(tp_dcf), "Val!B6 ÷ 現價 − 1"), 0)),
          ("同業比較", fmt(tp_cmp, 0), un, spct(calc("橫幅", "同業比較相對現價", U(tp_cmp), "Val!B7 ÷ 現價 − 1"), 0)), ("買進邊界", fmt(b_buy, 0), un, f"目標價高 {pct(tp / b_buy - 1, 1)}" if isbuy else f"還差 {pct(to_buy, 1)}"), ("市場共識目標價", fmt(tp_cons, 0), un, cons_date)]
-obs = [f"<b>評等壓在分界上：目標價{edge}。</b>最弱的依據是相對倍數 {fmt(rel, 2)}，它取決於成長比納入哪幾家同業。只用補季前的五家同業，目標價 {fmt(cases[5][1], 0)} {un}（{rates[5]}）；只用營收倍數讀數是 {fmt(cases[4][1], 0)} {un}（{rates[4]}）。",
+obs = [f"<b>評等壓在分界上：目標價{edge}。</b>最弱的依據是相對倍數 {fmt(rel, 2)}，它取決於同業 2027 年成長的中位數，現在正好是 Take-Two 的 {pct(g_pe, 1)}，含新遊戲上市的一次性跳升。剔除它是 {fmt(cases[12][1], 0)} {un}（{rates[12]}），成長比改用過去四季是 {fmt(cases[5][1], 0)}（{rates[5]}）。",
        f"<b>兩個方法方向相反。</b>現金流折現 {fmt(tp_dcf, 0)}、同業比較 {fmt(tp_cmp, 0)} {un}，沒有一個方法單獨支持{rate}。現金流折現權重 70% 是 {fmt(cases[2][1], 0)}（{rates[2]}），30% 是 {fmt(cases[1][1], 0)}（{rates[1]}）。",
        f"<b>現金流折現高，原因之一是折現率只有 {pct(wacc, 1)}。</b>永續價值占 {pct(tvs[1], 0)}；β 調到 1.2，加權目標價 {fmt(cases[6][1], 0)} {un}。<b>同業比較低，因為給的倍數只有 {fmt(ps_tgt, 2)} 倍營收</b>，騰訊現在 {fmt(ps_now, 2)} 倍。",
        f"<b>投資先壓獲利。</b>資本開支 2025 年 {fmt(capex[1], 0)} → 2027 年 {fmt(capex[3], 0)} 十億人民幣；基準每股盈餘 2026 年 {fmt(eps3['B'][0], 1)} → 2028 年 {fmt(eps3['B'][2], 1)} 人民幣，折舊多 {fmt(da_up, 0)}、業外少 {fmt(nop_dn, 0)} 十億人民幣（模型不預測投資收益），超過 EBITDA 增加的 {fmt(ebitda_up, 0)} 十億人民幣。",

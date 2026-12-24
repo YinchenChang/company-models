@@ -1,5 +1,7 @@
 # software_ai/adp/ — ADP（Automatic Data Processing）個股模型 v0.2（原型：按受薪人數計價＋客戶資金利息；「人資、薪酬與招聘平台」次產業）
 
+**現行結果（2026-12-23 收盤 312.50 美元）：加權目標價 197.35 美元（DCF 186.75、Comparable 207.96），上檔 −36.8%，評等放空。**
+
 **本版未做先驗。** 樣板：`software_ai/workday/`（人資軟體、按員工數計價）；程式結構沿用同批的 `software_ai/veeva/`（輸入表 CSV、Sens 整本重算、閱讀頁產生器）。沿用個股 DCF 標準規格 v1.1.4、高不確定性預估工作原則；評等規則為常設五級規則加收支關卡。公開 repo：只含公司與市場事實。
 
 **建置：** `WD=<工作目錄> TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/adp/make_v01.sh`（`VDATE` 預設 20261224；`SENS=1 JOBS=1` 重跑敏感度與反解，約 130 案＋反解，每案整本以 LibreOffice 重算；`BANNED_WORDS_FILE` 指定非公開字樣清單，清單不進 repo）。成品 `dist/20261224_ADP個股模型_v0.2.xlsx`／`.html`；閱讀頁 `markets/stock_pages/site/adp.html`（v2.2）。輸入值的事實來源是 `data/inputs/in.csv`（一個輸入一列）；`adp_inputs.py` 只放公式列、市場資料讀檔、歷史表與結構；事實總帳 `data/facts_adp.csv`（`facts_adp.py` 產生）。xlsx 只是成品。

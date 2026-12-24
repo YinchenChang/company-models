@@ -2886,6 +2886,13 @@
  {
   "page": "任天堂",
   "fig": "命題與重點觀察",
+  "label": "Switch 2 硬體 sell-in（PL!F72）",
+  "value": 19.86,
+  "source": "PL!F72"
+ },
+ {
+  "page": "任天堂",
+  "fig": "命題與重點觀察",
   "label": "DCF 目標價（情境加權）（Val!B28）",
   "value": 5446.60605252293,
   "source": "Val!B28"
@@ -2952,6 +2959,20 @@
   "label": "營業利益（PL!G114）",
   "value": 382.226915612852,
   "source": "PL!G114"
+ },
+ {
+  "page": "任天堂",
+  "fig": "命題與重點觀察",
+  "label": "Switch 2 硬體 sell-in（PL!H72）",
+  "value": 18.1501936,
+  "source": "PL!H72"
+ },
+ {
+  "page": "任天堂",
+  "fig": "命題與重點觀察",
+  "label": "s2_dec（In!E33）",
+  "value": 0.15,
+  "source": "In!E33"
  },
  {
   "page": "任天堂",

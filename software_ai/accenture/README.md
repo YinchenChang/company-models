@@ -1,5 +1,7 @@
 # software_ai/accenture/ — Accenture（ACN）個股模型 v0.5（原型 L：按人力計價）
 
+**現行結果（2026-12-23 收盤 223.89 美元）：加權目標價 217.64 美元（DCF 163.53、Comparable 271.75），上檔 −2.8%，評等中立。**
+
 **本版未做事前驗證**（專案負責人 2026-11-16 23:27 指示）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md` C 節與 G、G2、G3、G4、G5 節。
 
 **建置：** `bash software_ai/accenture/make_v04.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數）。成品 `dist/20261224_Accenture個股模型_v0.5.xlsx`／`.html`（舊版移至 `dist/_待刪除/`）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
