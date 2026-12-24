@@ -10,7 +10,7 @@
   "page": "LG Innotek",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 385082.959108153,
+  "value": 368221.726813974,
   "source": "Val!B11"
  },
  {
@@ -24,7 +24,7 @@
   "page": "LG Innotek",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 420499.475027468,
+  "value": 386777.01043911,
   "source": "Val!B13"
  },
  {
@@ -59,21 +59,21 @@
   "page": "LG Innotek",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 617195.868347899,
+  "value": 591950.688656402,
   "source": "Val!B9"
  },
  {
   "page": "LG Innotek",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 376736.129970509,
+  "value": 359634.801950446,
   "source": "Val!C9"
  },
  {
   "page": "LG Innotek",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 169663.708143693,
+  "value": 161666.614698601,
   "source": "Val!D9"
  },
  {
@@ -122,7 +122,7 @@
   "page": "LG Innotek",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.12105664951427375,
+  "value": 0.0719700926171003,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -710,1078 +710,1078 @@
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學營收年增 2026 年第四季（B）（低）",
-  "value": 383635.867730615,
+  "value": 366786.836568789,
   "source": "Sens!D7"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學營收年增 2026 年第四季（B）（低）",
-  "value": -0.003757869163801608,
+  "value": -0.00389681037455436,
   "source": "Sens!E7"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學營收年增 2026 年第四季（B）（高）",
-  "value": 386529.050483149,
+  "value": 369655.894171099,
   "source": "Sens!D8"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學營收年增 2026 年第四季（B）（高）",
-  "value": 0.003755272314166058,
+  "value": 0.003894847187682515,
   "source": "Sens!E8"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營收年增 2026 年第四季（B）（低）",
-  "value": 383411.893776122,
+  "value": 366688.722805129,
   "source": "Sens!D9"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營收年增 2026 年第四季（B）（低）",
-  "value": -0.004339494367398555,
+  "value": -0.004163263319927446,
   "source": "Sens!E9"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營收年增 2026 年第四季（B）（高）",
-  "value": 387033.061751236,
+  "value": 370010.612034445,
   "source": "Sens!D10"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營收年增 2026 年第四季（B）（高）",
-  "value": 0.005064110464922722,
+  "value": 0.004858174002792426,
   "source": "Sens!E10"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：移動營收年增 2026 年第四季（B）（低）",
-  "value": 384984.907022195,
+  "value": 368124.491673545,
   "source": "Sens!D11"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：移動營收年增 2026 年第四季（B）（低）",
-  "value": -0.0002546258764217768,
+  "value": -0.0002640668199302976,
   "source": "Sens!E11"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：移動營收年增 2026 年第四季（B）（高）",
-  "value": 385161.397478627,
+  "value": 368299.512542027,
   "source": "Sens!D12"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：移動營收年增 2026 年第四季（B）（高）",
-  "value": 0.0002036921359898081,
+  "value": 0.0002112469807962203,
   "source": "Sens!E12"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學營收年增 FY2027（B）（低）",
-  "value": 380852.435703663,
+  "value": 364038.354790733,
   "source": "Sens!D13"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學營收年增 FY2027（B）（低）",
-  "value": -0.01098600523452886,
+  "value": -0.01136101353778729,
   "source": "Sens!E13"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學營收年增 FY2027（B）（高）",
-  "value": 389900.773218216,
+  "value": 372990.383902608,
   "source": "Sens!D14"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學營收年增 FY2027（B）（高）",
-  "value": 0.01251110701242397,
+  "value": 0.01295050438738277,
   "source": "Sens!E14"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營收年增 FY2027（B）（低）",
-  "value": 375749.031229327,
+  "value": 359668.798306744,
   "source": "Sens!D15"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營收年增 FY2027（B）（低）",
-  "value": -0.02423874559508743,
+  "value": -0.02322765845794561,
   "source": "Sens!E15"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營收年增 FY2027（B）（高）",
-  "value": 392559.81318612,
+  "value": 375071.090128037,
   "source": "Sens!D16"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營收年增 FY2027（B）（高）",
-  "value": 0.01941621643108626,
+  "value": 0.01860119274689986,
   "source": "Sens!E16"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：移動營收年增 FY2027（B）（低）",
-  "value": 384704.039553608,
+  "value": 367846.729303702,
   "source": "Sens!D17"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：移動營收年增 FY2027（B）（低）",
-  "value": -0.0009839946057924598,
+  "value": -0.001018401367884003,
   "source": "Sens!E17"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：移動營收年增 FY2027（B）（高）",
-  "value": 385398.64518613,
+  "value": 368534.166751091,
   "source": "Sens!D18"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：移動營收年增 FY2027（B）（高）",
-  "value": 0.0008197871926303169,
+  "value": 0.0008485103250708281,
   "source": "Sens!E18"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學營收年增 FY2028–32（B）（低）",
-  "value": 381025.265170937,
+  "value": 364188.860334497,
   "source": "Sens!D19"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學營收年增 FY2028–32（B）（低）",
-  "value": -0.01053719423631094,
+  "value": -0.0109522773530264,
   "source": "Sens!E19"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學營收年增 FY2028–32（B）（高）",
-  "value": 388357.960725511,
+  "value": 371478.847708723,
   "source": "Sens!D20"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學營收年增 FY2028–32（B）（高）",
-  "value": 0.008504665137462508,
+  "value": 0.00884554239352231,
   "source": "Sens!E20"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營收年增 FY2028–32（B）（低）",
-  "value": 365505.3693596,
+  "value": 349418.362172291,
   "source": "Sens!D21"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營收年增 FY2028–32（B）（低）",
-  "value": -0.05083992756754141,
+  "value": -0.05106533176186667,
   "source": "Sens!E21"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營收年增 FY2028–32（B）（高）",
-  "value": 401943.643470422,
+  "value": 384538.261647021,
   "source": "Sens!D22"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營收年增 FY2028–32（B）（高）",
-  "value": 0.04378455074023035,
+  "value": 0.04431171124589861,
   "source": "Sens!E22"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：移動營收年增 FY2028–32（B）（低）",
-  "value": 384501.822912952,
+  "value": 367643.825751793,
   "source": "Sens!D23"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：移動營收年增 FY2028–32（B）（低）",
-  "value": -0.001509119480506027,
+  "value": -0.00156943770586615,
   "source": "Sens!E23"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：移動營收年增 FY2028–32（B）（高）",
-  "value": 385595.799284436,
+  "value": 368731.993158007,
   "source": "Sens!D24"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：移動營收年增 FY2028–32（B）（高）",
-  "value": 0.001331765439506194,
+  "value": 0.001385758381093005,
   "source": "Sens!E24"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季營業利益（B）（低）",
-  "value": 384943.224706047,
+  "value": 368081.992411868,
   "source": "Sens!D25"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 年第四季營業利益（B）（低）",
-  "value": -0.0003628683087656404,
+  "value": -0.0003794844028216504,
   "source": "Sens!E25"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季營業利益（B）（高）",
-  "value": 385257.627110785,
+  "value": 368396.394816606,
   "source": "Sens!D26"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 年第四季營業利益（B）（高）",
-  "value": 0.0004535853859555239,
+  "value": 0.0004743555035260361,
   "source": "Sens!E26"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：尾端事件：主要客戶轉單（光學既有營收）（低）",
-  "value": 360735.837884726,
+  "value": 344148.655400023,
   "source": "Sens!D27"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：尾端事件：主要客戶轉單（光學既有營收）（低）",
-  "value": -0.06322565215509568,
+  "value": -0.0653765643386729,
   "source": "Sens!E27"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：機器人與 Robotaxi 相機模組份額（B）（低）",
-  "value": 385068.291638991,
+  "value": 368207.113022148,
   "source": "Sens!D28"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：機器人與 Robotaxi 相機模組份額（B）（低）",
-  "value": -3.808911512470647e-05,
+  "value": -3.968747839078191e-05,
   "source": "Sens!E28"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：機器人與 Robotaxi 相機模組份額（B）（高）",
-  "value": 385114.389332536,
+  "value": 368253.042033972,
   "source": "Sens!D29"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：機器人與 Robotaxi 相機模組份額（B）（高）",
-  "value": 8.161935925654618e-05,
+  "value": 8.504446565105184e-05,
   "source": "Sens!E29"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：子列爬坡 FY2027（低）",
-  "value": 385070.546254255,
+  "value": 368209.424682454,
   "source": "Sens!D30"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：子列爬坡 FY2027（低）",
-  "value": -3.223423318121643e-05,
+  "value": -3.340957532960154e-05,
   "source": "Sens!E30"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：子列爬坡 FY2027（高）",
-  "value": 385095.37185619,
+  "value": 368234.028868968,
   "source": "Sens!D31"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：子列爬坡 FY2027（高）",
-  "value": 3.223395827678388e-05,
+  "value": 3.340936750384493e-05,
   "source": "Sens!E31"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：韓元兌美元（子列換算）（低）",
-  "value": 385069.311369018,
+  "value": 368208.100172863,
   "source": "Sens!D32"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：韓元兌美元（子列換算）（低）",
-  "value": -3.54410363071489e-05,
+  "value": -3.700661888939027e-05,
   "source": "Sens!E32"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：韓元兌美元（子列換算）（高）",
-  "value": 385101.503223064,
+  "value": 368240.242263258,
   "source": "Sens!D33"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：韓元兌美元（子列換算）（高）",
-  "value": 4.815615563447118e-05,
+  "value": 5.028342418644804e-05,
   "source": "Sens!E33"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營業利益率 FY2027（B）（低）",
-  "value": 376508.235700349,
+  "value": 360739.281232991,
   "source": "Sens!D34"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營業利益率 FY2027（B）（低）",
-  "value": -0.0222672107528803,
+  "value": -0.02032048908608564,
   "source": "Sens!E34"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營業利益率 FY2027（B）（高）",
-  "value": 391224.05916507,
+  "value": 373578.112127357,
   "source": "Sens!D35"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營業利益率 FY2027（B）（高）",
-  "value": 0.01594747290594145,
+  "value": 0.01454663025924341,
   "source": "Sens!E35"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營業利益率 FY2029 起（B）（低）",
-  "value": 348371.360771577,
+  "value": 333686.354978594,
   "source": "Sens!D36"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營業利益率 FY2029 起（B）（低）",
-  "value": -0.09533425841953536,
+  "value": -0.09378960914174217,
   "source": "Sens!E36"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：封裝營業利益率 FY2029 起（B）（高）",
-  "value": 406110.207721954,
+  "value": 387991.785529371,
   "source": "Sens!D37"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：封裝營業利益率 FY2029 起（B）（高）",
-  "value": 0.05460446409391828,
+  "value": 0.05369063603730506,
   "source": "Sens!E37"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學＋移動合計營業利益率（B）（低）",
-  "value": 345812.093135585,
+  "value": 329240.006663034,
   "source": "Sens!D38"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學＋移動合計營業利益率（B）（低）",
-  "value": -0.1019802747530527,
+  "value": -0.1058648018633447,
   "source": "Sens!E38"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：光學＋移動合計營業利益率（B）（高）",
-  "value": 423983.254557002,
+  "value": 406935.566638722,
   "source": "Sens!D39"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：光學＋移動合計營業利益率（B）（高）",
-  "value": 0.1010179612698041,
+  "value": 0.1051373045249617,
   "source": "Sens!E39"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季業外收支（低）",
-  "value": 385358.37162024,
+  "value": 368497.139326061,
   "source": "Sens!D40"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 年第四季業外收支（低）",
-  "value": 0.0007152030635808604,
+  "value": 0.0007479529099763127,
   "source": "Sens!E40"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：2026 年第四季業外收支（高）",
-  "value": 384982.809103757,
+  "value": 368121.576809578,
   "source": "Sens!D41"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 年第四季業外收支（高）",
-  "value": -0.0002600738413039982,
+  "value": -0.0002719828763568799,
   "source": "Sens!E41"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：業外收支淨額 FY2027 起（低）",
-  "value": 364121.808289023,
+  "value": 348936.75487059,
   "source": "Sens!D42"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：業外收支淨額 FY2027 起（低）",
-  "value": -0.05443281849624237,
+  "value": -0.05237325920511682,
   "source": "Sens!E42"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：業外收支淨額 FY2027 起（高）",
-  "value": 396728.042896558,
+  "value": 378935.600115853,
   "source": "Sens!D43"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：業外收支淨額 FY2027 起（高）",
-  "value": 0.03024045472013315,
+  "value": 0.02909625511395131,
   "source": "Sens!E43"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 407235.835289722,
+  "value": 389520.869714825,
   "source": "Sens!D44"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.05752754220252898,
+  "value": 0.05784325407721358,
   "source": "Sens!E44"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 362850.483842445,
+  "value": 346842.984828984,
   "source": "Sens!D45"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.05773424852971454,
+  "value": -0.058059425688888,
   "source": "Sens!E45"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 FY2026（低）",
-  "value": 384782.627772229,
+  "value": 367921.395478051,
   "source": "Sens!D46"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 FY2026（低）",
-  "value": -0.0007799133376859002,
+  "value": -0.0008156263306937639,
   "source": "Sens!E46"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 FY2026（高）",
-  "value": 385383.290444076,
+  "value": 368522.058149897,
   "source": "Sens!D47"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 FY2026（高）",
-  "value": 0.0007799133376833467,
+  "value": 0.0008156263306939859,
   "source": "Sens!E47"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026（低）",
-  "value": 386884.947123692,
+  "value": 370023.714829513,
   "source": "Sens!D48"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026（低）",
-  "value": 0.004679480026102301,
+  "value": 0.004893757984165248,
   "source": "Sens!E48"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026（高）",
-  "value": 382680.308420767,
+  "value": 365819.076126588,
   "source": "Sens!D49"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026（高）",
-  "value": -0.006239306701471548,
+  "value": -0.00652501064555544,
   "source": "Sens!E49"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 369033.276033334,
+  "value": 352172.043739155,
   "source": "Sens!D50"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.0416785076960815,
+  "value": -0.04358700724611864,
   "source": "Sens!E50"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 401132.642182971,
+  "value": 384271.409888792,
   "source": "Sens!D51"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.04167850769607884,
+  "value": 0.04358700724611597,
   "source": "Sens!E51"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2027–28（低）",
-  "value": 395327.024543885,
+  "value": 378465.792249707,
   "source": "Sens!D52"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2027–28（低）",
-  "value": 0.02660222997002282,
+  "value": 0.0278203720469441,
   "source": "Sens!E52"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2027–28（高）",
-  "value": 369716.860954553,
+  "value": 352855.628660374,
   "source": "Sens!D53"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2027–28（高）",
-  "value": -0.03990334495503955,
+  "value": -0.0417305580704177,
   "source": "Sens!E53"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2029 起（低）",
-  "value": 401588.365463784,
+  "value": 384727.133169605,
   "source": "Sens!D54"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2029 起（低）",
-  "value": 0.04286194952344125,
+  "value": 0.04482464002991748,
   "source": "Sens!E54"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收 FY2029 起（高）",
-  "value": 368577.552752521,
+  "value": 351716.320458343,
   "source": "Sens!D55"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收 FY2029 起（高）",
-  "value": -0.04286194952344369,
+  "value": -0.04482464002991737,
   "source": "Sens!E55"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 390461.175318518,
+  "value": 373599.943024339,
   "source": "Sens!D56"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.01396638330301836,
+  "value": 0.01460591762713137,
   "source": "Sens!E56"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 367411.677274095,
+  "value": 350550.444979916,
   "source": "Sens!D57"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.04588954513849286,
+  "value": -0.04799087220343612,
   "source": "Sens!E57"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：股利支付率（低）",
-  "value": 385715.457094773,
+  "value": 368854.224800594,
   "source": "Sens!D58"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：股利支付率（低）",
-  "value": 0.001642497990783198,
+  "value": 0.0017177095770331,
   "source": "Sens!E58"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：股利支付率（高）",
-  "value": 384450.461121532,
+  "value": 367589.228827353,
   "source": "Sens!D59"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：股利支付率（高）",
-  "value": -0.001642497990785752,
+  "value": -0.001717709577035764,
   "source": "Sens!E59"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：國家風險溢酬（低）",
-  "value": 390315.86406839,
+  "value": 373454.631774211,
   "source": "Sens!D60"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：國家風險溢酬（低）",
-  "value": 0.01358903279531321,
+  "value": 0.01421128787134474,
   "source": "Sens!E60"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：國家風險溢酬（高）",
-  "value": 377689.56982546,
+  "value": 360828.337531281,
   "source": "Sens!D61"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：國家風險溢酬（高）",
-  "value": -0.01919947145886691,
+  "value": -0.02007863399768406,
   "source": "Sens!E61"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 415768.097513381,
+  "value": 398906.865219202,
   "source": "Sens!D62"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.07968448792513261,
+  "value": 0.0833333184077163,
   "source": "Sens!E62"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 361281.460872118,
+  "value": 344420.228577939,
   "source": "Sens!D63"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.0618087549009152,
+  "value": -0.06463903811971294,
   "source": "Sens!E63"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 414100.920082947,
+  "value": 397239.687788768,
   "source": "Sens!D64"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.0753550898279145,
+  "value": 0.07880567294567586,
   "source": "Sens!E64"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 362296.959301161,
+  "value": 345435.727006982,
   "source": "Sens!D65"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.05917166487907977,
+  "value": -0.0618811931716986,
   "source": "Sens!E65"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 383722.158410409,
+  "value": 366860.92611623,
   "source": "Sens!D66"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.003533785813050749,
+  "value": -0.003695601314779084,
   "source": "Sens!E66"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 386212.42368728,
+  "value": 369351.191393101,
   "source": "Sens!D67"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.002933042224830817,
+  "value": 0.003067349091265381,
   "source": "Sens!E67"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 402146.164004292,
+  "value": 385284.931710114,
   "source": "Sens!D68"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.04431046477792,
+  "value": 0.04633948421180589,
   "source": "Sens!E68"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（低）",
-  "value": 409733.010451823,
+  "value": 392871.778157644,
   "source": "Sens!D69"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（低）",
-  "value": 0.064012314127738,
+  "value": 0.06694350047443898,
   "source": "Sens!E69"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（高）",
-  "value": 364837.965651181,
+  "value": 347976.733357002,
   "source": "Sens!D70"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（高）",
-  "value": -0.05257307023883673,
+  "value": -0.05498044244195222,
   "source": "Sens!E70"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 399249.565475879,
+  "value": 375643.840264028,
   "source": "Sens!D71"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": 0.03678845306615397,
+  "value": 0.02015664179915078,
   "source": "Sens!E71"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 370916.352740426,
+  "value": 360799.613363919,
   "source": "Sens!D72"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": -0.03678845306615663,
+  "value": -0.02015664179915333,
   "source": "Sens!E72"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數（低）",
-  "value": 343033.011605406,
+  "value": 329544.025770063,
   "source": "Sens!D73"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數（低）",
-  "value": -0.109197113266539,
+  "value": -0.1050391604497879,
   "source": "Sens!E73"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數（高）",
-  "value": 427132.906610899,
+  "value": 406899.427857885,
   "source": "Sens!D74"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數（高）",
-  "value": 0.1091971132665364,
+  "value": 0.105039160449788,
   "source": "Sens!E74"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
-  "label": "敏感度：載板業務倍數（低）",
-  "value": 356880.479666485,
+  "label": "敏感度：載板本益比（低）",
+  "value": 346881.230113326,
   "source": "Sens!D75"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
-  "label": "敏感度相對基準：載板業務倍數（低）",
-  "value": -0.07323741228898983,
+  "label": "敏感度相對基準：載板本益比（低）",
+  "value": -0.05795556086626363,
   "source": "Sens!E75"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
-  "label": "敏感度：載板業務倍數（高）",
-  "value": 427600.545187778,
+  "label": "敏感度：載板本益比（高）",
+  "value": 419993.020621019,
   "source": "Sens!D76"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
-  "label": "敏感度相對基準：載板業務倍數（高）",
-  "value": 0.1104114972474897,
+  "label": "敏感度相對基準：載板本益比（高）",
+  "value": 0.1405981506170058,
   "source": "Sens!E76"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
-  "label": "敏感度：組裝業務（光學＋移動）倍數（低）",
-  "value": 353181.110277776,
+  "label": "敏感度：組裝本益比（光學＋移動）（低）",
+  "value": 336316.89637317,
   "source": "Sens!D77"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
-  "label": "敏感度相對基準：組裝業務（光學＋移動）倍數（低）",
-  "value": -0.08284409391748015,
+  "label": "敏感度相對基準：組裝本益比（光學＋移動）（低）",
+  "value": -0.08664570316602282,
   "source": "Sens!E77"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
-  "label": "敏感度：組裝業務（光學＋移動）倍數（高）",
-  "value": 416984.807938529,
+  "label": "敏感度：組裝本益比（光學＋移動）（高）",
+  "value": 400126.557254777,
   "source": "Sens!D78"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
-  "label": "敏感度相對基準：組裝業務（光學＋移動）倍數（高）",
-  "value": 0.08284409391747749,
+  "label": "敏感度相對基準：組裝本益比（光學＋移動）（高）",
+  "value": 0.08664570316602038,
   "source": "Sens!E78"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 617195.868347899,
+  "value": 591950.688656402,
   "source": "Sens!D79"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 0.6027607915377935,
+  "value": 0.6075930493787951,
   "source": "Sens!E79"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 376736.129970509,
+  "value": 359634.801950446,
   "source": "Sens!D80"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": -0.02167540510485111,
+  "value": -0.02331998423294046,
   "source": "Sens!E80"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 169663.708143693,
+  "value": 161666.614698601,
   "source": "Sens!D81"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.5594099813280965,
+  "value": -0.5609530809129164,
   "source": "Sens!E81"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 381020.291061404,
+  "value": 364159.058767225,
   "source": "Sens!D82"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": -0.01055011121800375,
+  "value": -0.01103321110870092,
   "source": "Sens!E82"
  },
  {
   "page": "LG Innotek",
   "fig": "圖1",
   "label": "敏感度：WACC 加 2 個百分點",
-  "value": 347951.252321177,
+  "value": 331090.020026998,
   "source": "Sens!D83"
  },
  {
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加 2 個百分點",
-  "value": -0.09642521412262062,
+  "value": -0.100840618798507,
   "source": "Sens!E83"
  },
  {
@@ -1795,7 +1795,7 @@
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：全公司套鏡頭同業中位數（舊做法）",
-  "value": 0.05874331367863439,
+  "value": 0.1072242034574797,
   "source": "Sens!E84"
  },
  {
@@ -1809,8 +1809,22 @@
   "page": "LG Innotek",
   "fig": "圖3",
   "label": "敏感度相對基準：全公司套自身五年倍數",
-  "value": -0.2845125302538306,
+  "value": -0.2517496606226768,
   "source": "Sens!E85"
+ },
+ {
+  "page": "LG Innotek",
+  "fig": "圖1",
+  "label": "敏感度：同業比較改用資料商隱含每股盈餘（約 36,710 韓元）",
+  "value": 441063.19972546,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "LG Innotek",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業比較改用資料商隱含每股盈餘（約 36,710 韓元）",
+  "value": 0.1978195951166284,
+  "source": "Sens!E86"
  },
  {
   "page": "LG Innotek",
@@ -1837,7 +1851,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.01941645930920222,
+  "value": 0.02364712381389118,
   "source": "Recon!C13"
  },
  {
@@ -1858,7 +1872,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +25%）",
-  "value": 0.04139088837908213,
+  "value": 0.04581494470832943,
   "source": "Recon!C14"
  },
  {
@@ -1879,7 +1893,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 -25%）",
-  "value": -0.001279744021529626,
+  "value": 0.002150324142885144,
   "source": "Recon!C15"
  },
  {
@@ -1900,7 +1914,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.08069277103209484,
+  "value": 0.1099094326703584,
   "source": "Recon!C16"
  },
  {
@@ -1921,7 +1935,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +25%）",
-  "value": 0.2441908279483166,
+  "value": 0.2835952946894396,
   "source": "Recon!C17"
  },
  {
@@ -1963,7 +1977,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.8022211128542492,
+  "value": 0.8721654796084856,
   "source": "Recon!C19"
  },
  {
@@ -1984,7 +1998,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +25%）",
-  "value": 1.2106639533329,
+  "value": 1.316219793501162,
   "source": "Recon!C20"
  },
  {
@@ -2005,7 +2019,7 @@
   "page": "LG Innotek",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 -25%）",
-  "value": 0.3937782723755999,
+  "value": 0.4281111657158074,
   "source": "Recon!C21"
  },
  {
@@ -2642,7 +2656,7 @@
   "page": "LG Innotek",
   "fig": "表8",
   "label": "加權目標價 vs 賣方三家平均目標價（韓元） 模型",
-  "value": 385082.959108153,
+  "value": 368221.726813974,
   "source": "Recon!B9"
  },
  {

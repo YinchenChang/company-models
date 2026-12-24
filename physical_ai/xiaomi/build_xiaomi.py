@@ -68,15 +68,22 @@ def sdv(name, yr, col="D"):
 # 同業 EV／前瞻 NOPAT（第一輪獨立核對後改版）：EV＝市值（2026-11-20 收盤）＋有息負債＋租賃＋少數股東 − 各同業模型淨現金橋的現金類 − 長期投資；
 # NOPAT＝各同業模型情境 B FY2027 營業利益（不含已在淨現金計價的利息理財收益）×（1 − 模型稅率）。Apple 用資料商共識（Interested-party）。
 _fxh = 6.6665 / 7.8426
+def _midea():
+    """美的現行成品的情境 B FY2027 核心營業利益（十億元）：美的改版後重建本模型即同步。"""
+    import glob
+    d = os.path.join(ROOT, "physical_ai", "midea", "dist"); f = sorted(glob.glob(os.path.join(d, "*個股模型_v*.xlsx")))[-1]
+    wb = openpyxl.load_workbook(f, data_only=True); ref = wb.defined_names["pl_op_B"].attr_text.split("!")[1].replace("$", "").split(":")[0]
+    return round(wb["PL"][f"G{ref[1:]}"].value, 3), os.path.relpath(f, ROOT)
+MIDEA_OP, MIDEA_F = _midea()
 PEERS = [("evn_sunny", "舜宇光學 2382.HK（手機光學零組件）", "=(58.5*1073.4648*fx+5887.87+163.672+697.015-6886.444-13326.538)/((5799.944-560)*(1-0.115))",
           (58.5 * 1073.4648 * _fxh + 5887.87 + 163.672 + 697.015 - 6886.444 - 13326.538) / ((5799.944 - 560) * (1 - 0.115)),
           "舜宇模型（physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx）：股數 1,073.46、借款 5,887.9、租賃 163.7、少數股東 697.0、現金 6,886.4、理財 13,326.5；FY2027 營業利益 5,799.9 扣利息理財 560、稅率 11.5%", "Derived"),
-         ("evn_midea", "美的集團 000333.SZ（家電）", "=(94.82*7493.966/1000+78.114+12.885-0.85*(110.398+19.469+140.256+56.052-16.658-23.69)-7.345)/(45.931*(1-0.175))",
-          (94.82 * 7493.966 / 1000 + 78.114 + 12.885 - 0.85 * (110.398 + 19.469 + 140.256 + 56.052 - 16.658 - 23.69) - 7.345) / (45.931 * (1 - 0.175)),
-          "美的模型（physical_ai/midea/dist/20261207_美的集團個股模型_v0.1.xlsx，十億元）：股數 7,494.0 百萬、有息負債與租賃 78.1、少數股東 12.9、現金類（扣受限）× 計入比例 0.85、長期投資 7.3；FY2027 核心營業利益 45.9、稅率 17.5%", "Derived"),
+         ("evn_midea", "美的集團 000333.SZ（家電）", "=(94.82*7493.966/1000+78.114+12.885-0.85*(110.398+19.469+140.256+56.052-16.658-23.69)-7.345)/(%s*(1-0.175))" % MIDEA_OP,
+          (94.82 * 7493.966 / 1000 + 78.114 + 12.885 - 0.85 * (110.398 + 19.469 + 140.256 + 56.052 - 16.658 - 23.69) - 7.345) / (MIDEA_OP * (1 - 0.175)),
+          f"美的模型（{MIDEA_F}，十億元）：股數 7,494.0 百萬、有息負債與租賃 78.1、少數股東 12.9、現金類（扣受限）× 計入比例 0.85、長期投資 7.3；FY2027 核心營業利益 {MIDEA_OP}、稅率 17.5%", "Derived"),
          ("evn_sony", "Sony 6758.T（消費電子與娛樂）", "=(4312*5839.8/1000+1447.8+639+453.2-2009.3)/(1899.508*(1-0.27))",
           (4312 * 5839.8 / 1000 + 1447.8 + 639 + 453.2 - 2009.3) / (1899.508 * (1 - 0.27)),
-          "Sony 模型 v0.1.1（physical_ai/sony/dist/20261207_Sony個股模型_v0.1.1.xlsx，十億日圓）：股數 5,839.8 百萬、借款 1,447.8、租賃 639、少數股東 453.2、現金 2,009.3（v0.1.1 不把權益法投資 349 計入估值，EV 也不扣）；FY2027（2028 年 3 月期）營業利益 1,899.5、稅率 27%", "Derived"),
+          "Sony 模型 v0.2（physical_ai/sony/dist/20261225_Sony個股模型_v0.2.xlsx，十億日圓）：股數 5,839.8 百萬、借款 1,447.8、租賃 639、少數股東 453.2、現金 2,009.3（該模型不把權益法投資 349 計入估值，EV 也不扣）；FY2027（2028 年 3 月期）營業利益 1,899.5、稅率 27%", "Derived"),
          ("evn_apple", "Apple AAPL（手機與服務）", "=(342.559998*14.53+94.48-136.94)/(345.87/36.72*14.53-42.46*0.04*(1-0.17))",
           (342.559998 * 14.53 + 94.48 - 136.94) / (345.87 / 36.72 * 14.53 - 42.46 * 0.04 * (1 - 0.17)),
           "收盤 342.56 美元（" + "closes4 檔" + "）× 股數 14.53B＋債務 94.48B − 現金與有價證券 136.94B；前瞻 NOPAT＝資料商前瞻 EPS（345.87 ÷ 前瞻 P/E 36.72）× 股數 − 淨現金 42.46B × 4% ×（1 − 17%）的稅後利息（Assumed 4%）；Apple FY2027 為 2027 年 9 月期", "Interested-party")]
@@ -117,8 +124,8 @@ inp("evop_q1", "Q1'26 創新業務經營損益", "RMB m", -3500, -2500, -1500, "
 inp("evop_q2", "Q2'26 創新業務經營損益", "RMB m", None, -2600, None, "Verified", H126 + "：Q2 2026 經營虧損 26 億元（MD&A）", "")
 inp("evop_q3", "Q3'26 創新業務經營損益", "RMB m", None, -3400, None, "Interested-party", TNW + "：經營虧損 34 億元，公司稱主要來自 AI 投入", "", MD)
 inp("evop_q4", "Q4'26 創新業務經營損益", "RMB m", -3500, -2000, -500, "Assumed", "交付增加（10 月單月逾 5 萬）抵銷部分 AI 投入", "")
-inp("aiopx_fy26", "FY2026 手機×AIoT 營業費用率（上半年推算）", "%", None, "=(18185.7+16925.0+3112.1-(8785.9-(evop_q1+evop_q2)))/163303.0", None, "Derived",
-    "H1 研發＋銷售＋行政 38,222.8 − 創新業務營業費用（H1 毛利 − Q1、Q2 經營損益）÷ 手機×AIoT 營收 163,303.0（" + H126 + "）", "FY2025 13.7%（Derived）")
+inp("aiopx_fy26", "FY2026 手機×AIoT 營業費用率（上半年推算＋第三季 13.8%）", "%", 0.138, "=(18185.7+16925.0+3112.1-(8785.9-(evop_q1+evop_q2))+0.138*(107200-23900))/(163303.0+107200-23900)", 0.149, "Derived",
+    "第三季 13.8%（21 世紀經濟報導 2026-11-25 https://m.sfccn.com/2026/11-25/yNMDE0NDlfMjMxNjUyNg.html ，媒體轉述）× 第三季手機×AIoT 營收 83,300（營收 1,072 億 − 創新業務 239 億）＋上半年推算 14.9%：H1 研發＋銷售＋行政 38,222.8 − 創新業務營業費用（H1 毛利 − Q1、Q2 經營損益）÷ 手機×AIoT 營收 163,303.0（" + H126 + "）", "FY2025 13.7%（Derived）；低案＝第三季單季、高案＝上半年；第四季費用通常較高，單季不直接外推")
 inp("oth_h1", "FY2026 上半年其他營業項目（投資公允價值變動、其他收入、權益法等）", "RMB m", None, "=16182.8-(43419.0-18185.7-16925.0-3112.1)", None, "Derived",
     "H1 經營利潤 16,182.8 − 核心營業利益（毛利 − 三項費用）（" + H126 + "）", "主要為投資公允價值變動；不進 FCFF")
 inp("oth_h2", "FY2026 下半年其他營業項目", "RMB m", 0, 1000, 3000, "Assumed", "公允價值變動不可預測；其他收入（政府補助等）FY2025 2,736.9", "")
@@ -172,7 +179,7 @@ inp("h_prem", "人形分部折現率溢酬（加在集團 WACC 上）", "pt", 0.
 
 sec("D. 手機×AIoT（手機、IoT 與生活消費產品、互聯網服務、其他相關業務）")
 for s, v, lo, hi in (("A", 0.05, None, None), ("B", 0.0, -0.08, 0.05), ("C", -0.08, None, None)):
-    inp(f"gph_{s}", f"情境 {s}：手機營收年增 FY2027", "%", lo, v, hi, "Assumed", "Q3'26 年減 0.8%、出貨年減 29.1%、ASP 年增 39.8%（" + TNW + "）", "記憶體漲價預計延續到 2027 年上半年（公司說法）")
+    inp(f"gph_{s}", f"情境 {s}：手機營收年增 FY2027", "%", lo, v, hi, "Assumed", "Q3'26 年減 0.8%、出貨年減 29.1%、ASP 年增 39.8%（" + TNW + "）", "公司稱 2027 年 DRAM 成本大概率續漲、2028 年上半年前供給不會大增；另有轉述為高價延續到 2027 年第二季")
 for s, v, lo, hi in (("A", 0.05, None, None), ("B", 0.02, -0.02, 0.05), ("C", -0.02, None, None)):
     inp(f"gphm_{s}", f"情境 {s}：手機營收年增 FY2028–FY2030", "%/年", lo, v, hi, "Assumed", "", "")
 for s, v, lo, hi in (("A", 0.03, None, None), ("B", 0.02, 0.0, 0.03), ("C", 0.0, None, None)):
@@ -216,7 +223,7 @@ inp("fx_cny", "人民幣兌美元（2026-11-20）", "RMB/US$", None, 6.6665, Non
 inp("fx", "人民幣兌港元（＝fx_cny ÷ fx_hkd）", "RMB/HK$", None, "=fx_cny/fx_hkd", None, "Derived", "兩個 Verified 匯率相除", "")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
 inp("sh_v", "評價日股數（H1'26 稀釋加權）", "百萬股", 25748.943, 26451.879, None, "Verified", H126 + "：稀釋加權 26,451,879 千股；基本加權 25,748,943 千股",
-    "兩者差 2.7%（超過 DCF 標準規格 3a 的 1% 門檻，並列請專案負責人決定）；基準用稀釋加權（2026-12-04 預設），低案用基本加權；資料商流通股 25,720（" + SA + "）")
+    "可轉債（約 1.6 億股，占 0.6%）已列負債；稀釋股數是否也含這些股數未查到，若含則每股最多少算 0.6%。同業市值用各模型股數（舜宇、Apple 為基本股數）。兩者差 2.7%（超過 DCF 標準規格 3a 的 1% 門檻，並列口徑待決定）；基準用稀釋加權（2026-12-04 預設），低案用基本加權；資料商流通股 25,720（" + SA + "）")
 inp("ltd_v", "長期定期存款（2026-06-30）", "RMB m", None, 65710.8, None, "Verified", H126 + "：非流動定期存款 65,710.8", "")
 inp("ltd_k", "長期定期存款計入淨現金的比例", "x", 0.0, 1.0, None, "Assumed", "基準全數計入（定存到期可收回本金；DCF 標準規格 3a 計入原始到期日超過 90 天的定存）", "低案 0＝不計（第六批補充第 3 節第 1 點要求的敏感度案）")
 inp("cash_v", "現金、短期定存、短期投資、長期定存（2026-06-30；不含受限現金）", "RMB m", None, "=37252.4+62465.6+21505.6+500.0+ltd_k*ltd_v", None, "Derived",
@@ -242,7 +249,7 @@ for k, lab, f, v, note, tg in PEERS:
 inp("evn_bidu", "對照（剔除，不進中位數）：百度 BIDU EV／前瞻 NOPAT", "x", None,
     "=(61.900002*2743/8*6.6665+105149+9454+21922-233701-43127*0.7)/(10069.13*(1-0.2))", None, "Derived",
     "百度模型（physical_ai/baidu/dist/20261207_百度個股模型_v0.1.xlsx）淨現金橋與 FY2027 營業利益", "剔除理由：百度市值幾乎全由淨現金支撐（EV／NOPAT 約 1.8 倍），倍數反映的是市場對其現金與本業的折價，與小米手機×AIoT 業務不可比")
-inp("peer_k", "同業組成：1＝含 Apple（四家）、0＝不含 Apple（三家）", "x", 0, 1, None, "Assumed",
+inp("peer_k", "同業是否含 Apple（1＝含，四家；0＝不含，三家）", "x", 0, 1, None, "Assumed",
     "Apple 前瞻 NOPAT 來自資料商共識（Interested-party），倍數明顯高於其他三家；低案＝三家", "聯想 0992.HK：資料商前瞻 P/E 5.18 隱含淨利與公司量級不符、有效稅率 94.7%（" + SALNV + "），前瞻 NOPAT 視為未取得，不納入")
 _q = lambda a, b, w: f"{a}+{w}*({b}-{a})"
 inp("mult_A", "情境 A：手機×AIoT EV／前瞻 NOPAT（× 目標時點前瞻年度的分部 NOPAT）", "x", None,
@@ -276,10 +283,12 @@ v_noa, r_noa = sdv("中國城市 NOA 滲透率", 2030)
 inp("noa_fy30", "對照：中國城市 NOA 滲透率 2030（線 2；只作對照，不進模型）", "%", None, v_noa, None, "Assumed", f"{SCN_LN} {r_noa}", "小米全系標配高階輔助駕駛，滲透率不影響小米交付推算")
 
 sec("H. 2026-12-25 修正新增（放在最尾，不移動既有輸入的儲存格）")
-inp("mult_w28", "手機×AIoT 倍數取用年度（1＝FY2028、0＝FY2027）", "x", 0.0, 1.0, None, "Derived", "個股模型原則第 26 條：目標價是 12 個月後的價格，前瞻倍數要乘那時的前瞻年度", "目標時點 2027 年底的前瞻十二個月＝FY2028；低案＝舊作法 FY2027")
+inp("mult_w28", "手機×AIoT EV／前瞻 NOPAT 倍數取用年度（1＝FY2028、0＝FY2027）", "x", 0.0, 1.0, None, "Derived", "個股模型原則第 26 條：目標價是 12 個月後的價格，前瞻倍數要乘那時的前瞻年度", "目標時點 2027 年底的前瞻十二個月＝FY2028；低案＝舊作法 FY2027")
 inp("inv_build", "第三季 2026 備料增加的存貨（占用現金；6 月底資產負債表未反映）", "RMB m", 0.0, 25400.0, None, "Interested-party", HUX + "：第三季經營現金流淨流出 230 億元，主要因存貨增加 254 億元", "第三季帳上現金儲備 1,969 億元（含借款等，淨額未取得）；低案＝不扣", MD)
-inp("inv_rec", "上列存貨在 FY2027 年底前變回現金的比例", "x", 0.0, 0.5, 1.0, "Assumed", "公司判斷記憶體高價延續到 2027 年第二季（" + CALL + "），備料會用掉，但仍需維持較高庫存", "0＝庫存水位不降；1＝全數回收")
+inp("inv_rec", "上列存貨在 FY2027 年底前變回現金的比例", "x", 0.0, 0.5, 1.0, "Assumed", "公司稱 2027 年 DRAM 成本大概率續漲、2028 年上半年前供給不會大增；另有轉述為高價延續到 2027 年第二季（" + CALL + "）；備料會用掉，但仍需維持較高庫存", "0＝庫存水位不降；1＝全數回收")
 inp("ev_exit", "虧損停損：FY2031 起分部仍虧損就不再計入（1＝是；0＝虧到 FY2035）", "x", 0.0, 1.0, None, "Assumed", "終值已假設虧損事業會停止投入；讓它在明確期末段再虧五年，與該假設矛盾。FY2027–FY2030 的虧損仍全額計入", "低案＝舊作法")
+
+inp("gd_beta", "對照用：整家公司現金流折現的 β（下限 1.0；不進目標價）", "x", 0.7689, 1.0, 1.3, "Assumed", "統計 β 0.769 使集團折現率只有約 5.9%；取下限 1.0，與美的同口徑", "低案＝集團統計 β（折現率約 5.9%）；高案 1.3。只用於 GDCF 頁的對照列")
 
 KEYS_ALL = [r[0] for r in ROWS if r[0] != "sec"]
 
@@ -364,10 +373,10 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
         H.cell(i, 8, src)
         for y, L in (("23", "B"), ("24", "C"), ("25", "D"), ("h1", "E"), ("q3", "F")): dn(f"{k}_{y}", f"Hist!${L}${i}")
     i = 3 + len(HR)
-    H.cell(i, 1, "檢查：分部合計 − 營收（FY2023–H1'26）")
-    for L in "BCDE": H.cell(i, "BCDE".index(L) + 2, f"=ROUND({L}4+{L}5+{L}6+{L}7+{L}8-{L}3,6)")
-    H.cell(i + 1, 1, "檢查：分部毛利合計 − 毛利（FY2023–H1'26）")
-    for L in "BCDE": H.cell(i + 1, "BCDE".index(L) + 2, f"=ROUND({L}10+{L}11+{L}12+{L}13+{L}14-{L}9,6)")
+    H.cell(i, 1, "檢查：分部合計 − 營收（FY2023–H1'26；取整到百萬元，公告各項有 0.1 的捨入尾差）")
+    for L in "BCDE": H.cell(i, "BCDE".index(L) + 2, f"=ROUND({L}4+{L}5+{L}6+{L}7+{L}8-{L}3,0)")
+    H.cell(i + 1, 1, "檢查：分部毛利合計 − 毛利（FY2023–H1'26；取整到百萬元，公告各項有 0.1 的捨入尾差）")
+    for L in "BCDE": H.cell(i + 1, "BCDE".index(L) + 2, f"=ROUND({L}10+{L}11+{L}12+{L}13+{L}14-{L}9,0)")
     H.cell(i + 2, 1, "核心營業利益（毛利 − 研發 − 銷售 − 行政；Derived）")
     for L in "BCDE": H.cell(i + 2, "BCDE".index(L) + 2, f"={L}9-{L}15-{L}16-{L}17")
     H.cell(i + 3, 1, "其他營業項目（經營利潤 − 核心營業利益；Derived）")
@@ -593,6 +602,34 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
             rr = t + len(items) + 2
     D.column_dimensions["A"].width = 72
 
+    # ---------------- GDCF（整家公司 DCF；只作對照） ----------------
+    GD = wb.create_sheet("GDCF")
+    GD["A1"] = "GDCF — 整家公司現金流折現（只作對照，不進目標價）：FCFF 取 PL 頁合併數（含創新業務虧損與人形），折現到目標時點（FY2027 年底），明確期 FY2028–FY2035（期中慣例），終值＝MAX(0, NOPAT(FY2036) ×(1 − g ÷ RONIC) ÷ (r − g))、RONIC＝折現率＋ronic_sp；加目標時點淨現金與長期投資、扣少數股東，不扣控股折價"
+    GD["A3"] = "β（對照用，下限 1.0）"; GD["B3"] = "=gd_beta"
+    GD["A4"] = "股權成本"; GD["B4"] = "=rf+gd_beta*(erp+crp)"
+    GD["A5"] = "整家公司折現率"; GD["B5"] = "=(DCF!B4*B4+DCF!B5*DCF!B6)/(DCF!B4+DCF!B5)+wacc_adj"
+    GD["A6"] = "永續成長率 g"; GD["B6"] = "=g_tv"
+    GD["B3"].number_format = "0.00"
+    for r_ in (4, 5, 6): GD[f"B{r_}"].number_format = "0.00%"
+    GR = {}; rr = 8; GY = [y for y in FC if y >= 2028]; GL = "BCDEFGHI"
+    for s in SC:
+        R = PR[s]; GD.cell(rr, 1, f"情境 {s}（{SCN[s]}）").font = BOLD
+        hdr(GD, rr + 1, ["項目"] + [f"FY{y}" for y in GY]); b = rr + 2
+        for i, l in enumerate(["FCFF（整家公司，RMB m）", "折現因子（自 FY2027 年底起，期中）", "現值"]): GD.cell(b + i, 1, l)
+        for j, y in enumerate(GY):
+            c = GL[j]
+            GD[f"{c}{b}"] = f"=PL!{COL[y]}{R['fcff']}"; GD[f"{c}{b+1}"] = f"=1/(1+$B$5)^{j + 0.5}"; GD[f"{c}{b+2}"] = f"={c}{b}*{c}{b+1}"
+            GD[f"{c}{b}"].number_format = "#,##0"; GD[f"{c}{b+1}"].number_format = "0.000"; GD[f"{c}{b+2}"].number_format = "#,##0"
+        t = b + 3
+        for i, (l, f) in enumerate([("明確期現值合計", f"=SUM(B{b+2}:I{b+2})"),
+                 ("終值現值（下限 0）", f"=MAX(0,PL!O{R['nopat']}*(1+$B$6)*(1-$B$6/($B$5+ronic_sp))/($B$5-$B$6))/(1+$B$5)^{len(GY)}"),
+                 ("企業價值（目標時點，RMB m）", f"=B{t}+B{t+1}"),
+                 ("＋淨現金與長期投資 − 少數股東（目標時點）", f"=PL!G{R['nc']}+ltfv_v*lti_k+ltac_v+eqm_v-mi_v"),
+                 ("每股（港元；目標時點）", f"=MAX(0,B{t+2}+B{t+3})/sh_v/fx")]):
+            GD.cell(t + i, 1, l); GD.cell(t + i, 2, f); GD.cell(t + i, 2).number_format = "0.00" if i == 4 else "#,##0"
+        GR[s] = t + 4; rr = t + 7
+    GD.column_dimensions["A"].width = 60
+
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
     V["A1"] = "Val — 分部加總（大型集團；第五批補充第 2 節、第六批補充第 2 節）：手機×AIoT EV／前瞻 NOPAT × FY2028 分部 NOPAT＋創新業務 DCF＋人形 DCF＋長期投資 − 控股折價＋目標時點淨現金 − 少數股東權益（帳面值）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
@@ -677,6 +714,14 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     r_a2 = one("上檔歸因：手機×AIoT 與其他（未調整倍數）貢獻", f"=B{r_cmpt}/px-1-B{r_a3}")
     r_a3 = one("上檔歸因：相對倍數調整貢獻", f"=(rel_k-1)/rel_k*(1-hd)*(w_A*B{r_ai}+w_B*C{r_ai}+w_C*D{r_ai})/C{r_shs}/fx/px")
     one("檢查：三段合計 − 上檔空間（應為 0）", f"=ROUND(B{r_a1}+B{r_a2}+B{r_a3}-B{r_up},9)")
+    r_x = vr; V.cell(vr, 1, "對照：整家公司現金流折現每股（β 下限 1.0；不進目標價；港元；情境 A／B／C）")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=GDCF!B{GR[s]}")
+    V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}"); V.cell(vr, 6, "GDCF 頁；與分部加總共用同一組營運假設，差別在手機×AIoT 用折現而不用同業倍數、不扣控股折價")
+    for L in "BCDE": V[f"{L}{vr}"].number_format = "0.00"
+    vr += 1
+    r_xt = one("對照：整家公司現金流折現每股（情境加權，港元）", f"=E{r_x}")
+    r_xu = one("對照：整家公司現金流折現相對現價", f"=B{r_xt}/px-1"); V[f"B{r_xu}"].number_format = "0.0%"
+    r_xh = one("對照：分部加總與整家公司現金流折現各半（港元）", f"=0.5*B{r_tp}+0.5*B{r_xt}")
     r_cash = one("現價隱含：每股淨現金（2026-06-30 淨現金 ÷ 股數 ÷ 匯率，港元）", f"=(cash_v-debt_v-lease_v-dlike_v)/C{r_shs}/fx", "現價與每股淨現金的差＝市場給各營運分部與投資的價值")
     r_mkt = one("現價隱含：營運分部與投資的價值（市值 − 淨現金 ＋ 少數股東，RMB m）", f"=px*C{r_shs}*fx-(cash_v-debt_v-lease_v-dlike_v)+mi_v")
     r_impm = one("現價隱含：手機×AIoT EV／NOPAT（假設創新業務、人形、長期投資照情境 B，未扣控股折價）", f"=(B{r_mkt}-C{r_ev}-C{r_h}-C{r_inv})/{cf('B','aion',2027)}", "分母：情境 B FY2027 手機×AIoT NOPAT")
@@ -692,7 +737,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, ai=r_ai, ev=r_ev, h=r_h, inv=r_inv, gross=r_gross, hd=r_hd, nct=r_nct, nci=r_nci, eq=r_eq, shs=r_shs, apps=r_apps, cmps=r_cmps,
               pd2=r_pd2, gj=r_gj, vg=r_vg, sh=r_sh, seg0=r_seg0, seg1=r_seg1, apsw=r_apsw, hsw=r_hsw, aprev=r_aprev, aprev30=r_aprev30, apval=r_apval, coreval=r_coreval,
-              ncval=r_ncval, evop30=r_evop30, dlv30=r_dlv30, hum30=r_hum30, cash=r_cash, mkt=r_mkt, impm=r_impm, wk=r_wk, pe=r_pe, pe0=r_pe0, gchk=r_gchk)
+              ncval=r_ncval, evop30=r_evop30, dlv30=r_dlv30, hum30=r_hum30, cash=r_cash, mkt=r_mkt, impm=r_impm, wk=r_wk, pe=r_pe, pe0=r_pe0, gchk=r_gchk, x=r_x, xt=r_xt, xu=r_xu, xh=r_xh)
 
     # ---------------- Recon ----------------
     RC = wb.create_sheet("Recon")
@@ -764,7 +809,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     RK = wb.create_sheet("Risk")
     RK["A1"] = "Risk — 風險登錄（未建模的尾部風險：風險、是否建模、理由、觀察指標）"
     hdr(RK, 2, ["風險", "是否建模", "理由", "觀察指標"])
-    risks = [("記憶體漲價壓縮手機毛利（公司預期高價延續到 2027 年第二季、DRAM 2027 年仍漲）", "是（gmph 三情境）", "手機×AIoT 價值主驅動", "季度手機毛利率"),
+    risks = [("記憶體漲價壓縮手機毛利（公司稱 2027 年 DRAM 大概率續漲、2028 年上半年前供給不會大增；另有轉述為延續到 2027 年第二季）", "是（gmph 三情境）", "手機×AIoT 價值主驅動", "季度手機毛利率"),
              ("中國車市量縮與價格戰（1–10 月零售年減 22.3%）", "是（cn_g、aspg、evgm）", "創新業務價值主驅動", "乘聯會月報、小米月度交付"),
              ("AI 投入擴大使創新業務虧損加深", "是（opg）", "Q3'26 分部虧損 34 億元", "季度分部經營損益"),
              ("汽車安全事故與召回", "否", "事件型、不可量化", "召回公告、交付"),
@@ -791,7 +836,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
     for i_, s_ in enumerate([H126, FY25, FY24, AR25, DPR, CALL, HUX, CPCA, TNW, PKD, SINA, SA, SW, SAAPL, SALNV, YCL, YC4, CNRF, DAMO, SCN_LN + "（輸入頁、下游取數頁）", HUM_LN + "（下游取數頁）",
-                             "同業 EV 與 NOPAT：physical_ai/midea、sunny、sony（v0.1.1）、baidu 各自成品 xlsx（情境 B FY2027）"], 1):
+                             "同業 EV 與 NOPAT：physical_ai/midea、sunny、sony（v0.2）、baidu 各自成品 xlsx（情境 B FY2027）"], 1):
         SO.cell(i_, 1, s_)
 
     # ---------------- README（工作表） ----------------
@@ -825,7 +870,7 @@ def recalc_many(paths, outdir):
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
     d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value,
-             gate=V[f"C{VR['gate']}"].value, wacc=wb["DCF"]["B7"].value)
+             gate=V[f"C{VR['gate']}"].value, wacc=wb["DCF"]["B7"].value, x=V[f"B{VR['xt']}"].value, xh=V[f"B{VR['xh']}"].value, xs=[V[f"{c}{VR['x']}"].value for c in "BCD"], xr=wb["GDCF"]["B5"].value)
     if DR:
         I = wb["In"]; w = {}; hd = None; fx = None; sh = None
         for row in I.iter_rows(values_only=True):
@@ -868,7 +913,7 @@ def fingerprint():
 def rating(u):
     return "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
 
-CASES = [(r[0], r[1]) for r in ROWS if r[0] != "sec" and (r[3] is not None or r[5] is not None)]
+CASES = [(r[0], r[1]) for r in ROWS if r[0] not in ("sec", "gd_beta") and (r[3] is not None or r[5] is not None)]
 BASE_NUM = {"beta": (0.67 * 0.66 + 0.33 + 0.67 * 0.65 + 0.33) / 2, "mult_B": PE_MED}
 
 def name_scan(X):
@@ -888,7 +933,7 @@ def readme(path, VR, PR, DR, bid, sens, revs, checks, extra):
     tp, dcf, cmp_, up = g(f"B{VR['tp']}"), g(f"B{VR['dcf']}"), g(f"B{VR['cmp']}"), g(f"B{VR['up']}")
     big = sorted([c for c in sens["cases"]], key=lambda c: -abs(c["tp"] / sens["base"]["tp"] - 1))[:10]
     def rvf(r): return r["val"] if isinstance(r["val"], str) else f"{r['val']:.4g}"
-    rv = "\n".join(f"| {r['label']} | `{r['key']}` | {rvf(r)} | {r['base']} | {r['note']} |" for r in revs)
+    rv = "\n".join(f"| {r['label']} | `{r['key']}` | {rvf(r)} | {inv('mult_B') if r['key'] == 'mult_B' else r['base']:.4g} | {r['note']} |" for r in revs)
     def yr(s, k, fmt="{:,.0f}", ys=YRS):
         out = []
         for y in ys:
@@ -911,20 +956,23 @@ def readme(path, VR, PR, DR, bid, sens, revs, checks, extra):
             fv = D['B' + str(DR[s][seg]['flag'])].value
             fl = "自洽" if fv == "自洽" else ("不適用（無營收，價值 0）" if fv.startswith("不適用") else "終值假設不自洽（FY2035 營業利益為負；FY2027–FY2030 虧損照計、之後停止投入以 0 計，仍計入加權）")
             flags.append(f"情境 {s} {nm}：{fl}")
+    _td = inv("tp_date"); import datetime as _dt
+    tp_d = f"{_td:%Y-%m-%d}" if hasattr(_td, "strftime") else (_dt.date(1899, 12, 30) + _dt.timedelta(days=int(_td))).isoformat()
     peers = "；".join(f"{lab} {inv(k):.1f} 倍" for k, lab, *_ in PEERS)
     txt = f"""# physical_ai/xiaomi — 小米集團 Xiaomi（1810.HK）個股模型 {VER}
 
 {RD['A2'].value}｜build_id `{bid}`｜成品 `dist/{NAME}`（LibreOffice 重算，錯誤值 0）
 
-港交所 1810（同股不同權，B 類股）。財報 IFRS、人民幣；模型金額百萬人民幣，目標價以 2026-11-20 匯率（CNY=X {inv('fx_cny')} ÷ HKD=X {inv('fx_hkd')}）換成港元／股。線 2 智慧車（`{SCAR_REL}`）＋線 4 人形（`{HUM_REL}`）；地圖上小米占兩列（汽車、人形），兩列共用本模型。本 README 的數字由 `build_xiaomi.py` 從重算後的成品讀出產生，不手寫。本模型適用 `docs/plan/高不確定性預估工作原則.md`。
+港交所 1810（同股不同權，B 類股）。財報 IFRS、人民幣；模型金額百萬人民幣，目標價以股價基準日匯率（CNY=X {inv('fx_cny')} ÷ HKD=X {inv('fx_hkd')}，隨每週換價更新）換成港元／股。線 2 智慧車（`{SCAR_REL}`）＋線 4 人形（`{HUM_REL}`）；地圖上小米占兩列（汽車、人形），兩列共用本模型。本 README 的數字由 `build_xiaomi.py` 從重算後的成品讀出產生，不手寫。本模型適用 `docs/plan/高不確定性預估工作原則.md`。
 
 ## 未完成與限制（先讀）
 - **第三季業績公告原文仍未取得**：本輪再查港交所標題搜尋（搜尋引擎）、公司 IR 網站（只有簡報，本環境無法下載）、新浪財經、The Next Web、Pokde、科技新報等轉載，都沒有 2026-09-30 資產負債表與期末股數。因此資產負債表、股數仍用 **2026-06-30 中期業績公告**（Verified）；第三季損益用媒體轉述（Interested-party：營收、分部營收、經營利潤 6,572、期內利潤 3,876、經調整淨利 4,884、創新業務毛利率 19.2%、分部經營虧損 3,400）。第三季公告取得後要重建。
 - **租賃負債與類債務（第一輪核對後修正）**：2025 年報附註 16 租賃負債 5,714.2（流動 2,079.4＋非流動 3,634.9）全額扣除並計入 WACC 負債；附註 29 其他非流動負債 20,392.8 中，應付基金投資人款項 12,773.2（湖北、北京基金第三方出資，性質同可贖回少數股東權益）與購買無形資產應付款 1,499.6（延期支付的資產購置款，判斷為類債務；低案不扣，`ipay_k`）從淨現金扣除，遞延收益 2,438.6 與其他 46.5 不扣。WACC 負債只計有息借款 39,276.8＋租賃 5,714.2。中期公告未單列租賃，沿用 2025-12-31 值。
-- **股數兩數差 2.7%**：H1'26 稀釋加權 26,451.9 百萬股 vs 基本加權 25,748.9（資料商流通股 25,720；期末流通股與庫藏股未取得，2025 年報稱 2025-12-31 無庫藏股）。超過 DCF 標準規格 3a 的 1% 門檻，**請專案負責人決定**；基準用稀釋加權（回覆前的預設），低案（基本加權）見 Sens `sh_v`。
+- **股數兩數差 2.7%**：H1'26 稀釋加權 26,451.9 百萬股 vs 基本加權 25,748.9（資料商流通股 25,720；期末流通股與庫藏股未取得，2025 年報稱 2025-12-31 無庫藏股）。超過 DCF 標準規格 3a 的 1% 門檻，**口徑待決定**；基準用稀釋加權（回覆前的預設），低案（基本加權）見 Sens `sh_v`。
 - **其他營業項目不進估值**：小米 IFRS 經營利潤含投資公允價值變動、其他收入（FY2025 2,736.9 百萬元，含政府補助）與其他利得。本模型只用核心營業利益估值，投資另以資產負債表值計入；其他收入中可能經常性的部分（約每股 0.5–1.5 港元，粗估）因此沒有計入，是偏保守的處理。
-- **評等對同業組成極敏感**：手機×AIoT 改用同業 EV／前瞻 NOPAT（第一輪核對後修正）。同業＝舜宇、美的、Sony（取各自模型的淨現金橋與情境 B FY2027 營業利益）＋Apple（資料商共識，Interested-party）；百度幾乎以淨現金定價（EV／NOPAT 約 {EVN_BIDU:.1f} 倍），業務不可比，剔除；聯想前瞻 NOPAT 未取得（資料商前瞻 P/E 5.18 與公司獲利量級不符、有效稅率 94.7%，不可用）。不含 Apple 的三家案（`peer_k`＝0）：加權目標價 {extra['peer3']['tp']:.2f} 港元、估值評等 {rating(extra['peer3']['tp']/inv('px')-1)}。
-- 未做：未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）；display_check.json 未建。
+- **評等對同業組成極敏感**：手機×AIoT 改用同業 EV／前瞻 NOPAT（第一輪核對後修正）。同業＝舜宇、美的、Sony（取各自模型的淨現金橋與情境 B FY2027 營業利益）＋Apple（資料商共識，Interested-party）；百度幾乎以淨現金定價（EV／NOPAT 約 {inv('evn_bidu'):.1f} 倍），業務不可比，剔除；聯想前瞻 NOPAT 未取得（資料商前瞻 P/E 5.18 與公司獲利量級不符、有效稅率 94.7%，不可用）。不含 Apple 的三家案（`peer_k`＝0）：加權目標價 {extra['peer3']['tp']:.2f} 港元、估值評等 {rating(extra['peer3']['tp']/inv('px')-1)}。
+- 獨立核對：12 月 25 日由未參與製作的代理重算並回查來源（結論與最強反證見閱讀頁）；第三季公告原文、第一季創新業務經營虧損、可轉債股數是否已在稀釋股數內仍未查到。
+- **只有分部加總進目標價。** 整家公司現金流折現只作對照（GDCF 頁）：β 下限 1.0（折現率 {extra['xr']*100:.1f}%）是 {f2(extra['x'])} 港元（{pc(extra['x']/inv('px')-1)}，{rating(extra['x']/inv('px')-1)}；情境 A／B／C {'／'.join(f2(v) for v in extra['xs'])}）；β 用統計值（{extra['xlo_r']*100:.1f}%）是 {f2(extra['xlo'])} 港元（{pc(extra['xlo']/inv('px')-1)}，{rating(extra['xlo']/inv('px')-1)}）；與分部加總各半是 {f2(extra['xh'])} 港元（{pc(extra['xh']/inv('px')-1)}）。兩法共用同一組營運假設，不算完全獨立的檢查。
 
 ## 大型集團：實體 AI 占比與評等由誰決定
 - **{RD['A6'].value}**。
@@ -953,7 +1001,7 @@ def readme(path, VR, PR, DR, bid, sens, revs, checks, extra):
 
 **區間穩健性：{'不穩健' if unstable else '穩健'}。** 單一輸入取敏感度低／高值或只看單一情境時，{len(unstable)} 案的估值評等不同於基準（{g(f"B{VR['rt']}")}）：{'；'.join(f"{c['drv']}（{c['set']}）→ {c['rt']}（{f2(c['tp'])}）" for c in unstable[:12])}{'……' if len(unstable) > 12 else ''}。評等只在點值成立的部分應視為判斷題。收支關卡（情境 B）在 {len(gneg)} 個案例改變正負號。
 
-## 估值（評價日 2026-12-31；目標時點 2027-11-20；RMB m，每股為港元）
+## 估值（評價日 2026-12-31；目標時點 {tp_d}；RMB m，每股為港元）
 | 情境 | 手機×AIoT 價值 | 創新業務 DCF | 人形 DCF | 目標時點淨現金 | 實體 AI 每股 | 情境目標價 | 收支關卡 FY26–30 |
 |---|---|---|---|---|---|---|---|
 {scn}
@@ -961,7 +1009,7 @@ def readme(path, VR, PR, DR, bid, sens, revs, checks, extra):
 - 加權目標價 **{f2(tp)} 港元**（實體 AI 分部 {f2(dcf)}、手機×AIoT 與其他 {f2(cmp_)}），現價 {f2(inv('px'))}（{inv('px_date'):%Y-%m-%d} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {f0(g(f"C{VR['gate']}"))} 百萬元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 折現：{g(f"B{VR['wk']}")}（集團 WACC／ke／創新業務折現率／人形折現率／g）。隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2027 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行 {g(f"B{VR['pe0']}"):.1f} 倍（分母為模型情境 B，不是共識）。
 - 現價隱含：每股淨現金 {f2(g(f"B{VR['cash']}"))} 港元（2026-06-30）；營運分部與投資合計 {f0(g(f"B{VR['mkt']}"))} 百萬元；若創新業務、人形、長期投資照情境 B，現價隱含手機×AIoT 前瞻 P/E {g(f"B{VR['impm']}"):.1f} 倍。
-- 同業 EV／前瞻 NOPAT（最新換價日收盤）：{peers}；中位數 {inv('mult_B'):.1f} 倍（情境 C／A 用第一／第三四分位 {inv('mult_C'):.1f}／{inv('mult_A'):.1f}）。剔除百度（{EVN_BIDU:.1f} 倍，淨現金定價）；聯想未取得；**報價日未取得、不納入：** Samsung、傳音、海爾（收盤檔沒有）。
+- 同業 EV／前瞻 NOPAT（最新換價日收盤）：{peers}；中位數 {inv('mult_B'):.1f} 倍（情境 C／A 用第一／第三四分位 {inv('mult_C'):.1f}／{inv('mult_A'):.1f}）。剔除百度（{inv('evn_bidu'):.1f} 倍，淨現金定價）；聯想未取得；**報價日未取得、不納入：** Samsung、傳音、海爾（收盤檔沒有）。
 - **FY2027 淨利與共識差距**：模型情境 B FY2027 歸屬淨利 {P['G'+str(PR['B']['ni'])].value:,.0f} 百萬元，資料商共識 28,500。主因：(1) 共識口徑未載明，可能為經調整淨利（第三季經調整 4,884 對 IFRS 3,876，差約兩成）；(2) 本模型把 AI 投入全留在創新業務，情境 B 該分部 FY2027 仍虧損 {P['G'+str(PR['B']['evop'])].value:,.0f} 百萬元，共識可能預期虧損收斂較快；(3) 其他營業項目（公允價值變動）只放 3,000 百萬元。
 
 ### 分部表（情境 B）
@@ -1027,12 +1075,12 @@ def readme(path, VR, PR, DR, bid, sens, revs, checks, extra):
 
 ## 檔案
 - `build_xiaomi.py`：建置＋整本重算 Sens／反解＋產生本 README、`segments.json`、`sens.json`，並跑核對。
-- `dist/{NAME}`：成品（工作表 README、In、Hist、Q、PL、DCF、Val、Recon、Sens、對帳、Risk、Sources）。
+- `dist/{NAME}`：成品（工作表 README、In、Hist、Q、PL、DCF、GDCF、Val、Recon、Sens、對帳、Risk、Sources）。
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 - 重建：`python3 physical_ai/xiaomi/build_xiaomi.py`（需 LibreOffice；約 10–20 分鐘）。
 
 ## 版本紀錄
-- v0.2（2026-12-25）：修正假設與估值口徑。修正紀錄：汽車交付、毛利率與費用改用公司自己的最新實績（10、11 月月銷、第三季分部數字）；費用成長方向更正（原本樂觀情境零成長、保守情境最快）；手機×AIoT 倍數改乘目標時點的前瞻年度；汽車分部折現率改以汽車業 β 換算；加計第三季備料占用的現金；虧損分部四年後停損。各項單獨影響見閱讀頁附錄。
+- v0.2（2026-12-25）：修正假設與估值口徑。修正紀錄：汽車交付、毛利率與費用改用公司自己的最新實績（10、11 月月銷、第三季分部數字）；費用成長方向更正（原本樂觀情境零成長、保守情境最快）；手機×AIoT 倍數改乘目標時點的前瞻年度；汽車分部折現率改以汽車業 β 換算；加計第三季備料占用的現金；虧損分部四年後停損；估值匯率改用股價基準日匯率並隨每週換價更新；手機×AIoT 2026 年費用率納入第三季實績（13.8%）；同業美的的分母改讀現行美的模型；新增整家公司現金流折現對照列（不進目標價）。各項單獨影響見閱讀頁附錄。
 - v0.1（12 月 7 日）：初版；以 11 月 20 日收盤計，估值評等中立。成品移到 `dist/_待刪除/`。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
@@ -1054,15 +1102,23 @@ def main():
     for s in SC:
         tag = f"only_{s}"; ovs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}))
         meta[tag] = dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}")
+    COMBO = [("bear", "偏空合併案：手機毛利率三情境各低 1 個百分點、同業不計 Apple、長期定存只計一半", "gmph−1pt、peer_k＝0、ltd_k＝0.5", "gmph peer_k ltd_k", {"gmph_A": 0.11, "gmph_B": 0.09, "gmph_C": 0.07, "peer_k": 0, "ltd_k": 0.5}),
+             ("gm1", "手機毛利率三情境各低 1 個百分點（記憶體漲價拖到 2028 年）", "gmph_A／B／C＝11%／9%／7%", "gmph_A gmph_B gmph_C", {"gmph_A": 0.11, "gmph_B": 0.09, "gmph_C": 0.07})]
+    for tag, drv, st, k, ov in COMBO: ovs.append((tag, ov)); meta[tag] = dict(drv=drv, set=st, key=k)
     res = run_cases(ovs); base = res["base"]; print("基準", base)
     px0 = base["tp"] / (1 + base["up"])  # 換價後的現價（in_val 是 2026-11-20 錨點）
     w9a = 0.09 - base["wacc"]
-    r9 = run_cases([("w9", {"wacc_adj": w9a})])["w9"]
+    rx = run_cases([("w9", {"wacc_adj": w9a}), ("xlo", {"gd_beta": in_val("gd_beta", "lo")}), ("xhi", {"gd_beta": in_val("gd_beta", "hi")})]); r9 = rx["w9"]
     cases = []
     for tag, _ in ovs[1:]:
         r = res[tag]; m = meta[tag]
         cases.append(dict(m, tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], gate=r["gate"], rt=rating(r["tp"] / px0 - 1), note=""))
     cases.append(dict(drv="集團 WACC＝9%（README 統一口徑）", set=f"wacc_adj＝{w9a:.4f}", key="wacc_adj", tp=r9["tp"], dcf=r9["dcf"], cmp=r9["cmp"], up=r9["up"], gate=r9["gate"], rt=rating(r9["tp"] / px0 - 1), note="只影響創新業務與人形 DCF"))
+    for lab_, st_, r_, v_ in ((f"對照：整家公司現金流折現（β 下限 1.0，折現率 {base['xr']:.1%}）", "GDCF 頁", base, base["x"]),
+                             (f"對照：整家公司現金流折現（β 用統計值，折現率 {rx['xlo']['xr']:.1%}）", f"gd_beta＝{in_val('gd_beta', 'lo')}", rx["xlo"], rx["xlo"]["x"]),
+                             (f"對照：整家公司現金流折現（β 1.3，折現率 {rx['xhi']['xr']:.1%}）", f"gd_beta＝{in_val('gd_beta', 'hi')}", rx["xhi"], rx["xhi"]["x"]),
+                             ("對照：分部加總與整家公司現金流折現各半", "50%／50%", base, base["xh"])):
+        cases.append(dict(drv=lab_, set=st_, key="gd_beta", tp=v_, dcf=base["dcf"], cmp=base["cmp"], up=v_ / px0 - 1, gate=base["gate"], rt=rating(v_ / px0 - 1), note="對照列：換估值方法，不改模型目標價", x=True))
     up_ = base["alt_tp"] / px0 - 1
     cases.append(dict(drv="終值替代法（分部終值＝FCFF(FY2035)×(1＋g)÷(r − g)，下限 0）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["dcf"], cmp=base["cmp"], up=up_, gate=base["gate"], rt=rating(up_), note="不改輸入；以 DCF 頁替代法列換算"))
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -1070,7 +1126,7 @@ def main():
     targets = [("目標價＝現價（上檔 0%）", 0.0)]
     if upper is not None: targets.append((f"升一級邊界（上檔 {upper:+.0%}）", upper))
     if lower is not None: targets.append((f"降一級邊界（上檔 {lower:+.0%}）", lower))
-    RV = [("mult_B", round(PE_MED, 3), [4.0 + 2 * i for i in range(15)], "情境 B 手機×AIoT EV／前瞻 NOPAT（其他不變，整本重算；情境 A／C 不動）"),
+    RV = [("mult_B", round(PE_MED, 3), [4.0 + 2 * i for i in range(15)], "情境 B 手機×AIoT EV／前瞻 NOPAT 倍數（其他不變，整本重算；情境 A／C 不動）"),
           ("gmph_B", 0.10, [0.04 + 0.01 * i for i in range(13)], "情境 B 手機毛利率 FY2028 起（情境 A／C 不動）"),
           ("sh30_B", 0.040, [0.01 + 0.005 * i for i in range(13)], "情境 B FY2030 汽車中國市占（情境 A／C 不動）"),
           ("evgm_B", 0.22, [0.12 + 0.02 * i for i in range(10)], "情境 B FY2030 創新業務毛利率（情境 A／C 不動）")]
@@ -1092,8 +1148,8 @@ def main():
         for lab, tgt in targets:
             x = sol[lab]
             if x is None: revs.append(dict(label=lab, key=key, val=f"區間 {grid[0]:.3f}～{grid[-1]:.3f} 內無解", base=b0, note=note))
-            else: revs.append(dict(label=lab, key=key, val=x, base=b0, note=note + f"；驗證上檔 {vmap[lab]['up']:+.1%}"))
-            print("反解", key, lab, x)
+            else: revs.append(dict(label=lab, key=key, val=x, base=b0, note=note))
+            print("反解", key, lab, x, vmap[lab]["up"] if lab in vmap else "")
     sens = dict(base=base, cases=cases, fp=fingerprint(), fpsum=0)
     dist = os.path.join(HERE, "dist"); os.makedirs(dist, exist_ok=True)
     bid = f"xiaomi-{VER}-{fingerprint()}"
@@ -1117,7 +1173,7 @@ def main():
         rr_ = PR[s]['fcfad']; s5 = sum(wbv["PL"][f"{L}{rr_}"].value for L in "FGHIJ")
         gt.append(f"情境 {s} `{f}`＝{v:,.0f}（PL 五格相加 {s5:,.0f}）")
     nn, bad = name_scan(X)
-    extra = dict(peer3=res["peer_k_lo"], stop=res["ev_stop_hi"], notv=res["tv_floor_lo"], ltd0=res["ltd_k_lo"], w9=r9, wacc0=base["wacc"], gate_txt="；".join(gt), names_n=nn, names_bad=len(bad))
+    extra = dict(peer3=res["peer_k_lo"], stop=res["ev_stop_hi"], notv=res["tv_floor_lo"], ltd0=res["ltd_k_lo"], w9=r9, wacc0=base["wacc"], x=base["x"], xs=base["xs"], xr=base["xr"], xh=base["xh"], xlo=rx["xlo"]["x"], xlo_r=rx["xlo"]["xr"], gate_txt="；".join(gt), names_n=nn, names_bad=len(bad))
     json.dump(dict(build_id=bid, base=base, cases=cases, revs=revs, fp=sens["fp"], fpsum=sens["fpsum"], extra=extra), open(os.path.join(HERE, "sens.json"), "w"), ensure_ascii=False, indent=1, default=str)
     json.dump(dict(company="小米集團 Xiaomi", ticker="1810.HK", model_sheet="PL",
                    official_segments=[dict(name="Smartphone × AIoT（手機×AIoT）", label="手機×AIoT 營收", period="FY2025", value=351217.2, unit="RMB m", source=FY25),

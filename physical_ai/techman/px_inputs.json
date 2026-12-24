@@ -179,6 +179,16 @@
      "symbol": "2432.HK",
      "anchor_close": 14.4,
      "text": "14.4"
+    },
+    {
+     "symbol": "HKD=X",
+     "anchor_close": 7.8426,
+     "text": "7.8426"
+    },
+    {
+     "symbol": "CNY=X",
+     "anchor_close": 6.6665,
+     "text": "6.6665"
     }
    ]
   },
@@ -223,6 +233,30 @@
    "symbol": "454910.KS",
    "anchor": 47500.0,
    "anchor_close": 47500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "F76",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "601100.SS",
+     "anchor_close": 88.82,
+     "text": "88.82"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E86",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2432.HK",
+     "anchor_close": 14.4,
+     "text": "14.4"
+    }
+   ]
   }
  ]
 }

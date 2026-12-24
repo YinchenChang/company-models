@@ -123,7 +123,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n0"), " 韓元（DCF ", vv("dcf", "B", "n0"), "、Comparable ", vv("cmp", "B", "n0"), "），對現價 ", iv("px", "n0"), " 韓元上檔 ", vv("up", "B", "sp1"),
          "，投資建議", vv("rec"), "；資料商彙整的賣方平均目標價 ", iv("cons_tp", "n0"), " 韓元為第三季財報前資料，只作對照。"],
-        ["倍數是最大的分歧：改用 LG Energy Solution 的企業價值倍數時加權目標價 ", vv("na", "B", "n0"), " 韓元（", vv("nar"), "）；扣除三星顯示持股後，現價隱含企業價值為情境 B 下一年度 EBITDA 的 ", vv("pec", "B", "x1"),
+        ["倍數是最大的分歧：改用 LG Energy Solution 的企業價值倍數時加權目標價 ", vv("na", "B", "n0"), " 韓元（", vv("nar"), "）；扣除三星顯示持股與美國補貼現值後，現價隱含企業價值為情境 B 下一年度不含補貼的 EBITDA 的 ", vv("pec", "B", "x1"),
          "，採用的同業中位數為 ", iv("ev_med", "x1"), "；改用寧德時代倍數時加權目標價 ", vv("ta", "B", "n0"), " 韓元（", vv("tar"), "）。", f"@Sens!A{SW9}", " 時加權目標價 ", f"@Sens!D{SW9}|n0", " 韓元（", f"@Sens!H{SW9}", "）。"],
         ["獲利結構：前三季合併營業利益率 ", f"@Q!F{QM}|p1", "；第三季電池營業利益率含補貼 ", f"@Q!E{QBA}|p1", "、不含補貼 ", f"@Q!E{QBX}|p1",
          "。美國生產稅額抵減占情境 B FY2027 營業利益 ", vv("amp", "B", "p0"), "，法定 FY2030 起縮減。"],
@@ -144,7 +144,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
                                                   ("na", "n0"), ("nau", "sp1"), ("nar", ""), ("flip", ""), ("ta", "n0"), ("tau", "sp1"), ("tar", ""), ("tq", "n0"), ("tqu", "sp1"), ("tqr", ""))]},
     {"type": "table", "caption": "WACC 敏感度案例：目標價與評等（整本重算；兩家電池模型統一列出）", "head": [f"@Sens!{c}6" for c in "ADEH"],
      "rows": [[f"@Sens!A{SW9}", f"@Sens!D{SW9}|n0", f"@Sens!E{SW9}|sp1", f"@Sens!H{SW9}"]]},
-    {"type": "note", "parts": ["同業口徑：", MUT, "進加權的是寧德時代、億緯鋰能與 LG Energy Solution 三家純電池公司中位數；Panasonic 的電池業務只占營收一小部分，只作對照。倍數一律為股價基準日收盤企業價值 ÷ FY2027 前瞻 EBITDA，乘上本公司 FY2028 EBITDA（目標價是十二個月後的價格）。"]},
+    {"type": "note", "parts": ["同業口徑：", MUT, "進加權的是寧德時代、億緯鋰能與 LG Energy Solution 三家純電池公司中位數；Panasonic 的電池業務只占營收一小部分，只作對照。企業價值扣除非併表投資、加少數股東權益，不含美國生產補貼；倍數＝企業價值 ÷ FY2027 前瞻 EBITDA，乘上本公司 FY2028 不含補貼的 EBITDA（目標價是十二個月後的價格），補貼另外折現到法定歸零為止。億緯鋰能的市值不隨每週換價更新。"]},
     {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 韓元、只看樂觀情境為 ", vv("tps", "B", "n0"), " 韓元。"]},
     {"type": "table", "caption": "情境目標價（韓元）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
@@ -162,7 +162,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[va(k), vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("mul", "x1"), ("eb", "n0"), ("eb28", "n0"), ("pec", "x1"), ("pe2", "x1"), ("pe", "x1"), ("pe1", "x1"), ("pe0", "x1"),
                                                   ("evs", "n0"), ("sdc", "p1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業 EV/EBITDA 與相對倍數係數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("evm_catl", "evm_eve", "evm_lges", "evm_pana", "ev_med", "rel_k", "evs_med")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("evm_catl", "evm_eve", "evm_lges", "evm_pana", "evm_old", "lg_ampc_pv", "ev_med", "rel_k", "evs_med")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n3"), ("t_tgt", "n2"), ("payout", "p0"))]}]}
 

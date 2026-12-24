@@ -125,7 +125,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
          "；資料商共識目標價 ", iv("cons_tp", "n1"), " 元（頁面日晚於現價日，只作對照）。"],
         ["人形量級：情境 B 人形絲杠營收由 FY2026 的 ", f"@Thesis!E{TR['hum']}|n0", " 百萬元增至 FY2032 的 ", f"@Thesis!K{TR['hum']}|n0", " 百萬元，占合併營收 ", f"@Thesis!K{TR['humsh']}|p1",
          "，不是估值主軸。"],
-        ["倍數：本公司現價對資料商前瞻盈餘的倍數是同業中位數的 ", vv("relnow", "B", "n1"), " 倍；Comparable 要支持現價，相對倍數係數須達 ", vv("relreq", "B", "n1"), "。同業多為日本公司，國內工程機械同業未取得可換算的前瞻倍數，因此另以本公司十年過去四季本益比中位數作自身倍數法，兩者各半。"],
+        ["倍數：本公司現價對資料商前瞻盈餘的倍數是同業中位數的 ", vv("relnow", "B", "n1"), " 倍；Comparable 要支持現價，相對倍數係數須達 ", vv("relreq", "B", "n1"), "。同業多為日本公司，國內液壓同業只有艾迪精密一家，因此另以本公司十年過去四季本益比中位數作自身倍數法，兩者各半。"],
         "@README!A7"]},
     {"type": "h3", "text": "範圍"},
     {"type": "note", "parts": ["@README!A9"]}]}
@@ -150,8 +150,8 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n2"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n2"), ("cash_v", "n0"), ("ltinv_v", "n0"))]},
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("relnow", "n2"), ("relreq", "n2"), ("relflip", "n2"), ("pei", "n1"), ("tm", "n2"), ("th", "n2"))]},
-    {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（股價皆為股價基準日收盤）", "head": [f"@Comp!{c}4" for c in "ABEFHJ"],
-     "rowgen": {"sheet": "Comp", "rows": "5-13", "cols": list("ABEFHJ"), "fmts": ["", "", "", "n1", "n2", ""]}},
+    {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（股價日期見模型 Comp 頁；艾迪精密與四家整機廠為券商報告價）", "head": [f"@Comp!{c}4" for c in "ABEFHJ"],
+     "rowgen": {"sheet": "Comp", "rows": "5-18", "cols": list("ABEFHJ"), "fmts": ["", "", "", "n1", "n2", ""]}},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{IN[k]}|{f}", iv(k, f), f"@In!F{IN[k]}|{f}", f"@In!G{IN[k]}|tag"] for k, f in (("w_dcf", "p0"), ("tp_wA", "p0"), ("tp_wB", "p0"), ("tp_wC", "p0"), ("rel_k", "n2"), ("pe_peer", "n1"), ("pe_hist", "n1"), ("w_hist", "p0"))]}]}
 

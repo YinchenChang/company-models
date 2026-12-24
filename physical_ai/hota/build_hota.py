@@ -42,6 +42,7 @@ YCL = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_2026110
 RFT = "Trading Economics 台灣 10 年期公債殖利率 2026-11-04 1.98%（與 physical_ai/hiwin、bizlink 同一取值，跨模型一致；逾期）https://tradingeconomics.com/taiwan/government-bond-yield"
 DAM = "Damodaran 國家風險溢酬 2026-01-05 版：台灣 0.78%（與 physical_ai/hiwin 同值）https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
 SAP = "stockanalysis.com 各同業統計頁（資料商；讀取 2026-11-29；各頁資料日不同）"
+SHA9 = "Schaeffler 2026 年前九個月中期報告（2026-09-30）：金融負債 6,482＋1,091、租賃負債 362＋125、非控制權益 158、現金 2,277；近四季營收＝FY2025 23,492 − 前九個月去年同期 17,672 ＋ 今年 17,481（與 physical_ai/schaeffler 模型同一取值）"
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整（立場：中立彙整）"
 L6 = "physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx"
@@ -183,15 +184,15 @@ PEERS = [("shh", "雙環傳動 002472.SZ（汽車齒輪、RV 減速機）", "202
          ("zdl", "中大力德 002896.SZ（行星減速機、減速電機）", "2026-10-09", 56.87, 48.360001, 9.46, 11.45, 11.18, 10.33),
          ("nxt", "耐世特 1316.HK（轉向與傳動軸）", "2026-11-13", 4.515, 4.18, 0.65, 7.59, 11.33, 0.21),
          ("hiwin", "上銀 2049.TW（滾珠螺桿、線性滑軌、減速機）", "2026-10-22", 299.0, 242.5, 2.70, 106.18, 105.78, 4.02),
-         ("tuopu", "拓普集團 601689.SS（汽車零件、機器人致動器）", "2026-09-30", 46.52, 41.099998, 3.33, 81.02, 80.84, 2.63)]
+         ("tuopu", "拓普集團 601689.SS（汽車零件、機器人致動器）", "2026-09-30", 46.52, 48.110001, 3.33, 81.02, 80.84, 2.63)]
 PBV, EVSV = {}, {}
 for k, lab, d0, p0, p1, pb, ev, mc, evs in PEERS:
     inp(f"pb_{k}", f"P/B：{lab}", "x", None, f"={pb}*{p1}/{p0}", None, "Derived", SAP + f"：{d0} 頁面 P/B {pb}（報價 {p0}）× 2026-11-20 收盤 {p1:g} ÷ {p0}（" + YCL + "；帳面值不變）", "資料商口徑", DV)
     inp(f"evs_{k}", f"EV／營收：{lab}", "x", None, f"=({ev}-{mc}+{mc}*{p1}/{p0})/({ev}/{evs})", None, "Derived", SAP + f"：{d0} 頁面 EV {ev}、市值 {mc}（十億，當地幣）、EV／營收 {evs}；市值按 2026-11-20 收盤等比例換算，負債與營收不變", "近四季營收口徑", DV)
     PBV[k] = pb * p1 / p0; EVSV[k] = (ev - mc + mc * p1 / p0) / (ev / evs)
-inp("evs_sha", "EV／營收：Schaeffler SHA0.DE（軸承、傳動、致動器）", "x", None, 0.51, None, "Interested-party", SAP + "：頁面 EV／營收 0.51（報價日未顯示）", "收盤檔有 SHA0.DE 4.83 歐元，但頁面報價日未取得，無法換算；P/B 頁面無值（未進 P/B 中位數）", DV)
-EVSV["sha"] = 0.51
-inp("pb_med", "同業 P/B 中位數（5 家；進 Comparable）", "x", "=pb_nxt", "=MEDIAN(pb_shh,pb_zdl,pb_nxt,pb_hiwin,pb_tuopu)", "=pb_tuopu", "Derived", "5 家中位數；少於約 8 家不做迴歸", "低＝耐世特（純汽車零件）；高＝拓普。同業多含機器人題材定價且有獲利，和大 ROE 為負，本法偏高")
+inp("evs_sha", "EV／營收：Schaeffler SHA0.DE（軸承、傳動、致動器）", "x", None, "=(944.88*4.83+6482+1091+362+125+158-2277)/(23492-17672+17481)", None, "Derived", SHA9, "股數 944.88 百萬為資料商值，乘 SHA0.DE 2026-11-20 收盤 4.83；退休金負債未取得、未計入。資料商頁面 EV／營收 0.51（報價日未顯示）只作對照；P/B 頁面無值，未進 P/B 中位數", CO)
+EVSV["sha"] = (944.88 * 4.83 + 6482 + 1091 + 362 + 125 + 158 - 2277) / (23492 - 17672 + 17481)
+inp("pb_med", "同業 P/B 中位數（5 家；進 Comparable）", "x", "=pb_nxt", "=MEDIAN(pb_shh,pb_zdl,pb_nxt,pb_hiwin,pb_tuopu)", "=pb_shh", "Derived", "5 家中位數；少於約 8 家不做迴歸", "低＝耐世特（純汽車零件）；高＝雙環傳動（汽車齒輪）。同業多含機器人題材定價且有獲利，和大 ROE 為負，本法偏高")
 inp("evs_med", "同業 EV／營收中位數（6 家；進 Comparable）", "x", "=evs_nxt", "=MEDIAN(evs_shh,evs_zdl,evs_nxt,evs_hiwin,evs_tuopu,evs_sha)", "=evs_hiwin", "Derived", "6 家中位數", "低＝耐世特；高＝上銀")
 PB_MED = statistics.median(PBV.values()); EVS_MED = statistics.median(EVSV.values())
 inp("pb_self", "和大現行 P/B（現價 ÷ 2026-09-30 每股淨值）", "x", None, "=px/(eq_q3/sh_v)", None, "Derived", "現價 ÷（推算的 9 月底母公司權益 ÷ 股數）", "只作對照，不進模型")
@@ -640,7 +641,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     RD["A3"] = "命題：和大的價值取決於本業（約 84% 營收是汽車傳動零件，其中燃油車 61%、電動車 23%）能否把毛利率從個位數拉回、在高負債下撐過虧損期；人形機器人減速機（實體 AI）仍在送樣驗證、公司目標 2027 年下半年放量，未揭露營收，不是承重項"
     RD["A4"] = (f'="在汽車傳動零件 FY2027 年增（情境 B）"&TEXT(autg_fy27_B,"0%")&"、FY2030 毛利率 "&TEXT(gm_fy30_B,"0.0%")&"、營業費用率 "&TEXT(opx_r,"0.0%")&"、基準情境 P/B "&TEXT(pbm_B,"0.00")&" 倍、EV／營收 "&TEXT(evsm_B,"0.00")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.0")&" 元（DCF "&TEXT(Val!B{r_dcft},"0.0")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–FY2030 自由現金流扣利息與股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
-    RD["A6"] = "失效條件（可觀察）：單季毛利率連續兩季低於 3%；月營收年增率連續三個月為負；借款再融資條件惡化（利息費用年化超過 3.5 億元）或出現現金增資；公司揭露機器人減速機營收超過合併營收 5%（命題需改寫）"
+    RD["A6"] = "失效條件（可觀察）：推翻看空：單季毛利率連續兩季高於 10%；營業利益單季轉正；處分資產或引資使淨負債明顯下降；公司揭露機器人減速機營收超過合併營收 5%（命題需改寫）。反而加重看空：單季毛利率連續兩季低於 3%；月營收年增率連續三個月為負；利息費用年化超過 3.5 億元，或現金增資"
     RD["A7"] = (f'="範圍與多角化：汽車傳動零件、其他既有業務（機車、農機、電動自行車、航太、半導體設備）、機器人減速機（命題子列）。實體 AI 分部（機器人減速機）占 FY2026 合併營收 "&TEXT(Val!B{r_pai},"0.0%")&"（公司未揭露，列 0 為下限）、情境 B FY2030 占 "&TEXT(Val!B{r_pai30},"0.0%")&"，占估值約 "&IF(ISNUMBER(Val!B{r_paiv}),TEXT(Val!B{r_paiv},"0.0%"),"未計算")&"（歸零時加權目標價降幅）；汽車傳動零件占 FY2027 營收 "&TEXT(Val!B{r_aut},"0%")&"，評等主要由它的獲利回復與資產負債決定"')
     RD["A8"] = (f'="命題回覆：問：本業能否回到獲利、支撐現價？答：情境 B FY2027 EPS "&TEXT(PL!G{B_["eps"]},"0.00")&" 元，FY2030 營業利益率 "&TEXT(Val!B{r_op30},"0.0%")&"；淨負債是股權市值的 "&TEXT(Val!B{r_nde},"0.0")&" 倍，三情境的現金流折現股權價值都不為正。現價是 FY2026 年底每股淨值的 "&TEXT(Val!B{r_pbx},"0.00")&" 倍（同業中位數 "&TEXT(pb_med,"0.00")&" 倍，但同業有獲利）；上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，投資建議 "&Val!B{r_rec}&"。問：實體 AI（機器人減速機）有多重要？答：情境 B FY2030 只占營收 "&TEXT(Val!B{r_pai30},"0.0%")&"，結論不靠實體 AI（模型輸出，非獨立證據）。"')
     RD["A9"] = (f'="結論（條件式；台股對外不公開目標價）：在汽車傳動零件 FY2027 年增 "&TEXT(autg_fy27_B,"0%")&"、FY2030 毛利率 "&TEXT(gm_fy30_B,"0.0%")&"、基準情境 P/B "&TEXT(pbm_B,"0.00")&" 倍的基準假設下，上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"（DCF 貢獻 "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、Comparable 貢獻 "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"），估值評等 "&Val!B{r_rt}&"，收支關卡 "&Val!B{r_gj}&"，投資建議 "&Val!B{r_rec}&"；距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點"')
@@ -707,7 +708,7 @@ def rating(u):
 
 FXD = {"kd": 269.31 / ((12249 + 12346) / 2)}
 # 敏感度低／高為公式者：以公式字串覆寫（跟著最新收盤走；v0.1 用 11 月 20 日的數字，換價後與基準不同日）
-SIDEV = {("pb_med", "lo"): "=pb_nxt", ("pb_med", "hi"): "=pb_tuopu", ("evs_med", "lo"): "=evs_nxt", ("evs_med", "hi"): "=evs_hiwin",
+SIDEV = {("pb_med", "lo"): "=pb_nxt", ("pb_med", "hi"): "=pb_shh", ("evs_med", "lo"): "=evs_nxt", ("evs_med", "hi"): "=evs_hiwin",
          ("beta", "lo"): BETA_F + "-0.3", ("beta", "hi"): BETA_F + "+0.3", ("pbm_B", "lo"): "=pb_nxt", ("pbm_B", "hi"): "=pb_self", ("evsm_B", "lo"): "=evs_nxt", ("evsm_B", "hi"): "=evs_med"}
 SIDET = {("beta", "lo"): "β＝基準 − 0.3", ("beta", "hi"): "β＝基準 ＋ 0.3"}
 
@@ -825,10 +826,16 @@ def main():
     r9 = run_cases([("wacc9", {"wacc_adj": w9})])["wacc9"]
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
     cases.append(dict(drv="WACC 改為 9%（其餘輸入照基準）", set=f"wacc_adj＝{w9:.4f}（基準 WACC {base['wacc']:.2%}）", key="wacc_adj", **r9))
-    old = run_cases([("oldmult", {"pbm_B": "=pb_med", "pbm_C": "=pb_med", "evsm_B": "=evs_med", "evsm_C": "=evs_med"}), ("w2", {"wacc_adj": 0.02}), ("nodcf", {"w_dcf": 0.0})])
+    old = run_cases([("oldmult", {"pbm_B": "=pb_med", "pbm_C": "=pb_med", "evsm_B": "=evs_med", "evsm_C": "=evs_med"}), ("w2", {"wacc_adj": 0.02}), ("nodcf", {"w_dcf": 0.0}),
+                     ("both", {"pbm_B": "=pb_med", "pbm_C": "=pb_med", "evsm_B": "=evs_med", "evsm_C": "=evs_med", "w_dcf": 0.0}),
+                     ("nolev", {"beta": "=MEDIAN(0.67*0.36+0.33,0.67*MEDIAN(0.52,0.25,1.85,1.35,1.08,0.8)+0.33)"}),
+                     ("pbself", {"pbm_B": "=pb_self", "pbm_C": "=29.75/(eq_q3/sh_v)"})])
     cases.append(dict(drv="三情境都套同業中位數（舊版倍數做法；時點與淨負債用新版）", set="pbm_B、pbm_C＝pb_med；evsm_B、evsm_C＝evs_med", key="pbm_B", **old["oldmult"]))
     cases.append(dict(drv="WACC 加兩個百分點", set="wacc_adj＝0.02", key="wacc_adj", **old["w2"]))
     cases.append(dict(drv="只看同業比較、不計現金流折現", set="w_dcf＝0", key="w_dcf", **old["nodcf"]))
+    cases.append(dict(drv="三情境都套同業中位數，且不計現金流折現（兩項同時改）", set="pbm、evsm 三情境＝同業中位數；w_dcf＝0", key="pbm_B w_dcf", **old["both"]))
+    cases.append(dict(drv="β 不依和大負債加槓桿（和大自己與同業兩來源取中，0.77）", set="beta＝兩來源 Blume 調整後取中", key="beta", **old["nolev"]))
+    cases.append(dict(drv="P/B 用和大自己的倍數（基準＝現行；保守＝11 月 20 日低點 1.16 倍）", set="pbm_B＝pb_self；pbm_C＝29.75 ÷ 每股淨值", key="pbm_B", **old["pbself"]))
     up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     for c in cases: print(c["key"], c["drv"], round(c["tp"], 2), f"{c['tp']/base['tp']-1:+.1%}", c["rt"])
@@ -872,6 +879,9 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, nn, gc, gf):
     YS = range(2023, 2033)
     abc = lambda f, fmt="{:.0%}": "／".join(fmt.format(inv(f + "_" + x)) for x in SC)
     w9 = sens["wacc9"]
+    cs = lambda d: next(c for c in sens["cases"] if c["drv"].startswith(d))
+    RELY = (f"只看同業比較、不計現金流折現，上檔 {pc(cs('只看同業比較')['up'])}、{cs('只看同業比較')['rt']}；三情境都套同業中位數，上檔 {pc(cs('三情境都套同業中位數（')['up'])}、{cs('三情境都套同業中位數（')['rt']}；"
+            f"兩項同時改，上檔 {pc(cs('三情境都套同業中位數，')['up'])}、{cs('三情境都套同業中位數，')['rt']}，等於假設市場一直用有獲利同業的倍數看虧損公司、又忽略還不起的借款，所以不採。")
     gtxt = "；".join(f"情境 {s} {v:,.1f}＝PL 五格相加 {s5:,.1f}" for s, v, s5, ok in gc)
     txt = f"""# physical_ai/hota — 和大工業 Hota Industrial（1536.TW）個股模型 {VER}
 
@@ -888,8 +898,9 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, nn, gc, gf):
 - **資產負債表為推算：** 2026-09-30 借款與現金明細未取得（資料商只到 2026-06-30；季資產負債表只取得總數）。淨負債 {f0(inv('nd_v'))} 百萬元＝6 月底數字 − 假設的第 3 季自由現金流；非控制權益 {f0(inv('nci_v'))} 百萬元以帳面值扣除。
 - **未取得：** 前三季現金流量表；各產品別年度營收與利潤（只有法說「汽車約 85%」）；客戶別營收；機器人減速機營收、出貨、客戶；公司對 2027 年的指引；11 月中旬股價急跌與 12 月回升的原因。
 - **財報重編：** FY2025 財報於 2026-05-13 重編（收入與成本認列時點）；本模型 FY2025 用重編後數字，資料商的 FY2025 毛利與營業利益為重編前（差額小）。
-- **同業倍數：** 5 家 P/B 與 6 家 EV／營收取自資料商統計頁，按最新收盤等比例換算（帳面值、負債與營收不變）；Schaeffler 報價日未取得、只進 EV／營收。`physical_ai/` 內的同業模型（雙環傳動、上銀、拓普、耐世特、Schaeffler）README 未列每股淨值或 EV／營收，故改用資料商數字（補充工作單第 4 點只規範前瞻 P/E）。
-- 歷史財務取自資料商轉錄（玩股網、stockanalysis.com）與重編公告；未讀取公司財務報告原文。尚未由未參與製作的代理獨立核對數字。
+- **同業倍數：** 5 家 P/B 與 6 家 EV／營收取自資料商統計頁，按最新收盤等比例換算（帳面值、負債與營收不變）；Schaeffler 改用公司 2026-09-30 負債與近四季營收自行計算，只進 EV／營收。`physical_ai/` 內的同業模型（雙環傳動、上銀、拓普、耐世特、Schaeffler）README 未列每股淨值或 EV／營收，故改用資料商數字（補充工作單第 4 點只規範前瞻 P/E）。
+- 歷史財務取自資料商轉錄（玩股網、stockanalysis.com）與重編公告；未讀取公司財務報告原文。目標價的算術已由未參與製作的人獨立重算相符；借款、長期投資、產品占比與前 11 月營收只有一個來源。
+- **看空方向可靠，幅度不可靠：** 現金流折現三情境都以 0 計，仍占一半權重，評等是強力放空還是放空就取決於這一點。{RELY}
 
 ## 命題
 {RD['A3'].value}
@@ -974,7 +985,7 @@ FY2027 EPS：情境 A {P[f"G{PR['A']['eps']}"].value:.2f}／B {P[f"G{PR['B']['ep
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3；不引用任何目標價儲存格）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.2（12 月 25 日）修正紀錄：(1) β 依負債比重加槓桿，WACC 不再低於 4%；(2) 同業比較改用 FY2027 帳面值與營收、2027 年底淨負債；(3) P/B 與 EV／營收倍數依情境給，不再把有獲利同業的中位數套到虧損情境；(4) 營業費用率由 2026 年的 19% 逐年降到 13%，不再一年降完，樂觀情境降到 11%；(5) 補計長期投資；(6) 機器人減速機 2027 年只算下半年；(7) 11 月月營收核對，第四季假設不變；(8) 更正「本業是電動車齒輪」：燃油車占 61%、電動車 23%。
+- v0.2（12 月 25 日）修正紀錄：(1) β 依負債比重加槓桿，WACC 不再低於 4%；(2) 同業比較改用 FY2027 帳面值與營收、2027 年底淨負債；(3) P/B 與 EV／營收倍數依情境給，不再把有獲利同業的中位數套到虧損情境；(4) 營業費用率由 2026 年的 19% 逐年降到 13%，不再一年降完，樂觀情境降到 11%；(5) 補計長期投資；(6) 機器人減速機 2027 年只算下半年；(7) 11 月月營收核對，第四季假設不變；(8) 更正「本業是電動車齒輪」：燃油車占 61%、電動車 23%；(9) 拓普 11 月 20 日收盤更正為 48.11 元（原寫 41.10 元），並接上每週換價，同業中位數隨之上升；(10) Schaeffler 的 EV／營收改用公司 9 月底負債與近四季營收計算，接上每週換價；(11) 失效條件分成「推翻看空」與「加重看空」兩類，原本混在一起、方向相反；(12) 敏感度新增三案：兩項倍數與權重設定同時改、β 不加槓桿、P/B 用和大自己的倍數。
 - v0.1（11 月 29 日）：初版。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

@@ -27,7 +27,7 @@ def nourl(sh, coord, f=""):
     v = wb[sh][coord].value
     return "（出處含網址，見 xlsx）" if isinstance(v, str) and "http" in v else f"@{sh}!{coord}" + (f"|{f}" if f else "")
 
-PREF = dict(seg_home="營收：智能家居業務", s_bld="營收：樓宇科技", s_robo="營收：機器人與自動化", s_ind="營收：工業技術", s_inno="營收：其他創新業務",
+PREF = dict(seg_home="營收：智能家居業務", s_bld="子列：樓宇科技", s_robo="子列：機器人與自動化", s_ind="子列：工業技術", s_inno="子列：其他創新業務",
             seg_b2b="營收：商業及工業解決方案", seg_oth="營收：其他（官方分部", rev="營收（合併）", chk1="檢查：分部合計 − 合併營收", chk2="檢查：子列合計",
             gr="營收年增率", cogs="營業成本", gp="毛利", gm="毛利率", opex="營業費用（", op="營業利益", opm="營業利益率",
             op_robo="分部營業利益：機器人與自動化", op_core="分部營業利益：機器人以外", mrg_core="機器人以外各分部營業利益率",

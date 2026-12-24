@@ -114,7 +114,7 @@ inp("ooi_f", "其他營業收益淨額 FY2027 起", "百萬人民幣", -200.0, 0
 
 sec("C. 損益表下半段與現金流")
 inp("nint_y", "業外淨收益 ÷ 年初淨現金（利息及投資收益 − 利息費用＋其他）", "%", 0.010, 0.017, 0.025, "Derived", "2026 前三季業外淨額 1,095.2 ÷ 平均淨現金約 8.3 萬（年化約 1.8%）；FY2025 1,818.2 ÷ 約 10 萬", "人民幣存款利率下行；低／高 Assumed")
-inp("tax_w", "有效稅率（虧損年度同率認列所得稅利益）", "%", 0.12, 0.15, 0.25, "Assumed", "FY2024 13.6%、FY2025 12.2%；2026 前三季所得稅利益 ÷ 稅前虧損 12.5%（Hist 頁，Derived）", "高新技術企業 15%；高案＝中國法定 25%")
+inp("tax_w", "有效稅率（損益表虧損年度同率認列所得稅利益；自由現金流的稅後營業利益在虧損年度不認列）", "%", 0.12, 0.15, 0.25, "Assumed", "FY2024 13.6%、FY2025 12.2%；2026 前三季所得稅利益 ÷ 稅前虧損 12.5%（Hist 頁，Derived）", "高新技術企業 15%；高案＝中國法定 25%")
 inp("nci_f", "非控股權益損益 FY2027 起（每年）", "百萬人民幣", None, 15.0, None, "Derived", "FY2025 15.0（淨利 1,139.4 − 歸屬普通股股東 1,124.4）；2026 前三季 16.8", "金額小")
 inp("da_fy26", "折舊攤銷 FY2026", "百萬人民幣", 5000.0, 5600.0, 6200.0, "Assumed", SAC + "：近四季（至 2026-06）5,632；FY2025 4,635、FY2024 3,058", "季報新聞稿不揭露折舊攤銷；20-F 原文未核對")
 inp("da_r", "折舊攤銷 ÷ 營收 FY2027 起", "%", 0.040, 0.048, 0.055, "Assumed", "FY2025 4,635 ÷ 112,312.5 ＝ 4.1%；近四季約 5.3%", "已含在營業成本與費用內，只影響 FCFF 的加回")
@@ -162,16 +162,16 @@ inp("rel_k", "相對倍數調整係數（乘在同業 EV ÷ 營收中位數上�
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("E. 同業 EV ÷ 近四季營收（資料商頁面值；比亞迪、小鵬以 2026-11-20 收盤重算市值；會計口徑：比亞迪、吉利、零跑為 IFRS／中國準則，小鵬、蔚來為 US GAAP；資料商 EV 的負債含租賃）")
-inp("evs_byd", "EV ÷ 營收：比亞迪 1211.HK（H 股價 × 總股數）", "x", None, "=(9.117198*62.35/1.176419+96.637465-71.723452)/(897.60/1.176419)", None, "Derived",
+sec("E. 同業 EV ÷ 近四季營收（資料商頁面值；比亞迪、小鵬以最新收盤與最新匯率重算市值，吉利、零跑、蔚來是 10–11 月頁面值；會計口徑：比亞迪、吉利、零跑為 IFRS／中國準則，小鵬、蔚來為 US GAAP；資料商 EV 的負債含租賃）")
+inp("evs_byd", "EV ÷ 營收：比亞迪 1211.HK（H 股價 × 總股數）", "x", None, "=(9.117198*62.35/fx_hk+96.637465-71.723452)/(897.60/1.176419)", None, "Derived",
     "physical_ai/byd 模型 In 頁（2026-09-30）：總股數 91.17 億、有息借款 966.4 億、現金與交易性金融資產 717.2 億人民幣；近四季營收 8,976 億港元（" + SAS + " https://stockanalysis.com/quote/hkg/1211/statistics/）；× 收盤價（" + CSV + "）", "A 股價較高，以 H 股價乘總股數為近似；與小鵬模型同一算式。毛利率 17.9%、營業利益率 5.2%")
-inp("evs_xpeng", "EV ÷ 營收：小鵬汽車 9868.HK（只作對照，不進中位數）", "x", None, "=(36.62*1914.466759/1.176419-(45405.368-9569.358-20729.688-4702.552-2291.793))/(22250+57053.422)", None, "Derived",
+inp("evs_xpeng", "EV ÷ 營收：小鵬汽車 9868.HK（只作對照，不進中位數）", "x", None, "=(36.62*1914.466759/fx_hk-(45405.368-9569.358-20729.688-4702.552-2291.793))/(22250+57053.422)", None, "Derived",
     "physical_ai/xpeng 模型 In、Q 頁：2026-09-30 現金部位扣受限制現金、借款、租賃；近四季營收 79,303 百萬人民幣；× 收盤價（" + CSV + "）", "理想與小鵬是同時估值的兩檔，互不當對方的同業，兩檔用同一組四家同業")
-inp("evs_geely", "EV ÷ 營收：吉利汽車 0175.HK（報價日未取得 2026-11-20）", "x", None, 0.22, None, "Derived",
+inp("evs_geely", "EV ÷ 營收：吉利汽車 0175.HK（2026 年 11 月 23 日頁面值）", "x", None, 0.22, None, "Derived",
     SAS + " https://stockanalysis.com/quote/hkg/0175/statistics/：2026-11-23 頁面值 0.22（報價 13.23 港元）", "0175.HK 不在收盤 csv，未換算；毛利率 17.7%、營業利益率 4.5%")
-inp("evs_leap", "EV ÷ 營收：零跑汽車 9863.HK（報價日未取得 2026-11-20）", "x", None, 0.31, None, "Derived",
+inp("evs_leap", "EV ÷ 營收：零跑汽車 9863.HK（2026 年 10 月 20 日頁面值，第三季財報前）", "x", None, 0.31, None, "Derived",
     SAS + " https://stockanalysis.com/quote/hkg/9863/statistics/：2026-10-20 頁面值 0.31（報價 35.34 港元）", "9863.HK 不在收盤 csv，未換算；毛利率 13.3%、營業利益率 0.6%")
-inp("evs_nio", "EV ÷ 營收：蔚來 9866.HK（報價日未取得 2026-11-20）", "x", None, 0.48, None, "Derived",
+inp("evs_nio", "EV ÷ 營收：蔚來 9866.HK（2026 年 10 月 21 日頁面值，第三季財報前）", "x", None, 0.48, None, "Derived",
     SAS + " https://stockanalysis.com/quote/hkg/9866/statistics/：2026-10-21 頁面值 0.48（報價 26.26 港元）", "9866.HK 不在收盤 csv，未換算；毛利率 17.4%、營業利益率 −3.3%")
 inp("evs_med", "同業 EV ÷ 近四季營收中位數（比亞迪、吉利、零跑、蔚來 4 家；與小鵬模型同一組）", "x", "=evs_geely", "=MEDIAN(evs_byd,evs_geely,evs_leap,evs_nio)", "=evs_byd", "Analogy",
     "少於 8 家，不做迴歸（第 10 節第 7 條）；中位數＝零跑與蔚來的平均", "目標時點（2027-11）的近四季營收以 FY2027 代；敏感度低／高＝最低的吉利／最高的比亞迪。四家獲利差很多（營業利益率 −3% 到 5%），倍數與獲利沒有對應關係，只能當參考")
@@ -282,11 +282,11 @@ def build(path, ov=None, sens=None, rev=None):
         H.cell(i, 9, tag); H.cell(i, 10, src); HR[k] = i
     i = 3 + len(HIST)
     hr = lambda k, L: f"{L}{HR[k]}"
-    chk = [("檢查：車輛銷售＋其他銷售及服務 − 營收（四捨五入差 < 0.25）", lambda L: f"=ROUND({hr('h_veh', L)}+{hr('h_oth', L)}-{hr('h_rev', L)},3)"),
-           ("檢查：營收 − 營業成本 − 毛利（四捨五入差 < 0.25）", lambda L: f"=ROUND({hr('h_rev', L)}-{hr('h_cogv', L)}-{hr('h_cogo', L)}-{hr('h_gp', L)},3)"),
-           ("檢查：毛利 − 研發 − 銷管＋其他營業收益 − 營業利益（四捨五入差 < 0.25）", lambda L: f"=ROUND({hr('h_gp', L)}-{hr('h_rd', L)}-{hr('h_sga', L)}+{hr('h_ooi', L)}-{hr('h_op', L)},3)"),
-           ("檢查：營業利益 − 利息費用＋利息及投資收益＋其他 − 稅前利益（四捨五入差 < 0.25）", lambda L: f"=ROUND({hr('h_op', L)}-{hr('h_intx', L)}+{hr('h_inti', L)}+{hr('h_othn', L)}-{hr('h_pbt', L)},3)"),
-           ("檢查：稅前利益 − 所得稅 − 淨利（四捨五入差 < 0.25）", lambda L: f"=ROUND({hr('h_pbt', L)}-{hr('h_tax', L)}-{hr('h_pat', L)},3)")]
+    chk = [("檢查：車輛銷售＋其他銷售及服務 − 營收（差在 0.25 以內為新聞稿四捨五入，記 0）", lambda L: f"=IF(ABS({hr('h_veh', L)}+{hr('h_oth', L)}-{hr('h_rev', L)})<0.25,0,ROUND({hr('h_veh', L)}+{hr('h_oth', L)}-{hr('h_rev', L)},3))"),
+           ("檢查：營收 − 營業成本 − 毛利（差在 0.25 以內為新聞稿四捨五入，記 0）", lambda L: f"=IF(ABS({hr('h_rev', L)}-{hr('h_cogv', L)}-{hr('h_cogo', L)}-{hr('h_gp', L)})<0.25,0,ROUND({hr('h_rev', L)}-{hr('h_cogv', L)}-{hr('h_cogo', L)}-{hr('h_gp', L)},3))"),
+           ("檢查：毛利 − 研發 − 銷管＋其他營業收益 − 營業利益（差在 0.25 以內為新聞稿四捨五入，記 0）", lambda L: f"=IF(ABS({hr('h_gp', L)}-{hr('h_rd', L)}-{hr('h_sga', L)}+{hr('h_ooi', L)}-{hr('h_op', L)})<0.25,0,ROUND({hr('h_gp', L)}-{hr('h_rd', L)}-{hr('h_sga', L)}+{hr('h_ooi', L)}-{hr('h_op', L)},3))"),
+           ("檢查：營業利益 − 利息費用＋利息及投資收益＋其他 − 稅前利益（差在 0.25 以內為新聞稿四捨五入，記 0）", lambda L: f"=IF(ABS({hr('h_op', L)}-{hr('h_intx', L)}+{hr('h_inti', L)}+{hr('h_othn', L)}-{hr('h_pbt', L)})<0.25,0,ROUND({hr('h_op', L)}-{hr('h_intx', L)}+{hr('h_inti', L)}+{hr('h_othn', L)}-{hr('h_pbt', L)},3))"),
+           ("檢查：稅前利益 − 所得稅 − 淨利（差在 0.25 以內為新聞稿四捨五入，記 0）", lambda L: f"=IF(ABS({hr('h_pbt', L)}-{hr('h_tax', L)}-{hr('h_pat', L)})<0.25,0,ROUND({hr('h_pbt', L)}-{hr('h_tax', L)}-{hr('h_pat', L)},3))")]
     for n, (lab, f) in enumerate(chk):
         H.cell(i + n, 1, lab)
         for j, L in enumerate(HL): H.cell(i + n, 2 + j, f(L))
@@ -342,7 +342,7 @@ def build(path, ov=None, sens=None, rev=None):
                 if y >= 2024:
                     ps = {2024: "23", 2025: "24"}[y]
                     w("dwc", f"=(h_inv_{sfx}+h_rec_{sfx}-h_pay_{sfx})-(h_inv_{ps}+h_rec_{ps}-h_pay_{ps})")
-                    w("fcff", f"={cell('op')}*(1-tax_w)+{cell('da')}-{cell('cx')}-{cell('dwc')}"); w("fcfad", f"={cell('fcff')}-{cell('div')}")
+                    w("fcff", f"={cell('op')}-MAX(0,{cell('op')})*tax_w+{cell('da')}-{cell('cx')}-{cell('dwc')}"); w("fcfad", f"={cell('fcff')}-{cell('div')}")
             elif y == 2026:
                 vq4 = "(rev_q4-h_oth_q3_26)"
                 w("mkt", f"=mkt_fy26_{s}"); w("del", f"={S9('h_del')}+del_q4"); w("shr", f"={cell('del')}/({cell('mkt')}*10000)")
@@ -357,7 +357,7 @@ def build(path, ov=None, sens=None, rev=None):
                 w("sh", "=(h_shb_q1_26+h_shb_q2_26+2*h_shb_q3_26)/4")
                 w("da", "=da_fy26"); w("cx", f"={S9('h_cx')}+fc_cx*rev_q4")
                 w("dwc", "=(h_inv_q3_26+h_rec_q3_26-h_pay_q3_26)-(h_inv_25+h_rec_25-h_pay_25)+fc_wc*(rev_q4-h_rev_q4_25)")
-                w("q4fcff", f"={cell('q4op')}*(1-tax_w)+da_fy26/4-fc_cx*rev_q4-fc_wc*(rev_q4-h_rev_q4_25)")
+                w("q4fcff", f"={cell('q4op')}-MAX(0,{cell('q4op')})*tax_w+da_fy26/4-fc_cx*rev_q4-fc_wc*(rev_q4-h_rev_q4_25)")
                 w("fcff", f"={S9('h_ocf')}-{S9('h_cx')}-(1-tax_w)*{NONOP_9M}+{cell('q4fcff')}")
                 w("div", 0); w("fcfad", f"={cell('fcff')}-{cell('div')}")
                 w("nc", f"=cash_v-debt_v+{cell('q4fcff')}+(1-tax_w)*{NONOP_Q3}"); w("bb", "=bb_fy26")
@@ -377,7 +377,7 @@ def build(path, ov=None, sens=None, rev=None):
                 w("nonop", f"=nint_y*{prev('nc')}"); w("tax", f"={cell('pbt')}*tax_w"); w("nci", "=nci_f"); w("sh", "=sh_v")
                 w("da", f"=da_r*{cell('rev')}"); w("cx", f"=fc_cx*{cell('rev')}")
                 w("dwc", f"=fc_wc*({cell('rev')}-{prev('rev')})" + ("+wc_reset" if y == 2027 else ""))
-                w("fcff", f"={cell('op')}*(1-tax_w)+{cell('da')}-{cell('cx')}-{cell('dwc')}")
+                w("fcff", f"={cell('op')}-MAX(0,{cell('op')})*tax_w+{cell('da')}-{cell('cx')}-{cell('dwc')}")
                 w("div", "=dps_tgt*sh_v" if y == 2027 else 0); w("fcfad", f"={cell('fcff')}-{cell('div')}")
                 w("nc", f"={prev('nc')}+{cell('fcff')}+(1-tax_w)*{cell('nonop')}-{cell('div')}")
             # 共通
@@ -402,7 +402,7 @@ def build(path, ov=None, sens=None, rev=None):
         P.cell(R["sh"], 2, "FY2026＝前三季加權平均（第三季權重加倍代第四季）；FY2027 起＝評價日股數")
         P.cell(R["eps"], 2, "歷史＝歸屬淨利 ÷ 稀釋加權平均；與公司揭露的差異來自可轉債利息加回（Hist 頁列公司揭露值）")
         P.cell(R["dwc"], 2, "FY2026＝前三季資產負債表實際變動＋第四季模型")
-        P.cell(R["fcff"], 2, "FY2026＝前三季（營業現金流 − 資本支出 − 稅後業外）實績＋第四季模型；NOPAT＝營業利益 ×(1 − 稅率)；股票報酬不加回")
+        P.cell(R["fcff"], 2, "FY2026＝前三季（營業現金流 − 資本支出 − 稅後業外）實績＋第四季模型；NOPAT＝營業利益 − MAX(0, 營業利益) × 稅率（虧損年度不認列稅盾，DCF 標準規格第 1 節）；股票報酬不加回")
         P.cell(R["div"], 2, "公司不配息")
         P.cell(R["nc"], 2, "FY2026＝2026-09-30 現金部位 − 借款＋第四季模型現金流；未扣第四季買回")
         for k in ("shr", "gr", "noa", "vm", "gpm", "opm", "nim", "nig"):
@@ -439,7 +439,7 @@ def build(path, ov=None, sens=None, rev=None):
         for i, l in enumerate(rows): D.cell(b + i, 1, l)
         for j, y in enumerate(range(2027, 2033)):
             c = "BCDEFG"[j]; pc = COL[y]
-            D[f"{c}{b}"] = f"=PL!{pc}{R['op']}"; D[f"{c}{b+1}"] = f"={c}{b}*(1-tax_w)"
+            D[f"{c}{b}"] = f"=PL!{pc}{R['op']}"; D[f"{c}{b+1}"] = f"={c}{b}-MAX(0,{c}{b})*tax_w"
             D[f"{c}{b+2}"] = f"=PL!{pc}{R['da']}"; D[f"{c}{b+3}"] = f"=-PL!{pc}{R['cx']}"; D[f"{c}{b+4}"] = f"=-PL!{pc}{R['dwc']}"
             D[f"{c}{b+5}"] = f"=PL!{pc}{R['fcff']}"; D[f"{c}{b+6}"] = f"=ROUND(SUM({c}{b+1}:{c}{b+4})-{c}{b+5},6)"
             D[f"{c}{b+7}"] = j + 0.5; D[f"{c}{b+8}"] = f"=1/(1+wacc)^{c}{b+7}"; D[f"{c}{b+9}"] = f"={c}{b+5}*{c}{b+8}"
@@ -665,7 +665,7 @@ def recalc_many(srcs, outdir):
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
     d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value,
-             gate=V[f"C{VR['gate']}"].value)
+             gate=V[f"C{VR['gate']}"].value, rel_own=V[f"B{VR['evs']}"].value / next(r[4].value for r in wb["In"].iter_rows() if r[0].value == "evs_med"))
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -740,6 +740,7 @@ def main():
     for s in SC:
         specs.append((f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}", {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}))
     specs.append(("營運價值為零（Comparable 只計淨現金）", "rel_k＝0", "rel_k", {"rel_k": 0.0}))
+    specs.append(("本業倍數維持理想現行水準（不回到同業中位數）", f"rel_k＝{b0_['rel_own']:.3g}", "rel_k", {"rel_k": b0_["rel_own"]}))
     specs.append(("只看 DCF", "w_dcf＝1", "w_dcf", {"w_dcf": 1.0}))
     specs.append(("WACC 加 2 個百分點", "wacc_adj＝+0.02", "wacc_adj", {"wacc_adj": 0.02}))
     specs.append(("β 改回 v0.1 舊做法（理想與同業股票 β）", "beta＝0.6985", "beta", {"beta": 0.6985}))
@@ -748,7 +749,7 @@ def main():
     base = vals[0]; print("基準", base)
     cases = []
     for (drv, st, key, ov), v in zip(specs, vals[1:]):
-        for kk in ("alt_dcf", "alt_tp", "nf_dcf", "nf_tp", "raw_C", "beta", "evs"): v.pop(kk, None)
+        for kk in ("alt_dcf", "alt_tp", "nf_dcf", "nf_tp", "raw_C", "beta", "evs", "rel_own"): v.pop(kk, None)
         cases.append(dict(drv=drv, set=st, key=key, **v)); print(drv, round(v["tp"], 3), v["rt"], round(v["gate"]))
     up_ = base["alt_tp"] / px0 - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), gate=base["gate"]))
@@ -887,7 +888,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 - FY2023–FY2025 實績（公司財報新聞稿）；FY2026＝前三季實績＋第四季公司指引（交付 11.0–11.5 萬台、營收 317–331 億人民幣，取中點）；FY2027 起為模型。
 - 命題模組：交付量＝中國乘用車國內零售（線模型：城市 NOA 新車數 ÷ 滲透率，2026 與 2030 年讀值，其餘年內插外推）× 理想份額（FY2026 {P[f"F{PR['B']['shr']}"].value*100:.2f}% → FY2030 情境 B {inv('shr_fy30_B')*100:.1f}%）；每台收入由 2026 下半年 {inv('asp_base'):.1f} 萬人民幣起每年 {inv('asp_g_B')*100:+.0f}%。
-- 費用：研發與銷管以 FY2026 為基期，隨營收變動的彈性 {inv('rd_el'):.1f}／{inv('sga_el'):.1f}（Assumed）；業外＝{inv('nint_y')*100:.1f}% × 年初淨現金；稅率 {inv('tax_w')*100:.0f}%（虧損年同率認列利益）。
+- 費用：研發與銷管以 FY2026 為基期，隨營收變動的彈性 {inv('rd_el'):.1f}／{inv('sga_el'):.1f}（Assumed）；業外＝{inv('nint_y')*100:.1f}% × 年初淨現金；稅率 {inv('tax_w')*100:.0f}%（損益表虧損年同率認列利益，自由現金流的 NOPAT 虧損年不認列）。
 - 現金流：折舊攤銷 {inv('da_r')*100:.1f}%、資本支出 {inv('fc_cx')*100:.1f}% × 營收；營運資金增加＝{inv('fc_wc')*100:.0f}% × 營收增量（營運資金為負：營收成長帶來現金流入，下滑時流出）。
 
 ## 主要假設（In 頁；Assumed／Analogy 皆給區間）
@@ -959,7 +960,7 @@ python3 tools/company_html/check_layout_v13.py physical_ai/li_auto/dist/{NAME[:-
 ```
 
 ## 修正紀錄
-- v0.2（2026 年 12 月 25 日）：(1) β 由理想與同業股票 β 的中位數 0.70 改為全球車廠產業 β（扣除現金後 1.15，重新加槓桿）；(2) 同業改為比亞迪、吉利、零跑、蔚來 4 家，與小鵬模型同一組，中位數由 0.48 倍降為 0.395 倍；(3) 情境 C 終端年仍虧損時，終值不再用「永久虧損」，改用收攤並付清供應商淨欠款；(4) Comparable 的淨現金推到 FY2027 年底；(5) 排除受限制現金。小鵬模型用同樣的做法。
+- v0.2（2026 年 12 月 25 日）：(1) β 由理想與同業股票 β 的中位數 0.70 改為全球車廠產業 β（扣除現金後 1.15，重新加槓桿）；(2) 同業改為比亞迪、吉利、零跑、蔚來 4 家，與小鵬模型同一組，中位數由 0.48 倍降為 0.395 倍；(3) 情境 C 終端年仍虧損時，終值不再用「永久虧損」，改用收攤並付清供應商淨欠款；(4) Comparable 的淨現金推到 FY2027 年底；(5) 排除受限制現金；(6) 自由現金流的稅後營業利益在虧損年度不再認列 15% 所得稅利益（DCF 標準規格第 1 節，與小鵬模型一致），影響明確期、2026 年第四季、情境 C 終值與收支關卡；(7) 同業比亞迪的市值換算與選擇權行權價換算改用最新匯率；(8) Sens 新增「本業倍數維持理想現行水準」。小鵬模型用同樣的做法。
 
 ## 版本紀錄
 - v0.2（2026 年 12 月 25 日）：見上方修正紀錄。

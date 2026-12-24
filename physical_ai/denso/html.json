@@ -422,34 +422,34 @@
      ],
      "rows": [
       [
-       "@DCF!A61",
+       "@DCF!A64",
        "@DCF!B30|n1",
-       "@DCF!B61|n1",
-       "@DCF!B92|n1"
-      ],
-      [
-       "@DCF!A65",
-       "@DCF!B34|n1",
-       "@DCF!B65|n1",
-       "@DCF!B96|n1"
-      ],
-      [
-       "@DCF!A66",
-       "@DCF!B35|n0",
-       "@DCF!B66|n0",
-       "@DCF!B97|n0"
-      ],
-      [
-       "@DCF!A67",
-       "@DCF!B36|n0",
-       "@DCF!B67|n0",
-       "@DCF!B98|n0"
+       "@DCF!B64|n1",
+       "@DCF!B98|n1"
       ],
       [
        "@DCF!A68",
+       "@DCF!B34|n1",
+       "@DCF!B68|n1",
+       "@DCF!B102|n1"
+      ],
+      [
+       "@DCF!A69",
+       "@DCF!B35|n0",
+       "@DCF!B69|n0",
+       "@DCF!B103|n0"
+      ],
+      [
+       "@DCF!A70",
+       "@DCF!B36|n0",
+       "@DCF!B70|n0",
+       "@DCF!B104|n0"
+      ],
+      [
+       "@DCF!A71",
        "@DCF!B37|p1",
-       "@DCF!B68|p1",
-       "@DCF!B99|p1"
+       "@DCF!B71|p1",
+       "@DCF!B105|p1"
       ]
      ]
     },
@@ -465,34 +465,52 @@
      ],
      "rows": [
       [
-       "@DCF!A57",
-       "@DCF!B26|n1",
-       "@DCF!B57|n1",
-       "@DCF!B88|n1"
-      ],
-      [
-       "@DCF!A59",
-       "@DCF!B28|n1",
-       "@DCF!B59|n1",
-       "@DCF!B90|n1"
-      ],
-      [
        "@DCF!A60",
-       "@DCF!B29|n1",
+       "@DCF!B26|n1",
        "@DCF!B60|n1",
-       "@DCF!B91|n1"
-      ],
-      [
-       "@DCF!A63",
-       "@DCF!B32|n1",
-       "@DCF!B63|n1",
        "@DCF!B94|n1"
       ],
       [
-       "@DCF!A71",
+       "@DCF!A62",
+       "@DCF!B28|n1",
+       "@DCF!B62|n1",
+       "@DCF!B96|n1"
+      ],
+      [
+       "@DCF!A63",
+       "@DCF!B29|n1",
+       "@DCF!B63|n1",
+       "@DCF!B97|n1"
+      ],
+      [
+       "@DCF!A66",
+       "@DCF!B32|n1",
+       "@DCF!B66|n1",
+       "@DCF!B100|n1"
+      ],
+      [
+       "@DCF!A74",
        "@DCF!B40|n0",
-       "@DCF!B71|n0",
-       "@DCF!B102|n0"
+       "@DCF!B74|n0",
+       "@DCF!B108|n0"
+      ],
+      [
+       "@DCF!A76",
+       "@DCF!B42|n1",
+       "@DCF!B76|n1",
+       "@DCF!B110|n1"
+      ],
+      [
+       "@DCF!A77",
+       "@DCF!B43|n1",
+       "@DCF!B77|n1",
+       "@DCF!B111|n1"
+      ],
+      [
+       "@DCF!A78",
+       "@DCF!B44|n0",
+       "@DCF!B78|n0",
+       "@DCF!B112|n0"
       ],
       [
        "@In!B89",
@@ -877,8 +895,8 @@
      "label_col": "A",
      "value_col": "E",
      "fmt": "sp1",
-     "title": "加權目標價相對基準：只看單一情境、終值替代法",
-     "rows": "81,82,83,84"
+     "title": "加權目標價相對基準：只看單一情境、β 來源、組合案與終值做法",
+     "rows": "81,82,83,84,85,86,87,88"
     },
     {
      "type": "tornado",
@@ -918,7 +936,7 @@
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "7-84",
+      "rows": "7-88",
       "cols": [
        "A",
        "B",

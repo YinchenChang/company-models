@@ -86,7 +86,7 @@ GROUPS = [("一、協作手臂與新品（命題模組）", ["grow_q4", "opexq_a
           ("二、損益：毛利率、營業費用、業外與稅", ["gm_base", "gmadj_A", "gmadj_B", "gmadj_C", "elas_A", "elas_B", "elas_C", "int_yield", "oth_nonop", "tax_r", "tax_lt", "payout"]),
           ("三、全公司：股數、折現率、現金流與估值規則", ["px", "px_date", "tp_date", "val_yrs", "hold_yrs", "sh_issued", "sh_esop", "sh_dil", "sh_v", "rf", "erp", "crp", "blume_a", "beta_own", "beta_peer", "beta", "kd",
                                          "wacc_adj", "g_cap", "g_tv", "ronic_sp", "fin_v", "fin_k", "debt_v", "fc_da", "fc_cx", "fc_wc", "t_tgt", "dps_tgt",
-                                         "pe_fanuc", "pe_yask", "pe_hiwin", "pe_inov", "pe_estun", "pe_peer", "evs_dobot", "evs_doosan", "evs_peer", "w_evs", "rel_k", "dcf_w", "w_A", "w_B", "w_C"])]
+                                         "pe_fanuc", "pe_yask", "pe_hiwin", "pe_inov", "pe_estun", "pe_peer", "evs_dobot", "evs_doosan", "evs_peer", "w_evs", "rel_k", "dcf_w", "w_A", "w_B", "w_C", "evs_ttm", "evs_fy"])]
 allk = [k for _, ks in GROUPS for k in ks]
 missing = [k for k, r in inr.items() if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", str(k)) and r < SCN0 and k not in allk]
 assert not missing and len(allk) == len(set(allk)), (missing, [k for k in allk if allk.count(k) > 1])
@@ -185,7 +185,7 @@ sens = {"id": "sens", "title": "敏感度", "blocks": sens_blocks}
 revdcf = {"id": "revdcf", "title": "反向檢驗：現價隱含什麼", "blocks": [
     {"type": "note", "parts": ["本模型未建反向現金流折現頁，以整本重算反解代替：一次只動情境 B 的一個主導變數（情境 A、C 不動），求加權目標價等於現價、以及落在升一級與降一級邊界所需的值。「搜尋範圍內無解」表示只動這個變數到不了該門檻。"]},
     {"type": "table", "head": [f"@Recon!{c}{RV0}" for c in "ABCDE"],
-     "rows": [[f"@Recon!A{r}"] + [f"@Recon!{c}{r}|{f}" for c in "BCDE"] for r, f in ((RV0 + 1, "sp1"), (RV0 + 2, "p2"), (RV0 + 3, "n2"))]},
+     "rows": [[f"@Recon!A{r}"] + [f"@Recon!{c}{r}|{f}" for c in "BCDE"] for r, f in ((RV0 + 1, "sp1"), (RV0 + 2, "n1"), (RV0 + 3, "n2"))]},
     {"type": "table", "head": ["對照", "值"], "rows": [
         ["情境 B 現行假設：份額乘單價年變化", iv("dk_B", "sp1")], ["情境 B 現行假設：人形與雙臂新品台數份額", iv("hshare_B", "p2")], ["情境 B 現行假設：營業費用彈性", iv("elas_B", "n2")],
         [vl("evs_now"), v("evs_now", "n2")], [vl("pe_core"), v("pe_core", "n1")]]}]}

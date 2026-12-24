@@ -83,7 +83,7 @@ sens_blocks = [main_tor("低", lo), main_tor("高", hi),
                {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "kv", "items": [["@Sens!A2", "@Sens!B2|n0"], ["@Sens!C2", "@Sens!D2|n0"], ["@Sens!A4", "@Sens!D4"], ["@Sens!A3", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法、組合案與對照案", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]

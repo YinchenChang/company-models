@@ -2,7 +2,7 @@
  "folder": "physical_ai/shuanghuan",
  "own_symbol": "002472.SZ",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "v0.2：Comp 頁改列後手動更新儲存格（2026-12-25）",
+ "source": "v0.2：Comp 頁改列後手動更新儲存格（2026-12-25）；L9、L10 是原報價，不可換價，已移除",
  "items": [
   {
    "sheet": "In",
@@ -111,21 +111,6 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L9",
-   "kind": "value",
-   "symbol": "6268.T",
-   "anchor": 3105,
-   "anchor_close": 3105.0
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M9",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6268.T"
-  },
-  {
-   "sheet": "Comp",
    "cell": "C10",
    "kind": "value",
    "symbol": "6324.T",
@@ -135,21 +120,6 @@
   {
    "sheet": "Comp",
    "cell": "D10",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6324.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "L10",
-   "kind": "value",
-   "symbol": "6324.T",
-   "anchor": 3722,
-   "anchor_close": 3722.0
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M10",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6324.T"

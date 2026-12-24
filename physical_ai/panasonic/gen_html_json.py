@@ -35,7 +35,7 @@ PREF = dict(seg_sl="營收：Smart Life", seg_hvac="營收：HVAC", seg_ew="營�
             op_pai="分部利益：實體 AI 分部", op_ic="分部利益：產業與民生電池", op_ene="分部利益：Energy", op_auto="分部利益：Automotive", op_oth="分部利益：其他與消去",
             eq="權益法投資損益", oie="其他收益費用淨額",
             fin="業外：", pbt="稅前利益", tax="所得稅", cont="稅後淨利（含非支配）", nci="非支配股東損益", ni="稅後淨利（歸屬母公司）", nim="淨利率",
-            sh="股數（", eps="EPS（", nig="淨利年增率", da="折舊攤銷", cx="資本支出", dwc="營運資金增加", fcff="FCFF（", div="股利", fcfad="自由現金流扣股利",
+            sh="股數（", eps="EPS（", nig="淨利年增率", da="折舊攤銷", cx="資本支出", cxi="無形資產投資與新增租賃", dwc="營運資金增加", fcff="FCFF（", div="股利", fcfad="自由現金流扣股利",
             u_tsla="參考：Tesla 交付", u_gwh="參考：北美車用電池出貨", r_pg="參考：車用電池每 GWh", ira="參考：IRA 45X", pai_x="參考：車用電池扣 IRA",
             paish="參考：實體 AI 分部占合併營收", paiop="參考：實體 AI 分部占合併營業利益")
 EXACT = {"rev", "gr", "cogs", "gp", "gm", "op", "opm", "pbt", "tax", "nci", "nim", "nig", "da", "cx", "dwc", "div"}
@@ -102,7 +102,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['dcf']}", vv("dcf", "B", "n0"), ""],
                   [il("px"), iv("px", "n0"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。目標價＝整家現金流折現 ", vv("dcf", "B", "n0"), " 與分部加總 ", vv("sotw", "B", "n0"), " 日圓各半：Industry 占分部價值 ", f"@Val!C{TROWS[4]}|p0", "、Connect ", f"@Val!C{TROWS[3]}|p0",
-                 "；車用電池（實體 AI 分部）只占 ", vv("pai2", "B", "p1"), "，其中大部分是美國 IRA 生產抵減 抵減，評等不反映實體 AI 前景。只看保守情境為 ", vv("tps", "D", "n0"), " 日圓。"]}
+                 "；車用電池（實體 AI 分部）只占 ", vv("pai2", "B", "p1"), "，其中大部分是美國 IRA 生產抵減，評等不反映實體 AI 前景。只看保守情境為 ", vv("tps", "D", "n0"), " 日圓。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
@@ -223,7 +223,7 @@ drivers = {"id": "drivers", "title": "驅動因子：六個分部（實體 AI �
                                   ("pg_hvac_B", "p1"), ("ronic_hvac", "p0"), ("prem_hvac", "p1"))),
     {"type": "h3", "text": "六、全公司（費用、現金流、折現、控股折價）"},
     rng_tab("有敏感度區間的參數", (("g_anc", "p0"), ("gm_fy26", "p1"), ("oth_rev26", "n0"), ("oth_g", "p0"), ("eq_fy26", "n0"), ("elim_r", "p1"), ("oth_op", "n0"), ("nonrec", "n0"), ("madj", "p1"),
-                                  ("gm_fc", "p1"), ("nonop", "n0"), ("tax_w", "p0"), ("nci_fc", "n0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "n2"), ("pay_r", "p0"), ("tdep_v", "n1"), ("inv_v", "n0"),
+                                  ("gm_fc", "p1"), ("nonop", "n0"), ("tax_w", "p0"), ("nci_fc", "n0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_int", "p1"), ("fc_rou", "p1"), ("fc_wc", "n2"), ("pay_r", "p0"), ("tdep_v", "n1"), ("inv_v", "n0"),
                                   ("stub_k", "n2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("hold_disc", "p0"))),
     {"type": "table", "collapse": True, "summary": "展開：FY2026 公司預測（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n1"), f"@In!G{inr(k)}|tag"] for k in ("guid_sl", "guid_hvac", "guid_ew", "guid_con", "guid_ind", "guid_ene", "guid_rev", "guid_op_sl", "guid_op_hvac", "guid_op_ew",

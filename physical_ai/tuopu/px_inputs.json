@@ -35,6 +35,29 @@
    "anchor_close": 48.110001
   },
   {
+   "sheet": "In",
+   "cell": "E17",
+   "kind": "value",
+   "symbol": "CNY=X",
+   "anchor": 6.67,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "B17",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CNY=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H17",
+   "kind": "note",
+   "symbol": "CNY=X",
+   "anchor": 6.67,
+   "anchor_close": 6.6665
+  },
+  {
    "sheet": "Comp",
    "cell": "C5",
    "kind": "value",

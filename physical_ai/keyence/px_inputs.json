@@ -93,6 +93,66 @@
    "symbol": "6954.T",
    "anchor": 5047.0,
    "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E113",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "NOVT",
+     "anchor_close": 101.989998,
+     "text": "101.99"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H113",
+   "kind": "note",
+   "symbol": "NOVT",
+   "anchor": 101.989998,
+   "anchor_close": 101.989998
+  },
+  {
+   "sheet": "In",
+   "cell": "E114",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6273.T",
+     "anchor_close": 55300.0,
+     "text": "55300"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H114",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 55300.0,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E116",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6954.T",
+     "anchor_close": 5047.0,
+     "text": "5047"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H116",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
   }
  ]
 }

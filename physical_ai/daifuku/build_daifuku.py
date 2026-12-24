@@ -165,8 +165,8 @@ inp("cons_tp", "賣方平均目標價（15 位；資料商 2026-11-24 頁面，�
 sec("H. v0.2 新增：庫藏股買回、電子訂單與受注殘（公司自己的數據）")
 inp("bb_sh", "庫藏股買回上限：股數", "百萬股", None, 6.6, None, "Interested-party", TB9 + "：上限 660 萬股（占流通 1.77%）、400 億日圓，2026-11-12 至 2027-01-31 市場買進", "視為全數執行（Assumed）；設 0 即還原前版", CO)
 inp("bb_cap", "庫藏股買回上限：金額", "¥B", None, 40.0, None, "Interested-party", TB9, "", CO)
-inp("o9_el", "電子訂單 9M'26", "¥B", None, 412.7, None, "Verified", TB9 + "：4,127 億（前年同期 1,706 億）", "上半年 203.2（" + PR2Q + "）→ 第 3 季單季約 209.5（Derived）；只作 Recon 對照")
-inp("bl_9", "受注殘（2026-09-30）", "¥B", None, 929.4, None, "Verified", TB9 + "：9,294 億", "2026-06-30 逾 7,400 億（" + PR2Q + "）；只作 Recon 對照")
+inp("o9_el", "電子訂單 9M'26", "¥B", None, 412.7, None, "Interested-party", TB9 + "：4,127 億（前年同期 1,706 億）", "上半年 203.2（" + PR2Q + "）→ 第 3 季單季約 209.5（Derived）；只作 Recon 對照", CO)
+inp("bl_9", "受注殘（2026-09-30）", "¥B", None, 929.4, None, "Interested-party", TB9 + "：9,294 億", "2026-06-30 逾 7,400 億（" + PR2Q + "）；只作 Recon 對照", CO)
 inp("pe_smc", "前瞻 P/E：SMC 6273（氣動元件、工廠自動化）", "x", None, "=21.35*55300/73120", None, "Derived", "stockanalysis.com：2026-10-09 頁面值 21.35；× 最新收盤 ÷ 10-09 收盤 73,120（traders.co.jp/stocks/61_6273/historical；與 physical_ai/nabtesco 同一取值，分母 EPS 不變）", "v0.1 因收盤檔沒有 SMC 而排除；現在收盤檔已有，理由不再成立", DV)
 inp("r3_q", "第 3 季單季營收（9M 553.776 − 上半年 355.5）", "¥B", None, "=553.776-355.5", None, "Derived", TS3Q + "；" + PR2Q, "只作 Recon 對照")
 
@@ -666,7 +666,9 @@ def main():
             tag = f"{k}_{side}"; jobs.append((tag, {k: v})); meta.append((tag, drv + ("（低）" if side == "lo" else "（高）"), f"{k}＝{v:.4g}" if not isinstance(v, str) else f"{k}＝{v[1:]}", k))
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
-    for tag, drv, st, ov in (("only_dcf", "只看現金流折現", "w_dcf＝1", {"w_dcf": 1.0}), ("only_cmp", "只看 Comparable", "w_dcf＝0", {"w_dcf": 0.0}), ("wacc2", "WACC 加 2 個百分點", "wacc_adj＝0.02", {"wacc_adj": 0.02})):
+    for tag, drv, st, ov in (("only_dcf", "只看現金流折現", "w_dcf＝1", {"w_dcf": 1.0}), ("only_cmp", "只看 Comparable", "w_dcf＝0", {"w_dcf": 0.0}), ("wacc2", "WACC 加 2 個百分點", "wacc_adj＝0.02", {"wacc_adj": 0.02}),
+                             ("no_smc", "同業不計 SMC", "pe_med＝其餘 5 家中位數", {"pe_med": "=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_kion,pe_auto)"}),
+                             ("cmp_no_smc", "只看 Comparable 且同業不計 SMC", "w_dcf＝0、pe_med＝其餘 5 家中位數", {"w_dcf": 0.0, "pe_med": "=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_kion,pe_auto)"})):
         jobs.append((tag, ov)); meta.append((tag, drv, st, list(ov)[0]))
     res = run_cases(jobs)
     base = res["base"]; px0 = base["tp"] / (1 + base["up"]); print("基準", base)   # 現價＝本次實際使用的收盤
@@ -817,7 +819,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 ## 版本紀錄
 - v0.1（2026-11-24）：初版；估值評等 中立。
-- {VER}（12 月 25 日）修正紀錄：FY2027 電子營收年增改用公司自己的電子訂單推估（20% → 30%）；Eisenmann 全年化 8pt → 20pt；銷管費用彈性 0.7 → 1.0；計入庫藏股買回；同業加入 SMC；修正敏感度中同業本益比的高低案與終值替代法評等沿用舊股價的錯誤；新增只看單一估值方法、WACC 加 2 個百分點三案。
+- {VER}（12 月 25 日）修正紀錄：FY2027 電子營收年增改用公司自己的電子訂單推估（20% → 30%）；Eisenmann 全年化 8pt → 20pt；銷管費用彈性 0.7 → 1.0；計入庫藏股買回；同業加入 SMC；修正敏感度中同業本益比的高低案與終值替代法評等沿用舊股價的錯誤；新增只看單一估值方法、WACC 加 2 個百分點、同業不計 SMC、只看同業比較且不計 SMC 五案（最後一案會單獨變成買進）；電子訂單與 9 月底受注殘取自媒體轉述，標記由 Verified 改為 Interested-party（數值不變）。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

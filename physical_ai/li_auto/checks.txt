@@ -1,1 +1,1 @@
-2026 年 12 月 25 日建置後執行，九支全部通過：in_layout（情境專屬 18 列）、sens_coverage（33 個有區間的鍵皆有案例）、check_governance、check_rating_gate --strict（投資建議收支不足、估值評等買進）、check_zero_rows、check_cached_values（公式格 1,719）、segment_check、check_company_html、check_layout_v13（只有參數代號警告）。
+2026 年 12 月 25 日建置後執行，九支全部通過：in_layout（情境專屬 18 列）、sens_coverage（33 個有區間的鍵皆有案例）、check_governance、check_rating_gate --strict（投資建議收支不足、估值評等買進）、check_zero_rows、check_cached_values（公式格 1,722）、segment_check、check_company_html、check_layout_v13（只有參數代號警告）。

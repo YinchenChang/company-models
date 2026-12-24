@@ -48,7 +48,7 @@ T = {s: {k: find(TH, l, s0) for k, l in dict(hdr="項目", ship="全球人形機
 PB = P["B"]
 YR = "C:J"   # FY2025A–FY2032E
 rng = lambda ws, r, a="C", b="J": f"@{ws}!{a}{r}:{b}{r}"
-RCx = {k: find(RC, l, exact=False) for k, l in dict(g27="FY2027 合併營收年增", q4="4Q26 營收相對 3Q26", rbsh="FY2026 機器人營收占比", cons="分析師平均目標價", fx="美系外資目標價",
+RCx = {k: find(RC, l, exact=False) for k, l in dict(g27="FY2027 合併營收年增", q4="4Q26 營收季增率", rbsh="FY2026 機器人營收占比", cons="分析師平均目標價", fx="美系外資目標價",
                                                      prs="隱含每支 PRS 單價", hs="FY2030 人形命題營收", mkt="FY2030 全球人形 PRS 市場", rvh="主導變數").items()}
 inr = {IN.cell(r, 1).value: r for r in range(4, IN.max_row + 1) if IN.cell(r, 1).value}
 SE0 = find(S, "基準（本檔）")
@@ -119,7 +119,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": ["@README!A8", "@README!A10"]},
     {"type": "list", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "items": [
-        ["工業循環上行能走多久、利潤率能否維持？答：基準情境在未來兩年維持最近一季扣除一次性因素的利益率、之後逐年退回最近三季水準，情境 A 回到最近一季水準、情境 C 回到 FY2025 水準；",
+        ["工業循環上行能走多久、利潤率能否維持？答：基準情境在未來兩年維持最近一季扣除一次性因素的利益率、之後逐年退回最近三季水準，情境 A 全期維持同一水準、情境 C 回到 2026 年第一季水準；",
          f"@Sens!A{find(S, '分部利益率 ±2pt（低）', SE0)}", " 時加權目標價相對基準 ", f"@Sens!E{find(S, '分部利益率 ±2pt（低）', SE0)}|sp1", "，支持現價所需的分部利益率加減為 ",
          f"@Recon!C{RCx['rvh'] + 1}|sp1", "。"],
         ["人形線性關節能否成為第二成長曲線？答：情境 B 的人形子列 FY2030 占合併營收 ", f"@PL!H{PB['hsh']}|p1", "（情境 A ", f"@PL!H{P['A']['hsh']}|p1", "、情境 C ",

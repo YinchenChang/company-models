@@ -49,7 +49,7 @@ def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 VR = {k: find(V, t, exact=False) for k, t in dict(
     m_first="永續法 EV/NOPAT：遊戲", m_gns="採用倍數：遊戲", m_mus="永續法 EV/NOPAT：音樂", m_pic="永續法 EV/NOPAT：電影", m_ets="永續法 EV/NOPAT：娛樂科技", m_isso="同業 EV/NOPAT（影像感測", m_oth="資本化倍數",
     v_gns="分部價值：Game", v_mus="分部價值：Music", v_pic="分部價值：Pictures", v_ets="分部價值：Entertainment", v_isso="分部價值：其他 I&SS", v_pai="分部價值（DCF）：實體 AI 子列",
-    v_oth="分部價值：全部其他", sum="分部價值合計", disc="− 控股折價", nc="＋淨現金", inv="＋ SFG 16.40%", mi="− 非支配股東權益", eq="股權價值", tps="各情境目標價",
+    v_oth="分部價值：全部其他", sum="分部價值合計", disc="− 控股折價", nc="＋淨現金", inv="＋ SFG 持股市值", mi="− 非支配股東權益", eq="股權價值", tps="各情境目標價",
     tp="加權目標價（日圓）", pai_ps="實體 AI 子列每股價值", dcf="DCF 目標價（情境加權", sotw="分部加總目標價", impd="現價隱含的控股折價", dcfs="DCF 情境目標價（整家", sotp="分部加總每股價值（目標時點", cons="市場共識目標價", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
     gate="收支關卡：", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", pd2="期間：持有", wk="WACC／ke／g", pe="隱含前瞻 P/E", pe1="現價 ÷ 情境 B FY2027 EPS",
     pb="現價 ÷ 每股淨資產", pai1="實體 AI 子列占 FY2026", pai3="實體 AI 子列占 FY2030", pai2="實體 AI 子列占估值", paiw="實體 AI 子列價值由情境 C", tvb="實體 AI 子列 DCF 終值",

@@ -10,21 +10,21 @@
   "page": "Panasonic",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 4026.96481471093,
+  "value": 3829.51945035135,
   "source": "Val!B34"
  },
  {
   "page": "Panasonic",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 4107.59633536902,
+  "value": 3563.52443801705,
   "source": "Val!B37"
  },
  {
   "page": "Panasonic",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 3946.33329405285,
+  "value": 4095.51446268566,
   "source": "Val!B38"
  },
  {
@@ -59,70 +59,70 @@
   "page": "Panasonic",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 5659.82041423662,
+  "value": 5496.26114616217,
   "source": "Val!B31"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 4018.12203006512,
+  "value": 3824.50015449978,
   "source": "Val!C31"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 2411.79478447688,
+  "value": 2172.81634624368,
   "source": "Val!D31"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 6133.73666711136,
+  "value": 5541.5553473203,
   "source": "Val!B30"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 4096.6459336983,
+  "value": 3557.77612606201,
   "source": "Val!C30"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 2103.3568069681,
+  "value": 1596.99015262388,
   "source": "Val!D30"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "同業比較（未調整） 樂觀（A）",
-  "value": 5185.90416136187,
+  "value": 5450.96694500404,
   "source": "Val!B29"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "同業比較（未調整） 基準（B）",
-  "value": 3939.59812643194,
+  "value": 4091.22418293755,
   "source": "Val!C29"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
   "label": "同業比較（未調整） 保守（C）",
-  "value": 2720.23276198565,
+  "value": 2748.64253986349,
   "source": "Val!D29"
  },
  {
   "page": "Panasonic",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.3708816390505294,
+  "value": 0.3036661958642892,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -143,7 +143,7 @@
   "page": "Panasonic",
   "fig": "資料狀態",
   "label": "模型失效條件（模型原文）",
-  "value": "失效條件（可觀察）：2027-05 公布的 FY2026 實績調整後營業利益低於公司預測 780（十億日圓）；Industry 季營收連續兩季年減；北美車用電池出貨 FY2027 低於 40 GWh；美國財政部或國會使 Panasonic 的 45X 抵減在 2029 年前減半；資料中心電池（產業與民生）FY2027 營收低於 FY2026 的 550",
+  "value": "失效條件（可觀察）：2027-05 公布的 FY2026 實績調整後營業利益低於公司預測 780（十億日圓）；Industry 季營收連續兩季年減；北美車用電池出貨 FY2027 低於 40 GWh；美國財政部或國會使 Panasonic 的 45X 抵減在 2029 年前減半；資料中心電池 FY2027 營收低於 FY2026 的 550",
   "source": "README!A6"
  },
  {
@@ -178,42 +178,42 @@
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 A FY2027",
-  "value": 9149.83693370027,
+  "value": 9174.8669135314,
   "source": "PL!G16"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 A FY2028",
-  "value": 9713.12201927629,
+  "value": 9745.40826350168,
   "source": "PL!H16"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 A FY2029",
-  "value": 10323.7534397098,
+  "value": 10364.629851071,
   "source": "PL!I16"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 A FY2030",
-  "value": 10986.3242892948,
+  "value": 11037.3363857916,
   "source": "PL!J16"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 A FY2031",
-  "value": 11705.9144964369,
+  "value": 11768.8504899634,
   "source": "PL!K16"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 A FY2032",
-  "value": 12488.1435890018,
+  "value": 12565.070132046,
   "source": "PL!L16"
  },
  {
@@ -221,524 +221,524 @@
   "fig": "圖7",
   "label": "營收 情境 B FY2023",
   "value": 8496.42,
-  "source": "PL!C77"
+  "source": "PL!C78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2024",
   "value": 8458.185,
-  "source": "PL!D77"
+  "source": "PL!D78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2025",
   "value": 8048.722,
-  "source": "PL!E77"
+  "source": "PL!E78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2026",
   "value": 8400.0,
-  "source": "PL!F77"
+  "source": "PL!F78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2027",
-  "value": 8787.39843360893,
-  "source": "PL!G77"
+  "value": 8810.1179223621,
+  "source": "PL!G78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2028",
-  "value": 9067.19714379619,
-  "source": "PL!H77"
+  "value": 9102.28155527131,
+  "source": "PL!H78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2029",
-  "value": 9362.46937517127,
-  "source": "PL!I77"
+  "value": 9411.01227281551,
+  "source": "PL!I78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2030",
-  "value": 9674.21991384469,
-  "source": "PL!J77"
+  "value": 9737.41327108402,
+  "source": "PL!J78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2031",
-  "value": 10003.5263807933,
-  "source": "PL!K77"
+  "value": 10082.6695404097,
+  "source": "PL!K78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 B FY2032",
-  "value": 10351.5463856703,
-  "source": "PL!L77"
+  "value": 10448.0555908729,
+  "source": "PL!L78"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2023",
   "value": 8496.42,
-  "source": "PL!C138"
+  "source": "PL!C140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2024",
   "value": 8458.185,
-  "source": "PL!D138"
+  "source": "PL!D140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2025",
   "value": 8048.722,
-  "source": "PL!E138"
+  "source": "PL!E140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2026",
   "value": 8400.0,
-  "source": "PL!F138"
+  "source": "PL!F140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2027",
-  "value": 8268.16233191689,
-  "source": "PL!G138"
+  "value": 8289.03358410882,
+  "source": "PL!G140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2028",
-  "value": 8230.48121969338,
-  "source": "PL!H138"
+  "value": 8267.27878066331,
+  "source": "PL!H140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2029",
-  "value": 8203.60940336738,
-  "source": "PL!I138"
+  "value": 8254.89172140037,
+  "source": "PL!I140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2030",
-  "value": 8186.38934381116,
-  "source": "PL!J138"
+  "value": 8250.91237642323,
+  "source": "PL!J140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2031",
-  "value": 8177.81123280642,
-  "source": "PL!K138"
+  "value": 8254.5041502746,
+  "source": "PL!K140"
  },
  {
   "page": "Panasonic",
   "fig": "圖7",
   "label": "營收 情境 C FY2032",
-  "value": 8176.99410916669,
-  "source": "PL!L138"
+  "value": 8264.93813771045,
+  "source": "PL!L140"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2023",
   "value": 360.962,
-  "source": "PL!C98"
+  "source": "PL!C99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2024",
   "value": 426.49,
-  "source": "PL!D98"
+  "source": "PL!D99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2025",
   "value": 236.407,
-  "source": "PL!E98"
+  "source": "PL!E99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2026",
   "value": 710.0,
-  "source": "PL!F98"
+  "source": "PL!F99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 801.029553929442,
-  "source": "PL!G98"
+  "value": 791.184065996352,
+  "source": "PL!G99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 852.235303751161,
-  "source": "PL!H98"
+  "value": 846.945863868228,
+  "source": "PL!H99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 897.32145752234,
-  "source": "PL!I98"
+  "value": 895.679713175204,
+  "source": "PL!I99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 918.082704180218,
-  "source": "PL!J98"
+  "value": 919.042886651896,
+  "source": "PL!J99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 940.535523216846,
-  "source": "PL!K98"
+  "value": 942.8968644888,
+  "source": "PL!K99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 964.839654516297,
-  "source": "PL!L98"
+  "value": 967.226707823954,
+  "source": "PL!L99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2023",
   "value": 443.994,
-  "source": "PL!C105"
+  "source": "PL!C106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2024",
   "value": 366.205,
-  "source": "PL!D105"
+  "source": "PL!D106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2025",
   "value": 189.54,
-  "source": "PL!E105"
+  "source": "PL!E106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2026",
   "value": 540.0,
-  "source": "PL!F105"
+  "source": "PL!F106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 606.888064422954,
-  "source": "PL!G105"
+  "value": 599.726184785084,
+  "source": "PL!G106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 644.819612467646,
-  "source": "PL!H105"
+  "value": 640.971927919073,
+  "source": "PL!H106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 675.918380395213,
-  "source": "PL!I105"
+  "value": 674.724130248318,
+  "source": "PL!I106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 681.932444723099,
-  "source": "PL!J105"
+  "value": 682.630907952071,
+  "source": "PL!J106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 688.828445178998,
-  "source": "PL!K105"
+  "value": 690.546149988409,
+  "source": "PL!K106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 696.712806970473,
-  "source": "PL!L105"
+  "value": 698.449215424255,
+  "source": "PL!L106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2023",
   "value": 190.15,
-  "source": "PL!C108"
+  "source": "PL!C109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2024",
   "value": 156.83,
-  "source": "PL!D108"
+  "source": "PL!D109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2025",
   "value": 81.17,
-  "source": "PL!E108"
+  "source": "PL!E109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2026",
   "value": 231.253369184937,
-  "source": "PL!F108"
+  "source": "PL!F109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 259.897980770247,
-  "source": "PL!G108"
+  "value": 256.830927444406,
+  "source": "PL!G109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 276.142051666053,
-  "source": "PL!H108"
+  "value": 274.494292378241,
+  "source": "PL!H109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 289.460005111887,
-  "source": "PL!I108"
+  "value": 288.948571093148,
+  "source": "PL!I109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 292.035509997662,
-  "source": "PL!J108"
+  "value": 292.334624766091,
+  "source": "PL!J109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 294.988701366787,
-  "source": "PL!K108"
+  "value": 295.724303263901,
+  "source": "PL!K109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 298.365155492994,
-  "source": "PL!L108"
+  "value": 299.108767169324,
+  "source": "PL!L109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2023",
   "value": 0.293577177211108,
-  "source": "PL!C83"
+  "source": "PL!C84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2024",
   "value": 0.310777785068546,
-  "source": "PL!D83"
+  "source": "PL!D84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2025",
   "value": 0.313946487405081,
-  "source": "PL!E83"
+  "source": "PL!E84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2026",
   "value": 0.32,
-  "source": "PL!F83"
+  "source": "PL!F84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2027",
   "value": 0.32,
-  "source": "PL!G83"
+  "source": "PL!G84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2028",
   "value": 0.32,
-  "source": "PL!H83"
+  "source": "PL!H84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2029",
   "value": 0.32,
-  "source": "PL!I83"
+  "source": "PL!I84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2030",
   "value": 0.32,
-  "source": "PL!J83"
+  "source": "PL!J84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2031",
   "value": 0.32,
-  "source": "PL!K83"
+  "source": "PL!K84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2032",
   "value": 0.32,
-  "source": "PL!L83"
+  "source": "PL!L84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2023",
   "value": 0.0424840109128315,
-  "source": "PL!C99"
+  "source": "PL!C100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2024",
   "value": 0.0504233473256969,
-  "source": "PL!D99"
+  "source": "PL!D100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2025",
   "value": 0.0293719922243556,
-  "source": "PL!E99"
+  "source": "PL!E100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2026",
   "value": 0.0845238095238095,
-  "source": "PL!F99"
+  "source": "PL!F100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.0911566216077976,
-  "source": "PL!G99"
+  "value": 0.0898040267983412,
+  "source": "PL!G100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.0939910415793997,
-  "source": "PL!H99"
+  "value": 0.0930476451124218,
+  "source": "PL!H100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.0958423917414336,
-  "source": "PL!I99"
+  "value": 0.0951735782730248,
+  "source": "PL!I100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.0948999208573249,
-  "source": "PL!J99"
+  "value": 0.0943826518466729,
+  "source": "PL!J100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.0940203971494161,
-  "source": "PL!K99"
+  "value": 0.0935165891046837,
+  "source": "PL!K100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.0932072966269007,
-  "source": "PL!L99"
+  "value": 0.0925748048918208,
+  "source": "PL!L100"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對公司預測（低）",
-  "value": 3922.31290563047,
+  "value": 3732.16540726847,
   "source": "Sens!D7"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對公司預測（低）",
-  "value": -0.0259877882960774,
+  "value": -0.02542199989973881,
   "source": "Sens!E7"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對公司預測（高）",
-  "value": 4131.61672379139,
+  "value": 3926.87349343424,
   "source": "Sens!D8"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對公司預測（高）",
-  "value": 0.02598778829607729,
+  "value": 0.02542199989974159,
   "source": "Sens!E8"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FY2026 毛利率（低）",
-  "value": 4026.96481471093,
+  "value": 3829.51945035135,
   "source": "Sens!D9"
  },
  {
@@ -752,7 +752,7 @@
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FY2026 毛利率（高）",
-  "value": 4026.96481471093,
+  "value": 3829.51945035135,
   "source": "Sens!D10"
  },
  {
@@ -766,91 +766,91 @@
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FY2026 Other 營收（低）",
-  "value": 4031.340963583,
+  "value": 3835.57956110149,
   "source": "Sens!D11"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Other 營收（低）",
-  "value": 0.001086711474628022,
+  "value": 0.001582472899983367,
   "source": "Sens!E11"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FY2026 Other 營收（高）",
-  "value": 4022.70382765129,
+  "value": 3823.6188161999,
   "source": "Sens!D12"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Other 營收（高）",
-  "value": -0.001058113804241478,
+  "value": -0.001540828876299027,
   "source": "Sens!E12"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Other 營收年增（低）",
-  "value": 4033.7494809006,
+  "value": 3838.69876401465,
   "source": "Sens!D13"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Other 營收年增（低）",
-  "value": 0.001684808907414403,
+  "value": 0.002396988390399146,
   "source": "Sens!E13"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Other 營收年增（高）",
-  "value": 4022.20334820233,
+  "value": 3823.13707249587,
   "source": "Sens!D14"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Other 營收年增（高）",
-  "value": -0.001182395855857998,
+  "value": -0.001666626306048413,
   "source": "Sens!E14"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：權益法損益（低）",
-  "value": 4014.51661665691,
+  "value": 3830.33891487715,
   "source": "Sens!D15"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法損益（低）",
-  "value": -0.003091211030338603,
+  "value": 0.0002139862550443183,
   "source": "Sens!E15"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：權益法損益（高）",
-  "value": 4064.30940887302,
+  "value": 3827.06105677394,
   "source": "Sens!D16"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法損益（高）",
-  "value": 0.009273633091023248,
+  "value": -0.0006419587651355085,
   "source": "Sens!E16"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：北美車用電池出貨 FY2026（低）",
-  "value": 4026.96481471093,
+  "value": 3829.51945035135,
   "source": "Sens!D17"
  },
  {
@@ -864,7 +864,7 @@
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：北美車用電池出貨 FY2026（高）",
-  "value": 4026.96481471093,
+  "value": 3829.51945035135,
   "source": "Sens!D18"
  },
  {
@@ -877,1814 +877,1968 @@
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池中 DC Power 以外營收（車用拆分）（低）",
-  "value": 3989.95348334904,
+  "label": "敏感度：產業與民生電池中 DC Power 以外營收（車用拆分）（高）",
+  "value": 3891.94402851501,
   "source": "Sens!D19"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池中 DC Power 以外營收（車用拆分）（低）",
-  "value": -0.009190875278245136,
+  "label": "敏感度相對基準：產業與民生電池中 DC Power 以外營收（車用拆分）（高）",
+  "value": 0.01630089074438112,
   "source": "Sens!E19"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池中 DC Power 以外營收（車用拆分）（高）",
-  "value": 4063.97614607283,
+  "label": "敏感度：產業與民生電池 FY2026 利益率（低）",
+  "value": 3781.79096549572,
   "source": "Sens!D20"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池中 DC Power 以外營收（車用拆分）（高）",
-  "value": 0.00919087527824769,
+  "label": "敏感度相對基準：產業與民生電池 FY2026 利益率（低）",
+  "value": -0.01246330916304683,
   "source": "Sens!E20"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池 FY2026 利益率（低）",
-  "value": 3945.77764555443,
+  "label": "敏感度：產業與民生電池 FY2026 利益率（高）",
+  "value": 3853.38369277917,
   "source": "Sens!D21"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池 FY2026 利益率（低）",
-  "value": -0.02016088366600943,
+  "label": "敏感度相對基準：產業與民生電池 FY2026 利益率（高）",
+  "value": 0.006231654581524637,
   "source": "Sens!E21"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池 FY2026 利益率（高）",
-  "value": 4108.15198386743,
+  "label": "敏感度：IRA 45X 實拿比例（低）",
+  "value": 3730.15197191123,
   "source": "Sens!D22"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池 FY2026 利益率（高）",
-  "value": 0.02016088366600943,
+  "label": "敏感度相對基準：IRA 45X 實拿比例（低）",
+  "value": -0.02594776700533619,
   "source": "Sens!E22"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：IRA 45X 實拿比例（低）",
-  "value": 3927.51816234484,
+  "label": "敏感度：IRA 45X 實拿比例（高）",
+  "value": 3854.36131996138,
   "source": "Sens!D23"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：IRA 45X 實拿比例（低）",
-  "value": -0.02469518780069813,
+  "label": "敏感度相對基準：IRA 45X 實拿比例（高）",
+  "value": 0.006486941751334019,
   "source": "Sens!E23"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：IRA 45X 實拿比例（高）",
-  "value": 4051.82647780246,
+  "label": "敏感度：Tesla 電池份額年變動（情境 B）（低）",
+  "value": 3810.63877522674,
   "source": "Sens!D24"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：IRA 45X 實拿比例（高）",
-  "value": 0.00617379695017628,
+  "label": "敏感度相對基準：Tesla 電池份額年變動（情境 B）（低）",
+  "value": -0.004930298793201726,
   "source": "Sens!E24"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Tesla 電池份額年變動（情境 B）（低）",
-  "value": 4003.52350240398,
+  "label": "敏感度：Tesla 電池份額年變動（情境 B）（高）",
+  "value": 3834.75343377244,
   "source": "Sens!D25"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Tesla 電池份額年變動（情境 B）（低）",
-  "value": -0.005821086944022169,
+  "label": "敏感度相對基準：Tesla 電池份額年變動（情境 B）（高）",
+  "value": 0.001366746791326534,
   "source": "Sens!E25"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Tesla 電池份額年變動（情境 B）（高）",
-  "value": 4033.75262202895,
+  "label": "敏感度：車用電池每 GWh 營收年降幅（低）",
+  "value": 3828.50745597693,
   "source": "Sens!D26"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Tesla 電池份額年變動（情境 B）（高）",
-  "value": 0.001685588931202853,
+  "label": "敏感度相對基準：車用電池每 GWh 營收年降幅（低）",
+  "value": -0.0002642614530465881,
   "source": "Sens!E26"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池每 GWh 營收年降幅（低）",
-  "value": 4028.91899304904,
+  "label": "敏感度：車用電池每 GWh 營收年降幅（高）",
+  "value": 3826.13046646107,
   "source": "Sens!D27"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池每 GWh 營收年降幅（低）",
-  "value": 0.0004852732586515529,
+  "label": "敏感度相對基準：車用電池每 GWh 營收年降幅（高）",
+  "value": -0.0008849632269054553,
   "source": "Sens!E27"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池每 GWh 營收年降幅（高）",
-  "value": 4019.87856008853,
+  "label": "敏感度：車用電池扣 IRA 利益率 FY2032（情境 B）（低）",
+  "value": 3797.26493822517,
   "source": "Sens!D28"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池每 GWh 營收年降幅（高）",
-  "value": -0.001759701151724302,
+  "label": "敏感度相對基準：車用電池扣 IRA 利益率 FY2032（情境 B）（低）",
+  "value": -0.008422600418760195,
   "source": "Sens!E28"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池扣 IRA 利益率 FY2032（情境 B）（低）",
-  "value": 3987.84572021261,
+  "label": "敏感度：車用電池扣 IRA 利益率 FY2032（情境 B）（高）",
+  "value": 3872.52546651959,
   "source": "Sens!D29"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池扣 IRA 利益率 FY2032（情境 B）（低）",
-  "value": -0.00971428763306148,
+  "label": "敏感度相對基準：車用電池扣 IRA 利益率 FY2032（情境 B）（高）",
+  "value": 0.01123013389168048,
   "source": "Sens!E29"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池扣 IRA 利益率 FY2032（情境 B）（高）",
-  "value": 4079.12360737536,
+  "label": "敏感度：車用電池銷售資本比（低）",
+  "value": 3822.65567327544,
   "source": "Sens!D30"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池扣 IRA 利益率 FY2032（情境 B）（高）",
-  "value": 0.01295238351074945,
+  "label": "敏感度相對基準：車用電池銷售資本比（低）",
+  "value": -0.001792333781012623,
   "source": "Sens!E30"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池銷售資本比（低）",
-  "value": 4018.71874448478,
+  "label": "敏感度：車用電池銷售資本比（高）",
+  "value": 3834.85794363262,
   "source": "Sens!D31"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池銷售資本比（低）",
-  "value": -0.00204771350274191,
+  "label": "敏感度相對基準：車用電池銷售資本比（高）",
+  "value": 0.001394037385233915,
   "source": "Sens!E31"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池銷售資本比（高）",
-  "value": 4033.37842488683,
+  "label": "敏感度：車用電池折現率加碼（低）",
+  "value": 3838.35083319946,
   "source": "Sens!D32"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池銷售資本比（高）",
-  "value": 0.001592666057689485,
+  "label": "敏感度相對基準：車用電池折現率加碼（低）",
+  "value": 0.002306133435958868,
   "source": "Sens!E32"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池折現率加碼（低）",
-  "value": 4037.66632379947,
+  "label": "敏感度：車用電池折現率加碼（高）",
+  "value": 3816.72363874678,
   "source": "Sens!D33"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池折現率加碼（低）",
-  "value": 0.002657462774307451,
+  "label": "敏感度相對基準：車用電池折現率加碼（高）",
+  "value": -0.003341362218018173,
   "source": "Sens!E33"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池折現率加碼（高）",
-  "value": 4011.55380972269,
+  "label": "敏感度：車用電池營收水準乘數（低）",
+  "value": 3715.93019001078,
   "source": "Sens!D34"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池折現率加碼（高）",
-  "value": -0.003826952977573073,
+  "label": "敏感度相對基準：車用電池營收水準乘數（低）",
+  "value": -0.02966149194780787,
   "source": "Sens!E34"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池營收水準乘數（低）",
-  "value": 3882.57800724417,
+  "label": "敏感度：車用電池營收水準乘數（高）",
+  "value": 3943.10871069193,
   "source": "Sens!D35"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池營收水準乘數（低）",
-  "value": -0.03585499603555009,
+  "label": "敏感度相對基準：車用電池營收水準乘數（高）",
+  "value": 0.02966149194781043,
   "source": "Sens!E35"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：車用電池營收水準乘數（高）",
-  "value": 4171.3516221777,
+  "label": "敏感度：Smart Life 營收年增 FY2027（情境 B）（低）",
+  "value": 3826.10695482875,
   "source": "Sens!D36"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：車用電池營收水準乘數（高）",
-  "value": 0.03585499603555253,
+  "label": "敏感度相對基準：Smart Life 營收年增 FY2027（情境 B）（低）",
+  "value": -0.0008911028046316716,
   "source": "Sens!E36"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Smart Life 營收年增 FY2027（情境 B）（低）",
-  "value": 4022.90843185377,
+  "label": "敏感度：Smart Life 營收年增 FY2027（情境 B）（高）",
+  "value": 3831.22569811265,
   "source": "Sens!D37"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Smart Life 營收年增 FY2027（情境 B）（低）",
-  "value": -0.001007305264337566,
+  "label": "敏感度相對基準：Smart Life 營收年增 FY2027（情境 B）（高）",
+  "value": 0.0004455514023160578,
   "source": "Sens!E37"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Smart Life 營收年增 FY2027（情境 B）（高）",
-  "value": 4028.99300613951,
+  "label": "敏感度：Smart Life 營收年增 FY2028–32（情境 B）（低）",
+  "value": 3824.86375237352,
   "source": "Sens!D38"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Smart Life 營收年增 FY2027（情境 B）（高）",
-  "value": 0.0005036526321686718,
+  "label": "敏感度相對基準：Smart Life 營收年增 FY2028–32（情境 B）（低）",
+  "value": -0.001215739478070188,
   "source": "Sens!E38"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Smart Life 營收年增 FY2028–32（情境 B）（低）",
-  "value": 4021.64787444148,
+  "label": "敏感度：Smart Life 營收年增 FY2028–32（情境 B）（高）",
+  "value": 3834.49001090447,
   "source": "Sens!D39"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Smart Life 營收年增 FY2028–32（情境 B）（低）",
-  "value": -0.001320334424087077,
+  "label": "敏感度相對基準：Smart Life 營收年增 FY2028–32（情境 B）（高）",
+  "value": 0.001297959343871335,
   "source": "Sens!E39"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Smart Life 營收年增 FY2028–32（情境 B）（高）",
-  "value": 4032.63303079231,
+  "label": "敏感度：HVAC 營收年增 FY2027（情境 B）（低）",
+  "value": 3824.87678781377,
   "source": "Sens!D40"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Smart Life 營收年增 FY2028–32（情境 B）（高）",
-  "value": 0.001407565335727057,
+  "label": "敏感度相對基準：HVAC 營收年增 FY2027（情境 B）（低）",
+  "value": -0.001212335541775023,
   "source": "Sens!E40"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：HVAC 營收年增 FY2027（情境 B）（低）",
-  "value": 4021.53338855118,
+  "label": "敏感度：HVAC 營收年增 FY2027（情境 B）（高）",
+  "value": 3833.00144725454,
   "source": "Sens!D41"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：HVAC 營收年增 FY2027（情境 B）（低）",
-  "value": -0.001348764245445722,
+  "label": "敏感度相對基準：HVAC 營收年增 FY2027（情境 B）（高）",
+  "value": 0.0009092516563327102,
   "source": "Sens!E41"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：HVAC 營收年增 FY2027（情境 B）（高）",
-  "value": 4031.03838433075,
+  "label": "敏感度：HVAC 營收年增 FY2028–32（情境 B）（低）",
+  "value": 3822.07570006269,
   "source": "Sens!D42"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：HVAC 營收年增 FY2027（情境 B）（高）",
-  "value": 0.001011573184086068,
+  "label": "敏感度相對基準：HVAC 營收年增 FY2028–32（情境 B）（低）",
+  "value": -0.001943781820451851,
   "source": "Sens!E42"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：HVAC 營收年增 FY2028–32（情境 B）（低）",
-  "value": 4018.66016902993,
+  "label": "敏感度：HVAC 營收年增 FY2028–32（情境 B）（高）",
+  "value": 3837.48029576424,
   "source": "Sens!D43"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：HVAC 營收年增 FY2028–32（情境 B）（低）",
-  "value": -0.002062259310203651,
+  "label": "敏感度相對基準：HVAC 營收年增 FY2028–32（情境 B）（高）",
+  "value": 0.00207881054427328,
   "source": "Sens!E43"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：HVAC 營收年增 FY2028–32（情境 B）（高）",
-  "value": 4035.83374407656,
+  "label": "敏感度：Electric Works 營收年增 FY2027（情境 B）（低）",
+  "value": 3820.32507069725,
   "source": "Sens!D44"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：HVAC 營收年增 FY2028–32（情境 B）（高）",
-  "value": 0.00220238561142394,
+  "label": "敏感度相對基準：Electric Works 營收年增 FY2027（情境 B）（低）",
+  "value": -0.002400922563079444,
   "source": "Sens!E44"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Electric Works 營收年增 FY2027（情境 B）（低）",
-  "value": 4017.45766200134,
+  "label": "敏感度：Electric Works 營收年增 FY2027（情境 B）（高）",
+  "value": 3835.64903678742,
   "source": "Sens!D45"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Electric Works 營收年增 FY2027（情境 B）（低）",
-  "value": -0.002360873051301504,
+  "label": "敏感度相對基準：Electric Works 營收年增 FY2027（情境 B）（高）",
+  "value": 0.001600615042053777,
   "source": "Sens!E45"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Electric Works 營收年增 FY2027（情境 B）（高）",
-  "value": 4033.30291651733,
+  "label": "敏感度：Electric Works 營收年增 FY2028–32（情境 B）（低）",
+  "value": 3813.01127903111,
   "source": "Sens!D46"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Electric Works 營收年增 FY2027（情境 B）（高）",
-  "value": 0.001573915367535816,
+  "label": "敏感度相對基準：Electric Works 營收年增 FY2028–32（情境 B）（低）",
+  "value": -0.004310768370356599,
   "source": "Sens!E46"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Electric Works 營收年增 FY2028–32（情境 B）（低）",
-  "value": 4009.6308961362,
+  "label": "敏感度：Electric Works 營收年增 FY2028–32（情境 B）（高）",
+  "value": 3840.02603513701,
   "source": "Sens!D47"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Electric Works 營收年增 FY2028–32（情境 B）（低）",
-  "value": -0.004304462386015229,
+  "label": "敏感度相對基準：Electric Works 營收年增 FY2028–32（情境 B）（高）",
+  "value": 0.002743577861889612,
   "source": "Sens!E47"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Electric Works 營收年增 FY2028–32（情境 B）（高）",
-  "value": 4037.99914442212,
+  "label": "敏感度：Connect 營收年增 FY2027（情境 B）（低）",
+  "value": 3813.49197754563,
   "source": "Sens!D48"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Electric Works 營收年增 FY2028–32（情境 B）（高）",
-  "value": 0.002740110782910365,
+  "label": "敏感度相對基準：Connect 營收年增 FY2027（情境 B）（低）",
+  "value": -0.004185243870284849,
   "source": "Sens!E48"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Connect 營收年增 FY2027（情境 B）（低）",
-  "value": 4010.22280820674,
+  "label": "敏感度：Connect 營收年增 FY2027（情境 B）（高）",
+  "value": 3839.13593403479,
   "source": "Sens!D49"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Connect 營收年增 FY2027（情境 B）（低）",
-  "value": -0.004157475238678487,
+  "label": "敏感度相對基準：Connect 營收年增 FY2027（情境 B）（高）",
+  "value": 0.002511146322172975,
   "source": "Sens!E49"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Connect 營收年增 FY2027（情境 B）（高）",
-  "value": 4037.01001861345,
+  "label": "敏感度：Connect 營收年增 FY2028–32（情境 B）（低）",
+  "value": 3807.4655794057,
   "source": "Sens!D50"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Connect 營收年增 FY2027（情境 B）（高）",
-  "value": 0.002494485143208491,
+  "label": "敏感度相對基準：Connect 營收年增 FY2028–32（情境 B）（低）",
+  "value": -0.005758913417616029,
   "source": "Sens!E50"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Connect 營收年增 FY2028–32（情境 B）（低）",
-  "value": 4003.63645764282,
+  "label": "敏感度：Connect 營收年增 FY2028–32（情境 B）（高）",
+  "value": 3845.36257661813,
   "source": "Sens!D51"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Connect 營收年增 FY2028–32（情境 B）（低）",
-  "value": -0.005793037223193243,
+  "label": "敏感度相對基準：Connect 營收年增 FY2028–32（情境 B）（高）",
+  "value": 0.004137105574780753,
   "source": "Sens!E51"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Connect 營收年增 FY2028–32（情境 B）（高）",
-  "value": 4043.72474784702,
+  "label": "敏感度：Industry 營收年增 FY2027（情境 B）（低）",
+  "value": 3777.5850748809,
   "source": "Sens!D52"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Connect 營收年增 FY2028–32（情境 B）（高）",
-  "value": 0.004161926887184197,
+  "label": "敏感度相對基準：Industry 營收年增 FY2027（情境 B）（低）",
+  "value": -0.01356159072796592,
   "source": "Sens!E52"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Industry 營收年增 FY2027（情境 B）（低）",
-  "value": 3972.76242872579,
+  "label": "敏感度：Industry 營收年增 FY2027（情境 B）（高）",
+  "value": 3862.56859837801,
   "source": "Sens!D53"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Industry 營收年增 FY2027（情境 B）（低）",
-  "value": -0.01345986083293627,
+  "label": "敏感度相對基準：Industry 營收年增 FY2027（情境 B）（高）",
+  "value": 0.008630103190526484,
   "source": "Sens!E53"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Industry 營收年增 FY2027（情境 B）（高）",
-  "value": 4061.45724215602,
+  "label": "敏感度：Industry 營收年增 FY2028–32（情境 B）（低）",
+  "value": 3771.42191919303,
   "source": "Sens!D54"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Industry 營收年增 FY2027（情境 B）（高）",
-  "value": 0.008565365984596118,
+  "label": "敏感度相對基準：Industry 營收年增 FY2028–32（情境 B）（低）",
+  "value": -0.01517097168758064,
   "source": "Sens!E54"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Industry 營收年增 FY2028–32（情境 B）（低）",
-  "value": 3966.33754142747,
+  "label": "敏感度：Industry 營收年增 FY2028–32（情境 B）（高）",
+  "value": 3882.89196434565,
   "source": "Sens!D55"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Industry 營收年增 FY2028–32（情境 B）（低）",
-  "value": -0.01505532729314696,
+  "label": "敏感度相對基準：Industry 營收年增 FY2028–32（情境 B）（高）",
+  "value": 0.01393713093411852,
   "source": "Sens!E55"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Industry 營收年增 FY2028–32（情境 B）（高）",
-  "value": 4082.63676212107,
+  "label": "敏感度：產業與民生電池營收年增 FY2027（情境 B）（低）",
+  "value": 3780.32312666866,
   "source": "Sens!D56"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Industry 營收年增 FY2028–32（情境 B）（高）",
-  "value": 0.0138247911197944,
+  "label": "敏感度相對基準：產業與民生電池營收年增 FY2027（情境 B）（低）",
+  "value": -0.01284660499065393,
   "source": "Sens!E56"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池營收年增 FY2027（情境 B）（低）",
-  "value": 3989.40592729547,
+  "label": "敏感度：產業與民生電池營收年增 FY2027（情境 B）（高）",
+  "value": 3871.68772779366,
   "source": "Sens!D57"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池營收年增 FY2027（情境 B）（低）",
-  "value": -0.009326847674023253,
+  "label": "敏感度相對基準：產業與民生電池營收年增 FY2027（情境 B）（高）",
+  "value": 0.01101137570627597,
   "source": "Sens!E57"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池營收年增 FY2027（情境 B）（高）",
-  "value": 4059.15814678133,
+  "label": "敏感度：產業與民生電池營收年增 FY2028–32（情境 B）（低）",
+  "value": 3782.8087788475,
   "source": "Sens!D58"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池營收年增 FY2027（情境 B）（高）",
-  "value": 0.007994440863449803,
+  "label": "敏感度相對基準：產業與民生電池營收年增 FY2028–32（情境 B）（低）",
+  "value": -0.01219752820411035,
   "source": "Sens!E58"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池營收年增 FY2028–32（情境 B）（低）",
-  "value": 3987.56585835929,
+  "label": "敏感度：產業與民生電池營收年增 FY2028–32（情境 B）（高）",
+  "value": 3865.26405110558,
   "source": "Sens!D59"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池營收年增 FY2028–32（情境 B）（低）",
-  "value": -0.009783784603161094,
+  "label": "敏感度相對基準：產業與民生電池營收年增 FY2028–32（情境 B）（高）",
+  "value": 0.00933396506210471,
   "source": "Sens!E59"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池營收年增 FY2028–32（情境 B）（高）",
-  "value": 4057.29687749294,
+  "label": "敏感度：消去比率（低）",
+  "value": 3820.47134480893,
   "source": "Sens!D60"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池營收年增 FY2028–32（情境 B）（高）",
-  "value": 0.007532239335989122,
+  "label": "敏感度相對基準：消去比率（低）",
+  "value": -0.002362726096505341,
   "source": "Sens!E60"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：消去比率（低）",
-  "value": 4020.44118345218,
+  "label": "敏感度：消去比率（高）",
+  "value": 3838.56755589378,
   "source": "Sens!D61"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：消去比率（低）",
-  "value": -0.001619987151344926,
+  "label": "敏感度相對基準：消去比率（高）",
+  "value": 0.002362726096508005,
   "source": "Sens!E61"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：消去比率（高）",
-  "value": 4033.48844596969,
+  "label": "敏感度：Smart Life FY2032 利益率（情境 B）（低）",
+  "value": 3780.75072380011,
   "source": "Sens!D62"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：消去比率（高）",
-  "value": 0.001619987151347368,
+  "label": "敏感度相對基準：Smart Life FY2032 利益率（情境 B）（低）",
+  "value": -0.01273494682126908,
   "source": "Sens!E62"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Smart Life FY2032 利益率（情境 B）（低）",
-  "value": 3977.63769422298,
+  "label": "敏感度：Smart Life FY2032 利益率（情境 B）（高）",
+  "value": 3862.03193471885,
   "source": "Sens!D63"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Smart Life FY2032 利益率（情境 B）（低）",
-  "value": -0.01224920573126265,
+  "label": "敏感度相對基準：Smart Life FY2032 利益率（情境 B）（高）",
+  "value": 0.008489964547514495,
   "source": "Sens!E63"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Smart Life FY2032 利益率（情境 B）（高）",
-  "value": 4059.8495617029,
+  "label": "敏感度：HVAC FY2032 利益率（情境 B）（低）",
+  "value": 3763.50584174408,
   "source": "Sens!D64"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Smart Life FY2032 利益率（情境 B）（高）",
-  "value": 0.008166137154175912,
+  "label": "敏感度相對基準：HVAC FY2032 利益率（情境 B）（低）",
+  "value": -0.01723809200165138,
   "source": "Sens!E64"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：HVAC FY2032 利益率（情境 B）（低）",
-  "value": 3960.14352029251,
+  "label": "敏感度：HVAC FY2032 利益率（情境 B）（高）",
+  "value": 3873.5285227562,
   "source": "Sens!D65"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：HVAC FY2032 利益率（情境 B）（低）",
-  "value": -0.01659346368617742,
+  "label": "敏感度相對基準：HVAC FY2032 利益率（情境 B）（高）",
+  "value": 0.01149206133443514,
   "source": "Sens!E65"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：HVAC FY2032 利益率（情境 B）（高）",
-  "value": 4071.51234432322,
+  "label": "敏感度：Electric Works FY2032 利益率（情境 B）（低）",
+  "value": 3768.80759836513,
   "source": "Sens!D66"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：HVAC FY2032 利益率（情境 B）（高）",
-  "value": 0.01106230912412065,
+  "label": "敏感度相對基準：Electric Works FY2032 利益率（情境 B）（低）",
+  "value": -0.01585364763734243,
   "source": "Sens!E66"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Electric Works FY2032 利益率（情境 B）（低）",
-  "value": 3966.26323823262,
+  "label": "敏感度：Electric Works FY2032 利益率（情境 B）（高）",
+  "value": 3869.99401834217,
   "source": "Sens!D67"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Electric Works FY2032 利益率（情境 B）（低）",
-  "value": -0.01507377870711979,
+  "label": "敏感度相對基準：Electric Works FY2032 利益率（情境 B）（高）",
+  "value": 0.01056909842489673,
   "source": "Sens!E67"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Electric Works FY2032 利益率（情境 B）（高）",
-  "value": 4067.43253236314,
+  "label": "敏感度：Connect FY2032 利益率（情境 B）（低）",
+  "value": 3750.20536120199,
   "source": "Sens!D68"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Electric Works FY2032 利益率（情境 B）（高）",
-  "value": 0.01004918580474734,
+  "label": "敏感度相對基準：Connect FY2032 利益率（情境 B）（低）",
+  "value": -0.02071123810118869,
   "source": "Sens!E68"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Connect FY2032 利益率（情境 B）（低）",
-  "value": 3947.62351716655,
+  "label": "敏感度：Connect FY2032 利益率（情境 B）（高）",
+  "value": 3882.39550978426,
   "source": "Sens!D69"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Connect FY2032 利益率（情境 B）（低）",
-  "value": -0.01970250578165922,
+  "label": "敏感度相對基準：Connect FY2032 利益率（情境 B）（高）",
+  "value": 0.01380749206746001,
   "source": "Sens!E69"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Connect FY2032 利益率（情境 B）（高）",
-  "value": 4079.85901307386,
+  "label": "敏感度：Industry FY2032 利益率（情境 B）（低）",
+  "value": 3705.27970663683,
   "source": "Sens!D70"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Connect FY2032 利益率（情境 B）（高）",
-  "value": 0.01313500385444177,
+  "label": "敏感度相對基準：Industry FY2032 利益率（情境 B）（低）",
+  "value": -0.03244264595734625,
   "source": "Sens!E70"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Industry FY2032 利益率（情境 B）（低）",
-  "value": 3901.50838258301,
+  "label": "敏感度：Industry FY2032 利益率（情境 B）（高）",
+  "value": 3904.06329658006,
   "source": "Sens!D71"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Industry FY2032 利益率（情境 B）（低）",
-  "value": -0.03115409195273178,
+  "label": "敏感度相對基準：Industry FY2032 利益率（情境 B）（高）",
+  "value": 0.01946558757440719,
   "source": "Sens!E71"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Industry FY2032 利益率（情境 B）（高）",
-  "value": 4102.23867398768,
+  "label": "敏感度：產業與民生電池 FY2032 利益率（情境 B）（低）",
+  "value": 3731.08302018535,
   "source": "Sens!D72"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Industry FY2032 利益率（情境 B）（高）",
-  "value": 0.01869245517163853,
+  "label": "敏感度相對基準：產業與民生電池 FY2032 利益率（情境 B）（低）",
+  "value": -0.02570464295643371,
   "source": "Sens!E72"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池 FY2032 利益率（情境 B）（低）",
-  "value": 3942.46989214604,
+  "label": "敏感度：產業與民生電池 FY2032 利益率（情境 B）（高）",
+  "value": 3888.58130845095,
   "source": "Sens!D73"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池 FY2032 利益率（情境 B）（低）",
-  "value": -0.02098228478585695,
+  "label": "敏感度相對基準：產業與民生電池 FY2032 利益率（情境 B）（高）",
+  "value": 0.01542278577386025,
   "source": "Sens!E73"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：產業與民生電池 FY2032 利益率（情境 B）（高）",
-  "value": 4077.66176824987,
+  "label": "敏感度：其他與消去調整後營業利益（低）",
+  "value": 3741.70108343507,
   "source": "Sens!D74"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：產業與民生電池 FY2032 利益率（情境 B）（高）",
-  "value": 0.01258937087151546,
+  "label": "敏感度相對基準：其他與消去調整後營業利益（低）",
+  "value": -0.02293195479349841,
   "source": "Sens!E74"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：其他與消去調整後營業利益（低）",
-  "value": 3938.23470488293,
+  "label": "敏感度：其他與消去調整後營業利益（高）",
+  "value": 3917.33781726764,
   "source": "Sens!D75"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他與消去調整後營業利益（低）",
-  "value": -0.02203399183023891,
+  "label": "敏感度相對基準：其他與消去調整後營業利益（高）",
+  "value": 0.02293195479350096,
   "source": "Sens!E75"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：其他與消去調整後營業利益（高）",
-  "value": 4115.69492453893,
+  "label": "敏感度：其他收益費用淨額（低）",
+  "value": 3697.79189997693,
   "source": "Sens!D76"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他與消去調整後營業利益（高）",
-  "value": 0.0220339918302388,
+  "label": "敏感度相對基準：其他收益費用淨額（低）",
+  "value": -0.03439793219024756,
   "source": "Sens!E76"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：其他收益費用淨額（低）",
-  "value": 3805.13954014093,
+  "label": "敏感度：其他收益費用淨額（高）",
+  "value": 4049.06536764206,
   "source": "Sens!D77"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他收益費用淨額（低）",
-  "value": -0.05508497957559721,
+  "label": "敏感度相對基準：其他收益費用淨額（高）",
+  "value": 0.05732988698374863,
   "source": "Sens!E77"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：其他收益費用淨額（高）",
-  "value": 4160.05997945293,
+  "label": "敏感度：各分部利益率額外調整（低）",
+  "value": 3382.25596290028,
   "source": "Sens!D78"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他收益費用淨額（高）",
-  "value": 0.0330509877453582,
+  "label": "敏感度相對基準：各分部利益率額外調整（低）",
+  "value": -0.1167936325300645,
   "source": "Sens!E78"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：各分部利益率額外調整（低）",
-  "value": 3589.47611617667,
+  "label": "敏感度：各分部利益率額外調整（高）",
+  "value": 4276.78293780243,
   "source": "Sens!D79"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：各分部利益率額外調整（低）",
-  "value": -0.1086398115364871,
+  "label": "敏感度相對基準：各分部利益率額外調整（高）",
+  "value": 0.1167936325300671,
   "source": "Sens!E79"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：各分部利益率額外調整（高）",
-  "value": 4464.4535132452,
-  "source": "Sens!D80"
- },
- {
-  "page": "Panasonic",
-  "fig": "圖3",
-  "label": "敏感度相對基準：各分部利益率額外調整（高）",
-  "value": 0.1086398115364895,
-  "source": "Sens!E80"
- },
- {
-  "page": "Panasonic",
-  "fig": "圖1",
   "label": "敏感度：毛利率（FY2027 起）（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D81"
+  "value": 3829.51945035135,
+  "source": "Sens!D80"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：毛利率（FY2027 起）（低）",
   "value": 0.0,
-  "source": "Sens!E81"
+  "source": "Sens!E80"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：毛利率（FY2027 起）（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D82"
+  "value": 3829.51945035135,
+  "source": "Sens!D81"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：毛利率（FY2027 起）（高）",
   "value": 0.0,
-  "source": "Sens!E82"
+  "source": "Sens!E81"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：業外淨額（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D83"
+  "value": 3829.51945035135,
+  "source": "Sens!D82"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：業外淨額（低）",
   "value": 0.0,
-  "source": "Sens!E83"
+  "source": "Sens!E82"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：業外淨額（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D84"
+  "value": 3829.51945035135,
+  "source": "Sens!D83"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：業外淨額（高）",
   "value": 0.0,
-  "source": "Sens!E84"
+  "source": "Sens!E83"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 4151.16092453843,
-  "source": "Sens!D85"
+  "value": 3956.12122131547,
+  "source": "Sens!D84"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.0308411211773687,
-  "source": "Sens!E85"
+  "value": 0.03305944064404853,
+  "source": "Sens!E84"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 3875.6708432786,
-  "source": "Sens!D86"
+  "value": 3675.32123849645,
+  "source": "Sens!D85"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.03757022432369839,
-  "source": "Sens!E86"
+  "value": -0.04026568185748547,
+  "source": "Sens!E85"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：非支配股東損益（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D87"
+  "value": 3829.51945035135,
+  "source": "Sens!D86"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：非支配股東損益（低）",
   "value": 0.0,
-  "source": "Sens!E87"
+  "source": "Sens!E86"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：非支配股東損益（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D88"
+  "value": 3829.51945035135,
+  "source": "Sens!D87"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：非支配股東損益（高）",
   "value": 0.0,
-  "source": "Sens!E88"
+  "source": "Sens!E87"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 3967.29025239337,
-  "source": "Sens!D89"
+  "value": 3769.6102230284,
+  "source": "Sens!D88"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.014818744405107,
-  "source": "Sens!E89"
+  "value": -0.01564405876498509,
+  "source": "Sens!E88"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 4086.63937702849,
-  "source": "Sens!D90"
+  "value": 3889.4286776743,
+  "source": "Sens!D89"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.01481874440510689,
-  "source": "Sens!E90"
+  "value": 0.01564405876498509,
+  "source": "Sens!E89"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（低）",
-  "value": 4146.31393934605,
-  "source": "Sens!D91"
+  "value": 3949.33790499726,
+  "source": "Sens!D90"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
-  "value": 0.02963748881021377,
-  "source": "Sens!E91"
+  "value": 0.03128811752997285,
+  "source": "Sens!E90"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（高）",
-  "value": 3847.94112775825,
-  "source": "Sens!D92"
+  "value": 3649.79176838249,
+  "source": "Sens!D91"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
-  "value": -0.04445623321532077,
-  "source": "Sens!E92"
+  "value": -0.04693217629495794,
+  "source": "Sens!E91"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 4076.34659642411,
-  "source": "Sens!D93"
+  "value": 3880.90280791649,
+  "source": "Sens!D92"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.01226277953380239,
-  "source": "Sens!E93"
+  "value": 0.01341770376970564,
+  "source": "Sens!E92"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 3977.58303299776,
-  "source": "Sens!D94"
+  "value": 3778.13609278621,
+  "source": "Sens!D93"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.01226277953380006,
-  "source": "Sens!E94"
+  "value": -0.01341770376970541,
+  "source": "Sens!E93"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：配息率（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D95"
+  "value": 3829.51945035135,
+  "source": "Sens!D94"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：配息率（低）",
   "value": 0.0,
-  "source": "Sens!E95"
+  "source": "Sens!E94"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：配息率（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D96"
+  "value": 3829.51945035135,
+  "source": "Sens!D95"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：配息率（高）",
   "value": 0.0,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：淨現金中的三個月以上定存（低＝不計）（低）",
+  "value": 3790.52054708511,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：淨現金中的三個月以上定存（低＝不計）（低）",
+  "value": -0.01018375902560353,
   "source": "Sens!E96"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：三個月以上定存（低＝不計）（低）",
-  "value": 3987.98889924495,
+  "label": "敏感度：權益法投資帳面（低）",
+  "value": 3649.84746058567,
   "source": "Sens!D97"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：三個月以上定存（低＝不計）（低）",
-  "value": -0.00967873255897267,
+  "label": "敏感度相對基準：權益法投資帳面（低）",
+  "value": -0.04691763342504907,
   "source": "Sens!E97"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：權益法投資帳面（低）",
-  "value": 3847.39873212383,
+  "label": "敏感度：權益法投資帳面（高）",
+  "value": 3921.66909988219,
   "source": "Sens!D98"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：權益法投資帳面（低）",
-  "value": -0.04459092414493571,
+  "label": "敏感度相對基準：權益法投資帳面（高）",
+  "value": 0.02406297989226447,
   "source": "Sens!E98"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：權益法投資帳面（高）",
-  "value": 4119.06014687488,
+  "label": "敏感度：淨現金推算用的 Stub 期比例（低）",
+  "value": 3813.75984956896,
   "source": "Sens!D99"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：權益法投資帳面（高）",
-  "value": 0.02286966397807011,
+  "label": "敏感度相對基準：淨現金推算用的 Stub 期比例（低）",
+  "value": -0.00411529461769522,
   "source": "Sens!E99"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Stub 比例（整家 DCF）（低）",
-  "value": 3999.94188098058,
+  "label": "敏感度：淨現金推算用的 Stub 期比例（高）",
+  "value": 3845.27905113375,
   "source": "Sens!D100"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Stub 比例（整家 DCF）（低）",
-  "value": -0.006710496608173022,
+  "label": "敏感度相對基準：淨現金推算用的 Stub 期比例（高）",
+  "value": 0.004115294617697884,
   "source": "Sens!E100"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Stub 比例（整家 DCF）（高）",
-  "value": 4053.98774844128,
+  "label": "敏感度：股權風險溢酬（低）",
+  "value": 4087.55421429927,
   "source": "Sens!D101"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Stub 比例（整家 DCF）（高）",
-  "value": 0.006710496608173022,
+  "label": "敏感度相對基準：股權風險溢酬（低）",
+  "value": 0.06738045524856795,
   "source": "Sens!E101"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬（低）",
-  "value": 4296.78799118097,
+  "label": "敏感度：股權風險溢酬（高）",
+  "value": 3621.6403488922,
   "source": "Sens!D102"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.06700410579311411,
+  "label": "敏感度相對基準：股權風險溢酬（高）",
+  "value": -0.05428333872023483,
   "source": "Sens!E102"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬（高）",
-  "value": 3808.79609493921,
+  "label": "敏感度：β（低）",
+  "value": 4369.64926931352,
   "source": "Sens!D103"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.05417696200739741,
+  "label": "敏感度相對基準：β（低）",
+  "value": 0.1410437591360487,
   "source": "Sens!E103"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：β（低）",
-  "value": 4603.42878004356,
+  "label": "敏感度：β（高）",
+  "value": 3306.14980016208,
   "source": "Sens!D104"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：β（低）",
-  "value": 0.1431509814108001,
+  "label": "敏感度相對基準：β（高）",
+  "value": -0.1366671868297344,
   "source": "Sens!E104"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：β（高）",
-  "value": 3454.02975119465,
+  "label": "敏感度：永續成長率上限（低）",
+  "value": 3817.79889716985,
   "source": "Sens!D105"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：β（高）",
-  "value": -0.1422746633949439,
+  "label": "敏感度相對基準：永續成長率上限（低）",
+  "value": -0.003060580663828305,
   "source": "Sens!E105"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：永續成長率上限（低）",
-  "value": 4014.88959280659,
-  "source": "Sens!D106"
- },
- {
-  "page": "Panasonic",
-  "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.002998591360974467,
-  "source": "Sens!E106"
- },
- {
-  "page": "Panasonic",
-  "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D107"
+  "value": 3829.51945035135,
+  "source": "Sens!D106"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
   "value": 0.0,
-  "source": "Sens!E107"
+  "source": "Sens!E106"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 4424.05652627684,
-  "source": "Sens!D108"
+  "value": 4206.01490003971,
+  "source": "Sens!D107"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.09860818999840548,
-  "source": "Sens!E108"
+  "value": 0.09831401944017215,
+  "source": "Sens!E107"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（低）",
-  "value": 4432.94222165118,
-  "source": "Sens!D109"
+  "value": 4208.07843638248,
+  "source": "Sens!D108"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（低）",
-  "value": 0.1008147390454397,
-  "source": "Sens!E109"
+  "value": 0.09885286938453808,
+  "source": "Sens!E108"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（高）",
-  "value": 3483.22696997674,
-  "source": "Sens!D110"
+  "value": 3323.9989475301,
+  "source": "Sens!D109"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（高）",
-  "value": -0.1350242353118801,
-  "source": "Sens!E110"
+  "value": -0.1320062502293518,
+  "source": "Sens!E109"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：控股折價（低）",
-  "value": 4245.63544488058,
-  "source": "Sens!D111"
+  "value": 4061.2195013477,
+  "source": "Sens!D110"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：控股折價（低）",
-  "value": 0.05430159940082468,
-  "source": "Sens!E111"
+  "value": 0.06050368825652308,
+  "source": "Sens!E110"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：控股折價（高）",
-  "value": 3589.62355437163,
-  "source": "Sens!D112"
+  "value": 3366.11934835866,
+  "source": "Sens!D111"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：控股折價（高）",
-  "value": -0.1086031988016499,
-  "source": "Sens!E112"
+  "value": -0.1210073765130437,
+  "source": "Sens!E111"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FA 同業 EV/NOPAT 中位數（低）",
-  "value": 3949.59301677723,
-  "source": "Sens!D113"
+  "value": 3784.93803813644,
+  "source": "Sens!D112"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：FA 同業 EV/NOPAT 中位數（低）",
-  "value": -0.01921342785292113,
-  "source": "Sens!E113"
+  "value": -0.01164151606824182,
+  "source": "Sens!E112"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：FA 同業 EV/NOPAT 中位數（高）",
-  "value": 4096.72954263299,
-  "source": "Sens!D114"
+  "value": 3935.77190887187,
+  "source": "Sens!D113"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：FA 同業 EV/NOPAT 中位數（高）",
-  "value": 0.01732439470720037,
-  "source": "Sens!E114"
+  "value": 0.02774563751354542,
+  "source": "Sens!E113"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：電池同業 EV/NOPAT 中位數（低）",
-  "value": 3921.00568254739,
-  "source": "Sens!D115"
+  "value": 3665.01650581675,
+  "source": "Sens!D114"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：電池同業 EV/NOPAT 中位數（低）",
-  "value": -0.02631240575444327,
-  "source": "Sens!E115"
+  "value": -0.04295655020619027,
+  "source": "Sens!E114"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：電池同業 EV/NOPAT 中位數（高）",
-  "value": 4103.31786896758,
-  "source": "Sens!D116"
+  "value": 3983.84411503546,
+  "source": "Sens!D115"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：電池同業 EV/NOPAT 中位數（高）",
-  "value": 0.01896044732691071,
-  "source": "Sens!E116"
+  "value": 0.04029870240506317,
+  "source": "Sens!E115"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Smart Life 永續成長率（情境 B）（低）",
-  "value": 4027.44192394156,
-  "source": "Sens!D117"
+  "value": 3830.01946890363,
+  "source": "Sens!D116"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Smart Life 永續成長率（情境 B）（低）",
-  "value": 0.0001184786191543719,
-  "source": "Sens!E117"
+  "value": 0.0001305695293527531,
+  "source": "Sens!E116"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Smart Life 永續成長率（情境 B）（高）",
-  "value": 4026.42952472927,
-  "source": "Sens!D118"
+  "value": 3828.95904903393,
+  "source": "Sens!D117"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Smart Life 永續成長率（情境 B）（高）",
-  "value": -0.0001329264114016127,
-  "source": "Sens!E118"
+  "value": -0.0001463372427494836,
+  "source": "Sens!E117"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Smart Life RONIC（低）",
-  "value": 4024.26568661933,
-  "source": "Sens!D119"
+  "value": 3826.84583899354,
+  "source": "Sens!D118"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Smart Life RONIC（低）",
-  "value": -0.0006702636391904271,
-  "source": "Sens!E119"
+  "value": -0.0006981584484613279,
+  "source": "Sens!E118"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Smart Life RONIC（高）",
-  "value": 4029.66394280253,
-  "source": "Sens!D120"
+  "value": 3832.19306170917,
+  "source": "Sens!D119"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Smart Life RONIC（高）",
-  "value": 0.0006702636391904271,
-  "source": "Sens!E120"
+  "value": 0.0006981584484639924,
+  "source": "Sens!E119"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：HVAC 永續成長率（情境 B）（低）",
-  "value": 4024.90298365498,
-  "source": "Sens!D121"
+  "value": 3827.59634077271,
+  "source": "Sens!D120"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：HVAC 永續成長率（情境 B）（低）",
-  "value": -0.0005120062257356617,
-  "source": "Sens!E121"
+  "value": -0.000502180391971474,
+  "source": "Sens!E120"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：HVAC 永續成長率（情境 B）（高）",
-  "value": 4028.26700165406,
-  "source": "Sens!D122"
+  "value": 3830.73050836793,
+  "source": "Sens!D121"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：HVAC 永續成長率（情境 B）（高）",
-  "value": 0.0003233668539572854,
-  "source": "Sens!E122"
+  "value": 0.0003162428164371622,
+  "source": "Sens!E121"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：HVAC RONIC（低）",
-  "value": 4018.8599984221,
-  "source": "Sens!D123"
+  "value": 3821.52076860303,
+  "source": "Sens!D122"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：HVAC RONIC（低）",
-  "value": -0.002012636479768126,
-  "source": "Sens!E123"
+  "value": -0.002088690722692688,
+  "source": "Sens!E122"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：HVAC RONIC（高）",
-  "value": 4037.77123642937,
-  "source": "Sens!D124"
+  "value": 3840.18435934911,
+  "source": "Sens!D123"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：HVAC RONIC（高）",
-  "value": 0.002683515306357576,
-  "source": "Sens!E124"
+  "value": 0.002784920963590176,
+  "source": "Sens!E123"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Electric Works 永續成長率（情境 B）（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D125"
+  "value": 3829.51945035135,
+  "source": "Sens!D124"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Electric Works 永續成長率（情境 B）（低）",
   "value": 0.0,
-  "source": "Sens!E125"
+  "source": "Sens!E124"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Electric Works 永續成長率（情境 B）（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D126"
+  "value": 3829.51945035135,
+  "source": "Sens!D125"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Electric Works 永續成長率（情境 B）（高）",
   "value": 0.0,
-  "source": "Sens!E126"
+  "source": "Sens!E125"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Electric Works RONIC（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D127"
+  "value": 3829.51945035135,
+  "source": "Sens!D126"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Electric Works RONIC（低）",
   "value": 0.0,
-  "source": "Sens!E127"
+  "source": "Sens!E126"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Electric Works RONIC（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D128"
+  "value": 3829.51945035135,
+  "source": "Sens!D127"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Electric Works RONIC（高）",
   "value": 0.0,
-  "source": "Sens!E128"
+  "source": "Sens!E127"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Connect 永續成長率（情境 B）（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D129"
+  "value": 3829.51945035135,
+  "source": "Sens!D128"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Connect 永續成長率（情境 B）（低）",
   "value": 0.0,
-  "source": "Sens!E129"
+  "source": "Sens!E128"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Connect 永續成長率（情境 B）（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D130"
+  "value": 3829.51945035135,
+  "source": "Sens!D129"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Connect 永續成長率（情境 B）（高）",
   "value": 0.0,
-  "source": "Sens!E130"
+  "source": "Sens!E129"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Connect RONIC（低）",
-  "value": 4026.96481471093,
-  "source": "Sens!D131"
+  "value": 3829.51945035135,
+  "source": "Sens!D130"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Connect RONIC（低）",
   "value": 0.0,
-  "source": "Sens!E131"
+  "source": "Sens!E130"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Connect RONIC（高）",
-  "value": 4026.96481471093,
-  "source": "Sens!D132"
+  "value": 3829.51945035135,
+  "source": "Sens!D131"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Connect RONIC（高）",
   "value": 0.0,
-  "source": "Sens!E132"
+  "source": "Sens!E131"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Smart Life 折現率加碼（低）",
-  "value": 4059.4804239138,
-  "source": "Sens!D133"
+  "value": 3861.34881964145,
+  "source": "Sens!D132"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Smart Life 折現率加碼（低）",
-  "value": 0.008074470649479526,
-  "source": "Sens!E133"
+  "value": 0.008311583137978307,
+  "source": "Sens!E132"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：Smart Life 折現率加碼（高）",
-  "value": 4015.77285074842,
-  "source": "Sens!D134"
+  "value": 3818.52242383858,
+  "source": "Sens!D133"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：Smart Life 折現率加碼（高）",
-  "value": -0.002779255463475794,
-  "source": "Sens!E134"
+  "value": -0.002871646600922984,
+  "source": "Sens!E133"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：HVAC 折現率加碼（低）",
-  "value": 4052.03599128204,
-  "source": "Sens!D135"
+  "value": 3853.88726455119,
+  "source": "Sens!D134"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：HVAC 折現率加碼（低）",
-  "value": 0.006225824591146623,
-  "source": "Sens!E135"
+  "value": 0.00636315196090842,
+  "source": "Sens!E134"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：HVAC 折現率加碼（高）",
-  "value": 4008.89769581711,
-  "source": "Sens!D136"
+  "value": 3811.88234797256,
+  "source": "Sens!D135"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：HVAC 折現率加碼（高）",
-  "value": -0.004486535076695719,
-  "source": "Sens!E136"
+  "value": -0.004605565426014868,
+  "source": "Sens!E135"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：淨現金推到目標時點（低）",
-  "value": 3940.24379634008,
-  "source": "Sens!D137"
+  "value": 3785.47263510439,
+  "source": "Sens!D136"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：淨現金推到目標時點（低）",
-  "value": -0.0215350822172693,
-  "source": "Sens!E137"
+  "value": -0.01150191709900272,
+  "source": "Sens!E136"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：整家 DCF 權重（低＝只用分部加總、高＝只用 DCF）（低）",
-  "value": 3946.33329405285,
-  "source": "Sens!D138"
+  "value": 4095.51446268566,
+  "source": "Sens!D137"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：整家 DCF 權重（低＝只用分部加總、高＝只用 DCF）（低）",
-  "value": -0.02002290170590137,
-  "source": "Sens!E138"
+  "value": 0.06945910989168769,
+  "source": "Sens!E137"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：整家 DCF 權重（低＝只用分部加總、高＝只用 DCF）（高）",
-  "value": 4107.59633536902,
-  "source": "Sens!D139"
+  "value": 3563.52443801705,
+  "source": "Sens!D138"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：整家 DCF 權重（低＝只用分部加總、高＝只用 DCF）（高）",
-  "value": 0.02002290170590393,
-  "source": "Sens!E139"
+  "value": -0.06945910989168502,
+  "source": "Sens!E138"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：電機與資訊服務同業 EV/NOPAT 中位數（低）",
-  "value": 3878.80270828796,
-  "source": "Sens!D140"
+  "value": 3723.0861855082,
+  "source": "Sens!D139"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：電機與資訊服務同業 EV/NOPAT 中位數（低）",
-  "value": -0.03679250086360786,
-  "source": "Sens!E140"
+  "value": -0.02779285135459619,
+  "source": "Sens!E139"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：電機與資訊服務同業 EV/NOPAT 中位數（高）",
-  "value": 4038.70171694464,
-  "source": "Sens!D141"
+  "value": 3848.37134733528,
+  "source": "Sens!D140"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：電機與資訊服務同業 EV/NOPAT 中位數（高）",
-  "value": 0.002914577795870787,
-  "source": "Sens!E141"
+  "value": 0.004922783975467304,
+  "source": "Sens!E140"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
   "label": "敏感度：同業倍數權重（低＝改回永續法）（低）",
-  "value": 3830.47115673938,
-  "source": "Sens!D142"
+  "value": 3602.63183874141,
+  "source": "Sens!D141"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數權重（低＝改回永續法）（低）",
-  "value": -0.04879448095839767,
+  "value": -0.05924701899323781,
+  "source": "Sens!E141"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：無形資產投資 ÷ 營收（低）",
+  "value": 3926.64028887834,
+  "source": "Sens!D142"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無形資產投資 ÷ 營收（低）",
+  "value": 0.02536110334106789,
   "source": "Sens!E142"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：只看情境 A",
-  "value": 5659.82041423662,
+  "label": "敏感度：無形資產投資 ÷ 營收（高）",
+  "value": 3732.39861182437,
   "source": "Sens!D143"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 A",
-  "value": 0.4054804734227364,
+  "label": "敏感度相對基準：無形資產投資 ÷ 營收（高）",
+  "value": -0.02536110334106523,
   "source": "Sens!E143"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：只看情境 B",
-  "value": 4018.12203006512,
+  "label": "敏感度：新增租賃 ÷ 營收（低＝不扣）（低）",
+  "value": 3926.64028887834,
   "source": "Sens!D144"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 B",
-  "value": -0.002195893198149279,
+  "label": "敏感度相對基準：新增租賃 ÷ 營收（低＝不扣）（低）",
+  "value": 0.02536110334106789,
   "source": "Sens!E144"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：只看情境 C",
-  "value": 2411.79478447688,
+  "label": "敏感度：新增租賃 ÷ 營收（低＝不扣）（高）",
+  "value": 3787.89623383979,
   "source": "Sens!D145"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：只看情境 C",
-  "value": -0.401088687026433,
+  "label": "敏感度相對基準：新增租賃 ÷ 營收（低＝不扣）（高）",
+  "value": -0.01086904428902713,
   "source": "Sens!E145"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：WACC＝9%（第五批補充第 4 節）",
-  "value": 3526.64925454343,
+  "label": "敏感度：只看情境 A",
+  "value": 5496.26114616217,
   "source": "Sens!D146"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：WACC＝9%（第五批補充第 4 節）",
-  "value": -0.1242413537709082,
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.4352352083387121,
   "source": "Sens!E146"
  },
  {
   "page": "Panasonic",
   "fig": "圖1",
-  "label": "敏感度：Smart Life 與 HVAC 折現率加碼皆為 0",
-  "value": 4084.55160048491,
+  "label": "敏感度：只看情境 B",
+  "value": 3824.50015449978,
   "source": "Sens!D147"
  },
  {
   "page": "Panasonic",
   "fig": "圖3",
-  "label": "敏感度相對基準：Smart Life 與 HVAC 折現率加碼皆為 0",
-  "value": 0.01430029524062615,
+  "label": "敏感度相對基準：只看情境 B",
+  "value": -0.001310685561633496,
   "source": "Sens!E147"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 2172.81634624368,
+  "source": "Sens!D148"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.4326138372154426,
+  "source": "Sens!E148"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：WACC＝9%（第五批補充第 4 節）",
+  "value": 3380.91135986723,
+  "source": "Sens!D149"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC＝9%（第五批補充第 4 節）",
+  "value": -0.1171447478724676,
+  "source": "Sens!E149"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：Smart Life 與 HVAC 折現率加碼皆為 0",
+  "value": 3885.71663384129,
+  "source": "Sens!D150"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Smart Life 與 HVAC 折現率加碼皆為 0",
+  "value": 0.01467473509888673,
+  "source": "Sens!E150"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：控股折價 20%",
+  "value": 3597.819399355,
+  "source": "Sens!D151"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：控股折價 20%",
+  "value": -0.06050368825652319,
+  "source": "Sens!E151"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：控股折價 25%",
+  "value": 3481.96937385683,
+  "source": "Sens!D152"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：控股折價 25%",
+  "value": -0.0907555323847834,
+  "source": "Sens!E152"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：控股折價 20% 且其他費用 −100",
+  "value": 3472.50978378994,
+  "source": "Sens!D153"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：控股折價 20% 且其他費用 −100",
+  "value": -0.09322570917577011,
+  "source": "Sens!E153"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：10 月能源上修全歸產業民生（營收 897、利益 145；車用 544、55）",
+  "value": 3896.2355326211,
+  "source": "Sens!D154"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：10 月能源上修全歸產業民生（營收 897、利益 145；車用 544、55）",
+  "value": 0.01742152850630618,
+  "source": "Sens!E154"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：電池同業只用寧德時代與 Samsung SDI",
+  "value": 3660.77328986019,
+  "source": "Sens!D155"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池同業只用寧德時代與 Samsung SDI",
+  "value": -0.04406457851406864,
+  "source": "Sens!E155"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：Electric Works 與 Connect 只用三菱電機倍數",
+  "value": 3627.56862918465,
+  "source": "Sens!D156"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Electric Works 與 Connect 只用三菱電機倍數",
+  "value": -0.05273529062456417,
+  "source": "Sens!E156"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：只用分部加總且電材與 Connect 改回永續法",
+  "value": 3641.73923946578,
+  "source": "Sens!D157"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只用分部加總且電材與 Connect 改回永續法",
+  "value": -0.04903492809478782,
+  "source": "Sens!E157"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖1",
+  "label": "敏感度：期間股利改用公司預定發放（27＋43＋27）",
+  "value": 3772.51945035135,
+  "source": "Sens!D158"
+ },
+ {
+  "page": "Panasonic",
+  "fig": "圖3",
+  "label": "敏感度相對基準：期間股利改用公司預定發放（27＋43＋27）",
+  "value": -0.01488437406807541,
+  "source": "Sens!E158"
  },
  {
   "page": "Panasonic",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 11.302511821347261,
+  "value": 11.43748546652683,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
@@ -2705,7 +2859,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.5982218297288968,
+  "value": 0.4849888882266196,
   "source": "Recon!C25"
  },
  {
@@ -2726,7 +2880,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +50%）",
-  "value": -0.07345044690949658,
+  "value": -0.1489125691464508,
   "source": "Recon!C26"
  },
  {
@@ -2747,7 +2901,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 +25%）",
-  "value": 0.2623856914097001,
+  "value": 0.168038159540084,
   "source": "Recon!C27"
  },
  {
@@ -2768,7 +2922,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": -0.02490269619217599,
+  "value": -0.01994393630105851,
   "source": "Recon!C28"
  },
  {
@@ -2789,7 +2943,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +50%）",
-  "value": 0.008669599616168328,
+  "value": 0.01289464858701965,
   "source": "Recon!C29"
  },
  {
@@ -2810,7 +2964,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 +25%）",
-  "value": -0.00811654828800383,
+  "value": -0.003524643857019433,
   "source": "Recon!C30"
  },
  {
@@ -2831,7 +2985,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.05612664856575649,
+  "value": 0.04538895875180368,
   "source": "Recon!C31"
  },
  {
@@ -2852,7 +3006,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +50%）",
-  "value": -0.009366676513711321,
+  "value": -0.01413488261191839,
   "source": "Recon!C32"
  },
  {
@@ -2873,7 +3027,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 +25%）",
-  "value": 0.01191688268977494,
+  "value": 0.005238268846301557,
   "source": "Recon!C33"
  },
  {
@@ -2915,7 +3069,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +50%）",
-  "value": 2.52558251591131,
+  "value": "區間 +0.000～+3.000 內無解",
   "source": "Recon!C35"
  },
  {
@@ -2936,7 +3090,7 @@
   "page": "Panasonic",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 +25%）",
-  "value": "區間 +0.000～+3.000 內無解",
+  "value": 0.3654082690793018,
   "source": "Recon!C36"
  },
  {
@@ -2944,777 +3098,777 @@
   "fig": "表5",
   "label": "營收 FY2023",
   "value": 8496.42,
-  "source": "PL!C77"
+  "source": "PL!C78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營收 FY2024",
   "value": 8458.185,
-  "source": "PL!D77"
+  "source": "PL!D78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營收 FY2025",
   "value": 8048.722,
-  "source": "PL!E77"
+  "source": "PL!E78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營收 FY2026",
   "value": 8400.0,
-  "source": "PL!F77"
+  "source": "PL!F78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 8787.39843360893,
-  "source": "PL!G77"
+  "value": 8810.1179223621,
+  "source": "PL!G78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 9067.19714379619,
-  "source": "PL!H77"
+  "value": 9102.28155527131,
+  "source": "PL!H78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 9362.46937517127,
-  "source": "PL!I77"
+  "value": 9411.01227281551,
+  "source": "PL!I78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 9674.21991384469,
-  "source": "PL!J77"
+  "value": 9737.41327108402,
+  "source": "PL!J78"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2023",
   "value": 0.293577177211108,
-  "source": "PL!C83"
+  "source": "PL!C84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2024",
   "value": 0.310777785068546,
-  "source": "PL!D83"
+  "source": "PL!D84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2025",
   "value": 0.313946487405081,
-  "source": "PL!E83"
+  "source": "PL!E84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2026",
   "value": 0.32,
-  "source": "PL!F83"
+  "source": "PL!F84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2027",
   "value": 0.32,
-  "source": "PL!G83"
+  "source": "PL!G84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2028",
   "value": 0.32,
-  "source": "PL!H83"
+  "source": "PL!H84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2029",
   "value": 0.32,
-  "source": "PL!I83"
+  "source": "PL!I84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "毛利率 FY2030",
   "value": 0.32,
-  "source": "PL!J83"
+  "source": "PL!J84"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2023",
   "value": 360.962,
-  "source": "PL!C98"
+  "source": "PL!C99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2024",
   "value": 426.49,
-  "source": "PL!D98"
+  "source": "PL!D99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2025",
   "value": 236.407,
-  "source": "PL!E98"
+  "source": "PL!E99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2026",
   "value": 710.0,
-  "source": "PL!F98"
+  "source": "PL!F99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 801.029553929442,
-  "source": "PL!G98"
+  "value": 791.184065996352,
+  "source": "PL!G99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 852.235303751161,
-  "source": "PL!H98"
+  "value": 846.945863868228,
+  "source": "PL!H99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 897.32145752234,
-  "source": "PL!I98"
+  "value": 895.679713175204,
+  "source": "PL!I99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 918.082704180218,
-  "source": "PL!J98"
+  "value": 919.042886651896,
+  "source": "PL!J99"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2023",
   "value": 0.0424840109128315,
-  "source": "PL!C99"
+  "source": "PL!C100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2024",
   "value": 0.0504233473256969,
-  "source": "PL!D99"
+  "source": "PL!D100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2025",
   "value": 0.0293719922243556,
-  "source": "PL!E99"
+  "source": "PL!E100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2026",
   "value": 0.0845238095238095,
-  "source": "PL!F99"
+  "source": "PL!F100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.0911566216077976,
-  "source": "PL!G99"
+  "value": 0.0898040267983412,
+  "source": "PL!G100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.0939910415793997,
-  "source": "PL!H99"
+  "value": 0.0930476451124218,
+  "source": "PL!H100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.0958423917414336,
-  "source": "PL!I99"
+  "value": 0.0951735782730248,
+  "source": "PL!I100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.0948999208573249,
-  "source": "PL!J99"
+  "value": 0.0943826518466729,
+  "source": "PL!J100"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2023",
   "value": 443.994,
-  "source": "PL!C105"
+  "source": "PL!C106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2024",
   "value": 366.205,
-  "source": "PL!D105"
+  "source": "PL!D106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2025",
   "value": 189.54,
-  "source": "PL!E105"
+  "source": "PL!E106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2026",
   "value": 540.0,
-  "source": "PL!F105"
+  "source": "PL!F106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 606.888064422954,
-  "source": "PL!G105"
+  "value": 599.726184785084,
+  "source": "PL!G106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 644.819612467646,
-  "source": "PL!H105"
+  "value": 640.971927919073,
+  "source": "PL!H106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 675.918380395213,
-  "source": "PL!I105"
+  "value": 674.724130248318,
+  "source": "PL!I106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 681.932444723099,
-  "source": "PL!J105"
+  "value": 682.630907952071,
+  "source": "PL!J106"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2023",
   "value": 190.15,
-  "source": "PL!C108"
+  "source": "PL!C109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2024",
   "value": 156.83,
-  "source": "PL!D108"
+  "source": "PL!D109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2025",
   "value": 81.17,
-  "source": "PL!E108"
+  "source": "PL!E109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2026",
   "value": 231.253369184937,
-  "source": "PL!F108"
+  "source": "PL!F109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2027",
-  "value": 259.897980770247,
-  "source": "PL!G108"
+  "value": 256.830927444406,
+  "source": "PL!G109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2028",
-  "value": 276.142051666053,
-  "source": "PL!H108"
+  "value": 274.494292378241,
+  "source": "PL!H109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2029",
-  "value": 289.460005111887,
-  "source": "PL!I108"
+  "value": 288.948571093148,
+  "source": "PL!I109"
  },
  {
   "page": "Panasonic",
   "fig": "表5",
   "label": "EPS（日圓；FY2023–25 為稀釋） FY2030",
-  "value": 292.035509997662,
-  "source": "PL!J108"
+  "value": 292.334624766091,
+  "source": "PL!J109"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Smart Life FY2024",
   "value": 1446.136,
-  "source": "PL!D66"
+  "source": "PL!D67"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Smart Life FY2025",
   "value": 1374.193,
-  "source": "PL!E66"
+  "source": "PL!E67"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Smart Life FY2026",
   "value": 1335.0,
-  "source": "PL!F66"
+  "source": "PL!F67"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Smart Life FY2027",
   "value": 1335.0,
-  "source": "PL!G66"
+  "source": "PL!G67"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Smart Life FY2028",
   "value": 1335.0,
-  "source": "PL!H66"
+  "source": "PL!H67"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Smart Life FY2029",
   "value": 1335.0,
-  "source": "PL!I66"
+  "source": "PL!I67"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Smart Life FY2030",
   "value": 1335.0,
-  "source": "PL!J66"
+  "source": "PL!J67"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "HVAC & CC FY2024",
   "value": 1322.427,
-  "source": "PL!D67"
+  "source": "PL!D68"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "HVAC & CC FY2025",
   "value": 1312.419,
-  "source": "PL!E67"
+  "source": "PL!E68"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "HVAC & CC FY2026",
   "value": 1500.0,
-  "source": "PL!F67"
+  "source": "PL!F68"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "HVAC & CC FY2027",
   "value": 1560.0,
-  "source": "PL!G67"
+  "source": "PL!G68"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "HVAC & CC FY2028",
   "value": 1606.8,
-  "source": "PL!H67"
+  "source": "PL!H68"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "HVAC & CC FY2029",
   "value": 1655.004,
-  "source": "PL!I67"
+  "source": "PL!I68"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "HVAC & CC FY2030",
   "value": 1704.65412,
-  "source": "PL!J67"
+  "source": "PL!J68"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Electric Works FY2024",
   "value": 1114.98,
-  "source": "PL!D68"
+  "source": "PL!D69"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Electric Works FY2025",
   "value": 1160.597,
-  "source": "PL!E68"
+  "source": "PL!E69"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Electric Works FY2026",
   "value": 1240.0,
-  "source": "PL!F68"
+  "source": "PL!F69"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Electric Works FY2027",
   "value": 1277.2,
-  "source": "PL!G68"
+  "source": "PL!G69"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Electric Works FY2028",
   "value": 1309.13,
-  "source": "PL!H68"
+  "source": "PL!H69"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Electric Works FY2029",
   "value": 1341.85825,
-  "source": "PL!I68"
+  "source": "PL!I69"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Electric Works FY2030",
   "value": 1375.40470625,
-  "source": "PL!J68"
+  "source": "PL!J69"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Connect FY2024",
   "value": 1314.208,
-  "source": "PL!D69"
+  "source": "PL!D70"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Connect FY2025",
   "value": 1380.312,
-  "source": "PL!E69"
+  "source": "PL!E70"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Connect FY2026",
   "value": 1510.0,
-  "source": "PL!F69"
+  "source": "PL!F70"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Connect FY2027",
   "value": 1585.5,
-  "source": "PL!G69"
+  "source": "PL!G70"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Connect FY2028",
   "value": 1648.92,
-  "source": "PL!H69"
+  "source": "PL!H70"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Connect FY2029",
   "value": 1714.8768,
-  "source": "PL!I69"
+  "source": "PL!I70"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Connect FY2030",
   "value": 1783.471872,
-  "source": "PL!J69"
+  "source": "PL!J70"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Industry FY2024",
   "value": 1083.607,
-  "source": "PL!D70"
+  "source": "PL!D71"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Industry FY2025",
   "value": 1167.268,
-  "source": "PL!E70"
+  "source": "PL!E71"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Industry FY2026",
   "value": 1380.0,
-  "source": "PL!F70"
+  "source": "PL!F71"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Industry FY2027",
   "value": 1490.4,
-  "source": "PL!G70"
+  "source": "PL!G71"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Industry FY2028",
   "value": 1579.824,
-  "source": "PL!H70"
+  "source": "PL!H71"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Industry FY2029",
   "value": 1674.61344,
-  "source": "PL!I70"
+  "source": "PL!I71"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Industry FY2030",
   "value": 1775.0902464,
-  "source": "PL!J70"
+  "source": "PL!J71"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Energy FY2024",
   "value": 873.244,
-  "source": "PL!D73"
+  "source": "PL!D74"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Energy FY2025",
   "value": 984.245,
-  "source": "PL!E73"
+  "source": "PL!E74"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Energy FY2026",
   "value": 1441.0,
-  "source": "PL!F73"
+  "source": "PL!F74"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Energy FY2027",
-  "value": 1579.61413509173,
-  "source": "PL!G73"
+  "value": 1604.44417744492,
+  "source": "PL!G74"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Energy FY2028",
-  "value": 1653.83107518709,
-  "source": "PL!H73"
+  "value": 1692.17469428559,
+  "source": "PL!H74"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Energy FY2029",
-  "value": 1734.8544774003,
-  "source": "PL!I73"
+  "value": 1787.90682455247,
+  "source": "PL!I74"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Energy FY2030",
-  "value": 1823.29699397808,
-  "source": "PL!J73"
+  "value": 1892.36077238172,
+  "source": "PL!J74"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Automotive FY2024",
   "value": 804.97,
-  "source": "PL!D74"
+  "source": "PL!D75"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Automotive FY2025",
   "value": 0.0,
-  "source": "PL!E74"
+  "source": "PL!E75"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Automotive FY2026",
   "value": 0.0,
-  "source": "PL!F74"
+  "source": "PL!F75"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Automotive FY2027",
   "value": 0.0,
-  "source": "PL!G74"
+  "source": "PL!G75"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Automotive FY2028",
   "value": 0.0,
-  "source": "PL!H74"
+  "source": "PL!H75"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Automotive FY2029",
   "value": 0.0,
-  "source": "PL!I74"
+  "source": "PL!I75"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Automotive FY2030",
   "value": 0.0,
-  "source": "PL!J74"
+  "source": "PL!J75"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Other FY2024",
   "value": 1404.072,
-  "source": "PL!D75"
+  "source": "PL!D76"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Other FY2025",
   "value": 1414.633,
-  "source": "PL!E75"
+  "source": "PL!E76"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Other FY2026",
   "value": 776.0,
-  "source": "PL!F75"
+  "source": "PL!F76"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Other FY2027",
   "value": 776.0,
-  "source": "PL!G75"
+  "source": "PL!G76"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Other FY2028",
   "value": 776.0,
-  "source": "PL!H75"
+  "source": "PL!H76"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Other FY2029",
   "value": 776.0,
-  "source": "PL!I75"
+  "source": "PL!I76"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "Other FY2030",
   "value": 776.0,
-  "source": "PL!J75"
+  "source": "PL!J76"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "消去與調整 FY2024",
   "value": -905.459,
-  "source": "PL!D76"
+  "source": "PL!D77"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "消去與調整 FY2025",
   "value": -744.945,
-  "source": "PL!E76"
+  "source": "PL!E77"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "消去與調整 FY2026",
   "value": -782.0,
-  "source": "PL!F76"
+  "source": "PL!F77"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "消去與調整 FY2027",
-  "value": -816.315701482797,
-  "source": "PL!G76"
+  "value": -818.426255082818,
+  "source": "PL!G77"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "消去與調整 FY2028",
-  "value": -842.307931390902,
-  "source": "PL!H76"
+  "value": -845.567139014275,
+  "source": "PL!H77"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "消去與調整 FY2029",
-  "value": -869.737592229025,
-  "source": "PL!I76"
+  "value": -874.24704173696,
+  "source": "PL!I77"
  },
  {
   "page": "Panasonic",
   "fig": "圖6",
   "label": "消去與調整 FY2030",
-  "value": -898.698024783387,
-  "source": "PL!J76"
+  "value": -904.568445947696,
+  "source": "PL!J77"
  },
  {
   "page": "Panasonic",
@@ -3951,21 +4105,21 @@
   "page": "Panasonic",
   "fig": "表8",
   "label": "FY2026 車用電池每 GWh 營收（模型 Derived）vs FY2025 模型",
-  "value": 16.1086956521739,
+  "value": 13.4347826086957,
   "source": "Recon!B14"
  },
  {
   "page": "Panasonic",
   "fig": "表8",
   "label": "FY2026 車用電池每 GWh 營收（模型 Derived）vs FY2025 對照",
-  "value": 13.2363049095607,
+  "value": 11.2170542635659,
   "source": "Recon!C14"
  },
  {
   "page": "Panasonic",
   "fig": "表8",
   "label": "FY2026 車用電池每 GWh 營收（模型 Derived）vs FY2025 說明",
-  "value": "FY2025＝(984.2 − 472) ÷ 38.7（產業與民生＝322＋其他 150，Assumed）；差反映匯率（151 → 155）、堪薩斯量產與產品組合；第二條獨立路徑：電池芯 90–130 美元／kWh × 匯率（Analogy）",
+  "value": "FY2025＝434.1 ÷ 38.7（公司實績）；差反映匯率（151 → 155）、堪薩斯量產與產品組合；第二條獨立路徑：電池芯 90–130 美元／kWh × 匯率（Analogy）",
   "source": "Recon!E14"
  },
  {
@@ -3993,7 +4147,7 @@
   "page": "Panasonic",
   "fig": "表8",
   "label": "加權目標價 vs 賣方平均目標價 模型",
-  "value": 4026.96481471093,
+  "value": 3829.51945035135,
   "source": "Recon!B17"
  },
  {
@@ -4014,14 +4168,14 @@
   "page": "Panasonic",
   "fig": "表8",
   "label": "整家 DCF vs 分部加總（情境 B 每股，日圓） 模型",
-  "value": 4096.6459336983,
+  "value": 3557.77612606201,
   "source": "Recon!B18"
  },
  {
   "page": "Panasonic",
   "fig": "表8",
   "label": "整家 DCF vs 分部加總（情境 B 每股，日圓） 對照",
-  "value": 3939.59812643194,
+  "value": 4091.22418293755,
   "source": "Recon!C18"
  },
  {
@@ -4035,7 +4189,7 @@
   "page": "Panasonic",
   "fig": "表8",
   "label": "差距來源一：控股折價（情境 B 每股，日圓） 模型",
-  "value": 437.258007315785,
+  "value": 463.502182972813,
   "source": "Recon!B19"
  },
  {
@@ -4056,7 +4210,7 @@
   "page": "Panasonic",
   "fig": "表8",
   "label": "差距來源二：其餘，倍數與 DCF 明確期的假設不同（情境 B 每股，日圓） 模型",
-  "value": -280.210200049422,
+  "value": -996.950239848351,
   "source": "Recon!B20"
  },
  {
@@ -4077,7 +4231,7 @@
   "page": "Panasonic",
   "fig": "表8",
   "label": "現價隱含控股折價 vs 本模型採用（%） 模型",
-  "value": 32.9177764538507,
+  "value": 30.4243666527257,
   "source": "Recon!B21"
  },
  {

@@ -162,7 +162,7 @@ inp("adj_r", "股票報酬與其他調整項 ÷ 營收（調整後 EBITDA − �
     "與公司調節 corp_r 同口徑（兩邊都不含一次性）；股票報酬約 3.7%、法律與稅務準備約 1.2%；高＝含一次性 5.7%；只進調整後 EBITDA（Comparable 腿），不進 DCF（DCF 以 GAAP 營業利益扣股票報酬）")
 inp("stub_w", "Stub 期（2026-10 至 2026-12）FCFF ＝ FY2026 情境 FCFF × 本比例", "x", 0.20, 0.25, 0.30, "Assumed", "第三季自由現金流 2,535、前三季營業現金流 7,852（" + PR3 + "；" + Q10 + "）", "基準＝一季")
 
-sec("F. 估值輸入（評價日 2026-09-30＝最近取得的資產負債表日；目標時點 2027-11-20）")
+sec("F. 估值輸入（評價日 2026-09-30＝最近取得的資產負債表日；目標時點＝股價日後 12 個月，見 tp_date）")
 inp("px", "股價（2026-11-20 收盤）", "$", None, 63.47, None, "Verified", YCL + "：UBER 2026-11-20 收盤 63.47", "未還原；收盤檔 .splits.txt 無 UBER 記錄；2026-11-16 至 11-20 全球 AI 與半導體股大跌（NVIDIA 當週約 −23%），本股當週 68.76（11-18）→ 63.47")
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同上", "")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
@@ -193,10 +193,10 @@ inp("inv_v", "非流動投資（市值口徑）：Didi 2,061、其他非上市 2
 inp("inv_k", "非流動投資計入比例（扣出售稅負與非上市流動性折價）", "x", 0.5, 0.8, 1.0, "Assumed", "基準 0.8；非上市占 4,358（55%），帳面不等於可變現價值", "低案 0.5；高案 1.0＝全額")
 inp("dh_pct", "Delivery Hero 持股比例（2026-09-30）", "%", None, 0.245, None, "Verified", Q10 + "：24.5%；以報價計市值約 31 億美元（帳面 3,372）", "")
 inp("dh_shs", "Delivery Hero 完全稀釋股數（要約權益價值 130 億歐元 ÷ 每股 41.50 歐元）", "百萬股", None, "=13000/41.5", None, "Derived", DHN, "以完全稀釋股數乘持股比例，可能略高估持有股數")
-inp("dh_px", "Delivery Hero 股價（2026-11-20 收盤，歐元）", "€", None, 36.37, None, "Verified", "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes4_20261109_20261120.csv）", "要約價 41.50 歐元；換算匯率 EURUSD 1.096972（closes2，同日）")
+inp("dh_px", "Delivery Hero 股價（2026-11-20 收盤，歐元）", "€", None, 36.37, None, "Verified", "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes4_20261109_20261120.csv）", "要約價 41.50 歐元；換算匯率見 eqi_v 列公式（EURUSD，與股價同一收盤日，一起每週更新）")
 inp("eqi_v", "權益法投資（市值口徑）：Delivery Hero 持股市值 ＋ 其他 126（帳面）", "$M", None, "=dh_pct*dh_shs*dh_px*1.096972+126", None, "Derived",
-    Q10 + "：權益法投資帳面 3,498（Delivery Hero 3,372、其他 126）；Delivery Hero 2026-09-30 報價市值約 3,100", "第六批補充第 3 節第 3 點：上市持股用市值；本列約 3,190（2026-11-20）")
-inp("eqi_k", "權益法投資計入比例", "x", 0.7, 1.0, 1.3, "Assumed", "基準 1.0＝市值；持股比例與股數口徑的不確定（完全稀釋或基本股數）及要約價 41.50 歐元（高於收盤 14%）", "")
+    Q10 + "：權益法投資帳面 3,498（Delivery Hero 3,372、其他 126）；Delivery Hero 2026-09-30 報價市值約 3,100", "第六批補充第 3 節第 3 點：上市持股用市值；歐元股價與歐元兌美元匯率同一收盤日")
+inp("eqi_k", "權益法投資計入比例", "x", 0.7, 1.0, 1.3, "Assumed", "基準 1.0＝市值；持股比例與股數口徑的不確定（完全稀釋或基本股數）及要約價 41.50 歐元與收盤價的差距", "")
 inp("mi_v", "非控制權益（不可贖回，2026-09-30 帳面）", "$M", None, 916.0, None, "Verified", Q10, "第五批補充第 4 節：以帳面值扣除")
 inp("rnci_v", "可贖回非控制權益（夾層權益，2026-09-30；含 Careem Technologies（e& 約 40%）與 Trendyol GO）", "$M", None, 388.0, None, "Verified", Q10 + "：Redeemable non-controlling interests 388（組成由核對者提供，本次未逐項取得原文）", "第六批補充第 3 節第 1 點：可贖回的少數股東權益要扣除")
 inp("dh_shk", "尾端事件：Delivery Hero 收購（100% 權益價值 148 億美元，扣已持 24.5% 約 112 億美元現金；預計 2027 下半年交割）溢價造成的價值減損（基準 0）", "$M", -3000.0, 0.0, None, "Assumed",
@@ -215,7 +215,7 @@ inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONI
 inp("wacc_adj", "WACC 調整（基準 0；Sens 用 −1pt／+2pt）", "pt", -0.01, 0.0, 0.02, "Assumed", "檢驗結論對折現率的依賴", "")
 inp("wacc_ovr", "WACC 指定值（0＝不指定；高案 9%＝第五批補充第 4 節要求列出的評等）", "%", None, 0.0, 0.09, "Assumed", "第五批補充第 4 節：README 要列 WACC 9% 時的評等", "大於 0 時取代 CAPM 計算的 WACC（wacc_adj 仍加上）")
 inp("dps_tgt", "12 個月內每股股利", "$", None, 0.0, None, "Verified", K10 + "：公司從未宣告或支付現金股利", "")
-inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,9,30))/365", None, "Derived", "2026-09-30 → 2027-11-20", "")
+inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,9,30))/365", None, "Derived", "評價日 2026-09-30 → tp_date", "")
 inp("w_dcf", "DCF 權重（其餘為 Comparable：同業 EV ÷ 調整後 EBITDA）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺 Uber 對 Lyft 的同期歷史 EV／調整後 EBITDA 比值）", "第五批補充第 4 節統一口徑；第 10 節第 18 條：列為承重輸入")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
@@ -234,7 +234,7 @@ inp("dash_nc", "DoorDash 淨現金（現金 5,053＋短期投資 929＋長期投
 inp("dash_eb", "DoorDash 前瞻十二個月調整後 EBITDA（第四季 2026 指引 900–1,100 中點 × 4）", "$M", None, "=4*(900+1100)/2", None, "Derived", DASHQ + "：Q4 Adjusted EBITDA 0.9–1.1 十億美元", "第三季實績 1,060；調整後 EBITDA 加回股票報酬", PEERCO)
 inp("evm_dash", "EV ÷ 前瞻調整後 EBITDA：DoorDash DASH（美國外送）", "x", None, "=(dash_px*dash_sh-dash_nc)/dash_eb", None, "Derived", "分子 2026-11-20 收盤市值 − 淨現金；分母上列",
     "US GAAP 調整後 EBITDA（加回股票報酬）；已宣布以約 170 億美元收購 Instacart（預計 2027 年底至 2028 上半年交割），未調整", PEERCO)
-inp("grab_ish", "Grab 流通股（A 類 3,942＋B 類 95；2026-09-30）", "百萬股", None, "=3942+95", None, "Verified", GRABQ, "", PEERCO)
+inp("grab_ish", "Grab 稀釋股數（期末 A 類 3,942＋B 類 95，加員工股票稀釋 81.4；不含價外可轉債；2026-09-30）", "百萬股", None, "=3942+95+(4391.811-4081.422-229.008)", None, "Derived", GRABQ + "；可轉債股數：Grab 6-K 2026 上半年 https://www.sec.gov/Archives/edgar/data/0001855612/000185561226000131/ck0001855612-20260630_d2.htm", "員工股票稀釋 81.4＝第三季稀釋加權 4,391.8 − 基本加權 4,081.4 − 可轉債 229.0（面額 15 億美元 × 每千美元 152.6252 股；轉換價 6.55 美元、遠高於現價，本金已列借款，不重複計股數）", PEERCO)
 inp("grab_nc", "Grab 淨現金（公司稱淨現金流動性 50 億美元；2026-09-30）", "$M", None, 5000.0, None, "Interested-party", GRABQ + "：net cash liquidity 5.0 十億美元（現金 2,848、其他投資 4,603、借款 2,070）", "公司自定義口徑，只到一位小數；租賃負債未單列", PEERCO)
 inp("grab_eb", "Grab 前瞻十二個月調整後 EBITDA（第四季 2026 隱含指引 230–240 中點 × 4）", "$M", None, "=4*(230+240)/2", None, "Derived", GRABQ + "：全年指引 790–800、前三季 560", "IFRS 調整後 EBITDA（加回股票報酬）", PEERCO)
 inp("evm_grab", "EV ÷ 前瞻調整後 EBITDA：Grab GRAB（東南亞叫車與外送）", "x", None, "=(grab_px*grab_ish-grab_nc)/grab_eb", None, "Derived", "分子 2026-11-20 收盤市值 − 淨現金；分母上列", "IFRS；與 US GAAP 同業口徑不同（租賃處理），只差在調整後 EBITDA 的租賃費用，未調整", PEERCO)
@@ -373,7 +373,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
             "cogs", "gp", "gm", "opex", "fin", "pbt", "tax", "cont", "nci", "ni", "nim", "sh", "eps", "nig",
             "da", "sbca", "ebitda", "cx", "dwc", "fcff", "div", "fcfad",
             "mobb", "avloss", "pen", "plat", "factor", "avsh", "mm_mob", "mm_del", "mm_fr"]
-    LAB = ["營收：Mobility 子列｜人類司機與其他（扣除被 Robotaxi 分走後）", "營收：Mobility 子列｜經 Uber 平台的自駕趟次（命題模組）",
+    LAB = ["營收：Mobility 子列｜人類司機與其他（命題模組；扣除被 Robotaxi 分走後）", "營收：Mobility 子列｜經 Uber 平台的自駕趟次（命題模組）",
            f"營收：{SEGN['p_mob']}", f"營收：{SEGN['p_del']}", f"營收：{SEGN['p_fr']}",
            "營收（合併）", "檢查：分部合計 − 合併營收", "檢查：Mobility 子列合計 − Mobility", "營收年增率",
            "分部營業利益：Mobility", "分部營業利益：Delivery", "分部營業利益：Freight", "分部營業利益合計", "公司 G&A、平台研發與其他調節（分部合計 − 營業利益）",
@@ -607,7 +607,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_a2 = one("上檔三段歸因：未調整 Comparable 貢獻", f"=(1-w_dcf)*(E{r_cu}/px-1)")
     r_a3 = one("上檔三段歸因：相對倍數調整貢獻", f"=(1-w_dcf)*(E{r_ca}-E{r_cu})/px")
     one("檢查：三段合計 − 上檔空間（應為 0）", f"=ROUND(B{r_a1}+B{r_a2}+B{r_a3}-B{r_up},9)")
-    one("期間：模型折現（評價日 2026-09-30 → 目標時點 2027-11-20，年）", "=t_tgt")
+    one('="期間：模型折現（評價日 2026-09-30 → 目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"，年）"', "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
     B_ = PR["B"]
@@ -813,7 +813,7 @@ DRV = {"gbk_q4g": "第四季訂單金額指引", "ebit_q4g": "第四季調整後
        "fc_da": "折舊 ÷ 營收", "fc_cx": "資本支出 ÷ 營收", "av_cx": "自駕車隊與場站投資", "fc_wc": "營運資金 ÷ 營收增量", "adj_r": "調整項 ÷ 營收（調整後 EBITDA）", "stub_w": "Stub 期 FCFF 比例",
        "sh_sel": "評價日股數規則（11-09 規則）", "inv_k": "非流動投資計入比例", "eqi_k": "權益法投資計入比例", "dh_shk": "尾端：Delivery Hero 收購溢價",
        "beta": "β", "erp": "股權風險溢酬", "g_cap": "永續成長率上限", "ronic_sp": "RONIC − WACC", "wacc_adj": "WACC 調整",
-       "wacc_ovr": "WACC 指定值", "w_dcf": "DCF 權重", "evm_med": "同業 EV ÷ 調整後 EBITDA", "vat_v": "英國增值稅爭議款", "dta_k": "遞延所得稅資產計入比例", "cmp_w28": "同業倍數取用期間（0＝FY2027、1＝FY2028）", "evm_mix": "同業倍數改用三家中位數"}
+       "wacc_ovr": "WACC 指定值", "w_dcf": "DCF 權重", "evm_med": "同業倍數（EV ÷ 調整後 EBITDA）", "vat_v": "英國增值稅爭議款", "dta_k": "遞延所得稅資產計入比例", "cmp_w28": "同業倍數取用期間（0＝FY2027、1＝FY2028）", "evm_mix": "同業倍數改用三家中位數"}
 FXD = {"evm_med": None, "beta": BETA_B}
 CASES = [(r[0], DRV[r[0]]) for r in ROWS if r[0] != "sec" and (r[3] is not None or r[5] is not None)]
 
@@ -870,6 +870,12 @@ def main(quick=False):
             tag = f"{k}_{side}"; jobs.append((tag, {k: v})); meta.append((tag, drv + ("（低）" if side == "lo" else "（高）"), f"{k}＝{v:.4g}", k))
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
+    AVB = {"avx": 2.0, "us_sh": 0.6, "intl_k": 0.5, "k_av_A": 0.4, "k_av_B": 0.4, "k_av_C": 0.4, "m_mob_A": 0.32, "m_mob_B": 0.27, "m_mob_C": 0.22}
+    avk = "avx+us_sh+intl_k+k_av_A+k_av_B+k_av_C+m_mob_A+m_mob_B+m_mob_C"; avt = "滲透加倍、海外算一半、美國比重 60%、每趟營收比 0.4、叫車分部利益率 A／B／C 32%／27%／22%"
+    for tag, ov, lab, st, k in (("avbear", AVB, "自駕衝擊偏重", avt, avk),
+                                ("avbear_med", dict(AVB, evm_mix=0.0), "自駕衝擊偏重，加上只給三家中位數倍數", avt + "；evm_mix＝0", avk + "+evm_mix"),
+                                ("lease_off", {"lease_v": "=lease_fin"}, "營業租賃負債不扣（租金已在營業利益內扣過）", "淨現金橋只扣融資租賃；兩種估值方法同動", "lease_v")):
+        jobs.append((tag, ov)); meta.append((tag, lab, st, k))
     if quick: jobs = jobs[:1]; meta = []
     res = run_cases(jobs)
     base = res["base"]; print("基準", base)
@@ -918,7 +924,7 @@ def main(quick=False):
     json.dump(dict(company="uber", ticker="UBER", model_sheet="PL",
                    official_segments=[dict(name=n.split("（")[0], label=f"營收：{n}", period="FY2025", value=c_, unit="$M", source=K10 + "（分部資訊附註）")
                                       for k, n, a, b_, c_, *_ in SEG],
-                   sublines=[dict(parent="Mobility", labels=["營收：Mobility 子列｜人類司機與其他（扣除被 Robotaxi 分走後）", "營收：Mobility 子列｜經 Uber 平台的自駕趟次（命題模組）"])],
+                   sublines=[dict(parent="Mobility", labels=["營收：Mobility 子列｜人類司機與其他（命題模組；扣除被 Robotaxi 分走後）", "營收：Mobility 子列｜經 Uber 平台的自駕趟次（命題模組）"])],
                    check_labels=["檢查：分部合計 − 合併營收", "檢查：Mobility 子列合計 − Mobility"],
                    note="官方報告分部三個（Mobility、Delivery、Freight；10-K 分部資訊附註）；PL 頁三情境各有一組分部列與核對列。Mobility 之下兩個命題子列：人類司機與其他（扣除被 Robotaxi 分走後）、經 Uber 平台的自駕趟次（由線 1 Robotaxi 滲透率與平台占比推導）；歷史期子列未揭露。Q 頁另有歷史與前三季分部實績對帳。"),
               open(os.path.join(HERE, "segments.json"), "w"), ensure_ascii=False, indent=1)
@@ -943,11 +949,12 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
     rts = sorted(set(c['rt'] for c in sens['cases']))
     rt0 = g(f"B{VR['rt']}")
     flips = [c for c in sens['cases'] if c['rt'] != rt0]
-    robust = ("**區間穩健性：不穩健。** 單一輸入取敏感度低／高值或只看單一情境時，下列 " + str(len(flips)) + " 案的估值評等不同於基準（" + rt0 + "）：" +
+    robust = ("**區間穩健性：不穩健。** 單一輸入取敏感度低／高值、只看單一情境或組合案時，下列 " + str(len(flips)) + " 案的估值評等不同於基準（" + rt0 + "）：" +
               "；".join(f"{c['drv']}（{c['set']}）→ {c['rt']}（{f2(c['tp'])}）" for c in flips) + "。評等只在點值成立的部分應視為判斷題。") if flips else \
-             ("**區間穩健性：** 全部 " + str(len(sens['cases'])) + " 個單一輸入案例的估值評等都與基準（" + rt0 + "）相同。")
+             ("**區間穩健性：** 全部 " + str(len(sens['cases'])) + " 個案例的估值評等都與基準（" + rt0 + "）相同。")
     w9 = next(c for c in sens["cases"] if c["key"] == "wacc_ovr")
     mixc = next(c for c in sens["cases"] if c["key"] == "evm_mix")
+    lsc = next(c for c in sens["cases"] if c["key"] == "lease_v")
     shc = next(c for c in sens["cases"] if c["key"] == "sh_sel")
     avc = {c["drv"][-3:]: c for c in sens["cases"] if c["key"] == "avx"}
     gneg = [c for c in sens['cases'] if c.get('gate') is not None and c['gate'] < 0]
@@ -974,7 +981,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 ## 未完成、未找到與限制（先讀）
 - **評價日股數兩條規則差距 2.8%，待專案負責人確認**（DCF 標準規格 3a）：基準暫用第三季稀釋加權平均 2,050.3 百萬股（核對者指示的預設）；11-09 規則（流通 2,041.9＋RSU 65.5＋選擇權庫藏股法）＝2,108.4 百萬股列為對照（Sens `sh_sel` 高案：加權目標價 {f2(shc['tp'])}、{shc['rt']}）。
-- **Delivery Hero 收購未併入**：要約每股 41.50 歐元，100% 權益價值 148 億美元（10-Q），扣已持 24.5% 約 112 億美元現金；2026-11-24 要約期滿取得約 87.13%，預計 2027 下半年交割。過渡性貸款承諾 142 億歐元，2026-08-06 簽 40 億歐元定期貸款後剩約 102 億歐元，2026-09-30 未動用。基準視為價值中性（交割前不改營收、債務與股數）；溢價未回收的尾端案 `dh_shk`（−30 億美元）在 Sens。現有 24.5% 持股以市值計：完全稀釋股數（130 億歐元 ÷ 41.50）× 24.5% × 2026-11-20 收盤 36.37 歐元 × 1.0970＝約 {inv('eqi_v')-126:,.0f}（10-Q 2026-09-30 報價市值約 3,100、帳面 3,372）。
+- **Delivery Hero 收購未併入**：要約每股 41.50 歐元，100% 權益價值 148 億美元（10-Q），扣已持 24.5% 約 112 億美元現金；2026-11-24 要約期滿取得約 87.13%，預計 2027 下半年交割。過渡性貸款承諾 142 億歐元，2026-08-06 簽 40 億歐元定期貸款後剩約 102 億歐元，2026-09-30 未動用。基準視為價值中性（交割前不改營收、債務與股數）；溢價未回收的尾端案 `dh_shk`（−30 億美元）在 Sens。現有 24.5% 持股以市值計：完全稀釋股數（130 億歐元 ÷ 41.50）× 24.5% × {inv('px_date'):%Y-%m-%d} 收盤 {inv('dh_px'):.2f} 歐元 × 歐元兌美元 {(inv('eqi_v')-126)/(inv('dh_pct')*inv('dh_shs')*inv('dh_px')):.4f}＝約 {inv('eqi_v')-126:,.0f}（10-Q 2026-09-30 報價市值約 3,100、帳面 3,372）。
 - **未找到**：自駕趟次與營收（公司未揭露）；英國改制的起算日與滿一年的時點；併購占 Delivery 成長的比重；Mobility 分地區營收；FY2023 調整後 EBITDA；權益法投資收到的現金股利（收支關卡未計入）；2026-09-30 融資租賃（查過 10-Q 資產負債表、債務、財務工具附註與流動性段落；沿用 2025 年底 222）；賣方逐年共識 EPS 與營收。
 - **同業倍數（3 家，EV ÷ 前瞻調整後 EBITDA；分子 最新換價日收盤市值扣淨現金，分母為各公司第四季 2026 指引中點年化，＝當季年化）**：Lyft {inv('evm_lyft'):.2f}、DoorDash {inv('evm_dash'):.2f}、Grab {inv('evm_grab'):.2f}，依 Uber 兩分部營業利益加權 {inv('evm_med'):.2f}（叫車用 Lyft、Grab 平均，外送用 DoorDash；三家中位數等於只看 Lyft，加權目標價 {f2(mixc['tp'])}、{mixc['rt']}，見 Sens `evm_mix`）。LYFT 報價取自 `closes_`，DASH、GRAB 取自 `closes4`（同一 Yahoo 日線、同一日）。Grab 淨現金用公司自稱的淨現金流動性（Interested-party）；DoorDash 用稀釋加權股數、可轉債帳面。排除：Instacart（DoorDash 收購標的）、Delivery Hero（Uber 要約下）、MercadoLibre（業務不可比）、滴滴（無報價）、Bolt（未上市）。Uber 現行倍數是同業加權倍數的 {g(f"B{VR['pe2']}"):.2f} 倍。相對倍數係數 1.00（未調整）。
 - **淨現金橋（第六批補充第 3 節第 1 點）**：現金 9,558 ＋ 短期投資 510（受限現金 2,604 排除）− 債務本金 {inv('debt_v'):,.0f}（2028 可交換債以本金 1,150 計）− 租賃 {inv('lease_v'):,.0f}（營業 2,073＋融資 222）− 非控制 916 − 可贖回非控制 388 − 英國增值稅爭議款 {inv('vat_v'):,.0f} ＋ 非流動投資（市值口徑）{inv('inv_v'):,.0f} × {inv('inv_k'):.1f} ＋ 權益法投資（市值口徑）{inv('eqi_v'):,.0f} × {inv('eqi_k'):.1f}＝{D['B10'].value:,.0f}（$M），每股 {g(f"B{VR['ncps']}"):.2f} 美元。公司沒有長期定存（不適用）。WACC 的負債權重只計有息借款本金與融資租賃（{D['B5'].value:,.0f}），營業租賃不計。
@@ -982,8 +989,11 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - {gate_txt}
 - rf 5.051%（2026-11-19，核對者提供出處，未重新開啟）；其他美股模型仍用 5.00%。賣方平均目標價 {f2(inv('cons_tp'))}（50 位，2026-11-28 頁面，第三季財報後）只作對照。公司檔案中的外部數字未經本模型查核，不作依據。FY2022 營收與淨利（只用於 FY2023 年增率）本次未重新開啟原文核對。調整項比率（Comparable 用）改為前三季實績、扣除一次性項目（約 4.9%）。
 - 具名儲存格掃描（正則 `^[A-Za-z]{{1,3}}[0-9]+$` 與 `^[RrCc][0-9]`）：{n_names} 個名稱，不合規 0 個。
+- **營業租賃**：美國會計準則下租金已在營業利益內扣過，營業租賃負債 2,073 又依 DCF 標準規格 3a 從淨現金扣除，屬偏保守的重複；規格把這一點列為未決，本版照規格。不扣時加權目標價 {f2(lsc['tp'])}、{lsc['rt']}（Sens `lease_v`）。
+- **同業股數口徑**：DoorDash、Grab 與 Uber 都含員工股票稀釋；Grab 原用期末流通股 4,037 百萬股，已改為 {inv('grab_ish'):,.1f} 百萬股（不含價外可轉債）。Lyft 第三季虧損，揭露的稀釋股數等於基本股數，未歸屬員工股票沒有查到（查過新聞稿與 10-Q 前段）；若多 5%，加權目標價約多 0.4 美元（粗估），評等不變。
+- **保險準備沒有當負債扣**：保險準備短期 4,220＋長期 9,489＝13,709，對應的受限現金 2,604 與受限投資 8,768 合計 11,372（第三季新聞稿資產負債表），差額約 2,337 沒有進淨現金橋；若全額扣除，加權目標價約少 1.2 美元（粗估），評等不變。
 - 收支關卡公式檢查（補充工作單第 7 點）：{gct}；Val 頁另有逐格相加的核對列（應為 0）。
-- 獨立核對：第一輪（2026-12-07）不通過，四項必修（調整項口徑、同業、持股市值、WACC 負債口徑）已依核對意見修正；修正後尚待覆核；12 月 25 日的修正待獨立挑戰。
+- 獨立核對：第一輪（2026-12-07）不通過，四項必修（調整項口徑、同業、持股市值、WACC 負債口徑）已依核對意見修正；12 月 25 日的修正由未參與製作的代理重算並回查來源：重算一致、評等中立；指出的匯率日期、文字日期與分部圖問題已更正。
 
 ## 命題
 {RD['A3'].value}
@@ -998,7 +1008,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 **讀法：** 現價為模型情境 B FY2027 GAAP EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍、每股淨值的 {g(f"B{VR['pb']}"):.2f} 倍。DCF 以 GAAP 營業利益（已扣股票報酬）計 NOPAT、WACC {D['B7'].value*100:.2f}%（rf 5.05%、β {inv('beta'):.2f}）；Comparable 腿用三家同業依業務加權的倍數。**結論主要建立在 Assumed 與 Derived 輸入上**：分部成長率、FY2030 分部利益率、公司調節比率、營運資金比率、同業倍數（3 家，分散大）與 CAPM 折現率；第四季指引是 Interested-party；自駕雙向效果讀線 1（Derived），分潤比 Assumed。
 
-## 估值（評價日 2026-09-30；目標時點 2027-11-20）
+## 估值（評價日 2026-09-30；目標時點 {RD['A2'].value[-10:]}）
 | 情境 | DCF（推到目標時點） | Comparable（EV ÷ 調整後 EBITDA） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，$M） |
 |---|---|---|---|---|
 {scn}
@@ -1074,7 +1084,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/uber`、`python3 tools/company_html/check_company_html.py physical_ai/uber`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`bash physical_ai/check_excel_names.sh`。
 
 ## 版本紀錄
-- v0.2（2026-12-25）：修正假設與估值口徑。修正紀錄：成長改用公司自己的第三季數字（英國改制加回後）；第四季不再重複認列第三季的一次性費用；前三季調整後 EBITDA 改用實績；同業倍數由三家中位數改為業務加權，並對齊到目標時點；加計遞延所得稅資產、扣除英國增值稅爭議款。各項單獨影響見閱讀頁附錄。
+- v0.2（2026-12-25）：修正假設與估值口徑。修正紀錄：成長改用公司自己的第三季數字（英國改制加回後）；第四季不再重複認列第三季的一次性費用；前三季調整後 EBITDA 改用實績；同業倍數由三家中位數改為業務加權，並對齊到目標時點；加計遞延所得稅資產、扣除英國增值稅爭議款；Delivery Hero 持股的歐元匯率改與股價同一收盤日、每週一起更新；Grab 股數改含員工股票稀釋；新增自駕衝擊偏重與營業租賃不扣的對照案。各項單獨影響見閱讀頁「這次改了什麼」。
 - v0.1（12 月 7 日）：初版；以 11 月 20 日收盤計，估值評等放空。成品移到 `dist/_待刪除/`。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

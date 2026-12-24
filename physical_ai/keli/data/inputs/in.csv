@@ -1,6 +1,6 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 px_date,"=DATE(2026,11,20)",日期,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv：603662.SS；未還原股利）,,股價基準日,,source
-px,43.81,元,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv：603662.SS；未還原股利）,,現價（2026-11-20 收盤，A 股）,,source
+px,43.81,元,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv：603662.SS；未還原股利）,,現價（A 股，2026-11-20 收盤）,,source
 val_date,"=DATE(2026,12,31)",日期,Assumed,,,本專案慣例：評價日 2026-12-31（會計年度＝日曆年，FY2026 在評價日已結束）,,評價日,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,"＝EDATE(px_date,12)（原則第 10 節第 26 條）",,目標時點（px_date 後 12 個月）,,
 bs_date,"=DATE(2026,9,30)",日期,Verified,,,新浪財經 柯力傳感財務報表頁（https://money.finance.sina.com.cn/corp/go.php/vFD_ProfitStatement/stockid/603662/ctrl/2025/displaytype/4.phtml 與同站資產負債表、現金流量表頁，2026-11-29 讀取；資料商轉錄法定財報，單位萬元）,,資產負債表日,,source
