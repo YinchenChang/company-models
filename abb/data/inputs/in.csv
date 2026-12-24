@@ -36,3 +36,8 @@ sh_q,1.808,十億股,Verified,,,"ABB Q3 2026 新聞稿：流通股 1,808 百萬�
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,In 頁債務、租賃、現價與股數,,債務與租賃 ÷ 權益市值（β 重新加槓桿用；＝(債務＋租賃) ÷ (現價 × 股數)）,,
 beta_du,0.3,x,Assumed,,,規格預設 ±0.3,,β_u 敏感度幅度（± ）,,
 beta_u,=1.05/(1+(1-tax_w)*beta_de),x,Analogy,=1.05/(1+(1-tax_w)*beta_de)-beta_du,=1.05/(1+(1-tax_w)*beta_de)+beta_du,Yahoo quoteSummary 2026-11-17：ABBN.SW β 1.05（單一來源，資料商）；ABB 自身 β 視為電氣設備同業代理,,β_u（去槓桿）＝Yahoo β 1.05 ÷ (1＋(1−稅)×D／E),,
+mk_lt,1,x,Assumed,,,Wattonomics 自己註明 2031–2032 年增率是線性收斂到長期成長的假設，不是證據（wattonomics/builder/build.py，2032 年毛額的說明）,,2031–2032 年配電＋UPS 設施支出：1＝由 2030 年起依 mk_g 推（基準）；0＝照 Wattonomics 原路徑,,
+mk_g,0.0,%,Assumed,-0.15,0.05,沒有 2031 年以後的外部證據，取持平；低＝−15% 約為原路徑兩年平均的較緩版本，高＝5% 約為 2030 年年增,,2031–2032 年配電＋UPS 設施支出年增（mk_lt＝1 時使用）,,
+px_date,"=DATE(2026,11,20)",日期,Verified,,,markets/prices/closes_latest.csv 收盤日,,現價日,,
+ntm_w27,"=MAX(0,DATE(2027,12,31)-EDATE(px_date,12))/365",%,Derived,,,由現價日自動算,,同業法：目標時點起 12 個月落在 FY2027 的比例,,
+ntm_w29,"=MAX(0,EDATE(px_date,12)-DATE(2027,12,31))/365",%,Derived,,,由現價日自動算,,同業法：目標時點起 12 個月落在 FY2029 的比例,,

@@ -100,8 +100,8 @@ inp("q_nop", "4Q26 業外淨額", "US$B", -0.01, 0.005, 0.02, "Assumed", "3Q26�
 inp("q_tax", "4Q26 有效稅率", "%", 0.20, 0.22, 0.24, "Assumed", "3Q26 23.2%、9M26 19.5%（公司）", "—")
 inp("q_adj", "4Q26 調整項目（調整後營業利益 − GAAP 營業利益；Non-GAAP 橋接）", "US$B", 0.09, 0.105, 0.12, "Assumed", "3Q26：1,086.9 − 983.8＝103.1（無風險：主要為攤銷 65.3 與或有對價 33.5）（公司）", "只用於 Q 頁 Non-GAAP 列；DCF 用 GAAP 營業利益")
 inp("q_sh", "稀釋股數（十億股）", "十億股", None, 0.392682064, None, "Verified", Q3PR + "：3Q26 稀釋加權平均 392,682,064 股", "10-Q 封面：2026-10-26 流通 A 類股 385,060,421（只作對照）")
-sec("F. 長期路徑（FY2030–FY2032 的營收讀 Wattonomics；利益率收斂）與目標價規則")
-inp("lt_sw", "長期路徑：0＝FY2029–FY2032 讀 Wattonomics 設施市場（基準）；1＝並列讀法，採公司 2030 年目標", "x", None, 0, None, "Assumed", "判斷：公司目標是管理層說法，且 2030 年遠超過訂單能見度，所以基準採上游市場路徑；並列結果見 Sens 組合案例", "採 1 時：FY2030 營收＝co_rev30 × 情境 2029 倍數，FY2029 為兩端等比內插，FY2031–32 收斂到 fade_g，利益率不收斂")
+sec("F. 長期路徑（FY2030 讀 Wattonomics，FY2031–FY2032 見 H 節；利益率收斂）與目標價規則")
+inp("lt_sw", "長期路徑：0＝FY2029–FY2030 讀 Wattonomics 設施市場、FY2031–FY2032 見 mk_lt（基準）；1＝並列讀法，採公司 2030 年目標", "x", None, 0, None, "Assumed", "判斷：公司目標是管理層說法，且 2030 年遠超過訂單能見度，所以基準採上游市場路徑；並列結果見 Sens 組合案例", "採 1 時：FY2030 營收＝co_rev30 × 情境 2029 倍數，FY2029 為兩端等比內插，FY2031–32 收斂到 fade_g，利益率不收斂")
 inp("tp_g", "只用於 lt_sw＝1：FY2032 營收年增（B 情境）", "%", 0.02, 0.03, 0.04, "Assumed", "永續成長率上限 3%（Andy 2026-11-05）", "A＝本值＋2pt、C＝本值−2pt；基準（讀 Wattonomics）不用本值")
 for s, d in (("A", 0.02), ("B", 0.0), ("C", -0.02)):
     inp(f"fade_g{s}", f"只用於 lt_sw＝1：情境 {s} FY2032 營收年增", "%", None, f"=tp_g+({d})", None, "Derived", "＝tp_g＋情境差（A＋2pt、B 0、C −2pt）", "—")
@@ -150,6 +150,13 @@ inp("co_opm30", "公司 2030 年調整後營業利益率目標（下限）", "%"
 inp("co_bl25", "在手訂單（2025-12-31）", "US$B", None, 15.0, None, "Verified", "Vertiv 10-K FY2025 與 4Q25 新聞稿：150 億美元、年增 109%；4Q25 訂單出貨比約 2.9", "多數 12–18 個月內出貨；公司 2026 年起停止揭露季度在手訂單")
 inp("co_dr25", "流動遞延收入（客戶預付款，2025-12-31）", "US$B", None, 1.8147, None, "Verified", "SEC XBRL companyfacts（10-K FY2025）：1,814.7 百萬美元", "2026-03-31 為 2,461.8、2026-06-30 為 3,633.7")
 inp("co_dr3q", "流動遞延收入（客戶預付款，2026-09-30）", "US$B", None, 4.1205, None, "Verified", Q310 + "（XBRL）：4,120.5 百萬美元", "九個月增加 23.1 億美元，是需求與現金流的證據；本模型沒有公式讀它")
+
+sec("H. 終值所在年份的設施市場、目標時點與同業法期間（v0.2.0 複核後新增；放在最後以免位移既有列）")
+inp("mk_lt", "2031–2032 年設施市場：1＝由 2030 年起依 mk_g 推（基準）；0＝照 Wattonomics 原路徑", "x", None, 1, None, "Assumed", "Wattonomics 自己註明 2031–2032 年增率是線性收斂到長期成長的假設，不是證據（wattonomics/builder/build.py，2032 年毛額的說明）", "終值取 2032 年，不能建在一個上游自己說不是證據的年份上；原路徑的結果並列在 Sens 組合案例")
+inp("mk_g", "2031–2032 年設施市場年增（mk_lt＝1 時使用）", "%", -0.15, 0.0, 0.05, "Assumed", "沒有 2031 年以後的外部證據，取持平；低＝−15% 約為原路徑兩年平均（約 −19%）的較緩版本，高＝5% 約為 2030 年年增", "三情境同用；情境差距仍由 um29 表達")
+inp("px_date", "現價日", "日期", None, "=DATE(2026,11,20)", None, "Verified", CLOSES, "每週換價時自動改成最新收盤日；目標時點＝現價日＋12 個月")
+inp("ntm_w27", "同業法：目標時點起 12 個月落在 FY2027 的比例", "%", None, "=MAX(0,DATE(2027,12,31)-EDATE(px_date,12))/365", None, "Derived", "由現價日自動算", "全專案統一：同業法的 EPS＝目標時點（現價日＋12 個月）起算的未來 12 個月")
+inp("ntm_w29", "同業法：目標時點起 12 個月落在 FY2029 的比例", "%", None, "=MAX(0,EDATE(px_date,12)-DATE(2027,12,31))/365", None, "Derived", "由現價日自動算", "其餘比例為 FY2028")
 
 r = 4
 INLAST = None
@@ -249,7 +256,7 @@ HS.column_dimensions["A"].width = 40; HS.column_dimensions["F"].width = 90
 UN = wb.create_sheet("Units")
 UN["A1"] = "Units — 機房設施市場（Wattonomics v0.4.1，US$B）、Vertiv 可及市場與 Vertiv 份額（本專案推導；份額＝Vertiv 資料中心設施產品營收 ÷ 可及市場，Derived）"
 UN["A2"] = ("邊界：機櫃內（PSU、電源櫃、冷板、機櫃內歧管、BBU）屬 IT 端（台達電），不計入；機櫃外（UPS、配電、CDU、冰水機、CRAH）屬設施端。Vertiv 可及市場＝配電＋UPS＋冷卻，發電機組不計（Vertiv 非主要供應商）。"
-            "2030–2032 年同樣讀 Wattonomics（v0.2.0 起；2030 年回升、2031–2032 年下降），舊版 2030 年起改用收斂法。")
+            "2027–2030 年讀 Wattonomics。2031–2032 年 Wattonomics 的原路徑是收斂假設（上游自己註明不是證據），本模型基準改為持平（In 頁 mk_lt、mk_g；Assumed），原路徑保留在第 8 列並列。")
 hdr(UN, 3, ["項目", "單位", "2025", "2026", "2027", "2028", "2029", "2030", "2031", "2032", "說明"])
 UC = {y: "CDEFGHIJ"[y - 2025] for y in range(2025, 2033)}
 for i, (nm, lab) in enumerate((("dist", "配電"), ("ups", "UPS"), ("cool", "冷卻"), ("gen", "發電機組（不計入可及市場）")), 4):
@@ -271,6 +278,11 @@ for c in "CD": UN[f"{c}11"].number_format = "#,##0.00"; UN[f"{c}12"].number_form
 UN.cell(12, 11, "FY2025 份額高於 FY2026：Wattonomics 市場以裝機年度計支出，Vertiv 於出貨認列，backlog（FY2025 底 150 億美元）使營收落後支出；份額的區間進 Sens（dcp_26 與 rel 兩組鍵）")
 UN.cell(13, 1, "Vertiv 營收 ÷ Wattonomics 設施支出合計（對照）"); UN["C13"] = "=a25_rev/C9"; UN["D13"] = "=a26_rev/D9"
 for c in "CD": UN[f"{c}13"].number_format = "0.0%"
+UN.cell(14, 1, "可及市場（本模型採用；2031–2032 年依 In 頁 mk_lt、mk_g）"); UN.cell(14, 2, "US$B"); UN.cell(15, 1, "採用的可及市場年增"); UN.cell(15, 2, "%")
+for y, c in UC.items():
+    UN[f"{c}14"] = f"={c}8" if y < 2031 else f"=IF(mk_lt=1,{chr(ord(c) - 1)}14*(1+mk_g),{c}8)"; UN[f"{c}14"].number_format = "#,##0.00"
+    if y > 2025: UN[f"{c}15"] = f"={c}14/{chr(ord(c) - 1)}14-1"; UN[f"{c}15"].number_format = "0.0%"
+UN.cell(14, 11, "PL 頁讀這一列；第 8 列是 Wattonomics 原路徑，供對照")
 UN.column_dimensions["A"].width = 62; UN.column_dimensions["K"].width = 90
 for c in "CDEFGHIJ": UN.column_dimensions[c].width = 12
 
@@ -292,7 +304,7 @@ def engine(ws, r0, title, s):
         ws.cell(r, 11, note); R[key] = r; r += 1
     um = {2027: "1", 2028: f"um28_{s}*mk_adj", **{y: f"um29_{s}*mk_adj" for y in (2029, 2030, 2031, 2032)}}
     FY_P = (2027, 2028, 2029, 2030, 2031, 2032)
-    row("mkt", "可及市場（Wattonomics 配電＋UPS＋冷卻）× 情境倍數", "US$B", {2025: "=Units!C8", 2026: "=Units!D8", **{y: f"=Units!{UC[y]}8*{um[y]}" for y in FY_P}}, "#,##0.00", "FY2030–FY2032 沿用 2029 年情境倍數（v0.2.0 起讀市場）")
+    row("mkt", "可及市場（Wattonomics 配電＋UPS＋冷卻）× 情境倍數", "US$B", {2025: "=Units!C14", 2026: "=Units!D14", **{y: f"=Units!{UC[y]}14*{um[y]}" for y in FY_P}}, "#,##0.00", "讀 Units 第 14 列；FY2030–FY2032 沿用 2029 年情境倍數；2031–2032 年基準持平（Assumed）")
     row("sh0", "Vertiv 份額（FY2026 校準）", "%", {2026: f"=D{r + 2}/D{R['mkt']}"}, "0.0%", "Derived：資料中心設施產品營收 ÷ 可及市場")
     row("rel", "份額相對值（÷ FY2026）", "x", {2026: "=1", **{y: f"=rel_{min(y, 2029) % 100}" for y in FY_P}}, "0.00", "FY2030 起沿用 FY2029")
     # 並列讀法（lt_sw＝1）：公司 2030 年目標的營收路徑；rev 在 dcp、oth 之後兩列

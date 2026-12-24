@@ -170,7 +170,7 @@ SPEC = {
     ["FY2026 錨點（第三季實績與第四季假設）", ["q3_rev", "q3_gp", "q3_op", "q3_pti", "q3_ni", "q3_eps", "q4g", "q_gm", "q_opx", "q_nop", "q_nir", "q_sh"]],
     ["營業費用、業外、稅與股數（FY2027 起）", ["phi", "opx_adj", "nop_f", "nir_f", "sh_g"]],
     ["匯率", ["fx"]],
-    ["股價與目標價規則", ["px", "pe_ttm", "tp_wA", "tp_wB", "tp_wC", "tp_w_dcf", "cons_tp", "cons_feps"]],
+    ["股價與目標價規則", ["px", "pe_ttm", "tp_wA", "tp_wB", "tp_wC", "tp_w_dcf", "cons_tp", "cons_feps", "px_date", "ntm_w27", "ntm_w29"]],
     ["延伸期收斂法（FY2030–FY2032）", ["tp_g", "fade_gA", "fade_gB", "fade_gC", "nim10_f"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_du", "beta_de", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "mi_p", "thai_mv", "bs_date", "stub_frac", "stub_div", "sh_v"]],

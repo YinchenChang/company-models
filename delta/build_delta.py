@@ -159,16 +159,15 @@ V2 = {'name': '台達電',
  'keys': {'rev': 'rev', 'ni': 'ni', 'sh': 'sh_', 'eps': 'eps'},
  'roe': ('=AVERAGE(0.1661,0.1547,0.2246)', 'stockanalysis 比率頁（Return on Equity）：FY2023 16.61%、FY2024 15.47%、FY2025 22.46%', '單一來源；近 12 月 29.97%（同站）'),
  'cons_tp': (2502.36, 'stockanalysis 個股與 forecast 頁（S&P Global）22 位分析師平均 2,502（中位數 2,500），頁面時間 2026-10-22', '第二來源：未找到'),
- 'cons_feps': ('=60.46', 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 60.46 元'),
- 'peers': [('Vertiv', 'VRT', '=166.24/9.874', '2026-11-20'), ('Eaton', 'ETN', '=311.33/16.44', '2026-11-20'), ('Schneider Electric', 'SU.PA', '=226.55/12.59', '2026-11-20'), ('光寶科（Lite-On）', '2301.TW', '=175.5/(255.5/19.7)', '2026-11-20')],
- 'peer_src': {'VRT': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 9.874 美元', 'ETN': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 16.44 美元',
-              'SU.PA': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 12.59 歐元', '2301.TW': 'stockanalysis 個股頁 2026-10-22：價格 255.5 ÷ Forward PE 19.70（光寶科模型 cons_feps 同一筆；3Q26 財報前的共識，沒有取得更新值）'},
+ 'cons_feps': ('=59.9605', 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權到 12-23；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 59.96 元'),
+ 'peers': [('Vertiv', 'VRT', '=166.24/9.8152', '2026-11-20'), ('Eaton', 'ETN', '=311.33/16.44', '2026-11-20'), ('Schneider Electric', 'SU.PA', '=226.55/12.5413', '2026-11-20'), ('光寶科（Lite-On）', '2301.TW', '=175.5/15.2308', '2026-11-20')],
+ 'peer_src': {'VRT': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權到 12-23；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 9.82 美元', 'ETN': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 16.44 美元',
+              'SU.PA': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權到 12-23；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 12.54 歐元', '2301.TW': 'stockanalysis（S&P Global）2026-12-23，11 位分析師，3Q26 財報後：FY2026 11.25 元、FY2027 15.32 元，依月份加權：15.23 元（光寶科模型 cons_feps 同一筆）'},
  'peer_note': 'AI 資料中心電源與電氣同業：Vertiv、Eaton、Schneider Electric、光寶科（券商常用比較組）。麥格米特（002851.SZ）為 A 股，依規則不列。非 A 股公司的同業名單不放中國 A 股（A 股有結構性溢價；Andy 2026-10-25 11:53）',
- 'fwd_w': (0.16666666666666666, 0.8333333333333334),
- 'fwd_note': '約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）',
+ 'fwd_note': '目標時點＝現價日＋12 個月，起算未來 12 個月；FY2027／28／29 的比例由現價日自動算（In 頁 ntm_w27、ntm_w29；全專案統一）。前一版為 2／12 × FY2027＋10／12 × FY2028',
  'pe10': None,
  'px_note': '現價＝In 頁 px（2026-11-20 收盤 900；Yahoo Finance 日線收盤）',
- 'method': 'DCF（v0.5 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（股權報酬視為費用），以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 台灣 10 年期公債殖利率)、RONIC＝WACC；ke＝rf＋β ×（ERP 5%＋台灣國家風險溢酬），β 為自算產業 β（TW 散熱／電源同業中位數，Blume 調整）依台達電 D／E 重新加槓桿；EV 加淨現金與長期投資、扣非控制權益 ÷ 股數，以 ke 推到 12 個月後並扣除期間股利（DCF 頁；tools/fcff_dcf.py）。FY2027–29 驅動因子、FY2030–32 收斂法。Comparable：Vertiv、Eaton、Schneider、光寶科前瞻 P/E '
+ 'method': 'DCF（v0.5 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（股權報酬視為費用），以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 台灣 10 年期公債殖利率)、RONIC＝WACC；ke＝rf＋β ×（ERP 5%＋台灣國家風險溢酬），β 為自算產業 β（TW 散熱／電源同業中位數，Blume 調整）依台達電 D／E 重新加槓桿；EV 加淨現金與長期投資、按獲利占比扣少數股權（mi_p）÷ 股數，以 ke 推到 12 個月後並扣除期間股利（DCF 頁；tools/fcff_dcf.py）。FY2027–29 驅動因子、FY2030–32 收斂法。Comparable：Vertiv、Eaton、Schneider、光寶科前瞻 P/E '
            '中位數；歐美電氣大廠業務組合較成熟、成長較低，台達電歷來倍數較高，偏低估。情境對應：A＝樂觀、B＝基準、C＝保守（原顆數情境）。',
  'readme_val': '估值：Val 第 0 節目標價＝0.5 × DCF 目標價（v0.5 起為標準版：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，FY2027–FY2032 明確期＋終值，以 WACC 折現；ke＝rf＋β ×（ERP＋國家風險溢酬）、g＝MIN(3%, rf)、RONIC＝WACC，三情境權重 0.3／0.5／0.2，以 ke 推到 12 個月後並扣期間股利；明細見 DCF 頁）＋0.5 × Comparable 目標價（Vertiv、Eaton、Schneider Electric、光寶科 前瞻 '
                'P/E 中位數 × 12 個月後前瞻 EPS）；另列 Comparable 單獨目標價、市場共識目標價與差距拆解（EPS 因素、倍數因素）、DCF 價格帶、十年 P/E 分位檢查（只作檢查）。',
@@ -176,7 +175,7 @@ V2 = {'name': '台達電',
                 '與十年平均的中點、C＝十年平均；十年平均淨利率未找到，依工作單以 FY2029 × 0.8 替代，Assumed；PL 延伸表灰底）。(2) Val 第 0 節目標價＝DCF 與 Comparable 加權（tp_w_dcf＝0.5）；v0.1.1 的「0. 目標價與上檔空間」改名「舊法：規則值情境加權（參考）」保留，不再是目標價。(3) Sens '
                 '新增目標價參數（tp_r ±1pt、tp_g ±1pt、tp_w_dcf 0.4／0.8）。(4) Recon 新增目標價對帳。(5) 現價：2026-10-23 收盤 1,605 已是最新（markets/invest_map/data/prices.csv 同值，單一來源），未變動。 新增內容一律放在各頁既有內容之後，FY2025–FY2029 '
                 '既有數值不變。',
-                '情境對應：A＝樂觀（原始顆數）、B＝基準（CY2028 顆數 ×0.8、CY2029 ×0.85）、C＝保守（CY2028–29 ×0.6），即原本的三個顆數情境。三情境在 FY2028 前完全相同（只差顆數係數，從 CY2028 起），DCF 三情境仍照算，差異來自 FY2028 之後（含 FY2030 起的收斂法）。',
+                '情境對應：A＝樂觀（原始顆數）、B＝基準（CY2028 顆數 ×0.8、CY2029 ×0.85）、C＝保守（係數見輸入表 um28_C、um29_C），即原本的三個顆數情境。三情境在 FY2028 前完全相同（只差顆數係數，從 CY2028 起），DCF 三情境仍照算，差異來自 FY2028 之後（含 FY2030 起的收斂法）。',
                 '先驗：v0.1 的 Andy 合理 P/E 25x 對照（Val 第 5 節）保留不動，不進目標價；本版未新增先驗。']}
 sec("J. 目標價（DCF 與 Comparable 加權）與收斂法參數（v0.2 新增；黃底＝Assumed，Andy 可改）")
 inp("tp_g", "PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.5 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）", "%", None, 0.04, None, "Assumed", "Andy 可改（工作單預設 4%）", "v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）")
@@ -385,7 +384,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — 台達電損益（十億新台幣；EPS 新台幣；歸屬母公司）。FY2025A 實績、FY2026 錨點（1H26 實績＋3Q26 營收實績＋假設），FY2027 起為模型。FY(t)＝CY(t)。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026–FY2027 三情境相同（顆數係數從 CY2028 開始）"
 PB = {}; r0 = 80
-SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）", "B": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85", "C": "情境 C：CY2028–29 顆數 ×0.6"}
+SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）", "B": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85", "C": "情境 C：CY2028–29 顆數打折更多（係數見輸入表 um28_C、um29_C）"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -578,7 +577,7 @@ for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
 put_case(nn, "顆數情境 B", "CY2028 ×0.8、CY2029 ×0.85", PB["B"], "PL!")
-put_case(nn + 1, "顆數情境 C", "CY2028–29 ×0.6", PB["C"], "PL!")
+put_case(nn + 1, "顆數情境 C", "CY2028–29 係數見輸入表 um28_C、um29_C", PB["C"], "PL!")
 assert nn + 3 < 40
 SENS_N = len(cases)
 SE.cell(nn + 3, 1, "讀法：FY2027 三情境相同；顆數情境 B、C 的差異從 FY2028 起。每個案例的 FY2026 有效份額與液冷每 GW 依該案例重算，所以 FY2026 恆等於錨點。「電源內容」案例的 FY2026 份額會反向調整（內容低 → 份額高），所以只影響 FY2027 起的成長路徑。")
@@ -736,8 +735,8 @@ DCFW = wb.create_sheet("DCF")
 DCFW["A1"] = ("DCF — 標準版（v0.5）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（期中慣例；FY2027 起整年）；"
               "終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py；規格 docs/plan/個股DCF標準規格.md v1.0")
 DCFW["A2"] = ("EBIT：FY2027–FY2029 取 PL 推導區塊「營業利益」；FY2030–FY2032（PL 延伸表只有淨利）由淨利還原：EBIT＝淨利 ÷ nir_f − nop_f（nir_f＝歸屬母公司淨利 ÷ 稅前，與延伸表同口徑）。"
-              "NOPAT＝EBIT ×（1 − tax_w），為合併口徑（含非控制權益），評價時扣非控制權益（v0.5.3 起台達泰國用市值、其餘帳面）；業外收益不進 NOPAT，現金與長期投資另在評價時加入。"
-              "折舊攤銷、資本支出、營運資金：近三年實績占營收比例（In 頁 fc_da、fc_cx、fc_wc），FY2029 起資本支出比例線性收斂到 FY2032 穩態 fc_cx_ss。v0.5.3：淨現金由資產負債表日 2026-09-30 滾到評價日（＋4Q26 季度 FCFF（Q 頁 E 欄）− 已宣告股利；Val 0.1 節；v0.5.2 誤用 FY2027 FCFF × stub_frac）。非控制權益：v0.5.3 起台達泰國（上市）用市值、其餘帳面。")
+              "NOPAT＝EBIT ×（1 − tax_w），為合併口徑（含非控制權益），評價時按少數股東占獲利的比例扣（v0.6.0；市價只用於 WACC 權重與並列讀法）；業外收益不進 NOPAT，現金與長期投資另在評價時加入。"
+              "折舊攤銷、資本支出、營運資金：近三年實績占營收比例（In 頁 fc_da、fc_cx、fc_wc），FY2029 起資本支出比例線性收斂到 FY2032 穩態 fc_cx_ss。v0.5.3：淨現金由資產負債表日 2026-09-30 滾到評價日（＋4Q26 季度 FCFF（Q 頁 E 欄）− 已宣告股利；Val 0.1 節；v0.5.2 誤用 FY2027 FCFF × stub_frac）。少數股權：v0.6.0 起按獲利占比扣，不扣市價。")
 FY_X = list(range(2027, 2033))
 # 第三輪修正（fixes_round3 第 2、25 項）：stub 期（2026-10-01～12-31）FCFF 改用模型季度數 4Q26（Q 頁 E 欄），不用 FY2027 全年：
 # 4Q26 營業利益 ×（1 − tax_w）＋ 4Q26 營收 ×（fc_da − fc_cx − fc_cx_d）− fc_wc × FY2026 營收增量 × stub_frac（三情境相同；Sens 視為常數）
@@ -766,8 +765,7 @@ for nm, tk, pe, dt in V2["peers"]:
     V.cell(r_, 4, dt); V.cell(r_, 5, f"第三輪修正；px1120：P/E＝Yahoo Finance 日線收盤 2026-11-20（v0.5.8 為 11-13 收盤）÷ 資料商前瞻 EPS（{V2['peer_src'][tk]}）"); V.cell(r_, 6, "Interested-party（賣方共識）"); r_ += 1
 P2 = r_ - 1; T["p1"], T["p2"] = P1, P2
 tset(r_, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{P1}:C{P2})", None, None], "0.0", V2["peer_note"]); r_ += 1
-w1, w2 = V2["fwd_w"]
-tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*({w1}*PL!{XC[2027]}{XR[s]['eps']}+{w2}*PL!{XC[2028]}{XR[s]['eps']})" for s in SC), None, None], V2["epsfmt"], V2["fwd_note"]); r_ += 1
+tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(ntm_w27*PL!{XC[2027]}{XR[s]['eps']}+(1-ntm_w27-ntm_w29)*PL!{XC[2028]}{XR[s]['eps']}+ntm_w29*PL!{XC[2029]}{XR[s]['eps']})" for s in SC), None, None], V2["epsfmt"], V2["fwd_note"]); r_ += 1
 tset(r_, "comptp", "Comparable 目標價", [f"=B{T['pmed']}*B{T['feps']}", None, None], V2["pxfmt"], "同業中位數 × 上列 EPS"); r_ += 2
 V.cell(r_, 1, "0.3 結論").font = BOLD; r_ += 1
 hdr(V, r_, ["項目", "數值", "", "", "說明"]); T["h3"] = r_; r_ += 1
@@ -1074,6 +1072,18 @@ else:   # 兩讀數快照重建（COORD_RUN）：v0.6.0 的口徑改寫會影響
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import v060_post as P60
     print(P60.apply(wb, None, PB, FC))
+# 複核後新增：同業法的期間由現價日自動算（全專案統一：目標時點＝現價日＋12 個月，起算未來 12 個月）；放在輸入頁最後，不位移既有列
+from openpyxl.workbook.defined_name import DefinedName as _DN
+_r = IN.max_row + 2
+IN.cell(_r, 1, "O. 目標時點與同業法期間（由現價日自動算）").font = BOLD
+for _k, _l, _u, _f, _t, _s1, _s2 in (
+        ("px_date", "現價日", "日期", "=DATE(2026,11,20)", "Verified", "markets/prices/closes_latest.csv 收盤日", "每週換價時自動改成最新收盤日；目標時點＝現價日＋12 個月"),
+        ("ntm_w27", "同業法：目標時點起 12 個月落在 FY2027 的比例", "%", "=MAX(0,DATE(2027,12,31)-EDATE(px_date,12))/365", "Derived", "由現價日自動算", "全專案統一：同業法的 EPS＝目標時點起算的未來 12 個月"),
+        ("ntm_w29", "同業法：目標時點起 12 個月落在 FY2029 的比例", "%", "=MAX(0,EDATE(px_date,12)-DATE(2027,12,31))/365", "Derived", "由現價日自動算", "其餘比例為 FY2028")):
+    _r += 1
+    for _c, _v in ((1, _k), (2, _l), (3, _u), (5, _f), (7, _t), (8, _s1), (9, _s2)): IN.cell(_r, _c, _v)
+    IN.cell(_r, 5).number_format = "yyyy-mm-dd" if _k == "px_date" else "0.0%"
+    wb.defined_names[_k] = _DN(_k, attr_text=f"In!$E${_r}")
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "delta")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("DELTA_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
