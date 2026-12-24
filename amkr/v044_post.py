@@ -398,8 +398,8 @@ def sens_tor(wb, here):
         ("同業比較法不做相對倍數調整（改用市場主流同業法；只有低案）", f"=tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}", None, "Val 頁：Comparable（未調整）取代調整後值"),
         ("DCF 在加權中的權重 0%（只看同業比較法）／100%（只看現金流折現）（基準＝50%）", f"={cadj}", f"={dcf}", "Val 頁：Comparable（調整後）與 DCF 目標價"),
         ("情境權重 全押保守情境 C／全押樂觀情境 A（基準＝A 30%、B 50%、C 20%）",
-         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['C']}+10/12*PL!F{epr['C']})",
-         f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['A']}+10/12*PL!F{epr['A']})", "Val 頁：單一情境的 DCF 價值與 PL 頁該情境前瞻 EPS"),
+         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(fwd_w27*PL!E{epr['C']}+fwd_w28*PL!F{epr['C']}+fwd_w29*PL!G{epr['C']})",
+         f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(fwd_w27*PL!E{epr['A']}+fwd_w28*PL!F{epr['A']}+fwd_w29*PL!G{epr['A']})", "Val 頁：單一情境的 DCF 價值與 PL 頁該情境前瞻 EPS"),
     ]
     for labl, lo, hi, note in frame:
         SE.cell(r, 1, labl)
@@ -543,7 +543,7 @@ def coord_c0(wb, SIL):
     C.cell(r, 1, "E. C0（實績）：公司實績 vs 層級隱含值（規則 v1.4.2 C0 第 2 點；Andy 11-14 17:40 固定規格；差距超過 ±15% 且兩讀數同號標「對帳中」）").font = BOLD
     R["E"] = r; r += 1
     C.cell(r, 1, "比較方法：個股側只用公司已公布實績（SEC 10-Q，Verified：合併營收、產品組別營收為美元金額；終端市場只揭露整數百分比，美元值＝揭露比重 × 合併營收，Derived，捨入誤差約 ±0.5 個百分點，運算約 ±2%）；"
-                 "層級側用 Siliconomics v0.24 同口徑隱含值。時差：層級值為日曆年 CY2026，艾克爾會計年度＝日曆年；主讀數＝2026 年 1–3Q 累計實績 vs 層級 CY2026 × 9 ÷ 12（線性時差近似，Derived）；"
+                 "層級側用 Siliconomics " + SIL.VERSION + " 同口徑隱含值。時差：層級值為日曆年 CY2026，艾克爾會計年度＝日曆年；主讀數＝2026 年 1–3Q 累計實績 vs 層級 CY2026 × 9 ÷ 12（線性時差近似，Derived）；"
                  "第二讀數＝3Q26 × 4 vs 層級 CY2026（約等於 3Q 中點的年化速率；3Q 落在年度後半，成長年中偏高、3Q 營收較 2Q 變動不大時兩讀數接近）。"
                  "判定：兩讀數差距都超過 ±15% 且同號＝對帳中；只有一個超過＝時差邊界（參考）；都在內＝一致；層級側沒有同口徑隱含值＝無可比實績（不以模型預測或同源值補位）。"
                  "公司指引、賣方估計、本模型自己的推算只列參考，不判定。本表「無可比實績」是指層級側沒有同口徑值（合併營收、產品組別、運算終端的公司實績都存在）；AI 先進封裝（2.5D、HDFO）則是公司側也沒有金額實績。")
@@ -571,7 +571,7 @@ def coord_c0(wb, SIL):
 
     row("合併營收（US$M）", f"=E{r_rev}", f"=D{r_rev}*4", "無同口徑隱含值",
         "公司實績：合併營收 1Q26 1,684.701、2Q26 1,897.965、3Q26 1,990.557（SEC 10-Q 合併損益表；輸入區；Verified；與 Q 頁 C4:E4 相差 < 0.1，見檢查列）。"
-        "層級側：Siliconomics v0.24 沒有艾克爾或封測服務的營收（層級內與封測相關者只有委外補充 CoWoS 月產能，單位與口徑皆不同）。無可比實績：缺層級的封測營收市場與艾克爾份額")
+        "層級側：Siliconomics " + SIL.VERSION + " 沒有艾克爾或封測服務的營收（層級內與封測相關者只有委外補充 CoWoS 月產能，單位與口徑皆不同）。無可比實績：缺層級的封測營收市場與艾克爾份額")
     row("先進產品組（Advanced products：覆晶、記憶體、晶圓級與相關測試；US$M）", f"=E{r_adv}", f"=D{r_adv}*4", "無同口徑隱含值",
         "公司實績：先進產品組營收 1Q26 1,372.001、2Q26 1,556.676、3Q26 1,631.580（SEC 10-Q 附註 2「net sales by product group」；輸入區；Verified）。"
         "此口徑含手機覆晶等非 AI 產品，不等於 AI 先進封裝；層級側無封裝市場值，無可比實績（缺層級的先進封裝美元市場與艾克爾份額）")
@@ -587,7 +587,7 @@ def coord_c0(wb, SIL):
     c = C.cell(r, 3, f"=PL!D{r_ai}/1000"); c.number_format = "0.00"
     C.cell(r, 4, "—")
     C.cell(r, 5, "參考（不判定）")
-    C.cell(r, 6, "B 欄＝外部估計 OSAT 先進封裝可服務市場約 US$0.5B／GW（艾克爾投資人日；In 頁 tam_gw，Interested-party；第二來源未找到）× Siliconomics v0.24 SIF_DeployGW_Base CY2026（上方「層級之間」第一列，約 23.4 GW）；"
+    C.cell(r, 6, "B 欄＝外部估計 OSAT 先進封裝可服務市場約 US$0.5B／GW（艾克爾投資人日；In 頁 tam_gw，Interested-party；第二來源未找到）× Siliconomics " + SIL.VERSION + " SIF_DeployGW_Base CY2026（上方「層級之間」第一列，約 23.4 GW）；"
                  "該說法的投影片為 2025–2030E 口徑，套用到 CY2026 有時間口徑落差；C 欄＝本模型 FY2026 AI 先進封裝營收（情境 B，PL 頁，Derived：模型值、不是公司實績）。C ÷ B 見 G 欄（同 Recon 頁 C 節）。這是模型值對外部估計，不是公司實績對層級隱含值，不是 C0 證據、不判定。"
                  "若要可判定，需 Siliconomics 補 OSAT 先進封裝美元市場（或委外 CoWoS 每片價格）與艾克爾份額，或公司揭露 AI 先進封裝金額。")
     C.cell(r, 7, f'=TEXT(C{r}/B{r},"0.0%")&"（模型 ÷ 外部估計）"')
@@ -683,7 +683,7 @@ def readme13(wb, RVA, PLA, TO):
         T(" 美元與同業比較法（相對倍數調整後）"), f'TEXT({cadj},"0.00")', T(" 美元各占一半；市場共識 "), 'TEXT(cons_tp,"0.0")', T(" 美元（賣方平均）高於本模型，差距來自前瞻 EPS（本模型"), f'IF({geps}>=0,"高 ","低 ")', f'TEXT(ABS({geps}),"0%")',
         T("）與倍數（共識隱含倍數"), f'IF({gmul}>=0,"高於","低於")', T("同業中位數 "), f'TEXT(ABS({gmul}),"0%")', T("）。"))
     put("o2", T("核心問題一：AI 先進封裝占營收 FY2026 "), f'TEXT(PL!D{aish["B"]},"0.0%")', T(" → FY2028 三情境 "), f'TEXT(PL!F{aish["C"]},"0%")', T("～"), f'TEXT(PL!F{aish["A"]},"0%")', T("，分歧來自 AI 加速器顆數。FY2027 EPS "),
-        f'TEXT(PL!E{epr["C"]},"0.00")', T("～"), f'TEXT(PL!E{epr["A"]},"0.00")', T(" 美元，FY2028 "), f'TEXT(PL!F{epr["C"]},"0.00")', T("～"), f'TEXT(PL!F{epr["A"]},"0.00")', T(" 美元；情境 C（顆數 ×0.6、通訊下滑）的 FY2028 EPS 比情境 A 低 "),
+        f'TEXT(PL!E{epr["C"]},"0.00")', T("～"), f'TEXT(PL!E{epr["A"]},"0.00")', T(" 美元，FY2028 "), f'TEXT(PL!F{epr["C"]},"0.00")', T("～"), f'TEXT(PL!F{epr["A"]},"0.00")', T(" 美元；情境 C（顆數與通訊下滑）的 FY2028 EPS 比情境 A 低 "),
         f'TEXT(1-PL!F{epr["C"]}/PL!F{epr["A"]},"0%")', T("。"))
     put("o3", T("核心問題二：亞利桑那在 FY2027–FY2028 是成本、FY2029 才改善。亞利桑那毛利 ÷ 營收（情境 B）FY2027 "), f'TEXT(PL!E{azi},"+0.0%;-0.0%")', T("、FY2028 "), f'TEXT(PL!F{azi},"+0.0%;-0.0%")', T("、FY2029 "),
         f'TEXT(PL!G{azi},"+0.0%;-0.0%")', T("；毛利率三情境 FY2028 約 "), f'TEXT(PL!F{gmr["A"]},"0.0%")', T("／"), f'TEXT(PL!F{gmr["B"]},"0.0%")', T("／"), f'TEXT(PL!F{gmr["C"]},"0.0%")', T("。折舊與資本支出占營收高，現金流折現因此低於現價。"))

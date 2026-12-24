@@ -28,7 +28,7 @@ q_nonop,0,US$M,Assumed,-10,10,1Q26 −4.0、2Q26 +3.3（公司）,,3Q、4Q26 營
 q_tax,0.2,%,Interested-party,0.15,0.22,公司全年規劃 20%（1Q26 法說）,,3Q、4Q26 有效稅率,3Q26 指引淨利 180–205 與營業利益推得約 20%,
 q_nci,1.0,US$M,Derived,,,1Q26 0.6、2Q26 1.1（公司損益表推得）,,3Q、4Q26 非控制權益（每季）,—,
 q_sh,250.0,百萬股,Derived,,,3Q26 指引淨利 180–205 ÷ EPS 0.72–0.82 ≈ 250（公司）,,3Q、4Q26 稀釋股數,2Q26 249.978（公司）,
-q_da3,190,US$M,Assumed,180,200,1Q26 171、2Q26 180（公司）；資本支出 70% 在下半年（1Q26 法說）,,3Q26 折舊攤提,—,
+q_da3,186.6,US$M,Verified,,,SEC 申報資料（10-Q，2026-09-30）：單季折舊攤提 186.6,,3Q26 折舊攤提（實績）,前版 190 為假設,
 q_da4,200,US$M,Assumed,185,215,同上,,4Q26 折舊攤提,—,
 gain25,30,US$M,Interested-party,,,https://www.fool.com/earnings/call-transcripts/2026/02/09/amkor-amkr-q4-2025-earnings-call-transcript/：4Q25 毛利率 16.7% 含約 US$30M 資產出售（4Q25 法說）,,4Q25 毛利中的資產出售利益（一次性）,Futurum 2026-02 同,source
 g3_rev,2000,US$M,Interested-party,1950,2050,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000043/amkr6302026erex-991.htm,,"3Q26 營收指引（1,950–2,050 中點）",MarketBeat 2Q26 摘要同,source
@@ -49,8 +49,8 @@ cons_q3rev,2040,US$M,Interested-party,,,MarketBeat（2026-10）,,共識 3Q26 營
 apple,0.298,%,Verified,,,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/amkr-20251231.htm：Apple 29.8%、Qualcomm 11.1%；前十大 72%（10-K）,,Apple 占 FY2025 營收,2Q26 前十大 66%（公司新聞稿）；第二來源：未找到,source
 px,30.49,US$,Verified,,,Yahoo Finance 日線收盤 2026-11-05（AMKR；第 35 點統一價格日）,,股價（2026-11-05 收盤，Nasdaq）,v0.4.2 為 2026-11-04 收盤 35.66；v0.4.1 為 2026-10-23 收盤 39.30（stockanalysis）,
 pe_ttm,17.64,x,Interested-party,,,https://stockanalysis.com/stocks/amkr/,,近 12 月 P/E（stockanalysis，10-23）,companiesmarketcap 17.64,source
-fpe,14.02,x,Interested-party,,,https://stockanalysis.com/stocks/amkr/,,前瞻 P/E（stockanalysis，10-23）,—,source
-cons_feps,=39.30/fpe,US$,Derived,,,stockanalysis 前瞻 P/E 14.02（2026-10-23）,,共識前瞻 12 月 EPS（2026-10-23 股價 39.30 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
+fpe,=px/cons_feps,x,Derived,,,見下一列,,前瞻 P/E（現價 ÷ 共識未來 12 個月 EPS）,—,source
+cons_feps,2.7739,US$,Interested-party,,,stockanalysis 預測頁（2026-10-28，9 位；3Q26 財報後）：https://stockanalysis.com/stocks/amkr/forecast/,,共識前瞻 12 月 EPS（FY2026 2.50、FY2027 2.78 加權）,前版 2.803（10-23）,
 cons_tp,76.4,US$,Interested-party,65,92,stockanalysis.com：11 位分析師平均 76.40、中位數 73.50、區間 65–92（2026-10-23 擷取）,,市場共識目標價（賣方平均）,stocksguide：13 位平均 71.40（2026-10-23）；多數目標價訂於 10 月股價下跌前,
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半；v0.1 為 0.6）,,目標價中 DCF 的權重；其餘為 Comparable,—,

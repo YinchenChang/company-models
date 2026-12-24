@@ -1245,7 +1245,7 @@
       "：變動達兩位數百分比的案例"
      ],
      "sheet": "Sens",
-     "rows": "5,9,13,14,17,18,20,27,28,29,30",
+     "rows": "9,13,14,17,18,27,28,29,30",
      "label_col": "A",
      "value_col": "L",
      "fmt": "sp1",
@@ -1262,7 +1262,7 @@
       "：變動未達兩位數百分比的案例"
      ],
      "sheet": "Sens",
-     "rows": "6,7,8,10,11,12,15,16,19,21,22,23,24,25,26",
+     "rows": "5,6,7,8,10,11,12,15,16,19,20,21,22,23,24,25,26",
      "label_col": "A",
      "value_col": "L",
      "fmt": "sp1",
@@ -4796,28 +4796,28 @@
        "@Recon!J10|"
       ],
       [
-       "@Recon!A21|",
-       "@Recon!B21|n1",
-       "@Recon!C21|p1",
-       "@Recon!D21|sp1",
-       "@Recon!E21|p1",
-       "@Recon!F21|sp1",
-       "@Recon!G21|p1",
-       "@Recon!H21|sp1",
-       "@Recon!I21|",
-       "@Recon!J21|"
+       "@Recon!A25|",
+       "@Recon!B25|n1",
+       "@Recon!C25|n1",
+       "@Recon!D25|sp1",
+       "@Recon!E25|n1",
+       "@Recon!F25|sp1",
+       "@Recon!G25|n1",
+       "@Recon!H25|sp1",
+       "@Recon!I25|",
+       "@Recon!J25|"
       ],
       [
-       "@Recon!A22|",
-       "@Recon!B22|n1",
-       "@Recon!C22|n1",
-       "@Recon!D22|sp1",
-       "@Recon!E22|n1",
-       "@Recon!F22|sp1",
-       "@Recon!G22|n1",
-       "@Recon!H22|sp1",
-       "@Recon!I22|",
-       "@Recon!J22|"
+       "@Recon!A26|",
+       "@Recon!B26|n2",
+       "@Recon!C26|n2",
+       "@Recon!D26|sp1",
+       "@Recon!E26|n1",
+       "@Recon!F26|sp1",
+       "@Recon!G26|n1",
+       "@Recon!H26|sp1",
+       "@Recon!I26|",
+       "@Recon!J26|"
       ]
      ]
     },
@@ -5001,6 +5001,30 @@
        "@Recon!J20|"
       ],
       [
+       "@Recon!A21|",
+       "@Recon!B21|n1",
+       "@Recon!C21|p1",
+       "@Recon!D21|sp1",
+       "@Recon!E21|p1",
+       "@Recon!F21|sp1",
+       "@Recon!G21|p1",
+       "@Recon!H21|sp1",
+       "@Recon!I21|",
+       "@Recon!J21|"
+      ],
+      [
+       "@Recon!A22|",
+       "@Recon!B22|n1",
+       "@Recon!C22|n1",
+       "@Recon!D22|sp1",
+       "@Recon!E22|n1",
+       "@Recon!F22|sp1",
+       "@Recon!G22|n1",
+       "@Recon!H22|sp1",
+       "@Recon!I22|",
+       "@Recon!J22|"
+      ],
+      [
        "@Recon!A23|",
        "@Recon!B23|p1",
        "@Recon!C23|p1",
@@ -5024,9 +5048,6 @@
        "@Recon!I24|",
        "@Recon!J24|"
       ],
-      {
-       "sub": "@Recon!A26"
-      },
       [
        "@Recon!A27|",
        "@Recon!B27|p1",
@@ -5051,30 +5072,9 @@
        "@Recon!I28|",
        "@Recon!J28|"
       ],
-      [
-       "@Recon!A29|",
-       "@Recon!B29|n2",
-       "@Recon!C29|n2",
-       "@Recon!D29|sp1",
-       "@Recon!E29|n1",
-       "@Recon!F29|sp1",
-       "@Recon!G29|n1",
-       "@Recon!H29|sp1",
-       "@Recon!I29|",
-       "@Recon!J29|"
-      ],
-      [
-       "@Recon!A30|",
-       "@Recon!B30|n2",
-       "@Recon!C30|n2",
-       "@Recon!D30|sp1",
-       "@Recon!E30|n1",
-       "@Recon!F30|sp1",
-       "@Recon!G30|n1",
-       "@Recon!H30|sp1",
-       "@Recon!I30|",
-       "@Recon!J30|"
-      ],
+      {
+       "sub": "@Recon!A30"
+      },
       [
        "@Recon!A31|",
        "@Recon!B31|n2",

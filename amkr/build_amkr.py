@@ -185,7 +185,7 @@ inp("tax", "有效稅率（FY2027 起）", "%", 0.15, 0.20, 0.25, "Interested-pa
 inp("nci", "非控制權益（每年）", "US$M", None, 3, None, "Derived", "FY2025 2.3、1H26 1.7（公司損益表推得）", "—")
 inp("sh_g", "稀釋股數年變動", "%", -0.01, 0.0, 0.01, "Assumed", "FY2025 248.5 → 2Q26 250.0 百萬股（公司）；買回授權 US$300M（投資人日）", "零息可轉債的轉換稀釋：轉換價未找到")
 
-sec("F. FY2026 錨點（1H26 實績＋3Q26 公司指引＋4Q26 假設）")
+sec("F. FY2026 錨點（1–3Q26 實績＋4Q26 公司指引與法說）")
 for k, nm, v, lo, hi, s1 in (("g3_cm", "通訊", "=Q!E5/Q!D5-1", None, None, "high-single-digit 季減"), ("g3_cp", "運算", "=Q!E6/Q!D6-1", None, None, "近 30% 季增（AI 資料中心、HDFO 資料中心 CPU）"),
                              ("g3_au", "車用與工業", "=Q!E7/Q!D7-1", None, None, "mid-single-digit 季增"), ("g3_cs", "消費", "=Q!E8/Q!D8-1", None, None, "mid-teens 季增")):
     inp(k, f"3Q26 {nm}季增（實績；終端市場占比 × 營收）", "%", lo, v, hi, "Derived", PR3 + "：終端市場占比 通訊 37%、運算 26%、車用與工業 22%、消費 15%；2Q26 法說原說法：" + s1, "Benzinga 2026-07-28 同（運算近 30%、通訊 high-single-digit 季減）" if k in ("g3_cm", "g3_cp") else "第二來源：未找到")
@@ -200,7 +200,7 @@ inp("q_nonop", "3Q、4Q26 營業外淨額（每季）", "US$M", -10, 0, 10, "Ass
 inp("q_tax", "3Q、4Q26 有效稅率", "%", 0.15, 0.20, 0.22, "Interested-party", "公司全年規劃 20%（1Q26 法說）", "3Q26 指引淨利 180–205 與營業利益推得約 20%")
 inp("q_nci", "3Q、4Q26 非控制權益（每季）", "US$M", None, 1.0, None, "Derived", "1Q26 0.6、2Q26 1.1（公司損益表推得）", "—")
 inp("q_sh", "3Q、4Q26 稀釋股數", "百萬股", None, 250.0, None, "Derived", "3Q26 指引淨利 180–205 ÷ EPS 0.72–0.82 ≈ 250（公司）", "2Q26 249.978（公司）")
-inp("q_da3", "3Q26 折舊攤提", "US$M", 180, 190, 200, "Assumed", "1Q26 171、2Q26 180（公司）；資本支出 70% 在下半年（1Q26 法說）", "—")
+inp("q_da3", "3Q26 折舊攤提（實績）", "US$M", None, 186.6, None, "Verified", "SEC 申報資料（10-Q，2026-09-30）：單季折舊攤提 186.6", "前版 190 為假設")
 inp("q_da4", "4Q26 折舊攤提", "US$M", 185, 200, 215, "Assumed", "同上", "—")
 inp("gain25", "4Q25 毛利中的資產出售利益（一次性）", "US$M", None, 30, None, "Interested-party", FOOL4Q + "：4Q25 毛利率 16.7% 含約 US$30M 資產出售（4Q25 法說）", "Futurum 2026-02 同")
 
@@ -224,8 +224,8 @@ inp("apple", "Apple 占 FY2025 營收", "%", None, 0.298, None, "Verified", K10 
 sec("H. 價格與市場倍數")
 inp("px", "股價（2026-11-05 收盤，Nasdaq）", "US$", None, 30.49, None, "Verified", "Yahoo Finance 日線收盤 2026-11-05（AMKR；第 35 點統一價格日）", "v0.4.2 為 2026-11-04 收盤 35.66；v0.4.1 為 2026-10-23 收盤 39.30（stockanalysis）")
 inp("pe_ttm", "近 12 月 P/E（stockanalysis，10-23）", "x", None, 17.64, None, "Interested-party", SA, "companiesmarketcap 17.64")
-inp("fpe", "前瞻 P/E（stockanalysis，10-23）", "x", None, 14.02, None, "Interested-party", SA, "—")
-inp("cons_feps", "共識前瞻 12 月 EPS（2026-10-23 股價 39.30 ÷ 前瞻 P/E）", "US$", None, "=39.30/fpe", None, "Derived", "stockanalysis 前瞻 P/E 14.02（2026-10-23）", "共識前瞻 EPS 的直接數字：未找到")
+inp("fpe", "前瞻 P/E（現價 ÷ 共識未來 12 個月 EPS）", "x", None, "=px/cons_feps", None, "Derived", "見下一列", "—")
+inp("cons_feps", "共識前瞻 12 月 EPS（FY2026 2.50、FY2027 2.78 加權）", "US$", None, 2.7739, None, "Interested-party", "stockanalysis 預測頁（2026-10-28，9 位；3Q26 財報後）：https://stockanalysis.com/stocks/amkr/forecast/", "前版 2.803（10-23）")
 inp("cons_tp", "市場共識目標價（賣方平均）", "US$", 65, 76.40, 92, "Interested-party", "stockanalysis.com：11 位分析師平均 76.40、中位數 73.50、區間 65–92（2026-10-23 擷取）", "stocksguide：13 位平均 71.40（2026-10-23）；多數目標價訂於 10 月股價下跌前")
 REV10 = [3894, 4186, 4316, 4053, 5051, 6138, 7092, 6503, 6318, 6708]
 NI10 = [164, 261, 127, 121, 338, 643, 766, 360, 354, 373.9]
@@ -316,7 +316,7 @@ qrow(17, "歸屬母公司淨利", {"B": 373.9, "C": "=257.1-D17", "D": 173.8, "E
 qrow(18, "稀釋股數（百萬股）", {"B": 248.5, "C": "=2*249.83-D18", "D": 249.978, "E": "=q_sh", "F": "=q_sh"}, ann="=AVERAGE(C18:F18)", tag="Verified／Derived", s2="1Q26＝2 × 1H26 加權 − 2Q26（Derived）")
 qrow(19, "EPS（稀釋）", {c: f"={c}17/{c}18" for c in "BCDEF"}, fmt="0.00", ann="=G17/G18", tag="Derived", s1="淨利 ÷ 股數")
 qrow(20, "  公司揭露 EPS", {"B": 1.50, "C": 0.33, "D": 0.70, "E": 0.76}, fmt="0.00", ann="", tag="Verified")
-qrow(21, "折舊攤提", {"B": 642.0, "C": "=350.6-D21", "D": 180.0, "E": "=435-191-18-39", "F": "=q_da4"}, tag="Verified／Assumed", s2="投資人日：LTM 1Q26 659")
+qrow(21, "折舊攤提", {"B": 642.0, "C": "=350.6-D21", "D": 180.0, "E": "=q_da3", "F": "=q_da4"}, tag="Verified／Assumed", s2="投資人日：LTM 1Q26 659")
 qrow(22, "現金毛利（毛利＋折舊攤提）", {c: f"={c}9+{c}21" for c in "BCDEF"}, tag="Derived", s1="假設折舊攤提全數在銷貨成本（近似）")
 Q.cell(24, 1, "FY2026 錨點的檢查（參考；校準未使用券商數字）").font = BOLD
 checks = [("FY2026 營收年增", "=G4/B4-1", "0.0%"), ("FY2026 運算年增（公司 2026-02 說法：超過 20%）", "=G6/B6-1", "0.0%"),
@@ -440,7 +440,7 @@ PL["A1"] = "PL — Amkor 損益（百萬美元；EPS 美元、稀釋；歸屬母
 PB = {}; r0 = 60
 SCN_T = {"A": "情境 A：顆數基準；通訊 FY2027 +3%、之後 +4%；亞利桑那 FY2028 營收 150、FY2029 500",
          "B": f"情境 B：{UMB_T}；通訊 FY2027 0%、之後 +3%；亞利桑那 100／400",
-         "C": "情境 C：CY2028–29 顆數 ×0.6；通訊 FY2027 −6%、之後 0%（Apple 分散供應）；亞利桑那 50／250"}
+         "C": f"情境 C：{UMC_T}；通訊 FY2027 −6%、之後 0%（Apple 分散供應）；亞利桑那 50／250"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s, **_SENS_OV)
     r0 = PB[s]["end"] + 2
@@ -521,7 +521,7 @@ for k, y, lab in ((3, 2026, "現價 ÷ FY2026 EPS（錨點）"), (4, 2027, "現�
 V.cell(O + 7, 1, "未來 12 月 EPS（模型 B）≈ 0.2 × FY2026＋0.8 × FY2027"); V[f"B{O + 7}"] = f"=0.2*PL!D{SUMR[('B', 'eps')]}+0.8*PL!E{SUMR[('B', 'eps')]}"; V[f"B{O + 7}"].number_format = "0.00"
 V.cell(O + 8, 1, "  現價 ÷ 未來 12 月 EPS（模型 B）"); V[f"B{O + 8}"] = f"=px/B{O + 7}"; V[f"B{O + 8}"].number_format = "0.0"
 V.cell(O + 9, 1, "近 12 月 P/E（stockanalysis，10-23）"); V[f"B{O + 9}"] = "=pe_ttm"; V[f"B{O + 9}"].number_format = "0.0"
-V.cell(O + 10, 1, "前瞻 P/E（stockanalysis，10-23）"); V[f"B{O + 10}"] = "=fpe"; V[f"B{O + 10}"].number_format = "0.0"
+V.cell(O + 10, 1, "前瞻 P/E（現價 ÷ 共識未來 12 個月 EPS）"); V[f"B{O + 10}"] = "=fpe"; V[f"B{O + 10}"].number_format = "0.0"
 V[f"E{O + 3}"] = "FY2026 三情境相同（錨點）"; V[f"E{O + 4}"] = "FY2027 三情境只差通訊與亞利桑那啟動成本"
 CY0 = O + 12
 V.cell(CY0, 1, "2. 循環位置（本模型營收最高年；FY(t)＝CY(t)）").font = BOLD
@@ -655,8 +655,8 @@ for i, (nm, tk, pe, dt, po, pn, nt) in enumerate(PEERS, 28):
     V.cell(i, 4, "2026-11-05"); V.cell(i, 5, (f"倍數＝收盤 ÷ 未來 12 個月 EPS：{nt}（v0.5 起；公式寫成 {pe} × 現價 ÷ {po:,} 是為了接每週換價）" if nt.startswith("FactSet") else f"stockanalysis.com forward PE {pe}（{dt}，收盤 {po:,}）× 2026-11-05 收盤 {pn:,} ÷ {po:,}（Yahoo Finance 日線收盤 2026-11-05；共識 EPS 不變）{nt}")); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "台美封測同業：日月光、力成、京元電、矽格、南茂（不放 A 股：長電、通富有結構性溢價）")
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(fwd_w27*{_PE(c, 2027)}+fwd_w28*{_PE(c, 2028)}+fwd_w29*{_PE(c, 2029)})" for c in "BCD"), None, None], "0.00",
+     "目標時點＝現價日＋12 個月；前瞻 EPS＝目標時點起算未來 12 個月，依 FY2027／FY2028／FY2029 落在該區間的天數加權（權重見本頁第 36 列，隨現價日自動更新；會計年度＝日曆年）")
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -714,7 +714,7 @@ for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
 put_case(nn, "情境 B", f"{UMB_T}；通訊較弱", PB["B"], "PL!")
-put_case(nn + 1, "情境 C", "CY2028–29 顆數 ×0.6；通訊 −6%", PB["C"], "PL!")
+put_case(nn + 1, "情境 C", f"{UMC_T}；通訊 −6%", PB["C"], "PL!")
 SENS_LAST = nn + 1
 assert nn + 3 < 50
 SE.cell(nn + 3, 1, "讀法：顆數情境 B、C 的差異從 FY2028 起；FY2027 只差通訊與亞利桑那啟動成本。委外比例、份額、彈性只影響 AI 先進封裝（FY2026 約占營收一成），所以單項影響小於流通率與通訊；毛利率對流通率最敏感。")
@@ -961,7 +961,7 @@ RD.cell(r, 1, XF("重點 4：標準版 DCF（無槓桿自由現金流折現）�
 r += 1
 RD.cell(r, 1, "命題回覆（HTML 用；依本模型計算逐一回答上面三個命題）").font = Font(bold=True); r += 1
 RD.cell(r, 1, XF("AI 封裝能抵過通訊停滯嗎？答：情境 A、B 可以，情境 C 不行。EPS FY2027 → FY2028：", *_3(lambda s_: f'TEXT({_E(s_, 2027)},"0.00")&" → "&TEXT({_E(s_, 2028)},"0.00")'),
-    " 美元（情境 A／B／C）；AI 先進封裝占營收 FY2028 ", *_3(lambda s_: f'TEXT({_AI(s_, 2028)},"0.0%")'), "。情境 C 的顆數 ×0.6 與通訊下滑為假設。")); r += 1
+    " 美元（情境 A／B／C）；AI 先進封裝占營收 FY2028 ", *_3(lambda s_: f'TEXT({_AI(s_, 2028)},"0.0%")'), "。情境 C 的顆數下修與通訊下滑為假設。")); r += 1
 RD.cell(r, 1, XF("亞利桑那的代價多大？答：FY2027 啟動成本使毛利率約 ", (f'TEXT({_AZ("B", 2027)},"+0.0%;-0.0%")',), "（情境 B，亞利桑那毛利 ÷ 營收），FY2028 投產後 ", (f'TEXT({_AZ("B", 2028)},"+0.0%;-0.0%")',), "、FY2029 ", (f'TEXT({_AZ("B", 2029)},"+0.0%;-0.0%")',),
     "；補助比例低（20%）時情境 A 的 FY2028 EPS ", (f'TEXT({_SE("亞利桑那補助 20%")},{_SP})',), "。")); r += 1
 RD.cell(r, 1, XF("每股值多少？答：加權目標價約 ", (f'TEXT({_B("tpw")},"0.00")',), " 美元（DCF ", (f'TEXT({_B("dcftp")},"0.00")',), "、Comparable 相對倍數調整後 ", _T("tp_comp_adj", "0.00"), "，權重各半），比現價 ", _T("px", "0.00"), " 高 ", (f'TEXT({_B("upw")},"0.0%")',),
@@ -993,7 +993,30 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 print(_vn.apply(wb, prev='v0.4.6', ver='v0.4.7', built="2026-12-06", note='更正（Gemini G-A01 第 15 批 A01-amkr-01、02、03）——(1) 債務改本金 2,495.821 百萬美元（10-Q 附註 11；原帳面 2,466.96，差未攤銷折價與發行成本 28.586）；(2) 情境 B 顆數係數說明文字改讀 In 頁 um28_B、um29_B（原寫死 ×0.8／0.85）；(3) Coord 頁上游版號改讀現行台積電成品與 Wattonomics CURRENT（原寫死 v0.5.4、v0.3.2）。以 12 月 4 日收盤 33.31 計加權目標價 36.60 → 36.54，中立不變', short='債務改本金、情境係數與上游版號文字改讀現行值（Gemini G-A01 第 15 批）'))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.7", ver="v0.4.8", built="2026-12-21", note="Comparable 同業南茂（8150.TW）前瞻 P/E 接上每週換價（原停在 11 月 20 日收盤 61；Gemini G-A01R2 amkr-01）", short="南茂前瞻 P/E 接上每週換價"))  # v0.4.8
-print(_vn.apply(wb, prev="v0.4.8", ver="v0.5", built="2026-12-25", note="假設對齊公司 3Q26 財報與法說——(1) 4Q26 運算季增 5% → 12%、消費季減 5% → 15%，改用公司法說說法，四市場合計貼近指引中點 1,950 百萬美元；(2) 每增加 1 元營收帶來的現金毛利 0.40 → 0.45，因為 2026 下半年已實現的比率高於原假設；(3) 同業力成、京元電的未來 12 個月每股盈餘改用 3Q26 財報後的共識（14.95 → 18.41 元、11.40 → 12.91 元）。舊值、單獨影響與累加影響見資料夾 README.md", short="4Q26 分市場改用公司法說、現金流通率改 0.45、力成與京元電前瞻每股盈餘更新"))  # v0.5（見 README.md）
+print(_vn.apply(wb, prev="v0.4.8", ver="v0.5", built="2026-12-25", note="假設對齊公司 3Q26 財報與法說——(1) 4Q26 運算季增 5% → 12%、消費季減 5% → 15%，改用公司法說說法，四市場合計貼近指引中點 1,950 百萬美元；(2) 每增加 1 元營收帶來的現金毛利 0.40 → 0.45，因為 2026 下半年已實現的比率高於原假設；(3) 五家同業倍數改用跨檔共用的未來 12 個月每股盈餘（矽格是中位數，用的是財報前舊值），同業法改以目標時點起算未來 12 個月；(4) 3Q26 折舊改用實績 186.6 百萬美元。舊值、單獨影響與各種讀法見資料夾 README.md 與 Sens 頁末表", short="4Q26 分市場改用公司法說、現金流通率改 0.45、同業倍數改共用表"))  # v0.5（見 README.md）
+# 第二輪（2026-12-25）：同業倍數照共用表（收盤 ÷ 未來 12 個月每股盈餘，跨檔同值）；目標時點與前瞻權重由現價日自動算
+def _round2(wb):
+    V, I = wb["Val"], wb["In"]
+    for r, f, e in ((28, '=(2*457/33.026299)/(39.91/26.99)', 'ADS 換算：3711.TW 收盤 × 2 ÷ 美元匯率 ÷ ADS 前瞻 EPS 1.479 美元（stockanalysis 2026-10-26：收盤 39.91 ÷ Forward PE 26.99）。3Q26 財報前舊值；財報後共識沒有找到。五家中最高，不決定中位數'), (29, '=181.5/(18.4066/1)', '收盤 ÷ 未來 12 個月 EPS 18.41 元（FactSet 共識中位數，鉅亨網 2026-10-28，8 位：2026 年 12.90、2027 年 18.53 加權；https://news.cnyes.com/news/id/6639658）'), (30, '=157.5/(12.9113/1)', '收盤 ÷ 未來 12 個月 EPS 12.91 元（FactSet 共識中位數，鉅亨網 2026-11-13，15 位：2026 年 8.06、2027 年 13.02 加權；https://news.cnyes.com/news/id/6661231；3Q26 財報後）'), (31, '=128/(11.0515/1)', '收盤 ÷ 前瞻 EPS 11.05 元（stockanalysis 統計頁 2026-10-02：257.5 ÷ Forward PE 23.3）。3Q26 財報前舊值，偏低的可能性大；一家本土投顧 2026-10-07 的估計換算是 14.6 元（單一來源；https://www.ftnn.com.tw/news/585445），用它的結果並列在 README 與閱讀頁'), (32, '=61/(5.7971/1)', '收盤 ÷ 前瞻 EPS 5.797 元（stockanalysis 統計頁 2026-10-08：128.0 ÷ Forward PE 22.08）。3Q26 財報前舊值；財報後共識沒有找到'),):
+        assert V.cell(r, 1).value and V.cell(r, 6).value == "Interested-party", (r, V.cell(r, 1).value)
+        V.cell(r, 3).value = f; V.cell(r, 4).value = "2026-11-20"; V.cell(r, 5).value = e
+    assert all(V.cell(36, c).value is None for c in range(1, 7)), "Val 第 36 列不是空列"
+    V["A36"] = "目標時點起算未來 12 個月：FY2027／FY2028／FY2029 的權重"
+    V["F36"] = "=DATE(2026,11,20)"; V["F36"].number_format = "yyyy-mm-dd"
+    V["B36"] = "=MAX(0,DATE(2027,12,31)-F36-365)/365"; V["D36"] = "=MAX(0,F36+365-DATE(2027,12,31))/365"; V["C36"] = "=1-B36-D36"
+    V["E36"] = "F 欄＝現價日（每週換價時自動更新）；目標時點＝現價日＋365 天"
+    for c in "BCD": V[c + "36"].number_format = "0.0%"
+    for n, c in (("px_date", "F"), ("fwd_w27", "B"), ("fwd_w28", "C"), ("fwd_w29", "D")):
+        wb.defined_names[n] = DefinedName(n, attr_text=f"Val!${c}$36")
+    import json as _js; _S, _r = wb["Sens"], wb["Sens"].max_row + 3   # 合理讀法並列（kyec/readings.py 的整本重算快照）
+    _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "readings.json")
+    if os.path.exists(_p):
+        _J = _js.load(open(_p, encoding="utf-8")); _S.cell(_r, 1, "合理讀法並列（第二輪；換掉該項輸入後整本重算的快照，kyec/readings.py；不回饋計算）").font = Font(bold=True)
+        for _j, _h in enumerate(("讀法", "加權目標價", "相對現價", "快照狀態"), 1): _S.cell(_r + 1, _j, _h).font = Font(bold=True)
+        for _i, _d in enumerate(_J, _r + 2):
+            _S.cell(_i, 1, _d["label"]); _S.cell(_i, 2, _d["tp"]).number_format = "#,##0.00"; _S.cell(_i, 3, f"=B{_i}/px-1").number_format = "+0.0%;-0.0%"
+        _S.cell(_r + 2, 4, f'=IF(ABS(B{_r + 2}/Val!B39-1)<0.0005,"CURRENT","STALE")')
+_round2(wb)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amkr")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AMKR_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

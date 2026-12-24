@@ -129,6 +129,11 @@
      "symbol": "3711.TW",
      "text": "457",
      "anchor_close": 457.0
+    },
+    {
+     "symbol": "TWD=X",
+     "text": "33.026299",
+     "anchor_close": 33.026299
     }
    ]
   },
@@ -187,6 +192,13 @@
    "anchor": "2026-11-20",
    "symbol": "AMKR",
    "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "F36",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "AMKR"
   }
  ]
 }
