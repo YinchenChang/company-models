@@ -17,8 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_cyberagent as FX
 
-VER = "0.2"
-BUILDDATE = datetime.date(2026, 12, 3)
+VER = "0.2.1"
+BUILDDATE = datetime.date(2026, 12, 24)
 FYE = datetime.date(2027, 9, 30)
 
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價與匯率、rf（software_ai/data/tools/px.py）、
@@ -33,6 +33,10 @@ PPF = os.environ.get("CA_PEER_PS_FILE") or ("peer_ps_%s_cyberagent.json" % PX.DA
 # ---- MKT 區塊結束 ----
 PXF = "closes_%s.csv" % PX.DATE
 VALDATE = PXDATE
+_wd = lambda a, b: sum(1 for i in range(1, (b - a).days + 1) if (a + datetime.timedelta(days=i)).weekday() < 5)   # 相差營業日（只扣週末，同 NETWORKDAYS−1）
+RF_LAG = _wd(RFDATE, PXDATE)
+RF_FLAG = f"較現價日早 {RF_LAG} 個營業日，" + ("逾 2 個營業日門檻，標示逾期" if RF_LAG > 2 else "未逾期")
+RF_NOTE = re.sub(r"，早現價日[^。]*。", "。", RFC["note"] or "")   # 共用檔備註的「早現價日」是對該檔擷取時的現價日，這裡改用本檔現價日計算
 DATADATE = PXDATE          # 財報事實截止＝FY2026 全年（2026-11-11 發布）；2026-12-02 前無新季度實績（見 README）
 TGT = datetime.date(PXDATE.year + 1, PXDATE.month, PXDATE.day)
 
@@ -120,7 +124,7 @@ def g_(m, y, div=1000.0):
 
 
 put(Q, "A1", "Q — 歷史事實（決算短信、有價證券報告書、公司簡報；逐列來源。十億日圓＝百萬日圓 ÷ 1000；全文見 data/facts_cyberagent.csv）", BOLD)
-put(Q, "A2", "分部口徑：公司 FY2025 重編後口徑（含分部間營收）；FY2024 為回推值、FY2026 為億圓精度的公布值（二次來源三處一致），分部數字誤差約 ±0.05 十億日圓。分部間消除＝合併營收減四分部合計（Derived）。", None)
+put(Q, "A2", "分部口徑：公司 FY2025 重編後口徑（含分部間營收）；FY2024 為回推值（誤差約 ±0.05 十億日圓）；FY2026 取決算短信原檔的報告分部表（百萬日圓）。分部間消除＝合併營收減四分部合計（Derived）。", None)
 for j, h in enumerate(["鍵", "指標", "單位", "FY2024A", "FY2025A", "FY2026A", "標記", "來源", "來源誘因"]):
     put(Q, f"{L(j+1)}3", h, BOLD, HDR)
 _segm = "分部營收｜Media&IP"; _sega = "分部營收｜インターネット広告"; _segg = "分部營收｜ゲーム"; _segi = "分部營收｜投資育成"
@@ -129,18 +133,18 @@ _so = {"media": [g_("分部營業利益｜Media&IP", y) for y in (2024, 2025, 20
        "game": [g_("分部營業利益｜ゲーム", y) for y in (2024, 2025, 2026)]}
 _oth = [_oi[y] - _so["media"][i] - _so["ad"][i] - _so["game"][i] for i, y in enumerate((2024, 2025, 2026))]
 _qrows = [
-    ("seg_media", "Media&IP 分部營收（含分部間）", [g_(_segm, y) for y in (2024, 2025, 2026)], "Derived", "FY2025＝有價證券報告書 p.95；FY2024＝由 YoY 回推；FY2026＝公布值億圓精度（二次來源）"),
+    ("seg_media", "Media&IP 分部營收（含分部間）", [g_(_segm, y) for y in (2024, 2025, 2026)], "Derived", "FY2025＝有價證券報告書 p.95；FY2024＝由 YoY 回推；FY2026＝決算短信原檔報告分部表"),
     ("seg_ad", "インターネット広告 分部營收", [g_(_sega, y) for y in (2024, 2025, 2026)], "Derived", "同上"),
     ("seg_game", "ゲーム 分部營收", [g_(_segg, y) for y in (2024, 2025, 2026)], "Derived", "同上"),
-    ("seg_inv", "投資育成 分部營收", [g_(_segi, y) for y in (2024, 2025, 2026)], "Derived", "FY2026 為九個月累計年化估計 0.32（全年值未找到）"),
+    ("seg_inv", "投資育成 分部營收", [g_(_segi, y) for y in (2024, 2025, 2026)], "Derived", "FY2026＝決算短信原檔全年 358 百萬日圓；分部營業損益 −2,007 百萬日圓"),
     ("seg_adj", "分部間消除（＝合併營收 − 四分部合計）", None, "Derived", "由合併營收與四分部相減；FY2025 公司原表 −37.107（差 0.001）"),
     ("rev", "合併營收", [g_("合併營收", y) for y in (2024, 2025, 2026)], "Verified", "決算短信（irbank XBRL 轉載）與公司 IR 5-Year 頁"),
     ("cogs", "營業成本", [g_("營業成本", y) for y in (2024, 2025, 2026)], "Verified", "決算短信（irbank XBRL 轉載）"),
     ("oi", "合併營業利益", [_oi[y] for y in (2024, 2025, 2026)], "Verified", "決算短信"),
-    ("soi_media", "Media&IP 分部營業利益", _so["media"], "Derived", "FY2025 有價證券報告書；FY2024 前期比較值；FY2026 公布值億圓精度"),
+    ("soi_media", "Media&IP 分部營業利益", _so["media"], "Derived", "FY2025 有價證券報告書；FY2024 前期比較值；FY2026 決算短信原檔"),
     ("soi_ad", "インターネット広告 分部營業利益", _so["ad"], "Derived", "同上"),
     ("soi_game", "ゲーム 分部營業利益", _so["game"], "Derived", "同上"),
-    ("soi_oth", "投資育成＋全社費用等（＝合併營業利益 − 三分部）", _oth, "Derived", "FY2026 公司表 投資育成＋全社費用等 −16.051"),
+    ("soi_oth", "投資育成＋全社費用等（＝合併營業利益 − 三分部）", _oth, "Derived", "FY2026 決算短信：投資育成 −2.007＋全社費用等 −14.090"),
     ("pbt", "稅前利益", [g_("稅前利益", y) for y in (2024, 2025, 2026)], "Verified", "決算短信"),
     ("ptot", "當期淨利（含非控制權益）", [g_("稅前利益", y) - g_("所得稅", y) for y in (2024, 2025, 2026)], "Derived", "稅前利益 − 所得稅"),
     ("nio", "歸屬母公司淨利", [g_("歸屬母公司淨利", y) for y in (2024, 2025, 2026)], "Verified", "決算短信"),
@@ -201,7 +205,7 @@ SNAPSRC = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0，import_token
 UE = "v0.2 改讀 unit_economics（該模型 v0.1 完成前於此自建）"
 HPOL = "docs/plan/高不確定性預估工作原則.md"
 TAN = "決算短信 2026 年 9 月期（2026-11-11）"
-SEGSRC = "data/facts_cyberagent.csv 分部列（FY2025＝有價證券報告書 p.95；FY2026＝二次來源三處一致，億圓精度）"
+SEGSRC = "data/facts_cyberagent.csv 分部列（FY2025＝有價證券報告書 p.95；FY2026＝決算短信原檔）"
 
 sec("A. 日期、現價、股數與資產負債")
 inp("data_date", f"資料截止日（最新財報＝FY2026 全年，2026-11-11 發布；現價 {PXDATE.isoformat()}）", "日期", None, DATADATE, None, "Derived", "facts_cyberagent.csv 擷取日")
@@ -213,46 +217,46 @@ inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=ED
 inp("fye", "FY2027 會計年度結束日（9 月制）", "日期", None, FYE, None, "Verified", "公司 9 月制；FY2027＝2026-10～2027-09")
 inp("px", f"現價（{PXDATE.isoformat()} 收盤）", "日圓", None, PXC["close"], None, "Verified", f"software_ai/data/px/{PXF} 代號 CYBERAGENT（{PXC['source']}）", "單一來源（Yahoo Finance 日線，未還原股利）；第二來源未取得")
 inp("sh_out", "發行股數（含庫藏，決算短信封面，2026-09-30）", "百萬股", None, FV("發行股數（含庫藏）", "2026-09-30", 1e6), None, "Verified", TAN + " 封面", "")
-inp("sh_tsy", "庫藏股（2026-09-30，封面）", "百萬股", None, FV("庫藏股數", "2026-09-30", 1e6), None, "Verified", TAN + " 封面", "J-ESOP 等股權交付信託：決算短信封面未列，未取得（無 RSU 計畫證據）", "0.000000")
-inp("opt_n", "新株予約權稀釋股數（庫藏股法；FY2025 平均股價下的值）", "百萬股", 0.0, FX.get("稀釋股數增加（FY2025 平均）：新株予約權", "FY2025") / 1e6, 2.8443, "Verified", "有價證券報告書 FY2025 p.99（普通股增加數 29,219,406＝轉換公司債 26,542,800＋新株予約權 2,676,606）", "現價低於 FY2025 平均股價，現值較小；高＝2025-09-30 未行使標的股數合計 2,844,300（履約價未取得，不做庫藏股法）", "0.000")
-inp("cb_face", "轉換公司債（2029 年到期，歐元日圓計價）面額", "十億日圓", None, 40.0, None, "Verified", "有價證券報告書 FY2025 p.99–100", "附取得條項（交付股數上限型）；發行總額 40,000 百萬日圓", "0.0")
+inp("sh_tsy", "庫藏股（2026-09-30，封面）", "百萬股", None, FV("庫藏股數", "2026-09-30", 1e6), None, "Verified", TAN + " 封面", "J-ESOP 等股權交付信託：決算短信封面未列，未取得；限制股票（譲渡制限付株式）已發行 234,192 股給 1 名董事（每股 1,281 日圓），含在發行股數內", "0.000000")
+inp("opt_n", "新株予約權稀釋股數（庫藏股法；FY2026 平均股價下的值）", "百萬股", 0.0, FX.get("稀釋股數增加（FY2026 平均）：新株予約權", "FY2026") / 1e6, 2.8443, "Verified", "決算短信 FY2026 每股資訊、有價證券報告書 FY2026 p.101（普通股增加數 29,153,234＝轉換公司債 26,509,622＋新株予約權 2,643,612）", "庫藏股法用 FY2026 平均股價，現值較小；高＝2025-09-30 未行使標的股數合計 2,844,300（履約價未取得，不做庫藏股法）", "0.000")
+inp("cb_face", "轉換公司債（2029 年到期，歐元日圓計價）面額（2026-09-30）", "十億日圓", None, 39.95, None, "Verified", "有價證券報告書 FY2026 p.83、p.103（償還預定額）", "附取得條項（交付股數上限型）；發行總額 40,000 百萬日圓，已轉換 50", "0.00")
 inp("cb_cp", "轉換公司債發行時轉換價格", "日圓", None, 1507.0, None, "Verified", "有價證券報告書 FY2025 p.100（株式の発行価格 1,507 圓）", "之後配息調整未取得；現價低於此值＝價外，視為債務")
-inp("cb_book", "轉換公司債帳面（2026-09-30）", "十億日圓", None, FV("轉換公司債（2029 年到期，帳面）", "2026-09-30"), None, "Verified", "https://irbank.net/E05072/081220261111572869/bs（決算短信 BS 轉載）")
+inp("cb_book", "轉換公司債計入債務的金額＝面額（2026-09-30）", "十億日圓", None, "=@@cb_face@@", None, "Derived", "同上列面額；帳面 40.217 含未攤銷溢價，到期償還的是面額", "v0.2 用帳面 40.217")
 inp("cb_conv", "轉換公司債是否視為轉換（現價 > 轉換價格＝1）", "旗標", None, "=IF(@@px@@>@@cb_cp@@,1,0)", None, "Derived", "價內才計入股數並從債務扣除（if-converted）；價外視為債務", "現價低於轉換價 1,507＝價外；Sens 另列轉換案", "0")
 inp("sh_dil", "評價日稀釋股數＝發行 − 庫藏 ＋ 新株予約權 ＋ 轉換公司債（價內時）", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@+@@opt_n@@+@@cb_conv@@*@@cb_face@@*1000/@@cb_cp@@", None, "Derived", "DCF 與 Comparable 規格第 3 節", "股數：已公告回購 12.0 十億日圓（2026-11-12～2027-01-29）尚未執行，不入股數與現金（中性）", "#,##0.000")
-inp("cash0", "現金及預金（2026-09-30；含代收廣告款相關資金，未拆）", "十億日圓", None, FV("現金及預金", "2026-09-30"), None, "Verified", "https://irbank.net/E05072/081220261111572869/bs（決算短信 BS 轉載）", "代理業務下現金含應付媒體款項的時間差，淨現金可能高估；應付帳款 100.8 十億日圓（FY2026）")
-inp("debt0", "有息負債：短期＋長期借入金＋轉換公司債帳面（2026-09-30）", "十億日圓", None, f"={FV('短期借入金', '2026-09-30') + FV('長期借入金', '2026-09-30')}+@@cb_book@@", None, "Derived", "irbank 決算短信 BS：短期 1.815、長期 54.472、轉換公司債 40.217", "口徑：債務本金＋融資租賃；J-GAAP 營業租賃不計入（未來最低付款 25.7 十億日圓，FY2025 有價證券報告書 p.76）；融資租賃金額未取得（有價證券報告書稱不重要）", "#,##0.000")
+inp("cash0", "現金及預金（2026-09-30）− 已決議期末股利（含代收廣告款相關資金，未拆）", "十億日圓", None, f"={FV('現金及預金', '2026-09-30')}-{FV('期末股利總額（FY2026）', '2026-09-30')}", None, "Derived", "決算短信 BS：現金及預金 234.222；期末股利每股 20 日圓、共 10.142（2026-12-18 股東常會決議，12-21 發放；決算短信、有價證券報告書 FY2026 p.42）", "9 月底除息，現價日股價已不含這筆股利，現金要先扣；代理業務下現金含應付媒體款項的時間差，淨現金可能高估；應付帳款 100.8 十億日圓（FY2026）")
+inp("debt0", "有息負債：短期＋一年內到期長期＋長期借入金＋轉換公司債面額（2026-09-30）", "十億日圓", None, f"={round(FV('短期借入金', '2026-09-30') + FV('一年內到期長期借入金', '2026-09-30') + FV('長期借入金', '2026-09-30'), 3)}+@@cb_book@@", None, "Derived", "有價證券報告書 FY2026 p.103 借入金等明細表：短期 1.815、一年內到期長期 2.110、長期 54.472；轉換公司債面額 39.950", "口徑：債務本金＋融資租賃；J-GAAP 營業租賃不計入（未來最低付款 35.1 十億日圓（2026-09-30），有價證券報告書 FY2026 p.79）；融資租賃金額未取得（有價證券報告書稱不重要）", "#,##0.000")
 inp("nd0", "淨有息負債＝有息負債 − 現金及預金（負值＝淨現金）", "十億日圓", None, "=@@debt0@@-@@cash0@@", None, "Derived", "上列兩列", "對照：公司簡報淨現金 135.6 十億日圓（定義未取得，Interested-party）", "#,##0.000")
 inp("nd_eff", "有效淨有息負債（轉換公司債價內時由債務扣除）", "十億日圓", None, "=@@nd0@@-@@cb_conv@@*@@cb_book@@", None, "Derived", "上列", "", "#,##0.000")
 inp("nci0", "非控制權益（帳面，2026-09-30）", "十億日圓", None, FV("非控制權益（帳面）", "2026-09-30"), None, "Verified", "https://irbank.net/E05072/081220261111572869/bs", "FY2026 非控制權益淨利 11.6 十億日圓；Cygames 等子公司之少數股權（構成未取得）；只扣一次（G8）")
 inp("nci_mult", "非控制權益估值倍數（帳面＝1）", "倍", 1.0, 1.5, 2.5, "Assumed", "非控制權益淨利 11.6 ÷ 帳面 86.8＝13% 報酬，按市場本益比約 15 倍估值應高於帳面；無獨立估值", "預設 1.5 倍為判斷")
 inp("ivs0", "投資有價證券（帳面，2026-09-30）", "十億日圓", None, FV("投資有價證券", "2026-09-30"), None, "Verified", "https://irbank.net/E05072/081220261111572869/bs", "含策略性持股與投資育成；只進 DCF 股權價值（P/S 市值已含）")
-inp("ivs_pct", "投資有價證券計入股權價值的比例", "%", 0.0, 0.5, 1.0, "Assumed", "帳面價值與市值差未取得；折半為判斷", "", "0%")
+inp("ivs_pct", "投資有價證券計入股權價值的比例", "%", 0.0, 0.5, 1.0, "Assumed", "其他有價證券 31.955 已按市價列帳；有市價的關係會社株式帳面 1.910、市價 7.871（多 5.960），其餘約 11.7 無市價（有價證券報告書 FY2026 p.82）。折半為判斷：變現稅負與策略性持股", "全額計入見高案；關係會社市價差約每股 12 日圓，未計入基準", "0%")
 
 sec("B. 營收：インターネット広告（命題模組：廣告營收 × 搜尋占比 × 分流／轉換／回收）")
 inp("adg27", "廣告基礎成長：FY2027（無 AI 影響的有機成長）", "%", 0.0, 0.05, 0.08, "Assumed", "FY2024／FY2025／FY2026 分部營收年增 7.4%／6.1%／5.7%（Q 頁 Derived），逐年遞減；公司未給分部指引", "", "0.0%")
 inp("adg33", "廣告基礎成長：FY2033（線性收斂）", "%", 0.0, 0.03, 0.05, "Assumed", "無證據，收斂到名目成長附近", "", "0.0%")
 inp("srch_sh", "搜尋型廣告占廣告分部營收比例（受聊天介面分流影響的部分）", "%", 0.20, 0.35, 0.50, "Assumed", "未找到：公司不揭露搜尋與社群、影片等類別占比", "缺：廣告分部按媒體類別（搜尋／社群／影片）占比；取得後本列可改 Derived", "0%")
-inp("div_A", "情境 A：FY2033 搜尋查詢分流到聊天介面的占比", "%", None, 0.10, None, "Assumed", "無證據；A＝分流小", "", "0%")
-inp("div_B", "情境 B：FY2033 搜尋查詢分流占比", "%", None, 0.20, None, "Assumed", "無證據；基準", "", "0%")
-inp("div_C", "情境 C：FY2033 搜尋查詢分流占比", "%", None, 0.35, None, "Assumed", "無證據；C＝聊天介面（含 ChatGPT）大量接走查詢", "", "0%")
-inp("lift_A", "情境 A：FY2033 AI 優化帶動廣告主預算增幅（轉換率提升→預算上調）", "%", None, 0.06, None, "Assumed", "公司自揭自建 AI 代理（極、CA-GAS、自動績效 AI 等）但無量化效果（Interested-party）", "", "0.0%")
-inp("lift_B", "情境 B：同上", "%", None, 0.03, None, "Assumed", "同上", "", "0.0%")
-inp("lift_C", "情境 C：同上", "%", None, 0.005, None, "Assumed", "同上", "", "0.0%")
-inp("cap_A", "情境 A：被分流的搜尋廣告中，由聊天介面廣告（如 ChatGPT）回收的比例", "%", None, 0.50, None, "Assumed", "公司已開始販售 ChatGPT 廣告（極予測TD；2026-08-07 報導，無金額）", "", "0%")
-inp("cap_B", "情境 B：同上", "%", None, 0.30, None, "Assumed", "同上", "", "0%")
-inp("cap_C", "情境 C：同上", "%", None, 0.10, None, "Assumed", "同上", "", "0%")
+inp("div_A", "情境 A：FY2033 搜尋查詢分流到聊天介面的占比", "%", 0.05, 0.10, 0.2, "Assumed", "無證據；A＝分流小", "", "0%")
+inp("div_B", "情境 B：FY2033 搜尋查詢分流占比", "%", 0.1, 0.20, 0.35, "Assumed", "無證據；基準", "", "0%")
+inp("div_C", "情境 C：FY2033 搜尋查詢分流占比", "%", 0.2, 0.35, 0.5, "Assumed", "無證據；C＝聊天介面（含 ChatGPT）大量接走查詢", "", "0%")
+inp("lift_A", "情境 A：FY2033 AI 優化帶動廣告主預算增幅（轉換率提升→預算上調）", "%", 0.03, 0.06, 0.09, "Assumed", "公司自揭自建 AI 代理（極、CA-GAS、自動績效 AI 等）但無量化效果（Interested-party）", "", "0.0%")
+inp("lift_B", "情境 B：同上", "%", 0.005, 0.03, 0.06, "Assumed", "同上", "", "0.0%")
+inp("lift_C", "情境 C：同上", "%", 0.0, 0.005, 0.03, "Assumed", "同上", "", "0.0%")
+inp("cap_A", "情境 A：被分流的搜尋廣告中，由聊天介面廣告（如 ChatGPT）回收的比例", "%", 0.3, 0.50, 0.7, "Assumed", "公司已開始販售 ChatGPT 廣告（極予測TD；2026-08-07 報導，無金額）", "", "0%")
+inp("cap_B", "情境 B：同上", "%", 0.1, 0.30, 0.5, "Assumed", "同上", "", "0%")
+inp("cap_C", "情境 C：同上", "%", 0.0, 0.10, 0.3, "Assumed", "同上", "", "0%")
 
 sec("C. 營收：Media&IP、ゲーム、投資育成、分部間消除")
 inp("mdg27", "Media&IP 成長：FY2027", "%", 0.02, 0.06, 0.10, "Assumed", "FY2025 +15.7%、FY2026 +8.0%（Q 頁）；ABEMA 營收 FY2026 +15.4%（Interested-party）", "", "0.0%")
 inp("mdg33", "Media&IP 成長：FY2033（線性收斂）", "%", 0.0, 0.03, 0.05, "Assumed", "無證據", "", "0.0%")
-inp("gmg27", "ゲーム成長：FY2027（hololive Dreams 全年貢獻對既有作品衰退）", "%", -0.08, 0.08, 0.20, "Assumed", "FY2026 +28.0%；Q4 單季營收 83.9（Derived，含新作上市高峰）；公司稱命中率難預測；新作 FY2027 1 款、FY2028 2 款（Interested-party）", "區間寬：遊戲逐款命中決定；基準非 Verified", "0.0%")
+inp("gmg27", "ゲーム成長：FY2027（hololive Dreams 全年貢獻對既有作品衰退）", "%", -0.08, 0.08, 0.20, "Assumed", "FY2026 +28.0%；Q4 單季營收 84.0（Derived，含新作上市高峰）；公司稱命中率難預測；新作 FY2027 1 款、FY2028 2 款（Interested-party）", "區間寬：遊戲逐款命中決定；基準非 Verified", "0.0%")
 inp("gmg33", "ゲーム成長：FY2033（線性收斂）", "%", -0.03, 0.01, 0.04, "Assumed", "無證據", "", "0.0%")
-inp("inv_flat", "投資育成營收（每年，十億日圓）", "十億日圓", None, 0.32, None, "Derived", "FY2026 九個月累計 0.243、年化約 0.32；占合併營收 0.03%", "", "0.00")
+inp("inv_flat", "投資育成營收（每年，十億日圓）", "十億日圓", None, 0.358, None, "Derived", "FY2026 實績 0.358（決算短信原檔），持平；占合併營收 0.04%", "", "0.000")
 inp("adj_pct", "分部間消除占四分部營收合計比例", "%", -0.05, -0.044, -0.035, "Derived", "FY2024／FY2025／FY2026＝-4.3%／-4.1%／-4.4%（Q 頁 Derived）", "FY2026 為 Derived（四分部合計減合併）", "0.0%")
-inp("gsv_A", "情境 A：FY2033 AI 降低遊戲開發成本，占遊戲營收的營業利益增量", "%", None, 0.02, None, "Assumed", "未找到：遊戲開發成本占比與 AI 導入量；公司稱 CA 開發 AI 於內部使用但無量化", "只進營業利益（不改營收）", "0.0%")
-inp("gsv_B", "情境 B：同上", "%", None, 0.01, None, "Assumed", "同上", "", "0.0%")
-inp("gsv_C", "情境 C：同上", "%", None, 0.0, None, "Assumed", "同上", "", "0.0%")
+inp("gsv_A", "情境 A：FY2033 AI 降低遊戲開發成本，占遊戲營收的營業利益增量", "%", 0.01, 0.02, 0.03, "Assumed", "未找到：遊戲開發成本占比與 AI 導入量；公司稱 CA 開發 AI 於內部使用但無量化", "只進營業利益（不改營收）", "0.0%")
+inp("gsv_B", "情境 B：同上", "%", 0.0, 0.01, 0.02, "Assumed", "同上", "", "0.0%")
+inp("gsv_C", "情境 C：同上", "%", 0.0, 0.0, 0.01, "Assumed", "同上", "", "0.0%")
 
 sec("D. AI 推論成本（只讀 Tokenomics 快照；不自行估 token 價格）")
 inp("ad_emp", "廣告分部員工數（FY2026 年末，公司簡報口徑）", "人", None, 2690, None, "Interested-party", FX.U_DK, "公司簡報自揭；來源誘因：管理層對市場說明；作為 AI 代理任務量的人數錨", "#,##0")
@@ -264,17 +268,17 @@ inp("tk_o", "每任務輸出 token", "token", tk_dec[1], tk_dec[2], tk_dec[3], "
 inp("p_f", "新輸入 token 價格（US$／百萬；Terra 級向模型商購買）", "US$/M", pf["Luna"][0], pf["Terra"][0], pf["Sol"][0], "Analogy", f"Tokenomics {TKV} IF_PriceFresh_Terra；低＝Luna、高＝Sol；採用哪一級屬 Assumed", "待 AI供應鏈 登錄軟體公司採購價名稱", "0.000")
 inp("p_c", "快取輸入 token 價格", "US$/M", pf["Luna"][1], pf["Terra"][1], pf["Sol"][1], "Analogy", f"Tokenomics {TKV} IF_PriceCached_*", "", "0.0000")
 inp("p_o", "輸出 token 價格", "US$/M", pf["Luna"][2], pf["Terra"][2], pf["Sol"][2], "Analogy", f"Tokenomics {TKV} IF_PriceOut_*", "", "0.000")
-inp("route_cheap", "路由到便宜模型（Luna 級）的 token 占比", "%", None, 0.0, 0.7, "Assumed", "模型組合假設；無公司揭露", "", "0%")
+inp("route_cheap", "路由到便宜模型（Luna 級）的 token 占比", "%", 0.0, 0.0, 0.7, "Assumed", "模型組合假設；無公司揭露", "", "0%")
 inp("cpt", "每任務有效推論成本＝(1 − 路由占比)× 所選級價格 ＋ 路由占比 × Luna 價格", "US$/任務", None,
     f"=(1-@@route_cheap@@)*(@@tk_f@@*@@p_f@@+@@tk_c@@*@@p_c@@+@@tk_o@@*@@p_o@@)/1000000+@@route_cheap@@*(@@tk_f@@*{pf['Luna'][0]}+@@tk_c@@*{pf['Luna'][1]}+@@tk_o@@*{pf['Luna'][2]})/1000000",
     None, "Derived", f"Tokenomics {TKV} IF_PriceFresh_Luna／Cached_Luna／Out_Luna", "", "0.00000")
 inp("fx", f"日圓兌美元（{FXC['date']} 收盤，現價日即期匯率）", "日圓/US$", 140, FXC["rate"], 170, "Verified", f"software_ai/data/px/{PXF} 列 FX_USDJPY（{FXC['source']}）", "僅換算推論成本；低／高 140／170 為判斷範圍（Assumed）", "0.00")
 
 sec("E. 損益與現金流")
-inp("om_media", "Media&IP 分部營業利益率（基準＝FY2026 實績，全期持平）", "%", 0.03, "=Q!F@@Q_soi_media@@/Q!F@@Q_seg_media@@", 0.09, "Derived", "FY2026 分部營業利益 14.8 ÷ 營收 250.0（億圓精度）", "G2 第 3 條：無證據時持平；低／高只放 Sens（FY2025 為 3.1%）", "0.0%")
-inp("om_ad", "インターネット広告 分部營業利益率（基準＝FY2026 實績）", "%", 0.02, "=Q!F@@Q_soi_ad@@/Q!F@@Q_seg_ad@@", 0.06, "Derived", "FY2026 18.5 ÷ 487.6（億圓精度）；FY2024／FY2025 為 4.7%／3.8%", "AI 投資使 FY2025 下降（公司說明）", "0.0%")
-inp("om_game", "ゲーム 分部營業利益率（基準＝FY2026 實績）", "%", 0.15, "=Q!F@@Q_soi_game@@/Q!F@@Q_seg_game@@", 0.25, "Derived", "FY2026 60.0 ÷ 277.3；FY2025 27.7%、FY2024 15.6%（逐款命中決定，波動大）", "", "0.0%")
-inp("om_oth", "投資育成＋全社費用等 對合併營收比（基準＝FY2026 實績）", "%", -0.025, "=Q!F@@Q_soi_oth@@/Q!F@@Q_rev@@", -0.01, "Derived", "FY2026 −16.05（Derived：合併 77.249 減三分部）÷ 合併營收", "", "0.00%")
+inp("om_media", "Media&IP 分部營業利益率（基準＝FY2026 實績，全期持平）", "%", 0.03, "=Q!F@@Q_soi_media@@/Q!F@@Q_seg_media@@", 0.09, "Derived", "FY2026 分部營業利益 14.804 ÷ 營收 250.045（決算短信原檔）", "G2 第 3 條：無證據時持平；低／高只放 Sens（FY2025 為 3.1%）", "0.0%")
+inp("om_ad", "インターネット広告 分部營業利益率（基準＝FY2026 實績）", "%", 0.02, "=Q!F@@Q_soi_ad@@/Q!F@@Q_seg_ad@@", 0.06, "Derived", "FY2026 18.521 ÷ 487.680（決算短信原檔）；FY2024／FY2025 為 4.7%／3.8%", "AI 投資使 FY2025 下降（公司說明）", "0.0%")
+inp("om_game", "ゲーム 分部營業利益率（基準＝FY2026 實績）", "%", 0.15, "=Q!F@@Q_soi_game@@/Q!F@@Q_seg_game@@", 0.25, "Derived", "FY2026 60.021 ÷ 277.365；FY2025 27.7%、FY2024 15.6%（逐款命中決定，波動大）", "", "0.0%")
+inp("om_oth", "投資育成＋全社費用等 對合併營收比（基準＝FY2026 實績）", "%", -0.025, "=Q!F@@Q_soi_oth@@/Q!F@@Q_rev@@", -0.01, "Derived", "FY2026 −16.10（投資育成 −2.007＋全社費用等 −14.090）÷ 合併營收", "", "0.00%")
 inp("opm_adj", "全公司營業利益率調整（百分點；基準 0＝不調整；反解用旋鈕）", "%", -0.02, 0.0, 0.02, "Assumed", "基準 0；Sens 與反解整本重算用，不是證據值", "", "0.00%")
 inp("m_inc", "AI 增量廣告營收流入營業利益比（邊際；代理商以毛額認列營收，邊際只是毛利率扣變動費用）", "%", 0.05, 0.10, 0.20, "Assumed", "未找到：廣告分部毛利率；分部營業利益率 3.8% 為下限參照", "缺：廣告分部毛利率", "0%")
 inp("m_lost", "AI 侵蝕（損失廣告營收）流出營業利益比（邊際）", "%", 0.08, 0.13, 0.25, "Assumed", "未找到：廣告分部毛利率；損失的營收固定成本不減", "同上", "0%")
@@ -285,15 +289,15 @@ inp("nci_sh", "非控制權益占稅後淨利比例", "%", 0.17, 0.22, 0.27, "De
 inp("da_pct", "折舊攤銷占營收（CF 表）", "%", 0.008, 0.0127, 0.018, "Derived", "FY2024／FY2025／FY2026＝1.30%／1.04%／1.46%，三年均值", "", "0.00%")
 inp("cx_pct", "資本支出占營收（有形＋無形固定資產取得支出）", "%", 0.012, 0.0298, 0.035, "Derived", "FY2024／FY2025／FY2026＝2.61%／3.18%／3.14%，三年均值；低＝只計有形固定資產（約 1.2%）", "無形取得 18.5 與折舊 14.2 不相稱，攤銷口徑未釐清（未查）；高案偏保守", "0.00%")
 inp("wc_k", "營運資金增加占營收增量（負＝現金流入）", "%", -0.20, -0.07, 0.10, "Derived", "FY2022 至 FY2026 的「營運資金變動 ÷ 營收增量」：+34%／−28%／−16%／−19%／FY2026（應收＋應付）−8%，五年均值約 −7%；應付媒體款項隨營收擴大是現金流入", "G3 第 2 條：依歷史比率；高案為流入消失", "0%")
-inp("sbc_pct", "股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）", "%", None, 0.0, 0.002, "Assumed", "未找到：決算短信 CF 表與有價證券報告書摘錄未見股票報酬費用列；CA 以新株予約權為主、無 RSU", "缺：CF 表股票報酬費用；基準 0＝加回讀數等於標準 DCF", "0.00%")
+inp("sbc_pct", "股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）", "%", 0.0, 0.00049, 0.002, "Derived", "FY2026 股票選擇權費用 0.451（營業成本 0.006＋販管費 0.445）＋限制股票報酬 0.022＝0.473 十億日圓 ÷ 營收 970.618（有價證券報告書 FY2026 p.86、p.93）", "FY2025 為 0.534；金額小，加回對照與標準 DCF 幾乎相同", "0.000%")
 inp("dps0", "每股股利 FY2027（日圓，公司預想）", "日圓", None, 22.0, None, "Interested-party", TAN + "（DOE 5% 政策下之預想）", "來源誘因：管理層指引")
 inp("dps_g", "每股股利年增（FY2028 起）", "%", 0.0, 0.05, 0.10, "Assumed", "公司以 DOE 5% 為政策：股利隨淨資產增長", "", "0%")
 
 sec("F. 折現率與估值規則")
-inp("rf", f"無風險利率（日本 10 年期國債，{RFDATE.isoformat()}；同批統一值）", "%", None, RFC["value"], None, RFC["tag"], f"software_ai/data/market_params_{PX.DATE}.json（JP）：{RFC['source']}", RFC["note"], "0.000%")
+inp("rf", f"無風險利率（日本 10 年期國債，{RFDATE.isoformat()}；同批統一值）", "%", None, RFC["value"], None, RFC["tag"], f"software_ai/data/market_params_{PX.DATE}.json（JP）：{RFC['source']}", RF_NOTE + RF_FLAG, "0.000%")
 inp("beta", "β（5 年 β 0.64 經 Blume 調整＝0.67×0.64＋0.33）", "倍", 0.6, "=0.67*0.64+0.33", 1.1, "Derived", "stockanalysis.com 統計頁 5 年 β 0.64（單一來源；第二來源未找到）", "規格為兩來源 Blume 調整後中位數，此處只有一個來源；低 β 使 DCF 偏高，高案 1.1＝同批日股樣板 LY Corp 0.9 與 NAVER 1.1 之上緣", "0.00")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%（敏感度 4–6%）", "", "0.0%")
-inp("kd", "稅前負債成本", "%", 0.006, 0.010, 0.020, "Assumed", "未逐檔查證；借入金 56.3 十億日圓＋零息轉換公司債 40.2 十億日圓；FY2025 利息費用約 0.4 十億日圓", "", "0.0%")
+inp("kd", "稅前負債成本", "%", 0.006, 0.010, 0.020, "Assumed", "未逐檔查證；借入金 58.4 十億日圓＋零息轉換公司債 40.0 十億日圓；FY2025 利息費用約 0.4 十億日圓", "", "0.0%")
 inp("g_tv", "永續成長率", "%", 0.01, 0.02, 0.03, "Assumed", "標準規格預設 3%；日本名目成長與 JGB 10 年期 2.7% 下改用 2%（偏離標準，見 README）", "", "0.0%")
 RB_ = lambda g_: f"software_ai/data/relmult_hist/out/cyberagent.json groups.{g_}（方法 {RM_METHOD}；base_source：{RMG[g_]['base_source']}；有效點 P/S {RMG[g_]['valid_points']['ps']}、PSG {RMG[g_]['valid_points']['psg']}）"
 GRPDESC = {"Media": "Media&IP 與インターネット広告兩分部（同業＝LY Corporation、NAVER、Kakao、Meta、Pinterest、The Trade Desk）", "Game": "ゲーム分部（同業＝日本遊戲 7 家：CAPCOM、KONAMI、NEXON、SQUARE ENIX、BANDAI NAMCO、KOEI TECMO、任天堂）"}
@@ -308,7 +312,7 @@ inp("tpw_B", "情境權重 B（基準）", "%", None, 0.50, None, "Assumed", "�
 inp("tpw_C", "情境權重 C（保守）", "%", None, 0.25, None, "Assumed", "同上", "", "0%")
 inp("cons_tp", "市場共識平均目標價（日圓；財報前）", "日圓", None, 1801.88, None, "Interested-party", "stockanalysis.com 統計頁：16 家賣方，頁面價格日 2026-10-22（早於 2026-11-11 決算）", "來源誘因：賣方預估；只作對照，不進模型")
 
-NAMES_SCN = {"div_A", "div_B", "div_C", "lift_A", "lift_B", "lift_C", "cap_A", "cap_B", "cap_C", "gsv_A", "gsv_B", "gsv_C", "tpw_A", "tpw_B", "tpw_C"}
+NAMES_SCN = {"tpw_A", "tpw_B", "tpw_C"}
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未做先驗。", BOLD)
 put(IN, "A2", "事實來源：data/facts_cyberagent.csv、data/research_cyberagent.md；推論成本只讀 data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0）。金額十億日圓，EPS 與股價日圓。FY＝9 月制，FY2026＝2025-10～2026-09（已結束，為實績）。適用 " + HPOL + "。", None)
@@ -538,7 +542,7 @@ PL.column_dimensions["A"].width = 62
 # DCF 頁
 # =====================================================================================
 DC = S["DCF"]
-put(DC, "A1", "DCF — 無槓桿自由現金流（FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；股票薪酬不加回；未揭露 SBC 費用）", BOLD)
+put(DC, "A1", "DCF — 無槓桿自由現金流（FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；股票薪酬不加回）", BOLD)
 put(DC, "A2", "金額十億日圓。期中折現；FY2027 只計評價日之後的剩餘期間（stub）。WACC 與稅率見 Val 頁。營運資金僅以營收增量比率估計（廣告代理的應付媒體款項隨營收擴大＝現金流入）。", None)
 put(DC, "A4", "項目", BOLD, HDR); put(DC, "B4", "單位", BOLD, HDR)
 for j, y in enumerate(YRS):
@@ -652,7 +656,7 @@ VR["ai_tp"] = r; r += 2
 put(V, f"A{r}", "0.4 DCF 與 Comparable 落差分解（情境 B，每股日圓；兩法皆在目標時點）", BOLD); r += 1
 for k, lab in (("g_tot", "落差＝Comparable 每股 − DCF 每股"), ("g_mult", "其中：倍數（P/S 主腿加總 − DCF 隱含目標時點 EV，÷ 稀釋股數）"),
                ("g_lev", "其中：槓桿（P/S 主腿為股權口徑不扣淨債務與不加投資證券，DCF 由 EV 調整；兩法調整差）"), ("g_time", "其中：時點（兩法同在目標時點）"),
-               ("g_sbc", "其中：股票薪酬（未揭露；DCF 不加回）"), ("g_chk", "檢查：分解合計 − 落差（應為零）"),
+               ("g_sbc", "其中：股票薪酬（DCF 不加回，兩法都當成本）"), ("g_chk", "檢查：分解合計 − 落差（應為零）"),
                ("g_evd", "DCF 隱含目標時點 EV（十億日圓）"), ("g_imp", "DCF 隱含股權價值／目標時點 TTM 合併營收（P/S，倍）"), ("g_sum", "P/S 主腿使用的加權 P/S（倍，含 rel_mult）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
@@ -748,14 +752,17 @@ put(V, f"B{VR['tier']}", f'=IF(B{VR["up"]}>0.5,"> +50%",IF(B{VR["up"]}>0.25,"+25
 put(V, f"B{VR['valrate']}", f'=IF(B{VR["up"]}>0.5,"強力買進",IF(B{VR["up"]}>0.25,"買進",IF(B{VR["up"]}>=-0.25,"中立",IF(B{VR["up"]}>=-0.5,"放空","強力放空"))))')
 put(V, f"B{VR['gate_in']}", f"=B{VR['fcf_gate']}", None, None, "#,##0.0")
 put(V, f"B{VR['gate_chk']}", f'=IF(B{VR["fcf_gate"]}>=0,"通過（FY2027–FY2031 自由現金流扣利息與股利合計為正）","不通過（資金缺口，不得買進）")')
-put(V, f"B{VR['conf']}", "低信度：兩法讀數仍差三級")
+_lvl = lambda x: f"(({x}>0.5)+({x}>0.25)+({x}>=-0.25)+({x}>=-0.5))"     # 評等級數：強力買進 4 … 強力放空 0
+GAPLV = f"ABS({_lvl('(Val!B%d/Val!B%d-1)' % (VR['tpdcf'], VR['px']))}-{_lvl('Val!B%d' % VR['upc'])})"
+CONFT = f'IF({GAPLV}>=2,"低信度：","")&"兩法讀數"&IF({GAPLV}=0,"同級","差 "&{GAPLV}&" 級")'
+put(V, f"B{VR['conf']}", "=" + CONFT)
 put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_in"]}<0,OR(B{VR["valrate"]}="強力買進",B{VR["valrate"]}="買進")),"收支不足",B{VR["valrate"]})')
 put(V, f"B{VR['g_tot']}", f"=C{VR['pm_ps']}-C{VR['dcf12']}", None, None, "#,##0.00")
 put(V, f"B{VR['g_evd']}", f"=C{VR['dcf12']}*{sh}/1000-C{VR['nd']}-C{VR['nci']}-C{VR['ivs']}", None, None, "#,##0")
 put(V, f"B{VR['g_mult']}", f"=(C{VR['pm_ev']}-B{VR['g_evd']})*1000/{sh}", None, None, "#,##0.00")
 put(V, f"B{VR['g_lev']}", f"=((C{VR['pm_nd']}+C{VR['pm_nci']})-(C{VR['nd']}+C{VR['nci']}+C{VR['ivs']}))*1000/{sh}", None, None, "#,##0.00")
 put(V, f"B{VR['g_time']}", 0, None, None, "#,##0.00")
-put(V, f"B{VR['g_sbc']}", "未取得")
+put(V, f"B{VR['g_sbc']}", 0, None, None, "#,##0.00")
 put(V, f"B{VR['g_chk']}", f"=B{VR['g_mult']}+B{VR['g_lev']}+B{VR['g_time']}-B{VR['g_tot']}", None, None, "#,##0.000")
 put(V, f"B{VR['g_imp']}", f"=(B{VR['g_evd']}+C{VR['nd']}+C{VR['nci']}+C{VR['ivs']})/C{VR['pm_rev']}", None, None, "0.00")
 put(V, f"B{VR['g_sum']}", f"=C{VR['pm_ev']}/C{VR['pm_rev']}", None, None, "0.000")
@@ -769,6 +776,7 @@ for k, dref in (("o_rf", I('rf_date')), ("o_cons", I('cons_date'))):
     put(V, f"C{VR[k]}", f'=IF(NETWORKDAYS(B{VR[k]},{I("px_date")})-1>2,"逾期","正常")')
 put(V, f"B{VR['o_peer']}", f"=MIN(Peers!$D$4:$D${3+len(PSROWS)})", None, None, "yyyy-mm-dd")
 put(V, f"C{VR['o_peer']}", f'=COUNTIF(Peers!$E$4:$E${3+len(PSROWS)},"逾期")&" 列逾期（共 {len(PSROWS)} 列）；最舊資料日見 B"')
+RT5 = lambda x: f'IF({x}>0.5,"強力買進",IF({x}>0.25,"買進",IF({x}>=-0.25,"中立",IF({x}>=-0.5,"放空","強力放空"))))'
 for k, lab, note in (("tpdcf", "DCF 目標價（情境加權）", "三情境 DCF 推到 12 個月後（扣期間股利）依權重 25／50／25 加權"),
                      ("tpcomp", "Comparable 目標價（分部 P/S 加總，情境加權）", f"各分部：該組同業中位 P/S（{PS_ASOF.isoformat()} 現價，Analogy）× 該組 rel_mult（全公司歷史相對倍數，Derived）× 目標時點 TTM 分部營收，只扣非控制權益；v0.1 單一 P/S 讀數見 0.0b"),
                      ("tp", "目標價（DCF 與 Comparable 加權）", "DCF 與 Comparable 依 In 頁權重加權"),
@@ -778,7 +786,7 @@ for k, lab, note in (("tpdcf", "DCF 目標價（情境加權）", "三情境 DCF
                      ("valrate", "估值評等（依加權目標價上檔空間，不含收支關卡）", "五級之一"),
                      ("gate_in", "入不敷出判定用：基準情境 B 收支關卡合計（十億日圓）", "供 check_rating_gate 核對；負值時買進以上改判收支不足"),
                      ("gate_chk", "收支關卡判定", "先看收支再看估值（個股模型原則第 10 節第 63 條）"), ("rec", "投資建議", "估值評等；收支關卡不通過且評等為買進以上時改為收支不足"),
-                     ("conf", "評等信度", "低信度：DCF 讀數在強力買進區、Comparable 讀數（分部 P/S 加總）在放空區，兩法仍差三級，中立只是兩者平均；原因與成立條件見 README 頁重點觀察 5")):
+                     ("conf", "評等信度", f'="DCF 讀數在"&{RT5("(B%d/B%d-1)" % (VR["tpdcf"], VR["px"]))}&"區、Comparable 讀數（分部 P/S 加總）在"&{RT5("B%d" % VR["upc"])}&"區，"&B{VR["valrate"]}&"是兩者平均；原因與成立條件見 README 頁重點觀察 5"')):
     put(V, f"A{VR[k]}", lab)
     put(V, f"E{VR[k]}", note)
 put(V, f"A{VR['ai_tp']}", "AI 淨效果 FY2033E 營業利益：情境 A − 情境 C（十億日圓）")
@@ -922,7 +930,7 @@ RCR["tpc"] = r; r += 2
 RCR["sbc"] = r
 put(RC, f"A{r}", "DCF（股票薪酬加回）每股價值與目標價（只作對照，不進加權目標價）", BOLD); r += 1
 put(RC, f"A{r}", "標準 DCF 目標價 vs SBC 加回 DCF 目標價（日圓）"); put(RC, f"C{r}", f"=Val!B{VR['tpdcf']}", None, None, "#,##0.00"); put(RC, f"D{r}", f"=Val!B{VR['sb_tpd']}", None, None, "#,##0.00"); put(RC, f"E{r}", f"=D{r}/C{r}-1", None, None, "0.00%")
-put(RC, f"F{r}", "SBC 未揭露，基準 0；高案 0.2% 營收只作量級")
+put(RC, f"F{r}", "股票薪酬 FY2026 占營收 0.049%（實績），高案 0.2% 只作量級")
 RCR["sbc_d"] = r; r += 1
 put(RC, f"A{r}", "情境 B 每股價值（評價日）：標準 vs SBC 加回"); put(RC, f"C{r}", f"=Val!C{VR['shv']}", None, None, "#,##0.00"); put(RC, f"D{r}", f"=Val!C{VR['sb_shv']}", None, None, "#,##0.00"); put(RC, f"E{r}", f"=D{r}/C{r}-1", None, None, "0.00%")
 RCR["sbc_s"] = r; r += 2
@@ -937,7 +945,7 @@ put(RC, f"A{r}", "所需值 − 基準（百分點）"); put(RC, f"C{r}", f"=IF(
 RCR["sv_d"] = r; r += 1
 put(RC, f"A{r}", "代入所需值後的加權目標價（整本重算，日圓）與現價"); put(RC, f"C{r}", RVS.get("tp"), None, None, "#,##0.00"); put(RC, f"D{r}", f"={I('px')}", None, None, "#,##0.00"); put(RC, f"E{r}", f"=IF(C{r}=\"\",\"\",C{r}/D{r}-1)", None, None, "0.00%"); put(RC, f"F{r}", "差距應接近零")
 RCR["sv_tp"] = r; r += 2
-put(RC, f"A{r}", "未找到：廣告搜尋占比與媒體類別、廣告分部毛利率、token 量與代理任務量、SBC、FY2027 營收與 EPS 共識、最近四季分部 EBITDA、同業廣告代理（電通、博報堂）P/S、第二來源現價與 β（見研究包第 9 節）。", None)
+put(RC, f"A{r}", "未找到：廣告搜尋占比與媒體類別、廣告分部毛利率、token 量與代理任務量、FY2027 營收與 EPS 共識、最近四季分部 EBITDA、同業廣告代理（電通、博報堂）P/S、第二來源現價與 β（見研究包第 9 節）。", None)
 RC.column_dimensions["A"].width = 70; RC.column_dimensions["F"].width = 70
 
 # 合理性關卡
@@ -983,7 +991,7 @@ COMBO = {"@single_ps": ("psm_game、rel_game", f"psm_game={PSQ['Media'][1]};rel_
          "@rel_psg_only": ("rel_media、rel_game", _cb("psg_only"), "相對倍數只用 PSG 讀數（兩組同時，psg_only）"),
          "@p_route": ("p_f、p_c、p_o、route_cheap", f"p_f={pf['Sol'][0]};p_c={pf['Sol'][1]};p_o={pf['Sol'][2]};route_cheap=0.7", "模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型"),
          "@w_dcf70": ("w_dcf", "w_dcf=0.7", "DCF 權重 70%（顯示評等翻轉點；其餘不變）"),
-         "@conv": ("cb_conv", "cb_conv=1", "轉換公司債視為轉換（價內假設；現價價外）：債務扣除、股數加 26.54 百萬股")}
+         "@conv": ("cb_conv", "cb_conv=1", "轉換公司債視為轉換（價內假設；現價價外）：債務扣除、股數加 26.51 百萬股")}
 for ck, (kt, vv_, lab_) in COMBO.items():
     SENS_DEF.append((ck, "聯動", vv_, lab_))
 r = 4
@@ -1043,8 +1051,9 @@ SE.column_dimensions["A"].width = 60
 # README
 # =====================================================================================
 RD = S["README"]
+BELOW = f'(COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"收支不足"))'
 put(RD, "A1", f'="CyberAgent（4751）個股模型 v{VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 "&TEXT({I("data_date")},"yyyy-mm-dd")&"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&"｜評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&"｜目標時點 "&TEXT({I("tp_date")},"yyyy-mm-dd")&"（本版未做先驗；Tokenomics 快照 {TKV}；單位經濟模組在 In 頁自建，v0.2 改讀 unit_economics）"')
-put(RD, "A2", f'="v0.2 要點（G14，2026-12-03）：(1) 市場輸入全批統一改讀共用資料檔，建置程式不寫死：現價與匯率 data/px/{PXF}、rf data/market_params_{PX.DATE}.json（日本 10 年期，{RFDATE.isoformat()}）、同業現價 P/S relmult_hist/out/{PPF}、歷史相對倍數 relmult_hist/out/cyberagent.json（方法 {RM_METHOD}）；現價日 {PXDATE.isoformat()}（v0.1 為 2026-11-27）。(2) Comparable 主腿改為分部 P/S 加總（專案負責人待決定第 5 題預設）：分部照公司法定分部，Media&IP 與インターネット広告用 Media 組同業（LY Corporation、NAVER、Kakao、Meta、Pinterest、The Trade Desk）、ゲーム用 Game 組同業（日本遊戲 7 家）；同業名單與基準選擇判準在看結果前寫入資料夾 README；分部沒有市值，相對倍數基準取全公司歷史相對倍數（Derived），1.00（Assumed）只列 Sens。Comparable 目標價 "&TEXT(Val!B{VR["tpcomp"]},"#,##0.0")&"（v0.1 單一全公司 P/S 讀數在同日價 "&TEXT(Val!B{VR["s1_tp"]},"#,##0.0")&"，見 Val 0.0b）。(3) 終值折現年數已量測：模型 "&TEXT(Val!B{VR["tvyr_m"]},"0.0000")&" 年，評價日到 FY2033 年度年底 "&TEXT(Val!B{VR["tvyr_c"]},"0.0000")&" 年，差只因兩個閏日，未修改（Val 頁 0.1a）。(4) 財報實績：截至 2026-12-02 無新季度實績（最新為 FY2026 全年決算短信，2026-11-11；FY2027 第 1 季於 2026-12-31 才結束），未滾入。(5) ERP 低／高案例仍在 Sens；Sens 新增分部相對倍數 1.00 與原單一 P/S 讀數聯動案例。(6) 影響拆解見資料夾 README。前版要點：v0.1.x 原型 A（按廣告計價）的單位經濟＋官方分部 Media&IP（ABEMA）、インターネット広告、ゲーム、投資育成；遊戲分部另列驅動（成長與 AI 開發成本節省）。DCF（標準 FCFF，股票薪酬費用化）與 Comparable 各 50%；三情境只在四個 AI 驅動分化。會計年度 9 月制。非控制權益只扣一次（G8）。未做項目：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照（不適用：不自建算力）、三層協調（不適用）。"')
+put(RD, "A2", f'="v0.2.1（2026-12-24，Gemini 稽核第 26 批）：現金扣掉 12-21 發放的期末股利 10.142 十億日圓；有息負債補一年內到期長期借入金 2.110、轉換公司債改用面額 39.950；FY2026 分部數字改讀決算短信原檔；選擇權稀釋股數、股票薪酬改用 FY2026 實績；12 列情境輸入補區間；評等說明改為隨數值變動。營運預測不變。前一版 v0.2 要點（G14，2026-12-03）：(1) 市場輸入全批統一改讀共用資料檔，建置程式不寫死：現價與匯率 data/px/{PXF}、rf data/market_params_{PX.DATE}.json（日本 10 年期，{RFDATE.isoformat()}）、同業現價 P/S relmult_hist/out/{PPF}、歷史相對倍數 relmult_hist/out/cyberagent.json（方法 {RM_METHOD}）；現價日 {PXDATE.isoformat()}（v0.1 為 2026-11-27）。(2) Comparable 主腿改為分部 P/S 加總（專案負責人待決定第 5 題預設）：分部照公司法定分部，Media&IP 與インターネット広告用 Media 組同業（LY Corporation、NAVER、Kakao、Meta、Pinterest、The Trade Desk）、ゲーム用 Game 組同業（日本遊戲 7 家）；同業名單與基準選擇判準在看結果前寫入資料夾 README；分部沒有市值，相對倍數基準取全公司歷史相對倍數（Derived），1.00（Assumed）只列 Sens。Comparable 目標價 "&TEXT(Val!B{VR["tpcomp"]},"#,##0.0")&"（v0.1 單一全公司 P/S 讀數在同日價 "&TEXT(Val!B{VR["s1_tp"]},"#,##0.0")&"，見 Val 0.0b）。(3) 終值折現年數已量測：模型 "&TEXT(Val!B{VR["tvyr_m"]},"0.0000")&" 年，評價日到 FY2033 年度年底 "&TEXT(Val!B{VR["tvyr_c"]},"0.0000")&" 年，差只因兩個閏日，未修改（Val 頁 0.1a）。(4) 財報實績：截至 2026-12-02 無新季度實績（最新為 FY2026 全年決算短信，2026-11-11；FY2027 第 1 季於 2026-12-31 才結束），未滾入。(5) ERP 低／高案例仍在 Sens；Sens 新增分部相對倍數 1.00 與原單一 P/S 讀數聯動案例。(6) 影響拆解見資料夾 README。前版要點：v0.1.x 原型 A（按廣告計價）的單位經濟＋官方分部 Media&IP（ABEMA）、インターネット広告、ゲーム、投資育成；遊戲分部另列驅動（成長與 AI 開發成本節省）。DCF（標準 FCFF，股票薪酬費用化）與 Comparable 各 50%；三情境只在四個 AI 驅動分化。會計年度 9 月制。非控制權益只扣一次（G8）。未做項目：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照（不適用：不自建算力）、三層協調（不適用）。"')
 put(RD, "A3", "命題：AI 進入日本網路廣告代理後，每單位廣告營收的變化＝AI 帶來的營收增量（聊天介面廣告回收、優化帶動預算）減去營收侵蝕（搜尋查詢分流到聊天介面）減去向模型商購買的推論成本；廣告代理按毛額認列營收，邊際只是毛利率扣變動費用。以三情境檢驗淨效果的正負與大小。")
 put(RD, "A4", f'="核心問題：FY2033E 的 AI 淨效果（營業利益）在情境 A／B／C 分別為 "&TEXT(Val!B{VR["ai_B"]},"#,##0.0")&"／"&TEXT(Val!C{VR["ai_B"]},"#,##0.0")&"／"&TEXT(Val!D{VR["ai_B"]},"#,##0.0")&" 十億日圓；公司廣告分部營業利益率僅約 3.8%，AI 對整體利益的影響相對遊戲分部（營業利益占比最大）是否可忽略。"')
 put(RD, "A5", f'="投資建議："&Val!B{VR["rec"]}&"——在三情境權重 "&TEXT({I("tpw_A")},"0%")&"／"&TEXT({I("tpw_B")},"0%")&"／"&TEXT({I("tpw_C")},"0%")&"、分部 P/S 加總（Comparable 主腿；各組同業中位 P/S × 該組 rel_mult）的基準假設下；加權目標價 "&TEXT(Val!B{VR["tp"]},"#,##0.0")&" 日圓，上檔空間 "&TEXT(Val!B{VR["up"]},"+0.0%;-0.0%")&"（現價 "&TEXT({I("px")},"#,##0.0")&"，"&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤，Yahoo Finance 單一來源）；收支關卡："&Val!B{VR["gate_chk"]}&"。"')
@@ -1052,14 +1061,14 @@ put(RD, "A6", f'="重點觀察 1：加權目標價 "&TEXT(Val!B{VR["tp"]},"#,##0
 put(RD, "A7", f'="重點觀察 2：現價隱含 FY2029–FY2033 營業利益率 "&TEXT(RevDCF!B{RVR["m1"]},"0.0%")&"，模型情境 B 為 "&TEXT(RevDCF!B{RVR["m0"]},"0.0%")&"；DCF 的永續價值占 EV "&TEXT(Val!C{VR["tvsh"]},"0%")&"。"')
 put(RD, "A8", f'="重點觀察 3：FY2033E AI 淨效果（營業利益）A／B／C＝"&TEXT(Val!B{VR["ai_B"]},"#,##0.0")&"／"&TEXT(Val!C{VR["ai_B"]},"#,##0.0")&"／"&TEXT(Val!D{VR["ai_B"]},"#,##0.0")&" 十億日圓；情境 B 推論成本 FY2033E "&TEXT(PL!{CL[9]}{PR["B"]["inf"]},"0.00")&" 十億日圓（占營收 "&TEXT(PL!{CL[9]}{PR["B"]["inf"]}/PL!{CL[9]}{PR["B"]["rev"]},"0.000%")&"），推論成本對估值不構成約束。"')
 put(RD, "A9", f'="重點觀察 4：FY2027E 模型營收 "&TEXT(Recon!C{RCR["rev"]},"#,##0")&" 十億日圓，對公司預想 "&TEXT(Recon!D{RCR["rev"]},"#,##0")&" 為 "&TEXT(Recon!E{RCR["rev"]},"+0.0%;-0.0%")&"；營業利益模型 "&TEXT(Recon!C{RCR["oi"]},"0.0")&" 對公司預想 "&TEXT(Recon!D{RCR["oi"]},"0.0")&" 為 "&TEXT(Recon!E{RCR["oi"]},"+0.0%;-0.0%")&"。"')
-put(RD, "A10", f'="重點觀察 5：低信度：兩法讀數仍差三級。DCF 讀數 "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&"（"&IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.5,"強力買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.25,"買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.25,"中立",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.5,"放空","強力放空"))))&"區）、Comparable 讀數（分部 P/S 加總）"&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（"&IF(Val!B{VR["upc"]}>0.5,"強力買進",IF(Val!B{VR["upc"]}>0.25,"買進",IF(Val!B{VR["upc"]}>=-0.25,"中立",IF(Val!B{VR["upc"]}>=-0.5,"放空","強力放空"))))&"區），"&Val!B{VR["rec"]}&"只是兩者平均；v0.1 的單一全公司 P/S 讀數在同日價為 "&TEXT(Val!B{VR["s1_tp"]},"#,##0")&"（"&IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>0.5,"強力買進",IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>0.25,"買進",IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>=-0.25,"中立",IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>=-0.5,"放空","強力放空"))))&"區）。改分部 P/S 加總縮小但未消除落差，詳見 A46。"')
+put(RD, "A10", f'="重點觀察 5："&Val!B{VR["conf"]}&"。DCF 讀數 "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&"（"&IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.5,"強力買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.25,"買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.25,"中立",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.5,"放空","強力放空"))))&"區）、Comparable 讀數（分部 P/S 加總）"&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（"&IF(Val!B{VR["upc"]}>0.5,"強力買進",IF(Val!B{VR["upc"]}>0.25,"買進",IF(Val!B{VR["upc"]}>=-0.25,"中立",IF(Val!B{VR["upc"]}>=-0.5,"放空","強力放空"))))&"區），"&Val!B{VR["rec"]}&"是兩者平均；v0.1 的單一全公司 P/S 讀數在同日價為 "&TEXT(Val!B{VR["s1_tp"]},"#,##0")&"（"&IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>0.5,"強力買進",IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>0.25,"買進",IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>=-0.25,"中立",IF((Val!B{VR["s1_tp"]}/Val!B{VR["px"]}-1)>=-0.5,"放空","強力放空"))))&"區）。改分部 P/S 加總縮小但未消除落差，詳見 A46。"')
 put(RD, "A12", f'="重點觀察 6：收支關卡（FY2027–FY2031 FCFF 扣稅後利息與股利）A／B／C＝"&TEXT(Val!B{VR["gate_A"]},"#,##0")&"／"&TEXT(Val!B{VR["fcf_gate"]},"#,##0")&"／"&TEXT(Val!B{VR["gate_C"]},"#,##0")&" 十億日圓；WACC "&TEXT(Val!B{VR["wacc"]},"0.00%")&"，永續成長率 "&TEXT(Val!B{VR["g"]},"0.0%")&"（標準規格預設 3%，本模型改 2%）。"')
-put(RD, "A11", f'="橫幅："&Val!B{VR["rec"]}&"，加權目標價 "&TEXT(Val!B{VR["tp"]},"#,##0")&"（上檔 "&TEXT(Val!B{VR["up"]},"+0.0%;-0.0%")&"）；低信度，兩法差三級。升買進需加權 ≥ "&TEXT({I("px")}*1.25,"#,##0.0")&"；Sens 中立 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"中立")&"／買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"買進")&"／強力買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力買進")&"／低於中立 0，中立為區間下緣。"')
-put(RD, "A46", f'="評等信度：低信度：兩法讀數仍差三級（v0.1 差四級）。DCF 讀數 "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&"（上檔 "&TEXT((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1),"+0%;-0%")&"，"&IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.5,"強力買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.25,"買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.25,"中立",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.5,"放空","強力放空"))))&"區）、Comparable 讀數（分部 P/S 加總）"&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（上檔 "&TEXT(Val!B{VR["upc"]},"+0%;-0%")&"，"&IF(Val!B{VR["upc"]}>0.5,"強力買進",IF(Val!B{VR["upc"]}>0.25,"買進",IF(Val!B{VR["upc"]}>=-0.25,"中立",IF(Val!B{VR["upc"]}>=-0.5,"放空","強力放空"))))&"區）；加權後的"&Val!B{VR["rec"]}&"只是兩者平均，距買進邊界（+25%）"&TEXT((0.25-Val!B{VR["up"]})*100,"0.0")&" 個百分點。(1) 改法的效果：同日價下，v0.1 的單一全公司 P/S 讀數為 "&TEXT(Val!B{VR["s1_tp"]},"#,##0")&"，分部 P/S 加總為 "&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（"&TEXT(Val!B{VR["s1_d"]},"+#,##0;-#,##0")&" 日圓）：Game 組同業中位 P/S "&TEXT({I("psm_game")},"0.00")&" 高於 Media 組 "&TEXT({I("psm_media")},"0.00")&"，ゲーム分部占 TTM 營收約三成。(2) 不能讀成精確值的原因：廣告代理（約半數營收）按毛額認列、營業利益率 3.8%，同業 P/S 為淨額認列的平台與遊戲公司，本公司現行 P/S 只有同業加權中位的 "&TEXT(Val!B{VR["c_ratio"]},"0.00")&" 倍；分部沒有自己的市值，取不到分部歷史相對序列，兩組 rel_mult 都是全公司歷史相對倍數（Media "&TEXT({I("rel_media")},"0.000")&"、Game "&TEXT({I("rel_game")},"0.000")&"，Derived），把全公司的毛額折價也帶進ゲーム分部（可能低估），而 1.00 讀數（Assumed）會把折價全部拿掉（高估：與上述現行 P/S 比值矛盾）。兩個讀數的加權目標價：全公司相對倍數 "&TEXT(Val!B{VR["tp"]},"#,##0")&"、兩組皆 1.00 "&TEXT(Sens!D{SE_ROW_OF["@rel_one"]},"#,##0")&"、僅 Game 1.00 "&TEXT(Sens!D{SE_ROW_OF["@rel_one_game"]},"#,##0")&"（見 Sens）；證據分不出分部的真實相對倍數（資料性質：分部無市值），結論只能停在區間。(3) 升為買進的成立條件：加權目標價 ≥ "&TEXT({I("px")}*1.25,"#,##0.0")&" 日圓（現價 × 1.25；Comparable 再高 "&TEXT(({I("px")}*1.25-Val!B{VR["tp"]})*2/Val!B{VR["tpcomp"]},"0.0%")&" 或 DCF 再高 "&TEXT(({I("px")}*1.25-Val!B{VR["tp"]})*2/Val!B{VR["tpdcf"]},"0.0%")&"）。區間穩健性（Sens 共 "&COUNTA(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]})&" 案）：中立 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"中立")&"、買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"買進")&"、強力買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力買進")&"、低於中立 "&(COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"收支不足"))&"；評等在輸入區間內只往上翻，中立是區間下緣的讀法（偏上），不是區間中心。分部相對倍數基準取全公司歷史相對倍數、1.00 只列 Sens，這與工作單第 7 節字面（取不到分部序列者用 1.00）不同，經主串同意。 (4) 重判觸發：取得分部市值或分部層級倍數；補入電通、博報堂；FY2027 第 1 季分部實績。"')
+put(RD, "A11", f'="橫幅："&Val!B{VR["rec"]}&"，加權目標價 "&TEXT(Val!B{VR["tp"]},"#,##0")&"（上檔 "&TEXT(Val!B{VR["up"]},"+0.0%;-0.0%")&"）；"&Val!B{VR["conf"]}&"。買進界線（現價 × 1.25）"&TEXT({I("px")}*1.25,"#,##0.0")&"、強力買進界線（× 1.5）"&TEXT({I("px")}*1.5,"#,##0.0")&"；Sens 中立 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"中立")&"／買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"買進")&"／強力買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力買進")&"／低於中立 "&{BELOW}&"。"')
+put(RD, "A46", f'="評等信度："&Val!B{VR["conf"]}&"（v0.1 差四級）。DCF 讀數 "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&"（上檔 "&TEXT((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1),"+0%;-0%")&"，"&IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.5,"強力買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.25,"買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.25,"中立",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.5,"放空","強力放空"))))&"區）、Comparable 讀數（分部 P/S 加總）"&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（上檔 "&TEXT(Val!B{VR["upc"]},"+0%;-0%")&"，"&IF(Val!B{VR["upc"]}>0.5,"強力買進",IF(Val!B{VR["upc"]}>0.25,"買進",IF(Val!B{VR["upc"]}>=-0.25,"中立",IF(Val!B{VR["upc"]}>=-0.5,"放空","強力放空"))))&"區）；加權後的"&Val!B{VR["rec"]}&"是兩者平均；上檔 "&TEXT(Val!B{VR["up"]},"+0.0%;-0.0%")&"，買進邊界 +25%、強力買進邊界 +50%。(1) 改法的效果：同日價下，v0.1 的單一全公司 P/S 讀數為 "&TEXT(Val!B{VR["s1_tp"]},"#,##0")&"，分部 P/S 加總為 "&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（"&TEXT(Val!B{VR["s1_d"]},"+#,##0;-#,##0")&" 日圓）：Game 組同業中位 P/S "&TEXT({I("psm_game")},"0.00")&" 高於 Media 組 "&TEXT({I("psm_media")},"0.00")&"，ゲーム分部占 TTM 營收約三成。(2) 不能讀成精確值的原因：廣告代理（約半數營收）按毛額認列、營業利益率 3.8%，同業 P/S 為淨額認列的平台與遊戲公司，本公司現行 P/S 只有同業加權中位的 "&TEXT(Val!B{VR["c_ratio"]},"0.00")&" 倍；分部沒有自己的市值，取不到分部歷史相對序列，兩組 rel_mult 都是全公司歷史相對倍數（Media "&TEXT({I("rel_media")},"0.000")&"、Game "&TEXT({I("rel_game")},"0.000")&"，Derived），把全公司的毛額折價也帶進ゲーム分部（可能低估），而 1.00 讀數（Assumed）會把折價全部拿掉（高估：與上述現行 P/S 比值矛盾）。兩個讀數的加權目標價：全公司相對倍數 "&TEXT(Val!B{VR["tp"]},"#,##0")&"、兩組皆 1.00 "&TEXT(Sens!D{SE_ROW_OF["@rel_one"]},"#,##0")&"、僅 Game 1.00 "&TEXT(Sens!D{SE_ROW_OF["@rel_one_game"]},"#,##0")&"（見 Sens）；證據分不出分部的真實相對倍數（資料性質：分部無市值），結論只能停在區間。(3) 買進的成立條件：加權目標價 ≥ "&TEXT({I("px")}*1.25,"#,##0.0")&" 日圓（現價 × 1.25；等於 Comparable "&TEXT(({I("px")}*1.25-Val!B{VR["tp"]})*2/Val!B{VR["tpcomp"]},"+0.0%;-0.0%")&" 或 DCF "&TEXT(({I("px")}*1.25-Val!B{VR["tp"]})*2/Val!B{VR["tpdcf"]},"+0.0%;-0.0%")&"）。區間穩健性（Sens 共 "&COUNTA(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]})&" 案）：中立 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"中立")&"、買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"買進")&"、強力買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力買進")&"、低於中立 "&(COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"收支不足"))&"。分部相對倍數基準取全公司歷史相對倍數、1.00 只列 Sens，這與工作單第 7 節字面（取不到分部序列者用 1.00）不同，經主串同意。 (4) 重判觸發：取得分部市值或分部層級倍數；補入電通、博報堂；FY2027 第 1 季分部實績。"')
 put(RD, "A13", f'="情境分化依據：A／B／C 只在四個 AI 驅動分化——搜尋查詢分流占比（A "&TEXT({I("div_A")},"0%")&"／B "&TEXT({I("div_B")},"0%")&"／C "&TEXT({I("div_C")},"0%")&"，Assumed）、AI 優化帶動預算增幅（"&TEXT({I("lift_A")},"0.0%")&"／"&TEXT({I("lift_B")},"0.0%")&"／"&TEXT({I("lift_C")},"0.0%")&"）、被分流廣告由聊天介面廣告回收比例（"&TEXT({I("cap_A")},"0%")&"／"&TEXT({I("cap_B")},"0%")&"／"&TEXT({I("cap_C")},"0%")&"）、遊戲開發成本節省（"&TEXT({I("gsv_A")},"0.0%")&"／"&TEXT({I("gsv_B")},"0.0%")&"／"&TEXT({I("gsv_C")},"0.0%")&"）。依據：公司只揭露自建 AI 代理與開始販售 ChatGPT 廣告，無量化 AI 營收，無 token 量或代理任務量揭露；分化幅度為判斷，不是觀測值。其他分部成長三情境相同。"')
-put(RD, "A14", f'="與標準規格的偏離：(1) 永續成長率用 "&TEXT({I("g_tv")},"0.0%")&"（標準預設 3%），因日本名目成長與 JGB 10 年期 "&TEXT({I("rf")},"0.00%")&" 下 3% 偏高；(2) β "&TEXT({I("beta")},"0.00")&" 為單一來源 5 年 β 0.64 的 Blume 調整，規格要求兩來源中位數，第二來源未找到；低 β 使 WACC 偏低（"&TEXT(Val!B{VR["wacc"]},"0.00%")&"），DCF 偏高，已在 Sens 列 β 高案 1.1；(3) 資產負債表取 2026-09-30，現價取 "&TEXT({I("px_date")},"yyyy-mm-dd")&"；(4) 非控制權益：DCF 腿以帳面 × "&TEXT({I("nci_mult")},"0.0")&" 倍（Assumed；DCF 為 100% 合併現金流，非控制權益求償權宜以接近公允價值計）；P/S 主腿依 G8 只扣帳面一次、不乘倍數；(5) 同業倍數為 Analogy，不含日本廣告代理（電通、博報堂）；rel_mult 取自 relmult_hist JSON 兩組（Media、Game）的 P/S／PSG 幾何平均，是全公司歷史相對倍數，不是分部自己的相對倍數（分部沒有市值，見資料夾 README 判準）；(6) 現金含代收廣告款相關資金（應付帳款 100.8 十億日圓），淨現金可能高估；(7) 股數：封面發行股數 − 庫藏 ＋ 新株予約權（FY2025 平均庫藏股法值）；轉換公司債現價價外視為債務；(8) 淨債務不含營業租賃（最低付款 25.7 十億日圓，不計入）；(9) 投資有價證券帳面 45.6 十億日圓以 50% 計入 DCF 股權價值（Assumed）。"')
+put(RD, "A14", f'="與標準規格的偏離：(1) 永續成長率用 "&TEXT({I("g_tv")},"0.0%")&"（標準預設 3%），因日本名目成長與 JGB 10 年期 "&TEXT({I("rf")},"0.00%")&" 下 3% 偏高；(2) β "&TEXT({I("beta")},"0.00")&" 為單一來源 5 年 β 0.64 的 Blume 調整，規格要求兩來源中位數，第二來源未找到；低 β 使 WACC 偏低（"&TEXT(Val!B{VR["wacc"]},"0.00%")&"），DCF 偏高，已在 Sens 列 β 高案 1.1；(3) 資產負債表取 2026-09-30，現價取 "&TEXT({I("px_date")},"yyyy-mm-dd")&"；(4) 非控制權益：DCF 腿以帳面 × "&TEXT({I("nci_mult")},"0.0")&" 倍（Assumed；DCF 為 100% 合併現金流，非控制權益求償權宜以接近公允價值計）；P/S 主腿依 G8 只扣帳面一次、不乘倍數；(5) 同業倍數為 Analogy，不含日本廣告代理（電通、博報堂）；rel_mult 取自 relmult_hist JSON 兩組（Media、Game）的 P/S／PSG 幾何平均，是全公司歷史相對倍數，不是分部自己的相對倍數（分部沒有市值，見資料夾 README 判準）；(6) 現金已扣 12-21 發放的期末股利 10.1 十億日圓；含代收廣告款相關資金（應付帳款 100.8 十億日圓），淨現金可能高估；(7) 股數：封面發行股數 − 庫藏 ＋ 新株予約權（FY2026 平均庫藏股法值）；轉換公司債現價價外視為債務；(8) 淨債務不含營業租賃（最低付款 35.1 十億日圓，不計入）；(9) 投資有價證券帳面 45.6 十億日圓以 50% 計入 DCF 股權價值（Assumed）。"')
 put(RD, "A15", "不適用：Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照（CyberAgent 不自建算力，只向模型商購買推論，推論成本讀 Tokenomics 快照的市場價名稱）；三層協調（Coord 頁、C0、兩讀數）：非 Siliconomics 覆蓋。")
-put(RD, "A16", "已知限制（未找到）：廣告搜尋占比與媒體類別拆分、廣告分部毛利率、token 量與代理任務量、SBC、FY2027 營收與 EPS 共識、最近四季分部 EBITDA、第二來源現價與 β、同業電通／博報堂 P/S、FY2024 與 FY2026 分部的公司原表數字（FY2024 為回推、FY2026 為億圓精度二次來源）、投資育成 FY2026 全年值（九個月年化）、新株予約權履約價、J-ESOP 信託股（見 data/research_cyberagent.md 第 9 節）。")
+put(RD, "A16", "已知限制（未找到）：廣告搜尋占比與媒體類別拆分、廣告分部毛利率、token 量與代理任務量、FY2027 營收與 EPS 共識、最近四季分部 EBITDA、第二來源現價與 β、同業電通／博報堂 P/S、FY2024 分部的公司原表數字（回推值）、新株予約權履約價、J-ESOP 信託股（見 data/research_cyberagent.md 第 9 節）。")
 put(RD, "A17", "共通必修 G2 落實：(1) 每任務 token 無公司揭露可校準，維持 Assumed／Analogy 並標明。(2) 價格高案標上界，另列路由組合案例。(3) 分部營業利益率基準持平於 FY2026 實績，收斂只在 Sens。(4) 股數以封面為主來源。(5) 淨債務含轉換公司債（價外）；現金口徑見 A14(6)。(6) 非控制權益只扣一次（G8）。(7) 預測不含特別損益與已公告但未執行的 12 十億日圓回購（中性）。")
 put(RD, "A18", "驅動 → 推導對照表（每頁輸入、推導量、因果方向）", BOLD)
 for j, h in enumerate(["頁", "輸入", "推導量", "因果方向"]):
@@ -1089,10 +1098,10 @@ RISKS = [("AI 代理繞過搜尋廣告（ChatGPT、Gemini）", "是（情境分�
 for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{34+i_}", v)
-put(RD, "A42", f'="合理性關卡診斷（G3 第 3 條）：DCF 目標價 ÷ 現價 "&TEXT(Val!B{VR["z_dcf"]},"0.00")&"（"&Val!C{VR["z_dcf"]}&"）、三情境最小 EV "&TEXT(Val!B{VR["z_ev"]},"#,##0")&" 十億日圓（"&Val!C{VR["z_ev"]}&"）、投資建議 "&Val!B{VR["rec"]}&"（"&Val!C{VR["z_rec"]}&"）、FY2027E 營收對指引差距 "&TEXT(Val!B{VR["z_rev"]},"+0.0%;-0.0%")&"（"&Val!C{VR["z_rev"]}&"）、FY2027E 營業利益對指引差距 "&TEXT(Val!B{VR["z_ebt"]},"+0.0%;-0.0%")&"（"&Val!C{VR["z_ebt"]}&"）。診斷：營業利益差距的原因是模型依 G2 第 3 條讓分部營業利益率持平於 FY2026 實績，而公司預想營業利益減少 14.6%（含 Q4 年末特別獎勵與投資加大）；模型營收低於指引 −4.0%、營業利益卻高 +25.6%，即模型營業利益率 8.1% 對公司預想 6.2%（模型營收較低而利益率較高）。公司初期指引過去低於實績（FY2026 初期 50–60 對實績 77.2；FY2025 初期約 42 對實績 71.7，取自第三方簡報轉載，一點未回原檔），模型差距方向與該紀錄一致，但屬判斷，非證據。DCF 與 Comparable 的落差見 A41。"')
+put(RD, "A42", f'="合理性關卡診斷（G3 第 3 條）：DCF 目標價 ÷ 現價 "&TEXT(Val!B{VR["z_dcf"]},"0.00")&"（"&Val!C{VR["z_dcf"]}&"）、三情境最小 EV "&TEXT(Val!B{VR["z_ev"]},"#,##0")&" 十億日圓（"&Val!C{VR["z_ev"]}&"）、投資建議 "&Val!B{VR["rec"]}&"（"&Val!C{VR["z_rec"]}&"）、FY2027E 營收對指引差距 "&TEXT(Val!B{VR["z_rev"]},"+0.0%;-0.0%")&"（"&Val!C{VR["z_rev"]}&"）、FY2027E 營業利益對指引差距 "&TEXT(Val!B{VR["z_ebt"]},"+0.0%;-0.0%")&"（"&Val!C{VR["z_ebt"]}&"）。診斷：營業利益差距的原因是模型依 G2 第 3 條讓分部營業利益率持平於 FY2026 實績，而公司預想營業利益減少 14.6%（含 Q4 年末特別獎勵與投資加大）；模型營收對指引 "&TEXT(Val!B{VR["z_rev"]},"+0.0%;-0.0%")&"、營業利益 "&TEXT(Val!B{VR["z_ebt"]},"+0.0%;-0.0%")&"，即模型營業利益率 "&TEXT(Recon!C{RCR["oi"]}/Recon!C{RCR["rev"]},"0.0%")&" 對公司預想 "&TEXT(Recon!D{RCR["oi"]}/Recon!D{RCR["rev"]},"0.0%")&"（模型營收較低而利益率較高）。公司初期指引過去低於實績（FY2026 初期 50–60 對實績 77.2；FY2025 初期約 42 對實績 71.7，取自第三方簡報轉載，一點未回原檔），模型差距方向與該紀錄一致，但屬判斷，非證據。DCF 與 Comparable 的落差見 A41。"')
 put(RD, "A43", f'="相對倍數（G5 第 1 條）：Media 組 rel_mult "&TEXT({I("rel_media")},"0.000")&"（P/S 與 PSG 讀數 "&TEXT(Peers!B{RM0+1},"0.000")&"／"&TEXT(Peers!C{RM0+1},"0.000")&" 的幾何平均；差異 "&TEXT(Peers!E{RM0+1},"0%")&"；有效點 P/S "&TEXT(Peers!N{RM0+1},"0")&"、PSG "&TEXT(Peers!O{RM0+1},"0")&"）、Game 組 rel_mult "&TEXT({I("rel_game")},"0.000")&"（讀數 "&TEXT(Peers!B{RM0+2},"0.000")&"／"&TEXT(Peers!C{RM0+2},"0.000")&"；差異 "&TEXT(Peers!E{RM0+2},"0%")&"；有效點 "&TEXT(Peers!N{RM0+2},"0")&"／"&TEXT(Peers!O{RM0+2},"0")&"）；同業中位 P/S Media 組 "&TEXT({I("psm_media")},"0.00")&"、Game 組 "&TEXT({I("psm_game")},"0.00")&"。分部沒有自己的市值，取不到分部歷史序列，基準取全公司歷史相對倍數（判準見資料夾 README）；Sens 案例：分部相對倍數 1.00（兩組、僅 Game、僅 Media）、原單一 P/S 讀數、只用 P/S、只用 PSG、sens.low、sens.high、同業 P/S 改資料庫最近一季。"')
-put(RD, "A40", "工作表：README／In／Q／PL／DCF／Val／Peers／RevDCF／Recon／Sens／Sources。成品 dist/20261203_CyberAgent個股模型_v0.2.xlsx 與 .html。")
-put(RD, "A41", f'="DCF 與 Comparable 落差歸因（情境 B）：Comparable（分部 P/S 加總）"&TEXT(Val!C{VR["pm_ps"]},"#,##0.0")&" − DCF "&TEXT(Val!C{VR["dcf12"]},"#,##0.0")&" ＝ "&TEXT(Val!B{VR["g_tot"]},"+#,##0.0;-#,##0.0")&" 日圓／股：倍數 "&TEXT(Val!B{VR["g_mult"]},"+#,##0.0;-#,##0.0")&"、槓桿 "&TEXT(Val!B{VR["g_lev"]},"+#,##0.0;-#,##0.0")&"、時點 "&TEXT(Val!B{VR["g_time"]},"+#,##0.0;-#,##0.0")&"、股票薪酬 未取得。DCF 隱含 P/S "&TEXT(Val!B{VR["g_imp"]},"0.00")&" 倍，主腿採用 "&TEXT(Val!B{VR["g_sum"]},"0.00")&" 倍（現行 "&TEXT(Val!B{VR["c_ps"]},"0.00")&" 倍）。主因是倍數：分部加總後的主腿倍數低於 DCF 隱含倍數，而 DCF 由低 WACC 與永續價值（占 EV "&TEXT(Val!C{VR["tvsh"]},"0%")&"）推出較高價值。"')
+put(RD, "A40", "工作表：README／In／Q／PL／DCF／Val／Peers／RevDCF／Recon／Sens／Sources。成品 dist/20261224_CyberAgent個股模型_v0.2.1.xlsx 與 .html。")
+put(RD, "A41", f'="DCF 與 Comparable 落差歸因（情境 B）：Comparable（分部 P/S 加總）"&TEXT(Val!C{VR["pm_ps"]},"#,##0.0")&" − DCF "&TEXT(Val!C{VR["dcf12"]},"#,##0.0")&" ＝ "&TEXT(Val!B{VR["g_tot"]},"+#,##0.0;-#,##0.0")&" 日圓／股：倍數 "&TEXT(Val!B{VR["g_mult"]},"+#,##0.0;-#,##0.0")&"、槓桿 "&TEXT(Val!B{VR["g_lev"]},"+#,##0.0;-#,##0.0")&"、時點 "&TEXT(Val!B{VR["g_time"]},"+#,##0.0;-#,##0.0")&"、股票薪酬 0（兩法都當成本）。DCF 隱含 P/S "&TEXT(Val!B{VR["g_imp"]},"0.00")&" 倍，主腿採用 "&TEXT(Val!B{VR["g_sum"]},"0.00")&" 倍（現行 "&TEXT(Val!B{VR["c_ps"]},"0.00")&" 倍）。主因是倍數：分部加總後的主腿倍數低於 DCF 隱含倍數，而 DCF 由低 WACC 與永續價值（占 EV "&TEXT(Val!C{VR["tvsh"]},"0%")&"）推出較高價值。"')
 put(RD, "A44", "Comparable 口徑（G6，v0.2）：主腿為分部 P/S 加總（Media&IP 與インターネット広告用 Media 組同業、ゲーム用 Game 組同業；投資育成與分部間消除按三營運分部營收加權平均倍數），與 P/S／PSG 相對值同口徑。本版不列 EV／EBITDA 分部加總對照列：未取得同業 EBITDA 與本公司最近四季分部 EBITDA 率，不以猜測填入。")
 put(RD, "A45", "未納入模型的公告事項：已公告 12 十億日圓自家股回購（2026-11-12 至 2027-01-29，尚未執行）；FY2027 新作僅 1 款。")
 for rr_ in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 29, 31, 41, 42, 43, 44):
@@ -1103,7 +1112,7 @@ RD.column_dimensions["B"].width = 36; RD.column_dimensions["C"].width = 36; RD.c
 SO = S["Sources"]
 put(SO, "A1", "Sources — 來源與版本", BOLD)
 for i_, (a, b_) in enumerate([("事實總帳", "data/facts_cyberagent.csv、data/research_cyberagent.md"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.0.json（{TKV}；import_tokenomics.py --check 通過）"),
-                              ("官方報告", "CyberAgent 決算短信 FY2026（2026-11-11，經 irbank XBRL 轉載）、有價證券報告書 FY2025（EDINET）、公司 IR 5-Year 頁；URL 見 facts_cyberagent.csv 出處欄"),
+                              ("官方報告", "CyberAgent 決算短信 FY2026（2026-11-11，TDnet 原檔與 irbank XBRL 轉載）、有價證券報告書 FY2026（2026-12-18）與 FY2025（EDINET）、公司 IR 5-Year 頁；URL 見 facts_cyberagent.csv 出處欄"),
                               ("現價、匯率與 JGB", f"software_ai/data/px/{PXF}（Yahoo Finance 日線，{PXDATE.isoformat()}）、software_ai/data/market_params_{PX.DATE}.json（JP：日本財務省 jgbcme.csv，{RFDATE.isoformat()}）"), ("同業倍數", f"software_ai/data/relmult_hist/out/{PPF}（Peers 頁逐列資料日）；歷史相對倍數 software_ai/data/relmult_hist/out/cyberagent.json（方法 {RM_METHOD}；companies.d/cyberagent.json 的 Media、Game 兩組）"),
                               ("共識", "stockanalysis.com 統計頁（2026-10-22，財報前，過期）")]):
     put(SO, f"A{3+i_}", a); put(SO, f"B{3+i_}", b_)

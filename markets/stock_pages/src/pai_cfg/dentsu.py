@@ -1,4 +1,4 @@
-# 電通集團（Dentsu Group，4324.T）閱讀頁 v2.0 設定。命題、理由、風險、情境與待判斷寫成函式 f(K)：文字裡的模型數字一律以 K.s.N 從成品活頁簿讀出並登錄來源格（ledger/dentsu.json）。
+# 電通集團（Dentsu Group，4324.T）閱讀頁 v2.1 設定。命題、理由、風險、情境與待判斷寫成函式 f(K)：文字裡的模型數字一律以 K.s.N 從成品活頁簿讀出並登錄來源格（ledger/dentsu.json）。
 def _n(K, fig, sh, prefix, col, label, nth=0):
     s = K.s
     return s.N(fig, label, sh, f"{col}{s.find(sh, prefix, nth)}")
@@ -105,8 +105,8 @@ C = dict(
     scen_note=_scen,
     pend=["β 只有兩個公開來源（0.35、0.14）且都很低，Blume 後 0.49；四家同業原始 β 中位 0.715（OMC 0.69、PUB 0.64、WPP 0.74、Havas 1.03，Havas 上市未滿 5 年；Blume 後 0.81）只作對照。",
           _rm,
-          "人事費總額、AI 營收金額未揭露；人事費率、自動化比例、價格保留率、新服務、自製流失與日本 AI 淨效果皆為 Assumed。",
-          "公司 Q3 決算短信原文未取得（官網被本環境擋下），前三季分部數字用 BigGo Finance 轉載，並以 StockAnalysis 交叉核對；權益法投資用 6-30 帳面。",
+          "各分部人事費、AI 營收金額未揭露；人事費率、自動化比例、價格保留率、新服務、自製流失與日本 AI 淨效果皆為 Assumed。",
+          "前三季損益、分部、現金流與 9-30 資產負債表取自公司決算短信原檔；前三季租賃利息未單列，以 FY2025 全年 7,152 百萬日圓的四分之三估計。",
           "博報堂 DY（2433.T）不在收盤檔，未列入同業；印度相關或有請求約 90 億圓未入模型。"],
     seg_skip_empty=True,
     seg_note="公司揭露日本、Americas、EMEA、APAC 四個報告分部的淨營收；營收另含營業成本（轉嫁）。FY2024 分部金額未回填，只有合計。",
