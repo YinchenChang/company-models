@@ -57,6 +57,18 @@ def main():
             break
         time.sleep(20)
         grab(miss)
+    # 批次下載偶爾漏最後一根日線（2026-12-18 的 ASML、ABB、SAP 就是這樣停在前一日）：落後迄日的代號逐檔重抓一次，抓到較新的才換
+    late = [s for s in syms if s in got and got[s][0] < end and dt.date.fromisoformat(end).weekday() < 5]
+    if len(late) <= 60:      # 多數都落後＝當天休市，不必重抓
+        for s in late:
+            try:
+                c = yf.Ticker(s).history(start=start, end=end1, interval="1d", auto_adjust=False)["Close"].dropna()
+                if len(c) and c.index[-1].strftime("%Y-%m-%d") > got[s][0]:
+                    print("補最後一日", s, got[s][0], "→", c.index[-1].strftime("%Y-%m-%d"))
+                    got[s] = (c.index[-1].strftime("%Y-%m-%d"), repr(round(float(c.iloc[-1]), 6)))
+            except Exception as e:  # noqa: BLE001
+                print("ERR 補抓", s, repr(e)[:120])
+            time.sleep(1)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "closes.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f); w.writerow(["symbol", "date", "close"])

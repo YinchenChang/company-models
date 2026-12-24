@@ -1,0 +1,86 @@
+{
+ "folder": "physical_ai/regal_rexnord",
+ "own_symbol": "RRX",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E110",
+   "kind": "value",
+   "symbol": "RRX",
+   "anchor": 152.350006,
+   "anchor_close": 152.350006
+  },
+  {
+   "sheet": "In",
+   "cell": "B110",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "RRX"
+  },
+  {
+   "sheet": "In",
+   "cell": "H110",
+   "kind": "note",
+   "symbol": "RRX",
+   "anchor": 152.350006,
+   "anchor_close": 152.350006
+  },
+  {
+   "sheet": "In",
+   "cell": "E111",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "RRX"
+  },
+  {
+   "sheet": "In",
+   "cell": "E136",
+   "kind": "scale",
+   "symbol": "6954.T",
+   "anchor": 21.1499,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H136",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E137",
+   "kind": "scale",
+   "symbol": "6506.T",
+   "anchor": 15.6739,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H137",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 3180.0,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E138",
+   "kind": "scale",
+   "symbol": "6268.T",
+   "anchor": 13.7701,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H138",
+   "kind": "note",
+   "symbol": "6268.T",
+   "anchor": 3105.0,
+   "anchor_close": 3105.0
+  }
+ ]
+}
