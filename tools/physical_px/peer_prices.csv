@@ -12,3 +12,14 @@ AMBA,AMBA,USD,33.23,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/
 2026,2026.HK,HKD,22.9,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/2026.HK/history/；每週換價 tools/physical_px，2026-12-24 抓取）
 9888,9888.HK,HKD,62.549999,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/9888.HK/history/；每週換價 tools/physical_px，2026-12-24 抓取）
 6480,6480.T,JPY,1714.0,2026-12-21,トレーダーズ・ウェブ 日線終値（https://www.traders.co.jp/stocks/61_6480/historical；2026-12-22 讀取；下次每週換價起改由 Yahoo Finance 抓取）
+0800,0800.HK,HKD,8.1,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/0800.HK/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+2525,2525.HK,HKD,17.18,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/2525.HK/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+6503,6503.T,JPY,5276.0,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/6503.T/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+AAPL,AAPL,USD,342.429993,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/AAPL/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+AUR,AUR,USD,3.46,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/AUR/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+DASH,DASH,USD,174.539993,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/DASH/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+DHER,DHER.DE,EUR,39.330002,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/DHER.DE/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+GRAB,GRAB,USD,2.68,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/GRAB/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+LI,LI,USD,12.21,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/LI/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+LYFT,LYFT,USD,15.6,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/LYFT/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）
+RIVN,RIVN,USD,13.08,2026-12-23,Yahoo Finance 日線（https://finance.yahoo.com/quote/RIVN/history/；markets/invest_map/data/closes_extra_20261224_phpeers.csv，2026-12-24 抓取）

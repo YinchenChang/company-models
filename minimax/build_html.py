@@ -2,6 +2,7 @@
 # 每個數字以 <span class="x" data-x="鍵|年|格式"> 標記，scripts/check_html.py 逐一回頭比對 Excel；無外部引用。
 # 用法：python3 build_html.py 模型.xlsx [out/sensitivity.json（相容舊參數，不再使用）] 輸出.html
 import sys, os, html
+import px as PX  # noqa: E402  現價與同業報價（data/inputs/px.csv）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts'))
 from xlvals import load, val, FM, Y
 
@@ -211,7 +212,7 @@ ul{{margin:6px 0;padding-left:20px}}li{{margin:3px 0}}.muted{{color:var(--ink2);
 <div class="card"><ul>
 <li><b>模型：</b>{N('readme',None,'txt')}。Excel 為唯一計算引擎，本頁數字逐一對照 Excel（scripts/check_html.py，納入 CI）。</li>
 <li><b>Tokenomics 官方快照：</b><span class="mono">{N('tk',None,'txt')}</span></li>
-<li><b>市場資料（M2，擷取 2026-10-22；股價見 S113）：</b>2026-11-20 收盤價 HK${N('S113',None,'f1')}（v0.2.5 換價；v0.2.4 為 11-13 收盤 152.4；v0.2.1–v0.2.3 為 2026-11-05 收盤 170.2；v0.2 為 10-21 推算 {N('S078',None,'f1')}）；市值 ${N('V02',2026,'f0')}M；M3.1 Flash 牌價 {N('S098',None,'f2')}／{N('S099',None,'f2')}（輸入／輸出 $/M）；合約負債 {N('S085',None,'f1')}（2026-06-30）。</li>
+<li><b>市場資料（M2，擷取 2026-10-22；股價見 S113）：</b>{PX.D} 收盤價 HK${N('S113',None,'f1')}（v0.2.4 為 11-13 收盤 152.4；v0.2.1–v0.2.3 為 2026-11-05 收盤 170.2；v0.2 為 10-21 推算 {N('S078',None,'f1')}）；市值 ${N('V02',2026,'f0')}M；M3.1 Flash 牌價 {N('S098',None,'f2')}／{N('S099',None,'f2')}（輸入／輸出 $/M）；合約負債 {N('S085',None,'f1')}（2026-06-30）。</li>
 <li><b>財務一手：</b>1H26 中期業績公告 2026-08-26（銷售成本 {N('S020',None,'f1')}、營收 {N('S004',None,'f1')}）；FY2025 年度業績公告 2026-03-02；FY2025 現金流量為經濟通轉載年報（二手）。</li>
 </ul></div>
 </main><div id="tip"></div>

@@ -66,6 +66,17 @@ def fetch(rows, end):
         time.sleep(20)
         for s in miss:
             grab([s]); time.sleep(1)
+    # 批次下載偶爾漏最後一根日線（2026-12-18 的 SAP 停在前一日）：落後迄日的代號逐檔重抓一次，抓到較新的才換
+    late = [s for s in syms if s in got and got[s][0] < end and dt.date.fromisoformat(end).weekday() < 5]
+    if len(late) <= 60:
+        for s in late:
+            try:
+                c = yf.Ticker(s).history(start=start, end=end1, interval="1d", auto_adjust=False)["Close"].dropna()
+                if len(c) and c.index[-1].strftime("%Y-%m-%d") > got[s][0]:
+                    got[s] = (c.index[-1].strftime("%Y-%m-%d"), round(float(c.iloc[-1]), 6))
+            except Exception as e:  # noqa: BLE001
+                print("ERR 補抓", s, repr(e)[:120])
+            time.sleep(1)
     return got, splits
 
 

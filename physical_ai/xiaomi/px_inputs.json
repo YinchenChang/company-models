@@ -1,0 +1,138 @@
+{
+ "folder": "physical_ai/xiaomi",
+ "own_symbol": "1810.HK",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E135",
+   "kind": "value",
+   "symbol": "1810.HK",
+   "anchor": 27.639999,
+   "anchor_close": 27.639999
+  },
+  {
+   "sheet": "In",
+   "cell": "B135",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "1810.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H135",
+   "kind": "note",
+   "symbol": "1810.HK",
+   "anchor": 27.639999,
+   "anchor_close": 27.639999
+  },
+  {
+   "sheet": "In",
+   "cell": "E136",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "1810.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "E157",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2382.HK",
+     "anchor_close": 58.5,
+     "text": "58.5"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H157",
+   "kind": "note",
+   "symbol": "2382.HK",
+   "anchor": 58.5,
+   "anchor_close": 58.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E158",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "000333.SZ",
+     "anchor_close": 94.82,
+     "text": "94.82"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H158",
+   "kind": "note",
+   "symbol": "000333.SZ",
+   "anchor": 94.82,
+   "anchor_close": 94.82
+  },
+  {
+   "sheet": "In",
+   "cell": "E159",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6758.T",
+     "anchor_close": 4312.0,
+     "text": "4312"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H159",
+   "kind": "note",
+   "symbol": "6758.T",
+   "anchor": 4312.0,
+   "anchor_close": 4312.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E160",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AAPL",
+     "anchor_close": 342.559998,
+     "text": "342.559998"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H160",
+   "kind": "note",
+   "symbol": "AAPL",
+   "anchor": 342.559998,
+   "anchor_close": 342.559998
+  },
+  {
+   "sheet": "In",
+   "cell": "E161",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "BIDU",
+     "anchor_close": 61.900002,
+     "text": "61.900002"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H161",
+   "kind": "note",
+   "symbol": "BIDU",
+   "anchor": 61.900002,
+   "anchor_close": 61.900002
+  }
+ ]
+}

@@ -36,8 +36,8 @@ from common import F_BOLD, F_CALC, F_IN, F_NOTE, e6_violations, header, lo_recal
 from oai_link import read_oai  # noqa: E402
 from tk_link import NONNV_STATUS, PENDING_NOTE, V17_NAMES, V19B_NAMES, read_nonnv, read_snapshot  # noqa: E402
 
-VERSION = "v0.3.0"
-STAGE = "v0.3.0"
+VERSION = "v0.3.1"
+STAGE = "v0.3.1"
 REGISTRY_PATH = HERE / "id_registry.json"
 # 輸入表（2026-12-19 起由 CSV 擁有；原 data/anthropic_src.yaml、anthropic_inputs.yaml 搬家而來，格式見 tools/textdb/rows_csv.py）
 SRC_CSV = ROOT / "data" / "inputs" / "src.csv"
@@ -243,6 +243,8 @@ def sheet_readme(ctx, summary):
                         "ipo_px 維持 74（初步招股說明書區間 70–78 中點），淨募資、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值與 v0.2.3 相同（淨募資 80.8）；實際 IPO 價 83 與加碼發行屬正式招股書滾入，不在本版。"
                         "同業 EV／遠期營收五家（DDOG、PLTR、CRWD、NET、SNOW）換到 11-20 收盤（倍數 × 11-20 收盤 ÷ 原報價日收盤；EV 無市值可用，以倍數 × 價格比近似，Derived；新增 SRC_ANT_622–636）。"
                         "加權目標價 82.71 → 83.84、上檔空間 ＋11.8% → −5.7%、評等中立不變（公式重算）；共識、rf、β、ERP、營運假設、情境權重不變；Sens 與 Val 情境快照已重跑；Coord 維持讀 Wattonomics v0.3.5 快照。"),
+        ("v0.3.1 更新", "同業倍數改用一致算法（Andy 2026-12-24 選定）：每家同業用自己的 EV ÷ 自由現金流，取中位數後乘 Anthropic FY2030 自由現金流率，取代「營收倍數中位數 × 調整係數」（倍數與利益率可能來自不同公司）。"
+                        "Inputs val_comp_method 0 → 1；其餘輸入與公式不變；設 0 可回到 v0.3.0。敏感度的「Comparable 不調整」與「同業倍數」兩案改寫成對新基準。詳見 docs/reports/20261225_v0.3.1.md。"),
         ("v0.3.0 更新", "2027–2030 營收重新估計（Andy 2026-12-24 同意）：不再沿用 OpenAI 模型的 API 任務數成長率，改在新頁 RevEst 用三種方法（每月淨增、客戶拆解、歷史同類公司）各自估計，2027–2028 取中位數，2029–2030 依每月淨增法的年增率延伸；"
                         "API 營收、token、任務數成為結果。成本隨營收放大：算力不低於營收總額的 50%（低情境 60%、高情境 45%；不足部分列未簽約補足，並計入供給 GW）、非算力費用與股權報酬各設占營收下限。"
                         "IPO 改用最終招股說明書與 8-K：定價 83、公司淨募資 104.8＋超額配售 12.2、發行後 13,366.6M 股、滾存票據 1,547.7M 股。2026 年訂閱營收改依招股說明書前九月實際 6.936 推估（全年約 11.2，原 4.5；總額不變）。"
