@@ -4,7 +4,7 @@
    顯示文字＝同一格式化規則的結果，data-v 與 engine 值相對誤差 ≤1e-9。
 2. HTML 無任何外部引用（http://、https://、//cdn、@import、url(、src=、href= 外部）。
 3. dist 的 xlsx 與 model/CURRENT 位元組相同；HTML 只有一份且對應現行版本。
-4. 文字敘述中的定性主張（2026–28 差額為負、2029 起轉正、現金谷底在 2028 等）與 Excel 一致。
+4. 評等與上檔空間一致。
 """
 from __future__ import annotations
 
@@ -148,54 +148,10 @@ def test_dist_xlsx_is_current_model():
     assert not others, f"dist 有非現行版本的 HTML：{others}"
 
 
-def test_narrative_claims(engine):
-    """HTML 文字中的定性主張（①②④⑤⑥⑦；v0.1.8 起：2026–2029 為負、2030 轉正；累計外部資金需求 0、首次缺口「無」；現金谷底在 2029；v0.1.7.1 時 2026 為正）。"""
-    gap = dict(zip(YEARS, engine.get_name("COST_PropGap_VR")))
-    assert gap[2026] < 0, "『v0.1.8：2026 年由正轉負』不成立"
-    assert all(gap[y] < 0 for y in (2027, 2028, 2029)), "『2027–2029 差額為負』不成立"
-    assert gap[2030] > 0, "『2030 年轉正』不成立"
-    for nm in ("COST_PropGapEcon_VR", "COST_PropGap_GW"):
-        g = dict(zip(YEARS, engine.get_name(nm)))
-        assert g[2026] < 0 and g[2029] < 0 < g[2030], f"『三種口徑正負一致』不成立：{nm}"
-    assert all(math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9) for a, b in zip(engine.get_name("COST_PropGapEcon_VR"), engine.get_name("COST_PropGap_VR"))), "『自建 0 → 現金與經濟口徑相同』不成立"
-    cum = engine.get_name("FND_ExtNeedCum")[-1]
-    assert cum in (None, "", 0) and engine.get_name("FND_FirstGapYear") == "無", "『v0.1.7.1：2026–2030 不出現最低現金缺口』不成立"
-    com = engine.get_name("FND_Committed")[1]
-    assert abs(engine.get_name("FND_CommittedS1Gap")) <= engine.get_name("INP_220") and com > 110, "『已到位融資 110.4、與 S-1 特別股收入一致』不成立"
-    assert abs(engine.get_name("FND_CommittedS1aGap")) <= engine.get_name("INP_220"), "『S-1/A：Q3 無新股權、已到位融資不變』不成立"
-    assert engine.get_name("COST_GapPosSustainYear") == 2030, "『命題 1：2030 持續轉正』不成立"
-    assert engine.get_name("FND_FCFPosSustainYear") == 2029, "『v0.2.0：營運自由現金流 2029 年起持續為正』不成立"
-    fcf = dict(zip(YEARS, engine.get_name("FND_FCF")))
-    assert fcf[2026] > 0 and all(fcf[y] < 0 for y in (2027, 2028)) and fcf[2029] > 0 and fcf[2030] > 0, "『營運自由現金流 2026 正、2027–2028 負、2029 起正』不成立"
-    cash = dict(zip(YEARS, engine.get_name("FND_CashNoExt")))
-    assert cash[2028] == engine.get_name("FND_CashNoExtTrough"), "『v0.2.0：現金谷底在 2028』不成立"
-    up = engine.get_name("VAL_Up_W")                                     # v0.2.0：評等規則與上檔空間一致
+def test_rating_rule(engine):
+    """評等與上檔空間一致；摘要的上檔空間＝目標價 ÷ 現價 − 1。"""
+    up = engine.get_name("VAL_Up_W")
     want = "強力買進" if up > 0.5 else "買進" if up > 0.25 else "中立" if up >= -0.25 else "放空" if up >= -0.5 else "強力放空"
     assert engine.get_name("VAL_Rating") == want
-    sup = dict(zip(YEARS, engine.get_name("CMP_SupplyGW")))
-    assert sup[2030] < sup[2028], "『供給 2028 年後遞減』不成立"
-    assert all(g < 0 for g in engine.get_name("OAI_COST_PropGap_VR")), "『OpenAI 每年差額皆為負』不成立"
-    assert engine.get_name("COST_S1fNonCompDiff") > engine.get_name("INP_214"), "『W4 推得值超過 30% 門檻』不成立"
+    assert math.isclose(up, engine.get_name("VAL_TP_W") / engine.get_name("VAL_Px") - 1, rel_tol=1e-9)
     assert engine.get_name("CHK_Errors") == 0
-
-
-def test_single_driver_claims(engine, loc):
-    """⑥ 的單一驅動清單由 Excel 值產生（HTML 只取值）；① 備註所列驅動的外部資金需求高於基準；①之五（v0.1.7 當時）W4 只動 Q3 口徑時翻轉；歷史情境 v016 不需要；
-    v0.1.7.1 ①之六：v0.1.7（V2 前）需要少量、最低現金 12 個月需要、3 個月不需要；v0.1.8 ①、①之七：R4、R5b 單獨需要，最低現金 12 個月不需要。"""
-    single = [k for k, g in load_scenarios()["scenarios"].items() if len(g) == 1]
-    need = {sc: _scenario_values(engine, loc, sc, [("FND_ExtNeedCum", 2030)])[("FND_ExtNeedCum", 2030)] for sc in single}
-    base = engine.get_name("FND_ExtNeedCum")[-1]
-    tr = {sc: _scenario_values(engine, loc, sc, [("FND_CashNoExtTrough", None)])[("FND_CashNoExtTrough", None)] for sc in ("api_task_lo", "elast_weak", "r4_on", "s1u_fast")}
-    base_tr = engine.get_name("FND_CashNoExtTrough")
-    for sc in ("api_task_lo", "elast_weak", "r4_on", "s1u_fast"):          # ① 備註所列：v0.2.0 起 IPO 淨額進基準，單一驅動只降低谷底、不產生外部資金需求
-        assert need[sc] in (None, "", 0) and tr[sc] < base_tr, sc
-    assert need["price_hi"] in (None, "", 0)
-    assert need["mc_hi"] in (None, "", 0) and need["mc_lo"] in (None, "", 0)          # v0.1.8：最低現金 12 個月也不需要
-    assert need["r5d_on"] in (None, "", 0)
-    v0171 = _scenario_values(engine, loc, "v0171", [("FND_ExtNeedCum", 2030)])[("FND_ExtNeedCum", 2030)]   # v0.1.9：v0171 加 tk18_back 後不再是單一群組
-    assert v0171 in (None, "", 0)
-    for sc, pos in (("combo1", True), ("v016", False), ("v017", True), ("v0171_v2only_off", True), ("v017_w4_q3only", True), ("v017_w4_sbconly", False),
-                    ("v017_mc_hi", True), ("v017_mc_lo", False), ("v0171_mc_hi", True), ("v0171_mc_lo", False), ("wf8_b", True), ("wf8_a", False), ("wf8_c", False),
-                    ("r4_mc_hi", False), ("v018_r4_mc_hi", True), ("combo1", True)):
-        v = _scenario_values(engine, loc, sc, [("FND_ExtNeedCum", 2030)])[("FND_ExtNeedCum", 2030)]
-        assert (v > 0) if pos else (v in (None, "", 0)), (sc, v)

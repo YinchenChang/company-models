@@ -41,7 +41,7 @@ def build(ctx):
     snap = yaml.safe_load(SNAP_YAML.read_text(encoding="utf-8")) if SNAP_YAML.exists() else {}
     sens = yaml.safe_load(SENS_YAML.read_text(encoding="utf-8")) if SENS_YAML.exists() else {}
     ws = wb.create_sheet("Val")
-    title(ws, "Val — 估值頁（v0.2.0；工作單 20261111 F）：DCF（FCFF）50%＋調整後 Comparable 50%；情境 A／B／C 25／50／25；評價日 2026-09-30、目標時點 12 個月；現價＝2026-11-20 收盤",
+    title(ws, "Val — 估值頁（v0.2.0 建立；v0.3.0 更新營收、成本與 IPO 資料）：DCF（FCFF）50%＋調整後 Comparable 50%；情境 A／B／C 25／50／25；評價日 2026-09-30、目標時點 12 個月；現價＝2026-11-20 收盤",
           "FCFF＝EBIT（現金口徑＝Funding F06；股權報酬只扣未來新授，IPO 一次性 RSU 與既有獎酬攤銷加回，因該批 RSU 已計入評價股數）− 稅（21% × 正 EBIT，扣 2026Q4 起自身 NOL）− 自建資本支出 − 營運資金增加；算力為服務／租賃付款已在 EBIT 扣除（折舊 − 資本支出＝0）。"
           "終值＝NOPAT(2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)。情境 A、C 為快照值（藍字；tools/val_snapshots.py），B 為活公式。M 線規格例外「AI 收支模型不加 DCF 腿」因掛牌失效（J5）。",
           "本頁不被任何計算頁引用（Checks 除外）。單位：$B、十億股、$／股。")
@@ -83,7 +83,7 @@ def build(ctx):
 
     # ═══ 6. 同業表 ═══
     sec("1a. 同業表（工作單 F4、F6；stockanalysis.com；chat 端取得，建置代理照用）")
-    header(ws, r[0], ["代號", "名稱", "EV／遠期營收", "TTM FCF 利益率", "5 年 β", "資料日"])
+    header(ws, r[0], ["代號", "名稱", "EV／遠期營收", "TTM FCF 利益率", "5 年 β", "資料日", "EV ÷（遠期營收 × FCF 利益率）（v0.3.0）"])
     r[0] += 1
     p0 = r[0]
     for kk, t, n_ in PEERS:
@@ -94,6 +94,7 @@ def build(ctx):
         put(ws, f"D{n}", f"={S(f'peer_{kk}_fcfm')}", fmt="0.0%")
         put(ws, f"E{n}", f"={S(f'peer_{kk}_beta')}", fmt="0.00")
         put(ws, f"F{n}", PEER_DATE.get(kk, "2026-11-06"), F_CALC)
+        put(ws, f"G{n}", f"=C{n}/D{n}", fmt="0.0")
         r[0] += 1
     nm(wb, "VAL_PeerTbl", f"Val!$A${p0}:$F${r[0] - 1}")
     P["peer0"], P["peer1"] = p0, r[0] - 1
@@ -113,28 +114,28 @@ def build(ctx):
     row("kdat", "稅後債務成本＝kd ×（1 − 稅率）", "比例", [f"={c('kd')}*(1-{tax})"], fmt="0.00%", name="VAL_KdAT")
     # 股數與淨現金先算（權重要用市值）
     sec("2. 評價日股數（十億股）與淨現金（工作單 F5）")
-    px = I("mkt_px")
+    px, fin = I("mkt_px"), I("ipo_final_switch")
     row("px", "現價＝mkt_px（2026-11-20 收盤；v0.2.3 為 IPO 區間中點 74）", "$/股", [f"={px}"], fmt="#,##0.00", name="VAL_Px")
-    row("ipx", "發行價 ipo_px（初步招股說明書區間中點 74；私募股數、選擇權庫藏股、pro forma 現金依此，不隨市價）", "$/股", [f"={I('ipo_px')}"], fmt="#,##0.00")
+    row("ipx", "發行價 ipo_px（實際定價 83；選擇權庫藏股法依此，不隨市價）", "$/股", [f"={I('ipo_px')}"], fmt="#,##0.00")
     row("pxlo", "價格區間下緣", "$/股", [f"={S('pros_px_mid')}_Lo"], fmt="#,##0.00", name="VAL_PxLo")
     row("pxhi", "價格區間上緣", "$/股", [f"={S('pros_px_mid')}_Hi"], fmt="#,##0.00", name="VAL_PxHi")
-    row("sh_post", "發行後股數（含首次公益發行、私募以 $74 計）", "十億股", [f"={S('pros_shares_post')}/{m2b}"], fmt="0.0000", note="SRC_ANT_539")
-    row("sh_pp", "私募股數依價格調整＝26.0 ÷ 價格 − 351.35M", "十億股", [f"={S('pros_pp_total')}/{c('ipx')}-{S('pros_pp_shares_mid')}/{m2b}"], fmt="0.0000", note="SRC_ANT_525、533")
+    row("sh_post", "發行後股數（含首次公益發行、私募；不含超額配售）", "十億股", [f"=({fin}*{S('fin_shares_post')}+(1-{fin})*{S('pros_shares_post')})/{m2b}"], fmt="0.0000", note="最終招股說明書（不含超額配售）；舊：SRC_ANT_539")
+    row("sh_pp", "私募股數依價格調整（只在 ipo_final_switch＝0；最終版股數已含私募 313.25M）", "十億股", [f"=(1-{fin})*({S('pros_pp_total')}/{c('ipx')}-{S('pros_pp_shares_mid')}/{m2b})"], fmt="0.0000", note="SRC_ANT_525、533")
     row("sh_pbi", "扣：首次公益發行（val_pbi_switch＝0 時扣除；基準含）", "十億股", [f"=-(1-{I('val_pbi_switch')})*{S('pros_pbi_shares')}/{m2b}"], fmt="0.0000", note="SRC_ANT_541")
     row("sh_opt", "選擇權庫藏股法＝1,774.34M ×（1 − 2.91 ÷ 價格）", "十億股", [f"={S('pros_options')}/{m2b}*MAX(0,1-{S('pros_option_strike')}/{c('ipx')})"], fmt="0.0000",
         note="SRC_ANT_542、543")
     row("sh_rsu", "RSU（服務條件未滿 1,026.66M＋9-30 後新授 47.04M；全額）", "十億股", [f"=({S('pros_rsu_unvested')}+{S('pros_rsu_new')})/{m2b}"], fmt="0.0000", note="SRC_ANT_544、545")
     row("sh_vmo", "捐贈配對已歸屬義務 553.44M（val_vmo_switch；基準含）", "十億股", [f"={I('val_vmo_switch')}*{S('pros_vmo')}/{m2b}"], fmt="0.0000", note="SRC_ANT_546")
-    row("sh_roll", "Amazon 滾存可轉換票據 1,563.62M（val_roll_switch；基準含；深度價內視為已轉換，面額不列債務）", "十億股", [f"={I('val_roll_switch')}*{S('pros_rollover_shares')}/{m2b}"], fmt="0.0000",
+    row("sh_roll", "Amazon 滾存可轉換票據 1,547.68M（最終招股說明書；val_roll_switch；基準含；深度價內視為已轉換，面額不列債務）", "十億股", [f"={I('val_roll_switch')}*({fin}*{S('fin_rollover_shares')}+(1-{fin})*{S('pros_rollover_shares')})/{m2b}"], fmt="0.0000",
         note="SRC_ANT_637（S-1/A 第 25 頁 Rollover notes）；規格 3a 深度價內門檻見下列；帳面公允價值 110.873 只對照（SRC_ANT_638）")
     row("sh_addl", "其他增發：收購增發 1.41M＋收購保留 1.59M＋9-30 後捐贈配對已發行 27.99M", "十億股", [f"=({S('pros_acq_issuances')}+{S('pros_acq_holdback')}+{S('pros_matching_issuance')})/{m2b}"], fmt="0.0000",
         note="SRC_ANT_640–642（S-1/A 第 25 頁 Additional Adjustments）")
-    row("sh_oa", "超額配售 123.75M（p_overallot_switch；基準 0）", "十億股", [f"={I('p_overallot_switch')}*{S('pros_overallot_shares')}/{m2b}"], fmt="0.0000", note="SRC_ANT_524")
+    row("sh_oa", "超額配售 147M（p_overallot_switch；v0.3.0 起 1：8-K 全額行使）", "十億股", [f"={I('p_overallot_switch')}*({fin}*{S('fin_oa_shares')}+(1-{fin})*{S('pros_overallot_shares')})/{m2b}"], fmt="0.0000", note="SRC_ANT_524")
     row("shares", "評價股數合計", "十億股", [f"=SUM(C{P['sh_post']}:C{P['sh_oa']})"], fmt="0.0000", name="VAL_Shares", bold=True)
     row("roll_itm", "對照：現價 ÷ Amazon 可轉債較高轉換價（≥ 3 倍＝深度價內）", "倍", [f"={c('px')}/{S('pros_amzn_conv_px_2024')}"], fmt="0.0",
         note="SRC_ANT_639（2024 NPA 轉換價 5.0478；2023 NPA 為 2.0928）；只對照，不進股數合計")
     row("cash", "pro forma 現金與短投（9-30；依價格連動；已扣 RSU 代扣稅款）", "$B", [f"=FND_ProFormaCash"], note="Funding 第十六節 p_pfm；SRC_ANT_560")
-    row("cash_oa", "＋超額配售淨額（p_overallot_switch；基準 0）", "$B", [f"={I('p_overallot_switch')}*Funding!$D${F.rows['p_oa']}"], note="Funding 第十六節 p_oa")
+    row("cash_oa", "＋超額配售淨額（p_overallot_switch）", "$B", [f"={I('p_overallot_switch')}*Funding!$D${F.rows['p_oa']}"], note="Funding 第十六節 p_oa")
     row("debt", "− 融資租賃負債（現值，表內；F-35）；循環額度已提領 0；Amazon 滾存可轉換票據視為已轉換（股數已計），不列債務", "$B", [f"={S('pros_fin_lease_pv')}"], note="SRC_ANT_593（F-35 現值 1.674）；工作單 F4 的 1.95 為未折現額（SRC_ANT_566）")
     row("netcash", "淨現金＝現金 ＋ 超額配售 − 融資租賃", "$B", [f"={c('cash')}+{c('cash_oa')}-{c('debt')}"], name="VAL_NetCash", bold=True)
     sec("1b. WACC")
@@ -281,7 +282,14 @@ def build(ctx):
     row("adj", "調整係數＝MIN(上限, MAX(0, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數))（val_comp_adj_switch＝0 時 1）", "倍",
         s3(lambda s: f"=IF({I('val_comp_adj_switch')}=1,MIN({I('val_comp_cap')},MAX(0,$G${P[s + '_fcfm']}/{c('pfcf')})),1)"), fmt="0.000")
     nm(wb, "VAL_AdjFactor", f"Val!$D${P['adj']}")
-    row("caev", "調整後 Comparable EV＝倍數 × 調整係數 × NTM 營收總額", "$B", s3(lambda s: f"={c('mult')}*{X[s]}{P['adj']}*{X[s]}{P['ntm']}"))
+    msw = I("val_comp_method")
+    row("evfcf", "同業 EV ÷ 自由現金流 中位數（每家用自己的倍數與自己的利益率；v0.3.0）", "倍",
+        [f"=LARGE($G${P['peer0']}:$G${P['peer1']},(COUNT($G${P['peer0']}:$G${P['peer1']})+1)/2)"], fmt="0.0", name="VAL_PeerEVFCF",
+        note="舊做法的倍數中位數與利益率中位數來自不同公司；本列兩者同一家")
+    row("multc", "一致口徑的營收倍數＝EV ÷ 自由現金流中位數 × FY2030 自由現金流率（與舊做法比較用）", "倍",
+        s3(lambda s: f"={c('evfcf')}*MAX(0,$G${P[s + '_fcfm']})"), fmt="0.00", name="VAL_MultConsistent", name_span=("D", "D"))
+    row("caev", "調整後 Comparable EV＝營收倍數 × NTM 營收總額（val_comp_method：0＝倍數中位數 × 調整係數；1＝一致口徑）", "$B",
+        s3(lambda s: f"=((1-{msw})*{c('mult')}*{X[s]}{P['adj']}+{msw}*{X[s]}{P['multc']})*{X[s]}{P['ntm']}"))
     row("caps", "調整後 Comparable 每股", "$/股", s3(lambda s: f"=MAX({X[s]}{P['ncps']},({X[s]}{P['caev']}+{c('netcash')})/{c('shares')})"), fmt="#,##0.00", bold=True)
     row("scen", "情境目標價＝DCF × 權重 ＋ 調整後 Comparable ×（1 − 權重）", "$/股", s3(lambda s: f"={I('val_w_dcf')}*{X[s]}{P['dcf']}+(1-{I('val_w_dcf')})*{X[s]}{P['caps']}"), fmt="#,##0.00")
     row("scenup", "情境上檔空間", "比例", s3(lambda s: f"={X[s]}{P['scen']}/{c('px')}-1"), fmt="0.0%")
@@ -347,7 +355,7 @@ def build(ctx):
               + c("tpw") + ',"0.00")&"／現價 "&TEXT(' + c("px") + ',"0.00")&"），評等"&' + c("rating") + '&"；距最近邊界 "&TEXT(' + c("dist") + ',"0.0")&"pt"&IF('
               + c("near") + '=1,"（5pt 內：評等對假設敏感，揭露）","（不在 5pt 內）")')
     row("rnote", "評等說明（含距邊界揭露）", "—", [note_f], fmt="@", name="VAL_RatingNote")
-    row("pricez", "IPO 價格區間 70／78 下的上檔空間（加權目標價不變的近似；精確值見 Sens）", "比例", [f"={c('tpw')}/{c('pxlo')}-1", f"={c('tpw')}/{c('pxhi')}-1"], fmt="0.0%")
+    row("pricez", "對照：若股價為初步招股說明書的價格區間 70／78，上檔空間（加權目標價不變；實際發行價 83）", "比例", [f"={c('tpw')}/{c('pxlo')}-1", f"={c('tpw')}/{c('pxhi')}-1"], fmt="0.0%")
     row("meth", "方法", "—", ["DCF（FCFF；EBIT＝Funding F06 現金口徑、股權報酬只扣未來新授；稅 21% 扣自身 NOL；WACC≈ke；終值 RONIC＝WACC、g 3%）50%＋調整後 Comparable"
                               "（同業 EV／NTM 營收中位數 × MIN(1, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)）50%；情境 A／B／C 25／50／25；現價＝2026-11-20 收盤（px1120；v0.2.3 為 IPO 區間中點 74，J8）；"
                               "判斷題 J5 DCF＋Comparable、J6 FCF 利益率調整、J7 API 任務數高／低端＋Q4 讀法、J8 區間中點"], fmt="@", name="VAL_Method")

@@ -173,3 +173,8 @@
 - TK_Link 的 108 個具名範圍＋21 格讀表（NonNV、PUE）改由 Tokenomics `data/results/names_snapshot.json` 供值（`--tk-source snapshot`，預設；`snapshot-baseline`＝v22.6 基線、`xlsx`＝舊做法）。版本字串 `textdb@a5be5ee`（Tokenomics checkout HEAD；快照產生提交 0b9c177）。公式邏輯、SRC_ANT、Inputs、OAI_Link（仍為 OpenAI v0.6.4 同一份）不變。
 - 變動兩段：v21.10 → v22.6 為 29 個名稱；v22.6 → 現行為 20 個名稱。變動全落在對照列（Cost 第二十一節、K111–K113、Compute 研發 GW 占對照、Coord C0 的每 GW 營收、Bridge、EtaDiag、Checks 資訊列）；營收、成本、資金、η、供給 GW、目標價 76.42、評等中立，FY2025–2030 逐位不變。詳見 `docs/reports/20261213_v0.2.6.md`。
 - 工具：`builder/tk_link.py` 加 `source` 參數；`tools/check_tk_snapshot.py` 加 `--tk-source`；新增 `tools/tk_attribution.py`；新增測試「snapshot-baseline 與 v22.6 活頁簿讀出逐字相同」；`test_v020_switches_off_reproduce_v019` 補 TK 回到 v21.10。CI 的建置與快照檢查步驟加 `--tk-source snapshot`。
+
+## v0.3.0 營收改以公司自己的數據為起點重估（2026-12-24；`model/20261224_Anthropic_v0.3.0.xlsx`；v0.2.6 移 `model/archive/`）
+- 新頁 RevEst（`builder/revest.py`）；2027、2028 年營收取三種方法中位數，停用沿用 OpenAI 的任務數成長率。成本隨營收放大、上市改用最終招股說明書、2026 年訂閱改用前九月實績；都有開關。
+- 收盤改 2026-12-23（152.91）。目標價 93.05 → 123.14，評等放空 → 中立。同業倍數一致口徑另列（91.06，放空），未進基準。
+- 新工具 `tools/val_effects.py`、`tools/input_scan.py`；摘要 HTML 重寫。報告 `docs/reports/20261224_v0.3.0.md`。
