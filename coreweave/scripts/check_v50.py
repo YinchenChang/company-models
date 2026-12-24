@@ -20,7 +20,7 @@ for r in range(1, CF.max_row + 1):
     a = CF.cell(r, 1).value
     if isinstance(a, str): lab.setdefault(a, []).append(r)
 for i in range(3):
-    g = {k: lab[k][i] for k in ("期初現金（FY2026＝2026-09-30）", "融資前現金流（FY2026 只計 Q4）", "新增投資級債", "新股", "高息債", "期末現金")}
+    g = {k: lab[k][i] for k in ("期初現金（FY2026＝2026-09-30 現金＋第四季已完成的增資）", "融資前現金流（FY2026 只計 Q4）", "新增投資級債", "新股", "高息債", "期末現金")}
     for c in "DEFGHIJ":
         v = [CF[f"{c}{g[k]}"].value for k in g]
         n += 1
