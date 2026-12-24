@@ -18,7 +18,7 @@ L = json.load(open(led, encoding="utf-8"))
 val = lambda lab: next(r["value"] for r in L if r["fig"] == "橫幅" and r["label"] == lab)
 px, tp = val("現價"), val("加權目標價")
 t = open(page, encoding="utf-8").read()
-mver = re.search(r"｜模型 (v[\d.]+)｜現價日 (\d{4}-\d\d-\d\d)", t)
+mver = re.search(r"｜模型 (v[\d.]+)｜(?:現價日|最新收盤) (\d{4}-\d\d-\d\d)", t)
 f = lambda v: f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.2f}".rstrip("0").rstrip(".") if abs(v) >= 100 else f"{v:,.2f}"
 p = lambda u: f"{u:+.1%}".replace("-", "−")
 e = H.escape
@@ -31,7 +31,7 @@ box = (f'<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價
        f'<p><b>最脆弱的假設：</b>{e(d["weak"])}</p><p><b>獨立挑戰：</b>{e(d["check"])}</p></div><!--/FIXNOTE-->\n')
 assert t.count("<nav>") == 1
 t = t.replace("<nav>", box + "<nav>")
-t, n = re.subn(r"個股閱讀頁 v1\.\d（從底層資料重做[^）]*）", f"個股閱讀頁 {d['ver']}（{d['note']}）", t)
+t, n = re.subn(r"個股閱讀頁 v[12]\.\d（從底層資料重做[^）]*）", f"個股閱讀頁 {d['ver']}（{d['note']}）", t)
 assert n >= 1
 open(os.path.join(SP, "site", key + ".html"), "w", encoding="utf-8").write(t)
 shutil.copy(led, os.path.join(SP, "ledger", key + ".json"))

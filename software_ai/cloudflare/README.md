@@ -1,14 +1,30 @@
-# software_ai/cloudflare/ — Cloudflare（NET）個股模型 v0.3（原型 P：按防護範圍計價；開發者平台與代理流量比照原型 U：按用量計價）
+# software_ai/cloudflare/ — Cloudflare（NET）個股模型 v0.4（原型 P：按防護範圍計價；開發者平台與代理流量比照原型 U：按用量計價）
 
 **本版未做先驗**（工作單 G11：本版未做先驗）。工作單：`software_ai/docs/workorders/20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2–G10）。樣板：`software_ai/paloalto/`（主）、`crowdstrike/`、`snowflake/`（U 命名參照）。
 
-**建置：** `bash software_ai/cloudflare/make_v03.sh`（沿用已提交的 `data/sens_v03.json`，內含 G14 影響拆解快照）；`SENS=1 JOBS=1 WD=<暫存資料夾> LO_PROFILE=<LibreOffice 設定檔資料夾> TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/cloudflare/make_v03.sh`（重跑敏感度與影響拆解整本重算並全部核對；本機約 10 分鐘）。成品 `dist/20261203_Cloudflare個股模型_v0.3.xlsx`／`.html`；v0.1、v0.2 的成品在 `dist/_待刪除/`（git 原始檔，由 make 腳本還原，不留新版號複本）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
+**建置：** `bash software_ai/cloudflare/make_v04.sh`（沿用已提交的 `data/sens_v04.json`，內含影響拆解快照）；`SENS=1 JOBS=1 WD=<暫存資料夾> LO_PROFILE=<LibreOffice 設定檔資料夾> TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/cloudflare/make_v04.sh`（重跑敏感度與影響拆解整本重算並全部核對；本機約 10 分鐘）。成品 `dist/20261224_Cloudflare個股模型_v0.4.xlsx`／`.html`；v0.1、v0.2 的成品在 `dist/_待刪除/`（git 原始檔，由 make 腳本還原，不留新版號複本）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
 **命題：** AI 讓攻擊面與流量從人擴大到代理（非人類流量）。P（按防護範圍）：防護範圍營收 ＝ 受保護單位 × 每單位營收，每單位營收 ＝ R0 ×（1 − 價格侵蝕 ＋ 模組加購 ＋ 代理身分數 × 代理單價比）；U（按用量，開發者平台）：用量營收 ＝ 核心用量基礎 ×（1 ＋ 代理工作負載乘數 − 被替代 ＋ 推論轉售）。推論成本 ＝ 分析次數（P）或呼叫數（U）× 每任務 token × 市場價，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`），快照只有 Luna／Terra／Sol 三層（無 Astra），成功率只有 Terra（套到所有層級＝Analogy）。變數名稱與 `software_ai/unit_economics`（P：`P_mod`、`P_px`、`P_rho`、`P_n26`…；U：`U_w26`、`U_e26`、`U_j26`、`U_tier`）一致，v0.2 改讀 unit_economics。
 
 **結構：** README、In、Q、Hist、TK、PL（情境 B）、PL_A、PL_C、Val、RevDCF、Recon、Sens、RelHist、Sources。官方分部只有一個（單一應報導分部）；官方營收只有合併營收與地區別，防護範圍型與用量型為模型子列（比例 Assumed）。估值＝FCFF DCF（明確期至 FY2032，加延伸期 FY2033–FY2037〔v0.2，G13b；In 頁 ext_on＝1〕，各年現金流期中折現，永續價值 NOPAT×(1−g/RONIC)/(WACC−g) 視為 FY2037 年底的價值、折現年數＝評價日到 FY2037 年底 11.25 年〔v0.3，G14；ext_on＝0 時接 FY2032 年底、6.25 年〕，股票薪酬費用化）與同業 P/S（7 家）× 歷史相對倍數的 Comparable 各半，情境 25／50／25。會計年度＝曆年；評價日 2026-09-30（最近一期法定資產負債表），FY2026 ＝ 前九個月實績 ＋ Q4 預測，Q4 單獨一欄（PL 頁欄 M；前九個月實績在欄 N）。
 
-**檔案：** `build_cloudflare.py`（Excel 產生器，全部活公式；含 Excel 相容掃描、敏感度與 G14 影響拆解整本重算；市場輸入讀共用資料檔，不寫死）、`gen_html_json.py`（依列標籤產生 `html.json`）、`html.json`、`segments.json`、`make_v03.sh`、`data/`（研究包 `research_cloudflare.md`、`facts_cloudflare.csv`、`make_facts.py`、`sens_v03.json`〔v0.1、v0.2 的 `sens_v01.json`、`sens_v02.json` 已無用，未刪〕、`tokenomics_snapshot_v22.0.json`、`tk_names.txt`）、`dist/`。共用庫（只讀）：`software_ai/data/px/closes_20261202.csv` 與 `market_params_20261202.json`（經 `data/tools/px.py`）、`relmult_hist/companies.d/cloudflare.json`、`peer_ps.d/20261202/cloudflare.csv`、`out/cloudflare.json` 與 `out/peer_ps_20261202_cloudflare.json`（工具產出）。`raw/NET.txt` 與七家同業 raw 檔已存在，未新增、未修改。
+**檔案：** `build_cloudflare.py`（Excel 產生器，全部活公式；含 Excel 相容掃描、敏感度與 G14 影響拆解整本重算；市場輸入讀共用資料檔，不寫死）、`gen_html_json.py`（依列標籤產生 `html.json`）、`html.json`、`segments.json`、`make_v04.sh`、`data/`（研究包 `research_cloudflare.md`、`facts_cloudflare.csv`、`make_facts.py`、`sens_v03.json`〔v0.1、v0.2 的 `sens_v01.json`、`sens_v02.json` 已無用，未刪〕、`tokenomics_snapshot_v22.0.json`、`tk_names.txt`）、`dist/`。共用庫（只讀）：`software_ai/data/px/closes_20261202.csv` 與 `market_params_20261202.json`（經 `data/tools/px.py`）、`relmult_hist/companies.d/cloudflare.json`、`peer_ps.d/20261202/cloudflare.csv`、`out/cloudflare.json` 與 `out/peer_ps_20261202_cloudflare.json`（工具產出）。`raw/NET.txt` 與七家同業 raw 檔已存在，未新增、未修改。
+
+## v0.4 修正（2026-12-24）：納入 CPU 運算合約與第四季新指引，核心成長與利益率改用公司自己的數據
+以 2026-12-23 收盤 395.37 美元計，加權目標價 170.34 → 189.38（DCF 2.71 → 15.64；Comparable 337.97 → 363.12），上檔 −56.9% → −52.1%，**評等強力放空不變**，離放空界線 2.1 個百分點。以 12 月 18 日收盤 374.83 美元計為 176.62 → 195.95、−52.9% → −47.7%（放空）；五天內股價漲 5.5%，評等就換邊，所以只能說方向偏空，「強力」不穩。
+
+| 步驟（累加；整本重算） | 加權目標價 | 上檔 |
+|---|---|---|
+| 前一版 v0.3 的假設 | 170.34 | −56.9% |
+| ＋第四季用 12 月 14 日新指引（營收 875.5、非 GAAP 營業利益 186.5） | 173.29 | −56.2% |
+| ＋核心營收 2027 年＝第四季年化 × 1.18（公司過去三年 1.15／1.18／1.22） | 181.79 | −54.0% |
+| ＋核心營業利益率起點用裁員後的 2026 下半年 19.5%（前版用全年平均） | 184.97 | −53.2% |
+| ＋CPU 運算合約（79 億美元、七年；營業利益率 55% 為 Assumed，44%–65%） | 189.38 | −52.1% |
+
+- 合約只在同業比較法加現值（約 15.2 億美元），不套同業 P/S；套了是 −49.9%（放空）。逾 7.5 億美元的雲端服務承諾視為已含在核心成長內，不另加。
+- 最不確定的是沒有改的兩項：歷史相對倍數（低 −71.9%、高 −13.8%；停在現況約 −24%，中立邊緣）與兩法權重（DCF 三成 −34.5%、七成 −69.7%）。核心成長取 1.15 又不計合約是 −54.4%。
+- 未參與製作的代理已重算合約現值與歷史比率，相符；其指出的舊文字、標記與說明錯誤已改。
+- 共用取數程式讀 Tokenomics 活頁簿 v22.6，全成本對照列比文字資料庫現行值低；該列不進估值。
 
 ## G14 全批更新（v0.3，2026-12-03；工作單 `software_ai/docs/workorders/20261203_G14_12月全批更新.md`）
 本工作適用高不確定性預估工作原則（`docs/plan/高不確定性預估工作原則.md`）：會改值（目標價與評等），附影響拆解與回復方式；量測到的事實與自訂假設分開寫。公司指引、賣方預估只作參照。
