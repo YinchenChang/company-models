@@ -140,7 +140,7 @@ SPEC = {
                                "u_tpu_26", "u_tpu_27", "u_tpu_28", "g29_tpu", "u_trn_26", "u_trn_27", "u_trn_28", "g29_trn", "u_oth_26", "u_oth_27", "u_oth_28", "g29_oth"]],
     ["情境顆數係數與顆數敏感度", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "uf"]],
     ["各平台每顆售價（讀 NVIDIA 模型）", ["pm_bw", "pm_rb", "pm_ru", "pm_hp", "pa_amd", "pa_tpu", "pa_trn", "pa_oth"]],
-    ["GPU 錨點、毛利率與世代售價係數", ["gpu25", "gs_q1", "gs_q2", "ng_q3", "ng_q4", "gm_gpu", "pg_27", "pg_28", "pg_29"]],
+    ["GPU 錨點、毛利率與世代售價係數", ["gpu25", "gs_q1", "gs_q2", "ng_q3", "ng_q4", "gm_gpu", "gm_fl", "pg_27", "pg_28", "pg_29"]],
     ["HBM 價格路徑與吸收比例", ["hbm_A_26", "hbm_A_27", "hbm_A_28", "hbm_A_29", "hbm_B_26", "hbm_B_27", "hbm_B_28", "hbm_B_29", "hbm_C_26", "hbm_C_27", "hbm_C_28", "hbm_C_29", "abs_mem", "abs_mem_A", "abs_mem_B", "abs_mem_C"]],
     ["客戶大單認股權證", ["w_tot", "w_gw", "gw_26", "gw_27", "gw_28", "gw_29"] + ([k for k in ("wf", "gw_30", "w_exp_o", "w_exp_m", "w_val")] if "w_val" in KEY else ["wf"])],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
@@ -158,7 +158,7 @@ SPEC = {
  "main": {"DCF 彙總": ["明確期 FCFF 現值", "終值現值", "企業價值 EV", "＋淨現金與投資", "＋Stub 期 FCFF", "淨現金滾到評價日", "DCF 情境價值推到 12 個月後", "DCF 目標價（情境加權）"],
           "DCF 折現率": ["股權成本", "稅後債務成本", "權益占資本", "WACC", "永續成長率", "永續期 RONIC"],
           "Comparable 彙總": ["同業前瞻 P/E 中位數", "各情境 12 個月後的前瞻 EPS", "12 個月後的前瞻 EPS（情境加權）", "Comparable 目標價"],
-          "對帳要點": ["FY2027 資料中心營收 vs 公司", "FY2027 毛利率 vs FY2026 錨點", "FY2027 EPS vs 共識（stockanalysis", "FY2028 EPS vs 共識約", "FY2029 EPS vs 公司策略期間", "認股權證稀釋占 FY2029 股數"]},
+          "對帳要點": ["FY2027 資料中心營收 vs 公司", "FY2027 毛利率 vs FY2026 錨點", "FY2027 EPS vs 共識（Yahoo", "FY2028 EPS vs 共識約", "FY2029 EPS vs 公司策略期間", "認股權證稀釋占 FY2029 股數"]},
 }
 old_thesis_kv = [b for b in SEC["thesis"]["blocks"] if b["type"] == "kv"]
 cfg = relayout(cfg, X, SPEC)
@@ -203,7 +203,7 @@ def _rows_after(head, stop_prefixes):
     return out
 r_state, r_edge, r_asof_h = find("README", "build_id "), find("README", "評等"), find("README", "資料基準日（as_of）")
 r_asof_t = r_asof_h + 1; asof_rows = _rows_after("項目", ("說明：",))
-r_asof_n = find("README", "說明：rf、同業")
+r_asof_n = find("README", "說明：rf 與相對倍數")
 fail_rows = _rows_after("主要失效條件", ("估值框架並列",)); r_frame = find("README", "估值框架並列")
 risk_rows = _rows_after("風險登錄", ("主要假設驅動",)); ind_rows = _rows_after("主要假設驅動與可證偽", ("\u0000",))
 st_add = [{"type": "note", "parts": [f"@README!A{r_state}"]}, {"type": "note", "parts": [f"@README!A{r_edge}"]},
@@ -278,7 +278,7 @@ def _v13():
     RD, PLW, RV, CW, SW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.11"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     assert old_note[0] == "投資建議依加權目標價判定：", old_note
@@ -286,7 +286,7 @@ def _v13():
     # ---- 1. 命題：置頂對照圖（資料中心營收對公司說法、營收與 EPS 對共識）、投資建議條件式、重點觀察 5 點 ----
     th = S["thesis"]["blocks"]
     rr = lambda p: find("Recon", p)
-    rdc, rrv, rep = rr("FY2027 資料中心營收 vs 公司"), rr("FY2027 營收 vs 共識（stockanalysis"), rr("FY2027 EPS vs 共識（stockanalysis")
+    rdc, rrv, rep = rr("FY2027 資料中心營收 vs 公司"), rr("FY2027 營收 vs 共識（Yahoo"), rr("FY2027 EPS vs 共識（Yahoo")
     grp = lambda nm, r, fmt, ref: {"name": [nm], "fmt": fmt, "items": [{"name": [ref], "v": f"@Recon!B{r}", "ref": True},
                                                                       {"name": ["模型 情境 A"], "v": f"@Recon!C{r}"}, {"name": ["模型 情境 B"], "v": f"@Recon!E{r}"}, {"name": ["模型 情境 C"], "v": f"@Recon!G{r}"}]}
     cmp_ = {"type": "compare", "title": "回答命題：模型的 FY2027 資料中心營收、營收與 EPS 對公司說法與市場共識",
