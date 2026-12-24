@@ -100,8 +100,13 @@ ok("%.2f" % tp in md, "README.md 未出現本版加權目標價 %.2f（診斷段
 import re as _re
 LG = os.path.join(HERE, "..", "..", "markets", "stock_pages", "ledger", "spgi.json")
 nlg = 0
-if os.path.exists(LG):
-    for e in json.load(open(LG, encoding="utf-8")):
+_led = json.load(open(LG, encoding="utf-8")) if os.path.exists(LG) else None
+_lpx = next((e["value"] for e in _led or [] if e.get("source") == "Val!B5"), None)      # 閱讀頁寫作時的模型現價
+if _led and num(_lpx) and abs(_lpx - wb["Val"]["B5"].value) > 1e-9:
+    # 每週換價只重建成品；閱讀頁內文是寫作日的快照，頁首價格框另由 refresh_px.py 更新。現價不同就不逐格比對（2026-12-25）
+    print(f"提示：閱讀頁寫於現價 {_lpx}，成品已換價至 {wb['Val']['B5'].value}，略過閱讀頁逐格比對")
+elif _led is not None:
+    for e in _led:
         m = _re.fullmatch(r"([A-Za-z]+)!([A-Z]{1,3}[0-9]+)", str(e.get("source", "")))
         if not m or m.group(1) not in wb.sheetnames: continue
         cv = wb[m.group(1)][m.group(2)].value
