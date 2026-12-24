@@ -136,11 +136,13 @@ def apply(wb, folder):
                     continue
                 d = px[sym][1]
                 if k == "datefn":
-                    if not (isinstance(v, str) and _DATEFN.search(v)):
-                        _fail(f"{folder} {it['sheet']}!{it['cell']}：找不到 DATE(2026,11,20)（重跑 make_manifest.py）")
-                    if d != "2026-11-20":
+                    a = it.get("anchor", "2026-11-20")      # 錨點日多為 2026-11-20；滾入新一季後改錨點的模型（尼得科 2026-12-18）寫在項目裡
+                    pat = re.compile(r"DATE\(\s*" + r"\s*,\s*".join(str(int(x)) for x in a.split("-")) + r"\s*\)")
+                    if not (isinstance(v, str) and pat.search(v)):
+                        _fail(f"{folder} {it['sheet']}!{it['cell']}：找不到錨點日 {a} 的 DATE()（重跑 make_manifest.py）")
+                    if d != a:
                         y, mo, dd = d.split("-")
-                        c.value = _DATEFN.sub(f"DATE({int(y)},{int(mo)},{int(dd)})", v)
+                        c.value = pat.sub(f"DATE({int(y)},{int(mo)},{int(dd)})", v)
                         log.append((it["sheet"], it["cell"], "datefn", d))
                     continue
                 if len(it["anchor"]) == 5:          # 「11-20」短格式
@@ -166,7 +168,7 @@ def apply(wb, folder):
                     log.append((it["sheet"], it["cell"], k, sym, ac, now, d))
             elif k == "note":
                 if not same(now, ac) and isinstance(v, str):
-                    tag = f"〔每週換價：已換至 {d} 收盤 {_fmt(now)}（{sym}；{LABEL}；本格其餘文字為 2026-11-20 錨點說明）〕"
+                    tag = f"〔每週換價：已換至 {d} 收盤 {_fmt(now)}（{sym}；{LABEL}；本格其餘文字為 {man.get('anchor_date', '2026-11-20')} 錨點說明）〕"
                     c.value = _NOTE.sub("", v) + tag
             else:
                 raise RuntimeError(f"未知項目種類 {k}")
