@@ -39,7 +39,7 @@ ps_peer,"=MEDIAN(psp_adbe,psp_ptc,psp_bsy,psp_trmb,psp_fig)",x,Derived,,,softwar
 rel_ps_now,=adsk_ps_now/ps_peer,x,Derived,,,adsk_ps_now ÷ ps_peer,,ADSK 現行 P/S 相對值（現價日 ADSK ÷ 同業中位）,,
 g_ntm_cons,0.1043,%,Derived,,,"https://stockanalysis.com/stocks/adsk/forecast/（頁面 2026-11-18）：Revenue Next Year 9.24B ÷ FY2027 指引中點 g_rev27 8,367.5 − 1＝10.43%",,對照：ADSK 前瞻營收年增（賣方共識 FY2028 對 FY2027 指引中點；v0.1 的分子）,,source
 g_ntm_co,=PL!G49/PL!F49-1,%,Derived,,,PL 頁情境 B 營收 FY2028 ÷ FY2027 − 1,,ADSK 前瞻營收年增（模型情境 B 的 FY2028，與 DCF 同一個成長率）,,
-g_ntm_adbe,0.0314,%,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（FY2027 指引 27,900–28,100，含第 53 週約 520；(28,000 − 520) ÷ 26,642 − 1）",,Adobe 前瞻營收年增（FY2027 公司指引中點，扣第 53 週）,,
+g_ntm_adbe,0.0524,%,Derived,,,"賣方共識 https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14；與 Workday 模型同一張表）；公司指引換算 3.14%：https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（FY2027 指引 27,900–28,100，含第 53 週約 520；(28,000 − 520) ÷ 26,642 − 1）",,Adobe 前瞻營收年增（FY2027 公司指引中點，扣第 53 週）,,
 g_ntm_ptc,0.0637,%,Interested-party,,,https://stockanalysis.com/stocks/ptc/forecast/（Revenue Next Year 卡片；頁面 2026-12）,,PTC 前瞻營收年增（賣方共識 FY2027，9 月底年度）,,source
 g_ntm_bsy,0.1051,%,Interested-party,,,https://stockanalysis.com/stocks/bsy/forecast/（Revenue Next Year 卡片；頁面 2026-12）,,Bentley 前瞻營收年增（賣方共識 FY2027）,,source
 g_ntm_trmb,0.0787,%,Interested-party,,,https://stockanalysis.com/stocks/trmb/forecast/（Revenue Next Year 卡片；頁面 2026-12）,,Trimble 前瞻營收年增（賣方共識 FY2027）,,source

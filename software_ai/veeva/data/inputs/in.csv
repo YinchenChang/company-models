@@ -39,7 +39,7 @@ rel_ps_now,=veev_ps_now/ps_peer,x,Derived,,,veev_ps_now ÷ ps_peer,,VEEV 現行 
 pg_crm,0.091,%,Derived,,,https://stockanalysis.com/stocks/crm/forecast/（賣方共識營收年增），頁面 2026-12-15；與本庫 Workday、SAP 模型同一來源,,同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）,,
 pg_iqv,0.0606,%,Derived,,,https://stockanalysis.com/stocks/iqv/forecast/（賣方共識營收年增），頁面 2026-10-20：18.47B 對 17.42B,,同業未來 12 個月營收年增：IQVIA 2027E（曆年）,,
 pg_wday,0.1044,%,Derived,,,https://stockanalysis.com/stocks/wday/forecast/（賣方共識營收年增），頁面 2026-10-16；與本庫 SAP 模型同一來源,,同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）,,
-pg_now,0.1839,%,Derived,,,https://stockanalysis.com/stocks/now/forecast/（賣方共識營收年增），頁面 2026-02（較舊；高於中位很多，更新不影響中位）；與本庫 Workday、SAP 模型同一來源,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,
+pg_now,0.1869,%,Derived,,,賣方共識 https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位（與 Workday 模型同一張表；高於中位很多，不影響中位）；與本庫 Workday、SAP 模型同一來源,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,
 pg_tri,0.0749,%,Derived,,,https://stockanalysis.com/stocks/tri/forecast/（賣方共識營收年增），頁面 2026-10-20：8.71B 對 8.10B,,同業未來 12 個月營收年增：Thomson Reuters 2027E（曆年）,,
 pg_relx,0.0669,%,Derived,,,https://stockanalysis.com/stocks/relx/forecast/（賣方共識營收年增），頁面 2026-11-25：10.73B 對 10.06B 英鎊,,同業未來 12 個月營收年增：RELX 2027E（曆年；英鎊）,,
 pg_wkl,0.0578,%,Derived,,,https://stockanalysis.com/quote/ams/WKL/forecast/（賣方共識營收年增），頁面 2026-10-20：6.64B 對 6.28B 歐元,,同業未來 12 個月營收年增：Wolters Kluwer 2027E（曆年；歐元）,,
