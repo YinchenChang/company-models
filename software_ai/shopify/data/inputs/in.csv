@@ -3,7 +3,7 @@ tp_date,"=EDATE(@px_date@,12)",日期,Derived,,,原則第 10 節第 26 條,,"目
 sh_out,=@sh_a@+@sh_b@,百萬股,Derived,,,上列兩項相加,,流通股數（Class A＋Class B，2026-09-30）,,
 inv_k,1.0,%,Assumed,0.5,1.0,上市股權可隨時出售，但處分時須繳資本利得稅、私募股權流動性低；基準按帳面全額，低案打五折,,股權投資計入比例（股權及其他投資＋權益法投資進股權橋的比例）,,
 h_q4,0.0,%,Assumed,-0.03,0.03,規則：第四季＝最新季 x 上年同期季節性（不外推改善或惡化）；公司 Q4 營收指引年增「低三十幾 %」（Interested-party，Recon 頁對照）,,Q4 2026 GMV、MRR 與分部營收相對『Q3 2026 x (Q4 2025 ÷ Q3 2025)』的調整,,
-g_gmv27,0.22,%,Assumed,0.17,0.27,GMV 年增 FY2024 23.9%、FY2025 29.5%、9M 2026 29.6%、Q3 2026 29.5%（Hist、Q 頁 Derived）；共識 FY2027 營收 +26.4%（Interested-party）,,基準 GMV 年增 FY2027（代理式購物增量之前）,,
+g_gmv27,0.25,%,Derived,0.2,0.28,"公司自己的比率：次年營收 ÷ 當年第三季營收年化＝FY2023 1.29（7,060÷(1,366×4)）、FY2024 1.30（8,880÷(1,714×4)）、FY2025 1.34（11,556÷(2,162×4)）；GMV 年增 25% 時本模型 FY2027 約落在三年的低端 1.29。低 20%、高 28%。2026 年黑色星期五週末銷售 181 億美元、年增 24%，低於 Q3 2026 GMV 年增 29.5%（口徑不同：週末銷售 對 全季 GMV），所以不取中位或高端。v0.1 為 22%（比率 1.26，低於近三年最低值）",,基準 GMV 年增 FY2027（代理式購物增量之前）,第三季營收與黑五數字：只看到搜尋結果標題，內文未讀到（https://www.shopify.com/news/shopify-q3-2024-revenue-growth-accelerates-to-26-free-cash-flow-margin-expands-to-20 ；https://www.sec.gov/Archives/edgar/data/1594805/000159480524000089/a3pr.htm ；https://ppc.land/shopify-merchants-sell-18-1bn-over-black-friday-weekend-up-24/ ）,
 g_gmv32,0.12,%,Assumed,0.08,0.15,無直接證據；全球電商年增約一成、Shopify 持續拿市占（國際、線下、B2B、大型品牌）,,基準 GMV 年增 FY2032（FY2027 起線性）,,
 att27,0.0248,%,Assumed,0.024,0.0255,FY2023 2.21%、FY2024 2.23%、FY2025 2.33%、9M 2026 2.42%（Hist、Q 頁 Derived）；上升主因 Shopify Payments 滲透率 Q3 2025 65% → Q3 2026 68%（Verified）,,抽成率 FY2027（商家解決方案營收 ÷ GMV；代理效果前）,,
 att32,0.0265,%,Assumed,0.024,0.0285,滲透率上限約 75%–80%（無揭露上限；Assumed）；國際與線下支付擴張；費率競爭（PayPal、Stripe、Adyen）,,抽成率 FY2032（FY2027 起線性；代理效果前）,,

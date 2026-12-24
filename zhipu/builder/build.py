@@ -40,8 +40,8 @@ import z4  # noqa: E402
 import z5  # noqa: E402
 import z6  # noqa: E402
 
-VERSION = "v0.1.9"
-VERSION_DATE = "2026-12-13"   # v0.1.9：TK 改讀文字資料庫名稱快照；v0.1.8：只換價（工作單 px1120）；v0.1.7：只換價（工作單 px1113）；v0.1.6：估值頁； v0.1.4：只換現價；v0.1.3：README A1 顯示版本日期（--date 仍為 Tokenomics／OpenAI 快照讀取日）
+VERSION = "v0.2"
+VERSION_DATE = "2026-12-24"   # v0.1.9：TK 改讀文字資料庫名稱快照；v0.1.8：只換價（工作單 px1120）；v0.1.7：只換價（工作單 px1113）；v0.1.6：估值頁； v0.1.4：只換現價；v0.1.3：README A1 顯示版本日期（--date 仍為 Tokenomics／OpenAI 快照讀取日）
 # 輸入表（2026-12-19 起由 CSV 擁有；原 data/zhipu_src.yaml、zhipu_inputs.yaml 搬家而來，格式見 tools/textdb/rows_csv.py）
 SRC_CSV = ROOT / "data" / "inputs" / "src.csv"
 SRC_NF_CSV = ROOT / "data" / "inputs" / "src_not_found.csv"
@@ -148,6 +148,7 @@ def sheet_readme(wb, D, snap, oai, date, summary):
         ("Checks", "C01 起；CHK_Errors 必須為 0。WARN（ARR、η 合理範圍、國產晶片 GW 對照）與 INFO 不計入。"),
         ("標記", "Verified／Interested-party／Analogy／Assumed／Derived／Decision（Analogy、Assumed 一律附區間）。"),
         ("分層", "公司財務原始數據→SRC_ZP；AI 技術與算力→TK_Link（取自 Tokenomics）；假設→Inputs；OpenAI 對照→OAI_Link（不進計算）。"),
+        ("v0.2 變動", "目標價與論述一致性檢查（會改值）：2H26 API 任務數成長 2.24 → 5.85（3.66～7.67），對齊公司 8 月已實現的平台月營收，不使用年末指引；2027 任務數成長 0.8 不變，標記改 Analogy（借用 OpenAI）並新增敏感度；目標時點 1.35 → 1.482 年、未來 12 個月權重 0.1534 → 0.0219（目標日 2027-12-23）；同業法改乘目標日往後 12 個月營收、加目標日淨現金（前版乘現在往後 12 個月，少算一年）；同業 MiniMax FY2027 共識取兩個彙整來源平均 1,195（1,030、1,360）。"),
         ("v0.1.9 變動", f"TK_Link 來源由 Tokenomics v19.0 活頁簿（master 1916a06）改為文字資料庫名稱快照（{snap['file']}，Tokenomics 提交 {snap['sha'][:7]}；版本字串 {snap['version']}）。只換 TK_Link 的值與其連動的公式結果；SRC_ZP、Inputs、公式邏輯不變；Val 情境 A／C 與敏感度快照以新值重跑。逐名變動與輸出變動見 docs/reports/20261213_v0.1.9.md。"),
         ("v0.1.8 變動", "現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線，markets/invest_map/data/closes_20261109_20261120.csv）：智譜 SRC_ZP_1055 HK$408.4（2026-11-13）→ 334.0，同業 MiniMax SRC_ZP_1056 152.4 → 102.4；"
                          "同業 EV／NTM 營收 4.79 → 2.38 倍；Comparable 目標價 183.85 → 141.61；DCF 目標價 114.99 不變；加權目標價 HK$149.42 → 128.30，上檔空間 −63.4% → −61.6%；評等與投資建議皆強力放空不變；收支關卡不變（不通過）。"

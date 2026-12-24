@@ -1,6 +1,6 @@
 #!/bin/bash
-# 美團個股模型 v0.1：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → 重算 → 具名範圍修正 → 核對 → HTML → 治理。
-#   bash software_ai/meituan/make_v01.sh                # 沿用 data/sens_v01_<VDATE>.json
+# 美團個股模型 v0.2：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → 重算 → 具名範圍修正 → 核對 → HTML → 治理。
+#   bash software_ai/meituan/make_v01.sh                # 沿用 data/sens_v02_<VDATE>.json
 #   SENS=1 JOBS=1 bash software_ai/meituan/make_v01.sh   # 重跑敏感度與反解（JOBS＝並行數，預設 1）
 # 市場輸入（現價、匯率、rf、同業 P/S、相對倍數）建置時讀 software_ai/data 下的檔案，不寫死（G14）。
 # 重算：tools/textdb/bin 放在 PATH 最前面，soffice 由 tools/textdb/recalc.py 代替（規則第 28 條「計算由程式執行」）；要改回 LibreOffice，設 USE_LO=1。
@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 T=software_ai/meituan
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD" $T/dist
 LO="${LO_PROFILE:-$WD/lo}"
-VDATE="${VDATE:-20261219}"; VER="${VER:-0.1}"; export VDATE
+VDATE="${VDATE:-20261224}"; VER="${VER:-0.2}"; export VDATE
 OUT="${VDATE}_美團個股模型_v${VER}.xlsx"
 SJ="$T/data/sens_v${VER//./}_${VDATE}.json"
 python3 $T/facts_meituan.py

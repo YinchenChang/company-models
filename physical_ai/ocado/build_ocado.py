@@ -1,4 +1,4 @@
-# Ocado Group（OCDO.L，倫敦）個股模型 v0.1 — AI實體應用 Project（線 3 倉儲物流自動化）
+# Ocado Group（OCDO.L，倫敦）個股模型 v0.2 — AI實體應用 Project（線 3 倉儲物流自動化）
 # 用法：python3 physical_ai/ocado/build_ocado.py   → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json，結尾跑各項核對
 # 會計年度：11 月底前後的 52／53 週，IFRS；FY2025＝截至 2025-11-30；FY2026＝截至 2026-11 底（公司稱 FY26）。
 # 金額：百萬英鎊（£m）；股數：百萬股；股價、EPS、目標價：便士（GBp，1 英鎊＝100 便士）。
@@ -13,8 +13,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261129"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_Ocado個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -445,7 +445,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 目標價（便士）：DCF（預設權重一半）＋ Comparable（分部 EV 加總：技術解決方案 FY2027 經常性營收 × 同業 EV ÷ 營收中位數 ＋ 物流 FY2027 EBITDA × EV ÷ EBITDA ＋ Ocado Retail 持股 − FY2026 年底淨負債）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
+    V["A1"] = "Val — 目標價（便士）：DCF（預設權重一半）＋ Comparable（分部 EV 加總：技術解決方案 FY2027 經常性營收 × 同業 EV ÷ 營收中位數 ＋ 物流 FY2027 EBITDA × EV ÷ EBITDA ＋ Ocado Retail 持股 − FY2027 年底淨負債）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -459,7 +459,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_evts = vrow("Comparable 組成：技術解決方案 EV（FY2027 經常性營收 × 同業 EV ÷ 營收中位數，£m）", [f"={G(s,'ts_rec')}*ev_med" for s in SC], "同業倍數為近四季營收口徑，以 FY2027 代目標時點的近四季")
     r_evlg = vrow("Comparable 組成：物流 EV（FY2027 EBITDA × EV ÷ EBITDA，£m）", [f"={G(s,'eb_log')}*evm_log" for s in SC])
     r_ocr = vrow("Comparable 組成：Ocado Retail 持股（£m）", ["=inv_k*ocr_v"] * 3)
-    r_nd = vrow("Comparable 組成：FY2026 年底淨負債（2025-11-30 淨負債 ＋ FY2026 扣利息與租賃本金後現金流，£m；負＝負債）", [f"=cash_v-debt_v-lease_v+{F_(s,'gate2')}" for s in SC])
+    r_nd = vrow("Comparable 組成：FY2027 年底淨負債（2025-11-30 淨負債 ＋ FY2026、FY2027 扣利息與租賃本金後現金流，£m；負＝負債）", [f"=cash_v-debt_v-lease_v+{F_(s,'gate2')}+{G(s,'gate2')}" for s in SC], "目標時點在 2027 年 12 月、營收用 FY2027，淨負債也取 FY2027 年底（前版停在 FY2026 年底，少扣 FY2027 一年的現金流出）")
     r_cu = vrow("Comparable（未調整）：分部 EV 加總 ÷ 股數（便士）", [f"=MAX(0,{L}{r_evts}+{L}{r_evlg}+{L}{r_ocr}+{L}{r_nd})/sh_v*100" for L in "BCD"], "取用年度 FY2027（約 2026-12～2027-11，年底與目標時點幾乎重合）")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "相對倍數係數 1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ 其餘權重 × Comparable，便士）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
@@ -617,7 +617,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"Ocado Group（OCDO.L）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-30（最新財報 H1 FY26，2026-07-16；年報 FY2025，2026-03-05）；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.0")&" 便士）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")&"；價格單位：便士（GBp）"'
+    RD["A2"] = '="資料截止日 2026-11-30（最新財報 H1 FY26，2026-07-16；年報 FY2025，2026-03-05）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.0")&" 便士）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")&"；價格單位：便士（GBp）"'
     RD["A3"] = "命題：Ocado 的股價由技術解決方案（把機器人倉庫 CFC 與電商軟體授權給各國雜貨零售商、按在線模組收費）能否在北美夥伴關站後重新成長、並在 £150m 成本節省後把 EBITDA 率拉高到足以支付資本支出與利息決定；物流（服務 Ocado Retail）利潤薄，Ocado Retail 50% 持股以價值另加"
     RD["A4"] = (f'="在 FY2027 模組數情境 B 年增 "&TEXT(mg_fy27_B,"0%")&"、其後落後線 3 AS/RS 市場 "&TEXT(-rel_B*100,"0")&" 個百分點、FY2027 技術解決方案 EBITDA 率 "&TEXT(tsm_fy27_B,"0%")&"、同業 EV ÷ 營收中位數 "&TEXT(ev_med,"0.00")&" 倍、WACC "&TEXT(wacc,"0.0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 便士（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬英鎊；參考：再扣利息與租賃本金後 "&TEXT(Val!C{r_gate2},"#,##0")&"，不進判定）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 便士。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"；現價隱含技術解決方案 EV ÷ 營收 "&TEXT(Val!B{r_impl},"0.0")&" 倍、同業中位數 "&TEXT(Val!B{r_evm},"0.0")&" 倍（相對 "&TEXT(Val!B{r_rel},"0.0")&"）"'
@@ -745,9 +745,9 @@ def main():
     res = run_cases(jobs)
     base = res["base"]; print("基準", base)
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
-    upn = base["ncl_tp"] / px0 - 1
+    upn = base["ncl_tp"] / (base["tp"] / (1 + base["up"])) - 1
     if abs(base["ncl_tp"] - base["tp"]) > 1e-6: cases.append(dict(drv="DCF 不夾值（股權價值為負的情境照計負值）", set="DCF 頁不夾值列", key="dcf_noclamp", tp=base["ncl_tp"], dcf=base["ncl_dcf"], cmp=base["cmp"], up=upn, rt=rating(upn)))
     for c in cases: print(c["key"], c["drv"], round(c["tp"], 1), c["rt"])
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -863,9 +863,9 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
 |---|---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{tp:,.0f} 便士**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {inv('px'):,.1f} 便士（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{rt0}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FCFF 扣股利 {g(f"C{VR['gate']}"):,.1f} 百萬英鎊）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{tp:,.0f} 便士**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {inv('px'):,.1f} 便士（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{rt0}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FCFF 扣股利 {g(f"C{VR['gate']}"):,.1f} 百萬英鎊）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 收支關卡口徑：與同專案其他模型相同，用 FY2026–30 FCFF 扣股利（Ocado 不配息，等於 FCFF 合計）；情境 A／B／C {g(f"B{VR['gate']}"):,.1f}／{g(f"C{VR['gate']}"):,.1f}／{g(f"D{VR['gate']}"):,.1f} 百萬英鎊，判定 {g(f"B{VR['gj']}")}。較嚴口徑「再扣淨財務費用與租賃本金」保留在 Val 頁參考列（情境 A／B／C {g(f"B{VR['gate2']}"):,.1f}／{g(f"C{VR['gate2']}"):,.1f}／{g(f"D{VR['gate2']}"):,.1f}），不進判定；兩者差額（情境 B {g(f"C{VR['gate']}")-g(f"C{VR['gate2']}"):,.1f}）是五年淨利息與租賃本金，參考列為負表示營運現金流足以支付資本支出，但支付利息與租賃本金仍須靠既有現金或再融資。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（技術解決方案 FY2027 經常性營收 × 同業 EV ÷ 營收中位數 {inv('ev_med'):.2f} 倍 ＋ 物流 FY2027 EBITDA × {inv('evm_log'):.0f} 倍 ＋ Ocado Retail 持股 − FY2026 年底淨負債）。相對倍數係數 1.00（未調整）。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（技術解決方案 FY2027 經常性營收 × 同業 EV ÷ 營收中位數 {inv('ev_med'):.2f} 倍 ＋ 物流 FY2027 EBITDA × {inv('evm_log'):.0f} 倍 ＋ Ocado Retail 持股 − FY2027 年底淨負債）。同業倍數是近四季口徑，目標時點的近四季約等於 FY2027，所以乘 FY2027 不必改；淨負債由前版的 FY2026 年底改到 FY2027 年底。相對倍數係數 1.00（未調整）。
 - 賣方平均目標價 {inv('cons_tp'):.1f} 便士（12 位，MarketScreener 2026-11-20；只作對照）。DCF 終值占企業價值（情境 B）{g(f"B{VR['tvb']}")*100:.0f}%。
 
 ## 營收與標準損益（情境 B，£m；EPS 便士；FY2023–25 實績、FY2026 指引＋H1 實績、FY2027 起模型）
@@ -927,7 +927,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/ocado`、`python3 tools/company_html/check_company_html.py physical_ai/ocado`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`。
 
 ## 版本紀錄
-- v0.1（2026-11-29）：初版；現價 {inv('px'):,.1f} 便士（2026-11-20 收盤）；加權目標價 {tp:,.0f} 便士、上檔 {pc(up)}、估值評等 {rt0}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（2026-12-24）：Comparable 的淨負債由 FY2026 年底改為 FY2027 年底，與營收、目標時點同一年度；加權目標價 {tp:,.1f} 便士、上檔 {pc(up)}、估值評等 {rt0}、投資建議 {g(f"B{VR['rec']}")}。離「放空」界線 {abs(up+0.5)*100:.1f} 個百分點，級數不穩、方向（遠低於現價）穩。
+- v0.1（2026-11-29）：初版；同一收盤價（2026-12-23，298.4 便士）下加權目標價 139 便士、上檔 -53.4%、強力放空。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

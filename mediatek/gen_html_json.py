@@ -139,7 +139,7 @@ SPEC = {
  "in_groups": [
   ["AI ASIC（Google TPU 與其他 ASIC：顆數 × 聯發科份額 × 每顆營收）", [
     ["加速器顆數與情境係數（讀台積電模型＝市場層）", ["u_tpu_26", "u_tpu_27", "u_tpu_28", "g29_tpu", "u_oth_26", "u_oth_27", "u_oth_28", "g29_oth", "um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "uf"]],
-    ["ASIC 每顆規格與 HBM 代購（讀 Broadcom 模型）", ["core_tpu", "core_oth", "f_hbm", "m_hbm", "gb_tpu_26", "gb_tpu_27", "gb_tpu_28", "gb_oth_26", "gb_oth_27", "gb_oth_28", "pfc", "m_core", "hf26"]],
+    ["ASIC 每顆規格與 HBM 代購（讀 Broadcom 模型）", ["core_tpu", "core_oth", "f_hbm", "m_hbm", "gb_tpu_26", "gb_tpu_27", "gb_tpu_28", "gb_oth_26", "gb_oth_27", "gb_oth_28", "pfc", "pfc29", "oth28", "m_core", "hf26"]],
     ["份額（Broadcom、Marvell 份額讀上游；合計不超過全部）", ["av_tpu_26", "mv_tpu_26", "av_tpu_27", "mv_tpu_27", "av_tpu_28", "mv_tpu_28", "av_oth_26", "mv_oth_26", "av_oth_27", "mv_oth_27", "av_oth_28", "mv_oth_28",
                                           "mtk_tpu_26", "mtk_tpu_27", "mtk_tpu_28", "mtk_oth_26", "mtk_oth_27", "mtk_oth_28"]],
     ["HBM 價格路徑（讀 Broadcom 模型）", [k for k in I if re.match(r"^hbm_[ABC]_2\d$", k)]],
@@ -197,7 +197,7 @@ def _v13(cfg):
     RD, PLW, RVW, CW, SEW = WB["README"], WB["PL"], WB["RevDCF"], WB["Coord"], WB["Sens"]
     r13 = row_of("README", "展示層 v1.3")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith(("v0.3.8", "=\"v0.3.8")), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith(("v0.4", "=\"v0.4")), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     cr = lambda p, start=1: next(r for r in range(start, CW.max_row + 1) if str(CW.cell(r, 1).value or "").startswith(p))
     # ---- 橫幅：只留 ≤200 字白話與對帳中揭露；規則與歸因移到估值章 ----

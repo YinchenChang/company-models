@@ -36,7 +36,47 @@
   },
   {
    "sheet": "In",
-   "cell": "E136",
+   "cell": "E130",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "APH",
+     "anchor_close": 78.620003,
+     "text": "78.620003"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H130",
+   "kind": "note",
+   "symbol": "APH",
+   "anchor": 78.620003,
+   "anchor_close": 78.620003
+  },
+  {
+   "sheet": "In",
+   "cell": "E131",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TEL",
+     "anchor_close": 214.399994,
+     "text": "214.399994"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H131",
+   "kind": "note",
+   "symbol": "TEL",
+   "anchor": 214.399994,
+   "anchor_close": 214.399994
+  },
+  {
+   "sheet": "In",
+   "cell": "E132",
    "kind": "sub",
    "subs": [
     {
@@ -48,18 +88,51 @@
   },
   {
    "sheet": "In",
-   "cell": "B136",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "002475.SZ"
-  },
-  {
-   "sheet": "In",
-   "cell": "H136",
+   "cell": "H132",
    "kind": "note",
    "symbol": "002475.SZ",
    "anchor": 45.700001,
    "anchor_close": 45.700001
+  },
+  {
+   "sheet": "In",
+   "cell": "E133",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3533.TW",
+     "anchor_close": 1770.0,
+     "text": "1770"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H133",
+   "kind": "note",
+   "symbol": "3533.TW",
+   "anchor": 1770.0,
+   "anchor_close": 1770.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E135",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2308.TW",
+     "anchor_close": 900.0,
+     "text": "900"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H135",
+   "kind": "note",
+   "symbol": "2308.TW",
+   "anchor": 900.0,
+   "anchor_close": 900.0
   }
  ]
 }

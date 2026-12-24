@@ -118,21 +118,21 @@ for s in SC:
 sec("B. Google 自研 Arm CPU（Axion）量產：CPU 顆數＝TPU 顆數 × CPU 對 TPU 配比 × 創意份額（CPU 不占 TPU 加速器份額）")
 inp("att26", "CY2026 CPU 對 TPU 配比（CPU 顆數 ÷ TPU 顆數；校準年）", "x", 0.25, 0.325, 0.40, "Interested-party",
     UDN10 + "：2026 年 CPU 出貨約 125 萬顆（法人估計）÷ 市場層 TPU 3.85 百萬顆", "CY2026 只用於校準（k_c 吸收）；公司未揭露客戶與顆數")
-ATT = {"A": 0.6, "B": 0.5, "C": 0.4}
+ATT = {"A": 0.80, "B": 0.65, "C": 0.50}   # v0.4（2026-12-24）；前版 0.6／0.5／0.4
 for s in SC:
-    inp(f"att_{s}", f"CY2027 起 CPU 對 TPU 配比（情境 {s}）", "x", 0.25 if s == "A" else None, ATT[s], 0.75 if s == "A" else None, "Assumed",
-        UDN10 + "：新平台 CPU 對 TPU 配置由 1:4 提升到 1:2（法人）" if s == "A" else "同上",
-        UDN4 + "：第八代 AI ASIC 伺服器由每顆 x86 CPU 配 4 或 8 顆 ASIC 改為每顆 Arm CPU 配 2 顆（本國投顧）；A 另含一般運算 Axion 執行個體" if s == "A" else "A 最有利、C 最不利")
+    inp(f"att_{s}", f"CY2027 起 CPU 對 TPU 配比（情境 {s}）", "x", 0.40 if s == "A" else None, ATT[s], 0.90 if s == "A" else None, "Assumed",
+        "2027 年 Google CPU 出貨：瑞銀 400 萬顆（FTNN，https://www.ftnn.com.tw/news/589248）、美系外資約 450 萬顆（時報資訊 2026-11-03 轉述美系外資（https://www.chinatimes.com/realtimenews/20261103001558-260410））、本國投顧估需求較 2026 年增兩倍以上（經濟日報 2026-11-12 轉述本國投顧（https://money.udn.com/money/story/5607/9873766））" if s == "A" else "同上",
+        UDN4 + "：第八代 AI ASIC 伺服器由每顆 x86 CPU 配 4 或 8 顆 ASIC 改為每顆 Arm CPU 配 2 顆（本國投顧）；A 對應約 440 萬顆、B 約 360 萬顆（低於券商的 400 萬顆以上，因為公司未證實）、C 約 275 萬顆（前版基準）" if s == "A" else "A 最有利、C 最不利")
 inp("gsh26", "創意占 Google 自研 CPU 顆數 CY2026–27", "%", 0.8, 1.0, 1.0, "Assumed", "公司：最大 CPU 客戶產能已確保（2026-01-30 法說，工商時報轉述）", "二手：Google Arm CPU 專案為創意（經濟日報 2026-01-31）；客戶名稱公司未揭露")
 GSH = {"A": 1.0, "B": 0.9, "C": 0.7}
 for s in SC:
     inp(f"gsh28_{s}", f"創意占 Google 自研 CPU 顆數 CY2028 起（情境 {s}；下一代 CPU）", "%", 0.5 if s == "A" else None, GSH[s], 1.0 if s == "A" else None, "Assumed",
         "下一代 CPU 的設計夥伴：未找到" if s == "A" else "同上", "C＝下一代 CPU 部分轉給其他夥伴或客戶自行設計（COT）" if s == "A" else "A 最有利、C 最不利")
 inp("pc_cpu", "每顆 CPU 營收（turnkey：晶圓＋封裝測試轉售；未校準）", "US$K", 0.7, 1.0, 1.5, "Assumed", "公司未揭露；3 奈米大型 Arm CPU 晶圓與封裝成本（Assumed）", "校準係數 k_c 以 FY2026 CPU 營收吸收單價誤差")
-PFC = {"A": 1.2, "B": 1.1, "C": 1.0}
+PFC = {"A": 1.5, "B": 1.35, "C": 1.1}   # v0.4；前版 1.2／1.1／1.0
 for s in SC:
-    inp(f"pfc_{s}", f"CY2028 起每顆 CPU 營收係數（下一代 CPU；情境 {s}）", "x", 0.8 if s == "A" else None, PFC[s], 1.5 if s == "A" else None, "Assumed",
-        "公司：第四季開始出貨下一代 CPU 產品（經濟日報 2026-10-07 轉述法人）" if s == "A" else "同上", "下一代製程與單價：未找到" if s == "A" else "A 最有利、C 最不利")
+    inp(f"pfc_{s}", f"CY2028 起每顆 CPU 營收係數（下一代 CPU；情境 {s}）", "x", 1.0 if s == "A" else None, PFC[s], 1.75 if s == "A" else None, "Assumed",
+        "下一代 CPU 單價約為現有的兩倍、2027 年底至 2028 年初量產（經濟日報 2026-11-12 轉述本國投顧（https://money.udn.com/money/story/5607/9873766））；美系外資：Axion2 約 700 美元、Axion3 約 1,400 美元（時報資訊 2026-11-03 轉述美系外資（https://www.chinatimes.com/realtimenews/20261103001558-260410））" if s == "A" else "同上", "單價兩倍 × 2028 年新一代占出貨的比重（A 50%、B 35%、C 10%，假設）" if s == "A" else "A 最有利、C 最不利")
 inp("uf", "創意 CPU 與 AI ASIC 顆數係數（Sens 用；CY2027 起）", "x", 0.8, 1.0, 1.2, "Assumed", "無", "±20%")
 
 sec("C. AI ASIC 量產（其他 ASIC：Maia 等）：每顆規格讀 Broadcom 模型（唯讀）；份額與 Broadcom、Marvell、聯發科合計 ≤ 100%")
@@ -145,19 +145,19 @@ for y in (26, 27, 28):
 for y in (26, 27, 28):
     inp(f"av_tpu_{y}", f"Broadcom＋Marvell＋聯發科占 Google TPU 顆數 CY20{y}（基準；對照）", "%", None, AV[f"sh_tpu_{y}"][0][1] + MV[f"msh_tpu_{y}"][0][1] + MK[f"mtk_tpu_{y}"][0][1], None, "Derived",
         "avgo、mrvl、mediatek 成品 In 頁", "創意不占 TPU 加速器份額（CPU 另計）")
-GO = {26: {"B": (0.01, 0.03, 0.06)}, 27: {"A": (0.0, 0.06, 0.10), "B": (0.0, 0.04, 0.10), "C": (0.0, 0.02, 0.10)},
-      28: {"A": (0.0, 0.08, 0.12), "B": (0.0, 0.05, 0.12), "C": (0.0, 0.02, 0.12)}}
+GO = {26: {"B": (0.01, 0.03, 0.06)}, 27: {"A": (0.0, 0.10, 0.14), "B": (0.0, 0.08, 0.12), "C": (0.0, 0.05, 0.10)},
+      28: {"A": (0.0, 0.12, 0.16), "B": (0.0, 0.09, 0.14), "C": (0.0, 0.05, 0.12)}}
 for y, d in GO.items():
     for s, (lo, b_, hi) in d.items():
         key = "guc_oth_26" if y == 26 else f"go{y}_{s}"
         lab = f"創意占其他 ASIC 顆數 CY20{y}" + ("（三情境相同，校準年）" if y == 26 else f"（情境 {s}" + ("；CY2029 沿用）" if y == 28 else "）"))
         inp(key, lab, "%", lo, b_, hi, "Assumed",
-            "美銀：Microsoft Maia 200 開始貢獻營收（科技新報 2026-05-08，Interested-party）" if y == 26 else "同上",
+            "美銀：Microsoft Maia 200 開始貢獻營收（科技新報 2026-05-08，Interested-party）" if y == 26 else "含 Microsoft Cobalt 200 CPU：2027 年出貨逾 100 萬顆 × 約 700 美元，約 7–9 億美元（時報資訊 2026-11-03 轉述美系外資（https://www.chinatimes.com/realtimenews/20261103001558-260410））；以本列份額換算營收",
             "CY2026 份額只用於校準（k_o 吸收）；公司未揭露客戶" if y == 26 else ("A 最有利、C 最不利；高值受 1 − Broadcom − Marvell − 聯發科高值限制" if s == "A" else "—"))
         cap = 1.0 - AV[f"sh_oth_{y}"][0][1] - MV[f"msh_oth_{y}"][0][1] - MK[f"mtk_oth_{y}"][0][2]
         assert hi <= cap + 1e-9, (y, s, hi, cap)     # Broadcom＋Marvell（基準）＋聯發科（高）＋創意（高）≤ 100%
-inp("m_tk", "AI 量產（CPU、AI ASIC turnkey）毛利率", "x", 0.10, 0.13, 0.16, "Assumed",
-    "公司：turnkey 毛利率低於其他業務、2Q26 turnkey 占 83%、毛利率 21.6%（經濟日報 2026-07-30）", "Q 頁核對：以 13% 推得其他業務毛利率約 30%（含 NRE）")
+inp("m_tk", "AI 量產（CPU、AI ASIC turnkey）毛利率", "x", 0.10, 0.15, 0.19, "Assumed",
+    "公司季度揭露的聯立解：3Q25 量產占約 67%、毛利率 24.2%；3Q26 占 89%、20.6% → 量產 18.8%、其他 35.2%，代回 2Q26（占 83%）為 21.6%，與實績相同（口袋學堂，https://www.pocket.tw/school/articles/article-mx2os7c4/）", "基準 15% 是判斷值，不是量測：低於季度反推的 18.8%，因為 (1) 10 月自結 EPS 3.73 元，倒推當月全公司毛利率只約 12–13%（同口徑量產約 10%；去年 10 月也偏低，可能是季節性）；(2) 券商估 2027 年全公司毛利率 17.8%，對應量產約 13%。低＝10 月水準、高＝季度反推。前版 13%。評等對本值最敏感：約 16.2% 以上轉中立")
 GTA = {"A": 0.01, "B": 0.0, "C": -0.02}
 for s in SC:
     inp(f"gta_{s}", f"AI 量產毛利率調整（FY2027 起；情境 {s}）", "pt", None, GTA[s], None, "Assumed", "公司：毛利率受 turnkey 比重壓抑、營業利益率維持穩定（優分析 2026-09-22）" if s == "A" else "同上", "A 最有利、C 最不利")
@@ -166,7 +166,7 @@ sec("D. 車用（含北美車用客戶 AI 晶片，2H27 起量產）與其他營
 AM = {"A": (4.0, 2.0, 0.20), "B": (3.0, 1.6, 0.10), "C": (2.0, 1.2, 0.0)}
 for s in SC:
     inp(f"am27_{s}", f"車用營收 FY2027 ÷ FY2026（情境 {s}）", "x", 1.5 if s == "A" else None, AM[s][0], 5.0 if s == "A" else None, "Assumed",
-        "公司：車用 2026 年占營收個位數、2027 年雙位數；北美專案金額大，主要在 2H27 後貢獻（優分析 2026-09-22）" if s == "A" else "同上",
+        "公司：車用 2026 年占營收個位數、2027 年雙位數；北美專案金額大，主要在 2H27 後貢獻（優分析 2026-09-22）。反證：報導指該專案最快 2028 年才大規模量產、N3 產能配額有限（abmedia.io，2026）；三情境改 ×2.0／×1.2，加權目標價約低 5%（上檔約 −32%）" if s == "A" else "同上",
         MS5 + "：北美車用 AI 晶片 2H26 認證、明年中量產（Interested-party）" if s == "A" else "—")
     inp(f"am28_{s}", f"車用營收 FY2028 ÷ FY2027（情境 {s}）", "x", None, AM[s][1], None, "Assumed", "2H27 量產的全年效果" if s == "A" else "同上", "—")
     inp(f"ag29_{s}", f"車用營收年增 FY2029（情境 {s}）", "%", None, AM[s][2], None, "Assumed", "同上", "—")
@@ -193,8 +193,8 @@ inp("fx26", "FY2026 匯率（CPU、AI ASIC 美元營收換算）", "NT$/US$", 30
 inp("q3_rev", "3Q26 營收（前 9 月累計 − 1H26）", "NT$B", None, "=44.099-11.448-13.897", None, "Verified", MOPS_IS + "：前 9 月營業收入 44,098,869 千元、3Q26 單季 18,754,500 千元（本式 18.754，差 0.0005）", SEP26 + "：前 9 月 440.99 億（月營收公告）")
 inp("q3_gm", "3Q26 毛利率（實績；前三季 − 上半年）", "%", None, "=Q!E10", None, "Derived", MOPS_IS + "：前 9 月營收 44,098,869、毛利 9,967,659、營業利益 6,051,687、稅前 6,306,235、歸屬母公司淨利 5,473,445 千元，EPS 40.84；3Q26 單季毛利 3,860,335、營業利益 2,551,163、EPS 16.95（3Q 毛利、營業費用以累計 − 1H 推得，與財報單季差：毛利 −0.0008、營業費用 −0.0037 十億元）", "中央社 2026-10-29：第三季毛利率 20.58%、EPS 16.95")
 inp("q3_opx", "3Q26 營業費用（實績；毛利 − 營業利益）", "NT$B", None, "=Q!E11", None, "Derived", MOPS_IS + "：前 9 月營收 44,098,869、毛利 9,967,659、營業利益 6,051,687、稅前 6,306,235、歸屬母公司淨利 5,473,445 千元，EPS 40.84；3Q26 單季毛利 3,860,335、營業利益 2,551,163、EPS 16.95（3Q 毛利、營業費用以累計 − 1H 推得，與財報單季差：毛利 −0.0008、營業費用 −0.0037 十億元）", "公司 9 月法說：與 2Q26 約持平（2Q26 1.326）")
-inp("q4_g", "4Q26 營收季增", "%", 0.15, 0.35, 0.50, "Assumed", UAG + "：第四季季增幅度可能進一步擴大（公司）", UDN10 + "：法人估季增 35–40%；下一代 CPU 第四季開始出貨")
-inp("q4_gm", "4Q26 毛利率", "%", 0.17, 0.185, 0.20, "Assumed", "公司：全年毛利率 20% 以上（優分析 2026-09-22）", "turnkey 比重續升")
+inp("q4_g", "4Q26 營收季增", "%", 0.33, 0.367, 0.40, "Derived", "公司月營收：11 月 86.01 億、月增 1.9%（經濟日報，https://money.udn.com/money/story/5710/9927115），10 月 84.33 億；12 月假設與 11 月相同，全季 256.35 億 ÷ 187.54 億 − 1", UDN10 + "：法人估季增 35–40%；下一代 CPU 第四季開始出貨")
+inp("q4_gm", "4Q26 毛利率", "%", 0.15, 0.185, 0.205, "Assumed", "公司：全年毛利率 20% 以上（優分析 2026-09-22）", "turnkey 比重續升")
 inp("q4_opx", "4Q26 營業費用", "NT$B", 1.35, 1.45, 1.60, "Assumed", "2Q26 研發費用 10.5 億、年增 25%（經濟日報 2026-07-30）", "—")
 inp("t_h1", "1H26 有效稅率（推估稅前利益用）", "%", None, "=1-5.228/6.049", None, "Derived", SAI + "：近 12 月（至 2026-06）淨利 52.28 億 ÷ 稅前約 60.49 億", "1Q、2Q26 稅前利益與所得稅：未找到")
 inp("q_nonop", "4Q26 營業外淨額（3Q26 起為實績）", "NT$B", 0.05, 0.13, 0.20, "Assumed", "1H26 約 0.27（Derived）", "FY2025 約 0.09（stockanalysis 推得）")
@@ -717,7 +717,7 @@ V["B48"] = ("DCF（v0.3 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋�
             "折舊、資本支出、營運資金（含客戶預收）取 FY2023–25 占營收平均（資本支出 FY2029 起收斂到維持水準）。情境價值負值取 0。"
             "Comparable：世芯、聯發科、博通、邁威爾前瞻 P/E 中位數；創意本身前瞻 P/E 約 90–100 倍，遠高於同業，同業法偏向低估市場對創意的定價。"
             "主要偏誤：CPU 顆數綁 TPU 顆數與配比，未含一般運算 Axion 的獨立成長；車用、其他營收為簡化成長率；FY2030 起只用收斂法，DCF 偏低估；單一客戶集中（Google CPU 約一半營收）的下行只反映在情境 C。"
-            "情境對應：A＝順利（tsmc 顆數 A、配比 0.6）、B＝平平（顆數 B、配比 0.5）、C＝不如預期（顆數 C、配比 0.4、下一代 CPU 份額 70%）")
+            "情境對應：A＝順利（tsmc 顆數 A、配比 0.80）、B＝平平（顆數 B、配比 0.65）、C＝不如預期（顆數 C、配比 0.50、下一代 CPU 份額 70%）")
 for r_ in (T["dcftp"], 35, 39):
     V[f"B{r_}"].fill = KEY
 V.column_dimensions["A"].width = 58
@@ -727,12 +727,12 @@ for c in "BCDEFGH": V.column_dimensions[c].width = 16
 SE = wb.create_sheet("Sens")
 SE["A1"] = "Sens — 一次動一個輸入（情境 A；FY2026 恆等於錨點，k_c、k_o 與其他營收毛利率在每個案例內重算）：對 FY2027、FY2028 營收、毛利率與 EPS 的影響。每個案例是一個完整推導區塊（本頁下方）"
 hdr(SE, 3, ["案例", "設定", "FY2027 營收", "FY2027 毛利率", "FY2027 EPS", "FY2027 EPS 相對基準", "FY2028 營收", "FY2028 毛利率", "FY2028 EPS", "FY2028 EPS 相對基準"])
-cases = [("CPU 對 TPU 配比 −0.2", "CY2027 起配比 0.6 → 0.4", dict(atp="(-0.2)")), ("CPU 對 TPU 配比 +0.15", "CY2027 起 0.75（含一般運算 Axion）", dict(atp="0.15")),
+cases = [("CPU 對 TPU 配比 −0.2", "CY2027 起配比 0.80 → 0.60", dict(atp="(-0.2)")), ("CPU 對 TPU 配比 +0.15", "CY2027 起 0.95", dict(atp="0.15")),
          ("下一代 CPU 份額 50%", "CY2028 起（基準 100%）", dict(gsh="gsh28_A_lo")),
          ("CPU 與 ASIC 顆數 ×0.8", "CY2027 起", dict(uf="uf_lo")), ("CPU 與 ASIC 顆數 ×1.2", "CY2027 起", dict(uf="uf_hi")),
-         ("下一代 CPU 單價 ×1.5", "CY2028 起（基準 ×1.2）", dict(pfc="pfc_A_hi")), ("下一代 CPU 單價 ×0.8", "CY2028 起", dict(pfc="pfc_A_lo")),
+         ("下一代 CPU 單價係數 1.75", "CY2028 起（基準 1.5）", dict(pfc="pfc_A_hi")), ("下一代 CPU 單價係數 1.0", "CY2028 起", dict(pfc="pfc_A_lo")),
          ("其他 ASIC 份額 +4pt", "CY2027 起（Maia 等放量）", dict(gop="0.04")), ("其他 ASIC 份額 0", "CY2027 起", dict(gop="(-1)")),
-         ("量產毛利率 10%", "基準 13%（＋情境 A 調整 1pt）", dict(mt="m_tk_lo")), ("量產毛利率 16%", "", dict(mt="m_tk_hi")),
+         ("量產毛利率 10%", "基準 15%（＋情境 A 調整 1pt）", dict(mt="m_tk_lo")), ("量產毛利率 19%", "", dict(mt="m_tk_hi")),
          ("車用 情境 C 路徑", "FY2027 ×2.0、FY2028 ×1.2", dict(am27="am27_C", am28="am28_C", ag29="ag29_C")),
          ("其他營收 情境 C 路徑", "FY2027 −5%、之後 0%", dict(go27="g_o27_C", goL="g_oL_C")),
          ("其他營收毛利率 −3pt", "FY2027 起", dict(gma="gmadj_lo")), ("營業費用彈性 0.6", "基準 0.3", dict(phi="phi_hi")),
@@ -850,8 +850,8 @@ lines = [("創意電子（3443.TW）收支與估值模型 v0.1.1（AI 半導體 
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
  ("Google CPU 量產：tsmc 成品的 Google TPU 顆數 × 情境係數（CY2028–29；tsmc／markets/memory 同字母）× CPU 對 TPU 配比（CY2026 0.325 校準；CY2027 起 A／B／C 0.6／0.5／0.4）× 創意份額（CY2028 起 100%／90%／70%）× 每顆營收 1.0K（CY2028 起 ×1.2／1.1／1.0）× k_c（FY2026 以錨點 CPU 拆分 48% 校準）× 匯率 32。", False),
  ("AI ASIC 量產：tsmc 成品的其他 ASIC 顆數 × 創意份額（CY2026 3%；CY2027 6%／4%／2%；CY2028 起 8%／5%／2%）× Broadcom 模型核心售價 6K × k_o。車用：FY2026 錨點（營收 5%）× FY2027 ×4.0／3.0／2.0、FY2028 ×2.0／1.6／1.2。其他（NRE＋其他量產）：FY2027 +15%／+8%／−5%、之後 +10%／+5%／0%。", False),
- ("毛利：AI 量產（CPU、AI ASIC）毛利率 13%（Assumed；情境 A +1pt、C −2pt）、車用 16%；其他營收毛利率為 FY2026 殘差（Derived，含 NRE）後沿用。營業費用彈性 0.3、年增下限 8%；營業外 0.5、稅率 15%、股數 134.01M。", False),
- ("校準：FY2026 ＝ 1–3Q26 財報實績（3Q26＝公開資訊觀測站前 9 月 − 1H26）＋4Q26 假設（營收季增 35%、毛利率 18.5%）。營收拆分（CPU 48%、AI ASIC 3%、車用 5%）為 Assumed。不用券商數字（只在 Recon 對帳）。", False),
+ ("毛利：AI 量產（CPU、AI ASIC）毛利率 15%（Assumed；情境 A +1pt、C −2pt）、車用 16%；其他營收毛利率為 FY2026 殘差（Derived，含 NRE）後沿用。營業費用彈性 0.3、年增下限 8%；營業外 0.5、稅率 15%、股數 134.01M。", False),
+ ("校準：FY2026 ＝ 1–3Q26 財報實績（3Q26＝公開資訊觀測站前 9 月 − 1H26）＋4Q26 假設（營收季增 36.7%＝10、11 月月營收實績、毛利率 18.5%）。營收拆分（CPU 48%、AI ASIC 3%、車用 5%）為 Assumed。不用券商數字（只在 Recon 對帳）。", False),
  ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（v0.3 起為標準版：無槓桿自由現金流 FCFF＋WACC，FY2027–32 明確期＋永續，三情境權重 0.3／0.5／0.2，情境價值負值取 0；明細見 DCF 頁）＋0.5 × Comparable 目標價（世芯、聯發科、博通、邁威爾前瞻 P/E 中位數 × 12 個月後前瞻 EPS；不含 A 股）；另列 Comparable 單獨目標價、市場共識目標價與差距拆解。十年 P/E 規則值 × FY2027 EPS 保留為參考（不是目標價）。本版未做先驗，無 Andy 合理 P/E 對照。", False),
  ("預估期間：FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（營收年增由 FY2029 線性收斂到 fade_g、淨利率收斂到 fade_m，FY2032 達到；PL 頁灰底）。十年平均淨利率未找到，B、C 依工作單以 FY2029 × 0.8 代替。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司數字多取自媒體轉述財報與法說；券商與資料商為 Interested-party。", False),
@@ -1061,7 +1061,7 @@ RD.cell(_r, 1, XF("重點 2：三情境差很大，差在 CPU 對 TPU 配比、�
     "。DCF 價值（推到 12 個月後）", _T(_B("dcf12", "D")), "～", _T(_B("dcf12", "B")), " 元，三情境都", (f'IF({_B("dcf12", "B")}<px,"低於","不全低於")',), "現價。目標價對 DCF 權重敏感：權重 0.3 時加權目標價 ", _S(_TS(_DWK)), "、0.7 時 ", _S(_TS(_DWK, "F")), "。"))
 _r += 1
 RD.cell(_r, 1, XF("重點 3：以情境 A 為基準（Sens 頁），FY2027 EPS 最敏感的是 CPU 對 TPU 配比：配比 −0.2 時 ", _S(_SF("CPU 對 TPU 配比 −0.2")), "、+0.15 時 ", _S(_SF("CPU 對 TPU 配比 +0.15")),
-    "；FY2028 EPS 最敏感的是下一代 CPU 份額（50% 時 ", _S(_SF("下一代 CPU 份額 50%", "J")), "）與營業費用率（+2pt 時 ", _S(_SF("營業費用率 +2pt", "J")), "），下一代 CPU 單價 ×1.5 時 ", _S(_SF("下一代 CPU 單價 ×1.5", "J")),
+    "；FY2028 EPS 最敏感的是下一代 CPU 份額（50% 時 ", _S(_SF("下一代 CPU 份額 50%", "J")), "）與營業費用率（+2pt 時 ", _S(_SF("營業費用率 +2pt", "J")), "），下一代 CPU 單價係數 1.75 時 ", _S(_SF("下一代 CPU 單價係數 1.75", "J")),
     "。下一個檢驗點是 10–12 月月營收與 4Q26 財報（2027-02）。"))   # 第三輪修正：分年度寫最敏感變數（原文把 FY2027 配比與 FY2028 份額並列為同一句）
 _r += 1
 RD.cell(_r, 1, XF("重點 4：v0.3 起 DCF 改為標準版（無槓桿自由現金流折現），DCF 目標價 ", _T(_B("dcftp")), " 元（舊法股東現金流、折現率 10%、成長率 4% 為 2,268 元；差異拆解見上方 v0.3 版本說明），投資建議因此由放空轉為「", (_rec,), "」。WACC ",
@@ -1081,7 +1081,7 @@ RD.cell(_r, 1, XF("FY2027–28 能賺多少？答：CY2027 創意 CPU 顆數三�
     (f'IF(MAX({_E("A", 2028)},{_E("B", 2028)},{_E("C", 2028)})<fb_eps28,"三情境都低於外資",IF(MIN({_E("A", 2028)},{_E("B", 2028)},{_E("C", 2028)})>fb_eps28,"三情境都高於外資","情境 A 高於外資、其餘低於外資"))',), "。"))
 _r += 1
 RD.cell(_r, 1, XF("差距靠什麼補？答：主要靠 CPU 配比與下一代 CPU 的份額、單價（皆為假設）。以情境 A 為基準（Sens 頁），配比 +0.15 時 FY2028 EPS ", _S(_SF("CPU 對 TPU 配比 +0.15", "J")), "、−0.2 時 ", _S(_SF("CPU 對 TPU 配比 −0.2", "J")),
-    "；下一代 CPU 份額 50% ", _S(_SF("下一代 CPU 份額 50%", "J")), "、單價 ×1.5 ", _S(_SF("下一代 CPU 單價 ×1.5", "J")), "；其他 ASIC 份額 +4pt 只有 ", _S(_SF("其他 ASIC 份額 +4pt", "J")),
+    "；下一代 CPU 份額 50% ", _S(_SF("下一代 CPU 份額 50%", "J")), "、單價係數 1.75 ", _S(_SF("下一代 CPU 單價係數 1.75", "J")), "；其他 ASIC 份額 +4pt 只有 ", _S(_SF("其他 ASIC 份額 +4pt", "J")),
     "，車用走情境 C 路徑 ", _S(_SF("車用 情境 C 路徑", "J")), "。FY2027 CPU 占營收三情境約 ", (f'TEXT({_P("csh", "A", 2027)},"0%")',), "／", (f'TEXT({_P("csh", "B", 2027)},"0%")',), "／", (f'TEXT({_P("csh", "C", 2027)},"0%")',), "（本國投顧 ", _T("dom_cpu27", "0%"), "）。"))
 _r += 1
 RD.cell(_r, 1, XF("每股值多少？答：加權目標價約 ", _T(_B("tpw")), " 元（DCF ", _T(_B("dcftp")), "、Comparable 相對倍數調整後 ", _T("tp_comp_adj"), "，權重各半），比現價 ", _T("px"), " 元", _HL(_B("upw")),
@@ -1176,6 +1176,10 @@ if os.environ.get("GUC_SENS") != "1":
     print(VPOST6.apply(wb))
     import v037_post as VPOST7  # noqa: E402  v0.3.7：現價與同業報價改 2026-11-20 收盤（版號與本版要點）
     print(VPOST7.apply(wb))
+# v0.4（2026-12-24）：CPU 顆數、量產毛利率、下一代單價與 4Q26 改用公司揭露與多家估計（見 README.md v0.4）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev="v0.3.7", ver="v0.4", built="2026-12-24", note="(1) CY2027 起 CPU 對 TPU 配比 A／B／C 0.6／0.5／0.4 → 0.80／0.65／0.50（券商估 400 萬顆以上，B 取約 360 萬顆）；(2) 量產毛利率 13% → 15%（判斷值；季度揭露反推 18.8%，10 月自結倒推約 10%）；(3) 下一代 CPU 單價係數 1.2／1.1／1.0 → 1.5／1.35／1.1；(4) 其他 ASIC 份額 2027 年 6%／4%／2% → 10%／8%／5%（納入 Microsoft Cobalt）；(5) 4Q26 營收季增 35% → 36.7%（10、11 月月營收）", short="CPU 顆數、量產毛利率與下一代單價改用公司揭露反推與多家估計"))
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 改值後同步說明文字
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "guc")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("GUC_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

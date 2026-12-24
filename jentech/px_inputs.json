@@ -102,50 +102,34 @@
   {
    "sheet": "Val",
    "cell": "C28",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "3017.TW",
-     "text": "2205",
-     "anchor_close": 2205.0
-    }
-   ]
+   "kind": "scale",
+   "symbol": "3017.TW",
+   "anchor": 13.74098890251563,
+   "anchor_close": 2205.0
   },
   {
    "sheet": "Val",
    "cell": "C29",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "3324.TWO",
-     "text": "794",
-     "anchor_close": 794.0
-    }
-   ]
+   "kind": "scale",
+   "symbol": "3324.TWO",
+   "anchor": 10.245438908667202,
+   "anchor_close": 794.0
   },
   {
    "sheet": "Val",
    "cell": "C30",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "VRT",
-     "text": "166.24",
-     "anchor_close": 166.240005
-    }
-   ]
+   "kind": "scale",
+   "symbol": "VRT",
+   "anchor": 16.9369961895835,
+   "anchor_close": 166.240005
   },
   {
    "sheet": "Val",
    "cell": "C31",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "2308.TW",
-     "text": "900",
-     "anchor_close": 900.0
-    }
-   ]
+   "kind": "scale",
+   "symbol": "2308.TW",
+   "anchor": 15.009881505324337,
+   "anchor_close": 900.0
   }
  ]
 }

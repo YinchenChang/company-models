@@ -19,8 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_pdd as FN  # noqa: E402
 
-VER = "0.1"
-VDATE = os.environ.get("VDATE", "20261221")
+VER = "0.2"
+VDATE = os.environ.get("VDATE", "20261224")
 PXDATE = FN.PXDATE
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
@@ -132,6 +132,8 @@ inp("ads_r", "每 ADS 代表的普通股數", "股", None, 4, None, "Verified", 
 inp("sh_b", "加權平均普通股（基本，3Q26）", "百萬股", None, 5631, None, "Verified", D3 + "；" + sg("sh_b")[4], "20-F 封面已發行 5,693.6 百萬股（2025-12-31）；股東會總表決權約 5,692 百萬（2026-11-24）。本模型以 EPS 口徑的基本股數為流通股", "#,##0")
 inp("dil", "稀釋係數（3Q26 稀釋 ÷ 基本加權股數 − 1；公司庫藏股法結果）", "%", 0.03, "=5897/5631-1", 0.065, "Derived", D3 + "：稀釋 5,897 ÷ 基本 5,631；FY2025 為 5,929.6 ÷ 5,590.9＝6.1%", "低＝3%、高＝6.5%（FY2025 口徑）", "0.00%")
 inp("sh_out", "流通 ADS 等值（基本股數 ÷ 每 ADS 股數）", "百萬 ADS", None, "=@sh_b@/@ads_r@", None, "Derived", "上列兩項", "", "#,##0.0")
+inp("sh_iss", "已發行普通股（20-F 封面，2025-12-31；2026-11-24 股東會總表決權約 5,692 百萬，一致）", "百萬股", None, sg("sh_20f")[1], None, "Verified", FN.DOC["F20"], "", "#,##0.0")
+inp("sh_ps", "同業比較用股數（已發行 ADS 等值；基本口徑）", "百萬 ADS", None, "=@sh_iss@/@ads_r@", None, "Derived", "同業 P/S 與歷史相對倍數的市值都用基本流通股，反推本公司每股也要除以同一種股數（2026-12-24 改；原本除以稀釋股數，低估約 3.5%）", "與同業檔、歷史相對倍數的市值口徑相同；DCF 仍用完全稀釋股數", "#,##0.0")
 inp("sh_val", "評價日完全稀釋 ADS 等值", "百萬 ADS", None, "=@sh_out@*(1+@dil@)", None, "Derived", "流通 ADS x（1＋稀釋係數）", "", "#,##0.0")
 inp("cash_c", "現金及約當現金（2026-09-30）", "百萬人民幣", None, 125518, None, "Verified", D3 + "；簡明合併資產負債表", "", "#,##0")
 inp("st_inv", "短期投資", "百萬人民幣", None, 329862, None, "Verified", D3, "", "#,##0")
@@ -139,7 +141,12 @@ inp("cash_like", "類現金合計（現金＋短期投資；不含受限制現�
 inp("rcash", "受限制現金（不計入類現金）", "百萬人民幣", None, 82197, None, "Verified", D3, "", "#,##0")
 inp("pay_m", "應付商家款", "百萬人民幣", None, 111966, None, "Verified", D3, "營運負債（結算浮存）", "#,##0")
 inp("m_dep", "商家保證金", "百萬人民幣", None, 18895, None, "Verified", D3, "營運負債", "#,##0")
-inp("flt_in", "商家浮存扣減旗標（1＝應付商家款＋商家保證金 − 受限制現金 視為類債，自類現金扣除；0＝視為營運負債）", "旗標", None, 0, 1, "Assumed", "基準比照樣板（應付商家款列營運負債）；高案＝扣除 48,664 百萬", "判斷項；見 README 待判斷", "0")
+inp("flt_in", "商家浮存扣減旗標（1＝應付商家款＋商家保證金 − 受限制現金 視為類債，自類現金扣除；0＝視為營運負債）", "旗標", 0, 1, None, "Assumed", "DCF 標準規格 3a（客戶預付款與保證金屬類債務，自現金扣除）；現金與短期投資裡有 48,664 百萬是商家的錢（應付商家款 111,966＋商家保證金 18,895 − 已另列、未計入的受限制現金 82,197）", "v0.2 改（v0.1 為 0）；低案＝視為營運負債、不扣", "0")
+inp("cmp_ev", "同業比較是否改用企業價值口徑（0＝P/S 股權口徑，規則預設；1＝同業中位 EV/S x 相對倍數 x 營收，再加自己的淨現金）", "旗標", None, 0, 1, "Assumed", "全類規則是 P/S 不加淨現金；拼多多的淨現金比 P/S 主腿算出的整個股權價值還大，股權口徑失真，所以並列企業價值口徑", "只作對照，不改規則；相對倍數沿用 P/S 序列算出的值，套到 EV/S 是近似", "0")
+inp("ncr_baba", "淨現金 ÷ 近四季營收：阿里", "倍", None, (487929 - 269786.965) / (159320 * FN.PXUSDCNY["rate"]), None, "Derived", "software_ai/alibaba/data/inputs/in.csv：現金及其他流動投資 487,929 − 有息債務 269,787（百萬人民幣，2026-09-30）；營收＝同業檔 159,320 百萬美元 x 匯率", "不含股權投資", "0.00")
+inp("ncr_mt", "淨現金 ÷ 近四季營收：美團", "倍", None, (157604.367 - 14418 - 79880.571 - 8086.964) / 411600, None, "Derived", "software_ai/meituan 模型股權橋（類現金 157,604 − 商家與用戶款 14,418 − 有息負債 79,881 − 租賃 8,087；2026-09-30）÷ 近四季營收", "", "0.00")
+inp("ncr_ks", "淨現金 ÷ 近四季營收：快手", "倍", None, (100084 - 27311 - 15359 - 12060) / 145000, None, "Derived", "software_ai/kuaishou 模型（類現金 100,084 − 借款 27,311 − 可靈贖回負債 15,359 − 租賃 12,060；2026-09-30）÷ 近四季營收", "", "0.00")
+inp("ncr_na", "淨現金 ÷ 近四季營收：京東、Sea、MercadoLibre（以 0 代入）", "倍", None, 0, None, "Assumed", "三家的淨現金這次沒有取得。對中位數幾乎沒有影響：京東本來就是最低、MercadoLibre 最高；Sea 要淨現金超過營收四成才會改變中位", "未取得，不是沒有", "0.00")
 inp("cash_hc", "類現金計入比例（現金不分配折價：公司未派息、未回購，資金留在集團）", "%", 0.5, 1.0, 1.0, "Assumed", "DCF 規格 3a 預設全額（高案＝全額 100%，為上限、與基準同，不另列敏感度案）；公司 2023–2025 年未派息、未回購（20-F），市場可能不給全額價值；無折價實證", "低案＝只計半數", "0%")
 inp("inv_v", "其他非流動資產（主要為長期定存、持有至到期與可供出售債券、權益法投資）", "百萬人民幣", None, 115747, None, "Verified", D3 + "；" + sg("oth_nca")[4], "", "#,##0")
 inp("fv_hc", "其他非流動資產估值係數（相對帳面）", "倍", 0.85, 0.95, 1.0, "Assumed", "多為定存與債券，帳面接近可變現價值；權益法投資金額未拆出", "", "0.00")
@@ -231,7 +238,10 @@ inp("beta", "β（中國網路平台同業快手、騰訊 Blume β 的中位數�
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%；與樣板美團相同", "", "0.0%")
 inp("kd_sp", "負債成本相對無風險利率的利差", "%", 0.008, 0.015, 0.03, "Assumed", "無有息負債，只影響租賃部分；與樣板相同", "", "0.0%")
 inp("g_tv", "永續成長率（人民幣名目）", "%", 0.015, 0.02, 0.025, "Assumed", "與樣板美團同：人民幣名目永續成長不宜高於人民幣長期無風險利率太多；RONIC＝WACC 時 g 只經 (1+g) 影響", "", "0.0%")
-inp("rel_adj", "同業倍數相對調整：相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）", "倍", RMG["sens"]["low"], RMG["geo_base"], RMG["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/pdd.json：geo_base；" + RMG["base_source"] + "；規格 docs/plan/歷史相對倍數_PS與PSG.md", "G5 第 1 條：低／高＝sens.low／sens.high；Sens 另列只用 PS、只用 PSG 兩案", "0.000")
+REL_LO, REL_HI = RMG["ps_stats"]["min"], RMG["ps_stats"]["max"]          # 自身近 20 季相對 P/S 的最低、最高
+REL_CAP = min(max(RMG["geo_base"], REL_LO), REL_HI)                       # 相對倍數不得超出自身近 20 季範圍（2026-12-24）
+REL_CLIPPED = abs(REL_CAP - RMG["geo_base"]) > 1e-9
+inp("rel_adj", "同業倍數相對調整：相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）", "倍", (None if REL_CAP <= REL_LO + 1e-9 else max(RMG["sens"]["low"], REL_LO)), REL_CAP, min(RMG["sens"]["high"], REL_HI), "Derived", "software_ai/data/relmult_hist/out/pdd.json：geo_base；" + RMG["base_source"] + "；規格 docs/plan/歷史相對倍數_PS與PSG.md", "G5 第 1 條：基準與低／高都限制在自身近 20 季相對 P/S 的最低與最高之間；Sens 另列只用 PS、只用 PSG 兩案", "0.000")
 _dbm = PSP["db_last_quarter"]["median"]
 _pb = PSP["peer_median_ps"]
 inp("ps_med_in", f"同業 P/S＝{PXD} 現價中位（高案：資料庫最近一季中位）", "倍", None, _pb, _dbm, "Derived", PSP["source"] + "；Val 同業表 P/S 欄之中位數", f"G7：主腿同業中位 P/S 取 {PXD} 現價口徑；高案改取歷史資料庫最近一季中位 {_dbm:.2f}（季末日 {PSP['db_last_quarter']['q']}）", "0.00")
@@ -751,7 +761,7 @@ CF.column_dimensions["A"].width = 70
 V = S["Val"]
 VR = {}
 put(V, "A1", "Val — 目標價（股價基準日＋12 個月；美元／ADS）＝DCF（情境加權）x 權重 ＋ Comparable（同業中位 P/S x 相對倍數 x TTM 營收，情境加權）x 權重", BOLD)
-put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.1.4），評價日 2026-09-30，推到目標時點；人民幣估值以 In 頁「1 人民幣折合美元」轉為美元；股數以 ADS 等值計（1 ADS＝4 股）。Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），扣非控制性權益。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
+put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.1.4），評價日 2026-09-30，推到目標時點；人民幣估值以 In 頁「1 人民幣折合美元」轉為美元；股數以 ADS 等值計（1 ADS＝4 股）。Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），除以基本流通股數（同業市值口徑一致；市值型倍數不再扣非控制性權益）。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
 r = 4
 put(V, f"A{r}", "0.3 結論", BOLD); r += 1
 for j, h in enumerate(["項目", "數值", "對照", "對照", "說明"]):
@@ -786,7 +796,7 @@ VR["sh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
-for k, lab in (("ttm_t", "目標時點 TTM 營收（百萬人民幣）"), ("ps_eq", "主腿股權價值＝主腿倍數 x TTM 營收 − 非控制性權益（百萬人民幣）"), ("ps_ps", "主腿每 ADS 價值（美元，目標時點）＝Comparable 主腿")):
+for k, lab in (("ttm_t", "目標時點 TTM 營收（百萬人民幣）"), ("ps_eq", "主腿股權價值＝主腿倍數 x TTM 營收（百萬人民幣；市值口徑，不再扣非控制性權益）"), ("ps_ps", "主腿每 ADS 價值（美元，目標時點）＝主腿股權價值 ÷ 基本流通股數")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", f"同業逐家：P/S（主腿；TTM 營收口徑，{PXD} 現價，資料日逐家標示）", BOLD); r += 1
@@ -804,7 +814,7 @@ for tk_, d_ in PSP["peers"].items():
 VR["peer_end"] = r - 1
 r += 1
 put(V, f"A{r}", "本公司現行倍數 vs 同業（G2 第 6 條，第 47 條）", BOLD); r += 1
-for k, lab in (("own_ps", "本公司現行 P/S（股權市值 ÷ 近四季營收）"), ("own_ratio", "本公司現行倍數 ÷ 同業中位數"), ("own_rerate", "隱含重估（Comparable 目標價 ÷ 現價 − 1）"),
+for k, lab in (("own_ps", "本公司現行 P/S（現價 x 基本流通股數 ÷ 近四季營收；與同業 P/S、歷史相對倍數同口徑）"), ("own_ratio", "本公司現行倍數 ÷ 同業中位數"), ("own_rerate", "隱含重估（Comparable 目標價 ÷ 現價 − 1）"),
                ("own_pe", "本公司現行本益比（現價 ÷ 情境 B FY2027E EPS）"),
                ("rm_geo", "歷史相對倍數基準 相對倍數（PS 與 PSG 兩讀數幾何平均；Derived，歷史相對倍數資料庫）"), ("rm_ps", "　PS 讀數（歷史相對中位）"), ("rm_psg", "　PSG 讀數（歷史相對中位 x 成長比）"),
                ("rm_g", f"　成長比（本公司 ÷ 同業中位的 TTM 營收年增；取 {RMG['growth_ratio']['quarter']} 季，同業 {RMG['growth_ratio']['n_peers']} 家：{'、'.join(RMG['growth_ratio']['peers_used'])}）"), ("rm_cg", f"　本公司 TTM 營收年增（{RMG['growth_ratio']['quarter']}；人民幣報表幣別口徑）"), ("rm_pg", "　同業中位 TTM 營收年增"), ("rm_div", "　兩讀數差異（相對）")):
@@ -812,7 +822,7 @@ for k, lab in (("own_ps", "本公司現行 P/S（股權市值 ÷ 近四季營收
 r += 1
 put(V, f"A{r}", "DCF 與 Comparable 落差分解（情境 B，每 ADS，美元；G2 第 8 條）", BOLD); r += 1
 for k, lab in (("gp_gap", "落差＝Comparable − DCF（目標時點；加權用 DCF）"), ("gp_sbc", "其中股票薪酬（加回版 DCF − 標準 DCF；評價日每股；P/S 主腿為股權口徑、不扣股票薪酬）"),
-               ("gp_lev", "其中槓桿（P/S 主腿扣非控制性權益 − DCF 含非營運淨資產；P/S 主腿不加淨現金；每股）"),
+               ("gp_lev", "其中槓桿（DCF 含非營運淨資產、P/S 主腿不加淨現金；每股，取負號）"),
                ("gp_rerate", "其中相對倍數重估（相對倍數由現行本公司÷同業中位回到 rel_mult 的主腿每股差）"),
                ("gp_mult", "其中倍數與口徑（現行 P/S 乘目標時點 TTM 營收 − 加回版 DCF 企業價值，每股）"),
                ("gp_time", "其中時點（DCF 由評價日推到目標時點並扣股利的差；P/S 主腿直接在目標時點）"), ("gp_chk", "檢查：分項合計 − 落差"),
@@ -831,6 +841,8 @@ VR["mc28"] = r; put(V, f"A{r}", "國內主站經營利潤率 FY2028E（含 AI）
 VR["clc32"] = r; put(V, f"A{r}", "國內主站經營利潤 FY2032E：A／B／C（百萬人民幣）"); r += 1
 VR["temu32"] = r; put(V, f"A{r}", "Temu 經營利潤 FY2032E：A／B／C（百萬人民幣）"); r += 1
 
+for k_, lab_ in (("evs_med", "對照（不進加權）：同業中位 EV/S（P/S − 淨現金 ÷ 近四季營收）"), ("ev_cmp", "對照（不進加權）：企業價值口徑的同業比較目標價（情境加權；美元／ADS）"), ("ev_tp", "對照（不進加權）：同業比較改用企業價值口徑時的加權目標價（美元／ADS）"), ("ev_up", "對照（不進加權）：上列相對現價的上檔空間")):
+    VR[k_] = r; put(V, f"A{r}", lab_); r += 1
 put(V, f"B{VR['rf']}", f"={I('rf')}", None, None, "0.00%")
 put(V, f"B{VR['rf_flag']}", f'=IF(ABS(NETWORKDAYS(MIN({I("rf_date")},{I("px_date")}),MAX({I("rf_date")},{I("px_date")}))-1)>2,"逾期（取值日 {RF["date"]}；共用利率檔 CN 未隨收盤更新）","未逾期")')
 put(V, f"B{VR['beta']}", f"={I('beta')}", None, None, "0.00")
@@ -855,6 +867,7 @@ put(V, f"B{VR['rel']}", f"={I('rel_adj')}", None, None, "0.00")
 put(V, f"B{VR['ps_med']}", f"={I('ps_med_in')}", None, None, "0.00")
 put(V, f"C{VR['ps_med']}", f"=MEDIAN(B{VR['peers'][list(PSP['peers'])[0]]}:B{VR['peer_end']})", None, None, "0.00")
 put(V, f"D{VR['ps_med']}", f'=IF(ABS(C{VR["ps_med"]}-B{VR["ps_med"]})<0.005,"核對：與同業表中位一致","核對：不一致（高案覆寫或表內更動）")')
+EVMED = "MEDIAN(" + ",".join(f"$B${VR['peers'][t_]}-{I(k_)}" for t_, k_ in (("BABA", "ncr_baba"), ("JD", "ncr_na"), ("MEITUAN", "ncr_mt"), ("KUAISHOU", "ncr_ks"), ("SE", "ncr_na"), ("MELI", "ncr_na"))) + ")"
 put(V, f"B{VR['ps_x']}", f"=B{VR['ps_med']}*B{VR['rel']}", None, None, "0.000")
 put(V, f"B{VR['ttm_el']}", f"=({I('tp_date')}-DATE(2026,12,31))/365", None, None, "0.000")
 for s in "ABC":
@@ -879,8 +892,8 @@ for s in "ABC":
     put(V, f"{c}{VR['dcf12']}", f"={c}{VR['shvf']}*(1+$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
     put(V, f"{c}{VR['tvchk']}", f'=IF(OR(DCF!{CL[9]}{D_["oi"]}<0,$B${VR["ev"]}<$C${VR["ev"]},$C${VR["ev"]}<$D${VR["ev"]}),"終值假設不自洽：該情境 DCF 不作估值依據","自洽")')
     put(V, f"{c}{VR['ttm_t']}", f"=$B${VR['ttm_el']}*PL!{CL[4]}{R['rev']}+(1-$B${VR['ttm_el']})*PL!{CL[3]}{R['rev']}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['ps_eq']}", f"=$B${VR['ps_x']}*{c}{VR['ttm_t']}-{I('nci_v')}", None, None, "#,##0")
-    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
+    put(V, f"{c}{VR['ps_eq']}", f"=IF({I('cmp_ev')}=1,{EVMED}*$B${VR['rel']}*{c}{VR['ttm_t']}+{c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['lease']},$B${VR['ps_x']}*{c}{VR['ttm_t']})", None, None, "#,##0")
+    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}/{I('sh_ps')}*{I('fxh')}", None, None, "0.00")
     put(V, f"B{VR['t_' + s]}", f"={I('w_dcf')}*{c}{VR['dcf12']}+(1-{I('w_dcf')})*{c}{VR['ps_ps']}", None, None, "0.00")
     put(V, f"B{VR['gate_' + s]}", f"=CF!{c}{CFR['gate']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['ai_B']}", f"=PL!{CL[9]}{R['ai_oi']}", None, None, "#,##0.0")
@@ -889,9 +902,9 @@ for s in "ABC":
     put(V, f"{c}{VR['mc28']}", f"=PL!{CL[5]}{R['clc_m']}", None, None, "0.0%")
     put(V, f"{c}{VR['clc32']}", f"=PL!{CL[9]}{R['clc_oi']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['temu32']}", f"=PL!{CL[9]}{R['ni_oi']}", None, None, "#,##0.0")
-put(V, f"B{VR['own_ps']}", f"=B{VR['emkt']}/Q!M{QROW['rev']}", None, None, "0.00")
+put(V, f"B{VR['own_ps']}", f"={I('px')}/{I('fxh')}*{I('sh_ps')}/Q!M{QROW['rev']}", None, None, "0.00")
 put(V, f"B{VR['own_ratio']}", f"=B{VR['own_ps']}/B{VR['ps_med']}", None, None, "0.00")
-put(V, f"E{VR['own_ps']}", f"股數口徑：本列用完全稀釋 ADS（In 頁 sh_val）；同業檔 own_ps {PSP['own_ps']:.3f} 用 20-F 封面已發行股數")
+put(V, f"E{VR['own_ps']}", f"基本流通股數口徑；同業檔 own_ps {PSP['own_ps']:.3f}")
 put(V, f"B{VR['own_rerate']}", f"=B{VR['tpcomp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['own_pe']}", f"=IF(PL!{CL[4]}{PR['B']['eps']}<=0,\"不適用（EPS 非正）\",B{VR['px']}/(PL!{CL[4]}{PR['B']['eps']}*{I('fxh')}))", None, None, "0.0")
 for k_, v_, f_ in (("rm_geo", RMG["geo_base"], "0.000"), ("rm_ps", RMG["ps_reading"], "0.000"), ("rm_psg", RMG["psg_reading"], "0.000"), ("rm_g", RMG["growth_ratio"]["value"], "0.000"),
@@ -901,6 +914,10 @@ put(V, f"B{VR['wsum']}", f"={I('tpw_A')}+{I('tpw_B')}+{I('tpw_C')}", None, None,
 put(V, f"B{VR['per']}", f"=IF(PL!{CL[4]}{PR['B']['eps']}<=0,\"不適用（EPS 非正）\",B{VR['tp']}/(PL!{CL[4]}{PR['B']['eps']}*{I('fxh')}))", None, None, "0.0")
 put(V, f"B{VR['tpdcf']}", f"={I('tpw_A')}*B{VR['dcf12']}+{I('tpw_B')}*C{VR['dcf12']}+{I('tpw_C')}*D{VR['dcf12']}", None, None, "0.00")
 put(V, f"B{VR['tpcomp']}", f"={I('tpw_A')}*B{VR['ps_ps']}+{I('tpw_B')}*C{VR['ps_ps']}+{I('tpw_C')}*D{VR['ps_ps']}", None, None, "0.00")
+put(V, f"B{VR['evs_med']}", "=" + EVMED, None, None, "0.00")
+put(V, f"B{VR['ev_cmp']}", "=(" + "+".join(f"{I('tpw_' + s_)}*({EVMED}*$B${VR['rel']}*{c_}{VR['ttm_t']}+{c_}{VR['ncash']}+{c_}{VR['fvnc']}+{c_}{VR['debt']}+{c_}{VR['lease']})" for s_, c_ in zip("ABC", "BCD")) + f")/{I('sh_ps')}*{I('fxh')}", None, None, "0.00")
+put(V, f"B{VR['ev_tp']}", f"={I('w_dcf')}*B{VR['tpdcf']}+(1-{I('w_dcf')})*B{VR['ev_cmp']}", None, None, "0.00")
+put(V, f"B{VR['ev_up']}", f"=B{VR['ev_tp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['tp']}", f"={I('w_dcf')}*B{VR['tpdcf']}+(1-{I('w_dcf')})*B{VR['tpcomp']}", None, None, "0.00")
 put(V, f"B{VR['px']}", f"={I('px')}", None, None, "0.00")
 put(V, f"B{VR['cons']}", f"={I('cons_tp')}", None, None, "0.00")
@@ -911,7 +928,7 @@ put(V, f"B{VR['val_rating']}", f'=IF(B{VR["up"]}>0.5,"強力買進",IF(B{VR["up"
 put(V, f"B{VR['gate_val']}", f"=B{VR['gate_B']}", None, None, "#,##0.0")
 put(V, f"B{VR['gate_chk']}", f'=IF(B{VR["gate_val"]}<0,"不通過","通過")')
 put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_val"]}<0,OR(B{VR["val_rating"]}="買進",B{VR["val_rating"]}="強力買進")),"收支不足",B{VR["val_rating"]})')
-notes = {"tpdcf": "三情境 DCF 推到目標時點（扣期間股利），依權重 25／50／25 加權；人民幣估值以 1 人民幣折合美元換算", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 − 非控制性權益 ÷ 稀釋 ADS；情境加權（G6 主腿）",
+notes = {"tpdcf": "三情境 DCF 推到目標時點（扣期間股利），依權重 25／50／25 加權；人民幣估值以 1 人民幣折合美元換算", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 基本流通股數（同業市值也用基本股數）；情境加權（G6 主腿）",
          "tp": "DCF 與 Comparable 依 In 頁權重加權", "px": f"{PXD} 收盤（Yahoo Finance 日線，單一來源）", "cons": "StockAnalysis 36 位分析師，資料日 2026-09-10（3Q26 財報前）；只作對照",
          "up": "", "upc": "", "tier": "五級固定規則", "val_rating": "僅依上檔空間級距", "gate_val": "同 CF 頁收支關卡 B（FY2026–FY2030 FCFF − 稅後利息 − 股利）", "gate_chk": "合計小於 0＝不通過；先看收支再看估值（原則第 63 條）", "rec": "收支關卡不通過且估值評等為買進或強力買進時為收支不足（原則第 63 條）；其餘＝估值評等"}
 labs = {"tpdcf": "DCF 目標價（情境加權）", "tpcomp": "Comparable 目標價（P/S 主腿，情境加權）", "tp": "目標價（DCF 與 Comparable 加權）", "px": f"現價（{PXD} 收盤）", "cons": "市場共識目標價（財報前，對照）",
@@ -963,7 +980,7 @@ put(RV, f"B{RVR['mc1']}", f"=(B{RVR['evr']}-B{RVR['cev0']})/(B{RVR['cev1']}-B{RV
 put(RV, f"B{RVR['mc0']}", "=AVERAGE(" + ",".join(f"PL!{c}{RBd['mclc']}" for c in yrs_c) + ")", None, None, "0.0%")
 put(RV, f"B{RVR['mcpre']}", f"=Hist!E{HMRG}", None, None, "0.0%")
 put(RV, f"B{RVR['sps']}", f"=B{RVR['px']}/Val!C{VR['ps_ps']}", None, None, "0.00")
-put(RV, f"B{RVR['smul']}", f"=B{RVR['eqt']}/Val!C{VR['ttm_t']}", None, None, "0.00")
+put(RV, f"B{RVR['smul']}", f"={I('px')}/{I('fxh')}*{I('sh_ps')}/Val!C{VR['ttm_t']}", None, None, "0.00")
 put(RV, f"B{RVR['smod']}", f"=Val!B{VR['ps_x']}", None, None, "0.00")
 put(RV, f"B{RVR['rv0']}", f"=PL!{CL[5]}{RBd['rev']}", None, None, "#,##0")
 put(RV, f"B{RVR['w0']}", f"=Val!B{VR['wacc']}", None, None, "0.00%")
@@ -1060,14 +1077,14 @@ _ttm = f"C{VR['ttm_t']}"
 _fx = I('fxh'); _sh = I('sh_val')
 put(V, f"B{VR['gp_gap']}", f"=C{VR['ps_ps']}-C{VR['dcf12']}", None, None, "0.00")
 put(V, f"B{VR['gp_sbc']}", f"=Recon!C{SB['shv']}-C{VR['shvf']}", None, None, "0.00")
-put(V, f"B{VR['gp_lev']}", f"=-({I('nci_v')})/{_sh}*{_fx}-C{VR['nonop_ps']}", None, None, "0.00")
-put(V, f"B{VR['gp_rerate']}", f"=B{VR['ps_med']}*(B{VR['rel']}-B{VR['own_ratio']})*{_ttm}/{_sh}*{_fx}", None, None, "0.00")
-put(V, f"B{VR['gp_mult']}", f"=B{VR['own_ratio']}*B{VR['ps_med']}*{_ttm}/{_sh}*{_fx}-(Recon!C{SB['shv']}-C{VR['nonop_ps']})", None, None, "0.00")
+put(V, f"B{VR['gp_lev']}", f"=-C{VR['nonop_ps']}", None, None, "0.00")
+put(V, f"B{VR['gp_rerate']}", f"=B{VR['ps_med']}*(B{VR['rel']}-B{VR['own_ratio']})*{_ttm}/{I('sh_ps')}*{_fx}", None, None, "0.00")
+put(V, f"B{VR['gp_mult']}", f"=B{VR['own_ratio']}*B{VR['ps_med']}*{_ttm}/{I('sh_ps')}*{_fx}-(Recon!C{SB['shv']}-C{VR['nonop_ps']})", None, None, "0.00")
 put(V, f"B{VR['gp_time']}", f"=C{VR['shvf']}-C{VR['dcf12']}", None, None, "0.00")
 put(V, f"B{VR['gp_chk']}", f"=B{VR['gp_sbc']}+B{VR['gp_lev']}+B{VR['gp_rerate']}+B{VR['gp_mult']}+B{VR['gp_time']}-B{VR['gp_gap']}", None, None, "0.000")
 put(V, f"B{VR['gp_dcfmult']}", f"=(C{VR['dcf12']}/{_fx})*{_sh}/{_ttm}", None, None, "0.00")
 for _k in ("gp_sbc", "gp_lev", "gp_rerate", "gp_mult", "gp_time"):
-    put(V, f"E{VR[_k]}", {"gp_sbc": "＝Recon 頁加回版每股價值（情境 B，評價日）− 標準 DCF 加權用每股價值（G12 第 3 條）", "gp_lev": "＝−非控制性權益 ÷ 稀釋 ADS x 1 人民幣折合美元（P/S 主腿自身扣減）− 情境 B 非營運資產每股（DCF 含、P/S 主腿不加）",
+    put(V, f"E{VR[_k]}", {"gp_sbc": "＝Recon 頁加回版每股價值（情境 B，評價日）− 標準 DCF 加權用每股價值（G12 第 3 條）", "gp_lev": "＝−情境 B 非營運資產每股（DCF 含、P/S 主腿不加）",
                           "gp_rerate": "＝同業中位 P/S x (rel_mult − 現行本公司÷同業中位) x 目標時點 TTM 營收 ÷ 股數；rel_mult＝In 頁相對倍數", "gp_mult": "＝現行 P/S（本公司÷同業中位 x 同業中位）x 目標時點 TTM 營收 ÷ 股數 − 加回版 DCF 企業價值每股（含下限）",
                           "gp_time": "＝加權用每股價值（評價日）− DCF 推到目標時點並扣股利"}[_k])
 put(RC, f"A{r}", "未找到：國內主站與 Temu 的營收與利潤拆分、Temu GMV 與抽成率、季度折舊與資本支出、RSU 明細、可用的自身 β、財報後共識目標價、FY2027 起的共識（需付費）、AI 代理下單占比與 AI 投放工具消耗、官方中國 10 年期國債收盤（見 research_pdd.md）。")
@@ -1092,7 +1109,7 @@ for row_ in IN_ROWS:
         ex = "（上界：只動成本一邊）" if k == "ptok_idx" and side == "高" else ""
         SENS_DEF.append((k, side, {k: v}, lab + ex, f"基準 → {v}"))
 SENS_DEF.append(("rel_adj,ps_only", "低", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
-SENS_DEF.append(("rel_adj,psg_only", "高", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
+SENS_DEF.append(("rel_adj,uncapped", "低", {"rel_adj": round(RMG["geo_base"], 4)}, "相對倍數不設範圍（兩讀數幾何平均原值，低於自身 20 季最低；前版口徑）", f"rel_adj＝{RMG['geo_base']:.3f}"))
 SENS_DEF.append(("rel_adj,one", "低", {"rel_adj": 1.0}, "相對倍數＝1.00（與同業中位同倍數）", "rel_adj＝1.00"))
 _own_rel = PSP["own_ps"] / PSP["peer_median_ps"]
 SENS_DEF.append(("rel_adj,own", "低", {"rel_adj": round(_own_rel, 4)}, "相對倍數＝本公司現行相對值（市場不重估）", f"rel_adj＝{_own_rel:.3f}"))
@@ -1197,7 +1214,7 @@ else:
 DIR_BANNER = ("方向未定（兩讀數評等落在不同級距）：" + PSO_TXT + "。判準於看結果前寫定：兩讀數評等不同級距即標方向未定並列兩讀數，不另換方法；主表仍依規格取基準。") if DIR_UNDET else ""
 put(RD, "A1", FX("拼多多（PDD）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), f"（本版未預設投資觀點；Tokenomics 快照 {TKV}）"))
-put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.1（{BUILDDATE.isoformat()}，首版）。命題與結構：電商平台（廣告＋交易抽成 × 代理購物）；軟體地圖「電商平台」次產業，AI 方向「分歧」。公司只有單一營運分部；本模型把營收拆成國內主站（線上行銷服務＋國內交易服務）與 Temu（跨境交易服務），拆分比例與 Temu 利潤率為 Assumed（見 segments.json）。首要承重＝國內主站在商家扶持與競爭下的利潤率路徑；第二承重＝Temu 在美國小額豁免取消、歐盟加徵後的成長與利潤率；AI 為次要：第三方 AI 代理比價下單繞過廣告位（侵蝕）vs AI 投放工具（增量）與自用 AI 降本。"
+put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + "v0.2（2026-12-24）：現金裡屬於商家的 48,664 百萬人民幣（應付商家款＋保證金 − 受限制現金）改為扣除，照標準規格第 3a 節；同業比較的股數改用基本流通股（同業市值也是用基本股數算的）、不再另扣非控制性權益；相對倍數限制在自身近 20 季的最低與最高之間（原 0.776 低於自身最低 0.936，改用 0.936）；同業比較另列企業價值口徑的對照（不進加權）。前一版：v0.1（2026-12-21，首版）。" f"命題與結構：電商平台（廣告＋交易抽成 × 代理購物）；軟體地圖「電商平台」次產業，AI 方向「分歧」。公司只有單一營運分部；本模型把營收拆成國內主站（線上行銷服務＋國內交易服務）與 Temu（跨境交易服務），拆分比例與 Temu 利潤率為 Assumed（見 segments.json）。首要承重＝國內主站在商家扶持與競爭下的利潤率路徑；第二承重＝Temu 在美國小額豁免取消、歐盟加徵後的成長與利潤率；AI 為次要：第三方 AI 代理比價下單繞過廣告位（侵蝕）vs AI 投放工具（增量）與自用 AI 降本。"
     f"DCF（標準 FCFF，v1.1.4）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%。市場輸入建置時讀全批資料檔：現價與匯率 {PXD} 收盤（Yahoo Finance）、中國 10 年期國債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業 P/S {PXD} 現價口徑（{len(PSP['peers'])} 家）。貨幣：模型以人民幣計算，目標價以美元／ADS 表示。不適用：算力與 Wattonomics、三層協調（非 Siliconomics 覆蓋）。")
 put(RD, "A3", FX("命題：(1) 投資主軸——拼多多是電商平台次產業的代表，AI 方向「分歧」：代理式購物可能繞過平台的推薦與廣告位，也可能讓推薦與廣告更有效；另有兩個非 AI 承重項：國內商家扶持與競爭（百億扶持、抖音與淘寶「no platform is pulling back」）與 Temu 的關稅與小額豁免取消。核心問題：國內主站廣告變現與 Temu 獲利能否維持。"
                  "(2) 市場定價：現價市值約 ", T0(f"Val!B{VR['emkt']}/1000", "#,##0"), " 十億人民幣，其中類現金與其他非流動資產約 ", T0(f"(Val!C{VR['ncash']}+Val!C{VR['fvnc']})/1000", "#,##0"), " 十億，營運價值只剩約 ", T0(f"RevDCF!B{RVR['evr']}/1000", "#,##0"),
@@ -1218,7 +1235,7 @@ put(RD, "A8", FX("觀察三：Temu 的可觀察量——交易服務 3Q26 年增
 put(RD, "A9", FX("觀察四：Comparable − DCF 落差 ", T0(Vv("gp_gap"), "0.00"), " 美元（情境 B、每 ADS）＝股票薪酬 ", T0(Vv("gp_sbc"), "0.00"), "＋槓桿（淨現金）", T0(Vv("gp_lev"), "0.00"), "＋相對倍數重估 ", T0(Vv("gp_rerate"), "0.00"), "＋倍數與口徑 ", T0(Vv("gp_mult"), "0.00"), "＋時點 ", T0(Vv("gp_time"), "0.00"), "（G12 第 3 條，合計核對 ", T0(Vv("gp_chk"), "0.000"), "）。P/S 主腿不含淨現金，且不反映拼多多利潤率遠高於同業。"))
 put(RD, "A10", FX("觀察五：FY2026E 營收 ", T0(f"Recon!C{RCR['rev26']}", "#,##0"), " 百萬人民幣（共識 466,000，財報前，Interested-party；差 ", T0(f"Recon!E{RCR['rev26']}", "+0.0%;-0.0%"), "），9M26 實績占 ", T0(f"Recon!C{RCR['h1v'] + 1}", "0.0%"), "；FY2027E 淨利 ", T0(f"Recon!C{RCR['clc27']}", "#,##0"),
                   "（華泰證券 127,720，差 ", T0(f"Recon!E{RCR['clc27']}", "+0.0%;-0.0%"), "）。"))
-put(RD, "A11", FX(("方向未定。" if DIR_UNDET else ""), "橫幅：", e(Vv("rec")), "；加權目標價 ", T0(Vv("tp"), "0.00"), " 美元（上檔空間 ", T0(Vv("up"), "+0.0%;-0.0%"), "，現價 ", T0(I("px"), "0.00"), "）。承重在國內主站利潤率路徑 [Assumed]、類現金計入比例 [Assumed] 與 P/S 相對倍數；Temu 與 AI 代理分流為次要。"))
+put(RD, "A11", FX(("方向未定。" if DIR_UNDET else ""), "橫幅：", e(Vv("rec")), "；加權目標價 ", T0(Vv("tp"), "0.00"), " 美元（上檔空間 ", T0(Vv("up"), "+0.0%;-0.0%"), "，現價 ", T0(I("px"), "0.00"), "）", e(f'IF(ABS(Val!B{VR["up"]}-0.5)<=0.05,"，距強力買進與買進的界線（+50%）只有 "&TEXT(ABS(Val!B{VR["up"]}-0.5)*100,"0.0")&" 個百分點，評等不穩","")'), "。承重在國內主站利潤率路徑 [Assumed]、類現金計入比例 [Assumed] 與 P/S 相對倍數；Temu 與 AI 代理分流為次要。"))
 put(RD, "A12", FX("落差歸因（情境 B，每 ADS，美元；G12 第 3 條）：Comparable − DCF＝", T0(Vv("gp_gap"), "0.00"), "＝股票薪酬項 ", T0(Vv("gp_sbc"), "0.00"), "＋槓桿項 ", T0(Vv("gp_lev"), "0.00"),
                   "（DCF 含非營運淨資產每 ADS ", T0(Vv("nonop_ps", "C"), "0.00"), "，P/S 主腿不加淨現金）＋相對倍數重估 ", T0(Vv("gp_rerate"), "0.00"), "（由現行本公司÷同業中位 ", T0(Vv("own_ratio"), "0.00"), " 回到 rel_mult ", T0(Vv("rel"), "0.00"),
                   "）＋倍數與口徑 ", T0(Vv("gp_mult"), "0.00"), "＋時點 ", T0(Vv("gp_time"), "0.00"), "；DCF 隱含 P/S ", T0(Vv("gp_dcfmult"), "0.00"), " 倍，Comparable 主腿 P/S ", T0(Vv("ps_x"), "0.00"), " 倍（同業中位 ", T0(Vv("ps_med"), "0.00"), " x 相對倍數 ", T0(Vv("rel"), "0.00"),
@@ -1227,9 +1244,9 @@ put(RD, "A13", "情境分化依據：A／B／C 在兩組驅動分化。首要：
     "依據：推估國內主站利潤率 FY2025 約 35%、9M26 約 37%（合併數 Verified，拆分 Assumed）；管理層稱仍在投資期、國內競爭無人退讓（Interested-party）；交易服務 3Q26 年減 11.7%（Verified）；Temu 利潤公司未揭露。分化幅度為判斷，不是觀測值。營收成長三情境相同（只差 AI 侵蝕與增量）。權重 25／50／25（Assumed）。")
 put(RD, "A14", "與標準規格的偏離：(1) 公司只有單一營運分部；國內主站與 Temu 拆分為推估（交易服務的 Temu 占比 65%、Temu 實績利潤率 0%，Assumed），合併數不受影響、只影響預測期的起點；(2) 分部利潤率不含股票薪酬，股票薪酬列未分配項目；(3) 營業外（利息及投資收益約 24.6 十億／近四季）只進損益表，類現金在股權橋；"
     "(4) 稅率 18% 為 Assumed（FY2025 有效 18.0%；高新技術企業 15% 優惠至 2026 年）；(5) 季度折舊與資本支出未揭露：9M26 資本支出以物業設備帳面變動加折舊推估（Derived），FY2026E 折舊為 Assumed；"
-    "(6) 應付商家款與商家保證金視為營運負債（基準），Sens 另列扣除淨浮存 48,664 百萬的案例；(7) 同業只有 6 家，不足 8 家不做迴歸；(8) 股價與匯率皆為單一來源；(9) β 取中國網路平台同業（快手、騰訊）Blume β 中位（Analogy）：PDD 自身資料商 β −0.11 不可用；(10) 永續成長 2.0%（人民幣名目）；(11) 類現金計入比例另設輸入（基準 100%），反映公司不分配現金的可能折價。")
+    "(6) 應付商家款與商家保證金扣掉受限制現金後的淨浮存 48,664 百萬自類現金扣除（v0.2 起；規格第 3a 節），Sens 另列不扣的案例；(7) 同業只有 6 家，不足 8 家不做迴歸；(8) 股價與匯率皆為單一來源；(9) β 取中國網路平台同業（快手、騰訊）Blume β 中位（Analogy）：PDD 自身資料商 β −0.11 不可用；(10) 永續成長 2.0%（人民幣名目）；(11) 類現金計入比例另設輸入（基準 100%），反映公司不分配現金的可能折價。")
 put(RD, "A15", "不適用：算力與 Wattonomics、Tokenomics 自用 AI 讀法 2（PDD 未揭露自研模型；推論成本在命題模組，只讀 Tokenomics 全成本，標類比）；三層協調（Coord 頁、C0、兩個讀數）：非 Siliconomics 覆蓋；G13（股票薪酬占營收 1.4%，低於 15%）不適用。")
-put(RD, "A16", "已知限制：國內主站與 Temu 拆分、Temu GMV 與抽成率公司不揭露（賣方只給 Temu GMV 估計）；季度折舊與資本支出未揭露；RSU 明細未取得；可用的自身 β 未取得；FY2027 起的共識需付費；中國 10 年期國債為共用利率檔 2026-12-02 讀數（逾期）。")
+put(RD, "A16", "已知限制：國內主站與 Temu 拆分、Temu GMV 與抽成率公司不揭露（賣方只給 Temu GMV 估計）；季度折舊與資本支出未揭露；RSU 明細未取得；可用的自身 β 未取得；FY2027 起的共識需付費；中國 10 年期國債不是中債官方收盤。")
 put(RD, "A17", FX("逾期標示（G2 第 10 條，與現價基準日 ", T0(I("px_date"), "yyyy-mm-dd"), " 相差超過 2 個交易日者）：無風險利率 ", e(Vv("rf_flag")), "；同業 P/S 資料日早於現價日者 ",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家（Val 同業表逐家標示）。"))
 put(RD, "A18", "驅動 → 推導對照表（每頁輸入、推導量、因果方向）", BOLD)
@@ -1246,14 +1263,14 @@ MAP = [("In→PL", "國內主站利潤率路徑（FY2027、FY2029 起）、Q4 26
 for i_, rowv in enumerate(MAP):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{20+i_}", v)
-put(RD, "A29", f"市場資料日期：現價 {PXD} 收盤（Yahoo Finance（GitHub Actions）日線，單一來源；與 markets/invest_map/data/closes_extra_20261221_b1.csv 同值）；美元兌人民幣 {FN.PXUSDCNY['rate']:.4f}（{FN.PXUSDCNY['date']} 收盤）；中國 10 年期國債 {RF['value']:.2%}（{RF['date']}，Trading Economics 1.52% 與新華財經活躍券 1.502% 兩來源互核，非中債官方收盤；本模型 In 頁自有讀數，取代共用利率檔 2026-12-02 的 1.56%）；同業 P/S（阿里、京東、美團、快手、Sea、MercadoLibre）{PXD} 現價口徑，資料日逾期 {PSP['n_stale']} 家；共識目標價為 2026-09-10 資料（已過時）；最新財報 3Q26（2026-11-19）。")
+put(RD, "A29", f"市場資料日期：現價 {PXD} 收盤（Yahoo Finance（GitHub Actions）日線，單一來源）；美元兌人民幣 {FN.PXUSDCNY['rate']:.4f}（{FN.PXUSDCNY['date']} 收盤）；中國 10 年期國債 {RF['value']:.2%}（{RF['date']}，Trading Economics 1.52% 與新華財經活躍券 1.502% 兩來源互核，非中債官方收盤；本模型 In 頁自有讀數，取代共用利率檔 2026-12-02 的 1.56%）；同業 P/S（阿里、京東、美團、快手、Sea、MercadoLibre）{PXD} 現價口徑，資料日逾期 {PSP['n_stale']} 家；共識目標價為 2026-09-10 資料（已過時）；最新財報 3Q26（2026-11-19）。")
 put(RD, "A30", FX("合理性關卡診斷（G3 第 3 條）：DCF 目標價 ", T0(Vv("tpdcf"), "0.00"), " 美元為現價的 ", T0(f"{Vv('tpdcf')}/{Vv('px')}", "0.00"), " 倍（界線 0.25 至 4 倍：",
                   e(f'IF(OR({Vv("tpdcf")}/{Vv("px")}<0.25,{Vv("tpdcf")}/{Vv("px")}>4),"觸發","未觸發")'), "）；DCF 企業價值為負：", e(f'IF(MIN({Vv("ev","B")},{Vv("ev","C")},{Vv("ev","D")})<0,"是","否")'),
                   "；評等 ", e(Vv("val_rating")), "（強力評等：", e(f'IF(OR({Vv("val_rating")}="強力買進",{Vv("val_rating")}="強力放空"),"是","否")'),
                   "）；FY2027 營收對華泰證券 ", T0(f"Recon!E{RCR['rev27']}", "+0.0%;-0.0%"), "（10% 界線：", e(f'IF(ABS(Recon!E{RCR["rev27"]})>0.1,"觸發","未觸發")'), "）；終值自洽：", e(f'IF(COUNTIF(Val!B{VR["tvchk"]}:D{VR["tvchk"]},"自洽")=3,"三情境皆自洽",IF({Vv("tvchk","B")}="自洽","","情境 A 不自洽 ")&IF({Vv("tvchk","C")}="自洽","","情境 B 不自洽 ")&IF({Vv("tvchk","D")}="自洽","","情境 C 不自洽"))'),
                   "。折現率：WACC ", T0(Vv("wacc"), "0.00%"), "＝人民幣無風險利率 ", T0(Vv("rf"), "0.00%"), "、β ", T0(Vv("beta"), "0.00"), "（中國網路平台同業快手、騰訊 Blume β 中位；與美團同口徑）、ERP ", T0(Vv("erp"), "0.0%"), "、永續成長 ", T0(Vv("g"), "0.0%"),
                   "；公司無有息負債，WACC 約等於 ke；永續價值占 EV（情境 B）", T0(Vv("tvsh", "C"), "0%"), "；美國 10 年期無風險利率與 ERP 8% 見 Sens 組合案。"
-                  "Comparable 主腿 P/S ", T0(Vv("ps_x"), "0.00"), " 倍（同業中位 ", T0(Vv("ps_med"), "0.00"), " x 相對倍數 ", T0(Vv("rel"), "0.00"), "）低於本公司現行 ", T0(Vv("own_ps"), "0.00"), " 倍：PSG 讀數因拼多多營收成長低於同業而偏低（兩讀數差見 A41），且 P/S 不反映利潤率差。恆等式（分部合計、AI 恆等式、分部利潤＋未分配＝經營利潤、落差分解）皆為零，評等差異來自經濟判斷而非公式錯誤。"))
+                  "Comparable 主腿 P/S ", T0(Vv("ps_x"), "0.00"), " 倍（同業中位 ", T0(Vv("ps_med"), "0.00"), " x 相對倍數 ", T0(Vv("rel"), "0.00"), "）低於本公司現行 ", T0(Vv("own_ps"), "0.00"), " 倍：相對倍數基準 0.776 被成長比拉低（兩讀數差見 A41），已改用自身近 20 季最低值；P/S 也不反映利潤率差與淨現金。", "主腿股權價值 ", T0(f"Val!C{VR['ps_eq']}/1000", "#,##0"), " 十億人民幣，低於公司自己的非營運淨資產 ", T0(f"(Val!C{VR['ncash']}+Val!C{VR['fvnc']}+Val!C{VR['debt']}+Val!C{VR['lease']})/1000", "#,##0"), " 十億，等於假設本業價值為負；這是 P/S 口徑對現金多、利潤率高的公司失真，不是本業的估值，因此並列企業價值口徑（同業中位 EV/S 乘營收，再加淨現金；Val 頁尾）：同業比較 ", T0(Vv("ev_cmp"), "0.00"), " 美元、加權 ", T0(Vv("ev_tp"), "0.00"), " 美元（", T0(Vv("ev_up"), "+0.0%;-0.0%"), "），只作對照，規則不改。恆等式（分部合計、AI 恆等式、分部利潤＋未分配＝經營利潤、落差分解）皆為零，評等差異來自經濟判斷而非公式錯誤。"))
 put(RD, "A31", "重判觸發點：(1) 4Q26 業績（約 2027-03）：交易服務年減是否擴大、線上行銷服務年增是否低於 5%、合併非 GAAP 經營利潤率是否低於 20%；(2) 公司揭露 Temu 營收或利潤、或賣方給出可核對的拆分；(3) 美國、歐盟對小額包裹與平台的新措施；(4) 公司宣布回購或股利（類現金計入比例的依據改變）；(5) 第三方 AI 代理開放拼多多下單的實際占比被揭露；(6) 股價與匯率第二來源核對後與本版差超過 2%。")
 put(RD, "A32", "風險登錄", BOLD)
 for j, h in enumerate(["風險", "是否建模", "理由", "觀察指標"]):
@@ -1274,10 +1291,10 @@ put(RD, "A41", FX("歷史相對倍數（G4，PS 與 PSG，方法 v2）：相對�
                   f"（取 {_GR['quarter']} 季同業 {_GR['n_peers']} 家：{'、'.join(_GR['peers_used'])}）：拼多多營收成長因交易服務轉負而放慢，PSG 讀數因此遠低於 PS 讀數（拼多多歷史上 P/S 約為同業中位的 1.45 倍）。", PSO_TXT, "。"))
 put(RD, "A42", FX("DCF（股票薪酬加回）對照：每 ADS 價值 ", T0(f"Recon!C{SB['shv']}", "0.00"), " 美元（情境 B），目標價 ", T0(f"Recon!B{RCR['sbc_tp']}", "0.00"), " 美元（情境加權），標準 DCF ", T0(Vv("tpdcf"), "0.00"),
                   " 美元；股票薪酬近四季占營收 ", T0(I("sbc_pct"), "0.00%"), "（Derived），主模型已計為費用，加回讀數只作對照，不進加權目標價。"))
-put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，扣非控制性權益（無），除以稀釋 ADS，再以 1 人民幣折合美元換算。敏感度：只用 PS、只用 PSG、低案、高案、相對倍數＝1.00、相對倍數＝本公司現行相對值，另加「同業只用中國直接競爭者」對照案。")
+put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以基本流通股數（同業與歷史倍數的市值都用基本股數；不扣非控制性權益），再以 1 人民幣折合美元換算。敏感度：只用 PS、只用 PSG、低案、高案、相對倍數＝1.00、相對倍數＝本公司現行相對值，另加「同業只用中國直接競爭者」對照案。")
 put(RD, "A45", FX("G7 同業 P/S：中位數取 " + PXD + " 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者於 Val 同業表標逾期（",
-                  e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。同業 6 家 P/S 由 0.18（京東）到 1.92（MercadoLibre）；6 家取第 3、4 位（美團 0.88、阿里 1.31）的平均＝1.09。同業名單在看估值結果前定好：阿里、京東（國內直接競爭）、美團、快手（國內電商與直播電商）、Sea、MercadoLibre（跨境與新興市場電商，Temu 的競爭者）；Amazon 不列（估值由雲端主導），Shein、抖音未上市。"))
-put(RD, "A46", "無風險利率（G11 第 5 條）：拼多多現金流以人民幣為主（Temu 收入為外幣，未揭露比例），照樣板美團用中國 10 年期；取值為本模型 data/inputs/in.csv 的 rf 列＝" + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}：Trading Economics 1.52%，新華財經活躍券 1.502% 互核，非中債官方收盤；共用利率檔 market_params_" + FN.PX.DATE + ".json 的 CN 仍為 2026-12-02 的 1.56%，不改共用檔）；理由：折現率幣別與報表現金流一致，美元掛牌只影響換算。美國 10 年期 {RFUS['value']:.2%} 列 Sens 對照。")
+                  e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。同業 6 家 P/S 由 0.18（京東）到 1.92（MercadoLibre）；6 家取第 3、4 位的平均。同業名單在看估值結果前定好：阿里、京東（國內直接競爭）、美團、快手（國內電商與直播電商）、Sea、MercadoLibre（跨境與新興市場電商，Temu 的競爭者）；Amazon 不列（估值由雲端主導），Shein、抖音未上市。"))
+put(RD, "A46", "無風險利率（G11 第 5 條）：拼多多現金流以人民幣為主（Temu 收入為外幣，未揭露比例），照樣板美團用中國 10 年期；取值為本模型 data/inputs/in.csv 的 rf 列＝" + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}：Trading Economics 1.52%，新華財經活躍券 1.502% 互核，非中債官方收盤；共用利率檔 market_params_" + FN.PX.DATE + ".json 的 CN 仍為 2026-12-02 的 1.56%，不改共用檔）；理由：折現率幣別與報表現金流一致，美元掛牌只影響換算。" + f"美國 10 年期 {RFUS['value']:.2%} 列 Sens 對照。")
 put(RD, "A47", "給 AI供應鏈 的待登錄事項：拼多多公開的 AI 需求端證據很少——20-F 與 3Q26 電話會議未給 AI 資本支出、GPU 或呼叫量；研發費用 9M26 14,044 百萬（年增 22%）只能當上限參考。無待送事項。")
 put(RD, "A48", "未找到／未查（缺哪個數字）：國內主站與 Temu 拆分；Temu GMV、抽成率與各地區營收；季度折舊與資本支出；RSU 明細；可用的自身 β；財報後共識目標價與 FY2027 共識；AI 代理下單占比與 AI 投放工具消耗；中國 10 年期國債官方收盤。")
 put(RD, "A49", "量測到的事實（Verified，來源逐列見 Q 頁與 facts_pdd.csv）：季度與年度營收（線上行銷服務、交易服務）、損益、股票薪酬、營業現金流、資產負債表、加權股數、20-F 股數與資本支出；Derived：近四季比率、9M26 資本支出推估、稀釋係數、國內主站與 Temu 拆分（由 Assumed 比例推得）；Interested-party：共識、華泰與國投證券國際預估、管理層說法；"

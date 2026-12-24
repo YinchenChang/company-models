@@ -55,7 +55,7 @@ K = dict(
         ("每顆 GPU 基板金額（不漲 ～ 2027 年 1.4 倍、2028–29 年 1.5 倍）", "bv_27=lo;bv_28=lo;bv_29=lo", "bv_27=hi;bv_28=hi;bv_29=hi", "基板每顆金額"),
         ("一般伺服器與交換器成長（低 ～ 高）", "g_gen27=lo;g_gen28=lo;g_gen29=lo", "g_gen27=hi;g_gen28=hi;g_gen29=hi", "一般伺服器成長"),
         ("本體 AI 系統毛利率差距（低兩個百分點 ～ 不低於非伺服器）", "d_ai=lo", "d_ai=hi", "AI 毛利率差距"),
-        ("緯穎營業利益率（5.5% ～ 7.5%）", "wopm=lo", "wopm=hi", "緯穎營益率"),
+        ("緯穎營業利益率（6.0% ～ 7.5%）", "wopm=lo", "wopm=hi", "緯穎營益率"),
         ("本體淨利 ÷ 營業利益（0.45 ～ 0.65）", "snio=lo", "snio=hi", "本體淨利係數"),
         ("緯創持有緯穎比例（35% ～ 43%）", "stake=lo", "stake=hi", "緯穎持股"),
         ("本體營業費用彈性（營業費用年增 ÷ 營收年增：0.15 ～ 0.6）", "phi=lo", "phi=hi", "營業費用彈性"),
@@ -231,7 +231,7 @@ def pl_standard(wb, SIL):
     row("nci", "少數股權損益", "NT$B", h3("nci") + nci_f, M, nci_note)
     row("ni", "稅後淨利（歸屬母公司）", "NT$B", h3("ni_rep") + fc("ni") + xe("ni"), M, "歷史＝資料來源列示值（Hist 頁）")
     row("nm", "淨利率", "%", [f"={c}{L['ni']}/{c}{L['rev']}" for c in COLS], PCT)
-    sh_x = xe("sh") if K["ext_mode"] == "block" else [f"=H{L['ni']}/PL!H{X['eps']}", f"=I{L['ni']}/PL!I{X['eps']}"]
+    sh_x = xe("sh") if K["ext_mode"] == "block" else [f"=J{L['ni']}/PL!H{X['eps']}", f"=K{L['ni']}/PL!I{X['eps']}"]
     row("sh", "股數（十億股）", "十億股", h3("sh_b") + fc("sh") + sh_x, "0.000", "歷史＝流通股數；預測＝模型股數（不含稀釋）" + ("" if K["ext_mode"] == "block" else "；FY2030E–FY2031E＝淨利 ÷ EPS"))
     row("eps", "EPS（基本；新台幣）", "NT$", h3("eps_b") + fc("eps") + xe("eps"), "0.00", "歷史＝資料來源列示基本 EPS；預測＝淨利 ÷ 模型股數")
     P.cell(r, 1, "比率").font = BOLD; r_ratio = r; r += 1

@@ -40,7 +40,7 @@ B = PR["B"]
 ALL = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VT = dict(dcfr="DCF 情境價值推到", ev="EV（FY2027 營收 × 同業", nct="目標時點淨現金", cu="Comparable（未調整）", ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價",
+VT = dict(dcfr="DCF 情境價值推到", ev="EV（FY2028 營收 × 同業", nct="目標時點淨現金", cu="Comparable（未調整）", ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價",
           tp="加權目標價（韓元）", dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權", px="現價（In 頁 px，韓元）", up="上檔空間",
           rt="估值評等（只看上檔空間）", gate="收支關卡：", gj="入不敷出判定", rec="投資建議", cov="收支缺口 ÷", dist="距最近級距邊界", bnd="翻轉目標價",
           a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻", a3="上檔三段歸因：相對倍數調整貢獻", pd2="期間：持有",

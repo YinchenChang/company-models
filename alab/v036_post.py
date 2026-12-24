@@ -114,7 +114,7 @@ def hist_sheet(wb):
         if tag == "Interested-party": H.cell(r, 8, INCENT[tag])
         r += 1
     r += 1
-    for k, labl, f in (("asof", "資料基準日（現價日）", "=DATE(2026,11,13)"), ("valdate", "DCF 評價日", "=DATE(2026,12,31)"), ("bsdate", "資產負債表日", "=DATE(2026,9,30)")):
+    for k, labl, f in (("asof", "資料基準日（現價日）", "=DATE(2026,11,20)"), ("valdate", "DCF 評價日", "=DATE(2026,12,31)"), ("bsdate", "資產負債表日", "=DATE(2026,9,30)")):
         H.cell(r, 1, f"h_{k}"); H.cell(r, 2, labl); H.cell(r, 3, f).number_format = "yyyy-mm-dd"; dn(wb, f"h_{k}", f"Hist!$C${r}"); H.cell(r, 6, "—"); r += 1
     H.column_dimensions["A"].width = 14; H.column_dimensions["B"].width = 46
     for c in "CDE": H.column_dimensions[c].width = 13
@@ -244,7 +244,7 @@ def build_id(here, stage):
     for fn in sorted(["build_alab.py", "v036_post.py", "v038_post.py", "px1105_post.py", "px1113_post.py", "px1120_post.py", "sens.json", "segments.json", "coord_alt.json"]):   # v0.3.8：加 v038_post.py、coord_alt.json
         p = os.path.join(here, fn)
         if os.path.exists(p): h.update(fn.encode()); h.update(open(p, "rb").read())
-    return f"alab-v0.3.11-{h.hexdigest()[:10]}"   # v0.3.11（Gemini G-A01 第 15 批）；v0.3.10（px1120）；v0.3.9（px1113）；v0.3.8 起標籤改版號（數值邏輯仍由 ALAB_STAGE＝0.3.7 控制，見 build_alab.py）
+    return f"alab-v0.4-{h.hexdigest()[:10]}"   # v0.3.11（Gemini G-A01 第 15 批）；v0.3.10（px1120）；v0.3.9（px1113）；v0.3.8 起標籤改版號（數值邏輯仍由 ALAB_STAGE＝0.3.7 控制，見 build_alab.py）
 
 
 def governance(wb, SJ, bid, OVR):
@@ -446,18 +446,19 @@ def readme(wb, ctx, bid, G):
     G["edge"] = put(f'=IF({d}<0.05,"評等貼近級距邊界（驗收 J4）：加權目標價上檔空間 "&TEXT({u},"+0.0%;-0.0%")&" 距 "&TEXT({e},"+0%;-0%")&" 邊界只有 "&TEXT({d}*100,"0.0")&" 個百分點；加權目標價 "&TEXT(px*(1+{e}),"0.00")&" 美元（目前 "&TEXT({tp},"0.00")&"）即翻轉評等。",'
                     f'"評等邊界（驗收 J4）：上檔空間距最近級距邊界 "&TEXT({d}*100,"0.0")&" 個百分點（5 個百分點以上，評等不貼近邊界）。")')
     # as_of
-    G["asof_h"] = put(f"資料基準日（as_of）：{AS_OF}（現價日）。市場資料與基準日相差超過 2 個交易日標「逾期」；最近一次財報（3Q26，2026-11-03）前的共識標「財報前，只作歷史對照」（原則 15）。", True)
+    _AO = "2026-12-23"   # 本次建置的現價日
+    G["asof_h"] = put(f"資料基準日（as_of）：{_AO}（現價日）。市場資料與基準日相差超過 2 個交易日標「逾期」；最近一次財報（3Q26，2026-11-03）前的共識標「財報前，只作歷史對照」（原則 15）。", True)
     RD.cell(r, 1, "項目").font = BOLD; RD.cell(r, 2, "資料日期").font = BOLD; RD.cell(r, 3, "狀態").font = BOLD; G["asof_t"] = r; r += 1
-    items = [("股價 px", "2026-11-20", 0), ("同業股價（五家）", "2026-11-20", 0), ("同業前瞻 P/E 原值（stockanalysis 頁面）", "2026-10-23", 0),
-             ("無風險利率 rf（美國 10 年期公債）", "2026-10-23", 0), ("市場共識目標價 tp_street", "2026-10-16", 1), ("共識 FY2026／FY2027 EPS（Yahoo）", "2026-10-23", 1),
+    items = [("股價 px", "2026-12-23", 0), ("同業股價（五家）", "2026-12-23", 0), ("同業前瞻 EPS（五家共識，最早一家為 Rambus）", "2026-10-23", 0),
+             ("無風險利率 rf（美國 10 年期公債）", "2026-10-23", 0), ("市場共識目標價 tp_street", "2026-10-16", 1), ("共識 FY2026／FY2027 EPS（stockanalysis）", "2026-12-10", 0),
              ("共識 3Q26、4Q26 營收（Recon 對照）", "2026-10-23", 1), ("資產負債（3Q26；v0.3.7 起以 10-Q 為主來源）" if ctx["V37"] else "資產負債（3Q26；stockanalysis，v0.3.7 改 10-Q）", "2026-09-30", 2)]
     G["asof_rows"] = []
     for labl, d, kind in items:
         RD.cell(r, 1, labl); RD.cell(r, 2, d)
         RD.cell(r, 3, '="財報前，只作歷史對照"' if kind == 1 else ('="最近一季資產負債表（以 stub 期滾到評價日）"' if kind == 2 else
-                       f'=IF(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")),MAX(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")))-1)>2,"逾期 "&TEXT(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")),MAX(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")))-1),"0")&" 個交易日","同期")'))
+                       f'=IF(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{_AO}")),MAX(DATEVALUE(B{r}),DATEVALUE("{_AO}")))-1)>2,"逾期 "&TEXT(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{_AO}")),MAX(DATEVALUE(B{r}),DATEVALUE("{_AO}")))-1),"0")&" 個交易日","同期")'))
         G["asof_rows"].append(r); r += 1
-    G["asof_n"] = put("說明：rf 與同業前瞻 P/E 原值逾期，但與其他 AI 半導體個股模型同一取值日，為維持跨模型一致暫不單獨更新（原則 15；不需驗收清單 X24）；同業 P/E 已以 2026-11-20 收盤換算。共識只作對帳，不進目標價。")
+    G["asof_n"] = put("說明：rf 與同業中 Rambus 的前瞻 EPS 逾期，但與其他 AI 半導體個股模型同一取值日，為維持跨模型一致暫不單獨更新（原則 15；不需驗收清單 X24）；同業 P/E 已以 2026-11-20 收盤換算。共識只作對帳，不進目標價。")
     inv = G["recon"]["inv"]
     G["fail_h"] = put("主要失效條件（可觀察；原則 3）", True)
     E_up, E_dn = f"Recon!B{G['recon']['e_up']}", f"Recon!B{G['recon']['e_dn']}"

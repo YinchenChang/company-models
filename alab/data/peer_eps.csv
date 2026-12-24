@@ -1,0 +1,6 @@
+symbol,ntm_eps,currency,asof,tag,source,source_url
+CRDO,8.6477,USD,2026-12-15,Interested-party,共識平均（本年度 stockanalysis、下年度 247wallst；第二季財報後），2026-12-15：FY2027 6.32、FY2028 9.92；自 2026-12-23 起 12 個月加權,https://247wallst.com/investing/2026/12/15/credo-stock-price-prediction-wall-street-sees-more-upside-ahead-in-2027/
+MRVL,8.2102,USD,2026-12-10,Interested-party,stockanalysis 預測頁共識平均（第三季財報後），2026-12-10：FY2027 4.34、FY2028 8.66；自 2026-12-23 起 12 個月加權,https://stockanalysis.com/stocks/mrvl/forecast/
+AVGO,21.3471,USD,2026-12-10,Interested-party,stockanalysis 預測頁共識平均（第四季財報後），2026-12-10：FY2027 19.76、FY2028 30.69；自 2026-12-23 起 12 個月加權,https://stockanalysis.com/stocks/avgo/forecast/
+RMBS,3.3948,USD,2026-10-23,Interested-party,stockanalysis 統計頁前瞻本益比 25.23（2026-10-23，收盤 85.65）反推；第三季財報後的新共識本輪沒有讀到。同業中位數不受影響：它高於中位數，除非盈餘上修超過四成,https://stockanalysis.com/stocks/rmbs/statistics/
+MTSI,9.0,USD,2026-12-17,Derived,公司第一季 non-GAAP 每股盈餘指引中點 2.25 × 4（Derived；財報後可靠共識未取得，偏保守），2026-12-17,https://www.marketbeat.com/instant-alerts/price-macom-technology-solutions-nasdaq-mtsi-shares-gap-up-should-you-buy-2026-12-17/

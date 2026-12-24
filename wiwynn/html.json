@@ -853,7 +853,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值，變動達兩位數百分比的案例",
-     "rows": "884,889,895,896,904"
+     "rows": "884,888,889,895,896,904"
     },
     {
      "type": "tornado",
@@ -862,7 +862,7 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值，變動達兩位數百分比的案例",
-     "rows": "884,888,889,896"
+     "rows": "888,889,896"
     },
     {
      "type": "note",
@@ -877,7 +877,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值",
-     "rows": "885,886,887,888,890,891,892,893,894,897,898,900,901,902,905",
+     "rows": "885,886,887,890,891,892,893,894,897,898,900,901,902,905",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取低值，變動未達兩位數百分比的案例（幾乎為零者見全部案例表）"
     },
@@ -888,7 +888,7 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值",
-     "rows": "885,886,887,890,891,892,893,894,895,897,899,900,901,903,905",
+     "rows": "884,885,886,887,890,891,892,893,894,895,897,899,900,901,903,905",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取高值，變動未達兩位數百分比的案例（幾乎為零者見全部案例表）"
     },
@@ -3735,8 +3735,8 @@
       ],
       [
        "@Coord!A121",
-       "@Coord!B121|p1",
-       "@Coord!C121|p1",
+       "@Coord!B121|sp1",
+       "@Coord!C121|sp1",
        "@Coord!D121",
        ""
       ],
@@ -3763,56 +3763,56 @@
       ],
       [
        "@Coord!A125",
-       "@Coord!B125|p1",
-       "@Coord!C125|p1",
+       "@Coord!B125|sp1",
+       "@Coord!C125|sp1",
        "@Coord!D125",
        ""
       ],
       [
        "@Coord!A126",
-       "@Coord!B126|p1",
-       "@Coord!C126|p1",
+       "@Coord!B126|sp1",
+       "@Coord!C126|sp1",
        "@Coord!D126",
        ""
       ],
       [
        "@Coord!A127",
-       "@Coord!B127|p1",
+       "@Coord!B127|sp1",
        "",
        "@Coord!D127",
        "@Coord!E127"
       ],
       [
        "@Coord!A128",
-       "@Coord!B128|p1",
+       "@Coord!B128|sp1",
        "",
        "@Coord!D128",
        "@Coord!E128"
       ],
       [
        "@Coord!A129",
-       "@Coord!B129|p1",
+       "@Coord!B129|sp1",
        "",
        "@Coord!D129",
        "@Coord!E129"
       ],
       [
        "@Coord!A130",
-       "@Coord!B130|p1",
+       "@Coord!B130|sp1",
        "",
        "@Coord!D130",
        "@Coord!E130"
       ],
       [
        "@Coord!A131",
-       "@Coord!B131|p1",
+       "@Coord!B131|sp1",
        "",
        "@Coord!D131",
        "@Coord!E131"
       ],
       [
        "@Coord!A132",
-       "@Coord!B132|p1",
+       "@Coord!B132|sp1",
        "",
        "@Coord!D132",
        "@Coord!E132"
@@ -4017,10 +4017,10 @@
       ],
       [
        "@Coord!A44",
-       "@Coord!B44|p1",
-       "@Coord!C44|p1",
-       "@Coord!D44|p1",
-       "@Coord!E44|p1",
+       "@Coord!B44|sp1",
+       "@Coord!C44|sp1",
+       "@Coord!D44|sp1",
+       "@Coord!E44|sp1",
        "",
        ""
       ],
@@ -4056,10 +4056,10 @@
       ],
       [
        "@Coord!A49",
-       "@Coord!B49|p1",
-       "@Coord!C49|p1",
-       "@Coord!D49|p1",
-       "@Coord!E49|p1",
+       "@Coord!B49|sp1",
+       "@Coord!C49|sp1",
+       "@Coord!D49|sp1",
+       "@Coord!E49|sp1",
        "",
        ""
       ],
@@ -4095,10 +4095,10 @@
       ],
       [
        "@Coord!A54",
-       "@Coord!B54|p1",
-       "@Coord!C54|p1",
-       "@Coord!D54|p1",
-       "@Coord!E54|p1",
+       "@Coord!B54|sp1",
+       "@Coord!C54|sp1",
+       "@Coord!D54|sp1",
+       "@Coord!E54|sp1",
        "",
        ""
       ],
@@ -4134,10 +4134,10 @@
       ],
       [
        "@Coord!A59",
-       "@Coord!B59|p1",
-       "@Coord!C59|p1",
-       "@Coord!D59|p1",
-       "@Coord!E59|p1",
+       "@Coord!B59|sp1",
+       "@Coord!C59|sp1",
+       "@Coord!D59|sp1",
+       "@Coord!E59|sp1",
        "",
        ""
       ],
@@ -4173,10 +4173,10 @@
       ],
       [
        "@Coord!A64",
-       "@Coord!B64|p1",
-       "@Coord!C64|p1",
-       "@Coord!D64|p1",
-       "@Coord!E64|p1",
+       "@Coord!B64|sp1",
+       "@Coord!C64|sp1",
+       "@Coord!D64|sp1",
+       "@Coord!E64|sp1",
        "",
        ""
       ],
@@ -4260,10 +4260,10 @@
       ],
       [
        "@Coord!A76",
-       "@Coord!B76|p1",
-       "@Coord!C76|p1",
-       "@Coord!D76|p1",
-       "@Coord!E76|p1",
+       "@Coord!B76|sp1",
+       "@Coord!C76|sp1",
+       "@Coord!D76|sp1",
+       "@Coord!E76|sp1",
        "",
        ""
       ],

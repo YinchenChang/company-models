@@ -141,6 +141,168 @@
    "symbol": "AUTO.OL",
    "anchor": 14.79,
    "anchor_close": 14.79
+  },
+  {
+   "sheet": "In",
+   "cell": "E67",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6954.T",
+     "anchor_close": 5047.0,
+     "text": "5047"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B67",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6954.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H67",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E68",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6506.T",
+     "anchor_close": 3180.0,
+     "text": "3180"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B68",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6506.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H68",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 3180.0,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E69",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6268.T",
+     "anchor_close": 3105.0,
+     "text": "3105"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B69",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6268.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H69",
+   "kind": "note",
+   "symbol": "6268.T",
+   "anchor": 3105.0,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E70",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6273.T",
+     "anchor_close": 55300.0,
+     "text": "55300"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B70",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6273.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H70",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 55300.0,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E71",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6861.T",
+     "anchor_close": 14025.0,
+     "text": "14025"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B71",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6861.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H71",
+   "kind": "note",
+   "symbol": "6861.T",
+   "anchor": 14025.0,
+   "anchor_close": 14025.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E72",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "RRX",
+     "anchor_close": 152.350006,
+     "text": "152.35"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B72",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "RRX"
+  },
+  {
+   "sheet": "In",
+   "cell": "H72",
+   "kind": "note",
+   "symbol": "RRX",
+   "anchor": 152.350006,
+   "anchor_close": 152.350006
   }
  ]
 }

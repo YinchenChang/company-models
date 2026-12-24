@@ -2,7 +2,7 @@
  "folder": "physical_ai/thk",
  "own_symbol": "6481.T",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；2026-12-24 v0.2：補列 NSK、IKO、直得、上銀、SMC 五家同業（前版未換價），安川分母改用 12-15 頁面",
  "items": [
   {
    "sheet": "In",
@@ -55,7 +55,7 @@
    "cell": "E107",
    "kind": "scale",
    "symbol": "6506.T",
-   "anchor": 15.6739,
+   "anchor": 14.512924,
    "anchor_close": 3180.0
   },
   {
@@ -104,6 +104,86 @@
    "symbol": "6481.T",
    "anchor": 4249.0,
    "anchor_close": 4249.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E102",
+   "kind": "scale",
+   "anchor": 11.028843,
+   "symbol": "6471.T",
+   "anchor_close": 892.5
+  },
+  {
+   "sheet": "In",
+   "cell": "H102",
+   "kind": "note",
+   "symbol": "6471.T",
+   "anchor": 892.5,
+   "anchor_close": 892.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E103",
+   "kind": "scale",
+   "anchor": 6.772122,
+   "symbol": "6480.T",
+   "anchor_close": 1155.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H103",
+   "kind": "note",
+   "symbol": "6480.T",
+   "anchor": 1155.0,
+   "anchor_close": 1155.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E104",
+   "kind": "scale",
+   "anchor": 36.624538,
+   "symbol": "1597.TW",
+   "anchor_close": 85.699997
+  },
+  {
+   "sheet": "In",
+   "cell": "H104",
+   "kind": "note",
+   "symbol": "1597.TW",
+   "anchor": 85.699997,
+   "anchor_close": 85.699997
+  },
+  {
+   "sheet": "In",
+   "cell": "E105",
+   "kind": "scale",
+   "anchor": 22.992893,
+   "symbol": "2049.TW",
+   "anchor_close": 242.5
+  },
+  {
+   "sheet": "In",
+   "cell": "H105",
+   "kind": "note",
+   "symbol": "2049.TW",
+   "anchor": 242.5,
+   "anchor_close": 242.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E109",
+   "kind": "scale",
+   "anchor": 16.146813,
+   "symbol": "6273.T",
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H109",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 55300.0,
+   "anchor_close": 55300.0
   }
  ]
 }

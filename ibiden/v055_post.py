@@ -486,7 +486,10 @@ def coord_c0(wb, SIL, CR, HR, PLA):
     for key, nm, silk in (("w_ot", "非 NVIDIA 加速器權重（Ibiden 份額 × 每顆載板金額，相對 NVIDIA）", "abf_wot_ib"), ("g_asp", "每顆載板金額年增", "abf_gasp"),
                           ("rel_27", "Ibiden 份額相對值 2027", "abf_ibrel_27"), ("rel_28", "Ibiden 份額相對值 2028", "abf_ibrel_28"), ("rel_29", "Ibiden 份額相對值 2029", "abf_ibrel_29"),
                           ("pp_27", "價格溢價指數 2027", "abf_pp_27"), ("pp_28", "價格溢價指數 2028", "abf_pp_28"), ("pp_29", "價格溢價指數 2029", "abf_pp_29")):
-        rd.append((nm, f"={key}", f"Siliconomics {silk}（SIL.row9 讀入 In 頁 {key}）", SIL.VERSION, "PL 引擎 A 節（份額、金額、溢價）"))
+        if key.startswith("pp_"):   # v0.6：個股自訂
+            rd.append((nm, f"={key}", f"個股自訂（v0.6；不再讀 Siliconomics {silk}，差異列在本頁核對表）", "—", "PL 引擎 A 節（溢價）"))
+        else:
+            rd.append((nm, f"={key}", f"Siliconomics {silk}（SIL.row9 讀入 In 頁 {key}）", SIL.VERSION, "PL 引擎 A 節（份額、金額、溢價）"))
     for y in (2027, 2028, 2029):
         rd.append((f"Wattonomics 錨定係數 CY{y}（敏感度案例用）", f"=wta_{y % 100}", "Siliconomics SIF_WTAnchor_Base（R4 比值：Wattonomics ÷ 本庫推得上線 GW）", SIL.VERSION, "Sens 頁「Wattonomics 錨定」案例；基準不乘"))
     rd.append(("對帳中旗標與另一側讀數比值（CY2026–CY2029）", "見本頁上方 B 節", "Siliconomics SIF_RecoFlag_<年>、SIF_DeployGW_AltRatio_<年>", SIL.VERSION, "兩讀數目標價（C4）"))
@@ -538,7 +541,7 @@ def coord_c0(wb, SIL, CR, HR, PLA):
                            ("Ibiden 份額相對值 2028", "rel_28", Vs["abf_ibrel_28"]["base"]), ("Ibiden 份額相對值 2029", "rel_29", Vs["abf_ibrel_29"]["base"]),
                            ("價格溢價指數 2027", "pp_27", Vs["abf_pp_27"]["base"]), ("價格溢價指數 2028", "pp_28", Vs["abf_pp_28"]["base"]), ("價格溢價指數 2029", "pp_29", Vs["abf_pp_29"]["base"])):
         line(f"{lbl}：模型 In 頁 vs Siliconomics", "x" if key != "g_asp" else "%", "—", f"={key}", silv, "0.000",
-             f"{nb} abf_* 鍵（直接讀取，鏈路完整性核對；證據等級見 Siliconomics In 頁：份額與溢價多為 Assumed／Interested-party）")
+             (f"v0.6 起個股自訂（2027 年漲價證據晚於上游），與上游的差異為有意；上游值見 {nb} abf_*；" if key.startswith("pp_") else "") + f"{nb} abf_* 鍵（直接讀取，鏈路完整性核對；證據等級見 Siliconomics In 頁：份額與溢價多為 Assumed／Interested-party）")
     # 份額與每顆金額（CY2026）
     mkt = f"{abfm}*(1+{g26})*{ai26}*{acc26}"
     r_mkt = r

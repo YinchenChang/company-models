@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261123"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_THK個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -147,19 +147,19 @@ inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00�
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("G. 同業前瞻 P/E（取自同專案成品；報價日各異：只有 Fanuc、安川、Nabtesco 已換算至 2026-11-20，其餘報價日未更新）")
-PEERS = [("pe_nsk", "NSK 6471（軸承、滾珠絲杠、導軌）", 15.35, "Interested-party", HWX + " Comps!F6（資料日 2026-09-18；報價日未更新）"),
-         ("pe_iko", "Nippon Thompson（IKO）6480（線性導軌）", 11.81, "Interested-party", HWX + " Comps!F7（2026-09-04；報價日未更新）"),
-         ("pe_cdg", "直得 1597（微型導軌）", 58.97, "Interested-party", HWX + " Comps!F8（2026-08-24；報價日未更新）"),
-         ("pe_hiwin", "上銀 2049（線性滑軌、滾珠螺桿）", 28.35, "Interested-party", HWX + " Comps!F16（2026-10-22；報價日未更新）"),
+sec("G. 同業前瞻 P/E（資料商賣方共識；八家一律換算到同一收盤日，分母 EPS 停在各家頁面日）")
+PEERS = [("pe_nsk", "NSK 6471（軸承、滾珠絲杠、導軌）", 11.028843, "Derived", HWX + " Comps 頁：資料商 2026-12-18 頁面 12.66 × 892.5 ÷ 1,024.5"),
+         ("pe_iko", "Nippon Thompson（IKO）6480（線性導軌）", 6.772122, "Derived", HWX + " Comps 頁：資料商 2026-12-04 頁面 8.15 × 1,155 ÷ 1,390"),
+         ("pe_cdg", "直得 1597（微型導軌）", 36.624538, "Derived", HWX + " Comps 頁：資料商 2026-11-27 頁面 41.24 × 85.7 ÷ 96.5"),
+         ("pe_hiwin", "上銀 2049（線性滑軌、滾珠螺桿）", 22.992893, "Derived", HWX + " Comps 頁：資料商 2026-10-22 頁面 28.35 × 242.5 ÷ 299"),
          ("pe_fanuc", "Fanuc 6954（機器人、FA）", 21.1499, "Derived", HWX + " Comps!F12（換算至 2026-11-20）"),
-         ("pe_yask", "安川電機 6506（伺服、機器人）", 15.6739, "Derived", HWX + " Comps!F13（換算至 2026-11-20）"),
+         ("pe_yask", "安川電機 6506（伺服、機器人）", 14.512924, "Derived", HWX + " Comps 頁：資料商 2026-12-15 頁面 16.95 × 3,180 ÷ 3,714"),
          ("pe_nab", "Nabtesco 6268（精密減速機）", 13.7701, "Derived", HDX + " Comp!F5（換算至 2026-11-20）"),
-         ("pe_smc", "SMC 6273（氣動元件）", 21.35, "Interested-party", NBX + " In!E113（資料日 2026-10-09；報價日未更新）")]
+         ("pe_smc", "SMC 6273（氣動元件）", 16.146813, "Derived", NBX + " In 頁：資料商 2026-10-09 頁面 21.35 × 55,300 ÷ 73,120")]
 for k, lab, v, tag, src in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, v, None, tag, src, "原值：stockanalysis.com 賣方共識 EPS；會計口徑：日本 IFRS 或日本基準、台灣 IFRS，P/E 為股權口徑不受租賃處理影響", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（8 家；進 Comparable）", "x", 13.77, "=MEDIAN(pe_nsk,pe_iko,pe_cdg,pe_hiwin,pe_fanuc,pe_yask,pe_nab,pe_smc)", 21.85, "Derived",
-    "8 家中位數；不含哈默納科 84.44 倍（人形溢價離群，" + HWX + " Comps!F14）", "低＝Nabtesco 換算值 13.77（Analogy：已反映 11 月回落的同業）；高＝線性傳動 4 家中位數 21.85（Derived）；少於約 8 家不做迴歸")
+inp("pe_med", "同業前瞻 P/E 中位數（8 家；進 Comparable）", "x", 13.15, "=MEDIAN(pe_nsk,pe_iko,pe_cdg,pe_hiwin,pe_fanuc,pe_yask,pe_nab,pe_smc)", 25.28, "Derived",
+    "8 家中位數；不含哈默納科 84.44 倍（人形溢價離群，" + HWX + " Comps!F14）", "低＝NSK 13.15 倍（業務最接近的大型同業，12 月 23 日收盤口徑）；高＝Fanuc 25.28 倍；線性傳動 4 家（NSK、IKO、直得、上銀）分布 10–52 倍，太分散，不單獨採用；少於約 8 家不做迴歸")
 inp("pe_self", "THK 現行前瞻 P/E（換算至 2026-11-20）", "x", None, 10.6781, None, "Derived", HWX + " Comps!F5：資料商 2026-10-19 頁面 15.37 × 4,249 ÷ 6,116（分母 EPS 不變）", "只作對照，不進模型", DV)
 inp("cons_tp", "賣方平均目標價（12 位；資料商 2026-10-19 頁面，第 3 季決算前）", "¥", None, 8251.67, None, "Interested-party", SA + "：平均 8,251.67、評等 Buy", "只作對照，不進模型", DV)
 
@@ -459,14 +459,17 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
     r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2028 持續營業 EPS", f"=B{r_tp}/PL!H{PR['B']['epsc']}", "分母：模型情境 B FY2028 持續營業 EPS")
     r_pe1 = one("現價 ÷ 情境 B FY2027 持續營業 EPS", f"=px/PL!G{PR['B']['epsc']}", "分母：模型情境 B FY2027")
-    r_pe2 = one("現行前瞻 P/E（資料商 NTM，換算至 2026-11-20）÷ 同業中位數", "=pe_self/pe_med", "只作對照；相對重估需要的倍數＝1 ÷ 本值")
+    r_pe2 = one("現行前瞻 P/E（資料商 NTM，換算至最新收盤）÷ 同業中位數", "=pe_self/pe_med", "只作對照；相對重估需要的倍數＝1 ÷ 本值")
     r_hum = one("人形線性關節營收占 FY2030 合併營收（情境 B）", f"=PL!J{PR['B']['hum']}/PL!J{PR['B']['rev']}")
     for rr_ in (r_up, r_a1, r_a2, r_a3, r_hum): V[f"B{rr_}"].number_format = "0.0%"
     for rr_ in (r_dcf, r_cu, r_ca, r_tps):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "#,##0"
+    r_y27 = one("年度口徑對照：Comparable 若用 FY2027 持續營業 EPS（情境加權，日圓）", "=pe_med*rel_k*(" + "+".join(f"w_{s}*PL!G{PR[s]['epsc']}" for s in SC) + ")", "不進加權")
+    r_y27t = one("年度口徑對照：用 FY2027 時的加權目標價（日圓）", f"=w_dcf*B{r_dcft}+(1-w_dcf)*B{r_y27}", "不進加權")
+    for rr_ in (r_y27, r_y27t): V[f"B{rr_}"].number_format = "#,##0"
     for rr_ in (r_tp, r_dcft, r_cmpt): V[f"B{rr_}"].number_format = "#,##0"
     V.column_dimensions["A"].width = 70; V.column_dimensions["F"].width = 60
-    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
+    VR = dict(y27=r_y27, y27t=r_y27t, tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, ca=r_ca, pd2=r_pd2, pe=r_pe, pe1=r_pe1, pe2=r_pe2, gj=r_gj, cons=r_cons, wk=r_wk, hum=r_hum)
 
     # ---------------- Recon ----------------
@@ -555,7 +558,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"THK（6481.T）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-20（第 3 季決算 2026-11-13）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-20（第 3 季決算 2026-11-13）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：THK 是線性導軌（LM Guide）與滾珠絲杠的全球龍頭，轉讓汽車事業後成為純產業機器零件公司；股價由產業機器循環（工具機、半導體與電子設備、機器人）帶動的營收與營業槓桿決定，人形機器人線性關節是小型選擇權"
     RD["A4"] = (f'="在 FY2027 核心營收情境 B 年增 "&TEXT(g27_B,"0%")&"、邊際毛利率 "&TEXT(mm_gp,"0%")&"、同業前瞻 P/E 中位數 "&TEXT(pe_med,"0.0")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&" 十億日圓）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 日圓。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
@@ -625,7 +628,7 @@ CASES = [  # (鍵, 驅動白話)
     ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("lease_v", "租賃負債代理"), ("inv_k", "其他金融資產計入比例"),
     ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"), ("pe_med", "同業前瞻 P/E 中位數")]
 BETA_B = statistics.median([0.67 * 0.76 + 0.33, 0.67 * statistics.median([0.53, 1.04, 0.99, 1.08]) + 0.33])
-FXD = {"fc_da": 18.2 / 320, "fc_cx": 21.0 / 320, "pe_med": statistics.median([15.35, 11.81, 58.97, 28.35, 21.1499, 15.6739, 13.7701, 21.35])}
+FXD = {"fc_da": 18.2 / 320, "fc_cx": 21.0 / 320, "pe_med": statistics.median([p[2] for p in PEERS])}
 
 
 def solve_batch(key, lo, hi, targets, px0):
@@ -734,16 +737,17 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 {RD['A8'].value}
 
-**讀法：** 上檔主要來自兩件事：(1) 現價只有模型 FY2027 持續營業 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍，FY2026 指引已三度上修（營收 2,600 → 3,200 億日圓、營業利益 260 → 520 億日圓）且日本單體受注 ÷ 營收 1.76；(2) Comparable 用同業 8 家前瞻 P/E 中位數 {inv('pe_med'):.1f} 倍（其中 5 家報價日在 11 月同業回落之前、未換算，可能偏高）。結論主要建立在 Assumed 的 FY2027–28 成長率與邊際毛利率，以及部分逾期的同業倍數上；人形子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.1f}%）不是承重項。
+**讀法：** 上檔主要來自兩件事：(1) 現價只有模型 FY2027 持續營業 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍，FY2026 指引已三度上修（營收 2,600 → 3,200 億日圓、營業利益 260 → 520 億日圓）且日本單體受注 ÷ 營收 1.76；(2) Comparable 用同業 8 家前瞻 P/E 中位數 {inv('pe_med'):.1f} 倍（八家都換算到同一收盤日）。(3) 第 3 季單季營業利益 15.3、營收 84.9（十億日圓），營業利益率 18.0%，情境 B FY2027 的 18.2% 只比這一季高 0.2 個百分點；FY2027 營收是第 3 季年化的 1.06 倍。結論主要建立在 Assumed 的 FY2027–28 成長率與邊際毛利率（40%；今年前三季實績 49%、FY2024→25 只有 13%）上；人形子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.1f}%）不是承重項。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月）
 | 情境 | DCF（推到 12 個月後） | Comparable（P/E × FY2028 EPS） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，¥B） |
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(inv('px'))}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。市場共識目標價 {f0(inv('cons_tp'))}（12 位，2026-10-19，第 3 季決算前，只作對照）。
+- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(inv('px'))}（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。市場共識目標價 {f0(inv('cons_tp'))}（12 位，2026-10-19，第 3 季決算前，只作對照）。
 - 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 8 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2028 持續營業 EPS）。相對倍數係數 1.00（未調整：缺 THK 對同業的歷史相對倍數）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 持續營業 EPS）{g(f"B{VR['pe']}"):.1f} 倍；THK 現行前瞻 P/E {inv('pe_self'):.2f} 倍 ＝ 同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍。
+- 年度口徑對照：同業比較現在乘 FY2028 EPS（目標價時點往後 12 個月大致是 FY2028）；若改乘 FY2027 EPS，同業比較 {f0(g(f"B{VR['y27']}"))}、加權目標價 {f0(g(f"B{VR['y27t']}"))} 日圓，上檔 {pc(g(f"B{VR['y27t']}")/inv('px')-1)}，會低一級，評等對這個選擇敏感。
 
 ## 營收與標準損益（情境 B，¥B；FY2024–25 持續營業實績、FY2026 公司指引、FY2027 起模型）
 | 列 | {" | ".join(f"FY{y}" for y in YS)} |
@@ -801,7 +805,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - **用途別（工具機、半導體、電子、機器人）營收金額未取得**（公司只揭露比例圓餅與日本單體受注產業別）；人形機器人營收、客戶未找到；FY2024 持續營業地區別營收未取得；FY2023 持續營業重編值未取得（舊口徑）。
 - 官方報告分部為所在地別且含已轉讓事業至 2026-05，無法向前推估；PL 營收列改用客戶地區別（口徑不同，見 Q 頁）。
 - 9M'26 有效稅率 17.2% 的原因、租賃負債 2026-09-30 值、其他非流動金融資產內容未查核；2026-11-13 決算後股價 −14.4% 的原因未查核。
-- 同業前瞻 P/E：NSK、IKO、直得、上銀、SMC 報價日早於 2026-11-09（未換算，同業 11 月回落 6–22%，中位數可能偏高）；少於約 8 家不做迴歸。共識 EPS 逐年值未取得；共識目標價為第 3 季決算前。
+- 同業前瞻 P/E：價格已同步，但分母（共識 EPS）停在各家頁面日（10 月 9 日至 12 月 18 日），之後的調整未反映；共識 EPS 逐年值未取得；共識目標價為第 3 季決算前。
 - rf、CRP 沿用 2026-11-02／01-05 取值（逾期，跨模型一致）。DCF 為本模型自寫，公式與 `docs/plan/個股DCF標準規格.md` 相同。
 
 ## 檔案
@@ -810,7 +814,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-23）：初版；現價 {f0(inv('px'))}（2026-11-20 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- {VER}（2026-12-24）：八家同業本益比改為同一收盤日（前版 NSK、IKO、直得、上銀、SMC 五家停在 8–10 月的報價，安川改用 12 月 15 日頁面）；同業中位數 21.4 → {inv('pe_med'):.1f} 倍。成長率、邊際毛利率、稅率與折現率檢查後不改。現價 {f0(inv('px'))}（{str(inv('px_date'))[:10]} 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}。同一收盤下前版為 8,802、+60.7%、強力買進。
+- v0.1（2026-11-23）：初版；現價 4,249（2026-11-20 收盤）；加權目標價 8,332、上檔 +96.1%、估值評等 強力買進、投資建議 強力買進。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

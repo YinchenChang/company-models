@@ -115,7 +115,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
          "，投資建議", vv("rec"), "；賣方平均目標價 ", iv("cons_tp", "n0"), " 日圓（只作對照）。"],
         ["盈利重置：FY2026 公司指引營收 ", f"@PL!F{B['rev']}|n1", " 十億日圓、營業利益 ", f"@PL!F{B['op']}|n1", "（營業利益率 ", f"@PL!F{B['opm']}|p1",
          "，含特定項目 ", f"@PL!F{B['oth']}|n1", "），FY2025 實績營業利益只有 ", f"@PL!E{B['op']}|n1", "。"],
-        ["結論主要建立在假設值上：FY2026 毛利率 ", iv("gm26", "p1"), "（公司未給指引）、結構改革費用降到 ", iv("oth_op", "n1"), " 十億日圓、同業倍數；分部歷史與轉向分部數字未取得。"],
+        ["結論主要建立在假設值上：FY2026 毛利率 ", iv("gm26", "p1"), "（公司未給指引）、FY2027 結構改革等費用 ", iv("oth_27", "n1"), " 十億日圓、同業倍數；分部歷史與轉向分部數字未取得。"],
         ["人形機器人：情境 B FY2030 人形線性關節只占合併營收 ", vv("hum", "B", "p1"), "，結論不靠人形；NSK 未揭露人形營收或客戶。"],
         "@README!A6"]},
     {"type": "h3", "text": "範圍"},
@@ -144,7 +144,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_thk", "pe_nab", "pe_fanuc", "pe_yask", "pe_nidec", "pe_okuma", "pe_dmg", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_thk", "pe_iko", "pe_hiwin", "pe_sha", "pe_denso", "pe_mobis", "pe_nxt", "pe_nidec", "pe_skf", "pe_med", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0"), ("ntm_w", "n2"))]}]}
 
@@ -201,7 +201,7 @@ drivers = {"id": "drivers", "title": "驅動因子：產業機械、汽車與轉
     {"type": "h3", "text": "三、損益結構與全公司（現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("gm26", "p1"), ("oth26", "n1"), ("g26_nci", "n1"), ("mm_gp", "p0"), ("gmadj_B", "p1"), ("sga_el", "n2"), ("oth_op", "n1"), ("nonop", "n1"), ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"),
+              (("gm26", "p1"), ("oth26", "n1"), ("g26_nci", "n1"), ("mm_gp", "p0"), ("gmadj_B", "p1"), ("sga_el", "n2"), ("oth_27", "n1"), ("oth_28", "n1"), ("oth_op", "n1"), ("nonop", "n1"), ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"),
                ("lease_v", "n1"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))]},
     {"type": "table", "collapse": True, "summary": "展開：FY2026 公司指引（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ("g26_im", "g26_au", "g26_st", "g26_rev", "g26_op", "g26_pbt", "g26_ni", "dps_26", "eq_26", "doe")]}]}

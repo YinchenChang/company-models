@@ -15,8 +15,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261207"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_比亞迪個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -98,14 +98,14 @@ for s, v in (("A", 0.165), ("B", 0.145), ("C", 0.115)):
     inp(f"dshr_fy30_{s}", f"情境 {s}：比亞迪國內銷量占中國乘用車國內零售比重 FY2030（FY2027 起線性，FY2031–32 持平）", "%", 0.12 if s == "B" else None, v, 0.165 if s == "B" else None, "Assumed",
         "FY2026 約 15%（國內銷量＝總銷量 − 海外，÷ 線模型零售 1,830 萬台；Derived）", "公司國內銷量是批發口徑、含商用車，與零售口徑不完全一致；吉利、華為鴻蒙智行、小米、零跑在同價位競爭；插混銷量 2026 年 1–11 月年減 13%（" + CEV + "）")
 for s, v in (("A", 3600000), ("B", 3000000), ("C", 2200000)):
-    inp(f"ovs_fy30_{s}", f"情境 {s}：海外銷量 FY2030（FY2027 起幾何成長，FY2031–32 持平）", "台", 2400000 if s == "B" else None, v, 3600000 if s == "B" else None, "Assumed",
+    inp(f"ovs_fy30_{s}", f"情境 {s}：海外銷量 FY2030（FY2027 起幾何成長到此值，FY2031–32 持平）", "台", 2400000 if s == "B" else None, v, 3600000 if s == "B" else None, "Assumed",
         "FY2025 約 104.6 萬台（月表加總，" + CEV + "）；FY2026 約 186 萬台（1–11 月實績＋12 月假設）", "情境 C 約等於 2026 年水準再加兩成；關稅、海外工廠（匈牙利、土耳其、巴西等）投產進度未建模")
 for s, v in (("A", 0.01), ("B", -0.01), ("C", -0.03)):
     inp(f"rpv_g_{s}", f"情境 {s}：每台汽車分部營收年變動 FY2027 起", "%/年", -0.03 if s == "B" else None, v, 0.01 if s == "B" else None, "Assumed",
         "汽車分部營收 ÷ 銷量：FY2023 16.0、FY2024 14.5、FY2025 14.1 萬人民幣（Hist 頁，Derived；分部含電池與其他產品外售）", "海外占比上升（單價較高）與國內價格競爭方向相反")
 for s, v in (("A", 0.225), ("B", 0.205), ("C", 0.185)):
     inp(f"agm_{s}", f"情境 {s}：汽車分部毛利率 FY2027 起", "%", 0.185 if s == "B" else None, v, 0.225 if s == "B" else None, "Assumed",
-        AR25 + "：FY2025 20.49%；" + FS24 + "：FY2024 22.30%（Derived）", "2026 前三季全公司毛利率 18.5%（汽車分部未單獨揭露；以手機部件 6% 推算約 21%，Derived）；基準取 FY2025")
+        AR25 + "：FY2025 20.49%；" + FS24 + "：FY2024 22.30%（Derived）", "2026 年第三季推算 20.5%（全公司毛利 398.9 億，扣手機部件約 388 億 × 6.3%，÷ 汽車分部營收約 1,827 億；Derived），與 FY2025 相同，基準取此值；券商估第三季 21.5%、第二季 23.0%（21 世紀經濟報導〔2026-11-03〕引國聯民生 https://finance.eastmoney.com/a/202611033920445648.html）。2026-09 起恢復的電池消費稅（自用電池也課）估約占營收 0.5%，已由其他營業費用取 0%（前三季為 −0.47%）吸收")
 inp("vm_sh", "汽車分部毛利率平移（三情境同加；只用於 Sens 與反解）", "pt", -0.02, 0.0, 0.02, "Assumed", "基準 0", "反解「支持現價所需的汽車分部毛利率」用")
 for y in (2026, 2027, 2028, 2030, 2032):
     inp(f"noa_pen_fy{y % 100}", f"中國城市 NOA 滲透率 {y}（線模型基準）", "%", None, ln(PEN, y)["b"], None, "Derived",
@@ -155,8 +155,8 @@ inp("mi_v", "少數股東權益（帳面，2026-09-30）", "百萬人民幣", No
 inp("rf", "無風險利率（人民幣 10 年期國債；現金流為人民幣）", "%", None, 0.0161, None, "Verified", CNRF, "")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
 inp("crp", "中國國家風險溢酬", "%", None, 0.0091, None, "Interested-party", DAMO, "", "研究者自編表（立場：中立學者，方法自訂）")
-inp("beta", "β（兩個來源的 Blume 調整後中位數）", "x", 0.338, "=MEDIAN(0.67*0.39+0.33,0.67*0.53+0.33)", 0.938, "Derived",
-    SAS + "：5 年 β 0.39；" + YB + "：0.53", "Blume 0.67β＋0.33；兩來源皆低於一般車廠，敏感度 ±0.3（Assumed）；第二來源頁面逾期")
+inp("beta", "β（兩個來源的 Blume 調整後中位數）", "x", 0.348, "=MEDIAN(0.67*0.39+0.33,0.67*MEDIAN(0.54,1.07,0.40,0.56,0.92)+0.33)", 0.948, "Derived",
+    "stockanalysis.com 比亞迪統計頁（資料商；頁面 2026-12-05）https://stockanalysis.com/quote/hkg/1211/statistics/：5 年 β 0.39；同業 5 年 β：理想 0.54、小鵬 1.07、吉利 0.40、零跑 0.56、蔚來 0.92（同資料商，頁面 2026-09-20 至 11-23；取自理想汽車模型的輸入頁）", "Blume 0.67β＋0.33；兩來源＝自身與同業中位數（原第二來源是 2024 年 4 月的頁面，已過期，v0.2 換掉）；敏感度 ±0.3（Assumed）")
 inp("kd", "稅前負債成本", "%", None, "=rf+0.01", None, "Assumed", "rf ＋ 1pt（借款占資本約兩成）", "財務費用含匯兌，無法直接反推有效利率")
 inp("g_cap", "永續成長率上限", "%", 0.01, 0.03, 0.04, "Assumed", "DCF 標準規格：3%，且不超過 rf → g＝MIN(g_cap, rf)＝1.61%", "人民幣 rf 使 g 受限；高案不改變結果")
 inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）；高案 +5pt", "")
@@ -165,29 +165,35 @@ inp("t_tgt", "評價日到目標時點（年）", "年", None, 1.0, None, "Deriv
 inp("dps_tgt", "評價日到目標時點之每股股利（最近一次已發放年度股利）", "人民幣", None, 0.358, None, "Verified", AR25 + "：每 10 股派 3.58 元（含稅）", "DCF 標準規格 3a：取最近一次已發放年度現金股利")
 inp("w_dcf", "DCF 權重（其餘為 Comparable：EV ÷ 營收＋淨現金）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數（乘在同業 EV ÷ 營收中位數上）", "x", 0.5, 1.0, None, "Assumed", "1.00（未調整：缺比亞迪對同業的同期歷史相對倍數）",
-    "第五批補充第 4 節：相對倍數係數一律 1.00；低案 0.5（中位數受 Tesla 拉高）。第 10 節第 18 條：列為承重輸入")
+    "第五批補充第 4 節：相對倍數係數一律 1.00；低案 0.5。第 10 節第 18 條：列為承重輸入")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("E. 同業 EV ÷ 近四季營收（一律 2026-11-20 收盤；取本專案已核對模型的同口徑值；收盤檔沒有的同業列在下方，不納入中位數）")
-inp("evs_li", "EV ÷ 營收：理想汽車 2015.HK（2026-11-20）", "x", None, 0.0411833079678428, None, "Derived",
-    LIM + " Val 頁「現行 EV ÷ 近四季營收」（2026-11-20 收盤；淨現金 Comparable 口徑）", "US GAAP；市值約等於淨現金")
-inp("evs_xpeng", "EV ÷ 營收：小鵬汽車 9868.HK（2026-11-20）", "x", None, 0.499613618092065, None, "Derived", XPM + " In 頁 ev_self（2026-11-20 收盤）", "US GAAP；虧損")
-inp("evs_tsla", "EV ÷ 營收：Tesla TSLA（2026-11-20）", "x", None, 11.4766761557572, None, "Derived",
+sec("E. 同業 EV ÷ 近四季營收（v0.2 更新：理想、小鵬、蔚來為 2026-12-23，吉利 2026-12-21，零跑 2026-12-08；Tesla、小米只作對照，仍為 2026-11-20）")
+inp("evs_li", "EV ÷ 營收：理想汽車 2015.HK（2026-12-23）", "x", None, 0.121248447698114, None, "Derived",
+    LIM + " Val 頁「現行 EV ÷ 近四季營收」（2026-12-23 收盤 48.28 港元；淨現金 Comparable 口徑）", "US GAAP；市值約等於淨現金")
+inp("evs_xpeng", "EV ÷ 營收：小鵬汽車 9868.HK（2026-12-23）", "x", None, 0.535730219978079, None, "Derived", XPM + " In 頁 ev_self（2026-12-23 收盤 38.38 港元）", "US GAAP；虧損")
+inp("evs_tsla", "參考：Tesla TSLA 的 EV ÷ 營收（只作對照，不進模型）", "x", None, 11.4766761557572, None, "Derived",
     XPM + " In 頁 ev_tsla（Tesla 模型 Hist 頁 2026-09-30 資產負債與近四季營收 × 2026-11-20 收盤）", "US GAAP；倍數反映自駕與機器人期權，與中國車廠差距大")
-inp("evs_xm", "EV ÷ 營收：小米集團 1810.HK（2026-11-20）", "x", None, 1.22890004207446, None, "Derived",
+inp("evs_xm", "參考：小米集團 1810.HK 的 EV ÷ 營收（只作對照，不進模型）", "x", None, 1.22890004207446, None, "Derived",
     XPM + " In 頁 ev_xm（stockanalysis 頁面 2026-11-23 的股數、淨現金、營收 × 2026-11-20 收盤）", "IFRS；手機與 IoT 為主、含汽車")
-inp("evs_med", "同業 EV ÷ 近四季營收中位數（4 家，進 Comparable）", "x", None, "=MEDIAN(evs_li,evs_xpeng,evs_tsla,evs_xm)", None, "Derived",
-    "少於 8 家，不做迴歸（第 10 節第 7 條）；中位數＝小鵬與小米的平均", "Comparable 取用年度 FY2027（預設）；比亞迪獲利但同業多虧損或接近損益兩平，前瞻 P/E 同業不足，改用 EV ÷ 營收（與理想、小鵬模型同口徑）")
-inp("evs_geely", "參考：吉利汽車 0175.HK（報價日未取得 2026-11-20；只作對照，不進模型）", "x", None, 0.22, None, "Derived",
-    LIM + " In 頁 evs_geely（stockanalysis 頁面 2026-11-23 值）", "0175.HK 不在收盤檔，報價日未取得，只作對照，不進模型")
-inp("evs_leap", "參考：零跑汽車 9863.HK（報價日未取得 2026-11-20；只作對照，不進模型）", "x", None, 0.31, None, "Derived",
-    LIM + " In 頁 evs_leap（頁面 2026-10-20 值）", "9863.HK 不在收盤檔，報價日未取得，只作對照，不進模型")
-inp("evs_nio", "參考：蔚來 9866.HK（報價日未取得 2026-11-20；只作對照，不進模型）", "x", None, 0.48, None, "Derived",
-    LIM + " In 頁 evs_nio（頁面 2026-10-21 值）", "9866.HK 不在收盤檔，報價日未取得，只作對照，不進模型")
+inp("evs_med", "同業 EV ÷ 近四季營收中位數（5 家中國車廠，進 Comparable）", "x", 0.17, "=MEDIAN(evs_li,evs_xpeng,evs_geely,evs_leap,evs_nio)", 0.54, "Derived",
+    "吉利、零跑、蔚來、理想、小鵬 5 家的中位數；同業少於 8 家，不做迴歸（第 10 節第 7 條）", "v0.1 用理想、小鵬、Tesla、小米 4 家：Tesla 的倍數反映自駕與機器人、小米以手機為主，都不是靠賣車賺錢的公司，v0.2 改列對照；與理想汽車模型的同業組一致。Comparable 取用年度 FY2027")
+inp("evs_geely", "EV ÷ 營收：吉利汽車 0175.HK（2026-12-21）", "x", None, "=(95.38+149.292-142.69)/(95.38/0.22)", None, "Derived",
+    "企業價值 95.38、市值 142.69（十億港元）與倍數 0.22：stockanalysis 頁面 2026-11-23 https://stockanalysis.com/quote/hkg/0175/statistics/ ；市值換成 2026-12-21 收盤 13.84 港元的 149.292（搜狐轉述金融界）https://www.sohu.com/a/1117837590_114984", "淨現金與營收沿用頁面值；營業利益率 4.5%、前瞻 P/E 5.3 倍，是同業中唯一明顯獲利者")
+inp("evs_leap", "EV ÷ 營收：零跑汽車 9863.HK（2026-12-08）", "x", None, 0.17, None, "Derived",
+    "stockanalysis 頁面（收盤 26.70 港元，2026-12-08）：市值 37.962、企業價值 15.851 十億港元、EV ÷ 營收 0.17、前瞻本益比 9.8 倍 https://stockanalysis.com/quote/hkg/9863/financials/ratios/", "第一輪用 10 月 20 日的 0.31 倍（股價 35.34 港元），之後股價跌約 24% 且第三季財報更新了淨現金與營收；12 月 23 日收盤價未查到，股價須再漲約 40% 才會高過吉利、改變中位數")
+inp("evs_nio", "EV ÷ 營收：蔚來 9866.HK（2026-12-23）", "x", None, "=(62.88+53.761-67.37)/131.74", None, "Derived",
+    "企業價值 62.88、市值 67.37、營收 131.74（十億港元）：stockanalysis 頁面 2026-10-21 https://stockanalysis.com/quote/hkg/9866/statistics/ ；市值換成 2026-12-23 收盤 21.42 港元的 53.761（金融界）https://finance.jrj.com.cn/2026/12/23170359625042.shtml", "淨現金與營收沿用頁面值（第三季財報前）")
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "HK$", None, 103.27, None, "Interested-party", SAS + "：25 位分析師平均 103.27 港元、共識「買進」", "頁面 2026-12-05，晚於股價基準日；只作對照，不進模型", DV)
 
-FAM = [("mkt_fy26", "中國乘用車國內零售 2026（萬台；線模型）"), ("mkt_fy30", "中國乘用車國內零售 2030（萬台；線模型）"), ("dshr_fy30", "比亞迪國內份額 FY2030"),
+sec("F. 2027 年海外銷量（v0.2 新增：改用公司月銷量與公司目標設定）")
+for s, v in (("A", 2500000), ("B", 2280000), ("C", 2060000)):
+    inp(f"ovs_fy27_{s}", f"情境 {s}：海外銷量 FY2027", "台", 2060000 if s == "B" else None, v, 2500000 if s == "B" else None, "Assumed",
+        "樂觀＝公司 2027 年目標 250 萬輛；保守＝2026 年 10–11 月海外月銷 17.2 萬台年化 206 萬台；基準＝兩者中點。" + "路透社〔2026-09-08，騰訊新聞轉述〕引德意志銀行與花旗整理的管理層會議：2027 年海外出貨預計超過 250 萬輛、2026 年目標 190–200 萬輛（非公司公告）https://news.qq.com/rain/a/20260909A0CWER00 ；https://www.guandian.cn/m/show/598487",
+        "公司目標屬 Interested-party；公司 2026 年目標由 130 萬輛一路上調，實際約 186 萬輛")
+
+FAM = [("ovs_fy27", "海外銷量 FY2027（台）"), ("mkt_fy26", "中國乘用車國內零售 2026（萬台；線模型）"), ("mkt_fy30", "中國乘用車國內零售 2030（萬台；線模型）"), ("dshr_fy30", "比亞迪國內份額 FY2030"),
        ("ovs_fy30", "海外銷量 FY2030（台）"), ("rpv_g", "每台汽車分部營收年變動"), ("agm", "汽車分部毛利率 FY2027 起")]
 
 # ---------------- Hist 資料 ----------------
@@ -356,7 +362,7 @@ def build(path, ov=None, sens=None, rev=None):
                 w("mkt", f"=mkt_fy26_{s}*(mkt_fy30_{s}/mkt_fy26_{s})^({n}/4)")
                 w("dshr", f"={F('dshr')}+(dshr_fy30_{s}-{F('dshr')})*{m}/4")
                 w("dom", f"={cell('mkt')}*10000*{cell('dshr')}")
-                w("ovs", f"={F('ovs')}*(ovs_fy30_{s}/{F('ovs')})^({m}/4)")
+                w("ovs", f"=ovs_fy27_{s}*(ovs_fy30_{s}/ovs_fy27_{s})^({m - 1}/3)")
                 w("vol", f"={cell('dom')}+{cell('ovs')}")
                 w("rpv", f"={prev('rpv')}*(1+rpv_g_{s})")
                 w("auto", f"={cell('vol')}*{cell('rpv')}/100"); w("hs", f"={prev('hs')}*(1+g_hs)"); w("oth", 0)
@@ -387,7 +393,7 @@ def build(path, ov=None, sens=None, rev=None):
             P[f"{COL[y]}{R['agm']}"] = {2024: 0.223, 2025: 0.2049}[y]
         P.cell(R["mkt"], 2, "FY2026、2030＝線模型下游取數（城市 NOA 新車數 ÷ 滲透率）；其餘年幾何內插與外推；歷史年未取得")
         P.cell(R["dshr"], 2, "FY2026＝國內銷量 ÷ 零售；FY2027–30 線性到情境值，其後持平")
-        P.cell(R["ovs"], 2, "FY2026＝1–11 月實績＋12 月假設；FY2027–30 幾何成長到情境值，其後持平；歷史年未建")
+        P.cell(R["ovs"], 2, "FY2026＝1–11 月實績＋12 月假設；FY2027 為情境值（月銷年化到公司目標之間），FY2028–30 幾何成長到 FY2030 情境值，其後持平；歷史年未建")
         P.cell(R["vol"], 2, "FY2026＝前三季＋10、11 月實績＋12 月假設；FY2027 起＝國內＋海外")
         P.cell(R["rpv"], 2, "FY2026＝汽車分部推得值；FY2027 起逐年 ×(1＋年變動)")
         P.cell(R["auto"], 2, "FY2026＝合併營收 − 手機部件（季度分部未揭露）；FY2027 起＝銷量 × 每台營收")
@@ -626,9 +632,9 @@ def build(path, ov=None, sens=None, rev=None):
     # ---------------- README（工作表；文字由公式組字） ----------------
     bid = sens["build_id"] if sens else "（基準檔）"
     RD["A1"] = f"比亞迪 BYD（1211.HK）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-12-01（2026 年第三季報告、11 月產銷快報）；成品日 2026-12-07；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（H 股收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
-    RD["A3"] = "命題：比亞迪是靠賣車賺錢的智慧車車廠，輔助駕駛（天神之眼）隨車標配、沒有單獨收費的營收；股價由「國內份額守不守得住、海外銷量能長多快、汽車分部毛利率能否維持兩成」決定——汽車分部營收＝（中國乘用車國內零售〔線模型〕× 國內份額＋海外銷量）× 每台營收"
-    RD["A4"] = (f'="在汽車分部毛利率 FY2027 起 "&TEXT(agm_B,"0.0%")&"、國內份額 FY2030 "&TEXT(dshr_fy30_B,"0.0%")&"、海外銷量 FY2030 "&TEXT(ovs_fy30_B/10000,"0")&" 萬台、同業 EV ÷ 營收中位數 "&TEXT(evs_med,"0.00")&" 倍且不另調整的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬人民幣）；投資建議 "&Val!B{r_rec}')
+    RD["A2"] = '="資料截止日 2026-12-01（2026 年第三季報告、11 月產銷快報）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（H 股收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A3"] = "命題：比亞迪是靠賣車賺錢的智慧車車廠，輔助駕駛（天神之眼）隨車標配、沒有單獨收費的營收；股價由「國內份額守不守得住、海外銷量能長多快、汽車分部毛利率能否維持兩成」決定；上檔只來自低折現率下的現金流折現，同業比較低於現價——汽車分部營收＝（中國乘用車國內零售〔線模型〕× 國內份額＋海外銷量）× 每台營收"
+    RD["A4"] = (f'="在汽車分部毛利率 FY2027 起 "&TEXT(agm_B,"0.0%")&"、國內份額 FY2030 "&TEXT(dshr_fy30_B,"0.0%")&"、海外銷量 FY2027 "&TEXT(ovs_fy27_B/10000,"0")&" 萬台、FY2030 "&TEXT(ovs_fy30_B/10000,"0")&" 萬台、同業 EV ÷ 營收中位數 "&TEXT(evs_med,"0.00")&" 倍且不另調整的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬人民幣）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 港元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"。WACC／ke／g／RONIC＝"&Val!B{r_wk}&"；每股淨現金 "&TEXT(Val!B{r_ncps},"0.00")&" 港元；比亞迪現行 EV ÷ 近四季營收 "&TEXT(Val!B{r_evs},"0.00")&" 倍、同業中位數 "&TEXT(evs_med,"0.00")&" 倍；現價 ÷ FY2027 EPS "&TEXT(Val!B{r_pe},"0.0")&" 倍"'
     RD["A6"] = "失效條件（可觀察）：單季全公司毛利率連兩季低於 16%；月度國內銷量（總銷量 − 海外）連三個月年減超過 20%；月度海外銷量連三個月低於 12 萬台；應付票據單季減少超過 300 億人民幣而營收未下滑"
     RD["A7"] = "範圍：不讀 Siliconomics／Tokenomics／Wattonomics（算力線）；車用晶片（含自研晶片）規格與成本不在本模型；手機部件分部（比亞迪電子）只用成長率與毛利率。HTML 展示層見 dist/ 同名 .html"
@@ -683,7 +689,7 @@ def in_val(k, col): return in_row(k)[{"lo": 3, "base": 4, "hi": 5}[col]]
 def fingerprint():
     return hashlib.sha1(json.dumps([r for r in ROWS], ensure_ascii=False, default=str).encode()).hexdigest()[:10]
 
-NUMV = {"beta": {"lo": (0.67 * 0.39 + 0.33 + 0.67 * 0.53 + 0.33) / 2 - 0.3, "hi": (0.67 * 0.39 + 0.33 + 0.67 * 0.53 + 0.33) / 2 + 0.3}}
+NUMV = {"beta": {"lo": (0.67 * 0.39 + 0.33 + 0.67 * 0.56 + 0.33) / 2 - 0.3, "hi": (0.67 * 0.39 + 0.33 + 0.67 * 0.56 + 0.33) / 2 + 0.3}}
 def rating(u): return "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
 
 def scan_names(path):
@@ -728,7 +734,7 @@ def main():
         cases.append(dict(drv=drv, set=st, key=key, **v)); print(drv, round(v["tp"], 3), v["rt"], round(v["gate"]))
     v9.pop("wacc", None)
     cases.append(dict(drv="WACC 9%（基準 WACC 拉到 9%）", set=f"wacc_adj＝{adj9:.4f}", key="wacc_adj", **v9)); print("WACC 9%", v9)
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1   # 用換價後的現價
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), gate=base["gate"]))
     # 反解：格點搜尋（兩輪），找使上檔＝0、升一級、降一級的值
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -818,7 +824,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 {RD['A2'].value}｜build_id `{bid}`｜成品 `dist/{NAME}`（LibreOffice 重算，錯誤值 0）
 
-港交所主板（H 股 1211）與深交所（A 股 002594）兩地上市；財報人民幣（中國企業會計準則）、股價與目標價港元（H 股；以收盤檔 2026-11-20 的 HKD=X 與 CNY=X 換算，1 人民幣＝{inv('fx_hk'):.4f} 港元）。A 股不在收盤檔，市值以 H 股價 × 總股數近似。本 README 的數字由 `build_byd.py` 從重算後的成品讀出產生，不手寫。
+港交所主板（H 股 1211）與深交所（A 股 002594）兩地上市；財報人民幣（中國企業會計準則）、股價與目標價港元（H 股；以收盤檔 {str(inv('px_date'))[:10]} 的 HKD=X 與 CNY=X 換算，1 人民幣＝{inv('fx_hk'):.4f} 港元）。A 股不在收盤檔，市值以 H 股價 × 總股數近似。本 README 的數字由 `build_byd.py` 從重算後的成品讀出產生，不手寫。
 
 **{RD['A8'].value}**
 
@@ -838,10 +844,10 @@ def write_readme(path, VR, PR, bid, sens, revs):
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(base_tp)} 港元**（DCF {f2(g(f"B{VR['dcf']}"))}、Comparable {f2(g(f"B{VR['cmp']}"))}），現價 {f2(px)}（2026-11-20 H 股收盤），上檔 {pc(g(f"B{VR['up']}"))}，估值評等 **{base_rt}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 自由現金流扣股利 {gate_b:,.0f} 百萬人民幣）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{f2(base_tp)} 港元**（DCF {f2(g(f"B{VR['dcf']}"))}、Comparable {f2(g(f"B{VR['cmp']}"))}），現價 {f2(px)}（{str(inv('px_date'))[:10]} H 股收盤），上檔 {pc(g(f"B{VR['up']}"))}，估值評等 **{base_rt}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 自由現金流扣股利 {gate_b:,.0f} 百萬人民幣）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 收支關卡口徑：FCFF 扣現金股利；FY2026 前三季用實際營業現金流 − 資本支出（{inv('ocf_9m'):,.0f} − {inv('cx_9m'):,.0f}），第四季起用模型；FY2026 合計 {P[f"F{PR['B']['fcfad']}"].value:,.0f}。關卡公式為 `SUM(PL!F{PR['B']['fcfad']}:J{PR['B']['fcfad']})`，Val 頁另有「收支關卡 − 五格相加」檢查列（應為 0）。Sens {len(sens['cases'])} 案中有 {len(gneg)} 案的關卡為負。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC；人民幣現金流、人民幣 10 年期 rf，g 受 rf 上限）50%＋Comparable 50%（同業 4 家 EV ÷ 近四季營收中位數 {inv('evs_med'):.3f} 倍 × FY2027 營收＋淨現金；**Comparable 取用年度 FY2027**）。相對倍數係數 1.00（未調整：缺同期歷史相對倍數；第五批統一口徑）；Sens 另列 0.5 與 0。
-- 同業（全部 2026-11-20 收盤，取本專案已核對模型的同口徑值）：理想 {inv('evs_li'):.2f}、小鵬 {inv('evs_xpeng'):.2f}、Tesla {inv('evs_tsla'):.2f}、小米 {inv('evs_xm'):.2f}；中位數落在小鵬與小米之間，Tesla 只影響排序。**報價日未取得（收盤檔沒有，不納入中位數）：** 吉利 0175.HK、零跑 9863.HK、蔚來 9866.HK（資料商頁面值 {inv('evs_geely'):.2f}／{inv('evs_leap'):.2f}／{inv('evs_nio'):.2f}，只作對照）、長城、長安、奇瑞（未取數）。前瞻 P/E 不用：同業多數虧損或接近損益兩平，`physical_ai/` 內能取同口徑 FY2027 EPS 的獲利車廠只有 Tesla。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC；人民幣現金流、人民幣 10 年期 rf，g 受 rf 上限）50%＋Comparable 50%（同業 5 家 EV ÷ 近四季營收中位數 {inv('evs_med'):.3f} 倍 × FY2027 營收＋淨現金；**Comparable 取用年度 FY2027**）。相對倍數係數 1.00（未調整：缺同期歷史相對倍數；第五批統一口徑）；Sens 另列 0.5 與 0。
+- 同業（5 家中國車廠）：理想 {inv('evs_li'):.2f}、小鵬 {inv('evs_xpeng'):.2f}、蔚來 {inv('evs_nio'):.2f}（以上 2026-12-23）、吉利 {inv('evs_geely'):.2f}（2026-12-21）、零跑 {inv('evs_leap'):.2f}（2026-12-08；12 月 23 日收盤未查到）。第一輪用的零跑 0.31 是 10 月 20 日的舊值，剛好又是中位數；換成同期報價後中位數由 0.31 降到 {inv('evs_med'):.2f}，評等由買進變中立。Tesla 與小米 v0.1 列入中位數、v0.2 改為只作對照。長城、長安、奇瑞未取數。前瞻 P/E 不用：同業多數虧損或接近損益兩平；唯一明顯獲利的吉利約 5.3 倍，也低於比亞迪。
 - 淨現金（DCF 與 Comparable 同口徑）：現金及交易性金融資產 {inv('cash_v'):,.0f} − 有息借款 {inv('debt_v'):,.0f} − 租賃 {inv('lease_v'):,.0f} ＋ 非營業權益投資（帳面）{inv('inv_v'):,.0f} − 少數股東權益（帳面）{inv('mi_v'):,.0f} ＝ {DB['B10'].value:,.0f} 百萬人民幣（每股 {f2(g(f"B{VR['ncps']}"))} 港元）。應付帳款＋應付票據為市值的 {g(f"B{VR['pay']}")*100:.0f}%，列營運資金、不列淨債務。
 - 比亞迪現行 EV ÷ 近四季營收 {g(f"B{VR['evs']}"):.2f} 倍（相對同業中位數 {g(f"B{VR['rel']}"):.2f}）；加權目標價隱含 EV ÷ FY2027 營收 {g(f"B{VR['ievs']}"):.2f} 倍、÷ 情境 B FY2027 EPS {g(f"B{VR['tpe']}"):.1f} 倍；現價 ÷ FY2026 EPS {g(f"B{VR['pe26']}"):.1f} 倍、÷ FY2027 EPS {g(f"B{VR['pe']}"):.1f} 倍。賣方 25 位平均目標價 {inv('cons_tp'):.2f} 港元（資料商頁面 2026-12-05，晚於股價基準日，只作對照）。
 - 期間：評價日 2026-12-31 到目標時點一年；持有期間（股價日到目標時點）{g(f"B{VR['pd2']}"):.2f} 年；上檔空間不是年化報酬。
@@ -870,9 +876,9 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 ## 主要假設（In 頁；Assumed／Analogy 皆給區間）
 - 汽車分部毛利率 FY2027 起：情境 A／B／C {inv('agm_A')*100:.1f}%／{inv('agm_B')*100:.1f}%／{inv('agm_C')*100:.1f}%（Assumed；FY2024 22.3%、FY2025 20.5%）。
-- 國內份額 FY2030：{inv('dshr_fy30_A')*100:.1f}%／{inv('dshr_fy30_B')*100:.1f}%／{inv('dshr_fy30_C')*100:.1f}%；海外銷量 FY2030：{inv('ovs_fy30_A')/10000:,.0f}／{inv('ovs_fy30_B')/10000:,.0f}／{inv('ovs_fy30_C')/10000:,.0f} 萬台；每台營收年變動 {inv('rpv_g_A')*100:+.0f}%／{inv('rpv_g_B')*100:+.0f}%／{inv('rpv_g_C')*100:+.0f}%（Assumed）。
+- 國內份額 FY2030：{inv('dshr_fy30_A')*100:.1f}%／{inv('dshr_fy30_B')*100:.1f}%／{inv('dshr_fy30_C')*100:.1f}%；海外銷量 FY2027：{inv('ovs_fy27_A')/10000:,.0f}／{inv('ovs_fy27_B')/10000:,.0f}／{inv('ovs_fy27_C')/10000:,.0f} 萬台、FY2030：{inv('ovs_fy30_A')/10000:,.0f}／{inv('ovs_fy30_B')/10000:,.0f}／{inv('ovs_fy30_C')/10000:,.0f} 萬台；每台營收年變動 {inv('rpv_g_A')*100:+.0f}%／{inv('rpv_g_B')*100:+.0f}%／{inv('rpv_g_C')*100:+.0f}%（Assumed）。
 - 中國乘用車國內零售 2026／2030（萬台，線模型 v0.2）：情境 A {inv('mkt_fy26_A'):,.0f}／{inv('mkt_fy30_A'):,.0f}、B {inv('mkt_fy26_B'):,.0f}／{inv('mkt_fy30_B'):,.0f}、C {inv('mkt_fy26_C'):,.0f}／{inv('mkt_fy30_C'):,.0f}（Derived）。
-- 折現：rf {inv('rf')*100:.2f}%（人民幣 10 年期，逾期、跨模型一致）、β {inv('beta'):.3f}（stockanalysis 0.39 與 Yahoo 0.53 兩來源的 Blume 調整後中位數；Yahoo 頁面逾期）、ERP 5%、中國國家風險 0.91%、kd＝rf＋1pt、g＝MIN(3%, rf)、RONIC＝WACC。
+- 折現：rf {inv('rf')*100:.2f}%（人民幣 10 年期，逾期、跨模型一致）、β {inv('beta'):.3f}（自身 0.39 與 5 家中國車廠中位數 0.56，Blume 調整後中位數）、ERP 5%、中國國家風險 0.91%、kd＝rf＋1pt、g＝MIN(3%, rf)、RONIC＝WACC。
 - 評價日股數 {inv('sh_v'):,.1f} 百萬股（總股本；庫存股未扣，股數未取得）；12 個月股利 {inv('dps_tgt'):.3f} 人民幣（FY2025 每 10 股 3.58 元）。
 
 ## 承重 Assumed 驅動與可證偽指標
@@ -880,7 +886,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 |---|---|
 | 汽車分部毛利率（agm、gm_q4） | 年報、半年報汽車分部毛利率；季度全公司毛利率（2026 第三季 18.0%） |
 | 國內份額（dshr_fy30） | 月度（總銷量 − 海外）÷ 乘聯會月零售 |
-| 海外銷量（ovs_fy30） | 月度海外銷量（2026 年 11 月 172,834） |
+| 海外銷量（ovs_fy27、ovs_fy30） | 月度海外銷量（2026 年 11 月 172,834） |
 | 每台汽車分部營收（rpv_g） | 半年報汽車分部營收 ÷ 銷量 |
 | 同業倍數與相對倍數（evs_med、rel_k） | 比亞迪 EV ÷ 近四季營收對同業中位數（現行 {g(f"B{VR['evs']}"):.2f} 對 {inv('evs_med'):.2f}） |
 | 資本支出收斂（cx_fy30） | 季報購建長期資產現金支出 ÷ 營收（2026 前三季 15.4%） |
@@ -888,7 +894,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 失效條件：{RD['A6'].value.split('：', 1)[1]}。各 Sens 案例的估值評等出現「{'、'.join(rts)}」。
 
-**區間穩健性：** 基準評等為{base_rt}，距最近級距邊界 {g(f"B{VR['dist']}"):.1f} 個百分點；Sens 共 {len(sens['cases'])} 案中有 {len(diff)} 案的估值評等與基準不同（最低 {min(c['tp'] for c in sens['cases']):.2f} 港元：{min(sens['cases'], key=lambda c: c['tp'])['drv']}；最高 {max(c['tp'] for c in sens['cases']):.2f} 港元：{max(sens['cases'], key=lambda c: c['tp'])['drv']}）。{'評等只在點值成立，**不穩健**。' if diff else '各案評等相同。'}反解：汽車分部毛利率三情境同時平移 {rtxt('vm_sh', '現價', lambda v: f'{v*100:+.1f}pt')} 時目標價等於現價，平移 {rtxt('vm_sh', '降一級', lambda v: f'{v*100:+.1f}pt')} 即降一級；WACC 加 {rtxt('wacc_adj', '降一級', lambda v: f'{v*100:+.1f}pt')} 即降一級、加 {rtxt('wacc_adj', '現價', lambda v: f'{v*100:+.1f}pt')} 時目標價等於現價；情境 B 國內份額 FY2030 降到 {rtxt('dshr_fy30_B', '降一級', lambda v: f'{v*100:.1f}%')} 即降一級。
+**區間穩健性：** 基準評等為{base_rt}，距最近級距邊界 {g(f"B{VR['dist']}"):.1f} 個百分點；Sens 共 {len(sens['cases'])} 案中有 {len(diff)} 案的估值評等與基準不同（最低 {min(c['tp'] for c in sens['cases']):.2f} 港元：{min(sens['cases'], key=lambda c: c['tp'])['drv']}；最高 {max(c['tp'] for c in sens['cases']):.2f} 港元：{max(sens['cases'], key=lambda c: c['tp'])['drv']}）。{'評等只在點值成立，**不穩健**。' if diff else '各案評等相同。'}反解：汽車分部毛利率三情境同時平移 {rtxt('vm_sh', '現價', lambda v: f'{v*100:+.1f}pt')} 時目標價等於現價，平移 {rtxt('vm_sh', '降一級', lambda v: f'{v*100:+.1f}pt')} 即降一級；WACC 加 {rtxt('wacc_adj', '降一級', lambda v: f'{v*100:+.1f}pt')} 即降一級、加 {rtxt('wacc_adj', '現價', lambda v: f'{v*100:+.1f}pt')} 時目標價等於現價；情境 B 國內份額 FY2030 降到 {rtxt('dshr_fy30_B', '現價', lambda v: f'{v*100:.1f}%')} 時目標價等於現價。
 
 ## 敏感度（整本重算；Sens 頁；影響最大的 12 項）
 | 驅動 | 設定 | 鍵 | 加權目標價 | 相對基準 | 估值評等 | 收支關卡（情境 B） |
@@ -908,10 +914,11 @@ def write_readme(path, VR, PR, bid, sens, revs):
 ## 限制與未取得資料
 - 未取得：季度分部營收、汽車分部 2026 年毛利率、國內與海外的單價與毛利、受限現金、庫存股股數、應付債券面額、FY2023–FY2024 期末營運資金明細；FY2023、FY2024 銷量與歷年股利本輪未回原文核對。
 - 歷史營業利益與費用拆分採資料商（S&P）重編口徑，與中國準則「營業利潤」不同（後者含財務費用、投資收益、資產減值）；稅前利益、所得稅、歸母淨利與公司報告一致。折舊攤銷取自資料商。
-- 同業只有 4 家在收盤檔，少於 8 家，不做迴歸；Tesla 倍數遠高於中國車廠。
-- β 第二來源（Yahoo）頁面逾期；兩來源都偏低，使 WACC 低、DCF 高。README 已列 WACC 9% 時的評等。
+- 同業 5 家、少於 8 家，不做迴歸；吉利為 2026-12-21、零跑為 2026-12-08 的報價，蔚來的淨現金與營收仍是第三季財報前的值。
+- 2027 年海外目標 250 萬輛來自券商整理的管理層會議（路透社報導的轉述），公司沒有正式公告。
+- β 兩來源都偏低，使 WACC 低、DCF 高。README 已列 WACC 9% 時的評等。
 - 12 月銷量與第四季毛利率為假設；現價日後的事件（含 12 月初股價下跌）未納入。
-- 未做：未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）。
+- 2026-12-24 已由未參與製作的代理重查：換掉停在 10 月的零跑倍數後，評等由買進改為中立。
 
 ## 核對結果（建置後執行；指令見下）
 CHECKS_PLACEHOLDER
@@ -936,7 +943,8 @@ python3 tools/model_governance/excel_names.py --check physical_ai/byd/dist/{NAME
 ```
 
 ## 版本紀錄
-- v0.1（2026-12-07）：初版。
+- v0.2（2026-12-24）：同業改為 5 家中國車廠（移除 Tesla、小米），EV ÷ 營收中位數 0.86 → {inv('evs_med'):.2f} 倍（報價換到 12 月；第一輪曾用 0.31）；2027 年海外銷量改用月銷年化與公司目標的中點 228 萬台（原約 209 萬台）；β 第二來源由 2024 年的過期頁面改為同業中位數（0.638 → 0.648）。加權目標價 {f2(base_tp)}、上檔 {pc(g(f"B{VR['up']}"))}、估值評等 {base_rt}。
+- v0.1（2026-12-07）：初版（以 12 月 23 日收盤 56.55 計：加權目標價 100.69、上檔 +78.1%、強力買進）。
 """
     chk_path = os.path.join(HERE, "checks.txt")
     chk = open(chk_path).read().strip() if os.path.exists(chk_path) else "尚未執行（建置後跑下列指令，結果寫入 checks.txt 再重產本檔）。"

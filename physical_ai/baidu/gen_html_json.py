@@ -41,13 +41,13 @@ STD = list("CDEFGHIJ")          # PL：C＝FY2023 … J＝FY2030（標準損益�
 FCS = list("FGHIJKLMNO")        # FY2026 起
 def pl(k, s="B", c1="C", c2="O"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VT = dict(core="本業：通用業務（不含 Apollo Go）EV（倍數 × FY2027 營業利益，RMB m）", iq="愛奇藝 EV（EV／營收 × FY2027 營收，RMB m）",
+VT = dict(core="本業：通用業務（不含 Apollo Go）EV（倍數 × FY2028 營業利益，RMB m）", iq="愛奇藝 EV（EV／營收 × FY2027 營收，RMB m）",
           apo="實體 AI：Apollo Go 分部 DCF（目標時點，RMB m）", lti="長期投資（帳面值 × 計入比例，RMB m）", gross="分部與投資合計（RMB m）",
           hd="− 控股折價（RMB m）", nct="＋目標時點淨現金（FY2027 年底，RMB m）", nci="− 少數股東權益（帳面值，RMB m）", eq="股權價值（RMB m）",
           ads="ADS 數（百萬；評價日股數 ÷ 8）", tps="各情境目標價（分部加總每 ADS，美元）", apps="其中：實體 AI 分部（Apollo Go）每 ADS（美元）",
-          cmps="其中：其他（本業、愛奇藝、投資、淨現金、少數股東）每 ADS（美元）",
+          cmps="其中：其他（本業、愛奇藝、昆崙芯、投資、淨現金、少數股東）每 ADS（美元）",
           tp="加權目標價（美元／ADS；分部加總）", dcf="實體 AI 分部 DCF 每 ADS（情境加權）",
-          cmp="倍數與資產負債項目每 ADS（情境加權；本業與愛奇藝倍數、長期投資、淨現金、少數股東）", px="現價（In 頁 px）", up="上檔空間",
+          cmp="倍數與資產負債項目每 ADS（情境加權；本業與愛奇藝倍數、昆崙芯、長期投資、淨現金、少數股東）", px="現價（In 頁 px）", up="上檔空間",
           rt="估值評等（只看上檔空間）", gate="收支關卡：FY2026–FY2030 FCFF 扣股利合計（RMB m；情境 A／B／C）", gj="入不敷出判定", rec="投資建議",
           dist="距最近級距邊界（百分點）", bnd="翻轉目標價：升一級／降一級", segh="分部表（情境 B；占總價值＝÷ 股權價值）",
           apsw="實體 AI 分部價值從情境 C 到情境 A 的每 ADS 變動（美元）", aprev="實體 AI 分部占營收 FY2026（模型推算）", aprev30="實體 AI 分部占營收 FY2030（情境 B）",
@@ -56,8 +56,8 @@ VT = dict(core="本業：通用業務（不含 Apollo Go）EV（倍數 × FY2027
           gpm30="Apollo Go 每付費英里毛利 FY2030（US$；價格 − 單位營運成本；情境 A／B／C）",
           a1="上檔歸因：實體 AI 分部（Apollo Go）貢獻", a2="上檔歸因：本業與其他（未調整倍數）貢獻", a3="上檔歸因：相對倍數調整貢獻",
           cash="現價隱含：每 ADS 淨現金（2026-09-30 淨現金 ÷ ADS ÷ 匯率，美元）", mkt="現價隱含：營運分部與投資的價值（市值 − 淨現金 ＋ 少數股東，RMB m）",
-          impm="現價隱含：本業 EV／EBIT（假設愛奇藝、Apollo Go、長期投資照情境 B）", pd2="期間：持有（股價日 → 目標價時點，年）",
-          wk="集團 WACC／ke／Apollo Go 折現率／g", pe="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS（美元）", pe0="現行前瞻 P/E：現價 ÷ 情境 B FY2027 EPS（美元）")
+          impm="現價隱含：本業 EV／EBIT（假設愛奇藝、Apollo Go、昆崙芯、長期投資照情境 B）", pd2="期間：持有（股價日 → 目標價時點，年）",
+          wk="集團 WACC／ke／Apollo Go 折現率／g", kl="昆崙芯持股（100% 股權價值 × 持股比例，RMB m）", dx="對照（不進目標價）：整體 DCF 每 ADS（美元；情境 A／B／C）", dxs="對照：整體 DCF 對現價", dxd="對照：分部加總目標價 ÷ 整體 DCF − 1", pe="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS（美元）", pe0="現行前瞻 P/E：現價 ÷ 情境 B FY2027 EPS（美元）")
 VR = {k: find(V, t) for k, t in VT.items()}
 SEG0 = VR["segh"] + 2; SEG1 = find(V, "分部表：股權價值合計")
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
@@ -126,14 +126,14 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：本業 EV／EBIT 倍數（情境 B ", iv("mult_B", "n1"), " 倍，同業報價日未取得）、線上行銷 FY2027 年增 ", iv("goms_B", "p0"), "、其他營收（不含 Apollo Go）FY2027 年增 ",
+        ["承重變數：本業 EV／EBIT 倍數（情境 B ", iv("mult_B", "n1"), " 倍，四家中國網路同業中位數）、線上行銷 FY2027 年增 ", iv("goms_B", "p0"), "、其他營收（不含 Apollo Go）FY2027 年增 ",
          iv("goth_B", "p0"), "；Apollo Go 讀Robotaxi 線模型 中國基準。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 美元，對現價 ", iv("px", "n2"), " 美元上檔 ", vv("up", "B", "sp1"), "；估值評等", vv("rt"), "、投資建議", vv("rec"),
          "。情境 A／B／C 目標價 ", vv("tps", "B", "n2"), "／", vv("tps", "C", "n2"), "／", vv("tps", "D", "n2"), "。"],
-        ["市場定價：每 ADS 淨現金 ", vv("cash", "B", "n2"), " 美元，接近現價；現價隱含本業 EV／EBIT 只有 ", vv("impm", "B", "n1"), " 倍。"],
+        ["市場定價：每 ADS 淨現金 ", vv("cash", "B", "n2"), " 美元，接近現價；其他項目照情境 B 時，現價隱含本業 EV／EBIT ", vv("impm", "B", "n1"), " 倍。"],
         "@README!A6",
         ["Apollo Go（情境 B）：FY2030 等效車隊 ", vv("fl30", "C", "n0"), " 台、每付費英里毛利 ", vv("gpm30", "C", "n3"), " 美元、營業利益 ", vv("apop30", "C", "n0"), " 百萬元。"],
         "@README!A7"]},
@@ -155,7 +155,7 @@ valuation = {"id": "valuation", "title": "估值（分部加總）", "blocks": [
      "rowgen": {"sheet": "Val", "rows": f"{VR['core']}-{VR['cmps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"],
                 "row_fmt": {str(VR[k]): {c: "n2" for c in "BCDE"} for k in ("tps", "apps", "cmps", "ads")}}},
     {"type": "table", "caption": "實體 AI 占比與 Apollo Go（情境 A／B／C）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@Val!A{VR[k]}"] + [f"@Val!{c}{VR[k]}|{f}" for c in "BCD"] for k, f in (("gate", "n0"), ("apop30", "n0"), ("fl30", "n0"), ("gpm30", "n3"))]
+     "rows": [[f"@Val!A{VR[k]}"] + [f"@Val!{c}{VR[k]}|{f}" for c in "BCD"] for k, f in (("gate", "n0"), ("dx", "n2"), ("apop30", "n0"), ("fl30", "n0"), ("gpm30", "n3"))]
              + [[f"@Val!A{VR[k]}", vv(k, "B", f), "", ""] for k, f in (("aprev", "p2"), ("aprev30", "p2"), ("apval", "p1"), ("coreval", "p1"), ("ncval", "p1"), ("apsw", "n2"))]},
     {"type": "h3", "text": "折現率（Apollo Go 分部 DCF 使用）"},
     {"type": "kv", "items": [[f"@DCF!A{DK['ke']}", f"@DCF!B{DK['ke']}|p2"], [f"@DCF!A{DK['kd']}", f"@DCF!B{DK['kd']}|p2"], [f"@DCF!A{DK['wacc']}", f"@DCF!B{DK['wacc']}|p2"],
@@ -167,7 +167,7 @@ valuation = {"id": "valuation", "title": "估值（分部加總）", "blocks": [
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("ap_prem", "p1"), ("sh_v", "n0"), ("cash_v", "n0"), ("debt_v", "n0"), ("lease_v", "n0"), ("lti_v", "n0"), ("mi_v", "n0"))]
              + [[f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n0", "", ""]]},
     {"type": "table", "caption": "上檔歸因與隱含倍數", "head": ["項目", "數值"],
-     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("cash", "n2"), ("mkt", "n0"), ("impm", "n2"), ("pd2", "n2"), ("pe", "n1"), ("pe0", "n1"), ("wk", ""))]},
+     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("dxs", "sp1"), ("dxd", "sp1"), ("cash", "n2"), ("mkt", "n0"), ("impm", "n2"), ("pd2", "n2"), ("pe", "n1"), ("pe0", "n1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業參考倍數（報價日未取得，只作對照，不進模型）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
      "rows": [[il(k), iv(k, "n1"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("pe_tcehy", "pe_baba", "pe_ntes", "pe_jd", "pe_kuai", "pe_bidu", "pe_med", "iq_mcap")]},
     {"type": "table", "collapse": True, "summary": "展開：倍數、折價與權重輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
@@ -220,7 +220,7 @@ drivers = {"id": "drivers", "title": "驅動因子：本業三條子列與 Apoll
     {"type": "h3", "text": "一、本業：線上行銷與其他（AI 雲等）"},
     {"type": "table", "caption": "有敏感度區間的參數（基準進主模型；低／高只用於敏感度頁）", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("goms_B", "p0"), ("gomsm_B", "p0"), ("gomsl_B", "p0"), ("goth_B", "p0"), ("gothm_B", "p0"), ("gothl_B", "p0"), ("mdl_B", "sp1"), ("mult_B", "n1"), ("cxn_B", "p0"), ("cx_lt", "p0"))]},
+              (("goms_B", "p0"), ("gomsm_B", "p0"), ("gomsl_B", "p0"), ("gbm_q4", "p1"), ("gbm_run", "p1"), ("kl_v_B", "n0"), ("goth_B", "p0"), ("gothm_B", "p0"), ("gothl_B", "p0"), ("mdl_B", "sp1"), ("mult_B", "n1"), ("cxn_B", "p0"), ("cx_lt", "p0"))]},
     {"type": "h3", "text": "二、愛奇藝"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("giq_B", "p0"), ("iqm_B", "p0"), ("evsq_B", "n2"))]},

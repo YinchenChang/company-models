@@ -1,4 +1,4 @@
-# 百度 Baidu（BIDU，Nasdaq ADS；港股 9888.HK）個股模型 v0.1 — AI實體應用 Project（線 1 Robotaxi；大型集團分部估值）
+# 百度 Baidu（BIDU，Nasdaq ADS；港股 9888.HK）個股模型 v0.2 — AI實體應用 Project（線 1 Robotaxi；大型集團分部估值）
 # 用法：python3 physical_ai/baidu/build_baidu.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/baidu/build_baidu.py --raw OUT  → 只寫一本（讀環境變數 BAIDU_OVERRIDE 的 JSON 覆寫 In 頁基準值）
 # 會計年度＝曆年（12 月決算，US GAAP，報表幣別人民幣）。金額：百萬人民幣（RMB m）；股數：百萬股（普通股；1 ADS＝8 股）；目標價：美元／ADS。
@@ -12,8 +12,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261207"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_百度個股模型_{VER}.xlsx"
 LINE_REL = "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx"
 LINE = os.path.join(ROOT, LINE_REL)
@@ -35,6 +35,9 @@ SWIQ = "Simply Wall St 愛奇藝持股頁（資料商；資料日 2026-12-04）h
 CITI = "老虎證券轉載花旗報告（2026-06-29；中國網路股一年前瞻 P/E 與扣現金 P/E）https://www.itiger.com/news/1106754947"
 YCL = "Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）"
 UST = "美國 10 年期公債殖利率 5.00%（2026-10-23；與 physical_ai/tesla、pony 同一取值，跨模型一致）"
+KLX = "昆崙芯估值：路透 2025-12-05（最近一輪私募 210 億元；經昆崙芯 IPO 摘要 2026-11-23 轉述 https://quantlogix.ai/quantlogix-ipo-brief-kunlunxin-2026-11-23）；南華早報 2026-05-08（目標至少 1,000 億元）https://www.scmp.com/tech/tech-trends/article/3352891/baidu-chip-unit-kunlunxin-eyes-us146b-valuation-hong-kong-ipo-sources"
+Q326P = "公司新聞稿：2026 年第三季財務報告（2026-11-16）https://ir.baidu.com/node/14996/pdf"
+PEERX = "本庫 software_ai/tencent、alibaba、kuaishou、pdd 模型（2026-12-23 收盤）：EV＝市值＋有息負債＋少數股東（含贖回負債）− 類現金 − 投資（依各模型計入比例），÷ 情境 B 2027 曆年營業利益"
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整（立場：中立彙整，但來源為賣方或演算法）"
 MD = "媒體轉述公司說法（立場：轉述發行公司）"
@@ -177,9 +180,9 @@ inp("lti_v", "長期投資（帳面值，2026-09-30）", "RMB m", None, 43127, N
 inp("lti_k", "長期投資計入比例", "x", 0.5, 0.7, 1.0, "Assumed", "股權投資流動性與帳面價值不確定；Q2'26 長期投資減損 464", "")
 inp("mi_v", "少數股東權益（帳面值，含可贖回少數股東權益；2026-09-30）", "RMB m", None, "=9223+12699", None, "Verified", Q326 + "：非控制權益 9,223、可贖回非控制權益（夾層權益）12,699", "主要為愛奇藝外部股東（統一口徑：以帳面值扣除）")
 inp("hd", "控股折價（套用於分部價值與長期投資，不含淨現金）", "%", 0.0, 0.10, 0.20, "Assumed", "大型集團分部加總慣用 10–20%；百度雙重股權、愛奇藝與長期投資流動性", "基準 10%")
-for s, v, lo, hi in (("A", 9.0, None, None), ("B", 7.0, 5.0, 9.0), ("C", 5.0, None, None)):
-    inp(f"mult_{s}", f"情境 {s}：本業 EV／EBIT 倍數（× FY2027 通用業務不含 Apollo Go 營業利益）", "x", lo, v, hi, "Assumed",
-        "同業報價日未取得（收盤檔無中國網路與廣告同業），以參考倍數設區間：見下方同業列（扣現金 P/E 中位數 8.0 倍，約當 EV／EBIT 6.4–6.8 倍）", "區間低、中、高＝情境 C、B、A；Comparable 取用年度 FY2027")
+for s, v, lo, hi in (("A", 10.2, None, None), ("B", 4.7, 1.2, 10.2), ("C", 1.2, None, None)):
+    inp(f"mult_{s}", f"情境 {s}：本業 EV／EBIT 倍數（× FY2028 通用業務不含 Apollo Go 營業利益）", "x", lo, v, hi, "Derived",
+        PEERX + "：騰訊 10.2、阿里巴巴 5.8、拼多多 3.5、快手 1.2 倍；中位數 4.7", "情境 A／B／C＝四家的最高／中位數／最低；分母是本庫模型的預估，不是共識。四家都扣掉投資與非流動金融資產（先前快手漏扣，5.8 倍 → 1.2 倍）。這是「現在的股價 ÷ 明年獲利」，目標價在 12 個月後，所以乘 FY2028。前版 7.0 倍（5–9）是自設")
 for s, v, lo, hi in (("A", 0.5, None, None), ("B", 0.35, 0.2, 0.5), ("C", 0.2, None, None)):
     inp(f"evsq_{s}", f"情境 {s}：愛奇藝 EV／營收倍數（× FY2027 愛奇藝營收）", "x", lo, v, hi, "Assumed",
         "愛奇藝報價日未取得；參考市值 4.14 億美元（2026-12-04，" + SWIQ + "）加淨負債後約 0.3–0.5 倍營收", "愛奇藝的現金與負債已在合併淨現金內，故以 EV 口徑估值")
@@ -211,6 +214,15 @@ inp("cons_rev26", "對照：共識 FY2026 營收（只作對照，不進模型�
 inp("cons_rev27", "對照：共識 FY2027 營收（只作對照，不進模型）", "RMB m", None, 133900, None, "Interested-party", SW, "", DV)
 inp("cons_ni27", "對照：共識 FY2027 盈餘（只作對照，不進模型）", "RMB m", None, 10800, None, "Interested-party", SW, "資料商未載明 GAAP 或 non-GAAP", DV)
 
+sec("G. 2026-12-24 補入：最近一季的利益率與昆崙芯持股")
+inp("gbm_q4", "FY2026 第四季百度通用業務營業利益率", "%", 0.0, 0.0268, 0.068, "Derived", "取第三季實績：營業利益 670 ÷ 營收 24,973＝2.7%（" + Q326P + "）", "高＝第三季 non-GAAP 6.8%（1,689 ÷ 24,973）；低 0% 為 Assumed。前版用前三季平均 9.5%")
+inp("gbm_run", "FY2027 起百度通用業務營業利益率起點（含 Apollo Go 虧損）", "%", 0.0268, 0.06, 0.0948, "Assumed", "最近兩季實績平均 7.6%（(3,131＋670) ÷ (25,183＋24,973)），第三季單季 2.7%、non-GAAP 6.8%；第三季 non-GAAP 利益率比去年同期（9.0%）低 2 個百分點，且高毛利的廣告仍在減少，所以基準取 6%（" + Q326P + "）", "低＝第三季單季；高＝前三季平均 9.5%（前版基準）；公司沒有給 2027 年利益率指引")
+inp("kl_own", "百度持有昆崙芯比例", "%", None, 0.5767, None, "Interested-party", "界面新聞稱 57.67%，經昆崙芯 IPO 摘要（2026-11-23）轉述 https://quantlogix.ai/quantlogix-ipo-brief-kunlunxin-2026-11-23", "另有報導約 59%；公開說明書未公布，未對照公司文件", "媒體轉述")
+for s, v, lo, hi, tg, nt in (("A", 100000, None, None, "Interested-party", "樂觀＝報導的上市目標下限；2026 年 6 月另有 500 億美元的報導，路透無法證實，不採用"),
+                             ("B", 39600, 21000, 100000, "Assumed", "基準＝最近一輪私募的營收倍數（210 億 ÷ 2025 年約 35 億元＝6.0 倍）× 2026 年營收約 66 億元（野村預測，鈦媒體轉述 https://www.tmtpost.com/8045729.html）＝396 億：只讓估值跟著營收長，不假設倍數上升。不用 210 億與 1,000 億的幾何平均，兩端差五倍，平均數本身沒有依據"),
+                             ("C", 21000, None, None, "Interested-party", "保守＝最近一輪私募估值")):
+    inp(f"kl_v_{s}", f"情境 {s}：昆崙芯 100% 股權價值", "RMB m", lo, v, hi, tg, KLX, nt + "。上市尚待證監會備案與港交所核准", "媒體轉述知情人士；擬上市公司與承銷商有動機報高估值")
+inp("wx", "整體 DCF 核對用折現率（只作核對，不進目標價）", "%", None, 0.09, None, "Assumed", "本庫統一口徑的 9% 案例；集團 WACC 只有約 7%，用來折現整家公司會偏樂觀", "")
 
 def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     ov = ov or {}
@@ -243,7 +255,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     FAM = [("fgn", "等效車隊年增 FY2027"), ("fg", "等效車隊年增 FY2028–FY2030"), ("fglt", "等效車隊年增 FY2031–FY2035"), ("um", "稼動率乘數"), ("pm", "價格乘數"),
            ("om", "營運成本乘數"), ("goms", "線上行銷年增 FY2027"), ("gomsm", "線上行銷年增 FY2028–30"), ("gomsl", "線上行銷年增 FY2031–35"),
            ("goth", "其他營收年增 FY2027"), ("gothm", "其他營收年增 FY2028–30"), ("gothl", "其他營收年增 FY2031–35"), ("giq", "愛奇藝營收年增"),
-           ("mdl", "通用業務利益率變動"), ("iqm", "愛奇藝營業利益率"), ("cxn", "資本支出 ÷ 營收 FY2027"), ("mult", "本業 EV／EBIT 倍數"), ("evsq", "愛奇藝 EV／營收倍數")]
+           ("mdl", "通用業務利益率變動"), ("iqm", "愛奇藝營業利益率"), ("cxn", "資本支出 ÷ 營收 FY2027"), ("mult", "本業 EV／EBIT 倍數"), ("evsq", "愛奇藝 EV／營收倍數"), ("kl_v", "昆崙芯 100% 股權價值")]
     for f, lab in FAM:
         IN.cell(r, 1, f + "_scn"); IN.cell(r, 2, lab)
         for j, s in enumerate(SC): IN.cell(r, 4 + j, f"=E{KR[f + '_' + s]}")
@@ -364,7 +376,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
                 w("oms", "=h_oms_9m+oms_q4*(1+g_anc)"); w("oth", f"=h_othr_9m+oth_q4*(1+g_anc)-{cell('apo')}")
                 w("iq", "=h_iq_9m+iq_q4*(1+g_anc)"); w("elim", "=h_el_9m+el_r*iq_q4*(1+g_anc)")
                 w("aprd", "=ap_rd")
-                w("gbop", f"=gbm_fy26*{cell('gb')}"); w("gbxop", f"={cell('gbop')}-{cell('apop')}")
+                w("gbop", f"=h_gbop_9m+gbm_q4*({cell('gb')}-h_gb_9m)"); w("gbxop", f"={cell('gbop')}-{cell('apop')}")
                 w("iqop", f"=iqm_fy26*{cell('iq')}"); w("elop", "=h_elop_9m")
                 w("cogs", f"={cell('rev')}*(1-gm_fy26)")
                 w("nonop", "=h_non_9m+non_q4"); w("tax", f"={cell('pbt')}*tx_fy26")
@@ -386,7 +398,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
                 w("oms", f"={prev('oms')}*(1+{go})"); w("oth", f"={prev('oth')}*(1+{gt})")
                 w("iq", f"={prev('iq')}*(1+giq_{s})"); w("elim", f"=el_r*{cell('iq')}")
                 w("aprd", f"=ap_rd*(1+ap_rdg)^{n}")
-                w("gbxm", f"=$F{R['gbxm']}+mdl_{s}*MIN(1,{n}/3)")
+                w("gbxm", f"=(gbm_run*$F{R['gb']}-$F{R['apop']})/($F{R['oms']}+$F{R['oth']})+mdl_{s}*MIN(1,{n}/3)")
                 w("gbxop", f"=({cell('oms')}+{cell('oth')})*{cell('gbxm')}"); w("gbop", f"={cell('gbxop')}+{cell('apop')}")
                 w("iqop", f"={cell('iq')}*iqm_{s}"); w("elop", "=0")
                 w("cogs", f"={cell('rev')}*(1-gm_fy26)")
@@ -423,7 +435,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
         P.cell(R["prc"], 2, "線 1a 中國基準 × 價格乘數")
         P.cell(R["mi"], 2, "FY2026＝全年自駕里程 ÷ 1.609344 × 付費占比")
         P.cell(R["oth"], 2, "FY2024＝非線上行銷（含 Apollo Go，未拆）；FY2026＝其他營收 − Apollo Go 推算；之後 ×(1＋成長)")
-        P.cell(R["gbxm"], 2, "FY2026 起點實績推得；FY2029 前線性加上情境變動")
+        P.cell(R["gbxm"], 2, "FY2026＝前三季實績＋第四季假設；FY2027 起點由 In 頁 gbm_run 扣除 Apollo Go 虧損推得；FY2029 前線性加上情境變動")
         P.cell(R["opex"], 2, "歷史＝管銷＋研發＋減損；預測＝毛利 − 營業利益（由分部利益率推得）")
         P.cell(R["cogs"], 2, "營收 ×(1 − FY2026 前三季毛利率)")
         P.cell(R["fcff"], 2, "股權報酬不加回；虧損年不計稅盾")
@@ -479,7 +491,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 分部加總（大型集團；第五批補充第 2 節）：本業（通用業務不含 Apollo Go）EV／EBIT × FY2027 營業利益＋愛奇藝 EV／營收 × FY2027 營收＋Apollo Go 分部 DCF＋長期投資（帳面值 × 計入比例）− 控股折價＋目標時點淨現金 − 少數股東權益（帳面值）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
+    V["A1"] = "Val — 分部加總（大型集團；第五批補充第 2 節）：本業（通用業務不含 Apollo Go）EV／EBIT × FY2028 營業利益＋愛奇藝 EV／營收 × FY2027 營收＋Apollo Go 分部 DCF＋長期投資（帳面值 × 計入比例）− 控股折價＋目標時點淨現金 − 少數股東權益（帳面值）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -488,26 +500,27 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
         for j, f in enumerate(fs): V.cell(vr, 2 + j, f)
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}"); V.cell(vr, 6, note); vr += 1; return vr - 1
     def cf(s, k, y): return f"PL!{COL[y]}{PR[s][k]}"
-    r_core = vrow("本業：通用業務（不含 Apollo Go）EV（倍數 × FY2027 營業利益，RMB m）", [f"=mult_{s}*rel_k*{cf(s,'gbxop',2027)}" for s in SC], "情境 A／B／C 用倍數區間高／中／低；Assumed")
+    r_core = vrow("本業：通用業務（不含 Apollo Go）EV（倍數 × FY2028 營業利益，RMB m）", [f"=mult_{s}*rel_k*{cf(s,'gbxop',2028)}" for s in SC], "目標時點 2027-12 起的未來 12 個月＝FY2028；情境 A／B／C＝四家同業的最高／中位數／最低")
     r_iq = vrow("愛奇藝 EV（EV／營收 × FY2027 營收，RMB m）", [f"=evsq_{s}*{cf(s,'iq',2027)}" for s in SC], "Assumed；口徑：愛奇藝 100% EV，其現金與負債已在合併淨現金內，再扣帳面少數股東權益（含可贖回）；45.14% 持股比例不用於估值，只用於推算少數股東損益")
     r_apo = vrow("實體 AI：Apollo Go 分部 DCF（目標時點，RMB m）", [f"=dcf_{s}" for s in SC], "DCF 頁；Derived（讀線 1a）")
     r_lti = vrow("長期投資（帳面值 × 計入比例，RMB m）", ["=lti_k*lti_v"] * 3, "帳面值；Verified × Assumed")
-    r_gross = vrow("分部與投資合計（RMB m）", [f"={L}{r_core}+{L}{r_iq}+{L}{r_apo}+{L}{r_lti}" for L in "BCD"])
-    r_hd = vrow("− 控股折價（RMB m）", [f"=-hd*({L}{r_core}+{L}{r_iq}+MAX(0,{L}{r_apo})+{L}{r_lti})" for L in "BCD"], "Assumed；Apollo Go 為負值時不折價")
+    r_kl = vrow("昆崙芯持股（100% 股權價值 × 持股比例，RMB m）", [f"=kl_v_{s}*kl_own" for s in SC], "未上市；2025 年約損益兩平，所以本業倍數沒有算到它的價值")
+    r_gross = vrow("分部與投資合計（RMB m）", [f"={L}{r_core}+{L}{r_iq}+{L}{r_apo}+{L}{r_lti}+{L}{r_kl}" for L in "BCD"])
+    r_hd = vrow("− 控股折價（RMB m）", [f"=-hd*({L}{r_core}+{L}{r_iq}+MAX(0,{L}{r_apo})+{L}{r_lti}+{L}{r_kl})" for L in "BCD"], "Assumed；Apollo Go 為負值時不折價")
     r_nct = vrow("＋目標時點淨現金（FY2027 年底，RMB m）", [f"={cf(s,'nc',2027)}" for s in SC], "PL 頁；含 FY2026 第四季與 FY2027 的 FCFF、稅後業外與股利")
     r_nci = vrow("− 少數股東權益（帳面值，RMB m）", ["=-mi_v"] * 3, "Verified")
     r_eq = vrow("股權價值（RMB m）", [f"={L}{r_gross}+{L}{r_hd}+{L}{r_nct}+{L}{r_nci}" for L in "BCD"])
     r_ads = vrow("ADS 數（百萬；評價日股數 ÷ 8）", ["=sh_v/ads_r"] * 3)
     r_tps = vrow("各情境目標價（分部加總每 ADS，美元）", [f"={L}{r_eq}/{L}{r_ads}/fx" for L in "BCD"], "現價日匯率換算")
     r_apps = vrow("其中：實體 AI 分部（Apollo Go）每 ADS（美元）", [f"={L}{r_apo}*(1-IF({L}{r_apo}>0,hd,0))/{L}{r_ads}/fx" for L in "BCD"], "扣控股折價後")
-    r_cmps = vrow("其中：其他（本業、愛奇藝、投資、淨現金、少數股東）每 ADS（美元）", [f"={L}{r_tps}-{L}{r_apps}" for L in "BCD"])
+    r_cmps = vrow("其中：其他（本業、愛奇藝、昆崙芯、投資、淨現金、少數股東）每 ADS（美元）", [f"={L}{r_tps}-{L}{r_apps}" for L in "BCD"])
     vr += 1
     def one(lab, f, note=""):
         nonlocal vr
         V.cell(vr, 1, lab); V.cell(vr, 2, f); V.cell(vr, 6, note); vr += 1; return vr - 1
     r_tp = one("加權目標價（美元／ADS；分部加總）", f"=E{r_tps}"); dn("tp", f"Val!$B${r_tp}")
     r_dcft = one("實體 AI 分部 DCF 每 ADS（情境加權）", f"=E{r_apps}")
-    r_cmpt = one("倍數與資產負債項目每 ADS（情境加權；本業與愛奇藝倍數、長期投資、淨現金、少數股東）", f"=E{r_cmps}")
+    r_cmpt = one("倍數與資產負債項目每 ADS（情境加權；本業與愛奇藝倍數、昆崙芯、長期投資、淨現金、少數股東）", f"=E{r_cmps}")
     r_px = one("現價（In 頁 px）", "=px")
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
@@ -521,15 +534,18 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     r_vg = one("入不敷出判定用：情境 B 合計", f"=C{r_gate}")
     r_gj = one("入不敷出判定", f'=IF(B{r_vg}<0,"不通過","通過")')
     r_rec = one("投資建議", f'=IF(AND(B{r_vg}<0,OR(B{r_rt}="買進",B{r_rt}="強力買進")),"收支不足",B{r_rt})')
+    _b = PR["B"]["nc"]
+    r_gint = one("參考（不進判定）：情境 B 五年合計加計 FY2027–FY2030 稅後利息收入（RMB m）", f"=C{r_gate}+yld*(PL!F{_b}+PL!G{_b}+PL!H{_b}+PL!I{_b})*(1-tax_w)", "FCFF 不含淨現金的利息收入；加回後為正，表示「收支不足」來自口徑，不是現金不夠")
     r_dist = one("距最近級距邊界（百分點）", f"=MIN(ABS(B{r_up}-0.5),ABS(B{r_up}-0.25),ABS(B{r_up}+0.25),ABS(B{r_up}+0.5))*100")
     r_bnd = one("翻轉目標價：升一級／降一級", f'=IF(B{r_up}>0.5,"無（已是最高級）",TEXT(px*(1+IF(B{r_up}>0.25,0.5,IF(B{r_up}>=-0.25,0.25,IF(B{r_up}>=-0.5,-0.25,-0.5)))),"0.00"))&"／"&TEXT(px*(1+IF(B{r_up}>0.5,0.5,IF(B{r_up}>0.25,0.25,IF(B{r_up}>=-0.25,-0.25,IF(B{r_up}>=-0.5,-0.5,-9))))),"0.00")', "升一級：上檔超過該級上緣；降一級：低於該級下緣（美元）")
     vr += 1
     # 分部表（情境 B）
     r_sh = vr; V.cell(vr, 1, "分部表（情境 B；占總價值＝÷ 股權價值）").font = BOLD; vr += 1
     hdr(V, vr, ["分部或項目", "價值（RMB m）", "每 ADS（美元）", "占總價值", "方法", "來源標記"]); vr += 1
-    seg_rows = [("本業：通用業務（不含 Apollo Go）", f"=C{r_core}", "EV／EBIT 倍數 × FY2027 營業利益（倍數區間 Assumed，同業報價日未取得）", "Assumed"),
+    seg_rows = [("本業：通用業務（不含 Apollo Go）", f"=C{r_core}", "EV／EBIT 倍數 × FY2028 營業利益（四家中國網路同業中位數，本庫模型）", "Derived"),
                 ("愛奇藝", f"=C{r_iq}", "EV／營收倍數 × FY2027 營收（報價日未取得）", "Assumed"),
                 ("實體 AI：Apollo Go", f"=C{r_apo}", "分部 DCF（營收與單位成本讀線 1a）", "Derived"),
+                ("昆崙芯持股", f"=C{r_kl}", "100% 股權價值 × 持股比例（最近一輪私募的營收倍數 × 2026 年營收）", "Assumed"),
                 ("長期投資", f"=C{r_lti}", "帳面值 × 計入比例", "Verified／Assumed"),
                 ("控股折價", f"=C{r_hd}", "分部與投資 × 折價率", "Assumed"),
                 ("淨現金（目標時點）", f"=C{r_nct}", "2026-09-30 資產負債表＋FY2026 第四季與 FY2027 現金流", "Verified／Derived"),
@@ -562,20 +578,30 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     one("檢查：三段合計 − 上檔空間（應為 0）", f"=ROUND(B{r_a1}+B{r_a2}+B{r_a3}-B{r_up},9)")
     r_cash = one("現價隱含：每 ADS 淨現金（2026-09-30 淨現金 ÷ ADS ÷ 匯率，美元）", f"=(cash_v-debt_v-lease_v)/C{r_ads}/fx", "現價與每 ADS 淨現金的差＝市場給各營運分部與投資的價值")
     r_mkt = one("現價隱含：營運分部與投資的價值（市值 − 淨現金 ＋ 少數股東，RMB m）", f"=px*C{r_ads}*fx-(cash_v-debt_v-lease_v)+mi_v")
-    r_impm = one("現價隱含：本業 EV／EBIT（假設愛奇藝、Apollo Go、長期投資照情境 B）", f"=(B{r_mkt}-C{r_iq}-C{r_apo}-C{r_lti})/{cf('B','gbxop',2027)}", "分母：情境 B FY2027 通用業務（不含 Apollo Go）營業利益")
+    r_impm = one("現價隱含：本業 EV／EBIT（假設愛奇藝、Apollo Go、昆崙芯、長期投資照情境 B）", f"=(B{r_mkt}-C{r_iq}-C{r_apo}-C{r_lti}-C{r_kl})/{cf('B','gbxop',2027)}", "分母：情境 B FY2027 通用業務（不含 Apollo Go）營業利益")
     one("期間：模型折現（評價日 2026-12-31 → 2027-12-31，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("集團 WACC／ke／Apollo Go 折現率／g", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(ra,"0.00%")&"／"&TEXT(g_tv,"0.00%")')
     r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS（美元）", f"=B{r_tp}/{cf('B','epsu',2027)}", "分母：模型情境 B FY2027")
     r_pe0 = one("現行前瞻 P/E：現價 ÷ 情境 B FY2027 EPS（美元）", f"=px/{cf('B','epsu',2027)}", "分母：模型情境 B FY2027（不是共識）")
+    vr += 1
+    r_dx = vr; V.cell(vr, 1, "對照（不進目標價）：整體 DCF 每 ADS（美元；情境 A／B／C）")
+    for j, s in enumerate(SC):
+        L = "BCD"[j]; fy = lambda y, k: cf(s, k, y)
+        pv = "+".join(f"{fy(y,'fcff')}/(1+wx)^{y-2027+0.5}" for y in FC)
+        tv = f"{fy(2035,'nopat')}*(1+g_tv)*(1-g_tv/wx)/(wx-g_tv)/(1+wx)^{len(FC)}"
+        V.cell(vr, 2 + j, f"=(({pv}+{tv})*(1+wx)-{fy(2027,'fcff')}+{L}{r_lti}+{L}{r_kl}+{L}{r_nct}+{L}{r_nci})/{L}{r_ads}/fx")
+    V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}"); V.cell(vr, 6, "整家公司 FCFF（含愛奇藝與 Apollo Go）以 wx 折現，加淨現金、投資與昆崙芯，減少數股東；不扣控股折價"); vr += 1
+    r_dxs = one("對照：整體 DCF 對現價", f"=E{r_dx}/px-1"); r_dxd = one("對照：分部加總目標價 ÷ 整體 DCF − 1", f"=B{r_tp}/E{r_dx}-1")
+    for r_ in (r_dxs, r_dxd): V[f"B{r_}"].number_format = "0.0%"
     for r_ in (r_up, r_a1, r_a2, r_a3, r_aprev, r_aprev30, r_apval, r_coreval, r_ncval): V[f"B{r_}"].number_format = "0.0%"
     for r_ in (r_tps, r_apps, r_cmps):
         for L in "BCDE": V[f"{L}{r_}"].number_format = "0.00"
     V.column_dimensions["A"].width = 80; V.column_dimensions["F"].width = 60
-    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
+    VR = dict(gint=r_gint, tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, core=r_core, iq=r_iq, apo=r_apo, lti=r_lti, gross=r_gross, hd=r_hd, nct=r_nct, nci=r_nci, eq=r_eq, ads=r_ads, apps=r_apps, cmps=r_cmps,
               pd2=r_pd2, gj=r_gj, vg=r_vg, sh=r_sh, seg0=r_seg0, seg1=r_seg1, apsw=r_apsw, aprev=r_aprev, aprev30=r_aprev30, apval=r_apval, coreval=r_coreval,
-              ncval=r_ncval, apop30=r_apop30, fl30=r_fl30, gpm30=r_gpm30, cash=r_cash, mkt=r_mkt, impm=r_impm, wk=r_wk, pe=r_pe, pe0=r_pe0, gchk=r_gchk)
+              ncval=r_ncval, apop30=r_apop30, fl30=r_fl30, gpm30=r_gpm30, cash=r_cash, mkt=r_mkt, impm=r_impm, wk=r_wk, kl=r_kl, dx=r_dx, dxs=r_dxs, dxd=r_dxd, pe=r_pe, pe0=r_pe0, gchk=r_gchk)
 
     # ---------------- Recon ----------------
     RC = wb.create_sheet("Recon")
@@ -671,10 +697,11 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     RK.cell(i_, 1, "未找到／未取得清單（「未找到」＝查過沒有公開資料；「未取得」＝有資料但本輪未取得原文）").font = BOLD; i_ += 1
     hdr(RK, i_, ["項目", "狀態", "替代做法", "下次怎麼補"]); i_ += 1
     miss = [("Apollo Go 營收、車隊、每趟價格、分部損益", "未找到（公司未揭露）", "以自駕行駛里程 × 線的付費占比與每英里價格推算", "財報新聞稿、投資人日"),
-            ("中國網路與廣告同業 2026-11-20 報價", "未取得（收盤檔沒有）", "倍數區間 Assumed，參考花旗 2026-06-29 扣現金 P/E", "把騰訊、阿里巴巴、網易、京東、快手加入收盤檔"),
+            ("網易、京東、Alphabet 倍數", "未納入（本庫沒有網易、京東模型；Alphabet 市場與規模不同）", "用本庫騰訊、阿里巴巴、快手、拼多多四家", "新增模型後併入"),
+            ("昆崙芯財務與持股原文", "未取得（公開說明書未公布）", "以私募與報導的上市目標設區間", "港交所公開說明書"),
             ("愛奇藝 2026-11-20 報價", "未取得（收盤檔沒有）", "EV／營收區間 Assumed", "加入 IQ 收盤"),
             ("FY2023、FY2025 線上行銷全年拆分", "未取得", "PL 子列只列 FY2024 與預測期", "20-F 營收拆分附註"),
-            ("首次股利金額與時點", "未找到", "FY2026 假設未付；FY2027 起配息率 20%（0–40%）", "股利公告"),
+            ("首次股利付款日", "未取得原文（金額每 ADS 0.44 美元，2026-12-10 公告）", "FY2026 假設未付；FY2027 起配息率 20%（0–40%）已涵蓋", "公司 6-K"),
             ("上市持股逐檔市值", "未取得", "長期投資以帳面值 × 70% 計", "20-F 投資附註"),
             ("中國國家風險溢酬原文", "未取得", "Assumed 0.9%（0.6–1.2%）", "Damodaran 國家風險表"),
             ("愛奇藝持股比例原文", "未取得（資料商 45.14%）", "Interested-party", "20-F 主要股東與子公司附註")]
@@ -690,12 +717,12 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"百度 Baidu（BIDU；港股 9888.HK）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-12-07（Q3 財報 2026-11-16）；成品日 2026-12-07；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
-    RD["A3"] = "命題：百度的價值由本業決定——線上行銷下滑的速度、AI 雲能否補上、以及鉅額淨現金；Apollo Go（Robotaxi）是中國規模最大的營運商，但營收占比不到 1%，在線 1a 的每英里經濟下要到 2030 年代才可能轉正，對每股價值的影響小"
-    RD["A4"] = (f'="在本業 EV／EBIT "&TEXT(mult_B,"0.0")&" 倍（情境 B）、通用業務利益率持平、Apollo Go 照線 1a 中國基準的假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 美元（實體 AI 分部 "&TEXT(Val!B{r_dcft},"0.00")&"、其餘 "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 FCFF 扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬元）；投資建議 "&Val!B{r_rec}')
+    RD["A2"] = '="資料截止日 2026-12-24（Q3 財報 2026-11-16、首次股利公告 2026-12-10）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A3"] = "命題：百度的目標價有六成來自淨現金，未上市的昆崙芯與長期投資再占約四分之一，本業只占約四分之一。本業的線上行銷仍在下滑、第三季利益率只有 2.7%，AI 雲還補不上。所以買進的理由是「股價接近淨現金，市場幾乎沒有給本業價值」，不是本業成長；少了昆崙芯，或利益率停在第三季，就是中立。Apollo Go（Robotaxi）營收占比不到 1%，到 2030 年代才可能轉正，對每股價值影響小"
+    RD["A4"] = (f'="在本業 EV／EBIT "&TEXT(mult_B,"0.0")&" 倍（情境 B）、通用業務利益率 "&TEXT(gbm_run,"0.0%")&"、昆崙芯 100% 價值 "&TEXT(kl_v_B/1000,"0")&" 十億元、Apollo Go 照線 1a 中國基準的假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 美元（實體 AI 分部 "&TEXT(Val!B{r_dcft},"0.00")&"、其餘 "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 FCFF 扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級，美元）"&Val!B{r_bnd}&"。上檔歸因：實體 AI 分部 "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、本業與其他 "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
     RD["A6"] = (f'="實體 AI 占比：Apollo Go 占營收 FY2026 "&TEXT(Val!B{r_aprev},"0.00%")&"、FY2030 "&TEXT(Val!B{r_aprev30},"0.00%")&"；占股權價值（情境 B）"&TEXT(Val!B{r_apval},"0.0%")&"；本業占 "&TEXT(Val!B{r_coreval},"0.0%")&"、淨現金占 "&TEXT(Val!B{r_ncval},"0.0%")&"；Apollo Go 從情境 C 到 A 使每 ADS 變動 "&TEXT(Val!B{r_apsw},"0.00")&" 美元"')
-    RD["A7"] = "失效條件（可觀察）：線上行銷單季年減幅擴大到 25% 以上；AI 雲基礎設施單季年增跌破 30%；通用業務營業利益率（不含減損）連兩季低於 7%；資本支出 ÷ 營收連兩季高於 25% 且營業現金流未同步增加"
+    RD["A7"] = "失效條件（可觀察）：線上行銷單季年減幅擴大到 25% 以上；AI 雲基礎設施單季年增跌破 30%；通用業務營業利益率（不含減損）連兩季低於 7%（第三季已是 2.7%，第四季再低於 7% 就成立）；資本支出 ÷ 營收連兩季高於 25% 且營業現金流未同步增加；昆崙芯以低於 210 億元的估值募資或撤回上市"
     RD["A8"] = "範圍：整家公司損益照常做；估值用分部加總。評等主要由本業決定，不反映 Robotaxi 前景。Apollo Go 營收、車隊、分部損益公司都未揭露，以自駕行駛里程 × 線 1a 每英里經濟推算；不讀 Siliconomics／Tokenomics／Wattonomics"
     wb.save(path)
     return VR, PR, DR
@@ -767,7 +794,8 @@ CASES = [("g_anc", "FY2026 第四季營收錨點"), ("cx_q4", "FY2026 第四季�
          ("yld", "淨現金收益率"), ("eqo", "其他業外"), ("div_r", "配息率"), ("div_fy26", "FY2026 已付股利"), ("dil_g", "股數年變動"),
          ("ltd_k", "長期定存與持有至到期計入比例（低＝不計）"), ("lti_k", "長期投資計入比例"), ("hd", "控股折價"), ("mult_B", "本業 EV／EBIT 倍數（情境 B）"), ("evsq_B", "愛奇藝 EV／營收（情境 B）"),
          ("erp", "ERP"), ("crp", "中國國家風險溢酬"), ("beta", "β"), ("ap_prem", "Apollo Go 折現率溢酬"), ("g_cap", "永續成長率上限"),
-         ("ronic_sp", "RONIC − 折現率"), ("wacc_adj", "WACC ±1pt")]
+         ("ronic_sp", "RONIC − 折現率"), ("wacc_adj", "WACC ±1pt"),
+         ("gbm_q4", "通用業務利益率 FY2026 第四季"), ("gbm_run", "通用業務利益率起點 FY2027 起"), ("kl_v_B", "昆崙芯 100% 股權價值（情境 B）")]
 
 def readme(path, VR, PR, DR, bid, sens, revs, checks, extra):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]; P = wb["PL"]; RD = wb["README"]; I = wb["In"]
@@ -807,15 +835,19 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 - **WACC 9% 時的評等：** 集團 WACC 由 {extra['wacc0']*100:.2f}% 調到 9%（只影響 Apollo Go DCF）→ 加權目標價 {f2(w9['tp'])} 美元、上檔 {pc(w9['tp']/inv('px')-1)}、估值評等 {rating(w9['tp']/inv('px')-1)}。
 
 ## 未找到與限制（先讀）
-- **同業報價日未取得：** 收盤檔（`physical_ai/data/closes2_20261109_20261120.csv`）沒有任何中國網路、廣告或雲端同業（騰訊、阿里巴巴、網易、京東、快手、Alphabet 皆無），也沒有愛奇藝（IQ）。依第五批補充第 1 節，這些同業不進任何中位數；本業 EV／EBIT 倍數改用 Assumed 區間 {inv('mult_C'):.0f}／{inv('mult_B'):.0f}／{inv('mult_A'):.0f} 倍（情境 C／B／A），參考花旗 2026-06-29 的扣現金前瞻 P/E（騰訊 11.8、阿里巴巴 10.4、網易 8.0、京東 5.3、快手 4.0；中位數 {inv('pe_med'):.1f}；報價日未取得，只作對照）。這是本模型最大的證據缺口：倍數一倍約等於每 ADS {extra['mult_step']:.2f} 美元。
+- **本業倍數（v0.2 改）：** 情境 C／B／A＝{inv('mult_C'):.1f}／{inv('mult_B'):.1f}／{inv('mult_A'):.1f} 倍，取本庫騰訊、阿里巴巴、拼多多、快手四個模型 2026-12-23 收盤的 EV ÷ 2027 年營業利益（10.2、5.8、3.5、1.2）的最高、中位數、最低；分母是本庫預估。這是「現在股價 ÷ 明年獲利」，目標價在 12 個月後，所以乘 FY2028 營業利益（乘 FY2027 是少算一年）。倍數一倍約等於每 ADS {extra['mult_step']:.2f} 美元。前版自設 5／7／9 倍、乘 FY2027。
+- **本業利益率（v0.2 改）：** 第三季通用業務營業利益率只有 2.7%（non-GAAP 6.8%），前版用前三季平均 9.5% 外推。改為第四季沿用第三季實績、FY2027 起點 {inv('gbm_run'):.1%}（2.7%–9.5%，Assumed）。
+- **昆崙芯（v0.2 新增）：** 持股 {inv('kl_own'):.2%}，100% 價值 210／396／1,000 億元，扣 10% 控股折價。基準＝最近一輪私募的營收倍數 6.0 倍 × 2026 年營收約 66 億元（野村預測，媒體轉述）；保守＝私募價本身；樂觀＝報導的上市目標下限（賣方開價，不是成交價）。2026 年 6 月另有 500 億美元的報導，路透無法證實，不採用。上市 2026 年 11 月仍待證監會備案，百度否認延到 2027 年的報導。三個數字差近五倍，這一項本身就足以決定買進或中立。少數股東權益仍以帳面值全額扣除（可能含昆崙芯外部股東，偏保守）。
+- **「收支不足」怎麼讀：** 情境 B FY2026–FY2030 自由現金流扣股利合計 {f0(g(f"C{VR['gate']}"))} 百萬元，幾乎是零，依固定規則列為收支不足。這個口徑不含約 1,190 億元淨現金的利息收入；加回 FY2027–FY2030 稅後利息後是 {f0(g(f"B{VR['gint']}"))} 百萬元，會通過。所以它不表示資金不夠，只表示本業現金流幾乎剛好被 AI 雲資本支出用完。判定規則沒有改，是否改口徑由使用者決定。
+- **整體 DCF 核對（不進目標價）：** 以 {inv('wx'):.0%} 折現整家公司，情境加權每 ADS {g(f"E{VR['dx']}"):.2f} 美元，方向與分部加總相同；多出的價值來自 AI 雲 2030 年後的成長。
 - **愛奇藝**以 EV／營收 Assumed 區間估值（參考 2026-12-04 市值 4.14 億美元，報價日未取得）；愛奇藝現金與負債已在合併淨現金內。
 - **長期投資**以帳面值 43,127 百萬元 × 計入比例 {inv('lti_k'):.0%}（上市持股市值未逐檔取得）。租賃負債 9,454 百萬元（流動 3,875＋非流動 5,579，Q3'26 6-K，Verified）計入淨負債與 WACC。
 - **淨現金口徑：** 現金 31,013＋短期投資 155,331＋長期定存與持有至到期 47,357 − 有息負債 − 租賃；受限現金 199 不計（DCF 標準規格 3a）。長期定存與持有至到期維持計入：公司 Q3 新聞稿「現金與投資合計 2,766 億元」口徑含此項，規格 3a 也計入原始到期日超過 90 天的定存；資料商（stockanalysis）淨現金不含此項，故另列 Sens 案「不計長期定存」（`ltd_k`＝0）：加權目標價 {extra['ltd0']['tp']:.2f} 美元、估值評等 {rating(extra['ltd0']['tp']/inv('px')-1)}。
 - **少數股東權益**以帳面值扣除，含可贖回少數股東權益（夾層權益）12,699：合計 {inv('mi_v'):,.0f} 百萬元。
 - **愛奇藝估值口徑：** 以愛奇藝 100% 的 EV（EV／營收 × FY2027 營收）計入，愛奇藝自己的現金與負債已在合併淨現金內，再扣帳面少數股東權益；資料商的 45.14% 持股比例不用於估值，只用於推算少數股東損益。
 - **Apollo Go 終值不自洽：** 三個情境 FY2035 的 Apollo Go 營業利益都為負，終值靠下限 0（DCF 頁已逐情境標示「終值假設不自洽，該情境 DCF 不作估值依據」）；分部價值只反映明確期虧損的現值，是下緣讀法。
-- **首次股利：** 百度預計 2026 年底前宣布首次股利，金額未揭露；FY2026 已付股利基準 0（div_fy26），高案 3,000 百萬元。
-- 首次股利金額未揭露（未找到）；買回 US$50 億（至 2028 年底）未建模（股數持平、現金不扣）。
+- **首次股利：** 2026-12-10 公告首次股利每 ADS 0.44 美元（合計約 1.5 億美元、約 10 億元人民幣）；FY2026 已付股利仍取 0，由 FY2027 起配息率 20% 涵蓋，高案 3,000 百萬元。
+- 買回 US$50 億（至 2028 年底）未建模（股數持平、現金不扣）。
 - 具名儲存格掃描（正則 `^[A-Za-z]{{1,3}}[0-9]+$` 與 `^[RrCc][0-9]`）：{extra['names_n']} 個名稱，不合規 {extra['names_bad']} 個。
 - 收支關卡公式檢查（第四批補充第 7 點）：{extra['gate_txt']}；Val 頁另有逐格相加的核對列（應為 0）。
 - 未做：未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）；display_check.json 未建。
@@ -834,7 +866,7 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 |---|---|---|---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 美元／ADS**（實體 AI 分部 {f2(dcf)}、本業與其他 {f2(cmp_)}），現價 {f2(inv('px'))}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {f0(g(f"C{VR['gate']}"))} 百萬元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{f2(tp)} 美元／ADS**（實體 AI 分部 {f2(dcf)}、本業與其他 {f2(cmp_)}），現價 {f2(inv('px'))}（{inv('px_date'):%Y-%m-%d} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {f0(g(f"C{VR['gate']}"))} 百萬元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 折現：{g(f"B{VR['wk']}")}（集團 WACC／ke／Apollo Go 折現率／g）。隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2027 EPS）{g(f"B{VR['pe']}"):.1f} 倍；現行 {g(f"B{VR['pe0']}"):.1f} 倍（分母為模型情境 B，不是共識）。
 - 現價隱含：每 ADS 淨現金 {f2(g(f"B{VR['cash']}"))} 美元（2026-09-30）；營運分部與投資合計 {f0(g(f"B{VR['mkt']}"))} 百萬元；若愛奇藝、Apollo Go、長期投資照情境 B，現價隱含本業 EV／EBIT {g(f"B{VR['impm']}"):.1f} 倍。
 - 現價檢核：csv 2026-11-20 BIDU 收盤 61.90 美元；同檔 9888.HK 64.05 港元 × 8 ÷ 7.8426 ＝ 65.34 美元（差約 5%，港股與 ADS 收盤時差）；stockanalysis 2026-12-04 收盤 62.47。量級一致，照 csv 建模。
@@ -865,7 +897,7 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 
 - FY2023–FY2025 實績（FY2025 營業虧損來自長期資產減損 16,190）；FY2026＝前三季實績＋第四季假設；FY2027 起為模型。FY2023、FY2025 線上行銷全年拆分未取得，子列只列 FY2024 與預測期。
 - 命題模組：Apollo Go 營收＝平均等效車隊 × 每車日付費英里（線 1a 中國基準 × 稼動率乘數）× 365 × 每英里價格（線基準 × 價格乘數）× 7.2（線的匯率）；營業利益＝營收 − 付費英里 × 單位營運成本 × 7.2 − 研發分攤。
-- 通用業務（不含 Apollo Go）營業利益率以 FY2026 前三季實績推得的起點，FY2029 前線性加上情境變動（A／B／C：{inv('mdl_A'):+.0%}／{inv('mdl_B'):+.0%}／{inv('mdl_C'):+.0%}）。
+- 通用業務（不含 Apollo Go）營業利益率以 In 頁 gbm_run 扣除 Apollo Go 虧損推得的起點，FY2029 前線性加上情境變動（A／B／C：{inv('mdl_A'):+.0%}／{inv('mdl_B'):+.0%}／{inv('mdl_C'):+.0%}）。
 
 ## 主要假設（In 頁；Assumed／Analogy 皆給區間）
 - 線上行銷年增（A／B／C）：FY2027 {inv('goms_A'):.0%}／{inv('goms_B'):.0%}／{inv('goms_C'):.0%}；FY2028–30 {inv('gomsm_A'):.0%}／{inv('gomsm_B'):.0%}／{inv('gomsm_C'):.0%}；FY2031–35 {inv('gomsl_A'):.0%}／{inv('gomsl_B'):.0%}／{inv('gomsl_C'):.0%}。
@@ -878,16 +910,17 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 ## 承重 Assumed 驅動與可證偽指標
 | 驅動 | 公開可觀察指標 |
 |---|---|
-| 本業 EV／EBIT 倍數（mult） | 中國網路同業前瞻倍數（加入收盤檔後替換）、百度買回與股利 |
+| 本業 EV／EBIT 倍數（mult） | 中國網路同業前瞻倍數、百度買回與股利 |
 | 線上行銷年增（goms、gomsm） | 季度線上行銷營收（Q3'26 年減 {abs(wb['Q']['F13'].value)*100:.0f}%） |
-| 通用業務利益率（mdl） | 季度通用業務營業利益（不含減損）、non-GAAP 營業利益 |
+| 昆崙芯估值（kl_v） | 港交所公開說明書、定價或新一輪募資 |
+| 通用業務利益率（gbm_run、gbm_q4、mdl） | 季度通用業務營業利益（不含減損）、non-GAAP 營業利益 |
 | 其他營收年增（goth、gothm） | AI 雲基礎設施營收（Q3'26 8.2 十億元，年增 94%） |
 | 資本支出（cxn、cx_lt） | 季度資本支出（Q2'26 11,390、Q3'26 7,349） |
 | Apollo Go 車隊與每英里經濟（fgn、fg、pm、om、ap_rd） | 季度自駕行駛里程、全無人單量、城市數；公司首次揭露 Apollo Go 營收或單位經濟 |
 
 失效條件：{RD['A7'].value[len('失效條件（可觀察）：'):]}。重判觸發：收盤檔加入中國網路同業後，以同日報價重算本業倍數；公司首次揭露 Apollo Go 營收或車隊。
 
-**結論主要建立在 Assumed 輸入上：** 本業倍數（同業報價日未取得）、各業務成長與利益率、資本支出比率、控股折價皆為 Assumed；Apollo Go 讀線 1a（線本身標 Assumed／Derived）。Verified 的只有歷史財報、資產負債表、股數、股價與匯率。
+**結論主要建立在 Assumed 輸入上：** 各業務成長與利益率、昆崙芯估值、資本支出比率、控股折價皆為 Assumed；Apollo Go 讀線 1a（線本身標 Assumed／Derived）。Verified 的只有歷史財報、資產負債表、股數、股價與匯率。
 
 ## 敏感度（整本重算；Sens 頁；影響最大的 10 項）
 | 驅動 | 設定 | 鍵 | 加權目標價 | 相對基準 | 實體 AI 每 ADS | 收支關卡（B） | 估值評等 |
@@ -914,7 +947,8 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-12-07）：初版；現價 {f2(inv('px'))}（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（2026-12-24）：第四季與 FY2027 起的通用業務利益率改用最近一季與最近兩季實績（9.5% → 6.0%）；本業倍數改用本庫四家同業中位數（7.0 → 4.7 倍），乘的年度由 FY2027 改為 FY2028；補入昆崙芯持股；加整體 DCF 核對。現價 {f2(inv('px'))}（{inv('px_date'):%Y-%m-%d} 收盤）、加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}；前版（v0.1）同一收盤是 86.99 美元、+38.4%、買進。
+- v0.1（2026-12-07）：初版；以 2026-11-20 收盤 61.90 美元建模。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -955,9 +989,9 @@ def main():
     for tag, _ in ovs[1:]:
         r = res[tag]; m = meta[tag]
         note = "整本重算；本業倍數基礎同時重算" if m["key"] == "ap_rd" else ""
-        cases.append(dict(m, tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], gate=r["gate"], rt=rating(r["tp"] / px0 - 1), note=note))
-    cases.append(dict(drv="集團 WACC＝9%（README 統一口徑）", set=f"wacc_adj＝{w9a:.4f}", key="wacc_adj", tp=r9["tp"], dcf=r9["dcf"], cmp=r9["cmp"], up=r9["up"], gate=r9["gate"], rt=rating(r9["tp"] / px0 - 1), note="只影響 Apollo Go DCF"))
-    up_ = base["alt_tp"] / px0 - 1
+        cases.append(dict(m, tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], gate=r["gate"], rt=rating(r["up"]), note=note))
+    cases.append(dict(drv="集團 WACC＝9%（README 統一口徑）", set=f"wacc_adj＝{w9a:.4f}", key="wacc_adj", tp=r9["tp"], dcf=r9["dcf"], cmp=r9["cmp"], up=r9["up"], gate=r9["gate"], rt=rating(r9["up"]), note="只影響 Apollo Go DCF"))
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（Apollo Go 終值＝FCFF(FY2035)×(1＋g)÷(r − g)，下限 0）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=None, cmp=None, up=up_, gate=base["gate"], rt=rating(up_), note="不改輸入；以 DCF 頁替代法列換算"))
     for c in cases:
         if c["dcf"] is None: c["dcf"] = base["dcf"]; c["cmp"] = base["cmp"]
@@ -967,9 +1001,10 @@ def main():
     targets = [("目標價＝現價（上檔 0%）", 0.0)]
     if upper is not None: targets.append((f"升一級邊界（上檔 {upper:+.0%}）", upper))
     if lower is not None: targets.append((f"降一級邊界（上檔 {lower:+.0%}）", lower))
-    RV = [("mult_B", 7.0, [1.0 + i for i in range(15)], "情境 B 本業 EV／EBIT 倍數（其他不變，整本重算；情境 A／C 不動）"),
+    RV = [("mult_B", 4.7, [1.0 + i for i in range(15)], "情境 B 本業 EV／EBIT 倍數（其他不變，整本重算；情境 A／C 不動）"),
           ("mdl_B", 0.0, [-0.10 + 0.0125 * i for i in range(17)], "情境 B 通用業務（不含 Apollo Go）利益率變動（FY2029 前到位；情境 A／C 不動）"),
           ("goms_B", -0.12, [-0.40 + 0.04 * i for i in range(14)], "情境 B 線上行銷 FY2027 年增（情境 A／C 不動）"),
+          ("gbm_run", 0.06, [0.0 + 0.01 * i for i in range(16)], "FY2027 起通用業務營業利益率起點（三情境同動）"),
           ("fg_B", 0.40, [-0.2 + 0.2 * i for i in range(11)], "情境 B Apollo Go 等效車隊年增 FY2028–FY2030（情境 A／C 不動）")]
     revs = []
     for key, b0, grid, note in RV:

@@ -1,0 +1,5 @@
+symbol,ntm_eps,currency,asof,tag,source,source_url
+3017.TW,160.4688,TWD,2026-10-01（第三季財報前）,Interested-party,stockanalysis 預測頁（分析師共識平均；S&P Global），頁面 2026-10-01（第三季財報前）：本年度 103.52、下年度 161.73；自 2026-12-23 起 12 個月加權（本年度 0.26 個月）,https://stockanalysis.com/quote/tpe/3017/forecast/
+3324.TWO,77.4979,TWD,2026-10-19（第三季財報前）,Interested-party,stockanalysis 預測頁（分析師共識平均；S&P Global），頁面 2026-10-19（第三季財報前）：本年度 56.18、下年度 77.97；自 2026-12-23 起 12 個月加權（本年度 0.26 個月）,https://stockanalysis.com/quote/tpex/3324/forecast/
+VRT,9.8152,USD,2026-11-17,Interested-party,Yahoo Finance 共識（2026-11-17，第三季財報後；本庫快照）：未來 12 個月 9.8152（USD）,docs/workorders/20261117_新增五家_Yahoo基本面快照.md
+2308.TW,59.9605,TWD,2026-11-17,Interested-party,Yahoo Finance 共識（2026-11-17，第三季財報後；本庫快照）：未來 12 個月 59.9605（TWD）,docs/workorders/20261117_新增五家_Yahoo基本面快照.md

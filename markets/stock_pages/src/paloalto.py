@@ -125,10 +125,15 @@ arr30 = N("對帳", "FY2030 NGS ARR 模型", "Recon", f"B{r_arr30}"); arr_gap = 
 arr27_gap = calc("對帳", "FY2027 NGS ARR 模型對指引下緣", arr27 / arr_g_lo - 1, "Recon 模型 ÷ 指引下緣 − 1")
 need_x = N("對帳", "達到管理層目標所需額外年增", "Recon", f"B{r_need}")
 tp_gu = byr[R("gu27", "高")]["tp"]
+tp_today = byr[next(x["r"] for x in s.sens_rows if x["key"] == "rel_today")]["tp"]
+ttm_rev = N("命題", "近四季營收", "Hist", f"H{QR['rev']}")
+rel_now = calc("命題", "現況相對倍數", mcap / ttm_rev / ps_peer, "市值 ÷ 近四季營收 ÷ 同業中位股價營收比")
+rel_flip = calc("命題", "放空與強力放空分界的相對倍數", (s.px2 - tp_dcf) / tp_cmp * relm, "使兩法各半＝收盤的一半")
+tp_now = calc("命題", "相對倍數停在現況的目標價", (tp_dcf + tp_cmp * rel_now / relm) / 2, "同業比較按現況相對倍數換算後與現金流折現各半")
 T1 = [["AI 讓資安的生意變大（模型看好生意）",
        f"NGS ARR 由 FY2026 {fmt(arr[1], 1)} 長到 FY2032 {fmt(arr[7], 1)} 十億美元；FY2032 AI 淨效果 +{fmt(ainet[5], 0)} {MU}",
        f"FY2027 第一季營收 {spct(q1g, 0)}、NGS ARR {fmt(q1['arr'][1], 2)} 十億美元（含併購） " + TG("Verified") + "／" + TG("Interested-party") + f"；FY2026 有機營收年增 {pct(org, 1)} " + TG("Derived"),
-       f"站在模型這邊。<b>看空的是價格，不是生意</b>；模型 FY2027 NGS ARR 甚至比公司指引下緣 {fmt(arr_g_lo, 2)} 低，單位成長取高也只到 {fmt(tp_gu, 0)} {UN}"],
+       f"站在模型這邊。<b>看空的是價格，不是生意</b>；FY2027 NGS ARR {fmt(arr27, 2)} 對齊公司指引（下緣 {fmt(arr_g_lo, 2)}），不是獨立推導，單位成長取高也只到 {fmt(tp_gu, 0)} {UN}"],
       ["股票薪酬是真成本，扣掉後利潤很薄",
        f"股票薪酬占營收 FY2027 {pct(sbc_sh[3], 1)}，GAAP 營業利益率 FY2027 {pct(gm[3], 1)}，FY2032 {pct(gm[8], 1)}",
        f"FY2026 股票薪酬 {fmt(sbc[2], 0)} {MU}，GAAP 營業利益 {fmt(ebit[2], 0)} " + TG("Verified") + f"；FY2027 第一季股票薪酬占營收 {pct(q1sbc, 1)}、GAAP 營業利益 {fmt(q1['ebit'][1], 0)} " + TG("Verified"),
@@ -140,11 +145,11 @@ T1 = [["AI 讓資安的生意變大（模型看好生意）",
       ["市場給的倍數，就算回到歷史相對位置也不夠",
        f"同業中位股價營收比 {fmt(ps_peer, 1)} 倍 × 歷史相對倍數 {fmt(relm, 2)}",
        f"模型現價是模型 FY2027 公司口徑每股盈餘的 {fmt(pe27, 0)} 倍，資料商前瞻本益比是同業的 {fmt(pe_rel, 2)} 倍（2026-11-13） " + TG("Derived") + f"；市值約近四季自由現金流的 {fmt(pfcf, 0)} 倍",
-       f"倍數是放空最大的風險：市場可以繼續給高倍數。但只看同業比較也只到 {fmt(tp_cmp, 0)} {UN}"],
+       f"倍數是放空最大的風險：現況相對倍數約 {fmt(rel_now, 1)}，是模型採用值的 {fmt(rel_now / relm, 1)} 倍；停在現況，目標價是 {fmt(tp_now, 0)} {UN}（{spct(U(tp_now), 0)}，{rating(U(tp_now))}）"],
       [f"管理層 FY2030 NGS ARR {fmt(arr_tg, 0)} 十億美元目標",
-       f"模型 FY2030 {fmt(arr30, 1)} 十億美元，比目標低 {pct(-arr_gap, 0)}",
-       "管理層目標 " + TG("Interested-party") + f"；達到要每年比模型多成長 {pct(need_x, 1)}",
-       "目標若達成，現金流會比模型好，但目標本身含併購，且不足以讓現價成立（表 4）"]]
+       f"模型 FY2030 {fmt(arr30, 1)} 十億美元，" + (f"比目標低 {pct(-arr_gap, 0)}" if arr_gap < -0.03 else "幾乎等於目標，屬寬鬆假設"),
+       "管理層目標 " + TG("Interested-party") + (f"；達到要每年比模型多成長 {pct(need_x, 1)}" if arr_gap < -0.03 else "；2027 年起點對齊指引後逐年收斂，自然走到目標附近"),
+       "目標含併購。模型已接近目標，現價仍不成立（表 4）" if arr_gap >= -0.03 else "目標若達成，現金流會比模型好，但目標本身含併購，且不足以讓現價成立（表 4）"]]
 t1 = tcard("t1", "表 1", "看空的理由拆成五個命題：模型怎麼設、已公布的數字站在哪一邊？",
            "<b>看空的是價格，不是生意。</b>前三項有已公布的數字支持；第四項（倍數）是放空的主要風險；第五項是公司的目標，達成也不夠。",
            table(["命題", "模型怎麼設", "已公布的證據", "判讀"], T1, num_from=9),
@@ -154,9 +159,9 @@ picks = [("相對倍數取高", R("rel_adj", "高")), ("相對倍數取低", R("
 cases, rates, flips, up_fl, ch1 = fig1(s, tp, rate, picks)
 op_fl = [x for x in flips if not x["val"]]
 fl_rates = sorted({rating(U(x["tp"])) for x in flips})
-fl_names = "、".join(short(x["name"], 14) + ("取高" if x["side"] == "高" else "取低" if x["side"] == "低" else "") for x in flips)
+fl_names = "、".join(short(x["name"], 14) + ("取高" if x["side"] == "高" else "取低" if x["side"] == "低" else "") for x in flips[:4]) + ("等" if len(flips) > 4 else "")
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
-          (f"<b>營運面的單項換法都不改評等（仍是{rate}）。</b>" if not op_fl else f"<b>有 {len(op_fl)} 個營運面換法會改評等。</b>")
+          (f"<b>營運面的單項換法都不改評等（仍是{rate}）。</b>" if not op_fl else f"<b>評等就在 −50% 界線上，所以多數不利的換法都會變成強力放空</b>（營運面 {len(op_fl)} 個）。")
           + (f"敏感度表 {len(s.sens_rows)} 個案例裡會改評等的有 {len(flips)} 個" + (f"，{'都是' if len(flips) > 1 else '是'}估值面的設定（{fl_names}）" if all(x["val"] for x in flips) else f"（{fl_names}）")
              + f"，改成的是{'、'.join(fl_rates)}" + ("，沒有回到中立。" if "中立" not in fl_rates and not any(r_ in ("買進", "強力買進") for r_ in fl_rates) else "。") if flips else f"敏感度表 {len(s.sens_rows)} 個案例都維持{rate}。"),
           ch1, f"每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝照評等規則的評等，用收盤 {fmt(s.px2, 2)} {UN} 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。", "Val 頁加權目標價；Sens 頁各案。")
@@ -207,7 +212,7 @@ for pre, nm in (("FY2027 營收", "FY2027 營收"), ("FY2027 年底 NGS ARR", "F
     f_ = (lambda v: pct(v, 1)) if b < 1 else (lambda v: fmt(v, 2 if b < 100 else 0))
     rr.append([nm, f_(b), f_(lo) if lo == hi else f"{f_(lo)}～{f_(hi)}", Sx("表8", f"{nm} 判定", "Recon", f"F{r}")])
 t8 = tcard("t8", "表 8", "模型和公司指引對得上嗎？",
-           f"營收、每股盈餘與指引幾乎一致；NGS ARR 比指引下緣低約 {pct(-arr27_gap, 0)}（指引含併購，模型用單位成長推）。",
+           f"NGS ARR {fmt(arr27, 2)} 十億美元對齊公司指引（不是獨立推導）；營收比指引上緣高約 {pct(rev[3] / 14570 - 1, 0)}，因為第一季已比指引高 4%，模型又用年平均 ARR 認列營收。",
            table(["項目", "模型（基準）", "公司指引", "判定"], rr), "公司指引 2026-11-18（FY2027 第一季財報）。只作對照。判定欄文字取自模型；其中「個百分點」實為相對差（%），模型待更正。", "Recon 頁第 1 節。")
 sec8 = sec("s8", "6　對帳") + t8
 t9, bad = checks_card(s, "t9", "表 9", [["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}；與模型相同）"], ["最新一季", "已含 FY2027 第一季（2026-11-18 公布），評價日 2026-10-31"],
@@ -217,15 +222,15 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>股票薪酬快速下降</b>（占營收明顯低於 12%），且 GAAP 營業利益率持續擴大。",
     "<b>有機成長再加速</b>：NGS ARR 扣掉併購後的成長持續高於模型；AI 代理身分防護開始單獨揭露且高於樂觀情境。",
     "<b>每季可觀察</b>：股票薪酬占營收、GAAP 營業利益、有機 NGS ARR、併購進度（股數會變）。"])
-pend = box("之後要滾進模型的事項（本頁沒有改模型）", ["<b>Applied Compute 收購</b>：交割後股數與費用要重算。",
+pend = box("之後要滾進模型的事項（本頁沒有改模型）", ["<b>同業已不含 Zscaler</b>：它是 CrowdStrike 的全股票收購對象，股價反映收購條款；改用 CrowdStrike、Fortinet、Okta、SentinelOne、Check Point 五家。", "<b>Applied Compute 收購</b>：交割後股數與費用要重算。",
                                            "<b>同業前瞻本益比</b>是 2026-11-13 的舊值，只作對照。",
-                                           f"<b>股票薪酬占營收</b>：FY2027 第一季 {pct(q1sbc, 1)}，高於模型 FY2027 的 {pct(sbc_sh[3], 1)}；模型未改基準，敏感度區間上緣為 {pct(sbc_hi, 0)}，下一季若仍偏高要重估。"], cls="pend")
+                                           f"<b>股票薪酬占營收</b>：FY2027 第一季 {pct(q1sbc, 1)}，高於模型 FY2027 的 {pct(sbc_sh[3], 1)}；基準已改用近四季 {pct(ttm_sbc, 1)}（每年再降 0.5 個百分點），敏感度區間上緣為 {pct(sbc_hi, 0)}，下一季若仍偏高要重估。"], cls="pend")
 sec9 = sec("s9", "7　資料狀態") + t9 + inval + pend
 
-banner = (f"<p>Palo Alto 收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。看空的是價格不是生意：市值是近四季自由現金流的約 {fmt(pfcf, 0)} 倍，而股票薪酬約占營收 {pct(sbc_sh[2], 0)}～{pct(q1sbc, 0)}，當成本扣掉後現金流撐不起現價。</p>")
+banner = (f"<p>Palo Alto 收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}，但正好壓在「放空／強力放空」的 −50% 界線上：目標價和界線 {fmt(s.px2 / 2, 2)} 美元只差 {fmt(abs(tp - s.px2 / 2), 2)} 美元。看空的是價格不是生意：市值是近四季自由現金流的約 {fmt(pfcf, 0)} 倍，而股票薪酬約占營收 {pct(sbc_sh[2], 0)}～{pct(q1sbc, 0)}，當成本扣掉後現金流撐不起現價。</p>")
 obs = [f"<b>評等：{rate}。看空價格，不看空生意。</b>NGS ARR 由 {fmt(arr[1], 1)} 長到 {fmt(arr[7], 1)} 十億美元（FY2032），AI 在模型裡是加分。",
        f"<b>為什麼看空：現金流相對市值太小。</b>現價要成立，核心營業利益率要超過 100%；股票薪酬加回的現金流折現也只有 {fmt(tp_sbc, 0)} {UN}。",
-       f"<b>連同業比較也不夠。</b>同業中位股價營收比 {fmt(ps_peer, 1)} 倍、回到歷史相對位置是 {fmt(tp_cmp, 0)} {UN}，仍比現價低 {pct(-U(tp_cmp), 0)}。",
+       f"<b>連同業比較也不夠。</b>同業中位股價營收比 {fmt(ps_peer, 1)} 倍、回到歷史相對位置是 {fmt(tp_cmp, 0)} {UN}，仍比現價低 {pct(-U(tp_cmp), 0)}。兩個方法都低於現價，方向一致。<b>但評等正好在界線上</b>：上檔 {spct(up)}，−50% 以下就是強力放空；相對倍數由 {fmt(relm, 3)} 變成 {fmt(rel_flip, 3)} 以下就換一級，不要把「放空」或「強力放空」當成確定的分別。成長比若兩邊都用過去四季，目標價是 {fmt(tp_today, 0)} {UN}（{spct(U(tp_today), 0)}，{rating(U(tp_today))}）。",
        f"<b>放空的主要風險是倍數。</b>前瞻本益比是同業的 {fmt(pe_rel, 1)} 倍（2026-11-13 資料商讀數，只作對照），資安又是 AI 受惠題材，市場可以繼續給高倍數。",
        f"<b>最需要觀察：</b>股票薪酬占營收（最新一季 {pct(q1sbc, 0)}）與有機成長；併購會讓營收、股數一起變大。"]
 tiles = [("收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, "股票薪酬當成本"),

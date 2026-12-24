@@ -1,0 +1,6 @@
+symbol,ntm_eps,currency,asof,tag,source,source_url
+AVGO,21.3471,USD,2026-12-10,Interested-party,stockanalysis 預測頁共識平均（第四季財報後），2026-12-10：FY2027 19.76、FY2028 30.69；自 2026-12-23 起 12 個月加權,https://stockanalysis.com/stocks/avgo/forecast/
+NVDA,15.8753,USD,2026-12-21,Interested-party,stockanalysis 預測頁共識平均（56 位分析師；第三季財報後），2026-12-21：FY2027 9.65、FY2028 16.62；自 2026-12-23 起 12 個月加權,https://stockanalysis.com/stocks/nvda/forecast/
+AMD,17.4306,USD,2026-11-17,Interested-party,Yahoo Finance 共識平均（第三季財報後），2026-11-17：FY2026 8.084、FY2027 17.64；自 2026-12-23 起 12 個月加權,docs/workorders/20261117_新增五家_Yahoo基本面快照.md
+ALAB,7.1675,USD,2026-12-10,Interested-party,stockanalysis 預測頁共識平均（第三季財報後，23 位），2026-12-10：FY2026 4.38、FY2027 7.23；自 2026-12-23 起 12 個月加權,https://stockanalysis.com/stocks/alab/forecast/
+CRDO,8.6477,USD,2026-12-15,Interested-party,共識平均（本年度 stockanalysis、下年度 247wallst；第二季財報後），2026-12-15：FY2027 6.32、FY2028 9.92；自 2026-12-23 起 12 個月加權,https://247wallst.com/investing/2026/12/15/credo-stock-price-prediction-wall-street-sees-more-upside-ahead-in-2027/

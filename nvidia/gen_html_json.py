@@ -137,7 +137,7 @@ SPEC = {
  "in_groups": [
   ["資料中心加速器（GPU 與整櫃系統）", [
     ["NVIDIA 各世代顆數", ["u_bw_26", "u_bw_27", "u_bw_28", "g29_bw", "u_rb_26", "u_rb_27", "u_rb_28", "g29_rb", "u_ru_26", "u_ru_27", "u_ru_28", "g29_ru", "u_hp_26", "u_hp_27", "u_hp_28", "g29_hp"]],
-    ["情境顆數係數與顆數敏感度", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "uk"]],
+    ["情境顆數係數、營收校準係數與顆數敏感度", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "unv28_A", "unv29_A", "unv28_B", "unv29_B", "unv28_C", "unv29_C", "uk", "k_f28", "k_f29", "k_f29bc"]],
     ["每顆售價（每封裝 NVIDIA 營收倒推：GPU 模組＋CPU＋LPDDR＋匣級加價＋網通）", ["ppr_bw", "ppr_rb", "netpp_bw", "netpp_rb", "pm_bw", "pm_rb", "pm_ru", "pm_hp", "pcpu_bw", "plp_bw", "pres_bw", "pcpu_rb", "plp_rb", "pres_rb", "pcpu_ru", "plp_ru", "pres_ru", "pcpu_hp", "plp_hp", "pres_hp", "k_tray"]],
     ["HBM 容量、單價與吸收比例", ["gb_bw_26", "gb_bw_27", "gb_bw_28", "gb_rb_26", "gb_rb_27", "gb_rb_28", "gb_ru_26", "gb_ru_27", "gb_ru_28", "gb_hp_26", "gb_hp_27", "gb_hp_28", "hpx_bw", "hpx_rb", "hpx_ru", "hpx_hp", "abs_mem"]],
     ["記憶體價格路徑（讀 SK hynix 模型）", ["hbm_A_26", "hbm_A_27", "hbm_A_28", "hbm_A_29", "hbm_B_26", "hbm_B_27", "hbm_B_28", "hbm_B_29", "hbm_C_26", "hbm_C_27", "hbm_C_28", "hbm_C_29",
@@ -367,7 +367,7 @@ def _v13():
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
     assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.7"), RD[f"A{RM['ver']}"].value
-    assert str(RD[f"A{RD.max_row}"].value).startswith("v0.3.16"), RD[f"A{RD.max_row}"].value   # v0.3.16（2026-11-25）起最後一列為 v0.3.16 沿革
+    assert str(RD[f"A{RD.max_row}"].value).startswith("v0.4"), RD[f"A{RD.max_row}"].value   # v0.3.16（2026-11-25）起最後一列為 v0.3.16 沿革
     cfg["layout"] = "v1.3"
     # ---- 橫幅：只留 ≤200 字白話（規則與歸因移到估值章）----
     old_note = cfg["hero"]["note"]
@@ -550,14 +550,15 @@ PLAIN = {
     "Sens!B992": "售價改變後，FY2027 校準係數整本重算",
     "Sens!A996": "匣級加價保留比例（全不保留／全保留）",
     "Sens!B996": "校準係數隨之重算",
+    "Sens!A19": "對照：最早版本的作法——只調售價、不調顆數",
     "Sens!A997": "HBM／LPDDR 漲價吸收比例（全額轉嫁／全額吸收；三情境）",
     "Sens!B1001": "資料中心錨點＝總營收 − Edge；Edge 誤差傳到錨點與校準係數",
     "Sens!B1004": "營業費用額外增減占營收的比例 低／高",
     "Sens!A1005": "有效稅率 低／高（公司 FY2027 指引區間）",
     "Sens!B1005": "公司 FY2027 指引區間",
     "Sens!B1008": "錨點改變，校準係數整本重算",
-    "Sens!A1016": "FY2027 校準缺口自 FY2028 起逐年收斂、FY2030 消失（基準＝缺口持續）",
-    "Sens!B1016": "只有高（整本重算）",
+    "Sens!A1016": "FY2027 校準缺口自 FY2028 起全額延續／補回較多（基準＝FY2028 起補回，情境 A 自 FY2029 起取一半）",
+    "Sens!B1016": "低＝全額延續；高＝接近公司自己的成長說法（整本重算）",
     "Recon!A59": "FY2028 毛利率（情境 B）− 公司 FY2028 毛利率指引中點",
     "Recon!A60": "① HBM／LPDDR 吸收比例（基準吸收一半 vs 全額轉嫁）",
     "Recon!J63": "Rubin／Rubin Ultra 占比與非 HBM 成本係數校準",
@@ -631,7 +632,7 @@ def _sens_bars(th=0.02, top=10):
     cand.sort(key=lambda t: (-t[0], t[1]))
     items = []
     SHORT = {"相對倍數係數＝1": ("同業比較法不加歷史溢價", None), "DCF 權重": ("DCF 權重調低", "DCF 權重調高"),
-             "k_rec 自 FY2028 起": (None, "FY2027 校準缺口逐年收斂"), "NVIDIA 顆數係數": ("NVIDIA 顆數少一成", "NVIDIA 顆數多一成"),
+             "k_rec 自 FY2028 起": ("FY2027 校準缺口全額延續", "FY2027 校準缺口補回較多"), "NVIDIA 顆數係數": ("NVIDIA 顆數少一成", "NVIDIA 顆數多一成"),
              "中國恢復": ("中國恢復（低）", "中國恢復（高）"), "GPU 模組售價：Blackwell": ("Blackwell 售價低", "Blackwell 售價高"),
              "GPU 模組售價：Rubin Ultra": ("Rubin Ultra 售價低", "Rubin Ultra 售價高"), "GPU 模組售價：Rubin 低": ("Rubin 售價低", "Rubin 售價高"),
              "匣級加價保留比例": ("匣級加價全不保留", "匣級加價全保留"), "營業費用率": ("營業費用率調低", "營業費用率調高"),

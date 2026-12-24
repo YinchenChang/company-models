@@ -152,7 +152,7 @@
 營業活動現金流量淨額,94162.531,百萬人民幣,FY2023,US GAAP 合併,PDD FY2023 第四季業績公告或 20-F（https://www.sec.gov/Archives/edgar/data/1737806/000110465925026115/tm259886d1_ex99-1.htm；資本支出與折舊見 https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm）,2026-12-21,Verified,
 營業活動現金流量淨額,121929.292,百萬人民幣,FY2024,US GAAP 合併,PDD FY2024 第四季業績公告或 20-F（https://www.sec.gov/Archives/edgar/data/1737806/000110465926034813/tm269789d1_ex99-1.htm；資本支出與折舊見 https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm）,2026-12-21,Verified,
 營業活動現金流量淨額,106938.69,百萬人民幣,FY2025,US GAAP 合併,PDD FY2025 第四季業績公告或 20-F（https://www.sec.gov/Archives/edgar/data/1737806/000110465926034813/tm269789d1_ex99-1.htm；資本支出與折舊見 https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm）,2026-12-21,Verified,
-股價（收盤，美元／ADS）,89.879997,美元,2026-12-23,收盤（Yahoo Finance 日線，未還原股利）；與 markets/invest_map/data/closes_extra_20261221_b1.csv 同日收盤 87.510002 一致,Yahoo Finance（GitHub Actions）,2026-12-21,Verified,
+股價（收盤，美元／ADS）,89.879997,美元,2026-12-23,收盤（Yahoo Finance 日線，未還原股利；software_ai/data/px 每週收盤檔）,Yahoo Finance（GitHub Actions）,2026-12-21,Verified,
 美元兌人民幣（1 美元折合人民幣）,6.7052,人民幣/US$,2026-12-23,收盤（Yahoo Finance 日線 CNY=X）,Yahoo Finance（GitHub Actions）,2026-12-21,Verified,
 加權平均普通股（基本，3Q26）,5631,百萬股,3Q26,"公告損益表下方 Weighted-average number of ordinary shares（basic 5,631、diluted 5,897）",https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,2026-12-21,Verified,
 加權平均普通股（稀釋，3Q26）,5897,百萬股,3Q26,同上；稀釋含未歸屬 RSU 與購股權（庫藏股法）,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,2026-12-21,Verified,
