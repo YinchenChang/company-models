@@ -97,32 +97,18 @@
      "type": "table",
      "caption": "情境驅動（三情境並排，進加權目標價；取自 In 頁最後一節「情境驅動對照」）",
      "head": [
-      "@In!B130",
-      "@In!D130",
-      "@In!E130",
-      "@In!F130",
-      "@In!C130"
+      "@In!B132",
+      "@In!D132",
+      "@In!E132",
+      "@In!F132",
+      "@In!C132"
      ],
      "rows": [
       [
-       "@In!B131",
-       "@In!D131|p0",
-       "@In!E131|p0",
-       "@In!F131|p0",
-       "@In!C131"
-      ],
-      [
-       "@In!B132",
-       "@In!D132|n0",
-       "@In!E132|n0",
-       "@In!F132|n0",
-       "@In!C132"
-      ],
-      [
        "@In!B133",
-       "@In!D133|n0",
-       "@In!E133|n0",
-       "@In!F133|n0",
+       "@In!D133|p0",
+       "@In!E133|p0",
+       "@In!F133|p0",
        "@In!C133"
       ],
       [
@@ -155,16 +141,16 @@
       ],
       [
        "@In!B138",
-       "@In!D138|p0",
-       "@In!E138|p0",
-       "@In!F138|p0",
+       "@In!D138|n0",
+       "@In!E138|n0",
+       "@In!F138|n0",
        "@In!C138"
       ],
       [
        "@In!B139",
-       "@In!D139|p0",
-       "@In!E139|p0",
-       "@In!F139|p0",
+       "@In!D139|n0",
+       "@In!E139|n0",
+       "@In!F139|n0",
        "@In!C139"
       ],
       [
@@ -173,6 +159,20 @@
        "@In!E140|p0",
        "@In!F140|p0",
        "@In!C140"
+      ],
+      [
+       "@In!B141",
+       "@In!D141|p0",
+       "@In!E141|p0",
+       "@In!F141|p0",
+       "@In!C141"
+      ],
+      [
+       "@In!B142",
+       "@In!D142|p0",
+       "@In!E142|p0",
+       "@In!F142|p0",
+       "@In!C142"
       ]
      ]
     },
@@ -225,12 +225,28 @@
        "@In!G32|tag"
       ],
       [
+       "@In!B33",
+       "@In!D33|n0",
+       "@In!E33|n0",
+       "@In!F33|n0",
+       "@In!C33",
+       "@In!G33|tag"
+      ],
+      [
        "@In!B34",
        "@In!D34|p1",
        "@In!E34|p1",
        "@In!F34|p1",
        "@In!C34",
        "@In!G34|tag"
+      ],
+      [
+       "@In!B35",
+       "@In!D35|n3",
+       "@In!E35|n3",
+       "@In!F35|n3",
+       "@In!C35",
+       "@In!G35|tag"
       ]
      ]
     },
@@ -247,22 +263,6 @@
       "@In!G3"
      ],
      "rows": [
-      [
-       "@In!B33",
-       "@In!D33|n0",
-       "@In!E33|n0",
-       "@In!F33|n0",
-       "@In!C33",
-       "@In!G33|tag"
-      ],
-      [
-       "@In!B35",
-       "@In!D35|n3",
-       "@In!E35|n3",
-       "@In!F35|n3",
-       "@In!C35",
-       "@In!G35|tag"
-      ],
       [
        "@In!B52",
        "@In!D52|n3",
@@ -403,6 +403,14 @@
        "@In!G47|tag"
       ],
       [
+       "@In!B49",
+       "@In!D49|n3",
+       "@In!E49|n3",
+       "@In!F49|n3",
+       "@In!C49",
+       "@In!G49|tag"
+      ],
+      [
        "@In!B50",
        "@In!D50|n3",
        "@In!E50|n3",
@@ -411,12 +419,28 @@
        "@In!G50|tag"
       ],
       [
+       "@In!B51",
+       "@In!D51|n3",
+       "@In!E51|n3",
+       "@In!F51|n3",
+       "@In!C51",
+       "@In!G51|tag"
+      ],
+      [
        "@In!B62",
        "@In!D62|n2",
        "@In!E62|n2",
        "@In!F62|n2",
        "@In!C62",
        "@In!G62|tag"
+      ],
+      [
+       "@In!B63",
+       "@In!D63|p1",
+       "@In!E63|p1",
+       "@In!F63|p1",
+       "@In!C63",
+       "@In!G63|tag"
       ],
       [
        "@In!B65",
@@ -433,6 +457,38 @@
        "@In!F66|p1",
        "@In!C66",
        "@In!G66|tag"
+      ],
+      [
+       "@In!B67",
+       "@In!D67|n3",
+       "@In!E67|n3",
+       "@In!F67|n3",
+       "@In!C67",
+       "@In!G67|tag"
+      ],
+      [
+       "@In!B68",
+       "@In!D68|n3",
+       "@In!E68|n3",
+       "@In!F68|n3",
+       "@In!C68",
+       "@In!G68|tag"
+      ],
+      [
+       "@In!B69",
+       "@In!D69|n3",
+       "@In!E69|n3",
+       "@In!F69|n3",
+       "@In!C69",
+       "@In!G69|tag"
+      ],
+      [
+       "@In!B70",
+       "@In!D70|p1",
+       "@In!E70|p1",
+       "@In!F70|p1",
+       "@In!C70",
+       "@In!G70|tag"
       ],
       [
        "@In!B71",
@@ -465,22 +521,6 @@
       "@In!G3"
      ],
      "rows": [
-      [
-       "@In!B49",
-       "@In!D49|n3",
-       "@In!E49|n3",
-       "@In!F49|n3",
-       "@In!C49",
-       "@In!G49|tag"
-      ],
-      [
-       "@In!B51",
-       "@In!D51|n3",
-       "@In!E51|n3",
-       "@In!F51|n3",
-       "@In!C51",
-       "@In!G51|tag"
-      ],
       [
        "@In!B54",
        "@In!D54|n3",
@@ -528,46 +568,6 @@
        "@In!F60|n3",
        "@In!C60",
        "@In!G60|tag"
-      ],
-      [
-       "@In!B63",
-       "@In!D63|p1",
-       "@In!E63|p1",
-       "@In!F63|p1",
-       "@In!C63",
-       "@In!G63|tag"
-      ],
-      [
-       "@In!B67",
-       "@In!D67|n3",
-       "@In!E67|n3",
-       "@In!F67|n3",
-       "@In!C67",
-       "@In!G67|tag"
-      ],
-      [
-       "@In!B68",
-       "@In!D68|n3",
-       "@In!E68|n3",
-       "@In!F68|n3",
-       "@In!C68",
-       "@In!G68|tag"
-      ],
-      [
-       "@In!B69",
-       "@In!D69|n3",
-       "@In!E69|n3",
-       "@In!F69|n3",
-       "@In!C69",
-       "@In!G69|tag"
-      ],
-      [
-       "@In!B70",
-       "@In!D70|p1",
-       "@In!E70|p1",
-       "@In!F70|p1",
-       "@In!C70",
-       "@In!G70|tag"
       ],
       [
        "@In!B91",
@@ -626,14 +626,6 @@
        "@In!F84|n2",
        "@In!C84",
        "@In!G84|tag"
-      ],
-      [
-       "@In!B85",
-       "@In!D85|n2",
-       "@In!E85|n2",
-       "@In!F85|n2",
-       "@In!C85",
-       "@In!G85|tag"
       ],
       [
        "@In!B86",
@@ -745,6 +737,14 @@
        "@In!F82|n2",
        "@In!C82",
        "@In!G82|tag"
+      ],
+      [
+       "@In!B85",
+       "@In!D85|n2",
+       "@In!E85|n2",
+       "@In!F85|n2",
+       "@In!C85",
+       "@In!G85|tag"
       ]
      ]
     }
@@ -1622,16 +1622,6 @@
        "@Recon!H9"
       ],
       [
-       "@Recon!A10",
-       "@Recon!B10|n2",
-       "@Recon!C10|n2",
-       "@Recon!D10|n2",
-       "@Recon!E10|n2",
-       "@Recon!F10|sp1",
-       "@Recon!G10",
-       "@Recon!H10"
-      ],
-      [
        "@Recon!A11",
        "@Recon!B11|n2",
        "@Recon!C11|n2",
@@ -1642,24 +1632,44 @@
        "@Recon!H11"
       ],
       [
-       "@Recon!A15",
-       "@Recon!B15|n2",
-       "@Recon!C15|n2",
-       "@Recon!D15|n2",
-       "@Recon!E15|n2",
-       "@Recon!F15|sp1",
-       "@Recon!G15",
-       "@Recon!H15"
+       "@Recon!A10",
+       "@Recon!B10|n2",
+       "@Recon!C10|n2",
+       "@Recon!D10|n2",
+       "@Recon!E10|n2",
+       "@Recon!F10|sp1",
+       "@Recon!G10",
+       "@Recon!H10"
       ],
       [
-       "@Recon!A20",
-       "@Recon!B20|n2",
-       "@Recon!C20|n2",
-       "@Recon!D20|n2",
-       "@Recon!E20|n2",
-       "@Recon!F20|sp1",
-       "@Recon!G20",
-       "@Recon!H20"
+       "@Recon!A12",
+       "@Recon!B12|n2",
+       "@Recon!C12|n2",
+       "@Recon!D12|n2",
+       "@Recon!E12|n2",
+       "@Recon!F12|sp1",
+       "@Recon!G12",
+       "@Recon!H12"
+      ],
+      [
+       "@Recon!A16",
+       "@Recon!B16|n2",
+       "@Recon!C16|n2",
+       "@Recon!D16|n2",
+       "@Recon!E16|n2",
+       "@Recon!F16|sp1",
+       "@Recon!G16",
+       "@Recon!H16"
+      ],
+      [
+       "@Recon!A21",
+       "@Recon!B21|n2",
+       "@Recon!C21|n2",
+       "@Recon!D21|n2",
+       "@Recon!E21|n2",
+       "@Recon!F21|sp1",
+       "@Recon!G21",
+       "@Recon!H21"
       ]
      ]
     },
@@ -1709,54 +1719,54 @@
        "@Recon!H7"
       ],
       [
-       "@Recon!A12",
-       "@Recon!B12|n0",
-       "@Recon!C12|n0",
-       "@Recon!D12|n0",
-       "@Recon!E12|n0",
-       "@Recon!F12|sp1",
-       "@Recon!G12",
-       "@Recon!H12"
-      ],
-      [
        "@Recon!A13",
-       "@Recon!B13|n2",
-       "@Recon!C13|n2",
-       "@Recon!D13|n2",
-       "",
-       "",
+       "@Recon!B13|n0",
+       "@Recon!C13|n0",
+       "@Recon!D13|n0",
+       "@Recon!E13|n0",
+       "@Recon!F13|sp1",
        "@Recon!G13",
        "@Recon!H13"
       ],
       [
-       "@Recon!A16",
-       "@Recon!B16|n2",
-       "@Recon!C16|n2",
-       "@Recon!D16|n2",
-       "@Recon!E16|n2",
-       "@Recon!F16|sp1",
-       "@Recon!G16",
-       "@Recon!H16"
+       "@Recon!A14",
+       "@Recon!B14|n2",
+       "@Recon!C14|n2",
+       "@Recon!D14|n2",
+       "",
+       "",
+       "@Recon!G14",
+       "@Recon!H14"
       ],
       [
-       "@Recon!A18",
-       "@Recon!B18|n2",
-       "@Recon!C18|n2",
-       "@Recon!D18|n2",
-       "@Recon!E18|n2",
-       "@Recon!F18|sp1",
-       "@Recon!G18",
-       "@Recon!H18"
+       "@Recon!A17",
+       "@Recon!B17|n2",
+       "@Recon!C17|n2",
+       "@Recon!D17|n2",
+       "@Recon!E17|n2",
+       "@Recon!F17|sp1",
+       "@Recon!G17",
+       "@Recon!H17"
       ],
       [
        "@Recon!A19",
        "@Recon!B19|n2",
        "@Recon!C19|n2",
        "@Recon!D19|n2",
-       "",
-       "",
+       "@Recon!E19|n2",
+       "@Recon!F19|sp1",
        "@Recon!G19",
        "@Recon!H19"
+      ],
+      [
+       "@Recon!A20",
+       "@Recon!B20|n2",
+       "@Recon!C20|n2",
+       "@Recon!D20|n2",
+       "",
+       "",
+       "@Recon!G20",
+       "@Recon!H20"
       ]
      ]
     }
@@ -1905,7 +1915,7 @@
     {
      "type": "list",
      "items": [
-      "公司原文為財報新聞稿與季報（sec.gov）；招股說明書、OpenAI 合約條款與客戶集中只經二手摘要，原文待人工複核。",
+      "公司原文為財報新聞稿與季報（sec.gov）；OpenAI 承諾容量與期間已對季報原文；合約單價、招股說明書與客戶集中只經二手摘要。",
       "@Q!A2",
       "標為「未找到」的項目（見下方清單）待找到來源後補上。"
      ]
