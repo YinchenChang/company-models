@@ -13478,17 +13478,17 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 60.4590525187264,
+   "value": 59.8295072367394,
    "cell": "Val!C75",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_dcf": {
-   "value": 39.7130444799763,
+   "value": 39.9673933041654,
    "cell": "Val!C73",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_comp": {
-   "value": 81.2050605574766,
+   "value": 79.6916211693134,
    "cell": "Val!C74",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
@@ -13498,12 +13498,12 @@
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "up": {
-   "value": -0.49809851385831,
+   "value": -0.492195660866242,
    "cell": "Val!C78",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "up_comp": {
-   "value": -0.325875301082506,
+   "value": -0.323615505268092,
    "cell": "Val!C79",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
@@ -13518,20 +13518,20 @@
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "dcf_A": {
-   "value": 51.0160836313585,
+   "value": 51.302344654361,
    "cell": "Val!C30",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "dcf_C": {
-   "value": 22.6758624459114,
+   "value": 22.8685251230518,
    "cell": "Val!E30",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "model_px": {
-   "value": 120.459999,
+   "value": 117.82,
    "cell": "Val!C76",
    "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx",
-   "date": "2026-12-18"
+   "date": "2026-12-23"
   },
   "cash": {
    "basis": "現金流",
