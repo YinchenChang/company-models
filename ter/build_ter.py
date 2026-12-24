@@ -103,10 +103,10 @@ for s in SC:
     for j, y in enumerate((2025, 2026, 2027, 2028, 2029)):
         inp(f"wfe_{s}_{y}", f"晶圓前段設備（WFE）CY{y}（{s}）", "US$B", None, WFE[s][0][j], None, "Derived", WFE[s][1] if j == 0 else "同上", "markets/equipment Mkt 頁（只用於 Recon 的測試對 WFE 比）" if (s, j) == ("A", 0) else "同上")
 
-sec("B. 泰瑞達市占（FY2026 錨點推得；A、B 情境維持，C 情境與 Advantest 互補）")
-inp("s_soc", "泰瑞達 SoC 測試機市占（FY2026 錨點 SoC 營收 ÷ CY2026 市場）", "%", "=s_soc-0.05", "=f26_soc/(ms_A_2026*1000)", "=s_soc+0.05", "Derived", "Q 頁 FY2026 錨點 SoC 營收 ÷ Advantest 模型 CY2026 SoC 市場（Siliconomics v0.9：11.5）", "低／高＝±5 個百分點（Assumed）。分析師在 2Q26 法說估泰瑞達測試份額約 37%（公司未證實；口徑不同）")
+sec("B. 泰瑞達市占（FY2026 下半年實績與指引推得；三情境維持，C 情境的互補比例見 c_take）")
+inp("s_soc", "泰瑞達 SoC 測試機市占（FY2026 錨點 SoC 營收 ÷ CY2026 市場）", "%", "=s_soc-0.05", "=Q!C32/(ms_A_2026*1000/2)", "=s_soc+0.05", "Derived", "Q 頁 FY2026 錨點 SoC 營收 ÷ Advantest 模型 CY2026 SoC 市場（Siliconomics v0.9：11.5）", "低／高＝±5 個百分點（Assumed）。分析師在 2Q26 法說估泰瑞達測試份額約 37%（公司未證實；口徑不同）")
 inp("s_mem", "泰瑞達記憶體測試機市占（FY2026 錨點 ÷ CY2026 市場）", "%", "=s_mem-0.05", "=f26_mem/(mm_A_2026*1000)", "=s_mem+0.05", "Derived", "Q 頁 FY2026 錨點記憶體營收 ÷ Advantest 模型 CY2026 記憶體市場 2.75", "FY2025 隱含 24.0%（504.9 ÷ 2,100）；2Q26 公司：DRAM 強、NAND 最終測試回溫，記憶體營收創新高")
-inp("adv_sh26", "Advantest SoC 市占 FY2026（三情境相同；互補計算的基準）", "%", None, "=as_A_2026", None, "Derived", "In 頁 as_A_2026", "C 情境泰瑞達市占＝s_soc＋(adv_sh26 − Advantest 當年市占)，使兩家合計與其他廠份額不變")
+inp("adv_sh26", "Advantest SoC 市占 FY2026（三情境相同；互補計算的基準）", "%", None, "=as_A_2026", None, "Derived", "In 頁 as_A_2026", "C 情境泰瑞達市占＝s_soc＋c_take ×（adv_sh26 − Advantest 當年市占）")
 
 sec("C. FY2026 錨點（上半年實績＋3Q26 實績＋4Q26 指引中點；三情境相同）")
 inp("q4_rev", "4Q26 營收指引中點（1,250–1,350）", "US$M", 1250, 1300, 1350, "Interested-party", "公司 3Q26 新聞稿（8-K Ex.99.1，2026-10-27）：4Q26 營收 1,250–1,350", "3Q26 法說（2026-10-28）：全年營收約 5.2B")
@@ -189,6 +189,7 @@ for _row in FD.in_rows(dict(
 # 第二輪修正（2026-11-05）：β 以 β_u 重新加槓桿寫成公式；β 敏感度＝β_u ± 0.3（tools/fcff_dcf.py v2 write_sens 讀 beta_u、beta_de、beta_du）
 inp("beta_u", "產業無槓桿 β（採用）：自算 US 半導體設備 同業中位數 Blume 調整", "x", None, 1.503, None, "Derived", "自算產業 β：US 半導體設備 同業中位數（Yahoo Finance 月報酬 2021-11～2026-10，對本地大盤迴歸，Hamada 去槓桿、現金修正）；見 In 頁 beta 列來源", "Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）")
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v)", "與 WACC 權重同一口徑")
+inp("c_take", "情境 C：Advantest 讓出的 SoC 份額由泰瑞達取得的比例", "x", 0.0, 0.0, 1.0, "Assumed", "無公司證據支持泰瑞達在需求轉弱時搶回份額；實績相反，泰瑞達 SoC 測試機營收下半年低於上半年（Q 頁）", "基準 0＝保守情境市占與基準相同，讓公司自己的變數「C 最不利」成立；v0.4.7 以前為 1（與 Advantest 情境 C 互補），使保守情境價值高於基準")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代上一版的「中位數 × 0.8 再 Blume／中位數未調整」")
 
 # TER_OVERRIDE（敏感度快照用，ter/sens_ter.py；「鍵=@lo／@hi；…」＝該鍵的基準欄改取 In 頁低／高欄；低／高欄是參照本鍵的公式者（例：市占 ± 5 個百分點）以基準式代入；正式建置不設）
@@ -317,12 +318,12 @@ Q.freeze_panes = "B4"
 
 # ---------------- Units：市場與份額一致性 ----------------
 UN = wb.create_sheet("Units")
-UN["A1"] = "Units — 測試機市場（十億美元；日曆年；讀 Advantest 模型成品）與 SoC 市占合計。泰瑞達 A、B 情境市占維持 FY2026 水準；C 情境與 Advantest 互補（Advantest 讓出的份額全由泰瑞達取得），三情境的「其他廠」份額相同"
+UN["A1"] = "Units — 測試機市場（十億美元；日曆年；讀 Advantest 模型成品）與 SoC 市占合計。泰瑞達 2027 年起市占用 FY2026 下半年水準，三情境相同；Advantest 情境 C 讓出的份額預設歸其他廠（c_take＝0），所以「其他廠」是殘差，不是預測"
 hdr(UN, 3, ["項目", "單位", "CY2025", "CY2026", "CY2027", "CY2028", "CY2029", "說明"])
 ycol = {2025: "C", 2026: "D", 2027: "E", 2028: "F", 2029: "G"}
 UR = {}; ur = 4
 def tshare(s, y, sh="s_soc"):
-    return sh if (y <= 2026 or s != "C") else f"({sh}+adv_sh26-as_C_{y})"
+    return sh if (y <= 2026 or s != "C") else f"({sh}+c_take*(adv_sh26-as_C_{y}))"
 for s in SC:
     UN.cell(ur, 1, f"情境 {s}").font = BOLD; ur += 1
     for key, lab, unit, f25, fy, fmt in (
@@ -337,7 +338,7 @@ for s in SC:
     UN.cell(ur, 1, "  其他廠 SoC 市占（1 − Advantest − 泰瑞達）"); UN.cell(ur, 2, "%")
     for y in (2025,) + YRS: UN[f"{ycol[y]}{ur}"] = f"=1-{ycol[y]}{UR[(s,'adv')]}-{ycol[y]}{UR[(s,'ter')]}"; UN[f"{ycol[y]}{ur}"].number_format = "0.0%"
     UR[(s, "oth")] = ur
-    UN.cell(ur, 8, "CY2025 用 Advantest 自估 66% 對照；三情境 CY2026 起其他廠份額相同（互補設計）"); ur += 1
+    UN.cell(ur, 8, "CY2025 用 Advantest 自估 66% 對照；其他廠＝殘差（泰瑞達用下半年市占、Advantest 用全年市占，2027 年起殘差因此變大）"); ur += 1
     UN.cell(ur, 1, "  SoC＋記憶體測試機市場 ÷ 晶圓前段設備（WFE）"); UN.cell(ur, 2, "%")
     for y in (2025,) + YRS:
         a_ = "mk_soc25+mk_mem25" if y == 2025 else f"ms_{s}_{y}+mm_{s}_{y}"
@@ -369,7 +370,7 @@ def engine(ws, r0, title, **over):
     row("msoc", "SoC 測試機市場 CY（Advantest 模型）", "US$B", {"C": "=mk_soc25", "D": f"=ms_{s}_2026", **{fy(y): f"=ms_{s}_{y}*{P['msoc']}" + (f"+({P['wm'][y]}-1)*adv_ai{s}_{y % 100}" if P["wm"] else "") for y in F}}, fmt="0.00")   # v0.13：wm＝Wattonomics 錨定（只對 AI SoC 部分乘係數；預設 None＝公式不變）
     row("mmem", "記憶體測試機市場 CY（Advantest 模型）", "US$B", {"C": "=mk_mem25", "D": f"=mm_{s}_2026", **{fy(y): f"=mm_{s}_{y}" for y in F}}, fmt="0.00")
     row("sh", "泰瑞達 SoC 市占", "%", {"C": f"=a25_soc/(C{R['msoc']}*1000)", "D": f"=f26_soc/(D{R['msoc']}*1000)", **{fy(y): "=" + tshare(s, y, P["sh"]) for y in F}}, fmt="0.0%",
-        note="FY2025、FY2026＝實績／錨點隱含；C 情境與 Advantest 互補" if s == "C" else "FY2025、FY2026＝實績／錨點隱含；之後維持")
+        note="FY2025、FY2026＝實績／錨點隱含；2027 年起＝FY2026 下半年水準（＋c_take × Advantest 讓出份額）" if s == "C" else "FY2025、FY2026＝實績／錨點隱含；2027 年起＝FY2026 下半年水準")
     row("rsoc", "SoC 測試機營收", "US$M", {"C": "=a25_soc", "D": "=f26_soc", **{fy(y): f"={fy(y)}{R['msoc']}*1000*{fy(y)}{R['sh']}" for y in F}}, note="市場 × 市占")
     row("shm", "泰瑞達記憶體測試機市占", "%", {"C": f"=a25_mem/(C{R['mmem']}*1000)", "D": f"=f26_mem/(D{R['mmem']}*1000)", **{fy(y): f"={P['shm']}" for y in F}}, fmt="0.0%")
     row("rmem", "記憶體測試機營收", "US$M", {"C": "=a25_mem", "D": "=f26_mem", **{fy(y): f"={fy(y)}{R['mmem']}*1000*{fy(y)}{R['shm']}" for y in F}})
@@ -406,7 +407,7 @@ PL = wb.create_sheet("PL")
 PL["A1"] = "PL — 泰瑞達損益（US$M；FY2025 為實績，FY2026 為錨點（上半年實績＋下半年指引），FY2027–FY2029 為模型）。三情境各一個完整推導區塊（見下方），本頁頂端為摘要"
 PB = {}; r0 = 44
 TITLE = {"A": "情境 A（順利）：加速器顆數續增；市占維持", "B": "情境 B（平平）：2028 顆數 ×0.8、2029 ×0.85（Advantest 模型的 B 市場）",
-         "C": "情境 C（不如預期）：2028–29 顆數 ×0.6；泰瑞達自 Advantest 搶回份額但價格壓力"}
+         "C": "情境 C（不如預期）：2028–29 顆數 ×0.6；泰瑞達市占同基準、另有價格壓力"}
 for s in SC:
     PB[s] = engine(PL, r0, TITLE[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -552,7 +553,7 @@ for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm])
 nn = 5 + len(cases)
 put_case(nn, "情境 B（平平）", "Advantest 模型的 B 市場；Product Test 成長 B", PB["B"], "PL!")
-put_case(nn + 1, "情境 C（不如預期）", "C 市場；市占自 Advantest 搶回、利益率下調", PB["C"], "PL!")
+put_case(nn + 1, "情境 C（不如預期）", "C 市場；市占同基準、利益率下調", PB["C"], "PL!")
 SENS_LAST = nn + 1
 SE.cell(nn + 3, 1, "讀法：測試機市場（Advantest 模型）在 CY2027 已比 CY2026 高約四成，泰瑞達的 FY2027 主要取決於市場是否真的長到這個水準與市占；情境 B、C 的顆數係數從 2028 才生效，所以對 FY2027 無影響、對 FY2028 才明顯。")
 SE.column_dimensions["A"].width = 40; SE.column_dimensions["B"].width = 46
@@ -628,17 +629,17 @@ SO.column_dimensions["A"].width = 70; SO.column_dimensions["B"].width = 120
 # ---------------- README 頁 ----------------
 RD = wb.create_sheet("README", 0)
 lines = [("泰瑞達（Teradyne，TER US）收支與估值模型 v0.3（AI 半導體 Project 步驟 5：設備與材料）　2026-10-31", True),
- ("模型命題：泰瑞達的盈餘由 AI 加速器與 HBM 的測試需求決定：SoC 測試機約三成份額、記憶體測試機約三成份額，乘上與 Advantest 同一份測試機市場；機器人事業另列、不隨 AI 情境。股價要看兩件事：測試機市場在 2027 年是否真的再長四成（公司自己說測試對 WFE 比 2027 年可能回落），以及 GPU 與第二家雲端客戶的份額能否在 2027 年起明顯增加。", False),
+ ("模型命題：泰瑞達的盈餘由 AI 加速器與 HBM 的測試需求決定：SoC 測試機不到四分之一份額、記憶體測試機約四成四份額，乘上與 Advantest 同一份測試機市場；機器人事業另列、不隨 AI 情境。股價要看兩件事：測試機市場在 2027 年是否真的再長約四分之一（公司自己說測試對 WFE 比 2027 年可能回落），以及 GPU 與第二家雲端客戶的份額能否在 2027 年起明顯增加。", False),
  ("", False),
  ("會計年度＝日曆年。金額為百萬美元，EPS 為 GAAP 稀釋（共識為 non-GAAP，差約每年 0.3）。FY2026 為錨點：上半年與 3Q26 實績（v0.3 滾入，2026-10-27 公布）＋4Q26 指引中點。", False),
  ("", False),
  ("驅動因子 → 推導量", True),
- ("SoC 測試機營收＝SoC 測試機市場（讀 Advantest 模型，CY，三情境同字母）× 泰瑞達市占（FY2026 錨點推得，約三成）；記憶體測試機＝記憶體測試機市場（Advantest 模型，HBM 位元與 DRAM 設備支出同字母）× 市占；IST 隨 SoC 市場；Product Test 前一年 × 成長率", False),
+ ("SoC 測試機營收＝SoC 測試機市場（讀 Advantest 模型，CY，三情境同字母）× 泰瑞達市占（FY2026 下半年推得，約 23%；全年約 27%）；記憶體測試機＝記憶體測試機市場（Advantest 模型，HBM 位元與 DRAM 設備支出同字母）× 市占（同樣用 FY2026 下半年推得，約 44%；全年約 37%）；IST 隨 SoC 市場；Product Test 前一年 × 成長率", False),
  ("測試事業稅前利益＝增量利益率 × 測試營收 − 固定成本（FY2025 實績與 FY2026 錨點兩點推導）；機器人營收與稅前利益另列（Assumed，三情境相同）；公司與沖銷、稅率、權益法投資損益沿用 FY2026", False),
- ("情境 A／B／C（順利／平平／不如預期）：測試機市場讀 Advantest 模型同字母（其顆數係數讀台積電模型：2028 ×1.0／0.8／0.6，2029 ×1.0／0.85／0.6）；泰瑞達 A、B 市占維持，C 與 Advantest 互補（Advantest FY2028 61%、FY2029 56% → 泰瑞達 +5／+10 個百分點）並承受同樣的價格壓力", False),
+ ("情境 A／B／C（順利／平平／不如預期）：測試機市場讀 Advantest 模型同字母（其顆數係數讀台積電模型：2028 ×1.0／0.8／0.6，2029 ×1.0／0.85／0.6）；泰瑞達 2027 年起市占三情境都用 FY2026 下半年水準；C 不假設自 Advantest 搶回份額，另承受價格壓力", False),
  ("Val：目標價＝DCF 與 Comparable 加權（第 0 節）；規則值（十年 P/E 分位依循環位置）保留參考。Recon：公司指引、目標模型、共識、Advantest 份額、測試對 WFE 比。Sens：市占、市場、增量利益率、機器人等", False), ("", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司 SEC 原文可開啟；法說數字取自逐字稿摘要網站，待複核。", False),
- ("已知限制：(1) 測試機市場整份取自 Advantest 模型（以 Advantest 自估的 CY2026 市場校準，Interested-party），CY2027 比 CY2026 高約四成，SoC＋記憶體 ÷ WFE 達一成，高於泰瑞達自己說的 7–9%；(2) 泰瑞達市占由 FY2026 錨點推得，錨點的 4Q26 用營收與 EPS 指引中點、非 SoC 事業 4Q＝3Q（Assumed）；(3) 利益率只有兩點，增量利益率 48% 偏高時 FY2027 以後高估；(4) 機器人營收與利益率全為 Assumed；(5) C 情境泰瑞達份額上升是與 Advantest 互補的結果，與「C 最不利」的公司變數方向相反（見 README）；(6) 模型為 GAAP，共識為 non-GAAP。", False),
+ ("已知限制：(1) 測試機市場整份取自 Advantest 模型（以 Advantest 自估的 CY2026 市場校準，Interested-party），CY2027 比 CY2026 高約四分之一，SoC＋記憶體 ÷ WFE 達一成，高於泰瑞達自己說的 7–9%；(2) 泰瑞達市占由 FY2026 下半年推得（市場上下半年各半是假設；若市場集中在下半年，市占會更低），錨點的 4Q26 用營收與 EPS 指引中點、非 SoC 事業 4Q＝3Q（Assumed）；(3) 利益率只有兩點，增量利益率 48% 偏高時 FY2027 以後高估；(4) 機器人營收與利益率全為 Assumed；(5) C 情境不再假設泰瑞達搶回 Advantest 讓出的份額（v0.4.7 以前有）；(6) 模型為 GAAP，共識為 non-GAAP。", False),
  ("本版未做先驗，無 Andy 合理 P/E 對照。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
@@ -648,8 +649,8 @@ PEERS = [("Advantest", "6857.T", 37.69, "2026-10-21", "stockanalysis statistics�
          ("Cohu", "COHU", 33.89, "2026-10-23", "stockanalysis statistics：Forward PE（近 12 月虧損，前瞻倍數偏高）"),
          ("FormFactor", "FORM", 28.17, "2026-10-23", "stockanalysis statistics：Forward PE（分析師共識；價格日期如左）"),
          ("應用材料（Applied Materials）", "AMAT", 21.39, "2026-10-23", "stockanalysis statistics：Forward PE（分析師共識；價格日期如左）")]
-CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=PEERS, fwd={2027: "2/12", 2028: "10/12"},
-    fwd_note="約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 2／12 × FY2027 ＋ 10／12 × FY2028（會計年度＝日曆年）",
+CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=PEERS, fwd={2027: "0/12", 2028: "12/12"},
+    fwd_note="目標日 2027-12-23 之後的 12 個月 ≈ FY2028 全年（會計年度＝日曆年），與 DCF 推到 2027 年底同一時點；前版用 2／12 × FY2027＋10／12 × FY2028，等於 2027 年 10 月的時點",
     cur="US$", unit_rev="US$M", unit_ni="US$M", fmt="#,##0.00", fmt_rev="#,##0", band_fmt="#,##0.00",
     roe=("FY2023–FY2025", "=AVERAGE(Val!E14/AVERAGE(Val!G13:G14),Val!E15/AVERAGE(Val!G14:G15),Val!E16/AVERAGE(Val!G15:G16))",
          "SEC XBRL（10-K）：淨利 ÷ 平均股東權益：FY2023 18.0%、FY2024 20.3%、FY2025 19.7%（Val 頁第 1 節）", "stockanalysis 近 12 月 ROE 36.46%（AI 期間，非三年平均）"),
@@ -1010,7 +1011,7 @@ OLD = {}
 for k_, (key_, lab_, v_, f_) in enumerate(OLDV, 1):
     _RD.cell(_ro + k_, 1, lab_); _c = _RD.cell(_ro + k_, 2, v_); _c.font = BLUE; _c.number_format = f_; OLD[key_] = _ro + k_
 lead = _F("命題：泰瑞達的盈餘由 AI 加速器與 HBM 的測試需求決定——與 Advantest 同一份測試機市場，乘上泰瑞達的 SoC 市占約 ", _TX("s_soc", "0%"), "、記憶體市占約 ", _TX("s_mem", "0%"),
-          "；機器人事業另列、不隨 AI 情境。問題是測試機市場在 2027 年能否再長約四成、份額能否提升，以及現價是否已經反映。三個問題如下。")
+          "；機器人事業另列、不隨 AI 情境。問題是測試機市場在 2027 年能否再長約四分之一、份額能否提升，以及現價是否已經反映。三個問題如下。")
 props = [
     "命題 1：2027 年的測試機市場撐得起模型的盈餘嗎——模型 FY2027 每股盈餘相對共識與公司目標模型高多少，測試機占晶圓前段設備的比例是否超過公司說的長期上緣。",
     "命題 2：份額與市場規模的風險有多大——SoC 市占少 5 個百分點、或 SoC 測試機市場少 15% 時，每股盈餘少多少。",
@@ -1021,9 +1022,9 @@ obs = [
        _E(f'IF(ABS(Val!B{vup})<=0.25,"（在正負 25% 之間為中立）",IF(Val!B{vup}<0,"（−25%～−50% 為放空）","（+25%～+50% 為買進）"))'),
        "。拆解：相對倍數調整後的 Comparable（", T0(f"Val!B{vca}"), "，權重 ", _TX(f"1-{W_}", "0%"), "）", _E(f'IF({CT_CMP}>=0,"拉高 ","拉低 ")&TEXT(ABS({CT_CMP}),"0.0%")'),
        "，DCF（", T0(f"Val!B{vd}"), "）", _E(f'IF({CT_DCF}>=0,"拉高 ","拉低 ")&TEXT(ABS({CT_DCF}),"0.0%")'), "：上檔全部來自 Comparable，標準版 DCF 低於現價（見重點 4）。"),
-    _F("重點 2：模型盈餘明顯高於共識：FY2027 每股盈餘順利／平平／不如預期 ", T2(f"DCF!B{E27}"), "／", T2(f"DCF!C{E27}"), "／", T2(f"DCF!D{E27}"), " 美元，比共識 ", T2(f"Recon!B{r_e27}"),
-       " 高 ", _PC(f"Recon!D{r_e27}"), "／", _PC(f"Recon!F{r_e27}"), "／", _PC(f"Recon!H{r_e27}"), "（本模型為 GAAP、共識為 non-GAAP，同一年度比較），也高於公司目標模型的 non-GAAP 每股盈餘上緣 ",
-       T2(f"Recon!B{r_tm}"), "。差距來自模型讀的測試機市場：CY2027 測試機占晶圓前段設備 ", _PC(f"Recon!C{r_w27}"), "，高於公司說的長期上緣 ", _PC(f"Recon!B{r_w27}"), "。"),
+    _F("重點 2：模型盈餘與共識相近，但 GAAP 對 non-GAAP、實質略高：FY2027 每股盈餘順利／平平／不如預期 ", T2(f"DCF!B{E27}"), "／", T2(f"DCF!C{E27}"), "／", T2(f"DCF!D{E27}"), " 美元，比共識 ", T2(f"Recon!B{r_e27}"),
+       " 差 ", _PC(f"Recon!D{r_e27}"), "／", _PC(f"Recon!F{r_e27}"), "／", _PC(f"Recon!H{r_e27}"), "（本模型為 GAAP、共識為 non-GAAP，同一年度比較），高於公司目標模型的 non-GAAP 每股盈餘上緣 ",
+       T2(f"Recon!B{r_tm}"), "。支撐盈餘的是模型讀的測試機市場：CY2027 測試機占晶圓前段設備 ", _PC(f"Recon!C{r_w27}"), "，高於公司說的長期上緣 ", _PC(f"Recon!B{r_w27}"), "。"),
     _F("重點 3：單一輸入中最敏感的是市占與市場規模（以順利情境為基準，Sens 頁）：SoC 市占 −5 個百分點使 FY2027 每股盈餘 ", _SG(f"Sens!E{s_shm}"), "；SoC 測試機市場 −15%（2027 起）使 ",
        _SG(f"Sens!E{s_mk}"), "；情境 B、C 的差異從 FY2028 才出現（FY2028 每股盈餘 ", _SG(f"Sens!H{s_b}"), "／", _SG(f"Sens!H{s_c}"), "）。"),
     _F("重點 4：DCF 改為標準版（無槓桿自由現金流折現）：推到 12 個月後的 DCF 情境價值順利／平平／不如預期為 ", T0(f"Val!B{vd12}"), "／", T0(f"Val!C{vd12}"), "／", T0(f"Val!D{vd12}"),
@@ -1034,7 +1035,7 @@ obs = [
 ]
 answers = [
     _F("2027 年的測試機市場撐得起模型的盈餘嗎？答：模型假設撐得起，但比公司自己的說法樂觀。FY2027 每股盈餘三情境 ", T2(f"DCF!B{E27}"), "／", T2(f"DCF!C{E27}"), "／", T2(f"DCF!D{E27}"),
-       " 美元，比共識 ", T2(f"Recon!B{r_e27}"), " 高 ", _PC(f"Recon!D{r_e27}"), "～", _PC(f"Recon!H{r_e27}"), "（GAAP 對 non-GAAP）；模型 CY2027 的 SoC＋記憶體測試機市場占晶圓前段設備 ", _PC(f"Recon!C{r_w27}"),
+       " 美元，比共識 ", T2(f"Recon!B{r_e27}"), " 差 ", _PC(f"Recon!D{r_e27}"), "～", _PC(f"Recon!H{r_e27}"), "（GAAP 對 non-GAAP）；模型 CY2027 的 SoC＋記憶體測試機市場占晶圓前段設備 ", _PC(f"Recon!C{r_w27}"),
        "，高於公司說的長期上緣 ", _PC(f"Recon!B{r_w27}"), "（公司稱 2027 年此比例可能回落）。測試機市場讀 Advantest 模型，是假設。"),
     _F("份額與市場規模的風險有多大？答：以順利情境為基準（Sens 頁），SoC 市占 −5 個百分點使 FY2027／FY2028 每股盈餘 ", _SG(f"Sens!E{s_shm}"), "／", _SG(f"Sens!H{s_shm}"),
        "，+5 個百分點使 ", _SG(f"Sens!E{s_shp}"), "／", _SG(f"Sens!H{s_shp}"), "；SoC 測試機市場 −15% 使 ", _SG(f"Sens!E{s_mk}"), "／", _SG(f"Sens!H{s_mk}"), "。市占 ±5 個百分點與市場 −15% 是敏感度假設。"),
@@ -1326,6 +1327,8 @@ def _w3_scen_note(wb):
     RD.cell(n_, 1).value = (f'=IF(Val!D{r_}>Val!C{r_},"情境倒掛說明：DCF 情境價值（推到 12 個月後）情境 C（保守）"&TEXT(Val!D{r_},"#,##0.0")&" 高於情境 B（基準）"&TEXT(Val!C{r_},"#,##0.0")&"。"&'
                             + RMX._xl_text(why + "。") + ',"情境倒掛說明：目前情境 C 的 DCF 情境價值不高於情境 B，無倒掛。")')
 _w3_scen_note(wb)
-import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.7", ver="v0.5", built="2026-12-24", note="2027 年起 SoC 測試機市占由 FY2026 全年平均 26.7% 改用下半年（第三季實績加第四季指引推得）23.4%；保守情境不再假設泰瑞達取得 Advantest 讓出的全部份額。同日第二輪複核：記憶體測試機市占同樣改用下半年水準（37.0% → 43.8%），不再只對 SoC 用近期數字；同業比較法的前瞻每股盈餘改用目標日之後的 12 個月（2028 年全年；前版的權重等於 2027 年 10 月的時點，與現金流折現差兩個月）；同業前瞻本益比改用 2026-12-23 收盤與最新共識", short="SoC 與記憶體測試機市占都改用 2026 年下半年水準；保守情境不再高於基準；同業倍數與時點更新"))
+import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ter")  # 每週換價（tools/weekly_px/README.md）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peerfix as _pf; print(_pf.apply(wb, os.path.dirname(os.path.abspath(__file__))))  # 同業前瞻本益比改最新共識（data/inputs/peers.csv）
 wb.save(sys.argv[1])

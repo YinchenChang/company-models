@@ -120,7 +120,7 @@ for s in SC:
 
 sec("B. Scorpio X（scale-up 交換晶片；本專案為權威：Astera 在非 NVIDIA scale-up 交換晶片的份額，規則第 13 條）")
 inp("x_25", "FY2025 Scorpio X 營收", "US$B", 0.0, 0.0, 0.02, "Assumed", TKB + "：Scorpio X 在 FY2025「not meaningful」（Interested-party）", FOOL + "：Scorpio X 初期量產於 1Q26 開始出貨（公司）")
-inp("x_26", "FY2026 Scorpio X 營收（未揭露）", "US$B", 0.28, 0.38, 0.50, "Assumed", "公司不揭露產品線營收：未找到；推估：Scorpio 1Q26 約占 20%（分析師於法說引述，公司未證實）、3Q26 成為最大產品線且 X 超過 P",
+inp("x_26", "FY2026 Scorpio X 營收（未揭露）", "US$B", 0.34, 0.42, 0.50, "Assumed", "公司不揭露產品線營收：未找到；推估：Scorpio 1Q26 約占 20%（分析師於法說引述，公司未證實）、3Q26 成為最大產品線且 X 超過 P",
     MB + "：Scorpio 於 3Q26 成為最大產品線（提前一季）、X 系列 3Q26 超過 P 系列；逾 10 家客戶接洽 Scorpio X（公司）")
 inp("rel_x_27", "Scorpio X 有效份額 FY2027 ÷ FY2026（相對值）", "x", 0.70, 1.00, 1.40, "Assumed", MB + "：第二家以後的客戶 2026 年底起出貨、2027 年初更多客戶量產（公司）", "競爭：Broadcom Tomahawk Ultra、NVLink Fusion、其他 UALink 交換晶片（10-K 列名競爭者含 Broadcom、Marvell）")
 inp("rel_x_28", "Scorpio X 有效份額 FY2028 ÷ FY2026", "x", 0.60, 1.10, 1.70, "Assumed", FOOL + "：現有設計案每顆加速器內容逾 1,000 美元（公司）", "整合 CPO 的 Scorpio X 規劃 2028 年後（公司，Futurum 轉述）")
@@ -128,10 +128,10 @@ inp("rel_x_29", "Scorpio X 有效份額 FY2029 ÷ FY2026", "x", 0.50, 1.15, 2.00
 
 sec("C. PCIe 與訊號調節（Aries 重定時器、Scorpio P PCIe 交換晶片、Taurus AEC 模組、Leo CXL；讀加速器顆數）")
 inp("c_pcie", "每顆加速器 PCIe／CXL／AEC 可服務內容（只作份額顯示；不影響損益）", "US$/顆", 150, 250, 400, "Assumed", "第一手每顆內容：未找到", "損益＝FY2026 營收 × 顆數成長 × 相對值，與本列無關（校準時抵銷）")
-inp("rel_p_27", "PCIe 等有效份額 × 每顆內容 FY2027 ÷ FY2026（相對值）", "x", 0.65, 0.80, 1.00, "Assumed", K10 + "：競爭者 Broadcom、Credo、Marvell、Microchip、Montage、Parade、Rambus（公司）",
+inp("rel_p_27", "PCIe 等有效份額 × 每顆內容 FY2027 ÷ FY2026（相對值）", "x", 0.65, 0.90, 1.00, "Assumed", K10 + "：競爭者 Broadcom、Credo、Marvell、Microchip、Montage、Parade、Rambus（公司）",
     "PCIe 6／7 單價上升 vs 重定時器份額競爭、平台整合（每顆加速器重定時器數減少）；Aries FY2025 年增約 70%（TIKR，Interested-party）")
-inp("rel_p_28", "PCIe 等有效份額 × 每顆內容 FY2028 ÷ FY2026", "x", 0.55, 0.75, 1.00, "Assumed", "同上；Taurus 3.2T 可服務市場 2030 年逾 40 億美元（公司，MarketBeat 轉述）", "Leo CXL 2027 年起兩家美國超大規模業者量產（公司）")
-inp("rel_p_29", "PCIe 等有效份額 × 每顆內容 FY2029 ÷ FY2026", "x", 0.45, 0.70, 1.00, "Assumed", "同上", "—")
+inp("rel_p_28", "PCIe 等有效份額 × 每顆內容 FY2028 ÷ FY2026", "x", 0.55, 0.85, 1.00, "Assumed", "同上；Taurus 3.2T 可服務市場 2030 年逾 40 億美元（公司，MarketBeat 轉述）", "Leo CXL 2027 年起兩家美國超大規模業者量產（公司）")
+inp("rel_p_29", "PCIe 等有效份額 × 每顆內容 FY2029 ÷ FY2026", "x", 0.45, 0.80, 1.00, "Assumed", "同上", "—")
 inp("cust_top", "最大終端客戶占營收（FY2025；Sens「最大客戶部分轉單」用）", "%", None, 0.70, None, "Verified", K10 + "：單一終端客戶「逾 70%」、前三大約 86%（FY2025，公司未具名）", "客戶名稱：未找到（公司未具名）")
 inp("cl_loss", "最大客戶部分轉單：其 PCIe 等內容轉給其他供應商或自製的比例（Sens 用）", "%", None, 0.30, None, "Assumed", "無", "—")
 for y in (27, 28, 29):
@@ -232,7 +232,7 @@ inp("fade_mA", "收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨
 inp("fade_mB", "收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率（2016–2025，與本模型同口徑）：未找到（2024-03 上市，2023 年以前虧損），依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2", "Andy 可改")
 inp("fade_mC", "收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替", "Andy 可改")
 inp("cons_tp", "市場共識目標價（賣方平均）", "US$", None, "=tp_street", None, "Interested-party", "賣方平均目標價（In 頁 tp_street：stockanalysis 26 家 388.36，資料 2026-10-16）", "Tickflow 24 家 370.42")
-inp("cons_feps", "共識 12 個月後前瞻 EPS（＝2/12 × FY2027＋10/12 × FY2028 共識）", "US$", None, "=2/12*cons_eps27+10/12*cons_eps28", None, "Derived", "Yahoo FY2027 6.40；FY2028 為推導值（In 頁 cons_eps28）", "共識只放 Recon 與本列，不作校準")
+inp("cons_feps", "共識 12 個月後前瞻 EPS（＝FY2028 共識；與本模型同一時點）", "US$", None, "=cons_eps28", None, "Derived", "Yahoo FY2027 6.40；FY2028 為推導值（In 頁 cons_eps28）", "共識只放 Recon 與本列，不作校準")
 # v0.3：標準版 DCF（無槓桿自由現金流 FCFF＋WACC；tools/fcff_dcf.py；docs/plan/個股DCF標準規格.md v1.0）。評價日沿用 v0.2 DCF 基準日 2026-12-31；資產負債為 3Q26（2026-09-30）
 SA_BS = "stockanalysis（S&P Global）Astera Labs 季資產負債表 3Q26（2026-09-30，US$ 百萬）（2026-11-05 讀取）"
 SA_CF = "stockanalysis（S&P Global）Astera Labs 年度現金流量表 FY2023–FY2025（US$ 百萬）（2026-11-05 讀取）"
@@ -274,6 +274,12 @@ inp("beta_u", "產業無槓桿 β（採用）：自算 US 半導體 同業中位
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v)", "與 WACC 權重同一口徑")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代上一版的低＝中位數 × 0.8 再 Blume、高＝未調整中位數")
 inp("gaap_k", "GAAP 營業利益 ÷ non-GAAP 營業利益（FY2025；EBIT 換成 GAAP 口徑，股權報酬視為費用）", "x", None, "=0.17342/(a25_gp_in-a25_opx_in)", None, "Derived", SA_IS + "：FY2025 GAAP 營業利益 173.42 ÷ 公司 non-GAAP 營業利益（In 頁 a25_gp_in − a25_opx_in）", "差額主要為股權報酬（FY2025 160.03）；各年沿用 FY2025 比例")
+sec("L. 非 NVIDIA 平台顆數係數（v0.4 新增；情境 B；只用於 Scorpio X 的市場，PCIe 等仍用 um28_B／um29_B）")
+_GW = SIL.NAMES["SIF_DeployGW_Base"]   # 2026–2029（GW）
+for _y, _i in ((28, 2), (29, 3)):
+    inp(f"uma{_y}_B", f"情境 B：非 NVIDIA 平台（AMD、Trainium、其他 ASIC）CY20{_y} 顆數 ÷ 原始顆數", "x", f"=um{_y}_B", f"={_GW[_i]!r}/{_GW[1]!r}*nnu_27/nnu_{_y}", 1.0, "Assumed",
+        f"假設非 NVIDIA 平台占產業部署電力維持 2027 年的比重：產業部署 GW 2027 年 {_GW[1]:.1f} → 20{_y} 年 {_GW[_i]:.1f}（Siliconomics {SIL.VERSION} SIF_DeployGW_Base，讀入不改）× 2027 年原始顆數 ÷ 20{_y} 年原始顆數",
+        "同 Broadcom v0.7、Marvell v0.5 的算法（該兩檔的平台含 TPU、不含 AMD，值 0.944／0.797）。低＝全產業同乘的係數（v0.3.11 以前的做法：等於假設非 NVIDIA 顆數 2028 年比 2027 年少 23%；該折減主要來自 NVIDIA 每顆電力上升）；高＝原始顆數不打折")
 
 r = 4
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -351,10 +357,10 @@ Q.freeze_panes = "B4"
 # ---------------- 引擎 ----------------
 FYS = (2025, 2026, 2027, 2028, 2029); FC = {2025: "C", 2026: "D", 2027: "E", 2028: "F", 2029: "G"}
 BU = (2026, 2027, 2028, 2029); F_ = (2027, 2028, 2029)
-umx = lambda cy, s: {2026: "1", 2027: "1", 2028: f"um28_{s}", 2029: f"um29_{s}"}[cy]
+umx = lambda cy, s, b="u": {2026: "1", 2027: "1", 2028: f"{'uma' if s == 'B' and b == 'msx' else 'um'}28_{s}", 2029: f"{'uma' if s == 'B' and b == 'msx' else 'um'}29_{s}"}[cy]   # v0.4：Scorpio X 的市場（非 NVIDIA 平台）基準情境用非 NVIDIA 平台係數，同 Broadcom v0.7、Marvell v0.5 的做法
 def mkt(base, y, s, mf, wta=None):
     """FY(y) 市場＝CY(y) × 顆數係數；FY2027 起乘市場係數 mf；wta＝Wattonomics 錨定年別係數 {年: 名稱}（Sens 案例；預設 None＝不乘）"""
-    f = f"{base}_{y % 100}" + ("" if umx(y, s) == "1" else f"*{umx(y, s)}")
+    f = f"{base}_{y % 100}" + ("" if umx(y, s, base) == "1" else f"*{umx(y, s, base)}")
     return f"={f}" + ("" if y == 2026 or mf == "1" else f"*{mf}") + (f"*{wta[y]}" if wta and y in wta else "")
 DEFP = dict(scn="A", relx="rel_x", relp="rel_p", gm="gm", tx="tx", mf="1", opxa="0", phi="phi", wta=None)
 def engine(ws, r0, title, **over):
@@ -415,7 +421,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — Astera Labs 損益（US$B；non-GAAP）。FY2025A 實績、FY2026 錨點（1Q26、2Q26 實績＋3Q26 指引＋4Q26 假設），FY2027 起為模型。會計年度＝日曆年。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026–FY2027 三情境相同（顆數係數 CY2028 起），差異在 FY2028 起"
 PB = {}; r0 = 60
-SCN_T = {"A": "情境 A：順利（顆數係數 1.0）", "B": "情境 B：平平（CY2028 顆數 ×0.8、CY2029 ×0.85）", "C": "情境 C：不如預期（CY2028–29 顆數 ×0.6）"}
+SCN_T = {"A": "情境 A：順利（顆數係數 1.0）", "B": "情境 B：平平（CY2028 顆數 ×0.8、CY2029 ×0.85；Scorpio X 的市場另用非 NVIDIA 平台係數，見 In 頁 L 節）", "C": "情境 C：不如預期（CY2028–29 顆數 ×0.6）"}
 for s in SC:
     _j1 = dict(relx={"A": "XHI", "B": "rel_x", "C": "XLO"}[s], relp={"A": "PHI", "B": "rel_p", "C": "PLO"}[s]) if "j1" in V37P else {}   # v0.3.7 J1(b)
     PB[s] = engine(PL, r0, SCN_T[s], scn=s, **_j1)
@@ -627,10 +633,10 @@ pl = lambda key, y: (lambda s: f"=PL!{FC[y]}{PB[s][key]}")
 RC.cell(rr_, 1, "A. 共識與指引（校準未使用共識）").font = BOLD; rr_ += 1
 rec("3Q26 營收（實績）vs 共識", "=cons_q3", lambda s: "=Q!F4", "Yahoo（18 家）", "舊指引 5.40–5.60；實績 5.849", fmt="#,##0.000")
 rec("4Q26 營收（公司指引中點）vs 共識", "=cons_q4", lambda s: "=Q!G4", "Yahoo（18 家；6.09–7.38；3Q 財報前）", "指引 7.30–7.50", fmt="#,##0.000")
-rec("FY2026 營收 vs 共識", "=cons_rev26", pl("rev", 2026), "Yahoo（21 家；1.86–1.99）", "")
-rec("FY2026 EPS vs 共識", "=cons_eps26", pl("eps", 2026), "Yahoo（21 家；3.90–4.33）", "")
-rec("FY2027 營收 vs 共識", "=cons_rev27", pl("rev", 2027), "Yahoo（24 家；2.19–3.68）", "")
-rec("FY2027 EPS vs 共識", "=cons_eps27", pl("eps", 2027), "Yahoo（23 家；4.35–8.80）", "")
+rec("FY2026 營收 vs 共識", "=cons_rev26", pl("rev", 2026), "MarketScreener（2026-12-17 讀取）", "")
+rec("FY2026 EPS vs 共識", "=cons_eps26", pl("eps", 2026), "stockanalysis（23 位；2026-12-10）", "")
+rec("FY2027 營收 vs 共識", "=cons_rev27", pl("rev", 2027), "MarketScreener（2026-12-17 讀取）", "")
+rec("FY2027 EPS vs 共識", "=cons_eps27", pl("eps", 2027), "stockanalysis（23 位；2026-12-10）", "")
 rec("FY2028 營收 vs 共識", "=cons_rev28", pl("rev", 2028), "MarketScreener（26 家）", "")
 rec("FY2028 EPS vs 共識（推導）", "=cons_eps28", pl("eps", 2028), "MarketScreener GAAP × non-GAAP／GAAP 比", "共識 non-GAAP FY2028：未找到")
 rec("FY2027 毛利率 vs 公司長期目標 70%", 0.70, pl("gm", 2027), "公司 2Q26 法說", "", fmt="0.0%", pt=True)
@@ -869,8 +875,8 @@ def _rule_pe_range(V, ncols=1):
 
 _fade_all(lambda c, R: f"{c}{R['ni']}/{c}{R['sh_']}", None)
 _shift_rows(wb, "Val", 4, 47)
-TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2027, '2/12'), (2028, '10/12')],
-    '約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）',
+TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2027, '0/12'), (2028, '12/12')],
+    '目標時點 2027 年 12 月下旬（同 DCF）的未來 12 個月＝2028 年＝FY2028 全年（會計年度＝日曆年；前版以 2027-10 底為準，用 2／12 與 10／12）',
     [('Credo', 'CRDO', '=20.19*99.86/147.29', '2026-11-20', 'stockanalysis.com forward PE 20.19（2026-10-23，收盤 147.29）× 2026-11-20 收盤 99.86 ÷ 147.29（Yahoo Finance 日線收盤 2026-11-20；共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv；v0.3.9 為 2026-11-13 收盤 131.51 換算 18.03；v0.3.8 為 2026-11-05 收盤 112.33 換算 15.40）'), ('Marvell', 'MRVL', '=40.44*122.28/228.51', '2026-11-20', 'stockanalysis.com forward PE 40.44（2026-10-23，收盤 228.51）× 2026-11-20 收盤 122.28 ÷ 228.51（Yahoo Finance 日線收盤 2026-11-20；共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv；v0.3.9 為 2026-11-13 收盤 156.76 換算 27.74；v0.3.8 為 2026-11-05 收盤 133.55 換算 23.63）'),
      ('Broadcom', 'AVGO', '=18.52*304.41/321.68', '2026-11-20', 'stockanalysis.com forward PE 18.52（2026-10-23，收盤 321.68）× 2026-11-20 收盤 304.41 ÷ 321.68（Yahoo Finance 日線收盤 2026-11-20；共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv；v0.3.9 為 2026-11-13 收盤 347.01 換算 19.98；v0.3.8 為 2026-11-05 收盤 291.53 換算 16.78）'), ('Rambus', 'RMBS', '=25.23*66.35/85.65', '2026-11-20', 'stockanalysis.com forward PE 25.23（2026-10-23，收盤 85.65）× 2026-11-20 收盤 66.35 ÷ 85.65（Yahoo Finance 日線收盤 2026-11-20；共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv；v0.3.9 為 2026-11-13 收盤 82.23 換算 24.22；v0.3.8 為 2026-11-05 收盤 69.68 換算 20.53）'),
      ('MACOM', 'MTSI', '=28.59*194.91/236.24', '2026-11-20', 'stockanalysis.com forward PE 28.59（2026-10-23，收盤 236.24）× 2026-11-20 收盤 194.91 ÷ 236.24（Yahoo Finance 日線收盤 2026-11-20；共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv；v0.3.9 為 2026-11-13 收盤 232.06 換算 28.08；v0.3.8 為 2026-11-05 收盤 190.35 換算 23.04）')],
@@ -912,7 +918,7 @@ V[f"E{SDCF['dcf']}"] = "Σ 權重 × 情境價值（已推到 12 個月後）；
 _E = lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}"
 V[f"B{TPT['tpw']}"] = f"=tp_w_dcf*B{SDCF['dcf']}+(1-tp_w_dcf)*B{TPT['comptp']}"
 V[f"B{TPT['band']}"] = f'=TEXT(D{SDCF["v12"]},"#,##0.00")&"～"&TEXT(B{SDCF["v12"]},"#,##0.00")'
-V[f"B{TPT['feps']}"] = "=" + "+".join(f"tp_w{s_}*(2/12*{_E(s_, 2027)}+10/12*{_E(s_, 2028)})" for s_ in SC)
+V[f"B{TPT['feps']}"] = "=" + "+".join(f"tp_w{s_}*(0/12*{_E(s_, 2027)}+12/12*{_E(s_, 2028)})" for s_ in SC)
 _pr = V[f"B{TPT['pr']}"].value; _pe = re.search(r"MAX\(([^)]*)\)", _pr).group(1)
 for _c, s_ in zip("BCD", SC):
     V[f"{_c}{TPT['pr']}"] = f"=IF(px/{_E(s_, 2028)}>MAX({_pe}),1,IF(px/{_E(s_, 2028)}<MIN({_pe}),0,PERCENTRANK({_pe},px/{_E(s_, 2028)})))"
@@ -1044,7 +1050,7 @@ _ew = lambda y: f"{FCX[y]}{SB_W['eps']}"; _eb = lambda y: f"PL!{FCX[y]}{SUMR[('B
 RW_ = FD.write_detail(wb["DCF"], RD_["end"] + 1, [_dpath("W", "Wattonomics 錨定（情境 B × wta；Sens 案例，未進基準）", SB_W, "Sens!")], FY_X, 1.0,
                       title="Sens 案例路徑：Wattonomics 錨定（情境 B × wta）FCFF 明細", stub=True)
 _W_V = {"W": f"DCF!$C${RW_['paths']['W']['v12']}", "B": f"DCF!$C${RD_['paths']['B']['v12']}"}
-_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, TPT, [(2027, "2/12"), (2028, "10/12")], "#,##0.00", floor=True, dcfmap=_W_V)
+_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, TPT, [(2027, "0/12"), (2028, "12/12")], "#,##0.00", floor=True, dcfmap=_W_V)
 _e = lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}"
 _wta_table(SE, _t0, [("FY2027 EPS", "0.00"), ("FY2028 EPS", "0.00"), ("目標價", "#,##0.00")],
            [(f"基準（Sens 主表基準＝情境 {SB0}；目標價＝情境加權）", [_e(SB0, 2027), _e(SB0, 2028), _W["tp_base"]]),
@@ -1075,7 +1081,7 @@ RD.cell(r, 1, "命題：Astera Labs 的營收＝Scorpio X（非 NVIDIA scale-up 
 RD.cell(r, 1, "命題 1｜Scorpio X 跟著非 NVIDIA 加速器成長：Scorpio X 營收＝非 NVIDIA scale-up 交換晶片市場（本專案網通模型：AMD、Trainium、其他 ASIC 顆數 × 每顆交換晶片內容）× Astera 有效份額 × 份額相對值（假設）。"); r += 1
 RD.cell(r, 1, "命題 2｜PCIe 等業務守得住：PCIe 與訊號調節營收＝AI 加速器顆數 × 每顆內容 × 份額；最大終端客戶占比高，轉單是主要風險。"); r += 1
 RD.cell(r, 1, f'="命題 3｜現價約為共識 FY2028 EPS 的 "&TEXT(px/cons_eps28,"0.0")&" 倍；這個倍數隱含 Scorpio X 與 PCIe 等業務的成長要多高。"'); r += 1
-RD.cell(r, 1, f'="重點 1｜目標價比現價"&IF({UP}>=0,"高 ","低 ")&TEXT(ABS({UP}),"0%")&"，"&IF({UP}<0,"下檔","上檔")&{_main}&"：加權目標價每股約 "&TEXT({TPW},"0.00")&" 美元（DCF "&TEXT({DCF},"0.00")&"、Comparable "&TEXT({CMP},"0.00")&"，權重 "&TEXT(tp_w_dcf,"0%")&"／"&TEXT(1-tp_w_dcf,"0%")&"），現價 "&TEXT({PX},"0.00")&" 美元，投資建議"&{REC}&"。加權"&IF({UP}<0,"下檔","上檔")&"約 "&TEXT(ABS({TPW}-{PX}),"0.00")&" 美元中，DCF 占 "&TEXT({_wd},"0%")&"、Comparable 占 "&TEXT({_wc},"0%")&"。Comparable 比現價 "&TEXT({CMP}/{PX}-1,{_SG})&"：同業前瞻本益比中位數 "&TEXT({MED},"0.0")&" 倍（× 相對倍數調整 "&TEXT({COEF},"0.00")&"），低於現價對共識 FY2028 EPS 的 "&TEXT(px/cons_eps28,"0.0")&" 倍；本模型 FY2028 EPS（情境加權）"&TEXT({_e28},"0.00")&" 美元對共識 "&TEXT(cons_eps28,"0.00")&" 美元 "&TEXT({_e28}/cons_eps28-1,{_SG})&"（同一會計年度比較）。只看市場主流同業法的 Comparable 為 "&TEXT({CMP0},"0.00")&" 美元（"&TEXT({UPC0},{_SG})&"）。"'); r += 1
+RD.cell(r, 1, f'="重點 1｜目標價比現價"&IF({UP}>=0,"高 ","低 ")&TEXT(ABS({UP}),"0%")&"，"&IF({UP}<0,"下檔","上檔")&{_main}&"：加權目標價每股約 "&TEXT({TPW},"0.00")&" 美元（DCF "&TEXT({DCF},"0.00")&"、Comparable "&TEXT({CMP},"0.00")&"，權重 "&TEXT(tp_w_dcf,"0%")&"／"&TEXT(1-tp_w_dcf,"0%")&"），現價 "&TEXT({PX},"0.00")&" 美元，投資建議"&{REC}&IF(ABS(ABS({UP})-0.5)<0.05,"（離正負 50% 的評等界線只差 "&TEXT(ABS(ABS({UP})-0.5)*100,"0.0")&" 個百分點，方向比級別可靠）",IF(ABS(ABS({UP})-0.25)<0.05,"（離正負 25% 的評等界線只差 "&TEXT(ABS(ABS({UP})-0.25)*100,"0.0")&" 個百分點，方向比級別可靠）",""))&"。加權"&IF({UP}<0,"下檔","上檔")&"約 "&TEXT(ABS({TPW}-{PX}),"0.00")&" 美元中，DCF 占 "&TEXT({_wd},"0%")&"、Comparable 占 "&TEXT({_wc},"0%")&"。Comparable 比現價 "&TEXT({CMP}/{PX}-1,{_SG})&"：同業前瞻本益比中位數 "&TEXT({MED},"0.0")&" 倍（× 相對倍數調整 "&TEXT({COEF},"0.00")&"），低於現價對共識 FY2028 EPS 的 "&TEXT(px/cons_eps28,"0.0")&" 倍；本模型 FY2028 EPS（情境加權）"&TEXT({_e28},"0.00")&" 美元對共識 "&TEXT(cons_eps28,"0.00")&" 美元 "&TEXT({_e28}/cons_eps28-1,{_SG})&"（同一會計年度比較）。只看市場主流同業法的 Comparable 為 "&TEXT({CMP0},"0.00")&" 美元（"&TEXT({UPC0},{_SG})&"）。"'); r += 1
 RD.cell(r, 1, f'="重點 2｜FY2027 EPS 最敏感的是 Scorpio X 份額：敏感度測試（以情境 A 為基準）中份額高／低時 FY2027 EPS "&TEXT({_s("Scorpio X 份額 高", "G")},{_SG})&"／"&TEXT({_s("Scorpio X 份額 低", "G")},{_SG})&"、PCIe 等份額高／低時 "&TEXT({_s("PCIe 等份額 高", "G")},{_SG})&"／"&TEXT({_s("PCIe 等份額 低", "G")},{_SG})&"、最大客戶部分轉單時 "&TEXT({_s("最大客戶部分轉單", "G")},{_SG})&"。份額相對值與轉單比例為假設。"'); r += 1
 RD.cell(r, 1, f'="重點 3｜三情境的 FY2028 EPS 樂觀、基準、保守約 "&TEXT({_Ex("A", 2028)},"0.00")&"、"&TEXT({_Ex("B", 2028)},"0.00")&"、"&TEXT({_Ex("C", 2028)},"0.00")&" 美元，對共識 "&TEXT(cons_eps28,"0.00")&" 美元分別 "&TEXT({_Ex("A", 2028)}/cons_eps28-1,{_SG})&"、"&TEXT({_Ex("B", 2028)}/cons_eps28-1,{_SG})&"、"&TEXT({_Ex("C", 2028)}/cons_eps28-1,{_SG})&"（共識 FY2028 為推導值）。"'); r += 1
 _sv = lambda p, c: f"Sens!{c}{_lab(SE, p, TPS0)}"
@@ -1187,8 +1193,10 @@ if COORD.add_sheet(wb, os.path.dirname(os.path.abspath(__file__)), SIL):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.10', ver='v0.3.11', built="2026-12-06", note='評價股數更正（Gemini G-A01 第 15 批 A01-alab-01、02）——(1) 選擇權改 10-Q 2026-09-30 附註 10：1.690 百萬股、加權履約價 0.89（原 3 月底 2.62 百萬／0.86）；(2) 已既得可履約的客戶認股權證 1,866,936 股（10-Q 附註 9；履約價 20.34，10-K 附註 10）以庫藏股法計入評價股數；2026 認股權證上限 3.262 百萬股（履約價 142.82）只放 Sens 一案。以 12 月 4 日收盤 201.43 計加權目標價 101.75 → 101.66，放空不變', short='評價股數加計已既得客戶認股權證、選擇權改 9 月底（Gemini G-A01 第 15 批）'))
 # 外部稽核優化 W2-1（2026-11-20）：淨現金核對式改由 In 頁輸入的來源式產生，不再手寫資產負債表數字（數值不變）
+print(_vn.apply(wb, prev='v0.3.11', ver='v0.4', built="2026-12-24", note='基準情境：2026 年 Scorpio X 營收 0.38 → 0.42（十億美元；公司稱年底年化超過 10 億美元）；Scorpio X 的市場 2028、2029 年改用非 NVIDIA 平台係數；PCIe 等相對值 0.80／0.75／0.70 → 0.90／0.85／0.80。同業前瞻本益比改用 12 月的未來 12 個月共識每股盈餘（前版停在 10 月；中位數 28.5 → 20.1 倍）；同業法盈餘與 DCF 對齊到 2028 全年；DCF 推到 12 個月後的起算日由寫死的 2026-11-13 改為跟著現價日；共識數字更新到 12 月', short='Scorpio X 起點、非 NVIDIA 平台係數與 PCIe 等相對值依第四季指引與 12 月公司說法修正；同業盈餘更新到 12 月'))
 FD.sync_nc_check(wb, note="3Q26 資產負債表（US$B；公司 10-Q，Hist 頁）：現金 0.209396＋有價證券 1.168847 − 營業租賃負債 0.044993（流動 0.006984＋非流動 0.038009；無借款、無非控制權益）；核對式由 In 頁 cash_v、inv_v、debt_v、lease_v、mi_v 的來源式產生（tools/fcff_dcf.py sync_nc_check）")
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peer_eps as _pe; _pe.apply(wb)   # 同業前瞻 P/E 改用未來 12 個月共識每股盈餘（data/peer_eps.csv）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "alab")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ALAB_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

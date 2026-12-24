@@ -18,7 +18,8 @@ key, page, led = sys.argv[1:4]
 d = json.load(open(os.path.join(HERE, "fix_notes", key + ".json"), encoding="utf-8"))
 L = json.load(open(led, encoding="utf-8"))
 val = lambda *labs: next(r["value"] for lab in labs for r in L if r["fig"] == "橫幅" and r["label"].startswith(lab))
-px, tp = val("最新收盤", "現價"), val("加權目標價")   # 實體 AI 頁（pai.py）的現價標籤是「最新收盤（日期）」
+# 現價標籤各頁不同（「現價」「現價（模型用）」「最新收盤（日期）」）；清單沒有現價的頁用第 4 個參數帶入
+px, tp = (float(sys.argv[4]) if len(sys.argv) > 4 else val("最新收盤", "現價")), val("加權目標價")
 t = open(page, encoding="utf-8").read()
 mver = re.search(r"｜模型 (v[\d.]+)｜(?:現價日|最新收盤) (\d{4}-\d\d-\d\d)", t)
 f = lambda v: f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.1f}" if abs(v) >= 100 else f"{v:,.2f}"   # 位數同 pai.py

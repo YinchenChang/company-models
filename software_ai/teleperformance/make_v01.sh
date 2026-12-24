@@ -1,15 +1,15 @@
 #!/bin/bash
-# Teleperformance 個股模型 v0.1：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/teleperformance/make_v01.sh            # 沿用已提交的 data/sens_v01_20261219.json 與 data/rev_solve_v01.json
+# Teleperformance 個股模型 v0.2：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/teleperformance/make_v01.sh            # 沿用已提交的 data/sens_v02_20261224.json 與 data/rev_solve_v02.json
 #   SENS=1 bash software_ai/teleperformance/make_v01.sh     # 改了輸入或公式後重跑敏感度與反解（約 60 次整本重算）
 #   WD=/tmp/tep/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 F=software_ai/teleperformance
-VDATE="${VDATE:-20261219}"
+VDATE="${VDATE:-20261224}"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
-S=$F/data/sens_v01_${VDATE}.json; RV=$F/data/rev_solve_v01.json
-OUT=$F/dist/${VDATE}_Teleperformance個股模型_v0.1.xlsx
+S=$F/data/sens_v02_${VDATE}.json; RV=$F/data/rev_solve_v02.json
+OUT=$F/dist/${VDATE}_Teleperformance個股模型_v0.2.xlsx
 python3 $F/build_teleperformance.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then python3 $F/sens_teleperformance.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "$RV" "${JOBS:-1}"; fi
 python3 $F/build_teleperformance.py "$WD/raw.xlsx" --rowmap "$WD/rowmap.json" --sens "$S" --rev "$RV"

@@ -1,4 +1,4 @@
-# Mobileye（MBLY，Nasdaq）個股模型 v0.1 — AI實體應用 Project（線 2 智慧車：ADAS／自駕系統方案；兼讀線 1 Robotaxi）
+# Mobileye（MBLY，Nasdaq）個股模型 v0.2 — AI實體應用 Project（線 2 智慧車：ADAS／自駕系統方案；兼讀線 1 Robotaxi）
 # 用法：python3 physical_ai/mobileye/build_mobileye.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json
 #       python3 physical_ai/mobileye/build_mobileye.py --raw OUT  → 只寫一本（讀環境變數 MBLY_OVERRIDE 的 JSON 覆寫 In 頁基準值），供重算
 # 會計年度＝曆年（52／53 週，12 月最後一個週六結算；US GAAP）。金額：百萬美元（US$M）；股數：百萬股；EPS、股價：美元。
@@ -10,8 +10,8 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.1"
-DATE = "20261123"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_Mobileye個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -160,21 +160,25 @@ inp("wacc_adj", "WACC 調整（只用於 Sens ±1pt）", "pt", -0.01, 0.0, 0.01,
 inp("t_tgt", "評價日到目標時點（年）", "年", None, 1.0, None, "Derived", "2026-12-31 → 2027-12-31", "")
 inp("w_dcf", "DCF 權重（其餘為 Comparable）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺 Mobileye 對同業的 10 年前瞻 P/E 比值歷史）", "第 10 節第 18、47 條：列為承重輸入；Sens 另列「改用現行相對倍數」")
-inp("cmp_sbc", "Comparable 的 EPS 是否扣股票報酬（0＝調整後 EPS，同業倍數口徑；1＝扣稅後股票報酬）", "x", None, 0, 1, "Assumed", "同業前瞻 P/E 為賣方 non-GAAP 口徑（多數不含股票報酬）", "Mobileye 股票報酬占營收約 17%，高於多數同業（同業比率未取得）；高案只作 Sens")
+inp("cmp_sbc", "Comparable 的口徑（1＝本公司與同業都扣股票報酬；0＝兩邊都用調整後 EPS，不扣）", "x", 0, 1, None, "Assumed", "DCF 標準規格：股票報酬是真成本，不加回。兩種方法用同一口徑：本公司 EPS 扣稅後股票報酬，同業倍數也換成扣股票報酬後的倍數（pe_med_x）", "v0.1 基準為 0（不扣），與 DCF 口徑相反，是兩法方向相反的主因；0 保留為 Sens 低案")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
 sec("G. 同業前瞻 P/E（資料商頁面；Interested-party：賣方共識 EPS）")
 PEERS = [("pe_qcom", "Qualcomm QCOM（車用與手機 SoC）", 15.58, "2026-11-20 收盤", True),
          ("pe_hsai", "禾賽 HSAI（車用光達）", 17.86, "2026-11-20 收盤", True),
-         ("pe_amba", "Ambarella AMBA（車用視覺 SoC）", 74.89, "2026-10-23 收盤", False),
-         ("pe_denso", "DENSO 6902.T（Tier 1，ADAS 模組）", 11.58, "2026-10-20 收盤", False)]
+         ("pe_amba", "Ambarella AMBA（車用視覺 SoC）", "=74.89*53.07/66.61", "2026-10-23 頁", True),
+         ("pe_denso", "DENSO 6902.T（Tier 1，ADAS 模組）", "=11.58*1900/1872", "2026-10-20 頁", True)]
 for k, lab, v, d, upd in PEERS:
-    note = "報價日 2026-11-20，與本模型股價日相同" if upd else "報價日未更新（csv 有 2026-11-20 收盤，但舊報價日不在 csv 期間 2026-11-09～11-20，無舊收盤可等比例換算）"
+    note = {"pe_amba": "頁面市值 29.4 億美元 ÷ 44.14 百萬股＝66.61 美元，按 AMBA 2026-11-20 收盤 53.07 換算（EPS 不變）", "pe_denso": "頁面價 1,872 日圓，按 6902.T 2026-11-20 收盤 1,900 換算（EPS 不變）"}.get(k, "報價日 2026-11-20，與本模型股價日相同")
     inp(k, f"前瞻 P/E：{lab}", "x", None, v, None, "Interested-party", f"{SA} 統計頁：{d} Forward PE {v}；{note}",
         "會計口徑：美國公司 US GAAP、禾賽與地平線 IFRS／US GAAP 申報（未逐家核對）、DENSO 日本基準或 IFRS；P/E 為股權口徑不受租賃處理影響。地平線（9660.HK）虧損、無前瞻 P/E，不列", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（4 家）", "x", None, "=MEDIAN(pe_qcom,pe_hsai,pe_amba,pe_denso)", None, "Derived", "少於 8 家，不做迴歸（第 10 節第 7 條）；Ambarella 為離群值（中位數不受影響）", "")
+inp("pe_med", "同業前瞻 P/E 中位數（4 家）", "x", None, "=MEDIAN(pe_qcom,pe_hsai,pe_amba,pe_denso)", None, "Derived", "只在 cmp_sbc＝0（不扣股票報酬）時使用；少於 8 家，不做迴歸（第 10 節第 7 條）", "")
 inp("pe_self", "Mobileye 現行前瞻 P/E（換算至 2026-11-20；只作對照，不進模型）", "x", None, "=15.77*px/6.66", None, "Derived", SAS + "：Forward PE 15.77 於收盤 6.66（Interested-party）× 2026-11-20 收盤 ÷ 6.66（分母 EPS 不變）", "隱含 NTM 調整後 EPS ＝ 6.66 ÷ 15.77（第 3 季財報前）", DV)
+inp("sb_qcom", "Qualcomm 稅後股票報酬 ÷ non-GAAP 淨利（FY2026）", "%", 0.22, "=3.452*(1-0.13)/11.311", 0.31, "Derived", "qualcomm/ 個股模型 Hist 頁（FY2026 10-K）：股票薪酬 34.52 億美元、non-GAAP 淨利 113.11 億美元、non-GAAP 稅率 13%", "低／高 ±5 個百分點（Assumed）")
+inp("sb_hsai", "禾賽稅後股票報酬 ÷ non-GAAP 淨利", "%", 0.10, 0.20, 0.30, "Assumed", "本輪未取得公司揭露值", "以 Qualcomm 約 27% 的略低值設定；中位數落在 Qualcomm 或禾賽，區間列 Sens")
+inp("sb_denso", "DENSO 股票報酬 ÷ 淨利", "%", None, 0.0, None, "Assumed", "日本公司，IFRS 淨利已含股份報酬費用，不需調整", "")
+inp("pe_med_x", "同業前瞻 P/E 中位數（扣股票報酬口徑，3 家；進 Comparable）", "x", "=pe_denso/(1-sb_denso)", "=MEDIAN(pe_qcom/(1-sb_qcom),pe_hsai/(1-sb_hsai),pe_denso/(1-sb_denso))", "=pe_hsai/(1-sb_hsai)", "Derived", "各家前瞻 P/E ÷（1 − 稅後股票報酬占 non-GAAP 淨利比）", "Ambarella 扣股票報酬後虧損（GAAP 淨損），倍數無意義、不列；低＝DENSO、高＝禾賽")
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "US$", None, 11.11, None, "Interested-party", SAS + "：24 位分析師平均 11.11、評等 Buy（第 3 季財報前，只作歷史對照）", "", DV)
 inp("pipe", "公司 8 年預期車用營收管線（2025 年底；只作對照，不進模型）", "US$M", None, 24500, None, "Interested-party", K4Q + "：8-year future expected automotive revenue pipeline 245 億美元", "年均約 30.6 億美元（Derived）", CO)
 
@@ -426,7 +430,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 目標價：DCF（權重 w_dcf）＋ Comparable 同業前瞻本益比（1 − w_dcf；FY2028 調整後淨利 × 同業中位數）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
+    V["A1"] = "Val — 目標價：DCF（權重 w_dcf）＋ Comparable 同業前瞻本益比（1 − w_dcf；FY2028 扣股票報酬後淨利 × 同業扣股票報酬後的倍數中位數）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -437,8 +441,8 @@ def build(path, ov=None, sens=None, rev=None):
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
     cf = lambda s, k: f"PL!H{PR[s][k]}"
-    r_cu = vrow("Comparable（未調整）：FY2028 調整後淨利 × 同業前瞻 P/E 中位數 ÷ 股數", [f"=({cf(s,'ani')}-cmp_sbc*{cf(s,'sbc')}*(1-tax_w))*pe_med/sh_cmp" for s in SC],
-                "目標時點的 NTM 以 FY2028 代；cmp_sbc＝1 時扣稅後股票報酬（只作 Sens）")
+    r_cu = vrow("Comparable（未調整）：FY2028 淨利 × 同業前瞻 P/E 中位數 ÷ 股數（口徑見 cmp_sbc）", [f"=MAX(0,IF(cmp_sbc=1,({cf(s,'ani')}-{cf(s,'sbc')}*(1-tax_w))*pe_med_x/sh_dcf,{cf(s,'ani')}*pe_med/sh_cmp))" for s in SC],
+                "目標時點的 NTM 以 FY2028 代；cmp_sbc＝1（基準）：本公司與同業都扣稅後股票報酬；負值以 0 計")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -476,7 +480,7 @@ def build(path, ov=None, sens=None, rev=None):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "0.00"
     for rr_ in (r_tp, r_dcft, r_cmpt, r_px): V[f"B{rr_}"].number_format = "0.00"
     V.column_dimensions["A"].width = 70; V.column_dimensions["F"].width = 60
-    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
+    VR = dict(px=r_px, tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, pd2=r_pd2, pe=r_pe, gj=r_gj, ev=r_ev, ev2=r_ev2, pe2=r_pe2)
 
     # ---------------- Recon ----------------
@@ -567,10 +571,10 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"Mobileye（MBLY）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-11-23（財報與資料商）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-23（財報與資料商）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：Mobileye 的股價由三件事決定——基礎 ADAS（EyeQ 前視）的出貨與單價能否守住、Surround ADAS 與 SuperVision／Chauffeur 能否自 2027–2028 年拉高每車內容、以及扣除股票報酬後的利潤率能否擴張；Drive（Robotaxi）讀線 1 新增車輛，營收占比小"
     RD["A4"] = (f'="在 EyeQ 出貨每年相對車產 "&TEXT(pen_B,"+0.0%;-0.0%")&"、基礎 ADAS 單價每年 "&TEXT(asp_B,"+0.0%;-0.0%")&"、FY2032 Surround ADAS "&TEXT(srd_B,"0.0")&" 百萬套與股票報酬占營收 "&TEXT(sbc_r,"0.0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 美元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬美元）；投資建議 "&Val!B{r_rec}')
-    RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 美元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"。DCF（扣股票報酬）"&IF(Val!B{r_dcft}<px,"低於","高於")&"現價、Comparable（同業 non-GAAP 倍數）"&IF(Val!B{r_cmpt}<px,"低於","高於")&"現價：結論依賴 Comparable 採調整後 EPS 的口徑"'
+    RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 美元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"。DCF（扣股票報酬）"&IF(Val!B{r_dcft}<px,"低於","高於")&"現價、Comparable（同業倍數，扣股票報酬）"&IF(Val!B{r_cmpt}<px,"低於","高於")&"現價。兩法都把股票報酬當成本；若兩邊都不扣（調整後 EPS 口徑），Comparable 與評等會明顯較高，見 Sens cmp_sbc＝0"'
     RD["A6"] = "失效條件（可觀察）：平均系統售價連兩季年減超過 5%；EyeQ 出貨年減（扣除安全庫存）；Surround ADAS 2028 年上市延後；R&D Law 補助取消；股票報酬占營收升破 20%"
     RD["A7"] = "範圍：不讀 Siliconomics／Tokenomics／Wattonomics（算力線）；晶片規格與份額屬 AI半導體（只讀）。人形機器人（Mentee）營收未建（無量產時程）。HTML 展示層見 dist/ 同名 .html"
     wb.save(path)
@@ -595,6 +599,7 @@ def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
     d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value)
     d["insum"] = wb["Sens"]["D3"].value
+    d["pemx"] = next(row[4].value for row in wb["In"].iter_rows() if row[0].value == "pe_med_x"); d["px"] = V[f"B{VR['px']}"].value
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -630,7 +635,7 @@ CASES = [  # (鍵, 驅動)
     ("cust_loss", "最大客戶部分轉單（尾端）"), ("opex_g", "調整後營業費用年增"), ("inc_k", "R&D Law 補助延續"), ("sbc_r", "股票報酬 ÷ 營收"),
     ("fin_y", "財務收入率"), ("tax_w", "有效稅率"), ("da_r", "折舊 ÷ 營收"), ("cx_r", "資本支出 ÷ 營收"), ("wc_r", "營運資金 ÷ 營收增量"), ("recv_k", "R&D Law 應收計入比例"),
     ("crp", "國家風險溢酬"), ("beta", "β"), ("erp", "ERP"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"),
-    ("cmp_sbc", "Comparable 改用扣股票報酬 EPS")]
+    ("cmp_sbc", "Comparable 兩邊都不扣股票報酬（調整後 EPS 口徑）"), ("pe_med_x", "同業前瞻 P/E 中位數（扣股票報酬）"), ("sb_qcom", "Qualcomm 股票報酬占比"), ("sb_hsai", "禾賽股票報酬占比")]
 
 def write_readme(path, VR, PR, DR, bid, sens, revs):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]; P = wb["PL"]; RD = wb["README"]; I = wb["In"]
@@ -638,6 +643,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
     f2 = lambda x: f"{x:,.2f}"; f0 = lambda x: f"{x:,.0f}"; pc = lambda x: f"{x*100:+.1f}%"
     inv = lambda k: I['E' + str([r for r in range(1, 400) if I['A' + str(r)].value == k][0])].value
     tp, dcf, cmp_, up = g(f"B{VR['tp']}"), g(f"B{VR['dcf']}"), g(f"B{VR['cmp']}"), g(f"B{VR['up']}")
+    pxd = str(inv("px_date"))[:10]
     big = sorted(sens["cases"], key=lambda c: -abs(c["tp"] / sens["base"]["tp"] - 1))[:8]
     def rvf(r): return r['val'] if isinstance(r['val'], str) else f"{r['val']:.4f}"
     rv = "\n".join(f"| {r['label']} | `{r['key']}` | {rvf(r)} | {r['base']:.4f} | {r['note']} |" for r in revs)
@@ -663,15 +669,15 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 {RD['A5'].value}
 
-**一句話：** 以調整後（Non-GAAP）口徑，Mobileye FY2026 調整後營業利益約 {f0(P[f"F{B['aoi']}"].value)} 百萬美元、現行 EV 約為其 {g(f"B{VR['ev']}"):.1f} 倍；但股票報酬約 {f0(P[f"F{B['sbc']}"].value)} 百萬美元，扣除後的營業利益只有 {f0(P[f"F{B['ebit']}"].value)} 百萬美元（EV 倍數 {g(f"B{VR['ev2']}") if isinstance(g(f"B{VR['ev2']}"), str) else f"{g(f'B{VR[chr(101)+chr(118)+chr(50)]}'):.0f}"} 倍）。市場價格接近「股票報酬是真成本、成長有限」的讀法（DCF），賣方與同業倍數接近「調整後 EPS」的讀法（Comparable）；兩法差距就是這檔股票的爭議。調整後營業利益中約 {f0(P[f"F{B['inc']}"].value)} 百萬美元是 2026 年新的以色列 R&D Law 補助。
+**一句話：** 以調整後（Non-GAAP）口徑，Mobileye FY2026 調整後營業利益約 {f0(P[f"F{B['aoi']}"].value)} 百萬美元、現行 EV 約為其 {g(f"B{VR['ev']}"):.1f} 倍；但股票報酬約 {f0(P[f"F{B['sbc']}"].value)} 百萬美元，扣除後的營業利益只有 {f0(P[f"F{B['ebit']}"].value)} 百萬美元（EV 倍數 {g(f"B{VR['ev2']}") if isinstance(g(f"B{VR['ev2']}"), str) else f"{g(f'B{VR[chr(101)+chr(118)+chr(50)]}'):.0f}"} 倍）。v0.2 起兩種方法都把股票報酬當成本（本公司與同業同口徑），兩法結果相近；賣方的「調整後 EPS」讀法會得到高很多的價值（Sens：cmp_sbc＝0），這就是這檔股票的爭議。調整後營業利益中約 {f0(P[f"F{B['inc']}"].value)} 百萬美元是 2026 年新的以色列 R&D Law 補助。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月）
 | 情境 | DCF（推到 12 個月後） | Comparable（同業前瞻 P/E） | 情境目標價 |
 |---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 合計 {f0(g(f"C{VR['gate']}"))} 百萬美元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC {V['B' + str(VR['pe'] - 1)].value}；無負債，WACC＝ke；EBIT＝調整後營業利益 − 股票報酬）50%＋Comparable 50%（FY2028 調整後淨利 × 同業前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍：Qualcomm、禾賽、Ambarella、DENSO）。相對倍數係數 1.00（未調整：缺 Mobileye 對同業的歷史相對倍數）；Mobileye 現行前瞻 P/E {inv('pe_self'):.2f} 倍、為同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍。
+- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（{pxd} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 合計 {f0(g(f"C{VR['gate']}"))} 百萬美元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 方法：DCF 標準版 FCFF（WACC／ke／g／RONIC {V['B' + str(VR['pe'] - 1)].value}；無負債，WACC＝ke；EBIT＝調整後營業利益 − 股票報酬）50%＋Comparable 50%（FY2028 扣股票報酬後淨利 × 同業扣股票報酬後的前瞻 P/E 中位數 {inv('pe_med_x'):.2f} 倍：Qualcomm、禾賽、DENSO；Ambarella 扣股票報酬後虧損、不列；不扣股票報酬時 4 家中位數 {inv('pe_med'):.2f} 倍）。相對倍數係數 1.00（未調整：缺 Mobileye 對同業的歷史相對倍數）；Mobileye 現行前瞻 P/E {inv('pe_self'):.2f} 倍、為同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍（都不扣股票報酬）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 調整後 EPS）{g(f"B{VR['pe']}"):.1f} 倍。
 
 ## 營收分部（官方報告分部 Mobileye、Other；PL 頁三情境，情境 B 摘要，US$M）
@@ -704,7 +710,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 | Surround ADAS 出貨（srd） | Assumed（公司說法為依據） | 2028 年三個定點上市時程、車廠銷量 |
 | 股票報酬 ÷ 營收（sbc_r） | Derived（最近四季） | 季報股票報酬、RSU 授予量 |
 | R&D Law 補助（inc_k） | Assumed | 季報補助金額、以色列法規 |
-| 同業前瞻 P/E（pe_med） | Interested-party | 資料商前瞻 P/E（Ambarella、DENSO 報價日未更新） |
+| Comparable 口徑（cmp_sbc） | 依 DCF 標準規格（股票報酬是成本） | 公司股票報酬占營收、買回是否足以抵銷稀釋 |
+| 同業前瞻 P/E（pe_med_x） | Derived | 資料商前瞻 P/E、同業股票報酬 |
 
 失效條件：{RD['A6'].value.split('：', 1)[1]}。Sens 各案例估值評等：{'、'.join(rts)}。
 
@@ -728,7 +735,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 ## 限制與未取得資料
 - FY2023 損益取自資料商（法定原文未逐項核對）；FY2023 調整後各列、FY2023–FY2025 分部營收與子列（基礎／SuperVision／REM）未取得；FY2025 Q1、Q2 平均系統售價未取得。
 - Surround ADAS、SuperVision、Chauffeur、Drive 的單價只有公司在投資人會議的說法（Interested-party，經媒體轉述）；各產品毛利率、R&D Law 補助比率、無形資產未來攤銷時程、租賃負債、選擇權、2026 年 B 類股數未取得。
-- 同業只有 4 家有前瞻 P/E（地平線虧損不列），Ambarella（2026-10-23）與 DENSO（2026-10-20）報價日未更新到 2026-11-20（csv 無舊報價日收盤，無法等比例換算），違反第 10 節第 7 條同日要求，列為限制；同業股票報酬占營收比未取得，Comparable 未就 Mobileye 股票報酬偏高做調整（另列 Sens）。
+- 同業前瞻 P/E 只有 4 家（地平線虧損不列）；扣股票報酬後只剩 3 家（Ambarella 虧損）。倍數由資料商頁面值按收盤換算，每股盈餘沿用頁面日期（10 月下旬至 11 月 20 日），財報後的共識變動未反映。禾賽的股票報酬占比未取得，用 20%（10%–30%，Assumed）。
+- FY2028 扣股票報酬後的每股盈餘基期很低，本益比法對利潤率很敏感；DCF 與本益比法共用同一組營運假設，兩法接近不代表兩份獨立證據。
 - 賣方共識目標價與前瞻 P/E 為第 3 季財報前（2026-10-26）資料，只作歷史對照；共識逐年 EPS 未取得。2026-11-20 股價單日 −10.2% 的原因未找到。
 - 財務收入以評價日現金固定（未建現金累積與買回）；R&D Law 補助以費用減項入帳、現金收取有時差，未建時差。
 - 情境 C 的營收下滑與費用年增（opex_g 三情境共用）並存、未建管理層降費反應，扣股票報酬後永續虧損，DCF 股權價值為負、每股取 0（含淨現金在內仍為負）；情境 C 的 DCF 0 為公式下限，不是清算價值。
@@ -741,7 +749,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-23）：初版；現價 {f2(inv('px'))}（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（2026-12-24）：Comparable 改為本公司與同業都扣股票報酬（原來本公司用調整後 EPS、不扣，與 DCF 相反）；同業倍數改用扣股票報酬後的中位數，Ambarella 虧損剔除、DENSO 補換價。加權目標價 {f2(tp)}、對 {pxd} 收盤 {f2(inv('px'))} 上檔 {pc(up)}、{g(f"B{VR['rec']}")}。
+- v0.1（2026-11-23）：初版。加權目標價 6.05、買進（2026-11-20 收盤 4.57 時）；換到 2026-12-23 收盤 4.72 時因禾賽股價上漲使同業倍數升到 21.22 倍，目標價變成 7.22、上檔 +53.0%、強力買進。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -750,7 +759,7 @@ def main():
     if "--raw" in sys.argv:
         ov = json.loads(os.environ.get("MBLY_OVERRIDE", "{}"))
         build(sys.argv[sys.argv.index("--raw") + 1], ov); return
-    base = run_case({}, "base"); print("基準", base); px0 = in_val("px", "base")
+    base = run_case({}, "base"); print("基準", base); px0 = base["px"]
     cases = []
     beta_b = sorted([0.67 * 1.24 + 0.33, 0.67 * 1.76 + 0.33])
     beta_b = sum(beta_b) / 2
@@ -759,18 +768,19 @@ def main():
         for side in ("lo", "hi"):
             v = in_val(k, side)
             if k == "beta": v = beta_b + (-0.3 if side == "lo" else 0.3)
+            if isinstance(v, str): v = v if v.startswith("=") else float(v)
             if v is None: continue
             b_ = in_val(k, "base")
             if isinstance(b_, (int, float)) and abs(v - b_) < 1e-12: continue
             r = run_case({k: v}, f"{k}_{side}")
-            cases.append(dict(drv=drv + ("（低）" if side == "lo" else "（高）"), set=f"{k}＝{v:.4g}", key=k, **r))
+            cases.append(dict(drv=drv + ("（低）" if side == "lo" else "（高）"), set=f"{k}＝{v}" if isinstance(v, str) else f"{k}＝{v:.4g}", key=k, **r))
             print(k, side, round(r["tp"], 3), r["rt"])
     for s in SC:
         w = {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}
         r = run_case(w, f"only_{s}")
         cases.append(dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}", **r))
-    r = run_case({"rel_k": round(in_val("pe_self", "base") if False else 15.77 * px0 / 6.66 / 16.72, 4)}, "relk")
-    cases.append(dict(drv="改用現行相對倍數（Mobileye 現行前瞻 P/E ÷ 同業中位數）", set="rel_k＝現行比值", key="rel_k", **r))
+    r = run_case({"cmp_sbc": 0, "rel_k": "=pe_self/pe_med"}, "relk")
+    cases.append(dict(drv="兩邊都不扣股票報酬，且改用現行相對倍數（Mobileye 現行前瞻 P/E ÷ 同業中位數）", set="cmp_sbc＝0、rel_k＝現行比值", key="rel_k", **r))
     up_ = base["alt_tp"] / px0 - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), insum=base["insum"]))
     def solve(target_up, key, lo, hi, n=14):
@@ -789,10 +799,10 @@ def main():
     if upper is not None: targets.append((f"升一級邊界（上檔 {upper:+.0%}）", upper))
     if lower is not None: targets.append((f"降一級邊界（上檔 {lower:+.0%}）", lower))
     for key, b0, lo_, hi_, note in (("pen_B", 0.01, -0.15, 0.15, "情境 B 的 EyeQ 出貨滲透／份額年變化（FY2027–FY2032 每年；情境 A／C 不動）"),
-                                    ("sbc_r", None, 0.0, 0.40, "股票報酬 ÷ 營收（FY2027 起；三情境同動，影響 DCF；Comparable 用調整後 EPS 不受影響）"),
-                                    ("pe_med", None, 2.0, 40.0, "同業前瞻 P/E 中位數（Comparable 倍數；其他不變）")):
+                                    ("sbc_r", None, 0.0, 0.40, "股票報酬 ÷ 營收（FY2027 起；三情境同動，影響 DCF；Comparable 同樣扣股票報酬，也受影響）"),
+                                    ("pe_med_x", None, 1.0, 150.0, "同業前瞻 P/E 中位數（扣股票報酬口徑；Comparable 倍數；其他不變）")):
         if b0 is None:
-            b0 = {"sbc_r": (71 + 275) / (446 + 1558), "pe_med": 16.72}[key]
+            b0 = {"sbc_r": (71 + 275) / (446 + 1558), "pe_med_x": base["pemx"]}[key]
         for lab, tgt in targets:
             if os.environ.get("MBLY_NOREV"): break
             x = solve(tgt, key, lo_, hi_)

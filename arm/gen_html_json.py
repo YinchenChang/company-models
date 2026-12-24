@@ -38,7 +38,7 @@ drivers = [
     drv("ph_s", "p0", "智慧型手機權利金（FY2026）：", f"@PL!D{A['ph']}", "n3", "公司揭露的唯一市場比例；其餘市場為假設", unit=False),
     drv("ph_u26", "n2", "手機每支權利金（FY2026）：", f"@PL!D{A['phrt']}", "n3", "出貨持平到下滑，權利金成長靠費率"),
     drv("cpu_gpu", "n2", "輝達 Grace／Vera 處理器（FY2028，情境 B）：", f"@PL!F{A['nvcpu']}", "n2", "加速器顆數讀 Siliconomics，同字母情境"),
-    drv("g_hc", "p0", "資料中心處理器顆數指數（FY2028，情境 B）：", f"@PL!F{A['dcx']}", "n2", "雲端自研處理器，乘同字母顆數係數；待併入 Siliconomics", unit=False),
+    drv("g_hc", "p0", "資料中心處理器顆數指數（FY2028，情境 B）：", f"@PL!F{A['dcx']}", "n2", "雲端自研處理器；一般雲端伺服器不隨加速器顆數折減；待併入 Siliconomics", unit=False),
     drv("dcr", "p0", "資料中心權利金（FY2028，情境 B）：", f"@PL!F{A['dc']}", "n3", "核心數增加使每顆權利金上升", unit=False),
     drv("g_lic", "p0", "授權（不含晶片，FY2028）：", f"@PL!F{A['lic']}", "n3", "年度合約價值成長；含軟銀協議", unit=False),
     drv("chip_gm1", "p0", "毛利率（FY2028，情境 B）：", f"@PL!F{A['gm']}", "p1", "首代晶片毛利率取公司揭露區間，遠低於矽智財；晶片占比上升使毛利率下降", unit=False),
@@ -184,7 +184,7 @@ SPEC = {
     ["FY2026 基期比例與 FY2027 年增", ["ph_s", "dc_s", "au_s", "ph_u26", "g_ph27", "g_dc27", "g_au27"]],
     ["智慧型手機（出貨、費率、Qualcomm）", ["g_phu28", "g_phu29", "phr_A", "phr_B", "phr_C", "qc_adj"]],
     ["事件型尾端風險（只進敏感度；Qualcomm 停付、Arm China、SoftBank 授權）", ["qc_sh", "qc_stop", "cn_s", "cn_adj", "sb_lic"]],
-    ["資料中心（NVIDIA Grace／Vera 顆數讀 Siliconomics、雲端自研 CPU、每顆權利金率）", ["cpu_gpu", "cpu_rk28", "cpu_rk29"] + [k for k in sorted(IK) if k.startswith(("nvbw_", "nvrb_", "nvru_", "uc28_", "uc29_"))] + ["nv_cy25", "w_nv", "g_hc", "dcr"]],
+    ["資料中心（NVIDIA Grace／Vera 顆數讀 Siliconomics、雲端自研 CPU、每顆權利金率）", ["cpu_gpu", "cpu_rk28", "cpu_rk29"] + [k for k in sorted(IK) if k.startswith(("nvbw_", "nvrb_", "nvru_", "uc28_", "uc29_"))] + ["nv_cy25", "w_nv", "g_hc", "hc_cyc", "dcr"]],
     ["車用、物聯網與其他", ["g_au", "g_iot"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["授權及其他（含 SoftBank 協議）與 Arm AGI CPU 晶片", [
@@ -193,6 +193,7 @@ SPEC = {
     ["FY2027 錨點（第一、二季實績、第三季指引、第四季假設）", ["q2_lg", "q2_rg", "q3_rev", "q3_rg", "h2_lg", "h2_rg", "q2_opx", "q3_opx", "q4_opx", "cogs_r", "q_oth", "q_tx", "q_sh"]],
     ["營業費用、業外、稅與股數（FY2028 起）", ["g_opx", "oth_f", "tx_f", "sh_g"]],
     ["股價、股權與共識", ["px", "sb_own", "cons_tp", "cons_feps"]],
+    ["公司 FY2031 目標（只作對照）", ["co_rev31", "co_eps31", "co_lag31"]],
     ["目標價規則（情境權重、DCF 權重）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta_u", "beta_de", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
@@ -228,7 +229,7 @@ def _v13():
     RD, PLW, RV, CW, SW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     assert old_note[0] == "投資建議依加權目標價判定：", old_note

@@ -556,7 +556,7 @@ def coord(wb, SIL):
                  "同口徑的公司實績應是資料中心權利金金額或 NVIDIA Grace／Vera 權利金：Arm 不揭露（只揭露授權及其他、權利金兩類營收；資料中心只口述年增倍數：1Q27「逾一倍」、2Q27「一倍」，"
                  "FY2026 占權利金比重口述「十幾到接近 20%」）。口述倍數不算公司實績（Assumed／Interested-party），層級也沒有 Arm 的資料中心權利金，故無同口徑可比量。"
                  "下表兩列只列參考：(1) 公司口述的資料中心權利金年增 vs 層級隱含的 NVIDIA Grace／Vera CPU 顆數年增（口徑不同：後者不含雲端自研 CPU 與每顆權利金率上升）；"
-                 "(2) 公司口述 vs 本模型 FY2027 錨點的資料中心權利金年增（Assumed 70%；這是本模型假設對公司說法，不是層級）。時差：FY2027＝2026-04～2027-03；已公布 1Q27、2Q27（2026-04～09，6 個月）。")
+                 "(2) 公司口述 vs 本模型 FY2027 錨點的資料中心權利金年增（Assumed 90%；這是本模型假設對公司說法，不是層級）。時差：FY2027＝2026-04～2027-03；已公布 1Q27、2Q27（2026-04～09，6 個月）。")
     C.cell(r, 1).alignment = Alignment(wrap_text=True, vertical="top"); j_note = r; r += 2
     for j, h in enumerate(["輸入", "值", "單位", "期間／口徑", "出處", "等級", "網址／名稱"], 1):
         c = C.cell(r, j, h); c.font = BOLD; c.fill = HDR
@@ -620,7 +620,7 @@ def coord(wb, SIL):
 
 
 # ---------- README：v1.3 展示層白話列 ----------
-def readme13(wb, RVA, PLA, SEN, CO):
+def readme13(wb, RVA, PLA, SEN, CO, T31):
     RD = wb["README"]; V = wb["Val"]; P = wb["PL"]; RC = wb["Recon"]; SE = wb["Sens"]
     vb = lambda p: f"Val!B{lab(V, p)}"
     tp, up, rec = vb("目標價（DCF 與 Comparable 加權）"), vb("上檔空間：加權目標價"), vb("投資建議")
@@ -650,7 +650,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
         T("」。現金流折現 "), f'TEXT({dcf},"0.00")', T(" 美元（折現率 "), 'TEXT(wacc,"0.0%")', T("，扣股票薪酬），同業比較法 "), f'TEXT({cadj},"0.00")',
         T(" 美元＝同業前瞻本益比中位數 "), f'TEXT({pmed},"0.0")', T(" 倍 × 一年後前瞻 EPS。"))
     put("o2", T("現價隱含的條件：要讓現金流折現法支持現價，"), f'IF(ABS({rv("w_res")})<0.01,"折現率須降到 "&TEXT({rv("w1")},"0.0%"),"折現率即使降到 "&TEXT({rv("w1")},"0.0%")&" 仍不足")', T("（模型 "), 'TEXT(wacc,"0.0%")', T("），或 FY2028 起營收全面放大 "),
-        f'TEXT({rv("s1")},"0.0")', T(" 倍；同業比較法則需 "), f'TEXT({rv("pe1")},"0")', T(" 倍本益比，是同業中位數的 "), f'TEXT({rv("rc1")},"0.0")', T(" 倍。"))
+        f'TEXT({rv("s1")},"0.0")', T(" 倍；同業比較法則需 "), f'TEXT({rv("pe1")},"0")', T(" 倍本益比，是同業中位數的 "), f'TEXT({rv("rc1")},"0.0")', T(" 倍。公司 FY2031 目標（每股盈餘 9 美元）就算全數達成，以同業倍數折回也只有 "), f'TEXT({T31["v"]},"0")', T(" 美元（"), f'TEXT({T31["u"]},"+0%;-0%")', T("）。"))
     put("o3", T("與共識的差距在倍數：FY2027 EPS "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元，比共識 "), f'TEXT(Recon!B{reps27},"0.00")', T(" 低 "), f'TEXT(-Recon!F{reps27},"0.0%")',
         T("，營收差 "), f'TEXT(Recon!F{rv27},"+0.0%;-0.0%")', T("；共識目標價 "), 'TEXT(cons_tp,"0")', T(" 美元隱含約 "), 'TEXT(cons_tp/cons_feps,"0")', T(" 倍前瞻本益比，本模型用同業中位數。"))
     put("o4", T("資料中心是成長主力但規模仍小：公司口述上半年資料中心權利金年增約一倍，本模型 FY2027 假設 "), f'TEXT(PL!E{dc_b}/PL!D{dc_b}-1,"0%")',
@@ -689,7 +689,7 @@ def version(wb):
     SE.cell(rb, 4).value = bid.replace(f"arm-v{OLD}-", f"arm-v{VER}-", 1)
 
 
-def apply(wb, here, SIL, CR):
+def apply(wb, here, SIL, CR, T31):
     if os.environ.get("COORD_RUN") == "1" or os.environ.get("ARM_OVERRIDE"):
         return "v035_post：略過（alt_run／sens_arm 建置）"
     assert CR, "Coord 頁不存在：先跑 python3 tools/coord/alt_run.py arm"
@@ -699,7 +699,7 @@ def apply(wb, here, SIL, CR):
     VG = val_g(wb)
     SEN = sens_tor(wb)
     CO = coord(wb, SIL)
-    RMA = readme13(wb, RVA, PLA, SEN, CO)
+    RMA = readme13(wb, RVA, PLA, SEN, CO, T31)
     version(wb)
     return (f"v035_post：Hist 損益表歷史第 {HR['start']} 列起；PL 標準損益表 {PLA['start']} 起；RevDCF 頁；Val 0.7 第 {VG} 列；Sens 加權目標價相對基準 {SEN['t0']} 起；"
             f"Coord F–J 節（C0 判定第 {CO['rv']} 列）；README v1.3 白話列 {len(RMA)} 列")

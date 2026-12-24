@@ -152,7 +152,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因、資產與倍數", "head": ["項目", "數值"],
      "rows": [[va(k), vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("nps", "n0"), ("hps", "n0"), ("hsh", "p1"), ("eqs", "p1"), ("pd2", "n2"), ("mul", "x1"), ("pe", "x1"), ("pe1", "x1"), ("pe0", "x1"), ("pe2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比、自身歷史倍數與相對倍數係數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_nxt", "pe_bth", "pe_tuo", "pe_den", "pe_med", "pe_hist", "rel_k", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_nxt", "pe_bth", "pe_tuo", "pe_den", "pe_sha", "pe_mando", "pe_bwa", "pe_aptv", "pe_jtk", "pe_med", "pe_hist", "rel_k", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n3"), ("t_tgt", "n2"), ("payout", "p0"))]}]}
 

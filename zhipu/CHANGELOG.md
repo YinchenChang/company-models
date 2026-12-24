@@ -1,5 +1,9 @@
 # CHANGELOG（智譜個股模型；v0.1.1 以前稱收支模型）
 
+## v0.2（2026-12-24）— 目標價與論述一致性檢查 — Excel `model/20261224_Zhipu_v0.2.xlsx`
+- Inputs：g_task_2h26 2.24 → 5.85（3.66／7.67）、val_t_tgt 1.35 → 1.468、val_ntm_w26 0.153425 → 0.035616；g_task_2027 標記改 Analogy。`tools/val_snapshots.py` 新增 task27 敏感度。
+- 加權目標價 HK$150.7 → 180.5（同一收盤 510），強力放空不變；FY2027 營收 80.3 → 135.6 億。Tokenomics f2907cf、OpenAI v0.6.2 不變。
+
 ## v0.1.9（2026-12-13，建置代理）— Tokenomics 來源改讀文字資料庫名稱快照 — Excel `model/20261213_Zhipu_v0.1.9.xlsx`
 - 工作單 `docs/workorders/20261213_zhipu_v0.1.9_TK切換文字資料庫.md`。`builder/tk_link.py`：`read_snapshot(source=)`（snapshot／snapshot-baseline／xlsx；快照走 `tools/tokenomics/snapshot_workbook.py`，含讀表頁）；TK 版本字串＝`textdb@`＋Tokenomics checkout HEAD 前 7 碼；HEAD 或快照產生提交為空、或 checkout 有未提交的已追蹤檔改動時中止。`builder/build.py --tk-source`；Checks C11 改為檢查版本字串＝`textdb@`＋TK_Commit 前 7 碼（ID C11 沿用，registry 只改標籤）；`tools/check_tk_snapshot.py --tk-source`；`tools/tk_attribution.py --preset bc`；CI 兩處加 `--tk-source snapshot`。
 - 數值：TK_Link 84 名（77 具名＋7 讀表）中 v19.0 → v22.6 有 48 個不同、v22.6 → 現行值 22 個不同；營收、Val 目標價與評等不變；收支關卡 −281.2 → −272.1；基準 2030 累計外部資金需求 7.5 → 0；PL 毛利、營業利益、淨利 FY2026 起上升。全部來自 IF_CostPre／Cache／Dec_*（A→B 歸因 100%）。

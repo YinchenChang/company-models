@@ -1,0 +1,6 @@
+symbol,ntm_eps,currency,asof,tag,source,source_url
+AMD,17.4306,USD,2026-11-17,Interested-party,Yahoo Finance 共識平均（第三季財報後），2026-11-17：FY2026 8.084、FY2027 17.64；自 2026-12-23 起 12 個月加權,docs/workorders/20261117_新增五家_Yahoo基本面快照.md
+AVGO,21.3471,USD,2026-12-10,Interested-party,stockanalysis 預測頁共識平均（第四季財報後），2026-12-10：FY2027 19.76、FY2028 30.69；自 2026-12-23 起 12 個月加權,https://stockanalysis.com/stocks/avgo/forecast/
+MRVL,8.2102,USD,2026-12-10,Interested-party,stockanalysis 預測頁共識平均（第三季財報後），2026-12-10：FY2027 4.34、FY2028 8.66；自 2026-12-23 起 12 個月加權,https://stockanalysis.com/stocks/mrvl/forecast/
+TSM,23.261,USD,2026-11-17,Interested-party,Yahoo Finance 共識平均（美元、每單位存託憑證）：FY2026 17.50、FY2027 23.39；自 2026-12-23 起 12 個月加權,docs/workorders/20261117_新增五家_Yahoo基本面快照.md
+QCOM,9.6211,USD,2026-12-18,Interested-party,stockanalysis 統計頁前瞻本益比反推的未來 12 個月每股盈餘（第四季財報後），2026-12-18,https://stockanalysis.com/stocks/qcom/statistics/

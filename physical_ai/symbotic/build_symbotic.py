@@ -11,8 +11,8 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.2.1"
-DATE = "20261222"
+VER = "v0.3"
+DATE = "20261224"
 NAME = f"{DATE}_Symbotic個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -146,18 +146,19 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 
 sec("E. 同業前瞻 P/E（資料商頁面報價日各異，以收盤等比例換算至同一估值日；分母 EPS 不變；Derived）")
 PEERS = [("pe_auto", "AutoStore AUTO.OL（立方格 AS/RS）", "=26.20*14.79/14.68", "2026-10-22 頁面 26.20 倍、收盤 14.68 挪威克朗 → 2026-11-20 收盤 14.79"),
-         ("pe_daif", "Daifuku 大福 6383.T（物料搬運系統）", "=21.33*4129/5429", "2026-09-11 頁面 21.33 倍、收盤 5,429 日圓 → 2026-11-20 收盤 4,129"),
+         ("pe_daif", "Daifuku 大福 6383.T（物料搬運系統）", "=13.85*4129/4372", "2026-11-24 頁面 13.85 倍、價 4,372 日圓 → 2026-11-20 收盤 4,129（決算後共識；與 AutoStore、KION、大福模型同一口徑，前版用 9 月 11 日頁面的舊共識）"),
          ("pe_kion", "KION KGX.DE（Dematic 倉儲系統整合＋堆高機）", "=9.85*29.2/40.58", "2026-09-18 頁面 9.85 倍、收盤 40.58 歐元 → 2026-11-20 收盤 29.20"),
          ("pe_geek", "極智嘉 Geek+ 2590.HK（AMR 貨到人）", "=56.32*5.405/9.22", "2026-09-04 頁面 56.32 倍、收盤 9.22 港元 → 2026-11-20 收盤 5.405")]
 for k, lab, v, note in PEERS:
     inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, v, None, "Derived", f"{SAS}：{note}（{YCL}）",
         "原值 Interested-party（賣方共識 EPS）；會計口徑：AutoStore、KION IFRS（租賃資本化）、Daifuku 日本基準、Geek+ IFRS；P/E 為股權口徑不受租賃處理影響", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（4 家）", "x", None, "=MEDIAN(pe_auto,pe_daif,pe_kion,pe_geek)", None, "Derived", "少於 8 家，不做迴歸（第 10 節第 7 條）；Ocado 虧損不列", "")
+inp("pe_med", "同業前瞻 P/E 中位數（5 家）", "x", None, "=MEDIAN(pe_auto,pe_daif,pe_kion,pe_geek,pe_kdx)", None, "Derived", "少於 8 家，不做迴歸（第 10 節第 7 條）；Ocado 虧損不列", "")
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "US$", None, 62.50, None, "Interested-party", SAF + "：17 位，平均 62.50、中位數 67.50、區間 38–85；評等 Buy", "Q4 FY2026 財報前", DV)
 inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "US$B", None, 2.80, None, "Interested-party", SAF + "：16 位平均 2.80（+24.7%）", "", DV)
 inp("cons_eps26", "共識 FY2026 EPS（non-GAAP，A 類；只作對照，不進模型）", "US$", None, 0.57, None, "Interested-party", SAF + "：16 位平均 0.57（0.50–0.68）", "", DV)
 inp("sb_a", "軟銀持有 A 類比例（只作對照，不進模型）", "%", None, 0.368, None, "Derived", PROF, "比例以委託書當時 A 類股數為分母", DV)
 inp("wmt_a", "Walmart 持有 A 類比例（只作對照，不進模型）", "%", None, 0.122, None, "Derived", PROF, "同上", DV)
+inp("pe_kdx", "前瞻 P/E：Kardex KARN（自動倉儲設備與整合；頁面值，未隨收盤換價）", "x", None, "=240.5/12.67", None, "Interested-party", "finanzen.net Kardex 預估頁（2 位分析師，2026-12-22 讀取）https://www.finanzen.net/schaetzungen/kardex ：240.50 歐元 ÷ 2027 年每股盈餘共識 12.67 歐元＝19.0 倍（頁面自列 18.75 倍；2028 年 14.90 歐元）", "自動倉儲設備與整合商，也是 AutoStore 的整合夥伴；只有 2 位分析師，收盤檔沒有這一檔，不隨收盤換價", DV)
 
 # ---------------- Hist（年度＋9M＋季度） ----------------
 # (鍵, 項目, FY2023, FY2024, FY2025, 9M FY2026, FY2026)
@@ -464,7 +465,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- Val ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = "Val — 目標價：DCF（權重 w_dcf）＋ Comparable（同業前瞻本益比 × FY2028 經濟口徑 EPS，1 − w_dcf）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
+    V["A1"] = "Val — 目標價：DCF（權重 w_dcf）＋ Comparable（同業前瞻本益比 × 目標日後 12 個月經濟口徑 EPS，1 − w_dcf）；三情境 25／50／25；評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）"
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
     vr = 4
     def vrow(lab, fs, note=""):
@@ -474,8 +475,8 @@ def build(path, ov=None, sens=None, rev=None):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × FY2028 EPS（A＋V 視同轉換）", [f"=MAX(0,PL!H{PR[s]['eps']})*pe_med" for s in SC],
-                "目標時點 2027-11 起算的 NTM 約 10/12 FY2028＋2/12 FY2029，以 FY2028 代；EPS 為稅後淨利（含非控制權益）÷ 完全稀釋股數")
+    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 目標日後 12 個月 EPS（A＋V 視同轉換）", [f"=MAX(0,PL!H{PR[s]['eps']}*(1-(tp_date-DATE(2027,9,25))/365)+PL!I{PR[s]['eps']}*(tp_date-DATE(2027,9,25))/365)*pe_med" for s in SC],
+                "公司會計年度到 9 月底：目標日 2027-12-23 之後的 12 個月，約四分之三落在 FY2028、四分之一落在 FY2029，按天數加權（前版只用 FY2028）；EPS 為稅後淨利（含非控制權益）÷ 完全稀釋股數")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -616,7 +617,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"Symbotic（SYM）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-12-18（v0.2 滾入第 4 季 FY2026 與 FY2026 10-K〔2026-11-23〕、Walmart EMAA〔2026-10-29〕）；成品日 2026-12-18；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-12-18（v0.2 滾入第 4 季 FY2026 與 FY2026 10-K〔2026-11-23〕、Walmart EMAA〔2026-10-29〕）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：Symbotic 的股價取決於 223 億美元在手訂單（RPO，2026-09-26）加上 10 月 Walmart 新承諾約 60 億，能多快、以多少毛利轉成營收與現金，以及 Walmart（占營收約 87%）以外能否簽到足夠的新訂單；在手訂單不是現金——已預收的部分不會再流入，FY2027 只認列約 16%"
     RD["A4"] = (f'="在 RPO 其餘部分 "&TEXT(n_rem,"0")&" 年認列、情境 B FY2027 新簽 Systems 訂單 "&TEXT(PL!G{PR['B']['ord']},"0.0")&" 十億美元（含 Walmart EMAA "&TEXT(emaa_B,"0.0")&"）、Systems 毛利率 FY2029 達 "&TEXT(gms_B,"0%")&"、β "&TEXT(beta,"0.00")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 美元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"0.00")&" 十億美元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 美元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
@@ -694,6 +695,8 @@ def write_readme(path, VR, PR, bid, sens, revs):
     scn = "\n".join(f"| 情境 {s}（{SCN[s]}） | {f2(g(chr(66+i)+str(VR['dcfr'])))} | {f2(g(chr(66+i)+str(VR['cu'])))} | {f2(g(chr(66+i)+str(VR['tps'])))} |" for i, s in enumerate(SC))
     Iv = {wb['In'][f'A{r}'].value: wb['In'][f'E{r}'].value for r in range(1, wb['In'].max_row + 1)}
     rts = sorted(set(c['rt'] for c in sens['cases']))
+    old_c = Iv["pe_med"] * sum(w * max(0, wb["PL"][f"H{PR[s]['eps']}"].value) for s, w in (("A", 0.25), ("B", 0.5), ("C", 0.25)))
+    old_t = (dcf + old_c) / 2
     txt = f"""# physical_ai/symbotic — Symbotic（SYM，Nasdaq）個股模型 {VER}
 
 {RD['A2'].value}｜build_id `{bid}`｜成品 `dist/{NAME}`（LibreOffice 重算，錯誤值 0）
@@ -717,7 +720,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 {scn}
 
 - 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(Iv['px'])}（每週換價最新收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–FY2030 自由現金流扣股利 {g(f"C{VR['gate']}"):.2f} 十億美元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（{V['B' + str(VR['pe'] - 1)].value}，為 WACC／ke／g／RONIC；無借款，WACC＝ke）50%＋Comparable 50%（AutoStore、Daifuku、KION、極智嘉 4 家前瞻 P/E 中位數 {Iv['pe_med']:.1f} 倍 × 情境 FY2028 EPS；相對倍數係數 1.00，未調整）。
+- 方法：DCF 標準版 FCFF（{V['B' + str(VR['pe'] - 1)].value}，為 WACC／ke／g／RONIC；無借款，WACC＝ke）50%＋Comparable 50%（AutoStore、Daifuku、KION、極智嘉、Kardex 5 家前瞻 P/E 中位數 {Iv['pe_med']:.1f} 倍 × 情境的目標日後 12 個月 EPS〔FY2028 約四分之三＋FY2029 約四分之一〕；只用 FY2028 時 Comparable 為 {old_c:.2f}、加權目標價 {old_t:.2f} 美元；相對倍數係數 1.00，未調整）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{pe_txt} 倍；賣方平均目標價 {f2(Iv['cons_tp'])}（17 位，2026-10-22，Q4 財報前）。
 - 現價量級核對：每週換價最新收盤 {f2(Iv['px'])}，資料商 2026-10-23 收盤 {f2(Iv['px_oct'])}，同一量級。
 
@@ -788,6 +791,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 - v0.1（2026-11-23）：初版；現價 31.10（2026-11-20 收盤）；加權目標價 7.92、上檔 -74.5%、估值評等 強力放空、投資建議 強力放空。
 - v0.2（2026-12-18）：滾入第 4 季 FY2026 與 FY2026 10-K（FY2026 改全年實績：營收 2.805、營業利益 0.100、淨利 0.133 十億美元；Q4 營收 777.6 百萬高於指引中點 1%）；RPO 改 2026-09-26 的 22.3 十億美元、FY2027 認列比例 16%；資產負債表、股數、RSU＋PSU、TRA 改 2026-09-26／11-20 值；新增 Walmart EMAA（2026-10-29，初始約 60 億）為 FY2027 新簽訂單（emaa_A／B／C），FY2027 一般新單只計非 Walmart 部分；現價 {f2(Iv['px'])}（12-18 版用 2026-12-16 收盤 31.41；之後每週換價）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
 - v0.2.1（2026-12-22，Gemini 稽核成立項目）：「對帳」頁 backlog 列由固定文字改為讀 In 頁現值（223 億、16%、60 套），數值假設與目標價不變。
+- v0.3（2026-12-24）：大福前瞻本益比改用決算後共識（與 KION、AutoStore 模型一致），同業加入 Kardex（4 → 5 家），中位數 25.0 → {Iv['pe_med']:.1f} 倍；乘的盈餘改為目標日後 12 個月（前版只用 FY2028）。同一收盤價（2026-12-23）下，前版加權目標價 13.68、上檔 -59.3%、強力放空；本版 {f2(tp)}、上檔 {pc(up)}、{g(f"B{VR['rt']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -819,7 +823,7 @@ def main():
         cases.append(dict(drv=lab + ("（低）" if side == "lo" else "（高）"), set=f"{k}＝{v:.4g}", key=k, **r))
     for s, r in zip(SC, res[1 + len(specs):]):
         cases.append(dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}", **r))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rate(up_)))
     # 反解：網格整本重算 → 線性內插
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]

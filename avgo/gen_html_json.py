@@ -137,7 +137,7 @@ SPEC = {
   ["客製加速器 XPU（Google TPU 與其他 ASIC）", [
     ["ASIC 平台顆數與每顆 HBM 容量（市場層）", ["u_tpu_26", "u_tpu_27", "u_tpu_28", "g29_tpu", "u_oth_26", "u_oth_27", "u_oth_28", "g29_oth",
                                        "gb_tpu_26", "gb_tpu_27", "gb_tpu_28", "gb_oth_26", "gb_oth_27", "gb_oth_28"]],
-    ["情境顆數係數與顆數敏感度", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "uk"]],
+    ["情境顆數係數與顆數敏感度", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "uma28_B", "uma29_B", "uk"]],
     ["ASIC 每顆規格（Broadcom 份額、核心售價、HBM 代購）", ["sh_tpu_26", "sh_tpu_27", "sh_tpu_28", "sh_oth_26", "sh_oth_27", "sh_oth_28",
                                                  "core_tpu", "core_oth", "pfc", "f_hbm", "m_hbm"]],
     ["HBM 價格路徑（讀 SK 海力士模型）", ["hbm_A_26", "hbm_A_27", "hbm_A_28", "hbm_A_29", "hbm_B_26", "hbm_B_27", "hbm_B_28", "hbm_B_29",
@@ -209,7 +209,7 @@ def _v13():
     RD, PLW, RV, RCW, CW = wb["README"], wb["PL"], wb["RevDCF"], wb["Recon"], wb["Coord"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.6.0"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.7"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]
