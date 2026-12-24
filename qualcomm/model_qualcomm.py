@@ -1,4 +1,4 @@
-# Qualcomm（QCOM）個股模型 v0.1：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
+# Qualcomm（QCOM）個股模型 v0.2：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
 # 金額：十億美元（US$B）；每股：美元；股數：十億股。會計年度到 9 月底（FY2027＝2026-09-28～2027-09-26）。
 # 輸入：data/inputs/in.csv（一個輸入一列）；歷史：data/facts_qualcomm.csv。本檔不含任何價格、規格、效率或比例參數（每週換價的代號對照 PX_SYM 只是名稱）。
 # 用法：from model_qualcomm import Model；m = Model()；m.run(overrides) 回傳全部推導量（X 物件，.v 為數值）。
@@ -75,6 +75,7 @@ def RATING(up, gate):
 # in.csv 的值是建置當日（px 列的 date）的收盤口徑；最新收盤日不晚於該日時不動任何值（建置結果與接入前逐位相同）。
 # 換算法同 tools/weekly_px（px1113、px1120）：現價＝最新收盤；前瞻 P/E＝原值 × 最新收盤 ÷ 建置日收盤（共識 EPS 不變）。
 # 建置日收盤讀 in.csv px 列 source 欄所指的收盤檔（同一天同代號），不寫死。
+PEER_SET = ("pe_mtk", "pe_nxpi", "pe_avgo")   # v0.2 基準同業：聯發科、NXP、Broadcom（理由見 README「同業」）；Arm、AMD 只列對照
 PX_SYM = {"px": "QCOM", "pe_own": "QCOM", "pe_mtk": "2454.TW", "pe_arm": "ARM", "pe_nxpi": "NXPI", "pe_avgo": "AVGO", "pe_amd": "AMD"}
 ROOT = os.path.dirname(HERE)
 
@@ -255,19 +256,18 @@ class Model:
             d["ebitda33"] = R["ebit"][2032] * (1 + V["g"]) + R["da"][2032] * (1 + V["g"])
         W = [I["tp_wA"], I["tp_wB"], I["tp_wC"]]
         V["dcf_tp"] = SUM(*[W[i] * D[s]["ps12"] for i, s in enumerate(SC)])
-        V["peer_med"] = MEDIAN(I["pe_mtk"], I["pe_arm"], I["pe_nxpi"], I["pe_avgo"], I["pe_amd"])
-        if "peer_set" in ex:
-            V["peer_med"] = MEDIAN(*[I[k] for k in ex["peer_set"]])
+        ps = ex.get("peer_set", PEER_SET)
+        V["peer_med"] = MEDIAN(*[I[k] for k in ps])
         V["feps"] = SUM(*[W[i] * D[s]["feps"] for i, s in enumerate(SC)])
         V["comp"] = V["peer_med"] * V["feps"]
-        V["h10_peer"] = MEDIAN(I["h10_mtk"], I["h10_avgo"], I["h10_amd"])
-        if "peer_set" in ex:                   # 同業名單案例：相對倍數調整用同一份名單（有 10 年資料者）
-            hk = [k.replace("pe_", "h10_") for k in ex["peer_set"] if k.replace("pe_", "h10_") in I]
-            V["h10_peer"] = MEDIAN(*[I[k] for k in hk])
+        hk = [k.replace("pe_", "h10_") for k in ps if k.replace("pe_", "h10_") in I]   # 相對倍數調整用同一份名單（有 10 年資料者）
+        V["h10_peer"] = MEDIAN(*[I[k] for k in hk])
         V["rm_raw"] = I["h10_own"] / V["h10_peer"]
         V["rm"] = MIN(I["rm_hi"], MAX(I["rm_lo"], V["rm_raw"]))
         if ex.get("rm_off"):
             V["rm"] = w(1.0)
+        if ex.get("own_mult"):                 # 案例：目標倍數直接用高通自己的倍數（十年中位數或現況）
+            V["rm"] = I[ex["own_mult"]] / V["peer_med"]
         V["comp_adj"] = V["comp"] * V["rm"]
         V["tp"] = I["tp_w_dcf"] * V["dcf_tp"] + (1 - I["tp_w_dcf"]) * V["comp_adj"]
         V["up"] = V["tp"] / I["px"] - 1

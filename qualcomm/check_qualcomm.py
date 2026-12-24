@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualcomm 個股模型 v0.1 核對：(1) 成品值＝程式值（LibreOffice 重算後每個程式寫出的格，相對誤差 ≤ 1e-9）；(2) 無錯誤值；
+"""Qualcomm 個股模型 v0.2 核對：(1) 成品值＝程式值（LibreOffice 重算後每個程式寫出的格，相對誤差 ≤ 1e-9）；(2) 無錯誤值；
 (3) 「核對：…應為 0」各列為 0；(4) 評等與規則一致；(5) 無個人情境字樣（xlsx、HTML、README、in.csv、閱讀頁）。
 用法：python3 qualcomm/check_qualcomm.py <成品 xlsx> <expected.json> [其他要掃字樣的檔案 ...]"""
 import json, sys, re, os

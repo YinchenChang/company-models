@@ -1,4 +1,4 @@
-# Qualcomm 個股模型 v0.1：敏感度（整本重算：每案改輸入後由 model_qualcomm.py 從頭算全部情境與估值）。
+# Qualcomm 個股模型 v0.2：敏感度（整本重算：每案改輸入後由 model_qualcomm.py 從頭算全部情境與估值）。
 # 用法：python3 qualcomm/sens_qualcomm.py qualcomm/data/sens_v01.json
 # 案例的幅度（×0.6、−5pt 等）是測試設定，不是模型參數；單一輸入的低／高一律讀 in.csv 的 low、high 欄。
 import json, sys, os
@@ -65,9 +65,12 @@ one("永續成長率 −1pt", "−1pt", {"g_adj": -0.01}, kind="估值")
 one("永續期 RONIC 高於 WACC 5pt", "+5pt", {"ronic_sp": 0.05}, kind="估值")
 pair("DCF 權重 30%／70%", "30%", "70%", ({"tp_w_dcf": 0.3}, {}), ({"tp_w_dcf": 0.7}, {}), "估值")
 pair("情境權重 全押C／全押A", "C 100%", "A 100%", ({"tp_wA": 0, "tp_wB": 0, "tp_wC": 1}, {}), ({"tp_wA": 1, "tp_wB": 0, "tp_wC": 0}, {}), "估值")
-one("同業比較法：同業不含 Arm、AMD（聯發科、NXP、Broadcom 中位數；相對倍數調整用聯發科、Broadcom）", "3 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi", "pe_avgo"]}, "估值")
-one("同業比較法：同業不含 AMD（聯發科、Arm、NXP、Broadcom 中位數；相對倍數調整用聯發科、Broadcom）", "4 家", {}, {"peer_set": ["pe_mtk", "pe_arm", "pe_nxpi", "pe_avgo"]}, "估值")
-one("同業比較法：同業不含 Arm", "4 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi", "pe_avgo", "pe_amd"]}, "估值")
+one("同業比較法：同業加回 Arm、AMD（前版五家；相對倍數調整用聯發科、Broadcom、AMD）", "5 家", {}, {"peer_set": ["pe_mtk", "pe_arm", "pe_nxpi", "pe_avgo", "pe_amd"]}, "估值")
+one("同業比較法：同業加回 Arm（只去掉 AMD；聯發科、Arm、NXP、Broadcom）", "4 家", {}, {"peer_set": ["pe_mtk", "pe_arm", "pe_nxpi", "pe_avgo"]}, "估值")
+one("同業比較法：同業加回 AMD（只去掉 Arm）", "4 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi", "pe_avgo", "pe_amd"]}, "估值")
+one("同業比較法：同業再去掉 Broadcom（只剩聯發科、NXP；相對倍數調整只用聯發科）", "2 家", {}, {"peer_set": ["pe_mtk", "pe_nxpi"]}, "估值")
+one("同業比較法：目標倍數改用高通自己十年中位數", "自己十年", {}, {"own_mult": "h10_own"}, "估值")
+one("同業比較法：目標倍數改用高通現在的倍數", "自己現況", {}, {"own_mult": "pe_own"}, "估值")
 one("同業比較法不加歷史倍數調整", "係數 1", {}, {"rm_off": True}, "估值")
 one("Amazon 認股權證全數計入股數", "＋amzn_w", {"sh_v": B["sh_v"] + B["amzn_w"]}, kind="估值")
 one("淨現金不含非上市權益投資（inv_v＝0）", "0", {"inv_v": 0.0}, kind="估值")
