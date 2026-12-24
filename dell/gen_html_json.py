@@ -81,7 +81,7 @@ SPEC = {
   [CO, [
     ["FY2027 錨點（前三季實績＋公司全年指引＋第四季假設）", ["g_rev", "g_ai", "g_eps", "g_q4rev", "st_q4", "csg_q4", "isg_q4m", "csg_q4m", "q4_sh"]],
     ["淨利係數與股數（FY2028 起）", ["nio_f", "sh_g"]],
-    ["股價、市場倍數與共識", ["px", "pe_ttm", "fpe", "cons_feps", "cons_tp", "so"]],
+    ["股價、市場倍數與共識", ["px", "px_date", "ntm_x", "pe_ttm", "fpe", "cons_feps", "cons_tp", "so"]],
     ["目標價規則（情境權重、DCF 權重）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf"]],
     ["收斂法（FY2031 起）", ["tp_g", "nm10_k", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta", "beta_u", "beta_de", "beta_du", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
@@ -495,8 +495,9 @@ for b in sb:
         b["text"] = "目標價參數與 EPS 對照"
 _it = {k: S[k].pop("intro", None) for k in ("valuation", "sens")}
 tors = [tors[0], tors[2], tors[1], tors[3]] + tors[4:]
-S["sens"]["blocks"] = tors[:2] + \
-    [{"type": "note", "parts": ["主圖為加權目標價相對基準的變動（低案＝輸入取敏感度低值、高案＝取高值；一次動一個輸入，其他不變）：業務主因為整本重算快照，目標價參數為閉式公式；變動達兩位數百分比者直接顯示，其餘摺疊。下方摺疊為全部案例與 FY2028 EPS 對照。"]}] + tors[2:] + sb
+_e = lambda bs: [b for b in bs if b.get("rows")]   # 沒有案例達門檻時不放空圖
+S["sens"]["blocks"] = _e(tors[:2]) + \
+    [{"type": "note", "parts": ["主圖為加權目標價相對基準的變動（低案＝輸入取敏感度低值、高案＝取高值；一次動一個輸入，其他不變）：業務主因為整本重算快照，目標價參數為閉式公式；變動達兩位數百分比者直接顯示，其餘摺疊。下方摺疊為全部案例與 FY2028 EPS 對照。"]}] + _e(tors[2:]) + sb
 
 # ---- 順序與對帳中兩讀數（tools/coord/coord.py）：橫幅一格與揭露句、估值章兩讀數表與長條圖放在四個目標價圖與表之後 ----
 cfg["sections"] = [S[k] for k in ("thesis", "valuation", "sens")] + [rev_] + [S[k] for k in ("pl", "drivers", "recon", "status")]

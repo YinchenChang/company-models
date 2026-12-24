@@ -28,6 +28,13 @@
    "anchor_close": 278.019989
   },
   {
+   "sheet": "In",
+   "cell": "E118",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "DELL"
+  },
+  {
    "sheet": "README",
    "cell": "A5",
    "kind": "date",
