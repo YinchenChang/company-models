@@ -86,7 +86,8 @@ inp("aff_hit", "BIS「關係企業規則」恢復時的年營收影響", "US$M",
 for s, v in (("A", 0), ("B", 0), ("C", 1)):
     inp(f"aff_{s}", f"情境 {s}：關係企業規則於 FY2027 起恢復（1＝是）", "0/1", None, v, None, "Assumed", "暫停期原至 2026-11-09；BIS 2026-11 再延長至 2027-01-10（Skadden 2026-11「BIS Extends Suspension of Affiliates Rule Through January 10, 2027」；Thompson Hine 同）；之後是否再延長未知" if s == "A" else "同上", "A、B 假設延長；C 假設恢復（與設備市場下修同向的保守組合）")
 inp("cn_sh", "中國占營收（FY2026 四季，Derived）", "%", None, "=SUM(Q!G21:J21)/SUM(Q!G7:J7)", None, "Derived", "Q 頁：FY2026 中國營收 9,330 ÷ 營收 34,446（AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）；Q4 為 25%）。公司 Q4 法說：2027 年中國出貨占比可能低於 25%", "公司：Q3 中國占半導體系統＋AGS 的 26%；預期 CY2026 中國營收增加（28nm 代工邏輯帶動）")
-inp("cn_cut", "中國營收下修比例（國產替代或新管制；三情境同時套用）", "%", 0.0, 0.0, 0.40, "Assumed", "無；基準 0（市場層已含中國擴產；2026 年 12 月 21 日美國國會通過的出口管制法案待總統簽署，影響未能量化，不放進基準）", "Sens 用 20%、40%（只對半導體系統＋AGS；v0.5 起接到目標價）")
+inp("cn_cut", "中國營收下修比例（樂觀、基準情境；CY2027 起）", "%", 0.0, 0.0, 0.40, "Assumed", "無：美國國會 2026 年 12 月 21 日通過限制對中國出售晶圓設備的法案，待總統簽署；適用機台與寬限期沒有查證到條文，樂觀與基準不放", "只對半導體系統＋AGS；改成 0.4 就是三情境都執行")
+inp("cn_cut_C", "中國營收下修比例（保守情境；CY2027 起）", "%", 0.20, 0.40, 0.60, "Assumed", "無：美國國會 2026 年 12 月 21 日通過限制對中國出售晶圓設備的法案，待總統簽署；適用機台與寬限期沒有查證到條文；減幅是假設（設備股共用 −40%，−20%～−60%）", "只對半導體系統＋AGS；和關係企業規則取較大者，不重複扣")
 
 sec("D. AGS 服務與其他（含顯示器）：前一年 × 成長率")
 for s, g in (("A", 0.15), ("B", 0.11), ("C", 0.07)):
@@ -135,6 +136,13 @@ for s_, w_, nm_ in (("A", 0.3, "樂觀"), ("B", 0.5, "基準"), ("C", 0.2, "下�
         "Andy 可改（2026-10-25 目標價規格預設 A／B／C＝0.3／0.5／0.2）", "三個權重合計應為 1；目標價＝Σ 權重 × 情境隱含價（Val 第 0 節）")
 
 # v0.4：標準版 DCF（無槓桿自由現金流＋WACC；tools/fcff_dcf.py）的 In 參數。評價日 v0.4.1 起改為 2026-12-31（原 FY2026 年底 2026-10-25）；股價 2026-10-23；資產負債為 Q3 FY2026（2026-07-26）
+# v0.5：目標時點與未來 12 個月的會計年度權重由股價日自動算（股價日由 tools/weekly_px 換成最新收盤日；目標時點取股價日 ＋12 個月的月底）
+inp("px_d", "股價日", "日期", None, "=DATE(2026,11,20)", None, "Derived", "markets/prices/closes_latest.csv 的收盤日（建置時換上）", "目標時點、折現年數與每股盈餘權重都由這一格推出")
+inp("px_m", "股價日的月份", "月", None, '=VALUE(TEXT(px_d,"yyyymm"))-YEAR(px_d)*100', None, "Derived", "由 px_d 算", "—")
+inp("tgt_d", "目標時點（股價日加 12 個月的月底）", "日期", None, "=DATE(YEAR(px_d)+1,px_m+1,1)-1", None, "Derived", "由 px_d 算", "—")
+inp("tgt_m", "目標時點的月份", "月", None, '=VALUE(TEXT(tgt_d,"yyyymm"))-YEAR(tgt_d)*100', None, "Derived", "由 tgt_d 算", "—")
+inp("fw_28", "目標時點後 12 個月中落在 FY2028 的比例", "%", None, "=MAX(0,MIN(24346,YEAR(tgt_d)*12+tgt_m+12)-MAX(24346-12,YEAR(tgt_d)*12+tgt_m))/12", None, "Derived", "月份重疊數 ÷ 12；24346＝FY2028 截止月（年×12＋月）", "—")
+inp("fw_29", "目標時點後 12 個月中落在 FY2029 的比例", "%", None, "=1-fw_28", None, "Derived", "其餘月份", "超過 FY2029（股價日晚於 2027 年 10 月）要滾入 FY2030")
 UST10 = ("美國財政部每日殖利率曲線 10 Yr：2026-10-23 5.00%（https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202610；2026-11-05 讀取）",
          "FRED DGS10（同一序列，https://fred.stlouisfed.org/series/DGS10）：10-28～10-30 5.05%／4.98%／4.94% 與財政部表一致；與股價同日（2026-10-23）；同 NVIDIA v0.3", "無風險利率（美國 10 年期公債殖利率，2026-10-23）")
 DAM_US = ("自算產業 β：US 半導體設備 同業 7 家中位數（AMAT、LRCX、KLAC、TER、FORM、COHU、KLIC；Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）無槓桿 β 1.75；以公司 D/E（市值）與稅率依 Hamada 重新加槓桿：β＝βU ×（1＋(1−t) × D/E）",
@@ -144,6 +152,7 @@ SA = "stockanalysis.com AMAT 財報（US$M，2026-11-05 讀取）"
 SAQ = "stockanalysis.com AMAT 季度資產負債表（Q3 FY2026，2026-07-26；US$M；2026-11-05 讀取）https://stockanalysis.com/stocks/amat/financials/balance-sheet/?p=quarterly"
 RELEV = "*(1+(1-tax_w)*(debt_v+lease_v)/(px*sh_v))"
 for _row in FD.in_rows(dict(
+        t_tgt=("=(tgt_d-DATE(2026,12,31))/365", "目標時點 tgt_d − 評價日 2026-12-31；股價日往後移時自動變"),
         date="2026-12-31（v0.4.1 起；FY2027 只計 2027-01～10 共 10 個月；淨現金為 FY2026 年底資產負債表 2026-10-25，v0.4.9 起）", amt="US$M", shu="百萬股", ccy="US$",
         rf=(0.0500,) + UST10,
         stub=dict(bs_date="2026-10-25", val_date="2026-12-31", bs_src="AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 合併資產負債表；Q4 FY2026 新聞稿（2026-11-12）資產負債表同值。v0.4.8 以前為 Q3 FY2026（2026-07-26）",
@@ -327,6 +336,7 @@ DEFP = dict(sf="sf", fyw="fyw", mdr="m_dr", mfl="m_fl", mnd="m_nd", cF="cF", cv=
             aff=None, affv="aff_hit", cn="cn_cut", gags=None, goth=None, scn="A", wf=None)   # v0.13：Wattonomics 錨定案例用；預設不變（wf＝年→AI 分項係數儲存格）
 def engine(ws, r0, title, **over):
     P = dict(DEFP); P.update(over); s = P["scn"]
+    if s == "C" and "cn" not in over: P["cn"] = "cn_cut_C"   # 出口管制法案只放保守情境
     if SIL.COORD_ALT and P["wf"] is None and s != "A":   # v0.4.5 三層協調 C4 另一側讀數建置（tools/coord/alt_run.py）：情境 B、C 於 CY2027 起設備市場 AI 分項（先進邏輯、DRAM 含 HBM）× wta（＝另一側讀數比值）；情境 A 不縮放
         P["wf"] = {2027: "wta_27", 2028: "wta_28", 2029: "wta_29"}
     aff = P["aff"] or f"aff_{s}"; gags = P["gags"] or f"g_ags_{s}"; gags27 = P["gags"] or ("g_ags_A" if s == "B" else gags); goth = P["goth"] or f"g_oth_{s}"
@@ -353,8 +363,8 @@ def engine(ws, r0, title, **over):
     ws.cell(r, 1, "C. 損益（US$M；FY2025 實績、FY2026 實績（v0.4.9 起四季實績；作為推導錨點）、FY2027 起模型）").font = BOLD; r += 1
     row("ss0", "半導體系統：需求推導（調整前）", "US$M", {"C": "=a25_ss", "D": "=an_ss", **{col[y]: f"=$D{r}*{col[y]}{R['idx']}*{P['sf']}" for y in range(2027, 2030)}}, note="FY2027 起＝FY2026 錨點 × 需求指數 × 份額係數")
     row("ags0", "AGS：成長路徑（調整前）", "US$M", {"C": "=a25_ags", "D": "=an_ags", **{col[y]: f"={col[y-1]}{r}*(1+{gags27 if y == 2027 else gags})" for y in range(2027, 2030)}}, note="FY2027：情境 A、B 都用公司 2027 年說法（g_ags_A）；情境 C 與 FY2028 起用各情境成長率")
-    row("adj", "出口管制與中國調整（依半導體系統、AGS 營收比例分攤到兩分部）", "US$M", {"C": 0, "D": 0, **{col[y]: f"=-{P['affv']}*{aff}-{P['cn']}*cn_sh*({col[y]}{R['ss0']}+{col[y]}{R['ags0']})" for y in range(2027, 2030)}},
-        note="關係企業規則恢復（情境 C 或 Sens）；中國下修讀 In 頁 cn_cut（基準 0；v0.5 起三情境都接，改 In 頁會進目標價）")
+    row("adj", "出口管制與中國調整（依半導體系統、AGS 營收比例分攤到兩分部）", "US$M", {"C": 0, "D": 0, **{col[y]: f"=-MAX({P['affv']}*{aff},{P['cn']}*cn_sh*({col[y]}{R['ss0']}+{col[y]}{R['ags0']})" + (f"*(1-{P['fyw']})" if y == 2027 else "") + ")" for y in range(2027, 2030)}},
+        note="關係企業規則恢復與中國營收下修取較大者（兩者都是中國客戶，不重複扣）；下修讀 In 頁 cn_cut（A、B，基準 0）與 cn_cut_C（C，−40%），CY2027 起，FY2027 只算落在 CY2027 的月份")
     row("ss", "半導體系統營收", "US$M", {col[y]: f"={col[y]}{R['ss0']}+{col[y]}{R['adj']}*{col[y]}{R['ss0']}/({col[y]}{R['ss0']}+{col[y]}{R['ags0']})" for y in YRS}, note="官方分部 Semiconductor Systems")
     row("ags", "AGS 服務營收", "US$M", {col[y]: f"={col[y]}{R['ags0']}+{col[y]}{R['adj']}*{col[y]}{R['ags0']}/({col[y]}{R['ss0']}+{col[y]}{R['ags0']})" for y in YRS}, note="官方分部 Applied Global Services")
     row("oth", "其他（含顯示器）營收", "US$M", {"C": "=a25_oth", "D": "=an_oth", **{col[y]: f"={col[y-1]}{r}*(1+{goth})" for y in range(2027, 2030)}}, note="官方：Corporate and Other（含顯示器）")
@@ -662,7 +672,7 @@ lines = [("Applied Materials（AMAT）收支與估值模型 v0.2（AI 半導體 
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
-CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('科林研發（Lam Research）', 'LRCX', 22.39, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('科磊（KLA）', 'KLAC', 26.65, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('ASML（美國 ADR）', 'ASML', 24.74, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('東京威力科創（Tokyo Electron）', '8035.T', 27.09, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）')], fwd={2028: "10/12", 2029: "2/12"}, fwd_note='目標時點 2027 年底的未來 12 個月（2028 年 1～12 月）＝10／12 × FY2028（2027-11～2028-10）＋2／12 × FY2029；v0.4.9 以前全用 FY2028，早兩個月', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
+CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('科林研發（Lam Research）', 'LRCX', 22.39, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('科磊（KLA）', 'KLAC', 26.65, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('ASML（美國 ADR）', 'ASML', 24.74, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('東京威力科創（Tokyo Electron）', '8035.T', 27.09, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）')], fwd={2028: "fw_28", 2029: "fw_29"}, fwd_note='="目標時點 "&YEAR(tgt_d)&" 年 "&tgt_m&" 月底之後 12 個月＝"&TEXT(fw_28*12,"0")&"／12 × FY2028（2027-11～2028-10）＋"&TEXT(fw_29*12,"0")&"／12 × FY2029；權重由股價日自動算（In 頁 fw_28、fw_29）"', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
     cur='US$',
     unit_rev='US$M',
     unit_ni='US$M',
@@ -1101,7 +1111,7 @@ answers = [
        "；順利情境為 ", T2(f"DCF!B{E28}"), "。平平情境 FY2029 為 ", T2(f"DCF!C{E29}"), "，大致持平。"),
     _F("中國與出口管制會讓盈餘少多少？答：中國營收下修的影響大於關係企業規則。以順利情境為基準（Sens 頁），中國營收 −20% 使 FY2028 每股盈餘 ", _SG(f"Sens!H{s_cn20}"),
        "、−40% 使 ", _SG(f"Sens!H{s_cn40}"), "；關係企業規則恢復（每年少 ", T0(I_("aff_hit")), " 百萬美元，公司 2025-09 的估計）使 FY2027 每股盈餘 ", _SG(f"Sens!E{s_aff}"),
-       "。中國下修比例是敏感度假設，基準為 0；不如預期情境假設規則恢復（In 頁 aff_C 為 Assumed）。"),
+       "。中國下修比例樂觀與基準為 0；保守情境假設出口管制法案讓中國營收自 CY2027 起 −40%（In 頁 cn_cut_C 為 Assumed），關係企業規則恢復的影響較小、包含在內。"),
     _F("每股值多少？答：加權目標價約 ", T2(f"Val!B{vw}"), " 美元，比現價 ", T2(f"Val!B{vpx}"), " ", _UP(f"Val!B{vup}"), "，投資建議", _E(f"Val!B{vrec}"),
        "。加權目標價＝DCF ", T2(f"Val!B{vd}"), " 與 Comparable 各占 ", _TX(W_, "0%"), "／", _TX(f"1-{W_}", "0%"), "；進加權的 Comparable 是相對倍數調整後的 ", T2(f"Val!B{vca}"),
        "（同業前瞻本益比中位數 ", _TX(f"Val!B{vm}", "0.0"), " 倍 × 相對倍數調整係數 ", T2(f"Val!B{vk}"), " × 12 個月後前瞻每股盈餘 ", T2(f"Val!B{vfe}"), "，上檔空間 ", _SG(f"Val!B{vca}/Val!B{vpx}-1"),
@@ -1345,7 +1355,7 @@ print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-06", note='更�
 print(_vn.apply(wb, prev='v0.4.8', ver='v0.4.9', built="2026-12-19", note='滾入 FY2026 第四季實績（2026 年 11 月 12 日公布；營收 10,409、non-GAAP EPS 4.16）與 FY2026 10-K——FY2026 錨點改為四季實績（營收 34,446、EPS 12.89）；資產負債表日改 10 月 25 日（現金與投資 14,095、債務本金 6,600、租賃 775），stub 期只剩 FY2027 前 2 個月；評價用股數改 10-K 封面 787.13＋RSU 7＝794.13 百萬股；FY2027 第一季指引（營收 11,100、半導體系統 8,700）進 Q 頁與 Recon；財報後共識 FY2027 EPS 19.40、共識目標價 555.57；稅率、折舊、資本支出近三年窗口移到 FY2024–FY2026', short='滾入 FY2026 第四季實績與 10-K、FY2027 第一季指引'))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 # v0.5（2026-12-25）：算力線個股檢查——設備市場 v0.2、AGS 2027 年用公司說法、前瞻 EPS 期間、同業倍數共用表、十年淨利率口徑、中國下修接到目標價
-print(_vn.apply(wb, prev='v0.4.9', ver='v0.5', built="2026-12-25", note='算力線個股檢查——(1) 設備市場改讀 v0.2（SEMI 12 月與公司說法，2027 年三情境不同）、Siliconomics v0.25；(2) AGS 服務 FY2027 情境 B 11% → 15%（公司說法）；(3) 收斂期十年平均淨利率由 GAAP 換成 non-GAAP 22.5% → 24.2%；(4) 前瞻 EPS 改為目標時點後 12 個月（10／12 × FY2028＋2／12 × FY2029，原全用 FY2028）；(5) 同業倍數統一為收盤 ÷ 共識未來 12 個月 EPS；(6) 中國下修比例 cn_cut 接到目標價（基準 0，數值不變）。份額係數維持 1.00，不和設備市場上調重複加', short='設備市場 v0.2、AGS 2027 年、同業倍數共用表、前瞻 EPS 期間（算力線個股檢查）'))
+print(_vn.apply(wb, prev='v0.4.9', ver='v0.5', built="2026-12-25", note='算力線個股檢查——(1) 設備市場改讀 v0.2（SEMI 12 月與公司說法，2027 年三情境不同）、Siliconomics v0.25；(2) AGS 服務 FY2027 情境 B 11% → 15%（公司說法）；(3) 收斂期十年平均淨利率由 GAAP 換成 non-GAAP 22.5% → 24.2%；(4) 前瞻 EPS 改為目標時點後 12 個月，目標時點與月份權重由股價日自動算（目前 10／12 × FY2028＋2／12 × FY2029，原全用 FY2028）；(5) 同業倍數統一為收盤 ÷ 共識未來 12 個月 EPS；(6) 出口管制法案只放保守情境（中國營收 CY2027 起 −40%，假設；和關係企業規則取較大者）。份額係數維持 1.00，不和設備市場上調重複加', short='設備市場 v0.2、AGS 2027 年、同業倍數共用表、前瞻 EPS 期間（算力線個股檢查）'))
 # ---------------- v0.5（2026-12-25）：同業倍數改共用表——同業 2026-11-20 收盤 ÷ 共識未來 12 個月 EPS（hook 再換到最新收盤；各模型同一家同業倍數相同） ----------------
 PEER_NTM = {"LRCX": (183.270004, 10.9202, "美元", "FY2027（2027 年 6 月底止）9.65 與 FY2028 12.24（Yahoo 2026-11-17，財報後）依月份加權"),
             "KLAC": (126.870003, 6.4013, "美元", "FY2027（2027 年 6 月底止）5.76 與 FY2028 7.09（stockanalysis 2026-11-09，23 位分析師，財報後）依月份加權"),
@@ -1356,6 +1366,8 @@ for _r in range(_h + 2, _h + 2 + len(PEER_NTM)):
     _t = wb["Val"].cell(_r, 2).value; _cl, _ne, _cur, _s = PEER_NTM[_t]
     wb["Val"].cell(_r, 3).value = _cl / _ne
     wb["Val"].cell(_r, 5).value = f"11 月 20 日收盤 {_cl:,.2f} ÷ 共識未來 12 個月 EPS {_ne:,.4g} {_cur}：{_s}"
+sys.path.insert(0, os.path.join(ROOT, "klac")); import peer_alt  # noqa: E402
+print(peer_alt.add(wb, "20.171", "共識未來 12 個月 20.17 美元（同業共用表的 AMAT）"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amat")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("PB", {s: (PB[s]["ss"], PB[s]["rev"], PB[s]["eps"], PB[s]["idx"]) for s in SC}, "SUMR", SUMR[("A", "rev")], SUMR[("C", "eps")], "VAL", VAL, "FR", FR, "SENS_LAST", SENS_LAST, "RECON_LAST", RECON_LAST)
