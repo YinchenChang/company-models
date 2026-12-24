@@ -1,5 +1,5 @@
 #!/bin/bash
-# Celestica 個股模型 v0.1：敏感度 → 建置 → LibreOffice 重算 → 核對 → HTML。需要 python3＋openpyxl、LibreOffice。
+# Celestica 個股模型 v0.2：敏感度 → 建置 → LibreOffice 重算 → 核對 → HTML。需要 python3＋openpyxl、LibreOffice。
 #   bash celestica/make_v01.sh            # 沿用已提交的敏感度快照（快照與模型不一致時建置會停）
 #   SENS=1 bash celestica/make_v01.sh     # 改了輸入或算式後重跑敏感度（整本重算，純程式，約數秒）
 #   改了輸入或算式後，先重跑兩讀數快照 celestica/coord_alt.json（tools/coord/alt_run.py celestica；workflow targets 尚未列 celestica 時見 README「建置」）
@@ -7,9 +7,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" celestica/dist
-LOP="${LO_PROFILE:-$WD/lo}"; VDATE="${VDATE:-20261221}"
+LOP="${LO_PROFILE:-$WD/lo}"; VDATE="${VDATE:-20261225}"
 S=celestica/data/sens_v01.json
-OUT=celestica/dist/${VDATE}_Celestica個股模型_v0.1.xlsx
+OUT=celestica/dist/${VDATE}_Celestica個股模型_v0.2.xlsx
 if [ "${SENS:-0}" = "1" ]; then python3 celestica/sens_celestica.py "$S"; fi
 python3 celestica/build_celestica.py "$WD/raw.xlsx" "$WD/expected.json" "$WD/rowmap.json" --sens "$S"
 LC_ALL=C.UTF-8 soffice -env:UserInstallation=file://$LOP --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" >/dev/null 2>&1
