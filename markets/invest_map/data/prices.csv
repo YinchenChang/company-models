@@ -76,7 +76,7 @@ GFS,40.119999,USD,2026-12-18,Yahoo Finance 日線收盤（GFS；每週換價，G
 8035,8606.0,JPY,2026-12-18,Yahoo Finance 日線收盤（8035.T；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 VRT,191.809998,USD,2026-12-18,Yahoo Finance 日線收盤（VRT；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 ABBN,68.519997,CHF,2026-12-17,Yahoo Finance 日線收盤（ABBN.SW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
-Anthropic,155.070007,USD,2026-12-18,Yahoo Finance 日線收盤（ANT；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
+Anthropic,152.910003,USD,2026-12-23,Yahoo Finance 日線收盤（ANT；隨模型 v0.3.0 更新，markets/prices/closes_20261223_anthropic.csv）,1
 3702,85.199997,TWD,2026-12-18,Yahoo Finance 日線收盤（3702.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 8996,1360.0,TWD,2026-12-18,Yahoo Finance 日線收盤（8996.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 002463,81.650002,CNY,2026-12-18,Yahoo Finance 日線收盤（002463.SZ；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1

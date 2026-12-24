@@ -184,7 +184,7 @@ def build(ctx):
     C.section("六、供給 GW 合計與加速器組合（D7：由逐合約供給 GW 加權，時變）")
     ckeys = [c[0] for c in CONTRACTS]
     C.add("sup_con", "合約供給 GW（既有雲端＋新合約；不含自建）", "GW",
-          lambda i, c: "=«sup_legacy»+" + "+".join(f"«sup_{k}»" for k in ckeys) + "+«sup_s1u»+«sup_gadd»", "供應商持有成本的 GW（v0.1.7 起含 S-1 承諾未歸屬餘額與 Google 額外 TPU 情境，第十六節）", name="CMP_SupplyContractGW")
+          lambda i, c: "=«sup_legacy»+" + "+".join(f"«sup_{k}»" for k in ckeys) + "+«sup_s1u»+«sup_gadd»+«V:topgw»", "供應商持有成本的 GW（v0.1.7 起含 S-1 承諾未歸屬餘額與 Google 額外 TPU 情境，第十六節）", name="CMP_SupplyContractGW")
     C.add("sup", "供給 GW 合計（合約＋自建）", "GW", lambda i, c: "=«sup_con»+«sup_own»", "命題分母的實體 GW（不自動假設新增合約）", name="CMP_SupplyGW")
     for f, fz, *_r in FAMS:
         terms = [f"«sup_{k}»" for k in ckeys if CT[k][2] == f]
@@ -194,6 +194,7 @@ def build(ctx):
             terms.append("«sup_own»")
             terms.append("«sup_gadd»")          # v0.1.7 W1(c)：Google 額外 TPU（情境；基準 0）
         if f == "vr200":
+            terms.append("«V:topgw»")           # v0.3.0：未簽約補足算力（RevEst 第四節；基準只有 2030）
             terms.append("«sup_s1u»")           # v0.1.7 W1(b)：S-1 承諾未歸屬餘額（通用合約價 → VR200 族）
         assert terms, f
         C.add(f"gw_{f}", f"GW：{fz.split('（')[0]}", "GW", lambda i, c, terms=terms: "=" + "+".join(terms),
@@ -389,9 +390,9 @@ def build(ctx):
           lambda i, c: "=" + "+".join((f"(1-{u2})*«pay_{k}»" if k in U2 else f"«pay_{k}»") for k in ckeys if CT[k][3] == "gw"),
           "AMD；Lambda 僅在 U2 開關 0（v0.1 口徑，GW 型）時計入")
     K.add("own", "自建資本支出（Fluidstack）", "$B", lambda i, c: "=«C:own_capex»", "Compute 第五節", name="COST_OwnedCapex")
-    K.add("cc", "算力成本（現金口徑）＝合約實付＋自建資本支出", "$B", lambda i, c: "=«pay»+«own»", "命題輸出基準（D10）", name="COST_Compute")
+    K.add("cc", "算力成本（現金口徑）＝合約實付＋自建資本支出＋未簽約補足", "$B", lambda i, c: "=«pay»+«own»+«V:topup»", "命題輸出基準（D10）", name="COST_Compute")
     K.add("gap25", "差距：2025 算力成本 − 說明書實際（應為 0）", "$B", only25("=«cc»-«act25»"), "2025 校準（既有雲端列為餘額）", name="COST_Gap2025", name_cols="D")
-    K.add("pay_gw", "每 GW 合約實付＝合約實付 ÷ 合約供給 GW", "$B/GW/年", lambda i, c: "=«pay»/«C:sup_con»", "")
+    K.add("pay_gw", "每 GW 合約實付＝合約實付 ÷ 合約供給 GW", "$B/GW/年", lambda i, c: "=(«pay»+«V:topup»)/«C:sup_con»", "")
     for key, zh, *_r in CONTRACTS:
         K.add(f"ppg_{key}", f"隱含每 GW 年付款：{zh.split('（')[0]}", "$B/GW/年", lambda i, c, key=key: f"=IF(«C:sup_{key}»>«C:year»-«C:year»,«pay_{key}»/«C:sup_{key}»,«C:year»-«C:year»)",
               "金額型、GW 型＝該族合約價；雙揭露型為揭露值的隱含價格")
@@ -407,14 +408,14 @@ def build(ctx):
         K.add(f"sh_{tag}", f"供應商持有成本（{zh}）", "$B",
               lambda i, c, tag=tag: "=" + "+".join(f"«C:gw_{f}»*«hold_{f}_{tag}@$»" for f, *_ in FAMS) + f"-«C:sup_own»*«hold_tpu7_{tag}@$»",
               "Σ 各族 GW × 每 GW 持有成本 − 自建（自有，不付供應商）", name="COST_SupplierHold" if tag == "base" else None)
-    K.add("gm", "雲端毛利＝合約實付 − 供應商持有成本", "$B", lambda i, c: "=«pay»-«sh_base»", "", name="COST_CloudGM")
-    K.add("gmp", "雲端毛利率", "比例", lambda i, c: "=«gm»/«pay»", "", name="COST_CloudGMPct")
+    K.add("gm", "雲端毛利＝合約實付 − 供應商持有成本", "$B", lambda i, c: "=«pay»+«V:topup»-«sh_base»", "", name="COST_CloudGM")
+    K.add("gmp", "雲端毛利率", "比例", lambda i, c: "=«gm»/(«pay»+«V:topup»)", "", name="COST_CloudGMPct")
     for tag, zh in (("lo", "低成本"), ("hi", "高成本")):
-        K.add(f"gmp_{tag}", f"雲端毛利率（持有成本{zh}）", "比例", lambda i, c, tag=tag: f"=(«pay»-«sh_{tag}»)/«pay»", "TK 成本角落情境")
+        K.add(f"gmp_{tag}", f"雲端毛利率（持有成本{zh}）", "比例", lambda i, c, tag=tag: f"=(«pay»+«V:topup»-«sh_{tag}»)/(«pay»+«V:topup»)", "TK 成本角落情境")
 
     K.section("四、經濟口徑（自建資本支出改以 TK 持有成本 × 自建 GW 年化）")
     K.add("own_hold", "自建持有成本（經濟）", "$B", lambda i, c: "=«C:sup_own»*«hold_tpu7_base@$»", "", name="COST_OwnedHold")
-    K.add("ce", "算力成本（經濟口徑）＝合約實付＋自建持有成本", "$B", lambda i, c: "=«pay»+«own_hold»", "", name="COST_ComputeEcon")
+    K.add("ce", "算力成本（經濟口徑）＝合約實付＋自建持有成本", "$B", lambda i, c: "=«pay»+«own_hold»+«V:topup»", "含未簽約補足（v0.3.0）", name="COST_ComputeEcon")
     K.add("cash_econ", "現金口徑 − 經濟口徑", "$B", lambda i, c: "=«cc»-«ce»", "資本支出與持有成本的時間差")
 
     K.section("五、非算力成本（D13）與股權報酬：2025＝說明書；2026 起＝人數 × 每人年成本")
@@ -428,9 +429,9 @@ def build(ctx):
     K.add("sbc_pp", "每人股權報酬", "$M/人/年",
           lambda i, c: f"={I('sbc_pp_2025')}" if i == 0 else (f"={sws}*(«s1s_fy@E»-«s1s_chx@E»)*{m2b}/«hc»+(1-{sws})*«sbc_pp@p»*(1+{I('sbc_pp_g')})" if i == 1 else f"=«sbc_pp@p»*(1+{I('sbc_pp_g')})"),
           "Inputs（Assumed）；v0.1.7：2026 欄＝正式 S-1 股權報酬代理（調整後 − GAAP 營業損益，年化照營收同法；Cost 第二十五節）÷ 人數（s1f_sbc_proxy_switch＝0＝2025 × 年變動率）")
-    K.add("sbc", "股權報酬（單列）", "$B", lambda i, c: f"=MAX(«hc»*«sbc_pp»/{m2b}+«s1s_chc»+«p_sbcipo»,«p_sbcfl»)", "人數 × 每人股權報酬；v0.1.8：2026 另加 S-1/A 下半年非現金捐贈（一次性，不進每人基準；Cost 第二十五節）；v0.2.0：2026 另加 pro forma RSU 修改 14.2（E1，一次性）、2027–2028 以未認列股權報酬攤銷為下限（E2；Cost 第二十七節）", name="COST_SBC")
-    K.add("ncx", "非算力營運費用（不含股權報酬）", "$B", lambda i, c: "=«nc25x»-«sbc»" if i == 0 else f"=«hc»*«pp»/{m2b}",
-          "2025＝說明書（扣抽成）− 股權報酬；2026 起＝人數 × 每人年成本", name="COST_NonCompExSBC")
+    K.add("sbc", "股權報酬（單列）", "$B", lambda i, c: f"=MAX(«hc»*«sbc_pp»/{m2b}+«s1s_chc»+«p_sbcipo»,«p_sbcfl»" + (",«V:sbfl»*«R:gross»)" if i >= 4 else ")"), "人數 × 每人股權報酬；v0.1.8：2026 另加 S-1/A 下半年非現金捐贈（一次性，不進每人基準；Cost 第二十五節）；v0.2.0：2026 另加 pro forma RSU 修改 14.2（E1，一次性）、2027–2028 以未認列股權報酬攤銷為下限（E2；Cost 第二十七節）", name="COST_SBC")
+    K.add("ncx", "非算力營運費用（不含股權報酬）", "$B", lambda i, c: "=«nc25x»-«sbc»" if i == 0 else (f"=«hc»*«pp»/{m2b}" if i == 1 else f"=MAX(«hc»*«pp»/{m2b},«V:ncfl»*«R:gross»)"),
+          "2025＝說明書（扣抽成）− 股權報酬；2026 起＝人數 × 每人年成本；v0.3.0：2027 起不低於營收的固定比例（RevEst 第四節）", name="COST_NonCompExSBC")
     swd = I("s1f_d22_switch")
     K.add("pp", "每人年成本（不含股權報酬）", "$M/人/年",
           lambda i, c: f"=«ncx@D»*{m2b}/«hc@D»" if i == 0 else (f"={swd}*«s1n_ncx@E»*{m2b}/«hc»+(1-{swd})*«pp@p»*(1+{I('pp_cost_g')})" if i == 1 else f"=«pp@p»*(1+{I('pp_cost_g')})"),
@@ -497,7 +498,7 @@ def build(ctx):
           + f"+{u2}*(1-{u2m})*(" + "+".join(f"ABS(«C:sup_{k}»*«C:price_{CT[k][2]}»-«pay_{k}»)" for k in U2) + ")"
           + "+ABS(«C:sup_s1u»*«C:price_vr200»-«pay_s1u»)+ABS(«C:sup_gadd»*«C:price_tpu7»-«pay_gadd»)",
           "D10：GW＝金額 ÷ 合約價（Nscale、Lambda 僅在 v0.1.1 口徑計入；新法 GW＝揭露容量，由 ck_u2 檢查）；v0.1.7 起含 S-1 未歸屬餘額與 Google 額外 TPU")
-    K.add("ck_cc", "算力成本（現金）−（合約實付＋自建資本支出）", "$B", lambda i, c: "=«cc»-«pay»-«own»", "")
+    K.add("ck_cc", "算力成本（現金）−（合約實付＋自建資本支出＋未簽約補足）", "$B", lambda i, c: "=«cc»-«pay»-«own»-«V:topup»", "")
     K.add("ck_nc", "全成本 −（算力＋非算力（不含股權報酬）＋股權報酬）", "$B", lambda i, c: "=«full»-«cc»-«ncx»-«sbc»", "")
 
     K.section("十一、合約總額對帳（約十年；chat 端預設：逐合約加總對招股書約 $518B，差距 >25% → WARN）")
