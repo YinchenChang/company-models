@@ -5,9 +5,7 @@
 """
 import json, os, sys, tempfile, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sens_v04 import run, HERE   # noqa: E402
-
-PX = 117.82     # In 頁 px（v0.7.0：2026-12-23 收盤）（與 build_oracle.py 同值；改現價時同步）
+from sens_v04 import run, HERE, PX   # noqa: E402（PX＝data/inputs/in.csv 的 px，每週換價後自動跟著變）
 
 
 def solve(target, tmp, tag, x0=12.0, x1=14.0, tol=0.02):
