@@ -480,7 +480,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
              f"{eqf} Mkt 頁情境 B「晶圓前段設備」（Derived；CY2025＝SEMI 實績校準）；建置時直接讀成品原值")
     for i, y in enumerate(range(2025, 2030)):
         line("SEMI 晶圓前段設備（WFE；Units 頁對帳列）vs Siliconomics", "US$B", f"CY{y}", f"=Units!{cc(y)}{UR_SEMI[0]}", N["SIF_SEMI_WFE"][i], "#,##0.000",
-             f"Siliconomics {SIL.VERSION} SIF_SEMI_WFE（CY2025 SEMI 實績 Verified；CY2026 起 SEMI 2026-07 年中預測，Interested-party）；只用於對帳")
+             f"Siliconomics {SIL.VERSION} SIF_SEMI_WFE（CY2025 SEMI 實績 Verified；CY2026 起仍是 SEMI 2026-07 年中預測，Interested-party）；設備市場模型已改 SEMI 12 月版，差距是兩個版本不同；只用於對帳")
     for y in (2027, 2028, 2029):
         line("Wattonomics 錨定係數", "x", f"CY{y}", f"=wta_{y % 100}", SIL.WTA[y], "0.000", f"Siliconomics {SIL.VERSION} SIF_WTAnchor_Base（Derived）；SIL.wta_rows 直接讀入 In 頁（基準不乘）")
     ROW["first"], ROW["last"] = first, r - 1
@@ -518,7 +518,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
     CW.cell(r, 1, "4. C0（實績）：公司實績 vs 層級隱含值（v0.4.5；規則 v1.4.2 C0 第 2 點、工作單 20261114_第二批13家；差距超過 ±15% 且兩個讀數同號才標「對帳中」；不改上游值、不開改值 PR）").font = BOLD
     ROW["title"] = r; r += 1
     CW.cell(r, 1, "方法：個股側＝公司已公布實績：2026 年 1–9 月（FQ3-26、FQ4-26、FQ1-27）半導體製程控制系統營收（＝產品營收 − SPTS − PCB 與元件檢測兩事業營收，各項為 8-K 新聞稿 Verified，相減為 Derived；Q 頁第 11 列），不用指引或預測。"
-                  "層級側＝設備市場（加權前段 WFE、先進封裝設備，設備市場模型情境 B；2025–2027 三情境相同）× 科磊強度。主讀數＝已公布期間累計 vs 層級 CY2026 × 9 ÷ 12（線性時差近似，Derived）；"
+                  "層級側＝設備市場（加權前段 WFE、先進封裝設備，設備市場模型情境 B；2025–2026 三情境相同）× 科磊強度。主讀數＝已公布期間累計 vs 層級 CY2026 × 9 ÷ 12（線性時差近似，Derived）；"
                   "第二讀數＝最近一季（FQ1-27，2026-07～09）× 4 vs 層級 CY2026（季中點約 8 月中旬，晚於日曆年中點，營收逐季上升時偏高；不得寫成「夾住真值」）。兩讀數差距都超過 ±15% 且同號為「對帳中」，只有一個超過為「時差邊界（參考）」；"
                   "層級沒有本公司份額、或隱含值任一部分與個股同源時只標參考、不判定（tools/coord/README）。")
     ROW["method"] = r; r += 1

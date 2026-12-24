@@ -485,7 +485,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
         line("晶圓前段設備合計（情境 B；In 頁五分項相加）vs 設備市場模型成品", "US$B", f"CY{y}", "=" + WSUM(y % 100), WFB[i], "#,##0.000",
              f"{eqf} Mkt 頁情境 B「晶圓前段設備」（Derived；CY2025＝SEMI 實績校準）；建置時直接讀成品原值")
     for k, sk in (("wfe", "SIF_SEMI_WFE"), ("fl", "SIF_SEMI_FoundryLogic"), ("dr", "SIF_SEMI_DRAM"), ("nd", "SIF_SEMI_NAND")):
-        line(f"SEMI 分項 CY2026（{k}）vs Siliconomics", "US$B", "CY2026", f"=semi_{k}26", N[sk][1], "#,##0.000", f"Siliconomics {SIL.VERSION} {sk}（SEMI 2026-07 年中預測，Interested-party）；只用於 Recon")
+        line(f"SEMI 分項 CY2026（{k}）vs Siliconomics", "US$B", "CY2026", f"=semi_{k}26", N[sk][1], "#,##0.000", f"Siliconomics {SIL.VERSION} {sk}（仍是 SEMI 2026-07 年中預測，Interested-party）；In 頁讀設備市場模型的 SEMI 12 月版，差距是兩個版本不同；只用於 Recon")
     for y in (2027, 2028, 2029):
         line("Wattonomics 錨定係數", "x", f"CY{y}", f"=wta_{y % 100}", SIL.WTA[y], "0.000", f"Siliconomics {SIL.VERSION} SIF_WTAnchor_Base（Derived）；SIL.wta_rows 直接讀入 In 頁（基準不乘）")
     ROW["first"], ROW["last"] = first, r - 1
@@ -524,7 +524,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
     CW.cell(r, 1, "4. C0（實績）：公司實績 vs 層級隱含值（v0.4.5；規則 v1.4.2 C0 第 2 點、工作單 20261114_第二批13家；差距超過 ±15% 且兩個讀數同號才標「對帳中」；不改上游值、不開改值 PR）").font = BOLD
     ROW["title"] = r; r += 1
     CW.cell(r, 1, "方法：個股側＝公司已公布實績：FY2026 Q2–Q4（2026-01-26～2026-10-25，約九個月落在 CY2026）半導體系統營收（官方分部，重編後口徑；Q2、Q3 取 Q 頁，Q4 取 2026-11-12 公布的 Q4 FY2026 新聞稿），不用指引或預測。"
-                  "層級側＝晶圓前段設備市場 CY2026（設備市場模型情境 B，五分項合計；2025–2027 三情境相同）× 應用材料份額。主讀數＝已公布期間累計 vs 層級 CY2026 × 9 ÷ 12（線性時差近似，Derived）；"
+                  "層級側＝晶圓前段設備市場 CY2026（設備市場模型情境 B，五分項合計；2025–2026 三情境相同）× 應用材料份額。主讀數＝已公布期間累計 vs 層級 CY2026 × 9 ÷ 12（線性時差近似，Derived）；"
                   "第二讀數＝最近一季（Q4 FY2026，2026-07-27～10-25）× 4 vs 層級 CY2026（季中點約 9 月初，晚於日曆年中點，營收逐季上升時偏高；不得寫成「夾住真值」）。兩讀數差距都超過 ±15% 且同號為「對帳中」，只有一個超過為「時差邊界（參考）」；"
                   "層級沒有本公司份額、或隱含值任一部分與個股同源時只標參考、不判定（tools/coord/README）。")
     ROW["method"] = r; r += 1
@@ -552,7 +552,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
     put("q4", "半導體系統營收：FY2026 Q4（最近一季）", "US$M", "2026-07-27～2026-10-25", "=Q!J4", "Verified", "Q 頁 J4（連格；v0.4.9 起為實績）；Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）分部表 Semiconductor Systems 7,996（網址見 Sources 頁）", "#,##0")
     put("ytd", "半導體系統營收：FY2026 Q2–Q4 累計（CY2026 已公布期間）", "US$M", "2026-01-26～2026-10-25", f"=D{r - 3}+D{r - 2}+D{r - 1}", "Verified（三季相加）", "Q2＋Q3＋Q4", "#,##0")
     put("mo", "已公布月數", "月", "2026-01-26～2026-10-25", 9, "Derived", "主讀數時差換算：層級 × 月數 ÷ 12（三季約九個月）", "0")
-    put("wfc", "層級值：晶圓前段設備市場 CY2026（情境 B，五分項合計）", "US$B", "CY2026", "=" + WSUM(26), "Derived（層級值）", f"In 頁 laB_26＋loB_26＋ofB_26＋drB_26＋ndB_26（{eqf} Mkt 頁情境 B；2025–2027 三情境相同）；SEMI 2026 預測 143.9 只作對照", "#,##0.000")
+    put("wfc", "層級值：晶圓前段設備市場 CY2026（情境 B，五分項合計）", "US$B", "CY2026", "=" + WSUM(26), "Derived（層級值）", f"In 頁 laB_26＋loB_26＋ofB_26＋drB_26＋ndB_26（{eqf} Mkt 頁情境 B；2025–2026 三情境相同）；SEMI 2026 年 12 月預測見 In 頁 semi_wfe26，只作對照", "#,##0.000")
     put("wff", "層級值：晶圓前段設備市場 FY2026（會計年度換算）", "US$B", "FY2026", f"=fyw*({WSUM(25)})+(1-fyw)*D{r - 1}", "Derived", "＝fyw × CY2025 ＋（1 − fyw）× CY2026（Units 頁同式）", "#,##0.000")
     put("sh", "半導體系統 ÷ FY 晶圓前段市場 FY2026（模型推得；同源）", "%", "FY2026", f"=PL!D{RB['shr']}", "Derived（本模型；同源）", "PL 頁情境 B「半導體系統 ÷ FY 晶圓前段市場（隱含份額）」FY2026 欄＝錨點 ÷ FY2026 市場", "0.00%")
     put("lay", "層級隱含 半導體系統營收（模型份額）", "US$M", "CY2026", f"=D{inp['wfc']}*D{inp['sh']}*1000", "Derived", "CY2026 市場（US$B）× 份額 × 1,000；連到上列各格", "#,##0")
@@ -647,7 +647,7 @@ def readme13(wb, HR, PLA, RVA, SNS, CR, CO):
     put("o2", T("最大變數是設備市場（加權目標價相對基準）：CY2027 起晶圓廠設備 ±15% "), pc(f"Sens!B{s_wf}"), T("／"), pc(f"Sens!C{s_wf}"),
         T("；份額係數 ±5% "), pc(f"Sens!B{s_sf}"), T("／"), pc(f"Sens!C{s_sf}"), T("；營業成本變動比例 75%／95% "), pc(f"Sens!B{s_cv}"), T("／"), pc(f"Sens!C{s_cv}"),
         T("；情境權重全給保守 "), pc(f"Sens!B{s_wts}"), T("。這些是測試案例，不是門檻。"))
-    put("o3", T("DCF 偏低的原因：WACC "), TX("wacc", "0.0%"), T("（股權成本 "), TX("ke", "0.0%"), T("）、基準情境 FY2028 起營收近乎持平、延伸期淨利率下滑。要支持現價，折現率須降到 "), TX(rv("w1"), "0.0%"),
+    put("o3", T("DCF 偏低的原因：WACC "), TX("wacc", "0.0%"), T("（股權成本 "), TX("ke", "0.0%"), T("）、基準情境 FY2028 起營收成長放緩、延伸期淨利率下滑。要支持現價，折現率須降到 "), TX(rv("w1"), "0.0%"),
         T("，或 FY2028 起現金流放大 "), TX(rv("s1"), "0.00"), T(" 倍（現價隱含 FY2028 營收約 "), TX(rv("rv1"), "#,##0"), T(" 百萬美元，模型 "), TX(rv("rv0"), "#,##0"), T("）。"))
     put("o4", T("對帳中：CY2027–CY2029 的 AI 晶圓前段設備（先進邏輯、DRAM 含 HBM），Wattonomics 換算值只有 Siliconomics 基準的 "), TX(f"Coord!C{CR['ratio']}", "0.00"), T("～"), TX(f"Coord!D{CR['ratio']}", "0.00"),
         T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 美元（"), f"Coord!C{CR['rec']}", T("），現行基準讀數 "), TX(f"Coord!B{CR['tp']}", "#,##0"), T("（"), f"Coord!B{CR['rec']}", T("）"),
