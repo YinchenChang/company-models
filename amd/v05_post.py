@@ -4,12 +4,14 @@ import re
 from openpyxl.styles import Alignment
 
 VER, OLD, BUILT = "0.5", "0.4.11", "2026-12-25"
-SHORT = "2027 年營收、售價係數與營業費用採公司 11 月 3 日法說；同業倍數換成財報後預估"
+SHORT = "2027 年營收、售價係數與營業費用採公司 11 月 3 日法說；毛利率取公司參考點與 HBM 推得值的中間；同業倍數換成財報後預估"
 NOTE = ("情境 B 的 2027 年改採公司 11 月 3 日法說。(1) 資料中心 CPU 年增 65% 改 100%（公司：伺服器營收翻倍）。"
         "(2) 每顆售價係數 1.0 改 1.12：由公司「資料中心占營收逾 80%」推得，不是查到的售價。"
         "(3) 營業費用增幅占營收增幅 0.656 改 0.50（財務長：不到營收增幅的一半）。"
-        "(4) 同業博通與 Marvell 的前瞻本益比換成財報後的未來 12 個月 EPS，中位數（博通）23.0 倍降到 18.7 倍。"
-        "(5) 共識更新到 2026-12-24：FY2027 EPS 15.76 改 17.65。毛利率維持由模型推得（約 49%），公司參考點 55% 列為最重要的敏感度，因為它會讓評等改變")
+        "(4) 毛利率：模型由 HBM 漲價推得 2027 年約 49%，公司參考點約 55%；採兩者中間約 52%（假設），2028、2029 年用同一做法。"
+        "(5) 同業前瞻本益比五家都換成財報後的未來 12 個月 EPS，中位數（博通）23.0 倍降到 18.7 倍。"
+        "(6) 同業比較的 12 個月從目標時點起算，按現價日自動分到各年度；前版固定從 2027 年 11 月起算。"
+        "(7) 共識更新到財報後：FY2027 EPS 15.76 改 17.65、FY2026 EPS 7.59 改 8.08、目標價 637.61 改 646.19")
 
 
 def lit(t):
@@ -67,20 +69,23 @@ def apply(wb):
     pg, a1_, u, wta = re.findall(r"Sens!([HIJ]\d+)", v)[:4]
     ch, cl = lab(SE, "資料中心 CPU 成長 高"), lab(SE, "資料中心 CPU 成長 低")
     b = v.index("改用 Wattonomics")
-    RD.cell(r, 1).value = (f'="重點 3：一次動一個輸入（Sens 頁，情境 B）時，FY2028 EPS 變動最大的是資料中心 CPU 成長：只做到低值（FY2027 +40%）時 "&TEXT(Sens!J{cl},{pct})&"；其次是世代售價係數提高到隨 HBM 容量加價 "&TEXT(Sens!{pg},{pct})&"、HBM 漲價全由 AMD 吸收 "&TEXT(Sens!{a1_},{pct})&"、顆數 ×1.2 "&TEXT(Sens!{u},{pct})&"。' + v[b:])
+    RD.cell(r, 1).value = (f'="重點 3：一次動一個輸入（Sens 頁，情境 B）時，FY2028 EPS 變動最大的是資料中心 CPU 成長：只做到低值（FY2027 +40%）時 "&TEXT(Sens!J{cl},{pct})&"；其次是世代售價係數提高到隨 HBM 容量加價 "&TEXT(Sens!{pg},{pct})&"、顆數 ×1.2 "&TEXT(Sens!{u},{pct})&"、HBM 漲價全由 AMD 吸收 "&TEXT(Sens!{a1_},{pct})&"。' + v[b:])
     # 命題回覆
     r = lab(RD, '="資料中心營收能否「2027 年逾一倍」')
     RD.cell(r, 1).value = (f'="資料中心營收能否「2027 年逾一倍」？答：情境 B 可以，因為 v0.5 起直接採公司說法的下緣，這不是獨立驗證。FY2027 資料中心營收 "&TEXT(Recon!E{dc},"0.0")&"（十億美元），比 FY2026 的兩倍（"&TEXT(Recon!B{dc},"0.0")&"）高 "&TEXT(Recon!F{dc},"0.0%")&"，占總營收 "&TEXT(Recon!E{dcs},"0%")&"；'
                            f'其中 GPU "&TEXT(Recon!E{gpu},"0.0")&"，認列顆數約 "&TEXT(Recon!E{gw},"0.0")&" GW。公司不拆分 GPU 與 CPU，這個拆分是推得的。情境 C 不採公司說法，資料中心 "&TEXT(Recon!G{dc},"0.0")&"。"')
     r = lab(RD, '="毛利率守得住多少'); v = RD.cell(r, 1).value
     v = v.replace(f"Recon!C{gma}", f"Recon!E{gma}").replace(f"Recon!D{gma}", f"Recon!F{gma}")
+    for x, y in (("原因是毛利率較低的 GPU（假設", "主要原因是 HBM 漲價；毛利率較低的 GPU（假設"), ("）占比上升與 HBM 漲價。", "）占比上升只占小部分。")):
+        assert v.count(x) == 1, x; v = v.replace(x, y)
     a = '敏感度以情境 B 為基準'; assert a in v
-    RD.cell(r, 1).value = v.replace(a, f'公司沒有給 2027 年數字，財務長只說第四季（指引約 "&TEXT(Recon!B{gmr},"0%")&"）是好的參考點；照 55% 算，評等會改變，見 Sens 業務主因表。' + a, 1)
+    RD.cell(r, 1).value = v.replace(a, f'公司沒有給 2027 年數字，財務長只說第四季（指引約 "&TEXT(Recon!B{gmr},"0%")&"）是好的參考點；基準取這個參考點與模型推得值的中間，兩端的目標價見 Sens 業務主因表。' + a, 1)
     e27 = rcr("FY2027 EPS vs 共識（Yahoo"); r = lab(RD, '="EPS 撐得住現價嗎'); v = RD.cell(r, 1).value
     v = v.replace(f'FY2027 EPS "&TEXT(Recon!C{e27}', f'FY2027 EPS（情境 B）"&TEXT(Recon!E{e27}').replace(f"Recon!D{e27}", f"Recon!F{e27}").replace("，兩來源差距大）", "）")
     a = v.index("差距來源（Sens 頁")
     gh = lab(SE, "GPU 毛利率 高")
     RD.cell(r, 1).value = v[:a] + (f'差距來源（Sens 頁，情境 B 的 FY2028 EPS）：世代售價係數提高 "&TEXT(Sens!{pg},{pct})&"、2028 年後 CPU 成長較高 "&TEXT(Sens!J{ch},{pct})&"、顆數 ×1.2 "&TEXT(Sens!{u},{pct})&"、GPU 毛利率提高到 55% "&TEXT(Sens!J{gh},{pct})&"；這些是一次動一個輸入的測試，不是撐住現價所需的門檻。"')
+    sub("毛利率：GPU 毛利率", [("HBM 價格（markets/memory 2027 +100%）。", "HBM 價格（markets/memory 2027 +100%），推得值再與公司參考點取中間（gm_w 0.5，假設）。")])
     sub("世代售價係數（pg_*，Analogy）", [("Analogy", "Derived：由公司營收說法推得")])
     sub("資料中心 CPU 成長（g_cpu27 Derived", [("g_cpu27 Derived", "g_cpu27 公司說法")])
     # 資料基準日表：跟著每週換價的股價日
@@ -91,5 +96,5 @@ def apply(wb):
         c = RD.cell(q, 3)
         if isinstance(c.value, str): c.value = c.value.replace('DATEVALUE("2026-11-20")', "h_asof")
     assert n == 2, n
-    sub("說明：rf、同業前瞻 EPS 與相對倍數資料逾期", [("rf、同業前瞻 EPS 與相對倍數資料逾期", "rf 與相對倍數歷史資料逾期"), ("同業 P/E 已以 2026-11-20 收盤換算", "同業 P/E 每週以最新收盤換算；NVIDIA、Intel、Qualcomm 的前瞻 EPS 仍是 10 月底的共識，但中位數是博通，這三家更新到財報後的數字不會改變中位數")], r)
+    sub("說明：rf、同業前瞻 EPS 與相對倍數資料逾期", [("rf、同業前瞻 EPS 與相對倍數資料逾期", "rf 與相對倍數歷史資料逾期"), ("同業 P/E 已以 2026-11-20 收盤換算", "同業 P/E 每週以最新收盤換算；五家的前瞻 EPS 都是財報後的共識")], r)
     return f"v05_post：README!A{vr} 改本版要點，前版移 A{end}"
