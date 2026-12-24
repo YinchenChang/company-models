@@ -54,6 +54,9 @@ def apply(cfg, wb, X, H, root):
     va[i_bar] = bars4
     va.insert(i_bar, t07)
     va.insert(i_bar + 2, {"type": "note", "parts": old_note})
+    q8 = row("Val", "0.8 目標價靠哪個情境")
+    va.insert(i_bar + 3, {"type": "table", "caption": f"@Val!A{q8}", "head": ["項目", "數值", "說明"],
+                          "rows": [[f"@Val!A{q8 + k}", f"@Val!B{q8 + k}|" + ("n0" if k == 1 else "p0" if k == 3 else "sp1"), f"@Val!E{q8 + k}"] for k in range(1, 7)]})
     # ---- 4. 反向 DCF ----
     rv = lambda p, start=1: next(r for r in range(start, RV.max_row + 1) if str(RV.cell(r, 1).value or "").startswith(p))
     ra = rv("A. DCF"); rb_ = rv("(a)"); rbb = rv("(b)"); rc = rv("(c)"); rcmp = rv("B. Comparable"); rsum = rv("C. 摘要"); yh = rv("項目（情境 B）")

@@ -6,14 +6,14 @@
  "items": [
   {
    "sheet": "In",
-   "cell": "B68",
+   "cell": "B81",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "VRT"
   },
   {
    "sheet": "In",
-   "cell": "H68",
+   "cell": "H81",
    "kind": "note",
    "symbol": "VRT",
    "anchor": 166.240005,
@@ -21,7 +21,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E68",
+   "cell": "E81",
    "kind": "value",
    "symbol": "VRT",
    "anchor": 166.240005,
@@ -43,7 +43,7 @@
   },
   {
    "sheet": "Val",
-   "cell": "A52",
+   "cell": "A53",
    "kind": "date",
    "anchor": "2026-11-20"
   },

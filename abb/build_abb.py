@@ -1,4 +1,4 @@
-# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.1.5（v0.1.5＝12 個月內股利改扣最近一次已發放年度股利 CHF 0.94〔規格 §3a；Gemini G-A01R2〕；v0.1.4＝改讀 Wattonomics v0.4.1〔Oracle 寫回值換新，市場值變動 0.05% 以內〕；v0.1.3＝改讀 Wattonomics v0.4.0〔2029、2030 年新增 GW 扣政治與融資折減〕；v0.1.2＝改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表；v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
+# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.2.0（v0.2.0＝匯率改與股價同一天並隨每週換價更新、同業法加回 Robotics、兩邊每股盈餘統一為調整後；v0.1.5＝12 個月內股利改扣最近一次已發放年度股利 CHF 0.94〔規格 §3a；Gemini G-A01R2〕；v0.1.4＝改讀 Wattonomics v0.4.1〔Oracle 寫回值換新，市場值變動 0.05% 以內〕；v0.1.3＝改讀 Wattonomics v0.4.0〔2029、2030 年新增 GW 扣政治與融資折減〕；v0.1.2＝改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表；v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
 # 用法：python3 abb/build_abb.py raw.xlsx ；再以 LibreOffice headless 重算。金額：十億美元（US$B）；股數：十億股；EPS：美元；股價：瑞士法郎（CHF）。
 # 結構：README、In、Hist、Q、Wat、PL、DCF、Val、RevDCF、Sens、Recon、Coord、Sources。
 # 資料口徑：公司原文＝ABB Q4 2025 financial information、Q3 2026 新聞稿（2026-10-20；Nasdaq／EQS 附件）；Yahoo 只作交叉核對，差異列 Recon。
@@ -15,8 +15,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fcff_dcf as FD  # noqa: E402
 
-VER, BUILD_DATE, PX_DATE = "v0.1.5", "2026-12-21", "2026-11-20"
-FX_DATE, PEER_QDATE = "2026-11-13", "2026-11-17"   # 匯率固定（預測用，不換）；同業前瞻 P/E 的報價日
+VER, BUILD_DATE, PX_DATE = "v0.2.0", "2026-12-25", "2026-11-20"
+FX_DATE = PX_DATE   # 匯率與股價同一天（錨點 2026-11-20；每週換價時兩者一起換成最新收盤，px_inputs.json）
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
 SUB = PatternFill("solid", fgColor="EDEDED")
 SC = ("A", "B", "C"); SCN = {"A": "順利", "B": "基準", "C": "不如預期"}
@@ -41,8 +41,8 @@ def close(sym, date=None, files=("closes_20261109_20261120.csv", "closes_2026102
         for r in csv.DictReader(open(os.path.join(CSV_DIR, fn), encoding="utf-8")):
             if r["symbol"] == sym and r["date"] == (date or PX_DATE): return float(r["close"])
     raise KeyError(sym)
-PX_CHF, FX = round(close("ABBN.SW"), 2), close("CHF=X", FX_DATE)      # FX＝每美元 CHF；預測用匯率維持 2026-11-13，不換
-assert (PX_CHF, FX) == (65.34, 0.83593), (PX_CHF, FX)
+PX_CHF, FX = round(close("ABBN.SW"), 2), round(close("CHF=X", FX_DATE), 4)      # FX＝每美元 CHF；與股價同日
+assert (PX_CHF, FX) == (65.34, 0.8441), (PX_CHF, FX)
 PX_OLD = 69.96   # v0.1.0（2026-11-13 收盤）
 
 # ---------------- Wattonomics 快照（唯讀） ----------------
@@ -85,10 +85,10 @@ def inrow(key, item, unit, lo, base, hi, tag, src, inc="—", note="", yellow=Fa
         for cc in range(1, 11): IN.cell(r, cc).fill = KEY
     IR["r"] += 1
 
-# --- A. 股價與匯率（只用投資地圖收盤價 CSV；現價 2026-11-20 收盤，匯率維持 2026-11-13） ---
+# --- A. 股價與匯率（只用投資地圖收盤價 CSV；股價與匯率同一天，每週換價一起更新） ---
 sec("A. 股價、匯率與市場共識（股價只取 markets/invest_map/data 兩個 CSV；共識與同業倍數只作對照與 Comparable 輸入）")
 inrow("px_chf", "現價（ABBN.SW，2026-11-20 收盤）", "CHF", None, PX_CHF, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（closes_20261109_20261120.csv，報價資料最近成交價）：ABBN.SW 65.34（CHF）；v0.1.0 為 2026-11-13 收盤 69.96")
-inrow("fx", "匯率：每美元兌瑞士法郎（CHF=X，2026-11-13；預測用，px1120 不換）", "CHF/US$", None, FX, None, "Verified", "markets/invest_map/data/closes_extra_20261113.csv：CHF=X 0.83593（工作單 px1120 規定預測匯率不變）", note="報表與現金流為美元；每股價值以本匯率換成瑞士法郎，不預測匯率")
+inrow("fx", "匯率：每美元兌瑞士法郎（CHF=X，2026-11-20；與股價同日，每週換價一起更新）", "CHF/US$", None, FX, None, "Verified", "Yahoo Finance 日線收盤 2026-11-20（closes_20261109_20261120.csv）：CHF=X 0.8441", note="報表與現金流為美元；每股價值以本匯率換成瑞士法郎，再和瑞士法郎股價比，所以匯率必須和股價同一天（v0.1.5 以前停在 2026-11-13 的 0.83593）；不預測匯率")
 inrow("px", "現價（美元；＝CHF 現價 ÷ 每美元 CHF）", "US$", None, "=px_chf/fx", None, "Derived", "px_chf ÷ fx")
 inrow("cons_tp", "市場共識目標價（賣方平均）", "CHF", None, 83.71, None, "Interested-party", "Yahoo quoteSummary 2026-11-17：目標價均值 83.71（27 家）；docs/workorders/20261117_新增五家_Yahoo基本面快照.md",
       "賣方分析師；多數為投行或券商研究，與 ABB 有承銷與顧問業務往來，評等偏買進；只作對照")
@@ -139,6 +139,7 @@ inrow("dm_dn", "情境 C：各分部利潤率減幅", "pt", 0.012, 0.018, 0.024,
 inrow("co_pct", "公司與其他 Operational EBITA 占三分部營收合計（負值＝成本）", "%", -0.018, -0.013, -0.008, "Assumed", "FY2025：−499（−1.5%）；Q3 2026：−132（−1.3%）；含 Robotics 出售後的滯留成本（FY2025 123 百萬美元）", note="9M 2026 僅 −24（含一次性項目），不外推")
 inrow("gm", "毛利率（占營收）", "%", 0.395, 0.405, 0.415, "Assumed", "FY2025：41.1%；9M 2026：40.0%；Q3 2026：40.6%（公司原文）", note="營業費用為毛利與營業利益的差額（含其他收入）")
 inrow("br_pct", "Operational EBITA → 營業利益（損益表）的橋：收購攤銷與其他，占營收（負值）", "%", -0.017, -0.012, -0.007, "Assumed", "FY2025：6,314→6,047＝−0.8%（含其他收入 318）；FY2024：−2.7%；Q3 2026：−1.9%", note="FY2026 前九個月橋為 −2.8%（含重組與出售相關成本），不外推")
+inrow("amort_pct", "收購攤銷占營收（只用於同業法：把每股盈餘換成與同業相同的調整後口徑）", "%", 0.003, 0.005, 0.008, "Assumed", "公司把收購攤銷列在 Operational EBITA 與營業利益之間的橋；本版沒有取得攤銷金額原文，以 0.5% 估計。上限低於橋的合計（FY2025 0.8%、Q3 2026 1.9%、模型 br_pct 1.2%，另含重組與其他）", note="同業的共識每股盈餘排除收購攤銷；重組等其他扣減不加回。DCF 與損益表不受影響")
 inrow("fin_f", "稅前的業外淨額（利息收入－財務費用＋退休金貸項；每年，US$B）", "US$B", 0.00, 0.12, 0.20, "Assumed", "FY2025：+172 百萬美元（203−86＋55）；FY2026 Q3 因 Rotork 交易避險重估使財務費用增加（非現金）", note="Rotork 收購（2026-07 宣布，未計入基準）")
 inrow("tax_f", "有效稅率（預測）", "%", 0.23, 0.245, 0.26, "Assumed", "FY2025：25.2%；FY2024：24.3%（公司原文）")
 inrow("nci_pct", "非控制權益占持續營運淨利（ABB India 等上市子公司）", "%", 0.015, 0.020, 0.030, "Assumed", "FY2025：89 ÷ 4,649＝1.9%（公司原文）")
@@ -519,12 +520,12 @@ V.cell(S["dcf"], 1, "DCF 目標價（情境加權；美元）"); V.cell(S["v12"]
 V.cell(S["g"], 1, "永續成長率 g＝MIN(上限, rf)"); V.cell(S["ronic"], 1, "永續期 RONIC＝WACC 加成")
 V.cell(S["ronic"], 5, "終值再投資率＝g ÷ RONIC；基準加成 0"); V.cell(S["wacc"], 5, "(E × ke ＋ D × kd ×（1 − t）) ÷ (E ＋ D)；調整項只用於 Sens（基準 0）")
 q = S["dcf"] + 2
-V.cell(q, 1, "0.2 Comparable（美國、歐洲電氣設備同業前瞻 P/E；Yahoo 2026-11-17 倍數換算至 2026-11-20 收盤；來源單一）").font = BOLD
-hdr(V, q + 1, ["同業", "代號", "前瞻 P/E（下一會計年度 EPS）", "日期", "來源", "標記", "來源誘因"])
-PEERS = [("Eaton", "ETN", 20.50), ("Schneider Electric", "SU.PA", 19.18), ("nVent Electric", "NVT", 15.56), ("Vertiv", "VRT", 19.11)]
-for i, (nm, tk, pe) in enumerate(PEERS, q + 2):
-    V.cell(i, 1, nm); V.cell(i, 2, tk); c = V.cell(i, 3, f"={pe}*{close(tk, PX_DATE)}/{close(tk, PEER_QDATE)}"); c.font = BLUE; c.number_format = "0.0"
-    V.cell(i, 4, "2026-11-20"); V.cell(i, 5, f"工作單 px1120：Yahoo 同業 forwardPE {pe}（2026-11-17；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）× 11-20 收盤 {close(tk, PX_DATE)} ÷ 11-17 收盤 {close(tk, PEER_QDATE)}（closes_20261109_20261120.csv）；EPS 不變；價格與 EPS 同幣別")
+V.cell(q, 1, "0.2 Comparable（美國、歐洲電氣設備同業前瞻 P/E＝2026-11-20 收盤 ÷ 未來 12 個月共識 EPS〔調整後口徑，3Q26 財報後〕；來源單一 Yahoo）").font = BOLD
+hdr(V, q + 1, ["同業", "代號", "前瞻 P/E（未來 12 個月 EPS）", "日期", "來源", "標記", "來源誘因"])
+PEERS = [("Eaton", "ETN", 16.44), ("Schneider Electric", "SU.PA", 12.59), ("nVent Electric", "NVT", 7.032), ("Vertiv", "VRT", 9.874)]
+for i, (nm, tk, eps_) in enumerate(PEERS, q + 2):
+    V.cell(i, 1, nm); V.cell(i, 2, tk); c = V.cell(i, 3, f"={close(tk, PX_DATE)}/{eps_}"); c.font = BLUE; c.number_format = "0.0"
+    V.cell(i, 4, "2026-11-20"); V.cell(i, 5, f"收盤 ÷ 未來 12 個月共識 EPS {eps_}（Yahoo 2026-11-17，3Q26 財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md 的本年度與下年度共識依月份加權）；共識 EPS 為調整後口徑，價格與 EPS 同幣別")
     V.cell(i, 6, "Interested-party"); V.cell(i, 7, "資料商（Yahoo）彙整賣方共識 EPS；賣方研究與投行業務有利益往來")
 p1, pl_ = q + 2, q + 1 + len(PEERS)
 V.cell(pl_ + 1, 1, "並列（不進中位數）：Yahoo 的 ABB 前瞻 P/E 18.57 把瑞士法郎股價除以美元 EPS，幣別錯置；正確值見第 3 節"); V.cell(pl_ + 1, 3, 18.57).number_format = "0.0"; V.cell(pl_ + 1, 6, "Interested-party")
@@ -538,16 +539,19 @@ def tset(rr, key, label, fs, fmt, note=""):
 tset(q2, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{p1}:C{pl_})", None, None], "0.0", "ETN、SU.PA、NVT、VRT 中位數")
 tset(q2 + 1, "pmed_a", "同業前瞻 P/E 中位數（含 pe_adj）", [f"=B{q2}+pe_adj", None, None], "0.0", "基準 pe_adj＝0；Sens 用")
 tset(q2 + 2, "feps", "12 個月後的前瞻 EPS（情境加權；美元＝FY2028 EPS）", ["=" + "+".join(f"tp_w{s}*PL!{YC[2028]}{PB[s]['eps']}" for s in SC), None, None], "0.000",
-     "目標時點 2027-12-31 的下一會計年度＝FY2028；同業倍數以現在的下一會計年度 EPS 計，時點口徑一致")
-tset(q2 + 3, "comp_usd", "Comparable 目標價（美元）", [f"=B{q2+1}*B{q2+2}", None, None], "#,##0.00", "同業中位數 × 上列 EPS")
-tset(q2 + 4, "tpw_usd", "加權目標價（美元）", [f"=tp_w_dcf*B{S['dcf']}+(1-tp_w_dcf)*B{q2+3}", None, None], "#,##0.00", "DCF 權重 × DCF 目標價＋（1 − DCF 權重）× Comparable 目標價")
-defname("tp_w_usd", f"Val!$B${q2+4}")
+     "目標時點 2027-12-31 起算的未來 12 個月＝FY2028 全年；同業倍數同樣用未來 12 個月 EPS，期間口徑一致")
+AM = lambda s: f"amort_pct*PL!{YC[2028]}{PB[s]['rev']}*(1-tax_f)*(1-nci_pct)/PL!{YC[2028]}{PB[s]['sh']}"
+tset(q2 + 3, "feps_a", "調整後前瞻 EPS（上列＋每股收購攤銷，稅後；與同業口徑一致）", [f"=B{q2+2}+" + "+".join(f"tp_w{s}*{AM(s)}" for s in SC), None, None], "0.000", "同業共識 EPS 排除收購攤銷，ABB 的 GAAP EPS 含攤銷；amort_pct 見 In 頁（Assumed）")
+tset(q2 + 4, "rob_ps", "每股 Robotics 價值（不在 EPS 內，另加；美元）", ["=inv_k*inv_v/sh_v", None, None], "0.00", "EPS 已排除 Robotics（停業單位），DCF 有加回這筆價值，同業法也要加回（v0.1.5 以前漏加）")
+tset(q2 + 5, "comp_usd", "Comparable 目標價（美元）", [f"=B{q2+1}*B{q2+3}+B{q2+4}", None, None], "#,##0.00", "同業中位數 × 調整後前瞻 EPS ＋ 每股 Robotics 價值")
+tset(q2 + 6, "tpw_usd", "加權目標價（美元）", [f"=tp_w_dcf*B{S['dcf']}+(1-tp_w_dcf)*B{q2+5}", None, None], "#,##0.00", "DCF 權重 × DCF 目標價＋（1 − DCF 權重）× Comparable 目標價")
+defname("tp_w_usd", f"Val!$B${q2+6}")
 # 回填第 0 節
 r = t0 + 2
-tset(r, "px", f"現價（{PX_DATE} 收盤；ABBN.SW，瑞士法郎）", ["=px_chf", None, None], "#,##0.00", "投資地圖資料夾的收盤價 CSV；匯率 CHF=X 0.83593（每美元；2026-11-13，不換）"); r += 1
+tset(r, "px", f"現價（{PX_DATE} 收盤；ABBN.SW，瑞士法郎）", ["=px_chf", None, None], "#,##0.00", '="每週換價的最新收盤；匯率 CHF=X "&TEXT(fx,"0.0000")&"（每美元；與股價同一天）"'); r += 1
 tset(r, "dcf_s", "DCF 情境價值推到 12 個月後（瑞士法郎）", [f"={c}{S['v12']}*fx" for c in "BCD"], "#,##0.00", "美元情境價值（本頁 0.1 節）× 每美元兌瑞士法郎"); r += 1
 tset(r, "dcf", "DCF 目標價（情境加權）", [f"=B{S['dcf']}*fx", None, None], "#,##0.00", "瑞士法郎；情境權重見 In 頁"); r += 1
-tset(r, "comp", "Comparable 目標價（市場主流同業法）", [f"=B{q2+3}*fx", None, None], "#,##0.00", "瑞士法郎；本模型未做相對倍數調整（ABB 沒有 10 年前瞻倍數歷史）"); r += 1
+tset(r, "comp", "Comparable 目標價（市場主流同業法）", [f"=B{q2+5}*fx", None, None], "#,##0.00", "瑞士法郎；本模型未做相對倍數調整（ABB 沒有 10 年前瞻倍數歷史）"); r += 1
 tset(r, "tpw", "目標價（DCF 與 Comparable 加權）", ["=tp_w_dcf*B{}+(1-tp_w_dcf)*B{}".format(T["dcf"], T["comp"]), None, None], "#,##0.00", "DCF 權重 × DCF 目標價＋（1 − DCF 權重）× Comparable 目標價；瑞士法郎"); r += 1
 tset(r, "cons", "市場共識目標價", ["=cons_tp", None, None], "#,##0.00", "Yahoo 2026-11-17：27 家賣方平均（Interested-party）；瑞士法郎"); r += 1
 tset(r, "up", "上檔空間：加權目標價", [f"=B{T['tpw']}/B{T['px']}-1", None, None], "0.0%", "現價＝In 頁現價（2026-11-20 收盤）"); r += 1
@@ -557,10 +561,10 @@ tset(r, "rec", "投資建議", [f'=IF(B{T["up"]}>0.5,"強力買進",IF(B{T["up"]
      "固定規則：大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空（Andy 2026-10-25 14:17）"); r += 1
 tset(r, "band", "價格帶（DCF 保守～樂觀）", [f'=TEXT(D{T["dcf_s"]},"#,##0")&"～"&TEXT(B{T["dcf_s"]},"#,##0")', None, None], "@", "C 情境價值～A 情境價值（推到 12 個月後；瑞士法郎）"); r += 1
 tset(r, "px_usd", "現價（美元）", ["=px", None, None], "#,##0.00", "＝CHF 現價 ÷ CHF=X"); r += 1
-tset(r, "tp_usd", "加權目標價（美元）", [f"=B{q2+4}", None, None], "#,##0.00", "DCF 與 Comparable 加權；美元"); r += 1
+tset(r, "tp_usd", "加權目標價（美元）", [f"=B{q2+6}", None, None], "#,##0.00", "DCF 與 Comparable 加權；美元"); r += 1
 assert r < 30, r
 # --- 第 3 節 倍數檢查 ---
-m0 = q2 + 7
+m0 = q2 + 9
 V.cell(m0, 1, "3. 現價隱含倍數（瑞士法郎現價 ÷ 以匯率換成瑞士法郎的 EPS）").font = BOLD
 hdr(V, m0 + 1, ["項目", "A", "B", "C", "說明"])
 for i, y in enumerate((2026, 2027, 2028)):
@@ -586,15 +590,20 @@ def build_id():
     h.update(open(os.path.join(ROOT, WAT_F), "rb").read())
     return f"abb-{VER}-{h.hexdigest()[:10]}"
 BID = build_id()
-first, last, nxt = FD.write_sens(SE, 6, R, list(SC), ["tp_wA", "tp_wB", "tp_wC"], comp_ref=f"Val!$B${q2+3}", base_ref=f"Val!$B${q2+4}", fmt="#,##0.00",
+first, last, nxt = FD.write_sens(SE, 6, R, list(SC), ["tp_wA", "tp_wB", "tp_wC"], comp_ref=f"Val!$B${q2+5}", base_ref=f"Val!$B${q2+6}", fmt="#,##0.00",
                                  title="目標價參數敏感度（標準版 DCF；美元）：加權目標價一次動一個參數；Comparable 不變（DCF 權重案例除外）", beta_du="beta_du")
 # 同業倍數案例（閉式）
-SE.cell(nxt, 1, "同業前瞻 P/E 中位數 ±2 倍"); SE.cell(nxt, 2, "Comparable＝(中位數 ± 2) × 前瞻 EPS；DCF 不變"); SE.cell(nxt, 8, "pe_adj")
-SE.cell(nxt, 3, f"=tp_w_dcf*Val!$B${S['dcf']}+(1-tp_w_dcf)*(Val!$B${q2}+pe_adj_lo)*Val!$B${q2+2}"); SE.cell(nxt, 5, f"=tp_w_dcf*Val!$B${S['dcf']}+(1-tp_w_dcf)*(Val!$B${q2}+pe_adj_hi)*Val!$B${q2+2}")
+SE.cell(nxt, 1, "同業前瞻 P/E 中位數 ±2 倍"); SE.cell(nxt, 2, "Comparable＝(中位數 ± 2) × 調整後前瞻 EPS ＋ Robotics；DCF 不變"); SE.cell(nxt, 8, "pe_adj")
+SE.cell(nxt, 3, f"=tp_w_dcf*Val!$B${S['dcf']}+(1-tp_w_dcf)*(Val!$B${q2}+pe_adj_lo)*Val!$B${q2+3}+(1-tp_w_dcf)*Val!$B${q2+4}"); SE.cell(nxt, 5, f"=tp_w_dcf*Val!$B${S['dcf']}+(1-tp_w_dcf)*(Val!$B${q2}+pe_adj_hi)*Val!$B${q2+3}+(1-tp_w_dcf)*Val!$B${q2+4}")
 for col in (3, 5):
     SE.cell(nxt, col).number_format = "#,##0.00"; SE.cell(nxt, col + 1, f"={get_column_letter(col)}{nxt}/G{nxt}-1").number_format = "+0.0%;-0.0%;0.0%"
-SE.cell(nxt, 7, f"=Val!$B${q2+4}").number_format = "#,##0.00"
-SE_ROWS = list(range(first, last + 1)) + [nxt]
+SE.cell(nxt, 7, f"=Val!$B${q2+6}").number_format = "#,##0.00"
+nxt0 = nxt; nxt += 1
+SE.cell(nxt, 1, "匯率：美元兌瑞士法郎 −5%／＋5%"); SE.cell(nxt, 2, "目標價以美元算、再乘匯率換成瑞士法郎，所以瑞士法郎目標價等比例變動；本列以基準匯率折回美元等值表示"); SE.cell(nxt, 8, "fx")
+for col, k_ in ((3, 0.95), (5, 1.05)):
+    SE.cell(nxt, col, f"=Val!$B${q2+6}*{k_}").number_format = "#,##0.00"; SE.cell(nxt, col + 1, f"={get_column_letter(col)}{nxt}/G{nxt}-1").number_format = "+0.0%;-0.0%;0.0%"
+SE.cell(nxt, 7, f"=Val!$B${q2+6}").number_format = "#,##0.00"
+SE_ROWS = list(range(first, last + 1)) + [nxt0, nxt]
 # 快照案例
 b0 = nxt + 3
 SE.cell(b0 - 1, 1, "經營輸入的整本重算快照（一次動一組輸入；低／高＝In 頁敏感度低／高欄）").font = BOLD
@@ -610,14 +619,14 @@ if SNAP:
             else:
                 SE.cell(rb, col, v["tp"]).number_format = "#,##0.00"
                 SE.cell(rb, col + 1, f"={get_column_letter(col)}{rb}/G{rb}-1").number_format = "+0.0%;-0.0%;0.0%"
-        SE.cell(rb, 7, f"=Val!$B${q2+4}").number_format = "#,##0.00"
+        SE.cell(rb, 7, f"=Val!$B${q2+6}").number_format = "#,##0.00"
         SJ_ROWS.append(rb); rb += 1
 SE.cell(rb, 1, "註：快照案例為常數（abb/sens.json），不隨本頁公式重算；改 In 頁後須重跑 abb/sens_abb.py 並重建（否則下列模型狀態＝STALE）。")
 rs = rb + 2
 SE.cell(3, 1, "build_id（README、Sens、HTML 三處相同）"); SE.cell(3, 4, BID)
 SE.cell(4, 1, "模型狀態（CURRENT＝Sens 快照與本檔輸入一致；STALE＝In 頁已改、須重跑 abb/sens_abb.py 與建置）").font = BOLD
 snapb = SNAP["_base"]["tp_usd"] if SNAP else None
-SE.cell(4, 4, f'=IF(ISNUMBER(D5),IF(ABS(Val!$B${q2+4}-D5)<=0.000001*MAX(1,ABS(D5)),"CURRENT","STALE"),"STALE")')
+SE.cell(4, 4, f'=IF(ISNUMBER(D5),IF(ABS(Val!$B${q2+6}-D5)<=0.000001*MAX(1,ABS(D5)),"CURRENT","STALE"),"STALE")')
 SE.cell(5, 1, "快照基準加權目標價（美元；sens.json 的 _base）"); SE.cell(5, 4, snapb); SE["D5"].number_format = "#,##0.00"
 SE.column_dimensions["A"].width = 50; SE.column_dimensions["B"].width = 56; SE.column_dimensions["H"].width = 28
 for c in "CDEFG": SE.column_dimensions[c].width = 15
@@ -667,7 +676,7 @@ kv("wm", "網格內索引（價值 ≥ 現價的最後一格）", f"=MATCH(B{rv[
 kv("wi", "現價隱含的 WACC（線性內插）", f"=IFERROR(INDEX(B{gr}:{c1}{gr},B{rv['wm']})+(INDEX(B{gr+1}:{c1}{gr+1},B{rv['wm']})-B{rv['px']})/(INDEX(B{gr+1}:{c1}{gr+1},B{rv['wm']})-INDEX(B{gr+1}:{c1}{gr+1},B{rv['wm']}+1))*0.005,\"超出網格\")", "0.00%")
 kv("w0", "模型 WACC", "=wacc", "0.00%")
 RV.cell(RV.max_row + 2, 1, "(d) Comparable：現價隱含的倍數").font = BOLD
-kv("cm", "現價隱含的前瞻 P/E（現價美元 ÷ 12 個月後前瞻 EPS）", f"=px/Val!$B${q2+2}", "0.0", "對照同業中位數")
+kv("cm", "現價隱含的前瞻 P/E（〔現價美元 − 每股 Robotics〕÷ 調整後前瞻 EPS）", f"=(px-Val!$B${q2+4})/Val!$B${q2+3}", "0.0", "對照同業中位數；與同業法同一口徑")
 kv("cp", "同業前瞻 P/E 中位數", f"=Val!$B${q2}", "0.0")
 RV.column_dimensions["A"].width = 70; RV.column_dimensions["B"].width = 14; RV.column_dimensions["C"].width = 60
 
@@ -727,7 +736,7 @@ for i, row_ in enumerate([
     ("ABB Q4 2025 financial information", "FY2025／FY2024 損益表（持續營運重編）、分部、現金流、資產負債表；Robotics 停業單位", "Verified（公司原文）", "2026-02", "library.e.abb.com/public/efa424a5e55545ef99275bfafc6ff638/ABB-Q4-2025-financial-information.pdf"),
     ("ABB Q3 2026 results（新聞稿與財務附件）", "Q3／9M 2026：分部、集團、資產負債表、淨負債、股數、買回、指引（Q4、FY2026）、三菱電機 JV、Rotork、資料中心", "Verified（公司原文）", "2026-10-20", "abb.com/global/en/news/139696/q3-2026-results；附件 mb.cision.com/Main/417/4411979/4326359.pdf（瑞典語譯本）"),
     ("Wattonomics 快照 v0.4.1", "WIF_Spend_fac_dist、WIF_Spend_fac_ups、WIF_Facility_*、WIF_MktGW_Add", "Derived（本專案上游層）", "2026-12-19", WAT_F),
-    ("markets/invest_map/data 收盤價 CSV", "ABBN.SW 65.34 CHF（2026-11-20 收盤；v0.1.0 為 2026-11-13 的 69.96）；CHF=X 0.83593（2026-11-13，預測匯率不換）；同業倍數依 11-20 ÷ 11-17 收盤換算", "Verified", "2026-11-20", "closes_20261109_20261120.csv、closes_extra_20261113.csv（工作單 px1120）"),
+    ("markets/invest_map/data 收盤價 CSV", "ABBN.SW 65.34 CHF（2026-11-20 收盤；v0.1.0 為 2026-11-13 的 69.96）；CHF=X 0.8441（2026-11-20，與股價同日；兩者每週一起換成最新收盤）；同業倍數＝收盤 ÷ 未來 12 個月共識 EPS", "Verified", "2026-11-20", "closes_20261109_20261120.csv；每週換價讀 markets/prices/closes_latest.csv"),
     ("Yahoo quoteSummary 快照", "共識 EPS／營收／目標價、β 1.05、同業前瞻 P/E；年度與季度基本面（交叉核對）", "Interested-party（資料商）", "2026-11-17", "docs/workorders/20261117_新增五家_Yahoo基本面快照.md"),
     ("FRED DGS10", "美國 10 年期公債殖利率 5.10%", "Verified", "2026-11-12", "fred.stlouisfed.org/series/DGS10"),
 ], 4):

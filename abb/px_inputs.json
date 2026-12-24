@@ -28,6 +28,29 @@
    "anchor_close": 65.34
   },
   {
+   "sheet": "In",
+   "cell": "B6",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CHF=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H6",
+   "kind": "note",
+   "symbol": "CHF=X",
+   "anchor": 0.8441,
+   "anchor_close": 0.8441
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "value",
+   "symbol": "CHF=X",
+   "anchor": 0.8441,
+   "anchor_close": 0.8441
+  },
+  {
    "sheet": "Sources",
    "cell": "D7",
    "kind": "date",

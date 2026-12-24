@@ -165,7 +165,7 @@ SPEC = {
     ["液冷每 GW 營收與校準", ["cool_vr", "lcr_27", "lcr_28", "lcr_29", "lc_25", "lc_26"]]]],
   ["非 AI 事業（電源零組件非 AI、基礎設施非液冷、自動化、交通）", [
     ["事業群比重（年報與月營收公告）", ["s25_pe", "s26_pe", "s25_mo", "s26_mo", "s25_au", "s26_au", "s25_inf", "s26_inf"]],
-    ["非 AI 分部成長率", ["g_pe27", "g_pe28", "g_pe29", "g_inf27", "g_inf28", "g_inf29", "g_au27", "g_au28", "g_au29", "g_mo27", "g_mo28", "g_mo29"]]]],
+    ["非 AI 分部成長率", ["g_pe27", "g_pe28", "g_pe29", "g_inf27", "g_inf28", "g_inf29", "dc_26", "inf_dc", "g_infx", "g_au27", "g_au28", "g_au29", "g_mo27", "g_mo28", "g_mo29"]]]],
   ["全公司：錨點、費用、股價、折現率與目標價規則", [
     ["FY2026 錨點（第三季實績與第四季假設）", ["q3_rev", "q3_gp", "q3_op", "q3_pti", "q3_ni", "q3_eps", "q4g", "q_gm", "q_opx", "q_nop", "q_nir", "q_sh"]],
     ["營業費用、業外、稅與股數（FY2027 起）", ["phi", "opx_adj", "nop_f", "nir_f", "sh_g"]],
@@ -173,7 +173,7 @@ SPEC = {
     ["股價與目標價規則", ["px", "pe_ttm", "tp_wA", "tp_wB", "tp_wC", "tp_w_dcf", "cons_tp", "cons_feps"]],
     ["延伸期收斂法（FY2030–FY2032）", ["tp_g", "fade_gA", "fade_gB", "fade_gC", "nim10_f"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_du", "beta_de", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
-    ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
+    ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "mi_p", "thai_mv", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["da_r", "cx_r", "fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]]],
  "blocks_to": {"AI 電源與液冷": "AI 電源（電源及零組件事業群）", "@Units!A15": "AI 電源（電源及零組件事業群）", "標記沿用": "AI 電源（電源及零組件事業群）"},
@@ -214,7 +214,7 @@ def _v13():
     RD, PLW, RV = wb["README"], wb["PL"], wb["RevDCF"]
     r13 = row("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.6.0"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]   # 橫幅只留白話說明（≤200 字）；評等邊界與相對倍數調整移到估值章
@@ -254,6 +254,9 @@ def _v13():
     va[i_bar] = bars4
     va.insert(i_bar, t07)
     va.insert(i_bar + 2, {"type": "note", "parts": old_note})
+    q6 = row("Val", "0.6 少數股權")
+    va.insert(i_bar + 3, {"type": "table", "caption": f"@Val!A{q6}", "head": [f"@Val!{c}{q6 + 1}" for c in "ABCDE"],
+                          "rows": [[f"@Val!A{r}"] + [f"@Val!{c}{r}|" + ("sp1" if r in (q6 + 8, q6 + 10, q6 + 11) else "n0") if c == "B" or r <= q6 + 5 else "" for c in "BCD"] + [f"@Val!E{r}"] for r in range(q6 + 2, q6 + 12)]})
     # ---- 4. 反向 DCF（新）----
     rv = lambda p, start=1: next(r for r in range(start, RV.max_row + 1) if str(RV.cell(r, 1).value or "").startswith(p))
     ra = rv("A. DCF"); rb_ = rv("(a)"); rbb = rv("(b)"); rc = rv("(c)"); rcmp = rv("B. Comparable"); rsum = rv("C. 摘要"); yh = rv("項目（情境 B）")
@@ -382,9 +385,14 @@ def _v13_post(RM):
         big = [r for r in range(r1, r2 + 1) if num(r) and abs(SW[f"{col}{r}"].value) >= 0.1]
         small = [r for r in range(r1, r2 + 1) if num(r) and 0.0005 <= abs(SW[f"{col}{r}"].value) < 0.1]
         base = {"type": "tornado", "sheet": "Sens", "label_col": "A", "value_col": col, "fmt": "sp1"}
-        out.append(dict(base, title=f"加權目標價相對基準：輸入取{side}值，變動達兩位數百分比的案例", rows=",".join(map(str, big))))
-        out.append(dict(base, title=f"加權目標價相對基準：輸入取{side}值", rows=",".join(map(str, small)), collapse=True,
-                        summary=f"展開：加權目標價相對基準：輸入取{side}值，變動未達兩位數百分比的案例"))
+        ttl = f"加權目標價相對基準：輸入取{side}值，變動達兩位數百分比的案例"
+        if len(big) < 3:   # v0.6.0：達兩位數的案例太少，改列影響最大的五項
+            big = sorted(sorted(big + small, key=lambda r: -abs(SW[f"{col}{r}"].value))[:5]); small = [r for r in small if r not in big]
+            ttl = f"加權目標價相對基準：輸入取{side}值，影響最大的五項"
+        out.append(dict(base, title=ttl, rows=",".join(map(str, big))))
+        if small:
+            out.append(dict(base, title=f"加權目標價相對基準：輸入取{side}值", rows=",".join(map(str, small)), collapse=True,
+                            summary=f"展開：加權目標價相對基準：輸入取{side}值，其餘案例"))
     out.append({"type": "table", "caption": f"@Sens!A{t0}", "collapse": True, "summary": "展開：全部案例的加權目標價相對基準（低案、高案）",
                 "head": [f"@Sens!{c}{t0 + 1}" for c in "ABC"], "rows": [[f"@Sens!A{r}", f"@Sens!B{r}|sp1", f"@Sens!C{r}|sp1"] for r in range(r1, r2 + 1)]})
     sb = S["sens"]["blocks"]
@@ -399,7 +407,7 @@ def _v13_post(RM):
             b["collapse"] = True
             b["summary"] = "展開：敏感度頁原文說明"
     S["sens"]["blocks"] = out + sb
-    S["sens"]["intro"] = "主圖為加權目標價相對基準的變動（低案、高案分開，一次動一個輸入；變動達兩位數百分比者直接顯示，其餘摺疊）；下方摺疊為全部案例、目標價參數與 FY2028 EPS 敏感度對照。"
+    S["sens"]["intro"] = "主圖為加權目標價相對基準的變動（低案、高案分開，一次動一個輸入；影響大的直接顯示，其餘摺疊）；下方摺疊為全部案例、目標價參數與 FY2028 EPS 敏感度對照。"
     # 位置（版面規格 v1.3 G、H 節）：主圖置頂、說明放圖下
     va = S["valuation"]["blocks"]
     i_bar = next(i for i, b in enumerate(va) if b.get("type") == "bars" and str(b.get("title", "")).startswith("四個目標價"))
