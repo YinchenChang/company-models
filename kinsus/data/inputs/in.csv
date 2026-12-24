@@ -30,8 +30,8 @@ q_tax,0.09,%,Derived,0.06,0.12,1H26：所得稅 1.90 ÷ 稅前 27.49 億＝6.9%�
 q3_lens,=6.247121-1.886-2.115,NT$B,Verified,,,晶碩（6491）2026-10-30 重大訊息（Yahoo 股市轉載）：前三季營收 62.47 億、本期淨利 15.72 億,,3Q26 晶碩營收（實績：前三季 − 1H26）,stockanalysis 晶碩（6491）季損益表：2Q26 2.115、1Q26 1.886；v0.2.1 假設 2.20,source;source2
 q4_lens,2.1,NT$B,Assumed,2.0,2.25,stockanalysis 晶碩（6491）季損益表：4Q25 1.930,,4Q26 晶碩營收,—,source
 q_sh,=0.5269002-0.0000102,十億股,Verified,,,"景碩 115 年第三季合併財務報告（安永 2026-10-30 核閱；公開資訊觀測站）附註六.20：已發行 526,900 千股 − 收回尚未註銷之限制員工權利新股 10.2 千股（無庫藏股）；3Q26 基本加權 519,532 千股、EPS 4.60",,4Q26 加權股數（＝2026-09-30 流通在外股數）,stockanalysis.com（3189）：流通股數 526.91M（v0.2.1 取此值；含庫藏股差異）,source2
-cons_eps26,10.42,NT$,Derived,,,主串提供（補位排序表）；原始口徑本串未查證,,共識 EPS FY2026（主串補位排序表，2026-10-22）,鉅亨 2026-06-20（FactSet 13 位分析師）：平均 9.73（2026-06）,source2
-cons_eps27,26.47,NT$,Derived,,,主串提供（補位排序表）；原始口徑本串未查證,,共識 EPS FY2027（主串補位排序表，2026-10-22）,鉅亨 2026-06-20（FactSet 13 位分析師）：平均 19.93（2026-06）,source2
+cons_eps26,14.26,NT$,Interested-party,,,stockanalysis 預測頁（分析師平均；https://stockanalysis.com/quote/tpe/3189/forecast/；頁面 2026-12-10）,,共識 EPS FY2026（stockanalysis，2026-12-10）,鉅亨 2026-06-20（FactSet 13 位分析師）：平均 9.73（2026-06）,source2
+cons_eps27,33.66,NT$,Interested-party,,,stockanalysis 預測頁（分析師平均；https://stockanalysis.com/quote/tpe/3189/forecast/；頁面 2026-12-10）,,共識 EPS FY2027（stockanalysis，2026-12-10）,鉅亨 2026-06-20（FactSet 13 位分析師）：平均 19.93（2026-06）,source2
 fs_eps26,9.73,NT$,Interested-party,7.75,13.6,鉅亨 2026-06-20（FactSet 13 位分析師）,,FactSet 共識 EPS FY2026（平均，2026-06）,中位數 9.33,source
 fs_eps27,19.93,NT$,Interested-party,13.39,33.58,鉅亨 2026-06-20（FactSet 13 位分析師）,,FactSet 共識 EPS FY2027（平均，2026-06）,中位數 18.45,source
 fs_eps28,34.39,NT$,Interested-party,18.87,49.15,鉅亨 2026-06-20（FactSet 13 位分析師）,,FactSet 共識 EPS FY2028（平均，2026-06）,中位數 36.45,source

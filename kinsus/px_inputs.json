@@ -2,7 +2,7 @@
  "folder": "kinsus",
  "own_symbol": "3189.TW",
  "anchor_file": "markets/prices/anchor_20261120.csv",
- "source": "make_manifest.py：比對 20261116_景碩個股模型_v0.4.5.xlsx → 20261121_景碩個股模型_v0.4.6.xlsx（px1120）並以現行成品驗證",
+ "source": "make_manifest.py：比對 20261116_景碩個股模型_v0.4.5.xlsx → 20261121_景碩個股模型_v0.4.6.xlsx（px1120）並以現行成品驗證；2026-12-25 第二輪：倍數錨點＝錨點日收盤 ÷ data/inputs/peers_ntm.csv 的未來 12 個月每股盈餘",
  "items": [
   {
    "sheet": "In",
@@ -45,7 +45,7 @@
    "cell": "E156",
    "kind": "scale",
    "symbol": "3189.TW",
-   "anchor": 21.31,
+   "anchor": 14.1397184692,
    "anchor_close": 470.0
   },
   {
@@ -148,7 +148,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "3037.TW",
-   "anchor": 20.93,
+   "anchor": 12.4426237485,
    "anchor_close": 537.0
   },
   {
@@ -156,7 +156,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "8046.TW",
-   "anchor": 20.2,
+   "anchor": 11.9830066107,
    "anchor_close": 629.0
   },
   {
@@ -164,7 +164,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "4062.T",
-   "anchor": 25.82,
+   "anchor": 25.8200005527,
    "anchor_close": 4672.0
   },
   {
@@ -172,7 +172,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "009150.KS",
-   "anchor": 23.64,
+   "anchor": 18.0682219082,
    "anchor_close": 774000.0
   },
   {
@@ -180,7 +180,7 @@
    "cell": "C32",
    "kind": "scale",
    "symbol": "ATS.VI",
-   "anchor": 10.46,
+   "anchor": 8.940770832,
    "anchor_close": 97.5
   },
   {
@@ -194,6 +194,13 @@
      "anchor_close": 343.5
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E223",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "3189.TW"
   }
  ]
 }

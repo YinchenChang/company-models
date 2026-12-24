@@ -1131,7 +1131,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值，變動達兩位數百分比的案例",
-     "rows": "1929,1930,1933,1934,1945,1956"
+     "rows": "1929,1931,1934,1935,1942,1947"
     },
     {
      "type": "tornado",
@@ -1140,13 +1140,13 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值，變動達兩位數百分比的案例",
-     "rows": "1929,1934,1943,1945,1956"
+     "rows": "1929,1931,1935,1945,1947"
     },
     {
      "type": "note",
      "parts": [
       "主圖為加權目標價相對基準的變動（低案、高案分開，一次動一個輸入；變動達兩位數百分比者直接顯示，其餘摺疊）。業務主因為整本重算快照，快照狀態：",
-      "@Sens!B1957",
+      "@Sens!B1959",
       "；目標價參數取 Sens 頁「目標價參數敏感度」表。下方摺疊為全部案例與 EPS 敏感度對照。"
      ]
     },
@@ -1157,7 +1157,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值",
-     "rows": "1931,1932,1935,1936,1937,1938,1939,1940,1941,1942,1943,1944,1946,1947,1948,1949,1951,1952,1955",
+     "rows": "1932,1933,1936,1937,1938,1939,1940,1941,1943,1944,1945,1946,1948,1949,1950,1951,1953,1954,1955,1957,1958",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取低值，變動未達兩位數百分比的案例（幾乎為零者見全部案例表）"
     },
@@ -1168,7 +1168,7 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值",
-     "rows": "1930,1931,1932,1933,1935,1936,1937,1938,1939,1940,1941,1942,1944,1946,1947,1948,1950,1951,1952,1954",
+     "rows": "1930,1932,1933,1934,1936,1937,1938,1939,1940,1941,1942,1943,1944,1946,1948,1949,1950,1952,1953,1954,1956,1958",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取高值，變動未達兩位數百分比的案例（幾乎為零者見全部案例表）"
     },
@@ -1322,6 +1322,16 @@
        "@Sens!A1956",
        "@Sens!B1956|sp1",
        "@Sens!C1956|sp1"
+      ],
+      [
+       "@Sens!A1957",
+       "@Sens!B1957|sp1",
+       "@Sens!C1957|sp1"
+      ],
+      [
+       "@Sens!A1958",
+       "@Sens!B1958|sp1",
+       "@Sens!C1958|sp1"
       ]
      ]
     },
@@ -1329,7 +1339,7 @@
      "type": "tornado",
      "title": "FY2027 EPS 相對基準的變動（情境 A，一次動一個輸入；另列情境 B、C）：變動達兩位數百分比的案例",
      "sheet": "Sens",
-     "rows": "11,12,33",
+     "rows": "10,11,12,33",
      "label_col": "A",
      "value_col": "F",
      "fmt": "sp1",
@@ -1340,7 +1350,7 @@
      "type": "tornado",
      "title": "FY2027 EPS 相對基準的變動（情境 A，一次動一個輸入；另列情境 B、C）：變動未達兩位數百分比的案例",
      "sheet": "Sens",
-     "rows": "5,7,8,9,10,13,14,15,16,17,20,21,28,32,34,35,36,37",
+     "rows": "5,7,8,9,13,14,15,16,17,20,21,28,32,34,35,36,37",
      "label_col": "A",
      "value_col": "F",
      "fmt": "sp1",
@@ -2685,7 +2695,7 @@
      ],
      "rows": [
       {
-       "sub": "每顆載板金額與 ABF 溢價（讀 Ibiden 模型）"
+       "sub": "每顆載板金額（讀 Ibiden 模型）與 ABF 溢價（自存）"
       },
       [
        "@In!B53",
@@ -3219,7 +3229,7 @@
        "@In!G50|tag"
       ],
       {
-       "sub": "每顆載板金額與 ABF 溢價（讀 Ibiden 模型）"
+       "sub": "每顆載板金額（讀 Ibiden 模型）與 ABF 溢價（自存）"
       },
       [
        "@In!B52",
@@ -4542,6 +4552,30 @@
        "@In!G155|tag"
       ],
       [
+       "@In!B223",
+       "@In!D223|n1",
+       "@In!E223|n1",
+       "@In!F223|n1",
+       "@In!C223",
+       "@In!G223|tag"
+      ],
+      [
+       "@In!B224",
+       "@In!D224|n2",
+       "@In!E224|n2",
+       "@In!F224|n2",
+       "@In!C224",
+       "@In!G224|tag"
+      ],
+      [
+       "@In!B225",
+       "@In!D225|n1",
+       "@In!E225|n1",
+       "@In!F225|n1",
+       "@In!C225",
+       "@In!G225|tag"
+      ],
+      [
        "@In!B156",
        "@In!D156|n2",
        "@In!E156|n2",
@@ -4869,86 +4903,86 @@
     {
      "type": "note",
      "parts": [
-      "@Coord!A103"
+      "@Coord!A108"
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Coord!A104"
+      "@Coord!A109"
      ]
     },
     {
      "type": "table",
      "caption": "合併營收：月營收與季報實績 vs Siliconomics 基準隱含值（主讀數、第二讀數；層級值由本模型校準，判定標參考）",
      "head": [
-      "@Coord!A115",
-      "@Coord!B115",
-      "@Coord!C115",
-      "@Coord!D115",
-      "@Coord!E115",
-      "@Coord!F115",
-      "@Coord!G115"
+      "@Coord!A120",
+      "@Coord!B120",
+      "@Coord!C120",
+      "@Coord!D120",
+      "@Coord!E120",
+      "@Coord!F120",
+      "@Coord!G120"
      ],
      "rows": [
       [
-       "@Coord!A116",
-       "@Coord!B116",
-       "@Coord!C116",
-       "@Coord!D116|n1",
-       "@Coord!E116|n1",
-       "@Coord!F116|sp1",
-       "@Coord!G116"
+       "@Coord!A121",
+       "@Coord!B121",
+       "@Coord!C121",
+       "@Coord!D121|n1",
+       "@Coord!E121|n1",
+       "@Coord!F121|sp1",
+       "@Coord!G121"
       ],
       [
-       "@Coord!A117",
-       "@Coord!B117",
-       "@Coord!C117",
-       "@Coord!D117|n1",
-       "@Coord!E117|n1",
-       "@Coord!F117|sp1",
-       "@Coord!G117"
+       "@Coord!A122",
+       "@Coord!B122",
+       "@Coord!C122",
+       "@Coord!D122|n1",
+       "@Coord!E122|n1",
+       "@Coord!F122|sp1",
+       "@Coord!G122"
       ],
       [
-       "@Coord!A118",
-       "@Coord!B118",
-       "@Coord!C118",
-       "@Coord!D118|n1",
-       "@Coord!E118|n1",
-       "@Coord!F118|sp1",
-       "@Coord!G118"
+       "@Coord!A123",
+       "@Coord!B123",
+       "@Coord!C123",
+       "@Coord!D123|n1",
+       "@Coord!E123|n1",
+       "@Coord!F123|sp1",
+       "@Coord!G123"
       ],
       [
-       "@Coord!A119",
-       "@Coord!B119",
-       "@Coord!C119",
-       "@Coord!D119|n1",
-       "@Coord!E119|n1",
-       "@Coord!F119|sp1",
-       "@Coord!G119"
+       "@Coord!A124",
+       "@Coord!B124",
+       "@Coord!C124",
+       "@Coord!D124|n1",
+       "@Coord!E124|n1",
+       "@Coord!F124|sp1",
+       "@Coord!G124"
       ],
       [
-       "@Coord!A120",
-       "@Coord!B120",
-       "@Coord!C120",
-       "@Coord!D120|n1",
-       "@Coord!E120|n1",
-       "@Coord!F120|p1",
-       "@Coord!G120"
+       "@Coord!A125",
+       "@Coord!B125",
+       "@Coord!C125",
+       "@Coord!D125|n1",
+       "@Coord!E125|n1",
+       "@Coord!F125|p1",
+       "@Coord!G125"
       ]
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Coord!A121"
+      "@Coord!A126"
      ]
     },
     {
      "type": "note",
      "parts": [
       "對帳中項目數：",
-      "@Coord!G122|n0",
+      "@Coord!G127|n0",
       "。"
      ]
     },
@@ -4958,59 +4992,19 @@
      "collapse": true,
      "summary": "展開：實績、層級值、換算參數與出處",
      "head": [
-      "@Coord!A105",
-      "@Coord!B105",
-      "@Coord!C105",
-      "@Coord!D105",
-      "@Coord!E105",
-      "@Coord!H105"
+      "@Coord!A110",
+      "@Coord!B110",
+      "@Coord!C110",
+      "@Coord!D110",
+      "@Coord!E110",
+      "@Coord!H110"
      ],
      "rows": [
-      [
-       "@Coord!A106",
-       "@Coord!B106",
-       "@Coord!C106",
-       "@Coord!D106|n1",
-       "@Coord!E106",
-       "@Coord!H106"
-      ],
-      [
-       "@Coord!A107",
-       "@Coord!B107",
-       "@Coord!C107",
-       "@Coord!D107|n0",
-       "@Coord!E107",
-       "@Coord!H107"
-      ],
-      [
-       "@Coord!A108",
-       "@Coord!B108",
-       "@Coord!C108",
-       "@Coord!D108|n1",
-       "@Coord!E108",
-       "@Coord!H108"
-      ],
-      [
-       "@Coord!A109",
-       "@Coord!B109",
-       "@Coord!C109",
-       "@Coord!D109|n3",
-       "@Coord!E109",
-       "@Coord!H109"
-      ],
-      [
-       "@Coord!A110",
-       "@Coord!B110",
-       "@Coord!C110",
-       "@Coord!D110|n1",
-       "@Coord!E110",
-       "@Coord!H110"
-      ],
       [
        "@Coord!A111",
        "@Coord!B111",
        "@Coord!C111",
-       "@Coord!D111|p1",
+       "@Coord!D111|n1",
        "@Coord!E111",
        "@Coord!H111"
       ],
@@ -5018,7 +5012,7 @@
        "@Coord!A112",
        "@Coord!B112",
        "@Coord!C112",
-       "@Coord!D112|n1",
+       "@Coord!D112|n0",
        "@Coord!E112",
        "@Coord!H112"
       ],
@@ -5029,6 +5023,46 @@
        "@Coord!D113|n1",
        "@Coord!E113",
        "@Coord!H113"
+      ],
+      [
+       "@Coord!A114",
+       "@Coord!B114",
+       "@Coord!C114",
+       "@Coord!D114|n3",
+       "@Coord!E114",
+       "@Coord!H114"
+      ],
+      [
+       "@Coord!A115",
+       "@Coord!B115",
+       "@Coord!C115",
+       "@Coord!D115|n1",
+       "@Coord!E115",
+       "@Coord!H115"
+      ],
+      [
+       "@Coord!A116",
+       "@Coord!B116",
+       "@Coord!C116",
+       "@Coord!D116|p1",
+       "@Coord!E116",
+       "@Coord!H116"
+      ],
+      [
+       "@Coord!A117",
+       "@Coord!B117",
+       "@Coord!C117",
+       "@Coord!D117|n1",
+       "@Coord!E117",
+       "@Coord!H117"
+      ],
+      [
+       "@Coord!A118",
+       "@Coord!B118",
+       "@Coord!C118",
+       "@Coord!D118|n1",
+       "@Coord!E118",
+       "@Coord!H118"
       ]
      ]
     },
@@ -5039,13 +5073,13 @@
     {
      "type": "note",
      "parts": [
-      "@Coord!A66"
+      "@Coord!A67"
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Coord!A67"
+      "@Coord!A68"
      ]
     },
     {
@@ -5054,24 +5088,15 @@
      "collapse": true,
      "summary": "展開：讀取層級核對（同源，不判定）",
      "head": [
-      "@Coord!A68",
-      "@Coord!B68",
-      "@Coord!C68",
-      "@Coord!D68",
-      "@Coord!E68",
-      "@Coord!F68",
-      "@Coord!G68"
+      "@Coord!A69",
+      "@Coord!B69",
+      "@Coord!C69",
+      "@Coord!D69",
+      "@Coord!E69",
+      "@Coord!F69",
+      "@Coord!G69"
      ],
      "rows": [
-      [
-       "@Coord!A69",
-       "@Coord!B69",
-       "@Coord!C69",
-       "@Coord!D69|n3",
-       "@Coord!E69|n3",
-       "@Coord!F69|sp1",
-       "@Coord!G69"
-      ],
       [
        "@Coord!A70",
        "@Coord!B70",
@@ -5224,79 +5249,124 @@
        "@Coord!E86|n3",
        "@Coord!F86|sp1",
        "@Coord!G86"
+      ],
+      [
+       "@Coord!A87",
+       "@Coord!B87",
+       "@Coord!C87",
+       "@Coord!D87|n3",
+       "@Coord!E87|n3",
+       "@Coord!F87|sp1",
+       "@Coord!G87"
+      ],
+      [
+       "@Coord!A88",
+       "@Coord!B88",
+       "@Coord!C88",
+       "@Coord!D88|n3",
+       "@Coord!E88|n3",
+       "@Coord!F88|sp1",
+       "@Coord!G88"
+      ],
+      [
+       "@Coord!A89",
+       "@Coord!B89",
+       "@Coord!C89",
+       "@Coord!D89|n3",
+       "@Coord!E89|n3",
+       "@Coord!F89|sp1",
+       "@Coord!G89"
+      ],
+      [
+       "@Coord!A90",
+       "@Coord!B90",
+       "@Coord!C90",
+       "@Coord!D90|n3",
+       "@Coord!E90|n3",
+       "@Coord!F90|sp1",
+       "@Coord!G90"
+      ],
+      [
+       "@Coord!A91",
+       "@Coord!B91",
+       "@Coord!C91",
+       "@Coord!D91|n3",
+       "@Coord!E91|n3",
+       "@Coord!F91|sp1",
+       "@Coord!G91"
       ]
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Coord!A88"
+      "@Coord!A93"
      ]
     },
     {
      "type": "h3",
-     "text": "@Coord!A90"
+     "text": "@Coord!A95"
     },
     {
      "type": "note",
      "parts": [
-      "@Coord!A91"
+      "@Coord!A96"
      ]
     },
     {
      "type": "table",
      "head": [
-      "@Coord!A92",
-      "@Coord!B92",
-      "@Coord!C92",
-      "@Coord!D92",
-      "@Coord!E92",
-      "@Coord!F92",
-      "@Coord!G92"
+      "@Coord!A97",
+      "@Coord!B97",
+      "@Coord!C97",
+      "@Coord!D97",
+      "@Coord!E97",
+      "@Coord!F97",
+      "@Coord!G97"
      ],
      "rows": [
       [
-       "@Coord!A93",
-       "@Coord!B93",
-       "@Coord!C93",
-       "@Coord!D93|n3",
-       "@Coord!E93|n3",
-       "@Coord!F93|sp1",
-       "@Coord!G93"
+       "@Coord!A98",
+       "@Coord!B98",
+       "@Coord!C98",
+       "@Coord!D98|n3",
+       "@Coord!E98|n3",
+       "@Coord!F98|sp1",
+       "@Coord!G98"
       ],
       [
-       "@Coord!A94",
-       "@Coord!B94",
-       "@Coord!C94",
-       "@Coord!D94|n3",
-       "@Coord!E94|n3",
-       "@Coord!F94|sp1",
-       "@Coord!G94"
+       "@Coord!A99",
+       "@Coord!B99",
+       "@Coord!C99",
+       "@Coord!D99|n3",
+       "@Coord!E99|n3",
+       "@Coord!F99|sp1",
+       "@Coord!G99"
       ],
       [
-       "@Coord!A95",
-       "@Coord!B95",
-       "@Coord!C95",
-       "@Coord!D95|n3",
-       "@Coord!E95|n3",
-       "@Coord!F95|sp1",
-       "@Coord!G95"
+       "@Coord!A100",
+       "@Coord!B100",
+       "@Coord!C100",
+       "@Coord!D100|n3",
+       "@Coord!E100|n3",
+       "@Coord!F100|sp1",
+       "@Coord!G100"
       ],
       [
-       "@Coord!A96",
-       "@Coord!B96",
-       "@Coord!C96",
-       "@Coord!D96|n3",
-       "@Coord!E96|n3",
-       "@Coord!F96|sp1",
-       "@Coord!G96"
+       "@Coord!A101",
+       "@Coord!B101",
+       "@Coord!C101",
+       "@Coord!D101|n3",
+       "@Coord!E101|n3",
+       "@Coord!F101|sp1",
+       "@Coord!G101"
       ]
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Coord!A99"
+      "@Coord!A104"
      ]
     },
     {
@@ -5310,11 +5380,6 @@
       "層級名稱與版本／口徑／證據等級／備註"
      ],
      "rows": [
-      [
-       "@Coord!A69",
-       "@Coord!C69",
-       "@Coord!H69"
-      ],
       [
        "@Coord!A70",
        "@Coord!C70",
@@ -5399,6 +5464,31 @@
        "@Coord!A86",
        "@Coord!C86",
        "@Coord!H86"
+      ],
+      [
+       "@Coord!A87",
+       "@Coord!C87",
+       "@Coord!H87"
+      ],
+      [
+       "@Coord!A88",
+       "@Coord!C88",
+       "@Coord!H88"
+      ],
+      [
+       "@Coord!A89",
+       "@Coord!C89",
+       "@Coord!H89"
+      ],
+      [
+       "@Coord!A90",
+       "@Coord!C90",
+       "@Coord!H90"
+      ],
+      [
+       "@Coord!A91",
+       "@Coord!C91",
+       "@Coord!H91"
       ]
      ]
     },
@@ -5662,10 +5752,17 @@
       ],
       [
        "@Coord!A64",
-       "@Coord!B64",
+       "@Coord!B64|n3",
        "@Coord!C64",
        "@Coord!D64",
        "@Coord!E64"
+      ],
+      [
+       "@Coord!A65",
+       "@Coord!B65",
+       "@Coord!C65",
+       "@Coord!D65",
+       "@Coord!E65"
       ]
      ]
     },
