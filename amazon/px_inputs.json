@@ -176,6 +176,13 @@
    "symbol": "DOCN",
    "anchor": 12.85,
    "anchor_close": 66.760002
+  },
+  {
+   "sheet": "In",
+   "cell": "E34",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "AMZN"
   }
  ]
 }

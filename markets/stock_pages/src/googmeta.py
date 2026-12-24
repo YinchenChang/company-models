@@ -39,12 +39,17 @@ def build(cfg, argv):
     hyper.__dict__["build_gm"]("gm", argv)
 
 
+def edge(x):
+    """跨檔規則 (16)：合理的另一種讀法會跨評等時，頁首第一段直接寫明兩個評等都站得住。"""
+    f, a = x["fmt"], x["rating"](x["U"](x["tp_r1"]))
+    return "" if a == x["rate"] else f"<b>在門檻上，{x['rate']}與{a}都站得住，不宜單獨作為方向依據：拿掉自用 AI 的價值是 {f(x['tp_r1'], 0)}，{a}。</b>"
+
+
 def banner(x):
     f, u, rt, sp = x["fmt"], x["U"], x["rating"], x["spct"]
-    g = lambda v: f(v, 0).replace("-", "−")
-    return (f"<p>{x['P']} 現價 {f(x['px'], 2)} 美元（{x['px_date'][5:]} 收盤），加權目標價 <b>{f(x['tp'], 0)} 美元（{sp(x['up'])}）</b>，{x['rate']}。"
+    return (f"<p>{x['P']} 現價 {f(x['px'], 2)} 美元（{x['px_date'][5:]} 收盤），加權目標價 <b>{f(x['tp'], 0)} 美元（{sp(x['up'])}）</b>，{x['rate']}。" + edge(x) +
             f"兩種方法不一致：現金流折現 {f(x['tp_dcf'], 0)}（{rt(u(x['tp_dcf']))}）、分部加總 {f(x['tp_sotp'], 0)}（{rt(u(x['tp_sotp']))}）。"
-            f"<b>拿掉自用 AI 的價值是 {f(x['tp_r1'], 0)}，{rt(u(x['tp_r1']))}。</b>" + x["c"]["head"](x) + f"五年自由現金流扣股利 {g(x['gate'][1])} {hyper.MU}。</p>")
+            + x["c"]["head"](x) + "</p>")
 
 
 def finish(out, repl):

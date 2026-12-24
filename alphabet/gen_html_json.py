@@ -152,7 +152,7 @@ SPEC = {
   [OB, [["營收、利益與資本支出", _sel("F", lambda k: k.startswith("ob_")) + ["cx_ob"]],
         ["估值", ["waymo_val", "waymo_stake", "ob_val"]]]],
   [CO, [["股價、股數與資產負債（評價日）", _keys["A"]],
-        ["持股", _keys["B"] + ["eqm_oth", "spx_px", "spx_px0", "ant_pp", "hold_hc"]],
+        ["持股", _keys["B"] + ["eqm_oth", "spx_px", "spx_px0", "ant_pp", "hold_hc", "bb_up"]],
         ["折現率", ["rf", "beta_sa", "beta_gf", "blume_a", "beta", "erp", "kd_sp", "kd", "fin_lease", "wacc_adj", "tax_w", "g_tv", "ronic_sp"]],
         ["目標價規則", ["mid", "t_val", "t_q4", "tp_wA", "tp_wB", "tp_wC", "w_dcf", "px_date", "tp_date", "t_tgt", "w_ntm27", "cons_tp", "dps_tgt", "t_px0", "sbc_add", "tv_alt"]],
         ["損益與現金流", _keys["G"]],

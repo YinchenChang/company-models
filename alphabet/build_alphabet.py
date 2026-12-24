@@ -110,7 +110,7 @@ sec("A. 現價、股數與資產負債（評價日 2026-09-30；2026Q3 財報新
 inp("px", "現價（2026-11-20 收盤）", "US$", None, 265.29, None, "Verified",
     "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）GOOGL 265.29",
     "v0.3.10 為 11-13 收盤 295.77；v0.3.8～v0.3.9 為 11-05 收盤 282.57（Yahoo Finance、MarketAlleys 兩來源一致，docs/reports/20261105_收盤價_個股換價來源.md）。只影響上檔空間與評等（v0.3.1 起與 WACC、回購價脫鉤，見 px_val）。v0.3.7 現價 324.89（2026-10-28）、v0.3 316.80（2026-10-26）")
-inp("px_val", "評價日股價（2026-09-30 收盤；WACC 權益權重與回購價用）", "US$", None, 344.08, None, "Verified",
+inp("px_val", "評價日股價（2026-09-30 收盤；WACC 權益權重用）", "US$", None, 344.08, None, "Verified",
     "FinancialContent GOOGL 歷史股價 https://www.financialcontent.com/quote/NQ%3AGOOGL/historical（2026-10-29 讀取：9/30 收盤 344.08；同頁 10/07 350.50、10/23 320.21 與 StockAnalysis 相同）",
     "v0.3.1 新增：評價日市值權重（與評價日一致）；v0.3 以現價代用")
 inp("sh_out", "流通股數（2026-09-30，資產負債表股本說明）", "十億股", None, fv("sh.out.20260930") / 1000, None, "Verified", fs("sh.cover.20261021"),
@@ -148,10 +148,10 @@ def _ant_tp():
     tmp = cache + f".{os.getpid()}"; open(tmp, "w").write(repr(round(v, 4))); os.replace(tmp, cache)
     return round(v, 4)
 _ANT_TP = _ant_tp()
-sec("B. 持股（分部加總與 DCF 皆加入；上市者用市價、不折價；Waymo 等非上市 × (1 − 流動性折價)）")
+sec("B. 持股（分部加總與 DCF 皆加入；上市者用市價 × 80%〔hold_hc〕；Waymo 等非上市 × (1 − 流動性折價)）")
 inp("ant_px", "Anthropic 股價（2026-11-20 收盤；每週換價）", "US$", _ANT_TP, 88.910004, None, "Verified",
     "Yahoo Finance 日線收盤 ANT（markets/prices/closes_latest.csv；錨點 2026-11-20 88.910004）；2026-11-19 上市",
-    "v0.3.14：取代 Series H 投後估值 965 × 持股比例 12.5% ×(1 − 20%)。Anthropic 已上市，持股以市價計、不打流動性折價（同 SpaceX）；低＝本系列 Anthropic 模型自己的目標價（建置時讀 anthropic/dist）")
+    "v0.3.14：取代 Series H 投後估值 965 × 持股比例 12.5% ×(1 − 20%)。Anthropic 已上市，持股以市價計，再打八折（hold_hc；SpaceX 同）；低＝本系列 Anthropic 模型自己的目標價（建置時讀 anthropic/dist）")
 inp("ant_sh", "Google 持有 Anthropic 股數（上市與同時私募後）", "十億股", None, 1.774959745, None, "Verified",
     "Anthropic 424B4（SEC accession 0001628280-26-074944）Certain Stockholders 摘要：Google 1,774,959,745 股 Class N，占 Class N 31.5%、全部股本 13.4%（上市與同時私募後） https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
     "已含同時私募向公司買進的 120,481,927 股（每股 83 美元，約 10.0 十億美元；見 ant_pp）")
@@ -195,8 +195,8 @@ inp("cons_tp", "市場共識目標價（平均）", "US$", None, 429.12, None, "
     "StockAnalysis 預測頁 https://stockanalysis.com/stocks/googl/forecast/（2026-10-29 讀取，頁面仍為 2026-10-26 更新；61 位分析師；中位數 430、低 340、高 500）",
     "財報後（10-28 盤後）的修正尚未反映；賣方有承銷關係，只作對照")
 
-inp("dps_tgt", "評價日到目標時點的每股股利（推到目標價時扣除）", "US$", None, "=dps/4+dps*(1+dps_g)*(1-w_ntm27)", None, "Derived", "Q4 26 一季＋2027 年至目標時點（修正一 F6）")
-inp("t_px0", "現價日（2026-11-20）的年份小數", "年", None, "=2026+(px_date-DATE(2025,12,31))/365", None, "Derived", "只供對照（v0.3.1 起回購均價改用評價日股價 px_val × (1＋ke)^(期中 − t_val)）")
+inp("dps_tgt", "評價日到目標時點的每股股利（推到目標價時扣除）", "US$", None, "=dps/4+dps*(1+dps_g)*(tp_date-DATE(2026,12,31))/365", None, "Derived", "Q4 26 一季＋2027 年至目標時點（修正一 F6）")
+inp("t_px0", "現價日（2026-11-20）的年份小數", "年", None, "=2026+(px_date-DATE(2025,12,31))/365", None, "Derived", "只供對照（v0.3.14 起回購均價＝現價 ×（1＋bb_up））")
 inp("mb_ttm", "分部利益率起點（2＝2026Q3 單季；1＝近四季；0＝9M26）", "x", 0, 2, 1, "Interested-party", "2026Q3 新聞稿分部表（[Interested-party]）：Google Services 營業利益 39.157 ÷ 營收 96.302、Google Cloud 11.121 ÷ 30.709；折舊按營收分攤（[Derived]）",
     "v0.3.14：改用最近一季實績，與 Alphabet 層級費用率（abc_rate，v0.3.5 起已用 Q3）及評價日折舊同一季；v0.3.13 以前為 9M26。兩個分部一起換：Services 下降、Cloud 上升", judg=True)
 inp("internal_ai_reading", "自用 AI 讀法（2＝主值：自用 AI 價值中性，計影子效益；1＝敏感度：只計成本）", "x", 1, 2, None, "Assumed",
@@ -217,6 +217,9 @@ _ps = json.load(open(os.path.join(HERE, "data", "peers_subs_20261120.json"), enc
 PEERL = {"ads": [(p["ticker"], p["name"], p["ntmEvEbitda"]) for p in _pa],
          "subs": [(p["ticker"], p["name"], p["ntmEvEbitda1007"] if _OLDP else p["ntmEvEbitda"]) for p in _ps],
          "cloud": [(p["ticker"], p["name"], p["ntmEvEbitda"]) for p in _pc]}
+if not _OLDP:      # v0.3.14：Oracle、Salesforce 與 Microsoft、Amazon 模型用同一個倍數（分離淨負債換價；已含最新收盤，不列 px_inputs.json）
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "microsoft")); import peers_evsep as _EVS  # noqa: E402
+    PEERL["cloud"] = [(t, n, _EVS.ntm(t) if t in _EVS.IDS else x) for t, n, x in PEERL["cloud"]]
 for grp, lst in PEERL.items():
     for tkr, nm, x in lst:
         inp(f"pm_{grp}_{tkr.lower()}", f"{PEERS[grp][0]}：{nm}（{tkr}）NTM EV/EBITDA", "x", None, x, None, "Derived", PEERS[grp][1], "EV（StockAnalysis）÷ NTM EBITDA（MarketScreener 共識 FY1／FY2 時間加權）")
@@ -257,7 +260,7 @@ inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=ED
 inp("spx_px", "SpaceX 股價（2026-11-20 收盤；每週換價）", "US$", None, 127.790001, None, "Verified", "Yahoo Finance 日線收盤 SPCX（markets/prices/closes_latest.csv；錨點 2026-11-20 127.790001）", "v0.3.13 以前持股停在 9-30 公允價值")
 inp("spx_px0", "SpaceX 股價（2026-09-30 收盤；與 10-Q 公允價值同日）", "US$", None, 150.86, None, "Verified", "spacex/data/inputs/in.csv px_val（2026-09-30 收盤）", "持股現值＝spacex × spx_px ÷ spx_px0（股數不變；75.2 ÷ 150.86 ≈ 4.98 億股）")
 inp("ant_pp", "Anthropic 上市時同時私募的付款（2026-11；評價日 9-30 之後，尚未從現金扣除）", "US$B", None, 10.0, None, "Verified", "Anthropic 424B4：Google LLC will purchase 120,481,927 shares … for approximately $10.0 billion（每股 83 美元）", "持股股數已含這批股票，因此 DCF 的持股要減掉 9-30 之後才付的這筆現金；分部加總的淨現金已由 anth_2H 扣除")
-inp("hold_hc", "上市持股（Anthropic、SpaceX）變現折讓：稅與大額賣出的折價", "%", None, 0.0, 0.21, "Assumed", "基準 0：與 SpaceX 既有口徑、10-Q 公允價值一致；高＝市值全額乘 21% 聯邦稅率（上限，未扣取得成本）", "Google 占 Anthropic 13.4%，一次賣出會壓低價格；鎖股期內不能賣", judg=True)
+inp("hold_hc", "上市持股（Anthropic、SpaceX）折價（約等於處分稅）", "%", 0.0, 0.2, 0.3, "Assumed", "424B4：持股超過 0.5% 的股東鎖定最長 365 天；處分利得約課 21% 聯邦稅，持股成本相對市值很小", "扣掉兩成大約只夠付處分稅，鎖定期與大額賣出的壓價沒有另外打折。Anthropic、SpaceX 用同一格；Microsoft、Amazon、Alphabet、Meta 四檔同一規則（低–高 0%–30%）", judg=True)
 inp("meta_px", "META 股價（2026-11-20 收盤；每週換價）", "US$", None, 560.840027, None, "Verified", "Yahoo Finance 日線收盤 META（markets/prices/closes_latest.csv）", "1:1 Class C 股票股利原訂 2027-01-19 生效後配發；公司 2026-11-23 的 8-K 說明，德拉瓦州股東訴訟（預計 2027-04-19 開庭）審理期間暫不發行，所以 1 月不會除權。恢復配發、除權時，本列股價與 meta_sh 要一起調整（每股減半、股數加倍，市值不變）")
 inp("meta_sh", "META 股數＝流通股數＋強制轉換特別股", "十億股", None, _MF_SH, None, "Verified", "meta/data/meta_facts_2026q3.json sh.out.20261016（10-Q 封面）＋強制轉換特別股上限 0.020", "46M 股遠期出售尚未交割，現金與股數都不計")
 inp("meta_nd", "META 淨負債＝票據面額＋融資租賃 − 現金與有價證券 − 特別股淨額", "US$B", None, _MF_ND, None, "Derived", "meta/data/meta_facts_2026q3.json（2026-09-30 票據面額、現金、有價證券；10-29 特別股淨額）；融資租賃 1.184（2025 10-K）")
@@ -266,7 +269,8 @@ for i_, y_, v_ in ((0, 26, 144.544), (1, 27, 180.579), (2, 28, 221.948)):
     inp(f"meta_e{y_}", f"META 共識 EBITDA FY20{y_}（含股權報酬加回）", "US$B", None, v_, None, "Interested-party", "MarketScreener（meta/data/consensus_meta_20261030.json；頁面 2026-10-08，第三季財報前）", "財報後的共識因讀取額度未能更新；第三季獲利率下降，財報後共識較可能下修，倍數會略高" if i_ == 0 else "")
 _NTM = lambda a, b, c: f"IF(px_date<=DATE(2026,12,31),(DATE(2026,12,31)-px_date)/365*{a}+(1-(DATE(2026,12,31)-px_date)/365)*{b},(DATE(2027,12,31)-px_date)/365*{b}+(1-(DATE(2027,12,31)-px_date)/365)*{c})"
 inp("mult_meta_core", "META 本業 NTM EV/EBITDA＝（市值＋淨負債 − 非本業持股）÷ NTM 共識 EBITDA", "x", None, "=(meta_px*meta_sh+meta_nd-meta_nc)/(" + _NTM("meta_e26", "meta_e27", "meta_e28") + ")", None, "Derived", "上列各格；NTM＝股價基準日起 12 個月，依天數在相鄰兩個年度間加權（跨年自動換年度）", "Reality Labs 的虧損留在 EBITDA 內（GOOGL 同樣保留 Other Bets 虧損），兩家口徑相同")
-inp("mult_ads_own", "Alphabet 自身本業 NTM EV/EBITDA（Sens 與 Meta 模型同口徑對照）", "x", None, "=(px*(sh_out+conv_sh)+debt_0+fin_lease-cash_0-(ant_sh*ant_px+spacex*spx_px/spx_px0+oth_eq+eqm_oth-ant_pp))/(" + _NTM("c_ebitda_26", "c_ebitda_27", "c_ebitda_28") + ")", None, "Derived", "上列各格與 A、B 節；NTM 加權同上", "市值扣掉 Anthropic、SpaceX 等持股市價後才是廣告＋雲端本業的價格；Waymo 與其虧損留在內")
+inp("mult_ads_own", "Alphabet 自身本業 NTM EV/EBITDA（Sens 與 Meta 模型同口徑對照）", "x", None, "=(px*(sh_out+conv_sh)+debt_0+fin_lease-cash_0-((ant_sh*ant_px+spacex*spx_px/spx_px0)*(1-hold_hc)+oth_eq+eqm_oth-ant_pp))/(" + _NTM("c_ebitda_26", "c_ebitda_27", "c_ebitda_28") + ")", None, "Derived", "上列各格與 A、B 節；NTM 加權同上", "市值扣掉 Anthropic、SpaceX 等持股市價後才是廣告＋雲端本業的價格；Waymo 與其虧損留在內")
+inp("bb_up", "回購均價高於現價的幅度", "%", None, 0.15, None, "Assumed", "跨檔一致：預測期回購均價＝現價 × 1.15（與記憶體三檔相同）", "v0.3.13 以前由 9-30 股價 344.08 按股權成本逐年上推，股價下跌後偏高；影響約 0.1 美元")
 
 sec("D. 命題模組：AI 容量（沿用 v0.2.2；總 AI MW＝對外 MW ÷ 對外比例）")
 inp("ext_sh", "對外比例（Google Cloud 客戶 MW ÷ AI 總 MW）", "%", 0.25, 0.30, 0.40, "Assumed", fs("mw.extShare.2026q2") if "mw.extShare.2026q2" in F else "事實總帳 mw.extShare（v0.1a 區間 25%–40%）",
@@ -307,8 +311,8 @@ inp("tpu_cf", "TPU 每 MW IT 資本支出係數（＝Tokenomics TPU 持有成本
     "v0.3.1：IT 資本支出與持有成本同比例（持有成本以資本回收為主）；Tokenomics 未單列 TPU 每 GW 資本支出", "敏感度時與 tpu_f 同側")
 
 sec("E. 命題模組：每 MW 價格（k＝證據價格 ÷ Tokenomics 同世代成本；沿用 v0.2.2 kspec.py）")
-inp("kl_px", "長約證據價格（判斷倍數 0.75 × v5.27 VR200 12.762）", "US$m/MW-年", 7.6572, 9.5715, None, "Assumed",
-    "legacy_v0.2/company.json pricing.kEvidence long.base／long.low（data/kevidence_alphabet_20261008.json kspecInputs）", "不是觀察到的市場價格；分母＝VR200 IF_HoldEcon")
+inp("kl_px", "長約證據價格：IREN–Microsoft GB300 五年約（與 Amazon、Microsoft 模型同一筆）", "US$m/MW-年", 6.534, 9.7, None, "Analogy",
+    "microsoft/data/kevidence_microsoft_20261008.json｜lc.iren：合約總額 97 億美元 ÷ 5 年 ÷ 200 MW", "v0.3.14：取代判斷值 9.5715（0.75 × 12.762）。這是 Microsoft 付給租賃商的價格，不是 Google Cloud 的實收；分母＝GB300 IF_HoldEcon；低＝判斷倍數 0.60")
 inp("ks_px", "現貨證據價格（Silicon Data H100 指數）", "US$/GPU-hr", None, 2.82, 4.858, "Verified",
     "Silicon Data H100 Index（2026-10-06）https://www.silicondata.com/products/silicon-index/h100；高＝GCP a3-highgpu-8g 3 年預留 4.858（Interested-party）", "分母＝IF_GPUhrEcon｜H100；C1 三家一致")
 inp("long_sh", "長約占比", "%", 0.4, 0.6, 0.8, "Assumed", V22 + " pricing.longShare（Cloud 積壓以多年期大客戶為主）")
@@ -638,7 +642,7 @@ def tscal(key, label, unit, formula, fmt="0.000", note=""):
     global r
     TH.cell(r, 1, label); TH.cell(r, 2, unit); TH[f"C{r}"] = formula; TH[f"C{r}"].number_format = fmt; TH.cell(r, NOTE_C, note)
     dn(key, f"Thesis!$C${r}"); T[key] = r; r += 1
-tscal("k_long", "k_長約＝長約證據價格 ÷ IF_HoldEcon｜VR200", "x", "=kl_px/he_vr", note="kspec.py（v0.2.2）：證據價格不變、分母隨 Tokenomics 快照")
+tscal("k_long", "k_長約＝長約證據價格 ÷ IF_HoldEcon｜GB300（合約實際世代；三檔同值）", "x", "=kl_px/he_b3", note="v0.3.14：分母由 VR200 改為合約實際世代 GB300，與 Amazon、Microsoft 模型相同")
 tscal("k_spot", "k_現貨＝H100 現貨指數 ÷ IF_GPUhrEcon｜H100", "x", "=ks_px/gpuhr_h", note="C1：MAG 三家一致")
 tscal("k_blend", "混合 k＝長約占比 × k_長約＋(1 − 長約占比) × k_現貨", "x", "=long_sh*k_long+(1-long_sh)*k_spot", note="v0.2.2 為 1.201")
 tscal("tpu_adj", "TPU 收入錨調整＝1 − TPU 占比 ×(1 − TPU 係數)", "x", "=1-tpu_sh*(1-tpu_f)", note="基準 1（C2：TPU × 1.0）")
@@ -1059,7 +1063,7 @@ for s in "ABC":
     cput(s, "dopen", "期初債務", "US$B", {"1H": "=debt_ye25", **{p: f"={COL[prevp(p)]}{r + 1}" for p in FC}}, note="2025-12-31 面額 49.085（事實總帳 debt.face.fy2025）")
     cput(s, "dend", "期末債務", "US$B", {"1H": "=debt_0", **{p: f"={COL[p]}{C['dopen']}-{COL[p]}{C['mat']}+{COL[p]}{C['newd']}+{COL[p]}{C['plug']}" for p in FC}}, note="9M26＝10-Q 2026Q3 Note 6 面額 127.485 [Verified]")
     cput(s, "nc", "淨現金（現金 − 債務）", "US$B", {p: f"={COL[p]}{C['cend']}-{COL[p]}{C['dend']}" for p in ["1H"] + FC})
-    cput(s, "bpx", "回購均價（評價日股價 × (1＋ke)^年數）", "US$", {**{p: f"=px_val*(1+ke)^({PY[p]}+mid-t_val)" for p in ANN}, "2H": "=px_val"}, "0.00")
+    cput(s, "bpx", "回購均價（現價 ×（1＋bb_up））", "US$", {**{p: "=px*(1+bb_up)" for p in ANN}, "2H": "=px*(1+bb_up)"}, "0.00")
     r += 1
 widths(CF)
 CF.freeze_panes = "C4"
@@ -1180,7 +1184,7 @@ vput("ev", "企業價值 EV（主值，依 internal_ai_reading）", S3(lambda s:
 vput("tvsh", "  其中：終值占 EV（主值）", S3(lambda s: f"=({X3(s)}{VR_['pvtv']}+(internal_ai_reading=2)*{X3(s)}{VR_['pvstv']})/{X3(s)}{VR_['ev']}"), "0.0%")
 vput("nc0", "＋淨現金（評價日：現金 − 債務 − 融資租賃）", ["=cash_0-debt_0-fin_lease"] * 3)
 vput("hold", "＋持股（Anthropic 股數 × 市價＋SpaceX 市價，皆 ×(1 − hold_hc)；− 9-30 後私募付款；＋其他上市權益證券＋權益法及其他投資〔帳面〕）", ["=(ant_sh*ant_px+spacex*spx_px/spx_px0)*(1-hold_hc)-ant_pp+oth_eq+eqm_oth"] * 3,
-     note='="其中 Anthropic "&TEXT(ant_sh*ant_px,"0.0")&"（17.75 億股 × "&TEXT(ant_px,"0.00")&"）、SpaceX "&TEXT(spacex*spx_px/spx_px0,"0.0")')
+     note='="折價前 Anthropic "&TEXT(ant_sh*ant_px,"0.0")&"（17.75 億股 × "&TEXT(ant_px,"0.00")&"）、SpaceX "&TEXT(spacex*spx_px/spx_px0,"0.0")&"；折價 "&TEXT(hold_hc,"0%")')
 vput("dl", "− 類債（應計罰款）", ["=fines"] * 3, note="修正三：非控制權益（10-Q 2026Q3 6.9；主要為 Waymo 少數股東）不再扣除——Waymo 已以 Alphabet 持股 × 投後估值計（投後估值含 Waymo 自身現金）")
 vput("obv", "＋Other Bets（Waymo 估值 × 持股 ×(1 − 折價)）", ["=ob_val"] * 3, note="DCF 現金流排除全部 Other Bets；非 Waymo 的 Other Bets 以價值 0、虧損 0 計")
 _tt = DC["A"]["t"]
@@ -1224,8 +1228,9 @@ vput("mult_adsx", "Search、YouTube、Alphabet 層級採用倍數（ads_mode：0
 dn("mult_adsx", f"Val!$B${VR_['mult_adsx']}")
 r += 1
 hdr(V, r, ["分部／產品線（NTM EBITDA，SBC 加回）", "情境 A", "情境 B", "情境 C", "倍數與說明", "EV：A", "EV：B", "EV：C"]); r += 1
-NT = lambda s, k: f"(w_ntm27*PL!H{PR_[s][k]}+(1-w_ntm27)*PL!I{PR_[s][k]})"
-NTT = lambda k: f"(w_ntm27*Thesis!H{T[k]}+(1-w_ntm27)*Thesis!I{T[k]})"
+W29 = "MAX(0,(tp_date-DATE(2027,12,31))/365)"      # 目標時點跨進 2028 年後，NTM 改含 FY2029（隨每週換價自動移動）
+NT = lambda s, k: f"(w_ntm27*PL!H{PR_[s][k]}+(1-w_ntm27-{W29})*PL!I{PR_[s][k]}+{W29}*PL!J{PR_[s][k]})"
+NTT = lambda k: f"(w_ntm27*Thesis!H{T[k]}+(1-w_ntm27-{W29})*Thesis!I{T[k]}+{W29}*Thesis!J{T[k]})"
 SB = lambda s, k: f"+sbc_r*{NT(s, k)}"
 LINES = [("yt", "YouTube ads（營收 × m_yt＋SBC）", lambda s: f"={NT(s, 'yt')}*m_yt{SB(s, 'yt')}", "mult_adsx", "搜尋／YouTube 倍數"),
          ("net", "Google Network（營收 × m_net＋SBC）", lambda s: f"={NT(s, 'net')}*m_net{SB(s, 'net')}", "mult_ads", "六家廣告中位數"),
@@ -1409,7 +1414,7 @@ SENS_CASES = [
     ("pace", "AI MW 新增速度", "lo", "hi", "基準 × 2/3／× 1.5"),
     ("c10_win", "C10 校準視窗改用下半年（Q4 公式 × 2＝指引 − 上半年）", None, "hi", f"FY2026 全年 → 2H26 平均季速：速度 {PACE['pace']:,.1f} → {PACE.get('pace_h2', 0):,.1f}"),
     ("c10_g", "C10 指引取區間兩端（195／205）", "lo", "hi", f"中點 200 → 195／205：速度 {PACE.get('pace_g195', 0):,.1f}／{PACE.get('pace_g205', 0):,.1f}"),
-    ("kl_px", "k：長約價格（低＝判斷倍數 0.60）", "lo", None, "長約 0.75 → 0.60"),
+    ("kl_px", "k：長約價格（低＝判斷倍數 0.60）", "lo", None, "長約 0.891 → 0.60 倍持有成本"),
     ("ks_px", "k：現貨價格（高＝GCP 牌價）", None, "hi", "2.82 → 4.858 US$/GPU-hr"),
     ("tpu_f", "TPU 係數（收入與資本支出雙邊；Tokenomics 低端／舊 C2 口徑）", "lo", "hi", "0.70 → 0.65／1.0（同時改 tpu_cf；pace 不重解）"),
     ("tpu_fo", "TPU 收入係數改用產出比（資本支出仍用持有比）", *((None, "hi") if _out[1] > _hold[1] else ("lo", None)), f"收入 {_hold[1]:.2f} → IF_NonNV_Out_TPU {_out[1]:.2f}（{Q1NOTE}）"),
@@ -1478,8 +1483,8 @@ SENS_CASES += [
     ("dil", "股數年稀釋", *_lohi("dil")),
     ("wc_k", "營運資金變動 ÷ 營收增量", *_lohi("wc_k")),
     ("kd_sp", "AA 公司債利差（債務成本）", *_lohi("kd_sp")),
-    ("ant_px", "Anthropic 持股改用本系列自己的目標價", *_lohi("ant_px")),
-    ("hold_hc", "上市持股（Anthropic、SpaceX）變現折讓 21%", *_lohi("hold_hc")),
+    ("ant_px", "Anthropic 持股改用本系列自己的目標價", "lo", None, f"市價 → {_INR['ant_px'][3]:.2f} 美元"),
+    ("hold_hc", "上市持股（Anthropic、SpaceX）折價", *_lohi("hold_hc")),
     ("phi_q4", "Q4 26 批次當期折舊比例", *_lohi("phi_q4")),
     ("cip_f26", "在建工程 Q4 26 轉入比例", *_lohi("cip_f26")),
     ("conv_sh", "強制轉換特別股轉換股數", *_lohi("conv_sh")),
@@ -1610,7 +1615,7 @@ for col, w in zip("ABCDEF", [6, 80, 12, 70, 18, 60]): SO.column_dimensions[col].
 
 # =====================================================================================================
 # README
-RD["A1"] = "Alphabet（GOOGL）個股模型 v0.3.14（2026-12-25；v0.3.14 依公司第三季實績修正起點：Anthropic 與 SpaceX 持股改用市價、Google Services 成長與兩個分部利益率用 2026Q3 單季、評價日折舊用 2026Q3 × 4、廣告倍數改為大型廣告平台互比〔本業倍數〕、目標時點改為股價基準日＋12 個月；v0.3.13 依 10-Q 更正淨現金橋：權益法及其他投資 7.061 計入、融資租賃到期表改 9 月底、分部加總不再重複扣除已付租賃本金〔Gemini G-A01 第 18 批〕；v0.3.12：v0.3.12 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.11 只換現價與同業報價為 2026-11-20 收盤 265.29〔工作單 px1120〕，其餘輸入不變；v0.3.10 只換現價為 2026-11-13 收盤 295.77〔工作單 px1113〕；v0.3.9 版面 v1.3＋RevDCF 頁＋Coord 頁〔三層協調〕，數值不變；v0.3.8 只換現價為 2026-11-05 收盤 282.57，目標價不變；v0.3.7 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；v0.3.6：2026Q3 季度滾動＋10-Q 補入＋Tokenomics v21.10；外部稽核優化 W3-5〔2026-11-23〕換 Tokenomics " + TKV + " 快照，基準數值不變）— 命題模組＋官方營收分部 → 損益表"
+RD["A1"] = "Alphabet（GOOGL）個股模型 v0.3.14（2026-12-25；v0.3.14 依公司第三季實績修正起點：Anthropic 與 SpaceX 持股改用市價 × 80%、Google Services 成長與兩個分部利益率用 2026Q3 單季、評價日折舊用 2026Q3 × 4、廣告倍數改為大型廣告平台互比〔本業倍數〕、目標時點改為股價基準日＋12 個月；v0.3.13 依 10-Q 更正淨現金橋：權益法及其他投資 7.061 計入、融資租賃到期表改 9 月底、分部加總不再重複扣除已付租賃本金〔Gemini G-A01 第 18 批〕；v0.3.12：v0.3.12 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.11 只換現價與同業報價為 2026-11-20 收盤 265.29〔工作單 px1120〕，其餘輸入不變；v0.3.10 只換現價為 2026-11-13 收盤 295.77〔工作單 px1113〕；v0.3.9 版面 v1.3＋RevDCF 頁＋Coord 頁〔三層協調〕，數值不變；v0.3.8 只換現價為 2026-11-05 收盤 282.57，目標價不變；v0.3.7 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；v0.3.6：2026Q3 季度滾動＋10-Q 補入＋Tokenomics v21.10；外部稽核優化 W3-5〔2026-11-23〕換 Tokenomics " + TKV + " 快照，基準數值不變）— 命題模組＋官方營收分部 → 損益表"
 RD["A3"] = "命題：AI 改變搜尋之後，Google Search 的變現能否守住，同時 Google Cloud（含 TPU）能否把翻倍的資本支出變成營收；資本支出與 2026 年股權發行後的每股價值是否高於現價。"
 RD["A4"] = "核心問題：Search & other 在 C 情境（AI 助理分流、每次查詢變現下降）下 FY2028 營收與利益率會掉多少，Cloud 的 AI 營收能否抵銷；加計 AI 折舊與股權發行後的每股價值。"
 VB = lambda k, c="B": f"Val!{c}{VR_[k]}"
