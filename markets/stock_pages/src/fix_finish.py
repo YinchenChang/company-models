@@ -19,12 +19,14 @@ val = lambda lab: next(r["value"] for r in L if r["fig"] == "橫幅" and r["labe
 px, tp = val("現價"), val("加權目標價")
 t = open(page, encoding="utf-8").read()
 mver = re.search(r"｜模型 (v[\d.]+)｜現價日 (\d{4}-\d\d-\d\d)", t)
-f = lambda v: f"{v:,.0f}" if abs(v) >= 100 else f"{v:,.2f}"
+f = lambda v: f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.2f}".rstrip("0").rstrip(".") if abs(v) >= 100 else f"{v:,.2f}"
 p = lambda u: f"{u:+.1%}".replace("-", "−")
 e = H.escape
 b0 = d["prev"]; u0, u1 = b0["tp"] / px - 1, tp / px - 1
+r0, r1 = b0.get("rating") or rating(u0), d.get("rating") or rating(u1)   # 註記檔可指定「收支不足」等不由上檔空間決定的評等
+rt = f"評等維持<b>{r1}</b>" if r0 == r1 else f"評等由{r0}改為<b>{r1}</b>"
 trs = "".join("<tr>" + "".join(f'<td class="{"n" if i == 4 else ""}">{e(c)}</td>' for i, c in enumerate(r)) + "</tr>" for r in d["rows"])
-box = (f'<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價由 {f(b0["tp"])} 改為 <b>{f(tp)}</b>，上檔空間由 {p(u0)} 改為 <b>{p(u1)}</b>，評等由{rating(u0)}改為<b>{rating(u1)}</b>（同以 {mver[2]} 收盤 {f(px)} 計；模型 {b0["ver"]} → {mver[1]}）。{e(d["why"])}</p>'
+box = (f'<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價由 {f(b0["tp"])} 改為 <b>{f(tp)}</b>，上檔空間由 {p(u0)} 改為 <b>{p(u1)}</b>，{rt}（同以 {mver[2]} 收盤 {f(px)} 計；模型 {b0["ver"]} → {mver[1]}）。{e(d["why"])}</p>'
        '<div class="tw"><table><thead><tr><th>假設</th><th>修正前</th><th>修正後（低–高）</th><th>依據強度</th><th class="n">只改這一項的上檔</th></tr></thead><tbody>' + trs + "</tbody></table></div>"
        f'<p><b>最脆弱的假設：</b>{e(d["weak"])}</p><p><b>獨立挑戰：</b>{e(d["check"])}</p></div><!--/FIXNOTE-->\n')
 assert t.count("<nav>") == 1
@@ -47,4 +49,4 @@ for r in rows[1:]:
 else:
     raise SystemExit(f"manifest 沒有 {key}")
 csv.writer(open(m, "w", encoding="utf-8", newline=""), lineterminator="\r\n" if b"\r\n" in raw else "\n").writerows(rows)
-print(key, d["ver"], f(tp), p(u1), rating(u1))
+print(key, d["ver"], f(tp), p(u1), r1)
