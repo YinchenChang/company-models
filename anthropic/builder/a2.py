@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 
+import revest
 from common import F_BOLD, F_CALC, F_NOTE, FILL_SEC, header, nm, put, title
 
 YEARS = (2025, 2026, 2027, 2028, 2029, 2030)
@@ -31,7 +32,7 @@ CHAINS = {
 }
 FMT = {"$B": "#,##0.000", "T": "#,##0", "M": "#,##0.000", "比例": "0.0%", "比例/年": "0.0%", "$/M": "0.000", "$/月": "0.00", "倍": "0.000",
        "日期": "0", "任務/日": "0.00", "K tok/任務": "#,##0.0", "十億任務": "#,##0.00", "$B/年": "#,##0.000"}
-TOK = re.compile(r"«(?:(D|R|C|K|F|X):)?([A-Za-z0-9_]+)(?:@(p|[D-I]|\$|R))?»")
+TOK = re.compile(r"«(?:(D|R|C|K|F|X|V):)?([A-Za-z0-9_]+)(?:@(p|[D-I]|\$|R))?»")
 
 
 class Sheet:
@@ -198,8 +199,9 @@ def build(ctx):
     R.add("sub", "訂閱合計", "$B", lambda i, c: "=«sub_cons»+«sub_seat»", "", name="REV_Sub")
 
     R.section("七、API 營收（$B＝計費 token（T）× 組合有效單價 ÷ 1000）")
-    R.add("calib", "API 營收校準值（2025＝SRC 用量計價營收；2026＝總額基準 − 訂閱 − 其他 − 廣告）", "$B",
-          [f"={S('rev_mix_2025_consumption')}", "=«target»-«sub»-«other»-«ads»"] + [None] * 4, "Demand 的 2025、2026 API token 由此倒推（唯一倒推項）")
+    R.add("calib", "API 營收校準值（2025＝SRC 用量計價營收；2026＝總額基準 − 訂閱 − 其他 − 廣告；2027 起＝RevEst 營收總額估計 − 訂閱 − 其他 − 廣告）", "$B",
+          [f"={S('rev_mix_2025_consumption')}", "=«target»-«sub»-«other»-«ads»"] + ["=«V:tot»-«sub»-«other»-«ads»"] * 4,
+          "Demand 的 API token 由此倒推（唯一倒推項）；v0.3.0 起 2027–2030 亦同（rev_est_switch＝0 時回到舊做法）")
     R.add("api", "API 營收", "$B", lambda i, c: f"=«D:api_tok»*«mixprice»/{m2b}", "計費 token × 組合有效單價", name="REV_API")
     for t, tz, T in TIERS:
         R.add(f"api_{t}", f"API 營收：{tz}", "$B", lambda i, c, t=t: f"=«D:api_tok_{t}»*«ep_{t}»/{m2b}", "", name=f"REV_API_{T}")
@@ -295,7 +297,7 @@ def build(ctx):
     Dm = Sheet(wb, "Demand", "D", "D", years,
                "Demand — 需求：個人方案人數、企業席位、任務類別 × 每任務 token × 層級組合；API 任務數 × 每任務 token；token 量（DEM_Tok_*：層級 × 付費／免費）",
                "2025：個人付費人數＝個人訂閱營收 ÷ 加權月費（D14 校準）；企業席位同理；免費＝2025 月活 − 個人付費；API token＝API 營收 ÷ 組合有效單價（唯一倒推）。"
-               "2026：API token 由半校準總額倒推（D15 r2）。2027 起 API＝任務數 ×（1＋成長）× 價格反應 (p/p前)^ε × 每任務 token（同 OpenAI v0.6）。",
+               "2026：API token 由半校準總額倒推（D15 r2）。v0.3.0 起 2027–2030 的 API 營收＝RevEst 營收總額估計 − 訂閱 − 其他，token 與任務數為結果；舊做法（任務數成長沿用 OpenAI 模型）保留在 rev_est_switch＝0。",
                "人數 M＝百萬；token T＝10^12；每任務 K token＝千 token；API 任務數＝十億。訂閱與免費 token 不產生營收，只供 A3 算力（推論 GW）。")
     Dm.section("一、方案組合與人數（M，FY 平均）")
     for k25, k26, p in (("cons_mix_pro_2025", "cons_mix_pro_2026", "pro"), ("cons_mix_max5_2025", "cons_mix_max5_2026", "max5")):
@@ -351,7 +353,7 @@ def build(ctx):
     Dm.add("code_share", "程式代理占訂閱、席位與 Free token（D4：Claude Code 不另立營收線）", "比例",
            lambda i, c: "=(«ct_code_paid»+«ct_code_free»)/«tok_sub»", "Claude Code 營收落在 Max、Team Premium 訂閱與 API 用量")
 
-    Dm.section("三、API 需求：任務數 × 每任務 token（2025、2026 由營收倒推；2027 起任務成長 × 每任務 token 成長 × 價格反應）")
+    Dm.section("三、API 需求：任務數 × 每任務 token（各年由營收倒推；v0.3.0）")
     Dm.add("api_b", "價格反應底數 p/p前（API 組合有效單價）", "倍", lambda i, c: None if i == 0 else "=«R:mixprice»/«R:mixprice@p»",
            "價格反應只在年度 ≥ 彈性起算年（Inputs 2027）生效：底數^(ε ×（年度 ≥ 起算年））")
     ek, en = I("api_elast_k"), I("api_elast_n")
@@ -359,11 +361,11 @@ def build(ctx):
            lambda i, c: f"={I('api_k_base')}" if i == 0 else f"=«api_k@p»*(1+{by_year('api_gk', i)})*«api_b»^({ek}*({c}$6>={start}))",
            "層級正規化（只影響任務數與每任務 token 的拆分，不影響營收）；之後 ×（1＋成長）× 價格反應")
     Dm.add("api_n", "API 任務數", "十億任務",
-           lambda i, c: "=«api_tok»/«api_k»" if i < 2 else f"=«api_n@p»*(1+{by_year('api_gn', i, 2027)})*«api_b»^({en}*({c}$6>={start}))",
-           "2025、2026＝計費 token ÷ 每任務 token；2027 起 ×（1＋成長）× 價格反應")
-    Dm.add("api_tok", "API 計費 token", "T", lambda i, c: f"=«R:calib»*{m2b}/«R:mixprice»" if i < 2 else "=«api_n»*«api_k»",
-           "2025、2026：API 營收校準值 ÷ 組合有效單價（D14、D15 r1）；之後＝任務數 × 每任務 token", name="DEM_Tok_API")
-    Dm.add("api_gn", "API 任務數年增率（2026＝半校準隱含值）", "比例/年", lambda i, c: None if i == 0 else "=(«api_n»-«api_n@p»)/«api_n@p»", "2027 起含價格反應", name="DEM_ApiTaskGrowth")
+           lambda i, c: "=«api_tok»/«api_k»",
+           "計費 token ÷ 每任務 token（v0.3.0 起各年皆為結果；舊做法的任務數在 RevEst 第三節）")
+    Dm.add("api_tok", "API 計費 token", "T", lambda i, c: f"=«R:calib»*{m2b}/«R:mixprice»" if i < 2 else f"={I('rev_est_switch')}*«R:calib»*{m2b}/«R:mixprice»+(1-{I('rev_est_switch')})*«V:oldn»*«api_k»",
+           "API 營收校準值 ÷ 組合有效單價（D14、D15 r1；v0.3.0 起 2027–2030 亦同）；rev_est_switch＝0 時 2027 起＝舊任務數 × 每任務 token", name="DEM_Tok_API")
+    Dm.add("api_gn", "API 任務數年增率（2026 起＝隱含值）", "比例/年", lambda i, c: None if i == 0 else "=(«api_n»-«api_n@p»)/«api_n@p»", "v0.3.0 起為營收估計的結果，不是輸入", name="DEM_ApiTaskGrowth")
     for t, tz, T in TIERS:
         Dm.add(f"api_tok_{t}", f"API token：{tz}", "T", lambda i, c, t=t: f"=«api_tok»*«R:mix_{t}»", "計費 token × 層級組合（Revenue）", name=f"DEM_Tok_API_{T}")
 
@@ -404,11 +406,14 @@ def build(ctx):
     for key in ev_rng:
         extra[f"EVM_{key}"] = evm(key)
         extra[f"EVC_{key}"] = evc(key)
+    V = revest.build_sheet(ctx, Sheet, years)
+    ctx.P["revest"] = V
     R.resolve(extra)
     Dm.resolve()
+    V.resolve()
     # 頁序：Demand 在 Revenue 之前（因果鏈）
     wb.move_sheet("Demand", offset=-1)
-    for sh, wB in ((Dm.ws, 52), (R.ws, 60)):
+    for sh, wB in ((Dm.ws, 52), (R.ws, 60), (V.ws, 52)):
         sh.column_dimensions["A"].width = 7
         sh.column_dimensions["B"].width = wB
         sh.column_dimensions["C"].width = 10
@@ -481,4 +486,4 @@ def checks(ctx):
         ("a2_oai25", "OpenAI 並排：2025 營收總額 Anthropic ÷ OpenAI", "=INDEX(REV_Gross,1,1)/INDEX(OAI_REV_Gross,1,1)", None, "info", "OAI_Link（D20）"),
         ("a2_oai30", "OpenAI 並排：2030 營收淨額 Anthropic ÷ OpenAI（未截頂；OpenAI 為截頂前淨額）", "=INDEX(REV_Net,1,6)/INDEX(OAI_REV_Net,1,6)", None, "info", ""),
         ("a2_oaitok30", "OpenAI 並排：2030 token 合計 Anthropic ÷ OpenAI", "=INDEX(DEM_Tok_Total,1,6)/INDEX(OAI_DEM_Tok_Total,1,6)", None, "info", "需求口徑不同，只並列"),
-    ]
+    ] + revest.checks(ctx)
