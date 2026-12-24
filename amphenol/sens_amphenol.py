@@ -20,7 +20,8 @@ def res(ov=None, ex=None):
 
 
 base = res()
-alt = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "siliconomics", "data", "siliconomics_snapshot_v0.24.json")))["names"]
+_SD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "siliconomics", "data")
+alt = json.load(open(os.path.join(_SD, open(os.path.join(_SD, "CURRENT_SNAPSHOT")).read().strip())))["names"]
 C = []
 def pair(name, lo_txt, hi_txt, lo, hi, kind="營運"):
     C.append((name, "低", lo_txt, lo[0], lo[1], kind)); C.append((name, "高", hi_txt, hi[0], hi[1], kind))

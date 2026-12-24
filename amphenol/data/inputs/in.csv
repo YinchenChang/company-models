@@ -4,14 +4,14 @@ tp_w_dcf,0.5,%,Assumed,0.3,0.7,常設規則：DCF 與 Comparable 各半,,目標�
 tp_wA,0.25,%,Assumed,0,1,docs/plan/個股DCF標準規格.md 第 3 節預設 25／50／25,,情境權重 A（樂觀）,三者合計應為 100%；低／高＝0／1
 tp_wB,0.5,%,Assumed,0,1,同上,,情境權重 B（基準）,低／高＝0／1
 tp_wC,0.25,%,Assumed,0,1,同上,,情境權重 C（保守）,低／高＝0／1
-gw_2026,23.3995380420639,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
-cgw_2026,33.41403216,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與快照核對
-gw_2027,30.452869226752,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
-cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與快照核對
-gw_2028,34.4838856394092,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
-cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與快照核對
-gw_2029,33.4966195485075,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
-cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與快照核對
+gw_2026,23.3995380420639,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_DeployGW_Base,2026-12-24,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2026,33.41403216,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_ITCapexPerGW,2026-12-24,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與快照核對
+gw_2027,30.452869226752,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_DeployGW_Base,2026-12-24,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_ITCapexPerGW,2026-12-24,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與快照核對
+gw_2028,34.4838856394092,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_DeployGW_Base,2026-12-24,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_ITCapexPerGW,2026-12-24,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與快照核對
+gw_2029,33.4966195485075,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_DeployGW_Base,2026-12-24,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.25.json（Siliconomics v0.25） SIF_ITCapexPerGW,2026-12-24,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與快照核對
 cuint_2026,0.033222099712495935,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2026＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 25.975 ÷ IT 資本支出 781.873 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
 cuint_2027,0.03325803394534741,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2027＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 38.068 ÷ IT 資本支出 1144.612 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
 cuint_2028,0.02996960249742766,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2028＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 59.468 ÷ IT 資本支出 1984.264 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
@@ -34,24 +34,24 @@ ccs_26,5.1,US$B,Interested-party,,,Amphenol 2026 第三季財報新聞稿（8-K 
 ccs_eps,0.18,US$,Interested-party,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）,2026-10-28,CommScope CCS 2026 增厚調整後 EPS（只作說明）,
 ccs_px,10.5,US$B,Verified,,,Amphenol FY2025 10-K（2026-02-11 申報，SEC accession 0001104659-26-013549） 附註：2026-01-09 完成收購 CommScope CCS，價格約 105 億美元（現金）,2026-01-09,CommScope CCS 收購價（只作說明）,
 ord_q3,12.2,US$B,Interested-party,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季訂單 122 億美元、訂單出貨比 1.19,2026-10-28,2026 第三季訂單,用來推 2027 年營收（見 oth27）；前版沒有納入
-cush27_A,1.0,x,Assumed,0.85,1.1,公開來源沒有份額數字；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光。2027 年已有第三季訂單支持，基準假設份額不變,,2027 年銅互連份額 ÷ 2026 年（情境 A）,
-cush27_B,1.0,x,Assumed,0.85,1.1,公開來源沒有份額數字；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光。2027 年已有第三季訂單支持，基準假設份額不變,,2027 年銅互連份額 ÷ 2026 年（情境 B）,承重假設，沒有實證；前版基準 0.95／0.90／0.85（2027／2028／2029）
-cush27_C,0.85,x,Assumed,0.85,1.1,公開來源沒有份額數字；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光。2027 年已有第三季訂單支持，基準假設份額不變,,2027 年銅互連份額 ÷ 2026 年（情境 C）,
-cush28_A,1.0,x,Assumed,0.75,1.1,公開來源沒有份額數字。大型客戶通常會找第二供應商、TE Connectivity 等同業也在擴 AI 連接器，基準假設 2028、2029 年起各少 5%、10%,,2028 年銅互連份額 ÷ 2026 年（情境 A）,
-cush28_B,0.95,x,Assumed,0.75,1.1,公開來源沒有份額數字。大型客戶通常會找第二供應商、TE Connectivity 等同業也在擴 AI 連接器，基準假設 2028、2029 年起各少 5%、10%,,2028 年銅互連份額 ÷ 2026 年（情境 B）,承重假設，沒有實證；前版基準 0.95／0.90／0.85（2027／2028／2029）
-cush28_C,0.75,x,Assumed,0.75,1.1,公開來源沒有份額數字。大型客戶通常會找第二供應商、TE Connectivity 等同業也在擴 AI 連接器，基準假設 2028、2029 年起各少 5%、10%,,2028 年銅互連份額 ÷ 2026 年（情境 C）,
-cush29_A,1.0,x,Assumed,0.65,1.1,同 2028 年,,2029 年起銅互連份額 ÷ 2026 年（情境 A）,
-cush29_B,0.9,x,Assumed,0.65,1.1,同 2028 年,,2029 年起銅互連份額 ÷ 2026 年（情境 B）,承重假設，沒有實證；前版基準 0.95／0.90／0.85（2027／2028／2029）
-cush29_C,0.65,x,Assumed,0.65,1.1,同 2028 年,,2029 年起銅互連份額 ÷ 2026 年（情境 C）,
-cpo27_A,1.0,x,Assumed,0.97,1.1,markets/network 網通模型已含 2029 年 scale-up 光學 20%；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：銅與光都增加。沒有公開證據顯示轉光比網通模型快，基準不再另外折減,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 A）,
-cpo27_B,1.0,x,Assumed,0.97,1.1,markets/network 網通模型已含 2029 年 scale-up 光學 20%；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：銅與光都增加。沒有公開證據顯示轉光比網通模型快，基準不再另外折減,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 B）,前版基準 1.00／0.97／0.92（2027／2028／2029）
-cpo27_C,0.97,x,Assumed,0.97,1.1,markets/network 網通模型已含 2029 年 scale-up 光學 20%；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：銅與光都增加。沒有公開證據顯示轉光比網通模型快，基準不再另外折減,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 C）,
-cpo28_A,1.0,x,Assumed,0.88,1.1,同 2027 年,,2028 年銅互連強度額外折減（情境 A）,
-cpo28_B,1.0,x,Assumed,0.88,1.1,同 2027 年,,2028 年銅互連強度額外折減（情境 B）,前版基準 1.00／0.97／0.92（2027／2028／2029）
-cpo28_C,0.88,x,Assumed,0.88,1.1,同 2027 年,,2028 年銅互連強度額外折減（情境 C）,
-cpo29_A,1.0,x,Assumed,0.75,1.1,同 2027 年,,2029 年起銅互連強度額外折減（情境 A）,
-cpo29_B,1.0,x,Assumed,0.75,1.1,同 2027 年,,2029 年起銅互連強度額外折減（情境 B）,前版基準 1.00／0.97／0.92（2027／2028／2029）
-cpo29_C,0.75,x,Assumed,0.75,1.1,同 2027 年,,2029 年起銅互連強度額外折減（情境 C）,
+cush27_A,1.0,x,Assumed,0.89,1.1,公開來源沒有份額數字；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光。2027 年已有第三季訂單支持，基準假設份額不變,,2027 年銅互連份額 ÷ 2026 年（情境 A）,低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush27_B,1.0,x,Assumed,0.89,1.1,公開來源沒有份額數字；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：互連需求增加同時帶動銅與光。2027 年已有第三季訂單支持，基準假設份額不變,,2027 年銅互連份額 ÷ 2026 年（情境 B）,承重假設，沒有實證；低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush27_C,0.92,x,Assumed,0.89,1.1,推算（Assumed）：網通模型的銅互連市場中，Rubin 以後的機櫃平台占 2026 年 27%、2027 年 49%、2028 與 2029 年 65%（各平台顆數 × 每顆銅內容，markets/network v0.2.3 Units、In 頁）；保守假設新平台增加的部分有三分之一被另一家供應商拿走：1 − 1/3 ×（新平台占比 − 27%）,,2027 年銅互連份額 ÷ 2026 年（情境 C）,低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush28_A,1.0,x,Assumed,0.81,1.1,公開來源沒有份額數字。大型客戶通常會找第二供應商、TE Connectivity 等同業也在擴 AI 連接器，基準假設 2028、2029 年起各少 5%、10%,,2028 年銅互連份額 ÷ 2026 年（情境 A）,低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush28_B,0.95,x,Assumed,0.81,1.1,公開來源沒有份額數字。大型客戶通常會找第二供應商、TE Connectivity 等同業也在擴 AI 連接器，基準假設 2028、2029 年起各少 5%、10%,,2028 年銅互連份額 ÷ 2026 年（情境 B）,承重假設，沒有實證；低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush28_C,0.87,x,Assumed,0.81,1.1,推算（Assumed）：網通模型的銅互連市場中，Rubin 以後的機櫃平台占 2026 年 27%、2027 年 49%、2028 與 2029 年 65%（各平台顆數 × 每顆銅內容，markets/network v0.2.3 Units、In 頁）；保守假設新平台增加的部分有三分之一被另一家供應商拿走：1 − 1/3 ×（新平台占比 − 27%）,,2028 年銅互連份額 ÷ 2026 年（情境 C）,低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush29_A,1.0,x,Assumed,0.81,1.1,同 2028 年,,2029 年起銅互連份額 ÷ 2026 年（情境 A）,低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush29_B,0.9,x,Assumed,0.81,1.1,同 2028 年,,2029 年起銅互連份額 ÷ 2026 年（情境 B）,承重假設，沒有實證；低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cush29_C,0.87,x,Assumed,0.81,1.1,推算（Assumed）：網通模型的銅互連市場中，Rubin 以後的機櫃平台占 2026 年 27%、2027 年 49%、2028 與 2029 年 65%（各平台顆數 × 每顆銅內容，markets/network v0.2.3 Units、In 頁）；保守假設新平台增加的部分有三分之一被另一家供應商拿走：1 − 1/3 ×（新平台占比 − 27%）,,2029 年起銅互連份額 ÷ 2026 年（情境 C）,低值＝被拿走一半：1 − 1/2 ×（新平台占比 − 27%）。沒有公開的份額數字；大型客戶通常會找第二供應商，TE Connectivity 等同業也在擴 AI 連接器
+cpo27_A,1.0,x,Assumed,0.95,1.1,markets/network 網通模型已含 2029 年 scale-up 光學 20%；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：銅與光都增加。沒有公開證據顯示轉光比網通模型快，基準不再另外折減,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 A）,低值：2027 年就有 10% 轉光
+cpo27_B,1.0,x,Assumed,0.95,1.1,markets/network 網通模型已含 2029 年 scale-up 光學 20%；Amphenol 2026 第三季法說逐字稿（fool.com 2026-10-28）：銅與光都增加。沒有公開證據顯示轉光比網通模型快，基準不再另外折減,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 B）,低值：2027 年就有 10% 轉光
+cpo27_C,1.0,x,Assumed,0.95,1.1,推算（Assumed）：銅互連市場＝scale-up 互連 × 銅纜 60% ×（1 − 光學占比）＋ scale-out 銅纜（markets/network v0.2.3）。保守：2027 年 scale-up 仍全銅（網通模型的高值也是 0），不折減,,2027 年銅互連強度額外折減（scale-up 轉光快於網通模型）（情境 C）,低值：2027 年就有 10% 轉光
+cpo28_A,1.0,x,Assumed,0.8,1.1,同 2027 年,,2028 年銅互連強度額外折減（情境 A）,低值：2028 年 40% 轉光
+cpo28_B,1.0,x,Assumed,0.8,1.1,同 2027 年,,2028 年銅互連強度額外折減（情境 B）,低值：2028 年 40% 轉光
+cpo28_C,0.9,x,Assumed,0.8,1.1,推算（Assumed）：銅互連市場＝scale-up 互連 × 銅纜 60% ×（1 − 光學占比）＋ scale-out 銅纜（markets/network v0.2.3）。保守：轉光比網通模型早一年，2028 年就到 20%（網通模型是 2029 年）,,2028 年銅互連強度額外折減（情境 C）,低值：2028 年 40% 轉光
+cpo29_A,1.0,x,Assumed,0.78,1.1,同 2027 年,,2029 年起銅互連強度額外折減（情境 A）,低值：2029 年 60% 轉光
+cpo29_B,1.0,x,Assumed,0.78,1.1,同 2027 年,,2029 年起銅互連強度額外折減（情境 B）,低值：2029 年 60% 轉光
+cpo29_C,0.89,x,Assumed,0.78,1.1,推算（Assumed）：銅互連市場＝scale-up 互連 × 銅纜 60% ×（1 − 光學占比）＋ scale-out 銅纜（markets/network v0.2.3）。保守：2029 年到 40%（網通模型 20%、高值 30%）,,2029 年起銅互連強度額外折減（情境 C）,低值：2029 年 60% 轉光
 oth27_A,1.4,x,Assumed,0.92,1.4,＝使 2027 年營收約等於「第三季訂單 122 億美元 × 4 × 兌現率」：兌現率 A 約 1.01／B 0.95／C 沿用前版較低路徑（約 0.84）；訂單見 ord_q3（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28））,,2027 年其他 AI 內容（電源、光纖、連接器）÷ IT 資本支出，相對 2026（情境 A）,
 oth27_B,1.2,x,Assumed,0.92,1.4,＝使 2027 年營收約等於「第三季訂單 122 億美元 × 4 × 兌現率」：兌現率 A 約 1.01／B 0.95／C 沿用前版較低路徑（約 0.84）；訂單見 ord_q3（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28））,,2027 年其他 AI 內容（電源、光纖、連接器）÷ IT 資本支出，相對 2026（情境 B）,前版 1.00。公司沒有給 2027 年指引；訂單可以取消、交期不等，所以打 5% 折扣並給低–高
 oth27_C,0.92,x,Assumed,0.92,1.4,＝使 2027 年營收約等於「第三季訂單 122 億美元 × 4 × 兌現率」：兌現率 A 約 1.01／B 0.95／C 沿用前版較低路徑（約 0.84）；訂單見 ord_q3（Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28））,,2027 年其他 AI 內容（電源、光纖、連接器）÷ IT 資本支出，相對 2026（情境 C）,

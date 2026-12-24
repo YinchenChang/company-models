@@ -393,7 +393,7 @@ def sens_tor(wb, here):
     e_ = {}
     for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：8／12 × FY2028 ＋ 4／12 × FY2029；PL 頁摘要區 F、G 欄）
         h = lab(P, f"情境 {s}", 1, exact=True); er = lab(P, "EPS", h, exact=True)
-        e_[s] = f"(8/12*PL!$F${er}+4/12*PL!$G${er})"
+        e_[s] = f"(Val!$C$36*PL!$F${er}+Val!$D$36*PL!$G${er})"
     r_par = lab(SE, "目標價參數敏感度"); hr = r_par + 1
     assert SE.cell(hr, 1).value == "參數", SE.cell(hr, 1).value
     src = []; rr = hr + 1
@@ -604,7 +604,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
         T("，評等"), rec, T("；市場共識 "), 'TEXT(cons_tp,"0")', T("。"))
     put("o2", T("現價隱含：現金流折現要支持現價，折現率須"), f'IF({rv("w1")}<wacc,"降到","升到")', f'TEXT({rv("w1")},"0.0%")', T("（模型 "), 'TEXT(wacc,"0.0%")', T("），或 FY2028 起營收"), f'IF({rv("s1")}>=1,"放大","縮小")', f'TEXT({rv("s1")},"0.00")',
         T(" 倍（FY2028 營收 "), f'TEXT({rv("rv1")},"0.0")', T("，模型 "), f'TEXT({rv("rv0")},"0.0")', T(" 十億美元）。"))
-    put("o3", T("盈餘高於共識：情境 B 的 FY2027 EPS "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元比共識 "), f'TEXT(Recon!B{reps27},"0.00")', T(" 高 "), f'TEXT(Recon!F{reps27},"0%")', T("，FY2028 EPS "), f'TEXT(Recon!E{reps28},"0.00")', T(" 比共識 "),
+    put("o3", T("盈餘對共識：情境 B 的 FY2027 EPS "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元比共識 "), f'TEXT(Recon!B{reps27},"0.00")', f'IF(Recon!F{reps27}>=0," 高 "," 低 ")', f'TEXT(ABS(Recon!F{reps27}),"0%")', T("，FY2028 EPS "), f'TEXT(Recon!E{reps28},"0.00")', T(" 比共識 "),
         f'TEXT(Recon!B{reps28},"0.00")', f'IF(Recon!F{reps28}>=0," 高 "," 低 ")', f'TEXT(ABS(Recon!F{reps28}),"0%")', T("；共識只作對照，未用於校準。"))
     put("o4", T("最敏感：毛利率路徑（低案 "), f'TEXT({SB("non-GAAP 毛利率", "B")},"+0%;-0%")', T("）、有效份額（"), f'TEXT({SB("Coherent 可插拔有效份額", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("Coherent 可插拔有效份額", "C")},"+0%;-0%")',
         T("）、AI 光模組市場 ×0.8／×1.2（"), f'TEXT({SB("AI 光模組市場", "B")},"+0%;-0%")', T("／"), f'TEXT({SB("AI 光模組市場", "C")},"+0%;-0%")', T("）；同業比較法的倍數調整夾值 0.5／2.0 為 "),

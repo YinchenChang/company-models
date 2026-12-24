@@ -18,7 +18,8 @@ SJ = json.load(open(A.sens, encoding="utf-8"))
 REV = m.reverse()
 assert abs(SJ["base"]["tp"] - V["tp"].v) < 1e-9, "敏感度快照與現行模型不一致：請 SENS=1 重跑"
 # 上游核對（只讀）：Siliconomics 快照、網通模型銅互連強度
-SNAP = json.load(open(os.path.join(ROOT, "siliconomics", "data", "siliconomics_snapshot_v0.24.json"), encoding="utf-8"))["names"]
+SNAPF = open(os.path.join(ROOT, "siliconomics", "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().strip(); SILV = "v" + SNAPF.split("_v")[1][:-5]
+SNAP = json.load(open(os.path.join(ROOT, "siliconomics", "data", SNAPF), encoding="utf-8"))["names"]
 for i, y in enumerate(range(2026, 2030)):
     assert abs(m.base[f"gw_{y}"] - SNAP["SIF_DeployGW_Base"][i]) < 1e-9 and abs(m.base[f"cgw_{y}"] - SNAP["SIF_ITCapexPerGW"][i]) < 1e-9, y
 _nw = openpyxl.load_workbook(os.path.join(ROOT, "markets", "network", "dist", "20261026_AI網通市場模型_v0.2.3.xlsx"), data_only=True)["Mkt"]
@@ -325,7 +326,7 @@ PEERS = [("pe_tel", "TE Connectivity（連接器、汽車與工業）", "TEL"), 
 for i, (k, nm, tk) in enumerate(PEERS):
     rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, m.rows[IR[k] - 4]["date"]); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
 vrow(34, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "4 家中位數；缺：Molex（非上市）、鴻騰精密（6088.HK，收盤檔無）、貿聯（3665.TW，收盤檔無）")
-vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；公司調整後；＝FY2028）", [V["feps"]], N, "目標時點 2027-12-31 起算的 12 個月＝2028 曆年")
+vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；公司調整後）", [V["feps"]], N, f"目標時點＝股價日＋12 個月（{V['tgt_date']}），起算未來 12 個月：FY2027 占 {V['w27']:.1%}、FY2028 占 {V['w28']:.1%}、FY2029 占 {V['w29']:.1%}（按天數，每週換價自動更新）")
 vrow(36, "comp", "Comparable 目標價（市場主流同業法）", [V["comp"]], N, "同業中位數 × 前瞻 EPS")
 text(VA, 37, 1, "  各情境前瞻 EPS（A／B／C）"); [put(VA, f"{c}37", V["S"][s]["feps"], N) for c, s in zip("BCD", SC)]
 text(VA, 39, 1, "0.5 相對倍數調整（tools/relative_multiple.py 同法；本公司不在 tools/data/fwd_mult_hist.csv，不調整）", True)
@@ -443,9 +444,9 @@ RM.update(SE_ROWS=SE_ROWS, SE_END=SE_END, H0=H0)
 # ───────── Coord ─────────
 _alt = [o for o in SJ["cases"] if o["group"].startswith("產業部署 GW 改用另一側讀數")][0]
 CO = sheet("Coord")
-text(CO, 1, 1, "Coord — 讀取的上游層級（AI 算力：Siliconomics v0.24 快照、markets/network v0.2.3 成品；只讀）", True)
+text(CO, 1, 1, f"Coord — 讀取的上游層級（AI 算力：Siliconomics {SILV} 快照、markets/network v0.2.3 成品；只讀）", True)
 text(CO, 3, 1, "讀取項目：SIF_DeployGW_Base（CY2026–CY2029 部署 GW）、SIF_ITCapexPerGW（每 GW AI IT 資本支出）→ In 頁 gw_*、cgw_*；網通模型 Mkt 頁「銅」÷「AI IT 資本支出」→ cuint_*。建置時逐值核對。")
-text(CO, 4, 1, "用途：AI 營收＝AI IT 資本支出 ×〔銅互連強度 × 轉光折減 × 銅份額 ＋ 其他 AI 內容比〕。份額與內容比以 2026 年校準，是本模型假設（Assumed），不是上游的值。網通模型的 AI IT 資本支出 CY2028–CY2029 高於 Siliconomics v0.24，所以只讀它的「強度」（比例），不讀金額。")
+text(CO, 4, 1, "用途：AI 營收＝AI IT 資本支出 ×〔銅互連強度 × 轉光折減 × 銅份額 ＋ 其他 AI 內容比〕。份額與內容比以 2026 年校準，是本模型假設（Assumed），不是上游的值。網通模型的 AI IT 資本支出 CY2028–CY2029 高於 Siliconomics v0.25，所以只讀它的「強度」（比例），不讀金額。")
 text(CO, 5, 1, f"另一側讀數（Wattonomics 換算，SIF_DeployGW_AltRatio）：本版不做兩讀數目標價，只列為 Sens 一案（AI 營收 FY2027–FY2032 × 讀數比 ÷ 2026 讀數比）：加權目標價 {_alt['tp']:,.2f}（{pc(_alt['rel'])}），{_alt['rate']}。")
 text(CO, 6, 1, "非 AI 終端市場（國防、航太、工業、汽車、行動裝置、通訊網路）用公司揭露與成長假設，未讀實體 AI 地圖或其他層級。")
 
@@ -465,7 +466,7 @@ for i, (a_, b_) in enumerate([
     ("stockanalysis：同業統計頁（TEL、GLW、CRDO、3533.TW）", "https://stockanalysis.com/stocks/<代號>/statistics/ ；https://stockanalysis.com/quote/tpe/3533/statistics/"),
     ("Yahoo Finance：APH 分析師預估（2027 年共識）", "https://ca.finance.yahoo.com/quote/APH/analysis"),
     ("MarketScreener：APH 2028 年共識", "https://uk.marketscreener.com/quote/stock/AMPHENOL-CORPORATION-209228232/finances/"),
-    ("Siliconomics v0.24 快照", "siliconomics/data/siliconomics_snapshot_v0.24.json"),
+    (f"Siliconomics {SILV} 快照", f"siliconomics/data/{SNAPF}"),
     ("AI 網通市場模型 v0.2.3", "markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx"),
     ("收盤價", "markets/invest_map/data/closes_extra_20261221_b1.csv"),
     ("美國 10 年期公債殖利率", "home.treasury.gov Daily Treasury Par Yield Curve Rates（2026-12-18）")], 3):
@@ -494,7 +495,7 @@ top3 = sorted([g for g in groups.items() if all(x["kind"] != "估值" for x in g
 flat = _cs("AI IT 資本支出 2027 年起持平"); own = _cs("同業比較法：改用本公司現價前瞻")
 _rt = lambda v: rating(v / I["px"].v - 1)
 README = [
-    f"Amphenol（APH）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤 {I['px'].v:.2f} 美元）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable {f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（部署 GW、每 GW IT 資本支出）與 AI 網通模型 v0.2.3（銅互連強度）。",
+    f"Amphenol（APH）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤 {I['px'].v:.2f} 美元）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable {f2(V['comp_adj'].v)}。讀 Siliconomics {SILV}（部署 GW、每 GW IT 資本支出）與 AI 網通模型 v0.2.3（銅互連強度）。",
     "命題與核心問題",
     f"(1) 對上投資主軸：網通與互連屬「靠出貨量」的硬體段，12-15 方向表為偏空。Amphenol 的 AI 營收（2026E 約 {f2(O['ai26'].v)} 十億美元，占營收 {SBv['ai_sh'][2026].v * 100:.0f}%）＝AI 機櫃的銅背板與線纜匣、電源與光纖連接，隨 AI IT 資本支出等比例變動；其餘約 {100 - SBv['ai_sh'][2026].v * 100:.0f}% 是國防、航太、工業、汽車、行動裝置與通訊網路（含 2026-01 完成收購的 CommScope CCS，2026 營收約 {I['ccs_26'].v:.1f} 十億美元）。核心問題：AI 機櫃銅互連在 CPO 普及前的量與份額，以及 AI 出貨放慢時非 AI 分部撐不撐得住。",
     f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是共識前瞻 P/E {I['pe_own'].v:.1f} 倍，高於 4 家同業中位數 {V['peer_med'].v:.1f} 倍；反向 DCF 要 WACC {REV['i_wacc'] * 100:.1f}%（模型 {V['wacc'].v * 100:.1f}%）才成立。2027 年模型與共識接近：第三季訂單 {I['ord_q3'].v:.1f} 十億美元年化、打 5% 折扣，基準 FY2027 營收 {f2(SBv['rev'][2027].v)}（共識 {f2(I['cons_rev27'].v)}）、調整後 EPS {SBv['eps_adj'][2027].v:.2f}（共識 {I['cons_eps27'].v:.2f}）。差在 2028 年以後：Siliconomics 的 AI IT 資本支出 CY2028 只增 {(O['cy'][2028].v / O['cy'][2027].v - 1) * 100:.0f}%、CY2029 再減 {(1 - O['cy'][2029].v / O['cy'][2028].v) * 100:.0f}%，基準 FY2028 營收年增 {SBv['rev_g'][2028].v * 100:.0f}%，共識約 +15%（FY2028 營收比共識低 {(1 - SBv['rev'][2028].v / I['cons_rev28'].v) * 100:.0f}%）。銅份額 2028 年起每年少 5 個百分點是 [Assumed]，沒有公開數字。非 AI 部分基準 FY2027 年增 {(SBv['nonai'][2027].v / SBv['nonai'][2026].v - 1) * 100:.1f}%（含已簽約併購）、之後約 {(SBv['nonai'][2029].v / SBv['nonai'][2028].v - 1) * 100:.1f}%：能把營收撐在高點附近，撐不起約 22 倍的本益比。",
@@ -508,8 +509,8 @@ README = [
     "決策紀錄",
     "D1（2026-12-21）：同業名單在看結果前依業務重疊定為 4 家（TE Connectivity、Corning、Credo、嘉澤）；收盤檔沒有鴻騰精密、貿聯，Molex 非上市。本公司不在 tools/data/fwd_mult_hist.csv，不做相對倍數調整。",
     "D2（2026-12-21）：營收以終端市場推（公司以終端市場給指引），三分部只列實績：IT datacom 同時出現在三個分部、公司沒有揭露交叉表。",
-    "D3（2026-12-21）：AI 營收拆成銅高速互連與其他 AI 內容；銅讀網通模型的強度（÷ AI IT 資本支出），金額讀 Siliconomics v0.24（網通模型的 2028–2029 金額已過時）。",
-    "D4（2026-12-25，v0.2）：(a) β 由借用的光通訊組改成本公司自己的 β（1.449 → 1.134）；(b) 第三季訂單 122 億美元接進 2027 年營收（年化 × 0.95）；(c) 2027 年共識 EPS 由 3.51 更正為 3.68；(d) 銅份額與轉光折減改用公開來源重新立論，找不到公開數字的標 Assumed。(e) Credo 前瞻 P/E 改用未來 12 個月 EPS；「不含 Credo」仍列在 Sens。細節見 amphenol/README.md。",
+    "D3（2026-12-21）：AI 營收拆成銅高速互連與其他 AI 內容；銅讀網通模型的強度（÷ AI IT 資本支出），金額讀 Siliconomics（網通模型的 2028–2029 金額已過時）。",
+    "D4（2026-12-25，v0.2）：(a) β 由借用的光通訊組改成本公司自己的 β（1.449 → 1.134）；(b) 第三季訂單 122 億美元接進 2027 年營收（年化 × 0.95）；(c) 2027 年共識 EPS 由 3.51 更正為 3.68；(d) 銅份額與轉光折減改由網通模型的平台組合與光學占比推算，標 Assumed。(e) Credo 前瞻 P/E 改用未來 12 個月 EPS；「不含 Credo」仍列在 Sens。(f) 同業法改用股價日＋12 個月起算的未來 12 個月盈餘。細節見 amphenol/README.md。",
     "整合待辦（由主持者整合；本版沒有改共用檔）：見 amphenol/README.md 最後一節。",
 ]
 for i, t in enumerate(README, 1):
