@@ -18,3 +18,12 @@ def apply(wb, folder):
             done.append(s)
     assert set(done) == set(P), (done, list(P))
     return "peerfix：" + "、".join(done)
+
+
+def anchor(wb, folder):
+    """換價前先把同業倍數設成「錨點收盤 ÷ 最新共識 EPS」，讓 hook 與 verify.py 用同一個錨點（px_inputs.json）。"""
+    import json
+    P = {r["symbol"]: float(r["ntm_eps"]) for r in csv.DictReader(open(os.path.join(folder, "data", "inputs", "peers.csv"), encoding="utf-8"))}
+    for it in json.load(open(os.path.join(folder, "px_inputs.json"), encoding="utf-8"))["items"]:
+        if it["kind"] == "scale" and it.get("symbol") in P and it["sheet"] == "Val":
+            wb["Val"][it["cell"]].value = float(it["anchor_close"]) / P[it["symbol"]]
