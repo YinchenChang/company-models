@@ -20,7 +20,7 @@ CASES = [
     ("tri", "FY2026 AI 先進封裝營收為 FY2025 的 2.5 倍／3.2 倍（基準 3 倍）", dict(tri="tri_lo"), dict(tri="tri_hi")),
     ("cm", "通訊走保守情境路徑（FY2027 −6%、之後 0%；只有低案）", dict(gcm27="g_cm27_C", gcmL="g_cmL_C"), None),
     ("au", "車用與工業年增 +4%／+14%（基準 +10%）", dict(gau="g_au_lo"), dict(gau="g_au_hi")),
-    ("ft", "現金流通率 30%／50%（基準 40%）", dict(ft="ft_lo"), dict(ft="ft_hi")),
+    ("ft", "現金流通率 40%／58%（基準 45%）", dict(ft="ft_lo"), dict(ft="ft_hi")),
     ("capi", "本業資本支出占營收 10%／18%（基準 14%）", dict(capi="capi_lo"), dict(capi="capi_hi")),
     ("life", "本業折舊年限 5 年／9 年（基準 7 年）", dict(life="life_lo"), dict(life="life_hi")),
     ("azfix", "亞利桑那固定現金成本 低／高（2027 年 80／170，2028–29 年 70／150）", dict(azfix="az_fix{y}_lo"), dict(azfix="az_fix{y}_hi")),

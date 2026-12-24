@@ -243,7 +243,7 @@ SPEC = {
   ["非 AI 測試（伺服器 CPU、手機、消費、車用、工業）", [
     ["非 AI 營收成長率", ["g_nai27", "g_nai28", "g_nai29"]]]],
   ["全公司：擴產、錨點、費用、股價、折現率與目標價規則", [
-    ["資本支出與折舊（毛利率的關鍵）", ["capex_26", "m_cx", "rev24", "dr", "ret", "v_cc"]],
+    ["資本支出與折舊（毛利率的關鍵）", ["capex_26", "capex26_3q", "capex_27", "m_cx", "rev24", "dr", "ret", "v_cc"]],
     ["FY2026 錨點（第三季實績與第四季假設）", ["q3_rev", "q4g", "q3_gm", "q4_gm", "q3_da", "q4_da", "q_opx", "q_nir", "q_sh"]],
     ["營業費用、稅與股數（FY2027 起）", ["phi", "opx_adj", "nir_f", "sh_g"]],
     ["匯率", ["fx"]],
@@ -268,7 +268,7 @@ post(cfg)
 import html13  # noqa: E402
 _AI = "AI 加速器測試營收 ＝ 每加權顆營收 × 加權顆數 × 份額 × 單價"
 H = {
-    "ver": "v0.4.8",
+    "ver": "v0.5",
     "units_chart": lambda pB, hB: {
         "type": "theme", "title": "AI 加速器測試與非 AI 營收（情境 B，十億元）與 AI 測試占營收（右軸）", "x": f"@PL!D{hB}:G{hB}",
         "fmt": "n1", "fmt_r": "p0", "stack": True, "pad": 1.25, "total": f"@PL!D{pB('營收')}:G{pB('營收')}",
