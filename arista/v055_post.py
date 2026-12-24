@@ -66,7 +66,7 @@ K = dict(
 
 VER60 = ("2027 年改用公司 11 月法說給的目標（營收成長 38–40%、約 185 億美元；AI 約 70 億美元），前版 2027 年 157.6 億美元等於假設從 4Q26 起零成長；"
          "2028、2029 年份額從新起點往下走，非 AI 成長逐年放慢（17% → 12% → 8%）；營業費用彈性 0.55 → 0.70，使 2027 年營業利益率貼近公司說的約 49%；"
-         "同業中位數與相對倍數係數改用同一組公司（Credo 前瞻本益比歷史不足七年，兩邊都不用）；同業前瞻 P/E 改為收盤價 ÷ 三季財報後的未來 12 個月共識每股盈餘。各項單獨影響見 repo arista/README.md")
+         "同業中位數與相對倍數係數改用同一組公司（Credo 前瞻本益比歷史不足七年，兩邊都不用）；同業前瞻 P/E 改為收盤價 ÷ 三季財報後的未來 12 個月共識每股盈餘（Ciena 為推導值）；同業法的每股盈餘改用「股價日＋12 個月」起算的一年，由股價日自動算；2028 年起加入 scale-up 營收（公司說 2028 年量產；份額 10% 是假設）；保守情境 2029 年顆數係數改讀上游 0.512（原 0.60）；股票薪酬 4.0%、有效稅率 19.1% 改用 2026 年前三季實績；本公司共識未來 12 個月每股盈餘 4.65 → 6.00。各項單獨影響見 repo arista/README.md")
 
 
 def _umv(wb, key):   # In 頁顆數係數（讀台積電成品的值；v0.5／v0.6 起不寫死）
@@ -451,11 +451,41 @@ def val_g(wb):
 
 
 # ---------- Sens：業務主因快照與加權目標價相對基準 ----------
+CASES = [  # (白話標籤, ARISTA_OVR 設定, 鍵)
+    ("不計 scale-up 營收", "su_sh28=@0;su_sh29=@0", "sulo"),
+    ("scale-up 份額兩成", "su_sh28=@0.2;su_sh29=@0.2", "suhi"),
+    ("2028 年份額掉回前版的 0.90／0.88", "rel_28=lo;rel_29=lo", "rel28lo"),
+    ("2027 年沒有達標（份額與非 AI 都走低案）", "rel_27=lo;rel_28=lo;rel_29=lo;g_nai27=lo;g_nai28=lo;g_nai29=lo", "miss27"),
+    ("三個情境 2028 年起都不打折", "um28_B=@1;um29_B=@1;um28_C=@1;um29_C=@1", "nodisc"),
+    ("Ciena 共識每股盈餘高一成", "peer_c=x1.1", "chi"),
+    ("Ciena 共識每股盈餘低一成", "peer_c=x0.9", "clo"),
+    ("無槓桿 β 改 1.15（示意）", "beta_u=@1.15", "beta"),
+    ("情境權重改 25%／50%／25%", "tp_wA=@0.25;tp_wC=@0.25", "w25"),
+]
 BIZ = K['BIZ']   # (白話標籤, 低案設定, 高案設定, 鍵)；設定＝{ENV}_OVR 覆寫的 In 輸入（lo／hi 取 In 頁敏感度低／高欄；x＝基準 × 倍數；mf＝引擎 AI 部署係數）
 TOR_LABEL = {"WACC ±1pt": "折現率 WACC 低一個百分點／高一個百分點", "β 低／高": "β（風險係數）取低／高", "ERP 低／高": "股權風險溢酬 4%／6%",
              "永續成長率": "永續成長率低一個百分點／上限", "RONIC": "永續期新投資報酬率提高（只有高）", "資本支出 ÷ 營收": "資本支出占營收 −1／＋1 個百分點",
              "營運資金 ÷ 營收": "營運資金占營收 8%／18%", "淨現金不含權益投資": "淨現金不含權益投資（只有低）", "終值改用 FCFF": "終值改用 FCFF ×（1＋g）替代法（只有高）",
              "美元口徑折現": "改用美元口徑折現（只有低）", "DCF 權重": "DCF 權重 0.3／0.7"}
+
+
+def cases_post(wb, here):
+    """讀法與事件試算（整本重算快照；每週換價的快照步驟會一起重跑）。放在 Sens 頁最後；相對現價與評等是公式。"""
+    SE = wb["Sens"]; f = os.path.join(here, "sens.json")
+    S = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    r = SE.max_row + 3; tpc = f"Val!$B${lab(wb['Val'], '目標價（DCF 與 Comparable 加權）')}"
+    SE.cell(r, 1, "讀法與事件試算（整本重算；一次換一種讀法或事件，不進目標價）").font = BOLD; r += 1
+    for j, h in enumerate(["試算", "設定（In 輸入；@＝直接給值）", "加權目標價", "相對現價", "照評等規則", "DCF 目標價", "快照狀態"], 1):
+        c = SE.cell(r, j, h); c.font = BOLD; c.fill = HDR
+    r += 1
+    for lab_, ovr, key in CASES:
+        SE.cell(r, 1, lab_); SE.cell(r, 2, ovr); e = S.get("cases", {}).get(key)
+        if e:
+            SE[f"C{r}"] = e["tp"]; SE[f"F{r}"] = e["dcf"]
+            for c in "CF": SE[f"{c}{r}"].number_format = "#,##0.00"; SE[f"{c}{r}"].font = BLUE
+            SE[f"D{r}"] = f"=C{r}/px-1"; SE[f"D{r}"].number_format = "+0.0%;-0.0%"
+            SE[f"E{r}"] = f'=IF(D{r}>0.5,"強力買進",IF(D{r}>0.25,"買進",IF(D{r}>=-0.25,"中立",IF(D{r}>=-0.5,"放空","強力放空"))))'
+        SE[f"G{r}"] = f'=IF(ABS({tpc}-{S.get("_base", {}).get("tp", 0)!r})<=1E-6*ABS({tpc}),"CURRENT","STALE")'; r += 1
 
 
 def sens_post(wb, here):
@@ -531,7 +561,7 @@ def readme13(wb, SIL, PLA, RVA, coord_rows):
     def put(key, f):
         nonlocal r
         RD.cell(r, 1, f); M[key] = r; r += 1
-    e27 = f"Recon!F{rc_('FY2027 EPS vs Erste Group')}"; e26 = f"Recon!F{rc_('FY2026 EPS vs 共識')}"
+    e27 = f"Recon!F{rc_('FY2027 EPS vs 共識')}"; e26 = f"Recon!F{rc_('FY2026 EPS vs 共識')}"
     put("hero", F(f'{REC}', T("：加權目標價 "), f'TEXT({TPW},"0")', T(" 美元，比現價 "), f'TEXT({PX},"0")', T(" 美元"), f'IF({UP}>=0,"高 ","低 ")', f'TEXT(ABS({UP}),"0%")',
                   T("；DCF "), f'TEXT({DCF},"0")', T(" 美元與 Comparable（相對倍數調整後）"), f'TEXT({CMP},"0")', T(" 美元各占一半。2027 年已照公司指引（營收約 185 億、AI 約 70 億美元）；就算達標，2028 年起顆數下修，DCF 仍遠低於現價。")))
     put("rec", F(T("投資建議依加權目標價相對現價的上檔空間判定：大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、低於 −50% 強力放空。目前上檔空間 "),
@@ -541,7 +571,7 @@ def readme13(wb, SIL, PLA, RVA, coord_rows):
     put("o2", F(T("2｜公司 2027 年 AI 目標能不能達到、之後守不守得住：AI 營收只到 60 億美元、2028 年起份額回到前版假設時 FY2028 EPS "), f'TEXT({sv("份額流失（低）", "L")},"+0%;-0%")',
                 T("；AI 交換器市場 ×0.8 時 "), f'TEXT({sv("AI 市場 ×0.8", "L")},"+0%;-0%")', T("。份額由公司 2026、2027 年 AI 營收目標（至少 35 億、約 70 億美元）反推，公司不揭露各季 AI 營收。")))
     put("o3", F(T("3｜三情境從 FY2028 才分開：FY2028 EPS（non-GAAP）樂觀、基準、保守約 "), f'TEXT({epsx("A")},"0.00")', T("、"), f'TEXT({epsx("B")},"0.00")', T("、"), f'TEXT({epsx("C")},"0.00")',
-                T(" 美元。FY2027 三情境相同，比單一分析師（Erste Group）高 "), f'TEXT({e27},"0%")', T("；FY2026 錨點比共識 "), f'TEXT({e26},"+0%;-0%")', T("。")))
+                T(" 美元。FY2027 三情境相同，相對 11 月 22 日共識 "), f'TEXT({e27},"+0%;-0%")', T("；FY2026 錨點比共識 "), f'TEXT({e26},"+0%;-0%")', T("。")))
     put("o4", F(T("4｜DCF 為標準版（無槓桿自由現金流折現）：折現率 "), 'TEXT(wacc,"0.0%")', T("、永續成長率 "), 'TEXT(g_tv,"0.00%")', T("，終值現值占情境 B 企業價值 "),
                 f'TEXT(DCF!C{lab(D, "終值現值占 EV", lab(D, "情境 B（基準）"))},"0%")', T("；折現率低／高一個百分點時加權目標價 "), f'TEXT({sv("WACC ±1pt", "D")},"+0%;-0%")', T("／"),
                 f'TEXT({sv("WACC ±1pt", "F")},"+0%;-0%")', T("。")))
@@ -761,7 +791,7 @@ def apply(wb, SIL, here, coord_rows):
     PLA = pl_standard(wb, SIL)
     RVA = revdcf(wb)
     VG = val_g(wb)
-    ST = sens_post(wb, here)
+    ST = sens_post(wb, here); cases_post(wb, here)
     C0 = coord_c0(wb, SIL, coord_rows) if coord_rows else None
     RMA = readme13(wb, SIL, PLA, RVA, coord_rows)
     if coord_rows:
