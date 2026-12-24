@@ -2860,7 +2860,7 @@
   "fig": "重點觀察",
   "label": "Marvell 現價",
   "value": 164.580002,
-  "source": "mrvl/dist/20261221_邁威爾個股模型_v0.4.1.xlsx In!E150"
+  "source": "mrvl/dist/20261224_邁威爾個股模型_v0.5.xlsx In!E150"
  },
  {
   "page": "Lumentum",
@@ -2936,7 +2936,7 @@
   "page": "Lumentum",
   "fig": "重點觀察",
   "label": "4.5 股 Marvell，用本庫 Marvell 目標價換算",
-  "value": 376.155,
+  "value": 410.895,
   "source": "Val!B155"
  },
  {
