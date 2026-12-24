@@ -2,7 +2,7 @@
  "source": {
   "file": "20261224_Siliconomics_v0.25.xlsx",
   "version": "v0.25",
-  "sha256": "01eee0480f7d93c2c9717e7b44ec301db80b457ef395f0d8d546ba3c7f526577",
+  "sha256": "d3273dad0492c4af05a3c88b2598f2e937890901367d38a6237bae4d014db886",
   "note": "Siliconomics 快照；下游只讀本檔。SGOV_Errors 須為 0"
  },
  "scen": [
@@ -2898,10 +2898,10 @@
    "label": "南電占 NVIDIA 加速器載板 2027",
    "unit": "%",
    "lo": 0.01,
-   "base": 0.03,
+   "base": 0.02,
    "hi": 0.05,
    "tag": "Assumed",
-   "src": "Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）",
+   "src": "v0.25：與個股模型同步 0.03→0.02（kinsus v0.5／nanya_pcb v0.4）。Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）",
    "src2": "—"
   },
   {
@@ -2909,10 +2909,10 @@
    "label": "南電占 NVIDIA 加速器載板 2028",
    "unit": "%",
    "lo": 0.01,
-   "base": 0.04,
+   "base": 0.02,
    "hi": 0.06,
    "tag": "Assumed",
-   "src": "Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）",
+   "src": "v0.25：與個股模型同步 0.04→0.02（kinsus v0.5／nanya_pcb v0.4）。Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）",
    "src2": "—"
   },
   {
@@ -2920,10 +2920,10 @@
    "label": "南電占 NVIDIA 加速器載板 2029",
    "unit": "%",
    "lo": 0.01,
-   "base": 0.04,
+   "base": 0.02,
    "hi": 0.06,
    "tag": "Assumed",
-   "src": "Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）",
+   "src": "v0.25：與個股模型同步 0.04→0.02（kinsus v0.5／nanya_pcb v0.4）。Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）",
    "src2": "—"
   },
   {
@@ -2997,10 +2997,10 @@
    "label": "景碩占 NVIDIA 加速器（GPU）載板 2028",
    "unit": "%",
    "lo": 0.02,
-   "base": 0.05,
+   "base": 0.07,
    "hi": 0.15,
    "tag": "Assumed",
-   "src": "上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣",
+   "src": "v0.25：與個股模型同步 0.05→0.07（kinsus v0.5／nanya_pcb v0.4）。上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣",
    "src2": "—"
   },
   {
@@ -3008,10 +3008,10 @@
    "label": "景碩占 NVIDIA 加速器（GPU）載板 2029",
    "unit": "%",
    "lo": 0.02,
-   "base": 0.06,
+   "base": 0.08,
    "hi": 0.15,
    "tag": "Assumed",
-   "src": "上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣",
+   "src": "v0.25：與個股模型同步 0.06→0.08（kinsus v0.5／nanya_pcb v0.4）。上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣",
    "src2": "—"
   },
   {
@@ -3542,10 +3542,10 @@
    "label": "ABF 產能指數 2028（FY2026 平均＝1）",
    "unit": "x",
    "lo": 1.3,
-   "base": 1.5,
+   "base": 1.55,
    "hi": 1.62,
    "tag": "Assumed",
-   "src": "同上（年底值；年平均約為前後年底的中點）",
+   "src": "v0.25：與個股模型同步 1.5→1.55（kinsus v0.5／nanya_pcb v0.4）。同上（年底值；年平均約為前後年底的中點）",
    "src2": "T-glass 供給（日東紡 2027 年 3Q 擴產）可能限制實際產出（旺得富 2026-10-14（永豐、玉山投顧；8 月自結、4Q26 預估））"
   },
   {
@@ -3553,10 +3553,10 @@
    "label": "ABF 產能指數 2029（FY2026 平均＝1）",
    "unit": "x",
    "lo": 1.55,
-   "base": 1.85,
+   "base": 1.98,
    "hi": 2,
    "tag": "Assumed",
-   "src": "同上（年底值；年平均約為前後年底的中點）",
+   "src": "v0.25：與個股模型同步 1.85→1.98（kinsus v0.5／nanya_pcb v0.4）。同上（年底值；年平均約為前後年底的中點）",
    "src2": "—"
   },
   {
@@ -8183,13 +8183,13 @@
   "SIF_abf_np_nv_26": 0.02,
   "SIF_abf_np_nv_26_lo": 0.01,
   "SIF_abf_np_nv_26_hi": 0.03,
-  "SIF_abf_np_nv_27": 0.03,
+  "SIF_abf_np_nv_27": 0.02,
   "SIF_abf_np_nv_27_lo": 0.01,
   "SIF_abf_np_nv_27_hi": 0.05,
-  "SIF_abf_np_nv_28": 0.04,
+  "SIF_abf_np_nv_28": 0.02,
   "SIF_abf_np_nv_28_lo": 0.01,
   "SIF_abf_np_nv_28_hi": 0.06,
-  "SIF_abf_np_nv_29": 0.04,
+  "SIF_abf_np_nv_29": 0.02,
   "SIF_abf_np_nv_29_lo": 0.01,
   "SIF_abf_np_nv_29_hi": 0.06,
   "SIF_abf_np_ot_26": 0.05,
@@ -8210,10 +8210,10 @@
   "SIF_abf_ks_nv_27": 0.03,
   "SIF_abf_ks_nv_27_lo": 0.01,
   "SIF_abf_ks_nv_27_hi": 0.1,
-  "SIF_abf_ks_nv_28": 0.05,
+  "SIF_abf_ks_nv_28": 0.07,
   "SIF_abf_ks_nv_28_lo": 0.02,
   "SIF_abf_ks_nv_28_hi": 0.15,
-  "SIF_abf_ks_nv_29": 0.06,
+  "SIF_abf_ks_nv_29": 0.08,
   "SIF_abf_ks_nv_29_lo": 0.02,
   "SIF_abf_ks_nv_29_hi": 0.15,
   "SIF_abf_ks_ot_26": 0.03,
@@ -8337,10 +8337,10 @@
   "SIF_abfcap_ks_27": 1.2,
   "SIF_abfcap_ks_27_lo": 1.1,
   "SIF_abfcap_ks_27_hi": 1.25,
-  "SIF_abfcap_ks_28": 1.5,
+  "SIF_abfcap_ks_28": 1.55,
   "SIF_abfcap_ks_28_lo": 1.3,
   "SIF_abfcap_ks_28_hi": 1.62,
-  "SIF_abfcap_ks_29": 1.85,
+  "SIF_abfcap_ks_29": 1.98,
   "SIF_abfcap_ks_29_lo": 1.55,
   "SIF_abfcap_ks_29_hi": 2,
   "SIF_abfcap_oth_27": 1.15,
@@ -9269,7 +9269,7 @@
   ],
   "SIF_ABFShareSum_nv": [
    0.99,
-   0.995,
+   0.985,
    0.996,
    0.995
   ],
@@ -9294,8 +9294,8 @@
   "SIF_ABFSubCapIdx": [
    1,
    1.23949599623175,
-   1.49096404459099,
-   1.73090163290941
+   1.49439864970953,
+   1.73983160621762
   ],
   "SIF_ABFFilmIdx": [
    1,
@@ -9306,8 +9306,8 @@
   "SIF_ABFSupIdx": [
    1,
    1.23949599623175,
-   1.49096404459099,
-   1.73090163290941
+   1.49439864970953,
+   1.73983160621762
   ],
   "SIF_PCBperGW": [
    450,
@@ -9767,8 +9767,8 @@
   "SIF_ABFGap_Base": [
    0.0900000000000001,
    0.0491867487090416,
-   -0.0975763800986846,
-   -0.173718566363424
+   -0.0996504376365507,
+   -0.177959592403575
   ],
   "SIF_PCBMkt_Base": [
    10.5297921189288,
