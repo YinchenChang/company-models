@@ -42,7 +42,7 @@
    "code": "CAPCOM"
   },
   "cloudflare": {
-   "make": "make_v04.sh",
+   "make": "make_v05.sh",
    "code": "NET"
   },
   "cognizant": {
@@ -74,11 +74,11 @@
    "code": "FUJITSU"
   },
   "hubspot": {
-   "make": "make_v03.sh",
+   "make": "make_v04.sh",
    "code": "HUBS"
   },
   "intuit": {
-   "make": "make_v01.sh",
+   "make": "make_v03.sh",
    "code": "INTU"
   },
   "kakao": {
@@ -134,7 +134,7 @@
    "code": "OMC"
   },
   "palantir": {
-   "make": "make_v04.sh",
+   "make": "make_v05.sh",
    "code": "PLTR"
   },
   "paloalto": {

@@ -33,7 +33,7 @@ XFMT = ["n0", "p1", "n0", "p1", "n0", "n0", "p1", "p1", "p1", "n0", "n0", "n0", 
 SX = find("Sens", "延伸期拆解")
 SX_END = SX + 1
 while wb["Sens"].cell(SX_END + 1, 1).value: SX_END += 1          # 延伸期拆解表的最後一列（空列前）
-G14R = find("Sens", "v0.4 影響拆解")
+G14R = find("Sens", "v0.5 影響拆解")
 RH_END = find("RelHist", "PS 讀數（歷史中位）") - 2
 DX = find("README", "合理性關卡診斷")
 EV = find("README", "2026 Q3 事件")
@@ -93,7 +93,7 @@ cfg = {
     {"type": "table", "caption": "@Sens!A%d" % SX, "head": [f"@Sens!{c}{SX+1}" for c in "ABCDEFGH"],
      "rowgen": {"sheet": "Sens", "rows": f"{SX+2}-{SX_END}", "cols": list("ABCDEFGH"), "fmts": ["", "", "n0", "n0", "n0", "n2", "n2", ""]}},
     {"type": "table", "caption": "@Sens!A%d" % G14R, "head": [f"@Sens!{c}{G14R+1}" for c in "ACDEFGHIJ"],
-     "rowgen": {"sheet": "Sens", "rows": f"{G14R+2}-{G14R+6}", "cols": list("ACDEFGHIJ"), "fmts": ["", "n2", "n2", "n2", "sp1", "", "n0", "n0", "n0"]}},
+     "rowgen": {"sheet": "Sens", "rows": f"{G14R+2}-{G14R+5}", "cols": list("ACDEFGHIJ"), "fmts": ["", "n2", "n2", "n2", "sp1", "", "n0", "n0", "n0"]}},
     {"type": "kv", "items": [["build_id", "@Sens!D3"], ["模型狀態", "@Sens!D4"], ["@Sens!A5", "@Sens!D5|n2"], ["@Sens!A6", "@Sens!D6|n2"]]}]},
   {"id": "revdcf", "title": "反向 DCF：現價隱含什麼", "blocks": [
     {"type": "note", "parts": ["@RevDCF!A1"]}, {"type": "note", "parts": ["@RevDCF!A2"]},

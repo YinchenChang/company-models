@@ -17,7 +17,7 @@
   "page": "CrowdStrike",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Val!B8"
  },
  {
@@ -31,7 +31,7 @@
   "page": "CrowdStrike",
   "fig": "估值",
   "label": "同業比較目標價",
-  "value": 209.393383081234,
+  "value": 206.296485626762,
   "source": "Val!B7"
  },
  {
@@ -66,7 +66,7 @@
   "page": "CrowdStrike",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.560536217730861,
+  "value": -0.5665596692618482,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -87,21 +87,21 @@
   "page": "CrowdStrike",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 123.033785426155,
+  "value": 121.358212644351,
   "source": "Val!B67"
  },
  {
   "page": "CrowdStrike",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 112.000728110064,
+  "value": 110.465248853753,
   "source": "Val!C67"
  },
  {
   "page": "CrowdStrike",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 104.856588690413,
+  "value": 103.409325075898,
   "source": "Val!D67"
  },
  {
@@ -129,21 +129,21 @@
   "page": "CrowdStrike",
   "fig": "表2",
   "label": "同業比較每股 樂觀（A）",
-  "value": 226.584094913547,
+  "value": 223.23294934994,
   "source": "Val!B64"
  },
  {
   "page": "CrowdStrike",
   "fig": "表2",
   "label": "同業比較每股 基準（B）",
-  "value": 207.639549489091,
+  "value": 204.568590976468,
   "source": "Val!C64"
  },
  {
   "page": "CrowdStrike",
   "fig": "表2",
   "label": "同業比較每股 保守（C）",
-  "value": 195.710338433204,
+  "value": 192.815811204174,
   "source": "Val!D64"
  },
  {
@@ -178,7 +178,7 @@
   "page": "CrowdStrike",
   "fig": "表4",
   "label": "模型相對倍數",
-  "value": 2.27181343830503,
+  "value": 2.23821365042926,
   "source": "RevDCF!B19"
  },
  {
@@ -213,1498 +213,1498 @@
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：策略投資（非上市權益證券；帳面，2026-10-31）：低",
-  "value": 112.936416130475,
+  "value": 111.387967403239,
   "source": "Sens!D4"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：策略投資（非上市權益證券；帳面，2026-10-31）：低",
-  "value": -0.000323453103119653,
+  "value": -0.000327948079596352,
   "source": "Sens!E4"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Blume 調整權重：低",
-  "value": 113.083669300438,
+  "value": 111.535220573202,
   "source": "Sens!D5"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Blume 調整權重：低",
-  "value": 0.000979984224820596,
+  "value": 0.000993602910160041,
   "source": "Sens!E5"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Blume 調整權重：高",
-  "value": 112.890887653818,
+  "value": 111.342438926582,
   "source": "Sens!D6"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Blume 調整權重：高",
-  "value": -0.000726456420290233,
+  "value": -0.00073655186994781,
   "source": "Sens!E6"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 113.814688605669,
+  "value": 112.266239878433,
   "source": "Sens!D7"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.00745073015254683,
+  "value": 0.00755427176775902,
   "source": "Sens!E7"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 112.311336380243,
+  "value": 110.762887653008,
   "source": "Sens!D8"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0058564564306306,
+  "value": -0.00593784267678565,
   "source": "Sens!E8"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：稅前債務利差（相對 rf）：低",
-  "value": 112.973604658896,
+  "value": 111.42515593166,
   "source": "Sens!D9"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務利差（相對 rf）：低",
-  "value": 5.72769568596421e-06,
+  "value": 5.80729256105528e-06,
   "source": "Sens!E9"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：稅前債務利差（相對 rf）：高",
-  "value": 112.972310626997,
+  "value": 111.423861899761,
   "source": "Sens!D10"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務利差（相對 rf）：高",
-  "value": -5.72665521936244e-06,
+  "value": -5.80623764234733e-06,
   "source": "Sens!E10"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：有效稅率（預測期，GAAP 稅前為正時適用）：低",
-  "value": 113.150521462625,
+  "value": 111.602072735389,
   "source": "Sens!D11"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（預測期，GAAP 稅前為正時適用）：低",
-  "value": 0.00157173789416376,
+  "value": 0.00159358008639177,
   "source": "Sens!E11"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：有效稅率（預測期，GAAP 稅前為正時適用）：高",
-  "value": 112.795367604627,
+  "value": 111.246918877391,
   "source": "Sens!D12"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（預測期，GAAP 稅前為正時適用）：高",
-  "value": -0.00157196893260825,
+  "value": -0.00159381433554817,
   "source": "Sens!E12"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 112.792385456723,
+  "value": 111.243936729488,
   "source": "Sens!D13"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00159836593918206,
+  "value": -0.00162057817712657,
   "source": "Sens!E13"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 113.15843505435,
+  "value": 111.609986327114,
   "source": "Sens!D14"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00164178644289814,
+  "value": 0.0016646020886979,
   "source": "Sens!E14"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 113.380935023626,
+  "value": 111.832486296391,
   "source": "Sens!D15"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.00361128404687316,
+  "value": 0.00366146948851442,
   "source": "Sens!E15"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝Comparable）：低",
-  "value": 151.541127782998,
+  "value": 149.373299564868,
   "source": "Sens!D16"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝Comparable）：低",
-  "value": 0.34139294060782,
+  "value": 0.340578487598748,
   "source": "Sens!E16"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝Comparable）：高",
-  "value": 74.4047873853505,
+  "value": 73.4757181490091,
   "source": "Sens!D17"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝Comparable）：高",
-  "value": -0.34139294060782,
+  "value": -0.340578487598749,
   "source": "Sens!E17"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（只用於敏感度；基準 0）：低",
-  "value": 113.802786113146,
+  "value": 112.254337385911,
   "source": "Sens!D18"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（只用於敏感度；基準 0）：低",
-  "value": 0.00734537314696326,
+  "value": 0.00744745063258789,
   "source": "Sens!E18"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（只用於敏感度；基準 0）：高",
-  "value": 112.29992074793,
+  "value": 110.751472020694,
   "source": "Sens!D19"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（只用於敏感度；基準 0）：高",
-  "value": -0.00595750390745264,
+  "value": -0.00604029439437548,
   "source": "Sens!E19"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）：高",
-  "value": 114.348479623565,
+  "value": 112.800030896329,
   "source": "Sens!D20"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）：高",
-  "value": 0.0121756752129458,
+  "value": 0.0123448786402682,
   "source": "Sens!E20"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D21"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E21"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：DCF 是否加回股票薪酬（0＝不加回；1＝加回）：高",
-  "value": 121.530204951291,
+  "value": 119.981756224056,
   "source": "Sens!D22"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 是否加回股票薪酬（0＝不加回；1＝加回）：高",
-  "value": 0.0757459798354039,
+  "value": 0.0767986097035824,
   "source": "Sens!E22"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：同業 P/S 中位數（Comparable 主腿；現價日口徑）：低",
-  "value": 74.1462449305076,
+  "value": 73.1720375943477,
   "source": "Sens!D23"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S 中位數（Comparable 主腿；現價日口徑）：低",
-  "value": -0.343681474610749,
+  "value": -0.34330392527648,
   "source": "Sens!E23"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：低",
-  "value": 69.9034993963392,
+  "value": 68.9920416449628,
   "source": "Sens!D24"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：低",
-  "value": -0.381236882780064,
+  "value": -0.380818077165197,
   "source": "Sens!E24"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：高",
-  "value": 214.999103312754,
+  "value": 213.082451399796,
   "source": "Sens!D25"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：高",
-  "value": 0.903102369897343,
+  "value": 0.912348132253194,
   "source": "Sens!E25"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：事件尾端：營收認列與 ARR 報告方式資訊請求（DOJ／SEC）→ 重編下修訂閱營收比例：高",
-  "value": 101.836989611512,
+  "value": 100.443385757,
   "source": "Sens!D26"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：事件尾端：營收認列與 ARR 報告方式資訊請求（DOJ／SEC）→ 重編下修訂閱營收比例：高",
-  "value": -0.0985719787353977,
+  "value": -0.0985521337503726,
   "source": "Sens!E26"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：事件尾端：Delta 案一次性現金負擔（US$M）：高",
-  "value": 112.463353525636,
+  "value": 110.9149047984,
   "source": "Sens!D27"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：事件尾端：Delta 案一次性現金負擔（US$M）：高",
-  "value": -0.00451084993644169,
+  "value": -0.00457353650257408,
   "source": "Sens!E27"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：受保護單位數（端點＋身分；FY2026 年底）：低",
-  "value": 113.368260436445,
+  "value": 111.819811709209,
   "source": "Sens!D28"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數（端點＋身分；FY2026 年底）：低",
-  "value": 0.00349909270965365,
+  "value": 0.00354771904606688,
   "source": "Sens!E28"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：受保護單位數（端點＋身分；FY2026 年底）：高",
-  "value": 112.435625221429,
+  "value": 110.887176494193,
   "source": "Sens!D29"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數（端點＋身分；FY2026 年底）：高",
-  "value": -0.00475629189706606,
+  "value": -0.00482238933119727,
   "source": "Sens!E29"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每單位平均模組數（FY2026 年底）：低",
-  "value": 114.196024921894,
+  "value": 112.633423762085,
   "source": "Sens!D30"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每單位平均模組數（FY2026 年底）：低",
-  "value": 0.0108261956124192,
+  "value": 0.0108496318947078,
   "source": "Sens!E30"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每單位平均模組數（FY2026 年底）：高",
-  "value": 112.099809256814,
+  "value": 110.561469409989,
   "source": "Sens!D31"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每單位平均模組數（FY2026 年底）：高",
-  "value": -0.00772882596005009,
+  "value": -0.00774550819925701,
   "source": "Sens!E31"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：人類端受保護單位年增：FY2027：低",
-  "value": 107.270532679694,
+  "value": 105.795238505404,
   "source": "Sens!D32"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：人類端受保護單位年增：FY2027：低",
-  "value": -0.0504760167957135,
+  "value": -0.050520934839948,
   "source": "Sens!E32"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：人類端受保護單位年增：FY2027：高",
-  "value": 118.843934923674,
+  "value": 117.220793061912,
   "source": "Sens!D33"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：人類端受保護單位年增：FY2027：高",
-  "value": 0.0519679883137116,
+  "value": 0.0520198317626459,
   "source": "Sens!E33"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：人類端受保護單位年增：FY2032：低",
-  "value": 111.951408140577,
+  "value": 110.407106371508,
   "source": "Sens!D34"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：人類端受保護單位年增：FY2032：低",
-  "value": -0.00904242453629711,
+  "value": -0.00913086802775931,
   "source": "Sens!E34"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：人類端受保護單位年增：FY2032：高",
-  "value": 114.07491393544,
+  "value": 112.522318250037,
   "source": "Sens!D35"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：人類端受保護單位年增：FY2032：高",
-  "value": 0.0097541604188307,
+  "value": 0.00985249479096129,
   "source": "Sens!E35"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每單位模組數年增率：FY2027：低",
-  "value": 107.258528441258,
+  "value": 105.783181792195,
   "source": "Sens!D36"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每單位模組數年增率：FY2027：低",
-  "value": -0.0505822744231378,
+  "value": -0.0506291400573879,
   "source": "Sens!E36"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每單位模組數年增率：FY2027：高",
-  "value": 118.86438664346,
+  "value": 117.241232761901,
   "source": "Sens!D37"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每單位模組數年增率：FY2027：高",
-  "value": 0.0521490203077688,
+  "value": 0.0522032716557062,
   "source": "Sens!E37"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每單位模組數年增率：FY2032：低",
-  "value": 112.458883820614,
+  "value": 110.91248277268,
   "source": "Sens!D38"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每單位模組數年增率：FY2032：低",
-  "value": -0.00455041431642755,
+  "value": -0.00459527342333643,
   "source": "Sens!E38"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每單位模組數年增率：FY2032：高",
-  "value": 113.507068427172,
+  "value": 111.956572020634,
   "source": "Sens!D39"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每單位模組數年增率：FY2032：高",
-  "value": 0.00472777604852781,
+  "value": 0.00477509992329006,
   "source": "Sens!E39"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：每模組年費年變動（AI 帶來的打包折扣、價格侵蝕）：低",
-  "value": 112.37371901576,
+  "value": 110.831459761222,
   "source": "Sens!D40"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：每模組年費年變動（AI 帶來的打包折扣、價格侵蝕）：低",
-  "value": -0.00530426556255914,
+  "value": -0.00532242952471107,
   "source": "Sens!E40"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：每模組年費年變動（AI 帶來的打包折扣、價格侵蝕）：高",
-  "value": 113.587292083288,
+  "value": 112.032610488333,
   "source": "Sens!D41"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：每模組年費年變動（AI 帶來的打包折扣、價格侵蝕）：高",
-  "value": 0.00543788984771942,
+  "value": 0.00545752130866628,
   "source": "Sens!E41"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：每模組年費年變動：低",
-  "value": 110.923491612608,
+  "value": 109.397614181697,
   "source": "Sens!D42"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：每模組年費年變動：低",
-  "value": -0.0181412084395434,
+  "value": -0.0181907436347241,
   "source": "Sens!E42"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：每模組年費年變動：高",
-  "value": 114.032579918063,
+  "value": 112.47272712901,
   "source": "Sens!D43"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：每模組年費年變動：高",
-  "value": 0.00937943341971281,
+  "value": 0.00940743004231903,
   "source": "Sens!E43"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：每模組年費年變動：低",
-  "value": 112.03679544845,
+  "value": 110.499108437044,
   "source": "Sens!D44"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：每模組年費年變動：低",
-  "value": -0.00828660376556656,
+  "value": -0.00830517836145683,
   "source": "Sens!E44"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：每模組年費年變動：高",
-  "value": 113.948562637752,
+  "value": 112.389200373874,
   "source": "Sens!D45"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：每模組年費年變動：高",
-  "value": 0.00863573968886233,
+  "value": 0.00865780362715363,
   "source": "Sens!E45"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 AI 代理（非人類身分）受保護單位 ÷ 人類單位：低",
-  "value": 111.313136743944,
+  "value": 109.786012635228,
   "source": "Sens!D46"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 AI 代理（非人類身分）受保護單位 ÷ 人類單位：低",
-  "value": -0.0146921960416367,
+  "value": -0.0147049894006203,
   "source": "Sens!E46"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 AI 代理（非人類身分）受保護單位 ÷ 人類單位：高",
-  "value": 116.271722831211,
+  "value": 114.680624866937,
   "source": "Sens!D47"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 AI 代理（非人類身分）受保護單位 ÷ 人類單位：高",
-  "value": 0.0291996006617685,
+  "value": 0.0292226193626666,
   "source": "Sens!E47"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 AI 代理單位 ÷ 人類單位：低",
-  "value": 111.569472848011,
+  "value": 110.039372971751,
   "source": "Sens!D48"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 AI 代理單位 ÷ 人類單位：低",
-  "value": -0.0124231919405799,
+  "value": -0.0124311598893024,
   "source": "Sens!E48"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 AI 代理單位 ÷ 人類單位：高",
-  "value": 114.97312877928,
+  "value": 113.398467407794,
   "source": "Sens!D49"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 AI 代理單位 ÷ 人類單位：高",
-  "value": 0.017704867057371,
+  "value": 0.0177156585306544,
   "source": "Sens!E49"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 AI 代理單位 ÷ 人類單位：低",
-  "value": 112.835906909108,
+  "value": 111.289358463452,
   "source": "Sens!D50"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 AI 代理單位 ÷ 人類單位：低",
-  "value": -0.00121312815028396,
+  "value": -0.00121293236894693,
   "source": "Sens!E50"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 AI 代理單位 ÷ 人類單位：高",
-  "value": 113.292326323282,
+  "value": 111.739443605693,
   "source": "Sens!D51"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 AI 代理單位 ÷ 人類單位：高",
-  "value": 0.00282694855421339,
+  "value": 0.00282644053794989,
   "source": "Sens!E51"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每個 AI 代理單位的模組數：低",
-  "value": 109.918704232013,
+  "value": 108.405636586212,
   "source": "Sens!D52"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每個 AI 代理單位的模組數：低",
-  "value": -0.0270352606276199,
+  "value": -0.0270934312540038,
   "source": "Sens!E52"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每個 AI 代理單位的模組數：高",
-  "value": 116.031360060727,
+  "value": 114.447530252057,
   "source": "Sens!D53"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每個 AI 代理單位的模組數：高",
-  "value": 0.0270719873317828,
+  "value": 0.0271306683433512,
   "source": "Sens!E53"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：AI 代理單位每模組年費 ÷ 人類單位每模組年費（價格保留率）：低",
-  "value": 111.584571870065,
+  "value": 110.052116606719,
   "source": "Sens!D54"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：AI 代理單位每模組年費 ÷ 人類單位每模組年費（價格保留率）：低",
-  "value": -0.0122895402917528,
+  "value": -0.0123167897646438,
   "source": "Sens!E54"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：AI 代理單位每模組年費 ÷ 人類單位每模組年費（價格保留率）：高",
-  "value": 113.899587063633,
+  "value": 112.340476027138,
   "source": "Sens!D55"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：AI 代理單位每模組年費 ÷ 人類單位每模組年費（價格保留率）：高",
-  "value": 0.00820222378234536,
+  "value": 0.00822051790576372,
   "source": "Sens!E55"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：價格保留率：低",
-  "value": 111.848953077433,
+  "value": 110.313610672322,
   "source": "Sens!D56"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：價格保留率：低",
-  "value": -0.00994932354412092,
+  "value": -0.00996996258734173,
   "source": "Sens!E56"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：價格保留率：高",
-  "value": 114.32330751263,
+  "value": 112.759131198844,
   "source": "Sens!D57"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：價格保留率：高",
-  "value": 0.011952859846567,
+  "value": 0.0119778166903923,
   "source": "Sens!E57"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：價格保留率：低",
-  "value": 112.877291454921,
+  "value": 111.329982896634,
   "source": "Sens!D58"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：價格保留率：低",
-  "value": -0.000846805565676401,
+  "value": -0.00084834082980767,
   "source": "Sens!E58"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：價格保留率：高",
-  "value": 113.132442294067,
+  "value": 111.582093285251,
   "source": "Sens!D59"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：價格保留率：高",
-  "value": 0.00141170695450699,
+  "value": 0.00141427079130985,
   "source": "Sens!E59"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：專業服務營收 ÷ 訂閱營收：低",
-  "value": 112.115329235682,
+  "value": 110.583140767098,
   "source": "Sens!D60"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務營收 ÷ 訂閱營收：低",
-  "value": -0.00759144813795987,
+  "value": -0.00755101457006069,
   "source": "Sens!E60"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：專業服務營收 ÷ 訂閱營收：高",
-  "value": 114.052555823833,
+  "value": 112.483535901676,
   "source": "Sens!D61"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務營收 ÷ 訂閱營收：高",
-  "value": 0.00955625366233703,
+  "value": 0.00950443538501133,
   "source": "Sens!E61"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：低",
-  "value": 112.914394783328,
+  "value": 111.365946056092,
   "source": "Sens!D62"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：低",
-  "value": -0.000518378929776686,
+  "value": -0.000525582759550614,
   "source": "Sens!E62"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：高",
-  "value": 113.031520385021,
+  "value": 111.483071657785,
   "source": "Sens!D63"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：高",
-  "value": 0.000518378929782015,
+  "value": 0.000525582759548726,
   "source": "Sens!E63"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 任務數／受保護單位／年：低",
-  "value": 113.166653793362,
+  "value": 111.618205066127,
   "source": "Sens!D64"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 任務數／受保護單位／年：低",
-  "value": 0.00171453605650251,
+  "value": 0.00173836269215322,
   "source": "Sens!E64"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 任務數／受保護單位／年：高",
-  "value": 112.36491291908,
+  "value": 110.816464191845,
   "source": "Sens!D65"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 任務數／受保護單位／年：高",
-  "value": -0.00538221427584695,
+  "value": -0.00545701005399346,
   "source": "Sens!E65"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 任務數／受保護單位／年：低",
-  "value": 113.157716320459,
+  "value": 111.609267593223,
   "source": "Sens!D66"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 任務數／受保護單位／年：低",
-  "value": 0.00163542444347486,
+  "value": 0.00165815167757755,
   "source": "Sens!E66"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 任務數／受保護單位／年：高",
-  "value": 112.726612602461,
+  "value": 111.178163875226,
   "source": "Sens!D67"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 任務數／受保護單位／年：高",
-  "value": -0.00218056592463423,
+  "value": -0.00221086890343747,
   "source": "Sens!E67"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 任務數／受保護單位／年：低",
-  "value": 113.031235120766,
+  "value": 111.482786393531,
   "source": "Sens!D68"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 任務數／受保護單位／年：低",
-  "value": 0.000515853863066074,
+  "value": 0.000523022602390233,
   "source": "Sens!E68"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 任務數／受保護單位／年：高",
-  "value": 112.914680047582,
+  "value": 111.366231320347,
   "source": "Sens!D69"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 任務數／受保護單位／年：高",
-  "value": -0.000515853863069626,
+  "value": -0.000523022602383016,
   "source": "Sens!E69"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：低",
-  "value": 113.789531096775,
+  "value": 112.241082369539,
   "source": "Sens!D70"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：低",
-  "value": 0.00722804403870181,
+  "value": 0.00732849102030886,
   "source": "Sens!E70"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：高",
-  "value": 109.626134988936,
+  "value": 108.0776862617,
   "source": "Sens!D71"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：高",
-  "value": -0.0296249887301085,
+  "value": -0.0300366824998591,
   "source": "Sens!E71"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：低",
-  "value": 113.918053206193,
+  "value": 112.369604478957,
   "source": "Sens!D72"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：低",
-  "value": 0.00836568009042882,
+  "value": 0.00848193661981345,
   "source": "Sens!E72"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：高",
-  "value": 111.887674840569,
+  "value": 110.339226113334,
   "source": "Sens!D73"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：高",
-  "value": -0.00960657104862073,
+  "value": -0.00974007204283955,
   "source": "Sens!E73"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：低",
-  "value": 111.551143015367,
+  "value": 110.002694288131,
   "source": "Sens!D74"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：低",
-  "value": -0.0125854416774724,
+  "value": -0.0127603395643693,
   "source": "Sens!E74"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：高",
-  "value": 114.026085892439,
+  "value": 112.477637165204,
   "source": "Sens!D75"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：高",
-  "value": 0.00932195040994777,
+  "value": 0.00945149607630347,
   "source": "Sens!E75"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 專業服務毛利率：低",
-  "value": 112.756029165857,
+  "value": 111.207580438622,
   "source": "Sens!D76"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 專業服務毛利率：低",
-  "value": -0.0019201800409232,
+  "value": -0.00194686447839876,
   "source": "Sens!E76"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 專業服務毛利率：高",
-  "value": 113.065476052082,
+  "value": 111.517027324847,
   "source": "Sens!D77"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 專業服務毛利率：高",
-  "value": 0.000818943487771229,
+  "value": 0.000830324215538525,
   "source": "Sens!E77"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：低",
-  "value": 113.732159600437,
+  "value": 112.183710873202,
   "source": "Sens!D78"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：低",
-  "value": 0.00672021015026658,
+  "value": 0.0068135998448795,
   "source": "Sens!E78"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：高",
-  "value": 111.78443457652,
+  "value": 110.235985849285,
   "source": "Sens!D79"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：高",
-  "value": -0.0105204204003303,
+  "value": -0.0106666210140498,
   "source": "Sens!E79"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：低",
-  "value": 111.90076288798,
+  "value": 110.352314160744,
   "source": "Sens!D80"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：低",
-  "value": -0.0094907198954699,
+  "value": -0.00962261092459671,
   "source": "Sens!E80"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：高",
-  "value": 114.036709101716,
+  "value": 112.488260374481,
   "source": "Sens!D81"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：高",
-  "value": 0.00941598361492146,
+  "value": 0.00954683604581263,
   "source": "Sens!E81"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：低",
-  "value": 113.493309583044,
+  "value": 111.944860855808,
   "source": "Sens!D82"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：低",
-  "value": 0.00460598722027883,
+  "value": 0.00466999589414829,
   "source": "Sens!E82"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：高",
-  "value": 112.0536251709,
+  "value": 110.505176443664,
   "source": "Sens!D83"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：高",
-  "value": -0.00813763251784583,
+  "value": -0.00825071990629067,
   "source": "Sens!E83"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：SBC（現金流量表口徑）固定部分（US$M）：低",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D84"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC（現金流量表口徑）固定部分（US$M）：低",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E84"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：SBC（現金流量表口徑）固定部分（US$M）：高",
-  "value": 113.708850017224,
+  "value": 112.160401289988,
   "source": "Sens!D85"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC（現金流量表口徑）固定部分（US$M）：高",
-  "value": 0.00651388127553876,
+  "value": 0.00660440365049531,
   "source": "Sens!E85"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
-  "value": 113.22650427033,
+  "value": 111.678055543094,
   "source": "Sens!D86"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
-  "value": 0.00224431307790529,
+  "value": 0.00227550194078874,
   "source": "Sens!E86"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
-  "value": 112.652688740432,
+  "value": 111.104240013196,
   "source": "Sens!D87"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
-  "value": -0.00283491598866548,
+  "value": -0.00287431236653513,
   "source": "Sens!E87"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：低",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D88"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：低",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E88"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：高",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D89"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：高",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E89"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：低",
-  "value": 111.870531035641,
+  "value": 110.322082308406,
   "source": "Sens!D90"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：低",
-  "value": -0.00975832245262587,
+  "value": -0.00989393231203783,
   "source": "Sens!E90"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：高",
-  "value": 115.912761713595,
+  "value": 114.36431298636,
   "source": "Sens!D91"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：高",
-  "value": 0.0260221932069931,
+  "value": 0.0263838194987775,
   "source": "Sens!E91"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：低",
-  "value": 114.259121890796,
+  "value": 112.71067316356,
   "source": "Sens!D92"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：低",
-  "value": 0.0113847095280613,
+  "value": 0.011542921030711,
   "source": "Sens!E92"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：高",
-  "value": 111.686793277552,
+  "value": 110.138344550317,
   "source": "Sens!D93"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：高",
-  "value": -0.0113847095280647,
+  "value": -0.0115429210307127,
   "source": "Sens!E93"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比，",
-  "value": 108.751078220808,
+  "value": 107.202629493572,
   "source": "Sens!D94"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比，",
-  "value": -0.0373707075892082,
+  "value": -0.0378900423854432,
   "source": "Sens!E94"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，",
-  "value": 110.8666080245,
+  "value": 109.318159297264,
   "source": "Sens!D95"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，",
-  "value": -0.0186447235224837,
+  "value": -0.0189038262881553,
   "source": "Sens!E95"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：低",
-  "value": 112.320655252417,
+  "value": 110.772206525181,
   "source": "Sens!D96"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：低",
-  "value": -0.00577396879488778,
+  "value": -0.00585420872346054,
   "source": "Sens!E96"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：高",
-  "value": 113.269821353988,
+  "value": 111.721372626753,
   "source": "Sens!D97"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：高",
-  "value": 0.00262774186107873,
+  "value": 0.00266425917295754,
   "source": "Sens!E97"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（含資本化軟體）：FY2027：低",
-  "value": 113.122429381197,
+  "value": 111.573980653962,
   "source": "Sens!D98"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（含資本化軟體）：FY2027：低",
-  "value": 0.00132307589549852,
+  "value": 0.00134146247137878,
   "source": "Sens!E98"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（含資本化軟體）：FY2027：高",
-  "value": 112.802132673291,
+  "value": 111.253683946055,
   "source": "Sens!D99"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（含資本化軟體）：FY2027：高",
-  "value": -0.00151208673771264,
+  "value": -0.00153309996728745,
   "source": "Sens!E99"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：資本支出固定部分（US$M；含資本化軟體）：低",
-  "value": 112.863658537116,
+  "value": 111.31520980988,
   "source": "Sens!D100"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出固定部分（US$M；含資本化軟體）：低",
-  "value": -0.000967479734933607,
+  "value": -0.000980924647367543,
   "source": "Sens!E100"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：資本支出固定部分（US$M；含資本化軟體）：高",
-  "value": 113.125503922862,
+  "value": 111.577055195627,
   "source": "Sens!D101"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出固定部分（US$M；含資本化軟體）：高",
-  "value": 0.0013502907416949,
+  "value": 0.00136905551797639,
   "source": "Sens!E101"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：低",
-  "value": 112.197927965751,
+  "value": 110.649479238515,
   "source": "Sens!D102"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：低",
-  "value": -0.00686031095402395,
+  "value": -0.0069556476072844,
   "source": "Sens!E102"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：高",
-  "value": 113.489643996456,
+  "value": 111.941195269221,
   "source": "Sens!D103"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：高",
-  "value": 0.00457354063601301,
+  "value": 0.00463709840485627,
   "source": "Sens!E103"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：現金利率（利息收入 ÷ 期初現金）：低",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D104"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：現金利率（利息收入 ÷ 期初現金）：低",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E104"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：現金利率（利息收入 ÷ 期初現金）：高",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D105"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：現金利率（利息收入 ÷ 期初現金）：高",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E105"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：稀釋股數年增（SBC 稀釋，不含回購）：低",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D106"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：稀釋股數年增（SBC 稀釋，不含回購）：低",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E106"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：稀釋股數年增（SBC 稀釋，不含回購）：高",
-  "value": 112.972957584174,
+  "value": 111.424508856939,
   "source": "Sens!D107"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：稀釋股數年增（SBC 稀釋，不含回購）：高",
-  "value": 0.0,
+  "value": 3.5527136788005e-15,
   "source": "Sens!E107"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：聯動：token 價格取高案（Sol）且成本轉嫁客戶（情境 B 價格保留率取情境 A 值）：聯動",
-  "value": 113.234720087611,
+  "value": 111.670543773825,
   "source": "Sens!D108"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：聯動：token 價格取高案（Sol）且成本轉嫁客戶（情境 B 價格保留率取情境 A 值）：聯動",
-  "value": 0.00231703682929396,
+  "value": 0.0022080861689262,
   "source": "Sens!E108"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：模型組合：任務路由到便宜模型（Luna 與 Terra 價各半，Analogy）：聯動",
-  "value": 113.445864905735,
+  "value": 111.897416178499,
   "source": "Sens!D109"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：任務路由到便宜模型（Luna 與 Terra 價各半，Analogy）：聯動",
-  "value": 0.00418602231607901,
+  "value": 0.00424419480428306,
   "source": "Sens!E109"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：聯動：token 價格取低案（Luna）且客戶端同步壓價（情境 B 價格保留率取情境 C 值）：聯動",
-  "value": 112.789849555987,
+  "value": 111.254507150876,
   "source": "Sens!D110"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：聯動：token 價格取低案（Luna）且客戶端同步壓價（情境 B 價格保留率取情境 C 值）：聯動",
-  "value": -0.00162081291047689,
+  "value": -0.0015257119623554,
   "source": "Sens!E110"
  },
  {
@@ -1718,21 +1718,21 @@
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數：只用 PS 讀數（共用庫 ps_only）：聯動",
-  "value": -0.0611076507517961,
+  "value": -0.0480600126861778,
   "source": "Sens!E111"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：相對倍數：只用 PSG 讀數（共用庫 psg_only）：聯動",
-  "value": 120.363809112797,
+  "value": 117.072810438916,
   "source": "Sens!D112"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數：只用 PSG 讀數（共用庫 psg_only）：聯動",
-  "value": 0.0654214219638891,
+  "value": 0.0506917341608337,
   "source": "Sens!E112"
  },
  {
@@ -1746,7 +1746,7 @@
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數：成長比兩邊都用今日往前四季：聯動",
-  "value": -0.221074226025896,
+  "value": -0.210249618085557,
   "source": "Sens!E113"
  },
  {
@@ -1760,21 +1760,21 @@
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數：停在現況：聯動",
-  "value": 0.545905356446286,
+  "value": 0.567388557998374,
   "source": "Sens!E114"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "敏感度：同業 P/S 中位數含 Zscaler（前版口徑；Zscaler 為全股票收購對象，股價與本公司連動",
-  "value": 117.922470160733,
+  "value": 114.067450689876,
   "source": "Sens!D115"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S 中位數含 Zscaler（前版口徑；Zscaler 為全股票收購對象，股價與本公司連動",
-  "value": 0.0438114809278229,
+  "value": 0.0237195735484979,
   "source": "Sens!E115"
  },
  {
@@ -2348,63 +2348,63 @@
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "樂觀情境的目標價 相對最新收盤",
-  "value": -0.5213996885052599,
+  "value": -0.5279176514576785,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "模型目標價（兩法各半） 相對最新收盤",
-  "value": -0.560536217730861,
+  "value": -0.5665596692618482,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "股票薪酬加回、不當成本 相對最新收盤",
-  "value": -0.5272486029407117,
+  "value": -0.5332720544716988,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "只看同業比較 相對最新收盤",
-  "value": -0.1854616354321179,
+  "value": -0.19750853849409966,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
   "page": "CrowdStrike",
   "fig": "圖1",
   "label": "同業倍數取歷史區間高值 相對最新收盤",
-  "value": -0.1636554344795501,
+  "value": -0.17111119306969158,
   "source": "本頁計算：該值 ÷ 最新收盤 − 1"
  },
  {
   "page": "CrowdStrike",
   "fig": "命題",
   "label": "合併後每股價值（不計協同）",
-  "value": 130.56492525114,
+  "value": 129.263510392358,
   "source": "Val!B75"
  },
  {
   "page": "CrowdStrike",
   "fig": "命題",
   "label": "合併後每股價值（計入公司協同目標全額）",
-  "value": 146.234326553515,
+  "value": 144.761637200678,
   "source": "Val!B77"
  },
  {
   "page": "CrowdStrike",
   "fig": "命題",
   "label": "離開強力放空需要的相對倍數",
-  "value": 2.609494262014505,
+  "value": 2.60949426201452,
   "source": "本頁計算：使兩法各半＝收盤的一半"
  },
  {
   "page": "CrowdStrike",
   "fig": "命題",
   "label": "相對倍數停在現況的目標價",
-  "value": 174.78045858385485,
+  "value": 174.78045858385386,
   "source": "本頁計算：同業比較按現況相對倍數換算後與現金流折現各半"
  },
  {

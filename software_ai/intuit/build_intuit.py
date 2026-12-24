@@ -18,7 +18,7 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--set":
         _k, _v = sys.argv[_i + 1].split("=", 1)
         SETS[_k] = _v if "-" in _v[1:] else float(_v)
-VER = "0.2"
+VER = "0.3"
 VDATE = os.environ.get("VDATE", "20261224")
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
@@ -33,7 +33,9 @@ PPJ = json.load(open(os.path.join(RHD, "out", PPF), encoding="utf-8"))
 PP = PPJ["companies"]["intuit"]["groups"]["all"]
 PPD = PPJ["as_of"]
 _RMJ = json.load(open(os.path.join(RHD, "out", "intuit.json"), encoding="utf-8"))
-RM = _RMJ["groups"]["all"]; RM_METHOD = _RMJ["method_version"].split("（")[0]
+_rts = importlib.util.spec_from_file_location("rel_target", os.path.join(_SA, "data", "tools", "rel_target.py")); _RT = importlib.util.module_from_spec(_rts); _rts.loader.exec_module(_RT)
+RM = _RT.get("intuit", PX.DATE)      # 成長比兩邊都用目標日往前四季；係數夾在自身近 20 季範圍（規格第 5 節；2026-12-24，v0.3）
+RM_METHOD = _RMJ["method_version"].split("（")[0]
 PPCSV = list(csv.DictReader(open(os.path.join(RHD, "peer_ps.d", PX.DATE, "intuit.csv"), encoding="utf-8-sig")))
 TKF = os.path.join(_HERE, "data", "tokenomics_snapshot_v22.5.json")
 TK = json.load(open(TKF, encoding="utf-8"))
@@ -114,16 +116,16 @@ add("tax", "稅率（用於 NOPAT 與稅前利益）", "比例", 0.22, 0.24, 0.2
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
 # 相對倍數（基準與低高）不得超出自身近 20 季範圍（2026-12-24）
 _PSMIN, _PSMAX = RM["ps_stats"]["min"], RM["ps_stats"]["max"]
-_RMB = min(max(RM["geo_base"], _PSMIN), _PSMAX); _RLO = max(RM["sens"]["low"], _PSMIN); _RHI = min(RM["sens"]["high"], _PSMAX)
+_RMB = min(max(RM["geo_base"], _PSMIN), _PSMAX); _RLO = max(RM["sens"]["low"], _PSMIN); _RLO = None if _RLO >= _RMB - 1e-9 else _RLO; _RHI = min(RM["sens"]["high"], _PSMAX)
 add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）", "倍", _RLO, _RMB, _RHI, DE,
-    "讀 software_ai/data/relmult_hist/out/intuit.json（方法 %s，產生日 %s；規格 docs/plan/歷史相對倍數_PS與PSG.md 第 4 節）：geo_base＝%s；PS 讀數 %.3f、PSG 讀數 %.3f；基準與低／高都限制在自身近 20 季相對 P/S 的最低與最高之間；窗口 %d 季；同業 SAP、CRM、NOW、ADBE、WDAY、ADSK（6 家）；成長比取同業 ≥%d 家的最近季（%s，%d 家）" % (RM_METHOD, _RMJ["generated"], RM["base_source"], RM["ps_reading"], RM["psg_reading"], RM["valid_points"]["window_quarters"], RM["growth_ratio"]["threshold"], RM["growth_ratio"]["quarter"], RM["growth_ratio"]["n_peers"]))
+    "software_ai/data/tools/rel_target.py 讀共用歷史庫（方法 %s，產生日 %s；規格 docs/plan/歷史相對倍數_PS與PSG.md 第 4、5 節）：%s；PS 讀數 %.3f、PSG 讀數 %.3f；基準與低／高都限制在自身近 20 季相對 P/S 的最低與最高之間；窗口 %d 季；同業 SAP、CRM、NOW、ADBE、WDAY、ADSK（6 家）；成長比兩邊都用目標日往前四季營收年增（同業門檻 ≥%d 家；截至 %s，%d 家）" % (RM_METHOD, _RMJ["generated"], RM["base_source"], RM["ps_reading"], RM["psg_reading"], RM["valid_points"]["window_quarters"], RM["growth_ratio"]["threshold"], RM["growth_ratio"]["quarter"], RM["growth_ratio"]["n_peers"]))
 add("ps_peer", "同業中位 P／S（%s 為目標；Comparable 主腿）" % PXS, "倍", None, PP["peer_median_ps"], None, DE, "software_ai/data/relmult_hist/out/%s（價格＝%s 收盤；市值÷最新 TTM 營收；同業 %d 家中位數；價格日非 %s 者：%s）" % (PPF, PXF, PP["n_peers"], PXS, "、".join(PP["stale"]) or "無"))
 add("ps_peer_date", "同業 P／S 價格日（目標日；個別同業逾期見說明）", "日期", None, datetime.date.fromisoformat(PPD), None, DE, "%s as_of；逾期同業 %s" % (PPF, "、".join(PP["stale"]) or "無"))
 add("ps_peer_db", "同業中位 P／S：資料庫最近一季中位（對照；Sens 用）", "倍", None, PP["db_last_quarter"]["median"], None, DE, "%s db_last_quarter（季末 %s，%d 家）；相對現價日逾期" % (PPF, PP["db_last_quarter"]["q"], PP["db_last_quarter"]["n_peers"]))
 add("rel_ps", "相對倍數：僅 PS 讀數（ps_only；Sens 用）", "倍", None, RM["sens"]["ps_only"], None, DE, "relmult_hist JSON sens.ps_only")
 add("rel_psg", "相對倍數：僅 PSG 讀數（psg_only；Sens 用）", "倍", None, RM["sens"]["psg_only"], None, DE, "relmult_hist JSON sens.psg_only")
 add("rel_div", "相對倍數：PS 與 PSG 兩讀數分歧度（divergence）", "比例", None, RM["divergence"], None, DE, "relmult_hist JSON divergence；divergence_gt_30pct＝" + str(RM["divergence_gt_30pct"]))
-add("rel_gr", "相對倍數：成長比（本公司 TTM 營收年增 ÷ 同業中位）", "比例", None, RM["growth_ratio"]["value"], None, DE, "relmult_hist JSON growth_ratio（方法 %s；%s 季末；本公司 %.1f%%、同業中位 %.1f%%（%d 家，門檻 %d））" % (RM["growth_ratio"]["method"], RM["growth_ratio"]["quarter"], RM["growth_ratio"]["company_g"] * 100, RM["growth_ratio"]["peer_median_g"] * 100, RM["growth_ratio"]["n_peers"], RM["growth_ratio"]["threshold"]))
+add("rel_gr", "相對倍數：成長比（目標日往前四季營收年增：本公司 ÷ 同業中位）", "比例", None, RM["growth_ratio"]["value"], None, DE, "relmult_hist/target_growth 檔（本庫各公司模型基準情境；方法 %s；往前四季截至 %s；本公司 %.1f%%、同業中位 %.1f%%（%d 家，門檻 %d））" % (RM["growth_ratio"]["method"], RM["growth_ratio"]["quarter"], RM["growth_ratio"]["company_g"] * 100, RM["growth_ratio"]["peer_median_g"] * 100, RM["growth_ratio"]["n_peers"], RM["growth_ratio"]["threshold"]))
 # Q2–Q4 FY2027 各營收線年增（對 Q2–Q4 FY2026 實績；趨勢、不含新增代理計價）
 GQ = [("qbo", "QuickBooks Online Accounting", 0.12, 0.16, 0.19, "Q1 FY2027 年增 18.9%（1,434÷1,206）、FY2026 +22.6%、FY2025 +21.9%（Derived）；逐季減速，Q2–Q4 取 16%（區間 12–19%）；公司指引只作對照（Interested-party）"),
       ("osv", "Online Services（不含 Mailchimp）", 0.13, 0.17, 0.21, "Q1 FY2027 年增 20.7%（999÷828）、FY2026 +24.2%（3,595÷2,895）；逐季減速"),
@@ -729,7 +731,7 @@ V.cell(r_, 3, f"={I('px')}*{I('sh_out')}"); V.cell(r_, 4, f"={QV('rev','FY2026')
 V.cell(r_, 2, f"=C{r_}/D{r_}"); V.cell(r_, 5, PXD).number_format = "yyyy-mm-dd"; V.cell(r_, 6, "USD")
 vrow("pp_ratio", "Intuit 現行 P／S ÷ 同業中位數", f"=B{VR['pp_own']}/B{VR['pp_med']}")
 vrow("pp_own_hist", "對照：資料庫歷史相對 P／S 中位（本公司÷同業；PS 讀數）", f"={I('rel_ps')}")
-vrow("pp_rev", "隱含重估（rel_mult ÷ 現行相對值 − 1；現行相對值＝Intuit 現行 P／S ÷ 同業中位；正值＝Comparable 假設相對位置自現行回到歷史）", f"={I('cm_adj')}/B{VR['pp_ratio']}-1")
+vrow("pp_rev", "隱含重估（rel_mult ÷ 現行相對值 − 1；現行相對值＝Intuit 現行 P／S ÷ 同業中位；正值＝Comparable 假設相對位置自現行回到歷史下緣）", f"={I('cm_adj')}/B{VR['pp_ratio']}-1")
 V[f"B{VR['pp_rev']}"].number_format = "0.0%"
 _CP1 = f"(B{VR['comp_tp']}/{I('cm_adj')})"  # Comparable 每股（rel_mult＝1）
 vrow("rm_cur_tp", "對照：rel_mult＝現行相對值（上一列比值）時的加權目標價（Comparable 對 rel_mult 線性，其餘不變；US$）", f"={I('w_dcf')}*B{VR['dcf_tp']}+(1-{I('w_dcf')})*(B{VR['pp_ratio']}*{_CP1})")
@@ -918,12 +920,12 @@ VB = lambda k, col="B": f"Val!{col}{VR[k]}"
 Rm["A3"] = ('="命題（雙向）：AI 對 Intuit 一邊是增量，一邊是侵蝕。增量＝Intuit Assist 與代理把記帳、對帳、報稅自動化後的代理取用費（歸 GBS）與記錄系統（QuickBooks）加深；侵蝕＝通用模型直接取代自助型報稅（TurboTax）與繞過 Credit Karma 的轉介。AI 淨效果＝代理取用費增量 − 對照路徑侵蝕 − 推論成本。情境 B 在 FY2033 的 AI 淨效果為 "'
             f'&TEXT(Seg!L{SBr["net"]}/1000,"0.00")&" 十億美元（代理取用費 "&TEXT(Seg!L{SBr["incr"]}/1000,"0.00")&" − 侵蝕 "&TEXT(Seg!L{SBr["eros"]}/1000,"0.00")&" − 推論成本 "&TEXT(Seg!L{SBr["inf"]}/1000,"0.00")&"）。"')
 Rm["A4"] = "命題的可證偽指標：TurboTax 美國聯邦申報件數（FY2026 為 39.0M，年減 2%）與 TurboTax Live 占比（53%）、Credit Karma 各垂直營收（Q1 FY2027 信用卡 −16）、QuickBooks Online 年增（Q1 FY2027 +18.9%）、每任務推論成本占實現單價的比例；任何一項偏離基準區間即須重估。"
-Rm["A5"] = (f'="投資建議（在 TurboTax 與 Credit Karma 的被取代率落在情境 A 到 C 區間、推論成本取 Tokenomics 市場價且不降價、同業 P／S 與 Intuit 的歷史相對倍數不變的基準假設下）："&{VB("rec")}&"；估值評等 "&{VB("val_rec")}&"；加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元，上檔空間 "&TEXT({VB("up")},"0.0%")&"（現價 "&TEXT({VB("px")},"0.00")&" 美元，"&TEXT({VB("px_date")},"yyyy-mm-dd")&" 收盤）；DCF "&TEXT({VB("dcf_tp")},"0.00")&" 美元、Comparable "&TEXT({VB("comp_tp")},"0.00")&" 美元。評等依據與翻轉條件：上檔主要來自 Comparable 腿的相對倍數假設：基準值 "&TEXT({I("cm_adj")},"0.000")&"（假設相對位置回到歷史），Intuit 現行相對值為 "&TEXT(Val!B{VR["pp_ratio"]},"0.000")&"，比 20 季歷史最低 "&TEXT({VB("rm_low")},"0.000")&" 還低 "&TEXT(-{VB("rm_vs_low")},"0%")&"，可能是結構改變（市場擔心 AI 侵蝕 TurboTax 與 Credit Karma）而非暫時偏低；相對倍數取現行相對值時加權目標價 "&TEXT({VB("rm_cur_tp")},"0.00")&" 美元（上檔 "&TEXT({VB("rm_cur_up")},"0.0%")&"），評等將由買進降為中立；維持買進需相對倍數至少 "&TEXT({VB("rm_flip")},"0.000")&"（其餘不變）。"&IF(ABS({VB("up")}-0.5)<=0.05,"上檔距強力買進界線（+50%）只有 "&TEXT(ABS({VB("up")}-0.5)*100,"0.0")&" 個百分點。","")')
+Rm["A5"] = (f'="投資建議（在 TurboTax 與 Credit Karma 的被取代率落在情境 A 到 C 區間、推論成本取 Tokenomics 市場價且不降價、同業 P／S 與 Intuit 的歷史相對倍數不變的基準假設下）："&{VB("rec")}&"；估值評等 "&{VB("val_rec")}&"；加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元，上檔空間 "&TEXT({VB("up")},"0.0%")&"（現價 "&TEXT({VB("px")},"0.00")&" 美元，"&TEXT({VB("px_date")},"yyyy-mm-dd")&" 收盤）；DCF "&TEXT({VB("dcf_tp")},"0.00")&" 美元、Comparable "&TEXT({VB("comp_tp")},"0.00")&" 美元。評等依據與翻轉條件：上檔主要來自 Comparable 腿的相對倍數假設：基準值 "&TEXT({I("cm_adj")},"0.000")&"（取自身近 20 季最低，等於假設相對位置只回到歷史下緣），Intuit 現行相對值為 "&TEXT(Val!B{VR["pp_ratio"]},"0.000")&"，比 20 季歷史最低 "&TEXT({VB("rm_low")},"0.000")&" 還低 "&TEXT(-{VB("rm_vs_low")},"0%")&"，可能是結構改變（市場擔心 AI 侵蝕 TurboTax 與 Credit Karma）而非暫時偏低；相對倍數取現行相對值時加權目標價 "&TEXT({VB("rm_cur_tp")},"0.00")&" 美元（上檔 "&TEXT({VB("rm_cur_up")},"0.0%")&"），評等將由買進降為中立；維持買進需相對倍數至少 "&TEXT({VB("rm_flip")},"0.000")&"（其餘不變）。"&IF(ABS({VB("up")}-0.5)<=0.05,"上檔距強力買進界線（+50%）只有 "&TEXT(ABS({VB("up")}-0.5)*100,"0.0")&" 個百分點。","")')
 Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 美元；情境 B 落差 "&TEXT({VB("d_tot")},"0.0")&" 美元＝股票薪酬口徑 "&TEXT({VB("d_sbc")},"0.0")&"、淨現金與非控制權益 "&TEXT({VB("d_lev")},"0.0")&"、相對倍數調整 "&TEXT({VB("d_rel")},"0.0")&"、倍數與口徑殘差 "&TEXT({VB("d_mult")},"0.0")&"。"')
 Rm["A7"] = (f'="二、FY2027E 營收 "&TEXT(PL!F{STR["營收"]}/1000,"0.00")&" 十億美元（公司指引 "&TEXT(Recon!C{RCR["rev27"]}/1000,"0.00")&" 至 "&TEXT(Recon!D{RCR["rev27"]}/1000,"0.00")&"）、GAAP 營業利益 "&TEXT(PL!F{STR["營業利益"]},"#,##0")&" 百萬美元（指引 "&TEXT(Recon!C{RCR["ebit27"]},"#,##0")&" 至 "&TEXT(Recon!D{RCR["ebit27"]},"#,##0")&"；指引為 Interested-party 對照）；其中代理取用費約 "&TEXT(Seg!F{SBr["agent"]},"0")&" 百萬美元（Assumed；公司未揭露 AI 營收）。稅季集中 Q3，FY2027 以 Q1 實績加 Q2–Q4 預估。"')
 Rm["A8"] = (f'="三、每任務推論成本（Tokenomics 市場價）占實現單價 "&TEXT(Seg!C{TOP["cpa"]}/Seg!F{SBr["price"]},"0%")&"；以模型商全成本計僅約 "&TEXT(Seg!C{TOP["cpa_full"]}/Seg!F{SBr["price"]},"0%")&"（只作下限對照）；FY2027 推論成本約 "&TEXT(Seg!F{SBr["inf"]},"0")&" 百萬美元。"')
 Rm["A9"] = (f'="四、現價隱含 FY2033 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"；現價隱含 P／S "&TEXT(RevDCF!B{RV["ps_imp"]},"0.0")&" 倍，同業中位 "&TEXT(RevDCF!B{RV["ps_peer"]},"0.0")&" 倍。股票薪酬占營收：FY2026 實績 "&TEXT({VB("sbc_fy26")},"0.0%")&"、Q1 FY2027 實績 "&TEXT({VB("sbc_q1")},"0.0%")&"、明確期最後一年（FY2033E，現金流量表口徑）"&TEXT({VB("sbc_last")},"0.0%")&"，G13 門檻 15%：「"&{VB("g13")}&"」；終值自洽檢查「"&{VB("tv_chk")}&"」；G3 關卡「"&{VB("g3")}&"」。"')
-Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.000")&"（PS 與 PSG 歷史相對值幾何平均，Derived；PS 單用 "&TEXT({I("rel_ps")},"0.000")&"、PSG 單用 "&TEXT({I("rel_psg")},"0.000")&"，兩讀數分歧 "&TEXT({I("rel_div")},"0.0%")&"）；Intuit 現行 P／S 為同業的 "&TEXT(Val!B{VR["pp_ratio"]},"0.00")&" 倍，rel_mult 隱含重估 "&TEXT({VB("pp_rev")},"0.0%")&"；同業中位 P／S "&TEXT({I("ps_peer")},"0.00")&"，Intuit 現行 "&TEXT(Val!B{VR["pp_own"]},"0.00")&"。"')
+Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.000")&"（PS 與 PSG 歷史相對值幾何平均是 {(RM["ps_reading"] * RM["psg_reading"]) ** 0.5:.3f}，超出自身近 20 季範圍時取範圍的邊界，Derived；PS 讀數 "&TEXT({I("rel_ps")},"0.000")&"、PSG 讀數限制前 {RM["psg_reading"]:.3f}，兩讀數分歧 "&TEXT({I("rel_div")},"0.0%")&"）；Intuit 現行 P／S 為同業的 "&TEXT(Val!B{VR["pp_ratio"]},"0.00")&" 倍，rel_mult 隱含重估 "&TEXT({VB("pp_rev")},"0.0%")&"；同業中位 P／S "&TEXT({I("ps_peer")},"0.00")&"，Intuit 現行 "&TEXT(Val!B{VR["pp_own"]},"0.00")&"。"')
 Rm["A12"] = "v1.3 展示層"
 Rm["A13"] = (f'="Intuit："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元（上檔 "&TEXT({VB("up")},"0.0%")&"）；DCF "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable "&TEXT({VB("comp_tp")},"0.00")&" 美元；評等依賴相對倍數：現行相對值 "&TEXT(Val!B{VR["pp_ratio"]},"0.000")&" 下加權目標價 "&TEXT({VB("rm_cur_tp")},"0.00")&" 美元（上檔 "&TEXT({VB("rm_cur_up")},"0.0%")&"，中立），維持買進需相對倍數至少 "&TEXT({VB("rm_flip")},"0.000")&"（基準 "&TEXT({I("cm_adj")},"0.000")&"）；本版未做事前驗證。"')
 Rm["A14"] = "本版要點"
@@ -950,7 +952,7 @@ mp = [("Seg", "g_q_*、gc_dec、g_tt、g_ck、ex_tt、ex_ck、rho_tt_A／B／C�
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.2（2026-12-24）：同業比較的股數改用基本流通股（同業市值也是用基本股數算的）、不再另扣非控制性權益；相對倍數限制在自身近 20 季的最低與最高之間（基準 1.135 在範圍內，只有低高區間收窄為 0.976–1.434）；其餘假設不變。v0.1（2026-12-07）工作單 G16 第三批首版：複製 SAP 樣板；7 月制與稅季季節性（Q2Q4E 頁、DCF 現金流計入比例）、三個報告分部、雙向 AI 命題；未做事前驗證。"
+Rm["A39"] = "版本沿革：v0.3（2026-12-24）：相對倍數裡的成長比，兩邊都由過去四季改為目標日往前四季。Intuit 過去四季年增 13.9%，模型 2027 年只有 8.0%；同業中位是 12.4% 與 10.4%。成長由快於同業變成慢於同業，算出的係數低於自身近 20 季最低，取最低值 0.976（前版 1.135）；DCF 不變。v0.2（2026-12-24）：同業比較的股數改用基本流通股（同業市值也是用基本股數算的）、不再另扣非控制性權益；相對倍數限制在自身近 20 季的最低與最高之間（基準 1.135 在範圍內，只有低高區間收窄為 0.976–1.434）；其餘假設不變。v0.1（2026-12-07）工作單 G16 第三批首版：複製 SAP 樣板；7 月制與稅季季節性（Q2Q4E 頁、DCF 現金流計入比例）、三個報告分部、雙向 AI 命題；未做事前驗證。"
 
 # ---------------------------------------------------------------- 樣式與輸出
 for ws_ in wb.worksheets:

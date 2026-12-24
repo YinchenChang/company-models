@@ -17,7 +17,7 @@
   "page": "Palantir",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Val!B10"
  },
  {
@@ -31,7 +31,7 @@
   "page": "Palantir",
   "fig": "估值",
   "label": "同業比較目標價",
-  "value": 118.805521153162,
+  "value": 118.763923790976,
   "source": "Val!B9"
  },
  {
@@ -66,28 +66,28 @@
   "page": "Palantir",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.5677669094433584,
+  "value": -0.5678669848939332,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Palantir",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 103.072539463193,
+  "value": 103.04990479507,
   "source": "Val!B11"
  },
  {
   "page": "Palantir",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 91.0921241727932,
+  "value": 91.0711053302811,
   "source": "Val!C11"
  },
  {
   "page": "Palantir",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 74.0672284906324,
+  "value": 74.0487061194069,
   "source": "Val!D11"
  },
  {
@@ -115,28 +115,28 @@
   "page": "Palantir",
   "fig": "表2",
   "label": "同業比較每股 樂觀（A）",
-  "value": 129.292984032561,
+  "value": 129.247714696315,
   "source": "Val!B83"
  },
  {
   "page": "Palantir",
   "fig": "表2",
   "label": "同業比較每股 基準（B）",
-  "value": 120.063119747867,
+  "value": 120.021082062843,
   "source": "Val!C83"
  },
  {
   "page": "Palantir",
   "fig": "表2",
   "label": "同業比較每股 保守（C）",
-  "value": 105.802861084354,
+  "value": 105.765816341903,
   "source": "Val!D83"
  },
  {
   "page": "Palantir",
   "fig": "估值",
   "label": "同業比較：相對倍數＝1（情境 B）",
-  "value": 36.4589763771124,
+  "value": 36.4462110002967,
   "source": "Val!C84"
  },
  {
@@ -164,7 +164,7 @@
   "page": "Palantir",
   "fig": "估值",
   "label": "8 家同業中位股價營收比",
-  "value": 6.49685969274738,
+  "value": 6.49458494807988,
   "source": "Val!B61"
  },
  {
@@ -227,14 +227,14 @@
   "page": "Palantir",
   "fig": "表4",
   "label": "現行倍數 ÷ 同業中位",
-  "value": 10.5756573719369,
+  "value": 10.5793615224568,
   "source": "RevDCF!B22"
  },
  {
   "page": "Palantir",
   "fig": "估值",
   "label": "現行相對倍數（最新收盤）",
-  "value": 10.5756573719369,
+  "value": 10.5793615224568,
   "source": "本頁計算：RevDCF!B22 × 最新收盤 ÷ 模型現價"
  },
  {
@@ -262,7 +262,7 @@
   "page": "Palantir",
   "fig": "表2",
   "label": "兩法落差：倍數與成長假設差（情境 B）",
-  "value": 40.8936904522802,
+  "value": 40.851652767256,
   "source": "Recon!C24"
  },
  {
@@ -857,77 +857,77 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：非上市股權投資：低",
-  "value": 89.7828106657653,
+  "value": 89.7620119846722,
   "source": "Sens!D4"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：非上市股權投資：低",
-  "value": -0.000536489707357313,
+  "value": -0.000536613950233966,
   "source": "Sens!E4"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整，兩源）：低",
-  "value": 89.8718256704716,
+  "value": 89.8510269893785,
   "source": "Sens!D5"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整，兩源）：低",
-  "value": 0.000454426576202538,
+  "value": 0.000454531814504167,
   "source": "Sens!E5"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整，兩源）：高",
-  "value": 89.7903008189805,
+  "value": 89.7695021378874,
   "source": "Sens!D6"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整，兩源）：高",
-  "value": -0.000453109216486225,
+  "value": -0.000453214149706227,
   "source": "Sens!E6"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 93.7227408049495,
+  "value": 93.7019421238564,
   "source": "Sens!D7"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0433228679805651,
+  "value": 0.0433329008995555,
   "source": "Sens!E7"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 86.783814790309,
+  "value": 86.7630161092159,
   "source": "Sens!D8"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0339213539459596,
+  "value": -0.0339292096169251,
   "source": "Sens!E8"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：債務信用利差：低",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D9"
  },
  {
@@ -941,7 +941,7 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：債務信用利差：高",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D10"
  },
  {
@@ -955,119 +955,119 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：低",
-  "value": 92.8613923050134,
+  "value": 92.8405936239203,
   "source": "Sens!D11"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：低",
-  "value": 0.03373432437241,
+  "value": 0.0337421367301647,
   "source": "Sens!E11"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：高",
-  "value": 87.2858274933983,
+  "value": 87.2650288123051,
   "source": "Sens!D12"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：高",
-  "value": -0.0283329414790234,
+  "value": -0.0283395029584423,
   "source": "Sens!E12"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 89.6599920382127,
+  "value": 89.6391933571195,
   "source": "Sens!D13"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00190370839557596,
+  "value": -0.0019041492655606,
   "source": "Sens!E13"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 90.0020161114934,
+  "value": 89.9812174304002,
   "source": "Sens!D14"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00190370839557663,
+  "value": 0.00190414926556026,
   "source": "Sens!E14"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 91.5269977953475,
+  "value": 91.5061991142544,
   "source": "Sens!D15"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.0188798259349441,
+  "value": 0.0188841982162127,
   "source": "Sens!E15"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：終值方法：高",
-  "value": 94.3921520279009,
+  "value": 94.3713533468077,
   "source": "Sens!D16"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法：高",
-  "value": 0.0507747631235118,
+  "value": 0.0507865217883661,
   "source": "Sens!E16"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：長期有效稅率：低",
-  "value": 91.6950683612621,
+  "value": 91.674269680169,
   "source": "Sens!D17"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：長期有效稅率：低",
-  "value": 0.0207507898370569,
+  "value": 0.0207555954051815,
   "source": "Sens!E17"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：長期有效稅率：高",
-  "value": 88.5882945505803,
+  "value": 88.5674958694872,
   "source": "Sens!D18"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：長期有效稅率：高",
-  "value": -0.0138338598913713,
+  "value": -0.0138370636034534,
   "source": "Sens!E18"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：現金與公債收益率：低",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D19"
  },
  {
@@ -1081,7 +1081,7 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：現金與公債收益率：高",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D20"
  },
  {
@@ -1095,595 +1095,595 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 美國商業營收季增：低",
-  "value": 89.1052108388035,
+  "value": 89.0845666582431,
   "source": "Sens!D21"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 美國商業營收季增：低",
-  "value": -0.00807954050524418,
+  "value": -0.008079691303848,
   "source": "Sens!E21"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 美國商業營收季增：高",
-  "value": 90.5359524262158,
+  "value": 90.5150036747127,
   "source": "Sens!D22"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 美國商業營收季增：高",
-  "value": 0.00784749495592152,
+  "value": 0.00784764134390681,
   "source": "Sens!E22"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 國際商業營收季增：低",
-  "value": 89.771138016274,
+  "value": 89.7503561422557,
   "source": "Sens!D23"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 國際商業營收季增：低",
-  "value": -0.000666429805561863,
+  "value": -0.000666397000672392,
   "source": "Sens!E23"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 國際商業營收季增：高",
-  "value": 89.8908749039013,
+  "value": 89.8700594157332,
   "source": "Sens!D24"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 國際商業營收季增：高",
-  "value": 0.000666482910492538,
+  "value": 0.000666450117900341,
   "source": "Sens!E24"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 政府營收季增：低",
-  "value": 89.3441018606132,
+  "value": 89.3234303138173,
   "source": "Sens!D25"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 政府營收季增：低",
-  "value": -0.00542020229267515,
+  "value": -0.0054200419407614,
   "source": "Sens!E25"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 政府營收季增：高",
-  "value": 90.3179062890929,
+  "value": 90.2969804737025,
   "source": "Sens!D26"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 政府營收季增：高",
-  "value": 0.0054202022926757,
+  "value": 0.00542004194076195,
   "source": "Sens!E26"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 美國商業客戶數季增：低",
-  "value": 89.8392661777811,
+  "value": 89.8184674966879,
   "source": "Sens!D27"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 美國商業客戶數季增：低",
-  "value": 9.19738459250752e-05,
+  "value": 9.19951456719303e-05,
   "source": "Sens!E27"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：2026Q4 美國商業客戶數季增：高",
-  "value": 89.8254960062343,
+  "value": 89.8046973251412,
   "source": "Sens!D28"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：2026Q4 美國商業客戶數季增：高",
-  "value": -6.13158972834205e-05,
+  "value": -6.13300971143982e-05,
   "source": "Sens!E28"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2027 國際商業營收年增：低",
-  "value": 89.4041460070258,
+  "value": 89.383436586932,
   "source": "Sens!D29"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 國際商業營收年增：低",
-  "value": -0.0047517900108468,
+  "value": -0.00475189656851094,
   "source": "Sens!E29"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2027 國際商業營收年增：高",
-  "value": 90.2260884132169,
+  "value": 90.2052116287493,
   "source": "Sens!D30"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 國際商業營收年增：高",
-  "value": 0.00439808440785838,
+  "value": 0.00439823328827238,
   "source": "Sens!E30"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 美國商業客戶數年增：低",
-  "value": 89.0721621588405,
+  "value": 89.0513634777473,
   "source": "Sens!D31"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 美國商業客戶數年增：低",
-  "value": -0.00844743887511501,
+  "value": -0.00844939517380616,
   "source": "Sens!E31"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 美國商業客戶數年增：高",
-  "value": 91.0252903242893,
+  "value": 91.0044916431962,
   "source": "Sens!D32"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 美國商業客戶數年增：高",
-  "value": 0.0132948113152684,
+  "value": 0.0132978901918792,
   "source": "Sens!E32"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 每客戶工作負載乘數成長：低",
-  "value": 88.4589424040942,
+  "value": 88.438143723001,
   "source": "Sens!D33"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 每客戶工作負載乘數成長：低",
-  "value": -0.0152738098041911,
+  "value": -0.0152773469868291,
   "source": "Sens!E33"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 每客戶工作負載乘數成長：高",
-  "value": 91.302698871765,
+  "value": 91.2819001906718,
   "source": "Sens!D34"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 每客戶工作負載乘數成長：高",
-  "value": 0.0163829271649425,
+  "value": 0.0163867212023343,
   "source": "Sens!E34"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 單價變動：低",
-  "value": 89.0926338346646,
+  "value": 89.0718351535714,
   "source": "Sens!D35"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 單價變動：低",
-  "value": -0.00821954789209722,
+  "value": -0.00822145141469388,
   "source": "Sens!E35"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 單價變動：高",
-  "value": 90.5956743803362,
+  "value": 90.5748756992431,
   "source": "Sens!D36"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 單價變動：高",
-  "value": 0.00851232058862439,
+  "value": 0.00851429191293618,
   "source": "Sens!E36"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 政府營收年增：低",
-  "value": 89.1857377794543,
+  "value": 89.1649390983611,
   "source": "Sens!D37"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 政府營收年增：低",
-  "value": -0.00718311347005596,
+  "value": -0.00718477697016384,
   "source": "Sens!E37"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 政府營收年增：高",
-  "value": 90.5232237464671,
+  "value": 90.502425065374,
   "source": "Sens!D38"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 政府營收年增：高",
-  "value": 0.00770579911404834,
+  "value": 0.00770758366022206,
   "source": "Sens!E38"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 國際商業營收年增：低",
-  "value": 89.7575405833299,
+  "value": 89.7367419022368,
   "source": "Sens!D39"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 國際商業營收年增：低",
-  "value": -0.000817796620217193,
+  "value": -0.000817986009507332,
   "source": "Sens!E39"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 國際商業營收年增：高",
-  "value": 89.9101749282842,
+  "value": 89.8893762471911,
   "source": "Sens!D40"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 國際商業營收年增：高",
-  "value": 0.000881331053198542,
+  "value": 0.000881535156100677,
   "source": "Sens!E40"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：尾端事件：FY2028 政府營收一次性減少比例：低",
-  "value": 87.3402341240259,
+  "value": 87.3194354429328,
   "source": "Sens!D41"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：尾端事件：FY2028 政府營收一次性減少比例：低",
-  "value": -0.0277272861021531,
+  "value": -0.0277337073209737,
   "source": "Sens!E41"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：軟體公司向模型商購買的市場價：低",
-  "value": 90.0905390223868,
+  "value": 90.0697403412937,
   "source": "Sens!D42"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：軟體公司向模型商購買的市場價：低",
-  "value": 0.00288914668389451,
+  "value": 0.00288981576643699,
   "source": "Sens!E42"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：軟體公司向模型商購買的市場價：高",
-  "value": 89.541830472371,
+  "value": 89.5210317912778,
   "source": "Sens!D43"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：軟體公司向模型商購買的市場價：高",
-  "value": -0.00321908460737075,
+  "value": -0.00321983009853088,
   "source": "Sens!E43"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：代理任務 token ÷ 一般聊天 token：低",
-  "value": 90.055218389821,
+  "value": 90.0344197087279,
   "source": "Sens!D44"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：代理任務 token ÷ 一般聊天 token：低",
-  "value": 0.00249595690571525,
+  "value": 0.00249653493147006,
   "source": "Sens!E44"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：代理任務 token ÷ 一般聊天 token：高",
-  "value": 88.9634832674069,
+  "value": 88.9426845863137,
   "source": "Sens!D45"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：代理任務 token ÷ 一般聊天 token：高",
-  "value": -0.00965725382211302,
+  "value": -0.00965949029559221,
   "source": "Sens!E45"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2026 每位美國商業客戶每年 AIP 任務數：低",
-  "value": 90.0623429568387,
+  "value": 90.0415442757455,
   "source": "Sens!D46"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 每位美國商業客戶每年 AIP 任務數：低",
-  "value": 0.00257526768589722,
+  "value": 0.00257586407882426,
   "source": "Sens!E46"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2026 每位美國商業客戶每年 AIP 任務數：高",
-  "value": 88.9634832674069,
+  "value": 88.9426845863137,
   "source": "Sens!D47"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 每位美國商業客戶每年 AIP 任務數：高",
-  "value": -0.00965725382211302,
+  "value": -0.00965949029559221,
   "source": "Sens!E47"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：每百萬 token 市場價年變動：低",
-  "value": 90.6773970933532,
+  "value": 90.6565984122601,
   "source": "Sens!D48"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：每百萬 token 市場價年變動：低",
-  "value": 0.00942205897860071,
+  "value": 0.00942424098452221,
   "source": "Sens!E48"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：每百萬 token 市場價年變動：高",
-  "value": 89.1460119817071,
+  "value": 89.125213300614,
   "source": "Sens!D49"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：每百萬 token 市場價年變動：高",
-  "value": -0.00762534160895212,
+  "value": -0.00762710752238693,
   "source": "Sens!E49"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：Government contribution 率：低",
-  "value": 88.7443694530931,
+  "value": 88.7235707719999,
   "source": "Sens!D50"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：Government contribution 率：低",
-  "value": -0.0120964318828549,
+  "value": -0.0120992332329692,
   "source": "Sens!E50"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：Government contribution 率：高",
-  "value": 90.6733066514835,
+  "value": 90.6525079703904,
   "source": "Sens!D51"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：Government contribution 率：高",
-  "value": 0.00937652412221301,
+  "value": 0.00937869558295268,
   "source": "Sens!E51"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：Commercial contribution 率：低",
-  "value": 87.3577531365741,
+  "value": 87.336954455481,
   "source": "Sens!D52"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：Commercial contribution 率：低",
-  "value": -0.0275322642082243,
+  "value": -0.0275386402629328,
   "source": "Sens!E52"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：Commercial contribution 率：高",
-  "value": 91.4593301486453,
+  "value": 91.4385314675521,
   "source": "Sens!D53"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：Commercial contribution 率：高",
-  "value": 0.018126548740738,
+  "value": 0.0181307465744351,
   "source": "Sens!E53"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：未分攤成本率：低",
-  "value": 91.5358455493269,
+  "value": 91.5150468682337,
   "source": "Sens!D54"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：未分攤成本率：低",
-  "value": 0.0189783192566042,
+  "value": 0.0189827143474306,
   "source": "Sens!E54"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：未分攤成本率：高",
-  "value": 87.7889412098239,
+  "value": 87.7681425287308,
   "source": "Sens!D55"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：未分攤成本率：高",
-  "value": -0.0227322725161521,
+  "value": -0.0227375369656035,
   "source": "Sens!E55"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：FY2032 未分攤成本率相對前三季水準的變動：低",
-  "value": 93.5358672384794,
+  "value": 93.5150685573862,
   "source": "Sens!D56"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 未分攤成本率相對前三季水準的變動：低",
-  "value": 0.041242588811979,
+  "value": 0.041252139969872,
   "source": "Sens!E56"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收：低",
-  "value": 89.8106036926447,
+  "value": 89.7898050115515,
   "source": "Sens!D57"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收：低",
-  "value": -0.000227097341484961,
+  "value": -0.000227149933784698,
   "source": "Sens!E57"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收：高",
-  "value": 89.8980339021091,
+  "value": 89.877235221016,
   "source": "Sens!D58"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收：高",
-  "value": 0.000746176979166568,
+  "value": 0.000746349782435596,
   "source": "Sens!E58"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：低",
-  "value": 89.8630618183233,
+  "value": 89.8422631372302,
   "source": "Sens!D59"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：低",
-  "value": 0.000356867250905557,
+  "value": 0.000356949895947478,
   "source": "Sens!E59"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：高",
-  "value": 89.7464882057041,
+  "value": 89.7256895246109,
   "source": "Sens!D60"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：高",
-  "value": -0.00094083184329663,
+  "value": -0.000941049725678988,
   "source": "Sens!E60"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他調整 ÷ 營收年增量：低",
-  "value": 89.4976104617803,
+  "value": 89.4768117806871,
   "source": "Sens!D61"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他調整 ÷ 營收年增量：低",
-  "value": -0.00371134238681026,
+  "value": -0.00371220187740418,
   "source": "Sens!E61"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他調整 ÷ 營收年增量：高",
-  "value": 90.2977551331549,
+  "value": 90.2769564520618,
   "source": "Sens!D62"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他調整 ÷ 營收年增量：高",
-  "value": 0.00519587934153498,
+  "value": 0.00519708262836627,
   "source": "Sens!E62"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收：低",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D63"
  },
  {
@@ -1697,7 +1697,7 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收：高",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D64"
  },
  {
@@ -1711,49 +1711,49 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：低",
-  "value": 101.420810906177,
+  "value": 101.391692752646,
   "source": "Sens!D65"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：低",
-  "value": 0.129017892549287,
+  "value": 0.12895513720416,
   "source": "Sens!E65"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：高",
-  "value": 78.2411972435293,
+  "value": 78.2287180348734,
   "source": "Sens!D66"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：高",
-  "value": -0.129017892549285,
+  "value": -0.128955137204164,
   "source": "Sens!E66"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：成長調整指數 θ：高",
-  "value": 131.25197767437,
+  "value": 131.216676272998,
   "source": "Sens!D67"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：成長調整指數 θ：高",
-  "value": 0.461098860311105,
+  "value": 0.461044161937916,
   "source": "Sens!E67"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：成長比值上限：低",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D68"
  },
  {
@@ -1767,7 +1767,7 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：成長比值上限：高",
-  "value": 89.831004074853,
+  "value": 89.8102053937599,
   "source": "Sens!D69"
  },
  {
@@ -1781,84 +1781,84 @@
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PS 讀數（整體 json ps_only）：低",
-  "value": 60.1431367035831,
+  "value": 60.1327326317606,
   "source": "Sens!D70"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PS 讀數（整體 json ps_only）：低",
-  "value": -0.330485756861095,
+  "value": -0.330446552614847,
   "source": "Sens!E70"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：相對倍數的成長比兩邊都用今日往前四季：高",
-  "value": 93.4296615817236,
+  "value": 93.40760290313,
   "source": "Sens!D71"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數的成長比兩邊都用今日往前四季：高",
-  "value": 0.0400603059481772,
+  "value": 0.0400555537491296,
   "source": "Sens!E71"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：相對倍數停在現況（高於近 20 季最高，只作壓力對照）：高",
-  "value": 221.185844206198,
+  "value": 221.185773514928,
   "source": "Sens!D72"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數停在現況（高於近 20 季最高，只作壓力對照）：高",
-  "value": 1.46224392662796,
+  "value": 1.46281335784915,
   "source": "Sens!E72"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（整體 json psg_only）：高",
-  "value": 149.175977347943,
+  "value": 149.134400218818,
   "source": "Sens!D73"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（整體 json psg_only）：高",
-  "value": 0.6606290766119,
+  "value": 0.660550708741393,
   "source": "Sens!E73"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：相對倍數取共用庫敏感度低值（sens.low）：低",
-  "value": 54.3852335219311,
+  "value": 54.3768454640257,
   "source": "Sens!D74"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取共用庫敏感度低值（sens.low）：低",
-  "value": -0.394582816010675,
+  "value": -0.394536008178377,
   "source": "Sens!E74"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：相對倍數取共用庫敏感度高值（sens.high）：高",
-  "value": 185.503800711129,
+  "value": 185.449504125777,
   "source": "Sens!D75"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取共用庫敏感度高值（sens.high）：高",
-  "value": 1.06503091690431,
+  "value": 1.06490457640867,
   "source": "Sens!E75"
  },
  {
@@ -1872,35 +1872,35 @@
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（各同業 <同業>.csv 最近一季值；取代現價日口徑）：高",
-  "value": 0.291929026605772,
+  "value": 0.292228217768976,
   "source": "Sens!E76"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 價格每年降 30% 且客戶要求分享節省（FY2027 單價變動三情境各再",
-  "value": 87.9661036401101,
+  "value": 87.9456275976643,
   "source": "Sens!D77"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 價格每年降 30% 且客戶要求分享節省（FY2027 單價變動三情境各再",
-  "value": -0.0207600978520619,
+  "value": -0.0207613131260596,
   "source": "Sens!E77"
  },
  {
   "page": "Palantir",
   "fig": "圖1",
   "label": "敏感度：模型組合路由到便宜模型：token 價格取 Luna 層、同時每客戶任務數加倍（便宜模型使任務變多）",
-  "value": 90.0609003674385,
+  "value": 90.0401016863454,
   "source": "Sens!D78"
  },
  {
   "page": "Palantir",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合路由到便宜模型：token 價格取 Luna 層、同時每客戶任務數加倍（便宜模型使任務變多）",
-  "value": 0.0025592087604176,
+  "value": 0.0025598014343422,
   "source": "Sens!E78"
  },
  {
@@ -1914,7 +1914,7 @@
   "page": "Palantir",
   "fig": "命題",
   "label": "相對倍數高值對應的股價營收比",
-  "value": 55.85297735857407,
+  "value": 55.83342156263281,
   "source": "本頁計算：In!F84 × Val!B61"
  },
  {
@@ -1928,7 +1928,7 @@
   "page": "Palantir",
   "fig": "命題",
   "label": "離開強力放空需要的相對倍數",
-  "value": 4.073874161222283,
+  "value": 4.075301045865155,
   "source": "本頁計算：使兩法各半＝收盤的一半"
  },
  {

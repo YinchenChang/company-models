@@ -45,7 +45,7 @@ peers = [[str(raw("Val", f"A{j}")), fmt(N("表3", f"同業股價營收比 {raw('
 s.sens()
 byk = {x["key"]: x for x in s.sens_rows}
 R = lambda key, side: next(x["r"] for x in s.sens_rows if x["key"] == key and x["side"] == side)
-picks = [("相對倍數取自身近 20 季最低 0.98（基準 1.14）", R("cm_adj", "低")), ("相對倍數取自身近 20 季最高 1.43", R("cm_adj", "高")),
+picks = [("相對倍數的成長比改用過去四季（1.14；基準 0.98）", next(x["r"] for x in s.sens_rows if x["key"] == "cm_adj" and "過去四季" in x["label"])), ("相對倍數只看股價營收比的歷史中位（不調整成長差）", next(x["r"] for x in s.sens_rows if x["key"] == "cm_adj" and "僅 PS 讀數" in x["label"])), ("相對倍數不設 20 季下限", next(x["r"] for x in s.sens_rows if x["key"] == "cm_adj" and "不限制在近 20 季" in x["label"])), ("相對倍數取高 1.29", R("cm_adj", "高")),
          ("2028 年起費用彈性 1.0（費用跟營收同速）", R("opx_eta", "高")), ("2028 年起費用彈性 0.6", R("opx_eta", "低")),
          ("QuickBooks Online 2027 年後三季年增 12%（基準 16%）", R("g_q_qbo", "低")), ("TurboTax 2027 年後三季年增 −2%（基準 +2%）", R("g_q_tt", "低")),
          ("現金流折現權重 70%", R("w_dcf", "高"))]
@@ -56,7 +56,7 @@ tp_relnow_r = rating(U(tp_relnow))
 op_fl = [x for x in flips if not x["val"]]
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
           (("<b>營運面的換法沒有一個改變評等</b><b>；" if not op_fl else f"<b>營運面的換法沒有一個把評等往下改</b>（{len(op_fl)} 個往上）<b>；") + f"唯一會降到中立的，是假設同業倍數永遠停在現況。</b>" if all(x["tp"] > tp for x in op_fl) else f"<b>有 {sum(1 for x in op_fl if x['tp'] < tp)} 個營運面換法會把評等往下改：</b>" + "、".join(short(x["name"]) for x in op_fl if x["tp"] < tp) + "。")
-          + f"Intuit 現在的股價營收比只有同業的 {fmt(rel_now, 2)} 倍（模型現價日 {MD}，同業同日），模型假設回到 {fmt(rel_mult, 2)} 倍；若停在現況，加權目標價 {fmt(tp_relnow, 0)} {UN}（{spct(U(tp_relnow))}），是{tp_relnow_r}。"
+          + f"Intuit 現在的股價營收比只有同業的 {fmt(rel_now, 2)} 倍（模型現價日 {MD}，同業同日），模型假設回到 {fmt(rel_mult, 2)} 倍（近 20 季最低）；若停在現況，加權目標價 {fmt(tp_relnow, 0)} {UN}（{spct(U(tp_relnow))}），是{tp_relnow_r}。"
           f"敏感度表 {len(s.sens_rows)} 個案例中，有 {len(flips)} 個以最新收盤算會改評等，{up_fl} 個往上。",
           ch1,
           f"每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝該讀法照評等規則的評等，用最新收盤 {fmt(s.px2, 2)} {UN} 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。"
@@ -173,7 +173,7 @@ t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
            table(["項目"] + SC, [["現金流折現"] + [fmt(v, 0) for v in dcfS], ["同業比較"] + [fmt(v, 0) for v in cmpS], ["兩法各半"] + [fmt(v, 0) for v in tpS], ["相對最新收盤"] + [spct(U(v), 0) for v in tpS]]),
            f"情境權重 25%／50%／25%。基準情境永續價值占企業價值 {pct(tvs, 0)}。", "Val!C44:E44、C54:E54、C59:E59、D45。")
 t3 = tcard("t3", "表 3", "同業比較用的倍數哪來？",
-           f"同業中位 {fmt(ps_peer, 2)} 倍；Intuit 現在 {fmt(ps_own, 2)} 倍（模型現價），是同業的 {fmt(rel_now, 2)} 倍。<b>模型假設相對位置回到 {fmt(rel_mult, 2)} 倍</b>（歷史讀數的幾何平均），等於把倍數往上重估 {pct(N('表3', '隱含重估', 'Val', 'B75'), 0)}。",
+           f"同業中位 {fmt(ps_peer, 2)} 倍；Intuit 現在 {fmt(ps_own, 2)} 倍（模型現價），是同業的 {fmt(rel_now, 2)} 倍。<b>模型假設相對位置回到 {fmt(rel_mult, 2)} 倍</b>（近 20 季的最低值；Intuit 2027 年成長慢於同業，照公式算會更低，所以取歷史最低），等於把倍數往上重估 {pct(N('表3', '隱含重估', 'Val', 'B75'), 0)}。",
            table(["同業", "股價營收比（倍，近四季）"], peers + [["中位數", fmt(ps_peer, 2)], [f"Intuit（模型現價 {MD}）", fmt(ps_own, 2)]]),
            f"同業 SAP、Salesforce、ServiceNow、Adobe、Workday、Autodesk，價格日 {PXD}。", "Val!A64:B75。")
 sec2 = sec("s2", "2　估值") + c2 + t2 + t3
@@ -273,7 +273,7 @@ sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
 near = f"（離強力買進界線 +50% 只差 {fmt(abs(up - 0.5) * 100, 1)} 個百分點）" if abs(up - 0.5) <= 0.05 else ""
 banner = (f"<p>Intuit 最新收盤 {fmt(s.px2, 2)} {UN}（{s.px2_date}），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}{near}。"
           f"市場把它當成會被 AI 取代的報稅軟體；但會被取代的只占營收約 {pct(risk_sh, 0)}，現價連模型保守的侵蝕情境（每股 {fmt(vps[2], 0)} {UN}）都不到。</p>")
-obs = [f"<b>評等：{rate}。上檔約三分之一來自現金流，三分之二靠倍數回升。</b>以模型現價算的 {spct(tp / px - 1, 0)} 裡，現金流折現占 {fmt(upD * 100, 0)} 點、同業倍數占 {fmt((upC + upR) * 100, 0)} 點。只看現金流折現是 {fmt(tp_dcf, 0)} {UN}（{spct(dcf_only, 0)}，剛過買進門檻）；倍數要由現在的 {fmt(rel_now, 2)} 回到同業的 {fmt(rel_buy2, 2)} 倍以上，買進才守得住。",
+obs = [f"<b>評等：{rate}。近一半的上檔靠倍數回升。</b>以模型現價算的 {spct(tp / px - 1, 0)} 裡，現金流折現占 {fmt(upD * 100, 0)} 點、同業比較占 {fmt((upC + upR) * 100, 0)} 點；同業比較裡，倍數由 {fmt(rel_now, 2)} 倍回升就占 {fmt((tp - tp_relnow) / px * 100, 0)} 點。只看現金流折現是 {fmt(tp_dcf, 0)} {UN}（{spct(dcf_only, 0)}，剛過買進門檻）；倍數要由現在的 {fmt(rel_now, 2)} 回到同業的 {fmt(rel_buy2, 2)} 倍以上，買進才守得住。",
        f"<b>為什麼看多：被 AI 取代的那一塊小。</b>自助報稅加比價轉介約占營收 {pct(risk_sh, 0)}；企業分部占 {pct(gbs_sh, 0)}，其中 QuickBooks Online 最新一季年增 {pct(qbo_q1, 0)}。",
        f"<b>市場的定價比保守情境還低。</b>保守情境（自助報稅每年縮 {pct(rho[2], 0)}）的現金流價值每股 {fmt(vps[2], 0)} {UN}，最新收盤 {fmt(s.px2, 0)}。",
        f"<b>證據：三項支持、一項不利。</b>QuickBooks 成長、TurboTax 營收 {spct(tt_g26, 0)}、費用成長慢於營收都有實績；Credit Karma 指引下修不利，但它只占營收 {pct(ck_sh, 0)}。",
