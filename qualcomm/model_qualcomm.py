@@ -2,7 +2,7 @@
 # 金額：十億美元（US$B）；每股：美元；股數：十億股。會計年度到 9 月底（FY2027＝2026-09-28～2027-09-26）。
 # 輸入：data/inputs/in.csv（一個輸入一列）；歷史：data/facts_qualcomm.csv。本檔不含任何價格、規格、效率或比例參數（每週換價的代號對照 PX_SYM 只是名稱）。
 # 用法：from model_qualcomm import Model；m = Model()；m.run(overrides) 回傳全部推導量（X 物件，.v 為數值）。
-import csv, os, statistics
+import csv, datetime, json, os, statistics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 YA = [2023, 2024, 2025, 2026]          # 實績
@@ -80,6 +80,19 @@ PX_SYM = {"px": "QCOM", "pe_own": "QCOM", "pe_mtk": "2454.TW", "pe_arm": "ARM", 
 ROOT = os.path.dirname(HERE)
 
 
+def excel_serial(d):
+    """YYYY-MM-DD → Excel 日期序號（目標時點由股價日自動推算用）。"""
+    return (datetime.date.fromisoformat(d) - datetime.date(1899, 12, 30)).days
+
+
+def snapshot():
+    """Siliconomics 現行快照（CURRENT_SNAPSHOT 指向的檔，不寫死版本）：回傳（版本字串, 具名值）。"""
+    d = os.path.join(ROOT, "siliconomics", "data")
+    f = open(os.path.join(d, "CURRENT_SNAPSHOT"), encoding="utf-8").read().strip().split("/")[-1]
+    f = f if f.endswith(".json") else f"siliconomics_snapshot_{f if f.startswith('v') else 'v' + f}.json"
+    return f.split("snapshot_")[1][:-5], json.load(open(os.path.join(d, f), encoding="utf-8"))["names"]
+
+
 def _weekly_px(rows):
     by = {r["name"]: r for r in rows}
     d0 = by["px"]["date"]
@@ -106,6 +119,7 @@ def _weekly_px(rows):
         r["source"] = f"{r['source']}〔每週換價：換至 {d} 收盤 {c:g}（{d0} 收盤 {R[sym]:g}{'' if k == 'px' else f'；原值 {v0:g} × 收盤比'}）〕"
         if k == "px":
             r["note_zh"] = r["note_zh"].replace(d0, d)
+    by["px_date"]["value"] = repr(float(excel_serial(L["QCOM"][1]))); by["px_date"]["date"] = L["QCOM"][1]
     return rows
 
 
@@ -141,16 +155,20 @@ class Model:
             cy[y] = cy[y - 1] * (1 + I["mkt_g30"])
         mk = {y: 0.25 * cy[y - 1] + 0.75 * cy[y] for y in YF}     # 會計年度（10 月起）＝前一日曆年 1/4＋當年 3/4
         O["cy"], O["mk"] = cy, mk
+        # 評價股數＝稀釋股數＋Amazon 認股權證（含未歸屬；庫藏股法：股價高於履約價才稀釋）
+        O["sh_amzn"] = I["amzn_w"] * MAX(0, 1 - I["amzn_k"] / I["px"])
+        O["sh_val"] = I["sh_v"] + O["sh_amzn"]
+        O["bbp"] = I["px"] * I["bb_px"]                            # 買回均價
         # FY2026 錨點（實績）
         hs26, ap26 = H["hs"][2026], I["ap_fy26"]
         opex26 = H["opex_ng"][2026]
         for s in SC:
             g = lambda k: I[f"{k}_{s}"]
             R = {k: {} for k in ("dc_s", "dc", "ap", "hsx", "hs", "au", "io", "qtl", "qctx", "rev", "gq", "gdc", "gp", "opx", "ebit_ng", "sbc", "amort", "ebit",
-                                  "iinc", "iexp", "ebt", "tax", "ni", "ebt_ng", "ni_ng", "sh", "eps", "eps_ng", "dps", "div", "da", "cx", "dnwc", "nopat", "fcff", "gate", "opm", "gm", "rev_g")}
+                                  "iinc", "iexp", "ebt", "tax", "ni", "ebt_ng", "ni_ng", "sh", "eps", "eps_ng", "dps", "div", "da", "cx", "dnwc", "nopat", "fcff", "gate", "bbcash", "bbk", "iss", "opm", "gm", "rev_g")}
             R["hsx"][2026] = hs26 - ap26; R["ap"][2026] = ap26; R["hs"][2026] = hs26
             R["au"][2026], R["io"][2026], R["qtl"][2026] = H["au"][2026], H["io"][2026], H["qtl"][2026]
-            R["rev"][2026] = H["rev"][2026]; R["opx"][2026] = opex26; R["sh"][2026] = I["sh_v"]
+            R["rev"][2026] = H["rev"][2026]; R["opx"][2026] = opex26; R["sh"][2026] = O["sh_val"]
             R["dc"][2026] = H["nonrep"][2026]
             for y in YF:
                 yy = min(y, 2029)
@@ -201,16 +219,23 @@ class Model:
                 R["ni"][y] = R["ebt"][y] - R["tax"][y]
                 R["ebt_ng"][y] = R["ebit_ng"][y] + R["iinc"][y] - R["iexp"][y]
                 R["ni_ng"][y] = R["ebt_ng"][y] * (1 - I["tax_ng"])
-                R["sh"][y] = R["sh"][y - 1] * (1 - I["bb_r"])
-                R["eps"][y] = R["ni"][y] / R["sh"][y]
-                R["eps_ng"][y] = R["ni_ng"][y] / R["sh"][y]
                 R["dps"][y] = H["dps"][2026] * (1 + I["dps_g"]) ** (y - 2026)
-                R["div"][y] = R["dps"][y] * R["sh"][y]
                 R["da"][y] = I["da_r"] * R["rev"][y]
                 R["cx"][y] = I["cx_r"] * R["rev"][y]
                 R["dnwc"][y] = I["nwc_r"] * (R["rev"][y] - R["rev"][y - 1])
                 R["nopat"][y] = R["ebit"][y] - MAX(0, R["ebit"][y]) * I["tax_r"]
                 R["fcff"][y] = R["nopat"][y] + R["da"][y] - R["cx"][y] - R["dnwc"][y]
+                # 買回由自由現金流負擔：可用現金＝FCFF＋股票薪酬（不付現）− 稅後淨利息 − 股利（用前一年股數，避免循環）
+                R["bbcash"][y] = R["fcff"][y] + R["sbc"][y] - (R["iexp"][y] - R["iinc"][y]) * (1 - I["tax_r"]) - R["dps"][y] * R["sh"][y - 1]
+                R["bbk"][y] = I["bb_pay"] * MAX(0, R["bbcash"][y])
+                R["iss"][y] = R["sbc"][y] / I["px"]                 # 股票薪酬發行股數（以現價計）
+                if "bb_fix" in ex:                                  # 案例：不看現金，直接設每年淨減率
+                    R["sh"][y] = R["sh"][y - 1] * (1 - ex["bb_fix"])
+                else:
+                    R["sh"][y] = R["sh"][y - 1] - R["bbk"][y] / O["bbp"] + R["iss"][y]
+                R["eps"][y] = R["ni"][y] / R["sh"][y]
+                R["eps_ng"][y] = R["ni_ng"][y] / R["sh"][y]
+                R["div"][y] = R["dps"][y] * R["sh"][y]
                 R["gate"][y] = R["fcff"][y] - (R["iexp"][y] - R["iinc"][y]) * (1 - I["tax_r"]) - R["div"][y]
             O["S"][s] = R
         # FY2026 收支（實績：營業現金流 − 資本支出 − 股利；營業現金流已扣利息）
@@ -221,7 +246,7 @@ class Model:
 
     def _val(self, O, I, ex):
         V = O["V"] = {}
-        V["E"] = I["px"] * I["sh_v"]; V["D"] = I["debt_v"] + I["lease_v"]
+        V["E"] = I["px"] * O["sh_val"]; V["D"] = I["debt_v"] + I["lease_v"]
         V["beta_de"] = V["D"] / V["E"]                                   # 市值負債權益比（重新加槓桿用；同 arm/ beta_de）
         V["beta"] = (I["beta_u"] + I["beta_adj"]) * (1 + (1 - I["tax_w"]) * V["beta_de"])   # Hamada 重新加槓桿（自算產業 β）
         V["ke"] = I["rf"] + V["beta"] * I["erp"]
@@ -238,6 +263,8 @@ class Model:
         O["wt"] = {y: ((1 - st) if y == 2027 else w(1.0)) for y in YF}
         O["tau"] = {y: (O["tau"][y] if isinstance(O["tau"][y], X) else w(O["tau"][y])) for y in YF}
         tau_end = (1 - st) + 5
+        # 同業法時點：目標時點＝股價日＋12 個月，再往後 12 個月；FY2028 剩餘天數占比＝w28（由股價日自動算）
+        O["w28"] = MAX(0, MIN(1, (I["fy28_end"] - I["px_date"] - 365) / 365))
         D = V["S"] = {}
         for s in SC:
             R = O["S"][s]; d = D[s] = {}
@@ -249,10 +276,10 @@ class Model:
             d["ev"] = d["pv_sum"] + d["pv_tv"]
             d["stub"] = R["fcff"][2027] * st
             d["nc_vd"] = V["nc"] + d["stub"] - I["stub_div"]
-            d["ps_vd"] = (d["ev"] + d["nc_vd"]) / I["sh_v"]
+            d["ps_vd"] = (d["ev"] + d["nc_vd"]) / O["sh_val"]
             d["ps12"] = d["ps_vd"] * (1 + V["ke"]) ** I["t_tgt"] - I["dps_tgt"]
             d["tvsh"] = d["pv_tv"] / d["ev"]
-            d["feps"] = 0.75 * R["eps_ng"][2028] + 0.25 * R["eps_ng"][2029]
+            d["feps"] = O["w28"] * R["eps_ng"][2028] + (1 - O["w28"]) * R["eps_ng"][2029]
             d["ebitda33"] = R["ebit"][2032] * (1 + V["g"]) + R["da"][2032] * (1 + V["g"])
         W = [I["tp_wA"], I["tp_wB"], I["tp_wC"]]
         V["dcf_tp"] = SUM(*[W[i] * D[s]["ps12"] for i, s in enumerate(SC)])
@@ -299,7 +326,7 @@ class Model:
         num = sum(d["df"][y].v * O["wt"][y].v * R["ebit"][y].v for y in YF)
         den = sum(d["df"][y].v * O["wt"][y].v * R["rev"][y].v for y in YF)
         mm = num / den
-        ev_req = px * self.base["sh_v"] - d["nc_vd"].v
+        ev_req = px * O["sh_val"].v - d["nc_vd"].v
         return dict(i_wacc=i_w, i_madd=i_m, i_margin=mm + i_m, mm=mm, i_revk=i_k, ev_k=ev_req / d["ev"].v, ev_req=ev_req)
 
 
