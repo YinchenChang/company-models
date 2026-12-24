@@ -1,4 +1,4 @@
-# Amphenol 個股模型 v0.1：敏感度（整本重算：每案改輸入後由 model_amphenol.py 從頭算全部情境與估值）。
+# Amphenol 個股模型 v0.2：敏感度（整本重算：每案改輸入後由 model_amphenol.py 從頭算全部情境與估值）。
 # 用法：python3 amphenol/sens_amphenol.py amphenol/data/sens_v01.json
 # 案例的幅度（×0.85、−3pt 等）是測試設定，不是模型參數；單一輸入的低／高一律讀 in.csv 的 low、high 欄。
 import json, sys, os
@@ -36,7 +36,7 @@ pair("銅轉光額外折減（三情境、各年） 再 ×0.85／取 in.csv 高�
 pair("銅互連份額與轉光折減（三情境、各年） 全取 in.csv 低值／高值", "低值", "高值 1.1", ({f"{k}_{s}": float(ROWS[f"{k}_{s}"]["low"]) for k in CU + CP for s in SC}, {}), (scen_hi(CU + CP, lambda v: 9.9), {}))
 pair("其他 AI 內容（電源、光纖、連接器；三情境、各年） ×0.85／×1.15", "×0.85", "×1.15", (scen(OT, lambda v: v * 0.85), {}), (scen(OT, lambda v: v * 1.15), {}))
 pair("AI 營收（2027–2032） ×0.8／×1.2", "×0.8", "×1.2", ({}, {"ai_k": {y: 0.8 for y in YF}}), ({}, {"ai_k": {y: 1.2 for y in YF}}), "量")
-one("AI 營收 2027 年 ×0.85（拉貨延後一季到兩季；2028 年起不變）", "2027 ×0.85", {}, {"ai_k": {y: (0.85 if y == 2027 else 1.0) for y in YF}}, "量")
+one("AI 營收 2027 年 ×0.85（訂單延後交貨；2028 年起不變）", "2027 ×0.85", {}, {"ai_k": {y: (0.85 if y == 2027 else 1.0) for y in YF}}, "量")
 pair("AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2（Siliconomics 部署量）", "×0.8", "×1.2", ({}, {"cy_k": {y: 0.8 for y in (2027, 2028, 2029)}}), ({}, {"cy_k": {y: 1.2 for y in (2027, 2028, 2029)}}), "量")
 cyb = m.run()["cy"]
 flat = {y: cyb[2026].v / cyb[y].v for y in range(2027, 2033)}
@@ -63,10 +63,14 @@ one("永續期 RONIC 高於 WACC 5pt", "+5pt", {"ronic_sp": 0.05}, kind="估值"
 one("WACC 用稅率 21%（美國聯邦法定）", "21%", {"tax_w": 0.21}, kind="估值")
 pair("DCF 權重 30%／70%", "30%", "70%", ({"tp_w_dcf": 0.3}, {}), ({"tp_w_dcf": 0.7}, {}), "估值")
 pair("情境權重 全押C／全押A", "C 100%", "A 100%", ({"tp_wA": 0, "tp_wB": 0, "tp_wC": 1}, {}), ({"tp_wA": 1, "tp_wB": 0, "tp_wC": 0}, {}), "估值")
+cr = m.run(); k28 = B["cons_rev28"]
+def _ai28(t):   # 2028 年起 AI 營收乘同一倍數，使情境 B 2028 年營收＝共識
+    R = cr["S"]["B"]; return 1 + (t - R["rev"][2028].v) / R["ai"][2028].v
+one("FY2028 營收照共識（AI 營收 2028 年起乘同一倍數，三情境）", "＝共識", {}, {"ai_k": {y: (1.0 if y == 2027 else _ai28(k28)) for y in YF}}, "量")
 one("同業比較法：同業不含 Credo（TE、Corning、嘉澤中位數）", "3 家", {}, {"peer_set": ["pe_tel", "pe_glw", "pe_lotes"]}, "估值")
 one("同業比較法：同業不含嘉澤（TE、Corning、Credo 中位數）", "3 家", {}, {"peer_set": ["pe_tel", "pe_glw", "pe_crdo"]}, "估值")
 one("同業比較法：只用美股連接器與光纖（TE、Corning）", "2 家", {}, {"peer_set": ["pe_tel", "pe_glw"]}, "估值")
-one("同業比較法：改用本公司現價前瞻 P/E（22.40 倍）", "本公司", {}, {"peer_set": ["pe_own"]}, "估值")
+one("同業比較法：改用本公司現價前瞻 P/E（共識）", "本公司", {}, {"peer_set": ["pe_own"]}, "估值")
 
 out = []
 for name, side, txt, ov, ex, kind in C:

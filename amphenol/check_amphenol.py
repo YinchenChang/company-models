@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Amphenol 個股模型 v0.1 核對：(1) 成品值＝程式值（LibreOffice 重算後每個程式寫出的格，相對誤差 ≤ 1e-9）；(2) 無錯誤值；
+"""Amphenol 個股模型 v0.2 核對：(1) 成品值＝程式值（LibreOffice 重算後每個程式寫出的格，相對誤差 ≤ 1e-9）；(2) 無錯誤值；
 (3) 「核對：…應為 0」各列為 0；(4) 評等與規則一致；(5) 無個人情境字樣（xlsx、HTML、README、in.csv、閱讀頁）。
 用法：python3 amphenol/check_amphenol.py <成品 xlsx> <expected.json> [其他要掃字樣的檔案 ...]"""
 import json, sys, re, os
@@ -45,7 +45,7 @@ def vb(lab):
 up, rate, gate = vb("上檔空間：加權目標價"), vb("投資建議"), vb("收支關卡（FY2026–FY2030 FCFF − 稅後淨利息 − 股利，情境 B；十億美元）")
 want = "收支不足" if (gate < 0 and rating(up) in ("買進", "強力買進")) else rating(up)
 print(f"[4] 評等：{rate}（規則 {want}）"); fail += [] if rate == want else [f"評等 {rate} ≠ 規則 {want}"]
-WORDS = ["玉山", "基金", "部位", "持倉", "持股", "Andy", "投資處", "同事", "個人"]
+WORDS = ["講" + "座", "專" + "家", "閉" + "門", "玉山", "基金", "部位", "持倉", "持股", "Andy", "投資處", "同事", "個人"]
 hits = []
 for ws in wb:
     for row in ws.iter_rows():
