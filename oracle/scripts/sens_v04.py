@@ -11,7 +11,9 @@ import openpyxl
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(HERE, "build_oracle.py")
-_PXS = json.load(open(os.path.join(HERE, "data", "peers_sw_20261223.json"), encoding="utf-8"))   # v0.6.0 換價（px1214_peers.py）：軟體同業 Sens 低／高
+import csv as _csv
+PX = float(next(r["value"] for r in _csv.DictReader(open(os.path.join(HERE, "data", "inputs", "in.csv"), encoding="utf-8")) if r["name"] == "px"))   # 現價讀 in.csv，不寫死
+_PXS = json.load(open(os.path.join(HERE, "data", "peers_sw_latest.json"), encoding="utf-8"))   # 固定檔名（px_peers.py）：軟體同業 Sens 低／高
 TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))["items"]   # 外部稽核優化 W3-5（2026-11-23）：原讀 v19.0，改讀與 build_oracle.py 同一份 v22.0（IF_OpexGW 四世代基準值相同）
 GN = {"h100": "Hopper H100", "gb200": "GB200 NVL72", "gb300": "GB300 NVL72", "vr200": "VR200 NVL72"}
 OX = {g: round(TK["IF_OpexGW"]["values"][n]["基準"], 4) for g, n in GN.items()}
@@ -47,7 +49,7 @@ CASES = [
     ("DCF 權重", "30%／70%", {"w_dcf": 0.3}, {"w_dcf": 0.7}),
     ("非 AI 資本支出 ÷ 營收", "8%／15%（基準 13%＝FY2024 實績）", {"nonai_cx": 0.08}, {"nonai_cx": 0.15}),
     ("FY2027 資本支出（指引）", "90／95", {"capex_g27": 90}, {"capex_g27": 95}),
-    ("稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定）", "—／0.0785（基準 0.020＝Q2 稀釋 − 基本加權；v0.6.0 J5；Gemini G-A01 第 19 批 A01-orcl-02）", {}, {"opt_dil": 0.076 + 0.005 * (1 - 49.37 / 117.82)}, "opt_dil"),
+    ("稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定）", "—／0.0785（基準 0.020＝Q2 稀釋 − 基本加權；v0.6.0 J5；Gemini G-A01 第 19 批 A01-orcl-02）", {}, {"opt_dil": 0.076 + 0.005 * (1 - 49.37 / PX)}, "opt_dil"),
 ]
 # v0.4.2：敏感度覆蓋（個股模型原則第 9 節）——In 頁每個有低／高的鍵都要有案例；IF_HoldEcon 四世代同時一案（鍵 he_all）。
 # 第 5 欄（可省略）＝Sens 頁「鍵」欄文字；省略時取低／高覆寫的全部鍵。
@@ -57,8 +59,12 @@ HE = {g: (round(_TK21[n]["低成本"], 4), round(_TK21[n]["高成本"], 4)) for 
 CASES += [
     ("IF_HoldEcon 四世代同時（每 MW 年持有成本）", f"Tokenomics {TKV} 低成本／高成本欄（四世代同時；v0.7.0 起只影響 2% 的現貨部分）",
      {f"he_{g}": v[0] for g, v in HE.items()}, {f"he_{g}": v[1] for g, v in HE.items()}, "he_all"),
-    ("新增產能每 MW 年收入（公司 RPO 推得）", "11.9／16.0（基準 12.93；低＝新舊同價，高＝媒體報導的 OpenAI 合約以設施電力換算）", {"p_new": (638 * 0.33 - 6.79) / 2 / (9017 * 0.95) * 1000}, {"p_new": 16.0}),
-    ("新增產能改用媒體報導的 OpenAI 合約", "—／13.33（約 3,000 億美元、5 年、4.5 GW；未經兩家公司證實）", {}, {"p_new": 60 / 4.5}, "p_new"),
+    ("新增產能每 MW 年收入（公司 RPO 推得）", "11.9／16.0（低＝新舊同價，高＝媒體報導的 OpenAI 合約以設施電力換算）", {"p_new": "=p_rpo_lo"}, {"p_new": "=p_oai_hi"}),
+    ("新增產能改用媒體報導的 OpenAI 合約", "—／13.33（約 3,000 億美元、5 年、4.5 GW；未經兩家公司證實）", {}, {"p_new": "=p_oai"}, "p_new"),
+    ("新增產能只用 37–60 個月的 RPO 推算", "12.93／—（基準用 13–60 個月兩桶合看）", {"p_new": "=p_rpo"}, {}, "p_new"),
+    ("RPO 中非 AI 合約的扣除額", "13–36 個月 27.2／40.7（基準 34.0；十億美元）", {"rpo_na2": 67.9 * 0.4}, {"rpo_na2": 67.9 * 0.6}),
+    ("RPO 中非 AI 合約的扣除額加倍（兩桶都加倍）", "—／81.5（基準 40.7；十億美元）", {}, {"rpo_na2": 67.9, "rpo_na": 67.9 * 0.2}, "rpo_na2 rpo_na"),
+    ("FY2028 新增產能的設備由客戶自備的比例", "0%／41%（基準 20%）", {"byo_r": 0.0}, {"byo_r": 0.41}),
     ("CPU 與 GPU 營收中 AI 的占比", "78%／95%（基準 87%，公司未拆分）", {"ai_shr": 0.78}, {"ai_shr": 0.95}),
     ("舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70", "v0.6.2 的定價法，其他輸入用本版", {"p_src": 0}, {}, "p_src"),
     ("隨需（現貨）占計費產能比例", "0%／5%（基準 2%）", {"od_share": 0.0}, {"od_share": 0.05}),
