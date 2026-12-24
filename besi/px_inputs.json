@@ -13,7 +13,7 @@
   },
   {
    "sheet": "In",
-   "cell": "I140",
+   "cell": "I146",
    "kind": "date",
    "anchor": "2026-11-20"
   },
@@ -187,6 +187,12 @@
      "anchor_close": 153800.0
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E132",
+   "kind": "datefn",
+   "symbol": "BESI.AS"
   }
  ]
 }
