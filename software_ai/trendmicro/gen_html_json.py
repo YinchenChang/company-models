@@ -119,7 +119,7 @@ cfg = {
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["版本與日期（資料截止日、成品日、股價基準日）", f"@README!A{RDR['a1']}"], ["build_id", f"@Sens!D{SEM['BID']}"], ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"], ["Tokenomics 快照", "@Sources!B2"]]},
     {"type": "h3", "text": "資料與口徑"}, {"type": "list", "items": ["@In!A2", "@Sources!B3", "@Sources!B4"]},
     {"type": "h3", "text": "市場資料日期、失效條件與承重假設"},
-    {"type": "list", "items": [f"@README!A{RDR[k]}" for k in ("md1", "rm1", "rm2", "diag", "f1", "f2", "f3", "l1", "l2", "l3", "l4", "na1", "na2", "na3", "na4")]},
+    {"type": "list", "items": [f"@README!A{RDR[k]}" for k in ("md1", "rm1", "rm2", "diag", "f1", "f2", "f3", "l1", "l2", "l3", "l4", "l5", "na1", "na2", "na3", "na4")]},
     {"type": "table", "caption": "風險登錄", "head": ["風險", "是否建模", "理由", "觀察指標"], "rowgen": {"sheet": "README", "rows": f"{rm['RISK_HDR'] + 1}-{rm['RISK_HDR'] + 5}", "cols": list("ABCD")}},
     {"type": "h3", "text": "「未找到」清單"},
     {"type": "list", "items": [f"@README!A{RDR['nf']}"]}]}]}

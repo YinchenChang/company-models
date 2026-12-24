@@ -5,17 +5,17 @@
  "companies": {
   "kakao": {
    "ticker": "KAKAO",
-   "own_ps": 1.6037,
+   "own_ps": 1.6627,
    "groups": {
     "all": {
-     "peer_median_ps": 2.1372,
+     "peer_median_ps": 2.1759,
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
      "n_stale": 0,
      "stale": [],
      "peers": {
-      "NAVER": 1.7671,
+      "NAVER": 1.8445,
       "LYCORP": 1.6948,
       "GOOGL": 7.5475,
       "META": 7.7409,
@@ -23,11 +23,11 @@
       "CYBERAGENT": 0.6526
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 2.445,
+      "q": "2026-09-30",
+      "median": 2.245,
       "n_peers": 6
      },
-     "change_vs_db": -0.12588957055214722,
+     "change_vs_db": -0.03077951002227175,
      "note": ""
     }
    }

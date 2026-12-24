@@ -42,7 +42,7 @@ P_k32_C,15,次/年,Assumed,,,software_ai/unit_economics/build_unit_economics.py 
 gq_4,0.25,%,Assumed,0.12,0.4,Q1–Q3 實績年增 40.5%／51.9%／36.8%（Derived，新聞稿）；公司 Q4 與全年指引隱含約 +20%（Interested-party，只作參照）；2025 年 Q3→Q4 季增 23.6%、2024 年 21%,,Product 2026 年第四季年增（對 2025 年第四季 691.1）,,
 gu_26,0.125,%,Assumed,0.11,0.14,FY2026 前九個月 Service 營收年增 12.6%（Derived，10-Q）；Q3 單季 12.7%；RPO 未來 12 個月部分 2026-09-30 對上年同日 +14.0%（3.98／3.49，Derived，10-Q）,,受保護單位數年增 FY2026（Service）,,
 gu_32,0.07,%,Assumed,0.04,0.1,類比：Service 年增 2022 +26%、2023 +28%、2024 +20%、2025 +13%（Derived）；遞延收入 2026-09-30 年增 19.3%（Derived）,,受保護單位數年增 FY2032（Service）,,
-gp_27,0.05,%,Analogy,-0.1,0.18,類比：2022 +42%、2023 +8%、2024 −1%、2025 +16%、2026E 約 +33%（Derived）；2022 激增後 2023–2024 消化，硬體循環；FY2026 含漲價、記憶體成本轉嫁與 AI 基礎設施需求（10-Q MD&A），漲價效應不重複,,Product 營收年增 FY2027,,
+gp_27,0.08,%,Analogy,-0.1,0.18,"類比：2022 年 +42.0% 之後第一年（2023 年）+8.2%、第二年 −1.0%（10-K FY2023、FY2025；1,780.5→1,927.3→1,908.7，Derived）；FY2026E 是激增年，FY2027 對應的是第一年。公司不給 FY2027 指引",,Product 營收年增 FY2027,,
 gp_32,0.04,%,Analogy,0.01,0.07,類比：2023–2025 年複合 +7.4%（Derived）；無直接證據,,Product 營收年增 FY2032,,
 tail_dist,0.0,%,Assumed,0.0,0.1,Fortinet 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm；2026 前九個月 Distributor A／B／C 占營收 27%／15%／12%（合計 54%）；六家經銷商占應收 63%,,經銷商流失（FY2028 一次性損失受保護單位與 Product 比例）,,source
 nm_0,=h_ttm_ngebit/h_ttm_rev,%,Interested-party,0.33,0.4,Fortinet 8-K 附件 99.1 2026 Q3 新聞稿（2026-10-28）轉載 https://www.generation-nt.com/communiques-presse/fortinet-reports-strong-third-quarter-2026-financial-results-2083611 與 https://finviz.com/news/410526/fortinet-reports-strong-third-quarter-2026-financial-results（8-K 2026-10-28，SEC 檔案號 0001262039-26-000024）；SBC、併購攤銷等調節（TTM：Q4 2025＋前三季 2026）,,Non-GAAP 營業利益率（最近四季，核心率；扣 AI 增量前）,,source
@@ -64,11 +64,16 @@ tp_wA,0.25,%,Assumed,,,原則第 8 節（25／50／25）,,情境權重 A,,
 tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
 tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
 pe_p,78.7,x,Interested-party,,,StockAnalysis.com PANW 統計頁（2026-11-20 收盤）,,同業前瞻本益比 Palo Alto Networks（PANW）,,source
-pe_z,39.22,x,Interested-party,,,StockAnalysis.com ZS 統計頁（2026-11-13 收盤）,,同業前瞻本益比 Zscaler（ZS）,,source
+pe_z,39.22,x,Interested-party,,,StockAnalysis.com ZS 統計頁（2026-11-13 收盤）,,前瞻本益比 Zscaler（ZS；併購標的，不進中位）,,source
 pe_c,13.75,x,Interested-party,,,StockAnalysis.com CHKP 統計頁（2026-11-16 收盤）,,同業前瞻本益比 Check Point（CHKP）,,source
 pe_n,135.67,x,Interested-party,,,StockAnalysis.com CRWD 統計頁（2026-11-25 收盤）,,同業前瞻本益比 CrowdStrike（CRWD）,,source
 pe_f,33.85,x,Interested-party,,,StockAnalysis.com FTNT 統計頁 https://stockanalysis.com/stocks/ftnt/statistics/（2026-11-13 收盤；頁面 2026-11-15 更新）,,FTNT 資料商前瞻本益比（展示；2026-11-13 價 127.22）,,source
-ps_date,"=MIN(psd_pa,psd_c,psd_z,psd_cr)",日期,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_fortinet.json（讀 peer_ps.d/20261204/fortinet.csv；Derived）,,同業 P/S 最舊價格日,,source
+ps_date,"=MIN(psd_pa,psd_c,psd_cr)",日期,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_fortinet.json（讀 peer_ps.d/20261204/fortinet.csv；Derived）,,同業 P/S 最舊價格日,,source
+zs_un,194.34,US$,Derived,,,併購隱含價 260.41 ÷ 1.34（公司稱溢價約 34%）；ZS 8-K 附件 99.1（2026-11-23）https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm,,對照：Zscaler 公告前最後一日股價（2026-11-20）,,
+panw_ttm,12451,US$M,Interested-party,,,software_ai/data/px/peer_fundamentals_20261223.csv（StockAnalysis，頁面 12.45B）,,對照：Palo Alto 近四季營收（到 2026-10-31；同業檔 P/S 的分母）,,
+cya_q,372.7,US$M,Verified,,,CyberArk 2025 年第四季財報 https://www.businesswire.com/news/home/20260204139598/en/,,對照：CyberArk 併入前單季營收（2025 第四季）,,
+cya_d,102,天,Derived,,,交割日 2026-02-11 https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-completes-acquisition-cyberark-secure--ai-era,,對照：Palo Alto 近四季中未含 CyberArk 的天數（2025-11-01 至 2026-02-10）,,
+peer_alt,0,開關,Assumed,,1,0＝基準 3 家（剔除已宣布被併購的 Zscaler）；1＝放回 Zscaler，用最新收盤,,同業是否把 Zscaler 放回（4 家；係數一併重算）,,
 rel_adj,=rel_med,x,Derived,=rel_lo,=rel_hi,共用庫 software_ai/data/relmult_hist/out/fortinet.json（2026-11-30）的 geo_base；base_source：PS 與 PSG 兩讀數幾何平均（Derived）；同業 PANW、CHKP、ZS、CRWD；RelHist 頁逐點,,相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）,,source
 cons_rev26,8170,US$M,Interested-party,,,StockAnalysis.com FTNT 預測頁（S&P Global）https://stockanalysis.com/stocks/ftnt/forecast/（頁面以 2026-11-25 收盤為基準；預測資料更新日 2026-11-04）,,共識 FY2026 營收,,source
 cons_eps26,3.56,US$,Interested-party,,,StockAnalysis.com FTNT 預測頁（S&P Global）https://stockanalysis.com/stocks/ftnt/forecast/（頁面以 2026-11-25 收盤為基準；預測資料更新日 2026-11-04）,,共識 FY2026 Non-GAAP EPS,,source

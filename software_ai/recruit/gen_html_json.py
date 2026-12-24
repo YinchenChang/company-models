@@ -168,7 +168,7 @@ drivers = {"id": "drivers", "title": "驅動因子：分部營收推導", "block
     {"type": "table", "caption": "單一參數區間（基準進主模型；敏感度低／高只用於敏感度頁）", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[f"@In!B{INR[k]}", f"@In!D{INR[k]}|{f}", f"@In!E{INR[k]}|{f}", f"@In!F{INR[k]}|{f}", f"@In!G{INR[k]}|tag"]
               for k, f in (("post26", "p1"), ("post27", "p1"), ("arpj26", "p1"), ("arpj27", "p1"), ("arpj_shift", "p1"), ("eg26", "p1"), ("jg26", "p1"), ("stf26", "p1"), ("mmt26", "p1"), ("c_h2", "p1"), ("cg27", "p1"), ("cg32", "p1"),
-                           ("m_inc", "p0"), ("m_lost", "p0"), ("stf_m", "p1"), ("mmt_m", "p1"), ("fx", "n1"), ("js_u0", "n1"), ("tok_chat", "n0"), ("ptok", "n3"), ("rsu_forf", "p1"), ("beta", "n2"), ("erp", "p1"), ("g_tv", "p1"),
+                           ("m_inc", "p0"), ("m_lost", "p0"), ("stf_m", "p1"), ("mmt_m", "p1"), ("fx", "n1"), ("fx_fwd", "n1"), ("js_u0", "n1"), ("tok_chat", "n0"), ("ptok", "n3"), ("rsu_forf", "p1"), ("beta", "n2"), ("erp", "p1"), ("g_tv", "p1"),
                            ("rel_hrt", "n2"), ("rel_stf", "n2"), ("rel_mmt", "n2"), ("psm_hrt", "n2"), ("psm_stf", "n2"), ("psm_mmt", "n2"), ("w_dcf", "p0"))]}]}
 recon = {"id": "recon", "title": "對帳：公司指引與市場共識", "blocks": [
     {"type": "note", "parts": ["@Recon!A2"]},

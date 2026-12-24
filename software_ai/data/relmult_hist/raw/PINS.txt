@@ -1,4 +1,6 @@
+# 2026-12-24 補 2026-09-30：收盤 18.89 美元（https://stockanalysis.com/stocks/pins/history/ ；第二來源 https://finance.yahoo.com/quote/PINS/history/ 同值）× 總股數 572.644 百萬（2026-09-30 資產負債表 A 股 499.381＋B 股 73.263，為發行股數；封面 2026-10-23 合計 573.508；https://www.sec.gov/Archives/edgar/data/1506293/000150629326000153/pins-20260930.htm ）÷ TTM 營收 4,680.444 百萬美元（SEC XBRL https://data.sec.gov/api/xbrl/companyfacts/CIK0001506293.json ：FY2025 4,221.767＋2026 前三季 3,361.097−2025 前三季 2,902.420）（Derived）
 # PINS USD millions; FY Dec; source https://stockanalysis.com/stocks/pins/financials/ratios/?p=quarterly ; fetched 2026-11-17
+2026-09-30,10817,2.31
 2026-06-30,11780,2.59
 2026-03-31,11753,2.69
 2025-12-31,17490,4.14

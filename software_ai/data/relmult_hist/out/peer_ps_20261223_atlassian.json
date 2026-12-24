@@ -8,7 +8,7 @@
    "own_ps": 4.5693,
    "groups": {
     "all": {
-     "peer_median_ps": 4.431,
+     "peer_median_ps": 4.2848,
      "n_peers": 7,
      "n_listed": 7,
      "missing": [],
@@ -16,11 +16,11 @@
      "stale": [],
      "peers": {
       "MNDY": 2.0557,
-      "ZM": 5.1657,
-      "DOCU": 4.431,
+      "ZM": 5.1054,
+      "DOCU": 4.2848,
       "HUBS": 2.1363,
       "NOW": 5.2522,
-      "ADSK": 5.79,
+      "ADSK": 5.5436,
       "WDAY": 3.7142
      },
      "db_last_quarter": {
@@ -28,7 +28,7 @@
       "median": 7.710000000000001,
       "n_peers": 2
      },
-     "change_vs_db": -0.42529182879377436,
+     "change_vs_db": -0.444254215304799,
      "note": ""
     }
    }

@@ -8,7 +8,7 @@
    "own_ps": 32.745,
    "groups": {
     "all": {
-     "peer_median_ps": 13.97,
+     "peer_median_ps": 13.4173,
      "n_peers": 3,
      "n_listed": 3,
      "missing": [],
@@ -16,7 +16,7 @@
      "stale": [],
      "peers": {
       "FTNT": 18.5903,
-      "ZS": 13.97,
+      "ZS": 13.4173,
       "CHKP": 6.8409
      },
      "db_last_quarter": {
@@ -24,7 +24,7 @@
       "median": 7.29,
       "n_peers": 3
      },
-     "change_vs_db": 0.9163237311385459,
+     "change_vs_db": 0.8405075445816186,
      "note": ""
     }
    }

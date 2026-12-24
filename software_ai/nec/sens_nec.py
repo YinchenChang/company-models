@@ -28,7 +28,7 @@ for k, r in IR.items():
         if isinstance(v, (int, float)) and not isinstance(v, bool) and isinstance(e, (int, float)) and abs(v - e) > 1e-12:
             lab = Ib.cell(r, 2).value
             if k == "rm_adj": lab = "相對倍數 sens." + ("low" if side == "低" else "high") + "（relmult_hist）"
-            if k == "dom_2h_dn": lab = "Domestic 2H27 基期下移（下移延續到其後各年）：" + ("2H27 扣 100 十億日圓（地方政府標準化需求退潮；Q&A 摘要，Interested-party）" if side == "低" else "2H27 取公司指引隱含值（FY2027 指引 2,175.0 − 1H27 實績 1,020.7；Interested-party）")
+            if k == "dom_2h_dn": lab = "Domestic 2H27 基期下移（下移延續到其後各年）：" + ("2H27 扣 100 十億日圓（公司指引內含的風險備抵；媒體報導，Interested-party）" if side == "低" else "2H27 取公司指引隱含值（FY2027 指引 2,175.0 − 1H27 實績 1,020.7；Interested-party）")
             if k == "beta": lab = "β " + ("＝基準 −0.3（Analogy）" if side == "低" else "取富士通原始 0.74 經 Blume 調整（0.826；同業參照；原始 β 區間 0.32–0.74 的上端）")
             if k == "dil_sh": lab = "PSU 全額計入稀釋股數（PSU 2.214215＋RSU 0.413129；G12-1；基準只計 RSU）"
             if k == "oth_2h": lab = "2H27 其他一次性調節項" + ("＝−4.6（1H27 實績 −2.3 的 2 倍利益）" if side == "低" else "＝+4.6（對稱費用）")

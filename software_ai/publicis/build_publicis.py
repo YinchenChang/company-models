@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publicis Groupe 個股模型 v0.1（原型 L＋D：按人力計價的服務淨營收＋資料與平台淨營收；三大業務〔Connected Media、Intelligent Creativity、Technology〕＋LiveRamp → 損益表 → FCFF DCF＋P/S Comparable）。
+"""Publicis Groupe 個股模型 v0.2（原型 L＋D：按人力計價的服務淨營收＋資料與平台淨營收；三大業務〔Connected Media、Intelligent Creativity、Technology〕＋LiveRamp → 損益表 → FCFF DCF＋P/S Comparable）。
 用法：python3 build_publicis.py <raw.xlsx> [--sens data/sens_v01_20261221.json] [--rowmap rowmap.json] [--rev data/rev_solve_v01.json] [--set key=value ...]
 所有計算為活公式；輸入在 In 頁（藍字），寫死的輸入值由 data/inputs/in.csv 擁有。LibreOffice 重算後才有快取值。本版未做事前驗證。
 樣板：software_ai/omnicom（同次產業，原型 L＋A）；歐股、半年報與歐元處理參照 software_ai/teleperformance。
@@ -17,7 +17,7 @@ SETS = {}
 for i, a in enumerate(sys.argv):
     if a == "--set":
         k, v = sys.argv[i + 1].split("=", 1); SETS[k] = float(v)
-VER, VDATE = "0.1", os.environ.get("VDATE", "20261221")
+VER, VDATE = "0.2", os.environ.get("VDATE", "20261224")
 SLUG = "publicis"
 DATA = os.path.join(HERE, "..", "data")
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
@@ -169,7 +169,7 @@ add("h1_tax", "2026 上半年所得稅", "EUR M", None, 281.0, None, D0, H1PR)
 add("nci_pct", "非控制權益占淨利比例", "比例", 0.0, 0.005, 0.01, DE, "FY2025 8 ÷ 1,661＝0.5%；2026 上半年 4 ÷ 797（新聞稿）")
 add("capex_pct", "資本支出占淨營收", "比例", 0.013, 0.017, 0.02, DE, "FY2025 250 ÷ 14,547＝1.72%；FY2024 238 ÷ 13,965＝1.70%；2026 上半年 92 ÷ 7,229＝1.27%")
 add("lease_pct", "租賃付款（本金＋利息）占淨營收", "比例", 0.028, 0.031, 0.034, DE, "FY2025 367＋86＝453 ÷ 14,547＝3.11%；FY2024 453 ÷ 13,965＝3.24%；2026 上半年 219 ÷ 7,229＝3.03%；FCFF 扣租賃付款、租賃負債不列債務（與公司自由現金流定義一致）")
-add("li_pct", "租賃付款中的利息比例（現金財務收支用：財務收支已含租賃利息，FCFF 的租賃付款也已扣，扣回以免重複）", "比例", None, 0.19, None, DE, "FY2025 租賃利息 86 ÷ 租賃付款 453＝19.0%；2026 上半年 41 ÷ 219＝18.7%（新聞稿現金流量表）")
+add("li_pct", "租賃付款中的利息比例（兩處使用：終值另扣稅後租賃利息；現金財務收支扣回租賃利息以免重複）", "比例", 0.17, 0.19, 0.21, DE, "FY2025 租賃利息 86 ÷ 租賃付款 453＝19.0%；2026 上半年 41 ÷ 219＝18.7%（新聞稿現金流量表）")
 add("eo26", "FY2026 財務收支中的 earn-out 重估（非現金；上半年實績，下半年假設 0）", "EUR M", None, -5.0, None, D0, H1PR + "：earn-out 重估費用 5，已在上半年財務收支 (66) 內")
 add("h1_taxpd", "2026 上半年付現所得稅（公司自由現金流口徑）", "EUR M", None, 266.0, None, D0, H1SL + " 自由現金流表 Tax paid (266)（2025 上半年 (350)）；同期帳面所得稅 281（h1_tax）")
 add("wc_k", "營運資金增加占營收增量比例（負值＝流入）", "比例", -0.10, 0.0, 0.10, AS, "代理商應付媒體款大於應收；年度營運資金變動 FY2025 +234 流入、FY2024 −161（新聞稿，Verified），方向不穩，基準 0")
@@ -590,7 +590,7 @@ P.cell(CK + 5, 1, "註：Publicis 揭露淨營收依地區（北美、歐洲、�
 
 # ---------------- DCF 頁
 Dp = SH["DCF"]
-Dp["A1"] = "DCF（FCFF 標準規格）：FY2026E～FY2032E；永續價值＝NOPAT(FY2033)×(1−g÷RONIC)÷(WACC−g)；期中折現。現金流自資產負債表日（2026-06-30）起算：FY2026 只計全年 FCFF 減上半年已實現（In 頁 h1_*；含營運資金季節性流出 2,089；下半年回流比例 wc_h2r 基準 100%），下半年含 LiveRamp 收購價款；折現到股價基準日；三情境各算一次。"
+Dp["A1"] = "DCF（FCFF 標準規格）：FY2026E～FY2032E；永續價值＝（NOPAT − 稅後租賃利息）(FY2033)×(1−g÷RONIC)÷(WACC−g)；期中折現。現金流自資產負債表日（2026-06-30）起算：FY2026 只計全年 FCFF 減上半年已實現（In 頁 h1_*；含營運資金季節性流出 2,089；下半年回流比例 wc_h2r 基準 100%），下半年含 LiveRamp 收購價款；折現到股價基準日；三情境各算一次。"
 Dp["A2"] = "WACC 由 Val 頁推出（讀 In 頁基準欄）。年度起訖日：FY(y)＝y-01-01～y-12-31。租賃：FCFF 扣租賃付款（本金＋利息），租賃負債不列債務。"
 DR = {}
 KEYS = ["start", "end", "fcff", "ytd", "frac", "t", "df", "pv"]
@@ -638,7 +638,7 @@ vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps_med", "ps_n", "ps_note",
          "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note", "sp11", "cm_be"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
-V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 股數）加權；目標價為 12 個月後（股價基準日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
+V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 基本股數）加權；目標價為 12 個月後（股價基準日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
 V.cell(VR["hint"], 1, "同業 4 家（Omnicom、WPP、Dentsu、Havas；名單在看結果前依「全球廣告控股公司」定好，少於 8 家，不做迴歸）；P/S 分母皆為毛額營收（含代墊），各家毛額對淨營收的差距不同，口徑只近似可比。rel_mult：" + RM_TXT + "（承重輸入，見 In 頁 cm_adj；評等分界見本頁「評等分界」列）。")
 V.cell(VR["cap"], 1, "結論（情境加權）").font = BOLD
 
@@ -688,7 +688,8 @@ for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['
 for si, s in enumerate("ABC"):
     col = "CDE"[si]; pvr = DR[s]["pv"]
     V[f"{col}{VR['pvx']}"] = f"=SUM(DCF!E{pvr}:K{pvr})"
-    V[f"{col}{VR['tvpv']}"] = f"=PL!K{PR[s]['nopat']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
+    # IFRS 16：租賃負債不列債務，營業利益只含使用權資產折舊，終值要另扣稅後租賃利息（預測期 FCFF 已扣全額租賃付款）；2026-12-24
+    V[f"{col}{VR['tvpv']}"] = f"=(PL!K{PR[s]['nopat']}-PL!K{PR[s]['lease']}*{I('li_pct')}*(1-{I('tax')}))*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
     V[f"{col}{VR['ev']}"] = f"={col}{VR['pvx']}+{col}{VR['tvpv']}"
     V[f"{col}{VR['eq']}"] = f"={col}{VR['ev']}+$B${VR['netcash']}"
     V[f"{col}{VR['vps0']}"] = f"={col}{VR['eq']}/$B${VR['sh']}"
@@ -697,15 +698,15 @@ for si, s in enumerate("ABC"):
     w = f"MIN(1,(DCF!$E${DR[s]['end']}-{I('px_date')})/365)"
     V[f"{col}{VR['ttm_rev']}"] = f"={w}*PL!E{PR[s]['rev']}+(1-{w})*PL!F{PR[s]['rev']}"
     V[f"{col}{VR['mult']}"] = f"=$B${VR['ps_med']}*{I('cm_adj')}"
-    V[f"{col}{VR['ev_c']}"] = f"={col}{VR['ttm_rev']}*{col}{VR['mult']}-$B${VR['nciv']}"
-    V[f"{col}{VR['comp12']}"] = f"={col}{VR['ev_c']}/$B${VR['sh']}"
-    V[f"{col}{VR['ref1']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['ps_med']}*$B${VR['own_ratio']}-$B${VR['nciv']})/$B${VR['sh']}"
+    V[f"{col}{VR['ev_c']}"] = f"={col}{VR['ttm_rev']}*{col}{VR['mult']}"   # 規格第 5 節第 2 條：市值型 P/S 不扣非控制權益
+    V[f"{col}{VR['comp12']}"] = f"={col}{VR['ev_c']}/{I('sh_basic')}"   # 規格第 5 節第 1 條：除以基本流通股數
+    V[f"{col}{VR['ref1']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['ps_med']}*$B${VR['own_ratio']})/{I('sh_basic')}"
     V[f"{col}{VR['wb']}"] = f"={I('w_dcf')}*{col}{VR['dcf12']}+(1-{I('w_dcf')})*{col}{VR['comp12']}"
     V[f"{col}{VR['wc']}"] = f"={col}{VR['wb']}/$B${VR['px']}-1"
 vrow("pvx", "明確期 FCFF 現值（EUR M）"); vrow("tvpv", "永續價值現值（EUR M）"); vrow("ev", "企業價值 EV（EUR M）"); vrow("eq", "股權價值（EV＋淨現金減非控制權益；EUR M）")
 vrow("vps0", "每股價值（評價日；EUR）"); vrow("dcf12", "DCF 情境目標價（12 個月後＝每股價值×(1+ke)−股利；EUR）"); vrow("tvsh", "永續價值占 EV 比例")
-V.cell(VR["ch"], 1, "Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標日 TTM 營收 ÷ 股數）").font = BOLD
-vrow("ttm_rev", "目標日 TTM 營收（EUR M；含代墊與 LiveRamp；FY2026 與 FY2027 依目標日窗口加權）"); vrow("mult", "套用 P/S（同業中位 P/S × rel_mult〔cm_adj，PS 讀數〕）"); vrow("ev_c", "Comparable 股權價值（P/S × 目標日 TTM 營收 − 非控制權益帳面值；EUR M）"); vrow("comp12", "Comparable 情境目標價（P/S 主腿；EUR；股權價值÷評價股數）")
+V.cell(VR["ch"], 1, "Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標日 TTM 營收 ÷ 基本股數）").font = BOLD
+vrow("ttm_rev", "目標日 TTM 營收（EUR M；含代墊與 LiveRamp；FY2026 與 FY2027 依目標日窗口加權）"); vrow("mult", "套用 P/S（同業中位 P/S × rel_mult〔cm_adj，PS 讀數〕）"); vrow("ev_c", "Comparable 股權價值（P/S × 目標日 TTM 營收；已是母公司股東市值，不扣非控制權益；EUR M）"); vrow("comp12", "Comparable 情境目標價（P/S 主腿；EUR；股權價值÷基本流通股數）")
 vrow("ref1", "對照（不進加權）：同業中位 P/S × 本公司現行 P/S 相對值（EUR）")
 V.cell(VR["gaph"], 1, "DCF 與 Comparable 落差分解（情境 B；每股 EUR；公式組成）").font = BOLD
 vrow("gap", "落差：DCF 情境 B 目標價 − Comparable 情境 B 目標價", f"=D{VR['dcf12']}-D{VR['comp12']}")
@@ -762,14 +763,14 @@ vrow("sbc_dcf12", "DCF（股票薪酬加回）情境目標價（EUR；12 個月�
 vrow("sbc_cmp", "對照：DCF（股票薪酬加回；情境加權）相對標準 DCF 目標價的差距", f"=B{VR['sbc_dcf12']}/B{VR['dcf_tp']}-1")
 vrow("sbc_w", "對照：若 DCF 改用加回讀數，加權目標價（EUR）與上檔空間", f"={I('w_dcf')}*B{VR['sbc_dcf12']}+(1-{I('w_dcf')})*B{VR['comp_tp']}", f"=B{VR['sbc_w']}/B{VR['px']}-1")
 vrow("cm_be", "評等分界：加權上檔達 +25%（買進）所需的 Comparable 倍數調整係數 cm_adj（其他輸入不變；Comparable 對 cm_adj 為線性）",
-     f"=((1.25*B{VR['px']}-{I('w_dcf')}*B{VR['dcf_tp']})/(1-{I('w_dcf')})*B{VR['sh']}+B{VR['nciv']})/(B{VR['ps_med']}*({wr('A')}*C{VR['ttm_rev']}+{wr('B')}*D{VR['ttm_rev']}+{wr('C')}*E{VR['ttm_rev']}))")
+     f"=((1.25*B{VR['px']}-{I('w_dcf')}*B{VR['dcf_tp']})/(1-{I('w_dcf')})*{I('sh_basic')})/(B{VR['ps_med']}*({wr('A')}*C{VR['ttm_rev']}+{wr('B')}*D{VR['ttm_rev']}+{wr('C')}*E{VR['ttm_rev']}))")
 V.cell(VR["sbc_note"], 1, "標準 DCF 把股票薪酬當費用（營業利益已扣）；加回讀數未計入加回後的稀釋，因此高估，只作與標準讀數對照；不進加權目標價、不改評等。Publicis 股份基礎給付占營收約 0.5%，兩讀數差距小。")
 
 for s in "ABC":
     for y in FC:
         c = YC[y]
         Dp[f"{c}{DR[s]['df']}"] = f"=1/(1+Val!$B${VR['wacc']})^{c}{DR[s]['t']}"
-tv_rows = [("終值隱含 EV／FY2032 NOPAT（倍）", f"=Val!D{VR['tvpv']}*(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1}/PL!K{PR['B']['nopat']}"),
+tv_rows = [("終值隱含 EV／FY2032（NOPAT − 稅後租賃利息）（倍）", f"=Val!D{VR['tvpv']}*(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1}/(PL!K{PR['B']['nopat']}-PL!K{PR['B']['lease']}*{I('li_pct')}*(1-{I('tax')}))"),
            ("規格公式值 (1+g)×(1−g÷RONIC)÷(WACC−g)（倍）", f"=(1+Val!B{VR['g']})*(1-Val!B{VR['g']}/Val!B{VR['ronic']})/(Val!B{VR['wacc']}-Val!B{VR['g']})"),
            ("檢查：兩者之差（應為 0）", f"=ROUND(B{TVC}-B{TVC+1},6)"),
            ("終值隱含 FY2033 再投資率（g÷RONIC）", f"=Val!B{VR['g']}/Val!B{VR['ronic']}"),
@@ -800,7 +801,7 @@ RD[f"B{RV['m_imp']}"] = f"=B{RV['m_fy32']}+B{RV['d_m']}/100"
 RD[f"B{RV['ev0']}"] = f"=Val!D{VR['ev']}"
 RD[f"B{RV['ev_imp']}"] = f"=B{RV['px']}*Val!B{VR['sh']}-Val!B{VR['netcash']}"
 RD[f"B{RV['scale']}"] = f"=B{RV['ev_imp']}/B{RV['ev0']}"
-RD[f"B{RV['mult_imp']}"] = f"=(B{RV['px']}*Val!B{VR['sh']}+Val!B{VR['nciv']})/Val!D{VR['ttm_rev']}"
+RD[f"B{RV['mult_imp']}"] = f"=B{RV['px']}*{I('sh_basic')}/Val!D{VR['ttm_rev']}"
 RD[f"B{RV['mult_peer']}"] = f"=Val!B{VR['ps_med']}"
 RD.cell(RV["ps"], 2, "—")
 
@@ -944,7 +945,7 @@ mp = [("Seg", "h1_nr、q3_nr、q4_25_nr、g4q、sh_cm、sh_ic、sh_te、g_cm、g
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.1（2026-12-21）：首版；結構以 Omnicom（原型 L＋A）為樣板，改為淨營收口徑三大業務＋LiveRamp（原型 L＋D）；半年報處理參照 Teleperformance；資料為 CSV（data/inputs/in.csv）＋建置程式。"
+Rm["A39"] = "版本沿革：v0.2（2026-12-24）：終值另扣稅後租賃利息；Comparable 除以基本股數、不扣非控制權益；v0.1（2026-12-21）：首版；結構以 Omnicom（原型 L＋A）為樣板，改為淨營收口徑三大業務＋LiveRamp（原型 L＋D）；半年報處理參照 Teleperformance；資料為 CSV（data/inputs/in.csv）＋建置程式。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14
