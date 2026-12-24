@@ -3,126 +3,126 @@
   "page": "Vertiv",
   "fig": "橫幅",
   "label": "現價",
-  "value": 191.809998,
-  "source": "In!E68"
+  "value": 186.970001,
+  "source": "In!E81"
  },
  {
   "page": "Vertiv",
   "fig": "橫幅",
   "label": "現價標籤",
-  "value": "現價（2026-12-18 收盤）",
-  "source": "In!B68"
+  "value": "現價（2026-12-23 收盤）",
+  "source": "In!B81"
  },
  {
   "page": "Vertiv",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 124.572661398414,
-  "source": "Val!B50"
+  "value": 124.691669668342,
+  "source": "Val!B51"
  },
  {
   "page": "Vertiv",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.35054135500062,
-  "source": "Val!B53"
+  "value": -0.333092640522892,
+  "source": "Val!B54"
  },
  {
   "page": "Vertiv",
   "fig": "橫幅",
   "label": "投資建議",
   "value": "放空",
-  "source": "Val!B79"
+  "source": "Val!B80"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 69.6850713309968,
+  "value": 66.9865955771578,
   "source": "Val!B33"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 179.460251465831,
-  "source": "Val!B75"
+  "value": 182.396743759527,
+  "source": "Val!B76"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 184.617654281843,
-  "source": "Val!B43"
+  "value": 187.638536703721,
+  "source": "Val!B44"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "市場共識目標價",
   "value": 334.29,
-  "source": "Val!B51"
+  "source": "Val!B52"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "共識說明",
   "value": "Yahoo 2026-11-17（30 位分析師）；只作對帳，不作校準",
-  "source": "Val!E51"
+  "source": "Val!E52"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "現金流折現權重",
   "value": 0.5,
-  "source": "In!E67"
+  "source": "In!E80"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "情境權重 樂觀（A）",
   "value": 0.3,
-  "source": "In!E64"
+  "source": "In!E77"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "情境權重 基準（B）",
   "value": 0.5,
-  "source": "In!E65"
+  "source": "In!E78"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "情境權重 保守（C）",
   "value": 0.2,
-  "source": "In!E66"
+  "source": "In!E79"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 88.248215540536,
+  "value": 80.7144453225665,
   "source": "Val!B30"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 70.560524659754,
+  "value": 68.2611013175161,
   "source": "Val!C30"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 39.6517216947953,
+  "value": 43.2085566081491,
   "source": "Val!D30"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.133027542452859,
+  "value": 0.132924661796248,
   "source": "Val!B19"
  },
  {
@@ -137,35 +137,35 @@
   "fig": "估值",
   "label": "相對倍數調整係數",
   "value": 0.9720644115208,
-  "source": "Val!B74"
+  "source": "Val!B75"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 20.5355769230769,
+  "value": 18.7331220015886,
   "source": "Val!B41"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 8.99013721276945,
+  "value": 9.51389600277566,
   "source": "Val!B42"
  },
  {
   "page": "Vertiv",
   "fig": "橫幅",
   "label": "升一級（到中立）的目標價邊界",
-  "value": 143.85749850000002,
-  "source": "本頁計算：In!E68 × 0.75"
+  "value": 140.22750075,
+  "source": "本頁計算：In!E81 × 0.75"
  },
  {
   "page": "Vertiv",
   "fig": "橫幅",
   "label": "降一級（到強力放空）的目標價邊界",
-  "value": 95.904999,
-  "source": "本頁計算：In!E68 × 0.5"
+  "value": 93.4850005,
+  "source": "本頁計算：In!E81 × 0.5"
  },
  {
   "page": "Vertiv",
@@ -185,7 +185,7 @@
   "page": "Vertiv",
   "fig": "表1",
   "label": "資料中心設施產品營收（情境 B） FY2027",
-  "value": 14.4585913369521,
+  "value": 14.458591336952,
   "source": "PL!E18"
  },
  {
@@ -220,7 +220,7 @@
   "page": "Vertiv",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 18.8065926169521,
+  "value": 18.806592616952,
   "source": "PL!E16"
  },
  {
@@ -255,21 +255,21 @@
   "page": "Vertiv",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 8.20536027681576,
+  "value": 8.5284229663304,
   "source": "PL!E23"
  },
  {
   "page": "Vertiv",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 9.33065002662555,
+  "value": 9.68650759313805,
   "source": "PL!F23"
  },
  {
   "page": "Vertiv",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 8.10631923202187,
+  "value": 8.44677612312452,
   "source": "PL!G23"
  },
  {
@@ -290,21 +290,21 @@
   "page": "Vertiv",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.380693329510703,
+  "value": 0.384693329510703,
   "source": "PL!E20"
  },
  {
   "page": "Vertiv",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.380693329510703,
+  "value": 0.384693329510703,
   "source": "PL!F20"
  },
  {
   "page": "Vertiv",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.380693329510703,
+  "value": 0.384693329510703,
   "source": "PL!G20"
  },
  {
@@ -325,7 +325,7 @@
   "page": "Vertiv",
   "fig": "表1",
   "label": "資料中心設施產品 ÷ 營收 FY2027（基準）",
-  "value": 0.7688044097854947,
+  "value": 0.7688044097854935,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
@@ -353,210 +353,210 @@
   "page": "Vertiv",
   "fig": "表1",
   "label": "現價 ÷ 2027 年每股盈餘（基準）",
-  "value": 23.37618234045847,
-  "source": "本頁計算：In!E68 ÷ PL 摘要 EPS FY2027"
+  "value": 21.923162317129922,
+  "source": "本頁計算：In!E81 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Vertiv",
   "fig": "表1",
   "label": "基準每股盈餘 2028 ÷ 2026 − 1",
-  "value": 0.4904410197718705,
+  "value": 0.5472842957293806,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "設施市場 2028–2029 年 低案倍數",
+  "label": "設施市場 2028–2032 低案倍數",
   "value": 0.85,
-  "source": "In!D32"
+  "source": "In!D44"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "設施市場 2028–2029 年 高案倍數",
+  "label": "設施市場 2028–2032 高案倍數",
   "value": 1.15,
-  "source": "In!F32"
+  "source": "In!F44"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "量：設施市場 2028–2029 年 低案的加權目標價",
-  "value": 109.082614737091,
+  "label": "量：設施市場 2028–2032 低案的加權目標價",
+  "value": 108.182874691564,
   "source": "Sens!C25"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "量：設施市場 2028–2029 年 高案的加權目標價",
-  "value": 139.228664637664,
+  "label": "量：設施市場 2028–2032 高案的加權目標價",
+  "value": 140.324182445902,
   "source": "Sens!E25"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "營運單項：份額隨認列落後回升到 FY2025 水準（低案）的加權目標價",
-  "value": 168.744103889031,
+  "value": 168.99071665812,
   "source": "Sens!C44"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "營運單項：營業費用額外占營收比（低案）的加權目標價",
-  "value": 135.925907872031,
-  "source": "Sens!C29"
+  "label": "營運單項：長期路徑改採公司 2030 年目標（低案）的加權目標價",
+  "value": 143.848340111414,
+  "source": "Sens!C45"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 127.154964147287,
+  "value": 126.997111951647,
   "source": "Sens!C5"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 122.356266456502,
+  "value": 122.704932676224,
   "source": "Sens!E5"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 127.1513628064199,
-  "source": "本頁計算：In!E67 × Val!B33 ＋（1 − 權重）× Val!B43"
+  "value": 127.3125661404394,
+  "source": "本頁計算：In!E80 × Val!B33 ＋（1 − 權重）× Val!B44"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.3505413550006189,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "value": -0.3330926405228932,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "量：設施市場 2028–2029 年低 15% 上檔",
-  "value": -0.43129859822483807,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "label": "量：設施市場 2028–2032低 15% 上檔",
+  "value": -0.42138913134217715,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "量：設施市場 2028–2029 年高 15% 上檔",
-  "value": -0.2741323909629362,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "label": "量：設施市場 2028–2032高 15% 上檔",
+  "value": -0.24948290262937944,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "營運單項：份額隨認列落後回升到 FY2025 水準（組合案例） 上檔",
-  "value": -0.12025386763712387,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "value": -0.09616133200897825,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
-  "label": "營運單項：營業費用額外占營收比（低案） 上檔",
-  "value": -0.2913512888309868,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "label": "營運單項：長期路徑改採公司 2030 年目標（組合案例） 上檔",
+  "value": -0.23063411594347694,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.337078538798134,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "value": -0.3207620940663791,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.3620965135691102,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "value": -0.34371860715653524,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.3370973143619975,
-  "source": "本頁計算：目標價 ÷ In!E68 − 1"
+  "value": -0.31907490260729365,
+  "source": "本頁計算：目標價 ÷ In!E81 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 2.6834940848767643,
+  "value": 2.680932903450189,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 29.5440221607943,
+  "value": 27.0536362065958,
   "source": "Val!B24"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 23.4362745538003,
+  "value": 22.7533641949133,
   "source": "Val!C24"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 12.7631364592517,
+  "value": 14.1024543034475,
   "source": "Val!D24"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.494629938212136,
+  "value": 0.431216888688201,
   "source": "Val!B31"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.456055175342482,
+  "value": 0.409601907137388,
   "source": "Val!C31"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.353622047721152,
+  "value": 0.354865385600881,
   "source": "Val!D31"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.539918583698979,
+  "value": -0.5683026962032989,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.6321332287394426,
+  "value": -0.634908803805825,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.7932760434375516,
+  "value": -0.7689011265066577,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.6366973981669255,
+  "value": -0.6417254360652338,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -570,7 +570,7 @@
   "page": "Vertiv",
   "fig": "表3",
   "label": "同業前瞻本益比 38",
-  "value": 22.0965295356422,
+  "value": 20.4312661192214,
   "source": "Val!C38"
  },
  {
@@ -584,7 +584,7 @@
   "page": "Vertiv",
   "fig": "表3",
   "label": "同業前瞻本益比 39",
-  "value": 18.5435223370954,
+  "value": 18.7331220015886,
   "source": "Val!C39"
  },
  {
@@ -598,14 +598,14 @@
   "page": "Vertiv",
   "fig": "表3",
   "label": "同業前瞻本益比 40",
-  "value": 20.5355769230769,
+  "value": 16.3744624545154,
   "source": "Val!C40"
  },
  {
   "page": "Vertiv",
   "fig": "表3",
   "label": "同業資料日",
-  "value": "2026-12-18",
+  "value": "2026-12-23",
   "source": "Val!D38"
  },
  {
@@ -613,21 +613,21 @@
   "fig": "表3",
   "label": "本公司十年前瞻本益比中位數",
   "value": 19.634,
-  "source": "Val!B68"
+  "source": "Val!B69"
  },
  {
   "page": "Vertiv",
   "fig": "表3",
   "label": "同業十年中位數的中位數",
   "value": 20.19825,
-  "source": "Val!B70"
+  "source": "Val!B71"
  },
  {
   "page": "Vertiv",
   "fig": "表3",
   "label": "歷史倍數比值納入的同業家數",
   "value": 3.0,
-  "source": "Val!B69"
+  "source": "Val!B70"
  },
  {
   "page": "Vertiv",
@@ -640,91 +640,91 @@
   "page": "Vertiv",
   "fig": "圖3",
   "label": "WACC ±1pt 低案 相對基準",
-  "value": 0.0207292893953188,
+  "value": 0.0184891443785875,
   "source": "Sens!D5"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "WACC ±1pt 高案 相對基準",
-  "value": -0.0177919851517291,
+  "value": -0.0159331974413583,
   "source": "Sens!F5"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "β 低／高 低案 相對基準",
-  "value": 0.0261254984681987,
+  "value": 0.0229903255426327,
   "source": "Sens!D6"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "β 低／高 高案 相對基準",
-  "value": -0.0218029292161004,
+  "value": -0.0192688112342693,
   "source": "Sens!F6"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "ERP 低／高 低案 相對基準",
-  "value": 0.031744279599089,
+  "value": 0.0279232003165126,
   "source": "Sens!D7"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "ERP 低／高 高案 相對基準",
-  "value": -0.0244761209515701,
+  "value": -0.0216374917176796,
   "source": "Sens!F7"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "永續成長率 g ±1pt 低案 相對基準",
-  "value": -0.00119968057004916,
+  "value": -0.00103278364147885,
   "source": "Sens!D8"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "永續成長率 g ±1pt 高案 相對基準",
-  "value": 0.00119968057004916,
+  "value": 0.00103278364147874,
   "source": "Sens!F8"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案 相對基準",
-  "value": 0.00982933914375961,
+  "value": 0.00847512524318139,
   "source": "Sens!F9"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "資本支出 ÷ 營收 ±1pt 低案 相對基準",
-  "value": 0.00935999088166972,
+  "value": 0.0094055214167279,
   "source": "Sens!D10"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "資本支出 ÷ 營收 ±1pt 高案 相對基準",
-  "value": -0.00935999088166983,
+  "value": -0.00940552141672801,
   "source": "Sens!F10"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "營運資金 ÷ 營收 低／高 低案 相對基準",
-  "value": 0.00140652993261403,
+  "value": 0.00094929181546366,
   "source": "Sens!D11"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "營運資金 ÷ 營收 低／高 高案 相對基準",
-  "value": -0.00234421655435679,
+  "value": -0.00158215302577291,
   "source": "Sens!F11"
  },
  {
@@ -738,238 +738,238 @@
   "page": "Vertiv",
   "fig": "圖3",
   "label": "終值改用 FCFF ×（1＋g） 高案 相對基準",
-  "value": 0.0299236790910971,
+  "value": 0.0378450725985746,
   "source": "Sens!F13"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "DCF 權重 0.3／0.7 低案 相對基準",
-  "value": 0.176242811067102,
+  "value": 0.185112844329279,
   "source": "Sens!D14"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "DCF 權重 0.3／0.7 高案 相對基準",
-  "value": -0.176242811067103,
+  "value": -0.185112844329279,
   "source": "Sens!F14"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "UtilityInnovation 收購現金（高） 高案 相對基準",
-  "value": -0.0168540904818195,
+  "value": -0.016838004594488,
   "source": "Sens!F16"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "資料中心設施產品占 FY2026 營收（份額基準） 低案 相對基準",
-  "value": -0.0162700010640823,
+  "value": -0.0128379355505229,
   "source": "Sens!D21"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "資料中心設施產品占 FY2026 營收（份額基準） 高案 相對基準",
-  "value": 0.0187438462332714,
+  "value": 0.0147955217819022,
   "source": "Sens!F21"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "Vertiv 份額 FY2027 相對值 低案 相對基準",
-  "value": -0.00460120138079556,
+  "value": 0.00308487076943353,
   "source": "Sens!D22"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "Vertiv 份額 FY2027 相對值 高案 相對基準",
-  "value": 0.00325549469861763,
+  "value": -0.00348802371824919,
   "source": "Sens!F22"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "Vertiv 份額 FY2028 相對值 低案 相對基準",
-  "value": -0.0282897333064495,
+  "value": -0.0434553764500756,
   "source": "Sens!D23"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "Vertiv 份額 FY2028 相對值 高案 相對基準",
-  "value": 0.0252144806810657,
+  "value": 0.0369849664498205,
   "source": "Sens!F23"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "Vertiv 份額 FY2029 相對值 低案 相對基準",
-  "value": -0.0265729523806811,
+  "value": -0.0165403134303197,
   "source": "Sens!D24"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "Vertiv 份額 FY2029 相對值 高案 相對基準",
-  "value": 0.0200642059604426,
+  "value": 0.0117647677134696,
   "source": "Sens!F24"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
-  "label": "設施市場 2028–2029 倍數（Wattonomics 風險） 低案 相對基準",
-  "value": -0.12434547425925,
+  "label": "設施市場 2028–2032 倍數（Wattonomics 風險） 低案 相對基準",
+  "value": -0.132396935743091,
   "source": "Sens!D25"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
-  "label": "設施市場 2028–2029 倍數（Wattonomics 風險） 高案 相對基準",
-  "value": 0.117650237818848,
+  "label": "設施市場 2028–2032 倍數（Wattonomics 風險） 高案 相對基準",
+  "value": 0.12536934359079,
   "source": "Sens!F25"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "其餘營收年增（服務、備品） 低案 相對基準",
-  "value": -0.0239661081128493,
+  "value": -0.0282101306485781,
   "source": "Sens!D26"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "其餘營收年增（服務、備品） 高案 相對基準",
-  "value": 0.0255640779952526,
+  "value": 0.0313933623949103,
   "source": "Sens!F26"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "毛利率相對 FY2026 變動 低案 相對基準",
-  "value": -0.0911375445155364,
+  "value": -0.0987404698003268,
   "source": "Sens!D27"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "毛利率相對 FY2026 變動 高案 相對基準",
-  "value": 0.0683531583866577,
+  "value": 0.0452560486584808,
   "source": "Sens!F27"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "營業費用彈性 低案 相對基準",
-  "value": 0.0359932223196953,
+  "value": 0.0334976820208157,
   "source": "Sens!D28"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "營業費用彈性 高案 相對基準",
-  "value": -0.0491517274155365,
+  "value": -0.0458269406799519,
   "source": "Sens!F28"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
-  "label": "營業費用額外占營收比 低案 相對基準",
-  "value": 0.09113754451554,
+  "label": "營業費用占營收比的調整 低案 相對基準",
+  "value": 0.0382619320476227,
   "source": "Sens!D29"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
-  "label": "營業費用額外占營收比 高案 相對基準",
-  "value": -0.0911375445155364,
+  "label": "營業費用占營收比的調整 高案 相對基準",
+  "value": -0.0440217927859772,
   "source": "Sens!F29"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "業外淨額 低案 相對基準",
-  "value": -0.00633108244486613,
+  "value": -0.005619121482212,
   "source": "Sens!D30"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "業外淨額 高案 相對基準",
-  "value": 0.00633108244486214,
+  "value": 0.00561912148220767,
   "source": "Sens!F30"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "有效稅率 低案 相對基準",
-  "value": 0.0258251601320385,
+  "value": 0.0265138034748851,
   "source": "Sens!D31"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "有效稅率 高案 相對基準",
-  "value": -0.0258251601320345,
+  "value": -0.0132569017374378,
   "source": "Sens!F31"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "稀釋股數年變動 低案 相對基準",
-  "value": 0.00400084946342472,
+  "value": 0.00439492885197001,
   "source": "Sens!D32"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "稀釋股數年變動 高案 相對基準",
-  "value": -0.00396607919745418,
+  "value": -0.00435566905818052,
   "source": "Sens!F32"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "4Q26 營收（指引區間） 低案 相對基準",
-  "value": -0.00759745517568922,
+  "value": -0.00728599934109253,
   "source": "Sens!D33"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "4Q26 營收（指引區間） 高案 相對基準",
-  "value": 0.007597455175685,
+  "value": 0.00728599934108831,
   "source": "Sens!F33"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "4Q26 毛利率 低案 相對基準",
-  "value": -0.0211906393821845,
+  "value": -0.0191743700568419,
   "source": "Sens!D34"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "4Q26 毛利率 高案 相對基準",
-  "value": 0.0141270929214623,
+  "value": 0.0127829133712323,
   "source": "Sens!F34"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "4Q26 營業費用率 低案 相對基準",
-  "value": 0.00938841153819281,
+  "value": 0.00848960022284873,
   "source": "Sens!D35"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "4Q26 營業費用率 高案 相對基準",
-  "value": -0.013412016483129,
+  "value": -0.0121280003183581,
   "source": "Sens!F35"
  },
  {
@@ -1018,77 +1018,84 @@
   "page": "Vertiv",
   "fig": "圖3",
   "label": "營業利益率收斂係數 低案 相對基準",
-  "value": -0.00595784580208225,
+  "value": -0.00574789784719876,
   "source": "Sens!D39"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "營業利益率收斂係數 高案 相對基準",
-  "value": 0.00595784580207814,
+  "value": 0.00574789784720231,
   "source": "Sens!F39"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
-  "label": "收斂基準成長率 低案 相對基準",
-  "value": -0.00289453140167362,
+  "label": "同業法 EPS 加回的收購攤銷 低案 相對基準",
+  "value": -0.00747343157133828,
   "source": "Sens!D40"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
-  "label": "收斂基準成長率 高案 相對基準",
-  "value": 0.0029278955020855,
+  "label": "同業法 EPS 加回的收購攤銷 高案 相對基準",
+  "value": 0.0261008192848751,
   "source": "Sens!F40"
  },
  {
   "page": "Vertiv",
   "fig": "圖3",
   "label": "份額隨認列落後回升到 FY2025 水準（FY2028–29 約 15%；基準不改） 低案 相對基準",
-  "value": 0.354583758545113,
+  "value": 0.355268696839214,
   "source": "Sens!D44"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "圖3",
+  "label": "長期路徑改採公司 2030 年目標（營收約 260 億美元、利益率不收斂） 低案 相對基準",
+  "value": 0.153632319576962,
+  "source": "Sens!D45"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "現價隱含的營收規模倍數",
-  "value": 3.17052232208101,
+  "value": 3.18474760957894,
   "source": "RevDCF!B7"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "現價隱含的企業價值",
-  "value": 74.305231619243,
+  "value": 72.4637222296292,
   "source": "RevDCF!B6"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "模型基準的企業價值",
-  "value": 23.4362745538003,
+  "value": 22.7533641949133,
   "source": "RevDCF!C6"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "現價隱含企業價值 ÷ 模型",
-  "value": 3.1705223220810095,
+  "value": 3.1847476095789413,
   "source": "本頁計算：RevDCF!B6 ÷ C6"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "2027 年營收（十億美元） 模型",
-  "value": 18.8065926169521,
+  "value": 18.806592616952,
   "source": "RevDCF!C8"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "2027 年營收（十億美元） 現價隱含",
-  "value": 59.6267216943304,
+  "value": 59.894250881163,
   "source": "RevDCF!B8"
  },
  {
@@ -1102,21 +1109,21 @@
   "page": "Vertiv",
   "fig": "表4",
   "label": "2029 年營收（十億美元） 現價隱含",
-  "value": 61.6553678736895,
+  "value": 61.931999054516,
   "source": "RevDCF!B9"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "另一種算法（明確期現金流不變、只調終值）：終值的企業價值 ÷ 稅前息前折舊攤銷前利益（倍） 模型",
-  "value": 5.13010077148635,
+  "value": 5.04337470333434,
   "source": "RevDCF!C13"
  },
  {
   "page": "Vertiv",
   "fig": "表4",
   "label": "另一種算法（明確期現金流不變、只調終值）：終值的企業價值 ÷ 稅前息前折舊攤銷前利益（倍） 現價隱含",
-  "value": 29.5460022699709,
+  "value": 31.9438862373902,
   "source": "RevDCF!B13"
  },
  {
@@ -1137,21 +1144,21 @@
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 8.39158302267941,
+  "value": 8.70987076999242,
   "source": "PL!E12"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 10.3995981207093,
+  "value": 10.7745230877372,
   "source": "PL!F12"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 9.56692971903042,
+  "value": 9.93151939364805,
   "source": "PL!G12"
  },
  {
@@ -1172,21 +1179,21 @@
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 8.20536027681576,
+  "value": 8.5284229663304,
   "source": "PL!E23"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 9.33065002662555,
+  "value": 9.68650759313805,
   "source": "PL!F23"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 8.10631923202187,
+  "value": 8.44677612312452,
   "source": "PL!G23"
  },
  {
@@ -1207,21 +1214,21 @@
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 7.64669203922482,
+  "value": 7.98407955534436,
   "source": "PL!E34"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 6.86530757593229,
+  "value": 7.1914263994274,
   "source": "PL!F34"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 4.39280665252218,
+  "value": 4.68478503447826,
   "source": "PL!G34"
  },
  {
@@ -1235,21 +1242,21 @@
   "page": "Vertiv",
   "fig": "圖5",
   "label": "基準每股盈餘 2027 年增",
-  "value": 0.31069169925728546,
+  "value": 0.36229645166322055,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "基準每股盈餘 2028 年增",
-  "value": 0.13714080940349382,
+  "value": 0.13579118101666454,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Vertiv",
   "fig": "圖5",
   "label": "基準每股盈餘 2029 年增",
-  "value": -0.13121602365429863,
+  "value": -0.12798539185493008,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1257,672 +1264,672 @@
   "fig": "表5",
   "label": "營收 FY2023",
   "value": 6.8632,
-  "source": "PL!C146"
+  "source": "PL!C149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營收 FY2024",
   "value": 8.0118,
-  "source": "PL!D146"
+  "source": "PL!D149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營收 FY2025",
   "value": 10.2299,
-  "source": "PL!E146"
+  "source": "PL!E149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營收 FY2026",
   "value": 14.6496,
-  "source": "PL!F146"
+  "source": "PL!F149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 18.8065926169521,
-  "source": "PL!G146"
+  "value": 18.806592616952,
+  "source": "PL!G149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營收 FY2028",
   "value": 21.0429006856571,
-  "source": "PL!H146"
+  "source": "PL!H149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營收 FY2029",
   "value": 19.4464386654188,
-  "source": "PL!I146"
+  "source": "PL!I149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 18.6573409084947,
-  "source": "PL!J146"
+  "value": 20.492421927135,
+  "source": "PL!J149"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2023",
   "value": 4.4627,
-  "source": "PL!C148"
+  "source": "PL!C151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2024",
   "value": 5.0776,
-  "source": "PL!D148"
+  "source": "PL!D151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2025",
   "value": 6.5147,
-  "source": "PL!E148"
+  "source": "PL!E151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2026",
   "value": 9.072595,
-  "source": "PL!F148"
+  "source": "PL!F151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 11.6470482568532,
-  "source": "PL!G148"
+  "value": 11.5718218863854,
+  "source": "PL!G151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 13.0320087610712,
-  "source": "PL!H148"
+  "value": 12.9478371583286,
+  "source": "PL!H151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 12.0433091827548,
-  "source": "PL!I148"
+  "value": 11.9655234280932,
+  "source": "PL!I151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 11.5546156782236,
-  "source": "PL!J148"
+  "value": 12.6091239062473,
+  "source": "PL!J151"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2023",
   "value": 2.4005,
-  "source": "PL!C149"
+  "source": "PL!C152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2024",
   "value": 2.9342,
-  "source": "PL!D149"
+  "source": "PL!D152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2025",
   "value": 3.7152,
-  "source": "PL!E149"
+  "source": "PL!E152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2026",
   "value": 5.577005,
-  "source": "PL!F149"
+  "source": "PL!F152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 7.15954436009889,
-  "source": "PL!G149"
+  "value": 7.2347707305667,
+  "source": "PL!G152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 8.01089192458586,
-  "source": "PL!H149"
+  "value": 8.09506352732849,
+  "source": "PL!H152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 7.40312948266396,
-  "source": "PL!I149"
+  "value": 7.48091523732563,
+  "source": "PL!I152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 7.10272523027109,
-  "source": "PL!J149"
+  "value": 7.8832980208877,
+  "source": "PL!J152"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2023",
   "value": 0.349763958503322,
-  "source": "PL!C150"
+  "source": "PL!C153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2024",
   "value": 0.366234803664595,
-  "source": "PL!D150"
+  "source": "PL!D153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2025",
   "value": 0.363170705480992,
-  "source": "PL!E150"
+  "source": "PL!E153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2026",
   "value": 0.380693329510703,
-  "source": "PL!F150"
+  "source": "PL!F153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.380693329510703,
-  "source": "PL!G150"
+  "value": 0.384693329510703,
+  "source": "PL!G153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.380693329510703,
-  "source": "PL!H150"
+  "value": 0.384693329510703,
+  "source": "PL!H153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.380693329510703,
-  "source": "PL!I150"
+  "value": 0.384693329510703,
+  "source": "PL!I153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.380693329510703,
-  "source": "PL!J150"
+  "value": 0.384693329510703,
+  "source": "PL!J153"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2023",
   "value": 1.5283,
-  "source": "PL!C151"
+  "source": "PL!C154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2024",
   "value": 1.5668,
-  "source": "PL!D151"
+  "source": "PL!D154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2025",
   "value": 1.8855,
-  "source": "PL!E151"
+  "source": "PL!E154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2026",
   "value": 2.486976,
-  "source": "PL!F151"
+  "source": "PL!F154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 3.01625704882746,
-  "source": "PL!G151"
+  "value": 2.81502650782607,
+  "source": "PL!G154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 3.28525633459525,
-  "source": "PL!H151"
+  "value": 3.06009729725872,
+  "source": "PL!H154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 3.28525633459525,
-  "source": "PL!I151"
+  "value": 3.07717944087527,
+  "source": "PL!I154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 3.25071662593344,
-  "source": "PL!J151"
+  "value": 3.35870957513582,
+  "source": "PL!J154"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2023",
   "value": 0.8722,
-  "source": "PL!C152"
+  "source": "PL!C155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2024",
   "value": 1.3674,
-  "source": "PL!D152"
+  "source": "PL!D155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2025",
   "value": 1.8297,
-  "source": "PL!E152"
+  "source": "PL!E155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2026",
   "value": 3.090029,
-  "source": "PL!F152"
+  "source": "PL!F155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 4.14328731127143,
-  "source": "PL!G152"
+  "value": 4.41974422274063,
+  "source": "PL!G155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 4.72563558999061,
-  "source": "PL!H152"
+  "value": 5.03496623006977,
+  "source": "PL!H155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 4.11787314806871,
-  "source": "PL!I152"
+  "value": 4.40373579645036,
+  "source": "PL!I155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 3.85200860433766,
-  "source": "PL!J152"
+  "value": 4.52458844575188,
+  "source": "PL!J155"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2023",
   "value": 0.127083576174379,
-  "source": "PL!C153"
+  "source": "PL!C156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2024",
   "value": 0.170673256946005,
-  "source": "PL!D153"
+  "source": "PL!D156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2025",
   "value": 0.178858053353405,
-  "source": "PL!E153"
+  "source": "PL!E156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2026",
   "value": 0.210929240388816,
-  "source": "PL!F153"
+  "source": "PL!F156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.220310366458234,
-  "source": "PL!G153"
+  "value": 0.235010366458234,
+  "source": "PL!G156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.224571491382441,
-  "source": "PL!H153"
+  "value": 0.239271491382441,
+  "source": "PL!H156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.211754615789442,
-  "source": "PL!I153"
+  "value": 0.226454615789442,
+  "source": "PL!I156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.206460750394706,
-  "source": "PL!J153"
+  "value": 0.220793250394706,
+  "source": "PL!J156"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2023",
   "value": -0.3385,
-  "source": "PL!C154"
+  "source": "PL!C157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2024",
   "value": -0.602,
-  "source": "PL!D154"
+  "source": "PL!D157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2025",
   "value": -0.0878000000000001,
-  "source": "PL!E154"
+  "source": "PL!E157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2026",
   "value": -0.00369999999999999,
-  "source": "PL!F154"
+  "source": "PL!F157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2027",
   "value": 0.0,
-  "source": "PL!G154"
+  "source": "PL!G157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2028",
   "value": 0.0,
-  "source": "PL!H154"
+  "source": "PL!H157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2029",
   "value": 0.0,
-  "source": "PL!I154"
+  "source": "PL!I157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "業外 FY2030",
   "value": 0.0,
-  "source": "PL!J154"
+  "source": "PL!J157"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2023",
   "value": 0.5337,
-  "source": "PL!C155"
+  "source": "PL!C158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2024",
   "value": 0.7654,
-  "source": "PL!D155"
+  "source": "PL!D158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2025",
   "value": 1.7419,
-  "source": "PL!E155"
+  "source": "PL!E158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2026",
   "value": 3.086329,
-  "source": "PL!F155"
+  "source": "PL!F158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 4.14328731127143,
-  "source": "PL!G155"
+  "value": 4.41974422274063,
+  "source": "PL!G158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 4.72563558999061,
-  "source": "PL!H155"
+  "value": 5.03496623006977,
+  "source": "PL!H158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 4.11787314806871,
-  "source": "PL!I155"
+  "value": 4.40373579645036,
+  "source": "PL!I158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 3.85200860433766,
-  "source": "PL!J155"
+  "value": 4.52458844575188,
+  "source": "PL!J158"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2023",
   "value": 0.0735,
-  "source": "PL!C156"
+  "source": "PL!C159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2024",
   "value": 0.2696,
-  "source": "PL!D156"
+  "source": "PL!D159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2025",
   "value": 0.4091,
-  "source": "PL!E156"
+  "source": "PL!E159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2026",
   "value": 0.62801038,
-  "source": "PL!F156"
+  "source": "PL!F159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 0.911523208479715,
-  "source": "PL!G156"
+  "value": 1.06073861345775,
+  "source": "PL!G159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 1.03963982979793,
-  "source": "PL!H156"
+  "value": 1.20839189521674,
+  "source": "PL!H159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 0.905932092575115,
-  "source": "PL!I156"
+  "value": 1.05689659114809,
+  "source": "PL!I159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 0.847441892954285,
-  "source": "PL!J156"
+  "value": 1.08590122698045,
+  "source": "PL!J159"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2023",
   "value": 0.4602,
-  "source": "PL!C157"
+  "source": "PL!C160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2024",
   "value": 0.4958,
-  "source": "PL!D157"
+  "source": "PL!D160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2025",
   "value": 1.3328,
-  "source": "PL!E157"
+  "source": "PL!E160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2026",
   "value": 2.45831862,
-  "source": "PL!F157"
+  "source": "PL!F160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 3.23176410279172,
-  "source": "PL!G157"
+  "value": 3.35900560928288,
+  "source": "PL!G160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 3.68599576019268,
-  "source": "PL!H157"
+  "value": 3.82657433485302,
+  "source": "PL!H160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 3.21194105549359,
-  "source": "PL!I157"
+  "value": 3.34683920530227,
+  "source": "PL!I160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 3.00456671138337,
-  "source": "PL!J157"
+  "value": 3.43868721877143,
+  "source": "PL!J160"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2023",
   "value": 1.19153034751674,
-  "source": "PL!C159"
+  "source": "PL!C162"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2024",
   "value": 1.28345845198033,
-  "source": "PL!D159"
+  "source": "PL!D162"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2025",
   "value": 3.41131302789864,
-  "source": "PL!E159"
+  "source": "PL!E162"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2026",
   "value": 6.26032825374983,
-  "source": "PL!F159"
+  "source": "PL!F162"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2027",
-  "value": 8.20536027681576,
-  "source": "PL!G159"
+  "value": 8.5284229663304,
+  "source": "PL!G162"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2028",
-  "value": 9.33065002662555,
-  "source": "PL!H159"
+  "value": 9.68650759313805,
+  "source": "PL!H162"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2029",
-  "value": 8.10631923202187,
-  "source": "PL!I159"
+  "value": 8.44677612312452,
+  "source": "PL!I162"
  },
  {
   "page": "Vertiv",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2030",
-  "value": 7.5602656195217,
-  "source": "PL!J159"
+  "value": 8.6526249052385,
+  "source": "PL!J162"
  },
  {
   "page": "Vertiv",
@@ -1942,7 +1949,7 @@
   "page": "Vertiv",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 18.8065926169521,
+  "value": 18.806592616952,
   "source": "PL!E16"
  },
  {
@@ -1977,7 +1984,7 @@
   "page": "Vertiv",
   "fig": "圖6",
   "label": "資料中心設施產品營收（情境 B） FY2027",
-  "value": 14.4585913369521,
+  "value": 14.458591336952,
   "source": "PL!E18"
  },
  {
@@ -2082,7 +2089,7 @@
   "page": "Vertiv",
   "fig": "圖 8",
   "label": "資料中心設施產品營收（情境 A） FY2027",
-  "value": 14.4585913369521,
+  "value": 14.458591336952,
   "source": "PL!E7"
  },
  {
@@ -2117,7 +2124,7 @@
   "page": "Vertiv",
   "fig": "圖 8",
   "label": "資料中心設施產品營收（情境 B） FY2027",
-  "value": 14.4585913369521,
+  "value": 14.458591336952,
   "source": "PL!E18"
  },
  {
@@ -2152,7 +2159,7 @@
   "page": "Vertiv",
   "fig": "圖 8",
   "label": "資料中心設施產品營收（情境 C） FY2027",
-  "value": 14.4585913369521,
+  "value": 14.458591336952,
   "source": "PL!E29"
  },
  {
@@ -2187,21 +2194,21 @@
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2027",
-  "value": 0.385693329510703,
+  "value": 0.389693329510703,
   "source": "PL!E9"
  },
  {
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2028",
-  "value": 0.385693329510703,
+  "value": 0.389693329510703,
   "source": "PL!F9"
  },
  {
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2029",
-  "value": 0.385693329510703,
+  "value": 0.389693329510703,
   "source": "PL!G9"
  },
  {
@@ -2222,21 +2229,21 @@
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.380693329510703,
+  "value": 0.384693329510703,
   "source": "PL!E20"
  },
  {
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.380693329510703,
+  "value": 0.384693329510703,
   "source": "PL!F20"
  },
  {
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.380693329510703,
+  "value": 0.384693329510703,
   "source": "PL!G20"
  },
  {
@@ -2257,21 +2264,21 @@
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2027",
-  "value": 0.365693329510703,
+  "value": 0.369693329510703,
   "source": "PL!E31"
  },
  {
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2028",
-  "value": 0.365693329510703,
+  "value": 0.369693329510703,
   "source": "PL!F31"
  },
  {
   "page": "Vertiv",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2029",
-  "value": 0.365693329510703,
+  "value": 0.369693329510703,
   "source": "PL!G31"
  },
  {
@@ -2292,21 +2299,21 @@
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2027",
-  "value": 0.225310366458234,
+  "value": 0.240010366458234,
   "source": "PL!E10"
  },
  {
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2028",
-  "value": 0.232167360701655,
+  "value": 0.246867360701655,
   "source": "PL!F10"
  },
  {
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2029",
-  "value": 0.22467431832732,
+  "value": 0.23937431832732,
   "source": "PL!G10"
  },
  {
@@ -2327,21 +2334,21 @@
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2027",
-  "value": 0.220310366458234,
+  "value": 0.235010366458234,
   "source": "PL!E21"
  },
  {
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2028",
-  "value": 0.224571491382441,
+  "value": 0.239271491382441,
   "source": "PL!F21"
  },
  {
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2029",
-  "value": 0.211754615789442,
+  "value": 0.226454615789442,
   "source": "PL!G21"
  },
  {
@@ -2362,28 +2369,28 @@
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2027",
-  "value": 0.205310366458234,
+  "value": 0.220010366458234,
   "source": "PL!E32"
  },
  {
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2028",
-  "value": 0.195821702912596,
+  "value": 0.210521702912596,
   "source": "PL!F32"
  },
  {
   "page": "Vertiv",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2029",
-  "value": 0.155502374166387,
+  "value": 0.170202374166387,
   "source": "PL!G32"
  },
  {
   "page": "Vertiv",
   "fig": "圖8",
   "label": "情境 A 設定",
-  "value": "情境 A：樂觀（設施市場 2028 ×1.10、2029 ×1.15）",
+  "value": "情境 A：樂觀（設施市場 2028 ×1.10、2029 年起 ×1.15）",
   "source": "PL!A60"
  },
  {
@@ -2391,20 +2398,20 @@
   "fig": "圖8",
   "label": "情境 B 設定",
   "value": "情境 B：基準（Wattonomics 基準原值）",
-  "source": "PL!A88"
+  "source": "PL!A89"
  },
  {
   "page": "Vertiv",
   "fig": "圖8",
   "label": "情境 C 設定",
-  "value": "情境 C：保守（設施市場 2028 ×0.80、2029 ×0.65）",
-  "source": "PL!A116"
+  "value": "情境 C：保守（設施市場 2028 ×0.80、2029 年起 ×0.65）",
+  "source": "PL!A118"
  },
  {
   "page": "Vertiv",
   "fig": "圖8",
   "label": "情境 A 設定",
-  "value": "情境 A：樂觀（設施市場 2028 ×1.10、2029 ×1.15）",
+  "value": "情境 A：樂觀（設施市場 2028 ×1.10、2029 年起 ×1.15）",
   "source": "PL!A60"
  },
  {
@@ -2412,14 +2419,14 @@
   "fig": "圖8",
   "label": "情境 B 設定",
   "value": "情境 B：基準（Wattonomics 基準原值）",
-  "source": "PL!A88"
+  "source": "PL!A89"
  },
  {
   "page": "Vertiv",
   "fig": "圖8",
   "label": "情境 C 設定",
-  "value": "情境 C：保守（設施市場 2028 ×0.80、2029 ×0.65）",
-  "source": "PL!A116"
+  "value": "情境 C：保守（設施市場 2028 ×0.80、2029 年起 ×0.65）",
+  "source": "PL!A118"
  },
  {
   "page": "Vertiv",
@@ -2467,7 +2474,7 @@
   "page": "Vertiv",
   "fig": "表6",
   "label": "2027 年營收 模型基準 對 共識",
-  "value": 18.8065926169521,
+  "value": 18.806592616952,
   "source": "Recon!B8"
  },
  {
@@ -2481,29 +2488,50 @@
   "page": "Vertiv",
   "fig": "表6",
   "label": "2027 年營收 差距 共識",
-  "value": -0.0375336429400177,
+  "value": -0.0375336429400179,
   "source": "Recon!D8"
  },
  {
   "page": "Vertiv",
   "fig": "表6",
-  "label": "2027 年每股盈餘 模型基準 對 共識",
-  "value": 8.20536027681576,
+  "label": "2030 年營收 模型基準 對 公司 2030 年目標",
+  "value": 20.492421927135,
   "source": "Recon!B9"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "表6",
+  "label": "2030 年營收 對照值 公司 2030 年目標",
+  "value": 26.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "表6",
+  "label": "2030 年營收 差距 公司 2030 年目標",
+  "value": -0.211829925879424,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "表6",
+  "label": "2027 年每股盈餘 模型基準 對 共識",
+  "value": 8.5284229663304,
+  "source": "Recon!B11"
  },
  {
   "page": "Vertiv",
   "fig": "表6",
   "label": "2027 年每股盈餘 對照值 共識",
   "value": 9.874,
-  "source": "Recon!C9"
+  "source": "Recon!C11"
  },
  {
   "page": "Vertiv",
   "fig": "表6",
   "label": "2027 年每股盈餘 差距 共識",
-  "value": -0.168993287743998,
-  "source": "Recon!D9"
+  "value": -0.13627476541114,
+  "source": "Recon!D11"
  },
  {
   "page": "Vertiv",
@@ -2521,9 +2549,72 @@
  },
  {
   "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "採公司 2030 年目標的加權目標價",
+  "value": 143.848340111414,
+  "source": "Sens!C45"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "採公司 2030 年目標的上檔",
+  "value": -0.23063411594347694,
+  "source": "本頁計算：Sens!C45 ÷ In!E81 − 1"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2025",
+  "value": 10.2299,
+  "source": "PL!C16"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2026",
+  "value": 14.6496,
+  "source": "PL!D16"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2027",
+  "value": 18.806592616952,
+  "source": "PL!E16"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2028",
+  "value": 21.0429006856571,
+  "source": "PL!F16"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2029",
+  "value": 19.4464386654188,
+  "source": "PL!G16"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "不做歷史倍數調整的加權目標價",
+  "value": 127.3125661404394,
+  "source": "本頁計算：（現金流折現＋未調整同業比較）÷ 2"
+ },
+ {
+  "page": "Vertiv",
+  "fig": "重點觀察",
+  "label": "2030 年營收（基準）",
+  "value": 20.492421927135,
+  "source": "PL!H16"
+ },
+ {
+  "page": "Vertiv",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.6366973981669255,
+  "value": -0.6417254360652338,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

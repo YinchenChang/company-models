@@ -159,10 +159,10 @@ V2 = {'name': '台達電',
  'keys': {'rev': 'rev', 'ni': 'ni', 'sh': 'sh_', 'eps': 'eps'},
  'roe': ('=AVERAGE(0.1661,0.1547,0.2246)', 'stockanalysis 比率頁（Return on Equity）：FY2023 16.61%、FY2024 15.47%、FY2025 22.46%', '單一來源；近 12 月 29.97%（同站）'),
  'cons_tp': (2502.36, 'stockanalysis 個股與 forecast 頁（S&P Global）22 位分析師平均 2,502（中位數 2,500），頁面時間 2026-10-22', '第二來源：未找到'),
- 'cons_feps': ('=1560/30.51', 'stockanalysis 個股頁 2026-10-22：價格 1,560 ÷ Forward PE 30.51'),
- 'peers': [('Vertiv', 'VRT', '=166.24/(207.93/26.21)', '2026-11-20'), ('Eaton', 'ETN', '=311.33/(376.52/24.81)', '2026-11-20'), ('Schneider Electric', 'SU.PA', '=226.55/(241/19.46)', '2026-11-20'), ('光寶科（Lite-On）', '2301.TW', '=175.5/(255.5/19.7)', '2026-11-20')],
- 'peer_src': {'VRT': 'stockanalysis 統計頁 2026-10-27：價格 207.93 ÷ Forward PE 26.21', 'ETN': 'stockanalysis 統計頁 2026-10-27：價格 376.52 ÷ Forward PE 24.81',
-              'SU.PA': 'stockanalysis 統計頁 2026-10-27：價格 241.00 歐元 ÷ Forward PE 19.46', '2301.TW': 'stockanalysis 個股頁 2026-10-22：價格 255.5 ÷ Forward PE 19.70（光寶科模型 cons_feps 同一筆）'},
+ 'cons_feps': ('=60.46', 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 60.46 元'),
+ 'peers': [('Vertiv', 'VRT', '=166.24/9.874', '2026-11-20'), ('Eaton', 'ETN', '=311.33/16.44', '2026-11-20'), ('Schneider Electric', 'SU.PA', '=226.55/12.59', '2026-11-20'), ('光寶科（Lite-On）', '2301.TW', '=175.5/(255.5/19.7)', '2026-11-20')],
+ 'peer_src': {'VRT': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 9.874 美元', 'ETN': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 16.44 美元',
+              'SU.PA': 'Yahoo 2026-11-17（3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：未來 12 個月 EPS 12.59 歐元', '2301.TW': 'stockanalysis 個股頁 2026-10-22：價格 255.5 ÷ Forward PE 19.70（光寶科模型 cons_feps 同一筆；3Q26 財報前的共識，沒有取得更新值）'},
  'peer_note': 'AI 資料中心電源與電氣同業：Vertiv、Eaton、Schneider Electric、光寶科（券商常用比較組）。麥格米特（002851.SZ）為 A 股，依規則不列。非 A 股公司的同業名單不放中國 A 股（A 股有結構性溢價；Andy 2026-10-25 11:53）',
  'fwd_w': (0.16666666666666666, 0.8333333333333334),
  'fwd_note': '約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）',
@@ -1067,6 +1067,13 @@ if _CR:
     # v0.5.9（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；只改版本文字
     import px1120_post as PX20
     print(PX20.apply(wb, P56))
+    # v0.6.0（2026-12-25）：少數股權改 DCF 口徑、非液冷基礎設施成長改公式、同業 EPS 改未來 12 個月
+    import v060_post as P60
+    print(P60.apply(wb, P56, PB, FC))
+else:   # 兩讀數快照重建（COORD_RUN）：v0.6.0 的口徑改寫會影響目標價，也要套用
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import v060_post as P60
+    print(P60.apply(wb, None, PB, FC))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "delta")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("DELTA_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
