@@ -139,9 +139,19 @@ def upstream_versions():
     return dict(sil=SIL.VERSION, silf=SIL.FILE, nw=re.search(r"_(v[\d.]+)\.xlsx", nw)[1], nwf=nw)
 
 
+def _ntm(rows):
+    """同業法時點：目標時點＝股價日＋365 天，取其後 12 個月的 EPS；ntm_x＝目標時點距 2026 年底的年數（隨股價日自動推算）。"""
+    import datetime as dt
+    by = {r["name"]: r for r in rows}
+    d = dt.date.fromisoformat(by["px"]["date"])
+    by["ntm_x"]["value"] = repr((d + dt.timedelta(365) - dt.date(2026, 12, 31)).days / 365)
+    by["ntm_x"]["date"] = d.isoformat()
+    return rows
+
+
 def load_inputs(path=None):
     rows = list(csv.DictReader(open(path or os.path.join(HERE, "data", "inputs", "in.csv"), encoding="utf-8")))
-    return _weekly_px(_upstream(rows)) if path is None else rows
+    return _ntm(_weekly_px(_upstream(rows))) if path is None else rows
 
 
 def load_facts(path=None):
@@ -202,6 +212,9 @@ class Model:
             if s != "A":
                 for y in range(2027, 2033):   # CY2030 起沿 CY2029 的係數（不改延伸期年增）
                     c_[y] = c_[y] * I[f"wta_{min(y, 2029) % 100}"]; a_[y] = a_[y] * I[f"wta_{min(y, 2029) % 100}"]
+            if "asic_uc" in ex:   # 敏感度：ASIC 系統市場改用非 NVIDIA 平台自己的顆數係數（產業總電力不變，交換器市場不變）；樂觀不變、保守依同比例
+                for y in range(2028, 2033):
+                    a_[y] = a_[y] * (1.0 if s == "A" else ex["asic_uc"][min(y, 2029)] / I[f"ucoef_{min(y, 2029)}"])
             if s == "A" and ex.get("sw_disc_A"):   # 敏感度：樂觀情境只有 ASIC 市場不打折，交換器市場仍用基準
                 c_ = dict(cy)
             cyS[s], asmS[s] = c_, a_
@@ -306,7 +319,8 @@ class Model:
             d["ps_vd"] = (d["ev"] + d["nc_vd"]) / I["sh_v"]
             d["ps12"] = d["ps_vd"] * (1 + V["ke"]) ** I["t_tgt"]
             d["tvsh"] = d["pv_tv"] / d["ev"]
-            d["feps"] = R["eps_adj"][2028]
+            n_ = int(I["ntm_x"].v); fr_ = I["ntm_x"] - n_   # 目標時點起算未來 12 個月：兩個曆年依天數加權
+            d["feps"] = R["eps_adj"][2027 + n_] * (1 - fr_) + R["eps_adj"][2028 + n_] * fr_
             d["ebitda33"] = R["ebit"][2032] * (1 + V["g"]) + R["da"][2032] * (1 + V["g"])
         W = [I["tp_wA"], I["tp_wB"], I["tp_wC"]]
         V["dcf_tp"] = SUM(*[W[i] * D[s]["ps12"] for i, s in enumerate(SC)])

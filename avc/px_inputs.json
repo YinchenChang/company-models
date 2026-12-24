@@ -208,6 +208,13 @@
      "anchor_close": 900.0
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E147",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "3017.TW"
   }
  ]
 }
