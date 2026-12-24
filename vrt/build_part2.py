@@ -3,7 +3,7 @@ FY_X = list(range(2027, 2033))
 DCFW = wb.create_sheet("DCF")
 DCFW["A1"] = ("DCF — 標準版：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（期中慣例；FY2027 起整年）；"
               "終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py；規格 docs/plan/個股DCF標準規格.md v1.0")
-DCFW["A2"] = ("EBIT 取 PL 頁各情境「營業利益」（GAAP；FY2030–FY2032 為收斂法）；NOPAT＝EBIT ×（1 − tax_f）。Non-GAAP 橋接（原則 40）：公司調整後營業利益加回攤銷與併購項目，"
+DCFW["A2"] = ("EBIT 取 PL 頁各情境「營業利益」（GAAP；FY2030–FY2032 營收讀 Wattonomics、利益率收斂）；NOPAT＝EBIT ×（1 − tax_f）。Non-GAAP 橋接（原則 40）：公司調整後營業利益加回攤銷與併購項目，"
               "本模型 DCF 用 GAAP 營業利益，攤銷已在折舊攤銷（fc_da）加回，股權報酬視為費用、不加回。折舊攤銷、資本支出、營運資金比例見 In 頁；FY2029 起資本支出比例線性收斂到穩態。"
               "淨現金由資產負債表日 2026-09-30 滾到評價日（stub：4Q26 FCFF 用 Q 頁模型季度數，扣已宣告股利）。UtilityInnovation 收購（2026-10-26 交割，現金 14.5 億美元）基準視為價值中性。")
 STUB_Q4 = "(Q!$F$8*(1-tax_f)+Q!$F$4*(fc_da-fc_cx-fc_cx_d)-fc_wc*(Q!$G$4-Q!$B$4)*stub_frac)"
@@ -20,8 +20,8 @@ for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 V = wb.create_sheet("Val")
 T = {}
 V["A1"] = "Val — 估值（美元）：目標價＝DCF 與 Comparable（相對倍數調整後）加權；市場隱含倍數、反向檢驗見 RevDCF 頁"
-V["A2"] = ("Comparable 同業：Eaton、Schneider Electric、台達電（機房電力與電氣同業；Vertiv 自身列為本公司不入同業中位數）。前瞻 P/E＝2026-11-20 收盤 ÷ 資料商前瞻 EPS（同 delta 模型 Val 頁同業表，stockanalysis，2026-10）。"
-           "目標價看本模型 GAAP EPS，同業為資料商（混合口徑）前瞻 EPS，口徑差異見 Recon。")
+V["A2"] = ("Comparable 同業：Eaton、Schneider Electric、台達電（機房電力與電氣同業；Vertiv 自身列為本公司不入同業中位數）。前瞻 P/E＝2026-11-20 收盤 ÷ 未來 12 個月共識 EPS（調整後口徑，3Q26 財報後；Yahoo 2026-11-17）。"
+           "本公司的 EPS 先加回收購攤銷（稅後），換成與同業相同的調整後口徑再乘倍數。")
 V.cell(4, 1, "1. 現價與市場隱含倍數").font = BOLD
 hdr(V, 5, ["項目", "A", "B", "C", "說明"])
 V.cell(6, 1, "現價（2026-11-20 收盤）"); V["B6"] = "=px"; V["B6"].number_format = "#,##0.00"
@@ -47,16 +47,19 @@ def tset(r, key, label, fs, fmt, note=""):
 V.cell(r_, 1, "0.2 Comparable（機房電力與電氣同業前瞻 P/E）").font = BOLD; r_ += 1
 hdr(V, r_, ["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "日期", "來源", "標記"]); T["ph"] = r_; r_ += 1
 P1 = r_
-for nm, tk, pe, src in (("Eaton", "ETN", "=311.33/(376.52/24.81)", "stockanalysis 統計頁 2026-10-27：價格 376.52 ÷ Forward PE 24.81（同 delta 模型）；2026-11-20 收盤 311.33（v0.1.0 為 11-13 收盤 352.97）"),
-                        ("Schneider Electric", "SU.PA", "=226.55/(241/19.46)", "stockanalysis 統計頁 2026-10-27：價格 241.00 歐元 ÷ Forward PE 19.46（同 delta 模型）；2026-11-20 收盤 226.55 歐元（v0.1.0 為 11-13 收盤 243.45）"),
-                        ("台達電（Delta Electronics）", "2308.TW", "=900/(1560/30.51)", "stockanalysis 個股頁 2026-10-22：價格 1,560 ÷ Forward PE 30.51（同 delta 模型）；2026-11-20 收盤 900 新台幣（v0.1.0 為 11-13 收盤 1,240）")):
+NTM = "未來 12 個月共識 EPS {}（Yahoo 2026-11-17，3Q26 財報後；本年度與下年度共識依月份加權；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）"
+for nm, tk, pe, src in (("Eaton", "ETN", "=311.33/16.44", "2026-11-20 收盤 311.33；" + NTM.format("16.44 美元")),
+                        ("Schneider Electric", "SU.PA", "=226.55/12.59", "2026-11-20 收盤 226.55 歐元；" + NTM.format("12.59 歐元")),
+                        ("台達電（Delta Electronics）", "2308.TW", "=900/60.46", "2026-11-20 收盤 900 新台幣；" + NTM.format("60.46 新台幣"))):
     V.cell(r_, 1, nm); V.cell(r_, 2, tk); cc = V.cell(r_, 3, pe); cc.font = BLUE; cc.number_format = "0.0"
     V.cell(r_, 4, "2026-11-20"); V.cell(r_, 5, "P/E＝2026-11-20 收盤（價格檔）÷ 資料商前瞻 EPS；" + src); V.cell(r_, 6, "Interested-party（賣方共識）"); r_ += 1
 P2 = r_ - 1; T["p1"], T["p2"] = P1, P2
 tset(r_, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{P1}:C{P2})", None, None], "0.0", "Eaton、Schneider Electric、台達電；中國 A 股不列（結構性溢價，Andy 2026-10-25）；Vertiv 自身不入中位數"); r_ += 1
-tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*(0.16666666666666666*PL!{FC[2027]}{PB[s]['eps']}+0.8333333333333334*PL!{FC[2028]}{PB[s]['eps']})" for s in SC), None, None], "0.00",
-     "1/6 × FY2027 EPS＋5/6 × FY2028 EPS（與 delta 同權重；評價日 2026-12-31 後 12 個月）"); r_ += 1
-tset(r_, "comptp", "Comparable 目標價", [f"=B{T['pmed']}*B{T['feps']}", None, None], "#,##0.00", "同業中位數 × 上列 EPS"); r_ += 2
+tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權；GAAP，FY2028 全年）", ["=" + "+".join(f"tp_w{s}*PL!{FC[2028]}{PB[s]['eps']}" for s in SC), None, None], "0.00",
+     "目標時點 2027-12-31 起算的未來 12 個月＝FY2028 全年（與 ABB 模型一致；v0.1.5 以前為 1/6 FY2027＋5/6 FY2028）"); r_ += 1
+tset(r_, "feps_a", "調整後前瞻 EPS（上列＋每股收購攤銷，稅後）", [f"=B{T['feps']}+amort_yr*(1-tax_f)/(" + "+".join(f"tp_w{s}*PL!{FC[2028]}{PB[s]['sh_']}" for s in SC) + ")", None, None], "0.00",
+     "同業共識 EPS 排除收購攤銷，本公司也用同一口徑；amort_yr 見 In 頁 G 節"); r_ += 1
+tset(r_, "comptp", "Comparable 目標價", [f"=B{T['pmed']}*B{T['feps_a']}", None, None], "#,##0.00", "同業中位數 × 調整後前瞻 EPS"); r_ += 2
 V.cell(r_, 1, "0.3 結論").font = BOLD; r_ += 1
 hdr(V, r_, ["項目", "數值", "上檔空間", "", "說明"]); T["h3"] = r_; r_ += 1
 T["c0"] = r_
@@ -72,7 +75,7 @@ tset(r_, "upw", "上檔空間：加權目標價", [f"=B{T['tpw']}/px-1", None, N
 tset(r_, "upc", "上檔空間：Comparable 目標價（未調整）", [f"=B{T['comp2']}/px-1", None, None], "0.0%"); r_ += 1
 tset(r_, "geps", "與市場共識的差距：EPS 因素（本模型 FY2027 GAAP EPS ÷ 共識調整後 EPS − 1）", [f"=PL!{FC[2027]}{PB['B']['eps']}/cons_eps27-1", None, None], "0.0%", "口徑不同（共識為 Non-GAAP，約加回攤銷與調整項目），差距含口徑差"); r_ += 1
 tset(r_, "band", "價格帶（DCF 保守～樂觀；推到 12 個月後）", [f'=TEXT(D{SDCF["v12"]},"#,##0")&"～"&TEXT(B{SDCF["v12"]},"#,##0")', None, None], "@", "C 情境價值～A 情境價值"); r_ += 1
-V.cell(r_, 1, "目標價方法"); V[f"B{r_}"] = "加權目標價＝DCF（標準版 FCFF＋WACC，三情境加權）與 Comparable（機房電力同業前瞻 P/E 中位數 × 本公司 FY2027–FY2028 EPS × 10 年相對倍數調整係數）各半；投資建議依上檔空間固定規則。"; T["m"] = r_; r_ += 1
+V.cell(r_, 1, "目標價方法"); V[f"B{r_}"] = "加權目標價＝DCF（標準版 FCFF＋WACC，三情境加權）與 Comparable（機房電力同業前瞻 P/E 中位數 × 本公司 FY2028 調整後 EPS × 10 年相對倍數調整係數）各半；投資建議依上檔空間固定規則。"; T["m"] = r_; r_ += 1
 for k_ in ("dcftp", "compadj", "tpw"): V[f"B{T[k_]}"].fill = KEY
 V.cell(T["tpw"], 1).font = BOLD
 defname("tp_final", f"Val!$B${T['tpw']}"); defname("tp_dcf", f"Val!$B${T['dcftp']}"); defname("tp_comp", f"Val!$B${T['comptp']}")
@@ -113,10 +116,10 @@ SE.cell(r_ + 1, 7, f"=Val!$B${T['tpw']}").number_format = "#,##0.00"
 SE_FD_LAST = r_ + 1
 # 業務主因表
 BIZ = [("dcp_26", "資料中心設施產品占 FY2026 營收（份額基準）", "%"), ("rel_27", "Vertiv 份額 FY2027 相對值", "x"), ("rel_28", "Vertiv 份額 FY2028 相對值", "x"), ("rel_29", "Vertiv 份額 FY2029 相對值", "x"),
-       ("mk_adj", "設施市場 2028–2029 倍數（Wattonomics 風險）", "x"), ("g_oth", "其餘營收年增（服務、備品）", "%"), ("gm_x", "毛利率相對 FY2026 變動", "pt"), ("phi", "營業費用彈性", "x"),
-       ("opx_adj", "營業費用額外占營收比", "pt"), ("nop_f", "業外淨額", "US$B"), ("tax_f", "有效稅率", "%"), ("sh_g", "稀釋股數年變動", "%"), ("q4_rev", "4Q26 營收（指引區間）", "US$B"),
+       ("mk_adj", "設施市場 2028–2032 倍數（Wattonomics 風險）", "x"), ("g_oth", "其餘營收年增（服務、備品）", "%"), ("gm_x", "毛利率相對 FY2026 變動", "pt"), ("phi", "營業費用彈性", "x"),
+       ("opx_adj", "營業費用占營收比的調整", "pt"), ("nop_f", "業外淨額", "US$B"), ("tax_f", "有效稅率", "%"), ("sh_g", "稀釋股數年變動", "%"), ("q4_rev", "4Q26 營收（指引區間）", "US$B"),
        ("q_gm", "4Q26 毛利率", "%"), ("q_opx", "4Q26 營業費用率", "%"), ("q_nop", "4Q26 業外淨額", "US$B"), ("q_tax", "4Q26 稅率", "%"), ("q_adj", "4Q26 調整項目（Non-GAAP 橋接，不影響 EPS 與 DCF）", "US$B"),
-       ("opm_f", "營業利益率收斂係數", "x"), ("tp_g", "收斂基準成長率", "%")]
+       ("opm_f", "營業利益率收斂係數", "x"), ("amort_yr", "同業法 EPS 加回的收購攤銷", "US$B")]
 BR0 = r_ + 4
 SE.cell(BR0, 1, "業務主因（整本重建；一次動一個輸入至 In 頁低／高值；快照 vrt/sens.json）").font = BOLD
 for j, h in enumerate(["參數", "設定（低／高）", "低：加權目標價", "低：相對基準", "高：加權目標價", "高：相對基準", "基準加權目標價", "鍵", "低：DCF 目標價", "高：DCF 目標價"], 1):
@@ -139,7 +142,8 @@ for key, lab, unit in BIZ:
     BIZR[key] = rr; rr += 1
 BIZ_LAST = rr - 1
 # 情境案例（多個輸入同時改；整本重建快照）：份額路徑「隨認列落後回升到 FY2025 水準」
-CASES = [("share_back", "份額隨認列落後回升到 FY2025 水準（FY2028–29 約 15%；基準不改）", "rel_27=1.20;rel_28=1.45;rel_29=1.45", "rel_27 1.20／rel_28 1.45／rel_29 1.45（份額約 12.6%／15.2%／15.2%；基準 1.03／1.02／1.00）")]
+CASES = [("share_back", "份額隨認列落後回升到 FY2025 水準（FY2028–29 約 15%；基準不改）", "rel_27=1.20;rel_28=1.45;rel_29=1.45", "rel_27 1.20／rel_28 1.45／rel_29 1.45（份額約 12.6%／15.2%／15.2%；基準 1.03／1.02／1.00）"),
+         ("co_target", "長期路徑改採公司 2030 年目標（營收約 260 億美元、利益率不收斂）", "lt_sw=1", "lt_sw＝1：FY2030 營收＝公司目標 × 情境倍數，FY2029 內插，FY2031–32 收斂到 3%；基準＝讀 Wattonomics")]
 rr += 1
 SE.cell(rr, 1, "組合案例（整本重建；多個輸入同時改；快照 vrt/sens.json「cases」）").font = BOLD; rr += 1
 for j, h in enumerate(["案例", "設定", "案例：加權目標價", "案例：相對基準", "", "", "基準加權目標價", "鍵", "案例：DCF 目標價"], 1):
@@ -148,7 +152,7 @@ for j, h in enumerate(["案例", "設定", "案例：加權目標價", "案例�
 rr += 1
 CASE_ROWS = {}
 for ck, clab, cov, cset in CASES:
-    SE.cell(rr, 1, clab); SE.cell(rr, 2, cset); SE.cell(rr, 8, "rel_27、rel_28、rel_29（組合）")
+    SE.cell(rr, 1, clab); SE.cell(rr, 2, cset); SE.cell(rr, 8, "rel_27、rel_28、rel_29（組合）" if ck == "share_back" else "lt_sw")
     v = SNAP["cases"].get(ck) if SNAP and "cases" in SNAP else None
     if v:
         SE.cell(rr, 3, v["tp"]).number_format = "#,##0.00"; SE.cell(rr, 4, f"=C{rr}/G{rr}-1").number_format = "+0.0%;-0.0%;0.0%"
@@ -161,6 +165,7 @@ SE.cell(rr, 1, "註：業務主因與組合案例為快照值（整本重算）�
 rr += 2
 SE.cell(rr, 1, "豁免（不列案例的鍵）").font = BOLD; rr += 1
 EXEMPT = ["dcp_25：不列：只影響 FY2025 歷史份額的顯示（Units 頁），不進任何預測與目標價",
+          "tp_g：不列：只用於並列讀法 lt_sw＝1（公司 2030 年目標路徑），基準不使用",
           "mk_dist_26：不列：Wattonomics 市場輸入為單點 Derived 值（無低／高區間），市場風險由 mk_adj 與三情境倍數涵蓋"]
 EXEMPT_ROWS = []
 for t in EXEMPT:
@@ -183,7 +188,7 @@ CO["A1"] = "Coord — 三層協調：Vertiv 的機房設施市場讀 Wattonomics
 CO["A2"] = ("對帳狀態：本模型讀 Wattonomics 層，未發現 Wattonomics 快照有「對帳中」旗標（names 內只有 NV 對帳項 WIF_Recon_NV_*，不含設施層），故不建 co_flag；"
             "另一側讀數：不適用（電力與機房範圍定案 2026-11-17）：機房設施供應商只讀 Wattonomics 廠房拆分，該數字只有 Wattonomics 一個權威層、沒有 Siliconomics 側的另一讀數，三層協調 C4 兩讀數不適用；與 Wattonomics 的差異走對帳單。")
 hdr(CO, 4, ["讀取的層級與用途", "層級", "版本", "用在哪裡"])
-CO["A5"] = "機房設施支出（配電、UPS、冷卻）"; CO["B5"] = "Wattonomics"; CO["C5"] = "v0.4.1"; CO["D5"] = "Units 頁可及市場 → PL 頁資料中心設施產品營收（FY2027–FY2029）"
+CO["A5"] = "機房設施支出（配電、UPS、冷卻）"; CO["B5"] = "Wattonomics"; CO["C5"] = "v0.4.1"; CO["D5"] = "Units 頁可及市場 → PL 頁資料中心設施產品營收（FY2027–FY2032）"
 CO["A6"] = "快照檔"; CO["B6"] = "wattonomics/data/wattonomics_snapshot_v0.4.1.json"; CO["C6"] = WSHA; CO["D6"] = "names.WIF_Spend_fac_<dist|ups|cool|gen|sum>_<年>"
 CO["A7"] = "Siliconomics"; CO["B7"] = "不讀"; CO["C7"] = "v0.20（RECO_FLAG 0/1/1/1，2026–2029）"; CO["D7"] = "Siliconomics 的電源與散熱變數為機櫃內（台達電）口徑，不含 Vertiv 的機櫃外設施內容"
 hdr(CO, 10, ["公司實績對層級隱含值", "FY2025", "FY2026", "說明", "", "單位／口徑", "來源與等級"])
@@ -197,7 +202,8 @@ for c in ("B11", "C11", "B12", "C12"): CO[c].number_format = "#,##0.00"
 for c in ("B13", "C13", "C14", "C15", "C16"): CO[c].number_format = "0.0%"
 CO["A18"] = ('="解讀：Wattonomics 可及市場 FY2026 成長 "&TEXT(C16,"0%")&"，Vertiv 營收成長 "&TEXT(C15,"0%")&"，Vertiv 份額由 "&TEXT(B13,"0.0%")&" 降到 "&TEXT(C13,"0.0%")&"；'
              '市場以裝機年度計支出，Vertiv 於出貨認列，backlog 使營收落後市場，差距不判定為層級錯誤，列入待判斷。"')
-CO["A19"] = "Wattonomics 2030–2032 的新增容量下降（可及市場轉降），本模型 FY2030 起不讀市場，改用收斂法；建議 Wattonomics 補充設施端的更換與服務需求，避免市場層在 2030 年後系統性偏低。"
+CO["A19"] = ('="Wattonomics 可及市場年增：FY2029 "&TEXT(Units!G10,"+0.0%;-0.0%")&"、FY2030 "&TEXT(Units!H10,"+0.0%;-0.0%")&"、FY2031 "&TEXT(Units!I10,"+0.0%;-0.0%")&"、FY2032 "&TEXT(Units!J10,"+0.0%;-0.0%")&"；本模型 v0.2.0 起四年都直接讀（舊版 2030 年起改用收斂法，2030 年變成下降，與上游回升相反）。'
+             '終值年落在下降段，對長期價值偏保守；建議 Wattonomics 補充設施端的更換與服務需求。"')
 CO.column_dimensions["A"].width = 52; CO.column_dimensions["B"].width = 30; CO.column_dimensions["C"].width = 26; CO.column_dimensions["D"].width = 60
 CO.column_dimensions["F"].width = 40; CO.column_dimensions["G"].width = 50
 
@@ -233,7 +239,9 @@ RECS = [("FY2026 營收 vs 公司指引中位", "=a26_rev", 14.65, "US$B", "GAAP
         ("FY2026 GAAP EPS vs 公司 GAAP 指引中位", "=a26_eps", 6.29, "US$", "GAAP 稀釋 EPS", "Vertiv 3Q26 新聞稿：調整後 EPS 7.10–7.20、GAAP 中位 6.29", "Interested-party", "管理層指引；錨點未用 EPS 指引校準"),
         ("FY2026 調整後營業利益 vs 公司指引中位", "=a26_adj", 3.515, "US$B", "Non-GAAP", "Vertiv 3Q26 新聞稿：3,475–3,555", "Interested-party", "管理層指引"),
         ("FY2027 營收 vs 共識", f"=PL!{FC[2027]}{PB['B']['rev']}", "=cons_rev27", "US$B", "GAAP 營收（情境 B）", "Yahoo 2026-11-17：2027-12 營收 19.54B", "Interested-party", "賣方共識；差距主因＝Wattonomics 基準下設施市場成長低於賣方預期"),
-        ("FY2027 EPS vs 共識", f"=PL!{FC[2027]}{PB['B']['eps']}", "=cons_eps27", "US$", "本模型 GAAP；共識 Non-GAAP", "Yahoo 2026-11-17：2027-12 EPS 9.874", "Interested-party", "共識加回攤銷與調整項目，約高於 GAAP 0.7–0.9 美元；口徑差未剔除"),
+        ("FY2030 營收 vs 公司 2030 年目標", f"=PL!{FC[2030]}{PB['B']['rev']}", "=co_rev30", "US$B", "GAAP 營收（情境 B）", "Vertiv 2026-05-19 投資人大會：每年有機成長 20–22%，約 260 億美元", "Interested-party", "本模型與公司最大的分歧；採公司目標的結果見 Sens 組合案例 co_target"),
+        ("FY2030 營業利益率 vs 公司 2030 年目標（調整後，%）", f"=PL!{FC[2030]}{PB['B']['opm']}*100", "=co_opm30*100", "%", "本模型 GAAP；公司為調整後", "同上：約 27% 以上", "Interested-party", "口徑差約 1–2 個百分點"),
+        ("FY2027 EPS vs 共識", f"=PL!{FC[2027]}{PB['B']['eps']}", "=cons_eps27", "US$", "本模型 GAAP；共識 Non-GAAP", "Yahoo 2026-11-17：2027-12 EPS 9.874", "Interested-party", "共識加回攤銷與調整項目，約高於 GAAP 0.5–0.9 美元；本列未剔除，同業法已加回攤銷"),
         ("加權目標價 vs 市場共識目標價", f"=Val!B{T['tpw']}", "=cons_tp", "US$", "目標價", "Yahoo 2026-11-17：均值 334.29（30 位）", "Interested-party", "賣方共識；只作對帳"),
         ("Comparable 目標價（未調整）vs 市場共識目標價", f"=Val!B{T['comptp']}", "=cons_tp", "US$", "目標價", "同上", "Interested-party", "—")]
 for i, (lab, mdl, ref, unit, kou, src, tag, note) in enumerate(RECS, 4):

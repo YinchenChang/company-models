@@ -16,9 +16,9 @@ VB = lambda r, f="": c("Val", f"B{r}", f)
 
 # ── 命題與觀察 ──
 sec_thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
-    {"type": "theme", "title": "資料中心設施產品營收與其餘營收（情境 B，十億美元）與可及市場（右軸，十億美元）", "x": c("PL", f"C{PB['B']['mkt'] - 1}:G{PB['B']['mkt'] - 1}"), "fmt": "n1", "fmt_r": "n0", "stack": True, "pad": 1.25,
-     "bars": [{"name": ["資料中心設施產品營收"], "y": c("PL", f"C{PB['B']['dcp']}:G{PB['B']['dcp']}"), "color": "#0b7a80"}, {"name": ["其餘營收（服務、備品、非資料中心）"], "y": c("PL", f"C{PB['B']['oth']}:G{PB['B']['oth']}"), "color": "#c29a2b"}],
-     "lines": [{"name": ["可及市場（機櫃外配電、UPS、冷卻）"], "y": c("PL", f"C{PB['B']['mkt']}:G{PB['B']['mkt']}"), "axis": "r", "color": "#6fc7cb", "labels": True}],
+    {"type": "theme", "title": "資料中心設施產品營收與其餘營收（情境 B，十億美元）與可及市場（右軸，十億美元）", "x": c("PL", f"C{PB['B']['mkt'] - 1}:J{PB['B']['mkt'] - 1}"), "fmt": "n1", "fmt_r": "n0", "stack": True, "pad": 1.25,
+     "bars": [{"name": ["資料中心設施產品營收"], "y": c("PL", f"C{PB['B']['dcp']}:J{PB['B']['dcp']}"), "color": "#0b7a80"}, {"name": ["其餘營收（服務、備品、非資料中心）"], "y": c("PL", f"C{PB['B']['oth']}:J{PB['B']['oth']}"), "color": "#c29a2b"}],
+     "lines": [{"name": ["可及市場（機櫃外配電、UPS、冷卻）"], "y": c("PL", f"C{PB['B']['mkt']}:J{PB['B']['mkt']}"), "axis": "r", "color": "#6fc7cb", "labels": True}],
      "caption": "兩個驅動：可及市場（Wattonomics 基準）與 Vertiv 份額；乘積得資料中心設施產品營收，加其餘營收得合併營收。"},
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [R_("p1"), R_("p2"), R_("p3")]},
@@ -38,7 +38,7 @@ val_blocks = [
         {"label": "DCF 目標價", "value": VB(T["dcftp"]), "series": 1}, {"label": "Comparable（調整後，進加權）", "value": VB(T["compadj"]), "series": 2},
         {"label": "Comparable（未調整，不進加權）", "value": VB(T["comp2"]), "series": 2}, {"label": "加權目標價（橫幅主值）", "value": VB(T["tpw"]), "series": 0},
         {"label": "市場共識目標價", "value": VB(T["cons"]), "series": 1}], "ref": {"label": VA(pxr), "value": VB(pxr)}},
-    {"type": "note", "parts": [R_("valn")]},
+    {"type": "note", "parts": [R_("valn")]}, {"type": "note", "parts": [R_("co2")]},
     {"type": "table", "caption": c("Val", f"A{T['h3'] - 1}"), "head": [VA(T["h3"]), c("Val", f"B{T['h3']}"), c("Val", f"C{T['h3']}"), c("Val", f"E{T['h3']}")],
      "rows": [[VA(r), VB(r, "n2"), c("Val", f"C{r}", "sp1") if r != pxr else "", c("Val", f"E{r}")] for r in range(T["c0"], T["c1"] + 1)]},
     {"type": "note", "parts": ["投資建議依加權目標價判定：", c("Val", f"E{T['rec']}"), "；進加權的 Comparable 為相對倍數調整後 ", VB(T["compadj"], "n2"), "（上檔空間 ", c("Val", f"C{T['compadj']}", "sp1"), "）"]},
@@ -62,7 +62,7 @@ for s in "ABC":
 val_blocks += [
     {"type": "note", "parts": [c("DCF", "A2")], "collapse": True, "summary": "展開：DCF 的營業利益與自由現金流口徑（含 Non-GAAP 橋接）"},
     {"type": "table", "caption": c("Val", f"A{T['t0'] + 23}"), "head": [VA(T["ph"]), c("Val", f"B{T['ph']}"), c("Val", f"C{T['ph']}"), c("Val", f"D{T['ph']}")],
-     "rows": [[VA(r), c("Val", f"B{r}"), c("Val", f"C{r}", "x1"), c("Val", f"D{r}")] for r in range(T["p1"], T["p2"] + 1)] + [[VA(T["pmed"]), "", c("Val", f"B{T['pmed']}", "x1"), ""], [VA(T["feps"]), "", c("Val", f"B{T['feps']}", "n2"), ""], [VA(T["comptp"]), "", c("Val", f"B{T['comptp']}", "n2"), ""]]},
+     "rows": [[VA(r), c("Val", f"B{r}"), c("Val", f"C{r}", "x1"), c("Val", f"D{r}")] for r in range(T["p1"], T["p2"] + 1)] + [[VA(T["pmed"]), "", c("Val", f"B{T['pmed']}", "x1"), ""], [VA(T["feps"]), "", c("Val", f"B{T['feps']}", "n2"), ""], [VA(T["feps_a"]), "", c("Val", f"B{T['feps_a']}", "n2"), ""], [VA(T["comptp"]), "", c("Val", f"B{T['comptp']}", "n2"), ""]]},
     {"type": "table", "caption": "相對倍數調整（Comparable 目標倍數＝同業中位數 × 本公司相對同業的長期倍數比）", "head": ["項目", "數值"],
      "rows": [[VA(rm["own"]), VB(rm["own"], "n2")], [VA(rm["pmed"]), VB(rm["pmed"], "n2")], [VA(rm["fac"]), VB(rm["fac"], "n2")], [VA(rm["adj"]), VB(rm["adj"], "n2")]]},
     {"type": "table", "collapse": True, "summary": "展開：相對倍數調整的其他項目", "head": ["項目", "數值"], "rows": [[VA(rm["npeer"]), VB(rm["npeer"], "n0")], [VA(rm["raw"]), VB(rm["raw"], "n2")]]},
@@ -126,7 +126,7 @@ pl_blocks = [
               [c("PL", f"A{M['SEGR'] + 3}"), ""] + ["", ""] + [c("PL", f"E{M['SEGR'] + 3}", "n3")] + [""] * 6]},
     {"type": "pl", "years": c("PL", "C3:J3"), "metrics": [
         {"name": ["營收（", c("PL", f"B{sumA('rev')}"), "）"], "fmt": "n1", "chart": True, "rows": trip("rev")},
-        {"name": ["資料中心設施產品營收（", c("PL", f"B{sumA('dcp')}"), "）"], "fmt": "n1", "rows": {s: c("PL", f"C{SUMR[f'{s}|dcp']}:G{SUMR[f'{s}|dcp']}") for s in "ABC"}},
+        {"name": ["資料中心設施產品營收（", c("PL", f"B{sumA('dcp')}"), "）"], "fmt": "n1", "rows": {s: c("PL", f"C{SUMR[f'{s}|dcp']}:J{SUMR[f'{s}|dcp']}") for s in "ABC"}},
         {"name": "毛利率", "fmt": "p1", "rows": trip("gm")}, {"name": "營業利益率", "fmt": "p1", "chart": True, "ymin": "auto", "rows": trip("opm")},
         {"name": ["EPS（", c("PL", f"B{sumA('eps')}"), "）"], "fmt": "n2", "chart": True, "rows": trip("eps")}]}]
 sec_pl = {"id": "pl", "title": "損益（標準損益表）", "blocks": pl_blocks}
@@ -139,7 +139,7 @@ for r in range(4, IW.max_row + 1):
     if a and not b: cur = {"title": str(a), "rows": []}; secs.append(cur)
     elif a and cur is not None: cur["rows"].append(r)
 fm = lambda u: {"%": "p1", "pt": "p1", "x": "n2", "US$B": "n3", "US$": "n2", "十億股": "n3", "年": "n3", "日期": ""}.get(u, "n2")
-SEC_NAMES = ["一、機房設施市場（Wattonomics 讀取）", "二、情境（個股自訂）", "三、營收結構：份額與其餘營收", "四、損益", "五、FY2026 錨點（實績與第四季假設）", "六、長期收斂與目標價規則", "七、折現率與自由現金流"]
+SEC_NAMES = ["一、機房設施市場（Wattonomics 讀取）", "二、情境（個股自訂）", "三、營收結構：份額與其餘營收", "四、損益", "五、FY2026 錨點（實績與第四季假設）", "六、長期收斂與目標價規則", "七、折現率與自由現金流", "八、公司訂單、預收款與長期目標（對照）"]
 def in_tbl(rows, collapse, title, summary=None):
     b = {"type": "table", "caption": title, "head": [c("In", "B3"), c("In", "D3"), c("In", "E3"), c("In", "F3"), c("In", "C3"), c("In", "G3")],
          "rows": [[c("In", f"B{r}"), c("In", f"D{r}", fm(IW.cell(r, 3).value)), c("In", f"E{r}", fm(IW.cell(r, 3).value)), c("In", f"F{r}", fm(IW.cell(r, 3).value)), c("In", f"C{r}"), c("In", f"G{r}", "tag")] for r in rows]}
@@ -147,12 +147,12 @@ def in_tbl(rows, collapse, title, summary=None):
     return b
 drv = [
     {"type": "note", "parts": [R_("mkt")]},
-    {"type": "theme", "title": "可及市場（長條，十億美元）與 Vertiv 資料中心設施產品營收（折線，十億美元，右軸）：情境 B", "x": c("PL", f"C{hdrB}:G{hdrB}"), "fmt": "n0", "fmt_r": "n1", "stack": False, "pad": 1.3,
-     "bars": [{"name": ["可及市場（Wattonomics 配電、UPS、冷卻）"], "y": c("PL", f"C{PB['B']['mkt']}:G{PB['B']['mkt']}"), "color": "#6fc7cb"}],
-     "lines": [{"name": ["Vertiv 資料中心設施產品營收"], "y": c("PL", f"C{PB['B']['dcp']}:G{PB['B']['dcp']}"), "axis": "r", "color": "#0b7a80", "labels": True}],
-     "caption": "營收＝市場 × 份額：份額 FY2026 由實績校準，FY2027 起乘以份額相對值；市場讀 Wattonomics，情境以 FY2028–FY2029 倍數表達。"},
-    {"type": "table", "caption": "機房設施市場與 Vertiv 份額（Wattonomics 讀取；本專案推導份額）", "head": [c("Units", f"{x}3") for x in "ABCDEFG"],
-     "rowgen": {"sheet": "Units", "rows": "4-13", "cols": list("ABCDEFG"), "fmts": ["", "", "n2", "n2", "n2", "n2", "n2"], "row_fmt": {"10": {x: "p1" for x in "CDEFG"}, "12": {x: "p1" for x in "CDEFG"}, "13": {x: "p1" for x in "CDEFG"}}}},
+    {"type": "theme", "title": "可及市場（長條，十億美元）與 Vertiv 資料中心設施產品營收（折線，十億美元，右軸）：情境 B", "x": c("PL", f"C{hdrB}:J{hdrB}"), "fmt": "n0", "fmt_r": "n1", "stack": False, "pad": 1.3,
+     "bars": [{"name": ["可及市場（Wattonomics 配電、UPS、冷卻）"], "y": c("PL", f"C{PB['B']['mkt']}:J{PB['B']['mkt']}"), "color": "#6fc7cb"}],
+     "lines": [{"name": ["Vertiv 資料中心設施產品營收"], "y": c("PL", f"C{PB['B']['dcp']}:J{PB['B']['dcp']}"), "axis": "r", "color": "#0b7a80", "labels": True}],
+     "caption": "營收＝市場 × 份額：份額 FY2026 由實績校準，FY2027 起乘以份額相對值；市場讀 Wattonomics，情境以 FY2028 起的倍數表達。"},
+    {"type": "table", "caption": "機房設施市場與 Vertiv 份額（Wattonomics 讀取；本專案推導份額）", "head": [c("Units", f"{x}3") for x in "ABCDEFGHIJ"],
+     "rowgen": {"sheet": "Units", "rows": "4-13", "cols": list("ABCDEFGHIJ"), "fmts": ["", ""] + ["n2"] * 8, "row_fmt": {str(k): {x: "p1" for x in "CDEFGHIJ"} for k in (10, 12, 13)}}},
     {"type": "note", "parts": [c("Units", "A2")], "collapse": True, "summary": "展開：機房設施邊界與 Wattonomics 後期下降的處理"}]
 for s_ in secs:
     rngs = [r for r in s_["rows"] if isinstance(IW.cell(r, 4).value, (int, float)) and isinstance(IW.cell(r, 6).value, (int, float)) and IW.cell(r, 4).value != IW.cell(r, 6).value]
@@ -172,7 +172,7 @@ rec_blocks = [
      "rows": [[c("Coord", f"A{r}"), c("Coord", f"B{r}", f), c("Coord", f"C{r}", f)] for r, f in ((11, "n2"), (12, "n2"), (13, "p1"), (14, "sp1"), (15, "p1"), (16, "p1")) if r != 11 or True]},
     {"type": "table", "caption": "展開：讀取的層級、版本與用途", "collapse": True, "summary": "展開：本模型讀哪一層、哪一版、用在哪裡", "head": [c("Coord", f"{x}4") for x in "ABCD"],
      "rows": [[c("Coord", f"{x}{r}") for x in "ABCD"] for r in (5, 6, 7)]},
-    {"type": "h3", "text": "公司指引、市場共識與 Yahoo 差異"},
+    {"type": "h3", "text": "公司指引、市場共識與 Yahoo 差異"}, {"type": "note", "parts": [R_("co")]},
     {"type": "table", "caption": "本模型與公司指引、共識的對照（共識為調整後口徑，本模型為 GAAP）", "head": [c("Recon", f"{x}3") for x in "ABCD"] + [c("Recon", "F3")],
      "rows": [[c("Recon", f"A{r}"), c("Recon", f"B{r}", "n2"), c("Recon", f"C{r}", "n2"), c("Recon", f"D{r}", "sp1"), c("Recon", f"F{r}")] for r in range(4, ry - 2)]},
     {"type": "table", "caption": "展開：Yahoo 與公司原文的差異（公司原文優先）", "collapse": True, "summary": "展開：Yahoo 與公司原文的差異", "head": [c("Recon", f"{x}{ry + 1}") for x in "ABCD"] + [c("Recon", f"J{ry + 1}")],
