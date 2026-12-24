@@ -108,7 +108,7 @@ SPEC = {
     ["FY2027 第一季實績與第二季指引", ["q1_rev", "q1_eps", "q1_gm", "q1_opx", "q_dcig", "q_hpg", "q_cig", "q_aig", "q1_dc", "q1_ci", "q1_aio"]],
     ["FY2025、FY2026 全年實績", ["a25_rev_in", "a26_rev_in", "a25_dcp_in", "a26_dcp_in", "a25_cip_in", "a26_cip_in", "a25_aiop_in", "a26_aiop_in", "a25_gp_in", "a26_gp_in",
                                "a25_op_in", "a26_op_in", "a25_tax_in", "a26_tax_in", "a25_ni_in", "a26_ni_in", "a25_eps_in", "a26_eps_in", "a25_sh_in", "a26_sh_in"]],
-    ["毛利率、費用、稅率與股數", ["gm_27", "gm_28", "gm_29", "phi", "opx_adj", "int_f", "tx", "p2", "sh_q1", "sh_g"]]]],
+    ["毛利率、費用、稅率與股數", ["gm_27", "gm_28", "gm_29", "phi", "opx_adj", "int_f", "tx", "p2", "comp_ptax", "sh_q1", "sh_g"]]]],
   ["全公司：股價、折現率、目標價規則與收斂法", [
     ["股價", ["px", "px_hi"]],
     ["目標價規則（情境權重、DCF 權重）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf"]],
@@ -172,7 +172,7 @@ def _v13():
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = row(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "十億股": "n4", "x": "n2"}.get(str(u).strip(), "n2")
     # ---- 橫幅：200 字內白話＋對帳中揭露句；評等規則與歸因移到估值章 ----
