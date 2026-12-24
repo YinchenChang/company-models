@@ -334,7 +334,7 @@ tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤"), ("加�
          ("同業比較（調整後）", fmt(tp_cmp, 0), UN, spct(U(tp_cmp), 0)), ("樂觀／保守情境", f"{fmt(tpS[0], 0)}／{fmt(tpS[2], 0)}", UN, "主要差在營收"), ("2030 年覆蓋率", fmt(cov[5], 2), "倍", "營收 ÷ 全成本")]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
 sub = f"個股閱讀頁 v3.1（2026-12-25 隨模型 v0.3.1 重出；同業倍數改用一致算法）｜模型 {ver}｜現價日 {px_date}｜金額：十億美元；股價：美元"
-foot = (f"資料：{k.wb.rel}（收支模型計算程式的輸出）、anthropic/data 的逐項影響與掃描結果、markets/prices/closes_20261223_anthropic.csv。本頁所有數字由程式自上述資料讀出或換算，不是手寫，只有少數設定值（例如算力成本下限 45%／50%／60%、敏感度的設定）直接寫在文字裡；標「本頁計算」者為讀出後的加減乘除。Claude 是 Anthropic 的產品，有利害關係。"
+foot = (f"資料：{k.wb.rel}（收支模型計算程式的輸出）、anthropic/data 的逐項影響與掃描結果、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，不是手寫，只有少數設定值（例如算力成本下限 45%／50%／60%、敏感度的設定）直接寫在文字裡；標「本頁計算」者為讀出後的加減乘除。Claude 是 Anthropic 的產品，有利害關係。"
         "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 body = (sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9).replace("⁠", "").replace("⁡", "")
 out = page("Anthropic 個股閱讀頁", sub, rate, banner, tiles, obs, navs, body, foot)
