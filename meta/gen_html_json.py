@@ -170,7 +170,7 @@ SPEC = {
     ["廣告曝光與價格", ["conv_n", "g0_q", "gl_impr", "gl_price", "pA", "pC", "inc_m", "mb_q3"]],
     ["其他營收", ["gl_other"]],
     ["一次性項目（評價口徑排除）", ["ot_legal_q2", "ot_sev_q2", "ot_legal_q3", "ot_tax_q1", "eps_x_q3", "ot_legal_at"]],
-    ["估值倍數（數位廣告同業 NTM EV/EBITDA）", ["pm_ads_googl", "pm_ads_pins", "pm_ads_ttd", "pm_ads_app", "pm_ads_rddt", "pm_ads_snap", "ads_mode", "mult_googl_core", "googl_px", "googl_sh", "googl_nd", "ant_px", "ant_sh_g", "spx_px", "spx_sh_g", "googl_oth", "googl_e26", "googl_e27", "googl_e28", "pm_meta_own", "meta_e26", "meta_e27", "meta_e28"]]]],
+    ["估值倍數（數位廣告同業 NTM EV/EBITDA）", ["pm_ads_googl", "pm_ads_pins", "pm_ads_ttd", "pm_ads_app", "pm_ads_rddt", "pm_ads_snap", "ads_mode", "mult_googl_core", "googl_px", "googl_sh", "googl_nd", "ant_px", "ant_sh_g", "spx_px", "spx_sh_g", "googl_oth", "hold_hc", "googl_e26", "googl_e27", "googl_e28", "pm_meta_own", "meta_e26", "meta_e27", "meta_e28"]]]],
   ["Reality Labs", [
     ["營收與虧損", ["gl_rl", "rl_loss26", "rl_loss27", "rl_loss32", "rl_da_sh", "rl_mode"]]]],
   ["自用 AI 算力", [

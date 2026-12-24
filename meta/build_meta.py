@@ -187,7 +187,7 @@ inp("t_hold", "持有期間：股價基準日 → 目標時點（年；上檔空
 inp("w_ntm27", "目標時點 NTM 中 FY2027 的權重", "%", None, "=MAX(0,(DATE(2027,12,31)-tp_date)/365)", None, "Derived", "(2027-12-31 − tp_date) ÷ 365；下限 0（v0.1.6 寫死 62 天）")
 inp("cons_tp", "市場共識目標價（平均）", "US$", None, PT_["mean"], None, "Interested-party",
     f"MarketBeat {PT_['url']}（{PT_['analysts']} 位，頁面 {PT_['pageUpdated']}；consensus_meta_20261030.json）", "TipRanks 851.15（45 位，10-28）、valueinvesting 841.37；賣方有承銷關係（2026-10-26 股權融資），只作對照")
-inp("dps_tgt", "評價日到目標時點的每股股利（推到目標價時扣除）", "US$", None, "=dps/4+dps*(1+dps_g)*(1-w_ntm27)", None, "Derived", "Q4 26 一季＋2027 年至目標時點（1 − w_ntm27）")
+inp("dps_tgt", "評價日到目標時點的每股股利（推到目標價時扣除）", "US$", None, "=dps/4+dps*(1+dps_g)*(tp_date-DATE(2026,12,31))/365", None, "Derived", "Q4 26 一季＋2027 年至目標時點（1 − w_ntm27）")
 inp("internal_ai_reading", "自用 AI 讀法（2＝主值：自用 AI 價值中性，計影子效益；1＝敏感度：只計成本）", "x", 1, 2, None, "Assumed",
     "原則第 7 節（Andy 2026-10-27 15:03）：自用增量 MW × Tokenomics IF_HoldEcon（k＝1）＝影子效益（非財報營收），只進評價口徑", "Meta 全部 AI 算力皆自用（無對外雲端）", judg=True)
 inp("k_ai", "讀法 2 影子效益倍數 k（＝自用 AI 每 MW 年效益 ÷ Tokenomics 每 MW 持有成本；主值 1）", "x", None, 1, None, "Assumed",
@@ -220,10 +220,11 @@ inp("googl_oth", "GOOGL 其他非本業持股（其他上市股票 15.184＋權�
 for y_, v_ in ((26, 233.956), (27, 305.081), (28, 393.759)):
     inp(f"googl_e{y_}", f"GOOGL 共識 EBITDA FY20{y_}（含股權報酬加回）", "US$B", None, v_, None, "Interested-party", "MarketScreener 2026-10-26 頁面（與 Alphabet 模型 c_ebitda 相同）", "Alphabet 財報（10-28）前；財報後共識因讀取額度未能更新" if y_ == 26 else "")
 _NTM = lambda a, b, c: f"IF(px_date<=DATE(2026,12,31),(DATE(2026,12,31)-px_date)/365*{a}+(1-(DATE(2026,12,31)-px_date)/365)*{b},(DATE(2027,12,31)-px_date)/365*{b}+(1-(DATE(2027,12,31)-px_date)/365)*{c})"
-inp("mult_googl_core", "GOOGL 本業 NTM EV/EBITDA＝（市值＋淨負債 − 非本業持股）÷ NTM 共識 EBITDA", "x", None, "=(googl_px*googl_sh+googl_nd-ant_px*ant_sh_g-spx_px*spx_sh_g-googl_oth)/(" + _NTM("googl_e26", "googl_e27", "googl_e28") + ")", None, "Derived", "上列各格；NTM＝股價基準日起 12 個月，依天數在相鄰兩個年度間加權（跨年自動換年度）")
+inp("mult_googl_core", "GOOGL 本業 NTM EV/EBITDA＝（市值＋淨負債 − 非本業持股）÷ NTM 共識 EBITDA", "x", None, "=(googl_px*googl_sh+googl_nd-(ant_px*ant_sh_g+spx_px*spx_sh_g)*(1-hold_hc)-googl_oth)/(" + _NTM("googl_e26", "googl_e27", "googl_e28") + ")", None, "Derived", "上列各格；NTM＝股價基準日起 12 個月，依天數在相鄰兩個年度間加權（跨年自動換年度）")
 for y_ in (26, 27, 28):
     inp(f"meta_e{y_}", f"Meta 共識 EBITDA FY20{y_}（含股權報酬加回）", "US$B", None, AE[f"20{y_}"]["ebitda"], None, "Interested-party", "MarketScreener（data/consensus_meta_20261030.json；頁面 2026-10-08，第三季財報前）")
 inp("pm_meta_own", "Meta 自身本業 NTM EV/EBITDA（只作對照與 Sens）", "x", None, "=(px*(sh_out+conv_sh)+debt_0+fin_lease-cash_0-mcps-inv_nm)/(" + _NTM("meta_e26", "meta_e27", "meta_e28") + ")", None, "Derived", "上列各格與 A 節；與 Alphabet 模型 mult_meta_core 同式", "遠期出售 46M 股尚未交割，現金與股數都不計")
+inp("hold_hc", "Google 上市持股（Anthropic、SpaceX）折價（約等於處分稅）", "%", 0.0, 0.2, 0.3, "Assumed", "424B4：持股超過 0.5% 的股東鎖定最長 365 天；處分利得約課 21% 聯邦稅，持股成本相對市值很小", "扣掉兩成大約只夠付處分稅。與 Alphabet、Amazon、Microsoft 模型同一規則；只影響從 GOOGL 市值扣掉多少持股")
 
 sec("D. 命題模組：自用 AI 容量（M4：由資本支出經 Tokenomics 每 MW 資本支出反推，同 Alphabet C10；MTIA 不套 NonNV 係數）")
 inp("cx_na", "非 AI 資本支出占營收（辦公室、一般伺服器、網路；其餘＝AI）", "%", 0.02, 0.04, 0.07, "Assumed",
@@ -237,7 +238,7 @@ inp("capex_g", "2026 資本支出指引中點（含融資租賃本金）", "US$B
 inp("cx27_k", "M6：FY2027 資本支出基準值＝2026 指引中點 ×(1＋2026 年增率 × 本係數)", "x", 0.25, 0.5, 0.75, "Assumed",
     "工作單 M6：法說 2027 無數字（逐字稿「until we get to the Q4 call」，事實總帳 call.capex2027）→ 2026 年增率的一半", "Sens：1/4／3/4", judg=True)
 inp("cx27_up", "M6：情境 A／C 的 FY2027 資本支出相對 B 的幅度", "%", 0.10, 0.15, 0.20, "Assumed", "工作單 M6：A／C 各 ±15%", "原則第 22 條：低／高 10%／20%", judg=True)
-inp("cx27_B", "情境 B：FY2027 資本支出（含融資租賃本金）", "US$B", None, "=capex_g*(1+(capex_g/cx_25-1)*cx27_k)", None, "Assumed", "M6；共識 FY2027 購置不動產與設備 193.06（MarketScreener，財報前、不含租賃本金）")
+inp("cx27_B", "情境 B：FY2027 資本支出（含融資租賃本金）", "US$B", 196.6, "=capex_g*(1+(capex_g/cx_25-1)*cx27_k)", None, "Assumed", "M6；共識 FY2027 購置不動產與設備 193.06（MarketScreener，財報前、不含租賃本金）", "敏感度低＝市場共識 193.06＋融資租賃本金約 3.5（情境 A／C 仍是 B 的 ±15%）")
 inp("cx27_A", "情境 A：FY2027 資本支出（AI 變現提升 → 加碼投資）", "US$B", None, "=cx27_B*(1+cx27_up)", None, "Assumed", "M6：B × 1.15", judg=True)
 inp("cx27_C", "情境 C：FY2027 資本支出（變現提升消退 → 放緩）", "US$B", None, "=cx27_B*(1-cx27_up)", None, "Assumed", "M6：B × 0.85", judg=True)
 inp("a28", "FY2028 新增 MW ÷ FY2027 新增 MW", "x", 0.8, 1.0, 1.2, "Assumed", "同 Alphabet（2027、2028 同速）；FY2029 起收斂", judg=True)
@@ -1084,8 +1085,9 @@ vput("mult_x", "FoA 與 RL 採用倍數（ads_mode：1 GOOGL 本業／0 六家�
 dn("mult_x", f"Val!$B${VR_['mult_x']}")
 r += 1
 hdr(V, r, ["分部（NTM EBITDA，SBC 加回）", "情境 A", "情境 B", "情境 C", "倍數與說明", "EV：A", "EV：B", "EV：C"]); r += 1
-NT = lambda s, k: f"(w_ntm27*PL!H{PR_[s][k]}+(1-w_ntm27)*PL!I{PR_[s][k]})"
-NTT = lambda s, k: f"(w_ntm27*Thesis!H{T[s][k]}+(1-w_ntm27)*Thesis!I{T[s][k]})"
+W29 = "MAX(0,(tp_date-DATE(2027,12,31))/365)"      # 目標時點跨進 2028 年後，NTM 改含 FY2029（隨每週換價自動移動）
+NT = lambda s, k: f"(w_ntm27*PL!H{PR_[s][k]}+(1-w_ntm27-{W29})*PL!I{PR_[s][k]}+{W29}*PL!J{PR_[s][k]})"
+NTT = lambda s, k: f"(w_ntm27*Thesis!H{T[s][k]}+(1-w_ntm27-{W29})*Thesis!I{T[s][k]}+{W29}*Thesis!J{T[s][k]})"
 SOTP0 = r
 V.cell(r, 1, "Family of Apps（EBITDA＋股權報酬）")
 for j, s in enumerate("ABC"):
@@ -1432,6 +1434,8 @@ SENS_CASES = [
     ("he_all", "IF_HoldEcon 四世代同時取低／高（讀法 2 影子效益的每 MW 值）", "lo", "hi", f"Tokenomics {TKV} 低成本／高成本欄（GB300 {tk('IF_HoldEcon', 'GB300'):.2f} → {tk('IF_HoldEcon')[GEN['GB300']]['低成本']:.2f}／{tk('IF_HoldEcon')[GEN['GB300']]['高成本']:.2f}）"),
     ("capex_g", "2026 資本支出指引取區間兩端", "lo", "hi", "135／145"),
     ("cx27_k", "M6：FY2027 資本支出係數", "lo", "hi", "2026 年增率 × 1/4／3/4"),
+    ("cx27_B", "FY2027 資本支出照市場共識（193.1＋租賃本金 3.5）", "lo", None, "205.7 → 196.6"),
+    ("hold_hc", "Google 上市持股（Anthropic、SpaceX）折價", "lo", "hi", "20% → 0%／30%（只影響 GOOGL 本業倍數）"),
     ("a28", "FY2028 新增 MW ÷ FY2027", "lo", "hi", "0.8／1.2"),
     ("cx_na", "非 AI 資本支出占營收", "lo", "hi", "2%／7%"),
     ("cip_ai", "在建工程中 AI 占比", "lo", "hi", "80%／100%"),
@@ -1573,7 +1577,7 @@ _near = f'IF({VB("bdist")}<5,"；距最近評等邊界 "&TEXT({VB("bdist")},"0.0
 V.cell(VR_["banner"], 2, f'="讀法 1（只計成本）目標價 "&TEXT({VB("tp_r1")},"0.00")&"（"&TEXT({VB("tp_r1", "C")},"+0.0%;-0.0%")&"，"&{VB("tp_r1", "D")}&"）；支持現價所需 k＝"&{_KT("kreq")}&"；評等翻轉 k＝"&{_KT("kflip")}&"（買進／中立邊界；主值 k＝"&TEXT(k_ai,"0.00")&"）"&{_near}')
 RD["A1"] = (f'="Meta（META）個股模型 {VER}｜build_id {BUILD_ID}｜資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"｜成品日 {VDATE}｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
             f'&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（v0.2.5：成長與利潤率起點改用 2026Q3 實績、FoA 倍數改用 GOOGL 本業倍數；v0.2.4：淨現金橋計入非上市權益投資 32.62 與融資租賃 1.18、遠期出售含超額配售 6M 股（Gemini G-A01 第 18 批）；v0.2.3：只換現價與股價基準日為 2026-11-20；v0.2.2：換為 2026-11-13；v0.2.1：v0.2.0 ＋ 版面規格 v1.3 ＋ Coord 三層協調；命題模組＋官方營收分部 → 損益表）"')
-RD["A2"] = "v0.2.5 要點：起始年增與 FoA 利益率改用公司第三季實績（代入後 Q4 26 與公司營收、費用指引一致）；FoA 倍數由六家中位數改為 GOOGL 扣掉 Anthropic、SpaceX 等持股後的本業倍數，與 Alphabet 模型同一規則；修正 2027 年轉入在建工程的當期折舊比例。1:1 Class C 股票股利原訂 2027-01-19 生效後配發；公司 2026-11-23 的 8-K 說明，德拉瓦州股東訴訟（預計 2027-04-19 開庭）審理期間暫不發行，所以 1 月不會除權。恢復配發、除權時，股價、股數、目標價要一起調整。v0.2.4 要點：依完整 10-Q（2026-09-30）、FY2025 10-K 與 2026-11-05 8-K 更正淨現金橋——非上市權益投資 32.624（衡量替代 21.077＋權益法 11.547）計入評價日與 FY2027 年底淨現金；融資租賃負債 0 → 1.184（10-K 最近揭露）；Class A 遠期出售 40M → 46M 股（超額配售全額行使）；2026-12-21 起接入每週換價。v0.2.3 要點：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；現價 641.69（11-13）→ 560.84；股價基準日 11-13 → 11-20，目標時點隨公式 2027-11-13 → 2027-11-20；同業倍數由 11-13 依價格檔收盤比換到 11-20（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似；無未換價同業）；共識、rf、β、模型假設不變。v0.2.2 要點：現價與同業報價改 2026-11-13 收盤（工作單 px1113）；現價 605.08（11-05）→ 641.69；股價基準日 11-05 → 11-13，目標時點隨公式 2027-11-05 → 2027-11-13；同業倍數報價日 2026-10-07／10-08 依價格檔同日收盤換到 2026-11-13（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似）；共識、rf、β、模型假設不變。v0.2.1 要點：只改展示層與新增頁——個股 HTML 版面規格 v1.3（章節重排、RevDCF 反向 DCF、標準損益表）與 Coord 三層協調（讀取層級、追公式、C0 實績對帳）；數值與目標價不變。v0.2.0 要點：Tokenomics 快照 v22.0；目標時點公式化（股價基準日＋12 個月）；評價股數計入未歸屬 RSU；在建工程對應 MW 與折舊分 4 季轉入在役（J2）；自用在役容量讀 Wattonomics 上線時程（Andy 11-12 選項 a）；k 梯度、支持現價所需 k、隱含 AI 歸因比例；融資可行性檢查與期間流動性；Wattonomics 對照；build_id 與 STALE 旗標。逐項目標價歸因見 meta/docs/reports/20261111_meta_v0.2.0_驗收採用.md"
+RD["A2"] = "v0.2.5 要點：起始年增與 FoA 利益率改用公司第三季實績（代入後 Q4 26 與公司營收、費用指引一致）；FoA 倍數由六家中位數改為 GOOGL 扣掉 Anthropic、SpaceX 等持股（市價 × 80%，約等於處分稅後）的本業倍數，與 Alphabet 模型同一規則；修正 2027 年轉入在建工程的當期折舊比例。1:1 Class C 股票股利原訂 2027-01-19 生效後配發；公司 2026-11-23 的 8-K 說明，德拉瓦州股東訴訟（預計 2027-04-19 開庭）審理期間暫不發行，所以 1 月不會除權。恢復配發、除權時，股價、股數、目標價要一起調整。v0.2.4 要點：依完整 10-Q（2026-09-30）、FY2025 10-K 與 2026-11-05 8-K 更正淨現金橋——非上市權益投資 32.624（衡量替代 21.077＋權益法 11.547）計入評價日與 FY2027 年底淨現金；融資租賃負債 0 → 1.184（10-K 最近揭露）；Class A 遠期出售 40M → 46M 股（超額配售全額行使）；2026-12-21 起接入每週換價。v0.2.3 要點：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；現價 641.69（11-13）→ 560.84；股價基準日 11-13 → 11-20，目標時點隨公式 2027-11-13 → 2027-11-20；同業倍數由 11-13 依價格檔收盤比換到 11-20（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似；無未換價同業）；共識、rf、β、模型假設不變。v0.2.2 要點：現價與同業報價改 2026-11-13 收盤（工作單 px1113）；現價 605.08（11-05）→ 641.69；股價基準日 11-05 → 11-13，目標時點隨公式 2027-11-05 → 2027-11-13；同業倍數報價日 2026-10-07／10-08 依價格檔同日收盤換到 2026-11-13（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似）；共識、rf、β、模型假設不變。v0.2.1 要點：只改展示層與新增頁——個股 HTML 版面規格 v1.3（章節重排、RevDCF 反向 DCF、標準損益表）與 Coord 三層協調（讀取層級、追公式、C0 實績對帳）；數值與目標價不變。v0.2.0 要點：Tokenomics 快照 v22.0；目標時點公式化（股價基準日＋12 個月）；評價股數計入未歸屬 RSU；在建工程對應 MW 與折舊分 4 季轉入在役（J2）；自用在役容量讀 Wattonomics 上線時程（Andy 11-12 選項 a）；k 梯度、支持現價所需 k、隱含 AI 歸因比例；融資可行性檢查與期間流動性；Wattonomics 對照；build_id 與 STALE 旗標。逐項目標價歸因見 meta/docs/reports/20261111_meta_v0.2.0_驗收採用.md"
 RD["A3"] = f'="命題：Meta 的 AI 資本支出（2026 指引 "&TEXT(Recon!C{RC2["2026 資本支出（含融資租賃本金）"]}*10,"#,##0")&"–"&TEXT(Recon!D{RC2["2026 資本支出（含融資租賃本金）"]}*10,"#,##0")&" 億美元，含融資租賃本金）能否由廣告現金流支撐，且自用算力（GPU＋自研 MTIA）是否帶來足以回本的廣告變現提升。"'
 RD["A4"] = "核心問題：FY2028 AI 增量營業利益（讀法 2：自用 AI 影子效益＝自用增量在役 MW × Tokenomics 每 MW 持有成本 × k）能否覆蓋 AI 資本支出的資金成本；收支關卡＝FY2026–FY2030 自由現金流扣股利合計，旁列期間流動性。"
 RD["A5"] = (f'="投資建議："&{VB("rec")}&"——在自用 AI 採讀法 2（k＝"&TEXT(k_ai,"0.00")&"：自用 AI 報酬剛好等於資金成本，這是假設，不是可觀察現金流）的基準假設下；加權目標價 US$"&TEXT({VB("tp")},"0.00")&"，上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")'

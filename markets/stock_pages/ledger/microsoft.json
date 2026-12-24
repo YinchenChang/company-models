@@ -24,21 +24,21 @@
   "page": "Microsoft",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 359.270049823497,
+  "value": 365.429930718,
   "source": "Val!B37"
  },
  {
   "page": "Microsoft",
   "fig": "橫幅",
   "label": "現金流折現目標價",
-  "value": 330.188045594035,
+  "value": 334.195254815905,
   "source": "Val!B15"
  },
  {
   "page": "Microsoft",
   "fig": "橫幅",
   "label": "分部加總目標價",
-  "value": 388.352054052959,
+  "value": 396.664606620095,
   "source": "Val!B32"
  },
  {
@@ -52,7 +52,7 @@
   "page": "Microsoft",
   "fig": "橫幅",
   "label": "上檔（對模型用現價）",
-  "value": -0.21933452804266262,
+  "value": -0.20594959287183323,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
@@ -66,70 +66,70 @@
   "page": "Microsoft",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "Microsoft（MSFT）個股模型 v0.4.0 — 命題＋官方營收分部 → 損益表（2026-12-25；v0.4.0 修正：FY2027 套用公司指引、Copilot 扣抵寫法、Anthropic 改市價、情境 C 資本支出跟著營收縮、Oracle 與 Salesforce 倍數統一；v0.3.12 DCF 推移改 ke、非營業投資 16.685 計入、受限短期投資 4.0 扣除〔Gemini G-A01 第 18 批〕；v0.3.11：v0.3.11 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7；Microsoft 自身、ORCL、CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.3.10 只換現價為 2026-11-20 收盤 484.52〔工作單 px1120〕與同業倍數，其餘輸入不變；v0.3.9 只換現價為 2026-11-13 收盤 523.88〔工作單 px1113〕；v0.3.8 只改展示層並新增 RevDCF、Coord 頁與標準損益表〔個股 HTML 版面規格 v1.3；三層協調 C0 實績對帳〕，數值不變；v0.3.7 只換現價為 2026-11-05 收盤 535.93；v0.3.6 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；數值同 v0.3.1〔2026-10-29 季度滾動〕；資料截至 FY27Q1〔2026-09-30〕；評價日 2026-09-30、目標價時點 2027-10-29）",
+  "value": "Microsoft（MSFT）個股模型 v0.4.0 — 命題＋官方營收分部 → 損益表（2026-12-25；v0.4.0 修正：FY2027 套用公司指引、Copilot 扣抵寫法、Anthropic 改市價、情境 C 資本支出跟著營收縮、Oracle 與 Salesforce 倍數統一；v0.3.12 DCF 推移改 ke、非營業投資 16.685 計入、受限短期投資 4.0 扣除〔Gemini G-A01 第 18 批〕；v0.3.11：v0.3.11 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7；Microsoft 自身、ORCL、CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.3.10 只換現價為 2026-11-20 收盤 484.52〔工作單 px1120〕與同業倍數，其餘輸入不變；v0.3.9 只換現價為 2026-11-13 收盤 523.88〔工作單 px1113〕；v0.3.8 只改展示層並新增 RevDCF、Coord 頁與標準損益表〔個股 HTML 版面規格 v1.3；三層協調 C0 實績對帳〕，數值不變；v0.3.7 只換現價為 2026-11-05 收盤 535.93；v0.3.6 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；數值同 v0.3.1〔2026-10-29 季度滾動〕；資料截至 FY27Q1〔2026-09-30〕；評價日 2026-09-30、目標價時點＝股價日＋12 個月）",
   "source": "README!A1"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "情境目標價 樂觀",
-  "value": 404.062093673211,
+  "value": 411.089384103027,
   "source": "Val!B45"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "情境目標價 基準",
-  "value": 360.229173498572,
+  "value": 366.411879197272,
   "source": "Val!C45"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "情境目標價 保守",
-  "value": 312.559758623634,
+  "value": 317.806580374429,
   "source": "Val!D45"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 樂觀",
-  "value": 376.301501223663,
+  "value": 381.005131162765,
   "source": "Val!B14"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 基準",
-  "value": 331.081606943461,
+  "value": 335.102311025505,
   "source": "Val!C14"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 保守",
-  "value": 282.287467265556,
+  "value": 285.571266049846,
   "source": "Val!D14"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "分部加總每股 樂觀",
-  "value": 431.822686122759,
+  "value": 441.173637043289,
   "source": "Val!B31"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "分部加總每股 基準",
-  "value": 389.376740053683,
+  "value": 397.721447369038,
   "source": "Val!C31"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "分部加總每股 保守",
-  "value": 342.832049981711,
+  "value": 350.041894699013,
   "source": "Val!D31"
  },
  {
@@ -213,77 +213,77 @@
   "page": "Microsoft",
   "fig": "圖1",
   "label": "自用 AI 只計成本的加權目標價",
-  "value": 289.789599412619,
+  "value": 294.909222267628,
   "source": "Sens!C4"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "敏感度：量：AI 容量只照可辨識站點的速度新增 的加權目標價",
-  "value": 328.077494175667,
+  "value": 333.774522952517,
   "source": "Sens!C9"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "敏感度：量：AI 容量新增速度 +20% 的加權目標價",
-  "value": 362.278590698552,
+  "value": 368.535477357867,
   "source": "Sens!C10"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.21933452804266262,
+  "value": -0.20594959287183323,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "只看樂觀情境 上檔",
-  "value": -0.12200495083729945,
+  "value": -0.10673520318461105,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "只看保守情境 上檔",
-  "value": -0.32083230539070584,
+  "value": -0.309431375699036,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "量：AI 容量只照可辨識站點的速度新增 上檔",
-  "value": -0.28711349038124856,
+  "value": -0.27473429634317315,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "量：AI 容量新增速度 +20% 上檔",
-  "value": -0.21279720609422403,
+  "value": -0.19920148505018653,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "自用 AI 只計成本、不計價值 上檔",
-  "value": -0.3703100647968788,
+  "value": -0.35918552826979366,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "只看現金流折現 上檔",
-  "value": -0.2825274286710673,
+  "value": -0.27382007919966045,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖1",
   "label": "只看分部加總 上檔",
-  "value": -0.15614162741425797,
+  "value": -0.1380791065440059,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
@@ -822,42 +822,42 @@
   "page": "Microsoft",
   "fig": "重點",
   "label": "分部加總企業價值：AI 模組（基準）",
-  "value": 186.637174556403,
+  "value": 189.406662925431,
   "source": "Val!C20"
  },
  {
   "page": "Microsoft",
   "fig": "重點",
   "label": "分部加總企業價值合計（基準）",
-  "value": 2742.63602472041,
+  "value": 2791.37817920311,
   "source": "Val!C29"
  },
  {
   "page": "Microsoft",
   "fig": "重點",
   "label": "非 AI 本業占分部加總企業價值",
-  "value": 0.9319497108350608,
+  "value": 0.9321458251925208,
   "source": "本頁計算：1 − AI 模組 ÷ 合計"
  },
  {
   "page": "Microsoft",
   "fig": "重點",
   "label": "Copilot 每年新增座席多一半的加權目標價",
-  "value": 364.266194182692,
+  "value": 370.638979859444,
   "source": "Sens!C16"
  },
  {
   "page": "Microsoft",
   "fig": "重點",
   "label": "Copilot 每年新增座席少一半的加權目標價",
-  "value": 354.260613249594,
+  "value": 360.207639661463,
   "source": "Sens!C15"
  },
  {
   "page": "Microsoft",
   "fig": "重點",
   "label": "非 AI 各線改用 Microsoft 自身倍數的加權目標價",
-  "value": 419.827469432172,
+  "value": 426.910129293969,
   "source": "Sens!C109"
  },
  {
@@ -899,749 +899,749 @@
   "page": "Microsoft",
   "fig": "圖2",
   "label": "共識目標價 ÷ 模型",
-  "value": 1.6843040501073905,
+  "value": 1.65591252695436,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "情境目標價相對現價 樂觀",
-  "value": -0.12200495083729945,
+  "value": -0.10673520318461105,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "情境目標價相對現價 基準",
-  "value": -0.21725042797132155,
+  "value": -0.20381589630184271,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "表2",
   "label": "情境目標價相對現價 保守",
-  "value": -0.32083230539070584,
+  "value": -0.309431375699036,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "讀法 1（自用 AI 只計成本）（單一案例）",
-  "value": -0.193393383180738,
+  "value": -0.192980110610567,
   "source": "Sens!E4"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "k −15%（單一案例）",
-  "value": -0.0771315171986243,
+  "value": -0.0769500988805938,
   "source": "Sens!E5"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "k +15%（單一案例）",
-  "value": 0.0769361376663535,
+  "value": 0.0767706241962733,
   "source": "Sens!E6"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "對外比例 50%（單一案例）",
-  "value": 0.00272259979973821,
+  "value": 0.00306853992664102,
   "source": "Sens!E7"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "對外比例 75%（單一案例）",
-  "value": -0.0182861304092079,
+  "value": -0.0184466344262052,
   "source": "Sens!E8"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "MW 速度：Epoch 可辨識站點（單一案例）",
-  "value": -0.0868220316810573,
+  "value": -0.0866251095067294,
   "source": "Sens!E9"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "MW 速度 +20%（單一案例）",
-  "value": 0.00837403751448984,
+  "value": 0.00849833683235857,
   "source": "Sens!E10"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "AI IT 折舊 5 年（單一案例）",
-  "value": -0.0608996290372813,
+  "value": -0.0605707187945632,
   "source": "Sens!E11"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "AI IT 折舊 7 年（單一案例）",
-  "value": 0.0396368008068833,
+  "value": 0.0394212885496648,
   "source": "Sens!E12"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Maia 產出比 0.25（IF_NonNV_Out_Maia 低）（單一案例）",
-  "value": -0.015459320934793,
+  "value": -0.0154306619611065,
   "source": "Sens!E13"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Maia 產出比 0.75（IF_NonNV_Out_Maia 高）（單一案例）",
-  "value": 0.0103006098972727,
+  "value": 0.0102815770908504,
   "source": "Sens!E14"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Copilot 座席淨增 −50%（單一案例）",
-  "value": -0.0139433737278237,
+  "value": -0.014290813689716,
   "source": "Sens!E15"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Copilot 座席淨增 +50%（單一案例）",
-  "value": 0.0139063758909188,
+  "value": 0.0142545771530229,
   "source": "Sens!E16"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Copilot 月費 18 美元（單一案例）",
-  "value": -0.0112804409383557,
+  "value": -0.0114547878173487,
   "source": "Sens!E17"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Copilot 月費 30 美元（單一案例）",
-  "value": 0.00798495377372044,
+  "value": 0.00811058489703265,
   "source": "Sens!E18"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Azure 其他長期年增 5%（單一案例）",
-  "value": -0.0122292746621172,
+  "value": -0.0126046000771614,
   "source": "Sens!E19"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Azure 其他長期年增 12%（單一案例）",
-  "value": 0.0173613926704796,
+  "value": 0.0178694869650593,
   "source": "Sens!E20"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "搜尋與廣告長期年增 4%（單一案例）",
-  "value": -0.00162974768469293,
+  "value": -0.0016651113225391,
   "source": "Sens!E21"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "搜尋與廣告長期年增 10%（單一案例）",
-  "value": 0.00172765759710281,
+  "value": 0.00176378190985282,
   "source": "Sens!E22"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "XBOX 長期年增 −2%（單一案例）",
-  "value": -0.00143320530372015,
+  "value": -0.00147920460961837,
   "source": "Sens!E23"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "XBOX 長期年增 5%（單一案例）",
-  "value": 0.00114430772040008,
+  "value": 0.0011800114971332,
   "source": "Sens!E24"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "分部利益率 −2pt（單一案例）",
-  "value": -0.0352332727035141,
+  "value": -0.0353404658565017,
   "source": "Sens!E25"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "分部利益率 +2pt（單一案例）",
-  "value": 0.0351805442920017,
+  "value": 0.035297503483253,
   "source": "Sens!E26"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "WACC −1pt（單一案例）",
-  "value": 0.067165044994568,
+  "value": 0.0669705266131086,
   "source": "Sens!E27"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "WACC +1pt（單一案例）",
-  "value": -0.0547442815528669,
+  "value": -0.0545965753463115,
   "source": "Sens!E28"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "g 2%（單一案例）",
-  "value": -0.00368250705303308,
+  "value": -0.00367497678101603,
   "source": "Sens!E29"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "g 4%（單一案例）",
-  "value": 0.0036825070530333,
+  "value": 0.00367497678101647,
   "source": "Sens!E30"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "ERP 4.5%（單一案例）",
-  "value": 0.033707784671053,
+  "value": 0.0336117548513304,
   "source": "Sens!E31"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "ERP 6%（單一案例）",
-  "value": -0.0575644721814735,
+  "value": -0.0574094770719589,
   "source": "Sens!E32"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "永續期新投資報酬 WACC＋5pt（單一案例）",
-  "value": 0.0512608245924697,
+  "value": 0.0511560025385196,
   "source": "Sens!E33"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 倍數 −20%（單一案例）",
-  "value": -0.0948991812690668,
+  "value": -0.094972431463662,
   "source": "Sens!E34"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 倍數 +20%（單一案例）",
-  "value": 0.0948991812690667,
+  "value": 0.0949724314636622,
   "source": "Sens!E35"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時（每 MW 年持有成本） 低",
-  "value": -0.0930844248962218,
+  "value": -0.0923008536965622,
   "source": "Sens!E36"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時（每 MW 年持有成本） 高",
-  "value": 0.15798712951187,
+  "value": 0.156725682565079,
   "source": "Sens!E37"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "FY2026 年底在役對外 AI MW 低",
-  "value": 0.0392433328368293,
+  "value": 0.0408710286088079,
   "source": "Sens!E38"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "FY2026 年底在役對外 AI MW 高",
-  "value": -0.0483223534917655,
+  "value": -0.050076484450108,
   "source": "Sens!E39"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "機房自建比例 低",
-  "value": 0.000527735873563362,
+  "value": 0.000561552044258784,
   "source": "Sens!E40"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "機房自建比例 高",
-  "value": -0.00542584611226815,
+  "value": -0.00540328748907748,
   "source": "Sens!E41"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "新增 MW 中 Maia 200 占比 低",
-  "value": 0.00478718499098862,
+  "value": 0.00478391197808059,
   "source": "Sens!E42"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "新增 MW 中 Maia 200 占比 高",
-  "value": -0.0121234752142909,
+  "value": -0.0120915380759186,
   "source": "Sens!E43"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "IF_NonNV_Hold_Maia 低",
-  "value": 0.00191631527154312,
+  "value": 0.00191526255320928,
   "source": "Sens!E44"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "IF_NonNV_Hold_Maia 高",
-  "value": -0.00262548663479922,
+  "value": -0.00261736591510364,
   "source": "Sens!E45"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "現貨證據價格（高＝Azure 隨需牌價） 高",
-  "value": 0.507437047985505,
+  "value": 0.502930179399061,
   "source": "Sens!E46"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "自研晶片係數 低",
-  "value": -0.0821036306227662,
+  "value": -0.0805780132138819,
   "source": "Sens!E47"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "FY2027 資本支出推估（C10 對帳目標） 低",
-  "value": 5.30763739337026e-06,
+  "value": 5.28997271853626e-06,
   "source": "Sens!E48"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "FY2027 資本支出推估（C10 對帳目標） 高",
-  "value": -0.00434517777582399,
+  "value": -0.00429512236750307,
   "source": "Sens!E49"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "M365 cloud 基礎長期年增 低",
-  "value": -0.0121590767193769,
+  "value": -0.0123785035803532,
   "source": "Sens!E50"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "M365 cloud 基礎長期年增 高",
-  "value": 0.0129128107989516,
+  "value": 0.0131366883563966,
   "source": "Sens!E51"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "授權長期年增 低",
-  "value": -0.00206239449707601,
+  "value": -0.00209827319627154,
   "source": "Sens!E52"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "授權長期年增 高",
-  "value": 0.00214832701361822,
+  "value": 0.0021845376576175,
   "source": "Sens!E53"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Industry solutions 長期年增 低",
-  "value": -0.00261760901629915,
+  "value": -0.00267538050074079,
   "source": "Sens!E54"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Industry solutions 長期年增 高",
-  "value": 0.00277503388855993,
+  "value": 0.00283405568170125,
   "source": "Sens!E55"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Frontier and support 長期年增 低",
-  "value": -0.000984444753933666,
+  "value": -0.00100620074081381,
   "source": "Sens!E56"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Frontier and support 長期年增 高",
-  "value": 0.00104386914109322,
+  "value": 0.00106611776027909,
   "source": "Sens!E57"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Windows OEM and devices 長期年增 低",
-  "value": -0.000661086501827612,
+  "value": -0.000675735676195943,
   "source": "Sens!E58"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Windows OEM and devices 長期年增 高",
-  "value": 0.000350957037698274,
+  "value": 0.000358403201472068,
   "source": "Sens!E59"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "業外收支（每年） 低",
-  "value": -0.000712108512791243,
+  "value": -0.000726882520742267,
   "source": "Sens!E60"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "業外收支（每年） 高",
-  "value": 0.000712116559711706,
+  "value": 0.000726891739554869,
   "source": "Sens!E61"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "有效稅率 低",
-  "value": 0.00780568283163174,
+  "value": 0.00784229530647162,
   "source": "Sens!E62"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "有效稅率 高",
-  "value": -0.00781827835912063,
+  "value": -0.00785327485705489,
   "source": "Sens!E63"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "非 AI 資產折舊年限 低",
-  "value": 0.00316505639678133,
+  "value": 0.00328283054284029,
   "source": "Sens!E64"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "非 AI 資產折舊年限 高",
-  "value": -0.00445230025333609,
+  "value": -0.00462446850090681,
   "source": "Sens!E65"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "最低現金 低",
-  "value": -0.000631192930289126,
+  "value": -0.000553017627499486,
   "source": "Sens!E66"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "最低現金 高",
-  "value": 1.02246068565126e-05,
+  "value": 7.75175513512139e-06,
   "source": "Sens!E67"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "員工股票發行 低",
-  "value": 0.000724042341323949,
+  "value": 0.000728933763924688,
   "source": "Sens!E68"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "員工股票發行 高",
-  "value": -0.000722112758179239,
+  "value": -0.000726991145074019,
   "source": "Sens!E69"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "每股股利年增 低",
-  "value": 8.0371297340065e-05,
+  "value": 0.000158033032178206,
   "source": "Sens!E70"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "每股股利年增 高",
-  "value": -5.35808648944869e-05,
+  "value": -0.000105355354785397,
   "source": "Sens!E71"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "β 低",
-  "value": 0.0410484145158994,
+  "value": 0.0404433633092551,
   "source": "Sens!E72"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "β 高",
-  "value": -0.0212825637969285,
+  "value": -0.0209730596603084,
   "source": "Sens!E73"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "公司債利差 低",
-  "value": 0.000460828667338431,
+  "value": 0.000459539682420296,
   "source": "Sens!E74"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "公司債利差 高",
-  "value": -0.000460112367817622,
+  "value": -0.000458826081655483,
   "source": "Sens!E75"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "OpenAI 持股流動性折價 低",
-  "value": 0.0161042199317678,
+  "value": 0.0159591163557742,
   "source": "Sens!E76"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "OpenAI 持股流動性折價 高",
-  "value": -0.016104219931769,
+  "value": -0.015959116355774,
   "source": "Sens!E77"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Azure 其他 FY2027 第二至第四季年增 低",
-  "value": -0.012464030924365,
+  "value": -0.0125355535324144,
   "source": "Sens!E78"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Azure 其他 FY2027 第二至第四季年增 高",
-  "value": 0.00304380072078092,
+  "value": 0.00306245015510132,
   "source": "Sens!E79"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "授權 FY2027 第二至第四季年增 低",
-  "value": -0.00114599565585694,
+  "value": -0.00114618843254577,
   "source": "Sens!E80"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "授權 FY2027 第二至第四季年增 高",
-  "value": 0.00171514673348772,
+  "value": 0.00171548191217763,
   "source": "Sens!E81"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Windows FY2027 第二至第四季年增 低",
-  "value": -0.000400761055361909,
+  "value": -0.000399518397385057,
   "source": "Sens!E82"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Windows FY2027 第二至第四季年增 高",
-  "value": 0.000663556862410042,
+  "value": 0.000661536964035925,
   "source": "Sens!E83"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "情境 C 的 FY2028 起擴產倍數 低",
-  "value": 0.00299590331309152,
+  "value": 0.00296853063280178,
   "source": "Sens!E84"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "情境 C 的 FY2028 起擴產倍數 高",
-  "value": -0.00275261429822526,
+  "value": -0.0027273920041051,
   "source": "Sens!E85"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Anthropic 持股股數（估計） 低",
-  "value": -0.00276654991649472,
+  "value": -0.00274162251934451,
   "source": "Sens!E86"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Anthropic 持股股數（估計） 高",
-  "value": 0.00349566689578706,
+  "value": 0.00346416994845145,
   "source": "Sens!E87"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Anthropic 帳面（估計） 低",
-  "value": -0.00147287133338336,
+  "value": -0.00145960034612924,
   "source": "Sens!E88"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Anthropic 帳面（估計） 高",
-  "value": 0.00193314362506691,
+  "value": 0.00191572545429586,
   "source": "Sens!E89"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Anthropic 持股折價 低",
-  "value": 0.00189590994302313,
+  "value": 0.00187882725825994,
   "source": "Sens!E90"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Anthropic 持股折價 高",
-  "value": -0.00142193245726785,
+  "value": -0.000939413629128527,
   "source": "Sens!E91"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：M365 cloud 低",
-  "value": 0.0129826204399177,
+  "value": 0.0130090828189264,
   "source": "Sens!E92"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：M365 cloud 高",
-  "value": -0.012982620439916,
+  "value": -0.0130090828189264,
   "source": "Sens!E93"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：授權 低",
-  "value": 0.00336066159070292,
+  "value": 0.00332209459977117,
   "source": "Sens!E94"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：授權 高",
-  "value": -0.00336066159070136,
+  "value": -0.00332209459977095,
   "source": "Sens!E95"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：Industry 低",
-  "value": 0.00228333869556008,
+  "value": 0.00227356986849325,
   "source": "Sens!E96"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：Industry 高",
-  "value": -0.0022833386955613,
+  "value": -0.00227356986849303,
   "source": "Sens!E97"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：Frontier 低",
-  "value": 0.000868052660579322,
+  "value": 0.000861877295278424,
   "source": "Sens!E98"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：Frontier 高",
-  "value": -0.000868052660577878,
+  "value": -0.000861877295278313,
   "source": "Sens!E99"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：Search and advertising 低",
-  "value": 0.00173176693687216,
+  "value": 0.0017223656505978,
   "source": "Sens!E100"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "SOTP 利益率分配：Search and advertising 高",
-  "value": -0.00173176693687072,
+  "value": -0.00172236565059769,
   "source": "Sens!E101"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "Anthropic 持股改用本專案自己的目標價（不用市價）：本專案目標價（單一案例）",
-  "value": -0.00306755348742438,
+  "value": -0.00303991337753129,
   "source": "Sens!E102"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "升一級所需的目標價變動",
-  "value": 0.6011980097773701,
+  "value": 0.5742073661555831,
   "source": "本頁計算：現價 ×（1＋門檻）÷ 加權目標價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "圖3",
   "label": "降一級所需的目標價變動",
-  "value": -0.03928119413357789,
+  "value": -0.05547558030665001,
   "source": "本頁計算：現價 ×（1＋門檻）÷ 加權目標價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "表4",
   "label": "企業價值需放大倍數",
-  "value": 1.41079479959348,
+  "value": 1.3920824162395,
   "source": "RevDCF!B12"
  },
  {
   "page": "Microsoft",
   "fig": "表4",
   "label": "現價隱含營業利益率",
-  "value": 0.543919721751286,
+  "value": 0.536251957993473,
   "source": "RevDCF!B28"
  },
  {
@@ -1655,14 +1655,14 @@
   "page": "Microsoft",
   "fig": "表4",
   "label": "現價隱含營收倍數",
-  "value": 1.44817973389703,
+  "value": 1.42776440488006,
   "source": "RevDCF!B33"
  },
  {
   "page": "Microsoft",
   "fig": "表4",
   "label": "現價隱含折現率",
-  "value": 0.0774946022854192,
+  "value": 0.0783624805491081,
   "source": "RevDCF!B81"
  },
  {
@@ -2250,14 +2250,14 @@
   "page": "Microsoft",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.2825274286710673,
+  "value": -0.27382007919966045,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
   "page": "Microsoft",
   "fig": "橫幅",
   "label": "分部加總相對現價",
-  "value": -0.15614162741425797,
+  "value": -0.1380791065440059,
   "source": "本頁計算：分部加總目標價 ÷ 現價 − 1"
  }
 ]

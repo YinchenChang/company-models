@@ -177,7 +177,7 @@ FQ = f"事實總帳 {FACTS_Q1}"
 MB = "https://www.marketbeat.com/stocks/nasdaq/msft/chart"
 SA = "https://stockanalysis.com/stocks/msft/"
 
-sec("A. 股價、股數與資本結構（評價日 2026-09-30＝FY27Q1 季底〔v0.3：2026-06-30〕；目標價時點＝今日 2026-10-29 後 12 個月）")
+sec("A. 股價、股數與資本結構（評價日 2026-09-30＝FY27Q1 季底〔v0.3：2026-06-30〕；目標價時點＝股價日＋12 個月，每週換價自動移動）")
 inp("px", "現價（2026-11-20 收盤）", "US$", None, 484.52, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）MSFT 484.52；v0.3.9 為 2026-11-13 收盤 523.88、v0.3.7～v0.3.8 為 2026-11-05 收盤 535.93",
     "v0.3.7 的 535.93（11-05）曾由 Yahoo Finance、Motley Fool、MarketAlleys 三來源一致（docs/reports/20261105_收盤價_個股換價來源.md）；v0.3.6 為 2026-10-28 收盤 531.01")
 inp("sh_dil26", "FY2026 稀釋加權股數", "十億股", None, fb("is.sharesDilW.fy2026"), None, "Verified", FX + "｜is.sharesDilW.fy2026（10-K FY2026）", "v0.3 DCF 每股的分母（評價日 2026-06-30）")
@@ -239,17 +239,17 @@ inp("mid_yr", "期中折現：年中偏移", "年", None, 0.5, None, "Assumed", 
 inp("val_d0", "最新會計年度年底（FY2026，2026-06-30）", "日期", None, "=DATE(2026,6,30)", None, "Verified", "FY2026 10-K 期末", "折現年數的起點；評價日與此日的差＝v_off")
 inp("roll_d1", "評價日（FY27Q1 季底 2026-09-30）" if Q1ON else "評價日（2026-06-30）", "日期", None, "=DATE(2026,9,30)" if Q1ON else "=DATE(2026,6,30)", None, "Verified",
     "v0.3.1：最新已申報季（FY27Q1 10-Q，期末 2026-09-30）；v0.3 為 2026-06-30" if Q1ON else "FY2026 年底（v0.3 口徑）", "—")
-inp("roll_d2", "目標價時點（今日 2026-10-29 後 12 個月）", "日期", None, "=DATE(2027,10,29)", None, "Assumed", "工作單：目標價約 12 個月後（v0.3：2027-10-27）",
-    "工作單字面「目標價日 +1 季」（2028-01-27）列 Sens 判斷替代與報告「需 Andy 決定」")
+inp("roll_d2", "目標價時點（股價日＋12 個月，隨每週換價移動）", "日期", None, "=EDATE(DATE(2026,11,20),12)", None, "Derived", "括號內是股價日（錨點 2026-11-20；每週換價換成最新收盤日）",
+    "v0.4.0：與 Alphabet、Meta、Amazon 同一規則；以前寫死 2027-10-29，股價換到 12 月後只剩 10 個月")
 inp("days_yr", "每年天數", "天", None, 365, None, "Assumed", "—", "—")
 inp("v_off", "評價日距 FY2026 年底（年）", "年", None, "=(roll_d1-val_d0)/days_yr", None, "Derived", "2026-06-30 → 評價日", "FY2027 只折現評價日後的剩餘期間；之後各年折現年數減 v_off")
 inp("t_roll", "評價日 → 目標價時點（年）", "年", None, "=(roll_d2-roll_d1)/days_yr", None, "Derived", "評價日 → 目標價時點", "DCF 每股以股東權益成本 ke 推到目標價時點（規格 §3；v0.3.11 以前用 WACC〔沿用 CoreWeave 已決定事項 12〕，Gemini G-A01 第 18 批 A01-msft-01），並扣除期間股利（修正一 F6）")
-inp("roll_div_q", "評價日到目標價時點之間、FY2028 已付的股利季數", "季", None, 1, None, "Derived", "FY2028 第一季股利約 2027-09 支付，早於目標價時點", "—")
+inp("roll_div_q", "評價日到目標價時點之間、FY2028 已付的股利季數", "季", None, "=IF(roll_d2>=DATE(2027,9,10),1,0)+IF(roll_d2>=DATE(2027,12,10),1,0)+IF(roll_d2>=DATE(2028,3,10),1,0)+IF(roll_d2>=DATE(2028,6,10),1,0)", None, "Derived", "公司每季股利約在 9、12、3、6 月的第二個星期四支付；目標價時點過了哪幾次就算幾次", "—")
 inp("q_per_yr", "每年季數", "季", None, 4, None, "Verified", "—", "—")
 inp("stub_d0", "SOTP 淨現金日（FY2027 年底 2027-06-30）", "日期", None, "=DATE(2027,6,30)", None, "Verified", "FY2027 年底", "—")
 inp("t_stub", "SOTP 淨現金日 → 目標價時點（年）", "年", None, "=(roll_d2-stub_d0)/days_yr", None, "Derived", "2027-06-30 → 目標價時點", "修正三：此期間的非 AI 自由現金流既不在 FY2027 年底淨現金、也不在目標價時點 NTM EBITDA 倍數內，SOTP 補加")
 inp("fy28_end", "FY2028 年底", "日期", None, "=DATE(2028,6,30)", None, "Verified", "財年 6 月結束", "—")
-inp("w_ntm28", "目標價時點的未來 12 個月中 FY2028 的比重", "x", None, "=(fy28_end-roll_d2)/days_yr", None, "Derived", "目標價時點起 12 個月：FY2028 約 0.67、FY2029 約 0.33", "SOTP 用 NTM EBITDA")
+inp("w_ntm28", "目標價時點的未來 12 個月中 FY2028 的比重", "x", None, "=(fy28_end-roll_d2)/days_yr", None, "Derived", "（FY2028 年底 − 目標價時點）÷ 365；其餘是 FY2029", "SOTP 用 NTM EBITDA")
 inp("w_dcf", "目標價中 DCF 的權重（其餘為分部加總 SOTP）", "%", 0.3, 0.5, 0.7, "Assumed", "[判斷] 預設：工作單 20261027 第 2 節（與 AI半導體 DCF＋Comparable 各半一致；Comparable 在分部層做）", "Andy 可改")
 for s, w in zip(SC, (0.25, 0.5, 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "%", None, w, None, "Assumed", "[判斷] 預設：工作單 20261027 第 2 節 A 25%／B 50%／C 25%", "Andy 可改")
@@ -279,7 +279,7 @@ inp("ant_paid", "IPO 同時私募認購金額（評價日後付款）", "US$B", 
 inp("ant_ipo", "Anthropic 發行價（2026-11-19）", "US$", None, 83, None, "Verified", "Anthropic 424B4（發行價 83 美元）", "—")
 inp("ant_shs", "Microsoft 持有的 Anthropic 普通股（估計）", "十億股", 0.10, "=ant_bk/ant_fvps+ant_paid/ant_ipo", 0.23, "Derived", "帳面 ÷ 每股帳面＋私募金額 ÷ 發行價", "約 1.6 億股；公司未揭露，屬推估。低＝只計投入成本；高＝衡量替代 12.4 全是 Anthropic")
 inp("ant_px", "Anthropic 股價（最新收盤；每週換價）", "US$", None, 88.910004, None, "Verified", "markets/prices/closes_latest.csv｜ANT（錨點 2026-11-20 收盤 88.910004）", "每週換價自動跟著收盤走")
-inp("ant_disc", "Anthropic 持股折價（鎖定期＋處分稅）", "%", 0.0, 0.20, 0.35, "Assumed", "424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11，晚於目標價時點；私募的 1,200 萬股不受鎖定）；處分利得約課 21% 稅", "市價本來就是少數股東成交的價格，不另打少數股權折價；與 Amazon 模型同一個折價")
+inp("ant_disc", "Anthropic 持股折價（約等於處分稅）", "%", 0.0, 0.20, 0.30, "Assumed", "424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11）；處分利得約課 21% 聯邦稅", "扣掉兩成大約只夠付處分稅，鎖定期沒有另外打折；市價是少數股東成交的價格，不另打少數股權折價。Microsoft、Amazon、Alphabet、Meta 四檔同一規則（低–高 0%–30%）")
 inp("ant_v", "Anthropic 持股價值（扣折價）", "US$B", None, "=ant_shs*ant_px*(1-ant_disc)", None, "Derived", "股數 × 市價 ×（1 − 折價）", "—")
 
 sec(f"C. Tokenomics {TKV} 快照（{SNAP_F}；基準成本欄；每 GW＝IT 關鍵電力；v0.3.1 由 v21.4 升級，契約名稱值逐一比對無差異；v0.3.4 由 v21.7 換入，只有高成本欄改變、基準欄不變；v0.3.5 換 v21.10，本模型讀取的契約名稱值逐一相同）")
@@ -426,7 +426,7 @@ inp("g_cy26_cx", "曆年 2026 資本支出指引", "US$B", None, fb("guid.cy26.c
 inp("g_fy27_opm", "FY2027 營業利益率變動指引（上限）", "pt", None, -0.01, None, "Interested-party", FX + "｜guid.fy27.opm（down less than a point；FY27Q1 法說未更新全年）", "FY27Q2：down slightly year-over-year")
 inp("ai_runrate", "公司 AI 業務年化營收（FY26Q3）", "US$B", None, 37, None, "Interested-party", FX + "｜call.aiRunRate.fy26q3（含 Copilot 等自有 AI 產品）", "C3：只作驗證列；FY27Q1 未更新")
 inp("oai_rev_q1", "FY27Q1 來自 OpenAI 的營收（含分潤；關係人揭露）", "US$B", None, fb("oai.rev.fy27q1"), None, "Interested-party", FQ + "｜oai.rev.fy27q1（10-Q 附註 1）", "C3：只作驗證列，不回推 k")
-inp("tgt_alt", "替代：目標價時點 2028-01-27（工作單字面「目標價日 +1 季」）", "日期", None, "=DATE(2028,1,27)", None, "Assumed", "工作單第 1 節第 8 項 (a)", "只用於 Sens 判斷替代")
+inp("tgt_alt", "替代：目標價時點再晚一季（股價日＋15 個月）", "日期", None, "=EDATE(roll_d2,3)", None, "Assumed", "工作單第 1 節第 8 項 (a)", "只用於 Sens 判斷替代")
 
 sec("I. v0.2.2 對照（microsoft/dist/_待刪除/20261025_Microsoft收支模型_v0_2_2.xlsx 評價_DCF與目標價）")
 inp("old_tp", "v0.2.2 基準目標價（讀法 1）", "US$", 360.16, 359.06, 380.56, "Derived", "v0.2.2 成品：低欄＝積極、高欄＝保守情境", "讀法 2：429.43")
@@ -904,7 +904,7 @@ def engine(b, val=True, ops=True):
         b.row(t, "t_cop", "Copilot 營收（Seg）", "US$B", lambda y: R("cop", y), years=FY26P)
         b.row(t, "seats_ref", "參考路徑：Copilot 付費座席（年底；只供影子效益扣除）", "百萬席",
               lambda y: R("seats", 2026) if y == 2026 else f"{R('seats_ref', y - 1)}+cop_add_ref" + ("" if y <= 2029 else "*cop_tail"), fmt="#,##0", years=FY26P, note="v0.4.0：固定參考路徑，不隨情境與敏感度變動")
-        b.row(t, "t_cop_ref", "參考路徑：Copilot 營收", "US$B", lambda y: R("t_cop", 2026) if y == 2026 else f"({R('seats_ref', y - 1)}+{R('seats_ref', y)})/2*cop_px_ref*12/1000", years=FY26P)
+        b.row(t, "t_cop_ref", "參考路徑：Copilot 營收", "US$B", lambda y: f"{R('t_cop', 2026)}/cop_px*cop_px_ref" if y == 2026 else f"({R('seats_ref', y - 1)}+{R('seats_ref', y)})/2*cop_px_ref*12/1000", years=FY26P)
         cpk = "t_cop_ref" if P["copref"] == "ref" else "t_cop"
         b.row(t, "shadow_full", "自用 AI 影子效益（讀法 2 金額）＝MAX(0,（當年平均自用 MW − FY2026 平均自用 MW）× 持有成本（k＝1）− 參考路徑 Copilot 增量 × 核心利益率)", "US$B",
               lambda y: f"MAX(0,(({R('inner', y - 1)}+{R('inner', y)})/2-({P['sbase']}*({R('inner', 2025, True)}+{R('inner', 2026, True)})/2+(1-{P['sbase']})*{R('inner', 2026, True)}))*{R('hold_w', y)}/1000-({R(cpk, y)}-{R(cpk, 2026, True)})*{R('m0', y)})", years=FCY,
@@ -1115,7 +1115,7 @@ for cc in range(1, 6): CFW.cell(12, cc).fill = CHK
 # Val：0. 目標價（0.1 DCF、0.2 分部加總〔Comparable〕、0.3 結論）；1. 以下為各情境評價明細
 # =====================================================================================
 VW = WS["Val"]
-VW["A1"] = "Val — 目標價（約 12 個月後，2027-10-29；評價日 2026-09-30）＝DCF 50%＋分部加總 SOTP 50%（Comparable 在分部層做）；情境權重 A 25%／B 50%／C 25%（皆 [判斷] 預設，Andy 可改，In 頁黃底）。主值＝讀法 2（自用 AI 價值中性），讀法 1 並列"
+VW["A1"] = '="Val — 目標價（股價日＋12 個月，'+'"&TEXT(roll_d2,"yyyy-mm-dd")&"'+'；評價日 2026-09-30）＝DCF 50%＋分部加總 SOTP 50%（Comparable 在分部層做）；情境權重 A 25%／B 50%／C 25%（皆 [判斷] 預設，Andy 可改，In 頁黃底）。主值＝讀法 2（自用 AI 價值中性），讀法 1 並列"'
 VW["A2"] = ("口徑（修正一）：DCF 的自由現金流扣股票薪酬（視為現金成本）、加自用 AI 影子效益（稅後），在帳融資租賃負債自權益橋扣除，推到目標價時點後扣期間股利；"
             "SOTP 的產品線 EBITDA 為股票薪酬加回口徑（與同業倍數同口徑），AI 基礎設施模組以自身 DCF（含資本支出與汰換）計價，同業倍數版列對照")
 VR_ = {}
@@ -1156,7 +1156,7 @@ vset("flb", "減：在帳融資租賃負債（評價日 2026-09-30）", ["=fl_va
 vset("oai", "加：OpenAI 持股（比例 × 估值 ×（1 − 流動性折價））", ["=oai_v"] * 3, "#,##0.0", "Anthropic 持股另計於下一列")
 vset("ioth", "加：OpenAI 以外的非營業投資（Anthropic 以市價、其餘帳面）", ["=inv_oth"] * 3, "#,##0.0", "10-Q 附註 4：上市權益 2.665＋公司債 1.620＋衡量替代 12.4，其中估計屬 Anthropic 的部分改用市價（In 頁 ant_v）")
 vset("ps0", "DCF 每股價值（評價日）", sc3("ps0"), "#,##0.00", "÷ FY27Q1 稀釋加權股數")
-vset("dcf12", "DCF 情境價值推到 12 個月後（×（1＋ke）^t − 期間股利）", sc3("dcf12"), "#,##0.00", "t＝2026-09-30 → 2027-10-29；扣 FY2027 第二至第四季與 FY2028 第一季股利")
+vset("dcf12", "DCF 情境價值推到 12 個月後（×（1＋ke）^t − 期間股利）", sc3("dcf12"), "#,##0.00", '="t＝2026-09-30 → "&TEXT(roll_d2,"yyyy-mm-dd")&"；扣 FY2027 第二至第四季與 FY2028 已付的 "&roll_div_q&" 季股利"')
 r_dcf12 = VR_["dcf12"]
 vset("dcftp", "DCF 目標價（情境加權）", [f"=w_A*B{r_dcf12}+w_B*C{r_dcf12}+w_C*D{r_dcf12}"], "#,##0.00", "Σ 情境權重 × 情境價值")
 vset("wacc", "WACC／永續成長率", ["=wacc", "=g_tv"], "0.00%", "WACC＝In 頁（CAPM，Blume β）；g＝In 頁")
@@ -1172,7 +1172,7 @@ for k, lab, m in SOTPL:
         VW[f"E{r_}"] = f"={m}"; VW[f"E{r_}"].number_format = "0.00"
 vset("sev", "分部加總 EV", sc3("sev"), "#,##0.0", "US$B")
 vset("sbr", "加：淨現金（FY2027 年底）＋OpenAI 持股 − 在帳融資租賃負債＋期間非 AI 自由現金流", sc3("sbr"), "#,##0.0", "期間＝FY2027 年底 → 目標價時點（修正三）")
-vset("sotp", "分部加總每股價值（目標價時點）", sc3("sotp"), "#,##0.00", "÷ FY2027 年底稀釋股數；扣 FY2028 第一季股利（修正二）")
+vset("sotp", "分部加總每股價值（目標價時點）", sc3("sotp"), "#,##0.00", "÷ FY2027 年底稀釋股數；扣 FY2028 到目標價時點已付的股利（修正二）")
 r_sotp = VR_["sotp"]
 vset("comp", "Comparable 目標價（市場主流同業法）", [f"=w_A*B{r_sotp}+w_B*C{r_sotp}+w_C*D{r_sotp}"], "#,##0.00", "＝分部加總（SOTP）情境加權；同業倍數見 In 頁 B 節與 E 欄")
 vset("aicmp", "對照：Azure AI 以同業倍數計（NTM EBITDA × 6×；v0.3 初版口徑）", sc3("ne_azai_cmp"), "#,##0.0", "F3：AI 腿不再用 EBITDA × 倍數（忽略資本密集度）；差額見報告")
@@ -1203,7 +1203,7 @@ vset("pe28", "現價 ÷ FY2028 EPS（模型）", [f"=px/{BL[s].ref('eps', 2028)}
 vset("tpe28", "加權目標價 ÷ FY2028 EPS（基準）", [f"={B3('tp')}/{BL['B'].ref('eps', 2028)}"], "0.0")
 vset("meth", "目標價方法", None, "@")
 VW[f"B{VR_['meth']}"] = ("DCF：評價用自由現金流（營業現金流 − 股票薪酬 − 公司口徑資本支出＋自用 AI 影子效益稅後），WACC（CAPM：rf 5.00%（2026-10-26，沿用 v0.3）、Blume β、ERP 5%；kd＝rf＋10 年期 AAA 利差；負債含融資租賃），"
-                         "FY2027–FY2032 明確期（FY2029 後 MW 新增速度收斂），永續期 NOPAT ×（1 − g ÷ WACC）÷（WACC − g），g 3%；評價日 2026-09-30（FY2027 只計第二至第四季），以股東權益成本 ke 推到 2027-10-29 並扣期間股利（v0.3.12 起；淨現金扣受限短期投資 4.0、加 OpenAI 以外非營業投資 16.685）。"
+                         "FY2027–FY2032 明確期（FY2029 後 MW 新增速度收斂），永續期 NOPAT ×（1 − g ÷ WACC）÷（WACC − g），g 3%；評價日 2026-09-30（FY2027 只計第二至第四季），以股東權益成本 ke 推到目標價時點（股價日＋12 個月）並扣期間股利（v0.3.12 起；淨現金扣受限短期投資 4.0、加 OpenAI 以外非營業投資 16.685）。"
                          f"SOTP：AI 基礎設施模組 DCF；Azure 其他 {PXC['median']['value']}×（非 AI 雲端 8 家）、M365 cloud／授權／產業／Frontier {PXP['medians']['sw']}×（企業軟體 5 家，不含 MSFT）、搜尋與廣告 {PXA['median']['value']}×（6 家）、"
                          f"XBOX {PXP['medians']['game']}×（遊戲 3 家 TTM）、Windows {PXP['medians']['pc']}×（PC 3 家 TTM；同業倍數為 2026-11-20 換價：企業軟體的 ORCL、CRM 已分離淨負債，其餘同業 repo 內無市值，仍為倍數 × 收盤比的整體縮放〔近似〕），乘目標價時點 NTM EBITDA（股票薪酬加回）；加 FY2027 年底淨現金、FY2027 年底到目標價時點的非 AI 自由現金流與 OpenAI 持股（24% × 852 ×（1 − 20%）；10-Q FY27Q1）、減在帳融資租賃負債。")
 for k in ("dcftp", "comp", "tp"):
@@ -1276,7 +1276,7 @@ ALT = [
     ("情境 A 擴產也等比例加快（FY2028 起 × k_A ÷ k_B）", {"A": (dict(pmul="(k_A/k_B)"), {})}, None),
     ("NonNV 舊口徑（Maia 以 GB300 × 1.0；C10 依此重解）", {s: (dict(nonnv="0", pace="pace_nv0"), {}) for s in SC}, None),
     ("NonNV 舊口徑（Maia 以 GB300 × 1.0；MW 速度不重解）", {s: (dict(nonnv="0"), {}) for s in SC}, None),
-    ("目標價時點改 2028-01-27（工作單字面「目標價日 +1 季」）", {s: ({}, dict(t_roll="((tgt_alt-roll_d1)/days_yr)", w_ntm="((fy28_end-tgt_alt)/days_yr)", t_stub="((tgt_alt-stub_d0)/days_yr)", rdq="2")) for s in SC}, None),
+    ("目標價時點再晚一季（股價日＋15 個月）", {s: ({}, dict(t_roll="((tgt_alt-roll_d1)/days_yr)", w_ntm="((fy28_end-tgt_alt)/days_yr)", t_stub="((tgt_alt-stub_d0)/days_yr)", rdq="(IF(tgt_alt>=DATE(2027,9,10),1,0)+IF(tgt_alt>=DATE(2027,12,10),1,0)+IF(tgt_alt>=DATE(2028,3,10),1,0)+IF(tgt_alt>=DATE(2028,6,10),1,0))")) for s in SC}, None),
     ("OpenAI 持股 25%（FY2026 10-K；v0.3 主值）", {s: ({}, dict(oai="(oai_stake26*oai_val*(1-liq_disc))")) for s in SC}, None),
     ("OpenAI 持股 27%（重組時比例）", {s: ({}, dict(oai="(oai_stake_hi*oai_val*(1-liq_disc))")) for s in SC}, None),
     ("OpenAI 持股 27%、無流動性折價", {s: ({}, dict(oai="(oai_stake_hi*oai_val)")) for s in SC}, None),
@@ -1323,8 +1323,9 @@ for k, lab, grp, ex in (("mw_ext_26", "FY2026 年底在役對外 AI MW", "命題
                         ("al_ind", "SOTP 利益率分配：Industry", "評價：SOTP 分配", ""), ("al_fro", "SOTP 利益率分配：Frontier", "評價：SOTP 分配", ""),
                         ("al_srch", "SOTP 利益率分配：Search and advertising", "評價：SOTP 分配", "")):
     RCASES += _rc(k, lab, grp, ex)
-# 本專案自己的 Anthropic 目標價（閱讀頁登錄清單）：只作並列，不進主值
-ANT_OWN = next(float(x["value"]) for x in json.load(open(os.path.join(ROOT, "markets", "stock_pages", "ledger", "anthropic.json"), encoding="utf-8")) if x.get("label") == "加權目標價" and x.get("fig") == "橫幅")
+# 本專案自己的 Anthropic 目標價（anthropic/dist 現行成品）：只作並列，不進主值
+sys.path.insert(0, HERE); import peers_evsep as _EVS  # noqa: E402
+ANT_OWN = _EVS.ant_tp()
 RCASES.append(("ant_v", "本專案目標價", "Anthropic 持股改用本專案自己的目標價（不用市價）", "評價：Anthropic 持股", [("ant_v", f"=ant_shs*{ANT_OWN}*(1-ant_disc)")], f"市價 → {ANT_OWN:.2f} 美元"))
 _SP = ARGS.sens or os.path.join(HERE, "data", "sens_v040_20261225.json")
 SENSJ = json.load(open(_SP, encoding="utf-8")) if (os.path.exists(_SP) and not ARGS.set) else {}
@@ -1579,7 +1580,7 @@ SO.column_dimensions["B"].width = 90; SO.column_dimensions["C"].width = 22; SO.c
 # =====================================================================================
 RD = WS["README"]
 RB = BL["B"]
-RD["A1"] = "Microsoft（MSFT）個股模型 v0.4.0 — 命題＋官方營收分部 → 損益表（2026-12-25；v0.4.0 修正：FY2027 套用公司指引、Copilot 扣抵寫法、Anthropic 改市價、情境 C 資本支出跟著營收縮、Oracle 與 Salesforce 倍數統一；v0.3.12 DCF 推移改 ke、非營業投資 16.685 計入、受限短期投資 4.0 扣除〔Gemini G-A01 第 18 批〕；v0.3.11：v0.3.11 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7；Microsoft 自身、ORCL、CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.3.10 只換現價為 2026-11-20 收盤 484.52〔工作單 px1120〕與同業倍數，其餘輸入不變；v0.3.9 只換現價為 2026-11-13 收盤 523.88〔工作單 px1113〕；v0.3.8 只改展示層並新增 RevDCF、Coord 頁與標準損益表〔個股 HTML 版面規格 v1.3；三層協調 C0 實績對帳〕，數值不變；v0.3.7 只換現價為 2026-11-05 收盤 535.93；v0.3.6 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；數值同 v0.3.1〔2026-10-29 季度滾動〕；資料截至 FY27Q1〔2026-09-30〕；評價日 2026-09-30、目標價時點 2027-10-29）"
+RD["A1"] = "Microsoft（MSFT）個股模型 v0.4.0 — 命題＋官方營收分部 → 損益表（2026-12-25；v0.4.0 修正：FY2027 套用公司指引、Copilot 扣抵寫法、Anthropic 改市價、情境 C 資本支出跟著營收縮、Oracle 與 Salesforce 倍數統一；v0.3.12 DCF 推移改 ke、非營業投資 16.685 計入、受限短期投資 4.0 扣除〔Gemini G-A01 第 18 批〕；v0.3.11：v0.3.11 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7；Microsoft 自身、ORCL、CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.3.10 只換現價為 2026-11-20 收盤 484.52〔工作單 px1120〕與同業倍數，其餘輸入不變；v0.3.9 只換現價為 2026-11-13 收盤 523.88〔工作單 px1113〕；v0.3.8 只改展示層並新增 RevDCF、Coord 頁與標準損益表〔個股 HTML 版面規格 v1.3；三層協調 C0 實績對帳〕，數值不變；v0.3.7 只換現價為 2026-11-05 收盤 535.93；v0.3.6 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；數值同 v0.3.1〔2026-10-29 季度滾動〕；資料截至 FY27Q1〔2026-09-30〕；評價日 2026-09-30、目標價時點＝股價日＋12 個月）"
 RD["A2"] = "工作表：README → In → Q → Thesis → Seg → PL → CF → Val → Recon → Sens → Sources。金額十億美元；財年 6 月結束（FY2027＝2026-07～2027-06）"
 RD["A3"] = "命題：目標價大半由非 AI 本業（Office 訂閱、一般雲端、授權）撐住；AI 能否同時在 Azure（出租算力）與 Microsoft 365（Copilot）賺回翻倍的資本支出，決定往上還是往下。"
 RD["A4"] = "核心問題：FY2029 的 AI 增量營業利益能否覆蓋 AI 資本支出的資金成本（AI 增量 ROIC 對 WACC），且自由現金流不需停止回購。"
@@ -1644,7 +1645,7 @@ RD.cell(r, 1, "命題：AI 能否同時在 Azure（對外出租算力）與 Micr
 RD.cell(r, 1, "命題 1｜Azure 算力賺得回資金成本嗎：對外出租的 AI 算力（Azure AI）收入，扣掉營運成本與折舊後，報酬率是否高於資金成本（WACC）。"); r += 1
 RD.cell(r, 1, "命題 2｜整體 AI 投資賺得回資金成本嗎：加上 Copilot 與服務自家產品的自用算力，全部新增 AI 資產的報酬率（AI 增量 ROIC）在 FY2029 能否高於 WACC。"); r += 1
 RD.cell(r, 1, "命題 3｜現金流撐得住、每股值多少：資本支出翻倍期間，自由現金流能否不舉債、不減回購；把 AI 折舊算進去後，每股價值是否高於現價。"); r += 1
-RD.cell(r, 1, f'="重點 1｜合理價值明顯低於現價，投資建議"&{V_("rec")}&"：我們估約 12 個月後（2027-10-29）每股約 "&TEXT({V_("tp")},"0")&" 美元（三情境加權），比現價 "&TEXT(px,"0.00")&" 低 "&TEXT(-{V_("up")},"0%")&"。'
+RD.cell(r, 1, f'="重點 1｜合理價值明顯低於現價，投資建議"&{V_("rec")}&"：我們估約 12 個月後（"&TEXT(roll_d2,"yyyy-mm-dd")&"）每股約 "&TEXT({V_("tp")},"0")&" 美元（三情境加權），比現價 "&TEXT(px,"0.00")&" 低 "&TEXT(-{V_("up")},"0%")&"。'
               f'未來現金流折現（DCF）約 "&TEXT({V_("dcftp")},"0")&"、分部加總約 "&TEXT({V_("comp")},"0")&" 各占一半（分部加總裡非 AI 產品線用同業倍數，AI 基礎設施模組用自身現金流折現、含讀法 2 的自用 AI 影子價值）；'
               f'樂觀、基準、保守三種情境約 "&TEXT(Val!B{VR_["tps"]},"0")&"、"&TEXT(Val!C{VR_["tps"]},"0")&"、"&TEXT(Val!D{VR_["tps"]},"0")&"，都低於現價。市場分析師平均目標價約 "&TEXT(cons_tp,"0")&"（2026-10-27，財報前）。"'); r += 1
 RD.cell(r, 1, f'="重點 2｜AI 收入快速成長，但折舊墊高、帳面利潤率下滑：基準情境 AI 折舊從 FY2026 約 "&{_E(2026)}&" 億美元增至 FY2029 約 "&{_E(2029)}&" 億，合併營業利益率（財報口徑）從 "&TEXT({RB.ref("oim", 2026)},"0.0%")&" 降到 "&TEXT({RB.ref("oim", 2029)},"0.0%")&"；'

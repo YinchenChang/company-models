@@ -42,8 +42,8 @@ def extra_msft(k, D):
     x, w = N("重點", "AI 增量報酬率 FY2029（基準）", "Thesis", f"H{r('Thesis', 'AI 增量 ROIC（評價口徑', nth=1)}"), D["wacc"]
     why = (f"<b>為什麼{D['rate']}：撐住目標價的是本業，不是 AI。</b>分部加總的企業價值有 {pct(nonai, 0)} 來自 Office 訂閱、一般雲端、授權等非 AI 業務；AI 投資在 FY2029 的報酬率 {pct(x, 1)}，還低於資金成本 {pct(w, 1)}。"
            f"Copilot 每年新增座席多一半或少一半，目標價是 {f(hi, 0)} 或 {f(lo, 0)} {UN}：方向一致，但影響不大。")
-    return dict(why=why, own=f"非 AI 業務全部改用 Microsoft 自己的倍數是 {f(own, 0)} {UN}（{rating(U(own))}）。", ant=f"持有的 Anthropic 以 {f(apx, 2)} {UN}市價計、折價 20%，約 {f(ant, 0)} {MU}；公司沒有公布股數，這是估計。",
-                event="沒有查到已簽約、會改變股數或業務範圍的併購或分割。",
+    return dict(why=why, own=f"非 AI 業務全部改用 Microsoft 自己的倍數是 {f(own, 0)} {UN}（{rating(U(own))}）。", ant=f"持有的 Anthropic 以 {f(apx, 2)} {UN}市價打八折計（大約只夠付處分稅），約 {f(ant, 0)} {MU}；公司沒有公布股數，這是估計。",
+                edge=True, event="",
                 watch="Azure 年增率（公司指引下一季 49–50%）、Windows 是否如公司所說續減三成多、Copilot 付費座席、資本支出指引。",
                 cons="共識是 10 月財報前的數字")
 
@@ -64,7 +64,7 @@ def extra_amzn(k, D):
     j = r("Recon", "AWS 年增 FY2028"); g28 = N("重點", "AWS 2028 年增（基準）", "Recon", f"D{j}")
     why = (f"<b>為什麼{D['rate']}：撐住目標價的是零售、廣告與一般雲端，不是 AI。</b>這三塊占分部加總企業價值 {pct(nonai, 0)}。AWS 2027、2028 年成長模型用 {pct(g27, 0)}、{pct(g28, 0)}，低於公司說的「兩年都 40% 以上」，是刻意保守。"
            f"AWS 其他的成長起點若改回舊寫法，目標價是 {f(old, 0)} {UN}（{rating(U(old))}）。")
-    return dict(why=why, own="", ant=f"持有的 Anthropic 34.8 億股以 {f(apx, 2)} {UN}市價計、折價 20%（鎖定到 2027 年 11 月，處分要繳稅），約 {f(ant, 0)} {MU}，每股約 {f(ps, 0)} {UN}；改用本專案自己的 Anthropic 目標價，目標價是 {f(own, 0)} {UN}（{rating(U(own))}）。",
+    return dict(why=why, own="", ant=f"持有的 Anthropic 34.8 億股以 {f(apx, 2)} {UN}市價打八折計（大約只夠付處分稅），約 {f(ant, 0)} {MU}，每股約 {f(ps, 0)} {UN}；它也是 AWS 的大客戶，兩邊會一起漲跌。改用本專案自己的 Anthropic 目標價，Amazon 是 {f(own, 0)} {UN}（{rating(U(own))}）。",
                 event="已簽約收購 Globalstar（約 109 億美元，預計 2027 年完成），模型沒有計入。",
                 watch="AWS 成長能不能守在三成以上、第四季營業利益（公司指引 285–335 億美元）、資本支出指引、Anthropic 股價。",
                 cons="共識是 10 月財報後的數字")
@@ -79,7 +79,7 @@ CFG = {
                  biz="AWS 的 AI 容量（自研晶片 Trainium 加 NVIDIA）出租給客戶；零售與廣告是現金來源",
                  seg_note="AWS 的 AI 是模型的命題子列（在役 AI 容量 × 每單位容量年收入），不是公司揭露的分部；AWS 其他＝AWS 減去它。",
                  inval="AWS 的 AI 營收與營業利益率、每單位 AI 容量的租金相對持有成本的倍數、資本支出指引、零售本業利益率。",
-                 limits=["AWS 的 AI 營收、在役 AI 容量與對外出租比例是模型推估，公司沒有這樣揭露。", "自用 AI 的價值是判斷（基準假設價值中性）。", "2026 年淨利含業外的持股評價利益（模型預測期設為 0），2027 年每股盈餘因此比 2026 年低。"]),
+                 limits=["AWS 的 AI 營收、在役 AI 容量與對外出租比例是模型推估，公司沒有這樣揭露。", "自用 AI 的價值是判斷（基準假設價值中性）。", "2026 年淨利含業外的持股評價利益（模型預測期設為 0），2027 年每股盈餘因此比 2026 年低。", "零售的同業倍數由 Walmart 一家決定，而零售占分部加總約三分之一。", "Anthropic 的 34.8 億股含還沒轉換的可轉換票據，轉換受持股上限限制；只算已轉換的股數，評等不變（敏感度表）。持股打八折只對應處分稅，鎖定期與大額賣出的壓價沒有另外打折。"]),
     "msft": dict(extra=extra_msft, P="Microsoft", glob="microsoft/dist/*Microsoft個股模型_v*.xlsx", code="MSFT", title="Microsoft（MSFT）", fy=True, eps_lab="EPS（財報口徑", sens=("C", "E"),
                  tpS="情境目標價（DCF 50%＋SOTP 50%）", dcfS="DCF 情境價值推到 12 個月後", sotpS="分部加總每股價值（目標價時點）", term="永續價值占比", wts=("In", "情境權重 {}", "B", "E"), wacc="WACC／永續成長率",
                  r1=("Sens", "讀法 1（自用 AI 只計成本）", "C"), vol=[("量：AI 容量只照可辨識站點的速度新增", "MW 速度：Epoch 可辨識站點"), ("量：AI 容量新增速度 +20%", "MW 速度 +20%")],
@@ -88,7 +88,8 @@ CFG = {
                  biz="AI 能否同時在 Azure（出租算力）與 Microsoft 365（Copilot 應用）變現，撐得起大幅增加的資本支出",
                  seg_note="Azure 的 AI 是模型的命題子列，不是公司揭露的分部。",
                  inval="Azure 的 AI 營收、AI 增量報酬相對資金成本、資本支出指引、買回庫藏股是否放慢。",
-                 limits=["Azure 的 AI 營收、Copilot 營收與 AI 容量是模型推估，公司沒有這樣揭露。", "自用 AI 的價值是判斷（基準假設價值中性）；只計成本時目標價低很多。", "持有的 OpenAI 股權按模型設定的估值與比例計入；Anthropic 股數公司沒有公布，是用帳面推估。"]),
+                 limits=["Azure 的 AI 營收、Copilot 營收與 AI 容量是模型推估，公司沒有這樣揭露。", "自用 AI 的價值是判斷（基準假設價值中性）；只計成本時目標價低很多。", "持有的 OpenAI 股權按模型設定的估值與比例計入；Anthropic 股數公司沒有公布，是用帳面推估，打八折只對應處分稅。",
+                         "Copilot 賣得比參考路徑多會加分，前提是多賣的座席用既有算力就能服務；如果要另買算力，加分會變小。", "保守情境的 AI 模組是負值，和「自用 AI 價值等於成本」不衝突：這個情境的 Copilot 賣得比參考路徑少，而且租金低於持有成本，每多租一單位就虧。", "授權業務 FY2027 後三季都用 −7%，但公司指引只講到下一季，後兩季是延伸假設；Windows 是公司說全年都會這樣。"]),
     "googl": dict(P="Alphabet", glob="alphabet/dist/*Alphabet個股模型_v*.xlsx", code="GOOGL", title="Alphabet（GOOGL）", fy=False, eps_lab="EPS（GAAP 稀釋", sens=("D", "E"),
                   tpS="情境目標價（A／B／C", dcfS="DCF 情境價值推到 12 個月後（主值）", sotpS="分部加總每股價值（主值", term="DCF 終值占 EV", wts=("In", "情境權重 {}", "B", "E"), wacc="WACC（＋wacc_adj",
                   r1=("Val", "讀法 1（自用 AI 只計成本）：目標價", "B"), vol=[("量：AI 容量新增速度低案", "AI MW 新增速度：低"), ("量：AI 容量新增速度高案", "AI MW 新增速度：高")],
@@ -407,7 +408,10 @@ def build(key, argv):
               + ("AI 容量建得快或慢都不改變評等。" if vol_same else "AI 容量的新增速度會影響評等。") + (f"只把分母換成最新收盤是 {spct(up2)}（目標價未隨新股價重算，不構成評等變更）。" if px2 and rate2 != rate else "") + f"{gate_span} 自由現金流扣股利 {fmt(gate[1], 0)} {MU}。</p>")
     if X:
         same = rating(U(tp_dcf)) == rating(U(tp_sotp))
-        banner = (f"<p>{P} 現價 {fmt(px, 2)} {UN}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}。<b>{r1_txt}。</b>"
+        r1x = rating(U(tp_r1))
+        edge = f"<b>在門檻上，{rate}與{r1x}都站得住，不宜單獨作為方向依據：</b>" if X.get("edge") and r1x != rate else ""
+        r1b = r1_txt if not edge else f"離{r1x}線只差 {pct(-need_dn, 1)}，{r1_txt}"
+        banner = (f"<p>{P} 現價 {fmt(px, 2)} {UN}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}。{edge}<b>{r1b}。</b>"
                   f"兩種估值方法{'一致' if same else '不一致'}：只看現金流折現 {fmt(tp_dcf, 0)}（{rating(U(tp_dcf))}），只看同業倍數 {fmt(tp_sotp, 0)}（{rating(U(tp_sotp))}）。{X['event']}</p>")
     assert textlen(banner) <= 200, textlen(banner)
     obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，相對現價 {spct(up)}" + (f"；只把分母換成最新收盤 {fmt(px2, 2)} {UN}是 {spct(up2)}" + (f"（照門檻是{rate2}，但目標價是用舊股價與同業報價算的，沒有隨新股價重算，所以不構成評等變更）。" if rate2 != rate else "。") if px2 else "。") + edge_txt,
