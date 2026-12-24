@@ -1,6 +1,6 @@
 folder,name,version,date,model_version,price_date,source_file,home
 adobe,Adobe,v2.1,20261223,v0.3,2026-12-18,20261223_Adobe_個股閱讀頁_v2.1.html,AI 軟體地圖
-advantest,Advantest,v2.2,20261219,v0.7.9,2026-12-18,20261219_Advantest_個股閱讀頁_v2.2.html,AI 算力地圖
+advantest,Advantest,v2.3,20261225,v0.8,2026-12-23,20261225_Advantest_個股閱讀頁_v2.3.html,AI 算力地圖
 alphabet,Alphabet,v2.2,20261225,v0.3.14,2026-12-23,20261225_Alphabet_個股閱讀頁_v2.2.html,AI 算力地圖
 amat,應用材料,v2.2,20261219,v0.4.9,2026-12-18,20261219_應用材料_個股閱讀頁_v2.2.html,AI 算力地圖
 amazon,Amazon,v2.2,20261225,v0.4.0,2026-12-23,20261225_Amazon_個股閱讀頁_v2.2.html,AI 算力地圖
@@ -18,7 +18,7 @@ crdo,Credo,v2.3,20261225,v0.5,2026-12-23,20261225_Credo_個股閱讀頁_v2.3.htm
 crowdstrike,CrowdStrike,v2.1,20261222,v0.3.1,2026-12-18,20261222_CrowdStrike_個股閱讀頁_v2.1.html,AI 軟體地圖
 cyberagent,CyberAgent,v2.1,20261224,v0.2.1,2026-12-23,20261224_CyberAgent_個股閱讀頁_v2.1.html,AI 軟體地圖
 dell,Dell,v2.3,20261225,v0.4.0,2026-12-23,20261225_Dell_個股閱讀頁_v2.3.html,AI 算力地圖
-disco,Disco,v2.1,20261219,v0.3.8,2026-12-18,20261219_Disco_個股閱讀頁_v2.1.html,AI 算力地圖
+disco,Disco,v2.2,20261225,v0.4,2026-12-23,20261225_Disco_個股閱讀頁_v2.2.html,AI 算力地圖
 emc,台光電,v2.1,20261219,v0.5.7,2026-12-18,20261219_台光電_個股閱讀頁_v2.1.html,AI 算力地圖
 foxconn,鴻海,v2.1,20261219,v0.4.9,2026-12-18,20261219_鴻海_個股閱讀頁_v2.1.html,AI 算力地圖
 gce,金像電,v2.1,20261219,v0.3.8,2026-12-18,20261219_金像電_個股閱讀頁_v2.1.html,AI 算力地圖
