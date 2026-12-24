@@ -38,104 +38,119 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>Oracle（ORCL）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做）｜模型 v0.6.2｜現價日 2026-12-18｜金額：美元；會計年度到 5 月底（FY2027＝2026 年 6 月至 2027 年 5 月）</p></header><!--PXNOW--><div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid #b8480f;border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6"><b>最新價格（自動更新）</b>　收盤 <b>117.82</b> 美元（2026-12-23）｜目標價 <b>60.46</b> 美元（模型 v0.6.2）｜上檔空間 <b>−48.7%</b>｜評等 <b style="color:#b8480f">放空</b><div style="font-size:13.5px;color:#5f6368;margin-top:4px">目標價是模型用 2026-12-18 的股價算的（每週重算者下次換價時更新），之後同業股價的變動還沒反映；下方內文寫於現價日 2026-12-18；現價、上檔空間與評等以本框為準。</div></div><!--/PXNOW-->
-<div class="banner"><span class="rt">放空</span><p>Oracle 現價 120.46 美元（2026-12-18），模型加權目標價 <b>60.46 美元（−49.8%）</b>，放空，離強力放空只差 0.23 美元。AI 算力的報酬（基準 FY2029 2.0%）低於資金成本 10.8%；現價要成立，長約價格得是模型的 1.6 倍。</p></div>
-<div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">120.46 <span class="u">美元</span></div><div class="n">2026-12-18 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">60.46 <span class="u">美元</span></div><div class="n">上檔 −49.8%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">39.71 <span class="u">美元</span></div><div class="n">資金成本 10.8%</div></div><div class="tile"><div class="k">分部加總</div><div class="v">81.21 <span class="u">美元</span></div><div class="n">OCI AI 以模組現金流折現</div></div><div class="tile"><div class="k">AI 增量投資報酬</div><div class="v">2.0% <span class="u"></span></div><div class="n">基準 FY2029</div></div><div class="tile"><div class="k">變成強力放空的目標價</div><div class="v">60.23 <span class="u">美元</span></div><div class="n">只差 0.23</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：放空，貼近強力放空。</b>加權目標價 60.46 美元，比現價低 49.8%；強力放空門檻 60.23，只差 0.23 美元，現價漲到 120.92 以上就會跨過。</li><li><b>為什麼看空：AI 算力賺的錢被折舊與租金吃掉。</b>本庫主軸對 AI 硬體年新增量偏空（本庫 Siliconomics 基準，日曆年 2028 年加速器顆數約為原始規劃的 65%），但看空 Oracle 靠的是報酬，不是量：基準 FY2029 OCI AI 營收 790 億美元，營業利益率 7.5%，AI 增量投資報酬 2.0%，低於資金成本 10.8%。帳上租賃 530 億、另有 2,630 億未起租承諾，容量縮了租金照付；FY2027–FY2030 外部融資 294 億，超過公司說的上限 200 億。</li><li><b>市場怎麼定價。</b>只靠長約價格撐現價，每 MW-IT 一年要 15.50 百萬美元，模型證據值 9.70；市場照公司 OCI 路徑與 RPO 定價（推論），模型 FY2029 OCI 營收只有公司路徑的 84%。</li><li><b>上檔靠什麼。</b>長約價格到 12.64 才回到中立；AI 設備壽命改 7 年（目標價 71.5）仍是放空；長約價格目前沒有 Oracle 自己的證據 [Assumed]。</li><li><b>最需要觀察：</b>季報的 OCI 營收與 AI 利用率能否高於樂觀情境；新簽長約的每 MW 價格；未起租租約的起租進度與新融資規模（FY2028 缺口最大）。</li></ol></div>
+<header><h1>Oracle（ORCL）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.1（2026-12-25 修正版：每 MW 年收入改用公司自己的營收與訂單，不再借 IREN 的合約）｜模型 v0.7.0｜現價日 2026-12-23｜金額：美元；會計年度到 5 月底（FY2027＝2026 年 6 月至 2027 年 5 月）</p></header>
+<div class="banner"><span class="rt">放空</span><p>現價偏貴，但<b>「放空」幾乎壓在中立的線上，把握很低</b>。目標價 <b>86.87 美元（−26.3%）</b>，對 2026-12-23 收盤 117.82；中立門檻 88.37，只差 1.49 美元。本版改用 Oracle 自己的營收與訂單換算 AI 算力的價格，不再借別家合約。</p></div>
+<div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">117.82 <span class="u">美元</span></div><div class="n">2026-12-23 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">86.87 <span class="u">美元</span></div><div class="n">上檔 −26.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">67.20 <span class="u">美元</span></div><div class="n">資金成本 10.8%</div></div><div class="tile"><div class="k">分部加總</div><div class="v">106.54 <span class="u">美元</span></div><div class="n">OCI AI 以模組現金流折現</div></div><div class="tile"><div class="k">AI 增量投資報酬</div><div class="v">9.8% <span class="u"></span></div><div class="n">基準 FY2029</div></div><div class="tile"><div class="k">回到中立的目標價</div><div class="v">88.37 <span class="u">美元</span></div><div class="n">只差 1.49</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：放空，貼近中立。</b>目標價 86.87 美元，比現價低 26.3%；88.37 以上就是中立。舊版的放空（低 49%）靠借來的 IREN 合約價撐住，換成自己的數字後差距小了一半。</li><li><b>評等看一個數字：新增產能每 MW 一年收多少錢。</b>由公司訂單換算是 12.93 百萬美元，13.03 以上就是中立；改用媒體報導的 OpenAI 合約（13.33），目標價 92.80 美元、中立。</li><li><b>為什麼還是偏空：AI 算力有賺錢，但賺不回資金成本。</b>基準 FY2029 OCI AI 營收 1,010 億美元、營業利益率 28.3%，AI 增量投資報酬 9.8%，資金成本 10.8%；另有 2,630 億美元未起租承諾，容量縮了租金照付。</li><li><b>兩種估值方法不一致。</b>只看現金流折現 67.2 美元是放空，只看分部加總 106.5 美元是中立。現價要成立，新增產能得收 15.02 百萬美元。</li><li><b>最需要觀察：</b>季報的 OCI 營收與 AI 利用率；公司是否揭露 AI 合約價格或在役 MW；未起租租約的起租進度與 FY2028 的融資規模。</li></ol></div>
+<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價由 59.83 改為 <b>86.87</b>，上檔空間由 −49.2% 改為 <b>−26.3%</b>，評等仍是<b>放空</b>（同以 2026-12-23 收盤 117.82 計；模型 v0.6.2 → v0.7.0）。舊版把另一家公司 IREN 與 Microsoft 的合約價套在 Oracle 全部容量上，這個借來的數字撐住了放空。這次改用 Oracle 自己的營收與訂單，同時修正四項公司資料；有的往上、有的往下，合計是往上。評等還是放空，但離中立只差 1.5 美元。</p><div class="tw"><table><thead><tr><th>假設</th><th>修正前</th><th>修正後（低–高）</th><th>依據強度</th><th class="n">只改這一項的上檔</th></tr></thead><tbody><tr><td class="">每計費 MW 一年收多少錢（百萬美元）</td><td class="">全部容量 9.70：IREN 合約</td><td class="">既有機隊 9.68（公司上一季營收換算）；新增產能 12.93（11.89–16.0，公司訂單換算；媒體報導的 OpenAI 合約 13.33 並列）</td><td class="">公司數字換算；MW 是推估</td><td class="n">−29.9%</td></tr><tr><td class="">公司公布的 MW 是 IT 還是設施電力</td><td class="">設施，除以 1.2</td><td class="">IT，不再除（第一季末 2,543 → 2,885 MW）</td><td class="">公司法說直接證實一個站點，其他推論</td><td class="n">−52.5%</td></tr><tr><td class="">現貨占計費產能</td><td class="">10%</td><td class="">2%（0–5%）</td><td class="">公司稱 98% 已簽約</td><td class="n">−57.0%</td></tr><tr><td class="">非 AI 資本支出占非 AI 營收</td><td class="">8%</td><td class="">13%（8–15%）</td><td class="">FY2024 實績</td><td class="n">−51.8%</td></tr><tr><td class="">非 AI 雲端 FY2027 年增</td><td class="">20%</td><td class="">約 41%（20–63%）</td><td class="">公司稱核心運算年增 63%，只套在那一塊</td><td class="n">−37.2%</td></tr></tbody></table></div><p><b>最脆弱的假設：</b>新增產能的合約價。模型 12.93，約 13.03 以上就是中立，差不到 1%；用媒體報導的 OpenAI 合約 13.33，目標價 92.80 美元（−21.2%，中立）。所以「放空」和「中立」在現有資料下分不開。</p><p><b>獨立挑戰：</b>由沒有參與製作的代理挑戰（進行中）</p></div><!--/FIXNOTE-->
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Oracle 已簽約的雲端合約（剩餘履約義務 RPO 638 十億美元，FY27 Q2 末，約一半來自 OpenAI／Stargate，二手報導）能不能以高於資金成本的報酬轉成營收與現金，同時不把資產負債表撐破。AI 算力營收＝已連網 MW × 計費比例 × 每 MW 年收入（Tokenomics 的持有成本 × 由長約價格類比來的定價倍數）；SaaS、授權、支援、硬體、服務各自依成長率推。會計年度 FY(t)＝t−1 年 6 月到 t 年 5 月；金額為美元。</p><section class="card" id="c0">
-<div class="kind">圖 1｜本頁最重要的一張</div><h2>現價要成立，AI 算力每 MW 一年要收多少錢？</h2>
-<p class="take"><b>15.50 百萬美元，是模型證據值 9.70 的 1.60 倍，也高於敏感度上限 12.72。</b>敏感度上限只夠把評等拉回中立（門檻 12.64），撐不到現價。模型在證據值下，基準情境 FY2029 的 AI 增量投資報酬 2.0%，低於資金成本 10.8%；看空靠的就是這個價差。</p>
-<svg viewBox="0 0 860 198" role="img">
-<line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
-<text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
-<line x1="392.5" x2="392.5" y1="34" y2="154" class="grid"/>
-<text x="392.5" y="170" class="tick" text-anchor="middle">5</text>
-<line x1="525.0" x2="525.0" y1="34" y2="154" class="grid"/>
-<text x="525.0" y="170" class="tick" text-anchor="middle">10</text>
-<line x1="657.5" x2="657.5" y1="34" y2="154" class="grid"/>
-<text x="657.5" y="170" class="tick" text-anchor="middle">15</text>
-<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
-<text x="790.0" y="170" class="tick" text-anchor="middle">20</text>
-<text x="790" y="190" class="unit" text-anchor="end">單位：百萬美元／MW-IT·年</text>
-<text x="252" y="53" class="lab" text-anchor="end">模型證據值（類比他家長約）</text>
-<rect x="260.0" y="39" width="257.0" height="20" rx="2" fill="#f47230" data-tip="模型證據值（類比他家長約）｜9.70 百萬美元／MW-IT·年"/>
-<text x="523.0" y="53" class="val">9.70</text>
-<text x="252" y="83" class="lab" text-anchor="end">敏感度上限</text>
-<rect x="260.0" y="69" width="337.2" height="20" rx="2" fill="#9aa0a6" data-tip="敏感度上限｜12.7 百萬美元／MW-IT·年"/>
-<text x="603.2" y="83" class="val">12.7</text>
-<text x="252" y="113" class="lab" text-anchor="end">評等翻中立所需</text>
-<rect x="260.0" y="99" width="334.9" height="20" rx="2" fill="#9aa0a6" data-tip="評等翻中立所需｜12.6 百萬美元／MW-IT·年"/>
-<text x="600.9" y="113" class="val">12.6</text>
-<text x="252" y="143" class="lab" text-anchor="end">現價成立所需</text>
-<rect x="260.0" y="129" width="410.9" height="20" rx="2" fill="#191919" data-tip="現價成立所需｜15.5 百萬美元／MW-IT·年"/>
-<text x="676.9" y="143" class="val">15.5</text>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Oracle 已簽約的雲端合約（剩餘履約義務 RPO 638 十億美元，FY27 Q2 末，約一半來自 OpenAI／Stargate，二手報導）能不能以高於資金成本的報酬轉成營收與現金，同時不把資產負債表撐破。AI 算力營收＝已連網 MW × 計費比例 × 每 MW 年收入：既有機隊用 Oracle 自己上一季的營收換算，新增產能用公司訂單（RPO）換算；SaaS、授權、支援、硬體、服務各自依成長率推。會計年度 FY(t)＝t−1 年 6 月到 t 年 5 月；金額為美元。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>新增的 AI 算力，每 MW 一年要收多少錢？</h2>
+<p class="take"><b>公司訂單換算是 12.93 百萬美元，評等的分界線是 13.03，只差 0.8%；所以現在的「放空」幾乎壓在線上。</b>改用媒體報導的 OpenAI 合約換算（13.33），目標價是 92.80 美元、評等中立。現價要成立則要 15.02，是模型的 1.16 倍。舊版拿另一家公司 IREN 的 9.70 套在全部容量上，本版已改。</p>
+<svg viewBox="0 0 860 318" role="img">
+<line x1="280.0" x2="280.0" y1="34" y2="274" class="grid zero"/>
+<text x="280.0" y="290" class="tick" text-anchor="middle">0</text>
+<line x1="407.5" x2="407.5" y1="34" y2="274" class="grid"/>
+<text x="407.5" y="290" class="tick" text-anchor="middle">5</text>
+<line x1="535.0" x2="535.0" y1="34" y2="274" class="grid"/>
+<text x="535.0" y="290" class="tick" text-anchor="middle">10</text>
+<line x1="662.5" x2="662.5" y1="34" y2="274" class="grid"/>
+<text x="662.5" y="290" class="tick" text-anchor="middle">15</text>
+<line x1="790.0" x2="790.0" y1="34" y2="274" class="grid"/>
+<text x="790.0" y="290" class="tick" text-anchor="middle">20</text>
+<text x="790" y="310" class="unit" text-anchor="end">單位：百萬美元／計費 MW·年</text>
+<text x="272" y="53" class="lab" text-anchor="end">既有機隊（自己上一季的營收換算）</text>
+<rect x="280.0" y="39" width="246.8" height="20" rx="2" fill="#9aa0a6" data-tip="既有機隊（自己上一季的營收換算）｜9.68 百萬美元／計費 MW·年"/>
+<text x="532.8" y="53" class="val">9.68</text>
+<text x="272" y="83" class="lab" text-anchor="end">新增產能：保守讀法</text>
+<rect x="280.0" y="69" width="303.3" height="20" rx="2" fill="#257de0" data-tip="新增產能：保守讀法｜11.9 百萬美元／計費 MW·年"/>
+<text x="589.3" y="83" class="val">11.9</text>
+<text x="272" y="113" class="lab" text-anchor="end">新增產能：公司訂單換算（模型採用）</text>
+<rect x="280.0" y="99" width="329.8" height="20" rx="2" fill="#f47230" data-tip="新增產能：公司訂單換算（模型採用）｜12.9 百萬美元／計費 MW·年"/>
+<text x="615.8" y="113" class="val">12.9</text>
+<text x="272" y="143" class="lab" text-anchor="end">評等的分界線</text>
+<rect x="280.0" y="129" width="332.4" height="20" rx="2" fill="#9aa0a6" data-tip="評等的分界線｜13.0 百萬美元／計費 MW·年"/>
+<text x="618.4" y="143" class="val">13.0</text>
+<text x="272" y="173" class="lab" text-anchor="end">媒體報導的 OpenAI 合約</text>
+<rect x="280.0" y="159" width="340.0" height="20" rx="2" fill="#f47230" data-tip="媒體報導的 OpenAI 合約｜13.3 百萬美元／計費 MW·年"/>
+<text x="626.0" y="173" class="val">13.3</text>
+<text x="272" y="203" class="lab" text-anchor="end">現價成立所需</text>
+<rect x="280.0" y="189" width="382.9" height="20" rx="2" fill="#191919" data-tip="現價成立所需｜15.0 百萬美元／計費 MW·年"/>
+<text x="668.9" y="203" class="val">15.0</text>
+<text x="272" y="233" class="lab" text-anchor="end">敏感度上限</text>
+<rect x="280.0" y="219" width="408.0" height="20" rx="2" fill="#00b894" data-tip="敏感度上限｜16.0 百萬美元／計費 MW·年"/>
+<text x="694.0" y="233" class="val">16.0</text>
+<text x="272" y="263" class="lab" text-anchor="end">對照：IREN 的合約（舊版借用）</text>
+<rect x="280.0" y="249" width="247.4" height="20" rx="2" fill="#d0d0d0" data-tip="對照：IREN 的合約（舊版借用）｜9.70 百萬美元／計費 MW·年"/>
+<text x="533.4" y="263" class="val">9.70</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>「現價成立所需」＝其他輸入不變，只動長約價格（定價倍數隨之），整本重算，反解加權目標價等於現價（120.46 美元，求解日 2026-12-19）；「評等翻中立所需」＝反解目標價等於現價 × 0.75。模型證據值取自另一家公司（IREN 與 Microsoft）的 GPU 雲端長約換算，屬類比；敏感度區間 8.91～12.72。口徑都是 IT 電力的 MW。</p><p class="src">來源：RevDCF!D5:J5；Thesis 命題答案摘要；Val WACC。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>兩個來源並列。來源一（模型採用）：10-Q 的訂單餘額 638 十億美元中，有 33% 在第 37–60 個月認列，那時已簽的站點大致都上線；扣掉非 AI 雲端與既有機隊，除以新增的計費 MW。訂單是公司數字，MW 是推估。保守讀法是新舊容量同一個價格（11.89）。來源二：媒體轉述 OpenAI 五年約 3,000 億美元、4.5 GW，兩家公司都沒有證實；若 4.5 GW 是含冷卻的設施電力，換算是 16（敏感度上限）。既有機隊 9.68＝公司揭露的 CPU 與 GPU 營收 65 億美元（FY27 第一季）× AI 占比 87%（假設）÷ 計費 MW，剛好接近 IREN 的數字，但這是 Oracle 自己的營收。「現價成立所需」與「分界線」＝其他輸入不變，只動新增產能合約價，整本重算反解（現價 117.82 美元，求解日 2026-12-24）。口徑都是 IT 電力的 MW。</p><p class="src">來源：In 頁 K2 節 p_old、p_rpo、p_oai、p_new；RevDCF!D5:J5；Sens。</p></details>
 </section><section class="card" id="c1">
 <div class="kind">圖 1b</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
-<p class="take"><b>往下很容易：評等離強力放空只差 0.23 美元。</b>敏感度表 51 個案例中，有 45 個的不利一端會跌破強力放空門檻 60.23 美元；往上回到中立（目標價 90.34 以上）的只有 1 個：長約價格。</p>
-<svg viewBox="0 0 860 438" role="img">
-<line x1="260.0" x2="260.0" y1="34" y2="394" class="grid zero"/>
-<text x="260.0" y="410" class="tick" text-anchor="middle">0</text>
-<line x1="366.0" x2="366.0" y1="34" y2="394" class="grid"/>
-<text x="366.0" y="410" class="tick" text-anchor="middle">25</text>
-<line x1="472.0" x2="472.0" y1="34" y2="394" class="grid"/>
-<text x="472.0" y="410" class="tick" text-anchor="middle">50</text>
-<line x1="578.0" x2="578.0" y1="34" y2="394" class="grid"/>
-<text x="578.0" y="410" class="tick" text-anchor="middle">75</text>
-<line x1="684.0" x2="684.0" y1="34" y2="394" class="grid"/>
-<text x="684.0" y="410" class="tick" text-anchor="middle">100</text>
-<line x1="790.0" x2="790.0" y1="34" y2="394" class="grid"/>
-<text x="790.0" y="410" class="tick" text-anchor="middle">125</text>
-<text x="790" y="430" class="unit" text-anchor="end">單位：美元</text>
+<p class="take"><b>很容易，而且幾乎都是往中立變。</b>目標價離中立門檻 88.37 只差 1.49 美元，敏感度表 53 個案例中有 32 個的有利一端會回到中立；往下跌破強力放空門檻 58.91 的只有 2 個：舊法：全部 MW 借 IREN 合約、AI 設備經濟壽命 4 年。</p>
+<svg viewBox="0 0 860 498" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="454" class="grid zero"/>
+<text x="260.0" y="470" class="tick" text-anchor="middle">0</text>
+<line x1="436.7" x2="436.7" y1="34" y2="454" class="grid"/>
+<text x="436.7" y="470" class="tick" text-anchor="middle">50</text>
+<line x1="613.3" x2="613.3" y1="34" y2="454" class="grid"/>
+<text x="613.3" y="470" class="tick" text-anchor="middle">100</text>
+<line x1="790.0" x2="790.0" y1="34" y2="454" class="grid"/>
+<text x="790.0" y="470" class="tick" text-anchor="middle">150</text>
+<text x="790" y="490" class="unit" text-anchor="end">單位：美元</text>
 <text x="252" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
-<rect x="260.0" y="39" width="256.3" height="20" rx="2" fill="#f47230" data-tip="模型目標價（三情境加權）｜60.5 美元"/>
-<text x="522.3" y="53" class="val">60.5</text>
+<rect x="260.0" y="39" width="307.0" height="20" rx="2" fill="#f47230" data-tip="模型目標價（三情境加權）｜86.9 美元"/>
+<text x="573.0" y="53" class="val">86.9</text>
 <text x="252" y="83" class="lab" text-anchor="end">只看樂觀情境</text>
-<rect x="260.0" y="69" width="303.2" height="20" rx="2" fill="#f47230" data-tip="只看樂觀情境｜71.5 美元"/>
-<text x="569.2" y="83" class="val">71.5</text>
+<rect x="260.0" y="69" width="360.6" height="20" rx="2" fill="#9aa0a6" data-tip="只看樂觀情境｜102 美元"/>
+<text x="626.6" y="83" class="val">102</text>
 <text x="252" y="113" class="lab" text-anchor="end">只看保守情境</text>
-<rect x="260.0" y="99" width="184.0" height="20" rx="2" fill="#ec4647" data-tip="只看保守情境｜43.4 美元"/>
-<text x="450.0" y="113" class="val">43.4</text>
-<text x="252" y="143" class="lab" text-anchor="end">長約價格取敏感度上限</text>
-<rect x="260.0" y="129" width="386.8" height="20" rx="2" fill="#9aa0a6" data-tip="長約價格取敏感度上限｜91.2 美元"/>
-<text x="652.8" y="143" class="val">91.2</text>
-<text x="252" y="173" class="lab" text-anchor="end">長約價格取敏感度下限</text>
-<rect x="260.0" y="159" width="222.8" height="20" rx="2" fill="#ec4647" data-tip="長約價格取敏感度下限｜52.5 美元"/>
-<text x="488.8" y="173" class="val">52.5</text>
-<text x="252" y="203" class="lab" text-anchor="end">AI 設備折舊 7 年</text>
-<rect x="260.0" y="189" width="303.2" height="20" rx="2" fill="#f47230" data-tip="AI 設備折舊 7 年｜71.5 美元"/>
-<text x="569.2" y="203" class="val">71.5</text>
-<text x="252" y="233" class="lab" text-anchor="end">AI 設備折舊 5 年</text>
-<rect x="260.0" y="219" width="190.8" height="20" rx="2" fill="#ec4647" data-tip="AI 設備折舊 5 年｜45.0 美元"/>
-<text x="456.8" y="233" class="val">45.0</text>
-<text x="252" y="263" class="lab" text-anchor="end">隨需占比 20%</text>
-<rect x="260.0" y="249" width="304.8" height="20" rx="2" fill="#f47230" data-tip="隨需占比 20%｜71.9 美元"/>
-<text x="570.8" y="263" class="val">71.9</text>
-<text x="252" y="293" class="lab" text-anchor="end">隨需占比 0%</text>
-<rect x="260.0" y="279" width="208.4" height="20" rx="2" fill="#ec4647" data-tip="隨需占比 0%｜49.1 美元"/>
-<text x="474.4" y="293" class="val">49.1</text>
-<text x="252" y="323" class="lab" text-anchor="end">建設延誤各加 6 個月</text>
-<rect x="260.0" y="309" width="229.6" height="20" rx="2" fill="#ec4647" data-tip="建設延誤各加 6 個月｜54.2 美元"/>
-<text x="495.6" y="323" class="val">54.2</text>
-<text x="252" y="353" class="lab" text-anchor="end">分部倍數 ×1.2</text>
-<rect x="260.0" y="339" width="300.1" height="20" rx="2" fill="#f47230" data-tip="分部倍數 ×1.2｜70.8 美元"/>
-<text x="566.1" y="353" class="val">70.8</text>
-<text x="252" y="383" class="lab" text-anchor="end">分部倍數 ×0.8</text>
-<rect x="260.0" y="369" width="212.6" height="20" rx="2" fill="#ec4647" data-tip="分部倍數 ×0.8｜50.1 美元"/>
-<text x="478.6" y="383" class="val">50.1</text>
-<line x1="770.8" x2="770.8" y1="28" y2="394" class="ref"/><text x="775.8" y="24" class="refl">現價 120.46</text>
-</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（美元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">60.46</td><td class="n">−49.8%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">只看樂觀情境</td><td class="n">71.52</td><td class="n">−40.6%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">只看保守情境</td><td class="n">43.39</td><td class="n">−64.0%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">長約價格取敏感度上限</td><td class="n">91.22</td><td class="n">−24.3%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">長約價格取敏感度下限</td><td class="n">52.54</td><td class="n">−56.4%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">AI 設備折舊 7 年</td><td class="n">71.50</td><td class="n">−40.6%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">AI 設備折舊 5 年</td><td class="n">45.00</td><td class="n">−62.6%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">隨需占比 20%</td><td class="n">71.88</td><td class="n">−40.3%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">隨需占比 0%</td><td class="n">49.15</td><td class="n">−59.2%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">建設延誤各加 6 個月</td><td class="n">54.16</td><td class="n">−55.0%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">分部倍數 ×1.2</td><td class="n">70.78</td><td class="n">−41.2%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">分部倍數 ×0.8</td><td class="n">50.14</td><td class="n">−58.4%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr></tbody></table></div></details><details class="fd"><summary>展開會跌破強力放空門檻的案例</summary><div class="tw"><table><thead><tr><th class="">跌破強力放空門檻的案例</th><th class="n">不利一端的目標價（美元）</th></tr></thead><tbody><tr><td class="">定價倍數 ×0.9／×1.2</td><td class="n">48.58</td></tr><tr><td class="">計費比例</td><td class="n">54.19</td></tr><tr><td class="">併網速度</td><td class="n">56.00</td></tr><tr><td class="">合約容量上限</td><td class="n">59.01</td></tr><tr><td class="">建設延誤</td><td class="n">54.16</td></tr><tr><td class="">AI 折舊年限</td><td class="n">45.00</td></tr><tr><td class="">AI 每 MW 營運費用</td><td class="n">55.20</td></tr><tr><td class="">未起租租約期限</td><td class="n">54.64</td></tr><tr><td class="">OCI 其他（非 AI）FY2027 年增</td><td class="n">54.73</td></tr><tr><td class="">SaaS 長期年增</td><td class="n">58.70</td></tr><tr><td class="">Software support 長期年增</td><td class="n">59.56</td></tr><tr><td class="">OCI AI 以外的分部利潤率</td><td class="n">54.56</td></tr><tr><td class="">未分攤費用年增</td><td class="n">57.62</td></tr><tr><td class="">客戶出資覆蓋比</td><td class="n">59.75</td></tr><tr><td class="">Beta</td><td class="n">53.80</td></tr><tr><td class="">WACC</td><td class="n">56.59</td></tr><tr><td class="">股權風險溢酬 ERP</td><td class="n">56.30</td></tr><tr><td class="">稅前債務成本 kd</td><td class="n">59.84</td></tr><tr><td class="">未分攤費用 FY27 Q3–Q4 水準</td><td class="n">58.08</td></tr><tr><td class="">其餘業務 EBITDA 拆法</td><td class="n">57.00</td></tr><tr><td class="">未分攤費用 FY2027＝FY2026 × 1.04</td><td class="n">55.47</td></tr><tr><td class="">永續成長率 g</td><td class="n">59.04</td></tr><tr><td class="">分部倍數 ×0.8／×1.2</td><td class="n">50.14</td></tr><tr><td class="">DCF 權重</td><td class="n">52.16</td></tr><tr><td class="">非 AI 資本支出 ÷ 營收</td><td class="n">58.02</td></tr><tr><td class="">FY2027 資本支出</td><td class="n">59.79</td></tr><tr><td class="">稀釋股數加項改另一算法</td><td class="n">59.35</td></tr><tr><td class="">每 MW 年持有成本（四世代同時）</td><td class="n">55.27</td></tr><tr><td class="">長約價格</td><td class="n">52.54</td></tr><tr><td class="">隨需（現貨）占計費產能</td><td class="n">49.15</td></tr><tr><td class="">Q1 末世代占比：H100</td><td class="n">59.94</td></tr><tr><td class="">Q1 末世代占比：GB200</td><td class="n">60.04</td></tr><tr><td class="">Q1 末世代占比：GB300</td><td class="n">60.04</td></tr><tr><td class="">FY2028 新增產能中 GB300 占比</td><td class="n">58.07</td></tr><tr><td class="">FY2029 起新增產能中 GB300 占比</td><td class="n">59.65</td></tr><tr><td class="">OCI 其他（非 AI）FY2032 年增</td><td class="n">59.06</td></tr><tr><td class="">Software license 長期年增</td><td class="n">60.21</td></tr><tr><td class="">Hardware 長期年增</td><td class="n">60.22</td></tr><tr><td class="">預付認列年數</td><td class="n">57.83</td></tr><tr><td class="">有效稅率</td><td class="n">59.07</td></tr><tr><td class="">FY27 Q2 交付 MW</td><td class="n">59.68</td></tr><tr><td class="">成長型資本支出提前比例 λ</td><td class="n">57.66</td></tr><tr><td class="">營運資金增加 ÷ 營收增量 nwc_r</td><td class="n">56.93</td></tr><tr><td class="">AI 設備經濟壽命 4 年</td><td class="n">22.62</td></tr><tr><td class="">軟體同業倍數</td><td class="n">48.91</td></tr></tbody></table></div></details>
-<details><summary>怎麼算的、資料從哪來</summary><p>相對 2026-12-18 收盤 120.46 美元。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。每一列是模型一次改一項輸入後整本重算的三情境加權目標價；「只看某情境」是該情境單獨的目標價。長條顏色＝該讀法的評等。</p><p class="src">來源：Val 情境目標價、Sens 主表 C、E 欄。</p></details>
+<rect x="260.0" y="99" width="203.5" height="20" rx="2" fill="#ec4647" data-tip="只看保守情境｜57.6 美元"/>
+<text x="469.5" y="113" class="val">57.6</text>
+<text x="252" y="143" class="lab" text-anchor="end">新增產能改用媒體報導的 OpenAI 合約</text>
+<rect x="260.0" y="129" width="327.9" height="20" rx="2" fill="#9aa0a6" data-tip="新增產能改用媒體報導的 OpenAI 合約｜92.8 美元"/>
+<text x="593.9" y="143" class="val">92.8</text>
+<text x="252" y="173" class="lab" text-anchor="end">新增產能合約價取上限 16.0</text>
+<rect x="260.0" y="159" width="467.9" height="20" rx="2" fill="#9aa0a6" data-tip="新增產能合約價取上限 16.0｜132 美元"/>
+<text x="733.9" y="173" class="val">132</text>
+<text x="252" y="203" class="lab" text-anchor="end">新增產能合約價取下限 11.9</text>
+<rect x="260.0" y="189" width="252.3" height="20" rx="2" fill="#f47230" data-tip="新增產能合約價取下限 11.9｜71.4 美元"/>
+<text x="518.3" y="203" class="val">71.4</text>
+<text x="252" y="233" class="lab" text-anchor="end">舊法：全部 MW 借 IREN 合約</text>
+<rect x="260.0" y="219" width="200.3" height="20" rx="2" fill="#ec4647" data-tip="舊法：全部 MW 借 IREN 合約｜56.7 美元"/>
+<text x="466.3" y="233" class="val">56.7</text>
+<text x="252" y="263" class="lab" text-anchor="end">AI 設備折舊 7 年</text>
+<rect x="260.0" y="249" width="348.0" height="20" rx="2" fill="#9aa0a6" data-tip="AI 設備折舊 7 年｜98.5 美元"/>
+<text x="614.0" y="263" class="val">98.5</text>
+<text x="252" y="293" class="lab" text-anchor="end">AI 設備折舊 5 年</text>
+<rect x="260.0" y="279" width="249.5" height="20" rx="2" fill="#f47230" data-tip="AI 設備折舊 5 年｜70.6 美元"/>
+<text x="515.5" y="293" class="val">70.6</text>
+<text x="252" y="323" class="lab" text-anchor="end">已簽容量少 10%（訂單不變）</text>
+<rect x="260.0" y="309" width="386.4" height="20" rx="2" fill="#9aa0a6" data-tip="已簽容量少 10%（訂單不變）｜109 美元"/>
+<text x="652.4" y="323" class="val">109</text>
+<text x="252" y="353" class="lab" text-anchor="end">已簽容量多 10%（訂單不變）</text>
+<rect x="260.0" y="339" width="223.7" height="20" rx="2" fill="#f47230" data-tip="已簽容量多 10%（訂單不變）｜63.3 美元"/>
+<text x="489.7" y="353" class="val">63.3</text>
+<text x="252" y="383" class="lab" text-anchor="end">建設延誤各加 6 個月</text>
+<rect x="260.0" y="369" width="277.2" height="20" rx="2" fill="#f47230" data-tip="建設延誤各加 6 個月｜78.4 美元"/>
+<text x="543.2" y="383" class="val">78.4</text>
+<text x="252" y="413" class="lab" text-anchor="end">分部倍數 ×1.2</text>
+<rect x="260.0" y="399" width="340.4" height="20" rx="2" fill="#9aa0a6" data-tip="分部倍數 ×1.2｜96.3 美元"/>
+<text x="606.4" y="413" class="val">96.3</text>
+<text x="252" y="443" class="lab" text-anchor="end">分部倍數 ×0.8</text>
+<rect x="260.0" y="429" width="273.5" height="20" rx="2" fill="#f47230" data-tip="分部倍數 ×0.8｜77.4 美元"/>
+<text x="539.5" y="443" class="val">77.4</text>
+<line x1="676.3" x2="676.3" y1="28" y2="454" class="ref"/><text x="681.3" y="24" class="refl">現價 117.82</text>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（美元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">86.87</td><td class="n">−26.3%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">只看樂觀情境</td><td class="n">102.06</td><td class="n">−13.4%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">只看保守情境</td><td class="n">57.58</td><td class="n">−51.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">新增產能改用媒體報導的 OpenAI 合約</td><td class="n">92.80</td><td class="n">−21.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">新增產能合約價取上限 16.0</td><td class="n">132.42</td><td class="n">+12.4%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">新增產能合約價取下限 11.9</td><td class="n">71.40</td><td class="n">−39.4%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">舊法：全部 MW 借 IREN 合約</td><td class="n">56.68</td><td class="n">−51.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">AI 設備折舊 7 年</td><td class="n">98.49</td><td class="n">−16.4%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">AI 設備折舊 5 年</td><td class="n">70.62</td><td class="n">−40.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">已簽容量少 10%（訂單不變）</td><td class="n">109.37</td><td class="n">−7.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">已簽容量多 10%（訂單不變）</td><td class="n">63.30</td><td class="n">−46.3%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">建設延誤各加 6 個月</td><td class="n">78.45</td><td class="n">−33.4%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">分部倍數 ×1.2</td><td class="n">96.34</td><td class="n">−18.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">分部倍數 ×0.8</td><td class="n">77.41</td><td class="n">−34.3%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr></tbody></table></div></details><details class="fd"><summary>展開會回到中立的案例</summary><div class="tw"><table><thead><tr><th class="">回到中立的案例</th><th class="n">有利一端的目標價（美元）</th></tr></thead><tbody><tr><td class="">新增產能合約價 ×0.9／×1.2</td><td class="n">128.69</td></tr><tr><td class="">併網速度</td><td class="n">90.16</td></tr><tr><td class="">合約容量上限 ×0.9／×1.1</td><td class="n">109.37</td></tr><tr><td class="">建設延誤</td><td class="n">90.68</td></tr><tr><td class="">AI 折舊年限</td><td class="n">98.49</td></tr><tr><td class="">AI 每 MW 營運費用</td><td class="n">92.08</td></tr><tr><td class="">未起租租約期限</td><td class="n">91.49</td></tr><tr><td class="">OCI 其他（非 AI）FY2027 年增</td><td class="n">98.32</td></tr><tr><td class="">OCI AI 以外的分部利潤率</td><td class="n">92.53</td></tr><tr><td class="">未分攤費用年增</td><td class="n">89.55</td></tr><tr><td class="">客戶出資覆蓋比</td><td class="n">90.98</td></tr><tr><td class="">Beta</td><td class="n">94.54</td></tr><tr><td class="">WACC</td><td class="n">94.27</td></tr><tr><td class="">股權風險溢酬 ERP</td><td class="n">94.63</td></tr><tr><td class="">稅前債務成本 kd</td><td class="n">88.46</td></tr><tr><td class="">永續期 RONIC</td><td class="n">92.01</td></tr><tr><td class="">未分攤費用 FY27 Q3–Q4 水準</td><td class="n">91.66</td></tr><tr><td class="">傳統業務倍數</td><td class="n">95.18</td></tr><tr><td class="">分部倍數 ×0.8／×1.2</td><td class="n">96.34</td></tr><tr><td class="">DCF 權重</td><td class="n">94.74</td></tr><tr><td class="">非 AI 資本支出 ÷ 營收</td><td class="n">89.83</td></tr><tr><td class="">每 MW 年持有成本（只影響現貨部分）</td><td class="n">90.09</td></tr><tr><td class="">新增產能合約價（11.9／16.0）</td><td class="n">132.42</td></tr><tr><td class="">新增產能改用媒體報導的 OpenAI 合約</td><td class="n">92.80</td></tr><tr><td class="">AI 占 CPU 與 GPU 營收的比例</td><td class="n">106.54</td></tr><tr><td class="">隨需（現貨）占計費產能</td><td class="n">90.04</td></tr><tr><td class="">FY2028 新增產能中 GB300 占比</td><td class="n">88.47</td></tr><tr><td class="">OCI 其他（非 AI）FY2032 年增</td><td class="n">88.53</td></tr><tr><td class="">有效稅率</td><td class="n">91.51</td></tr><tr><td class="">成長型資本支出提前比例 λ</td><td class="n">90.18</td></tr><tr><td class="">營運資金增加 ÷ 營收增量 nwc_r</td><td class="n">88.91</td></tr><tr><td class="">軟體同業倍數</td><td class="n">92.01</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>相對 2026-12-23 收盤 117.82 美元。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。每一列是模型一次改一項輸入後整本重算的三情境加權目標價；「只看某情境」是該情境單獨的目標價。長條顏色＝該讀法的評等。</p><p class="src">來源：Val 情境目標價、Sens 主表 C、E 欄。</p></details>
 </section><section class="card" id="t1">
 <div class="kind">表 1</div><h2>模型的三個命題，現在各自的答案是什麼？</h2>
-<p class="take"><b>報酬這一題的答案是否定的</b>：AI 增量投資報酬 2.0% 遠低於資金成本 10.8%；交付與資金兩題在基準情境勉強過關，但資金已超出公司自己說的上限。</p>
-<div class="tw"><table><thead><tr><th class="">命題</th><th class="">模型現在的答案（FY2029 指會計年度）</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">交付：已簽站點的 AI 容量能否如期上線、計費</td><td class="">基準情境 FY2029 OCI 營收 95.8 十億美元（其中 AI 算力 79.0），是公司路徑 114 的 84%</td><td class="">公司路徑是公司說法（Interested-party）；合約排程能否交付，公開資料無法判定（第 7 章）</td></tr><tr><td class="">報酬：扣掉營運費用、機房租金與設備折舊後，AI 投入資本的報酬能否高於資金成本</td><td class="">不能：基準情境 FY2029 OCI AI 營業利益率 7.5%、AI 增量投資報酬 2.0%，資金成本 10.8%</td><td class="">報酬取決於長約價格（類比他家合約）；公司說 AI 合約毛利率 30–40%（公司說法，口徑不同）</td></tr><tr><td class="">資金：缺口能否在不失去投資級、不大量發新股下補上</td><td class="">基準情境可以，但 FY2027–FY2030 外部融資合計 29.4 十億美元，超過公司說的上限 20；租賃調整後槓桿峰值 4.17 倍（上限 4.5）</td><td class="">29.4 含 2026 年 11 月已完成的股債增資 20（毛額）；超出的 9.4 落在 FY2028</td></tr></tbody></table></div>
+<p class="take"><b>報酬這一題的答案是「有賺，但還不夠」</b>：AI 增量投資報酬 9.8%，略低於資金成本 10.8%；交付與資金兩題在基準情境過關，外部融資只略超過公司自己說的上限。</p>
+<div class="tw"><table><thead><tr><th class="">命題</th><th class="">模型現在的答案（FY2029 指會計年度）</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">交付：已簽站點的 AI 容量能否如期上線、計費</td><td class="">基準情境 FY2029 OCI 營收 115.3 十億美元（其中 AI 算力 101.0），與公司路徑 114 相當（101%）</td><td class="">公司路徑是公司說法（Interested-party）；合約排程能否交付，公開資料無法判定（第 7 章）</td></tr><tr><td class="">報酬：扣掉營運費用、機房租金與設備折舊後，AI 投入資本的報酬能否高於資金成本</td><td class="">還差一點：基準情境 FY2029 OCI AI 營業利益率 28.3%、AI 增量投資報酬 9.8%，資金成本 10.8%</td><td class="">報酬取決於新增產能合約價（由公司訂單換算）；公司說 AI 合約毛利率 30–40%（公司說法，口徑不同）</td></tr><tr><td class="">資金：缺口能否在不失去投資級、不大量發新股下補上</td><td class="">基準情境可以，但 FY2027–FY2030 外部融資合計 22.7 十億美元，超過公司說的上限 20；租賃調整後槓桿峰值 4.07 倍（上限 4.5）</td><td class="">22.7 含 2026 年 11 月已完成的股債增資 20（毛額）；超出的 2.7 落在 FY2028</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>「公司路徑」「公司上限」「AI 合約毛利率」都是公司說法（有利害關係）；模型只拿來對照，不校準。</p><p class="src">來源：Thesis 命題答案摘要；Recon；CF 外部融資列；Fund 槓桿峰值；Val WACC。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
-<p class="take">現金流折現 39.71、分部加總 81.21 美元，<b>兩個方法都低於現價</b>，各半得 60.46 美元（−49.8%）。市場共識 204 美元是模型的 3.4 倍（賣方，Interested-party）。</p>
+<p class="take"><b>兩種方法給的評等不一樣</b>：只看現金流折現是 67.20 美元（−43.0%，放空），只看分部加總是 106.54 美元（−9.6%，中立）；兩個都低於現價，各半得 86.87 美元（−26.3%）。市場共識 204 美元是模型的 2.4 倍（賣方，Interested-party）。</p>
 <svg viewBox="0 0 860 198" role="img">
 <line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
 <text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
@@ -151,116 +166,118 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="790.0" y="170" class="tick" text-anchor="middle">250</text>
 <text x="790" y="190" class="unit" text-anchor="end">單位：美元</text>
 <text x="252" y="53" class="lab" text-anchor="end">① 現金流折現（情境加權）</text>
-<rect x="260.0" y="39" width="84.2" height="20" rx="2" fill="#257de0" data-tip="① 現金流折現（情境加權）｜39.7 美元"/>
-<text x="350.2" y="53" class="val">39.7</text>
+<rect x="260.0" y="39" width="142.5" height="20" rx="2" fill="#257de0" data-tip="① 現金流折現（情境加權）｜67.2 美元"/>
+<text x="408.5" y="53" class="val">67.2</text>
 <text x="252" y="83" class="lab" text-anchor="end">② 分部加總（情境加權）</text>
-<rect x="260.0" y="69" width="172.2" height="20" rx="2" fill="#f47230" data-tip="② 分部加總（情境加權）｜81.2 美元"/>
-<text x="438.2" y="83" class="val">81.2</text>
+<rect x="260.0" y="69" width="225.9" height="20" rx="2" fill="#f47230" data-tip="② 分部加總（情境加權）｜107 美元"/>
+<text x="491.9" y="83" class="val">107</text>
 <text x="252" y="113" class="lab" text-anchor="end">③ 加權目標價（評等依此）</text>
-<rect x="260.0" y="99" width="128.2" height="20" rx="2" fill="#f47230" data-tip="③ 加權目標價（評等依此）｜60.5 美元"/>
-<text x="394.2" y="113" class="val">60.5</text>
+<rect x="260.0" y="99" width="184.2" height="20" rx="2" fill="#f47230" data-tip="③ 加權目標價（評等依此）｜86.9 美元"/>
+<text x="450.2" y="113" class="val">86.9</text>
 <text x="252" y="143" class="lab" text-anchor="end">④ 市場共識（2026-12-17）</text>
 <rect x="260.0" y="129" width="433.2" height="20" rx="2" fill="#9aa0a6" data-tip="④ 市場共識（2026-12-17）｜204 美元"/>
 <text x="699.2" y="143" class="val">204</text>
-<line x1="515.4" x2="515.4" y1="28" y2="154" class="ref"/><text x="520.4" y="24" class="refl">現價 120.46</text>
+<line x1="509.8" x2="509.8" y1="28" y2="154" class="ref"/><text x="514.8" y="24" class="refl">現價 117.82</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>目標價都是 12 個月後的價值。① 無槓桿自由現金流以資金成本 10.8% 折現，永續成長 3%、新投資報酬率＝資金成本。② 分部加總：OCI AI 以 AI 模組自己的現金流折現計（同業只有兩家，倍數只作對照），SaaS 與 OCI 非 AI 乘軟體同業倍數，授權、支援、硬體、服務乘成熟軟體倍數，取 FY2029 EBITDA；若 OCI AI 改用同業倍數，加權目標價 83.06 美元（差額主要是 AI 的資本密集度）。③ 現金流折現權重 50% 是假設；情境權重 25%／50%／25%。</p><p class="src">來源：Val 結論各列（C73:C77）。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價都是 12 個月後的價值。① 無槓桿自由現金流以資金成本 10.8% 折現，永續成長 3%、新投資報酬率＝資金成本。② 分部加總：OCI AI 以 AI 模組自己的現金流折現計（同業只有兩家，倍數只作對照），SaaS 與 OCI 非 AI 乘軟體同業倍數，授權、支援、硬體、服務乘成熟軟體倍數，取 FY2029 EBITDA；若 OCI AI 改用同業倍數，加權目標價 103.39 美元（差額主要是 AI 的資本密集度）。兩種方法不獨立：分部加總裡的 OCI AI 用的也是同一組現金流折現。沒有使用歷史相對倍數，所以「不用相對倍數」的結果與目標價相同。③ 現金流折現權重 50% 是假設（30% 是 94.74、70% 是 79.01 美元）；情境權重 25%／50%／25%。</p><p class="src">來源：Val 結論各列（C73:C77）。</p></details>
 </section><section class="card" id="t2">
 <div class="kind">表 2</div><h2>三個情境各值多少？</h2>
-<p class="take">情境目標價樂觀 71.52、<b>基準 63.47</b>、保守 43.39 美元，<b>連樂觀情境都比現價低 40.6%</b>。保守情境的 OCI AI 企業價值是負的。</p>
-<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">情境目標價（美元）</td><td class="n">71.52</td><td class="n">63.47</td><td class="n">43.39</td></tr><tr><td class="">相對現價</td><td class="n">−40.6%</td><td class="n">−47.3%</td><td class="n">−64.0%</td></tr><tr><td class="">　現金流折現每股（12 個月後，美元）</td><td class="n">51.02</td><td class="n">42.58</td><td class="n">22.68</td></tr><tr><td class="">　分部加總每股（目標價時點，美元）</td><td class="n">92.01</td><td class="n">84.36</td><td class="n">64.10</td></tr><tr><td class="">現金流折現企業價值（評價日，十億美元）</td><td class="n">258.4</td><td class="n">234.6</td><td class="n">178.5</td></tr><tr><td class="">OCI AI 占分部加總企業價值</td><td class="n">21%</td><td class="n">18%</td><td class="n">-5%</td></tr></tbody></table></div></details>
-<details><summary>怎麼算的、資料從哪來</summary><p>評價日 2026-11-30（FY27 Q2 資產負債表，已含 2026 年 11 月交割的股債增資）。淨借款（含融資租賃、非控制權益，扣現金與非上市投資）108.6 十億美元。基準情境永續價值占現金流折現企業價值 62%。</p><p class="src">來源：Val 0.1 DCF、0.2 分部加總、0.3 結論各列。</p></details>
+<p class="take">情境目標價樂觀 102.06、<b>基準 93.92</b>、保守 57.58 美元，<b>連樂觀情境都比現價低 13.4%</b>；單獨看，樂觀與基準是中立、保守是強力放空。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">情境目標價（美元）</td><td class="n">102.06</td><td class="n">93.92</td><td class="n">57.58</td></tr><tr><td class="">相對現價</td><td class="n">−13.4%</td><td class="n">−20.3%</td><td class="n">−51.1%</td></tr><tr><td class="">　現金流折現每股（12 個月後，美元）</td><td class="n">82.81</td><td class="n">74.17</td><td class="n">37.68</td></tr><tr><td class="">　分部加總每股（目標價時點，美元）</td><td class="n">121.32</td><td class="n">113.68</td><td class="n">77.49</td></tr><tr><td class="">現金流折現企業價值（評價日，十億美元）</td><td class="n">347.8</td><td class="n">323.4</td><td class="n">220.7</td></tr><tr><td class="">OCI AI 占分部加總企業價值</td><td class="n">39%</td><td class="n">38%</td><td class="n">16%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>評價日 2026-11-30（FY27 Q2 資產負債表，已含 2026 年 11 月交割的股債增資）。淨借款（含融資租賃、非控制權益，扣現金與非上市投資）108.6 十億美元。基準情境永續價值占現金流折現企業價值 60%。</p><p class="src">來源：Val 0.1 DCF、0.2 分部加總、0.3 結論各列。</p></details>
 </section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
 <div class="kind">圖 3</div><h2>哪些假設最能撼動目標價？</h2>
-<p class="take">影響最大的是<b>價格與設備壽命</b>：定價倍數 ×0.9／×1.2（−19.7%／+39.9%）、AI 折舊年限（−25.6%／+18.3%）、軟體同業倍數（−19.1%／+7.1%）。另有 AI 設備經濟壽命 4 年（−62.6%，只測單邊）、長約價格證據（−13.1%／+50.9%） 超出刻度、不在圖上。目標價只要少 0.4% 就到強力放空。</p>
+<p class="take">影響最大的是<b>決定單價的項目與設備壽命</b>：合約容量上限 ×0.9／×1.1（+25.9%／−27.1%）、AI 占 CPU 與 GPU 營收的比例（+22.6%／−19.5%）、AI 折舊年限（−18.7%／+13.4%）。另有新增產能合約價（11.9／16.0）（−17.8%／+52.4%）、新增產能合約價 ×0.9／×1.2（−24.1%／+48.1%）、AI 設備經濟壽命 4 年（−46.8%，只測單邊） 超出刻度、不在圖上。目標價只要多 1.7% 就回到中立。</p>
 <svg viewBox="0 0 860 384" role="img">
 <line x1="450.0" x2="450.0" y1="34" y2="334" class="grid"/>
-<text x="450.0" y="350" class="tick" text-anchor="middle">-40</text>
-<line x1="515.0" x2="515.0" y1="34" y2="334" class="grid"/>
-<text x="515.0" y="350" class="tick" text-anchor="middle">-20</text>
+<text x="450.0" y="350" class="tick" text-anchor="middle">-30</text>
+<line x1="493.3" x2="493.3" y1="34" y2="334" class="grid"/>
+<text x="493.3" y="350" class="tick" text-anchor="middle">-20</text>
+<line x1="536.7" x2="536.7" y1="34" y2="334" class="grid"/>
+<text x="536.7" y="350" class="tick" text-anchor="middle">-10</text>
 <line x1="580.0" x2="580.0" y1="34" y2="334" class="grid zero"/>
 <text x="580.0" y="350" class="tick" text-anchor="middle">+0</text>
-<line x1="645.0" x2="645.0" y1="34" y2="334" class="grid"/>
-<text x="645.0" y="350" class="tick" text-anchor="middle">+20</text>
+<line x1="623.3" x2="623.3" y1="34" y2="334" class="grid"/>
+<text x="623.3" y="350" class="tick" text-anchor="middle">+10</text>
+<line x1="666.7" x2="666.7" y1="34" y2="334" class="grid"/>
+<text x="666.7" y="350" class="tick" text-anchor="middle">+20</text>
 <line x1="710.0" x2="710.0" y1="34" y2="334" class="grid"/>
-<text x="710.0" y="350" class="tick" text-anchor="middle">+40</text>
+<text x="710.0" y="350" class="tick" text-anchor="middle">+30</text>
 <text x="800" y="372" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
 <rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
 <rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
-<text x="292" y="53" class="lab" text-anchor="end" data-tip="定價倍數 ×0.9／×1.2">定價倍數 ×0.9／×1.2</text>
-<rect x="580.0" y="39" width="129.8" height="20" rx="2" fill="#f47230" data-tip="定價倍數 ×0.9／×1.2｜高案｜+39.9%"/>
-<rect x="516.1" y="39" width="63.9" height="20" rx="2" fill="#257de0" data-tip="定價倍數 ×0.9／×1.2｜低案｜−19.7%"/>
-<text x="714.8" y="53" class="val">+39.9%</text>
-<text x="511.1" y="53" class="val" text-anchor="end">−19.7%</text>
-<text x="292" y="83" class="lab" text-anchor="end" data-tip="AI 折舊年限">AI 折舊年限</text>
-<rect x="496.9" y="69" width="83.1" height="20" rx="2" fill="#257de0" data-tip="AI 折舊年限｜低案｜−25.6%"/>
-<rect x="580.0" y="69" width="59.4" height="20" rx="2" fill="#f47230" data-tip="AI 折舊年限｜高案｜+18.3%"/>
-<text x="491.9" y="83" class="val" text-anchor="end">−25.6%</text>
-<text x="644.4" y="83" class="val">+18.3%</text>
-<text x="292" y="113" class="lab" text-anchor="end" data-tip="軟體同業倍數">軟體同業倍數</text>
-<rect x="517.9" y="99" width="62.1" height="20" rx="2" fill="#257de0" data-tip="軟體同業倍數｜低案｜−19.1%"/>
-<rect x="580.0" y="99" width="23.1" height="20" rx="2" fill="#f47230" data-tip="軟體同業倍數｜高案｜+7.1%"/>
-<text x="512.9" y="113" class="val" text-anchor="end">−19.1%</text>
-<text x="608.1" y="113" class="val">+7.1%</text>
-<text x="292" y="143" class="lab" text-anchor="end" data-tip="隨需（現貨）占計費產能">隨需（現貨）占計費產能</text>
-<rect x="580.0" y="129" width="61.4" height="20" rx="2" fill="#f47230" data-tip="隨需（現貨）占計費產能｜高案｜+18.9%"/>
-<rect x="519.2" y="129" width="60.8" height="20" rx="2" fill="#257de0" data-tip="隨需（現貨）占計費產能｜低案｜−18.7%"/>
-<text x="646.4" y="143" class="val">+18.9%</text>
-<text x="514.2" y="143" class="val" text-anchor="end">−18.7%</text>
-<text x="292" y="173" class="lab" text-anchor="end" data-tip="分部倍數 ×0.8／×1.2">分部倍數 ×0.8／×1.2</text>
-<rect x="580.0" y="159" width="55.5" height="20" rx="2" fill="#f47230" data-tip="分部倍數 ×0.8／×1.2｜高案｜+17.1%"/>
-<rect x="524.5" y="159" width="55.5" height="20" rx="2" fill="#257de0" data-tip="分部倍數 ×0.8／×1.2｜低案｜−17.1%"/>
-<text x="640.5" y="173" class="val">+17.1%</text>
-<text x="519.5" y="173" class="val" text-anchor="end">−17.1%</text>
-<text x="292" y="203" class="lab" text-anchor="end" data-tip="傳統業務倍數">傳統業務倍數</text>
-<rect x="580.0" y="189" width="44.7" height="20" rx="2" fill="#f47230" data-tip="傳統業務倍數｜高案｜+13.7%"/>
-<rect x="580.0" y="189" width="7.2" height="20" rx="2" fill="#257de0" data-tip="傳統業務倍數｜低案｜+2.2%"/>
-<text x="629.7" y="203" class="val">低案 +2.2%／高案 +13.7%</text>
-<text x="292" y="233" class="lab" text-anchor="end" data-tip="DCF 權重">DCF 權重</text>
-<rect x="580.0" y="219" width="44.6" height="20" rx="2" fill="#257de0" data-tip="DCF 權重｜低案｜+13.7%"/>
-<rect x="535.4" y="219" width="44.6" height="20" rx="2" fill="#f47230" data-tip="DCF 權重｜高案｜−13.7%"/>
-<text x="629.6" y="233" class="val">+13.7%</text>
-<text x="530.4" y="233" class="val" text-anchor="end">−13.7%</text>
-<text x="292" y="263" class="lab" text-anchor="end" data-tip="四個 GPU 世代的每 MW 年持有成本同時取低／高">四個 GPU 世代的每 MW 年持有成本同時取低／高</text>
-<rect x="580.0" y="249" width="38.6" height="20" rx="2" fill="#f47230" data-tip="四個 GPU 世代的每 MW 年持有成本同時取低／高｜高案｜+11.9%"/>
-<rect x="552.1" y="249" width="27.9" height="20" rx="2" fill="#257de0" data-tip="四個 GPU 世代的每 MW 年持有成本同時取低／高｜低案｜−8.6%"/>
-<text x="623.6" y="263" class="val">+11.9%</text>
-<text x="547.1" y="263" class="val" text-anchor="end">−8.6%</text>
-<text x="292" y="293" class="lab" text-anchor="end" data-tip="Beta">Beta</text>
-<rect x="544.2" y="279" width="35.8" height="20" rx="2" fill="#f47230" data-tip="Beta｜高案｜−11.0%"/>
-<rect x="580.0" y="279" width="26.3" height="20" rx="2" fill="#257de0" data-tip="Beta｜低案｜+8.1%"/>
-<text x="539.2" y="293" class="val" text-anchor="end">−11.0%</text>
-<text x="611.3" y="293" class="val">+8.1%</text>
-<text x="292" y="323" class="lab" text-anchor="end" data-tip="OCI 其他（非 AI）FY2027 年增">OCI 其他（非 AI）FY2027 年增</text>
-<rect x="580.0" y="309" width="34.3" height="20" rx="2" fill="#f47230" data-tip="OCI 其他（非 AI）FY2027 年增｜高案｜+10.6%"/>
-<rect x="549.2" y="309" width="30.8" height="20" rx="2" fill="#257de0" data-tip="OCI 其他（非 AI）FY2027 年增｜低案｜−9.5%"/>
-<text x="619.3" y="323" class="val">+10.6%</text>
-<text x="544.2" y="323" class="val" text-anchor="end">−9.5%</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="合約容量上限 ×0.9／×1.1">合約容量上限 ×0.9／×1.1</text>
+<rect x="462.4" y="39" width="117.6" height="20" rx="2" fill="#f47230" data-tip="合約容量上限 ×0.9／×1.1｜高案｜−27.1%"/>
+<rect x="580.0" y="39" width="112.2" height="20" rx="2" fill="#257de0" data-tip="合約容量上限 ×0.9／×1.1｜低案｜+25.9%"/>
+<text x="457.4" y="53" class="val" text-anchor="end">−27.1%</text>
+<text x="697.2" y="53" class="val">+25.9%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="AI 占 CPU 與 GPU 營收的比例">AI 占 CPU 與 GPU 營收的比例</text>
+<rect x="580.0" y="69" width="98.1" height="20" rx="2" fill="#257de0" data-tip="AI 占 CPU 與 GPU 營收的比例｜低案｜+22.6%"/>
+<rect x="495.5" y="69" width="84.5" height="20" rx="2" fill="#f47230" data-tip="AI 占 CPU 與 GPU 營收的比例｜高案｜−19.5%"/>
+<text x="683.1" y="83" class="val">+22.6%</text>
+<text x="490.5" y="83" class="val" text-anchor="end">−19.5%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="AI 折舊年限">AI 折舊年限</text>
+<rect x="498.9" y="99" width="81.1" height="20" rx="2" fill="#257de0" data-tip="AI 折舊年限｜低案｜−18.7%"/>
+<rect x="580.0" y="99" width="57.9" height="20" rx="2" fill="#f47230" data-tip="AI 折舊年限｜高案｜+13.4%"/>
+<text x="493.9" y="113" class="val" text-anchor="end">−18.7%</text>
+<text x="642.9" y="113" class="val">+13.4%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="OCI 其他（非 AI）FY2027 年增">OCI 其他（非 AI）FY2027 年增</text>
+<rect x="580.0" y="129" width="57.1" height="20" rx="2" fill="#f47230" data-tip="OCI 其他（非 AI）FY2027 年增｜高案｜+13.2%"/>
+<rect x="536.2" y="129" width="43.8" height="20" rx="2" fill="#257de0" data-tip="OCI 其他（非 AI）FY2027 年增｜低案｜−10.1%"/>
+<text x="642.1" y="143" class="val">+13.2%</text>
+<text x="531.2" y="143" class="val" text-anchor="end">−10.1%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="軟體同業倍數">軟體同業倍數</text>
+<rect x="528.2" y="159" width="51.8" height="20" rx="2" fill="#257de0" data-tip="軟體同業倍數｜低案｜−12.0%"/>
+<rect x="580.0" y="159" width="25.6" height="20" rx="2" fill="#f47230" data-tip="軟體同業倍數｜高案｜+5.9%"/>
+<text x="523.2" y="173" class="val" text-anchor="end">−12.0%</text>
+<text x="610.6" y="173" class="val">+5.9%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="Beta">Beta</text>
+<rect x="528.7" y="189" width="51.3" height="20" rx="2" fill="#f47230" data-tip="Beta｜高案｜−11.8%"/>
+<rect x="580.0" y="189" width="38.3" height="20" rx="2" fill="#257de0" data-tip="Beta｜低案｜+8.8%"/>
+<text x="523.7" y="203" class="val" text-anchor="end">−11.8%</text>
+<text x="623.3" y="203" class="val">+8.8%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="分部倍數 ×0.8／×1.2">分部倍數 ×0.8／×1.2</text>
+<rect x="580.0" y="219" width="47.2" height="20" rx="2" fill="#f47230" data-tip="分部倍數 ×0.8／×1.2｜高案｜+10.9%"/>
+<rect x="532.8" y="219" width="47.2" height="20" rx="2" fill="#257de0" data-tip="分部倍數 ×0.8／×1.2｜低案｜−10.9%"/>
+<text x="632.2" y="233" class="val">+10.9%</text>
+<text x="527.8" y="233" class="val" text-anchor="end">−10.9%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="建設延誤">建設延誤</text>
+<rect x="538.0" y="249" width="42.0" height="20" rx="2" fill="#f47230" data-tip="建設延誤｜高案｜−9.7%"/>
+<rect x="580.0" y="249" width="19.0" height="20" rx="2" fill="#257de0" data-tip="建設延誤｜低案｜+4.4%"/>
+<text x="533.0" y="263" class="val" text-anchor="end">−9.7%</text>
+<text x="604.0" y="263" class="val">+4.4%</text>
+<text x="292" y="293" class="lab" text-anchor="end" data-tip="傳統業務倍數">傳統業務倍數</text>
+<rect x="580.0" y="279" width="41.4" height="20" rx="2" fill="#f47230" data-tip="傳統業務倍數｜高案｜+9.6%"/>
+<rect x="580.0" y="279" width="7.5" height="20" rx="2" fill="#257de0" data-tip="傳統業務倍數｜低案｜+1.7%"/>
+<text x="626.4" y="293" class="val">低案 +1.7%／高案 +9.6%</text>
+<text x="292" y="323" class="lab" text-anchor="end" data-tip="DCF 權重">DCF 權重</text>
+<rect x="580.0" y="309" width="39.2" height="20" rx="2" fill="#257de0" data-tip="DCF 權重｜低案｜+9.1%"/>
+<rect x="540.8" y="309" width="39.2" height="20" rx="2" fill="#f47230" data-tip="DCF 權重｜高案｜−9.1%"/>
+<text x="624.2" y="323" class="val">+9.1%</text>
+<text x="535.8" y="323" class="val" text-anchor="end">−9.1%</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項、其餘不動，整本重算三情境加權目標價，除以基準。共 49 項有變動，圖上是扣掉超出刻度的 2 項後影響最大的 10 項。「低／高」指輸入取低值或高值，不是目標價的高低（例如延誤加長時目標價下降）。AI 設備經濟壽命 4 年一案低於 Tokenomics 的年限區間，是模型自訂的壓力測試（Assumed）。</p><p class="src">來源：Sens 第 69 列起的「加權目標價相對基準」兩欄；主表 C、E 欄。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項、其餘不動，整本重算三情境加權目標價，除以基準。共 49 項有變動，圖上是扣掉超出刻度的 3 項後影響最大的 10 項。「低／高」指輸入取低值或高值，不是目標價的高低（例如延誤加長時目標價下降）。「合約容量上限 ×1.1」反而讓目標價下降，是因為訂單總額固定、容量越多，換算出的單價越低。AI 設備經濟壽命 4 年一案低於 Tokenomics 的年限區間，是模型自訂的壓力測試（Assumed）。</p><p class="src">來源：Sens 第 71 列起的「加權目標價相對基準」兩欄；主表 C、E 欄。</p></details>
 </section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
-<div class="kind">表 4</div><h2>股價要成立，哪個假設得改到多少？</h2>
-<p class="take">只動一項時，<b>長約價格要 15.50（基準 9.70）、或每 MW 設備成本只剩 Tokenomics 基準的 51%、或分部倍數同乘 2.16 倍</b>；計費比例、客戶出資、折現率在合理範圍內都撐不到現價。</p>
-<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">驅動</th><th class="n">基準</th><th class="n">現價隱含值</th><th class="n">評等翻中立所需</th><th class="n">是否在敏感度區間內</th></tr></thead><tbody><tr><td class="">長約價格</td><td class="n">9.70</td><td class="n">15.50</td><td class="n">12.64</td><td class="n">區間外</td></tr><tr><td class="">每 MW IT 資本支出</td><td class="n">1.00</td><td class="n">0.514</td><td class="n">0.758</td><td class="n">In 頁未設敏感度區間</td></tr><tr><td class="">分部倍數調整係數</td><td class="n">1.00</td><td class="n">2.16</td><td class="n">1.58</td><td class="n">區間外</td></tr><tr><td class="">計費比例</td><td class="n">0.950</td><td class="n">搜尋範圍內無解</td><td class="n">搜尋範圍內無解</td><td class="n">搜尋範圍 0.5–1.0 內無解（兩端目標價 16.1／66.8）</td></tr><tr><td class="">客戶出資覆蓋比</td><td class="n">0.243</td><td class="n">搜尋範圍內無解</td><td class="n">搜尋範圍內無解</td><td class="n">搜尋範圍 0.0–1.0 內無解（兩端目標價 52.3／85.9）</td></tr><tr><td class="">WACC 調整</td><td class="n">0.000</td><td class="n">搜尋範圍內無解</td><td class="n">-0.043</td><td class="n">搜尋範圍 -0.06–0.03 內無解（兩端目標價 116.3／50.5）</td></tr></tbody></table></div></details>
-<details><summary>怎麼算的、資料從哪來</summary><p>做法：其他輸入不變，只動一項，整本重算，反解加權目標價等於現價（或現價 × 0.75）。快照用的現價 120.46、求解日 2026-12-19。反解值說明「現價隱含什麼」，不是評等門檻。</p><p class="src">來源：RevDCF!A5:K12。</p></details>
+<div class="kind">表 3</div><h2>股價要成立，哪個假設得改到多少？</h2>
+<p class="take">只動一項時，<b>新增產能合約價要 15.02（基準 12.93）、或每 MW 設備成本只剩 Tokenomics 基準的 75%、或分部倍數同乘 1.65 倍</b>；客戶出資、折現率在合理範圍內都撐不到現價。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">驅動</th><th class="n">基準</th><th class="n">現價隱含值</th><th class="n">評等翻中立所需</th><th class="n">是否在敏感度區間內</th></tr></thead><tbody><tr><td class="">新增產能合約價</td><td class="n">12.93</td><td class="n">15.02</td><td class="n">13.03</td><td class="n">區間內</td></tr><tr><td class="">每 MW IT 資本支出</td><td class="n">1.00</td><td class="n">0.750</td><td class="n">0.988</td><td class="n">In 頁未設敏感度區間</td></tr><tr><td class="">分部倍數調整係數</td><td class="n">1.00</td><td class="n">1.65</td><td class="n">1.03</td><td class="n">區間外</td></tr><tr><td class="">CPU 與 GPU 營收中 AI 的占比</td><td class="n">0.870</td><td class="n">0.729</td><td class="n">0.863</td><td class="n">區間外</td></tr><tr><td class="">客戶出資覆蓋比</td><td class="n">0.243</td><td class="n">搜尋範圍內無解</td><td class="n">0.289</td><td class="n">搜尋範圍 0.0–1.0 內無解（兩端目標價 79.0／111.4）</td></tr><tr><td class="">WACC 調整</td><td class="n">0.000</td><td class="n">-0.032</td><td class="n">-0.002</td><td class="n">區間外</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>做法：其他輸入不變，只動一項，整本重算，反解加權目標價等於現價（或現價 × 0.75）。快照用的現價 117.82、求解日 2026-12-24。反解值說明「現價隱含什麼」，不是評等門檻。</p><p class="src">來源：RevDCF!A5:K12。</p></details>
 </section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
 <div class="kind">圖 5</div><h2>每股盈餘往哪裡走？</h2>
-<p class="take">基準情境 FY2026 實績 5.83 美元，FY2027 5.36、<b>FY2028 降到 4.65</b>，FY2029 回到 6.31：AI 折舊與機房租金進損益後，獲利先降再回升。FY2028 市場共識 9.14 美元，模型低 49%（共識是 2026-10-07 的資料，財報前）。</p>
+<p class="take">基準情境 FY2026 實績 5.83 美元，FY2027 5.71 大致持平、<b>FY2028 7.73</b>、FY2029 11.71：新產能的折舊與機房租金先進損益，新合約的營收隨後跟上。FY2028 市場共識 9.14 美元，模型低 15%（共識是 2026-10-07 的資料，財報前）。</p>
 <svg viewBox="0 0 860 380" role="img">
 <rect x="62.0" y="34" width="648.0" height="302" class="fc"/>
 <text x="68.0" y="47" class="fcl">預估 →</text>
 <line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
 <text x="54" y="340.0" class="tick" text-anchor="end">0</text>
-<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
-<text x="54" y="279.6" class="tick" text-anchor="end">2.5</text>
-<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
-<text x="54" y="219.2" class="tick" text-anchor="end">5</text>
-<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
-<text x="54" y="158.8" class="tick" text-anchor="end">7.5</text>
-<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
-<text x="54" y="98.4" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">5</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">15</text>
 <line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
-<text x="54" y="38.0" class="tick" text-anchor="end">12.5</text>
+<text x="54" y="38.0" class="tick" text-anchor="end">20</text>
 <text x="12" y="18" class="unit">美元／股</text>
 <text x="108.3" y="354" class="tick" text-anchor="middle">FY2026</text>
 <text x="200.9" y="354" class="tick" text-anchor="middle">FY2027</text>
@@ -269,50 +286,50 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="478.6" y="354" class="tick" text-anchor="middle">FY2030</text>
 <text x="571.1" y="354" class="tick" text-anchor="middle">FY2031</text>
 <text x="663.7" y="354" class="tick" text-anchor="middle">FY2032</text>
-<path d="M108.3,195.1 L200.9,186.3 L293.4,162.4 L386.0,137.2 L478.6,118.4 L571.1,97.6 L663.7,61.1" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
-<circle cx="108.3" cy="195.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2026｜5.83 美元／股"/>
-<circle cx="200.9" cy="186.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜6.20 美元／股"/>
-<circle cx="293.4" cy="162.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜7.18 美元／股"/>
-<circle cx="386.0" cy="137.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜8.23 美元／股"/>
-<circle cx="478.6" cy="118.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜9.01 美元／股"/>
-<circle cx="571.1" cy="97.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2031｜9.87 美元／股"/>
-<circle cx="663.7" cy="61.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2032｜11.4 美元／股"/>
-<text x="386.0" y="128.2" class="val" text-anchor="middle">8.23</text>
-<path d="M108.3,195.1 L200.9,206.4 L293.4,223.7 L386.0,183.6 L478.6,141.5 L571.1,122.3 L663.7,87.4" fill="none" stroke="#257de0" stroke-width="2.2"/>
-<circle cx="108.3" cy="195.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2026｜5.83 美元／股"/>
-<circle cx="200.9" cy="206.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜5.36 美元／股"/>
-<circle cx="293.4" cy="223.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜4.65 美元／股"/>
-<circle cx="386.0" cy="183.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜6.31 美元／股"/>
-<circle cx="478.6" cy="141.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜8.05 美元／股"/>
-<circle cx="571.1" cy="122.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2031｜8.85 美元／股"/>
-<circle cx="663.7" cy="87.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2032｜10.3 美元／股"/>
-<text x="108.3" y="186.1" class="val" text-anchor="middle">5.83</text>
-<text x="200.9" y="197.4" class="val" text-anchor="middle">5.36</text>
-<text x="293.4" y="214.7" class="val" text-anchor="middle">4.65</text>
-<text x="386.0" y="174.6" class="val" text-anchor="middle">6.31</text>
-<text x="663.7" y="78.4" class="val" text-anchor="middle">10.3</text>
-<path d="M108.3,195.1 L200.9,213.3 L293.4,286.7 L386.0,291.5 L478.6,253.7 L571.1,224.6 L663.7,189.6" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
-<circle cx="108.3" cy="195.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2026｜5.83 美元／股"/>
-<circle cx="200.9" cy="213.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜5.08 美元／股"/>
-<circle cx="293.4" cy="286.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜2.04 美元／股"/>
-<circle cx="386.0" cy="291.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜1.84 美元／股"/>
-<circle cx="478.6" cy="253.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜3.41 美元／股"/>
-<circle cx="571.1" cy="224.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2031｜4.61 美元／股"/>
-<circle cx="663.7" cy="189.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2032｜6.06 美元／股"/>
-<text x="386.0" y="282.5" class="val" text-anchor="middle">1.84</text>
-<circle cx="720" cy="61.1" r="4" fill="#f47230"/><text x="728" y="65.1" class="lab">樂觀 11.4</text>
-<circle cx="720" cy="87.4" r="4" fill="#257de0"/><text x="728" y="91.4" class="lab">基準 10.3</text>
-<circle cx="720" cy="189.6" r="4" fill="#00b894"/><text x="728" y="193.6" class="lab">保守 6.06</text>
+<path d="M108.3,248.0 L200.9,228.7 L293.4,172.3 L386.0,146.3 L478.6,134.9 L571.1,118.3 L663.7,92.0" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="108.3" cy="248.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2026｜5.83 美元／股"/>
+<circle cx="200.9" cy="228.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜7.10 美元／股"/>
+<circle cx="293.4" cy="172.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜10.8 美元／股"/>
+<circle cx="386.0" cy="146.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜12.6 美元／股"/>
+<circle cx="478.6" cy="134.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜13.3 美元／股"/>
+<circle cx="571.1" cy="118.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2031｜14.4 美元／股"/>
+<circle cx="663.7" cy="92.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2032｜16.2 美元／股"/>
+<text x="386.0" y="137.3" class="val" text-anchor="middle">12.6</text>
+<path d="M108.3,248.0 L200.9,249.7 L293.4,219.3 L386.0,159.2 L478.6,145.6 L571.1,130.1 L663.7,104.9" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="108.3" cy="248.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2026｜5.83 美元／股"/>
+<circle cx="200.9" cy="249.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜5.71 美元／股"/>
+<circle cx="293.4" cy="219.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜7.73 美元／股"/>
+<circle cx="386.0" cy="159.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜11.7 美元／股"/>
+<circle cx="478.6" cy="145.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜12.6 美元／股"/>
+<circle cx="571.1" cy="130.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2031｜13.6 美元／股"/>
+<circle cx="663.7" cy="104.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2032｜15.3 美元／股"/>
+<text x="108.3" y="239.0" class="val" text-anchor="middle">5.83</text>
+<text x="200.9" y="240.7" class="val" text-anchor="middle">5.71</text>
+<text x="293.4" y="210.3" class="val" text-anchor="middle">7.73</text>
+<text x="386.0" y="150.2" class="val" text-anchor="middle">11.7</text>
+<text x="663.7" y="95.9" class="val" text-anchor="middle">15.3</text>
+<path d="M108.3,248.0 L200.9,256.0 L293.4,286.4 L386.0,274.4 L478.6,236.1 L571.1,222.8 L663.7,199.2" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="108.3" cy="248.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2026｜5.83 美元／股"/>
+<circle cx="200.9" cy="256.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜5.30 美元／股"/>
+<circle cx="293.4" cy="286.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜3.28 美元／股"/>
+<circle cx="386.0" cy="274.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜4.08 美元／股"/>
+<circle cx="478.6" cy="236.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜6.62 美元／股"/>
+<circle cx="571.1" cy="222.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2031｜7.50 美元／股"/>
+<circle cx="663.7" cy="199.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2032｜9.06 美元／股"/>
+<text x="386.0" y="265.4" class="val" text-anchor="middle">4.08</text>
+<circle cx="720" cy="92.0" r="4" fill="#f47230"/><text x="728" y="96.0" class="lab">樂觀 16.2</text>
+<circle cx="720" cy="106.0" r="4" fill="#257de0"/><text x="728" y="110.0" class="lab">基準 15.3</text>
+<circle cx="720" cy="199.2" r="4" fill="#00b894"/><text x="728" y="203.2" class="lab">保守 9.06</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>美國一般公認會計原則（GAAP）稀釋每股盈餘。FY2026 是實績；FY2027＝上半年實績＋下半年模型；FY2028 起是模型預估。</p><p class="src">來源：PL 三情境 EPS 列。</p></details>
 </section><section class="card" id="t6">
-<div class="kind">表 5</div><h2>簡明損益表（GAAP；FY2024–FY2026 實績，FY2027–FY2032 基準情境預估）</h2>
-<p class="take">營收由 FY2026 的 67.4 增到 FY2029 的 150.4 十億美元，<b>毛利率由 66% 降到 38%</b>：AI 折舊與機房租金進營業成本；營業利益率 FY2026 31%、FY2028 20%。</p>
-<div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th><th class="n">FY2031 預估</th><th class="n">FY2032 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">53.0</td><td class="n">57.4</td><td class="n">67.4</td><td class="n">89.7</td><td class="n">119.8</td><td class="n">150.4</td><td class="n">165.6</td><td class="n">171.5</td><td class="n">179.9</td></tr><tr><td class="">營業成本</td><td class="n">15.1</td><td class="n">16.9</td><td class="n">23.0</td><td class="n">41.1</td><td class="n">71.2</td><td class="n">93.0</td><td class="n">101.3</td><td class="n">104.5</td><td class="n">107.9</td></tr><tr><td class="">毛利</td><td class="n">37.8</td><td class="n">40.5</td><td class="n">44.3</td><td class="n">48.7</td><td class="n">48.6</td><td class="n">57.4</td><td class="n">64.3</td><td class="n">67.0</td><td class="n">72.1</td></tr><tr><td class="">　毛利率</td><td class="n">71%</td><td class="n">71%</td><td class="n">66%</td><td class="n">54%</td><td class="n">41%</td><td class="n">38%</td><td class="n">39%</td><td class="n">39%</td><td class="n">40%</td></tr><tr><td class="">營業費用（行銷、研發、管理、攤銷、重組）</td><td class="n">22.5</td><td class="n">22.8</td><td class="n">23.7</td><td class="n">22.9</td><td class="n">24.5</td><td class="n">25.6</td><td class="n">26.8</td><td class="n">27.9</td><td class="n">29.0</td></tr><tr><td class="">營業利益</td><td class="n">15.4</td><td class="n">17.7</td><td class="n">20.6</td><td class="n">25.8</td><td class="n">24.1</td><td class="n">31.8</td><td class="n">37.5</td><td class="n">39.1</td><td class="n">43.0</td></tr><tr><td class="">　營業利益率</td><td class="n">29%</td><td class="n">31%</td><td class="n">31%</td><td class="n">29%</td><td class="n">20%</td><td class="n">21%</td><td class="n">23%</td><td class="n">23%</td><td class="n">24%</td></tr><tr><td class="">其他收入（淨額，含利息費用）</td><td class="n">-3.6</td><td class="n">-3.5</td><td class="n">-1.1</td><td class="n">-5.1</td><td class="n">-5.8</td><td class="n">-7.1</td><td class="n">-6.3</td><td class="n">-4.7</td><td class="n">-3.0</td></tr><tr><td class="">稅前利益</td><td class="n">11.7</td><td class="n">14.2</td><td class="n">19.6</td><td class="n">20.7</td><td class="n">18.3</td><td class="n">24.7</td><td class="n">31.3</td><td class="n">34.4</td><td class="n">40.0</td></tr><tr><td class="">稅後淨利</td><td class="n">10.5</td><td class="n">12.4</td><td class="n">17.1</td><td class="n">17.0</td><td class="n">15.0</td><td class="n">20.3</td><td class="n">25.7</td><td class="n">28.2</td><td class="n">32.8</td></tr><tr><td class="">每股盈餘（美元）</td><td class="n">3.71</td><td class="n">4.34</td><td class="n">5.83</td><td class="n">5.36</td><td class="n">4.65</td><td class="n">6.31</td><td class="n">8.05</td><td class="n">8.85</td><td class="n">10.29</td></tr></tbody></table></div>
+<div class="kind">表 4</div><h2>簡明損益表（GAAP；FY2024–FY2026 實績，FY2027–FY2032 基準情境預估）</h2>
+<p class="take">營收由 FY2026 的 67.4 增到 FY2029 的 169.9 十億美元，<b>毛利率由 66% 降到 46%</b>：AI 折舊與機房租金進營業成本；營業利益率 FY2026 31%、FY2028 27%。</p>
+<div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th><th class="n">FY2031 預估</th><th class="n">FY2032 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">53.0</td><td class="n">57.4</td><td class="n">67.4</td><td class="n">91.1</td><td class="n">132.6</td><td class="n">169.9</td><td class="n">177.4</td><td class="n">184.3</td><td class="n">193.5</td></tr><tr><td class="">營業成本</td><td class="n">15.1</td><td class="n">16.9</td><td class="n">23.0</td><td class="n">40.9</td><td class="n">71.9</td><td class="n">91.9</td><td class="n">96.6</td><td class="n">100.1</td><td class="n">103.5</td></tr><tr><td class="">毛利</td><td class="n">37.8</td><td class="n">40.5</td><td class="n">44.3</td><td class="n">50.3</td><td class="n">60.7</td><td class="n">78.1</td><td class="n">80.9</td><td class="n">84.3</td><td class="n">90.0</td></tr><tr><td class="">　毛利率</td><td class="n">71%</td><td class="n">71%</td><td class="n">66%</td><td class="n">55%</td><td class="n">46%</td><td class="n">46%</td><td class="n">46%</td><td class="n">46%</td><td class="n">47%</td></tr><tr><td class="">營業費用（行銷、研發、管理、攤銷、重組）</td><td class="n">22.5</td><td class="n">22.8</td><td class="n">23.7</td><td class="n">23.2</td><td class="n">24.7</td><td class="n">25.9</td><td class="n">27.2</td><td class="n">28.4</td><td class="n">29.6</td></tr><tr><td class="">營業利益</td><td class="n">15.4</td><td class="n">17.7</td><td class="n">20.6</td><td class="n">27.1</td><td class="n">36.0</td><td class="n">52.1</td><td class="n">53.7</td><td class="n">55.9</td><td class="n">60.4</td></tr><tr><td class="">　營業利益率</td><td class="n">29%</td><td class="n">31%</td><td class="n">31%</td><td class="n">30%</td><td class="n">27%</td><td class="n">31%</td><td class="n">30%</td><td class="n">30%</td><td class="n">31%</td></tr><tr><td class="">其他收入（淨額，含利息費用）</td><td class="n">-3.6</td><td class="n">-3.5</td><td class="n">-1.1</td><td class="n">-5.1</td><td class="n">-5.8</td><td class="n">-6.5</td><td class="n">-4.7</td><td class="n">-2.9</td><td class="n">-1.0</td></tr><tr><td class="">稅前利益</td><td class="n">11.7</td><td class="n">14.2</td><td class="n">19.6</td><td class="n">22.0</td><td class="n">30.1</td><td class="n">45.6</td><td class="n">49.0</td><td class="n">53.0</td><td class="n">59.5</td></tr><tr><td class="">稅後淨利</td><td class="n">10.5</td><td class="n">12.4</td><td class="n">17.1</td><td class="n">18.1</td><td class="n">24.7</td><td class="n">37.4</td><td class="n">40.2</td><td class="n">43.5</td><td class="n">48.8</td></tr><tr><td class="">每股盈餘（美元）</td><td class="n">3.71</td><td class="n">4.34</td><td class="n">5.83</td><td class="n">5.71</td><td class="n">7.73</td><td class="n">11.71</td><td class="n">12.61</td><td class="n">13.64</td><td class="n">15.30</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>取自模型的標準損益表（情境 B）。模型以分部利潤與未分攤費用推營業利益，預測期的營業成本與營業費用是拆分（營業費用為殘差）。FY2026 的其他收入含非營業收入 3.5 十億美元（預測期不估），所以 FY2027 淨利年增為負。</p><p class="src">來源：IS 第 4–20 列。</p></details>
 </section><h2 class="sec" id="s6">6　驅動因子（含分部營收推導）</h2><section class="card" id="c6">
 <div class="kind">圖 6</div><h2>OCI 營收由哪兩塊組成？和公司路徑差多少？</h2>
-<p class="take">基準情境 OCI 營收 FY2027 39.1、FY2029 95.8 十億美元，AI 算力占 82%；<b>FY2029 是公司路徑 114 的 84%</b>，FY2030 109 對公司 144。已連網 AI 容量 FY2029 年底 8,778 MW-IT（已簽站點上限）。</p>
+<p class="take">基準情境 OCI 營收 FY2027 40.5、FY2029 115.3 十億美元，AI 算力占 88%；<b>FY2029 與公司路徑 114 相當（101%）</b>，FY2030 121 低於公司的 144，因為模型不假設再簽新站點。已連網 AI 容量 FY2029 年底 9,017 MW-IT（已簽站點上限）。</p>
 <svg viewBox="0 0 860 380" role="img">
 <line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
 <text x="54" y="340.0" class="tick" text-anchor="end">0</text>
@@ -329,24 +346,24 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="440.0" y="354" class="tick" text-anchor="middle">FY2030</text>
 <text x="548.0" y="354" class="tick" text-anchor="middle">FY2031</text>
 <text x="656.0" y="354" class="tick" text-anchor="middle">FY2032</text>
-<rect x="84.0" y="283.2" width="64.0" height="51.8" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2027｜26.7 十億美元"/>
-<rect x="84.0" y="258.3" width="64.0" height="22.9" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2027｜12.4 十億美元"/>
-<text x="116.0" y="251.3" class="val" text-anchor="middle">39.1</text>
-<rect x="192.0" y="231.0" width="64.0" height="104.0" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2028｜52.7 十億美元"/>
-<rect x="192.0" y="201.7" width="64.0" height="27.3" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2028｜14.6 十億美元"/>
-<text x="224.0" y="194.7" class="val" text-anchor="middle">67.2</text>
-<rect x="300.0" y="178.0" width="64.0" height="157.0" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2029｜79.0 十億美元"/>
-<rect x="300.0" y="144.2" width="64.0" height="31.8" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2029｜16.8 十億美元"/>
-<text x="332.0" y="137.2" class="val" text-anchor="middle">95.8</text>
-<rect x="408.0" y="155.6" width="64.0" height="179.4" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2030｜90.1 十億美元"/>
-<rect x="408.0" y="117.5" width="64.0" height="36.1" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2030｜18.9 十億美元"/>
-<text x="440.0" y="110.5" class="val" text-anchor="middle">109</text>
-<rect x="516.0" y="151.8" width="64.0" height="183.2" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2031｜92.0 十億美元"/>
-<rect x="516.0" y="109.8" width="64.0" height="40.0" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2031｜20.9 十億美元"/>
-<text x="548.0" y="102.8" class="val" text-anchor="middle">113</text>
-<rect x="624.0" y="142.1" width="64.0" height="192.9" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2032｜96.8 十億美元"/>
-<rect x="624.0" y="96.7" width="64.0" height="43.4" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2032｜22.5 十億美元"/>
-<text x="656.0" y="89.7" class="val" text-anchor="middle">119</text>
+<rect x="84.0" y="272.3" width="64.0" height="62.7" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2027｜32.1 十億美元"/>
+<rect x="84.0" y="255.4" width="64.0" height="14.8" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2027｜8.36 十億美元"/>
+<text x="116.0" y="248.4" class="val" text-anchor="middle">40.5</text>
+<rect x="192.0" y="198.6" width="64.0" height="136.4" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2028｜68.8 十億美元"/>
+<rect x="192.0" y="176.0" width="64.0" height="20.6" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2028｜11.2 十億美元"/>
+<text x="224.0" y="169.0" class="val" text-anchor="middle">80.0</text>
+<rect x="300.0" y="133.7" width="64.0" height="201.3" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2029｜101 十億美元"/>
+<rect x="300.0" y="104.8" width="64.0" height="26.9" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2029｜14.3 十億美元"/>
+<text x="332.0" y="97.8" class="val" text-anchor="middle">115</text>
+<rect x="408.0" y="128.8" width="64.0" height="206.2" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2030｜103 十億美元"/>
+<rect x="408.0" y="93.8" width="64.0" height="33.0" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2030｜17.4 十億美元"/>
+<text x="440.0" y="86.8" class="val" text-anchor="middle">121</text>
+<rect x="516.0" y="124.1" width="64.0" height="210.9" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2031｜106 十億美元"/>
+<rect x="516.0" y="83.9" width="64.0" height="38.1" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2031｜19.9 十億美元"/>
+<text x="548.0" y="76.9" class="val" text-anchor="middle">126</text>
+<rect x="624.0" y="112.8" width="64.0" height="222.2" rx="2" fill="#257de0" data-tip="OCI AI 算力｜FY2032｜111 十億美元"/>
+<rect x="624.0" y="69.5" width="64.0" height="41.3" rx="2" fill="#00b894" data-tip="OCI 其他（非 AI）｜FY2032｜21.5 十億美元"/>
+<text x="656.0" y="62.5" class="val" text-anchor="middle">133</text>
 <path d="M116.0,271.6 L224.0,189.0 L332.0,106.5 L440.0,46.1" fill="none" stroke="#191919" stroke-width="2.2"/>
 <circle cx="116.0" cy="271.6" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="公司 OCI 路徑（FY2027–FY2030）｜FY2027｜32.0 十億美元"/>
 <circle cx="224.0" cy="189.0" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="公司 OCI 路徑（FY2027–FY2030）｜FY2028｜73.0 十億美元"/>
@@ -356,57 +373,51 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="68" class="lab">OCI 其他（非 AI）</text>
 <rect x="718" y="79" width="10" height="10" rx="2" fill="#191919"/><text x="733" y="88" class="lab">公司 OCI 路徑（FY2027–FY2030）（線）</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>OCI AI 算力＝計費 MW × 每 MW 年收入（延誤 3 個月、計費比例 95% 為基準假設）；OCI 其他（非 AI）是公開資料沒有拆分下的殘差推估，再依成長率推。公司路徑是公司在 FY26 第四季財報時給的說法（Interested-party），模型不校準。</p><p class="src">來源：Thesis 情境 B；Recon B 節。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>OCI AI 算力＝計費 MW × 每 MW 年收入（延誤 3 個月、計費比例 95%；每 MW 年收入由公司營收與訂單換算）；OCI 其他（非 AI）是公開資料沒有拆分下的殘差推估，再依成長率推。公司路徑是公司在 FY26 第四季財報時給的說法（Interested-party），模型不校準；模型 FY2027、FY2028 高於那條路徑，但 FY2027 合併營收與公司這一季重申的指引（90 以上）相符。</p><p class="src">來源：Thesis 情境 B；Recon B 節。</p></details>
 </section><section class="card" id="c7">
 <div class="kind">圖 7</div><h2>AI 算力每賺 1 元，被什麼吃掉？（FY2029，基準）</h2>
-<p class="take">營收 79.0 十億美元，扣營運費用 15.4、機房租金 14.6、<b>設備折舊 43.0</b> 後，只剩 5.9（營業利益率 7.5%）。折舊最大：設備按 6 年攤（Tokenomics 年限）。</p>
+<p class="take">營收 101.0 十億美元，扣營運費用 17.5、機房租金 14.6、<b>設備折舊 40.3</b> 後，剩 28.6（營業利益率 28.3%）。折舊最大：設備按 6 年攤（Tokenomics 年限）。</p>
 <svg viewBox="0 0 860 228" role="img">
 <line x1="280.0" x2="280.0" y1="34" y2="184" class="grid"/>
 <text x="280.0" y="200" class="tick" text-anchor="middle">-50</text>
-<line x1="365.0" x2="365.0" y1="34" y2="184" class="grid"/>
-<text x="365.0" y="200" class="tick" text-anchor="middle">-25</text>
-<line x1="450.0" x2="450.0" y1="34" y2="184" class="grid zero"/>
-<text x="450.0" y="200" class="tick" text-anchor="middle">0</text>
+<line x1="407.5" x2="407.5" y1="34" y2="184" class="grid zero"/>
+<text x="407.5" y="200" class="tick" text-anchor="middle">0</text>
 <line x1="535.0" x2="535.0" y1="34" y2="184" class="grid"/>
-<text x="535.0" y="200" class="tick" text-anchor="middle">25</text>
-<line x1="620.0" x2="620.0" y1="34" y2="184" class="grid"/>
-<text x="620.0" y="200" class="tick" text-anchor="middle">50</text>
-<line x1="705.0" x2="705.0" y1="34" y2="184" class="grid"/>
-<text x="705.0" y="200" class="tick" text-anchor="middle">75</text>
+<text x="535.0" y="200" class="tick" text-anchor="middle">50</text>
+<line x1="662.5" x2="662.5" y1="34" y2="184" class="grid"/>
+<text x="662.5" y="200" class="tick" text-anchor="middle">100</text>
 <line x1="790.0" x2="790.0" y1="34" y2="184" class="grid"/>
-<text x="790.0" y="200" class="tick" text-anchor="middle">100</text>
+<text x="790.0" y="200" class="tick" text-anchor="middle">150</text>
 <text x="790" y="220" class="unit" text-anchor="end">單位：十億美元</text>
 <text x="272" y="53" class="lab" text-anchor="end">OCI AI 算力營收</text>
-<rect x="450.0" y="39" width="268.6" height="20" rx="2" fill="#257de0" data-tip="OCI AI 算力營收｜79.0 十億美元"/>
-<text x="724.6" y="53" class="val">79.0</text>
+<rect x="407.5" y="39" width="257.5" height="20" rx="2" fill="#257de0" data-tip="OCI AI 算力營收｜101 十億美元"/>
+<text x="671.0" y="53" class="val">101</text>
 <text x="272" y="83" class="lab" text-anchor="end">− AI 營運費用（電、維護、人員）</text>
-<rect x="397.5" y="69" width="52.5" height="20" rx="2" fill="#f2a600" data-tip="− AI 營運費用（電、維護、人員）｜-15.4 十億美元"/>
-<text x="391.5" y="83" class="val" text-anchor="end">-15.4</text>
+<rect x="362.9" y="69" width="44.6" height="20" rx="2" fill="#f2a600" data-tip="− AI 營運費用（電、維護、人員）｜-17.5 十億美元"/>
+<text x="356.9" y="83" class="val" text-anchor="end">-17.5</text>
 <text x="272" y="113" class="lab" text-anchor="end">− AI 機房租金</text>
-<rect x="400.3" y="99" width="49.7" height="20" rx="2" fill="#f2a600" data-tip="− AI 機房租金｜-14.6 十億美元"/>
-<text x="394.3" y="113" class="val" text-anchor="end">-14.6</text>
+<rect x="370.2" y="99" width="37.3" height="20" rx="2" fill="#f2a600" data-tip="− AI 機房租金｜-14.6 十億美元"/>
+<text x="364.2" y="113" class="val" text-anchor="end">-14.6</text>
 <text x="272" y="143" class="lab" text-anchor="end">− AI 設備折舊</text>
-<rect x="303.9" y="129" width="146.1" height="20" rx="2" fill="#f2a600" data-tip="− AI 設備折舊｜-43.0 十億美元"/>
-<text x="297.9" y="143" class="val" text-anchor="end">-43.0</text>
+<rect x="304.8" y="129" width="102.7" height="20" rx="2" fill="#f2a600" data-tip="− AI 設備折舊｜-40.3 十億美元"/>
+<text x="298.8" y="143" class="val" text-anchor="end">-40.3</text>
 <text x="272" y="173" class="lab" text-anchor="end">＝ OCI AI 分部利潤</text>
-<rect x="450.0" y="159" width="20.2" height="20" rx="2" fill="#f47230" data-tip="＝ OCI AI 分部利潤｜5.94 十億美元"/>
-<text x="476.2" y="173" class="val">5.94</text>
+<rect x="407.5" y="159" width="73.0" height="20" rx="2" fill="#f47230" data-tip="＝ OCI AI 分部利潤｜28.6 十億美元"/>
+<text x="486.5" y="173" class="val">28.6</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>公司說 AI 合約毛利率 30–40%（公司說法，不含折舊與租金的口徑可能不同）；模型的營業利益率含折舊與租金。AI 設備折舊年限改 7 年，加權目標價 71.50 美元；改 5 年 45.00。</p><p class="src">來源：Thesis 情境 B 第 G 欄（FY2029）。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>公司說 AI 合約毛利率 30–40%（公司說法，不含折舊與租金的口徑可能不同）；模型的營業利益率含折舊與租金。AI 設備折舊年限改 7 年，加權目標價 98.49 美元；改 5 年 70.62。</p><p class="src">來源：Thesis 情境 B 第 G 欄（FY2029）。</p></details>
 </section><h2 class="sec" id="s7">7　Oracle 專屬：報酬、租約、資金</h2><section class="card" id="c8">
 <div class="kind">圖 8</div><h2>AI 增量投資的報酬，和資金成本差多少？</h2>
-<p class="take">三個情境 FY2028–FY2032 都低於資金成本 10.8%：基準 FY2029 2.0%、樂觀 4.3%、保守 -5.2%。<b>建得越多，被折舊與租金吃掉的也越多</b>；FY2027–FY2029 的 AI 資本支出合計 201 十億美元（基準）。</p>
+<p class="take"><b>基準情境每一年都低於資金成本 10.8%</b>（FY2029 9.8%）；樂觀情境只有前兩年略高（FY2029 11.0%）；保守情境幾乎沒有報酬（-0.6%），因為容量少了、租金照付。FY2027–FY2029 的 AI 資本支出合計 170 十億美元（基準）。</p>
 <svg viewBox="0 0 860 380" role="img">
 <line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
-<text x="54" y="340.0" class="tick" text-anchor="end">-10</text>
-<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
-<text x="54" y="279.6" class="tick" text-anchor="end">-5</text>
-<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid zero"/>
-<text x="54" y="219.2" class="tick" text-anchor="end">0</text>
-<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
-<text x="54" y="158.8" class="tick" text-anchor="end">5</text>
-<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
-<text x="54" y="98.4" class="tick" text-anchor="end">10</text>
+<text x="54" y="340.0" class="tick" text-anchor="end">-5</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid zero"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">5</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">10</text>
 <line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
 <text x="54" y="38.0" class="tick" text-anchor="end">15</text>
 <text x="12" y="18" class="unit">%</text>
@@ -415,35 +426,35 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="386.0" y="354" class="tick" text-anchor="middle">FY2030</text>
 <text x="515.6" y="354" class="tick" text-anchor="middle">FY2031</text>
 <text x="645.2" y="354" class="tick" text-anchor="middle">FY2032</text>
-<line x1="62" x2="710" y1="84.3" y2="84.3" class="ref"/>
-<text x="68" y="79.3" class="refl">資金成本 10.8%</text>
-<path d="M126.8,154.0 L256.4,163.2 L386.0,167.8 L515.6,170.4 L645.2,163.9" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
-<circle cx="126.8" cy="154.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜5.06 %"/>
-<circle cx="256.4" cy="163.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜4.30 %"/>
-<circle cx="386.0" cy="167.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜3.92 %"/>
-<circle cx="515.6" cy="170.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2031｜3.71 %"/>
-<circle cx="645.2" cy="163.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2032｜4.25 %"/>
-<text x="256.4" y="154.2" class="val" text-anchor="middle">4.30</text>
-<text x="645.2" y="154.9" class="val" text-anchor="middle">4.25</text>
-<path d="M126.8,213.8 L256.4,190.8 L386.0,179.5 L515.6,182.0 L645.2,175.9" fill="none" stroke="#257de0" stroke-width="2.2"/>
-<circle cx="126.8" cy="213.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜0.116 %"/>
-<circle cx="256.4" cy="190.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜2.02 %"/>
-<circle cx="386.0" cy="179.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜2.95 %"/>
-<circle cx="515.6" cy="182.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2031｜2.75 %"/>
-<circle cx="645.2" cy="175.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2032｜3.26 %"/>
-<text x="256.4" y="181.8" class="val" text-anchor="middle">2.02</text>
-<text x="645.2" y="166.9" class="val" text-anchor="middle">3.26</text>
-<path d="M126.8,275.6 L256.4,278.5 L386.0,254.0 L515.6,241.6 L645.2,228.5" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
-<circle cx="126.8" cy="275.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜-5.00 %"/>
-<circle cx="256.4" cy="278.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜-5.24 %"/>
-<circle cx="386.0" cy="254.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜-3.21 %"/>
-<circle cx="515.6" cy="241.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2031｜-2.19 %"/>
-<circle cx="645.2" cy="228.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2032｜-1.10 %"/>
-<text x="256.4" y="269.5" class="val" text-anchor="middle">-5.24</text>
-<text x="645.2" y="219.5" class="val" text-anchor="middle">-1.10</text>
-<circle cx="720" cy="163.9" r="4" fill="#f47230"/><text x="728" y="167.9" class="lab">樂觀 4.25</text>
-<circle cx="720" cy="177.9" r="4" fill="#257de0"/><text x="728" y="181.9" class="lab">基準 3.26</text>
-<circle cx="720" cy="228.5" r="4" fill="#00b894"/><text x="728" y="232.5" class="lab">保守 -1.10</text>
+<line x1="62" x2="710" y1="97.2" y2="97.2" class="ref"/>
+<text x="68" y="92.2" class="refl">資金成本 10.8%</text>
+<path d="M126.8,52.2 L256.4,94.5 L386.0,103.8 L515.6,111.7 L645.2,106.4" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="52.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜13.8 %"/>
+<circle cx="256.4" cy="94.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜11.0 %"/>
+<circle cx="386.0" cy="103.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜10.4 %"/>
+<circle cx="515.6" cy="111.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2031｜9.85 %"/>
+<circle cx="645.2" cy="106.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2032｜10.2 %"/>
+<text x="256.4" y="85.5" class="val" text-anchor="middle">11.0</text>
+<text x="645.2" y="97.4" class="val" text-anchor="middle">10.2</text>
+<path d="M126.8,144.4 L256.4,111.8 L386.0,119.3 L515.6,127.2 L645.2,122.1" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="126.8" cy="144.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜7.69 %"/>
+<circle cx="256.4" cy="111.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜9.85 %"/>
+<circle cx="386.0" cy="119.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜9.35 %"/>
+<circle cx="515.6" cy="127.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2031｜8.83 %"/>
+<circle cx="645.2" cy="122.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2032｜9.17 %"/>
+<text x="256.4" y="102.8" class="val" text-anchor="middle">9.85</text>
+<text x="645.2" y="113.1" class="val" text-anchor="middle">9.17</text>
+<path d="M126.8,277.3 L256.4,269.6 L386.0,231.3 L515.6,231.5 L645.2,216.6" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="277.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜-1.12 %"/>
+<circle cx="256.4" cy="269.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜-0.601 %"/>
+<circle cx="386.0" cy="231.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜1.93 %"/>
+<circle cx="515.6" cy="231.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2031｜1.92 %"/>
+<circle cx="645.2" cy="216.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2032｜2.91 %"/>
+<text x="256.4" y="260.6" class="val" text-anchor="middle">-0.601</text>
+<text x="645.2" y="207.6" class="val" text-anchor="middle">2.91</text>
+<circle cx="720" cy="106.4" r="4" fill="#f47230"/><text x="728" y="110.4" class="lab">樂觀 10.2</text>
+<circle cx="720" cy="122.1" r="4" fill="#257de0"/><text x="728" y="126.1" class="lab">基準 9.17</text>
+<circle cx="720" cy="216.6" r="4" fill="#00b894"/><text x="728" y="220.6" class="lab">保守 2.91</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>AI 增量投資報酬＝OCI AI 稅後營業利益 ÷ 期初 AI 累計投入資本（毛額；機房以租賃取得、不計入）。這是模型在所列價格與成本假設下的輸出，不是獨立證據。</p><p class="src">來源：Thesis 三情境「AI 增量 ROIC」列；Val WACC。</p></details>
 </section><section class="card" id="c9">
@@ -477,10 +488,10 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="332.0" y="312.3" class="val" text-anchor="middle">14.6</text>
 <rect x="409.0" y="315.4" width="62.0" height="20.6" rx="2" fill="#f2a600" data-tip="AI 機房租金（三情境相同）｜FY2030｜17.1 十億美元"/>
 <text x="440.0" y="309.4" class="val" text-anchor="middle">17.1</text>
-<rect x="517.0" y="315.0" width="62.0" height="21.0" rx="2" fill="#f2a600" data-tip="AI 機房租金（三情境相同）｜FY2031｜17.4 十億美元"/>
-<text x="548.0" y="309.0" class="val" text-anchor="middle">17.4</text>
-<rect x="625.0" y="314.2" width="62.0" height="21.8" rx="2" fill="#f2a600" data-tip="AI 機房租金（三情境相同）｜FY2032｜18.0 十億美元"/>
-<text x="656.0" y="308.2" class="val" text-anchor="middle">18.0</text>
+<rect x="517.0" y="314.9" width="62.0" height="21.1" rx="2" fill="#f2a600" data-tip="AI 機房租金（三情境相同）｜FY2031｜17.4 十億美元"/>
+<text x="548.0" y="308.9" class="val" text-anchor="middle">17.4</text>
+<rect x="625.0" y="314.2" width="62.0" height="21.8" rx="2" fill="#f2a600" data-tip="AI 機房租金（三情境相同）｜FY2032｜18.1 十億美元"/>
+<text x="656.0" y="308.2" class="val" text-anchor="middle">18.1</text>
 <path d="M116.0,232.0 L224.0,151.9 L332.0,71.9 L440.0,71.9 L548.0,71.9 L656.0,71.9" fill="none" stroke="#191919" stroke-width="2.2"/>
 <circle cx="116.0" cy="232.0" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="租賃負債（期末）｜FY2027｜86.1 十億美元"/>
 <circle cx="224.0" cy="151.9" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="租賃負債（期末）｜FY2028｜152 十億美元"/>
@@ -494,18 +505,20 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <details><summary>怎麼算的、資料從哪來</summary><p>未起租承諾是 10-Q 揭露的未折現金額（公司未揭露可否撤銷）。承諾在 Q2 的淨減少 25 視為 Q2 已起租（淨額推論，模型的判斷）。租賃負債＝帳上＋已起租部分的現值；營業租賃的租金已在營業成本裡，負債只用於槓桿。</p><p class="src">來源：Lease 頁；Thesis AI 機房租金列；In 頁 lease_term。</p></details>
 </section><section class="card" id="c10">
 <div class="kind">圖 10</div><h2>錢從哪裡來？會超過公司說的上限嗎？</h2>
-<p class="take">基準情境 FY2028 最缺錢：不再融資時現金谷底 0.6 十億美元，低於最低現金 10，要再借 9.4。<b>FY2027–FY2030 外部融資合計 29.4（含 11 月已完成的 20），超過公司說的上限 20</b>；租賃調整後槓桿峰值 4.17 倍、保守情境 4.85 倍（投資級上限 4.5）。</p>
+<p class="take">基準情境 FY2028 最缺錢：不再融資時現金谷底 7.3 十億美元，低於最低現金 10，要再借 2.7。<b>FY2027–FY2030 外部融資合計 22.7（含 11 月已完成的 20），只略高於公司說的上限 20</b>；FY2027–FY2031 自由現金流扣股利合計 104，收支關卡通過；租賃調整後槓桿峰值 4.07 倍、保守情境 4.31 倍（投資級上限 4.5）。</p>
 <svg viewBox="0 0 860 380" role="img">
 <line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
 <text x="54" y="340.0" class="tick" text-anchor="end">-50</text>
-<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid zero"/>
-<text x="54" y="264.5" class="tick" text-anchor="end">0</text>
-<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
-<text x="54" y="189.0" class="tick" text-anchor="end">50</text>
-<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
-<text x="54" y="113.5" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid zero"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">150</text>
 <line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
-<text x="54" y="38.0" class="tick" text-anchor="end">150</text>
+<text x="54" y="38.0" class="tick" text-anchor="end">200</text>
 <text x="12" y="18" class="unit">十億美元</text>
 <text x="116.0" y="354" class="tick" text-anchor="middle">FY27 Q3–Q4</text>
 <text x="224.0" y="354" class="tick" text-anchor="middle">FY2028</text>
@@ -513,41 +526,41 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="440.0" y="354" class="tick" text-anchor="middle">FY2030</text>
 <text x="548.0" y="354" class="tick" text-anchor="middle">FY2031</text>
 <text x="656.0" y="354" class="tick" text-anchor="middle">FY2032</text>
-<rect x="85.0" y="260.5" width="62.0" height="10.2" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY27 Q3–Q4｜-6.72 十億美元"/>
-<text x="116.0" y="284.7" class="val" text-anchor="middle">-6.72</text>
-<rect x="193.0" y="260.5" width="62.0" height="26.5" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2028｜-17.5 十億美元"/>
-<text x="224.0" y="301.0" class="val" text-anchor="middle">-17.5</text>
-<rect x="301.0" y="214.5" width="62.0" height="46.0" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2029｜30.5 十億美元"/>
-<text x="332.0" y="208.5" class="val" text-anchor="middle">30.5</text>
-<rect x="409.0" y="180.7" width="62.0" height="79.8" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2030｜52.8 十億美元"/>
-<text x="440.0" y="174.7" class="val" text-anchor="middle">52.8</text>
-<rect x="517.0" y="177.7" width="62.0" height="82.8" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2031｜54.8 十億美元"/>
-<text x="548.0" y="171.7" class="val" text-anchor="middle">54.8</text>
-<rect x="625.0" y="220.4" width="62.0" height="40.1" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2032｜26.5 十億美元"/>
-<text x="656.0" y="214.4" class="val" text-anchor="middle">26.5</text>
-<path d="M116.0,223.2 L224.0,259.6 L332.0,223.5 L440.0,153.3 L548.0,80.0 L656.0,49.5" fill="none" stroke="#191919" stroke-width="2.2"/>
-<circle cx="116.0" cy="223.2" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY27 Q3–Q4｜24.7 十億美元"/>
-<circle cx="224.0" cy="259.6" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2028｜0.567 十億美元"/>
-<circle cx="332.0" cy="223.5" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2029｜24.5 十億美元"/>
-<circle cx="440.0" cy="153.3" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2030｜71.0 十億美元"/>
-<circle cx="548.0" cy="80.0" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2031｜120 十億美元"/>
-<circle cx="656.0" cy="49.5" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2032｜140 十億美元"/>
+<rect x="85.0" y="275.6" width="62.0" height="7.4" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY27 Q3–Q4｜-6.13 十億美元"/>
+<text x="116.0" y="297.0" class="val" text-anchor="middle">-6.13</text>
+<rect x="193.0" y="275.6" width="62.0" height="13.8" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2028｜-11.4 十億美元"/>
+<text x="224.0" y="303.4" class="val" text-anchor="middle">-11.4</text>
+<rect x="301.0" y="201.7" width="62.0" height="73.9" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2029｜61.2 十億美元"/>
+<text x="332.0" y="195.7" class="val" text-anchor="middle">61.2</text>
+<rect x="409.0" y="202.8" width="62.0" height="72.8" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2030｜60.3 十億美元"/>
+<text x="440.0" y="196.8" class="val" text-anchor="middle">60.3</text>
+<rect x="517.0" y="201.0" width="62.0" height="74.6" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2031｜61.8 十億美元"/>
+<text x="548.0" y="195.0" class="val" text-anchor="middle">61.8</text>
+<rect x="625.0" y="240.0" width="62.0" height="35.6" rx="2" fill="#257de0" data-tip="自由現金流（營運現金流 − 資本支出）｜FY2032｜29.5 十億美元"/>
+<text x="656.0" y="234.0" class="val" text-anchor="middle">29.5</text>
+<path d="M116.0,245.0 L224.0,266.8 L332.0,200.7 L440.0,135.6 L548.0,68.6 L656.0,40.6" fill="none" stroke="#191919" stroke-width="2.2"/>
+<circle cx="116.0" cy="245.0" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY27 Q3–Q4｜25.3 十億美元"/>
+<circle cx="224.0" cy="266.8" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2028｜7.29 十億美元"/>
+<circle cx="332.0" cy="200.7" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2029｜62.0 十億美元"/>
+<circle cx="440.0" cy="135.6" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2030｜116 十億美元"/>
+<circle cx="548.0" cy="68.6" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2031｜171 十億美元"/>
+<circle cx="656.0" cy="40.6" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="融資前累積現金（不再融資）｜FY2032｜195 十億美元"/>
 <rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">自由現金流（營運現金流 − 資本支出）</text>
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#191919"/><text x="733" y="68" class="lab">融資前累積現金（不再融資）（線）</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>FY27 Q3–Q4 只計下半年（上半年營運現金流 29.5、資本支出已是實績）。缺口依序由現金（保留最低 10）、投資級債（槓桿上限內）、新股、高息債補；公司上限（投資人日 2026-10-28，FY2027–FY2030 新增融資不超過 20）是公司說法，不含既有債到期再融資，模型只拿來對照。</p><p class="src">來源：Fund 情境 B；CF 外部融資與公司上限列；In 頁 min_cash、lev_max。</p></details>
 </section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
-<div class="kind">表 6</div><h2>模型和公司說法、市場共識對得起來嗎？</h2>
-<p class="take"><b>模型普遍低於公司與共識</b>：FY2029 合併營收 150.4 對共識 183.7（−18%），FY2030 營收 165.6 對公司目標 225（−26%）。但 FY2029 自由現金流 30.5 與公司目標 30 相近。</p>
-<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="n">本模型（基準）</th><th class="n">對照值</th><th class="n">差距</th><th class="n">對照來源</th></tr></thead><tbody><tr><td class="">FY2027 合併營收（十億美元）</td><td class="n">89.7</td><td class="n">90</td><td class="n">−0.3%</td><td class="n">公司指引下限（Q2 重申）</td></tr><tr><td class="">FY2029 OCI 營收（十億美元）</td><td class="n">95.8</td><td class="n">114</td><td class="n">−16%</td><td class="n">公司 OCI 營收路徑</td></tr><tr><td class="">FY2029 合併營收（十億美元）</td><td class="n">150.4</td><td class="n">183.7</td><td class="n">−18%</td><td class="n">市場共識</td></tr><tr><td class="">FY2029 調整後 EBITDA（十億美元）</td><td class="n">84.6</td><td class="n">107.5</td><td class="n">−21%</td><td class="n">市場共識</td></tr><tr><td class="">FY2028 每股盈餘（美元）</td><td class="n">4.65</td><td class="n">9.14</td><td class="n">−49%</td><td class="n">市場共識（2026-10-07，財報前）</td></tr><tr><td class="">FY2030 合併營收（十億美元）</td><td class="n">165.6</td><td class="n">225</td><td class="n">−26%</td><td class="n">公司目標（投資人日）</td></tr><tr><td class="">FY2029 自由現金流（十億美元）</td><td class="n">30.5</td><td class="n">30</td><td class="n">+0.5</td><td class="n">公司目標（投資人日；差距以金額計）</td></tr><tr><td class="">FY2027 下半年自由現金流（十億美元）</td><td class="n">-6.7</td><td class="n">-5</td><td class="n">−1.7</td><td class="n">公司說法（Q2 財報；差距以金額計）</td></tr><tr><td class="">FY2029 淨借款 ÷ 調整後 EBITDA（倍）</td><td class="n">1.43</td><td class="n">3.5</td><td class="n">低於目標</td><td class="n">公司目標（投資人日）</td></tr><tr><td class="">FY2029 OCI AI 營業利益率</td><td class="n">7.5%</td><td class="n">35%</td><td class="n">口徑不同</td><td class="n">公司說 AI 合約毛利率 30–40% 中點</td></tr><tr><td class="">加權目標價（美元）</td><td class="n">60.46</td><td class="n">204</td><td class="n">−70%</td><td class="n">市場共識目標價（2026-12-17）</td></tr></tbody></table></div></details>
+<div class="kind">表 5</div><h2>模型和公司說法、市場共識對得起來嗎？</h2>
+<p class="take"><b>營收與公司、共識相近，現金流比兩者都樂觀</b>：FY2029 合併營收 169.9 對共識 183.7（−7%），OCI 與公司路徑相當；但 FY2029 自由現金流 61.2，是公司目標 30 的兩倍，因為模型只建已簽站點、FY2029 起資本支出降到汰換水準。FY2030 營收 177.4 低於公司目標 225（−21%），原因相同。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="n">本模型（基準）</th><th class="n">對照值</th><th class="n">差距</th><th class="n">對照來源</th></tr></thead><tbody><tr><td class="">FY2027 合併營收（十億美元）</td><td class="n">91.1</td><td class="n">90</td><td class="n">+1.3%</td><td class="n">公司指引下限（Q2 重申）</td></tr><tr><td class="">FY2029 OCI 營收（十億美元）</td><td class="n">115.3</td><td class="n">114</td><td class="n">+1%</td><td class="n">公司 OCI 營收路徑</td></tr><tr><td class="">FY2029 合併營收（十億美元）</td><td class="n">169.9</td><td class="n">183.7</td><td class="n">−7%</td><td class="n">市場共識</td></tr><tr><td class="">FY2029 調整後 EBITDA（十億美元）</td><td class="n">102.4</td><td class="n">107.5</td><td class="n">−5%</td><td class="n">市場共識</td></tr><tr><td class="">FY2028 每股盈餘（美元）</td><td class="n">7.73</td><td class="n">9.14</td><td class="n">−15%</td><td class="n">市場共識（2026-10-07，財報前）</td></tr><tr><td class="">FY2030 合併營收（十億美元）</td><td class="n">177.4</td><td class="n">225</td><td class="n">−21%</td><td class="n">公司目標（投資人日）</td></tr><tr><td class="">FY2029 自由現金流（十億美元）</td><td class="n">61.2</td><td class="n">30</td><td class="n">+31.2</td><td class="n">公司目標（投資人日；差距以金額計）</td></tr><tr><td class="">FY2027 下半年自由現金流（十億美元）</td><td class="n">-6.1</td><td class="n">-5</td><td class="n">−1.1</td><td class="n">公司說法（Q2 財報；差距以金額計）</td></tr><tr><td class="">FY2029 淨借款 ÷ 調整後 EBITDA（倍）</td><td class="n">0.81</td><td class="n">3.5</td><td class="n">低於目標</td><td class="n">公司目標（投資人日）</td></tr><tr><td class="">FY2029 OCI AI 營業利益率</td><td class="n">28.3%</td><td class="n">35%</td><td class="n">口徑不同</td><td class="n">公司說 AI 合約毛利率 30–40% 中點</td></tr><tr><td class="">加權目標價（美元）</td><td class="n">86.87</td><td class="n">204</td><td class="n">−57%</td><td class="n">市場共識目標價（2026-12-17）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>公司指引、目標與說法是公司自己的數字（有利害關係）；市場共識是賣方與資料商的數字。模型都只作對照、不校準。淨借款不含營業租賃。</p><p class="src">來源：Recon A、B、B2、C 節；Val 市場共識目標價。</p></details>
 </section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
-<div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
-<p class="take">模型版本 v0.6.2；230 格核對值全部為 0；敏感度與反向 DCF 快照與現行目標價的差 0.00。股價是 2026-12-18 收盤，與價格檔最新一筆相同。</p>
-<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.6.2</td></tr><tr><td class="">核對格</td><td class="n">230 格；全部為 0</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-18 收盤 120.46 美元</td></tr><tr><td class="">評價日</td><td class="n">2026-11-30（FY27 Q2 資產負債表）</td></tr><tr><td class="">市場共識目標價</td><td class="n">2026-12-17（Q2 財報後）</td></tr><tr><td class="">共識每股盈餘、營收</td><td class="n">2026-10-07（Q2 財報前）</td></tr></tbody></table></div></details>
+<div class="kind">表 6</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.7.0；230 格核對值全部為 0；敏感度與反向 DCF 快照與現行目標價的差 0.00。股價是 2026-12-23 收盤，與價格檔最新一筆相同。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.7.0</td></tr><tr><td class="">核對格</td><td class="n">230 格；全部為 0</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-23 收盤 117.82 美元</td></tr><tr><td class="">評價日</td><td class="n">2026-11-30（FY27 Q2 資產負債表）</td></tr><tr><td class="">市場共識目標價</td><td class="n">2026-12-17（Q2 財報後）</td></tr><tr><td class="">共識每股盈餘、營收</td><td class="n">2026-10-07（Q2 財報前）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「檢查／核對」開頭的數值列（不含標明應為 1 的）。</p><p class="src">來源：各頁核對列；Sens、RevDCF 快照檢查；Val；markets/prices/closes_latest.csv。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「放空」（可觀察）</h3><ul><li><b>往下（強力放空）</b>：加權目標價只要再少 0.23 美元（0.4%），或現價漲到 120.92 美元以上（+0.4%）就變強力放空；圖 1b 列出的不利案例多數會過線。</li><li><b>往上（中立）</b>：加權目標價要到 90.34 美元（多 49%）；可信的長約價格證據達每 MW-IT 每年 12.64 百萬美元。AI 設備壽命拉長到 7 年，目標價也只到 71.50 美元（−40.6%，放空），單獨不夠。</li><li><b>交付與計費</b>：公司每季揭露的 AI 利用率、OCI 營收連續兩季高於樂觀情境路徑，表示延誤與計費比例假設過於保守。</li><li><b>每季可觀察</b>：OCI 營收與 AI 利用率、新簽長約的每 MW 價格、未起租租約的起租進度、資本支出與新融資規模、RPO 的變化。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>長約價格的證據來源。</b>模型的證據值是另一家公司（IREN 與 Microsoft）的長約換算，Oracle 自己的合約價格沒有公開；這一項決定了大部分的價值。預設：維持，等公司揭露 AI 合約的價格或毛利率。</li><li><b>Q2 已起租的租約。</b>模型把未起租承諾在 Q2 的淨減少 25 十億美元視為 Q2 起租（下限）；若 Q2 另有新簽，實際起租更多、租金更高。</li><li><b>反解列的日期。</b>模型對帳頁的長約價格反解（Recon E 節）是 12-15 舊現價的結果；本頁用的是反向 DCF 頁在現價重算的結果。預設：以反向 DCF 頁為準，對帳頁待重跑。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>OCI 的 AI 與非 AI 拆分沒有公開資料，非 AI 是殘差推估；季度分部利潤只有少數幾季，「OCI AI 以外」的利潤率以 FY27 Q1 校準。</li><li>OCI AI 的同業只有兩家，所以分部加總裡的 OCI AI 用 AI 模組自己的現金流折現，倍數只作對照。</li><li>債務逐檔明細與到期表仍是 FY27 Q1 的口徑；市場共識的每股盈餘與營收是 Q2 財報前的舊資料。</li><li>模型不讀上游資料中心層的量（Oracle 是算力出租方，容量由已簽站點與交付速度決定）；它的資本支出反過來寫回資料中心層。</li></ul></div>
-<footer>資料：oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。估值與模型數字由程式自上述資料讀出或換算，沒有手寫（重點觀察主軸句的顆數比例取自本庫 Siliconomics 基準，不在本活頁簿）；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
+</section><div class="box "><h3>什麼情況會推翻「放空」（可觀察）</h3><ul><li><b>往上（中立，很近）</b>：目標價只要多 1.49 美元（1.7%），或現價跌到 115.83 美元以下，就回到中立。新增產能合約價 13.03 百萬美元以上即成立（模型 12.93）；圖 1b 展開的 32 個案例都會過線。</li><li><b>往下（強力放空，較遠）</b>：目標價要再少 27.96 美元。AI 占 CPU 與 GPU 營收 95% 時 69.94、新增產能合約價取下限時 71.40 美元，都還是放空；設備經濟壽命只有 4 年才會跌破（46.23）。</li><li><b>交付與計費</b>：公司每季揭露的 AI 利用率、OCI 營收連續兩季高於樂觀情境路徑，表示延誤與價格假設過於保守。</li><li><b>每季可觀察</b>：OCI 營收與 AI 利用率、新簽長約的每 MW 價格、未起租租約的起租進度、資本支出與新融資規模、RPO 的變化。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；這次沒有動）</h3><ul><li><b>新增產能合約價還是推估。</b>訂單金額與認列時程是公司數字，MW 不是；公司若揭露 AI 合約的價格、或每年的在役 MW，應直接改用。預設：維持 12.93，兩個來源並列。</li><li><b>CPU 與 GPU 營收中 AI 的占比（87%）沒有揭露。</b>改 78% 時目標價 106.54 美元（中立），改 95% 時 69.94 美元（放空）。預設：維持。</li><li><b>第二季交付 MW 沒有揭露。</b>模型比照第一季的 850 MW；改用公司說法能保證的下限 350，目標價幾乎不變。</li><li><b>Q2 已起租的租約。</b>模型把未起租承諾在 Q2 的淨減少 25 十億美元視為 Q2 起租（下限）；若 Q2 另有新簽，實際起租更多、租金更高。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>OCI 的 AI 與非 AI 拆分沒有公開資料，AI 占比是假設（圖 3 有敏感度）；季度分部利潤只有少數幾季，「OCI AI 以外」的利潤率以 FY27 Q1 校準。</li><li>OCI AI 的同業只有兩家，所以分部加總裡的 OCI AI 用 AI 模組自己的現金流折現，倍數只作對照。</li><li>債務逐檔明細與到期表仍是 FY27 Q1 的口徑；市場共識的每股盈餘與營收是 Q2 財報前的舊資料。</li><li>模型不讀上游資料中心層的量（Oracle 是算力出租方，容量由已簽站點與交付速度決定）；它的資本支出反過來寫回資料中心層。</li></ul></div>
+<footer>資料：oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。估值與模型數字由程式自上述資料讀出或換算（頁首「這次改了什麼」取自本次修正的紀錄）；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
 tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});

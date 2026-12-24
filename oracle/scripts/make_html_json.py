@@ -105,7 +105,7 @@ def rrow(lab, a, b):
 REC_MAIN_LAB = {"A.": ["合併營收 FY2029", "調整後 EBITDA FY2029", "GAAP EPS FY2029", "自由現金流 FY2029", "FY2027 營收 vs 公司指引"],
                 "B.": ["Cloud Infrastructure（OCI）FY2027", "Cloud Infrastructure（OCI）FY2029"],
                 "B2": ["FY2029 自由現金流", "FY2029 淨借款", "FY2030 合併營收"],
-                "C.": ["FY2029 OCI AI 營業利益率", "FY2029 AI 增量 ROIC"], "D.": ["情境目標價 vs v0.3.1", "v0.3.1 情境目標價"], "E.": ["支持現價所需", "評等由放空翻為中立"]}
+                "C.": ["FY2029 OCI AI 營業利益率", "FY2029 AI 增量 ROIC"], "D.": ["情境目標價 vs v0.3.1", "v0.3.1 情境目標價"], "E.": ["支持現價所需", "評等在放空與中立之間翻轉"]}
 REC_HEAD = ["@Recon!A3", "@Recon!B3", "@Recon!C3", "@Recon!D3", "@Recon!E3", "@Recon!F3", "@Recon!G3", "@Recon!H3", "@Recon!I3"]
 REC_COLS, REC_FMT = ["A", "B", "C", "D", "E", "F", "G", "H", "I"], ["", "n1", "n1", "sp1", "n1", "sp1", "n1", "sp1", ""]
 def rec_fmt(r):
@@ -114,7 +114,7 @@ def rec_fmt(r):
         for c in "BCEG": f[c] = "n2" if "EPS" in lab else "p1"
     if any(k in lab for k in ("金額計", "殘差", "m_sw", "ROIC", "毛利率")):
         for c in "DFH": f[c] = "n1" if "金額計" in lab else "sp1"
-    if "p_long" in lab:
+    if "p_new" in lab:
         f.update({"B": "n2", "C": "n2", "D": "sp1"})
     for c in "BCDEFGH":
         v = RW[f"{c}{r}"].value
