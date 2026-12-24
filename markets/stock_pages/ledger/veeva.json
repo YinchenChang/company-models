@@ -136,7 +136,7 @@
   "page": "Veeva Systems",
   "fig": "圖7",
   "label": "營收 情境 A FY2028",
-  "value": 4351.79264344288,
+  "value": 4351.79264344287,
   "source": "PL!G9"
  },
  {
@@ -150,7 +150,7 @@
   "page": "Veeva Systems",
   "fig": "圖7",
   "label": "營收 情境 A FY2030",
-  "value": 5612.70286376715,
+  "value": 5612.70286376714,
   "source": "PL!I9"
  },
  {
@@ -647,7 +647,7 @@
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：非流通權益投資帳面值：高",
-  "value": 0.000808471935927591,
+  "value": 0.00080847193592759,
   "source": "Sens!E6"
  },
  {
@@ -941,7 +941,7 @@
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 訂閱營收年增：高",
-  "value": 0.00499403140253008,
+  "value": 0.00499403140253007,
   "source": "Sens!E27"
  },
  {
@@ -1109,7 +1109,7 @@
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：商業解決方案訂閱中按 CRM 使用者席位計價的占比：高",
-  "value": -0.00943049261525975,
+  "value": -0.00943049261525974,
   "source": "Sens!E39"
  },
  {
@@ -1228,14 +1228,14 @@
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：每 AI 代理任務的等效售價：低",
-  "value": 216.720606855997,
+  "value": 216.720606855996,
   "source": "Sens!D48"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：每 AI 代理任務的等效售價：低",
-  "value": -0.000401548148754261,
+  "value": -0.000401548148758812,
   "source": "Sens!E48"
  },
  {
@@ -1277,7 +1277,7 @@
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
-  "value": -0.000936945680429902,
+  "value": -0.000936945680429901,
   "source": "Sens!E51"
  },
  {
@@ -1564,14 +1564,14 @@
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：高",
-  "value": 217.15604520669,
+  "value": 217.156045206689,
   "source": "Sens!D72"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：高",
-  "value": 0.00160686031569135,
+  "value": 0.00160686031568669,
   "source": "Sens!E72"
  },
  {
@@ -1977,7 +1977,7 @@
   "page": "Veeva Systems",
   "fig": "命題",
   "label": "VEEV 對同業 P/S 相對值（Recon!D50）",
-  "value": 2.62518968133536,
+  "value": 2.625189681335357,
   "source": "Recon!D50"
  },
  {

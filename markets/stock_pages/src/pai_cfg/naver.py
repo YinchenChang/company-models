@@ -1,12 +1,12 @@
-import csv, os, datetime
+import csv, glob, os, datetime
 from stocklib import spct, pct
 
 
 def _latest(slug):
-    """每日收盤檔 px_daily.csv 的最新收盤（自動更新；與頁首「最新價格」框同一來源）。"""
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "px_daily.csv")
-    r = next(x for x in csv.DictReader(open(p, encoding="utf-8")) if x["folder"] == slug)
-    return float(r["close"]), r["date"]
+    """軟體線最新一份收盤檔（software_ai/data/px/closes_<日期>.csv，每週換價產生；模型讀同一份）。"""
+    p = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "software_ai", "data", "px", "closes_2*.csv")))[-1]
+    r = next(x for x in csv.DictReader(open(p, encoding="utf-8-sig")) if x["代號"] == slug.upper())
+    return float(r["收盤價"]), r["價格日"]
 
 
 
