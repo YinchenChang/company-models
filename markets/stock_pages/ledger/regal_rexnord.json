@@ -100,21 +100,21 @@
  {
   "page": "Regal Rexnord",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
+  "label": "同業比較 樂觀（A）",
   "value": 289.927209582334,
   "source": "Val!B5"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
+  "label": "同業比較 基準（B）",
   "value": 242.923644735511,
   "source": "Val!C5"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
+  "label": "同業比較 保守（C）",
   "value": 174.159187870671,
   "source": "Val!D5"
  },

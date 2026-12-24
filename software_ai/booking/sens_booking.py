@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Booking 個股模型 v0.1 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本重算（soffice；make 腳本把 tools/textdb/bin 放在 PATH 前面時由 tools/textdb/recalc.py 計算）；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
+"""Booking 個股模型 v0.2 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本重算（soffice；make 腳本把 tools/textdb/bin 放在 PATH 前面時由 tools/textdb/recalc.py 計算）；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
 用法：python3 software_ai/booking/sens_booking.py <工作目錄> <輸出 sens.json> [JOBS]
 """
 import json, os, subprocess, sys, concurrent.futures as cf
@@ -14,7 +14,7 @@ base_raw = os.path.join(WD, "base_raw.xlsx")
 subprocess.run([sys.executable, os.path.join(HERE, "build_booking.py"), base_raw], check=True, env=dict(os.environ, ROWMAP=rm_path), stdout=subprocess.DEVNULL)
 rm = json.load(open(rm_path, encoding="utf-8"))
 VR = rm["VR"]
-NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "sh_val", "y_cash", "fin_net", "rf", "tax", "dps0", "wc_k", "inv_k", "legal_k", "h_q4", "h_q4rn", "h_q4rv", "ps_med_in"}
+NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "rel_raw", "rm_pslo", "rm_pshi", "g_own27", "w_dcf", "sh_val", "y_cash", "fin_net", "rf", "cash_c", "tax", "dps0", "wc_k", "inv_k", "legal_k", "h_q4", "h_q4rn", "h_q4rv", "ps_med_in"}
 
 
 def recalc(raw, tag):

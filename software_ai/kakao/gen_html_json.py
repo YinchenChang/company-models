@@ -105,7 +105,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
                 "row_fmt": {str(VR["tvsh"]): {c: "p1" for c in "BCD"}, str(VR["shv"]): {c: "n0" for c in "BCD"}, str(VR["nonop_ps"]): {c: "n0" for c in "BCD"}, str(VR["dcf12"]): {c: "n0" for c in "BCD"}}}},
     {"type": "note", "parts": ["@README!A44"]}, {"type": "note", "parts": ["@README!A45"]},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("ps_med", "n2"), ("rel", "n2"), ("ps_x", "n2"), ("ttm_el", "n2"))]},
-    {"type": "table", "caption": "Comparable 主腿：同業中位 P/S 乘相對倍數乘 TTM 營收，扣非控制權益一次", "head": ["項目", "情境 A", "情境 B", "情境 C"],
+    {"type": "table", "caption": "Comparable 主腿：同業中位 P/S 乘相對倍數乘 TTM 營收 ÷ 基本股數", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['ttm_t']}-{VR['ps_ps']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"],
                 "row_fmt": {str(VR["ps_eq"]): {c: "n0" for c in "BCD"}, str(VR["ps_ps"]): {c: "n0" for c in "BCD"}}}},
     {"type": "table", "caption": "同業逐家：P/S 主腿（現價日口徑，資料日與逾期旗標）", "head": ["同業", "P/S（TTM）", "P/S 資料日", "與現價日相差（交易日）", "P/S 逾期", "說明"],
@@ -113,7 +113,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "本公司現行倍數與 DCF／Comparable 落差分解（情境 B）", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("own_pe", "n1"), ("own_ps", "n2"), ("own_ratio", "n2"), ("own_rerate", "sp1"), ("rm_geo", "n2"), ("rm_ps", "n2"), ("rm_psg", "n2"), ("rm_g", "n2"), ("rm_cg", "p1"), ("rm_pg", "p1"), ("rm_div", "p0"), ("gp_gap", "n0"), ("gp_sbc", "n0"), ("gp_lev", "n0"), ("gp_remult", "n0"), ("gp_res", "n0"), ("gp_chk", "n0"), ("gp_dcfmult", "n1"), ("gp_nonop", "n0"), ("gp_nonop_nci", "n0"))]},
     {"type": "table", "caption": "情境目標價與收支關卡", "head": ["項目", "數值"],
-     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("t_A", "n0"), ("t_B", "n0"), ("t_C", "n0"), ("wsum", "p0"), ("per", "n1"), ("gate_A", "n0"), ("gate_B", "n0"), ("gate_C", "n0"))]}]}
+     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("t_A", "n0"), ("t_B", "n0"), ("t_C", "n0"), ("wsum", "p0"), ("per", "n1"), ("gate_A", "n0"), ("gate_B", "n0"), ("gate_C", "n0"), ("alt_c", "n0"), ("alt_tp", "n0"), ("alt_up", "sp1"), ("alt_rt", ""), ("nonop_net", "n0"), ("nonop_pct", "p0"))]}]}
 _main = [b for b in sens_blocks if not b.get("collapse") and b["type"] == "tornado"]
 sens = {"id": "sens", "title": "敏感度", "blocks": _main + [{"type": "note", "parts": ["@Sens!A2"]}] + [b for b in sens_blocks if b not in _main]}
 revdcf = {"id": "revdcf", "title": "反向 DCF：現價隱含什麼", "blocks": [
@@ -154,7 +154,7 @@ drivers = {"id": "drivers", "title": "驅動因子：廣告單位經濟與分部
     {"type": "table", "caption": "單一參數區間（基準進主模型；敏感度低／高只用於敏感度頁）", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[f"@In!B{INR[k]}", f"@In!D{INR[k]}|{f}", f"@In!E{INR[k]}|{f}", f"@In!F{INR[k]}|{f}", f"@In!G{INR[k]}|tag"]
               for k, f in (("opens", "n0"), ("gq", "p1"), ("sigma", "p0"), ("s26", "p1"), ("al_R", "n2"), ("ctr_R", "n2"), ("cpc_R", "n2"), ("ptok_idx", "n0"), ("fx", "n0"), ("m_oi", "p1"), ("cogs_pct", "p1"),
-                           ("capex_pct", "p1"), ("lease_pct", "p1"), ("cash_hc", "p0"), ("nci_v", "n0"), ("beta", "n2"), ("erp", "p1"), ("g_tv", "p1"), ("rel_adj", "n2"), ("w_dcf", "p0"))]}]}
+                           ("capex_pct", "p1"), ("lease_pct", "p1"), ("cash_hc", "p0"), ("nci_mv", "n0"), ("eqm_val", "n0"), ("mob_cut", "p1"), ("tpg_claim", "n0"), ("beta", "n2"), ("erp", "p1"), ("g_tv", "p1"), ("rel_adj", "n2"), ("w_dcf", "p0"))]}]}
 recon = {"id": "recon", "title": "對帳：公司指引、市場共識與反解", "blocks": [
     {"type": "note", "parts": ["@Recon!A2"]},
     {"type": "table", "caption": "共識（財報前，Interested-party）vs 模型情境 B", "head": ["項目", "年度", "模型情境 B", "共識", "差距", "說明"],
@@ -173,7 +173,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
     {"type": "list", "items": ["@README!A2", "@README!A30", "@README!A41", "@README!A14", "@README!A15", "@README!A16", "@README!A17"]},
     {"type": "h3", "text": "市場資料日期與失效條件"},
     {"type": "list", "items": ["@README!A29", "@README!A31"]},
-    {"type": "table", "caption": "風險登錄", "head": ["風險", "是否建模", "理由", "觀察指標"], "rowgen": {"sheet": "README", "rows": "34-38", "cols": ["A", "B", "C", "D"]}},
+    {"type": "table", "caption": "風險登錄", "head": ["風險", "是否建模", "理由", "觀察指標"], "rowgen": {"sheet": "README", "rows": "34-39", "cols": ["A", "B", "C", "D"]}},
     {"type": "table", "collapse": True, "summary": "展開：驅動 → 推導對照表", "head": ["頁", "輸入", "推導量", "因果方向"], "rowgen": {"sheet": "README", "rows": "20-26", "cols": ["A", "B", "C", "D"]}},
     {"type": "h3", "text": "「未找到」清單"},
     {"type": "scan", "needle": "未找到", "collapse": True, "summary": "展開：標為「未找到」的項目", "sheets": {"Recon": ["A", "F"], "In": ["B", "I"], "Q": ["A"]}, "empty": "沒有標為未找到的項目。"}]}

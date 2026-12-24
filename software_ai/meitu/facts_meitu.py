@@ -16,7 +16,7 @@ _s = importlib.util.spec_from_file_location("swai_px", os.path.join(_DATA, "tool
 PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
 PXUSDHKD = PX.fx("USDHKD")
 PXUSDCNY = PX.fx("USDCNY")
-PXRF_HK_SHARED = PX.rf("HK")      # 共用利率檔的香港 10 年期（日期 2026-12-02，逾期）；本模型改用 2026-12-18 讀數，只寫進 in.csv
+PXRF_HK_SHARED = PX.rf("HK")      # 共用利率檔的香港 10 年期（日期 2026-12-02，逾期）；對照用
 PXRF_CN = PX.rf("CN")
 # 1357.HK 收盤：每週換價檔 data/px/closes_<日>.csv 沒有 MEITU 列，改讀本批收盤檔（Yahoo）；有 MEITU 列時優先用。建置時讀檔、不寫死。
 CLOSES_EXTRA = "markets/invest_map/data/closes_extra_20261221_b2.csv"
@@ -160,6 +160,9 @@ SINGLE_BASE = {
   "ai_pen": ("付費用戶中使用 AI 功能的比例（2Q26）", 0.46, "比例", "2Q26", "公司稱逾 46%", DOC["EM"], "Interested-party", "管理層自揭 KPI 經媒體轉述"),
   "ai_pts": ("AI 算力點消耗增長（1H26 累計）", 1.13, "比例", "1H26", "1Q26、2Q26 各季增逾 46%", DOC["1H26"], "Interested-party", "管理層自揭 KPI"),
   "own_model": ("自研模型生成占比", 0.96, "比例", "1H26", "逾 96% 輸出由自研模型生成；第三方 API 成本約為影像與設計收入的中個位數百分比", DOC["1H26"], "Interested-party", "管理層自揭"),
+  "q3_g": ("影像與設計產品收入年增（3Q26）", 0.282, "比例", "3Q26", "收入約 10 億人民幣；投資者日披露", "https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml", "Interested-party", "管理層自揭 KPI 經媒體轉述"),
+  "q3_subs": ("付費訂閱用戶合計", 19.83, "百萬", "2026-09-30", "單季增加 1.39 百萬", "https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml", "Interested-party", "管理層自揭 KPI 經媒體轉述"),
+  "q3_subp": ("付費訂閱用戶：生產力應用", 2.39, "百萬", "2026-09-30", "年增 18.3%", "https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml", "Interested-party", "管理層自揭 KPI 經媒體轉述"),
   "vip_share": ("VIP 訂閱收入占總收入", 0.799, "比例", "1H26", "1H25 74.5%", DOC["EM"], "Interested-party", "媒體轉述公司資料"),
   "comp25": ("算力、頻寬、儲存與 API 成本 FY2025", 414.9, "百萬人民幣", "FY2025", "FY2024 336.6；其中雲端算力 231.6（年增 16.4%，近半用於推論）；第三方 API 成本約為銷售成本的中個位數百分比", DOC["FY25"], "Verified", ""),
   "gm": ("毛利率", 0.715, "比例", "1H26", "1H25 75.3%；FY2025 73.6%（FY2024 76.0%）；公司稱廣告占比下降與算力、API 成本上升", DOC["1H26"], "Verified", ""),
@@ -167,8 +170,8 @@ SINGLE_BASE = {
   "beta_yf": ("β（Yahoo Finance，5 年月）", 1.39, "倍", "2026-10-27", "與 StockAnalysis 相同（同一類資料商口徑，有效獨立路徑 1）", DOC["YF"], "Verified", ""),
   "beta_ks": ("快手 β（StockAnalysis；快手模型 In 頁沿用值）", 1.27, "倍", "2026-10-15", "software_ai/kuaishou/data/inputs/in.csv 的 beta 列", "https://stockanalysis.com/quote/hkg/1024/statistics/", "Verified", ""),
   "beta_tc": ("騰訊 β（StockAnalysis；騰訊模型 In 頁沿用值）", 0.75, "倍", "2026-11-14", "software_ai/tencent/data/inputs/in.csv 的 beta 列", "https://stockanalysis.com/quote/hkg/0700/statistics/", "Verified", ""),
-  "rf_hk": ("無風險利率（香港 10 年期政府債）", 0.0394, "比例", "2026-12-18", "Trading Economics 頁面：rose to 3.94% on December 18, 2026；共用利率檔 HK 為 2026-12-02 的 4.00%（逾期），本模型改用 12-18 讀數、只寫進本模型 in.csv", DOC["TE_HK"], "Interested-party", "非官方收盤；單一來源"),
-  "rf_cn": ("無風險利率（中國 10 年期，對照）", PXRF_CN["value"], "比例", PXRF_CN["date"], "共用利率檔；只作敏感度對照", f"software_ai/data/market_params_{PX.DATE}.json（{PXRF_CN['source']}）", PXRF_CN["tag"], PXRF_CN.get("note") or "非官方收盤"),
+  "rf_hk": ("無風險利率（香港 10 年期政府債）", 0.0394, "比例", "2026-12-18", "Trading Economics 頁面：rose to 3.94% on December 18, 2026；2026-12-24 起只作對照（v0.1 的基準）", DOC["TE_HK"], "Interested-party", "非官方收盤；單一來源"),
+  "rf_cn": ("無風險利率（中國 10 年期公債）", PXRF_CN["value"], "比例", PXRF_CN["date"], "共用利率檔；現金流為人民幣，2026-12-24 起為基準", f"software_ai/data/market_params_{PX.DATE}.json（{PXRF_CN['source']}）", PXRF_CN["tag"], PXRF_CN.get("note") or "非官方收盤"),
   "cons_tp": ("共識平均目標價（13 位分析師）", 7.72, "港元", "2026-10-02", "StockAnalysis 預測頁，分析師資料更新 2026-10-02；中位 7.01、低 4.50、高 13.34", DOC["SA_FC"], "Interested-party", "賣方預估"),
   "cons_rev26": ("共識營收 FY2026E", 4780, "百萬人民幣", "FY2026", "StockAnalysis 預測頁（2026-10-02 資料）；區間 4.7–5.0 十億", DOC["SA_FC"], "Interested-party", "賣方預估"),
   "cons_rev27": ("共識營收 FY2027E", 5850, "百萬人民幣", "FY2027", "同上（摘要卡）", DOC["SA_FC"], "Interested-party", "賣方預估"),
@@ -181,7 +184,7 @@ NOTFOUND = ["2026-11 月底流通股數（只取得 2026-10 月報表轉載；11
             "生活場景與生產力應用各自的收入（只有 ARPPU 相對倍數與 AI 生產力應用 ARR）",
             "海外收入金額與占比（只有用戶與付費用戶增速）",
             "1H26 折舊攤銷（中期公告未單列）",
-            "3Q26 經營數據（公司不出季報）",
+            "3Q26 完整損益（公司不出季報；只有投資者日披露的影像與設計年增與付費用戶，未讀到原始簡報）",
             "財報後（2026-10 之後）賣方共識更新",
             "免費大模型工具（豆包、通義、即夢）對美圖付費轉換或流失的量化證據"]
 

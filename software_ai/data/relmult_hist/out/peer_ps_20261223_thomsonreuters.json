@@ -5,10 +5,10 @@
  "companies": {
   "thomsonreuters": {
    "ticker": "TRI",
-   "own_ps": 5.546,
+   "own_ps": 5.8106,
    "groups": {
     "all": {
-     "peer_median_ps": 7.04905,
+     "peer_median_ps": 7.164,
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
@@ -19,15 +19,15 @@
       "WKL": 3.5613,
       "VRSK": 8.572,
       "FDS": 4.3085,
-      "SPGI": 8.3421,
+      "SPGI": 9.3423,
       "MCO": 10.1595
      },
      "db_last_quarter": {
       "q": "2026-06-30",
-      "median": 4.26,
-      "n_peers": 5
+      "median": 5.87,
+      "n_peers": 6
      },
-     "change_vs_db": 0.6547065727699533,
+     "change_vs_db": 0.22044293015332195,
      "note": ""
     }
    }

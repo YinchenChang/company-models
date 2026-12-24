@@ -8,7 +8,7 @@
    "own_ps": 4.7875,
    "groups": {
     "all": {
-     "peer_median_ps": 1.8605,
+     "peer_median_ps": 1.85225,
      "n_peers": 8,
      "n_listed": 8,
      "missing": [],
@@ -20,7 +20,7 @@
       "FUJITSU": 1.9694,
       "NSSOL": 1.9381,
       "OBIC": 20.9943,
-      "ACN": 1.7829,
+      "ACN": 1.7664,
       "CTSH": 1.2195,
       "INFY": 2.3781
      },
@@ -29,7 +29,7 @@
       "median": 1.565,
       "n_peers": 8
      },
-     "change_vs_db": 0.1888178913738019,
+     "change_vs_db": 0.18354632587859432,
      "note": ""
     }
    }

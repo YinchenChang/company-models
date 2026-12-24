@@ -100,21 +100,21 @@
  {
   "page": "Samsung SDI",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
+  "label": "同業比較 樂觀（A）",
   "value": 514864.237101404,
   "source": "Val!B5"
  },
  {
   "page": "Samsung SDI",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
+  "label": "同業比較 基準（B）",
   "value": 368970.176296187,
   "source": "Val!C5"
  },
  {
   "page": "Samsung SDI",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
+  "label": "同業比較 保守（C）",
   "value": 236851.393475928,
   "source": "Val!D5"
  },

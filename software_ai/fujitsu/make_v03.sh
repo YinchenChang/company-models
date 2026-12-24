@@ -1,14 +1,14 @@
 #!/bin/bash
-# Fujitsu 個股模型 v0.3：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/fujitsu/make_v03.sh            # 沿用已提交的 data/sens_v03_20261203.json 與 data/rev_solve_v03.json
+# Fujitsu 個股模型 v0.4：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/fujitsu/make_v03.sh            # 沿用已提交的 data/sens_v04_20261224.json 與 data/rev_solve_v04.json
 #   SENS=1 bash software_ai/fujitsu/make_v03.sh     # 改了輸入或公式後重跑敏感度與反解（約 70 次整本重算）
 #   WD=/tmp/g14/fujitsu/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 F=software_ai/fujitsu
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
-S=$F/data/sens_v03_20261203.json; RV=$F/data/rev_solve_v03.json
-OUT=$F/dist/20261203_Fujitsu個股模型_v0.3.xlsx
+S=$F/data/sens_v04_20261224.json; RV=$F/data/rev_solve_v04.json
+OUT=$F/dist/20261224_Fujitsu個股模型_v0.4.xlsx
 python3 $F/build_fujitsu.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then SENS_WD="$WD/sens" python3 $F/sens_fujitsu.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "$RV" "${JOBS:-4}"; fi
 python3 $F/build_fujitsu.py "$WD/raw.xlsx" --rowmap "$WD/rowmap.json" --sens "$S" --rev "$RV"

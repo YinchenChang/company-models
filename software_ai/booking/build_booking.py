@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Booking Holdings（NASDAQ：BKNG）個股模型 v0.1：命題（AI 代理可能直接替使用者比價訂房、繞過 Booking 的搜尋入口並壓低抽成；
+"""Booking Holdings（NASDAQ：BKNG）個股模型 v0.2：命題（AI 代理可能直接替使用者比價訂房、繞過 Booking 的搜尋入口並壓低抽成；
 但供給端〔飯店庫存、評論、會員〕與支付也可能讓它成為代理的後端）＋營收推導（間夜數 x 每間夜總預訂額＝總預訂額；
 商家／代理總預訂額 x 各自抽成率＝商家營收、代理營收；廣告及其他另列）→ 損益 → DCF／P/S 主腿 → 目標價（美元，每股）。
 
@@ -19,14 +19,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_booking as FN  # noqa: E402
 
-VER = "0.1"
+VER = "0.2"
 PXDATE = FN.PXDATE
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
-DATADATE = datetime.date(2026, 12, 21)
-BUILDDATE = datetime.date(2026, 12, 21)
+DATADATE = datetime.date(2026, 12, 24)
+BUILDDATE = datetime.date(2026, 12, 24)
 FYE26 = datetime.date(2026, 12, 31)
-VDATE = os.environ.get("VDATE", "20261221")
+VDATE = os.environ.get("VDATE", "20261224")
 
 args = sys.argv[1:]
 OUT = args[0]
@@ -106,13 +106,13 @@ QROW = {k: 4 + i for i, k in enumerate(QKEYS_ORDER)}
 Qr = QROW
 
 sec("A. 日期、現價、股數與資產負債（DCF 規格 v1.1.4 第 3a 節取數規則；股數為一拆二十五後口徑）")
-inp("data_date", "資料截止日（最新財報＝Q3 2026，2026-11-03 發布；Q4 2026 預計 2027-02 公布）", "日期", None, DATADATE, None, "Derived", "最新季度實績 Q3 2026；2026-12-21 前無新季度實績（G14 第 5 點）")
+inp("data_date", "資料截止日（最新財報＝Q3 2026，2026-11-03 發布；Q4 2026 預計 2027-02 公布）", "日期", None, DATADATE, None, "Derived", "最新季度實績 Q3 2026；2026-12-24 前無新季度實績（G14 第 5 點）")
 inp("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", f"{FN.PXFILE} 價格日（Yahoo Finance 日線收盤）")
 inp("val_date", "評價日（資產負債表日；DCF 價值日）", "日期", None, VALDATE, None, "Derived", "Q3 2026 資產負債表日")
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(@px_date@,12)", None, "Derived", "原則第 10 節第 26 條")
 inp("fye26", "FY2026 會計年度結束日", "日期", None, FYE26, None, "Verified", "會計年度＝曆年")
 inp("px", f"現價（BKNG，NASDAQ，{PXD} 收盤，美元／股）", "美元", None, sg("px")[1], None, "Verified", sg("px")[5], "Yahoo Finance 日線收盤（未還原股利）；單一來源；2026-04-02 一拆二十五後", "0.00")
-inp("sh_cover", "流通股數（10-Q 封面 2026-10-26；只用於本公司現行 P/S，與同業 P/S 檔、StockAnalysis 市值口徑一致）", "百萬股", None, sg("sh_cover")[1], None, "Verified", sg("sh_cover")[5], "本公司現行 P/S＝現價 x 封面流通股 ÷ 近四季營收；每股價值、WACC 權重與股權橋不用此值", "#,##0.0")
+inp("sh_cover", "流通股數（10-Q 封面 2026-10-26；用於本公司現行 P/S 與 Comparable 每股換算，與同業 P/S 檔、StockAnalysis 市值口徑一致）", "百萬股", None, sg("sh_cover")[1], None, "Verified", sg("sh_cover")[5], "本公司現行 P/S＝現價 x 封面流通股 ÷ 近四季營收；v0.2 起 Comparable 每股價值也除以此值（同業市值＝價格 x 基本流通股）；DCF、WACC 權重與股權橋用稀釋股數 sh_val", "#,##0.0")
 inp("sh_out", "流通股數（2026-09-30：發行 1,618 − 庫藏 872）", "百萬股", None, sg("sh_out")[1], None, "Verified", sg("sh_out")[5], "評價日之後的買回不計（現金與股數同一日）；資產負債表以百萬股取整", "#,##0.0")
 inp("rsu_n", "未既得限制型股票單位（RSU，2026-09-30）", "百萬股", None, sg("rsu_n")[1], None, "Verified", sg("rsu_n")[5], "", "#,##0.000")
 inp("psu_n", "未既得績效股票單位（PSU，2026-09-30）", "百萬股", None, sg("psu_n")[1], None, "Verified", sg("psu_n")[5], "以目前可能達成數計", "#,##0.000")
@@ -189,16 +189,23 @@ inp("g_tv", "永續成長率（美元名目）", "%", 0.02, 0.03, 0.04, "Assumed
 inp("rm_ps", "相對倍數 PS 讀數（歷史相對 PS 中位）", "倍", None, RMG["ps_reading"], None, "Derived", "software_ai/data/relmult_hist/out/booking.json：ps_reading（窗口 20 季，同業 3 家）", "", "0.000")
 inp("rm_psgh", "相對倍數 PSG 歷史中位（未乘成長比）", "倍", None, RMG["psg_stats"]["median"], None, "Derived", "同上：psg_stats.median", "", "0.000")
 for k_, lab_ in (("pfg_bkng", "Booking FY2027E"), ("pfg_expe", "Expedia FY2027E"), ("pfg_abnb", "Airbnb FY2027E"), ("pfg_tcom", "Trip.com FY2027E")):
-    inp(k_, f"前瞻營收年增（共識）：{lab_}（曆年）", "%", None, sg(k_)[1], None, "Interested-party", sg(k_)[5] + "：" + sg(k_)[4], "賣方預估；只用於前瞻 PSG 敏感度讀數", "0.0%")
-inp("rm_pgf", "同業中位前瞻營收年增（FY2027E；三家皆曆年制）", "%", None, "=MEDIAN(@pfg_expe@,@pfg_abnb@,@pfg_tcom@)", None, "Derived", "上列 StockAnalysis forecast 頁共識", "只用於前瞻 PSG 敏感度讀數（分子同為共識）", "0.0%")
+    inp(k_, f"前瞻營收年增（共識）：{lab_}（曆年）", "%", None, sg(k_)[1], None, "Interested-party", sg(k_)[5] + "：" + sg(k_)[4], "賣方預估；同業三家用於基準 PSG 成長比的分母；Booking 自己的共識年增只用於敏感度對照", "0.0%")
+inp("rm_pgf", "同業中位前瞻營收年增（FY2027E；三家皆曆年制）", "%", None, "=MEDIAN(@pfg_expe@,@pfg_abnb@,@pfg_tcom@)", None, "Derived", "上列 StockAnalysis forecast 頁共識", "v0.2 起為基準 PSG 成長比的分母（分子＝模型情境 B、剔除 FTC）", "0.0%")
 _fwd = (RMG["ps_reading"] * RMG["psg_stats"]["median"] * sg("pfg_bkng")[1] / sorted([sg(k)[1] for k in ("pfg_expe", "pfg_abnb", "pfg_tcom")])[1]) ** 0.5
 _GRv = RMG["growth_ratio"]
 # 剔除 FTC 一次性減項的 TTM 成長比（只列敏感度；分子分母同為 TTM）：本公司 TTM 營收加回 900
 _ttm_now = sum(QD["rev"][4:8]); _ttm_prev = sum(QD["rev"][0:4])
 _g_ex = (_ttm_now - QD["rftc"][7]) / _ttm_prev - 1
 _exftc = (RMG["ps_reading"] * RMG["psg_stats"]["median"] * _g_ex / _GRv["peer_median_g"]) ** 0.5
-inp("rel_adj", "同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔TTM 成長比〕幾何平均）", "倍", RMG["sens"]["low"], RMG["geo_base"], RMG["sens"]["high"], "Derived",
-    "software_ai/data/relmult_hist/out/booking.json：geo_base；規格 docs/plan/歷史相對倍數_PS與PSG.md；PSG 成長比兩邊皆用 TTM 營收年增（同口徑）", f"低／高＝sens.low／sens.high；前瞻 PSG 版＝{_fwd:.3f}、剔除 FTC 的 TTM 成長比版＝{_exftc:.3f}，只列敏感度", "0.000")
+# v0.2（2026-12-24；規格第 5 節第 3、4 條）：
+#   成長比改為兩邊同為 FY2027E（NTM 優先），本公司取模型情境 B（與 DCF 同一個成長率）、FY2026E 基期加回 FTC 一次性減項；
+#   舊式分子是含 FTC −900 的 TTM 年增 8.1%，把一次性減項當成成長放慢。相對倍數再夾在近 20 季相對 P/S 的最低與最高之間。
+inp("rm_pslo", "相對倍數下界：近 20 季相對 P/S 最低", "倍", None, RMG["ps_stats"]["min"], None, "Derived", "software_ai/data/relmult_hist/out/booking.json：ps_stats.min", "規格第 5 節第 3 條", "0.000")
+inp("rm_pshi", "相對倍數上界：近 20 季相對 P/S 最高", "倍", None, RMG["ps_stats"]["max"], None, "Derived", "software_ai/data/relmult_hist/out/booking.json：ps_stats.max", "規格第 5 節第 3 條", "0.000")
+inp("g_own27", "本公司 FY2027E 營收年增（情境 B；FY2026E 基期加回 FTC 一次性減項）", "%", None, "=PL!G{REVB}/(PL!F{REVB}-PL!F{FTCB})-1", None, "Derived", "PL 頁情境 B；FTC 減項 −900：Q3 2026 新聞稿", "與 DCF 用同一個成長率", "0.0%")
+inp("rel_raw", "相對倍數（未夾歷史區間）＝√（PS 讀數 x PSG 歷史中位 x 本公司 FY2027E 年增 ÷ 同業中位 FY2027E 年增）", "倍", None, "=SQRT(@rm_ps@*@rm_psgh@*@g_own27@/@rm_pgf@)", None, "Derived", "規格 docs/plan/歷史相對倍數_PS與PSG.md 第 2、5 節", "", "0.000")
+inp("rel_adj", "同業倍數相對調整：相對倍數（PS 讀數與前瞻 PSG 讀數幾何平均，夾在近 20 季相對 P/S 最低至最高之間）", "倍", max(RMG["sens"]["low"], RMG["ps_stats"]["min"]), "=MAX(@rm_pslo@,MIN(@rm_pshi@,@rel_raw@))", min(RMG["sens"]["high"], RMG["ps_stats"]["max"]), "Derived",
+    "software_ai/data/relmult_hist/out/booking.json；規格 docs/plan/歷史相對倍數_PS與PSG.md 第 5 節", f"低／高＝資料庫敏感度區間夾在歷史最低與最高內；其他讀法列 Sens：近四季成長含 FTC {RMG['geo_base']:.3f}、近四季成長剔除 FTC {_exftc:.3f}、共識成長 {_fwd:.3f}", "0.000")
 _dbm = PSP["db_last_quarter"]["median"]
 _pb = PSP["peer_median_ps"]
 inp("ps_med_in", f"同業 P/S＝{PXD} 現價中位（低案：資料庫最近一季中位）", "倍", _dbm, _pb, None, "Derived", PSP["source"] + "；Val 同業表 P/S 欄之中位數", f"G7：主腿同業中位 P/S 取 {PXD} 現價口徑；低案改取資料庫最近一季中位 {_dbm:.2f}（季末日 {PSP['db_last_quarter']['q']}）", "0.00")
@@ -218,7 +225,7 @@ inp("cons_eps27", "市場共識 FY2027 EPS（非 GAAP）", "美元", None, sg("c
 NAMES_SCN = {"agp_A", "agp_B", "agp_C", "agu_A", "agu_B", "agu_C", "agc_A", "agc_B", "agc_C", "tpw_A", "tpw_B", "tpw_C"}
 SENS_SKIP = set()
 SENS_NOMODEL = {"cons_tp", "cons_rev26", "cons_rev27", "cons_eps27", "g_q4rn", "g_q4gb", "g_q4rev", "rm_ps", "rm_psgh", "beta_ss", "beta_yh",
-                "pfg_bkng", "pfg_expe", "pfg_abnb", "pfg_tcom", "rm_pgf"}
+                "pfg_bkng", "pfg_expe", "pfg_abnb", "pfg_tcom", "rm_pgf", "rm_pslo", "rm_pshi", "g_own27", "rel_raw"}
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未預設投資觀點。", BOLD)
 put(IN, "A2", "事實來源：facts_booking.py（寫出 data/facts_booking.csv）、data/research_booking.md；輸入值由 data/inputs/in.csv 擁有。金額百萬美元（US GAAP），會計年度＝曆年；股數為一拆二十五後。Tokenomics：不適用（見 README）。", None)
@@ -596,6 +603,10 @@ for s in "ABC":
             cell = put(PL, f"{c}{R[k]}", v)
             cell.number_format = ("0.00%" if k in PCT2 else "0.0%") if k in PCT else ("0.00" if k in ("eps", "adr") else "#,##0.0")
 REVB = PR["B"]["rev"]
+for row_ in IN.iter_rows(min_row=4, max_row=IN_LAST, min_col=5, max_col=5):   # In 頁引用 PL 列號的公式，待 PL 排定後填入
+    c_ = row_[0]
+    if isinstance(c_.value, str) and "{REVB}" in c_.value:
+        c_.value = c_.value.replace("{REVB}", str(REVB)).replace("{FTCB}", str(PR["B"]["ftc"]))
 
 # 標準損益表（情境 B）
 row = STD0
@@ -642,7 +653,7 @@ for k, lab in (("r_rev", "營收年增率"), ("r_gm", "毛利率"), ("r_opm", "�
         if v: put(PL, f"{c}{row}", v, None, None, "0.0%")
     row += 1
 STD_NOTE = row
-put(PL, f"A{row}", "標準損益表口徑：US GAAP 合併；Booking 無營收成本科目，營業成本列銷售及其他費用（交易成本）。實績年與 FY2026E 淨利含歐元債匯兌損益與股權投資損益，波動大，預測年不預測。FY2026E 營收含 FTC 案一次性減項 −900。EPS＝淨利 ÷ 評價日股數（不預測買回）。")
+put(PL, f"A{row}", "標準損益表口徑：US GAAP 合併；Booking 無營收成本科目，營業成本列銷售及其他費用（交易成本）。實績年與 FY2026E 淨利含歐元債匯兌損益與股權投資損益，波動大，預測年不預測。FY2026E 營收含 FTC 案一次性減項 −900，所以表上 FY2027E 年增偏高；剔除後的年增見 In 頁 g_own27（約 7.3%）。EPS＝淨利 ÷ 評價日股數（不預測買回）。")
 row += 2
 PLSUM = row
 put(PL, f"A{row}", "類別對帳（三情境 × FY2024A–FY2032E；差額，百萬美元）", BOLD)
@@ -741,7 +752,7 @@ CF.column_dimensions["A"].width = 70
 V = S["Val"]
 VR = {}
 put(V, "A1", "Val — 目標價（股價基準日＋12 個月；美元／股）＝DCF（情境加權）x 權重 ＋ Comparable（同業中位 P/S x 相對倍數 x TTM 營收，情境加權）x 權重", BOLD)
-put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.1.4），評價日 2026-09-30，推到目標時點。股權橋＝EV＋現金＋長期投資 x 計入比例 − 有息債務 − 法律應計負債（FTC 案 1,000、西班牙罰款 469）x 計入比例；推到目標時點時扣評價日後支付的股利（含已宣告的第四季 0.42，只扣一次）。Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），除以評價日股數（不加淨現金）。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
+put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.1.4），評價日 2026-09-30，推到目標時點。股權橋＝EV＋現金＋長期投資 x 計入比例 − 有息債務 − 法律應計負債（FTC 案 1,000、西班牙罰款 469）x 計入比例；推到目標時點時扣評價日後支付的股利（含已宣告的第四季 0.42，只扣一次）。Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），除以基本流通股數（與同業市值同口徑；不加淨現金）。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
 r = 4
 put(V, f"A{r}", "0.3 結論", BOLD); r += 1
 for j, h in enumerate(["項目", "數值", "對照", "對照", "說明"]):
@@ -770,13 +781,13 @@ for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033
 r += 1
 put(V, f"A{r}", "0.0 Comparable 主腿：同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 股數（G6，與 PS／PSG 相對值同口徑）", BOLD); r += 1
 for k, lab in (("ps_med", f"同業中位 P/S（{PXD} 現價口徑，取 In 頁；Val 同業表逐家列出、資料日早於現價日者標逾期）"), ("ps_x", "主腿倍數＝同業中位 P/S x 相對倍數（relmult_hist 同口徑讀數）"),
-               ("ttm_el", "目標日在 FY2027 內已過比例（TTM＝比例 x FY2027E ＋ (1 − 比例) x FY2026E）"), ("rel", "相對倍數（歷史 PS 讀數與 PSG 讀數〔TTM 成長比〕幾何平均，Derived）")):
+               ("ttm_el", "目標日在 FY2027 內已過比例（TTM＝比例 x FY2027E ＋ (1 − 比例) x FY2026E）"), ("rel", "相對倍數（歷史 PS 讀數與 PSG 讀數〔FY2027E 成長比〕幾何平均，夾在歷史區間內，Derived）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 VR["sh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
-for k, lab in (("ttm_t", "目標時點 TTM 營收（百萬美元）"), ("ps_eq", "主腿股權價值＝主腿倍數 x TTM 營收（百萬美元）"), ("ps_ps", "主腿每股價值（美元，目標時點）＝Comparable 主腿")):
+for k, lab in (("ttm_t", "目標時點 TTM 營收（百萬美元；FY2026E 部分剔除 FTC 減項）"), ("ps_eq", "主腿股權價值＝主腿倍數 x TTM 營收（百萬美元）"), ("ps_ps", "主腿每股價值（美元，目標時點）＝Comparable 主腿")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", f"同業逐家：P/S（主腿；TTM 營收口徑，{PXD} 現價，資料日逐家標示）", BOLD); r += 1
@@ -794,7 +805,7 @@ for tk_, d_ in PSP["peers"].items():
 VR["peer_end"] = r - 1
 r += 1
 put(V, f"A{r}", "本公司現行倍數 vs 同業（G2 第 6 條，第 47 條）", BOLD); r += 1
-for k, lab in (("own_ps", "本公司現行 P/S（現價 x 流通股〔基本，10-Q 封面〕÷ 近四季營收；與同業 P/S 及歷史相對倍數庫同為基本股數口徑；近四季營收含 FTC 減項）"), ("own_ratio", "本公司現行倍數 ÷ 同業中位數"), ("own_rerate", "隱含重估（Comparable 目標價 ÷ 現價 − 1）"),
+for k, lab in (("own_ps", "本公司現行 P/S（現價 x 流通股〔基本，10-Q 封面〕÷ 近四季營收；與同業 P/S 及歷史相對倍數庫同為基本股數口徑；近四季營收剔除 FTC 減項 −900）"), ("own_ratio", "本公司現行倍數 ÷ 同業中位數"), ("own_rerate", "隱含重估（Comparable 目標價 ÷ 現價 − 1）"),
                ("own_pe", "本公司現行本益比（現價 ÷ 情境 B FY2027E EPS）"),
                ("rm_geo", "歷史相對倍數資料庫 geo_base（TTM 成長比；PS 與 PSG 兩讀數幾何平均；Derived）"), ("rm_ps", "　PS 讀數（歷史相對中位）"), ("rm_psg", "　PSG 讀數（歷史相對中位 x TTM 成長比；資料庫）"),
                ("rm_g", f"　TTM 成長比（本公司 ÷ 同業中位的 TTM 營收年增；取 {RMG['growth_ratio']['quarter']} 季，同業 {RMG['growth_ratio']['n_peers']} 家：{'、'.join(RMG['growth_ratio']['peers_used'])}）"), ("rm_cg", f"　本公司 TTM 營收年增（{RMG['growth_ratio']['quarter']}）"), ("rm_pg", "　同業中位 TTM 營收年增"), ("rm_div", "　兩讀數差異（相對；資料庫）"),
@@ -868,9 +879,9 @@ for s in "ABC":
     put(V, f"{c}{VR['shvf']}", f"=({c}{VR['evf']}+{nsum})/{I('sh_val')}", None, None, "0.00")
     put(V, f"{c}{VR['nonop_ps']}", f"=({nsum})/{I('sh_val')}", None, None, "0.00")
     put(V, f"{c}{VR['dcf12']}", f"={c}{VR['shvf']}*(1+$B${VR['ke']})^{Tyrs}-{DIVW}", None, None, "0.00")
-    put(V, f"{c}{VR['ttm_t']}", f"=$B${VR['ttm_el']}*PL!{CL[4]}{R['rev']}+(1-$B${VR['ttm_el']})*PL!{CL[3]}{R['rev']}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['ttm_t']}", f"=$B${VR['ttm_el']}*PL!{CL[4]}{R['rev']}+(1-$B${VR['ttm_el']})*(PL!{CL[3]}{R['rev']}-PL!{CL[3]}{R['ftc']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['ps_eq']}", f"=$B${VR['ps_x']}*{c}{VR['ttm_t']}", None, None, "#,##0")
-    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}/{I('sh_val')}", None, None, "0.00")
+    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}/{I('sh_cover')}", None, None, "0.00")
     put(V, f"B{VR['t_' + s]}", f"={I('w_dcf')}*{c}{VR['dcf12']}+(1-{I('w_dcf')})*{c}{VR['ps_ps']}", None, None, "0.00")
     put(V, f"B{VR['gate_' + s]}", f"=CF!{c}{CFR['gate']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['ai_B']}", f"=PL!{CL[9]}{R['ai_net']}", None, None, "#,##0.0")
@@ -882,14 +893,14 @@ put(V, f"B{VR['tvck']}", f'=IF(AND({_ebt[0]}>0,{_ebt[1]}>0,{_ebt[2]}>0,B{VR["ev"
 put(V, f"B{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['gb']}", None, None, "#,##0")
 put(V, f"C{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['ag_gb']}", None, None, "#,##0")
 put(V, f"D{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['take']}", None, None, "0.00%")
-put(V, f"B{VR['own_ps']}", f"={I('px')}*{I('sh_cover')}/Q!N{QROW['rev']}", None, None, "0.00")
+put(V, f"B{VR['own_ps']}", f"={I('px')}*{I('sh_cover')}/(Q!N{QROW['rev']}-Q!N{QROW['rftc']})", None, None, "0.00")
 put(V, f"B{VR['own_ratio']}", f"=B{VR['own_ps']}/B{VR['ps_med']}", None, None, "0.00")
 put(V, f"B{VR['own_rerate']}", f"=B{VR['tpcomp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['own_pe']}", f"=IF(PL!{CL[4]}{PR['B']['eps']}<=0,\"不適用（EPS 非正）\",B{VR['px']}/PL!{CL[4]}{PR['B']['eps']})", None, None, "0.0")
 for k_, v_, f_ in (("rm_geo", RMG["geo_base"], "0.000"), ("rm_ps", RMG["ps_reading"], "0.000"), ("rm_psg", RMG["psg_reading"], "0.000"), ("rm_g", RMG["growth_ratio"]["value"], "0.000"),
                    ("rm_cg", RMG["growth_ratio"]["company_g"], "0.0%"), ("rm_pg", RMG["growth_ratio"]["peer_median_g"], "0.0%"), ("rm_div", RMG["divergence"], "0.0%")):
     put(V, f"B{VR[k_]}", v_, BLUE, None, f_)
-put(V, f"B{VR['rm_fg']}", f"={I('pfg_bkng')}/{I('rm_pgf')}", None, None, "0.000")
+put(V, f"B{VR['rm_fg']}", f"={I('g_own27')}/{I('rm_pgf')}", None, None, "0.000")
 put(V, f"B{VR['rm_fpsg']}", f"={I('rm_psgh')}*B{VR['rm_fg']}", None, None, "0.000")
 put(V, f"B{VR['rm_frel']}", f"=SQRT({I('rm_ps')}*B{VR['rm_fpsg']})", None, None, "0.000")
 put(V, f"B{VR['wsum']}", f"={I('tpw_A')}+{I('tpw_B')}+{I('tpw_C')}", None, None, "0%")
@@ -906,7 +917,7 @@ put(V, f"B{VR['val_rating']}", f'=IF(B{VR["up"]}>0.5,"強力買進",IF(B{VR["up"
 put(V, f"B{VR['gate_val']}", f"=B{VR['gate_B']}", None, None, "#,##0.0")
 put(V, f"B{VR['gate_chk']}", f'=IF(B{VR["gate_val"]}<0,"不通過","通過")')
 put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_val"]}<0,OR(B{VR["val_rating"]}="買進",B{VR["val_rating"]}="強力買進")),"收支不足",B{VR["val_rating"]})')
-notes = {"tpdcf": "三情境 DCF 推到目標時點（扣期間股利），依權重 25／50／25 加權", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 評價日股數；情境加權（G6 主腿）",
+notes = {"tpdcf": "三情境 DCF 推到目標時點（扣期間股利），依權重 25／50／25 加權", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 基本流通股數；情境加權（G6 主腿）",
          "tp": "DCF 與 Comparable 依 In 頁權重加權", "px": f"BKNG {PXD} 收盤（NASDAQ，Yahoo Finance 日線，單一來源；拆股後）", "cons": "StockAnalysis（頁面價格日 2026-11-13，逾期）：36 位分析師平均；只作對照",
          "up": "", "upc": "", "tier": "五級固定規則", "val_rating": "僅依上檔空間級距", "gate_val": "同 CF 頁收支關卡 B（FY2026–FY2030 FCFF − 稅後利息 − 股利；稅後利息只算有息債務利息，未計現金利息收入）", "gate_chk": "合計小於 0＝不通過；先看收支再看估值（原則第 63 條）", "rec": "收支關卡不通過且估值評等為買進或強力買進時為收支不足（原則第 63 條）；其餘＝估值評等"}
 labs = {"tpdcf": "DCF 目標價（情境加權）", "tpcomp": "Comparable 目標價（P/S 主腿，情境加權）", "tp": "目標價（DCF 與 Comparable 加權）", "px": f"現價（{PXD} 收盤）", "cons": "市場共識目標價（對照）",
@@ -948,7 +959,7 @@ put(RV, f"B{RVR['ev1']}", "=" + ev_expr("1"), None, None, "#,##0")
 put(RV, f"B{RVR['m1']}", f"=(B{RVR['evr']}-B{RVR['ev0']})/(B{RVR['ev1']}-B{RVR['ev0']})", None, None, "0.0%")
 put(RV, f"B{RVR['m0']}", "=AVERAGE(" + ",".join(f"PL!{c}{RBd['ebit']}/PL!{c}{RBd['rev']}" for c in yrs_c) + ")", None, None, "0.0%")
 put(RV, f"B{RVR['sps']}", f"=B{RVR['px']}/Val!C{VR['ps_ps']}", None, None, "0.00")
-put(RV, f"B{RVR['smul']}", f"=B{RVR['eqt']}/Val!C{VR['ttm_t']}", None, None, "0.00")
+put(RV, f"B{RVR['smul']}", f"=B{RVR['px']}*{I('sh_cover')}/Val!C{VR['ttm_t']}", None, None, "0.00")
 put(RV, f"B{RVR['smod']}", f"=Val!B{VR['ps_x']}", None, None, "0.00")
 put(RV, f"B{RVR['rv0']}", f"=PL!{CL[5]}{RBd['rev']}", None, None, "#,##0")
 put(RV, f"B{RVR['w0']}", f"=Val!B{VR['wacc']}", None, None, "0.00%")
@@ -1053,11 +1064,12 @@ put(RC_, f"A{r}", "加權目標價（以加回後 DCF 代入，診斷對照）")
 # ---- Val 頁 DCF↔Comparable 落差分解（G12 第 3 條；全部公式，須在 Recon 的 SB 列號定案後寫入）----
 _ttm = f"C{VR['ttm_t']}"
 _sh = I('sh_val')
+_shb = I('sh_cover')   # P/S 主腿的每股換算用基本流通股（規格第 5 節第 1 條）
 put(V, f"B{VR['gp_gap']}", f"=C{VR['ps_ps']}-C{VR['dcf12']}", None, None, "0.00")
 put(V, f"B{VR['gp_sbc']}", f"=Recon!C{SB['shv']}-C{VR['shvf']}", None, None, "0.00")
 put(V, f"B{VR['gp_lev']}", f"=-C{VR['nonop_ps']}", None, None, "0.00")
-put(V, f"B{VR['gp_rerate']}", f"=B{VR['ps_med']}*(B{VR['rel']}-B{VR['own_ratio']})*{_ttm}/{_sh}", None, None, "0.00")
-put(V, f"B{VR['gp_mult']}", f"=B{VR['own_ratio']}*B{VR['ps_med']}*{_ttm}/{_sh}-(Recon!C{SB['shv']}-C{VR['nonop_ps']})", None, None, "0.00")
+put(V, f"B{VR['gp_rerate']}", f"=B{VR['ps_med']}*(B{VR['rel']}-B{VR['own_ratio']})*{_ttm}/{_shb}", None, None, "0.00")
+put(V, f"B{VR['gp_mult']}", f"=B{VR['own_ratio']}*B{VR['ps_med']}*{_ttm}/{_shb}-(Recon!C{SB['shv']}-C{VR['nonop_ps']})", None, None, "0.00")
 put(V, f"B{VR['gp_time']}", f"=C{VR['shvf']}-C{VR['dcf12']}", None, None, "0.00")
 put(V, f"B{VR['gp_chk']}", f"=B{VR['gp_sbc']}+B{VR['gp_lev']}+B{VR['gp_rerate']}+B{VR['gp_mult']}+B{VR['gp_time']}-B{VR['gp_gap']}", None, None, "0.000")
 put(V, f"B{VR['gp_dcfmult']}", f"=C{VR['dcf12']}*{_sh}/{_ttm}", None, None, "0.00")
@@ -1087,7 +1099,7 @@ RC_.column_dimensions["A"].width = 70; RC_.column_dimensions["F"].width = 70
 # =====================================================================================
 SE = S["Sens"]
 put(SE, "A1", "Sens — 一次改一個輸入（In 頁敏感度低／高值），整本活頁簿重算；加權目標價與 DCF 目標價取自重算後的 Val 頁。", BOLD)
-put(SE, "A2", "相對基準＝案例加權目標價 ÷ 基準加權目標價 − 1。組合案另列：AI 代理不利／有利／極端不利組合案、情境 B 代理三個量逐項改用 A／C 值、需求與抽成與成本的聯動案、相對倍數前瞻 PSG 版、剔除 FTC 版與只用單一讀數。In 頁改過而未重跑時模型狀態顯示 STALE。", None)
+put(SE, "A2", "相對基準＝案例加權目標價 ÷ 基準加權目標價 − 1。組合案另列：AI 代理不利／有利／極端不利組合案、情境 B 代理三個量逐項改用 A／C 值、需求與抽成與成本的聯動案、相對倍數的四種其他讀法與 1.00、現金扣除代收訂房款。In 頁改過而未重跑時模型狀態顯示 STALE。", None)
 for j, h in enumerate(["驅動", "設定", "方向", "加權目標價", "相對基準", "鍵", "說明", "收支關卡 B（五年，百萬美元）", "DCF 目標價", "投資建議"]):
     put(SE, f"{L(j+1)}3", h, BOLD, HDR)
 SENS_DEF = []
@@ -1104,11 +1116,13 @@ for row_ in IN_ROWS:
         if v is None or (not isinstance(base, str) and base == v): continue
         if isinstance(v, str): continue
         SENS_DEF.append((k, side, {k: v}, _FULL.get(k, lab), f"基準 → {v}"))
-SENS_DEF.append(("rel_adj,fwd", "高", {"rel_adj": round(_fwd, 6)}, "相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾何平均）", f"rel_adj＝{_fwd:.3f}"))
+SENS_DEF.append(("rel_adj,fwd", "高", {"rel_adj": round(_fwd, 6)}, "相對倍數的本公司成長改用共識 FY2027E 年增 10.6%（共識的 FY2026E 基期可能含 FTC 減項，偏高）", f"rel_adj＝{_fwd:.3f}"))
+SENS_DEF.append(("rel_adj,exftc", "高", {"rel_adj": round(_exftc, 6)}, "相對倍數改用近四季成長比、剔除 FTC 一次性減項（本公司近四季營收加回 900；同業不變）", f"rel_adj＝{_exftc:.3f}"))
+SENS_DEF.append(("rel_adj,ttm", "低", {"rel_adj": RMG["geo_base"]}, "相對倍數改用資料庫近四季成長比、含 FTC 一次性減項（v0.1 的讀法）", f"rel_adj＝{RMG['geo_base']:.3f}"))
 SENS_DEF.append(("rel_adj,ps_only", "低", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
-SENS_DEF.append(("rel_adj,psg_only", "高", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數（資料庫 TTM 成長比）", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
+SENS_DEF.append(("rel_adj,psg_only", "低", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數（資料庫近四季成長比，含 FTC 減項）", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
 SENS_DEF.append(("rel_adj,one", "低", {"rel_adj": 1.0}, "相對倍數＝1.00（G16 第 3 節第 5 條診斷案）", "rel_adj＝1.000"))
-SENS_DEF.append(("rel_adj,exftc", "高", {"rel_adj": round(_exftc, 6)}, "相對倍數的 TTM 成長比剔除 FTC 一次性減項（本公司 TTM 營收加回 900；同業不變）", f"rel_adj＝{_exftc:.3f}"))
+SENS_DEF.append(("cash_c,trav", "低", {"cash_c": sg("cash")[1] - 6450}, "現金扣除代收的旅客訂房款（遞延商家預訂 6,450；應收款 4,317 未加回，偏嚴）", f"cash_c＝{sg('cash')[1] - 6450:,.0f}"))
 SENS_DEF.append(("ag_bear", "低", {"agp_B": 0.25, "agc_B": 0.45}, "AI 代理不利組合：情境 B 的代理占比與抽成流失改用情境 C 值（agp_B＝0.25、agc_B＝0.45）", "agp_B、agc_B＝C 值"))
 SENS_DEF.append(("ag_bull", "高", {"agu_B": 0.30, "agc_B": 0.10}, "AI 代理有利組合：情境 B 的新增需求比例與抽成流失改用情境 A 值（agu_B＝0.30、agc_B＝0.10）", "agu_B、agc_B＝A 值"))
 SENS_DEF.append(("ag_worst", "低", {"agp_B": 0.40, "agu_B": 0.0, "agc_B": 0.60}, "AI 代理極端不利組合：FY2032 代理占四成總預訂額、無新增需求、抽成流失六成（壓力測試，超出情境 C）", "agp_B＝0.40、agu_B＝0、agc_B＝0.60"))
@@ -1196,13 +1210,13 @@ if _so and SENS:
     _tb, _tp_ = SENS["base_tp"], _so["tp"]
     _ub, _up_ = _tb / _px - 1, _tp_ / _px - 1
     DIR_UNDET = _tier(_ub) != _tier(_up_)
-    DIR_TXT = (f"基準（PS 與 TTM PSG 幾何平均）加權目標價 {_tb:.2f} 美元、上檔空間 {_ub:+.1%}、評等 {_tier(_ub)}；只用 PS 讀數（相對倍數 {RMG['sens']['ps_only']:.3f}）加權目標價 {_tp_:.2f} 美元、上檔空間 {_up_:+.1%}、評等 {_tier(_up_)}。")
+    DIR_TXT = (f"基準（PS 與前瞻 PSG 幾何平均）加權目標價 {_tb:.2f} 美元、上檔空間 {_ub:+.1%}、評等 {_tier(_ub)}；只用 PS 讀數（相對倍數 {RMG['sens']['ps_only']:.3f}）加權目標價 {_tp_:.2f} 美元、上檔空間 {_up_:+.1%}、評等 {_tier(_up_)}。")
 DIR_BANNER = ("方向未定（兩讀數評等落在不同級距）：" + DIR_TXT + " 判準於看結果前寫定：兩讀數評等不同級距即標方向未定並列兩讀數，不另換方法；主表仍依規格取基準。") if DIR_UNDET else ""
 PB_ = PR["B"]
 put(RD, "A1", FX("Booking Holdings（BKNG）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), "（本版未預設投資觀點；Tokenomics：不適用）"))
-put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.1 要點（首版，{BUILDDATE.isoformat()}）：樣板＝Shopify v0.1（版面、檢查與流程，平台抽成結構）；美股口徑參照 HubSpot；依 G16 規則與 DCF 標準規格 v1.1.4。會計年度＝曆年：FY2026E＝前三季實績（Q1'26–Q3'26）＋第四季預測；股數與每股數字為 2026-04-02 一拆二十五後。"
-              f"市場輸入建置時讀資料檔：BKNG {PXD} 收盤（Yahoo Finance）、美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（geo_base {RMG['geo_base']:.3f}＝PS 讀數 {RMG['ps_reading']:.3f} 與 TTM PSG 讀數 {RMG['psg_reading']:.3f} 幾何平均；成長比兩邊皆 TTM）。"
+put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.2 要點（{BUILDDATE.isoformat()}）：(1) 相對倍數的成長比改為兩邊同為 FY2027E，本公司取模型情境 B 並剔除 FTC 一次性減項 −900（v0.1 用近四季年增 8.1%，把一次性減項當成成長放慢，相對倍數只有 {RMG['geo_base']:.3f}）；(2) 相對倍數夾在近 20 季相對 P/S 的最低與最高之間；(3) Comparable 每股改除以基本流通股；(4) 目標時點近四季營收剔除 FTC 減項。DCF 不變。樣板＝Shopify v0.1（版面、檢查與流程，平台抽成結構）；美股口徑參照 HubSpot；依 G16 規則與 DCF 標準規格 v1.1.4。會計年度＝曆年：FY2026E＝前三季實績（Q1'26–Q3'26）＋第四季預測；股數與每股數字為 2026-04-02 一拆二十五後。"
+              f"市場輸入建置時讀資料檔：BKNG {PXD} 收盤（Yahoo Finance）、美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（geo_base {RMG['geo_base']:.3f}＝PS 讀數 {RMG['ps_reading']:.3f} 與近四季成長比 PSG 讀數 {RMG['psg_reading']:.3f} 幾何平均；本模型改用 FY2027E 成長比，見 A41）。"
               "營收推導：間夜數 x 每間夜總預訂額＝總預訂額；商家與代理總預訂額各乘抽成率得商家營收、代理營收；廣告及其他另列。AI 代理以「占總預訂額比例、其中新增需求比例、抽成流失比例」三個量作用在總預訂額與抽成上。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%。")
 put(RD, "A3", FX("命題（營運因果）：(1) 對上投資主軸——軟體地圖「電商、旅遊與本地服務平台」次產業，AI 方向「分歧」。被代理侵蝕的一面：AI 代理（ChatGPT、Gemini、Google AI Mode）可能直接替使用者比價訂房，繞過 Booking 的搜尋入口（付費搜尋與 SEO 是最大的獲客通路），並把比價權與通路費拿走、壓低抽成；"
               "Google AI Mode 2026-08 起在美國提供對話內訂房，夥伴同時有 Booking.com、Priceline 與 Marriott、Hilton 等直訂連鎖（Interested-party，媒體報導）。成為代理後端的一面：代理要完成訂房仍需要庫存、價格、評論、會員與支付，Booking.com 與 Priceline 在 Google AI Mode 內仍是交易方，公司也與 OpenAI 做付費轉介。"
@@ -1238,7 +1252,7 @@ put(RD, "A14", "與標準規格與樣板的偏離：(1) 公司不揭露平均房
               "(3) EBIT（DCF）＝GAAP 營業利益（股份薪酬計為費用）；FY2026E 含 FTC 案一次性減項（營收 −900、一般及行政 −100），預測年不再發生，費用率起點剔除；(4) 股權橋扣有息債務（帳面值，多為歐元債）與法律應計負債（FTC 1,000、西班牙罰款 469，legal_k），加長期投資（inv_k）；"
               "(5) 第四季已宣告股利 0.42 只在 DCF 推到目標時點時扣一次，股權橋不扣；(6) 收支關卡期間 FY2026–FY2030，股利每年 1.68 美元 x 流通股、不預測調升與買回；(7) 預測年不預測歐元債匯兌與股權投資損益。")
 put(RD, "A15", "路線歸屬：Booking 屬 AI 軟體地圖「電商、旅遊與本地服務平台」次產業（AI 方向分歧：被代理侵蝕的代表命題）；模型檔放 software_ai/booking。整合由主持者依 README.md「整合待辦」處理。")
-put(RD, "A16", "已知限制：AI 代理成交的間夜與總預訂額占比、Google 與 OpenAI 的通路費率、平均房價金額、直接通路比例精確值、分品牌營收、FY2028 共識均未找到（見 research_booking.md）；同業只有 3 家（Expedia、Airbnb、Trip.com），中位數就是中間那家 Trip.com 的倍數，兩端的 Airbnb 與 Expedia 差距很大（Sens 列 ps_med_in 低案與 rel_adj 區間）。因此同業中位數實際由 Trip.com 一家決定；相對倍數取資料庫低值 0.437 時目標價轉為放空（評等級距改變），這個結論高度依賴 Trip.com 一家與 3 家同業的倍數。補同業（MakeMyTrip、TripAdvisor、trivago、Despegar）留給後續版本，需先把收盤價進收盤檔。")
+put(RD, "A16", "已知限制：AI 代理成交的間夜與總預訂額占比、Google 與 OpenAI 的通路費率、平均房價金額、直接通路比例精確值、分品牌營收、FY2028 共識均未找到（見 research_booking.md）；同業只有 3 家（Expedia、Airbnb、Trip.com），中位數就是中間那家 Trip.com 的倍數，兩端的 Airbnb 與 Expedia 差距很大（Sens 列 ps_med_in 低案與 rel_adj 區間）。因此同業中位數實際由 Trip.com 一家決定，同業比較高度依賴這一家的倍數。補同業（MakeMyTrip、TripAdvisor、trivago、Despegar）留給後續版本，需先把收盤價進收盤檔。")
 put(RD, "A17", FX("逾期標示（G2 第 10 條，與現價基準日 ", T0(I("px_date"), "yyyy-mm-dd"), " 相差超過 2 個交易日者）：無風險利率 ", e(Vv("rf_flag")), "；同業 P/S 資料日早於現價日者 ",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家。逾期值仍列入，下次改版更新。"))
 put(RD, "A18", "驅動 → 推導對照表（每頁輸入、推導量、因果方向）", BOLD)
@@ -1278,13 +1292,13 @@ for i_, rowv in enumerate(RISKS):
 put(RD, "A40", f"工作表：README／In／Q／Seg／Hist／PL／DCF／CF／Val／RevDCF／Recon／Sens／Sources。成品 dist/{VDATE}_Booking個股模型_v{VER}.xlsx 與同名 .html。")
 put(RD, "A41", FX("歷史相對倍數（G4，PS 與 PSG，方法 v2）：資料庫 geo_base ", T0(Vv("rm_geo"), "0.000"), "（PS 讀數 ", T0(Vv("rm_ps"), "0.000"), "、PSG 讀數 ", T0(Vv("rm_psg"), "0.000"),
                   "，兩讀數差 ", T0(Vv("rm_div"), "0%"), e(f'IF({Vv("rm_div")}>0.3,"，大於 30%","，未超過 30%")'),
-                  f"）為基準相對倍數。TTM 成長比 {_GR['value']:.3f}＝本公司 TTM 營收年增 {_GR['company_g']:.1%} ÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家），分子分母同為 TTM；本公司 TTM 含 FTC 一次性減項，剔除後年增 {_g_ex:.1%}、相對倍數 {_exftc:.3f}，只列 Sens。前瞻版（共識 FY2027E 營收年增：本公司 ÷ 同業中位）＝", T0(Vv("rm_fg"), "0.000"),
-                  "，前瞻 PSG 讀數 ", T0(Vv("rm_fpsg"), "0.000"), "，只列 Sens。同業名單在看結果前定好：線上旅行社（Expedia、Trip.com）與另類住宿平台（Airbnb）；MakeMyTrip、TripAdvisor、trivago、Despegar 不在本批收盤檔（缺）。"))
+                  f"）是近四季成長比的讀法，v0.2 起只作對照：本公司近四季年增 {_GR['company_g']:.1%} 含 FTC 一次性減項 −900，剔除後是 {_g_ex:.1%}（同業中位 {_GR['peer_median_g']:.1%}，{_GR['quarter']} 季 {_GR['n_peers']} 家）。基準改為兩邊同為 FY2027E：本公司取模型情境 B、剔除 FTC，年增 ", T0(I("g_own27"), "0.0%"), "；同業中位 ", T0(I("rm_pgf"), "0.0%"), "；成長比 ", T0(Vv("rm_fg"), "0.000"),
+                  "，前瞻 PSG 讀數 ", T0(Vv("rm_fpsg"), "0.000"), "，相對倍數＝√（PS 讀數 x 前瞻 PSG 讀數）＝", T0(I("rel_raw"), "0.000"), "，夾在近 20 季相對 P/S 的 ", T0(I("rm_pslo"), "0.000"), "～", T0(I("rm_pshi"), "0.000"), " 之內後為 ", T0(I("rel_adj"), "0.000"), "。同業名單在看結果前定好：線上旅行社（Expedia、Trip.com）與另類住宿平台（Airbnb）；MakeMyTrip、TripAdvisor、trivago、Despegar 不在本批收盤檔（缺）。"))
 put(RD, "A42", FX("DCF（股票薪酬加回）對照：每股價值 ", T0(f"Recon!C{SB['shv']}", "0.00"), " 美元（情境 B），目標價 ", T0(f"Recon!B{RCR['sbc_tp']}", "0.00"), " 美元（情境加權），標準 DCF ", T0(Vv("tpdcf"), "0.00"),
                   " 美元；股份薪酬近四季占營收 ", T0(I("sbc_pct"), "0.00%"), "（Derived；低於 15%，G13 延伸期收斂不適用），主模型已計為費用，加回讀數只作對照。"))
 put(RD, "A43", FX("股數（DCF 規格第 3a 節）：基準＝2026-09-30 流通股 ", T0(I("sh_out"), "#,##0.0"), " 百萬＋RSU ", T0(I("rsu_n"), "0.00"), "＋PSU ", T0(I("psu_n"), "0.00"), "＋選擇權 ", T0(I("opt_n"), "0.000"), " 百萬（履約價 ", T0(I("opt_k"), "0.00"), " 美元）以庫藏股法＝",
                   T0(I("sh_val"), "#,##0.0"), " 百萬股（Derived；一拆二十五後）；Sens 低案＝流通股、高案＝全部 RSU、PSU 與選擇權。現金、債務與股數同為 2026-09-30；第四季的買回不預測。"))
-put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以評價日股數（稀釋口徑，不扣淨債務、Booking 無非控制權益）。股數口徑：所有 P/S 倍數（本公司現行、同業、歷史相對倍數庫）一律用基本流通股（市值＝價格 x 流通股），每股價值（DCF 與 Comparable）一律除以稀釋股數；WACC 權重與反向 DCF 的現價股權價值亦用稀釋股數。")
+put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以基本流通股數（不扣淨債務、Booking 無非控制權益）。股數口徑：所有 P/S 倍數（本公司現行、同業、歷史相對倍數庫）一律用基本流通股（市值＝價格 x 流通股），Comparable 每股價值同樣除以基本流通股（v0.2 起；把現價的倍數代回去才會得到現價），DCF 每股價值除以稀釋股數；WACC 權重與反向 DCF 的現價股權價值亦用稀釋股數。")
 put(RD, "A45", FX("G7 同業 P/S：中位數取 " + PXD + " 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者標逾期（",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。Trip.com 報表為人民幣、P/S 以資料商美元市值 ÷ 美元換算營收；Expedia、Airbnb 報表為美元。"))
 put(RD, "A46", "無風險利率（G11 第 5 條）：現金流為美元，" + ("取現價同日美國財政部 10 年期（Advisor Perspectives 轉載；共用檔 market_params_" + FN.PX.DATE + ".json 的 US 值取值日 2026-12-02 已逾期，本模型不用）＝" if FN.RF_LOCAL else "讀 software_ai/data/market_params_" + FN.PX.DATE + ".json 的 US＝") + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}）；ERP 5%，β＝StockAnalysis 5 年 {sg('beta_ss')[1]} 與 Yahoo Finance 5 年 {sg('beta_yh')[1]} 各自 Blume 調整後平均（區間 ∓0.30）；稅前負債成本＝rf＋0.5%。")
@@ -1299,7 +1313,7 @@ _SC = list((SENS or {}).get("cases", {}).items())
 _NG = [(k, v) for k, v in _SC if isinstance(v.get("gate"), (int, float)) and v["gate"] < 0]
 put(RD, "A52", FX("失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B ", T0(Vv("gate_B"), "#,##0"), " 百萬美元）", e(Vv("gate_chk")), "；敏感度 ", str(len(_SC)), " 案中收支關卡不通過 ", str(len(_NG)), " 案。",
                   "估值評等（", e(Vv("val_rating")), "）的推翻條件見重判觸發點與 Recon 頁反解。"))
-put(RD, "A53", "待判斷（交專案負責人）：(1) 法律應計負債（FTC 1,000、西班牙罰款 469）是否全額扣入股權橋（本版扣，Sens 列 legal_k）；(2) 同業名單是否加入 MakeMyTrip、TripAdvisor、trivago、Despegar（需先補收盤檔；現行 3 家的中位數由 Trip.com 一家決定）；(3) 營運資金流入（商家模式的旅客預付款）本版不計，wc_k＝0（Sens 低案 −15%）。")
+put(RD, "A53", "待判斷（交專案負責人）：(0) 現金含代收的旅客訂房款（遞延商家預訂 6,450），本版全額計入現金，Sens 列扣除案（應收款 4,317 未加回，扣全額偏嚴）；(1) 法律應計負債（FTC 1,000、西班牙罰款 469）是否全額扣入股權橋（本版扣，Sens 列 legal_k）；(2) 同業名單是否加入 MakeMyTrip、TripAdvisor、trivago、Despegar（需先補收盤檔；現行 3 家的中位數由 Trip.com 一家決定）；(3) 營運資金流入（商家模式的旅客預付款）本版不計，wc_k＝0（Sens 低案 −15%）。")
 for rr_ in list(range(1, 18)) + [29, 30, 31, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]:
     RD[f"A{rr_}"].alignment = Alignment(wrap_text=True, vertical="top")
 RD.column_dimensions["A"].width = 120

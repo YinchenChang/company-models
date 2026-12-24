@@ -52,8 +52,13 @@ ttm_rev,2158.667,十億日圓,Derived,,,"FY2025 2,036.366 ＋ H1 FY2026 1,117.66
 ttm_cogs,564.099,十億日圓,Derived,,,FY2025 530.095 ＋ 305.372 − 271.368（T2Q26 p.11）,,最近四季營業成本,,
 h1_oi,198.862,十億日圓,Verified,,,https://www.lycorp.co.jp/en/ir/news/manual_20261105153006/main/0/link/pdfFile.pdf p.11,,H1 FY2026 營業利益（2026-04～09，IFRS）,,source
 h1_rev,1117.668,十億日圓,Verified,,,https://www.lycorp.co.jp/en/ir/news/manual_20261105153006/main/0/link/pdfFile.pdf p.11,,H1 FY2026 營收,,source
-opm26,=@@ttm_oi@@/@@ttm_rev@@,%,Derived,0.13,0.19,最近四季營業利益 ÷ 營收；基準全期持平（G2 第 3 條）。G3 第 1 條檢驗：營業費用率（毛利率 − 營業利益率）FY2023 約 59.8%、FY2024 約 56.0%、FY2025 扣一次性約 60.2%、最近四季約 58.8%，先降後回，無單調規模經濟證據，故不延伸,,營業利益率（無 AI 營收基礎）：FY2026（基準＝最近四季實績）,,
-opm32,=@@opm26@@,%,Derived,0.13,0.19,同上；低／高只放 Sens,,營業利益率（無 AI 營收基礎）：FY2032（基準＝持平於 FY2026）,,
+h1p_oi,=214.526-61.445,十億日圓,Derived,,,https://www.lycorp.co.jp/en/ir/news/manual_20261105153006/main/0/link/pdfFile.pdf p.11：214.526 減一次性利益 61.445,,H1 FY2025 營業利益（扣一次性利益）,,source
+h1p_rev,995.367,十億日圓,Verified,,,https://www.lycorp.co.jp/en/ir/news/manual_20261105153006/main/0/link/pdfFile.pdf p.11,,H1 FY2025 營收,,source
+h2p_oi,=341.322-214.526,十億日圓,Derived,,,FY2025 決算短信 p.17 減 H1 FY2025,,H2 FY2025 營業利益,,
+h2p_rev,=2036.366-995.367,十億日圓,Derived,,,同上,,H2 FY2025 營收,,
+rev_gd,2330.0,十億日圓,Interested-party,,,FY2026 Q2 簡報 slide 7（2026-11-05 上修）,,FY2026 營收指引,,
+opm26,=(@@h1_oi@@+(@@rev_gd@@-@@h1_rev@@)*(@@h2p_oi@@/@@h2p_rev@@+@@h1_oi@@/@@h1_rev@@-@@h1p_oi@@/@@h1p_rev@@))/@@rev_gd@@,%,Derived,0.151,0.173,上半年營業利益率 17.8%，較去年同期扣一次性的 15.4% 改善 2.4 個百分點；去年下半年 12.2%，假設下半年有相同改善,,營業利益率（無 AI 營收基礎）：FY2026（上半年實績＋下半年＝去年下半年加上半年的同期改善）,,
+opm32,=@@opm26@@,%,Derived,0.13,0.19,持平於 FY2026：營業費用率 FY2023 至最近四季在 56% 到 60% 之間來回，無單調規模經濟證據，不再延伸改善；低／高只放 Sens,,營業利益率（無 AI 營收基礎）：FY2032（基準＝持平於 FY2026）,,
 m_inc,0.75,%,Assumed,0.5,0.9,廣告增量邊際利益高；無揭露,,AI 增量營收的流入營業利益比（邊際）,,
 m_lost,0.85,%,Assumed,0.7,0.95,損失的搜尋廣告固定成本不減；無揭露,,AI 侵蝕（損失營收）的流出營業利益比（邊際）,,
 cogs_pct,=@@ttm_cogs@@/@@ttm_rev@@,%,Derived,0.24,0.28,最近四季營業成本 ÷ 營收；基準持平（G2 第 3 條）,,營業成本占營收（不含推論成本；基準＝最近四季）,,
@@ -64,14 +69,18 @@ da_pct,0.087,%,Derived,0.07,0.1,"FY2025 176.4／2,036.4＝8.7%",,折舊攤銷占
 cx_pct,0.087,%,Derived,0.07,0.1,"FY2025 177.6（P&E／無形 125.9＋使用權 51.7）／2,036.4＝8.7%（簡報 FY2025 Q4 附錄 p.10）",,資本支出占營收（含使用權資產取得）,,
 wc_k,0.05,%,Assumed,0.0,0.1,G3 第 2 條：正值＝營運資金增加（現金流出），FCFF 以減項計入；LY 非訂閱制，歷史「營運資金增加 ÷ 營收增量」未取得（資產負債表含金融事業，未逐年拆）；PayPay 銀行資產負債不在 FCFF,,營運資金增加占營收增量,,
 sbc_pct,0.0005,%,Assumed,0.0003,0.002,LY 不揭露股票薪酬費用；以權益變動表「股份基礎給付交易」代理：9M FY2025 1.683、H1 FY2026 0.590 十億日圓，年化約 1.2 十億日圓 ÷ FY2026E 營收約 0.05%,,股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）,,
-dps_tgt,7.3,日圓,Verified,7.3,12.0,https://data.swcms.net/file/lycorp-ir/dam/jcr:977c1536-eca8-4f95-b8ed-5b6df7c8e884/140120260507518939.pdf p.1（FY2025 年度股利，2026-06 支付）,,12 個月持有期股利（日圓／股）＝最近一次已付年度股利,,source
+dps_tgt,12.0,日圓,Interested-party,7.3,,https://www.lycorp.co.jp/en/ir/news/manual_20261105153006/main/0/link/pdfFile.pdf p.1（公司指引，2026-11-05 上修）,,12 個月持有期股利（日圓／股）＝FY2026 年度股利（2027 年 6 月支付）,,source
 dps0,12.0,日圓,Interested-party,,,https://www.lycorp.co.jp/en/ir/news/manual_20261105153006/main/0/link/pdfFile.pdf p.1（公司指引）,,每股股利 FY2026（日圓；只用於收支關卡）,,source
 dps_g,0.05,%,Assumed,0.0,0.1,公司股利政策改為與獲利連動（FY2025 Q4 簡報 slide 31-33）,,每股股利年增（FY2027 起）,,
-beta,0.9,倍,Assumed,0.7,1.1,未找到資料商 β,,β（未取兩來源 Blume 調整；Assumed）,,
+beta_raw,0.62,倍,Analogy,,,https://stockanalysis.com/quote/tyo/4689/statistics/（頁面價格日 2026-10-13）,,原始 β：StockAnalysis（5 年）,,
+beta_raw2,0.65,倍,Analogy,,,https://ng.investing.com/equities/yahoo-japan-corp.?cid=44195（2026-12-24 頁面）,,原始 β：Investing.com,,
+beta,"=0.67*AVERAGE(@@beta_raw@@,@@beta_raw2@@)+0.33",倍,Derived,0.7,1.1,由 beta_raw、beta_raw2 計算；v0.3.1 為無來源的假設 0.9,,β（兩來源平均後 Blume 調整＝0.67 × 平均 ＋ 0.33）,,
+nci_wacc,0,旗標,Derived,,1,本模型：nci_mv；企業價值由股東、債權人與少數股東共分，計入後債權權重降低、WACC 上升,,WACC 的資本結構是否計入非控制權益市值（0＝不計，全批共用做法；1＝計入，只作對照）,,
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%（敏感度 4–6%）,,股權風險溢酬,,
-kd,0.018,%,Assumed,0.012,0.025,未逐檔查證公司債與借款利率,,稅前負債成本,,
+kd_sp,0.006,%,Assumed,0.003,0.015,未逐檔查證公司債利率；日本投資級公司債利差量級的判斷,,公司債對日本公債利差,,
+kd,=@@rf@@+@@kd_sp@@,%,Derived,,,上列兩項相加；v0.3.1 的 1.8% 低於同日的日本 10 年公債殖利率，不合理,,稅前負債成本＝無風險利率＋利差,,
 g_tv,0.02,%,Assumed,0.01,0.03,標準規格預設 3%；日本名目成長與 JGB 10 年 2.72% 下改用 2%（偏離標準，見 README）,,永續成長率,,source
-ps_nci_flag,0,旗標,Derived,,,G8 第 1 條；同系公司（CyberAgent、Kakao、Trend Micro 等）同做法：倍數只留在 DCF 腿,,P/S 主腿的非控制權益（0＝依 G8 第 1 條：只扣帳面一次、不乘倍數；1＝v0.2.3 口徑：帳面 × nci_mult；只作 Sens 對照；DCF 腿與 EV／EBITDA 對照列不受影響，仍帳面 × nci_mult）,,
+ps_nci_flag,0,旗標,Derived,,1,software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 2 條：市值型 P/S 乘合併營收得到的已是母公司股東的市值,,P/S 主腿的非控制權益（0＝不扣；1＝v0.3.1 扣帳面一次，只作對照）,,
 ttm_shift,0,旗標,Derived,,,G8 第 2 條；目標時點 2027-12-02 的 TTM 涵蓋 2026-12-02 至 2027-12-02，落在 FY2026（至 2027-03-31）與 FY2027,,目標時點 TTM 營收的年度對應（0＝依 G8：目標時點 TTM＝FY2026E 與 FY2027E 依日數加權；1＝v0.2.3 的口徑：錯移一年，用 FY2027E 與 FY2028E；只作 Sens 對照）,,
 em_media,0.382,%,Interested-party,,,簡報 FY2025 Q4 slide 8：280.6／735.1,,分部調整後 EBITDA 率：Media（FY2025）,,
 em_com,0.152,%,Interested-party,,,129.9／857.6,,分部調整後 EBITDA 率：Commerce（FY2025）,,

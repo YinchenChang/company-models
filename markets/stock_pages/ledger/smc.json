@@ -100,21 +100,21 @@
  {
   "page": "SMC",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
+  "label": "同業比較 樂觀（A）",
   "value": 95918.6101318532,
   "source": "Val!B8"
  },
  {
   "page": "SMC",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
+  "label": "同業比較 基準（B）",
   "value": 82760.9829108518,
   "source": "Val!C8"
  },
  {
   "page": "SMC",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
+  "label": "同業比較 保守（C）",
   "value": 65465.2143026078,
   "source": "Val!D8"
  },

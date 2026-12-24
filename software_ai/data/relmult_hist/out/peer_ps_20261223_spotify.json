@@ -5,7 +5,7 @@
  "companies": {
   "spotify": {
    "ticker": "SPOT",
-   "own_ps": 5.8959,
+   "own_ps": 6.2391,
    "groups": {
     "all": {
      "peer_median_ps": 6.4468499999999995,

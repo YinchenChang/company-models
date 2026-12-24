@@ -2,36 +2,36 @@
  {
   "page": "Adobe",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 205.089996,
+  "label": "最新收盤（2026-12-23）",
+  "value": 205.059998,
   "source": "Yahoo Finance 日線收盤（AI 軟體地圖每週換價）"
  },
  {
   "page": "Adobe",
   "fig": "橫幅",
-  "label": "模型現價（2026-12-18）",
-  "value": 205.089996,
+  "label": "模型現價（2026-12-23）",
+  "value": 205.059998,
   "source": "Val!B9"
  },
  {
   "page": "Adobe",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 205.661746743072,
+  "value": 219.45395051802,
   "source": "Val!B8"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 233.423985858226,
+  "value": 233.770536615972,
   "source": "Val!B6"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "同業比較目標價",
-  "value": 177.899507627917,
+  "value": 205.137364420067,
   "source": "Val!B7"
  },
  {
@@ -59,154 +59,154 @@
   "page": "Adobe",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.0027878041553619504,
+  "value": 0.07019385866774464,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "現金流折現情境目標價 樂觀（A）",
-  "value": 256.657373791878,
+  "value": 257.038453478541,
   "source": "Val!B73"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "現金流折現情境目標價 基準（B）",
-  "value": 233.482217091407,
+  "value": 233.828852701674,
   "source": "Val!C73"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "現金流折現情境目標價 保守（C）",
-  "value": 210.074135458214,
+  "value": 210.385987582001,
   "source": "Val!D73"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "同業比較情境每股價值 樂觀（A）",
-  "value": 180.426605599258,
+  "value": 208.051381577193,
   "source": "Val!B85"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "同業比較情境每股價值 基準（B）",
-  "value": 178.1802962914,
+  "value": 205.461144104192,
   "source": "Val!C85"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "同業比較情境每股價值 保守（C）",
-  "value": 174.810832329612,
+  "value": 201.575787894691,
   "source": "Val!D85"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "情境加權目標價 樂觀（A）",
-  "value": 218.541989695568,
+  "value": 232.544917527867,
   "source": "Val!B25"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "情境加權目標價 基準（B）",
-  "value": 205.831256691403,
+  "value": 219.644998402933,
   "source": "Val!C25"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "情境加權目標價 保守（C）",
-  "value": 192.442483893913,
+  "value": 205.980887738346,
   "source": "Val!D25"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.108614320513999,
+  "value": 0.1086136078132,
   "source": "Val!B55"
  },
  {
   "page": "Adobe",
   "fig": "表2",
   "label": "終值占企業價值（基準）",
-  "value": 0.507880189749501,
+  "value": 0.507882378618611,
   "source": "Val!C74"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "同業中位股價營收比",
-  "value": 4.4917,
+  "value": 4.2848,
   "source": "Recon!B54"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "Adobe 現行股價營收比 ÷ 同業中位（模型現價）",
-  "value": 0.667021360949853,
+  "value": 0.699127525394242,
   "source": "Recon!B55"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "模型用的相對倍數係數",
-  "value": 0.579192755547917,
+  "value": 0.678843226788432,
   "source": "Recon!C55"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "採用的股價營收比",
-  "value": 2.60156010009458,
+  "value": 2.90870745814307,
   "source": "Val!C83"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "現價 ÷ 12 個月後非 GAAP 每股盈餘（模型現價）",
-  "value": 6.74719980292132,
+  "value": 6.74605519187626,
   "source": "Val!B37"
  },
  {
   "page": "Adobe",
   "fig": "估值",
   "label": "現金流折現（股票薪酬加回）目標價",
-  "value": 282.379356312958,
+  "value": 282.798596039181,
   "source": "Val!B35"
  },
  {
   "page": "Adobe",
   "fig": "表4",
   "label": "現價隱含 FY2028–32 營業利益率",
-  "value": 0.298567860832673,
+  "value": 0.297982992633756,
   "source": "RevDCF!B27"
  },
  {
   "page": "Adobe",
   "fig": "表4",
   "label": "模型 FY2028–32 等效營業利益率",
-  "value": 0.348291057728349,
+  "value": 0.348291048046495,
   "source": "RevDCF!B26"
  },
  {
   "page": "Adobe",
   "fig": "表4",
   "label": "現價隱含的營收倍數（模型＝1）",
-  "value": 0.857236653677001,
+  "value": 0.855557426195971,
   "source": "RevDCF!B32"
  },
  {
   "page": "Adobe",
   "fig": "表4",
   "label": "現價隱含 FY2028 營收年增",
-  "value": -0.137808770479358,
+  "value": -0.139497703401561,
   "source": "RevDCF!B35"
  },
  {
@@ -220,14 +220,14 @@
   "page": "Adobe",
   "fig": "表4",
   "label": "現價成立所需的相對倍數係數",
-  "value": 0.575469823508565,
+  "value": 0.5835779180895907,
   "source": "Recon!B29"
  },
  {
   "page": "Adobe",
   "fig": "表4",
   "label": "買進界線所需的相對倍數係數",
-  "value": 0.909328644992759,
+  "value": 0.9228715205034855,
   "source": "Recon!B33"
  },
  {
@@ -717,7 +717,7 @@
   "page": "Adobe",
   "fig": "圖6",
   "label": "CMP 訂閱 FY2027",
-  "value": 19115.9194624396,
+  "value": 19115.9194624395,
   "source": "PL!G44"
  },
  {
@@ -808,7 +808,7 @@
   "page": "Adobe",
   "fig": "圖6",
   "label": "BP&C 訂閱 FY2030",
-  "value": 9354.1018034227,
+  "value": 9354.10180342269,
   "source": "PL!J45"
  },
  {
@@ -962,7 +962,7 @@
   "page": "Adobe",
   "fig": "表5",
   "label": "營業利益率（GAAP） FY2032",
-  "value": 0.346590378168676,
+  "value": 0.346590378168675,
   "source": "PL!L59"
  },
  {
@@ -997,7 +997,7 @@
   "page": "Adobe",
   "fig": "表5",
   "label": "稅後淨利（GAAP） FY2027",
-  "value": 7731.7268267147,
+  "value": 7731.72682671469,
   "source": "PL!G63"
  },
  {
@@ -1067,42 +1067,42 @@
   "page": "Adobe",
   "fig": "表5",
   "label": "每股盈餘（GAAP） FY2027",
-  "value": 20.9297178189443,
+  "value": 20.9298718666157,
   "source": "PL!G65"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "每股盈餘（GAAP） FY2028",
-  "value": 23.1405928296949,
+  "value": 23.1411338302054,
   "source": "PL!H65"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "每股盈餘（GAAP） FY2029",
-  "value": 26.0540790553798,
+  "value": 26.0551462051676,
   "source": "PL!I65"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "每股盈餘（GAAP） FY2030",
-  "value": 29.4566163509625,
+  "value": 29.4584066241863,
   "source": "PL!J65"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "每股盈餘（GAAP） FY2031",
-  "value": 33.3609558581768,
+  "value": 33.3637270258052,
   "source": "PL!K65"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "每股盈餘（GAAP） FY2032",
-  "value": 37.7176018825086,
+  "value": 37.7216800917785,
   "source": "PL!L65"
  },
  {
@@ -1277,42 +1277,42 @@
   "page": "Adobe",
   "fig": "表5",
   "label": "非 GAAP 每股盈餘 FY2027",
-  "value": 27.4759897547765,
+  "value": 27.4761919845571,
   "source": "PL!G76"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "非 GAAP 每股盈餘 FY2028",
-  "value": 30.396312839469,
+  "value": 30.3970234703887,
   "source": "PL!H76"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "非 GAAP 每股盈餘 FY2029",
-  "value": 34.2241526030722,
+  "value": 34.225554391142,
   "source": "PL!I76"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "非 GAAP 每股盈餘 FY2030",
-  "value": 38.6853514677752,
+  "value": 38.6877026322151,
   "source": "PL!J76"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "非 GAAP 每股盈餘 FY2031",
-  "value": 43.7931549170556,
+  "value": 43.7967926477539,
   "source": "PL!K76"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "非 GAAP 每股盈餘 FY2032",
-  "value": 49.4817528404905,
+  "value": 49.487103046576,
   "source": "PL!L76"
  },
  {
@@ -1347,42 +1347,42 @@
   "page": "Adobe",
   "fig": "表5",
   "label": "稀釋股數 FY2027",
-  "value": 369.413811194168,
+  "value": 369.411092241192,
   "source": "PL!G67"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "稀釋股數 FY2028",
-  "value": 334.537793706637,
+  "value": 334.529972779689,
   "source": "PL!H67"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "稀釋股數 FY2029",
-  "value": 303.130727763792,
+  "value": 303.11831233195,
   "source": "PL!I67"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "稀釋股數 FY2030",
-  "value": 274.121486434798,
+  "value": 274.104827273171,
   "source": "PL!J67"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "稀釋股數 FY2031",
-  "value": 247.484364417321,
+  "value": 247.463808540616,
   "source": "PL!K67"
  },
  {
   "page": "Adobe",
   "fig": "表5",
   "label": "稀釋股數 FY2032",
-  "value": 223.111780177068,
+  "value": 223.087658862007,
   "source": "PL!L67"
  },
  {
@@ -1466,21 +1466,21 @@
   "page": "Adobe",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 非 GAAP 每股盈餘",
-  "value": 7.4643351460831955,
+  "value": 7.4631884256469485,
   "source": "本頁計算：最新收盤 ÷ PL!G76"
  },
  {
   "page": "Adobe",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 GAAP 每股盈餘",
-  "value": 9.79898524070712,
+  "value": 9.797479855912641,
   "source": "本頁計算：最新收盤 ÷ PL!G65"
  },
  {
   "page": "Adobe",
   "fig": "命題",
   "label": "稀釋股數 FY2026→FY2032 變動",
-  "value": -0.44082260607251134,
+  "value": -0.44088306049622306,
   "source": "本頁計算：PL!L67 ÷ F67 − 1"
  },
  {
@@ -1676,42 +1676,140 @@
   "page": "Adobe",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 非 GAAP 每股盈餘指引中點",
-  "value": 7.298576370106762,
+  "value": 7.297508825622776,
   "source": "本頁計算：最新收盤 ÷ 指引中點"
  },
  {
   "page": "Adobe",
   "fig": "命題",
-  "label": "同業中位營收年增（過去 12 個月）",
-  "value": 0.13922861539232,
-  "source": "In!E49"
+  "label": "同業中位營收年增（未來一年）",
+  "value": 0.1043,
+  "source": "In!E57"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "相對倍數讀數：P/S 歷史中位",
+  "value": 1.091817459915184,
+  "source": "In!E64"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "相對倍數讀數：成長調整後",
+  "value": 0.410147815627555,
+  "source": "In!E59"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "近 20 季相對 P/S 最低",
+  "value": 0.6788432267884322,
+  "source": "In!E60"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "近 20 季相對 P/S 最高",
+  "value": 1.711586901763224,
+  "source": "In!E61"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "相對倍數係數（未夾在歷史範圍）",
+  "value": 0.669183492211395,
+  "source": "In!E62"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "方法對照：係數不夾在歷史範圍",
+  "value": 217.994429074825,
+  "source": "Val!D108"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "方法對照：只看 P/S 歷史，不看成長差",
+  "value": 281.851601709009,
+  "source": "Val!D110"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "方法對照：兩邊都用過去 12 個月成長",
+  "value": 282.84794516513,
+  "source": "Val!D111"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "方法對照：與同業同倍數",
+  "value": 267.978596137565,
+  "source": "Val!D112"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "保守情境每股價值（終值成長 0%）",
+  "value": 207.330361686686,
+  "source": "Val!B115"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "保守情境每股價值（終值成長 −1%）",
+  "value": 197.810632007588,
+  "source": "Val!B116"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "永續成長率（基準）",
+  "value": 0.03,
+  "source": "In!E31"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "Salesforce 股價 ÷ FY2027 非 GAAP 每股盈餘指引（2026-12-23）",
+  "value": 8.879907794457274,
+  "source": "Salesforce Q3 FY27 新聞稿（SEC 8-K 附件 99.1）：FY27 非 GAAP 每股盈餘指引 17.31–17.33；股價 2026-12-23 收盤（software_ai 同業現價檔）"
+ },
+ {
+  "page": "Adobe",
+  "fig": "命題",
+  "label": "Intuit 股價 ÷ FY2027 非 GAAP 每股盈餘指引（2026-12-23）",
+  "value": 12.130434782608695,
+  "source": "Intuit Q1 FY27 新聞稿（SEC 8-K 附件 99）：FY27 非 GAAP 每股盈餘指引中點約 23.0（取自第一階段查核紀錄）；股價 2026-12-23 收盤（software_ai 同業現價檔）"
  },
  {
   "page": "Adobe",
   "fig": "橫幅",
   "label": "上檔歸因：現金流折現",
-  "value": 0.0690769672115705,
+  "value": 0.0700052152930686,
   "source": "Val!B23"
  },
  {
   "page": "Adobe",
   "fig": "橫幅",
   "label": "上檔歸因：同業倍數（係數＝1）",
-  "value": 0.248819512656887,
+  "value": 0.236824974657313,
   "source": "Val!C23"
  },
  {
   "page": "Adobe",
   "fig": "橫幅",
   "label": "上檔歸因：相對倍數調整",
-  "value": -0.315108675713096,
+  "value": -0.236636331282638,
   "source": "Val!D23"
  },
  {
   "page": "Adobe",
   "fig": "表4",
   "label": "現價成立所需的增量非 GAAP 營業利益率",
-  "value": 0.337723374779805,
+  "value": -0.02960183212599121,
   "source": "Recon!B34"
  },
  {
@@ -1725,7 +1823,7 @@
   "page": "Adobe",
   "fig": "表4",
   "label": "放空界線所需的相對倍數係數",
-  "value": 0.241611002024366,
+  "value": 0.2442843156757041,
   "source": "Recon!B32"
  },
  {
@@ -1837,7 +1935,7 @@
   "page": "Adobe",
   "fig": "表8",
   "label": "FY2027 非 GAAP 每股盈餘：模型對指引中點 模型",
-  "value": 27.4759897547765,
+  "value": 27.4761919845571,
   "source": "Recon!B12"
  },
  {
@@ -1851,7 +1949,7 @@
   "page": "Adobe",
   "fig": "表8",
   "label": "FY2027 非 GAAP 每股盈餘：模型對指引中點 差",
-  "value": -0.0222067702926497,
+  "value": -0.022199573503307,
   "source": "Recon!D12"
  },
  {
@@ -1900,343 +1998,343 @@
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：RSU／PSU 預期沒收率：低",
-  "value": 205.033390146846,
+  "value": 219.090320220037,
   "source": "Sens!D4"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU／PSU 預期沒收率：低",
-  "value": -0.00305529154632156,
+  "value": -0.00165697768085027,
   "source": "Sens!E4"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：RSU／PSU 預期沒收率：高",
-  "value": 206.087501475535,
+  "value": 219.700356032055,
   "source": "Sens!D5"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU／PSU 預期沒收率：高",
-  "value": 0.00207016977734331,
+  "value": 0.00112281193140329,
   "source": "Sens!E5"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：選擇權庫藏股法淨增股數：高",
-  "value": 205.138128342585,
+  "value": 219.150929700012,
   "source": "Sens!D6"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：選擇權庫藏股法淨增股數：高",
-  "value": -0.00254601747179062,
+  "value": -0.00138079454615647,
   "source": "Sens!E6"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：原始 β：Yahoo Finance：低",
-  "value": 212.320784987213,
+  "value": 226.111353011208,
   "source": "Sens!D7"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：原始 β：Yahoo Finance：低",
-  "value": 0.0323785942188857,
+  "value": 0.0303362162197283,
   "source": "Sens!E7"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：原始 β：Yahoo Finance：高",
-  "value": 199.821323783562,
+  "value": 213.615138849456,
   "source": "Sens!D8"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：原始 β：Yahoo Finance：高",
-  "value": -0.0283981977786376,
+  "value": -0.026606090502273,
   "source": "Sens!E8"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：原始 β：Fox Business：低",
-  "value": 212.320784987213,
+  "value": 226.111353011208,
   "source": "Sens!D9"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：原始 β：Fox Business：低",
-  "value": 0.0323785942188857,
+  "value": 0.0303362162197283,
   "source": "Sens!E9"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：原始 β：Fox Business：高",
-  "value": 199.821323783562,
+  "value": 213.615138849456,
   "source": "Sens!D10"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：原始 β：Fox Business：高",
-  "value": -0.0283981977786376,
+  "value": -0.026606090502273,
   "source": "Sens!E10"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：Blume 調整權重：低",
-  "value": 208.479903104005,
+  "value": 222.271390918273,
   "source": "Sens!D11"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：Blume 調整權重：低",
-  "value": 0.0137028708817386,
+  "value": 0.0128384127677021,
   "source": "Sens!E11"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：Blume 調整權重：高",
-  "value": 203.613862464092,
+  "value": 217.406610534086,
   "source": "Sens!D12"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：Blume 調整權重：高",
-  "value": -0.0099575361554145,
+  "value": -0.00932924642778599,
   "source": "Sens!E12"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 217.355223539073,
+  "value": 231.14467227405,
   "source": "Sens!D13"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0568578113391671,
+  "value": 0.0532718674165324,
   "source": "Sens!E13"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 196.277896534416,
+  "value": 210.072785944818,
   "source": "Sens!D14"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0456275916997772,
+  "value": -0.0427477589310085,
   "source": "Sens!E14"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：稅前債務成本：低",
-  "value": 206.127645516976,
+  "value": 219.920607807396,
   "source": "Sens!D15"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務成本：低",
-  "value": 0.00226536427547797,
+  "value": 0.00212644743133894,
   "source": "Sens!E15"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：稅前債務成本：高",
-  "value": 205.257244874493,
+  "value": 219.048790541003,
   "source": "Sens!D16"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務成本：高",
-  "value": -0.00196683085204052,
+  "value": -0.00184621865343682,
   "source": "Sens!E16"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 211.999541563072,
+  "value": 225.801128865863,
   "source": "Sens!D17"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.0308165953093738,
+  "value": 0.0289225978063314,
   "source": "Sens!E17"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 202.132158673352,
+  "value": 215.919135430512,
   "source": "Sens!D18"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0171621029462968,
+  "value": -0.0161073203702365,
   "source": "Sens!E18"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 205.080073430113,
+  "value": 218.871411156671,
   "source": "Sens!D19"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.0028283009464346,
+  "value": -0.00265449475834767,
   "source": "Sens!E19"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 206.243420056031,
+  "value": 220.036489879369,
   "source": "Sens!D20"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00282830094643627,
+  "value": 0.00265449475834956,
   "source": "Sens!E20"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 212.86889676923,
+  "value": 226.671929076704,
   "source": "Sens!D21"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.0350437071564984,
+  "value": 0.0328906294083393,
   "source": "Sens!E21"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：低",
-  "value": 194.55685109701,
+  "value": 213.727316078839,
   "source": "Sens!D22"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：低",
-  "value": -0.0539959220512452,
+  "value": -0.0260949252709421,
   "source": "Sens!E22"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：高",
-  "value": 216.766642389134,
+  "value": 225.180584957201,
   "source": "Sens!D23"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：高",
-  "value": 0.0539959220512469,
+  "value": 0.0260949252709444,
   "source": "Sens!E23"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：低",
-  "value": 217.096121203768,
+  "value": 230.905387430765,
   "source": "Sens!D24"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：低",
-  "value": 0.0555979643359776,
+  "value": 0.0521815027057575,
   "source": "Sens!E24"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：高",
-  "value": 196.168527668941,
+  "value": 209.946577225087,
   "source": "Sens!D25"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：高",
-  "value": -0.0461593817249373,
+  "value": -0.0433228623612867,
   "source": "Sens!E25"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：終值方法開關：高",
-  "value": 236.518398980837,
+  "value": 250.356772588657,
   "source": "Sens!D26"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法開關：高",
-  "value": 0.150035933888637,
+  "value": 0.140816886630162,
   "source": "Sens!E26"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：DCF 是否加回股票薪酬：高",
-  "value": 220.416367544852,
+  "value": 234.230410146897,
   "source": "Sens!D27"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
-  "value": 0.0717421739114799,
+  "value": 0.0673328486181153,
   "source": "Sens!E27"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：情境 DCF 企業價值下限 0：低",
-  "value": 205.661746743072,
+  "value": 219.45395051802,
   "source": "Sens!D28"
  },
  {
@@ -2249,1346 +2347,1374 @@
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：相對倍數係數：低（低＝前瞻成長扣第 53 週；高＝工具原方法 TTM 成長比）",
-  "value": 195.03544226543,
+  "label": "敏感度：同業中位營收年增：低",
+  "value": 225.731000494959,
   "source": "Sens!D29"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數係數：低（低＝前瞻成長扣第 53 週；高＝工具原方法 TTM 成長比）",
-  "value": -0.0516688428739109,
+  "label": "敏感度相對基準：同業中位營收年增：低",
+  "value": 0.0286030393261196,
   "source": "Sens!E29"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：相對倍數係數：高（低＝前瞻成長扣第 53 週；高＝工具原方法 TTM 成長比）",
-  "value": 285.400996817577,
+  "label": "敏感度：同業中位營收年增：高",
+  "value": 219.45395051802,
   "source": "Sens!D30"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數係數：高（低＝前瞻成長扣第 53 週；高＝工具原方法 TTM 成長比）",
-  "value": 0.38772037745124,
+  "label": "敏感度相對基準：同業中位營收年增：高",
+  "value": 0.0,
   "source": "Sens!E30"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：其他訂閱營收年增：低",
-  "value": 205.378119338109,
+  "label": "敏感度：相對倍數係數：低（低＝ADBE 前瞻成長 2.5%、不夾；高＝兩邊都用過去 12 個月成長）",
+  "value": 206.936891694415,
   "source": "Sens!D31"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他訂閱營收年增：低",
-  "value": -0.0013790965478726,
+  "label": "敏感度相對基準：相對倍數係數：低（低＝ADBE 前瞻成長 2.5%、不夾；高＝兩邊都用過去 12 個月成長）",
+  "value": -0.0570372909398912,
   "source": "Sens!E31"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：其他訂閱營收年增：高",
-  "value": 205.955116220579,
+  "label": "敏感度：相對倍數係數：高（低＝ADBE 前瞻成長 2.5%、不夾；高＝兩邊都用過去 12 個月成長）",
+  "value": 282.84794516513,
   "source": "Sens!D32"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他訂閱營收年增：高",
-  "value": 0.00142646594300122,
+  "label": "敏感度相對基準：相對倍數係數：高（低＝ADBE 前瞻成長 2.5%、不夾；高＝兩邊都用過去 12 個月成長）",
+  "value": 0.288871512668007,
   "source": "Sens!E32"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：產品營收年增：低",
-  "value": 204.097156038595,
+  "label": "敏感度：其他訂閱營收年增：低",
+  "value": 219.386143280871,
   "source": "Sens!D33"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：產品營收年增：低",
-  "value": -0.00760759222001284,
+  "label": "敏感度相對基準：其他訂閱營收年增：低",
+  "value": -0.000308981620010584,
   "source": "Sens!E33"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：產品營收年增：高",
-  "value": 206.827857428284,
+  "label": "敏感度：其他訂閱營收年增：高",
+  "value": 219.531981956742,
   "source": "Sens!D34"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：產品營收年增：高",
-  "value": 0.00567004172472085,
+  "label": "敏感度相對基準：其他訂閱營收年增：高",
+  "value": 0.0003555709001275,
   "source": "Sens!E34"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：服務與其他營收年增：低",
-  "value": 203.420081032732,
+  "label": "敏感度：產品營收年增：低",
+  "value": 219.104853297074,
   "source": "Sens!D35"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：服務與其他營收年增：低",
-  "value": -0.0108997698689211,
+  "label": "敏感度相對基準：產品營收年增：低",
+  "value": -0.00159075386941887,
   "source": "Sens!E35"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：服務與其他營收年增：高",
-  "value": 207.995836653942,
+  "label": "敏感度：產品營收年增：高",
+  "value": 219.760952838295,
   "source": "Sens!D36"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：服務與其他營收年增：高",
-  "value": 0.0113491689525815,
+  "label": "敏感度相對基準：產品營收年增：高",
+  "value": 0.00139893731486973,
   "source": "Sens!E36"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 席位淨成長：FY2027：低",
-  "value": 179.844761975897,
+  "label": "敏感度：服務與其他營收年增：低",
+  "value": 219.045364297756,
   "source": "Sens!D37"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 席位淨成長：FY2027：低",
-  "value": -0.125531291919967,
+  "label": "敏感度相對基準：服務與其他營收年增：低",
+  "value": -0.00186183123748429,
   "source": "Sens!E37"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 席位淨成長：FY2027：高",
-  "value": 227.778891085794,
+  "label": "敏感度：服務與其他營收年增：高",
+  "value": 220.593122703208,
   "source": "Sens!D38"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 席位淨成長：FY2027：高",
-  "value": 0.1075413619352,
+  "label": "敏感度相對基準：服務與其他營收年增：高",
+  "value": 0.005190939522844,
   "source": "Sens!E38"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 席位淨成長：FY2032：低",
-  "value": 204.416797560376,
+  "label": "敏感度：CMP 席位淨成長：FY2027：低",
+  "value": 214.891764540912,
   "source": "Sens!D39"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 席位淨成長：FY2032：低",
-  "value": -0.00605338232515895,
+  "label": "敏感度相對基準：CMP 席位淨成長：FY2027：低",
+  "value": -0.0207888077035696,
   "source": "Sens!E39"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 席位淨成長：FY2032：高",
-  "value": 207.57867536759,
+  "label": "敏感度：CMP 席位淨成長：FY2027：高",
+  "value": 242.684997206033,
   "source": "Sens!D40"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 席位淨成長：FY2032：高",
-  "value": 0.0093207835432465,
+  "label": "敏感度相對基準：CMP 席位淨成長：FY2027：高",
+  "value": 0.105858411904531,
   "source": "Sens!E40"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 每席位單價年增：低",
-  "value": 199.131928364362,
+  "label": "敏感度：CMP 席位淨成長：FY2032：低",
+  "value": 218.207150560838,
   "source": "Sens!D41"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 每席位單價年增：低",
-  "value": -0.0317502816256218,
+  "label": "敏感度相對基準：CMP 席位淨成長：FY2032：低",
+  "value": -0.00568137394764934,
   "source": "Sens!E41"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 每席位單價年增：高",
-  "value": 224.242923019795,
+  "label": "敏感度：CMP 席位淨成長：FY2032：高",
+  "value": 221.373728930967,
   "source": "Sens!D42"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 每席位單價年增：高",
-  "value": 0.0903482371952047,
+  "label": "敏感度相對基準：CMP 席位淨成長：FY2032：高",
+  "value": 0.00874797837275465,
   "source": "Sens!E42"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 席位淨成長：FY2027：低",
-  "value": 195.483727925094,
+  "label": "敏感度：CMP 每席位單價年增：低",
+  "value": 217.710190716035,
   "source": "Sens!D43"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 席位淨成長：FY2027：低",
-  "value": -0.0494891197763334,
+  "label": "敏感度相對基準：CMP 每席位單價年增：低",
+  "value": -0.00794590299180609,
   "source": "Sens!E43"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 席位淨成長：FY2027：高",
-  "value": 215.297849757609,
+  "label": "敏感度：CMP 每席位單價年增：高",
+  "value": 238.520304406559,
   "source": "Sens!D44"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 席位淨成長：FY2027：高",
-  "value": 0.0468541338733999,
+  "label": "敏感度相對基準：CMP 每席位單價年增：高",
+  "value": 0.0868808870541324,
   "source": "Sens!E44"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 席位淨成長：FY2032：低",
-  "value": 204.721959025331,
+  "label": "敏感度：BP&C 席位淨成長：FY2027：低",
+  "value": 217.32788149346,
   "source": "Sens!D45"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 席位淨成長：FY2032：低",
-  "value": -0.00456957957726045,
+  "label": "敏感度相對基準：BP&C 席位淨成長：FY2027：低",
+  "value": -0.00968799613559568,
   "source": "Sens!E45"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 席位淨成長：FY2032：高",
-  "value": 206.630608504731,
+  "label": "敏感度：BP&C 席位淨成長：FY2027：高",
+  "value": 228.727341758532,
   "source": "Sens!D46"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 席位淨成長：FY2032：高",
-  "value": 0.00471094784033665,
+  "label": "敏感度相對基準：BP&C 席位淨成長：FY2027：高",
+  "value": 0.0422566612203719,
   "source": "Sens!E46"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 每席位單價年增：低",
-  "value": 199.893977093652,
+  "label": "敏感度：BP&C 席位淨成長：FY2032：低",
+  "value": 218.512765621267,
   "source": "Sens!D47"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 每席位單價年增：低",
-  "value": -0.0280449317423398,
+  "label": "敏感度相對基準：BP&C 席位淨成長：FY2032：低",
+  "value": -0.00428875804938178,
   "source": "Sens!E47"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 每席位單價年增：高",
-  "value": 214.143098185465,
+  "label": "敏感度：BP&C 席位淨成長：FY2032：高",
+  "value": 220.424252700113,
   "source": "Sens!D48"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 每席位單價年增：高",
-  "value": 0.0412393241655615,
+  "label": "敏感度相對基準：BP&C 席位淨成長：FY2032：高",
+  "value": 0.00442143866539113,
   "source": "Sens!E48"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 營收中按席位計價且可被生成式工具替代的占比：低",
-  "value": 213.443078551968,
+  "label": "敏感度：BP&C 每席位單價年增：低",
+  "value": 217.735850428059,
   "source": "Sens!D49"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 營收中按席位計價且可被生成式工具替代的占比：低",
-  "value": 0.0378355816388996,
+  "label": "敏感度相對基準：BP&C 每席位單價年增：低",
+  "value": -0.00782897772359636,
   "source": "Sens!E49"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：CMP 營收中按席位計價且可被生成式工具替代的占比：高",
-  "value": 200.332655907422,
+  "label": "敏感度：BP&C 每席位單價年增：高",
+  "value": 227.328838416654,
   "source": "Sens!D50"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMP 營收中按席位計價且可被生成式工具替代的占比：高",
-  "value": -0.0259119205201895,
+  "label": "敏感度相對基準：BP&C 每席位單價年增：高",
+  "value": 0.0358840106548348,
   "source": "Sens!E50"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 營收中按席位計價且可被取代的占比：低",
-  "value": 209.049667536377,
+  "label": "敏感度：CMP 營收中按席位計價且可被生成式工具替代的占比：低",
+  "value": 226.591751450953,
   "source": "Sens!D51"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 營收中按席位計價且可被取代的占比：低",
-  "value": 0.0164732666475775,
+  "label": "敏感度相對基準：CMP 營收中按席位計價且可被生成式工具替代的占比：低",
+  "value": 0.0325252788390662,
   "source": "Sens!E51"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：BP&C 營收中按席位計價且可被取代的占比：高",
-  "value": 201.105512296532,
+  "label": "敏感度：CMP 營收中按席位計價且可被生成式工具替代的占比：高",
+  "value": 217.974159553183,
   "source": "Sens!D52"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：BP&C 營收中按席位計價且可被取代的占比：高",
-  "value": -0.0221540199803507,
+  "label": "敏感度相對基準：CMP 營收中按席位計價且可被生成式工具替代的占比：高",
+  "value": -0.00674305913082784,
   "source": "Sens!E52"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：每年被生成式工具取代的席位占比：低",
-  "value": 207.142862409463,
+  "label": "敏感度：BP&C 營收中按席位計價且可被取代的占比：低",
+  "value": 221.72096154329,
   "source": "Sens!D53"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：每年被生成式工具取代的席位占比：低",
-  "value": 0.00720170712272261,
+  "label": "敏感度相對基準：BP&C 營收中按席位計價且可被取代的占比：低",
+  "value": 0.0103302356595494,
   "source": "Sens!E53"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：每年被生成式工具取代的席位占比：高",
-  "value": 204.242974249367,
+  "label": "敏感度：BP&C 營收中按席位計價且可被取代的占比：高",
+  "value": 218.032746664509,
   "source": "Sens!D54"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：每年被生成式工具取代的席位占比：高",
-  "value": -0.00689857261339555,
+  "label": "敏感度相對基準：BP&C 營收中按席位計價且可被取代的占比：高",
+  "value": -0.00647609145406602,
   "source": "Sens!E54"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：每年被生成式工具取代的席位占比：低",
-  "value": 222.254561851198,
+  "label": "敏感度：情境 A：每年被生成式工具取代的席位占比：低",
+  "value": 220.971856240543,
   "source": "Sens!D55"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：每年被生成式工具取代的席位占比：低",
-  "value": 0.0806801234108703,
+  "label": "敏感度相對基準：情境 A：每年被生成式工具取代的席位占比：低",
+  "value": 0.00691673911059798,
   "source": "Sens!E55"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：每年被生成式工具取代的席位占比：高",
-  "value": 175.95780412937,
+  "label": "敏感度：情境 A：每年被生成式工具取代的席位占比：高",
+  "value": 217.998480651588,
   "source": "Sens!D56"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：每年被生成式工具取代的席位占比：高",
-  "value": -0.144431052853063,
+  "label": "敏感度相對基準：情境 A：每年被生成式工具取代的席位占比：高",
+  "value": -0.00663223360981269,
   "source": "Sens!E56"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：每年被生成式工具取代的席位占比：低",
-  "value": 207.679143692338,
+  "label": "敏感度：情境 B：每年被生成式工具取代的席位占比：低",
+  "value": 236.533494136473,
   "source": "Sens!D57"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：每年被生成式工具取代的席位占比：低",
-  "value": 0.00980929599798852,
+  "label": "敏感度相對基準：情境 B：每年被生成式工具取代的席位占比：低",
+  "value": 0.0778274602855726,
   "source": "Sens!E57"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：每年被生成式工具取代的席位占比：高",
-  "value": 203.769234195892,
+  "label": "敏感度：情境 B：每年被生成式工具取代的席位占比：高",
+  "value": 215.309393827059,
   "source": "Sens!D58"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：每年被生成式工具取代的席位占比：高",
-  "value": -0.00920206395768919,
+  "label": "敏感度相對基準：情境 B：每年被生成式工具取代的席位占比：高",
+  "value": -0.0188857693433068,
   "source": "Sens!E58"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：Semrush ARR：低",
-  "value": 203.681960811516,
+  "label": "敏感度：情境 C：每年被生成式工具取代的席位占比：低",
+  "value": 221.5262288635,
   "source": "Sens!D59"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：Semrush ARR：低",
-  "value": -0.00962641795525121,
+  "label": "敏感度相對基準：情境 C：每年被生成式工具取代的席位占比：低",
+  "value": 0.00944288467165255,
   "source": "Sens!E59"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：Semrush ARR：高",
-  "value": 206.640295368216,
+  "label": "敏感度：情境 C：每年被生成式工具取代的席位占比：高",
+  "value": 217.506742228983,
   "source": "Sens!D60"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：Semrush ARR：高",
-  "value": 0.00475804878953312,
+  "label": "敏感度相對基準：情境 C：每年被生成式工具取代的席位占比：高",
+  "value": -0.00887296986197061,
   "source": "Sens!E60"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：FY2027 第 53 週的營收增量：低",
-  "value": 205.63621020765,
+  "label": "敏感度：Semrush ARR：低",
+  "value": 219.21560100887,
   "source": "Sens!D61"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 第 53 週的營收增量：低",
-  "value": -0.000124167648219542,
+  "label": "敏感度相對基準：Semrush ARR：低",
+  "value": -0.00108610261326869,
   "source": "Sens!E61"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：FY2027 第 53 週的營收增量：高",
-  "value": 205.676339049027,
+  "label": "敏感度：Semrush ARR：高",
+  "value": 219.573125272594,
   "source": "Sens!D62"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 第 53 週的營收增量：高",
-  "value": 7.09529418390087e-05,
+  "label": "敏感度相對基準：Semrush ARR：高",
+  "value": 0.000543051306631348,
   "source": "Sens!E62"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：AI-first ARR：FY2026 年底：低",
-  "value": 201.298436578758,
+  "label": "敏感度：FY2027 第 53 週的營收增量：低",
+  "value": 219.428376229268,
   "source": "Sens!D63"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI-first ARR：FY2026 年底：低",
-  "value": -0.0212159540284602,
+  "label": "敏感度相對基準：FY2027 第 53 週的營收增量：低",
+  "value": -0.000116536014464153,
   "source": "Sens!E63"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：AI-first ARR：FY2026 年底：高",
-  "value": 214.058038219891,
+  "label": "敏感度：FY2027 第 53 週的營收增量：高",
+  "value": 219.468564397306,
   "source": "Sens!D64"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI-first ARR：FY2026 年底：高",
-  "value": 0.0408257325914305,
+  "label": "敏感度相對基準：FY2027 第 53 週的營收增量：高",
+  "value": 6.65920082629778e-05,
   "source": "Sens!E64"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：AI-first 營收：FY2026：低",
-  "value": 206.2340871423,
+  "label": "敏感度：AI-first ARR：FY2026 年底：低",
+  "value": 218.51919739798,
   "source": "Sens!D65"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI-first 營收：FY2026：低",
-  "value": 0.00278292102586875,
+  "label": "敏感度相對基準：AI-first ARR：FY2026 年底：低",
+  "value": -0.0042594499567371,
   "source": "Sens!E65"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：AI-first 營收：FY2026：高",
-  "value": 204.508731246028,
+  "label": "敏感度：AI-first ARR：FY2026 年底：高",
+  "value": 227.351039569096,
   "source": "Sens!D66"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI-first 營收：FY2026：高",
-  "value": -0.00560636829796191,
+  "label": "敏感度相對基準：AI-first ARR：FY2026 年底：高",
+  "value": 0.0359851760810648,
   "source": "Sens!E66"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：AI-first 營收中屬 CMP 客群的占比：低",
-  "value": 205.416810769589,
+  "label": "敏感度：AI-first 營收：FY2026：低",
+  "value": 219.503380663211,
   "source": "Sens!D67"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI-first 營收中屬 CMP 客群的占比：低",
-  "value": -0.00119096515206019,
+  "label": "敏感度相對基準：AI-first 營收：FY2026：低",
+  "value": 0.0002252415373456,
   "source": "Sens!E67"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：AI-first 營收中屬 CMP 客群的占比：高",
-  "value": 205.906369875554,
+  "label": "敏感度：AI-first 營收：FY2026：高",
+  "value": 219.355090227637,
   "source": "Sens!D68"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI-first 營收中屬 CMP 客群的占比：高",
-  "value": 0.00118944400869925,
+  "label": "敏感度相對基準：AI-first 營收：FY2026：高",
+  "value": -0.000450483074692531,
   "source": "Sens!E68"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：AI-first ARR 年增 FY2027：低",
-  "value": 204.432277388531,
+  "label": "敏感度：AI-first 營收中屬 CMP 客群的占比：低",
+  "value": 219.385804596829,
   "source": "Sens!D69"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2027：低",
-  "value": -0.00597811393713765,
+  "label": "敏感度相對基準：AI-first 營收中屬 CMP 客群的占比：低",
+  "value": -0.000310524923474498,
   "source": "Sens!E69"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：AI-first ARR 年增 FY2027：高",
-  "value": 209.297239330379,
+  "label": "敏感度：AI-first 營收中屬 CMP 客群的占比：高",
+  "value": 219.522096439211,
   "source": "Sens!D70"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2027：高",
-  "value": 0.0176770480893023,
+  "label": "敏感度相對基準：AI-first 營收中屬 CMP 客群的占比：高",
+  "value": 0.000310524923476496,
   "source": "Sens!E70"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：AI-first ARR 年增 FY2027：低",
-  "value": 198.279631631042,
+  "label": "敏感度：情境 A：AI-first ARR 年增 FY2027：低",
+  "value": 218.214669215713,
   "source": "Sens!D71"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2027：低",
-  "value": -0.0358944491571013,
+  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2027：低",
+  "value": -0.00564711320703715,
   "source": "Sens!E71"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：AI-first ARR 年增 FY2027：高",
-  "value": 211.025207341093,
+  "label": "敏感度：情境 A：AI-first ARR 年增 FY2027：高",
+  "value": 223.110816239724,
   "source": "Sens!D72"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2027：高",
-  "value": 0.0260790384354832,
+  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2027：高",
+  "value": 0.0166634763834153,
   "source": "Sens!E72"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：AI-first ARR 年增 FY2027：低",
-  "value": 205.276257608772,
+  "label": "敏感度：情境 B：AI-first ARR 年增 FY2027：低",
+  "value": 217.29379487948,
   "source": "Sens!D73"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2027：低",
-  "value": -0.00187438422752195,
+  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2027：低",
+  "value": -0.00984332081259298,
   "source": "Sens!E73"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：AI-first ARR 年增 FY2027：高",
-  "value": 206.512314304002,
+  "label": "敏感度：情境 B：AI-first ARR 年增 FY2027：高",
+  "value": 223.832156651587,
   "source": "Sens!D74"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2027：高",
-  "value": 0.00413575968501689,
+  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2027：高",
+  "value": 0.0199504548595844,
   "source": "Sens!E74"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：AI-first ARR 年增 FY2032：低",
-  "value": 205.089963875666,
+  "label": "敏感度：情境 C：AI-first ARR 年增 FY2027：低",
+  "value": 219.059904190015,
   "source": "Sens!D75"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2032：低",
-  "value": -0.00278021010937024,
+  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2027：低",
+  "value": -0.00179557637069017,
   "source": "Sens!E75"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：AI-first ARR 年增 FY2032：高",
-  "value": 206.314132497657,
+  "label": "敏感度：情境 C：AI-first ARR 年增 FY2027：高",
+  "value": 220.317758653537,
   "source": "Sens!D76"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2032：高",
-  "value": 0.00317212979524184,
+  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2027：高",
+  "value": 0.00393617036047056,
   "source": "Sens!E76"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：AI-first ARR 年增 FY2032：低",
-  "value": 204.993912509392,
+  "label": "敏感度：情境 A：AI-first ARR 年增 FY2032：低",
+  "value": 218.881317363993,
   "source": "Sens!D77"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2032：低",
-  "value": -0.00324724575306723,
+  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2032：低",
+  "value": -0.00260935450318889,
   "source": "Sens!E77"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：AI-first ARR 年增 FY2032：高",
-  "value": 206.432243802363,
+  "label": "敏感度：情境 A：AI-first ARR 年增 FY2032：高",
+  "value": 220.107306447472,
   "source": "Sens!D78"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2032：高",
-  "value": 0.00374642864554553,
+  "label": "敏感度相對基準：情境 A：AI-first ARR 年增 FY2032：高",
+  "value": 0.00297718919121759,
   "source": "Sens!E78"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：AI-first ARR 年增 FY2032：低",
-  "value": 205.586031416449,
+  "label": "敏感度：情境 B：AI-first ARR 年增 FY2032：低",
+  "value": 218.785123233065,
   "source": "Sens!D79"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2032：低",
-  "value": -0.000368154641404495,
+  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2032：低",
+  "value": -0.00304768851677539,
   "source": "Sens!E79"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：AI-first ARR 年增 FY2032：高",
-  "value": 205.832502793026,
+  "label": "敏感度：情境 B：AI-first ARR 年增 FY2032：高",
+  "value": 220.225593322628,
   "source": "Sens!D80"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2032：高",
-  "value": 0.000830276182412826,
+  "label": "敏感度相對基準：情境 B：AI-first ARR 年增 FY2032：高",
+  "value": 0.0035161946403186,
   "source": "Sens!E80"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：每生成請求單價：低",
-  "value": 204.79548525332,
+  "label": "敏感度：情境 C：AI-first ARR 年增 FY2032：低",
+  "value": 219.378122617165,
   "source": "Sens!D81"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：每生成請求單價：低",
-  "value": -0.00421206910604532,
+  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2032：低",
+  "value": -0.000345529896708663,
   "source": "Sens!E81"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：每生成請求單價：高",
-  "value": 206.212600203222,
+  "label": "敏感度：情境 C：AI-first ARR 年增 FY2032：高",
+  "value": 219.624960457958,
   "source": "Sens!D82"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：每生成請求單價：高",
-  "value": 0.00267844394435857,
+  "label": "敏感度相對基準：情境 C：AI-first ARR 年增 FY2032：高",
+  "value": 0.000779252045973955,
   "source": "Sens!E82"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：每請求單價年變動：低",
-  "value": 205.454396896622,
+  "label": "敏感度：每生成請求單價：低",
+  "value": 218.586402356878,
   "source": "Sens!D83"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：每請求單價年變動：低",
-  "value": -0.00100820813658098,
+  "label": "敏感度相對基準：每生成請求單價：低",
+  "value": -0.00395321277695815,
   "source": "Sens!E83"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 A：每請求單價年變動：高",
-  "value": 205.727377984946,
+  "label": "敏感度：每生成請求單價：高",
+  "value": 220.005622169207,
   "source": "Sens!D84"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：每請求單價年變動：高",
-  "value": 0.000319122262226745,
+  "label": "敏感度相對基準：每生成請求單價：高",
+  "value": 0.00251383786842285,
   "source": "Sens!E84"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：每請求單價年變動：低",
-  "value": 205.317372305571,
+  "label": "敏感度：情境 A：每請求單價年變動：低",
+  "value": 219.246292427933,
   "source": "Sens!D85"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：每請求單價年變動：低",
-  "value": -0.00167447006044852,
+  "label": "敏感度相對基準：情境 A：每請求單價年變動：低",
+  "value": -0.00094624904038676,
   "source": "Sens!E85"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 B：每請求單價年變動：高",
-  "value": 205.906961599086,
+  "label": "敏感度：情境 A：每請求單價年變動：高",
+  "value": 219.519679318888,
   "source": "Sens!D86"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：每請求單價年變動：高",
-  "value": 0.0011923211773579,
+  "label": "敏感度相對基準：情境 A：每請求單價年變動：高",
+  "value": 0.000299510675078052,
   "source": "Sens!E86"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：每請求單價年變動：低",
-  "value": 205.390645335007,
+  "label": "敏感度：情境 B：每請求單價年變動：低",
+  "value": 219.10906418274,
   "source": "Sens!D87"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：每請求單價年變動：低",
-  "value": -0.00131819072996353,
+  "label": "敏感度相對基準：情境 B：每請求單價年變動：低",
+  "value": -0.00157156585454787,
   "source": "Sens!E87"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：情境 C：每請求單價年變動：高",
-  "value": 205.739319259425,
+  "label": "敏感度：情境 B：每請求單價年變動：高",
+  "value": 219.6995298297,
   "source": "Sens!D88"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：每請求單價年變動：高",
-  "value": 0.00037718495335981,
+  "label": "敏感度相對基準：情境 B：每請求單價年變動：高",
+  "value": 0.0011190471217335,
   "source": "Sens!E88"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：每生成請求相對 0.1 小時文字任務的 token 當量倍數：低",
-  "value": 206.194830736765,
+  "label": "敏感度：情境 C：每請求單價年變動：低",
+  "value": 219.182446167584,
   "source": "Sens!D89"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：每生成請求相對 0.1 小時文字任務的 token 當量倍數：低",
-  "value": 0.00259204252679579,
+  "label": "敏感度相對基準：情境 C：每請求單價年變動：低",
+  "value": -0.00123718142140938,
   "source": "Sens!E89"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：每生成請求相對 0.1 小時文字任務的 token 當量倍數：高",
-  "value": 202.463242780912,
+  "label": "敏感度：情境 C：每請求單價年變動：高",
+  "value": 219.53163830339,
   "source": "Sens!D90"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：每生成請求相對 0.1 小時文字任務的 token 當量倍數：高",
-  "value": -0.0155522551607793,
+  "label": "敏感度相對基準：情境 C：每請求單價年變動：高",
+  "value": 0.000354004952687559,
   "source": "Sens!E90"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 206.623132916717,
+  "label": "敏感度：每生成請求相對 0.1 小時文字任務的 token 當量倍數：低",
+  "value": 219.987826309491,
   "source": "Sens!D91"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 0.00467459889293953,
+  "label": "敏感度相對基準：每生成請求相對 0.1 小時文字任務的 token 當量倍數：低",
+  "value": 0.00243274632427903,
   "source": "Sens!E91"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：token 價格倍數：低",
-  "value": 208.812083016094,
+  "label": "敏感度：每生成請求相對 0.1 小時文字任務的 token 當量倍數：高",
+  "value": 216.25069576919,
   "source": "Sens!D92"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：token 價格倍數：低",
-  "value": 0.0153180468556353,
+  "label": "敏感度相對基準：每生成請求相對 0.1 小時文字任務的 token 當量倍數：高",
+  "value": -0.0145964779456853,
   "source": "Sens!E92"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": 199.361074197028,
+  "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": 220.416764653197,
   "source": "Sens!D93"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": -0.0306360937112681,
+  "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": 0.00438731739804399,
   "source": "Sens!E93"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：token 價格是否同步傳導到請求售價：高（價格傳導到售價）",
-  "value": 205.661746743072,
+  "label": "敏感度：token 價格倍數：低",
+  "value": 222.608965622114,
   "source": "Sens!D94"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：低",
+  "value": 0.0143766612387102,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": 213.143920309831,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": -0.0287533224774218,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：token 價格是否同步傳導到請求售價：高（價格傳導到售價）",
+  "value": 219.45395051802,
+  "source": "Sens!D96"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格是否同步傳導到請求售價：高（價格傳導到售價）",
   "value": 0.0,
-  "source": "Sens!E94"
- },
- {
-  "page": "Adobe",
-  "fig": "圖1",
-  "label": "敏感度：token 價格年變動：低",
-  "value": 210.349664658584,
-  "source": "Sens!D95"
- },
- {
-  "page": "Adobe",
-  "fig": "圖3",
-  "label": "敏感度相對基準：token 價格年變動：低",
-  "value": 0.022794311483548,
-  "source": "Sens!E95"
- },
- {
-  "page": "Adobe",
-  "fig": "圖1",
-  "label": "敏感度：token 價格年變動：高",
-  "value": 180.007245842682,
-  "source": "Sens!D96"
- },
- {
-  "page": "Adobe",
-  "fig": "圖3",
-  "label": "敏感度相對基準：token 價格年變動：高",
-  "value": -0.12474123801175,
   "source": "Sens!E96"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 推論成本占營收：低",
-  "value": 205.923518729834,
+  "label": "敏感度：token 價格年變動：低",
+  "value": 224.148835080105,
   "source": "Sens!D97"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：低",
-  "value": 0.00127282779081517,
+  "label": "敏感度相對基準：token 價格年變動：低",
+  "value": 0.0213934839222669,
   "source": "Sens!E97"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 推論成本占營收：高",
-  "value": 205.138202769548,
+  "label": "敏感度：token 價格年變動：高",
+  "value": 193.761302556367,
   "source": "Sens!D98"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：高",
-  "value": -0.00254565558162778,
+  "label": "敏感度相對基準：token 價格年變動：高",
+  "value": -0.117075349525517,
   "source": "Sens!E98"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 使用量年增：低",
-  "value": 208.31753416172,
+  "label": "敏感度：內嵌 AI 推論成本占營收：低",
+  "value": 219.716111652972,
   "source": "Sens!D99"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
-  "value": 0.0129133757770032,
+  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：低",
+  "value": 0.00119460658754766,
   "source": "Sens!E99"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：內嵌 AI 使用量年增：高",
-  "value": 191.746768194677,
+  "label": "敏感度：內嵌 AI 推論成本占營收：高",
+  "value": 218.929628248115,
   "source": "Sens!D100"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
-  "value": -0.067659536927781,
+  "label": "敏感度相對基準：內嵌 AI 推論成本占營收：高",
+  "value": -0.00238921317509722,
   "source": "Sens!E100"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：非 GAAP 營業成本率：高",
-  "value": 205.661746743072,
+  "label": "敏感度：內嵌 AI 使用量年增：低",
+  "value": 222.113685042806,
   "source": "Sens!D101"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
+  "value": 0.0121197842121681,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 使用量年增：高",
+  "value": 205.518281457204,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
+  "value": -0.0635015638949342,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 營業成本率：高",
+  "value": 219.45395051802,
+  "source": "Sens!D103"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業成本率：高",
   "value": 0.0,
-  "source": "Sens!E101"
- },
- {
-  "page": "Adobe",
-  "fig": "圖1",
-  "label": "敏感度：增量非 GAAP 營業利益率：低",
-  "value": 202.169837215743,
-  "source": "Sens!D102"
- },
- {
-  "page": "Adobe",
-  "fig": "圖3",
-  "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
-  "value": -0.0169788965747295,
-  "source": "Sens!E102"
- },
- {
-  "page": "Adobe",
-  "fig": "圖1",
-  "label": "敏感度：增量非 GAAP 營業利益率：高",
-  "value": 209.308361122877,
-  "source": "Sens!D103"
- },
- {
-  "page": "Adobe",
-  "fig": "圖3",
-  "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
-  "value": 0.0177311261698112,
   "source": "Sens!E103"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：增量股票薪酬率：低",
-  "value": 205.950703498805,
+  "label": "敏感度：增量非 GAAP 營業利益率：低",
+  "value": 215.956851235002,
   "source": "Sens!D104"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：增量股票薪酬率：低",
-  "value": 0.00140500973228708,
+  "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
+  "value": -0.0159354583262816,
   "source": "Sens!E104"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：增量股票薪酬率：高",
-  "value": 204.789754084434,
+  "label": "敏感度：增量非 GAAP 營業利益率：高",
+  "value": 223.105984579399,
   "source": "Sens!D105"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：增量股票薪酬率：高",
-  "value": -0.00423993607195794,
+  "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
+  "value": 0.0166414596445341,
   "source": "Sens!E105"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：非 GAAP 調節其他項：低",
-  "value": 206.649488873113,
+  "label": "敏感度：增量股票薪酬率：低",
+  "value": 219.743336727883,
   "source": "Sens!D106"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：非 GAAP 調節其他項：低",
-  "value": 0.00480275085514625,
+  "label": "敏感度相對基準：增量股票薪酬率：低",
+  "value": 0.00131866484599663,
   "source": "Sens!E106"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：非 GAAP 調節其他項：高",
-  "value": 201.938528287979,
+  "label": "敏感度：增量股票薪酬率：高",
+  "value": 218.580661883978,
   "source": "Sens!D107"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：非 GAAP 調節其他項：高",
-  "value": -0.0181036022209038,
+  "label": "敏感度相對基準：增量股票薪酬率：高",
+  "value": -0.00397937076083799,
   "source": "Sens!E107"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：折舊與攤銷占營收：低",
-  "value": 203.76506877623,
+  "label": "敏感度：非 GAAP 調節其他項：低",
+  "value": 220.443159443811,
   "source": "Sens!D108"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：折舊與攤銷占營收：低",
-  "value": -0.00922231769825088,
+  "label": "敏感度相對基準：非 GAAP 調節其他項：低",
+  "value": 0.0045075922463742,
   "source": "Sens!E108"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：折舊與攤銷占營收：高",
-  "value": 207.411431483157,
+  "label": "敏感度：非 GAAP 調節其他項：高",
+  "value": 215.72520308847,
   "source": "Sens!D109"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：折舊與攤銷占營收：高",
-  "value": 0.00850758474919999,
+  "label": "敏感度相對基準：非 GAAP 調節其他項：高",
+  "value": -0.0169910244073898,
   "source": "Sens!E109"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：資本支出占營收：低",
-  "value": 206.324105887287,
+  "label": "敏感度：折舊與攤銷占營收：低",
+  "value": 217.554465014628,
   "source": "Sens!D110"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出占營收：低",
-  "value": 0.00322062393568334,
+  "label": "敏感度相對基準：折舊與攤銷占營收：低",
+  "value": -0.00865550836021889,
   "source": "Sens!E110"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：資本支出占營收：高",
-  "value": 203.771651992438,
+  "label": "敏感度：折舊與攤銷占營收：高",
+  "value": 221.20622520956,
   "source": "Sens!D111"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出占營收：高",
-  "value": -0.00919030777753283,
+  "label": "敏感度相對基準：折舊與攤銷占營收：高",
+  "value": 0.00798470333937473,
   "source": "Sens!E111"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：營運資金流入 ÷ 營收增量：低",
-  "value": 205.323765874467,
+  "label": "敏感度：資本支出占營收：低",
+  "value": 220.117290112021,
   "source": "Sens!D112"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：低",
-  "value": -0.00164338227189653,
+  "label": "敏感度相對基準：資本支出占營收：低",
+  "value": 0.00302268240072889,
   "source": "Sens!E112"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：營運資金流入 ÷ 營收增量：高",
-  "value": 206.003510570449,
+  "label": "敏感度：資本支出占營收：高",
+  "value": 217.561057975569,
   "source": "Sens!D113"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：高",
-  "value": 0.00166177635262499,
+  "label": "敏感度相對基準：資本支出占營收：高",
+  "value": -0.00862546578898493,
   "source": "Sens!E113"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：現金與投資收益率：低",
-  "value": 205.661746743072,
+  "label": "敏感度：營運資金流入 ÷ 營收增量：低",
+  "value": 219.115469398557,
   "source": "Sens!D114"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：低",
+  "value": -0.00154237879365493,
+  "source": "Sens!E114"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入 ÷ 營收增量：高",
+  "value": 219.796220195473,
+  "source": "Sens!D115"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：高",
+  "value": 0.00155964236071071,
+  "source": "Sens!E115"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：現金與投資收益率：低",
+  "value": 219.45395051802,
+  "source": "Sens!D116"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：現金與投資收益率：低",
   "value": 0.0,
-  "source": "Sens!E114"
+  "source": "Sens!E116"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：高",
-  "value": 205.661746743072,
-  "source": "Sens!D115"
+  "value": 219.45395051802,
+  "source": "Sens!D117"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：現金與投資收益率：高",
   "value": 0.0,
-  "source": "Sens!E115"
+  "source": "Sens!E117"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：低",
-  "value": 205.661746743072,
-  "source": "Sens!D116"
+  "value": 219.45395051802,
+  "source": "Sens!D118"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：回購占自由現金流比例：低",
   "value": 0.0,
-  "source": "Sens!E116"
+  "source": "Sens!E118"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：高",
-  "value": 205.661746743072,
-  "source": "Sens!D117"
+  "value": 219.45395051802,
+  "source": "Sens!D119"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
   "label": "敏感度相對基準：回購占自由現金流比例：高",
   "value": 0.0,
-  "source": "Sens!E117"
- },
- {
-  "page": "Adobe",
-  "fig": "圖1",
-  "label": "敏感度：token 價格與請求售價聯動（價格 2 倍）",
-  "value": 201.554581357546,
-  "source": "Sens!D118"
- },
- {
-  "page": "Adobe",
-  "fig": "圖3",
-  "label": "敏感度相對基準：token 價格與請求售價聯動（價格 2 倍）",
-  "value": -0.0199704877089117,
-  "source": "Sens!E118"
- },
- {
-  "page": "Adobe",
-  "fig": "圖1",
-  "label": "敏感度：token 價格與請求售價聯動（價格 0.5 倍）",
-  "value": 207.715329435835,
-  "source": "Sens!D119"
- },
- {
-  "page": "Adobe",
-  "fig": "圖3",
-  "label": "敏感度相對基準：token 價格與請求售價聯動（價格 0.5 倍）",
-  "value": 0.0099852438544572,
   "source": "Sens!E119"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 270.681388904697,
+  "label": "敏感度：token 價格與請求售價聯動（價格 2 倍）",
+  "value": 215.340684975551,
   "source": "Sens!D120"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 0.316148448563226,
+  "label": "敏感度相對基準：token 價格與請求售價聯動（價格 2 倍）",
+  "value": -0.0187431829445742,
   "source": "Sens!E120"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1；方法 v",
-  "value": 284.388286078472,
+  "label": "敏感度：token 價格與請求售價聯動（價格 0.5 倍）",
+  "value": 221.510583289254,
   "source": "Sens!D121"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1；方法 v",
-  "value": 0.382796220406274,
+  "label": "敏感度相對基準：token 價格與請求售價聯動（價格 0.5 倍）",
+  "value": 0.00937159147228628,
   "source": "Sens!E121"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1；方法 ",
-  "value": 286.419824002972,
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
+  "value": 274.156609355391,
   "source": "Sens!D122"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1；方法 ",
-  "value": 0.392674274816839,
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
+  "value": 0.249267141048251,
   "source": "Sens!E122"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：β 兩來源同時 −0.45（採用 β −0.30；工作單 G12.2，DCF 規格第 4 節）",
-  "value": 219.980527466182,
+  "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1；方法 v",
+  "value": 281.851601709009,
   "source": "Sens!D123"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：β 兩來源同時 −0.45（採用 β −0.30；工作單 G12.2，DCF 規格第 4 節）",
-  "value": 0.0696229656213037,
+  "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1；方法 v",
+  "value": 0.284331410046162,
   "source": "Sens!E123"
  },
  {
   "page": "Adobe",
   "fig": "圖1",
-  "label": "敏感度：β 兩來源同時 +0.45（採用 β +0.30；工作單 G12.2，DCF 規格第 4 節）",
-  "value": 194.659003303412,
+  "label": "敏感度：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1；方法 ",
+  "value": 283.85030621443,
   "source": "Sens!D124"
  },
  {
   "page": "Adobe",
   "fig": "圖3",
-  "label": "敏感度相對基準：β 兩來源同時 +0.45（採用 β +0.30；工作單 G12.2，DCF 規格第 4 節）",
-  "value": -0.0534992219695833,
+  "label": "敏感度相對基準：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1；方法 ",
+  "value": 0.293439036045617,
   "source": "Sens!E124"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：β 兩來源同時 −0.45（採用 β −0.30；工作單 G12.2，DCF 規格第 4 節）",
+  "value": 233.76942698449,
+  "source": "Sens!D125"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β 兩來源同時 −0.45（採用 β −0.30；工作單 G12.2，DCF 規格第 4 節）",
+  "value": 0.0652322568478654,
+  "source": "Sens!E125"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖1",
+  "label": "敏感度：β 兩來源同時 +0.45（採用 β +0.30；工作單 G12.2，DCF 規格第 4 節）",
+  "value": 208.454411309216,
+  "source": "Sens!D126"
+ },
+ {
+  "page": "Adobe",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β 兩來源同時 +0.45（採用 β +0.30；工作單 G12.2，DCF 規格第 4 節）",
+  "value": -0.0501223112313058,
+  "source": "Sens!E126"
  },
  {
   "page": "Adobe",
@@ -3601,7 +3727,7 @@
   "page": "Adobe",
   "fig": "圖1",
   "label": "買進界線（最新收盤 × 1.25）",
-  "value": 256.362495,
+  "value": 256.3249975,
   "source": "本頁計算：最新收盤 × 1.25"
  },
  {
@@ -3610,5 +3736,12 @@
   "label": "核對格數",
   "value": 120.0,
   "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ },
+ {
+  "page": "Adobe",
+  "fig": "重點觀察",
+  "label": "Adobe 未來一年營收年增（成長比的分子）",
+  "value": 0.0318953734704599,
+  "source": "In!E58"
  }
 ]

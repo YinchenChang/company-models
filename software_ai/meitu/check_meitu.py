@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""美圖公司個股模型 v0.1 專屬核對：無 #錯誤、分部對帳為零、訂閱恆等式為零、經營利潤恆等式為零、
+"""美圖公司個股模型 v0.2 專屬核對：無 #錯誤、分部對帳為零、訂閱恆等式為零、經營利潤恆等式為零、
 三情境 AI 淨效果與付費用戶分化、權重合計 1、落差分解合計為零、合理性關卡診斷存在、
 成品數值＝程式數值（成品 In 頁 ＝ data/inputs/in.csv；加權目標價 ＝ 敏感度基準）、成品與文字檔無禁用字樣（公開 repo）。"""
 import csv, glob, json, os, sys
@@ -53,7 +53,7 @@ with open(os.path.join(HERE, "data", "inputs", "in.csv"), encoding="utf-8") as f
             if abs(ev - fv) > 1e-9 * max(1, abs(fv)): fail.append(f"In!{k} 成品 {ev} ≠ in.csv {fv}")
 if ncmp < 30: fail.append(f"In 頁與 in.csv 只比到 {ncmp} 個數值（預期 ≥ 30）")
 # 成品數值＝程式數值：Val 頁加權目標價與敏感度 JSON 基準一致（有 JSON 時）
-sj = sorted(glob.glob(os.path.join(HERE, "data", "sens_v01_*.json")))
+sj = sorted(glob.glob(os.path.join(HERE, "data", "sens_v02_*.json")))
 if sj:
     bt = json.load(open(sj[-1], encoding="utf-8"))["base_tp"]
     tp = V.cell(find(V, "目標價（DCF 與 Comparable 加權）"), 2).value

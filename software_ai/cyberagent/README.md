@@ -1,7 +1,47 @@
-# CyberAgent（東證 4751）個股模型 v0.2.1
+# CyberAgent（東證 4751）個股模型 v0.3
+
+## v0.3 結果與改動（2026-12-24，軟體線 43 檔目標價與論述檢查）
+成品：`dist/20261224_CyberAgent個股模型_v0.3.xlsx` 與同名 `.html`。以下為現價 1,249 日圓（2026-12-23 收盤）下的值；換價後以成品為準。
+
+| | v0.2.1 | v0.3 |
+|---|---|---|
+| DCF 目標價 | 2,375.0 | 1,853.3 |
+| Comparable 目標價 | 932.7 | 1,122.8 |
+| 加權目標價（上檔） | 1,653.8（+32.4%） | 1,488.1（+19.1%） |
+| 投資建議 | 買進（低信度） | 中立（比 +25% 的門檻低 5.9 個百分點） |
+
+逐項影響（依序累加，日圓）：
+
+| 改動 | 原值 → 新值 | 標記 | 對加權目標價 |
+|---|---|---|---|
+| Comparable 不再扣非控制權益：P/S 的市值只含母公司股東，再扣是扣兩次 | 扣 86.77 十億 → 不扣 | Derived（`docs/plan/歷史相對倍數_PS與PSG.md` 第 5 節第 2 條） | +85.1 |
+| Comparable 每股改除以基本流通股數 | 509.8 → 507.1 百萬股 | Verified（決算短信封面） | +2.9 |
+| FY2027 營業利益率採公司預想，FY2028 起回到 FY2026 分部利益率 | 8.1% → 約 6.3% | Interested-party（決算短信 2026-11-11：66.0 ÷ 1,070.0） | −9.9 |
+| 稅前負債成本＝公債殖利率＋0.6 個百分點；原值低於公債殖利率，不合理 | 1.0% → 3.3% | 利差 Assumed（0.3–1.5 個百分點，與 LY Corporation、富士通同） | −45.4 |
+| DCF 的非控制權益改扣企業價值的 22%（每年稅後淨利分給少數股東的比例；約為帳面的 2.7 倍） | 帳面 × 1.5 → 企業價值 × 22% | Derived（FY2024–FY2026 實績 21.2%–24.5%） | −111.3 |
+| β 補第二來源：StockAnalysis 0.64 與 Investing.com 0.68（2026-12-24）平均後調整 | 0.759 → 0.772 | Derived | −8.6 |
+| 第二輪：DCF 的非控制權益改按 22% 扣整個股權價值，含淨現金與投資證券 | 企業價值 × 22% →（企業價值＋淨現金＋投資證券）× 22% | Derived（同一規格第 5 節第 8 條；Cygames 揭露見下） | −34.2 |
+| 第二輪：轉換公司債逐情境判斷轉換，三個情境都轉換；不扣 39.95 十億日圓、加計轉換股數，折現率同步把它移到股權（6.01% → 6.24%） | 當債務 → 視為轉換 | Derived（轉換價 1,507 日圓；同一規格第 5 節第 9 條） | −51.5 |
+| 同業資料補齊：LY、Pinterest 補 2026-09-30 一季，Kakao 近四季營收 8.47 → 8.17 兆韓元；Media 相對倍數 0.2001 → 0.2010 | | Derived | +1.4 |
+| 合併前核對：共用同業檔的 Naver 股數補上 NVIDIA 認購的 6.558 百萬新股（2026-11-27 上市） | 149.86 → 156.418 百萬股 | Derived（來源見共用檔 NAVER 列） | +5.8 |
+| 合計 | | | −165.7 |
+
+**為什麼少數股權要含淨現金：** 最大的一塊在遊戲子公司 Cygames。FY2025 有價證券報告書列出母公司表決權 64.5%、2025-09-30 淨資產 219,861 百萬日圓、總資產 258,991、淨利 21,782（[EDINET 原檔](https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf)；淨利另由 [gamebiz](https://gamebiz.jp/news/417550) 佐證）。少數股東對應的淨資產約 781 億日圓，占合併少數股權帳面 919 億的 85%。這麼大的資產不太可能不含現金，所以集團淨現金不能全算母公司股東的（推論；該頁沒有列 Cygames 的現金）。
+
+**閱讀頁更正：** 頁首與圖 2 的折現率原本讀到換股判斷用的 6.01%，三個情境實際用 6.24%（可轉債視為換股後），已改讀 Val!B39，目標價不變。
+
+**做法並列（現價 1,249，由 Val 頁 0.9 的公式計算）：** 本版 1,488（+19.1%，中立）；少數股權只按企業價值扣 1,529（中立）；轉換公司債當債務 1,540（中立）；DCF 只扣帳面 1.5 倍 1,623（+30.0%，買進）；兩條腿都用舊做法 1,538（中立）；改用本益比估少數股權 1,583（+26.7%，買進，和 DCF 口徑不一致，只作參考）；Comparable 仍扣帳面 1,403（中立）；廣告分部改用電通現行倍數 1,579（+26.4%，買進）。
+
+**評等靠什麼撐住：** 遊戲成長率（FY2027 8%，之後線性走到 FY2033 的 1%，累計 +36%，Assumed）。要到約 11.1% 才升為買進；3.5% 時目標價 1,390、中立。β 0.772，降到約 0.66 才升為買進。相對倍數只用 P/S 讀數時 1,420（+13.7%，中立）、只用成長調整後讀數時 1,565（+25.3%，買進；Naver 股數更正前是 1,559、中立）。目標價隱含 FY2027 本益比 22.1 倍，現價 18.5 倍。公司預想的利益率若全期都不回升，目標價約 1,325、中立。
+
+**沒有改的事與理由：** 遊戲成長率維持 8%。公司 FY2027 合併營收預想 +10.2%，高於模型的 +5.8%；hololive Dreams 2026-07-23 上市，FY2027 才有全年貢獻。但新作只有 1 款，公司也沒有給分部預想，所以仍是 Assumed。相對倍數兩組（0.201、0.173）都在自身近 20 季範圍內（0.117–0.311、0.119–0.364），不必夾住。PSG 成長比兩邊都是 TTM。廣告分部改用電通現行 P/S 0.60 的結果是 1,577（買進），列為對照；電通尚無歷史相對倍數，不進基準。
+
+**沒查到：** 公司減益原因與分部預想（GameBusiness 2026-11-12、廣告時報、Quartr、minkabu 都沒有）；Cygames 的現金與其他子公司的金額；Cygames 的 FY2026 數字也還沒有核對。
+
+---
 
 ## v0.2.1 結果與改動（2026-12-24，Gemini 稽核第 26 批）
-成品：`dist/20261224_CyberAgent個股模型_v0.2.1.xlsx` 與同名 `.html`。現價 1,249 日圓（2026-12-23 收盤）。
+成品：`dist/_待刪除/20261224_CyberAgent個股模型_v0.2.1.xlsx` 與同名 `.html`。現價 1,249 日圓（2026-12-23 收盤）。
 
 | | v0.2（同一現價） | v0.2.1 |
 |---|---|---|
@@ -83,7 +123,7 @@ A／B／C 只在四個 AI 驅動分化：搜尋查詢分流占比（10%／20%／
 
 ## 與標準規格的偏離
 1. 永續成長率 2%（標準 3%）：JGB 10 年期 2.724%，3% 偏高。
-2. β 0.759＝單一來源 5 年 β 0.64 的 Blume 調整；規格要求兩來源中位數，第二來源未找到。低 β 使 WACC 只有約 5.8%，DCF 偏高；Sens 已列 β 高案 1.1（加權目標價 −14.8%）。
+2. β 0.772＝兩來源 0.64、0.68 平均後的 Blume 調整（v0.3 補第二來源；原為單一來源 0.759）。低 β 使 WACC 只有約 5.8%，DCF 偏高；Sens 已列 β 高案 1.1（加權目標價 −14.8%）。
 3. 資產負債表 2026-09-30，現價與評價日 2026-12-02。9-30 至 12-02 之間的現金流未計入（方向為淨現金增加；未量測，未修正）。
 4. 非控制權益：DCF 腿以帳面 × 1.5（Assumed），P/S 主腿只扣帳面 86.77 一次、不乘倍數（G8）。兩腿口徑不同，落差分解的「槓桿」項含 (1.5 − 1) × 86.77 的口徑差，不是經濟差異。
 5. 同業不含日本廣告代理（電通、博報堂）：現價檔沒有其收盤與基本資料。
@@ -118,4 +158,4 @@ v0.2.1 起改用實際金額：FY2026 股票選擇權費用 451 百萬日圓＋�
 `TOKENOMICS_DIR=/home/claude/yinchenchang/tokenomics WD=/tmp/g14/cyberagent/wd bash software_ai/cyberagent/make_cyberagent.sh`（`SENS=1` 重跑敏感度，`JOBS` 預設 1，可調高；`LO_PROFILE` 由 `$WD/lo` 設定）依序執行：Tokenomics 快照核對、建置、LibreOffice 重算、`excel_names.py --fix` 與 `--check`、錯誤值掃描、`check_cyberagent.py`、`check_rating_gate.py --strict`、`check_in_layout`、`check_sens_coverage --require-keycol`、`check_segments`、HTML 產生與 `check_company_html`、`check_layout_v13`（含 `--xlsx`）、`check_governance`。`decomp_cyberagent.py` 重現影響拆解。
 
 ## 檔案
-`build_cyberagent.py`（建置）、`facts_cyberagent.py` 與 `data/facts_cyberagent.csv`（事實；v0.2 起不含現價與 JGB）、`data/research_cyberagent.md`（研究包，寫於 v0.1，其中現價第二來源一行為當時狀態）、`segments.json`、`sens_cyberagent.py` 與 `data/sens_v021_20261224.json`、`check_cyberagent.py`、`decomp_cyberagent.py`、`gen_html_json.py` 與 `html.json`、`make_cyberagent.sh`。共用位置：`software_ai/data/relmult_hist/companies.d/cyberagent.json`（all、Media、Game 三組）、`software_ai/data/relmult_hist/peer_ps.d/20261202/cyberagent.csv`、`software_ai/data/relmult_hist/out/cyberagent.json` 與 `out/peer_ps_20261202_cyberagent.json`。
+`build_cyberagent.py`（建置）、`facts_cyberagent.py` 與 `data/facts_cyberagent.csv`（事實；v0.2 起不含現價與 JGB）、`data/research_cyberagent.md`（研究包，寫於 v0.1，其中現價第二來源一行為當時狀態）、`segments.json`、`sens_cyberagent.py` 與 `data/sens_v03_20261224.json`、`check_cyberagent.py`、`decomp_cyberagent.py`、`gen_html_json.py` 與 `html.json`、`make_cyberagent.sh`。共用位置：`software_ai/data/relmult_hist/companies.d/cyberagent.json`（all、Media、Game 三組）、`software_ai/data/relmult_hist/peer_ps.d/20261202/cyberagent.csv`、`software_ai/data/relmult_hist/out/cyberagent.json` 與 `out/peer_ps_20261202_cyberagent.json`。

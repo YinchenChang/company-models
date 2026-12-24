@@ -82,5 +82,24 @@ for i in range(3):
     print("reverse", i, round(xn, 6), round(tn, 4), flush=True)
     if abs(tn - px) < 0.01:
         break
-json.dump({"base_tp": base["tp"], "fp": fp, "cases": res, "reverse": {"x": xs, "tp": tps, "px": px, "var": "opm_adj"}}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def solve(key, target, step):          # 割線法：整本重算，找出讓加權目標價＝target 的輸入值
+    def at(x, tag):
+        raw = os.path.join(WD, f"sv_{key}_{tag}.xlsx")
+        subprocess.run([sys.executable, os.path.join(HERE, "build_cyberagent.py"), raw, "--set", f"{key}={x}"], check=True, stdout=subprocess.DEVNULL)
+        return read(recalc(raw, f"sv_{key}_{tag}"))["tp"]
+    a, ta = wbi.cell(rm["IN"][key], 5).value, base["tp"]
+    b, tb = a + step, at(a + step, "b")
+    for i in range(6):
+        if abs(tb - target) < 0.05: break
+        n = b - (tb - target) * (b - a) / (tb - ta)
+        a, ta, b, tb = b, tb, n, at(n, f"n{i}")
+    print("solve", key, round(b, 5), round(tb, 3), flush=True)
+    return {"x": b, "tp": tb, "target": target, "var": key}
+
+
+rgame = solve("gmg27", px * 1.25, -0.03 if base["tp"] > px * 1.25 else 0.03)     # 買進與中立的分界
+rbeta = solve("beta", px * 1.25, 0.03 if base["tp"] > px * 1.25 else -0.03)     # β 的買進與中立分界
+json.dump({"reverse_game": rgame, "reverse_beta": rbeta, "base_tp": base["tp"], "fp": fp, "cases": res, "reverse": {"x": xs, "tp": tps, "px": px, "var": "opm_adj"}}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("base", base["tp"], "fp", fp)

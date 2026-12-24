@@ -5,7 +5,7 @@
  "companies": {
   "zscaler": {
    "ticker": "ZS",
-   "own_ps": 13.97,
+   "own_ps": 13.4173,
    "groups": {
     "all": {
      "peer_median_ps": 18.5903,
@@ -20,8 +20,8 @@
       "FTNT": 18.5903,
       "CHKP": 6.8409,
       "NET": 51.8466,
-      "OKTA": 13.1496,
-      "S": 10.8789
+      "OKTA": 12.7632,
+      "S": 10.3465
      },
      "db_last_quarter": {
       "q": "2026-06-30",

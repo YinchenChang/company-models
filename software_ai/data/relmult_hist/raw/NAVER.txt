@@ -1,4 +1,6 @@
+# 2026-12-24 補 2026-09-30：收盤 193,700 韓元（https://stockanalysis.com/quote/krx/035420/history/ ；第二來源 https://finance.yahoo.com/quote/035420.KS/history/ 同值）× 流通股 149.86 百萬（StockAnalysis 統計頁，不含 2026-11 上市的 NVIDIA 新股）÷ TTM 營收 13,297,265 百萬韓元（4Q25 3,195,084＋1Q26 3,241,061＋2Q26 3,388,755＋3Q26 3,472,365；公司 3Q26 財報簡報與 StockAnalysis 季表同值）（Derived）
 # NAVER KRW millions; FY Dec; 035420.KS; source https://stockanalysis.com/quote/krx/035420/financials/ratios/?p=quarterly ; fetched 2026-11-17
+2026-09-30,29027882,2.18
 2026-06-30,29773347,2.30
 2026-03-31,30140325,2.41
 2025-12-31,36250069,3.01

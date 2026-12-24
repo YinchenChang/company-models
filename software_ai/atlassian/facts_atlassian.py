@@ -86,6 +86,7 @@ f("用量計價（UBP）", "2026 年 12 月初起強制執行；公司稱 FY2027
 f("買回授權餘額", 1900, "US$M", "2026-06-30", "約 19 億美元；FY2026 買回約 19.1 百萬股、約 18 億美元", f"{HI.K26}｜權益附註", V)
 f("同業 P/S（中位；G14）", HI.PP["peer_median_ps"], "倍", HI.PPD, f"{HI.PP_N} 家；市值（收盤×股數）÷最新 TTM 營收；逾期 {HI.PP['n_stale']} 家；資料庫最近一季中位 {HI.PP['db_last_quarter']['median']:.2f}", f"{HI.PSJ}", D)
 f("相對倍數 geo_base／ps_only／psg_only", f"{HI.RM['geo_base']:.4f}／{HI.RM['sens']['ps_only']:.4f}／{HI.RM['sens']['psg_only']:.4f}", "x", f"{HI._RMJ['window']['first']} 至 {HI._RMJ['window']['last']}", f"P/S 與 PSG 兩讀數相差 {HI.RM['divergence']:.1%}；方法 {HI.RM_METHOD}", f"{HI.RELJ}", D)
+f("公司財測：FY2027 股票薪酬占營收", 0.189, "%", "FY2027", "non-GAAP 對 GAAP 營業利益率調節項；第 2 季 19.8%", f"{HI.Q1PR}｜財測調節表", I)
 f("賣方平均目標價（對照）", 218.48, "US$", "2026-12-06 頁面標示", "34 位；只作對照", f"{SRC['SAS'][0]}｜analyst price targets", I, INC_SELL)
 
 NOT_FOUND = [

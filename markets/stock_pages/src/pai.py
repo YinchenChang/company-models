@@ -239,6 +239,16 @@ def blocks(s):
     return out
 
 
+def page_ver(key):
+    """頁首版本讀 manifest.csv（出新版前先把該列版本加一）；還沒列入的新頁用 v2.0。"""
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manifest.csv")
+    if not os.path.exists(p):   # 模型建置時會把本程式複製到暫存目錄執行（標普全球的頁面核對）
+        p = "markets/stock_pages/manifest.csv"
+    if not os.path.exists(p):
+        return "v2.0"
+    return next((r["version"] for r in csv.DictReader(open(p, encoding="utf-8")) if r["folder"] == key), "v2.0")
+
+
 def find_in(s, b, prefixes, exclude=("率", "檢查", "年增", "：")):
     j0, j1, sc = b[0], b[1], b[3]
     for p in prefixes:
@@ -475,9 +485,13 @@ def make(key, out_html, out_json):
             gate = "通過（情境 B 合計為正）" if gv >= 0 else "不通過（情境 B 合計為負）"
     tpS, r_sc = vscen("表2", "情境目標價", [r"^各情境目標價", r"^情境目標價", r"^情境加權前", r"^各情境分部加總每股價值", r"^各情境加權目標價", r"^情境加權目標價"])
     dcfS, _ = vscen("表2", "現金流折現（12 個月後）", [r"^DCF 情境價值", r"^DCF 情境目標價", r"^分部價值：實體 AI", r"^DCF 目標價（推到目標時點"])
-    cmpS, _ = vscen("表2", "同業比較（未調整）", [r"^Comparable（未調整", r"^Comparable 未調整（", r"^分部加總每股價值", r"^Comparable 情境目標價", r"^Comparable 目標價（股權價值", r"^每股價值.*Comparable 主腿"])
+    cmpS, r_cmpS = vscen("表2", "同業比較", [r"^Comparable（未調整", r"^Comparable 未調整（", r"^分部加總每股價值", r"^Comparable 情境目標價", r"^Comparable 目標價（股權價值", r"^每股價值.*Comparable 主腿"])
+    # 標示跟著取到的列走：列名寫明「未調整」才標（未調整）；情境加權後等於同業比較目標價者是相對倍數調整後（2026-12-24 更正，原先一律標未調整）
+    cmpS_tag = ("（未調整）" if cmpS and "未調整" in str(lab(s, "Val", r_cmpS)) else
+                "（相對倍數調整後）" if cmpS and tp_cmp and "分部加總" not in str(lab(s, "Val", r_cmpS)) and abs(0.25 * cmpS[0] + 0.5 * cmpS[1] + 0.25 * cmpS[2] - tp_cmp) <= abs(tp_cmp) * 0.002 else "")
     if c.get("cmp_row"):   # Val 頁有兩列都叫「未調整」時，指定進加權的那一列
         cmpS = [N("表2", f"同業比較 情境 {SC[i]}", "Val", f"{cc}{c['cmp_row']}") for i, cc in enumerate("BCD")]
+        cmpS_tag = ""
     if tpS is None and dcfS and cmpS:
         wv, _ = vn("表2", "DCF 權重", [r"^DCF 權重"])
         if wv is not None:
@@ -666,16 +680,16 @@ def make(key, out_html, out_json):
     hi_w = max(ways, key=lambda t: t[1])
     above = [nm for nm, v in ways if v >= s.px2]
     if vrate in ("強力買進", "買進"):
-        t0 = f"<b>{'連保守情境都高於現價' if tpS[2] >= s.px2 else '保守情境低於現價，基準情境以上都高於現價' if tpS[1] >= s.px2 else '只有樂觀情境高於現價'}。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}。"
+        t0 = f"<b>{'連保守情境都高於現價' if tpS[2] >= s.px2 * 1.05 and (not dcfS or dcfS[2] >= s.px2) else f'保守情境只比現價高 {(tpS[2] / s.px2 - 1) * 100:.0f}%，而且不是兩種方法都高於現價' if tpS[2] >= s.px2 and dcfS and dcfS[2] < s.px2 else '保守情境大致等於現價' if tpS[2] >= s.px2 else '保守情境低於現價，基準情境以上都高於現價' if tpS[1] >= s.px2 else '只有樂觀情境高於現價'}。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}。"
         q0 = f"現價相當於模型的哪一種算法？{P}的上檔靠什麼？"
     elif vrate == "中立" and not above:   # 加權目標價仍在 −25% 以內，但所有算法都低於最新收盤
-        t0 = (f"<b>沒有任何一種算法到得了現價，加權目標價仍在中立區間。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
+        t0 = (f"<b>沒有任何一種加權結果到得了現價，加權目標價仍在中立區間。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
         q0 = f"現價相當於模型的哪一種算法？"
     elif vrate == "中立":
         t0 = f"<b>現價落在模型的算法之間。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}；高於現價的有 {len(above)} 種。"
         q0 = f"現價相當於模型的哪一種算法？"
     else:
-        t0 = (f"<b>{'沒有任何一種算法到得了現價' if not above else '下列算法裡只有「' + '、'.join(above) + '」到得了現價'}。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
+        t0 = (f"<b>{'沒有任何一種加權結果到得了現價' if not above else '下列算法裡只有「' + '、'.join(above) + '」到得了現價'}。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
         q0 = f"用哪一種算法，{P}才值現在的股價？"
     c0 = card("c0", "圖 1｜本頁最重要的一張", q0, t0,
               hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=250),
@@ -722,8 +736,8 @@ def make(key, out_html, out_json):
               "目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。" + ("" if CMP0 else f"{CMPN}：{esc(short(cmp_lab, 80))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), f"Val!B{r_tp} 起。")
     t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
                f"樂觀 {F(tpS[0])}、基準 {F(tpS[1])}、保守 {F(tpS[2])} {UN}；相對最新收盤 {sp(U(tpS[0]), 0)}／{sp(U(tpS[1]), 0)}／{sp(U(tpS[2]), 0)}。",
-               table(["項目"] + SC, ([["現金流折現（12 個月後）"] + [F(v) for v in dcfS]] if dcfS else []) + ([[f"{CMPN}{'' if c.get('cmp_row') else '（未調整）'}"] + [F(v) for v in cmpS]] if cmpS else []) + [["情境目標價"] + [F(v) for v in tpS], ["相對最新收盤"] + [sp(U(v), 0) for v in tpS]]),
-               "情境權重 25%／50%／25%；同業比較若有相對倍數調整，以進加權的值為準（見模型 Val 頁）。", (f"Val!B{r_sc}:D{r_sc} 等。" if r_sc else "Val 頁各情境現金流折現、同業比較與 DCF 權重列（情境目標價由兩法依權重加權算出）。" if (dcfS and cmpS) else "Val 頁各情境分部加總列。"))
+               table(["項目"] + SC, ([["現金流折現（12 個月後）"] + [F(v) for v in dcfS]] if dcfS else []) + ([[f"{CMPN}{cmpS_tag}"] + [F(v) for v in cmpS]] if cmpS else []) + [["情境目標價"] + [F(v) for v in tpS], ["相對最新收盤"] + [sp(U(v), 0) for v in tpS]]),
+               "情境權重 25%／50%／25%；同業比較若有相對倍數調整，以進加權的值為準（見模型 Val 頁）。", (f"Val!B{r_sc}:D{r_sc} 等。" if r_sc else "Val 頁各情境現金流折現、同業比較與 DCF 權重列（情境目標價由兩法依權重加權算出）。"))
     sec2 = sec("s2", "2　估值") + c2 + t2
     c3, c4, op, vp = tornado_cards(s)
     sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動（一次只改一項、整本重算）。") + c3 + c4
@@ -970,7 +984,7 @@ def make(key, out_html, out_json):
             "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果；「我們怎麼看」與重點觀察是研究判讀，市場怎麼想屬推論。")
     if bad:
         print("WARN checks not zero:", bad[:3])
-    build(s, f"{c['title']}（{c['code']}）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec8 + sec9, foot, out_html, out_json, ver="v2.0", rec=False,
+    build(s, f"{c['title']}（{c['code']}）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec8 + sec9, foot, out_html, out_json, ver=page_ver(key), rec=False,
           navs=[("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s8", "8 對帳"), ("s9", "9 資料狀態")])
     return dict(rate=rate, up=up, tp=tp, px=s.px2, segs=[x[1] for x in segs] if segs else None)
 

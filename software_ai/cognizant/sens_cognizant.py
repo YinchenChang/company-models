@@ -29,6 +29,12 @@ for _k, _lab in (("ps_only", "只用 PS 讀數"), ("psg_only", "只用 PSG 讀�
         cases.append(dict(key=f"cm_adj:{_k}", side="相對倍數", label=f"歷史相對倍數：{_lab}（Comparable 倍數調整係數 cm_adj）", setting=f"cm_adj＝{_rm['sens'][_k]:g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _rm["sens"][_k])]))
 if "ps_use_db" in IR:
     cases.append(dict(key="ps_use_db:db_quarter", side="同業 P/S", label="同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）", setting="ps_use_db＝1（ps_med_db＝%g）" % base["ps_med_db"], sets=[("ps_use_db", 1)]))
+# 相對倍數改與不改並列（v0.3）：近 8 季中位，以及再加上人力節省留下較多
+import statistics as _st
+_m8 = _st.median([x["rel"] for x in _rm["groups"]["all"]["ps_series"][-8:]])
+cases.append(dict(key="cm_adj:med8q", side="相對倍數", label="歷史相對倍數：近 8 季中位", setting=f"cm_adj＝{_m8:g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _m8)]))
+cases.append(dict(key="cm_adj:med8q+cs", side="相對倍數", label="歷史相對倍數近 8 季中位，且自動化省下的成本留住八成", setting=f"cm_adj＝{_m8:g}；cs＝0.8", sets=[("cm_adj", _m8), ("cs", 0.8)]))
+cases.append(dict(key="cm_adj:med8q+ill", side="相對倍數", label="歷史相對倍數近 8 季中位，且 illumifin 付 500 百萬美元而沒有帶進價值", setting=f"cm_adj＝{_m8:g}；acq_ill＝500", sets=[("cm_adj", _m8), ("acq_ill", 500)]))
 # 聯動與模型路由（原則第 44 條）
 a_keys = [k for k in IR if k.startswith("a32_")]
 if "cps" in IR:

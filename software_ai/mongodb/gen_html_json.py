@@ -34,7 +34,8 @@ cfg = {
               {"name": [f"@Seg!A{SB['ea']}"], "y": f"@Seg!F{SB['ea']}:K{SB['ea']}", "color": "#8e7cc3"}, {"name": [f"@Seg!A{SB['ps']}"], "y": f"@Seg!F{SB['ps']}:K{SB['ps']}", "color": "#999999"}],
      "caption": "堆疊＝核心 Atlas 消耗、AI 營收增量（工作負載加轉售）、Enterprise Advanced and other、Services；單位為百萬美元，圖軸以十億計；官方分部只有一個，Atlas-related、EA and other 與 Services 為公司固定揭露線，核心與 AI 為本模型拆分。"},
     {"type": "h3", "text": "重點觀察"},
-    {"type": "list", "ordered": True, "items": [f"@README!A{r}" for r in range(6, 11)]},
+    {"type": "list", "ordered": True, "items": ["@README!A11"] + [f"@README!A{r}" for r in range(6, 10)]},
+    {"type": "note", "parts": ["@README!A10"]},
     {"type": "h3", "text": "本版要點"},
     {"type": "list", "items": [f"@README!A{r}" for r in range(15, 19)]}]},
   {"id": "valuation", "title": "估值", "blocks": [
@@ -44,6 +45,7 @@ cfg = {
     {"type": "note", "parts": [f"@Val!A{VR['intro']}"]}, {"type": "note", "parts": [f"@Val!A{VR['hint']}"]},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}"] for k, f in (("ke", "p2"), ("kdat", "p2"), ("wacc", "p2"), ("ronic", "p2"), ("g", "p2"))]},
     {"type": "table", "caption": "結論（情境加權）", "head": ["項目", "數值", "對照"], "rowgen": {"sheet": "Val", "rows": f"{VR['dcf_tp']}-{VR['up']},{VR['val_rec']},{VR['gate_use']}-{VR['rec']}", "cols": ["A", "B"], "fmts": ["", "n2"], "row_fmt": {str(VR['up']): {"B": "sp1"}, str(VR['val_rec']): {"B": ""}, str(VR['gate_use']): {"B": "n0"}, str(VR['gate_res']): {"B": ""}, str(VR['rec']): {"B": ""}}}},
+    {"type": "table", "caption": "並列結果：換一種做法的加權目標價與評等（不進主結果）", "head": ["做法", "加權目標價（美元）", "上檔空間", "評等"], "rowgen": {"sheet": "Val", "rows": f"{VR['alt_cur']}-{VR['alt_dil']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "sp1", ""]}},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|n2"] for k in ("dec_gap", "dec_sbc", "dec_nc", "dec_rr", "dec_res", "rerate")]},
     {"type": "table", "caption": "DCF 彙總（三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['pvx']}-{VR['tvsh']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['tvsh']): {c: "p1" for c in "CDE"}, str(VR['vps0']): {c: "n2" for c in "CDE"}, str(VR['dcf12']): {c: "n2" for c in "CDE"}}}},
     {"type": "table", "caption": "Comparable（同業現價 P/S 中位數 × rel_mult × 目標時點 TTM 營收）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['ntm']}-{VR['comp12']},{VR['wb']}-{VR['wc']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['mult']): {c: "x1" for c in "CDE"}, str(VR['comp12']): {c: "n2" for c in "CDE"}, str(VR['wb']): {c: "n2" for c in "CDE"}, str(VR['wc']): {c: "sp1" for c in "CDE"}}}},
