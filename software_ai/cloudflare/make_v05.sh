@@ -1,7 +1,7 @@
 #!/bin/bash
-# Cloudflare 個股模型 v0.4：建置（含敏感度與 v0.4 影響拆解整本重算）→ LibreOffice 重算 → 錯誤值掃描 → Excel 具名相容 → html.json → HTML → 全部核對。
-#   bash software_ai/cloudflare/make_v04.sh                      # 沿用已提交的 data/sens_v04.json（含 影響拆解快照）
-#   SENS=1 JOBS=1 WD=/tmp/g14/cloudflare/wd LO_PROFILE=/tmp/g14/cloudflare/lo TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/cloudflare/make_v04.sh
+# Cloudflare 個股模型 v0.5：建置（含敏感度與 v0.5 影響拆解整本重算）→ LibreOffice 重算 → 錯誤值掃描 → Excel 具名相容 → html.json → HTML → 全部核對。
+#   bash software_ai/cloudflare/make_v05.sh                      # 沿用已提交的 data/sens_v05.json（含 影響拆解快照）
+#   SENS=1 JOBS=1 WD=/tmp/g14/cloudflare/wd LO_PROFILE=/tmp/g14/cloudflare/lo TOKENOMICS_DIR=<Tokenomics clone> bash software_ai/cloudflare/make_v05.sh
 #       改了輸入或公式後重跑敏感度與影響拆解（整本重算，JOBS 控制並行；多個代理同時建置時各用各的 LO_PROFILE）
 # 市場輸入（現價、rf、同業 P/S、相對倍數）一律讀 software_ai/data 的資料檔（tools/px.py）；換價時只換資料檔，不改本程式。
 # 需要 python3＋openpyxl、LibreOffice（soffice）；WD 指定暫存資料夾。
@@ -11,7 +11,7 @@ P=software_ai/cloudflare
 export WD="${WD:-$(mktemp -d)}"
 export LO_PROFILE="${LO_PROFILE:-$WD/lo}"
 python3 $P/build_cloudflare.py
-OUT="$P/dist/20261224_Cloudflare個股模型_v0.4.xlsx"
+OUT="$P/dist/20261224_Cloudflare個股模型_v0.5.xlsx"
 # G11-8：具名範圍不得像儲存格位址（最後一次重算存檔後修正，已有的保留）
 python3 tools/model_governance/excel_names.py --fix "$OUT"
 python3 tools/model_governance/excel_names.py --check "$OUT"

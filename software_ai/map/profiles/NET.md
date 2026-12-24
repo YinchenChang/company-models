@@ -38,7 +38,7 @@ asof: 2026-11-30
 - 大客戶（年化營收逾 US$100K）5,006 家（+25%），淨留存率 122%；RPO US$2,876.8M [本專案：data/research_cloudflare.md (4)]。
 - 付費客戶數 332,466（2025），2026 年起公司停止揭露 [本專案：data/research_cloudflare.md (4)]。
 - 開發者人數 7.4 百萬（Q2，二手轉述）；Developer ARR 2025 年增 137%（公司 Investor Day）[本專案：data/research_cloudflare.md (4)]。
-- 估值位置：現價 P/S 38.9 倍，為七家同業中位 13.0 倍的 3.0 倍；歷史相對倍數基準 1.92，兩讀數差 3.4% [本專案：data/research_cloudflare.md (8)(10)]。
+- 估值位置：2026-12-23 收盤 P/S 51.8 倍，為六家同業中位 17.5 倍的 3.0 倍（Zscaler 已宣布被收購，不計入）；模型採用的相對倍數 2.22，歷史中位 1.82 [本專案：cloudflare 模型 v0.5 Val 頁]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -55,7 +55,7 @@ asof: 2026-11-30
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Zscaler、CrowdStrike、Palo Alto Networks、Fortinet、Okta | 零信任、SASE、網路與身分安全 | 本專案未建立（P/S 11.65、38.93、23.28、13.00、11.48 倍） | [本專案：data/research_cloudflare.md (10)] |
+| Zscaler、CrowdStrike、Palo Alto Networks、Fortinet、Okta | 零信任、SASE、網路與身分安全 | CrowdStrike、Palo Alto、Fortinet、Zscaler 已有個股模型；P/S 見 cloudflare 模型 v0.5 Val 頁 | [本專案：data/research_cloudflare.md (10)] |
 | Datadog、SentinelOne | 開發者與資料／安全平台（同業估值組） | 本專案未建立（P/S 13.99、6.90 倍） | [本專案：data/research_cloudflare.md (10)] |
 | 超大規模雲端與模型商 | 內建基礎安全與流量管控；開發者平台 | 本專案未建立 | [本專案：data/research_cloudflare.md (8)] |
 

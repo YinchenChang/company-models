@@ -1,12 +1,24 @@
-# software_ai/intuit/ — Intuit（Nasdaq：INTU，USD，US GAAP，7 月制）個股模型 v0.2（ERP 次產業複製 SAP 樣板：記錄系統 × 代理取用費，加消費者報稅與 Credit Karma 的雙向命題）
+# software_ai/intuit/ — Intuit（Nasdaq：INTU，USD，US GAAP，7 月制）個股模型 v0.3（ERP 次產業複製 SAP 樣板：記錄系統 × 代理取用費，加消費者報稅與 Credit Karma 的雙向命題）
 
 **本版未做事前驗證。** 工作單：`software_ai/docs/workorders/20261207_G16_第三批_個股模型.md`，沿用 `20261116_第一批_研究包與單位經濟.md`（G、G2–G10）、`20261129_第二批_個股模型.md`（G11、G12）、G13／G13b、G14 與 `docs/plan/個股DCF標準規格.md` v1.1.4。本工作適用 `docs/plan/高不確定性預估工作原則.md`：證據到哪裡判斷到哪裡；公司指引與賣方預估只作對照（Interested-party），不作基準、不反推參數；Analogy／Assumed 給區間；「沒找到」與「分不出來」分開寫。
 
-**建置：** `bash software_ai/intuit/make_v01.sh`（`SENS=1` 重跑敏感度與反解；`WD`、`LO_PROFILE`、`JOBS`、`TOKENOMICS_DIR`（或 `TOKENOMICS`）可由環境變數指定；`VDATE` 預設 20261224）。成品 `dist/20261224_Intuit個股模型_v0.2.xlsx`／`.html`。`build_intuit.py` 支援 `--set key=value` 覆寫 In 頁基準欄（只供影響拆解與回復用，成品不使用）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字）；本檔的數字是 2026-12-24 建置（2026-12-23 收盤）當時的讀數，成品為準。敏感度與反解結果存 `data/sens_v01.json`、`data/kreq_v01.json`（檔名不含日期，每週換價時由 `run_one.sh` 重跑）。
+**建置：** `bash software_ai/intuit/make_v03.sh`（`SENS=1` 重跑敏感度與反解；`WD`、`LO_PROFILE`、`JOBS`、`TOKENOMICS_DIR`（或 `TOKENOMICS`）可由環境變數指定；`VDATE` 預設 20261224）。成品 `dist/20261224_Intuit個股模型_v0.3.xlsx`／`.html`。`build_intuit.py` 支援 `--set key=value` 覆寫 In 頁基準欄（只供影響拆解與回復用，成品不使用）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字）；本檔的數字是 2026-12-24 建置（2026-12-23 收盤）當時的讀數，成品為準。敏感度與反解結果存 `data/sens_v01.json`、`data/kreq_v01.json`（檔名不含日期，每週換價時由 `run_one.sh` 重跑）。
 
 **結構：** README、In、Q（法定申報歷史）、Q2Q4E（FY2027E＝Q1 實績＋Q2–Q4 預估，三情境共用）、Seg（命題與營收推導）、PL（標準損益表、分部營收與對帳、三情境）、DCF、Val、RevDCF、Recon、Sens、Sources。年度欄 C 到 L＝FY2024 到 FY2033（F 欄＝FY2027 的評價日後現金流欄）。
 
-**檔案：** `build_intuit.py`、`facts_intuit.py`（事實總帳與 Q 頁歷史數字，單一來源；執行後產生 `data/facts_intuit.csv`）、`sens_intuit.py`、`kreq_intuit.py`、`gen_html_json.py`、`html.json`、`segments.json`、`make_v01.sh`、`data/`（`research_intuit.md`、`facts_intuit.csv`、`consensus_intuit.json`、Tokenomics v22.5 快照與 `tk_names.txt`、`sens_v01.json`、`kreq_v01.json`）、`dist/`。共用資料檔（本資料夾外，唯讀）：`software_ai/data/relmult_hist/companies.d/intuit.json`、`out/intuit.json`（方法 v2）、`peer_ps.d/20261223/intuit.csv`、`out/peer_ps_20261223_intuit.json`、`px/closes_20261223.csv`、`market_params_20261223.json`（經 `data/tools/px.py`，程式不寫死、`data/` 不留副本）。
+**檔案：** `build_intuit.py`、`facts_intuit.py`（事實總帳與 Q 頁歷史數字，單一來源；執行後產生 `data/facts_intuit.csv`）、`sens_intuit.py`、`kreq_intuit.py`、`gen_html_json.py`、`html.json`、`segments.json`、`make_v03.sh`、`data/`（`research_intuit.md`、`facts_intuit.csv`、`consensus_intuit.json`、Tokenomics v22.5 快照與 `tk_names.txt`、`sens_v01.json`、`kreq_v01.json`）、`dist/`。共用資料檔（本資料夾外，唯讀）：`software_ai/data/relmult_hist/companies.d/intuit.json`、`out/intuit.json`（方法 v2）、`peer_ps.d/20261223/intuit.csv`、`out/peer_ps_20261223_intuit.json`、`px/closes_20261223.csv`、`market_params_20261223.json`（經 `data/tools/px.py`，程式不寫死、`data/` 不留副本）。
+
+## v0.3 修正（2026-12-24）：相對倍數的成長比改口徑
+12-23 收盤 279.00 美元，加權目標價 407.12 → 374.73，上檔 +45.9% → +34.3%，**評等買進不變**。DCF 352.50 不變；Comparable 461.75 → 396.95。
+
+- **只改一件事：** 成長比兩邊都由過去四季改成目標日（2027-12-31）往前四季。Intuit 13.9% → 8.0%，同業中位 12.4% → 10.4%；成長由快於同業變成慢於同業。
+- **係數 1.135 → 0.976：** PS 讀數 1.147、PSG 讀數 0.771，幾何平均 0.940，低於自身近 20 季最低 0.976，依規格取範圍邊界。不設限時目標價 367.49（+31.7%），仍是買進。
+- 其他讀法：只用 PS 讀數 409.5（+46.8%，買進）；沿用過去四季成長比 407.1（買進）；停在現況 0.750 是 328.7（+17.8%，中立）。**維持買進需相對倍數至少 0.848。**
+- 上檔 34.3 點中，現金流折現 13.2 點、倍數由 0.75 回升到 0.98 約 16.5 點、其餘約 4.7 點來自一年的營收成長等。
+- 每股以現行流通股數計，沒有計入模型自己假設的買回，方向偏保守。
+- 由未參與製作的代理從原始 CSV 重算，數字相符。
+
+**以下各節的數字是 v0.2 的讀數**（與相對倍數無關的不受影響）；現行值以成品為準。
 
 ## 與樣板的差異（SAP → Intuit）
 1. **7 月制：** FY2027＝2026-08-01～2027-07-31。最新實績為 Q1 FY2027（截至 2026-10-31，2026-11-19 公布）；Q 頁欄為 FY2024、FY2025、FY2026、Q1 FY2026、Q1 FY2027。明確期 FY2027E–FY2033E（樣板為 FY2026E–FY2032E）。

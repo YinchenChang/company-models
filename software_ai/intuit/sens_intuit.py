@@ -11,6 +11,19 @@ IR, VR = rm["IR"], rm["VR"]
 wbf = openpyxl.load_workbook(RAW)
 ws = wbf["In"]
 cases = []
+
+
+def _rm():
+    """相對倍數的對照讀數，由共用工具重算，不寫死：前一版口徑（成長比兩邊都用過去四季）與未限制在近 20 季範圍的幾何平均。"""
+    import importlib.util as u
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "tools")
+    m = []
+    for n in ("px", "rel_target"):
+        sp = u.spec_from_file_location(n, os.path.join(d, n + ".py")); x = u.module_from_spec(sp); sp.loader.exec_module(x); m.append(x)
+    G = m[1].get("intuit", m[0].DATE)
+    return G["today"]["base"], (G["ps_reading"] * G["psg_reading"]) ** 0.5
+
+
 for k, r in IR.items():
     if k in ("px_date",): continue
     e, d, f = ws.cell(r, 5).value, ws.cell(r, 4).value, ws.cell(r, 6).value
@@ -33,6 +46,8 @@ COMBO = [("tk_pscale,link_pass", "高", {"tk_pscale": "F", "link_pass": "F"}, "�
          ("ps_peer", "資料庫", {"ps_peer": ("in", "ps_peer_db")}, "同業 P／S＝資料庫最近一季中位（對照；2026-06-30，6 家；ps_peer_db）"),
          ("cm_adj", "PS", {"cm_adj": ("in", "rel_ps")}, "相對倍數僅 PS 讀數（ps_only）"),
          ("cm_adj", "PSG", {"cm_adj": ("in", "rel_psg")}, "相對倍數僅 PSG 讀數（psg_only）"),
+         ("cm_adj", "過去四季", {"cm_adj": ("val", _rm()[0])}, "相對倍數的成長比兩邊都用過去四季（前一版口徑）"),
+         ("cm_adj", "不設限", {"cm_adj": ("val", _rm()[1])}, "相對倍數不限制在近 20 季範圍（PS 與 PSG 直接取幾何平均）"),
          ("cm_adj", "現行", {"cm_adj": ("fml", "=Val!B%d" % VR["pp_ratio"])}, "相對倍數＝現行相對值（Val 頁 Intuit 現行 P／S ÷ 同業中位；Comparable 不假設相對位置回到歷史；現行值比 20 季歷史最低還低，可能是結構改變）"),
          ("cm_adj", "1.00", {"cm_adj": ("val", 1.0)}, "相對倍數＝1.00（Comparable 不加歷史溢價；Intuit 現行相對值約 0.75，歷史相對值約 1.14）"),
          ("opx_eta", "持平費用率", {"opx_eta": ("val", 1.0)}, "營業費用與營收同比例成長（FY2028 起費用率持平；η＝1.0，G3 第 1 條下緣）"),
