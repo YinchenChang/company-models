@@ -51,17 +51,27 @@ K = dict(
     RV_NOTE=("Arista FY2027 三情境相同（顆數係數從 CY2028 起），所以 FY2027 視為錨點、不隨反解變動；DCF 的營業利益已扣股票薪酬"),
     COMP_NOTE="同業前瞻 P/E 中位數 × Arista 十年相對同業倍數比 × 約一年後前瞻 EPS（情境加權）",
     BIZ=[  # (白話標籤, 低案設定, 高案設定, 鍵)；設定＝ARISTA_OVR 覆寫的 In 輸入（lo／hi 取 In 頁敏感度低／高欄；mf＝引擎產業量係數）
-        ("Arista 份額（相對值 0.80／0.70／0.65 ～ 1.05）", "rel_27=lo;rel_28=lo;rel_29=lo", "rel_27=hi;rel_28=hi;rel_29=hi", "份額"),
+        ("Arista 份額（2027 年 AI 營收 60 ～ 75 億美元；之後流失 ～ 守住）", "rel_27=lo;rel_28=lo;rel_29=lo", "rel_27=hi;rel_28=hi;rel_29=hi", "份額"),
         ("乙太網路占比（70%／75% ～ 80%／92%）", "eth_26=lo;eth_27=lo;eth_28=lo;eth_29=lo", "eth_26=hi;eth_27=hi;eth_28=hi;eth_29=hi", "乙太網路占比"),
         ("AI 交換器市場（FY2027 起 ×0.8 ～ ×1.2）", "mf=0.8", "mf=1.2", "交換器市場"),
-        ("非 AI 營收成長（3%／2% ～ 15%／12%／10%）", "g_nai27=lo;g_nai28=lo;g_nai29=lo", "g_nai27=hi;g_nai28=hi;g_nai29=hi", "非 AI 成長"),
+        ("非 AI 營收成長（10%／4%／3% ～ 20%／15%／12%）", "g_nai27=lo;g_nai28=lo;g_nai29=lo", "g_nai27=hi;g_nai28=hi;g_nai29=hi", "非 AI 成長"),
         ("AI 毛利率低於非 AI（3 ～ 10 個百分點）", "d_ai=lo", "d_ai=hi", "AI 毛利率差距"),
-        ("營業費用彈性（營業費用年增 ÷ 營收年增：0.4 ～ 0.8）", "phi=lo", "phi=hi", "營業費用彈性"),
+        ("營業費用彈性（營業費用年增 ÷ 營收年增：0.55 ～ 0.85）", "phi=lo", "phi=hi", "營業費用彈性"),
         ("其他收益（每年 0.4 ～ 0.7 十億美元）", "oth_f=lo", "oth_f=hi", "其他收益"),
         ("non-GAAP 有效稅率（19% ～ 22%）", "tx_f=lo", "tx_f=hi", "稅率"),
         ("FY2026 AI 營收錨點（3.5 ～ 4.0 十億美元）", "ai26=lo", "ai26=hi", "AI 錨點"),
     ],
 )
+
+
+VER60 = ("2027 年改用公司 11 月法說給的目標（營收成長 38–40%、約 185 億美元；AI 約 70 億美元），前版 2027 年 157.6 億美元等於假設從 4Q26 起零成長；"
+         "2028、2029 年份額從新起點往下走，非 AI 成長逐年放慢（17% → 12% → 8%）；營業費用彈性 0.55 → 0.70，使 2027 年營業利益率貼近公司說的約 49%；"
+         "同業中位數與相對倍數係數改用同一組公司（Credo 前瞻本益比歷史不足七年，兩邊都不用）；同業前瞻 P/E 改為收盤價 ÷ 三季財報後的未來 12 個月共識每股盈餘。各項單獨影響見 repo arista/README.md")
+
+
+def _umv(wb, key):   # In 頁顆數係數（讀台積電成品的值；v0.5／v0.6 起不寫死）
+    ws = wb["In"]
+    return next(ws.cell(r, 5).value for r in range(1, ws.max_row + 1) if ws.cell(r, 1).value == key)
 
 
 def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接
@@ -523,13 +533,13 @@ def readme13(wb, SIL, PLA, RVA, coord_rows):
         RD.cell(r, 1, f); M[key] = r; r += 1
     e27 = f"Recon!F{rc_('FY2027 EPS vs Erste Group')}"; e26 = f"Recon!F{rc_('FY2026 EPS vs 共識')}"
     put("hero", F(f'{REC}', T("：加權目標價 "), f'TEXT({TPW},"0")', T(" 美元，比現價 "), f'TEXT({PX},"0")', T(" 美元"), f'IF({UP}>=0,"高 ","低 ")', f'TEXT(ABS({UP}),"0%")',
-                  T("；DCF "), f'TEXT({DCF},"0")', T(" 美元與 Comparable（相對倍數調整後）"), f'TEXT({CMP},"0")', T(" 美元各占一半。DCF 遠低於現價：AI 交換器份額隨 NVIDIA 與白牌擴張而下滑，CY2028 起顆數下修。")))
+                  T("；DCF "), f'TEXT({DCF},"0")', T(" 美元與 Comparable（相對倍數調整後）"), f'TEXT({CMP},"0")', T(" 美元各占一半。2027 年已照公司指引（營收約 185 億、AI 約 70 億美元）；就算達標，2028 年起顆數下修，DCF 仍遠低於現價。")))
     put("rec", F(T("投資建議依加權目標價相對現價的上檔空間判定：大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、低於 −50% 強力放空。目前上檔空間 "),
                  f'TEXT({UP},"+0.0%;-0.0%")', T("，投資建議 "), f'{REC}', T("。")))
     put("o1", F(T("1｜目標價 "), f'TEXT({TPW},"0")', T(" 美元、上檔 "), f'TEXT({UP},"+0%;-0%")', T("：DCF "), f'TEXT({DCF},"0")', T(" 美元、Comparable（調整後）"), f'TEXT({CMP},"0")',
                 T(" 美元各占一半；現價為本模型 FY2027 EPS 的 "), f'TEXT({NTM12},"0.0")', T(" 倍。只看市場主流同業法的 Comparable 為 "), f'TEXT({CMP0},"0")', T(" 美元。")))
-    put("o2", F(T("2｜AI 交換器份額是最大的單一假設：份額相對值降到 0.80／0.70／0.65 時 FY2028 EPS "), f'TEXT({sv("份額流失（低）", "L")},"+0%;-0%")',
-                T("；AI 交換器市場 ×0.8 時 "), f'TEXT({sv("AI 市場 ×0.8", "L")},"+0%;-0%")', T("。份額由公司 FY2026 AI 營收目標（至少 35 億美元）反推，公司不揭露各季 AI 營收。")))
+    put("o2", F(T("2｜公司 2027 年 AI 目標能不能達到、之後守不守得住：AI 營收只到 60 億美元、2028 年起份額回到前版假設時 FY2028 EPS "), f'TEXT({sv("份額流失（低）", "L")},"+0%;-0%")',
+                T("；AI 交換器市場 ×0.8 時 "), f'TEXT({sv("AI 市場 ×0.8", "L")},"+0%;-0%")', T("。份額由公司 2026、2027 年 AI 營收目標（至少 35 億、約 70 億美元）反推，公司不揭露各季 AI 營收。")))
     put("o3", F(T("3｜三情境從 FY2028 才分開：FY2028 EPS（non-GAAP）樂觀、基準、保守約 "), f'TEXT({epsx("A")},"0.00")', T("、"), f'TEXT({epsx("B")},"0.00")', T("、"), f'TEXT({epsx("C")},"0.00")',
                 T(" 美元。FY2027 三情境相同，比單一分析師（Erste Group）高 "), f'TEXT({e27},"0%")', T("；FY2026 錨點比共識 "), f'TEXT({e26},"+0%;-0%")', T("。")))
     put("o4", F(T("4｜DCF 為標準版（無槓桿自由現金流折現）：折現率 "), 'TEXT(wacc,"0.0%")', T("、永續成長率 "), 'TEXT(g_tv,"0.00%")', T("，終值現值占情境 B 企業價值 "),
@@ -668,7 +678,7 @@ def coord_c0(wb, SIL, R):
         ("硬體股讀哪一層", "Siliconomics（零組件層；基準）＋ markets/network（網通市場層）", ver + "；" + NET, "情境顆數係數、Wattonomics 錨定、對帳中旗標讀 Siliconomics；交換器市場、AI IT 資本支出讀網通市場層", "下游只註明版本、不自行重估（專案規則第 3 條）"),
         ("AI 後端 scale-out 交換器市場（情境 A 原始顆數）", "US$B；In 頁 mkt_26–mkt_29", NET + "（Mkt!C7:F7）", "PL 交換器市場 × 情境顆數係數", "Siliconomics 無同口徑名稱（交換器市場只在網通市場層）"),
         ("AI IT 資本支出（情境 B＝原始 × 顆數係數）", "／".join(f"{v:,.0f}" for v in N["SIF_AIITCapex_Base"]) + " US$B", NET + "（Mkt!C27:F27）；" + ver + " SIF_AIITCapex_Base", "In 頁 itc_26–itc_29（只用於 Units、Recon 對照）", "同源（見第 2 節）"),
-        ("情境顆數係數（2028、2029）", f"A 1.0／1.0；B {SIL.COEF_B_TXT}；C 0.6／0.6", "台積電現行成品（檔名見 In!E37:E42 來源欄；Siliconomics v0.24 基準係數）", "In 頁 um28_A–um29_C", "情境 B＝Siliconomics 基準"),
+        ("情境顆數係數（2028、2029）", f"A 1.0／1.0；B {SIL.COEF_B_TXT}；C {_umv(wb, 'um28_C'):g}／{_umv(wb, 'um29_C'):.3g}", f"台積電現行成品（檔名見 In!E37:E42 來源欄；Siliconomics {SIL.VERSION} 基準係數）", "In 頁 um28_A–um29_C", "情境 B＝Siliconomics 基準"),
         ("Wattonomics 錨定 SIF_WTAnchor_Base（wta_27–29）", wt, ver, "只用於 Sens「Wattonomics 錨定」案例，不進目標價", "本模型不直接讀 Wattonomics；錨定係數所用的 Wattonomics 版本以 Siliconomics 快照記載為準"),
         ("對帳中旗標 SIF_RecoFlag_<yyyy>、SIF_DeployGW_AltRatio_<yyyy>", f"旗標 {flg}；比值 {alt}", ver, "C4 兩讀數（本頁上方）", "另一側讀數＝Wattonomics 換算的產業 GW；本模型交換器市場同乘比值")):
         for j, v in enumerate((a, b, c, d, e), 1):

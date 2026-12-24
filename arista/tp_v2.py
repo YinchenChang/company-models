@@ -121,7 +121,7 @@ def extend_pl(PL, blocks, cols, years, last_up, keys, unit_px, title, conv_note,
 
 # ---------------- Val 第 0 節 ----------------
 def add_tp_section(wb, V, eps, e_mon, fwd, fwd_note, peers, peer_note, cons_tp, cons_note, cons_fwd, cons_fwd_note,
-                   eps28, hist, fmt, method, start=3, dcf_note="", ours=None):
+                   eps28, hist, fmt, method, start=3, dcf_note="", ours=None, n_med=None):
     """eps：{s: [FY2027..FY2032 的 PL 儲存格]}；e_mon：FY2027 年底距 2026-12-31 的月數；fwd：[(PL 欄位 dict 的鍵, 權重)] → {s: [(cell, w)]}；
     peers：[(名稱, 代號, 前瞻 P/E, 日期, 來源, 標記)]；cons_tp：In 名稱或 None；cons_fwd：共識前瞻 EPS 公式或 None；
     eps28：{s: PL 儲存格}；hist：位移前的 Val 範圍（如 'B80:B89'）。回傳 (列號 dict, 位移列數)。"""
@@ -172,7 +172,7 @@ def add_tp_section(wb, V, eps, e_mon, fwd, fwd_note, peers, peer_note, cons_tp, 
         V.cell(r, 4, dt); V.cell(r, 5, src); V.cell(r, 6, tag); r += 1
     L["p0"], L["p1"] = p0, r - 1
     put("  同業選擇", note=peer_note, key="pnote")
-    put("同業前瞻 P/E 中位數", [f"=MEDIAN(C{L['p0']}:C{L['p1']})"], f="0.0", key="med", fill=KEY)
+    put("同業前瞻 P/E 中位數", [f"=MEDIAN(C{L['p0']}:C{L['p0'] + n_med - 1 if n_med else L['p1']})"], f="0.0", key="med", fill=KEY)
     put("  各情境 12 個月後的前瞻 EPS", ["=" + "+".join(f"{w}*{cell}" for cell, w in fwd[s]) for s in SC], f="#,##0.00", key="fwds", note=fwd_note)
     put("12 個月後的前瞻 EPS（情境加權）", [f"=tp_wA*B{L['fwds']}+tp_wB*C{L['fwds']}+tp_wC*D{L['fwds']}"], f="#,##0.00", key="fwd")
     put("Comparable 目標價", [f"=B{L['med']}*B{L['fwd']}"], f=fmt, key="comp", note="同業前瞻 P/E 中位數 × 12 個月後的前瞻 EPS（情境加權）", fill=KEY)
