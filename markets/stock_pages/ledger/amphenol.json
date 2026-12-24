@@ -864,7 +864,7 @@
   "page": "Amphenol",
   "fig": "圖1",
   "label": "同業只用 TE、Corning 的加權目標價",
-  "value": 62.68350471742749,
+  "value": 58.0444689956597,
   "source": "Sens!C90"
  },
  {
@@ -893,14 +893,14 @@
   "fig": "圖1",
   "label": "營運單項：FY2028 營收照共識（低案）（相對基準）",
   "value": 0.09483680675521122,
-  "source": "Sens!B102"
+  "source": "Sens!B101"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "營運單項：FY2028 營收照共識（低案） 的目標價",
   "value": 59.05060499133119,
-  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!B102）"
+  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!B101）"
  },
  {
   "page": "Amphenol",
@@ -1074,7 +1074,7 @@
   "page": "Amphenol",
   "fig": "表3",
   "label": "同業前瞻本益比 30",
-  "value": 29.0099252249617,
+  "value": 24.1130342082145,
   "source": "Val!C30"
  },
  {
@@ -1143,51 +1143,51 @@
  {
   "page": "Amphenol",
   "fig": "圖3",
-  "label": "同業比較法：只用美股連接器與光纖 低案",
-  "value": 0.1621931418167246,
-  "source": "Sens!B99"
- },
- {
-  "page": "Amphenol",
-  "fig": "圖3",
   "label": "同業比較法：改用本公司現價前瞻 P/E 低案",
   "value": 0.1548027815590975,
-  "source": "Sens!B100"
+  "source": "Sens!B99"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 低案",
   "value": 0.1031822216163965,
-  "source": "Sens!B101"
+  "source": "Sens!B100"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 高案",
   "value": -0.1031822216163963,
-  "source": "Sens!C101"
+  "source": "Sens!C100"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "FY2028 營收照共識 低案",
   "value": 0.09483680675521122,
-  "source": "Sens!B102"
+  "source": "Sens!B101"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI 營收 ×0.8／×1.2 低案",
   "value": -0.09186272288212705,
-  "source": "Sens!B103"
+  "source": "Sens!B102"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI 營收 ×0.8／×1.2 高案",
   "value": 0.09186272288212716,
-  "source": "Sens!C103"
+  "source": "Sens!C102"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖3",
+  "label": "同業比較法：只用美股連接器與光纖 低案",
+  "value": 0.07618238787458931,
+  "source": "Sens!B103"
  },
  {
   "page": "Amphenol",

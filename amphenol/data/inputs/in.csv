@@ -142,7 +142,7 @@ stub_div,0.308,US$B,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-9
 dps_tgt,0.6,US$,Verified,,,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：季配息 0.15 美元,2026-10-28,評價日到目標時點的每股股利,
 t_tgt,1.0,年,Derived,,,目標價為 12 個月後,,目標時點距評價日,
 pe_tel,15.76,x,Interested-party,,,stockanalysis 統計頁 Forward PE 16.01（2026-11-27 收盤 217.82）× 12-18 收盤 214.40 ÷ 217.82,2026-12-18,同業前瞻 P/E：TE Connectivity（TEL）,共識 EPS 未隨股價日更新（假設不變）
-pe_glw,29.68,x,Interested-party,,,stockanalysis 統計頁 Forward PE 33.97（2026-10-26 收盤 127.74）× 12-18 收盤 111.62 ÷ 127.74,2026-12-18,同業前瞻 P/E：Corning（GLW）,共識 EPS 未隨股價日更新（假設不變）
+pe_glw,24.67,x,Interested-party,,,未來 12 個月 EPS 4.5244（FY2026 共識 3.38、FY2027 共識 4.55 按月加權；stockanalysis 預測頁，2026-11-30）；12-18 收盤 111.62 ÷ 4.5244,2026-12-18,同業前瞻 P/E：Corning（GLW）,共識 EPS 未隨股價日更新（假設不變）
 pe_crdo,11.84,x,Interested-party,,,未來 12 個月 EPS 8.648（FY2027 共識 6.32 × 4.24/12 ＋ FY2028 共識 9.92 × 7.76/12；stockanalysis、247wallst，2026-12-14～15）；12-18 收盤 102.41 ÷ 8.648,2026-12-18,同業前瞻 P/E：Credo（CRDO）,前版用資料商前瞻倍數（期間約 FY2028，偏遠），改為第二季財報後共識的未來 12 個月 EPS
 pe_lotes,19.72,x,Interested-party,,,"stockanalysis 統計頁 Forward PE 18.27（2026-12-04 收盤 1,640 元）× 12-18 收盤 1,770 ÷ 1,640",2026-12-18,同業前瞻 P/E：嘉澤（3533.TW）,共識 EPS 未隨股價日更新（假設不變）
 pe_own,22.4,x,Interested-party,,,stockanalysis 統計頁 Forward PE 22.60（2026-12-04 收盤 79.33）× 12-18 收盤 78.62 ÷ 79.33,2026-12-18,本公司前瞻 P/E,

@@ -408,28 +408,28 @@
  {
   "page": "Coherent",
   "fig": "圖1",
-  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 38.5／37.5／36.5%（相對基準）",
+  "label": "營運單項：毛利率走低案（相對基準）",
   "value": -0.279553922258474,
   "source": "Sens!B568"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
-  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 38.5／37.5／36.5% 的目標價",
+  "label": "營運單項：毛利率走低案 的目標價",
   "value": 178.26435806143303,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B568）"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
-  "label": "營運單項：Coherent 可插拔有效份額 CY2027–CY2029 相對值 0.90／0.85／0.80（相對基準）",
+  "label": "營運單項：光模組份額走低案（相對基準）",
   "value": -0.191576773963882,
   "source": "Sens!B566"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
-  "label": "營運單項：Coherent 可插拔有效份額 CY2027–CY2029 相對值 0.90／0.85／0.80 的目標價",
+  "label": "營運單項：光模組份額走低案 的目標價",
   "value": 200.0330793430798,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B566）"
  },
@@ -471,14 +471,14 @@
  {
   "page": "Coherent",
   "fig": "圖1",
-  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 38.5／37.5／36.5% 上檔",
+  "label": "營運單項：毛利率走低案 上檔",
   "value": -0.3188998182503686,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
-  "label": "營運單項：Coherent 可插拔有效份額 CY2027–CY2029 相對值 0.90／0.85／0.80 上檔",
+  "label": "營運單項：光模組份額走低案 上檔",
   "value": -0.23572738724608922,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
@@ -716,14 +716,14 @@
  {
   "page": "Coherent",
   "fig": "圖3",
-  "label": "Coherent 可插拔有效份額 CY2027–CY2029 相對值 0.90／0.85 低案",
+  "label": "光模組份額 低／高 低案",
   "value": -0.191576773963882,
   "source": "Sens!B566"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
-  "label": "Coherent 可插拔有效份額 CY2027–CY2029 相對值 0.90／0.85 高案",
+  "label": "光模組份額 低／高 高案",
   "value": 0.186613823693763,
   "source": "Sens!C566"
  },
@@ -744,14 +744,14 @@
  {
   "page": "Coherent",
   "fig": "圖3",
-  "label": "non-GAAP 毛利率 FY2027–FY2029 38.5／37.5／36.5% 對 低案",
+  "label": "毛利率 低／高 低案",
   "value": -0.279553922258474,
   "source": "Sens!B568"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
-  "label": "non-GAAP 毛利率 FY2027–FY2029 38.5／37.5／36.5% 對 高案",
+  "label": "毛利率 低／高 高案",
   "value": 0.0540702948532397,
   "source": "Sens!C568"
  },

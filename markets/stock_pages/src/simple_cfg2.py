@@ -258,14 +258,16 @@ def _lite_hook(m):
         return (f"<p><b>已簽併購，股價主要跟著 Marvell 換股價值走，獨立估值僅供參考：</b>每股換 4.5 股 Marvell，值 <b>{fmt(d, 0)} 美元</b>，比現價 {fmt(m.px, 0)}（{m.px_date}）高 {pct(d / m.px - 1, 0)}。"
                 f"獨立估值目標價 <b>{fmt(m.tp, 0)} 美元（{spct(m.up)}）</b>，{m.rate}；換成較低的量是 {fmt(m.tp_alt, 0)}，{'仍' if m.rate_alt == m.rate else '變成'}{m.rate_alt}。</p>")
     m.std_banner = banner
-    return ()
+    return [("市場路徑以外的 CPO", "長約與 CPO 營收歸零", "長約與 CPO 營收 ×1.5", "長約與 CPO 營收 ×0／×1.5"),
+            ("non-GAAP 毛利率 FY2027", "毛利率走低案", "毛利率走高案", "毛利率 低／高")]
 
 
 def _cohr_hook(m):
     _hook("cohr")(m)
     b0 = m.std_banner
     m.std_banner = lambda name, key="": b0(name, "美國對中國的晶片出口管制法案等待簽署，公司曝險未揭露，影響沒有入模。")
-    return ()
+    return [("non-GAAP 毛利率 FY2027", "毛利率走低案", "毛利率走高案", "毛利率 低／高"),
+            ("Coherent 可插拔有效份額", "光模組份額走低案", "光模組份額走高案", "光模組份額 低／高")]
 
 
 def _lite_watch(m):
