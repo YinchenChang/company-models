@@ -118,19 +118,25 @@ add("g_tv", "永續成長率", "比例", 0.02, 0.03, 0.04, AS, "DCF 標準規格
 add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF 標準規格預設 RONIC＝WACC")
 add("tax", "稅率（用於 NOPAT）", "比例", 0.17, 0.20, 0.25, IP, "公司 2026 調整後盈餘稅率指引約 19%；IFRS 有效稅率 9M2026＝235÷(1,102＋235)＝17.6%、FY2025 重編＝372÷(1,225＋372)＝23.3%（Derived）；取 20%", "公司指引（調整後口徑）")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
-add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）", "倍", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], DE,
-    "讀 software_ai/data/relmult_hist/out/thomsonreuters.json（方法 %s；產生日 %s）：geo_base＝%s；PS 讀數 %.3f；PSG 讀數 %.3f（有效點 %d＜12，只作參考，不進基準）；低／高取 sens.low／sens.high（單季極值）；窗口 %d 季；歷史含 LSEG 持股期（2021–2024 市值含 LSEG 股票，PS 偏高，Analogy 風險）；RELX、WKL 只有半年資料（TRI 不在方法 v1→v2 數值有變的名單內，geo_base 與前一版相同）" % (RM_METHOD, _RMJ["generated"], RM["base_source"], RM["ps_reading"], RM["psg_reading_ref_only"], RM["valid_points"]["psg"], RM["valid_points"]["window_quarters"]))
+# 2026-12-24：歷史 P/S 補齊後 PSG 有效點由 11 變 15，工具會自動改用兩讀數幾何平均。但 PSG 的分母是帳面營收年增，TRI 的帳面年增受出售事業壓低：
+# FY2023 帳面 3%、有機 6%（出售 Elite 多數股權，淨處分 −3 點）；FY2025 帳面 3%、有機 7%（2024-12 出售 FindLaw 等，淨處分 −4 點）。
+# 受影響的季（2023 全年與 2025 全年，至少 8 季）依規格第 5 節第 4 條剔除，剩不到 12 點，只用 PS 讀數；兩讀數平均的結果並列（rel_geo）。
+_PSGX = [x["rel"] for x in RM["psg_series"] if x["rel"] is not None and x["q"][:4] not in ("2023", "2025")]
+assert len(_PSGX) < 12, "剔除處分季後 PSG 有效點已達 12，須改回兩讀數幾何平均"
+CM = RM["ps_reading"]; CM_LO, CM_HI = RM["ps_stats"]["min"], RM["ps_stats"]["max"]
+add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）", "倍", CM_LO, CM, CM_HI, DE,
+    "讀 software_ai/data/relmult_hist/out/thomsonreuters.json（方法 %s）：PS 讀數 %.4f（%d 個有效點）；低／高＝PS 序列單季最小與最大 %.3f／%.3f。PSG 讀數 %.3f 不進基準：帳面營收年增受出售事業壓低（FY2023 帳面 3%%、有機 6%%；FY2025 帳面 3%%、有機 7%%；公司 6-K，SEC 0001193125-24-027479、0001193125-26-038480），剔除這兩年後剩 %d 點，少於 12（規格第 5 節第 4 條）。同業 S&P Global、Verisk 的歷史營收與 TRI 缺的四季已於 2026-12-24 依 SEC 申報更正，更正前基準為 0.957。歷史含 LSEG 持股期（2021–2024 市值含 LSEG 股票，PS 偏高）；RELX、WKL 只有半年資料" % (RM_METHOD, CM, RM["valid_points"]["ps"], CM_LO, CM_HI, RM["psg_reading"], len(_PSGX)))
 add("ps_peer", "同業中位 P／S（現價日；Comparable 主腿）", "倍", None, PP["peer_median_ps"], None, DE, "software_ai/data/relmult_hist/out/%s（價格＝%s 收盤；股數與 TTM 營收見 data/px/peer_fundamentals_%s.csv；市值÷最新 TTM 營收；同業 %d 家中位數；逾期 %d 家：%s）" % (PPF, PPD, PPDATE, PP["n_peers"], PP["n_stale"], "、".join(PP["stale"]) or "無"))
 add("ps_peer_date", "同業 P／S 價格日（目標日；個別同業逾期見說明）", "日期", None, datetime.date.fromisoformat(PPD), None, DE, "peer_ps JSON as_of；逾期同業 %s（照原則第 15 條標示）" % ("、".join(PP["stale"]) or "無"))
 PSR_ = {r_["代號"]: r_ for r_ in PPCSV}
 import statistics as _st
 PS_SUB = _st.median(float(PSR_[t]["市值（百萬，幣別同左）"]) / float(PSR_[t]["最新 TTM 營收（百萬）"]) for t in ("RELX", "WKL", "FDS"))
-add("ps_peer_sub", "同業中位 P／S：只用 RELX、WKL、FDS（法律稅務資訊與資料服務類；Sens 用）", "倍", None, PS_SUB, None, DE, "RELX、WKL、FDS 三家 P／S（peer_ps %s 檔）中位數；排除指數與評等類 MCO、SPGI 與 VRSK。注意：換同業組後相對倍數 rel_mult（%.3f）未重算，只作方向參考；RELX、WKL 只有半年資料" % (PPDATE, RM["geo_base"]))
+add("ps_peer_sub", "同業中位 P／S：只用 RELX、WKL、FDS（法律稅務資訊與資料服務類；Sens 用）", "倍", None, PS_SUB, None, DE, "RELX、WKL、FDS 三家 P／S（peer_ps %s 檔）中位數；排除指數與評等類 MCO、SPGI 與 VRSK。注意：換同業組後相對倍數 rel_mult（%.3f）未重算，只作方向參考；RELX、WKL 只有半年資料" % (PPDATE, CM))
 add("ps_peer_db", "同業中位 P／S：資料庫最近一季中位（對照；Sens 用）", "倍", None, PP["db_last_quarter"]["median"], None, DE, "peer_ps JSON db_last_quarter（季末 %s，%d 家）；相對現價日逾期（最近一季為 2026-06-30，資料庫尚無 2026-09-30）" % (PP["db_last_quarter"]["q"], PP["db_last_quarter"]["n_peers"]))
-add("rel_ps", "相對倍數：僅 PS 讀數（ps_only；Sens 用）", "倍", None, RM["sens"]["ps_only"], None, DE, "relmult_hist JSON sens.ps_only")
+add("rel_geo", "相對倍數：PS 與 PSG 兩讀數幾何平均，不剔除出售事業的季（對照；Sens 用）", "倍", None, min(max(RM["geo_base"], CM_LO), CM_HI), None, DE, "relmult_hist JSON geo_base %.4f，夾在近 20 季相對 P／S 高低之間；帳面成長被出售事業壓低，PSG 偏高，所以係數偏高" % RM["geo_base"])
 _h = [x["rel"] for x in RM["ps_series"] if x["rel"] is not None and x["q"][5:7] in ("06", "12") and x["n_peers"] >= 5]
 add("rel_half", "相對倍數：只取 6 月底與 12 月底的季點（RELX、WKL 只有半年資料；Sens 用）", "倍", None, _st.median(_h), None, DE, "relmult_hist/out/thomsonreuters.json 的 ps_series 只取半年點（%d 點，每點有五到六家同業）中位數；RELX、WKL 只有半年資料，3 月與 9 月底的同業中位只剩四家且偏高，相對值因此偏低。規格未訂此做法，只作對照，不進基準" % len(_h))
-add("rel_psg_ref", "相對倍數：PSG 讀數（只作參考，不進基準；有效點不足 12）", "倍", None, RM["psg_reading_ref_only"], None, DE, "relmult_hist JSON psg_reading_ref_only；psg_only 為 null（缺者寫明）")
+add("rel_psg_ref", "相對倍數：PSG 讀數（只作參考，不進基準；剔除出售事業的季後有效點不足 12）", "倍", None, RM["psg_reading"], None, DE, "relmult_hist JSON psg_reading")
 add("rel_gr", "相對倍數：成長比（本公司 TTM 營收年增 ÷ 同業中位；TTM，NTM 未取得）", "比例", None, RM["growth_ratio"]["value"], None, DE, "relmult_hist JSON growth_ratio（本公司 %.1f%%、同業中位 %.1f%%，%s 季末；同業只 %d 家有季資料）" % (RM["growth_ratio"]["company_g"] * 100, RM["growth_ratio"]["peer_median_g"] * 100, RM["growth_ratio"]["quarter"], RM["growth_ratio"]["n_peers"]))
 # 營收基期（Verified）
 for k, lab in (("legal", "Legal Professionals"), ("corp", "Corporates"), ("tax", "Tax, Audit & Accounting Professionals"), ("reu", "Reuters")):
@@ -150,7 +156,7 @@ add("opg26", "其他營業利得（9M2026 實績；Q4 假設 0；不進 NOPAT �
 add("acq0", "已收購軟體與無形資產攤銷（FY2026：軟體 232＋其他無形約 95）", "US$M", None, 327, None, DE, "9M 軟體收購攤銷 174＋Q3 58 推 Q4≈58＝232；其他無形 72＋Q4≈23＝95（Derived）")
 add("acq_dec", "已收購攤銷逐年衰減率（不含新併購）", "比例/年", 0.08, 0.15, 0.25, AS, "無證據；預測期不含併購支出（併購營收也不入預測），攤銷隨既有資產到期遞減")
 add("da_int", "內部開發軟體攤銷＋折舊占營收（不含收購攤銷）", "比例", 0.080, 0.087, 0.095, DE, "FY2026E：軟體攤銷（≈798）減收購部分（232）＋折舊（≈100）≈666 ÷ 營收 ≈7.7B ＝ 8.7%；與應計資本支出 8.8%（FY2025 614÷6,986）同量級")
-add("capex_pct", "資本支出＋租賃本金占營收（現金）", "比例", 0.09, 0.0985, 0.105, D0, "資本支出 9.0%＋租賃本金約 0.85%：租賃本金 FY2025 64÷6,986＝0.9%、9M2026 45÷5,651＝0.8%（Q3 2026 MD&A 自由現金流調節表）。EBITDA 已排除租賃成本、折舊加回含使用權資產，續租支出必須在現金流扣一次；低端 9.0%＝不另扣（租賃負債 228 已列債務，與其中一年有部分重疊）。資本支出：FY2025 重編 632÷6,986＝9.0%；9M2026 508÷5,651＝9.0%（Derived）；公司指引應計約 8.5–9.0%（只作參照）")
+add("capex_pct", "資本支出＋租賃本金占營收（現金）", "比例", 0.09, 0.0985, 0.105, DE, "資本支出 9.0%＋租賃本金約 0.85%：租賃本金 FY2025 64÷6,986＝0.9%、9M2026 45÷5,651＝0.8%（Q3 2026 MD&A 自由現金流調節表）。EBITDA 已排除租賃成本、折舊加回含使用權資產，續租支出必須在現金流扣一次；低端 9.0%＝不另扣（租賃負債 228 已列債務，與其中一年有部分重疊）。資本支出：FY2025 重編 632÷6,986＝9.0%；9M2026 508÷5,651＝9.0%（Derived）；公司指引應計約 8.5–9.0%（只作參照）")
 add("wc_k", "營運資金流入占營收增量比例", "比例", 0.0, 0.10, 0.20, AS, "公司現金流量表「營運資金及其他」FY2024 +176（營收增量 464）、FY2025 +43（增量 218）、9M2026 −168（Verified；Derived 比例 38%／20%／負值）；季節性大，取 10%")
 add("sbc_pct", "股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）", "比例", 0.015, 0.019, 0.023, DE, "9M2026 106÷5,651＝1.9%；FY2025 111÷7,476＝1.5%（2025 年報 Note 26；Derived）")
 add("oth26", "FY2026 業外淨額（淨利息＋其他財務＋權益法；不含營業利得）", "US$M", -215, -190, -165, DE, "9M2026：淨利息 −137、其他財務 +19、權益法損失 −16；Q4 以 Q3 利息 −51 外推（含 2026-09 新發債）；Derived／Assumed 混合，標 Derived")
@@ -659,7 +665,7 @@ for i, (nm, tk, acc, ls) in enumerate(PEERS):
     V.cell(r_, 8, f'=IF(NETWORKDAYS(E{r_},{I("px_date")})-1>2,"逾期","")')
 vrow("pe_med", "同業中位數 P／S（TTM）", f"=MEDIAN(B{VR['pe1']}:B{VR['pe6']})")
 vrow("pe_n", "家數", f"=COUNT(B{VR['pe1']}:B{VR['pe6']})")
-r_ = VR["pe_own"]; V.cell(r_, 1, "Thomson Reuters 自身（%s）P／S（市值＝現價×流通股數 %.0f；TTM 營收取公司 MD&A 持續經營口徑，見 Q 頁；共用同業檔的 TRI 列 TTM 營收 7,883 與頁面註記互相矛盾，不採）" % (PXS, PXC["close"] * 433.5))
+r_ = VR["pe_own"]; V.cell(r_, 1, "Thomson Reuters 自身（%s）P／S（市值＝現價×流通股數 %.0f；TTM 營收取公司 MD&A 持續經營口徑，見 Q 頁）" % (PXS, PXC["close"] * 433.5))
 V.cell(r_, 3, f"={I('px')}*{I('sh_out')}"); V.cell(r_, 4, f"=Q!B{QQ['ttm']}"); V.cell(r_, 2, f"=C{r_}/D{r_}")
 V.cell(r_, 5, PXD).number_format = "yyyy-mm-dd"; V.cell(r_, 6, "IFRS"); V.cell(r_, 7, "IFRS 16 租賃（不影響股權口徑 P／S）")
 vrow("pe_ratio", "本公司現行 P／S ÷ 同業中位數", f"=B{VR['pe_own']}/B{VR['pe_med']}")
@@ -763,7 +769,7 @@ for k, lab, spec in rec_rows:
             if v is not None: Rc.cell(r, j, v)
     r += 1
 Rc.cell(r + 1, 1, "3. 同業日期與口徑").font = BOLD
-Rc.cell(r + 2, 1, "同業 P／S 價格日 " + PPD + "（收盤價讀 data/px/" + PXF + "，股數與 TTM 營收讀 data/px/peer_fundamentals_" + PPDATE + ".csv；逾期 " + str(PP["n_stale"]) + " 家）；家數 6，少於 8 不做迴歸；RELX、WKL 只有半年資料，歷史 PSG 有效點不足（11＜12），rel_mult 只用 PS 讀數；2021–2024 歷史中本公司市值含 LSEG 持股，PS 偏高。未取得 NTM 口徑倍數，以 TTM 代理。")
+Rc.cell(r + 2, 1, "同業 P／S 價格日 " + PPD + "（收盤價讀 data/px/" + PXF + "，股數與 TTM 營收讀 data/px/peer_fundamentals_" + PPDATE + ".csv；逾期 " + str(PP["n_stale"]) + " 家）；家數 6，少於 8 不做迴歸；RELX、WKL 只有半年資料，歷史 PSG 剔除出售事業的季後有效點不足 12，rel_mult 只用 PS 讀數；2021–2024 歷史中本公司市值含 LSEG 持股，PS 偏高。未取得 NTM 口徑倍數，以 TTM 代理。")
 Rc.cell(r + 3, 1, "4. 最新已公布季為 Q3 2026（截至 2026-09-30，2026-11-03 公布）；Q4／FY2026 預計 2027-02 公布。")
 Rc.cell(r + 4, 1, "5. 分部重編：2026-01-01 起客戶在 Legal／Corporates／Tax 之間重新歸屬，FY2024–FY2025 以重編後數字列示；FY2021–FY2023 為當年揭露口徑，與重編後不可逐項比較。Global Print 自 Q3 2026 起為終止營業單位，FY2025 持續經營營收修正為 6,986。")
 Rc.cell(r + 5, 1, "6. 未找到清單：見 README「未找到／未查」與 research_thomsonreuters.md 第 9 節；另客戶或席位數、token 量與推論成本、GenAI 營收的書面揭露、FY2024 持續經營重編 EBITDA 與營業利益、FY2027 以後指引與共識皆未找到。")
@@ -836,7 +842,7 @@ Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable
 Rm["A7"] = (f'="二、情境 B FY2026 營收 "&TEXT(PL!E{STR["營收"]}/1000,"0.00")&" 十億美元，公司指引（總成長約 9.5%）換算約 "&TEXT(Recon!C{RCR["rev26"]}/1000,"0.00")&" 十億美元（Recon）；Big 3 FY2027 營收年增 "&TEXT(Seg!F{SB["big3"]}/Seg!E{SB["big3"]}-1,"0.0%")&"（FY2026 "&TEXT(Seg!E{SB["big3"]}/Seg!D{SB["big3"]}-1,"0.0%")&"）。"')
 Rm["A8"] = (f'="三、情境 B FY2032 推論成本全額 "&TEXT(Seg!K{SB["inf"]}/Seg!K{SB["genai_rev"]},"0.0%")&" 占 GenAI 產品營收（公司未揭露 token 量，tok_k 為承重 Assumed，基準 "&TEXT({I("tok_k")},"0")&"，區間見 Sens）；以模型商全成本計僅約 "&TEXT(Seg!K{SB["inf_full"]}/Seg!K{SB["genai_rev"]},"0.0%")&"（只作下限對照）。"')
 Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"。"')
-Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.00")&"（只有 PS 讀數，Derived；PSG 讀數 "&TEXT({I("rel_psg_ref")},"0.00")&" 有效點不足，只作參考），套在同業中位 P／S 上（口徑一致，G6）；本公司現行 P／S 為同業中位數的 "&TEXT({VB("pe_ratio")},"0.00")&" 倍。"')
+Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.00")&"（只有 PS 讀數，Derived；PSG 讀數 "&TEXT({I("rel_psg_ref")},"0.00")&" 受出售事業扭曲，只作參考），套在同業中位 P／S 上（口徑一致，G6）；本公司現行 P／S 為同業中位數的 "&TEXT({VB("pe_ratio")},"0.00")&" 倍。"')
 Rm["A12"] = "v1.3 展示層"
 Rm["A13"] = (f'="Thomson Reuters："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元（上檔 "&TEXT({VB("up")},"0.0%")&"）；本版未做事前驗證。"')
 Rm["A14"] = "本版要點"

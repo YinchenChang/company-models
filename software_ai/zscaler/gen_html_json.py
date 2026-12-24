@@ -72,7 +72,7 @@ cfg = {
      "items": [{"label": f"@Val!A{V[k]}", "value": f"@Val!B{V[k]}", "series": sr} for k, sr in (("dcf", 1), ("cmp", 2), ("tp", 0))],
      "ref": {"label": f"@Val!A{V['px']}", "value": f"@Val!B{V['px']}"}},
     {"type": "table", "caption": "併購加權對照：交割依換股比例換成 CRWD，破局回到獨立價值（只作對照，不進加權目標價）", "head": ["項目", "基準機率", "低", "高"],
-     "rowgen": {"sheet": "Val", "rows": f"{DP}-{DP+9}", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"], "row_fmt": {str(DP): {c: "p0" for c in "BCD"}, str(DP + 4): {c: "" for c in "BCD"}, str(DP + 6): {c: "" for c in "BCD"}, str(DP + 7): {"B": "p0"}, str(DP + 8): {"B": ""}, str(DP + 9): {"B": "p1"}}}},
+     "rowgen": {"sheet": "Val", "rows": f"{DP}-{DP+13}", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"], "row_fmt": {str(DP): {c: "p0" for c in "BCD"}, str(DP + 4): {c: "" for c in "BCD"}, str(DP + 6): {c: "" for c in "BCD"}, str(DP + 7): {"B": "p0"}, str(DP + 8): {"B": ""}, str(DP + 9): {"B": "p1"}, str(DP + 11): {c: "" for c in "BCD"}, str(DP + 13): {c: "" for c in "BCD"}}}},
     {"type": "note", "parts": ["@README!A5"]},
     {"type": "kv", "items": [[f"@Val!A{V[k]}", f"@Val!B{V[k]}|p2"] for k in ("ke", "kd", "wacc", "ronic", "g")]},
     {"type": "table", "caption": "結論（三情境加權）", "head": ["項目", "值／情境 A", "情境 B", "情境 C"],

@@ -28,7 +28,7 @@ COMBO = [("ptok,pu", "高", {"ptok": "F", "pu_legal": "F", "pu_corp": "F", "pu_t
          ("beta_raw", "Fool", {"beta_raw": ("in", "beta_fool")}, "β＝0.51（Motley Fool；方法不明，區間參照）"),
          ("ps_peer", "只用 RELX、WKL、FDS", {"ps_peer": ("in", "ps_peer_sub")}, "同業 P／S＝只用 RELX、WKL、FDS 三家中位（換組後 rel_mult 未重算，只作方向）"),
          ("cm_adj", "半年點", {"cm_adj": ("in", "rel_half")}, "相對倍數只取 6 月底與 12 月底的季點（每點有五到六家同業）"),
-         ("cm_adj", "PS", {"cm_adj": ("in", "rel_ps")}, "相對倍數僅 PS 讀數（ps_only；PSG 讀數有效點不足，psg_only 為 null，不列）")]
+         ("cm_adj", "含PSG", {"cm_adj": ("in", "rel_geo")}, "相對倍數＝PS 與 PSG 兩讀數平均，不剔除出售事業的季")]
 WD = tempfile.mkdtemp(prefix="trsens_")  # 外部稽核優化 W3-9（2026-11-23）：寫死的容器路徑改為系統暫存資料夾（換機器也能跑）
 
 

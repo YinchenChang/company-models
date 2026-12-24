@@ -31,6 +31,9 @@ _pp = json.load(open(rm["PP_PATH"], encoding="utf-8"))["companies"][SLUG]
 for _k, _v, _lab in (("geo", _rm["geo_base"], "PS 與 PSG 兩讀數幾何平均（前一版做法，未採用）"), ("psg_only", _rm["psg_reading"], "只用 PSG 讀數（未採用）"),
                      ("med8q", _r8, "近 8 季中位"), ("own_rel", _pp["own_ps"] / _pp["groups"]["all"]["peer_median_ps"], "本公司現行 P/S 相對同業（溢價不變）")):
     cases.append(dict(key=f"cm_adj:{_k}", side="相對倍數", label=f"歷史相對倍數：{_lab}", setting=f"cm_adj＝{_v:.4g}（基準 {base['cm_adj']:.4g}）", sets=[("cm_adj", _v)]))
+# 組合案（2026-12-24）：溢價用近 8 季中位，同時自動化省下的成本只留低值，兩個不利條件一起發生
+_cslo = ws.cell(IR["cs"], 4).value
+cases.append(dict(key="combo:med8q+cs_lo", side="組合", label="對同業溢價用近 8 季中位，且自動化工時省下的成本比例取低值", setting=f"cm_adj＝{_r8:.4g}；cs＝{_cslo:g}", sets=[("cm_adj", _r8), ("cs", _cslo)]))
 if "ps_use_db" in IR:
     cases.append(dict(key="ps_use_db:db_quarter", side="同業 P/S", label="同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）", setting="ps_use_db＝1（ps_med_db＝%g）" % base["ps_med_db"], sets=[("ps_use_db", 1)]))
 # 聯動與模型路由（原則第 44 條）

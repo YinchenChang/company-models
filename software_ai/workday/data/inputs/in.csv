@@ -35,13 +35,13 @@ wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,
 tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
 sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
 ps_peer,"=MEDIAN(psp_crm,psp_now,psp_adbe,psp_intu,psp_sap,psp_team,psp_hubs)",x,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_workday.json：groups.all.peer_median_ps＝3.3758（n_peers 7；n_stale 0）,,同業中位 P/S（7 家；價格日 2026-12-04）,,source
-pg_crm,0.091,%,Derived,,,https://stockanalysis.com/stocks/crm/forecast/（2026-12-24 擷取；賣方共識營收年增），頁面 2026-12-15：50.56B,,同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）,,source
-pg_now,0.1839,%,Derived,,,https://stockanalysis.com/stocks/now/forecast/（2026-12-24 擷取；賣方共識營收年增），頁面 2026-02（較舊，未取得更新頁面）,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,source
-pg_adbe,0.0524,%,Derived,,,https://stockanalysis.com/stocks/adbe/forecast/（2026-12-24 擷取；賣方共識營收年增），頁面 2026-12-14,,同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）,,source
-pg_intu,0.0796,%,Derived,,,https://stockanalysis.com/stocks/intu/forecast/（2026-12-24 擷取；賣方共識營收年增），頁面 2026-12-13,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）,,source
-pg_sap,0.1106,%,Derived,,,本庫 SAP 模型情境 B FY2027 營收年增（software_ai/sap/；賣方共識未取得）,,同業未來 12 個月營收年增：SAP 2027E（曆年）,,source
-pg_team,0.144,%,Derived,,,https://stockanalysis.com/stocks/team/forecast/（2026-12-24 擷取；賣方共識營收年增），頁面 2026-11-19：14.00% 與 14.80%,,同業未來 12 個月營收年增：Atlassian FY2027E 與 FY2028E 平均（6 月底年度）,,source
-pg_hubs,0.1111,%,Derived,,,"software_ai/hubspot/data/inputs/in.csv 的賣方共識：4,100 ÷ 3,690 − 1",,同業未來 12 個月營收年增：HubSpot 2027E（曆年）,,source
+pg_crm,0.091,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/crm/forecast/（頁面 2026-12-15）：50.56B,,同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）,,
+pg_now,0.1869,%,Derived,,,賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,
+pg_adbe,0.0524,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）,,同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）,,
+pg_intu,0.0796,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）,,
+pg_sap,0.118,%,Derived,,,"賣方共識：SAP 官網彙整共識 https://www.sap.com/investors/en/financial-documents-and-events/consensus.html（2026-11-10，20 位，中位）：45,226 ÷ 40,454 − 1",,同業未來 12 個月營收年增：SAP 2027E（曆年；歐元）,,
+pg_team,0.144,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/team/forecast/（頁面 2026-11-19）：14.00% 與 14.80%,,同業未來 12 個月營收年增：Atlassian FY2027E 與 FY2028E 平均（6 月底年度）,,
+pg_hubs,0.1098,%,Derived,,,賣方共識：https://finance.yahoo.com/quote/HUBS/analysis（頁面 2026-12-20）：4.09B 對 3.69B，32 位,,同業未來 12 個月營收年增：HubSpot 2027E（曆年）,,
 pg_med,"=MEDIAN(pg_crm,pg_now,pg_adbe,pg_intu,pg_sap,pg_team,pg_hubs)",%,Derived,,,pg_* 七列中位,,同業中位：未來 12 個月營收年增（七家）,,
 rel_ps_now,=wday_ps_now/ps_peer,x,Derived,,,wday_ps_now ÷ ps_peer,,WDAY 現行 P/S 相對值（現價日 WDAY ÷ 同業中位）,,
 q4_yoy,0.11,%,Assumed,0.1017,0.123,"低＝公司指引 2,600（年增 10.17%＝2,600÷2,360−1；Interested-party，只放低案）；基準 11.0%＝指引再加近三季平均超標幅度約 0.75%（Q1 2,354 對 2,335、Q2 2,471 對 2,455、Q3 2,532 對 2,515，Derived）；高＝12 個月訂閱 backlog 年增 12.3%（Q3，Interested-party）",,"Q4 FY2027 訂閱營收年增（相對 Q4 FY2026 的 2,360）",,

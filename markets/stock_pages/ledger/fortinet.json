@@ -1752,6 +1752,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -1808,6 +1815,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -1822,9 +1850,9 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",
@@ -3026,6 +3054,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -3082,6 +3117,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -3096,9 +3152,9 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",
@@ -3236,6 +3292,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -3292,6 +3355,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -3306,9 +3390,9 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",
@@ -3446,6 +3530,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -3502,6 +3593,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -3516,9 +3628,9 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",
@@ -3656,6 +3768,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -3712,6 +3831,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -3726,9 +3866,9 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",
@@ -3866,6 +4006,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -3922,6 +4069,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -3936,9 +4104,9 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",
@@ -4076,6 +4244,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -4132,6 +4307,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -4146,9 +4342,9 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",
@@ -4286,6 +4482,13 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "現金流折現上緣（Sens!E60）",
   "value": 195.873319638669,
   "source": "Sens!E60"
@@ -4342,6 +4545,27 @@
  {
   "page": "Fortinet",
   "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
   "label": "自由現金流（扣股利前（PL!E84）",
   "value": 3626.01576135468,
   "source": "PL!E84"
@@ -4356,9 +4580,247 @@
  {
   "page": "Fortinet",
   "fig": "命題",
-  "label": "FY2028 Non-GAAP EPS（Val!C75）",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
   "value": 4.38891612016367,
-  "source": "Val!C75"
+  "source": "Val!C77"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "nwc_r（In!E72）",
+  "value": 0.35,
+  "source": "In!E72"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "gp_27（In!E58）",
+  "value": 0.08,
+  "source": "In!E58"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "AI 淨效果（PL_A!K51）",
+  "value": 2154.75223905045,
+  "source": "PL_A!K51"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "AI 淨效果（PL!K51）",
+  "value": 855.404789422357,
+  "source": "PL!K51"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "AI 淨效果（PL_C!K51）",
+  "value": -767.96457619,
+  "source": "PL_C!K51"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "凍結全部 AI 變數（Sens!D54）",
+  "value": 184.984062921166,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "加權目標價（DCF（Val!B16）",
+  "value": 186.315539726001,
+  "source": "Val!B16"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "Product 營收年增 FY2027（Sens!E34）",
+  "value": 194.182644902164,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "Product 營收年增 FY2027（Sens!E34）",
+  "value": 194.182644902164,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "Product 營收年增 FY2027（Sens!E34）",
+  "value": 194.182644902164,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "同業處理：保留 Zscaler（最新收盤，含收購溢價）：加權目標價（Val!B57）",
+  "value": 140.438717762977,
+  "source": "Val!B57"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "同業處理：保留 Zscaler 但用公告前股價（Val!B59）",
+  "value": 130.196151576025,
+  "source": "Val!B59"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "同業處理：另加 NET、OKTA、S（Val!B61）",
+  "value": 151.546353995826,
+  "source": "Val!B61"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "同業處理：再拿掉 PANW（Val!B62）",
+  "value": 152.861608328186,
+  "source": "Val!B62"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "同業處理：再拿掉 CHKP（Val!B63）",
+  "value": 193.462171814445,
+  "source": "Val!B63"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "同業處理：再拿掉 CRWD（Val!B64）",
+  "value": 144.802779131371,
+  "source": "Val!B64"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "基準與上列各處理的加權目標價：最低（Val!B65）",
+  "value": 130.196151576025,
+  "source": "Val!B65"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "基準與上列各處理的加權目標價：最高（Val!B66）",
+  "value": 193.462171814445,
+  "source": "Val!B66"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "相對倍數改用現行值（Val!B67）",
+  "value": 147.1250670319,
+  "source": "Val!B67"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "Palo Alto 營收補足 CyberArk 後（Val!B69）",
+  "value": 181.342079087931,
+  "source": "Val!B69"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "現金流折現上緣（Sens!E60）",
+  "value": 195.873319638669,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "歷史相對倍數：PS 單獨（Sens!E57）",
+  "value": 206.901899436214,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "現金流折現上緣（Sens!G60）",
+  "value": 82.0759548302605,
+  "source": "Sens!G60"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "同業中位 P/S（3 家（Val!B51）",
+  "value": 32.745,
+  "source": "Val!B51"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "DCF 目標價（三情境加權）（Val!B17）",
+  "value": 62.960395004925,
+  "source": "Val!B17"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "Comparable 目標價（同業 P/S 法（Val!B18）",
+  "value": 309.670684447077,
+  "source": "Val!B18"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "歷史相對倍數（Val!B53）",
+  "value": 0.760126120062124,
+  "source": "Val!B53"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "加權目標價（DCF（Val!B16）",
+  "value": 186.315539726001,
+  "source": "Val!B16"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Palo Alto P/S 補足（Val!B68）",
+  "value": 31.6931989947845,
+  "source": "Val!B68"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "對照：Fortinet 現價 P/S（Val!B47）",
+  "value": 18.5903224747997,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "PS 歷史最低／最高（RelHist!B35）",
+  "value": 0.5973201692524683,
+  "source": "RelHist!B35"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "自由現金流（扣股利前（PL!E84）",
+  "value": 3626.01576135468,
+  "source": "PL!E84"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "自由現金流（扣股利前（PL!F84）",
+  "value": 3027.9743381941,
+  "source": "PL!F84"
+ },
+ {
+  "page": "Fortinet",
+  "fig": "命題",
+  "label": "FY2028 Non-GAAP EPS（Val!C77）",
+  "value": 4.38891612016367,
+  "source": "Val!C77"
  },
  {
   "page": "Fortinet",

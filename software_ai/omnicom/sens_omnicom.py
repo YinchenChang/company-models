@@ -45,6 +45,8 @@ if "cps" in IR:
                       sets=[("cps", cps_hi), ("a27", base["a27"] * 0.5)] + [(k, base[k] * 0.5) for k in a_keys]))
     cases.append(dict(key="joint:route_terra", side="模型組合", label="模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）", setting=f"cps＝{cps_lo:g}；a27、a32_A/B/C 各乘 1.25",
                       sets=[("cps", cps_lo), ("a27", base["a27"] * 1.25)] + [(k, base[k] * 1.25) for k in a_keys]))
+# DCF 非控制權益的扣法（規格第 5 節第 8 條）：帳面口徑列對照
+cases.append(dict(key="nci_mode:book", side="對照", label="DCF 的非控制權益只扣帳面 642 百萬美元", setting="nci_mode＝0", sets=[("nci_mode", 0)]))
 os.makedirs(os.path.join(tempfile.gettempdir(), "scratch", SLUG), exist_ok=True)
 WD = tempfile.mkdtemp(prefix=f"{SLUG}sens_", dir=os.path.join(tempfile.gettempdir(), "scratch", SLUG))
 

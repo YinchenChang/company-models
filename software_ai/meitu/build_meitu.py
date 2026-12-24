@@ -124,8 +124,8 @@ inp("sh_tre", "庫存股（2026-06-30；回購未註銷）", "百萬股", None, 
 inp("sh_out", "流通股數（不含庫存股；2026-10-31 證券變動月報表，最新可得）", "百萬股", None, 4508.588728, None, "Verified", FN.DOC["MR10"] + "；2026-10 證券變動月報表（轉載）：流通股 4,508,588,728 股（已發行 4,587,531,228 − 庫存股 78,942,500）", "v0.1 修正：原用 2026-06-30 的 4,523.177（上兩列相減）；2026-07 至 10 月回購 15.94 百萬股、期權行使 1.35 百萬股。期後回購用掉的現金（10 月一個月約 0.29 億港元）未從 2026-06-30 類現金扣除，與期後股利同屬評價日後的現金流出", "#,##0.000")
 inp("dil", "稀釋係數（1H26 攤薄調整股數 ÷ 加權基本股數；公司庫藏股法結果）", "%", 0.003, 0.0049, 0.008, "Derived",
     "1H26 攤薄 4,561.474 − 基本 4,539.285＝22.2（0.49%，" + D1 + "）；FY2025 0.79%（" + DFY + "）；低＝0.3%、高＝FY2025 0.79% 約整",
-    "可換股債券換股價 6.00 港元遠高於現價，基準不計股數（列為債務）；轉換案見 cb_conv", "0.00%")
-inp("sh_val", "評價日完全稀釋股數", "百萬股", None, "=(@sh_out@+@cb_sh@*@cb_conv@)*(1+@dil@)", None, "Derived", "（流通股＋可換股債券換股數 x 轉換旗標）x（1＋稀釋係數）", "基準轉換旗標 0：不含換股數", "#,##0.000")
+    "本列不含可換股債券的換股數（現價低於換股價 6.00 港元）；現金流折現逐情境加計，見 Val 頁股權橋與 cb_conv", "0.00%")
+inp("sh_val", "評價日完全稀釋股數", "百萬股", None, "=(@sh_out@+@cb_sh@*IF(@cb_conv@=1,1,0))*(1+@dil@)", None, "Derived", "（流通股＋可換股債券換股數，只在 cb_conv＝1 時計入）x（1＋稀釋係數）", "現價口徑：基準不含換股數。現金流折現逐情境的股數在 Val 頁股權橋", "#,##0.000")
 inp("cash_c", "現金及現金等價物（2026-06-30）", "百萬人民幣", None, 1359.983, None, "Verified", D1 + "；簡明合併資產負債表", "", "#,##0.0")
 inp("tdep", "定期存款（流動 2,287.3＋非流動 695.0）", "百萬人民幣", None, 2982.327, None, "Verified", D1, "", "#,##0.0")
 inp("wmp_st", "短期理財（以公允價值計量且其變動計入損益，流動）", "百萬人民幣", None, 115.846, None, "Verified", D1, "", "#,##0.0")
@@ -139,11 +139,12 @@ inp("eq_inv", "於聯營公司及合營企業的投資（權益法）", "百萬�
 inp("nonop_inv", "非營業投資帳面合計（非流動金融資產＋其他綜合收益金融資產＋聯營及合營投資）", "百萬人民幣", None, "=@fv_nc@+@fvoci@+@eq_inv@", None, "Derived", "上列三項相加", "股權橋乘估值係數 fv_hc", "#,##0.0")
 inp("fv_hc", "非營業投資估值係數（相對帳面；非流動金融資產、其他綜合收益金融資產、聯營及合營投資同用）", "倍", 0.6, 0.8, 1.0, "Assumed", "帳面為管理層估計之公允價值（第三層為主）；變現折價無揭露", "低案 0.6、高案＝帳面", "0.00")
 inp("bor", "借款", "百萬人民幣", None, 60.0, None, "Verified", D1, "", "#,##0.0")
-inp("cb", "可換股債券（阿里巴巴認購；帳面）", "百萬人民幣", None, 1422.169, None, "Verified", D1 + "；" + FN.DOC["CB"], "本金 2.5 億美元、票息 1%、2028-12-31 到期；換股價 6.00 港元，現價遠低於換股價，視為債務、不計稀釋", "#,##0.0")
+inp("cb", "可換股債券（阿里巴巴認購；帳面）", "百萬人民幣", None, 1422.169, None, "Verified", D1 + "；" + FN.DOC["CB"], "本金 2.5 億美元、票息 1%、2028-12-31 到期；換股價 6.00 港元。現金流折現逐情境判斷：該情境每股價值高於換股價就視為換股，否則當債務", "#,##0.0")
 inp("cb_face", "可換股債券面額（2.5 億美元，以現價日美元兌人民幣換算；敏感度對照）", "百萬人民幣", None, round(250 * FN.PXUSDCNY["rate"], 3), None, "Derived", FN.DOC["CB"] + f"；本金 250,000,000 美元 x 美元兌人民幣 {FN.PXUSDCNY['rate']:.4f}（{FN.PXUSDCNY['date']} 收盤）", "只供「以面額計」敏感度案（cb＝面額）；基準用帳面", "#,##0.0")
 inp("cb_sh", "可換股債券全部轉換的換股數", "百萬股", None, 327.370375, None, "Verified", D1 + "；附註：倘可轉股債券於 2026-06-30 已悉數轉換，將發行 327,370,375 股", "發行公告（2025-05-20）的 335,513,916 股是「本金加至到期全部利息」按 6.00 港元與 1 美元兌 7.8178 港元全數轉換的上限；評價日轉換以中期公告數為準（v0.1 修正：原記 335.5）", "#,##0.000")
-inp("cb_conv", "可換股債券是否視為轉換（0＝列債務、不計股數；1＝轉換：債務歸零、加換股數）", "旗標", None, 0, 1, "Assumed", "換股價 6.00 港元為現價 1.7 倍，基準列債務；情境 A 的 DCF 值高於換股價，高案＝轉換", "", "0")
-inp("debt0", "有息負債（借款＋可換股債券；轉換旗標為 1 時可換股債券歸零）", "百萬人民幣", None, "=@bor@+@cb@*(1-@cb_conv@)", None, "Derived", "上列兩項", "", "#,##0.0")
+inp("cb_px", "可換股債券換股價", "港元", None, 6.0, None, "Verified", FN.DOC["CB"] + "；初始換股價每股 6.00 港元；持有人可隨時換股，公司沒有強制贖回權", "", "0.00")
+inp("cb_conv", "可換股債券處理方式（2＝逐情境：該情境每股價值高於換股價就換股；0＝三情境都當債務；1＝三情境都換股；3＝逐情境換股、但折現率不變）", "旗標", None, 2, None, "Derived", "持有人在價值高於換股價時必然換股，所以高於 6 港元的部分要和新股東分；歷史相對倍數_PS與PSG.md 第 5 節第 9 條", "同業比較每股約 3 港元，低於換股價，基準當債務、不計換股數", "0")
+inp("debt0", "有息負債（借款＋可換股債券；cb_conv＝1 時可換股債券歸零；現價口徑）", "百萬人民幣", None, "=@bor@+@cb@*IF(@cb_conv@=1,0,1)", None, "Derived", "上列兩項", "", "#,##0.0")
 inp("lease", "租賃負債（IFRS 16，流動＋非流動）", "百萬人民幣", None, 40.727, None, "Verified", D1, "金額小；列債務與 FCFF 口徑一致", "#,##0.0")
 inp("lease_in", "租賃負債是否列入淨債務（0＝否；1＝是）", "旗標", 0, 1, None, "Assumed", "DCF 規格 3a 預設全額計入；低案＝不計", "", "0")
 inp("nci_v", "非控制性權益（帳面，2026-06-30；負值）", "百萬人民幣", None, -37.044, None, "Verified", D1, "只在 DCF 股權橋扣一次（負值＝加回）；P/S 主腿乘出來就是歸屬股東的市值，v0.2 起不再扣", "#,##0.0")
@@ -218,7 +219,7 @@ inp("rel_adj", "同業倍數相對調整：相對倍數（本公司 ÷ 同業；
 _dbm = PSP["db_last_quarter"]["median"]
 _pb = PSP["peer_median_ps"]
 inp("ps_med_in", f"同業 P/S＝{PXD} 現價中位（高案：資料庫最近一季中位）", "倍", None, _pb, _dbm, "Derived", PSP["source"] + "；Val 同業表 P/S 欄之中位數", f"G7：主腿同業中位 P/S 取 {PXD} 現價口徑；高案改取歷史資料庫最近一季中位 {_dbm:.2f}（季末日 {PSP['db_last_quarter']['q']}）", "0.00")
-inp("ev_floor", "情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）", "0／1", 0, 1, None, "Assumed", "工作單 G9 第 1 條（原則第 56 條）；比照快手", "只影響 EV 小於 0 的情境", "0")
+inp("ev_floor", "情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）", "0／1", 0, 1, None, "Assumed", "工作單 G9 第 1 條（原則第 56 條）；快手 2026-12-24 已停用同一下限，本檔三情境企業價值都是正值，開關不影響結果", "只影響 EV 小於 0 的情境", "0")
 inp("w_dcf", "加權目標價：DCF 權重", "%", 0.3, 0.5, 0.7, "Assumed", "預設 DCF 50%＋Comparable 50%（個股模型原則第 4 節）", "", "0%")
 inp("tpw_A", "情境權重 A（樂觀）", "%", None, 0.25, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "", "0%")
 inp("tpw_B", "情境權重 B（基準）", "%", None, 0.50, None, "Assumed", "同上", "", "0%")
@@ -673,7 +674,7 @@ for s in "ABC":
     row += 1
     rows = {}
     for k, lab in (("oi", "營業利益（EBIT＝核心經營利潤）"), ("nopat", "NOPAT＝EBIT − MAX(0, EBIT) x 稅率"), ("da", "＋折舊攤銷"), ("cx", "− 資本支出"), ("wc", "− 營運資金增加"), ("fcff", "FCFF"),
-                   ("stub", "FY2026 2H stub FCFF（2H26E EBIT x (1−稅率) ＋ 半年折舊 − 2H26E 資本開支 − 半年營運資金增加）"), ("pv", "FCFF 現值（FY2026 取 stub）"),
+                   ("stub", "FY2026 2H stub FCFF（2H26E EBIT x (1−稅率) ＋ 半年折舊 − 2H26E 資本開支 − 半年營運資金增加）"), ("pv", "FCFF 現值（FY2026 取 stub；折現率為可換股債券當債務的 WACC，換股情境的現值在 Val 頁另算）"),
                    ("int", "稅後淨利息（只算有息負債 x 稅前負債成本 x (1 − 稅率)；未計類現金利息收入，故偏保守）"),
                    ("div", "股利（每股股利 ÷ 港元兌人民幣 x 流通股數）"), ("gap", "收支差：FCFF − 稅後利息 − 股利")):
         rows[k] = row
@@ -698,7 +699,7 @@ for s in "ABC":
         else:
             put(DC, f"{c}{rows['pv']}", f"={c}{rows['fcff']}*{c}$7", None, None, "#,##0.0")
         put(DC, f"{c}{rows['int']}", f"={I('debt0')}*(Val!$B$KDROW)*(1-{I('tax')})", None, None, "#,##0.0")
-        put(DC, f"{c}{rows['div']}", f"={I('dps0')}/{I('fxh')}*(1+{I('dps_g')})^{j-J26}*({I('sh_out')}+{I('cb_sh')}*{I('cb_conv')})", None, None, "#,##0.0")
+        put(DC, f"{c}{rows['div']}", f"={I('dps0')}/{I('fxh')}*(1+{I('dps_g')})^{j-J26}*({I('sh_out')}+{I('cb_sh')}*IF({I('cb_conv')}=1,1,0))", None, None, "#,##0.0")
         put(DC, f"{c}{rows['gap']}", f"={c}{rows['fcff']}-{c}{rows['int']}-{c}{rows['div']}", None, None, "#,##0.0")
     row += 1
 DC.column_dimensions["A"].width = 60
@@ -751,9 +752,9 @@ VR["dh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
-for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝MAX(0, FY2032 NOPAT x (1 + g))（持續虧損不外推到永續）"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
-               ("tvsh", "永續價值占 EV（EV ≤ 0 時顯示 N/M）"), ("evf", "加權用企業價值 EV（下限 0＝MAX(0, EV)；G9 第 1 條，預設、可撤回：In 頁 ev_floor 改 0；原始讀數見 EV 列）"), ("ncash", "＋類現金（現金、定存、理財（公允價值與攤餘成本）與其他短期投資；2026-06-30）"), ("fvnc", "＋非營業投資（非流動金融資產＋其他綜合收益金融資產＋聯營及合營投資，帳面 x 估值係數）"), ("debt", "− 有息負債（借款＋可換股債券）"),
-               ("lease", "− 租賃負債（旗標 lease_in＝1 時）"), ("nci", "− 非控制性權益"), ("eqv", "股權價值"), ("shr", "每股價值（人民幣，評價日）"), ("shv", "每股價值（港元，評價日）"), ("shvf", "加權用每股價值（港元，評價日；以加權用 EV 計）"),
+for k, lab in (("cbev", "判斷用：可換股債券當債務時的企業價值"), ("cbps", "判斷用：可換股債券當債務時的每股價值（港元，評價日）"), ("cbflag", "可換股債券是否換股（1＝換股：不扣債、加換股數、從債務權重移到股權權重）"), ("waccs", "本情境 WACC（換股情境的可換股債券算股權）"), ("pvx", "明確期 FCFF 現值（含 stub；本情境 WACC）"), ("nop33", "FY2033 NOPAT＝MAX(0, FY2032 NOPAT x (1 + g))（持續虧損不外推到永續）"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
+               ("tvsh", "永續價值占 EV（EV ≤ 0 時顯示 N/M）"), ("evf", "加權用企業價值 EV（下限 0＝MAX(0, EV)；G9 第 1 條，預設、可撤回：In 頁 ev_floor 改 0；原始讀數見 EV 列）"), ("ncash", "＋類現金（現金、定存、理財（公允價值與攤餘成本）與其他短期投資；2026-06-30）"), ("fvnc", "＋非營業投資（非流動金融資產＋其他綜合收益金融資產＋聯營及合營投資，帳面 x 估值係數）"), ("debt", "− 有息負債（借款＋可換股債券；該情境換股時只剩借款）"),
+               ("lease", "− 租賃負債（旗標 lease_in＝1 時）"), ("nci", "− 非控制性權益"), ("shdcf", "每股除數（百萬股，稀釋；換股時加 327.37 百萬股）"), ("eqv", "股權價值"), ("shr", "每股價值（人民幣，評價日）"), ("shv", "每股價值（港元，評價日）"), ("shvf", "加權用每股價值（港元，評價日；以加權用 EV 計）"),
                ("nonop_ps", "其中非營運資產每股（港元；類現金、非營業投資 − 有息負債 − 租賃 − 非控制性權益）"), ("dcf12", "DCF 情境價值推到 12 個月後（港元；加權用每股價值 x (1+ke) − 股利）"),
                ("tvchk", "終值自洽檢查（DCF 規格 v1.1 第 4 節：終端年 EBIT 為負或三情境 EV 排序與情境好壞不一致時標示）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
@@ -832,7 +833,7 @@ for j in FC:
 SCOL = {"A": "B", "B": "C", "C": "D"}
 Tyrs = f"(({I('tp_date')}-{I('val_date')})/365)"
 # 同業比較每股用流通股數（基本）：同業與歷史 P/S 都是市值 ÷ 營收，市值用基本股數；美圖持續回購，股數淨減少，用最新流通股（DCF 仍用稀釋）
-SHB = "(" + I('sh_out') + "+" + I('cb_sh') + "*" + I('cb_conv') + ")"
+SHB = "(" + I('sh_out') + "+" + I('cb_sh') + "*IF(" + I('cb_conv') + "=1,1,0))"
 put(V, f"B{VR['rel']}", f"={I('rel_adj')}", None, None, "0.00")
 put(V, f"B{VR['ps_med']}", f"={I('ps_med_in')}", None, None, "0.00")
 put(V, f"C{VR['ps_med']}", f"=MEDIAN(B{VR['peers'][list(PSP['peers'])[0]]}:B{VR['peer_end']})", None, None, "0.00")
@@ -841,23 +842,33 @@ put(V, f"B{VR['ps_x']}", f"=B{VR['ps_med']}*B{VR['rel']}", None, None, "0.000")
 put(V, f"B{VR['ttm_el']}", f"=({I('tp_date')}-DATE(2026,12,31))/365", None, None, "0.000")
 for s in "ABC":
     c = SCOL[s]; D_ = DR[s]; R = PR[s]
-    put(V, f"{c}{VR['pvx']}", f"=SUM(DCF!{c26}{D_['pv']}:{c32}{D_['pv']})", None, None, "#,##0.0")
+    _w = f"{c}{VR['waccs']}"
+    _tv0 = f"{c}{VR['nop33']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})*DCF!{c32}7*(1+$B${VR['wacc']})^(-0.5)"
+    put(V, f"{c}{VR['cbev']}", f"=SUM(DCF!{c26}{D_['pv']}:{c32}{D_['pv']})+{_tv0}", None, None, "#,##0.0")
+    # 換股情境的可換股債券是股權：資本權重同步移到股權，否則等於拿「有便宜債務」的折現率去折「沒有這筆債」的公司
+    _e = f"({I('px')}/{I('fxh')}*({I('sh_out')}+{I('cb_sh')})*(1+{I('dil')}))"; _d = f"({I('bor')}+{I('lease')}*{I('lease_in')})"
+    put(V, _w, f"=IF(AND({c}{VR['cbflag']}=1,{I('cb_conv')}<>3),({_e}*$B${VR['ke']}+{_d}*$B${VR['kdat']})/({_e}+{_d}),$B${VR['wacc']})", None, None, "0.00%")
+    put(V, f"{c}{VR['pvx']}", f"=DCF!{c26}{D_['stub']}/(1+{_w})^DCF!{c26}6+" + "+".join(f"DCF!{CL[j]}{D_['fcff']}/(1+{_w})^DCF!{CL[j]}6" for j in FC if j != J26), None, None, "#,##0.0")
     put(V, f"{c}{VR['nop33']}", f"=MAX(0,DCF!{c32}{D_['nopat']}*(1+$B${VR['g']}))", None, None, "#,##0.0")
-    put(V, f"{c}{VR['tv']}", f"={c}{VR['nop33']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})", None, None, "#,##0.0")
-    put(V, f"{c}{VR['pvtv']}", f"={c}{VR['tv']}*DCF!{c32}7*(1+$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
+    put(V, f"{c}{VR['tv']}", f"={c}{VR['nop33']}*(1-$B${VR['g']}/{_w})/({_w}-$B${VR['g']})", None, None, "#,##0.0")
+    put(V, f"{c}{VR['pvtv']}", f"={c}{VR['tv']}/(1+{_w})^(DCF!{c32}6+0.5)", None, None, "#,##0.0")
     put(V, f"{c}{VR['ev']}", f"={c}{VR['pvx']}+{c}{VR['pvtv']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['tvsh']}", f'=IF({c}{VR["ev"]}<=0,"N/M",{c}{VR["pvtv"]}/{c}{VR["ev"]})', None, None, "0.0%")
     put(V, f"{c}{VR['evf']}", f"=IF({I('ev_floor')}=1,MAX(0,{c}{VR['ev']}),{c}{VR['ev']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['ncash']}", f"={I('cash_like')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['fvnc']}", f"={I('nonop_inv')}*{I('fv_hc')}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['debt']}", f"=-{I('debt0')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['debt']}", f"=-({I('bor')}+{I('cb')}*(1-{c}{VR['cbflag']}))", None, None, "#,##0.0")
+    # 可換股債券逐情境判斷（規格第 5 節第 9 條）：未換股時每股價值高於換股價，持有人必然換股，債務消失、股數增加
+    put(V, f"{c}{VR['cbps']}", f"=(IF({I('ev_floor')}=1,MAX(0,{c}{VR['cbev']}),{c}{VR['cbev']})+{c}{VR['ncash']}+{c}{VR['fvnc']}-{I('bor')}-{I('cb')}+{c}{VR['lease']}+{c}{VR['nci']})/({I('sh_out')}*(1+{I('dil')}))*{I('fxh')}", None, None, "0.00")
+    put(V, f"{c}{VR['cbflag']}", f"=IF({I('cb_conv')}>=2,IF({c}{VR['cbps']}>{I('cb_px')},1,0),{I('cb_conv')})", None, None, "0")
+    put(V, f"{c}{VR['shdcf']}", f"=({I('sh_out')}+{I('cb_sh')}*{c}{VR['cbflag']})*(1+{I('dil')})", None, None, "#,##0.0")
     put(V, f"{c}{VR['lease']}", f"=-{I('lease')}*{I('lease_in')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['nci']}", f"=-{I('nci_v')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['eqv']}", f"={c}{VR['ev']}+{c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['lease']}+{c}{VR['nci']}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['shr']}", f"={c}{VR['eqv']}/{I('sh_val')}", None, None, "0.00")
+    put(V, f"{c}{VR['shr']}", f"={c}{VR['eqv']}/{c}{VR['shdcf']}", None, None, "0.00")
     put(V, f"{c}{VR['shv']}", f"={c}{VR['shr']}*{I('fxh')}", None, None, "0.00")
-    put(V, f"{c}{VR['shvf']}", f"=({c}{VR['evf']}+{c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['lease']}+{c}{VR['nci']})/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
-    put(V, f"{c}{VR['nonop_ps']}", f"=({c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['lease']}+{c}{VR['nci']})/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
+    put(V, f"{c}{VR['shvf']}", f"=({c}{VR['evf']}+{c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['lease']}+{c}{VR['nci']})/{c}{VR['shdcf']}*{I('fxh')}", None, None, "0.00")
+    put(V, f"{c}{VR['nonop_ps']}", f"=({c}{VR['ncash']}+{c}{VR['fvnc']}+{c}{VR['debt']}+{c}{VR['lease']}+{c}{VR['nci']})/{c}{VR['shdcf']}*{I('fxh')}", None, None, "0.00")
     put(V, f"{c}{VR['dcf12']}", f"={c}{VR['shvf']}*(1+$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
     put(V, f"{c}{VR['tvchk']}", f'=IF(OR(DCF!{c32}{D_["oi"]}<0,$B${VR["ev"]}<$C${VR["ev"]},$C${VR["ev"]}<$D${VR["ev"]}),"終值假設不自洽：該情境 DCF 不作估值依據","自洽")')
     put(V, f"{c}{VR['ttm_t']}", f"=$B${VR['ttm_el']}*PL!{c27}{R['rev']}+(1-$B${VR['ttm_el']})*PL!{c26}{R['rev']}", None, None, "#,##0.0")
@@ -1029,10 +1040,10 @@ for k, lab in (("pv", "股票薪酬加回的明確期現值"), ("tv", "股票薪
     SB[k] = r; put(RC, f"A{r}", lab); r += 1
 for s_, c_ in zip("ABC", "BCD"):
     Rr, Dd = PR[s_], DR[s_]
-    put(RC, f"{c_}{SB['pv']}", "=" + "+".join(f"{I('sbc_pct')}*PL!{CL[j]}{Rr['rev']}*DCF!{CL[j]}$5*DCF!{CL[j]}$7" for j in FC), None, None, "#,##0.0")
-    put(RC, f"{c_}{SB['tv']}", f"={I('sbc_pct')}*PL!{c32}{Rr['rev']}*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{c32}$7*(1+Val!$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
+    put(RC, f"{c_}{SB['pv']}", "=" + "+".join(f"{I('sbc_pct')}*PL!{CL[j]}{Rr['rev']}*DCF!{CL[j]}$5/(1+Val!{c_}${VR['waccs']})^DCF!{CL[j]}$6" for j in FC), None, None, "#,##0.0")
+    put(RC, f"{c_}{SB['tv']}", f"={I('sbc_pct')}*PL!{c32}{Rr['rev']}*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!{c_}${VR['waccs']})/(Val!{c_}${VR['waccs']}-Val!$B${VR['g']})/(1+Val!{c_}${VR['waccs']})^(DCF!{c32}$6+0.5)", None, None, "#,##0.0")
     put(RC, f"{c_}{SB['eqv']}", f"=Val!{c_}{VR['eqv']}-Val!{c_}{VR['ev']}+IF({I('ev_floor')}=1,MAX(0,Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']}),Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']})", None, None, "#,##0.0")
-    put(RC, f"{c_}{SB['shv']}", f"={c_}{SB['eqv']}/{I('sh_val')}*{I('fxh')}", None, None, "0.00")
+    put(RC, f"{c_}{SB['shv']}", f"={c_}{SB['eqv']}/Val!{c_}{VR['shdcf']}*{I('fxh')}", None, None, "0.00")
     put(RC, f"{c_}{SB['d12']}", f"={c_}{SB['shv']}*(1+Val!$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
 put(RC, f"E{SB['pv']}", "股票薪酬加回＝占營收比 x 營收，加到 FCFF（FY2026 取 2H 約半年）；永續價值同比例")
 RCR["sbc_tp"] = r
@@ -1048,7 +1059,7 @@ put(V, f"B{VR['gp_rerate']}", f"=B{VR['ps_med']}*(B{VR['rel']}-B{VR['own_ratio']
 put(V, f"B{VR['gp_mult']}", f"=B{VR['own_ratio']}*B{VR['ps_med']}*{_ttm}/{_sh}*{_fx}-(Recon!C{SB['shv']}-C{VR['nonop_ps']})", None, None, "0.00")
 put(V, f"B{VR['gp_time']}", f"=C{VR['shvf']}-C{VR['dcf12']}", None, None, "0.00")
 put(V, f"B{VR['gp_chk']}", f"=B{VR['gp_sbc']}+B{VR['gp_lev']}+B{VR['gp_rerate']}+B{VR['gp_mult']}+B{VR['gp_time']}-B{VR['gp_gap']}", None, None, "0.000")
-put(V, f"B{VR['gp_dcfmult']}", f"=(C{VR['dcf12']}/{_fx})*{_sh}/{_ttm}", None, None, "0.00")
+put(V, f"B{VR['gp_dcfmult']}", f"=(C{VR['dcf12']}/{_fx})*({I('sh_out')}+{I('cb_sh')}*C{VR['cbflag']})/{_ttm}", None, None, "0.00")
 for _k in ("gp_sbc", "gp_lev", "gp_rerate", "gp_mult", "gp_time"):
     put(V, f"E{VR[_k]}", {"gp_sbc": "＝Recon 頁加回版每股價值（情境 B，評價日）− 標準 DCF 加權用每股價值（G12 第 3 條）", "gp_lev": "＝−情境 B 非營運資產每股（DCF 含、P/S 主腿不加）",
                           "gp_rerate": "＝同業中位 P/S x (rel_mult − 現行本公司÷同業中位) x 目標時點 TTM 營收 ÷ 股數；rel_mult＝In 頁相對倍數", "gp_mult": "＝現行 P/S（本公司÷同業中位 x 同業中位）x 目標時點 TTM 營收 ÷ 股數 − 加回版 DCF 企業價值每股（含下限）",
@@ -1099,6 +1110,9 @@ SENS_DEF.append(("ps_med_in,exadbe", "低", {"ps_med_in": _pmed}, "同業去掉 
 SENS_DEF.append(("rf,ps_med_in", "低", {"rf": FN.SINGLE["rf_hk"][1], "ps_med_in": _pmed}, "無風險利率用香港公債，且同業去掉 Adobe（兩項同時）", f"rf＝{FN.SINGLE['rf_hk'][1]:.4f}；ps_med_in＝{_pmed:.3f}"))
 _bp = round(((0.67 * FN.SINGLE["beta_ks"][1] + 0.33) + (0.67 * FN.SINGLE["beta_tc"][1] + 0.33)) / 2, 4)   # Blume 調整（0.67、0.33 為公式常數）
 SENS_DEF.append(("beta,peer", "低", {"beta": _bp}, f"β＝港股同業快手、騰訊 Blume β 的中位 {_bp:.3f}（對照）", f"beta＝{_bp:.4f}"))
+SENS_DEF.append(("cb_conv,zero", "低", {"cb_conv": 0}, "可換股債券三情境都當債務（v0.2 前次口徑）", "cb_conv＝0"))
+SENS_DEF.append(("cb_conv,one", "高", {"cb_conv": 1}, "可換股債券三情境都視為換股（同業比較也加計換股數）", "cb_conv＝1"))
+SENS_DEF.append(("cb_conv,off", "高", {"cb_conv": 3}, "可換股債券逐情境換股，但折現率仍把它算成便宜債務", "cb_conv＝3"))
 SENS_DEF.append(("cb,face", "低", {"cb": _IB["cb_face"]}, f"有息負債：可換股債券以面額 2.5 億美元計（{_IB['cb_face']:,.1f} 百萬人民幣，帳面 {_IB['cb']:,.1f}）", f"cb＝{_IB['cb_face']:.3f}"))
 SENS_DEF.append(("g_tv,alt", "低", {"g_tv": 0.0}, "終值替代法：g＝0（永續價值＝NOPAT ÷ WACC，等同不成長的 FCFF 型）", "g_tv＝0"))
 r = 4
@@ -1189,7 +1203,7 @@ put(RD, "A4", FX("核心問題：付費用戶與 ARPPU 能否持續成長、海�
 put(RD, "A5", FX("投資建議：", e(Vv("rec")), "（估值評等 ", e(Vv("val_rating")), "）；加權目標價 ", T0(Vv("tp"), "0.00"), " 港元，上檔空間 ", T0(Vv("up"), "+0.0%;-0.0%"), "，現價 ", T0(I("px"), "0.000"), " 港元（",
                  T0(I("px_date"), "yyyy-mm-dd"), " 收盤，單一來源）；收支合計 ", T0(Vv("gate_B"), "#,##0"), " 百萬人民幣（", e(Vv("gate_chk")), "）。"))
 put(RD, "A6", FX("觀察一：目標價 ", T0(Vv("tp"), "0.00"), "＝DCF ", T0(Vv("tpdcf"), "0.00"), " x ", T0(I("w_dcf"), "0%"), "＋Comparable（P/S 主腿）", T0(Vv("tpcomp"), "0.00"), " x ", e(f'TEXT(1-{I("w_dcf")},"0%")'),
-                 "；三情境 ", T0(Vv("t_A"), "0.00"), "／", T0(Vv("t_B"), "0.00"), "／", T0(Vv("t_C"), "0.00"), "（港元）。WACC ", T0(Vv("wacc"), "0.00%"), "（β ", T0(Vv("beta"), "0.00"), "、中國 10 年期公債 ", T0(Vv("rf"), "0.00%"), "）。"))
+                 "；三情境 ", T0(Vv("t_A"), "0.00"), "／", T0(Vv("t_B"), "0.00"), "／", T0(Vv("t_C"), "0.00"), "（港元）。WACC ", T0(Vv("wacc"), "0.00%"), "（可換股債券當債務時；換股的情境為 ", T0(f"Val!C{VR['waccs']}", "0.00%"), "；β ", T0(Vv("beta"), "0.00"), "、中國 10 年期公債 ", T0(Vv("rf"), "0.00%"), "）。"))
 put(RD, "A7", FX("觀察二：訂閱的可觀察量——1H26 付費用戶年增 19.7%、生活場景付費率 ", T0(f"Hist!F{OR_['pen_l']}", "0.0%"), "；生產力應用 MAU 由 FY2025 ", T0(f"Hist!E{OR_['mau_p']}", "0"), " 百萬增到 ", T0(f"Hist!F{OR_['mau_p']}", "0"),
                  " 百萬，但付費率由 ", T0(f"Hist!E{OR_['pen_p']}", "0.0%"), " 降到 ", T0(f"Hist!F{OR_['pen_p']}", "0.0%"), "（新用戶尚未轉付費，海外留存待驗證）；生活場景年 ARPPU 約 ", T0(f"Hist!D{HARP}", "0"), "（FY2025）、", T0(f"Hist!D{HARP2}", "0"), "（1H26 年化）人民幣，兩年持平。"))
 put(RD, "A8", FX("觀察三：AI 的成本面——算力、頻寬、儲存與 API 成本 FY2025 414.9 百萬人民幣（占影像與設計收入 ", T0(f"Hist!D{HX['cc']}", "0.0%"), "），模型 FY2026E ", T0(f"PL!{c26}{PB['cc']}", "0.0%"),
@@ -1205,7 +1219,7 @@ put(RD, "A12", FX("落差歸因（情境 B，每股，港元；G12 第 3 條）�
 put(RD, "A13", "情境分化依據：A／B／C 只在訂閱與 AI 驅動分化。生活場景應用：MAU 年增 +1%／0%／−3%、FY2032E 付費率 9.5%／8.5%／6.0%（1H26 6.5%）、ARPPU 年增 +3%／+1%／−2%；生產力應用（AI 原生、逾 8 成用戶在海外）：MAU 年增 FY2027 35%／25%／10% 收斂到 FY2032 12%／8%／0%、FY2032E 付費率 10%／8.5%／6%；算力成本占影像與設計收入 FY2032E 12%／15%／20%。"
     "依據：付費用戶 FY2024 12.61 → FY2025 16.91 → 1H26 18.44 百萬、生活場景付費率 4.6% → 5.9% → 6.5%、生產力 MAU 22 → 24 → 33 百萬（Verified）；公司稱付費用戶中逾 46% 使用 AI 功能、AI 生產力應用 ARR 約 6.2 億人民幣、算力點消耗 1H26 +113%（Interested-party）。情境 C 對應免費大模型工具（豆包、通義、即夢）壓縮付費意願：本模型沒有找到量化證據，C 的幅度是假設。廣告、其他收入、營業費用率三情境相同。權重 25／50／25（Assumed）。")
 put(RD, "A14", "與標準規格的偏離：(1) 營收按公司揭露的收入類型（影像與設計產品、廣告、其他）推導，公司未揭露 IFRS 8 多分部；(2) 半年報：Q 頁為半年欄，FY2026E＝1H26 實績＋2H26E（影像與設計用 3Q26 年增，其餘用 1H26 年增），評價日 2026-06-30；"
-    "(3) 其他收益（投資公允價值變動）、FY2025 可換股債券非現金開支 511.8 與減值不入核心經營利潤（DCF 用），預測期基準 0；(4) 可換股債券（阿里巴巴，換股價 6.00 港元）基準列為債務（帳面）、不計稀釋；敏感度另列以面額 2.5 億美元計、與轉換（加 327.37 百萬股、債務歸零）兩案；(5) ARPPU 以全部影像與設計收入計（含少量非訂閱收入）；"
+    "(3) 其他收益（投資公允價值變動）、FY2025 可換股債券非現金開支 511.8 與減值不入核心經營利潤（DCF 用），預測期基準 0；(4) 可換股債券（阿里巴巴，換股價 6.00 港元）逐情境判斷：該情境每股價值高於 6 港元就視為換股（加 327.37 百萬股、不扣債），否則當債務（帳面）；敏感度另列三情境都當債務、都換股、以面額計；(5) ARPPU 以全部影像與設計收入計（含少量非訂閱收入）；"
     "(6) 生活場景與生產力應用的 ARPPU 比用公司說法 1.5 倍（Interested-party）拆分；(7) 同業只有 3 家（快手、騰訊、Adobe；Canva 未上市不列），不足 8 家不做迴歸；(8) 歷史相對倍數只有 PS 讀數（半年報、PSG 無成長比）；(9) 股價與匯率為單一來源；(10) 無風險利率用中國 10 年期公債，為非官方收盤、單一來源；香港口徑列 Sens。")
 put(RD, "A15", "不適用：算力與 Wattonomics、Tokenomics（影像與影片生成的每張／每秒算力成本不在 Tokenomics v22 的 token 名稱範圍；本模型改用公司揭露的算力、頻寬、儲存與 API 成本 FY2025 414.9 百萬人民幣作校準，標 Verified）；三層協調（非 Siliconomics 覆蓋）；G13（股票薪酬占營收約 3%，低於 15%）不適用。")
 put(RD, "A16", "已知限制：公司不出季報，財務報表實績到 1H26（2026-06-30）；3Q26 只有投資者日披露的影像與設計年增與付費用戶，取自媒體轉述、未讀到原始簡報；兩類應用各自收入、海外收入金額、訂閱與非訂閱拆分未揭露；免費大模型工具對付費轉換的影響沒有量化證據；2026-11 起的回購股數未取得（見 research_meitu.md 第 9 節）。")
@@ -1241,7 +1255,7 @@ RISKS = [("免費大模型工具商品化影像生成", "是（情境 C 付費�
          ("海外 AI 生產力應用留存", "是（生產力應用 MAU 年增與付費率）", "1H26 生產力 MAU 年增 43.5% 但付費率由 9.0% 降到 7.1%", "生產力應用付費率、ARR"),
          ("算力成本上升壓毛利", "是（算力成本率路徑）", "毛利率 1H25 75.3% → 1H26 71.5%；算力點消耗 +113%", "毛利率、算力與 API 成本"),
          ("廣告收入續降", "是（廣告年增 −3% 收斂到 0%）", "1H26 −4.4%", "廣告收入"),
-         ("阿里巴巴可換股債券與合作", "部分（基準列債務；面額與轉換列敏感度）", "換股價 6.00 港元遠高於現價；到期 2028-12-31 須償還約 2.5 億美元", "股價相對換股價、合作進展"),
+         ("阿里巴巴可換股債券與合作", "是（逐情境：樂觀與基準情境視為換股，保守情境當債務）", "換股價 6.00 港元高於現價、低於樂觀與基準情境的現金流折現價值；到期 2028-12-31 須償還約 2.5 億美元", "股價相對換股價、合作進展"),
          ("監管（生成式 AI 內容備案、資料出境）", "否", "海外應用與國內生成式 AI 服務都受監管", "監管公告")]
 for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):

@@ -212,6 +212,9 @@ inp("ps_c", "同業 P/S Check Point（CHKP）", "x", None, PSG["peers"]["CHKP"],
 inp("ps_z", "對照：P/S Zscaler（ZS；最新收盤，含收購溢價，不進中位）", "x", None, ALTPS["ZS"], None, "Derived", _PSS.replace("/fortinet.csv", "/zscaler.csv") % ("ZS", PSDATES["ZS"]) + ("；" + _PSN("ZS") if not STEP else ""), "股權口徑；價格日 " + PSDATES["ZS"] + "，與現價日相差 " + str(_nwd(_d(PSDATES["ZS"]), _d(PXD))) + " 個交易日；庫內 stale 欄：" + ("、".join(PSG["stale"]) or "無") + "；前一版（價格日 2026-11-24 至 11-27）" + {"PANW": "23.28", "CHKP": "6.23", "ZS": "11.65", "CRWD": "38.93"}["ZS"], "", "0.00")
 inp("ps_cr", "同業 P/S CrowdStrike（CRWD）", "x", None, PSG["peers"]["CRWD"], None, "Derived", _PSS % ("CRWD", PSDATES["CRWD"]) + ("；" + _PSN("CRWD") if not STEP else ""), "股權口徑；價格日 " + PSDATES["CRWD"] + "，與現價日相差 " + str(_nwd(_d(PSDATES["CRWD"]), _d(PXD))) + " 個交易日；庫內 stale 欄：" + ("、".join(PSG["stale"]) or "無") + "；前一版（價格日 2026-11-24 至 11-27）" + {"PANW": "23.28", "CHKP": "6.23", "ZS": "11.65", "CRWD": "38.93"}["CRWD"], "", "0.00")
 inp("zs_un", "對照：Zscaler 公告前最後一日股價（2026-11-20）", "US$", None, 194.34, None, "Derived", "併購隱含價 260.41 ÷ 1.34（公司稱溢價約 34%）；ZS 8-K 附件 99.1（2026-11-23）https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm", "溢價為四捨五入，誤差約 ±0.5 美元；與 Zscaler 模型 dl_unaff 同值；只供 Val 頁對照，不進目標價", "", "0.00")
+inp("panw_ttm", "對照：Palo Alto 近四季營收（到 2026-10-31；同業檔 P/S 的分母）", "US$M", None, 12451, None, "Interested-party", "software_ai/data/px/peer_fundamentals_20261223.csv（StockAnalysis，頁面 12.45B）", "資料商彙整；只供 Val 頁對照，不進目標價", "資料商彙整公司申報值，沒有直接利益，但可能有口徑差", "#,##0")
+inp("cya_q", "對照：CyberArk 併入前單季營收（2025 第四季）", "US$M", None, 372.7, None, "Verified", "CyberArk 2025 年第四季財報 https://www.businesswire.com/news/home/20260204139598/en/", "只供 Val 頁對照，不進目標價", "", "0.0")
+inp("cya_d", "對照：Palo Alto 近四季中未含 CyberArk 的天數（2025-11-01 至 2026-02-10）", "天", None, 102, None, "Derived", "交割日 2026-02-11 https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-completes-acquisition-cyberark-secure--ai-era", "只供 Val 頁對照，不進目標價", "", "0")
 inp("peer_alt", "同業是否把 Zscaler 放回（4 家；係數一併重算）", "開關", None, 0, 1, "Assumed", "0＝基準 3 家（剔除已宣布被併購的 Zscaler）；1＝放回 Zscaler，用最新收盤", "Zscaler 股價含收購溢價，且跟著收購方 CrowdStrike 走，不反映自身倍數（規格第 5 節第 6 條）", "", "0")
 inp("rel_adj", "相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）", "x", "=rel_lo", "=rel_med", "=rel_hi", "Derived", "共用庫 software_ai/data/relmult_hist/out/fortinet.json（" + RELJ["generated"] + "）的 geo_base；base_source：" + RELG["base_source"] + "；同業 " + "、".join(RELG["peers"]) + "；RelHist 頁逐點", "基準＝PS 與 PSG 兩讀數的幾何平均；低／高＝共用庫 sens.low／sens.high；ps_only、psg_only 另列 Sens 案；列入承重輸入（第 18 條）。庫內最近一季（2026-09-30）同業資料不足，讀數以截至 2026-06-30 為止的有效點計", "", "0.00")
 
@@ -873,6 +876,9 @@ def valuation(wb, S, RW):
     put("alt_min", "基準與上列各處理的加權目標價：最低", "=MIN(B{tp}," + ",".join("B{alt_" + a["key"] + "}" for a in ALT) + ")")
     put("alt_max", "基準與上列各處理的加權目標價：最高", "=MAX(B{tp}," + ",".join("B{alt_" + a["key"] + "}" for a in ALT) + ")")
     put("alt_now", "相對倍數改用現行值（Fortinet 現價 P/S ÷ 同業中位）：加權目標價", "=w_dcf*B{tpdcf}+(1-w_dcf)*B{psf}*" + wt)
+    # Palo Alto 市值已含 CyberArk、近四季營收只含交割後，倍數偏高；中位剛好是它，所以列出補足後的結果（共用同業檔不改）
+    put("panwx", "對照：Palo Alto P/S 補足 CyberArk 併入前營收後", "=B{psp}*panw_ttm/(panw_ttm+cya_q*cya_d/92)", fmt="0.00", note="CyberArk 2025 第四季營收按天數（除以 92 天）補進近四季營收；歷史相對倍數沒有重算")
+    put("alt_cya", "Palo Alto 營收補足 CyberArk 後：加權目標價", "=w_dcf*B{tpdcf}+(1-w_dcf)*MEDIAN(B{panwx},B{psc},B{pscr})*B{adj}*" + wt)
     put("brk", "中立與放空的分界（上檔 −25%）對應的同業中位 P/S（其餘不動）", "=(0.75*B{px}-w_dcf*B{tpdcf})/(1-w_dcf)/(B{adj}*" + wt + ")", note="＝（0.75 × 現價 − w × DCF）÷（1 − w）÷（係數 × 目標時點 TTM 營收 ÷ 基本股數）")
     put("sec4b", "對照：前瞻本益比 Comparable（不進加權目標價；盈餘型倍數與 PS 相對值口徑不同）", bold=True)
     put("pef", "對照：Fortinet 資料商前瞻本益比（不進同業中位）", "=pe_f", fmt="0.00")

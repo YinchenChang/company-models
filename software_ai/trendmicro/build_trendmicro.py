@@ -88,8 +88,8 @@ for L, v in zip("ABC", (0.20, 0.30, 0.45)):
     inp(f"tpmg_{L}", f"每 ARR 的 AI 任務量年增（情境 {L}）", "比率", None, v, None, "Assumed", "法說：單位 token 成本下降但總用量上升（" + fsrc("price.raise") + "），幅度未找到")
 Q3PR_ = "https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html（2026-11-12）"
 for L, v in zip("ABC", (-0.023, -0.033, -0.053)):
-    inp(f"gosh_{L}", f"其他營收（非 Vision One）年增調整（FY2027 起；情境 {L}）", "pp", None, v, None, "Derived", Q3PR_ + "：總 ARR 17.6 億美元、固定匯率年增 6%；Vision One 5.64 億、年增 46%。相減：Vision One 以外約 11.96 億，去年約 12.74 億，減 0.78 億；Vision One 增 1.78 億，抵掉 44%",
-        "v0.5 由 +1／0／−2 點改為 −2.3／−3.3／−5.3 點：把『每多 1 元 Vision One，舊產品少 0.44 元』套到模型的 Vision One 增量，舊產品平均每年約 −5.1%（原本約 −1.8%）；A、C 同步平移。方向把握高、幅度把握中")
+    inp(f"gosh_{L}", f"其他營收（非 Vision One）年增調整（FY2027 起；情境 {L}）", "pp", None, v, None, "Assumed", Q3PR_ + "：總 ARR 17.6 億美元、固定匯率年增 6%；Vision One 5.64 億、年增 46%。相減：Vision One 以外約 11.96 億，去年約 12.74 億，減 0.78 億；Vision One 增 1.78 億，抵掉 44%",
+        "v0.5 由 +1／0／−2 點改為 −2.3／−3.3／−5.3 點：把『每多 1 元 Vision One，舊產品少 0.44 元』套到模型的 Vision One 增量，舊產品平均每年約 −5.1%（原本約 −1.8%）；A、C 同步平移。方向把握高、幅度把握中。標記 Assumed：相減是實績換算，但把最近一年的比例延伸到 FY2032 是假設；反向證據是總 ARR 年增逐季加快（3%、5%、6%）")
 inp("gosh_adj", "其他營收年增同步調整（三情境同時加；敏感度用，基準 0）", "pp", -0.01, 0.0, 0.018, "Assumed", "情境 B 低／高＝−4.3／−1.5 點；相對於最近一年約 −6% 與模型舊值 −1.8% 之間", "只用於敏感度")
 sec("C. 營收分部（所在地別）")
 for k, z, g, o, v in (("jp", "Japan", 0.01, -0.03, 0.22), ("am", "Americas", 0.06, -0.05, 0.38), ("eu", "Europe", 0.14, -0.01, 0.20)):
@@ -389,7 +389,7 @@ def pvx(s):
     for y in range(2027, 2033): t.append(f"PL!{ref(s, 'fcff', y)}/(1+{W_})^({ST}+{y - 2027}+0.5)")
     return "=" + "+".join(t)
 vr("pvx", "明確期 FCFF 現值", *v3(pvx, ), fmt="#,##0.0")
-vr("tv", "終值 FY2033 NOPAT×(1−g÷RONIC)÷(WACC−g)", *v3(lambda s: f"=PL!{ref(s, 'nopat', 2032)}*(1+{G})*(1-{G}/$B${VR['ronic']})/({W_}-{G})"), fmt="#,##0.0")
+vr("tv", "終值 MAX(0, FY2033 NOPAT×(1−g÷RONIC)÷(WACC−g))", *v3(lambda s: f"=MAX(0,PL!{ref(s, 'nopat', 2032)}*(1+{G})*(1-{G}/$B${VR['ronic']})/({W_}-{G}))"), fmt="#,##0.0")   # 下限 0：虧損不外推到永遠，與同批騰訊、Spotify 一致（2026-12-24）
 vr("pvtv", "終值現值", *v3(lambda s: f"={'BCD'[ 'ABC'.index(s)]}{VR['tv']}/(1+{W_})^({ST}+6)"), fmt="#,##0.0")
 vr("ev", "企業價值 EV", *v3(lambda s: f"={'BCD'['ABC'.index(s)]}{VR['pvx']}+{'BCD'['ABC'.index(s)]}{VR['pvtv']}"), fmt="#,##0.0")
 vr("tvsh", "終值占 EV", *v3(lambda s: f'=IF({"BCD"["ABC".index(s)]}{VR["ev"]}>0,{"BCD"["ABC".index(s)]}{VR["pvtv"]}/{"BCD"["ABC".index(s)]}{VR["ev"]},"N/M")'), fmt="0.0%", note="分母≤0 顯示 N/M")
@@ -490,13 +490,13 @@ for k in ("r26", "o26", "n26", "m28", "gm", "c26", "c27"):
     for c in range(1, 5):
         v = RC.cell(rr, c).value
         if isinstance(v, str): RC.cell(rr, c).value = v.replace("{r}", str(rr))
-rch("2. 分部（所在地別）：2026H1 實績 vs 模型 FY2026E", ["分部", "H1 實績（¥B）", "H1 年增", "模型 FY2026E", "隱含 H2（¥B）", "隱含 H2 年增", "FY2025 實績"])
+rch("2. 分部（所在地別）：2026H1 實績 vs 模型 FY2026E", ["分部", "H1 實績（¥B）", "H1 年增", "模型 FY2026E", "隱含 H2（¥B）", "隱含 H2 年增", "實績 FY2025（¥B）"])
 for k, z in REG:
-    rr = rc("h1" + k, z, round(fv(f"seg.{z}.h1fy2026") / 1000, 3), {"Japan": 0.007, "Americas": 0.075, "Europe": 0.166, "Asia Pacific": 0.222}[z],
+    rr = rc("h1" + k, f"{z} 全年營收（¥B）", round(fv(f"seg.{z}.h1fy2026") / 1000, 3), {"Japan": 0.007, "Americas": 0.075, "Europe": 0.166, "Asia Pacific": 0.222}[z],
             f"=PL!{ref('B', 'r_' + k, 2026)}", None, None, f"={HC('s_' + z, 2025)}", fmts=[None, "#,##0.0", "0.0%", "#,##0.0", "#,##0.0", "0.0%", "#,##0.0"])
     RC.cell(rr, 5, f"=D{rr}-B{rr}").number_format = "#,##0.0"
     RC.cell(rr, 6, f"=E{rr}/(G{rr}-B{rr}/(1+C{rr}))-1").number_format = "0.0%"
-rc("h1t", "合計", f"=SUM(B{RCR['h1jp']}:B{RCR['h1ap']})", None, f"=SUM(D{RCR['h1jp']}:D{RCR['h1ap']})", f"=SUM(E{RCR['h1jp']}:E{RCR['h1ap']})", None, f"=SUM(G{RCR['h1jp']}:G{RCR['h1ap']})", fmts=[None, "#,##0.0", None, "#,##0.0", "#,##0.0", None, "#,##0.0"])
+rc("h1t", "合計全年營收（¥B）", f"=SUM(B{RCR['h1jp']}:B{RCR['h1ap']})", None, f"=SUM(D{RCR['h1jp']}:D{RCR['h1ap']})", f"=SUM(E{RCR['h1jp']}:E{RCR['h1ap']})", None, f"=SUM(G{RCR['h1jp']}:G{RCR['h1ap']})", fmts=[None, "#,##0.0", None, "#,##0.0", "#,##0.0", None, "#,##0.0"])
 rcur[0] += 0
 rch("3. 原型 P 單位經濟（每 US$1M Vision One ARR 的年度數，US$K；情境 A／B／C，FY2027E／FY2030E）", ["項目", "情境 A", "情境 B", "情境 C", "說明"])
 for y in (2027, 2030):
@@ -534,8 +534,8 @@ EXTRA = [("combo_route", "低", [("ptok", TKI["IF_PriceRef_Luna"]["values"]), ("
          ("rel_psg_only", "低", [("cm_adj", "=rm_psg")], "相對倍數只用前瞻 PSG 讀數（psg_only）"),
          ("rel_unclamped", "低", [("cm_adj", "=rm_raw")], "相對倍數不夾歷史範圍（兩讀數幾何平均原值）"),
          ("rel_old", "低", [("cm_adj", RM["geo_base"])], "相對倍數用舊法（v0.4：過去 12 個月成長比、不夾範圍）"),
-         ("combo_bad", "低", [("gosh_adj", -0.01), ("opxg_adj", 0.02)], "不利組合：舊產品再多減 1 點、營業費用每年多 2 點"),
-         ("combo_good", "高", [("fade_b", 0.85), ("gosh_adj", 0.018)], "有利組合：Vision One 非 AI 成長衰減較慢、舊產品少減 1.8 點"),
+         ("combo_bad", "低", [("gosh_adj", -0.01), ("opxg_adj", 0.02)], "不利組合：其餘業務再多減 1 點、營業費用每年多 2 點"),
+         ("combo_good", "高", [("fade_b", 0.85), ("gosh_adj", 0.018)], "有利組合：Vision One 非 AI 成長衰減較慢、其餘業務少減 1.8 點"),
          ("combo_ai_off", "低", [("ag26", 0.0), ("am26", 0.0), ("tpm", 0.0)], "AI 全關：無 AI 增量也無推論成本（對照）")]
 cases += EXTRA
 SE["A1"] = "Sens — 敏感度：一次改一個 In 頁輸入（敏感度低／高，整本以 LibreOffice 重算），讀加權目標價。token 市價高案只動成本一邊，標「上界」；聯動案另列。"
@@ -598,7 +598,7 @@ def rd(key, text, formula=True):
     RD.cell(r_, 1, ("=" + text) if formula else text); return r_
 rd("a1", f'"趨勢科技（4704）個股模型 {VER}｜build_id {BUILD_ID}｜資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"｜成品日 {VDATE}｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"｜本版未做先驗"')
 rd("sp", '""')
-rd("thesis", '"命題：Vision One 的受保護範圍（含代理與非人類身分）、每範圍模組數與每模組單價三項乘積成長快，但有一部分是取代自家舊產品：最近一季公司總 ARR 只增 6%，Vision One 增 46%。價值取決於 Vision One 扣掉舊產品轉換、單價侵蝕與推論成本後還剩多少，以及營業費用能否慢於營收成長；管理層 FY2028 利益率目標 28% 不進模型。"')
+rd("thesis", '"命題：Vision One 的受保護範圍（含代理與非人類身分）、每範圍模組數與每模組單價三項乘積成長快，但有一部分是取代自家舊產品（推論）：最近一季公司總 ARR 只增 6%，Vision One SaaS 增 46%。價值取決於 Vision One 扣掉舊產品轉換、單價侵蝕與推論成本後還剩多少，以及營業費用能否慢於營收成長；管理層 FY2028 利益率目標 28% 不進模型。"')
 rd("rec", f'"投資建議："&{VB("rec")}&"（估值評等 "&{VB("vrate")}&"；收支合計 "&{T(VB("gate"), "#,##0.0")}&" 十億日圓，"&{VB("gatej")}&"）。條件式：在 Vision One 範圍、模組、單價成長依基準衰減、推論成本依 Tokenomics 市價與任務量假設的前提下成立；AI 增量被侵蝕吃掉或推論成本超出假設即失效。"')
 for i, t in enumerate(("Vision One 的營收＝受保護範圍 × 每範圍模組數 × 每模組單價（成長形式；公司未揭露單位數，以 ARR 代理）。",
                        "AI 淨效果＝AI 營收增量 − 單價侵蝕 − 推論成本，三情境分化。",
@@ -643,7 +643,7 @@ rd("l1", '"每 US$1M ARR 的 AI 任務數（tpm）：公司未揭露；可證偽
 rd("l2", '"Vision One 範圍、模組、單價成長拆解（s_b26／m_b26／p_b26）：公司未揭露；可證偽：公司揭露客戶數、每客戶 ARR、方案數。"')
 rd("l3", '"單價侵蝕（aier_A／B／C）：公司只說競爭與免費授權；可證偽：Vision One ARR 增速與每客戶 ARR 的背離。"')
 rd("l4", '"相對倍數 rel_mult（cm_adj）：兩讀數分歧大；主腿為 P/S 口徑；可證偽：本公司現行 P/S 相對值（Val 頁 rel）持續高於或低於 rel_mult；Sens 有 ps_only、psg_only、不夾範圍、舊法、low、high 六案。"')
-rd("l5", '"舊產品萎縮（gosh_*）與營業費用年增（opxg_*）：前者由公司 ARR 相減換算，後者 3% 沒有直接依據；可證偽：總 ARR 年增是否維持 5% 以上、營業費用年增是否低於營收年增。"')
+rd("l5", '"其餘業務萎縮（gosh_*）與營業費用年增（opxg_*）：前者由公司 ARR 相減換算，後者 3% 沒有直接依據；可證偽：總 ARR 年增是否維持 5% 以上、營業費用年增是否低於營收年增。"')
 rd("sp4", '""')
 rd("h_na", '"不適用說明"', formula=True)
 rd("na1", '"不適用：Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照：Trend Micro 不自建 AI 算力，AI 成本以向模型商購買的 token 計。"')

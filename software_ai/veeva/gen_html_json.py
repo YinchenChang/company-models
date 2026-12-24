@@ -128,7 +128,7 @@ S.append({"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@Recon!A{RCA[k]}", f"@Recon!B{RCA[k]}|{f}", f"@Recon!C{RCA[k]}|{f}", f"@Recon!D{RCA[k]}|{f}"] for k, f in (("ab_ps", "n2"), ("ab_tp", "n2"), ("ab_up", "sp1"))]},
     {"type": "note", "parts": ["@README!A19"]},
     {"type": "table", "caption": "換方法的對照（只作對照，不進目標價）", "head": ["項目", "加權目標價", "上檔空間", "評等"],
-     "rows": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|n2", f"@Val!C{VR[k]}|sp1", f"@Val!D{VR[k]}"] for k in ("alt_cur", "alt_dil", "alt_one")]},
+     "rows": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|n2", f"@Val!C{VR[k]}|sp1", f"@Val!D{VR[k]}"] for k in ("alt_ttm", "alt_six", "alt_ps", "alt_cur", "alt_dil", "alt_one")]},
     {"type": "table", "caption": "折現率與股數", "head": ["項目", "數值"],
      "rowgen": {"sheet": "Val", "rows": f"{vw['rf']}-{vw['sh_val']}", "cols": ["A", "B"], "fmts": ["", "n3"],
                 "row_fmt": {str(vw[k]): {"B": "p2"} for k in ("rf", "erp", "ke", "kd", "wacc", "ronic")} | {str(vw["tax"]): {"B": "p1"}, str(vw["g"]): {"B": "p1"}, str(vw["wd"]): {"B": "p2"},

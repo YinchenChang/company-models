@@ -18,11 +18,11 @@ ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC,,RONI
 tax,0.28,比例,Derived,0.25,0.3,"IFRS 有效稅率 FY2025 28.7%（2,944÷10,270，Form 20-F FY2025（SEC 0001104659-26-020058，2026-02） F-5）、2026 前 9 月 26.6%（SAP Quarterly Statement Q3 2026（6-K 附件 99.1，2026-10-21；SEC 0001104659-26-118617） p.13）；公司 non-IFRS 稅率指引約 29%（Interested-party，只作對照）",,稅率（用於 NOPAT 與稅前利益）,,tag;source
 w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
 ttm_g_eur,0.07930288000438446,比例,Derived,,,"TTM 2026Q3＝FY2025 36,800 − 9M25 27,116 ＋ 9M26 29,703＝39,387；TTM 2025Q3＝Q4 2024 9,377 ＋ 9M25 27,116＝36,493（Q4 2024 數字取自 Q4 2025 statement 2026-01-29 比較欄，經 nasdaq.com 鏡像）；相除",,對照：本公司 TTM 營收年增（歐元帳面；2026-09-30 對 2025-09-30；成長比取 2026-06-30 季，故與表列不同季）,,tag;source
-pg_crm,0.091,比例,Derived,,,https://stockanalysis.com/stocks/crm/forecast/（2026-12-24 擷取；賣方共識營收年增；資料商整理值，口徑未核）,,同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）,,tag;source
-pg_now,0.1839,比例,Derived,,,https://stockanalysis.com/stocks/now/forecast/（2026-12-24 擷取；賣方共識營收年增；資料商整理值，口徑未核）,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,tag;source
-pg_wday,0.1044,比例,Derived,,,https://stockanalysis.com/stocks/wday/forecast/（2026-12-24 擷取；賣方共識營收年增；資料商整理值，口徑未核）,,同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）,,tag;source
-pg_adbe,0.0524,比例,Derived,,,https://stockanalysis.com/stocks/adbe/forecast/（2026-12-24 擷取；賣方共識營收年增；資料商整理值，口徑未核）,,同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）,,tag;source
-pg_intu,0.0796,比例,Derived,,,https://stockanalysis.com/stocks/intu/forecast/（2026-12-24 擷取；賣方共識營收年增；資料商整理值，口徑未核）,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止）,,tag;source
+pg_crm,0.091,比例,Derived,,,賣方共識：https://stockanalysis.com/stocks/crm/forecast/（頁面 2026-12-15）：50.56B,,同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）,,tag
+pg_now,0.1869,比例,Derived,,,賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,tag
+pg_wday,0.1044,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/WDAY/analysis/（頁面 2026-11-01）：11.78B 對 10.67B，40 位；StockAnalysis 2026-12-21 擷取相同,,同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）,,tag
+pg_adbe,0.0524,比例,Derived,,,賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）,,同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）,,tag
+pg_intu,0.0796,比例,Derived,,,賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）,,tag
 rel_v1,0.4098159069889585,倍,Derived,,,方法 v1（2026-11-30 前）out/sap.json 舊值（git HEAD 版本）：PS 讀數 0.6435、PSG 讀數 0.2610（成長比 0.261＝本公司美元年增 4.4% ÷ 同業中位 17.0%，僅 2 家同業、2026-09-30 季）、geo_base 0.4098；已被方法 v2 取代（幣別口徑與成長比家數門檻），只作 Sens 對照，不進基準,,相對倍數：方法 v1 對照（舊 geo_base；Sens 用）,,tag
 erp_q4g,0.27,比例,Assumed,0.23,0.3,Q3 2026 年增 29%（Q2 25%、Q1 23%；固定匯率 Q3 28%）；Q4 2025 基期含匯率逆風（歐元走強），本季匯率轉為順風；判斷題,,Q4 2026 Cloud ERP Suite 營收年增（對 Q4 2025 實績）,,tag
 ext_q4g,0.09,比例,Assumed,0.04,0.12,Q3 2026 年增 10%（固定匯率 8%）、9M 9%,,Q4 2026 Extension Suite 營收年增,,tag

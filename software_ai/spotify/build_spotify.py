@@ -23,7 +23,7 @@ PXDATE = FN.PXDATE
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
 DATADATE = datetime.date(2026, 12, 21)
-BUILDDATE = datetime.date(2026, 12, 21)
+BUILDDATE = datetime.date(2026, 12, 24)
 FYE26 = datetime.date(2026, 12, 31)
 VDATE = os.environ.get("VDATE", "20261224")
 
@@ -177,6 +177,7 @@ inp("beta", "β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）",
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%", "", "0.0%")
 inp("kd_sp", "負債（租賃）成本相對無風險利率的利差", "%", 0.005, 0.01, 0.02, "Assumed", "只有租賃負債；租賃利率未逐筆查證", "", "0.0%")
 inp("g_tv", "永續成長率（名目）", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 規格第 3 節預設 3%（2–4%）", "", "0.0%")
+inp("tv_reinv", "終值是否扣再投資（1＝扣 g÷RONIC；0＝不扣）", "旗標", 0, 1, None, "Assumed", "規格預設 RONIC＝WACC：新投資不創造價值，每年約三成稅後營業利益用於再投資", "低案 0：Spotify 是輕資產（資本支出加租賃約占營收 0.7%），成長幾乎不需要投資，扣再投資偏保守；2026-12-24 獨立挑戰後新增，只作敏感度", "0")
 inp("rm_ps", "相對倍數 PS 讀數（歷史相對 PS 中位）", "倍", None, RMG["ps_reading"], None, "Derived", "software_ai/data/relmult_hist/out/spotify.json：ps_reading（窗口 20 季，同業 4 家）", "", "0.000")
 inp("rm_psgh", "相對倍數 PSG 歷史中位（未乘成長比）", "倍", None, RMG["psg_stats"]["median"], None, "Derived", "同上：psg_stats.median", "", "0.000")
 for k_, lab_ in (("pfg_nflx", "Netflix FY2027E（曆年）"), ("pfg_dis27", "Disney FY2027E（10 月制）"), ("pfg_dis28", "Disney FY2028E（10 月制）"), ("pfg_googl", "Alphabet FY2027E（曆年）"), ("pfg_meta", "Meta FY2027E（曆年）")):
@@ -812,7 +813,7 @@ VR["dh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
-for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝MAX(0, FY2032 NOPAT x (1 + g))（持續虧損不外推到永續）"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
+for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝MAX(0, FY2032 NOPAT x (1 + g))（持續虧損不外推到永續）"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − 再投資旗標 x g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
                ("tvsh", "永續價值占 EV（EV ≤ 0 時顯示 N/M）"), ("evf", "加權用企業價值 EV（下限 0＝MAX(0, EV)；G9 第 1 條，預設、可撤回：In 頁 ev_floor 改 0；原始讀數見 EV 列）"), ("ncash", "＋現金及短期投資（2026-09-30）"),
                ("lti", "＋長期投資（騰訊音樂股權等，公允價值）"), ("debt", "− 租賃負債（有息負債）"), ("eqv", "股權價值（百萬歐元）"), ("shv", "每股價值（美元，評價日；歐元每股 x EURUSD）"), ("shvf", "加權用每股價值（美元，評價日；以加權用 EV 計）"),
                ("nonop_ps", "其中非營運資產每股（美元；現金＋長期投資 − 租賃負債）"), ("dcf12", "DCF 情境價值推到 12 個月後（美元；加權用每股價值 x (1+ke) − 股利）"),
@@ -905,7 +906,7 @@ for s in "ABC":
     nsum = "+".join(f"{c}{VR[k]}" for k in NONOP_KEYS)
     put(V, f"{c}{VR['pvx']}", f"=SUM(DCF!{CL[3]}{D_['pv']}:{CL[9]}{D_['pv']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['nop33']}", f"=MAX(0,DCF!{CL[9]}{D_['nopat']}*(1+$B${VR['g']}))", None, None, "#,##0.0")
-    put(V, f"{c}{VR['tv']}", f"={c}{VR['nop33']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})", None, None, "#,##0.0")
+    put(V, f"{c}{VR['tv']}", f"={c}{VR['nop33']}*(1-{I('tv_reinv')}*$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['pvtv']}", f"={c}{VR['tv']}*DCF!{CL[9]}7*(1+$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
     put(V, f"{c}{VR['ev']}", f"={c}{VR['pvx']}+{c}{VR['pvtv']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['tvsh']}", f'=IF({c}{VR["ev"]}<=0,"N/M",{c}{VR["pvtv"]}/{c}{VR["ev"]})', None, None, "0.0%")
@@ -989,7 +990,7 @@ def ev_expr(m):
     parts = [f"SUM(DCF!{CL[3]}{DB['pv']}:{CL[4]}{DB['pv']})"]
     for c in yrs_c:
         parts.append(f"(({m})*PL!{c}{RBd['rev']}*(1-{I('tax')})+DCF!{c}{DB['da']}-DCF!{c}{DB['cx']}-DCF!{c}{DB['wc']})*DCF!{c}$7")
-    parts.append(f"({m})*PL!{CL[9]}{RBd['rev']}*(1-{I('tax')})*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)")
+    parts.append(f"({m})*PL!{CL[9]}{RBd['rev']}*(1-{I('tax')})*(1+Val!$B${VR['g']})*(1-{I('tv_reinv')}*Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)")
     return "+".join(parts)
 
 
@@ -1103,7 +1104,7 @@ for k, lab in (("pv", "股票薪酬加回的明確期現值（百萬歐元）"),
 for s_, c_ in zip("ABC", "BCD"):
     Rr, Dd = PR[s_], DR[s_]
     put(RC_, f"{c_}{SB['pv']}", "=" + "+".join(f"{I('sbc_pct')}*PL!{CL[j]}{Rr['rev']}*DCF!{CL[j]}$5*DCF!{CL[j]}$7" for j in range(3, 10)), None, None, "#,##0.0")
-    put(RC_, f"{c_}{SB['tv']}", f"={I('sbc_pct')}*PL!{CL[9]}{Rr['rev']}*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
+    put(RC_, f"{c_}{SB['tv']}", f"={I('sbc_pct')}*PL!{CL[9]}{Rr['rev']}*(1+Val!$B${VR['g']})*(1-{I('tv_reinv')}*Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
     put(RC_, f"{c_}{SB['eqv']}", f"=Val!{c_}{VR['eqv']}-Val!{c_}{VR['ev']}+IF({I('ev_floor')}=1,MAX(0,Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']}),Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']})", None, None, "#,##0.0")
     put(RC_, f"{c_}{SB['shv']}", f"={c_}{SB['eqv']}/{I('sh_val')}*{FXI}", None, None, "0.00")
     put(RC_, f"{c_}{SB['d12']}", f"={c_}{SB['shv']}*(1+Val!$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
@@ -1166,6 +1167,7 @@ SENS_DEF.append(("all_bull", "高", {"sg27": 0.09, "sg32": 0.07, "ag27": 0.07, "
 _T30 = {"sg27": 0.09, "sg32": 0.07, "ag27": 0.07, "ag32": 0.055, "opx32": 0.13}
 SENS_DEF.append(("tgt2030", "高", _T30, "公司 2030 目標達成：成長與營業費用率全取高值", "sg27＝0.09、sg32＝0.07、ag27＝0.07、ag32＝0.055、opx32＝0.13"))
 SENS_DEF.append(("tgt2030,prof", "高", {**_T30, "rel_adj": round(RM_PROF["geo"], 6)}, "公司 2030 目標達成，且相對倍數取獲利期窗口", f"同上＋rel_adj＝{RM_PROF['geo']:.3f}"))
+SENS_DEF.append(("tgt2030,noreinv", "高", {**_T30, "tv_reinv": 0}, "公司 2030 目標達成，且終值不扣再投資", "同 tgt2030＋tv_reinv＝0"))
 SENS_DEF.append(("ero_bear", "低", {"erm_B": 0.015, "era_B": 0.015}, "侵蝕組合案：情境 B 的訂閱數與 ARPU 侵蝕改用情境 C 值（erm_B＝era_B＝0.015）", "erm_B、era_B＝C 值"))
 SENS_DEF.append(("roy_bull", "高", {"drr_B": 0.006, "oc_d32": -0.019}, "版稅組合案：情境 B 版稅占比每年降 0.6 個百分點（A 值）且其他營收成本率取低值（drr_B＝0.006、oc_d32＝−0.019）", "drr_B＝0.006、oc_d32＝−0.019"))
 SENS_DEF.append(("rf_us", "低", {"rf": sg("rf_us")[1]}, f"美國 rf 版本：rf 改用美國 10 年期 {sg('rf_us')[1]:.2%}（{sg('rf_us')[3]}；初版基準）", f"rf＝{sg('rf_us')[1]}"))

@@ -113,6 +113,8 @@ EXTRA_CASES = [   # (標籤, 設定文字, 方向, [(鍵, 值)...], 鍵欄文字
     ("相對倍數＝現行相對值（股價對同業的倍數維持現狀；診斷案）", f"rel_mult＝{HI.PP_OWN / HI.PP['peer_median_ps']:.3f}", "高", [("rel_mult", HI.PP_OWN / HI.PP["peer_median_ps"])], "rel_mult+now"),
     ("相對倍數改用過去四季成長比：歷史相對倍數檔的 geo_base（v0.1 的做法）", f"rel_mult＝geo_base {HI.RM['geo_base']:.3f}", "高", [("rel_mult", HI.RM["geo_base"])], "rel_mult+ttm"),
     ("未歸屬 RSU 改用庫藏股法（只計淨增股數；未認列費用 29 億美元視為行權價款）", "rsu_dil＝20.075 − 2,900 ÷ 現價（約 2.4；基準全額 20.075）", "高", [("rsu_dil", "=MAX(0,20.075-2900/px)")], "rsu_dil+tsm"),
+    ("同業拿掉一家倍數高於中位的（拿掉哪一家結果相同；係數不變）", "ps_peer＝其餘六家中位", "低", [("ps_peer", "=MEDIAN(psp_crm,psp_adbe,psp_intu,psp_hubs,psp_sap,psp_team)")], "ps_peer+drop_hi"),
+    ("同業拿掉一家倍數低於中位的（拿掉哪一家結果相同；係數不變）", "ps_peer＝其餘六家中位", "高", [("ps_peer", "=MEDIAN(psp_now,psp_adbe,psp_intu,psp_hubs,psp_sap,psp_team)")], "ps_peer+drop_lo"),
     ("客戶員工數不因 AI 減少、也沒有按任務計價營收（AI 全部拿掉；診斷案）", "repl_A／B／C＝0；ai_rev_27＝0", "高", [("repl_A", 0.0), ("repl_B", 0.0), ("repl_C", 0.0), ("ai_rev_27", 0.0)], "repl_ABC+ai_rev_27+zero"),
     ("相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）", f"rel_mult＝psg_only {HI.RM['sens']['psg_only']:.3f}", "高", [("rel_mult", HI.RM["sens"]["psg_only"])], "rel_mult+psg_only"),
 ]
@@ -1066,7 +1068,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
         for j, v in enumerate(rw):
             f_(RD, f"{L_(j + 1)}{12 + i}", v)
     f_(RD, "A20", "版本要點", bold=True)
-    f_(RD, "A21", "版本沿革：v0.2（2026-12-24）：同業法每股改除以基本股數；稅率 25% 改 21%，與同業模型同口徑；相對倍數係數的成長比改為未來 12 個月並夾在自身歷史區間；命題與失效條件改寫。v0.1（2026-12-07）：新建（工作單 G16 第三批；樣板 servicenow/；市場輸入讀 " + HI.PXC["date"] + " 共用資料檔）。數值皆為本版輸入的函數。")
+    f_(RD, "A21", "版本沿革：v0.2（2026-12-24）：同業法每股改除以基本股數；稅率 25% 改 21%，與同業模型同口徑；相對倍數係數的成長比改為未來 12 個月並夾在自身歷史區間（同業成長與 ServiceNow、SAP 模型用同一組賣方共識）；命題與失效條件改寫。v0.1（2026-12-07）：新建（工作單 G16 第三批；樣板 servicenow/；市場輸入讀 " + HI.PXC["date"] + " 共用資料檔）。數值皆為本版輸入的函數。")
     f_(RD, "A22", "官方分部：單一應報導分部；營收線訂閱服務、專業服務；對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
     f_(RD, "A23", "推論成本讀 Tokenomics v22.5 快照（data/tokenomics_snapshot_v22.5.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/research_workday.md、facts_workday.csv、segments.json。")

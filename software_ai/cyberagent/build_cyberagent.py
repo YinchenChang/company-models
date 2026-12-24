@@ -223,6 +223,7 @@ inp("cb_face", "轉換公司債（2029 年到期，歐元日圓計價）面額�
 inp("cb_cp", "轉換公司債發行時轉換價格", "日圓", None, 1507.0, None, "Verified", "有價證券報告書 FY2025 p.100（株式の発行価格 1,507 圓）", "之後配息調整未取得；現價低於此值＝價外，視為債務")
 inp("cb_book", "轉換公司債計入債務的金額＝面額（2026-09-30）", "十億日圓", None, "=@@cb_face@@", None, "Derived", "同上列面額；帳面 40.217 含未攤銷溢價，到期償還的是面額", "v0.2 用帳面 40.217")
 inp("cb_conv", "轉換公司債是否視為轉換（現價 > 轉換價格＝1）", "旗標", None, "=IF(@@px@@>@@cb_cp@@,1,0)", None, "Derived", "價內才計入股數並從債務扣除（if-converted）；價外視為債務", "現價低於轉換價 1,507＝價外；Sens 另列轉換案", "0")
+inp("cb_mode", "DCF 的轉換公司債處理（1＝逐情境：該情境每股價值高於轉換價就視為轉換；0＝跟隨現價旗標 cb_conv）", "旗標", None, 1, None, "Derived", "持有人在價值高於轉換價時必然轉換；software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 9 條", "同業比較每股約 1,100 日圓，低於轉換價，照現價旗標當債務", "0")
 inp("sh_dil", "評價日稀釋股數＝發行 − 庫藏 ＋ 新株予約權 ＋ 轉換公司債（價內時）", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@+@@opt_n@@+@@cb_conv@@*@@cb_face@@*1000/@@cb_cp@@", None, "Derived", "DCF 與 Comparable 規格第 3 節", "股數：已公告回購 12.0 十億日圓（2026-11-12～2027-01-29）尚未執行，不入股數與現金（中性）", "#,##0.000")
 inp("sh_bas", "基本流通股數＝發行 − 庫藏（轉換公司債價內時加轉換股數）；Comparable 每股的分母", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@+@@cb_conv@@*@@cb_face@@*1000/@@cb_cp@@", None, "Derived", "software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 1 條：同業與歷史 P/S 的市值都用基本流通股數", "DCF 仍用稀釋股數", "#,##0.000")
 inp("cash0", "現金及預金（2026-09-30）− 已決議期末股利（含代收廣告款相關資金，未拆）", "十億日圓", None, f"={FV('現金及預金', '2026-09-30')}-{FV('期末股利總額（FY2026）', '2026-09-30')}", None, "Derived", "決算短信 BS：現金及預金 234.222；期末股利每股 20 日圓、共 10.142（2026-12-18 股東常會決議，12-21 發放；決算短信、有價證券報告書 FY2026 p.42）", "9 月底除息，現價日股價已不含這筆股利，現金要先扣；代理業務下現金含應付媒體款項的時間差，淨現金可能高估；應付帳款 100.8 十億日圓（FY2026）")
@@ -230,7 +231,7 @@ inp("debt0", "有息負債：短期＋一年內到期長期＋長期借入金＋
 inp("nd0", "淨有息負債＝有息負債 − 現金及預金（負值＝淨現金）", "十億日圓", None, "=@@debt0@@-@@cash0@@", None, "Derived", "上列兩列", "對照：公司簡報淨現金 135.6 十億日圓（定義未取得，Interested-party）", "#,##0.000")
 inp("nd_eff", "有效淨有息負債（轉換公司債價內時由債務扣除）", "十億日圓", None, "=@@nd0@@-@@cb_conv@@*@@cb_book@@", None, "Derived", "上列", "", "#,##0.000")
 inp("nci0", "非控制權益（帳面，2026-09-30）", "十億日圓", None, FV("非控制權益（帳面）", "2026-09-30"), None, "Verified", "https://irbank.net/E05072/081220261111572869/bs", "FY2026 非控制權益淨利 11.6 十億日圓；Cygames 等子公司之少數股權（構成未取得）；只扣一次（G8）")
-inp("nci_ev", "非控制權益占企業價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）", "比例", 0.145, "=@@nci_sh@@", 0.25, "Derived", "預測期每年的稅後淨利有 22% 分給非控制權益（FY2024／FY2025／FY2026＝21.6%／24.5%／21.2%），同一個 DCF 的企業價值就要扣同一個比例", "v0.3 取代「帳面 × 1.5」：舊法只等於非控制權益淨利的約 10 倍，而同一個 DCF 給全公司約 20 倍。低＝按約 14.5 倍本益比估非控制權益淨利 11.6 十億日圓；高＝FY2025 的比例取整", "0.0%")
+inp("nci_ev", "非控制權益占整個股權價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）", "比例", 0.145, "=@@nci_sh@@", 0.25, "Derived", "預測期每年的稅後淨利有 22% 分給非控制權益（FY2024／FY2025／FY2026＝21.6%／24.5%／21.2%），股權價值（含淨現金與投資證券）扣同一個比例；software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 8 條", "子公司 Cygames 自己持有大量淨資產（2025-09-30 淨資產 2,199 億日圓，少數股東 35.5%），所以淨現金不能全算給母公司股東；只按企業價值扣的結果見 Val 頁 0.9。低＝按約 14.5 倍本益比估非控制權益淨利 11.6 十億日圓；高＝FY2025 的比例取整", "0.0%")
 inp("ivs0", "投資有價證券（帳面，2026-09-30）", "十億日圓", None, FV("投資有價證券", "2026-09-30"), None, "Verified", "https://irbank.net/E05072/081220261111572869/bs", "含策略性持股與投資育成；只進 DCF 股權價值（P/S 市值已含）")
 inp("ivs_pct", "投資有價證券計入股權價值的比例", "%", 0.0, 0.5, 1.0, "Assumed", "其他有價證券 31.955 已按市價列帳；有市價的關係會社株式帳面 1.910、市價 7.871（多 5.960），其餘約 11.7 無市價（有價證券報告書 FY2026 p.82）。折半為判斷：變現稅負與策略性持股", "全額計入見高案；關係會社市價差約每股 12 日圓，未計入基準", "0%")
 
@@ -624,9 +625,9 @@ VR["dh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
-for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝FY2033 NOPAT ×（1 + g）"), ("tv", "永續價值＝NOPAT(FY2034)×(1 − g／RONIC)／(WACC − g)"),
-               ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"), ("tvsh", "永續價值占 EV"), ("nd", "− 有效淨有息負債（負值＝淨現金；轉換公司債價外視為債務）"), ("nci", "− 非控制權益（企業價值 × 占比）"),
-               ("ivs", "＋ 投資有價證券（帳面 × 計入比例）"), ("eqv", "股權價值"), ("shv", "每股價值（日圓，評價日）"), ("dcf12", "DCF 情境價值推到 12 個月後（× (1+ke) − 股利）")):
+for k, lab in (("ev0", "判斷用：轉換公司債當債務時的企業價值"), ("cbps", "判斷用：轉換公司債當債務時的每股價值（日圓，評價日）"), ("cbflag", "轉換公司債是否轉換（1＝轉換：不扣債、加股數、從債務權重移到股權權重）"), ("waccs", "本情境 WACC（轉換時的轉換公司債算股權）"), ("pvx", "明確期 FCFF 現值（含 stub；本情境 WACC）"), ("nop33", "FY2033 NOPAT＝FY2033 NOPAT ×（1 + g）"), ("tv", "永續價值＝NOPAT(FY2034)×(1 − g／RONIC)／(WACC − g)"),
+               ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"), ("tvsh", "永續價值占 EV"), ("nd", "− 淨有息負債（負值＝淨現金；該情境轉換時不含轉換公司債）"), ("nci", "− 非控制權益（企業價值＋淨現金＋投資證券，再 × 占比）"),
+               ("ivs", "＋ 投資有價證券（帳面 × 計入比例）"), ("shd", "每股除數（百萬股，稀釋；轉換時加轉換股數）"), ("eqv", "股權價值"), ("shv", "每股價值（日圓，評價日）"), ("dcf12", "DCF 情境價值推到 12 個月後（× (1+ke) − 股利）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", "0.1a 終值折現年數核對（G14 第 3 條：永續價值視為最後一個預測年度年底的價值）", BOLD); r += 1
@@ -687,8 +688,8 @@ put(V, f"A{r}", "0.9 做法換掉時的結果（不進目標價；評等由公�
 for j_, h_ in enumerate(["做法", "加權目標價", "上檔空間", "評等", "DCF 目標價", "Comparable 目標價"]):
     put(V, f"{L(j_+1)}{r}", h_, BOLD, HDR)
 r += 1
-for k, lab in (("x_new", "本版：DCF 按企業價值比例扣非控制權益，Comparable 不扣"), ("x_cmp", "Comparable 仍扣非控制權益帳面（舊做法）"), ("x_dcf", "DCF 仍只扣帳面 1.5 倍（舊做法）"), ("x_old", "兩條腿都用舊做法"),
-               ("x_eq", "非控制權益改扣整個股權價值的同一比例（子公司也有現金時）"), ("x_pe", "非控制權益改用公司自己的本益比估（FY2026 淨利 × 現價本益比）"),
+for k, lab in (("x_new", "本版：DCF 按整個股權價值的比例扣非控制權益，Comparable 不扣"), ("x_cmp", "Comparable 仍扣非控制權益帳面（舊做法）"), ("x_dcf", "DCF 仍只扣帳面 1.5 倍（舊做法）"), ("x_old", "兩條腿都用舊做法"),
+               ("x_eq", "非控制權益只按企業價值扣（淨現金全算母公司股東的；前次口徑）"), ("x_pe", "非控制權益改用公司自己的本益比估（FY2026 淨利 × 現價本益比；和 DCF 給全公司的倍數口徑不一致，只作參考）"),
                ("x_dts", "廣告分部直接用電通現行 P/S（不乘相對倍數）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 VR["x_gm"] = r; put(V, f"A{r}", "遊戲營收 FY2033E 對 FY2026 的累計增幅（情境 B）"); r += 1
@@ -704,7 +705,7 @@ put(V, f"B{VR['ke']}", f"=B{VR['rf']}+B{VR['beta']}*B{VR['erp']}", None, None, "
 put(V, f"B{VR['kd']}", f"={I('kd')}", None, None, "0.00%")
 put(V, f"B{VR['kdat']}", f"=B{VR['kd']}*(1-{I('tax')})", None, None, "0.00%")
 put(V, f"B{VR['emkt']}", f"={I('px')}*{I('sh_dil')}/1000", None, None, "#,##0")
-put(V, f"B{VR['dmkt']}", f"={I('debt0')}", None, None, "#,##0")
+put(V, f"B{VR['dmkt']}", f"={I('debt0')}-{I('cb_conv')}*{I('cb_book')}", None, None, "#,##0")
 put(V, f"B{VR['we']}", f"=B{VR['emkt']}/(B{VR['emkt']}+B{VR['dmkt']})", None, None, "0.0%")
 put(V, f"B{VR['wacc']}", f"=B{VR['we']}*B{VR['ke']}+(1-B{VR['we']})*B{VR['kdat']}", None, None, "0.00%")
 put(V, f"B{VR['ronic']}", f"=B{VR['wacc']}", None, None, "0.00%")
@@ -717,17 +718,26 @@ sh = I('sh_dil')
 shb = I('sh_bas')   # Comparable 每股的分母（規格第 5 節第 1 條）
 for s in "ABC":
     c = SC[s]; D_ = DR[s]; R = PR[s]
-    put(V, f"{c}{VR['pvx']}", f"=SUM(DCF!{CL[3]}{D_['pv']}:{CL[9]}{D_['pv']})", None, None, "#,##0.0")
-    put(V, f"{c}{VR['nop33']}", f"=DCF!{CL[9]}{D_['nopat']}*(1+$B${VR['g']})", None, None, "#,##0.0")
-    put(V, f"{c}{VR['tv']}", f"={c}{VR['nop33']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})", None, None, "#,##0.0")
-    put(V, f"{c}{VR['pvtv']}", f"={c}{VR['tv']}*DCF!{CL[9]}7*(1+$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
+    _w = f"{c}{VR['waccs']}"; L9 = CL[9]
+    put(V, f"{c}{VR['nop33']}", f"=DCF!{L9}{D_['nopat']}*(1+$B${VR['g']})", None, None, "#,##0.0")
+    # 轉換公司債逐情境判斷（規格第 5 節第 9 條）：先當債務算每股價值，高於轉換價就視為轉換；轉換後它是股權，資本權重同步移過去
+    put(V, f"{c}{VR['ev0']}", f"=SUM(DCF!{CL[3]}{D_['pv']}:{L9}{D_['pv']})+{c}{VR['nop33']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})*DCF!{L9}7*(1+$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
+    put(V, f"{c}{VR['cbps']}", f"=({c}{VR['ev0']}-{I('nd0')}+{c}{VR['ivs']})*(1-{I('nci_ev')})*1000/({I('sh_out')}-{I('sh_tsy')}+{I('opt_n')})", None, None, "#,##0.00")
+    put(V, f"{c}{VR['cbflag']}", f"=IF({I('cb_mode')}=1,IF({c}{VR['cbps']}>{I('cb_cp')},1,0),{I('cb_conv')})", None, None, "0")
+    put(V, f"{c}{VR['shd']}", f"={I('sh_out')}-{I('sh_tsy')}+{I('opt_n')}+{c}{VR['cbflag']}*{I('cb_face')}*1000/{I('cb_cp')}", None, None, "#,##0.0")
+    _e = f"({I('px')}*{c}{VR['shd']}/1000)"; _d = f"({I('debt0')}-{I('cb_book')})"
+    put(V, _w, f"=IF({c}{VR['cbflag']}=1,({_e}*$B${VR['ke']}+{_d}*$B${VR['kdat']})/({_e}+{_d}),$B${VR['wacc']})", None, None, "0.00%")
+    put(V, f"{c}{VR['pvx']}", "=" + "+".join(f"DCF!{CL[j_]}{D_['pv']}/DCF!{CL[j_]}7/(1+{_w})^DCF!{CL[j_]}6" for j_ in range(3, 10)), None, None, "#,##0.0")
+    put(V, f"{c}{VR['tv']}", f"={c}{VR['nop33']}*(1-$B${VR['g']}/{_w})/({_w}-$B${VR['g']})", None, None, "#,##0.0")
+    put(V, f"{c}{VR['pvtv']}", f"={c}{VR['tv']}/(1+{_w})^(DCF!{L9}6+0.5)", None, None, "#,##0.0")
     put(V, f"{c}{VR['ev']}", f"={c}{VR['pvx']}+{c}{VR['pvtv']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['tvsh']}", f"={c}{VR['pvtv']}/{c}{VR['ev']}", None, None, "0.0%")
-    put(V, f"{c}{VR['nd']}", f"=-{I('nd_eff')}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['nci']}", f"=-{c}{VR['ev']}*{I('nci_ev')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['nd']}", f"=-({I('nd0')}-{c}{VR['cbflag']}*{I('cb_book')})", None, None, "#,##0.0")
+    # 非控制權益按獲利占比扣整個股權價值（含淨現金與投資證券；規格第 5 節第 8 條）
+    put(V, f"{c}{VR['nci']}", f"=-({c}{VR['ev']}+{c}{VR['nd']}+{c}{VR['ivs']})*{I('nci_ev')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['ivs']}", f"={I('ivs0')}*{I('ivs_pct')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['eqv']}", f"={c}{VR['ev']}+{c}{VR['nd']}+{c}{VR['nci']}+{c}{VR['ivs']}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['shv']}", f"={c}{VR['eqv']}*1000/({sh})", None, None, "#,##0.00")
+    put(V, f"{c}{VR['shv']}", f"={c}{VR['eqv']}*1000/{c}{VR['shd']}", None, None, "#,##0.00")
     put(V, f"{c}{VR['dcf12']}", f"={c}{VR['shv']}*(1+$B${VR['ke']})^(({I('tp_date')}-{I('val_date')})/365)-{I('dps0')}*(({I('tp_date')}-{I('val_date')})/365)", None, None, "#,##0.00")
     for k_, seg_ in (("pm_media", "media"), ("pm_ad", "ad"), ("pm_game", "game"), ("pm_inv", "inv"), ("pm_adj", "adj")):
         put(V, f"{c}{VR[k_]}", f"=PL!{CL[3]}{R[seg_]}*(1-({I('tp_date')}-{I('fye')})/365)+PL!{CL[4]}{R[seg_]}*({I('tp_date')}-{I('fye')})/365", None, None, "#,##0.0")
@@ -774,9 +784,9 @@ CONFT = f'IF({GAPLV}>=2,"低信度：","")&"兩法讀數"&IF({GAPLV}=0,"同級",
 put(V, f"B{VR['conf']}", "=" + CONFT)
 put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_in"]}<0,OR(B{VR["valrate"]}="強力買進",B{VR["valrate"]}="買進")),"收支不足",B{VR["valrate"]})')
 put(V, f"B{VR['g_tot']}", f"=C{VR['pm_ps']}-C{VR['dcf12']}", None, None, "#,##0.00")
-put(V, f"B{VR['g_evd']}", f"=C{VR['dcf12']}*{sh}/1000-C{VR['nd']}-C{VR['nci']}-C{VR['ivs']}", None, None, "#,##0")
-put(V, f"B{VR['g_mult']}", f"=C{VR['pm_ev']}*1000/{shb}-B{VR['g_evd']}*1000/{sh}", None, None, "#,##0.00")
-put(V, f"B{VR['g_lev']}", f"=(C{VR['pm_nd']}+C{VR['pm_nci']})*1000/{shb}-(C{VR['nd']}+C{VR['nci']}+C{VR['ivs']})*1000/{sh}", None, None, "#,##0.00")
+put(V, f"B{VR['g_evd']}", f"=C{VR['dcf12']}*C{VR['shd']}/1000-C{VR['nd']}-C{VR['nci']}-C{VR['ivs']}", None, None, "#,##0")
+put(V, f"B{VR['g_mult']}", f"=C{VR['pm_ev']}*1000/{shb}-B{VR['g_evd']}*1000/C{VR['shd']}", None, None, "#,##0.00")
+put(V, f"B{VR['g_lev']}", f"=(C{VR['pm_nd']}+C{VR['pm_nci']})*1000/{shb}-(C{VR['nd']}+C{VR['nci']}+C{VR['ivs']})*1000/C{VR['shd']}", None, None, "#,##0.00")
 put(V, f"B{VR['g_time']}", 0, None, None, "#,##0.00")
 put(V, f"B{VR['g_sbc']}", 0, None, None, "#,##0.00")
 put(V, f"B{VR['g_chk']}", f"=B{VR['g_mult']}+B{VR['g_lev']}+B{VR['g_time']}-B{VR['g_tot']}", None, None, "#,##0.000")
@@ -810,11 +820,11 @@ put(V, f"B{VR['ai_tp']}", f"=B{VR['ai_B']}-D{VR['ai_B']}", None, None, "#,##0.0"
 V.column_dimensions["A"].width = 64; V.column_dimensions["E"].width = 70
 
 # 0.9 做法換掉時的結果
-_ncid = f"((({I('tpw_A')}*B{VR['nci']}+{I('tpw_B')}*C{VR['nci']}+{I('tpw_C')}*D{VR['nci']})*-1-1.5*{I('nci0')})*1000/{sh}*(1+B{VR['ke']})^(({I('tp_date')}-{I('val_date')})/365))"   # 舊做法（帳面 × 1.5）少扣的金額，換成目標時點每股
-_wn = lambda k_: f"({I('tpw_A')}*B{VR[k_]}+{I('tpw_B')}*C{VR[k_]}+{I('tpw_C')}*D{VR[k_]})"   # 情境加權
-_p12 = f"*1000/{sh}*(1+B{VR['ke']})^(({I('tp_date')}-{I('val_date')})/365)"
-_ncie = f"(-({_wn('nd')}+{_wn('ivs')})*{I('nci_ev')}{_p12})"   # 淨現金與投資證券也有同一比例屬少數股東
-_ncip = f"((-1*{_wn('nci')}-PL!{CL[2]}{PR['B']['nci']}*B{VR['px']}/PL!{CL[2]}{PR['B']['eps']}){_p12})"   # 用公司自己的本益比估少數股東的股權
+_grw = f"*(1+B{VR['ke']})^(({I('tp_date')}-{I('val_date')})/365)"
+_W = lambda f_: "((" + "+".join(f"{I('tpw_' + s_)}*({f_(SC[s_])})*1000/{SC[s_]}{VR['shd']}" for s_ in "ABC") + ")" + _grw + ")"   # 情境加權、換成目標時點每股（各情境用自己的股數）
+_ncid = _W(lambda c_: f"-{c_}{VR['nci']}-1.5*{I('nci0')}")   # 舊做法：只扣帳面 × 1.5
+_ncie = _W(lambda c_: f"({c_}{VR['nd']}+{c_}{VR['ivs']})*{I('nci_ev')}")   # 前次口徑：只按企業價值扣，淨現金與投資證券全歸母公司股東
+_ncip = _W(lambda c_: f"-{c_}{VR['nci']}-PL!{CL[2]}{PR['B']['nci']}*B{VR['px']}/PL!{CL[2]}{PR['B']['eps']}")   # 用公司自己的本益比估少數股東的股權
 _ncic = f"({I('nci0')}*1000/{shb})"
 _adsw = f"((({I('tpw_A')}*B{VR['pm_ad']}+{I('tpw_B')}*C{VR['pm_ad']}+{I('tpw_C')}*D{VR['pm_ad']})*(B{VR['x_dps']}-E{VR['pm_ad']}))*1000/{shb})"
 for k, d_, c_ in (("x_new", "0", "0"), ("x_cmp", "0", "-" + _ncic), ("x_dcf", _ncid, "0"), ("x_old", _ncid, "-" + _ncic), ("x_eq", _ncie, "0"), ("x_pe", _ncip, "0"), ("x_dts", "0", _adsw)):
@@ -829,10 +839,11 @@ put(V, f"B{VR['x_dps']}", "=Peers!$C$DPSROW", None, None, "0.000")
 for s_ in "ABC":
     c = SC[s_]
     put(V, f"{c}{VR['sb_pvx']}", f"=SUM(DCF!{CL[3]}{SBR[s_]['pv']}:{CL[9]}{SBR[s_]['pv']})", None, None, "#,##0.0")
-    nop = f"(DCF!{CL[9]}{DR[s_]['nopat']}+PL!{CL[9]}{PR[s_]['rev']}*{I('sbc_pct')}*(1-{I('tax')}))*(1+$B${VR['g']})"
-    tv = f"{nop}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})*DCF!{CL[9]}7*(1+$B${VR['wacc']})^(-0.5)"
-    put(V, f"{c}{VR['sb_ev']}", f"={c}{VR['sb_pvx']}+{tv}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['sb_shv']}", f"=({c}{VR['sb_ev']}+{c}{VR['nd']}+{c}{VR['nci']}+{c}{VR['ivs']})*1000/{sh}", None, None, "#,##0.00")
+    nop = f"PL!{CL[9]}{PR[s_]['rev']}*{I('sbc_pct')}*(1-{I('tax')})*(1+$B${VR['g']})"   # 只算加回部分；標準部分已在 EV
+    _w = f"{c}{VR['waccs']}"
+    tv = f"{nop}*(1-$B${VR['g']}/{_w})/({_w}-$B${VR['g']})/(1+{_w})^(DCF!{CL[9]}6+0.5)"
+    put(V, f"{c}{VR['sb_ev']}", f"={c}{VR['ev']}+({c}{VR['sb_pvx']}-SUM(DCF!{CL[3]}{DR[s_]['pv']}:{CL[9]}{DR[s_]['pv']}))+{tv}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['sb_shv']}", f"=({c}{VR['sb_ev']}+{c}{VR['nd']}+{c}{VR['ivs']})*(1-{I('nci_ev')})*1000/{c}{VR['shd']}", None, None, "#,##0.00")
     put(V, f"{c}{VR['sb_d12']}", f"={c}{VR['sb_shv']}*(1+$B${VR['ke']})^(({I('tp_date')}-{I('val_date')})/365)-{I('dps0')}*(({I('tp_date')}-{I('val_date')})/365)", None, None, "#,##0.00")
 put(V, f"B{VR['sb_tpd']}", f"={I('tpw_A')}*B{VR['sb_d12']}+{I('tpw_B')}*C{VR['sb_d12']}+{I('tpw_C')}*D{VR['sb_d12']}", None, None, "#,##0.00")
 put(V, f"B{VR['sb_tp']}", f"={I('w_dcf')}*B{VR['sb_tpd']}+(1-{I('w_dcf')})*B{VR['tpcomp']}", None, None, "#,##0.00")
@@ -902,7 +913,7 @@ put(RV, "A1", "RevDCF — 現價隱含什麼（情境 B 營收路徑；以封閉
 put(RV, "A2", "FCFF 對 FY2029–FY2033 營業利益率為線性，故以 m＝0 與 m＝1 兩個端點求 EV，線性內插到現價所需 EV。永續價值亦隨 FY2033 營業利益率線性變動。", None)
 RVR = {}
 r = 4
-for k, lab in (("px", "現價（日圓）"), ("eqt", "現價隱含股權價值（十億日圓）"), ("evr", "現價隱含企業價值 EV（十億日圓；加有效淨債務、減投資證券計入額，再除以 1 − 非控制權益占比）"),
+for k, lab in (("px", "現價（日圓）"), ("eqt", "現價隱含股權價值（十億日圓）"), ("evr", "現價隱含企業價值 EV（十億日圓；先除以 1 − 非控制權益占比，再加有效淨債務、減投資證券計入額）"),
                ("ev0", "EV(m＝0)"), ("ev1", "EV(m＝1)"), ("m1", "現價隱含 FY2029–FY2033 營業利益率"), ("m0", "模型情境 B FY2029–FY2033 平均營業利益率"),
                ("sps", "P/S 主腿：現價 ÷ 模型每股價值（現價／Comparable）"), ("smul", "P/S 主腿：現價隱含股權價值／目標時點 TTM 合併營收（倍）"), ("smod", "P/S 主腿：模型加總／同一營收（倍，含 rel_mult）"),
                ("rv0", "模型情境 B FY2029 營收（十億日圓）"), ("w0", "模型 WACC")):
@@ -911,7 +922,7 @@ RB = PR["B"]; DB = DR["B"]
 yrs_c = [CL[5], CL[6], CL[7], CL[8], CL[9]]
 put(RV, f"B{RVR['px']}", f"={I('px')}", None, None, "#,##0.00")
 put(RV, f"B{RVR['eqt']}", f"=B{RVR['px']}*{sh}/1000", None, None, "#,##0")
-put(RV, f"B{RVR['evr']}", f"=(B{RVR['eqt']}+{I('nd_eff')}-{I('ivs0')}*{I('ivs_pct')})/(1-{I('nci_ev')})", None, None, "#,##0")
+put(RV, f"B{RVR['evr']}", f"=B{RVR['eqt']}/(1-{I('nci_ev')})+{I('nd_eff')}-{I('ivs0')}*{I('ivs_pct')}", None, None, "#,##0")
 
 
 def ev_expr(m):
@@ -1042,7 +1053,8 @@ COMBO = {"@guide_all": ("opm_adj、opm27", f"opm_adj={_gd:.6f};opm27=0", "公司
          "@rel_psg_only": ("rel_media、rel_game", _cb("psg_only"), "相對倍數只用 PSG 讀數（兩組同時，psg_only）"),
          "@p_route": ("p_f、p_c、p_o、route_cheap", f"p_f={pf['Sol'][0]};p_c={pf['Sol'][1]};p_o={pf['Sol'][2]};route_cheap=0.7", "模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型"),
          "@w_dcf70": ("w_dcf", "w_dcf=0.7", "DCF 權重 70%（顯示評等翻轉點；其餘不變）"),
-         "@conv": ("cb_conv", "cb_conv=1", "轉換公司債視為轉換（價內假設；現價價外）：債務扣除、股數加 26.51 百萬股")}
+         "@conv": ("cb_conv", "cb_conv=1", "轉換公司債兩個方法都視為轉換：債務扣除、股數加 26.51 百萬股"),
+         "@cbdebt": ("cb_mode", "cb_mode=0", "轉換公司債三情境都當債務（前次口徑）")}
 for ck, (kt, vv_, lab_) in COMBO.items():
     SENS_DEF.append((ck, "聯動", vv_, lab_))
 r = 4
@@ -1104,7 +1116,7 @@ SE.column_dimensions["A"].width = 60
 RD = S["README"]
 BELOW = f'(COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"收支不足"))'
 put(RD, "A1", f'="CyberAgent（4751）個股模型 v{VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 "&TEXT({I("data_date")},"yyyy-mm-dd")&"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&"｜評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&"｜目標時點 "&TEXT({I("tp_date")},"yyyy-mm-dd")&"（本版未做先驗；Tokenomics 快照 {TKV}；單位經濟模組在 In 頁自建，v0.2 改讀 unit_economics）"')
-put(RD, "A2", f'="v0.3（2026-12-24，軟體線 43 檔目標價與論述檢查）：(1) 非控制權益兩條腿改用一致的做法：DCF 由帳面 × 1.5 改為企業價值 × "&TEXT({I("nci_ev")},"0%")&"（每年稅後淨利分給少數股東的比例）；Comparable 不再扣（P/S 的市值只含母公司股東，再扣是扣兩次）。(2) Comparable 每股改除以基本流通股數。(3) FY2027 營業利益率採公司預想（6.2%），FY2028 起回到 FY2026 分部利益率。(4) 稅前負債成本由 1.0% 改為公債殖利率加 0.6 個百分點，原值低於公債殖利率。(5) 新增對照：舊做法的結果、非控制權益改扣整個股權價值或改用本益比估的結果、廣告分部改用電通現行 P/S（Val 頁 0.9），以及遊戲成長率與 β 的評等分界（Recon 頁）。(6) β 補第二來源，兩來源 0.64 與 0.68 平均。各項對目標價的影響見資料夾 README。現在的分界：遊戲 FY2027 成長率 "&TEXT(Recon!C{RCR["sv_game"]},"0.0%")&" 以上為買進、以下為中立，模型用 "&TEXT({I("gmg27")},"0.0%")&"。市場輸入讀共用資料檔：data/px/{PXF}、data/market_params_{PX.DATE}.json、relmult_hist/out/{PPF}、relmult_hist/out/cyberagent.json（方法 {RM_METHOD}）。前一版 v0.2.1：現金扣期末股利、補一年內到期借入金、FY2026 分部改讀決算短信原檔。v0.2：Comparable 改分部 P/S 加總，同業與基準的判準在看結果前寫定。未做：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照、三層協調（不適用）。"')
+put(RD, "A2", f'="v0.3（2026-12-24，軟體線 43 檔目標價與論述檢查）：(1) 非控制權益兩條腿改用一致的做法：DCF 由帳面 × 1.5 改為整個股權價值 × "&TEXT({I("nci_ev")},"0%")&"（每年稅後淨利分給少數股東的比例；含淨現金）；Comparable 不再扣（P/S 的市值只含母公司股東，再扣是扣兩次）。(2) Comparable 每股改除以基本流通股數。(3) FY2027 營業利益率採公司預想（6.2%），FY2028 起回到 FY2026 分部利益率。(4) 稅前負債成本由 1.0% 改為公債殖利率加 0.6 個百分點，原值低於公債殖利率。(5) 新增對照：舊做法的結果、非控制權益只按企業價值扣或改用本益比估的結果、廣告分部改用電通現行 P/S（Val 頁 0.9），以及遊戲成長率與 β 的評等分界（Recon 頁）。(6) β 補第二來源，兩來源 0.64 與 0.68 平均。(7) 轉換公司債逐情境判斷：每股價值高於轉換價 1,507 日圓就視為轉換。各項對目標價的影響見資料夾 README。現在的分界：遊戲 FY2027 成長率 "&TEXT(Recon!C{RCR["sv_game"]},"0.0%")&" 以上為買進、以下為中立，模型用 "&TEXT({I("gmg27")},"0.0%")&"。市場輸入讀共用資料檔：data/px/{PXF}、data/market_params_{PX.DATE}.json、relmult_hist/out/{PPF}、relmult_hist/out/cyberagent.json（方法 {RM_METHOD}）。前一版 v0.2.1：現金扣期末股利、補一年內到期借入金、FY2026 分部改讀決算短信原檔。v0.2：Comparable 改分部 P/S 加總，同業與基準的判準在看結果前寫定。未做：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照、三層協調（不適用）。"')
 put(RD, "A3", "命題：AI 進入日本網路廣告代理後，每單位廣告營收的變化＝AI 帶來的營收增量（聊天介面廣告回收、優化帶動預算）減去營收侵蝕（搜尋查詢分流到聊天介面）減去向模型商購買的推論成本；廣告代理按毛額認列營收，邊際只是毛利率扣變動費用。以三情境檢驗淨效果的正負與大小。")
 put(RD, "A4", f'="核心問題：FY2033E 的 AI 淨效果（營業利益）在情境 A／B／C 分別為 "&TEXT(Val!B{VR["ai_B"]},"#,##0.0")&"／"&TEXT(Val!C{VR["ai_B"]},"#,##0.0")&"／"&TEXT(Val!D{VR["ai_B"]},"#,##0.0")&" 十億日圓；公司廣告分部營業利益率僅約 3.8%，AI 對整體利益的影響相對遊戲分部（營業利益占比最大）是否可忽略。"')
 put(RD, "A5", f'="投資建議："&Val!B{VR["rec"]}&"——在三情境權重 "&TEXT({I("tpw_A")},"0%")&"／"&TEXT({I("tpw_B")},"0%")&"／"&TEXT({I("tpw_C")},"0%")&"、分部 P/S 加總（Comparable 主腿；各組同業中位 P/S × 該組 rel_mult）的基準假設下；加權目標價 "&TEXT(Val!B{VR["tp"]},"#,##0.0")&" 日圓，上檔空間 "&TEXT(Val!B{VR["up"]},"+0.0%;-0.0%")&"（現價 "&TEXT({I("px")},"#,##0.0")&"，"&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤，Yahoo Finance 單一來源）；收支關卡："&Val!B{VR["gate_chk"]}&"。"')
@@ -1117,7 +1129,7 @@ put(RD, "A12", f'="重點觀察 6：收支關卡（FY2027–FY2031 FCFF 扣稅�
 put(RD, "A11", f'="橫幅："&Val!B{VR["rec"]}&"，加權目標價 "&TEXT(Val!B{VR["tp"]},"#,##0")&"（上檔 "&TEXT(Val!B{VR["up"]},"+0.0%;-0.0%")&"）；"&Val!B{VR["conf"]}&"。買進界線（現價 × 1.25）"&TEXT({I("px")}*1.25,"#,##0.0")&"、強力買進界線（× 1.5）"&TEXT({I("px")}*1.5,"#,##0.0")&"；Sens 中立 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"中立")&"／買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"買進")&"／強力買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力買進")&"／低於中立 "&{BELOW}&"。"')
 put(RD, "A46", f'="評等信度："&Val!B{VR["conf"]}&"（v0.1 差四級）。DCF 讀數 "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&"（上檔 "&TEXT((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1),"+0%;-0%")&"，"&IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.5,"強力買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>0.25,"買進",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.25,"中立",IF((Val!B{VR["tpdcf"]}/Val!B{VR["px"]}-1)>=-0.5,"放空","強力放空"))))&"區）、Comparable 讀數（分部 P/S 加總）"&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（上檔 "&TEXT(Val!B{VR["upc"]},"+0%;-0%")&"，"&IF(Val!B{VR["upc"]}>0.5,"強力買進",IF(Val!B{VR["upc"]}>0.25,"買進",IF(Val!B{VR["upc"]}>=-0.25,"中立",IF(Val!B{VR["upc"]}>=-0.5,"放空","強力放空"))))&"區）；加權後的"&Val!B{VR["rec"]}&"是兩者平均；上檔 "&TEXT(Val!B{VR["up"]},"+0.0%;-0.0%")&"，買進邊界 +25%、強力買進邊界 +50%。(1) 改法的效果：同日價下，v0.1 的單一全公司 P/S 讀數為 "&TEXT(Val!B{VR["s1_tp"]},"#,##0")&"，分部 P/S 加總為 "&TEXT(Val!B{VR["tpcomp"]},"#,##0")&"（"&TEXT(Val!B{VR["s1_d"]},"+#,##0;-#,##0")&" 日圓）：Game 組同業中位 P/S "&TEXT({I("psm_game")},"0.00")&" 高於 Media 組 "&TEXT({I("psm_media")},"0.00")&"，ゲーム分部占 TTM 營收約三成。(2) 不能讀成精確值的原因：廣告代理（約半數營收）按毛額認列、營業利益率 3.8%，同業 P/S 為淨額認列的平台與遊戲公司，本公司現行 P/S 只有同業加權中位的 "&TEXT(Val!B{VR["c_ratio"]},"0.00")&" 倍；分部沒有自己的市值，取不到分部歷史相對序列，兩組 rel_mult 都是全公司歷史相對倍數（Media "&TEXT({I("rel_media")},"0.000")&"、Game "&TEXT({I("rel_game")},"0.000")&"，Derived），把全公司的毛額折價也帶進ゲーム分部（可能低估），而 1.00 讀數（Assumed）會把折價全部拿掉（高估：與上述現行 P/S 比值矛盾）。兩個讀數的加權目標價：全公司相對倍數 "&TEXT(Val!B{VR["tp"]},"#,##0")&"、兩組皆 1.00 "&TEXT(Sens!D{SE_ROW_OF["@rel_one"]},"#,##0")&"、僅 Game 1.00 "&TEXT(Sens!D{SE_ROW_OF["@rel_one_game"]},"#,##0")&"（見 Sens）；證據分不出分部的真實相對倍數（資料性質：分部無市值），結論只能停在區間。(3) 買進的成立條件：加權目標價 ≥ "&TEXT({I("px")}*1.25,"#,##0.0")&" 日圓（現價 × 1.25；等於 Comparable "&TEXT(({I("px")}*1.25-Val!B{VR["tp"]})*2/Val!B{VR["tpcomp"]},"+0.0%;-0.0%")&" 或 DCF "&TEXT(({I("px")}*1.25-Val!B{VR["tp"]})*2/Val!B{VR["tpdcf"]},"+0.0%;-0.0%")&"）。區間穩健性（Sens 共 "&COUNTA(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]})&" 案）：中立 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"中立")&"、買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"買進")&"、強力買進 "&COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力買進")&"、低於中立 "&(COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"強力放空")+COUNTIF(Sens!$J${SE_ROWS[0]}:$J${SE_ROWS[-1]},"收支不足"))&"。分部相對倍數基準取全公司歷史相對倍數、1.00 只列 Sens，這與工作單第 7 節字面（取不到分部序列者用 1.00）不同，經主串同意。 (4) 重判觸發：取得分部市值或分部層級倍數；相對倍數納入電通；FY2027 第 1 季分部實績。"')
 put(RD, "A13", f'="情境分化依據：A／B／C 只在四個 AI 驅動分化——搜尋查詢分流占比（A "&TEXT({I("div_A")},"0%")&"／B "&TEXT({I("div_B")},"0%")&"／C "&TEXT({I("div_C")},"0%")&"，Assumed）、AI 優化帶動預算增幅（"&TEXT({I("lift_A")},"0.0%")&"／"&TEXT({I("lift_B")},"0.0%")&"／"&TEXT({I("lift_C")},"0.0%")&"）、被分流廣告由聊天介面廣告回收比例（"&TEXT({I("cap_A")},"0%")&"／"&TEXT({I("cap_B")},"0%")&"／"&TEXT({I("cap_C")},"0%")&"）、遊戲開發成本節省（"&TEXT({I("gsv_A")},"0.0%")&"／"&TEXT({I("gsv_B")},"0.0%")&"／"&TEXT({I("gsv_C")},"0.0%")&"）。依據：公司只揭露自建 AI 代理與開始販售 ChatGPT 廣告，無量化 AI 營收，無 token 量或代理任務量揭露；分化幅度為判斷，不是觀測值。其他分部成長三情境相同。"')
-put(RD, "A14", f'="與標準規格的偏離：(1) 永續成長率用 "&TEXT({I("g_tv")},"0.0%")&"（標準預設 3%），因日本名目成長與 JGB 10 年期 "&TEXT({I("rf")},"0.00%")&" 下 3% 偏高；(2) β "&TEXT({I("beta")},"0.00")&" 為 StockAnalysis 0.64 與 Investing.com 0.68 平均後的 Blume 調整；低 β 使 WACC 偏低（"&TEXT(Val!B{VR["wacc"]},"0.00%")&"），DCF 偏高，已在 Sens 列 β 高案 1.1；(3) 資產負債表取 2026-09-30，現價取 "&TEXT({I("px_date")},"yyyy-mm-dd")&"；(4) 非控制權益：DCF 腿扣企業價值的 "&TEXT({I("nci_ev")},"0%")&"（Derived；DCF 折的是 100% 合併現金流，分給少數股東的淨利比例就是要扣的比例）；P/S 主腿不扣（市值口徑只含母公司股東）；(5) 同業倍數為 Analogy，不含日本廣告代理（電通現行 P/S 只作對照，見 Val 頁 0.9）；rel_mult 取自 relmult_hist JSON 兩組（Media、Game）的 P/S／PSG 幾何平均，是全公司歷史相對倍數，不是分部自己的相對倍數（分部沒有市值，見資料夾 README 判準）；(6) 現金已扣 12-21 發放的期末股利 10.1 十億日圓；含代收廣告款相關資金（應付帳款 100.8 十億日圓），淨現金可能高估；(7) 股數：封面發行股數 − 庫藏 ＋ 新株予約權（FY2026 平均庫藏股法值）；轉換公司債現價價外視為債務；(8) 淨債務不含營業租賃（最低付款 35.1 十億日圓，不計入）；(9) 投資有價證券帳面 45.6 十億日圓以 50% 計入 DCF 股權價值（Assumed）。"')
+put(RD, "A14", f'="與標準規格的偏離：(1) 永續成長率用 "&TEXT({I("g_tv")},"0.0%")&"（標準預設 3%），因日本名目成長與 JGB 10 年期 "&TEXT({I("rf")},"0.00%")&" 下 3% 偏高；(2) β "&TEXT({I("beta")},"0.00")&" 為 StockAnalysis 0.64 與 Investing.com 0.68 平均後的 Blume 調整；低 β 使 WACC 偏低（"&TEXT(Val!B{VR["wacc"]},"0.00%")&"），DCF 偏高，已在 Sens 列 β 高案 1.1；(3) 資產負債表取 2026-09-30，現價取 "&TEXT({I("px_date")},"yyyy-mm-dd")&"；(4) 非控制權益：DCF 腿扣整個股權價值（含淨現金與投資證券）的 "&TEXT({I("nci_ev")},"0%")&"（Derived；DCF 折的是 100% 合併現金流，分給少數股東的淨利比例就是要扣的比例）；P/S 主腿不扣（市值口徑只含母公司股東）；(5) 同業倍數為 Analogy，不含日本廣告代理（電通現行 P/S 只作對照，見 Val 頁 0.9）；rel_mult 取自 relmult_hist JSON 兩組（Media、Game）的 P/S／PSG 幾何平均，是全公司歷史相對倍數，不是分部自己的相對倍數（分部沒有市值，見資料夾 README 判準）；(6) 現金已扣 12-21 發放的期末股利 10.1 十億日圓；含代收廣告款相關資金（應付帳款 100.8 十億日圓），淨現金可能高估；(7) 股數：封面發行股數 − 庫藏 ＋ 新株予約權（FY2026 平均庫藏股法值）；轉換公司債在 DCF 逐情境判斷（每股價值高於轉換價 1,507 日圓就視為轉換），現價口徑與同業比較仍當債務；(8) 淨債務不含營業租賃（最低付款 35.1 十億日圓，不計入）；(9) 投資有價證券帳面 45.6 十億日圓以 50% 計入 DCF 股權價值（Assumed）。"')
 put(RD, "A15", "不適用：Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照（CyberAgent 不自建算力，只向模型商購買推論，推論成本讀 Tokenomics 快照的市場價名稱）；三層協調（Coord 頁、C0、兩讀數）：非 Siliconomics 覆蓋。")
 put(RD, "A16", "已知限制（未找到）：廣告搜尋占比與媒體類別拆分、廣告分部毛利率、token 量與代理任務量、FY2027 營收與 EPS 共識、最近四季分部 EBITDA、第二來源現價與 β、博報堂 P/S、FY2024 分部的公司原表數字（回推值）、新株予約權履約價、J-ESOP 信託股（見 data/research_cyberagent.md 第 9 節）。")
 put(RD, "A17", "共通必修 G2 落實：(1) 每任務 token 無公司揭露可校準，維持 Assumed／Analogy 並標明。(2) 價格高案標上界，另列路由組合案例。(3) 分部營業利益率基準持平於 FY2026 實績，收斂只在 Sens。(4) 股數以封面為主來源。(5) 淨債務含轉換公司債（價外）；現金口徑見 A14(6)。(6) 非控制權益：DCF 腿扣一次、P/S 主腿不扣（v0.3）。(7) 預測不含特別損益與已公告但未執行的 12 十億日圓回購（中性）。")

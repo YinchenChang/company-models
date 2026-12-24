@@ -17,6 +17,16 @@ cvN31_px,483.98,US$/股,Verified,,,可轉債定價新聞稿（8-K 附件 99.2，
 cvN31_cap,820.3,US$/股,Verified,,,可轉債定價新聞稿（8-K 附件 99.2，2026-09-28）https://www.sec.gov/Archives/edgar/data/1640147/000164014726000043/exhibit992-pricingpressrel.htm：上限價 US$820.30（溢價 150%）,,可轉債 2031 組 capped call 上限價,,tag;source
 peer_ps,=Val!$B$@@PSMED@@,倍,Derived,,,讀 software_ai/data/relmult_hist/out/peer_ps_20261204_snowflake.json（價格日 2026-12-04；Derived）：8 家同業全部有值；逾期者：無；Sens 對照案＝資料庫最近一季（2026-06-30）中位 16.555,,同業中位 P/S（主腿；現價日市值÷TTM 營收；Val 頁表）,,tag;source
 rel_mult,=Val!$B$@@RELM@@,倍,Derived,=Val!$B$@@RELLO@@,=Val!$B$@@RELHI@@,讀 software_ai/data/relmult_hist/out/snowflake.json（2026-11-30 產生，v2）：base_source＝PS 與 PSG 兩讀數幾何平均（Derived）；低／高＝sens.low／sens.high（近 20 個財季 PS 與 PSG 相對值的區間）；Comparable 倍數為前瞻 P/S，與庫內 TTM P/S 相對值同為 P/S 口徑，直接套用,,相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PSG 兩讀數幾何平均）,,tag;source
+pg_ddog,0.23,比例,Derived,,,賣方共識：https://tikr.com/blog/datadog-sinks-13-as-flat-q4-revenue-outlook-overshadows-earnings-beat（2026-11-09，Q3 財報後；二手整理）；Yahoo 2026-10-24 為 22.64%；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：Datadog 2027E（曆年）,,tag
+pg_mdb,0.1985,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/MDB/analysis（頁面 2026-12-01 收盤）：3.63B 對 3.03B，36 位；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：MongoDB FY2028E（2028-01 止）,,tag
+pg_net,0.2871,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/NET/analysis（頁面 2026-10-20，財報前）；高於中位很多，更新不影響中位；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：Cloudflare 2027E（曆年）,,tag
+pg_crwd,0.2282,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/CRWD/analysis（頁面 2026-11-01，財報前）：7.38B 對 6.01B，50 位；目前就是中位；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：CrowdStrike FY2028E（2028-01 止）,,tag
+pg_now,0.1869,比例,Derived,,,賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位（與 Workday、SAP 模型同值）；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,tag
+pg_pltr,0.5037,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/PLTR/analysis（頁面 2026-10-24，財報前）；高於中位很多，更新不影響中位；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：Palantir 2027E（曆年）,,tag
+pg_estc,0.1463,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/ESTC/analysis（頁面 2026-12-24）：28 位；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：Elastic FY2028E（2028-04 止）,,tag
+pg_zs,0.1709,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/ZS/analysis（頁面 2026-12-01）：17.67% 與 16.50%；賣方預估整理值，賣方有評等與投行業務關係,,同業未來 12 個月營收年增：Zscaler FY2027E 與 FY2028E 平均（7 月底年度；併購標的，只供「放回」對照）,,tag
+pg_med,"=MEDIAN(pg_ddog,pg_mdb,pg_net,pg_crwd,pg_now,pg_pltr,pg_estc)",比例,Derived,,,上列七家中位（不含 Zscaler）；成長比的分母,,同業中位：未來 12 個月營收年增（七家）,,tag
+g_ntm,"=((DATE(2027,1,31)-px_date)*PL!F7+(365-DATE(2027,1,31)+px_date)*PL!G7)/365",比例,Derived,,,PL 頁標準損益表（情境 B）營收年增 × 現價日後 12 個月落在兩個年度的日數；與 DCF 用同一條營收路徑。未找到財報後的 Snowflake 賣方共識，FY2028 核心用量年增是 Assumed，所以這一邊的把握較低,,Snowflake 未來 12 個月營收年增（本模型情境 B）,,tag
 opx_a,=Q!$B$@@OPXA@@,US$M,Derived,500,1000,Q 頁迴歸（FY2022–FY2027 實績）：最近三點（FY2025、FY2026、LTM 至 Q3 FY27）的截距，原則 G3 第 1 條；「全期持平」（固定 0、變動＝最近四季營業費用率）為 Sens 下緣案例,,非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）,,tag;source
 opx_v,=Q!$B$@@OPXV@@,比例,Derived,0.4,=Q!$B$@@OPXV6@@,Q 頁迴歸：最近三點斜率；低案 0.40 較強規模經濟（假設）；高案＝六點全樣本斜率（Q 頁 opxv6；較弱的規模經濟）,,非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）,,tag
 sbc_a,=Q!$B$@@SBCA@@,US$M,Derived,800,1500,"Q 頁：最近兩點（FY2026 與最近四季）推得，使最近四季等於實績 1,669；v0.5 由三點迴歸截距改來，理由見 sbc_v；「全期持平」（占營收比固定為最近四季）為 Sens 下緣案例",,股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）,,tag

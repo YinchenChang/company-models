@@ -21,7 +21,7 @@ BUILDDATE = datetime.date(2026, 12, 24)
 FYE = datetime.date(2027, 3, 31)
 
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）。
-# 下列「MKT」區塊是建置程式唯一讀市場輸入之處；匯率 fx（In 頁）為 H1 FY2026 期間平均（公司揭露），不是現價日即期，維持原定義，不讀 FX_USDJPY。
+# 下列「MKT」區塊是建置程式唯一讀市場輸入之處；匯率：FY2026 用上半年平均（fx，公司揭露），FY2027 起用現價日即期（fx_fwd，讀 FX_USDJPY）。
 DATA = os.path.join(HERE, "..", "data")
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
 # ---- MKT 區塊開始 ----
@@ -82,7 +82,7 @@ PSROWS_N = {k_: [x for x in PSROWS if x[0] == k_] for k_ in SEGS}
 PSDB = {k_: PSJ[GN[k_]]["db_last_quarter"]["median"] for k_ in SEGS}
 # 全公司對「分部加權同業 P/S」的歷史中位（Sens 對照案）：逐季 Recruit 全公司 P/S ÷ Σ（權重 × 分部同業中位 P/S）；
 # 權重＝情境 B 目標時點 TTM 分部營收（十億日圓，Val 頁 C 欄）；sens_recruit.py 會比對基準活頁簿的實際值（相差 > 1% 即失敗）
-CO_W = {"hrt": 2149.3, "stf": 1879.1, "mmt": 604.5}
+CO_W = {"hrt": 2183.9, "stf": 1879.1, "mmt": 604.5}
 _ser = {k_: {r_["q"]: r_ for r_ in RMG[GN[k_]]["ps_series"]} for k_ in SEGS}
 _co = []
 for _q_ in _ser["mmt"]:
@@ -211,7 +211,8 @@ inp("nci_mult", "非控制權益估值倍數（帳面＝1）", "倍", 1.0, 1.0, 
 inp("bb_rem", "庫藏股授權餘額（上限 3,500 億日圓 − 累計買回 1,781.35 億；期限至 2027-03-31）", "十億日圓", None, (fv("bb_prog") - fv("bb_cum_1031")) / 1000, None, "Derived", E26 + "：2026-10-14 變更計畫；累計至 2026-10-31", "資訊列，不進公式：DCF 視買回為價值中性（以公平價買回不改每股價值）；已買回部分已反映在庫藏股（上列）與現金（2026-09-30）；10 月買回 4.65 億日圓（28,200 股）未調整", "#,##0.000")
 
 sec("B. 營收：HR Technology（命題模組：職缺 × 每職缺營收 ARPJ）")
-inp("fx", "日圓兌美元（FY2026 起；HR Technology 以美元計價後換算）", "日圓/US$", 140, fv("fx_h1_26"), 170, "Assumed", f"H1 FY2026 平均 159.2（Q1 159.38、Q2 159.19；Verified）凍結：這是公司揭露的期間平均匯率，不是現價日即期，維持原定義不隨現價日更新（G14 補充）；{FXC['date']} 即期 USDJPY {FXC['rate']:.2f}（software_ai/data/px/{PXF} FX_USDJPY）僅供對照，Sens 高案 170 涵蓋；證據邊界內不預測匯率，區間取 ±", "同時影響美元收入換算與推論成本", "0.0")
+inp("fx", "日圓兌美元：FY2026（公司揭露的上半年平均）", "日圓/US$", None, fv("fx_h1_26"), None, "Verified", "H1 FY2026 平均 159.2（Q1 159.38、Q2 159.19；公司簡報與決算短信）；全年沿用上半年平均", "只用於 FY2026；FY2027 起見 fx_fwd", "0.0")
+inp("fx_fwd", "日圓兌美元：FY2027 起（現價日即期，假設不變）", "日圓/US$", 140, FXC["rate"], 170, "Assumed", f"software_ai/data/px/{PXF} FX_USDJPY（{FXC['date']} 收盤）；假設匯率維持現價日水準，不預測匯率；低、高為區間假設", "2026-12-24 改：原全期凍結上半年平均 159.2；與 RELX 模型一致，未來年度一律用現匯。同時影響美元收入換算與推論成本", "0.0")
 inp("post26", "美國職缺數（日均付費職缺）年增：FY2026", "%", -0.05, -0.01, 0.01, "Interested-party", "公司 2026-11-11 更新的 FY2026 預期 −1%；實績 FY2025 −7%、H1 FY2026 −3%（Q2 −2%）（v0.2 基準 −2%）", "來源誘因：管理層指引", "0.0%")
 inp("post27", "美國職缺數年增：FY2027", "%", -0.08, -0.01, 0.04, "Assumed", "無證據：趨穩假設；區間含再降與回升", "", "0.0%")
 inp("post32", "美國職缺數年增：FY2032（FY2027→FY2032 線性）", "%", -0.02, 0.02, 0.05, "Assumed", "無證據：收斂到名目成長附近", "", "0.0%")
@@ -555,7 +556,7 @@ for s in "ABC":
             f["hrt_ero"] = f"=-{c}{R['hrt_b']}*{scn(s,'rep_hrt')}*{rr_}"
             f["hrt_inc"] = f"={c}{R['hrt_b']}*(1-{scn(s,'rep_hrt')}*{rr_})*{scn(s,'lift')}*{rr_}"
             f["hrt_usd"] = f"={c}{R['hrt_b']}+{c}{R['hrt_ero']}+{c}{R['hrt_inc']}"
-            f["fxr"] = f"={I('fx')}"
+            f["fxr"] = f"={I('fx') if first else I('fx_fwd')}"
             f["hrt"] = f"={c}{R['hrt_usd']}*{c}{R['fxr']}/1000"
             f["stf_b"] = f"={p}{R['stf_b']}*(1+{I('stf26') if first else path('stf27','stf32',c)})" if not first else f"={p}{R['stf']}*(1+{I('stf26')})"
             f["stf_ero"] = f"=-{c}{R['stf_b']}*{scn(s,'rep_stf')}*{rr_}"
@@ -572,8 +573,8 @@ for s in "ABC":
             f["ai_ero"] = f"={c}{R['hrt_ero']}*{c}{R['fxr']}/1000+{c}{R['stf_ero']}+{c}{R['mmt_ero']}"
             tokq = f"{I('tok_chat')}*{I('tok_mult')}"
             f["js_u"] = f"={I('js_u0')}*(1+{I('js_g')})^MAX(0,{t}-1)"
-            f["inf_js"] = f"={c}{R['js_u']}*{I('js_inter')}*12*{tokq}*{I('ptok_eff')}*{I('fx')}/1000000000"
-            f["inf_em"] = f"={I('em_n')}*{rr_}*{I('em_inter')}*12*{tokq}*{I('ptok_eff')}*{I('fx')}/1000000000"
+            f["inf_js"] = f"={c}{R['js_u']}*{I('js_inter')}*12*{tokq}*{I('ptok_eff')}*{c}{R['fxr']}/1000000000"
+            f["inf_em"] = f"={I('em_n')}*{rr_}*{I('em_inter')}*12*{tokq}*{I('ptok_eff')}*{c}{R['fxr']}/1000000000"
             f["inf"] = f"={c}{R['inf_js']}+{c}{R['inf_em']}"
             f["ai_net"] = f"={c}{R['ai_inc']}+{c}{R['ai_ero']}-{c}{R['inf']}"
             f["ai_oi"] = (f"={c}{R['hrt_inc']}*{c}{R['fxr']}/1000*{I('m_inc')}+{c}{R['hrt_ero']}*{c}{R['fxr']}/1000*{I('m_lost')}"
@@ -1110,7 +1111,8 @@ COMBO = {"@ps_db": ("psm_hrt、psm_stf、psm_mmt", ";".join(f"psm_{k}={PSDB[k]}"
          "@rel_v01_old": ("rel_hrt、rel_stf、rel_mmt", f"rel_hrt={RMSEG['hrt']['geo_base']};rel_stf=1.0;rel_mmt={RMSEG['mmt']['geo_base']}", "舊口徑對照（修正前 v0.1）：HR Technology、MMT 取全公司歷史讀數、Staffing 1.00（重複扣除，非採用值）"),
          "@cost_prop": ("c_h2、cg27、cg32", "c_h2=0.12;cg27=0.10;cg32=0.06", "HR Technology 成本隨營收成長（不享規模經濟，G3 第 1 條下緣：近似全期持平利益率）"),
          "@ptok_price": ("ptok、arpj_shift", f"ptok={tk_sol};arpj_shift=0.02", "價格與成本聯動：token 價格取 Sol 級（高案），同時 ARPJ 年增 +2 個百分點（成本轉嫁）"),
-         "@ptok_route": ("ptok、route_cheap", f"ptok={tk_sol};route_cheap=0.7", "模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型")}
+         "@ptok_route": ("ptok、route_cheap", f"ptok={tk_sol};route_cheap=0.7", "模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型"),
+         "@ai_zero": ("rep_*、lift_*、js_u0、em_n", ";".join([f"{k}_{x}=0" for k in ("rep_hrt", "lift", "rep_stf", "rep_mmt") for x in "ABC"] + ["js_u0=0", "em_n=0"]), "AI 影響全部歸零（人力替代、AI 增量與代理推論成本；三情境同時）")}
 for ck, (kt, vv_, lab_) in COMBO.items():
     SENS_DEF.append((ck, "聯動", vv_, lab_))
 r = 4
@@ -1189,8 +1191,8 @@ def _sc2(key):
 DIAG_PARTS = diag_recruit.parts(dict(E=E, T=T, Vb=Vb, I=I, sc=_sc2, px=_pxv, co_med=CO_MED, reverse=(SENS or {}).get("reverse"), RVR=RVR, PS0=PS0, PSN=len(PSROWS)))
 put(RD, "A1", FM("Recruit Holdings（6098）個股模型 v", VER, "｜build_id ", E(f"Sens!D{SE_BID}"), "｜資料截止日 ", E(T(I("data_date"), "yyyy-mm-dd")), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", E(T(I("px_date"), "yyyy-mm-dd")),
                  "｜評價日 ", E(T(I("val_date"), "yyyy-mm-dd")), "｜目標時點 ", E(T(I("tp_date"), "yyyy-mm-dd")), f"（本版未做先驗；Tokenomics 快照 {TKV}；單位經濟模組在 In 頁自建，待 unit_economics 擴充）"))
-put(RD, "A2", FM("v0.3 要點（2026-12-24，全面複核）：HR Technology 三個區域的 FY2026 成長改用公司 11-11 指引；現金改用公司定義的 Gross cash；9-30 至評價日的自由現金流滾入淨現金；同業法不扣非控制權益、改除基本股數。2026-11-18 宣布出售學習事業（スタディサプリ，2027-04-01 交割，金額未公布）未入模型。v0.2 要點（G14，2026-12-03）：(1) 市場輸入全批統一改讀共用資料檔，建置程式不寫死：現價 data/px/", PXF, "、rf data/market_params_", PX.DATE, ".json（日本 10 年期，", RFDATE.isoformat(), "）、同業現價 P/S relmult_hist/out/", PPF, "、歷史相對倍數 relmult_hist/out/recruit.json（方法 ", RM_METHOD, "）；現價日 ", PXDATE.isoformat(), "（v0.1 為 2026-11-27）。",
-                 "匯率 fx 為 H1 FY2026 期間平均 159.2（公司揭露，定義不動，不隨現價日更新）。(2) 終值折現年數已量測：模型 ", E(T(Vb("tvyr_m"), "0.0000")), " 年，評價日到 FY2032 年度年底 ", E(T(Vb("tvyr_c"), "0.0000")), " 年，差只因兩個閏日，未修改（Val 頁 0.1a）。(3) 財報實績：截至 2026-12-24 無新季度實績（最新為 FY2026 第 2 季決算 2026-11-11；第 3 季 2026-12-31 才結束），未滾入。",
+put(RD, "A2", FM("v0.3 要點（2026-12-24，全面複核）：HR Technology 三個區域的 FY2026 成長改用公司 11-11 指引；現金改用公司定義的 Gross cash；9-30 至評價日的自由現金流滾入淨現金；同業法不扣非控制權益、改除基本股數；FY2027 起的美元營收改用現價日即期匯率換算。2026-11-18 宣布出售學習事業（スタディサプリ，2027-04-01 交割，金額未公布）未入模型。v0.2 要點（G14，2026-12-03）：(1) 市場輸入全批統一改讀共用資料檔，建置程式不寫死：現價 data/px/", PXF, "、rf data/market_params_", PX.DATE, ".json（日本 10 年期，", RFDATE.isoformat(), "）、同業現價 P/S relmult_hist/out/", PPF, "、歷史相對倍數 relmult_hist/out/recruit.json（方法 ", RM_METHOD, "）；現價日 ", PXDATE.isoformat(), "（v0.1 為 2026-11-27）。",
+                 "匯率 FY2026 用公司揭露的上半年平均 159.2，FY2027 起用現價日即期（fx_fwd）。(2) 終值折現年數已量測：模型 ", E(T(Vb("tvyr_m"), "0.0000")), " 年，評價日到 FY2032 年度年底 ", E(T(Vb("tvyr_c"), "0.0000")), " 年，差只因兩個閏日，未修改（Val 頁 0.1a）。(3) 財報實績：截至 2026-12-24 無新季度實績（最新為 FY2026 第 2 季決算 2026-11-11；第 3 季 2026-12-31 才結束），未滾入。",
                  "(4) rel_mult 三分部維持 1.00（Assumed），分部相對倍數 v2 讀數只列 Peers 與 Sens 對照；ERP 低／高案例仍在 Sens。(5) 影響拆解見資料夾 README。前版要點：v0.1（G11，2026-11-29）第二批新次產業樣板（人資）。命題＝人力替代率 × 招聘量：HR Technology 以美國日均職缺 × ARPJ（原型 A 變形）驅動，AI 配對提高每職缺營收為增量、企業少招人與 AI 代理繞過為侵蝕；Staffing 為原型 L；MMT 簡化。",
                  "分部依最新口徑（HR Technology、Staffing、MMT；2025-04-01 起 HR Solutions 移入 HR Technology、Matching & Solutions 更名 MMT，FY2024、FY2025 為公司重編值，FY2023 為舊口徑）。Comparable 主腿＝分部同業 P/S × rel_mult（三分部皆取 1.00，理由見 In 頁）；DCF 與 Comparable 各 50%，三情境只在 AI 驅動分化。未做項目：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照（不適用）、三層協調（不適用）、EV／EBITDA 同業對照列（未取同業 EBITDA）。"))
 put(RD, "A3", "命題：AI 進入招聘與人力服務後，每單位營收的變化＝AI 帶來的營收增量（AI 配對提高每職缺營收 ARPJ）減去營收侵蝕（企業少招人、AI 代理繞過付費曝光、派遣與安置時數被取代、MMT 流量被分流）減去向模型商購買的推論成本；本模型以三情境檢驗淨效果的正負與大小。人力替代率與招聘量是承重變數。")
@@ -1243,7 +1245,7 @@ for j, h in enumerate(["風險", "是否建模", "理由", "觀察指標"]):
 RISKS = [("求職者 AI 代理大量自動投遞、雇主 AI 篩選繞過付費職缺", "是（HR Technology 人力替代率）", "公司法說會口頭提及，無統計", "美國職缺與 ARPJ 年增、Sponsored Jobs 營收占比"),
          ("白領派遣與安置被 AI 取代", "是（Staffing 替代率）", "歐美澳 H1 +18%（含匯率）尚無替代跡象", "歐美澳年增對 Randstad、Manpower"),
          ("推論成本上升", "是", "讀 Tokenomics 市場價；高案 Sol 級", "代理使用者數與互動次數"),
-         ("匯率（日圓兌美元；約四成營收與近六成 EBITDA+S 為美元計價）", "否（凍結 159.2，Sens fx 160±）", "證據邊界內不預測匯率", "USD／JPY"),
+         ("匯率（日圓兌美元；約四成營收與近六成 EBITDA+S 為美元計價）", "否（FY2026 用上半年平均、FY2027 起用現價日即期；Sens fx_fwd 140／170）", "證據邊界內不預測匯率", "USD／JPY"),
          ("庫藏股與資本回報", "否（價值中性）", "授權餘額 1,718.65 億日圓至 2027-03-31；以公平價買回不改每股價值，已買回部分已反映在庫藏股與現金", "股數、現金與買回進度"),
          ("MMT 的送客流量被 AI 代理分流", "是（MMT 分流，小幅）", "公司未揭露流量", "Lifestyle、Housing 年增")]
 for i_, rowv in enumerate(RISKS):

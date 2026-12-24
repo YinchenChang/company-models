@@ -1,6 +1,6 @@
 {
- "fingerprint": "477ce146b7be",
- "build_id": "sap-v0.3-477ce146b7be",
+ "fingerprint": "8b5f95bdf9e9",
+ "build_id": "sap-v0.3-8b5f95bdf9e9",
  "base_tp": 172.227843398257,
  "base_dcf": 206.497156414538,
  "base_rec": "中立",
@@ -980,9 +980,18 @@
   {
    "key": "cm_adj",
    "side": "PS",
-   "label": "相對倍數僅 PS 讀數（ps_only）",
-   "setting": "相對倍數僅 PS 讀數（ps_only）",
+   "label": "相對倍數僅 PS 讀數（ps_only，不看成長）",
+   "setting": "相對倍數僅 PS 讀數（ps_only，不看成長）",
    "tp": 145.482265712805,
+   "dcf": 206.497156414538,
+   "rec": "中立"
+  },
+  {
+   "key": "cm_adj",
+   "side": "共識成長",
+   "label": "成長比的 SAP 一邊改用 2027 年賣方共識 11.8%（SAP 官網彙整，2026-11-10；DCF 不變）",
+   "setting": "成長比的 SAP 一邊改用 2027 年賣方共識 11.8%（SAP 官網彙整，2026-11-10；DCF 不變）",
+   "tp": 174.57060962319,
    "dcf": 206.497156414538,
    "rec": "中立"
   },

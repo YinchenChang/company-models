@@ -18,7 +18,7 @@ tax,0.225,比例,Interested-party,0.21,0.24,"公司 2026 指引 GAAP 與調整�
 wacc_adj,0.0,比例,Assumed,-0.01,0.01,DCF 標準規格 v1.1.4 第 4 節：WACC ±1 點敏感度；基準 0,,WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨之平移）,,tag
 tv_alt,0,0／1,Assumed,0,1,DCF 標準規格 v1.1.4 第 4 節替代法；替代法不假設再投資率，只作對照,,終值方法開關：0＝NOPAT×(1+g)×(1−g/RONIC)（基準）；1＝最後預測年度 FCFF×(1+g)（替代法；Sens 用）,,tag
 w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
-rel_one,1.0,倍,Assumed,,,對照案；基準為量測值 1.087,,相對倍數：＝1.00 對照（Sens 用；非量測值）,,tag;source
+rel_one,1.0,倍,Assumed,,,對照案；基準為量測值 1.019,,相對倍數：＝1.00 對照（Sens 用；非量測值）,,tag;source
 elim_pct,0.0142,比例,Derived,,,"9M 2026 159÷（3,912＋1,606＋1,992＋3,723）＝1.42%；FY2025 200÷13,789＝1.45%（Derived；沖銷主要是 MI 向 Ratings 支付的資料使用費）",,分部間沖銷占分部營收合計（FY2027 起）,,tag
 cc9,113,US$M,Verified,,,S&P Global Q3 2026 業績新聞稿（8-K 附件 99.1，2026-10-27；SEC 0000064040-26-000053） Exhibit 5：Adjusted corporate unallocated expense 113,,公司未分配費用（調整後）：2026 前三季,,tag;source
 cc_q4,50,US$M,Assumed,35,60,公司 2026 指引調整後 160–170（Interested-party）→ Q4 隱含 47–57；Q4 2025 重編 48；取 50,,公司未分配費用（調整後）：Q4 2026（假設）,,tag

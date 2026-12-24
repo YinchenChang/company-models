@@ -72,12 +72,30 @@ def _alt_peers():
     sets = [("p4", "Fortinet 模型那組換成 ZS 看的 4 家（PANW、CRWD、FTNT、CHKP）", P7[:4]), ("xCRWD", "7 家拿掉 CRWD（併購買方）", [q for q in P7 if q != "CRWD"]), ("xFTNT", "7 家拿掉 FTNT", [q for q in P7 if q != "FTNT"])]
     res = rm.analyse("zscaler_alt", "ZS", {"all": P7, **{k: q for k, _, q in sets}})[0]
     if abs(res["groups"]["all"]["geo_base"] - RELG["geo_base"]) > 1e-9: raise SystemExit("共用庫重算的 7 家係數與 out/zscaler.json 不同")
+    res["groups"]["all"] = _org(res["groups"]["all"], rm)
     out = []
     for k, lab, q in sets:
-        g = res["groups"][k]; st = g["ps_stats"]
+        g = _org(res["groups"][k], rm); st = g["ps_stats"]
         out.append(dict(key=k, label=lab, peers=q, ps_med=statistics.median([PSG["peers"][x] for x in q]), geo=g["geo_base"], rel=min(max(g["geo_base"], st["min"]), st["max"]), lo=st["min"], hi=st["max"]))
-    return out
-ALT = _alt_peers()
+    return out, res["groups"]["all"]
+# 2026-12-24（獨立挑戰後；規格第 5 節第 4 條）：成長比兩邊都剔除併購。本公司用不含 Red Canary 的 ARR 年增 20.4%（3,630÷3,015−1，營收口徑未揭露，以 ARR 代理）；
+# 同業 PANW 用不含 CyberArk、Chronosphere 的營收年增 14.4%（FY2026 營收 11,480 − 併入後貢獻 930，10-K 附註 8；FY2025 9,221）。其餘同業的併購金額小或未揭露，沿用近四季。
+OWN_G, PEER_G = 3630 / 3015 - 1, {"PANW": (11480 - 930) / 9221 - 1}
+def _org(g, rm):
+    import copy, statistics
+    g = copy.deepcopy(g); gr = g["growth_ratio"]; q = gr["quarter"]; gg = {}
+    for t in gr["peers_used"]:
+        gg[t] = PEER_G.get(t) or next(x["g"] for x in rm.build_points(t, True)["pts"] if str(x["qe"]) == q)
+    m = statistics.median(gg.values()); k = OWN_G / m / gr["value"]
+    gr.update(company_g_raw=gr["company_g"], value_raw=gr["value"], company_g=OWN_G, peer_median_g=m, value=OWN_G / m)
+    g["geo_raw"] = g["geo_base"]
+    g["psg_reading"] *= k; g["geo_base"] *= k ** 0.5
+    for x in ("low", "high"): g["sens"][x] *= k ** 0.5
+    for x in ("psg_only", "psg_low", "psg_high"): g["sens"][x] *= k
+    g["divergence"] = abs(g["psg_reading"] / g["ps_reading"] - 1); g["divergence_gt_30pct"] = g["divergence"] > 0.30
+    g["base_source"] = "PS 與 PSG 兩讀數幾何平均；成長比兩邊剔除併購（Derived）"
+    return g
+ALT, RELG = _alt_peers()
 OUTNAME = f"{VDATE}_Zscaler個股模型_v{VER}.xlsx"
 TKJ = os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json")
 TK = json.load(open(TKJ, encoding="utf-8"))
@@ -237,7 +255,7 @@ inp("ps_date", "同業 P/S 目標價格日", "日期", None, D.strptime(PXD, "%Y
 _stale = "、".join(PSG["stale"]) or "無"
 for tk, nm, kps, kpe, pev, pdt, psrc in PEERS:
     inp(kps, f"同業 P/S {nm}（{tk}；價格日 {PS_DATE[tk]}）", "x", None, PSG["peers"][tk], None, "Derived", SRC["PSF"], f"股權口徑（市值÷最新 TTM 營收）；價格日 {PS_DATE[tk]}，與現價日相差 {NSTALE[tk]} 個交易日" + ("；逾期（相差超過 2 個交易日）" if NSTALE[tk] > 2 else "；未逾期") + ("；收購方，價格受併購交易影響" if tk == "CRWD" else ""), "", "0.00")
-inp("rel_adj", "相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）", "x", "=rel_lo", "=rel_med", "=rel_hi", "Derived", "共用庫 software_ai/data/relmult_hist/out/zscaler.json（" + RELJ["generated"] + "）的 geo_base；base_source：" + RELG["base_source"] + "；同業 " + "、".join(RELG["peers"]) + "；RelHist 頁逐點", "基準＝PS 與 PSG 兩讀數的幾何平均；低／高＝共用庫 sens.low／sens.high；ps_only、psg_only 另列 Sens 案；列入承重輸入（第 18 條）", "", "0.00")
+inp("rel_adj", "相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）", "x", "=rel_lo", "=rel_med", "=rel_hi", "Derived", "共用庫 software_ai/data/relmult_hist/out/zscaler.json（" + RELJ["generated"] + "）；成長比兩邊剔除併購（本公司用不含 Red Canary 的 ARR 年增 20.4%，PANW 用不含 CyberArk 與 Chronosphere 的 14.4%）；base_source：" + RELG["base_source"] + "；同業 " + "、".join(RELG["peers"]) + "；RelHist 頁逐點", "基準＝PS 與 PSG 兩讀數的幾何平均；低／高＝共用庫 sens.low／sens.high；ps_only、psg_only 另列 Sens 案；列入承重輸入（第 18 條）", "", "0.00")
 
 sec("G. 只作對照的公司指引與共識（不進模型；指引為 Interested-party，只作參照，不作基準值）")
 for k, it, u, v, f in [
@@ -277,7 +295,7 @@ inp("dl_val", "公告隱含每股價值（2026-11-20 CRWD 收盤）", "US$", Non
 inp("dl_crwd", "CRWD 收盤價（" + PXD + "）", "US$", None, CRWD_CL, None, "Verified", ("StockAnalysis.com CRWD 報價頁 https://stockanalysis.com/stocks/crwd/（Nov 27, 2026, 1:00 PM EST；前收 209.30）；歷史價頁 https://stockanalysis.com/stocks/crwd/history/（11-20 收盤 229.44，× 1.135＝260.41，與公告值一致；11-27 收盤 217.20）" if MKT_OLD else "software_ai/data/px/closes_" + PX.DATE + ".csv（代號 CRWD；Yahoo Finance 日線收盤，未還原股利）；2026-11-20 收盤 229.44 × 1.135 ＝ 260.41 與公告值一致（上一版 StockAnalysis 歷史價頁）；上一版 11-27 收盤 217.20"), ("半日交易收盤；兩個頁面（報價頁、歷史價頁）同值，同一資料商" if MKT_OLD else "共用資料檔單一來源，非交易所原始資料"), "", N2)
 inp("dl_unaff", "ZS 未受干擾價格（2026-11-20 收盤；Derived）", "US$", None, 194.34, None, "Derived", "facts_zscaler.csv：併購隱含價 260.41 ÷ 1.34（溢價約 34%）反推，ZS 8-K 附件 99.1（accession 0001193125-26-471211）", "溢價為四捨五入，誤差約 ±0.5；未取得 11-20 原始收盤", INC_DEAL, N2)
 inp("dl_crwd_tp", ("CRWD 個股模型 v0.2.2 加權目標價（獨立經營口徑；本欄為 v0.2.2 讀數，已過時；現行 v0.2.3 為 66.23，全批更新時改）" if MKT_OLD else "CRWD 個股模型現行成品加權目標價（獨立經營口徑；建置時讀 " + CRWD_FILE + " Val 頁，不寫死）"), "US$", None, CRWD_TP, None, "Derived", ("software_ai/crowdstrike/dist/_待刪除/20261124_CrowdStrike個股模型_v0.2.2.xlsx（該檔已移入 _待刪除；已過時，現行 v0.2.3 為 66.23，全批更新時改），Val 頁「目標價（DCF 與 Comparable 加權）」（現價 226.61，上檔 −72.9%）" if MKT_OLD else "software_ai/crowdstrike/dist/" + CRWD_FILE + "，Val 頁「目標價（DCF 與 Comparable 加權）」（該檔現價 " + f"{CRWD_PX_AT:.2f}" + "，上檔 " + f"{CRWD_UP:+.1%}" + "）；建置時讀取"), "本模型內他公司輸出，非市場資料；CRWD 模型由 AI 軟體應用另一版本維護，改版時須重讀（重建本模型即重讀）", "", N2)
-inp("dl_fee", "ZS 付 CRWD 終止費（特定情形）", "US$M", None, 1400, None, "Verified", SRC["DEAL2"], "未載 CRWD 付 ZS 之費用；外部期限 2027-11-23（反壟斷條件未滿足時自動延至 2028-02-23；美國政府停擺另逐日延長，合計最多 60 天）", INC_DEAL, N0)
+inp("dl_fee", "ZS 付 CRWD 終止費（特定情形）", "US$M", None, 1400, None, "Verified", SRC["DEAL2"], "合併協議全文（附件 2.1，https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803dex21.htm ）第 11.04(b) 條：終止費只有 Zscaler 付給 CrowdStrike 一種；反壟斷不過或期限屆滿，CrowdStrike 都沒有約定費用，Zscaler 股東沒有補償。公司預期 CrowdStrike FY2028 下半年（約 2027 年 8 月至 2028 年 1 月）交割；外部期限 2027-11-23（反壟斷條件未滿足時自動延至 2028-02-23；美國政府停擺另逐日延長，合計最多 60 天）", INC_DEAL, N0)
 inp("dl_p", "併購交割機率（只用於併購加權對照）", "%", 0.80, 0.90, 0.95, "Assumed", "參考 2026-12-18 現價對換股價值折讓約 2%：市價隱含約九成；沒有監管審查結果或股東表決可佐證", "區間 80%–95%；只影響 Val 頁併購加權對照，不影響加權目標價，所以 Sens 案的目標價不變", "", PCT)
 inp("dl_csh", "CRWD 流通股數（2026-11-19，10-Q 封面）", "百萬股", None, 1030.596521, None, "Verified", "CrowdStrike 10-Q（季度截至 2026-10-31；accession 0001535527-26-000038）封面；同 software_ai/crowdstrike/data/inputs/in.csv 的 sh_out", "算 20% 發行上限用；只作對照，不進模型", "", "#,##0.0")
 
@@ -933,6 +951,10 @@ def valuation(wb, S, RW):
     put("dbe", "CRWD 用本庫模型目標價時，交割機率超過多少就變放空", "=IF(B{tp}>0.75*B{px},(B{tp}-0.75*B{px})/(B{tp}-B{dtv}),0)", fmt="0%")
     put("dcr", "本庫對 CrowdStrike 的估值評等（目標價 ÷ 市價 − 1 的級距）", "=" + tier_f("(dl_crwd_tp/dl_crwd-1)"))
     put("dcp", "換股需發行的 CRWD 股數 ÷ 20% 上限（流通股＋未歸屬 RSU、PSA、選擇權）", "=dl_ratio*(sh_out+rsu+psu+opt)/(0.2*dl_csh)", fmt="0.0%", note="Derived，粗算；另計可轉債 if-converted 約 3.9 百萬股時更接近上限。超過時降低換股比例、差額以現金補足，總值大致不變")
+    put("dm2", "破局改回到未受干擾價 194.34：併購加權價值（CRWD 用市價）", *["=%s{dp}*$B{dmv}+(1-%s{dp})*dl_unaff" % (c, c) for c in "BCD"])
+    put("dm2r", "上列對應的評等（破局回未受干擾價，CRWD 用市價）", *["=" + tier_f("(%s{dm2}/$B{px}-1)" % c) for c in "BCD"])
+    put("dt2", "破局改回到未受干擾價 194.34：併購加權價值（CRWD 用本庫模型目標價）", *["=%s{dp}*$B{dtv}+(1-%s{dp})*dl_unaff" % (c, c) for c in "BCD"])
+    put("dt2r", "上列對應的評等（破局回未受干擾價，CRWD 用本庫模型目標價）", *["=" + tier_f("(%s{dt2}/$B{px}-1)" % c) for c in "BCD"])
     for r in range(3, put.r):
         for col in (2, 3, 4, 5):
             c = ws.cell(r, col)
@@ -970,7 +992,8 @@ def relhist(wb, ws):
              ("PS 單獨（ps_only）", g["sens"]["ps_only"], None), ("PSG 單獨（psg_only）", g["sens"]["psg_only"], None),
              ("PS 歷史最低／最高（係數的上下界）", g["ps_stats"]["min"], "rel_pmin"), ("", g["ps_stats"]["max"], "rel_pmax"), ("PSG 歷史最低／最高", g["sens"]["psg_low"], None), ("", g["sens"]["psg_high"], None),
              ("兩讀數差異（|PSG ÷ PS − 1|）", g["divergence"], None), ("差異是否超過 30%（1＝是）", 1 if g["divergence_gt_30pct"] else 0, "rel_div"),
-             ("成長比（本公司 ÷ 同業中位，TTM；NTM 未取得）", g["growth_ratio"]["value"], "rel_gr"), ("本公司 TTM 營收年增", g["growth_ratio"]["company_g"], None), ("同業中位 TTM 營收年增", g["growth_ratio"]["peer_median_g"], None),
+             ("成長比（本公司 ÷ 同業中位；兩邊剔除併購）", g["growth_ratio"]["value"], "rel_gr"), ("本公司年增（不含 Red Canary；ARR 代理）", g["growth_ratio"]["company_g"], None), ("同業中位年增（PANW 剔除 CyberArk、Chronosphere）", g["growth_ratio"]["peer_median_g"], None),
+             ("對照：未剔除併購的本公司 TTM 營收年增", g["growth_ratio"]["company_g_raw"], None), ("對照：未剔除併購的相對倍數", g["geo_raw"], None),
              ("有效點數 PS", g["valid_points"]["ps"], None), ("有效點數 PSG", g["valid_points"]["psg"], None)]
     for lab, v, nm in items:
         ws.cell(r, 1, lab); c = ws.cell(r, 2, v); c.font = BLUE; c.number_format = "0.00"
@@ -1163,7 +1186,7 @@ def recon(wb, ws, R, V):
     row("d1", ["公告隱含每股價值（2026-11-20 CRWD 收盤 × 交換比例）", "=dl_val", None, None, None, "每 1 ZS 換 1.135 CRWD", "ZS 8-K 附件 99.1"], [None, "0.00"])
     row("d2", ["(b1) 交割路徑價值 1：1.135 × CRWD " + PXD + " 收盤（" + f"{CRWD_CL:.2f}" + "）＝以該收盤計的隱含每股價值", "=dl_ratio*dl_crwd", None, None, None, '="現價 "&TEXT(px,"0.00")&" 對本讀數折讓 "&TEXT(1-px/B{r},"0.0%")&"（市場對交割、反壟斷與時間的折價）；CRWD 收盤 ' + f"{CRWD_CL:.2f}" + '（共用資料檔）；11-20 收盤 229.44 × 1.135 ＝ 260.41 與公告一致"', "Derived；共用資料檔 software_ai/data/px（Yahoo Finance 日線收盤）"], [None, "0.00"])
     row("d3", ["模型加權目標價 ÷ 隱含每股價值 − 1", "=Val!B%d/B%d-1" % (V["tp"], RC["d2"]), None, None, None, '="模型目標價 "&TEXT(Val!B%d,"0")&"，隱含併購價值 "&TEXT(B%d,"0")&"；兩者是不同命題（獨立經營價值 vs 交易對價）"' % (V["tp"], RC["d2"]), "Derived"], [None, "+0.0%;-0.0%"])
-    row("d4", ["ZS 付 CRWD 終止費 ÷ 股權市值", "=dl_fee/(px*(sh_out+rsu))", None, None, None, "特定情形；CRWD 付 ZS 之費用未載", "ZS 8-K 合併協議摘要"], [None, "0.0%"])
+    row("d4", ["ZS 付 CRWD 終止費 ÷ 股權市值", "=dl_fee/(px*(sh_out+rsu))", None, None, None, "特定情形；協議沒有 CRWD 付 ZS 的終止費", "ZS 8-K 合併協議摘要"], [None, "0.0%"])
     row("d5", ["同業 P/S 中位數：排除 CRWD（6 家）", "=MEDIAN(Val!B%d:B%d,Val!B%d:B%d)" % (V["ps_PANW"], V["ps_PANW"], V["ps_FTNT"], V["ps_S"]), None, None, None, '="含 CRWD（7 家）"&TEXT(ps_med,"0.00")&"，排除後 "&TEXT(B{r},"0.00")&"；CRWD 同為被併購方的買方，其股價與 P/S 受交易影響"', "Sens 案 ps_ex_crwd"], [None, "0.00"])
     row("d7", ["(a) 獨立經營加權目標價 ÷ 未受干擾價格（ZS 2026-11-20 收盤 194.34）− 1", "=Val!B%d/dl_unaff-1" % V["tp"], None, None, None, '="未受干擾價格 "&TEXT(dl_unaff,"0.00")&"（Derived：260.41 ÷ 1.34）；對照現價上檔 "&TEXT(Val!B%d,"+0.0%%;-0.0%%")&"，評等 "&Val!B%d' % (V["up"], V["vrate"]), "Derived；本模型加權目標價為『獨立價值』"], [None, "+0.0%;-0.0%"])
     row("d8", ["(a) 上列讀數對應的評等（同 Val 頁級距）", "=" + tier_f("B%d" % RC["d7"]), None, None, None, "以未受干擾價格為分母重算上檔空間的評等；現價分母的評等見 Val 頁", "Derived"])
@@ -1239,6 +1262,7 @@ def make_cases():
     out.append(("同業 P/S＝資料庫最近一季中位（對照）", "ps_db", f"7 家 ps_ 都取共用庫最近一季中位 {dbm}（季末 {PSG['db_last_quarter']['q']}）", {f"ps_{t}": dbm for t in PSG["peers"]}, None))
     sv = sorted(v for t, v in PSG["peers"].items() if t != "CRWD"); med6 = (sv[2] + sv[3]) / 2
     out.append(("同業 P/S 排除 CRWD（6 家中位；CRWD 為併購買方）", "ps_ex_crwd", f"ps_CRWD 取 {med6:.3f}（使 7 家中位數等於其餘 6 家中位數）", {"ps_CRWD": med6}, None))
+    out.append(("歷史相對倍數：成長比不剔除併購（前一版做法）", "rel_raw_ma", "rel_adj 取共用庫 geo_base", None, {"rel_adj": RELG["geo_raw"]}))
     out.append(("歷史相對倍數：PS 單獨（共用庫 ps_only）", "rel_ps_only", "rel_adj 取 PS 讀數", None, {"rel_adj": RELG["sens"]["ps_only"]}))
     out.append(("歷史相對倍數：PSG 單獨（共用庫 psg_only）", "rel_psg_only", "rel_adj 取 PSG 讀數", None, {"rel_adj": RELG["sens"]["psg_only"]}))
     out.append(("價格與成本聯動（路由到便宜模型）", "cost_link", "P_tier 取 1（最低層級）且 g_px 取低值；低案＝聯動降本，高案＝層級 3 且單價不降", {"P_tier": 1.0, "g_px": -0.5}, {"P_tier": 3.0, "g_px": 0.0}))
@@ -1395,7 +1419,7 @@ def sources(ws):
     r = 3
     for k, v in SRC.items():
         ws.cell(r, 1, k); ws.cell(r, 2, v); r += 1
-    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29；v0.3 補：SEC EDGAR 10-Q（2026-12-03 讀取）、共用資料檔 software_ai/data 收盤；v0.4 補：2026-12-24 以網頁讀取工具再讀合併協議 8-K、聯合新聞稿與 FY2027 Q1 新聞稿，並查 SEC 申報清單到 2026-12-23（沒有 S-4、股東會日期或反壟斷結果）；合併協議全文（附件 2.1）沒有讀", "software_ai/unit_economics/data/tk_snapshot.json（Tokenomics v22.0）；本模型副本 data/tokenomics_snapshot_v22.0.json"]:
+    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29；v0.3 補：SEC EDGAR 10-Q（2026-12-03 讀取）、共用資料檔 software_ai/data 收盤；v0.4 補：2026-12-24 以網頁讀取工具再讀合併協議 8-K、聯合新聞稿與 FY2027 Q1 新聞稿，並查 SEC 申報清單到 2026-12-23（沒有 S-4、股東會日期或反壟斷結果）；合併協議全文（附件 2.1）的終止條款已讀", "software_ai/unit_economics/data/tk_snapshot.json（Tokenomics v22.0）；本模型副本 data/tokenomics_snapshot_v22.0.json"]:
         ws.cell(r, 2, t); r += 1
     ws.column_dimensions["B"].width = 160
 

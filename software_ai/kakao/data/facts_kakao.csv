@@ -266,7 +266,7 @@ KakaoTalk 韓國月活（月平均）,49.677,百萬人,3Q26,K-IFRS 合併；持�
 租賃現金支出占營收（代理：租賃負債流動部分 ÷ TTM 營收）,0.04024327993350626,比例,2026-09-30,"328.755 ÷ 8,169.2（TTM 4Q25–3Q26）＝4.02%；以租賃負債流動部分近似年度本金償還（利息未計）；舊版 4.10%（2Q26 流動部分 334.755）",https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6115.pdf,2026-11-29,Derived,
 β（StockAnalysis，5 年月）,1.14,倍,2026-09-09,頁面日期 2026-09-09（快取）；第二來源未取得（Yahoo 頁面達上限未取）,https://stockanalysis.com/quote/krx/035720/statistics/,2026-11-29,Verified,
 無風險利率（韓國 10 年期國債）,0.0394,比例,2026-12-02,殖利率；非官方收盤（未取得韓國銀行 ECOS 或 KOFIA）；單一來源。,"software_ai/data/market_params_20261223.json（Trading Economics 南韓 10 年期公債頁（3.9350，敘述句 3.94% on December 2, 2026；前值 3.85）https://tradingeconomics.com/south-korea/government-bond-yield）",2026-12-03,Interested-party,
-歷史相對倍數基準（只用 PS 讀數：PSG 有效點 10 個，不足 12）,0.7625484617539102,倍,2021-09 至 2026-06,本公司 ÷ 同業中位（NAVER、LYCORP、GOOGL、META、PINS、CYBERAGENT）；方法 v2；規格 docs/plan/歷史相對倍數_PS與PSG.md,software_ai/data/relmult_hist/out/kakao.json（geo_base；base_source＝只有 PS）,2026-12-03,Derived,
+歷史相對倍數基準（只用 PS 讀數：PSG 有效點 10 個，不足 12）,0.7529014952327837,倍,2021-12 至 2026-09,本公司 ÷ 同業中位（NAVER、LYCORP、GOOGL、META、PINS、CYBERAGENT）；方法 v2；規格 docs/plan/歷史相對倍數_PS與PSG.md,software_ai/data/relmult_hist/out/kakao.json（geo_base；base_source＝只有 PS）,2026-12-03,Derived,
 KakaoTalk 韓國月活（3Q26）,49.677,百萬人,3Q26,月平均,https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6132.pdf（p.25）,2026-11-29,Interested-party,公司自揭 KPI
 KakaoTalk 每人每日開啟次數（逾）,50,次/日,3Q26,公司稱「平均每日開啟 50 次以上」，為下限,https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6132.pdf（p.6）,2026-11-29,Interested-party,管理層向市場說明黏著度
 AI 服務月活目標（2026 年底）,10,百萬人,2026,公司預期，非實績,https://www.kakaocorp.com/page/detail/12190,2026-11-29,Interested-party,管理層預期

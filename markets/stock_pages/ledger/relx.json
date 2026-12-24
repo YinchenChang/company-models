@@ -10,7 +10,7 @@
   "page": "RELX",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Val!B11"
  },
  {
@@ -24,7 +24,7 @@
   "page": "RELX",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 35.8489172581666,
+  "value": 36.8660362605467,
   "source": "Val!B10"
  },
  {
@@ -59,21 +59,21 @@
   "page": "RELX",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 34.3667059152714,
+  "value": 34.880805920719,
   "source": "Val!C60"
  },
  {
   "page": "RELX",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 33.5731128740658,
+  "value": 34.0827738087962,
   "source": "Val!D60"
  },
  {
   "page": "RELX",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 31.9545905816151,
+  "value": 32.4554067114671,
   "source": "Val!E60"
  },
  {
@@ -101,28 +101,28 @@
   "page": "RELX",
   "fig": "表2",
   "label": "同業比較 樂觀（A）",
-  "value": 36.2394734826221,
+  "value": 37.2676734935173,
   "source": "Val!C55"
  },
  {
   "page": "RELX",
   "fig": "表2",
   "label": "同業比較 基準（B）",
-  "value": 35.9265585169756,
+  "value": 36.9458803864364,
   "source": "Val!D55"
  },
  {
   "page": "RELX",
   "fig": "表2",
   "label": "同業比較 保守（C）",
-  "value": 35.3030785160928,
+  "value": 36.3047107757967,
   "source": "Val!E55"
  },
  {
   "page": "RELX",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.21360168368478671,
+  "value": -0.2016158363788686,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -521,889 +521,889 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：LTIP（績效型；基準不計入；只放 Sens＝全數達標）",
-  "value": 33.3246820520689,
+  "value": 33.833241553259,
   "source": "Sens!D10"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：LTIP（績效型；基準不計入；只放 Sens＝全數達標）",
-  "value": -0.00126468247782896,
+  "value": -0.00124569626572657,
   "source": "Sens!E10"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：選擇權加權履約價（庫藏股法）",
-  "value": 33.3340091423788,
+  "value": 33.8425686435689,
   "source": "Sens!D11"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：選擇權加權履約價（庫藏股法）",
-  "value": -0.000985151093623848,
+  "value": -0.000970361383206719,
   "source": "Sens!E11"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：選擇權加權履約價（庫藏股法）",
-  "value": 33.3844208529982,
+  "value": 33.8929803541883,
   "source": "Sens!D12"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：選擇權加權履約價（庫藏股法）",
-  "value": 0.000525679699409309,
+  "value": 0.000517787863754338,
   "source": "Sens!E12"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：2026 下半年自由現金流（股利前、利息與稅後；取 2025 下半年實績）",
-  "value": 33.322470770298,
+  "value": 33.8310302714881,
   "source": "Sens!D13"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 下半年自由現金流（股利前、利息與稅後；取 2025 下半年實績）",
-  "value": -0.00133095423394491,
+  "value": -0.00131097310838368,
   "source": "Sens!E13"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：2026 下半年自由現金流（股利前、利息與稅後；取 2025 下半年實績）",
-  "value": 33.4097720687596,
+  "value": 33.9183315699497,
   "source": "Sens!D14"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：2026 下半年自由現金流（股利前、利息與稅後；取 2025 下半年實績）",
-  "value": 0.0012854515250933,
+  "value": 0.00126615351493609,
   "source": "Sens!E14"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：美元計價營收占比（以北美營收占比代替）",
-  "value": 33.1999991597847,
+  "value": 33.7063395944977,
   "source": "Sens!D15"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：美元計價營收占比（以北美營收占比代替）",
-  "value": -0.005001408542326,
+  "value": -0.00499183088500754,
   "source": "Sens!E15"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：美元計價營收占比（以北美營收占比代替）",
-  "value": 33.5708467186066,
+  "value": 34.0821184121575,
   "source": "Sens!D16"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：美元計價營收占比（以北美營收占比代替）",
-  "value": 0.00611283266284457,
+  "value": 0.00610112663722995,
   "source": "Sens!E16"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：模型英鎊營收所含的平均匯率（US$ 每 £1）",
-  "value": 33.1153052729952,
+  "value": 33.6205195105207,
   "source": "Sens!D17"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：模型英鎊營收所含的平均匯率（US$ 每 £1）",
-  "value": -0.00753967059634153,
+  "value": -0.00752523218750867,
   "source": "Sens!E17"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：模型英鎊營收所含的平均匯率（US$ 每 £1）",
-  "value": 33.4507389906743,
+  "value": 33.9604135797526,
   "source": "Sens!D18"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：模型英鎊營收所含的平均匯率（US$ 每 £1）",
-  "value": 0.0025132235321137,
+  "value": 0.0025084107291693,
   "source": "Sens!E18"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：淨債務中隨美元升值而變大的占比",
-  "value": 33.434887582692,
+  "value": 33.9434470838821,
   "source": "Sens!D19"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：淨債務中隨美元升值而變大的占比",
-  "value": 0.00203815940518082,
+  "value": 0.00200756126893431,
   "source": "Sens!E19"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：無風險利率（英國 10 年期公債殖利率；現金流為英鎊）",
-  "value": 34.6862986468099,
+  "value": 35.194858148,
   "source": "Sens!D20"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（英國 10 年期公債殖利率；現金流為英鎊）",
-  "value": 0.0395427460811986,
+  "value": 0.0389491054027109,
   "source": "Sens!E20"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：無風險利率（英國 10 年期公債殖利率；現金流為英鎊）",
-  "value": 32.2107553478334,
+  "value": 32.7193148490235,
   "source": "Sens!D21"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（英國 10 年期公債殖利率；現金流為英鎊）",
-  "value": -0.0346488851811824,
+  "value": -0.034128714233379,
   "source": "Sens!E21"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年；兩來源中位數；美元 ADR 報酬）",
-  "value": 33.4403848606466,
+  "value": 33.9489443618367,
   "source": "Sens!D22"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年；兩來源中位數；美元 ADR 報酬）",
-  "value": 0.00220291193409983,
+  "value": 0.00216984042883506,
   "source": "Sens!E22"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年；兩來源中位數；美元 ADR 報酬）",
-  "value": 29.6705712777769,
+  "value": 30.179130778967,
   "source": "Sens!D23"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年；兩來源中位數；美元 ADR 報酬）",
-  "value": -0.110777789871366,
+  "value": -0.109114723725035,
   "source": "Sens!E23"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 34.5548646134969,
+  "value": 35.063424114687,
   "source": "Sens!D24"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0356036894147622,
+  "value": 0.0350691843427713,
   "source": "Sens!E24"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 32.3135726184558,
+  "value": 32.8221321196459,
   "source": "Sens!D25"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0315674682523912,
+  "value": -0.0310935574816772,
   "source": "Sens!E25"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 33.5074963414347,
+  "value": 34.0160558426248,
   "source": "Sens!D26"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": 0.00421423213123062,
+  "value": 0.00415096541686144,
   "source": "Sens!E26"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 33.0915962907865,
+  "value": 33.6001557919766,
   "source": "Sens!D27"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": -0.00825022494873839,
+  "value": -0.0081263673611498,
   "source": "Sens!E27"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 33.2396368197273,
+  "value": 33.7481963209174,
   "source": "Sens!D28"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": -0.00381347430107049,
+  "value": -0.00375622401635745,
   "source": "Sens!E28"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 33.4941243027817,
+  "value": 34.0026838039718,
   "source": "Sens!D29"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": 0.00381347430106849,
+  "value": 0.00375622401635556,
   "source": "Sens!E29"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 29.9654971606747,
+  "value": 30.4740566618648,
   "source": "Sens!D30"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.101938908982984,
+  "value": -0.100408537698989,
   "source": "Sens!E30"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 35.3106558936436,
+  "value": 35.8192153948337,
   "source": "Sens!D31"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.0582546315296302,
+  "value": 0.0573800762087811,
   "source": "Sens!E31"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：稅率（用於 NOPAT）",
-  "value": 33.8178678243024,
+  "value": 34.3264273254925,
   "source": "Sens!D32"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（用於 NOPAT）",
-  "value": 0.013516015146215,
+  "value": 0.0133131041904264,
   "source": "Sens!E32"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：稅率（用於 NOPAT）",
-  "value": 32.9137756081778,
+  "value": 33.4223351093679,
   "source": "Sens!D33"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（用於 NOPAT）",
-  "value": -0.013579481972998,
+  "value": -0.0133756182131213,
   "source": "Sens!E33"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
-  "value": 36.4933402210297,
+  "value": 37.0018997222198,
   "source": "Sens!D34"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
-  "value": 0.0936994890497973,
+  "value": 0.0922928131416736,
   "source": "Sens!E34"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
-  "value": 30.9987055227774,
+  "value": 31.5072650239675,
   "source": "Sens!D35"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨",
-  "value": -0.0709738219049175,
+  "value": -0.0699083180649973,
   "source": "Sens!E35"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：終值方法開關：0＝NOPAT×(1+g)×(1−g/RONIC)（基準）；1＝最後預測年度 FCFF",
-  "value": 42.9598860142202,
+  "value": 43.4684455154103,
   "source": "Sens!D36"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法開關：0＝NOPAT×(1+g)×(1−g/RONIC)（基準）；1＝最後預測年度 FCFF",
-  "value": 0.287500817924976,
+  "value": 0.28318467406718,
   "source": "Sens!E36"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 34.3596952400193,
+  "value": 35.0716785416855,
   "source": "Sens!D37"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.0297544949382418,
+  "value": 0.0353128542990371,
   "source": "Sens!E37"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 32.3740658824897,
+  "value": 32.6792015832038,
   "source": "Sens!D38"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.0297544949382437,
+  "value": -0.035312854299036,
   "source": "Sens!E38"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
-  "value": 31.5273887463142,
+  "value": 31.3531204168002,
   "source": "Sens!D39"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
-  "value": -0.0551292714212051,
+  "value": -0.0744586532601463,
   "source": "Sens!E39"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
-  "value": 42.4088728867612,
+  "value": 35.8130853820612,
   "source": "Sens!D40"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
-  "value": 0.270987043841497,
+  "value": 0.0571991187729162,
   "source": "Sens!E40"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 33.1460067908837,
+  "value": 33.6518565485732,
   "source": "Sens!D41"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": -0.00661955108345691,
+  "value": -0.00660016559074328,
   "source": "Sens!E41"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 33.5141297415018,
+  "value": 34.0244957383589,
   "source": "Sens!D42"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 0.0044130340556392,
+  "value": 0.00440011039382826,
   "source": "Sens!E42"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 33.3666318115303,
+  "value": 33.8751913127204,
   "source": "Sens!D43"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": -7.45498890075691e-06,
+  "value": -7.34306989869093e-06,
   "source": "Sens!E43"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 33.3671293109787,
+  "value": 33.8756888121688,
   "source": "Sens!D44"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 7.45498889864749e-06,
+  "value": 7.34306989680356e-06,
   "source": "Sens!E44"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Scientific, Technical & Medical 2026 下半年營收年增（英鎊報表值",
-  "value": 33.2053392517785,
+  "value": 33.7117914010726,
   "source": "Sens!D45"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Scientific, Technical & Medical 2026 下半年營收年增（英鎊報表值",
-  "value": -0.00484136685116487,
+  "value": -0.00483089403622106,
   "source": "Sens!E45"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Scientific, Technical & Medical 2026 下半年營收年增（英鎊報表值",
-  "value": 33.4745747675719,
+  "value": 33.984539170026,
   "source": "Sens!D46"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Scientific, Technical & Medical 2026 下半年營收年增（英鎊報表值",
-  "value": 0.00322757790077688,
+  "value": 0.00322059602414781,
   "source": "Sens!E46"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Scientific, Technical & Medical 2026 下半年調整後營業利益率（取",
-  "value": 33.3666832226708,
+  "value": 33.8752427238609,
   "source": "Sens!D47"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Scientific, Technical & Medical 2026 下半年調整後營業利益率（取",
-  "value": -5.91420535611675e-06,
+  "value": -5.82541756999344e-06,
   "source": "Sens!E47"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Scientific, Technical & Medical 2026 下半年調整後營業利益率（取",
-  "value": 33.3670778998383,
+  "value": 33.8756374010284,
   "source": "Sens!D48"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Scientific, Technical & Medical 2026 下半年調整後營業利益率（取",
-  "value": 5.91420535722698e-06,
+  "value": 5.82541757099264e-06,
   "source": "Sens!E48"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 33.2816295350157,
+  "value": 33.7887857895533,
   "source": "Sens!D49"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": -0.00255495943297201,
+  "value": -0.0025580264856071,
   "source": "Sens!E49"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 33.4237145787471,
+  "value": 33.9332095777055,
   "source": "Sens!D50"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 0.00170330628864845,
+  "value": 0.00170535099040414,
   "source": "Sens!E50"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 33.3667483910058,
+  "value": 33.8753078921959,
   "source": "Sens!D51"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": -3.96112092315715e-06,
+  "value": -3.90165407415655e-06,
   "source": "Sens!E51"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 33.3670127315033,
+  "value": 33.8755722326934,
   "source": "Sens!D52"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 3.96112092415635e-06,
+  "value": 3.90165407515575e-06,
   "source": "Sens!E52"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 33.2545608310788,
+  "value": 33.7615868781863,
   "source": "Sens!D53"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": -0.00336620410078603,
+  "value": -0.00336093594794518,
   "source": "Sens!E53"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 33.4792002914302,
+  "value": 33.989293246703,
   "source": "Sens!D54"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 2026 下半年營收年增（英鎊報表值，相對 2025 下半年）",
-  "value": 0.00336620410078425,
+  "value": 0.00336093594794629,
   "source": "Sens!E54"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 33.366799589344,
+  "value": 33.8753590905341,
   "source": "Sens!D55"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": -2.42671502914682e-06,
+  "value": -2.39028365045524e-06,
   "source": "Sens!E55"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 33.366961533165,
+  "value": 33.8755210343551,
   "source": "Sens!D56"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 2026 下半年調整後營業利益率（取 2025 下半年實績；下半年季節性）",
-  "value": 2.42671502714842e-06,
+  "value": 2.39028364856786e-06,
   "source": "Sens!E56"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 2026 下半年營收年增（英鎊報表值，相對 2025 下",
-  "value": 33.3161550913614,
+  "value": 33.8238487008091,
   "source": "Sens!D57"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 2026 下半年營收年增（英鎊報表值，相對 2025 下",
-  "value": -0.00152023410759083,
+  "value": -0.00152297244081345,
   "source": "Sens!E57"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 2026 下半年營收年增（英鎊報表值，相對 2025 下",
-  "value": 33.4023883901797,
+  "value": 33.9115540155895,
   "source": "Sens!D58"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 2026 下半年營收年增（英鎊報表值，相對 2025 下",
-  "value": 0.00106416387531305,
+  "value": 0.00106608070856939,
   "source": "Sens!E58"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 2026 下半年調整後營業利益率（取 2025 下半年實",
-  "value": 33.366856671195,
+  "value": 33.8754161723851,
   "source": "Sens!D59"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 2026 下半年調整後營業利益率（取 2025 下半年實",
-  "value": -7.15981210319683e-07,
+  "value": -7.05232448217075e-07,
   "source": "Sens!E59"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 2026 下半年調整後營業利益率（取 2025 下半年實",
-  "value": 33.3669044513141,
+  "value": 33.8754639525042,
   "source": "Sens!D60"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 2026 下半年調整後營業利益率（取 2025 下半年實",
-  "value": 7.15981211429906e-07,
+  "value": 7.05232449327298e-07,
   "source": "Sens!E60"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷占營收（預測用）",
-  "value": 33.2713433831421,
+  "value": 33.7799028843322,
   "source": "Sens!D61"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷占營收（預測用）",
-  "value": -0.00286323373673014,
+  "value": -0.00282024906351974,
   "source": "Sens!E61"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷占營收（預測用）",
-  "value": 33.462417739367,
+  "value": 33.970977240557,
   "source": "Sens!D62"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷占營收（預測用）",
-  "value": 0.00286323373673114,
+  "value": 0.00282024906351785,
   "source": "Sens!E62"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：收購無形資產攤銷：2026 下半年（假設）",
-  "value": 33.380426178045,
+  "value": 33.8889856792351,
   "source": "Sens!D63"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產攤銷：2026 下半年（假設）",
-  "value": 0.000405959938796219,
+  "value": 0.000399865411799816,
   "source": "Sens!E63"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：收購無形資產攤銷：2026 下半年（假設）",
-  "value": 33.3601077528593,
+  "value": 33.8686672540494,
   "source": "Sens!D64"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產攤銷：2026 下半年（假設）",
-  "value": -0.000202979969398109,
+  "value": -0.000199932705899908,
   "source": "Sens!E64"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
-  "value": 33.2630529577716,
+  "value": 33.7716124589617,
   "source": "Sens!D65"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
-  "value": -0.00311169644079634,
+  "value": -0.00306498168854907,
   "source": "Sens!E65"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
-  "value": 33.5416021864272,
+  "value": 34.0501616876173,
   "source": "Sens!D66"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：收購攤銷逐年衰減率（FY2027 起；不含新併購）",
-  "value": 0.00523637877541216,
+  "value": 0.00515776695005554,
   "source": "Sens!E66"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：其他調整項（調整後營業利益到 IFRS 營業利益的差，扣除收購攤銷後；現金性質，不加回）",
-  "value": 33.495844420548,
+  "value": 34.0044039217381,
   "source": "Sens!D67"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：其他調整項（調整後營業利益到 IFRS 營業利益的差，扣除收購攤銷後；現金性質，不加回）",
-  "value": 0.00386502595160843,
+  "value": 0.00380700174095883,
   "source": "Sens!E67"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：其他調整項（調整後營業利益到 IFRS 營業利益的差，扣除收購攤銷後；現金性質，不加回）",
-  "value": 33.2379167019611,
+  "value": 33.7464762031512,
   "source": "Sens!D68"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：其他調整項（調整後營業利益到 IFRS 營業利益的差，扣除收購攤銷後；現金性質，不加回）",
-  "value": -0.00386502595160743,
+  "value": -0.00380700174095772,
   "source": "Sens!E68"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（現金資本支出＋租賃本金償還）",
-  "value": 33.5104403248873,
+  "value": 34.0189998260774,
   "source": "Sens!D69"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（現金資本支出＋租賃本金償還）",
-  "value": 0.00430246283793956,
+  "value": 0.00423787154847677,
   "source": "Sens!E69"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（現金資本支出＋租賃本金償還）",
-  "value": 33.1993941703496,
+  "value": 33.7079536715397,
   "source": "Sens!D70"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（現金資本支出＋租賃本金償還）",
-  "value": -0.00501953997759741,
+  "value": -0.00494418347322412,
   "source": "Sens!E70"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：營運資金流入占營收增量比例",
-  "value": 33.2312342929077,
+  "value": 33.7397937940977,
   "source": "Sens!D71"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入占營收增量比例",
-  "value": -0.00406529666738897,
+  "value": -0.00400426586627023,
   "source": "Sens!E71"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：營運資金流入占營收增量比例",
-  "value": 33.5025268296014,
+  "value": 34.0110863307915,
   "source": "Sens!D72"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入占營收增量比例",
-  "value": 0.00406529666738997,
+  "value": 0.00400426586626845,
   "source": "Sens!E72"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（現金流量表口徑；只用於 DCF 加回對照與落差分解；不進目標價）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D73"
  },
  {
@@ -1417,7 +1417,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（現金流量表口徑；只用於 DCF 加回對照與落差分解；不進目標價）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D74"
  },
  {
@@ -1431,7 +1431,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外淨額（淨利息＋其他財務；調整後口徑）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D75"
  },
  {
@@ -1445,7 +1445,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外淨額（淨利息＋其他財務；調整後口徑）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D76"
  },
  {
@@ -1459,7 +1459,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年業外淨額（淨利息）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D77"
  },
  {
@@ -1473,7 +1473,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年業外淨額（淨利息）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D78"
  },
  {
@@ -1487,7 +1487,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2026 加權稀釋股數（僅用於 EPS 顯示）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D79"
  },
  {
@@ -1501,7 +1501,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2026 加權稀釋股數（僅用於 EPS 顯示）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D80"
  },
  {
@@ -1515,7 +1515,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D81"
  },
  {
@@ -1529,7 +1529,7 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D82"
  },
  {
@@ -1543,329 +1543,329 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal：GenAI 平台（Lexis+ 含 Protégé）占 ACV 比例：近四季平均（已內含",
-  "value": 33.3334843844194,
+  "value": 33.8420438856095,
   "source": "Sens!D83"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal：GenAI 平台（Lexis+ 含 Protégé）占 ACV 比例：近四季平均（已內含",
-  "value": -0.00100087800457771,
+  "value": -0.000985852191840775,
   "source": "Sens!E83"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal：GenAI 平台（Lexis+ 含 Protégé）占 ACV 比例：近四季平均（已內含",
-  "value": 33.4002767380896,
+  "value": 33.9088362392797,
   "source": "Sens!D84"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal：GenAI 平台（Lexis+ 含 Protégé）占 ACV 比例：近四季平均（已內含",
-  "value": 0.00100087800457582,
+  "value": 0.000985852191838887,
   "source": "Sens!E84"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM：GenAI 產品（LeapSpace、Scopus AI、Sherpath AI）占 ACV",
-  "value": 33.3606161014109,
+  "value": 33.869175602601,
   "source": "Sens!D85"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM：GenAI 產品（LeapSpace、Scopus AI、Sherpath AI）占 ACV",
-  "value": -0.000187744845735138,
+  "value": -0.000184926301535437,
   "source": "Sens!E85"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM：GenAI 產品（LeapSpace、Scopus AI、Sherpath AI）占 ACV",
-  "value": 33.3814976342229,
+  "value": 33.890057135413,
   "source": "Sens!D86"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM：GenAI 產品（LeapSpace、Scopus AI、Sherpath AI）占 ACV",
-  "value": 0.000438071306712029,
+  "value": 0.000431494703579505,
   "source": "Sens!E86"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk：GenAI 產品占 ACV 比例：近四季平均",
-  "value": 33.3546269647534,
+  "value": 33.8631864659435,
   "source": "Sens!D87"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk：GenAI 產品占 ACV 比例：近四季平均",
-  "value": -0.000367238300225226,
+  "value": -0.000361725086922671,
   "source": "Sens!E87"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk：GenAI 產品占 ACV 比例：近四季平均",
-  "value": 33.3852609560062,
+  "value": 33.8938204571963,
   "source": "Sens!D88"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk：GenAI 產品占 ACV 比例：近四季平均",
-  "value": 0.000550857450336784,
+  "value": 0.000542587630383062,
   "source": "Sens!E88"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal：GenAI 平台占 ACV 比例：FY2026 年底",
-  "value": 33.3835786496721,
+  "value": 33.8921381508622,
   "source": "Sens!D89"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal：GenAI 平台占 ACV 比例：FY2026 年底",
-  "value": 0.00050043900228891,
+  "value": 0.000492926095920554,
   "source": "Sens!E89"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal：GenAI 平台占 ACV 比例：FY2026 年底",
-  "value": 33.276751044268,
+  "value": 33.7853105454581,
   "source": "Sens!D90"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal：GenAI 平台占 ACV 比例：FY2026 年底",
-  "value": -0.00270116700963607,
+  "value": -0.00266061538449058,
   "source": "Sens!E90"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 33.3794094809417,
+  "value": 33.8879689821318,
   "source": "Sens!D91"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 0.000375489691467168,
+  "value": 0.000369852603067988,
   "source": "Sens!E91"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 33.3459990284425,
+  "value": 33.8545585296326,
   "source": "Sens!D92"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": -0.000625816152447944,
+  "value": -0.00061642100511583,
   "source": "Sens!E92"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 33.3821975568809,
+  "value": 33.890757058071,
   "source": "Sens!D93"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 0.00045904787527995,
+  "value": 0.000452156358652145,
   "source": "Sens!E93"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": 33.3362465700017,
+  "value": 33.8448060711919,
   "source": "Sens!D94"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk：GenAI 產品占 ACV 比例：FY2026 年底",
-  "value": -0.000918095750563119,
+  "value": -0.000904312717303957,
   "source": "Sens!E94"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": 33.2906714931426,
+  "value": 33.7986115004797,
   "source": "Sens!D95"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": -0.00228397341405751,
+  "value": -0.00226797236650822,
   "source": "Sens!E95"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": 33.4817842215173,
+  "value": 33.9912729634868,
   "source": "Sens!D96"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": 0.00344364406651176,
+  "value": 0.00341937701262762,
   "source": "Sens!E96"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": 33.2452304114432,
+  "value": 33.7529719791183,
   "source": "Sens!D97"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": -0.00364583526434259,
+  "value": -0.00361524700787885,
   "source": "Sens!E97"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": 33.5508915574098,
+  "value": 34.0606779588723,
   "source": "Sens!D98"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 的 GenAI 占比增速相對 Legal 的倍數",
-  "value": 0.00551477971749437,
+  "value": 0.00546820634908962,
   "source": "Sens!E98"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 訂閱營收占比（把 ACV 占比轉為營收占比的代理）",
-  "value": 33.3725703229348,
+  "value": 33.8811298241249,
   "source": "Sens!D99"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 訂閱營收占比（把 ACV 占比轉為營收占比的代理）",
-  "value": 0.000170521234965859,
+  "value": 0.000167961262489191,
   "source": "Sens!E99"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 訂閱營收占比（把 ACV 占比轉為營收占比的代理）",
-  "value": 33.3611907995743,
+  "value": 33.8697503007644,
   "source": "Sens!D100"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 訂閱營收占比（把 ACV 占比轉為營收占比的代理）",
-  "value": -0.00017052123496486,
+  "value": -0.000167961262488192,
   "source": "Sens!E100"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 訂閱營收占比",
-  "value": 33.3685152141626,
+  "value": 33.8770747153527,
   "source": "Sens!D101"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 訂閱營收占比",
-  "value": 4.89902825966393e-05,
+  "value": 4.82548095332991e-05,
   "source": "Sens!E101"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 訂閱營收占比",
-  "value": 33.3652459083465,
+  "value": 33.8738054095366,
   "source": "Sens!D102"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 訂閱營收占比",
-  "value": -4.89902825956401e-05,
+  "value": -4.82548095321889e-05,
   "source": "Sens!E102"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 訂閱營收占比",
-  "value": 33.3691855529374,
+  "value": 33.8777450541275,
   "source": "Sens!D103"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 訂閱營收占比",
-  "value": 6.90802269824875e-05,
+  "value": 6.80431509854085e-05,
   "source": "Sens!E103"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 訂閱營收占比",
-  "value": 33.3645755695716,
+  "value": 33.8731350707617,
   "source": "Sens!D104"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 訂閱營收占比",
-  "value": -6.90802269843749e-05,
+  "value": -6.80431509874069e-05,
   "source": "Sens!E104"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占 ACV 比例上限",
-  "value": 33.2561342281963,
+  "value": 33.7646937293864,
   "source": "Sens!D105"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 產品占 ACV 比例上限",
-  "value": -0.00331904964429997,
+  "value": -0.00326922197480195,
   "source": "Sens!E105"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：GenAI 產品占 ACV 比例上限",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Sens!D106"
  },
  {
@@ -1879,616 +1879,616 @@
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：GenAI 占比年增點數逐年衰減係數",
-  "value": 33.2723404929649,
+  "value": 33.780899994155,
   "source": "Sens!D107"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 占比年增點數逐年衰減係數",
-  "value": -0.00283335051702172,
+  "value": -0.00279081446957918,
   "source": "Sens!E107"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：GenAI 占比年增點數逐年衰減係數",
-  "value": 33.4260395324095,
+  "value": 33.9345990335996,
   "source": "Sens!D108"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 占比年增點數逐年衰減係數",
-  "value": 0.00177298477292065,
+  "value": 0.0017463676057321,
   "source": "Sens!E108"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 客戶／交易量毛成長（未扣替代）",
-  "value": 32.3856665006357,
+  "value": 32.8906104555418,
   "source": "Sens!D109"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 客戶／交易量毛成長（未扣替代）",
-  "value": -0.0294068262934418,
+  "value": -0.0290720830515394,
   "source": "Sens!E109"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 客戶／交易量毛成長（未扣替代）",
-  "value": 34.4285968698183,
+  "value": 34.9407719172924,
   "source": "Sens!D110"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 客戶／交易量毛成長（未扣替代）",
-  "value": 0.0318194656109576,
+  "value": 0.0314485023038513,
   "source": "Sens!E110"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 訂閱客戶與稿件量毛成長",
-  "value": 32.6870562181643,
+  "value": 33.1928258410205,
   "source": "Sens!D111"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 訂閱客戶與稿件量毛成長",
-  "value": -0.0203742253292818,
+  "value": -0.0201507115528485,
   "source": "Sens!E111"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 訂閱客戶與稿件量毛成長",
-  "value": 34.1026213985796,
+  "value": 34.6139707781035,
   "source": "Sens!D112"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 訂閱客戶與稿件量毛成長",
-  "value": 0.0220500335946718,
+  "value": 0.0218013615261525,
   "source": "Sens!E112"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 客戶毛成長（未扣替代）",
-  "value": 33.0469944342509,
+  "value": 33.5536062162677,
   "source": "Sens!D113"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 客戶毛成長（未扣替代）",
-  "value": -0.00958693535694444,
+  "value": -0.00950050672651559,
   "source": "Sens!E113"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 客戶毛成長（未扣替代）",
-  "value": 33.7109163998267,
+  "value": 34.2214236201901,
   "source": "Sens!D114"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 客戶毛成長（未扣替代）",
-  "value": 0.0103106982967913,
+  "value": 0.010213404079997,
   "source": "Sens!E114"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 32.6269049344177,
+  "value": 33.1327721667377,
   "source": "Sens!D115"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 每客戶年費的非 GenAI 價格與組合提升",
-  "value": -0.0221769495496708,
+  "value": -0.0219234907159265,
   "source": "Sens!E115"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 34.1517846484484,
+  "value": 34.6630364185086,
   "source": "Sens!D116"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 0.0235234482214466,
+  "value": 0.0232497748992231,
   "source": "Sens!E116"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 32.8641240501504,
+  "value": 33.3706478005369,
   "source": "Sens!D117"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 每客戶年費的非 GenAI 價格與組合提升",
-  "value": -0.015067531116107,
+  "value": -0.0149014230066744,
   "source": "Sens!E117"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 33.8996154238923,
+  "value": 34.410210675886,
   "source": "Sens!D118"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 0.0159659774505974,
+  "value": 0.0157863812973527,
   "source": "Sens!E118"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 33.1332171090494,
+  "value": 33.6403800389699,
   "source": "Sens!D119"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": -0.00700285577419135,
+  "value": -0.00693895114104581,
   "source": "Sens!E119"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 33.6132433774749,
+  "value": 34.1231994499347,
   "source": "Sens!D120"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 每客戶年費的非 GenAI 價格與組合提升",
-  "value": 0.00738345365453319,
+  "value": 0.00731383524563411,
   "source": "Sens!E120"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": 33.4575242249725,
+  "value": 33.9666281300138,
   "source": "Sens!D121"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": 0.0027165759038088,
+  "value": 0.00269186370423768,
   "source": "Sens!E121"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": 33.2788370314581,
+  "value": 33.786852128797,
   "source": "Sens!D122"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 對通用模型／AI 原生工具替代的暴露係數",
-  "value": -0.00263865031179045,
+  "value": -0.00261510798042275,
   "source": "Sens!E122"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 對替代的暴露係數",
-  "value": 33.5639507620081,
+  "value": 34.0732934293977,
   "source": "Sens!D123"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 對替代的暴露係數",
-  "value": 0.00590616196176286,
+  "value": 0.00584061392526136,
   "source": "Sens!E123"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：STM 對替代的暴露係數",
-  "value": 33.176059052619,
+  "value": 33.6838353876097,
   "source": "Sens!D124"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：STM 對替代的暴露係數",
-  "value": -0.00571888967220724,
+  "value": -0.00565615308559053,
   "source": "Sens!E124"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 對替代的暴露係數",
-  "value": 33.5574007919404,
+  "value": 34.0666369294344,
   "source": "Sens!D125"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 對替代的暴露係數",
-  "value": 0.00570986042090804,
+  "value": 0.00564411463400405,
   "source": "Sens!E125"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 對替代的暴露係數",
-  "value": 33.1804289197968,
+  "value": 33.688311784683,
   "source": "Sens!D126"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 對替代的暴露係數",
-  "value": -0.00558792546146003,
+  "value": -0.0055240102391787,
   "source": "Sens!E126"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 營收成長（FY2027 起；不受 AI 模型替代；與 AI 命題分開）",
-  "value": 32.7655751263145,
+  "value": 33.2713439992386,
   "source": "Sens!D127"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 營收成長（FY2027 起；不受 AI 模型替代；與 AI 命題分開）",
-  "value": -0.0180210263838168,
+  "value": -0.0178328624541102,
   "source": "Sens!E127"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 營收成長（FY2027 起；不受 AI 模型替代；與 AI 命題分開）",
-  "value": 33.785856770572,
+  "value": 34.2960906487217,
   "source": "Sens!D128"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 營收成長（FY2027 起；不受 AI 模型替代；與 AI 命題分開）",
-  "value": 0.0125566490564895,
+  "value": 0.0124175681703813,
   "source": "Sens!E128"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 營收成長（FY2027 起）",
-  "value": 33.176899298999,
+  "value": 33.6838719259802,
   "source": "Sens!D129"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 營收成長（FY2027 起）",
-  "value": -0.00569370762444421,
+  "value": -0.00565507447611913,
   "source": "Sens!E129"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 營收成長（FY2027 起）",
-  "value": 33.5506393001073,
+  "value": 34.0603096132436,
   "source": "Sens!D130"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 營收成長（FY2027 起）",
-  "value": 0.00550721960704181,
+  "value": 0.00545733281864935,
   "source": "Sens!E130"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": 33.4823859932414,
+  "value": 33.9909454944315,
   "source": "Sens!D131"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": 0.00346167906750594,
+  "value": 0.00340971015502523,
   "source": "Sens!E131"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": 32.9626115493003,
+  "value": 33.4711710504904,
   "source": "Sens!D132"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：每 1,000 美元 GenAI 產品營收對應的年 token 量",
-  "value": -0.0121158767362769,
+  "value": -0.0119339855425943,
   "source": "Sens!E132"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": 33.5310779766838,
+  "value": 34.0396374778739,
   "source": "Sens!D133"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": 0.00492096991589697,
+  "value": 0.00484709320754484,
   "source": "Sens!E133"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": 32.7574668834273,
+  "value": 33.2660263846174,
   "source": "Sens!D134"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合",
-  "value": -0.0182640291083993,
+  "value": -0.0179898379682704,
   "source": "Sens!E134"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：每百萬 token 市場價逐年變動（FY2027 起）",
-  "value": 33.6133166327903,
+  "value": 34.1218761339804,
   "source": "Sens!D135"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：每百萬 token 市場價逐年變動（FY2027 起）",
-  "value": 0.00738564910445749,
+  "value": 0.00727477107549013,
   "source": "Sens!E135"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 32.8976659261653,
+  "value": 33.4062254273554,
   "source": "Sens!D136"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": -0.0140622865307367,
+  "value": -0.0138511746039106,
   "source": "Sens!E136"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Risk 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 33.8360951963438,
+  "value": 34.3446546975339,
   "source": "Sens!D137"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Risk 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 0.0140622865307378,
+  "value": 0.0138511746039116,
   "source": "Sens!E137"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Scientific, Technical & Medical 調整後營業利益率（近四季 TTM，含",
-  "value": 33.0552433350997,
+  "value": 33.5638028362898,
   "source": "Sens!D138"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Scientific, Technical & Medical 調整後營業利益率（近四季 TTM，含",
-  "value": -0.00933971713606041,
+  "value": -0.00919950340365672,
   "source": "Sens!E138"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Scientific, Technical & Medical 調整後營業利益率（近四季 TTM，含",
-  "value": 33.6785177874093,
+  "value": 34.1870772885994,
   "source": "Sens!D139"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Scientific, Technical & Medical 調整後營業利益率（近四季 TTM，含",
-  "value": 0.00933971713605852,
+  "value": 0.00919950340365494,
   "source": "Sens!E139"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 33.1354775382925,
+  "value": 33.6440370394826,
   "source": "Sens!D140"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": -0.00693511107630296,
+  "value": -0.00683099680876398,
   "source": "Sens!E140"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Legal 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 33.5982835842166,
+  "value": 34.1068430854067,
   "source": "Sens!D141"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Legal 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 0.00693511107630407,
+  "value": 0.00683099680876498,
   "source": "Sens!E141"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 33.2329158963326,
+  "value": 33.7414753975227,
   "source": "Sens!D142"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": -0.00401489928541576,
+  "value": -0.00395462508162225,
   "source": "Sens!E142"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Exhibitions 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 33.5008452261765,
+  "value": 34.0094047273666,
   "source": "Sens!D143"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Exhibitions 調整後營業利益率（近四季 TTM，含已內含的推論成本；全期持平）",
-  "value": 0.00401489928541676,
+  "value": 0.00395462508162336,
   "source": "Sens!E143"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 調整後營業利益率（近四季 TTM，含已內含的推論成本；全",
-  "value": 33.3533155718282,
+  "value": 33.8618750730183,
   "source": "Sens!D144"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 調整後營業利益率（近四季 TTM，含已內含的推論成本；全",
-  "value": -0.000406540533551936,
+  "value": -0.00040043729030026,
   "source": "Sens!E144"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：Print & print-related 調整後營業利益率（近四季 TTM，含已內含的推論成本；全",
-  "value": 33.3804455506808,
+  "value": 33.8890050518709,
   "source": "Sens!D145"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：Print & print-related 調整後營業利益率（近四季 TTM，含已內含的推論成本；全",
-  "value": 0.000406540533549826,
+  "value": 0.000400437290298372,
   "source": "Sens!E145"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 單價取高端、同時每客戶年費的價格提升取高端（成本漲價可轉嫁）",
-  "value": 34.2726939999482,
+  "value": 34.7873780920817,
   "source": "Sens!D146"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 單價取高端、同時每客戶年費的價格提升取高端（成本漲價可轉嫁）",
-  "value": 0.0271470818805128,
+  "value": 0.0269203301257797,
   "source": "Sens!E146"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 單價取低端、同時每客戶年費的價格提升取低端（降價同步讓利）",
-  "value": 32.0424008289493,
+  "value": 32.544835739196,
   "source": "Sens!D147"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 單價取低端、同時每客戶年費的價格提升取低端（降價同步讓利）",
-  "value": -0.0396944428135489,
+  "value": -0.0392793221518554,
   "source": "Sens!E147"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：成本雙高：token 單價與每 1,000 美元營收的 token 量同取高端（只動成本一邊）",
-  "value": 30.9312326232096,
+  "value": 31.4397921243997,
   "source": "Sens!D148"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：成本雙高：token 單價與每 1,000 美元營收的 token 量同取高端（只動成本一邊）",
-  "value": -0.072995973764272,
+  "value": -0.0719001121034932,
   "source": "Sens!E148"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：同業 P／S＝資料庫最近一季中位（對照）",
-  "value": 26.7584624500245,
+  "value": 27.0795254199191,
   "source": "Sens!D149"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P／S＝資料庫最近一季中位（對照）",
-  "value": -0.198053219242308,
+  "value": -0.200614800280032,
   "source": "Sens!E149"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：同業 P／S＝只用 TRI、WKL、FDS 三家中位（換組後 rel_mult 未重算，只作方向）",
-  "value": 26.1813636805425,
+  "value": 26.4860529864723,
   "source": "Sens!D150"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P／S＝只用 TRI、WKL、FDS 三家中位（換組後 rel_mult 未重算，只作方向）",
-  "value": -0.215348775787444,
+  "value": -0.218134054121542,
   "source": "Sens!E150"
  },
  {
@@ -2502,91 +2502,91 @@
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝1.00（對照；舊版預設值，非量測值）",
-  "value": 0.324106866729761,
+  "value": 0.304228538170038,
   "source": "Sens!E151"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：rf＝美國 10 年期（現金流為英鎊而折現率取美元利率：幣別錯配案）",
-  "value": 33.6166491669158,
+  "value": 34.1252086681059,
   "source": "Sens!D152"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：rf＝美國 10 年期（現金流為英鎊而折現率取美元利率：幣別錯配案）",
-  "value": 0.00748552461183016,
+  "value": 0.00737314718866688,
   "source": "Sens!E152"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：評價股數改用 H1 2026 加權稀釋股數 1,794.1M（DCF 規格 3a 並列；差距來自買回",
-  "value": 32.2100708780935,
+  "value": 32.701736033221,
   "source": "Sens!D153"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：評價股數改用 H1 2026 加權稀釋股數 1,794.1M（DCF 規格 3a 並列；差距來自買回",
-  "value": -0.0346693986283009,
+  "value": -0.0346476393239489,
   "source": "Sens!E153"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：β 改用倫敦普通股 5 年 β 0.28（基準未載明；ADR 與倫敦 β 同量級，不能代表幣別錯配的",
-  "value": 33.2939532013992,
+  "value": 33.8025127025893,
   "source": "Sens!D154"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：β 改用倫敦普通股 5 年 β 0.28（基準未載明；ADR 與倫敦 β 同量級，不能代表幣別錯配的",
-  "value": -0.00218562114973431,
+  "value": -0.00215280922464489,
   "source": "Sens!E154"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：股數與買回同取 2026-06-30 口徑：1,749.8M 且不扣下半年買回（v0.1 的股數）",
-  "value": 33.2588988772399,
+  "value": 33.76301160716,
   "source": "Sens!D155"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：股數與買回同取 2026-06-30 口徑：1,749.8M 且不扣下半年買回（v0.1 的股數）",
-  "value": -0.00323619356074956,
+  "value": -0.00331887807442155,
   "source": "Sens!E155"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：營收與淨債務同時不做匯率換算（v0.1 的口徑：營收用約 1.345、目標價用現匯）",
-  "value": 32.4088943056048,
+  "value": 32.9029065932231,
   "source": "Sens!D156"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：營收與淨債務同時不做匯率換算（v0.1 的口徑：營收用約 1.345、目標價用現匯）",
-  "value": -0.0287106927448935,
+  "value": -0.0287091021527337,
   "source": "Sens!E156"
  },
  {
   "page": "RELX",
   "fig": "圖1",
   "label": "敏感度：RONIC 改用公司揭露的投入資本報酬率 15.4%（對照；基準為 RONIC＝WACC）",
-  "value": 38.1278255614649,
+  "value": 38.636385062655,
   "source": "Sens!D157"
  },
  {
   "page": "RELX",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 改用公司揭露的投入資本報酬率 15.4%（對照；基準為 RONIC＝WACC）",
-  "value": 0.142684749671768,
+  "value": 0.140542676093188,
   "source": "Sens!E157"
  },
  {
@@ -2642,7 +2642,7 @@
   "page": "RELX",
   "fig": "命題",
   "label": "相對倍數 rel_mult",
-  "value": 0.6237003689506899,
+  "value": 0.6413962310734651,
   "source": "In!E45"
  },
  {
@@ -2651,6 +2651,13 @@
   "label": "本公司現行 P／S ÷ 同業中位數",
   "value": 0.822698470626033,
   "source": "Val!B74"
+ },
+ {
+  "page": "RELX",
+  "fig": "命題",
+  "label": "相對倍數近五年最高",
+  "value": 0.7088186356073212,
+  "source": "In!F45"
  },
  {
   "page": "RELX",
@@ -2677,7 +2684,7 @@
   "page": "RELX",
   "fig": "命題",
   "label": "RONIC 改用公司投入資本報酬率 15.4% 的加權目標價（Sens）",
-  "value": 38.1278255614649,
+  "value": 38.636385062655,
   "source": "Sens!D157"
  },
  {
@@ -3587,7 +3594,7 @@
   "page": "RELX",
   "fig": "表8",
   "label": "賣方平均目標價：US$45.9（低 31、高 57、中位 49.7；4 家；StockAnalysis 2026-11-25，S&P Global） 模型",
-  "value": 33.3668805612545,
+  "value": 33.8754400624446,
   "source": "Recon!B10"
  },
  {
@@ -3615,8 +3622,36 @@
   "page": "RELX",
   "fig": "投資建議",
   "label": "相對倍數 rel_mult",
-  "value": 0.6237003689506899,
+  "value": 0.6413962310734651,
   "source": "In!E45"
+ },
+ {
+  "page": "RELX",
+  "fig": "投資建議",
+  "label": "相對倍數近五年最低",
+  "value": 0.5536294691224268,
+  "source": "In!D45"
+ },
+ {
+  "page": "RELX",
+  "fig": "投資建議",
+  "label": "相對倍數近五年最高",
+  "value": 0.7088186356073212,
+  "source": "In!F45"
+ },
+ {
+  "page": "RELX",
+  "fig": "投資建議",
+  "label": "相對倍數取近五年最低的加權目標價（Sens）",
+  "value": 31.3531204168002,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "RELX",
+  "fig": "投資建議",
+  "label": "相對倍數取近五年最高的加權目標價（Sens）",
+  "value": 35.8130853820612,
+  "source": "Sens!D40"
  },
  {
   "page": "RELX",
@@ -3629,7 +3664,7 @@
   "page": "RELX",
   "fig": "投資建議",
   "label": "Comparable 目標價",
-  "value": 35.8489172581666,
+  "value": 36.8660362605467,
   "source": "Val!B10"
  },
  {
@@ -3650,14 +3685,14 @@
   "page": "RELX",
   "fig": "風險",
   "label": "同業只用 TRI、WKL、FDS 的加權目標價（Sens）",
-  "value": 26.1813636805425,
+  "value": 26.4860529864723,
   "source": "Sens!D150"
  },
  {
   "page": "RELX",
   "fig": "風險",
   "label": "β 取 0.9 的加權目標價（Sens）",
-  "value": 29.6705712777769,
+  "value": 30.179130778967,
   "source": "Sens!D23"
  }
 ]

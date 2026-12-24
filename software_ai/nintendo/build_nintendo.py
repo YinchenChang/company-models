@@ -647,6 +647,7 @@ for row_ in ROWS:
             cases.append((key, side, [(key, v)], item))
 AIOFF = [(f"{k}_{L}", 0.0) for k in ("ai_dev", "aier", "ai_att") for L in "ABC"] + [("tpd", 0.0)]
 _pb_bl = round(0.67 * _pb + 0.33, 4)
+_own_rel = PP["own_ps"] / PPG["peer_median_ps"]   # 本公司現行 P/S ÷ 同業中位
 EXTRA = [("combo_route", "低", [("ptok", blend("Luna")), ("tok_mult", tm[3])], "聯動：改走便宜模型（token 市價取低、每任務 token 取高）"),
          ("combo_pxcost", "高", [("ptok", blend("Sol")), ("tpd", 6000.0)], "聯動：token 市價高且用量高（價格與用量同向；推論成本仍不重大）"),
          ("peer_ps_db", "低", [("ps_med", PPG["db_last_quarter"]["median"])], "同業 P/S＝資料庫最近一季中位（對照，G7 第 2 條）"),
@@ -654,6 +655,9 @@ EXTRA = [("combo_route", "低", [("ptok", blend("Luna")), ("tok_mult", tm[3])], 
          ("rel_psg_ref", "低", [("cm_adj", RM["psg_reading_ref_only"])], "相對倍數取 PSG 參考讀數（有效點 8 < 12，僅參考，不進基準）"),
          ("rel_one", "低", [("cm_adj", 1.0)], "相對倍數＝1.00（不做相對調整）"),
          ("beta_peer_ref", "低", [("beta", _pb_bl)], f"β 對照：同業中位 {_pb:.2f} 做 Blume 調整（{_pb_bl:.3f}；同業中位不是本公司 β 來源，只作對照）"),
+         ("combo_rel_h2", "低", [("cm_adj", _own_rel), ("s2_h2r", 1.2)], "兩項不利同時發生：相對倍數用本公司現行值，且 Switch 2 下半期台數只有上半期的 1.2 倍"),
+         ("combo_rel_h2_lo", "低", [("cm_adj", _own_rel), ("s2_h2r", 0.9)], "兩項不利同時發生：相對倍數用本公司現行值，且 Switch 2 下半期台數只有上半期的 0.9 倍"),
+         ("s2_g28,flat", "低", [("s2_g28", 0.0)], "Switch 2 FY2028 台數持平（不再年增 10%）"),
          ("combo_ai_off", "低", AIOFF, "AI 全關：無研發費節省、無侵蝕與注意力分流、無推論成本（對照）"),
          ("combo_cycle_dn", "低", [("s2_g28", -0.15), ("s2_g29", -0.15), ("s2_dec", 0.25), ("att_dec", 0.28)], "聯動：世代循環偏弱（Switch 2 FY2028、FY2029 各 −15%、之後年降 25%、每台購買本數年降 28%）"),
          ("combo_cycle_up", "高", [("s2_g28", 0.25), ("s2_g29", 0.25), ("s2_dec", 0.08), ("att_dec", 0.10)], "聯動：世代循環偏強（Switch 2 FY2028、FY2029 各 +25%、之後年降 8%、每台購買本數年降 10%）")]
