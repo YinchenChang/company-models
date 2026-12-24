@@ -252,17 +252,17 @@ abf_un_ot_27,0.31,%,Assumed,0.22,0.4,同上,,欣興占非 NVIDIA 加速器載板
 abf_un_ot_28,0.32,%,Assumed,0.22,0.4,同上,,欣興占非 NVIDIA 加速器載板（金額）2028,—
 abf_un_ot_29,0.33,%,Assumed,0.22,0.4,同上,,欣興占非 NVIDIA 加速器載板（金額）2029,—
 abf_np_nv_26,0.02,%,Assumed,0.01,0.03,凱基 PCB 產業報告 2026-07-20（Interested-party）：客戶含博通、輝達、超微、蘋果（份額未揭露）,,南電占 NVIDIA 加速器載板 2026,南電 AI 載板以網通交換器為主，GPU 載板份額小（brodoginvestment 南電深度分析（引述券商報告；Interested-party））；量化：未找到
-abf_np_nv_27,0.03,%,Assumed,0.01,0.05,Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）,,南電占 NVIDIA 加速器載板 2027,—
-abf_np_nv_28,0.04,%,Assumed,0.01,0.06,Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）,,南電占 NVIDIA 加速器載板 2028,—
-abf_np_nv_29,0.04,%,Assumed,0.01,0.06,Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）,,南電占 NVIDIA 加速器載板 2029,—
+abf_np_nv_27,0.02,%,Assumed,0.01,0.05,v0.25：與個股模型同步 0.03→0.02（kinsus v0.5／nanya_pcb v0.4）。Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）,,南電占 NVIDIA 加速器載板 2027,—
+abf_np_nv_28,0.02,%,Assumed,0.01,0.06,v0.25：與個股模型同步 0.04→0.02（kinsus v0.5／nanya_pcb v0.4）。Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）,,南電占 NVIDIA 加速器載板 2028,—
+abf_np_nv_29,0.02,%,Assumed,0.01,0.06,v0.25：與個股模型同步 0.04→0.02（kinsus v0.5／nanya_pcb v0.4）。Ibiden、欣興合計 95%→約 90%，其餘由南電、三星電機分食（Units 頁）,,南電占 NVIDIA 加速器載板 2029,—
 abf_np_ot_26,0.05,%,Assumed,0.03,0.08,TechNews 2026-10-02（美銀報告）：調配昆山廠產能支應博通需求（ASIC）,,南電占非 NVIDIA 加速器載板（金額）2026,合計檢查：Ibiden 50%＋欣興 30%＋南電 5%＝85%，其餘為三星電機、景碩、AT&S（Units 頁）
 abf_np_ot_27,0.06,%,Assumed,0.03,0.09,同上,,南電占非 NVIDIA 加速器載板（金額）2027,—
 abf_np_ot_28,0.07,%,Assumed,0.03,0.1,同上,,南電占非 NVIDIA 加速器載板（金額）2028,—
 abf_np_ot_29,0.07,%,Assumed,0.03,0.1,同上,,南電占非 NVIDIA 加速器載板（金額）2029,—
 abf_ks_nv_26,0.02,%,Assumed,0.01,0.05,TechNews 2026-08-04（高盛；2Q26 法說重點）：預估 AI GPU 載板市占未來幾季升到 20%；經濟日報 2026-09-16（投顧法人：Vera CPU、Rubin 份額、產能）：Rubin GPU 份額 15–20%（Interested-party）,,景碩占 NVIDIA 加速器（GPU）載板 2026,brodoginvestment 景碩分析 2026-04-07（引述券商；Interested-party）：Vera／Rubin 初期份額約 20%、2026 年底約 30%（說法；與上游份額衝突，見 README）
 abf_ks_nv_27,0.03,%,Assumed,0.01,0.1,上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣,,景碩占 NVIDIA 加速器（GPU）載板 2027,—
-abf_ks_nv_28,0.05,%,Assumed,0.02,0.15,上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣,,景碩占 NVIDIA 加速器（GPU）載板 2028,—
-abf_ks_nv_29,0.06,%,Assumed,0.02,0.15,上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣,,景碩占 NVIDIA 加速器（GPU）載板 2029,—
+abf_ks_nv_28,0.07,%,Assumed,0.02,0.15,v0.25：與個股模型同步 0.05→0.07（kinsus v0.5／nanya_pcb v0.4）。上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣,,景碩占 NVIDIA 加速器（GPU）載板 2028,—
+abf_ks_nv_29,0.08,%,Assumed,0.02,0.15,v0.25：與個股模型同步 0.06→0.08（kinsus v0.5／nanya_pcb v0.4）。上游合計限制：Ibiden（70% × 相對值）＋欣興＋南電已占 94–97%，基準取剩餘空間（Units 頁）；高值取券商說法下緣,,景碩占 NVIDIA 加速器（GPU）載板 2029,—
 abf_ks_ot_26,0.03,%,Assumed,0.02,0.05,brodoginvestment 景碩分析 2026-04-07（引述券商；Interested-party）：Google TPU、Meta 加速器 1Q26 起出貨，AWS Trainium 2H26 起,,景碩占非 NVIDIA 加速器載板（金額）2026,合計檢查：Ibiden 50%＋欣興 30%＋南電 5%＝85%，其餘為三星電機、景碩、AT&S（Units 頁）
 abf_ks_ot_27,0.05,%,Assumed,0.02,0.08,同上,,景碩占非 NVIDIA 加速器載板（金額）2027,—
 abf_ks_ot_28,0.06,%,Assumed,0.03,0.1,同上,,景碩占非 NVIDIA 加速器載板（金額）2028,—
@@ -310,8 +310,8 @@ abfcap_np_27,1.2,x,Assumed,1.1,1.3,凱基 PCB 產業報告 2026-07-20（Interest
 abfcap_np_28,1.35,x,Assumed,1.2,1.5,同上,,ABF 產能指數 2028（FY2026 平均＝1）,公司：持續擴充 ABF，含新建廠，時程待董事會（富果 1Q26 法說摘要（2026-06-12，AI 摘要））
 abfcap_np_29,1.6,x,Assumed,1.35,1.85,同上,,ABF 產能指數 2029（FY2026 平均＝1）,—
 abfcap_ks_27,1.2,x,Interested-party,1.1,1.25,"經濟日報 2026-08-07（2Q26 獲利、產能規劃）：ABF 月產能約 4,000 萬顆，2027 年 5,000 萬、2028 年 6,500 萬、2029 年 8,000 萬（公司規劃）",,ABF 產能指數 2027（FY2026 平均＝1）,經濟日報 2026-04-23（投顧法人：CPU 份額、稼動率）：ABF 稼動率由 86% 升到 95%；經濟日報 2026-09-16（投顧法人：Vera CPU、Rubin 份額、產能）：85–90%
-abfcap_ks_28,1.5,x,Assumed,1.3,1.62,同上（年底值；年平均約為前後年底的中點）,,ABF 產能指數 2028（FY2026 平均＝1）,T-glass 供給（日東紡 2027 年 3Q 擴產）可能限制實際產出（旺得富 2026-10-14（永豐、玉山投顧；8 月自結、4Q26 預估））
-abfcap_ks_29,1.85,x,Assumed,1.55,2,同上（年底值；年平均約為前後年底的中點）,,ABF 產能指數 2029（FY2026 平均＝1）,—
+abfcap_ks_28,1.55,x,Assumed,1.3,1.62,v0.25：與個股模型同步 1.5→1.55（kinsus v0.5／nanya_pcb v0.4）。同上（年底值；年平均約為前後年底的中點）,,ABF 產能指數 2028（FY2026 平均＝1）,T-glass 供給（日東紡 2027 年 3Q 擴產）可能限制實際產出（旺得富 2026-10-14（永豐、玉山投顧；8 月自結、4Q26 預估））
+abfcap_ks_29,1.98,x,Assumed,1.55,2,v0.25：與個股模型同步 1.85→1.98（kinsus v0.5／nanya_pcb v0.4）。同上（年底值；年平均約為前後年底的中點）,,ABF 產能指數 2029（FY2026 平均＝1）,—
 abfcap_oth_27,1.15,x,Assumed,1.05,1.3,三星電機獲 NVIDIA 載板擴產合作（Hardware Busters 2026，經 Ibiden 模型）；AT&S 居林廠量產,,其他載板廠 ABF 產能指數 2027（三星電機、AT&S、Shinko、臻鼎等；2026＝1）,各廠產能路線圖：未找到
 abfcap_oth_28,1.3,x,Assumed,1.15,1.55,同上,,其他載板廠 ABF 產能指數 2028（三星電機、AT&S、Shinko、臻鼎等；2026＝1）,—
 abfcap_oth_29,1.45,x,Assumed,1.25,1.75,同上,,其他載板廠 ABF 產能指數 2029（三星電機、AT&S、Shinko、臻鼎等；2026＝1）,—
