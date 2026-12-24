@@ -16,13 +16,13 @@ g_tv,0.03,比例,Assumed,0.02,0.04,DCF 標準規格預設 3%（2–4%）,,永續
 ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC（新投資價值中性）,,RONIC 減 WACC 的利差,,tag
 tax,0.21,比例,Interested-party,0.18,0.25,"公司 FY2027 non-GAAP 稅率 20.5%（Q2、Q3 FY27 新聞稿，未變）；GAAP 有效稅率 FY2026＝2,063÷9,520＝21.7%（Derived）；Q3 FY27 前三季實際 GAAP 有效稅率 2,323÷9,990＝23.3%、公司指引 GAAP 稅率 Q4 約 21.3%、FY27 約 23.0%（含策略投資利得的稅）；基準 21% 不變，區間 18%–25% 已涵蓋 GAAP 讀數",,稅率（用於 NOPAT）,,tag;source
 w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
-pg_now,0.173,比例,Derived,,,本庫 ServiceNow 模型次年營收年增（2026-12-18 版）,,同業未來一年營收年增：ServiceNow,,tag
-pg_adbe,0.0314,比例,Derived,,,本庫 Adobe 模型 v0.4 FY2027 營收年增（扣第 53 週）；公司指引中點扣第 53 週約 3.1%,,同業未來一年營收年增：Adobe,,tag
-pg_wday,0.103,比例,Derived,,,本庫 Workday 模型次年營收年增（2026-12-18 版）；第四季訂閱營收指引約 10% 作對照,,同業未來一年營收年增：Workday,,tag
-pg_intu,0.085,比例,Interested-party,,,FY2027 公司指引約 8%–9%：https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm,,同業未來一年營收年增：Intuit,,tag
-pg_hubs,0.0937,比例,Derived,,,本庫 HubSpot 模型情境 B FY2027 營收年增（2026-12-22 版）,,同業未來一年營收年增：HubSpot,,tag
-pg_sap,0.1106,比例,Derived,,,本庫 SAP 模型情境 B FY2027 營收年增（歐元；2026-12-03 版）；公司稱 2027 年固定匯率成長將加速,,同業未來一年營收年增：SAP,,tag
-peer_g,"=MEDIAN(pg_now,pg_adbe,pg_wday,pg_intu,pg_hubs,pg_sap)",比例,Derived,0.085,0.1106,上列 6 家的中位數；低、高＝第二低（Intuit）與第二高（SAP）,,同業中位營收年增（未來一年；6 家，與 P/S 同業相同）,,tag
+pg_now,0.1869,比例,Derived,,,賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位,,同業未來 12 個月營收年增：ServiceNow 2027E（曆年）,,tag
+pg_adbe,0.0524,比例,Derived,,,賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）,,同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）,,tag
+pg_wday,0.1044,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/WDAY/analysis/（頁面 2026-11-01）：11.78B 對 10.67B，40 位；StockAnalysis 2026-12-21 擷取相同,,同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）,,tag
+pg_intu,0.0796,比例,Derived,,,賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）,,tag
+pg_hubs,0.1098,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/HUBS/analysis（頁面 2026-12-20）：4.09B 對 3.69B，32 位,,同業未來 12 個月營收年增：HubSpot 2027E（曆年）,,tag
+pg_sap,0.118,比例,Derived,,,"賣方共識：SAP 官網彙整共識 https://www.sap.com/investors/en/financial-documents-and-events/consensus.html（2026-11-10，20 位，中位）：45,226 ÷ 40,454 − 1",,同業未來 12 個月營收年增：SAP 2027E（曆年；歐元）,,tag
+peer_g,"=MEDIAN(pg_now,pg_adbe,pg_wday,pg_intu,pg_hubs,pg_sap)",比例,Derived,0.0796,0.118,上列 6 家的中位數；低、高＝第二低（Intuit）與第二高（SAP）,,同業中位營收年增（未來一年；6 家，與 P/S 同業相同）,,tag
 rel_gr,=g_own/peer_g,比例,Derived,,,In 頁 g_own、peer_g；任一邊低於 2% 時 PSG 讀數不適用，只用 PS 讀數（檢查見 Val 頁方法對照表）,,相對倍數：成長比（本公司 ÷ 同業中位；兩邊都是未來一年）,,tag
 rel_psg,=psg_med*rel_gr,倍,Derived,,,In 頁 psg_med、rel_gr,,相對倍數：僅 PSG 讀數（PSG 歷史中位 × 成長比；psg_only；Sens 用）,,tag
 rel_div,"=MAX(rel_ps,rel_psg)/MIN(rel_ps,rel_psg)-1",比例,Derived,,,In 頁 rel_ps、rel_psg,,相對倍數：PS 與 PSG 兩讀數分歧度（大者 ÷ 小者 − 1）,,tag

@@ -10,7 +10,7 @@
   "page": "Naver",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Val!B8"
  },
  {
@@ -24,7 +24,7 @@
   "page": "Naver",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 117388.06510059,
+  "value": 151062.385973625,
   "source": "Val!B7"
  },
  {
@@ -38,14 +38,14 @@
   "page": "Naver",
   "fig": "橫幅",
   "label": "模型估值評等",
-  "value": "中立",
+  "value": "買進",
   "source": "Val!B14"
  },
  {
   "page": "Naver",
   "fig": "橫幅",
   "label": "模型投資建議",
-  "value": "中立",
+  "value": "買進",
   "source": "Val!B16"
  },
  {
@@ -80,7 +80,7 @@
   "page": "Naver",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.1821200959944962,
+  "value": 0.2894999457171874,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -94,21 +94,21 @@
   "page": "Naver",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 195358.937828968,
+  "value": 212264.258570645,
   "source": "Val!B110"
  },
  {
   "page": "Naver",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 186369.409876068,
+  "value": 203212.885975713,
   "source": "Val!B111"
  },
  {
   "page": "Naver",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 173327.966626645,
+  "value": 190084.335431749,
   "source": "Val!B112"
  },
  {
@@ -591,77 +591,77 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：低",
-  "value": 186037.714049879,
+  "value": 202874.874486397,
   "source": "Sens!D4"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：低",
-  "value": 0.00367552932517867,
+  "value": 0.00336945890780682,
   "source": "Sens!E4"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：高",
-  "value": 183354.838704929,
+  "value": 200191.999141447,
   "source": "Sens!D5"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：高",
-  "value": -0.010798612897587,
+  "value": -0.00989938569404192,
   "source": "Sens!E5"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：非控制權益（帳面值，2026-06-30）：低",
-  "value": 185778.854605822,
+  "value": 202616.01504234,
   "source": "Sens!D6"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益（帳面值，2026-06-30）：低",
-  "value": 0.00227897975531532,
+  "value": 0.00208920347462804,
   "source": "Sens!E6"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：非控制權益（帳面值，2026-06-30）：高",
-  "value": 185084.917360075,
+  "value": 201922.077796593,
   "source": "Sens!D7"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益（帳面值，2026-06-30）：高",
-  "value": -0.0014648193770308,
+  "value": -0.00134284024465381,
   "source": "Sens!E7"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：同業 P/S 法是否仍扣非控制權益（0＝不扣；1＝前版扣法，只作對照）：高",
-  "value": 180613.540650159,
+  "value": 197450.701086676,
   "source": "Sens!D8"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S 法是否仍扣非控制權益（0＝不扣；1＝前版扣法，只作對照）：高",
-  "value": -0.0255879462873838,
+  "value": -0.0234571747149048,
   "source": "Sens!E8"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：權益法投資年化收益（採計 NAVER 以外的投資組合）：低",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Sens!D9"
  },
  {
@@ -675,7 +675,7 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：權益法投資年化收益（採計 NAVER 以外的投資組合）：高",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Sens!D10"
  },
  {
@@ -689,1113 +689,1113 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：LY 持股相對市價的折價（控股公司折價、出售稅負）：高",
-  "value": 175294.224870259,
+  "value": 192131.385306777,
   "source": "Sens!D11"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：LY 持股相對市價的折價（控股公司折價、出售稅負）：高",
-  "value": -0.0542857138787847,
+  "value": -0.0497652082224986,
   "source": "Sens!E11"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：權益法投資價值（LY 持股按市價，其餘按帳面）：高",
-  "value": 202582.069483993,
+  "value": 219419.22992051,
   "source": "Sens!D12"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法投資價值（LY 持股按市價，其餘按帳面）：高",
-  "value": 0.0929325102684417,
+  "value": 0.0851937902939857,
   "source": "Sens!E12"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：透過其他綜合損益按公允價值衡量之權益工具（2025-12-31）：低",
-  "value": 177406.807897701,
+  "value": 194243.968334219,
   "source": "Sens!D13"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：透過其他綜合損益按公允價值衡量之權益工具（2025-12-31）：低",
-  "value": -0.0428883050300459,
+  "value": -0.0393168897971214,
   "source": "Sens!E13"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：搜尋查詢量 FY2026（十億次／年）：低",
-  "value": 185939.491817101,
+  "value": 202776.652253619,
   "source": "Sens!D14"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋查詢量 FY2026（十億次／年）：低",
-  "value": 0.00314561929065449,
+  "value": 0.00288367579245219,
   "source": "Sens!E14"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：搜尋查詢量 FY2026（十億次／年）：高",
-  "value": 183857.131941516,
+  "value": 200694.292378033,
   "source": "Sens!D15"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋查詢量 FY2026（十億次／年）：高",
-  "value": -0.00808873531882481,
+  "value": -0.00741516632344608,
   "source": "Sens!E15"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：查詢量年增（FY2027 起）：低",
-  "value": 180941.795947947,
+  "value": 197661.018779768,
   "source": "Sens!D16"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：查詢量年增（FY2027 起）：低",
-  "value": -0.0238170053174641,
+  "value": -0.0224169948974154,
   "source": "Sens!E16"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：查詢量年增（FY2027 起）：高",
-  "value": 190253.8465696,
+  "value": 207208.944610815,
   "source": "Sens!D17"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：查詢量年增（FY2027 起）：高",
-  "value": 0.026421611000325,
+  "value": 0.0248047086232532,
   "source": "Sens!E17"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每查詢廣告曝光數年增：低",
-  "value": 182475.852550913,
+  "value": 199240.842214408,
   "source": "Sens!D18"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：每查詢廣告曝光數年增：低",
-  "value": -0.0155407529411105,
+  "value": -0.0146035749813336,
   "source": "Sens!E18"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每查詢廣告曝光數年增：高",
-  "value": 188426.725850905,
+  "value": 205336.057060446,
   "source": "Sens!D19"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：每查詢廣告曝光數年增：高",
-  "value": 0.0165642744713161,
+  "value": 0.0155418653423081,
   "source": "Sens!E19"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：點擊率年增：低",
-  "value": 182475.852550913,
+  "value": 199240.842214408,
   "source": "Sens!D20"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：點擊率年增：低",
-  "value": -0.0155407529411105,
+  "value": -0.0146035749813336,
   "source": "Sens!E20"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：點擊率年增：高",
-  "value": 188426.725850905,
+  "value": 205336.057060446,
   "source": "Sens!D21"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：點擊率年增：高",
-  "value": 0.0165642744713161,
+  "value": 0.0155418653423081,
   "source": "Sens!E21"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每次點擊價格（CPC）年增：低",
-  "value": 181609.520667523,
+  "value": 198351.868519873,
   "source": "Sens!D22"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：每次點擊價格（CPC）年增：低",
-  "value": -0.0202146230543478,
+  "value": -0.019000221225118,
   "source": "Sens!E22"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每次點擊價格（CPC）年增：高",
-  "value": 191598.750379236,
+  "value": 208578.129692005,
   "source": "Sens!D23"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：每次點擊價格（CPC）年增：高",
-  "value": 0.0336773819601099,
+  "value": 0.0315763628142229,
   "source": "Sens!E23"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 暴露廣告占 Naver Platform 廣告比例：低",
-  "value": 187565.033907615,
+  "value": 204462.560174638,
   "source": "Sens!D24"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 暴露廣告占 Naver Platform 廣告比例：低",
-  "value": 0.0119154368863468,
+  "value": 0.0112217636052663,
   "source": "Sens!E24"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 暴露廣告占 Naver Platform 廣告比例：高",
-  "value": 183676.648598323,
+  "value": 200467.896994738,
   "source": "Sens!D25"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 暴露廣告占 Naver Platform 廣告比例：高",
-  "value": -0.0090624449558131,
+  "value": -0.00853486246034318,
   "source": "Sens!E25"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：廣告 Q4 26E 年增：低",
-  "value": 184805.416594353,
+  "value": 201593.193587577,
   "source": "Sens!D26"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告 Q4 26E 年增：低",
-  "value": -0.00297272910606339,
+  "value": -0.00296942102100239,
   "source": "Sens!E26"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：廣告 Q4 26E 年增：高",
-  "value": 185907.445509521,
+  "value": 202793.989389333,
   "source": "Sens!D27"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告 Q4 26E 年增：高",
-  "value": 0.00297272910606194,
+  "value": 0.0029694210210045,
   "source": "Sens!E27"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：FY2026 由 AI（AI 簡報、AI Tab）回答的查詢占比：低",
-  "value": 185344.829871294,
+  "value": 202183.878970427,
   "source": "Sens!D28"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 由 AI（AI 簡報、AI Tab）回答的查詢占比：低",
-  "value": -6.2588498156213e-05,
+  "value": -4.80357362282469e-05,
   "source": "Sens!E28"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：FY2026 由 AI（AI 簡報、AI Tab）回答的查詢占比：高",
-  "value": 185412.261157382,
+  "value": 202246.953871744,
   "source": "Sens!D29"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 由 AI（AI 簡報、AI Tab）回答的查詢占比：高",
-  "value": 0.000301204037691072,
+  "value": 0.000263917282918635,
   "source": "Sens!E29"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 回答查詢的廣告負載相對值：低",
-  "value": 180445.011119654,
+  "value": 197249.577596747,
   "source": "Sens!D30"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答查詢的廣告負載相對值：低",
-  "value": -0.0264971649724253,
+  "value": -0.0244518822545872,
   "source": "Sens!E30"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 回答查詢的廣告負載相對值：高",
-  "value": 189785.975821053,
+  "value": 206652.532319089,
   "source": "Sens!D31"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答查詢的廣告負載相對值：高",
-  "value": 0.0238974431260748,
+  "value": 0.0220528296560221,
   "source": "Sens!E31"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 簡報廣告 CTR 相對值：低",
-  "value": 180841.702729569,
+  "value": 197648.901795693,
   "source": "Sens!D32"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 簡報廣告 CTR 相對值：低",
-  "value": -0.024357009340038,
+  "value": -0.0224769225340224,
   "source": "Sens!E32"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 回答查詢的每次點擊價格相對值：低",
-  "value": 183453.952342349,
+  "value": 200278.48724191,
   "source": "Sens!D33"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答查詢的每次點擊價格相對值：低",
-  "value": -0.010263893725139,
+  "value": -0.00947163672422391,
   "source": "Sens!E33"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 回答查詢的每次點擊價格相對值：高",
-  "value": 187181.98216207,
+  "value": 204031.257616166,
   "source": "Sens!D34"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答查詢的每次點擊價格相對值：高",
-  "value": 0.00984886847341881,
+  "value": 0.00908864674781817,
   "source": "Sens!E34"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：其他廣告（商務等非 AI 暴露）年增：FY2027：低",
-  "value": 182761.845798712,
+  "value": 199503.059544994,
   "source": "Sens!D35"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告（商務等非 AI 暴露）年增：FY2027：低",
-  "value": -0.0139978161993103,
+  "value": -0.0133067122635012,
   "source": "Sens!E35"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：其他廣告（商務等非 AI 暴露）年增：FY2027：高",
-  "value": 188231.412585766,
+  "value": 205164.51971252,
   "source": "Sens!D36"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告（商務等非 AI 暴露）年增：FY2027：高",
-  "value": 0.0155105572410557,
+  "value": 0.0146934836173325,
   "source": "Sens!E36"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：其他廣告年增：FY2032：低",
-  "value": 183962.131752292,
+  "value": 200799.292188809,
   "source": "Sens!D37"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告年增：FY2032：低",
-  "value": -0.00752226017587942,
+  "value": -0.00689586296668265,
   "source": "Sens!E37"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：其他廣告年增：FY2032：高",
-  "value": 186478.644598131,
+  "value": 203315.805034649,
   "source": "Sens!D38"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告年增：FY2032：高",
-  "value": 0.00605435452023473,
+  "value": 0.00555019344546492,
   "source": "Sens!E38"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Services Q4 26E 年增：低",
-  "value": 185090.300149579,
+  "value": 201906.080288129,
   "source": "Sens!D39"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Services Q4 26E 年增：低",
-  "value": -0.0014357791679942,
+  "value": -0.00142196000481154,
   "source": "Sens!E39"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Services Q4 26E 年增：高",
-  "value": 185622.561954296,
+  "value": 202481.10268878,
   "source": "Sens!D40"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Services Q4 26E 年增：高",
-  "value": 0.0014357791679982,
+  "value": 0.00142196000480865,
   "source": "Sens!E40"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform Q4 26E 年增：低",
-  "value": 185269.832574556,
+  "value": 202084.747996304,
   "source": "Sens!D41"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform Q4 26E 年增：低",
-  "value": -0.000467199745321278,
+  "value": -0.000538313263786061,
   "source": "Sens!E41"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform Q4 26E 年增：高",
-  "value": 185443.029529319,
+  "value": 202302.434980606,
   "source": "Sens!D42"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform Q4 26E 年增：高",
-  "value": 0.000467199745325164,
+  "value": 0.00053831326378817,
   "source": "Sens!E42"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：C2C Q4 26E 年增：低",
-  "value": 185308.041165766,
+  "value": 202091.663661636,
   "source": "Sens!D43"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：C2C Q4 26E 年增：低",
-  "value": -0.000261063972242681,
+  "value": -0.000504110076231523,
   "source": "Sens!E43"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：C2C Q4 26E 年增：高",
-  "value": 185404.820938108,
+  "value": 202295.519315273,
   "source": "Sens!D44"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：C2C Q4 26E 年增：高",
-  "value": 0.000261063972241127,
+  "value": 0.000504110076228859,
   "source": "Sens!E44"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Contents Q4 26E 年增：低",
-  "value": 185325.94900969,
+  "value": 202143.152781178,
   "source": "Sens!D45"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Contents Q4 26E 年增：低",
-  "value": -0.000164450955783657,
+  "value": -0.000249457497171202,
   "source": "Sens!E45"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Contents Q4 26E 年增：高",
-  "value": 185394.533604746,
+  "value": 202256.639872551,
   "source": "Sens!D46"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Contents Q4 26E 年增：高",
-  "value": 0.000205563694729127,
+  "value": 0.000311821871465279,
   "source": "Sens!E46"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Enterprise（不含 AI Factory）Q4 26E 年增：低",
-  "value": 185337.732264981,
+  "value": 202154.204606828,
   "source": "Sens!D47"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Enterprise（不含 AI Factory）Q4 26E 年增：低",
-  "value": -0.00010088016288412,
+  "value": -0.000194797873349195,
   "source": "Sens!E47"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Enterprise（不含 AI Factory）Q4 26E 年增：高",
-  "value": 185375.129838893,
+  "value": 202232.978370082,
   "source": "Sens!D48"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Enterprise（不含 AI Factory）Q4 26E 年增：高",
-  "value": 0.000100880162882566,
+  "value": 0.000194797873351416,
   "source": "Sens!E48"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Services 年增：FY2027：低",
-  "value": 182561.006792403,
+  "value": 199297.506472289,
   "source": "Sens!D49"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 年增：FY2027：低",
-  "value": -0.0150813448644296,
+  "value": -0.014323327435089,
   "source": "Sens!E49"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Services 年增：FY2027：高",
-  "value": 187058.052384988,
+  "value": 203952.451290963,
   "source": "Sens!D50"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 年增：FY2027：高",
-  "value": 0.00918026595243449,
+  "value": 0.00869888995769008,
   "source": "Sens!E50"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Services 年增：FY2032：低",
-  "value": 184017.053319115,
+  "value": 200854.213755633,
   "source": "Sens!D51"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 年增：FY2032：低",
-  "value": -0.00722595771412349,
+  "value": -0.00662423434373904,
   "source": "Sens!E51"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Services 年增：FY2032：高",
-  "value": 186779.076646451,
+  "value": 203616.237082968,
   "source": "Sens!D52"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 年增：FY2032：高",
-  "value": 0.00767518875088413,
+  "value": 0.00703605680101127,
   "source": "Sens!E52"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform 年增：FY2027：低",
-  "value": 184770.533731862,
+  "value": 201483.151892239,
   "source": "Sens!D53"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform 年增：FY2027：低",
-  "value": -0.00316092253584099,
+  "value": -0.00351366030439371,
   "source": "Sens!E53"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform 年增：FY2027：高",
-  "value": 185743.51092447,
+  "value": 202660.296750651,
   "source": "Sens!D54"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform 年增：FY2027：高",
-  "value": 0.00208830020267503,
+  "value": 0.00230820996234615,
   "source": "Sens!E54"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform 年增：FY2032：低",
-  "value": 185192.723511084,
+  "value": 202029.883947601,
   "source": "Sens!D55"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform 年增：FY2032：低",
-  "value": -0.000883203997422921,
+  "value": -0.000809657416185439,
   "source": "Sens!E55"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform 年增：FY2032：高",
-  "value": 185489.85614662,
+  "value": 202327.016583137,
   "source": "Sens!D56"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform 年增：FY2032：高",
-  "value": 0.000719829864686439,
+  "value": 0.000659887851538699,
   "source": "Sens!E56"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：C2C 年增：FY2027：低",
-  "value": 185846.014104429,
+  "value": 202524.31864821,
   "source": "Sens!D57"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：C2C 年增：FY2027：低",
-  "value": 0.00264130599469015,
+  "value": 0.00163569555949117,
   "source": "Sens!E57"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：C2C 年增：FY2027：高",
-  "value": 184662.388433556,
+  "value": 201658.404762811,
   "source": "Sens!D58"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：C2C 年增：FY2027：高",
-  "value": -0.00374436761887509,
+  "value": -0.0026469025140905,
   "source": "Sens!E58"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：C2C 年增：FY2032：低",
-  "value": 185764.800329057,
+  "value": 202601.960765574,
   "source": "Sens!D59"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：C2C 年增：FY2032：低",
-  "value": 0.00220315677639182,
+  "value": 0.00201969446268313,
   "source": "Sens!E59"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：C2C 年增：FY2032：高",
-  "value": 185002.543171226,
+  "value": 201839.703607744,
   "source": "Sens!D60"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：C2C 年增：FY2032：高",
-  "value": -0.00190922903889956,
+  "value": -0.00175024281484693,
   "source": "Sens!E60"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Contents 年增：FY2027：低",
-  "value": 185505.764721756,
+  "value": 202245.857272032,
   "source": "Sens!D61"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Contents 年增：FY2027：低",
-  "value": 0.000805656803874344,
+  "value": 0.000258493769226265,
   "source": "Sens!E61"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Contents 年增：FY2027：高",
-  "value": 185158.233360057,
+  "value": 202092.461682817,
   "source": "Sens!D62"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Contents 年增：FY2027：高",
-  "value": -0.00106927874449958,
+  "value": -0.000500163258851605,
   "source": "Sens!E62"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Contents 年增：FY2032：低",
-  "value": 185695.821139437,
+  "value": 202532.981575954,
   "source": "Sens!D63"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Contents 年增：FY2032：低",
-  "value": 0.00183101328383239,
+  "value": 0.00167854027914927,
   "source": "Sens!E63"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Contents 年增：FY2032：高",
-  "value": 184983.743235795,
+  "value": 201820.903672313,
   "source": "Sens!D64"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Contents 年增：FY2032：高",
-  "value": -0.0020106548989266,
+  "value": -0.00184322269265924,
   "source": "Sens!E64"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Enterprise（不含 AI Factory）年增：FY2027：低",
-  "value": 185585.070189591,
+  "value": 202348.04367429,
   "source": "Sens!D65"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Enterprise（不含 AI Factory）年增：FY2027：低",
-  "value": 0.00123351068185928,
+  "value": 0.000763882696272589,
   "source": "Sens!E65"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Enterprise（不含 AI Factory）年增：FY2027：高",
-  "value": 185032.307688283,
+  "value": 201943.65507662,
   "source": "Sens!D66"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Enterprise（不含 AI Factory）年增：FY2027：高",
-  "value": -0.00174864913946959,
+  "value": -0.00123612430045317,
   "source": "Sens!E66"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Enterprise（不含 AI Factory）年增：FY2032：低",
-  "value": 185547.142717485,
+  "value": 202384.303154003,
   "source": "Sens!D67"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Enterprise（不含 AI Factory）年增：FY2032：低",
-  "value": 0.00102889154946251,
+  "value": 0.000943213205444771,
   "source": "Sens!E67"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Enterprise（不含 AI Factory）年增：FY2032：高",
-  "value": 185191.162627182,
+  "value": 202028.3230637,
   "source": "Sens!D68"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Enterprise（不含 AI Factory）年增：FY2032：高",
-  "value": -0.000891624983375028,
+  "value": -0.0008173771658051,
   "source": "Sens!E68"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：FY2029 起新增容量（MW）：高",
-  "value": 193272.443575342,
+  "value": 210109.60401186,
   "source": "Sens!D69"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2029 起新增容量（MW）：高",
-  "value": 0.0427069753041738,
+  "value": 0.0391506598459983,
   "source": "Sens!E69"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每 MW 每年營收（十億韓元）：低",
-  "value": 182961.16667749,
+  "value": 199593.20533892,
   "source": "Sens!D70"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：每 MW 每年營收（十億韓元）：低",
-  "value": -0.0129224778490474,
+  "value": -0.0128608732373363,
   "source": "Sens!E70"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每 MW 每年營收（十億韓元）：高",
-  "value": 186382.9729267,
+  "value": 203308.042695398,
   "source": "Sens!D71"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：每 MW 每年營收（十億韓元）：高",
-  "value": 0.00553820479244771,
+  "value": 0.00551180281599994,
   "source": "Sens!E71"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：FY2029 起每 MW 營收年降幅：低",
-  "value": 185808.221346067,
+  "value": 202645.381782584,
   "source": "Sens!D72"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2029 起每 MW 營收年降幅：低",
-  "value": 0.00243741364443562,
+  "value": 0.00223444418195129,
   "source": "Sens!E72"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：FY2029 起每 MW 營收年降幅：高",
-  "value": 184729.375048414,
+  "value": 201566.535484932,
   "source": "Sens!D73"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2029 起每 MW 營收年降幅：高",
-  "value": -0.00338297408924237,
+  "value": -0.00310126546992251,
   "source": "Sens!E73"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI Factory 營業利益率 FY2027：低",
-  "value": 185311.02413241,
+  "value": 202148.184568928,
   "source": "Sens!D74"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI Factory 營業利益率 FY2027：低",
-  "value": -0.000244970834135216,
+  "value": -0.00022457150690347,
   "source": "Sens!E74"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI Factory 營業利益率 FY2027：高",
-  "value": 185462.380530833,
+  "value": 202299.540967351,
   "source": "Sens!D75"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI Factory 營業利益率 FY2027：高",
-  "value": 0.000571598612978175,
+  "value": 0.000524000182776652,
   "source": "Sens!E75"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI Factory 營業利益率 FY2028 起：低",
-  "value": 176243.886637558,
+  "value": 193081.047074076,
   "source": "Sens!D76"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI Factory 營業利益率 FY2028 起：低",
-  "value": -0.0491622781182369,
+  "value": -0.0450684136292179,
   "source": "Sens!E76"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI Factory 營業利益率 FY2028 起：高",
-  "value": 199025.247673506,
+  "value": 215862.408110024,
   "source": "Sens!D77"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI Factory 營業利益率 FY2028 起：高",
-  "value": 0.0737434171773563,
+  "value": 0.067602620443832,
   "source": "Sens!E77"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：任務倍數（IF_TaskTokMult 第 1／2 項）：高",
-  "value": 184290.262795637,
+  "value": 201127.423232155,
   "source": "Sens!D78"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：任務倍數（IF_TaskTokMult 第 1／2 項）：高",
-  "value": -0.00575198956005674,
+  "value": -0.00527300716333856,
   "source": "Sens!E78"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：採用的單價級距（1／2／3）：低",
-  "value": 185966.251193958,
+  "value": 202803.411630476,
   "source": "Sens!D79"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：採用的單價級距（1／2／3）：低",
-  "value": 0.0032899864253968,
+  "value": 0.00301602111882993,
   "source": "Sens!E79"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：採用的單價級距（1／2／3）（上界：只動成本一邊）：高",
-  "value": 182665.80074041,
+  "value": 199502.961176927,
   "source": "Sens!D80"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：採用的單價級距（1／2／3）（上界：只動成本一邊）：高",
-  "value": -0.0145159803534047,
+  "value": -0.013307198767877,
   "source": "Sens!E80"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：模型組合：改走低價模型（級距 1）的查詢比例：高",
-  "value": 183712.234521561,
+  "value": 200536.322471302,
   "source": "Sens!D81"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：改走低價模型（級距 1）的查詢比例：高",
-  "value": -0.0088704585055126,
+  "value": -0.00819644680601761,
   "source": "Sens!E81"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：韓元兌美元（2026-12-23 收盤）：低",
-  "value": 185383.604715381,
+  "value": 202220.765151899,
   "source": "Sens!D82"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：韓元兌美元（2026-12-23 收盤）：低",
-  "value": 0.000146602215470137,
+  "value": 0.000134394286407158,
   "source": "Sens!E82"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：韓元兌美元（2026-12-23 收盤）：高",
-  "value": 185159.214159188,
+  "value": 201996.374595706,
   "source": "Sens!D83"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：韓元兌美元（2026-12-23 收盤）：高",
-  "value": -0.00106398732231672,
+  "value": -0.000975386466489647,
   "source": "Sens!E83"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
-  "value": 181940.574521937,
+  "value": 198777.734958455,
   "source": "Sens!D84"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
-  "value": -0.0184285838404118,
+  "value": -0.0168939900857087,
   "source": "Sens!E84"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
-  "value": 197653.514559936,
+  "value": 214490.674996454,
   "source": "Sens!D85"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Naver Platform 營業利益率（財務長 2026-11-12：目標是把利益率維持在 25%",
-  "value": 0.0663429018254738,
+  "value": 0.0608183643085511,
   "source": "Sens!E85"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform 營業利益率（近四季；含未分攤調整的殘差）：低",
-  "value": 183285.423559517,
+  "value": 200122.583996035,
   "source": "Sens!D86"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform 營業利益率（近四季；含未分攤調整的殘差）：低",
-  "value": -0.0111731083764762,
+  "value": -0.0102426960081869,
   "source": "Sens!E86"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Financial Platform 營業利益率（近四季；含未分攤調整的殘差）：高",
-  "value": 187290.47882772,
+  "value": 204127.639264238,
   "source": "Sens!D87"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Financial Platform 營業利益率（近四季；含未分攤調整的殘差）：高",
-  "value": 0.0104342091871685,
+  "value": 0.0095653267818514,
   "source": "Sens!E87"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Global Opportunities（不含 AI Factory）營業利益率（近四季）：低",
-  "value": 181224.990796506,
+  "value": 198062.151233024,
   "source": "Sens!D88"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Global Opportunities（不含 AI Factory）營業利益率（近四季）：低",
-  "value": -0.0222891659705807,
+  "value": -0.0204330919937524,
   "source": "Sens!E88"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Global Opportunities（不含 AI Factory）營業利益率（近四季）：高",
-  "value": 194185.305313362,
+  "value": 211022.465749879,
   "source": "Sens!D89"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Global Opportunities（不含 AI Factory）營業利益率（近四季）：高",
-  "value": 0.0476318744988731,
+  "value": 0.0436654505042922,
   "source": "Sens!E89"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：營業成本率（Partner＋Infrastructure，近四季）：低",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Sens!D90"
  },
  {
@@ -1809,7 +1809,7 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：營業成本率（Partner＋Infrastructure，近四季）：高",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Sens!D91"
  },
  {
@@ -1823,175 +1823,175 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 增量營收的流入營業利益比（邊際）：低",
-  "value": 184944.682730817,
+  "value": 201781.843167334,
   "source": "Sens!D92"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量營收的流入營業利益比（邊際）：低",
-  "value": -0.00222138675622618,
+  "value": -0.00203640638701585,
   "source": "Sens!E92"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 增量營收的流入營業利益比（邊際）：高",
-  "value": 185603.480044609,
+  "value": 202440.640481127,
   "source": "Sens!D93"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量營收的流入營業利益比（邊際）：高",
-  "value": 0.00133283205373447,
+  "value": 0.00122184383220825,
   "source": "Sens!E93"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失營收）的流出營業利益比（邊際）：低",
-  "value": 186146.142808029,
+  "value": 202983.303244547,
   "source": "Sens!D94"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失營收）的流出營業利益比（邊際）：低",
-  "value": 0.00426050367721298,
+  "value": 0.00390572099876518,
   "source": "Sens!E94"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失營收）的流出營業利益比（邊際）：高",
-  "value": 184829.956547876,
+  "value": 201667.116984393,
   "source": "Sens!D95"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失營收）的流出營業利益比（邊際）：高",
-  "value": -0.00284033578480813,
+  "value": -0.00260381399917831,
   "source": "Sens!E95"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：稅率（FY2025 有效稅率）：低",
-  "value": 188578.569045883,
+  "value": 205415.729482401,
   "source": "Sens!D96"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（FY2025 有效稅率）：低",
-  "value": 0.0173834701912394,
+  "value": 0.0159359056349231,
   "source": "Sens!E96"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：稅率（FY2025 有效稅率）：高",
-  "value": 182916.586590836,
+  "value": 199753.747027354,
   "source": "Sens!D97"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（FY2025 有效稅率）：高",
-  "value": -0.0131629879106676,
+  "value": -0.0120668733521166,
   "source": "Sens!E97"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026E：低",
-  "value": 185007.702230197,
+  "value": 201844.862666715,
   "source": "Sens!D98"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026E：低",
-  "value": -0.00188139585856839,
+  "value": -0.00172472737228024,
   "source": "Sens!E98"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：資本支出 FY2026E：高",
-  "value": 185962.915959311,
+  "value": 202800.076395828,
   "source": "Sens!D99"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 FY2026E：高",
-  "value": 0.00327199279750889,
+  "value": 0.00299952586483343,
   "source": "Sens!E99"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（FY2027 起，持平）：低",
-  "value": 190316.784139774,
+  "value": 207153.944576292,
   "source": "Sens!D100"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（FY2027 起，持平）：低",
-  "value": 0.0267611598890085,
+  "value": 0.024532691918282,
   "source": "Sens!E100"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（FY2027 起，持平）：高",
-  "value": 175435.724876264,
+  "value": 192272.885312781,
   "source": "Sens!D101"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（FY2027 起，持平）：高",
-  "value": -0.0535223197780138,
+  "value": -0.0490653838365607,
   "source": "Sens!E101"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：低",
-  "value": 186411.329691742,
+  "value": 203248.490128259,
   "source": "Sens!D102"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：低",
-  "value": 0.0056911898541534,
+  "value": 0.00521727039931652,
   "source": "Sens!E102"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：高",
-  "value": 183598.266652263,
+  "value": 200435.427088781,
   "source": "Sens!D103"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：高",
-  "value": -0.00948531642358552,
+  "value": -0.00869545066552802,
   "source": "Sens!E103"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每股股利年增：低",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Sens!D104"
  },
  {
@@ -2005,7 +2005,7 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：每股股利年增：高",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Sens!D105"
  },
  {
@@ -2019,337 +2019,323 @@
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 1.19、1.20 平均後 Blume 調整）：低",
-  "value": 195168.35283292,
+  "value": 212005.513269437,
   "source": "Sens!D106"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 1.19、1.20 平均後 Blume 調整）：低",
-  "value": 0.0529354267629027,
+  "value": 0.048527362854339,
   "source": "Sens!E106"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 1.19、1.20 平均後 Blume 調整）：高",
-  "value": 176640.866679967,
+  "value": 193478.027116485,
   "source": "Sens!D107"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 1.19、1.20 平均後 Blume 調整）：高",
-  "value": -0.0470205663893476,
+  "value": -0.0431050475329602,
   "source": "Sens!E107"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 194949.520179843,
+  "value": 211786.680616361,
   "source": "Sens!D108"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.05175482217403,
+  "value": 0.0474450701295051,
   "source": "Sens!E108"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 177880.76567482,
+  "value": 194717.926111338,
   "source": "Sens!D109"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0403312975691814,
+  "value": -0.0369728106716164,
   "source": "Sens!E109"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：低",
-  "value": 185696.25190544,
+  "value": 202533.412341958,
   "source": "Sens!D110"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：低",
-  "value": 0.00183333727119317,
+  "value": 0.00168067074233957,
   "source": "Sens!E110"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：高",
-  "value": 184352.80912348,
+  "value": 201189.969559998,
   "source": "Sens!D111"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：高",
-  "value": -0.00541455142808578,
+  "value": -0.00496366833918227,
   "source": "Sens!E111"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 184803.425519111,
+  "value": 201640.585955628,
   "source": "Sens!D112"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00298347097906282,
+  "value": -0.00273502997179986,
   "source": "Sens!E112"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 185909.436584763,
+  "value": 202746.597021281,
   "source": "Sens!D113"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00298347097906149,
+  "value": 0.00273502997179698,
   "source": "Sens!E113"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）：低",
-  "value": 145612.255011075,
+  "value": 152260.31250703,
   "source": "Sens!D114"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）：低",
-  "value": -0.214420270261493,
+  "value": -0.246957772567564,
   "source": "Sens!E114"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）：高",
-  "value": 222094.776251257,
+  "value": 241282.371690687,
   "source": "Sens!D115"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）：高",
-  "value": 0.198203779555001,
+  "value": 0.193323536688175,
   "source": "Sens!E115"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S：基準取 2026-12-23 現價中位；對照案取資料庫最近一季中位：高",
-  "value": 187292.376687445,
+  "label": "敏感度：同業 P/S：基準取 2026-12-23 現價中位；對照案取資料庫最近一季中位：低",
+  "value": 196250.024952221,
   "source": "Sens!D116"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S：基準取 2026-12-23 現價中位；對照案取資料庫最近一季中位：高",
-  "value": 0.0104444481614205,
+  "label": "敏感度相對基準：同業 P/S：基準取 2026-12-23 現價中位；對照案取資料庫最近一季中位：低",
+  "value": -0.0293954249117394,
   "source": "Sens!E116"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
-  "value": 158169.084671398,
+  "value": 181741.109282523,
   "source": "Sens!D117"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
-  "value": -0.146676035065226,
+  "value": -0.101152969564318,
   "source": "Sens!E117"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
-  "value": 212543.777432476,
+  "value": 222646.073694387,
   "source": "Sens!D118"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
-  "value": 0.146676035065225,
+  "value": 0.10115296956432,
   "source": "Sens!E118"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：本公司成長剔除 Wallapop 併入（上限估計）後的係數：低",
-  "value": 182823.913806665,
+  "value": 198934.588136944,
   "source": "Sens!D119"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：本公司成長剔除 Wallapop 併入（上限估計）後的係數：低",
-  "value": -0.0136629586084474,
+  "value": -0.0161182326676109,
   "source": "Sens!E119"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Naver Platform 利益率停在最近一季 24.0% 且 P/S 法仍扣非控制權益：低",
-  "value": 177197.684120159,
+  "value": 194034.844556676,
   "source": "Sens!D120"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Naver Platform 利益率停在最近一季 24.0% 且 P/S 法仍扣非控制權益：低",
-  "value": -0.0440165301277948,
+  "value": -0.0403511648006146,
   "source": "Sens!E120"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：Naver Platform 利益率 24% 且 LY 持股打九折（兩項小幅同時變動）：低",
-  "value": 178586.505794711,
+  "value": 195423.666231229,
   "source": "Sens!D121"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：Naver Platform 利益率 24% 且 LY 持股打九折（兩項小幅同時變動）：低",
-  "value": -0.0365238218000065,
+  "value": -0.0334823928265419,
   "source": "Sens!E121"
  },
  {
   "page": "Naver",
   "fig": "圖1",
   "label": "敏感度：AI Factory 整塊不計（容量為 0）：低",
-  "value": 177828.457303675,
+  "value": 194020.949304201,
   "source": "Sens!D122"
  },
  {
   "page": "Naver",
   "fig": "圖3",
   "label": "敏感度相對基準：AI Factory 整塊不計（容量為 0）：低",
-  "value": -0.0406135018112902,
+  "value": -0.0404198873173507,
   "source": "Sens!E122"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：相對倍數的同業成長比補上 LY 與 Pinterest 同一季（五家齊）：高",
-  "value": 201756.346913433,
+  "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：高",
+  "value": 210621.199787763,
   "source": "Sens!D123"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數的同業成長比補上 LY 與 Pinterest 同一季（五家齊）：高",
-  "value": 0.0884777278480322,
+  "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：高",
+  "value": 0.0416808872984951,
   "source": "Sens!E123"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：高",
-  "value": 203477.794907532,
+  "label": "敏感度：相對倍數只用 PSG 讀數：低",
+  "value": 194611.928826275,
   "source": "Sens!D124"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：高",
-  "value": 0.0977649588565785,
+  "label": "敏感度相對基準：相對倍數只用 PSG 讀數：低",
+  "value": -0.0374970472919894,
   "source": "Sens!E124"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：相對倍數只用 PSG 讀數：低",
-  "value": 171510.041268619,
+  "label": "敏感度：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
+  "value": 202562.48635839,
   "source": "Sens!D125"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數只用 PSG 讀數：低",
-  "value": -0.0747014263531992,
+  "label": "敏感度相對基準：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
+  "value": 0.00182446370935674,
   "source": "Sens!E125"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
-  "value": 185704.942756689,
+  "label": "敏感度：模型組合：50% 查詢路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
+  "value": 200536.322471302,
   "source": "Sens!D126"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
-  "value": 0.00188022451001024,
+  "label": "敏感度相對基準：模型組合：50% 查詢路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
+  "value": -0.00819644680601761,
   "source": "Sens!E126"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：模型組合：50% 查詢路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
-  "value": 183712.234521561,
+  "label": "敏感度：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
+  "value": 198534.294432602,
   "source": "Sens!D127"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：模型組合：50% 查詢路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
-  "value": -0.0088704585055126,
+  "label": "敏感度相對基準：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
+  "value": -0.018097987324498,
   "source": "Sens!E127"
  },
  {
   "page": "Naver",
   "fig": "圖1",
-  "label": "敏感度：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
-  "value": 181723.544500452,
+  "label": "敏感度：模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）：低",
+  "value": 201522.31836598,
   "source": "Sens!D128"
  },
  {
   "page": "Naver",
   "fig": "圖3",
-  "label": "敏感度相對基準：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
-  "value": -0.0195994632118656,
-  "source": "Sens!E128"
- },
- {
-  "page": "Naver",
-  "fig": "圖1",
-  "label": "敏感度：模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）：低",
-  "value": 184691.661479803,
-  "source": "Sens!D129"
- },
- {
-  "page": "Naver",
-  "fig": "圖3",
   "label": "敏感度相對基準：模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）：低",
-  "value": -0.00358643920991264,
-  "source": "Sens!E129"
+  "value": -0.00331995251448469,
+  "source": "Sens!E128"
  },
  {
   "page": "Naver",
@@ -2369,14 +2355,14 @@
   "page": "Naver",
   "fig": "命題",
   "label": "同業比較目標價",
-  "value": 117388.06510059,
+  "value": 151062.385973625,
   "source": "Val!B7"
  },
  {
   "page": "Naver",
   "fig": "命題",
   "label": "仍扣少數股權的加權目標價",
-  "value": 180613.540650159,
+  "value": 197450.701086676,
   "source": "Val!B124"
  },
  {
@@ -2425,7 +2411,7 @@
   "page": "Naver",
   "fig": "命題",
   "label": "相對倍數",
-  "value": 0.4759211251470559,
+  "value": 0.6124454018247999,
   "source": "In!E113"
  },
  {
@@ -2488,7 +2474,7 @@
   "page": "Naver",
   "fig": "命題",
   "label": "評等由買進轉中立的 Platform 利益率",
-  "value": 0.2811592973960855,
+  "value": 0.23186811584719863,
   "source": "本頁計算：以敏感度低案線性內插到最新收盤的 1.25 倍"
  },
  {
@@ -2502,7 +2488,7 @@
   "page": "Naver",
   "fig": "命題",
   "label": "評等由買進轉中立的 LY 持股折價",
-  "value": -0.3173330606396322,
+  "value": 0.184659051204876,
   "source": "本頁計算：以敏感度高案線性內插"
  },
  {
@@ -2530,8 +2516,15 @@
   "page": "Naver",
   "fig": "命題",
   "label": "買進與中立分界的 AI Factory 利益率",
-  "value": 0.17344102778817957,
+  "value": 0.025625799277910505,
   "source": "本頁計算：以敏感度低案或高案線性內插到最新收盤的 1.25 倍"
+ },
+ {
+  "page": "Naver",
+  "fig": "命題",
+  "label": "加權目標價離買進門檻",
+  "value": 0.03159995657374992,
+  "source": "本頁計算：加權目標價 ÷（最新收盤 × 1.25）− 1"
  },
  {
   "page": "Naver",
@@ -2544,14 +2537,14 @@
   "page": "Naver",
   "fig": "命題",
   "label": "評等為買進的最高股價",
-  "value": 148285.1448415496,
+  "value": 161754.873190764,
   "source": "本頁計算：加權目標價 ÷ 1.25"
  },
  {
   "page": "Naver",
   "fig": "命題",
   "label": "仍扣少數股權時評等為買進的最高股價",
-  "value": 144490.8325201272,
+  "value": 157960.5608693408,
   "source": "本頁計算：對照目標價 ÷ 1.25"
  },
  {
@@ -2600,7 +2593,7 @@
   "page": "Naver",
   "fig": "表4",
   "label": "RevDCF：Comparable：現價 ÷ 模型每股價值",
-  "value": 1.33523970965381,
+  "value": 1.03759254794969,
   "source": "RevDCF!B11"
  },
  {
@@ -2614,7 +2607,7 @@
   "page": "Naver",
   "fig": "表4",
   "label": "RevDCF：Comparable 主腿：模型 P/S（同業中位 x 相對倍數）",
-  "value": 1.19327703708121,
+  "value": 1.53558435599532,
   "source": "RevDCF!B13"
  },
  {
@@ -3055,7 +3048,7 @@
   "page": "Naver",
   "fig": "表8",
   "label": "券商目標價：Hana（財報後） 模型",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Recon!C21"
  },
  {
@@ -3076,7 +3069,7 @@
   "page": "Naver",
   "fig": "表8",
   "label": "券商目標價：Korea Investment（財報後） 模型",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Recon!C22"
  },
  {
@@ -3097,7 +3090,7 @@
   "page": "Naver",
   "fig": "表8",
   "label": "券商目標價：Meritz（財報後） 模型",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Recon!C23"
  },
  {
@@ -3118,7 +3111,7 @@
   "page": "Naver",
   "fig": "表8",
   "label": "券商目標價：SK（財報後） 模型",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Recon!C24"
  },
  {
@@ -3139,7 +3132,7 @@
   "page": "Naver",
   "fig": "表8",
   "label": "券商目標價：Kyobo（財報後） 模型",
-  "value": 185356.431051937,
+  "value": 202193.591488455,
   "source": "Recon!C25"
  },
  {

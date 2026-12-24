@@ -27,11 +27,11 @@
       "XYZ": 1.7383
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 2.395,
-      "n_peers": 10
+      "q": "2026-09-30",
+      "median": 2.18,
+      "n_peers": 7
      },
-     "change_vs_db": -0.08415448851774532,
+     "change_vs_db": 0.006169724770642038,
      "note": ""
     },
     "Media": {
@@ -48,11 +48,11 @@
       "META": 7.7409
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 3.185,
-      "n_peers": 4
+      "q": "2026-09-30",
+      "median": 2.18,
+      "n_peers": 3
      },
-     "change_vs_db": 0.1591522762951334,
+     "change_vs_db": 0.6935321100917429,
      "note": ""
     },
     "Commerce": {
@@ -69,11 +69,11 @@
       "MONOTARO": 3.0909
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 2.72,
-      "n_peers": 4
+      "q": "2026-09-30",
+      "median": 3.255,
+      "n_peers": 2
      },
-     "change_vs_db": 0.049761029411764746,
+     "change_vs_db": -0.12278033794162824,
      "note": ""
     },
     "Strategic": {
@@ -89,11 +89,11 @@
       "XYZ": 1.7383
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 1.12,
-      "n_peers": 3
+      "q": "2026-09-30",
+      "median": 1.52,
+      "n_peers": 2
      },
-     "change_vs_db": 0.2198214285714286,
+     "change_vs_db": -0.10118421052631577,
      "note": ""
     }
    }

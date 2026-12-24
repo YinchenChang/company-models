@@ -48,14 +48,15 @@ def _x(K):
     aflo, afhi = N("AI Factory 營業利益率（低案）", "In", f"D{i('af_m28')}"), N("AI Factory 營業利益率（高案）", "In", f"F{i('af_m28')}")
     side_ = afl if K.tp > 1.25 * lpx2 else afh
     afbe = calc("命題", "買進與中立分界的 AI Factory 利益率", af - (K.tp - 1.25 * lpx2) * (af - (aflo if side_ is afl else afhi)) / (K.tp - side_["tp"]), "以敏感度低案或高案線性內插到最新收盤的 1.25 倍")
-    af0, cb, rf_ = row("af_mw27,af_mw28"), row("m_np,ly_disc"), row("rel_adj,filled", "高")
+    af0, cb, pso, psg = row("af_mw27,af_mw28"), row("m_np,ly_disc"), row("rel_adj,ps_only", "高"), row("rel_adj,psg_only", "低")
+    gap = calc("命題", "加權目標價離買進門檻", K.tp / (1.25 * lpx2) - 1, "加權目標價 ÷（最新收盤 × 1.25）− 1")
     case = lambda x: f"{K.F(x['tp'])} 韓元（{U(x['tp'])}，{R(x['tp'])}）"
     guar = calc("命題", "使用費保證上限占市值", 18740 / mk, "18.74 兆韓元（公告金額，媒體轉引）÷ 股權市值")
     buy = R(K.tp) == "買進"
     ng = (lambda x: f"低於約 {x} 就變中立") if buy else (lambda x: f"要高於約 {x} 才是買進")
     d = dict(K.V, d2=d2, px2=K.F(lpx2), up2=U(K.tp), rate2=K.rating(K.tp / lpx2 - 1), atp=K.F(atp), aup=spct(atp / K.px2 - 1, 1), art=K.rating(atp / K.px2 - 1), aup2=U(atp), art2=K.rating(atp / lpx2 - 1),
              bpx=K.F(calc("命題", "評等為買進的最高股價", K.tp / 1.25, "加權目標價 ÷ 1.25")), abpx=K.F(calc("命題", "仍扣少數股權時評等為買進的最高股價", atp / 1.25, "對照目標價 ÷ 1.25")),
-             imp=pct(imp, 1), mm=pct(mm, 1), m=pct(m, 0), mbe=pct(mbe, 1), hbe=pct(hbe, 0), af=pct(af, 0), afhi=pct(afhi, 0), afT=ng(pct(afbe, 1)), mT=ng(pct(mbe, 1)), hT=(f"打折超過約 {pct(hbe, 0)} 就變中立" if buy and hbe > 0 else "不論打不打折都不到買進"), afd="，拿掉這一塊評等就會改變" if R(af0["tp"]) != R(K.tp) else "", af0=case(af0), cbT=(f"小幅同時變差也會翻：平台 24% 加上 LY 打九折，是 {case(cb)}。" if buy else ""), rfil=case(rf_), afH=case(afh), guar=pct(guar, 0), rel=f"{rel:.2f}", ah=f"{ah:,.1f}", ly=f"{ly:,.0f}", inv=f"{eqm + fv:,.0f}", ish=pct(calc("命題", "股權投資占市值", (eqm + fv) / mk, "（權益法投資＋公允價值權益工具）÷ 股權市值"), 0),
+             imp=pct(imp, 1), mm=pct(mm, 1), m=pct(m, 0), mbe=pct(mbe, 1), hbe=pct(hbe, 0), af=pct(af, 0), afhi=pct(afhi, 0), afT=ng(pct(afbe, 1)), mT=ng(pct(mbe, 1)), hT=(f"打折超過約 {pct(hbe, 0)} 就變中立" if buy and hbe > 0 else "不論打不打折都不到買進"), afd="，拿掉這一塊評等就會改變" if R(af0["tp"]) != R(K.tp) else "", af0=case(af0), cbT=(f"小幅同時變差也會翻：平台 24% 加上 LY 打九折，是 {case(cb)}。" if buy else ""), pso=case(pso), psg=case(psg), gapT=(f"只比買進門檻高 {pct(gap, 1)}" if 0 <= gap < 0.05 else f"比買進門檻高 {pct(gap, 1)}" if gap >= 0 else f"比買進門檻低 {pct(-gap, 1)}"), afH=case(afh), guar=pct(guar, 0), rel=f"{rel:.2f}", ah=f"{ah:,.1f}", ly=f"{ly:,.0f}", inv=f"{eqm + fv:,.0f}", ish=pct(calc("命題", "股權投資占市值", (eqm + fv) / mk, "（權益法投資＋公允價值權益工具）÷ 股權市值"), 0),
              aiA=f"{aiA:+,.0f}".replace("-", "−"), aiB=f"{aiB:+,.0f}".replace("-", "−"), aiC=f"{aiC:+,.0f}".replace("-", "−"))
     d["diff"] = "評等隨扣法改變" if d["art2"] != d["rate2"] else "兩種扣法的評等相同"
     _MEMO[id(K.s)] = d
@@ -75,7 +76,7 @@ C = dict(
     un='韓元',
     mu="十億韓元",
     gaap="K-IFRS",
-    lede=_f("評等落在分界上：同業成長率只有三家有最新一季，補上 LY 與 Pinterest 後是 {rfil}。把還沒上線的 AI Factory 整塊拿掉，是 {af0}。"),
+    lede=_f("評等落在分界上：目標價{gapT}。把還沒上線的 AI Factory 整塊拿掉，是 {af0}；同業倍數只看成長調整後的讀數，是 {psg}。"),
     thesis=_f("Naver 的營運獲利主要來自搜尋與電商廣告，另外持有大量股權，其中最大的一筆是 LINE 雅虎的母公司 A Holdings。"
               "AI 簡報讓廣告更容易被點擊，會推高每次查詢的收入；同時回答生成與 GPU 折舊讓成本先上升，財務長 2026-11-12 說短期不容易回到 30%，會努力把平台事業利益率維持在 25% 的水準。"
               "模型把這個努力目標當成基準， Naver Platform 營業利益率定在 {m}。AI 對營收的淨效果到 FY2032E 在樂觀、基準、保守情境分別是 {aiA}、{aiB}、{aiC} 十億韓元，基準值很小，不是評等的原因；保守情境的損失較大，會把目標價拉低到 {tpC} 韓元。"
@@ -85,7 +86,7 @@ C = dict(
               "我們與市場的差別在於 LY 持股按市價全額計入，並認為平台利益率守得住 {m}。市場可能對控股持股打折，也可能預期利益率續降，這是我們的推論。"
               "現金流折現得到 {dcf} 韓元，同業比較得到 {cmp} 韓元，平均後目標價 {tp} 韓元，評等{rate}。"),
     core='平台事業的營業利益率能不能守住 25%，AI Factory 能不能賺錢，以及市場會不會承認 LY 持股的市價？',
-    rate_note=_f("評等最弱的支撐是同業相對倍數 {rel}：2026 年第三季的同業成長率只有 Google、Meta、Kakao 三家，Kakao 以外都成長很快，倍數因此被壓低；補齊五家是 {rfil}。其次是 AI Factory 的利益率 {af}，它是假設，沒有實績，{afT}；整塊不計是 {af0}，達到公司目標約 {afhi} 是 {afH}。"
+    rate_note=_f("評等最弱的支撐是同業相對倍數 {rel}，只看歷史股價營收比是 {pso}，只看成長調整後的見頁首。其次是 AI Factory 的利益率 {af}，它是假設，沒有實績，{afT}；整塊不計是 {af0}，達到公司目標約 {afhi} 是 {afH}。"
                  "平台利益率 {m} 是財務長的努力目標，最近一季 24.0%，{mT}；LY 持股{hT}。{cbT}"
                  "現金流折現 {up_dcf}、同業比較 {up_cmp}。"),
     why=_f("Naver 換算持有 LY {ah} 百萬股，約 31.2%，市價 {ly} 十億韓元。扣掉持股後，現價只反映 {imp} 的長期營業利益率，低於模型的 {mm}。"),

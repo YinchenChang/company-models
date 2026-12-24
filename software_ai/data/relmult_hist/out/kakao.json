@@ -178,15 +178,15 @@
      "q": "2026-09-30",
      "actual": "2026-09-30",
      "company": 1.8,
-     "peer_median": 4.915,
-     "n_peers": 4,
-     "rel": 0.3662258392675483
+     "peer_median": 2.245,
+     "n_peers": 6,
+     "rel": 0.8017817371937639
     }
    ],
    "ps_stats": {
     "n": 20,
-    "median": 0.7529014952327837,
-    "min": 0.3662258392675483,
+    "median": 0.7693589044326843,
+    "min": 0.4734982332155476,
     "max": 1.317160826594789
    },
    "psg_series": [
@@ -219,7 +219,7 @@
      "actual": "2022-09-30",
      "company": null,
      "peer_median": null,
-     "n_peers": 2,
+     "n_peers": 0,
      "rel": null
     },
     {
@@ -346,44 +346,46 @@
      "q": "2026-09-30",
      "actual": "2026-09-30",
      "company": 0.2033613270108193,
-     "peer_median": 0.21942548878741214,
-     "n_peers": 4,
-     "rel": 0.926789900911847
+     "peer_median": 0.17468047462163377,
+     "n_peers": 6,
+     "rel": 1.1641903736024855
     }
    ],
    "psg_stats": {
     "n": 10,
-    "median": 0.8707843952520651,
+    "median": 0.8736215841158058,
     "min": 0.49552189724260326,
     "max": 2.2506660011284376
    },
    "growth_ratio": {
-    "value": 0.4948169217232226,
+    "value": 0.6111842092285542,
     "basis": "TTM（NTM 未取得）",
     "quarter": "2026-09-30",
     "company_g": 0.08851240432278629,
-    "peer_median_g": 0.1788790973731007,
-    "n_peers": 4,
+    "peer_median_g": 0.1448211570035619,
+    "n_peers": 6,
     "n_peers_listed": 6,
     "threshold": 3,
     "quarter_rule": "達門檻的最近季（同業有值 ≥ 3＝max(3, ⌈6/2⌉)）",
     "peers_used": [
      "CYBERAGENT",
      "GOOGL",
+     "LYCORP",
      "META",
-     "NAVER"
+     "NAVER",
+     "PINS"
     ],
     "method": "v2"
    },
-   "ps_reading": 0.7529014952327837,
-   "psg_reading": 0.4308788539432448,
-   "psg_reading_ref_only": 0.4308788539432448,
-   "geo_base": 0.7529014952327837,
+   "ps_reading": 0.7693589044326843,
+   "psg_reading": 0.5339437170528156,
+   "psg_reading_ref_only": 0.5339437170528156,
+   "geo_base": 0.7693589044326843,
    "base_source": "只有 PS（PSG 讀數無法計：PSG 有效點不足 12）",
    "sens": {
-    "low": 0.3662258392675483,
+    "low": 0.4734982332155476,
     "high": 1.317160826594789,
-    "ps_only": 0.7529014952327837,
+    "ps_only": 0.7693589044326843,
     "psg_only": null
    },
    "divergence": null,
@@ -570,15 +572,15 @@
    "q": "2026-09-30",
    "actual": "2026-09-30",
    "company": 1.8,
-   "peer_median": 4.915,
-   "n_peers": 4,
-   "rel": 0.3662258392675483
+   "peer_median": 2.245,
+   "n_peers": 6,
+   "rel": 0.8017817371937639
   }
  ],
  "ps_stats": {
   "n": 20,
-  "median": 0.7529014952327837,
-  "min": 0.3662258392675483,
+  "median": 0.7693589044326843,
+  "min": 0.4734982332155476,
   "max": 1.317160826594789
  },
  "psg_series": [
@@ -611,7 +613,7 @@
    "actual": "2022-09-30",
    "company": null,
    "peer_median": null,
-   "n_peers": 2,
+   "n_peers": 0,
    "rel": null
   },
   {
@@ -738,43 +740,45 @@
    "q": "2026-09-30",
    "actual": "2026-09-30",
    "company": 0.2033613270108193,
-   "peer_median": 0.21942548878741214,
-   "n_peers": 4,
-   "rel": 0.926789900911847
+   "peer_median": 0.17468047462163377,
+   "n_peers": 6,
+   "rel": 1.1641903736024855
   }
  ],
  "psg_stats": {
   "n": 10,
-  "median": 0.8707843952520651,
+  "median": 0.8736215841158058,
   "min": 0.49552189724260326,
   "max": 2.2506660011284376
  },
  "growth_ratio": {
-  "value": 0.4948169217232226,
+  "value": 0.6111842092285542,
   "basis": "TTM（NTM 未取得）",
   "quarter": "2026-09-30",
   "company_g": 0.08851240432278629,
-  "peer_median_g": 0.1788790973731007,
-  "n_peers": 4,
+  "peer_median_g": 0.1448211570035619,
+  "n_peers": 6,
   "n_peers_listed": 6,
   "threshold": 3,
   "quarter_rule": "達門檻的最近季（同業有值 ≥ 3＝max(3, ⌈6/2⌉)）",
   "peers_used": [
    "CYBERAGENT",
    "GOOGL",
+   "LYCORP",
    "META",
-   "NAVER"
+   "NAVER",
+   "PINS"
   ],
   "method": "v2"
  },
- "ps_reading": 0.7529014952327837,
- "psg_reading": 0.4308788539432448,
- "geo_base": 0.7529014952327837,
+ "ps_reading": 0.7693589044326843,
+ "psg_reading": 0.5339437170528156,
+ "geo_base": 0.7693589044326843,
  "base_source": "只有 PS（PSG 讀數無法計：PSG 有效點不足 12）",
  "sens": {
-  "low": 0.3662258392675483,
+  "low": 0.4734982332155476,
   "high": 1.317160826594789,
-  "ps_only": 0.7529014952327837,
+  "ps_only": 0.7693589044326843,
   "psg_only": null
  },
  "valid_points": {

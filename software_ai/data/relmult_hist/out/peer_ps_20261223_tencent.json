@@ -20,17 +20,17 @@
       "KUAISHOU": 0.5968,
       "BIDU": 1.096,
       "NAVER": 1.7671,
-      "KAKAO": 1.6037,
+      "KAKAO": 1.6627,
       "WB": 0.7334,
       "NEXON": 5.0112,
       "TTWO": 6.1674
      },
      "db_last_quarter": {
       "q": "2026-09-30",
-      "median": 3.8,
-      "n_peers": 7
+      "median": 2.18,
+      "n_peers": 9
      },
-     "change_vs_db": -0.5349736842105264,
+     "change_vs_db": -0.18940366972477074,
      "note": ""
     }
    }
