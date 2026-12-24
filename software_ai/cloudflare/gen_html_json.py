@@ -20,7 +20,7 @@ rel_rows = [r for r in range(rel_hdr + 1, SC["note"]) if wb["Sens"].cell(r, 1).v
 case_first, case_last = SC["hdr"] + 1, SC["rel"] - 2
 R = {k: find("RevDCF", t) for k, t in dict(px="現價", mrow="模型核心", imp="現價隱含核心", interp="解讀", ev0="現價隱含企業價值").items()}
 RC = {"h1": find("Recon", "項目", start=3), "s1b": find("Recon", "1b. 指引沿革"), "s1b2": find("Recon", "1b2. 季實績"), "s1c": find("Recon", "1c. 2026 前九個月"), "s2": find("Recon", "2. 逐分部"), "s3": find("Recon", "3. 一次性"), "s4": find("Recon", "4. 同業"), "s5": find("Recon", "5. Tokenomics"), "s6": find("Recon", "8. 風險")}
-P = {k: find("PL", t) for k, t in dict(rev="合併營收（單一", revP="防護範圍訂閱型營收", revU="用量型營收（模型子列", chk1="檢查：防護範圍訂閱型", n="受保護代理身分數", incr="AI 營收增量（代理身分、模組加購、代理乘數", eros="定價侵蝕與工作負載", inf="推論成本增量（市場價；相對 FY2026）", net="AI 淨效果（增量", fcff="FCFF（無槓桿", is0="標準損益表年度", io="營收", yoy_n="淨利年增率", isnote="標準損益表說明", ck1="檢查：標準損益表", opm="營業利益率").items()}
+P = {k: find("PL", t) for k, t in dict(rev="合併營收（單一", revP="防護範圍訂閱型營收", revU="用量型營收（模型子列", ccr="CPU 運算合約營收", chk1="檢查：防護範圍訂閱型", n="受保護代理身分數", incr="AI 營收增量（代理身分、模組加購、代理乘數", eros="定價侵蝕與工作負載", inf="推論成本增量（市場價；相對 FY2026）", net="AI 淨效果（增量", fcff="FCFF（無槓桿", is0="標準損益表年度", io="營收", yoy_n="淨利年增率", isnote="標準損益表說明", ck1="檢查：標準損益表", opm="營業利益率").items()}
 IS0 = find("PL", "營收", start=P["is0"] + 1, exact=True)
 IS_END = find("PL", "EPS（完全稀釋", start=IS0)
 NYOY = find("PL", "淨利年增率", start=IS_END)
@@ -33,7 +33,7 @@ XFMT = ["n0", "p1", "n0", "p1", "n0", "n0", "p1", "p1", "p1", "n0", "n0", "n0", 
 SX = find("Sens", "延伸期拆解")
 SX_END = SX + 1
 while wb["Sens"].cell(SX_END + 1, 1).value: SX_END += 1          # 延伸期拆解表的最後一列（空列前）
-G14R = find("Sens", "G14 影響拆解")
+G14R = find("Sens", "v0.4 影響拆解")
 RH_END = find("RelHist", "PS 讀數（歷史中位）") - 2
 DX = find("README", "合理性關卡診斷")
 EV = find("README", "2026 Q3 事件")
@@ -59,7 +59,7 @@ cfg = {
   {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "parts": ["@README!A6"]},
     {"type": "theme", "title": "營收（十億美元，依官方營收線堆疊）：FY2024A–FY2032E（情境 B）", "x": yrs("PL", 3), "fmt": "n0", "stack": True, "pad": 1.15, "total": yrs("PL", P["rev"]),
-     "bars": [{"name": [f"@PL!A{P['revP']}"], "y": yrs("PL", P["revP"]), "color": "#6fa8dc"}, {"name": [f"@PL!A{P['revU']}"], "y": yrs("PL", P["revU"]), "color": "#0b7a80"}],
+     "bars": [{"name": [f"@PL!A{P['revP']}"], "y": yrs("PL", P["revP"]), "color": "#6fa8dc"}, {"name": [f"@PL!A{P['revU']}"], "y": yrs("PL", P["revU"]), "color": "#0b7a80"}, {"name": [f"@PL!A{P['ccr']}"], "y": yrs("PL", P["ccr"]), "color": "#e0a030"}],
      "caption": "堆疊＝防護範圍訂閱型與用量型（模型子列；官方只揭露合併營收，比例為 Assumed）；百萬美元，圖軸以十億計；FY2026E 為前九個月實績加第四季預測，FY2027E 起為情境 B。"},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [f"@README!A{r}" for r in range(12, 17)]},
