@@ -396,7 +396,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
     rd = [("硬體股基準：Siliconomics 現行基準", f"{SIL.VERSION}", f"siliconomics/data/{SIL.FILE}（讀 M22 HBM 堆疊技術 hbm_den／hbm_stk／hbm_hbp、SIF_WTAnchor_Base、SIF_RecoFlag_<年>、SIF_DeployGW_AltRatio_<年>；不讀 Wattonomics 覆蓋 Siliconomics；C4）", SIL.VERSION, "本模型屬硬體供應鏈個股（研削／切割設備），讀 Siliconomics"),
           ("HBM 出貨位元（三情境）", "唯讀上游", "markets/memory 經 SK 海力士模型成品 Mkt 頁（情境 B 與 Siliconomics SIF_HBM_ShipEB_Base 同值）", "skhynix dist", "In 頁 hs<情境>_<年>；HBM 研削／切割工序"),
           ("CoWoS 片數需求與情境顆數係數", "唯讀上游", "台積電模型成品（CoWoS 頁、In 頁 um28／um29；Siliconomics SIF_UnitsCoef_Base 為基準）", "tsmc dist", "In 頁 cw_<年>；先進封裝裝置"),
-          ("SEMI 組裝與封裝設備（CY2025／CY2026）", "=semi_pk", f"{eqf}（Siliconomics SIF_SEMI_Pkg 同值）", SIL.VERSION, "只在 Recon 頁作方向對照；不進目標價"),
+          ("SEMI 組裝與封裝設備（CY2025／CY2026）", "=semi_pk", f"{eqf}（SEMI 12 月版；Siliconomics SIF_SEMI_Pkg 仍是 7 月版 {pkg[1]}）", SIL.VERSION, "只在 Recon 頁作方向對照；不進目標價"),
           ("Wattonomics 現行版本（另一側讀數來源）", wat_ver, "wattonomics/model/CURRENT；經 Siliconomics SIF_DeployGW_AltRatio_<年> 換算成另一側讀數", wat_ver, "只用於兩讀數（本頁上方）與 Sens 頁敏感度案例；不改基準")]
     for y in (2027, 2028, 2029):
         rd.append((f"Wattonomics 錨定係數 CY{y}（敏感度案例用）", f"=wta_{y % 100}", "Siliconomics SIF_WTAnchor_Base（R4 比值：Wattonomics ÷ 本庫推得上線 GW）", SIL.VERSION, "Sens 頁「Wattonomics 錨定」案例；基準不乘"))
@@ -593,13 +593,13 @@ def readme13(wb, HR, PLA, RVA, SNS, CR, CO):
     put("o2", T("最大變數（加權目標價相對基準）：非 AI 裝置年增 0%／12% "), pc(f"Sens!B{s_gn}"), T("／"), pc(f"Sens!C{s_gn}"),
         T("；市占到 FY2029 下滑 10 個百分點 "), pc(f"Sens!B{s_shl}"), T("；消耗品中 AI 工序比例 10%／40% "), pc(f"Sens!B{s_wtl}"), T("／"), pc(f"Sens!C{s_wtl}"),
         T("；情境權重全給保守 "), pc(f"Sens!B{s_wts}"), T("。這些是測試案例，不是門檻。"))
-    put("o3", T("DCF 偏低的原因：WACC "), TX("wacc", "0.0%"), T("（股權成本 "), TX("ke", "0.0%"), T("）與 FY2028 起 AI 新機需求放緩。要支持現價，折現率須降到 "), TX(rv("w1"), "0.0%"),
+    put("o3", T("DCF 偏低的原因：WACC "), TX("wacc", "0.0%"), T("（股權成本 "), TX("ke", "0.0%"), T("）是主因，FY2028 起 AI 新機需求放緩是次要原因。要支持現價，折現率須降到 "), TX(rv("w1"), "0.0%"),
         T("，或 FY2028 起現金流放大 "), TX(rv("s1"), "0.00"), T(" 倍（現價隱含 FY2028 營收約 "), TX(rv("rv1"), "#,##0"), T(" 十億日圓，模型 "), TX(rv("rv0"), "#,##0"), T("）。"))
     put("o4", T("對帳中：CY2027–CY2029 的 HBM 出貨位元與 CoWoS 片數，Wattonomics 換算值只有 Siliconomics 基準的 "), TX(f"Coord!C{CR['ratio']}", "0.00"), T("～"), TX(f"Coord!D{CR['ratio']}", "0.00"),
         T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 日圓（"), f"Coord!C{CR['rec']}", T("），現行基準讀數 "), TX(f"Coord!B{CR['tp']}", "#,##0"), T("（"), f"Coord!B{CR['rec']}", T("）"),
         f'IF(Coord!B{CR["rec"]}=Coord!C{CR["rec"]},"，評等相同","，評等不同")', T("。個股不裁決。公司實績（營收 FY2026 Q1–Q2）對層級：無可比實績（層級無 Disco 份額；標參考）。"))
     put("o5", T("進度：FY2026 上半營收 "), TX("q26h1_rev", "#,##0"), T(" 十億日圓、營業利益 "), TX("q26h1_oi", "#,##0"), T("；公司前三季指引營收 "), TX("g9_rev", "#,##0"),
-        T("。模型 FY2026 錨點營收 "), TX(f"PL!D{rb['rev']}", "#,##0"), T("，上半占 "), TX(f"q26h1_rev/PL!D{rb['rev']}", "0%"), T("。下一個檢驗是第三季決算（2027-01 下旬）的出貨額與 AI 相關占比。"))
+        T("。模型 FY2026 錨點營收 "), TX(f"PL!D{rb['rev']}", "#,##0"), T("，上半占 "), TX(f"q26h1_rev/PL!D{rb['rev']}", "0%"), T("。到 12 月累計出貨預測比營收多 "), TX("ship9-g9_rev", "0.0"), T("（還沒認列），合約負債半年由 "), TX("cl_mar", "0.0"), T(" 增到 "), TX("cl_sep", "0.0"), T("。下一個檢驗是 1 月上旬的出貨速報與下旬的第三季決算。"))
     put("drv", T("營收推導（情境 B）：HBM 研削／切割裝置＝HBM 位元 → 晶粒 → 工序的新機需求 × 校準係數；先進封裝裝置＝CoWoS 片數的新機需求 × 校準係數；非 AI 裝置與消耗品逐年成長；加總為營收。FY2028 AI 裝置 "),
         TX(f"PL!F{rb['eai']}", "#,##0"), T("、非 AI 裝置 "), TX(f"PL!F{rb['en']}", "#,##0"), T("、消耗品 "), TX(f"PL!F{rb['tl']}", "#,##0"), T("，合計營收 "), TX(f"PL!F{rb['rev']}", "#,##0"),
         T(" 十億日圓；AI 占營收 "), TX(f"PL!F{rb['aish']}", "0.0%"), T("。"))
@@ -624,7 +624,7 @@ def apply(wb, here, SIL, CR, PB, EQ_F):
     rr = SO.max_row + 1
     for i, (t, u) in enumerate((("C0 實績（v0.3.5）：FY2026 Q1–Q2 營收、營業利益、淨利取自 2027年3月期 第2四半期決算短信（2026-10-22）與第1四半期決算短信（2026-07-23）；本頁第 2、4 列", "https://www.disco.co.jp/eg/ir/library/doc/fr/fr20261022.pdf"),
                                 ("HistIS（v0.3.5）：FY2023–FY2025 稅前淨利、所得稅取自 2025年3月期、2026年3月期決算短信（In 頁 etr_25 說明）", "https://www.disco.co.jp/eg/ir/library/doc/fr/fr20250417.pdf"),
-                                ("層級：Siliconomics v0.24 SIF_SEMI_Pkg（SEMI 組裝與封裝設備）、SIF_HBMHybrid_Base、SIF_HBM_ShipEB_Base", "siliconomics/data/" + SIL.FILE))):
+                                ("層級：Siliconomics " + SIL.VERSION + " SIF_SEMI_Pkg（SEMI 組裝與封裝設備）、SIF_HBMHybrid_Base、SIF_HBM_ShipEB_Base", "siliconomics/data/" + SIL.FILE))):
         SO.cell(rr + i, 1, t); SO.cell(rr + i, 2, u)
     wb._v035 = dict(HR=HR, PL=PLA, RV=RVA, VG=VG, SNS=SNS, RM=RMA, CO=CO)
     return f"v035_post：HistIS 頁；PL 標準損益表 {PLA['start']} 起；RevDCF 頁；Val 0.7 {VG} 起；Sens 加權目標價相對基準 {SNS['t0']} 起；Coord 讀取層級與 C0 {CO['rd0']}–{CO['last']}；README v1.3 白話列 {len(RMA)} 列"

@@ -2,7 +2,7 @@
  "folder": "advantest",
  "own_symbol": "6857.T",
  "anchor_file": "markets/prices/anchor_20261120.csv",
- "source": "make_manifest.py：比對 20261116_Advantest個股模型_v0.7.6.xlsx → 20261121_Advantest個股模型_v0.7.7.xlsx（px1120）並以現行成品驗證",
+ "source": "make_manifest.py：比對 20261116_Advantest個股模型_v0.7.6.xlsx → 20261121_Advantest個股模型_v0.7.7.xlsx（px1120）並以現行成品驗證；2026-12-25 同業前瞻本益比錨點改為 11-20 收盤 ÷ 共用表未來 12 個月共識 EPS（build 檔 V08_PEERS）",
  "items": [
   {
    "sheet": "In",
@@ -141,7 +141,7 @@
    "cell": "C135",
    "kind": "scale",
    "symbol": "TER",
-   "anchor": 21.57,
+   "anchor": 16.855292,
    "anchor_close": 204.779999
   },
   {
@@ -149,7 +149,7 @@
    "cell": "C136",
    "kind": "scale",
    "symbol": "8035.T",
-   "anchor": 22.15,
+   "anchor": 17.329407,
    "anchor_close": 8309.0
   },
   {
@@ -165,7 +165,7 @@
    "cell": "C138",
    "kind": "scale",
    "symbol": "6146.T",
-   "anchor": 21.83,
+   "anchor": 20.030612,
    "anchor_close": 41350.0
   },
   {
@@ -173,7 +173,7 @@
    "cell": "C139",
    "kind": "scale",
    "symbol": "KLAC",
-   "anchor": 23.22,
+   "anchor": 19.819412,
    "anchor_close": 126.870003
   }
  ]

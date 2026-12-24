@@ -285,7 +285,7 @@ def _v13(cfg):
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.7.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.8"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n2", "¥B": "n1", "百萬股": "n1", "¥": "n1", "x": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -313,7 +313,7 @@ def _v13(cfg):
                        {"name": f"@PL!A{r_svc}", "y": f"@PL!C{r_svc}:G{r_svc}", "color": "#8a8c8c"}],
               "lines": [{"name": [f"@PL!A{pa}", "營收"], "y": f"@PL!C{revA}:G{revA}", "color": "#0b7a80", "dash": True},
                         {"name": [f"@PL!A{pc}", "營收"], "y": f"@PL!C{revC}:G{revC}", "color": "#b4472f", "dash": True}],
-              "caption": "堆疊＝情境 B（基準）的四個分部，頂端數字＝情境 B 合併營收；虛線＝情境 A、情境 C 的合併營收。FY2026 起為情境推導（以上半年實績與公司十月指引為錨）；三情境的差異來自測試機市場（加速器顆數）與 Advantest 市占。"}
+              "caption": "堆疊＝情境 B（基準）的四個分部，頂端數字＝情境 B 合併營收；虛線＝情境 A、情境 C 的合併營收。FY2026 起為情境推導（以上半年實績與公司十月指引為錨）；三情境的差異來自測試機市場（加速器顆數）；Advantest 市占三情境相同。"}
     i_obs = next(i for i, b in enumerate(th) if b["type"] == "h3" and b.get("text") == "重點觀察")
     th[i_obs + 1] = {"type": "list", "ordered": True, "items": [f"@README!A{RM[k]}" for k in ("o1", "o2", "o3", "o4", "o5")]}
     th.insert(0, chart1)
@@ -503,7 +503,8 @@ SPEC = {
     ["其他加速器顆數（AMD、TPU、Trainium、其他）", _u(("amd", "tpu", "trn", "oth"))],
     ["情境顆數係數（讀台積電模型）與 CY2030 成長", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "cy30g"]],
     ["SoC 測試機市場、每顆測試時間係數與校準", ["mk_soc25", "mk_soc26", "nonai26", "g_nonai", "eff_par", "asp_m", "tt_bw", "tt_rb", "tt_ru", "tt_hp", "tt_amd", "tt_tpu", "tt_trn", "tt_oth"]],
-    ["SoC 市占（情境 C 泰瑞達搶回市占）", ["sh_soc", "shC_28", "shC_29", "sh_soc25"]],
+    ["SoC 市占（三情境相同，與泰瑞達模型合計對齊）", ["sh_soc", "shC_28", "shC_29", "sh_soc25", "ter_sh"]],
+    ["SoC 營收敏感度乘數（只進敏感度）", ["soc27_x", "soc28_x"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["記憶體測試機（HBM 與 DRAM）", [
     ["記憶體測試機市場與市占", ["mk_mem25", "mk_mem26", "sh_mem", "w_hbm"]],
