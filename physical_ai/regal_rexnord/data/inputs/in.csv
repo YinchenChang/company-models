@@ -6,12 +6,12 @@ m9_ni,168.4,US$M,Verified,,,公司新聞稿：Regal Rexnord Reports Third Quarte
 g26_eps_lo,3.76,US$,Interested-party,,,公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,公司指引：FY2026 GAAP 稀釋 EPS 下緣,含 IEEPA 關稅退款 +0.58、商譽減損 −1.78（公司揭露）,source
 g26_eps_hi,4.06,US$,Interested-party,,,公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,公司指引：FY2026 GAAP 稀釋 EPS 上緣,,source
 g26_adj,10.75,US$,Interested-party,,,公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,公司指引：FY2026 調整後稀釋 EPS 中點（10.60–10.90）,調整後口徑排除收購無形資產攤銷等；本模型 Comparable 用自定義調整（見 Val 頁）,source
-q4g_amc,0.2,%,Assumed,0.12,0.25,Q3'26 年增 24.5%（有機 +25.2%）、9M +18.7%（公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results）,,FY2026 第四季年增：AMC,Q4'25＝FY2025 − 9M'25（9M'25 由 9M'26 與公司年增反推，Derived）,source
+q4g_amc,0.11,%,Assumed,0.06,0.16,公司全年展望：合併營收約 62.2 億美元、AMC 有機成長中雙位數、第四季 E-Pod 40（公司 2026 年第 3 季法說會逐字稿（2026-11；roic.ai）https://www.roic.ai/quote/RRX/transcripts/2026-year/3-quarter）→ 第四季約 +11%,,FY2026 第四季年增：AMC,Q4'25＝FY2025 − 9M'25（9M'25 由 9M'26 與公司年增反推，Derived）,source
 q4g_ips,-0.015,%,Assumed,-0.05,0.02,Q3'26 −1.9%、9M +2.2%（公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results）,,FY2026 第四季年增：IPS,,source
-q4g_pes,0.03,%,Assumed,-0.02,0.08,Q3'26 +1.2%、9M −4.2%（公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results）；資料中心訂單成長,,FY2026 第四季年增：PES,,source
+q4g_pes,0.06,%,Assumed,0.02,0.1,Q3'26 +1.2%、Q3 訂單 +12%、訂單出貨比 1.14、10 月日均訂單 +40%（公司 2026 年第 3 季法說會逐字稿（2026-11；roic.ai）https://www.roic.ai/quote/RRX/transcripts/2026-year/3-quarter）,,FY2026 第四季年增：PES,三分部合計對齊公司全年營收約 62.2 億美元,source
 q4_gm,0.37,%,Assumed,0.36,0.38,Q3'26 37.2%、9M 37.9%（公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results）,,FY2026 第四季毛利率,,source
 q4_opx,395.0,US$M,Assumed,385.0,410.0,Q3'26 營業費用約 389.5（＝590.2 − 81.4 − 119.3，Derived）,,FY2026 第四季營業費用（不含減損）,校準：使 FY2026 GAAP EPS 落在公司指引 3.76–4.06 內（見 Recon）,
-fin_26,=-nir*debt_25,US$M,Derived,,,FY2025 淨利息與其他 −328.3（公司 8-K 附件：2025 年第四季及全年財報新聞稿（2026-02-04）https://www.sec.gov/Archives/edgar/data/82811/000008281126000041/a4q2025earningsannouncement.htm）,,FY2026 淨利息與其他（＝− 淨利息率 × FY2025 年底借款）,9M'26 利息未取得,source
+fin_26,=-(234.9+77.0-6.5*4),US$M,Derived,,,9M'26 利息費用 234.9、Q3 77.0、Q3 利息收入 6.5（公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm）,,FY2026 淨利息與其他（9M 實績＋第四季同第三季）,9M 利息費用＋第四季同第三季 − 利息收入 6.5 × 4；原以 6.5% × 年初借款估 −311，高於實績,source
 tx26,0.25,%,Derived,0.22,0.28,反推：公司 GAAP EPS 指引中點 3.91 × 66.8 百萬股 ＝ 淨利 261；商譽減損部分不可抵稅,,FY2026 有效稅率,FY2025 有效稅率 20.3%（公司 8-K 附件：2025 年第四季及全年財報新聞稿（2026-02-04）https://www.sec.gov/Archives/edgar/data/82811/000008281126000041/a4q2025earningsannouncement.htm）,source2
 dep_26,=111.2*4/3,US$M,Derived,,,公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,FY2026 折舊（9M 111.2 × 4/3）,,source
 am_26,=259.9*4/3,US$M,Derived,,,公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,FY2026 無形資產攤銷（9M 259.9 × 4/3）,,source
@@ -34,8 +34,8 @@ sh_v,66.8,百萬股,Verified,,,公司新聞稿：Regal Rexnord Reports Third Qua
 cash_v,449.6,US$M,Verified,,,公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,現金（2026-09-30）,,source
 debt_v,4452.2,US$M,Verified,,,公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,"借款總額（2026-09-30；長期 4,427.5＋一年內到期 24.7）","公司揭露淨負債 4,001.0",source
 debt_25,4788.7,US$M,Verified,,,公司 8-K 附件：2025 年第四季及全年財報新聞稿（2026-02-04）https://www.sec.gov/Archives/edgar/data/82811/000008281126000041/a4q2025earningsannouncement.htm；公司新聞稿：Regal Rexnord Reports Third Quarter 2026 Financial Results（2026-11-03；Finviz 轉載）https://finviz.com/news/414042/regal-rexnord-reports-third-quarter-2026-financial-results,,"借款總額（2025-12-31；4,764.6＋24.1）",,source
-lease_v,0.0,US$M,Assumed,0.0,300.0,未取得：10-Q 資產負債表未讀,,租賃負債代理,基準 0（偏樂觀）；高案 300,
-mi_v,0.0,US$M,Assumed,,,未取得；9M 淨利與歸屬母公司淨利差 0.4（公司第 3 季新聞稿），金額小,,非支配股東權益,,
+lease_v,0.0,US$M,Derived,0.0,150.6,營業租賃負債 39.1＋111.5＝150.6（公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm）,,租賃負債代理,基準 0：美國 GAAP 營業租賃的租金已在營業費用內，再扣負債會重複；高案把 150.6 全數計為負債,source
+mi_v,8.4,US$M,Verified,,,公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm：Noncontrolling interests 8.4,,非支配股東權益,,source
 stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
 rf,0.0505,%,Derived,0.045,0.055,Morningstar／Dow Jones：10-Year Treasury Yield Falls to 5.051%（2026-11-19 盤中）https://www.morningstar.com/news/dow-jones/202611198503/10-year-treasury-yield-falls-to-5051-data-talk,,無風險利率（美國 10 年期）,2026-11-19 盤中值；11-20 收盤未取得（11-17 收盤 5.10%）；殖利率處於 2007 年以來高位,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
@@ -44,11 +44,18 @@ beta,"=0.67*MEDIAN(1.07,1.04)+0.33",x,Derived,=E{r}-0.3,=E{r}+0.3,Fox Business R
 kd,=nir,%,Derived,,,＝淨利息率（含其他，粗估）,,稅前負債成本,,
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC；高案 +5pt,,RONIC − WACC,,
-wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.02,,,WACC 調整（只用於 Sens：−1pt／＋2pt）,高案＋2 個百分點為評等穩健性檢查,
 dps_tgt,=dps,US$,Assumed,,,,,評價日到目標時點之每股股利,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,同業僅 3 家，Comparable 可信度低，權重區間含 0.3,
-rel_k,1.0,x,Assumed,,,1.00（未調整：缺 RRX 對同業歷史相對倍數）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
-pe_med,"=MEDIAN(pe_fanuc,pe_yask,pe_nab)",x,Derived,13.77,21.15,3 家中位數；報價日未取得、不納入：SMC、THK、NSK、IKO、直得、上銀（報價日早於 11-20）；美國同業（Rockwell、Emerson、Parker 等）收盤檔無報價,,同業前瞻 P/E 中位數（3 家；進 Comparable）,低＝Nabtesco；高＝Fanuc（Analogy）；少於約 8 家不做迴歸,
+rel_k,1.0,x,Assumed,0.79,,1.00（未調整：缺 RRX 對同業歷史相對倍數）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入。低案 0.79＝現價 ÷ 模型 FY2027 調整後 EPS 對同業中位數的現行折價（Derived），代表折價不收斂,
+pe_med,"=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_etn,pe_su,pe_nvt,pe_hubb)",x,Derived,15.0,23.0,7 家中位數：日本自動化 3 家＋歐美電氣設備 4 家（資料中心配電，與 AMC 開關櫃、E-Pod 同一需求）；純工業傳動同業（Timken、Gates、Parker 等）收盤與共識 EPS 未取得，未納入,,同業前瞻 P/E 中位數（7 家；進 Comparable）,低、高為 Assumed（約 ±20%）；同業槓桿低於 RRX（淨負債約 3 倍 EBITDA），中位數可能偏高；少於約 8 家不做迴歸,
 pe_self,=px/g26_adj,x,Derived,,,現價 ÷ 10.75；公司調整後口徑，與 Comparable 的自定義調整 EPS 不同,,RRX 現行前瞻 P/E（現價 ÷ 公司調整後 EPS 指引中點）,只作對照，不進模型,
 cons_tp,231.1,US$,Interested-party,,,Fox Business RRX 報價頁（2026-10-23 更新；資料商）https://www.foxbusiness.com/quote?stockTicker=RRX,,賣方平均目標價（13 位；2026-10-23 頁面，第 3 季財報前）,只作對照，不進模型；來源間差異大（另見 Google Finance 約 262，2026-07）,source
+ep26,65.0,US$M,Interested-party,,,2026 年由 15 提前到 65；第 3 季已出貨約 25（公司 2026 年第 3 季法說會逐字稿（2026-11；roic.ai）https://www.roic.ai/quote/RRX/transcripts/2026-year/3-quarter）,,E-Pod（資料中心模組化配電）營收 FY2026,已含在 AMC 營收內,source
+ep_k,1.0,x,Assumed,0.3,2.0,0.3＝大致只交完現有訂單；2.0＝新訂單接近 2027 年第 1 季說法,,E-Pod FY2028 以後營收倍率（全情境；Sens 與反解用，基準 1）,,
+ep_gm,0.25,%,Assumed,0.2,0.3,財務長：E-Pod 目標調整後 EBITDA 率 20% 以上（公司 2026 年第 1 季法說會逐字稿（Motley Fool，2026-05-12）https://www.fool.com/earnings/call-transcripts/2026/05/12/regal-rexnord-rrx-q1-2026-earnings-transcript/）；毛利率未揭露，以 20% ＋ 營業費用 5% 反推,,E-Pod 毛利率,,source
+ep_opx,0.05,%,Assumed,0.03,0.08,未揭露；大型專案、單一客戶，低於公司平均 25%,,E-Pod 營業費用 ÷ 營收,,
+iepa26,46.6,US$M,Verified,,,公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm：9M 46.6（每股 0.58）,,FY2026 一次性：IEEPA 關稅退款淨利益（不延續到 FY2027 毛利率）,從 FY2027 起的毛利率基期扣除；原模型把退款當成永久毛利,source
+pens_v,93.7,US$M,Verified,,,公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm：Pension and other post-retirement benefits 93.7,,退休金與退休後福利負債,DCF 淨負債扣除；原模型漏列,source
+rev26_g,6220.0,US$M,Interested-party,,,公司 2026 年第 3 季法說會逐字稿（2026-11；roic.ai）https://www.roic.ai/quote/RRX/transcripts/2026-year/3-quarter,,公司第 3 季法說：FY2026 全年營收約（62.2 億美元、成長約 4.8%）,只作對照，不進模型,source

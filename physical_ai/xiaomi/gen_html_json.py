@@ -42,7 +42,7 @@ STD = list("CDEFGHIJ")          # PL：C＝FY2023 … J＝FY2030（標準損益�
 FCS = list("FGHIJKLMNO")        # FY2026 起
 def pl(k, s="B", c1="C", c2="O"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VT = dict(ai="手機×AIoT EV（EV／前瞻 NOPAT × FY2027 分部 NOPAT，RMB m）", ev="實體 AI：創新業務（汽車與 AI 等新業務）分部 DCF（目標時點，RMB m）",
+VT = dict(ai="手機×AIoT EV（EV／前瞻 NOPAT × FY2028 分部 NOPAT，RMB m）", ev="實體 AI：創新業務（汽車與 AI 等新業務）分部 DCF（目標時點，RMB m）",
           h="實體 AI：人形機器人分部 DCF（目標時點，RMB m）", inv="長期投資（FVTPL × 計入比例＋攤銷成本＋權益法帳面，RMB m）", gross="分部與投資合計（RMB m）",
           hd="− 控股折價（RMB m）", nct="＋目標時點淨現金（FY2027 年底，RMB m）", nci="− 少數股東權益（帳面值，RMB m）", eq="股權價值（RMB m）",
           shs="評價日股數（百萬股）", tps="各情境目標價（分部加總每股，港元）", apps="其中：實體 AI 分部（創新業務＋人形）每股（港元）",
@@ -239,11 +239,11 @@ drivers = {"id": "drivers", "title": "驅動因子：手機×AIoT 子列、汽�
     {"type": "h3", "text": "四、全公司（現金流、折現、估值）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": PH,
      "rows": ptab((("g_anc", "p0"), ("oth_h2", "n0"), ("cx_h2", "n0"), ("cxev_r26", "p0"), ("daev_r", "p0"), ("fc_wc", "p0"), ("tax_w", "p0"), ("yld", "p1"), ("eqo", "n0"),
-                   ("div_r", "p0"), ("dil_g", "p1"), ("sh_v", "n0"), ("ltd_k", "n2"), ("ipay_k", "n2"), ("peer_k", "n0"), ("tv_floor", "n0"), ("ev_stop", "n0"), ("lti_k", "p0"), ("hd", "p0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1")))},
+                   ("div_r", "p0"), ("dil_g", "p1"), ("sh_v", "n0"), ("ltd_k", "n2"), ("ipay_k", "n2"), ("peer_k", "n0"), ("tv_floor", "n0"), ("ev_stop", "n0"), ("mult_w28", "n0"), ("inv_rec", "p0"), ("ev_exit", "n0"), ("lti_k", "p0"), ("hd", "p0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1")))},
     {"type": "table", "collapse": True, "summary": "展開：FY2026 錨點（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("ph_q4", "n0"), ("iot_q4", "n0"), ("int_q4", "n0"), ("oth_q4", "n0"), ("dlv_q1", "n0"), ("dlv_q2", "n0"), ("dlv_q3", "n0"),
                                                                     ("asp_fy26", "n1"), ("gmph_fy26", "p1"), ("gmiot_fy26", "p1"), ("gmint_fy26", "p1"), ("gmev_fy26", "p1"),
-                                                                    ("evop_q2", "n0"), ("evop_q3", "n0"), ("aiopx_fy26", "p1"), ("oth_h1", "n0"), ("tx_fy26", "p1"), ("shr_fy26", "p2"))]}]}
+                                                                    ("evop_q2", "n0"), ("evop_q3", "n0"), ("aiopx_fy26", "p1"), ("oth_h1", "n0"), ("tx_fy26", "p1"), ("shr_fy26", "p2"), ("inv_build", "n0"))]}]}
 
 Q = wb["Q"]; RE = wb["對帳"]
 recon = {"id": "recon", "title": "對帳：共識、季度分部與線模型變數", "blocks": [

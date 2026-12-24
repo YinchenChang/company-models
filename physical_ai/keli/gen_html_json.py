@@ -53,7 +53,7 @@ TR = {k: find(TH, t, TB) for k, t in dict(ind="力學：稱重與工業力感測
                                        hdem="本公司機器人力感測出貨（千顆）").items()}
 THDR = 3
 
-VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × FY2027 EPS）",
+VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", eps28="FY2028 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × FY2028 EPS）",
                                        cmp3="Comparable（× 相對倍數係數）", wt="情境目標價：DCF × w ＋ Comparable ×（1 − w）", w="情境權重",
                                        ev="企業價值 EV（百萬元）", tvs="終值占 EV",
                                        dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權；同業 P/E × 相對倍數係數）", cmpu="Comparable 未調整（情境加權）",
@@ -125,7 +125,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
         ["估值：加權目標價 ", vv("tp", "B", "n1"), " 元（DCF ", vv("dcf", "B", "n1"), "、同業本益比 ", vv("cmp", "B", "n1"), "），對現價 ", iv("px", "n2"), " 元 ", vv("up", "B", "sp1"),
          "；賣方目標價 ", iv("cons_tp", "n2"), " 元只作對照。"],
         ["機器人力感測量級：情境 B 營收由 FY2026 的 ", f"@Thesis!E{TR['hum']}|n0", " 百萬元增至 FY2032 的 ", f"@Thesis!K{TR['hum']}|n0", " 百萬元，占合併營收由 ", f"@Thesis!E{TR['humsh']}|p1", " 升到 ", f"@Thesis!K{TR['humsh']}|p1",
-         "；公司未揭露機器人營收，出貨與單價皆為假設。"],
+         "；公司只公告前三季占營收極低，單價由該公告反推（見 In 頁來源欄）。"],
         ["既有業務：FY2026 核心營業利益率 ", f"@PL!F{B['opm']}|p1", "，少數股東損益占稅後淨利 ", iv("nci_r", "p0"), "；金融資產公允價值變動不進核心獲利，只以帳面值計入淨現金。"],
         ["倍數：本公司現價對資料商前瞻盈餘的倍數是同業中位數的 ", vv("relnow", "B", "n2"), " 倍；Comparable 要支持現價，相對倍數係數須達 ", vv("relreq", "B", "n2"), "；現價是模型情境 B 的 FY2027 每股盈餘的 ", vv("penow", "B", "n1"), " 倍。"],
         "@README!A7"]},
@@ -142,7 +142,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n1"), ("cmp", "n1"), ("tp", "n1"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gb", "n1"), ("gj", ""), ("rec", ""), ("dist", "p1"), ("upb", "n1"), ("uprt", ""), ("upbd", "sp1"), ("dnb", "n2"), ("dnrt", ""), ("dnbd", "sp1"))]
 },
     {"type": "table", "caption": "情境價值（元／股，目標時點）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@Val!A{VR[k]}"] + [f"@Val!{c}{VR[k]}|{f}" for c in "BCD"] for k, f in (("dcf3", "n1"), ("eps27", "n2"), ("cmpu3", "n1"), ("cmp3", "n1"), ("wt", "n1"), ("w", "p0"))]},
+     "rows": [[f"@Val!A{VR[k]}"] + [f"@Val!{c}{VR[k]}|{f}" for c in "BCD"] for k, f in (("dcf3", "n1"), ("eps27", "n2"), ("eps28", "n2"), ("cmpu3", "n1"), ("cmp3", "n1"), ("wt", "n1"), ("w", "p0"))]},
     {"type": "h3", "text": "DCF 折現率"},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", vv(k, "B", "p2")] for k in ("ke", "kd", "wacc", "ronic", "g")]},
     {"type": "table", "caption": "DCF 彙總（百萬元；每股為元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
@@ -195,10 +195,10 @@ drivers = {"id": "drivers", "title": "驅動因子：線模型六維力需求量
      "total": f"@Thesis!E{TR['harm']}:K{TR['harm']}",
      "bars": [{"name": [f"@PL!A{B[k]}"], "y": f"@Thesis!E{TR[k]}:K{TR[k]}", "color": c} for k, c in (("ind", "#0b7a80"), ("hum", "#c29a2b"))],
      "lines": [{"name": [f"@Thesis!A{TR['humsh']}"], "y": f"@Thesis!E{TR['humsh']}:K{TR['humsh']}", "axis": "r", "color": "#3b3838", "labels": True}],
-     "caption": "堆疊＝力學傳感器及儀表系列兩條子列（合計＝分部營收）；折線＝機器人力感測占合併營收（右軸）。機器人力感測金額為假設值，公司未揭露。"},
+     "caption": "堆疊＝力學傳感器及儀表系列兩條子列（合計＝分部營收）；折線＝機器人力感測占合併營收（右軸）。機器人力感測金額為推算值，公司只公告前三季占營收極低。"},
     {"type": "note", "parts": ["@Thesis!A1"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@In!B{r}", f"@In!D{r}|p1", f"@In!E{r}|p1", f"@In!F{r}|p1"] for r in range(SCN + 1, SCN + 5)]},
+     "rows": [[f"@In!B{r}"] + [f"@In!{c}{r}|" + ("n0" if I.cell(r, 1).value == "units27" else "p1") for c in "DEF"] for r in range(SCN + 1, SCN + 6)]},
     {"type": "table", "caption": "分部營收推導（情境 B；百萬元）：用途子列 → 力學分部 → 五分部 → 合併營收；核對列應為零", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in FC],
      "rowgen": {"sheet": "PL", "rows": f"{B['ind']}-{B['yoy']}", "cols": ["A"] + list(FC), "fmts": [""] + ["n1"] * len(FC), "row_fmt": {str(B["yoy"]): {c: "p1" for c in FC}}}},
     {"type": "table", "caption": "命題模組（情境 B）：線模型六維力需求量、本公司出貨、單價、顆數份額", "head": [f"@Thesis!A{THDR}"] + [f"@Thesis!{c}{THDR}" for c in "EFGHIJK"],
@@ -206,7 +206,7 @@ drivers = {"id": "drivers", "title": "驅動因子：線模型六維力需求量
     {"type": "h3", "text": "一、力學傳感器及儀表系列（命題模組）"},
     ptab("有敏感度區間的參數（基準進主模型；低／高只用於敏感度頁）", (("rob_units", "n0"), ("rob_asp", "n0"), ("pdec", "p1"), ("hu_k", "n1"), ("qtr4_g", "p0"))),
     {"type": "h3", "text": "二、其他物理量、工業物聯網、平台型產品與其他業務"},
-    ptab("有敏感度區間的參數", (("g_iot_x", "p0"), ("g_ao", "p0"))),
+    ptab("有敏感度區間的參數", (("g_iot_x", "p0"), ("g_iot_lt", "p0"), ("g_ao", "p0"), ("acq_add", "n0"))),
     {"type": "note", "parts": ["力學傳感器（非機器人）年增（情境專屬，見上表三情境驅動）與其他既有分部的加點為本模型自設，線模型沒有對應變數。"]},
     {"type": "h3", "text": "三、全公司（損益下半段、現金流、折現）"},
     ptab("有敏感度區間的參數", (("opex_fy26", "p1"), ("opex_end", "p1"), ("ts_r", "p2"), ("oi_r", "p1"), ("imp_r", "p1"), ("inv_y", "p1"), ("nonop_one", "n0"), ("tax_r", "p1"), ("nci_r", "p0"), ("nci_mode", "n0"), ("cx_fy26", "n0"), ("cx_r", "p0"),

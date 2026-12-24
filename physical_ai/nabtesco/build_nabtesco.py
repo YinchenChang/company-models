@@ -1,4 +1,4 @@
-# Nabtesco（ナブテスコ，6268.T）個股模型 v0.1.2 — AI實體應用 Project（線 2a 工業機器人：減速機）
+# Nabtesco（ナブテスコ，6268.T）個股模型 v0.2 — AI實體應用 Project（線 2a 工業機器人：減速機）
 # 用法：python3 physical_ai/nabtesco/build_nabtesco.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品與 README.md
 #       python3 physical_ai/nabtesco/build_nabtesco.py --raw OUT  → 只寫一本（讀環境變數 NAB_OVERRIDE 的 JSON 覆寫 In 頁基準值），供重算
 # 會計年度＝曆年（12 月決算，IFRS）。金額：十億日圓（¥B）；股數：百萬股；EPS、股價：日圓。
@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1.2"
-DATE = "20261222"
+VER = "v0.2"
+DATE = "20261225"
 NAME = f"{DATE}_Nabtesco個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
@@ -27,6 +27,7 @@ TS25 = "公司 2025年12月期 決算短信サマリー（2026-02-12；JPX iXBRL
 TCORR = "公司 過年度決算短信等訂正公告（2026-09-30；FY2025 通期訂正前後對照表）https://www.nabtesco.com/"
 BBN = "公司 自己株式の取得状況及び取得終了に関するお知らせ（2026-11-02）：10 月買回 1,445,500 股、6,422,216,300 円；累計 3,306,600 股、149.998 億円，取得終了"
 BR3Q = "公司 2026年12月期 第3四半期 決算説明会資料（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3.pdf"
+BR3QE = "公司 2026年12月期 第3四半期 決算説明会資料（英文版，2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3e.pdf"
 BR2Q = "公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf"
 QA2Q = "公司 2026年12月期 第2四半期 決算説明会 Q&A https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_QA_for_FY2026_Q2.pdf"
 BR1Q = "公司 2026年12月期 第1四半期 決算説明会資料（2026-04-30）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q1.pdf"
@@ -88,7 +89,7 @@ for s, v, lo, hi, note in (
         ("B", 0.072, 0.03, 0.12, "基準：IFR 預測 2026 年 65.5 萬台 → 2029 年 80.6 萬台，年複合 7.2%（線 2a 第 1 節；IFR World Robotics 2026）"),
         ("C", -0.05, None, None, "保守：2026 年補庫存（9M 精密減速機營收 +21%，高於 IFR 2026 年 +8.6%）後，2027 年循環回落；2023–2024 年精密減速機下滑為類比")):
     inp(f"rg27_{s}", f"情境 {s}：全球工業機器人需求年增 FY2027（機器人用 RV 量）", "%", lo, v, hi, "Assumed" if s != "B" else "Analogy", note,
-        "區間見情境 A／B／C 三列（A 15%、C −5%）" if s != "B" else "類比對象：IFR 全球裝機預測（台數；與 RV 營收的差異：價格、份額、在製品庫存）")
+        "區間見情境 A／B／C 三列（A 15%、C −5%）" if s != "B" else "以公司自己的訂單核對：9M 精密減速機受注 72.9 × 12 ÷ 9 ＝ 97.2、第 3 季受注與上季持平，模型 FY2027 精密減速機 100.2 與訂單年化相差約 3%，不需再上調（" + BR3QE + "）")
 for s, v, lo, hi in (("A", 0.09, None, None), ("B", 0.072, 0.04, 0.10), ("C", 0.04, None, None)):
     inp(f"rgm_{s}", f"情境 {s}：全球工業機器人需求年增 FY2028–FY2029", "%/年", lo, v, hi, "Analogy" if s == "B" else "Assumed",
         "IFR 2026→2029 年複合 7.2%（Verified 預測值，Interested-party：IFR 為產業協會）" if s == "B" else "A／C 以 B ± 約 2–3pt 設定", "區間見情境 A–C")
@@ -111,7 +112,7 @@ for s, v, lo, hi in (("A", 0.0, None, None), ("B", 0.0, -0.02, 0.0), ("C", -0.02
 
 sec("D. 其他分部（官方分部；成長路徑）")
 for s, v, lo, hi in (("A", 0.07, None, None), ("B", 0.05, 0.03, 0.07), ("C", 0.02, None, None)):
-    inp(f"gtrs_{s}", f"情境 {s}：TRS 營收年增 FY2027 起（鐵道、航空、船舶、商用車）", "%/年", lo, v, hi, "Assumed",
+    inp(f"gtrs_{s}", f"情境 {s}：TRS 營收年增 FY2028 起（鐵道、航空、船舶、商用車）", "%/年", lo, v, hi, "Assumed",
         "Q1 TRS 受注 391 億 vs 275 億（+42%，" + BR1Q + "）；航空 777X 2027 年上市擴產（" + QA2Q + "）", "FY2025→FY2026 指引 +12.1%（Derived）")
 for s, v, lo, hi in (("A", 0.05, None, None), ("B", 0.035, 0.02, 0.05), ("C", 0.015, None, None)):
     inp(f"gacb_{s}", f"情境 {s}：ACB（自動門、月台門）營收年增 FY2027 起", "%/年", lo, v, hi, "Assumed",
@@ -190,6 +191,15 @@ inp("pe_self", "Nabtesco 現行前瞻 P/E（換算至 2026-11-20；只作對照�
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "¥", None, 5300.91, None, "Interested-party", SA + "：10 位分析師平均 5,300.91（2026-11-13 頁面）；評等 Hold", "", DV)
 inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "¥B", None, 347.0, None, "Interested-party", SA + " forecast 頁（2026-09-08）：平均 347.0（區間 344.7–350.0，8 位）", "財報前（第 3 季決算前），只作歷史對照", DV)
 
+sec("H. v0.2 新增：TRS FY2027 營收年增與公司各分部訂單（公司自己的數據）")
+for s, v, lo, hi, note in (("A", 0.18, None, None, "樂觀：超出營收的訂單約七成在 FY2027 認列"),
+                           ("B", 0.12, 0.05, 0.18, "基準：9M TRS 受注 110.0（+40%）是同期營收 81.4 的 1.35 倍，超出 28.6；假設約一半在 FY2027 認列（≈ FY2026 營收的 12%），也等於 FY2026 指引年增 12.1%"),
+                           ("C", 0.02, None, None, "保守：鐵道投資受限、航空時程延後，沿用前版 2%")):
+    inp(f"gtrs27_{s}", f"情境 {s}：TRS 營收年增 FY2027", "%", lo, v, hi, "Assumed", note + "（" + BR3QE + "）", "前版 5% 沒有用公司訂單；FY2028 起回到 gtrs_*" if s == "B" else "")
+inp("o9_prg", "精密減速機受注 9M'26", "¥B", None, 72.9, None, "Verified", BR3QE + "：729 億（前年同期 590 億）", "只作 Recon 對照")
+inp("o9_trs", "TRS 受注 9M'26", "¥B", None, 110.0, None, "Verified", BR3QE + "：1,100 億（前年同期 786 億）", "只作 Recon 對照")
+inp("r9_rev", "合併營收 9M'26", "¥B", None, 250.813, None, "Verified", TS3Q + "：250,813", "只作 Recon 對照（第 3 季單季 83.4）")
+
 
 def build(path, ov=None, sens=None, rev=None):
     ov = ov or {}
@@ -222,7 +232,7 @@ def build(path, ov=None, sens=None, rev=None):
     hdr(IN, r, ["鍵", "驅動", "", "情境 A（樂觀）", "情境 B（基準）", "情境 C（保守）", "", "說明"]); r += 1
     FAM = [("rg27", "全球工業機器人需求年增 FY2027"), ("rgm", "同上 FY2028–FY2029"), ("rglt", "同上 FY2030–FY2032"), ("shr", "機器人用 RV 份額＋價格年變化"),
            ("nr", "非機器人用年增"), ("pai", "RV mini／實體 AI 新品營收 FY2032"), ("madj", "FY2028 起 CMP 營業利益率調整"),
-           ("gtrs", "TRS 年增"), ("gacb", "ACB 年增"), ("gmfr", "MFR 年增")]
+           ("gtrs27", "TRS 年增 FY2027"), ("gtrs", "TRS 年增 FY2028 起"), ("gacb", "ACB 年增"), ("gmfr", "MFR 年增")]
     for f, lab in FAM:
         IN.cell(r, 1, f + "_scn"); IN.cell(r, 2, lab)
         for j, s in enumerate(SC): IN.cell(r, 4 + j, f"=E{KR[f + '_' + s]}")
@@ -356,7 +366,7 @@ def build(path, ov=None, sens=None, rev=None):
                 w("rob", f"={prev('rob')}*(1+{rg})*(1+shr_{s})"); w("nonrob", f"={prev('nonrob')}*(1+nr_{s})")
                 w("pai", f"=pai_0+(pai_{s}-pai_0)*({y}-2026)/6")
                 w("prg", f"={cell('rob')}+{cell('nonrob')}+{cell('pai')}"); w("cmpo", f"={prev('cmpo')}")
-                w("trs", f"={prev('trs')}*(1+gtrs_{s})"); w("acb", f"={prev('acb')}*(1+gacb_{s})"); w("mfr", f"={prev('mfr')}*(1+gmfr_{s})")
+                w("trs", f"={prev('trs')}*(1+{'gtrs27' if y == 2027 else 'gtrs'}_{s})"); w("acb", f"={prev('acb')}*(1+gacb_{s})"); w("mfr", f"={prev('mfr')}*(1+gmfr_{s})")
                 adj = f"+madj_{s}*{cell('cmp')}" if y >= 2028 else ""
                 w("cmpop", f"=$D{R['cmpop']}+mm_cmp*({cell('cmp')}-$D{R['cmp']}){adj}")
                 w("trsop", f"=m_trs*{cell('trs')}"); w("acbop", f"=m_acb*{cell('acb')}"); w("mfrop", f"=m_mfr*{cell('mfr')}")
@@ -502,6 +512,9 @@ def build(path, ov=None, sens=None, rev=None):
           ("FY2026 精密減速機營收", f"=PL!D{PR['B']['prg']}", "=g26_prg", "公司參考資料"),
           ("FY2026 營收 vs 共識", f"=PL!D{PR['B']['rev']}", "=cons_rev26", "資料商共識（2026-09-08，財報前，只作歷史對照）"),
           ("FY2027 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM EPS", f"=PL!E{PR['B']['eps']}", "=px/pe_self", "口徑：資料商 NTM（2026-11-13 頁面、EPS 不隨換算改變；起算 12 個月，約 1.5/12 FY2026＋10.5/12 FY2027）vs 模型 FY2027；口徑不同，只看方向"),
+          ("FY2027 營收 vs 第 3 季單季營收 × 4", f"=PL!E{PR['B']['rev']}", "=(r9_rev-167.401)*4", "第 3 季單季 83.4（9M 250.813 − 上半年 167.401）；第 4 季為旺季，指引隱含 93.2；9M 合併受注年增 22.9%"),
+          ("精密減速機 FY2027 營收 vs 9M'26 受注年化", f"=PL!E{PR['B']['prg']}", "=o9_prg*12/9", "公司自己的訂單；用來核對 IFR 台數增速"),
+          ("TRS FY2027 營收 vs 9M'26 受注年化", f"=PL!E{PR['B']['trs']}", "=o9_trs*12/9", "鐵道、船舶、航空為長交期訂單，不會全部在次年認列"),
           ("加權目標價 vs 賣方平均目標價", "=tp", "=cons_tp", "賣方 10 位平均（Interested-party）")]
     for i, (l, a, b_, n) in enumerate(rc, 3):
         RC.cell(i, 1, l); RC.cell(i, 2, a); RC.cell(i, 3, b_); RC.cell(i, 4, f"=B{i}-C{i}"); RC.cell(i, 5, n)
@@ -565,7 +578,7 @@ def build(path, ov=None, sens=None, rev=None):
              ("中國 RV 廠價格戰與份額流失", "是（shr_*、madj_C）", "情境 C 與 Sens", "精密減速機受注 YoY、常州稼動率、陸廠 RV 營收"),
              ("工業機器人循環轉折（2027 年回落）", "是（rg27_C）", "情境 C", "JARA 受注 YoY、安川／Fanuc Robot 受注"),
              ("匯率（人民幣、美元、歐元）", "否", "公司揭露敏感度：人民幣 1 円 → 營收 15.7 億、營業利益 2.5 億（" + BR2Q + "）；未逐年建模", "USDJPY、CNYJPY"),
-             ("航空（777X）時程延誤", "否", "隱含在 gtrs_* 區間", "Boeing 777X 認證、交付"),
+             ("航空（777X）時程延誤", "否", "隱含在 gtrs27_*、gtrs_* 區間", "Boeing 777X 認證、交付"),
              ("產能瓶頸（量增超過約一成需擴產）", "部分（fc_cx）", "資本支出率 Sens", "津、常州稼動率；資本支出計畫"),
              ("人形機器人採用 RV mini 的選擇權", "部分（pai_A）", "無公開訂單", "公司法說、人形整機 BOM 拆解")]
     for i, row in enumerate(risks, 3):
@@ -580,9 +593,9 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"Nabtesco（6268.T）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-11-16（財報與資料商；股價更新至 2026-11-20）；成品日 2026-12-22；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
-    RD["A3"] = "命題：Nabtesco 的股價由精密減速機（RV，CMP 分部約 99%）的工業機器人循環決定——RV 營收＝機器人用（全球裝機 × 份額）＋非機器人用＋RV mini 新品；TRS、ACB、MFR 三個官方分部以成長路徑建模"
-    RD["A4"] = (f'="在 FY2027 全球工業機器人需求情境 B 年增 "&TEXT(rg27_B,"0.0%")&"、RV 份額每年 "&TEXT(shr_B,"0.0%")&"、CMP 邊際利益率 "&TEXT(mm_cmp,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、分部本益比加總 "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&"）；投資建議 "&Val!B{r_rec}')
+    RD["A2"] = '="資料截止日 2026-12-24（第 3 季決算 2026-11-13）；成品日 2026-12-25；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A3"] = "命題：Nabtesco 的獲利底盤是運輸設備（TRS，約占分部營業利益 46%）與自動門（ACB，約 25%），精密減速機（RV）所在的 CMP 約占 23%，但貢獻 FY2026 到 FY2030 分部營業利益增量的近一半——RV 營收＝機器人用（全球裝機 × 份額）＋非機器人用＋RV mini 新品；TRS、ACB、MFR 三個官方分部以成長路徑建模"
+    RD["A4"] = (f'="在 FY2027 全球工業機器人需求情境 B 年增 "&TEXT(rg27_B,"0.0%")&"、RV 份額每年 "&TEXT(shr_B,"0.0%")&"、TRS 營收 FY2027 年增 "&TEXT(gtrs27_B,"0%")&"、CMP 邊際利益率 "&TEXT(mm_cmp,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、分部本益比加總 "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&"）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 日圓。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
     RD["A6"] = "失效條件（可觀察）：精密減速機受注 YoY 連兩季轉負；常州稼動率跌破 80%；JARA 受注 YoY 轉負；CMP 單季營業利益率跌破 8%"
     RD["A7"] = "範圍：不讀 Siliconomics／Tokenomics／Wattonomics（算力線）；自用 AI 讀法、Wattonomics 上線時程等規格條文不適用。HTML 展示層見 dist/ 同名 .html"
@@ -628,7 +641,7 @@ def fingerprint():
 CASES = [  # (鍵, 驅動)
     ("g_anc", "FY2026 實績相對指引"), ("r_rob", "精密減速機機器人用比例"), ("rg27_B", "機器人需求年增 FY2027（情境 B）"), ("rgm_B", "機器人需求年增 FY2028–29（情境 B）"),
     ("rglt_B", "機器人需求年增 FY2030–32（情境 B）"), ("shr_B", "RV 份額＋價格年變化（情境 B）"), ("nr_B", "非機器人用年增（情境 B）"), ("pai_B", "RV mini／實體 AI 新品 FY2032（情境 B）"),
-    ("mm_cmp", "CMP 邊際營業利益率"), ("madj_B", "CMP 利益率調整（情境 B）"), ("gtrs_B", "TRS 年增（情境 B）"), ("gacb_B", "ACB 年增（情境 B）"), ("gmfr_B", "MFR 年增（情境 B）"),
+    ("mm_cmp", "CMP 邊際營業利益率"), ("madj_B", "CMP 利益率調整（情境 B）"), ("gtrs27_B", "TRS 年增 FY2027（情境 B）"), ("gtrs_B", "TRS 年增 FY2028 起（情境 B）"), ("gacb_B", "ACB 年增（情境 B）"), ("gmfr_B", "MFR 年增（情境 B）"),
     ("m_trs", "TRS 營業利益率"), ("m_acb", "ACB 營業利益率"), ("m_mfr", "MFR 營業利益率"), ("nonop", "營業外"), ("tax_w", "有效稅率"),
     ("beta", "β"), ("erp", "ERP"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"),
     ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("inv_k", "持分法投資計入比例"), ("ofa_v", "其他金融資產"), ("w_dcf", "DCF 權重")]
@@ -667,7 +680,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 {RD['A5'].value}
 
-**一句話：** Nabtesco 是 RV 精密減速機的循環股（CMP 分部 FY2026 指引營收 953 億、其中精密減速機 946 億），但只占營收約 28%；另外 72% 是鐵道／航空／船舶（TRS）、自動門（ACB）與包裝機（MFR）。工業機器人上行循環（JARA 受注 +46.6%、公司精密減速機受注 9M +24%）已大致反映在 FY2026 指引與股價；人形機器人主流 BOM 用諧波＋行星，RV 對人形的直接受益小，只在情境 A 以 RV mini 選擇權呈現。
+**一句話：** Nabtesco 常被當成 RV 精密減速機的循環股，但精密減速機（FY2026 指引 946 億）只占營收約 28%、所在分部占分部營業利益約 23%；另外 72% 是鐵道／航空／船舶（TRS）、自動門（ACB）與包裝機（MFR）。工業機器人上行循環（JARA 受注 +46.6%、公司精密減速機受注 9M +24%、TRS 受注 9M +40%）已大致反映在股價；人形機器人主流 BOM 用諧波＋行星，RV 對人形的直接受益小，只在情境 A 以 RV mini 選擇權呈現。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月）
 | 情境 | DCF（推到 12 個月後） | 分部本益比加總 | 情境目標價 |
@@ -697,11 +710,11 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - 分部營業利益：CMP＝FY2026 指引 ＋ 邊際利益率 mm_cmp × ΔCMP 營收（9M 實績推得 28.8%）；TRS、ACB、MFR 用 FY2026 指引利益率持平；全社費用隨營收等比例。
 
 ## 主要假設（In 頁；Assumed／Analogy 皆給區間）
-- 全球工業機器人需求年增（情境 A／B／C）：FY2027 15%／7.2%／−5%；FY2028–29 9%／7.2%／4%；FY2030–32 7%／5%／3%（B 以 IFR 2026→2029 年複合 7.2% 為類比）。
+- 全球工業機器人需求年增（情境 A／B／C）：FY2027 15%／7.2%／−5%；FY2028–29 9%／7.2%／4%；FY2030–32 7%／5%／3%（B 以 IFR 2026→2029 年複合 7.2% 為類比，並以公司受注年化 97.2 核對 FY2027 精密減速機營收）。
 - RV 份額＋價格每年 0%／−1%／−3%（中國 RV 廠替代）；非機器人用年增 6%／4%／1%；RV mini／實體 AI 新品 FY2032 營收 10／3／0.5（¥B）；情境 C FY2028 起 CMP 利益率 −2pt。
-- 精密減速機機器人用比例 70%（60–80%，未取得公司揭露）；TRS 年增 7%／5%／2%、ACB 5%／3.5%／1.5%、MFR 5%／3%／0%。
+- 精密減速機機器人用比例 70%（60–80%，未取得公司揭露）；TRS 年增 FY2027 18%／12%／2%（9M 受注是營收的 1.35 倍）、FY2028 起 7%／5%／2%，ACB 5%／3.5%／1.5%、MFR 5%／3%／0%。
 - 折現：rf 2.817%（日本 10 年期，與東京精密 v0.3.6 同值）、β {wb['In']['E' + str([r for r in range(1, 400) if wb['In']['A' + str(r)].value == 'beta'][0])].value:.3f}（兩來源 Blume 中位數）、ERP 5%、CRP 0.91%、g＝MIN(3%, rf)、RONIC＝WACC；資本支出 5%、折舊 4.8%、營運資金 30% × 營收增量。
-- 評價日股數：2026-09-30 流通股 115.35 百萬股，扣除 11-30 前剩餘買回額度（約 64 億日圓，以現價全數執行；Assumed）。BBT 信託股已在自己株式內，無選擇權。
+- 評價日股數：2026-09-30 流通股 115.35 百萬股，扣除 10 月已買回的 1.4455 百萬股（買回計畫已終了）。BBT 信託股已在自己株式內，無選擇權。
 
 ## 承重 Assumed 驅動與可證偽指標
 | 驅動 | 公開可觀察指標 |
@@ -746,7 +759,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 ## 版本紀錄
 - v0.1（2026-11-16）：初版；現價 4,149（2026-11-13 收盤）；加權目標價 4,214、上檔 +1.6%、估值評等 中立、投資建議 中立。
 - v0.1.1（2026-11-23）：現價 4,149 → 3,105（2026-11-20 收盤，Yahoo Finance 日線）；加權目標價 4,214 → 4,279；上檔 +1.6% → +37.8%；估值評等 中立 → 買進、投資建議 中立 → 買進；Fanuc 前瞻 P/E 與 pe_self 依新收盤等比例換算（Derived）；其他假設不變。新增 HTML 展示層。
-- v0.1.2（2026-12-22，Gemini 稽核成立項目）：股數改用 10 月買回實績（113.908 百萬股）；計入其他金融資產 26.258 十億日圓；前推年數改為（目標價時點 − 評價日）÷ 365；FY2025 改用訂正後數字；同業前瞻 P/E 換算到同一天；Q 頁補標記、Sens 補 build_id 與模型狀態。加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}。
+- v0.1.2（2026-12-22，Gemini 稽核成立項目）：股數改用 10 月買回實績（113.908 百萬股）；計入其他金融資產 26.258 十億日圓；前推年數改為（目標價時點 − 評價日）÷ 365；FY2025 改用訂正後數字；同業前瞻 P/E 換算到同一天；Q 頁補標記、Sens 補 build_id 與模型狀態。估值評等 中立。
+- {VER}（12 月 25 日）修正紀錄：TRS 營收 FY2027 年增改用公司自己的受注推估（情境 A／B／C 7%／5%／2% → 18%／12%／2%）；精密減速機的 IFR 增速改以公司受注核對，數值不變；命題改寫為「獲利底盤是 TRS 與自動門，增量才靠精密減速機」；敏感度新增 WACC 加 2 個百分點。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -770,6 +784,7 @@ def main():
             r = run_case({k: v}, f"{k}_{side}")
             cases.append(dict(drv=drv + ("（低）" if side == "lo" else "（高）"), set=f"{k}＝{v:.4g}", key=k, **r))
             print(k, side, round(r["tp"]), r["rt"])
+    r = run_case({"wacc_adj": 0.02}, "wacc2"); cases.append(dict(drv="WACC 加 2 個百分點", set="wacc_adj＝0.02", key="wacc_adj", **r))
     # 終值替代法、情境權重單一情境
     for s in SC:
         w = {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}

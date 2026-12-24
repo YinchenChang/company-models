@@ -11,7 +11,7 @@ g26_cx,100.0,¥B,Interested-party,,,"公司 2027年3月期 第2四半期 決算�
 cx_27,95.0,¥B,Interested-party,80.0,100.0,"公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf：「来期の設備投資も1,000億円弱となる見通し」",,公司說法：FY2027 設備投資,基準 95（「弱」取 −5%）；低 80／高 100 為 Assumed,source
 g26_dps,1000,¥,Interested-party,,,"公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕(連結)（2026-11-13；JPX 適時開示）https://www2.jpx.co.jp/disc/62730/140120261112575619.pdf：年間配當予想 1,000（不變）",,公司計畫：FY2026 每股股利（中間 500＋期末 500）,,source
 ord_idx,151,指數,Interested-party,,,公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf：連結受注 26/1Q 135、26/2Q 140、10 月 151,,受注指數 2026-10（FY2025＝100；只作對照，不進模型）,Recon 對照用；只作對照，不進模型,source
-g_anc,0.0,%,Assumed,-0.03,0.05,基準＝公司指引（上半已實績，偏離只來自下半）,,FY2026 實績相對公司指引（營收同比例；毛利率、費用率不變）,高 +5%：10 月受注指數 151（FY2025＝100）高於上半營收年化指數 131，下半指引較上半低 6%；低 −3%：中國電動車、二次電池投資放緩（公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf）,source2
+g_anc,=(h1_rev+2*q2_rev)/g26_rev-1,%,Assumed,0.0,0.066,基準＝下半維持第二季單季水準（282.6 × 2），比指引的下半（519.4，較上半低 6%）高；低＝公司指引,,FY2026 營收相對公司指引（毛利率、費用率照指引）,高 +5%：10 月受注指數 151（FY2025＝100）高於上半營收年化指數 131，下半指引較上半低 6%；低 −3%：中國電動車、二次電池投資放緩（公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf）,source2
 e_sga,0.8,x,Assumed,0.5,1.2,上半：營業費用 +18.9% ÷ 營收 +38.3% ＝ 0.49；FY2025：+10.4% ÷ +6.4% ＝ 1.6；FY2024：+3.6% ÷ +2.0% ＝ 1.8（Hist、公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf；Derived）,,營業費用對營收的彈性（營業費用年增 ÷ 營收年增）,短期固定成本攤薄、長期接近 1；基準 0.8,source
 nonop,22.0,¥B,Assumed,12.0,32.0,上半：受取利息 11.022、匯兌損失 −3.082、特別損益 +1.566（公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕(連結)（2026-11-13；JPX 適時開示）https://www2.jpx.co.jp/disc/62730/140120261112575619.pdf）；匯兌損益不預測（設 0）,,業外損益（營業外＋特別損益）FY2027 起,以利息收入年約 22 為基準；FY2025 業外 46.4（含匯兌利益 19.7）,source
 xo_26,=2.339-0.773,¥B,Derived,,,"公司 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕(連結)（2026-11-13；JPX 適時開示）https://www2.jpx.co.jp/disc/62730/140120261112575619.pdf：特別利益 2,339、特別損失 773",,FY2026 特別損益（上半實績；下半假設 0）,,source
@@ -44,7 +44,7 @@ crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.
 beta,"=MEDIAN(0.67*0.83+0.33,0.67*0.97+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,SMC 5 年 β 0.83；同業 8 家 5 年 β 中位數 0.97（Fanuc 0.98、安川 1.24、THK 0.76、哈默納科 0.96、Nabtesco 0.93、Nidec 1.07、Knorr-Bremse 1.11、ASSA ABLOY 0.82；stockanalysis.com，讀取 2026-11-16，取自 physical_ai/nabtesco/dist/20261123_Nabtesco個股模型_v0.1.1.xlsx In 頁 beta 列）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
 kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt；評價日無有息負債，WACC 權重為 0,,稅前負債成本,,
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
-ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+ronic_sp,"=MAX(0,MIN(0.05,0.5*(roic_own-wacc)))",pt,Assumed,0.0,0.075,自家投入資本報酬率與 WACC 差距的一半，上限 5pt（SMC 與 Keyence 同一規則）；低＝規格預設 RONIC＝WACC，高＝維持自家報酬率,,RONIC − WACC,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable 本益比）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 SMC 對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
@@ -57,3 +57,29 @@ fx_usd,158.0,¥,Interested-party,,,公司 2027年3月期 第2四半期（中間�
 ir_25,603307,台,Verified,,,線 3 physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx 下游取數 IR.inst.global.2025.base（E12；IFR）,,全球工業機器人裝機 CY2025（含協作）,只作對照，不進模型,source
 ir_26,655010.4099,台,Derived,,,線 3 physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx 下游取數 IR.inst.global.2026.base（E13）,,全球工業機器人裝機 CY2026（基準）,只作對照，不進模型,source
 ir_32,959983.818818984,台,Derived,,,線 3 physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx 下游取數 IR.inst.global.2032.base（E19）,,全球工業機器人裝機 CY2032（基準）,只作對照，不進模型,source
+mcash,1,x,Assumed,,,淨現金與投資占市值約兩成，利息收益率低；用本益比乘利息等於只算到帳面現金的一小部分,,本益比法是否把淨現金分開計（1＝是；0＝v0.1 舊作法，只用本益比 × EPS）,0 案列在 Sens,
+y_nc,0.01,%,Assumed,0.005,0.02,"Keyence 32 × 70% ÷ 3,194 ＝ 0.7%；SMC 22 × 72% ÷ 812 ＝ 2.0%（Derived）；其他同業未取得",,同業淨現金的稅後收益率（把利息從同業 EPS 扣除用）,,
+nc_na,0.0,%,Assumed,-0.2,0.2,未取得最新資產負債表；以 0 代、給區間,,淨現金 ÷ 市值：未取得的同業（Okuma、DMG Mori）,,
+g_na,0.09,%,Assumed,0.0,0.15,以 Keyence 共識 9.1% 為參考,,FY2026→FY2027 EPS 成長：未取得的同業（Okuma、DMG Mori）,只用於把「本期財測」倍數換成前瞻 12 個月,
+nc_keyence,=(698.507+803.618+1691.841)/(15295*1.21262),%,Derived,,,physical_ai/keyence In 頁 cash_v、inv_v；市值以 2026-12-23 收盤,,淨現金 ÷ 市值：keyence,,
+g_keyence,=536.1/491.2-1,%,Derived,,,MarketScreener 共識 FY2027 536.1 ÷ FY2026 491.2（資料商，2026-11-20）,,FY2026→FY2027 EPS 成長：keyence,,
+nc_fanuc,=(787.085+55.401-7.611)/(6034*0.9249),%,Derived,,,physical_ai/fanuc v0.1.2：現金與有價證券、政策持股、租賃負債（2026-09-30）；市值以 2026-12-23 收盤,,淨現金 ÷ 市值：fanuc,,
+g_fanuc,=287.83/248.89-1,%,Derived,,,physical_ai/fanuc v0.1.2 情境 B EPS（本庫模型，非共識）,,FY2026→FY2027 EPS 成長：fanuc,,
+nc_nab,=(85.115-43.323-13.418+33.971-12.049)/(4330*0.1139076),%,Derived,,,physical_ai/nabtesco v0.1.2 In 頁（2026-09-30）；市值以 2026-12-23 收盤,,淨現金 ÷ 市值：nab,,
+g_nab,=220.13/206.54-1,%,Derived,,,physical_ai/nabtesco v0.1.2 情境 B EPS（本庫模型，非共識）,,FY2026→FY2027 EPS 成長：nab,,
+nc_yask,=(66.083-109.302-16.042+7.58-10.489)/(4366*0.2594393),%,Derived,,,physical_ai/yaskawa v0.1.2 In 頁（2026-08-31）；市值以 2026-12-23 收盤,,淨現金 ÷ 市值：yask,,
+nc_thk,=(120.845-149.828-9.505)/(5477*0.1120725),%,Derived,,,physical_ai/thk v0.1 In 頁（2026-09-30）；市值以 2026-12-23 收盤,,淨現金 ÷ 市值：thk,,
+nc_nidec,=(778.181-1028.631)/(2085*1.146307),%,Derived,,,physical_ai/nidec v0.2 In 頁（2026-09-30）；市值以 2026-12-23 收盤,,淨現金 ÷ 市值：nidec,,
+pe_x_keyence,=pe_keyence*(1-nc_keyence)/(1+g_keyence*t_tgt)/(1-y_nc*pe_keyence*nc_keyence),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：keyence,原倍數分母是本期財測，換成前瞻 12 個月,
+pe_x_fanuc,=pe_fanuc*(1-nc_fanuc)/(1+g_fanuc*t_tgt)/(1-y_nc*pe_fanuc*nc_fanuc),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：fanuc,原倍數分母是本期財測，換成前瞻 12 個月,
+pe_x_nab,=pe_nab*(1-nc_nab)/(1+g_nab*t_tgt)/(1-y_nc*pe_nab*nc_nab),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：nab,原倍數分母是本期財測，換成前瞻 12 個月,
+pe_x_okuma,=pe_okuma*(1-nc_na)/(1+g_na*t_tgt)/(1-y_nc*pe_okuma*nc_na),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：okuma,原倍數分母是本期財測，換成前瞻 12 個月,
+pe_x_dmg,=pe_dmg*(1-nc_na)/(1+g_na*t_tgt)/(1-y_nc*pe_dmg*nc_na),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：dmg,原倍數分母是本期財測，換成前瞻 12 個月,
+pe_x_yask,=pe_yask*(1-nc_yask)/(1-y_nc*pe_yask*nc_yask),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：yask,原倍數已是前瞻 12 個月口徑,
+pe_x_thk,=pe_thk*(1-nc_thk)/(1-y_nc*pe_thk*nc_thk),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：thk,原倍數已是前瞻 12 個月口徑,
+pe_x_nidec,=pe_nidec*(1-nc_nidec)/(1-y_nc*pe_nidec*nc_nidec),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：nidec,原倍數已是前瞻 12 個月口徑,
+pe_x,"=MEDIAN(pe_x_keyence,pe_x_fanuc,pe_x_nab,pe_x_okuma,pe_x_dmg,pe_x_yask,pe_x_thk,pe_x_nidec)",x,Derived,,,本列進目標價；pe_med 為未調整對照,,扣淨現金、前瞻 12 個月同業本益比中位數（8 家；進 Comparable）,,
+pe_alt,23.85,x,Derived,,,physical_ai/keyence v0.2 In 頁 pe_x（2026-12-23 收盤）,,對照：改用 Keyence 模型的同業組中位數（只進 Sens）,只作對照；不進目標價,
+q2_rev,282.6,¥B,Verified,,,"公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf：2Q 單季 2,826 億",,FY2026 第二季（7–9 月）單季營收,"第一季 2,709 億；合計 553.6",source
+eq_v,2151.3,¥B,Verified,,,"公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf：純資產 21,513 億",,純資產（2026-09-30）,只用於自家投入資本報酬率,source
+roic_own,=g26_op*(1-tax_w)/(eq_v-cash_v-sec_v-inv_v+debt_v),%,Derived,,,"294 × 72% ÷（2,151 − 812）",,自家投入資本報酬率（FY2026 指引 NOPAT ÷ 扣除現金與投資後的淨資產）,只用於 ronic_sp,

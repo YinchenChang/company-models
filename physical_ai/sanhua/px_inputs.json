@@ -2,7 +2,7 @@
  "folder": "physical_ai/sanhua",
  "own_symbol": "002050.SZ",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py 格式；12 月 25 日 v0.2 同業表改列後依新表更新",
  "items": [
   {
    "sheet": "In",
@@ -44,14 +44,6 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L5",
-   "kind": "value",
-   "symbol": "000333.SZ",
-   "anchor": 94.82,
-   "anchor_close": 94.82
-  },
-  {
-   "sheet": "Comp",
    "cell": "D5",
    "kind": "date",
    "anchor": "2026-11-20",
@@ -60,14 +52,6 @@
   {
    "sheet": "Comp",
    "cell": "C6",
-   "kind": "value",
-   "symbol": "300124.SZ",
-   "anchor": 52.66,
-   "anchor_close": 52.66
-  },
-  {
-   "sheet": "Comp",
-   "cell": "L6",
    "kind": "value",
    "symbol": "300124.SZ",
    "anchor": 52.66,
@@ -114,20 +98,50 @@
    "sheet": "Comp",
    "cell": "C9",
    "kind": "value",
-   "symbol": "003021.SZ",
-   "anchor": 76.83,
-   "anchor_close": 76.830002
+   "symbol": "603596.SS",
+   "anchor": 17.66,
+   "anchor_close": 17.66
   },
   {
    "sheet": "Comp",
    "cell": "D9",
    "kind": "date",
    "anchor": "2026-11-20",
-   "symbol": "003021.SZ"
+   "symbol": "603596.SS"
   },
   {
    "sheet": "Comp",
    "cell": "C10",
+   "kind": "value",
+   "symbol": "300580.SZ",
+   "anchor": 14.0,
+   "anchor_close": 14.0
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D10",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300580.SZ"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C11",
+   "kind": "value",
+   "symbol": "003021.SZ",
+   "anchor": 76.83,
+   "anchor_close": 76.830002
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D11",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "003021.SZ"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C12",
    "kind": "value",
    "symbol": "603728.SS",
    "anchor": 44.52,
@@ -135,14 +149,14 @@
   },
   {
    "sheet": "Comp",
-   "cell": "D10",
+   "cell": "D12",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "603728.SS"
   },
   {
    "sheet": "Comp",
-   "cell": "C11",
+   "cell": "C13",
    "kind": "value",
    "symbol": "002050.SZ",
    "anchor": 31.4,
@@ -150,7 +164,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "D11",
+   "cell": "D13",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "002050.SZ"

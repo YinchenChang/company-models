@@ -54,7 +54,7 @@ def nourl(sh, coord, f=""):
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（¥B）", dd="負債 D（借款＋租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金與投資（資產負債表 2026-09-30）＝現金 − 借款 − 租賃 − 非支配 ＋ 持分法投資 × inv_k").items()}
+                                       nc="淨現金與投資（資產負債表 2026-09-30）＝現金 − 借款 − 租賃 − 非支配 ＋ 持分法投資 × inv_k ＋ 其他金融資產").items()}
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）").items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
@@ -79,7 +79,7 @@ sens_blocks = [main_tor("低", lo), main_tor("高", hi),
                {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "kv", "items": [["@Sens!A2", "@Sens!B2|n0"], ["@Sens!C2", "@Sens!D2|n0"], ["模型狀態", "@Sens!E2"], ["build_id", "@Sens!H2"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、折現率加兩個百分點、終值替代法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -201,7 +201,7 @@ drivers = {"id": "drivers", "title": "驅動因子：精密減速機 → 官方�
     {"type": "note", "parts": [f"@PL!A{find(P, 'PL — ', exact=False)}"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@In!B{inr(f + '_scn')}", f"@In!D{inr(f + '_scn')}|{fm}", f"@In!E{inr(f + '_scn')}|{fm}", f"@In!F{inr(f + '_scn')}|{fm}"]
-              for f, fm in (("rg27", "p1"), ("rgm", "p1"), ("rglt", "p1"), ("shr", "p1"), ("nr", "p1"), ("pai", "n1"), ("madj", "p1"), ("gtrs", "p1"), ("gacb", "p1"), ("gmfr", "p1"))]},
+              for f, fm in (("rg27", "p1"), ("rgm", "p1"), ("rglt", "p1"), ("shr", "p1"), ("nr", "p1"), ("pai", "n1"), ("madj", "p1"), ("gtrs27", "p1"), ("gtrs", "p1"), ("gacb", "p1"), ("gmfr", "p1"))]},
     {"type": "table", "caption": "分部營收推導（情境 B；十億日圓）：精密減速機三子列 → CMP → 四分部 → 合併營收；核對列應為零", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rowgen": {"sheet": "PL", "rows": f"{B['rob']}-{B['yoy']}", "cols": ["A"] + STD, "fmts": [""] + ["n1"] * len(STD), "row_fmt": {str(B["yoy"]): {c: "p1" for c in STD}}}},
     {"type": "table", "caption": "分部營業利益推導（情境 B；十億日圓）", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
@@ -214,7 +214,7 @@ drivers = {"id": "drivers", "title": "驅動因子：精密減速機 → 官方�
     {"type": "h3", "text": "二、其他官方分部（TRS、ACB、MFR）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("gtrs_B", "p1"), ("gacb_B", "p1"), ("gmfr_B", "p1"), ("m_trs", "p1"), ("m_acb", "p1"), ("m_mfr", "p1"))]},
+              (("gtrs27_B", "p1"), ("gtrs_B", "p1"), ("gacb_B", "p1"), ("gmfr_B", "p1"), ("m_trs", "p1"), ("m_acb", "p1"), ("m_mfr", "p1"))]},
     {"type": "h3", "text": "三、全公司（損益下半段、現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
@@ -250,7 +250,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "Nabtesco（ナブテスコ）", "ticker": "6268.T", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "工業機器人循環帶動的精密減速機（RV）成長，在三情境下能否支持高於現價的目標價；RV 對人形機器人的直接受益有多大",
+       "question": "運輸設備與自動門的獲利底盤加上精密減速機（RV）的循環成長，在三情境下能否支持高於現價的目標價；RV 對人形機器人的直接受益有多大",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：機器人需求高成長、份額不流失）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：需求回落、中國 RV 廠替代）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}

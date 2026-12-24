@@ -88,7 +88,7 @@ sens_blocks = [main_tor("低", lo), main_tor("高", hi),
                {"type": "note", "parts": ["讀法：結果最敏感的是情境權重（情境 A 的 DCF 是加權值的主要來源）、涵蓋率、ASP 年降幅與光達毛利率；單看情境 B 的目標價見估值章。"]},
                {"type": "kv", "items": [["@Sens!A6", "@Sens!D6|n2"], ["模型狀態", "@Sens!D7"], ["build_id", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、同業選法、折現率加碼、終值替代法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -123,7 +123,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 美元（DCF ", vv("dcf", "B", "n2"), "、Comparable ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 美元上檔 ", vv("up", "B", "sp1"),
          "；估值評等", vv("rt"), "、投資建議", vv("rec"), "。情境 A／B／C 目標價 ", vv("tps", "B", "n2"), "／", vv("tps", "C", "n2"), "／", vv("tps", "D", "n2"), "。"],
-        ["市場定價：每 ADS 淨現金 ", vv("cash", "B", "n2"), " 美元（約占現價一半），現價隱含營運業務 EV ", vv("mkt", "B", "n0"), " 百萬人民幣；禾賽 EV／TTM 營收約為同業中位數的 ", vv("evs2", "B", "n2"), " 倍。"],
+        ["市場定價：每 ADS 淨現金 ", vv("cash", "B", "n2"), " 美元，現價隱含營運業務 EV ", vv("mkt", "B", "n0"), " 百萬人民幣；禾賽 EV／TTM 營收約為同業中位數的 ", vv("evs2", "B", "n2"), " 倍。"],
         ["出貨量（情境 B）：FY2030 ", vv("pen30", "C", "n1"), " 百萬顆、FY2032 ", vv("pen35", "C", "n1"), " 百萬顆；營業利益率 FY2030 ", vv("gpm30", "C", "p1"), "。情境 C 營業利益率 FY2030 ", vv("gpm30", "D", "p1"), "。"],
         ["現金：現金準備遠高於最低流動資金，三情境皆無資金缺口（情境 C 最低 ", vv("liqmin", "D", "n0"), " 百萬人民幣）。"],
         "@README!A7"]},
@@ -155,7 +155,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("cash", "n2"), ("mkt", "n0"), ("pd2", "n2"), ("evs", "x1"), ("evs2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業 EV／營收與中位數（市值以收盤檔收盤價重算）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("ev_rs", "ev_oust", "ev_mbly", "ev_med", "ev_hzn", "ev_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("ev_rs", "ev_oust", "ev_mbly", "ev_hzn", "ev_med", "gm_med", "ev_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -196,7 +196,7 @@ drivers = {"id": "drivers", "title": "驅動因子：線模型 需求 × 涵蓋�
     {"type": "note", "parts": [f"@PL!A{find(P, 'PL — ', exact=False)}"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@In!B{inr(f + '_scn')}", f"@In!D{inr(f + '_scn')}|{fm}", f"@In!E{inr(f + '_scn')}|{fm}", f"@In!F{inr(f + '_scn')}|{fm}"]
-              for f, fm in (("dm", "n2"), ("shr", "p0"), ("asd", "p0"), ("gmt", "p0"), ("gsgi", "p0"), ("gsgl", "p0"), ("grd", "p0"))]},
+              for f, fm in (("dm", "n2"), ("shr27", "p1"), ("shr", "p0"), ("asd", "p0"), ("gmt", "p0"), ("sgi27", "n0"), ("gsgi", "p0"), ("gsgl", "p0"), ("grd", "p0"))]},
     {"type": "table", "caption": "命題模組推導（情境 B）：線需求 → 出貨量 → ASP → 光達營收 → 產品與服務 → 營收；核對列應為零", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in FCS],
      "rowgen": {"sheet": "PL", "rows": f"{B['dem']}-{B['gr']}", "cols": ["A"] + FCS, "fmts": [""] + ["n1"] * len(FCS),
                 "row_fmt": {str(B["gr"]): {c: "p1" for c in FCS}, str(B["shr"]): {c: "p0" for c in FCS}, str(B["dem"]): {c: "n2" for c in FCS}, str(B["ship"]): {c: "n2" for c in FCS}}}},
@@ -205,16 +205,16 @@ drivers = {"id": "drivers", "title": "驅動因子：線模型 需求 × 涵蓋�
                 "row_fmt": {str(B[k]): {c: "p1" for c in FCS} for k in ("gm", "lgm")}}},
     {"type": "h3", "text": "一、光達（命題模組：線需求、涵蓋率、ASP、毛利）"},
     {"type": "table", "caption": "有敏感度區間的參數（基準進主模型；低／高只用於敏感度頁）", "head": PH,
-     "rows": PARM((("dm_B", "n2"), ("shr_B", "p0"), ("asd_B", "p0"), ("gmt_B", "p0"), ("q4rev", "n0"), ("q4gm", "p0"), ("q4ship", "n2")))},
+     "rows": PARM((("dm_B", "n2"), ("shr27_B", "p1"), ("shr_B", "p0"), ("asd_B", "p0"), ("gmt_B", "p0"), ("q4rev", "n0"), ("q4gm", "p0"), ("q4ship", "n2")))},
     {"type": "table", "collapse": True, "summary": "展開：讀自線模型 的逐年需求與 FY2026 涵蓋率校準（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in [(f"dmd{y}", "n2") for y in range(26, 33)] + [("shr26", "n2"), ("ship9m", "n3")]]},
     {"type": "h3", "text": "二、策略成長業務與服務"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": PH,
-     "rows": PARM((("sgi26", "n0"), ("gsgi_B", "p0"), ("gsgl_B", "p0"), ("gm_sgi", "p0"), ("svc26", "n0"), ("svc_g", "p0"), ("gm_sv", "p0")))},
+     "rows": PARM((("sgi26", "n0"), ("sgi27_B", "n0"), ("gsgi_B", "p0"), ("gsgl_B", "p0"), ("gm_sgi", "p0"), ("svc26", "n0"), ("svc_g", "p0"), ("gm_sv", "p0")))},
     {"type": "h3", "text": "三、全公司（費用、現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": PH,
      "rows": PARM((("grd_B", "p0"), ("sm_p", "p1"), ("gga", "p0"), ("goi", "p0"), ("yld", "p1"), ("tax_w", "p0"), ("dil_g", "p1"), ("fc_wc", "p0"), ("cx_p26", "p0"), ("cx_p", "p0"),
-                   ("sh_x", "p0"), ("debt_v", "n0"), ("beta", "n3"), ("erp", "p1"), ("crp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0")))},
+                   ("grd27", "p0"), ("gga27", "p0"), ("stub_fcf", "n0"), ("rel_k", "n2"), ("sh_x", "p0"), ("debt_v", "n0"), ("beta", "n3"), ("erp", "p1"), ("crp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0")))},
     {"type": "table", "collapse": True, "summary": "展開：FY2026 錨點（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("rd_q4", "n0"), ("sm_q4", "n0"), ("ga_q4", "n0"), ("oi_q4", "n0"), ("nonop_q4", "n0"), ("sh26", "n1"), ("min_cash", "n0"))]}]}
 
@@ -222,7 +222,7 @@ Q = wb["Q"]; qs = find(Q, "項目"); qe = find(Q, "營收年增（Q3；9M）", q
 RE = wb["對帳"]
 recon = {"id": "recon", "title": "對帳：公司指引、季度財務與線模型變數", "blocks": [
     {"type": "table", "caption": "@Recon!A1", "head": [f"@Recon!{c}2" for c in "ABCDE"],
-     "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, 'FY2030 光達營收', exact=False)}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", ""]}},
+     "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, 'FY2027 策略成長業務', exact=False)}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", ""]}},
     {"type": "table", "caption": "季度與前三季對照（百萬人民幣；出貨量為顆數）", "head": [f"@Q!{c}{qs}" for c in "ABCDE"],
      "rowgen": {"sheet": "Q", "rows": f"{qs + 1}-{qe}", "cols": list("ABCDE"), "fmts": ["", "n1", "n1", "n1", "n1"],
                 "row_fmt": {str(r): {c: "n0" for c in "BCDE"} for r in range(find(Q, "光達出貨量（顆）", qs), find(Q, "光達出貨量（顆）", qs) + 3)} | {str(find(Q, "毛利率", qs)): {c: "p1" for c in "BCDE"}, str(qe): {c: "p1" for c in "BCDE"}}}},
@@ -246,7 +246,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "禾賽 Hesai", "ticker": "HSAI", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "光達出貨量成長能否快過單價下降、讓毛利率守住目前水準；現價是否已把營運業務定價在接近淨現金之上",
+       "question": "光達出貨量成長能否快過單價下降、讓毛利率守住目前水準；策略成長業務能否接近公司 2027 年的營收目標",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：需求高於線基準、涵蓋率守住、降價慢）"}, {"key": "B", "name": "情境 B（基準：線模型 基準需求、涵蓋率逐年下降、ASP 逐年下降）"}, {"key": "C", "name": "情境 C（保守：需求偏低、份額流失、降價快）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}

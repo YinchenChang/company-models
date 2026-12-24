@@ -1,4 +1,4 @@
-# 文遠知行 WeRide（WRD，Nasdaq ADS；港股 0800.HK）個股模型 v0.1 — AI實體應用 Project（線 1 Robotaxi）
+# 文遠知行 WeRide（WRD，Nasdaq ADS；港股 0800.HK）個股模型 v0.2 — AI實體應用 Project（線 1 Robotaxi）
 # 用法：python3 physical_ai/weride/build_weride.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/weride/build_weride.py --raw OUT  → 只寫一本（讀環境變數 WRD_OVERRIDE 的 JSON 覆寫 In 頁基準值）
 # 會計年度＝曆年（12 月決算，IFRS，報表幣別人民幣）。金額：以 6.7045 換算為百萬美元（US$M）；股數：百萬 ADS 等值；EPS、股價：美元。1 ADS＝3 股普通股。
@@ -12,8 +12,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261124"
+VER = "v0.2"
+DATE = "20261225"
 NAME = f"{DATE}_文遠知行個股模型_{VER}.xlsx"
 LINE_REL = "physical_ai/lines/robotaxi/dist/20261116_Robotaxi單位經濟_v0.2.xlsx"
 LINE = os.path.join(ROOT, LINE_REL)
@@ -33,6 +33,8 @@ INV = "（未用）"
 TT = "（未用）"
 RH = "網約車監管信息交互系統 2026 年 4 月行業數據（全國訂單 9.24 億單；經同花順轉載）https://news.10jqka.com.cn/20260514/c676701943.shtml"
 YCL = "Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）"
+MBW = "MarketBeat 彙整 Q3 法說重點（2026-11-20；網頁讀取 2026-12-24）https://www.marketbeat.com/instant-alerts/transcript-weride-q3-earnings-call-highlights-2026-11-20/"
+QQ8 = "每日經濟新聞（騰訊新聞轉載）2026-08-19https://news.qq.com/rain/a/20260819A0BQDH00"
 UST = "美國 10 年期公債殖利率 5.00%（2026-10-23；與 physical_ai/tesla 同一取值，跨模型一致）"
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方）"
@@ -63,11 +65,11 @@ import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join
 # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
-sec("A. FY2026 錨點（9M 實績＋第四季假設；公司只給車隊目標，未給營收指引）")
+sec("A. FY2026 錨點（9M 實績＋第四季假設；公司給車隊目標與全年營收下限）")
 inp("fx", "匯率：人民幣兌美元（2026-09-30，聯準會 H.10；全部人民幣數字統一以此換算）", "RMB/US$", 6.55, 6.7045, 7.0, "Verified", Q326 + "：RMB6.7045＝US$1.00", "統一用單一匯率換算歷史與預估（年增率不受影響；FY2025 公司用 6.9931，絕對美元數與公司報的美元數差約 4%）")
 inp("rt26", "FY2026 Robotaxi 營收（上半年＋Q3＋Q4；人民幣 90＋107.3＋125）", "US$M", "=(70+107.3+110)/fx", "=(90+107.3+125)/fx", "=(110+107.3+150)/fx", "Assumed",
     "Q3'26 Robotaxi 營收「逾 1 億人民幣、年增 204.0%」（" + Q326 + "）；Q3'25＝35.3 → Q3'26≈107.3（Derived）；上半年與 Q4 公司未揭露單季 Robotaxi", "上半年 90（70–110）依 H1 L4 營收 179.5 與 Robotaxi 占比推估；Q4 125（110–150）依車隊 +13% 與 Q3 動能；全為 Assumed")
-inp("rk_q4", "FY2026 第四季其餘營收（總營收假設 330 − Robotaxi 125；人民幣）", "US$M", "=280/fx-110/fx", "=205/fx", "=400/fx-150/fx", "Assumed", "Q3'26 總營收 321.5、Q4'25 314.0（" + Q326 + "；" + Q425 + "）；Q4 總營收假設 330（280–400）", "其餘＝Robobus、Robosweeper、L2++／L3、AI 基礎設施等，公司未分部揭露，殘差")
+inp("rk_q4", "FY2026 第四季其餘營收（全年 1,100 − 9M 667.356 − 第四季 Robotaxi 125；人民幣）", "US$M", "=(1045-667.356-125)/fx", "=(1100-667.356-125)/fx", "=(1180-667.356-125)/fx", "Interested-party", MBW + "：公司預期 2026 年營收至少人民幣 11 億、年增逾 60%", "v0.1 假設第四季總營收 330，漏用公司指引。低 1,045（未達標 5%）、高 1,180 為 Assumed；其餘＝Robobus、Robosweeper、L2++／L3、AI 基礎設施等，殘差", CO)
 inp("ls_q4", "（無第三分部；恆為 0）", "US$M", None, 0, None, "Derived", "公司未揭露 Robotaxi 以外分部營收，本模型只拆 Robotaxi 與殘差", "保留此列只為沿用範本結構")
 inp("g_anc", "FY2026 實績相對錨點（兩分部同比例）", "%", -0.05, 0.0, 0.05, "Assumed", "基準＝9M 實績＋第四季假設", "±5%：第四季為唯一未實現的一季")
 inp("gm26", "FY2026 毛利率（9M 實績）", "%", None, "=264.576/667.356", None, "Derived", Q326 + "：9M 毛利 264.576 ÷ 營收 667.356（人民幣百萬）＝ 39.6%", "Q3 單季 43.0%、FY2025 30.2%（毛利率高度依產品組合，波動大）")
@@ -118,10 +120,10 @@ for s, v, lo, hi, tag, note in (("A", 1.0, None, None, "Assumed", "樂觀：價�
                                 ("B", 1.0, round(pm_lo, 4), round(pm_hi, 4), "Assumed", "基準＝線基準；低／高＝線低價欄／高價欄 ÷ 基準"),
                                 ("C", 0.85, None, None, "Assumed", "保守：價格戰（線低價欄約 0.71 倍與基準的中間）")):
     inp(f"pm_{s}", f"情境 {s}：價格乘數（× 線每英里價格）", "x", lo, v, hi, tag, note, "線 1a 中國價格以 7.2 匯率換算美元；含補貼")
-for s, v, lo, hi, note in (("A", 0.75, None, None, "樂觀：遠端監看比與保險降幅快於線基準"),
-                           ("B", 1.0, 0.75, 1.4, "基準＝線基準；低 0.75、高 1.4（Assumed；線高成本欄約 4.7 倍屬聯合極端，未採用）"),
-                           ("C", 1.4, None, None, "保守：成本下降慢於線基準")):
-    inp(f"om_{s}", f"情境 {s}：營運成本乘數（× 線每英里單位營運成本）", "x", lo, v, hi, "Assumed", note, "可證偽：公司保費（Gen-7 保費為人駕計程車約 40%）、遠端監看比揭露")
+for s, v, lo, hi, tag, note in (("A", "=1-fix_sh+fix_sh/um_A", 0.75, 1.0, "Derived", "樂觀：高稼動把每車固定成本攤薄（固定成本比例 fix_sh，稼動率乘數 um_A）；v0.1 為 0.75（無來源的額外降本，已移除）"),
+                           ("B", 1.0, 0.75, 1.4, "Assumed", "基準＝線基準；低 0.75、高 1.4（Assumed；線高成本欄約 4.7 倍屬聯合極端，未採用）"),
+                           ("C", "=1-fix_sh+fix_sh/um_C", None, None, "Derived", "保守：低稼動使每英里固定成本上升（同一公式）；v0.1 為 1.40")):
+    inp(f"om_{s}", f"情境 {s}：營運成本乘數（× 線每英里單位營運成本）", "x", lo, v, hi, tag, note, "線本身已含 FY2026–32 每英里成本約 57% 的降幅，cr_k 再校準公司成本低於線的部分")
 inp("k_rt", "校準：Robotaxi 營收 ÷ 車資推算（FY2026）", "x", None, "=rt26/(((fl25+fl26)/2)*pmd26*365*prc26/1000000)", None, "Derived",
     "＝FY2026 公司目標營收 ÷（平均車隊 × 每車日付費英里 × 365 × 每英里價格）", "大於 1 的部分＝聯合部署的車輛銷售與合作收入（產品收入 Q3 年增 90.9%，" + Q326 + "）；FY2027 起沿用（持續）")
 inp("cr_k", "校準：文遠 Robotaxi 營業成本 ÷ 線成本推算（FY2026）", "x", None,
@@ -140,8 +142,8 @@ for s in SC:
     inp(f"glsl_{s}", f"情境 {s}：（無第三分部）年增 FY2031–FY2035", "%/年", None, 0, None, "Derived", "恆為 0；沿用範本結構", "")
 inp("gm_rk", "其餘營收毛利率", "%", 0.30, 0.40, 0.50, "Assumed", "分部毛利未揭露（未找到）", "合併毛利率 FY2025 30.2%、9M'26 39.6%、Q3'26 43.0%；Robotaxi 營運毛利率低於合併，其餘偏高")
 inp("gm_ls", "（無第三分部）毛利率", "%", None, 0.40, None, "Derived", "恆不用", "")
-for s, v, lo, hi in (("A", 0.0, None, None), ("B", 0.03, 0.0, 0.06), ("C", 0.06, None, None)):
-    inp(f"grd_{s}", f"情境 {s}：研發費用年增 FY2027 起", "%/年", lo, v, hi, "Assumed", "9M'26 IFRS 研發 +31.4%（1,262.9 對 961.0 人民幣百萬）、FY2025 +25.7%；已放緩至低個位數屬 Assumed", "FY2026 起公司強調成本效率；若仍維持兩位數成長，目標價大幅下修（見 Sens）")
+for s, v, lo, hi in (("A", 0.05, None, None), ("B", 0.05, 0.0, 0.09), ("C", 0.0, None, None)):
+    inp(f"grd_{s}", f"情境 {s}：研發費用年增 FY2027–FY2030", "%/年", lo, v, hi, "Assumed", "Q3 單季 465.3 人民幣百萬年化 1,861，比 FY2026 全年 1,713 高 9%（Derived，" + Q326 + "）；9M'26 IFRS +31.4%", "基準 5%＝先高後低的四年平均；樂觀情境車隊更大，研發不會比基準少，故與基準同；保守情境缺錢，假設凍結。v0.1 為 0%／3%／6%（樂觀反而最省、保守反而最高，方向顛倒）")
 inp("sga_v", "銷售、管理及其他：變動部分 ÷ 營收", "%", 0.03, 0.05, 0.08, "Assumed", "其餘為固定部分（FY2026 減去變動部分後年增 3%）", "FY2025 ÷ 營收＝99.5%（含股權報酬 450）")
 inp("yld", "流動資金收益率（利息收入 ÷ 期初流動資金）", "%", 0.02, 0.03, 0.04, "Derived", "9M'26 利息收入 137.1 人民幣百萬 ÷ 約 5,200 平均現金部位 × 4/3 ≈ 3.5%", "FY2025 172.3 ÷ 約 7,000 ≈ 2.5%；基準取整 3%")
 inp("tax_w", "有效稅率（稅前為正時；虧損年不計稅盾）", "%", 0.15, 0.15, 0.25, "Assumed", "中國高新技術企業 15%；高案法定 25%", "累積虧損抵稅未建模（保守）")
@@ -194,6 +196,11 @@ inp("ev_med", "同業 EV／NTM 營收中位數（6 家）", "x", None, "=MEDIAN(
 inp("ev_self", "文遠現行 EV／NTM 營收（只作對照，不進模型）", "x", None, "=(px*sh_v-liq_v-inv_v*inv_k+lease_v+mi_v)/(1360/6.32)", None, "Derived", SA + "：2026-11-13 頁面市值 13.6 億、Forward PS 6.32 → NTM 營收約 2.15 億（Q3 前共識）", "EV 以本模型淨現金口徑", DV)
 inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "US$M", None, "=1060/fx", None, "Interested-party", "Yahoo Finance 分析頁（2026-11 搜尋摘要）：FY2026 營收共識約人民幣 10.6 億；FY2027 約 20.2 億", "未回原頁核對，只作對照", DV)
 
+sec("H. v0.2 新增：成本攤薄與長期研發（放在最後，不移動換價儲存格）")
+inp("fix_sh", "每英里營運成本中屬每車固定成本的比例（隨稼動率攤薄）", "x", 0.35, 0.5, 0.65, "Interested-party", MBW + "：文遠廣州車隊總成本中，車輛折舊略低於一半", "區間為 Assumed", CO)
+inp("rd_el", "研發費用增速 ÷ 營收增速（FY2031–FY2035，三情境同）", "x", 0.25, 0.5, 1.0, "Assumed", "公司未揭露長期研發計畫（未找到）；基準為營收增速的一半", "v0.1 沿用固定年增（樂觀 0%），使樂觀情境 FY2035 研發只占營收約 7%、營業利益率 52%")
+inp("ref_burn27", "對照：公司說 2027 年現金消耗（約人民幣 10 億；不進模型）", "US$M", None, "=-1000/fx", None, "Interested-party", MBW, "公司另稱 2028 年首次單季、2029 年全年自由現金流為正；模型基準情境較保守", CO)
+
 
 def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     ov = ov or {}
@@ -225,7 +232,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     hdr(IN, r, ["鍵", "驅動", "", "情境 A（樂觀）", "情境 B（基準）", "情境 C（保守）", "", "說明"]); r += 1
     FAM = [("f27", "期末車隊 FY2027"), ("fg", "車隊年增 FY2028–FY2030"), ("fglt", "車隊年增 FY2031–FY2035"), ("um", "稼動率乘數"), ("pm", "價格乘數"),
            ("om", "營運成本乘數"), ("grk", "其餘營收 年增 FY2027–30"), ("grkl", "其餘營收 年增 FY2031–35"), ("gls", "（無第三分部）年增 FY2027–30"),
-           ("glsl", "（無第三分部）年增 FY2031–35"), ("grd", "研發費用年增")]
+           ("glsl", "（無第三分部）年增 FY2031–35"), ("grd", "研發費用年增 FY2027–30")]
     for f, lab in FAM:
         IN.cell(r, 1, f + "_scn"); IN.cell(r, 2, lab)
         for j, s in enumerate(SC): IN.cell(r, 4 + j, f"=E{KR[f + '_' + s]}")
@@ -384,7 +391,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
                 w("opx", f"={oxk}*{om}*{ck}")
                 w("cgrt", f"={cell('mi')}*{cell('opx')}"); w("cgrk", f"={cell('rk')}*(1-gm_rk)"); w("cgls", f"={cell('ls')}*(1-gm_ls)")
                 w("cogs", f"={cell('cgrt')}+{cell('cgrk')}+{cell('cgls')}")
-                w("rd", f"={prev('rd')}*(1+grd_{s})"); w("sga", f"=(sga26-sga_v*$F{R['rev']})*1.03^{n}+sga_v*{cell('rev')}")
+                w("rd", f"={prev('rd')}*(1+grd_{s})" if y <= 2030 else f"={prev('rd')}*(1+rd_el*{cell('gr')})"); w("sga", f"=(sga26-sga_v*$F{R['rev']})*1.03^{n}+sga_v*{cell('rev')}")
                 w("nonop", f"=yld*MAX(0,{prev('liq')})"); w("nci", "=0"); w("sh", f"=sh_v*(1+dil_g)^{n}")
                 vk = f"veh{min(y, 2032) % 100}" if (y in ANC or y > 2032) else f"(veh{(y - 1) % 100}+veh{(y + 1) % 100})/2"
                 w("cx", f"=own_r*(MAX(0,{cell('fl')}-{prev('fl')})+{prev('fl')}/veh_life)*{vk}/1000000+cx_oth")
@@ -556,12 +563,14 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     RC["A1"] = "Recon — 與公司目標、市場共識、線 1a 對照；反解（整本重算）"
     hdr(RC, 2, ["項目", "模型（情境 B）", "公司、共識或線", "差", "說明"])
     B_ = PR["B"]
-    rc = [("FY2026 Robotaxi 營收 vs 模型錨點", f"=PL!F{B_['rt']}", "=rt26", "錨點為 Assumed（公司未給營收指引）"),
+    rc = [("FY2026 Robotaxi 營收 vs 模型錨點", f"=PL!F{B_['rt']}", "=rt26", "錨點為 Assumed（公司只給全公司營收下限，未給 Robotaxi）"),
           ("FY2026 期末車隊 vs 公司目標", f"=PL!F{B_['fl']}", 2600, "公司 2026-03 目標 2,600 台（Interested-party）"),
           ("FY2026 營收 vs 共識", f"=PL!F{B_['rev']}", "=cons_rev26", "Yahoo 共識（搜尋摘要，只作對照）"),
           ("每車每日 Robotaxi 營收：Q3'26 推估 vs 線基準車資推算（US$）", "=Q!F8", "=Q!F9", "實績含聯合部署車輛銷售與合作收入；比值即 k_rt 的季度對照（口徑不同，只看方向）"),
           ("每付費英里單位營運成本 FY2026：模型殘差推得 vs 線基準（US$）", f"=PL!F{B_['opx']}", "=ox26", "比值＝cr_k；分部毛利未揭露，模型值為殘差"),
           ("每付費英里單位營運成本 FY2030：模型（線 × 校準）vs 線基準（US$）", f"=PL!J{B_['opx']}", "=ox30", "線為百度／小馬平均（線 1a 成品原文）"),
+          ("FY2027 自由現金流：情境 B vs 公司說的現金消耗（US$M）", f"=PL!G{B_['fcff']}", "=ref_burn27", "公司稱約人民幣 10 億（Interested-party）；口徑可能含利息與營運資金改善，模型較保守"),
+          ("FY2026 營收 vs 公司下限（US$M）", f"=PL!F{B_['rev']}", "=1100/fx", "公司預期至少人民幣 11 億"),
           ("加權目標價 vs 現價（US$）", "=tp", "=px", "上檔空間見 Val 頁；賣方目標價本輪未查")]
     for i, (l, a, b_, n) in enumerate(rc, 3):
         RC.cell(i, 1, l); RC.cell(i, 2, a); RC.cell(i, 3, b_); RC.cell(i, 4, f"=B{i}-C{i}"); RC.cell(i, 5, n)
@@ -653,12 +662,12 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
 
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
-    for i_, s_ in enumerate([Q326, H126, Q425, F20, SA, INV, TT, RH, YCL, UST, LN + "（下游取數、成本輸入、輸入頁）"], 1):
+    for i_, s_ in enumerate([Q326, H126, Q425, F20, SA, INV, TT, RH, YCL, UST, MBW, QQ8, LN + "（下游取數、成本輸入、輸入頁）"], 1):
         SO.cell(i_, 1, s_)
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"文遠知行 WeRide（WRD；港股 0800.HK）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-24（Q3 財報 2026-11-20）；成品日 2026-11-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-24（Q3 財報 2026-11-20）；成品日 2026-12-25；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：文遠的價值取決於 Robotaxi 車隊的擴張速度（營收逾九成在海外，以中東、新加坡為主）——車隊規模 × 每車每日付費英里 × 每英里價格——以及每英里單位營運成本能降到多低；短期收支平衡不是主軸，但資金缺口決定能否撐到規模化"
     RD["A4"] = (f'="在情境 B 車隊 FY2027 "&TEXT(f27_B,"#,##0")&" 台、FY2028–30 年增 "&TEXT(fg_B,"0%")&"、每英里價格與成本照線 1a 基準（FY2026 校準）的假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 美元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬美元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 美元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
@@ -694,6 +703,8 @@ def read_vals(path, VR, DR=None):
             if row[0] == "w_dcf": wd = row[4]
         alt = sum(w[s] * wb["DCF"][f"B{DR[s]['alt']}"].value for s in SC)
         d["alt_dcf"] = alt; d["alt_tp"] = wd * alt + (1 - wd) * d["cmp"]
+        d["liq_dcf"] = d["dcf"] + w["C"] * (V[f"D{VR['nct']}"].value / next(r[4] for r in I.iter_rows(values_only=True) if r[0] == "sh_v") - V[f"D{VR['dcfr']}"].value)
+        d["liq_tp"] = wd * d["liq_dcf"] + (1 - wd) * d["cmp"]
     return d
 
 def run_cases(ovs):
@@ -727,7 +738,7 @@ CASES = [("fx", "匯率（人民幣兌美元）"), ("rt26", "FY2026 Robotaxi 營
          ("um_B", "稼動率乘數（情境 B）"), ("pm_B", "價格乘數（情境 B）"), ("om_B", "營運成本乘數（情境 B）"), ("kdec", "校準係數衰減（FY2029 回到 1）"),
          ("veh_life", "車輛經濟壽命"), ("grk_B", "其餘營收 年增 FY2027–30（情境 B）"), ("grkl_B", "其餘營收 年增 FY2031–35（情境 B）"),
          ("gls_B", "（無第三分部）年增 FY2027–30（情境 B）"), ("glsl_B", "（無第三分部）年增 FY2031–35（情境 B）"), ("gm_rk", "其餘營收 毛利率（同時重算 cr_k）"),
-         ("gm_ls", "（無第三分部）毛利率（同時重算 cr_k）"), ("grd_B", "研發費用年增（情境 B）"), ("sga_v", "管銷變動部分 ÷ 營收"), ("yld", "流動資金收益率"),
+         ("gm_ls", "（無第三分部）毛利率（同時重算 cr_k）"), ("grd_B", "研發費用年增 FY2027–30（情境 B）"), ("rd_el", "研發增速 ÷ 營收增速 FY2031–35"), ("fix_sh", "每車固定成本比例"), ("om_A", "營運成本乘數（情境 A）"), ("sga_v", "管銷變動部分 ÷ 營收"), ("yld", "流動資金收益率"),
          ("tax_w", "有效稅率"), ("dil_g", "股數年增"), ("own_r", "自有車隊比例"), ("cx_oth", "其他資本支出"), ("fc_wc", "營運資金 ÷ 營收增量"),
          ("sh_dil", "選擇權與 RSU 淨稀釋"), ("inv_k", "其他投資計入比例"), ("crp", "中國國家風險溢酬"), ("beta", "β"), ("erp", "ERP"),
          ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重")]
@@ -774,7 +785,7 @@ Nasdaq ADS（1 ADS＝3 股普通股，美元）；港交所 0800.HK（2025-11 �
 |---|---|---|---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {f0(g(f"C{VR['gate']}"))} 百萬美元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（股價基準日見上方），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {f0(g(f"C{VR['gate']}"))} 百萬美元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC；明確期 FY2027–FY2035）50%＋Comparable 50%（同業 6 家 EV／NTM 營收中位數 {inv('ev_med'):.2f} 倍 × FY2028 營收 ＋ 目標時點淨現金）。相對倍數係數 1.00（未調整：缺歷史相對倍數）。
 - 現價隱含：每股淨現金 {f2(g(f"B{VR['cash']}"))} 美元；營運業務 EV {f0(g(f"B{VR['mkt']}"))} 百萬美元（市值 − 淨現金）；文遠現行 EV／NTM 營收 ÷ 同業中位數 {g(f"B{VR['evs2']}"):.2f}。
 - 現價檢核：csv 2026-11-20 收盤 2.985 美元；同檔 0800.HK 收盤 8.44 港元（每股；1 ADS＝3 股，約 3.2 美元），兩地差約 8%，照 ADS 的 csv 建模。
@@ -797,14 +808,14 @@ Nasdaq ADS（1 ADS＝3 股普通股，美元）；港交所 0800.HK（2025-11 �
 | FCFF | {yr('B','fcff','{:,.1f}',YS)} |
 | 期末流動資金（未計新融資） | {yr('B','liq','{:,.0f}',YS)} |
 
-- FY2025 實績；FY2026＝9M 實績＋第四季假設（Robotaxi 全年人民幣約 322 百萬，其中上半年與 Q4 為 Assumed；其餘營收 Q4 假設 205）；FY2027 起為模型。FY2023 未取得；PL 頁 FY2023 欄標「未取得」。PL 頁另有一列「（無第三分部）」恆為 0，只為沿用範本結構。
+- FY2025 實績；FY2026＝9M 實績＋第四季假設（Robotaxi 全年人民幣約 322 百萬，其中上半年與 Q4 為 Assumed；其餘營收 Q4 依公司全年營收下限人民幣 1,100 百萬反推約 308）；FY2027 起為模型。FY2023 未取得；PL 頁 FY2023 欄標「未取得」。PL 頁另有一列「（無第三分部）」恆為 0，只為沿用範本結構。
 - 命題模組：Robotaxi 車資＝平均車隊 × 每車日付費英里（線 1a 中國基準 × 稼動率乘數）× 365 × 每英里價格（線基準 × 價格乘數）；其他（車輛銷售、合作與海外夥伴收入）＝車資 ×(k_rt − 1)，k_rt 以 FY2026 Robotaxi 營收假設校準；**注意：Q3'26 Robotaxi 營收逾九成在海外（中東、新加坡等），線 1a 中國每英里價格與成本只是代理，k_rt 與 cr_k 吸收差異，結論對此高度敏感**（{inv('k_rt'):.3f}）。
 - 營業成本：Robotaxi＝付費英里 × 線單位營運成本 × 情境成本乘數 × cr_k（FY2026 合併毛利殘差校準 {inv('cr_k'):.3f}）；其餘營收、（無第三分部）用假設毛利率（分部毛利未揭露）。
 
 ## 主要假設（In 頁；Assumed／Analogy 皆給區間）
 - 車隊：FY2026 期末 2,600（公司 2026-03 目標；2026-10-31 逾 2,300）；FY2027 6,000／4,500／3,200；FY2028–30 年增 60%／45%／22%；FY2031–35 年增 28%／18%／7%（情境 A／B／C；全為 Assumed，公司未給 FY2027 以後目標）。
-- 每英里經濟（線 1a 中國＝百度／小馬平均（線 1a 成品原文））：稼動率乘數 {inv('um_A'):.2f}／1.00／{inv('um_C'):.2f}；價格乘數 1.00／1.00／0.85；成本乘數 0.75／1.00／1.40。
-- 費用：研發年增 0%／3%／6%（9M'26 實際 +31%，此處假設急速放緩，屬承重 Assumed）；管銷 5% 變動＋固定 3% 年增；稅率 15%（只在稅前為正時）。其餘營收年增 40%／25%／10%（FY2027–30）、毛利率 40%（30–50%）。
+- 每英里經濟（線 1a 中國＝百度／小馬平均（線 1a 成品原文））：稼動率乘數 {inv('um_A'):.2f}／1.00／{inv('um_C'):.2f}；價格乘數 1.00／1.00／0.85；成本乘數 {inv('om_A'):.2f}／1.00／{inv('om_C'):.2f}（A、C 由稼動率攤薄每車固定成本推得）。
+- 費用：研發年增 FY2027–30 5%／5%／0%（Q3 年化已比 FY2026 全年高 9%），FY2031–35 為營收增速的一半；管銷 5% 變動＋固定 3% 年增；稅率 15%（只在稅前為正時）。其餘營收年增 40%／25%／10%（FY2027–30）、毛利率 40%（30–50%）。
 - 資本支出：自有車隊比例 50%（30–100%，未揭露）× 新增與汰換車輛 × 線單車成本＋其他 20 百萬美元／年。
 - 折現：rf 5.00%（美國 10 年期，與 Tesla 模型同值，逾期）、β {inv('beta'):.3f}（中國自駕同業與全球自駕叫車兩來源 Blume 中位數）、ERP 5%、中國 CRP 0.9%（Assumed）、g＝3%、RONIC＝WACC。
 - 評價日股數：9M'26 加權 330.2 百萬 ADS（淨損失 ÷ 每 ADS 損失推得）×（1＋淨稀釋 2%，未取得明細）。流動資金 695.5 百萬美元（Verified）、借款與租賃 114.6；其他長期投資未取得，不計。
@@ -842,7 +853,7 @@ Nasdaq ADS（1 ADS＝3 股普通股，美元）；港交所 0800.HK（2025-11 �
 - 分部毛利與營業利益：未揭露（未找到）；以 FY2026 合併毛利率殘差推 Robotaxi 成本。
 - FY2023 全部數字、Q1／Q2'26 單季 Robotaxi 營收：未取得。2025 年底精確車隊：未取得（區間 900–1,125）。資本支出、長期投資明細：未取得。賣方目標價：未查。
 - 選擇權與 RSU 數量、履約價：未取得；折舊攤銷：9M'26 為 174.1 人民幣百萬，但模型用資本支出五年平均推算（資本支出未揭露）。
-- 公司未給 FY2027 以後車隊或營收目標（未找到）；共識營收只取得 FY2026 與 FY2027 的搜尋摘要值（Yahoo，未回原頁）。
+- 公司未給 FY2027 以後全球車隊目標（未找到；只說中東車隊 2027 年倍增、每三年約 10 倍、2029 年全年自由現金流轉正）；共識營收只取得 FY2026 與 FY2027 的搜尋摘要值（Yahoo，未回原頁）。
 - 同業倍數頁面日期由 2026-10-02 到 2026-11-20 不一，市值依 csv 收盤等比例換算到 2026-11-20（Derived），淨現金與 NTM 營收未更新；地平線 9660.HK 有收盤價但無 Forward 營收，不進中位數；小馬以本專案其個股模型的淨現金口徑納入。
 - 中國 CRP 未回原文核對（Assumed）。rf 取 2026-10-23 值（逾期，跨模型一致）。
 - 未做：未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）；display_check.json 未建。
@@ -856,7 +867,8 @@ Nasdaq ADS（1 ADS＝3 股普通股，美元）；港交所 0800.HK（2025-11 �
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-24）：初版；現價 {f2(inv('px'))}（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（12 月 25 日）修正紀錄：(1) 研發費用 FY2027–30 由 0%／3%／6% 改 5%／5%／0%，FY2031–35 改為營收增速的一半；(2) 樂觀、保守情境的營運成本乘數由 0.75／1.40 改為由稼動率推得（約 0.91／1.20）；(3) FY2026 第四季營收依公司「全年至少人民幣 11 億」由 330 提高到約 433 百萬人民幣；估值評等由買進改為中立。
+- v0.1（11 月 24 日）：初版，估值評等買進、投資建議收支不足。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -882,7 +894,10 @@ def main():
     for s in SC:
         tag = f"only_{s}"; ovs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}))
         meta[tag] = dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}")
+    for tag, ov, drv, st, k in (("wacc_p2", {"wacc_adj": 0.02}, "WACC 加 2 個百分點", "wacc_adj＝0.02", "wacc_adj"), ("kdec_half", {"kdec": 0.5}, "校準係數衰減一半", "kdec＝0.5", "kdec")):
+        ovs.append((tag, ov)); meta[tag] = dict(drv=drv, set=st, key=k)
     res = run_cases(ovs); base = res["base"]; print("基準", base)
+    px0 = base["tp"] / (1 + base["up"])   # 換價後的現價（v0.1 誤用 2026-11-20 錨點價，README 與 sens.json 的案例評等會錯）
     cases = []
     for tag, _ in ovs[1:]:
         r = res[tag]; m = meta[tag]
@@ -890,6 +905,8 @@ def main():
         cases.append(dict(m, tp=r["tp"], dcf=r["dcf"], cmp=r["cmp"], up=r["up"], rt=rating(r["tp"] / px0 - 1), note=note))
     up_ = base["alt_tp"] / px0 - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2035)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), note=""))
+    up_ = base["liq_tp"] / px0 - 1
+    cases.append(dict(drv="保守情境改以清算計（DCF 用目標時點淨現金，不用 0）", set="情境 C 的 DCF＝目標時點每股淨現金", key="liq_alt", tp=base["liq_tp"], dcf=base["liq_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_), note="另一種估值做法；假設公司在 2027 年底停止燒錢且淨現金全數可分配，屬上限"))
     # ---- 反解：格點＋內插＋驗證 ----
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
     upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)

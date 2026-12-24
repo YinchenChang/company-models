@@ -36,7 +36,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E113",
+   "cell": "E115",
    "kind": "sub",
    "subs": [
     {
@@ -48,7 +48,7 @@
   },
   {
    "sheet": "In",
-   "cell": "H113",
+   "cell": "H115",
    "kind": "note",
    "symbol": "2382.HK",
    "anchor": 58.5,
@@ -56,7 +56,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E114",
+   "cell": "E116",
    "kind": "sub",
    "subs": [
     {
@@ -68,7 +68,7 @@
   },
   {
    "sheet": "In",
-   "cell": "H114",
+   "cell": "H116",
    "kind": "note",
    "symbol": "011070.KS",
    "anchor": 267500.0,
@@ -76,7 +76,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E115",
+   "cell": "E117",
    "kind": "sub",
    "subs": [
     {
@@ -88,14 +88,95 @@
   },
   {
    "sheet": "In",
-   "cell": "B115",
+   "cell": "B117",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "3406.TW"
   },
   {
    "sheet": "In",
-   "cell": "H115",
+   "cell": "H117",
+   "kind": "note",
+   "symbol": "3406.TW",
+   "anchor": 648.0,
+   "anchor_close": 648.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E119",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2382.HK",
+     "anchor_close": 58.5,
+     "text": "58.5"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B119",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2382.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H119",
+   "kind": "note",
+   "symbol": "2382.HK",
+   "anchor": 58.5,
+   "anchor_close": 58.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E120",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "011070.KS",
+     "anchor_close": 267500.0,
+     "text": "267500"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B120",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "011070.KS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H120",
+   "kind": "note",
+   "symbol": "011070.KS",
+   "anchor": 267500.0,
+   "anchor_close": 267500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E121",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3406.TW",
+     "anchor_close": 648.0,
+     "text": "648"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B121",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3406.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H121",
    "kind": "note",
    "symbol": "3406.TW",
    "anchor": 648.0,

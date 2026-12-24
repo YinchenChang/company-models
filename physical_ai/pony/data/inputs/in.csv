@@ -56,3 +56,6 @@ ev_hzn,=(64290*3.12/4.05-7590)/4930,x,Derived,,,stockanalysis.com 統計與預�
 ev_self,=(px*434.42199-liq_v-inv_v*0.5+lease_v+mi_v)/(2230/8.54),x,Derived,,,stockanalysis.com 統計與預測頁（資料商；讀取 2026-11-23，各頁報價日見各列）：2026-10-23 頁面市值 22.3 億、Forward PS 8.54 → NTM 營收約 2.61 億,,小馬現行 EV／NTM 營收（只作對照，不進模型）,EV 以本模型淨現金口徑（其他投資計 50%）,source
 cons_tp,19.86,US$,Interested-party,,,stockanalysis.com 統計與預測頁（資料商；讀取 2026-11-23，各頁報價日見各列）：17 位分析師平均 19.86（中位 18.65、低 10、高 32.8；2026-08-19 更新，Q3 財報前）,,賣方平均目標價（只作對照，不進模型）,investing.com Pony AI（HKEX: 2026）共識頁（讀取 2026-11-23）：港股平均目標 148.89 港元（10 位）,source;source2
 cons_rev26,150.0,US$M,Interested-party,,,stockanalysis.com 統計與預測頁（資料商；讀取 2026-11-23，各頁報價日見各列）：平均 150.0（區間 138.0–165.4；2026-08-20）,,共識 FY2026 營收（只作對照，不進模型）,財報前（Q3 前），只作歷史對照,source
+fix_sh,0.5,x,Analogy,0.35,0.65,MarketBeat 彙整 Q3 法說重點（2026-11-20；網頁讀取 2026-12-24）https://www.marketbeat.com/instant-alerts/transcript-weride-q3-earnings-call-highlights-2026-11-20/：文遠廣州車隊總成本中，車輛折舊略低於一半,,每英里營運成本中屬每車固定成本的比例（隨稼動率攤薄）,小馬未揭露，借用同在廣州營運的文遠；區間為 Assumed,source
+rd_el,0.5,x,Assumed,0.25,1.0,公司未揭露長期研發計畫（未找到）；基準為營收增速的一半,,研發費用增速 ÷ 營收增速（FY2031–FY2035，三情境同）,v0.1 沿用固定年增（樂觀 0%），使樂觀情境 FY2035 研發只占營收約 5%、營業利益率 47%,
+ref_fcf,45000,台,Interested-party,,,每日經濟新聞（騰訊新聞轉載）2026-08-19https://news.qq.com/rain/a/20260819A0BQDH00：小馬說至少投放 4 萬至 5 萬輛 Robotaxi 後，自由現金流才會轉正,,對照：公司說自由現金流轉正所需車隊（至少 4 萬至 5 萬台；取中點，不進模型）,只作車隊與現金流關係的檢查,source

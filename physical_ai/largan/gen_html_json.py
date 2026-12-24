@@ -56,6 +56,7 @@ VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到 12 個月後",
                                        ncs="淨現金與長期投資（扣少數股東權益）占 DCF 股權價值（情境 B）").items()}
 VR["cu"] = find(V, "Comparable（未調整）", exact=False)
 VR["gate"] = find(V, "收支關卡：", exact=False)
+VR["evs"] = find(V, "現價隱含 EV／NOPAT", exact=False)
 VR["pe2"] = find(V, "大立光現行前瞻 P/E", exact=False)
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
@@ -121,13 +122,13 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
         ["承重變數：手機鏡頭 FY2027 毛利率（情境 B ", iv("gm_fy27_B", "p1"), "）、手機鏡頭 FY2027 年增（", iv("core_fy27_B", "p0"), "）、CPO 光纖陣列 FY2030 營收（", iv("fau_fy30_B", "n0"),
-         " 百萬元）、同業前瞻本益比中位數（", iv("pe_med", "n1"), " 倍）。"]]},
+         " 百萬元）、同業前瞻 EV／NOPAT 中位數（", iv("ev_med", "n1"), " 倍）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A9"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
         ["估值：上檔空間 ", vv("up", "B", "sp1"), "（DCF 貢獻 ", vv("a1", "B", "sp1"), "、Comparable 貢獻 ", vv("a2", "B", "sp1"), "），投資建議", vv("rec"), "；距評等邊界 ", vv("dist", "B", "n1"),
          " 個百分點。"],
-        ["本益比：現價是模型 FY2026 每股盈餘的 ", vv("pe0", "B", "x1"), "、FY2027 的 ", vv("pe1", "B", "x1"), "，是賣方 FY2027 預估的 ", vv("pec", "B", "x1"), "；同業前瞻本益比中位數 ", iv("pe_med", "n1"), " 倍。"],
+        ["本益比：現價是模型 FY2026 每股盈餘的 ", vv("pe0", "B", "x1"), "、FY2027 的 ", vv("pe1", "B", "x1"), "，是賣方 FY2027 預估的 ", vv("pec", "B", "x1"), "。扣掉淨現金後，現價是模型 FY2027 稅後營業利益的 ", vv("evs", "B", "x1"), "，同業前瞻 EV／NOPAT 中位數 ", iv("ev_med", "n1"), " 倍。"],
         ["財報：最近一季營收 ", f"@Q!E{QR['rev']}|n0", " 百萬元、毛利率 ", f"@Q!E{QR['gm']}|p1", "（前一季 ", f"@Q!D{QR['gm']}|p1", "）、每股盈餘 ", f"@Q!E{QR['eps']}|n2", " 元；公司稱明年價格已談定，成本轉嫁最快兩年後。"],
         ["淨現金：淨現金與長期投資（扣少數股東權益）約占 DCF 股權價值的 ", vv("ncs", "B", "p0"), "，是價值底部的一大塊；光通訊新業務情境 B FY2030 占營收 ", vv("fau", "B", "p1"), "。"],
         "@README!A11"]},
@@ -140,7 +141,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "compare", "title": "上檔空間與歸因，以及現價對每股盈餘的倍數（本模型目標價依台股規則不公開；現價見頁首）",
      "groups": [{"name": "上檔空間與歸因", "fmt": "sp1", "items": [{"name": "加權上檔空間", "v": vv("up")}, {"name": "DCF 貢獻", "v": vv("a1")}, {"name": "Comparable 貢獻", "v": vv("a2")}]},
                 {"name": "本益比（倍）", "fmt": "n1", "items": [{"name": "現價 ÷ 模型 FY2026 每股盈餘", "v": vv("pe0")}, {"name": "現價 ÷ 模型 FY2027 每股盈餘", "v": vv("pe1")},
-                                                         {"name": "現價 ÷ 賣方 FY2027 每股盈餘預估", "v": vv("pec"), "ref": True}, {"name": "同業前瞻本益比中位數", "v": iv("pe_med"), "ref": True}]}],
+                                                         {"name": "現價 ÷ 賣方 FY2027 每股盈餘預估", "v": vv("pec"), "ref": True}, {"name": "同業前瞻本益比中位數（對照）", "v": iv("pe_med"), "ref": True}]}],
      "caption": "左組：加權上檔空間與 DCF、Comparable 兩段貢獻（相對倍數未調整，貢獻為零；兩段合計等於上檔空間）。右組：現價對模型與賣方每股盈餘的倍數，灰色為賣方與同業（利害關係方資料）。"},
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
@@ -158,7 +159,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe0", "x1"), ("pe1", "x1"), ("pec", "x1"), ("pe2", "n2"), ("wk", ""),
                                                             ("pai", "p2"), ("paiv", "p2"), ("fau", "p1"), ("core", "p1"), ("tvs", "p1"), ("ncs", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("pe_sunny", "pe_lgit", "pe_gseo", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("ev_sunny", "ev_lgit", "ev_gseo", "ev_med", "pe_sunny", "pe_lgit", "pe_gseo", "pe_med", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與評等規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -213,14 +214,14 @@ drivers = {"id": "drivers", "title": "驅動因子：手機鏡頭、CPO 光纖�
      "rows": [[f"@In!B{inr(f'cam_fy{y}_scn')}", f"@In!D{inr(f'cam_fy{y}_scn')}|n1", f"@In!E{inr(f'cam_fy{y}_scn')}|n1", f"@In!F{inr(f'cam_fy{y}_scn')}|n1"] for y in range(27, 33)]},
     {"type": "h3", "text": "一、手機與既有光學鏡頭與當年度錨點"},
     ptab("有敏感度區間的參數（基準進主模型；低／高只用於敏感度頁）",
-         (("q4_adj", "p0"), ("gm_q4", "p1"), ("opx_q4", "p1"), ("nonop_q4", "n0"), ("core_adj", "p0"), ("cust_loss", "p0"), ("core_fy27_B", "p0"), ("core_fy28_B", "p0"), ("core_mid_B", "p0"), ("core_lt_B", "p0"),
+         (("dec_adj", "p0"), ("gm_q4", "p1"), ("opx_q4", "p1"), ("nonop_q4", "n0"), ("core_adj", "p0"), ("cust_loss", "p0"), ("core_fy27_B", "p0"), ("core_fy28_B", "p0"), ("core_mid_B", "p0"), ("core_lt_B", "p0"),
           ("gm_fy27_B", "p1"), ("gm_lt_B", "p1"), ("gm_adj", "p1"))),
     {"type": "h3", "text": "二、CPO 光纖陣列（光通訊）與機器人、自駕相機鏡頭（實體 AI）"},
     ptab("有敏感度區間的參數", (("fau_fy27_B", "n0"), ("fau_fy30_B", "n0"), ("fau_lt_B", "p0"), ("fau_k", "n2"), ("fau_gm", "p1"), ("lens_k", "p0"), ("pshr_B", "p0"), ("fx", "n2"))),
     {"type": "h3", "text": "三、利潤結構與全公司（現金流、資產負債、折現）"},
     ptab("有敏感度區間的參數", (("opx_r", "p1"), ("nonop_x", "n0"), ("tax_w", "p1"), ("mi_r", "p1"), ("da_est", "n0"), ("cx_est", "n0"), ("fc_da", "p1"), ("fc_cx", "p1"),
                              ("fc_cx_lt", "p1"), ("fc_wc", "p0"), ("lti_k", "n2"), ("beta", "n3"), ("erp", "p1"), ("kd", "p1"),
-                             ("g_adj", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
+                             ("g_adj", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("ev_med", "n2"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、資產負債與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["oct_rev", "div_26", "cash_base", "debt_base", "lti", "mi_bv", "sh_old", "sh_base", "sh_v", "payout"]]}]}
 

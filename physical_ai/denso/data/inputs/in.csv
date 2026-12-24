@@ -53,3 +53,4 @@ w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重�
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺電裝對同業的同期歷史前瞻 P/E 比值）,,相對倍數調整係數,第五批補充第 4 節統一口徑；第 10 節第 18 條：列為承重輸入,
 pe_self,=px/guid_eps,x,Derived,,,"現價 ÷ 149.74；資料商 2026-10-20 頁面前瞻 P/E 11.58（價 1,872，賣方 NTM）",,電裝現行前瞻 P/E（現價 ÷ FY2026 公司見通し EPS）,只作對照，不進模型,
 cons_tp,2092.78,¥,Interested-party,,,"stockanalysis.com Denso statistics（資料商；頁面報價日 2026-10-20，價 1,872）https://stockanalysis.com/quote/tyo/6902/statistics/：2,092.78、共識 Hold（18 位分析師）；investing.com Denso Corp.（資料商；頁面 2026-09-30）https://www.investing.com/equities/denso-corp.（2026-09-30）：2,118.9（18 位）",,賣方平均目標價（18 位；資料商 2026-10-20 頁面，第 2 季決算前）,只作對照，不進模型；財報前，只作歷史對照,source
+ntm_w,"=(DATE(2028,3,31)-tp_date)/365",x,Derived,,1.0,個股模型原則第 10 節第 26 條：目標價是 12 個月後的價格，同業倍數是現價除以未來 12 個月盈餘，故乘目標時點之後 12 個月的盈餘,,目標時點之後 12 個月中屬於 FY2027 的比重（其餘為 FY2028）,高案 1.0＝只用 FY2027 盈餘（v0.1 口徑）,

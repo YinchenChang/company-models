@@ -13,9 +13,9 @@ debt_v,2972.0,百萬元,Verified,,,"stockanalysis.com SHE:300124 季度資產負
 nci_v,1906.0,百萬元,Verified,,,stockanalysis.com SHE:300124 季度資產負債表（資料商；2026-09-30；2026-11-24 讀取）,,少數股東權益（2026-09-30）,,source
 fx,6.6665,元／美元,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X,,人民幣兌美元（2026-11-20）,,source
 cons_tp,70.34,元,Interested-party,,,stockanalysis.com SHE:300124 statistics 頁（資料商；頁面報價 2026-11-24 收盤 53.61 元，2026-11-24 讀取）,,賣方平均目標價（23 家，2026-11-24 讀取）,資料商彙整賣方共識，財報前的值未必更新,source;source2
-q4g_ga,0.25,%,Assumed,0.1,0.35,1–9 月 +33%（申萬宏源 2026 Q3 點評（2026-11-05；https://m.gelonghui.com/news/5345524）：三季報分業務營收、伺服／變頻器／PLC 拆分、盈利預測）；公司展望工控全年 25% 以上（東方財富研報（2026-04-28；https://data.eastmoney.com/report/info/AP202604281821656918.html）：2025 年分業務、2026 年新能源車營收 230–240 億元展望、盈利預測）,,通用自動化 2026 年第 4 季營收年增,,source
+q4g_ga,0.2,%,Assumed,0.1,0.3,第 3 季伺服約 21 億（+28%）、變頻器約 15 億（+11%）、PLC＆HMI 約 5 億（+28%），三項合計約 +21%（https://m.gelonghui.com/news/5334697）；第 3 季訂單年增 20% 以上、較上半年放緩（https://data.eastmoney.com/report/info/AP202611271832098310.html）,,通用自動化 2026 年第 4 季營收年增,,
 q4g_el,0.03,%,Assumed,-0.05,0.08,1–9 月 +6%；公司展望 2026 全年 0–5%（東方財富研報（2026-04-28；https://data.eastmoney.com/report/info/AP202604281821656918.html）：2025 年分業務、2026 年新能源車營收 230–240 億元展望、盈利預測）,,智慧電梯 2026 年第 4 季營收年增,,source
-q4g_nev,0.25,%,Assumed,0.1,0.35,1–9 月 +8%；公司展望 2026 全年 230–240 億元（東方財富研報（2026-04-28；https://data.eastmoney.com/report/info/AP202604281821656918.html）：2025 年分業務、2026 年新能源車營收 230–240 億元展望、盈利預測），基準值對應全年約 230 億元,,新能源汽車動力系統 2026 年第 4 季營收年增,,source
+q4g_nev,0.15,%,Assumed,0.05,0.25,延續第 3 季實績 +15%（https://m.gelonghui.com/news/5334697）；前版 25% 是由 4 月的公司展望 230–240 億元倒推，第 3 季實績已落後該展望,,新能源汽車動力系統 2026 年第 4 季營收年增,,
 q4g_em,0.8,%,Assumed,0.5,1.0,1–9 月 +88%、上半年 +96%（申萬宏源 2026 Q3 點評（2026-11-05；https://m.gelonghui.com/news/5345524）：三季報分業務營收、伺服／變頻器／PLC 拆分、盈利預測）,,新興業務（機器人＋數字能源）2026 年第 4 季營收年增,,source
 q4g_ot,0.0,%,Assumed,-0.2,0.2,未揭露；殘差項目,,其他營收 2026 年第 4 季年增,,
 gm26,0.275,%,Assumed,0.265,0.285,1–9 月 28.2%、第 3 季 25.5%（同花順（每日經濟新聞）匯川三季報（2026-10-26；https://news.10jqka.com.cn/20261026/c681099525.shtml）：營收、淨利、毛利率、第 3 季公允價值收益約 4.2 億元）；原料（銅、電子料）漲價，第 4 季假設接近第 3 季,,FY2026 毛利率,,source
@@ -70,14 +70,16 @@ rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11
 crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：China CRP 0.91%（與其他中國模型同一取值）,,中國國家風險溢酬,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%（敏感度 4–6%）,,股權風險溢酬,,
 b_own,0.52,x,Verified,,,stockanalysis.com SHE:300124 statistics 頁（資料商；頁面報價 2026-11-24 收盤 53.61 元，2026-11-24 讀取）,,本公司 5 年 β（原始）,,source
-b_peer,=MEDIAN(Comp!H5:H10),x,Derived,,,＝Comp 頁取得 β 的同業（埃斯頓、美的）中位數；日本同業 β 本輪未取得,,同業 5 年 β 中位數（原始；只有取得 β 的同業）,,
-beta,"=MEDIAN(0.67*b_own+0.33,0.67*b_peer+0.33)",x,Derived,=beta-0.3,=beta+0.3,Blume 0.67β＋0.33；兩來源＝本公司、同業中位數,,β（兩來源 Blume 調整後中位數）,,
+b_peer,=MEDIAN(Comp!H5:H10),x,Derived,,,＝Comp 頁 6 家同業中位數（日本同業取自本專案恒立液壓、柯力傳感模型同業表，原始來源 stockanalysis.com）,,同業 5 年 β 中位數（原始）,,
+beta,=0.67*b_peer+0.33,x,Derived,=beta-0.3,=beta+0.3,Blume 0.67β＋0.33；只用同業中位數。本公司 0.52 明顯低於工控同業（0.82–1.24）且與景氣循環業務不符，不採用,,β（同業 Blume 調整後）,,
 kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt,,稅前債務成本,,
 wacc_adj,0,pt,Assumed,-0.01,0.01,基準 0；敏感度 ±1pt,,WACC 調整（敏感度用）,,
 g_cap,0.03,%,Assumed,,,DCF 標準規格：3%，且不超過計價幣別 10 年期公債殖利率,,永續成長率上限,,
 g_tv,"=MIN(g_cap,rf)",%,Derived,0.01,0.03,"＝MIN(g_cap, rf)",,永續成長率,,
 ronic_sp,0,pt,Assumed,,0.05,RONIC 預設＝WACC（新投資價值中性）,,RONIC − WACC,,
 tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節敏感度,,終值改用 FCFF ×（1＋g）（0＝否，1＝是）,,
-pe_peer,=MEDIAN(Comp!F5:F10),x,Derived,=MIN(Comp!F5:F10),=MAX(Comp!F5:F10),＝Comp 頁核心同業 6 家前瞻 P/E 中位數；股價皆為 2026-11-20 收盤（EPS 分母不變，見 Comp）,,同業前瞻 P/E 中位數,,
+pe_peer,=MEDIAN(Comp!F5:F10),x,Derived,"=MIN(Comp!F5,Comp!F6,Comp!F9,Comp!F10)","=MAX(Comp!F5,Comp!F6,Comp!F9,Comp!F10)",＝Comp 頁核心同業 6 家前瞻 P/E 中位數；股價皆為 2026-11-20 收盤（EPS 分母不變，見 Comp）,,同業前瞻 P/E 中位數,,
 rel_k,1.0,x,Assumed,,1.5,1.00（未調整：缺本公司對同業十年相對倍數歷史）,,相對倍數係數（本公司 ÷ 同業）,,
 w_dcf,0.5,%,Assumed,0.3,0.7,個股模型原則第 4 節預設 DCF 50%＋同業倍數 50%,,DCF 權重（Comparable＝1 − 本值）,,
+pe_hist,29.95,x,Derived,27.36,41.5,＝目前過去四季 P/E 29.95 倍（2026-12-21；十年分位 5.6%；http://stock.10jqka.com.cn/20261222/c683124328.shtml）。規則同恒立液壓：十年中位數與目前倍數取低者，不假設倍數回升；十年中位數（30%、70% 分位 37.02、45.98 倍）高於目前值；毛利率由 2023 年 31.7% 降到前三季 28.2%，不假設回升。低＝2026-10-15 的 27.36 倍（分位 1.9%；http://stock.10jqka.com.cn/20261016/c680755724.shtml）；高＝41.5 倍，取十年 30%、70% 分位 37.02、45.98 倍的中點，代表回到十年中位水準,,本公司過去四季 P/E（自身倍數法）,,
+w_hist,0.5,%,Assumed,0.0,1.0,同業法與自身倍數法各半：同業多為日本公司、市場不同，自身歷史含高成長年代，兩者都不完整,,自身倍數法占 Comparable 的權重,,

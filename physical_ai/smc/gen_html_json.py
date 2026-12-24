@@ -35,8 +35,8 @@ STD = list("CDEFGHIJKL")   # PL：C＝FY2023 … L＝FY2032
 FC = list("FGHIJKL")       # FY2026 起
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VR = {k: find(V, t) for k, t in dict(ntm="NTM EPS（目標時點 2027-11 起算：FY2027 × 1/3＋FY2028 × 2/3；日圓）", dcfr="DCF 情境價值推到目標時點",
-                                       cu="Comparable（未調整）：同業前瞻 P/E 中位數 × NTM EPS", ca="Comparable（相對倍數調整後，進加權）",
+VR = {k: find(V, t) for k, t in dict(ntm="NTM EPS（目標時點起算 12 個月；FY2027 與 FY2028 依天數加權；日圓）", dcfr="DCF 情境價值推到目標時點",
+                                       cu="Comparable（未調整）：同業本益比中位數 × 本業 EPS ＋ 每股淨現金", ca="Comparable（相對倍數調整後，進加權）",
                                        tps="各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", tp="加權目標價（日圓）", dcf="DCF 目標價（情境加權）",
                                        cmp="Comparable 目標價（情境加權，進加權）", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
                                        gate="收支關卡：FY2026–FY2030 自由現金流扣股利合計（¥B；情境 A／B／C）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）",
@@ -81,7 +81,7 @@ def main_tor(side, rs):
 sens_blocks = [main_tor("低", lo), main_tor("高", hi), {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "kv", "items": [["@Sens!A6", "@Sens!D6|n0"], ["模型狀態", "@Sens!D7"], ["build_id", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法與其他作法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -110,12 +110,12 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
      "bars": [{"name": [f"@PL!A{B[k]}"], "y": pl(k), "color": c} for k, c in (("cn", "#0b7a80"), ("jp", "#6fa8dc"), ("as_", "#6fc7cb"), ("eu", "#c29a2b"), ("us", "#8a8c8c"), ("ot", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['om']}"], "y": pl("om"), "axis": "r", "color": "#3b3838", "labels": True},
                {"name": [f"@PL!A{B['gm']}"], "y": pl("gm"), "axis": "r", "color": "#b4472f", "dash": True}],
-     "caption": "堆疊＝單一報告分部之下的地區子列（合計等於合併營收）；FY2023–FY2025 實績、FY2026 公司指引、FY2027 起模型（地區結構固定為 FY2025）。實線＝營業利益率、虛線＝毛利率（右軸）。"},
+     "caption": "堆疊＝單一報告分部之下的地區子列（合計等於合併營收）；FY2023–FY2025 實績、FY2026 上半實績加下半推估、FY2027 起模型（地區結構固定為 FY2025）。實線＝營業利益率、虛線＝毛利率（右軸）。"},
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
         ["承重變數：FY2027 銷售量年增（情境 B ", iv("vg27_B", "p1"), "）、FY2028–FY2029 每年 ", iv("vgm_B", "p1"), "、毛利率相對指引調整（", iv("gadj_B", "p1"),
-         "）、同業前瞻本益比中位數（", iv("pe_med", "n1"), " 倍）。"]]},
+         "）、同業扣淨現金本益比中位數（", iv("pe_x", "n1"), " 倍）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
@@ -123,7 +123,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
          "，估值評等", vv("rt"), "、投資建議", vv("rec"), "。"],
         ["本期：公司把 FY2026 營收指引上修到 ", iv("g26_rev", "n0"), " 十億日圓、營業利益 ", iv("g26_op", "n0"), "，毛利率指引 ", iv("g26_gm", "p1"), "；現價對指引每股盈餘的本益比 ",
          iv("pe_self", "n1"), " 倍，低於同業中位數 ", iv("pe_med", "n1"), " 倍。"],
-        ["需求：受注由半導體與資料中心帶動，下半年指引營收低於上半，為模型基準；FY2027 量的情境 A／B／C 為 ", iv("vg27_A", "p0"), "／", iv("vg27_B", "p0"), "／", iv("vg27_C", "p0"), "。"],
+        ["需求：受注由半導體與資料中心帶動，公司指引下半年營收低於上半；模型改用第二季單季水準延續；FY2027 量的情境 A／B／C 為 ", iv("vg27_A", "p0"), "／", iv("vg27_B", "p0"), "／", iv("vg27_C", "p0"), "。"],
         ["評等邊界：", "@README!A5"],
         "@README!A6"]},
     {"type": "h3", "text": "範圍"},
@@ -152,7 +152,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("cmpup", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe2", "n2"), ("tvsh", "p1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("pe_keyence", "pe_fanuc", "pe_nab", "pe_okuma", "pe_dmg", "pe_yask", "pe_thk", "pe_nidec", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("pe_keyence", "pe_fanuc", "pe_nab", "pe_okuma", "pe_dmg", "pe_yask", "pe_thk", "pe_nidec", "pe_med", "pe_x", "pe_alt", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": PH,
      "rows": prm((("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0"), ("dps_int", "n0"), ("dps_ye", "n0")))}]}
 
@@ -169,9 +169,9 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
     {"type": "theme", "title": "合併營收（十億日圓）× 情境 A／B／C 與營業利益率（情境 B）：FY2023–FY2032", "x": f"@PL!C{B['hdr']}:L{B['hdr']}", "fmt": "n0", "fmt_r": "p0", "stack": False, "pad": 1.25,
      "bars": [{"name": ["情境 ", s, "：合併營收"], "y": pl("rev", s), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['om']}", "（情境 B）"], "y": pl("om"), "axis": "r", "color": "#3b3838", "labels": True}],
-     "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。FY2023–FY2025 實績、FY2026 公司指引三情境相同，分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：日本會計準則（J-GAAP，公司法定財報準則；本表即 GAAP 口徑，未做 Non-GAAP 調整，因公司與市場皆以法定財報比較）。年度＝起始年（三月底決算）：FY2025 為最近實績年度、FY2026 為本期公司指引。營業費用＝毛利 − 營業利益（含販管費與其他營業費用）；業外含營業外損益與特別損益。"]},
-    {"type": "table", "caption": "標準損益表（日本會計準則／GAAP；十億日圓，EPS 為日圓）：FY2023–FY2025 實績、FY2026 公司指引、FY2027 起情境 B",
+     "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。FY2023–FY2025 實績、FY2026 三情境相同，分化從 FY2027 開始。"},
+    {"type": "note", "parts": ["會計口徑：日本會計準則（J-GAAP，公司法定財報準則；本表即 GAAP 口徑，未做 Non-GAAP 調整，因公司與市場皆以法定財報比較）。年度＝起始年（三月底決算）：FY2025 為最近實績年度、FY2026 為上半實績加下半推估。營業費用＝毛利 − 營業利益（含販管費與其他營業費用）；業外含營業外損益與特別損益。"]},
+    {"type": "table", "caption": "標準損益表（日本會計準則／GAAP；十億日圓，EPS 為日圓）：FY2023–FY2025 實績、FY2026 上半實績加下半推估、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [[f"@PL!A{B[k]}"] + [f"@PL!{c}{B[k]}|{f}" for c in STD] for k, f in pl_rows]},
     {"type": "pl", "collapse": True, "summary": "展開：三情境損益（A／B／C 並列，含折線；FY2026 起）", "years": f"@PL!F{B['hdr']}:L{B['hdr']}",
@@ -197,13 +197,13 @@ drivers = {"id": "drivers", "title": "驅動因子：銷售量 × 價格 → 單
                 "row_fmt": {str(B["vol"]): {c: "p1" for c in STD}, str(B["prc"]): {c: "p1" for c in STD}, str(B["yoy"]): {c: "p1" for c in STD}}}},
     {"type": "h3", "text": "一、需求與價格（命題驅動）"},
     {"type": "table", "caption": "有敏感度區間的參數（基準進主模型；低／高只用於敏感度頁）", "head": PH,
-     "rows": prm((("g_anc", "p0"), ("vg27_B", "p1"), ("vgm_B", "p1"), ("vglt_B", "p1"), ("prc_B", "p1")))},
+     "rows": prm((("g_anc", "p1"), ("vg27_B", "p1"), ("vgm_B", "p1"), ("vglt_B", "p1"), ("prc_B", "p1")))},
     {"type": "h3", "text": "二、利潤槓桿（毛利率、營業費用）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": PH, "rows": prm((("gadj_B", "p1"), ("e_sga", "n2"), ("nonop", "n1"), ("tax_w", "p0")))},
     {"type": "h3", "text": "三、現金流與折現"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": PH,
      "rows": prm((("fc_da", "p1"), ("cx_27", "n0"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("stub_wc", "n0"), ("pay_r", "p0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"),
-                  ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("inv_k", "p0"), ("bb_rem", "n0"), ("w_dcf", "p0")))},
+                  ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("inv_k", "p0"), ("bb_rem", "n0"), ("w_dcf", "p0"), ("y_nc", "p1"), ("nc_na", "p0"), ("g_na", "p0")))},
     {"type": "table", "collapse": True, "summary": "展開：FY2026 公司指引（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("g26_rev", "n1"), ("g26_op", "n1"), ("g26_ord", "n1"), ("g26_ni", "n1"), ("g26_eps", "n0"), ("g26_gm", "p1"),
                                                                     ("g26_sga", "p1"), ("g26_da", "n1"), ("g26_cx", "n1"), ("g26_dps", "n0"), ("xo_26", "n2"))]}]}
