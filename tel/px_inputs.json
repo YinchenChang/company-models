@@ -6,21 +6,21 @@
  "items": [
   {
    "sheet": "In",
-   "cell": "B169",
+   "cell": "B171",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "8035.T"
   },
   {
    "sheet": "In",
-   "cell": "B170",
+   "cell": "B172",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "8035.T"
   },
   {
    "sheet": "In",
-   "cell": "H169",
+   "cell": "H171",
    "kind": "note",
    "symbol": "8035.T",
    "anchor": 8309.0,
@@ -28,7 +28,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E170",
+   "cell": "E172",
    "kind": "scale",
    "symbol": "8035.T",
    "anchor": 17.329406808294088,
@@ -36,7 +36,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E169",
+   "cell": "E171",
    "kind": "value",
    "symbol": "8035.T",
    "anchor": 8309,
@@ -157,6 +157,13 @@
    "symbol": "6920.T",
    "anchor": 27.05,
    "anchor_close": 30250.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E173",
+   "kind": "datefn",
+   "symbol": "8035.T",
+   "anchor": "2026-11-20"
   }
  ]
 }

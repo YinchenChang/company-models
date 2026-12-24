@@ -6,14 +6,14 @@
  "items": [
   {
    "sheet": "In",
-   "cell": "B55",
+   "cell": "B56",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "KLAC"
   },
   {
    "sheet": "In",
-   "cell": "I55",
+   "cell": "I56",
    "kind": "note",
    "symbol": "KLAC",
    "anchor": 126.870003,
@@ -21,7 +21,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E55",
+   "cell": "E56",
    "kind": "value",
    "symbol": "KLAC",
    "anchor": 126.87,
@@ -153,6 +153,13 @@
    "symbol": "6920.T",
    "anchor": 27.05,
    "anchor_close": 30250.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E60",
+   "kind": "datefn",
+   "symbol": "KLAC",
+   "anchor": "2026-11-20"
   }
  ]
 }
