@@ -8,7 +8,7 @@
    "own_ps": 5.5864,
    "groups": {
     "all": {
-     "peer_median_ps": 6.8606,
+     "peer_median_ps": 7.0608,
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
@@ -17,11 +17,11 @@
       "WKL(2026-12-17)"
      ],
      "peers": {
-      "TRI": 5.5113,
+      "TRI": 5.7743,
       "WKL": 3.4168,
       "VRSK": 8.3473,
       "FDS": 4.3137,
-      "SPGI": 8.2099,
+      "SPGI": 9.1943,
       "MCO": 9.9335
      },
      "db_last_quarter": {
@@ -29,7 +29,7 @@
       "median": 4.54,
       "n_peers": 5
      },
-     "change_vs_db": 0.511145374449339,
+     "change_vs_db": 0.5552422907488987,
      "note": ""
     }
    }

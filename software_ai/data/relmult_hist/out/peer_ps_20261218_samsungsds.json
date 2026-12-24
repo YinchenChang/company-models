@@ -8,7 +8,7 @@
    "own_ps": 1.5303,
    "groups": {
     "all": {
-     "peer_median_ps": 1.82765,
+     "peer_median_ps": 1.81945,
      "n_peers": 8,
      "n_listed": 8,
      "missing": [],
@@ -20,7 +20,7 @@
       "NEC": 1.8975,
       "TIS": 1.483,
       "BIPROGY": 1.1986,
-      "ACN": 1.769,
+      "ACN": 1.7526,
       "CTSH": 1.2193,
       "INFY": 2.386
      },
@@ -29,7 +29,7 @@
       "median": 1.49,
       "n_peers": 8
      },
-     "change_vs_db": 0.22661073825503353,
+     "change_vs_db": 0.22110738255033557,
      "note": ""
     }
    }

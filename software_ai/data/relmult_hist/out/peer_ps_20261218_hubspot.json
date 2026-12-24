@@ -8,23 +8,23 @@
    "own_ps": 2.186,
    "groups": {
     "all": {
-     "peer_median_ps": 4.4814,
+     "peer_median_ps": 4.3435,
      "n_peers": 11,
      "n_listed": 11,
      "missing": [],
      "n_stale": 0,
      "stale": [],
      "peers": {
-      "CRM": 2.953,
+      "CRM": 2.7698,
       "NOW": 5.3471,
       "WDAY": 3.7425,
       "ADBE": 3.0736,
       "INTU": 3.3386,
       "TEAM": 4.6554,
       "MNDY": 2.0154,
-      "DOCU": 4.4917,
+      "DOCU": 4.3435,
       "TWLO": 4.4814,
-      "ZM": 5.1406,
+      "ZM": 5.0806,
       "DDOG": 17.1454
      },
      "db_last_quarter": {
@@ -32,7 +32,7 @@
       "median": 4.03,
       "n_peers": 11
      },
-     "change_vs_db": 0.11200992555831246,
+     "change_vs_db": 0.07779156327543402,
      "note": ""
     }
    }

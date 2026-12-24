@@ -474,7 +474,10 @@ def make(key, out_html, out_json):
             gate = "通過（情境 B 合計為正）" if gv >= 0 else "不通過（情境 B 合計為負）"
     tpS, r_sc = vscen("表2", "情境目標價", [r"^各情境目標價", r"^情境目標價", r"^情境加權前", r"^各情境分部加總每股價值", r"^各情境加權目標價", r"^情境加權目標價"])
     dcfS, _ = vscen("表2", "現金流折現（12 個月後）", [r"^DCF 情境價值", r"^DCF 情境目標價", r"^分部價值：實體 AI", r"^DCF 目標價（推到目標時點"])
-    cmpS, _ = vscen("表2", "同業比較（未調整）", [r"^Comparable（未調整", r"^Comparable 未調整（", r"^分部加總每股價值", r"^Comparable 情境目標價", r"^Comparable 目標價（股權價值", r"^每股價值.*Comparable 主腿"])
+    cmpS, r_cmpS = vscen("表2", "同業比較", [r"^Comparable（未調整", r"^Comparable 未調整（", r"^分部加總每股價值", r"^Comparable 情境目標價", r"^Comparable 目標價（股權價值", r"^每股價值.*Comparable 主腿"])
+    # 標示跟著取到的列走：列名寫明「未調整」才標（未調整）；情境加權後等於同業比較目標價者是相對倍數調整後（2026-12-24 更正，原先一律標未調整）
+    cmpS_tag = ("（未調整）" if cmpS and "未調整" in str(lab(s, "Val", r_cmpS)) else
+                "（相對倍數調整後）" if cmpS and tp_cmp and abs(0.25 * cmpS[0] + 0.5 * cmpS[1] + 0.25 * cmpS[2] - tp_cmp) <= abs(tp_cmp) * 0.002 else "")
     if tpS is None and dcfS and cmpS:
         wv, _ = vn("表2", "DCF 權重", [r"^DCF 權重"])
         if wv is not None:
@@ -719,7 +722,7 @@ def make(key, out_html, out_json):
               "目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。" + (f"{CMPN}：{esc(short(cmp_lab, 80))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), f"Val!B{r_tp} 起。")
     t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
                f"樂觀 {F(tpS[0])}、基準 {F(tpS[1])}、保守 {F(tpS[2])} {UN}；相對最新收盤 {sp(U(tpS[0]), 0)}／{sp(U(tpS[1]), 0)}／{sp(U(tpS[2]), 0)}。",
-               table(["項目"] + SC, ([["現金流折現（12 個月後）"] + [F(v) for v in dcfS]] if dcfS else []) + ([[f"{CMPN}（未調整）"] + [F(v) for v in cmpS]] if cmpS else []) + [["情境目標價"] + [F(v) for v in tpS], ["相對最新收盤"] + [sp(U(v), 0) for v in tpS]]),
+               table(["項目"] + SC, ([["現金流折現（12 個月後）"] + [F(v) for v in dcfS]] if dcfS else []) + ([[f"{CMPN}{cmpS_tag}"] + [F(v) for v in cmpS]] if cmpS else []) + [["情境目標價"] + [F(v) for v in tpS], ["相對最新收盤"] + [sp(U(v), 0) for v in tpS]]),
                "情境權重 25%／50%／25%；同業比較若有相對倍數調整，以進加權的值為準（見模型 Val 頁）。", (f"Val!B{r_sc}:D{r_sc} 等。" if r_sc else "Val 頁各情境現金流折現、同業比較與 DCF 權重列（情境目標價由兩法依權重加權算出）。"))
     sec2 = sec("s2", "2　估值") + c2 + t2
     c3, c4, op, vp = tornado_cards(s)

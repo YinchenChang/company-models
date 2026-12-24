@@ -8,27 +8,27 @@
    "own_ps": 3.0736,
    "groups": {
     "all": {
-     "peer_median_ps": 4.4917,
+     "peer_median_ps": 4.3435,
      "n_peers": 7,
      "n_listed": 7,
      "missing": [],
      "n_stale": 0,
      "stale": [],
      "peers": {
-      "ADSK": 5.9768,
+      "ADSK": 5.7224,
       "INTU": 3.3386,
-      "CRM": 2.953,
+      "CRM": 2.7698,
       "NOW": 5.3471,
       "WDAY": 3.7425,
       "TEAM": 4.6554,
-      "DOCU": 4.4917
+      "DOCU": 4.3435
      },
      "db_last_quarter": {
       "q": "2026-09-30",
-      "median": 7.775,
-      "n_peers": 2
+      "median": 6.57,
+      "n_peers": 3
      },
-     "change_vs_db": -0.4222893890675241,
+     "change_vs_db": -0.338888888888889,
      "note": ""
     }
    }
