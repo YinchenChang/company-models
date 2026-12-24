@@ -24,8 +24,8 @@ ms_rk_gb,35.1,US$K,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP20260524182
 ms_rk_vr,116.7,US$K,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP202605241822839616_1.pdf,,Morgan Stanley：每架 PCB 金額 VR200 NVL72,+233%；整櫃 BOM 7.803 百萬美元,source
 px,139.04,RMB,Interested-party,,,futunn、stockanalysis（markets/invest_map/data/prices.csv）：139.04,,股價（2026-10-30 收盤，深交所 A 股）,v0.2 為 10-23 收盤 183.48；3Q26 季報後 10-29、10-30 兩日各跌約 11%、12%,
 pe_ttm,35.87,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,近 12 月 P/E（stockanalysis，10-23）,近 12 月 EPS 5.11,source
-fpe,14.84,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,前瞻 P/E（stockanalysis，10-23）,—,source
-cons_feps,=px/fpe,RMB,Derived,,,stockanalysis 前瞻 P/E 14.84（2026-10-23）,,共識前瞻 12 月 EPS（10-23 股價 183.48 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,value
+fpe,=px/cons_feps,x,Derived,,,https://stockanalysis.com/quote/she/300476/,,前瞻 P/E（stockanalysis，10-23）,—,value;source;tag
+cons_feps,11.9718,RMB,Interested-party,,,stockanalysis 前瞻 P/E 14.84（2026-10-23）,,共識前瞻 12 月 EPS（10-23 股價 183.48 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,value;source;tag
 cons_tp,388.3,RMB,Interested-party,,,https://stockanalysis.com/quote/she/300476/：8 位分析師平均 388.30（2026-10-23 擷取）,,市場共識目標價（賣方平均）,stockanalysis 9 月 27 日：7 位平均 416.68；高盛 550（09-03）、摩根大通 600 港元（06-11）,source
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
@@ -43,3 +43,8 @@ cx_q4,=cx_9m/3,RMB B,Derived,3.0,6.276,前三季平均每季 39.1 億延續,,202
 cx_k,"=AVERAGE((6.617-0.92237)/(a26_rev-19.292),(cx_9m+cx_q4-fc_da*a26_rev)/(a26_rev*(cx_27-1)))",x,Derived,0.55,0.86,用公司自己的兩個年度反推：2025 年（資本支出 66.17 億 − 折舊 9.22 億）÷ 2026 年營收增量；2026 年（前三季實績＋第四季 − 維持性支出）÷ 2027 年產能增量,,每增加 1 元年產值產能所需的擴產支出（擴產資本密集度）,2026 年那一點的分母含假設（cx_27 產能指數）。高值＝2026 年用滿 180 億上限；低值為假設（新廠單位產值較高）,
 cx_fix,0,—,Assumed,0,1,只供並列比較與敏感度；基準用 0，因為支出要和同一份產能指數對得上,,FY2027–29 資本支出算法：0＝由產能路徑推得（基準）；1＝近三年平均占營收比例 fc_cx,—,
 cx_x28,1.0,x,Assumed,0.0,1.0,基準＝照計畫蓋完（與產能指數 cx_29 同一份計畫）,,情境 B、C：2028 年擴產計畫執行比例,低值＝2028 年需求低於產能時停建，只做維持性支出（不影響營收：需求面仍低於產能）；公司沒有說明需求不足時會不會減少投資,
+px_d,"=DATE(2026,11,20)",日期,Verified,,,每週換價時由 tools/weekly_px/hook.py 換成最新收盤日,,股價日,錨點日,
+tgt_d,"=EDATE(px_d,12)",日期,Derived,,,同業倍數用「現在起算未來 12 個月」的共識；本公司用「目標時點起算未來 12 個月」的每股盈餘,,目標時點（股價日＋12 個月）,前版寫死，現改由股價日自動算,
+ntm_a,"=MAX(0,MIN(1,(DATE(2027,12,31)-tgt_d)/365))",%,Derived,,,（會計年度底 − 目標時點）÷ 365,,未來 12 個月落在 FY2027 的比例（2027-12-31 前）,算「現在起算未來 12 個月」時，同一比例用在 FY2026,
+ntm_c,"=MAX(0,MIN(1,(tgt_d-DATE(2027,12,31))/365))",%,Derived,,,目標時點過了會計年度底才會大於 0,,未來 12 個月落在 FY2029 的比例,—,
+ntm_b,=1-ntm_a-ntm_c,%,Derived,,,其餘部分,,未來 12 個月落在 FY2028 的比例,—,

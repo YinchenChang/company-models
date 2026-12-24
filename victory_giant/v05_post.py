@@ -1,5 +1,5 @@
 # 勝宏 v0.5（2026-12-25）後處理：Sens「加權目標價相對基準」表末補營運主因（整本重算快照 sens.json）；過時文字改正；Val 末「兩種估值方法各是什麼評等」。
-import json, os
+import csv, json, os
 from openpyxl.styles import Font, PatternFill
 
 BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -55,4 +55,19 @@ def apply(wb):
     for ws in (wb["In"], V, D):
         n += sub(ws, "EBIT × 淨利率係數＋營收 ×（折舊比例 − 資本支出比例）− 營運資金增加）× stub_frac", "EBIT × 淨利率係數＋營收 × 折舊比例 − 營運資金增加）× stub_frac − 第四季資本支出 cx_q4（v0.5 起）", must=False)
     n += sub(wb["In"], "本模型 PL 沒有逐年資本支出／折舊列，DCF 維持占營收比例（tools/fcff_dcf.py v2 未給 da／cx）", "折舊維持占營收比例；資本支出 v0.5 起讀 PL 頁「擴產支出」段", must=False)
+    # 3b. 同業與本公司共識：第三季財報後（data/inputs/peers.csv；換價錨點 2026-11-20 收盤，見 px_inputs.json）
+    P = {q["symbol"]: q for q in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "inputs", "peers.csv"), encoding="utf-8"))}
+    for r in range(28, 32):
+        q = P[V.cell(r, 2).value]
+        V.cell(r, 3).value = round(float(q["anchor_px"]) / float(q["ntm_eps"]), 6)
+        V.cell(r, 5).value = f"收盤 ÷ 未來 12 個月共識每股盈餘 {float(q['ntm_eps']):.2f} 元（同花順一致預期，{q['asof']}，第三季財報後；{q['source']}）。{q['note']}"; n += 1
+    V.cell(32, 1).value = "並列參考（非 A 股，不進目標價；2026-12-23 收盤 ÷ 未來 12 個月共識）：金像電 2368.TW 8.7x（共識 2026-12-07）、TTM Technologies TTMI 8.4x（共識 2026-10-26）；stockanalysis，Interested-party"
+    IN = wb["In"]; k = {IN.cell(x, 1).value: x for x in range(1, IN.max_row + 1)}; q = P["300476.SZ"]; rf, rc = k["fpe"], k["cons_feps"]
+    IN.cell(rf, 5).value = "=px/cons_feps"; IN.cell(rf, 2).value = "前瞻 P/E（2026-11-20 收盤 ÷ 未來 12 個月共識）"; IN.cell(rf, 7).value = "Derived"; IN.cell(rf, 8).value = q["source"]; IN.cell(rf, 9).value = "v0.5 起由共識每股盈餘算；前版由 2026-10-23 的 14.84 倍依股價換算"
+    IN.cell(rc, 5).value = float(q["ntm_eps"]); IN.cell(rc, 2).value = "共識未來 12 個月 EPS（同花順 7 家，2026-12-24）"; IN.cell(rc, 7).value = "Interested-party"; IN.cell(rc, 8).value = q["source"]; IN.cell(rc, 9).value = q["note"]; n += 3
+    V.cell(lab(V, "前瞻 P/E（stockanalysis"), 1).value = "前瞻 P/E（現價 ÷ 未來 12 個月共識；同花順 7 家，2026-12-24）"; n += 1
+
+    # 4. In 頁「目標時點」格式
+    for k_, fm in (("px_d", "yyyy-mm-dd"), ("tgt_d", "yyyy-mm-dd"), ("ntm_a", "0.0%"), ("ntm_b", "0.0%"), ("ntm_c", "0.0%")):
+        c_ = next(wb["In"].cell(x, 5) for x in range(1, wb["In"].max_row + 1) if wb["In"].cell(x, 1).value == k_); c_.number_format = fm
     return f"v05_post：{n} 處"

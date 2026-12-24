@@ -204,10 +204,10 @@ inp("c_rev27", "共識 FY2027 營收", "¥B", None, 1840.0, None, "Interested-pa
 
 sec("H. 價格與市場倍數")
 inp("px", "股價（2026-11-05 收盤）", "¥", None, 4872, None, "Verified", "Yahoo Finance 日線收盤 2026-11-05（2802.T）", "v0.3.3 為 2026-11-04 收盤 4,945（Yahoo Finance 日線收盤 2026-11-04）；v0.3.2 為 2026-10-23 收盤 5,064（" + MAT + "）")
-inp("pe_cf", "P/E（公司預測；2026-11-05 收盤 ÷ 公司預測 EPS 129.12；11-09 修正後 EPS 141.78 對應倍數見 Val 頁）", "x", None, "=px/129.12", None, "Derived", YJ + "：EPS（會社予想）129.12（10-22 頁面 PER 39.08 倍）", "v0.3.4 起以 11-05 收盤重算（v0.3.3 為 11-04 收盤）")
-inp("fpe", "前瞻 P/E（2026-11-05 收盤 ÷ stockanalysis 前瞻 EPS）", "x", None, "=px/(5051/32.76)", None, "Derived", SA + "：2026-09-25 價格 5,051、Forward PE 32.76（前瞻 EPS＝5,051 ÷ 32.76）", "v0.3.4 起以 11-05 收盤重算（v0.3.3 為 11-04 收盤）；" + STO + "：12 月滾動預估 P/E 30.66（10-26）")
-inp("cons_feps", "共識前瞻 12 月 EPS（＝取得時價格 ÷ 前瞻 P/E）", "¥", None, "=5051/32.76", None, "Derived", "stockanalysis 2026-09-25 價格 5,051 ÷ 前瞻 P/E 32.76", "DBS：FY26F 正常化 EPS 155")
-inp("cons_tp", "市場共識目標價（賣方平均）", "¥", 5800, 6321.43, 7300, "Interested-party", SWS + "：14 位平均 6,321（最高 7,300、最低 5,800；2026-10-26）",
+inp("pe_cf", "P/E（公司預測；2026-11-05 收盤 ÷ 公司 11-09 修正預測 EPS 141.78）", "x", None, "=px/141.78", None, "Derived", "公司 2026-11-09 決算短信：全年 EPS 預測 141.78 円", "v0.3.4 起以 11-05 收盤重算（v0.3.3 為 11-04 收盤）")
+inp("fpe", "前瞻 P/E（2026-11-05 收盤 ÷ stockanalysis 前瞻 EPS）", "x", None, "=px/(4339/26.02)", None, "Derived", "https://stockanalysis.com/quote/tyo/2802/：2026-12-22 價格 4,339、Forward PE 26.02（前瞻 EPS＝4,339 ÷ 26.02＝166.8）", "v0.4 起改用 11 月財報後的頁面（前版 2026-09-25 為 5,051 ÷ 32.76＝154.2）；" + STO + "：12 月滾動預估 P/E 30.66（10-26）")
+inp("cons_feps", "共識前瞻 12 月 EPS（＝取得時價格 ÷ 前瞻 P/E）", "¥", None, "=4339/26.02", None, "Derived", "stockanalysis 2026-12-22 價格 4,339 ÷ 前瞻 P/E 26.02", "DBS：FY26F 正常化 EPS 155")
+inp("cons_tp", "市場共識目標價（賣方平均）", "¥", 5100, 6021, 7200, "Interested-party", "https://stockanalysis.com/quote/tyo/2802/forecast/：平均 6,021、中位數 5,950（最高 7,200、最低 5,100；2026-12-10 頁面，資料更新 2026-11-25，晚於 11-09 決算）；前版 " + SWS + "：6,321（2026-10-26）",
     SAF + "：14 位平均 6,104、中位數 6,200（2026-08-07）；" + KY + "：5,906（2026-08）；高盛 6,500（" + TN + "）、DBS 6,200")
 inp("so", "期末發行股數（含庫藏）", "十億股", None, 0.977735616, None, "Verified", TAN2Q + "：2026-09-30 977,735,616 股（與 03-31、06-30 同）；自己株式 26,419,939 股（06-30 為 23,173,875）", "—")
 
@@ -287,6 +287,12 @@ inp("beta_u", "產業無槓桿 β（採用值）＝Blume 調整（0.67 ×〔（1
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代 v0.3.1 的加權中位數 × 0.8 再 Blume／中位數未調整")
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v)", "與 WACC 權重同一口徑")
 TP_KEYS += [k for k in FD.JUDG]
+sec("N. 目標時點（v0.4 起；由股價日自動算，不寫死月份）")
+inp("px_d", "股價日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "每週換價時由 tools/weekly_px/hook.py 換成最新收盤日", "錨點日")
+inp("tgt_d", "目標時點（股價日＋12 個月）", "日期", None, "=EDATE(px_d,12)", None, "Derived", "同業倍數用「現在起算未來 12 個月」的共識；本公司用「目標時點起算未來 12 個月」的每股盈餘", "前版寫死，現改由股價日自動算")
+inp("ntm_a", "未來 12 個月落在 FY2027 的比例（2028-03-31 前）", "%", None, "=MAX(0,MIN(1,(DATE(2028,3,31)-tgt_d)/365))", None, "Derived", "（會計年度底 − 目標時點）÷ 365", "算「現在起算未來 12 個月」時，同一比例用在 FY2026")
+inp("ntm_c", "未來 12 個月落在 FY2029 的比例", "%", None, "=MAX(0,MIN(1,(tgt_d-DATE(2028,3,31))/365))", None, "Derived", "目標時點過了會計年度底才會大於 0", "—")
+inp("ntm_b", "未來 12 個月落在 FY2028 的比例", "%", None, "=1-ntm_a-ntm_c", None, "Derived", "其餘部分", "—")
 
 r = 4; INROW = {}
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -483,7 +489,8 @@ PL = wb.create_sheet("PL")
 PL["A1"] = ("PL — 味之素損益（¥B；EPS 日圓；IFRS 事業利益口徑）。FY2025A 實績、FY2026 錨點（公司上修後預測；三情境相同），FY2027 起為模型。FY(t)＝t/4–(t+1)/3，對照 CY(t) 顆數。"
             "三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026–FY2027 三情境相同（顆數係數與情境價格乘數從 CY2028＝FY2028 開始）")
 PB = {}; r0 = 70
-SCN_T = {"A": "情境 A（順利）：顆數係數 1.0；ABF 價格乘數 1.0", "B": "情境 B（平平）：" + UB28 + "；ABF 價格乘數 0.95", "C": "情境 C（不如預期）：CY2028–29 顆數 ×0.6；ABF 價格乘數 0.88"}
+UC28 = f"CY2028 顆數 ×{TS['um28_C'][0]:.2f}、CY2029 ×{TS['um29_C'][0]:.2f}"   # v0.4：原寫死 ×0.6
+SCN_T = {"A": "情境 A（順利）：顆數係數 1.0；ABF 價格乘數 1.0", "B": "情境 B（平平）：" + UB28 + "；ABF 價格乘數 0.95", "C": "情境 C（不如預期）：" + UC28 + "；ABF 價格乘數 0.88"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -622,17 +629,17 @@ for i, (nm, tk, pe, dt, _u) in enumerate(PEERS, 28):
 PEER_LAST = 27 + len(PEERS)
 tset(34, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0",
      "11 家：上列食品與調味料 6 家＋第 7 節電子材料 5 家（v0.4 起；v0.3.10 前這裡只用食品 6 家、第 0.5 節歷史相對倍數卻用 11 家，兩邊不是同一群公司）。理由：電子材料占 5／11，接近 FM 占事業利益的比重，也與 DCF 的混合 β 一致。C 欄＝只取食品 6 家的中位數（第 7 節分部加總用）")
-tset(35, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(5/12*{EPSPL(s_, 2027)}+7/12*{EPSPL(s_, 2028)})" for s_ in SC), None, None], "#,##0.00",
-     "約 2027-10 時的未來 12 月（2027-11～2028-10）EPS ≈ 5／12 × FY2027＋7／12 × FY2028（會計年度 3 月底結束，依月份調整）")
+tset(35, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(ntm_a*{EPSPL(s_, 2027)}+ntm_b*{EPSPL(s_, 2028)}+ntm_c*{EPSPL(s_, 2029)})" for s_ in SC), None, None], "#,##0.00",
+     "股價日＋12 個月起算的未來 12 個月；FY2027／FY2028／FY2029 的權重 ntm_a／ntm_b／ntm_c 由股價日自動算（會計年度 3 月底結束；In 頁「目標時點」；v0.4 起，前版寫死 5／12、7／12）")
 tset(36, "comptp", "Comparable 目標價", ["=B34*B35", None, None], "#,##0", "同業中位數 × 前瞻 EPS")
 V.cell(38, 1, "0.3 結論").font = BOLD
 hdr(V, 39, ["項目", "數值", "對照", "對照", "說明"])
 tset(40, "tpw", "目標價（DCF 與 Comparable 加權）", [f"=tp_w_dcf*B{T['dcftp']}+(1-tp_w_dcf)*B36", None, None], "#,##0", "tp_w_dcf × DCF＋（1 − tp_w_dcf）× Comparable；tp_w_dcf 見 In 頁（0.5）")
 tset(41, "comp2", "Comparable 目標價（市場主流同業法）", ["=B36", None, None], "#,##0")
-tset(42, "cons", "市場共識目標價", ["=cons_tp", None, None], "#,##0", "Simply Wall St：14 位分析師平均 6,321（最高 7,300、最低 5,800），2026-10-26；stockanalysis 14 位 6,104（2026-08-07）")
+tset(42, "cons", "市場共識目標價", ["=cons_tp", None, None], "#,##0", "stockanalysis：14 位分析師平均 6,021（中位數 5,950；最高 7,200、最低 5,100），2026-11-25 更新；前版為 Simply Wall St 6,321（2026 年 10 月）")
 tset(43, "upw", "上檔空間：加權目標價", ["=B40/px-1", None, None], "0.0%", "現價＝In 頁 px（2026-11-05 收盤）")
 tset(44, "upc", "上檔空間：Comparable 目標價", ["=B41/px-1", None, None], "0.0%")
-tset(45, "geps", "與市場共識目標價的差距：EPS 因素", ["=B35/C45-1", "=cons_feps", None], "0.0%", "B＝本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；C＝共識前瞻 EPS（stockanalysis 價格 5,051 ÷ 前瞻 P/E 32.76）；兩者期間差約一年")
+tset(45, "geps", "與市場共識目標價的差距：EPS 因素", ["=B35/C45-1", "=cons_feps", None], "0.0%", "B＝本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；C＝共識前瞻 EPS（stockanalysis 2026-12-22 價格 4,339 ÷ 前瞻 P/E 26.02）；兩者期間差約一年")
 V["C45"].number_format = "#,##0.00"
 tset(46, "gmul", "與市場共識目標價的差距：倍數因素", ["=C46/D46-1", "=cons_tp/cons_feps", "=B34"], "0.0%")
 V["C46"].number_format = "0.0"; V["D46"].number_format = "0.0"
@@ -647,11 +654,11 @@ tset(49, "grade", "上檔空間級距", ['=IF(B43>0.5,"大於 50%",IF(B43>0.25,"
 tset(50, "rec", "投資建議", ['=IF(B43>0.5,"強力買進",IF(B43>0.25,"買進",IF(B43>=-0.25,"中立",IF(B43>=-0.5,"放空","強力放空"))))', None, None], "@",
      "依上檔空間固定規則（Andy 2026-10-25 14:17）：大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空")
 V.cell(51, 1, "目標價方法")
-V["B51"] = ("DCF（v0.3 標準版）：無槓桿自由現金流 FCFF＝NOPAT（事業利益 ×（1 − 30.6%））＋折舊 − 資本支出 − 營運資金增加，以 WACC 折到 2026-12-31（期中慣例；FY2026 只計評價日後一季；淨現金為 2026-09-30 資產負債表以 stub 期滾到評價日），"
+V["B51"] = ("DCF（v0.3 標準版）：無槓桿自由現金流 FCFF＝NOPAT（事業利益 ×（1 − 稅率 26.55%））＋折舊 − 資本支出 − 營運資金增加，以 WACC 折到 2026-12-31（期中慣例；FY2026 只計評價日後一季；淨現金為 2026-09-30 資產負債表以 stub 期滾到評價日），"
             "終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 日本 10 年期公債殖利率)、RONIC＝WACC；β＝自算 JP 食品與 JP 電子材料產業無槓桿 β 依 FY2026 事業利益占比加權、Blume 調整後重新加槓桿，ERP 5%＋日本 CRP；EV 加淨現金與投資、減少數股權 ÷ 股數，以 ke 推到 12 個月後並扣期間股利（DCF 頁、tools/fcff_dcf.py）。"
-            "Comparable：食品 6 家（龜甲萬、日清食品、明治、Kewpie、McCormick、Nestlé）與電子材料 5 家（Resonac、東京應化、日東紡、信越化學、Ibiden）前瞻 P/E 中位數 × 2027-11～2028-10 的 EPS（5/12 × FY2027＋7/12 × FY2028）。"
+            "Comparable：食品 6 家（龜甲萬、日清食品、明治、Kewpie、McCormick、Nestlé）與電子材料 5 家（Resonac、東京應化、日東紡、信越化學、Ibiden）前瞻 P/E 中位數 × 股價日＋12 個月起算的未來 12 個月 EPS（權重見 In 頁「目標時點」）。"
             "偏誤：同業中位數未反映 ABF 的獨占與成長（Comparable 可能偏低）；食品 β 低使 WACC 約 7%、終值占 DCF 企業價值約七成，DCF 對 WACC 與永續成長率敏感（Sens 頁）。"
-            "情境對應：A＝順利（原始顆數）、B＝平平（" + UB28 + "）、C＝不如預期（顆數 ×0.6），ABF 價格乘數 1.0／0.95／0.88")
+            "情境對應：A＝順利（原始顆數）、B＝平平（" + UB28 + "）、C＝不如預期（" + UC28 + "），ABF 價格乘數 1.0／0.95／0.88")
 for r_ in (T["dcftp"], 36, 40):
     V[f"B{r_}"].fill = KEY
 V.cell(O, 1, "1. 價格與市場隱含倍數").font = BOLD
@@ -661,9 +668,9 @@ for k, y, lab in ((3, 2025, "現價 ÷ FY2025 EPS（實績）"), (4, 2026, "現�
     V.cell(O + k, 1, lab)
     for j, s in enumerate(SC):
         c = "BCD"[j]; V[f"{c}{O + k}"] = f"=px/PL!{FC[y]}{SUMR[(s, 'eps')]}"; V[f"{c}{O + k}"].number_format = "0.0"
-V.cell(O + 8, 1, "未來 12 月 EPS（模型 B）≈ 5/12 × FY2026＋7/12 × FY2027（2026-11～2027-10）"); V[f"B{O + 8}"] = f"=5/12*PL!D{SUMR[('B', 'eps')]}+7/12*PL!E{SUMR[('B', 'eps')]}"; V[f"B{O + 8}"].number_format = "#,##0.00"
+V.cell(O + 8, 1, "未來 12 月 EPS（模型 B；股價日起算，FY2026／FY2027／FY2028 權重見 In 頁「目標時點」）"); V[f"B{O + 8}"] = f"=ntm_a*PL!D{SUMR[('B', 'eps')]}+ntm_b*PL!E{SUMR[('B', 'eps')]}+ntm_c*PL!F{SUMR[('B', 'eps')]}"; V[f"B{O + 8}"].number_format = "#,##0.00"
 V.cell(O + 9, 1, "  現價 ÷ 未來 12 月 EPS（模型 B）"); V[f"B{O + 9}"] = f"=px/B{O + 8}"; V[f"B{O + 9}"].number_format = "0.0"
-V.cell(O + 10, 1, "P/E（公司預測 EPS 129.12；11-05 收盤）"); V[f"B{O + 10}"] = "=pe_cf"; V[f"B{O + 10}"].number_format = "0.0"
+V.cell(O + 10, 1, "P/E（公司 11-09 修正預測 EPS 141.78；11-05 收盤）"); V[f"B{O + 10}"] = "=pe_cf"; V[f"B{O + 10}"].number_format = "0.0"
 V.cell(O + 11, 1, "前瞻 P/E（stockanalysis 前瞻 EPS；11-05 收盤）"); V[f"B{O + 11}"] = "=fpe"; V[f"B{O + 11}"].number_format = "0.0"
 V[f"E{O + 4}"] = "FY2025 含土地出售利益；FY2026 三情境相同（錨點）"; V[f"E{O + 5}"] = "FY2027 三情境相同（顆數係數從 CY2028＝FY2028 開始）"
 CY0 = O + 13
@@ -758,13 +765,13 @@ def sotp(key, label, f, fmt, note=""):
     if note: V[f"E{srow_}"] = note
     SR[key] = srow_; srow_ += 1
 sotp("emed", "電子材料同業前瞻 P/E 中位數", f"=MEDIAN(C{EP1}:C{EP2})", "0.0", "半導體材料與 AI 載板：Resonac、東京應化、日東紡（T-glass）、信越化學、Ibiden（Palliser 的比較組另含欣興、南電，屬台股載板）")
-FW = lambda key: "+".join(f"tp_w{s}*(5/12*PL!E{PB[s][key]}+7/12*PL!F{PB[s][key]})" for s in SC)
-sotp("ffeps", "12 個月後前瞻 EPS：FM（ABF 等）部分（情境加權）", "=" + FW("fmeps"), "#,##0.00", "FM 每股貢獻（PL）；5/12 × FY2027＋7/12 × FY2028")
+FW = lambda key: "+".join(f"tp_w{s}*(ntm_a*PL!E{PB[s][key]}+ntm_b*PL!F{PB[s][key]}+ntm_c*PL!G{PB[s][key]})" for s in SC)
+sotp("ffeps", "12 個月後前瞻 EPS：FM（ABF 等）部分（情境加權）", "=" + FW("fmeps"), "#,##0.00", "FM 每股貢獻（PL）；權重同 12 個月後前瞻 EPS")
 sotp("fceps", "12 個月後前瞻 EPS：FM 以外（食品等）部分（情境加權）", "=" + FW("coreeps"), "#,##0.00", "EPS − FM 每股貢獻；全社共通費全部歸本業")
 sotp("sotp", "SOTP 價值 ＝ 本業 × 食品同業中位數 ＋ FM × 電子材料同業中位數", f"=B{SR['fceps']}*C{T['pmed']}+B{SR['ffeps']}*B{SR['emed']}", "#,##0", "參考，不進目標價")
 sotp("sotpup", "  SOTP 相對現價", f"=B{SR['sotp']}/px-1", "0.0%")
-sotp("ceps", "現在的未來 12 月 EPS：FM 以外（模型 B；5/12 × FY2026＋7/12 × FY2027）", f"=5/12*PL!D{PB['B']['coreeps']}+7/12*PL!E{PB['B']['coreeps']}", "#,##0.00")
-sotp("feps0", "現在的未來 12 月 EPS：FM（模型 B）", f"=5/12*PL!D{PB['B']['fmeps']}+7/12*PL!E{PB['B']['fmeps']}", "#,##0.00")
+sotp("ceps", "現在的未來 12 月 EPS：FM 以外（模型 B；權重見 In 頁「目標時點」）", f"=ntm_a*PL!D{PB['B']['coreeps']}+ntm_b*PL!E{PB['B']['coreeps']}+ntm_c*PL!F{PB['B']['coreeps']}", "#,##0.00")
+sotp("feps0", "現在的未來 12 月 EPS：FM（模型 B）", f"=ntm_a*PL!D{PB['B']['fmeps']}+ntm_b*PL!E{PB['B']['fmeps']}+ntm_c*PL!F{PB['B']['fmeps']}", "#,##0.00")
 sotp("cval", "本業價值（× 食品同業中位數）", f"=B{SR['ceps']}*C{T['pmed']}", "#,##0")
 sotp("ival", "現價隱含的 ABF（FM）每股價值 ＝ 現價 − 本業價值", f"=px-B{SR['cval']}", "#,##0")
 sotp("ish", "  ABF 占現價比例", f"=B{SR['ival']}/px", "0.0%")
@@ -802,7 +809,7 @@ for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
 put_case(nn, "情境 B", "" + UB28 + "；ABF 價格 ×0.95", PB["B"], "PL!")
-put_case(nn + 1, "情境 C", "CY2028–29 顆數 ×0.6；ABF 價格 ×0.88", PB["C"], "PL!")
+put_case(nn + 1, "情境 C", UC28 + "；ABF 價格 ×0.88", PB["C"], "PL!")
 SENS_LAST = nn + 1
 SE.cell(nn + 3, 1, "讀法：FY2027、FY2028 三情境的需求量都低於可出貨量上限，只有情境 A 的 FY2029 碰到上限，所以產能上限調高不影響這兩年；產能上限取低值才會限制營收。EPS 對 ABF 價格最敏感，其次是顆數與面積層數、調味料・食品利益率（本業仍占事業利益過半）。情境 B、C 的差異從 FY2028 起。")
 SENS_NOTE = nn + 3
@@ -873,9 +880,9 @@ srcs = [("公司：2027 年 3 月期 第 2 四半期（中間期）決算短信�
         ("券商：DBS 2026-08-12（BUY、目標價 6,200、40 倍 × FY26F 正常化 EPS 155）", DBS),
         ("媒體：TechNews 2026-06-23（高盛目標價 6,500）", TN),
         ("股價：松井證券（2026-10-23 收盤 5,064）", MAT), ("股價：Yahoo!ファイナンス（10-22 收盤 5,046、PER 會社予想 39.08）", YJ),
-        ("股價：stockanalysis 歷史股價（10 月）", SAH), ("資料商：stockanalysis 統計（前瞻 P/E 32.76，09-25）", SA),
-        ("資料商：stockanalysis 預估（目標價 14 位 6,104、FY2026 共識營收、淨利）", SAF), ("資料商：stockanalysis 比率（ROE、會計年度年底 P/E）", SAR),
-        ("資料商：stockanalysis 損益（五年淨利率）", SAI), ("資料商：Simply Wall St（目標價 14 位 6,321，2026-10-26）", SWS),
+        ("股價：stockanalysis 歷史股價（10 月）", SAH), ("資料商：stockanalysis 個股頁（前瞻 P/E 26.02，12-22）", SA),
+        ("資料商：stockanalysis 預估（目標價 14 位平均 6,021，2026-11-25 更新；FY2026 共識營收、淨利）", SAF), ("資料商：stockanalysis 比率（ROE、會計年度年底 P/E）", SAR),
+        ("資料商：stockanalysis 損益（五年淨利率）", SAI), ("資料商：Simply Wall St（前版目標價 6,321，2026-10-26；v0.4 起不用）", SWS),
         ("資料商：Stockopedia（共識 EPS 年增率、滾動預估 P/E）", STO), ("資料商：株予報（目標價 5,906、共識經常利益）", KY),
         ("資料商：companiesmarketcap 年底 P/E", CMC),
         ("資料商：stockanalysis 同業前瞻 P/E（食品：2801、2897、2269、2809、MKC、NESN；電子材料：4004、4186、3110、4063、4062）",
@@ -969,7 +976,7 @@ def _srow(prefix):
 _s = {k: _srow(p) for k, p in (("plo", "ABF 價格 低"), ("phi", "ABF 價格 高"), ("clo", "產能上限 低"), ("chi", "產能上限 高"), ("msf", "調味料・食品利益率 13.5%"))}
 _V = lambda k: f"Val!B{T[k]}"
 _P = lambda s_, k, y: f"PL!{FC[y]}{SUMR[(s_, k)]}"
-_fe = "(" + "+".join(f"tp_w{s_}*(5/12*{_P(s_, 'eps', 2027)}+7/12*{_P(s_, 'eps', 2028)})" for s_ in SC) + ")"
+_fe = "(" + "+".join(f"tp_w{s_}*(ntm_a*{_P(s_, 'eps', 2027)}+ntm_b*{_P(s_, 'eps', 2028)}+ntm_c*{_P(s_, 'eps', 2029)})" for s_ in SC) + ")"
 REF = {"tpw": _V("tpw"), "dcftp": _V("dcftp"), "comp": _V("comptp"), "compadj": "tp_comp_adj", "px": "px", "upw": _V("upw"), "upc": _V("upc"), "rec": _V("rec"),
        "grade": _V("grade"), "wdcf": "tp_w_dcf", "pmed": _V("pmed"), "feps": _V("feps"), "cons": _V("cons"), "geps": _V("geps"), "rmf": "rm_factor",
        "pmadj": f"({_V('pmed')}*rm_factor)", "pxpe": f"(px/{_V('feps')})", "dcfup": f"({_V('dcftp')}/px-1)", "upcadj": "(tp_comp_adj/px-1)",
@@ -1156,7 +1163,7 @@ print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='情�
 print(_vn.apply(wb, prev='v0.3.9', ver='v0.3.10', built="2026-12-19", note='依 Gemini G-A01R2 第 09 批 A02-ajinomoto-01 更正：WACC 與 NOPAT 用稅率 tax_w 由法定實效稅率 30.6%（Assumed）改為近三年財報有效稅率平均 26.55%（Derived）；In 頁少數股權標記改為 Derived（A02-ajinomoto-02）'))
 # v0.4（2026-12-25）：同業兩邊同一份 11 家名單、淨利 ÷ 事業利益 0.643；營運主因敏感度（v04_post.py、sens.json）
 import v04_post as _v04; print(_v04.apply(wb))
-print(_vn.apply(wb, prev='v0.3.10', ver='v0.4', built="2026-12-25", note='同業倍數中位數改用與歷史相對倍數相同的 11 家（食品 6＋電子材料 5；前版中位數只用食品 6 家、係數卻用 11 家）；淨利 ÷ 事業利益 0.62 → 0.643（公司 2026 年 11 月 9 日全年修正預測 135.0 ÷ 210.0）；Val 0.8 節並列兩邊都只用食品 6 家的結果與兩種估值方法各自的評等；Sens 補營運主因；改正「產能受限」的說法', short='同業兩邊用同一份 11 家名單、淨利比率改用公司最新預測'))
+print(_vn.apply(wb, prev='v0.3.10', ver='v0.4', built="2026-12-25", note='同業倍數中位數改用與歷史相對倍數相同的 11 家（食品 6＋電子材料 5；前版中位數只用食品 6 家、係數卻用 11 家）；淨利 ÷ 事業利益 0.62 → 0.643（公司 2026 年 11 月 9 日全年修正預測 135.0 ÷ 210.0）；Val 0.8 節並列兩邊都只用食品 6 家的結果與兩種估值方法各自的評等；Sens 補營運主因；改正「產能受限」的說法；5 家食品同業（明治、丘比、味好美、雀巢、龜甲萬）換成財報後的預估獲利（data/inputs/peers.csv），本公司共識換成 12 月 22 日頁面；目標時點由股價日自動算（In 頁「目標時點」）；保守情境 2029 年顆數係數 0.60 → 0.51（讀上游）', short='同業兩邊用同一份 11 家名單並換成財報後共識、淨利比率改用公司最新預測'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ajinomoto")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AJI_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
