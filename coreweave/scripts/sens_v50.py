@@ -15,7 +15,10 @@ def one(k, lab, note=None):
     return (k, lab, note or f"{fmt(lo)}／{fmt(hi)}（基準 {fmt(b)}）", f(lo), f(hi))
 CASES = [
     ("he_all", "IF_HoldEcon 四世代同時（Tokenomics 低／高成本）", "Tokenomics 低成本／高成本", {f"he_{g}": RG[f"he_{g}"][0] for g in GEN}, {f"he_{g}": RG[f"he_{g}"][2] for g in GEN}),
-    one("k_adj", "定價倍數 k 調整"), one("p_long", "長約價格證據（IREN–Microsoft，Analogy）"), one("od_share", "隨需占計費產能比例"), one("u_bill", "計費比例"),
+    one("k_adj", "定價倍數 k 調整"),
+    one("p_own_q4", "每 MW 年收入（公司自己的數據）：第三季實績／今年新增產能平均", "9.95／14.11（基準 11.85＝第四季指引換算）"),
+    ("k_src", "舊法對照：每 MW 年收入借 IREN–Microsoft 合約（v5.0.9 以前的基準）", "0／—", {"k_src": 0}, None),
+    ("ret_opt", "舊法對照：設備到期一律換新（不允許停止汰換）", "0／—", {"ret_opt": 0}, None),
     one("p_tier", "分批定價：2027 年底在役量以上的新增產能與 2027、2028 年到期續約改用新長約價（舊約不動；低 15／高＝公司宣稱中點 22.5；兩案都高於基準）"),
     ("p_tier", "分批定價對照：續約不加價（只有新增產能用新長約價）", "15／22.5，ren27_mw＝ren28_mw＝0", {"p_tier": 15, "ren27_mw": 0, "ren28_mw": 0}, {"p_tier": 22.5, "ren27_mw": 0, "ren28_mw": 0}),
     one("p_new_ovr", "J4 上限對照：2026-09-30 後新增 MW 一次全換成公司宣稱中點（Interested-party）"), one("rent_mw", "每 MW 年租金（高＝Q2 實際租賃費用比率，A11）"),

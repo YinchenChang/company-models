@@ -200,9 +200,9 @@ cfg = {
              "rowgen": {"sheet": "Sens", "rows": f"{R['GRID'][0] + 2}-{R['GRID'][1]}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2"]}}]},
         {"id": "revdcf", "title": "反向 DCF：現價隱含什麼", "intro": f"@README!A{RL['rev13']}", "blocks": [
             {"type": "table", "head": [f"@RevDCF!{c}4" for c in "ACGHIJ"],
-             "rowgen": {"sheet": "RevDCF", "rows": f"5-{RVN['dn'] if 'dn' in RVN else RVN['px']}", "cols": list("ACGHIJ"), "fmts": ["", "n2", "n2", "n2", "sp1", "n1"]}},
+             "rowgen": {"sheet": "RevDCF", "rows": f"5-{max(RVN[k] for k in ('px', 'up', 'dn', 'neu') if k in RVN)}", "cols": list("ACGHIJ"), "fmts": ["", "n2", "n2", "n2", "sp1", "n1"]}},
             {"type": "table", "collapse": True, "summary": "展開：反解明細（驅動與反解係數；整本重算）", "head": [f"@RevDCF!{c}4" for c in "ABCDGHIJ"],
-             "rowgen": {"sheet": "RevDCF", "rows": f"5-{RVN['dn'] if 'dn' in RVN else RVN['px']}", "cols": list("ABCDGHIJ"), "fmts": ["", "", "n2", "n3", "n2", "n2", "sp1", "n1"]}},
+             "rowgen": {"sheet": "RevDCF", "rows": f"5-{max(RVN[k] for k in ('px', 'up', 'dn', 'neu') if k in RVN)}", "cols": list("ABCDGHIJ"), "fmts": ["", "", "n2", "n3", "n2", "n2", "sp1", "n1"]}},
             {"type": "note", "collapse": True, "summary": "展開：方法說明", "parts": ["@RevDCF!A2"]},
             {"type": "note", "parts": ["@RevDCF!A3"]}]},
         {"id": "pl", "title": "損益", "intro": f"@README!A{RL['pl13']}", "blocks": [
