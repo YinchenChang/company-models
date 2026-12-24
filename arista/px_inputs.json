@@ -214,6 +214,13 @@
      "anchor_close": 99.860001
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E121",
+   "kind": "datefn",
+   "symbol": "ANET",
+   "anchor": "2026-11-20"
   }
  ]
 }
