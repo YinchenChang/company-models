@@ -1107,7 +1107,7 @@ wsum = lambda row: f"=wA*C{row}+wB*D{row}+wC*E{row}"
 cr("dcf", "DCF 目標價（情境加權）", "US$", wsum(DC["v12"]))
 cr("comp", "Comparable 目標價（市場主流同業法）：分部加總混合版——OCI AI 以 AI 模組 DCF", "US$", wsum(SO_["v12"]), note="不是純同業法（v0.4.7 改名，驗收報告 H3）：OCI AI 以 AI 模組 DCF（neocloud 同業只有 2 家，不符「至少 3 家」）；SaaS 與 OCI 非 AI × 軟體倍數；傳統業務 × 成熟軟體倍數；情境加權。純倍數版見下方「對照」列")
 cr("tp", "目標價（DCF 與 Comparable 加權）", "US$", f"=w_dcf*C{r-2}+(1-w_dcf)*C{r-1}", fill=True, note='="DCF 權重 "&TEXT(w_dcf,"0%")&"、分部加總權重 "&TEXT(1-w_dcf,"0%")&"；情境權重 A／B／C "&TEXT(wA,"0%")&"／"&TEXT(wB,"0%")&"／"&TEXT(wC,"0%")')
-cr("px", f"現價（{PXD} 收盤）", "US$", "=px", note="v0.5.4–v0.5.6：2026-11-20 收盤 101.19；v0.5.3：2026-11-13 收盤 125.35；v0.5.2 以前：2026-11-05 收盤 115.16")
+cr("px", "現價（2026-12-18 收盤）", "US$", "=px", note="v0.5.4–v0.5.6：2026-11-20 收盤 101.19；v0.5.3：2026-11-13 收盤 125.35；v0.5.2 以前：2026-11-05 收盤 115.16")
 cr("cons", "市場共識目標價", "US$", "=cons_tp", note="S&P（43 家平均，2026-12-17，Q2 財報後；MarketBeat 222.36）；Interested-party")
 cr("up", "上檔空間：加權目標價", "%", f"=C{CON['tp']}/px-1", "0.0%", fill=True)
 cr("upc", "上檔空間：Comparable 目標價", "%", f"=C{CON['comp']}/px-1", "0.0%")
@@ -1261,16 +1261,10 @@ srcs = [("Oracle Q2 FY27 財報新聞稿（8-K 附件 99.1；v0.6.0 錨點季；
         ("Reuters：Oracle forecasts third-quarter revenue（AOL 轉載；RPO 移除合約、15%／39% 認列比例、新簽 42）", "2026-12-14", "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html", "Interested-party"),
         ("Oracle 事實總帳 v0.6.0（Q2 FY27 新聞稿逐項再核、現價兩來源）", "2026-12-15", "oracle/data/oracle_facts_20261215.json", "Interested-party／Verified"),
         ("現價：Motley Fool Stock Market Today 2026-12-14（報價框 98.60，+1.42）；第二來源 HK MoneyClub 2026-12-15（盤後 102.17、+3.62% 反推 98.60）", "2026-12-14", "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/ ；https://www.hkmoneyclub.com/en/2026/12/15/oracle-shares-surge-as-much-as-6-post-market-as-q2-cloud-revenue-grows-80-free-cash-flow-at-negative-24-4-billion/", "Verified"),
-<<<<<<< HEAD
-        (f"現價與同業收盤（{PXD}；ORCL、MSFT、SAP、CRM、ADBE、NOW、CRWV、NBIS）：每週換價 Yahoo Finance 日線", PXD, "markets/prices/closes_latest.csv；oracle/px1214_peers.py → oracle/data/peers_sw_20261214.json", "Verified"),
-||||||| c95789f1
-        ("同業收盤（2026-12-18；MSFT、SAP、CRM、ADBE、NOW、CRWV、NBIS）：每週換價 Yahoo Finance 日線", "2026-12-18", "markets/prices/closes_latest.csv；oracle/px1214_peers.py → oracle/data/peers_sw_20261214.json", "Verified"),
-=======
         ("同業收盤（2026-12-23；MSFT、SAP、CRM、ADBE、NOW、CRWV、NBIS）：每週換價 Yahoo Finance 日線", "2026-12-23", "markets/prices/closes_latest.csv；oracle/px1223_peers.py → oracle/data/peers_sw_20261223.json", "Verified"),
         ("Oracle Q2 FY27 法說逐字稿（公司 IR；Abilene IT 負載、核心運算年增 63%、上半年交付）", "2026-12-14", "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf", "Interested-party"),
         ("Oracle Q1 FY27 財報簡報（CPU 與 GPU 營收 6.5）", "2026-09-10", "https://s23.q4cdn.com/440135859/files/content_files/Q1-FY27-Oracle-Earnings-Slides.pdf", "Interested-party"),
         ("Oracle RPO 歷史值（SEC XBRL companyfacts）", "2026-12-15", "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json", "Verified"),
->>>>>>> fix/neocloud
         ("Oracle FY2026 10-K（附註 13 分部、經查核財報）", "2026-06-22", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm", "Verified"),
         ("Oracle FY27 Q1 10-Q（附註 6 租賃、附註 9 分部）", "2026-09-11", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm", "Interested-party"),
         ("Oracle Q1 FY27 財報新聞稿（8-K 附件 99.1）", "2026-09-10", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm", "Interested-party"),
