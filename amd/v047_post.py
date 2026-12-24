@@ -605,7 +605,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
     rb = lab(P, "情境 B："); rcB = lab(P, "B. 報告值", rb)
     pr = lambda lbl, s=rcB: lab(P, lbl, s, exact=True)
     rev_b, gpu_b, dcx_b, cg_b, emb_b = pr("營收"), pr("資料中心 GPU"), pr("資料中心非 GPU（CPU 等）"), pr("Client＋Gaming"), pr("Embedded")
-    rdc27, reps27, rgm27 = lab(RC, "FY2027 資料中心營收 vs 公司"), lab(RC, "FY2027 EPS vs 共識（stockanalysis"), lab(RC, "FY2027 毛利率 vs FY2026 錨點")
+    rdc27, reps27, rgm27 = lab(RC, "FY2027 資料中心營收 vs 公司"), lab(RC, "FY2027 EPS vs 共識（Yahoo"), lab(RC, "FY2027 毛利率 vs FY2026 錨點")
     rkr = lab(RC, "k_rec（Derived）")
     rv = lambda k: f"RevDCF!B{RVA[k]}"
     SB = lambda lbl, col: f"Sens!{col}{lab(SE, lbl, SEN['first'])}"
@@ -617,23 +617,26 @@ def readme13(wb, RVA, PLA, SEN, CO):
     def put(key, *parts):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
-    put("hero", T("現金流折現 "), f'TEXT({dcf},"0")', T(" 美元遠低於現價 "), 'TEXT(px,"0")', T(" 美元；同業比較法 "), f'TEXT({cadj},"0")',
-        T(" 美元已含 AMD 過去十年相對同業的本益比溢價（係數 "), f'TEXT({coef},"0.00")', T("，夾值上限）。兩者各半加權 "), f'TEXT({tp},"0")', T(" 美元，評等「"), rec, T("」。"))
-    put("rec", T("投資建議「"), rec, T("」成立的前提：資料中心 GPU 營收由市場層顆數 × 售價推得，認列係數 "), f'TEXT(Recon!C{rkr},"0.00")',
-        T("（FY2026 錨點 ÷ 層級值）沿用；同業比較法的溢價係數停在上限 2.0。現金流折現權重降到三成時評等為"), REC5(w30), T("（"), f'TEXT({w30},"+0.0%;-0.0%")', T("）；係數不夾值時為"),
+    rrv27, rgmc = lab(RC, "FY2027 總營收年增 vs 公司"), lab(RC, "FY2027 毛利率 vs 公司參考點")
+    gmt = SB("毛利率下限", "E"); edge = "(px*0.75)"   # 中立／放空界線＝現價 × 0.75
+    side = lambda x: f'IF({x}>=0,"高 ","低 ")&TEXT(ABS({x}),"0.0%")'
+    put("hero", T("兩種方法差很遠：現金流折現只值 "), f'TEXT({dcf},"0")', T(" 美元，同業比較法 "), f'TEXT({cadj},"0")', T(" 美元（已含 AMD 十年來相對同業的溢價，係數 "), f'TEXT({coef},"0.00")',
+        T("、夾值上限），現價 "), 'TEXT(px,"0")', T("。各半加權 "), f'TEXT({tp},"0")', T(" 美元，評等「"), rec, T("」；中立與放空的界線是 "), f'TEXT({edge},"0")', T(" 美元，離得很近。"))
+    put("rec", T("「"), rec, T("」主要靠一個前提：2027 年毛利率因 HBM 漲價降到約 "), f'TEXT(Recon!E{rgmc},"0%")', T("。若照公司參考點（第四季約 "), f'TEXT(Recon!B{rgmc},"0%")',
+        T("），目標價是 "), f'TEXT({gmt},"0")', T(" 美元，評等為"), REC5(f"({gmt}/px-1)"), T("。把現金流折現權重降到三成時評等為"), REC5(w30), T("（"), f'TEXT({w30},"+0.0%;-0.0%")', T("）；溢價係數不夾值時為"),
         REC5(f"({SB('同業比較法的相對倍數係數', 'E')}/px-1)"), T("。"))
-    put("o1", T("目標價：加權目標價 "), f'TEXT({tp},"0.00")', T(" 美元，比現價 "), 'TEXT(px,"0.00")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0.0%")', T("，評等「"), rec,
+    put("o1", T("目標價：加權目標價 "), f'TEXT({tp},"0.00")', T(" 美元，比現價 "), 'TEXT(px,"0.00")', T(" "), side(up), T("，評等「"), rec,
         T("」。現金流折現 "), f'TEXT({dcf},"0.00")', T(" 美元（折現率 "), 'TEXT(wacc,"0.0%")', T("），進加權的同業比較法 "), f'TEXT({cadj},"0.00")',
-        T(" 美元＝同業前瞻本益比中位數 "), f'TEXT({pmed},"0.0")', T(" 倍 × 溢價係數 "), f'TEXT({coef},"0.00")', T(" 倍 × 前瞻 EPS。"))
+        T(" 美元＝同業前瞻本益比中位數 "), f'TEXT({pmed},"0.0")', T(" 倍（中位數是博通）× 溢價係數 "), f'TEXT({coef},"0.00")', T(" × 前瞻 EPS。"))
     put("o2", T("現價隱含的條件：要讓現金流折現法支持現價，"), f'IF(ABS({rv("w_res")})<0.01,"折現率須降到 "&TEXT({rv("w1")},"0.0%"),"折現率即使降到 "&TEXT({rv("w1")},"0.0%")&" 仍不足")', T("（模型 "), 'TEXT(wacc,"0.0%")', T("），或 FY2028 起營收全面放大 "),
-        f'TEXT({rv("s1")},"0.00")', T(" 倍（FY2028 營收 "), f'TEXT({rv("rv1")},"0")', T("，模型 "), f'TEXT({rv("rv0")},"0")', T(" 十億美元）。"))
-    put("o3", T("盈餘低於共識：FY2027 EPS 基準情境 "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元，比共識 "), f'TEXT(Recon!B{reps27},"0.00")', T(" 低 "), f'TEXT(-Recon!F{reps27},"0.0%")',
-        T("；毛利率 "), f'TEXT(Recon!E{rgm27},"0.0%")', T("，比 FY2026 錨點低 "), f'TEXT(-Recon!F{rgm27}*100,"0.0")', T(" 個百分點，來自 GPU 占比上升與 HBM 漲價部分吸收（吸收比例為假設）。"))
-    put("o4", T("核心問題：公司說資料中心營收 2027 年「逾一倍」（"), f'TEXT(Recon!B{rdc27},"0.0")', T(" 十億美元）；模型基準情境 "), f'TEXT(Recon!E{rdc27},"0.0")', T("（差 "),
-        f'TEXT(Recon!F{rdc27},"+0.0%;-0.0%")', T("），樂觀情境 "), f'TEXT(Recon!C{rdc27},"0.0")', T("。差距來自市場層的 AMD 顆數與每顆售價，以及 CPU 成長假設。"))
-    put("o5", T("框架假設的影響大於多數營運輸入：只看現金流折現時加權目標價 "), f'TEXT({SB("DCF 在加權中的權重", "D")},"0")', T(" 美元（"), f'TEXT({SB("DCF 在加權中的權重", "B")},"+0%;-0%")',
-        T("），情境全押樂觀 "), f'TEXT({SB("情境權重", "C")},"+0%;-0%")', T("、全押保守 "), f'TEXT({SB("情境權重", "B")},"+0%;-0%")', T("。營運輸入中世代售價係數（高）"),
-        f'TEXT({SB("世代售價係數", "C")},"+0.0%;-0.0%")', T("、資料中心 CPU 成長 "), f'TEXT({SB("資料中心 CPU 成長", "B")},"+0.0%;-0.0%")', T("／"), f'TEXT({SB("資料中心 CPU 成長", "C")},"+0.0%;-0.0%")', T(" 影響最大。"))
+        f'TEXT({rv("s1")},"0.0")', T(" 倍。"))
+    put("o3", T("營收已採公司說法：公司說 2027 年總營收年增逾八成、資料中心占八成以上，基準情境營收 "), f'TEXT(PL!E{rev_b},"0.0")', T(" 十億美元（年增 "), f'TEXT(Recon!E{rrv27},"0%")',
+        T("），取的是下緣。FY2028 只再增 "), f'TEXT(PL!F{rev_b}/PL!E{rev_b}-1,"0%")', T("，因為基準情境假設 AI 資本支出在 2028 年消化。"))
+    put("o4", T("獲利低於共識：FY2027 EPS 基準情境 "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元，比共識 "), f'TEXT(Recon!B{reps27},"0.00")', T(" "), side(f"Recon!F{reps27}"),
+        T("。差距主要在毛利率：模型 "), f'TEXT(Recon!E{rgmc},"0.0%")', T("、公司參考點約 "), f'TEXT(Recon!B{rgmc},"0%")', T("；模型假設 2027 年 HBM 單價加倍，漲幅由 AMD 吸收一半。"))
+    put("o5", T("哪些輸入會改變評等：毛利率守在 55%（"), f'TEXT({SB("毛利率下限", "C")},"+0.0%;-0.0%")', T("）、HBM 漲價全數轉嫁客戶（"), f'TEXT({SB("HBM 漲價吸收比例", "B")},"+0.0%;-0.0%")',
+        T("）、每顆售價隨 HBM 容量提高（"), f'TEXT({SB("世代售價係數", "C")},"+0.0%;-0.0%")', T("）。反向：資料中心 CPU 成長只有四成（"), f'TEXT({SB("資料中心 CPU 成長", "B")},"+0.0%;-0.0%")',
+        T("）。框架上，只看現金流折現時目標價 "), f'TEXT({dcf},"0")', T("，只看同業比較 "), f'TEXT({cadj},"0")', T(" 美元。"))
     put("drv", T("分部營收推導（情境 B）：資料中心 GPU＝加速器市場金額 × AMD 金額份額 × 認列係數 × 世代售價係數，再加 HBM 漲價中轉嫁給客戶的部分；資料中心非 GPU（EPYC CPU 等）、"
                  "Client、Gaming、Embedded 各以年增率推算。合計為營收。FY2028：GPU "), f'TEXT(PL!F{gpu_b},"0")', T("、非 GPU "), f'TEXT(PL!F{dcx_b},"0")',
         T("、Client＋Gaming "), f'TEXT(PL!F{cg_b},"0")', T("、Embedded "), f'TEXT(PL!F{emb_b},"0")', T("，合計 "), f'TEXT(PL!F{rev_b},"0")', T(" 十億美元。"))

@@ -118,7 +118,7 @@ inp("gm_gpu", "資料中心 GPU 毛利率（FY2026；non-GAAP 口徑）", "%", 0
 inp("abs_mem", "HBM 漲價由 AMD 吸收的比例（其餘轉嫁到售價）：FY2026–27 三情境共用；FY2028 起改讀 K 節 abs_mem_A／_B／_C；低／高為 Sens 用", "x", 0.0, 0.5, 1.0, "Assumed", "比照 NVIDIA 模型（Assumed 0–1，基準 0.5）", "第二來源：未找到。AMD 對 HBM4 合約價轉嫁的公開說法：未找到")
 inp("uf", "AMD 顆數係數（Sens 用；FY2027 起乘以 AMD 市場層顆數）", "x", 0.8, 1.0, 1.2, "Assumed", "無：OpenAI、Meta 各 6 GW、Anthropic 2 GW、Oracle 5 萬顆等大單的時點不確定（見 H 節）", "±20%")
 for y, gbx in ((27, GB_AMD[1]), (28, GB_AMD[2]), (29, GB_AMD[2])):
-    inp(f"pg_{y}", f"世代售價係數 20{y}（MI450／Helios 每顆售價 ÷ FY2026 認列售價）", "x", 1.0, 1.0, round(gbx / GB_AMD[0], 6), "Analogy／Assumed", "基準 1.0＝k_rec 延續（比照 NVIDIA 模型：FY2026 校準的水準沿用）；高＝售價隨 HBM 容量等比例（Analogy：432 ÷ 288）", "MI455X 官方價：未找到；部落格 $15–50K（NVIDIA 模型 In 頁 pa_amd 說明）")
+    inp(f"pg_{y}", f"世代售價係數 20{y}（MI450／Helios 每顆售價 ÷ FY2026 認列售價）", "x", 1.0, 1.12, round(gbx / GB_AMD[0], 6), "Derived", "v0.5：不是查到的每顆售價，是由公司 Q3 2026 法說兩個 2027 年說法推得：資料中心占營收逾 80%、伺服器營收翻倍 → 資料中心 GPU 至少約 39（十億美元；93.9 × 80% − 35.9），除以市場層顆數得 1.12。顆數與售價無法分開，這是合併係數。2028、2029 年沿用（Assumed）", "合理性核對：推得每顆約 2.6 萬美元（含 HBM 轉嫁），介於 HSBC 的 MI355X 2.3 萬與本專案市場層 AMD 每顆 3 萬之間。低＝沿用 2026 年水準（前版基準）；高＝售價隨 HBM 容量等比例（Analogy）。MI455X 官方價：未找到")
 
 sec("E. 其他業務（簡化成長率；FY2027 起）")
 inp("g_cpu27", "資料中心非 GPU（EPYC CPU 等）年增 FY2027", "%", 0.30, 0.50, 0.70, "Assumed", "公司：2027 伺服器 CPU 年增逾 70%（Q2 2026 法說摘要，二手；只作 Recon，高＝公司說法）", "伺服器 CPU 市場 2030 年約 $220B、年增逾 50%（公司，Interested-party）")
@@ -249,6 +249,8 @@ inp("sbc_rev", "股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排�
 sec("K. 情境一致性（v0.2.1 新增，Andy 2026-10-25 13:13「情境與行業一致」：公司特有變數方向 A 最有利、C 最不利）")
 for s, v, why in (("A", 0.2, "順利：加速器需求強，HBM 漲價轉嫁最多"), ("B", 0.5, "平平：與 v0.2 三情境共用值相同"), ("C", 0.7, "不如預期：需求轉弱，AMD 吸收最多以保份額")):
     inp(f"abs_mem_{s}", f"情境 {s}：HBM 漲價由 AMD 吸收的比例（FY2028 起）", "x", None, v, None, "Assumed", why, "v0.2 為三情境 0.5，HBM 價 A 最高使 EPS B＞A（稽核 2026-10-25）；改為 A 0.2／B 0.5／C 0.7（A 先試 0.3：FY2028 EPS 11.07＜B 11.11，因認股權證稀釋 A 最多，故取 0.2）。轉嫁比例的公開資料：未找到")
+
+inp("gm_fl", "毛利率下限（FY2027–29；基準 0＝不設，只給敏感度用）", "%", 0.52, 0.0, 0.55, "Interested-party", "AMD Q3 2026 法說（2026-11-03，公司逐字稿）：財務長說 2027 年毛利率由資料中心 AI 與伺服器的占比決定，目前沒有能見度，第四季（指引約 55%）「is a good benchmark」", "公司沒有給 2027 年毛利率數字；本模型由 HBM 漲價推得約 49%，低於公司的參考點。設 0.55＝照公司參考點，設 0.52＝兩者之間")
 
 if "j2" in V46P:   # v0.4.6 J2(b)：情境 A／C 自 FY2027 起帶 AMD 顆數係數與資料中心 CPU 成長高／低路徑（情境專屬列，不讀敏感度欄）
     for s_, v_, why in (("A", 1.2, "樂觀：OpenAI、Meta、Anthropic、Oracle 大單提前放量（值同 uf 敏感度高）"), ("C", 0.8, "保守：大單延後（值同 uf 敏感度低）")):
@@ -423,7 +425,7 @@ def engine(ws, r0, title, **over):
     row("othc", "非 GPU 成本", "US$B", {c_(fy): f"=(1-{c_(fy)}{R['go']})*{c_(fy)}{R['othr']}" for fy in BU})
     row("bur", "由下而上營收合計", "US$B", {c_(fy): f"={c_(fy)}{R['gpur']}+{c_(fy)}{R['othr']}" for fy in BU})
     row("buc", "由下而上成本合計", "US$B", {c_(fy): f"={c_(fy)}{R['gpuc']}+{c_(fy)}{R['othc']}" for fy in BU})
-    row("bugm", "由下而上毛利率", "%", {c_(fy): f"=1-{c_(fy)}{R['buc']}/{c_(fy)}{R['bur']}" for fy in BU}, fmt="0.0%", note="FY2026 ＝ 錨點毛利率（校準恆等式，非獨立檢驗）")
+    row("bugm", "由下而上毛利率", "%", {c_(fy): (f"=1-{c_(fy)}{R['buc']}/{c_(fy)}{R['bur']}" if fy == BU[0] else f"=MAX(gm_fl,1-{c_(fy)}{R['buc']}/{c_(fy)}{R['bur']})") for fy in BU}, fmt="0.0%", note="FY2026 ＝ 錨點毛利率（校準恆等式，非獨立檢驗）")
     sec_("B. 報告值（FY2025A 實績、FY2026 錨點；FY2027 起為由下而上）")
     row("rev", "營收", "US$B", {"C": "=a25_rev", "D": "=a26_rev", **{c_(fy): f"={c_(fy)}{R['bur']}" for fy in BU[1:]}})
     row("dc", "  Data Center", "US$B", {"C": "=a25_dc", "D": "=a26_dc", **{c_(fy): f"={c_(fy)}{R['gpur']}+{c_(fy)}{R['cpu']}" for fy in BU[1:]}})
@@ -432,7 +434,7 @@ def engine(ws, r0, title, **over):
     row("cg", "  Client＋Gaming", "US$B", {"C": "=a25_cli+a25_gam", "D": "=a26_cli+a26_gam", **{c_(fy): f"={c_(fy)}{R['cli']}+{c_(fy)}{R['gam']}" for fy in BU[1:]}})
     row("embr", "  Embedded", "US$B", {"C": "=a25_emb", "D": "=a26_emb", **{c_(fy): f"={c_(fy)}{R['emb']}" for fy in BU[1:]}})
     row("g", "營收年增", "%", {c_(fy): f"={c_(fy)}{R['rev']}/{c_(fy - 1)}{R['rev']}-1" for fy in FYS[1:]}, fmt="0.0%")
-    row("gp", "毛利（non-GAAP）", "US$B", {"C": "=a25_gp", "D": "=a26_gp", **{c_(fy): f"={c_(fy)}{R['rev']}-{c_(fy)}{R['buc']}" for fy in BU[1:]}})
+    row("gp", "毛利（non-GAAP）", "US$B", {"C": "=a25_gp", "D": "=a26_gp", **{c_(fy): f"={c_(fy)}{R['rev']}*{c_(fy)}{R['bugm']}" for fy in BU[1:]}})
     row("gm", "毛利率", "%", {c_(fy): f"={c_(fy)}{R['gp']}/{c_(fy)}{R['rev']}" for fy in FYS}, fmt="0.0%")
     row("opb", "營業費用（基準路徑）", "US$B", {"C": "=a25_opx", "D": "=a26_opx", **{c_(fy): f"={c_(fy - 1)}{r}*(1+MAX(g_opx_min,phi*{c_(fy)}{R['g']}))" for fy in BU[1:]}}, note="前一年 ×（1＋MAX(下限, 彈性 × 營收年增)）")
     row("opx", "營業費用", "US$B", {"C": f"=C{R['opb']}", "D": f"=D{R['opb']}", **{c_(fy): f"={c_(fy)}{R['opb']}+{P['opxa']}*{c_(fy)}{R['rev']}" for fy in BU[1:]}})
@@ -515,7 +517,7 @@ for i, (lab, y) in enumerate((("現價 ÷ FY2026 EPS（錨點）", 2026), ("現�
     for j, s in enumerate(SC):
         c = "BCD"[j]; V[f"{c}{i}"] = f"=px/{eps(s, y)}"; V[f"{c}{i}"].number_format = "0.0"
 V.cell(21, 1, "現價 ÷ 共識 FY2027 EPS"); V["B21"] = "=px/cons_eps27"; V["C21"] = "=px/cons_eps27_lo"; V["B21"].number_format = "0.0"; V["C21"].number_format = "0.0"
-V["E21"] = "B＝stockanalysis 15.76；C＝tickflow 四季合計 11.23（兩來源差大）"
+V["E21"] = "B＝共識平均 17.65；C＝最低一家 14.5"
 V.cell(22, 1, "現價 ÷ 共識 FY2028 EPS（約 $20，二手）"); V["B22"] = "=px/cons_eps28"; V["B22"].number_format = "0.0"
 V["E18"] = "FY2027 EPS 三情境相同（情境係數從 CY2028 才開始）"
 
@@ -636,7 +638,7 @@ for c in "CDEFGHIJKLMN": SE.column_dimensions[c].width = 15
 
 # ---------------- Recon ----------------
 RC = wb.create_sheet("Recon")
-RC["A1"] = "Recon — 本模型 vs 公司指引、大單、共識、市場層。只作事後對照，不為對上數字而調整參數。公司對 2027 的說法（資料中心逾一倍、伺服器營收翻倍）與共識只放在這裡，不用於校準"
+RC["A1"] = "Recon — 本模型 vs 公司指引、大單、共識、市場層。只作事後對照，不為對上數字而調整參數。v0.5 起情境 B 的 2027 年採公司 2026-11-03 說法（營收逾 +80%、伺服器翻倍、費用增幅不到營收一半），這幾列差距小是採用的結果，不是獨立驗證；共識只放在這裡"
 hdr(RC, 3, ["項目", "對照值", "模型 A", "差距 A", "模型 B", "差距 B", "模型 C", "差距 C", "對照來源", "說明"])
 rr_ = 4; RFMT = {}
 def rec(label, ref, getter, src, note="", fmt="#,##0.0", pt=False):
@@ -660,10 +662,13 @@ sech("A. FY2026 錨點與 FY2027–28 vs 公司說法與共識（校準時未使
 rec("FY2026 營收 vs 共識（S&P Global，stockanalysis）", "=cons_rev26", pl("rev", 2026), "stockanalysis（二手）", "另一來源 tickflow 47.15")
 rec("FY2026 EPS vs 共識", "=cons_eps26", pl("eps", 2026), "stockanalysis（二手）", "tickflow 6.81", fmt="0.00")
 rec("FY2027 資料中心營收 vs 公司「逾一倍」（FY2026 錨點 × 2）", "=a26_dc*(1+g_dc27)", pl("dc", 2027), "公司 Q2 2026 法說（二手）", "")
-rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器營收「翻倍」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "公司 Q3 2026 法說（2026-11-03，逐字稿）", "非 GPU 含 DPU、FPGA；基準 65%（自建估計，v0.4.10）", fmt="0.0%", pt=True)
-rec("FY2027 營收 vs 共識（stockanalysis「Revenue Next Year」）", "=cons_rev27", pl("rev", 2027), "stockanalysis（二手）", "tickflow 四季合計 67.1")
-rec("FY2027 EPS vs 共識（stockanalysis 15.76）", "=cons_eps27", pl("eps", 2027), "stockanalysis（二手）", "差距超過 30% 的原因見 README", fmt="0.00")
-rec("FY2027 EPS vs 共識（tickflow 四季合計 11.23）", "=cons_eps27_lo", pl("eps", 2027), "tickflow（二手；可能較舊）", "", fmt="0.00")
+rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器營收「翻倍」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "公司 Q3 2026 法說（2026-11-03，逐字稿）", "非 GPU 含 DPU、FPGA；v0.5 起基準採公司說法", fmt="0.0%", pt=True)
+rec("FY2027 總營收年增 vs 公司「逾 80%」（百分點）", 0.80, lambda s: f"=PL!E{PB[s]['rev']}/PL!D{PB[s]['rev']}-1", "公司 Q3 2026 法說（2026-11-03，公司逐字稿）", "v0.5 起情境 B 對齊公司說法的下緣，所以差距約 0 不是獨立驗證", fmt="0.0%", pt=True)
+rec("FY2027 資料中心占營收 vs 公司「逾 80%」（百分點）", 0.80, lambda s: f"=PL!E{PB[s]['dc']}/PL!E{PB[s]['rev']}", "同上", "同上", fmt="0.0%", pt=True)
+rec("FY2027 毛利率 vs 公司參考點（Q4 2026 指引約 55%；百分點）", "=q4_gm", pl("gm", 2027), "公司 Q3 2026 法說：Q4 is a good benchmark", "公司沒有給 2027 年數字；差距來自本專案共用的 HBM 單價 2027 年 +100% 與 AMD 吸收一半的假設", fmt="0.0%", pt=True)
+rec("FY2027 營收 vs 共識（Yahoo Finance 平均）", "=cons_rev27", pl("rev", 2027), "Yahoo Finance（財報後，50 位）", "區間 80.7–120.3")
+rec("FY2027 EPS vs 共識（Yahoo Finance 平均）", "=cons_eps27", pl("eps", 2027), "Yahoo Finance（財報後，49 位）", "差距主要來自毛利率與 FY2028 後的量，見 README", fmt="0.00")
+rec("FY2027 EPS vs 共識最低一家", "=cons_eps27_lo", pl("eps", 2027), "Yahoo Finance（財報後）", "", fmt="0.00")
 rec("FY2028 EPS vs 共識約 $20（Motley Fool，二手）", "=cons_eps28", pl("eps", 2028), "ts2.tech 轉述（二手）", "tickflow 四季合計 14.41", fmt="0.00")
 rec("FY2029 EPS vs 公司策略期間 EPS 逾 $20", "=lt_eps", pl("eps", 2029), "公司 2025-11 分析師日（二手）", "公司 Q2 2026 稱將顯著超過", fmt="0.00")
 rec("FY2027 資料中心 GPU 營收 vs 公司「2027 年資料中心 AI 數百億美元」（下限 20）", 20, pl("gpu", 2027), "公司分析師日（二手）", "")
@@ -720,13 +725,13 @@ lines = [("AMD（AMD）收支與估值模型 v0.3（AI 半導體 Project：運�
  ("核心問題：以市場層顆數推得的 AMD 資料中心 GPU 營收與 EPS，能否支撐現價與公司「2027 年資料中心逾一倍、EPS 逾 $20」的說法；差距來自顆數、售價還是毛利率。", False), ("", False),
  ("會計年度：AMD 會計年度約在 12 月最後一個週六結束，等於日曆年（FY2026＝CY2026），上游市場層直接對照，不平移。預測期 FY2027–FY2029；FY2026 為錨點（v0.3：Q1–Q3 實績＋Q4 指引；Q4 分部為假設）。", False), ("", False),
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
- ("資料中心 GPU：加速器市場金額（Units 頁，markets/memory UNITS × 情境係數 × NVIDIA 模型同一套每顆價）× AMD 金額份額 × k_rec（FY2026 校準）× 世代售價係數（基準 1.0）；HBM 漲價依吸收比例轉嫁或壓毛利率。資料中心非 GPU（EPYC CPU 等）、Client、Gaming、Embedded：FY2026 錨點 × 簡化成長率（Assumed）。", False),
- ("毛利率：GPU 毛利率（Assumed 50%）＋非 GPU 毛利率（FY2026 校準到錨點，Derived）；FY2027 起變化來自 GPU 占比上升與 HBM 價格（markets/memory 2027 +100%）。營業費用彈性（FY2026 推得）、稅率 13%（公司）、股數＋OpenAI／Meta 認股權證（各 160M 股，依 GW 線性歸屬，Assumed）。", False),
+ ("資料中心 GPU：加速器市場金額（Units 頁，markets/memory UNITS × 情境係數 × NVIDIA 模型同一套每顆價）× AMD 金額份額 × k_rec（FY2026 校準）× 世代售價係數（2027 年起 1.12，由公司說法推得）；HBM 漲價依吸收比例轉嫁或壓毛利率。資料中心非 GPU（EPYC CPU 等）、Client、Gaming、Embedded：FY2026 錨點 × 成長率（2027 年 CPU 採公司說法，其餘 Assumed）。", False),
+ ("毛利率：GPU 毛利率（Assumed 50%）＋非 GPU 毛利率（FY2026 校準到錨點，Derived）；FY2027 起變化來自 GPU 占比上升與 HBM 價格（markets/memory 2027 +100%）。營業費用彈性（0.50，公司說 2027 年費用增幅不到營收增幅的一半）、稅率 13%（公司）、股數＋OpenAI／Meta 認股權證（各 160M 股，依 GW 線性歸屬，Assumed）。", False),
  ("EPS 口徑：non-GAAP（公司口徑，排除股票薪酬與併購攤銷）；共識同口徑。", False),
- ("校準：k_rec＝FY2026 錨點 GPU 營收 ÷（AMD 市場層 CY2026 顆數 × pa_amd）；錨點 GPU 本身含 Assumed 拆分（公司不揭露）。不用共識、不用公司對 2027 的說法；後者只在 Recon 對帳。", False),
+ ("校準：k_rec＝FY2026 錨點 GPU 營收 ÷（AMD 市場層 CY2026 顆數 × pa_amd）；錨點 GPU 本身含 Assumed 拆分（公司不揭露）。不用共識。v0.5 起情境 B 的 2027 年伺服器成長、GPU 售價係數與營業費用彈性採公司 2026-11-03 法說（Interested-party）；共識只在 Recon 對帳。", False),
  ("估值：目標價＝十年 non-GAAP P/E 中位數 × FY2027 EPS（各情境），權重 A 0.3／B 0.5／C 0.2（Andy 可改）；依循環位置取分位的規則值不適用（落後倍數含高成長期溢價，比照 NVIDIA），保留計算。循環位置（共用規則，不平移）：見頂年度 " + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + "、".join(f"{s_} {CP.classify(2027, PEAK[s_])}" for s_ in SC) + "。本版未做先驗，無 Andy 合理 P/E 對照。", False), ("", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司原文＝8-K 新聞稿、簡報與 10-Q（sec.gov，已抓取）；法說逐字稿只經摘要（標二手）。", False),
- ("已知限制：(1) 公司不拆分 GPU 與 CPU，FY2026 錨點的 GPU 營收（v0.3 約 17.7）為 Assumed 拆分，k_rec 隨之變動。(2) k_rec 是顆數層與售價層的合併係數；FY2027 起沿用（世代售價係數 1.0）可能低估 MI450 的售價提升，Sens 列「隨 HBM 容量」與「每顆＝市場層價」兩個上界。(3) HBM 吸收比例、GPU 毛利率、各業務成長率為 Assumed。(4) 認股權證的會計處理（是否抵減營收）與各批股數未找到；本模型只計股數稀釋。(5) 情境 B、C 只影響加速器顆數與 HBM 價格，CPU 等業務三情境相同。(6) 共識兩來源差距大（FY2027 EPS 15.76 vs 11.23）。(7) 十年 P/E 為落後倍數，含高成長期溢價（目標價方法已註明偏誤方向）。", False)]
+ ("已知限制：(1) 公司不拆分 GPU 與 CPU，FY2026 錨點的 GPU 營收（v0.3 約 17.7）為 Assumed 拆分，k_rec 隨之變動。(2) k_rec 是顆數層與售價層的合併係數；世代售價係數 1.12 由公司營收說法推得，不是查到的售價，Sens 列「隨 HBM 容量」與「每顆＝市場層價」兩個上界。(3) HBM 吸收比例、GPU 毛利率、各業務成長率為 Assumed。(4) 認股權證的會計處理（是否抵減營收）與各批股數未找到；本模型只計股數稀釋。(5) 情境 B、C 只影響加速器顆數與 HBM 價格，CPU 等業務三情境相同。(6) FY2027 共識（Yahoo Finance，財報後）EPS 17.65，各家 14.5–23.7；FY2028 共識約 20 是財報前的二手數字。(7) 十年 P/E 為落後倍數，含高成長期溢價（目標價方法已註明偏誤方向）。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
@@ -753,13 +758,13 @@ TPL, TPN = TP.add_tp_section(wb, V,
     fwd={s: [(f"PL!{XC[2027]}{XR[(s, 'eps')]}", "2/12"), (f"PL!{XC[2028]}{XR[(s, 'eps')]}", "10/12")] for s in SC},
     fwd_note="會計年度＝日曆年：約 12 個月後（2027-10 底）的未來 12 個月＝2027-11～2028-10（2/12 × FY2027＋10/12 × FY2028）",
     peers=[("NVIDIA", "NVDA", 10.38, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 16.92（2026-10-30 頁面，價格 204.64）→ 前瞻 EPS 12.09；P/E＝2026-11-13 基準 13.47（v0.4.8；2026-11-05 基準 為更早版本）× Yahoo Finance 日線收盤 2026-11-20 125.53 ÷ 2026-11-13 收盤 162.85（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
-           ("Broadcom", "AVGO", 17.50, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 18.74（2026-10-30 頁面，價格 326.08）→ 前瞻 EPS 17.4；P/E＝2026-11-13 基準 19.95（v0.4.8；2026-11-05 基準 為更早版本）× Yahoo Finance 日線收盤 2026-11-20 304.41 ÷ 2026-11-13 收盤 347.01（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
+           ("Broadcom", "AVGO", 14.260017, "2026-11-20", "stockanalysis 預測頁（2026-12-10 更新，財報後）：FY2027 19.76、FY2028 30.69，按月數折成未來 12 個月 21.35；前瞻 P/E＝2026-11-20 收盤 304.41 ÷ 該值，之後每週按收盤換算", "Interested-party（資料商彙整賣方預估）"),
            ("Intel", "INTC", 33.23, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 42.61（2026-10-30 頁面，價格 65.76）→ 前瞻 EPS 1.543；P/E＝2026-11-13 基準 38.66（v0.4.8；2026-11-05 基準 為更早版本）× Yahoo Finance 日線收盤 2026-11-20 51.28 ÷ 2026-11-13 收盤 59.66（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
            ("Qualcomm", "QCOM", 16.20, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 20.03（2026-10-29 頁面，價格 185.41）→ 前瞻 EPS 9.257；P/E＝2026-11-13 基準 18.63（v0.4.8；2026-11-05 基準 為更早版本）× Yahoo Finance 日線收盤 2026-11-20 149.94 ÷ 2026-11-13 收盤 172.47（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
-           ("Marvell", "MRVL", 21.66, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 42.09（2026-10-27 頁面，價格 237.6）→ 前瞻 EPS 5.645；P/E＝2026-11-13 基準 27.77（v0.4.8；2026-11-05 基準 為更早版本）× Yahoo Finance 日線收盤 2026-11-20 122.28 ÷ 2026-11-13 收盤 156.76（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）")],
+           ("Marvell", "MRVL", 14.893669, "2026-11-20", "stockanalysis 預測頁（2026-12-10 更新，財報後）：FY2027（到 2027-01）4.34、FY2028 8.66，折成未來 12 個月 8.21；前瞻 P/E＝2026-11-20 收盤 122.28 ÷ 該值，之後每週按收盤換算", "Interested-party（資料商彙整賣方預估）")],
     peer_note="券商常用的 CPU／GPU／AI 半導體同業（NVIDIA、Intel 為直接競爭者）；不含 A 股（Andy 11:53）。前瞻 P/E 口徑為資料商的未來 12 個月共識 EPS，各家 GAAP／non-GAAP 口徑不一",
     cons_tp="cons_tp", cons_note="stockanalysis.com：55 位分析師平均目標價（2026-10-25 頁面）；Interested-party",
-    cons_fwd="2/12*cons_eps27+10/12*cons_eps28", cons_fwd_note="同權重的共識 EPS：2/12 × 共識 FY2027（15.76，stockanalysis）＋10/12 × 共識 FY2028（約 20，二手）",
+    cons_fwd="2/12*cons_eps27+10/12*cons_eps28", cons_fwd_note="同權重的共識 EPS：2/12 × 共識 FY2027（17.65，Yahoo Finance）＋10/12 × 共識 FY2028（約 20，二手）",
     eps28={s: f"PL!{XC[2028]}{XR[(s, 'eps')]}" for s in SC}, hist=f"B{_h + 2}:B{_h + 11}", fmt="#,##0.00",
     method="DCF（v0.4 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加；EBIT＝non-GAAP 營業利益 − 股票薪酬（股權報酬視為費用；併購無形資產攤銷不計，折舊也不含該攤銷），以 WACC 折現到 2026 年底（期中慣例），"
            "終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, rf)、RONIC＝WACC；EV 加淨現金與權益投資 ÷ 評價股數（含客戶認股權證全額稀釋），以 ke 推到 12 個月後（DCF 頁、tools/fcff_dcf.py；規格 docs/plan/個股DCF標準規格.md）。"
@@ -960,7 +965,7 @@ _PP = lambda x: f'TEXT(({x})*100,"0.0")'
 _SG = '"+0.0%;-0.0%"'
 _vadj = _fr(V, "相對倍數調整係數"); _vhi = _fr(V, "夾值上限"); _vband = TPL["band"]; _vpe28 = _fr(V, "現價 ÷ FY2028 EPS（模型）")
 _r_dc = _fr(RC, "FY2027 資料中心營收 vs 公司"); _r_gpu = _fr(RC, "FY2027 資料中心 GPU 營收 vs 公司"); _r_gm = _fr(RC, "FY2027 毛利率 vs FY2026 錨點")
-_r_e27 = _fr(RC, "FY2027 EPS vs 共識（stockanalysis"); _r_e28 = _fr(RC, "FY2028 EPS vs 共識約"); _r_e29 = _fr(RC, "FY2029 EPS vs 公司策略期間"); _r_gw = _fr(RC, "FY2027 AMD 認列顆數 ÷ 每 GW"); _r_w = _fr(RC, "認股權證稀釋占 FY2029 股數")
+_r_e27 = _fr(RC, "FY2027 EPS vs 共識（Yahoo"); _r_e28 = _fr(RC, "FY2028 EPS vs 共識約"); _r_e29 = _fr(RC, "FY2029 EPS vs 公司策略期間"); _r_gw = _fr(RC, "FY2027 AMD 認列顆數 ÷ 每 GW"); _r_w = _fr(RC, "認股權證稀釋占 FY2029 股數")
 _s_u = _fr(SE, "AMD 顆數係數 高"); _s_pg = _fr(SE, "世代售價係數 高"); _s_a0 = _fr(SE, "HBM 吸收比例 0"); _s_a1 = _fr(SE, "HBM 吸收比例 1"); _s_gh = _fr(SE, "GPU 毛利率 高")
 _s_ch = _fr(SE, "資料中心 CPU 成長 高"); _s_w0 = _fr(SE, "認股權證不歸屬"); _s_c = _fr(SE, "顆數情境 C"); _s_wta = _fr(SE, "Wattonomics 錨定（情境 B × wta）", _w0 + 1)
 RD.cell(1, 1).value = (RD.cell(1, 1).value.replace("模型 v0.3（", "模型 v0.4.3（", 1) + "；v0.3.1（2026-11-05）只改展示層（README 展示層、命題回覆與本版要點三段，HTML 新版面 v1.0）"
@@ -1067,6 +1072,8 @@ if not (os.environ.get("COORD_RUN") == "1" or os.environ.get("AMD_OVERRIDE")):  
     print(v0410_post.apply(wb))
     import v0411_post  # noqa: E402   # v0.4.11：FY2026 GPU／非 GPU 拆分與第四季分部假設對齊公司 Q3 2026 法說
     print(v0411_post.apply(wb))
+    import v05_post  # noqa: E402   # v0.5：2027 年採公司 Q3 2026 法說、同業倍數換財報後預估
+    print(v05_post.apply(wb))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amd")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

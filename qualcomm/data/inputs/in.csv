@@ -113,11 +113,11 @@ stub_frac,0.2603,年,Derived,,,＝(2026-12-31 − 2026-09-27) ÷ 365,,Stub 期�
 stub_div,0.987,US$B,Derived,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：每季股利 0.92 美元 × 10.73 億股,,Stub 期股利（一季）,stub 期買回未計（未揭露）
 dps_tgt,3.62,US$,Verified,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 每股股利 3.62 美元,,評價日到目標時點的每股股利,規格：最近一次已發放年度股利
 t_tgt,1.0,年,Derived,,,目標價為 12 個月後,,目標時點距評價日,
-pe_mtk,35.09,x,Interested-party,,,"mediatek/dist/20261207_聯發科個股模型_v0.3.8.xlsx Val!B61（前瞻 P/E，已換至 2026-12-18 收盤 3,630）",2026-12-18,同業前瞻 P/E：聯發科（2454.TW）,共識 EPS 未隨股價日更新（假設不變）
-pe_arm,75.86,x,Interested-party,,,stockanalysis 統計頁 Forward PE 60.98（2026-12-11 收盤 156.95）× 12-18 收盤 195.25 ÷ 156.95,2026-12-18,同業前瞻 P/E：Arm（ARM）,共識 EPS 未隨股價日更新（假設不變）
-pe_nxpi,16.26,x,Interested-party,,,stockanalysis 統計頁 Forward PE 14.73（2026-10-27 盤中 247.81）× 12-18 收盤 273.59 ÷ 247.81,2026-12-18,同業前瞻 P/E：NXP（NXPI）,共識 EPS 未隨股價日更新（假設不變）
-pe_avgo,19.8,x,Interested-party,,,stockanalysis 統計頁 Forward PE 19.80（2026-12-18 收盤 391.05）,2026-12-18,同業前瞻 P/E：Broadcom（AVGO）,共識 EPS 未隨股價日更新（假設不變）
-pe_amd,34.04,x,Interested-party,,,stockanalysis 統計頁 Forward PE 34.04（2026-12-18 收盤 512.84）,2026-12-18,同業前瞻 P/E：AMD（AMD）,共識 EPS 未隨股價日更新（假設不變）
+pe_mtk,24.0863,x,Interested-party,,,"FactSet 共識中位數（經鉅亨網 2026-12-01，27 位分析師，3Q26 財報後）：FY2026 73.43、FY2027 152.44 元，折成未來 12 個月 150.71；前瞻 P/E＝12-18 收盤 3,630 ÷ 該值",2026-12-18,同業前瞻 P/E：聯發科（2454.TW）,v0.2 起用財報後的共識 EPS；每週按收盤換算
+pe_arm,75.86,x,Interested-party,,,stockanalysis 統計頁 Forward PE 60.98（2026-12-11 收盤 156.95）× 12-18 收盤 195.25 ÷ 156.95,2026-12-18,同業前瞻 P/E：Arm（ARM）,v0.2 起不進基準名單，只列對照（授權商，不賣晶片）
+pe_nxpi,14.9664,x,Interested-party,,,Yahoo Finance 共識（2026-11-17，第三季財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）：FY2026 15.17、FY2027 18.35 美元，折成未來 12 個月 18.28；前瞻 P/E＝12-18 收盤 273.59 ÷ 該值,2026-12-18,同業前瞻 P/E：NXP（NXPI）,v0.2 起用財報後的共識 EPS；每週按收盤換算
+pe_avgo,18.3186,x,Interested-party,,,stockanalysis 預測頁（2026-12-10 更新，財報後）：FY2027 19.76、FY2028 30.69 美元，按月數折成未來 12 個月 21.35；前瞻 P/E＝12-18 收盤 391.05 ÷ 該值,2026-12-18,同業前瞻 P/E：Broadcom（AVGO）,v0.2 起用財報後的共識 EPS；每週按收盤換算
+pe_amd,29.4055,x,Interested-party,,,Yahoo Finance 共識（2026-12-24 查，第三季財報後）：FY2026 8.08、FY2027 17.65 美元，折成未來 12 個月 17.44；前瞻 P/E＝12-18 收盤 512.84 ÷ 該值；v0.2 起不進基準名單，只列對照,2026-12-18,同業前瞻 P/E：AMD（AMD）,v0.2 起用財報後的共識 EPS；每週按收盤換算
 pe_own,17.55,x,Interested-party,,,stockanalysis 統計頁 Forward PE 17.55（2026-12-18 收盤 168.85）,2026-12-18,本公司前瞻 P/E,
 h10_own,15.20625,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：高通,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
 h10_mtk,18.127,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：聯發科,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
