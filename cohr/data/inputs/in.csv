@@ -46,11 +46,11 @@ nci,=Q!C15,US$B,Derived,,,FY2026 non-GAAP 歸屬淨利 − 稅後稅前利益（
 sh_q4,0.2022,十億股,Verified,,,https://www.sec.gov/Archives/edgar/data/0000820318/000119312526346860/d128030dex991.htm：202.2 百萬股,,FY2026 Q4 non-GAAP 稀釋股數,"https://www.sec.gov/Archives/edgar/data/820318/000082031826000020/iivi-20260630.htm：普通股 195,832,246 股（2026-08-10）",source;source2
 sh_g,0.01,%,Assumed,0.0,0.03,10-K 摘要（autobound，網址見 Sources）：NVIDIA 投資 20 億美元；FY2026 發行新股 19.99 億美元（8-K）,,股數年變動,股票薪酬稀釋；回購：未找到,
 mf,1.0,x,Assumed,0.8,1.2,網通模型 CY2027 可插拔光模組 +84%,,AI 市場係數（Sens 用；CY2027 起）,±20%,
-cons_rev27,10.63,US$B,Interested-party,,,https://www.tikr.com/blog/coherent-stock-fell-nearly-10-in-a-day-as-rising-yields-hit-optics-stocks-heres-where-the-stock-could-go-by-2031：106.3 億美元（2026-09-30，TIKR 彙整）,,共識 FY2027 營收,06-30 時為 95.7,source
+cons_rev27,11.21,US$B,Interested-party,,,https://stockanalysis.com/stocks/cohr/forecast/（2026-11-17 更新，22 家，第一季財報後）：112.1 億美元（109–115）；前版 106.3 億（9 月底）,,共識 FY2027 營收,06-30 時為 95.7,
 cons_rev28,14.76,US$B,Interested-party,,,https://www.tikr.com/blog/coherent-stock-fell-nearly-10-in-a-day-as-rising-yields-hit-optics-stocks-heres-where-the-stock-could-go-by-2031：147.6 億美元（2026-09-30）,,共識 FY2028 營收,06-30 時為 129.2,source
-cons_eps27,8.67,US$,Interested-party,,,https://www.marketbeat.com/stocks/NYSE/COHR：8.67（2026-10-23，MarketBeat 未標年度，以下一年度判讀）,,共識 FY2027 EPS,https://www.benzinga.com/quote/COHR/earnings-forecasts：四季加總 1.93＋2.16＋2.26＋2.50＝8.85,source;source2
+cons_eps27,10.37,US$,Interested-party,,,https://stockanalysis.com/stocks/cohr/forecast/（2026-11-17 更新，22 家）：10.37（9.55–11.12）；前版 8.67（10 月，財報前）,,共識 FY2027 EPS,https://www.benzinga.com/quote/COHR/earnings-forecasts：四季加總 1.93＋2.16＋2.26＋2.50＝8.85,
 cons_eps27b,=1.93+2.16+2.26+2.5,US$,Interested-party,,,https://www.benzinga.com/quote/COHR/earnings-forecasts：各季共識（2026-10-23）,,共識 FY2027 EPS（四季加總）,—,source
-cons_eps28,13.07,US$,Interested-party,,,MarketBeat（網址見 Sources）：13.07（2026-10-23）,,共識 FY2028 EPS,第二來源：未找到,
+cons_eps28,15.78,US$,Interested-party,,,stockanalysis（2026-11-17，第一季財報後，經全部個股共用同業表轉錄）：15.78；前版 13.07（10 月，財報前）,,共識 FY2028 EPS,—,
 cons_q1eps,1.93,US$,Interested-party,,,https://www.benzinga.com/quote/COHR/earnings-forecasts,,共識 FY2027 Q1 EPS,—,source
 lc_eo25,3.5,US$B,Interested-party,,,LightCounting（網址見 Sources）：新易盛 35 億美元，2025 年首次超過 Coherent,,新易盛 2025 光模組營收（LightCounting；Coherent 低於此值）,Coherent 光模組營收金額：未找到,
 px,187.22,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（COHR；`closes_20261109_20261120.csv`；本公司、同業統一同日）,,股價（2026-11-20 收盤）,v0.4.6 為 2026-11-13 收盤 218.15；v0.4.5 為 2026-11-05 收盤 169.76；原 v0.4.3：195.09（2026-11-04 收盤）；v0.4.2：209.17（2026-10-23）,
@@ -63,8 +63,8 @@ fade_gC,=tp_g-0.02,%,Assumed,,,同上,,收斂法：情境 C 於 FY2032 的營收
 fade_mA,=PL!$G$89,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,value
 fade_mB,=(PL!$G$125+PL!$G$125*0.8)/2,%,Assumed,,,十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）,Andy 可改,value
 fade_mC,=PL!$G$161*0.8,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,value
-cons_tp,394.79,US$,Interested-party,,,stockanalysis 統計頁：25 位分析師平均 394.79（2026-10-24 更新）,,市場共識目標價（賣方平均）,多數目標價訂於 10 月股價下跌前；第二來源：未找到,
-cons_feps,=cons_eps28,US$,Derived,,,MarketBeat FY2028 共識 13.07（In 頁 cons_eps28）；本模型前瞻 EPS 含 4／12 的 FY2029，口徑略前,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
+cons_tp,371.92,US$,Interested-party,,,stockanalysis 預測頁：27 位分析師平均 371.92（2026-11-17 更新）,,市場共識目標價（賣方平均）,前版 394.79（10 月）,
+cons_feps,=cons_eps28,US$,Derived,,,FY2028 共識 15.78（In 頁 cons_eps28）；本模型前瞻 EPS 含約一半的 FY2029，口徑略前,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
 fc_sbc,=(126/4707.7+160.2/5810.1+186.5/7118.2)/3,%,Derived,,,"Coherent 10-K FY2024–FY2026（會計年度 6 月底結束；SEC XBRL companyfacts，同上）：股票薪酬 FY2024 126.0 ÷ 4,707.7＝2.68%、FY2025 160.2 ÷ 5,810.1＝2.76%、FY2026 186.5 ÷ 7,118.2＝2.62%，平均",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source
 beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 US 網通／光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
 beta_u_med,1.67,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 US 網通／光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（第二輪修正起）,

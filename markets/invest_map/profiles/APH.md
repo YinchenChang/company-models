@@ -68,7 +68,7 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 | Molex、鴻騰精密、貿聯 | 連接器、線纜組件 | 本專案未建立 | [本專案：amphenol/README.md 同業「缺」] |
 
 - 新平台多家供應會讓 AI 機櫃連接器的競爭變多 [本專案：amphenol/README.md D5，Assumed]。
-- 替代技術：共同封裝光學（CPO）與近封裝光學（NPO）；基準情境假設銅光並存 [本專案：amphenol/data/inputs/in.csv cpo*，Assumed]。
+- 替代技術：共同封裝光學（CPO）與近封裝光學（NPO）；網通模型已含 2029 年 scale-up 光學兩成，基準情境不再另外折減 [本專案：amphenol/data/inputs/in.csv cpo*，Assumed]。
 
 ## 主要客戶
 - 財報客戶集中度：本版未查（本專案模型未收錄）。
@@ -101,7 +101,7 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 - 2026-09｜完成併購 Empire Electronics（2026 年營收約 3.2 億美元）｜汽車與工業 [外部新聞：公司財報新聞稿]
 
 ## 需要觀察的事項
-- AI 銅互連份額｜NVIDIA 規格授權多家後的份額路徑是模型承重假設 [本專案：amphenol/README.md D5]｜NVIDIA 下一代機櫃（Rubin 世代）供應商名單。
+- AI 銅互連份額｜新平台多家供應後的份額路徑（假設），公司沒有揭露份額 [本專案：amphenol/data/inputs/in.csv cush*，Assumed]｜NVIDIA 下一代機櫃（Rubin 世代）供應商名單。
 - scale-up 轉光時點｜轉光折減直接乘在銅營收上 [本專案：in.csv cpo*]｜CPO 良率與導入時程。
 - AI IT 資本支出 2028–2029｜Siliconomics v0.24 的 2029 年比 2028 年少，是模型 2029 年 AI 營收下滑的主因 [本專案：amphenol/README.md 命題 2]｜Siliconomics 下一版。
 - 2027 年拉貨時點｜訂單延後交貨列為敏感度一案 [本專案：amphenol/README.md D5]｜2027 年第一季財報。
