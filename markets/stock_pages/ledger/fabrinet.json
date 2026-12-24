@@ -17,14 +17,14 @@
   "page": "Fabrinet",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 320.947214393105,
+  "value": 301.182532212743,
   "source": "Val!B39"
  },
  {
   "page": "Fabrinet",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.0938046626971066,
+  "value": -0.149610296869647,
   "source": "Val!B42"
  },
  {
@@ -38,35 +38,35 @@
   "page": "Fabrinet",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 187.948934469645,
+  "value": 176.402157757667,
   "source": "Val!B24"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 453.945494316565,
+  "value": 425.962906667819,
   "source": "Val!B146"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 274.290952190539,
+  "value": 257.382819590864,
   "source": "Val!B35"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "市場共識目標價",
-  "value": 687.78,
+  "value": 548.88,
   "source": "Val!B41"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "共識說明",
-  "value": "stockanalysis：9 位分析師平均 687.78（2026-10-21 更新；MarketBeat 10 位平均 650.63）",
+  "value": "賣方平均 548.88（MarketBeat 彙整，2026-12-12）；前版 687.78 為 2026-10-21 財報前的值",
   "source": "Val!E41"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Fabrinet",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 309.39117917196,
+  "value": 295.063191458563,
   "source": "Val!B21"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 145.712583881032,
+  "value": 135.913003254219,
   "source": "Val!C21"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 111.376443887706,
+  "value": 99.633493464942,
   "source": "Val!D21"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.122377886594681,
+  "value": 0.122378092754056,
   "source": "Val!B10"
  },
  {
@@ -143,35 +143,35 @@
   "page": "Fabrinet",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 13.2613022853884,
+  "value": 12.3193684298681,
   "source": "Val!B33"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 23.3659065029034,
+  "value": 23.675147820363,
   "source": "Val!B34"
  },
  {
   "page": "Fabrinet",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 300.587484643128,
+  "value": 282.718435366445,
   "source": "Coord!C11"
  },
  {
   "page": "Fabrinet",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0634363809278617,
+  "value": -0.0613053376988537,
   "source": "Coord!D11"
  },
  {
   "page": "Fabrinet",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.151290415309306,
+  "value": -0.201743724795682,
   "source": "Coord!C14"
  },
  {
@@ -409,175 +409,175 @@
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "營運單項：單價係數 CY2027–CY2029 0.90／0.80／0.72（相對基準）",
-  "value": -0.0598816733402189,
+  "value": -0.0631971668067103,
   "source": "Sens!B697"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "營運單項：單價係數 CY2027–CY2029 0.90／0.80／0.72 的目標價",
-  "value": 301.7283581413639,
+  "value": 282.1486494852269,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B697）"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "營運單項：AI 光學市場 CY2027 起 ×0.8（相對基準）",
-  "value": -0.0569107690971051,
+  "value": -0.0570153431852731,
   "source": "Sens!B695"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "營運單項：AI 光學市場 CY2027 起 ×0.8 的目標價",
-  "value": 302.6818615824199,
+  "value": 284.0105067772239,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B695）"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 329.938087373397,
+  "value": 310.027019444673,
   "source": "Sens!C27"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 313.394835873138,
+  "value": 293.761638480639,
   "source": "Sens!E27"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 231.11994333009198,
+  "value": 216.8924886742655,
   "source": "本頁計算：In!E135 × Val!B24 ＋（1 − 權重）× Val!B35"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.09380466269710697,
+  "value": -0.14961029686964766,
   "source": "本頁計算：目標價 ÷ In!E125 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.1512904153093051,
+  "value": -0.2017437247956816,
   "source": "本頁計算：目標價 ÷ In!E125 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "營運單項：單價係數 CY2027–CY2029 0.90／0.80／0.72 上檔",
-  "value": -0.14806915586790825,
+  "value": -0.2033525167890854,
   "source": "本頁計算：目標價 ÷ In!E125 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "營運單項：AI 光學市場 CY2027 起 ×0.8 上檔",
-  "value": -0.1453769362952252,
+  "value": -0.1980955576348472,
   "source": "本頁計算：目標價 ÷ In!E125 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.06841890825636598,
+  "value": -0.12463786298962298,
   "source": "本頁計算：目標價 ÷ In!E125 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.11512882409630198,
+  "value": -0.17056321061083446,
   "source": "本頁計算：目標價 ÷ In!E125 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.34743220812968145,
+  "value": -0.3876034652480149,
   "source": "本頁計算：目標價 ÷ In!E125 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 2.142969214736938,
+  "value": 1.822416446157952,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 9.22332946498091,
+  "value": 8.82426933308089,
   "source": "Val!B15"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 3.93954946012751,
+  "value": 3.66950449936898,
   "source": "Val!C15"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 2.83162395646558,
+  "value": 2.4941985683085,
   "source": "Val!D15"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.787816737070187,
+  "value": 0.823441972152169,
   "source": "Val!B22"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.62692331223384,
+  "value": 0.673057831361692,
   "source": "Val!C22"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.573244053311793,
+  "value": 0.606391162069543,
   "source": "Val!D22"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.12643315973800406,
+  "value": -0.16688827221924352,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.5885801210363002,
+  "value": -0.6162492637279853,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.6855283061818506,
+  "value": -0.7186845588055417,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Fabrinet",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.46932566967592193,
+  "value": -0.5019280252908735,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -591,7 +591,7 @@
   "page": "Fabrinet",
   "fig": "表3",
   "label": "同業前瞻本益比 28",
-  "value": 27.9029862473348,
+  "value": 20.166119179887,
   "source": "Val!C28"
  },
  {
@@ -605,7 +605,7 @@
   "page": "Fabrinet",
   "fig": "表3",
   "label": "同業前瞻本益比 29",
-  "value": 12.9337604273504,
+  "value": 12.6951565868841,
   "source": "Val!C29"
  },
  {
@@ -633,7 +633,7 @@
   "page": "Fabrinet",
   "fig": "表3",
   "label": "同業前瞻本益比 31",
-  "value": 13.5888441434263,
+  "value": 11.9435802728521,
   "source": "Val!C31"
  },
  {
@@ -675,358 +675,372 @@
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "同業比較法的相對倍數調整係數 夾值下限 0.5／上限 2.0 低案",
-  "value": -0.493539130446027,
+  "value": -0.493507200912978,
   "source": "Sens!B692"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "同業比較法的相對倍數調整係數 夾值下限 0.5／上限 2.0 高案",
-  "value": 0.147432982466394,
+  "value": 0.147423444283917,
   "source": "Sens!C692"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
-  "value": -0.233970404444789,
+  "value": -0.330328631958385,
   "source": "Sens!B693"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
-  "value": 0.545992947031705,
+  "value": 0.459662083975705,
   "source": "Sens!C693"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 0%／100% 低案",
-  "value": 0.414393002833667,
+  "value": 0.414301498623886,
   "source": "Sens!B694"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 0%／100% 高案",
-  "value": -0.414393002833667,
+  "value": -0.414301498623886,
   "source": "Sens!C694"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "AI 光學市場 CY2027 起 ×0.8／×1.2 低案",
-  "value": -0.0569107690971051,
+  "value": -0.0570153431852731,
   "source": "Sens!B695"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "AI 光學市場 CY2027 起 ×0.8／×1.2 高案",
-  "value": 0.0568851571929831,
+  "value": 0.0569914017782822,
   "source": "Sens!C695"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "Fabrinet 光模組有效份額 CY2027–CY2029 相對值 0.80／0.70 低案",
-  "value": -0.0338048671228544,
+  "value": -0.0346265929521622,
   "source": "Sens!B696"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "Fabrinet 光模組有效份額 CY2027–CY2029 相對值 0.80／0.70 高案",
-  "value": 0.0296280175676458,
+  "value": 0.030855594419877,
   "source": "Sens!C696"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "單價係數 CY2027–CY2029 0.90／0.80／0.72 對 1.05 低案",
-  "value": -0.0598816733402189,
+  "value": -0.0631971668067103,
   "source": "Sens!B697"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "單價係數 CY2027–CY2029 0.90／0.80／0.72 對 1.05 高案",
-  "value": 0.0142221330716399,
+  "value": 0.0142485550735512,
   "source": "Sens!C697"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "non-GAAP 毛利率 FY2027–FY2029 11.8／11.5／11.3% 對 低案",
-  "value": -0.0316131342346154,
+  "value": -0.0325739596259262,
   "source": "Sens!B698"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "non-GAAP 毛利率 FY2027–FY2029 11.8／11.5／11.3% 對 高案",
-  "value": 0.0179112635403584,
+  "value": 0.0179846263309513,
   "source": "Sens!C698"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "Fabrinet 占 CPO 光學金額 CY2027–CY2029 低／高 低案",
-  "value": -0.0110325273028518,
+  "value": -0.011896535569733,
   "source": "Sens!B699"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "Fabrinet 占 CPO 光學金額 CY2027–CY2029 低／高 高案",
-  "value": 0.0132039698375208,
+  "value": 0.0137764787426815,
   "source": "Sens!C699"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "日曆年上半年占全年 42%／50% 低案",
-  "value": -0.00330491321134496,
+  "value": -0.00354609430868558,
   "source": "Sens!B700"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "日曆年上半年占全年 42%／50% 高案",
-  "value": 0.00325858849701044,
+  "value": 0.00349771627158568,
   "source": "Sens!C700"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "DCI 年增 FY2028–FY2029 低／高 低案",
-  "value": -0.026315925070112,
+  "value": -0.0271246637176473,
   "source": "Sens!B701"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "DCI 年增 FY2028–FY2029 低／高 高案",
-  "value": 0.0218303944870237,
+  "value": 0.0231526606064403,
   "source": "Sens!C701"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "HPC 年增 FY2028–FY2029 低／高 低案",
-  "value": -0.0200076502341754,
+  "value": -0.02064725102453,
   "source": "Sens!B702"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "HPC 年增 FY2028–FY2029 低／高 高案",
-  "value": 0.0127034221113167,
+  "value": 0.0132180289483481,
   "source": "Sens!C702"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "通訊基礎設施年增 FY2028–FY2029 低／高 低案",
-  "value": -0.0243833037485315,
+  "value": -0.0264903203076847,
   "source": "Sens!B703"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "通訊基礎設施年增 FY2028–FY2029 低／高 高案",
-  "value": 0.0134556229651377,
+  "value": 0.014300733284238,
   "source": "Sens!C703"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "車用、工業與其他年增 FY2028–FY2029 低／高 低案",
-  "value": -0.0101573959043191,
+  "value": -0.0108891947778682,
   "source": "Sens!B704"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "車用、工業與其他年增 FY2028–FY2029 低／高 高案",
-  "value": 0.00627569210748113,
+  "value": 0.0067511368622919,
   "source": "Sens!C704"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "營業費用成長對營收成長的彈性 0.1／0.6 低案",
-  "value": 0.00529896374729355,
+  "value": 0.00546510709843973,
   "source": "Sens!B705"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "營業費用成長對營收成長的彈性 0.1／0.6 高案",
-  "value": -0.019616258361239,
+  "value": -0.020341230208426,
   "source": "Sens!C705"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "營業費用額外占營收比 −0.2／＋0.5 個百分點 低案",
-  "value": 0.0172052415761128,
+  "value": 0.0175087519992394,
   "source": "Sens!B706"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "營業費用額外占營收比 −0.2／＋0.5 個百分點 高案",
-  "value": -0.0430131039402805,
+  "value": -0.0437718799981034,
   "source": "Sens!C706"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "業外淨收益 每年 0.02／0.04 十億美元 低案",
-  "value": -0.00729504870737518,
+  "value": -0.00714954876492668,
   "source": "Sens!B707"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "業外淨收益 每年 0.02／0.04 十億美元 高案",
-  "value": 0.00729504870737463,
+  "value": 0.00714954876492602,
   "source": "Sens!C707"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "non-GAAP 稅率 4%／6% 低案",
-  "value": 0.0116747046559171,
+  "value": 0.0118737563134201,
   "source": "Sens!B708"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "non-GAAP 稅率 4%／6% 高案",
-  "value": -0.0116768212009746,
+  "value": -0.0118759574559012,
   "source": "Sens!C708"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "Pillar Two 補充稅占稅前 12.2%／9% 低案",
-  "value": -0.0154823495884121,
+  "value": -0.0157615569429138,
   "source": "Sens!B709"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
   "label": "Pillar Two 補充稅占稅前 12.2%／9% 高案",
-  "value": 0.0234674826683672,
+  "value": 0.0238906427503747,
   "source": "Sens!C709"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "WACC ±1pt 低案",
-  "value": 0.0280135566756468,
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": -0.0231681955957433,
   "source": "Sens!B710"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "WACC ±1pt 高案",
-  "value": -0.02353152849215,
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": 0.0171748929826714,
   "source": "Sens!C710"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "β 低／高 低案",
-  "value": 0.039527129145603,
+  "label": "WACC ±1pt 低案",
+  "value": 0.0293658704804391,
   "source": "Sens!B711"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "β 低／高 高案",
-  "value": -0.0304219369217864,
+  "label": "WACC ±1pt 高案",
+  "value": -0.0246391903195187,
   "source": "Sens!C711"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "ERP 低／高 低案",
-  "value": 0.0379893903627917,
+  "label": "β 低／高 低案",
+  "value": 0.0416380212148981,
   "source": "Sens!B712"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "ERP 低／高 高案",
-  "value": -0.0295027686061812,
+  "label": "β 低／高 高案",
+  "value": -0.0320285178284027,
   "source": "Sens!C712"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "永續成長率低一個百分點 低案",
-  "value": -0.0017527054006069,
+  "label": "ERP 低／高 低案",
+  "value": 0.040017759002883,
   "source": "Sens!B713"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "永續成長率低一個百分點 高案",
-  "value": 0.00175270540060701,
+  "label": "ERP 低／高 高案",
+  "value": -0.0310610925970684,
   "source": "Sens!C713"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0170054384767357,
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00185091639328006,
+  "source": "Sens!B714"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00185091639327961,
   "source": "Sens!C714"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.0173103813901962,
-  "source": "Sens!B715"
- },
- {
-  "page": "Fabrinet",
-  "fig": "圖3",
-  "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0173103813901961,
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0179582586741485,
   "source": "Sens!C715"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "營運資金占營收 低／高 低案",
-  "value": 0.00960748403500089,
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.0183044629043854,
   "source": "Sens!B716"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "營運資金占營收 低／高 高案",
-  "value": -0.0098137802339856,
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.0183044629043854,
   "source": "Sens!C716"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
-  "label": "淨現金不含權益投資 低案",
-  "value": -0.0032657994655505,
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0100640874666866,
   "source": "Sens!B717"
  },
  {
   "page": "Fabrinet",
   "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0102801880590025,
+  "source": "Sens!C717"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.00346935417652261,
+  "source": "Sens!B718"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": -0.0246280593162274,
-  "source": "Sens!C718"
+  "value": -0.0259837761268832,
+  "source": "Sens!C719"
  },
  {
   "page": "Fabrinet",
@@ -1137,42 +1151,42 @@
   "page": "Fabrinet",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.0492082121241992,
+  "value": 0.0476694740073208,
   "source": "RevDCF!B87"
  },
  {
   "page": "Fabrinet",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.229634772415089,
+  "value": 0.236517853232548,
   "source": "RevDCF!B32"
  },
  {
   "page": "Fabrinet",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.0926818816796424,
+  "value": 0.0926818873606169,
   "source": "RevDCF!B31"
  },
  {
   "page": "Fabrinet",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 3.43808527974104,
+  "value": 3.772092833602,
   "source": "RevDCF!B39"
  },
  {
   "page": "Fabrinet",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 2.70752173860527,
+  "value": 2.92531105089194,
   "source": "RevDCF!B12"
  },
  {
   "page": "Fabrinet",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": 7.78470621298766e-10,
+  "value": 1.90721038961783e-09,
   "source": "RevDCF!B90"
  },
  {
@@ -1277,7 +1291,7 @@
   "page": "Fabrinet",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 16.5805226711256,
+  "value": 15.9960418855932,
   "source": "PL!G46"
  },
  {
@@ -1375,7 +1389,7 @@
   "page": "Fabrinet",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 5.97641577235981,
+  "value": 5.77914057625177,
   "source": "PL!G35"
  },
  {
@@ -2362,7 +2376,7 @@
   "page": "Fabrinet",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 5.97641577235981,
+  "value": 5.77914057625177,
   "source": "PL!G35"
  },
  {
@@ -2467,7 +2481,7 @@
   "page": "Fabrinet",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2029",
-  "value": 2.79033263006461,
+  "value": 2.59305743395657,
   "source": "PL!G37"
  },
  {
@@ -2586,14 +2600,14 @@
   "page": "Fabrinet",
   "fig": "圖8",
   "label": "情境 B 設定",
-  "value": "情境 B（基準）：CY2028 顆數 ×0.65、CY2029 ×0.56、網通 CPO 情境 B；公司變數取基準",
+  "value": "情境 B（基準）：CY2028–29 顆數乘 In 頁 um28_B／um29_B、網通 CPO 情境 B；公司變數取基準",
   "source": "PL!A100"
  },
  {
   "page": "Fabrinet",
   "fig": "圖8",
   "label": "情境 C 設定",
-  "value": "情境 C（保守）：CY2028–29 顆數 ×0.6、網通 CPO 情境 C（替代慢）；公司變數取低值",
+  "value": "情境 C（保守）：CY2028–29 顆數乘 In 頁 um28_C／um29_C、網通 CPO 情境 C（替代慢）；公司變數取低值",
   "source": "PL!A140"
  },
  {
@@ -2845,36 +2859,71 @@
   "page": "Fabrinet",
   "fig": "重點觀察",
   "label": "現在的實際溢價",
-  "value": 1.35660503554016,
-  "source": "Method!B14"
+  "value": 1.37259679042996,
+  "source": "Method!B19"
  },
  {
   "page": "Fabrinet",
   "fig": "重點觀察",
   "label": "變成放空的係數",
-  "value": 1.25161286687967,
-  "source": "Method!B17"
+  "value": 1.37869676890792,
+  "source": "Method!B22"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "重點觀察",
+  "label": "用現在溢價的目標價",
+  "value": 264.84249491995,
+  "source": "Method!B9"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "重點觀察",
+  "label": "用現在溢價對現價",
+  "value": -0.252216491518863,
+  "source": "Method!C9"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "重點觀察",
+  "label": "用現在溢價的評等",
+  "value": "放空",
+  "source": "Method!D9"
  },
  {
   "page": "Fabrinet",
   "fig": "重點觀察",
   "label": "不加歷史溢價的目標價",
-  "value": 231.119943330092,
+  "value": 216.892488674265,
   "source": "Method!B8"
  },
  {
   "page": "Fabrinet",
   "fig": "重點觀察",
   "label": "不加歷史溢價對現價",
-  "value": -0.347432208129681,
+  "value": -0.387603465248015,
   "source": "Method!C8"
  },
  {
   "page": "Fabrinet",
   "fig": "重點觀察",
+  "label": "不加歷史溢價的評等",
+  "value": "放空",
+  "source": "Method!D8"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "重點觀察",
   "label": "只看同業比較對現價",
-  "value": 0.281716344281707,
+  "value": 0.202707431551579,
   "source": "Method!C6"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "重點觀察",
+  "label": "只看現金流折現對現價",
+  "value": -0.501928025290874,
+  "source": "Method!C5"
  },
  {
   "page": "Fabrinet",
@@ -2928,50 +2977,43 @@
  {
   "page": "Fabrinet",
   "fig": "重點觀察",
-  "label": "不加歷史溢價的評等",
-  "value": "放空",
-  "source": "Method!D8"
- },
- {
-  "page": "Fabrinet",
-  "fig": "重點觀察",
   "label": "只看現金流折現的評等",
-  "value": "放空",
+  "value": "強力放空",
   "source": "Method!D5"
  },
  {
   "page": "Fabrinet",
   "fig": "重點觀察",
   "label": "只看同業比較的評等",
-  "value": "買進",
+  "value": "中立",
   "source": "Method!D6"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "係數高於這個值是買進",
-  "value": 2.54283304811981,
-  "source": "Method!B16"
+  "value": 2.75474049071883,
+  "source": "Method!B21"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "係數低於這個值是放空",
-  "value": 1.25161286687967,
-  "source": "Method!B17"
+  "value": 1.37869676890792,
+  "source": "Method!B22"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "兩法各半（模型採用）",
-  "value": 320.947214393105,
+  "value": 301.182532212743,
   "source": "Method!B4"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "兩法各半（模型採用）對現價",
-  "value": -0.0938046626971066,
+  "value": -0.149610296869647,
   "source": "Method!C4"
  },
  {
@@ -2985,77 +3027,77 @@
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看現金流折現",
-  "value": 187.948934469645,
+  "value": 176.402157757667,
   "source": "Method!B5"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看現金流折現對現價",
-  "value": -0.469325669675921,
+  "value": -0.501928025290874,
   "source": "Method!C5"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看現金流折現的評等",
-  "value": "放空",
+  "value": "強力放空",
   "source": "Method!D5"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看同業比較（加歷史溢價）",
-  "value": 453.945494316565,
+  "value": 425.962906667819,
   "source": "Method!B6"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看同業比較（加歷史溢價）對現價",
-  "value": 0.281716344281707,
+  "value": 0.202707431551579,
   "source": "Method!C6"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看同業比較（加歷史溢價）的評等",
-  "value": "買進",
+  "value": "中立",
   "source": "Method!D6"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看同業比較（不加溢價）",
-  "value": 274.290952190539,
+  "value": 257.382819590864,
   "source": "Method!B7"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看同業比較（不加溢價）對現價",
-  "value": -0.225538746583441,
+  "value": -0.273278905205156,
   "source": "Method!C7"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "只看同業比較（不加溢價）的評等",
-  "value": "中立",
+  "value": "放空",
   "source": "Method!D7"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "不加歷史溢價，兩法各半",
-  "value": 231.119943330092,
+  "value": 216.892488674265,
   "source": "Method!B8"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "不加歷史溢價，兩法各半對現價",
-  "value": -0.347432208129681,
+  "value": -0.387603465248015,
   "source": "Method!C8"
  },
  {
@@ -3069,35 +3111,35 @@
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "溢價用市場現在給的倍數",
-  "value": 280.026710707219,
+  "value": 264.84249491995,
   "source": "Method!B9"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "溢價用市場現在給的倍數對現價",
-  "value": -0.209343816730135,
+  "value": -0.252216491518863,
   "source": "Method!C9"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "溢價用市場現在給的倍數的評等",
-  "value": "中立",
+  "value": "放空",
   "source": "Method!D9"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "溢價用最近三個年度的平均",
-  "value": 289.122373614498,
+  "value": 271.319471884971,
   "source": "Method!B10"
  },
  {
   "page": "Fabrinet",
   "fig": "表2b",
   "label": "溢價用最近三個年度的平均對現價",
-  "value": -0.18366218764405,
+  "value": -0.233928729350186,
   "source": "Method!C10"
  },
  {
@@ -3109,9 +3151,72 @@
  },
  {
   "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "同業比較不扣 Pillar Two（前版口徑）",
+  "value": 328.803012562182,
+  "source": "Method!B11"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "同業比較不扣 Pillar Two（前版口徑）對現價",
+  "value": -0.0716237950891054,
+  "source": "Method!C11"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "同業比較不扣 Pillar Two（前版口徑）的評等",
+  "value": "中立",
+  "source": "Method!D11"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "資本支出一直維持近期比例",
+  "value": 295.895368003925,
+  "source": "Method!B12"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "資本支出一直維持近期比例對現價",
+  "value": -0.164538619468258,
+  "source": "Method!C12"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "資本支出一直維持近期比例的評等",
+  "value": "中立",
+  "source": "Method!D12"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "HPC 用自研晶片的顆數係數",
+  "value": 305.024707426095,
+  "source": "Method!B13"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "HPC 用自研晶片的顆數係數對現價",
+  "value": -0.13876190465031,
+  "source": "Method!C13"
+ },
+ {
+  "page": "Fabrinet",
+  "fig": "表2b",
+  "label": "HPC 用自研晶片的顆數係數的評等",
+  "value": "中立",
+  "source": "Method!D13"
+ },
+ {
+  "page": "Fabrinet",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.46932566967592193,
+  "value": -0.5019280252908735,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]
