@@ -1,4 +1,4 @@
-# Amphenol（APH）個股模型 v0.1：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
+# Amphenol（APH）個股模型 v0.2：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
 # 金額：十億美元（US$B）；每股：美元；股數：十億股（2026-09 一拆二後）。曆年制（FY2027＝2027 日曆年）。
 # 輸入：data/inputs/in.csv（一個輸入一列）；歷史：data/facts_amphenol.csv。本檔不含任何價格、規格、效率或比例參數。
 # 用法：from model_qualcomm import Model；m = Model()；m.run(overrides) 回傳全部推導量（X 物件，.v 為數值）。
