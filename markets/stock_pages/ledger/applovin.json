@@ -2,36 +2,36 @@
  {
   "page": "AppLovin",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 491.709991,
+  "label": "最新收盤（2026-12-23）",
+  "value": 496.48999,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "AppLovin",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 368.377165151437,
+  "value": 362.653861296419,
   "source": "Val!B3"
  },
  {
   "page": "AppLovin",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 264.940536970182,
+  "value": 323.075255269903,
   "source": "Val!B9"
  },
  {
   "page": "AppLovin",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 471.813793332691,
+  "value": 402.232467322934,
   "source": "Val!B10"
  },
  {
   "page": "AppLovin",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 491.709991,
+  "value": 496.48999,
   "source": "In!E9"
  },
  {
@@ -52,35 +52,35 @@
   "page": "AppLovin",
   "fig": "對帳",
   "label": "入不敷出判定用合計（情境 B）",
-  "value": 48677.819408233,
+  "value": 56814.9381611976,
   "source": "Val!B7"
  },
  {
   "page": "AppLovin",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 427.768430317004,
-  "source": "Val!B77"
+  "value": 427.440645554076,
+  "source": "Val!B78"
  },
  {
   "page": "AppLovin",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 370.833013761721,
-  "source": "Val!C77"
+  "value": 365.153160777853,
+  "source": "Val!C78"
  },
  {
   "page": "AppLovin",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 304.074202765302,
-  "source": "Val!D77"
+  "value": 292.868478075894,
+  "source": "Val!D78"
  },
  {
   "page": "AppLovin",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.25082432349551953,
+  "value": -0.2695646063349253,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -94,7 +94,7 @@
   "page": "AppLovin",
   "fig": "命題",
   "label": "模型命題（模型原文）",
-  "value": "命題（原型 A：按廣告計價）：營收＝安裝量 × 單次安裝淨收入（公司只揭露年增率，絕對值未找到）。AI 的作用有三：提高單次安裝淨收入並打開電商、連網電視等新垂直（增量）；AI 聊天介面分走安裝量（侵蝕）；耗用資料中心運算與 LLM 推論（成本）。FY2032 AI 淨效果（營業利益口徑）情境 A／B／C＝14,185／7,795／1,251 百萬美元。",
+  "value": "命題（原型 A：按廣告計價）：營收＝安裝量 × 單次安裝淨收入（公司只揭露年增率，絕對值未找到）。AI 的作用有三：提高單次安裝淨收入並打開電商、連網電視等新垂直（增量）；AI 聊天介面分走安裝量（侵蝕）；耗用資料中心運算與 LLM 推論（成本）。FY2032 AI 淨效果（營業利益口徑）情境 A／B／C＝20,562／12,630／4,390 百萬美元。",
   "source": "Thesis!A1"
  },
  {
@@ -129,42 +129,42 @@
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 A FY2027",
-  "value": 11260.9056434489,
+  "value": 11989.8481962614,
   "source": "PL!G51"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 A FY2028",
-  "value": 14363.1060252259,
+  "value": 16083.6536977597,
   "source": "PL!H51"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 A FY2029",
-  "value": 17612.8227480202,
+  "value": 20533.4068618044,
   "source": "PL!I51"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 A FY2030",
-  "value": 20924.5589919387,
+  "value": 25188.3673077038,
   "source": "PL!J51"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 A FY2031",
-  "value": 24235.6737268142,
+  "value": 29923.809065238,
   "source": "PL!K51"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 A FY2032",
-  "value": 27506.3940187603,
+  "value": 34649.2620698417,
   "source": "PL!L51"
  },
  {
@@ -199,42 +199,42 @@
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 B FY2027",
-  "value": 10425.2462843156,
+  "value": 11125.0892061794,
   "source": "PL!G8"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 B FY2028",
-  "value": 12482.7704567701,
+  "value": 14029.7774370048,
   "source": "PL!H8"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 B FY2029",
-  "value": 14534.0048411135,
+  "value": 17022.3125641517,
   "source": "PL!I8"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 B FY2030",
-  "value": 16547.2538031141,
+  "value": 20022.6314869844,
   "source": "PL!J8"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 B FY2031",
-  "value": 18504.8737811152,
+  "value": 22975.0173398232,
   "source": "PL!K8"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 B FY2032",
-  "value": 20400.3568982095,
+  "value": 25846.5891560827,
   "source": "PL!L8"
  },
  {
@@ -269,42 +269,42 @@
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 C FY2027",
-  "value": 9305.63895902218,
+  "value": 9960.64752652617,
   "source": "PL!G94"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 C FY2028",
-  "value": 10150.4357613204,
+  "value": 11465.2702662863,
   "source": "PL!H94"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 C FY2029",
-  "value": 10944.6588655363,
+  "value": 12897.8905266703,
   "source": "PL!I94"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 C FY2030",
-  "value": 11692.2086374111,
+  "value": 14246.2586797062,
   "source": "PL!J94"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 C FY2031",
-  "value": 12398.3098438891,
+  "value": 15507.5480163377,
   "source": "PL!K94"
  },
  {
   "page": "AppLovin",
   "fig": "圖7",
   "label": "營收 情境 C FY2032",
-  "value": 13068.6825438897,
+  "value": 16685.2535665019,
   "source": "PL!L94"
  },
  {
@@ -339,42 +339,42 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 8097.35568826805,
+  "value": 8641.50920771197,
   "source": "PL!G28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 9690.07922736134,
+  "value": 10893.1294685266,
   "source": "PL!H28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 11269.7756245028,
+  "value": 13205.1553651454,
   "source": "PL!I28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 12801.0381858466,
+  "value": 15504.1506257466,
   "source": "PL!J28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 14254.4116648371,
+  "value": 17731.2426054751,
   "source": "PL!K28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 15590.2128628326,
+  "value": 19826.2353921732,
   "source": "PL!L28"
  },
  {
@@ -409,42 +409,42 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 6664.4899503872,
+  "value": 7116.13737152566,
   "source": "PL!G34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 8020.90249733129,
+  "value": 9021.38570931845,
   "source": "PL!H34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 9373.58722976517,
+  "value": 10986.6465081455,
   "source": "PL!I34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 10693.1652908796,
+  "value": 12951.3417842189,
   "source": "PL!J34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 11955.0363539003,
+  "value": 14866.6536123157,
   "source": "PL!K34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 13125.9769459287,
+  "value": 16682.3984966712,
   "source": "PL!L34"
  },
  {
@@ -465,49 +465,49 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS FY2026",
-  "value": 16.3506680962985,
+  "value": 16.3504801862304,
   "source": "PL!F38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 20.5266423419731,
+  "value": 21.9330087850397,
   "source": "PL!G38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 25.562083889013,
+  "value": 28.8512701414053,
   "source": "PL!H38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 31.0402192459877,
+  "value": 36.7064278822986,
   "source": "PL!I38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 36.9298971597517,
+  "value": 45.4967208381853,
   "source": "PL!J38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 43.1964700008811,
+  "value": 55.2433120998074,
   "source": "PL!K38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 49.7477799897029,
+  "value": 65.9349026702652,
   "source": "PL!L38"
  },
  {
@@ -542,42 +542,42 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.886675881723424,
+  "value": 0.886728108820245,
   "source": "PL!G23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.8862457937963,
+  "value": 0.886398707229439,
   "source": "PL!H23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.885376914156566,
+  "value": 0.885725127455474,
   "source": "PL!I23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.88357445909098,
+  "value": 0.884300782512005,
   "source": "PL!J23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.880275268084948,
+  "value": 0.881731345998832,
   "source": "PL!K23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2032",
-  "value": 0.874182215498888,
+  "value": 0.87704303374905,
   "source": "PL!L23"
  },
  {
@@ -612,63 +612,63 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.776706417041698,
+  "value": 0.776758644138519,
   "source": "PL!G29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.776276329114573,
+  "value": 0.776429242547712,
   "source": "PL!H29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.77540744947484,
+  "value": 0.775755662773748,
   "source": "PL!I29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.773604994409254,
+  "value": 0.774331317830279,
   "source": "PL!J29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.770305803403222,
+  "value": 0.771761881317106,
   "source": "PL!K29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.764212750817162,
+  "value": 0.767073569067324,
   "source": "PL!L29"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：評價股數計入未歸屬 RSU：低",
-  "value": 368.776262170309,
+  "value": 362.830786792567,
   "source": "Sens!D4"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：評價股數計入未歸屬 RSU：低",
-  "value": 0.00108339239406519,
+  "value": 0.000487863263100241,
   "source": "Sens!E4"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：評價股數計入未歸屬 RSU：高",
-  "value": 368.377165151437,
+  "value": 362.653861296419,
   "source": "Sens!D5"
  },
  {
@@ -682,21 +682,21 @@
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：融資租賃負債：低",
-  "value": 368.522757034598,
+  "value": 362.781602943063,
   "source": "Sens!D6"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：融資租賃負債：低",
-  "value": 0.000395225049037551,
+  "value": 0.000352241242344231,
   "source": "Sens!E6"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：融資租賃負債：高",
-  "value": 368.377165151437,
+  "value": 362.653861296419,
   "source": "Sens!D7"
  },
  {
@@ -710,1421 +710,1596 @@
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：非營運權益投資：低",
-  "value": 367.40907948425,
+  "value": 361.68389712314,
   "source": "Sens!D8"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：非營運權益投資：低",
-  "value": -0.00262797414923555,
+  "value": -0.0026746280042671,
   "source": "Sens!E8"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：類債：訴訟與和解：低",
-  "value": 368.377165151437,
+  "label": "敏感度：Criteo 收購對股權價值的淨影響：低",
+  "value": 361.706478789573,
   "source": "Sens!D9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Criteo 收購對股權價值的淨影響：低",
+  "value": -0.00261236018130151,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：Criteo 收購對股權價值的淨影響：高",
+  "value": 362.653861296419,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Criteo 收購對股權價值的淨影響：高",
+  "value": 0.0,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：類債：訴訟與和解：低",
+  "value": 362.653861296419,
+  "source": "Sens!D11"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：類債：訴訟與和解：低",
   "value": 0.0,
-  "source": "Sens!E9"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：類債：訴訟與和解：高",
-  "value": 366.593112822908,
-  "source": "Sens!D10"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：類債：訴訟與和解：高",
-  "value": -0.00484300466288479,
-  "source": "Sens!E10"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：β：低",
-  "value": 369.204944375573,
-  "source": "Sens!D11"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：β：低",
-  "value": 0.00224709700395254,
   "source": "Sens!E11"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：β：高",
-  "value": 367.560649380004,
+  "label": "敏感度：類債：訴訟與和解：高",
+  "value": 360.866347132558,
   "source": "Sens!D12"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：β：高",
-  "value": -0.00221652113289106,
+  "label": "敏感度相對基準：類債：訴訟與和解：高",
+  "value": -0.00492898147415544,
   "source": "Sens!E12"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬：低",
-  "value": 387.582168945256,
+  "label": "敏感度：β：低",
+  "value": 395.752656751462,
   "source": "Sens!D13"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0521340778164801,
+  "label": "敏感度相對基準：β：低",
+  "value": 0.0912682835823699,
   "source": "Sens!E13"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬：高",
-  "value": 353.827920855969,
+  "label": "敏感度：β：高",
+  "value": 361.61993492334,
   "source": "Sens!D14"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0394955107749053,
+  "label": "敏感度相對基準：β：高",
+  "value": -0.0028510005915362,
   "source": "Sens!E14"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：WACC 加碼：低",
-  "value": 378.908266045773,
+  "label": "敏感度：股權風險溢酬：低",
+  "value": 386.982024395876,
   "source": "Sens!D15"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：WACC 加碼：低",
-  "value": 0.0285878221849258,
+  "label": "敏感度相對基準：股權風險溢酬：低",
+  "value": 0.0670837007290876,
   "source": "Sens!E15"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：WACC 加碼：高",
-  "value": 359.226791370194,
+  "label": "敏感度：股權風險溢酬：高",
+  "value": 344.236699482486,
   "source": "Sens!D16"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：WACC 加碼：高",
-  "value": -0.0248396878169173,
+  "label": "敏感度相對基準：股權風險溢酬：高",
+  "value": -0.0507844084386558,
   "source": "Sens!E16"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：永續成長率：低",
-  "value": 367.735920849341,
+  "label": "敏感度：WACC 加碼：低",
+  "value": 375.942047988088,
   "source": "Sens!D17"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00174072760951949,
+  "label": "敏感度相對基準：WACC 加碼：低",
+  "value": 0.0366415144296721,
   "source": "Sens!E17"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：永續成長率：高",
-  "value": 369.018409453532,
+  "label": "敏感度：WACC 加碼：高",
+  "value": 351.119076106654,
   "source": "Sens!D18"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00174072760951871,
+  "label": "敏感度相對基準：WACC 加碼：高",
+  "value": -0.0318065969255926,
   "source": "Sens!E18"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：永續期 RONIC 相對 WACC 的差：低",
-  "value": 365.827314879133,
+  "label": "敏感度：永續成長率：低",
+  "value": 361.837623225237,
   "source": "Sens!D19"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：低",
-  "value": -0.00692184671993834,
+  "label": "敏感度相對基準：永續成長率：低",
+  "value": -0.00225073591734026,
   "source": "Sens!E19"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 372.518062950429,
+  "label": "敏感度：永續成長率：高",
+  "value": 363.470099367601,
   "source": "Sens!D20"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.0112409187938944,
+  "label": "敏感度相對基準：永續成長率：高",
+  "value": 0.00225073591734026,
   "source": "Sens!E20"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：終值方法：低",
-  "value": 368.377165151437,
+  "label": "敏感度：永續期 RONIC 相對 WACC 的差：低",
+  "value": 359.409287065326,
   "source": "Sens!D21"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：低",
+  "value": -0.00894675219917485,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
+  "value": 367.923281383715,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
+  "value": 0.0145301640204762,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：終值方法：低",
+  "value": 362.653861296419,
+  "source": "Sens!D23"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法：低",
   "value": 0.0,
-  "source": "Sens!E21"
+  "source": "Sens!E23"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：終值方法：高",
-  "value": 383.255721620551,
-  "source": "Sens!D22"
+  "value": 381.00821682726,
+  "source": "Sens!D24"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法：高",
-  "value": 0.0403894645939791,
-  "source": "Sens!E22"
+  "value": 0.0506112232342644,
+  "source": "Sens!E24"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：DCF 是否加回股票薪酬：低",
-  "value": 368.377165151437,
-  "source": "Sens!D23"
+  "value": 362.653861296419,
+  "source": "Sens!D25"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 是否加回股票薪酬：低",
   "value": 0.0,
-  "source": "Sens!E23"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：DCF 是否加回股票薪酬：高",
-  "value": 372.134468942554,
-  "source": "Sens!D24"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
-  "value": 0.0101996110143601,
-  "source": "Sens!E24"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：有效稅率：低",
-  "value": 374.627994757933,
-  "source": "Sens!D25"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：有效稅率：低",
-  "value": 0.0169685588517048,
   "source": "Sens!E25"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：有效稅率：高",
-  "value": 361.961364850552,
+  "label": "敏感度：DCF 是否加回股票薪酬：高",
+  "value": 367.066152027555,
   "source": "Sens!D26"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：有效稅率：高",
-  "value": -0.0174163897977965,
+  "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
+  "value": 0.0121666724169514,
   "source": "Sens!E26"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：現金收益率：低",
-  "value": 368.377165151437,
+  "label": "敏感度：有效稅率：低",
+  "value": 370.299684411502,
   "source": "Sens!D27"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率：低",
+  "value": 0.0210829772713592,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率：高",
+  "value": 354.806121732962,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率：高",
+  "value": -0.0216397518432667,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：現金收益率：低",
+  "value": 362.653861296419,
+  "source": "Sens!D29"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：現金收益率：低",
   "value": 0.0,
-  "source": "Sens!E27"
+  "source": "Sens!E29"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：現金收益率：高",
-  "value": 368.377165151437,
-  "source": "Sens!D28"
+  "value": 362.653861296419,
+  "source": "Sens!D30"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：現金收益率：高",
   "value": 0.0,
-  "source": "Sens!E28"
+  "source": "Sens!E30"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：庫藏股買回占自由現金流比例：低",
-  "value": 368.377165151437,
-  "source": "Sens!D29"
+  "value": 362.653861296419,
+  "source": "Sens!D31"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：庫藏股買回占自由現金流比例：低",
   "value": 0.0,
-  "source": "Sens!E29"
+  "source": "Sens!E31"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：庫藏股買回占自由現金流比例：高",
-  "value": 368.377165151437,
-  "source": "Sens!D30"
+  "value": 362.653861296419,
+  "source": "Sens!D32"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：庫藏股買回占自由現金流比例：高",
   "value": 0.0,
-  "source": "Sens!E30"
+  "source": "Sens!E32"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：買回價格年漂移：低",
-  "value": 368.377165151437,
-  "source": "Sens!D31"
+  "value": 362.653861296419,
+  "source": "Sens!D33"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：買回價格年漂移：低",
   "value": 0.0,
-  "source": "Sens!E31"
+  "source": "Sens!E33"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：買回價格年漂移：高",
-  "value": 368.377165151437,
-  "source": "Sens!D32"
+  "value": 362.653861296419,
+  "source": "Sens!D34"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：買回價格年漂移：高",
   "value": 0.0,
-  "source": "Sens!E32"
+  "source": "Sens!E34"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：年度股票薪酬發行淨股數：低",
-  "value": 368.377165151437,
-  "source": "Sens!D33"
+  "value": 362.653861296419,
+  "source": "Sens!D35"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：年度股票薪酬發行淨股數：低",
   "value": 0.0,
-  "source": "Sens!E33"
+  "source": "Sens!E35"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：年度股票薪酬發行淨股數：高",
-  "value": 368.377165151437,
-  "source": "Sens!D34"
+  "value": 362.653861296419,
+  "source": "Sens!D36"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：年度股票薪酬發行淨股數：高",
   "value": 0.0,
-  "source": "Sens!E34"
+  "source": "Sens!E36"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：最低現金：低",
-  "value": 368.377165151437,
-  "source": "Sens!D35"
+  "value": 362.653861296419,
+  "source": "Sens!D37"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：最低現金：低",
   "value": 0.0,
-  "source": "Sens!E35"
+  "source": "Sens!E37"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：最低現金：高",
-  "value": 368.377165151437,
-  "source": "Sens!D36"
+  "value": 362.653861296419,
+  "source": "Sens!D38"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：最低現金：高",
   "value": 0.0,
-  "source": "Sens!E36"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：2026Q4 營收季增率：低",
-  "value": 364.05423387881,
-  "source": "Sens!D37"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：2026Q4 營收季增率：低",
-  "value": -0.0117350685155784,
-  "source": "Sens!E37"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：2026Q4 營收季增率：高",
-  "value": 374.621399211898,
-  "source": "Sens!D38"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：2026Q4 營收季增率：高",
-  "value": 0.0169506545225038,
   "source": "Sens!E38"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：安裝量年增：低",
-  "value": 330.11337194721,
+  "label": "敏感度：2026Q4 營收季增率：低",
+  "value": 358.397819722141,
   "source": "Sens!D39"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：安裝量年增：低",
-  "value": -0.103871240739085,
+  "label": "敏感度相對基準：2026Q4 營收季增率：低",
+  "value": -0.0117358231319074,
   "source": "Sens!E39"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：安裝量年增：高",
-  "value": 403.60194650544,
+  "label": "敏感度：2026Q4 營收季增率：高",
+  "value": 368.801476903709,
   "source": "Sens!D40"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：安裝量年增：高",
-  "value": 0.0956215115546664,
+  "label": "敏感度相對基準：2026Q4 營收季增率：高",
+  "value": 0.0169517445238647,
   "source": "Sens!E40"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：單次安裝淨收入年增：低",
-  "value": 344.933603957149,
+  "label": "敏感度：安裝量年增：低",
+  "value": 298.942200254491,
   "source": "Sens!D41"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：單次安裝淨收入年增：低",
-  "value": -0.0636401042519837,
+  "label": "敏感度相對基準：安裝量年增：低",
+  "value": -0.175681739094603,
   "source": "Sens!E41"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：單次安裝淨收入年增：高",
-  "value": 394.108479710357,
+  "label": "敏感度：安裝量年增：高",
+  "value": 419.353093785551,
   "source": "Sens!D42"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：單次安裝淨收入年增：高",
-  "value": 0.0698504603246579,
+  "label": "敏感度相對基準：安裝量年增：高",
+  "value": 0.156345315851437,
   "source": "Sens!E42"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：AI 提升：低",
-  "value": 356.656360975112,
+  "label": "敏感度：單次安裝淨收入年增：低",
+  "value": 323.940431352457,
   "source": "Sens!D43"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 提升：低",
-  "value": -0.0318174015251632,
+  "label": "敏感度相對基準：單次安裝淨收入年增：低",
+  "value": -0.106750359159472,
   "source": "Sens!E43"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：AI 提升：高",
-  "value": 373.291668230728,
+  "label": "敏感度：單次安裝淨收入年增：高",
+  "value": 404.219603525014,
   "source": "Sens!D44"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 提升：高",
-  "value": 0.0133409547176222,
+  "label": "敏感度相對基準：單次安裝淨收入年增：高",
+  "value": 0.114615468535218,
   "source": "Sens!E44"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：新垂直：低",
-  "value": 356.701248937005,
+  "label": "敏感度：AI 提升：低",
+  "value": 337.226200823828,
   "source": "Sens!D45"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：新垂直：低",
-  "value": -0.0316955482559072,
+  "label": "敏感度相對基準：AI 提升：低",
+  "value": -0.0701155100946449,
   "source": "Sens!E45"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：新垂直：高",
-  "value": 377.794487456184,
+  "label": "敏感度：AI 提升：高",
+  "value": 373.878367255269,
   "source": "Sens!D46"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：新垂直：高",
-  "value": 0.0255643487046109,
+  "label": "敏感度相對基準：AI 提升：高",
+  "value": 0.0309510173660485,
   "source": "Sens!E46"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：分流比例爬升年數：低",
-  "value": 367.039477594008,
+  "label": "敏感度：新垂直：低",
+  "value": 348.009642571771,
   "source": "Sens!D47"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：分流比例爬升年數：低",
-  "value": -0.00363129879909552,
+  "label": "敏感度相對基準：新垂直：低",
+  "value": -0.0403807053709498,
   "source": "Sens!E47"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：分流比例爬升年數：高",
-  "value": 369.891300216461,
+  "label": "敏感度：新垂直：高",
+  "value": 374.491637136784,
   "source": "Sens!D48"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：分流比例爬升年數：高",
-  "value": 0.0041102848066108,
+  "label": "敏感度相對基準：新垂直：高",
+  "value": 0.0326420785871331,
   "source": "Sens!E48"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2027 AI 提升單次安裝淨收入：低",
-  "value": 361.639829067718,
+  "label": "敏感度：分流比例爬升年數：低",
+  "value": 359.968224303549,
   "source": "Sens!D49"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2027 AI 提升單次安裝淨收入：低",
-  "value": -0.0182892337557052,
+  "label": "敏感度相對基準：分流比例爬升年數：低",
+  "value": -0.00740551054184102,
   "source": "Sens!E49"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2027 AI 提升單次安裝淨收入：高",
-  "value": 379.324442005265,
+  "label": "敏感度：分流比例爬升年數：高",
+  "value": 365.071319752796,
   "source": "Sens!D50"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2027 AI 提升單次安裝淨收入：高",
-  "value": 0.0297175772263951,
+  "label": "敏感度相對基準：分流比例爬升年數：高",
+  "value": 0.00666602155492035,
   "source": "Sens!E50"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2027 AI 提升單次安裝淨收入：低",
-  "value": 354.373151223885,
+  "label": "敏感度：情境 A：FY2027 AI 提升單次安裝淨收入：低",
+  "value": 350.043339257358,
   "source": "Sens!D51"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2027 AI 提升單次安裝淨收入：低",
-  "value": -0.0380154234635981,
+  "label": "敏感度相對基準：情境 A：FY2027 AI 提升單次安裝淨收入：低",
+  "value": -0.0347728878274748,
   "source": "Sens!E51"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2027 AI 提升單次安裝淨收入：高",
-  "value": 380.358482575117,
+  "label": "敏感度：情境 A：FY2027 AI 提升單次安裝淨收入：高",
+  "value": 374.855651241599,
   "source": "Sens!D52"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2027 AI 提升單次安裝淨收入：高",
-  "value": 0.0325245931537448,
+  "label": "敏感度相對基準：情境 A：FY2027 AI 提升單次安裝淨收入：高",
+  "value": 0.0336458293910367,
   "source": "Sens!E52"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2027 AI 提升單次安裝淨收入：低",
-  "value": 365.075891986599,
+  "label": "敏感度：情境 B：FY2027 AI 提升單次安裝淨收入：低",
+  "value": 314.871856114594,
   "source": "Sens!D53"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2027 AI 提升單次安裝淨收入：低",
-  "value": -0.00896166613226568,
+  "label": "敏感度相對基準：情境 B：FY2027 AI 提升單次安裝淨收入：低",
+  "value": -0.131756504703999,
   "source": "Sens!E53"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2027 AI 提升單次安裝淨收入：高",
-  "value": 374.179558016168,
+  "label": "敏感度：情境 B：FY2027 AI 提升單次安裝淨收入：高",
+  "value": 404.476940767396,
   "source": "Sens!D54"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2027 AI 提升單次安裝淨收入：高",
-  "value": 0.0157512283975203,
+  "label": "敏感度相對基準：情境 B：FY2027 AI 提升單次安裝淨收入：高",
+  "value": 0.115325063192399,
   "source": "Sens!E54"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2027 新垂直增量：低",
-  "value": 361.56850465286,
+  "label": "敏感度：情境 C：FY2027 AI 提升單次安裝淨收入：低",
+  "value": 354.792845137086,
   "source": "Sens!D55"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2027 新垂直增量：低",
-  "value": -0.0184828516604109,
+  "label": "敏感度相對基準：情境 C：FY2027 AI 提升單次安裝淨收入：低",
+  "value": -0.0216763613965983,
   "source": "Sens!E55"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2027 新垂直增量：高",
-  "value": 379.487746677018,
+  "label": "敏感度：情境 C：FY2027 AI 提升單次安裝淨收入：高",
+  "value": 368.590346055544,
   "source": "Sens!D56"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2027 新垂直增量：高",
-  "value": 0.0301608855723017,
+  "label": "敏感度相對基準：情境 C：FY2027 AI 提升單次安裝淨收入：高",
+  "value": 0.0163695617024542,
   "source": "Sens!E56"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2027 新垂直增量：低",
-  "value": 351.575789600723,
+  "label": "敏感度：情境 A：FY2027 新垂直增量：低",
+  "value": 355.040940613384,
   "source": "Sens!D57"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2027 新垂直增量：低",
-  "value": -0.0456091667457367,
+  "label": "敏感度相對基準：情境 A：FY2027 新垂直增量：低",
+  "value": -0.020992250450113,
   "source": "Sens!E57"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2027 新垂直增量：高",
-  "value": 380.493507138184,
+  "label": "敏感度：情境 A：FY2027 新垂直增量：高",
+  "value": 375.196233722027,
   "source": "Sens!D58"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2027 新垂直增量：高",
-  "value": 0.0328911320596281,
+  "label": "敏感度相對基準：情境 A：FY2027 新垂直增量：高",
+  "value": 0.034584968655156,
   "source": "Sens!E58"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2027 新垂直增量：低",
-  "value": 363.952930939071,
+  "label": "敏感度：情境 B：FY2027 新垂直增量：低",
+  "value": 320.915225308055,
   "source": "Sens!D59"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2027 新垂直增量：低",
-  "value": -0.0120100663963438,
+  "label": "敏感度相對基準：情境 B：FY2027 新垂直增量：低",
+  "value": -0.115092214485615,
   "source": "Sens!E59"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2027 新垂直增量：高",
-  "value": 375.500504335239,
+  "label": "敏感度：情境 B：FY2027 新垂直增量：高",
+  "value": 390.855412191049,
   "source": "Sens!D60"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2027 新垂直增量：高",
-  "value": 0.0193370812788409,
+  "label": "敏感度相對基準：情境 B：FY2027 新垂直增量：高",
+  "value": 0.077764375081558,
   "source": "Sens!E60"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2032 累計分流：低",
-  "value": 368.826138483585,
+  "label": "敏感度：情境 C：FY2027 新垂直增量：低",
+  "value": 357.888682334919,
   "source": "Sens!D61"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2032 累計分流：低",
-  "value": 0.00121878708731527,
+  "label": "敏感度相對基準：情境 C：FY2027 新垂直增量：低",
+  "value": -0.01313974417497,
   "source": "Sens!E61"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2032 累計分流：高",
-  "value": 367.030245154993,
+  "label": "敏感度：情境 C：FY2027 新垂直增量：高",
+  "value": 370.417717846042,
   "source": "Sens!D62"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2032 累計分流：高",
-  "value": -0.0036563612619418,
+  "label": "敏感度相對基準：情境 C：FY2027 新垂直增量：高",
+  "value": 0.021408448601288,
   "source": "Sens!E62"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2032 累計分流：低",
-  "value": 370.558741449947,
+  "label": "敏感度：情境 A：FY2032 累計分流：低",
+  "value": 363.172763903995,
   "source": "Sens!D63"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2032 累計分流：低",
-  "value": 0.00592212684413673,
+  "label": "敏感度相對基準：情境 A：FY2032 累計分流：低",
+  "value": 0.0014308481528944,
   "source": "Sens!E63"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2032 累計分流：高",
-  "value": 364.014012554415,
+  "label": "敏感度：情境 A：FY2032 累計分流：高",
+  "value": 361.097153473692,
   "source": "Sens!D64"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2032 累計分流：高",
-  "value": -0.0118442536882762,
+  "label": "敏感度相對基準：情境 A：FY2032 累計分流：高",
+  "value": -0.00429254445868044,
   "source": "Sens!E64"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2032 累計分流：低",
-  "value": 369.996444269398,
+  "label": "敏感度：情境 B：FY2032 累計分流：低",
+  "value": 367.223759758281,
   "source": "Sens!D65"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2032 累計分流：低",
-  "value": 0.00439570980816817,
+  "label": "敏感度相對基準：情境 B：FY2032 累計分流：低",
+  "value": 0.0126012679019203,
   "source": "Sens!E65"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2032 累計分流：高",
-  "value": 365.678366621501,
+  "label": "敏感度：情境 B：FY2032 累計分流：高",
+  "value": 353.480420492458,
   "source": "Sens!D66"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2032 累計分流：高",
-  "value": -0.00732618301361376,
+  "label": "敏感度相對基準：情境 B：FY2032 累計分流：高",
+  "value": -0.0252953071316204,
   "source": "Sens!E66"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2029 起資料中心成本率：低",
-  "value": 369.149979730581,
+  "label": "敏感度：情境 C：FY2032 累計分流：低",
+  "value": 364.483876880734,
   "source": "Sens!D67"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2029 起資料中心成本率：低",
-  "value": 0.0020978894791881,
+  "label": "敏感度相對基準：情境 C：FY2032 累計分流：低",
+  "value": 0.00504617702889765,
   "source": "Sens!E67"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 A：FY2029 起資料中心成本率：高",
-  "value": 368.119560291722,
+  "label": "敏感度：情境 C：FY2032 累計分流：高",
+  "value": 359.60383532256,
   "source": "Sens!D68"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 A：FY2029 起資料中心成本率：高",
-  "value": -0.000699296493062329,
+  "label": "敏感度相對基準：情境 C：FY2032 累計分流：高",
+  "value": -0.00841029504816448,
   "source": "Sens!E68"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2029 起資料中心成本率：低",
-  "value": 368.772095507584,
+  "label": "敏感度：情境 A：FY2029 起資料中心成本率：低",
+  "value": 363.607713511241,
   "source": "Sens!D69"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2029 起資料中心成本率：低",
-  "value": 0.00107208153356897,
+  "label": "敏感度相對基準：情境 A：FY2029 起資料中心成本率：低",
+  "value": 0.0026302000795253,
   "source": "Sens!E69"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 B：FY2029 起資料中心成本率：高",
-  "value": 366.797443726846,
+  "label": "敏感度：情境 A：FY2029 起資料中心成本率：高",
+  "value": 362.335910558145,
   "source": "Sens!D70"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 B：FY2029 起資料中心成本率：高",
-  "value": -0.00428832613427943,
+  "label": "敏感度相對基準：情境 A：FY2029 起資料中心成本率：高",
+  "value": -0.000876733359841841,
   "source": "Sens!E70"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2029 起資料中心成本率：低",
-  "value": 368.912432277712,
+  "label": "敏感度：情境 B：FY2029 起資料中心成本率：低",
+  "value": 363.142844926427,
   "source": "Sens!D71"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2029 起資料中心成本率：低",
-  "value": 0.00145304100501265,
+  "label": "敏感度相對基準：情境 B：FY2029 起資料中心成本率：低",
+  "value": 0.00134834805911077,
   "source": "Sens!E71"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：情境 C：FY2029 起資料中心成本率：高",
-  "value": 367.681317887279,
+  "label": "敏感度：情境 B：FY2029 起資料中心成本率：高",
+  "value": 360.697926776389,
   "source": "Sens!D72"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：情境 C：FY2029 起資料中心成本率：高",
-  "value": -0.00188895330651551,
+  "label": "敏感度相對基準：情境 B：FY2029 起資料中心成本率：高",
+  "value": -0.00539339223643698,
   "source": "Sens!E72"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：LLM 生成互動式廣告素材任務數：低",
-  "value": 369.813444168762,
+  "label": "敏感度：情境 C：FY2029 起資料中心成本率：低",
+  "value": 363.318742066526,
   "source": "Sens!D73"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：LLM 生成互動式廣告素材任務數：低",
-  "value": 0.00389893607204139,
+  "label": "敏感度相對基準：情境 C：FY2029 起資料中心成本率：低",
+  "value": 0.00183337568151121,
   "source": "Sens!E73"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：LLM 生成互動式廣告素材任務數：高",
-  "value": 354.01437497818,
+  "label": "敏感度：情境 C：FY2029 起資料中心成本率：高",
+  "value": 361.78951629528,
   "source": "Sens!D74"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：LLM 生成互動式廣告素材任務數：高",
-  "value": -0.0389893607204243,
+  "label": "敏感度相對基準：情境 C：FY2029 起資料中心成本率：高",
+  "value": -0.0023833883859643,
   "source": "Sens!E74"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：LLM 素材任務數年成長倍數：低",
-  "value": 369.544295643928,
+  "label": "敏感度：LLM 生成互動式廣告素材任務數：低",
+  "value": 364.092617189859,
   "source": "Sens!D75"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：LLM 素材任務數年成長倍數：低",
-  "value": 0.00316830304074789,
+  "label": "敏感度相對基準：LLM 生成互動式廣告素材任務數：低",
+  "value": 0.00396729787543615,
   "source": "Sens!E75"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：LLM 素材任務數年成長倍數：高",
-  "value": 358.763339374798,
+  "label": "敏感度：LLM 生成互動式廣告素材任務數：高",
+  "value": 348.266302362016,
   "source": "Sens!D76"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：LLM 素材任務數年成長倍數：高",
-  "value": -0.0260977788150535,
+  "label": "敏感度相對基準：LLM 生成互動式廣告素材任務數：高",
+  "value": -0.0396729787543698,
   "source": "Sens!E76"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：素材生成任務相對一般聊天的 token 倍數：低",
-  "value": 369.614539184076,
+  "label": "敏感度：LLM 素材任務數年成長倍數：低",
+  "value": 363.822996298323,
   "source": "Sens!D77"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：素材生成任務相對一般聊天的 token 倍數：低",
-  "value": 0.00335898679314361,
+  "label": "敏感度相對基準：LLM 素材任務數年成長倍數：低",
+  "value": 0.00322383166616391,
   "source": "Sens!E77"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：素材生成任務相對一般聊天的 token 倍數：高",
-  "value": 363.589568427018,
+  "label": "敏感度：LLM 素材任務數年成長倍數：高",
+  "value": 353.023595991894,
   "source": "Sens!D78"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：素材生成任務相對一般聊天的 token 倍數：高",
-  "value": -0.0129964535734742,
+  "label": "敏感度相對基準：LLM 素材任務數年成長倍數：高",
+  "value": -0.0265549779894763,
   "source": "Sens!E78"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：軟體公司向模型商購買的市場價：低",
-  "value": 369.17509793884,
+  "label": "敏感度：素材生成任務相對一般聊天的 token 倍數：低",
+  "value": 363.893369191734,
   "source": "Sens!D79"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：軟體公司向模型商購買的市場價：低",
-  "value": 0.00216607559557969,
+  "label": "敏感度相對基準：素材生成任務相對一般聊天的 token 倍數：低",
+  "value": 0.00341788142247812,
   "source": "Sens!E79"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：軟體公司向模型商購買的市場價（上界：只動成本一邊）：高",
-  "value": 361.794671998211,
+  "label": "敏感度：素材生成任務相對一般聊天的 token 倍數：高",
+  "value": 357.858008318285,
   "source": "Sens!D80"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：軟體公司向模型商購買的市場價（上界：只動成本一邊）：高",
-  "value": -0.0178688957295158,
+  "label": "敏感度相對基準：素材生成任務相對一般聊天的 token 倍數：高",
+  "value": -0.0132243262514558,
   "source": "Sens!E80"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：其他營業成本率：低",
-  "value": 369.118639280824,
+  "label": "敏感度：軟體公司向模型商購買的市場價：低",
+  "value": 363.453170126108,
   "source": "Sens!D81"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他營業成本率：低",
-  "value": 0.00201281240948403,
+  "label": "敏感度相對基準：軟體公司向模型商購買的市場價：低",
+  "value": 0.00220405437524263,
   "source": "Sens!E81"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：其他營業成本率：高",
-  "value": 367.370286418551,
+  "label": "敏感度：軟體公司向模型商購買的市場價（上界：只動成本一邊）：高",
+  "value": 356.060016574404,
   "source": "Sens!D82"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：其他營業成本率：高",
-  "value": -0.00273328215789848,
+  "label": "敏感度相對基準：軟體公司向模型商購買的市場價（上界：只動成本一邊）：高",
+  "value": -0.0181821991318202,
   "source": "Sens!E82"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：銷售與行銷費用率：低",
-  "value": 369.036051480756,
+  "label": "敏感度：其他營業成本率：低",
+  "value": 363.559070557757,
   "source": "Sens!D83"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：銷售與行銷費用率：低",
-  "value": 0.00178861881693582,
+  "label": "敏感度相對基準：其他營業成本率：低",
+  "value": 0.0024960695526639,
   "source": "Sens!E83"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：銷售與行銷費用率：高",
-  "value": 366.063851614892,
+  "label": "敏感度：其他營業成本率：高",
+  "value": 361.424639779539,
   "source": "Sens!D84"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：銷售與行銷費用率：高",
-  "value": -0.00627974194761416,
+  "label": "敏感度相對基準：其他營業成本率：高",
+  "value": -0.0033895172451377,
   "source": "Sens!E84"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：研發費用率：低",
-  "value": 370.0703093668,
+  "label": "敏感度：銷售與行銷費用率：低",
+  "value": 363.458245406168,
   "source": "Sens!D85"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：研發費用率：低",
-  "value": 0.00459622467279508,
+  "label": "敏感度相對基準：銷售與行銷費用率：低",
+  "value": 0.0022180492077859,
   "source": "Sens!E85"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：研發費用率：高",
-  "value": 364.825250779981,
+  "label": "敏感度：銷售與行銷費用率：高",
+  "value": 359.829713083197,
   "source": "Sens!D86"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：研發費用率：高",
-  "value": -0.00964205902935245,
+  "label": "敏感度相對基準：銷售與行銷費用率：高",
+  "value": -0.007787448348478,
   "source": "Sens!E86"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：一般管理費用率：低",
-  "value": 369.866172252644,
+  "label": "敏感度：研發費用率：低",
+  "value": 364.72089204474,
   "source": "Sens!D87"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：一般管理費用率：低",
-  "value": 0.00404207220769304,
+  "label": "敏感度相對基準：研發費用率：低",
+  "value": 0.00569973456488726,
   "source": "Sens!E87"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：一般管理費用率：高",
-  "value": 368.117819390371,
+  "label": "敏感度：研發費用率：高",
+  "value": 358.317599710085,
   "source": "Sens!D88"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：一般管理費用率：高",
-  "value": -0.000704022359689582,
+  "label": "敏感度相對基準：研發費用率：高",
+  "value": -0.0119570258285205,
   "source": "Sens!E88"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：股票薪酬率：低",
-  "value": 368.377165151437,
+  "label": "敏感度：一般管理費用率：低",
+  "value": 364.471676598115,
   "source": "Sens!D89"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：一般管理費用率：低",
+  "value": 0.00501253535588364,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：一般管理費用率：高",
+  "value": 362.337245819896,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：一般管理費用率：高",
+  "value": -0.000873051441920847,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬率：低",
+  "value": 362.653861296419,
+  "source": "Sens!D91"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬率：低",
   "value": 0.0,
-  "source": "Sens!E89"
+  "source": "Sens!E91"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：股票薪酬率：高",
-  "value": 368.377165151437,
-  "source": "Sens!D90"
+  "value": 362.653861296419,
+  "source": "Sens!D92"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬率：高",
   "value": 0.0,
-  "source": "Sens!E90"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：折舊攤銷與註銷：低",
-  "value": 368.191311685665,
-  "source": "Sens!D91"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：折舊攤銷與註銷：低",
-  "value": -0.000504519507052548,
-  "source": "Sens!E91"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：折舊攤銷與註銷：高",
-  "value": 368.563018617208,
-  "source": "Sens!D92"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：折舊攤銷與註銷：高",
-  "value": 0.000504519507051882,
   "source": "Sens!E92"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：資本支出率：低",
-  "value": 368.802380336709,
+  "label": "敏感度：折舊攤銷與註銷：低",
+  "value": 362.46765657534,
   "source": "Sens!D93"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出率：低",
-  "value": 0.00115429300591297,
+  "label": "敏感度相對基準：折舊攤銷與註銷：低",
+  "value": -0.000513450264705173,
   "source": "Sens!E93"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：資本支出率：高",
-  "value": 367.633038577211,
+  "label": "敏感度：折舊攤銷與註銷：高",
+  "value": 362.840066017498,
   "source": "Sens!D94"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出率：高",
-  "value": -0.00202001276034514,
+  "label": "敏感度相對基準：折舊攤銷與註銷：高",
+  "value": 0.000513450264705062,
   "source": "Sens!E94"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：營運資金增加 ÷ 營收增量：低",
-  "value": 369.351822814332,
+  "label": "敏感度：資本支出率：低",
+  "value": 363.153201548104,
   "source": "Sens!D95"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量：低",
-  "value": 0.00264581454850688,
+  "label": "敏感度相對基準：資本支出率：低",
+  "value": 0.0013769059287001,
   "source": "Sens!E95"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：營運資金增加 ÷ 營收增量：高",
-  "value": 366.567086634632,
+  "label": "敏感度：資本支出率：高",
+  "value": 361.780015855971,
   "source": "Sens!D96"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量：高",
-  "value": -0.00491365559008128,
+  "label": "敏感度相對基準：資本支出率：高",
+  "value": -0.00240958537522307,
   "source": "Sens!E96"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：同業中位 P/S 覆寫：低",
-  "value": 368.377165151437,
+  "label": "敏感度：營運資金增加 ÷ 營收增量：低",
+  "value": 364.061530114712,
   "source": "Sens!D97"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量：低",
+  "value": 0.0038815768106284,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加 ÷ 營收增量：高",
+  "value": 360.039619205303,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量：高",
+  "value": -0.007208642648311,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：同業中位 P/S 覆寫：低",
+  "value": 362.653861296419,
+  "source": "Sens!D99"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：同業中位 P/S 覆寫：低",
   "value": 0.0,
-  "source": "Sens!E97"
+  "source": "Sens!E99"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
   "label": "敏感度：同業中位 P/S 覆寫：高",
-  "value": 368.377165151437,
-  "source": "Sens!D98"
+  "value": 362.653861296419,
+  "source": "Sens!D100"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
   "label": "敏感度相對基準：同業中位 P/S 覆寫：高",
   "value": 0.0,
-  "source": "Sens!E98"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：相對倍數調整係數：低",
-  "value": 185.103643490383,
-  "source": "Sens!D99"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數調整係數：低",
-  "value": -0.497515967325802,
-  "source": "Sens!E99"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖1",
-  "label": "敏感度：相對倍數調整係數：高",
-  "value": 1239.01329812889,
-  "source": "Sens!D100"
- },
- {
-  "page": "AppLovin",
-  "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數調整係數：高",
-  "value": 2.36343675813766,
   "source": "Sens!E100"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：目標價中 DCF 的權重：低",
-  "value": 409.751816423939,
+  "label": "敏感度：同業中位營收年增：低",
+  "value": 394.977623755606,
   "source": "Sens!D101"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：目標價中 DCF 的權重：低",
-  "value": 0.112316004319903,
+  "label": "敏感度相對基準：同業中位營收年增：低",
+  "value": 0.0891311686125047,
   "source": "Sens!E101"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：目標價中 DCF 的權重：高",
-  "value": 327.002513878935,
+  "label": "敏感度：同業中位營收年增：高",
+  "value": 338.762849115975,
   "source": "Sens!D102"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：目標價中 DCF 的權重：高",
-  "value": -0.112316004319901,
+  "label": "敏感度相對基準：同業中位營收年增：高",
+  "value": -0.065878278794656,
   "source": "Sens!E102"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：相對倍數只用 PS 讀數（ps_only）：低",
-  "value": 266.04783321377,
+  "label": "敏感度：相對倍數的成長率取法：高",
+  "value": 430.63233368597,
   "source": "Sens!D103"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數只用 PS 讀數（ps_only）：低",
-  "value": -0.277784134354799,
+  "label": "敏感度相對基準：相對倍數的成長率取法：高",
+  "value": 0.187447259341293,
   "source": "Sens!E103"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：相對倍數只用 PSG 讀數（psg_only）：高",
-  "value": 549.097596642971,
+  "label": "敏感度：相對倍數調整係數：低",
+  "value": 221.575561140363,
   "source": "Sens!D104"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數只用 PSG 讀數（psg_only）：高",
-  "value": 0.490585325551441,
+  "label": "敏感度相對基準：相對倍數調整係數：低",
+  "value": -0.389016401622549,
   "source": "Sens!E104"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝資料庫最近一季中位（G7 對照）：低",
-  "value": 408.738792422852,
+  "label": "敏感度：相對倍數調整係數：高",
+  "value": 848.410302411797,
   "source": "Sens!D105"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（G7 對照）：低",
-  "value": 0.109566040161102,
+  "label": "敏感度相對基準：相對倍數調整係數：高",
+  "value": 1.3394492461183,
   "source": "Sens!E105"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：成本聯動上界：價格與任務 token 倍數同取高值：高",
-  "value": 337.259595814115,
+  "label": "敏感度：目標價中 DCF 的權重：低",
+  "value": 378.485303707025,
   "source": "Sens!D106"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：成本聯動上界：價格與任務 token 倍數同取高值：高",
-  "value": -0.0844720364915385,
+  "label": "敏感度相對基準：目標價中 DCF 的權重：低",
+  "value": 0.0436544156844536,
   "source": "Sens!E106"
  },
  {
   "page": "AppLovin",
   "fig": "圖1",
-  "label": "敏感度：路由到便宜模型：價格取低層、任務 token 取高倍數：高",
-  "value": 366.78129957663,
+  "label": "敏感度：目標價中 DCF 的權重：高",
+  "value": 346.822418885813,
   "source": "Sens!D107"
  },
  {
   "page": "AppLovin",
   "fig": "圖3",
-  "label": "敏感度相對基準：路由到便宜模型：價格取低層、任務 token 取高倍數：高",
-  "value": -0.00433215119115926,
+  "label": "敏感度相對基準：目標價中 DCF 的權重：高",
+  "value": -0.0436544156844534,
   "source": "Sens!E107"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PS 讀數（ps_only）：低",
+  "value": 311.6704773957,
+  "source": "Sens!D108"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PS 讀數（ps_only）：低",
+  "value": -0.140584147424939,
+  "source": "Sens!E108"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PSG 讀數（psg_only）：高",
+  "value": 643.856859835497,
+  "source": "Sens!D109"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PSG 讀數（psg_only）：高",
+  "value": 0.775403293746358,
+  "source": "Sens!E109"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（G7 對照）：低",
+  "value": 378.273560926331,
+  "source": "Sens!D110"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（G7 對照）：低",
+  "value": 0.0430705454895048,
+  "source": "Sens!E110"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：成本聯動上界：價格與任務 token 倍數同取高值：高",
+  "value": 331.482629430224,
+  "source": "Sens!D111"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本聯動上界：價格與任務 token 倍數同取高值：高",
+  "value": -0.0859531227787393,
+  "source": "Sens!E111"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖1",
+  "label": "敏感度：路由到便宜模型：價格取低層、任務 token 取高倍數：高",
+  "value": 361.055243637041,
+  "source": "Sens!D112"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "圖3",
+  "label": "敏感度相對基準：路由到便宜模型：價格取低層、任務 token 取高倍數：高",
+  "value": -0.00440810875048525,
+  "source": "Sens!E112"
  },
  {
   "page": "AppLovin",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 23.95472103075261,
+  "value": 22.636656687916485,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "另一種算法：加權結果（Val!B86）",
+  "value": 430.63233368597,
+  "source": "Val!B86"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "u0_B（In!E53）",
+  "value": 0.1525,
+  "source": "In!E53"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "e0_B（In!E56）",
+  "value": 0.1,
+  "source": "In!E56"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "營收（PL!G8）",
+  "value": 11125.0892061794,
+  "source": "PL!G8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "Q4 營收（Recon!B14）",
+  "value": 2457.916875,
+  "source": "Recon!B14"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "營收年增率（PL!L9）",
+  "value": 0.124986709423813,
+  "source": "PL!L9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "營業利益率（PL!G29）",
+  "value": 0.776758644138519,
+  "source": "PL!G29"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "現價要求的情境 B FY2027 營收年增（Recon!C37）",
+  "value": 0.543990394645723,
+  "source": "Recon!C37"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "FY2027 營收年增：財報後共識（Recon!F8）",
+  "value": 0.26,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "β（Blume（Val!B17）",
+  "value": 2.0251,
+  "source": "Val!B17"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "WACC（Val!B25）",
+  "value": 0.149787964686303,
+  "source": "Val!B25"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "本公司現行 P/S（Val!B102）",
+  "value": 2.9279298806508,
+  "source": "Val!B102"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "pe_rel（In!E105）",
+  "value": 1.64241666392656,
+  "source": "In!E105"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：現價（US$）",
-  "value": 491.709991,
+  "value": 496.48999,
   "source": "RevDCF!B6"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：股權市值（現價 × 評價日股數；US$M）",
-  "value": 163700.430980134,
+  "value": 165291.866046477,
   "source": "RevDCF!B7"
  },
  {
@@ -2138,105 +2313,105 @@
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：現價隱含企業價值 EV（US$M）",
-  "value": 163656.719980134,
+  "value": 165248.155046477,
   "source": "RevDCF!B9"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：明確期 FCFF 現值（模型，情境 B；US$M）",
-  "value": 37505.1567688644,
+  "value": 43679.1624226129,
   "source": "RevDCF!B10"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：現價隱含的終值（FY2032 年底；US$M）",
-  "value": 301788.536351906,
+  "value": 290859.871485531,
   "source": "RevDCF!B11"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：模型終值（情境 B；US$M）",
-  "value": 88992.4053348063,
+  "value": 113156.278425077,
   "source": "RevDCF!B12"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 NOPAT（US$M）",
-  "value": 43881.3450201512,
+  "value": 42298.3574356673,
   "source": "RevDCF!B13"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：模型 FY2032 NOPAT（US$M）",
-  "value": 12939.876676151,
+  "value": 16455.7753755037,
   "source": "RevDCF!B14"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：隱含 NOPAT ÷ 模型 NOPAT（1＝現價與模型一致）",
-  "value": 3.39117181085869,
+  "value": 2.57042627712536,
   "source": "RevDCF!B15"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：模型 FY2032 營收（US$M）",
-  "value": 20400.3568982095,
+  "value": 25846.5891560827,
   "source": "RevDCF!B16"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：隱含 FY2032 營收（同利潤率；US$M）",
-  "value": 69181.1152446648,
+  "value": 66436.7519408585,
   "source": "RevDCF!B17"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：模型營收年複合成長（FY2026–FY2032）",
-  "value": 0.159177781070779,
+  "value": 0.205806517928529,
   "source": "RevDCF!B18"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：隱含營收年複合成長（FY2026–FY2032）",
-  "value": 0.42082856672216,
+  "value": 0.411275555165941,
   "source": "RevDCF!B19"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：折現率 WACC（模型）",
-  "value": 0.149766409013138,
+  "value": 0.149787964686303,
   "source": "RevDCF!B20"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：現價 ÷ 目標時點每股 TTM 營收（情境 B；倍＝現價隱含 P/S）",
-  "value": 15.811226857569,
+  "value": 14.8657747444297,
   "source": "RevDCF!B21"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：Comparable 採用 P/S（倍）",
-  "value": 15.2724368221787,
+  "value": 12.1238270881067,
   "source": "RevDCF!B22"
  },
  {
   "page": "AppLovin",
   "fig": "表4",
   "label": "RevDCF：現價隱含 P/S 相對採用 P/S",
-  "value": 0.0352785898978356,
+  "value": 0.226161890663458,
   "source": "RevDCF!B23"
  },
  {
@@ -2271,28 +2446,28 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 10425.2462843156,
+  "value": 11125.0892061794,
   "source": "PL!G8"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 12482.7704567701,
+  "value": 14029.7774370048,
   "source": "PL!H8"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 14534.0048411135,
+  "value": 17022.3125641517,
   "source": "PL!I8"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 16547.2538031141,
+  "value": 20022.6314869844,
   "source": "PL!J8"
  },
  {
@@ -2327,28 +2502,28 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.886675881723424,
+  "value": 0.886728108820245,
   "source": "PL!G23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.8862457937963,
+  "value": 0.886398707229439,
   "source": "PL!H23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.885376914156566,
+  "value": 0.885725127455474,
   "source": "PL!I23"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.88357445909098,
+  "value": 0.884300782512005,
   "source": "PL!J23"
  },
  {
@@ -2383,28 +2558,28 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 8097.35568826805,
+  "value": 8641.50920771197,
   "source": "PL!G28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 9690.07922736134,
+  "value": 10893.1294685266,
   "source": "PL!H28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 11269.7756245028,
+  "value": 13205.1553651454,
   "source": "PL!I28"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 12801.0381858466,
+  "value": 15504.1506257466,
   "source": "PL!J28"
  },
  {
@@ -2439,28 +2614,28 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.776706417041698,
+  "value": 0.776758644138519,
   "source": "PL!G29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.776276329114573,
+  "value": 0.776429242547712,
   "source": "PL!H29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.77540744947484,
+  "value": 0.775755662773748,
   "source": "PL!I29"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.773604994409254,
+  "value": 0.774331317830279,
   "source": "PL!J29"
  },
  {
@@ -2495,28 +2670,28 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "EBITDA FY2027",
-  "value": 8676.30743338982,
+  "value": 9250.2632690572,
   "source": "PL!G41"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EBITDA FY2028",
-  "value": 10356.6491852409,
+  "value": 11625.5776253341,
   "source": "PL!H41"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EBITDA FY2029",
-  "value": 12023.6959489586,
+  "value": 14065.0385154104,
   "source": "PL!I41"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EBITDA FY2030",
-  "value": 13640.6912945139,
+  "value": 16491.8002369074,
   "source": "PL!J41"
  },
  {
@@ -2551,28 +2726,28 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 6664.4899503872,
+  "value": 7116.13737152566,
   "source": "PL!G34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 8020.90249733129,
+  "value": 9021.38570931845,
   "source": "PL!H34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 9373.58722976517,
+  "value": 10986.6465081455,
   "source": "PL!I34"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 10693.1652908796,
+  "value": 12951.3417842189,
   "source": "PL!J34"
  },
  {
@@ -2593,35 +2768,35 @@
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋） FY2026",
-  "value": 16.3506680962985,
+  "value": 16.3504801862304,
   "source": "PL!F38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋） FY2027",
-  "value": 20.5266423419731,
+  "value": 21.9330087850397,
   "source": "PL!G38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋） FY2028",
-  "value": 25.562083889013,
+  "value": 28.8512701414053,
   "source": "PL!H38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋） FY2029",
-  "value": 31.0402192459877,
+  "value": 36.7064278822986,
   "source": "PL!I38"
  },
  {
   "page": "AppLovin",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋） FY2030",
-  "value": 36.9298971597517,
+  "value": 45.4967208381853,
   "source": "PL!J38"
  },
  {
@@ -2649,7 +2824,7 @@
   "page": "AppLovin",
   "fig": "表8",
   "label": "營收 模型",
-  "value": 10425.2462843156,
+  "value": 11125.0892061794,
   "source": "Recon!D6"
  },
  {
@@ -2663,14 +2838,14 @@
   "page": "AppLovin",
   "fig": "表8",
   "label": "營收 說明",
-  "value": "財報前共識（四季相加 10,490 為推導值）；財報後未取得官方彙總（未找到）",
+  "value": "財報前共識（四季相加 10,490 為推導值）；財報後的年增預期見下方成長率一列",
   "source": "Recon!H6"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "營收 模型",
-  "value": 12482.7704567701,
+  "value": 14029.7774370048,
   "source": "Recon!D7"
  },
  {
@@ -2690,58 +2865,100 @@
  {
   "page": "AppLovin",
   "fig": "表8",
+  "label": "FY2027 營收年增：財報後共識 模型",
+  "value": 0.323018829,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 營收年增：財報後共識 對照",
+  "value": 0.26,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 營收年增：財報後共識 說明",
+  "value": "財報後共識（247wallst 2026-12-21 轉述，Interested-party，二手；https://247wallst.com/investing/2026/12/21/applovin-has-lost-27-in-2026-the-bull-case-for-655-rests-on-one-profit-margin-number/）。差＝情境 B − 共識（百分點）；本模型高於共識，FY2027 AI 提升的上修沒有共識支持",
+  "source": "Recon!H8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘（US$）：財報後共識 模型",
+  "value": 21.9330087850397,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘（US$）：財報後共識 對照",
+  "value": 20.8357,
+  "source": "Recon!F9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘（US$）：財報後共識 說明",
+  "value": "同上來源（年增 28%；90 天前為 20.02）；頁面未載 GAAP 或 non-GAAP，本模型為 GAAP 稀釋",
+  "source": "Recon!H9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
   "label": "Q4 營收 模型",
   "value": 2457.916875,
-  "source": "Recon!B12"
+  "source": "Recon!B14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 營收 對照",
   "value": 2365.0,
-  "source": "Recon!C12"
+  "source": "Recon!C14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 營收 對照上緣",
   "value": 2395.0,
-  "source": "Recon!D12"
+  "source": "Recon!D14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 營收 說明",
   "value": "基準取介於指引與歷史 Q4 季增之間；公司近年指引多被超越（Q3 指引 2,055–2,085，實際 2,184.8）",
-  "source": "Recon!F12"
+  "source": "Recon!F14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 模型",
   "value": 2049.22829598337,
-  "source": "Recon!B14"
+  "source": "Recon!B16"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 對照",
   "value": 1995.0,
-  "source": "Recon!C14"
+  "source": "Recon!C16"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 對照上緣",
   "value": 2025.0,
-  "source": "Recon!D14"
+  "source": "Recon!D16"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 說明",
   "value": "公司定義含其他調整；本模型＝營業利益＋折舊攤銷＋股票薪酬",
-  "source": "Recon!F14"
+  "source": "Recon!F16"
  },
  {
   "page": "AppLovin",
@@ -2749,5 +2966,201 @@
   "label": "核對格數",
   "value": 118.0,
   "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "FY2027 營收年增：財報後共識（Recon!F8）",
+  "value": 0.26,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "FY2027 每股盈餘（US$）：財報後共識（Recon!F9）",
+  "value": 20.8357,
+  "source": "Recon!F9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "FY2027 每股盈餘（US$）：財報後共識（Recon!D9）",
+  "value": 21.9330087850397,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "WACC（Val!B25）",
+  "value": 0.149787964686303,
+  "source": "Val!B25"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "另一種算法：加權結果（Val!B86）",
+  "value": 430.63233368597,
+  "source": "Val!B86"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "對照：相對倍數 1.00（Val!B60）",
+  "value": 498.844813999292,
+  "source": "Val!B60"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "對照目標價：以相對倍數 1.00（Val!B62）",
+  "value": 410.960034634598,
+  "source": "Val!B62"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "另一種算法：加權結果（Val!B86）",
+  "value": 430.63233368597,
+  "source": "Val!B86"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "u0_B（In!E53）",
+  "value": 0.1525,
+  "source": "In!E53"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "u0_B（In!F53）",
+  "value": 0.215,
+  "source": "In!F53"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "敏感度 u0_B 高",
+  "value": 404.476940767396,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "本公司 TTM 營收年增（Recon!B67）",
+  "value": 0.5782876154209646,
+  "source": "Recon!B67"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "對照：相對倍數 1.00（Val!B60）",
+  "value": 498.844813999292,
+  "source": "Val!B60"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "對照目標價：以相對倍數 1.00（Val!B62）",
+  "value": 410.960034634598,
+  "source": "Val!B62"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "WACC（Val!B25）",
+  "value": 0.149787964686303,
+  "source": "Val!B25"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "pg_peer（In!E103）",
+  "value": 0.2155640143666121,
+  "source": "In!E103"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "DCF 目標價（情境加權（Val!B9）",
+  "value": 323.075255269903,
+  "source": "Val!B9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "Comparable 目標價（Val!B10）",
+  "value": 402.232467322934,
+  "source": "Val!B10"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "為什麼",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "為什麼",
+  "label": "β（Blume（Val!B17）",
+  "value": 2.0251,
+  "source": "Val!B17"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "為什麼",
+  "label": "本公司現行 P/S（Val!B102）",
+  "value": 2.9279298806508,
+  "source": "Val!B102"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "為什麼",
+  "label": "pe_rel（In!E105）",
+  "value": 1.64241666392656,
+  "source": "In!E105"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "風險",
+  "label": "敏感度 u0_B 高",
+  "value": 404.476940767396,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "風險",
+  "label": "敏感度 ginst0 高",
+  "value": 419.353093785551,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "風險",
+  "label": "敏感度 beta 低",
+  "value": 395.752656751462,
+  "source": "Sens!D13"
  }
 ]

@@ -100,21 +100,21 @@
  {
   "page": "Panasonic",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
+  "label": "同業比較 樂觀（A）",
   "value": 5450.96295846067,
   "source": "Val!B29"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
+  "label": "同業比較 基準（B）",
   "value": 4091.21733137408,
   "source": "Val!C29"
  },
  {
   "page": "Panasonic",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
+  "label": "同業比較 保守（C）",
   "value": 2774.19101161491,
   "source": "Val!D29"
  },

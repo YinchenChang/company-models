@@ -1,4 +1,6 @@
+# 2026-12-24 補 2026-09-30：收盤 512.90 日圓（https://finance.yahoo.com/quote/4689.T/history/ ，單一來源；旁證 StockAnalysis 2026-09-25 收盤 512.30）× 流通股 6,863.237 百萬（公司半期申報封面 2026-09-30：發行 6,888.742 − 庫藏 25.506，https://www.lycorp.co.jp/en/ir/news/manual_20261105153006/main/0/link/pdfFile.pdf ）÷ TTM 營收 2,158,667 百萬日圓（公司：FY2025 2,036,366＋H1 FY2026 1,117,668−H1 FY2025 995,367；與 https://stockanalysis.com/quote/tyo/4689/financials/?p=quarterly 四季加總 499,990＋541,009＋553,987＋563,681 同值）（Derived）
 # LYCORP JPY millions; FY Mar; 4689.T (Z Holdings/LY Corp); source https://stockanalysis.com/quote/tyo/4689/financials/ratios/?p=quarterly ; fetched 2026-11-17
+2026-09-30,3520154,1.63
 2026-06-30,2975434,1.42
 2026-03-31,2623329,1.29
 2025-12-31,2858122,1.44

@@ -1,13 +1,13 @@
 #!/bin/bash
-# SAP 個股模型 v0.2：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# SAP 個股模型 v0.3：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/sap/make_v02.sh            # 沿用已提交的敏感度與反解
 #   SENS=1 bash software_ai/sap/make_v02.sh     # 改了輸入或公式後重跑敏感度與反解（整本重算）
 #   WD=/tmp/g14/sap/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" software_ai/sap/dist
-S=software_ai/sap/data/sens_v02_20261203.json; K=software_ai/sap/data/kreq_v02.json
-OUT=software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx
+S=software_ai/sap/data/sens_v03_20261224.json; K=software_ai/sap/data/kreq_v03.json
+OUT=software_ai/sap/dist/20261224_SAP個股模型_v0.3.xlsx
 # Tokenomics 重現檢查：找不到 clone 就失敗，不得靜默略過
 TKD="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
 if [ ! -d "$TKD" ]; then echo "失敗：找不到 Tokenomics clone：$TKD（設 TOKENOMICS_DIR）；--check 不得略過" >&2; exit 1; fi

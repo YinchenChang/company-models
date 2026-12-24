@@ -8,7 +8,7 @@
    "own_ps": 46.0759,
    "groups": {
     "all": {
-     "peer_median_ps": 13.5598,
+     "peer_median_ps": 13.09025,
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
@@ -17,9 +17,9 @@
      "peers": {
       "PANW": 32.745,
       "FTNT": 18.5903,
-      "ZS": 13.97,
-      "OKTA": 13.1496,
-      "S": 10.8789,
+      "ZS": 13.4173,
+      "OKTA": 12.7632,
+      "S": 10.3465,
       "CHKP": 6.8409
      },
      "db_last_quarter": {
@@ -27,7 +27,7 @@
       "median": 7.66,
       "n_peers": 6
      },
-     "change_vs_db": 0.7702088772845952,
+     "change_vs_db": 0.7089099216710182,
      "note": ""
     }
    }

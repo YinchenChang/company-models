@@ -93,7 +93,7 @@ f("FY2027 指引（Q3 更新）", "營收 3,714–3,717；非 GAAP 營業利益�
 f("Q3 FY2027 指引（2026-11-05 投資人日重申）", "營收 932–935；非 GAAP 營業利益 417–420", "US$M", "Q3 FY2027", "實績 953.4／435.4，均高於指引上緣", f"{HI.IDAY}", I)
 f("同業 P/S（中位；G14）", HI.PP["peer_median_ps"], "倍", HI.PPD, f"{HI.PP_N} 家；市值（收盤×股數）÷最新 TTM 營收；逾期 {HI.PP['n_stale']} 家（{HI.PP_STALE}）", f"{SRC['PSJ'][0]}｜groups.all.peer_median_ps", D)
 f("VEEV 現價日 P/S", HI.PP_OWN, "倍", HI.PPD, "市值 270.53×163.769＝44,304 ÷ 近四季營收 3,600.3；StockAnalysis 比率頁 Current 12.31 一致", f"{SRC['PSJ'][0]}｜own_ps", D)
-f("相對倍數 geo_base／ps_only／psg_only", f"{HI.RM['geo_base']:.4f}／{HI.RM['sens']['ps_only']:.4f}／{HI.RM['sens']['psg_only']:.4f}", "x", "窗口至 " + HI.RM_GEN, f"P/S 與 PSG 兩讀數相差 {HI.RM['divergence']:.1%}（{'超過' if HI.RM['divergence_gt_30pct'] else '未達'} 30% 旗標）", f"{SRC['RELJ'][0]}", D)
+f("相對倍數 geo_base／ps_only／psg_only（工具版，成長比用過去四季；只作對照）", f"{HI.RM['geo_base']:.4f}／{HI.RM['sens']['ps_only']:.4f}／{HI.RM['sens']['psg_only']:.4f}", "x", "窗口至 " + HI.RM_GEN, f"P/S 與 PSG 兩讀數相差 {HI.RM['divergence']:.1%}（{'超過' if HI.RM['divergence_gt_30pct'] else '未達'} 30% 旗標）", f"{SRC['RELJ'][0]}", D)
 f("無風險利率（美國 10 年期）", 0.0498, "比率", "2026-12-18", "12-17 4.99%、12-16 4.90%", f"{SRC['UST'][0]}", V)
 f("賣方平均目標價（對照）", 325.51, "US$", "2026-11-29 頁面", "30 位；Buy；早於 Q3 財報；只作對照", f"{SRC['SAS'][0]}｜analyst price targets", I, INC_SELL)
 

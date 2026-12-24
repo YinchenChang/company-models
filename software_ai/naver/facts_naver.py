@@ -99,7 +99,7 @@ SINGLE = {
   "px": ("股價（收盤）", PXC["close"], "韓元", PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXC['source']}）", "Verified", ""),
   "fx": ("韓元兌美元", PXFX["rate"], "韓元/US$", PXFX["date"], "收盤（Yahoo Finance 日線）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXFX['source']}）", "Verified", ""),
   "sh": ("流通股數（扣庫藏）", 149.86, "百萬股", "2026-10", "第二來源（StockAnalysis）；法定申報封面股數未取得（未找到）", "https://stockanalysis.com/quote/krx/035420/statistics/", "Derived", ""),
-  "nv_sh": ("NVIDIA 新發行股數（暫定）", 7.241564, "百萬股", "2026-11", "每股 204,500 韓元，共約 1 兆韓元；繳款日 2026-11-06、上市日 2026-11-27", BRK + "（Naver 新聞稿）；3Q26 簡報", "Verified", ""),
+  "nv_sh": ("NVIDIA 新發行股數（定案）", 6.558435, "百萬股", "2026-11", "每股 204,500 韓元，共 1,341.2 十億韓元，持股 4.13%；2026-11-06 全額繳款、2026-11-27 上市。原公告 7,241,564 股，因匯率變動調整", "https://www.inews24.com/view/2023614 ；https://www.topstarnews.net/news/articleView.html?idxno=16287105", "Verified", ""),
   "nv_px": ("NVIDIA 認購價", 204500, "韓元", "2026-11", "每股發行價（事件價）", BRK, "Verified", ""),
   "debt": ("借款（有息負債，公司定義）", 2996.3, "十億韓元", "2026-09-30", "借款合計；租賃負債另列（FY2025 期末 1,187.8）", DECK["3Q26"], "Verified", ""),
   "nci": ("非控制權益（合併財務狀況表帳面值）", 1490.231, "十億韓元", "2026-06-30", "最近可得季末（3Q26 合併財務狀況表尚未於公開頁面取得）；StockAnalysis 季表 1,490,231 百萬韓元（2Q26）；同來源 3Q25 1,561,242、4Q25 1,371,056 百萬韓元與 Naver 官方合併財務報表（navercorp.com/api/article/download/de889222-5edf-4f6a-ab3d-4e6c2c271981、fb35768c-b7e8-42de-b316-47997bf32590）逐位一致", "https://stockanalysis.com/quote/krx/035420/financials/balance-sheet/?p=quarterly", "Verified", ""),

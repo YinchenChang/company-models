@@ -116,7 +116,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
                 "row_fmt": {str(VR["tvsh"]): {c: "p1" for c in "BCD"}, str(VR["shr"]): {c: "n2" for c in "BCD"}, str(VR["shv"]): {c: "n2" for c in "BCD"}, str(VR["shvf"]): {c: "n2" for c in "BCD"}, str(VR["nonop_ps"]): {c: "n2" for c in "BCD"}, str(VR["dcf12"]): {c: "n2" for c in "BCD"}}}},
     {"type": "note", "parts": ["@README!A44"]}, {"type": "note", "parts": ["@README!A45"]},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("ps_med", "n2"), ("rel", "n2"), ("ps_x", "n2"), ("ttm_el", "n2"))]},
-    {"type": "table", "caption": "Comparable 主腿：同業中位 P/S 乘相對倍數乘 TTM 營收，扣非控制權益（百萬人民幣；每股為港元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
+    {"type": "table", "caption": "Comparable 主腿：同業中位 P/S 乘相對倍數乘 TTM 營收（市值口徑，不扣非控制權益；百萬人民幣；每股為港元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['ttm_t']}-{VR['ps_ps']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"],
                 "row_fmt": {str(VR["ps_eq"]): {c: "n0" for c in "BCD"}, str(VR["ps_ps"]): {c: "n2" for c in "BCD"}}}},
     {"type": "table", "caption": "同業逐家：P/S 主腿（TTM 營收口徑，現價日口徑；資料日與逾期旗標）", "head": ["同業", "P/S（TTM）", "P/S 資料日", "會計準則與計價", "逾期", "群組", "TTM 營收季末"],
@@ -169,7 +169,7 @@ drivers = {"id": "drivers", "title": "驅動因子：分部營收與利益率", 
               for k, f in (("h_cne", "p1"), ("h_cloud", "p1"), ("cne28", "p1"), ("cne33", "p1"), ("qc28", "p1"), ("qc33", "p1"), ("intl28", "p1"), ("ail28", "p0"), ("cl_sh", "p0"), ("mo28", "p1"), ("tax", "p1"), ("hc_l", "n2"), ("hc_u", "n2"),
                            ("beta", "n2"), ("erp", "p1"), ("g_tv", "p1"), ("rel_adj", "n2"), ("w_dcf", "p0"))]}]}
 kl = {"id": "capex", "title": "AI 模組：雲端資本支出、折舊與 Tokenomics 對照", "blocks": [
-    {"type": "note", "parts": ["資本支出 FY2027E＝上半年實績＋下半年假設；FY2028E 為絕對值假設；FY2029E 起雲端資本支出＝雲營收 x 資本密集度（由 FY2029 值線性走到 FY2033 值），非雲端＝營收 x 非雲端占比。折舊分雲端（年限 life）與非雲端（life_nc）兩池，隨資本支出滾動。雲端回本比＝雲營收 ÷（近五年雲端資本支出 x Tokenomics 年持有成本率 IF_HoldEcon ÷ IF_CapexTotal）；Tokenomics 為美國 GPU 架構（輝達機櫃基準）口徑，套到阿里雲為 Analogy。"]},
+    {"type": "note", "parts": ["資本支出 FY2027E＝上半年實績＋下半年假設；FY2028E 起雲端資本支出＝雲營收 x 資本密集度（由 FY2028 值線性走到 FY2033 值；FY2028 值依公司投資高峰在 2027–2028 年的說法設定），非雲端＝營收 x 非雲端占比。折舊分雲端（年限 life）與非雲端（life_nc）兩池，隨資本支出滾動。雲端回本比＝雲營收 ÷（近五年雲端資本支出 x Tokenomics 年持有成本率 IF_HoldEcon ÷ IF_CapexTotal）；Tokenomics 為美國 GPU 架構（輝達機櫃基準）口徑，套到阿里雲為 Analogy。"]},
     {"type": "theme", "title": "資本支出（長條，雲端／非雲端）與折舊合計（百萬人民幣；情境 B）", "x": f"@PL!C{HR}:L{HR}", "fmt": "n0", "stack": True, "pad": 1.2,
      "bars": [{"name": [f"@PL!A{PB['cx_cl']}"], "y": f"@PL!C{PB['cx_cl']}:L{PB['cx_cl']}", "color": "#0b7a80"},
               {"name": [f"@PL!A{PB['cx_nc']}"], "y": f"@PL!C{PB['cx_nc']}:L{PB['cx_nc']}", "color": "#9e9e9e"}],

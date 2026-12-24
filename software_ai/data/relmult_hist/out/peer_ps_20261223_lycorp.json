@@ -8,7 +8,7 @@
    "own_ps": 1.6948,
    "groups": {
     "all": {
-     "peer_median_ps": 2.19345,
+     "peer_median_ps": 2.23215,
      "n_peers": 10,
      "n_listed": 10,
      "missing": [],
@@ -17,7 +17,7 @@
      "peers": {
       "CYBERAGENT": 0.6526,
       "RECRUIT": 5.6167,
-      "NAVER": 1.7671,
+      "NAVER": 1.8445,
       "META": 7.7409,
       "RAKUTEN": 0.4967,
       "ZOZO": 4.1976,
@@ -27,15 +27,15 @@
       "XYZ": 1.7383
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 2.395,
-      "n_peers": 10
+      "q": "2026-09-30",
+      "median": 2.18,
+      "n_peers": 7
      },
-     "change_vs_db": -0.08415448851774532,
+     "change_vs_db": 0.02392201834862373,
      "note": ""
     },
     "Media": {
-     "peer_median_ps": 3.6919,
+     "peer_median_ps": 3.7306,
      "n_peers": 4,
      "n_listed": 4,
      "missing": [],
@@ -44,15 +44,15 @@
      "peers": {
       "CYBERAGENT": 0.6526,
       "RECRUIT": 5.6167,
-      "NAVER": 1.7671,
+      "NAVER": 1.8445,
       "META": 7.7409
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 3.185,
-      "n_peers": 4
+      "q": "2026-09-30",
+      "median": 2.18,
+      "n_peers": 3
      },
-     "change_vs_db": 0.1591522762951334,
+     "change_vs_db": 0.7112844036697246,
      "note": ""
     },
     "Commerce": {
@@ -69,11 +69,11 @@
       "MONOTARO": 3.0909
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 2.72,
-      "n_peers": 4
+      "q": "2026-09-30",
+      "median": 3.255,
+      "n_peers": 2
      },
-     "change_vs_db": 0.049761029411764746,
+     "change_vs_db": -0.12278033794162824,
      "note": ""
     },
     "Strategic": {
@@ -89,11 +89,11 @@
       "XYZ": 1.7383
      },
      "db_last_quarter": {
-      "q": "2026-06-30",
-      "median": 1.12,
-      "n_peers": 3
+      "q": "2026-09-30",
+      "median": 1.52,
+      "n_peers": 2
      },
-     "change_vs_db": 0.2198214285714286,
+     "change_vs_db": -0.10118421052631577,
      "note": ""
     }
    }

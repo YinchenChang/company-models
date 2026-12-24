@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""SAP 個股模型 v0.2（原型 S：記錄系統 × 代理取用費；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
-用法：python3 build_sap.py <raw.xlsx> [--sens data/sens_v02_20261203.json] [--kreq data/kreq_v02.json] [--rowmap rowmap.json] [--set key=value ...]
+"""SAP 個股模型（原型 S：記錄系統 × 代理取用費；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
+用法：python3 build_sap.py <raw.xlsx> [--sens data/sens_v03_20261224.json] [--kreq data/kreq_v03.json] [--rowmap rowmap.json] [--set key=value ...]
 所有計算為活公式；輸入在 In 頁（藍字）。LibreOffice 重算後才有快取值。報表幣別 EUR（百萬歐元，除另註）。
 公開 repo：只含公司與市場事實，不含任何個人情境。本版未做事前驗證。
 """
@@ -18,7 +18,7 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--set":
         _k, _v = sys.argv[_i + 1].split("=", 1)
         SETS[_k] = _v if "-" in _v[1:] else float(_v)   # 日期（YYYY-MM-DD）或數值；只供影響拆解與回復用
-VER, VDATE = "0.2", "20261203"
+VER, VDATE = "0.3", "20261224"
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價與匯率、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）
@@ -68,16 +68,16 @@ add("sh_out", "流通股數（不含庫藏股；2026-09-30 推算）", "M股", 1
 add("rsu_vest", "未歸屬權益結算 Move 單位（預計歸屬；2025-12-31）", "M股", 7.5, 7.5, 7.7, DE, f"{F20} 附註 B.3 F-26：權益結算 Move（2023–2025 tranches）流通 7,737（千單位；與 Q3 稀釋減基本加權股數 7M 相符）；LTI 2024／2020 為現金結算，不在此數內（v0.1 初版標籤「Move／LTI」更正）；2025 年沒收 269 單位（約 3.5%）→ 預計歸屬約 7.5M；高端＝全額。G12 第 1 條（績效型不進基準股數）：Move 含 RSU（僅服務條件）與 PSU（營業利益與 Cloud 營收兩個 KPI，達標 0–200%，KPI 在授予年度即結算：2025 年 107.2%、2024 年 134.5%，F-25）；流通表已含「依 KPI 達成率調整」（2024 +151、2025 −16 千單位），故 PSU 的績效條件在授予年度已實現、剩餘為服務條件，不需達標機率假設，維持在基準股數；RSU／PSU 的分列數未揭露（未找到），無法拆出；殘餘風險＝2025 年 tranche 的 107.2% 若尚未計入 12/31 流通數，上限約 +0.36M 股（≤4,934 千股授予 × 7.2%），約占評價股數 0.03%，影響可忽略（Sens 高端 7.7 比基準多 0.2M）")
 add("cash", "現金及約當現金（2026-09-30）", "EUR M", None, 9364, None, D0, f"{Q3S} p.10 資產負債表")
 add("fin_cur", "其他流動金融資產（2026-09-30；構成未查，只依比例計入）", "EUR M", None, 1633, None, D0, f"{Q3S} p.10；明細（定期存款、債券、衍生等）未取得，見 In「計入比例」")
-add("fin_cur_hc", "其他流動金融資產計入淨現金的比例", "比例", 0.0, 0.5, 1.0, AS, "構成未查（20-F 附註 D 的金融資產明細未取得）；SAP 的集團流動性含短期投資，故取一半；判斷題")
+add("fin_cur_hc", "其他流動金融資產計入淨現金的比例", "比例", 0.5, 0.84, 1.0, DE, "Form 20-F FY2025 附註 E.3（F-63、F-64）：流動金融資產 1,552 中定期存款與債券 1,311 屬公司自己定義的集團流動性＝84%；用同一比例套 2026-09-30 的 1,633（季報無明細）；低端＝v0.2 的一半")
 add("fin_nc", "其他非流動金融資產（2026-09-30；含股權投資、債權、衍生等，構成未查）", "EUR M", None, 8300, None, D0, f"{Q3S} p.10；2025-12-31 為 7,269（{F20} F-7）")
-add("fin_nc_hc", "其他非流動金融資產計入股權價值的比例", "比例", 0.0, 0.0, 0.4, AS, "構成未查；基準不計（保守），高端計 40%；2026 前 9 月股權證券淨利得 680（Q3 statement p.16）顯示其中含市價投資")
+add("fin_nc_hc", "其他非流動金融資產計入股權價值的比例（股權投資，以帳面值）", "比例", 0.4, 0.81, 0.92, DE, "Form 20-F FY2025 附註 D.6／E.3（股權投資表）：2025-12-31 股權證券 6,574＋聯營 142＝6,716，占非流動金融資產 7,269 的 92%。基準只計 6,716 ÷ 2026-09-30 餘額 8,300＝81%（不計今年新增部分，季報無明細）；高端＝92% 全比例；低端 40% 反映多為第三層公允價值的非上市股權、變現折價與稅")
 add("debt", "財務負債合計（流動 2,053＋非流動 8,535；含 IFRS 16 租賃負債與衍生等，2026-09-30）", "EUR M", None, 10588, None, D0, f"{Q3S} p.10；本模型把全部財務負債視為債務（含租賃，IFRS 16 無營業租賃）；2025-12-31 為 8,071（流動 2,050＋非流動 6,021，Integrated Report 財務狀況表），2026 年增加約 2.5bn（原因與債券、私募、租賃明細未取得，未找到）")
 add("nci_bs", "非控制權益（2026-09-30）", "EUR M", None, 513, None, D0, f"{Q3S} p.10 財務狀況表（Non-controlling interests 513；2025-12-31 為 488，{F20} F-7）。v0.1 初版誤記為「未找到」並用 488；2026-11-30 獨立核對後更正")
 add("dps", "每股股利（年；持有期間內將配發者）", "EUR/股", 2.50, 2.50, 2.90, DE, "FY2025 股利 2.50 歐元（Integrated Report 2025 五年摘要；2026 年配發）；FY2026 股利尚未公布，基準沿用 2.50（假設不變），高端 2.90 為假設")
 add("rf", "無風險利率（10 年期德國公債）", "比例", MP["value"] - 0.004, MP["value"], MP["value"] + 0.004, MP["tag"], "software_ai/data/market_params_%s.json（px.rf(\"DE\")；全批統一，G14）：%s；%s；低／高 ±0.4 點為本模型區間（Sens 另有 rf ±0.4 點案）" % (PX.DATE, MP["source"], MP["note"]), "非官方收盤；單一來源")
 add("rf_date", "無風險利率資料日期", "日期", None, RFD, None, MP["tag"], "software_ai/data/market_params_%s.json DE.date" % PX.DATE, "同上")
 add("data_date", "資料截止日（市場輸入）", "日期", None, PXD, None, D0, "市場輸入截止日（現價、匯率、rf、同業 P/S）；財報最新季仍為 Q3 2026（研究包 2026-11-29 擷取；2026-12-02 查 SEC EDGAR 申報清單，6-K 2026-10-26 之後無新申報）")
-add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 3), None, D0, "本版建置日")
+add("build_date", "成品日", "日期", None, datetime.date(int(VDATE[:4]), int(VDATE[4:6]), int(VDATE[6:])), None, D0, "本版建置日")
 add("crpo_g", "2026 年 current cloud backlog 年增指引（固定匯率；公司：略為減速，2025＝25%）", "比例", None, 0.25, None, IP, f"{Q3S} p.4（只作對照；實際值 Q3：+26% cc）", "公司指引")
 add("beta_raw", "Beta（5 年；兩個讀數 0.76 與 0.70 平均）", "—", 0.6, 0.73, 1.0, DE, "StockAnalysis SAP（XETRA）統計頁 beta 0.76（頁面檢查日 2026-10-26）與 SAP ADR 統計頁 0.70（2026-11-20 收盤頁）；兩者同一資料商，非獨立來源（Blume 規格要求兩來源取中位，第二獨立來源未找到）")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）；德國市場未另估")
@@ -86,14 +86,26 @@ add("g_tv", "永續成長率", "比例", 0.02, 0.03, 0.04, AS, "DCF 標準規格
 add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF 標準規格預設 RONIC＝WACC")
 add("tax", "稅率（用於 NOPAT 與稅前利益）", "比例", 0.25, 0.28, 0.30, DE, f"IFRS 有效稅率 FY2025 28.7%（2,944÷10,270，{F20} F-5）、2026 前 9 月 26.6%（{Q3S} p.13）；公司 non-IFRS 稅率指引約 29%（Interested-party，只作對照）")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
-add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）", "倍", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], DE,
-    "讀 software_ai/data/relmult_hist/out/sap.json（方法 %s，產生日 %s；規格 docs/plan/歷史相對倍數_PS與PSG.md 第 4 節）：geo_base＝%s；PS 讀數 %.3f、PSG 讀數 %.3f；低／高取 sens.low／sens.high；窗口 2021-12-31 至 2026-09-30（%d 季）；同業 CRM、NOW、WDAY、ADBE、INTU（5 家）；資料庫 SAP 序列為美國 ADR 美元計，v2 已以季末 EUR/USD 換回歐元算年增（PS 為比值不受匯率影響）；成長比取同業 ≥3 家的最近季（%s，%d 家）" % (RM_METHOD, _RMJ["generated"], RM["base_source"], RM["ps_reading"], RM["psg_reading"], RM["valid_points"]["window_quarters"], RM["growth_ratio"]["quarter"], RM["growth_ratio"]["n_peers"]))
+add("pg_crm", "同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）", "比例", None, 0.0910, None, DE, "賣方共識：https://stockanalysis.com/stocks/crm/forecast/（頁面 2026-12-15）：50.56B；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_now", "同業未來 12 個月營收年增：ServiceNow 2027E（曆年）", "比例", None, 0.1869, None, DE, "賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_wday", "同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）", "比例", None, 0.1044, None, DE, "賣方共識：https://finance.yahoo.com/quote/WDAY/analysis/（頁面 2026-11-01）：11.78B 對 10.67B，40 位；StockAnalysis 2026-12-21 擷取相同；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_adbe", "同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）", "比例", None, 0.0524, None, DE, "賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_intu", "同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）", "比例", None, 0.0796, None, DE, "賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_med", "同業中位：未來 12 個月營收年增（五家）", "比例", None, "=MEDIAN({pg_crm},{pg_now},{pg_wday},{pg_adbe},{pg_intu})", None, DE, "pg_* 五列中位；成長比的分母")
+add("g_own", "SAP 未來 12 個月營收年增（本模型情境 B：FY2026、FY2027 依日數加權；歐元）", "比例", None, "=((DATE(2026,12,31)-{px_date})*PL!F7+(365-DATE(2026,12,31)+{px_date})*PL!G7)/365", None, DE, "PL 頁標準損益表營收年增 × 現價日後 12 個月落在兩個年度的日數；與 DCF 用同一條營收路徑；公司稱 2027 年固定匯率營收成長加速（Interested-party）")
+add("rel_psgh", "相對 PSG 歷史中位（未乘成長比）", "倍", None, RM["psg_stats"]["median"], None, DE, "relmult_hist JSON psg_stats.median")
+add("rel_psgn", "相對倍數：PSG 讀數（歷史中位 × 未來 12 個月成長比）", "倍", None, "={rel_psgh}*{g_own}/{pg_med}", None, DE, "rel_psgh × g_own ÷ pg_med；成長比兩邊都用未來 12 個月（v0.3；原為過去四季）")
+add("rel_min", "歷史相對 P／S：近 20 季最低（係數下限）", "倍", None, RM["ps_stats"]["min"], None, DE, "relmult_hist JSON ps_stats.min")
+add("rel_max", "歷史相對 P／S：近 20 季最高（係數上限）", "倍", None, RM["ps_stats"]["max"], None, DE, "relmult_hist JSON ps_stats.max")
+add("rel_ttm", "相對倍數：過去四季成長比版（geo_base；v0.2 基準；Sens 用）", "倍", None, RM["geo_base"], None, DE, "relmult_hist JSON geo_base；成長比 %.3f（%s 季）；同業過去四季成長含併購與 2026 年上半的高基期，與未來一年的方向相反" % (RM["growth_ratio"]["value"], RM["growth_ratio"]["quarter"]))
+add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；PS 讀數與未來 12 個月 PSG 讀數的幾何平均，夾在自身歷史最低～最高；乘在同業中位 P／S 上）", "倍", RM["ps_stats"]["min"], "=MAX({rel_min},MIN({rel_max},SQRT({rel_ps}*{rel_psgn})))", RM["ps_stats"]["max"], DE,
+    "讀 software_ai/data/relmult_hist/out/sap.json（方法 %s，產生日 %s）：PS 讀數 %.3f、PSG 歷史中位 × 未來 12 個月成長比；低／高＝近 %d 季相對 P／S 最低／最高；同業 CRM、NOW、WDAY、ADBE、INTU（5 家）；兩讀數分歧大，因為 SAP 的成長已從低於同業變成高於同業，PS 讀數仍停在 2021–2024 年的折價" % (RM_METHOD, _RMJ["generated"], RM["ps_reading"], RM["valid_points"]["window_quarters"]))
 PSS = [r for r in PPCSV if r["代號"] == "SAP"][0]
 add("ps_peer", "同業中位 P／S（%s 為目標；Comparable 主腿）" % PXS, "倍", None, PP["peer_median_ps"], None, DE, "software_ai/data/relmult_hist/out/%s（價格＝%s 收盤；股數與 TTM 營收見 data/px/peer_fundamentals_%s.csv；市值÷最新 TTM 營收；同業 %d 家中位數；價格日非 %s 者：%s）" % (PPF, PXF, PX.DATE, PP["n_peers"], PXS, "、".join(PP["stale"]) or "無"))
 add("ps_peer_date", "同業 P／S 價格日（目標日；個別同業逾期見說明）", "日期", None, datetime.date.fromisoformat(PPD), None, DE, "%s as_of；逾期同業 %s（照原則第 15 條標示）" % (PPF, "、".join(PP["stale"]) or "無"))
 add("ps_peer_db", "同業中位 P／S：資料庫最近一季中位（對照；Sens 用）", "倍", None, PP["db_last_quarter"]["median"], None, DE, "%s db_last_quarter（季末 %s，%d 家）；相對現價日逾期" % (PPF, PP["db_last_quarter"]["q"], PP["db_last_quarter"]["n_peers"]))
 add("rel_ps", "相對倍數：僅 PS 讀數（ps_only；Sens 用）", "倍", None, RM["sens"]["ps_only"], None, DE, "relmult_hist JSON sens.ps_only")
-add("rel_psg", "相對倍數：僅 PSG 讀數（psg_only；Sens 用）", "倍", None, RM["sens"]["psg_only"], None, DE, "relmult_hist JSON sens.psg_only")
+add("rel_psg", "相對倍數：過去四季 PSG 讀數（psg_only；對照）", "倍", None, RM["sens"]["psg_only"], None, DE, "relmult_hist JSON sens.psg_only")
 add("rel_div", "相對倍數：PS 與 PSG 兩讀數分歧度（divergence）", "比例", None, RM["divergence"], None, DE, "relmult_hist JSON divergence；divergence_gt_30pct＝" + str(RM["divergence_gt_30pct"]))
 add("rel_gr", "相對倍數：成長比（本公司 TTM 營收年增 ÷ 同業中位；方法 v2：本公司年增以歐元報表幣別計）", "比例", None, RM["growth_ratio"]["value"], None, DE, "relmult_hist JSON growth_ratio（方法 %s；%s 季末；本公司 %.1f%%（歐元）、同業中位 %.1f%%（%d 家，門檻 %d）；%s）" % (RM["growth_ratio"]["method"], RM["growth_ratio"]["quarter"], RM["growth_ratio"]["company_g"] * 100, RM["growth_ratio"]["peer_median_g"] * 100, RM["growth_ratio"]["n_peers"], RM["growth_ratio"]["threshold"], RM["growth_ratio"]["quarter_rule"]))
 add("ttm_g_eur", "對照：本公司 TTM 營收年增（歐元帳面；2026-09-30 對 2025-09-30；成長比取 2026-06-30 季，故與表列不同季）", "比例", None, 39387 / 36493 - 1, None, DE, f"TTM 2026Q3＝FY2025 36,800 − 9M25 27,116 ＋ 9M26 29,703＝39,387；TTM 2025Q3＝Q4 2024 9,377 ＋ 9M25 27,116＝36,493（Q4 2024 數字取自 Q4 2025 statement 2026-01-29 比較欄，經 nasdaq.com 鏡像）；相除")
@@ -142,10 +154,12 @@ add("fx", "美元兌歐元匯率（USD 每 EUR；把 Tokenomics 美元價換成�
 add("cc_dr", "雲端營業成本率逐年變動（基準持平於 2026 前 9 月）", "百分點/年", -0.005, 0.0, 0.005, AS, "基準＝2026 前 9 月 cost of cloud ÷ Cloud 營收 25.7% 全期持平（原則第 35 條）；雲端毛利率（IFRS）FY2025 73.9%、9M26 74.3%（Derived）：改善已趨緩，Q3 74% 較去年同期 -0.7 點")
 add("ls_dr", "授權與支援營業成本率逐年上升（固定成本去槓桿）", "百分點/年", 0.0, 0.003, 0.008, AS, "9M26 cost of licenses and support ÷（授權＋支援營收）10.6%；收入下降而成本黏著；幅度為假設")
 add("sv_dr", "服務營業成本率逐年變動", "百分點/年", -0.005, 0.0, 0.005, AS, "9M26 服務成本率 75.4%、FY2025 74.9%（Derived）")
-add("opx_eta", "營業費用成長對營收成長的彈性（opex 年增 ÷ 營收年增）", "比例", 0.34, 0.65, 0.90, DE, "歷史實績（Derived）：FY2024 0.33（opex +3.2%／營收 +9.5%）、FY2025 0.08（含 FY2024 重組基期效應）、9M26 0.61（歐元帳面）；規模經濟有歷史證據，依固定＋變動成本延伸（G3 第 1 條）；低端＝歷史平均 0.34；高端 0.90＝公司稱 2027 年 non-IFRS opex 增速為營收增速的 80–90%（Interested-party）；基準 0.65 介於歷史 0.34 與公司指引下緣 0.80 之間，判斷題；Sens 另列全期持平費用率案（η＝1.0）")
+add("opx_eta", "營業費用成長對營收成長的彈性（opex 年增 ÷ 營收年增）", "比例", 0.34, 0.65, 0.90, DE, "歷史實績（Derived）：FY2024 0.33（opex +3.2%／營收 +9.5%）、FY2025 0.08（含 FY2024 重組基期效應）、9M26 0.61（歐元帳面）；規模經濟有歷史證據，依固定＋變動成本延伸（G3 第 1 條）；低端＝歷史平均 0.34；高端 0.90 為假設；v0.3 起只用於 Q4 2026 與 FY2028 以後，FY2027 改用公司指引（exp_ratio27）；基準 0.65 相當於總成本費用以營收成長的約 81% 增加，判斷題；Sens 另列全期持平費用率案（η＝1.0）")
+add("exp_ratio27", "FY2027 總成本費用年增 ÷ 營收年增（營業成本＋營業費用＋其他；FY2027 營業費用為殘差）", "比例", 0.80, 0.85, 0.90, IP, f"{Q3S} p.4 原文：Total operating expenses (non-IFRS) to grow at 80% to 90% of total revenue growth in 2027；取中點。公司 non-IFRS 損益表的 Total operating expenses 含營業成本；套到 IFRS 成本，口徑近似（兩者差股票薪酬與重組）", "公司指引，傾向呈現營運槓桿")
 add("oth_run", "其他營業損益淨額與重組（FY2027 起每年費用）", "EUR M", 0, 50, 150, AS, "FY2023–FY2025 約 4–85（不含重組 3,144 與 215）；9M26 74")
 add("da_pct", "折舊與攤銷占營收", "比例", 0.028, 0.032, 0.036, AS, f"FY2025 1,311÷36,800＝3.6%、9M26 954÷29,703＝3.2%（Derived；{Q3S} p.11）")
 add("capex_pct", "資本支出占營收（不含租賃還本）", "比例", 0.015, 0.018, 0.022, AS, f"FY2025 739÷36,800＝2.0%、9M26 521÷29,703＝1.8%（Derived）")
+add("lease_pct", "新增租賃（以租賃本金還款代理）占營收", "比例", 0.006, 0.007, 0.008, DE, f"租賃本金還款：FY2025 299÷36,800＝0.81%、9M26 182÷29,703＝0.61%、近四季（299−204＋182）277÷39,387＝0.70%（{Q3S} p.11；{F20} 現金流量表）。租賃負債已列債務，折舊加回含使用權資產，所以每年新增的租賃要像資本支出一樣扣掉（v0.3）")
 add("wc_k", "營運資金流入（遞延收入等）占營收增量比例", "比例", 0.0, 0.02, 0.06, DE, "FY2025 合約負債 6,725（流動 6,581＋非流動 144）÷營收 18.3% 對 流動應收 6,675÷營收 18.1%，兩者近乎相消（20-F F-7；Derived）；現金流量表營運資金明細未取得（未找到）")
 add("sbc_pct", "股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）", "比例", 0.038, 0.042, 0.048, DE, f"FY2025 1,695÷36,800＝4.6%、9M26 1,227÷29,703＝4.1%（{Q3S} p.21）；含現金結算部分")
 add("oth_run_n", "FY2027 起每年業外與財務收益淨額（不含股權證券損益）", "EUR M", -400, -200, 0, AS, "9M26 財務收益淨額 481 含股權證券利得 680 → 不含利得約 -199（non-IFRS，Q3 statement p.14）；利得未預測")
@@ -212,6 +226,15 @@ IN_LAST = r
 
 def I(key):
     return f"In!$E${IR[key]}"
+
+
+import re as _re
+FKEYS = []      # In 頁中由公式算出的列（{鍵} 換成同頁儲存格）
+for _k, _r in IR.items():
+    _v = ws.cell(_r, 5).value
+    if isinstance(_v, str) and _v.startswith("="):
+        ws.cell(_r, 5).value = _re.sub(r"\{(\w+)\}", lambda m: f"$E${IR[m.group(1)]}", _v)
+        ws.cell(_r, 5).font = Font(); FKEYS.append(_k)
 
 
 def _fp():
@@ -456,9 +479,9 @@ P = SH["PL"]
 P["A1"] = ("損益表（IFRS；公司的 non-IFRS 口徑加回股票薪酬等，不是 GAAP 也不是本模型預測對象）：官方營運分部為 Applications, Technology & Support（ATS）與 Core Services 兩個；"
            "營收列另列公司揭露的營收類別（Cloud 及其三條產品線、Software licenses、Software support、Services），命題子列為代理取用費增量（歸 Cloud）。")
 P["A2"] = "FY2023A–FY2025A 取自 Q 頁；FY2026E＝9M26 實績加 Q4 預估（Q4E 頁）；FY2027E–FY2032E 為情境預測。金額 EUR M，EPS 為歐元。IFRS 18 自 2027-01-01 起適用，可能改變損益表分類，本模型未調整。"
-PLB = ["rev", "c_cloud", "inf", "c_ls", "c_svc", "cogs", "gp", "opex", "oth_op", "ebit", "da", "capex", "nopat", "dwc", "fcff", "sbc", "fcf_u", "oth", "fcf_cf", "fcfl", "ebt", "taxx", "ni", "nci", "shs", "eps"]
+PLB = ["rev", "c_cloud", "inf", "c_ls", "c_svc", "cogs", "gp", "opex", "oth_op", "ebit", "da", "capex", "lease", "nopat", "dwc", "fcff", "sbc", "fcf_u", "oth", "fcf_cf", "fcfl", "ebt", "taxx", "ni", "nci", "shs", "eps"]
 PLL = {"rev": "營收", "c_cloud": "Cost of cloud（不含代理推論）", "inf": "代理推論成本（併入 Cost of cloud 的增量）", "c_ls": "Cost of software licenses and support", "c_svc": "Cost of services",
-       "cogs": "營業成本", "gp": "毛利", "opex": "營業費用（R&D＋S&M＋G&A）", "oth_op": "重組與其他營業費用（淨）", "ebit": "營業利益（IFRS）", "da": "折舊與攤銷", "capex": "資本支出",
+       "cogs": "營業成本", "gp": "毛利", "opex": "營業費用（R&D＋S&M＋G&A）", "oth_op": "重組與其他營業費用（淨）", "ebit": "營業利益（IFRS）", "da": "折舊與攤銷", "capex": "資本支出", "lease": "新增租賃（以租賃本金還款代理）",
        "nopat": "NOPAT（營業利益×(1−稅率)；股票薪酬不加回）", "dwc": "營運資金增加（負值＝流入）", "fcff": "無槓桿自由現金流 FCFF", "sbc": "股票薪酬",
        "fcf_u": "無槓桿、股票薪酬加回的自由現金流（FCFF＋股票薪酬；對照用）", "oth": "業外與財務收益淨額", "fcf_cf": "有槓桿公司口徑自由現金流（FCFF＋股票薪酬＋稅後業外淨額；對照用）",
        "fcfl": "收支關卡用：FCFF＋稅後業外淨額－股利", "ebt": "稅前利益", "taxx": "所得稅", "ni": "稅後淨利（合併）", "nci": "非控制權益", "shs": "加權稀釋股數（M）", "eps": "稀釋 EPS（歸屬母公司；EUR）"}
@@ -503,16 +526,18 @@ for si, s in enumerate("ABC"):
             P[R("c_svc")] = f"=Seg!{c}{sr['svc']}*({Pv('c_svc')}/Seg!{p}{sr['svc']}+{I('sv_dr')})"
             P[R("opex")] = f"={Pv('opex')}*(1+{I('opx_eta')}*({R('rev')}/{Pv('rev')}-1))"
             P[R("oth_op")] = f"={I('oth_run')}"
+            if y == "FY2027":      # 公司指引：總成本費用年增＝營收年增的 80–90%；營業費用為殘差（v0.3；原式用 opx_eta，隱含約 81%，貼近最樂觀的一端）
+                P[R("opex")] = f"=({Pv('cogs')}+{Pv('opex')}+{Pv('oth_op')})*(1+{I('exp_ratio27')}*({R('rev')}/{Pv('rev')}-1))-{R('cogs')}-{R('oth_op')}"
             P[R("oth")] = f"={I('oth_run_n')}"
             P[R("taxx")] = f"={R('ebt')}*{I('tax')}"
             P[R("shs")] = f"={Pv('shs')}*(1-{I('bb')})"
         P[R("cogs")] = f"={R('c_cloud')}+{R('inf')}+{R('c_ls')}+{R('c_svc')}"
         P[R("gp")] = f"={R('rev')}-{R('cogs')}"
         P[R("ebit")] = f"={R('gp')}-{R('opex')}-{R('oth_op')}"
-        P[R("da")] = f"={R('rev')}*{I('da_pct')}"; P[R("capex")] = f"={R('rev')}*{I('capex_pct')}"
+        P[R("da")] = f"={R('rev')}*{I('da_pct')}"; P[R("capex")] = f"={R('rev')}*{I('capex_pct')}"; P[R("lease")] = f"={R('rev')}*{I('lease_pct')}"
         P[R("nopat")] = f"={R('ebit')}*(1-{I('tax')})"
         P[R("dwc")] = f"=-{I('wc_k')}*({R('rev')}-{Pv('rev')})"
-        P[R("fcff")] = f"={R('nopat')}+{R('da')}-{R('capex')}-{R('dwc')}"
+        P[R("fcff")] = f"={R('nopat')}+{R('da')}-{R('capex')}-{R('lease')}-{R('dwc')}"
         P[R("sbc")] = f"={R('rev')}*{I('sbc_pct')}"
         P[R("fcf_u")] = f"={R('fcff')}+{R('sbc')}"
         P[R("fcf_cf")] = f"={R('fcf_u')}+{R('oth')}*(1-{I('tax')})"
@@ -550,6 +575,7 @@ for y, c in YC.items():
     P[f"{c}{STR['淨利年增率']}"] = f"={c}{STR['稅後淨利']}/{p}{STR['稅後淨利']}-1" if y != "FY2023" else "未找到"
 P.cell(STR["淨利年增率"] + 1, 1, "營業利益與稅後淨利為 IFRS 口徑：FY2024 含重組 3,144（含 Qualtrics 以外部分）；FY2026E 稅前利益含 1–9 月股權證券利得 680（不再預測）；歷史 EPS 為歸屬母公司。公司 non-IFRS 營業利益（加回股票薪酬等）FY2025 為 10,419，本模型不預測，只在 Recon 對照。")
 P.cell(23, 1, "分部營收（情境 B；官方營運分部＋營收類別與產品線）").font = BOLD
+assert STR["營收年增率"] == 7, "In 頁 g_own 引用 PL 第 7 列"
 SEGP = {"Applications, Technology & Support（ATS）": "ats", "Core Services": "core", "營收合計（兩個營運分部合計）": "rev", "Cloud": "cloud", "Cloud ERP Suite": "erp", "Extension Suite": "ext", "IaaS": "iaas",
         "代理取用費增量（命題子列；歸 Cloud）": "agent", "Software licenses": "lic", "Software support": "sup", "Services": "svc"}
 SPR = {}
@@ -602,7 +628,7 @@ vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp",
          "sp8", "sbh", "sb_pvx", "sb_tvpv", "sb_ev", "sb_eq", "sb_vps0", "sb_dcf12", "sb_tp", "sb_up", "sb_tpw"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
 FRAC = f"((DATE(2026,12,31)-{I('px_date')})/365)"
-V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P／S 主腿：同業中位 P／S × rel_mult × 目標日 TTM 營收，減非控制權益，÷ 評價股數）以 50／50 加權；本模型不另設 P／FCF 對照腿（SAP 的自由現金流與同業的股票薪酬口徑不一致）。目標價為 12 個月後（評價日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
+V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P／S 主腿：同業中位 P／S × rel_mult × 目標日 TTM 營收 ÷ 基本流通股數；市值型倍數，不另扣非控制權益）以 50／50 加權；本模型不另設 P／FCF 對照腿（SAP 的自由現金流與同業的股票薪酬口徑不一致）。目標價為 12 個月後（評價日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
 V.cell(VR["hint"], 1, "口徑一致：PS／PSG 歷史相對值已內含本公司與同業的利潤率差，主腿用 P／S。同業為 CRM、NOW、WDAY、ADBE、INTU 五家（美國 GAAP、美元；SAP 為 IFRS、歐元；P／S 為無單位比值，匯率不影響）；價格日 " + PPD + "（逾期 " + str(PP["n_stale"]) + " 家，標示）；HUBS 因價格過舊且客群為中小企業而排除。")
 V.cell(VR["cap"], 1, "結論（情境加權）").font = BOLD
 
@@ -659,14 +685,14 @@ for si, s in enumerate("ABC"):
     V[f"{col}{VR['rv']}"] = f"={FRAC}*PL!F{PR[s]['rev']}+(1-{FRAC})*PL!G{PR[s]['rev']}"
     V[f"{col}{VR['psm']}"] = f"={I('ps_peer')}*{I('cm_adj')}"
     V[f"{col}{VR['ps_eq']}"] = f"={col}{VR['rv']}*{col}{VR['psm']}"
-    V[f"{col}{VR['ps_nci']}"] = f"=$B${VR['nci']}"
-    V[f"{col}{VR['psc12']}"] = f"=({col}{VR['ps_eq']}-{col}{VR['ps_nci']})/$B${VR['sh']}"
+    V[f"{col}{VR['ps_nci']}"] = f"={I('sh_out')}"      # v0.3：同業市值以基本股數計，還原每股也用基本股數；市值型倍數已反映少數股權，不另扣
+    V[f"{col}{VR['psc12']}"] = f"={col}{VR['ps_eq']}/{col}{VR['ps_nci']}"
 vrow("pvx", "明確期 FCFF 現值（EUR M）"); vrow("tvpv", "永續價值現值（EUR M）"); vrow("ev", "企業價值 EV（EUR M）"); vrow("eq", "股權價值（EV 下限 0＋淨現金−非控制權益；EUR M；G9 第 1 條，EV 原始讀數見上列）")
 vrow("vps0", "每股價值（評價日；EUR）"); vrow("dcf12", "DCF 情境目標價（12 個月後＝每股價值×(1+ke)−股利；EUR）"); vrow("tvsh", "永續價值占 EV 比例")
 V.cell(VR["ch"], 1, "Comparable（目標日 TTM 營收 × 同業中位 P／S × rel_mult）").font = BOLD
 vrow("rv", "目標日 TTM 營收（FY2026E 與 FY2027E 按日數加權；EUR M）")
 vrow("psm", "套用倍數（同業中位 P／S，價格日 " + PPD + "，分母期間 TTM；× rel_mult）")
-vrow("ps_eq", "P／S 股權價值（目標日；EUR M）"); vrow("ps_nci", "減：非控制權益（EUR M）"); vrow("psc12", "Comparable 情境目標價（P／S 主腿；EUR）")
+vrow("ps_eq", "P／S 股權價值（目標日；EUR M）"); vrow("ps_nci", "÷ 基本流通股數（M）"); vrow("psc12", "Comparable 情境目標價（P／S 主腿；EUR）")
 V.cell(VR["scenh"], 1, "情境權重與加權").font = BOLD
 for col, nm in zip("CDE", "ABC"): V[f"{col}{VR['wa']}"] = f"={wr(nm)}"
 V.cell(VR["wa"], 1, "情境權重 A／B／C")
@@ -697,8 +723,8 @@ V[f"B{VR['pp_rev']}"].number_format = "0.0%"
 V.cell(VR["dh"], 1, "DCF 與 Comparable 的落差分解（情境 B；EUR／股；公式）").font = BOLD
 vrow("d_sbc", "股票薪酬口徑：DCF 不加回股票薪酬；加回版 DCF 較高（同業 P／S 倍數以不扣股票薪酬的營收市值為基礎，口徑較接近加回版）", f"=D{VR['sb_dcf12']}-D{VR['dcf12']}")
 vrow("d_lev", "淨現金與非控制權益：DCF 加淨現金減 NCI；P／S 市值法已內含於倍數（此處為 DCF 中該項的反向）", f"=-(B{VR['netcash']}-B{VR['nci']})*(1+B{VR['ke']})/B{VR['sh']}")
-vrow("d_rel", "相對倍數調整：rel_mult＜1 使 Comparable 低於同業原始倍數（Comparable − Comparable÷rel_mult）", f"=D{VR['psc12']}-(D{VR['ps_eq']}/{I('cm_adj')}-D{VR['ps_nci']})/$B${VR['sh']}")
-vrow("d_mult", "倍數與口徑殘差（同業原始 P／S 倍數相對加回版 DCF；含利潤率差、成長差、折現）", f"=D{VR['psc12']}-D{VR['dcf12']}-B{VR['d_sbc']}-B{VR['d_lev']}-B{VR['d_rel']}")
+vrow("d_rel", "相對倍數調整：rel_mult 使 Comparable 高於或低於同業原始倍數（Comparable − Comparable÷rel_mult）", f"=D{VR['psc12']}*(1-1/{I('cm_adj')})")
+vrow("d_mult", "倍數與口徑殘差（同業原始 P／S 倍數相對加回版 DCF；含利潤率差、成長差、折現與兩法股數口徑差）", f"=D{VR['psc12']}-D{VR['dcf12']}-B{VR['d_sbc']}-B{VR['d_lev']}-B{VR['d_rel']}")
 vrow("d_tot", "落差合計（Comparable 目標價 − DCF 目標價；情境 B）", f"=D{VR['psc12']}-D{VR['dcf12']}")
 V.cell(VR["sbh"], 1, "DCF（股票薪酬加回）讀數：只作對照，不進加權目標價（工作單 G5 第 3 條）").font = BOLD
 for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['sbh']}"] = lab
@@ -718,7 +744,7 @@ vrow("sb_up", "DCF（股票薪酬加回）目標價相對現價", f"=B{VR['sb_tp
 vrow("sb_tpw", "對照：以加回版 DCF 取代 DCF 的加權目標價（EUR；僅對照）", f"={I('w_dcf')}*B{VR['sb_tp']}+(1-{I('w_dcf')})*B{VR['comp_tp']}")
 V.cell(VR["uh"], 1, "上檔空間三段歸因（原則第 47 條；加權上檔空間＝三項合計）").font = BOLD
 vrow("u_dcf", "DCF 貢獻（DCF 目標價權重 ×（DCF 目標價 ÷ 現價 − 1））", f"={I('w_dcf')}*(B{VR['dcf_tp']}/B{VR['px']}-1)")
-C0 = f"(({wr('A')}*(C{VR['ps_eq']}-C{VR['ps_nci']}*{I('cm_adj')})+{wr('B')}*(D{VR['ps_eq']}-D{VR['ps_nci']}*{I('cm_adj')})+{wr('C')}*(E{VR['ps_eq']}-E{VR['ps_nci']}*{I('cm_adj')}))/{I('cm_adj')}/$B${VR['sh']})"
+C0 = f"(B{VR['comp_tp']}/{I('cm_adj')})"
 vrow("u_comp", "未調整 Comparable 貢獻（rel_mult＝1 的 Comparable）", f"=(1-{I('w_dcf')})*({C0}/B{VR['px']}-1)")
 vrow("u_adj", "相對倍數調整貢獻（rel_mult − 1 的部分；基準為歷史相對倍數）", f"=(1-{I('w_dcf')})*(B{VR['comp_tp']}-{C0})/B{VR['px']}")
 vrow("u_tot", "加權上檔空間（檢查：等於上列三項合計）", f"=B{VR['u_dcf']}+B{VR['u_comp']}+B{VR['u_adj']}")
@@ -736,10 +762,10 @@ for s in "ABC":
         Dp[f"{c}{d['df']}"] = f"=1/(1+Val!$B${VR['wacc']})^{c}{d['t']}"
         Dp[f"{c}{d['pv']}"] = f"={c}{d['fcff']}*{c}{d['frac']}*{c}{d['df']}"
     Dp.cell(d["pv"] + 1, 1, f"情境 {s}｜永續價值折現時點（年）"); Dp[f"L{d['pv']+1}"] = f"=$F{d['frac']}+6"
-    Dp.cell(d["pv"] + 2, 1, f"情境 {s}｜檢查：FCFF 各列加總（NOPAT＋折舊−資本支出−營運資金增加）−FCFF（應為 0）")
+    Dp.cell(d["pv"] + 2, 1, f"情境 {s}｜檢查：FCFF 各列加總（NOPAT＋折舊−資本支出−新增租賃−營運資金增加）−FCFF（應為 0）")
     for y in YEARS[3:]:
         c = YC[y]
-        Dp[f"{c}{d['pv']+2}"] = f"={c}{d['fcff']}-(PL!{c}{PR[s]['nopat']}+PL!{c}{PR[s]['da']}-PL!{c}{PR[s]['capex']}-PL!{c}{PR[s]['dwc']})"
+        Dp[f"{c}{d['pv']+2}"] = f"={c}{d['fcff']}-(PL!{c}{PR[s]['nopat']}+PL!{c}{PR[s]['da']}-PL!{c}{PR[s]['capex']}-PL!{c}{PR[s]['lease']}-PL!{c}{PR[s]['dwc']})"
 
 # ---------------------------------------------------------------- RevDCF 頁
 RD = SH["RevDCF"]
@@ -776,15 +802,16 @@ cons = json.load(open(CONS, encoding="utf-8")) if os.path.exists(CONS) else {}
 cg = lambda k: cons.get(k, nf)
 rec_rows = [
  ("h1", "1. 合併層：FY2026（9M 實績＋Q4 預估；三情境相同）", None),
- ("cloud26", "Cloud 營收（EUR M）", (f"=PL!F{SPR['Cloud']}", 25800, 26200, cg("cloud26"), "公司 2026 指引（固定匯率；Q3 statement p.4；Q2 起上調、Q3 維持，傾向區間上緣）；本模型為歐元帳面，匯率影響未調整")),
+ ("cloud26", "Cloud 營收（EUR M）", (f"=PL!F{SPR['Cloud']}", 25800, 26200, cg("cloud26"), "公司 2026 指引（固定匯率；Q3 statement p.4；Q3 更新為傾向區間上緣）；本模型為歐元帳面，匯率影響未調整")),
  ("cs26", "Cloud 與 Software 營收（Cloud＋授權＋支援；EUR M）", (f"=PL!F{SPR['Cloud']}+PL!F{SPR['Software licenses']}+PL!F{SPR['Software support']}", 36300, 36800, cg("cs26"), "公司 2026 指引（固定匯率）；同上")),
- ("rev26", "合併營收（EUR M）", (f"=PL!F{STR['營收']}", nf, nf, cg("rev26"), "公司稱 2026 總營收成長與 2025（+10.6%）相近；未給金額；共識 40.4B（StockAnalysis 2026-10-26，24 位）")),
+ ("rev26", "合併營收（EUR M）", (f"=PL!F{STR['營收']}", nf, nf, cg("rev26"), "公司稱 2026 總營收成長與 2025（+10.6%）相近；未給金額；共識見右欄（SAP 官網彙整，2026-11-10，20 位）")),
  ("ebit26", "IFRS 營業利益（EUR M）vs 公司 non-IFRS 營業利益指引", (f"=PL!F{STR['營業利益']}", 11800, 12200, cg("ebit26"), "口徑不同，不判定：指引為 non-IFRS 營業利益（加回股票薪酬等；9M26 non-IFRS 8,639 對 IFRS 8,313，差 326）；本模型為 IFRS")),
  ("fcf26", "自由現金流（EUR M；本模型取 FCFF＋股票薪酬）", (f"=PL!F{PR['B']['fcf_u']}", 10000, 10000, nf, "公司指引約 100 億歐元（歐元帳面）；公司 FCF 為營運現金流減資本支出與租賃還本，與本模型 FCFF＋股票薪酬口徑不同，只作量級對照")),
  ("tax26", "稅率", (f"={I('tax')}", 0.29, 0.29, nf, "公司 non-IFRS 稅率指引約 29%；IFRS 有效稅率 9M26 為 26.6%；本模型取 28%")),
  ("h2", "2. 共識", None),
  ("c1", "FY2026 EPS 共識（EUR；non-IFRS adjusted，口徑不同不判定）", (f"=PL!F{STR['EPS（IFRS 稀釋，歐元）']}", None, None, cg("eps26"), cg("c1_note") if cons else "未找到")),
  ("c2", "FY2027 營收共識（EUR M）", (f"=PL!G{STR['營收']}", None, None, cg("rev27"), cg("c2_note") if cons else "未找到")),
+ ("c2e", "FY2027 營業利益：本模型 IFRS 對共識 non-IFRS（EUR M）", (f"=PL!G{STR['營業利益']}", None, None, cg("ebit27"), cg("ebit27_note") if cons else "未找到")),
  ("c3", "賣方平均目標價與家數", (f"=Val!B{VR['tp']}", None, None, cg("tp"), cg("c3_note") if cons else "未找到；StockAnalysis ETR 統計頁（2026-10-23 價格日）列 29 位分析師平均目標價 236.90 歐元，頁面檢查日 2026-10-26，過舊，不採用為對照")),
 ]
 r = 3
@@ -863,42 +890,45 @@ Rm["A1"] = (f'="SAP 個股模型 v{VER}｜市場輸入截止 "&TEXT({I("data_dat
 Rm["A2"] = "命題、結論與重點觀察的數字由公式自本檔其他頁組字（不手寫）。"
 VB = lambda k, col="B": f"Val!{col}{VR[k]}"
 SBr = SR["B"]
-Rm["A3"] = ('="命題：記錄系統 × 代理取用費。AI 進入企業軟體後，SAP 每單位營收的 AI 淨效果＝代理取用費增量 − ERP 計價基礎被代理替代的侵蝕 − 推論成本；本模型讓 Cloud ERP Suite 沿無替代的對照路徑成長，情境分化自 FY2028 起（依使用者計價比例 × 替代率，加代理加深或繞過的額外增減），代理取用費由動作數 × 每動作實現單價推導。情境 B 在 FY2032 的 AI 淨效果為 "'
-            f'&TEXT(Seg!L{SBr["net"]}/1000,"0.00")&" 十億歐元（代理取用費 "&TEXT(Seg!L{SBr["incr"]}/1000,"0.00")&" − ERP 侵蝕 "&TEXT(Seg!L{SBr["eros"]}/1000,"0.00")&" − 推論成本 "&TEXT(Seg!L{SBr["inf"]}/1000,"0.00")&"）。"')
+Rm["A3"] = (f'="命題：SAP 正把既有 ERP 客戶搬到雲端，Cloud ERP Suite 年增近三成，帶動情境 B 營收年增由 FY2026E 的 "&TEXT(PL!F{STR["營收年增率"]},"0.0%")&" 到 FY2027E 的 "&TEXT(PL!G{STR["營收年增率"]},"0.0%")&"；"'
+            f'&"公司指引 2027 年成本費用增速只有營收增速的八到九成，IFRS 營業利益率由 "&TEXT(PL!F{STR["營業利益率"]},"0.0%")&" 升到 FY2032E 的 "&TEXT(PL!L{STR["營業利益率"]},"0.0%")&"。"'
+            f'&"現價的 P／S 已是同業中位的 "&TEXT(Val!B{VR["pp_ratio"]},"0.00")&" 倍，高於自身近五年最高的 "&TEXT({I("rel_max")},"0.00")&" 倍，好消息大多已在股價裡，所以評等為"&{VB("rec")}&"。"'
+            f'&"代理侵蝕按使用者計價的 ERP 是假設，影響小：情境 B 的 FY2032 AI 淨效果 "&TEXT(Seg!L{SBr["net"]}/1000,"0.00")&" 十億歐元，占當年營收 "&TEXT(-Seg!L{SBr["net"]}/PL!L{STR["營收"]},"0.0%")&"。"')
 Rm["A4"] = "命題的可證偽指標：current cloud backlog 年增（2026-09-30 為 +26% 固定匯率）、Cloud ERP Suite 年增、每動作推論成本占實現單價的比例、Business AI 納入新雲端訂單的比例；任何一項偏離基準區間即須重估。"
 Rm["A5"] = (f'="投資建議（在 Cloud ERP Suite 計價基礎替代率落在情境 A 到 C 區間、推論成本取 Tokenomics 市場價且不降價、同業 P／S 與 SAP 的歷史相對倍數不變的基準假設下）："&{VB("rec")}&"；估值評等 "&{VB("val_rec")}&"；加權目標價 "&TEXT({VB("tp")},"0.00")&" 歐元，上檔空間 "&TEXT({VB("up")},"0.0%")&"（現價 "&TEXT({VB("px")},"0.00")&" 歐元，"&TEXT({VB("px_date")},"yyyy-mm-dd")&" 收盤）；DCF "&TEXT({VB("dcf_tp")},"0.00")&" 歐元、Comparable "&TEXT({VB("comp_tp")},"0.00")&" 歐元。"')
-Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 歐元；情境 B 落差 "&TEXT({VB("d_tot")},"0.0")&" 歐元＝股票薪酬口徑 "&TEXT({VB("d_sbc")},"0.0")&"、淨現金與非控制權益 "&TEXT({VB("d_lev")},"0.0")&"、相對倍數調整 "&TEXT({VB("d_rel")},"0.0")&"、倍數與口徑殘差 "&TEXT({VB("d_mult")},"0.0")&"。"')
+Rm["A6"] = (f'="一、評等最依賴相對倍數係數 "&TEXT({I("cm_adj")},"0.00")&"（借用 SAP 自己的歷史折溢價，不是公司數據）：改用過去四季成長比的 "&TEXT({I("rel_ttm")},"0.00")&"，加權目標價為 "&TEXT({VB("tp")}-(1-{I("w_dcf")})*{VB("comp_tp")}*(1-{I("rel_ttm")}/{I("cm_adj")}),"0")&" 歐元；係數降到 "&TEXT({I("cm_adj")}*(0.75*{VB("px")}-{I("w_dcf")}*{VB("dcf_tp")})/((1-{I("w_dcf")})*{VB("comp_tp")}),"0.00")&" 以下才會變成放空。"'
+            f'&"DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 歐元；情境 B 落差 "&TEXT({VB("d_tot")},"0.0")&" 歐元＝股票薪酬口徑 "&TEXT({VB("d_sbc")},"0.0")&"、淨現金與非控制權益 "&TEXT({VB("d_lev")},"0.0")&"、相對倍數調整 "&TEXT({VB("d_rel")},"0.0")&"、倍數與口徑殘差 "&TEXT({VB("d_mult")},"0.0")&"。"')
 Rm["A7"] = (f'="二、FY2026E Cloud 營收 "&TEXT(PL!F{SPR["Cloud"]}/1000,"0.0")&" 十億歐元，公司指引 "&TEXT(Recon!C{RCR["cloud26"]}/1000,"0.0")&" 至 "&TEXT(Recon!D{RCR["cloud26"]}/1000,"0.0")&" 十億歐元（固定匯率；Recon）；情境 B FY2027E 營收 "&TEXT(PL!G{STR["營收"]}/1000,"0.0")&" 十億歐元，其中代理取用費約 "&TEXT(Seg!G{SBr["agent"]},"0")&" 百萬歐元（Assumed；公司未揭露 AI 營收）。"')
 Rm["A8"] = (f'="三、每動作推論成本（Tokenomics 市場價）占實現單價 "&TEXT(Seg!C{TOP["cpa"]}/Seg!G{SBr["price"]},"0%")&"；以模型商全成本計僅約 "&TEXT(Seg!C{TOP["cpa_full"]}/Seg!G{SBr["price"]},"0%")&"（只作下限對照）；FY2027 推論成本約 "&TEXT(Seg!G{SBr["inf"]},"0")&" 百萬歐元。"')
 Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"；現價隱含 P／S "&TEXT(RevDCF!B{RV["ps_imp"]},"0.0")&" 倍，同業中位 "&TEXT(RevDCF!B{RV["ps_peer"]},"0.0")&" 倍。"')
-Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.00")&"（PS 與 PSG 歷史相對值幾何平均，Derived；PS 單用 "&TEXT({I("rel_ps")},"0.00")&"、PSG 單用 "&TEXT({I("rel_psg")},"0.00")&"，兩讀數分歧 "&TEXT({I("rel_div")},"0%")&"；方法 v2：年增以歐元計、成長比取同業 ≥3 家的最近季；方法 v1 舊值 "&TEXT({I("rel_v1")},"0.00")&" 僅作 Sens 對照）；SAP 現行 P／S 為同業的 "&TEXT(Val!B{VR["pp_ratio"]},"0.00")&" 倍，rel_mult 隱含重估 "&TEXT({VB("pp_rev")},"0.0%")&"；同業中位 P／S "&TEXT({I("ps_peer")},"0.00")&"，SAP 現行 "&TEXT(Val!B{VR["pp_own"]},"0.00")&"。"')
+Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.00")&"（PS 歷史讀數與未來 12 個月 PSG 讀數的幾何平均，夾在自身歷史區間，Derived；PS 讀數 "&TEXT({I("rel_ps")},"0.00")&"、PSG 讀數 "&TEXT({I("rel_psgn")},"0.00")&"，分歧大是因為 SAP 的成長已由低於同業轉為高於同業；過去四季成長比版 "&TEXT({I("rel_ttm")},"0.00")&" 列為 Sens 案）；SAP 現行 P／S 為同業的 "&TEXT(Val!B{VR["pp_ratio"]},"0.00")&" 倍，rel_mult 隱含重估 "&TEXT({VB("pp_rev")},"0.0%")&"；同業中位 P／S "&TEXT({I("ps_peer")},"0.00")&"，SAP 現行 "&TEXT(Val!B{VR["pp_own"]},"0.00")&"。"')
 Rm["A12"] = "v1.3 展示層"
-Rm["A13"] = (f'="SAP："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 歐元（上檔 "&TEXT({VB("up")},"0.0%")&"）；DCF 偏高、同業倍數腿偏低，兩腿落差大；本版未做事前驗證。"')
+Rm["A13"] = (f'="SAP："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 歐元（上檔 "&TEXT({VB("up")},"0.0%")&"）；DCF 高於同業倍數法；本版未做事前驗證。"')
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方營運分部為 Applications, Technology & Support 與 Core Services 兩個；營收列取公司揭露的營收類別（Cloud 及其三條產品線、授權、支援、服務），不另造分部。"
 Rm["A16"] = "命題子列（代理取用費增量、ERP 侵蝕）為本模型拆分（Assumed／Analogy），不是公司揭露；公司未揭露 AI 營收、AI Units 歐元單價與代理動作量。"
 Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照，不自行估 token 價格；每動作 token 與模型組合為 Analogy，待 AI供應鏈 登錄。"
 Rm["A19"] = (f'="DCF（股票薪酬加回）每股價值（情境 B，評價日）"&TEXT({VB("sb_vps0","D")},"0.00")&" 歐元、目標價（情境加權）"&TEXT({VB("sb_tp")},"0.00")&" 歐元（相對現價 "&TEXT({VB("sb_up")},"0.0%")&"），不加回的 DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&" 歐元；僅作對照，不進加權目標價。"')
-Rm["A18"] = "未做事項：事前驗證（本版跳過）；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：SAP 不自建算力於本模型範圍；SAP 官方 non-IFRS 預測、FY2027 賣方共識：未找到。"
+Rm["A18"] = "未做事項：事前驗證（本版跳過）；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：SAP 不自建算力於本模型範圍；SAP 官方 non-IFRS 絕對數預測：未找到（FY2027 賣方共識已取自 SAP 官網彙整，見 Recon）。"
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率日期 "&TEXT({I("rf_date")},"yyyy-mm-dd")&IF(NETWORKDAYS({I("rf_date")},{I("px_date")})-1>2,"（逾期）","")&"；同業 P／S 價格日 "&TEXT(MIN(Val!E{VR["pp1"]}:E{VR["pp5"]}),"yyyy-mm-dd")&" 至 "&TEXT(MAX(Val!E{VR["pp1"]}:E{VR["pp5"]}),"yyyy-mm-dd")&"，逾期 "&COUNTIF(Val!G{VR["pp1"]}:G{VR["pp5"]},"逾期")&" 家；同業 TTM 營收為各家上一個已公布季。"')
-Rm["A22"] = (f'="主要失效條件（可觀察）：current cloud backlog 年增（固定匯率）低於 "&TEXT({I("crpo_g")}-0.05,"0%")&"（2026-09-30 為 26%）；Cloud ERP Suite 單季年增降至 20% 以下；Business AI 納入新雲端訂單比例（Q4 2025 約三分之二）下降；每動作推論成本占單價超過本頁基準 "&TEXT(Seg!C{TOP["cpa"]}/Seg!G{SBr["price"]},"0%")&" 的兩倍。"')
+Rm["A22"] = (f'="失效條件（可觀察）：會讓看法轉弱的是 current cloud backlog 年增（固定匯率）低於 "&TEXT({I("crpo_g")}-0.05,"0%")&"（2026-09-30 為 26%）；Cloud ERP Suite 單季年增降至 20% 以下；Business AI 納入新雲端訂單比例（Q4 2025 約三分之二）下降；每動作推論成本占單價超過本頁基準 "&TEXT(Seg!C{TOP["cpa"]}/Seg!G{SBr["price"]},"0%")&" 的兩倍；2027 年總成本費用增速達營收增速的九成以上。會讓看法轉強：FY2027 指引營收成長高於 "&TEXT(PL!G7,"0%")&"、成本費用增速落在八成。"')
 Rm["A23"] = "風險登錄"
 Rm["A24"] = "風險"; Rm["B24"] = "是否建模"; Rm["C24"] = "理由"; Rm["D24"] = "觀察指標"
 risks = [("依使用者計價的 ERP 基礎被代理替代", "是", "ex × rho 三情境", "current cloud backlog、Cloud ERP Suite 年增、使用者數"), ("推論成本侵蝕毛利", "是", "Tokenomics 市場價與每動作 token", "Cost of cloud 毛利率（9M26 74.3%）"),
          ("定價模式轉變（AI Units、成果計價）", "部分", "以每動作單價與其年變動代理", "AI Units 單價與 Premium AI 採用率"),
-         ("支援營收加速下滑與授權終止", "是", "s27、s_acc、l_g", "Software support 年增（9M26 −8%）"), ("回購、Teradata 訴訟與併購（TechWolf 未交割）", "部分", "回購只影響股數；訴訟已計入 FY2025 20-F；TechWolf 未建模", "季末股數、現金流")]
+         ("支援營收加速下滑與授權終止", "是", "s27、s_acc、l_g", "Software support 年增（9M26 −8%）"), ("回購、Teradata 訴訟與併購（TechWolf、Pigment 未交割）", "部分", "回購只影響股數；訴訟已計入 FY2025 20-F；TechWolf 未建模；Pigment 於 2026-12-22 公告獨家協商，金額未揭露、預計 2027 上半年完成，未建模", "季末股數、現金流")]
 for i, rk in enumerate(risks, 25):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
 Rm.cell(31, 1, "工作表：README、In、Q、Q4E、Seg、PL、DCF、Val、RevDCF、Recon、Sens、Sources")
 Rm["A33"] = "頁"; Rm["B33"] = "輸入"; Rm["C33"] = "推導量"; Rm["D33"] = "因果方向"
 mp = [("Seg", "g_cf27、gc_dec、ex、rho_A／B／C、ds_A／B／C、ag27、p0、gt0_A／B／C、dp_A／B／C、gt_dec、tok_*、ctx_m、mix_*、tkp_*、route、tk_pscale、link_pass、pd_tok、fx", "Cloud ERP Suite、代理取用費、推論成本、AI 淨效果", "計價基礎 × 替代率 → ERP 侵蝕；動作數 × 單價 → 代理取用費；動作數 × token × 市場價 → 推論成本"),
-      ("PL", "opx_eta、cc_dr、ls_dr、sv_dr、da_pct、capex_pct、wc_k、tax、oth_run、oth_run_n、sbc_pct", "毛利、營業利益、FCFF、淨利、EPS", "營收 − 成本 − 費用 → 營業利益 → NOPAT → FCFF"),
+      ("PL", "exp_ratio27、opx_eta、cc_dr、ls_dr、sv_dr、da_pct、capex_pct、lease_pct、wc_k、tax、oth_run、oth_run_n、sbc_pct", "毛利、營業利益、FCFF、淨利、EPS", "營收 − 成本 − 費用 → 營業利益 → NOPAT → FCFF"),
       ("Val", "rf、beta_raw、erp、kd_sp、g_tv、ronic_sp、w_dcf、cm_adj、ps_peer、淨現金相關", "WACC、DCF、Comparable、加權目標價、評等", "FCFF 折現＋同業 P／S × 相對倍數 × TTM 營收 → 加權"),
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.2（2026-12-03）G14：市場輸入改讀共用資料檔（現價與匯率讀 px.py、rf、同業現價 P/S、歷史相對倍數方法 v2；日期見 In 頁）；終值折現量測為最後預測年度年底，未改；截至 2026-12-02 無新季度實績；v0.1（2026-11-29）首版，2026-11-30 同版修正（rel_mult 方法 v2、非控制權益 513、績效型股票獎酬說明）；未做事前驗證。"
+Rm["A39"] = "版本沿革：v0.3（2026-12-24）：FY2027 總成本費用改依公司指引（營收增速的 85%）；明確期扣新增租賃；相對倍數係數改用未來 12 個月成長比並夾在自身歷史區間；同業法改除以基本股數、不扣非控制權益；股權投資與流動金融資產依 20-F 明細計入；命題與失效條件改寫。v0.2（2026-12-03）G14：市場輸入改讀共用資料檔（現價與匯率讀 px.py、rf、同業現價 P/S、歷史相對倍數方法 v2；日期見 In 頁）；終值折現量測為最後預測年度年底，未改；截至 2026-12-02 無新季度實績；v0.1（2026-11-29）首版，2026-11-30 同版修正（rel_mult 方法 v2、非控制權益 513、績效型股票獎酬說明）；未做事前驗證。"
 
 # ---------------------------------------------------------------- 樣式與輸出
 for ws_ in wb.worksheets:

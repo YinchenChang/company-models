@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Atlassian 敏感度與反解：一次改一個 In 輸入（低／高，另加聯動與路由案），整本以 LibreOffice 重算，讀 Val 頁加權目標價。
 用法：python3 sens_atlassian.py <工作資料夾> [--kreq]（環境變數 JOBS＝平行數，預設 1；LO_PROFILE＝LibreOffice 設定檔資料夾，多代理同時建置時各用各的）
-輸出：data/sens_v01_20261207.json（敏感度）；--kreq 時另輸出 data/kreq_v01.json（主導變數反解：增量非 GAAP 營業利益率 inc_m 與折現率調整 wacc_adj，使加權目標價＝現價；另解翻轉評等所需值）。
+輸出：data/sens_v02_20261224.json（敏感度）；--kreq 時另輸出 data/kreq_v02.json（主導變數反解：增量非 GAAP 營業利益率 inc_m 與折現率調整 wacc_adj，使加權目標價＝現價；另解翻轉評等所需值）。
 """
 import json
 import os
@@ -59,7 +59,7 @@ def sens():
             o = f.result()
             cases.append({"key": key, "side": side, "label": label, "setting": setting, "tp": o["tp"], "dcf": o["dcf"], "cmp": o["cmp"]})
             print(key, side, round(o["tp"], 2), flush=True)
-    json.dump({"base": base, "cases": cases}, open(os.path.join(HERE, "data", "sens_v01_20261207.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"base": base, "cases": cases}, open(os.path.join(HERE, "data", "sens_v02_20261224.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return base
 
 
@@ -88,7 +88,7 @@ def kreq():
     w, o4 = solve("wacc_adj", px, 0.0, -0.01)
     json.dump({"key": "inc_m", "base": base, "required": x, "margin27": o["m27"], "tp": o["tp"], "flip_m25": y, "flip_tp": o2["tp"], "flip_p25": z, "flip_p25_tp": o3["tp"], "px": px,
                "wacc_adj": w, "wacc_tp": o4["tp"]},
-              open(os.path.join(HERE, "data", "kreq_v01.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              open(os.path.join(HERE, "data", "kreq_v02.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ADP 個股模型 v0.1 專屬核對：
+"""ADP 個股模型專屬核對：
 1. 無錯誤值（#… 或 Err:）。
 2. 成品值＝程式值：(a) tools/textdb/engine.py 照活頁簿公式文字由 repo 程式整本重算，逐格對照 LibreOffice 存下的值（相對誤差 ≤ 1e-9）；
    (b) 本檔以 data/inputs/in.csv 與成品 In 頁基準欄，獨立重算幾個關鍵數字（股權成本、評價股數、同業中位 P/S、Comparable 每股、加權目標價、上檔空間、評等），與 Val 頁比對。
@@ -85,7 +85,11 @@ near(E["ps_peer"], statistics.median(peers), 1e-9, f"同業中位 P/S（{len(pee
 rc = vrow("主腿每股價值")
 rt = vrow("目標時點 TTM 營收")
 for j, col in enumerate((2, 3, 4)):
-    near(V.cell(rc, col).value, E["ps_peer"] * E["rel_mult"] * V.cell(rt, col).value / shv, 1e-9, f"Comparable 每股（情境 {'ABC'[j]}）")
+    near(V.cell(rc, col).value, E["ps_peer"] * E["rel_mult"] * V.cell(rt, col).value / E["sh_basic"], 1e-9, f"Comparable 每股（情境 {'ABC'[j]}）")
+ntm = E["g_own"]
+near(E["rel_mult"], max(E["rm_min"], min(E["rm_max"], (E["rm_ps"] * E["rm_psgh"] * ntm / E["rm_pg"]) ** 0.5)), 1e-9, "相對倍數係數（未來 12 個月成長比、夾在歷史區間）")
+ds = [r for r in range(1, V.max_row + 1) if str(V.cell(r, 1).value or "").startswith("每股價值：")]
+near(V.cell(ds[1], 3).value, V.cell(ds[0], 3).value * (1 + ke) ** E["t_tgt"] - E["dps_q2"] - 4 * E["dps_new"], 1e-9, "DCF 目標時點每股（情境 B，扣期間股利）")
 cmp_w = E["tp_wA"] * V.cell(rc, 2).value + E["tp_wB"] * V.cell(rc, 3).value + E["tp_wC"] * V.cell(rc, 4).value
 near(V["B7"].value, cmp_w, 1e-9, "Comparable 目標價（情境加權）")
 tp = E["w_dcf"] * V["B6"].value + (1 - E["w_dcf"]) * V["B7"].value

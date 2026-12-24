@@ -5,7 +5,7 @@
  "companies": {
   "autodesk": {
    "ticker": "ADSK",
-   "own_ps": 5.79,
+   "own_ps": 5.5436,
    "groups": {
     "all": {
      "peer_median_ps": 5.4065,
@@ -15,7 +15,7 @@
      "n_stale": 0,
      "stale": [],
      "peers": {
-      "ADBE": 3.0731,
+      "ADBE": 2.9956,
       "PTC": 7.8311,
       "BSY": 6.9398,
       "TRMB": 3.3618,

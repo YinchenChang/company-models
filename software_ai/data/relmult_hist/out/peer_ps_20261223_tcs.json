@@ -8,7 +8,7 @@
    "own_ps": 3.1934,
    "groups": {
     "all": {
-     "peer_median_ps": 1.9078,
+     "peer_median_ps": 1.89955,
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
@@ -18,7 +18,7 @@
       "INFY": 2.3781,
       "WIT": 2.0327,
       "HCLTECH": 2.7195,
-      "ACN": 1.7829,
+      "ACN": 1.7664,
       "CTSH": 1.2195,
       "GIB": 1.4732
      },
@@ -27,7 +27,7 @@
       "median": 1.62,
       "n_peers": 5
      },
-     "change_vs_db": 0.1776543209876542,
+     "change_vs_db": 0.1725617283950618,
      "note": ""
     }
    }

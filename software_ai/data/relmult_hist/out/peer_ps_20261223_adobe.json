@@ -5,30 +5,30 @@
  "companies": {
   "adobe": {
    "ticker": "ADBE",
-   "own_ps": 3.0731,
+   "own_ps": 2.9956,
    "groups": {
     "all": {
-     "peer_median_ps": 4.431,
+     "peer_median_ps": 4.2848,
      "n_peers": 7,
      "n_listed": 7,
      "missing": [],
      "n_stale": 0,
      "stale": [],
      "peers": {
-      "ADSK": 5.79,
+      "ADSK": 5.5436,
       "INTU": 3.3535,
-      "CRM": 2.8807,
+      "CRM": 2.702,
       "NOW": 5.2522,
       "WDAY": 3.7142,
       "TEAM": 4.5693,
-      "DOCU": 4.431
+      "DOCU": 4.2848
      },
      "db_last_quarter": {
       "q": "2026-09-30",
       "median": 6.57,
       "n_peers": 3
      },
-     "change_vs_db": -0.32557077625570774,
+     "change_vs_db": -0.3478234398782345,
      "note": ""
     }
    }

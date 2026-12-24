@@ -107,11 +107,13 @@ cases.append(("opx_v", "低", {"opx_a": 0.0, "opx_v": ol}, f"opx_a＝0、opx_v�
 cases.append(("sbc_v", "低", {"sbc_a": 0.0, "sbc_v_A": sl, "sbc_v_B": sl, "sbc_v_C": sl}, f"sbc_a＝0、sbc_v 三情境＝LTM 股票薪酬率 {sl:.3f}（全期持平）", "股票薪酬占營收全期持平於 LTM（Sens 下緣；無規模經濟）"))
 cases.append(("opx_a", "低", {"opx_a": 0.0, "opx_v": ol, "sbc_a": 0.0, "sbc_v_A": sl, "sbc_v_B": sl, "sbc_v_C": sl}, "營業費用率與股票薪酬率同時全期持平於 LTM", "兩者同時全期持平（工作單原 G2 第 3 條口徑；Sens 下緣）"))
 cases.append(("opx_v", "高", {"opx_a": qv("opxa6"), "opx_v": qv("opxv6"), "sbc_a": qv("sbca6"), "sbc_v_B": qv("sbcv6")}, "六點全樣本斜率（FY2022–LTM）取代最近三點", "全樣本規模經濟（營業費用與股票薪酬皆用六點迴歸；情境 A、C 變動部分不變）"))
+cases.append(("sbc_v", "高", {"sbc_a": qv("sbca"), "sbc_v_A": 0.05, "sbc_v_B": qv("sbcv"), "sbc_v_C": 0.15}, f"sbc_a＝{qv('sbca'):.0f}、sbc_v A／B／C＝0.05／{qv('sbcv'):.4f}／0.15（三點迴歸；前版基準）", "股票薪酬用最近三點迴歸（前版做法）"))
+cases.append(("sbc_v", "低", {"sbc_a": 1500.0, "sbc_v_A": 0.015, "sbc_v_B": 0.0285, "sbc_v_C": 0.08}, "sbc_a＝1500、sbc_v A／B／C＝0.015／0.0285／0.08", "股票薪酬照公司 GAAP 獲利目標的方向壓低（FY2028 金額約與 Q3 年化持平）"))
 cases.append(("sbc_conv", "低", {"sbc_conv": 0, "ext_cx": 0}, "sbc_conv＝0 且 ext_cx＝0", "只加延伸期（股票薪酬不收斂、資本支出維持 FY2032 比率）"))
 Vv = wbv["Val"]; RMr = rm["RM"]
-for k_, nm_ in (("ps", "ps_only：只用 PS 讀數"), ("psg", "psg_only：只用 PSG 讀數")):
+for k_, nm_ in (("ps", "ps_only：只用 PS 讀數"), ("psg", "psg_only：只用未來 12 個月 PSG 讀數"), ("ttm", "成長比改用過去四季（前一輪做法）")):
     v_ = Vv.cell(RMr[k_], 2).value
-    cases.append(("rel_mult", "高" if v_ > val("rel_mult") else "低", {"rel_mult": v_}, f"rel_mult＝{v_:.3f}（共用庫 {nm_}；基準 {val('rel_mult'):.3f}）", f"相對倍數 {nm_}（共用庫 relmult_hist）"))
+    cases.append(("rel_mult", "高" if v_ > val("rel_mult") else "低", {"rel_mult": v_}, f"rel_mult＝{v_:.3f}（{nm_}；基準 {val('rel_mult'):.3f}）", f"相對倍數 {nm_}"))
 v_db = Vv.cell(rm["VR"]["cu_db"], 2).value
 cases.append(("peer_ps", "高", {"peer_ps": v_db}, f"peer_ps＝{v_db:.3f}（資料庫最近一季中位；基準 {val('peer_ps'):.3f}）", "同業 P/S＝資料庫最近一季中位（v0.2 舊值；對照）"))
 groups = defaultdict(list)

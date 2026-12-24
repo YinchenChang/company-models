@@ -100,21 +100,21 @@
  {
   "page": "LG Innotek",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
+  "label": "同業比較 樂觀（A）",
   "value": 709055.905091751,
   "source": "Val!B5"
  },
  {
   "page": "LG Innotek",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
+  "label": "同業比較 基準（B）",
   "value": 460595.380855519,
   "source": "Val!C5"
  },
  {
   "page": "LG Innotek",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
+  "label": "同業比較 保守（C）",
   "value": 232694.726474442,
   "source": "Val!D5"
  },
