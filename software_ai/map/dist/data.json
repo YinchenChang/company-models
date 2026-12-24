@@ -5475,105 +5475,105 @@
    "price": {
     "value": 1249,
     "cell": "Val!B9",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "現價（2026-12-23 收盤）",
     "date": "2026-12-23"
    },
    "dcf": {
-    "value": 2394.31275834761,
+    "value": 2374.96814637283,
     "cell": "Val!B6",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 932.338658857791,
+    "value": 932.656483430349,
     "cell": "Val!B7",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "Comparable 目標價（分部 P/S 加總，情境加權）"
    },
    "tp": {
-    "value": 1663.3257086027,
+    "value": 1653.81231490159,
     "cell": "Val!B8",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.331725947640275,
+    "value": 0.324109139232658,
     "cell": "Val!B11",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "買進",
     "cell": "Val!B14",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "估值評等（依加權目標價上檔空間，不含收支關卡）"
    },
    "rec": {
     "value": "買進",
     "cell": "Val!B17",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     1747.27145472558,
-     1669.06387037414,
-     1567.90363893696
+     1737.98899545896,
+     1659.56569930424,
+     1558.12886553892
     ],
     "cells": [
      "Val!B81",
      "Val!B82",
      "Val!B83"
     ],
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 2394.31275834761,
+    "value": 2390.29084906791,
     "cell": "Val!B123",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "DCF 目標價（SBC 加回；三情境加權）"
    },
    "sbc_abc": null,
    "ai_net": {
     "values": [
-     6.86790167808223,
-     -0.267355393069492,
-     -9.44035489059318
+     6.86957192668274,
+     -0.267120773659441,
+     -9.44189023055019
     ],
     "cells": [
      "Val!B89",
      "Val!C89",
      "Val!D89"
     ],
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "AI 淨效果（營業利益）FY2033E：A／B／C（十億日圓）"
    },
    "sbc_status": {
-    "status": "未揭露",
+    "status": "完整",
     "cell": "In!A80",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
-    "zero": true,
-    "basis": "sbc_pct（Assumed）：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）｜%｜Assumed｜未找到：決算短信 CF 表與有價證券報告書摘錄未見股票報酬費用列；CA 以新株予約權為主、無 RSU｜缺：CF 表股票報酬費用；基準 0＝加回讀數等於標準 DCF"
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）｜%｜Derived｜FY2026 股票選擇權費用 0.451（營業成本 0.006＋販管費 0.445）＋限制股票報酬 0.022＝0.473 十億日圓 ÷ 營收 970.618（有價證券報告書 FY2026 p.86、p.93）｜FY2025 為 0.5"
    },
-   "version": "v0.2",
-   "date": "2026-12-03",
-   "xlsx": "20261203_CyberAgent個股模型_v0.2.xlsx",
+   "version": "v0.2.1",
+   "date": "2026-12-24",
+   "xlsx": "20261224_CyberAgent個股模型_v0.2.1.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
-     "value": 169.202777791832,
+     "value": 169.128962931488,
      "cell": "Val!B16",
-     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
      "label": "入不敷出判定用：基準情境 B 收支關卡合計（十億日圓）"
     },
     "abc": null,
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流扣利息與股利合計為正）",
      "cell": "Val!B15",
-     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
      "label": "收支關卡判定"
     },
     "status": "通過",
@@ -5582,10 +5582,10 @@
    "link": "models/cyberagent.html",
    "read": {
     "name": "CyberAgent",
-    "ver": "v2.0",
-    "date": "2026-12-17",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-17",
+    "ver": "v2.1",
+    "date": "2026-12-24",
+    "model_ver": "v0.2.1",
+    "px_date": "2026-12-23",
     "page": "stocks/cyberagent.html",
     "url": "../stocks/cyberagent.html"
    },
@@ -6131,78 +6131,78 @@
    "price": {
     "value": 59.720001,
     "cell": "Val!B5",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-23"
    },
    "dcf": {
-    "value": 77.5357336133628,
+    "value": 77.4821218332078,
     "cell": "Val!B8",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
     "value": 49.6299610030777,
     "cell": "Val!B9",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 63.5828473082203,
+    "value": 63.5560414181428,
     "cell": "Val!B10",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.0646826229661357,
+    "value": 0.0642337634613028,
     "cell": "Val!B11",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B12",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B15",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     70.8090091944284,
-     65.2462659196788,
-     53.0298481990951
+     70.7822033043509,
+     65.2194600296013,
+     53.0030423090176
     ],
     "cells": [
      "Val!C80",
      "Val!D80",
      "Val!E80"
     ],
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 83.5561562819121,
+    "value": 83.5025445017572,
     "cell": "Val!B101",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     98.3656998269712,
-     86.9492580482365,
-     61.9604092042043
+     98.3120880468162,
+     86.8956462680816,
+     61.9067974240493
     ],
     "cells": [
      "Val!C101",
      "Val!D101",
      "Val!E101"
     ],
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "ai_net": {
@@ -6216,33 +6216,33 @@
      "Seg!L46",
      "Seg!L74"
     ],
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A30",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜9M 2026 股票薪酬 149 ÷ 營收 16,558＝0.90%（10-Q 現金流量表；FY2025 0.86%；Derived）；預測期持平；對照讀數不進加權目標價"
    },
-   "version": "v0.2",
-   "date": "2026-12-03",
-   "xlsx": "20261203_Cognizant個股模型_v0.2.xlsx",
+   "version": "v0.2.1",
+   "date": "2026-12-24",
+   "xlsx": "20261224_Cognizant個股模型_v0.2.1.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
      "value": 8822.02091345625,
      "cell": "Val!B13",
-     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+     "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
      "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（US$M）"
     },
     "abc": null,
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流扣股利合計為正）",
      "cell": "Val!B14",
-     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+     "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
      "label": "收支關卡判定"
     },
     "status": "通過",
@@ -6251,10 +6251,10 @@
    "link": "models/cognizant.html",
    "read": {
     "name": "Cognizant 高知特",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-18",
+    "ver": "v2.1",
+    "date": "2026-12-24",
+    "model_ver": "v0.2.1",
+    "px_date": "2026-12-23",
     "page": "stocks/cognizant.html",
     "url": "../stocks/cognizant.html"
    },
@@ -11084,111 +11084,111 @@
    "price": {
     "value": 3466,
     "cell": "Val!B5",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "現價（JPY）",
     "date": "2026-12-23"
    },
    "dcf": {
-    "value": 7911.74069142857,
+    "value": 7385.02289658847,
     "cell": "Val!B8",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "DCF 目標價（情境加權；JPY）"
    },
    "comp": {
-    "value": 4027.74465365814,
+    "value": 4026.70578539384,
     "cell": "Val!B9",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；JPY）"
    },
    "tp": {
-    "value": 5969.74267254336,
+    "value": 5705.86434099115,
     "cell": "Val!B10",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；JPY）"
    },
    "upside": {
-    "value": 0.722372380999237,
+    "value": 0.646238990476386,
     "cell": "Val!B11",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "強力買進",
     "cell": "Val!B12",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
    },
    "rec": {
     "value": "強力買進",
     "cell": "Val!B14",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     7092.9936863207,
-     6190.73360523629,
-     4404.50979338014
+     6807.58378008672,
+     5923.2161073551,
+     4169.4413691677
     ],
     "cells": [
      "Val!C79",
      "Val!D79",
      "Val!E79"
     ],
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；JPY）"
    },
    "sbc_dcf": {
-    "value": 8164.27430666996,
+    "value": 7523.88009604095,
     "cell": "Val!B99",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     10425.9802431191,
-     8610.4169284475,
-     5010.2831266657
+     9731.43434584646,
+     7960.87147235268,
+     4442.34309361197
     ],
     "cells": [
      "Val!C99",
      "Val!D99",
      "Val!E99"
     ],
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "ai_net": {
     "values": [
-     13476.194605449,
-     -96761.1975512024,
-     -296932.693877868
+     13471.9471420742,
+     -96738.09958545,
+     -296859.779982356
     ],
     "cells": [
      "Seg!K27",
      "Seg!K74",
      "Seg!K121"
     ],
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
-    "status": "未揭露",
+    "status": "完整",
     "cell": "In!A28",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "zero": false,
-    "basis": "sbc_pct（Assumed）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Assumed｜季報未揭露股份基礎給付金額；公司有股票報酬信託（稀釋股約 1.0M 股、占 0.4%）；同業 Publicis 0.5%；基準 0.2%，低於 15%，G13 延伸期收斂不適用"
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜FY2025 有價證券報告書：股份基礎給付費用 1,532 ÷ 營收 1,435,245＝0.11%（FY2024 1,370，0.10%）；低於 15%，G13 延伸期收斂不適用"
    },
-   "version": "v0.1",
-   "date": "2026-12-21",
-   "xlsx": "20261221_電通集團個股模型_v0.1.xlsx",
+   "version": "v0.1.1",
+   "date": "2026-12-24",
+   "xlsx": "20261224_電通集團個股模型_v0.1.1.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
-     "value": 404873.058692017,
+     "value": 379494.968085078,
      "cell": "Val!B13",
-     "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
      "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（JPY M）"
     },
     "abc": null,
@@ -11199,10 +11199,10 @@
    "link": "models/dentsu.html",
    "read": {
     "name": "電通集團",
-    "ver": "v2.0",
-    "date": "2026-12-21",
-    "model_ver": "v0.1",
-    "px_date": "2026-12-18",
+    "ver": "v2.1",
+    "date": "2026-12-24",
+    "model_ver": "v0.1.1",
+    "px_date": "2026-12-23",
     "page": "stocks/dentsu.html",
     "url": "../stocks/dentsu.html"
    },
@@ -12441,15 +12441,15 @@
    },
    "oneliner": "位在網路平台與廣告服務層：日本最大的網路廣告代理（營收大、按毛額認列、利益率低），再加上 Cygames 手機遊戲（利益貢獻最大）與 ABEMA 影音；AI 的爭點是聊天介面分流搜尋查詢、廣告主預算繞過代理，還是代理靠自建 AI 與 ChatGPT 廣告販售擴大規模<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：cyberagent/data/research_cyberagent.md (1)(5)(8)\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>廣告代理：替企業買網路廣告並提供運用型廣告（搜尋與社群廣告帳戶的操作與優化）等自家商品，廣告主約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)(4)\">1,400</span> 家。</li><li>Media&amp;IP：經營 ABEMA（週活躍使用者 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">30</span> 百萬人，2026-07～<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">09</span> 平均）與 IP 相關事業。</li><li>遊戲：Cygames 等，海外營收占比 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">28.1%</span>（FY2026）；FY2027 新作計畫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">1</span> 款、FY2028 計畫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">2</span> 款（公司說法）。</li><li>投資育成：營收極小（FY2026 約 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">0.3B</span>）。</li><li>AI：自建 AI 代理（極〔創意製作〕、審查 AI、CA-GAS、CA Assistant）；2026-08-07 報導其子公司開始販售 ChatGPT 廣告；無 AI 營收、token 量揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>インターネット広告</td><td>廣告代理與自家廣告商品</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；占比＝487.6÷970.6，換算\">50.2%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；占比＝487.6÷970.6，換算\">487.6B</span>，含分部間）</td><td>FY2026（2025-10～2026-09）</td></tr><tr><td>ゲーム</td><td>Cygames 等手機遊戲</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">28.6%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">277.3B</span>，含分部間）</td><td>FY2026</td></tr><tr><td>Media&amp;IP</td><td>ABEMA 與 IP</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">25.8%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">250.0B</span>，含分部間）</td><td>FY2026</td></tr><tr><td>投資育成</td><td>投資事業</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">0.03%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">0.32B</span>，九個月年化估計）</td><td>FY2026</td></tr><tr><td>分部間消除</td><td>消除</td><td>−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">4.6%</span>（JPY −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">44.6B</span>）</td><td>FY2026</td></tr></tbody></table></div><ul><li>合併營收 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)\">970.6B</span>（FY2025 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)\">874.0B</span>）；各分部占比以含分部間營收除以合併營收，加總超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)\">100%</span> 後由消除項調整。</li><li>分部營業利益 FY2026（JPY B）：Media&amp;IP <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(8)\">14.8</span>、廣告 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(8)\">18.5</span>、遊戲 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(8)\">60.0</span>；遊戲約占三大分部合計六成以上。</li><li>合併營業利益 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">77.2B</span>，營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">8.0%</span>，毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">30.2%</span>；廣告分部營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">3.8%</span>（毛額認列使利益率低）。</li></ul>",
+    "公司在做什麼": "<ul><li>廣告代理：替企業買網路廣告並提供運用型廣告（搜尋與社群廣告帳戶的操作與優化）等自家商品，廣告主約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)(4)\">1,400</span> 家。</li><li>Media&amp;IP：經營 ABEMA（週活躍使用者 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">30</span> 百萬人，2026-07～<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">09</span> 平均）與 IP 相關事業。</li><li>遊戲：Cygames 等，海外營收占比 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">28.1%</span>（FY2026）；FY2027 新作計畫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">1</span> 款、FY2028 計畫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">2</span> 款（公司說法）。</li><li>投資育成：營收極小（FY2026 約 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">0.4B</span>）。</li><li>AI：自建 AI 代理（極〔創意製作〕、審查 AI、CA-GAS、CA Assistant）；2026-08-07 報導其子公司開始販售 ChatGPT 廣告；無 AI 營收、token 量揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>インターネット広告</td><td>廣告代理與自家廣告商品</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；占比＝487.7÷970.6，換算\">50.2%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；占比＝487.7÷970.6，換算\">487.7B</span>，含分部間）</td><td>FY2026（2025-10～2026-09）</td></tr><tr><td>ゲーム</td><td>Cygames 等手機遊戲</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">28.6%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">277.4B</span>，含分部間）</td><td>FY2026</td></tr><tr><td>Media&amp;IP</td><td>ABEMA 與 IP</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">25.8%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">250.0B</span>，含分部間）</td><td>FY2026</td></tr><tr><td>投資育成</td><td>投資事業</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">0.04%</span>（JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">0.36B</span>）</td><td>FY2026</td></tr><tr><td>分部間消除</td><td>消除</td><td>−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">4.6%</span>（JPY −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)；換算\">44.8B</span>）</td><td>FY2026</td></tr></tbody></table></div><ul><li>合併營收 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)\">970.6B</span>（FY2025 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)\">874.0B</span>）；各分部占比以含分部間營收除以合併營收，加總超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)\">100%</span> 後由消除項調整。</li><li>分部營業利益 FY2026（JPY B）：Media&amp;IP <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(8)\">14.8</span>、廣告 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(8)\">18.5</span>、遊戲 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(8)\">60.0</span>；遊戲約占三大分部合計六成以上。</li><li>合併營業利益 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">77.2B</span>，營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">8.0%</span>，毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">30.2%</span>；廣告分部營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(4)(6)\">3.8%</span>（毛額認列使利益率低）。</li></ul>",
     "市場定位與產業位置": "<ul><li>本專案產業地位分數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json 數位廣告次產業 companies\">66.5</span>（數位廣告次產業，與 Kakao、Trade Desk、快手並列）。</li><li>廣告代理的搜尋與社群媒體類別占比、取扱高（billings）公司不揭露於可取得的摘要，本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (4)(9)\" aria-label=\"出處\">ⓘ</sup>。</li><li>遊戲利益集中：FY2026 遊戲營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (4)\">28.0%</span>、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (4)\">21.6%</span>（FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (4)\">27.7%</span>），單季受新作上市主導。</li><li>資產負債：現金及預金 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">234.2B</span>、投資有價證券 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">45.6B</span>；2029 年到期轉換公司債帳面 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">40.2B</span>（轉換價 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">1,507</span>）。</li><li>同業電通（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (9)\">4324</span>）、博報堂 DY（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (9)\">2433</span>）原始 P/S 資料未取得，同業集合不含日本廣告代理。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>創辦人、代表取締役社長</td><td>藤田晋（Susumu Fujita）</td><td>創辦 1998</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：已公告回購 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)(7)\">12.0B</span>（2026-11-12～2027-01-29），尚未執行；FY2027 預想每股股利 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)(7)\">22</span>。</li><li>指引保守度：FY2026 初期營業利益指引 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (7)(8)\">50</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (7)(8)\">60B</span>，實績 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (7)(8)\">77.2B</span>；FY2027 預想營業利益 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (7)(8)\">66.0B</span>（−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (7)(8)\">14.6%</span>）。</li><li>組織：2026-06 設立 AI 搜尋行銷部門與 Next（趨勢媒體）部門<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>電通、博報堂 DY</td><td>日本廣告代理</td><td>本專案未建立（同業資料未取得）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (9)\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>LY Corp、NAVER、Kakao</td><td>日韓網路廣告平台</td><td>本專案未建立（地位分數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json\">75.3</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json\">75.3</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json\">66.5</span>）</td></tr><tr><td>廣告平台直營與 AI 聊天介面</td><td>預算繞過代理、搜尋分流</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (8)\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Cygames 的遊戲同業</td><td>手機遊戲</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (8)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>爭點兩面：一方說聊天介面分流搜尋、廣告主預算被平台直接購買；另一方說代理已開始販售 ChatGPT 廣告並以自建 AI 提高效率（公司簡報，無金額）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；廣告主約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (4)\">1,400</span> 家（公司簡報），遊戲面向一般玩家。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>本輪未查有價證券報告書的主要客戶項目<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶。查過：本專案研究包與 facts。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，未取得大株主の状況，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：無資料，不推估。發行股數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">507,133,370</span> 股、庫藏股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">1,108</span> 股（2026-09-30 封面）。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-12｜公告回購 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">12.0B</span>（至 2027-01-29），尚未執行</li><li>2026-11-11｜FY2026 決算短信：營收 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">970.6B</span>、營業利益 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">77.2B</span>；FY2027 預想營收 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">1,070.0B</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">10.2%</span>）、營業利益 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">66.0B</span>（−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">14.6%</span>）；Q4 單季營業利益年增 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">57.2%</span>，含年末特別獎勵 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (3)(7)\">3.2B</span></li><li>2026-08-07｜報導 ChatGPT 廣告開始由子公司（極予測TD）販售，無金額<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (5)\" aria-label=\"出處\">ⓘ</sup></li><li>2026-06｜設立 AI 搜尋行銷與 Next（趨勢媒體）部門<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (5)\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "需要觀察的事項": "<ul><li>廣告毛額與利益率｜廣告分部營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (4)(8)\">3.8%</span>，AI 若使預算繞過代理，影響營收與利益雙邊｜FY2027 Q1 財報（約 2027-02）</li><li>營業利益指引｜公司預想 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (7)(8)\">14.6%</span> 是保守還是真實；歷史初期指引低於實績｜FY2027 Q1 財報</li><li>遊戲新作命中率｜遊戲分部占三大分部營業利益六成以上，FY2027 僅計畫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)(8)\">1</span> 款新作｜新作上市時程</li><li>回購執行｜JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">12.0B</span> 至 2027-01-29｜公司公告</li><li>ABEMA 變現｜週活躍使用者 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">30</span> 百萬人（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">12.0%</span>），FY2026 營收 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">67.1B</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">15.4%</span>）｜FY2027 Q1 財報</li><li>資料缺口｜FY2026 分部為億圓精度二次來源、FY2027 共識未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (9)\" aria-label=\"出處\">ⓘ</sup>｜回原決算短信核對</li></ul>",
+    "需要觀察的事項": "<ul><li>廣告毛額與利益率｜廣告分部營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (4)(8)\">3.8%</span>，AI 若使預算繞過代理，影響營收與利益雙邊｜FY2027 Q1 財報（約 2027-02）</li><li>營業利益指引｜公司預想 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (7)(8)\">14.6%</span> 是保守還是真實；歷史初期指引低於實績｜FY2027 Q1 財報</li><li>遊戲新作命中率｜遊戲分部占三大分部營業利益六成以上，FY2027 僅計畫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)(8)\">1</span> 款新作｜新作上市時程</li><li>回購執行｜JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (6)\">12.0B</span> 至 2027-01-29｜公司公告</li><li>ABEMA 變現｜週活躍使用者 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">30</span> 百萬人（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">12.0%</span>），FY2026 營收 JPY <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">67.1B</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (2)\">15.4%</span>）｜FY2027 Q1 財報</li><li>資料缺口｜FY2027 共識未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cyberagent.md (9)\" aria-label=\"出處\">ⓘ</sup>｜賣方更新時</li></ul>",
     "來源": "<ol><li>本專案：`software_ai/cyberagent/data/research_cyberagent.md`；`data/facts_cyberagent.csv`；`README.md`；`software_ai/map/dist/data.json`</li><li><a href=\"https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf\" target=\"_blank\" rel=\"noopener\">CyberAgent 有價證券報告書（FY2025）</a>（EDINET）</li><li><a href=\"https://www2.jpx.co.jp/disc/47510/081220261111572869_tse-acedjpsm-47510-20261111347510-ixbrl.htm\" target=\"_blank\" rel=\"noopener\">CyberAgent FY2026 決算短信（TDnet）</a>（2026-11-11）</li></ol>"
    },
    "notes": {
@@ -12464,7 +12464,7 @@
      "本專案：data/research_cyberagent.md (5)"
     ],
     "主要產品與營收占比": [
-     "本專案：data/research_cyberagent.md (3)；占比＝487.6÷970.6，換算",
+     "本專案：data/research_cyberagent.md (3)；占比＝487.7÷970.6，換算",
      "本專案：data/research_cyberagent.md (3)；換算",
      "本專案：data/research_cyberagent.md (3)",
      "本專案：data/research_cyberagent.md (3)(8)",
@@ -17047,7 +17047,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261222_Palantir個股模型_v0.4.xlsx；CrowdStrike 20261222_CrowdStrike個股模型_v0.3.1.xlsx；Palo Alto Networks 20261222_Palo Alto Networks個股模型_v0.5.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261222_HubSpot個股模型_v0.3.1.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261221_電通集團個股模型_v0.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261222_Palantir個股模型_v0.4.xlsx；CrowdStrike 20261222_CrowdStrike個股模型_v0.3.1.xlsx；Palo Alto Networks 20261222_Palo Alto Networks個股模型_v0.5.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261222_HubSpot個股模型_v0.3.1.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.2.1.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261224_Cognizant個股模型_v0.2.1.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.1.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
