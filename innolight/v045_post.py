@@ -397,9 +397,9 @@ def sens_tor(wb, here):
     r_dcfs = lab(V, "DCF 情境價值推到 12 個月後")               # B、C、D＝情境 A、B、C
     pmed, coef = f"Val!$B${lab(V, '同業前瞻 P/E 中位數')}", f"Val!$B${lab(V, '相對倍數調整係數')}"
     e_ = {}
-    for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：2／12 × FY2027 ＋ 10／12 × FY2028；PL 頁摘要區 E、F 欄）
+    for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：目標時點起算未來 12 個月；PL 頁摘要區 E、F 欄）
         h = lab(P, f"情境 {s}", 1, exact=True); er = lab(P, "EPS", h, exact=True)
-        e_[s] = f"(2/12*PL!$E${er}+10/12*PL!$F${er})"
+        e_[s] = f"(fe_w*INDEX(PL!$E${er}:$J${er},YEAR(fe_t)-2026)+(1-fe_w)*INDEX(PL!$E${er}:$J${er},YEAR(fe_t)-2025))"
     r_par = lab(SE, "目標價參數敏感度"); hr = r_par + 1
     assert SE.cell(hr, 1).value == "參數", SE.cell(hr, 1).value
     src = []; rr = hr + 1
