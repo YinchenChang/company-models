@@ -357,7 +357,8 @@ sec9 = sec("s9", "9　資料狀態") + t7 + box(f"什麼情況會推翻「{rate}
 ebitda_up = calc("重點", "EBITDA 增加 2026→2028", (N("重點", "EBITDA FY2028", "PL", "H92") - N("重點", "EBITDA FY2026", "PL", "F92")) / 1000, "PL!H92 − PL!F92（÷1000）")
 da_up = calc("橫幅", "折舊攤銷增加 2026→2028", da[4] - da[2], "PL!H93 − PL!F93（÷1000）")
 nop_dn = calc("重點", "業外減少 2026→2028", isv["業外"][3] - isv["業外"][5], "PL!F167 − PL!H167（÷1000）")
-banner = (f"<p>騰訊現價 {fmt(px, 1)} {un}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {un}（{spct(up)}）</b>，{rate}。現金流折現 {fmt(tp_dcf, 0)}、同業比較 {fmt(tp_cmp, 0)}，方向相反。目標價{edge}，評等在分界上，信心低。"
+tp_psg = stp("橫幅", row_of("Sens", "相對倍數只用 PSG 讀數"), "相對倍數只用成長調整後讀數的目標價")
+banner = (f"<p>騰訊現價 {fmt(px, 1)} {un}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {un}（{spct(up)}）</b>，{rate}。現金流折現 {fmt(tp_dcf, 0)}、同業比較 {fmt(tp_cmp, 0)}，方向相反。目標價{edge}，評等在分界上，信心低；同業倍數只看成長調整後的讀數，是 {fmt(tp_psg, 0)} 港元（{rating(U(tp_psg))}）。"
           f"基準每股盈餘 2026 年 {fmt(eps3['B'][0], 1)} → 2028 年 {fmt(eps3['B'][2], 1)} 人民幣，主因是折舊多 {fmt(da_up, 0)} 十億人民幣。</p>")
 tiles = [("現價", fmt(px, 1), un, f"{px_date} 收盤"), ("加權目標價", fmt(tp, 0), un, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), un, spct(calc("橫幅", "現金流折現相對現價", U(tp_dcf), "Val!B6 ÷ 現價 − 1"), 0)),
          ("同業比較", fmt(tp_cmp, 0), un, spct(calc("橫幅", "同業比較相對現價", U(tp_cmp), "Val!B7 ÷ 現價 − 1"), 0)), ("買進邊界", fmt(b_buy, 0), un, f"目標價高 {pct(tp / b_buy - 1, 1)}" if isbuy else f"還差 {pct(to_buy, 1)}"), ("市場共識目標價", fmt(tp_cons, 0), un, cons_date)]

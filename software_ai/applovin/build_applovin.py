@@ -212,7 +212,7 @@ S("E. 估值（同業 P/S 主腿；前瞻本益比只作對照；權重）",
   E("rm_psgh", "相對倍數 PSG 歷史中位（未乘成長比）", "x", None, REL["psg_stats"]["median"], None, "Derived", "software_ai/data/relmult_hist/out/applovin.json psg_stats.median"),
   E("rm_min", "本公司近 20 季相對 P/S 最低值（相對倍數下限）", "x", None, REL["ps_stats"]["min"], None, "Derived", "software_ai/data/relmult_hist/out/applovin.json ps_stats.min", "相對倍數不得低於自己近 20 季走過的最低值"),
   E("rm_max", "本公司近 20 季相對 P/S 最高值（相對倍數上限）", "x", None, REL["ps_stats"]["max"], None, "Derived", "software_ai/data/relmult_hist/out/applovin.json ps_stats.max", "相對倍數不得高於自己近 20 季走過的最高值"),
-  E("pg_peer", "同業中位營收年增（成長比的分母）", "%", 0.16, REL["growth_ratio"]["peer_median_g"], 0.2776, "Analogy", "relmult_hist/out/applovin.json growth_ratio.peer_median_g（近四季，22.2%）借作未來 12 個月；高案＝Alphabet FY2027E 共識 27.8%（StockAnalysis，頁面 2026-12-16；Meta 22.0%，頁面 2026-12-11）；低案＝同業成長放慢約四分之一的判斷值", "PINS、TTD、RDDT、Unity 的 FY2027 共識本版未取得，所以同業端仍是近四季值，和分子的未來一年不同期間。已知的線索偏高：Meta 22.0%、Alphabet 27.8%、Unity 2026Q3 實績年增 32%（公司新聞稿 2026-11-05），未來一年中位多半不低於 22%（推論），補齊後相對倍數會更低、評等不會更好；以 2026-12-23 收盤計，中位要降到約 19.6% 才由放空回到中立"),
+  E("pg_peer", "同業中位營收年增（成長比的分母）", "%", 0.16, REL["growth_ratio"]["peer_median_g"], 0.2776, "Analogy", f"relmult_hist/out/applovin.json growth_ratio.peer_median_g（近四季，{REL['growth_ratio']['peer_median_g']:.1%}）借作未來 12 個月；高案＝Alphabet FY2027E 共識 27.8%（StockAnalysis，頁面 2026-12-16；Meta 22.0%，頁面 2026-12-11）；低案＝同業成長放慢約四分之一的判斷值", "PINS、TTD、RDDT、Unity 的 FY2027 共識本版未取得，所以同業端仍是近四季值，和分子的未來一年不同期間。已知的線索偏高：Meta 22.0%、Alphabet 27.8%、Unity 2026Q3 實績年增 32%（公司新聞稿 2026-11-05），未來一年中位多半不低於 22%（推論），補齊後相對倍數會更低、評等不會更好；以 2026-12-23 收盤計，中位要降到約 19.6% 才由放空回到中立"),
   E("rel_sw", "相對倍數的成長率取法（0＝與 DCF 同一個 FY2027E 年增，基準；1＝近四季年增，資料庫 geo_base）", "0／1", None, 0, 1, "Assumed", "歷史相對倍數規格第 5 節：DCF 與同業比較用同一個自家成長率", "目標時點是 2027-12，屆時市場看的是模型假設的成長，不是 2026 年的 58%；取 1 的結果並列在 Val 頁「另一種算法」"),
   E("pe_rel", "相對倍數調整係數（＝√(PS 讀數 × PSG 歷史中位 × 成長比)，限制在本公司近 20 季相對 P/S 的最低到最高；套到同業中位 P/S）", "x", max(REL["sens"]["low"], REL["ps_stats"]["min"]),
     "=MAX({rm_min},MIN({rm_max},IF({rel_sw}=1," + repr(REL["geo_base"]) + ",SQRT({rm_ps}*{rm_psgh}*{g_app27}/{pg_peer}))))", min(REL["sens"]["high"], REL["ps_stats"]["max"]), "Derived",
@@ -701,7 +701,7 @@ for k, l in (("w", "情境權重"), ("tp_s", "情境目標價＝DCF 權重×DCF�
     vrow(k, l)
 _vr[0] += 1
 vsec("另一種算法：相對倍數改用近四季成長（資料庫 geo_base），其餘不變")
-vrow("alt_rel", "另一種算法：相對倍數（近四季成長比）", [f"=MAX(rm_min,MIN(rm_max,{REL['geo_base']!r}))"], "0.000", "成長比＝本公司近四季年增 57.8% ÷ 同業 22.2%；DCF 仍用模型的 FY2027E 年增")
+vrow("alt_rel", "另一種算法：相對倍數（近四季成長比）", [f"=MAX(rm_min,MIN(rm_max,{REL['geo_base']!r}))"], "0.000", f"成長比＝本公司近四季年增 {REL['growth_ratio']['company_g']:.1%} ÷ 同業 {REL['growth_ratio']['peer_median_g']:.1%}；DCF 仍用模型的 FY2027E 年增")
 vrow("alt_cmp", "另一種算法：同業比較目標價", [f"=B{VR['tpcomp']}*B{VR['alt_rel']}/pe_rel"], "#,##0.00", "同業比較與相對倍數成正比")
 vrow("alt_tp", "另一種算法：加權結果", [f"=w_dcf*B{VR['tpdcf']}+(1-w_dcf)*B{VR['alt_cmp']}"], "#,##0.00", "只作並列，不是本版目標價")
 vrow("alt_up", "另一種算法：相對現價", [f"=B{VR['alt_tp']}/px-1"], "+0.0%;-0.0%;0.0%")

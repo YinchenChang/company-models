@@ -270,7 +270,7 @@ inp("kd_sp", "負債成本相對無風險利率的利差", "%", 0.005, 0.01, 0.0
 inp("g_tv", "永續成長率", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標準規格預設 3%；RONIC＝WACC 時永續價值＝FY2032 NOPAT x (1+g) ÷ WACC（新投資價值中性），g 只經 (1+g) 一項影響，敏感度小", "", "0.0%")
 inp("rel_adj", "同業倍數相對調整：相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）", "倍", RMG["sens"]["low"], RMG["geo_base"], RMG["sens"]["high"], "Derived",
     "software_ai/data/relmult_hist/out/tencent.json：geo_base；" + RMG["base_source"] + "；規格 docs/plan/歷史相對倍數_PS與PSG.md", "G5 第 1 條：低／高＝sens.low／sens.high；Sens 另列只用 PS、只用 PSG、相對倍數＝1.00 三案。G6：Comparable 主腿為 P/S 口徑", "0.000")
-# 最近一季同業中位直接由歷史相對倍數檔取（peer_ps 檔的 db_last_quarter 是 Naver、Kakao 補季之前算的 7 家中位 3.80，不能當成有效換法）
+# 最近一季同業中位直接由歷史相對倍數檔取（2026-12-24 起 peer_ps 檔的 db_last_quarter 也已含 Naver、Kakao，兩處同值 2.18；補季之前的 3.80 不再有效）
 _dbq = [x for x in RMG["ps_series"] if x["peer_median"]][-1]
 _dbm = _dbq["peer_median"]
 _pb = PSP["peer_median_ps"]

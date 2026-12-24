@@ -1076,10 +1076,6 @@ SENS_DEF.append(("rel_adj,organic", "低", {"rel_adj": REL_ORG}, "本公司成�
 SENS_DEF.append(("m_np,ps_nci_on", "低", {"m_np": 0.24, "ps_nci_on": 1}, "Naver Platform 利益率停在最近一季 24.0% 且 P/S 法仍扣非控制權益", "m_np＝24%；ps_nci_on＝1"))
 SENS_DEF.append(("m_np,ly_disc", "低", {"m_np": 0.24, "ly_disc": 0.10}, "Naver Platform 利益率 24% 且 LY 持股打九折（兩項小幅同時變動）", "m_np＝24%；ly_disc＝10%"))
 SENS_DEF.append(("af_mw27,af_mw28", "低", {"af_mw27": 0, "af_mw28": 0}, "AI Factory 整塊不計（容量為 0）", "af_mw27＝0；af_mw28＝0"))
-# 2026-09-30 一季的同業中 LY 與 Pinterest 尚未入歷史庫，成長比只剩 Google、Meta、Kakao 三家，中位偏高。並列補齊兩家後的係數（未進基準）：
-# LY 收盤 512.9 日圓 × 6,860 百萬股、TTM 營收 2,158,667 百萬日圓；Pinterest 收盤 18.89 美元 × 573.51 百萬股、TTM 營收 4,680 百萬美元（Yahoo Finance、StockAnalysis 歷史股價；data/px/peer_fundamentals）
-REL_FILLED = 0.6089
-SENS_DEF.append(("rel_adj,filled", "高", {"rel_adj": REL_FILLED}, "相對倍數的同業成長比補上 LY 與 Pinterest 同一季（五家齊）", f"rel_adj＝{REL_FILLED:.3f}"))
 SENS_DEF.append(("rel_adj,ps_only", "高", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
 SENS_DEF.append(("rel_adj,psg_only", "低", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
 SENS_DEF.append(("ptok_idx,r_link", "高", {"ptok_idx": 3, "r_link": 0.08}, "價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）", "ptok_idx＝3；r_link＝0.08"))

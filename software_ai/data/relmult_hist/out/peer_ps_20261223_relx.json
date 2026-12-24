@@ -24,10 +24,10 @@
      },
      "db_last_quarter": {
       "q": "2026-06-30",
-      "median": 4.54,
-      "n_peers": 5
+      "median": 6.01,
+      "n_peers": 6
      },
-     "change_vs_db": 0.5839867841409692,
+     "change_vs_db": 0.19655574043261237,
      "note": ""
     }
    }
