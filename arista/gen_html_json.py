@@ -102,12 +102,12 @@ SPEC = {
     ["AI IT 資本支出（對帳參考）", ["itc_26", "itc_27", "itc_28", "itc_29"]],
     ["情境顆數係數", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
     ["乙太網路占比", ["eth_26", "eth_27", "eth_28", "eth_29"]],
-    ["Arista 份額相對值", ["rel_27", "rel_28", "rel_29"]],
+    ["Arista 份額相對值", ["rel_27", "ai27_t", "rel_28", "rel_29"]],
     ["AI 營收校準", ["ai25", "ai26"]],
     ["AI 毛利率", ["d_ai"]],
     ["市場量敏感度係數（只進敏感度）", ["mf", "wta_27", "wta_28", "wta_29"]]]],
   ["非 AI 產品與服務", [
-    ["非 AI 產品營收成長", ["g_nai27", "g_nai28", "g_nai29"]],
+    ["非 AI 產品營收成長", ["g_nai27", "rev27_t", "g_nai28", "g_nai29"]],
     ["服務營收", ["svc25", "g_svc26", "g_svc27", "g_svc28", "g_svc29"]]]],
   ["全公司營運：FY2026 錨點與營業費用", [
     ["FY2026 錨點（第三季實績與第四季指引）", ["q3_rev", "q3_gp", "q3_oi", "q4_rev", "q4_gm", "q4_oim", "q_oth", "q_tx", "q_sh"]],
@@ -187,7 +187,7 @@ S = {s_["id"]: s_ for s_ in cfg["sections"]}
 RD, PLW, RV = WBF["README"], WBF["PL"], WBF["RevDCF"]
 r13 = find("README", "v1.3 展示層")
 RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5.7"), RD[f"A{RM['ver']}"].value
+assert str(RD[f"A{RM['ver']}"].value).startswith("v0.6"), RD[f"A{RM['ver']}"].value
 cfg["layout"] = "v1.3"
 old_note = cfg["hero"]["note"]
 cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]            # 橫幅只留 ≤200 字白話；評等規則與相對倍數調整說明移到估值章
@@ -202,7 +202,7 @@ core_chart = {"type": "theme", "title": "AI 份額下滑撐不撐得住 EPS：AI
               "bars": [{"name": ["AI 營收"], "y": f"@PL!C{r_aisw}:G{r_aisw}", "color": "#0b7a80"},
                        {"name": ["非 AI 營收"], "y": f"@PL!C{r_nap}:G{r_nap}", "color": "#6fc7cb"}],
               "lines": [{"name": ["EPS（non-GAAP，美元）"], "y": f"@PL!C{r_epsB}:G{r_epsB}", "axis": "r", "color": "#3b3838", "labels": True}],
-              "caption": "回答核心問題：AI 營收＝交換器市場 × 乙太網路占比 × Arista 份額；份額相對值逐年下修，情境 B 的顆數自 FY2028 起下修（顆數係數縮減），非 AI 營收以成長率推。FY2025 為實績、FY2026 為錨點，FY2027 起為對帳中年份。"}
+              "caption": "回答核心問題：AI 營收＝交換器市場 × 乙太網路占比 × Arista 份額；FY2027 份額由公司的 AI 營收目標倒算、FY2028 起逐年下修，情境 B 的顆數自 FY2028 起下修（顆數係數縮減），非 AI 營收以成長率推。FY2025 為實績、FY2026 為錨點，FY2027 起為對帳中年份。"}
 th = S["thesis"]["blocks"]
 i_obs = next(i for i, b in enumerate(th) if b["type"] == "h3" and b.get("text") == "重點觀察")
 th[i_obs + 1] = {"type": "list", "ordered": True, "items": [f"@README!A{RM[k]}" for k in ("o1", "o2", "o3", "o4", "o5")]}
