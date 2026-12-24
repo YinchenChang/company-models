@@ -17,12 +17,12 @@ d_brd,0.03,pt,Assumed,0.01,0.05,基板多為客供 GPU（不含 GPU 金額），
 d_gen,0.015,pt,Assumed,0.0,0.03,交換器與一般伺服器不含轉手 GPU（Assumed）,,一般伺服器與交換器毛利率減非伺服器毛利率,未找到,
 vrd,-0.002,pt,Assumed,-0.005,0.0,與鴻海模型同值；廣達模型 −0.3 個百分點,,VR 世代起本體 AI 系統毛利率變動（FY2027 起）,公司：營益率可望逐季、逐年改善（2Q26 法說）——為 Interested-party，本版不採上修,
 wgm,0.085,%,Interested-party,0.075,0.095,https://blog.fugle.tw/post/earnings-call-6669-2026-02-26-2：FY2025 8.3%；https://uanalyze.com.tw/articles/3734153022：1H26 8.41%、2Q26 9.26%（緯穎）,,緯穎毛利率（FY2027 起）,只影響合併毛利率顯示；EPS 用營益率 wopm,source
-wopm,0.065,%,Assumed,0.055,0.075,FY2025 6.7%、1H26 6.79%、2Q26 7.27%（緯穎）,,緯穎營業利益率（FY2027 起）,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/wiwynn-6669-tt20260728en.pdf：凱基隱含 2027F 淨利率 4.4%（＝營益率約 5.7%）,source2
+wopm,0.07,%,Derived,0.06,0.075,"1–3Q26 實績 7.09%（701.27 ÷ 9,892.78 億元；緯穎，MOPS）；1H26 6.79%、2Q26 7.27%、3Q26 7.47%；FY2025 6.7%",,緯穎營業利益率（FY2027 起）,凱基緯穎報告 2026-07-28：凱基隱含 2027F 淨利率 4.4%（＝營益率約 5.7%）,source2
 wnio,0.78,%,Derived,0.74,0.82,FY2025 51.118 ÷ 63.918＝0.80；1H26 29.084 ÷ 37.66＝0.77（緯穎）,,緯穎淨利 ÷ 營業利益,—,
 q3_rev,1149.090429,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115Q3（2026-11-15 讀取）：營業收入合計 1,149,090,429 千元（1–9 月 2,890,836,071 千元）",,3Q26 合併營收（財報單季）,"https://finance.technews.tw/2026/08/07/wistron-3231-202607-financial-report/、https://finance.technews.tw/2026/09/09/wistron-3231-202608-financial-report/、https://finance.technews.tw/2026/10/08/wistron-3231-202609-financial-report/：7–9 月月營收 3,082.19＋4,600.65＋3,808.06 億＝1,149.09（同值）",source;source2
-q4g,0.05,%,Interested-party,-0.08,0.15,https://stockanalysis.com/quote/tpe/3231/forecast/：共識 FY2026 營收 4.1 兆（4.0–4.2 兆，7 家）隱含 4Q 約 +5%,,4Q26 合併營收季增,https://uanalyze.com.tw/articles/5406456758：AI 伺服器逐季成長、4Q 為今年高峰；筆電季減（公司）,source;source2
+q4g,0.258,%,Derived,0.19,0.33,stockanalysis 預估頁：共識 FY2026 營收 4.1 兆（4.0–4.2 兆，7 家）隱含 4Q 約 +5%,,4Q26 合併營收季增,優分析 2026-10-08：AI 伺服器逐季成長、4Q 為今年高峰；筆電季減（公司）,source;source2
 q3_wrev,434.61769,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115Q3（2026-11-15 讀取）（6669 緯穎）：營業收入 434,617,690 千元（1–9 月 989,278,016 千元）",,3Q26 緯穎營收（緯穎財報單季）,"https://finance.technews.tw/2026/10/08/wiwynn-6669-202609-financial-report/：前 9 月 9,892.78 億（緯穎月營收，同值）",source;source2
-q4gw,0.05,%,Assumed,-0.1,0.15,"9 月 1,726 億高於 3Q 月均約 1,449 億（緯穎月營收）",,4Q26 緯穎營收季增,—,
+q4gw,0.162,%,Derived,0.08,0.22,"與緯穎模型同值；緯穎月營收公告（https://finance.technews.tw/2026/12/08/wiwynn-6669-202611-financial-report/）：10 月 1,651.32 億＋11 月 1,715.7 億元，12 月取前兩月平均（假設）",,4Q26 緯穎營收季增,"低 8%＝12 月約 1,326 億元；高 22%＝12 月約 1,935 億元",
 q_wgm,0.088,%,Interested-party,0.08,0.095,1H26 8.41%、2Q26 9.26%、3Q26 實績 8.87%（緯穎，MOPS）,,4Q26 緯穎毛利率,—,
 q_wopm,0.068,%,Interested-party,0.06,0.075,1H26 6.79%、2Q26 7.27%、3Q26 實績 7.47%（緯穎，MOPS）,,4Q26 緯穎營業利益率,新平台放量初期利潤率較低（Assumed）；v0.4.7 未改,
 q_wnio,0.77,%,Derived,0.74,0.8,1H26 0.77、3Q26 實績 0.72（緯穎，MOPS）,,4Q26 緯穎淨利 ÷ 營業利益,—,

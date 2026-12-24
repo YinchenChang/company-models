@@ -160,8 +160,8 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因、淨現金與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("ncps", "n2"), ("pay", "p0"), ("evs", "n2"), ("evm", "n2"),
                                                               ("rel", "n2"), ("ievs", "n2"), ("pe26", "x1"), ("pe", "x1"), ("tpe", "x1"), ("wk", ""))]},
-    {"type": "table", "collapse": True, "summary": "展開：同業企業價值對近四季營收與中位數（含報價日未取得、不納入中位數的同業）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("evs_li", "evs_xpeng", "evs_tsla", "evs_xm", "evs_med", "evs_geely", "evs_leap", "evs_nio")]},
+    {"type": "table", "collapse": True, "summary": "展開：同業企業價值對近四季營收與中位數（含只作對照、不納入中位數的 Tesla 與小米）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("evs_li", "evs_xpeng", "evs_geely", "evs_leap", "evs_nio", "evs_med", "evs_tsla", "evs_xm")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -201,7 +201,7 @@ drivers = {"id": "drivers", "title": "驅動因子：國內零售 × 份額＋�
     {"type": "note", "parts": ["@PL!A1"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@In!B{inr(f + '_scn')}", f"@In!D{inr(f + '_scn')}|{fm}", f"@In!E{inr(f + '_scn')}|{fm}", f"@In!F{inr(f + '_scn')}|{fm}"]
-              for f, fm in (("mkt_fy26", "n0"), ("mkt_fy30", "n0"), ("dshr_fy30", "p1"), ("ovs_fy30", "n0"), ("rpv_g", "p1"), ("agm", "p1"))]},
+              for f, fm in (("mkt_fy26", "n0"), ("mkt_fy30", "n0"), ("dshr_fy30", "p1"), ("ovs_fy27", "n0"), ("ovs_fy30", "n0"), ("rpv_g", "p1"), ("agm", "p1"))]},
     {"type": "table", "caption": "營收推導（情境 B；百萬人民幣）：零售 × 份額＝國內銷量，加海外＝銷量，× 每台營收＝汽車分部，加手機部件＝合併營收；核對列應為零", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rowgen": {"sheet": "PL", "rows": f"{B['mkt']}-{B['agm']}", "cols": ["A"] + STD, "fmts": [""] + ["n0"] * len(STD),
                 "row_fmt": {**{str(B[k]): {c: "p1" for c in STD} for k in ("gr", "noa", "agm", "dshr")}, str(B["rpv"]): {c: "n2" for c in STD}}}},
@@ -213,7 +213,7 @@ drivers = {"id": "drivers", "title": "驅動因子：國內零售 × 份額＋�
     {"type": "h3", "text": "二、汽車分部與手機部件分部（命題模組）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("mkt_fy30_B", "n0"), ("dshr_fy30_B", "p1"), ("ovs_fy30_B", "n0"), ("rpv_g_B", "p1"), ("agm_B", "p1"), ("vm_sh", "p1"), ("noa_k", "n2"), ("hgm", "p1"),
+              (("mkt_fy30_B", "n0"), ("dshr_fy30_B", "p1"), ("ovs_fy27_B", "n0"), ("ovs_fy30_B", "n0"), ("evs_med", "n2"), ("rpv_g_B", "p1"), ("agm_B", "p1"), ("vm_sh", "p1"), ("noa_k", "n2"), ("hgm", "p1"),
                ("g_hs26", "p0"), ("g_hs", "p0"), ("sga_r", "p1"), ("rd_r", "p1"), ("oox_r", "p1"))]},
     {"type": "h3", "text": "三、全公司（損益下半段、現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],

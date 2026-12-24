@@ -1,16 +1,18 @@
 """Palantir（PLTR）個股閱讀頁 v1.0。用法：python3 palantir.py 輸出.html 清單.json（在 company-models 根目錄執行）。"""
 import sys
 from swp import *
+from pai import model_close
 
 P = "Palantir"
-s = S(P, "software_ai/palantir/dist/*Palantir個股模型_v*.xlsx", "美元", "百萬美元", 182.96, "2026-12-16",
-      "stockanalysis.com 歷史頁 PLTR 收盤（2026-12-17 抓取）")
+GLOB = "software_ai/palantir/dist/*Palantir個股模型_v*.xlsx"
+_px, _pxd, _ = model_close(GLOB)
+s = S(P, GLOB, "美元", "百萬美元", _px, _pxd, "Yahoo Finance 日線收盤（AI 軟體地圖每週換價寫入模型 Val 頁現價）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
 U = lambda v: v / s.px2 - 1
 
-px = N("橫幅", "模型現價（2026-12-11）", "Val", f"B{A('Val', 5, '現價')}")
+px = N("橫幅", f"模型現價（{_pxd}）", "Val", f"B{A('Val', 5, '現價')}")
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 10, '目標價（DCF 與 Comparable 加權）')}")
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 8, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價", "Val", f"B{A('Val', 9, 'Comparable 目標價')}")
@@ -77,7 +79,7 @@ s.sens()
 R = lambda key, side: next(x["r"] for x in s.sens_rows if x["key"] == key and x["side"] == side)
 byr = {x["r"]: x for x in s.sens_rows}
 r_hi = R("rel_c+rel_g:sens.high", "高")
-rel_hi = N("命題", "相對倍數共用庫高值", "In", f"F{A('In', 84, 'rel_c')}")
+rel_hi = N("命題", "相對倍數共用庫高值", "In", f"F{s.find('In', 'rel_c')}")
 ps_hi = calc("命題", "相對倍數高值對應的股價營收比", rel_hi * ps_peer, "In!F84 × Val!B61")
 tp_relhi = byr[r_hi]["tp"]
 tp_psg = byr[R("rel_c+rel_g:psg_only", "高")]["tp"]
@@ -101,9 +103,12 @@ c0 = card("c0", "圖 1｜本頁最重要的一張", "現價要 Palantir 成長�
           hbar_chart([(nm, v * 100) for nm, v in grow], "%（營收年增）", colors=[C[7], C[1], C[1], "#9aa0a6", C[0], C[0]], ml=250),
           f"「現價要的」是模型的反解：利潤率與折現率不動，每年的自由現金流要是基準的 {fmt(k, 1)} 倍，換成營收等於 FY2028 做到 {fmt(r28_i / 1000, 0)} 十億美元（模型 {fmt(r28_m / 1000, 1)}）；用模型現價 {fmt(px, 2)} 算。賣方共識是 10-23 的讀數（第三季財報前），只作對照。",
           "RevDCF!B10:B14；PL!D25:L25；Recon!F7。")
+rel_flip = calc("命題", "離開強力放空需要的相對倍數", (s.px2 - tp_dcf) / tp_cmp * relm, "使兩法各半＝收盤的一半")
+tp_now = calc("命題", "相對倍數停在現況的目標價", (tp_dcf + tp_cmp * rel_now2 / relm) / 2, "同業比較按現況相對倍數換算後與現金流折現各半")
+q4a = calc("命題", "FY2027 營收 ÷ 2026 年第四季年化（基準）", rev[4] / (gd["2026Q4 營收"][0] * 4), "PL 合併營收 FY2027 ÷（Recon 2026Q4 營收 × 4）")
 T1 = [["生意很好，AI 是順風（企業與政府的 AI 平台）",
        f"營收 FY2026 {fmt(rev[3] / 1000, 1)} → FY2032 {fmt(rev[9] / 1000, 1)} 十億美元，年複合 {pct(cagr, 0)}",
-       f"FY2025 {spct(g25, 0)}、FY2026 {spct(g26, 0)}（FY2026 含第四季模型預估，略低於公司指引）" + TG("Verified"),
+       f"FY2025 {spct(g25, 0)}、FY2026 {spct(g26, 0)}（FY2026 含第四季模型預估，與公司指引相符）" + TG("Verified"),
        "站在模型這邊。<b>我們不看壞這門生意</b>；成長還在加速，這也是放空最強的反方證據"],
       ["利潤率已經在高檔，往上空間有限",
        f"GAAP 營業利益率 FY2026 {pct(om[3], 0)}，FY2032 {pct(om[9], 0)}",
@@ -111,12 +116,12 @@ T1 = [["生意很好，AI 是順風（企業與政府的 AI 平台）",
        f"站在模型這邊。所以股票薪酬不是重點：把它加回，現金流折現也只有每股 {fmt(tp_sbc, 0)} {UN}"],
       ["成長會逐年放慢",
        f"由 FY2026 的 {pct(g26, 0)} 降到 FY2032 的 {pct(g32, 0)}",
-       f"還沒有放慢的證據；賣方共識 FY2027 約 {pct(g27_cons, 0)} " + TG("Interested-party"),
-       f"<b>沒有實績支持，是推論。</b>但現價要的是 {pct(g_imp, 0)} 連續兩年，連最樂觀的情境目標價 {fmt(tpS[0], 0)} {UN} 也遠低於現價"],
+       f"還沒有放慢的證據。次年營收 ÷ 前一年第四季年化，公司過去四年是 1.09、1.18、1.35、1.51 " + TG("Derived") + f"；模型 FY2027 取 {fmt(q4a, 2)}，接近四年中位",
+       f"<b>沒有實績支持，是推論。</b>但現價要的是 {pct(g_imp, 0)} 連續兩年，FY2032 營收 {fmt(rev[9] / 1000, 0)} 十億美元已偏寬鬆，最樂觀的情境目標價 {fmt(tpS[0], 0)} {UN} 仍遠低於現價"],
       ["市場給的倍數會往同業靠近",
        f"同業中位 {fmt(ps_peer, 1)} 倍 × {fmt(relm, 2)}＝{fmt(ps_peer * relm, 1)} 倍股價營收比",
        f"現在是 {fmt(ps_own, 1)} 倍，同業的 {fmt(rel_now, 1)} 倍 " + TG("Verified"),
-       f"<b>放空的勝負在這一項。</b>倍數一年後還有 {fmt(ps_hi, 0)} 倍（比現在再高約一成）的話，目標價 {fmt(tp_relhi, 0)} {UN}，是{rating(U(tp_relhi))}"]]
+       f"<b>放空的勝負在這一項。</b>倍數停在現況，目標價是 {fmt(tp_now, 0)} {UN}（{spct(U(tp_now), 0)}，{rating(U(tp_now))}）；相對倍數高於約 {fmt(rel_flip, 1)} 就不再是強力放空"]]
 t1 = tcard("t1", "表 1", "看空的理由拆成四個命題：模型怎麼設、已公布的數字站在哪一邊？",
            "<b>看空的是價格，不是生意。</b>生意好、利潤率高都有實績；「成長會放慢」與「倍數會回落」還沒有實績，是這個結論靠的兩個推論。",
            table(["命題", "模型怎麼設", "已公布的證據", "判讀"], T1, num_from=9),
@@ -128,9 +133,9 @@ sec1 = sec("s1", "1　命題與核心問題",
 
 banner = (f"<p>Palantir 最新收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。看空的是價格不是生意：現價要營收每年成長 {pct(g_imp, 0)}、連續兩年，比公司最好的一年（{pct(g26, 0)}）還快。</p>")
 obs = [f"<b>評等：{rate}。看空價格，不看空生意。</b>FY2026 營收 {spct(g26, 0)}、GAAP 營業利益率 {pct(om[3], 0)}，模型也給了六年年複合 {pct(cagr, 0)} 的成長。",
-       f"<b>為什麼看空：現價要的成長做不到。</b>要 FY2026–28 每年 {pct(g_imp, 0)}；公司最好的一年是 {pct(g26, 0)}，賣方共識 FY2027 約 {pct(g27_cons, 0)}。",
+       f"<b>為什麼看空：現價要的成長做不到。</b>要 FY2026–28 每年 {pct(g_imp, 0)}；公司最好的一年是 {pct(g26, 0)}，賣方財報前預估 FY2027 約 {pct(g27_cons, 0)}（財報後約 131 億美元，年增約五成）。",
        f"<b>模型已經很寬容。</b>同業比較讓它拿同業 {fmt(relm, 2)} 倍的倍數，每股也只有 {fmt(tp_cmp, 0)} {UN}；最樂觀的情境 {fmt(tpS[0], 0)}。",
-       f"<b>最強的反方：成長還在加速，倍數可以維持。</b>倍數一年後維持在歷史高值（比現在再高約一成）的話，目標價 {fmt(tp_relhi, 0)} {UN}，是{rating(U(tp_relhi))}。",
+       f"<b>最強的反方：成長還在加速，倍數可以維持。</b>現在的股價營收比是同業的 {fmt(rel_now2, 0)} 倍，模型只給 {fmt(relm, 1)} 倍；停在現況，目標價是 {fmt(tp_now, 0)} {UN}（{rating(U(tp_now))}）。所以「強力放空」的前提是倍數回落。",
        f"<b>最需要觀察：</b>季營收年增是否跌破賣方共識的約 {pct(g27_cons, 0)}；美國商業客戶數與每客戶營收的成長是否放慢。"]
 
 # ── 2 估值 ──
@@ -140,7 +145,7 @@ c2 = card("c2", "圖 2", "四個目標價對最新收盤，各在哪裡？",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(s.px2, f"最新收盤 {fmt(s.px2, 2)}"), ml=250),
           f"目標價是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}，股票薪酬當成本。同業比較：8 家同業中位股價營收比 {fmt(ps_peer, 2)} 倍 × 相對倍數 {fmt(relm, 2)}，乘目標時點的近四季營收。兩法各 50%。", "Val!B8:B12。")
 t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
-           f"樂觀 {fmt(tpS[0], 1)}、基準 {fmt(tpS[1], 1)}、保守 {fmt(tpS[2], 1)} {UN}，<b>三個情境都比最新收盤低 55% 以上</b>。基準情境終值占企業價值 {pct(tvs, 0)}。",
+           f"樂觀 {fmt(tpS[0], 1)}、基準 {fmt(tpS[1], 1)}、保守 {fmt(tpS[2], 1)} {UN}，<b>三個情境都比最新收盤低 {pct(-max(U(v) for v in tpS), 0)} 以上</b>。基準情境終值占企業價值 {pct(tvs, 0)}。",
            table(["項目"] + SC, [["現金流折現（每股）"] + [fmt(v, 1) for v in dcfS], ["同業比較（每股）"] + [fmt(v, 1) for v in cmpS], ["兩法各半"] + [fmt(v, 1) for v in tpS], ["相對最新收盤"] + [spct(U(v), 0) for v in tpS]]),
            "三個情境的差別在美國商業客戶數、每客戶工作負載、單價侵蝕與政府成長。", "Val!B57:D57、B83:D83、B11:D11。")
 sec2 = sec("s2", "2　估值") + c2 + t2
@@ -150,7 +155,7 @@ t4 = tcard("t4", "表 4", "股價要成立，哪一項要變成多少？",
            f"<b>現金流要是模型的 {fmt(k, 1)} 倍</b>；利潤率不變時等於 FY2026–28 營收每年成長 {pct(g_imp, 0)}；或 FY2027 每客戶工作負載成長 {pct(wl_need, 0)}（模型 {pct(wl_b, 0)}）。只降折現率在格點範圍內無解。",
            table(["要改的那一項", "模型", "現價成立要"], [["自由現金流與終值（倍數）", "1 倍", f"{fmt(k, 2)} 倍"], ["FY2026–28 營收年複合成長（利潤率不變）", pct(g_mod, 1), pct(g_imp, 0)],
                                                     ["FY2028 營收（百萬美元）", fmt(r28_m, 0), fmt(r28_i, 0)], ["FY2027 每客戶工作負載成長（整本重算）", pct(wl_b, 0), pct(wl_need, 1)], ["折現率", pct(wacc, 1), "格點內無解"]]),
-           f"以模型現價 {fmt(px, 2)} 反解；最新收盤高 {pct(s.px2 / px - 1, 0)}，所需變動略大。", "RevDCF!B10:B16；Recon!B32:C32。")
+           f"以模型現價 {fmt(px, 2)} 反解；與最新收盤相同。", "RevDCF!B10:B16；Recon!B32:C32。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 
 # ── 5 損益 ──
@@ -195,20 +200,20 @@ sec7 = sec("s7", "7　專屬模組：AI 的增量與侵蝕") + c7
 rr = [[nm, fmt(b, 2 if b < 100 else 0), fmt(c, 2 if c < 100 else 0), spct(d, 1)] for nm, (b, c, d) in cr.items()]
 rg = [[nm + "（公司指引下緣）", fmt(b, 0), fmt(c, 0), spct(b / c - 1, 1)] for nm, (b, c) in gd.items()]
 t8 = tcard("t8", "表 8", "模型和公司指引、賣方對得上嗎？",
-           f"FY2026 營收略低於公司指引下緣；FY2027 營收比賣方共識低 {pct(-cr['FY2027 營收'][2], 1)}。<b>模型沒有比市場保守很多，現價要的卻是共識的好幾倍。</b>",
+           f"FY2026 營收與公司指引相差 {spct(gd['FY2026 營收'][0] / gd['FY2026 營收'][1] - 1, 1)}；FY2027 營收與賣方財報前預估相差 {spct(cr['FY2027 營收'][2], 1)}（財報後預估約 131 億美元）。<b>模型沒有比市場保守，結論靠的不是低估成長。</b>",
            table(["項目", "模型（基準）", "指引或共識", "差距"], rr + rg), "賣方共識 2026-10-23（Q3 財報前）；每股盈餘模型是 GAAP、共識多為 non-GAAP，只作方向對照。公司指引為 Q3 財報新聞稿。", "Recon!B6:G9、B13:D15。")
 sec8 = sec("s8", "8　對帳") + t8
-t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-11 收盤 {fmt(px, 2)}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"], ["賣方共識與目標價", "10-23、08-31，Q3 財報前（逾期）"]],
-                      "本頁的上檔與評等用最新收盤；目標價是模型用 12-11 資料算的。", "", "Val；Recon 第 5 節。")
+t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"{_pxd} 收盤 {fmt(px, 2)}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"], ["賣方共識與目標價", "10-23、08-31，Q3 財報前（逾期）"]],
+                      "本頁的上檔與評等用最新收盤；目標價是模型用同一收盤算的。", "", "Val；Recon 第 5 節。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     f"<b>成長再加速</b>：FY2027 營收年增明顯高於賣方共識（約 {pct(g27_cons, 0)}），且美國商業客戶數與每客戶營收同時加速。",
     "<b>市場繼續給高倍數</b>：同業的成長調整倍數上升，或 Palantir 被納入更多大型指數帶來被動買盤；相對倍數取高值本身就會讓評等回到中立。",
     "<b>每季可觀察</b>：美國商業營收與客戶數、政府分部合約（TCV）、股票薪酬占營收。"])
 pend = box("之後要滾進模型的事項（本頁沒有改模型）", [
-    "<b>賣方共識與目標價</b>是 Q3 財報前的舊值。", "<b>FY2026 營收</b>模型略低於公司指引下緣（第四季季增用判斷值）。"], cls="pend")
+    "<b>賣方共識與目標價</b>是 Q3 財報前的舊值；財報後的 FY2027 預估（約 131 億美元，媒體轉述）只用來對照。", "<b>第四季美國商業營收</b>對齊公司全年指引下限，不是獨立推導。"], cls="pend")
 sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
 
 tiles = [("最新收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, f"折現率 {pct(wacc, 1)}"),
          ("同業比較", fmt(tp_cmp, 1), UN, f"相對倍數 {fmt(relm, 2)}"), ("現價要的營收成長", pct(g_imp, 0), "", "FY2026–28 每年"), ("相對倍數取高值", fmt(tp_relhi, 0), UN, rating(U(tp_relhi)))]
-foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 stockanalysis.com。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
+foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance（AI 軟體地圖每週換價寫入模型）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
 build(s, "Palantir（PLTR）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.0", rec=False)

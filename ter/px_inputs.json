@@ -175,7 +175,7 @@
    "cell": "C115",
    "kind": "scale",
    "symbol": "6857.T",
-   "anchor": 26.55,
+   "anchor": 18.814080735715493,
    "anchor_close": 24255.0
   },
   {
@@ -183,7 +183,7 @@
    "cell": "C116",
    "kind": "scale",
    "symbol": "KLAC",
-   "anchor": 23.22,
+   "anchor": 19.8194121506569,
    "anchor_close": 126.870003
   },
   {
@@ -191,7 +191,7 @@
    "cell": "C117",
    "kind": "scale",
    "symbol": "COHU",
-   "anchor": 26.36,
+   "anchor": 20.382409724119093,
    "anchor_close": 37.310001
   },
   {
@@ -199,7 +199,7 @@
    "cell": "C118",
    "kind": "scale",
    "symbol": "FORM",
-   "anchor": 20.88,
+   "anchor": 19.3471456202639,
    "anchor_close": 73.019997
   },
   {
@@ -207,7 +207,7 @@
    "cell": "C119",
    "kind": "scale",
    "symbol": "AMAT",
-   "anchor": 17.17,
+   "anchor": 15.00322269594963,
    "anchor_close": 302.630005
   }
  ]

@@ -101,7 +101,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n2"), ""],
                   [il("px"), iv("px", "n2"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "（情境 B 自由現金流扣股利合計 ", vv("gate", "C", "n0"),
-                 " 百萬人民幣）。現價只有模型下一年度每股盈餘的 ", vv("pe1", "B", "x1"), "；只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 港元，評等取決於車載與其他產品成長能否抵銷手機毛利率壓力。"]}
+                 " 百萬人民幣）。現價只有模型下一年度每股盈餘的 ", vv("pe1", "B", "x1"), "；只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 港元。評等離強力買進的界線很近，手機毛利率、其他產品毛利率、費用增速、同業倍數任一項變動都可能讓評等移動一級。"]}
 
 # 日本單體受注
 QS = find(Q, "手機產品營收"); QH = 2
@@ -136,7 +136,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n2"), ("cmp", "n2"), ("tp", "n2"), ("cons", "n2"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 港元；同業倍數已以收盤檔同一天收盤換算到同一估值日，但家數少、差距大。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 港元；同業倍數隨收盤換價（丘鈦為資料商頁面值），家數少、差距大。"]},
     {"type": "table", "caption": "情境目標價（港元）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", "n2"]}},
     {"type": "h3", "text": "DCF 折現率"},
@@ -151,7 +151,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_lar", "pe_gyc", "pe_lgi", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_lar", "pe_gyc", "pe_lgi", "pe_ovt", "pe_qt", "pe_med", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("payout", "p0"))]}]}
 
@@ -170,7 +170,7 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm", "B", "D"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收（持續營業）；折線＝情境 B 營業利益率（右軸）。FY2024–FY2025 為實績，FY2026 起三情境分化。"},
     {"type": "note", "parts": ["會計口徑：香港財務報告準則（公司法定財報準則），即 GAAP 口徑，未做 Non-GAAP 調整。FY2025 含一次性的換股收益（見 Hist 頁）。FY2023 為舊分部，分部、費用拆分與歸屬母公司淨利未取得。"]},
-    {"type": "table", "caption": "標準損益表（IFRS／GAAP 口徑；百萬人民幣，EPS 為日圓）：FY2023–FY2025 實績、FY2026 起情境 B",
+    {"type": "table", "caption": "標準損益表（IFRS／GAAP 口徑；百萬人民幣，EPS 為人民幣元）：FY2023–FY2025 實績、FY2026 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [[f"@PL!A{B[k]}"] + [f"@PL!{c}{B[k]}|" + ("p1" if k in PCT else "n2" if k in ("eps",) else "n2" if k == "sh" else "n1") for c in STD] for k in STDROWS]},
     {"type": "pl", "collapse": True, "summary": "展開：三情境損益（A／B／C 並列，含折線；FY2026 起）", "years": f"@PL!F{B['hdr']}:L{B['hdr']}",
@@ -236,7 +236,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "舜宇光學", "ticker": "2382.HK", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "車載與其他產品的成長能否抵銷手機模組的低毛利並支持高於現價的目標價；機器人與 Robotaxi 相機模組對結論有多重要",
+       "question": "手機毛利率不再下滑、費用增速低於營收時，低於同業的本益比與淨現金能否支持高於現價的目標價；車載與其他產品的成長貢獻多少；機器人與 Robotaxi 相機模組對結論有多重要",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：車載與機器人視覺成長較快）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：手機續降、車載價格競爭）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}

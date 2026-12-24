@@ -44,6 +44,8 @@ eb_need = Sx("表4", "現價成立要的 FY2027 調整後 EBITDA 率", "Recon", 
 eb_base = N("表4", "FY2027 調整後 EBITDA 率（基準）", "Recon", f"D{RR('eb27_B')}")
 pe_need = N("表4", "現價成立要的同業前瞻本益比", "Recon", f"C{RR('pe_med')}")
 pe_med = N("表4", "同業前瞻本益比中位（基準）", "Recon", f"D{RR('pe_med')}")
+try: eb_need = float(eb_need)   # 換價後反解有數值時以百分比顯示
+except ValueError: pass
 ga_need = Sx("表4", "AET 2027 年增反解", "Recon", f"C{RR('ga27_B')}")
 netdebt = N("命題", "淨債務（2026-10-02）", "DCF", f"B{A('DCF', 10, '淨債務')}")
 assert "Stockport" in str(raw("Risk", "A4")) and "約降 2pt" in str(raw("In", "H57"))
@@ -66,6 +68,8 @@ A("Q", 10, "營業利益（GAAP）"); A("Q", 6, "合併營收"); A("Q", 13, "稀
 assert "訂單 +29%" in str(raw("Q", "A29"))
 
 s.sens()
+for x in s.sens_rows: x["val"] = x["val"] or x["key"] == "tv_am"   # 終值算法屬估值面
+for k, v in s.pairs: v["val"] = v["val"] or k == "tv_am"
 R = lambda key, side: next(x["r"] for x in s.sens_rows if x["key"] == key and x["side"] == side)
 byr = {x["r"]: x for x in s.sens_rows}
 tp_pe = byr[R("pe_med", "高")]["tp"]
@@ -77,7 +81,7 @@ best = max(s.sens_rows, key=lambda x: x["tp"])
 cases, rates, flips, up_fl, ch1 = fig1(s, tp, rate, picks)
 to_neu = [x for x in s.sens_rows if U(x["tp"]) >= -0.25]
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
-          f"<b>沒有一個換法讓它回到中立。</b>目標價最高的換法是「{short(best["name"], 20)}」：{fmt(best["tp"], 1)} {UN}（{spct(U(best["tp"]))}，{rating(U(best["tp"]))}）；同業本益比取高 {fmt(tp_pe, 1)}、只看樂觀情境 {fmt(tp_A, 1)}，都是放空。以最新收盤算，強力放空降為放空的有 {len(flips)} 個，回到中立以上的有 {len(to_neu)} 個。",
+          f"<b>沒有一個換法讓它回到中立。</b>目標價最高的換法是「{short(best["name"], 20)}」：{fmt(best["tp"], 1)} {UN}（{spct(U(best["tp"]))}，{rating(U(best["tp"]))}）；同業本益比取高 {fmt(tp_pe, 1)}（{rating(U(tp_pe))}）、只看樂觀情境 {fmt(tp_A, 1)}（{rating(U(tp_A))}）。以最新收盤算，因為基準剛好在 −50% 界線上，{len(s.sens_rows)} 個換法裡有 {len(flips)} 個由強力放空變放空，回到中立以上的有 {len(to_neu)} 個。",
           ch1,
           f"每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝照評等規則的評等，用最新收盤 {fmt(s.px2, 2)} {UN} 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。Novanta 不讀算力層，沒有「量換低」的讀法。",
           "Val!B9；Sens 頁各案。")
@@ -89,7 +93,7 @@ evx = calc("命題", "企業價值 ÷ FY2027 FCFF", (mcap - netdebt) / fcff27, "
 tp_shr = byr[R("shr_B", "高")]["tp"]
 g27 = calc("命題", "FY2027 營收年增（基準）", rev[3] / rev[2] - 1, "PL!G45 ÷ F45 − 1")
 qg = calc("證據", "Q3 營收年增", q['rev'][1] / q['rev'][0] - 1, "Q!C6 ÷ B6 − 1")
-ways = [("現金流折現", tp_dcf), ("同業比較（調整後每股盈餘）", tp_cmp), ("模型目標價（兩法加權）", tp), ("人形份額取高", tp_shr),
+ways = [("現金流折現", tp_dcf), ("同業比較（調整後每股盈餘，扣股票報酬）", tp_cmp), ("模型目標價（兩法加權）", tp), ("人形份額取高", tp_shr),
         ("同業本益比取高", tp_pe), ("終值改用替代法", byr[R("tv_alt", "組合")]["tp"]), ("只看樂觀情境（所有換法裡最高）", tp_A)]
 assert best["tp"] == tp_A
 c0 = card("c0", "圖 1｜本頁最重要的一張", "用哪一種算法，Novanta 才值現在的股價？",
@@ -110,10 +114,10 @@ T1 = [["① 生意方向是對的：已在出貨的實體 AI 零組件，訂單�
        "支持看空，是主要理由"],
       ["④ 人形機器人營收太小，撐不起實體 AI 的倍數",
        f"六維力感測 FY2030 {fmt(hum[6], 0)} {MU}，占營收 {pct(hum30, 1)}；ATI 份額基準 {pct(shrs_b, 0)} {TG('Assumed')}",
-       f"公司沒有揭露人形營收；份額取 {pct(shrs_h, 0)} 目標價 {fmt(tp_shr, 0)}，評等不變",
+       f"公司沒有揭露人形營收；份額取 {pct(shrs_h, 0)} 目標價 {fmt(tp_shr, 0)}（{spct(U(tp_shr))}，只多 {fmt(tp_shr - tp, 1)} {UN}）",
        "方向成立，數字是假設"],
       ["⑤ 倍數：市場可以繼續當它是題材股",
-       f"同業前瞻本益比 {fmt(pe_med, 1)} 倍 {TG('Analogy')}（同業是工業精密元件公司）；取高 {fmt(tp_pe, 0)}，評等是{rating(U(tp_pe))}",
+       f"同業前瞻本益比 {fmt(pe_med, 1)} 倍 {TG('Analogy')}（11 家：自動化與傳動 6、視覺與量測 3、醫療器材 2）；取高 {fmt(tp_pe, 0)}，評等是{rating(U(tp_pe))}",
        f"現價是 FY2027 調整後每股盈餘的 {fmt(pe27_now, 0)} 倍；11-20 以來股價 {spct(mv, 0)}，沒查到公司消息",
        "放空的主要風險"]]
 t1 = tcard("t1", "表 1", "看空的理由拆成五個命題：模型怎麼設、已公布的數字站在哪一邊？",
@@ -127,9 +131,9 @@ four = [("現金流折現", tp_dcf), ("同業比較（前瞻本益比）", tp_cm
 c2 = card("c2", "圖 2", "三個目標價對最新收盤，各在哪裡？",
           f"<b>兩個方法都遠低於現價：現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 1)} {UN}</b>，加權 {fmt(tp, 1)}（{spct(up)}，{rate}）。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate]], ref=(s.px2, f"最新收盤 {fmt(s.px2, 2)}"), ml=230),
-          f"目標價是 12 個月後的價值。折現率／股權成本／永續成長／RONIC：{esc(wacc_s)}；股票報酬當成本。同業比較：同業前瞻本益比中位 {fmt(pe_med, 1)} 倍 × FY2028 調整後每股盈餘（相對倍數未調整，缺歷史讀數）。賣方目標價未取得。", "Val!B9:B11。")
+          f"目標價是 12 個月後的價值。折現率／股權成本／永續成長／RONIC：{esc(wacc_s)}；股票報酬當成本；終值把併購無形資產攤銷加回（非現金）。同業比較：同業前瞻本益比中位 {fmt(pe_med, 1)} 倍 × FY2028 調整後每股盈餘扣稅後股票報酬（相對倍數未調整，缺歷史讀數）。賣方目標價未取得。", "Val!B9:B11。")
 t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
-           f"樂觀 {fmt(tpS[0], 1)}、基準 {fmt(tpS[1], 1)}、保守 {fmt(tpS[2], 1)} {UN}，<b>三個情境都比最新收盤低 40% 以上</b>。",
+           f"樂觀 {fmt(tpS[0], 1)}、基準 {fmt(tpS[1], 1)}、保守 {fmt(tpS[2], 1)} {UN}，<b>三個情境都比最新收盤低 {fmt(-max(U(v) for v in tpS) * 100, 0)}% 以上</b>。",
            table(["項目"] + SC, [["現金流折現（12 個月後）"] + [fmt(v, 1) for v in dcfS], ["同業比較"] + [fmt(v, 1) for v in cmpS], ["兩法加權"] + [fmt(v, 1) for v in tpS], ["相對最新收盤"] + [spct(U(v), 0) for v in tpS]]),
            "情境權重 25%／50%／25%；情境差在 AET 與醫療成長、EBITDA 率、人形份額與毛利率調整。", "Val!B4:D7。")
 sec2 = sec("s2", "2　估值") + c2 + t2
@@ -156,7 +160,7 @@ rows5.append(["每股盈餘（GAAP，美元）"] + [fmt(v, 2) for v in eps[:7]])
 rows5.append(["調整後每股盈餘（美元）"] + [fmt(v, 2) for v in aeps[:7]])
 t5 = tcard("t6", "表 5", "標準損益表（美國 GAAP；FY2024–FY2025 實績，FY2026 指引，FY2027 起基準情境）",
            f"營收 FY2025 {fmt(rev[1], 0)} → FY2030 {fmt(rev[6], 0)} {MU}；稅後淨利 FY2026 {fmt(s.row('表5', '稅後淨利（重列）', 'PL', 59, 'F', ['FY2026'])[0], 1)}。",
-           table([MU] + [y + ("" if i < 2 else " 預估") for i, y in enumerate(Y7)], rows5), "調整後每股盈餘排除攤銷與股票報酬，是同業比較的分母。", "PL!D45:J63。")
+           table([MU] + [y + ("" if i < 2 else " 預估") for i, y in enumerate(Y7)], rows5), "調整後每股盈餘是公司口徑，排除攤銷與股票報酬；同業比較再扣掉稅後股票報酬，因為多數同業的盈餘已把它列為費用。", "PL!D45:J63。")
 sec5 = sec("s5", "5　損益") + c5 + t5
 c6 = card("c6", "圖 6", "營收由哪幾塊組成？人形機器人有多大？",
           f"FY2030 AET {fmt(aet[6], 0)}、醫療 {fmt(med[6], 0)}、<b>人形六維力 {fmt(hum[6], 0)} {MU}（{pct(hum30, 1)}）</b>。",
@@ -186,11 +190,11 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     f"<b>利潤率跳升</b>：FY2027 調整後 EBITDA 率明顯高於模型的 {pct(ebr[3], 1)}，且 GAAP 營業利益同步改善。",
     "<b>每季可觀察</b>：Stockport 2027 年第一季是否復工、淨債務 ÷ EBITDA 是否下降、不含併購的訂單成長。"])
 pend = box("之後要滾進模型的事項（本頁沒有改模型）", [
-    f"<b>股價</b>：11-20 以來漲 {pct(mv, 0)}，原因未查到，要另查。", "<b>同業</b>：沒有歷史相對倍數（相對倍數＝1）；賣方目標價未取得。"], cls="pend")
+    f"<b>股價</b>：11-20 以來漲 {pct(mv, 0)}，原因未查到，要另查。", "<b>同業</b>：視覺與量測、醫療器材五家是資料商頁面值，沒有隨收盤換價；沒有歷史相對倍數（相對倍數＝1）；賣方目標價未取得。"], cls="pend")
 sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
 
 banner = (f"<p>Novanta 最新收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。看空的是價格不是生意：人形機器人只占 FY2030 營收 {pct(hum30, 1)}，企業價值（含負債）卻是 FY2027 預估自由現金流的約 {fmt(evx, 0)} 倍。</p>")
-obs = [f"<b>評等：{rate}。看空價格，不看空生意。</b>模型的營收與利潤率取公司自己框架的下限；{rate}主要來自 11-20 以來股價漲 {pct(mv, 0)}；模型已用 {MDF} 收盤重算（同業倍數跟著調），目標價仍遠低於現價。",
+obs = [f"<b>評等：{rate}。看空價格，不看空生意。</b>上檔 {spct(up)}，離強力放空與放空的界線（−50%）只有 {fmt(abs(up + 0.5) * 100, 1)} 個百分點；{'同業多一家少一家就會換級，方向（放空）穩定、級數不穩定。' if abs(up + 0.5) < 0.05 else '同業改用本益比較高的一群會變成放空，方向（看空）穩定。'}模型的營收與利潤率取公司自己框架的下限。",
        f"<b>為什麼看空：現金撐不起市值。</b>FY2027 自由現金流 {fmt(fcff27, 0)} {MU}，企業價值是它的約 {fmt(evx, 0)} 倍；GAAP 每股盈餘只有 {fmt(eps[3], 2)}（調整後 {fmt(aeps[3], 2)}）。",
        f"<b>證據：</b>第三季營收 {spct(qg, 0)}，GAAP 營業利益卻由 {fmt(q['oi'][0], 1)} 降到 {fmt(q['oi'][1], 1)} {MU}；最寬鬆的換法目標價 {fmt(best['tp'], 0)}，仍遠低於現價。",
        f"<b>放空的主要風險：題材。</b>11-20 以來股價 {spct(mv, 0)}，沒查到公司消息；市場可能繼續把它當人形機器人股定價。",
@@ -198,4 +202,4 @@ obs = [f"<b>評等：{rate}。看空價格，不看空生意。</b>模型的營�
 tiles = [("最新收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, "股票報酬當成本"),
          ("同業比較", fmt(tp_cmp, 1), UN, f"本益比 {fmt(pe_med, 1)} 倍"), ("人形占 FY2030 營收", pct(hum30, 1), "", "基準情境"), ("11-20 以來股價", spct(mv, 0), "", "原因未查到")]
 foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance（地圖每週換價檔）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
-build(s, "Novanta（NOVT）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.0", rec=False)
+build(s, "Novanta（NOVT）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.2", rec=False)

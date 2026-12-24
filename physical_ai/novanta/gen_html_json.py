@@ -42,7 +42,7 @@ B = PR["B"]
 YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2028 調整後 EPS",
+VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2028 調整後 EPS（扣股票報酬）",
                                        ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", tp="加權目標價（美元）",
                                        dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權，進加權）", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
                                        gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）",
@@ -132,7 +132,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n2"), ("cmp", "n2"), ("tp", "n2"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。同業倍數只納入收盤檔有同日收盤的六家；Cognex、Omron、Hexagon 報價日未取得，不進中位數。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。同業共十一家：自動化與傳動六家隨收盤換價；視覺與量測三家、醫療器材兩家為資料商頁面值，日期見展開表。"]},
     {"type": "table", "caption": "情境目標價（美元）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", "n2"]}},
     {"type": "h3", "text": "DCF 折現率"},
@@ -147,7 +147,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("gaap", "x1"), ("pe2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數（含報價日未取得者）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_yask", "pe_nab", "pe_smc", "pe_kyn", "pe_rrx", "pe_med", "pe_cgnx", "pe_omron", "pe_hexa", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_yask", "pe_nab", "pe_smc", "pe_kyn", "pe_rrx", "pe_cgnx", "pe_omron", "pe_hexa", "pe_itgr", "pe_mmsi", "pe_med", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n2"))]}]}
 
@@ -165,7 +165,7 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "bars": [{"name": ["情境 ", s, "：營收"], "y": pl("rev", s, "D"), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm", "B", "D"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收；折線＝情境 B GAAP 營業利益率（右軸）。FY2024–FY2025 實績、FY2026 公司指引三情境相同，分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：標準損益表為美國 GAAP；調整後 EBITDA 與調整後 EPS 是公司的 Non-GAAP 定義（排除攤銷、股票報酬、併購與重整成本），Comparable 的 EPS 分母用 Non-GAAP 調整後 EPS，DCF 用 GAAP 營業利益並把股票報酬當成本。FY2023 毛利以下細項未取得。"]},
+    {"type": "note", "parts": ["會計口徑：標準損益表為美國 GAAP；調整後 EBITDA 與調整後 EPS 是公司的 Non-GAAP 定義（排除攤銷、股票報酬、併購與重整成本），Comparable 的 EPS 用 Non-GAAP 調整後 EPS 再扣稅後股票報酬，DCF 用 GAAP 營業利益並把股票報酬當成本。FY2023 毛利以下細項未取得。"]},
     {"type": "table", "caption": "標準損益表（GAAP；百萬美元，EPS 為美元）：FY2023–FY2025 實績、FY2026 公司指引、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [[f"@PL!A{B[k]}"] + [f"@PL!{c}{B[k]}|" + ("p1" if k in PCT else "n2" if k in ("eps", "epsa") else "n1" if k == "sh" else "n0") for c in STD] for k in STDROWS]},
@@ -206,7 +206,7 @@ drivers = {"id": "drivers", "title": "驅動因子：AET、Medical 與人形六�
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
               (("gm_aet", "p1"), ("gm_med", "p1"), ("gmadj_B", "p1"), ("eb27_B", "p1"), ("ebx_B", "p2"), ("da_26", "n0"), ("sbc_26", "n0"), ("oth_26", "n0"), ("fin_26", "n0"), ("sh_26", "n1"),
                ("da_pct", "p1"), ("dep_sh", "n2"), ("sbc_pct", "p1"), ("oth_27", "n0"), ("oth_lt", "n0"), ("fin_x", "n0"), ("tax_w", "p0"), ("tax_adj", "p0"), ("sh_v", "n2"), ("fc_cx", "p1"),
-               ("fc_wc", "p0"), ("gap26", "p1"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))]},
+               ("fc_wc", "p0"), ("gap26", "p1"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"), ("tv_am", "n0"), ("sbc_cmp", "n0"))]},
     {"type": "table", "collapse": True, "summary": "展開：FY2025 實績與 FY2026 公司指引（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["a25_aet", "a25_med", "g26_rev", "g26_ebitda", "g26_epsa", "g26_gma", "cx_26", "cash_v", "debt_v"]]}]}
 

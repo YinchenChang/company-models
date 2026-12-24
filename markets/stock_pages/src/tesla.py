@@ -73,16 +73,16 @@ c_rows = [[esc(nm), fmt(v, 1), spct(u), rspan(r)] for (nm, v), u, r in zip(cases
 hi_all = N("圖1", "情境與方法區間最高", "Val", "C27")
 assert abs(hi_all - sotpS[0]) < 1e-9
 # 敏感度表每一列的評等
-sens_rates = [wb.raw("Sens", f"{c}{r}") for r in range(5, 38) for c in "HI"]
+sens_rates = [wb.raw("Sens", f"{c}{r}") for r in range(5, 39) for c in "HI"]
 sens_rates = [x for x in sens_rates if isinstance(x, str) and x]
 assert sens_rates and all(x == "強力放空" for x in sens_rates), set(sens_rates)
-n_sens = calc("圖1", "敏感度表有評等的格數", float(len(sens_rates)), "Sens!H5:I37 非空格數")
+n_sens = calc("圖1", "敏感度表有評等的格數", float(len(sens_rates)), "Sens!H5:I38 非空格數")
 c1 = card("c1", "圖 1b", "把 Robotaxi、Optimus、FSD 的「量」調高，評等會變嗎？",
           f"不會。Optimus 市占加倍，目標價 {fmt(opt_hi, 0)} 美元；FSD 營收多四成，{fmt(fsd_hi, 0)} 美元；只看樂觀情境也只有 {fmt(tpS[0], 0)} 美元（比現價低 {pct(-c_up[5], 0)}）。<b>敏感度表 {fmt(n_sens, 0)} 個單項案例全部低於升一級所需的 {fmt(tp_upg, 0)} 美元</b>（最高 {fmt(opt_hi, 0)}）。唯一超過的是「樂觀情境、只用分部加總」的 {fmt(sotpS[0], 0)} 美元，那時評等升一級到放空，仍比現價低 {pct(-c_up[6], 0)}。",
           hbar_chart(cases, "美元", colors=[RCOL[r] for r in c_rate], ref=(px, f"現價 {fmt(px, 0)}"), ml=320) +
           fold(table(["讀法", "目標價（美元）", "相對現價", "照評等規則"], c_rows), "展開各讀法的目標價與評等"),
           f"標「量」的四列是模型換掉該項輸入後重算的加權目標價（敏感度表共 {fmt(n_sens, 0)} 格有評等，全部是強力放空）；最後兩列是模型內單一情境的值，不是重算。Optimus 市占加倍的案例在基準情境 2032–2034 年碰到 100% 上限，不是完整的加倍。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。Robotaxi 營收的倍數只動現金流折現那一半，分部加總裡的 Robotaxi 價值不跟著動。Tesla 的「量」是車隊、機器人台數與訂閱數，不是資料中心 GW。",
-          "Val!C7、C5、C11、C12、C20、C27；Sens!D13:E15、H5:I37。")
+          "Val!C7、C5、C11、C12、C20、C27；Sens!D13:E15、H5:I38。")
 
 seg_keys = [("車輛業務（不含 FSD、Robotaxi）", 5), ("FSD", 8), ("能源與服務", 10), ("Optimus", 13)]
 segB = [N("命題", f"2035 年價值 {nm}（基準）", "SOTP", f"D{r}") for nm, r in seg_keys]
@@ -151,7 +151,7 @@ NAMES = {5: "β 1.26／1.86", 6: "股權風險溢酬 4%／6%", 7: "折現率 ±1
          17: "Optimus 2035 年售價 1.8 萬／3.5 萬美元", 18: "Optimus 每台材料成本 3.5 萬／6.5 萬美元", 19: "Optimus 成本學習率 10%／25%", 20: "Optimus 製造附加成本", 21: "Optimus 銷售服務費用",
          22: "Optimus 每台產能的資本支出", 23: "2026 年資本支出 190／220 億美元", 24: "2027 年資本支出占營收 18%／32%", 25: "2035 年資本支出占營收 6%／10%", 26: "設備折舊年限 6／10 年",
          27: "營運資金", 28: "晶片廠額外資本支出（每年 150 億美元，兩年）", 29: "執行長獎酬股數", 30: "分部加總折現率 12%／18%", 31: "分部加總折現年數 9 年", 32: "車輛業務本益比 8／16 倍",
-         33: "車輛業務淨利率 8%／14%", 34: "能源與服務本益比 10／20 倍", 35: "能源與服務淨利率 10%／18%", 36: "成長業務市銷率係數 0.5／1.0", 37: "現金流折現權重 30%／70%"}
+         33: "車輛業務淨利率 8%／14%", 34: "能源與服務本益比 10／20 倍", 35: "能源與服務淨利率 10%／18%", 36: "成長業務市銷率係數 0.5／1.0", 37: "現金流折現權重 30%／70%", 38: "服務及其他占汽車營收 17%／25%"}
 
 
 def sens(rows, fig):
@@ -165,11 +165,11 @@ def sens(rows, fig):
     return out
 
 
-sb = sens(range(12, 29), "圖3"); sv = sens(list(range(5, 12)) + list(range(29, 38)), "圖4")
+sb = sens(list(range(12, 29)) + [38], "圖3"); sv = sens(list(range(5, 12)) + list(range(29, 38)), "圖4")
 c3 = card("c3", "圖 3", "營運假設裡，哪幾項最能推動目標價？",
           f"<b>Optimus 市占</b>最大：加倍 {spct(sb[0][2])}、只剩四分之一 {spct(sb[0][1])}。其次是 Optimus 2035 年售價與 FSD 營收。即使取最有利的一項，目標價也只到 {fmt(opt_hi, 0)} 美元，離升一級的 {fmt(tp_upg, 0)} 美元還很遠。",
           tornado([t[:3] for t in sb[:8]]),
-          f"一次只改一項、其餘不動，整本模型重算。圖上是影響最大的 8 項（共 {len(sb)} 項）。「低案／高案」指輸入值的低與高，不代表對目標價不利或有利，例如售價、成本要逐項看方向。", "Sens!D12:E28；Val!C11。")
+          f"一次只改一項、其餘不動，整本模型重算。圖上是影響最大的 8 項（共 {len(sb)} 項）。「低案／高案」指輸入值的低與高，不代表對目標價不利或有利，例如售價、成本要逐項看方向。", "Sens!D12:E28、D38:E38；Val!C11。")
 c4 = card("c4", "圖 4", "估值方法的設定裡，哪幾項最能推動目標價？",
           f"三項影響最大：<b>成長業務的市銷率係數、兩個方法的權重、分部加總的折現率</b>，每一項的低高案相差至少 {pct(min(abs(sv[i][1] - sv[i][2]) for i in range(3)), 1)}；和營運假設裡的 Optimus 市占同一量級。這三項都是假設，沒有外部依據。",
           tornado([t[:3] for t in sv[:8]]),
@@ -261,12 +261,13 @@ def newshare(rs, rr, tag_):
 
 
 newA = newshare([7, 8, 13], 14, "樂觀"); newC = newshare([65, 66, 71], 72, "保守")
+SVC_R = next(i for i in range(4, 900) if "服務及其他 ÷ 汽車營收" in str(wb.raw("In", f"B{i}") or ""))
 seg_rows = [[nm] + [fmt(segv[nm][i], 1) for i in (0, 1, 2, 3, 5, 7, 10)] for nm, _ in SEG] + [["合併營收"] + [B(revB[i], 1) for i in (0, 1, 2, 3, 5, 7, 10)]]
 c6 = card("c6", "圖 6", "營收由哪些業務組成，成長從哪裡來？",
           f"到 2030 年為止主要還是賣車：基準情境 2030 年營收 {B(revB[5], 0)} 十億美元，FSD、Robotaxi、Optimus 合計只占 {pct(newB[5], 0)}。<b>三個新業務要到 2031 年以後才放大</b>，2035 年占 {pct(newB[10], 0)}。",
           bar_chart(YRS, [{"name": nm, "y": segv[nm]} for nm, _ in SEG], "十億美元", stacked=True, labels=False, split=2) +
           fold(table(["十億美元", "FY2025", "FY2026", "FY2027", "FY2028", "FY2030", "FY2032", "FY2035"], seg_rows), "展開分部營收推導表"),
-          "官方分部只有汽車（含 FSD、Robotaxi、碳權、租賃、服務及其他）與能源；Optimus 還沒有列報，是模型另加的一列。車輛、FSD、能源三個情境相同；Robotaxi 讀 Tesla Robotaxi 分部模型，Optimus＝全球人形機器人出貨 × Tesla 市占 × 售價。", "PL!C35:M43。")
+          f"官方分部只有汽車（含 FSD、Robotaxi、碳權、租賃、服務及其他）與能源；服務及其他 2027 年起取前五項合計的 {pct(N("圖6", "服務及其他占汽車營收", "In", f"E{SVC_R}"), 1)}（公司 2026 年第三季實績）；Optimus 還沒有列報，是模型另加的一列。車輛、FSD、能源三個情境相同；Robotaxi 讀 Tesla Robotaxi 分部模型，Optimus＝全球人形機器人出貨 × Tesla 市占 × 售價。", "PL!C35:M43。")
 c7 = card("c7", "圖 7", "三個新業務占營收多少？三個情境差多少？",
           f"2030 年：樂觀 {pct(newA[5], 0)}、基準 {pct(newB[5], 0)}、保守 {pct(newC[5], 0)}。2035 年：樂觀 {pct(newA[10], 0)}、基準 {pct(newB[10], 0)}、保守 {pct(newC[10], 0)}。<b>情境之間差在 Robotaxi 與 Optimus</b>，FSD 三個情境用同一條路徑。",
           line_chart(YRS, [{"name": "樂觀", "y": [v * 100 for v in newA], "color": C[1], "label_pts": [5, 10]}, {"name": "基準", "y": [v * 100 for v in newB], "color": C[0], "label_pts": [5, 10]},
@@ -289,7 +290,7 @@ c8 = card("c8", "圖 8", f"分部加總（基準情境，每股 {fmt(sotpS[1], 0
           f"<b>最大的一塊是 FSD</b>：2035 年價值 {B(segB[1], 0)} 十億美元（2035 年營收 {B(fsd35, 1)} 十億美元 × 市銷率 {fmt(ps_fsd, 1)} 倍），其次 Optimus {B(segB[3], 0)}（營收 {B(opt35, 1)} × {fmt(ps_opt, 1)} 倍）。車輛本業 {B(segB[0], 0)}、能源與服務 {B(segB[2], 0)}。Robotaxi 在基準情境是 {B(rtv[1], 1)} 十億美元。三情境加權的 {fmt(tp_sotp, 0)} 美元另含樂觀情境較高的 Optimus 與 Robotaxi。",
           hbar_chart([(nm, v / 1000) for (nm, _), v in zip(seg_keys, segB)], "十億美元（2035 年價值，基準情境）", ml=260) +
           fold(table(["十億美元"] + SC, sotp_rows), "展開三情境的分部加總"),
-          f"2035 年價值合計以 {pct(sotp_r, 0)} 折回 10 年得現值 {B(pvB, 0)} 十億美元（基準），再加 Robotaxi 分部價值、除以股數、往後推 12 個月。圖上是折現前的 2035 年價值，Robotaxi 的數字是現值，兩者口徑不同，所以 Robotaxi 不畫在圖上。市銷率＝2035 年營收年增率 × 100 × 係數 {fmt(N('圖8', '市銷率係數', 'In', 'E120'), 1)}，是假設。",
+          f"2035 年價值合計以 {pct(sotp_r, 0)} 折回 10 年得現值 {B(pvB, 0)} 十億美元（基準），再加 Robotaxi 分部價值、除以股數、往後推 12 個月。圖上是折現前的 2035 年價值，Robotaxi 的數字是現值，兩者口徑不同，所以 Robotaxi 不畫在圖上。市銷率＝2035 年營收年增率 × 100 × 係數 {fmt(N('圖8', '市銷率係數', 'In', 'E120'), 1)}，是假設。<b>為什麼分部加總（{fmt(tp_sotp, 0)}）遠高於現金流折現（{fmt(tp_dcf, 0)}）：</b>分部加總直接給 FSD 與 Optimus 高市銷率，沒有扣掉做到那個營收要花的研發與資本支出；現金流折現有扣，而且 2035 年之後不給超額成長。兩個數字都低於現價，所以方向不靠權重。",
           "SOTP!C5:E16、D6、D7、D11、D12；Val!C5:E5；In!E114。")
 dl = [row("圖9", f"Optimus 對外交付 {s}", "Optimus", r, YC[2:], YRS[2:]) for s, r in zip(SC, (9, 23, 37))]
 shB = row("圖9", "Tesla 占全球人形出貨（基準）", "Optimus", 22, YC[2:], YRS[2:])
@@ -313,7 +314,7 @@ rt_rows = [[f"Robotaxi 營收 {y}（十億美元）"] + [B(rtR[k][i], 1) for k i
 t5 = tcard("t5", "表 5", "Robotaxi 三個情境差多少？",
            f"差距極大：2035 年營收樂觀 {B(rtR[0][10], 0)}、基準 {B(rtR[1][10], 0)}、保守 {B(rtR[2][10], 1)} 十億美元；分部價值 {B(rtv[0], 0)}、{B(rtv[1], 1)}、{B(rtv[2], 1)} 十億美元。<b>基準情境有 {B(rtR[1][10], 0)} 十億美元營收但價值接近零</b>。推論：分部模型算出來的成本幾乎吃掉收入。",
            table(["項目"] + SC, rt_rows),
-           "營收與價值都讀 Tesla Robotaxi 分部模型 v0.3（自有車隊全額加車主車輛抽成）。", "PL!C8:M8、C37:M37、C66:M66；SOTP!C16:E16。")
+           "營收與價值都讀 Tesla Robotaxi 分部模型 v0.4（自有車隊全額加車主車輛抽成）。", "PL!C8:M8、C37:M37、C66:M66；SOTP!C16:E16。")
 sec7 = sec("s7", "7　Tesla 專屬：分部加總、Optimus、現金收支、Robotaxi") + c8 + c9 + c10 + t5
 
 # ───────── 8 對帳 ─────────
@@ -359,7 +360,7 @@ for nm, sh, ce in chk:
 assert all("通過" in r[2] for r in chk_rows)
 rng_ok = S("表7", "基準落在情境與方法區間內", "Val", "C28")
 dates = [["股價", S("表7", "股價日", "README", "B16")[:13]], ["財報", S("表7", "財報", "README", "B17")], ["無風險利率", S("表7", "無風險利率日", "README", "B18")],
-         ["市場共識目標價", S("表7", "共識日", "README", "B20")], ["上游", "Tesla Robotaxi 分部模型 v0.3、人形機器人線 v0.4、智慧車線 v0.2"]]
+         ["市場共識目標價", S("表7", "共識日", "README", "B20")], ["上游", "Tesla Robotaxi 分部模型 v0.4、人形機器人線 v0.4、智慧車線 v0.2"]]
 t7 = tcard("t8", "表 7", "模型自己的核對列都通過嗎？這份資料多新？",
            f"模型版本 {ver}，狀態 <b>{'CURRENT' if 'CURRENT' in status else status}</b>；核對列全數為 0，區間檢查{rng_ok}。" + (f"股價是 {px_date} 收盤，模型已接上每週換價（2026-12-18 起）；無風險利率、共識目標價仍是逾期資料。" if SAMEPX else f"<b>股價是 {px_date} 的，沒有接上每週換價</b>；無風險利率、共識目標價也是逾期資料。"),
            table(["核對列（應為 0）", "值", "結果"], chk_rows) + table(["資料項", "資料日期"], dates, num_from=9),
@@ -410,7 +411,7 @@ tiles = [
     ("2026–2030 現金收支", B(gate[1], 0), "十億美元", "收支關卡不通過"),
 ]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v2.1（從底層資料重做；這檔的量不是資料中心 GW，不受 Wattonomics 下修影響；12-18 起現價接上每週換價）｜模型 {ver}｜現價日 {px_date}｜讀 Tesla Robotaxi 分部 v0.3、人形機器人線 v0.4、智慧車線 v0.2｜單位：美元"
+sub = f"個股閱讀頁 v2.3（從底層資料重做；這檔的量不是資料中心 GW，不受 Wattonomics 下修影響；12-18 起現價接上每週換價）｜模型 {ver}｜現價日 {px_date}｜讀 Tesla Robotaxi 分部 v0.4、人形機器人線 v0.4、智慧車線 v0.2｜單位：美元"
 foot = (f"資料：{wb.rel}（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。"
         "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 out = page("Tesla（TSLA）個股閱讀頁", sub, rate, banner, tiles, obs, navs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot)

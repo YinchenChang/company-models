@@ -2,7 +2,7 @@
  "folder": "physical_ai/nsk",
  "own_symbol": "6471.T",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；2026-12-24 v0.2：同業換成軸承、線性傳動與汽車零件 8 家",
  "items": [
   {
    "sheet": "In",
@@ -39,7 +39,7 @@
    "cell": "E102",
    "kind": "scale",
    "symbol": "6481.T",
-   "anchor": 10.6780788096795,
+   "anchor": 10.67807881,
    "anchor_close": 4249.0
   },
   {
@@ -54,97 +54,113 @@
    "sheet": "In",
    "cell": "E103",
    "kind": "scale",
-   "symbol": "6268.T",
-   "anchor": 14.6736010072748,
-   "anchor_close": 3105.0
+   "symbol": "6480.T",
+   "anchor": 6.7721223,
+   "anchor_close": 1155.0
   },
   {
    "sheet": "In",
    "cell": "H103",
    "kind": "note",
-   "symbol": "6268.T",
-   "anchor": 3105.0,
-   "anchor_close": 3105.0
+   "symbol": "6480.T",
+   "anchor": 1155.0,
+   "anchor_close": 1155.0
   },
   {
    "sheet": "In",
    "cell": "E104",
    "kind": "scale",
-   "symbol": "6954.T",
-   "anchor": 20.4505989144675,
-   "anchor_close": 5047.0
+   "symbol": "2049.TW",
+   "anchor": 22.99289298,
+   "anchor_close": 242.5
   },
   {
    "sheet": "In",
    "cell": "H104",
    "kind": "note",
-   "symbol": "6954.T",
-   "anchor": 5047.0,
-   "anchor_close": 5047.0
+   "symbol": "2049.TW",
+   "anchor": 242.5,
+   "anchor_close": 242.5
   },
   {
    "sheet": "In",
    "cell": "E105",
    "kind": "scale",
-   "symbol": "6506.T",
-   "anchor": 15.6738990825688,
-   "anchor_close": 3180.0
+   "symbol": "SHA0.DE",
+   "anchor": 9.20272189,
+   "anchor_close": 4.83
   },
   {
    "sheet": "In",
    "cell": "H105",
    "kind": "note",
-   "symbol": "6506.T",
-   "anchor": 3180.0,
-   "anchor_close": 3180.0
+   "symbol": "SHA0.DE",
+   "anchor": 4.83,
+   "anchor_close": 4.83
   },
   {
    "sheet": "In",
    "cell": "E106",
    "kind": "scale",
-   "symbol": "6594.T",
-   "anchor": 11.5719333333333,
-   "anchor_close": 1644.0
+   "symbol": "6902.T",
+   "anchor": 11.75320513,
+   "anchor_close": 1900.0
   },
   {
    "sheet": "In",
    "cell": "H106",
    "kind": "note",
-   "symbol": "6594.T",
-   "anchor": 1644.0,
-   "anchor_close": 1644.0
+   "symbol": "6902.T",
+   "anchor": 1900.0,
+   "anchor_close": 1900.0
   },
   {
    "sheet": "In",
    "cell": "E107",
    "kind": "scale",
-   "symbol": "6103.T",
-   "anchor": 10.5625158831004,
-   "anchor_close": 3630.0
+   "symbol": "012330.KS",
+   "anchor": 6.48748936,
+   "anchor_close": 323000.0
   },
   {
    "sheet": "In",
    "cell": "H107",
    "kind": "note",
-   "symbol": "6103.T",
-   "anchor": 3630.0,
-   "anchor_close": 3630.0
+   "symbol": "012330.KS",
+   "anchor": 323000.0,
+   "anchor_close": 323000.0
   },
   {
    "sheet": "In",
    "cell": "E108",
    "kind": "scale",
-   "symbol": "6141.T",
-   "anchor": 23.7848260447036,
-   "anchor_close": 2361.5
+   "symbol": "1316.HK",
+   "anchor": 8.53590255,
+   "anchor_close": 4.18
   },
   {
    "sheet": "In",
    "cell": "H108",
    "kind": "note",
-   "symbol": "6141.T",
-   "anchor": 2361.5,
-   "anchor_close": 2361.5
+   "symbol": "1316.HK",
+   "anchor": 4.18,
+   "anchor_close": 4.18
+  },
+  {
+   "sheet": "In",
+   "cell": "E109",
+   "kind": "scale",
+   "symbol": "6594.T",
+   "anchor": 11.57193333,
+   "anchor_close": 1644.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H109",
+   "kind": "note",
+   "symbol": "6594.T",
+   "anchor": 1644.0,
+   "anchor_close": 1644.0
   }
  ]
 }

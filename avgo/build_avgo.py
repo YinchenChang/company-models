@@ -226,6 +226,13 @@ inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "
 inp("sbc_rev", "股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排除股票薪酬，標準版 DCF 視為費用）", "%", None, "=(5.67/51.574+7.568/63.887+8.328/106.531)/3", None, "Derived",
     "股票薪酬 ÷ 營收：FY2024 5,670／51,574、FY2025 7,568／63,887、FY2026 8,328／106,531（" + XB + "：AllocatedShareBasedCompensationExpense；10-K）；三期平均 10.2%（v0.5.9 第三期為前三季 6,287／71,089，平均 10.6%）",
     "規格第 1 節：股票薪酬不加回（預設）")
+sec("O. Broadcom 用的自研晶片顆數係數（v0.7 新增；情境 B；其餘平台仍用 um28_B／um29_B）")
+_GW = SIL.NAMES["SIF_DeployGW_Base"]   # 2026–2029（GW）
+_SA = lambda y: f"(u_tpu_{y}+u_oth_{y})" if y < 29 else "(u_tpu_28*(1+g29_tpu)+u_oth_28*(1+g29_oth))"
+for _y, _i, _lo, _hi in ((28, 2, "=um28_B", 1.54), (29, 3, "=um29_B", 1.30)):
+    inp(f"uma{_y}_B", f"情境 B：自研晶片（TPU、Trainium、其他 ASIC）20{_y} 顆數 ÷ 原始顆數", "x", _lo, f"={_GW[_i]!r}/{_GW[1]!r}*{_SA(27)}/{_SA(_y)}", _hi, "Assumed",
+        f"自研晶片占產業部署電力維持 2027 年的比重（假設）：產業部署 GW 2027 年 {_GW[1]:.1f} → 20{_y} 年 {_GW[_i]:.1f}（Siliconomics {SIL.VERSION} SIF_DeployGW_Base，讀入不改）× 2027 年原始顆數 ÷ 20{_y} 年原始顆數",
+        "方向依據（公司說法，Interested-party）：Anthropic 2027 年約 5 GW、2028 年再增；OpenAI 2027 年 1.3 GW、2028 年 5 GW 以上；Meta 至 2028 年 3 GW（見 sh_tpu_27、sh_oth_27、sh_oth_28 列）；Q1 FY27 AI 指引 26.0 年化已達 104；第四季法說（逐字稿 https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/）說 FY2028 動能「與先前提供的一致」、FY2028 約 40 個機房只當六成會完成，但拒絕重申 2,300 億。低＝全產業同乘的係數（v0.6.0 以前的做法：等於假設自研晶片 2028 年顆數比 2027 年少 22%、電力占比下降）；高＝2028 年 AI 營收達到公司先前說的 2,300 億所需的倍數（由公司說法反推，只作敏感度；2029 年同比例），已超過上游原始規劃（1.0）")
 r = 4
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
 rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
@@ -312,6 +319,7 @@ def uexp(k, y, s):
     if y == 2028: return f"u_{k}_28*um28_{s}"
     return f"u_{k}_28*(1+g29_{k})*um29_{s}"
 umx = lambda y, s: {2026: "1", 2027: "1", 2028: f"um28_{s}", 2029: f"um29_{s}"}[y]
+ASB = lambda t, s: t.replace("um28_B", "uma28_B").replace("um29_B", "uma29_B") if s == "B" else t   # v0.7：Broadcom 自己的 XPU 與網通（附掛自研晶片平台）用自研晶片係數；Units 頁產業金額份額仍用產業係數
 DEFP = dict(scn="A", uf="1", sht="0", sho="0", pfc="1", fh="f_hbm", mh="m_hbm", nf="1", gs27="g_sw27", gs="g_sw", opxa="0", flat29=False, wta=None)
 import json as _json_sens
 if os.environ.get("AVGO_P"):   # v0.5.6：敏感度整本重算（avgo/sens_avgo.py）：三情境主引擎一律套用案例覆寫（正式建置不設此變數）
@@ -337,7 +345,7 @@ def engine(ws, r0, title, **over):
     yu = lambda y: 2028 if (P["flat29"] and y == 2029) else y
     sec_("A. XPU（由下而上；D 欄＝FY2026 校準年，E–G＝FY2027–FY2029；FY(t)＝CY(t)）")
     for k in XP:
-        row("u_" + k, f"{PNAME[k]} 市場顆數", "百萬顆", {c_(y): "=" + uexp(k, yu(y), s) for y in BU}, fmt="0.00")
+        row("u_" + k, f"{PNAME[k]} 市場顆數", "百萬顆", {c_(y): "=" + ASB(uexp(k, yu(y), s), s) for y in BU}, fmt="0.00")
     shx = {"tpu": P["sht"], "oth": P["sho"]}
     for k in XP:
         row("s_" + k, f"Broadcom 份額：{PNAME[k]}", "%", {c_(y): (f"=sh_{k}_{min(y, 2028) % 100}" if y == 2026 else f"=MIN(1,MAX(0,sh_{k}_{min(y, 2028) % 100}+{shx[k]}))") for y in BU}, fmt="0.0%")
@@ -360,7 +368,7 @@ def engine(ws, r0, title, **over):
     row("xc", "  其中核心（設計＋邏輯晶片＋封裝）", "US$B", {c_(y): f"={c_(y)}{R['xpu']}-{c_(y)}{R['xh']}" for y in BU})
     row("xu", "Broadcom XPU 顆數（未乘 k_x）", "百萬顆", {c_(y): f"={c_(y)}{R['b_tpu']}+{c_(y)}{R['b_oth']}" for y in BU}, fmt="0.00")
     sec_("B. AI 網通、非 AI 半導體、軟體")
-    row("nraw", "AI 網通（markets/network 歸屬 × 情境顆數係數）", "US$B", {c_(y): f"=net_{yu(y) % 100}*{umx(yu(y), s)}" + ("" if y == 2026 else f"*{P['nf']}") + _wx(y) for y in BU})
+    row("nraw", "AI 網通（markets/network 歸屬 × 情境顆數係數）", "US$B", {c_(y): f"=net_{yu(y) % 100}*{ASB(umx(yu(y), s), s)}" + ("" if y == 2026 else f"*{P['nf']}") + _wx(y) for y in BU})
     row("kn", "網通校準係數 k_n ＝ 實際推估 ÷ 歸屬（FY2026）", "x", {"D": f"=a26_net/D{r - 1}"}, fmt="0.000", note="Derived：markets/network 的 Broadcom 歸屬比例為 Assumed，2026 較實際推估低；FY2027 起沿用")
     row("net", "AI 網通營收", "US$B", {c_(y): f"={c_(y)}{R['nraw']}*$D${R['kn']}" for y in BU})
     row("ai", "AI 半導體營收", "US$B", {"C": "=a25_ai", **{c_(y): f"={c_(y)}{R['xpu']}+{c_(y)}{R['net']}" for y in BU}})
@@ -397,7 +405,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — Broadcom 損益（US$B；non-GAAP）。FY2025A 實績、FY2026 錨點（Q1–Q3 實績＋Q4 指引），FY2027 起為由下而上。FY(t)＝CY(t)。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026–FY2027 三情境相同（顆數係數從 CY2028 開始；HBM 價格 2027 三情境相同）"
 PB = {}; r0 = 70
-SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）", "B": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85", "C": "情境 C：CY2028–29 顆數 ×0.6"}
+SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）", "B": "情境 B：自研晶片 CY2028 顆數 ×0.8、CY2029 ×0.85（產業整體係數另列於 In 頁）", "C": "情境 C：CY2028–29 顆數 ×0.6"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -724,8 +732,8 @@ XH, XR, XC = TP.extend_pl(PL, PB, FC, FYS, 2029, {"rev": "rev", "ni": "ni", "sh"
     "淨利率由 FY2029 線性收斂到中段利潤率（A＝FY2029、B＝FY2029 與 C 目標的中點、C＝FY2029 × nm10_k；同口徑十年平均未找到），股數沿用 FY2029 年變動")
 TPL, TPN = TP.add_tp_section(wb, V,
     eps={s: [f"PL!{XC[y]}{XR[(s, 'eps')]}" for y in range(2027, 2033)] for s in SC}, e_mon=10,
-    fwd={s: [(f"PL!{XC[2028]}{XR[(s, 'eps')]}", 1)] for s in SC},
-    fwd_note="會計年度 FY(t) 約為 t−1 年 11 月～t 年 10 月：約 12 個月後（2027-10 底）的未來 12 個月＝2027-11～2028-10＝FY2028 全年（1 × FY2028）",
+    fwd={s: [(f"PL!{XC[2028]}{XR[(s, 'eps')]}", "10/12"), (f"PL!{XC[2029]}{XR[(s, 'eps')]}", "2/12")] for s in SC},
+    fwd_note="目標時點 2027 年 12 月下旬（同 DCF）的未來 12 個月＝2028 年 1–12 月；會計年度 FY(t) 約為 t−1 年 11 月～t 年 10 月 → 10/12 × FY2028＋2/12 × FY2029（v0.6.0 以前以 2027-10 底為準，只用 FY2028）",
     peers=[("NVIDIA", "NVDA", 10.38, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 16.92（2026-10-30 頁面，價格 204.64）→ 前瞻 EPS 12.09；P/E＝v0.5.8 的 2026-11-13 報價日倍數 13.47（v0.5.7 為 2026-11-05 基準，原由 2026-11-04 基準換算）× Yahoo Finance 日線收盤 2026-11-20 125.53 ÷ 2026-11-13 收盤 162.85（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
            ("AMD", "AMD", 37.90, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 45.09（2026-10-30 頁面，價格 504.8）→ 前瞻 EPS 11.2；P/E＝v0.5.8 的 2026-11-13 報價日倍數 47.70（v0.5.7 為 2026-11-05 基準，原由 2026-11-04 基準換算）× Yahoo Finance 日線收盤 2026-11-20 424.39 ÷ 2026-11-13 收盤 534.06（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
            ("Marvell", "MRVL", 21.66, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 42.09（2026-10-27 頁面，價格 237.6）→ 前瞻 EPS 5.645；P/E＝v0.5.8 的 2026-11-13 報價日倍數 27.77（v0.5.7 為 2026-11-05 基準，原由 2026-11-04 基準換算）× Yahoo Finance 日線收盤 2026-11-20 122.28 ÷ 2026-11-13 收盤 156.76（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
@@ -733,13 +741,13 @@ TPL, TPN = TP.add_tp_section(wb, V,
            ("台積電 ADR", "TSM", 14.96, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 19.07（2026-10-30 頁面，價格 406.13）→ 前瞻 EPS 21.3；P/E＝v0.5.8 的 2026-11-13 報價日倍數 18.72（v0.5.7 為 2026-11-05 基準，原由 2026-11-04 基準換算）× Yahoo Finance 日線收盤 2026-11-20 318.71 ÷ 2026-11-13 收盤 398.73（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）")],
     peer_note="券商常用的 AI 半導體大型股同業（GPU、客製 ASIC、手機 SoC、代工）；不含 A 股（Andy 11:53）。前瞻 P/E 口徑為資料商的未來 12 個月共識 EPS，各家 GAAP／non-GAAP 口徑不一",
     cons_tp="cons_tp", cons_note="stockanalysis.com：50 位分析師平均目標價（2026-12-10 更新頁面）；Interested-party",
-    cons_fwd="cons_eps27", cons_fwd_note="共識 FY2027 non-GAAP EPS（In 頁 cons_eps27；FY2028 共識未找到，故 EPS 因素以 FY2027 同年度比較：B＝情境加權 FY2027 EPS ÷ 共識 − 1）",
+    cons_fwd="cons_eps27", cons_fwd_note="共識 FY2027 non-GAAP EPS（In 頁 cons_eps27；FY2028 共識 30.69（stockanalysis，2026-12-10）遠高於本模型，見 README 頁；EPS 因素以 FY2027 同年度比較：B＝情境加權 FY2027 EPS ÷ 共識 − 1）",
     ours=lambda L: f"(tp_wA*PL!{XC[2027]}{XR[('A', 'eps')]}+tp_wB*PL!{XC[2027]}{XR[('B', 'eps')]}+tp_wC*PL!{XC[2027]}{XR[('C', 'eps')]})",
     eps28={s: f"PL!{XC[2028]}{XR[(s, 'eps')]}" for s in SC}, hist=f"B{PE_ROWS[0]}:B{PE_ROWS[-1]}", fmt="#,##0.00",
     dcf_note="；FY2027 期內占比 10/12（FY2027 約 2026-11～2027-10，基準日 2026 年底後 10 個月）",
     method="DCF（v0.5 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加；EBIT＝non-GAAP 營業利益 − 股票薪酬（股權報酬視為費用；併購無形資產攤銷不計，折舊也不含該攤銷），以 WACC 折現到 2026 年底（期中慣例；FY2027 計 10/12），"
            "終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, rf)、RONIC＝WACC；EV 加淨現金 ÷ 稀釋股數，以 ke 推到 12 個月後並扣除期間股利（DCF 頁、tools/fcff_dcf.py；規格 docs/plan/個股DCF標準規格.md）。"
-           "Comparable：NVIDIA、AMD、Marvell、Qualcomm、台積電 ADR 前瞻 P/E 中位數 × FY2028 EPS。偏誤方向：non-GAAP EPS 排除股票薪酬與攤銷（偏高）；C 情境 FY2030 起淨利率收斂到 FY2029 × 0.8（Assumed）；"
+           "Comparable：NVIDIA、AMD、Marvell、Qualcomm、台積電 ADR 前瞻 P/E 中位數 × 12 個月後的前瞻 EPS（10/12 × FY2028＋2/12 × FY2029）。偏誤方向：non-GAAP EPS 排除股票薪酬與攤銷（偏高）；C 情境 FY2030 起淨利率收斂到 FY2029 × 0.8（Assumed）；"
            "歷史分位用十年 GAAP 落後 P/E（攤銷扭曲，只作檢查）；β 取自算產業 β（US 半導體同業 13 家無槓桿 β 中位數 Blume 調整 1.884）以本公司市值 D/E 重新加槓桿（Andy 2026-11-05 22:55）；DCF 對 WACC、股票薪酬口徑敏感（Sens 頁）。")
 # ---------------- v0.5：標準版 DCF（FCFF＋WACC）——DCF 明細頁＋Val 0.1 節摘要（取代 v0.2 股東現金流法；tools/fcff_dcf.py） ----------------
 DCFW = wb.create_sheet("DCF")
@@ -934,7 +942,7 @@ SE.cell(_w0 + 1, 1, WTA_NOTE)
 SE.cell(_w0 + 2, 1, '做法：FY(t)＝CY(t)。FY2027 起 Broadcom XPU 顆數（市場顆數 × 份額）與 AI 網通（markets/network 歸屬 × 情境顆數係數）再乘 wta（FY2027＝wta_27 … FY2029＝wta_29）；k_x、k_n、m_core 由 FY2026 校準不受影響；非 AI 半導體、軟體不乘。FY2030 起沿用 PL 延伸表情境 B 的收斂法。')
 _t0 = _w0 + 4
 SB_W = engine(SE, _t0 + 6, "案例區塊：Wattonomics 錨定（情境 B × wta）", scn="B", wta=WTA_D)
-_W = _wta_tp(SE, SB_W["end"] + 1, SB_W, FYS, 2029, {'rev': 'rev', 'ni': 'ni', 'sh': 'sh', 'eps': 'eps'}, TPL, XC, XR, [(2028, 1)], 'nm10_k', '#,##0.00', 'US$')
+_W = _wta_tp(SE, SB_W["end"] + 1, SB_W, FYS, 2029, {'rev': 'rev', 'ni': 'ni', 'sh': 'sh', 'eps': 'eps'}, TPL, XC, XR, [(2028, '10/12'), (2029, '2/12')], 'nm10_k', '#,##0.00', 'US$')
 _e = lambda s_, y: f"PL!{XC[y]}{XR[(s_, 'eps')]}"
 _wta_table(SE, _t0, [("FY2027 EPS", "0.00"), ("FY2028 EPS", "0.00"), ("目標價", '#,##0.00')],
            [("基準（Sens 主表基準＝情境 A；目標價＝情境加權）", [_e("A", 2027), _e("A", 2028), _W["tp_base"]]),
@@ -1074,6 +1082,7 @@ def _g867(wb):
                     nv = v.replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"')
                 else:
                     nv = '="' + v.replace('"', '""').replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"') + '"'
+                if _ws.title != "Units": nv = nv.replace("um28_B", "uma28_B").replace("um29_B", "uma29_B")   # v0.7：Broadcom 用自研晶片係數
                 if nv != v: _c.value = nv; n += 1
     for _c in wb["README"]["A"]:
         if isinstance(_c.value, str) and '下一個檢驗點是 FY2026 第四季財報（約 2026-12 中旬）的 AI 半導體營收與下一季指引。' in _c.value:
@@ -1084,6 +1093,10 @@ def _g867(wb):
     return n
 print("g867:", _g867(wb))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+# v0.7（2026-12-24）：自研晶片顆數係數與展示文字（見 README.md v0.7）
+import v070_post; print(v070_post.apply(wb))
+import ver_note as _vn; print(_vn.apply(wb, prev="v0.6.0", ver="v0.7", built="2026-12-24", note="情境 B 的 Broadcom 顆數係數改用自研晶片係數：2028 年 0.65 → 0.94、2029 年 0.56 → 0.80。產業部署量不變（2028 年 +13%），改成自研晶片占產業電力維持 2027 年比重；原做法把全產業的折減平均套在自研晶片上，使 FY2028 AI 營收 977 億美元低於 Q1 FY27 指引年化 1,040 億與公司 FY2027 展望 1,250 億。FY2027、毛利率、折現率、相對倍數係數與情境權重不變。同業前瞻本益比改用 12 月的未來 12 個月共識每股盈餘（前版停在 10 月底）；同業法盈餘與 DCF 對齊到 2027 年 12 月起的 12 個月（10/12 × FY2028＋2/12 × FY2029）", short="自研晶片顆數係數改為維持 2027 年電力占比；同業盈餘更新到 12 月"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peer_eps as _pe; _pe.apply(wb)   # 同業前瞻 P/E 改用未來 12 個月共識每股盈餘（data/peer_eps.csv）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "avgo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AVGO_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

@@ -57,9 +57,10 @@ nwc_26,=(h_ar_26+h_uar_26+h_inv_26-h_drc_26-h_drn_26)/h_rev_26,%,Derived,,,"＝2
 nwc_lt,-0.15,%,Assumed,-0.29,-0.05,預收款（遞延收入）隨 backlog 轉營收而回吐：已收的現金不再是未來現金流,,營運資金 ÷ 營收（FY2030 起；FY2026 起線性收斂）,低＝維持約 −29%（預收比例不變）；高＝−5%（預收大幅回吐）,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻本益比）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Symbotic 對同業的歷史相對本益比；公司 2022 年上市，FY2025 前 GAAP 虧損）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
-pe_med,"=MEDIAN(pe_auto,pe_daif,pe_kion,pe_geek)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；Ocado 虧損不列,,同業前瞻 P/E 中位數（4 家）,,
+pe_med,"=MEDIAN(pe_auto,pe_daif,pe_kion,pe_geek,pe_kdx)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；Ocado 虧損不列,,同業前瞻 P/E 中位數（5 家）,,
 cons_tp,62.5,US$,Interested-party,,,stockanalysis.com SYM forecast 頁（2026-10-22；S&P Global 彙整 17 位分析師）https://stockanalysis.com/stocks/sym/forecast/：17 位，平均 62.50、中位數 67.50、區間 38–85；評等 Buy,,賣方平均目標價（只作對照，不進模型）,Q4 FY2026 財報前,source
 cons_rev26,2.8,US$B,Interested-party,,,stockanalysis.com SYM forecast 頁（2026-10-22；S&P Global 彙整 17 位分析師）https://stockanalysis.com/stocks/sym/forecast/：16 位平均 2.80（+24.7%）,,共識 FY2026 營收（只作對照，不進模型）,,source
 cons_eps26,0.57,US$,Interested-party,,,stockanalysis.com SYM forecast 頁（2026-10-22；S&P Global 彙整 17 位分析師）https://stockanalysis.com/stocks/sym/forecast/：16 位平均 0.57（0.50–0.68）,,共識 FY2026 EPS（non-GAAP，A 類；只作對照，不進模型）,,source
 sb_a,0.368,%,Derived,,,physical_ai/map/profiles/SYM.md（轉述 DEF 14A 2026-01-16 受益所有權表；未回原文逐字核對）,,軟銀持有 A 類比例（只作對照，不進模型）,比例以委託書當時 A 類股數為分母,source
 wmt_a,0.122,%,Derived,,,physical_ai/map/profiles/SYM.md（轉述 DEF 14A 2026-01-16 受益所有權表；未回原文逐字核對）,,Walmart 持有 A 類比例（只作對照，不進模型）,同上,source
+pe_kdx,=240.5/12.67,x,Interested-party,,,finanzen.net Kardex 預估頁（2 位分析師，2026-12-22 讀取）https://www.finanzen.net/schaetzungen/kardex ：240.50 歐元 ÷ 2027 年每股盈餘共識 12.67 歐元＝19.0 倍（頁面自列 18.75 倍；2028 年 14.90 歐元）,,前瞻 P/E：Kardex KARN（自動倉儲設備與整合；頁面值，未隨收盤換價）,自動倉儲設備與整合商，也是 AutoStore 的整合夥伴；只有 2 位分析師，收盤檔沒有這一檔，不隨收盤換價,

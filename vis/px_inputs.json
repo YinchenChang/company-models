@@ -130,50 +130,34 @@
   {
    "sheet": "Val",
    "cell": "C28",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "2303.TW",
-     "text": "80.300003",
-     "anchor_close": 80.300003
-    }
-   ]
+   "kind": "scale",
+   "symbol": "2303.TW",
+   "anchor": 13.410602057516952,
+   "anchor_close": 80.300003
   },
   {
    "sheet": "Val",
    "cell": "C29",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "GFS",
-     "text": "35.560001",
-     "anchor_close": 35.560001
-    }
-   ]
+   "kind": "scale",
+   "symbol": "GFS",
+   "anchor": 13.747245911779487,
+   "anchor_close": 35.560001
   },
   {
    "sheet": "Val",
    "cell": "C30",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "0981.HK",
-     "text": "49.119999",
-     "anchor_close": 49.119999
-    }
-   ]
+   "kind": "scale",
+   "symbol": "0981.HK",
+   "anchor": 26.14295545265847,
+   "anchor_close": 49.119999
   },
   {
    "sheet": "Val",
    "cell": "C31",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "TSEM",
-     "text": "115.559998",
-     "anchor_close": 115.559998
-    }
-   ]
+   "kind": "scale",
+   "symbol": "TSEM",
+   "anchor": 16.650336868192035,
+   "anchor_close": 115.559998
   }
  ]
 }

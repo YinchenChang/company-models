@@ -379,7 +379,7 @@ def sens_tor(wb):
     pmed, coef = f"Val!$B${lab(V, '同業前瞻 P/E 中位數')}", f"Val!$B${lab(V, '相對倍數調整係數')}"
     dcfw, cadj = f"Val!$B${lab(V, 'DCF 目標價（情境加權）')}", f"Val!$B${lab(V, 'Comparable 目標價（相對倍數調整後）')}"
     epsr = {k: lab(P, "EPS（non-GAAP）", lab(P, f"情境 {k}：") , exact=True) for k in "ABC"}   # 情境區塊內 EPS 列（各情境 FY2027＝E、FY2028＝F）
-    fe = lambda k: f"(2/12*PL!$E${epsr[k]}+10/12*PL!$F${epsr[k]})"
+    fe = lambda k: f"(0/12*PL!$E${epsr[k]}+12/12*PL!$F${epsr[k]})"
     r_par = lab(SE, "目標價參數敏感度"); r_biz = lab(SE, "目標價敏感度：業務主因")
     rowof = lambda start, p: lab(SE, p, start)
     r = SE.max_row + 3
@@ -602,7 +602,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
     put("hero", T("現金流折現 "), f'TEXT({dcf},"0")', T(" 美元、同業比較法 "), f'TEXT({cadj},"0")', T(" 美元，加權目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0")',
-        f'IF({up}<0," 美元低 "," 美元高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("。主因：現價給的倍數遠高於同業，且基準情境的 2028 年顆數下修。"))
+        f'IF({up}<0," 美元低 "," 美元高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("。主因：現價已反映連續多年高成長，基準情境的盈餘 2027 年後持平，現金流折現撐不起現價。"))
     put("rec", T("投資建議「"), rec, T("」成立的前提：Comparable 採用同業前瞻本益比中位數 "), f'TEXT({pmed},"0.0")', T(" 倍（相對倍數調整係數 "), f'TEXT({coef},"0.00")',
         T("，資料不足故未調整）；基準情境 CY2028 顆數 ×0.8；Scorpio X 與 PCIe 等的份額相對值走基準路徑。Comparable 倍數"),
         f'IF(ISNUMBER(Recon!B{up_m}),"升到約 "&TEXT(Recon!B{up_m},"0.0")&" 倍評等升一級","已是最高一級")', T("、"),
@@ -612,7 +612,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
     put("o2", T("現價隱含：要讓現金流折現法支持現價，"), f'IF({rv("w_res")}<-0.01,"折現率即使降到搜尋下限 "&TEXT({rv("w1")},"0.0%")&" 仍不足","折現率須降到 "&TEXT({rv("w1")},"0.0%"))', T("（模型 "), 'TEXT(wacc,"0.0%")', T("），或 FY2028 起營收全面放大 "),
         f'TEXT({rv("s1")},"0.00")', T(" 倍（FY2028 營收 "), f'TEXT({rv("rv1")},"0.0")', T("，模型 "), f'TEXT({rv("rv0")},"0.0")', T(" 十億美元）。"))
     put("o3", T("盈餘對共識：基準情境 FY2027 EPS "), f'TEXT(Recon!E{r27},"0.00")', T(" 美元，比共識 "), f'TEXT(Recon!B{r27},"0.00")', T(" "), f'IF(Recon!F{r27}>=0,"高 ","低 ")', f'TEXT(ABS(Recon!F{r27}),"0.0%")',
-        T("；FY2028 "), f'TEXT(Recon!E{r28e},"0.00")', T(" 美元，比推導共識 "), f'TEXT(Recon!B{r28e},"0.00")', T(" "), f'IF(Recon!F{r28e}>=0,"高 ","低 ")', f'TEXT(ABS(Recon!F{r28e}),"0.0%")', T("（情境 B、C 的 2028 年顆數下修）。"))
+        T("；FY2028 "), f'TEXT(Recon!E{r28e},"0.00")', T(" 美元，比推導共識 "), f'TEXT(Recon!B{r28e},"0.00")', T(" "), f'IF(Recon!F{r28e}>=0,"高 ","低 ")', f'TEXT(ABS(Recon!F{r28e}),"0.0%")', T("（PCIe 等業務隨產業顆數下修，Scorpio X 續增）。"))
     put("o4", T("最敏感的輸入：Scorpio X 份額相對值取低／高路徑，加權目標價 "), f'TEXT(Sens!B{sb("Scorpio X 有效份額")},"+0%;-0%")', T("／"), f'TEXT(Sens!C{sb("Scorpio X 有效份額")},"+0%;-0%")',
         T("；PCIe 等份額 "), f'TEXT(Sens!B{sb("PCIe 等有效份額")},"+0%;-0%")', T("／"), f'TEXT(Sens!C{sb("PCIe 等有效份額")},"+0%;-0%")', T("。Scorpio X FY2026 營收是假設（公司未揭露產品線）。"))
     put("o5", T("客戶集中與評等邊界：單一終端客戶逾七成（FY2025 10-K），其 PCIe 等內容轉單五成時加權目標價 "), f'TEXT(Sens!C{sb("最大終端客戶轉單")},"+0%;-0%")',

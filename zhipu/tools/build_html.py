@@ -550,8 +550,8 @@ def render(V: Values, model: Path, ver: str, stamp: str, cfg: dict) -> str:
 <div class="must"><b>命題 2「2030 前大致不需外部資金」可信度低。</b>這是模型基準{ext_must}；但唯一即時觀察——2026-07 配售款 7–8 月已動用 {n("Funding!F52", H2, "f1")} 億，模型同期只流出 {n("Funding!F53", H2, "f1")} 億（{n("FND_UseVsModel", H2, "f1")} 倍）——與 1H26 現金對帳差 {n("Funding!F26", "1H26", "f1")} 億，都指向模型<b>低估燒錢</b>。反方向的落差也要對稱看：模型 2H26 年化雲端營收對公司 MaaS ARR 差距 {n("REV_ARRGapMaaS", None, "pct0")}，指向<b>營收低估</b>。兩者都未證實（第 ⑦ 節）。</div>
 <div class="must"><b>翻轉點（r2：招股章程 P1 後重算；每一點都在該值以 LibreOffice 重算 Excel 確認）</b>
 <ul>
-<li><b>命題 1（2030 每 VR 等值 GW 轉正）只剩一個翻轉點</b>：研發項下算力費占研發開支降到 ≤ {n("INP_137", None, "pct1", "flip_rdfee")}（基準 {n("INP_137", None, "pct1")}＝招股章程 1H25 實際），也就是 1H26 總算力費只有 {n("Compute!G75", "1H26", "f1", "flip_rdfee")} 億、不是 {n("Compute!G75", "1H26", "f1")} 億——此時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "flip_rdfee")}。白話：未來算力成本是按 1H26「每 token 花多少算力費」外推的，只有這個比例被高估一半以上，2030 才會打平。</li>
-<li><b>不是翻轉點</b>：每 GW 價格年降幅（租價有下限；降 25% 時 2030 差額仍為 {n("COST_PropGap_VR", Y, "f0", "px_m25")}）、供應商最低毛利（搜尋到 −90% 仍不轉正）、研發占比路徑、2H26 任務數成長（取高 +{n("INP_038", None, "pct0", "task_hi")} 時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "task_hi")}，搜尋到 +2,000% 仍不轉正）。</li>
+<li><b>命題 1（2030 每 VR 等值 GW 轉正）有兩個主要翻轉點</b>：研發項下算力費占研發開支降到 ≤ {n("INP_137", None, "pct1", "flip_rdfee")}（基準 {n("INP_137", None, "pct1")}＝招股章程 1H25 實際），也就是 1H26 總算力費只有 {n("Compute!G75", "1H26", "f1", "flip_rdfee")} 億、不是 {n("Compute!G75", "1H26", "f1")} 億——此時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "flip_rdfee")}。白話：未來算力成本是按 1H26「每 token 花多少算力費」外推的，這個比例被高估約三分之一，2030 就會打平。第二個：營業成本計算服務費占 API 銷售成本由基準 {n("INP_102", None, "pct0")} 降到約 39% 以下（輸入區間低端 22% 時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "inffee_lo")}）。</li>
+<li><b>不是翻轉點</b>：每 GW 價格年降幅（租價有下限；降 25% 時 2030 差額仍為 {n("COST_PropGap_VR", Y, "f0", "px_m25")}）、供應商最低毛利（要到約 −15%、即賠本出租才轉正）、研發占比路徑、2H26 任務數成長（取高 +{n("INP_038", None, "pct0", "task_hi")} 時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "task_hi")}，要到約 +2,870% 才轉正，不具實際意義）。</li>
 {ext_flip_li}
 </ul>
 Coding Plan 額度使用率與 Coding Plan 輸出占比不列為翻轉點：它們同時改變 1H26 的 η 校準，結果是假象而非經濟機制（第 ⑥ 節註明）。招股章程更正後，Z5b 的「研發占比 2030 ≤0.572」不再成立：研發占比起點已是訓練最低占比 0.30，無法再降。翻轉值由 <code>tools/sensitivity_z4.py</code>（設定 <code>tools/sensitivity_r2.yaml</code>）以 engine 執行 Excel 二分搜尋得到。</div>
@@ -703,7 +703,7 @@ Coding Plan 額度使用率與 Coding Plan 輸出占比不列為翻轉點：它�
     # ── ⑩ 最該審的 5 項預設 ──
     S.append(f"""<section id="s10"><h2><span class="no">⑩</span>最該審的 5 項預設</h2>
 <ol>
-<li><b>總算力費的估計（r2 P1）：研發項下算力費＝研發開支 × {n("INP_137", None, "pct1")}（INP_137，招股章程 1H25；FY2025、1H26 未揭露）、營業成本計算服務費＝API 銷售成本 × {n("INP_102", None, "pct0")}（INP_102）</b>：命題 1 唯一的翻轉點（≤{n("INP_137", None, "pct1", "flip_rdfee")}）；取低／高時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "rdfee_lo")}／{n("COST_PropGap_VR", Y, "f0", "rdfee_hi")}、累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0", "rdfee_lo")}／{n("FND_ExtNeedCum", Y, "f0", "rdfee_hi")}。</li>
+<li><b>總算力費的估計（r2 P1）：研發項下算力費＝研發開支 × {n("INP_137", None, "pct1")}（INP_137，招股章程 1H25；FY2025、1H26 未揭露）、營業成本計算服務費＝API 銷售成本 × {n("INP_102", None, "pct0")}（INP_102）</b>：命題 1 的主要翻轉點（≤{n("INP_137", None, "pct1", "flip_rdfee")}）；取低／高時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "rdfee_lo")}／{n("COST_PropGap_VR", Y, "f0", "rdfee_hi")}、累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0", "rdfee_lo")}／{n("FND_ExtNeedCum", Y, "f0", "rdfee_hi")}。</li>
 <li><b>每 GW 租價下限：供應商最低毛利 {n("INP_136", None, "pct0")}（INP_136；Z5b V1）</b>：2028 起租價由下限決定；取高時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "mgm_hi")}、累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0", "mgm_hi")}。觀察租價年變動 {n("INP_100", None, "pct0")}（INP_100）只影響 2026–2027。</li>
 <li><b>η 沿用 1H26 上調值 {n("CMP_Eta1H26", None, "f2")}（INP_105＝0；η 基準 1 是 P1 的 Decision，INP_138）</b>：η 收斂至 1 時累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0", "eta_conv")}——基準與該情境差距最大，也影響與 OpenAI 的每 GW 比較。</li>
 <li><b>Coding Plan 額度使用率 {n("INP_060", None, "f2")}（INP_060；#13、#56、#66）</b>：擺幅大（取高／低 2030 差額 {n("COST_PropGap_VR", Y, "f0", "util_hi")}／{n("COST_PropGap_VR", Y, "f0", "util_lo")}），但主要經由 η 重校準，不是經濟機制。</li>

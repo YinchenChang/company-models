@@ -70,7 +70,7 @@ SPEC = {
  "in_groups": [
   [AI, [
     ["scale-up 交換晶片與加速器市場（讀本專案網通模型）", ["msx_26", "msx_27", "msx_28", "msx_29", "msu_26", "msu_27", "msu_28", "msu_29", "u_26", "u_27", "u_28", "u_29", "nnu_26", "nnu_27", "nnu_28", "nnu_29", "itc_26", "itc_27", "itc_28", "itc_29"]],
-    ["情境顆數係數（2028 年起三情境不同）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
+    ["情境顆數係數（2028 年起三情境不同）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "uma28_B", "uma29_B"]],
     ["Scorpio X（本專案權威）", ["x_25", "x_26", "rel_x_27", "rel_x_28", "rel_x_29"]],
     ["PCIe 與訊號調節、客戶集中", ["c_pcie", "rel_p_27", "rel_p_28", "rel_p_29", "cust_top", "cl_loss", "cl_27", "cl_28", "cl_29"]],
     ["Wattonomics 錨定係數（只用於敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
@@ -327,7 +327,7 @@ def _v13():
     RD, PLW, RV, CW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"]
     r13 = lab("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.11"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]

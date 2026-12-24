@@ -1,4 +1,4 @@
-# NSK 日本精工（6471.T）個股模型 v0.1 — AI實體應用 Project（線 6 共用零組件：軸承、滾珠絲杠、線性導軌；人形用量另讀線 4）
+# NSK 日本精工（6471.T）個股模型 v0.2 — AI實體應用 Project（線 6 共用零組件：軸承、滾珠絲杠、線性導軌；人形用量另讀線 4）
 # 用法：python3 physical_ai/nsk/build_nsk.py   → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json
 # 會計年度：3 月決算，IFRS；本檔沿用公司稱呼：FY2026＝2027 年 3 月期（公司指引年度），FY2025＝2026 年 3 月期（實績），FY2024＝2025 年 3 月期，FY2023＝2024 年 3 月期。
 # 金額：十億日圓（¥B）；股數：百萬股；EPS、股價：日圓。
@@ -13,8 +13,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261124"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_NSK個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -107,13 +107,13 @@ for s, v, lo, hi in (("A", 0.005, None, None), ("B", 0.0, -0.01, 0.005), ("C", -
         "毛利率：FY2023 20.9%、FY2024 21.7%、FY2025 21.0%、FY2026 假設 22.5%（Derived／Assumed）", "C：車用軸承價格壓力與中國同業")
 inp("sga_el", "銷管費用（含研發）對營收的彈性（費用年增 ÷ 營收年增）", "x", 0.25, 0.4, 0.7, "Assumed",
     "FY2025：銷管＋研發 +11.1% ÷ 營收 +14.4% ＝ 0.77（含轉向合併）；FY2024：+2.3% ÷ +1.0%（" + SAI + "）", "結構改革 FY2026 起降固定費用（公司：特定項目 15，" + Q2 + "），基準 0.4")
-inp("oth_op", "其他營業損益淨額（結構改革費用等）FY2027 起", "¥B", -10.0, -3.0, 0.0, "Assumed", "FY2026 指引含 15 的特定項目（Derived）；產業機械 H2 含約 5 結構改革費用（" + Q2 + "）", "FY2025 特定項目約 6.4（資料商）；基準假設 FY2027 起降到 3")
+inp("oth_op", "其他營業損益淨額（結構改革費用等）FY2029 起", "¥B", -10.0, -3.0, 0.0, "Assumed", "FY2026 指引含 15 的特定項目（Derived）；產業機械 H2 含約 5 結構改革費用（" + Q2 + "）", "公司中期計畫把一次性費用排到 FY2028 為止；FY2025 特定項目約 6.4（資料商）；基準假設 FY2029 起每年 3")
 inp("nonop", "業外：金融收益 − 金融費用（FY2027 起）", "¥B", -5.0, -2.5, 0.0, "Assumed", "FY2026 指引隱含 −2.5（＝53.5 − 56.0，Derived）", "H1 實績 −1.2（28.909 − 30.066）；借款 3,351 億")
 inp("tax_w", "有效稅率（FY2027 起）", "%", 0.28, 0.34, 0.40, "Assumed", "FY2026 指引隱含 (53.5 − 34 − 非支配)/53.5 ≈ 34%（Derived）；實績 FY2023 45.6%、FY2024 47.9%、FY2025 36.1%（" + SAI + "）", "日本法定實效約 30.6%；歷史偏高（虧損地區未認列稅損，原因未查核）")
 
 sec("E. 現金流與股東回饋")
 inp("fc_da", "折舊攤銷 ÷ 營收（FY2026 起）", "%", 0.052, 0.059, 0.065, "Derived", "TTM D&A 60.421 ÷ 營收 1,019.745 ＝ 5.9%（" + SAS + "；" + SAI + "）", "FY2025 55.115 ÷ 911.644 ＝ 6.0%（資料商標準化，含使用權資產折舊）")
-inp("fc_cx", "資本支出 ÷ 營收（FY2026 起）", "%", 0.045, 0.060, 0.075, "Assumed", "FY2024 設備投資 56.5 ÷ 營收 796.7 ＝ 7.1%（" + Q4 + "）；資料商 TTM 資本支出 40.0（" + SAS + "）二者不一致", "基準取約等於折舊（6.0%）使終值不虛增；公司 FY2026 資本支出計畫未取得")
+inp("fc_cx", "資本支出 ÷ 營收（FY2026 起）", "%", 0.045, 0.054, 0.065, "Interested-party", "公司中期計畫 MTP2028（2026-05-13）https://www.nsk.com/content/dam/nsk/jp/ja/company/investors/library/pdf/mtp/mtp2028.pdf：FY2026–28 設備投資合計 1,700 億日圓，約占三年營收 5.4%（Derived）", "v0.1 原值 6.0%（Assumed，當時未取得公司計畫）", CO)
 inp("fc_wc", "營運資金增加 ÷ 營收增量", "%", 0.20, 0.30, 0.45, "Assumed", "未取得應收、存貨、應付明細；軸承業存貨重（類比 THK 同口徑 45.8%，THK 模型 In!fc_wc）", "基準 30%")
 inp("doe", "股東權益配息率（DOE）", "%", None, 0.025, None, "Interested-party", Q1 + "：DOE 下限 2.5%；年間股利 34 維持", "用於收支關卡（股利＝DOE × 前一年底權益；約 17 十億日圓，與 34 日圓 × 4.9 億股相符）；不進 DCF", CO)
 inp("eq_26", "FY2026 年底歸屬母公司權益（2026-09-30 權益 ＋ H2 淨利）", "¥B", None, "=690.404+(g26_ni-18.838)", None, "Derived", SAB + "：普通股權益 690.404（含非支配前 710.202）；H1 淨利 18.838（" + Q2 + "）", "中間股利約 8.3 於 2026-12 支付，不在此扣除（與 THK 範本同口徑）")
@@ -142,28 +142,32 @@ inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONI
 inp("wacc_adj", "WACC 調整（只用於 Sens ±1pt）", "pt", -0.01, 0.0, 0.01, "Assumed", "", "")
 inp("dps_tgt", "評價日到目標時點之每股股利（2026-12 中間 17＋2027-06 期末 17）", "¥", None, 34.0, None, "Assumed", Q1 + "：年間 34 維持（17＋17）", "2027-11-20 前的支付：中間（2026-12）與期末（2027-06）")
 inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,9,30))/365", None, "Derived", "2026-09-30 → 2027-11-20", "")
-inp("ntm_w", "目標時點 NTM 對 FY2027 的權重（2027-11-20 起 12 個月：FY2027 剩 4.4 個月、FY2028 7.6 個月）", "x", None, 0.36, None, "Derived", "（2028-03-31 − 2027-11-20）÷ 365 ＝ 0.36", "3 月決算，NTM EPS ＝ 0.36 × FY2027 ＋ 0.64 × FY2028")
+inp("ntm_w", "目標時點 NTM 對 FY2027 的權重（目標價時點起 12 個月；隨股價日更新）", "x", None, "=(DATE(2028,3,31)-tp_date)/365", None, "Derived", "（FY2027 年底 2028-03-31 − 目標價時點）÷ 365", "3 月決算；目標價時點 2027-12-23 時約 0.27，NTM EPS ＝ 0.27 × FY2027 ＋ 0.73 × FY2028。原本寫死 0.36（11 月 20 日口徑）")
 inp("w_dcf", "DCF 權重（其餘為 Comparable：同業前瞻 P/E）", "x", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設各半", "")
 inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺 NSK 對同業 10 年前瞻 P/E 比值歷史）", "第 10 節第 18、47 條：列為承重輸入")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
 sec("G. 同業前瞻 P/E（一律 2026-11-20 收盤口徑；取自本專案其他個股模型的同業表；報價日無法換算到 11-20 的同業不納入）")
-PEERS = [("pe_thk", "THK 6481（線性導軌、滾珠絲杠）", 10.6780788096795, THX + " Comp 區（SMC 模型 In!pe_thk 同值）", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
-         ("pe_nab", "Nabtesco 6268（精密減速機）", 14.6736010072748, SMX + " In!pe_nab", "traders.co.jp PER（公司本期 EPS 予想）"),
-         ("pe_fanuc", "Fanuc 6954（機器人、CNC）", 20.4505989144675, SMX + " In!pe_fanuc", "traders.co.jp PER（公司本期 EPS 予想）"),
-         ("pe_yask", "安川電機 6506（伺服、機器人）", 15.6738990825688, SMX + " In!pe_yask", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
-         ("pe_nidec", "Nidec 6594（馬達、車用）", 11.5719333333333, SMX + " In!pe_nidec", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
-         ("pe_okuma", "Okuma 6103（工具機）", 10.5625158831004, SMX + " In!pe_okuma", "traders.co.jp PER（公司本期 EPS 予想）"),
-         ("pe_dmg", "DMG Mori 6141（工具機）", 23.7848260447036, SMX + " In!pe_dmg", "traders.co.jp PER（公司本期 EPS 予想）")]
+PEERS = [("pe_thk", "THK 6481（線性導軌、滾珠絲杠）", 10.67807881, "THK 前瞻 15.37 倍（股價 6,116），資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_iko", "Nippon Thompson（IKO）6480（線性導軌、滾針軸承）", 6.7721223, "IKO 前瞻 8.15 倍（股價 1,390；12 月 4 日頁面），資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_hiwin", "上銀 2049（線性滑軌、滾珠螺桿）", 22.99289298, "上銀前瞻 28.35 倍（股價 299；10 月 22 日頁面），資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_sha", "Schaeffler SHA0（軸承、汽車傳動）", 9.20272189, "Schaeffler 前瞻 9.66 倍（股價 5.07；11 月 23 日頁面），資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_denso", "電裝 6902（汽車零件）", 11.75320513, "電裝前瞻 11.58 倍（股價 1,872；10 月 20 日頁面），資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_mobis", "現代摩比斯 012330（汽車零件、轉向）", 6.48748936, "現代摩比斯前瞻 7.08 倍（股價 352,500；10 月 16 日頁面），資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_nxt", "耐世特 1316（轉向系統）", 8.53590255, "耐世特前瞻 9.22 倍（股價 4.515；11 月 13 日頁面），資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_nidec", "Nidec 6594（馬達、車用）", 11.57193333, "SMC 模型 In!pe_nidec 換算值，資料商頁面", "stockanalysis.com forward P/E（賣方共識 NTM EPS）")]
 for k, lab, v, src, basis in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, v, None, "Derived", f"取自 {src}（2026-11-20 收盤；原報價日 P/E × 新收盤 ÷ 舊收盤，分母 EPS 不變）",
         f"分母口徑：{basis}；會計口徑：日本基準或 IFRS（P/E 為股權口徑，不受租賃處理影響）", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（7 家；進 Comparable）", "x", 10.68, "=MEDIAN(pe_thk,pe_nab,pe_fanuc,pe_yask,pe_nidec,pe_okuma,pe_dmg)", 20.45, "Derived",
-    "7 家中位數；不含 Keyence 29.84（感測器，非機械零組件）。報價日未取得（收盤檔無該 P/E 資料日收盤或無該股，無法換算至 11-20，不納入）：Nippon Thompson（IKO）6480、直得 1597、上銀 2049、Schaeffler、五洲新春 603667",
-    "低＝同業最低（THK 10.68）；高＝Fanuc 20.45（Assumed 區間）；7 家雙口徑混用（公司予想／賣方共識）列為限制；少於約 8 家不做迴歸")
+inp("pe_med", "同業前瞻 P/E 中位數（9 家；進 Comparable）", "x", 10.0, "=MEDIAN(pe_thk,pe_iko,pe_hiwin,pe_sha,pe_denso,pe_mobis,pe_nxt,pe_nidec,pe_skf)", 14.7, "Derived",
+    "9 家中位數；只留軸承、線性傳動、汽車零件與馬達同業。v0.1 用 Fanuc、安川、Nabtesco、DMG Mori、Okuma 等機器人與工具機股，與 NSK 的營收（汽車與轉向約六成）不對應，已移出；SKF 是最直接的軸承同業，取得 2026-12-16 數值後補入",
+    "低＝IKO 約 10.0（2026-12-23 收盤）；高＝Nidec 約 14.7。不含 SKF 時中位數約 11.5 倍；照產業機械與汽車的營業利益（37.5 與 17.5）加權兩組同業中位數約 12.6 倍，與納入 SKF 後相同；未取得同業依頁面日之後的共識調整")
 inp("pe_self", "NSK 現行前瞻 P/E（現價 ÷ FY2026 指引 EPS＝34.0 ÷ 490.04）", "x", None, "=px/(g26_ni/sh_v*1000)", None, "Derived", "指引淨利 34 ÷ 股數；資料商 11-24 頁面 11.70（價 926.2，賣方 NTM），只作對照", "只作對照，不進模型", DV)
 inp("cons_tp", "賣方平均目標價（6 位；資料商 2026-11-24 頁面）", "¥", None, 1296.0, None, "Interested-party", SAS + "：1,296、共識 Hold", "只作對照，不進模型；11-24 頁面價 926.2（11-20 收盤 892.5 之後）", SELL)
+inp("pe_skf", "前瞻 P/E：SKF（軸承；2026-12-16 收盤）", "x", None, "=257/16.15", None, "Derived", "257.00 瑞典克朗（2026-12-16 收盤）÷ 2027 年共識每股盈餘 16.15（MarketScreener 估值頁）https://uk.marketscreener.com/quote/stock/SKF-AB-6493347/valuation/", "不在收盤檔，未換到股價基準日；軸承業務最直接的同業", DV)
+inp("oth_27", "其他營業損益淨額（結構改革費用等）FY2027", "¥B", -15.0, -12.5, -5.0, "Interested-party", "公司中期計畫 MTP2028（2026-05-13）https://www.nsk.com/content/dam/nsk/jp/ja/company/investors/library/pdf/mtp/mtp2028.pdf：結構改革一次性成本 FY2027 約 125 億日圓", "v0.1 用 −3（Assumed，低估公司自己公布的費用）；低＝同 FY2026；高＝改革提前完成", CO)
+inp("oth_28", "其他營業損益淨額（結構改革費用等）FY2028", "¥B", -8.0, -2.5, 0.0, "Interested-party", "公司中期計畫 MTP2028（2026-05-13）https://www.nsk.com/content/dam/nsk/jp/ja/company/investors/library/pdf/mtp/mtp2028.pdf：結構改革一次性成本 FY2028 約 25 億日圓", "低／高為 Assumed", CO)
 
 def nu(t):
     """含「未取得」的說明文字不放網址（HTML 自含，網址見 Sources 頁）。"""
@@ -318,7 +322,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                 w("mkt", mk); w("rp", f"=MIN(1,rp27+(1-rp27)*({y}-2027)/3)")
                 w("hum", f"={cell('mkt')}*shr_{s}*{cell('rp')}*fx/1000")
                 w("gp", f"=$F{R['gp']}+mm_gp*({cell('rev')}-$F{R['rev']})+gmadj_{s}*{cell('rev')}")
-                w("sga", f"=$F{R['sga']}*(1+sga_el*({cell('rev')}/$F{R['rev']}-1))"); w("oth", "=oth_op")
+                w("sga", f"=$F{R['sga']}*(1+sga_el*({cell('rev')}/$F{R['rev']}-1))"); w("oth", "=oth_27" if y == 2027 else "=oth_28" if y == 2028 else "=oth_op")
                 w("fin", "=nonop"); w("tax", f"={cell('pbt')}*tax_w"); w("disc", 0); w("nci", "=g26_nci"); w("sh", "=sh_v")
                 w("da", f"=fc_da*{cell('rev')}"); w("cx", f"=fc_cx*{cell('rev')}")
                 w("div", f"=doe*{prev('eq')}"); w("eq", f"={prev('eq')}+{cell('ni')}-{cell('div')}")
@@ -414,7 +418,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
     r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 NTM EPS（持續營業）", [f"=pe_med*(ntm_w*PL!G{PR[s]['epsc']}+(1-ntm_w)*PL!H{PR[s]['epsc']})" for s in SC],
-                "目標時點（2027-11-20）NTM EPS＝ntm_w × FY2027 ＋ (1 − ntm_w) × FY2028（3 月期）；分母：模型各情境持續營業 EPS")
+                "目標價時點 NTM EPS＝ntm_w × FY2027 ＋ (1 − ntm_w) × FY2028（3 月期）；分母：模型各情境持續營業 EPS")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -521,7 +525,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     risks = [("半導體與工具機循環反轉", "是（i27_C、i28_C）", "情境 C", "產業機械季營收與營業利益率（H2 目標 ≥ 11%）、SEMI 設備出貨"),
              ("中國與歐洲車用軸承需求疲弱、價格競爭", "是（x27_C、gmadj_C）", "情境 C", "汽車分部營業利益率（目標 5%）、中國與歐洲車產"),
              ("人形線性關節份額為零或採用行星滾柱絲杠以外的方案", "是（shr_C、Sens）", "人形子列占營收比例小（見 Val 頁）", "Tesla、Figure 等供應鏈揭露；公司人形產品發表"),
-             ("結構改革費用超出指引（FY2026 特定項目約 15）", "部分（oth_op 區間 −10 至 0）", "基準假設 FY2027 起降至 3", "調整後與報告營業利益差距"),
+             ("結構改革費用超出指引（FY2026 特定項目約 15）", "部分（oth_27、oth_28、oth_op 皆有區間）", "FY2027 12.5、FY2028 2.5 照公司中期計畫，之後每年 3（Assumed）", "調整後與報告營業利益差距"),
              ("匯率（美元、歐元、人民幣）", "否", "公司 H2 假設 USD/JPY 155、EUR/JPY 175、CNY/JPY 22.5；H1 匯率貢獻營業利益 7.1；未逐年建模", "USDJPY、EURJPY"),
              ("轉向事業合併後的整合、少數股權與美國關稅", "否", "關稅成本以價格轉嫁抵銷（H1 淨 0，" + "資料商摘要" + "）；轉向分部數字未取得", "分部披露、非支配股東損益"),
              ("稅率偏高（歷史 36–48%）", "部分（tax_w 區間 28–40%）", "原因未查核", "季度有效稅率")]
@@ -537,13 +541,13 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"NSK 日本精工（6471.T）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-20（2027 年 3 月期第 2 季決算 2026-11）；成品日 2026-11-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-20（2027 年 3 月期第 2 季決算 2026-11）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 日圓）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：NSK 是軸承（汽車、產業機械）與滾珠絲杠、線性導軌的全球大廠，營收約 1 兆日圓、營業利益率仍低（FY2026 指引 5.3%）；股價由產業機械（半導體設備、工具機）回升與結構改革能否把利益率拉高決定，人形機器人線性關節是小型選擇權，目前沒有 NSK 的實體 AI 營收數字"
     RD["A4"] = (f'="在 FY2027 產業機械情境 B 年增 "&TEXT(i27_B,"0%")&"、邊際毛利率 "&TEXT(mm_gp,"0%")&"、同業前瞻 P/E 中位數 "&TEXT(pe_med,"0.0")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&" 十億日圓）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 日圓。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
     RD["A6"] = "失效條件（可觀察）：產業機械分部營業利益率 H2 低於 11% 目標；公司 FY2026 指引再下修；汽車分部營業利益率低於 3%；FY2027 公司指引（2027-05）營業利益低於 FY2026 指引 56"
     RD["A7"] = "範圍：全公司（產業機械、汽車、轉向）；分部歷史與毛利指引未取得，見限制；不讀 Siliconomics／Tokenomics／Wattonomics（算力線）；自用 AI 讀法等規格條文不適用。HTML 展示層見 dist/ 同名 .html"
-    RD["A8"] = f'="命題回覆：問：產業機械回升與結構改革能否支持高於現價的目標價？答：情境 B FY2027（2028 年 3 月期）持續營業 EPS "&TEXT(PL!G{PR["B"]["epsc"]},"#,##0")&" 日圓，現價只有其 "&TEXT(px/PL!G{PR["B"]["epsc"]},"0.0")&" 倍，低於同業中位數 "&TEXT(pe_med,"0.0")&" 倍；加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓。問：人形機器人有多重要？答：情境 B FY2030 人形子列只占合併營收 "&TEXT(Val!B{r_hum},"0.0%")&"，結論不靠人形（模型輸出，非獨立證據）。"'
+    RD["A8"] = f'="命題回覆：問：產業機械回升與結構改革能否支持高於現價的目標價？答：情境 B FY2027（2028 年 3 月期）持續營業 EPS "&TEXT(PL!G{PR["B"]["epsc"]},"#,##0")&" 日圓，現價為其 "&TEXT(px/PL!G{PR["B"]["epsc"]},"0.0")&" 倍，同業中位數 "&TEXT(pe_med,"0.0")&" 倍，以同業比較看不便宜，上檔幾乎都來自低折現率下的 DCF；加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓。問：人形機器人有多重要？答：情境 B FY2030 人形子列只占合併營收 "&TEXT(Val!B{r_hum},"0.0%")&"，結論不靠人形（模型輸出，非獨立證據）。"'
     wb.save(path)
     return VR, PR, DR
 
@@ -575,6 +579,7 @@ def read_vals(path, VR, DR=None):
         for row in I.iter_rows(values_only=True):
             if row[0] in ("w_A", "w_B", "w_C"): w[row[0][-1]] = row[4]
             if row[0] == "w_dcf": wd = row[4]
+            if row[0] == "pe_med": d["pem"] = row[4]
         alt = sum(w[s] * wb["DCF"][f"B{DR[s]['alt']}"].value for s in SC)
         d["alt_dcf"] = alt; d["alt_tp"] = wd * alt + (1 - wd) * d["cmp"]
     return d
@@ -605,11 +610,11 @@ CASES = [  # (鍵, 驅動白話)
     ("ilt_B", "產業機械營收年增 FY2031–32（情境 B）"), ("x27_B", "汽車與轉向營收年增 FY2027（情境 B）"), ("x28_B", "汽車與轉向營收年增 FY2028（情境 B）"), ("xm_B", "汽車與轉向營收年增 FY2029–30（情境 B）"),
     ("xlt_B", "汽車與轉向營收年增 FY2031–32（情境 B）"), ("shr_B", "人形線性關節份額（情境 B）"), ("rp27", "人形營收爬坡 FY2027"), ("fx", "美元兌日圓"),
     ("gm26", "FY2026 毛利率"), ("oth26", "FY2026 特定項目（其他營業損益）"), ("g26_nci", "FY2026 非支配股東損益"),
-    ("mm_gp", "邊際毛利率"), ("gmadj_B", "毛利率調整（情境 B）"), ("sga_el", "銷管費用彈性"), ("oth_op", "其他營業損益淨額"), ("nonop", "業外金融損益"), ("tax_w", "有效稅率"),
+    ("mm_gp", "邊際毛利率"), ("gmadj_B", "毛利率調整（情境 B）"), ("sga_el", "銷管費用彈性"), ("oth_27", "結構改革等費用 FY2027"), ("oth_28", "結構改革等費用 FY2028"), ("oth_op", "其他營業損益淨額 FY2029 起"), ("nonop", "業外金融損益"), ("tax_w", "有效稅率"),
     ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("lease_v", "租賃負債代理"),
     ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"), ("pe_med", "同業前瞻 P/E 中位數")]
 BETA_B = statistics.median([0.67 * 0.55 + 0.33, 0.67 * 0.76 + 0.33])
-FXD = {"pe_med": statistics.median([10.6780788096795, 14.6736010072748, 20.4505989144675, 15.6738990825688, 11.5719333333333, 10.5625158831004, 23.7848260447036])}
+FXD = {"pe_med": statistics.median([p[2] for p in PEERS])}
 
 
 def solve_batch(key, lo, hi, targets, px0):
@@ -656,7 +661,7 @@ def main():
     revs = []
     for key, b0, lo_, hi_, note in (("i27_B", 0.05, -0.40, 0.60, "情境 B 的 FY2027 產業機械營收年增（其他不變，整本重算；情境 A／C 不動；之後年度在此基礎上成長）"),
                                     ("mm_gp", 0.25, -0.50, 1.00, "邊際毛利率（三情境同動）"),
-                                    ("pe_med", FXD["pe_med"], 0.0, 40.0, "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）")):
+                                    ("pe_med", base["pem"], 0.0, 40.0, "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）")):
         sol = solve_batch(key, lo_, hi_, [0.0, upper, lower], px0)
         for lab, tgt in (("目標價＝現價（上檔 0%）", 0.0), (f"升一級邊界（上檔 {upper:+.0%}）" if upper is not None else None, upper), (f"降一級邊界（上檔 {lower:+.0%}）" if lower is not None else None, lower)):
             if lab is None: continue
@@ -710,8 +715,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 ## 未取得與限制（先讀）
 - 公司 2027 年 3 月期第 2 季決算短信 PDF 的文字層無法讀取；FY2026 指引與 H1 實績取自資料商（Quartr）摘要，FY2023–25 財務取自資料商標準化口徑（營業利益 FY2024–25 取公司值，與標準化口徑不同）。未直接對照公司原文。
-- **未取得**：FY2026 毛利與銷管費用指引（毛利率 22.5% 為 Assumed，區間 21.5–23.5%）；轉向分部營收與營業利益（Q 頁以差額列示，不是轉向營收）；FY2025 以前分部營收；資本支出計畫（資料商兩個數字不一致）；租賃負債、政策保有股與持分法投資金額（設 0，保守）；NSK 人形機器人營收與份額、客戶集中度。
-- 同業前瞻 P/E 一律用 2026-11-20 收盤口徑，僅納入 7 家有換算值者；**報價日未取得、未納入**：Nippon Thompson（IKO）6480（收盤檔無此股）、直得 1597、上銀 2049、Schaeffler、五洲新春 603667（其 P/E 資料日為 8–10 月，收盤檔無該日收盤，無法換算）。7 家混用公司予想與賣方共識兩種分母口徑；少於約 8 家不做迴歸。
+- **未取得**：FY2026 毛利與銷管費用指引（毛利率 22.5% 為 Assumed，區間 21.5–23.5%）；轉向分部營收與營業利益（Q 頁以差額列示，不是轉向營收）；FY2025 以前分部營收；租賃負債、政策保有股與持分法投資金額（設 0，保守）；NSK 人形機器人營收與份額、客戶集中度。
+- 同業前瞻 P/E 9 家，其中 8 家價格換算到同一收盤日，分母（共識 EPS）停在各家頁面日（10 月 16 日至 12 月初）；SKF 不在收盤檔，用 2026-12-16 收盤與 2027 年共識每股盈餘（15.9 倍）。
 - 2026-11-16 至 11-20 全球 AI 與半導體股大跌屬實，收盤 892.5（11-13 為 1,002，−10.9%）不是資料錯誤；rf、CRP 沿用較早取值（跨模型一致，逾期）。
 
 ## 命題
@@ -723,15 +728,15 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 {RD['A8'].value}
 
-**讀法：** 現價只有模型 FY2027 持續營業 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍，Comparable 用同業 7 家前瞻 P/E 中位數 {inv('pe_med'):.1f} 倍（區間 10.7–20.4）；FY2026 指引兩度上修（營收 1,000 → 1,050 十億日圓、營業利益 42 → 56）。**結論主要建立在 Assumed 輸入上**：FY2026 毛利率（22.5%）、FY2027 起產業機械與汽車成長率、邊際毛利率、結構改革費用降到 3（FY2026 為 15）與同業倍數；人形子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.1f}%）不是承重項。
+**讀法：** 現價為模型 FY2027 持續營業 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍，Comparable 用軸承、線性傳動與汽車零件 9 家前瞻 P/E 中位數 {inv('pe_med'):.1f} 倍；FY2026 指引兩度上修（營收 1,000 → 1,050 十億日圓、營業利益 42 → 56）。**結論主要建立在 Assumed 輸入上**：FY2026 毛利率（22.5%）、FY2027 起產業機械與汽車成長率、邊際毛利率、同業倍數；結構改革費用（FY2027 12.5、FY2028 2.5）照公司中期計畫。**兩個方法結論相反**：DCF 遠高於現價、同業比較低於或接近現價，主因是 WACC 只有約 5.3%（β 0.77）；人形子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.1f}%）不是承重項。
 
-## 估值（評價日 2026-09-30；目標時點 2027-11-20）
+## 估值（評價日 2026-09-30；目標時點＝股價基準日後 12 個月）
 | 情境 | DCF（推到目標時點） | Comparable（P/E × NTM EPS） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，¥B） |
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {inv('px'):,.1f}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。賣方平均目標價 {f0(inv('cons_tp'))}（6 位，2026-11-24 頁面，只作對照）。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 7 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 NTM EPS）。相對倍數係數 1.00（未調整）。
+- 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {inv('px'):,.1f}（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。賣方平均目標價 {f0(inv('cons_tp'))}（6 位，2026-11-24 頁面，只作對照）。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 9 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 NTM EPS）。相對倍數係數 1.00（未調整）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B NTM EPS）{g(f"B{VR['pe']}"):.1f} 倍；NSK 現行前瞻 P/E（現價 ÷ 指引 EPS）{inv('pe_self'):.2f} 倍 ＝ 同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍。
 
 ## 營收與標準損益（情境 B，¥B；FY2023–25 實績（3 月期）、FY2026 公司指引、FY2027 起模型）
@@ -753,14 +758,14 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - 產業機械營收年增（A／B／C）：FY2027 12%／5%／−5%；FY2028 8%／4%／−8%；FY2029–30 6%／4%／2%；FY2031–32 4%／3%／2%。汽車與轉向：FY2027 4%／1%／−5%；FY2028 3%／1.5%／−4%；之後 3%／2%／1%。
 - 人形：線 6 行星滾柱絲杠市場（A＝高、B＝基準、C＝低需求情境）× NSK 份額 3%／1.5%／0% × 爬坡（FY2027 25% → FY2030 100%）× 155 日圓。
 - 毛利：FY2026 毛利率 22.5% ＋ 邊際毛利率 25% × Δ營收 ＋ 情境調整（A +0.5pt、C −1.5pt）；銷管彈性 0.4；稅率 34%（歷史 36–48%，FY2026 指引隱含約 34%）。
-- 現金流：折舊 5.9%、資本支出 6.0%、營運資金 30% × 營收增量；股利＝DOE 2.5% × 前一年底權益。
+- 現金流：折舊 5.9%、資本支出 5.4%（公司中期計畫）、營運資金 30% × 營收增量；股利＝DOE 2.5% × 前一年底權益。
 - 折現：rf 2.817%（逾期）、β {inv('beta'):.3f}、ERP 5%、CRP 0.91%、g＝MIN(3%, rf)、RONIC＝WACC。股數 490.04 百萬股；淨負債（含非支配、不含政策保有股）約 {-wb['DCF']['B10'].value:,.1f}。
 
 ## 承重 Assumed 驅動與可證偽指標
 | 驅動 | 公開可觀察指標 |
 |---|---|
 | FY2027–28 產業機械成長（i27、i28） | 產業機械季營收與 H2 營業利益率 ≥ 11% 目標；半導體設備與工具機訂單；FY2027 公司指引（2027-05） |
-| 邊際毛利率與結構改革費用（mm_gp、oth_op） | 季度毛利率、調整後與報告營業利益差距（FY2026 約 15） |
+| 邊際毛利率與結構改革費用（mm_gp、oth_27、oth_28） | 季度毛利率、調整後與報告營業利益差距（FY2026 約 15） |
 | 同業 P/E（pe_med） | 同業前瞻 P/E 換算到同一報價日後的中位數 |
 | 汽車與轉向成長（x27） | 全球車產（公司假設 9,100 萬台）、中國與歐洲需求 |
 
@@ -789,7 +794,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-24）：初版；現價 {inv('px'):,.1f}（2026-11-20 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- {VER}（2026-12-24）：結構改革費用改用公司中期計畫（FY2027 −3 → −12.5、FY2028 −3 → −2.5）；資本支出 6.0% → 5.4%（公司計畫）；同業由機器人與工具機為主的 7 家換成軸承、線性傳動與汽車零件 9 家（含 SKF），中位數（同一收盤）20.5 → {inv('pe_med'):.1f} 倍；目標時點往後 12 個月的年度權重由寫死的 0.36 改為隨股價日計算（{inv('ntm_w'):.2f}）。現價 {inv('px'):,.1f}（{str(inv('px_date'))[:10]} 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。同一收盤下前版為 1,924、+80.7%、強力買進。
+- v0.1（2026-11-24）：初版；現價 892.5（2026-11-20 收盤）；加權目標價 1,716、上檔 +92.3%、估值評等 強力買進、投資建議 強力買進。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

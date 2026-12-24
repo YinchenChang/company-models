@@ -38,7 +38,7 @@ YC = "CDEFGHIJKL"   # FY2023 … FY2032
 STD = list(YC)
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VL = dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業前瞻 P/E 中位數 × FY2028 EPS（A＋V 視同轉換）", ca="Comparable（相對倍數調整後，進加權）",
+VL = dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：同業前瞻 P/E 中位數 × 目標日後 12 個月 EPS（A＋V 視同轉換）", ca="Comparable（相對倍數調整後，進加權）",
           tps="各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", tp="加權目標價（美元）", dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權，進加權）",
           px="現價（In 頁 px）", up="上檔空間", upc="Comparable 目標價上檔空間", rt="估值評等（只看上檔空間）",
           gate="收支關卡：FY2026–FY2030 自由現金流扣股利合計（US$B；情境 A／B／C）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）",
@@ -158,7 +158,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因、期間與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd1", "n2"), ("pd2", "n2"), ("pe", "x1"), ("pe2", "x1"), ("pe3", "x1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻本益比（換算至股價基準日）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_auto", "pe_daif", "pe_kion", "pe_geek", "pe_med")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_auto", "pe_daif", "pe_kion", "pe_geek", "pe_kdx", "pe_med")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [prow_in(k, f) for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
