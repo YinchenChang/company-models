@@ -1,5 +1,15 @@
 # Siliconomics 變更紀錄
 
+## v0.25（2026-12-24；**會改值、正式升版**；`model/20261224_Siliconomics_v0.25.xlsx`；Tokenomics v22.0；Wattonomics v0.4.0 換算值；規則 v1.5.3；決策 S64）
+
+- **依據**：個股全面檢查發現基準 NAND 2027 年上半年還在漲，與 TrendForce（2026-11-19）「1Q27 季減 0–5%、2Q27 起全面走跌」方向相反；v0.24 報告第 7 節也已把 NAND 2028 年列為待另案處理。報告 `docs/reports/20261224_v0.25_build.md`。
+- **NAND 情境 B 季價** `nqB_8–19`：2027 年 +5%、+2%、−10%、−20% → −2.5%、−2.5%、−7.5%、−12.5%（TrendForce 逐季預估中點；4Q27 對 4Q26 累計 −23%，「跌 20–25%」是全年累計、不是單季）；2028 年 −30%、−25%、−20%、−10% → −10%、−8%、−6%、−5%；2029 年 +5%、+5%、+3%、+3% → −4%、−3%、−2%、−2%（Assumed）。年均 2027／2028／2029：+25%／−60%／−17% → +16%／−30%／−16%。
+- **市場層情境**（`markets/scen` v0.2）：NAND 情境 A、C 2027 年改為 TrendForce 上、下緣；`um29_C` 0.6 → 0.512（Derived，不再高於基準 0.557）；`eq_ck_C_29` 1.0 → 0.80（口徑誤用）。`scen.py` 載入時新增 A ≥ B ≥ C 檢查。
+- **Interface**：新增 32 個（NAND 2027–2028 季價的低／高）、刪除 0 個；NAND 季價 36 個改值；`SIF_GWvsWT_Base`、`SIF_WTAnchor_Base` 差 0.005% 以內（R4 橋接 r17 改讀 Wattonomics v0.4.1）。部署 GW、顆數、HBM、一般 DRAM 不變。
+- **工具**：R4 橋接 r17、recon 快照 v0.25（個股值沿用現行 dist，下游重建後要重跑）；`markets/nand` 成品重建（同檔名）。
+- **下游尚未重建**：試算見報告第 4 節；`tools/nomics_pages/siliconomics.py`、Amphenol、Celestica、Qualcomm 仍寫死 v0.24 快照檔名。
+- **沒有做**：一般 DRAM；`nq_7`（2026Q4 季增；TrendForce 已把合約價下修到 +8–13%，換算實現價約 +1.7%，兩家公司指引平均約 +5%，現值 +8.1%）。
+
 ## v0.24 r1（2026-12-22；**原地修補、不升版、不改任何既有數值**；`model/20261218_Siliconomics_v0.24.xlsx` 同檔名重建；決策 S63）
 
 - **依據**：Andy 2026-12-22 讀 Siliconomics 閱讀頁時問「為啥各硬體環節中沒有估算CPU這一項?」「市場不是認為agentic時代CPU很受惠?」。範圍由協調端建議（加 CPU 環節、拆出 NVIDIA 整櫃 Grace／Vera 避免重複），依 Andy 常設指示（建議附預設時直接執行、事後回報）照做。報告 `docs/reports/20261222_v0.24r1_伺服器CPU環節.md`。
