@@ -126,7 +126,7 @@ sec("B. 成本、費用、稅、匯率（公司特有；隨情境者 A 最有利
 for s, (lo, b, hi), src in zip(SC, ((0.10, 0.14, 0.18), (0.08, 0.12, 0.16), (0.06, 0.10, 0.14)),
                                ("A：BiCS10（332 層，北上 K2）FY2026 量產、密度約 +59%", "B：轉換略延後", "C：需求轉弱、稼動率下降")):
     inp(f"cd_{s}", f"情境 {s}：每位元成本年降", "%", lo, b, hi, "Assumed", src, "與 sndk/ 同值（同一合資晶圓廠與 BiCS 世代）；以第二季指引校準的單位成本為起點" if s == "A" else "同上")
-inp("fx", "匯率（FY2026 第三季起）", "¥／$", 145, 157, 170, "Interested-party", "公司 FY2026 第三季指引假設 1 美元＝157 日圓（2026-10-30 財報；v0.6 前為 160，沿用第一、二季平均）", "營收以美元計價（TrendForce 口徑 × 匯率）；成本以日圓計，不隨匯率；第一季平均 160、第二季平均 161")
+inp("fx", "匯率（FY2026 第三季起）", "¥／$", 145, 161, 170, "Derived", "公司 FY2026 上半年實際平均：第一季 160、第二季 161；2026-12-23 市價 161.6（Yahoo Finance）；取 161，在兩者之間", "營收以美元計價（TrendForce 口徑 × 匯率）；成本以日圓計，不隨匯率。公司第三季指引假設 157，低於上半年實際與市價，屬保守假設，只作對照（改 157 的結果見 README）")
 inp("ox_var", "營業費用變動率（÷ 營收）", "%", 0.005, 0.01, 0.02, "Assumed", "FY2025 營業費用（毛利 − 營業利益）143.8 ÷ 營收 2,337.6 ≈ 6%，多為固定", "固定部分＝第二季營業費用 − 變動率 × 第二季營收（Derived）")
 inp("ox_g", "營業費用固定部分年增", "%", 0.05, 0.10, 0.15, "Assumed", "研發（BiCS10、CBA）與人事", "")
 inp("nonop_q", "每季業外淨額（利息、匯兌等；FY2026 第三季起）", U, -40, -15, 0, "Assumed", ER + "：第一季稅前 − 營業利益＝−35.3；第二季指引 −20.0", "2026 年第一季已提前償還長期借款 ¥433.2B")
@@ -544,14 +544,21 @@ for i, (nm, tk, pb, dt, src) in enumerate(PEERS, q + 2):
 T["p1"] = q + 2; T["pl"] = q + 1 + len(PEERS)
 q = T["pl"] + 1
 tset(q, "pmed", "同業前瞻 P/B 中位數", [f"=MEDIAN(C{T['p1']}:C{T['pl']})", None, None], "0.00",
-     "記憶體同業（美光、SK 海力士、三星、SanDisk；無 A 股）。WDC（硬碟）不列入 P/B（僅有落後 P/B），P/E 並列參考見下方。Kioxia 自身 11-20 收盤 ÷ FY2027 年底（2028-03）共識每股淨值 1.16x（記憶體三家、sndk/ 同業表同值）")
-tset(q + 1, "fbv", "12 個月後的前瞻每股淨值（情境加權）", ["=" + "+".join(f"tp_w{s}*(0.25*PL!{FYC[2027]}{PB[s]['bv']}+0.75*PL!{FYC[2028]}{PB[s]['bv']})" for s in SC), None, None], EF,
-     "同業倍數＝現價 ÷ 約 14 個月後（約 2027 年底）每股淨值；對應 12 個月後（約 2027-10）用約 2028 年底每股淨值＝¼ × FY2027 年底（2028-03）＋¾ × FY2028 年底（2029-03）（會計年度 3 月，依月份調整）")
+     '="記憶體同業（美光、SK 海力士、三星、SanDisk；無 A 股）。WDC（硬碟）不列入 P/B（僅有落後 P/B），P/E 並列參考見下方。Kioxia 自身 11-20 收盤 ÷ 約 2027 年底共識每股淨值（¼ × 2027-03 底＋¾ × 2028-03 底）＝"&TEXT(px/(0.25*cons_bv26+0.75*cons_bv27),"0.00")&"x（美光、sndk/ 同業表同一口徑）"')
+# 同業法權重（第二輪）：目標時點＝股價日＋12 個月，再往後 12 個月的每股淨值；依月數在兩個會計年度底之間內插，股價日換價後自動跟著動
+_pxl = next(f"In!$B${r_}" for r_ in range(1, IN.max_row + 1) if IN.cell(r_, 1).value == "px")
+_pxd = f'DATEVALUE(MID({_pxl},FIND("（",{_pxl})+1,10))'
+WFB = f"$B${q + 4}"
+tset(q + 1, "fbv", "12 個月後的前瞻每股淨值（情境加權）", ["=" + "+".join(f"tp_w{s}*((1-{WFB})*PL!{FYC[2027]}{PB[s]['bv']}+{WFB}*PL!{FYC[2028]}{PB[s]['bv']})" for s in SC), None, None], EF,
+     "同業倍數＝現價 ÷ 現在起約 12 個月後（約 2027 年底）每股淨值；目標時點（股價日＋12 個月）同樣再往後 12 個月，約 2028 年底：在 FY2027 年底（2028-03）與 FY2028 年底（2029-03）之間內插，權重見下方「同業法權重」列")
 tset(q + 2, "comptp", "Comparable 目標價", [f"=B{q}*B{q + 1}", None, None], MF, "同業中位數 × 前瞻每股淨值")
-fwd = {2027: "5/12", 2028: "7/12"}
+fwd = {2027: "(1-$B$%d)" % (q + 4), 2028: "$B$%d" % (q + 4)}
 feps = lambda s_: "(" + "+".join(f"{w}*PL!{EXTC[y]}{EXT[s_]['eps']}" for y, w in fwd.items()) + ")"   # v0.5：情境 EPS 改直接讀 PL 延伸表（Val 舊 EPS 列刪除）
 tset(q + 3, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=tp_wA*" + feps("A") + "+tp_wB*" + feps("B") + "+tp_wC*" + feps("C"), None, None], EF,
-     "約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 5／12 × FY2027（2027-04～2028-03）＋7／12 × FY2028（會計年度 3 月，依月份調整）")
+     "目標時點（約 2027 年底）起未來 12 個月，約等於日曆年 2028：FY2027（2027-04～2028-03）與 FY2028 依「同業法權重」混合")
+V.cell(q + 4, 1, "同業法權重：FY2028 年底每股淨值所占比例（由股價日自動算）")
+V[f"B{q + 4}"] = f"=MIN(1,MAX(0,ROUND((EDATE({_pxd},24)-DATE(2028,3,31))/(365.25/12),0)/12))"; V[f"B{q + 4}"].number_format = "0.00"
+V[f"E{q + 4}"] = f'="股價日 "&TEXT({_pxd},"yyyy-mm-dd")&" → 目標時點 "&TEXT(EDATE({_pxd},12),"yyyy-mm")&" → 對應每股淨值時點 "&TEXT(EDATE({_pxd},24),"yyyy-mm")&"；距 FY2027 年底的整月數 ÷ 12（上限 1、下限 0）。同業倍數的分母固定為約 2027 年底，須隨季報滾動"'
 q += 5
 V.cell(q, 1, "並列參考：同業前瞻 P/E（不進目標價）").font = BOLD; T["h02b"] = q
 hdr(V, q + 1, ["同業與前瞻 P/E", "代號", "前瞻 P/E", "日期", "來源", "標記"]); T["ehd"] = q + 1
@@ -581,10 +588,10 @@ x = f"B{q + 3}"
 tset(q + 5, "tier", "上檔空間級距", [f'=IF({x}>0.5,"大於 50%",IF({x}>0.25,"25%–50%",IF({x}>=0,"0%–25%",IF({x}>=-0.25,"0%～−25%",IF({x}>=-0.5,"−25%～−50%","小於 −50%")))))', None, None], "@", "以「上檔空間：加權目標價」分六級（Andy 2026-10-25 14:00）")
 tset(q + 6, "rec", "投資建議", [f'=IF({x}>0.5,"強力買進",IF({x}>0.25,"買進",IF({x}>=-0.25,"中立",IF({x}>=-0.5,"放空","強力放空"))))', None, None], "@", "依上檔空間固定規則（Andy 2026-10-25 14:17）：>+50% 強力買進、+25～+50% 買進、−25～+25% 中立、−50～−25% 放空、<−50% 強力放空")
 tset(q + 7, "dcfpx", "DCF ÷ 現價", [f"={c}{T['dcf12']}/px" for c in "BCD"], '0.00"x"', "各情境 DCF 價值（推到 12 個月後）÷ 現價（A／B／C）")
-CBV = "(0.25*cons_bv27+0.75*cons_bv28)"
+CBV = f"((1-{WFB})*cons_bv27+{WFB}*cons_bv28)"
 tset(q + 8, "gbv", "與市場共識目標價的差距：EPS 因素（記憶體以每股淨值計）", [f"=B{T['fbv']}/{CBV}-1", None, None], "0.0%",
-     "本模型約 2028 年底每股淨值（情境加權）÷ 共識（¼ FY2027＋¾ FY2028 年底）− 1（Comparable 用 P/B，故以每股淨值代 EPS）")
-tset(q + 9, "geps", "  對照：前瞻 EPS ÷ 共識前瞻 EPS − 1", [f"=B{T['feps']}/(5/12*cons_eps27+7/12*cons_eps28)-1", None, None], "0.0%", "共識前瞻 EPS＝5／12 × FY2027 4,871＋7／12 × FY2028 5,467（MarketScreener）")
+     "本模型約 2028 年底每股淨值（情境加權）÷ 共識（FY2027、FY2028 年底依同一權重內插）− 1（Comparable 用 P/B，故以每股淨值代 EPS）")
+tset(q + 9, "geps", "  對照：前瞻 EPS ÷ 共識前瞻 EPS − 1", [f"=B{T['feps']}/((1-{WFB})*cons_eps27+{WFB}*cons_eps28)-1", None, None], "0.0%", "共識前瞻 EPS＝FY2027 4,871 與 FY2028 5,467 依同業法權重混合（MarketScreener）")
 tset(q + 10, "gmul", "與市場共識目標價的差距：倍數因素", [f"=(cons_tp/{CBV})/B{T['pmed']}-1", None, None], "0.0%")
 V[f"E{q + 10}"] = f'="共識目標價隱含 P/B "&TEXT(cons_tp/{CBV},"0.00")&"x（÷ 共識約 2028 年底每股淨值），同業中位數 "&TEXT(B{T["pmed"]},"0.00")&"x"'
 tset(q + 11, "band", "價格帶（DCF 保守～樂觀）", [f'=TEXT(D{T["dcf12"]},"#,##0")&"～"&TEXT(B{T["dcf12"]},"#,##0")', None, None], "@", "C 情境價值～A 情境價值（推到 12 個月後）")
@@ -735,7 +742,7 @@ def rec(label, ref, getter, src, note="", fmt="#,##0", pt=False):
 RC.cell(rcr, 1, "A. 實績與公司指引").font = BOLD; rcr += 1
 rec("FY2025 營收（四季合計）vs 公司 2,337.6", 2337.6, lambda s: f"=PL!C{SUMR[(s, 'yrev')]}", "storagenewsletter 轉載 FY25 決算；MarketScreener", "")
 rec("FY2026 上半營收 vs 公司指引 4,157.1", 4157.1, lambda s: f"=PL!{QC[(2026, 1)]}{PB[s]['rev']}+PL!{QC[(2026, 2)]}{PB[s]['rev']}", "Kioxia FY2026 第一季財報（2026-07-31）", "恆等式")
-rec("FY2026 第三季營收（推導）vs 第三季指引 2,500（假設 157 日圓）", "=g3_rev", lambda s: f"=PL!{QC[(2026, 3)]}{PB[s]['rev']}", "Kioxia 第二季財報（2026-10-30）第三季指引", "市場層 2026Q4 季價讀上游 Siliconomics（TrendForce 11-19 下修後），份額取 2026Q3 實績與第三季指引的平均，匯率用公司指引 157；餘差為產品組合與公司稱部分出貨遞延到 1–3 月")
+rec("FY2026 第三季營收（推導）vs 第三季指引 2,500（假設 157 日圓）", "=g3_rev", lambda s: f"=PL!{QC[(2026, 3)]}{PB[s]['rev']}", "Kioxia 第二季財報（2026-10-30）第三季指引", "市場層 2026Q4 季價讀上游 Siliconomics（TrendForce 11-19 下修後），份額取 2026Q3 實績與第三季指引的平均，匯率 161 對指引假設 157（約多 2.5%）；其餘差距為產品組合與公司稱部分出貨遞延到 1–3 月")
 rec("FY2026 第二季毛利率（校準值）vs 第一季（百分點）", "=q1_gp/q1_rev", lambda s: f"=PL!{QC[(2026, 2)]}{PB[s]['gm']}", "Kioxia FY2026 第一季財報（2026-07-31）", "第二季營業費用為 Assumed（g2_ox）", "0.0%", True)
 RC.cell(rcr, 1, "B. 共識（MarketScreener 2026-10-25 擷取；只作參考）").font = BOLD; rcr += 1
 rec("FY2026 營收 vs 共識", "=cons_rev26", lambda s: f"=PL!D{SUMR[(s, 'yrev')]}", MS)
@@ -778,7 +785,7 @@ VA = lambda k, c="B": f"Val!{c}{T[k]}"
 OBS = [
  f'="1. 加權目標價 ¥"&TEXT({VA("tpw")},"#,##0")&"，相對現價 ¥"&TEXT(px,"#,##0")&"（2026-11-20 收盤）"&TEXT({VA("upw")},"+0.0%;−0.0%")&"。主因是現價的倍數低於同業：Kioxia 現價 ÷ 2028-03 共識每股淨值 1.63x，同業中位數 "&TEXT({VA("pmed")},"0.00")&"x（SanDisk 2.86x、美光 3.35x），Comparable ¥"&TEXT({VA("comptp")},"#,##0")&"（"&TEXT({VA("upc")},"+0%;−0%")&"）；DCF（v0.5 標準版 FCFF＋WACC）¥"&TEXT({VA("dcftp")},"#,##0")&IF({VA("dcftp")}>px," 也高於現價"," 低於現價")&"（現價為 FY2027 EPS（A）的 "&TEXT(Val!B{CUR["pe27"]},"0.0")&" 倍）。股價 10-09 至 10-23 已跌 27%（17,505 → 12,755）。"',
  f'="2. 本模型 FY2026 EPS（A）¥"&TEXT(PL!D{SUMR[("A", "eps")]},"#,##0")&"，比共識 ¥3,486 "&TEXT(PL!D{SUMR[("A", "eps")]}/cons_eps26-1,"+0%;−0%")&"；上半年已由兩季實績鎖定（淨利 ¥"&TEXT(q1_ni+g2_ni,"#,##0.0")&"B）。v0.3 滾入第二季（營收 ¥2,480.0B、營業利益 ¥1,994.7B，皆高於指引）。v0.4 對帳：模型第三季營收 ¥"&TEXT(Recon!C7,"#,##0")&"B，比指引 ¥2,500B "&TEXT(Recon!D7,"+0.0%;−0.0%")&"（v0.3 為 +21.5%）。原因是市場層把合約價當實現價（2026Q3 實現 +25%、2026Q4 改 +1.7%，TrendForce 2026-11-19 下修後中點；v0.5.8 為 +8.1%），且份額只用出貨提前的單一季（改取兩季平均）；餘差為匯率假設與公司出貨季別移動（同一會計年度內）。"',
- f'="3. 營收以美元計、成本以日圓計：匯率 145／170 日圓使 FY2028 EPS（A）變動 "&TEXT(Sens!H9,"+0%;−0%")&"／"&TEXT(Sens!H10,"+0%;−0%")&"；2027 起季價 ±20% 為 "&TEXT(Sens!H5,"+0%;−0%")&"／"&TEXT(Sens!H6,"+0%;−0%")&"。情境 C 的 FY2029 毛利率降到 "&TEXT(PL!G{SUMR[("C", "ygm")]},"0%")&"。追蹤：TrendForce 每季初的 NAND 合約價、日圓匯率、SanDisk 2026-10-29 財報（合資群位元）。"']
+ f'="3. 營收以美元計、成本以日圓計：匯率 145／170 日圓使 FY2028 EPS（A）變動 "&TEXT(Sens!H9,"+0%;−0%")&"／"&TEXT(Sens!H10,"+0%;−0%")&"；2027 起季價 ±20% 為 "&TEXT(Sens!H5,"+0%;−0%")&"／"&TEXT(Sens!H6,"+0%;−0%")&"。情境 C 的 FY2029 毛利率降到 "&TEXT(PL!G{SUMR[("C", "ygm")]},"0%")&"。追蹤：TrendForce 每季初的 NAND 合約價、日圓匯率、SanDisk 下一季財報（約 2027-01 底；合資群位元）。"']
 PROP = ("Kioxia 是全球第三、四大 NAND 廠（2Q26 營收市占 13.6%），與 SanDisk 共用四日市、北上合資產能；盈餘由 NAND 合約價循環、AI 推論帶動的企業級 SSD 位元與日圓匯率決定。"
         "問題是 2026 年的高價能維持多久（FY2027 起三情境分歧），以及現價約 2.6 倍前瞻 P/E 是否已反映循環見頂。")
 lines = [(f"{NAME}（{TICKER} JP）收支與估值模型 v0.1（AI 半導體 Project：記憶體——NAND）　2026-10-25", True),
@@ -790,7 +797,7 @@ lines = [(f"{NAME}（{TICKER} JP）收支與估值模型 v0.1（AI 半導體 Pro
          ("PL 區塊｜營收＝市場層 × 公司口徑係數 × 匯率；營業成本＝位元 × 每 EB 成本（日圓；第二季以實績校準，之後每年 × (1 − 成本年降)）；營業費用＝固定＋變動", False),
          ("PL 區塊｜淨利＝（營業利益＋業外＋淨現金收益）×（1 − 稅率）；自由現金流＝淨利＋折舊 − 資本支出（¥470B／年）；股東回饋＝20% × FCF（以買回計）→ 股數 → EPS、每股淨值", False),
          ("Val｜第 0 節目標價＝DCF（v0.5 起為標準版：無槓桿自由現金流 FCFF＋WACC，FY2026 評價日後一季至 FY2032＋永續；明細在 DCF 頁）與 Comparable（同業前瞻 P/B × 約 2028 年底每股淨值）各半；第 5–6 節目前倍數、十年倍數規則值（美光 Analogy）", False), ("", False),
-         ("會計年度：4 月到隔年 3 月（FY2026＝2026-04～2027-03 ≈ CY2026Q2–CY2027Q1）。前瞻 EPS 依月份調整：12 個月後（約 2027-10）的未來 12 月＝5／12 FY2027＋7／12 FY2028。每股數字為 2026-10-01 一股分三股後。", False),
+         ("會計年度：4 月到隔年 3 月（FY2026＝2026-04～2027-03 ≈ CY2026Q2–CY2027Q1）。前瞻 EPS 依月份調整：目標時點（股價日＋12 個月，約 2027 年底）起的未來 12 個月，約等於日曆年 2028（FY2027 約 3 個月＋FY2028 約 9 個月）。每股數字為 2026-10-01 一股分三股後。", False),
          ("情境：A＝樂觀、B＝基準、C＝保守，讀 markets/nand 同字母（價格＝markets/memory NAND_S；顆數＝SCEN_UNITS；合資群份額年變動）；公司特有變數（每位元成本年降 14%／12%／10%，與 SanDisk 同值）A 最有利、C 最不利。FY2026 的 B、C 略低於 A：上游 2027Q1 起三情境季價分開（TrendForce：2027Q1 起轉跌）。FY2030 營收年增接上游 markets/nand，之後與淨利率為收斂法。", False),
          ("十年歷史不足：2024-12 上市，只有兩個年底；十年 P/B、P/E 與十年平均淨利率以美光為 Analogy（v0.5 起 DCF 不再用 ROE）。本版未做先驗，無 Andy 合理 P/E 對照。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
@@ -833,8 +840,8 @@ _bvye = lambda y0, y1: "(" + "+".join(f"{_W[s_]}*(0.25*PL!{FYC[y0]}{SUMR[(s_, 'b
 _vb = lambda k, c="B": f"Val!{c}{T[k]}"
 REF = {"tpw": _vb("tpw"), "dcftp": _vb("dcftp"), "comp": _vb("comptp"), "px": "px", "upw": _vb("upw"), "upc": _vb("upc"), "rec": _vb("rec"), "tier": _vb("tier"),
        "wdcf": "tp_w_dcf", "pmed": _vb("pmed"), "fbv": _vb("fbv"), "feps": _vb("feps"), "geps": _vb("geps"), "gbv": _vb("gbv"), "cons": _vb("cons"),
-       "dcfup": f"({_vb('dcftp')}/px-1)", "ceps26": "cons_eps26", "ceps27": "cons_eps27", "cfeps": "(5/12*cons_eps27+7/12*cons_eps28)",
-       "cpb": f"(cons_tp/{CBV})", "cpbx": f"((cons_tp/{CBV})/{_vb('pmed')})", "bv27": _bvye(2026, 2027)}
+       "dcfup": f"({_vb('dcftp')}/px-1)", "ceps26": "cons_eps26", "ceps27": "cons_eps27", "cfeps": f"((1-Val!{WFB})*cons_eps27+Val!{WFB}*cons_eps28)",
+       "cpb": f"(cons_tp/{CBV.replace(WFB, 'Val!' + WFB)})", "cpbx": f"((cons_tp/{CBV.replace(WFB, 'Val!' + WFB)})/{_vb('pmed')})", "bv27": _bvye(2026, 2027)}
 REF["pxbv27"] = f"(px/{REF['bv27']})"
 REF["bvg"] = f"({REF['fbv']}/{REF['bv27']}-1)"
 REF["pmg"] = f"({REF['pmed']}/{REF['pxbv27']}-1)"
@@ -961,7 +968,7 @@ if _CR:
 # v0.5.8（2026-12-07，Gemini G-A01 第 09 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.5.7', ver='v0.5.8', built="2026-12-07", note='依 2026 年 10 月 30 日第二季決算短信原文更正（Gemini G-A01 第 09 批 kioxia-02、03）——淨現金橋改 9 月 30 日原文：現金 1,447.3 → 1,397.333、社債及借款 634.6 → 603.909、租賃 203.3 → 198.820、非支配持分 0.158 → 0.152，非營業投資 0 → 86.388（南亞科取得成本 78.208＋持分法投資 8.180；非流動其他金融資產其餘組成未列不計）；評價用股數改 9 月 30 日期末流通 1,597.906 百萬股＋第二季稀釋增量；第二季營收、毛利、營業利益、淨利改原文（淨利 1,360 → 1,355.706，毛利 2,053.163 補列）；FY2025 第四季營業利益 595.4 → 596.8（年度決算短信）', short='第二季決算短信原文更正淨現金橋、股數與季度實績（Gemini G-A01 第 09 批）'))
-print(_vn.apply(wb, prev="v0.5.8", ver="v0.6", built="2026-12-25", note="算力線個股檢查修正——(1) 上游 Siliconomics v0.25 的 NAND 新季價（2026Q4 +1.7%、2027 年起轉跌）；(2) 資產負債表起點由 6 月 30 日改為 9 月 30 日（權益 2,960.0 為推算、淨現金 793.4）；(3) 匯率 160 → 157（公司第三季指引的假設匯率）；(4) FY2030 營收接上游市場層；(5) 收斂期營業利益不再多扣一次淨現金利息；(6) 買回均價由現價改為現價 × 1.15", short="NAND 新季價、9 月 30 日資產負債表、公司指引匯率、FY2030 營收與收斂期營業利益更正、買回均價"))  # v0.6
+print(_vn.apply(wb, prev="v0.5.8", ver="v0.6", built="2026-12-25", note="算力線個股檢查修正——(1) 上游 Siliconomics v0.25 的 NAND 新季價（2026Q4 +1.7%、2027 年起轉跌）；(2) 資產負債表起點由 6 月 30 日改為 9 月 30 日（權益 2,960.0 為推算、淨現金 793.4）；(3) 匯率 160 → 161（公司第一、二季實際平均 160、161，12-23 市價 161.6）；(4) FY2030 營收接上游市場層；(5) 收斂期營業利益不再多扣一次淨現金利息；(6) 買回均價由現價改為現價 × 1.15；(7) 同業法與前瞻 EPS 的時點改由股價日自動算（股價日＋12 個月起算未來 12 個月，約 2028 年底；數字不變，只更正原本寫的「約 2027-10」）", short="NAND 新季價、9 月 30 日資產負債表、匯率 161、FY2030 營收與收斂期營業利益更正、買回均價"))  # v0.6
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "kioxia")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 RULER = [i for i in range(nr, tr) if isinstance(V.cell(i, 1).value, str) and V.cell(i, 1).value.startswith("規則值：")]
