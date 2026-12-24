@@ -11,7 +11,7 @@ BUILD = os.path.join(HERE, "build_accton.py")
 env0 = {k: v for k, v in os.environ.items() if k not in ("ACCTON_OVR", "ACCTON_NOSENS", "SIL_COORD_ALT", "COORD_RUN")}
 env0["ACCTON_NOSENS"] = "1"; env0["COORD_RUN"] = "1"; env0["PYTHONDONTWRITEBYTECODE"] = "1"   # 快照建置不加 Coord 頁
 sys.path.insert(0, HERE)
-from v045_post import BIZ  # noqa: E402
+from v045_post import BIZ, CASES  # noqa: E402
 
 
 def lab(ws, prefix):
@@ -44,6 +44,8 @@ JOBS = {"base": {}}
 for _, lo, hi, key in BIZ:
     JOBS[f"{key}__lo"] = {"ACCTON_OVR": lo}
     JOBS[f"{key}__hi"] = {"ACCTON_OVR": hi}
+for _, ovr, key in CASES:
+    JOBS[f"case-{key}"] = {"ACCTON_OVR": ovr}
 rc = run(JOBS, "cases")
 R = {nm: read(rc, nm) for nm in JOBS}
 b = R["base"]
@@ -54,4 +56,6 @@ for nm, r in R.items():
         k, side = nm.split("__")
         out["biz"].setdefault(k, {})["低" if side == "lo" else "高"] = {"tp": r["tp"], "dcf": r["dcf"]}
         print(f"{nm:20s} {r['tp']:9.3f} {r['tp'] / b['tp'] - 1:+.2%}  DCF {r['dcf'] - b['dcf']:+.2f}")
+out["cases"] = {key: {"tp": R[f"case-{key}"]["tp"], "dcf": R[f"case-{key}"]["dcf"]} for _, _, key in CASES}
+for k, v in out["cases"].items(): print(f"{k:20s} {v['tp']:9.3f} {v['tp'] / b['tp'] - 1:+.2%}")
 json.dump(out, open(os.path.join(HERE, "sens.json"), "w"), ensure_ascii=False, indent=1)

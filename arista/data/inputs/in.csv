@@ -29,24 +29,32 @@ tx_f,0.21,%,Derived,0.19,0.22,FY2025 19.5%、1H26 約 21%（推導）,,non-GAAP 
 sh_g,0.0,%,Derived,-0.01,0.005,FY2025 1.2757 → 2Q26 1.2760（公司）：買回大致抵銷股票薪酬,,稀釋股數年變動,低／高 Assumed,
 mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 scale-out 交換器 +90%；公司稱供給吃緊是「兩年的問題」、2028 年才解除（法說，二手）,,AI 市場係數（Sens 用；FY2027 起）,±20%,
 cons_rev26,12.68,US$B,Interested-party,,,StockAnalysis（27 位，2026-10-23）,,共識 FY2026 營收,MarketBeat：FY2026 EPS 共識 3.79（口徑可能為 GAAP 或舊值）,
-cons_eps26,4.12,US$,Interested-party,,,StockAnalysis（區間 4.05–4.22）,,共識 FY2026 non-GAAP EPS,—,
+cons_eps26,4.38,US$,Interested-party,,,Yahoo Finance 分析頁 2026-11-22（三季財報後）,,共識 FY2026 non-GAAP EPS,前版 4.12（StockAnalysis，2026-10-23，財報前）,
 erste_eps27,4.79,US$,Interested-party,,,MarketBeat 2026-10-23（10-21 由 4.74 上調）,,Erste Group FY2027 EPS（單一分析師）,2027 共識（StockAnalysis 付費）：未找到,
 dell_top2,0.5,%,Interested-party,,,Dell'Oro 2026-03-10：兩家並列第一、合計約 50%；Arista 第三,,2025 AI 後端乙太網路：Celestica＋NVIDIA 合計份額,—,
 idc_anet,0.187,%,Interested-party,,,IDC 2026-09-11,,2Q26 資料中心乙太網路交換器：Arista 份額（全部速率）,NVIDIA 20.4%、Cisco 18.2%,
 pe_fair_andy,25,x,Assumed,20,30,先驗_Andy_Arista_20261024 A9b（Drive；不在本 repo）,,Andy 先驗：合理 P/E,只作對照,
 px,167.62,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（ANET；`closes_20261109_20261120.csv`；本公司、同業統一同日）,,股價（2026-11-20 收盤）,v0.5.6 為 2026-11-13 收盤 197.29；v0.5.5：159.16（2026-11-05 收盤）；v0.5.3：178.48（2026-11-04 收盤）；v0.5.2：172.37（2026-10-23）,
 pe_ttm_gaap,54.55,x,Interested-party,,,StockAnalysis,,近 12 月 GAAP P/E,MarketBeat 53.81,
-pe_fwd_sa,=37.06*167.62/172.37,x,Interested-party,,,StockAnalysis 前瞻 P/E 37.06（頁面價格 172.37，2026-10-23）× 2026-11-20 收盤 167.62 ÷ 172.37（共識 EPS 不變；工作單 px1120，v0.5.6 為 11-13 收盤 197.29）,,前瞻 P/E（StockAnalysis；換算到 2026-11-20 收盤）,第二來源：未找到,
+pe_fwd_sa,=167.62/6.0036,x,Interested-party,,,收盤價 ÷ 未來 12 個月共識 EPS 6.0036（Yahoo Finance 2026-11-22：FY2026 4.38、FY2027 6.04，依剩餘月數加權；三季財報與公司 2027 年目標之後）,,前瞻 P/E（未來 12 個月共識；換算到 2026-11-20 收盤）,前版用 2026-10-23 的 StockAnalysis 前瞻 P/E 37.06（隱含 4.65），已過期,
 g2n,=1.75/1.89,x,Derived,,,https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000174/ex991q226-earningsrelease.htm：1H26 GAAP 稀釋 EPS 1.75、non-GAAP 1.89,,GAAP EPS ÷ non-GAAP EPS（規則值換算用）,FY2025：2.75 ÷ 2.98＝0.923（公司）,source
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單 2026-10-25）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.5 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
 tp_gd,0.02,pt,Assumed,,,工作單 2026-10-25：A＝tp_g＋2pt、C＝tp_g−2pt,,延伸期 A／C 情境長期成長相對 tp_g 的差（A＋、C−）,—,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 50／50）,,目標價中 DCF 的權重（其餘為 Comparable）,Sens 頁 0.3／0.7,
 nm10_k,0.8,x,Assumed,,,工作單：找不到十年平均用最後一年 × 0.8。本模型為 non-GAAP 口徑；同口徑十年淨利率：未找到,,延伸期 C 情境淨利率目標＝FY2029 淨利率 × 本係數（同口徑十年平均未找到）,參考：GAAP 十年平均 29.51%（valueinvesting.io 2016–2025：16.31%、25.71%、15.25%、35.67%、27.38%、28.52%、30.87%、35.62%、40.73%、38.99%）,
 cons_tp,243.59,US$,Interested-party,,,stockanalysis.com（32 位分析師平均，2026-10-23）,,市場共識目標價（賣方平均）,賣方有目標價誘因；只作對照，不進目標價,
-fc_sbc,=(296.8/5860.2+355.4/7003.1+439.2/9005.7)/3,%,Derived,,,"Arista 10-K FY2023–FY2025（SEC XBRL companyfacts，同上；FY2025 accession 0001596532-26-000013）：股票薪酬 FY2023 296.8 ÷ 5,860.2＝5.06%、FY2024 355.4 ÷ 7,003.1＝5.07%、FY2025 439.2 ÷ 9,005.7＝4.88%，平均",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source
+fc_sbc,=379.4/9402.3,%,Derived,,,"Arista 10-Q（季度結束 2026-09-30；accession 0001596532-26-000254；SEC XBRL companyfacts https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json，2026-11-05 讀取）：2026 年前三季股票薪酬 379.4 ÷ 營收 9,402.3＝4.0%（第二輪改用最近實績；原三年平均 5.0%）。Arista 10-K FY2023–FY2025（SEC XBRL companyfacts，同上；FY2025 accession 0001596532-26-000013）：股票薪酬 FY2023 296.8 ÷ 5,860.2＝5.06%、FY2024 355.4 ÷ 7,003.1＝5.07%、FY2025 439.2 ÷ 9,005.7＝4.88%，平均",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source
 beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 US 網通／光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
 beta_u_med,1.67,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 US 網通／光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（v0.5.2 起）,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 rev27_t,18.5,US$B,Interested-party,18.43,18.69,Arista 3Q26 法說逐字稿（2026-11-03；https://www.webull.com/news/15866284470803456）：2027 年營收成長 38–40%，約 185 億美元,,公司 2027 年營收目標（成長 38–40%）,低／高＝2026 年錨點 13.35 × 1.38／1.40,source
 ai27_t,7.0,US$B,Interested-party,6.0,7.5,Arista 3Q26 法說逐字稿（2026-11-03；https://www.webull.com/news/15866284470803456）：AI 營收由至少 35 億倍增到約 70 億美元,,公司 2027 年 AI 營收目標,低／高為本模型假設（Assumed）；公司提醒能見度約兩季、2027 下半年較不確定,source
+su_sh28,0.1,%,Assumed,0.0,0.2,Arista 3Q26 法說逐字稿（2026-11-03；https://www.webull.com/news/15866284470803456）：scale-up 2028 年開始量產、2027 年沒有重大營收；公司沒有給金額,,Arista 在非 NVIDIA scale-up 市場的份額 2028,10% 沒有直接證據；約為模型裡 2028 年 scale-out 份額的一半，因為雲端客戶可直接向白牌廠採購,source
+su_sh29,0.1,%,Assumed,0.0,0.2,同上，維持 2028 年水準,,Arista 在非 NVIDIA scale-up 市場的份額 2029,—,
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同 px,,股價日（每週換價時自動換成最新收盤日）,目標時點＝股價日＋12 個月,
+wf27,"=MAX(0,DATE(2027,12,31)-EDATE(px_date,12))/365",x,Derived,,,＝目標時點到 2027 年底的天數 ÷ 365,,目標時點起算未來 12 個月：FY2027 占比,同業法的每股盈餘用,
+wf29,"=MAX(0,EDATE(px_date,12)-DATE(2027,12,31))/365",x,Derived,,,＝目標時點超過 2027 年底的天數 ÷ 365,,目標時點起算未來 12 個月：FY2029 占比,股價日過 2026 年底後才大於 0,
+wf28,=1-wf27-wf29,x,Derived,,,＝1 − 另外兩年,,目標時點起算未來 12 個月：FY2028 占比,—,
+wn26,"=MAX(0,DATE(2026,12,31)-px_date)/365",x,Derived,,,＝股價日到 2026 年底的天數 ÷ 365,,現在起算未來 12 個月：FY2026 占比,和共識前瞻每股盈餘同一段期間；只供對照,
+cons_eps27,6.04,US$,Interested-party,,,Yahoo Finance 分析頁 2026-11-22（28 位；三季財報後；https://finance.yahoo.com/quote/ANET/analysis/）,,共識 FY2027 non-GAAP EPS,FY2026 同頁 4.38,

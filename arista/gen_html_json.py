@@ -116,13 +116,14 @@ SPEC = {
     ["股價與市場倍數", ["px", "pe_ttm_gaap", "pe_fwd_sa", "g2n"]],
     ["共識與先驗（只作對帳）", ["cons_rev26", "cons_eps26", "erste_eps27", "dell_top2", "idc_anet", "pe_fair_andy", "cons_tp"]],
     ["目標價規則（情境權重、DCF 權重、PL 延伸期收斂）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf", "tp_g", "tp_gd", "nm10_k"]],
+    ["scale-up 交換器與目標時點（2028 年起的份額是假設）", ["su_28", "su_29", "su_sh28", "su_sh29", "px_date", "wf27", "wf28", "wf29", "wn26", "cons_eps27"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta_u", "beta_u_med", "beta_du", "beta_de", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（股票薪酬、折舊、資本支出、營運資金）", ["fc_sbc", "fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc", "fcf_da", "fcf_capex"]]]]],
  "blocks_to": {"Arista 份額": "AI 後端乙太網路（AI 營收）", "@Units!A13": "AI 後端乙太網路（AI 營收）"},
  "main": {"DCF 彙總": ["明確期 FCFF 現值", "終值現值", "企業價值 EV", "＋淨現金與投資", "淨現金滾到評價日", "DCF 情境價值推到 12 個月後", "DCF 目標價（情境加權）"],
           "DCF 折現率": ["股權成本", "稅後債務成本", "權益占資本", "WACC", "永續成長率", "永續期 RONIC"],
-          "對帳要點": ["FY2026 營收 vs 共識", "FY2026 EPS vs 共識", "FY2027 EPS vs 前瞻", "FY2026 Arista 有效份額 vs IDC", "3Q26 EPS"]},
+          "對帳要點": ["FY2026 營收 vs 共識", "FY2026 EPS vs 共識", "FY2027 EPS vs 共識", "FY2026 Arista 有效份額 vs IDC", "3Q26 EPS"]},
 }
 # 第三輪修正 15／21：情境驅動表依 In 頁 C 欄單位格式化（% 與 pt 用百分比，避免 0.06 顯示成小數）；DCF 彙總主表直接顯示 stub 兩列
 def _uf3(r_):
@@ -437,5 +438,10 @@ if len(va) > n_before:                                           # inject_html �
     inj, rest = va[:4], va[4:]
     assert inj[0].get("type") == "h3" and inj[3].get("type") == "bars", inj
     S["valuation"]["blocks"] = rest[:3] + inj + rest[3:]
+_rc = row(wb["Sens"], "讀法與事件試算")   # 第二輪（2026-12-25）：讀法與事件試算表放在敏感度章兩張主圖之後
+_rn = _rc + 2
+while wb["Sens"].cell(_rn, 1).value: _rn += 1
+S["sens"]["blocks"].insert(2, {"type": "table", "caption": f"@Sens!A{_rc}", "head": [f"@Sens!{c}{_rc + 1}" for c in "ACDE"],
+                              "rows": [[f"@Sens!A{r}", f"@Sens!C{r}|n2", f"@Sens!D{r}|sp1", f"@Sens!E{r}"] for r in range(_rc + 2, _rn)]})
 json.dump(cfg, open(os.path.join(HERE, "html.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok")

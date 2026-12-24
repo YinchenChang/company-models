@@ -17,14 +17,14 @@
   "page": "Arista",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 147.572096701692,
+  "value": 151.225464993886,
   "source": "Val!B40"
  },
  {
   "page": "Arista",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.363446942032583,
+  "value": -0.34768811763248,
   "source": "Val!B43"
  },
  {
@@ -38,21 +38,21 @@
   "page": "Arista",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 74.2316418651751,
+  "value": 77.5880365057351,
   "source": "Val!B23"
  },
  {
   "page": "Arista",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 220.91255153821,
+  "value": 224.862893482037,
   "source": "Val!B163"
  },
  {
   "page": "Arista",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 110.456275769105,
+  "value": 112.431446741018,
   "source": "Val!B36"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Arista",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 91.1568917270906,
+  "value": 97.4465508278126,
   "source": "Val!B20"
  },
  {
   "page": "Arista",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 67.8188701186363,
+  "value": 71.142553551637,
   "source": "Val!C20"
  },
  {
   "page": "Arista",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 64.8756964386486,
+  "value": 63.9139724078642,
   "source": "Val!D20"
  },
  {
   "page": "Arista",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.12244214375097,
+  "value": 0.122440338390099,
   "source": "Val!B9"
  },
  {
@@ -143,35 +143,35 @@
   "page": "Arista",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 16.6602714078697,
+  "value": 15.9415098700939,
   "source": "Val!B33"
  },
  {
   "page": "Arista",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 6.62992054960937,
+  "value": 7.05274767931103,
   "source": "Val!B35"
  },
  {
   "page": "Arista",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 140.98610808949,
+  "value": 144.129467206802,
   "source": "Coord!C11"
  },
  {
   "page": "Arista",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0446289560113494,
+  "value": -0.0469232995075988,
   "source": "Coord!D11"
  },
  {
   "page": "Arista",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.391855640455499,
+  "value": -0.378296743461178,
   "source": "Coord!C14"
  },
  {
@@ -234,14 +234,14 @@
   "page": "Arista",
   "fig": "表1",
   "label": "AI 營收（情境 B） FY2028",
-  "value": 6.97055228114243,
+  "value": 7.8781883499845,
   "source": "PL!F19"
  },
  {
   "page": "Arista",
   "fig": "表1",
   "label": "AI 營收（情境 B） FY2029",
-  "value": 6.76923044847711,
+  "value": 7.65927217823976,
   "source": "PL!G19"
  },
  {
@@ -269,14 +269,14 @@
   "page": "Arista",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 19.8505522811424,
+  "value": 20.7581883499845,
   "source": "PL!F17"
  },
  {
   "page": "Arista",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 20.6796304484771,
+  "value": 21.5696721782398,
   "source": "PL!G17"
  },
  {
@@ -304,14 +304,14 @@
   "page": "Arista",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 6.45275335666705,
+  "value": 6.73112818213217,
   "source": "PL!F25"
  },
  {
   "page": "Arista",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 6.74625727059203,
+  "value": 7.01978329999722,
   "source": "PL!G25"
  },
  {
@@ -339,14 +339,14 @@
   "page": "Arista",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.627141327437008,
+  "value": 0.625439103014879,
   "source": "PL!F22"
  },
  {
   "page": "Arista",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.628570136101844,
+  "value": 0.626904750061992,
   "source": "PL!G22"
  },
  {
@@ -374,21 +374,21 @@
   "page": "Arista",
   "fig": "表1",
   "label": "AI  ÷ 營收 FY2028（基準）",
-  "value": 0.3511515539929993,
+  "value": 0.379521961028472,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Arista",
   "fig": "表1",
   "label": "AI  ÷ 營收 FY2029（基準）",
-  "value": 0.3273380762457297,
+  "value": 0.3550945102432613,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Arista",
   "fig": "表1",
   "label": "AI 營收 2028 ÷ 2026 − 1（基準）",
-  "value": 0.9915863660406943,
+  "value": 1.2509109571384287,
   "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
  },
  {
@@ -402,182 +402,182 @@
   "page": "Arista",
   "fig": "表1",
   "label": "基準每股盈餘 2028 ÷ 2026 − 1",
-  "value": 0.48049129822712344,
+  "value": 0.544360391615109,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "營運單項：Arista 份額（低案）（相對基準）",
-  "value": -0.0955948452115177,
+  "value": -0.0962690120334138,
   "source": "Sens!B501"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "營運單項：Arista 份額（低案） 的目標價",
-  "value": 133.46496495995464,
+  "value": 136.667138884631,
   "source": "本頁計算：Val!B40 ×（1 ＋ Sens!B501）"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "營運單項：非 AI 營收成長（低案）（相對基準）",
-  "value": -0.081506841960615,
+  "value": -0.0824126181781744,
   "source": "Sens!B504"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "營運單項：非 AI 營收成長（低案） 的目標價",
-  "value": 135.5439611380306,
+  "value": 138.762578488528,
   "source": "本頁計算：Val!B40 ×（1 ＋ Sens!B504）"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 150.287886458277,
+  "value": 154.09498701125,
   "source": "Sens!C23"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 145.274368667657,
+  "value": 148.7976521885,
   "source": "Sens!E23"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 92.34395881714005,
+  "value": 95.00974162337656,
   "source": "本頁計算：In!E76 × Val!B23 ＋（1 − 權重）× Val!B36"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.36344694203258476,
+  "value": -0.34768811763247975,
   "source": "本頁計算：目標價 ÷ In!E65 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.3918556404555007,
+  "value": -0.37829674346117637,
   "source": "本頁計算：目標價 ÷ In!E65 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "營運單項：Arista 份額（低案） 上檔",
-  "value": -0.424298133077898,
+  "value": -0.41048553808565735,
   "source": "本頁計算：目標價 ÷ In!E65 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "營運單項：非 AI 營收成長（低案） 上檔",
-  "value": -0.4153303715278811,
+  "value": -0.40144684772712036,
   "source": "本頁計算：目標價 ÷ In!E65 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.35173236784824335,
+  "value": -0.33531041848824217,
   "source": "本頁計算：目標價 ÷ In!E65 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.37335820465697533,
+  "value": -0.3581605016399043,
   "source": "本頁計算：目標價 ÷ In!E65 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.6016738212462249,
+  "value": -0.5901749523196892,
   "source": "本頁計算：目標價 ÷ In!E65 − 1"
  },
  {
   "page": "Arista",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 1.65065080353505,
+  "value": 1.6107736882134784,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 88.1094938902158,
+  "value": 95.2416300461661,
   "source": "Val!B14"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 61.5334414809888,
+  "value": 65.288061697373,
   "source": "Val!C14"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 58.1819175480228,
+  "value": 57.0565447502925,
   "source": "Val!D14"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.555423048600854,
+  "value": 0.557878975576983,
   "source": "Val!B21"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.50442526452378,
+  "value": 0.506319877462294,
   "source": "Val!C21"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.483371901085376,
+  "value": 0.471699995539025,
   "source": "Val!D21"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.6067942417259238,
+  "value": -0.5796637622950432,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.7074629274314708,
+  "value": -0.6931262005008438,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.7201583234311122,
+  "value": -0.724306725374293,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Arista",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.6798014009197346,
+  "value": -0.6653235740137935,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -605,7 +605,7 @@
   "page": "Arista",
   "fig": "表3",
   "label": "同業前瞻本益比 28",
-  "value": 23.1349076728499,
+  "value": 21.5345256408244,
   "source": "Val!C28"
  },
  {
@@ -689,112 +689,112 @@
   "page": "Arista",
   "fig": "圖3",
   "label": "Arista 份額 低案",
-  "value": -0.0955948452115177,
+  "value": -0.0962690120334138,
   "source": "Sens!B501"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "Arista 份額 高案",
-  "value": 0.0457128412387136,
+  "value": 0.0456938199113117,
   "source": "Sens!C501"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "乙太網路占比 低案",
-  "value": -0.0162292776076276,
+  "value": -0.015832349892029,
   "source": "Sens!B502"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "乙太網路占比 高案",
-  "value": 0.00610398724118166,
+  "value": 0.0053586617283059,
   "source": "Sens!C502"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "AI 交換器市場 低案",
-  "value": -0.0688125628586936,
+  "value": -0.074163242373111,
   "source": "Sens!B503"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "AI 交換器市場 高案",
-  "value": 0.0688237787433705,
+  "value": 0.0742124424220598,
   "source": "Sens!C503"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "非 AI 營收成長 低案",
-  "value": -0.081506841960615,
+  "value": -0.0824126181781744,
   "source": "Sens!B504"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "非 AI 營收成長 高案",
-  "value": 0.0410830018586166,
+  "value": 0.0413701796689265,
   "source": "Sens!C504"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "AI 毛利率低於非 AI 低案",
-  "value": 0.00680086187621431,
+  "value": 0.00835900207619211,
   "source": "Sens!B505"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "AI 毛利率低於非 AI 高案",
-  "value": -0.00906781583495031,
+  "value": -0.0111453361015893,
   "source": "Sens!C505"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "營業費用彈性 低案",
-  "value": 0.0149744202223849,
+  "value": 0.0165738062778471,
   "source": "Sens!B506"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "營業費用彈性 高案",
-  "value": -0.0153784087659399,
+  "value": -0.0171550592428259,
   "source": "Sens!C506"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "其他收益 低案",
-  "value": -0.0106025662731569,
+  "value": -0.00988434019141171,
   "source": "Sens!B507"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "其他收益 高案",
-  "value": 0.0106025662731579,
+  "value": 0.00988434019141193,
   "source": "Sens!C507"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "non-GAAP 有效稅率 低案",
-  "value": 0.0241560556069249,
+  "value": 0.0241825084807763,
   "source": "Sens!B508"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "non-GAAP 有效稅率 高案",
-  "value": -0.0120780278034633,
+  "value": -0.0120912542403881,
   "source": "Sens!C508"
  },
  {
@@ -808,203 +808,203 @@
   "page": "Arista",
   "fig": "圖3",
   "label": "FY2026 AI 營收錨點 高案",
-  "value": 0.0536333051464857,
+  "value": 0.0514703930564384,
   "source": "Sens!C509"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 低案",
-  "value": 0.0184031386507619,
+  "value": 0.0189751244440199,
   "source": "Sens!B510"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 高案",
-  "value": -0.0155702065999643,
+  "value": -0.0160542591519487,
   "source": "Sens!C510"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "β取低／高 低案",
-  "value": 0.0251663103985444,
+  "value": 0.0259854135651689,
   "source": "Sens!B511"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "β取低／高 高案",
-  "value": -0.0194253892918227,
+  "value": -0.0200664899977513,
   "source": "Sens!C511"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 低案",
-  "value": 0.0241885626788687,
+  "value": 0.0249760281908815,
   "source": "Sens!B512"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 高案",
-  "value": -0.0188376279994859,
+  "value": -0.0194591829338282,
   "source": "Sens!C512"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00103489401599122,
+  "value": -0.00106698595388066,
   "source": "Sens!B513"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.00103489401599077,
+  "value": 0.00106698595388055,
   "source": "Sens!C513"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "永續期新投資報酬率高於折現率 高案",
-  "value": 0.0100302310665581,
+  "value": 0.0103415775500195,
   "source": "Sens!C514"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00287239478231949,
+  "value": 0.00288647657509711,
   "source": "Sens!B515"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00287239478231971,
+  "value": -0.002886476575097,
   "source": "Sens!C515"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00307861539991716,
+  "value": 0.00320165422746421,
   "source": "Sens!B516"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00305684422839736,
+  "value": -0.00317901295719181,
   "source": "Sens!C516"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.000241896657970697,
+  "value": -0.000236052609186577,
   "source": "Sens!B517"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0332971465648757,
+  "value": 0.0343645790733096,
   "source": "Sens!C518"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": 0.198792201170036,
+  "value": 0.194775207974736,
   "source": "Sens!B519"
  },
  {
   "page": "Arista",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": -0.198792201170037,
+  "value": -0.194775207974736,
   "source": "Sens!C519"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "份額流失（低）／份額持平（高） 前者 2028 年每股盈餘相對基準",
-  "value": -0.127779305072843,
+  "value": -0.121118231042447,
   "source": "Sens!L5"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "份額流失（低）／份額持平（高） 後者 2028 年每股盈餘相對基準",
-  "value": 0.0238611619987257,
+  "value": 0.0226539842736948,
   "source": "Sens!L6"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "乙太網路占比 低／高 前者 2028 年每股盈餘相對基準",
-  "value": -0.0192487413981052,
+  "value": -0.0182572529679753,
   "source": "Sens!L7"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "乙太網路占比 低／高 後者 2028 年每股盈餘相對基準",
-  "value": 0.0070997513940092,
+  "value": 0.00674960636245192,
   "source": "Sens!L8"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "AI 市場 ×0.8／×1.2 前者 2028 年每股盈餘相對基準",
-  "value": -0.0859363904656915,
+  "value": -0.0921557200608114,
   "source": "Sens!L9"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "AI 市場 ×0.8／×1.2 後者 2028 年每股盈餘相對基準",
-  "value": 0.0860319136023358,
+  "value": 0.0922905492970427,
   "source": "Sens!L10"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "非 AI 成長 低／高 前者 2028 年每股盈餘相對基準",
-  "value": -0.0727241805123133,
+  "value": -0.0689439319993346,
   "source": "Sens!L11"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "非 AI 成長 低／高 後者 2028 年每股盈餘相對基準",
-  "value": 0.0323968294731023,
+  "value": 0.0307142356613808,
   "source": "Sens!L12"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "AI 毛利率差距 3pt／10pt 前者 2028 年每股盈餘相對基準",
-  "value": 0.0110036764400065,
+  "value": 0.0127933940260589,
   "source": "Sens!L13"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "AI 毛利率差距 3pt／10pt 後者 2028 年每股盈餘相對基準",
-  "value": -0.0146715685866755,
+  "value": -0.0170578587014123,
   "source": "Sens!L14"
  },
  {
   "page": "Arista",
   "fig": "圖4",
   "label": "營業費用率 +2pt 2028 年每股盈餘相對基準",
-  "value": -0.0384106090357779,
+  "value": -0.0385136906435095,
   "source": "Sens!L15"
  },
  {
@@ -1018,35 +1018,35 @@
   "page": "Arista",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 1.80275376689752,
+  "value": 1.73027622581282,
   "source": "RevDCF!B32"
  },
  {
   "page": "Arista",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.414060814290462,
+  "value": 0.423590298355474,
   "source": "RevDCF!B31"
  },
  {
   "page": "Arista",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 4.36718784121378,
+  "value": 4.09680136910599,
   "source": "RevDCF!B39"
  },
  {
   "page": "Arista",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 4.03520867263357,
+  "value": 3.80268955839569,
   "source": "RevDCF!B12"
  },
  {
   "page": "Arista",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -25.9900296347123,
+  "value": -15.2321771105569,
   "source": "RevDCF!B90"
  },
  {
@@ -1074,14 +1074,14 @@
   "page": "Arista",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 7.58780624717802,
+  "value": 8.01397638382074,
   "source": "PL!F13"
  },
  {
   "page": "Arista",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 8.40583230543823,
+  "value": 8.89874105886683,
   "source": "PL!G13"
  },
  {
@@ -1109,14 +1109,14 @@
   "page": "Arista",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 6.45275335666705,
+  "value": 6.73112818213217,
   "source": "PL!F25"
  },
  {
   "page": "Arista",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 6.74625727059203,
+  "value": 7.01978329999722,
   "source": "PL!G25"
  },
  {
@@ -1144,14 +1144,14 @@
   "page": "Arista",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 6.27862900307861,
+  "value": 6.53433108506425,
   "source": "PL!F37"
  },
  {
   "page": "Arista",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 6.9069422073418,
+  "value": 6.82808309725231,
   "source": "PL!G37"
  },
  {
@@ -1172,14 +1172,14 @@
   "page": "Arista",
   "fig": "圖5",
   "label": "基準每股盈餘 2028 年增",
-  "value": 0.0777398335502697,
+  "value": 0.12423403865596838,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Arista",
   "fig": "圖5",
   "label": "基準每股盈餘 2029 年增",
-  "value": 0.04548506625032056,
+  "value": 0.04288361624597914,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1221,21 +1221,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 19.8505522811424,
+  "value": 20.7581883499845,
   "source": "PL!H206"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 20.6796304484771,
+  "value": 21.5696721782398,
   "source": "PL!I206"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 21.5311624851924,
+  "value": 22.4194054999146,
   "source": "PL!J206"
  },
  {
@@ -1277,21 +1277,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 7.40145057318904,
+  "value": 7.77520564815628,
   "source": "PL!H208"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 7.68103232294202,
+  "value": 8.04754223242126,
   "source": "PL!I208"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 7.99731675144409,
+  "value": 8.36457369845218,
   "source": "PL!J208"
  },
  {
@@ -1333,21 +1333,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 12.4491017079534,
+  "value": 12.9829827018282,
   "source": "PL!H209"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 12.9985981255351,
+  "value": 13.5221299458185,
   "source": "PL!I209"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 13.5338457337483,
+  "value": 14.0548318014624,
   "source": "PL!J209"
  },
  {
@@ -1389,21 +1389,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.627141327437008,
+  "value": 0.625439103014879,
   "source": "PL!H210"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.628570136101844,
+  "value": 0.626904750061992,
   "source": "PL!I210"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.628570136101844,
+  "value": 0.626904750061992,
   "source": "PL!J210"
  },
  {
@@ -1445,21 +1445,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 2.57055379893483,
+  "value": 2.6545423138064,
   "source": "PL!H211"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 2.64570702398019,
+  "value": 2.72718269484198,
   "source": "PL!I211"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 3.11039742016312,
+  "value": 3.20601505837197,
   "source": "PL!J211"
  },
  {
@@ -1501,21 +1501,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 9.87854790901855,
+  "value": 10.3284403880218,
   "source": "PL!H212"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 10.3528911015549,
+  "value": 10.7949472509765,
   "source": "PL!I212"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 10.4234483135852,
+  "value": 10.8488167430904,
   "source": "PL!J212"
  },
  {
@@ -1557,21 +1557,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.497645998414006,
+  "value": 0.497559816583394,
   "source": "PL!H213"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.50063230710766,
+  "value": 0.500468767525676,
   "source": "PL!I213"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.484109871947401,
+  "value": 0.483902962687024,
   "source": "PL!J213"
  },
  {
@@ -1669,21 +1669,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 10.4285479090186,
+  "value": 10.8784403880218,
   "source": "PL!H215"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 10.9028911015549,
+  "value": 11.3449472509765,
   "source": "PL!I215"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 10.9734483135852,
+  "value": 11.3988167430904,
   "source": "PL!J215"
  },
  {
@@ -1725,21 +1725,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 2.1899950608939,
+  "value": 2.28447248148458,
   "source": "PL!H216"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 2.28960713132653,
+  "value": 2.38243892270507,
   "source": "PL!I216"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 2.30442414585288,
+  "value": 2.39375151604899,
   "source": "PL!J216"
  },
  {
@@ -1837,21 +1837,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2028",
-  "value": 8.23855284812466,
+  "value": 8.59396790653725,
   "source": "PL!H218"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2029",
-  "value": 8.61328397022838,
+  "value": 8.96250832827145,
   "source": "PL!I218"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "歸屬母公司淨利 FY2030",
-  "value": 8.66902416773228,
+  "value": 9.00506522704143,
   "source": "PL!J218"
  },
  {
@@ -1949,21 +1949,21 @@
   "page": "Arista",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2028",
-  "value": 6.45275335666705,
+  "value": 6.73112818213217,
   "source": "PL!H221"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2029",
-  "value": 6.74625727059203,
+  "value": 7.01978329999722,
   "source": "PL!I221"
  },
  {
   "page": "Arista",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2030",
-  "value": 6.78991514997633,
+  "value": 7.05311550972503,
   "source": "PL!J221"
  },
  {
@@ -1991,14 +1991,14 @@
   "page": "Arista",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 19.8505522811424,
+  "value": 20.7581883499845,
   "source": "PL!F17"
  },
  {
   "page": "Arista",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 20.6796304484771,
+  "value": 21.5696721782398,
   "source": "PL!G17"
  },
  {
@@ -2026,14 +2026,14 @@
   "page": "Arista",
   "fig": "圖6",
   "label": "AI 營收（情境 B） FY2028",
-  "value": 6.97055228114243,
+  "value": 7.8781883499845,
   "source": "PL!F19"
  },
  {
   "page": "Arista",
   "fig": "圖6",
   "label": "AI 營收（情境 B） FY2029",
-  "value": 6.76923044847711,
+  "value": 7.65927217823976,
   "source": "PL!G19"
  },
  {
@@ -2075,7 +2075,7 @@
   "page": "Arista",
   "fig": "圖6",
   "label": "AI 營收變動 2026→2028（基準）",
-  "value": 3.47055228114243,
+  "value": 4.3781883499845,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
@@ -2089,21 +2089,21 @@
   "page": "Arista",
   "fig": "圖6",
   "label": "營收變動 2026→2028（基準）",
-  "value": 6.498252281142399,
+  "value": 7.405888349984501,
   "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
  },
  {
   "page": "Arista",
   "fig": "圖6",
   "label": "AI 占營收（2028，基準）",
-  "value": 0.3511515539929993,
+  "value": 0.379521961028472,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "Arista",
   "fig": "圖6",
   "label": "非 AI 占營收（2028，基準）",
-  "value": 0.6488484460070023,
+  "value": 0.620478038971528,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
@@ -2131,14 +2131,14 @@
   "page": "Arista",
   "fig": "圖 8",
   "label": "AI 營收（情境 A） FY2028",
-  "value": 10.6713716413338,
+  "value": 12.0608916413338,
   "source": "PL!F7"
  },
  {
   "page": "Arista",
   "fig": "圖 8",
   "label": "AI 營收（情境 A） FY2029",
-  "value": 12.1532259611779,
+  "value": 13.7511739611779,
   "source": "PL!G7"
  },
  {
@@ -2166,14 +2166,14 @@
   "page": "Arista",
   "fig": "圖 8",
   "label": "AI 營收（情境 B） FY2028",
-  "value": 6.97055228114243,
+  "value": 7.8781883499845,
   "source": "PL!F19"
  },
  {
   "page": "Arista",
   "fig": "圖 8",
   "label": "AI 營收（情境 B） FY2029",
-  "value": 6.76923044847711,
+  "value": 7.65927217823976,
   "source": "PL!G19"
  },
  {
@@ -2201,14 +2201,14 @@
   "page": "Arista",
   "fig": "圖 8",
   "label": "AI 營收（情境 C） FY2028",
-  "value": 6.40282298480029,
+  "value": 7.23653498480029,
   "source": "PL!F31"
  },
  {
   "page": "Arista",
   "fig": "圖 8",
   "label": "AI 營收（情境 C） FY2029",
-  "value": 7.29193557670674,
+  "value": 7.03544883844374,
   "source": "PL!G31"
  },
  {
@@ -2236,14 +2236,14 @@
   "page": "Arista",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2028",
-  "value": 0.621023796125332,
+  "value": 0.619195680189895,
   "source": "PL!F10"
  },
  {
   "page": "Arista",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2029",
-  "value": 0.620232979672914,
+  "value": 0.618383107204526,
   "source": "PL!G10"
  },
  {
@@ -2271,14 +2271,14 @@
   "page": "Arista",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.627141327437008,
+  "value": 0.625439103014879,
   "source": "PL!F22"
  },
  {
   "page": "Arista",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.628570136101844,
+  "value": 0.626904750061992,
   "source": "PL!G22"
  },
  {
@@ -2306,14 +2306,14 @@
   "page": "Arista",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2028",
-  "value": 0.628287540121659,
+  "value": 0.626626579353214,
   "source": "PL!F34"
  },
  {
   "page": "Arista",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2029",
-  "value": 0.627575140519855,
+  "value": 0.628057170571399,
   "source": "PL!G34"
  },
  {
@@ -2341,14 +2341,14 @@
   "page": "Arista",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2028",
-  "value": 0.497336274243435,
+  "value": 0.497243718658026,
   "source": "PL!F11"
  },
  {
   "page": "Arista",
   "fig": "圖 10",
   "label": "營業利益率（情境 A） FY2029",
-  "value": 0.500122103399976,
+  "value": 0.500029558540368,
   "source": "PL!G11"
  },
  {
@@ -2376,14 +2376,14 @@
   "page": "Arista",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2028",
-  "value": 0.497645998414006,
+  "value": 0.497559816583394,
   "source": "PL!F23"
  },
  {
   "page": "Arista",
   "fig": "圖 10",
   "label": "營業利益率（情境 B） FY2029",
-  "value": 0.50063230710766,
+  "value": 0.500468767525676,
   "source": "PL!G23"
  },
  {
@@ -2411,14 +2411,14 @@
   "page": "Arista",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2028",
-  "value": 0.497704029955647,
+  "value": 0.497619937260383,
   "source": "PL!F35"
  },
  {
   "page": "Arista",
   "fig": "圖 10",
   "label": "營業利益率（情境 C） FY2029",
-  "value": 0.50053826828652,
+  "value": 0.500582865453663,
   "source": "PL!G35"
  },
  {
@@ -2432,21 +2432,21 @@
   "page": "Arista",
   "fig": "圖8",
   "label": "情境 B 設定",
-  "value": "情境 B：CY2028 顆數 ×0.65、CY2029 ×0.56",
+  "value": "情境 B：CY2028 顆數 ×0.653、CY2029 ×0.557",
   "source": "PL!A95"
  },
  {
   "page": "Arista",
   "fig": "圖8",
   "label": "情境 C 設定",
-  "value": "情境 C：CY2028–29 顆數 ×0.6",
+  "value": "情境 C：CY2028 顆數 ×0.6、CY2029 ×0.512",
   "source": "PL!A130"
  },
  {
   "page": "Arista",
   "fig": "表6",
   "label": "2026 年每股盈餘對照 共識",
-  "value": 4.12,
+  "value": 4.38,
   "source": "Recon!B6"
  },
  {
@@ -2460,7 +2460,7 @@
   "page": "Arista",
   "fig": "表6",
   "label": "2026 年每股盈餘差距（基準）共識",
-  "value": 0.0578936012060358,
+  "value": -0.00490373585185666,
   "source": "Recon!F6"
  },
  {
@@ -2487,22 +2487,22 @@
  {
   "page": "Arista",
   "fig": "表6",
-  "label": "2027 年每股盈餘對照 前瞻 P/E 隱含未來 12 月 EPS",
-  "value": 4.65110631408527,
+  "label": "2027 年每股盈餘對照 共識",
+  "value": 6.04,
   "source": "Recon!B8"
  },
  {
   "page": "Arista",
   "fig": "表6",
-  "label": "2027 年每股盈餘 模型基準 前瞻 P/E 隱含未來 12 月 EPS",
+  "label": "2027 年每股盈餘 模型基準 共識",
   "value": 5.98730153214298,
   "source": "Recon!E8"
  },
  {
   "page": "Arista",
   "fig": "表6",
-  "label": "2027 年每股盈餘差距（基準）前瞻 P/E 隱含未來 12 月 EPS",
-  "value": 0.28728546023797,
+  "label": "2027 年每股盈餘差距（基準）共識",
+  "value": -0.00872491189685776,
   "source": "Recon!F8"
  },
  {
@@ -2544,20 +2544,90 @@
   "page": "Arista",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2028",
-  "value": 6.45275335666705,
+  "value": 6.73112818213217,
   "source": "PL!F25"
  },
  {
   "page": "Arista",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2029",
-  "value": 6.74625727059203,
+  "value": 7.01978329999722,
   "source": "PL!G25"
  },
  {
   "page": "Arista",
   "fig": "重點觀察",
-  "label": "現價 ÷ 基準情境 2027 年每股盈餘",
+  "label": "營收（情境 B） FY2025",
+  "value": 9.0057,
+  "source": "PL!C17"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2026",
+  "value": 13.3523,
+  "source": "PL!D17"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2027",
+  "value": 18.5,
+  "source": "PL!E17"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2028",
+  "value": 20.7581883499845,
+  "source": "PL!F17"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2029",
+  "value": 21.5696721782398,
+  "source": "PL!G17"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2025",
+  "value": 2.9834600611429,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2026",
+  "value": 4.35852163696887,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2027",
+  "value": 5.98730153214298,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2028",
+  "value": 6.73112818213217,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 7.01978329999722,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Arista",
+  "fig": "重點觀察",
+  "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
   "value": 38.72028170878229,
   "source": "本頁計算：In!E65 ÷ PL 摘要 EPS"
  },
@@ -2565,7 +2635,63 @@
   "page": "Arista",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.6798014009197346,
+  "value": -0.6653235740137935,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "現金流折現權重 30% 時的目標價",
+  "value": 180.68043638914642,
+  "source": "本頁計算：Val!B23 × 0.3 ＋ 同業比較（調整後）× 0.7"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "歷史溢價用 2.58 倍時的目標價",
+  "value": 183.83058454878076,
+  "source": "本頁計算：Val!B23 × In!E76 ＋ Val!B36 × 2.58 ×（1 − In!E76）"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "歷史溢價用 1.64 倍時的目標價",
+  "value": 130.9878045805023,
+  "source": "本頁計算：Val!B23 × In!E76 ＋ Val!B36 × 1.64 ×（1 − In!E76）"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "歷史溢價用 1.0 倍時的目標價",
+  "value": 95.00974162337656,
+  "source": "本頁計算：Val!B23 × In!E76 ＋ Val!B36 × 1.0 ×（1 − In!E76）"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "2027 年沒有達標：目標價",
+  "value": 124.174864830964,
+  "source": "Sens!C527"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "三個情境 2028 年起都不打折：目標價",
+  "value": 171.978461804821,
+  "source": "Sens!C528"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "不計 scale-up 營收：目標價",
+  "value": 144.900189710763,
+  "source": "Sens!C524"
+ },
+ {
+  "page": "Arista",
+  "fig": "頁首",
+  "label": "scale-up 份額兩成：目標價",
+  "value": 157.551041964759,
+  "source": "Sens!C525"
  }
 ]
