@@ -1,14 +1,26 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+<<<<<<< ours
 px,117.82,US$,Verified,,,每週換價：2026-12-23 收盤——markets/prices/closes_latest.csv（Yahoo Finance 日線）；v0.6.1、v0.6.2 為 2026-12-18 收盤 120.46,,現價（2026-12-23 收盤）,v0.6.0 為 2026-12-14 收盤 98.60（財報前，判斷題 J1）；v0.5.4–v0.5.6 為 2026-11-20 收盤 101.19（工作單 px1120）；v0.5.3 為 2026-11-13 收盤 125.35；現價經新股發行價（瀑布 eq／neweq）影響目標價,
+||||||| base
+px,120.459999,US$,Verified,,,v0.6.1：2026-12-18 收盤（Q2 財報公布後第 4 個交易日）——markets/prices/closes_latest.csv（每週換價 20261219，Yahoo Finance 日線；main f1c7098b7）；v0.6.0 為 2026-12-14 收盤 98.60（財報前；Motley Fool、HK MoneyClub 互核）,,現價（2026-12-18 收盤，Q2 財報公布後）,v0.6.0 為 2026-12-14 收盤 98.60（財報前，判斷題 J1）；v0.5.4–v0.5.6 為 2026-11-20 收盤 101.19（工作單 px1120）；v0.5.3 為 2026-11-13 收盤 125.35；現價經新股發行價（瀑布 eq／neweq）影響目標價,
+=======
+px,117.82,US$,Verified,,,markets/prices/closes_latest.csv（每週換價，Yahoo Finance 日線）：ORCL 2026-12-23 收盤 117.82,,現價（2026-12-23 收盤）,v0.7.0；v0.6.2 為 2026-12-18 收盤 120.46,
+>>>>>>> theirs
+<<<<<<< ours
 px_date,"=DATE(2026,12,23)",日期,Verified,,,同 px（2026-12-23 收盤；每週換價）,,現價日（px 的收盤日）,README、Val 與 tp_date 以本列組字（原則第 10 節第 13、26 條）,
+||||||| base
+px_date,"=DATE(2026,12,18)",日期,Verified,,,同 px（2026-12-18 收盤；v0.6.0 為 2026-12-14、v0.5.4–v0.5.6 為 2026-11-20）,,現價日（px 的收盤日）,README、Val 與 tp_date 以本列組字（原則第 10 節第 13、26 條）,
+=======
+px_date,"=DATE(2026,12,23)",日期,Verified,,,同 px,,現價日（px 的收盤日）,README、Val 與 tp_date 以本列組字（原則第 10 節第 13、26 條）；v0.6.2 為 2026-12-18,
+>>>>>>> theirs
 sh_out,3.139447,十億股,Verified,,,"Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485） 封面：The number of shares of registrant’s common stock outstanding as of December 10, 2026 was: 3,139,447,000；v0.6.0 為 Q1 封面 3.023736＋2026-11-04 新股 0.086207＝3.109943（Derived）",,普通股流通在外（Q2 10-Q 封面，2026-12-10）,含 Q1 ATM 1.41 億股與 2026-11-04 承銷新股 0.86 億股（不再另加 ex_sh）；對照 Q2 基本加權 3.072,
 opt_dil,0.02,十億股,Derived,,,Q2 FY27 稀釋加權 3.092 − 基本加權 3.072（Q2 新聞稿；oracle/data/oracle_facts_20261215.json sh.dilW／sh.basicW.fy27q2）；判斷題 J5：主值改用 Q2,,稀釋股數加項（選擇權等）,各年沿用。v0.5.6 主值 0.034（Q1：3.000 − 2.966）。另一算法 opt_dil_alt（下一列）仍並列待 Andy 決定（Gemini G-A01 第 19 批 A01-orcl-02）；Sens 另列一案,source
 opt_dil_alt,=0.076+0.005*(1-49.37/px),十億股,Assumed,,,FY26 10-K 附註 11：服務型未歸屬 RSU 約 81 百萬股、既得選擇權約 5 百萬股（加權履約價 49.37）；Oracle FY27 Q1 10-Q（2026-09-11） 只揭露 Q1 新授予 RSU 2 百萬股與選擇權約 0.4 百萬股、沒收與取消 4 百萬股，未揭露期末餘額與 Q1 既得數（Gemini G-A01 第 19 批 A01-orcl-02）,,稀釋股數加項：另一算法（待 Andy 決定；只作 Sens）,推估成分：期末未歸屬 RSU 約 76 百萬股為 Gemini 以 10-K 餘額經 Q1 變動推估（Q1 既得數未揭露，屬推估）；選擇權 5 百萬股以現價庫藏股法（約 2.50，以 98.60 計）。合計約 0.0785，比主值 0.020 多約 0.058（評價股數約 +1.9%）。DCF 標準規格第 3 節：差距 >1% 須並列請示；Q2 10-Q 到時更新,source
 mcps_sh,0.031238,十億股,Derived,,,"Series D 50,000 股 × 轉換比率上限 624.7657（oracle/data/oracle_facts_20261007.json mcps.convShares）",,強制轉換特別股轉換股數（2029-01-15，FY2029 計入）,沿用 v0.3.1：一律轉股、取稀釋最大,source
-mw_fy26,1835,MW,Derived,,,FY26 交付 1.2 GW ÷ PUE 1.2 等（oracle/legacy_v0.3/company.json defaults.mwYearEnd）,,已連網 AI MW-IT（FY2026 年底）,Oracle 未揭露累計在役 MW（不存在）；口徑不明者 ÷1.2,source
-mw_q1,2543,MW,Derived,,,"1,835 ＋ Q1 交付 850 MW ÷ 1.2＝708（oracle/legacy_v0.3/company.json fleet.openMw）",,已連網 AI MW-IT（FY27Q1 末，2026-08-31）,Q1 交付 850 MW：Q1 FY27 法說（二手逐字稿，Interested-party）,source
-mw_q2,=mw_q1+850/1.2,MW,Assumed,=mw_q1+425/1.2,=mw_q1+1000/1.2,將就：缺本季交付 MW（Q2 新聞稿、Reuters 與二手報導皆未給本季交付 MW／GW 或 GPU 數，法說逐字稿在本環境無法開啟）→ 以 Q1 交付速度 850 MW ÷ 1.2 推估,,已連網 AI MW-IT（FY27Q2 末，2026-11-30；v0.6.0 錨點）,低＝Q1 速度的一半；高＝Q1 法說預告每季約 1 GW ÷ 1.2；新聞稿只說 Abilene GW 級園區提前完工（不含數量）；口徑不明者 ÷1.2（沿用）,
-u_bill,0.95,x,Assumed,0.9,1.0,定義：計費 MW ÷ 延誤後在役 MW（模型參數）。公司稱 AI 基礎設施利用率 97.9%（Q1 FY27 法說，Interested-party）——公司指標的分母與計費口徑未揭露，與本參數定義不同，只作參照，不直接當參數；新交付產能約一季後才全額計費,,計費比例（計費 MW ÷ 延誤後在役 MW）,v0.3.1 以收斂比例 80–90% 處理（不同口徑）；可證偽指標：公司每季揭露的 AI 利用率、RPO 轉營收速度（README 失效條件）,
+mw_fy26,2035,MW,Derived,,,"FY26 交付 1.2 GW（IT 口徑，不再除 1.2）＋期初 835；Q2 FY27 法說：Abilene 455,000 顆 GB200「across 832 megawatts of IT load」；公司逐季揭露的 MW 即 IT 口徑（Abilene 直接證實，其他站點為推論）",,已連網 AI MW-IT（FY2026 年底）,"v0.7.0；v0.6.2 為 1,835（把公司數字當設施口徑再除 PUE 1.2）",
+mw_q1,2885,MW,Derived,,,"2,035 ＋ Q1 交付 850 MW（IT 口徑）；Q2 FY27 法說：Abilene 455,000 顆 GB200「across 832 megawatts of IT load」；公司逐季揭露的 MW 即 IT 口徑（Abilene 直接證實，其他站點為推論）",,已連網 AI MW-IT（FY27Q1 末，2026-08-31）,"v0.7.0；v0.6.2 為 2,543",
+mw_q2,=mw_q1+850,MW,Assumed,=mw_q1+350,=mw_q1+1000,本季交付 MW 未揭露：比照 Q1 的 850 MW。低＝法說「上半年交付超過 FY26 全年 1.2 GW」只保證 350；高＝Q1 法說預告每季約 1 GW,,已連網 AI MW-IT（FY27Q2 末，2026-11-30；v0.6.0 錨點）,"v0.7.0；v0.6.2 為 3,251",
+u_bill,0.95,x,Assumed,,,定義：計費 MW ÷ 延誤後在役 MW（模型參數）。公司稱 AI 基礎設施利用率 97.9%（Q1 FY27 法說，Interested-party），分母與計費口徑未揭露，只作參照,,計費比例（計費 MW ÷ 延誤後在役 MW）,v0.7.0 起每 MW 年收入由公司營收與 RPO 除以計費 MW 推得，計費比例在分子分母抵銷，改它不影響目標價，所以不再列敏感度,
 nm27_gb300,1.0,%,Assumed,,,沿用 v0.3.1 fleet.newMix：FY27 GB300 100%,,FY2027 新增產能中 GB300 占比（其餘 VR200）,VR200 2027 下半年起交付,
 nm28_gb300,0.5,%,Assumed,0.0,1.0,沿用 v0.3.1 fleet.newMix：FY28 GB300 50%／VR200 50%,,FY2028 新增產能中 GB300 占比（其餘 VR200）,區間：VR200 提前或延後一年,
 nm29_gb300,0.0,%,Assumed,0.0,0.5,沿用 v0.3.1 fleet.newMix：FY29–FY31 VR200 100%,,FY2029 起新增產能中 GB300 占比（其餘 VR200）,—,
@@ -16,13 +28,13 @@ rf_h100_30,0.5,%,Assumed,,,GPU 經濟壽命 6 年（Tokenomics IF_DeprLifeIT；O
 rf_h100_31,0.5,%,Assumed,,,同上,,FY2031 汰換：H100 在役量的比例,—,
 rf_gb200_32,1.0,%,Assumed,,,GB200 約 FY26 上線,,FY2032 汰換：GB200 在役量的比例,GB300 以後的汰換落在 FY2033 以後（模型期外；永續價值改用穩態汰換）,
 life_ai,6,年,Derived,5,6,Tokenomics IF_DeprLifeIT｜GB300 基準 6（高成本 5；v22.0）。口徑：會計折舊年限，不等於 GPU 經濟競爭壽命；同一年限也驅動穩態汰換資本支出,,AI 設備折舊年限,Oracle 伺服器與網通設備耐用年限 6 年（10-K，oracle/data/oracle_facts_20261007.json ppe.serverLife，會計估計）；Sens：5／7 年＋經濟汰換壓力 4 年（Assumed，待 Tokenomics 登錄，v0.4.7）,source;source2
-p_long,9.7,US$M／MW·年,Derived,8.9073,12.7247,IREN 新聞稿 2025-11-03：$9.7bn ÷ 5 年 ÷ 200 MW（新聞稿明寫 200 MW 為 critical IT load：已是 MW-IT 口徑；全套 GPU 雲端服務，與 OCI AI 同範圍；含 20% 預付）,,長約價格證據：IREN–Microsoft GB300 五年約,低／高沿用 v0.3.1 pricing.anchorMultiple（k 0.70／1.00 × v5.27 錨換成固定價格）。第二類比（v0.4.7）：Nebius–Microsoft 約 $17.4bn 至 2031 年（Nebius 6-K；Reuters 稱五年），Vineland 場址設計 IT 容量 300 MW、合約占用 MW 未揭露 → 若全數占用為 17.4 ÷ 5 ÷ 0.3＝11.6／MW-IT·年（下限：占用越少單價越高）；落在低／高區間內，區間不改。不拆 GPU、機房、電力等成分（公司未揭露，清單 X19）,
+p_long,9.7,US$M／MW·年,Analogy,,,IREN 新聞稿 2025-11-03：$9.7bn ÷ 5 年 ÷ 200 MW（critical IT load；全套 GPU 雲端服務；含 20% 預付）,,對照：IREN–Microsoft GB300 五年約的每 MW 年收入（v0.7.0 起不進基準）,別家公司的合約，只作對照；In 頁 p_src＝0 時重現 v0.6.2 的算法,
 p_spot,2.82,US$／GPU-hr,Verified,,,Silicon Data H100 Index（2026-10-06）,,現貨價格證據：H100 Silicon Data 指數,沿用 v0.3.1,
-od_share,0.1,%,Assumed,0.0,0.2,公司未揭露長約／隨需比例（找不到）；Oracle 以 take-or-pay 大型容量合約為主,,隨需（現貨）占計費產能比例,沿用 v0.3.1 pricing.anchorMultiple.onDemandShare,
-k_long,=p_long/he_gb300,x,Derived,=p_long_lo/he_gb300,=p_long_hi/he_gb300,契約第 4 條預設解讀：長約以略低於打平租金換取預付與五年確定性,,長約定價倍數 k_長約（＝長約價 ÷ GB300 持有成本）,Oracle–OpenAI 合約隱含 k 約 1.22（4.5 GW 視為 IT）／1.47（視為設施），金額未經證實，只作敏感度,
+od_share,0.02,%,Derived,0.0,0.05,Q2 FY27 公司簡報：98% 的 AI 產能已簽約（Interested-party）→ 餘 2%,,隨需（現貨）占計費產能比例（只套在新增產能）,v0.7.0；v0.6.2 為 10%（Assumed），高估現貨高價的占比,
+k_long,=p_long/he_gb300,x,Derived,,,v0.6.2 以前的基準,,舊法：長約定價倍數（＝IREN 長約價 ÷ GB300 持有成本；只供 p_src＝0）,只作對照,
 k_spot,=p_spot/gh_h100,x,Derived,,,H100 現貨指數 ÷ H100 每 GPU 小時持有成本,,現貨定價倍數 k_現貨,—,
-k_mix,=od_share*k_spot+(1-od_share)*k_long,x,Derived,,,k＝隨需占比 × k_現貨 ＋（1 − 隨需占比）× k_長約,,定價倍數 k（隨需占比加權）,每 MW 年收入＝在役世代加權 IF_HoldEcon × k；不以 Oracle 營收、RPO、指引反推,
-k_adj,1.0,x,Assumed,0.9,1.2,敏感度：k ×0.9／×1.2（1.2 約當 Oracle 自身合約隱含 k 1.22）,,k 調整係數（敏感度用；基準 1）,—,
+k_mix,=od_share*k_spot+(1-od_share)*k_long,x,Derived,,,k＝隨需占比 × k_現貨 ＋（1 − 隨需占比）× k_長約,,舊法：定價倍數 k（隨需占比加權；只供 p_src＝0）,每 MW 年收入＝在役世代加權 IF_HoldEcon × k；不以 Oracle 營收、RPO、指引反推,
+k_adj,1.0,x,Assumed,0.9,1.2,敏感度 ×0.9／×1.2；只乘評價日之後的收入，不乘已實現的上半年,,新增產能每 MW 年收入的調整係數（敏感度用；基準 1）,—,
 lam,0.35,%,Assumed,0.2,0.5,沿用 v0.3.1 defaults.lambda；外部依據：未找到,,成長型資本支出提前比例 λ（次期新增產能的設備在本期付款）,Sens 20%／50%（v0.4.7）；可證偽指標：10-Q 在建工程（CIP）÷ 次年新增產能的資本支出,
 lease_unc,263.0,US$B,Interested-party,,,Oracle FY27 Q2 10-Q（2026-12-15；SEC 0001193125-26-497485） 附註 Leases（oracle/data/oracle_facts_20261215.json lease.uncommenced.fy27q2）,,未起租租賃承諾（未折現；FY27Q2 末）,FY27Q3 至 FY2029 起租、期限 15–19 年（Q1 10-Q 為 288、FY27Q2 起租）,source
 lease_unc_q1,288.0,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 6（oracle/data/oracle_facts_20261007.json lease.uncommenced.fy27q1）,,未起租租賃承諾（未折現；FY27Q1 末，只供推算 Q2 已起租額）,v0.6.2 新增；v0.6.1 以前即 lease_unc,source
@@ -37,7 +49,7 @@ lease_on,=oplease_q1+finlease_q1,US$B,Interested-party,,,Oracle FY27 Q2 10-Q（2
 lease_r,0.057,%,Verified,,,Oracle FY2026 10-K（2026-06-22；附註 13 分部） 營業／融資租賃加權平均折現率 5.7%,,租賃折現率,沿用 v0.3.1,source
 oplcost_q1,1.318,US$B,Interested-party,,,Oracle FY27 Q2 10-Q（2026-12-15；SEC 0001193125-26-497485）（oracle/data/oracle_facts_20261215.json lease.opCost.fy27q2）,,營業租賃費用（Q2 FY27；鍵名沿用）,H1 2.419；Q1 1.101,source
 rent_on,=oplcost_q1*4,US$B,Derived,,,Oracle FY27 Q2 10-Q（2026-12-15；SEC 0001193125-26-497485） 營業租賃費用 1.318 × 4,,在帳租約年租金（營業租賃費用年化；算槓桿用）,已含在各分部成本內，只用於調整後槓桿,source
-gna0,0.2,%,Assumed,0.1,0.3,公司未揭露 OCI 的 AI／非 AI 拆分（不存在）；FY24 OCI（AI 規模化前）年增約 50%（含早期 AI）,,OCI 其他（非 AI）年增：FY2027,Q1 FY27 的非 AI 部分為殘差（Thesis 頁 C 欄），v0.3.1 非 AI 占比區間 12–30%,
+gna0,=(rev_cg_q1*(1-ai_shr)*g_core+(q1_oci-rev_cg_q1)*0.2)/(q1_oci-rev_cg_q1*ai_shr),%,Derived,0.2,0.63,加權：公司說「不含 GPU 的核心運算與儲存」年增 63%（Q2 FY27 法說，Interested-party），只套在 CPU 那一塊；其餘非 AI 雲端維持 20%（Assumed）。低＝全部 20%；高＝全部 63%,,OCI 其他（非 AI）年增：FY2027,v0.7.0；v0.6.2 為 20%（10–30%）。檢查建議整塊用 63%，但那句話只講核心運算與儲存，不含資料庫等,
 gnaLT,0.08,%,Assumed,0.05,0.12,一般 IaaS 長期成長,,OCI 其他（非 AI）年增：FY2032（線性收斂）,—,
 m_hw,=Q!L17/Q!L8,%,Derived,,,"Oracle FY2026 10-K（2026-06-22；附註 13 分部）：FY2026 硬體分部利潤 2,017 ÷ 營收 3,084",,Hardware 分部利潤率,Q1 FY27 為 58.4%,source
 m_svc,=Q!L18/Q!L9,%,Derived,,,"Oracle FY2026 10-K（2026-06-22；附註 13 分部）：FY2026 服務分部利潤 1,533 ÷ 營收 5,743",,Services 分部利潤率,Q1 FY27 為 31.5%,source
@@ -56,7 +68,7 @@ nonai_dep_q,=dep_fy24/4,US$B,Derived,,,Oracle FY2026 10-K（2026-06-22；附註 
 cip_q1,48.546,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.cip.fy27q1）,,在建工程（FY27Q1 末；視為 AI 設備，FY27 Q2–Q4 起投入使用）,判斷：Q1 末之前的支出不是已在 Q1 折舊內，就是在建工程,source
 capex_h1,59.324,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 現金流量表六個月（cf.capex.h1fy27）；Q2 30.825,,資本支出（FY27 上半年 H1）,FY27 全年＝H1 實績＋H2 模型（指引 90–95 不變，下半年隱含 30.7–35.7）,
 cip_q2,48.796,US$B,Verified,,,"Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485） 附註 Property, Plant and Equipment：Construction in progress 48,796 百萬美元（2026-11-30；2026-05-31 為 39,973）；v0.6.0 以投入資本守恆推估 54.88（Thesis 頁推估列保留作對照）",,在建工程（FY27Q2 末；10-Q 原值，視為 AI 設備，FY27 H2 起投入使用）,v0.6.1：改用 10-Q 原值；Thesis 頁守恆推估列保留作對照（推估 54.88 比原值高 6.1，代表 Q2 轉入在役或非 AI 的部分多於推估）；v0.6.0 判斷題 J8 的推估作廢,
-nonai_cx,0.08,%,Assumed,0.05,0.12,FY2024 資本支出 6.866 ÷ 營收 52.961＝13%（含早期 OCI 擴建）,,非 AI 資本支出 ÷ 非 AI 營收,非 AI 折舊另以 FY2024 水準隨非 AI 營收等比例（不隨本參數變動）,
+nonai_cx,0.13,%,Verified,0.08,0.15,FY2024（AI 規模化前）實績：資本支出 6.866 ÷ 營收 52.961＝13.0%（10-K）,,非 AI 資本支出 ÷ 非 AI 營收,v0.7.0；v0.6.2 為 8%（Assumed，比自己的實績低）。實績含早期雲端擴建，所以低值仍留 8%；非 AI 折舊另以 FY2024 水準隨非 AI 營收等比例,
 capex_g27,92.5,US$B,Interested-party,90,95,Q2 FY27 新聞稿重申 FY27 資本支出 90–95、淨現金資本支出約 70（Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）；Q1 法說同值）,,FY2027 資本支出（公司指引中點）,C10：近期以實績＋公司指引為錨；FY2028 起由命題推導；H1 實績 59.324 → 下半年隱含 30.7–35.7,source
 prepay_cov,0.243,%,Derived,0.222,0.37,FY27 指引：資本支出 90–95、淨現金資本支出 ≤70 → 22.2–26.3% 中點（沿用 v0.3.1 defaults.prepay.capexCover）,,客戶出資覆蓋比（預付 ÷ AI 資本支出）,高＝Q1 實際 37.0%；H1 實際 11.867 ÷ H1 資本支出 59.324＝20.0%（Q2 只 0.504）；Q2 新聞稿：公司預計遞延前期現金支出約 110（客戶預付 40、客戶自備硬體 45、供應商融資 25；Recon B3 驗證列，判斷題 J4）,
 prepay_open,16.459,US$B,Derived,,,FY26 4.592 ＋ Q1 FY27 11.363 ＋ Q2 FY27 0.504（Q2 新聞稿淨現金資本支出表 Customer prepayments；oracle/data/oracle_facts_20261215.json cf.prepaySFC.fy27q2）,,客戶預付（重大財務組成）累計現金（FY27Q1 末）,5 年認列為非現金營收（自營運現金扣除）,source
@@ -136,3 +148,15 @@ gi_fcf29,30.0,US$B,Interested-party,,,Oracle 投資人日新聞稿（2026-10-28�
 gi_nd29,3.5,x,Interested-party,,,Oracle 投資人日新聞稿（2026-10-28，investor.oracle.com；二手轉載 StockTitan 同文）：net debt to adjusted EBITDA below 3.5x in FY29,,投資人日：FY2029 淨負債 ÷ 調整後 EBITDA 目標（上限）,—,source
 gi_rev30,225.0,US$B,Interested-party,,,Oracle 投資人日新聞稿（2026-10-28，investor.oracle.com；二手轉載 StockTitan 同文）：$225B+ in FY30（FY26–FY30 年複合成長 35% 以上；與 2025-10 分析師日相同）,,投資人日：FY2030 總營收目標（下限）,另：FY30 非 GAAP 營業利益率 ≥40%、非 GAAP EPS ≥21；FY27 營收 ≥90、非 GAAP EPS 8.10 重申；資本支出 FY27–FY28 見頂、FY29 下降（無金額）,source
 tp_v031,84.2,US$,Derived,77.4,91.9,oracle/legacy_v0.3 交接檔 v0.3.1：保守 77.4／基準 84.2／積極 91.9（賣出）,,v0.3.1 基準目標價（加權）,只作對照，不進模型（只被 Recon 引用）；Recon v0.4 vs v0.3.1,
+p_src,1,—,Assumed,0,,判斷：公司自己的合約優先於別家合約,,每 MW 年收入來源（1＝Oracle 自己的營收與 RPO；0＝v0.6.2 舊法：借 IREN–Microsoft 合約）,舊法結果見 Sens 頁,
+rev_cg_q1,6.5,US$B,Interested-party,,,Q1 FY27 財報簡報（oracle/data/oracle_facts_20261007.json rev.cpuGpu.fy27q1）：$6.5 billion，年增 151%,,公司揭露：CPU 與 GPU 營收（Q1 FY27，單季）,占 OCI 7.388 的 88%；公司沒有定義，也沒有再拆 GPU,
+ai_shr,0.87,%,Assumed,0.78,0.95,公司未拆分（找不到）。基準讓 Q1 非 AI 雲端占 OCI 約 23%，落在原模型 12–30% 區間中段,,CPU 與 GPU 營收中 AI 算力的占比,低高值對應非 AI 占比約 31%／16%,
+p_old,=rev_cg_q1*4*ai_shr/((mw_fy26+mw_q1)/2*u_bill)*1000,US$M／MW·年,Derived,,,CPU 與 GPU 營收年化 × AI 占比 ÷（平均在役 × 計費比例）,,既有機隊每計費 MW 年收入（Q1 FY27 實績換算）,用在 FY27 Q1 末以前已連網的 MW。巧合地接近 IREN 的 9.70，但這是 Oracle 自己的營收,
+g_core,0.63,%,Interested-party,,,"Q2 FY27 法說逐字稿（公司）：core compute and storage business, excluding GPU workloads, grew 63%",,公司揭露：不含 GPU 的核心運算與儲存年增,只用於 gna0 的加權,
+rpo_3760,0.33,%,Interested-party,,,Oracle FY27 Q2 10-Q 附註 Revenue Recognition：≤12 個月 15%、13–36 個月 39%、37–60 個月 33%、其後 13%,,RPO 中 37–60 個月認列的比例,這一段（2029-12～2031-11）是已簽站點全部上線之後，最能反映滿載時的合約年額,
+rpo_na,=67.9*0.1,US$B,Assumed,,,AI 大約之前的 RPO 為 67.9（2023-05-31 10-K，SEC XBRL），假設一成落在 37–60 個月,,RPO 37–60 個月桶中非 AI 雲端合約的金額（兩年合計）,影響小：改成兩成時推得價格少約 0.6,
+p_rpo,=((rpo*rpo_3760-rpo_na)/2-mw_q1*u_bill*p_old/1000)/((cap_B-mw_q1)*u_bill)*1000,US$M／MW·年,Derived,,,（37–60 個月 RPO 年額 − 非 AI − 既有機隊）÷（已簽上限 − 既有）計費 MW；RPO 638、33% 出自 10-Q,,來源一：公司 RPO 推得的新增產能每計費 MW 年收入,MW 端是推估，不是公司揭露；假設既有機隊到時按原價續約（公司稱續約溢價 20%，未採用）,
+p_rpo_lo,=(rpo*rpo_3760-rpo_na)/2/(cap_B*u_bill)*1000,US$M／MW·年,Derived,,,同上，不扣既有機隊、除以全部計費 MW,,來源一的保守讀法：新舊產能同一價格,當作低值,
+p_oai,=oai_annual/4.5,US$M／MW·年,Interested-party,,,"WSJ 轉述（The Register 2025-09-11）：約 3,000 億美元、5 年、4.5 GW；兩家公司都沒有證實",,來源二：媒體報導的 OpenAI 合約每 MW 年收入,與來源一並列，不進基準。電力口徑未明：若 4.5 GW 是設施口徑，換成 IT 為下一列,
+p_oai_hi,=p_oai*1.2,US$M／MW·年,Derived,,,同上 × 1.2,,來源二若 4.5 GW 為設施口徑（÷ PUE 1.2）,當作高值,
+p_new,=p_rpo,US$M／MW·年,Derived,=p_rpo_lo,=p_oai_hi,基準＝來源一（公司自己的 RPO）；低＝來源一的保守讀法；高＝來源二的設施口徑讀法,,採用：新增產能每計費 MW 年收入（FY27 Q1 末以後連網的 MW 與汰換後的設備）,兩個來源相差約 3%。全期持平，不因換成 VR200 而調高；合約五年後能否維持這個價格沒有證據,
