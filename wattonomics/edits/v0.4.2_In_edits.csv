@@ -1,0 +1,24 @@
+﻿key,col,old,new,source,reason
+gocf_orcl,L,55.949761,56.742626,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gocf_orcl,M,68.879705,73.820132,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gocf_orcl,N,68.532348,79.539591,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gocf_orcl,O,72.880836,89.687407,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gocf_orcl,P,78.64246,95.563803,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gocf_orcl,Q,96.024399,115.746886,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcapai_orcl,L,87.459238,84.852376,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcapai_orcl,M,81.089768,63.277877,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcapai_orcl,N,32.35743,5.632679,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcapai_orcl,O,14.035418,15.442774,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcapai_orcl,P,17.45917,18.959745,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcapai_orcl,Q,62.874208,70.224759,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gnai_orcl,L,5.040762,7.647624,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gnai_orcl,M,5.371891,8.268673,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gnai_orcl,N,5.709383,8.927114,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gnai_orcl,O,6.042786,9.577377,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gnai_orcl,P,6.360704,10.161739,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gnai_orcl,Q,6.651485,10.620306,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcap_orcl,M,86.461659,71.54655,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcap_orcl,N,38.066814,14.559793,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcap_orcl,O,20.078204,25.020152,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcap_orcl,P,23.819874,29.121484,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
+gcap_orcl,Q,69.525693,80.845065,SRC_GL_314（oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx）,Oracle v0.7.0 寫回（import_gap_models.py --only orcl；上游值換新）
