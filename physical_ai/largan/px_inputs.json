@@ -43,6 +43,16 @@
      "symbol": "2382.HK",
      "anchor_close": 58.5,
      "text": "58.5"
+    },
+    {
+     "symbol": "HKD=X",
+     "anchor_close": 7.8426,
+     "text": "7.8426"
+    },
+    {
+     "symbol": "CNY=X",
+     "anchor_close": 6.6665,
+     "text": "6.6665"
     }
    ]
   },
@@ -110,6 +120,16 @@
      "symbol": "2382.HK",
      "anchor_close": 58.5,
      "text": "58.5"
+    },
+    {
+     "symbol": "HKD=X",
+     "anchor_close": 7.8426,
+     "text": "7.8426"
+    },
+    {
+     "symbol": "CNY=X",
+     "anchor_close": 6.6665,
+     "text": "6.6665"
     }
    ]
   },
@@ -181,6 +201,38 @@
    "symbol": "3406.TW",
    "anchor": 648.0,
    "anchor_close": 648.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E127",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2382.HK",
+     "anchor_close": 58.5,
+     "text": "58.5"
+    },
+    {
+     "symbol": "011070.KS",
+     "anchor_close": 267500.0,
+     "text": "267500"
+    },
+    {
+     "symbol": "3406.TW",
+     "anchor_close": 648.0,
+     "text": "648"
+    },
+    {
+     "symbol": "HKD=X",
+     "anchor_close": 7.8426,
+     "text": "7.8426"
+    },
+    {
+     "symbol": "CNY=X",
+     "anchor_close": 6.6665,
+     "text": "6.6665"
+    }
+   ]
   }
  ]
 }

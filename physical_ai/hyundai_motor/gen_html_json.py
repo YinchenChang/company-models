@@ -129,7 +129,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[va(k), vv(k, "B", f)] for k, f in (("paips", "n0"), ("paish", "p1"), ("paiw", "p1"), ("pairng", "n0"), ("pairev", "p2"), ("indsh", "p1"), ("mul", "x1"), ("pe", "x1"), ("pe1", "x1"), ("pe0", "x1"), ("ncps", "n0"), ("pd2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：本業同業倍數、金融倍數與估值輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("pe_mob", "n2"), ("pe_den", "n2"), ("pe_toy", "n2"), ("pe_gm", "n2"), ("pe_ford", "n2"), ("pe_med", "n2"), ("ev_mob", "n2"), ("ev_den", "n2"), ("ev_kia", "n2"), ("evx_med", "n2"), ("kia_px", "n0"), ("kia_sh", "n1"), ("kia_dps", "n0"), ("pefin_B", "n1"), ("rel_k", "n2"), ("nc_ind", "n0"), ("mi_v", "n0"), ("hold_disc", "p0"), ("bd_own", "p0"), ("bd_tx", "n0"), ("mot_own", "p0"),
+              (("pe_mob", "n2"), ("pe_den", "n2"), ("pe_toy", "n2"), ("pe_gm", "n2"), ("pe_ford", "n2"), ("pe_med", "n2"), ("ev_mob", "n2"), ("ev_den", "n2"), ("ev_kia", "n2"), ("pe_kia", "n2"), ("evx_med", "n2"), ("kia_px", "n0"), ("kia_sh", "n1"), ("kia_dps", "n0"), ("pefin_B", "n1"), ("rel_k", "n2"), ("nc_ind", "n0"), ("mi_v", "n0"), ("hold_disc", "p0"), ("bd_own", "p0"), ("bd_tx", "n0"), ("mot_own", "p0"),
                ("sh_v", "n2"), ("sh_c", "n2"), ("pref_k", "n2"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"))]}]}
 
 RV0 = find(RC, "反解目標")

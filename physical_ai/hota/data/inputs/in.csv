@@ -43,8 +43,8 @@ t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（�
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,,
 w_pb,0.5,x,Assumed,0.0,1.0,公司虧損，本益比法不適用；P/B 法偏高（同業有獲利、和大 ROE 為負），EV／營收法偏低（不看利潤率、受高負債放大）；兩法各半,,Comparable 內 P/B 法的權重（其餘為 EV／營收法）,低＝只用 EV／營收法、高＝只用 P/B 法,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺和大對同業同期歷史倍數比值）,,相對倍數調整係數,本專案統一口徑；第 10 節第 18、47 條：列為承重輸入,
-evs_sha,0.51,x,Interested-party,,,stockanalysis.com 各同業統計頁（資料商；讀取 2026-11-29；各頁資料日不同）：頁面 EV／營收 0.51（報價日未顯示）,,EV／營收：Schaeffler SHA0.DE（軸承、傳動、致動器）,收盤檔有 SHA0.DE 4.83 歐元，但頁面報價日未取得，無法換算；P/B 頁面無值（未進 P/B 中位數）,source
-pb_med,"=MEDIAN(pb_shh,pb_zdl,pb_nxt,pb_hiwin,pb_tuopu)",x,Derived,=pb_nxt,=pb_tuopu,5 家中位數；少於約 8 家不做迴歸,,同業 P/B 中位數（5 家；進 Comparable）,低＝耐世特（純汽車零件）；高＝拓普。同業多含機器人題材定價且有獲利，和大 ROE 為負，本法偏高,
+evs_sha,=(944.88*4.83+6482+1091+362+125+158-2277)/(23492-17672+17481),x,Derived,,,stockanalysis.com 各同業統計頁（資料商；讀取 2026-11-29；各頁資料日不同）：頁面 EV／營收 0.51（報價日未顯示）,,EV／營收：Schaeffler SHA0.DE（軸承、傳動、致動器）,股數 944.88 百萬為資料商值，乘 SHA0.DE 2026-11-20 收盤 4.83；退休金負債未取得、未計入。資料商頁面 EV／營收 0.51（報價日未顯示）只作對照；P/B 頁面無值，未進 P/B 中位數,source
+pb_med,"=MEDIAN(pb_shh,pb_zdl,pb_nxt,pb_hiwin,pb_tuopu)",x,Derived,=pb_nxt,=pb_shh,5 家中位數；少於約 8 家不做迴歸,,同業 P/B 中位數（5 家；進 Comparable）,低＝耐世特（純汽車零件）；高＝雙環傳動（汽車齒輪）。同業多含機器人題材定價且有獲利，和大 ROE 為負，本法偏高,
 evs_med,"=MEDIAN(evs_shh,evs_zdl,evs_nxt,evs_hiwin,evs_tuopu,evs_sha)",x,Derived,=evs_nxt,=evs_hiwin,6 家中位數,,同業 EV／營收中位數（6 家；進 Comparable）,低＝耐世特；高＝上銀,
 pb_self,=px/(eq_q3/sh_v),x,Derived,,,現價 ÷（推算的 9 月底母公司權益 ÷ 股數）,,和大現行 P/B（現價 ÷ 2026-09-30 每股淨值）,只作對照，不進模型,
 evs_self,=(px*sh_v+nd_v+nci_v)/(1248.557+1193.41+1161.807+1232.985),x,Derived,,,"（市值＋淨負債＋非控制權益）÷ 2025Q4–2026Q3 營收 4,836.8（玩股網 和大季損益表（2025Q1–2026Q3；單位千元）https://www.wantgoo.com/stock/1536/financial-statements/income-statement）",,和大現行 EV／營收（近四季）,只作對照，不進模型,source

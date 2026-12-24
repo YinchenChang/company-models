@@ -60,10 +60,10 @@ pe_lin,=MEDIAN(Comps!F5:F10),x,Derived,=Comps!F6,=Comps!F10,Comps 頁 6 家（�
 pe_rob,=MEDIAN(Comps!F12:F14),x,Derived,=Comps!F13,=Comps!F14,Comps 頁 Fanuc、安川、哈默納科，全部換算到最新收盤,,機器人同業前瞻 P/E 中位數,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺上銀對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,,
 dcf_w,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋分部加總 50%,,DCF 權重（其餘為 Comparable）,,
-mg_A,=Hist!J{opq3}/Hist!J{revq3}-Hist!J{op}/Hist!J{rev},pt,Derived,,,稼動率高檔延續（3Q26 單季水準）,,情境 A：分部利益率加減（＝3Q26 營業利益率 − 9M26）,,
+mg_A,=Hist!J{opq3}/Hist!J{revq3}-Hist!J{op}/Hist!J{rev}-one_q3,pt,Derived,,,稼動率高檔延續（3Q26 單季水準，扣一次性 one_q3；與情境 B、4Q26 同口徑）,,情境 A：分部利益率加減（＝3Q26 營業利益率 − 一次性 − 9M26）,,
 mg_B,0.0,pt,Assumed,,,9M26 水準持平,,情境 B：分部利益率加減,,
-mg_C,=Hist!D{op}/Hist!D{rev}-Hist!J{op}/Hist!J{rev},pt,Derived,,,稼動率回到 FY2025 水準,,情境 C：分部利益率加減（＝FY2025 營業利益率 − 9M26）,,
+mg_C,=Hist!H{op}/Hist!H{rev}-Hist!J{op}/Hist!J{rev},pt,Derived,,,"稼動率回到 1Q26 水準（2026 年最差的一季，9.9%；當季營收年化 25,517 百萬元，低於情境 C 每一年的營收）",,情境 C：分部利益率加減（＝1Q26 營業利益率 − 9M26）,,
 one_q3,0.011,%,Interested-party,0.006,0.011,優分析 2026-11-10 上銀法說 Q3（https://uanalyze.com.tw/articles/3895158844）：美國子公司關稅退稅約 0.6 個百分點、人民幣升值約 0.5 個百分點,,3Q26 營業利益率中的一次性與匯率因素,,source
-mgn_A,0.0,pt,Assumed,,,情境 A 已全期用 3Q26 單季水準（mg_A），不重複加,,情境 A：FY2027–28 近期利益率另加,,
+mgn_A,0.0,pt,Assumed,,,情境 A 已全期用 3Q26 扣一次性水準（mg_A），不重複加,,情境 A：FY2027–28 近期利益率另加,,
 mgn_B,=(Hist!J{opq3}/Hist!J{revq3}-Hist!J{op}/Hist!J{rev})-one_q3,pt,Assumed,0.0,=Hist!J{opq3}/Hist!J{revq3}-Hist!J{op}/Hist!J{rev},＝3Q26 營業利益率 17.8% − 一次性 1.1pt − 9M26 14.1%。依據：接單到 2027 年中、研磨級滾珠螺桿交期 6.5 個月以上、可挑毛利較佳訂單（優分析 2026-11-10 上銀法說（https://uanalyze.com.tw/articles/3706058865））；FY2024 8.4%、FY2025 6.8%，故不假設永久維持,,情境 B：FY2027–28 近期利益率另加（FY2029 起線性退回 0，FY2032 回到 9M26 水準）,,source
 mgn_C,0.0,pt,Assumed,,,情境 C 假設循環反轉，不加,,情境 C：FY2027–28 近期利益率另加,,

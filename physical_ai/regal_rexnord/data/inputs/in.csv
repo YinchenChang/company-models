@@ -47,8 +47,8 @@ ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC；高案 +5pt,,RONIC − WACC,
 wacc_adj,0.0,pt,Assumed,-0.01,0.02,,,WACC 調整（只用於 Sens：−1pt／＋2pt）,高案＋2 個百分點為評等穩健性檢查,
 dps_tgt,=dps,US$,Assumed,,,,,評價日到目標時點之每股股利,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
-w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,同業僅 3 家，Comparable 可信度低，權重區間含 0.3,
-rel_k,1.0,x,Assumed,0.79,,1.00（未調整：缺 RRX 對同業歷史相對倍數）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入。低案 0.79＝現價 ÷ 模型 FY2027 調整後 EPS 對同業中位數的現行折價（Derived），代表折價不收斂,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,同業 7 家、可比性有限，權重區間 0.3–0.7,
+rel_k,1.0,x,Assumed,0.78,,1.00（未調整：缺 RRX 對同業歷史相對倍數）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入。低案 0.78＝現價 ÷ 模型 FY2027 調整後 EPS 對同業中位數的現行折價（Derived），代表折價不收斂,
 pe_med,"=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_etn,pe_su,pe_nvt,pe_hubb)",x,Derived,15.0,23.0,7 家中位數：日本自動化 3 家＋歐美電氣設備 4 家（資料中心配電，與 AMC 開關櫃、E-Pod 同一需求）；純工業傳動同業（Timken、Gates、Parker 等）收盤與共識 EPS 未取得，未納入,,同業前瞻 P/E 中位數（7 家；進 Comparable）,低、高為 Assumed（約 ±20%）；同業槓桿低於 RRX（淨負債約 3 倍 EBITDA），中位數可能偏高；少於約 8 家不做迴歸,
 pe_self,=px/g26_adj,x,Derived,,,現價 ÷ 10.75；公司調整後口徑，與 Comparable 的自定義調整 EPS 不同,,RRX 現行前瞻 P/E（現價 ÷ 公司調整後 EPS 指引中點）,只作對照，不進模型,
 cons_tp,231.1,US$,Interested-party,,,Fox Business RRX 報價頁（2026-10-23 更新；資料商）https://www.foxbusiness.com/quote?stockTicker=RRX,,賣方平均目標價（13 位；2026-10-23 頁面，第 3 季財報前）,只作對照，不進模型；來源間差異大（另見 Google Finance 約 262，2026-07）,source
@@ -59,3 +59,4 @@ ep_opx,0.05,%,Assumed,0.03,0.08,未揭露；大型專案、單一客戶，低於
 iepa26,46.6,US$M,Verified,,,公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm：9M 46.6（每股 0.58）,,FY2026 一次性：IEEPA 關稅退款淨利益（不延續到 FY2027 毛利率）,從 FY2027 起的毛利率基期扣除；原模型把退款當成永久毛利,source
 pens_v,93.7,US$M,Verified,,,公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm：Pension and other post-retirement benefits 93.7,,退休金與退休後福利負債,DCF 淨負債扣除；原模型漏列,source
 rev26_g,6220.0,US$M,Interested-party,,,公司 2026 年第 3 季法說會逐字稿（2026-11；roic.ai）https://www.roic.ai/quote/RRX/transcripts/2026-year/3-quarter,,公司第 3 季法說：FY2026 全年營收約（62.2 億美元、成長約 4.8%）,只作對照，不進模型,source
+onecost26,=0.26*66.8/(1-0.22),US$M,Derived,0.0,68.0,公司 8-K 附件：2026 年第三季財報新聞稿（2026-11-03）https://www.sec.gov/Archives/edgar/data/0000082811/000008281126000236/a3q2026earningsannouncement.htm：FY2026 指引調節表每股（稅後）交易與相關費用 0.21＋執行長交接 0.03＋資產處分損失 0.02＝0.26,,FY2026 一次性營業費用（併購交易、執行長交接、資產處分損失；FY2027 起不延續）,FY2027 起營業費用基期扣除；× 66.8 百萬股 ÷（1 − 22%）換成稅前約 22。高案 68＝重組費（每股 0.53，約 45）也不再發生；重組費可能年年有，基準不扣,source

@@ -22,7 +22,7 @@ IN = {I.cell(r, 1).value: r for r in range(1, I.max_row + 1) if isinstance(I.cel
 def inr(k): return IN[k]
 
 LAB = dict(dem="線 6 光達需求量（百萬顆；基準）", dm="情境需求乘數", shr="禾賽涵蓋率（出貨量 ÷ 線需求）", ship="禾賽光達出貨量（百萬顆）", asp="光達 ASP（RMB／顆）",
-           aspu="光達 ASP（US$／顆；按 2026-11-20 匯率）", lid="光達營收（出貨量 × ASP）", sgi="策略成長業務營收（致動模組等）", prod="產品營收", svc="服務營收", rev="營收",
+           aspu="光達 ASP（US$／顆；按 In 頁匯率）", lid="光達營收（出貨量 × ASP）", sgi="策略成長業務營收（致動模組等）", prod="產品營收", svc="服務營收", rev="營收",
            chk1="檢查：光達＋策略成長業務 − 產品營收（應為 0）", chk2="檢查：分部合計 − 合併營收（應為 0）", gr="營收年增率", cgl="營業成本：光達", cgs="營業成本：策略成長業務",
            cgv="營業成本：服務", cogs="營業成本", gp="毛利", gm="毛利率", lgm="光達毛利率（模型推算；分業務毛利未揭露）", rd="研發費用", sm="銷售費用", ga="管理費用",
            oi="其他營業收益（政府補助等，淨額）", opex="營業費用合計（淨額）", op="營業利益", opm="營業利益率", nonop="業外收支（利息收入等）", pbt="稅前利益", tax="所得稅",
@@ -50,7 +50,7 @@ VT = dict(dcfr="DCF 情境價值推到 12 個月後", nct="目標時點淨現金
           a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻", a3="上檔三段歸因：相對倍數調整貢獻",
           cash="現價隱含：每 ADS 淨現金（評價日淨現金 ÷ ADS 數 ÷ 匯率；US$）", mkt="現價隱含：營運業務 EV（市值 − 淨現金，RMB M）",
           pd2="期間：持有（股價日 → 目標價時點，年）", wk="WACC／ke／g／RONIC", evs="隱含 EV／營收：加權目標價隱含 EV ÷ 情境 B FY2027 營收",
-          evs2="現行 EV／TTM 營收（禾賽）÷ 同業中位數")
+          evs2="現行 EV ÷ 近四季毛利（禾賽）÷ 同業中位數")
 VR = {k: find(V, t) for k, t in VT.items()}
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 def iv(k, f=""): return f"@In!E{inr(k)}" + (f"|{f}" if f else "")
@@ -60,7 +60,7 @@ def nourl(sh, coord, f=""):
     return "（出處含網址，見 xlsx）" if isinstance(v, str) and "http" in v else f"@{sh}!{coord}" + (f"|{f}" if f else "")
 
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（RMB M）", dd="負債 D（RMB M）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金（2026-09-30）＝現金準備 − 債務與租賃（RMB M）").items()}
+                                       nc="淨現金（2026-09-30）＝現金準備 − 銀行借款（RMB M）").items()}
 DB = find(D, "情境 B（基準）")
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值（RMB M）", psv="每 ADS 價值（評價日；US$）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t；US$／ADS）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每 ADS 價值（推到 12 個月後）").items()}
@@ -123,7 +123,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 美元（DCF ", vv("dcf", "B", "n2"), "、Comparable ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 美元上檔 ", vv("up", "B", "sp1"),
          "；估值評等", vv("rt"), "、投資建議", vv("rec"), "。情境 A／B／C 目標價 ", vv("tps", "B", "n2"), "／", vv("tps", "C", "n2"), "／", vv("tps", "D", "n2"), "。"],
-        ["市場定價：每 ADS 淨現金 ", vv("cash", "B", "n2"), " 美元，現價隱含營運業務 EV ", vv("mkt", "B", "n0"), " 百萬人民幣；禾賽 EV／TTM 營收約為同業中位數的 ", vv("evs2", "B", "n2"), " 倍。"],
+        ["市場定價：每 ADS 淨現金 ", vv("cash", "B", "n2"), " 美元，現價隱含營運業務 EV ", vv("mkt", "B", "n0"), " 百萬人民幣；禾賽 EV ÷ 近四季毛利約為同業中位數的 ", vv("evs2", "B", "n2"), " 倍。"],
         ["出貨量（情境 B）：FY2030 ", vv("pen30", "C", "n1"), " 百萬顆、FY2032 ", vv("pen35", "C", "n1"), " 百萬顆；營業利益率 FY2030 ", vv("gpm30", "C", "p1"), "。情境 C 營業利益率 FY2030 ", vv("gpm30", "D", "p1"), "。"],
         ["現金：現金準備遠高於最低流動資金，三情境皆無資金缺口（情境 C 最低 ", vv("liqmin", "D", "n0"), " 百萬人民幣）。"],
         "@README!A7"]},
@@ -150,12 +150,12 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n0"), ("eq", "n0"), ("psv", "n2"), ("d12", "n2"), ("tvsh", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("tv", "n0"), ("pvtv", "n0"), ("alt", "n2"))]
-             + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n1"), ("liq_v", "n1"), ("debt_v", "n0"), ("fx", "n4"))]
+             + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n1"), ("liq_v", "n1"), ("debt_v", "n0"), ("lease_v", "n1"), ("sh_b", "n1"), ("fx", "n4"))]
              + [[f"@DCF!A{DK['nc']}", f"@DCF!B{DK['nc']}|n1", "", ""], [f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n1", "", ""]]},
     {"type": "table", "caption": "上檔三段歸因與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("cash", "n2"), ("mkt", "n0"), ("pd2", "n2"), ("evs", "x1"), ("evs2", "n2"), ("wk", ""))]},
-    {"type": "table", "collapse": True, "summary": "展開：同業 EV／營收與中位數（市值以收盤檔收盤價重算）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("ev_rs", "ev_oust", "ev_mbly", "ev_hzn", "ev_med", "gm_med", "ev_self")]},
+    {"type": "table", "collapse": True, "summary": "展開：同業 EV／營收、毛利率與 EV／毛利（市值以收盤檔收盤價重算）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("ev_rs", "ev_oust", "ev_mbly", "ev_hzn", "ev_med", "ev_self", "gm_rs", "gm_oust", "gm_mbly", "gm_hor", "gm_self", "egp_rs", "egp_oust", "egp_mbly", "egp_hor", "evgp_med")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -214,7 +214,7 @@ drivers = {"id": "drivers", "title": "驅動因子：線模型 需求 × 涵蓋�
     {"type": "h3", "text": "三、全公司（費用、現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": PH,
      "rows": PARM((("grd_B", "p0"), ("sm_p", "p1"), ("gga", "p0"), ("goi", "p0"), ("yld", "p1"), ("tax_w", "p0"), ("dil_g", "p1"), ("fc_wc", "p0"), ("cx_p26", "p0"), ("cx_p", "p0"),
-                   ("grd27", "p0"), ("gga27", "p0"), ("stub_fcf", "n0"), ("rel_k", "n2"), ("sh_x", "p0"), ("debt_v", "n0"), ("beta", "n3"), ("erp", "p1"), ("crp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0")))},
+                   ("grd27", "p0"), ("gga27", "p0"), ("stub_fcf", "n0"), ("rel_k", "n2"), ("sh_x", "p0"), ("lease_v", "n0"), ("beta", "n3"), ("erp", "p1"), ("crp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0")))},
     {"type": "table", "collapse": True, "summary": "展開：FY2026 錨點（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("rd_q4", "n0"), ("sm_q4", "n0"), ("ga_q4", "n0"), ("oi_q4", "n0"), ("nonop_q4", "n0"), ("sh26", "n1"), ("min_cash", "n0"))]}]}
 

@@ -1,4 +1,4 @@
-# Panasonic Holdings パナソニック（6752.T）個股模型 v0.1 — AI實體應用 Project（線 6 共用零組件：電池；線 2 智慧車：Tesla 交付）
+# Panasonic Holdings パナソニック（6752.T）個股模型 v0.2 — AI實體應用 Project（線 6 共用零組件：電池；線 2 智慧車：Tesla 交付）
 # 用法：python3 physical_ai/panasonic/build_panasonic.py   → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json，結尾跑各項核對與 HTML
 # 會計年度：3 月決算，IFRS。本模型 FY2026＝2026-04-01～2027-03-31（公司稱 FY2027、2027年3月期）；FY2025＝2026年3月期（最新實績）。金額：十億日圓（¥B）；股數：百萬股；EPS、股價：日圓。
 # 估值：第五批補充第 2 節＋第六批補充第 2 節「大型集團：分部估值併回集團」——實體 AI 分部＝能源事業的車用電池（含供應 Tesla）用自己的 DCF（Tesla 交付讀線 2；IRA 45X 單列並給區間）；
@@ -40,6 +40,8 @@ CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整（立場：中立彙整，但來源為賣方或公司）"
 SELL = "賣方分析師（立場：券商研究與交易關係）"
 OWN = "本專案其他個股模型（立場：內部估計，不是市場共識）"
+IRE = "Panasonic Energy 統合報告書 2026（公司年度；第 24 頁表 1：車用〔含 IRA〕與產業民生的營收、調整後營業利益，十億日圓；第 18–19 頁：FY3/29 產業民生超過 1 兆日圓、資料中心 950）https://www.panasonic.com/global/energy/sustainability/report/Integrated_report2026_print_en_S2_srategy.pdf"
+JPX = "公司 2026 年 3 月期決算短信（日文，2026-05-12，東證）https://www2.jpx.co.jp/disc/67520/140120260512524367.pdf"
 L2 = "physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx"
 L6 = "physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx"
 CLOSES = "physical_ai/data/closes2_20261109_20261120.csv"
@@ -80,6 +82,12 @@ CL = closes()
 for _l in open(os.path.join(ROOT, "physical_ai/data/closes4_20261109_20261120.csv")):
     _p = _l.strip().split(",")
     if len(_p) == 4 and _p[2] == "2026-11-20": CL.setdefault(_p[0], float(_p[3]))
+
+# 最新收盤：每週換價時由 build_with_px.py 提供；只用在同業倍數的敏感度低／高與說明文字。沒有提供時用 11-20 錨點
+NOW = dict(CL)
+if os.environ.get("WEEKLY_PX_FILE"):
+    import csv as _csv
+    NOW.update({r["symbol"]: float(r["close"]) for r in _csv.DictReader(open(os.environ["WEEKLY_PX_FILE"], encoding="utf-8"))})
 
 # ---------------- In 列 ----------------
 ROWS = []
@@ -131,11 +139,11 @@ for y in range(2026, 2033):
 inp("gwh_fy26", "北美車用電池出貨 FY2026（公司預測）", "GWh", 42.0, 46.0, 48.0, "Interested-party", K2N + "：FY2026 預測 46 GWh（未變；FY2025 實績 38.7；第 2 季 11.4，年增 16%）", "低／高為 Assumed", CO)
 inp("dc_fy26", "能源事業 DC Power Solutions 事業部（資料中心為主）FY2026 營收（公司預測）", "¥B", None, 550.0, None, "Interested-party",
     K2N + "：第 15 頁「Sales for data centers」FY2025 322、FY2026 預測 550（1.7 倍）；註腳「Sales of DC Power Solutions BU (including some non-data-center businesses)」", "只是產業與民生電池中的一個事業部，不是產業與民生全部", CO)
-inp("ic_oth", "產業與民生電池中 DC Power Solutions 以外（民生電池、一次電池等）營收（FY2025、FY2026 同值）", "¥B", 100.0, 150.0, 200.0, "Assumed",
-    "公司不揭露（未找到）；基準 150 使產業與民生 FY2026＝700（核對建議區間 650–750 的中點）", "低案 100 → 產業與民生 650、車用 791；高案 200 → 750、車用 691")
+inp("ic_oth", "產業與民生電池中 DC Power Solutions 以外（民生電池、一次電池等）FY2026 營收", "¥B", 273.0, 273.0, 347.0, "Interested-party",
+    IRE + "：公司 5 月預測產業民生 823；823 − 550 ＝ 273", "高案 347＝10 月能源營收上修（1,372 → 1,441，＋69）與四捨五入差全歸產業民生（合計 897）；10 月的拆分未找到", CO)
 inp("ic_fy26", "能源事業之產業與民生電池（含資料中心儲能）FY2026 營收（＝DC Power Solutions＋其他）", "¥B", None, "=dc_fy26+ic_oth", None, "Derived",
-    "dc_fy26＋ic_oth；車用＝能源分部預測 1,441 − 本列（Derived）", "敏感度由 ic_oth 帶動")
-inp("ic_m26", "產業與民生電池 FY2026 調整後營業利益率", "%", 0.08, 0.12, 0.16, "Assumed", "公司不揭露能源事業內的利益拆分（未找到）", "決定車用電池扣 IRA 前利益的起點（能源預測 200 − IRA − 本列 × 營收）")
+    "dc_fy26＋ic_oth＝823（公司 5 月預測，" + IRE + "）；車用＝能源分部 10 月預測 1,441 − 本列＝618（Derived；公司 5 月預測車用 544）", "敏感度由 ic_oth 帶動")
+inp("ic_m26", "產業與民生電池 FY2026 調整後營業利益率", "%", 0.14, 0.16, 0.17, "Interested-party", IRE + "：公司 5 月預測 132.0 ÷ 823.0 ＝ 16.0%；FY2025 實績 83.7 ÷ 544.2 ＝ 15.4%", "車用扣 IRA 前利益＝能源預測 200 − 132 ＝ 68（含 45X 133，扣除後 −65、−10.5%）；低／高為 Assumed", CO)
 inp("ira_fy26", "IRA 45X（先進製造生產抵減）計入能源事業調整後營業利益 FY2026（公司預測）", "¥B", None, 133.0, None, "Interested-party",
     K2N + "：FY2026 預測 133（較前次 +14；淨利口徑 166）；第 2 季 33.2。第 26 頁「Half of total tax credit amount recorded in adjusted OP, assuming effective use of credit with customers」：133 已是與客戶分享約半數後的金額", "第 26 頁「IRA tax credit is a non-taxable income」：本模型對此列不課稅（PL、DCF 一致）", CO)
 inp("ira_cap", "IRA 45X 實拿比例（相對 FY2026 每 GWh 抵減金額）", "x", 0.6, 1.0, 1.1, "Assumed",
@@ -145,10 +153,10 @@ for y, ph in ((2026, 1.0), (2027, 1.0), (2028, 1.0), (2029, 0.9375), (2030, 0.68
         CRS + f"；FY{y}＝0.75 × CY{y} 比例＋0.25 × CY{y + 1} 比例", "法定時程；2033 年起歸零，終值不含 45X")
 for s, v, note in (("A", 0.0, "樂觀：維持 Tesla 圓柱電池份額"), ("B", -0.03, "基準：Tesla 自製 4680 與 LG、寧德時代分食，加上堪薩斯部分產線轉資料中心"), ("C", -0.08, "保守：份額明顯流失")):
     inp(f"shr_d_{s}", f"情境 {s}：Panasonic 在 Tesla 電池用量的份額年變動（FY2027 起，複利）", "%/年", (-0.08 if s == "B" else None), v, (0.0 if s == "B" else None), "Assumed", note, "線 2 沒有電池變數；Tesla 每車電池容量與份額本專案未建（自設）")
-inp("asp_dec", "車用電池每 GWh 營收年降幅（FY2027 起）", "%/年", 0.0, 0.02, 0.04, "Assumed", "基準下 FY2025 每 GWh 約 13.2（(984.2 − 472) ÷ 38.7）、FY2026 約 16.1（(1,441 − 700) ÷ 46）（Derived）；含日本產車用電池與金屬價格轉嫁", "線 6 沒有電池單價（說明!A14：不重複合計不含電池）")
+inp("asp_dec", "車用電池每 GWh 營收年降幅（FY2027 起）", "%/年", 0.0, 0.02, 0.04, "Assumed", "FY2025 每 GWh 約 11.2（434.1 ÷ 38.7）、FY2026 約 13.4（618 ÷ 46）（Derived）；含日本產車用電池與金屬價格轉嫁", "線 6 沒有電池單價（說明!A14：不重複合計不含電池）")
 for s, v in (("A", 0.08), ("B", 0.04), ("C", 0.01)):
     inp(f"mtgt_pai_{s}", f"情境 {s}：車用電池扣 IRA 後營業利益率 FY2032（FY2026 起點線性收斂）", "%", (0.01 if s == "B" else None), v, (0.08 if s == "B" else None), "Assumed",
-        "FY2026 起點＝(能源預測 200 − IRA 133 − 產業與民生 700 × 12%) ÷ 車用營收 741（Derived，約 −2%）" if s == "B" else "A／C 以 B ± 設定", "45X 歸零後的自立利益率；終值只用此利益率")
+        "FY2026 起點＝(能源預測 200 − 產業與民生 823 × 16% − IRA 133) ÷ 車用營收 618（Derived，約 −10.5%）" if s == "B" else "A／C 以 B ± 設定", "45X 歸零後的自立利益率；終值只用此利益率")
 inp("pai_s2c", "車用電池銷售對投入資本比（再投資＝營收增量 ÷ 本比）", "x", 0.7, 1.0, 1.5, "Assumed", "電池廠資本密集；FY2025 集團資本支出 629.1 中能源占比未揭露（未找到）", "營收下降時不釋出資本（電池廠設備難以轉作他用；轉資料中心產線的部分已在產業與民生電池）")
 inp("pai_prem", "車用電池折現率加碼（相對集團 WACC）", "pt", 0.0, 0.01, 0.03, "Assumed", "單一客戶集中與政策風險", "")
 inp("paix", "車用電池營收水準乘數（FY2027 起，三情境同動；反解與敏感度用）", "x", 0.5, 1.0, 1.5, "Assumed", "基準 1.00", "不是預測，只用於顯示結論對實體 AI 的依賴程度；IRA 同比例變動")
@@ -165,7 +173,7 @@ GTXT = {
     "conl": ("FY2028–FY2032", "con", (0.06, 0.04, 0.01), (0.01, 0.06), "無公司中期數字（未找到）"),
     "indn": ("FY2027", "ind", (0.15, 0.08, -0.03), (-0.03, 0.15), "FY2026 預測 +18.2%；上半年 +19.2%（AI 伺服器用電容與多層基板材料，第 2 季 AI 相關營收 1.6 倍）"),
     "indl": ("FY2028–FY2032", "ind", (0.10, 0.06, 0.01), (0.01, 0.10), "公司 AI 基礎設施營收目標 FY3/29 1.6 兆日圓（全集團，" + PNS + "；Interested-party）"),
-    "icn": ("FY2027", "ic", (0.32, 0.20, 0.06), (0.06, 0.32), "產業與民生電池：DC Power Solutions FY2026 預測 1.7 倍（550），其他部分大致持平；混合成長低於事業部；堪薩斯資料中心產線 FY3/29 量產"),
+    "icn": ("FY2027", "ic", (0.32, 0.20, 0.06), (0.06, 0.32), "產業與民生電池：DC Power Solutions FY2026 預測 1.7 倍（550），其他部分大致持平；混合成長低於事業部；堪薩斯資料中心產線 FY3/29 量產；公司目標：產業民生 FY3/29 超過 1 兆日圓（" + IRE + "；Interested-party）"),
     "icl": ("FY2028–FY2032", "ic", (0.13, 0.09, 0.03), (0.03, 0.13), "資料中心需求；無公司分項中期數字（未找到）"),
 }
 GW = {k: SEGZ[k] for k in SEGZ}; GW["ic"] = "產業與民生電池（含資料中心儲能）"
@@ -182,15 +190,15 @@ MT = {"sl": ((0.07, 0.05, 0.02), (0.02, 0.07), "FY2024 2.9%、FY2025 −2.7%（I
       "ew": ((0.12, 0.10, 0.07), (0.07, 0.12), "FY2024 6.1%、FY2025 5.0%、FY2026 預測 9.5%"),
       "con": ((0.11, 0.09, 0.06), (0.06, 0.11), "FY2024 5.8%、FY2025 7.3%、FY2026 預測 7.6%"),
       "ind": ((0.17, 0.14, 0.09), (0.09, 0.17), "FY2024 4.0%、FY2025 3.5%、FY2026 預測 13.8%（AI 伺服器相關）"),
-      "ic": ((0.15, 0.12, 0.07), (0.07, 0.15), "產業與民生電池；FY2026 起點為 ic_m26（Assumed）")}
+      "ic": ((0.15, 0.12, 0.07), (0.07, 0.15), "產業與民生電池；FY2025 實績 15.4%、FY2026 公司預測 16.0%")}
 for k, (vs, rng, note) in MT.items():
     for s, v in zip(SC, vs):
         lo, hi = rng if s == "B" else (None, None)
         inp(f"mtgt_{k}_{s}", f"情境 {s}：{GW[k]} FY2032 調整後營業利益率（FY2026 起點線性收斂）", "%", lo, v, hi, "Assumed",
             (note + "（分部營業利益 ÷ 分部營收，Derived；" + K4Q + "；" + K2N + "）") if s == "B" else "A／C 以歷史區間上下緣設定", "")
 inp("oth_op", "其他與消去 調整後營業利益（FY2027 起每年）", "¥B", 0.0, 20.0, 40.0, "Assumed", "FY2026 預測 22（" + K2N + "）；FY2025 IFRS 口徑 其他 50.9、消去 −68.3", "")
-inp("nonrec", "其他收益費用淨額（不含權益法；FY2027 起每年；營業利益 − 調整後營業利益 − 權益法損益）", "¥B", -100.0, -50.0, -20.0, "Assumed",
-    "FY2023 −33.3、FY2024 −60.7、FY2025 −237.5（結構改革）；FY2026 預測隱含 −95（710 − 780 − 權益法 25，Derived）", "Panasonic 每年都有結構改革與減損費用，取負值")
+inp("nonrec", "其他收益費用淨額（不含權益法；FY2027 起每年；營業利益 − 調整後營業利益 − 權益法損益）", "¥B", -100.0, -70.0, -20.0, "Assumed",
+    "FY2023 −33.3、FY2024 −60.7、FY2025 −237.5（結構改革）；FY2026 預測隱含 −80（710 − 780 − 權益法 10，Derived）；基準取四年中位數 −70.4", "Panasonic 每年都有結構改革與減損費用；修正前 −50 比四年中的三年樂觀")
 inp("madj", "FY2027 起各分部營業利益率額外調整（三情境同動；反解與敏感度用）", "pt", -0.01, 0.0, 0.01, "Assumed", "合併調整後營業利益率 FY2023 4.6%、FY2024 5.5%、FY2025 5.6%、FY2026 預測 9.3%", "基準 0；±1pt；不含車用電池")
 inp("gm_fc", "毛利率（FY2027 起；只決定拆分）", "%", 0.30, 0.32, 0.34, "Assumed", "同 FY2026", "營業利益由分部加總，不受本列影響")
 inp("nonop", "業外：金融收益與費用淨額（FY2027 起；稅前利益 − 營業利益）", "¥B", -10.0, 10.0, 30.0, "Assumed",
@@ -199,12 +207,12 @@ inp("tax_w", "有效稅率（扣除免稅 IRA 45X 後；FY2027 起；NOPAT 亦�
 inp("nci_fc", "非支配股東損益（FY2026 起每年）", "¥B", 15.0, 20.0, 25.0, "Assumed", "FY2023 21.4、FY2024 18.2、FY2025 19.4（" + K4Q + "；" + K4P + "）", "公司未給預測")
 
 sec("E. 現金流與股東回饋")
-inp("fc_da", "折舊攤銷 ÷ 營收（FY2027 起）", "%", 0.045, 0.05, 0.055, "Derived", "FY2025 404.4 ÷ 8,048.7 ＝ 5.0%；FY2026 預測 420 ÷ 8,400 ＝ 5.0%（" + K2S + "）", "含使用權資產折舊（租賃已列負債，見 README）")
+inp("fc_da", "折舊攤銷 ÷ 營收（FY2027 起）", "%", 0.045, 0.05, 0.055, "Derived", "FY2025 404.4 ÷ 8,048.7 ＝ 5.0%；FY2026 預測 420 ÷ 8,400 ＝ 5.0%（" + K2S + "）", "含無形資產攤銷與使用權資產折舊；對應的投資另列 fc_int、fc_rou")
 inp("fc_cx", "資本支出 ÷ 營收（FY2027 起）", "%", 0.045, 0.055, 0.07, "Assumed", "FY2023 547.5（6.4%）、FY2024 772.3（9.1%）、FY2025 623.0（7.7%）（購置不動產廠房設備，Verified）；FY2026 預測 520（6.2%）", "堪薩斯廠完工後下降")
 inp("fc_wc", "營運資金增加 ÷ 營收增量（FY2026 起）", "x", 0.05, 0.15, 0.25, "Assumed", "營運資金逐年明細未建（未找到）", "")
 inp("pay_r", "配息率（FY2027 起；股利＝MAX(前一年股利, 配息率 × 歸屬母公司淨利)）", "%", 0.25, 0.30, 0.35, "Assumed", "FY2026 預定 70 ÷ 公司預測 EPS 231.26 ＝ 30%（Derived）", "只進收支關卡，不進估值；庫藏股買回未建模")
 
-sec("F. 估值輸入（評價日 2026-09-30＝最近一季財務狀態表日；目標時點 2027-11-20）")
+sec("F. 估值輸入（評價日 2026-09-30＝最近一季財務狀態表日；目標時點＝股價日＋12 個月）")
 inp("px", "股價（2026-11-20 收盤）", "¥", None, CL["6752.T"], None, "Verified", YCL + f"：6752.T 2026-11-20 收盤 {CL['6752.T']:,.0f}",
     "未還原股利。2026-11-16 至 11-20 全球 AI 與半導體股大跌（日經 225 當週約 −7.7%），屬實；11-20 單日 −10.9%（3,015 → 2,687）；資料商頁面 2026-10-15 報價 3,963")
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同上", "")
@@ -225,7 +233,7 @@ inp("stub_k", "Stub 期（2026-10 至 2027-03）自由現金流占 FY2026 FCFF �
 inp("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.02817, None, "Verified", JGB10, "")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
 inp("crp", "日本國家風險溢酬", "%", None, 0.0091, None, "Verified", "Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與本專案日本個股同值）", "")
-JPB = (("nidec", 1.0938), ("fanuc", 1.1), ("khi", 0.9464), ("denso", 0.74205), ("sony", 0.8794))
+JPB = (("nidec", 1.1005), ("fanuc", 0.9799), ("khi", 0.9464), ("denso", 0.991625), ("sony", 0.8794))
 BETA_B = statistics.median([0.67 * 0.87 + 0.33, statistics.median(v for _c, v in JPB)])
 BETA_HI = 0.67 * 1.64 + 0.33
 inp("beta", "β（兩個來源的 Blume 調整後中位數：Panasonic 自身 5 年 β；日本同業模型 β 中位數）", "x", round(BETA_B - 0.3, 6),
@@ -237,20 +245,20 @@ inp("g_cap", "永續成長率上限", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標
 inp("ronic_sp", "RONIC − WACC（整家 DCF 與車用電池 DCF）", "pt", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）；高案 +5pt", "")
 inp("wacc_adj", "WACC 調整（基準 0；Sens 用 −1pt／+2pt；另有 WACC＝9% 案）", "pt", -0.01, 0.0, 0.02, "Assumed", "檢驗結論對折現率的依賴", "")
 inp("dps_tgt", "評價日到目標時點之每股股利（最近一次已發放的年度股利：FY2025 中間 20＋期末 20）", "¥", None, 40.0, None, "Verified", K4Q + "：FY2025（2026年3月期）年度 40 日圓", "DCF 標準規格第 3a 節：用最近一次已發放年度股利；用於整家 DCF 與淨現金推算")
-inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,9,30))/365", None, "Derived", "2026-09-30 → 2027-11-20", "")
-inp("hold_disc", "控股折價（套用於分部價值合計）", "%", 0.0, 0.10, 0.20, "Assumed", "沒有找到可引用的折價統計；基準 10% 為假設，區間 0–30%", "Panasonic 為控股公司架構（2022 起），事業公司全資持有")
+inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,9,30))/365", None, "Derived", "2026-09-30 → 目標價時點", "")
+inp("hold_disc", "控股折價（套用於分部價值合計）", "%", 0.0, 0.10, 0.30, "Assumed", "沒有找到可引用的折價統計；基準 10% 為假設，區間 0–30%（高端涵蓋 Val 頁的現價隱含折價；約 25% 評等就翻回中立）", "Panasonic 為控股公司架構（2022 起），事業公司全資持有")
 inp("rel_k", "相對倍數調整係數（套用於同業倍數）", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺 Panasonic 各分部對同業的同期歷史倍數；第五批補充第 4 節統一口徑）", "第 10 節第 18 條：列為承重輸入")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("G. 分部倍數：Industry＝FA 同業 EV/NOPAT；產業與民生電池＝電池同業 EV/NOPAT（2026-11-20 收盤的企業價值 ÷ 該同業本專案模型情境 B FY2027 NOPAT）；Smart Life、HVAC & CC、Electric Works、Connect＝永續法 EV/NOPAT（缺同口徑的同業倍數）")
+sec("G. 分部倍數：Industry＝FA 同業 EV/NOPAT；產業與民生電池＝電池同業 EV/NOPAT（最新收盤的企業價值 ÷ 該同業本專案模型情境 B FY2027 NOPAT）；Electric Works、Connect＝電機與資訊服務同業；Smart Life、HVAC & CC＝永續法 EV/NOPAT（缺同口徑的同業倍數）")
 # 同業 EV/NOPAT（FY2027 情境 B）：EV＝2026-11-20 收盤 × 股數 − 現金與非營業投資 ＋ 有息負債 ＋ 租賃 ＋ 非控制權益；NOPAT＝情境 B 營業利益 ×(1 − 該模型稅率)。各項取自該同業模型成品的具名儲存格與 README
-PEERS_IND = [("evx_nidec", "Nidec 6594.T（馬達）", f"({CL['6594.T']}*1146.307/1000-778.181+1028.631)/(223.0*(1-0.30))",
-              "physical_ai/nidec v0.2 成品（2026-09-30 資產負債表）：sh_v 1,146.307 百萬股、cash_v 778.181、debt_v 1,028.631（十億日圓）；README 營業利益「FY2028」223.0（該模型 FY2028＝2028年3月期，與本模型 FY2027 同期）；tax_w 30%"),
+PEERS_IND = [("evx_nidec", "Nidec 6594.T（馬達）", f"({CL['6594.T']}*1146.307/1000-778.181+1028.631)/(223.227*(1-0.30))",
+              "physical_ai/nidec v0.3 成品（2026-09-30 資產負債表）：sh_v 1,146.307 百萬股、cash_v 778.181、debt_v 1,028.631（十億日圓）；PL 頁營業利益「FY2028」223.227（該模型 FY2028＝2028年3月期，與本模型 FY2027 同期）；tax_w 30%"),
              ("evx_keyence", "Keyence 6861.T（FA 感測）", f"({CL['6861.T']}*1212.6246/1000-1502.125-1691.841)/(916.1*(1-0.30))",
               "physical_ai/keyence 成品：sh_v 1,212.62 百萬股（分割後）、cash_v 1,502.1、投資有價證券 inv_v 1,691.8、無有息負債；README FY2027 營業利益 916.1；tax_r 30%"),
-             ("evx_smc", "SMC 6273.T（FA 氣動元件）", f"({CL['6273.T']}*61.431/1000-689.169-46.678-76.636+0.242)/(304.6*(1-0.28))",
-              "physical_ai/smc 成品：sh_v 61.431 百萬股、cash_v 689.2、sec_v 46.7、inv_v 76.6、mi_v 0.24、無有息負債；README FY2027 營業利益 304.6；tax_w 28%")]
+             ("evx_smc", "SMC 6273.T（FA 氣動元件）", f"({CL['6273.T']}*61.5657/1000-689.169-46.678-76.636+0.242)/(317.595*(1-0.28))",
+              "physical_ai/smc v0.2 成品：sh_v 61.5657 百萬股、cash_v 689.2、sec_v 46.7、inv_v 76.6、mi_v 0.24、無有息負債；PL 頁 FY2027 營業利益 317.595；tax_w 28%")]
 PEERS_BAT = [("evx_catl", "寧德時代 300750.SZ（電池）", f"({CL['300750.SZ']}*4587.9858/1000-333.3976-62.8+185.8612+4.0649-84.6653+36.3358)/(101.8*(1-0.15))",
               "physical_ai/catl 成品：sh_v 4,588 百萬股、cash_v 333.4、交易性金融資產 62.8（README）、debt_v 185.9、lease_v 4.1、inv_v 84.7、nci_v 36.3（十億人民幣）；README FY2027 核心營業利益 101.8；tax_w 15%（12 月決算）"),
              ("evx_sdi", "Samsung SDI 006400.KS（電池）", f"({CL['006400.KS']}*78.69/1000-2357.3+8521.4+172.075-7281.01+2537.387)/(1963.6*(1-0.22))",
@@ -261,7 +269,11 @@ for grp in (PEERS_IND, PEERS_BAT):
     for k, lab, f, src in grp:
         inp(k, f"同業 EV/NOPAT（FY2027 情境 B）：{lab}", "x", None, "=" + f, None, "Derived", f"分子 2026-11-20 收盤（{YCL}）× 股數，扣現金與非營業投資、加有息負債、租賃與非控制權益；{src}",
             "股權價值以外的口徑一致：分部價值＝NOPAT × EV/NOPAT，淨負債在集團層級另扣（核對修正：原用 P/E 與 EV 口徑不一致）；同業 EPS／利益為法定財報口徑、非 Non-GAAP", OWN)
-PEV_I = sorted(eval(f) for _k, _l, f, _s in PEERS_IND); PEV_B = sorted(eval(f) for _k, _l, f, _s in PEERS_BAT)
+def _now(f):
+    """公式裡的 11-20 錨點收盤換成最新收盤（只供敏感度低／高；In 頁的值由換價掛鉤改寫）。"""
+    for s_ in ("6594.T", "6861.T", "6273.T", "300750.SZ", "006400.KS", "373220.KS"): f = f.replace(f"({CL[s_]}*", f"({NOW[s_]}*")
+    return f
+PEV_I = sorted(eval(_now(f)) for _k, _l, f, _s in PEERS_IND); PEV_B = sorted(eval(_now(f)) for _k, _l, f, _s in PEERS_BAT)
 PE_MED_I = statistics.median(PEV_I); PE_MED_B = statistics.median(PEV_B)
 inp("evx_med_ind", "FA 同業 EV/NOPAT 中位數（3 家；Industry 情境 B 用）", "x", round(min(PEV_I), 4), "=MEDIAN(" + ",".join(k for k, *_ in PEERS_IND) + ")", round(max(PEV_I), 4), "Derived",
     "3 家中位數；Panasonic Industry 以電容、繼電器、電子材料與 FA 馬達為主，同業只有 FA 類（電子零組件同業 Murata、TDK、Omron 收盤檔無報價：報價日未取得）",
@@ -275,7 +287,7 @@ inp("evx_q3_bat", "電池同業 EV/NOPAT 第三四分位（情境 A 用）", "x"
 inp("px_melco", "對照：三菱電機 6503.T EV/NOPAT（FY2026＝2027年3月期公司預測；v0.2 起納入電機同業）", "x", None,
     f"=({CL['6503.T']}*(2113.201551-66.321482)/1000-956.448+338.802+136.378)/(710*(1-0.28))", None, "Derived",
     f"{CL4N}：6503.T 收盤 {CL['6503.T']:,.0f}；" + MELCO + "；稅率 28%（Assumed）",
-    f"同口徑 P/E＝{CL['6503.T']:,.0f} ÷ 227.20＝{CL['6503.T']/227.20:.1f} 倍（公司預測 EPS，Interested-party；比本模型 FY2027 早一年）；權益法投資未扣。日立 6501.T 收盤 {CL['6501.T']:,.0f}（{CL4N}）：同口徑利益未取得，只列報價", CO)
+    f"同口徑 P/E＝{NOW['6503.T']:,.0f}（最新收盤）÷ 227.20＝{NOW['6503.T']/227.20:.1f} 倍（公司預測 EPS，Interested-party；比本模型 FY2027 早一年）；權益法投資未扣。日立 6501.T 收盤 {CL['6501.T']:,.0f}（{CL4N}）：同口徑利益未取得，只列報價", CO)
 inp("px_midea", "對照：美的集團 000333.SZ 前瞻 P/E（家電同業；單一同業，不進模型）", "x", None, f"={CL['000333.SZ']}/6.10", None, "Derived",
     f"2026-11-20 收盤 {CL['000333.SZ']:.2f} ÷ physical_ai/midea/README.md 情境 B FY2027 EPS 6.10 元", "只作 Smart Life、HVAC & CC 永續法倍數的對照", OWN)
 PG = {"sl": ((0.01, 0.005, 0.0), 0.08, (0.06, 0.12), "國內家電成熟、利益率低"),
@@ -290,23 +302,31 @@ for k, (gs, rn, rr, note) in PG.items():
 inp("prem_sl", "Smart Life 永續法折現率加碼（相對集團 WACC）", "pt", 0.0, 0.02, 0.03, "Assumed", "FY2025 營業虧損 −37.3、FY2026 預測利益率 5.6%，盈餘波動高於集團；無加碼時零成長倍數＝1 ÷ WACC 約 14 倍，高於核對者判斷", "對照：三菱電機 EV/NOPAT 約 16 倍、美的 P/E 15.5 倍，但兩者利益率與成長高於 Smart Life")
 inp("prem_hvac", "HVAC & CC 永續法折現率加碼（相對集團 WACC）", "pt", 0.0, 0.01, 0.02, "Assumed", "FY2024–25 利益率 1.8%，FY2026 預測 4.0%", "")
 inp("pe_self", "Panasonic 現行前瞻 P/E（現價 ÷ FY2026 公司預測淨利 ÷ 評價日股數）", "x", None, "=px/(guid_ni/sh_v*1000)", None, "Derived", "資料商 2026-10-15 頁面前瞻 P/E 19.17（價 3,963；" + SAS + "）", "只作對照，不進模型", DV)
-inp("cons_tp", "賣方平均目標價（16 位；資料商 2026-10-15 頁面）", "¥", None, 4973.69, None, "Interested-party", SAS + "：4,973.69、共識 Buy（16 位分析師）", "只作對照，不進模型；第 2 季決算前，只作歷史對照", SELL)
+inp("cons_tp", "賣方平均目標價（17 位；11 月 27 日頁面，第 2 季決算後）", "¥", None, 4968.18, None, "Interested-party", "MarketScreener Panasonic 共識頁（資料截至 2026-11-27；17 位分析師）https://www.marketscreener.com/quote/stock/PANASONIC-HOLDINGS-CORPOR-6492473/consensus/：平均目標價 4,968.18", "只作對照，不進模型；先前用的是決算前 4,973.69（16 位）", SELL)
 # v0.2（12 月 25 日）共用估值列：與另一檔日本多角化模型同一套處理
 inp("f12_w", "目標時點往後 12 個月中，落在 FY2027 的比例（其餘為 FY2028）", "x", None, "=(DATE(2028,3,31)-tp_date)/365", None, "Derived", "個股模型原則第 26 條：目標價看 12 個月後，倍數應乘當時的未來 12 個月利益；3 月決算＝FY2027 尾段＋FY2028", "設 1＝修正前口徑（只用 FY2027）")
 inp("roll_k", "分部加總的淨現金推到目標時點的比例", "x", 0.0, 1.0, 1.0, "Derived", "1＝加計評價日到目標時點的自由現金流、扣股利（整家 DCF 本來就有算）；0＝修正前口徑（停在 2026-09-30）", "期間利息略過；實體 AI 部分自己的自由現金流已在它的 DCF 內，扣除以免重複")
 inp("w_dcf", "整家 DCF 在目標價中的權重（其餘為分部加總）", "x", 0.0, 0.5, 1.0, "Assumed", "個股模型原則第 4 節預設兩法各半；低＝只用分部加總，高＝只用整家 DCF", "修正前＝0（只用分部加總，而其中多數分部是永續法，等於只有一種方法）")
 # 電機與資訊服務同業（Electric Works、Connect 用；倍數分母＝2028 年 3 月期或 2027 年 NOPAT）
-EP = [("evw_abb", "ABB ABBN.SW（電氣化與自動化）", "=(65.339996/0.8359*1.814-2.335)/6.417", "ABBN.SW 2026-11-20 收盤 65.34 瑞郎 ÷ 0.8359 × 18.14 億股 − 淨現金 2.3，÷ 情境 B 2027 年 NOPAT 6.417（十億美元；abb/dist/20261221_ABB個股模型_v0.1.5.xlsx）", "匯率固定"),
+EP = [("evw_abb", "ABB ABBN.SW（電氣化與自動化）", "=(65.339996/0.8441*1.814-2.335)/6.417", "ABBN.SW 2026-11-20 收盤 65.34 瑞郎 ÷ 同日匯率 0.8441（CHF=X）× 18.14 億股 − 淨現金與投資 2.3，÷ 情境 B 2027 年 NOPAT 6.417（十億美元；abb/dist/20261221_ABB個股模型_v0.1.5.xlsx）", "股價與瑞郎匯率都接每週換價"),
       ("evw_mel", "三菱電機 6503.T（電機）", "=px_melco*529/646", "上方對照列（2027 年 3 月期公司預測口徑）× 賣方共識淨利 529 ÷ 646（2027、2028 年 3 月期，十億日圓），換成 2028 年 3 月期；MarketScreener 2026-11-27 頁面 https://uk.marketscreener.com/quote/stock/MITSUBISHI-ELECTRIC-CORPO-6491287/", "假設稅後營業利益與淨利同幅成長；4 家最低"),
-      ("evw_fuj", "富士通（資訊服務）", "=6226.5/277.52", "6702.T 2026-12-18 收盤的企業價值 6,226.5 ÷ 情境 B 2028 年 3 月期 NOPAT 277.5（十億日圓；software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx、software_ai/data/px/closes_20261218.csv）", "價格日固定 12 月 18 日，未接每週換價"),
-      ("evw_nec", "NEC（資訊服務）", "=(7147.7+229.7)/349.145", "6701.T 2026-12-18 收盤市值 7,147.7＋淨負債 229.7，÷ 情境 B 2028 年 3 月期 NOPAT 349.1（十億日圓；software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx）", "同上")]
+      ("evw_fuj", "富士通（資訊服務）", "=(4049*1726.618/1000-413.389+126.537-0.8*(87.949+164.88)+19.84)/277.52", "6702.T 2026-12-23 收盤 4,049 × 17.27 億股 − 現金 413.4 ＋ 債務與租賃 126.5 − 非營運投資八成 202.3 ＋ 非控制權益 19.8，÷ 情境 B 2028 年 3 月期 NOPAT 277.5（十億日圓；software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx、software_ai/data/px/closes_20261223.csv）", "價格日 2026-12-23，手動更新；每週換價的收盤檔沒有這個代號"),
+      ("evw_nec", "NEC（資訊服務）", "=(5711*1326.344/1000+229.7)/349.145", "6701.T 2026-12-23 收盤 5,711 × 13.26 億股＋淨負債 229.7，÷ 情境 B 2028 年 3 月期 NOPAT 349.1（十億日圓；software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx）", "同上")]
 for k, lab, f, s1, s2 in EP: inp(k, f"電機與資訊服務同業 EV/NOPAT：{lab}", "x", None, f, None, "Derived", s1, s2, OWN)
-MEL0 = (CL['6503.T']*(2113.201551-66.321482)/1000-956.448+338.802+136.378)/(710*(1-0.28))
-EPV = sorted(eval(f[1:].replace("px_melco", "MEL0")) for _k, _l, f, *_ in EP); EP_MED = statistics.median(EPV)
+MEL0 = (NOW['6503.T']*(2113.201551-66.321482)/1000-956.448+338.802+136.378)/(710*(1-0.28))
+EPV = sorted(eval(f[1:].replace("px_melco", "MEL0").replace("65.339996/0.8441", f"{NOW.get('ABBN.SW', 65.339996)}/{NOW.get('CHF=X', 0.8441)}")) for _k, _l, f, *_ in EP); EP_MED = statistics.median(EPV)
 inp("evw_med", "電機與資訊服務同業 EV/NOPAT 中位數（4 家；Electric Works 與 Connect 情境 B 用）", "x", round(min(EPV), 4), "=MEDIAN(evw_abb,evw_mel,evw_fuj,evw_nec)", round(max(EPV), 4), "Derived", "4 家中位數；Electric Works 對 ABB、三菱電機，Connect 對富士通、NEC；兩邊各只有兩家，合併取中位數", "日立沒有取得同口徑利益，未納入；低＝最低、高＝最高")
 inp("evw_q1", "電機與資訊服務同業 EV/NOPAT 第一四分位（情境 C 用）", "x", None, "=QUARTILE({EP_RNG},1)", None, "Derived", "4 家第一四分位", "")
 inp("evw_q3", "電機與資訊服務同業 EV/NOPAT 第三四分位（情境 A 用）", "x", None, "=QUARTILE({EP_RNG},3)", None, "Derived", "4 家第三四分位", "")
-inp("w_peer", "Electric Works 與 Connect 採市場同業倍數的權重（其餘為永續法）", "x", 0.0, 1.0, 1.0, "Assumed", "有兩家以上真正同業的分部用市場倍數；Smart Life、HVAC & CC 保留永續法（美的集團約 14.5 倍可對照）", "0＝修正前口徑")
+inp("w_peer", "Electric Works 與 Connect 採市場同業倍數的權重（其餘為永續法）", "x", 0.0, 1.0, 1.0, "Assumed", "有兩家以上真正同業的分部用市場倍數；Smart Life、HVAC & CC 保留永續法（美的集團本益比可對照）", "0＝修正前口徑")
+
+sec("H. 能源事業拆分實績與現金流口徑（12 月 25 日新增；放最尾，不動前面的列位）")
+inp("ic_fy25", "產業與民生電池 FY2025 營收（實績）", "¥B", None, 544.2, None, "Verified", IRE + "：公司 FY2026（本模型 FY2025）Industrial and Consumer 544.2", "公司自行揭露，未經審計單列")
+inp("pai_fy25", "車用電池 FY2025 營收（實績）", "¥B", None, 434.1, None, "Verified", IRE + "：In-vehicle（incl. IRA）434.1", "與能源分部 984.2 的差 5.9 為分部內消去與其他")
+inp("ico_fy25", "產業與民生電池 FY2025 調整後營業利益（實績）", "¥B", None, 83.7, None, "Verified", IRE + "：83.7（15.4%）", "只作對照")
+inp("paio_fy25", "車用電池 FY2025 調整後營業利益（含 IRA；實績）", "¥B", None, -11.9, None, "Verified", IRE + "：−11.9（含 IRA）", "只作對照")
+inp("fc_int", "無形資產投資 ÷ 營收（FY2026 起）", "%", 0.005, 0.012, 0.019, "Assumed", "加回的折舊攤銷含無形資產攤銷，投資也要扣：無形與使用權折舊 160 − 一年內到期租賃 58.8 ≈ 101，約營收 1.2%", "取得無形資產的實績未找到：決算短信（" + JPX + "）只列有形資產取得、無形併在其他；有價證券報告書讀得到的部分不含附註。商譽與無形資產 FY2025 由 2,003.5 增為 2,057.0，投資不低於攤銷")
+inp("fc_rou", "新增租賃（使用權資產）÷ 營收（FY2026 起）", "%", 0.0, 0.007, 0.010, "Derived", "一年內到期租賃負債 58.8 ÷ FY2026 預測營收 8,400 ＝ 0.7%", "租賃負債已全額自淨現金扣除、使用權折舊又加回，新簽的租賃要當投資扣，兩邊才一致；低案 0＝修正前口徑")
 
 
 def nu(t):
@@ -377,7 +397,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
           ("h_ni", "歸屬母公司淨利", 443.994, 366.205, 189.540, "Verified", "同上"),
           ("h_nci", "非支配股東損益", 21.449, 18.191, 19.435, "Verified", "同上"),
           ("h_eps", "稀釋 EPS（日圓）", 190.15, 156.83, 81.17, "Verified", "同上"),
-          ("h_da", "折舊攤銷（有形折舊＋無形與使用權資產）", NA, NA, "=229.1+175.3", "Derived", K2S + "：FY2025 有形 229.1、無形與使用權 175.3；FY2023–24 未找到"),
+          ("h_da", "折舊攤銷（有形折舊＋無形與使用權資產）", NA, 405.729, "=229.1+175.3", "Derived", K2S + "：FY2025 有形 229.1、無形與使用權 175.3；FY2024 405.729：" + JPX + "；FY2023 未找到"),
           ("h_cx", "資本支出（購置不動產廠房設備，現金流量表）", 547.470, 772.332, 622.955, "Verified", K4P + "；" + K4Q),
           ("h_ocf", "營業活動現金流", 866.898, 796.083, 624.289, "Verified", K4P + "；" + K4Q)] + \
          [(f"h_seg_{k}", f"{e} 營收", NA, r24, r25, "Verified", K4Q) for k, e, z, _g, _o, r25, o25, r24, o24, *_ in SEG] + \
@@ -409,7 +429,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Q（官方分部：實績與公司預測） ----------------
     Q = wb.create_sheet("Q")
-    Q["A1"] = "Q — 官方報告分部（六個加其他）：FY2025 實績（IFRS 分部營業利益）、上半年 FY2025 與 FY2026、FY2026 公司 10 月預測（營業利益欄為調整後營業利益）（¥B；公司決算短信與說明資料）。能源事業內的車用電池（實體 AI 分部）公司不揭露金額"
+    Q["A1"] = "Q — 官方報告分部（六個加其他）：FY2025 實績（IFRS 分部營業利益）、上半年 FY2025 與 FY2026、FY2026 公司 10 月預測（營業利益欄為調整後營業利益）（¥B；公司決算短信與說明資料）。能源事業內車用與產業民生的 FY2025 實績與 5 月預測取自 Panasonic Energy 統合報告書"
     hdr(Q, 2, ["項目", "FY2025 實績", "上半年 FY2025", "上半年 FY2026", "FY2026 公司預測（10 月）", "標記", "來源", "來源誘因"])
     QD = [(f"{SEGN[k]} 營收", r25, h0, h1, rv) for k, e, z, rv, op, r25, o25, r24, o24, h1, o1, h0, o0 in SEG] + \
          [("Other（其他）營收", 1414.633, 674.591, 387.967, "未揭露（與消去併列）"),
@@ -428,16 +448,16 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     Q.cell(q, 6, "Derived"); Q.cell(q, 7, "六分部＋其他＋消去 − 合併"); q += 1
     QO = [(f"{SEGN[k]} 營業利益", o25, o0, o1, op) for k, e, z, rv, op, r25, o25, r24, o24, h1, o1, h0, o0 in SEG] + \
          [("其他與消去 營業利益", "=50.857-68.280", "=22.870-27.953", "=37.286-10.891", 22.0), ("合併營業利益（預測欄為調整後營業利益）", 236.407, 164.996, 363.229, 780.0),
-          ("子列：實體 AI（車用電池）營收", "未揭露", "未揭露", "未揭露", "未揭露"), ("子列：產業與民生電池（含資料中心儲能）營收", "未揭露（其中 DC Power Solutions 事業部 322）", "未揭露", "未揭露", "未揭露（其中 DC Power Solutions 事業部 550）")]
+          ("子列：實體 AI（車用電池）營收", 434.1, "未找到", "未找到", "=1441-823"), ("子列：產業與民生電池（含資料中心儲能）營收", 544.2, "未找到", "未找到", 823.0),
+          ("子列：能源分部內消去與其他 營收", "=984.245-434.1-544.2", "未找到", "未找到", 0.0),
+          ("子列：實體 AI（車用電池）調整後營業利益（含 IRA）", -11.9, "未找到", "未找到", "=200-132"), ("子列：產業與民生電池 調整後營業利益", 83.7, "未找到", "未找到", 132.0)]
     for row in QO:
         Q.cell(q, 1, row[0])
         for j, v in enumerate(row[1:]):
             c = Q.cell(q, 2 + j, v)
             if isinstance(v, (int, float)): c.font = BLUE
-        if row[0].startswith("子列：實體"):
-            Q.cell(q, 6, "—"); Q.cell(q, 7, "公司不揭露車用電池金額（未找到）；模型以能源分部 − 產業與民生推估，見 PL 頁命題模組")
-        elif row[0].startswith("子列：產業"):
-            Q.cell(q, 6, "—"); Q.cell(q, 7, K2N + "（第 15 頁「Sales for data centers」，註腳：DC Power Solutions 事業部營收，含部分非資料中心業務；產業與民生全部未揭露）")
+        if row[0].startswith("子列："):
+            Q.cell(q, 6, "Interested-party"); Q.cell(q, 7, IRE.split("http")[0] + "（網址見 Sources 頁）；預測欄：產業民生為公司 5 月預測（營收 823、利益 132；同月車用預測 544、41），車用＝10 月能源預測 1,441／200 − 產業民生（Derived）；公司沒有公布 10 月上修後的拆分"); Q.cell(q, 8, CO)
         else:
             Q.cell(q, 6, "Interested-party"); Q.cell(q, 7, K2Q + "；預測欄：" + K2N); Q.cell(q, 8, CO)
         q += 1
@@ -452,19 +472,19 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     SEGK = ["seg_sl", "seg_hvac", "seg_ew", "seg_con", "seg_ind", "seg_ene", "seg_auto", "seg_oth", "seg_corp"]
     KEYS = (["seg_sl", "seg_hvac", "seg_ew", "seg_con", "seg_ind", "s_pai", "s_ic", "seg_ene", "seg_auto", "seg_oth", "seg_corp",
              "rev", "chk1", "chk2", "gr", "cogs", "gp", "gm", "opex", "aop", "op_sl", "op_hvac", "op_ew", "op_con", "op_ind", "op_pai", "op_ic", "op_ene", "op_auto", "op_oth",
-             "eq", "oie", "op", "opm", "fin", "pbt", "tax", "cont", "nci", "ni", "nim", "sh", "eps", "nig", "da", "cx", "dwc", "fcff", "div", "fcfad",
+             "eq", "oie", "op", "opm", "fin", "pbt", "tax", "cont", "nci", "ni", "nim", "sh", "eps", "nig", "da", "cx", "cxi", "dwc", "fcff", "div", "fcfad",
              "u_tsla", "u_gwh", "r_pg", "ira", "pai_x", "paish", "paiop"])
     LAB = [f"營收：{SEGN['sl']}（報告分部）", f"營收：{SEGN['hvac']}（報告分部）", f"營收：{SEGN['ew']}（報告分部）", f"營收：{SEGN['con']}（報告分部）", f"營收：{SEGN['ind']}（報告分部）",
            "營收：實體 AI 分部（車用電池；能源子列；命題模組）", "營收：產業與民生電池（含資料中心儲能；能源子列）", f"營收：{SEGN['ene']}（報告分部）",
            "營收：Automotive（FY2024 底出售）", "營收：Other（其他）", "營收：消去與調整",
-           "營收（合併）", "檢查：分部合計 − 合併營收", "檢查：能源子列合計 − 能源分部", "營收年增率", "營業成本", "毛利", "毛利率",
+           "營收（合併）", "檢查：分部合計 − 合併營收", "檢查：能源子列合計 − 能源分部（FY2025 另加分部內消去與其他 5.9）", "營收年增率", "營業成本", "毛利", "毛利率",
            "營業費用（＝毛利 − 營業利益；含銷管、其他收益費用與權益法損益）", "調整後營業利益（營收 − 營業成本 − 銷管費；FY2026 起＝分部合計）"] + \
           [f"分部利益：{SEGN[k]}" for k in ("sl", "hvac", "ew", "con", "ind")] + [
            "分部利益：實體 AI 分部（車用電池，含 IRA 45X）", "分部利益：產業與民生電池", f"分部利益：{SEGN['ene']}", "分部利益：Automotive", "分部利益：其他與消去",
            "權益法投資損益（FY2026 起；FY2025 前實績含在分部利益內）", "其他收益費用淨額（不含權益法；FY2026 起；FY2025 前實績含在分部利益內）",
            "營業利益", "營業利益率",
            "業外：金融收益與費用淨額（稅前利益 − 營業利益）", "稅前利益", "所得稅", "稅後淨利（含非支配）", "非支配股東損益", "稅後淨利（歸屬母公司）", "淨利率",
-           "股數（百萬股）", "EPS（日圓；FY2023–25 為稀釋）", "淨利年增率", "折舊攤銷", "資本支出", "營運資金增加", "FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加）", "股利",
+           "股數（百萬股）", "EPS（日圓；FY2023–25 為稀釋）", "淨利年增率", "折舊攤銷", "資本支出", "無形資產投資與新增租賃（FY2026 起）", "營運資金增加", "FCFF（不含權益法的 NOPAT＋折舊 − 資本支出 − 無形與租賃投資 − 營運資金增加）", "股利",
            "自由現金流扣股利（收支關卡用）", "參考：Tesla 交付（百萬輛；線 2）", "參考：北美車用電池出貨（GWh）", "參考：車用電池每 GWh 營收（¥B）",
            "參考：IRA 45X（計入車用電池利益）", "參考：車用電池扣 IRA 後營業利益率", "參考：實體 AI 分部占合併營收", "參考：實體 AI 分部占合併營業利益"]
     assert len(KEYS) == len(LAB), (len(KEYS), len(LAB))
@@ -488,16 +508,16 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                     w(k, f"=h_{hk}_{yy}")
                 w("op_oth", IE(f"h_op_oth_{yy}+h_op_corp_{yy}"))
                 w("aop", f"=h_gp_{yy}-h_sga_{yy}")
-                for k in ("s_pai", "s_ic", "op_pai", "op_ic", "u_tsla", "u_gwh", "r_pg", "ira", "pai_x", "paish", "paiop", "dwc", "fcff", "div", "fcfad"):
+                for k in ("s_pai", "s_ic", "op_pai", "op_ic", "u_tsla", "u_gwh", "r_pg", "ira", "pai_x", "paish", "paiop", "dwc", "cxi", "fcff", "div", "fcfad"):
                     w(k, "未揭露" if k in ("s_pai", "op_pai", "op_ic", "ira", "pai_x", "paish", "paiop") or (k in ("s_ic",) and y < 2025) else "—")
                 if y == 2025:
-                    w("s_ic", "=322+ic_oth"); w("u_gwh", "=38.7"); w("s_pai", f"={cell('seg_ene')}-{cell('s_ic')}"); w("r_pg", f"={cell('s_pai')}/{cell('u_gwh')}")
+                    w("s_ic", "=ic_fy25"); w("u_gwh", "=38.7"); w("s_pai", "=pai_fy25"); w("op_ic", "=ico_fy25"); w("op_pai", "=paio_fy25"); w("r_pg", f"={cell('s_pai')}/{cell('u_gwh')}")
                     w("paish", f"={cell('s_pai')}/{cell('rev')}")
                 w("gm", IE(f"{cell('gp')}/{cell('rev')}")); w("opex", IE(f"{cell('gp')}-{cell('op')}")); w("opm", IE(f"{cell('op')}/{cell('rev')}"))
                 w("fin", IE(f"{cell('pbt')}-{cell('op')}"))
                 w("cont", IE(f"{cell('pbt')}-{cell('tax')}")); w("nim", IE(f"{cell('ni')}/{cell('rev')}")); w("sh", IE(f"{cell('ni')}/{cell('eps')}*1000"))
                 w("chk1", "未找到" if y == 2023 else f"=ROUND({segsum}-{cell('rev')},6)")
-                w("chk2", f"=ROUND({cell('s_pai')}+{cell('s_ic')}-{cell('seg_ene')},6)" if y == 2025 else "未揭露")
+                w("chk2", f"=ROUND({cell('s_pai')}+{cell('s_ic')}+(h_seg_ene_25-pai_fy25-ic_fy25)-{cell('seg_ene')},6)" if y == 2025 else "未揭露")
                 if y == 2023:
                     w("gr", "未找到"); w("nig", "未找到")
                 else:
@@ -527,7 +547,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                 w("gp", f"=gm_fy26*{cell('rev')}")
                 w("fin", "=(guid_pbt-guid_op)*(1+g_anc)"); w("nci", "=nci_fc")
                 w("tax", f"={cell('pbt')}-(guid_ni*(1+g_anc)+nci_fc)")
-                w("da", "=guid_da"); w("cx", "=guid_cx")
+                w("da", "=guid_da"); w("cx", "=guid_cx"); w("cxi", f"=(fc_int+fc_rou)*{cell('rev')}")
                 w("dwc", f"=fc_wc*({cell('rev')}-{prev('rev')})")
                 w("div", f"=divd_fy26*{cell('sh')}/1000")
             else:
@@ -555,7 +575,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                 w("eq", "=eq_fy26"); w("oie", "=nonrec")
                 w("gp", f"=gm_fc*{cell('rev')}")
                 w("fin", "=nonop"); w("tax", f"=({cell('pbt')}-{cell('ira')})*tax_w"); w("nci", "=nci_fc")
-                w("da", f"=fc_da*{cell('rev')}"); w("cx", f"=fc_cx*{cell('rev')}"); w("dwc", f"=fc_wc*({cell('rev')}-{prev('rev')})")
+                w("da", f"=fc_da*{cell('rev')}"); w("cx", f"=fc_cx*{cell('rev')}"); w("cxi", f"=(fc_int+fc_rou)*{cell('rev')}"); w("dwc", f"=fc_wc*({cell('rev')}-{prev('rev')})")
                 w("div", f"=MAX({prev('div')},pay_r*{cell('ni')})")
             w("rev", f"={segsum}")
             w("chk1", f"=ROUND({segsum}-{cell('rev')},6)"); w("chk2", f"=ROUND({cell('s_pai')}+{cell('s_ic')}-{cell('seg_ene')},6)")
@@ -567,11 +587,11 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
             w("cont", f"={cell('pbt')}-{cell('tax')}"); w("ni", f"={cell('cont')}-{cell('nci')}")
             w("nim", f"={cell('ni')}/{cell('rev')}"); w("sh", "=sh_v"); w("eps", f"={cell('ni')}/{cell('sh')}*1000")
             w("nig", f"=IF({prev('ni')}>0,{cell('ni')}/{prev('ni')}-1,\"N/M\")")
-            w("fcff", f"=({cell('op')}-{cell('ira')})*(1-tax_w)+{cell('ira')}+{cell('da')}-{cell('cx')}-{cell('dwc')}")
+            w("fcff", f"=({cell('op')}-{cell('eq')}-{cell('ira')})*(1-tax_w)+{cell('ira')}+{cell('da')}-{cell('cx')}-{cell('cxi')}-{cell('dwc')}")
             w("fcfad", f"={cell('fcff')}-{cell('div')}")
             w("paish", f"={cell('s_pai')}/{cell('rev')}"); w("paiop", f"={cell('op_pai')}/{cell('op')}")
-        P.cell(R["s_pai"], 2, "FY2025–26＝能源分部 − 產業與民生（Derived）；FY2027 起＝北美出貨 GWh × 每 GWh 營收 × 水準乘數")
-        P.cell(R["s_ic"], 2, "FY2025＝DC Power Solutions 322＋其他（Assumed）、FY2026＝550＋其他；FY2027 起＝前一年 ×(1＋年增)")
+        P.cell(R["s_pai"], 2, "FY2025＝公司實績；FY2026＝能源分部 − 產業與民生（Derived）；FY2027 起＝北美出貨 GWh × 每 GWh 營收 × 水準乘數")
+        P.cell(R["s_ic"], 2, "FY2025＝公司實績 544.2、FY2026＝550＋其他 273（公司 5 月預測 823）；FY2027 起＝前一年 ×(1＋年增)")
         P.cell(R["seg_sl"], 2, "FY2026＝公司預測；FY2027 起＝前一年 ×(1＋該分部成長率)")
         P.cell(R["seg_corp"], 2, "FY2026＝合併預測 − 六分部 − 其他；FY2027 起＝−消去比率 ×（六分部＋其他）")
         P.cell(R["op_sl"], 2, "FY2025 前＝IFRS 分部營業利益；FY2026 起＝調整後營業利益（公司預測，再線性收斂到 FY2032 目標利益率＋調整）")
@@ -582,7 +602,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         P.cell(R["gp"], 2, "FY2026 起＝毛利率假設 × 營收（拆分用）")
         P.cell(R["tax"], 2, "FY2026＝稅前 −（預測淨利＋非支配）（Derived）；FY2027 起＝(稅前 − IRA 45X) × 稅率（45X 免稅）")
         P.cell(R["sh"], 2, "FY2023–25＝淨利 ÷ 稀釋 EPS；FY2026 起＝評價日股數（庫藏股買回未建模）")
-        P.cell(R["fcff"], 2, "NOPAT＝(營業利益 − IRA) ×(1 − 稅率)＋ IRA（45X 免稅）；FY2026 資本支出與折舊為公司預測")
+        P.cell(R["fcff"], 2, "NOPAT＝(營業利益 − 權益法損益 − IRA) ×(1 − 稅率)＋ IRA（45X 免稅）；權益法另以帳面計入，不重複；FY2026 資本支出與折舊為公司預測")
         P.cell(R["div"], 2, "FY2026＝每股 70 × 股數；FY2027 起＝MAX(前一年, 配息率 × 淨利)")
         for k in ("gr", "gm", "opm", "nim", "nig", "paish", "paiop", "pai_x"):
             for y in YRS: P[f"{COL[y]}{R[k]}"].number_format = "0.0%"
@@ -642,17 +662,17 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         R = PR[s]
         D.cell(rr, 1, f"整家公司 DCF（占目標價一半）：情境 {s}（{SCN[s]}）").font = BOLD
         hdr(D, rr + 1, ["項目"] + [f"FY{y}" for y in range(2027, 2033)]); b = rr + 2
-        rows = ["EBIT（營業利益）", "NOPAT（(EBIT − IRA) ×(1 − 稅率)＋ IRA）", "＋折舊攤銷", "− 資本支出", "− 營運資金增加", "FCFF", "檢查：各列加總 − FCFF（應為 0）", "折現年數（期中）", "折現因子", "FCFF 現值"]
+        rows = ["EBIT（營業利益，不含權益法損益）", "NOPAT（(EBIT − IRA) ×(1 − 稅率)＋ IRA）", "＋折舊攤銷", "− 資本支出（含無形資產投資與新增租賃）", "− 營運資金增加", "FCFF", "檢查：各列加總 − FCFF（應為 0）", "折現年數（期中）", "折現因子", "FCFF 現值"]
         for i, l in enumerate(rows): D.cell(b + i, 1, l)
         for j, y in enumerate(range(2027, 2033)):
             c = "BCDEFG"[j]; pc = COL[y]
-            D[f"{c}{b}"] = f"=PL!{pc}{R['op']}"; D[f"{c}{b+1}"] = f"=({c}{b}-PL!{pc}{R['ira']})*(1-tax_w)+PL!{pc}{R['ira']}"
-            D[f"{c}{b+2}"] = f"=PL!{pc}{R['da']}"; D[f"{c}{b+3}"] = f"=-PL!{pc}{R['cx']}"; D[f"{c}{b+4}"] = f"=-PL!{pc}{R['dwc']}"
+            D[f"{c}{b}"] = f"=PL!{pc}{R['op']}-PL!{pc}{R['eq']}"; D[f"{c}{b+1}"] = f"=({c}{b}-PL!{pc}{R['ira']})*(1-tax_w)+PL!{pc}{R['ira']}"
+            D[f"{c}{b+2}"] = f"=PL!{pc}{R['da']}"; D[f"{c}{b+3}"] = f"=-PL!{pc}{R['cx']}-PL!{pc}{R['cxi']}"; D[f"{c}{b+4}"] = f"=-PL!{pc}{R['dwc']}"
             D[f"{c}{b+5}"] = f"=PL!{pc}{R['fcff']}"; D[f"{c}{b+6}"] = f"=ROUND(SUM({c}{b+1}:{c}{b+4})-{c}{b+5},9)"
             D[f"{c}{b+7}"] = f"=stub_frac+0.5+{j}"; D[f"{c}{b+8}"] = f"=1/(1+wacc)^{c}{b+7}"; D[f"{c}{b+9}"] = f"={c}{b+5}*{c}{b+8}"
         t = b + 11
         items = [("明確期現值合計", f"=SUM(B{b+9}:G{b+9})"),
-                 ("NOPAT FY2033＝(營業利益 FY2032 − IRA 45X FY2032) ×(1 − 稅率) ×(1＋g)", f"=(G{b}-PL!L{R['ira']})*(1-tax_w)*(1+g_tv)"),
+                 ("NOPAT FY2033＝(不含權益法的營業利益 FY2032 − IRA 45X FY2032) ×(1 − 稅率) ×(1＋g)", f"=(G{b}-PL!L{R['ira']})*(1-tax_w)*(1+g_tv)"),
                  ("終值（FY2032 年底，2033-03-31）", f"=B{t+1}*(1-g_tv/ronic)/(wacc-g_tv)"),
                  ("終值現值", f"=B{t+2}/(1+wacc)^(stub_frac+6)"),
                  ("企業價值 EV", f"=B{t}+B{t+3}"),
@@ -722,7 +742,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_ira_ps = one("其中 IRA 45X 現值每股（情境 B，日圓；已扣控股折價）", f"=SUMPRODUCT(DCF!B{DR['pai_B']['ev'] - 12}:G{DR['pai_B']['ev'] - 12},DCF!B{DR['pai_B']['ev'] - 7}:G{DR['pai_B']['ev'] - 7})*(1+pai_r)^t_tgt*(1-hold_disc)/sh_v*1000", "IRA 列 × 折現因子，推到目標時點")
     r_dcft = one("DCF 目標價（情境加權；整家公司，占一半）", "=w_A*dcf_A+w_B*dcf_B+w_C*dcf_C", "標準版 FCFF")
     r_sotw = one("分部加總目標價（情境加權；市場同業倍數與永續法並用，占一半）", f"=E{r_sotp}", "")
-    r_impd = one("現價隱含的控股折價（情境 B 分部加總回推）", f"=1-(px*sh_v/1000-C{r_eq}+C{r_sum}+C{r_disc})/C{r_sum}", "把現價代回分部加總，看市場給了多少折價；高於本模型採用的折價＝市場更保守")
+    r_impd = one("現價隱含的控股折價（情境 B 分部加總回推）", f"=1-((px*(1+ke)^((tp_date-px_date)/365)-dps_tgt)*sh_v/1000-C{r_eq}+C{r_sum}+C{r_disc})/C{r_sum}", "把現價加計持有期間的股東要求報酬、扣股利後代回目標時點的分部加總（同一天比較）；高於本模型採用的折價＝市場更保守")
     r_cons = one("市場共識目標價（賣方 17 位平均；11 月 27 日頁面）", "=cons_tp", "只作對照（Interested-party；第 2 季決算後）")
     r_px = one("現價（In 頁 px）", "=px")
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
@@ -739,14 +759,14 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_dist = one("距最近級距邊界（百分點）", f"=MIN(ABS(B{r_up}-0.5),ABS(B{r_up}-0.25),ABS(B{r_up}+0.25),ABS(B{r_up}+0.5))*100")
     r_bnd = one("翻轉目標價：升一級／降一級", f'=IF(B{r_up}>0.5,"已在最高級",TEXT(px*(1+IF(B{r_up}>0.25,0.5,IF(B{r_up}>=-0.25,0.25,IF(B{r_up}>=-0.5,-0.25,-0.5)))),"#,##0"))&"／"&TEXT(px*(1+IF(B{r_up}>0.5,0.5,IF(B{r_up}>0.25,0.25,IF(B{r_up}>=-0.25,-0.25,IF(B{r_up}>=-0.5,-0.5,-9))))),"#,##0")', "升一級：上檔超過該級上緣；降一級：低於該級下緣")
     vr += 1
-    one("期間：模型折現（評價日 2026-09-30 → 目標時點 2027-11-20，年）", "=t_tgt")
+    one("期間：模型折現（評價日 2026-09-30 → 目標時點，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／實體 AI 折現率", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(pai_r,"0.00%")')
     B_ = PR["B"]
     r_pe1 = one("現價 ÷ 情境 B FY2027 EPS", f"=px/PL!G{B_['eps']}", "分母：模型情境 B FY2027")
     r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS", f"=B{r_tp}/PL!G{B_['eps']}", "分母：模型情境 B FY2027 EPS")
     r_pb = one("現價 ÷ 每股淨資產（2026-09-30 歸屬母公司權益 ÷ 股數）", "=px/(bv_v/sh_v*1000)", "只作對照")
-    r_pai1 = one("實體 AI 分部占 FY2026 合併營收（情境 B）", f"=PL!F{B_['paish']}", "Derived：能源分部 − 產業與民生（公司不揭露車用電池金額）")
+    r_pai1 = one("實體 AI 分部占 FY2026 合併營收（情境 B）", f"=PL!F{B_['paish']}", "Derived：能源分部 10 月預測 − 產業與民生 5 月預測")
     r_pai3 = one("實體 AI 分部占 FY2030 合併營收（情境 B）", f"=PL!J{B_['paish']}", "")
     r_pai2 = one("實體 AI 分部占估值（情境 B 分部價值合計）", f"=C{segv['pai']}/C{r_sum}", "")
     r_paiw = one("實體 AI 分部價值由情境 C 到情境 A 使每股價值變動（日圓，已扣控股折價）", f"=(B{segv['pai']}-D{segv['pai']})*(1-hold_disc)/sh_v*1000", "")
@@ -790,7 +810,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
           ("FY2026 營業利益", f"=PL!F{B_['op']}", "=guid_op", "公司預測"),
           ("FY2026 稅前利益", f"=PL!F{B_['pbt']}", "=guid_pbt", "公司預測"),
           ("FY2026 歸屬母公司淨利", f"=PL!F{B_['ni']}", "=guid_ni", "公司預測"),
-          ("FY2026 車用電池每 GWh 營收（模型 Derived）vs FY2025", f"=PL!F{B_['r_pg']}", f"=PL!E{B_['r_pg']}", "FY2025＝(984.2 − 472) ÷ 38.7（產業與民生＝322＋其他 150，Assumed）；差反映匯率（151 → 155）、堪薩斯量產與產品組合；第二條獨立路徑：電池芯 90–130 美元／kWh × 匯率（Analogy）"),
+          ("FY2026 車用電池每 GWh 營收（模型 Derived）vs FY2025", f"=PL!F{B_['r_pg']}", f"=PL!E{B_['r_pg']}", "FY2025＝434.1 ÷ 38.7（公司實績）；差反映匯率（151 → 155）、堪薩斯量產與產品組合；第二條獨立路徑：電池芯 90–130 美元／kWh × 匯率（Analogy）"),
           ("FY2026 IRA 45X（模型）vs 公司預測", f"=PL!F{B_['ira']}", "=ira_fy26", "相等（實拿比例 1.00）"),
           ("FY2027 EPS（模型 B）vs 賣方共識", f"=PL!G{B_['eps']}", "未找到", "賣方逐年共識 EPS 未找到；資料商前瞻 P/E 19.17（2026-10-15，價 3,963）只作對照"),
           ("加權目標價 vs 賣方平均目標價", "=tp", "=cons_tp", "賣方 17 位平均（11 月 27 日頁面）"),
@@ -839,7 +859,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
             f"{L2} 計算!{rows3}", "Derived", "In tsla_fy26–fy32 → PL 北美車用電池出貨 GWh → 車用電池營收與 IRA", "一致（照取；會計年度以 9／3 月數加權；CY2033 以 CY2031→2032 成長率外推）"),
            ("電池市場、電池單價", "6", "未使用（線模型沒有）", "—", "不重複合計不含電池", f"{L6} 說明!A14：「{L6A14}」", "—", "無", "線模型無電池列（本模型自設單價與份額）"),
            ("Panasonic 在 Tesla 電池用量的份額年變動（shr_d A／B／C）", "2", "0%／−3%／−8%", "%/年", "自設", "線 2 沒有電池變數", "Assumed", "PL 北美出貨 GWh", "線模型無值（自設）：Tesla 自製 4680 與多家供應"),
-           ("車用電池每 GWh 營收與年降幅", "6", "FY2026 約 16.1（Derived）；年降 2%（0–4%）", "¥B/GWh", "含日本產車用電池", "公司說明資料推得", "Derived／Assumed", "PL 車用電池營收", "線模型無值（自設）"),
+           ("車用電池每 GWh 營收與年降幅", "6", "FY2026 約 13.4（Derived）；年降 2%（0–4%）", "¥B/GWh", "含日本產車用電池", "公司說明資料推得", "Derived／Assumed", "PL 車用電池營收", "線模型無值（自設）"),
            ("IRA 45X 每 GWh 抵減與法定時程", "—", "133 ÷ 46 ＝ 2.89；2030 75%、2031 50%、2032 25%、2033 起 0", "¥B/GWh", "法定（美國國會研究處）", "公司說明資料；CRS IF12809", "Interested-party／Verified", "PL IRA 列、DCF", "線模型無此變數"),
            ("人形機器人每台電池（線 4）", "4", "未使用", "—", "—", "Optimus 電芯供應商本專案未確認（公司檔案）", "—", "無", "未讀：沒有 Panasonic 供應證據，量也很小（公司檔案：每台電池包約 299 美元）"),
            ("Robotaxi 專用車（線 1）", "1", "未使用", "—", "—", "Cybercab 電池來源未確認", "—", "無", "未讀：線 2 已註明 Robotaxi 專用車另計於線 1；Panasonic 是否供應未確認")]
@@ -847,7 +867,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         for j, v in enumerate(row): RE.cell(i, 1 + j, v)
     m = 3 + len(rec) + 1
     RE.cell(m, 1, "多角化說明（第五批補充第 2 節第 3 點）").font = BOLD; m += 1
-    RE.cell(m, 1, "實體 AI 分部占 FY2026 合併營收（情境 B）"); RE.cell(m, 3, f"=Val!B{r_pai1}"); RE.cell(m, 7, "Derived"); RE.cell(m, 8, "Val 頁"); RE.cell(m, 9, "公司不揭露車用電池金額；能源分部預測 − 產業與民生 700（DC Power Solutions 550＋其他 150，Assumed）"); RE[f"C{m}"].number_format = "0.0%"; m += 1
+    RE.cell(m, 1, "實體 AI 分部占 FY2026 合併營收（情境 B）"); RE.cell(m, 3, f"=Val!B{r_pai1}"); RE.cell(m, 7, "Derived"); RE.cell(m, 8, "Val 頁"); RE.cell(m, 9, "能源分部 10 月預測 1,441 − 產業與民生 823（公司 5 月預測；DC Power Solutions 550＋其他 273）"); RE[f"C{m}"].number_format = "0.0%"; m += 1
     RE.cell(m, 1, "實體 AI 分部占 FY2030 合併營收（情境 B）"); RE.cell(m, 3, f"=Val!B{r_pai3}"); RE.cell(m, 7, "Assumed"); RE.cell(m, 8, "Val 頁"); RE.cell(m, 9, "線 2 Tesla 交付 × 份額變動 × 每 GWh 營收"); RE[f"C{m}"].number_format = "0.0%"; m += 1
     RE.cell(m, 1, "實體 AI 分部占估值（情境 B 分部價值合計）"); RE.cell(m, 3, f"=Val!B{r_pai2}"); RE.cell(m, 7, "Assumed"); RE.cell(m, 8, "Val 頁"); RE.cell(m, 9, "車用電池 DCF ÷ 分部價值合計"); RE[f"C{m}"].number_format = "0.0%"; m += 1
     RE.cell(m, 1, "實體 AI 分部由情境 C 到情境 A 使每股價值變動（日圓）"); RE.cell(m, 3, f"=Val!B{r_paiw}"); RE.cell(m, 7, "Derived"); RE.cell(m, 8, "Val 頁"); RE.cell(m, 9, "已扣控股折價"); RE[f"C{m}"].number_format = "#,##0"; m += 1
@@ -863,7 +883,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     risks = [("IRA 45X 被修法縮減或外國實體限制擋下（FY2026 占能源調整後營業利益約三分之二）", "是（ira_cap 低案 0.6；法定 2030 起遞減、2033 歸零）", "45X 是車用電池獲利的主體", "美國財政部外國實體指引、公司每季 IRA 金額"),
              ("Tesla 銷量與電池供應份額（公司稱「策略客戶」）", "是（線 2 Tesla 交付情境、shr_d）", "情境 C：份額年減 8%", "Tesla 季交付、Panasonic 北美出貨 GWh"),
              ("AI 伺服器需求回落（Industry 與資料中心電池上修的來源）", "是（indn、indl、icn、icl 的情境）", "情境 C：Industry FY2027 −3%、資料中心電池 +8%", "Industry 季營收、AI 基礎設施營收"),
-             ("結構改革與減損（FY2025 其他費用 −237.5）", "是（nonrec）", "每年 −50（−100～−20）", "公司結構改革費用揭露"),
+             ("結構改革與減損（FY2025 其他費用 −237.5）", "是（nonrec）", "每年 −70（−100～−20）", "公司結構改革費用揭露"),
              ("匯率（FY2026 假設 155 日圓／美元；1 日圓升值影響調整後營業利益約 −3.0）", "否", "未逐年建模", "USDJPY"),
              ("權益法投資帳面與可變現價值差異（帳面約為年化損益 50 倍）", "部分（inv_v 低案 125、高案 728）", "組成未查核", "持股明細"),
              ("控股折價與永續法倍數（Smart Life、HVAC & CC）", "是（hold_disc、pg_*、ronic_*）", "承重 Assumed；Sens 與反解", "日立、大金等同口徑利益（取得後替換）")]
@@ -873,7 +893,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
-    for i, s_ in enumerate([K2Q, K2N, K2S, K4Q, K4P, PNS, SAS, TVB, CRS, MELCO, YCL, CL4N, JGB10,
+    for i, s_ in enumerate([K2Q, K2N, K2S, K4Q, K4P, IRE, JPX, PNS, SAS, TVB, CRS, MELCO, YCL, CL4N, JGB10,
                             L2 + "（計算頁 Tesla 交付 C23:I23、C56:I56、C89:I89）", L6 + "（說明頁 A14：不重複合計不含電池）",
                             "physical_ai/map/profiles/6752.md（公司檔案；背景，數字未作依據）",
                             "同業 EV/NOPAT：physical_ai/nidec、keyence、smc、catl、samsung_sdi、lges 各成品具名儲存格與 README（情境 B FY2027 營業利益）；美的 README（情境 B EPS，對照）"], 1):
@@ -885,7 +905,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     RD["A3"] = "命題：Panasonic 是生活家電、空調、電材、航空與供應鏈軟體、電子元件與電池的綜合集團；能源事業的車用電池（主要供應 Tesla）是實體 AI 曝險，但它的獲利大部分來自美國 IRA 45X 抵減，且 2030 年起法定遞減、2033 年歸零；股價由 AI 伺服器相關的 Industry 與資料中心電池、各本業的利益率與集團折價決定，車用電池是次要承重項"
     RD["A4"] = (f'="在各分部利益率由 FY2026 公司預測線性收斂到 FY2032 假設值、Industry 以 FA 同業 EV/NOPAT 中位數 "&TEXT(evx_med_ind,"0.0")&" 倍、產業與民生電池以電池同業 EV/NOPAT 中位數 "&TEXT(evx_med_bat,"0.0")&" 倍、電材與 Connect 以同業 EV/NOPAT（情境 B Connect "&TEXT(Val!C{mult["con"]},"0.0")&" 倍、Electric Works "&TEXT(Val!C{mult["ew"]},"0.0")&" 倍）、控股折價 "&TEXT(hold_disc,"0%")&"、WACC "&TEXT(wacc,"0.0%")&" 的基準假設下：加權目標價（整家 DCF 與分部加總各半）"&TEXT(Val!B{r_tp},"#,##0")&" 日圓，上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 十億日圓）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 日圓。整家 DCF "&TEXT(Val!B{r_dcft},"#,##0")&" 日圓"'
-    RD["A6"] = "失效條件（可觀察）：2027-05 公布的 FY2026 實績調整後營業利益低於公司預測 780（十億日圓）；Industry 季營收連續兩季年減；北美車用電池出貨 FY2027 低於 40 GWh；美國財政部或國會使 Panasonic 的 45X 抵減在 2029 年前減半；資料中心電池（產業與民生）FY2027 營收低於 FY2026 的 550"
+    RD["A6"] = "失效條件（可觀察）：2027-05 公布的 FY2026 實績調整後營業利益低於公司預測 780（十億日圓）；Industry 季營收連續兩季年減；北美車用電池出貨 FY2027 低於 40 GWh；美國財政部或國會使 Panasonic 的 45X 抵減在 2029 年前減半；資料中心電池 FY2027 營收低於 FY2026 的 550"
     RD["A7"] = (f'="多角化：實體 AI 分部（能源事業的車用電池，Derived）占 FY2026 合併營收 "&TEXT(Val!B{r_pai1},"0.0%")&"、FY2030 "&TEXT(Val!B{r_pai3},"0.0%")&"，占估值 "&TEXT(Val!B{r_pai2},"0.0%")&"（其中 IRA 45X 現值每股約 "&TEXT(Val!B{r_ira_ps},"#,##0")&" 日圓）；情境 C 到情境 A 使每股價值變動 "&TEXT(Val!B{r_paiw},"#,##0")&" 日圓。評等主要由 Industry（占情境 B 分部價值 "&TEXT(Val!C{r_tab["ind"]},"0%")&"）、Connect（"&TEXT(Val!C{r_tab["con"]},"0%")&"）、Electric Works（"&TEXT(Val!C{r_tab["ew"]},"0%")&"）與產業與民生電池（"&TEXT(Val!C{r_tab["ic"]},"0%")&"）決定，不反映實體 AI 前景。HTML 展示層見 dist/ 同名 .html"')
     RD["A8"] = (f'="命題回覆：問：集團各分部的利益能否支持高於現價的價值？答：情境 B "&TEXT(Val!C{r_tps},"#,##0")&" 日圓（整家 DCF "&TEXT(Val!C{r_dcfs},"#,##0")&"、分部加總 "&TEXT(Val!C{r_sotp},"#,##0")&"）、加權 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓，對現價 "&TEXT(px,"#,##0")&" 日圓上檔 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"；現價為情境 B FY2027 EPS 的 "&TEXT(Val!B{r_pe1},"0.0")&" 倍。問：實體 AI 有多重要？答：車用電池占估值 "&TEXT(Val!B{r_pai2},"0.0%")&"，每股約 "&TEXT(Val!B{r_pai_ps},"#,##0")&" 日圓，其中大部分是 IRA 45X（模型輸出，非獨立證據）。"')
     wb.save(path)
@@ -948,8 +968,8 @@ DRV = {"g_anc": "FY2026 實績相對公司預測", "gm_fy26": "FY2026 毛利率"
        "mtgt_sl_B": "Smart Life FY2032 利益率（情境 B）", "mtgt_hvac_B": "HVAC FY2032 利益率（情境 B）", "mtgt_ew_B": "Electric Works FY2032 利益率（情境 B）", "mtgt_con_B": "Connect FY2032 利益率（情境 B）",
        "mtgt_ind_B": "Industry FY2032 利益率（情境 B）", "mtgt_ic_B": "產業與民生電池 FY2032 利益率（情境 B）", "oth_op": "其他與消去調整後營業利益", "nonrec": "其他收益費用淨額",
        "madj": "各分部利益率額外調整", "gm_fc": "毛利率（FY2027 起）", "nonop": "業外淨額", "tax_w": "有效稅率",
-       "nci_fc": "非支配股東損益", "fc_da": "折舊 ÷ 營收", "fc_cx": "資本支出 ÷ 營收", "fc_wc": "營運資金 ÷ 營收增量", "pay_r": "配息率", "tdep_v": "三個月以上定存（低＝不計）", "inv_v": "權益法投資帳面",
-       "stub_k": "Stub 比例（整家 DCF）", "erp": "股權風險溢酬", "beta": "β", "g_cap": "永續成長率上限", "ronic_sp": "RONIC − WACC", "wacc_adj": "WACC 調整", "hold_disc": "控股折價",
+       "nci_fc": "非支配股東損益", "fc_da": "折舊 ÷ 營收", "fc_cx": "資本支出 ÷ 營收", "fc_int": "無形資產投資 ÷ 營收", "fc_rou": "新增租賃 ÷ 營收（低＝不扣）", "fc_wc": "營運資金 ÷ 營收增量", "pay_r": "配息率", "tdep_v": "淨現金中的三個月以上定存（低＝不計）", "inv_v": "權益法投資帳面",
+       "stub_k": "淨現金推算用的 Stub 期比例", "erp": "股權風險溢酬", "beta": "β", "g_cap": "永續成長率上限", "ronic_sp": "RONIC − WACC", "wacc_adj": "WACC 調整", "hold_disc": "控股折價",
        "evx_med_ind": "FA 同業 EV/NOPAT 中位數", "evx_med_bat": "電池同業 EV/NOPAT 中位數", "prem_sl": "Smart Life 折現率加碼", "prem_hvac": "HVAC 折現率加碼",
        "pg_sl_B": "Smart Life 永續成長率（情境 B）", "pg_hvac_B": "HVAC 永續成長率（情境 B）", "pg_ew_B": "Electric Works 永續成長率（情境 B）", "pg_con_B": "Connect 永續成長率（情境 B）",
        "ronic_sl": "Smart Life RONIC", "ronic_hvac": "HVAC RONIC", "ronic_ew": "Electric Works RONIC", "ronic_con": "Connect RONIC"}
@@ -1017,6 +1037,15 @@ def main():
     cases.append(dict(drv="WACC＝9%（第五批補充第 4 節）", set=f"wacc_adj＝{0.09 - base['wacc']:+.4f}", key="wacc_adj", **w9))
     np_ = run_cases([("np", {"prem_sl": 0.0, "prem_hvac": 0.0})])["np"]
     cases.append(dict(drv="Smart Life 與 HVAC 折現率加碼皆為 0", set="prem_sl＝0、prem_hvac＝0", key="prem_sl", **np_))
+    EX = [("hd20", "控股折價 20%", "hold_disc＝0.2", "hold_disc", {"hold_disc": 0.20}), ("hd25", "控股折價 25%", "hold_disc＝0.25", "hold_disc", {"hold_disc": 0.25}),
+          ("hd20n", "控股折價 20% 且其他費用 −100", "hold_disc＝0.2、nonrec＝-100", "hold_disc,nonrec", {"hold_disc": 0.20, "nonrec": -100.0}),
+          ("split", "10 月能源上修全歸產業民生（營收 897、利益 145；車用 544、55）", "ic_oth＝347、ic_m26＝145÷897", "ic_oth,ic_m26", {"ic_oth": 347.0, "ic_m26": 145 / 897}),
+          ("bat2", "電池同業只用寧德時代與 Samsung SDI", "三情境倍數改取兩家", "evx_med_bat", {"evx_q1_bat": "=0.75*evx_catl+0.25*evx_sdi", "evx_med_bat": "=(evx_catl+evx_sdi)/2", "evx_q3_bat": "=0.25*evx_catl+0.75*evx_sdi"}),
+          ("mel", "Electric Works 與 Connect 只用三菱電機倍數", "evw 三情境＝evw_mel", "evw_med", {"evw_q1": "=evw_mel", "evw_med": "=evw_mel", "evw_q3": "=evw_mel"}),
+          ("sperp", "只用分部加總且電材與 Connect 改回永續法", "w_dcf＝0、w_peer＝0", "w_dcf,w_peer", {"w_dcf": 0.0, "w_peer": 0.0}),
+          ("div97", "期間股利改用公司預定發放（27＋43＋27）", "dps_tgt＝97", "dps_tgt", {"dps_tgt": 97.0})]
+    exr = run_cases([(t_, o_) for t_, _d, _s, _k, o_ in EX])
+    cases += [dict(drv=d_, set=s_, key=k_, **exr[t_]) for t_, d_, s_, k_, _o in EX]
     for c in cases: print(c["key"], c["drv"], round(c["tp"]), c["rt"], round(c["gate"], 1))
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
     upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)
@@ -1055,9 +1084,9 @@ def main():
                    official_segments=[dict(name=e, label=f"{SEGN[k]} 營收", period="FY2025（2026年3月期）實績", value=r25, unit="¥B", source=K4Q)
                                       for k, e, z, _g, _o, r25, *_ in SEG] +
                                      [dict(name="Other", label="Other（其他）營收", period="FY2025（2026年3月期）實績", value=1414.633, unit="¥B", source=K4Q)],
-                   sublines=[dict(parent="Energy", labels=["子列：實體 AI（車用電池）營收", "子列：產業與民生電池（含資料中心儲能）營收"])],
+                   sublines=[dict(parent="Energy", labels=["子列：實體 AI（車用電池）營收", "子列：產業與民生電池（含資料中心儲能）營收", "子列：能源分部內消去與其他 營收"])],
                    check_labels=["檢查：分部合計 − 合併營收（應為 0）"],
-                   note="官方報告分部六個（Smart Life、HVAC & CC、Electric Works、Connect、Industry、Energy）加 Other；Automotive 於 FY2024 底出售，FY2025 起不再是報告分部。Energy 之下的實體 AI 分部（車用電池）與產業與民生電池為命題拆分：產業與民生 FY2025 322、FY2026 預測 550 為公司說明資料數字（標籤「Data center (Industrial/Consumer)」），車用＝Energy − 產業與民生（Q 頁車用標「未揭露」）；PL 頁三情境另有「檢查：能源子列合計 − 能源分部」核對列。"),
+                   note="官方報告分部六個（Smart Life、HVAC & CC、Electric Works、Connect、Industry、Energy）加 Other；Automotive 於 FY2024 底出售，FY2025 起不再是報告分部。Energy 之下的實體 AI 分部（車用電池）與產業與民生電池為命題拆分：FY2025 產業與民生 544.2、車用 434.1 為公司統合報告書實績；FY2026 產業與民生 823 為公司 5 月預測，車用＝Energy 10 月預測 − 產業與民生；PL 頁三情境另有「檢查：能源子列合計 − 能源分部」核對列。"),
               open(os.path.join(HERE, "segments.json"), "w"), ensure_ascii=False, indent=1)
     return OUT
 
@@ -1067,6 +1096,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
     g = lambda c: V[c].value
     f0 = lambda x: f"{x:,.0f}"; pc = lambda x: f"{x*100:+.1f}%"
     inv = lambda k: I['E' + str([r for r in range(1, I.max_row + 1) if I['A' + str(r)].value == k][0])].value
+    _d = lambda v: v.strftime("%Y-%m-%d") if hasattr(v, "strftime") else str(v)
     tp, up = g(f"B{VR['tp']}"), g(f"B{VR['up']}")
     big = sorted(sens["cases"], key=lambda c: -abs(c["tp"] / sens["base"]["tp"] - 1))[:10]
     rv = "\n".join(f"| {r['label']} | `{r['key']}` | {r['val'] if isinstance(r['val'], str) else format(r['val'], '.4f')} | {r['base']:.4g} | {r['note']} |" for r in revs)
@@ -1105,8 +1135,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 ## 多角化與評等由誰決定（先讀）
 {RD['A7'].value}
 
-- 實體 AI 分部＝能源事業的車用電池（北美圓柱電池，公司說明資料只稱「策略客戶」，媒體報導為 Tesla）。**車用電池營收是推估（Derived＋Assumed）**：能源分部預測 1,441 − 產業與民生電池。公司揭露的 550（FY2025 322）原文是「Sales for data centers」，註腳為「DC Power Solutions 事業部營收（含部分非資料中心業務）」，**只是產業與民生電池中的一個事業部**（v0.1 初稿誤把它當成產業與民生全部，已更正）。產業與民生全部未揭露（未找到），本模型設 550＋其他 150＝700（Assumed，區間 650–750），車用電池 FY2026 約 741。
-- 車用電池的獲利大部分是 IRA 45X：FY2026 公司預測能源調整後營業利益 200 中 133 是 45X（Interested-party），扣掉 45X 與產業與民生利益後，車用電池本身約 −2% 利益率（Derived）。**不要把本評等讀成實體 AI 前景的判斷**。
+- 實體 AI 分部＝能源事業的車用電池（北美圓柱電池，公司說明資料只稱「策略客戶」，媒體報導為 Tesla）。公司每年在 Panasonic Energy 統合報告書揭露車用與產業民生的營收和調整後營業利益：FY2025 實績車用 434.1、−11.9（含 IRA），產業民生 544.2、83.7。FY2026 產業民生用公司 5 月預測 823、132；車用＝10 月能源預測 1,441、200 減去它，為 618、68（Derived；10 月上修後的拆分未找到）。550（FY2025 322）是產業民生裡 DC Power Solutions 事業部（資料中心為主）的營收。
+- 車用電池的獲利大部分是 IRA 45X：FY2026 公司預測能源調整後營業利益 200 中 133 是 45X（Interested-party），扣掉 45X 與產業與民生利益後，車用電池本身約 −10.5% 利益率（Derived）。**不要把本評等讀成實體 AI 前景的判斷**。
 
 ## IRA 45X 的處理（第六批補充第 2 節）
 - 金額：FY2026 以公司預測 133（十億日圓）為錨，換算每 GWh 2.89；FY2027 起＝北美出貨 GWh × 每 GWh 抵減 × 法定比例 × 實拿比例。
@@ -1126,21 +1156,27 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - Electric Works 與 Connect 改用 ABB、三菱電機、富士通、NEC 的企業價值對稅後營業利益倍數；Smart Life、HVAC & CC 沒有合用的同業，仍用永續法。
 - 分部利益改乘目標時點往後 12 個月（原本只用 FY2027）；淨現金推到目標時點（整家 DCF 本來就有算，分部加總漏掉）。
 - 整家 DCF 與分部加總原本差距很大，主因是控股折價、淨現金沒有推到同一天、只用 FY2027 利益，以及永續法倍數沒有反映 FY2028 以後的利益改善；拆解見 Recon 頁。
-- 控股折價 10% 沒有找到可引用的統計，標為假設，區間放寬到 0–30%。IRA 45X 假設複查後不變。
+- 控股折價 10% 沒有找到可引用的統計，標為假設，區間放寬到 0–30%；**折價約 {next((r['val'] for r in revs if r['key'] == 'hold_disc' and '+25%' in r['label'] and not isinstance(r['val'], str)), float('nan')):.0%} 評等就翻回中立**。IRA 45X 假設複查後不變。
+- 能源事業拆分改用公司揭露的實績與 5 月預測：產業民生 FY2026 營收 700 → 823、利益率 12% → 16%；車用扣 45X 後的虧損由 −2% 改為 −10.5%。
+- 整家 DCF 扣掉無形資產投資（營收 1.2%，0.5–1.9%，Assumed）與新增租賃（0.7%，Derived）：折舊攤銷含這兩項，原本只扣有形資本支出。
+- 整家 DCF 的營業利益剔除權益法損益（權益法投資已以帳面另加，原本重複計算）。
+- 其他收益費用每年 −50 → −70（近四年中位數）。
+- β 第二來源與同業 SMC、Nidec 改讀各模型現行版；ABB、富士通、NEC 換到 12 月 23 日收盤，ABB 的瑞郎匯率接每週換價。
+- 現價隱含控股折價改在同一天比較（現價加計一年股東要求報酬、扣股利）。
 
 ## 未找到與限制（先讀）
-- **Electric Works 與 Connect**：ABB、三菱電機、富士通、NEC 四家 EV/NOPAT，中位數 {inv('evw_med'):.1f} 倍；富士通與 NEC 價格日固定 12 月 18 日（沒有接每週換價），三菱電機以賣方共識淨利換成同一年度。日立沒有取得同口徑利益。
-- **仍用永續法的分部**：Smart Life、HVAC & CC。永續法 EV/NOPAT＝(1 − g ÷ RONIC) ÷ (WACC＋加碼 − g)（g、RONIC、加碼為 Assumed）；四個本業採用倍數（情境 B）：{mults} 倍。無加碼時零成長倍數＝1 ÷ WACC 約 14 倍，對 FY2025 虧損的 Smart Life 偏高，故 Smart Life 加碼 2pt、HVAC & CC 加碼 1pt（新增的 Assumed；Sens 頁各有加碼 0 的低案）。**兩者都不加碼時加權目標價 {f0(npc['tp'])} 日圓（{pc(npc['tp'] / inv('px') - 1)}），估值評等 {npc['rt']}。**同業對照：三菱電機 6503.T（closes4 收盤 2026-11-20）EV/NOPAT {inv('px_melco'):.1f} 倍（公司 2027年3月期預測調整後營業利益 710 × (1 − 28%)；同口徑 P/E 19.2 倍，EPS 227.20 為公司預測）（已納入上面四家）；美的集團 P/E {inv('px_midea'):.1f} 倍。
+- **Electric Works 與 Connect**：ABB、三菱電機、富士通、NEC 四家 EV/NOPAT，中位數 {inv('evw_med'):.1f} 倍；富士通與 NEC 的價格日為 12 月 23 日（手動更新，沒有接每週換價），三菱電機以賣方共識淨利換成同一年度。日立沒有取得同口徑利益。
+- **仍用永續法的分部**：Smart Life、HVAC & CC。永續法 EV/NOPAT＝(1 − g ÷ RONIC) ÷ (WACC＋加碼 − g)（g、RONIC、加碼為 Assumed）；兩個永續法分部與兩個同業倍數分部的採用倍數（情境 B）：{mults} 倍。無加碼時零成長倍數＝1 ÷ WACC 約 14 倍，對 FY2025 虧損的 Smart Life 偏高，故 Smart Life 加碼 2pt、HVAC & CC 加碼 1pt（新增的 Assumed；Sens 頁各有加碼 0 的低案）。**兩者都不加碼時加權目標價 {f0(npc['tp'])} 日圓（{pc(npc['tp'] / inv('px') - 1)}），估值評等 {npc['rt']}。**同業對照：三菱電機 6503.T（{_d(inv('px_date'))} 收盤 {NOW['6503.T']:,.0f}）EV/NOPAT {inv('px_melco'):.1f} 倍（公司 2027年3月期預測調整後營業利益 710 × (1 − 28%)；同口徑 P/E {NOW['6503.T']/227.20:.1f} 倍，EPS 227.20 為公司預測）（已納入上面四家）；美的集團 P/E {inv('px_midea'):.1f} 倍。
 - **估值口徑（v0.1 核對後更正）**：分部價值一律為企業價值（NOPAT × EV/NOPAT 或 DCF），淨負債在集團層級扣一次。初稿 Industry 與產業與民生電池用股權口徑 P/E 再扣淨負債，口徑不一致，已改為同業 EV/NOPAT。
-- **Industry 同業**（EV/NOPAT，FY2027 情境 B；企業價值以 2026-11-20 收盤計，扣現金與非營業投資、加有息負債與非控制權益，數字取自各同業模型成品）：FA 類 3 家（{pi}），中位數 {inv('evx_med_ind'):.2f} 倍；電子零組件同業 Murata、TDK、Omron 收盤檔無報價（報價日未取得），Yaskawa 有報價但本專案模型無同口徑利益，皆不納入。Panasonic Industry 以電容、電子材料為主，同業代表性有限。
+- **Industry 同業**（EV/NOPAT，FY2027 情境 B；企業價值以 {_d(inv('px_date'))} 收盤計，扣現金與非營業投資、加有息負債與非控制權益，數字取自各同業模型成品）：FA 類 3 家（{pi}），中位數 {inv('evx_med_ind'):.2f} 倍；電子零組件同業 Murata、TDK、Omron 收盤檔無報價（報價日未取得），Yaskawa 有報價但本專案模型無同口徑利益，皆不納入。Panasonic Industry 以電容、電子材料為主，同業代表性有限。
 - **電池同業**（產業與民生電池用，EV/NOPAT）：{pb_}（Samsung SDI 扣三星顯示持股市值 80%、加回非控制權益），中位數 {inv('evx_med_bat'):.2f} 倍；三家為 12 月決算（2027 曆年，與本模型 FY2027 差一季）、以電動車電池為主；LG Energy Solution 為獲利低基期。同業利益皆為法定財報口徑（非 Non-GAAP），相對倍數係數 1.00。
-- **未找到**：能源事業內車用與產業民生的利益拆分；FY2023（2024年3月期）的新口徑分部；FY2023–24 折舊攤銷；Panasonic 第二個 5 年 β 來源（改用日本同業模型 β 中位數作 Analogy 第二來源；TradingView 1 年 β 1.64 只作敏感度高案）；權益法損益的上半年原文（核對者讀值 5.1）；權益法投資的持股明細；權益法投資收到的現金股利（收支關卡未計入）；賣方逐年共識 EPS；Tesla 的 Panasonic 電池份額。
+- **未找到**：10 月上修後能源事業的車用／產業民生拆分；取得無形資產的金額；FY2023（2024年3月期）的新口徑分部；FY2023 折舊攤銷；Panasonic 第二個 5 年 β 來源（改用日本同業模型 β 中位數作 Analogy 第二來源；TradingView 1 年 β 1.64 只作敏感度高案）；權益法損益的上半年原文（核對者讀值 5.1）；權益法投資的持股明細；權益法投資收到的現金股利（收支關卡未計入）；賣方逐年共識 EPS；Tesla 的 Panasonic 電池份額。
 - **資料口徑**：歷史損益、分部、現金流與 2026-09-30 財務狀態表、股數皆為公司決算短信原文數字；分部通期預測與 IRA、GWh 來自說明資料（六分部預測營收合計 8,406，官方表另列 Other／Eliminations −6.0，合計 8,400）。有息借款 1,347.4 為帳面值（面額未單列）；補充資料有息負債 1,591.4＝借款＋租賃 244.0（已調和）。受限現金財報未單列。
 - **折舊與資本支出**：FY2026 為公司預測（折舊 420、資本支出 520）；FY2027 起為比率假設。{gate_txt}
 - **終值假設**（DCF 標準規格第 4 節）：車用電池 DCF {tvok}。
 - **WACC 9% 時的評等**（第五批補充第 4 節）：加權目標價 {f0(w9['tp'])} 日圓（{pc(w9['tp'] / inv('px') - 1)}），估值評等 {w9['rt']}。
 - rf、CRP 沿用較早取值（跨模型一致，逾期）。賣方平均目標價 {f0(inv('cons_tp'))}（17 位，11 月 27 日頁面，當時股價 2,895.5）只作對照。股價 2026-11-20 單日 −10.9%（全球 AI 與半導體股大跌當週，屬實）。公司檔案中的外部數字未經本模型查核，不作依據。
-- **Comparable 取用年度：FY2027**（2028年3月期；目標時點 2027-11-20 落在該年度內）。同業前瞻 P/E：分子 2026-11-20 收盤，分母為各同業在本專案個股模型 README 所列情境 B EPS（同一期間；Nidec 模型的年度標籤為 FY2028）。
+- **Comparable 取用年度**：同業倍數分子為 {_d(inv('px_date'))} 收盤的企業價值，分母為 2028 年 3 月期（12 月決算者 2027 年）NOPAT；乘 Panasonic 目標時點 {_d(inv('tp_date'))} 往後 12 個月的 NOPAT（FY2027 占 {inv('f12_w'):.0%}，其餘 FY2028）。Nidec 模型的年度標籤為 FY2028。
 - 具名儲存格掃描（正則 `^[A-Za-z]{{1,3}}[0-9]+$` 與 `^[RrCc][0-9]`）：{n_names} 個名稱，不合規 0 個。
 - 收支關卡公式檢查（補充工作單第 7 點）：{gct}；Val 頁另有逐格相加的核對列（應為 0）。
 
@@ -1167,7 +1203,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 **讀法：** 現價為模型 FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍、每股淨資產的 {g(f"B{VR['pb']}"):.2f} 倍；公司 FY2026 調整後營業利益預測已上修兩次（600 → 650 → 780），上修來自 Industry（AI 伺服器）、能源（資料中心電池與 45X）。**結論主要建立在 Assumed 與 Derived 輸入上**：電機與資訊服務同業倍數未調整差異、Smart Life 與 HVAC 的永續成長率與 RONIC、控股折價、各分部 FY2032 利益率與 FY2027 起的成長率；公司預測本身是 Interested-party。
 
-## 估值（評價日 2026-09-30；目標時點 2027-11-20）
+## 估值（評價日 2026-09-30；目標時點 {_d(inv('tp_date'))}）
 | 情境 | 分部價值合計（十億日圓） | 其中車用電池 | 整家 DCF（日圓） | 分部加總（日圓） | 情境目標價（日圓） | 收支關卡（FY2026–30 FCF 扣股利，¥B） |
 |---|---|---|---|---|---|---|
 {scn}
@@ -1199,14 +1235,14 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 | 自由現金流扣股利 | {yr('B','fcfad')} |
 | 車用電池占合併營收 | {yr('B','paish','{:.1%}')} |
 
-- FY2023 分部為舊口徑（未找到新口徑）；FY2024 含 Automotive（年底出售）；FY2025 車用電池＝能源 − 產業與民生（DC Power Solutions 322＋其他 150，Assumed）（Derived）。
+- FY2023 分部為舊口徑（未找到新口徑）；FY2024 含 Automotive（年底出售）；FY2025 車用與產業民生為公司實績，另有分部內消去與其他 5.9。
 
 ## 承重 Assumed 驅動與可證偽指標
 | 驅動 | 公開可觀察指標 |
 |---|---|
 | 永續法倍數的 g 與 RONIC（pg_*、ronic_*）、控股折價（hold_disc） | ABB、三菱電機、富士通、NEC 倍數、日立與大金同口徑利益；分部投入資本揭露 |
 | Industry 成長與利益率（indn、indl、mtgt_ind） | Industry 季營收、AI 伺服器用電容與基板材料營收 |
-| 產業與民生電池（ic_oth、icn、icl、mtgt_ic、ic_m26） | DC Power Solutions 營收（公司每季說明資料）、產業與民生全部營收若揭露、堪薩斯資料中心產線進度 |
+| 產業與民生電池（ic_oth、icn、icl、mtgt_ic、ic_m26） | DC Power Solutions 營收（公司每季說明資料）、產業與民生全部營收（每年統合報告書）、堪薩斯資料中心產線進度 |
 | 車用電池（shr_d、mtgt_pai、ira_cap、asp_dec） | 北美出貨 GWh、每季 IRA 金額、Tesla 交付與電池供應商組合 |
 
 失效條件：{RD['A6'].value.split('：', 1)[1]}。
@@ -1236,7 +1272,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/panasonic`、`python3 tools/company_html/check_company_html.py physical_ai/panasonic`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`bash physical_ai/check_excel_names.sh`。
 
 ## 版本紀錄
-- v0.2（2026-12-25）：估值方法重做，見「修正紀錄」；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {rt0}。
+- v0.2（2026-12-25）：估值方法重做、能源拆分改用公司揭露值，見「修正紀錄」；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {rt0}。
 - v0.1.1（2026-12-19）：同業 Nidec 的股數、現金、有息負債與 FY2028 營業利益改讀 Nidec v0.2（FY2027 中間期滾入）；其他輸入不變。
 - v0.1（2026-12-07）：初版。
 """

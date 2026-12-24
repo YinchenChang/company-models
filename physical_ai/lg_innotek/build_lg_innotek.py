@@ -514,13 +514,16 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_nau = one("自身歷史口徑時的上檔空間", f"=B{r_na}/px-1")
     r_nar = one("自身歷史口徑時的估值評等", "=" + RT(f"B{r_nau}"))
     r_flip = one("改用自身歷史口徑是否翻轉評等", f'=IF(B{r_nar}=B{r_rt},"不翻轉","翻轉：由"&B{r_rt}&"變為"&B{r_nar})')
+    r_ce = one("同業比較改用資料商隱含每股盈餘時的加權目標價（韓元）", f"=w_dcf*B{r_dcft}+(1-w_dcf)*B{r_cmpt}*(px/pe_self)/PL!G{PR['B']['eps']}", "資料商前瞻一年每股盈餘（現價 ÷ pe_self，約 36,710 韓元）÷ 情境 B FY2027 EPS 的比例，套到 FY2028；DCF 不動。頁面日 2026-11-24、預估更新日不明，可能未反映第三季後的下修；不進加權")
+    r_ceu = one("同業比較改用資料商隱含每股盈餘時的上檔空間", f"=B{r_ce}/px-1")
+    r_cer = one("同業比較改用資料商隱含每股盈餘時的估值評等", "=" + RT(f"B{r_ceu}"))
     r_pd1 = one("期間：模型折現（評價日 2026-12-31 → 2027-12-31，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
     r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2028 EPS", f"=B{r_tp}/PL!H{PR['B']['eps']}", "目標時點的前瞻一年；分母：模型情境 B FY2028 EPS")
     r_pe1 = one("現價 ÷ 情境 B FY2027 EPS", f"=px/PL!G{PR['B']['eps']}", "分母：模型情境 B FY2027")
     r_pe0 = one("現價 ÷ 情境 B FY2026 EPS", f"=px/PL!F{PR['B']['eps']}", "分母：模型情境 B FY2026（前三季實績＋第四季假設）")
-    r_pe2 = one("現行前瞻 P/E（資料商 NTM，換算至 2026-11-20）÷ 同業中位數", "=pe_self/pe_med", "只作對照；資料商 NTM EPS 高於本模型 FY2027 EPS")
+    r_pe2 = one("現行前瞻 P/E（資料商 NTM，換算至最新收盤）÷ 同業中位數", "=pe_self/pe_med", "只作對照；資料商 NTM EPS 高於本模型 FY2027 EPS")
     r_mul = one("進加權的 Comparable 倍數（分部加總 ÷ 情境 B FY2028 EPS）", f"=C{r_ca}/PL!H{PR['B']['eps']}")
     r_hum = one("實體 AI：機器人與 Robotaxi 相機模組子列占 FY2030 合併營收（情境 B）", f"=PL!J{PR['B']['hum']}/PL!J{PR['B']['rev']}")
     r_humop = one("實體 AI：子列占 FY2030 營業利益（情境 B；以光學＋移動合計利益率計，作為占估值比重的代理）", f"=PL!J{PR['B']['hum']}*npm_B/PL!J{PR['B']['op']}")
@@ -529,15 +532,15 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_pks = one("封裝解決方案占 FY2027 營業利益（情境 B）", f"=PL!G{PR['B']['op_pk']}/PL!G{PR['B']['op']}")
     r_nps = one("光學＋移動解決方案占 FY2027 營業利益（情境 B）", f"=PL!G{PR['B']['op_np']}/PL!G{PR['B']['op']}")
     r_ban = one("橫幅：評等邊界與相對倍數說明", f'="只看折現現金流為 "&TEXT(B{r_dcft},"#,##0")&" 韓元；分部本益比法為 "&TEXT(B{r_cmpt},"#,##0")&" 韓元；若全公司都用自身五年倍數則加權目標價 "&TEXT(B{r_na},"#,##0")&" 韓元（"&B{r_nar}&"）。距最近評等邊界 "&TEXT(B{r_dist},"0.0")&" 個百分點。"')
-    for rr_ in (r_up, r_a1, r_a2, r_a3, r_hum, r_humop, r_mbs, r_ops, r_pks, r_nps, r_nau, r_nbu): V[f"B{rr_}"].number_format = "0.0%"
+    for rr_ in (r_up, r_a1, r_a2, r_a3, r_hum, r_humop, r_mbs, r_ops, r_pks, r_nps, r_nau, r_nbu, r_ceu): V[f"B{rr_}"].number_format = "0.0%"
     V[f"B{r_hum}"].number_format = "0.00%"; V[f"B{r_humop}"].number_format = "0.00%"
     for rr_ in (r_dcf, r_cu, r_epn, r_epk, r_ca, r_tps):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "#,##0"
-    for rr_ in (r_tp, r_dcft, r_cmpt, r_cmpu, r_cons, r_px, r_na, r_nb): V[f"B{rr_}"].number_format = "#,##0"
+    for rr_ in (r_tp, r_dcft, r_cmpt, r_cmpu, r_cons, r_px, r_na, r_nb, r_ce): V[f"B{rr_}"].number_format = "#,##0"
     V.column_dimensions["A"].width = 70; V.column_dimensions["F"].width = 60
     VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, cmpu=r_cmpu, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, ca=r_ca, pd2=r_pd2, pe=r_pe, pe1=r_pe1, pe0=r_pe0, pe2=r_pe2, gj=r_gj, cons=r_cons, wk=r_wk, hum=r_hum, humop=r_humop,
-              mbs=r_mbs, ops=r_ops, pks=r_pks, nps=r_nps, na=r_na, nau=r_nau, nar=r_nar, flip=r_flip, mul=r_mul, ban=r_ban, nb=r_nb, nbu=r_nbu, nbr=r_nbr, epn=r_epn, epk=r_epk)
+              mbs=r_mbs, ops=r_ops, pks=r_pks, nps=r_nps, na=r_na, nau=r_nau, nar=r_nar, flip=r_flip, mul=r_mul, ban=r_ban, nb=r_nb, nbu=r_nbu, nbr=r_nbr, epn=r_epn, epk=r_epk, ce=r_ce, ceu=r_ceu, cer=r_cer)
 
     # ---------------- Recon ----------------
     RC = wb.create_sheet("Recon")
@@ -667,7 +670,7 @@ def recalc_many(srcs, outdir):
 
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
-    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value, nb=V[f"B{VR['nb']}"].value, na=V[f"B{VR['na']}"].value)
+    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value, nb=V[f"B{VR['nb']}"].value, na=V[f"B{VR['na']}"].value, ce=V[f"B{VR['ce']}"].value)
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -719,7 +722,7 @@ CASES = ([(f"{fam}_{k}_B", f"{SEGW[k]}營收年增 {yl}（B）") for fam, yl in 
           ("da_fy26", "折舊攤銷 FY2026"), ("capex_fy26", "資本支出 FY2026"), ("fc_da", "折舊 ÷ 營收"), ("cx_near", "資本支出 ÷ 營收 FY2027–28"), ("cx_long", "資本支出 ÷ 營收 FY2029 起"),
           ("fc_wc", "營運資金 ÷ 營收增量"), ("payout", "股利支付率"),
           ("crp", "國家風險溢酬"), ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"),
-          ("rel_k", "相對倍數係數"), ("pe_pkg", "載板業務倍數"), ("pe_asm", "組裝業務（光學＋移動）倍數")])
+          ("rel_k", "相對倍數係數"), ("pe_pkg", "載板本益比"), ("pe_asm", "組裝本益比（光學＋移動）")])
 
 
 def num(k, side):
@@ -769,9 +772,9 @@ def main():
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     w2 = run_cases([("wacc2", {"wacc_adj": 0.02})])["wacc2"]
     cases.append(dict(drv="WACC 加 2 個百分點", set="wacc_adj＝+0.02", key="wacc_adj", **{k: w2[k] for k in ("tp", "dcf", "cmp", "up", "rt")}))
-    for t_, nm in (("nb", "全公司套鏡頭同業中位數（舊做法）"), ("na", "全公司套自身五年倍數")):
+    for t_, nm in (("nb", "全公司套鏡頭同業中位數（舊做法）"), ("na", "全公司套自身五年倍數"), ("ce", "同業比較改用資料商隱含每股盈餘（約 36,710 韓元）")):
         u_ = base[t_] / px0 - 1
-        cases.append(dict(drv=nm, set="Val 頁對照列", key="pe_med" if t_ == "nb" else "pe_hist", tp=base[t_], dcf=base["dcf"], cmp=2 * base[t_] - base["dcf"], up=u_, rt=rating(u_)))
+        cases.append(dict(drv=nm, set="Val 頁對照列", key={"nb": "pe_med", "na": "pe_hist", "ce": "pe_self"}[t_], tp=base[t_], dcf=base["dcf"], cmp=2 * base[t_] - base["dcf"], up=u_, rt=rating(u_)))
     for c in cases: print(c["key"], c["drv"], round(c["tp"]), c["rt"])
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
     upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)
@@ -888,7 +891,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan):
 
 **讀法：** 現價 {f0(px)} 韓元為模型情境 B FY2026 EPS 的 {g(f"B{VR['pe0']}"):.1f} 倍、FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍；公司自身 FY2021–25 年底前瞻 P/E 中位數 {inv('pe_hist'):.1f} 倍（區間 5.7–10.8，2026-09-10 高點附近 14.3 倍），鏡頭與模組同業 3 家中位數 {inv('pe_med'):.1f} 倍（對照）。DCF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）單獨為 {f0(dcf)} 韓元（{pc(dcf/px-1)}）。結論主要建立在 Assumed 的分部利益率與成長、兩塊業務的倍數（組裝倍數是判斷）上；機器人與 Robotaxi 相機模組子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.2f}%）不是承重項。
 
-**證據邊界：** (1) 倍數：全公司套自身五年中位數（{inv('pe_hist'):.2f} 倍）時加權目標價 {f0(g(f"B{VR['na']}"))} 韓元（{pc(g(f"B{VR['nau']}"))}，{g(f"B{VR['nar']}")}）；全公司套鏡頭同業中位數時 {f0(g(f"B{VR['nb']}"))}（{pc(g(f"B{VR['nbu']}"))}，{g(f"B{VR['nbr']}")}）；賣方第三季財報後三家平均目標價 {f0(inv('cons_tp'))} 韓元，遠高於本模型，差異主要在倍數（賣方以較高倍數評價載板與實體 AI）與 FY2027 獲利。(2) 光學＋移動合計營業利益率：{inv('npm_B')*100:.1f}% 取 {inv('npm_C')*100:.1f}%／{inv('npm_A')*100:.1f}% 時加權目標價 {f0(cN['tp'])}（{cN['rt']}）／{f0(cNh['tp'])}（{cNh['rt']}）。(3) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(4) 情境 B 終值占 EV {tvs*100:.0f}%。{rob_txt}
+**證據邊界：** (1) 倍數：全公司套自身五年中位數（{inv('pe_hist'):.2f} 倍）時加權目標價 {f0(g(f"B{VR['na']}"))} 韓元（{pc(g(f"B{VR['nau']}"))}，{g(f"B{VR['nar']}")}）；全公司套鏡頭同業中位數時 {f0(g(f"B{VR['nb']}"))}（{pc(g(f"B{VR['nbu']}"))}，{g(f"B{VR['nbr']}")}）；同業比較改用資料商隱含每股盈餘（約 {f0(px/inv('pe_self'))} 韓元）時 {f0(g(f"B{VR['ce']}"))}（{pc(g(f"B{VR['ceu']}"))}，{g(f"B{VR['cer']}")}），未採用，因為該預估可能還沒反映第三季後的下修；賣方第三季財報後三家平均目標價 {f0(inv('cons_tp'))} 韓元，遠高於本模型，差異主要在倍數（賣方以較高倍數評價載板與實體 AI）與 FY2027 獲利。(2) 光學＋移動合計營業利益率：{inv('npm_B')*100:.1f}% 取 {inv('npm_C')*100:.1f}%／{inv('npm_A')*100:.1f}% 時加權目標價 {f0(cN['tp'])}（{cN['rt']}）／{f0(cNh['tp'])}（{cNh['rt']}）。(3) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(4) 情境 B 終值占 EV {tvs*100:.0f}%。{rob_txt}
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；韓元）
 | 情境 | DCF（推到 12 個月後） | Comparable 對照（舊做法：鏡頭同業 P/E × FY2028 EPS） | Comparable（分部本益比，進加權） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，十億韓元） |
@@ -969,7 +972,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.2（12 月 25 日修正紀錄）：(1) Comparable 由 FY2027 改為 FY2028 每股盈餘；(2) 由全公司套鏡頭同業中位數改為組裝與載板分部本益比，單一客戶折價放進組裝倍數；(3) 補 12 月 15 日約 3 兆韓元載板投資：資本支出、折舊、封裝 FY2028 起成長一起上調；(4) 敏感度的倍數低／高案改隨最新收盤變動，新增「WACC 加 2 個百分點」。修正前（同以 12 月 23 日收盤計）：加權目標價 388,155 韓元、中立。
+- v0.2（12 月 25 日修正紀錄）：(1) Comparable 由 FY2027 改為 FY2028 每股盈餘；(2) 由全公司套鏡頭同業中位數改為組裝與載板分部本益比，單一客戶折價放進組裝倍數；(3) 補 12 月 15 日約 3 兆韓元載板投資：資本支出、折舊、封裝 FY2028 起成長一起上調；(4) 敏感度的倍數低／高案改隨最新收盤變動，新增「WACC 加 2 個百分點」；(5) 六家載板同業的股價全部跟著每週換價，更新到 12 月 23 日收盤；(6) 新增「同業比較改用資料商隱含每股盈餘」的對照（會變成買進，未採用）。修正前（同以 12 月 23 日收盤計）：加權目標價 388,155 韓元、中立。
 - v0.1（11 月 29 日）：初版；鏡頭與模組同業前瞻 P/E 中位數 × FY2027 每股盈餘；當時收盤 267,500 韓元、買進。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

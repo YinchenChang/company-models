@@ -34,8 +34,8 @@ for s, nm in (("A", "情境 A（樂觀）"), ("B", "情境 B（基準）"), ("C"
     h = find(P, nm); pre = "" if s == "B" else f"（情境 {s}）"
     lab = lambda t, h=h, pre=pre: find(P, t + pre, h)
     PR[s] = dict(hdr=h + 1, auto=lab("汽車零部件營收（歷史含機器人）"), hum=lab("機器人（人形）致動器營收"), rev=lab("營收（合併）"),
-                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用及其他營業損益淨額"),
-                 op=lab("營業利益（資料商口徑）"), opm=lab("營業利益率"),
+                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用及其他營業損益淨額（預測期含減值）"),
+                 op=lab("營業利益（歷史為資料商口徑；預測期已扣減值）"), opm=lab("營業利益率"),
                  nonop=lab("其他收入淨額（業外：利息、投資收益等）"), pbt=lab("稅前利益"), tax=lab("所得稅"), nit=lab("稅後淨利（含少數股東）"),
                  nci=lab("少數股東損益"), ni=lab("歸屬母公司淨利"), nim=lab("淨利率"), niy=lab("淨利年增率"), sh=lab("股數（百萬股）"), eps=lab("EPS（元）"),
                  da=lab("折舊攤銷"), cx=lab("資本支出"), fcff=lab("FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加）"), gate=lab("FCFF 扣股利（收支）"))
@@ -166,7 +166,7 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "bars": [{"name": ["情境 ", s, "：合併營收"], "y": pl("rev", s), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。歷史與 FY2026 三情境相同，分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：以 GAAP（中國會計準則）財報為基礎的資料商標準化損益，未做 Non-GAAP 調整，非公司財報逐項轉錄：營業利益與稅前利益含近似處理，所得稅為稅前利益減淨利的近似值；營業費用及其他營業損益淨額＝毛利減營業利益，含銷管研、稅金及附加、減值與其他收益。機器人營收規模很小，歷史併入汽車零部件。"]},
+    {"type": "note", "parts": ["會計口徑：以 GAAP（中國會計準則）財報為基礎的資料商標準化損益，未做 Non-GAAP 調整，非公司財報逐項轉錄：營業利益與稅前利益含近似處理，所得稅為稅前利益減淨利的近似值；營業費用及其他營業損益淨額＝毛利減營業利益，含銷管研、稅金及附加與其他收益，預測期另含減值（歷史的減值在業外）。機器人營收規模很小，歷史併入汽車零部件。"]},
     {"type": "table", "caption": "標準損益表（資料商標準化口徑；百萬元，EPS 為元）：FY2023–FY2025 實績、FY2026 一至九月實績加第四季假設、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [prow("rev", "n1"), prow("yoy", "p1"), prow("cogs", "n1"), prow("gp", "n1"), prow("gm", "p1"), prow("opex", "n1"),

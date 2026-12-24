@@ -2,7 +2,7 @@
  "folder": "physical_ai/panasonic",
  "own_symbol": "6752.T",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；12 月 25 日 v0.2 新增同業列 evw_abb",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；12 月 25 日 v0.2 新增同業列 evw_abb、瑞郎匯率 CHF=X",
  "items": [
   {
    "sheet": "In",
@@ -203,6 +203,11 @@
      "symbol": "ABBN.SW",
      "anchor_close": 65.339996,
      "text": "65.339996"
+    },
+    {
+     "symbol": "CHF=X",
+     "anchor_close": 0.8441,
+     "text": "0.8441"
     }
    ]
   },

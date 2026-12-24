@@ -206,7 +206,7 @@ drivers = {"id": "drivers", "title": "驅動因子：三分部成長與無框馬
     {"type": "h3", "text": "二、無框力矩馬達（人形與協作）"},
     prm([("shr_B", "p1")]),
     {"type": "h3", "text": "三、損益結構與全公司（現金流、折現）"},
-    prm([("q4_gm", "p1"), ("q4_opx", "n0"), ("tx26", "p0"), ("cx_26", "n0"), ("dwc_26", "n0"), ("debt_q4", "n0"), ("dgm_B", "sp2"), ("opx_el", "n2"), ("tax_w", "p0"), ("nir", "p1"), ("fc_dep", "p1"),
+    prm([("q4_gm", "p1"), ("q4_opx", "n0"), ("tx26", "p0"), ("cx_26", "n0"), ("dwc_26", "n0"), ("debt_q4", "n0"), ("dgm_B", "sp2"), ("opx_el", "n2"), ("onecost26", "n1"), ("tax_w", "p0"), ("nir", "p1"), ("fc_dep", "p1"),
          ("am_f", "n0"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("lease_v", "n0"), ("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2")]),
     {"type": "table", "collapse": True, "summary": "展開：FY2025 與 FY2026 九個月實績、公司指引（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in (["a25_amc", "a25_ips", "a25_pes", "m9_amc", "m9_ips", "m9_pes", "m9_gp", "m9_opx", "imp26", "m9_ni", "g26_eps_lo", "g26_eps_hi", "g26_adj",

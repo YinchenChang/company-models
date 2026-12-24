@@ -33,6 +33,7 @@ EET = "EE Times Japan：ソニー半導体 FY2026 第 2 季（2026-11-05）https
 MYN = "マイナビ TECH+：I&SS 事業說明會（2025-06-16；車載影像感測器份額 FY2024 37%、FY2026 目標 43%）https://news.mynavi.jp/techplus/article/20250616-3353314/"
 K2B = "公司 Form 6-K：FY2026 第 2 季（2026-11；2026-09-30 連結財務狀態表、股數、權益法投資、其他非流動金融資產）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122935/tm2628525d4_6k.htm"
 SFGQ = "stockanalysis.com Sony Financial Group 8729 statistics（資料商；頁面報價日 2026-10-26，143 日圓、6.71 億股；另有 2026-09-25 收盤 162.3 日圓；8729 不在收盤檔，報價日與現價日不同）https://stockanalysis.com/quote/tyo/8729/statistics"
+SFGJ = "SFG 適時開示（2026-06-25；主要股東異動，基準日 2026-03-31）https://www2.jpx.co.jp/disc/87290/140120260625579412.pdf"
 PNB = "panabee：Sony 完成金融事業部分分拆（2025-10；保留 SFGI 普通股 16.40%，改採權益法）https://www.panabee.com/news/sony-completes-financial-services-spin-off-deconsolidation-triggers-1-4-trillion-yen-acc"
 PANA = "Panasonic 官網：FY2027 第 2 季重點（2026-10-30；FY2027 淨利預測 5,400 億日圓）https://news.panasonic.com/global/stories/19173"
 YCL = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）"
@@ -78,6 +79,13 @@ def closes():
             d[p[0]] = float(p[3])
     return d
 CL = closes()
+
+def live(sym, anchor):
+    """敏感度低／高用的最新收盤（由 build_with_px.py 提供；沒有就用錨點）。只影響低／高，基準值由換價掛鉤更新。"""
+    f = os.environ.get("WEEKLY_PX_FILE")
+    if not f or not os.path.exists(f): return anchor
+    import csv
+    return next((float(x["close"]) for x in csv.DictReader(open(f, encoding="utf-8")) if x["symbol"] == sym), anchor)
 
 # ---------------- In 列 ----------------
 ROWS = []
@@ -191,7 +199,7 @@ inp("fc_wc", "內容製作與營運資金淨投資 ÷ 營收（FY2027 起）", "
     "FY2025 隱含約 −0.7%（營業現金流 1,966.3 − 稅後營業利益 1,071 − 折舊 802.5）；FY2026 公司營業現金流預測 1,600 隱含約 4%（Derived）", "電影與遊戲內容投資列在營業現金流；區間寬")
 inp("pay_r", "配息率（FY2027 起；股利＝MAX(前一年股利, 配息率 × 歸屬母公司淨利)）", "%", 0.12, 0.16, 0.25, "Assumed", "FY2025 每股 25 日圓 ÷ EPS 171.44 ＝ 15%；FY2026 預定 35 ÷ 公司預測 EPS 約 226 ＝ 15%（Derived）", "只進收支關卡，不進估值；庫藏股買回未建模")
 
-sec("F. 估值輸入（評價日 2026-09-30＝最近取得的資產負債表日；目標時點 2027-11-20）")
+sec("F. 估值輸入（評價日 2026-09-30＝最近取得的資產負債表日；目標時點＝最新收盤日加 12 個月，見 tp_date）")
 inp("px", "股價（2026-11-20 收盤）", "¥", None, CL["6758.T"], None, "Verified", YCL + f"：6758.T 2026-11-20 收盤 {CL['6758.T']:,.0f}",
     "未還原股利。2026-11-16 至 11-20 全球 AI 與半導體股大跌（日經 225 當週約 −7.7%），屬實；資料商頁面 2026-10-20 報價 3,937")
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同上", "")
@@ -204,16 +212,18 @@ inp("debt_v", "有息借款（短期＋一年內到期長期＋長期；2026-09-
     "含 2026-07-15 音樂事業收購承接的有擔保借款 308.7；2026-03-31 公司口徑合計 1,669.7＝借款 1,042.0＋租賃 627.7（已調和，" + K4Q + "）")
 inp("lease_v", "租賃負債（流動＋非流動；2026-09-30）", "¥B", None, "=98.0+541.0", None, "Verified", K2B + "：流動 98.0、非流動 541.0", "WACC 的負債只算有息借款與融資租賃（第五批補充第 4 節）")
 inp("inv_v", "權益法投資（帳面；2026-09-30；只作對照，不進模型）", "¥B", None, 349.0, None, "Verified", K2B + "：權益法投資 349.0",
-    "不含 SFG：2026-06-25 起 Sony 對 SFGI 已無重大影響力，持股改列 FVOCI 權益工具（在其他非流動金融資產 1,341.4 內）；其他非流動金融資產中 SFG 以外的策略持股不計（保守）")
+    "不含 SFG：2026-06-25 起 Sony 對 SFGI 已無重大影響力，持股改列 FVOCI 權益工具（在其他非流動金融資產 1,341.4 內）；這 1,341.4 還含其他策略持股與非股權項目，明細未取得，模型沒有計入；扣掉 SFG 後全數計入的上限約使上檔加 5 個百分點，評等不變")
 CL3 = {}
 for _l in open(os.path.join(ROOT, "physical_ai/data/closes3_20261109_20261120.csv")):
     _p = _l.strip().split(",")
     if len(_p) == 4 and _p[2] == "2026-11-20": CL3[_p[0]] = float(_p[3])
 YCL3 = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes3_20261109_20261120.csv）"
 SFG_PX = CL3["8729.T"]
-inp("sfg_v", "Sony Financial Group 持股市值（16.40% × 6,710 百萬股 × 2026-11-20 收盤；東證 8729）", "¥B", round(0.15 * 6710 * SFG_PX / 1000, 4), f"=0.164*6710*{SFG_PX}/1000", round(0.164 * 6710 * 162.3 / 1000, 4), "Verified",
-    YCL3 + f"：8729.T 2026-11-20 收盤 {SFG_PX:.2f}；股數 6.71 億股（" + SFGQ + "）；持股比例 16.40%（" + PNB + "）",
-    "FVOCI 權益工具；敏感度低＝持股比例 15%（部分處分），高＝2026-09-25 收盤 162.3 日圓；股數為資料商值")
+SFG_SH = 1172.219784   # 百萬股
+SFG_NOW = live("8729.T", SFG_PX)
+inp("sfg_v", "Sony Financial Group 持股市值（1,172.22 百萬股 × 2026-11-20 收盤；東證 8729）", "¥B", round(SFG_SH * 0.15 / 0.174 * SFG_NOW / 1000, 4), f"={SFG_SH}*{SFG_PX}/1000", round(SFG_SH * 162.3 / 1000, 4), "Verified",
+    YCL3 + f"：8729.T 2026-11-20 收盤 {SFG_PX:.2f}；持股 1,172,219,784 股、表決權 17.40%（" + SFGJ + "）",
+    "FVOCI 權益工具；分拆時的 16.40% 是對當時已發行股數的比率，買回後表決權升為 17.40%，所以用持股數、不用比率乘最新股數；敏感度低＝處分到表決權 15%，高＝2026-09-25 收盤 162.3 日圓；之後若處分需更新")
 inp("px_ntd", "對照：Nintendo 7974.T 2026-11-20 收盤（遊戲同業；倍數見下方遊戲同業列）", "¥", None, CL3["7974.T"], None, "Verified", YCL3, "本列只列股價；倍數計算見遊戲同業列")
 inp("px_umg", "對照：Universal Music Group UMG.AS 2026-11-20 收盤（音樂同業；同口徑前瞻 EPS 未取得）", "€", None, CL3["UMG.AS"], None, "Verified", YCL3, "EPS 未取得，未建倍數；只作對照，不進模型")
 inp("mi_v", "非支配股東權益（帳面；2026-09-30）", "¥B", None, 453.2, None, "Verified", K2B + "：453.2", "以帳面值扣除（第五批補充第 4 節）")
@@ -229,26 +239,27 @@ inp("kd", "稅前負債成本", "%", None, "=rf+0.005", None, "Assumed", "rf ＋
 inp("g_cap", "永續成長率上限", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)", "")
 inp("ronic_sp", "RONIC − WACC（整家 DCF 與實體 AI DCF）", "pt", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）；高案 +5pt", "")
 inp("wacc_adj", "WACC 調整（基準 0；Sens 用 −1pt／+2pt；另有 WACC＝9% 案）", "pt", -0.01, 0.0, 0.02, "Assumed", "檢驗結論對折現率的依賴", "")
-inp("dps_tgt", "評價日到目標時點之每股股利（FY2026 中間 17.5＋期末 17.5）", "¥", None, "=divd_fy26", None, "Assumed", K2Q + "：中間 17.5（2026-12 支付）、期末 17.5（2027-06 支付）", "用於整家 DCF 與淨現金推算")
-inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,9,30))/365", None, "Derived", "2026-09-30 → 2027-11-20", "")
-inp("hold_disc", "控股折價（套用於分部價值合計）", "%", 0.0, 0.10, 0.20, "Assumed", "沒有找到可引用的折價統計；基準 10% 為假設，區間 0–30%", "Sony 為事業子公司由集團直接經營，非純控股；區間取寬")
+inp("dps_tgt", "評價日到目標時點之每股股利（最近一次已發放的年度股利：FY2025 25 日圓）", "¥", None, 25.0, None, "Verified", "公司 Form 6-K：FY2025 全年決算每股年度股利 25 日圓", "DCF 標準規格第 3a 節：用最近一次已發放年度股利")
+inp("t_tgt", "評價日到目標時點（年）", "年", None, "=(tp_date-DATE(2026,9,30))/365", None, "Derived", "2026-09-30 → 目標價時點（tp_date）", "")
+inp("hold_disc", "控股折價（套用於分部價值合計）", "%", 0.0, 0.10, 0.30, "Assumed", "沒有找到可引用的折價統計；基準 10% 為假設，區間 0–30%", "Sony 為事業子公司由集團直接經營，非純控股；區間取寬")
 inp("rel_k", "相對倍數調整係數（套用於 I&SS 同業倍數）", "x", None, 1.0, None, "Assumed", "1.00（未調整：缺 Sony I&SS 對同業的同期歷史倍數；第五批補充第 4 節統一口徑）", "第 10 節第 18 條：列為承重輸入")
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
 sec("G. 分部倍數：其他 I&SS＝影像感測與相機同業 EV/NOPAT（企業價值＝2026-11-20 收盤市值 − 該同業模型淨現金（含長期投資與少數股東權益的處理，依各模型 DCF 頁定義）；÷ 該同業模型情境 B FY2027 NOPAT）；遊戲、音樂、電影、娛樂科技＝永續法 EV/NOPAT（v0.2 起遊戲改用同業倍數）")
-HKD_CNY = CL["HKD=X"] / CL["CNY=X"]
 # (鍵, 名稱, 收盤, 股數, 換算係數（股價幣別→報表幣別）, 淨現金（報表幣別）, FY2027 NOPAT（報表幣別）, 出處)
-PEERS = [("evn_omni", "豪威 OmniVision 603501.SS（影像感測器）", CL["603501.SS"], 1250.0, 1.0, "=15494+0.5*6535-13444+19.38", 4115.62207147412,
+PEERS = [("evn_omni", "豪威 OmniVision 603501.SS（影像感測器）", CL["603501.SS"], 1250.0, "1", "=15494+0.5*6535-13444+19.38", 4115.62207147412,
           "physical_ai/omnivision/dist/20261124_豪威集團個股模型_v0.1.xlsx：In 股數 1,250、現金 15,494、長期投資 6,535 × 計入 0.5、有息負債 13,444、少數股東權益 −19.38（不含 Stub FCFF）；PL!G33 情境 B FY2027 NOPAT（百萬元人民幣）"),
-         ("evn_sunny", "舜宇光學 2382.HK（相機模組）", CL["2382.HK"], 1073.4648, 1 / HKD_CNY, "=13464.425", 5239.94392697763 * (1 - 0.115),
-          f"physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx：In 股數 1,073.4648；DCF!B10 淨現金與投資 13,464.4（已扣非支配）；DCF!B46 情境 B FY2027 NOPAT 4,637.4（百萬元人民幣；港元 ÷ {HKD_CNY:.4f}）"),
-         ("evn_largan", "大立光 3008.TW（鏡頭）", CL["3008.TW"], 130.8, 1.0, "=125139.09+12670-2027", 15600.0312892611,
+         ("evn_sunny", "舜宇光學 2382.HK（相機模組）", CL["2382.HK"], 1073.4648, f"{CL['CNY=X']}/{CL['HKD=X']}", "=13464.425", 5239.94392697763 * (1 - 0.115),
+          f"physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx：In 股數 1,073.4648；DCF!B10 淨現金與投資 13,464.4（已扣非支配）；DCF!B46 情境 B FY2027 NOPAT 4,637.4（百萬元人民幣；港元 × 美元兌人民幣 ÷ 美元兌港元，兩個匯率接每週換價）"),
+         ("evn_largan", "大立光 3008.TW（鏡頭）", CL["3008.TW"], 130.8, "1", "=125139.09+12670-2027", 15600.0312892611,
           "physical_ai/largan/dist/20261129_大立光個股模型_v0.1.xlsx：In 股數 130.8；DCF!B10 淨現金 125,139.1＋長期投資 12,670 − 少數股東權益 2,027；DCF!B47 情境 B FY2027 NOPAT（百萬元新台幣）"),
-         ("evn_lgi", "LG Innotek 011070.KS（相機模組）", CL["011070.KS"], 23.6645022065289, 1 / 1000, "=-942.544", 717.932375602604,
+         ("evn_lgi", "LG Innotek 011070.KS（相機模組）", CL["011070.KS"], 23.6645022065289, "1/1000", "=-942.544", 717.932375602604,
           "physical_ai/lg_innotek/dist/20261129_LG Innotek個股模型_v0.1.xlsx：In 股數 23.6645（百萬股）；DCF!B10 淨現金 −942.5；DCF!B46 情境 B FY2027 NOPAT（十億韓元）")]
 def _nc(x): return eval(x[1:])
-PEV = sorted((p * sh * fx - _nc(nc)) / nop for _k, _l, p, sh, fx, nc, nop, _s in PEERS)
+PSYM = {"evn_omni": "603501.SS", "evn_sunny": "2382.HK", "evn_largan": "3008.TW", "evn_lgi": "011070.KS"}
+def _fx(k): return live("CNY=X", CL["CNY=X"]) / live("HKD=X", CL["HKD=X"]) if k == "evn_sunny" else 1 / 1000 if k == "evn_lgi" else 1.0
+PEVK = {k: (live(PSYM[k], p) * sh * _fx(k) - _nc(nc)) / nop for k, _l, p, sh, fx, nc, nop, _s in PEERS}; PEV = sorted(PEVK.values())
 for k, lab, p, sh, fx, nc, nop, src in PEERS:
     inp(k, f"EV/NOPAT：{lab}", "x", None, f"=({p}*{sh}*{fx}-({nc[1:]}))/{nop}", None, "Derived", f"2026-11-20 收盤 {p:,.2f}（{YCL}）× 股數 − 淨現金，÷ FY2027 情境 B NOPAT（{src}）",
         "分母口徑：本專案模型情境 B NOPAT（同口徑；不是賣方共識）；Comparable 取用年度 FY2027；淨現金依各同業模型自身定義", OWN)
@@ -267,7 +278,7 @@ for k, (gs, rn, rr, note) in PG.items():
             f"缺同口徑的同業倍數，以永續法 EV/NOPAT＝(1 − g ÷ RONIC) ÷ (WACC − g) 代替同業倍數；{note}", "三情境＝倍數區間的高、中、低")
     inp(f"ronic_{k}", f"{SEGZ[k]}新投資報酬率（RONIC；永續法 EV/NOPAT 用）", "%", rr[0], rn, rr[1], "Assumed", f"{note}；未查核分部投入資本", "")
 inp("pe_self", "Sony 現行前瞻 P/E（現價 ÷ FY2026 公司預測淨利 ÷ 評價日股數）", "x", None, "=px/(guid_ni/sh_v*1000)", None, "Derived", "資料商 2026-10-20 頁面前瞻 P/E 18.55（價 3,937，賣方 NTM；" + SAS + "）", "只作對照，不進模型", DV)
-inp("cons_tp", "賣方平均目標價（23 位；資料商 2026-10-20 頁面）", "¥", None, 4845.22, None, "Interested-party", SAS + "：4,845.22、共識 Strong Buy（23 位分析師）", "只作對照，不進模型；第 2 季決算前，只作歷史對照", SELL)
+inp("cons_tp", "賣方平均目標價（22 位；12 月 9 日頁面，第 2 季決算後）", "¥", None, 5087.27, None, "Interested-party", "MarketScreener Sony 共識頁（資料截至 2026-12-09）：平均目標價 5,087.27（22 位）", "只作對照，不進模型", SELL)
 
 # v0.2（12 月 25 日）共用估值列：與另一檔日本多角化模型同一套處理
 inp("f12_w", "目標時點往後 12 個月中，落在 FY2027 的比例（其餘為 FY2028）", "x", None, "=(DATE(2028,3,31)-tp_date)/365", None, "Derived", "個股模型原則第 26 條：目標價看 12 個月後，倍數應乘當時的未來 12 個月利益；3 月決算＝FY2027 尾段＋FY2028", "設 1＝修正前口徑（只用 FY2027）")
@@ -276,11 +287,11 @@ inp("w_dcf", "整家 DCF 在目標價中的權重（其餘為分部加總）", "
 # 遊戲同業（倍數分母＝2028 年 3 月期或 2027 年 NOPAT，是現在往後 12 個月上下）
 GP = [("evg_ntd", "任天堂 7974.T（主機平台）", f"=({CL3['7974.T']:.1f}*1152.919/1000-(1553.865+510.023-7.512-87.622))/(431.721*(1-0.26))",
        f"7974.T 2026-11-20 收盤 {CL3['7974.T']:,.1f} × 1,152.919 百萬股 − 淨現金與投資 1,968.8（software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx）；分母＝2028 年 3 月期共識營業利益 431.7（27 位；MarketScreener 2026-12-21 頁面）×（1 − 26%）", "用本專案模型的 NOPAT 會是約 36 倍，取較低的共識口徑；只影響第三四分位，不影響中位數"),
-      ("evg_cap", "Capcom（遊戲發行）", "=(4560*418.342/1000-(151.634-5.097-9.622))/73.311", "9697.T 2026-12-18 收盤 4,560（software_ai/data/px/closes_20261218.csv）× 418.342 百萬股 − 淨現金 136.9，÷ 本專案模型情境 B 2028 年 3 月期 NOPAT 73.3（software_ai/capcom/dist/20261223_Capcom個股模型_v0.2.1.xlsx）", "價格日固定 12 月 18 日，未接每週換價"),
-      ("evg_ban", "萬代南夢宮（遊戲與玩具）", "=(7162*641.546/1000-579.3)/163.047", "7832.T 2026-12-18 收盤 7,162（同上檔）× 641.546 百萬股 − 淨現金 579.3，÷ 情境 B 2028 年 3 月期 NOPAT 163.0（software_ai/bandainamco/dist/20261223_萬代南夢宮個股模型_v0.1.1.xlsx）", "同上"),
-      ("evg_nex", "Nexon（線上遊戲）", "=(3316*785.187/1000-524.3)/89.573", "3659.T 2026-12-18 收盤 3,316（同上檔）× 785.187 百萬股 − 淨現金 524.3，÷ 情境 B 2027 年 NOPAT 89.6（software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx）", "同上")]
+      ("evg_cap", "Capcom（遊戲發行）", "=(4630*418.342/1000-(151.634-5.097-9.622))/73.311", "9697.T 2026-12-23 收盤 4,630（software_ai/capcom 現行成品 Val 頁）× 418.342 百萬股 − 淨現金 136.9，÷ 本專案模型情境 B 2028 年 3 月期 NOPAT 73.3（software_ai/capcom/dist/20261223_Capcom個股模型_v0.2.1.xlsx）", "價格日固定 12 月 23 日：實體 AI 的收盤檔沒有這一檔，未接每週換價"),
+      ("evg_ban", "萬代南夢宮（遊戲與玩具）", "=(7233*641.546/1000-579.3)/163.047", "7832.T 2026-12-23 收盤 7,233（software_ai/bandainamco 現行成品 Val 頁）× 641.546 百萬股 − 淨現金 579.3，÷ 情境 B 2028 年 3 月期 NOPAT 163.0（software_ai/bandainamco/dist/20261223_萬代南夢宮個股模型_v0.1.1.xlsx）", "同上"),
+      ("evg_nex", "Nexon（線上遊戲）", "=(3417*781.2/1000-524.3)/89.66", "3659.T 2026-12-23 收盤 3,417（software_ai/nexon 現行成品 Val 頁）× 流通股 781.2 百萬股 − 淨現金 524.3，÷ 情境 B 2027 年 NOPAT 89.7（software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx）", "同上")]
 for k, lab, f, s1, s2 in GP: inp(k, f"遊戲同業 EV/NOPAT：{lab}", "x", None, f, None, "Derived", s1, s2, OWN)
-GPV = sorted(eval(f[1:]) for _k, _l, f, *_ in GP); GP_MED = statistics.median(GPV)
+GPV = sorted(eval(f[1:].replace(f"{CL3['7974.T']:.1f}", str(live("7974.T", CL3["7974.T"])))) for _k, _l, f, *_ in GP); GP_MED = statistics.median(GPV)
 inp("evg_med", "遊戲同業 EV/NOPAT 中位數（4 家；情境 B 用）", "x", round(min(GPV), 4), "=MEDIAN(evg_ntd,evg_cap,evg_ban,evg_nex)", round(max(GPV), 4), "Derived", "4 家中位數；只有任天堂也經營主機平台", "Sony 遊戲利益率（約 14.5%）低於這幾家（約 25–40%），未調整是偏高的一邊；低＝最低、高＝最高")
 inp("evg_q1", "遊戲同業 EV/NOPAT 第一四分位（情境 C 用）", "x", None, "=QUARTILE({GP_RNG},1)", None, "Derived", "4 家第一四分位", "")
 inp("evg_q3", "遊戲同業 EV/NOPAT 第三四分位（情境 A 用）", "x", None, "=QUARTILE({GP_RNG},3)", None, "Derived", "4 家第三四分位", "")
@@ -419,7 +430,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         else:
             Q.cell(q, 6, "Interested-party"); Q.cell(q, 7, K2Q); Q.cell(q, 8, CO)
         q += 1
-    Q.cell(q, 1, "註：FY2026 公司預測 5 月期初 營收 12,300／營業利益 1,600 → 7 月 12,500／1,720 → 11 月 13,000／1,870。第 2 季 I&SS 營收 −6%（手機影像感測器數量減少；智慧手機市場約兩成衰退）、營業利益 +12%（匯率助益）；2026-07 熊本地震影響年約 160 億日圓。Sony 與台積電 2026-08 簽訂次世代影像感測器合資最終協議（EE Times Japan 2026-11-05 報導；網址見 Sources 頁）。金融事業 2025-10-01 部分分拆，保留 SFGI 16.40%（權益法）")
+    Q.cell(q, 1, "註：FY2026 公司預測 5 月期初 營收 12,300／營業利益 1,600 → 7 月 12,500／1,720 → 11 月 13,000／1,870。第 2 季 I&SS 營收 −6%（手機影像感測器數量減少；智慧手機市場約兩成衰退）、營業利益 +12%（匯率助益）；2026-07 熊本地震影響年約 160 億日圓。Sony 與台積電 2026-08 簽訂次世代影像感測器合資最終協議（EE Times Japan 2026-11-05 報導；網址見 Sources 頁）。金融事業 2025-10-01 部分分拆，保留 SFGI 16.40%；2026-06-25 起改列 FVOCI，持股 1,172.2 百萬股）")
     Q.column_dimensions["A"].width = 58
 
     # ---------------- PL ----------------
@@ -653,7 +664,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_sum = vrow("分部價值合計", [f"=SUM({L}{segv['gns']}:{L}{segv['oth']})" for L in "BCD"], "")
     r_disc = vrow("− 控股折價", [f"=-hold_disc*MAX(0,{L}{r_sum})" for L in "BCD"], "Assumed；基準 10%（區間 0–30%）")
     r_nc = vrow("＋淨現金（現金 − 有息借款 − 租賃負債；2026-09-30）", ["=cash_v-debt_v-lease_v"] * 3, "Verified（公司 6-K）")
-    r_inv = vrow("＋ SFG 16.40% 持股市值（FVOCI）", ["=sfg_v"] * 3, "權益法投資帳面 349 不另加（權益法損益已含在分部營業利益、已被倍數資本化，避免重複）；SFG 以 8729 的 2026-11-20 收盤計（Verified）；其他策略持股不計")
+    r_inv = vrow("＋ SFG 持股市值（1,172.2 百萬股；FVOCI）", ["=sfg_v"] * 3, "權益法投資帳面 349 不另加（權益法損益已含在分部營業利益、已被倍數資本化，避免重複）；SFG 以 8729 最新收盤計（Verified）；其他策略持股不計（與 SFG 合計的帳上上限 1,341.4 十億日圓）")
     r_mi = vrow("− 非支配股東權益（帳面）", ["=-mi_v"] * 3, "帳面值")
     r_roll = vrow("＋評價日到目標時點的現金累積（自由現金流 − 股利；不含實體 AI 部分）", [f"=roll_k*(stub_k*PL!F{PR[s]['fcff']}+(t_tgt-stub_frac)*(PL!G{PR[s]['fcff']}-DCF!B{DR['pai_' + s]['fc27']})-dps_tgt*sh_v/1000)+tv_cash" for s in SC], "目標價是 12 個月後的價值，淨現金也要推到同一天；利息略過")
     r_eq = vrow("股權價值（¥B）", [f"=SUM({L}{r_sum}:{L}{r_roll})" for L in "BCD"], "")
@@ -686,7 +697,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_dist = one("距最近級距邊界（百分點）", f"=MIN(ABS(B{r_up}-0.5),ABS(B{r_up}-0.25),ABS(B{r_up}+0.25),ABS(B{r_up}+0.5))*100")
     r_bnd = one("翻轉目標價：升一級／降一級", f'=IF(B{r_up}>0.5,"已在最高級",TEXT(px*(1+IF(B{r_up}>0.25,0.5,IF(B{r_up}>=-0.25,0.25,IF(B{r_up}>=-0.5,-0.25,-0.5)))),"#,##0"))&"／"&TEXT(px*(1+IF(B{r_up}>0.5,0.5,IF(B{r_up}>0.25,0.25,IF(B{r_up}>=-0.25,-0.25,IF(B{r_up}>=-0.5,-0.5,-9))))),"#,##0")', "升一級：上檔超過該級上緣；降一級：低於該級下緣")
     vr += 1
-    one("期間：模型折現（評價日 2026-09-30 → 目標時點 2027-11-20，年）", "=t_tgt")
+    one("期間：模型折現（評價日 2026-09-30 → 目標價時點，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／實體 AI 折現率", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(pai_r,"0.00%")')
     B_ = PR["B"]
@@ -811,11 +822,13 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     RK = wb.create_sheet("Risk")
     RK["A1"] = "Risk — 風險登錄（未建模的尾部風險：風險、是否建模、理由、觀察指標）"
     hdr(RK, 2, ["風險", "是否建模", "理由", "觀察指標"])
-    risks = [("主機世代交替與遊戲大作時點（G&NS 占分部價值最大）", "是（gnsn、gnsl、mtgt_gns 的情境）", "情境 C：FY2027 營收 −5%、利益率收斂到 11%", "PlayStation 月活躍帳號、硬體出貨、網路服務營收"),
+    risks = [("記憶體漲價與主機世代末期（硬體成本上升、新機銷量續減、次世代主機開發費）", "否（只在 gnsn、mtgt_gns 的區間內）",
+              "公司說 FY2026 硬體損益約與前一年相同、FY2027 起以不出現大額虧損為原則管理，新機銷量明年續減，次世代主機的部分開發費也會落在明年；三項都沒有單獨建模。遊戲營業利益每年少 100 十億日圓時，上檔約少 5.5 個百分點、評等仍是中立", "記憶體合約價、PS5 出貨、G&NS 季營業利益率"),
+             ("主機世代交替與遊戲大作時點（G&NS 占分部價值最大）", "是（gnsn、gnsl、mtgt_gns 的情境）", "情境 C：FY2027 營收 −5%、利益率收斂到 11%", "PlayStation 月活躍帳號、硬體出貨、網路服務營收"),
              ("手機影像感測器需求（中國高階手機分化、智慧手機市場約兩成衰退）", "是（issn、issl、mtgt_iss）", "情境 C：FY2027 −6%", "I&SS 季營收、主要客戶新機規格"),
              ("電影片單集中（FY2026 第 2 季營收 +48%）", "是（picn 的情境）", "高基期，FY2027 基準 −3%", "片單與票房"),
              ("匯率（第 2 季 I&SS 增益含匯率助益）", "否", "未逐年建模；實體 AI 子列以美元換算（fx_usd 有 Sens）", "USDJPY"),
-             ("Sony Financial Group 持股價值（16.40%，FVOCI）", "是（sfg_v 低／高）", "以 8729 的 2026-11-20 收盤計", "SFG 8729 股價、Sony 處分計畫"),
+             ("Sony Financial Group 持股價值（1,172.2 百萬股，表決權 17.40%，FVOCI）", "是（sfg_v 低／高）", "以 8729 最新收盤計", "SFG 8729 股價、Sony 處分計畫"),
              ("熊本地震影響（年約 160 億日圓）與新廠投資（與台積電合資）", "否", "已在公司 FY2026 預測內；資本支出 Assumed", "I&SS 季利益、合資出資額"),
              ("Sony Honda Mobility 等新事業虧損（FY2025 449 億、FY2026 約 300 億日圓）", "部分（corp_op）", "含在全部其他與公司費用", "公司說明資料"),
              ("控股折價與永續法倍數（音樂、電影、娛樂科技）", "是（hold_disc、pg_*、ronic_*）", "承重 Assumed；Sens 與反解", "環球音樂等同業同口徑利益（取得後替換）"),
@@ -826,8 +839,9 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
-    for i, s_ in enumerate([K2Q, K2B, SFGQ, K4Q, SAI, SAB, SAS, YHO, EET, MYN, PNB, PANA, YCL, YCL3, JGB10,
+    for i, s_ in enumerate([K2Q, K2B, SFGJ, SFGQ, K4Q, SAI, SAB, SAS, YHO, EET, MYN, PNB, PANA, YCL, YCL3, JGB10,
                             L6 + "（情境頁 CAMV、CAM、FAS；輸入頁 CAMV 單價年降幅）", "physical_ai/map/profiles/6758.md（公司檔案；背景，數字未作依據）",
+                            "gamebiz：Sony FY2026 第 2 季法說（硬體損益、記憶體成本、次世代主機費用）https://gamebiz.jp/news/435119",
                             "同業 EPS：physical_ai/omnivision、sunny、largan、lg_innotek 各 README.md（情境 B FY2027 EPS）"], 1):
         SO.cell(i, 1, s_)
 
@@ -838,7 +852,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     RD["A4"] = (f'="在各分部利益率由 FY2026 公司預測線性收斂到 FY2032 假設值、遊戲以同業 EV/NOPAT（情境 B "&TEXT(Val!C{mult["gns"]},"0.0")&" 倍、音樂 "&TEXT(Val!C{mult["mus"]},"0.0")&" 倍）、其他 I&SS 以同業 EV/NOPAT 中位數 "&TEXT(evn_med,"0.0")&" 倍、控股折價 "&TEXT(hold_disc,"0%")&"、WACC "&TEXT(wacc,"0.0%")&" 的基準假設下：加權目標價（整家 DCF 與分部加總各半）"&TEXT(Val!B{r_tp},"#,##0")&" 日圓，上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 十億日圓）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 日圓。整家 DCF "&TEXT(Val!B{r_dcft},"#,##0")&" 日圓"'
     RD["A6"] = "失效條件（可觀察）：2027-05 公布的 FY2026 實績營業利益低於公司預測 1,870（十億日圓）或 FY2027 公司預測營業利益率低於 FY2026；G&NS 營業利益率回落到 11% 以下；I&SS 季營收連續兩季年減且利益率低於 15%；四家遊戲同業的倍數中位數跌破 20 倍稅後營業利益"
-    RD["A7"] = (f'="多角化：實體 AI 子列（I&SS 之下的車用與工業用影像感測，推估）占 FY2026 合併營收 "&TEXT(Val!B{r_pai1},"0.0%")&"、FY2030 "&TEXT(Val!B{r_pai3},"0.0%")&"，占估值 "&TEXT(Val!B{r_pai2},"0.0%")&"；情境 C 到情境 A 只使每股價值變動 "&TEXT(Val!B{r_paiw},"#,##0")&" 日圓。評等主要由遊戲與網路服務（占情境 B 分部價值 "&TEXT(Val!C{r_tab["gns"]},"0%")&"）、音樂（"&TEXT(Val!C{r_tab["mus"]},"0%")&"）與其他 I&SS（"&TEXT(Val!C{r_tab["isso"]},"0%")&"）決定，不反映實體 AI 前景。金融事業已於 2025-10-01 部分分拆（保留 16.40%，改列 FVOCI，以 8729 收盤計）。HTML 展示層見 dist/ 同名 .html"')
+    RD["A7"] = (f'="多角化：實體 AI 子列（I&SS 之下的車用與工業用影像感測，推估）占 FY2026 合併營收 "&TEXT(Val!B{r_pai1},"0.0%")&"、FY2030 "&TEXT(Val!B{r_pai3},"0.0%")&"，占估值 "&TEXT(Val!B{r_pai2},"0.0%")&"；情境 C 到情境 A 只使每股價值變動 "&TEXT(Val!B{r_paiw},"#,##0")&" 日圓。評等主要由遊戲與網路服務（占情境 B 分部價值 "&TEXT(Val!C{r_tab["gns"]},"0%")&"）、音樂（"&TEXT(Val!C{r_tab["mus"]},"0%")&"）與其他 I&SS（"&TEXT(Val!C{r_tab["isso"]},"0%")&"）決定，不反映實體 AI 前景。金融事業已於 2025-10-01 部分分拆（保留約 11.7 億股，改列 FVOCI，以 8729 收盤計）。HTML 展示層見 dist/ 同名 .html"')
     RD["A8"] = (f'="命題回覆：問：集團各分部的利益能否支持高於現價的價值？答：情境 B "&TEXT(Val!C{r_tps},"#,##0")&" 日圓（整家 DCF "&TEXT(Val!C{r_dcfs},"#,##0")&"、分部加總 "&TEXT(Val!C{r_sotp},"#,##0")&"）、加權 "&TEXT(Val!B{r_tp},"#,##0")&" 日圓，對現價 "&TEXT(px,"#,##0")&" 日圓上檔 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"；現價為情境 B FY2027 EPS 的 "&TEXT(Val!B{r_pe1},"0.0")&" 倍。問：實體 AI 有多重要？答：實體 AI 子列占估值 "&TEXT(Val!B{r_pai2},"0.0%")&"，每股約 "&TEXT(Val!B{r_pai_ps},"#,##0")&" 日圓，結論不靠它（模型輸出，非獨立證據）。"')
     wb.save(path)
     return VR, PR, DR
@@ -899,11 +913,11 @@ DRV = {"g_anc": "FY2026 實績相對公司預測", "gm_fy26": "FY2026 毛利率"
        "mtgt_gns_B": "遊戲 FY2032 利益率（情境 B）", "mtgt_mus_B": "音樂 FY2032 利益率（情境 B）", "mtgt_pic_B": "電影 FY2032 利益率（情境 B）", "mtgt_ets_B": "娛樂科技 FY2032 利益率（情境 B）",
        "mtgt_iss_B": "其他 I&SS FY2032 利益率（情境 B）", "corp_op": "全部其他與公司費用", "madj": "各分部利益率額外調整", "gm_fc": "毛利率（FY2027 起）", "nonop": "業外淨額", "tax_w": "有效稅率",
        "nci_fc": "非支配股東損益", "fc_da": "折舊 ÷ 營收", "fc_cx": "資本支出 ÷ 營收", "fc_wc": "內容與營運資金投資 ÷ 營收", "pay_r": "配息率", "sfg_v": "SFG 持股市值",
-       "stub_k": "Stub 比例（整家 DCF）", "erp": "股權風險溢酬", "beta": "β", "g_cap": "永續成長率上限", "ronic_sp": "RONIC − WACC", "wacc_adj": "WACC 調整", "hold_disc": "控股折價",
+       "stub_k": "淨現金推算用的半年現金流比例（FY2026 下半年 ÷ 全年）", "erp": "股權風險溢酬", "beta": "β", "g_cap": "永續成長率上限", "ronic_sp": "RONIC − WACC", "wacc_adj": "WACC 調整", "hold_disc": "控股折價",
        "evn_med": "影像感測同業 EV/NOPAT 中位數", "pg_gns_B": "遊戲永續成長率（情境 B）", "pg_mus_B": "音樂永續成長率（情境 B）", "pg_pic_B": "電影永續成長率（情境 B）",
        "pg_ets_B": "娛樂科技永續成長率（情境 B）", "ronic_gns": "遊戲 RONIC", "ronic_mus": "音樂 RONIC", "ronic_pic": "電影 RONIC", "ronic_ets": "娛樂科技 RONIC"}
 DRV.update({"evg_med": "遊戲同業 EV/NOPAT 中位數", "tv_rev": "電視事業移出營收", "tv_op": "電視事業移出營業利益", "tv_cash": "電視事業移轉對價","roll_k": "淨現金推到目標時點", "w_dcf": "整家 DCF 權重（低＝只用分部加總、高＝只用 DCF）", "w_peer": "同業倍數權重（低＝改回永續法）"})
-FXD = {"evn_med": EV_MED, "evg_med": GP_MED, "beta": BETA_B, "sfg_v": 0.164 * 6710 * SFG_PX / 1000}
+FXD = {"evn_med": EV_MED, "evg_med": GP_MED, "beta": BETA_B, "sfg_v": SFG_SH * SFG_NOW / 1000}
 CASES = [(r[0], DRV[r[0]]) for r in ROWS if r[0] != "sec" and (r[3] is not None or r[5] is not None)]
 
 
@@ -1040,7 +1054,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
     w9 = [c for c in sens['cases'] if c['drv'].startswith("WACC＝9%")][0]
     YS = range(2023, 2033)
     B_ = PR["B"]
-    peers = "、".join(f"{lab.split('（')[0]} {(p * sh * fx - _nc(nc)) / nop:.1f}" for _k, lab, p, sh, fx, nc, nop, _s in PEERS)
+    peers = "、".join(f"{lab.split('（')[0]} {inv(_k):.1f}" for _k, lab, *_ in PEERS)
     gct = "；".join(f"情境 {s} `{f}`＝{v:,.1f}（PL 五格相加 {five:,.1f}）" for s, f, v, five, ok in gc)
     mults = "、".join(SEGZ[k] + " " + format(V["C" + str(VR["mult_" + k])].value, ".1f") for k in ("gns", "mus", "pic", "ets"))
     dist_ = g(f"B{VR['dist']}")
@@ -1065,7 +1079,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 |---|---|---|---|---|---|
 {segtab}
 
-分部價值合計 {g(f"C{VR['sum']}"):,.0f}；控股折價 {g(f"C{VR['disc']}"):,.0f}（{inv('hold_disc'):.0%}，Assumed，區間 0–30%）；淨現金（現金 − 有息借款 − 租賃負債）{g(f"C{VR['nc']}"):,.0f}；Sony Financial Group 16.40% 持股市值（FVOCI，以 8729 的 2026-11-20 收盤計）{g(f"C{VR['inv']}"):,.0f}；少數股東權益（帳面）{g(f"C{VR['mi']}"):,.0f}；股權價值 {g(f"C{VR['eq']}"):,.0f}（十億日圓）。**權益法投資（帳面 349）不另加**：權益法損益已含在分部營業利益，分部 NOPAT × 倍數已把它資本化，再加帳面會重複計算（v0.1.1 選擇刪除 inv_v 的估值引用；另一選項是把權益法損益移出分部營業利益後保留帳面，但公司未揭露各分部權益法損益，無法拆）。
+分部價值合計 {g(f"C{VR['sum']}"):,.0f}；控股折價 {g(f"C{VR['disc']}"):,.0f}（{inv('hold_disc'):.0%}，Assumed，區間 0–30%）；淨現金（現金 − 有息借款 − 租賃負債）{g(f"C{VR['nc']}"):,.0f}；Sony Financial Group 持股市值（1,172.2 百萬股，FVOCI，以 8729 最新收盤計）{g(f"C{VR['inv']}"):,.0f}；少數股東權益（帳面）{g(f"C{VR['mi']}"):,.0f}；股權價值 {g(f"C{VR['eq']}"):,.0f}（十億日圓）。**權益法投資（帳面 349）不另加**：權益法損益已含在分部營業利益，分部 NOPAT × 倍數已把它資本化，再加帳面會重複計算（v0.1.1 選擇刪除 inv_v 的估值引用；另一選項是把權益法損益移出分部營業利益後保留帳面，但公司未揭露各分部權益法損益，無法拆）。
 
 ## 修正紀錄（12 月 25 日，v0.2）
 - 目標價由「只用分部加總、其中多數分部用永續法」改為整家 DCF 與分部加總各半。永續法是現金流折現的變形，原本等於只有一種方法。
@@ -1073,9 +1087,14 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 分部利益改乘目標時點往後 12 個月（原本只用 FY2027）；淨現金推到目標時點；期間股利改用最近一次已發放的 25 日圓。
 - 補上電視事業移轉給 TCL 主導的新公司（原模型漏掉）：FY2027 起扣除營收（金額為假設），加計移轉對價。
 - 控股折價 10% 沒有找到可引用的統計，標為假設，區間放寬到 0–30%。
+- Sony Financial Group 持股改用公司揭露的持股數 1,172.2 百萬股（原本用分拆時的比率 16.40% 乘買回後的股數，少算約 72 百萬股）。
+- 遊戲同業 Capcom、萬代南夢宮、Nexon 改用 12 月 23 日收盤（原為 12 月 18 日，和任天堂、Sony 不同天），Nexon 股數改 781.2 百萬股、稅後營業利益改用現行模型值。
+- 舜宇光學換算用的港元、人民幣匯率接上每週換價。
 
 ## 未找到與限制（先讀）
-- **遊戲同業**：任天堂、Capcom、萬代南夢宮、Nexon 四家 EV/NOPAT，中位數 {inv('evg_med'):.1f} 倍；後三家價格日固定 12 月 18 日（沒有接每週換價）。Sony 遊戲利益率低於這幾家，未調整，是偏高的一邊。
+- **遊戲同業**：任天堂、Capcom、萬代南夢宮、Nexon 四家 EV/NOPAT，中位數 {inv('evg_med'):.1f} 倍；後三家價格日固定 12 月 23 日（收盤檔沒有，未接每週換價）。Sony 遊戲利益率低於這幾家，未調整，是偏高的一邊。
+- **沒有單獨建模**：記憶體漲價推高主機成本、新機銷量續減、次世代主機開發費（公司說 FY2027 起以不出現大額虧損為原則管理；見 Risk 頁）。
+- **沒有計入的資產**：帳上其他非流動金融資產 1,341.4 十億日圓扣掉 SFG 後，還有其他策略持股與非股權項目，明細未取得；全數計入的上限約使上檔加 5 個百分點。
 - **仍用永續法的分部**：音樂、電影、娛樂科技。永續法 EV/NOPAT＝(1 − g ÷ RONIC) ÷ (WACC − g)（g、RONIC 為 Assumed）；四個分部採用倍數（情境 B）：{mults} 倍。環球音樂有股價但沒有取得同口徑利益。
 - **其他 I&SS 的同業**：本專案已有模型的 4 家影像感測與相機同業（{peers}），中位數 {inv('evn_med'):.2f} 倍，情境 A／C 用第三／第一四分位；只有豪威是純影像感測器同業。相對倍數係數 1.00（未調整）。Samsung、onsemi 收盤檔無報價（報價日未取得）。
 - **未找到**：I&SS 用途別營收（車用、工業）與利益；Sony 車用份額只有公司 FY2024 說法 37% 與 FY2026 目標 43%；資本支出金額；FY2023 繼續營業口徑的營業利益與淨利（只取得資料商的營收與毛利）；環球音樂同口徑利益；電視事業營收與損益。
@@ -1084,7 +1103,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - **折舊與資本支出**：折舊以分部 Adjusted OIBDA − 營業利益推得（非 IFRS）；資本支出 6% 為 Assumed；FY2026 內容與營運資金投資由公司營業現金流預測 1,600 倒推。{gate_txt}
 - **WACC 9% 時的評等**（第五批補充第 4 節）：加權目標價 {f0(w9['tp'])} 日圓（{pc(w9['tp'] / inv('px') - 1)}），估值評等 {w9['rt']}。
 - rf、CRP 沿用較早取值（跨模型一致，逾期）。賣方平均目標價 {f0(inv('cons_tp'))}（22 位，12 月 9 日頁面）只作對照。公司檔案中的外部數字未經本模型查核，不作依據。
-- **Comparable 取用年度：FY2027**（2028年3月期；目標時點 2027-11-20 落在該年度內）。其他 I&SS 同業倍數為 EV/NOPAT：分子＝2026-11-20 收盤市值 − 各同業模型的淨現金（含長期投資與少數股東權益的處理，依各模型 DCF 頁定義），分母＝各同業模型情境 B FY2027 NOPAT（同口徑；不是賣方共識）。v0.1 誤用 P/E × NOPAT，v0.1.1 更正。
+- **Comparable 取用年度**：分部倍數乘目標時點往後 12 個月的利益（FY2027 占 {inv('f12_w'):.0%}、FY2028 占 {1 - inv('f12_w'):.0%}）。其他 I&SS 同業倍數為 EV/NOPAT：分子＝最新收盤市值 − 各同業模型的淨現金（含長期投資與少數股東權益的處理，依各模型 DCF 頁定義），分母＝各同業模型情境 B FY2027 NOPAT（往後 12 個月上下；不是賣方共識）。v0.1 誤用 P/E × NOPAT，v0.1.1 更正。
 - 具名儲存格掃描（正則 `^[A-Za-z]{{1,3}}[0-9]+$` 與 `^[RrCc][0-9]`）：{n_names} 個名稱，不合規 0 個。
 - 收支關卡公式檢查（補充工作單第 7 點）：{gct}；Val 頁另有逐格相加的核對列（應為 0）。
 
@@ -1101,7 +1120,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 **讀法：** 現價為模型 FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍、每股淨資產的 {g(f"B{VR['pb']}"):.2f} 倍；公司 FY2026 營業利益預測已上修兩次（1,600 → 1,720 → 1,870），上修主要來自遊戲與電影。**結論主要建立在 Assumed 與 Derived 輸入上**：遊戲同業倍數未調整差異、音樂等分部的永續成長率與 RONIC、控股折價、各分部 FY2032 利益率與 FY2027 起的成長率；公司預測本身是 Interested-party。實體 AI 子列（線 6 推導）不是承重項。
 
-## 估值（評價日 2026-09-30；目標時點 2027-11-20）
+## 估值（評價日 2026-09-30；目標時點 {RD['A2'].value.split('目標價時點 ')[-1]}）
 | 情境 | 分部價值合計（十億日圓） | 其中實體 AI 子列 | 整家 DCF（日圓） | 分部加總（日圓） | 情境目標價（日圓） | 收支關卡（FY2026–30 FCF 扣股利，¥B） |
 |---|---|---|---|---|---|---|
 {scn}

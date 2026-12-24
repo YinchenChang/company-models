@@ -57,7 +57,7 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t, exact=False) for k, t in dict(ke="ke（股權成本）", e="股權市值 E", dd="負債 D", kd="稅後 kd", wacc="WACC", g="永續成長率 g", ronic="RONIC", nc="淨現金與投資（2026-09-30）＝").items()}
-DT = dict(pvx="明確期現值合計", tv="終值（FY2032 年底", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）", d12="DCF 情境價值推到目標時點", tvsh="終值占 EV", alt="終值替代法",
+DT = dict(pvx="明確期現值合計", tv="終值（FY2032 年底", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）", d12="DCF 情境價值推到目標時點", tvsh="終值占 EV", alt="終值替代法", mnow="對照：現價隱含的 EV", mtv="對照：模型終值 ÷", altm="對照：終值改用現價隱含倍數",
           stub="＋Stub 期 FCFF")
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
 DBR = {k: find(D, t, DB, exact=False) for k, t in DT.items()}
@@ -82,7 +82,7 @@ sens_blocks = [main_tor("低", lo), main_tor("高", hi),
                {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "kv", "items": [["@Sens!A2", "@Sens!B2|n0"], ["@Sens!C2", "@Sens!D2|n0"], ["@Sens!A4", "@Sens!D4"], ["@Sens!A3", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、β 來源、組合案與終值做法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -142,7 +142,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "DCF 彙總（十億日圓；每股為日圓）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n1"), ("eq", "n1"), ("psv", "n0"), ("d12", "n0"), ("tvsh", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n1"), ("tv", "n1"), ("pvtv", "n1"), ("stub", "n1"), ("alt", "n0"))]
+     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n1"), ("tv", "n1"), ("pvtv", "n1"), ("stub", "n1"), ("alt", "n0"), ("mnow", "n1"), ("mtv", "n1"), ("altm", "n0"))]
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n3"), ("cash_v", "n1"), ("debt_v", "n1"), ("lease_v", "n1"),
                                                      ("inv_v", "n1"), ("inv_k", "n2"), ("eqi_v", "n1"), ("pens_v", "n1"), ("pens_k", "n2"), ("mi_v", "n1"))]
              + [[f"@DCF!A{DK['nc']}", f"@DCF!B{DK['nc']}|n1", "", ""], [f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n1", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n1", "", ""]]},

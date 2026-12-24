@@ -29,12 +29,12 @@ px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
 px_hk,12.58,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：2525.HK 2026-11-20,,對照：港股 2525.HK 收盤（只作對照，不進模型）,,source
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
 ads_r,8,股,Verified,,,公司 6-K 與存託銀行公告：2026-07-10 起 1 股拆 8 股、1 ADS 由 1 股改為 8 股 B 類普通股（ADS 數不變）https://www.sec.gov/Archives/edgar/data/0001861737/000110465926082432/tm2620203d1_6k.htm,,每 ADS 股數,,source
-fx,6.6665,RMB/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20,,人民幣兌美元（2026-11-20；人民幣／美元）,財報用 6.7045（2026-09-30）；估值一律用收盤檔當日值,source
+fx,6.6665,RMB/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20,,人民幣兌美元（2026-11-20；人民幣／美元）,財報用 6.7045（2026-09-30）；估值用收盤檔的值，與股價同一天，每週一起更新,source
 sh_x,0.0,%,Assumed,0.0,0.03,"Q3 稀釋加權已含稀釋證券（1,305.2 vs 基本 1,255.3）",,稀釋股數額外調整（選擇權與 RSU 淨稀釋，在 Q3 稀釋加權之外）,,
-sh_v,=1305.2*(1+sh_x),百萬股,Derived,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：Q3 稀釋加權 1,305.2 百萬股",,評價日股數（稀釋）,"資料商流通 ADS 156.44 百萬（×8＝1,251.5 基本股），差在稀釋",source
+sh_v,=1305.2*(1+sh_x),百萬股,Derived,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：Q3 稀釋加權 1,305.2 百萬股",,評價日股數（稀釋）,只用於現金流折現與市值權重；同業法改用基本股數 sh_b，與同業市值同一口徑,source
 ads_n,=sh_v/ads_r,百萬 ADS,Derived,,,＝股數 ÷ 8,,評價日 ADS 數,,
 liq_v,6977.1,RMB M,Verified,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：公司定義 cash reserve 6,977.1（不含股票投資）",,現金準備（現金、受限現金、短期投資、長期定存；2026-09-30）,"現金＋短期投資 6,993.2；2025-12-31 現金準備 7,511.0（含長期定存）",source
-debt_v,=667.91+247.165+59.654,RMB M,Verified,900,1100,公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-10）https://www.sec.gov/Archives/edgar/data/0001861737/000110465926125142/tm2629463d1_ex99-1.htm,,債務與租賃（2026-09-30；短期借款 667.9＋長期借款 247.2＋非流動租賃 59.7）,"流動租賃負債未取得（高案 1,100 涵蓋）；前版由資料商淨現金反推 978，差距很小",source
+debt_v,=667.91+247.165,RMB M,Verified,,,公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-10）https://www.sec.gov/Archives/edgar/data/0001861737/000110465926125142/tm2629463d1_ex99-1.htm,,銀行借款（2026-09-30；短期 667.9＋長期 247.2）,租賃負債另列 lease_v：美國會計準則的營業租賃租金已全數計入營業費用，現金流折現不再扣一次；同業法的淨現金照資料商口徑扣租賃,source
 stub_fcf,0,RMB M,Assumed,-200,200,第四季獲利約 60、折舊約 100 與資本支出約 110 互抵，營運資金方向不明；取零,,2026 第四季 FCFF（2026-09-30 → 評價日 2026-12-31）,前版以全年 FCFF 的四分之一代，沒有反映前三季的現金消耗,
 rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與速騰聚創等中國模型同一取值，跨模型一致；逾期）,,無風險利率（人民幣 10 年期國債）,現金流是人民幣，折現率也要用人民幣利率；前版用美國 10 年期 5.00%，與速騰聚創、理想等人民幣模型不一致,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
@@ -44,12 +44,12 @@ g_cap,0.03,%,Assumed,0.01,0.04,"DCF 標準規格：3%，且不超過 rf → g＝
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
 t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
-w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業 EV／營收）,,
-rel_k,1.0,x,Assumed,0.7,1.3,1.00（不再加調整）：毛利率差異已在 Val 頁以「本公司 FY2027 毛利率 ÷ 同業中位數」縮放,,相對倍數額外調整係數（毛利率縮放之外）,與速騰聚創模型同一作法；低／高為 ±30%,
-ev_med,"=MEDIAN(ev_rs,ev_oust,ev_mbly,ev_hzn)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；四家分成兩群（速騰、Mobileye 低，Ouster、地平線高），中位數落在兩群中間，沒有一家真的在這個倍數，信心低,,同業 EV ÷ 近四季營收中位數（4 家）,前版 3 家混用過去四季與未來 12 個月倍數，中位數就是速騰一家；改為與速騰聚創模型同一組、全部近四季,
-ev_hzn,=(15870*3.12/1000-7.59)/4.93,x,Derived,,,stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）：股數 158.7 億、淨現金 75.9 億、近四季營收 49.3 億（港元）,,EV ÷ 近四季營收：地平線 9660.HK（智駕晶片）,毛利率 64.7%，高於光達；以毛利率縮放後納入，與速騰聚創模型一致,source
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業 EV ÷ 毛利）,,
+rel_k,1.0,x,Assumed,0.7,1.3,1.00（不再加調整）：毛利率差異已由「逐家 EV ÷ 毛利」處理,,相對倍數額外調整係數（EV ÷ 毛利之外）,與速騰聚創模型同一作法；低／高為 ±30%,
+ev_med,"=MEDIAN(ev_rs,ev_oust,ev_mbly,ev_hzn)",x,Derived,,,進目標價的是 evgp_med（先逐家算 EV ÷ 毛利，再取中位數）；本列只供對照與三段歸因,,同業 EV ÷ 近四季營收中位數（4 家；只作對照，用於未調整 Comparable）,四家分成兩群（速騰、Mobileye 低，Ouster、地平線高），中位數落在兩群中間,
+ev_hzn,=(15870*3.12/1000-7.59)/4.93,x,Derived,,,stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）：股數 158.7 億、淨現金 75.9 億、近四季營收 49.3 億（港元）,,EV ÷ 近四季營收：地平線 9660.HK（智駕晶片）,毛利率 64.7%，高於光達；改算 EV ÷ 毛利後納入，與速騰聚創模型一致,source
 rev_ttm,=h_rev_25+h_rev_9m-2027.1,RMB M,Derived,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：9M'25 營收 2,027.1",,禾賽 TTM 營收（FY2025 ＋ 9M'26 − 9M'25）,,source
-ev_self,=(px*ads_n*fx-liq_v+debt_v)/rev_ttm,x,Derived,,,EV＝市值（美元×匯率）− 現金準備 ＋ 債務,,禾賽現行 EV／TTM 營收（只作對照，不進模型）,,
+ev_self,=(px*sh_b/ads_r*fx-liq_v+debt_v+lease_v)/rev_ttm,x,Derived,,,EV＝市值（基本股數、美元×匯率）− 現金準備 ＋ 借款與租賃；速騰聚創模型的同業倍數用同一個算法與數字,,禾賽現行 EV／TTM 營收（只作對照，不進模型）,,
 grd27,0.1,%,Assumed,0.05,0.18,"FY2026 約 955（年增 20%）；Q3 單季 254.0 年化 1,016；公司稱 2026 年營業費用增約 20%，增量都在策略成長業務",,研發費用年增 FY2027,2027 年公司沒有費用指引；前版 7% 會低於 2026 年第四季年化,
 gga27,0.12,%,Assumed,0.06,0.22,Q3 單季 93.6 年化 374，比 FY2026 約 308 高 21%；部分為專業服務費，不一定延續,,管理費用年增 FY2027,前版 6% 低於近期水準,
 fcf9m,=6977.1-7511.0,RMB M,Derived,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-10）https://www.sec.gov/Archives/edgar/data/0001861737/000110465926125142/tm2629463d1_ex99-1.htm：現金準備 2025 年底 7,511.0 → 2026-09-30 6,977.1",,2026 前三季現金準備變動（作為 FY2026 前三季 FCFF 的代理）,含利息收入與融資活動；新聞稿未附現金流量表,source
@@ -57,4 +57,7 @@ gm_rs,0.245,%,Derived,,,"（FY2025 毛利 514.2 − 9M25 約 299.9 ＋ 9M26 247.
 gm_oust,0.463,%,Interested-party,,,stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）,,近四季毛利率：Ouster,,source
 gm_mbly,0.486,%,Interested-party,,,stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）,,近四季毛利率：Mobileye,,source
 gm_hor,0.647,%,Interested-party,,,stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）,,近四季毛利率：地平線,,source
-gm_med,"=MEDIAN(gm_rs,gm_oust,gm_mbly,gm_hor)",%,Derived,,,用來把同業營收倍數縮放到本公司的毛利率水準,,同業毛利率中位數（4 家）,與速騰聚創模型同一作法,
+gm_self,0.404,%,Interested-party,,,stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）,,近四季毛利率：禾賽（只作對照）,速騰聚創模型的同業毛利率用同一個值,source
+evgp_med,"=MEDIAN(egp_rs,egp_oust,egp_mbly,egp_hor)",x,Derived,,,逐家算 EV ÷ 毛利再取中位數，乘本公司 FY2027 毛利；避免營收倍數與毛利率的中位數來自不同公司,,同業 EV ÷ 近四季毛利中位數（4 家，進 Comparable）,只有四家，分成兩群，信心低；Sens 頁列四個去掉一家的案例,
+lease_v,59.654,RMB M,Verified,,185,公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-10）https://www.sec.gov/Archives/edgar/data/0001861737/000110465926125142/tm2629463d1_ex99-1.htm,,租賃負債（2026-09-30；非流動 59.7；只用於同業法的淨現金）,流動租賃負債未取得（高案 185 涵蓋，Assumed）,source
+sh_b,1255.3,百萬股,Verified,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：Q3 基本加權 1,255.3 百萬股",,基本加權股數（2026 年第三季；只用於同業法）,四家同業市值都用基本股數，本公司同業法的每股值也用基本股數（分子分母同一口徑）；現金流折現用稀釋股數,source

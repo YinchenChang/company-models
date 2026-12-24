@@ -41,11 +41,15 @@ DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方�
 OWN = "本專案其他個股模型（立場：內部估計，不是市場共識）"
 L6 = "physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx"
 L4 = "physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx"
-FNX = "physical_ai/fanuc/dist/20261123_發那科個股模型_v0.1.1.xlsx"
-YKX = "physical_ai/yaskawa/dist/20261123_安川電機個股模型_v0.1.1.xlsx"
-NBX = "physical_ai/nabtesco/dist/20261123_Nabtesco個股模型_v0.1.1.xlsx"
+FNX = "physical_ai/fanuc/dist/20261225_發那科個股模型_v0.2.xlsx"
+YKX = "physical_ai/yaskawa/dist/20261225_安川電機個股模型_v0.2.xlsx"
+NBX = "physical_ai/nabtesco/dist/20261225_Nabtesco個股模型_v0.2.xlsx"
 THX = "physical_ai/thk/dist/20261123_THK個股模型_v0.1.xlsx"
-SMX = "physical_ai/smc/dist/20261123_SMC個股模型_v0.1.xlsx"
+SMX = "physical_ai/smc/dist/20261225_SMC個股模型_v0.2.xlsx"
+RRXX = "physical_ai/regal_rexnord/dist/20261225_RegalRexnord個股模型_v0.2.xlsx"
+DNX = "physical_ai/denso/dist/20261225_電裝個股模型_v0.2.xlsx"
+SCX = "physical_ai/schaeffler/dist/20261124_舍弗勒個股模型_v0.1.xlsx"
+NKX = "physical_ai/nsk/dist/20261124_NSK個股模型_v0.1.xlsx"
 
 # ---------------- In 列 ----------------
 ROWS = []
@@ -155,7 +159,7 @@ inp("tax_w", "有效稅率（FY2028 起；DCF NOPAT 亦用）", "%", 0.25, 0.30,
 
 sec("E. 現金流與股東回饋")
 inp("fc_da", "折舊攤銷 ÷ 營收（FY2027 起）", "%", 0.025, 0.032, 0.045, "Assumed", "FY2026 62.6 ÷ 2,708.7 ＝ 2.3%（減損後）；FY2025 79.4 ÷ 2,606.3 ＝ 3.0%；FY2024 114.5 ÷ 2,347.2 ＝ 4.9%（" + SAI + "）", "減損後折舊下降，之後隨投資回升；FY2027 中間期 32.0 ÷ 1,534.9 ＝ 2.1%（" + H1T + "），基準未改")
-inp("fc_cx", "資本支出 ÷ 營收（FY2027 起）", "%", 0.035, 0.045, 0.055, "Assumed", "FY2026 130.5 ÷ 2,708.7 ＝ 4.8%（" + SAS + "）", "印度等計畫視現金延後（" + QTR + "）；FY2027 中間期有形固定資產取得 60.8 ÷ 1,534.9 ＝ 4.0%（" + H1T + "）")
+inp("fc_cx", "資本支出 ÷ 營收（FY2027 起）", "%", 0.035, 0.045, 0.055, "Assumed", "FY2026 130.5 ÷ 2,708.7 ＝ 4.8%（" + SAS + "）", "印度等計畫視現金延後（" + QTR + "）；FY2027 中間期有形固定資產取得 60.8 ÷ 1,534.9 ＝ 4.0%（" + H1T + "）；新增租賃沒有單獨扣（租賃負債 69.9 已在有息負債內；若每年約為營收 0.5%，落在高案 +1.0pt 之內）")
 inp("fc_wc", "營運資金增加 ÷ 營收增量", "%", 0.15, 0.25, 0.40, "Assumed", "未取得營運資金明細；以製造業類比", "")
 inp("payout", "配息率（FY2028 起；FY2027 為 0）", "%", 0.0, 0.25, 0.40, "Assumed", "公司未決定股利（調查期間，" + QTR + "）；FY2026 年度無股利（" + SAS + "）；FY2027 中間無配、年間未定（" + H1T + "）", "只用於收支關卡（股利＝配息率 × 前一年淨利）；不進 DCF")
 inp("eq_26", "FY2026 年底歸屬母公司權益", "¥B", None, 785.191, None, "Verified", H1T + "：前期末（2026-03-31）親會社所有者歸屬持分修正後 785,191（修正前 794,164）", "v0.1 取 764.726（" + SAI + " 標 Shareholders' equity，實為修正前資本合計，含非支配 −29.4）；2026-09-30 母公司權益 880.652")
@@ -190,20 +194,26 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 
 sec("G. 同業前瞻 P/E（2026-12-23 收盤 ÷ 次一年度 EPS；9 家：馬達、汽車零件、軸承 5 家＋自動化 4 家）")
 OWNM = "本專案個股模型情境 B EPS（同一期間；不是賣方共識）"
-PEERS = [("pe_rrx", "Regal Rexnord RRX（工業馬達、資料中心電力；最接近的全球馬達同業）", "=171.270004/10.58", 171.270004 / 10.58, "physical_ai/regal_rexnord/README.md 調整後 EPS FY2027 10.58 美元"),
-         ("pe_sch", "Schaeffler SHA0（汽車電驅、軸承）", "=5.45/0.5633", 5.45 / 0.5633, "physical_ai/schaeffler EPS（持續營業）FY2027 0.5633 歐元"),
-         ("pe_denso", "Denso 6902（汽車電裝、馬達）", "=2039/163.6", 2039 / 163.6, "physical_ai/denso EPS FY2027（2028 年 3 月期）163.6"),
-         ("pe_nsk", "NSK 6471（軸承、汽車零件）", "=1064.5/92.3", 1064.5 / 92.3, "physical_ai/nsk/README.md 持續營業 EPS FY2027（2028 年 3 月期）92.3"),
-         ("pe_thk", "THK 6481（線性導軌、汽車零件）", "=5477/418", 5477 / 418, "physical_ai/thk/README.md 持續營業 EPS FY2027 418"),
-         ("pe_smc", "SMC 6273（氣動元件）", "=64980/3819", 64980 / 3819, "physical_ai/smc/README.md EPS FY2027（2028 年 3 月期）3,819"),
-         ("pe_nab", "Nabtesco 6268（精密減速機）", "=4330/220", 4330 / 220, "physical_ai/nabtesco/README.md EPS FY2027 220"),
-         ("pe_fanuc", "Fanuc 6954（機器人、FA）", "=6034/287.8", 6034 / 287.8, "physical_ai/fanuc/README.md FY2027（2028 年 3 月期）情境 B EPS 287.8"),
-         ("pe_yask", "安川電機 6506（伺服、機器人）", "=15.6739*4366/3180", 15.6739 * 4366 / 3180, THX + " In!pe_yask；" + YKX + "（資料商前瞻 P/E 換算至 2026-11-20 為 15.6739）× 4,366 ÷ 3,180；其模型未列 EPS")]
+# 每家：(鍵, 名稱, 建檔時收盤（12-23 錨點；每週換價由 px_inputs.json 改寫 In 頁公式）, 代號, 情境 B EPS, 分母出處)
+PEER_IN = [("pe_rrx", "Regal Rexnord RRX（工業馬達、資料中心電力；最接近的全球馬達同業）", 171.270004, "RRX", 11.5062, RRXX + " PL 頁情境 B 調整後 EPS FY2027 11.506 美元（加回無形攤銷；GAAP 為 7.595）"),
+         ("pe_sch", "Schaeffler SHA0（汽車電驅、軸承）", 5.45, "SHA0.DE", 0.5633, SCX + " EPS（持續營業）FY2027 0.5633 歐元"),
+         ("pe_denso", "Denso 6902（汽車電裝、馬達）", 2039, "6902.T", 163.629, DNX + " EPS FY2027（2028 年 3 月期）163.6"),
+         ("pe_nsk", "NSK 6471（軸承、汽車零件）", 1064.5, "6471.T", 92.2611, NKX + " 持續營業 EPS FY2027（2028 年 3 月期）92.3"),
+         ("pe_thk", "THK 6481（線性導軌、汽車零件）", 5477, "6481.T", 418.489, THX + " 持續營業 EPS FY2027 418.5"),
+         ("pe_smc", "SMC 6273（氣動元件）", 64980, "6273.T", 3971.51, SMX + " EPS FY2027（2028 年 3 月期）3,971.5"),
+         ("pe_nab", "Nabtesco 6268（精密減速機）", 4330, "6268.T", 226.7479, NBX + " EPS FY2027 226.7"),
+         ("pe_fanuc", "Fanuc 6954（機器人、FA）", 6034, "6954.T", 287.8252, FNX + " FY2027（2028 年 3 月期）情境 B EPS 287.8"),
+         ("pe_yask", "安川電機 6506（伺服、機器人）", 4366, "6506.T", 210.8437, YKX + " FY2027（2028 年 2 月期）情境 B 基本 EPS 210.8")]
+NOW = {}   # 每週換價時的最新收盤（只用在中位數的低／高與反解基準；In 頁公式由換價掛鉤改寫）
+if os.environ.get("WEEKLY_PX_FILE"):
+    import csv as _csv
+    NOW = {r["symbol"]: float(r["close"]) for r in _csv.DictReader(open(os.environ["WEEKLY_PX_FILE"], encoding="utf-8"))}
+PEERS = [(k, lab, f"={c}/{e}", NOW.get(sym, c) / e, src) for k, lab, c, sym, e, src in PEER_IN]
 for k, lab, v, _x, src in PEERS:
-    inp(k, f"前瞻 P/E：{lab}", "x", None, v, None, "Derived", f"2026-12-23 收盤（{YCL2}）；分母 {src}", OWNM if k != "pe_yask" else "資料商賣方共識，只換股價", OWN if k != "pe_yask" else DV)
+    inp(k, f"前瞻 P/E：{lab}", "x", None, v, None, "Derived", f"2026-12-23 收盤（{YCL2}）；分母 {src}", OWNM, OWN)
 PE_MED = statistics.median(p[3] for p in PEERS)
 inp("pe_med", "同業前瞻 P/E 中位數（9 家，2026-12-23 收盤；進 Comparable）", "x", round(statistics.median(p[3] for p in PEERS[:5]), 2), "=MEDIAN(" + ",".join(p[0] for p in PEERS) + ")", round(statistics.median(p[3] for p in PEERS[5:]), 2), "Derived",
-    "9 家中位數恰為 Regal Rexnord（全球馬達同業）。v0.2 只用機器人與 FA 零件 5 家（換到同日為 19.2 倍），但尼得科營收是車載、家電與商業用馬達、小馬達與零件，機器人不到 0.1%，改以業務相近者補入", "低＝馬達、汽車零件、軸承 5 家中位數；高＝自動化 4 家中位數（接近 v0.2 做法）。未納入：美蓓亞三美、萬寶至馬達（同日報價與共識 EPS 未取得）")
+    "9 家中位數恰為 Regal Rexnord（全球馬達同業；用加回攤銷的調整後 EPS，改 GAAP 則中位數落在 SMC）。v0.2 只用機器人與 FA 零件 5 家（約 19 倍），但尼得科營收是車載、家電與商業用馬達、小馬達與零件，機器人不到 0.1%，改以業務相近者補入", "低＝馬達、汽車零件、軸承 5 家中位數；高＝自動化 4 家中位數（接近 v0.2 做法）。未納入：美蓓亞三美、萬寶至馬達（同日報價與共識 EPS 未取得）")
 inp("pe_self", "Nidec 現行前瞻 P/E（換算至股價基準日）", "x", None, "=12.14*2085/1725", None, "Derived", SAS2 + "：前瞻 P/E 12.14（1,725 日圓，2026-12-11 收盤）× 2,085 ÷ 1,725（分母 EPS 不變）", "只作對照，不進模型；隱含共識 EPS 約 142 日圓（決算前）；公司修正預想 EPS 139.58（含一次性約 +50 十億日圓營業利益）", DV)
 inp("cons_tp", "賣方平均目標價（7 位；資料商 2026-12-13 頁面，中間期決算公布前）", "¥", None, 2374.29, None, "Interested-party", SAS2 + "：平均 2,374.29、評等 Hold、7 位", "只作對照，不進模型；v0.1：2,353.33（6 位，" + SAS + "）", DV)
 
@@ -693,7 +703,9 @@ def main():
             tag = f"{k}_{side}"; jobs.append((tag, {k: v})); meta.append((tag, drv + ("（低）" if side == "lo" else "（高）"), f"{k}＝{v:.4g}", k))
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
-    for tag, drv, st, key, ov in (("old_peer", "v0.2 做法：同業只用機器人與 FA 零件 5 家", "pe_med＝5 家中位數", "pe_med", {"pe_med": "=MEDIAN(21.1499*6034/5047,15.6739*4366/3180,13.7701*4330/3105,10.6781*5477/4249,14.59*64980/55300)"}),
+    for tag, drv, st, key, ov in (("old_peer", "v0.2 做法：同業只用機器人與 FA 零件 5 家", "pe_med＝5 家中位數", "pe_med", {"pe_med": "=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_thk,pe_smc)"}),
+                                 ("auto_peer", "同業只用馬達、汽車零件、軸承 5 家", "pe_med＝5 家中位數", "pe_med", {"pe_med": "=MEDIAN(pe_rrx,pe_sch,pe_denso,pe_nsk,pe_thk)"}),
+                                 ("rrx_gaap", "Regal Rexnord 改用 GAAP EPS（9 家不變）", "RRX 分母 7.595", "pe_med", {"pe_med": "=MEDIAN(pe_rrx*11.5062/7.5945,pe_sch,pe_denso,pe_nsk,pe_thk,pe_smc,pe_nab,pe_fanuc,pe_yask)"}),
                                  ("gov_disc", "治理折價：同業倍數打八五折", "rel_k＝0.85", "rel_k", {"rel_k": 0.85}),
                                  ("dcf_only", "只看 DCF", "w_dcf＝1", "w_dcf", {"w_dcf": 1.0}), ("cmp_only", "只看 Comparable", "w_dcf＝0", "w_dcf", {"w_dcf": 0.0})):
         jobs.append((tag, ov)); meta.append((tag, drv, st, key))
@@ -788,7 +800,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - 加權目標價 **{f0(tp)} 日圓**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(inv('px'))}（{_d(inv('px_date'))} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。賣方平均目標價 {f0(inv('cons_tp'))}（7 位，2026-12-13 資料商頁面，中間期決算前，只作對照）。
 - DCF：評價日 2026-09-30；FY2027 只計下半年（FY2027 FCFF × stub_w {inv('stub_w'):.3f}＝下半年營業利益占全年），FY2028–FY2032 完整明確期。
 - 收支關卡取 FY2027–FY2031 五年合計（規格為 FY2026–FY2030）：FY2026（2026 年 3 月期）是 v0.1 評價日 2026-03-31 以前的實績年度，PL 頁只有營業利益、折舊與資本支出的報告值，營運資金變動與當年現金股利未取得，自由現金流列不算（其現金流已反映在評價日的淨負債）；因此改取其後五年，只加五年。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 9 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍，2026-12-23 收盤，× 各情境目標時點起算 NTM EPS）。相對倍數係數 1.00（未調整）。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 9 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍，{_d(inv('px_date'))} 收盤，× 各情境目標時點起算 NTM EPS）。相對倍數係數 1.00（未調整）。
 - 隱含前瞻 P/E {g(f"B{VR['pe']}"):.1f} 倍；Nidec 現行前瞻 P/E {inv('pe_self'):.2f} 倍 ＝ 同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍。
 
 ## 營收與標準損益（情境 B，¥B；FY2025–26 實績、FY2027 起模型）
@@ -851,7 +863,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 ## 版本紀錄
 - v0.1（2026-11-24）：初版；現價 1,644（2026-11-20 收盤）；加權目標價 2,051、上檔 +24.8%、估值評等 中立、投資建議 中立。
 - v0.2（2026-12-19）：滾入 FY2027 中間期（12 月 16 日決算短信）；現價 2,105（12 月 18 日收盤）、加權目標價 2,175、上檔 +3.3%、中立。
-- v0.3（2026-12-25）：**修正紀錄**：(1) FY2027 分部營收改為中間期實績＋下半年推估（v0.2 用成長率傾斜，沒用到自家上半年分部實績）；(2) 同業由機器人與 FA 零件 5 家改為馬達、汽車零件、軸承與自動化 9 家；(3) 股價與同業換到 12 月 23 日收盤；(4) WACC 上緣敏感度由 +1 改 +2 個百分點，並加治理折價案例。加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.3（2026-12-25）：**修正紀錄**：(1) FY2027 分部營收改為中間期實績＋下半年推估（v0.2 用成長率傾斜，沒用到自家上半年分部實績）；(2) 同業由機器人與 FA 零件 5 家改為馬達、汽車零件、軸承與自動化 9 家；(3) 股價與同業換到 12 月 23 日收盤，並接上每週換價；同業 EPS 一律取各模型現行版（中位數那一家 Regal Rexnord 由 10.58 改 11.51 美元），安川改用本專案模型 EPS；(4) WACC 上緣敏感度由 +1 改 +2 個百分點，並加治理折價案例。加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

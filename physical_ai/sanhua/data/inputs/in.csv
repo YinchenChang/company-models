@@ -6,7 +6,7 @@ tp_date,"=EDATE(px_date,12)",日期,Derived,,,"＝EDATE(px_date,12)（原則第 
 bs_date,"=DATE(2026,9,30)",日期,Verified,,,stockanalysis.com SHE:002050 季度資產負債表（資料商；2026-09-30；https://stockanalysis.com/quote/she/002050/financials/balance-sheet/?p=quarterly）,,資產負債表日（2026 年三季報，資料商）,,source
 stub_frac,=(val_date-bs_date)/365,年,Derived,,,＝(評價日 − 資產負債表日) ÷ 365,,Stub 期（資產負債表日→評價日）,,
 sh_v,4208.01,百萬股,Verified,,,"公司 2025 年年度報告全文（2026 年 3 月；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-03-24/1225026522.PDF）：合併財務報表、分產品營收、附註；原文讀取：股份總數 4,208,013,935 股（含 2025 年 H 股發行後；回購戶 8.35 百萬股未扣）",,評價日股數（總股本，A＋H）,,source
-cash_v,13627.0,百萬元,Verified,,,stockanalysis.com SHE:002050 季度資產負債表（資料商；2026-09-30；https://stockanalysis.com/quote/she/002050/financials/balance-sheet/?p=quarterly）,,現金＋短期投資（2026-09-30）,,source
+cash_v,14577.0,百萬元,Verified,,,"stockanalysis.com SHE:002050 季度資產負債表（資料商；2026-09-30；https://stockanalysis.com/quote/she/002050/financials/balance-sheet/?p=quarterly）：現金及約當現金 13,627＋短期投資 950",,現金＋短期投資（2026-09-30）,,source
 ltinv_v,45.66,百萬元,Verified,,,stockanalysis.com SHE:002050 季度資產負債表（資料商；2026-09-30；https://stockanalysis.com/quote/she/002050/financials/balance-sheet/?p=quarterly）,,長期股權投資（2026-09-30）,,source
 inv_k,1.0,%,Assumed,0.5,,基準全額計入；低案 50%,,長期投資計入淨現金的比例,,
 debt_v,3933.0,百萬元,Verified,,,"stockanalysis.com SHE:002050 季度資產負債表（資料商；2026-09-30；https://stockanalysis.com/quote/she/002050/financials/balance-sheet/?p=quarterly）：短期借款 1,547、一年內到期 999、長期借款 1,235、租賃 153",,有息負債（2026-09-30；含租賃負債）,,source

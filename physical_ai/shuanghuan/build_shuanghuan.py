@@ -178,7 +178,7 @@ IN = [
     ("w_dcf", "DCF 權重（Comparable＝1 − 本值）", "%", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設 DCF 50%＋同業倍數 50%", "", ""),
     ("sec", "8. v0.2 新增：股權橋"),
     ("div26", "2026 年已支付的股利（資產負債表日之後、評價日之前）", "百萬元", None, "=(0.28+0.12)*849.77", None, "Derived", "2025 年末期每股 0.28 元（" + S_AR + "）＋2026 年中期每股 0.12 元（" + S_H1 + "）× 股本 849.77 百萬股", "", "期初淨現金是 2025 年底，加回整年自由現金流時必須扣掉已付給股東的現金；v0.1 漏扣"),
-    ("nci_k", "少數股東權益價值 ÷ 帳面值", "x", None, 1.0, 3.5, "Assumed", "基準 1.0＝帳面值（本專案統一口徑）；高案 3.5＝以約 27 倍本益比 × 2025 年少數股東損益 63.8 百萬元 ÷ 帳面 492.3", "", "環動科技仍有外部股東，帳面值可能低估其應得價值"),
+    ("nci_k", "少數股權價值 ÷ 帳面值", "x", None, 1.0, 3.5, "Assumed", "基準 1.0＝帳面值（本專案統一口徑）；高案 3.5＝以約 27 倍本益比 × 2025 年少數股東損益 63.8 百萬元 ÷ 帳面 492.3", "", "環動科技仍有外部股東，帳面值可能低估其應得價值"),
 ]
 # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -773,13 +773,16 @@ def make(over=None, sens=None):
 # ---------------- 建置、重算、讀值 ----------------
 def recalc(paths, outdir):
     os.makedirs(outdir, exist_ok=True)
-    for attempt in range(2):
+    outs = [os.path.join(outdir, os.path.basename(p)) for p in paths]
+    for o in outs:
+        if os.path.exists(o): os.remove(o)      # 上一輪同名檔先刪，避免讀到舊結果
+    for attempt in range(3):
         try:
             subprocess.run(LO + ["--outdir", outdir] + paths, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
-            return
+            if all(os.path.exists(o) for o in outs): return      # soffice 偶爾回傳成功卻沒有輸出，重試
         except subprocess.TimeoutExpired:
-            subprocess.run(["pkill", "-f", "lo_profile"], check=False)
-            if attempt == 1: raise
+            subprocess.run(["pkill", "-f", "lo_shuanghuan"], check=False)      # 只停本檔自己的 LibreOffice
+    raise RuntimeError(f"LibreOffice 重算沒有產出：{[o for o in outs if not os.path.exists(o)][:3]}")
 
 
 def read_val(path, meta):
@@ -838,6 +841,10 @@ def main():
         specs.append(dict(drv=drv, set=f"{k}＝{val:.4g}", key=k, val=val, ov={k: val}))
     specs.append(dict(drv="情境權重全給 A", set="tp_wA＝1、tp_wB＝0、tp_wC＝0", key="tp_wA tp_wB tp_wC", val=None, ov={"tp_wA": 1, "tp_wB": 0, "tp_wC": 0}))
     specs.append(dict(drv="情境權重全給 C", set="tp_wA＝0、tp_wB＝0、tp_wC＝1", key="tp_wA tp_wB tp_wC", val=None, ov={"tp_wA": 0, "tp_wB": 0, "tp_wC": 1}))
+    b2 = (0.67 * ivE["b_own"] + 0.33 + 0.67 * ivE["b_peer"] + 0.33) / 2
+    specs.append(dict(drv="β 用兩來源取中（本公司 0.52 與同業，各自 Blume 調整後）", set=f"beta＝{b2:.4g}（基準 {ivE['beta']:.4g}）", key="beta", val=b2, ov={"beta": b2}))
+    nab = openpyxl.load_workbook(base_rc, data_only=True)["Comp"]["F9"].value
+    specs.append(dict(drv="同業倍數只用 Nabtesco（RV 減速機龍頭）", set=f"pe_peer＝{nab:.4g}（基準 {ivE['pe_peer']:.4g}）", key="pe_peer", val=nab, ov={"pe_peer": nab}))
     res = run_cases([s["ov"] for s in specs], meta, "sens")
     cases = []
     for s, r in zip(specs, res):
@@ -926,6 +933,11 @@ def write_readme(path, meta, sens):
     TH = wb["Thesis"]; THB = meta["THR"]["B"]
     fn = lambda x, f="{:,.1f}": f.format(x) if isinstance(x, (int, float)) else str(x)
     sol = sens["solve"]
+    cs = lambda d: next(c for c in sens["cases"] if c["drv"].startswith(d))
+    up_ = lambda c: f"{c['tp'] / I['px'] - 1:+.1%}（{c['rating']}）"
+    PEERTXT = (f"基準用汽車零件 4 家中位數 {I['pe_peer']:.1f} 倍；改用 v0.1 的減速機同業（拓普、Nabtesco、哈默納科、兆威）{wb['Comp']['F23'].value:.1f} 倍，上檔 {up_(cs('同業前瞻 P/E 中位數（敏感度高'))}；"
+               f"改用四家最低的伯特利 {min(wb['Comp'][f'F{k}'].value for k in range(5, 9)):.1f} 倍，上檔 {up_(cs('同業前瞻 P/E 中位數（敏感度低'))}；只用 Nabtesco {wb['Comp']['F9'].value:.1f} 倍，上檔 {up_(cs('同業倍數只用 Nabtesco'))}。"
+               f"不採減速機同業，因為 RV 只占營收約 5%，而且四家由 {wb['Comp']['F9'].value:.0f} 倍到 {wb['Comp']['F11'].value:.0f} 倍，中位數是兩個相差很遠的數字平均。")
     t = f"""# physical_ai/shuanghuan/ — 雙環傳動（002472.SZ）個股模型 {VER}
 
 <!-- 本檔由 build_shuanghuan.py 依成品重算值產生；數字不手寫（原則第 10 節第 51 條）。 -->
@@ -940,7 +952,8 @@ def write_readme(path, meta, sens):
 - RV 機器人減速機營收、人形用營收公司未揭露：RV 占「減速器及其他」{I['rv_sh26']:.0%}（區間 45–65%）為 Assumed，依環動科技 2025 年營收 4.38 億元推估；線 6 顯示 RV 不因人形增量，本模型不另列人形營收，只在對帳頁列線 4 出貨作對照。
 - 券商營收預測未取得（只取得淨利預測）；員工持股計畫、限制性股票之稀釋未取得。
 - 同業前瞻 P/E 取自 tuopu 模型 Comp 頁的資料商數值（原報價日 11 月 24 日，三季報之後；以股價基準日收盤等比例換算，EPS 未更新）；核心同業 4 家：拓普、三花、伯特利、貝斯特，皆為汽車零件。貝斯特為觀察名單，收盤停在 12 月 18 日。沒有納入精鍛科技、藍黛科技等更直接的齒輪同業，因為收盤與共識 EPS 未取得。
-- 獨立核對：交付判讀的數字應由未參與製作的代理獨立核對；本次未做。
+- 獨立核對：目標價的算術、同業收盤與倍數已由未參與製作的人重算核對；三季報原文、券商預測內文與 2026-09-30 資產負債表仍未讀到。
+- **同業選擇會改變評等：** {PEERTXT}
 
 - 成品：`dist/{NAME}`（build_id `{sens['build_id']}`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/{NAME[:-5]}.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/shuanghuan/build_shuanghuan.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）
@@ -1018,7 +1031,7 @@ def write_readme(path, meta, sens):
 
 ## 修正紀錄
 
-- 12 月 25 日（v0.2）：檢查目標價形成後的修正。(1) 舊版同業中位數由拓普與哈默納科平均而來，偏高；RV 只占營收約 5%，改用汽車零件同業。(2) 目標價是 12 個月後的價格，前瞻倍數改乘 FY2028 EPS。(3) 本公司 β 0.52 低於每一家同業且只有單一來源，改用同業中位數。(4) 期初淨現金為 2025 年底，補扣 2026 年已付股利與稅後利息。(5) 反解的降一級門檻改正：中立的下一級是 −25%，舊版誤用 −50%。(6) 營運假設改用公司自己的數字：新能源車齒輪 FY2027 年增 16% 改 18%；RV 份額漂移 3% 改 9%（環動科技 2023–2025 年營收複合成長 19%）；商用車、工程機械、智能執行機構 FY2026 年增依第 3 季說明調整。(7) 刪除「母公司保留機器人業務全部權益」的說法：環動科技仍有外部股東。
+- 12 月 25 日（v0.2）：檢查目標價形成後的修正。(1) 舊版同業中位數由拓普與哈默納科平均而來，偏高；RV 只占營收約 5%，改用汽車零件同業。(2) 目標價是 12 個月後的價格，前瞻倍數改乘 FY2028 EPS。(3) 本公司 β 0.52 低於每一家同業且只有單一來源，改用同業中位數。(4) 期初淨現金為 2025 年底，補扣 2026 年已付股利與稅後利息。(5) 反解的降一級門檻改正：中立的下一級是 −25%，舊版誤用 −50%。(6) 營運假設改用公司自己的數字：新能源車齒輪 FY2027 年增 16% 改 18%；RV 份額漂移 3% 改 9%（環動科技 2023–2025 年營收複合成長 19%）；商用車、工程機械、智能執行機構 FY2026 年增依第 3 季說明調整。(7) 刪除「母公司保留機器人業務全部權益」的說法：環動科技仍有外部股東。(8) 對照同業 Nabtesco、哈默納科的原報價不再隨每週換價移動：先前分子分母一起換，倍數停在 11 月 20 日；改正後兩家倍數跟著股價走，減速機同業中位數由約 38 倍變為約 56 倍，只影響敏感度案例，不影響目標價。(9) 敏感度新增兩案：β 用兩來源取中、同業倍數只用 Nabtesco。
 """
     open(os.path.join(HERE, "README.md"), "w", encoding="utf-8").write(t)
 

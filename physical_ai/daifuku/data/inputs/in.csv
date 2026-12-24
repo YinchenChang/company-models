@@ -57,5 +57,5 @@ pe_self,=4129/(4372/13.85),x,Derived,,,"stockanalysis.com Daifuku statistics（�
 cons_tp,7328.67,¥,Interested-party,,,"stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/",,賣方平均目標價（15 位；資料商 2026-11-24 頁面，第 3 季決算後）,只作對照，不進模型,source
 bb_sh,6.6,百萬股,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,庫藏股買回上限：股數,視為全數執行（Assumed）；設 0 即還原前版,source
 bb_cap,40.0,¥B,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,庫藏股買回上限：金額,,source
-o9_el,412.7,¥B,Verified,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,電子訂單 9M'26,,source;source2
-bl_9,929.4,¥B,Verified,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,受注殘（2026-09-30）,,source;source2
+o9_el,412.7,¥B,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,電子訂單 9M'26,,source;source2
+bl_9,929.4,¥B,Interested-party,,,TOKYO BRIEF 報導公司第 3 季決算（2026-11；轉述，未逐項對原文）https://tokyobrief.com/articles/daifuku-nine-month-orders-beat-record-full-year,,受注殘（2026-09-30）,,source;source2

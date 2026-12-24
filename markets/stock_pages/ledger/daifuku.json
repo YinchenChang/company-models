@@ -1514,16 +1514,44 @@
  {
   "page": "大福",
   "fig": "圖1",
+  "label": "敏感度：同業不計 SMC",
+  "value": 5140.87788974175,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "大福",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業不計 SMC",
+  "value": 0.03310414098345138,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "大福",
+  "fig": "圖1",
+  "label": "敏感度：只看 Comparable 且同業不計 SMC",
+  "value": 6120.341706558,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "大福",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看 Comparable 且同業不計 SMC",
+  "value": 0.2299359169560871,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "大福",
+  "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
   "value": 5245.721322217638,
-  "source": "Sens!D66"
+  "source": "Sens!D68"
  },
  {
   "page": "大福",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
   "value": 0.05417334094672843,
-  "source": "Sens!E66"
+  "source": "Sens!E68"
  },
  {
   "page": "大福",
