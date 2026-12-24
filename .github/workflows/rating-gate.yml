@@ -1,0 +1,32 @@
+name: rating-gate
+
+# 評等發布前檢查（tools/rating_gate；Andy 2026-12-24 同意建立）。
+# 只在 PR 改到模型時跑，沒有排程；只報告，「待查」不擋合併（檢查程式自己的測試失敗才會紅燈）。
+on:
+  pull_request:
+    paths: ['**/dist/*.xlsx', '**/data/inputs/**', 'tools/rating_gate/**', '.github/workflows/rating-gate.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q openpyxl pyyaml yfinance
+      - name: 檢查程式的必測案例
+        run: python3 tools/rating_gate/test_gate.py
+      - name: 重抓對照收盤（失敗就用已提交的那一份）
+        continue-on-error: true
+        run: python3 tools/rating_gate/refresh.py
+      - name: 檢查這個 PR 改到的評等
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 tools/rating_gate/gate.py --base "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
