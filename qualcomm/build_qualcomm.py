@@ -6,7 +6,7 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.workbook.defined_name import DefinedName
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from model_qualcomm import Model, X, w, YF, YA, SC, rating, SUM
+from model_qualcomm import Model, X, w, YF, YA, SC, rating, snapshot, SUM
 
 ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("expected", nargs="?"); ap.add_argument("rowmap", nargs="?"); ap.add_argument("--sens", required=True)   # expected、rowmap 省略時不寫（ai-semis-build 只需活頁簿）
 A = ap.parse_args()
@@ -18,7 +18,7 @@ SJ = json.load(open(A.sens, encoding="utf-8"))
 REV = m.reverse()
 assert abs(SJ["base"]["tp"] - V["tp"].v) < 1e-9, "敏感度快照與現行模型不一致：請 SENS=1 重跑"
 # Siliconomics 快照核對（只讀）
-SNAP = json.load(open(os.path.join(os.path.dirname(HERE), "siliconomics", "data", "siliconomics_snapshot_v0.24.json"), encoding="utf-8"))["names"]
+SNV, SNAP = snapshot()   # 現行快照（CURRENT_SNAPSHOT），不寫死版本
 for i, y in enumerate(range(2026, 2030)):
     assert abs(m.base[f"gw_{y}"] - SNAP["SIF_DeployGW_Base"][i]) < 1e-9 and abs(m.base[f"cgw_{y}"] - SNAP["SIF_ITCapexPerGW"][i]) < 1e-9, y
 
@@ -58,7 +58,7 @@ for k, r in enumerate(m.rows, 4):
     IN.cell(k, 1, nm); IN.cell(k, 2, r["note_zh"]); IN.cell(k, 3, r["unit"])
     for c, key in ((4, "low"), (6, "high")):
         if r[key] != "": IN.cell(k, c, float(r[key]))
-    put(IN, f"E{k}", I[nm]); IN.cell(k, 7, r["tag"]); IN.cell(k, 8, r["source"]); IN.cell(k, 9, r["source2"]); IN.cell(k, 10, r["date"])
+    put(IN, f"E{k}", I[nm], "yyyy-mm-dd" if r["unit"] == "日期" else None); IN.cell(k, 7, r["tag"]); IN.cell(k, 8, r["source"]); IN.cell(k, 9, r["source2"]); IN.cell(k, 10, r["date"])
     wb.defined_names[nm] = DefinedName(nm, attr_text=f"In!$E${k}")
 RM["IR"] = IR
 
@@ -109,7 +109,7 @@ DER = [("AI IT 資本支出（日曆年；Siliconomics）", "cyv", N), ("AI IT �
        ("QCT（不含資料中心）", "qctx", N), ("營收", "rev", N), ("營收年增", "rev_g", P1), ("QCT（不含資料中心）毛利率", "gq", P1), ("資料中心毛利率", "gdc", P1),
        ("毛利（non-GAAP）", "gp", N), ("營業費用（non-GAAP 研發＋管銷）", "opx", N), ("non-GAAP 營業利益", "ebit_ng", N), ("股票薪酬", "sbc", N), ("購併無形資產攤銷", "amort", N),
        ("營業利益（GAAP）", "ebit", N), ("營業利益率（GAAP）", "opm", P1), ("利息收入", "iinc", N), ("利息費用", "iexp", N), ("稅前利益", "ebt", N), ("所得稅", "tax", N), ("淨利", "ni", N),
-       ("non-GAAP 淨利", "ni_ng", N), ("稀釋股數", "sh", "0.0000"), ("EPS（GAAP 稀釋）", "eps", N), ("non-GAAP EPS", "eps_ng", N), ("每股股利", "dps", N), ("股利總額", "div", N),
+       ("non-GAAP 淨利", "ni_ng", N), ("稀釋股數", "sh", "0.0000"), ("EPS（GAAP 稀釋）", "eps", N), ("non-GAAP EPS", "eps_ng", N), ("買回可用現金（FCFF＋股票薪酬 − 稅後淨利息 − 股利）", "bbcash", N), ("買回金額", "bbk", N), ("股票薪酬發行股數（十億股）", "iss", "0.0000"), ("每股股利", "dps", N), ("股利總額", "div", N),
        ("折舊攤銷", "da", N), ("資本支出", "cx", N), ("營運資金增加", "dnwc", N), ("NOPAT", "nopat", N), ("無槓桿自由現金流 FCFF", "fcff", N),
        ("收支（FCFF − 稅後淨利息 − 股利）", "gate", N)]
 PR = {}
@@ -283,7 +283,7 @@ vrow(16, "ev", "企業價值 EV", D3("ev"), N)
 vrow(17, "nc", "＋淨現金與投資（現金＋有價證券＋非上市權益投資 − 債務 − 租賃）", [V["nc"], V["nc"], V["nc"]], N, "資產負債表日 2026-09-27")
 vrow(18, "stub", "＋Stub 期 FCFF（資產負債表日 → 評價日）", D3("stub"), N, "＝FY2027 FCFF × stub_frac")
 vrow(19, "ncvd", "淨現金滾到評價日（＝淨現金與投資＋stub FCFF − stub 期股利）", D3("nc_vd"), N)
-vrow(20, "sh", "評價用稀釋股數", [I["sh_v"]] * 3, "0.000", "十億股")
+vrow(20, "sh", "評價用稀釋股數（含 Amazon 認股權證，庫藏股法）", [O["sh_val"]] * 3, "0.0000", "十億股；＝sh_v＋amzn_w × MAX(0, 1 − 履約價 ÷ 股價)")
 vrow(21, "psvd", "DCF 情境每股價值（評價日）", D3("ps_vd"), N)
 vrow(22, "ps12", "DCF 情境價值推到 12 個月後（×（1＋ke）^t_tgt − 期間股利）", D3("ps12"), N)
 vrow(23, "tvsh", "  其中：終值現值占 EV", D3("tvsh"), P1)
@@ -295,12 +295,12 @@ for j, h in enumerate(["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "�
 PEERS = [("pe_mtk", "聯發科（手機 SoC、ASIC）", "2454.TW", "是", "手機晶片直接對手；2027 年手機與智慧邊緣仍約占營收一半，但客製晶片占比升高，倍數已含一部分 AI 期待"),
          ("pe_nxpi", "NXP（車用、IoT）", "NXPI", "是", "車用、工業與行動占營收約九成，對應高通的成長線"),
          ("pe_avgo", "Broadcom（客製晶片、連網、射頻）", "AVGO", "是", "無線連網、射頻、客製晶片都和高通直接競爭；但 AI 已占營收大半、成長快很多，是三家裡最勉強的一家"),
-         ("pe_arm", "Arm（授權、CPU；只列對照）", "ARM", "否", "收授權費與權利金、不賣晶片，只對應高通約占營收 13% 的授權業務；倍數約 73 倍"),
+         ("pe_arm", "Arm（授權、CPU；只列對照）", "ARM", "否", "收授權費與權利金、不賣晶片，只對應高通約占營收 13% 的授權業務；倍數約 65 倍"),
          ("pe_amd", "AMD（資料中心推論、PC；只列對照）", "AMD", "否", "重疊只有 PC 與剛起步的資料中心推論；2027 年營收預期增加六到八成；AMD 模型又把高通列為同業，互相引用")]
 for i, (k, nm, tk, inc, why) in enumerate(PEERS):
     rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"{'C' if inc == '是' else 'H'}{rr_}", I[k], "0.00"); text(VA, rr_, 4, m.rows[IR[k] - 4]["date"]); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"]); text(VA, rr_, 6, inc); text(VA, rr_, 7, why)
 vrow(34, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "聯發科、NXP、Broadcom 三家中位數（v0.2；前版五家）；缺：Samsung System LSI、Apple 自研晶片部門（非獨立掛牌）、MediaTek 以外的手機 SoC（收盤檔無）")
-vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；non-GAAP；＝0.75 × FY2028＋0.25 × FY2029）", [V["feps"]], N, "目標時點 2027-12-31 起算的 12 個月")
+vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；non-GAAP；＝w28 × FY2028＋（1 − w28）× FY2029）", [V["feps"]], N, f"目標時點＝股價日＋12 個月，再往後 12 個月；w28＝FY2028 剩餘天數 ÷ 365＝{O['w28'].v:.3f}（由股價日自動算）")
 vrow(36, "comp", "Comparable 目標價（市場主流同業法）", [V["comp"]], N, "同業中位數 × 前瞻 EPS（未調整，不進加權）")
 text(VA, 37, 1, "  各情境前瞻 EPS（A／B／C）"); [put(VA, f"{c}37", V["S"][s]["feps"], N) for c, s in zip("BCD", SC)]
 text(VA, 39, 1, "0.5 相對倍數調整（Comparable 目標倍數＝同業中位數 × 本公司 10 年相對同業的前瞻 P/E 比；tools/relative_multiple.py 同法）", True)
@@ -419,7 +419,7 @@ RM.update(SE_ROWS=SE_ROWS, SE_END=SE_END, H0=H0)
 
 # ───────── Coord ─────────
 CO = sheet("Coord")
-text(CO, 1, 1, "Coord — 讀取的上游層級（AI 算力：Siliconomics v0.24 快照；只讀）", True)
+text(CO, 1, 1, "Coord — 讀取的上游層級（AI 算力：Siliconomics " + SNV + " 快照；只讀）", True)
 text(CO, 3, 1, "讀取項目：SIF_DeployGW_Base（CY2026–CY2029 部署 GW）、SIF_ITCapexPerGW（每 GW AI IT 資本支出）→ In 頁 gw_*、cgw_*；建置時逐值核對快照。")
 text(CO, 4, 1, "用途：資料中心營收＝AI IT 資本支出 × 高通份額。份額是本模型假設（Assumed），不是 Siliconomics 的值；高通不在 Siliconomics 的加速器顆數清單內。")
 text(CO, 5, 1, "另一側讀數（Wattonomics 換算，SIF_DeployGW_AltRatio）：本版不做兩讀數目標價，只列為 Sens 一案（資料中心營收 FY2027–FY2029 乘讀數比）。")
@@ -439,8 +439,8 @@ for i, (a_, b_) in enumerate([
     ("Fierce Network：Apple 專利授權續約", "https://www.fierce-network.com/wireless/qualcomm-renews-patent-license-deal-apple"),
     ("fourweekmba：FY2027 資料中心指引（轉述法說）", "https://fourweekmba.com/ai-qualcomm-guides-data-center-sales-to-7b-pace-2-7x-its-q1/"),
     ("stockanalysis：QCOM 統計與預測頁", "https://stockanalysis.com/stocks/qcom/statistics/ ；https://stockanalysis.com/stocks/qcom/forecast/"),
-    ("stockanalysis：同業統計頁（ARM）與預測頁（AVGO）", "https://stockanalysis.com/stocks/<代號>/statistics/"),
-    ("Siliconomics v0.24 快照", "siliconomics/data/siliconomics_snapshot_v0.24.json"),
+    ("stockanalysis：同業預測頁（2454.TW、ARM、AVGO）", "https://stockanalysis.com/stocks/<代號>/forecast/"),
+    (f"Siliconomics {SNV} 快照", f"siliconomics/data/siliconomics_snapshot_{SNV}.json"),
     ("Bloomberg 前瞻 P/E 年度窗口中位數", "tools/data/fwd_mult_hist.csv"),
     ("收盤價", "markets/invest_map/data/closes_extra_20261221_b1.csv"),
     ("美國 10 年期公債殖利率", "software_ai/data/market_params_20261218.json")], 3):
@@ -471,11 +471,11 @@ SBv = S["B"]
 _cs = lambda pre: [o for o in SJ['cases'] if o['group'].startswith(pre)][0]
 top3 = sorted([g for g in groups.items() if all(x["kind"] != "估值" for x in g[1].values())], key=lambda kv: -max(abs(x["rel"]) for x in kv[1].values()))[:3]
 README = [
-    f"Qualcomm（QCOM）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable（相對倍數調整後）{f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（部署 GW、每 GW IT 資本支出）。",
+    f"Qualcomm（QCOM）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable（相對倍數調整後）{f2(V['comp_adj'].v)}。讀 Siliconomics {SNV}（部署 GW、每 GW IT 資本支出）。",
     "命題與核心問題",
     "(1) 對上投資主軸：算力硬體段多為中性偏空（靠出貨量）。高通的資料中心推論是新進者、規模小（FY2026 非報導分部營收 4.76 億美元、稅前虧損 6.07 億美元）；手機是成熟市場，Apple 改用自研數據機是確定的逆風；車用與邊緣 AI（含自駕與機器人）是成長線。核心問題：資料中心推論與車用能否抵銷手機與 Apple 的流失。",
     f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是共識前瞻 P/E {I['pe_own'].v:.2f} 倍，同業中位數 {V['peer_med'].v:.2f} 倍，高通 10 年來一直比同業便宜（比值 {V['rm'].v:.2f}）。模型基準 FY2027 營收 {f2(SBv['rev'][2027].v)}、non-GAAP EPS {f2(SBv['eps_ng'][2027].v)}（共識 {I['cons_eps27'].v:.2f}）；FY2029 non-GAAP EPS {f2(SBv['eps_ng'][2029].v)}，低於公司目標 18 美元以上——差在資料中心份額（基準 FY2029 {f2(SBv['dc'][2029].v)} 十億美元，公司 15 以上）與 IoT（基準 {f2(SBv['io'][2029].v)}，公司 14 以上）。資料中心份額沒有實證，標 [Assumed]。",
-    f"(3) 上檔空間：DCF（股票薪酬視為費用、WACC {V['wacc'].v * 100:.1f}%）只有 {f2(V['dcf_tp'].v)} 美元；同業法 {f2(V['comp_adj'].v)}。各半得 {f2(V['tp'].v)}（{pc(V['up'].v)}），{V['rate'].v}。目標倍數 {(V['peer_med'] * V['rm']).v:.1f} 倍，接近高通現在的 {I['pe_own'].v:.1f} 倍與十年中位數 {I['h10_own'].v:.1f} 倍，所以同業法不再把高通當 AI 晶片股。離放空界線（{f2(I['px'].v * 0.75)}）只差 {(V['up'].v + 0.25) * 100:.1f} 個百分點：各種同業名單下，加回 Arm、AMD 是 {f2(_cs('同業比較法：同業加回 Arm、AMD')['tp'])}（{_cs('同業比較法：同業加回 Arm、AMD')['rate']}）、只去掉 AMD 是 {f2(_cs('同業比較法：同業加回 Arm（')['tp'])}（{_cs('同業比較法：同業加回 Arm（')['rate']}）、再去掉 Broadcom 是 {f2(_cs('同業比較法：同業再去掉 Broadcom')['tp'])}（{_cs('同業比較法：同業再去掉 Broadcom')['rate']}）。",
+    f"(3) 上檔空間：在門檻上。加權目標價 {f2(V['tp'].v)}（{pc(V['up'].v)}），規則上是{V['rate'].v}，但離放空界線（{f2(I['px'].v * 0.75)}）只差 {abs(V['up'].v + 0.25) * 100:.1f} 個百分點，放空與中立都站得住，不宜單獨作為方向依據。DCF（股票薪酬視為費用、WACC {V['wacc'].v * 100:.1f}%）{f2(V['dcf_tp'].v)}、同業法 {f2(V['comp_adj'].v)}，各半。目標倍數 {(V['peer_med'] * V['rm']).v:.1f} 倍，高通現在 {I['pe_own'].v:.1f} 倍、十年中位數 {I['h10_own'].v:.1f} 倍。各種讀法：" + "、".join(f"{n} {f2(_cs(k)['tp'])}（{_cs(k)['rate']}）" for n, k in (("同業加回 Arm、AMD", "同業比較法：同業加回 Arm、AMD"), ("只去掉 AMD", "同業比較法：同業加回 Arm（"), ("只去掉 Arm", "同業比較法：同業加回 AMD（"), ("再去掉 Broadcom", "同業比較法：同業再去掉 Broadcom"), ("每年股數淨減 2.5%（前版）", "買回：每年股數淨減 2.5%"), ("照公司 FY2027 資料中心與 IoT 說法", "公司說法："))) + "。",
     "重點觀察",
     f"1. 手機（含 Apple）FY2026 {f2(H['hs'][2026].v)} → 基準 FY2027 {f2(SBv['hs'][2027].v)} 十億美元：Apple 晶片營收假設由 {f2(I['ap_fy26'].v)} 降到 {f2(SBv['ap'][2027].v)}，非 Apple 手機受記憶體漲價影響年減 {abs(I['hs_g27_B'].v) * 100:.0f}%。",
     f"2. 非手機（車用＋IoT＋資料中心）FY2026 {f2((H['au'][2026] + H['io'][2026] + H['nonrep'][2026]).v)} → 基準 FY2027 {f2((SBv['au'][2027] + SBv['io'][2027] + SBv['dc'][2027]).v)}（公司說年增 60% 以上）；FY2029 {f2((SBv['au'][2029] + SBv['io'][2029] + SBv['dc'][2029]).v)}（公司目標 40 以上）。",
@@ -489,6 +489,8 @@ README = [
     "D4（2026-12-21）：Apple FY2026 晶片營收 65 億美元為推論（兩大客戶各占 22%、20% 扣 QTL 權利金），公司未揭露，標 [Assumed]，Sens 5.5／7.5。",
     f"D5（2026-12-21，獨立核對後修正）：β 改用自算產業 β（US 半導體 β_u 1.884，依市值 D/E 重新加槓桿＝2.025）；rf 改 2026-12-18 美國 10 年期公債 4.98%；WACC 14.25%、DCF 60.84、加權目標價 192.67（v0.1.0 當時值）。同業名單案例的相對倍數調整改用同一份名單。遞延稅資產（FY2026 備抵迴轉 57 億美元）未計入估值橋（同專案其他美股模型），計入約每股 +4–5 美元。細節見 qualcomm/README.md 決策紀錄。",
     "D12（2026-12-25，v0.2）：同業前瞻 P/E 全部換成財報後共識；基準名單由五家改三家（聯發科、NXP、Broadcom）。理由是營收組合與成長率：Arm 不賣晶片、只對應授權業務；AMD 重疊小、成長快很多，且兩個模型互列同業。前版五家在換價前的中位數恰好就是 AMD 一家。Broadcom 也有 AI 占比過高的問題，留下是因為它在連網、射頻、客製晶片與高通直接競爭，而且只剩兩家時中位數等於平均、歷史倍數調整只靠聯發科一家；去掉它評等會變放空，已並列。",
+    f"D13（2026-12-25，v0.2 第二輪）：買回改由模型自己的自由現金流負擔。前版「每年股數淨減 2.5%」一年約需 88 億美元，超過可用現金；改為買回金額＝可用現金（FCFF＋股票薪酬 − 稅後淨利息 − 股利）× bb_pay，均價＝現價 × bb_px，再加回股票薪酬發行的股數。基準 FY2027–FY2029 買回 {f2(S['B']['bbk'][2027].v)}、{f2(S['B']['bbk'][2028].v)}、{f2(S['B']['bbk'][2029].v)} 十億美元，股數 {S['B']['sh'][2026].v:.3f} → {S['B']['sh'][2029].v:.3f} 十億股。",
+    "D14（2026-12-25）：Amazon 認股權證（含未歸屬）以庫藏股法計入評價股數，因為模型的資料中心營收可能含 Amazon 訂單；同業法的權重改由股價日自動推算；高通與聯發科的前瞻 EPS 換成專案共用值；Broadcom 留在名單但屬最勉強的一家，拿掉的結果並列。",
     "整合待辦（由主持者整合；本版沒有改共用檔）：見 qualcomm/README.md 最後一節。",
 ]
 for i, t in enumerate(README, 1):

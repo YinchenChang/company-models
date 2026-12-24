@@ -53,8 +53,8 @@ meta_gw,6,GW,Interested-party,,,AMD 2026-02-24 新聞稿（8-K EX-99.1）,,Meta�
 anth_gw,2,GW,Interested-party,,,https://www.sec.gov/Archives/edgar/data/2488/000000248826000121/q22026991.htm；MarketBeat 摘要,,Anthropic：最多 2 GW MI450（首 1 GW 自 2027 上半年）,—,source
 orcl_u,0.05,百萬顆,Interested-party,,,Oracle 2025-10-14 新聞稿（oracle.com）,,Oracle：首批 5 萬顆 MI450（2026 第三季起，2027 起擴大）,Oracle 為交易對手,
 p355,23,US$K,Interested-party,20,25,HSBC 約 $23K（自 $25K 下修；finviz 轉述）,,MI355X 每顆售價（HSBC）,其他報導 $20–25K,
-cons_rev26,51.0,US$B,Interested-party,48.3,52.7,stockanalysis.com（2026-10-23）,,共識 FY2026 營收（S&P Global，48 位）,另一來源 tickflow（2026-10-24）47.15，可能較舊,
-cons_eps26,7.59,US$,Interested-party,7.0,8.2,stockanalysis.com（2026-10-23）,,共識 FY2026 non-GAAP EPS,tickflow 6.81,
+cons_rev26,52.2,US$B,Interested-party,50.3,56.0,https://stockanalysis.com/stocks/amd/forecast/（2026-12-10 更新，財報後）,,共識 FY2026 營收（S&P Global）,前值 51.0（2026-10-23，財報前）,
+cons_eps26,8.08,US$,Interested-party,7.85,8.72,https://stockanalysis.com/stocks/amd/forecast/（2026-12-10 更新，財報後）,,共識 FY2026 non-GAAP EPS,前值 7.59（2026-10-23，財報前）,
 cons_rev27,96.0,US$B,Interested-party,80.7,120.3,https://finance.yahoo.com/quote/amd/analysis/（2026-12-24 查；頁面沒有日期，2026 年 8.09 已是財報後水準）,,共識 FY2027 營收,50 位分析師；前值 89.17（2026-10-23，財報前）,
 cons_eps27,17.65,US$,Interested-party,14.5,23.7,https://finance.yahoo.com/quote/amd/analysis/（2026-12-24 查；頁面沒有日期，2026 年 8.09 已是財報後水準）,,共識 FY2027 non-GAAP EPS,49 位分析師；Motley Fool 2026-12-12 引 17.61；前值 15.76（財報前）,
 cons_eps28,20.0,US$,Interested-party,14.41,,ts2.tech 2026-07-30 轉述 Motley Fool（二手）,,共識 FY2028 EPS（約 $20）,低＝tickflow 四季合計 14.41,
@@ -64,9 +64,9 @@ tp_g,0.04,%,Assumed,,,Andy 可改（工作單 2026-10-25）,,PL 延伸期營收�
 tp_gd,0.02,pt,Assumed,,,工作單 2026-10-25：A＝tp_g＋2pt、C＝tp_g−2pt,,延伸期 A／C 情境長期成長相對 tp_g 的差（A＋、C−）,—,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 50／50）,,目標價中 DCF 的權重（其餘為 Comparable）,Sens 頁 0.3／0.7,
 nm10_k,0.8,x,Assumed,,,工作單：找不到十年平均用最後一年 × 0.8。本模型為 non-GAAP 口徑；同口徑十年淨利率：未找到,,延伸期 C 情境淨利率目標＝FY2029 淨利率 × 本係數（同口徑十年平均未找到）,參考：GAAP 十年平均 7.10%（valueinvesting.io 2016–2025：−11.63%、−0.63%、5.20%、5.07%、25.50%、19.24%、5.59%、3.77%、6.36%、12.51%），含 Xilinx 攤銷，口徑不同不採,
-cons_tp,637.61,US$,Interested-party,,,stockanalysis.com（55 位分析師平均，2026-10-25 頁面；現價為 10-23 收盤）,,市場共識目標價（賣方平均）,賣方有目標價誘因；只作對照，不進目標價,
+cons_tp,646.19,US$,Interested-party,,,https://stockanalysis.com/stocks/amd/forecast/（54 位分析師平均，2026-12-10 更新，財報後；中位數 650）,,市場共識目標價（賣方平均）,賣方有目標價誘因；只作對照，不進目標價；前值 637.61（2026-10-25 頁面）,
 beta_u,1.884,x,Analogy,1.584,2.184,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS）無槓桿 β 中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500 迴歸，Hamada 去槓桿、現金修正）2.32 → Blume 調整 1.884（Andy 2026-11-05 22:55）,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Sens 低／高改為 β_u ∓ beta_du（v0.4.2）；取代 Damodaran 美國 Semiconductor 1.50（v0.4）,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.4.1 的 beta_u 低／高欄（中位數 × 0.8 再 Blume／中位數未調整）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 sbc_rev,=(h_sbc_q425+h_sbc_9m26)/(h_rev_q425+h_rev_9m26),%,Derived,=h_sbc_9m26/h_rev_9m26,=(h_sbc_24/h_rev_24+h_sbc_25/h_rev_25+h_sbc_9m26/h_rev_9m26)/3,"股票薪酬 ÷ 營收，最近四季（4Q25–3Q26）：(486＋1,513) ÷ (10,270＋35,166)（US$M；公司 4Q25 新聞稿、AMD 8-K 2026-11-03（2026 前三季現金流量表）；Hist 頁）",,股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排除股票薪酬，標準版 DCF 視為費用）,原則 35（v0.4.6）：比率以最近四季實績為起點、全期持平；低＝2026 前三季、高＝FY2024–2026 前三季三期平均（v0.4.5 以前的基準）。客戶認股權證的非現金影響不另扣，以股數稀釋計（w_val）,low;value;high;source;source2
-gm_fl,0.0,%,Interested-party,0.52,0.55,AMD Q3 2026 法說（2026-11-03）公司逐字稿 https://d1io3yog0oux5.cloudfront.net/_3fb1e66d3f389cfdf6714a51b15b1f92/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf：財務長說 2027 年毛利率由資料中心 AI 與伺服器的占比決定、目前沒有能見度，第四季（指引約 55%）「is a good benchmark」,2026-12-24,毛利率下限（FY2027–29；基準 0＝不設，只給敏感度用）,公司沒有給 2027 年毛利率數字；本模型由 HBM 漲價推得約 49%，低於公司的參考點。設 0.55＝照公司參考點，0.52＝兩者之間,
+gm_w,0.5,x,Assumed,0.0,1.0,兩個讀法的中間。高＝公司參考點：AMD Q3 2026 法說（2026-11-03）逐字稿 https://d1io3yog0oux5.cloudfront.net/_3fb1e66d3f389cfdf6714a51b15b1f92/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf，財務長說 2027 年毛利率由資料中心 AI 與伺服器的占比決定、目前沒有能見度，第四季（指引約 55%）「is a good benchmark」。低＝模型由 HBM 單價加倍、AMD 吸收一半推得（約 49%）,2026-12-24,毛利率往公司參考點靠攏的比重（FY2027–29；0＝全用模型推得值，1＝全用公司參考點）,"採用毛利率＝推得值＋比重 × MAX(0, 參考點 q4_gm − 推得值)；0.5 使 FY2027 約 52%（49%–55%），FY2028、FY2029 用同一比重接各年 HBM 價格推得的值。HBM 相關的敏感度因此只有一半會反映到毛利率",
