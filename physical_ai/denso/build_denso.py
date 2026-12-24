@@ -194,12 +194,12 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 
 sec("G. 同業前瞻 P/E（2026-11-20 收盤 ÷ 該同業在本專案個股模型 README 所列情境 B FY2027 EPS；Comparable 乘電裝目標時點之後 12 個月的 EPS）")
 HKD = 7.8426
-PEERS = [("pe_mobis", "現代摩比斯 012330.KS（韓國 Tier 1）", "323000", "41131", 323000.0 / 41131.0, "physical_ai/hyundai_mobis/README.md 標準損益表 EPS FY2027 41,131 韓元（12 月期）", "K-IFRS"),
-         ("pe_nexteer", "耐世特 1316.HK（轉向 Tier 1）", "4.18", "(0.0576*7.8426)", 4.18 / (0.0576 * HKD), "physical_ai/nexteer/README.md EPS FY2027 0.0576 美元 × 收盤檔 HKD=X 7.8426（12 月期）", "IFRS"),
-         ("pe_schaeffler", "舍弗勒 SHA0.DE（軸承與動力 Tier 1）", "4.83", "0.56", 4.83 / 0.56, "physical_ai/schaeffler/README.md EPS FY2027 0.56 歐元（12 月期）", "IFRS"),
-         ("pe_bethel", "伯特利 603596.SS（線控制動與 ADAS）", "17.66", "1.2234", 17.66 / 1.2234, "physical_ai/bethel/README.md 情境 B EPS FY2027 1.22 元（模型值 1.2234（轉增後股本；收盤檔 2026-11-10 轉增後價格）", "中國會計準則"),
+PEERS = [("pe_mobis", "現代摩比斯 012330.KS（韓國 Tier 1）", "323000", "42629", 323000.0 / 42629.0, "physical_ai/hyundai_mobis/README.md（v0.2）情境 B EPS FY2027 42,629 韓元（12 月期；股份收購後股數）", "K-IFRS"),
+         ("pe_nexteer", "耐世特 1316.HK（轉向 Tier 1）", "4.18", "(0.0576*7.8426)", 4.18 / (0.0576 * HKD), "physical_ai/nexteer/README.md（v0.2）EPS FY2027 0.0576 美元 × 收盤檔 HKD=X 7.8426（12 月期）", "IFRS"),
+         ("pe_schaeffler", "舍弗勒 SHA0.DE（軸承與動力 Tier 1）", "4.83", "0.3826", 4.83 / 0.3826, "physical_ai/schaeffler/README.md（v0.2）情境 B EPS FY2027 0.383 歐元（12 月期；已扣每年 1.5 億歐元特殊項目，屬重組期低基期，倍數偏高）", "IFRS"),
+         ("pe_bethel", "伯特利 603596.SS（線控制動與 ADAS）", "17.66", "1.3321", 17.66 / 1.3321, "physical_ai/bethel/README.md（v0.2）情境 B EPS FY2027 1.33 元（模型值 1.3321，轉增後股本；收盤檔 2026-11-10 轉增後價格）", "中國會計準則"),
          ("pe_tuopu", "拓普 601689.SS（底盤與熱管理）", "48.11", "1.71", 48.11 / 1.71, "physical_ai/tuopu 個股模型 v0.2 情境 B EPS FY2027 1.71 元", "中國會計準則"),
-         ("pe_mbly", "Mobileye MBLY（視覺 ADAS）", "4.57", "0.45", 4.57 / 0.45, "physical_ai/mobileye/README.md 調整後 EPS FY2027 0.45 美元（Non-GAAP，不扣股票報酬）", "US GAAP 調整後")]
+         ("pe_mbly", "Mobileye MBLY（視覺 ADAS）", "4.57", "0.45", 4.57 / 0.45, "physical_ai/mobileye/README.md（v0.2）調整後 EPS FY2027 0.45 美元（Non-GAAP，不扣股票報酬；該模型自己的同業比較已改為扣股票報酬）", "US GAAP 調整後")]
 for k, lab, p, e, _v, src, acc in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, f"={p}/{e}", None, "Derived", f"2026-11-20 收盤 {p}（{YCL}）÷ 模型情境 B EPS（{src}）",
         f"分母口徑：本專案模型情境 B FY2027 EPS（不是賣方共識）；會計口徑：{acc}；同業 12 月期 FY2027＝現價之後 12 個月；電裝用目標時點之後 12 個月", OWN)
@@ -214,6 +214,7 @@ PEERS = [(k, lab, p, e, v * _PX.get(_SYM[k], float(p)) / float(p), src, acc) for
 if "HKD=X" in _PX: PEERS = [(k, lab, p, e, v * HKD / _PX["HKD=X"] if k == "pe_nexteer" else v, src, acc) for k, lab, p, e, v, src, acc in PEERS]
 PEV = [v for _k, _l, _p, _e, v, _s, _a in PEERS if _k != "pe_mbly"]   # Mobileye：Non-GAAP 口徑不同，不進中位數
 PE_MED = statistics.median(PEV)
+PE_9 = statistics.median(PEV + [39700 / 4500, 9.01, 7.25, 11.28])   # 只供敏感度：另加的四家取自摩比斯、耐世特模型 In 頁（資料商頁面值，2026-10-27 到 12-18，不隨每週換價）
 inp("pe_med", "同業前瞻 P/E 中位數（5 家；進 Comparable；Mobileye 口徑不同不進）", "x", round(min(PEV), 2), "=MEDIAN(" + ",".join(k for k, *_ in PEERS if k != "pe_mbly") + ")", round(max(PEV), 2), "Derived",
     "5 家中位數（本專案已有模型、收盤檔有 2026-11-20 報價的汽車零件與 ADAS 同業）。報價日未取得（收盤檔無 2026-11-20 報價，不納入中位數）：愛信 7259、豐田自動織機 6201、小糸 7276、Continental／Aumovio、Aptiv、Magna、Valeo；Bosch 未上市。Nidec 6594 有報價但以馬達為主，不列為汽車零件同業",
     "低＝同業最低；高＝同業最高；少於約 8 家不做迴歸；Mobileye 用 Non-GAAP 調整後 EPS（不扣股票報酬），與其他同業口徑不同，只列對照、不進中位數")
@@ -815,6 +816,7 @@ def main():
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
     for tag, d_, st_, k_, ov_ in (("beta_peer", "只用同業五家的 β", f"beta＝{BETA_P:.4g}", "beta", {"beta": BETA_P}),
+                                  ("pe_9", "同業擴到九家（另加 HL 萬都、BorgWarner、Aptiv、捷太格特）", f"pe_med＝{PE_9:.4g}", "pe_med", {"pe_med": PE_9}),
                                   ("beta_own", "只用電裝自身的 β", f"beta＝{BETA_OWN:.4g}", "beta", {"beta": BETA_OWN}),
                                   ("opm_beta", "FY2030 營業利益率 7.5%（情境 B）且 β 1.12（組合案）", "opmt_B＝0.075、beta＝1.12", "opmt_B、beta", {"opmt_B": 0.075, "beta": 1.12})):
         jobs.append((tag, ov_)); meta.append((tag, d_, st_, k_))
@@ -880,6 +882,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
     _d = lambda k: (inv(k) if hasattr(inv(k), "strftime") else openpyxl.utils.datetime.from_excel(inv(k))).strftime("%Y-%m-%d")
     PXD, TPD = _d("px_date"), _d("tp_date")
     cM = next(c for c in sens["cases"] if c["key"] == "tv_mult_now")
+    c9 = next(c for c in sens["cases"] if c["drv"].startswith("同業擴到九家"))
     big = sorted(sens["cases"], key=lambda c: -abs(c["tp"] / sens["base"]["tp"] - 1))[:8]
     rv = "\n".join(f"| {r['label']} | `{r['key']}` | {r['val'] if isinstance(r['val'], str) else format(r['val'], '.4f')} | {r['base']:.4g} | {r['note']} |" for r in revs)
     def yr(s, k, fmt="{:,.1f}", ys=range(2023, 2033)):
@@ -920,7 +923,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - **官方報告分部是地區別**（日本、北米、欧州、アジア、その他）；預測改用公司固定揭露的七個製品別營收（有報「製品別売上収益」），地區分部只作 FY2025 實績對帳，沒有逐年預測。製品別與子列都沒有揭露利益，利益率在全公司層級建模。
 - **未找到**：FY2023 的製品別營收與無形資產取得（FY2023 FCFF 不計）；FY2024 的地區別營收；ADAS 與 FA 的實績營收（只有公司說明值）、利益與客戶別；營運資金逐年明細；受限現金餘額（未單列）；上市持股的取得成本（出售稅負以三成計）；賣方逐年共識 EPS。
 - **持有股權是承重項**：其他金融資產（以股權為主）＝非流動 1,750.5 扣衍生性資產與組成不明約 50（十億日圓，2026-09-30；2026-03-31 上市 1,515.2、其中豐田汽車 1,431.2，非上市約 254 按帳面計入）以 {inv('inv_k'):.0%} 計入，每股 {g(f"B{VR['invps']}"):,.0f} 日圓，只在 DCF 腿；評價日之後的股價變動未追蹤。
-- **同業倍數**：{peers}（中位數 {inv('pe_med'):.2f} 倍；Mobileye 為 Non-GAAP 調整後 EPS，口徑不同，只列對照、不進中位數）。分子 {PXD} 收盤，分母為各同業在本專案個股模型 README 所列情境 B FY2027 EPS（同口徑、同期間；不是賣方共識）；同業多為 12 月期，電裝用目標時點之後 12 個月（FY2027 約四分之一、FY2028 約四分之三），兩邊都是往後一年。報價日未取得、未納入中位數：愛信 7259、豐田自動織機 6201、小糸 7276、Continental／Aumovio、Aptiv、Magna、Valeo（收盤檔無 2026-11-20 報價）；Bosch 未上市。日系同業缺席，Comparable 腿以韓、港、德、中同業定價。相對倍數係數 1.00（未調整）。
+- **同業倍數**：{peers}（中位數 {inv('pe_med'):.2f} 倍；Mobileye 為 Non-GAAP 調整後 EPS，口徑不同，只列對照、不進中位數）。分子 {PXD} 收盤，分母為各同業在本專案個股模型 README 所列情境 B FY2027 EPS（同口徑、同期間；不是賣方共識）；同業多為 12 月期，電裝用目標時點之後 12 個月（FY2027 約四分之一、FY2028 約四分之三），兩邊都是往後一年。**中位數由舍弗勒一家決定**：它的 FY2027 盈餘扣了重組與特殊項目，倍數偏高；另加 HL 萬都、BorgWarner、Aptiv、捷太格特擴到九家時，中位數約 11 倍，加權目標價 {f0(c9['tp'])} 日圓（{pc(c9['up'])}）、{c9['rt']}（四家為 10 月 27 日到 12 月 18 日的頁面值，不隨每週換價，所以只作敏感度）。報價日未取得、未納入中位數：愛信 7259、豐田自動織機 6201、小糸 7276、Continental／Aumovio、Aptiv、Magna、Valeo（收盤檔無 2026-11-20 報價）；Bosch 未上市。日系同業缺席，Comparable 腿以韓、港、德、中同業定價。相對倍數係數 1.00（未調整）。
 - **公司見通し EPS 口徑**：短信 149.74 日圓以期中平均股數計；本模型 FY2026 EPS 以 2026-09-30 股數計為 {P[f"F{B_['eps']}"].value:,.1f} 日圓。2026-10-30 起的買回（上限 2,000 億日圓）不扣股數也不扣現金。
 - DCF：WACC {D['B7'].value*100:.2f}%、永續成長率 {D['B8'].value*100:.2f}%；情境 B 終值占企業價值 {g(f"B{VR['tvb']}")*100:.0f}%。β {inv('beta'):.3f}＝電裝自身（0.742）與同業倍數同一組五家中位數（1.241）的中位數；只用自身時為 v0.1 的 0.742。**WACC 9% 時**（Sens `wacc_ovr`）：加權目標價 {f0(w9['tp'])} 日圓，估值評等 {w9['rt']}。
 - **終值倍數**：模型終值是 FY2032 年底次年稅後營業利益的 {D[f"B{DR['B']['mtv']}"].value:.1f} 倍（DCF 標準公式、RONIC＝WACC 的結果），現價隱含的同口徑倍數只有 {D[f"B{DR['B']['mnow']}"].value:.1f} 倍。終值若維持現在的倍數，加權目標價 {f0(cM['tp'])} 日圓（{pc(cM['up'])}）、{cM['rt']}。
@@ -1011,7 +1014,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/denso`、`python3 tools/company_html/check_company_html.py physical_ai/denso`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`python3 tools/model_governance/excel_names.py --check <xlsx>`。
 
 ## 版本紀錄
-- v0.2（2026-12-25）：修正紀錄——(1) β 由只用電裝自身，改為自身與同業倍數同一組五家的中位數；(2) 同業倍數改乘目標時點之後 12 個月的盈餘（原為 FY2027）；(3) 刪去已於 2026 年 4 月取下的羅姆收購提案風險；(4) 同業倍數清單改讀現行收盤，拓普每股盈餘改用其 v0.2 模型的 1.71 元（中位數不變）；(5) 敏感度的終值替代法改以現行收盤計上檔（原誤用 11 月 20 日收盤），並新增四案：只用同業 β、只用自身 β、利益率 7.5% 加 β 1.12、終值維持現價隱含倍數。11 月 20 日收盤 1,900 日圓時，舊版目標價 2,732、買進。
+- v0.2（2026-12-25）：修正紀錄——(1) β 由只用電裝自身，改為自身與同業倍數同一組五家的中位數；(2) 同業倍數改乘目標時點之後 12 個月的盈餘（原為 FY2027）；(3) 刪去已於 2026 年 4 月取下的羅姆收購提案風險；(4) 同業倍數清單改讀現行收盤，拓普每股盈餘改用其 v0.2 模型的 1.71 元；(5) 敏感度的終值替代法改以現行收盤計上檔（原誤用 11 月 20 日收盤），並新增四案：只用同業 β、只用自身 β、利益率 7.5% 加 β 1.12、終值維持現價隱含倍數。11 月 20 日收盤 1,900 日圓時，舊版目標價 2,732、買進。
+- v0.2（補修，12 月 25 日）：同業每股盈餘改讀摩比斯、舍弗勒、伯特利 v0.2（41,131→42,629 韓元、0.56→0.383 歐元、1.22→1.33 元；耐世特、Mobileye 數值不變）。五家中位數由耐世特的 11.0 倍移到舍弗勒的 14.2 倍，加權目標價由 2,649 日圓上升，評等同為買進；舍弗勒的倍數是重組期低基期撐高的，另加「同業擴到九家」一案（中位數回到約 11 倍）。
 - v0.1（2026-12-07）：初版。舊版成品移至 `dist/_待刪除/`。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

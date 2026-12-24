@@ -31,7 +31,7 @@ FRH1 = "公司 2026年度 第2四半期 決算補足資料（2026-10-29）https:
 MS = "MarketScreener KEYENCE 財務頁（共識 16 位；讀取 2026-11-20 收盤後）https://ca.marketscreener.com/quote/stock/KEYENCE-CORPORATION-105520876/finances/"
 KY = "株予報 kabuyoho.jp 6861 アナリスト頁（資料更新 2026-07-17）https://kabuyoho.jp/reportAnalyst?bcode=6861"
 SA = "stockanalysis.com statistics 頁"
-TRD = "traders.co.jp 個股頁（2026-11-16 收盤；經 physical_ai/fanuc v0.1.1 Val 頁同業表）"
+TRD = "traders.co.jp 個股頁（2026-11-16 收盤；經 physical_ai/fanuc v0.2 Val 頁同業表）"
 YCD = "Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv；分割調整後）"
 SPL = "physical_ai/data/closes2_20261109_20261120.csv.splits.txt（6861.T 2026-11-19 分割 5.0）"
 JGB10 = "日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 physical_ai/fanuc、harmonic_drive 同一取值，跨模型一致）"
@@ -119,7 +119,7 @@ inp("stub_frac", "Stub 期 FCFF 比例（2026-09-20 → 評價日 2027-03-20，F
 inp("stub_div", "Stub 期支付的股利（FY2026 中間 325 円 × 分割前流通股；2026-12 支付）", "¥B", None, "=325*(sh_iss-sh_trs)/1000", None, "Derived", ERH1 + "：中間配當 325 円（分割前）", "")
 inp("rf", "無風險利率（日本 10 年期國債）", "%", None, 0.02817, None, "Verified", JGB10, "與現價日相差逾 2 個交易日：逾期（跨模型一致，下次全面改版更新）")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
-inp("crp", "日本國家風險溢酬", "%", None, 0.0091, None, "Verified", "Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 Nabtesco v0.1.1 同值）", "")
+inp("crp", "日本國家風險溢酬", "%", None, 0.0091, None, "Verified", "Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 Nabtesco v0.2 同值）", "")
 inp("beta", "β（兩來源 Blume 調整後中位數）", "x", "=E{r}-0.3", "=MEDIAN(0.67*1.02+0.33,0.67*MEDIAN(1.48,1.14,1.70,0.85,0.83,0.98)+0.33)", "=E{r}+0.3", "Derived",
     SA + "：Keyence 5 年 β 1.02（2026-10-23）；同業 6 家 5 年 β 中位數 1.06（Cognex 1.48、Omron 1.14、Novanta 1.70、Hexagon 0.85、SMC 0.83、Fanuc 0.98）", "Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）")
 inp("g_cap", "永續成長率上限", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)", "")
@@ -167,7 +167,7 @@ inp("mcash", "本益比法是否把淨現金分開計（1＝是；0＝v0.1 舊�
 inp("y_nc", "同業淨現金的稅後收益率（把利息從同業 EPS 扣除用）", "%", 0.005, 0.01, 0.02, "Assumed", "Keyence 32 × 70% ÷ 3,194 ＝ 0.7%；SMC 22 × 72% ÷ 812 ＝ 2.0%（Derived）；其他同業未取得", "")
 inp("nc_na", "淨現金 ÷ 市值的調整：報價較舊的同業（Cognex、Hexagon）", "%", -0.1, 0.0, 0.1, "Assumed", "淨現金已取得（nc_cgnx、nc_hexa），但頁面是 10 月底、11 月中，給 ±10 個百分點區間", "")
 inp("nc_omron", "淨現金 ÷ 市值：omron", "%", None, "=-67.65/985.33", None, "Derived", "stockanalysis.com 統計頁 2026-12-17：現金 171.17、負債 238.82、市值 985.33（十億日圓）", "")
-inp("nc_novt", "淨現金 ÷ 市值：novt", "%", None, "=(149.2-829.8)/(101.99*42.709)", None, "Derived", "physical_ai/novanta v0.1 In 頁（2026-10-02）；市值以 2026-11-20 收盤為錨點、每週換價", "")
+inp("nc_novt", "淨現金 ÷ 市值：novt", "%", None, "=(149.2-829.8)/(101.99*42.709)", None, "Derived", "physical_ai/novanta v0.2 In 頁（2026-10-02）；市值以 2026-11-20 收盤為錨點、每週換價", "")
 inp("nc_smc", "淨現金 ÷ 市值：smc", "%", None, "=(689.169+46.678+76.636)/(55300*0.061566)", None, "Derived", "physical_ai/smc In 頁（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價", "")
 inp("g_smc", "FY2026→FY2027 EPS 成長：smc", "%", None, "=3972/3789.21-1", None, "Derived", "physical_ai/smc v0.2 情境 B FY2027 EPS 對公司 FY2026 財測（本庫模型，非共識）", "")
 inp("nc_fanuc", "淨現金 ÷ 市值：fanuc", "%", None, "=(787.085+55.401-7.611)/(5047*0.9249)", None, "Derived", "physical_ai/fanuc v0.2：現金與有價證券、政策持股、租賃負債（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價", "")

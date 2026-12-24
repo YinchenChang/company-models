@@ -733,8 +733,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
     for i, s_ in enumerate([AR25, AR24, Q326, NBD, K36, KUKA24, SA_MD, SA_HR, SA_GR, SA_PEER, GTHT, YCL, S_RF, S_CRP, Q3SEG, EPSC,
-                            L3 + "（下游取數、追蹤指標）", "physical_ai/map/profiles/000333.md（公司檔案；背景，數字未作依據）",
-                            "physical_ai/sanhua/build_sanhua.py（券商 2027E EPS 6.57 元的轉述來源，未查核）"], 1):
+                            L3 + "（下游取數、追蹤指標）", "physical_ai/map/profiles/000333.md（公司檔案；背景，數字未作依據）"], 1):
         SO.cell(i, 1, s_)
 
     # ---------------- README（工作表；文字由公式組字） ----------------

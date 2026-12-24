@@ -41,7 +41,7 @@ t_tgt,"=(tp_date-DATE(2027,3,31))/365",年,Derived,,,2027-03-31 → 目標時點
 rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與本專案 Nabtesco、哈默納科、Fanuc 模型同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
 crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與本專案日本個股同值）,,日本國家風險溢酬,,
-beta,"=MEDIAN(0.67*0.83+0.33,0.67*0.97+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,SMC 5 年 β 0.83；同業 8 家 5 年 β 中位數 0.97（Fanuc 0.98、安川 1.24、THK 0.76、哈默納科 0.96、Nabtesco 0.93、Nidec 1.07、Knorr-Bremse 1.11、ASSA ABLOY 0.82；stockanalysis.com，讀取 2026-11-16，取自 physical_ai/nabtesco/dist/20261123_Nabtesco個股模型_v0.1.1.xlsx In 頁 beta 列）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
+beta,"=MEDIAN(0.67*0.83+0.33,0.67*0.97+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,SMC 5 年 β 0.83；同業 8 家 5 年 β 中位數 0.97（Fanuc 0.98、安川 1.24、THK 0.76、哈默納科 0.96、Nabtesco 0.93、Nidec 1.07、Knorr-Bremse 1.11、ASSA ABLOY 0.82；stockanalysis.com，讀取 2026-11-16，取自 physical_ai/nabtesco/dist/20261225_Nabtesco個股模型_v0.2.xlsx In 頁 beta 列）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
 kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt；評價日無有息負債，WACC 權重為 0,,稅前負債成本,,
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
 ronic_sp,0.0,pt,Assumed,,0.05,DCF 標準規格第 3 節預設：RONIC＝WACC（新投資價值中性）,,RONIC − WACC,高 +5pt；「加自家報酬率差距的一半」列在 Sens。自家投入資本報酬率 FY2026 指引口徑約 16%、FY2025 實績約 10%，不足以支持更高的永續假設,
@@ -49,7 +49,7 @@ wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable 本益比）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 SMC 對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
 pe_med,"=MEDIAN(pe_keyence,pe_fanuc,pe_nab,pe_okuma,pe_dmg,pe_yask,pe_thk,pe_nidec)",x,Derived,,,8 家，等於約 8 家門檻，不做迴歸（第 10 節第 7 條）；兩種分母口徑（公司予想 5 家、賣方共識 3 家）混用，列為限制,,同業前瞻 P/E 中位數（8 家）,未取得：CKD 6407、Parker-Hannifin、Festo（未上市）等氣動同業報價（csv 無此檔）,
-pe_self,=px/g26_eps,x,Derived,,,"＝55,300 ÷ 3,789.21；physical_ai/fanuc/dist/20261123_發那科個股模型_v0.1.1.xlsx Val!D40 traders.co.jp 口徑 14.51（以 3,812 為分母），只作對照，不進模型",,SMC 現行前瞻 P/E（現價 ÷ FY2026 公司指引 EPS；只作對照，不進模型）,,source
+pe_self,=px/g26_eps,x,Derived,,,"＝55,300 ÷ 3,789.21；physical_ai/fanuc/dist/20261225_發那科個股模型_v0.2.xlsx Val!D40 traders.co.jp 口徑 14.51（以 3,812 為分母），只作對照，不進模型",,SMC 現行前瞻 P/E（現價 ÷ FY2026 公司指引 EPS；只作對照，不進模型）,,source
 cons_tp,88154,¥,Interested-party,,,"stockanalysis.com forecast 頁（2026-09-02 頁面；目標價 2026-08-13 更新；S&P Global）https://stockanalysis.com/quote/tyo/6273/forecast/：平均 88,154、中位數 88,000、低 78,500、高 100,000；評等 Buy",,賣方平均目標價（13 位；只作對照，不進模型）,中間決算前（2026-08-13 更新），只作歷史對照，不進模型,source
 cons_rev26,1070.0,¥B,Interested-party,,,stockanalysis.com forecast 頁（2026-09-02 頁面；目標價 2026-08-13 更新；S&P Global）https://stockanalysis.com/quote/tyo/6273/forecast/：平均 1.07 兆（13 位，兆日圓取一位小數）,,共識 FY2026 營收（只作對照，不進模型）,中間決算前，只作歷史對照，不進模型,source
 pai_sh,0.36,%,Assumed,0.25,0.45,公司 2027年3月期 第2四半期 決算説明資料（2026-11-13）https://www2.jpx.co.jp/disc/62730/140120261112575686.pdf：SMC 全球氣動份額 36%（FY2025，公司自稱，Interested-party）,,SMC 在機器人用氣動元件的份額,機器人末端與周邊氣動的份額未取得，以全球份額代、給區間；只作對照，不進模型,source
@@ -68,7 +68,7 @@ g_fanuc,=287.83/248.89-1,%,Derived,,,physical_ai/fanuc v0.2 情境 B EPS（本�
 nc_nab,=(85.115-43.323-13.418+33.971)/(3105*0.1139076),%,Derived,,,physical_ai/nabtesco v0.2 In 頁（2026-09-30）；本益比分母是母公司淨利，非支配股東權益不再扣；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：nab,,
 g_nab,=226.75/206.54-1,%,Derived,,,physical_ai/nabtesco v0.2 情境 B EPS（本庫模型，非共識）,,FY2026→FY2027 EPS 成長：nab,,
 nc_yask,=(66.083-109.302-16.042+7.58)/(3180*0.2594393),%,Derived,,,physical_ai/yaskawa v0.2 In 頁（2026-08-31）；非支配股東權益不扣，理由同上；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：yask,,
-nc_thk,=(120.845-149.828-9.505)/(4249*0.1120725),%,Derived,,,physical_ai/thk v0.1 In 頁（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：thk,,
+nc_thk,=(120.845-149.828-9.505)/(4249*0.1120725),%,Derived,,,physical_ai/thk v0.2 In 頁（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：thk,,
 nc_nidec,=(778.181-1028.631)/(1644*1.146307),%,Derived,,,physical_ai/nidec v0.3 In 頁（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：nidec,,
 pe_x_keyence,=pe_keyence*(1-nc_keyence)/(1+g_keyence*t_tgt)/(1-y_nc*pe_keyence*nc_keyence),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：keyence,原倍數分母是本期財測，換成前瞻 12 個月,
 pe_x_fanuc,=pe_fanuc*(1-nc_fanuc)/(1+g_fanuc*t_tgt)/(1-y_nc*pe_fanuc*nc_fanuc),x,Derived,,,＝原倍數 ×(1 − 淨現金比率) ÷(1＋EPS 成長 × 已進入下一年度的比例) ÷(1 − 利息占 EPS 比例),,扣淨現金、前瞻 12 個月本益比：fanuc,原倍數分母是本期財測，換成前瞻 12 個月,

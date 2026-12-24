@@ -32,7 +32,7 @@ DV = "資料商（立場：中立彙整，但來源為賣方或第三方）"
 L6 = "physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx"
 L4 = "physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx"
 HWX = "physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx"
-HDX = "physical_ai/harmonic_drive/dist/20261123_哈默納科個股模型_v0.1.1.xlsx"
+HDX = "physical_ai/harmonic_drive/dist/20261224_哈默納科個股模型_v0.2.xlsx"
 
 ROWS = []
 def sec(t): ROWS.append(("sec", t))

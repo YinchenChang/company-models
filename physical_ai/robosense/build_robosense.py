@@ -2,7 +2,7 @@
 # 用法：python3 physical_ai/robosense/build_robosense.py   → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json
 # 會計年度＝曆年（12 月決算，IFRS）。金額：百萬人民幣（RMB m）；股數：百萬股；EPS：人民幣元；股價與目標價：港元（HK$）。出貨量：萬顆；單價：人民幣元／顆。
 # 結構：README、In、Hist、Q（半年度分部與出貨）、PL（三情境：命題模組→分部營收→標準損益表→現金流）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
-# 線層級變數讀 physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx「下游取數」（中國城市 NOA 新車數與滲透率），建置時讀值並寫明儲存格。
+# 線層級變數讀 physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx「下游取數」（中國城市 NOA 新車數與滲透率），建置時讀值並寫明儲存格。
 # 不讀 Siliconomics／Tokenomics／Wattonomics（實體 AI 線）。DCF 為本檔自寫，公式同 docs/plan/個股DCF標準規格.md。
 import sys, os, json, subprocess, shutil, hashlib, tempfile, statistics
 import openpyxl
@@ -21,7 +21,7 @@ YRS = list(range(2023, 2033)); COL = {y: "CDEFGHIJKL"[i] for i, y in enumerate(Y
 HISTY = (2023, 2024, 2025)
 
 # ---------------- 線模型（下游取數） ----------------
-LINE_REL = "physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx"
+LINE_REL = "physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx"
 _lw = openpyxl.load_workbook(os.path.join(ROOT, LINE_REL), data_only=True)
 _ld = _lw["下游取數"]
 LINE = {}
@@ -528,8 +528,8 @@ def build(path, ov=None, sens=None, rev=None):
             ("城市 NOA 車搭載 LiDAR 比例", "2 智慧車", f"0.50／{LATT}／0.80", "%", "線模型 Assumed", f"{LINE_REL} 輸入!D22:F22", "Assumed", "In lidar_att（只作對照）→ Recon 係數對照列", "不一致（刻意）：本模型把搭載率、每車顆數、速騰份額合併為 PL「每台 NOA 車對應速騰 ADAS 出貨」係數，由 2026 出貨反推，避免與線模型重複計算；不是線值被改"),
             ("每車 LiDAR 顆數", "2 智慧車", f"1.0／{LNUM}／1.2", "顆", "線模型 Assumed", f"{LINE_REL} 輸入!D23:F23", "Assumed", "In lidar_n（只作對照）", "同上"),
             ("ADAS LiDAR 單價（美元）", "2 智慧車", f"150／{LASP}／300", "USD/顆", "類比速騰 MX、禾賽 ATX", f"{LINE_REL} 輸入!D24:F24", "Analogy", "不進公式；對照速騰推導單價 asp_a0（Q3 約 757 人民幣）", "不一致（刻意）：本模型單價由公司產品營收與出貨推導（Derived）；200 美元約 1,330 人民幣，高於 Q3 推導值約四成；不靜默改線值"),
-            ("LiDAR 市場規模 2030／需求量 2030", "6 共用零組件", "850／2,141／5,059 百萬美元；716／1,749／3,984 萬顆", "百萬美元；萬顆", "五線歸因（不含割草機）", "physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx 下游取數!C20:E21", "Derived", "Recon 第 7 列（只作對照）；機器人出貨路徑無線變數可讀", "口徑不同：線 6 不含割草機等；僅對照量級"),
-            ("線 1 Robotaxi", "1 Robotaxi", "未讀", "—", "線 1 下游取數無 LiDAR 欄位", "physical_ai/lines/robotaxi/dist/20261116_Robotaxi單位經濟_v0.2.xlsx", "—", "無；速騰 Robotaxi 營收未揭露，不建模", "—")]
+            ("LiDAR 市場規模 2030／需求量 2030", "6 共用零組件", "850／2,141／5,021 百萬美元；716／1,749／3,952 萬顆", "百萬美元；萬顆", "五線歸因（不含割草機）", "physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx 下游取數!C20:E21", "Derived", "Recon 第 7 列（只作對照）；機器人出貨路徑無線變數可讀", "口徑不同：線 6 不含割草機等；僅對照量級"),
+            ("線 1 Robotaxi", "1 Robotaxi", "未讀", "—", "線 1 下游取數無 LiDAR 欄位", "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx", "—", "無；速騰 Robotaxi 營收未揭露，不建模", "—")]
     for i, row in enumerate(rec, 3):
         for j, v in enumerate(row): RE.cell(i, 1 + j, v)
     RE.column_dimensions["A"].width = 40; RE.column_dimensions["C"].width = 34; RE.column_dimensions["F"].width = 60; RE.column_dimensions["I"].width = 50
@@ -557,7 +557,7 @@ def build(path, ov=None, sens=None, rev=None):
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
     for i, s_ in enumerate([IR26, Q3A, Q3B, Q3C, Q3D, FY25, GAS, SAIS, SAST, "stockanalysis.com HSAI、OUST、MBLY、9660 statistics 頁（讀取 2026-11-24）", YCL, CNRF, DAMO,
-                            LINE_REL + "（下游取數、輸入頁）", "physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx（下游取數）"], 1):
+                            LINE_REL + "（下游取數、輸入頁）", "physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx（下游取數）"], 1):
         SO.cell(i, 1, s_)
 
     # ---------------- README（工作表；文字由公式組字） ----------------
