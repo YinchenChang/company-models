@@ -32,7 +32,8 @@ snap() {
     oracle)    true ;;   # Oracle（2026-12-25 接入）：敏感度、反向 DCF、壓力表在 oracle/scripts/weekly_px.py 內重跑
     zhipu)     true ;;   # 智譜的快照在 zhipu/tools/weekly_px.py 內
     # SpaceX（2026-12-18 接入）：支持現價所需 k 的反解與敏感度都是整本重算快照，隨現價重跑
-    spacex)    python3 spacex/kreq_v02.py "$W/kreq_spacex" spacex/data/kreq_0213.json && python3 spacex/sens_v02.py "$W/sens_spacex" spacex/data/sens_v0213_20261207.json ;;
+    # 檔名由 make_v02.sh 的 VER、VDATE 決定，這裡讀同一行，不另寫死（v0.3 改版後這裡還寫舊檔名，換價後敏感度會過期；2026-12-25）
+    spacex)    ( eval "$(grep -E '^VER=' spacex/make_v02.sh)"; python3 spacex/kreq_v02.py "$W/kreq_spacex" "spacex/data/kreq_${VT}.json" && python3 spacex/sens_v02.py "$W/sens_spacex" "spacex/data/sens_v${VT}_${VDATE}.json" ) ;;
     tesla)     true ;;   # Tesla（2026-12-18 接入）：Sens 快照在 build_tesla.py 內整本重算
     # Qualcomm（2026-12-21 接入）：敏感度是整本重算快照（純程式），隨現價重跑；現價與同業 P/E 在 model_qualcomm.py 讀最新收盤換算
     qualcomm)  python3 qualcomm/sens_qualcomm.py qualcomm/data/sens_v01.json ;;

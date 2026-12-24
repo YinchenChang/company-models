@@ -759,6 +759,12 @@ def write_readme(path, VR, PR, bid, sens, revs):
     def rvv(r):
         return r["val"] if isinstance(r["val"], str) else f"{r['val']:.4f}"
     bv = lambda r: r["base"] if isinstance(r["base"], str) else f"{r['base']:.4f}"
+
+    def down(key, nd):
+        """「降一級」反解值的文字；股價變動後可能在搜尋區間內無解（val 是文字），照寫、不當數字格式化。"""
+        v = next((r["val"] for r in revs if r["key"] == key and "降一級" in r["label"]), "無解")
+        return f"{v * 100:.{nd}f}%" if isinstance(v, (int, float)) else f"（{v}）"
+
     rv = "\n".join(f"| {r['label']} | `{r['key']}` | {rvv(r)} | {bv(r)} | {r['note']} |" for r in revs)
     yr = lambda s, k, fm="{:,.0f}": " | ".join(fm.format(P[f'{COL[y]}{PR[s][k]}'].value) if isinstance(P[f'{COL[y]}{PR[s][k]}'].value, (int, float)) else "—" for y in YRS)
     scn = "\n".join(f"| 情境 {s}（{SCN[s]}） | {f2(g(chr(66+i)+str(VR['dcfr'])))} | {f2(g(chr(66+i)+str(VR['cu'])))} | {f2(g(chr(66+i)+str(VR['tps'])))} |" for i, s in enumerate(SC))
@@ -823,7 +829,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 失效條件：{RD['A6'].value.split('：', 1)[1]}。各 Sens 案例的估值評等出現「{'、'.join(rts)}」。
 
-**區間穩健性：** 評等 {g(f"B{VR['rt']}")}，距最近評等邊界 {g(f"B{VR['dist']}"):.1f} 個百分點；Sens 共 {len(sens['cases'])} 案中有 {sum(1 for c in sens['cases'] if rating(c['tp']/inv('px')-1) != g(f"B{VR['rt']}"))} 案評等不同，其中降到中立的是：{'、'.join(c['drv'] for c in sens['cases'] if c['rt'] == '中立') or '無'}；最低 {min(c['tp'] for c in sens['cases']):.2f} 港元（{min(sens['cases'], key=lambda c: c['tp'])['drv']}）。反解：北美 EBITDA 率降到 {next(r['val'] for r in revs if r['key']=='m_na' and '降一級' in r['label'])*100:.2f}%、或亞太降到 {next(r['val'] for r in revs if r['key']=='m_ap' and '降一級' in r['label'])*100:.2f}%（其他不變）即降一級；中國 SBW 份額（FY2030，情境 B）降到 {next(r['val'] for r in revs if r['key']=='shr30_B' and '降一級' in r['label'])*100:.1f}% 也會降級，因為上檔離買進門檻只有約 3 個百分點。
+**區間穩健性：** 評等 {g(f"B{VR['rt']}")}，距最近評等邊界 {g(f"B{VR['dist']}"):.1f} 個百分點；Sens 共 {len(sens['cases'])} 案中有 {sum(1 for c in sens['cases'] if rating(c['tp']/inv('px')-1) != g(f"B{VR['rt']}"))} 案評等不同，其中降到中立的是：{'、'.join(c['drv'] for c in sens['cases'] if c['rt'] == '中立') or '無'}；最低 {min(c['tp'] for c in sens['cases']):.2f} 港元（{min(sens['cases'], key=lambda c: c['tp'])['drv']}）。反解：北美 EBITDA 率降到 {down('m_na', 2)}、或亞太降到 {down('m_ap', 2)}（其他不變）即降一級；中國 SBW 份額（FY2030，情境 B）降到 {down('shr30_B', 1)} 也會降級（現在距最近評等邊界 {g(f"B{VR['dist']}"):.1f} 個百分點）。
 
 ## 敏感度（整本重算；Sens 頁；影響最大的 8 項）
 | 驅動 | 設定 | 鍵 | 加權目標價 | 相對基準 | 估值評等 |
