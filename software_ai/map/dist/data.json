@@ -9,7 +9,7 @@
   "models_note": "55／55 家有現行成品（版本 v0.1、v0.1.1、v0.2、v0.2.1、v0.3、v0.3.1、v0.4、v0.4.1、v0.5）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
-  "extract_date": "2026-12-23"
+  "extract_date": "2026-12-24"
  },
  "kpis": [
   {
@@ -5475,105 +5475,105 @@
    "price": {
     "value": 1226,
     "cell": "Val!B9",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "現價（2026-12-18 收盤）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 2399.28275537982,
+    "value": 2380.04162652851,
     "cell": "Val!B6",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 913.077339519459,
+    "value": 913.389029485981,
     "cell": "Val!B7",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "Comparable 目標價（分部 P/S 加總，情境加權）"
    },
    "tp": {
-    "value": 1656.18004744964,
+    "value": 1646.71532800724,
     "cell": "Val!B8",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.350880952242772,
+    "value": 0.34316095269759,
     "cell": "Val!B11",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "買進",
     "cell": "Val!B14",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "估值評等（依加權目標價上檔空間，不含收支關卡）"
    },
    "rec": {
     "value": "買進",
     "cell": "Val!B17",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     1740.24662316,
-     1661.92411172633,
-     1560.6253431859
+     1731.01666189005,
+     1652.47486887949,
+     1550.89491237994
     ],
     "cells": [
      "Val!B81",
      "Val!B82",
      "Val!B83"
     ],
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 2399.28275537982,
+    "value": 2395.39680844082,
     "cell": "Val!B123",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "DCF 目標價（SBC 加回；三情境加權）"
    },
    "sbc_abc": null,
    "ai_net": {
     "values": [
-     6.86795933005729,
-     -0.267297741094441,
-     -9.44029723861813
+     6.86962957865779,
+     -0.26706312168439,
+     -9.44183257857513
     ],
     "cells": [
      "Val!B89",
      "Val!C89",
      "Val!D89"
     ],
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
     "label": "AI 淨效果（營業利益）FY2033E：A／B／C（十億日圓）"
    },
    "sbc_status": {
-    "status": "未揭露",
+    "status": "完整",
     "cell": "In!A80",
-    "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
-    "zero": true,
-    "basis": "sbc_pct（Assumed）：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）｜%｜Assumed｜未找到：決算短信 CF 表與有價證券報告書摘錄未見股票報酬費用列；CA 以新株予約權為主、無 RSU｜缺：CF 表股票報酬費用；基準 0＝加回讀數等於標準 DCF"
+    "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）｜%｜Derived｜FY2026 股票選擇權費用 0.451（營業成本 0.006＋販管費 0.445）＋限制股票報酬 0.022＝0.473 十億日圓 ÷ 營收 970.618（有價證券報告書 FY2026 p.86、p.93）｜FY2025 為 0.5"
    },
-   "version": "v0.2",
-   "date": "2026-12-03",
-   "xlsx": "20261203_CyberAgent個股模型_v0.2.xlsx",
+   "version": "v0.2.1",
+   "date": "2026-12-24",
+   "xlsx": "20261224_CyberAgent個股模型_v0.2.1.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
-     "value": 169.202861798996,
+     "value": 169.129046938651,
      "cell": "Val!B16",
-     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
      "label": "入不敷出判定用：基準情境 B 收支關卡合計（十億日圓）"
     },
     "abc": null,
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流扣利息與股利合計為正）",
      "cell": "Val!B15",
-     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
+     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.2.1.xlsx",
      "label": "收支關卡判定"
     },
     "status": "通過",
@@ -5582,10 +5582,10 @@
    "link": "models/cyberagent.html",
    "read": {
     "name": "CyberAgent",
-    "ver": "v2.0",
-    "date": "2026-12-17",
-    "model_ver": "v0.2",
-    "px_date": "2026-12-17",
+    "ver": "v2.1",
+    "date": "2026-12-24",
+    "model_ver": "v0.2.1",
+    "px_date": "2026-12-18",
     "page": "stocks/cyberagent.html",
     "url": "../stocks/cyberagent.html"
    },
@@ -6131,78 +6131,78 @@
    "price": {
     "value": 59.709999,
     "cell": "Val!B5",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 77.4422204142627,
+    "value": 77.3886086341078,
     "cell": "Val!B8",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
     "value": 49.1643699808859,
     "cell": "Val!B9",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 63.3032951975743,
+    "value": 63.2764893074968,
     "cell": "Val!B10",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.0601791367903775,
+    "value": 0.0597302020972537,
     "cell": "Val!B11",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B12",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B15",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     70.5190284347248,
-     64.9645742976196,
-     52.7650037603331
+     70.4922225446473,
+     64.9377684075422,
+     52.7381978702556
     ],
     "cells": [
      "Val!C80",
      "Val!D80",
      "Val!E80"
     ],
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 83.4555138147023,
+    "value": 83.4019020345473,
     "cell": "Val!B101",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     98.2471767688815,
-     86.8445186973688,
-     61.88584109519
+     98.1935649887265,
+     86.7909069172138,
+     61.832229315035
     ],
     "cells": [
      "Val!C101",
      "Val!D101",
      "Val!E101"
     ],
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "ai_net": {
@@ -6216,33 +6216,33 @@
      "Seg!L46",
      "Seg!L74"
     ],
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A30",
-    "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+    "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜9M 2026 股票薪酬 149 ÷ 營收 16,558＝0.90%（10-Q 現金流量表；FY2025 0.86%；Derived）；預測期持平；對照讀數不進加權目標價"
    },
-   "version": "v0.2",
-   "date": "2026-12-03",
-   "xlsx": "20261203_Cognizant個股模型_v0.2.xlsx",
+   "version": "v0.2.1",
+   "date": "2026-12-24",
+   "xlsx": "20261224_Cognizant個股模型_v0.2.1.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
      "value": 8822.02091345625,
      "cell": "Val!B13",
-     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+     "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
      "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（US$M）"
     },
     "abc": null,
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流扣股利合計為正）",
      "cell": "Val!B14",
-     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
+     "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.2.1.xlsx",
      "label": "收支關卡判定"
     },
     "status": "通過",
@@ -6251,9 +6251,9 @@
    "link": "models/cognizant.html",
    "read": {
     "name": "Cognizant 高知特",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.2",
+    "ver": "v2.1",
+    "date": "2026-12-24",
+    "model_ver": "v0.2.1",
     "px_date": "2026-12-18",
     "page": "stocks/cognizant.html",
     "url": "../stocks/cognizant.html"
@@ -11084,111 +11084,111 @@
    "price": {
     "value": 3367,
     "cell": "Val!B5",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "現價（JPY）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 7941.61038721068,
+    "value": 7727.36527097505,
     "cell": "Val!B8",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "DCF 目標價（情境加權；JPY）"
    },
    "comp": {
-    "value": 3909.16401702305,
+    "value": 3908.15574149901,
     "cell": "Val!B9",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；JPY）"
    },
    "tp": {
-    "value": 5925.38720211686,
+    "value": 5817.76050623703,
     "cell": "Val!B10",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；JPY）"
    },
    "upside": {
-    "value": 0.759841758870468,
+    "value": 0.727876598228995,
     "cell": "Val!B11",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "強力買進",
     "cell": "Val!B12",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
    },
    "rec": {
     "value": "強力買進",
     "cell": "Val!B14",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     7053.27354517684,
-     6147.33994602558,
-     4353.59537123946
+     6941.57180179909,
+     6039.03063236163,
+     4251.40895842576
     ],
     "cells": [
      "Val!C79",
      "Val!D79",
      "Val!E79"
     ],
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；JPY）"
    },
    "sbc_dcf": {
-    "value": 8195.08818828166,
+    "value": 7866.74163668451,
     "cell": "Val!B99",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     10466.5780916987,
-     8643.17243954811,
-     5027.42978233169
+     10118.9449577206,
+     8311.57963392102,
+     4724.86232117541
     ],
     "cells": [
      "Val!C99",
      "Val!D99",
      "Val!E99"
     ],
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "ai_net": {
     "values": [
-     13476.3653880135,
-     -96760.9413773556,
-     -296932.266921457
+     13472.1179268402,
+     -96737.8434083009,
+     -296859.353020441
     ],
     "cells": [
      "Seg!K27",
      "Seg!K74",
      "Seg!K121"
     ],
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
-    "status": "未揭露",
+    "status": "完整",
     "cell": "In!A28",
-    "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
     "zero": false,
-    "basis": "sbc_pct（Assumed）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Assumed｜季報未揭露股份基礎給付金額；公司有股票報酬信託（稀釋股約 1.0M 股、占 0.4%）；同業 Publicis 0.5%；基準 0.2%，低於 15%，G13 延伸期收斂不適用"
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜FY2025 有價證券報告書：股份基礎給付費用 1,532 ÷ 營收 1,435,245＝0.11%（FY2024 1,370，0.10%）；低於 15%，G13 延伸期收斂不適用"
    },
-   "version": "v0.1",
-   "date": "2026-12-21",
-   "xlsx": "20261221_電通集團個股模型_v0.1.xlsx",
+   "version": "v0.1.1",
+   "date": "2026-12-24",
+   "xlsx": "20261224_電通集團個股模型_v0.1.1.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
-     "value": 404873.330222818,
+     "value": 379495.239619377,
      "cell": "Val!B13",
-     "file": "software_ai/dentsu/dist/20261221_電通集團個股模型_v0.1.xlsx",
+     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
      "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（JPY M）"
     },
     "abc": null,
@@ -11199,9 +11199,9 @@
    "link": "models/dentsu.html",
    "read": {
     "name": "電通集團",
-    "ver": "v2.0",
-    "date": "2026-12-21",
-    "model_ver": "v0.1",
+    "ver": "v2.1",
+    "date": "2026-12-24",
+    "model_ver": "v0.1.1",
     "px_date": "2026-12-18",
     "page": "stocks/dentsu.html",
     "url": "../stocks/dentsu.html"
@@ -17047,7 +17047,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261222_Palantir個股模型_v0.4.xlsx；CrowdStrike 20261222_CrowdStrike個股模型_v0.3.1.xlsx；Palo Alto Networks 20261222_Palo Alto Networks個股模型_v0.5.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261222_HubSpot個股模型_v0.3.1.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261221_電通集團個股模型_v0.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261222_Palantir個股模型_v0.4.xlsx；CrowdStrike 20261222_CrowdStrike個股模型_v0.3.1.xlsx；Palo Alto Networks 20261222_Palo Alto Networks個股模型_v0.5.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261222_HubSpot個股模型_v0.3.1.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.2.1.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261224_Cognizant個股模型_v0.2.1.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.1.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -17055,7 +17055,7 @@
   },
   {
    "k": "抽數",
-   "v": "software_ai/map/extract_models.py（2026-12-23）；每個數字在 data/models_extract.json 記檔名與儲存格"
+   "v": "software_ai/map/extract_models.py（2026-12-24）；每個數字在 data/models_extract.json 記檔名與儲存格"
   },
   {
    "k": "公司檔案",
