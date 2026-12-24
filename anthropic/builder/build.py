@@ -36,15 +36,15 @@ from common import F_BOLD, F_CALC, F_IN, F_NOTE, e6_violations, header, lo_recal
 from oai_link import read_oai  # noqa: E402
 from tk_link import NONNV_STATUS, PENDING_NOTE, V17_NAMES, V19B_NAMES, read_nonnv, read_snapshot  # noqa: E402
 
-VERSION = "v0.2.6"
-STAGE = "v0.2.6"
+VERSION = "v0.3.0"
+STAGE = "v0.3.0"
 REGISTRY_PATH = HERE / "id_registry.json"
 # 輸入表（2026-12-19 起由 CSV 擁有；原 data/anthropic_src.yaml、anthropic_inputs.yaml 搬家而來，格式見 tools/textdb/rows_csv.py）
 SRC_CSV = ROOT / "data" / "inputs" / "src.csv"
 SRC_NF_CSV = ROOT / "data" / "inputs" / "src_not_found.csv"
 INP_CSV = ROOT / "data" / "inputs" / "inp.csv"
 STAGE_MODULES = ("a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13")
-CALC_SHEETS = ("Demand", "Revenue", "Compute", "Cost", "Funding", "Reverse")      # E6 掃描與 OAI_Link 隔離的對象
+CALC_SHEETS = ("Demand", "Revenue", "RevEst", "Compute", "Cost", "Funding", "Reverse")      # E6 掃描與 OAI_Link 隔離的對象
 SRC_COLS = ["SRC_ID", "key", "分組", "項目", "值", "低", "高", "單位", "期間", "日期（序列值）", "口徑", "來源", "網址", "文件日期", "擷取日", "標記",
             "利害方與誘因", "來源等級", "立場", "立場說明", "一手／二手", "處理狀態", "備註",
             "缺值（公式）", "缺出處（公式）", "區間順序異常（公式）", "Derived 未處理（公式）", "四欄標註"]
@@ -243,6 +243,10 @@ def sheet_readme(ctx, summary):
                         "ipo_px 維持 74（初步招股說明書區間 70–78 中點），淨募資、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值與 v0.2.3 相同（淨募資 80.8）；實際 IPO 價 83 與加碼發行屬正式招股書滾入，不在本版。"
                         "同業 EV／遠期營收五家（DDOG、PLTR、CRWD、NET、SNOW）換到 11-20 收盤（倍數 × 11-20 收盤 ÷ 原報價日收盤；EV 無市值可用，以倍數 × 價格比近似，Derived；新增 SRC_ANT_622–636）。"
                         "加權目標價 82.71 → 83.84、上檔空間 ＋11.8% → −5.7%、評等中立不變（公式重算）；共識、rf、β、ERP、營運假設、情境權重不變；Sens 與 Val 情境快照已重跑；Coord 維持讀 Wattonomics v0.3.5 快照。"),
+        ("v0.3.0 更新", "2027–2030 營收重新估計（Andy 2026-12-24 同意）：不再沿用 OpenAI 模型的 API 任務數成長率，改在新頁 RevEst 用三種方法（每月淨增、客戶拆解、歷史同類公司）各自估計，2027–2028 取中位數，2029–2030 依每月淨增法的年增率延伸；"
+                        "API 營收、token、任務數成為結果。成本隨營收放大：算力不低於營收總額的 50%（低情境 60%、高情境 45%；不足部分列未簽約補足，並計入供給 GW）、非算力費用與股權報酬各設占營收下限。"
+                        "IPO 改用最終招股說明書與 8-K：定價 83、公司淨募資 104.8＋超額配售 12.2、發行後 13,366.6M 股、滾存票據 1,547.7M 股。2026 年訂閱營收改依招股說明書前九月實際 6.936 推估（全年約 11.2，原 4.5；總額不變）。"
+                        "估值情境 A、C 改為營收估計的高、低情境；敏感度新增營收與成本類案例（三個情境都重算）；新增同業倍數一致口徑的開關 val_comp_method（預設 0＝原方法）。開關 rev_est_switch、cost_scale_switch、ipo_final_switch 設 0 可回到舊做法。詳見 docs/reports/20261224_v0.3.0.md。"),
         ("v0.2.6 更新", f"Tokenomics 來源由 v21.10 活頁簿（master eded8e6）改為文字資料庫名稱快照（{sn['file']}；版本字串 {sn['version']}）：TK_Link 的 109 個具名範圍與 21 格讀表（NonNV、PUE）全部由快照供值，名稱清單與列位不變；"
                         "公式邏輯、SRC_ANT、Inputs、OAI_Link（仍為 OpenAI v0.6.4）不變。變動只在 TK 值與其連動的公式結果（兩段：v21.10 → v22.6、v22.6 → 文字資料庫現行值）；逐名與輸出變動與歸因見 docs/reports/20261213_v0.2.6.md。"),
         ("v0.2.5 更新", "評價股數補計 Amazon 滾存可轉換票據（Gemini G-A01 第 20 批 A01-anthropic-01；2026-12-07）：S-1/A 第 2 號修訂第 25 頁股數表 Additional Adjustments 列 Rollover notes 1,563,617,444 股（Amazon 不豁免 12% 持股上限，IPO 時只轉 276.83M 股，其餘改發無息滾存票據、每季在上限內轉換；第 63–64、172 頁）。"

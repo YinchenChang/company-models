@@ -3,9 +3,9 @@
 
 只換價格：現價（ANT）與五家同業（DDOG、PLTR、CRWD、NET、SNOW）換成 markets/prices/closes_latest.csv 的最新收盤
 （builder/build.py 的 weekly_px＋px_inputs.json）。同業倍數、目標價、上檔空間、評等由活頁簿公式跟著重算。其餘輸入不動：
-Tokenomics 固定 f2907cf、OpenAI 固定 v0.6.4（v0.2.6 的建置輸入）；換這兩個屬模型改版。
+Tokenomics 固定 f2907cf、OpenAI 固定 v0.6.4（v0.2.6 起的建置輸入）；換這兩個屬模型改版。
 
-步驟：重建（換價）→ 情境快照 → 重建 → 敏感度快照 → 重建 → 覆寫 model/<CURRENT> → 重產 dist（xlsx、兩份 HTML）。
+步驟：重建（換價）→ 情境快照 → 重建 → 敏感度快照 → 重建 → 覆寫 model/<CURRENT> → 重產 dist（xlsx、摘要 HTML；v0.3.0 起只有一份）。
 用法：python3 anthropic/tools/weekly_px.py；環境變數 TOKENOMICS_DIR＝已 checkout 的 Tokenomics（未設時自動 clone）。
 """
 from __future__ import annotations
@@ -54,9 +54,6 @@ def main():
         prev = out
     shutil.copyfile(prev, model)
     run([sys.executable, "tools/build_html.py"])
-    base = next((A / "dist").glob("*_Anthropic收支模型_v*.xlsx"))
-    run([sys.executable, "tools/build_html_v2.py", "--html", base.with_suffix(".html"), "--xlsx", base,
-         "--out", A / "dist" / (base.stem.replace("收支模型", "個股模型") + ".html")])
     shutil.rmtree(wd, ignore_errors=True)
     shutil.rmtree(tk, ignore_errors=True)
     print("anthropic weekly_px OK", model)
