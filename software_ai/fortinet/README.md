@@ -1,8 +1,8 @@
-# software_ai/fortinet/ — Fortinet（FTNT）個股模型 v0.2（原型 P：按防護範圍計價）
+# software_ai/fortinet/ — Fortinet（FTNT）個股模型 v0.3（原型 P：按防護範圍計價）
 
 **本版未做先驗**（工作單 G 節：先驗跳過）。工作單：`software_ai/docs/workorders/20261203_G14_12月全批更新.md`（G14，本版）、`20261129_第二批_個股模型.md`（G11、G12）與 `20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2–G10）。樣板：`software_ai/paloalto/`，參照 `software_ai/crowdstrike/`。
 
-**建置：** `bash software_ai/fortinet/make_fortinet.sh`（約 3 分鐘；含敏感度整本重算、html.json、HTML 與全部核對，含 `check_rating_gate.py --strict` 、第 8 條掃描 `data/check_clause8.py`、LibreOffice 重算後錯誤值掃描與 Tokenomics `--check`）。`--check` 預設讀 `/home/claude/tokenomics`（環境變數 `TOKENOMICS_DIR` 可覆寫），找不到 clone 或被略過即失敗，不得靜默略過。暫存目錄 `WD`（預設 `/tmp/g14/fortinet/wd`）、LibreOffice 設定檔 `SWAI_LO_PROFILE`（多代理同時建置時各自指定）。成品 `dist/20261203_Fortinet個股模型_v0.2.xlsx`／`.html`；前一版（git 原始 v0.1）在 `dist/_待刪除/`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔只寫規則、假設與未做項目，不手寫數字結論）。
+**建置：** `bash software_ai/fortinet/make_fortinet.sh`（約 3 分鐘；含敏感度整本重算、html.json、HTML 與全部核對，含 `check_rating_gate.py --strict` 、第 8 條掃描 `data/check_clause8.py`、LibreOffice 重算後錯誤值掃描與 Tokenomics `--check`）。`--check` 預設讀 `/home/claude/tokenomics`（環境變數 `TOKENOMICS_DIR` 可覆寫），找不到 clone 或被略過即失敗，不得靜默略過。暫存目錄 `WD`（預設 `/tmp/g14/fortinet/wd`）、LibreOffice 設定檔 `SWAI_LO_PROFILE`（多代理同時建置時各自指定）。成品 `dist/20261224_Fortinet個股模型_v0.3.xlsx`／`.html`；前兩版在 `dist/_待刪除/`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔只寫規則、假設與未做項目，不手寫數字結論）。
 
 **命題：** AI 讓資安的受保護範圍從人與端點擴大到代理（非人類身分）與 AI 基礎設施流量。**Service 營收（Security subscription 與 Technical support and other）＝ 受保護單位 × 每單位營收**；每單位營收 ＝ R0 ×（1 − 價格侵蝕 ＋ 模組加購 ＋ 代理身分數 × 代理單價比）；推論成本 ＝ 分析次數 × 每次 token × 市場價，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`）。**Fortinet 另有一條硬體 Product 營收，與 Service 並存**，以成長路徑驅動（Analogy／Assumed），不在命題模組內；FY2026 Product 占營收約 37%，這是與 Palo Alto 樣板最大的結構差異。變數名稱與 `software_ai/unit_economics` 的 P 原型一致（P_mod、P_px、P_rho、P_n26／P_n32_*、P_m26／P_m32_*、P_e26／P_e32_*、P_k26／P_k32_*、P_tier、g_px、g_tok、ovh）。
 
@@ -16,7 +16,32 @@
 - 逾期天數的 `NETWORKDAYS` 已扣 2026-11-26 感恩節（樣板未扣）。
 - Recon 差距欄單位依 G12 第 4 條：相對差距寫「%」，比率之差寫「個百分點」；Recon 6b 為 DCF 與 Comparable 落差分解（G12 第 3 條）。
 
-**檔案：** `build_fortinet.py`（Excel 產生器，全部活公式；含敏感度整本重算）、`gen_html_json.py`（依列標籤產生 `html.json`）、`segments.json`、`make_fortinet.sh`、`data/`（`research_fortinet.md`、`facts_fortinet.csv`、`make_research.py`、`check_clause8.py`、`sens_v02_20261203.json`、`tk_names.txt`、`tokenomics_snapshot_v22.0.json`）、`dist/`。共用位置：`software_ai/data/relmult_hist/companies.d/fortinet.json`、`peer_ps.d/20261202/fortinet.csv`；`raw/FTNT.txt` 已存在，未修改。共用庫產物 `out/fortinet.json`、`out/peer_ps_20261202_fortinet.json` 由 `data/tools/relmult_hist.py`、`peer_ps_current.py` 產生（工作單 G11 第 7 條 c、d）。
+**檔案：** `build_fortinet.py`（Excel 產生器，全部活公式；含敏感度整本重算）、`gen_html_json.py`（依列標籤產生 `html.json`）、`segments.json`、`make_fortinet.sh`、`data/`（`research_fortinet.md`、`facts_fortinet.csv`、`make_research.py`、`check_clause8.py`、`sens_v03_20261224.json`（前一版在 `data/_待刪除/`）、`tk_names.txt`、`tokenomics_snapshot_v22.0.json`）、`dist/`。共用位置：`software_ai/data/relmult_hist/companies.d/fortinet.json`、`peer_ps.d/20261202/fortinet.csv`；`raw/FTNT.txt` 已存在，未修改。共用庫產物 `out/fortinet.json`、`out/peer_ps_20261202_fortinet.json` 由 `data/tools/relmult_hist.py`、`peer_ps_current.py` 產生（工作單 G11 第 7 條 c、d）。
+
+## v0.3 版本要點（2026-12-24；逐檔查核後修正）
+**先看這一點：評等由同業組合決定。** 本模型的 4 家（PANW、CHKP、ZS、CRWD）是加權目標價 138.56 美元、−27.0%、放空；Zscaler 模型的 7 家（另加 NET、OKTA、S）是 101.69 美元、−46.4%、放空。4 家逐一拿掉一家：拿掉 PANW 93.71（強力放空）、CHKP 177.39（中立）、ZS 183.27（中立）、CRWD 99.97（放空）。每一種組合都以同一支共用程式、同一批歷史資料重算自己的相對倍數（Val 頁「評等對同業組合的敏感度」、RelHist 頁）。價格基準 2026-12-18 的 189.82 美元。
+
+**改了什麼、為什麼：**
+1. 同業檔的 ZS 近四季營收與股數改用 FY2027 Q1 10-Q（3,513.7 百萬美元、164.13 百萬股），ZS 的 P/S 13.83 → 13.29。共用檔已更新，本版只是讀進來（Derived）。
+2. 同業比較每股改除以**目標時點基本股數**（PL 頁新列；流通股加一年淨發行、減一年買回），不再除以含未歸屬 RSU 的稀釋股數。同業與自身的 P/S 都用「收盤 × 基本流通股數」，分母要一致；DCF 仍用稀釋股數。
+3. `gp_27`（FY2027 Product 年增）+5% → **+8%**（低 −10%、高 +18%；Analogy）。依據是自身上一輪循環：2022 年 +42% 之後第一年 2023 年 +8.2%（10-K）；前版用兩年平均約 3.5% 再上調，對應的年份不對。低值維持比查核建議更寬的 −10%，保留基數回吐的情況。
+4. 相對倍數夾在自身近 20 季對同業相對 P/S 的最低到最高之間（`rel_use`）；基準 0.759 沒有觸界，不影響數字。
+5. 新增 In 頁開關 `peer_alt`（0＝4 家、1＝7 家）與 Sens 案。
+
+**逐項影響（加權目標價，美元；依序累加，合計等於總變動，無交互項）：**
+| 步驟 | 加權目標價 | 變動 |
+|---|---|---|
+| v0.2（現價 189.82） | 136.24 | |
+| ZS 的 P/S 更新 | 134.99 | −1.25 |
+| 同業比較改除以基本股數 | 136.79 | +1.80 |
+| `gp_27` +5% → +8% | **138.56** | +1.77 |
+| 合計 | | +2.32 |
+
+DCF 61.40 → 62.89，同業比較 211.08 → 214.24；評等放空不變，距中立邊界 2.0 個百分點（2026-12-18 價）。同業中位 P/S（22.71）升到 23.52 以上就回到中立。
+
+**只揭露、不採用：** 五年延伸期（Zscaler 模型有、本模型沒有；股票薪酬只占營收 3.9%，粗算目標價約 +3 美元，評等不變）；同業未來一年營收（多數缺同期間資料，成長比較一律用截至 2026-06-30 的近四季）；後量子加密換機對 Product 的金額（沒有量化來源）。
+
+**以下 v0.2 各節的數字是當時版本的讀數，保留作紀錄；現行數字以成品活頁簿為準。**
 
 ## v0.2 版本要點（G14，2026-12-03）
 **改了什麼：** (1) 市場輸入改讀 2026-12-02 共用資料檔（現價 139.48 → 147.84；rf 4.85% → 5.08%；同業 P/S 中位 17.465 → 19.781，四家同日）；(2) 終值折現慣例改為最後預測年度年底；(3) 歷史相對倍數取方法 v2（Fortinet 讀數不變）；(4) 財報實績無新季度，不動。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recruit Holdings（6098）個股模型 v0.2：命題（人力替代率 × 招聘量）＋官方營收分部 → 損益 → DCF／分部 P/S 加總 → 目標價。
+"""Recruit Holdings（6098）個股模型 v0.3：命題（人力替代率 × 招聘量）＋官方營收分部 → 損益 → DCF／分部 P/S 加總 → 目標價。
 
 用法：
   python3 software_ai/recruit/build_recruit.py <raw.xlsx> [--sens sens.json] [--set key=value ...]
@@ -16,8 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_recruit as FR
 
-VER = "0.2"
-BUILDDATE = datetime.date(2026, 12, 3)
+VER = "0.3"
+BUILDDATE = datetime.date(2026, 12, 24)
 FYE = datetime.date(2027, 3, 31)
 
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）。
@@ -82,7 +82,7 @@ PSROWS_N = {k_: [x for x in PSROWS if x[0] == k_] for k_ in SEGS}
 PSDB = {k_: PSJ[GN[k_]]["db_last_quarter"]["median"] for k_ in SEGS}
 # 全公司對「分部加權同業 P/S」的歷史中位（Sens 對照案）：逐季 Recruit 全公司 P/S ÷ Σ（權重 × 分部同業中位 P/S）；
 # 權重＝情境 B 目標時點 TTM 分部營收（十億日圓，Val 頁 C 欄）；sens_recruit.py 會比對基準活頁簿的實際值（相差 > 1% 即失敗）
-CO_W = {"hrt": 2128.5, "stf": 1877.6, "mmt": 603.9}
+CO_W = {"hrt": 2149.3, "stf": 1879.1, "mmt": 604.5}
 _ser = {k_: {r_["q"]: r_ for r_ in RMG[GN[k_]]["ps_series"]} for k_ in SEGS}
 _co = []
 for _q_ in _ser["mmt"]:
@@ -200,28 +200,29 @@ inp("sh_trust", "其中：BIP／ESOP 股票交付信託持股（視同待交付�
 inp("rsu_forf", "信託股不稀釋比例（1 − 預期交付比例）", "%", 0.0, 0.666, 1.0, "Assumed", "公司稀釋 EPS 加權股數 1,404.6 百萬 − 基本 1,390.6 百萬＝14.0 百萬（H1 FY2026，Derived），僅為信託股 41.9 百萬的 33%；基準取此比例（0.666），低案＝信託股全數稀釋（保守）、高案＝全不稀釋", "加權平均口徑與期末口徑不同，且稀釋量可能含信託以外項目；高低案涵蓋", "0.0%")
 inp("opt_n", "選擇權、可轉債、ASR 稀釋股數（庫藏股法）", "百萬股", 0.0, 0.0, 15.0, "Assumed", "未取得：決算說明未逐檔列選擇權數量，有價證券報告書未逐頁查；0 不代表確認為零；高案 15 百萬股略大於公司稀釋 EPS 量", "")
 inp("sh_dil", "評價日稀釋股數＝發行 − 庫藏 ＋ 信託股 ×（1 − 不稀釋比例）＋ 選擇權庫藏股法", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@+@@sh_trust@@*(1-@@rsu_forf@@)+@@opt_n@@", None, "Derived", "DCF 與 Comparable 規格第 3 節；庫藏股已自股數扣除（含已買回），尚未買回的授權餘額不入股數（見 bb_rem）", "", "#,##0.000")
-inp("cash0", "現金及約當現金（2026-09-30）", "十億日圓", None, CASH0, None, "Verified", E26 + " 財務狀況表", "公司另揭露 Gross cash 988.2（含現金以外短期金融資產，Interested-party，組成未逐項取得）：未採用，保守只計現金及約當現金")
+inp("sh_basic", "基本流通股數＝發行 − 庫藏（含信託）；Comparable 每股用", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@", None, "Derived", "同業與歷史 P/S 的市值都用基本流通股數，故同業法除基本股數、DCF 除稀釋股數（規格 歷史相對倍數_PS與PSG.md 第 5 節）", "", "#,##0.000")
+inp("cash0", "現金與短期金融資產（公司定義 Gross cash，2026-09-30）", "十億日圓", CASH0, fv("gcash_0930") / 1000, None, "Interested-party", "FY2026 Q2 簡報（2026-11-11）：Gross cash 9,882 億日圓；低端＝財務狀況表現金及約當現金 8,728 億日圓（Verified）", "規格第 3 節要求現金加有價證券；兩者差額約 1,150 億日圓為短期金融資產，組成未逐項取得（v0.2 只計 8,728 億日圓）")
 inp("borrow0", "借款（2026-09-30；無公司債與 CP）", "十億日圓", None, BORR0, None, "Verified", E26 + " 財務狀況表", "")
 inp("lease0", "租賃負債（流動＋非流動；IFRS 16，2026-09-30）", "十億日圓", None, LEASE0, None, "Verified", E26 + " 財務狀況表", "全數計入淨債務（營業與融資租賃不分），與 FCFF 的資本支出含使用權資產取得一致；租賃負債 2026-03-31 為 185.63")
 inp("debt0", "有息負債（借款＋租賃負債）", "十億日圓", None, "=@@borrow0@@+@@lease0@@", None, "Derived", "上列兩項加總", "", "#,##0.000")
-inp("nd0", "淨有息負債（負值＝淨現金；2026-09-30）", "十億日圓", None, "=@@debt0@@-@@cash0@@", None, "Derived", "有息負債 − 現金及約當現金", "淨現金約 7,078 億日圓：進 DCF 與 Comparable 的股權價值（P/S 主腿為股權口徑，不另加）", "#,##0.000")
+inp("nd0", "淨有息負債（負值＝淨現金；2026-09-30）", "十億日圓", None, "=@@debt0@@-@@cash0@@", None, "Derived", "有息負債 − 現金與短期金融資產", "淨現金只進 DCF 的股權價值（P/S 主腿為股權口徑，不另加）", "#,##0.000")
 inp("nci0", "非控制權益（帳面，2026-09-30）", "十億日圓", None, NCI0, None, "Derived", E26 + "：權益合計 1,841,713 − 歸屬母公司權益 1,828,771（百萬日圓）", "")
 inp("nci_mult", "非控制權益估值倍數（帳面＝1）", "倍", 1.0, 1.0, 2.0, "Assumed", "金額小（約占權益 0.7%）；無獨立估值", "", "0.0")
 inp("bb_rem", "庫藏股授權餘額（上限 3,500 億日圓 − 累計買回 1,781.35 億；期限至 2027-03-31）", "十億日圓", None, (fv("bb_prog") - fv("bb_cum_1031")) / 1000, None, "Derived", E26 + "：2026-10-14 變更計畫；累計至 2026-10-31", "資訊列，不進公式：DCF 視買回為價值中性（以公平價買回不改每股價值）；已買回部分已反映在庫藏股（上列）與現金（2026-09-30）；10 月買回 4.65 億日圓（28,200 股）未調整", "#,##0.000")
 
 sec("B. 營收：HR Technology（命題模組：職缺 × 每職缺營收 ARPJ）")
 inp("fx", "日圓兌美元（FY2026 起；HR Technology 以美元計價後換算）", "日圓/US$", 140, fv("fx_h1_26"), 170, "Assumed", f"H1 FY2026 平均 159.2（Q1 159.38、Q2 159.19；Verified）凍結：這是公司揭露的期間平均匯率，不是現價日即期，維持原定義不隨現價日更新（G14 補充）；{FXC['date']} 即期 USDJPY {FXC['rate']:.2f}（software_ai/data/px/{PXF} FX_USDJPY）僅供對照，Sens 高案 170 涵蓋；證據邊界內不預測匯率，區間取 ±", "同時影響美元收入換算與推論成本", "0.0")
-inp("post26", "美國職缺數（日均付費職缺）年增：FY2026", "%", -0.05, -0.02, 0.01, "Assumed", "公司口徑：FY2025 −7%、H1 FY2026 −3%（Q2 −2%）（Interested-party）；公司 FY2026 預期 −1%（Interested-party，不作基準）", "", "0.0%")
+inp("post26", "美國職缺數（日均付費職缺）年增：FY2026", "%", -0.05, -0.01, 0.01, "Interested-party", "公司 2026-11-11 更新的 FY2026 預期 −1%；實績 FY2025 −7%、H1 FY2026 −3%（Q2 −2%）（v0.2 基準 −2%）", "來源誘因：管理層指引", "0.0%")
 inp("post27", "美國職缺數年增：FY2027", "%", -0.08, -0.01, 0.04, "Assumed", "無證據：趨穩假設；區間含再降與回升", "", "0.0%")
 inp("post32", "美國職缺數年增：FY2032（FY2027→FY2032 線性）", "%", -0.02, 0.02, 0.05, "Assumed", "無證據：收斂到名目成長附近", "", "0.0%")
-inp("arpj26", "美國 ARPJ（營收 ÷ 日均職缺數）年增：FY2026", "%", 0.25, 0.34, 0.40, "Assumed", "公司口徑：FY2025 +17%（Q4 +25%）、H1 FY2026 +37%（Q2 +39%）（Interested-party）；基準取 H1 +37% 略為減速到全年 +34%（H2 比較基期 Q4 FY2025 +25%，增速較難再升），對應美國營收全年約 +31%；公司預期 +33%（Interested-party，不作基準）", "驅動：Premium Sponsored Jobs 升級銷售與新客戶（公司說明）", "0.0%")
-inp("arpj27", "美國 ARPJ 年增：FY2027", "%", 0.03, 0.12, 0.22, "Assumed", "無證據：由 FY2026 高位減速", "", "0.0%")
+inp("arpj26", "美國 ARPJ（營收 ÷ 日均職缺數）年增：FY2026", "%", 0.25, 0.33, 0.40, "Interested-party", "公司 2026-11-11 更新的 FY2026 預期 +33%（與職缺 −1% 合計對應美國營收 69.7 億美元）；實績 FY2025 +17%（Q4 +25%）、H1 FY2026 +37%（Q2 +39%）（v0.2 基準 34%）", "驅動：Premium Sponsored Jobs 升級銷售與新客戶（公司說明）", "0.0%")
+inp("arpj27", "美國 ARPJ 年增：FY2027", "%", 0.05, 0.12, 0.20, "Assumed", "沒有公司數字：由 FY2026 高位減速。公司指引的下半年美國營收 35 億美元只比上半年多約 1%，換算 FY2026 年底的水位只比全年平均高約 1%（Derived），所以要達到 +12%，FY2027 仍須重新加速；上緣 20% 參考 FY2025 實績 +17%，下緣 5%＝接近停滯。公司 2027-02 才給 FY2027 展望", "", "0.0%")
 inp("arpj32", "美國 ARPJ 年增：FY2032（FY2027→FY2032 線性）", "%", 0.0, 0.04, 0.08, "Assumed", "無證據：收斂", "", "0.0%")
 inp("arpj_shift", "ARPJ 年增整體平移（FY2027–FY2032 每年加上，百分點；反解與聯動用）", "%", -0.05, 0.0, 0.05, "Assumed", "基準 0；Sens 與 Recon 反解用", "", "0.0%")
-inp("eg26", "歐洲及其他 HR Technology 美元營收年增：FY2026", "%", 0.12, 0.24, 0.32, "Assumed", "H1 FY2026 +28.8%（美元計；含歐元升值，Verified）；H2 略為減速", "", "0.0%")
+inp("eg26", "歐洲及其他 HR Technology 美元營收年增：FY2026", "%", 0.12, 0.237, 0.32, "Interested-party", "公司 2026-11-11 指引 FY2026 歐洲及其他 25.3 億美元換算；H1 FY2026 +28.8%（美元計；含歐元升值，Verified）（v0.2 基準 24%）", "來源誘因：管理層指引", "0.0%")
 inp("eg27", "歐洲及其他年增：FY2027", "%", 0.02, 0.08, 0.14, "Assumed", "無證據", "", "0.0%")
 inp("eg32", "歐洲及其他年增：FY2032", "%", 0.0, 0.03, 0.06, "Assumed", "無證據：收斂", "", "0.0%")
-inp("jg26", "日本 HR Technology 美元營收年增：FY2026", "%", -0.04, 0.01, 0.06, "Assumed", "H1 FY2026 +0.6%（美元計，Verified）", "", "0.0%")
+inp("jg26", "日本 HR Technology 美元營收年增：FY2026", "%", 0.0, 0.0415, 0.06, "Interested-party", "公司 2026-11-11 指引 FY2026 日本 24.1 億美元換算；H1 FY2026 只有 +0.6%（美元計，Verified），下半年須加速到約 +8%，低端 0% 代表做不到（v0.2 基準 1%）", "來源誘因：管理層指引", "0.0%")
 inp("jg27", "日本年增：FY2027", "%", -0.04, 0.02, 0.06, "Assumed", "無證據", "", "0.0%")
 inp("jg32", "日本年增：FY2032", "%", 0.0, 0.02, 0.04, "Assumed", "無證據：收斂", "", "0.0%")
 inp("rep_hrt_A", "情境 A：FY2032 人力替代率（企業因 AI 少招人、AI 代理取代招聘動作而流失的 HR Technology 營收占比）", "%", None, 0.04, None, "Assumed", "無證據；A＝替代小（求職與招聘仍以職缺為中介）", "", "0%")
@@ -232,13 +233,13 @@ inp("lift_B", "情境 B：FY2032 ARPJ 增量", "%", None, 0.07, None, "Assumed",
 inp("lift_C", "情境 C：FY2032 ARPJ 增量", "%", None, 0.0, None, "Assumed", "同上；C＝AI 配對提升被價格競爭抵銷", "", "0%")
 
 sec("C. 營收：Staffing（原型 L）、MMT、Adjustments")
-inp("stf26", "Staffing 營收年增：FY2026（日圓計）", "%", 0.03, 0.075, 0.11, "Assumed", "H1 FY2026 +10.6%（917.5 對 829.5；日本 +3.5%、歐美澳 +18%，含匯率）；基準 +7.5% 假設 H2 增速放緩（Assumed）；公司指引 1,831（H2 +4.5%）為 Interested-party，不作基準", "歷史上無時數或安置人數揭露：L 原型的人數 × 利用率 × 計費工時 × 時薪未能拆解（未找到）", "0.0%")
+inp("stf26", "Staffing 營收年增：FY2026（日圓計）", "%", 0.03, 0.075, 0.11, "Assumed", "H1 FY2026 +10.6%（917.5 對 829.5；日本 +3.5%、歐美澳 +18%，含匯率）；基準 +7.5% 假設 H2 增速放緩（Assumed）；公司指引 1,831（H2 +4.5%）與基準相同（換算 +7.49%）", "歷史上無時數或安置人數揭露：L 原型的人數 × 利用率 × 計費工時 × 時薪未能拆解（未找到）", "0.0%")
 inp("stf27", "Staffing 年增：FY2027", "%", -0.03, 0.03, 0.07, "Assumed", "無證據：貼近名目成長", "", "0.0%")
 inp("stf32", "Staffing 年增：FY2032（FY2027→FY2032 線性）", "%", -0.01, 0.02, 0.04, "Assumed", "無證據：收斂", "", "0.0%")
 inp("rep_stf_A", "情境 A：FY2032 Staffing 人力替代率（AI 取代的派遣／安置時數占比）", "%", None, 0.02, None, "Assumed", "無證據", "", "0%")
 inp("rep_stf_B", "情境 B：FY2032 Staffing 人力替代率", "%", None, 0.06, None, "Assumed", "無證據", "", "0%")
 inp("rep_stf_C", "情境 C：FY2032 Staffing 人力替代率", "%", None, 0.15, None, "Assumed", "無證據；歐美白領派遣最先受影響（推論，非揭露）", "", "0%")
-inp("mmt26", "MMT 營收年增：FY2026", "%", 0.0, 0.035, 0.07, "Assumed", "H1 FY2026 +3.6%（291.4 對 281.2；Lifestyle +9.8%、Housing −0.1%、Others −7.3%）；公司指引 605（+7.1%）為 Interested-party，不作基準", "", "0.0%")
+inp("mmt26", "MMT 營收年增：FY2026", "%", 0.0, 0.035, 0.0714, "Assumed", "H1 FY2026 +3.6%（291.4 對 281.2；Lifestyle +9.8%、Housing −0.1%、Others −7.3%）；公司指引 6,050 億日圓（+7.14%）是 2026-08-07 所給，上半年只達 +3.6%，下半年須 +10% 以上才達標，且加總後合併營收會高出公司自己的合併指引約 1.8%，故不採為基準、只放高端", "", "0.0%")
 inp("mmt27", "MMT 年增：FY2027", "%", -0.02, 0.03, 0.06, "Assumed", "無證據", "", "0.0%")
 inp("mmt32", "MMT 年增：FY2032（FY2027→FY2032 線性）", "%", -0.01, 0.02, 0.04, "Assumed", "無證據：收斂", "", "0.0%")
 inp("rep_mmt_A", "情境 A：FY2032 MMT 流量被 AI 代理分流占比", "%", None, 0.01, None, "Assumed", "無證據；Beauty、Dining、Travel、SUUMO 的送客流量", "", "0%")
@@ -488,7 +489,7 @@ LABEL = {
     "inf": ("推論成本合計（向模型商購買）", "十億日圓"), "ai_net": ("AI 淨效果（營收：增量 − 侵蝕 − 推論成本）", "十億日圓"),
     "ai_oi": ("AI 淨效果（營業利益：增量×邊際 − 侵蝕×邊際 − 推論成本）", "十億日圓"),
     "cost_usd": ("HR Technology 成本（美元；營收 − EBITDA+S；FY2025 為隱含）", "百萬美元"), "eb_hrt": ("EBITDA+S：HR Technology", "十億日圓"), "eb_stf": ("EBITDA+S：Staffing", "十億日圓"),
-    "eb_mmt": ("EBITDA+S：MMT", "十億日圓"), "eb_adj": ("EBITDA+S：Adjustments", "十億日圓"), "ebs": ("合併 EBITDA+S", "十億日圓"), "ebs_m": ("EBITDA+S 率", "%"),
+    "eb_mmt": ("EBITDA+S：MMT", "十億日圓"), "eb_adj": ("EBITDA+S：Adjustments", "十億日圓"), "ebs": ("EBITDA+S（合併）", "十億日圓"), "ebs_m": ("調整後利益率（EBITDA+S ÷ 營收）", "%"),
     "chk_eb": ("檢查：分部 EBITDA+S 合計 − 合併 EBITDA+S", "十億日圓"), "dax": ("折舊攤銷（不含使用權資產折舊）", "十億日圓"), "sbc": ("股票薪酬（費用化）", "十億日圓"),
     "noth": ("其他營業費用淨額", "十億日圓"), "oi": ("營業利益", "十億日圓"), "chk_br": ("檢查：營業利益＋折舊攤銷＋股票薪酬＋其他營業費用淨額 − 合併 EBITDA+S", "十億日圓"),
     "cogs": ("營業成本（含推論成本）", "十億日圓"), "gp": ("毛利", "十億日圓"), "opx": ("營業費用（殘差＝毛利 − 營業利益）", "十億日圓"), "nonop": ("營業外淨額", "十億日圓"),
@@ -673,7 +674,7 @@ PL.column_dimensions["A"].width = 62
 # =====================================================================================
 DC = S["DCF"]
 put(DC, "A1", "DCF — 無槓桿自由現金流（FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；股票薪酬費用化、不加回）", BOLD)
-put(DC, "A2", "金額十億日圓。期中折現；FY2026 只計評價日之後的剩餘期間（stub）。WACC 與稅率見 Val 頁。現金（淨現金 7,078 億日圓）在 Val 頁以股權橋接加回；庫藏股買回視為價值中性（不入 FCFF 與股數調整，見 In 頁 bb_rem）。", None)
+put(DC, "A2", "金額十億日圓。期中折現；FY2026 只計評價日之後的剩餘期間（stub）。WACC 與稅率見 Val 頁。淨現金在 Val 頁以股權橋接加回；庫藏股買回視為價值中性（不入 FCFF 與股數調整，見 In 頁 bb_rem）。", None)
 put(DC, "A4", "項目", BOLD, HDR); put(DC, "B4", "單位", BOLD, HDR)
 for j, y in enumerate(YRS):
     put(DC, f"{CL[j]}4", y, BOLD, HDR)
@@ -736,7 +737,7 @@ DC.column_dimensions["A"].width = 58
 V = S["Val"]
 VR = {}
 put(V, "A1", "Val — 目標價（股價基準日＋12 個月）＝DCF（情境加權）× 權重 ＋ Comparable（分部 P/S 加總，情境加權）× 權重", BOLD)
-put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.0）；Comparable 主腿為同業中位 P/S × rel_mult × 目標時點 TTM 分部營收，只扣非控制權益（P/S 為股權口徑，含淨現金）。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
+put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.0）；Comparable 主腿為同業中位 P/S × rel_mult × 目標時點 TTM 分部營收 ÷ 基本流通股數（P/S 為母公司股東市值口徑，已含淨現金，不扣非控制權益）。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
 r = 4
 put(V, f"A{r}", "0.3 結論", BOLD)
 r += 1
@@ -757,7 +758,7 @@ for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
 for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝FY2032 NOPAT ×（1 + g）"), ("tv", "永續價值＝NOPAT(FY2033)×(1 − g／RONIC)／(WACC − g)"),
-               ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"), ("tvsh", "永續價值占 EV"), ("nd", "− 淨有息負債（負值＝淨現金，加回）"), ("nci", "− 非控制權益（DCF 腿：帳面 × 估值倍數；P/S 腿另列，只扣帳面）"),
+               ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"), ("tvsh", "永續價值占 EV"), ("nd", "− 淨有息負債（負值＝淨現金，加回；已加下列現金流）"), ("cashr", "其中：2026-10-01 至評價日的自由現金流（FY2026E 情境 B FCFF＋稅後營業外，按天數比例 − 期中股利）"), ("nci", "− 非控制權益（只在 DCF 腿扣；帳面 × 估值倍數）"),
                ("eqv", "股權價值"), ("shv", "每股價值（日圓，評價日）"), ("dcf12", "DCF 情境價值推到 12 個月後（× (1+ke) − 股利）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
@@ -766,13 +767,13 @@ for k, lab in (("tvyr_m", "終值折現年數（模型）＝FY2032 期中折現�
                ("tvyr_d", "差（年）：模型 − 日曆（只因 2028、2032 兩個閏日；模型用 stub 加整年的 365 日慣例，與 tools/fcff_dcf.py 同；未修改）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
-put(V, f"A{r}", "0.0 Comparable 主腿（G6）：分部 P/S 加總＝Σ（同業中位 P/S × rel_mult × 目標時點 TTM 分部營收）− 非控制權益（P/S 為股權口徑，不再扣淨債務，淨現金已含在市值內），÷ 稀釋股數", BOLD); r += 1
+put(V, f"A{r}", "0.0 Comparable 主腿（G6）：分部 P/S 加總＝Σ（同業中位 P/S × rel_mult × 目標時點 TTM 分部營收）÷ 基本流通股數（P/S 為母公司股東市值口徑，不再扣淨債務與非控制權益）", BOLD); r += 1
 VR["pm_h"] = r
 for j_, h_ in enumerate(["分部", "情境 A", "情境 B", "情境 C", "同業中位 P/S × rel_mult", "rel_mult"]):
     put(V, f"{L(j_+1)}{r}", h_, BOLD, HDR)
 r += 1
 for k_, lab_ in (("pm_hrt", "HR Technology（目標時點 TTM 營收，十億日圓）"), ("pm_stf", "Staffing（TTM 營收）"), ("pm_mmt", "MMT（TTM 營收）"), ("pm_ev", "分部 P/S 加總（股權口徑市值）"),
-                 ("pm_nd", "淨有息負債（P/S 為市值口徑，已含負債與現金，不再調整）"), ("pm_nci", "− 非控制權益"), ("pm_eq", "股權價值"), ("pm_ps", "每股價值（日圓，目標時點；Comparable 主腿）")):
+                 ("pm_nd", "淨有息負債（P/S 為市值口徑，已含負債與現金，不再調整）"), ("pm_nci", "非控制權益（市值型 P/S 已是母公司股東價值，不扣）"), ("pm_eq", "股權價值"), ("pm_ps", "每股價值（日圓，目標時點；Comparable 主腿）")):
     VR[k_] = r; put(V, f"A{r}", lab_); r += 1
 r += 1
 put(V, f"A{r}", "情境目標價", BOLD); r += 1
@@ -785,7 +786,7 @@ r += 1
 VR["ai_tp"] = r
 r += 2
 put(V, f"A{r}", "0.4 DCF 與 Comparable 落差分解（情境 B，每股日圓；兩法皆在目標時點）", BOLD); r += 1
-for k, lab in (("g_tot", "落差＝Comparable 每股 − DCF 每股"), ("g_mult", "其中：倍數（P/S 主腿加總 − DCF 隱含目標時點 EV，÷ 稀釋股數）"),
+for k, lab in (("g_tot", "落差＝Comparable 每股 − DCF 每股"), ("g_mult", "其中：倍數（P/S 主腿加總 ÷ 基本股數 − DCF 隱含目標時點 EV ÷ 稀釋股數）"),
                ("g_lev", "其中：槓桿（P/S 主腿為股權口徑不加淨現金，DCF 由 EV 加回淨現金；兩法扣除差）"), ("g_time", "其中：時點（兩法同在目標時點）"),
                ("g_sbc", "其中：股票薪酬（DCF 已費用化、P/S 倍數不調整，本項無落差；加回對照見 0.8）"), ("g_chk", "檢查：分解合計 − 落差（應為零）"),
                ("g_evd", "DCF 隱含目標時點 EV（十億日圓）"), ("g_imp", "DCF 隱含股權價值／目標時點 TTM 分部營收合計（P/S，倍）"), ("g_sum", "P/S 主腿使用的加權 P/S（倍，含 rel_mult）")):
@@ -793,7 +794,7 @@ for k, lab in (("g_tot", "落差＝Comparable 每股 − DCF 每股"), ("g_mult"
 r += 1
 put(V, f"A{r}", "0.5 本公司現行倍數與同業（第 47 條）", BOLD); r += 1
 for k, lab in (("c_ev", "本公司現行 EV（現價 × 稀釋股數 ＋ 淨債務（負值＝淨現金）＋ 非控制權益帳面 × 估值倍數（現行 EV 口徑），十億日圓）"), ("c_eb", "本公司最近四季合併 EBITDA+S（公司口徑，十億日圓）"),
-               ("c_mult", "本公司現行 EV／最近四季 EBITDA+S（倍；對照，無同業 EBITDA 倍數）"), ("c_ps", "本公司現行 P/S（現價 × 稀釋股數 ÷ 最近四季營收）"),
+               ("c_mult", "本公司現行 EV／最近四季 EBITDA+S（倍；對照，無同業 EBITDA 倍數）"), ("c_ps", "本公司現行 P/S（現價 × 基本流通股數 ÷ 最近四季營收）"),
                ("c_psp", "同業原始中位 P/S 依分部目標時點營收加權（倍，未乘 rel_mult）"), ("c_ratio", "本公司現行 P/S ÷ 同業原始加權中位 P/S"),
                ("c_rel", "rel_mult 依分部營收加權（三分部皆取 1.00，Assumed）"), ("c_rr", "隱含重估（主腿採用 P/S ÷ 現行 P/S − 1）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
@@ -840,7 +841,8 @@ for s in "ABC":
     put(V, f"{c}{VR['pvtv']}", f"={c}{VR['tv']}*DCF!{CL[9]}7*(1+$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
     put(V, f"{c}{VR['ev']}", f"={c}{VR['pvx']}+{c}{VR['pvtv']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['tvsh']}", f"={c}{VR['pvtv']}/{c}{VR['ev']}", None, None, "0.0%")
-    put(V, f"{c}{VR['nd']}", f"=-{I('nd0')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['cashr']}", f"=(DCF!{CL[3]}{DR['B']['fcff']}+{I('nonop')}*(1-{I('tax')}))*({I('val_date')}-DATE(2026,9,30))/365-{I('dps0')}/2*{I('sh_basic')}/1000", None, None, "#,##0.0")
+    put(V, f"{c}{VR['nd']}", f"=-{I('nd0')}+{c}{VR['cashr']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['nci']}", f"=-{I('nci0')}*{I('nci_mult')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['eqv']}", f"={c}{VR['ev']}+{c}{VR['nd']}+{c}{VR['nci']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['shv']}", f"={c}{VR['eqv']}*1000/({I('sh_dil')})", None, None, "#,##0.00")
@@ -849,9 +851,9 @@ for s in "ABC":
         put(V, f"{c}{VR[k_]}", f"=PL!{CL[4]}{R[seg_]}*(1-({I('tp_date')}-{I('fye')})/365)+PL!{CL[5]}{R[seg_]}*({I('tp_date')}-{I('fye')})/365", None, None, "#,##0.0")
     put(V, f"{c}{VR['pm_ev']}", "=" + "+".join(f"{c}{VR[k_]}*$E${VR[k_]}" for k_, _ in PMK), None, None, "#,##0.0")
     put(V, f"{c}{VR['pm_nd']}", 0, None, None, "#,##0.0")
-    put(V, f"{c}{VR['pm_nci']}", f"=-{I('nci0')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['pm_nci']}", 0, None, None, "#,##0.0")
     put(V, f"{c}{VR['pm_eq']}", f"={c}{VR['pm_ev']}+{c}{VR['pm_nd']}+{c}{VR['pm_nci']}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['pm_ps']}", f"={c}{VR['pm_eq']}*1000/{I('sh_dil')}", None, None, "#,##0.00")
+    put(V, f"{c}{VR['pm_ps']}", f"={c}{VR['pm_eq']}*1000/{I('sh_basic')}", None, None, "#,##0.00")
     put(V, f"B{VR['t_' + s]}", f"={I('w_dcf')}*{c}{VR['dcf12']}+(1-{I('w_dcf')})*{c}{VR['pm_ps']}", None, None, "#,##0.00")
     put(V, f"B{VR['gate_' + s] if s != 'B' else VR['fcf_gate']}", f"=SUM(DCF!{CL[3]}{D_['gate']}:{CL[7]}{D_['gate']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['ai_B']}", f"=PL!{CL[9]}{R['ai_oi']}", None, None, "#,##0.0")
@@ -875,8 +877,8 @@ put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_in"]}<0,OR(B{VR["valrate"]}="強力
 sh = I('sh_dil')
 put(V, f"B{VR['g_tot']}", f"=C{VR['pm_ps']}-C{VR['dcf12']}", None, None, "#,##0.00")
 put(V, f"B{VR['g_evd']}", f"=C{VR['dcf12']}*{sh}/1000-C{VR['nd']}-C{VR['nci']}", None, None, "#,##0")
-put(V, f"B{VR['g_mult']}", f"=(C{VR['pm_ev']}-B{VR['g_evd']})*1000/{sh}", None, None, "#,##0.00")
-put(V, f"B{VR['g_lev']}", f"=((C{VR['pm_nd']}+C{VR['pm_nci']})-(C{VR['nd']}+C{VR['nci']}))*1000/{sh}", None, None, "#,##0.00")
+put(V, f"B{VR['g_mult']}", f"=C{VR['pm_ev']}*1000/{I('sh_basic')}-B{VR['g_evd']}*1000/{sh}", None, None, "#,##0.00")
+put(V, f"B{VR['g_lev']}", f"=(C{VR['pm_nd']}+C{VR['pm_nci']})*1000/{I('sh_basic')}-(C{VR['nd']}+C{VR['nci']})*1000/{sh}", None, None, "#,##0.00")
 put(V, f"B{VR['g_time']}", 0, None, None, "#,##0.00")
 put(V, f"B{VR['g_sbc']}", 0, None, None, "#,##0.00")
 put(V, f"B{VR['g_chk']}", f"=B{VR['g_mult']}+B{VR['g_lev']}+B{VR['g_time']}+B{VR['g_sbc']}-B{VR['g_tot']}", None, None, "#,##0.000")
@@ -886,7 +888,7 @@ put(V, f"B{VR['g_sum']}", f"=C{VR['pm_ev']}/({SUMPM})", None, None, "0.00")
 put(V, f"B{VR['c_ev']}", f"={I('px')}*{sh}/1000+{I('nd0')}+{I('nci0')}*{I('nci_mult')}", None, None, "#,##0")
 put(V, f"B{VR['c_eb']}", f"={I('ttm_ebs')}", None, None, "#,##0.0")
 put(V, f"B{VR['c_mult']}", f"=B{VR['c_ev']}/B{VR['c_eb']}", None, None, "0.0")
-put(V, f"B{VR['c_ps']}", f"={I('px')}*{I('sh_dil')}/1000/{I('ttm_rev')}", None, None, "0.00")
+put(V, f"B{VR['c_ps']}", f"={I('px')}*{I('sh_basic')}/1000/{I('ttm_rev')}", None, None, "0.00")
 put(V, f"B{VR['c_psp']}", "=(" + "+".join(f"C{VR[k_]}*{I(ik_)}" for (k_, _), ik_ in zip(PMK, ("psm_hrt", "psm_stf", "psm_mmt"))) + f")/({SUMPM})", None, None, "0.00")
 put(V, f"B{VR['c_ratio']}", f"=B{VR['c_ps']}/B{VR['c_psp']}", None, None, "0.00")
 put(V, f"B{VR['c_rel']}", "=(" + "+".join(f"C{VR[k_]}*{I(rk_)}" for (k_, _), rk_ in zip(PMK, ("rel_hrt", "rel_stf", "rel_mmt"))) + f")/({SUMPM})", None, None, "0.000")
@@ -897,7 +899,7 @@ for k, dref in (("o_rf", I('rf_date')), ("o_cons", I('cons_date'))):
 put(V, f"B{VR['o_peer']}", f"=MIN(Peers!$D${PS0}:$D${PS0 + len(PSROWS) - 1})", None, None, "yyyy-mm-dd")
 put(V, f"C{VR['o_peer']}", f'=COUNTIF(Peers!$E${PS0}:$E${PS0 + len(PSROWS) - 1},"逾期")&" 列逾期（共 {len(PSROWS)} 列）；最舊價格日見 B"')
 for k, lab, note in (("tpdcf", "DCF 目標價（情境加權）", "三情境 DCF 推到 12 個月後（扣期間股利）依權重 25／50／25 加權"),
-                     ("tpcomp", "Comparable 目標價（P/S 主腿，情境加權）", f"同業中位 P/S（{PS_ASOF.isoformat()}，Analogy）× rel_mult（三分部皆取 1.00，Assumed）× 目標時點 TTM 分部營收，只扣非控制權益"),
+                     ("tpcomp", "Comparable 目標價（P/S 主腿，情境加權）", f"同業中位 P/S（{PS_ASOF.isoformat()}，Analogy）× rel_mult（三分部皆取 1.00，Assumed）× 目標時點 TTM 分部營收 ÷ 基本流通股數"),
                      ("tp", "目標價（DCF 與 Comparable 加權）", "DCF 與 Comparable 依 In 頁權重加權"),
                      ("px", f"現價（{PXDATE.isoformat()} 收盤）", f"software_ai/data/px/{PXF}（單一來源，同批統一現價檔）"),
                      ("cons", "市場共識目標價", "stockanalysis.com 16 家，2026-10-23（早於現價日，逾期）；只作對照"),
@@ -967,7 +969,7 @@ RB = PR["B"]; DB = DR["B"]
 yrs_c = [CL[5], CL[6], CL[7], CL[8], CL[9]]
 put(RV, f"B{RVR['px']}", f"={I('px')}", None, None, "#,##0.00")
 put(RV, f"B{RVR['eqt']}", f"=B{RVR['px']}*{I('sh_dil')}/1000", None, None, "#,##0")
-put(RV, f"B{RVR['evr']}", f"=B{RVR['eqt']}+{I('nd0')}+{I('nci0')}*{I('nci_mult')}", None, None, "#,##0")
+put(RV, f"B{RVR['evr']}", f"=B{RVR['eqt']}-Val!C{VR['nd']}+{I('nci0')}*{I('nci_mult')}", None, None, "#,##0")
 
 
 def ev_expr(m):
@@ -1187,8 +1189,8 @@ def _sc2(key):
 DIAG_PARTS = diag_recruit.parts(dict(E=E, T=T, Vb=Vb, I=I, sc=_sc2, px=_pxv, co_med=CO_MED, reverse=(SENS or {}).get("reverse"), RVR=RVR, PS0=PS0, PSN=len(PSROWS)))
 put(RD, "A1", FM("Recruit Holdings（6098）個股模型 v", VER, "｜build_id ", E(f"Sens!D{SE_BID}"), "｜資料截止日 ", E(T(I("data_date"), "yyyy-mm-dd")), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", E(T(I("px_date"), "yyyy-mm-dd")),
                  "｜評價日 ", E(T(I("val_date"), "yyyy-mm-dd")), "｜目標時點 ", E(T(I("tp_date"), "yyyy-mm-dd")), f"（本版未做先驗；Tokenomics 快照 {TKV}；單位經濟模組在 In 頁自建，待 unit_economics 擴充）"))
-put(RD, "A2", FM("v0.2 要點（G14，2026-12-03）：(1) 市場輸入全批統一改讀共用資料檔，建置程式不寫死：現價 data/px/", PXF, "、rf data/market_params_", PX.DATE, ".json（日本 10 年期，", RFDATE.isoformat(), "）、同業現價 P/S relmult_hist/out/", PPF, "、歷史相對倍數 relmult_hist/out/recruit.json（方法 ", RM_METHOD, "）；現價日 ", PXDATE.isoformat(), "（v0.1 為 2026-11-27）。",
-                 "匯率 fx 為 H1 FY2026 期間平均 159.2（公司揭露，定義不動，不隨現價日更新）。(2) 終值折現年數已量測：模型 ", E(T(Vb("tvyr_m"), "0.0000")), " 年，評價日到 FY2032 年度年底 ", E(T(Vb("tvyr_c"), "0.0000")), " 年，差只因兩個閏日，未修改（Val 頁 0.1a）。(3) 財報實績：截至 2026-12-02 無新季度實績（最新為 FY2026 第 2 季決算 2026-11-11；第 3 季 2026-12-31 才結束），未滾入。",
+put(RD, "A2", FM("v0.3 要點（2026-12-24，全面複核）：HR Technology 三個區域的 FY2026 成長改用公司 11-11 指引；現金改用公司定義的 Gross cash；9-30 至評價日的自由現金流滾入淨現金；同業法不扣非控制權益、改除基本股數。2026-11-18 宣布出售學習事業（スタディサプリ，2027-04-01 交割，金額未公布）未入模型。v0.2 要點（G14，2026-12-03）：(1) 市場輸入全批統一改讀共用資料檔，建置程式不寫死：現價 data/px/", PXF, "、rf data/market_params_", PX.DATE, ".json（日本 10 年期，", RFDATE.isoformat(), "）、同業現價 P/S relmult_hist/out/", PPF, "、歷史相對倍數 relmult_hist/out/recruit.json（方法 ", RM_METHOD, "）；現價日 ", PXDATE.isoformat(), "（v0.1 為 2026-11-27）。",
+                 "匯率 fx 為 H1 FY2026 期間平均 159.2（公司揭露，定義不動，不隨現價日更新）。(2) 終值折現年數已量測：模型 ", E(T(Vb("tvyr_m"), "0.0000")), " 年，評價日到 FY2032 年度年底 ", E(T(Vb("tvyr_c"), "0.0000")), " 年，差只因兩個閏日，未修改（Val 頁 0.1a）。(3) 財報實績：截至 2026-12-24 無新季度實績（最新為 FY2026 第 2 季決算 2026-11-11；第 3 季 2026-12-31 才結束），未滾入。",
                  "(4) rel_mult 三分部維持 1.00（Assumed），分部相對倍數 v2 讀數只列 Peers 與 Sens 對照；ERP 低／高案例仍在 Sens。(5) 影響拆解見資料夾 README。前版要點：v0.1（G11，2026-11-29）第二批新次產業樣板（人資）。命題＝人力替代率 × 招聘量：HR Technology 以美國日均職缺 × ARPJ（原型 A 變形）驅動，AI 配對提高每職缺營收為增量、企業少招人與 AI 代理繞過為侵蝕；Staffing 為原型 L；MMT 簡化。",
                  "分部依最新口徑（HR Technology、Staffing、MMT；2025-04-01 起 HR Solutions 移入 HR Technology、Matching & Solutions 更名 MMT，FY2024、FY2025 為公司重編值，FY2023 為舊口徑）。Comparable 主腿＝分部同業 P/S × rel_mult（三分部皆取 1.00，理由見 In 頁）；DCF 與 Comparable 各 50%，三情境只在 AI 驅動分化。未做項目：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照（不適用）、三層協調（不適用）、EV／EBITDA 同業對照列（未取同業 EBITDA）。"))
 put(RD, "A3", "命題：AI 進入招聘與人力服務後，每單位營收的變化＝AI 帶來的營收增量（AI 配對提高每職缺營收 ARPJ）減去營收侵蝕（企業少招人、AI 代理繞過付費曝光、派遣與安置時數被取代、MMT 流量被分流）減去向模型商購買的推論成本；本模型以三情境檢驗淨效果的正負與大小。人力替代率與招聘量是承重變數。")
@@ -1209,8 +1211,8 @@ put(RD, "A13", FM("情境分化依據：A／B／C 只在四個 AI 驅動分化�
                   "）、Staffing 替代率（", E(T(I("rep_stf_A"), "0%")), "／", E(T(I("rep_stf_B"), "0%")), "／", E(T(I("rep_stf_C"), "0%")), "）、MMT 分流（", E(T(I("rep_mmt_A"), "0%")), "／", E(T(I("rep_mmt_B"), "0%")), "／", E(T(I("rep_mmt_C"), "0%")),
                   "）。依據：公司只揭露 AI 推薦應徵占比約 70% 與 Career Scout／Talent Scout 季增幅（Interested-party，無絕對數與營收歸因），無量化 AI 營收，也無 token 量；美國職缺與 ARPJ 的年增是唯一可觀測的量價拆分（FY2025 職缺 −7%、ARPJ +17%；H1 FY2026 −3%、+37%）。分化幅度為判斷，不是觀測值。其他成長三情境相同。"))
 put(RD, "A14", FM("與標準規格的偏離：(1) 永續成長率用 ", E(T(I("g_tv"), "0.0%")), "（標準預設 3%），因日本名目成長與 JGB 10 年期 ", E(T(I("rf"), "0.00%")), " 下 3% 偏高；(2) β ", E(T(I("beta"), "0.000")), " 為資料商單一來源（原始 0.99）經 Blume 調整（0.67 × 原始 ＋ 0.33），未取得第二來源；(3) 資產負債表取 2026-09-30，現價取 ",
-                  E(T(I("px_date"), "yyyy-mm-dd")), "；(4) 非控制權益占權益不到 1%，DCF 腿以帳面 × ", E(T(I("nci_mult"), "0.0")), " 倍估值（P/S 腿只扣帳面一次）；(5) 三分部 rel_mult 皆取 1.00（偏離 G5 讀 JSON geo_base：JSON 為 Recruit 全公司序列，全公司被低利潤 Staffing 稀釋，套到高利潤 HR Technology 重複扣一次、套到 Staffing 重複計入 HR Technology 溢價；G3 第 4 條退路；見 In 頁與 Peers 頁），三分部工具讀數與全公司歷史中位只在 Sens 對照；",
-                  "(6) 股數：封面發行股數 − 庫藏 ＋ 信託股 ×（1 − 不稀釋比例 ", E(T(I("rsu_forf"), "0.0%")), "，Assumed）＋ 選擇權庫藏股法（未取得，記 0）；庫藏股授權餘額不入股數；(7) 淨債務含全部 IFRS 16 租賃負債（與 FCFF 資本支出含使用權資產取得一致），現金只計現金及約當現金（公司 Gross cash 9,882 億日圓含短期金融資產，組成未取得，未採用）；",
+                  E(T(I("px_date"), "yyyy-mm-dd")), "；(4) 非控制權益占權益不到 1%，DCF 腿以帳面 × ", E(T(I("nci_mult"), "0.0")), " 倍估值（P/S 腿不扣）；(5) 三分部 rel_mult 皆取 1.00（偏離 G5 讀 JSON geo_base：JSON 為 Recruit 全公司序列，全公司被低利潤 Staffing 稀釋，套到高利潤 HR Technology 重複扣一次、套到 Staffing 重複計入 HR Technology 溢價；G3 第 4 條退路；見 In 頁與 Peers 頁），三分部工具讀數與全公司歷史中位只在 Sens 對照；",
+                  "(6) 股數：封面發行股數 − 庫藏 ＋ 信託股 ×（1 − 不稀釋比例 ", E(T(I("rsu_forf"), "0.0%")), "，Assumed）＋ 選擇權庫藏股法（未取得，記 0）；庫藏股授權餘額不入股數；(7) 淨債務含全部 IFRS 16 租賃負債（與 FCFF 資本支出含使用權資產取得一致），現金取公司定義 Gross cash 9,882 億日圓（含短期金融資產，組成未取得；低端只計現金及約當現金 8,728 億日圓）；",
                   "(8) HR Technology 利益以美元計價成本結構（固定＋變動）延伸（G3 第 1 條，證據：H1 成本年增僅 +2.6%），Sens 保留成本隨營收成長的下緣；(9) FY2026 起匯率凍結於 H1 平均 159.2。"))
 put(RD, "A15", "不適用：Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照（Recruit 不自建算力，只向模型商購買推論，推論成本讀 Tokenomics 快照的市場價名稱）；三層協調（Coord 頁、C0、兩讀數）：非 Siliconomics 覆蓋；EV／EBITDA 同業對照列：未取得同業 EBITDA，未做。")
 put(RD, "A16", "已知限制（未找到／未查）：美國職缺數與 ARPJ 的絕對水準（只有年增）；Career Scout、Talent Scout 絕對使用數、AI 營收與 AI 推論成本金額、token 量；Staffing 時數、安置人數與分部毛利率；使用權資產取得金額；選擇權、可轉債數量；β 第二來源；FY2026、FY2027 營收與 EPS 共識；同業會計準則與租賃處理（多數）；歐洲及其他、日本的職缺與 ARPJ；FY2023 以前重編口徑（FY2023 舊口徑不可與 FY2024 起比較 HR Technology 與 MMT）。")
@@ -1251,7 +1253,7 @@ put(RD, "A42", FM("合理性關卡診斷（G3 第 3 條）：DCF 目標價 ÷ �
                   "；關卡狀態：", E(Vb("z_any")), "。", *DIAG_PARTS))
 put(RD, "A43", FM("相對倍數（G5 第 1 條）：三分部 rel_mult 皆取 1.00（HR Technology ", E(T(I("rel_hrt"), "0.00")), "、Staffing ", E(T(I("rel_stf"), "0.00")), "、MMT ", E(T(I("rel_mmt"), "0.00")), "；Assumed，區間 0.7–1.5）。工具輸出讀數僅供對照：HR Technology ", E(T("Peers!B6", "0.00")), "、Staffing ", E(T("Peers!B7", "0.00")), "、MMT ", E(T("Peers!B8", "0.00")), "。",
                   "原因：JSON 的本公司序列為 Recruit 全公司（被低利潤 Staffing 稀釋），對各分部同業的歷史相對值套到高利潤分部等於重複扣除，分部間不同質（README 複製規則 (4)）。對照：全公司對『分部加權同業 P/S』的歷史中位 ", f"{CO_MED:.3f}", " 乘在加總上（見 Sens 頁 @rel_co_med）；現行同業中位 ", E(T(I("psm_hrt"), "0.00")), " 倍（HR Technology）對本公司 ", E(T(Vb("c_ps"), "0.00")), " 倍。"))
-put(RD, "A44", FM("Comparable 口徑（G6）：主腿 P/S 以市值為分子，結果已是股權價值（含淨現金），只扣非控制權益，不再扣淨債務、不另加現金；DCF 由 EV 加回淨現金 ", E(T(f"-{I('nd0')}", "#,##0")), " 十億日圓。同業 P/S 價格日最舊 ", E(T(f"MIN(Peers!$D${PS0}:$D${PS0 + len(PSROWS) - 1})", "yyyy-mm-dd")), "，逾期 ", E(f'COUNTIF(Peers!$E${PS0}:$E${PS0 + len(PSROWS) - 1},"逾期")'),
+put(RD, "A44", FM("Comparable 口徑（G6）：主腿 P/S 以市值為分子，結果已是母公司股東價值（含淨現金），不扣非控制權益與淨債務、不另加現金，除以基本流通股數；DCF 由 EV 加回淨現金 ", E(T(f"-{I('nd0')}", "#,##0")), " 十億日圓。同業 P/S 價格日最舊 ", E(T(f"MIN(Peers!$D${PS0}:$D${PS0 + len(PSROWS) - 1})", "yyyy-mm-dd")), "，逾期 ", E(f'COUNTIF(Peers!$E${PS0}:$E${PS0 + len(PSROWS) - 1},"逾期")'),
                   " 列（共 ", str(len(PSROWS)), " 列）。分部營收只含 HR Technology、Staffing、MMT，Adjustments 淨額（分部間消除，約 −29 十億日圓）未計。"))
 put(RD, "A41", FM("DCF 與 Comparable 落差歸因（情境 B）：Comparable（P/S 主腿）", E(T(Vb("pm_ps", "C"), "#,##0")), " − DCF ", E(T(Vb("dcf12", "C"), "#,##0")), " ＝ ", E(T(Vb("g_tot"), "+#,##0;-#,##0")), " 日圓／股：倍數 ", E(T(Vb("g_mult"), "+#,##0;-#,##0")), "、槓桿（淨現金 DCF 加回而 P/S 不加）", E(T(Vb("g_lev"), "+#,##0;-#,##0")), "、時點 ", E(T(Vb("g_time"), "+#,##0;-#,##0")),
                   "、股票薪酬 ", E(T(Vb("g_sbc"), "+#,##0;-#,##0")), "。P/S 主腿使用加權 P/S ", E(T(Vb("g_sum"), "0.00")), " 倍（含 rel_mult），DCF 隱含 ", E(T(Vb("g_imp"), "0.00")), " 倍；本公司現行 P/S ", E(T(Vb("c_ps"), "0.00")), " 倍；主腿採用 P/S 對現行的隱含重估 ", E(T(Vb("c_rr"), "+0%;-0%")), "。"))

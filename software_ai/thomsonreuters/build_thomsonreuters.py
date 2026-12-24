@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Thomson Reuters 個股模型 v0.2（垂直資訊樣板：專有資料訂閱 × 模型替代；原型 S 為底；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
-用法：python3 build_thomsonreuters.py <raw.xlsx> [--sens data/sens_v02_20261203.json] [--kreq data/kreq_v02.json] [--rowmap rowmap.json] [--set 鍵=值 ...]
+"""Thomson Reuters 個股模型 v0.3（垂直資訊樣板：專有資料訂閱 × 模型替代；原型 S 為底；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
+用法：python3 build_thomsonreuters.py <raw.xlsx> [--sens data/sens_v03_20261224.json] [--kreq data/kreq_v03.json] [--rowmap rowmap.json] [--set 鍵=值 ...]
 所有計算為活公式；輸入在 In 頁（藍字）。LibreOffice 重算後才有快取值。
 """
 import csv, datetime, hashlib, importlib.util, json, os, sys
@@ -17,7 +17,7 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--set":
         _k, _v = sys.argv[_i + 1].split("=", 1)
         SETS[_k] = _v if "-" in _v[1:] else float(_v)   # 日期（YYYY-MM-DD）或數值；只供影響拆解與回復用
-VER, VDATE = "0.2", "20261203"
+VER, VDATE = "0.3", "20261224"
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價與 rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）
@@ -109,7 +109,7 @@ add("dps", "每股股利（年化）", "US$/股", None, 2.62, None, D0, Q3PR + "
 add("rf", "無風險利率（10 年美債）", "比例", 0.045, MP["value"], 0.055, MP["tag"], "software_ai/data/market_params_%s.json（px.rf(\"US\")；全批統一，G14）：%s；%s；區間 4.5%%–5.5%% 為本模型沿用區間（Sens 另有 rf 低／高案）" % (PX.DATE, MP["source"], MP["note"]))
 add("rf_date", "無風險利率資料日期", "日期", None, RFD, None, MP["tag"], "software_ai/data/market_params_%s.json US.date" % PX.DATE)
 add("data_date", "資料截止日（市場輸入）", "日期", None, PXD, None, D0, "市場輸入截止日（現價、rf、同業 P/S）；財報最新季仍為 Q3 2026（研究包 2026-11-29 擷取；2026-12-02 查 SEC EDGAR 申報清單，Q3 6-K 之後無新季度實績申報）")
-add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 3), None, D0, "本版建置日")
+add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 24), None, D0, "本版建置日")
 add("beta_raw", "Beta（5 年；兩來源中位數）", "—", 0.19, 0.195, 0.9, D0, "兩來源（頁面約 2026-11-03）：StockAnalysis 5 年 β 0.20、Yahoo 5 年月 β 0.19，取中位數 0.195（原版只有 StockAnalysis 0.20）；區間參照另有 Motley Fool 0.51（方法不明，不入中位數，見 beta_fool）；高端 0.9 為假設（資訊服務同業的典型水準，未查核）。經濟面保留意見：β 約 0.2 對應 ke 約 7.2%，對含 AI 替代風險的資訊服務公司偏低，列為承重輸入；β 0.51 與 0.9 兩案評等不變（見 Sens）")
 add("beta_fool", "Beta 區間參照：Motley Fool 0.51（方法不明；只作 Sens 一案）", "—", None, 0.51, None, D0, "Motley Fool TRI 報價頁 β 0.51（方法與期間未揭露）；不入基準中位數，Sens 以 beta_raw＝0.51 重算")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）")
@@ -128,6 +128,8 @@ PS_SUB = _st.median(float(PSR_[t]["市值（百萬，幣別同左）"]) / float(
 add("ps_peer_sub", "同業中位 P／S：只用 RELX、WKL、FDS（法律稅務資訊與資料服務類；Sens 用）", "倍", None, PS_SUB, None, DE, "RELX、WKL、FDS 三家 P／S（peer_ps %s 檔）中位數；排除指數與評等類 MCO、SPGI 與 VRSK。注意：換同業組後相對倍數 rel_mult（%.3f）未重算，只作方向參考；RELX、WKL 只有半年資料" % (PPDATE, RM["geo_base"]))
 add("ps_peer_db", "同業中位 P／S：資料庫最近一季中位（對照；Sens 用）", "倍", None, PP["db_last_quarter"]["median"], None, DE, "peer_ps JSON db_last_quarter（季末 %s，%d 家）；相對現價日逾期（最近一季為 2026-06-30，資料庫尚無 2026-09-30）" % (PP["db_last_quarter"]["q"], PP["db_last_quarter"]["n_peers"]))
 add("rel_ps", "相對倍數：僅 PS 讀數（ps_only；Sens 用）", "倍", None, RM["sens"]["ps_only"], None, DE, "relmult_hist JSON sens.ps_only")
+_h = [x["rel"] for x in RM["ps_series"] if x["rel"] is not None and x["q"][5:7] in ("06", "12") and x["n_peers"] >= 5]
+add("rel_half", "相對倍數：只取 6 月底與 12 月底的季點（RELX、WKL 只有半年資料；Sens 用）", "倍", None, _st.median(_h), None, DE, "relmult_hist/out/thomsonreuters.json 的 ps_series 只取半年點（%d 點，每點有五到六家同業）中位數；RELX、WKL 只有半年資料，3 月與 9 月底的同業中位只剩四家且偏高，相對值因此偏低。規格未訂此做法，只作對照，不進基準" % len(_h))
 add("rel_psg_ref", "相對倍數：PSG 讀數（只作參考，不進基準；有效點不足 12）", "倍", None, RM["psg_reading_ref_only"], None, DE, "relmult_hist JSON psg_reading_ref_only；psg_only 為 null（缺者寫明）")
 add("rel_gr", "相對倍數：成長比（本公司 TTM 營收年增 ÷ 同業中位；TTM，NTM 未取得）", "比例", None, RM["growth_ratio"]["value"], None, DE, "relmult_hist JSON growth_ratio（本公司 %.1f%%、同業中位 %.1f%%，%s 季末；同業只 %d 家有季資料）" % (RM["growth_ratio"]["company_g"] * 100, RM["growth_ratio"]["peer_median_g"] * 100, RM["growth_ratio"]["quarter"], RM["growth_ratio"]["n_peers"]))
 # 營收基期（Verified）
@@ -139,7 +141,7 @@ add("q4_elim", "分部間沖銷：Q4 2025（重編；FY2025 −24 減 9M −17�
 add("ebitda_9m", "調整後 EBITDA：2026 前三季（持續經營；含 Corporate Center −166）", "US$M", None, 2140, None, D0, Q3PR + "；9M 利益率 37.9%")
 for k, lab in (("legal", "Legal Professionals"), ("corp", "Corporates"), ("tax", "Tax, Audit & Accounting Professionals"), ("reu", "Reuters")):
     add("mq4_" + k, f"{lab} Q4 調整後 EBITDA 利益率（取 Q4 2025 重編實績）", "比例", MQ4[k] - 0.02, MQ4[k], MQ4[k] + 0.02, DE, "Q4 2025 分部 EBITDA（FY2025 重編減 9M 2025 重編）÷ Q4 2025 分部營收；Q4 季節性高於全年平均，故 FY2026 Q4 用本季實績而非 TTM")
-add("cc_q4", "Corporate Center 成本：Q4 2026（假設）", "US$M", 35, 50, 70, AS, "9M2026 −166（平均 −55／季）、Q4 2025 −70（含已剝離 Print 的 stranded 成本）；公司 2026 指引 190–195（Interested-party，只作參照；不反推）")
+add("cc_q4", "Corporate Center 成本：Q4 2026（假設）", "US$M", 24, 27, 50, IP, "公司 2026-11-03 指引全年 190–195，減 9M2026 實績 166＝24–29，取 27；高端 50＝前三季平均 55 附近（v0.2 基準 50，當時沒有採用指引，使 FY2026 全年 216 高於指引上緣）", "公司指引（管理層）")
 add("gq4", "Big 3 Q4 2026 營收年增（相對 Q4 2025 重編）", "比例", 0.075, 0.09, 0.105, AS, "前三季重編後總營收年增 10.7%／10.3%／10.6%（Derived），有機成長 8%／10%／10%；Q4 指引有機約 8%（Interested-party，只作參照）；區間涵蓋兩者")
 add("gq4_r", "Reuters Q4 2026 營收年增", "比例", 0.03, 0.06, 0.09, AS, "前三季有機 6%／7%／12%（含生成式 AI 內容授權，多屬一次性交易型）；Q4 2025 有機 +5%")
 add("da_q4", "折舊與攤銷：Q4 2026（軟體＋其他無形＋折舊；以 Q3 2026 計）", "US$M", 235, 250, 265, DE, "Q3 2026：軟體 202＋其他無形 23＋折舊 24＝249（Q3 2026 MD&A 調節表）；Q4 沿用")
@@ -148,7 +150,7 @@ add("opg26", "其他營業利得（9M2026 實績；Q4 假設 0；不進 NOPAT �
 add("acq0", "已收購軟體與無形資產攤銷（FY2026：軟體 232＋其他無形約 95）", "US$M", None, 327, None, DE, "9M 軟體收購攤銷 174＋Q3 58 推 Q4≈58＝232；其他無形 72＋Q4≈23＝95（Derived）")
 add("acq_dec", "已收購攤銷逐年衰減率（不含新併購）", "比例/年", 0.08, 0.15, 0.25, AS, "無證據；預測期不含併購支出（併購營收也不入預測），攤銷隨既有資產到期遞減")
 add("da_int", "內部開發軟體攤銷＋折舊占營收（不含收購攤銷）", "比例", 0.080, 0.087, 0.095, DE, "FY2026E：軟體攤銷（≈798）減收購部分（232）＋折舊（≈100）≈666 ÷ 營收 ≈7.7B ＝ 8.7%；與應計資本支出 8.8%（FY2025 614÷6,986）同量級")
-add("capex_pct", "資本支出占營收（現金）", "比例", 0.08, 0.09, 0.10, DE, "FY2025 重編 632÷6,986＝9.0%；9M2026 508÷5,651＝9.0%（Derived）；公司指引應計約 8.5–9.0%（只作參照）")
+add("capex_pct", "資本支出＋租賃本金占營收（現金）", "比例", 0.09, 0.0985, 0.105, D0, "資本支出 9.0%＋租賃本金約 0.85%：租賃本金 FY2025 64÷6,986＝0.9%、9M2026 45÷5,651＝0.8%（Q3 2026 MD&A 自由現金流調節表）。EBITDA 已排除租賃成本、折舊加回含使用權資產，續租支出必須在現金流扣一次；低端 9.0%＝不另扣（租賃負債 228 已列債務，與其中一年有部分重疊）。資本支出：FY2025 重編 632÷6,986＝9.0%；9M2026 508÷5,651＝9.0%（Derived）；公司指引應計約 8.5–9.0%（只作參照）")
 add("wc_k", "營運資金流入占營收增量比例", "比例", 0.0, 0.10, 0.20, AS, "公司現金流量表「營運資金及其他」FY2024 +176（營收增量 464）、FY2025 +43（增量 218）、9M2026 −168（Verified；Derived 比例 38%／20%／負值）；季節性大，取 10%")
 add("sbc_pct", "股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）", "比例", 0.015, 0.019, 0.023, DE, "9M2026 106÷5,651＝1.9%；FY2025 111÷7,476＝1.5%（2025 年報 Note 26；Derived）")
 add("oth26", "FY2026 業外淨額（淨利息＋其他財務＋權益法；不含營業利得）", "US$M", -215, -190, -165, DE, "9M2026：淨利息 −137、其他財務 +19、權益法損失 −16；Q4 以 Q3 利息 −51 外推（含 2026-09 新發債）；Derived／Assumed 混合，標 Derived")
@@ -184,7 +186,7 @@ SC = {
 # 利潤率基準（TTM 持平）
 for k, lab in (("legal", "Legal Professionals"), ("corp", "Corporates"), ("tax", "Tax, Audit & Accounting Professionals"), ("reu", "Reuters")):
     add("m_" + k, f"{lab} 調整後 EBITDA 利益率（近四季 TTM，含已內含的推論成本；全期持平）", "比例", MTTM[k] - 0.02, MTTM[k], MTTM[k] + 0.02, DE, "（FY2025 重編 − 9M2025 重編 ＋ 9M2026）分部 EBITDA ÷ 同期營收：%d÷%d（Q3 2026 MD&A、Q1 2026 新聞稿；原則第 35 條：比率以最近實績為起點、改善路徑只放 Sens）" % (TTM_E[k], TTM_REV[k]))
-add("cc_pct", "Corporate Center 成本占營收（全期持平於 2026 前三季）", "比例", 0.024, 0.0294, 0.034, DE, "9M2026 166÷5,651＝2.94%（含 Print 剝離後的 stranded 成本；TTM 236÷7,524＝3.1%）")
+add("cc_pct", "Corporate Center 成本占營收（全期持平於 2026 指引換算值）", "比例", 0.024, 0.025, 0.034, IP, "公司 2026-11-03 指引全年 190–195 ÷ 指引換算營收約 7,650＝2.5%；低端 2.4%；高端 3.4%。9M2026 166÷5,651＝2.94%、TTM 3.1% 含 Print 剝離後的留存成本，公司指引顯示 Q4 起下降（v0.2 基準 2.94%）", "公司指引（管理層）")
 
 for _k, _v in SETS.items():
     for _i, _row in enumerate(INP):
@@ -192,7 +194,7 @@ for _k, _v in SETS.items():
             INP[_i] = _row[:4] + ((datetime.date.fromisoformat(_v) if isinstance(_v, str) else _v),) + _row[5:]
 
 ws = SH["In"]
-ws["A1"] = "Thomson Reuters 個股模型 v0.2 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M，會計年度＝曆年（FY2026＝2026-01-01～2026-12-31），持續經營口徑（Global Print 已列終止營業單位）。"
+ws["A1"] = "Thomson Reuters 個股模型 v0.3 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M，會計年度＝曆年（FY2026＝2026-01-01～2026-12-31），持續經營口徑（Global Print 已列終止營業單位）。"
 ws["A2"] = "基準欄 E 進主模型；D／F（敏感度低／高）只用於 Sens 頁一次動一個參數，不進目標價。情境專屬列（鍵尾 _A／_B／_C）由「情境驅動對照」節並列。本版未做事前驗證。"
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因"], 1):
     c = ws.cell(3, j, h); c.font = BOLD; c.fill = HDR
@@ -483,7 +485,7 @@ for si, s in enumerate("ABC"):
         P[R("eps")] = f"={R('ni')}/{R('shs')}"
 PL_END = BASE0 + 3 * (len(PLB) + 4)
 b = PR["B"]
-STD = ["營收", "營收年增率", "營業成本", "毛利", "毛利率", "營業費用", "營業利益", "營業利益率", "其他收入", "稅前利益", "所得稅", "稅後淨利", "淨利率", "EPS（GAAP 稀釋，美元）", "淨利年增率"]
+STD = ["營收", "營收年增率", "營業成本", "毛利", "毛利率", "營業費用", "營業利益", "營業利益率", "其他收入", "稅前利益", "所得稅", "稅後淨利", "淨利率", "EPS（IFRS，非 US GAAP；稀釋，美元）", "淨利年增率"]
 P.cell(4, 1, "標準損益表（IFRS，持續經營；US$M，EPS 為美元；情境 B）：FY2024A–FY2025A 實績、FY2026E–FY2032E 預測").font = BOLD
 for y, c in YC.items():
     P[f"{c}5"] = y + ("A" if y in HIST else "E"); P[f"{c}5"].font = BOLD
@@ -506,7 +508,7 @@ for y, c in YC.items():
     P[f"{c}{STR['所得稅']}"] = f"={ref('taxx')}"
     P[f"{c}{STR['稅後淨利']}"] = f"={ref('ni')}"
     P[f"{c}{STR['淨利率']}"] = f'=IF(ISNUMBER({c}{STR["稅後淨利"]}),{c}{STR["稅後淨利"]}/{c}{STR["營收"]},"未找到")'
-    P[f"{c}{STR['EPS（GAAP 稀釋，美元）']}"] = f"={ref('eps')}"
+    P[f"{c}{STR['EPS（IFRS，非 US GAAP；稀釋，美元）']}"] = f"={ref('eps')}"
     P[f"{c}{STR['淨利年增率']}"] = f'=IF(AND(ISNUMBER({c}{STR["稅後淨利"]}),ISNUMBER({p}{STR["稅後淨利"]})),{c}{STR["稅後淨利"]}/{p}{STR["稅後淨利"]}-1,"未找到")' if y != "FY2024" else "未找到"
 P.cell(STR["淨利年增率"] + 1, 1, "稅後淨利與 EPS 為持續經營（扣終止營業的 Global Print 盈餘；FY2025 總淨利 1,502、稀釋 EPS 3.33 含 Print 與終止營業）。FY2026E 營業利益含前三季其他營業利得 72；預測期不預測併購與處分損益。")
 P.cell(23, 1, "分部營收（情境 B；官方報告分部與持續經營合計）").font = BOLD
@@ -561,10 +563,10 @@ for si, s in enumerate("ABC"):
 V = SH["Val"]
 VR = {}
 vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_b", "gate_chk", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
-         "sp2", "ndh", "cashx", "ndebt", "netcash", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "rv", "psm", "ps_eq", "psc12", "mult_note", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
+         "sp2", "ndh", "cashx", "cashr", "ndebt", "netcash", "sh", "shb", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "rv", "psm", "ps_eq", "psc12", "mult_note", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "peerh", "pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "pe_med", "pe_n", "pe_own", "pe_ratio", "pe_reval", "sp7", "dh", "d_sbc", "d_lev", "d_mult", "d_tot", "uh", "u_dcf", "u_comp", "u_adj", "u_tot", "sp8", "sbh", "sb_pvx", "sb_tvpv", "sb_ev", "sb_eq", "sb_vps0", "sb_dcf12", "sb_tp", "sb_up", "sb_tpw"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
-V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P／S 主腿：同業中位 P／S × rel_mult × 目標日 TTM 營收 ÷ 評價股數）加權。目標價為 12 個月後（評價日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
+V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P／S 主腿：同業中位 P／S × rel_mult × 目標日 TTM 營收 ÷ 基本流通股數）加權。目標價為 12 個月後（評價日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
 V.cell(VR["hint"], 1, "口徑一致：PS 歷史相對值已內含本公司與同業的利潤率差，故主腿用 P／S，不套在盈餘型倍數（工作單 G6）。同業 P／S 取 " + PPF + "（價格日 " + PPD + "；逾期 " + str(PP["n_stale"]) + " 家" + ("：" + "、".join(PP["stale"]) if PP["stale"] else "") + "）；P／S 一律股權口徑。同業家數 6，不做迴歸；RELX、WKL 只有半年資料；同業會計準則見下表。")
 V.cell(VR["cap"], 1, "結論（情境加權）").font = BOLD
 
@@ -601,9 +603,11 @@ vrow("ronic", "RONIC（＝WACC＋利差）", f"=B{VR['wacc']}+{I('ronic_sp')}")
 vrow("g", "永續成長率", f"={I('g_tv')}")
 V.cell(VR["ndh"], 1, "淨現金（2026-09-30 資產負債表＋2026-10-01 Print 交割；US$M）").font = BOLD
 vrow("cashx", "現金＋Print 出售現金＋保留 49% 股權價值（×計入）", f"={I('cash')}+{I('print_cash')}+{I('print_stake')}")
+vrow("cashr", "＋2026-10-01 至評價日的自由現金流（FY2026E 情境 B 的 FCFF＋稅後業外淨額，按天數比例；已宣告股利另列負債）", f"=(PL!E{PR['B']['fcff']}+PL!E{PR['B']['oth']}*(1-{I('tax')}))*({I('px_date')}-DATE(2026,9,30))/365")
 vrow("ndebt", "債務本金＋租賃負債＋已宣告未付股利", f"={I('debt')}+{I('lease')}+{I('div_acc')}")
-vrow("netcash", "淨現金（負值＝淨債務）", f"=B{VR['cashx']}-B{VR['ndebt']}")
-vrow("sh", "評價股數（M）＝流通股＋TRSU＋PRSU（基準 0）＋選擇權庫藏股法淨股數", f"={I('sh_out')}+{I('rsu_vest')}+{I('prsu')}+MAX(0,{I('opt_n')}*(1-{I('opt_k')}/{I('px')}))")
+vrow("netcash", "淨現金（負值＝淨債務）", f"=B{VR['cashx']}+B{VR['cashr']}-B{VR['ndebt']}")
+vrow("sh", "評價股數（M；DCF 每股用）＝流通股＋TRSU＋PRSU（基準 0）＋選擇權庫藏股法淨股數", f"={I('sh_out')}+{I('rsu_vest')}+{I('prsu')}+MAX(0,{I('opt_n')}*(1-{I('opt_k')}/{I('px')}))")
+vrow("shb", "基本流通股數（M；Comparable 每股用，與同業及歷史 P／S 的市值口徑一致）", f"={I('sh_out')}")
 vrow("dps", "期間股利（US$/股；持有期間）", f"={I('dps')}")
 V.cell(VR["sumh"], 1, "DCF 彙總（三情境）").font = BOLD
 for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['sumh']}"] = lab
@@ -621,13 +625,13 @@ for si, s in enumerate("ABC"):
     V[f"{col}{VR['rv']}"] = f"=((DATE(2026,12,31)-{I('px_date')})/365)*PL!E{PR[s]['rev']}+(1-(DATE(2026,12,31)-{I('px_date')})/365)*PL!F{PR[s]['rev']}"
     V[f"{col}{VR['psm']}"] = f"={I('ps_peer')}*{I('cm_adj')}"
     V[f"{col}{VR['ps_eq']}"] = f"={col}{VR['rv']}*{col}{VR['psm']}"
-    V[f"{col}{VR['psc12']}"] = f"={col}{VR['ps_eq']}/$B${VR['sh']}"
+    V[f"{col}{VR['psc12']}"] = f"={col}{VR['ps_eq']}/$B${VR['shb']}"
 vrow("pvx", "明確期 FCFF 現值（US$M）"); vrow("tvpv", "永續價值現值（US$M）"); vrow("ev", "企業價值 EV（US$M）"); vrow("eq", "股權價值（EV＋淨現金；US$M）")
 vrow("vps0", "每股價值（評價日；US$）"); vrow("dcf12", "DCF 情境目標價（12 個月後＝每股價值×(1+ke)−股利；US$）"); vrow("tvsh", "永續價值占 EV 比例")
 V.cell(VR["ch"], 1, "Comparable（目標日 TTM 營收 × 同業中位 P／S × rel_mult）").font = BOLD
 vrow("rv", "目標日 TTM 營收（FY2026E 剩餘天數與 FY2027E 按日數加權；US$M）")
 vrow("psm", "套用倍數（同業中位 P／S，價格日 " + PPD + "，逾期 " + str(PP["n_stale"]) + " 家；分母期間 TTM；×rel_mult）")
-vrow("ps_eq", "P／S 股權價值（目標日；US$M；不加淨現金、無非控制權益）"); vrow("psc12", "Comparable 情境目標價（P／S 主腿；US$；股權價值÷評價股數）")
+vrow("ps_eq", "P／S 股權價值（目標日；US$M；不加淨現金、無非控制權益）"); vrow("psc12", "Comparable 情境目標價（P／S 主腿；US$；股權價值÷基本流通股數）")
 vrow("mult_note", "註：本公司無盈餘型倍數對照列（同業 EV／FCF、P／FCF 未蒐集；列為未查項目，見 README），Comparable 只有 P／S 主腿。")
 V.cell(VR["scenh"], 1, "情境權重與加權").font = BOLD
 V[f"C{VR['wa']}"] = f"={wr('A')}"; V[f"D{VR['wa']}"] = f"={wr('B')}"; V[f"E{VR['wa']}"] = f"={wr('C')}"; V.cell(VR["wa"], 1, "情境權重 A／B／C")
@@ -741,8 +745,8 @@ rec_rows = [
  ("bm26", "Big 3 營收成長（%）：指引 9.5%–10.0%", ("=Seg!E%d/(Seg!D%d)-1" % (SR["B"]["big3"], SR["B"]["big3"]), 0.095, 0.10, "未找到", "指引為總成長與有機成長相同；模型 FY2026 為前三季實績＋Q4 假設（差異來自匯率與 Q4 假設）")),
  ("em26", "調整後 EBITDA 利益率：指引約 39%", ("=PL!E%d/PL!E%d" % (PR["B"]["ebitda"], PR["B"]["rev"]), 0.39, 0.39, "未找到", "指引含 Print 終止營業效果；Q4 指引約 42%（Interested-party，只作參照）")),
  ("cc26", "Corporate Center 成本（US$M）：指引 190–195", ("=-PL!E%d" % PR["B"]["cc"], 190, 195, "未找到", "模型以前三季實績 166＋Q4 假設 50；差距屬假設，不向指引收斂")),
- ("capex26", "資本支出占營收：指引（應計）8.5%–9.0%", ("=In!E%d" % IR["capex_pct"], 0.085, 0.09, "未找到", "模型為現金口徑 9.0%（9M 實績）")),
- ("fcf26", "自由現金流（公司定義，US$M）：指引約 2,100", ("=PL!E%d+PL!E%d*(1-%s)-PL!E%d*0" % (PR["B"]["fcff"], PR["B"]["oth"], I("tax"), PR["B"]["sbc"]), 2100, 2100, "未找到", "模型為 FCFF＋稅後業外淨額（未扣租賃本金與優先股股利），口徑不同，不判定差異")),
+ ("capex26", "資本支出占營收：指引（應計）8.5%–9.0%", ("=In!E%d" % IR["capex_pct"], 0.085, 0.09, "未找到", "模型為現金口徑 9.0%（9M 實績）加租賃本金 0.85%")),
+ ("fcf26", "自由現金流（公司定義，US$M）：指引約 2,100", ("=PL!E%d+PL!E%d*(1-%s)-PL!E%d*0" % (PR["B"]["fcff"], PR["B"]["oth"], I("tax"), PR["B"]["sbc"]), 2100, 2100, "未找到", "模型為 FCFF＋稅後業外淨額（已扣租賃本金、未扣優先股股利），口徑不同，不判定差異")),
  ("h2", "2. 共識（口徑不同，不判定）", None),
  ("c1", "EPS 共識（調整後）2026：4.43（高 4.57、低 4.30；18 位分析師，S&P Global；StockAnalysis 2026-10-20，財報前，只作歷史對照）", ("—", None, None, None, "本模型為 IFRS 持續經營 EPS，不與調整後共識直接比較")),
  ("c2", "賣方平均目標價：121.79（低 100、高 146、中位 122；18 家；2026-10-22；財報前）", ("=Val!B%d" % VR["tp"], None, None, 121.79, "同日期可引用的平均目標價在 Q3 財報（2026-11-03）後未找到更新")),
@@ -767,7 +771,7 @@ Rc.cell(r + 7, 1, "7. 其他對照與註記").font = BOLD
 Rc.cell(r + 8, 1, "GenAI ACV 占比：Q3 2026 34%（逐字稿單一來源）；前一季逐字稿兩處分別寫 30% 與 32%，未能裁定；公司 Q3 新聞稿不含此數。此為 Interested-party 自揭 KPI，定義與涵蓋範圍（Big 3 或全公司）未揭露。")
 Rc.cell(r + 9, 1, "FY2026E 其他營業利得 72 為前三季實績，Q4 假設 0；Print 出售稅前利得預計入 Q4 終止營業損益，不在持續經營預測內。")
 Rc.cell(r + 10, 1, "債務成本對照：2026-09 新發 2033 年票據 5.75%、2028 年票據 5.10%（Verified）；模型利差 0.90% 取自 2033 年票面（5.75%，為 2026-09 新發各券中最高者）與 2026-11-25 的 rf 4.85% 之差（非發行日 rf；發行日 rf 未取得），kd＝現 rf＋0.90%（本版 rf " + format(MP["value"] * 100, ".2f") + "% 時 " + format((MP["value"] + 0.009) * 100, ".2f") + "%，高於票面）；Sens 另列 2028 年券 5.10%（利差 0.25%）一案。")
-Rc.cell(r + 6, 1, "評價日（" + PXS + "）與淨現金日（2026-09-30）之間 %d 天的 FCFF 兩邊都未計" % (PXD - datetime.date(2026, 9, 30)).days + "（明確期只計評價日之後；淨現金用 9-30）：低估方向，量級約為 FY2026E FCFF×天數÷365÷評價股數（見 README 由成品算出的數字）。永續價值折現期已改用實際日數。")
+Rc.cell(r + 6, 1, "評價日（" + PXS + "）與淨現金日（2026-09-30）之間 %d 天的自由現金流：v0.3 起按天數滾進淨現金（Val 頁「2026-10-01 至評價日的自由現金流」），不再漏計" % (PXD - datetime.date(2026, 9, 30)).days + "（用模型現金流分攤，不是公司實績；明確期只計評價日之後）。永續價值折現期用實際日數。")
 RCR["dom_h"] = r + 12
 Rc.cell(r + 12, 1, "8. 主導變數反解：使加權目標價＝現價所需的值（整本重算割線法；原則第 4 條；不是評等門檻）").font = BOLD
 for j, h in enumerate(["基準值", "反解值", "單位", "說明"], 2): Rc.cell(r + 13, j, h).font = BOLD
@@ -858,7 +862,7 @@ mp = [("Seg", "gs_*、pu_*、e_*、rho_A／B／C、ds0_A／B／C、prem_A／B／
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.1（2026-11-29）首版；垂直資訊次產業樣板；未做事前驗證。v0.2（2026-12-03，G14）：現價、rf、同業 P/S 改讀共用資料檔（2026-12-02）；終值折現量測為最後預測年度年底，未改；無新季度實績，未滾入。"
+Rm["A39"] = "版本沿革：v0.1（2026-11-29）首版；垂直資訊次產業樣板；未做事前驗證。v0.2（2026-12-03，G14）：現價、rf、同業 P/S 改讀共用資料檔（2026-12-02）；終值折現量測為最後預測年度年底，未改；無新季度實績，未滾入。v0.3（2026-12-24，全面複核）：同業法改除基本流通股數；9-30 之後的現金流滾入淨現金；資本支出加計租賃本金；Corporate Center 成本改用公司指引；同業 P／S 改讀更正後的共用檔。2026-12-07 簽約收購巴西電子發票平台 Qive，價格未揭露，未入模型；2026-11-11 宣布的 5 億美元買回未入股數。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14

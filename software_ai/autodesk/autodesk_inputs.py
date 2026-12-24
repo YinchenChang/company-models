@@ -133,8 +133,10 @@ INP = [
     ("ps_peer_db", "同業中位 P/S：資料庫最近一季（" + PP["db_last_quarter"]["q"] + f"；{PP['db_last_quarter']['n_peers']} 家，Sens 對照案）", "x", None, PP["db_last_quarter"]["median"], None, "Derived", PSJ + f"：groups.all.db_last_quarter.median（n_peers {PP['db_last_quarter']['n_peers']}）", "只供 Sens 對照案；不進主模型", None),
     ("adsk_ps_now", "ADSK 現價日 P/S（市值÷近四季營收；" + PPD + "）", "x", None, PP_OWN, None, "Derived", PSJ + "：own_ps", "只供對照；不進主模型", None),
     ("rel_ps_now", "ADSK 現行 P/S 相對值（現價日 ADSK ÷ 同業中位）", "x", None, "=adsk_ps_now/ps_peer", None, "Derived", "adsk_ps_now ÷ ps_peer", "只供對照；不進主模型", None),
-    ("g_ntm_co", "ADSK 前瞻營收年增（賣方共識 FY2028 對 FY2027 指引中點）", "%", None, 0.1043, None, "Derived", SAF + "：Revenue Next Year 9.24B ÷ FY2027 指引中點 g_rev27 8,367.5 − 1＝10.43%（頁面的 +10.99% 以賣方 FY2027 估值為基期，未用）", "PSG 成長比的公司端；與同業端同為賣方共識『下一年度』口徑（工作單補充：兩邊同口徑）", SELL),
-    ("g_ntm_adbe", "Adobe 前瞻營收年增（賣方共識 FY2027）", "%", None, 0.0524, None, "Interested-party", "https://stockanalysis.com/stocks/adbe/forecast/（FY2027 Revenue This Year 卡片；Adobe 十一月底年度，2026-12-14 頁面上 FY2027 為『This Year』）", "同業成長比用", SELL),
+    # v0.2（G4）：本公司成長率改用模型情境 B 的 FY2028 年增，與 DCF 同一個數字（v0.1 用賣方 10.43%，DCF 用 9.8%，兩邊不同）。
+    ("g_ntm_cons", "對照：ADSK 前瞻營收年增（賣方共識 FY2028 對 FY2027 指引中點；v0.1 的分子）", "%", None, 0.1043, None, "Derived", SAF + "：Revenue Next Year 9.24B ÷ FY2027 指引中點 g_rev27 8,367.5 − 1＝10.43%", "只供對照，不進模型", SELL),
+    ("g_ntm_co", "ADSK 前瞻營收年增（模型情境 B 的 FY2028，與 DCF 同一個成長率）", "%", None, "=PL!G49/PL!F49-1", None, "Derived", "PL 頁情境 B 營收 FY2028 ÷ FY2027 − 1", "PSG 成長比的公司端；同業端為賣方共識次一會計年度，都是未來一年。FY2028 含新交易模式逆風約 0.7 個百分點，未剔除（幅度公司未揭露）", None),
+    ("g_ntm_adbe", "Adobe 前瞻營收年增（FY2027 公司指引中點，扣第 53 週）", "%", None, 0.0314, None, "Interested-party", "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（FY2027 指引 27,900–28,100，含第 53 週約 520；(28,000 − 520) ÷ 26,642 − 1）", "v0.2 由賣方 5.24%（含第 53 週）改為剔除一次性的公司指引；不是中位數，不影響係數", "公司指引"),
     ("g_ntm_ptc", "PTC 前瞻營收年增（賣方共識 FY2027，9 月底年度）", "%", None, 0.0637, None, "Interested-party", SAFP("ptc", "2026-12"), "同上", SELL),
     ("g_ntm_bsy", "Bentley 前瞻營收年增（賣方共識 FY2027）", "%", None, 0.1051, None, "Interested-party", SAFP("bsy", "2026-12"), "同上", SELL),
     ("g_ntm_trmb", "Trimble 前瞻營收年增（賣方共識 FY2027）", "%", None, 0.0787, None, "Interested-party", SAFP("trmb", "2026-12"), "同上", SELL),
@@ -143,7 +145,10 @@ INP = [
     ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, RM["sens"]["ps_only"], None, "Derived", RELJ + "：sens.ps_only", "幾何平均的一個讀數", None),
     ("rm_psg_med", "relmult_hist：PSG 相對值歷史中位數（未乘成長比）", "x", None, RM["psg_stats"]["median"], None, "Derived", RELJ + "：psg_stats.median", "只供前瞻 PSG 讀數使用", None),
     ("rm_psg", "前瞻 PSG 讀數＝PSG 歷史中位數 × 前瞻成長比", "x", None, "=rm_psg_med*g_ntm_co/g_ntm_peer", None, "Derived", "In 頁 rm_psg_med、g_ntm_co、g_ntm_peer", f"工具的 psg_only 用 TTM 成長比 {GR['value']:.3f}（ADSK TTM 年增 {GR['company_g']:.1%}、同業中位 {GR['peer_median_g']:.1%}，含 NTM 營收墊高）；本版改用前瞻同口徑", None),
-    ("rel_mult", "相對倍數係數（ADSK 對同業中位數；P/S 歷史讀數與前瞻 PSG 讀數的幾何平均）", "x", RM["sens"]["low"], "=SQRT(rm_ps*rm_psg)", RM["sens"]["high"], "Derived",
+    ("rm_min", "近 20 季 ADSK 相對 P/S 的最低值（係數下限）", "x", None, RM["ps_stats"]["min"], None, "Derived", RELJ + "：ps_stats.min", "v0.2（G3）：係數代表回到歷史上出現過的相對位置", None),
+    ("rm_max", "近 20 季 ADSK 相對 P/S 的最高值（係數上限）", "x", None, RM["ps_stats"]["max"], None, "Derived", RELJ + "：ps_stats.max", "v0.2（G3）", None),
+    ("rel_mult_raw", "相對倍數係數（未夾在歷史範圍內）＝√（P/S 歷史讀數 × 前瞻 PSG 讀數）", "x", None, "=SQRT(rm_ps*rm_psg)", None, "Derived", "In 頁 rm_ps、rm_psg", "並列用；任一方前瞻年增低於 2% 時 PSG 讀數不可用（檢查見 Val 頁方法對照表）", None),
+    ("rel_mult", "相對倍數係數（ADSK 對同業中位數；P/S 歷史讀數與前瞻 PSG 讀數的幾何平均，夾在近 20 季最低到最高之間）", "x", RM["sens"]["low"], "=MIN(rm_max,MAX(rm_min,rel_mult_raw))", RM["sens"]["high"], "Derived",
      RELJ + f"（方法 {RM_METHOD[:2]}，生成日 {RM_GEN}）：ps_only {RM['ps_reading']:.3f}；前瞻 PSG 見 rm_psg；低／高＝工具 sens.low／sens.high（歷史相對值的低與高）",
      f"ADSK 近 {RM['ps_stats']['n']} 季對同業 P/S 相對值中位 {RM['ps_stats']['median']:.2f}（最低 {RM['ps_stats']['min']:.2f}、最高 {RM['ps_stats']['max']:.2f}）；工具原方法 geo_base {RM['geo_base']:.3f}（TTM 成長比）", None),
     (SEC, "C. 命題驅動：AutoCAD／LT（按席位，AI 製圖自動化的席位侵蝕）與 AEC、MFG（雲端與工程資料平台）分開推導；其他產品（M&E＋營運維護 MaintainX）另列；NTM 期間效果明列；AI 計價為增量"),
@@ -289,5 +294,7 @@ HIST = [
 import statistics as _st
 _IV = {it[0]: it[4] for it in INP if it[0] != SEC}
 _G_PEER = _st.median([_IV[k] for k in ("g_ntm_adbe", "g_ntm_ptc", "g_ntm_bsy", "g_ntm_trmb", "g_ntm_fig")])
-PSG_FWD = RM["psg_stats"]["median"] * _IV["g_ntm_co"] / _G_PEER
+G_CO_REF = 0.0983   # In 頁 g_ntm_co 是公式（情境 B FY2028 年增）；這裡只供 Sens 案例標籤的高低方向，check_autodesk.py 核對與 In 頁一致
+PSG_FWD = RM["psg_stats"]["median"] * G_CO_REF / _G_PEER
 RM_FWD = (RM["sens"]["ps_only"] * PSG_FWD) ** 0.5
+PS_XFIG = _st.median([v for k, v in PEER.items() if k != "FIG"])   # 同業去掉 Figma 的中位（Sens 對照案）

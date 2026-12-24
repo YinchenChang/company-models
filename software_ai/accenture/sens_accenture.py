@@ -24,9 +24,13 @@ for k, r in IR.items():
             cases.append(dict(key=k, side=side, label=lab, setting=f"{k}＝{v:g}（基準 {e:g}）", sets=[(k, v)]))
 # G5 第 1 條：歷史相對倍數的 ps_only／psg_only 兩案（sens.low／sens.high 已是 cm_adj 的低高端）
 _rm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "relmult_hist", "out", "accenture.json"), encoding="utf-8"))
-for _k, _lab in (("ps_only", "只用 PS 讀數"), ("psg_only", "只用 PSG 讀數")):
-    if _rm["sens"].get(_k) is not None:
-        cases.append(dict(key=f"cm_adj:{_k}", side="相對倍數", label=f"歷史相對倍數：{_lab}（Comparable 倍數調整係數 cm_adj）", setting=f"cm_adj＝{_rm['sens'][_k]:g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _rm["sens"][_k])]))
+# 2026-12-24（規格第 5 節第 3、4 條）：基準改為只用 PS 讀數，原「ps_only」案即基準、不再列；改列未採用的兩讀數幾何平均與 PSG 讀數、近 8 季中位、現行相對值
+import statistics as _st
+_r8 = _st.median([p["rel"] for p in _rm["groups"]["all"]["ps_series"] if p.get("rel")][-8:])
+_pp = json.load(open(rm["PP_PATH"], encoding="utf-8"))["companies"][SLUG]
+for _k, _v, _lab in (("geo", _rm["geo_base"], "PS 與 PSG 兩讀數幾何平均（前一版做法，未採用）"), ("psg_only", _rm["psg_reading"], "只用 PSG 讀數（未採用）"),
+                     ("med8q", _r8, "近 8 季中位"), ("own_rel", _pp["own_ps"] / _pp["groups"]["all"]["peer_median_ps"], "本公司現行 P/S 相對同業（溢價不變）")):
+    cases.append(dict(key=f"cm_adj:{_k}", side="相對倍數", label=f"歷史相對倍數：{_lab}", setting=f"cm_adj＝{_v:.4g}（基準 {base['cm_adj']:.4g}）", sets=[("cm_adj", _v)]))
 if "ps_use_db" in IR:
     cases.append(dict(key="ps_use_db:db_quarter", side="同業 P/S", label="同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）", setting="ps_use_db＝1（ps_med_db＝%g）" % base["ps_med_db"], sets=[("ps_use_db", 1)]))
 # 聯動與模型路由（原則第 44 條）

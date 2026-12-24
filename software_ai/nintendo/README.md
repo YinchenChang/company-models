@@ -1,23 +1,38 @@
-# 任天堂（7974）個股模型 v0.1
+# 任天堂（7974）個股模型 v0.2
 
 - 遊戲次產業；與 Capcom 同樣板，但單位經濟原型不同：任天堂是硬體加軟體平台，**世代循環（Switch 2 硬體台數 × 單價、累計安裝基數）是首要承重變數**；AI 命題（研發費節省、AI 生成內容造成的供給侵蝕與注意力分流）是次要變數。3 月制，年度以結束年標示（FY2027＝2026-04～2027-03）；金額十億日圓。
 - 公司只有單一應報導部門；官方銷售類別為 Dedicated video game platform 與 IP related income, etc.。硬體、軟體是 platform 之下的命題子列，由公司揭露的「硬體占 platform 營收比例」推得（Derived）。
 - 本版未做先驗。不適用：Meta 的算力、自用 AI 讀法 2、Wattonomics、三層協調（任天堂不自建 AI 算力，非 Siliconomics 覆蓋）。
-- 建置：`bash software_ai/nintendo/make_v01.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；多代理同機時設 `WD`、`LO_PROFILE`，並 `JOBS=1`；`VDATE` 預設 20261207）；研究包 `data/research_nintendo.md`、事實總帳 `data/facts_nintendo.csv`（310 列）；Tokenomics 快照 `data/tokenomics_snapshot_v22.5.json`（v22.5，只讀 IF_ 名稱，`import_tokenomics.py --check` 通過 18 個名稱）；相對倍數 `software_ai/data/relmult_hist/out/nintendo.json`（方法 v2）、同業 P/S `out/peer_ps_<價格日>_nintendo.json`；現價、rf 一律讀 `software_ai/data/tools/px.py`（程式不寫死價格、日期、匯率、rf、同業 P/S 與相對倍數）。
-- 成品：`dist/20261207_任天堂個股模型_v0.1.xlsx`、`.html`。
+- 建置：`bash software_ai/nintendo/make_v01.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；多代理同機時設 `WD`、`LO_PROFILE`，並 `JOBS=1`；`VDATE` 預設 20261224）；研究包 `data/research_nintendo.md`、事實總帳 `data/facts_nintendo.csv`（310 列）；Tokenomics 快照 `data/tokenomics_snapshot_v22.5.json`（v22.5，只讀 IF_ 名稱，`import_tokenomics.py --check` 通過 18 個名稱）；相對倍數 `software_ai/data/relmult_hist/out/nintendo.json`（方法 v2）、同業 P/S `out/peer_ps_<價格日>_nintendo.json`；現價、rf 一律讀 `software_ai/data/tools/px.py`（程式不寫死價格、日期、匯率、rf、同業 P/S 與相對倍數）。
+- 成品：`dist/20261224_任天堂個股模型_v0.2.xlsx`、`.html`。
 - 每週換價：建置腳本讀最新 `data/px/closes_*.csv` 與對應的 `market_params`、`peer_ps` 檔，`weekly/run_one.sh` 可直接重建；本模型沒有「成品＝改版影響拆解最後一步」型檢查（`WEEKLY_PX` 不需另行略過，make 腳本內已註明）。`targets.json` 由主串加入。
 
 ## 版本表
-<!-- version-table: dist/20261207_任天堂個股模型_v0.1.xlsx -->
-| 項目 | v0.1 |
-|---|---|
-| 現價 | 9,000.00 |
-| DCF 目標價 | 3,151.81 |
-| Comparable 目標價 | 10,816.61 |
-| 加權目標價（上檔空間） | 6,984.21（-22.4%） |
-| 投資建議 | 中立 |
-| 收支關卡 A／B／C | 733.1／711.2／677.4 |
+<!-- version-table: dist/_待刪除/20261207_任天堂個股模型_v0.1.xlsx｜dist/20261224_任天堂個股模型_v0.2.xlsx -->
+| 項目 | v0.1 | v0.2 |
+|---|---|---|
+| 現價 | 9,000.00 | 9,000.00 |
+| DCF 目標價 | 3,151.81 | 5,075.46 |
+| Comparable 目標價 | 10,816.61 | 10,817.68 |
+| 加權目標價（上檔空間） | 6,984.21（-22.4%） | 7,946.57（-11.7%） |
+| 投資建議 | 中立 | 中立 |
+| 收支關卡 A／B／C | 733.1／711.2／677.4 | 733.1／711.2／677.4 |
 <!-- /version-table -->
+
+## v0.2（2026-12-24，全市場稽核修正）
+目標價 6,984.2 → 7,946.6 日圓；對 2026-12-18 收盤 9,000 為 −11.7%，對 2026-12-23 收盤 9,222 為 −13.8%。評等仍為中立，但完全由同業比較撐住，屬「還不能判斷」。損益預測不變。
+
+| 改了什麼 | 為什麼 | 原值 → 新值 | 加權目標價影響（日圓） |
+|---|---|---|---|
+| 終值基準改為 FY2028–FY2032 平均 NOPAT | FY2032 是世代末段（營業利益 34 十億日圓），把它永續等於假設沒有下一代主機；實際谷底年 FY3/2025 的營業利益是 282.6 十億日圓 | `tv_cyc` 0 → 1（Assumed） | +811.9 |
+| 關聯公司（含 The Pokémon Company）由帳面值改為收益估值 | 權益法投資收益不在 FCFF 內，只計帳面值會漏掉 | 投資有價證券 510.0 → 835.6 十億日圓；五年平均收益 40.3 × 15 倍（Assumed，10–25 倍） | +150.0 |
+| Comparable 不再扣非控制權益（G2） | P/S 的分子是市值，本來就只含歸屬股東部分 | 1.229 十億日圓 → 不扣 | +0.5 |
+| 合計 | | | +962.4 |
+
+- 並列結果：相對倍數改用本公司現行值 0.775（不是 20 季中位 0.993）為 6,757 日圓，對 12-18 收盤 −24.9%（中立）、對 12-23 收盤 −26.7%（放空）。0.993 在本公司 20 季範圍內，依統一規則不改基準。
+- 沒有扣的成本：下一代主機換代初期要補回的營運資金約 83 十億日圓，約每股 29 日圓。
+- 稽核報告建議把下半期台數比 `s2_h2r` 的低值改為 1.0；現有低值 0.9 更寬，所以不改。
+- 下方各節的數字是 v0.1 建置時的紀錄；終值方法一節的「基準」與「Sens」在 v0.2 已對調。
 
 ## 與樣板的差異（相對 Capcom v0.2）
 - **命題模組換掉：** Capcom＝銷售本數（新作＋舊作目錄）× 單價、開發人員 × 每人成本 × 在製週期。任天堂＝硬體（Switch 2、Switch 台數 × 單價）＋軟體（平均安裝基數 × 每台年購買本數 × 每本營收）＋IP 相關收入；沒有仕掛品與在製週期（`ai_cyc` 刪除），AI 情境只剩三個驅動：`ai_dev`（研發費節省）、`aier`（每本營收侵蝕）、`ai_att`（軟體本數分流）。

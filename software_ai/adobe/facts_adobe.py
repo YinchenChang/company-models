@@ -147,7 +147,7 @@ f("季度實績查核（v0.3）", "2026-12-09 8-K（Item 2.02、9.01）為 Q4 FY
 # ---------------- 市場輸入更新（工作單 G14，2026-12-03）：讀 software_ai/data 的共用資料檔 ----------------
 f("ADBE 收盤價（G14 現價）", AI.PXC["close"], "US$", AI.PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）", "PX14", "代號 ADBE", V, asof="2026-12-03")
 f("美國 10 年期公債殖利率（G14）", AI.PXR["value"], "比率", AI.PXR["date"], "CBOE ^TNX 收盤 5.076（現價日同日）；FRED 至 2026-11-30 為 4.93（12-01、12-02 擷取時尚未公布），公布後應複核", "RF14", "rf.US", V, asof="2026-12-03")
-f("同業中位 P/S（G14；7 家）", AI.PP["peer_median_ps"], "x", AI.PPD, f"7 家（ADSK、INTU、CRM、NOW、WDAY、TEAM、DOCU）皆為 12-02 價格日，逾期 {AI.PP['n_stale']} 家；中位為 {AI.PP_MED_NAME}；部分同業 TTM 營收落後一季（資料商快照早於最近財報），P/S 略偏高", "PS14", "adobe.groups.all.peer_median_ps", D, asof="2026-12-03")
+f("同業中位 P/S（G14；7 家）", AI.PP["peer_median_ps"], "x", AI.PPD, f"7 家（ADSK、INTU、CRM、NOW、WDAY、TEAM、DOCU）皆為同一價格日，逾期 {AI.PP['n_stale']} 家；中位為 {AI.PP_MED_NAME}；ADSK、CRM、DOCU 已滾入 2026 年 10 月季度（SEC 申報）", "PS14", "adobe.groups.all.peer_median_ps", D, asof="2026-12-03")
 f("ADBE 現行 P/S（G14）", AI.PP_OWN, "x", AI.PPD, f"市值 {AI.PXC['close'] * 389.2:,.1f}（{AI.PXC['close']:.2f}×389.2）÷TTM 營收 25,970（Q3 FY2026）", "PS14", "adobe.own_ps", D, asof="2026-12-03")
 f("相對倍數 geo_base（G14）", AI.RMJ["geo_base"], "x", "窗口 2021-12-31 至 2026-09-30", "方法 v2（2026-11-30）；歷史序列本版未加新季，數值與 v0.1 相同；低／高 0.7010／1.8123", "RM", "geo_base", D, asof="2026-12-03")
 f("季度實績查核（G14）", "截至 2026-12-02 無新季度實績", "文字", "Q3 FY2026（期末 2026-08-28）為最近實績季", "EDGAR 申報清單：最近 10-Q 2026-09-22；之後只有 Form 4 與 8-K/A（2026-12-01，Item 5.02 領導層）；Q4 FY2026 於 2026-11-27 結束，預計約 2026-12-09 公布", "EDG", "submissions", V, asof="2026-12-03")
@@ -165,7 +165,7 @@ NOT_FOUND = [
     "MNDY（monday.com）2026-11-27 前後的價格（只有 10-26／10-27 的舊值，因此排除於同業之外）",
     "Semrush 歸屬客群（假設全屬 CMP；公司未明說）",
     "FTC／DOJ ROSCA 和解金額（公司未揭露）",
-    "同業 ADSK、CRM、DOCU 的最新季 TTM 營收（資料商頁面快照早於其最近財報；P/S 偏高估，不影響方向判讀）",
+    "同業未來一年營收年增的賣方共識（資料商頁面擋下；改用公司指引與本庫模型）",
     "Topaz Labs 併購完成後的營收貢獻（Q4 有併購現金支出 296，標的未寫；不入模型）",
     "FY2026 年底流通股數（10-K 預計 2027-01 申報；故評價日仍為 Q3 資產負債表日）",
     "Q4 FY2026 兩客群訂閱營收的百萬美元精確值（新聞稿四捨五入到 1,000 萬美元；投資人資料表在 Adobe 官網，未讀）",

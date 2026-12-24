@@ -29,8 +29,9 @@ def solve(mk, x0, x1, lo, hi):
         if abs(fb) < 0.05: return b, "解"
     return (b, "解") if abs(fb) < 0.5 else (None, "區間內無解（%.2f 時目標價差 %.2f）" % (b, fb))
 rows = []
-g = lambda k: base.cell(IR[k], 5).value
-g = lambda k: base.cell(IR[k], 5).value
+tp_of({})      # 先整本重算一次，取公式列（例：cm_adj）的基準值
+_calc = openpyxl.load_workbook(os.path.join(WD, "c1", "o", "c.xlsx"), data_only=True)["In"]
+g = lambda k: _calc.cell(IR[k], 5).value
 spec = [("cm_adj", "相對倍數 rel_mult（Comparable 腿）", lambda x: {"cm_adj": x}, g("cm_adj"), "倍", g("cm_adj") * 1.5, 0.05, 5),
         ("g_cf27", "FY2027 Cloud ERP Suite 對照路徑年增", lambda x: {"g_cf27": x}, g("g_cf27"), "比例", g("g_cf27") - 0.03, 0.0, 0.6),
         ("opx_eta", "營業費用對營收成長的彈性 η", lambda x: {"opx_eta": x}, g("opx_eta"), "比例", g("opx_eta") + 0.1, -0.5, 3.0),

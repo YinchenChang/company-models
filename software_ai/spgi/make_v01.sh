@@ -1,20 +1,20 @@
 #!/bin/bash
-# S&P Global（SPGI）個股模型 v0.1：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/spgi/make_v01.sh            # VDATE 預設 20261221； 沿用已提交的敏感度與反解
+# S&P Global（SPGI）個股模型 v0.2：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/spgi/make_v01.sh            # VDATE 預設 20261224； 沿用已提交的敏感度與反解
 #   SENS=1 bash software_ai/spgi/make_v01.sh     # 改了輸入或公式後重跑敏感度與反解（整本重算）
 #   PAGE=0 bash ...                              # 不重出閱讀頁（markets/stock_pages/site/spgi.html、ledger/spgi.json）
 #   BANNED_WORDS_FILE=<一行一詞的檔案> bash ...    # 專屬核對掃描非公開情境字樣（清單不放進 repo）
 #   WD=/tmp/spgi_wd TMPDIR=... JOBS=1 SENS=1 bash ...   # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數（敏感度與反解腳本的暫存在 $TMPDIR）
 set -euo pipefail
-VDATE="${VDATE:-20261221}"
+VDATE="${VDATE:-20261224}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 # Tokenomics 重現檢查：找不到 clone 就失敗，不得靜默略過
 TKDIR="${TOKENOMICS_DIR:-/tmp/tk_spgi}"
 [ -d "$TKDIR" ] || { echo "找不到 Tokenomics clone：$TKDIR（設 TOKENOMICS_DIR）；--check 不得略過"; exit 1; }
 python3 tools/tokenomics/import_tokenomics.py --check software_ai/spgi/data/tokenomics_snapshot_v22.5.json --tokenomics "$TKDIR"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" software_ai/spgi/dist
-S=software_ai/spgi/data/sens_v01_${VDATE}.json; K=software_ai/spgi/data/kreq_v01.json
-OUT=software_ai/spgi/dist/${VDATE}_SPGlobal個股模型_v0.1.xlsx
+S=software_ai/spgi/data/sens_v02_${VDATE}.json; K=software_ai/spgi/data/kreq_v02.json
+OUT=software_ai/spgi/dist/${VDATE}_SPGlobal個股模型_v0.2.xlsx
 python3 software_ai/spgi/build_spgi.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then
   python3 software_ai/spgi/sens_spgi.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "${JOBS:-2}"

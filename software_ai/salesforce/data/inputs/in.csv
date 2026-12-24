@@ -1,13 +1,13 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 sh_out,796.0,M股,Verified,,819.0,Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）封面 796M 股；$25.0B ASR 於 10 月最終結算，合計 133M 股已全數反映。高＝Q1 FY27 封面 819M，只作敏感度,,流通股數（10-Q 封面，2026-11-27）,,tag
-rsu_vest,34,M股,Verified,,40,Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）股權報酬附註：未歸屬 40M、預計歸屬 34M；高＝全額計入,,限制性股票：預計歸屬（扣預期沒收；流通 40M）,,tag
+rsu_vest,40,M股,Verified,34,,Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）股權報酬附註：未歸屬 40M、預計歸屬 34M。v0.6 由 34 改 40：本庫規則是限制性股票全額計入，與 ServiceNow、Workday 同口徑；低＝扣預期沒收,,限制性股票：未歸屬流通數（全額計入，不扣預期沒收）,,tag
 opt_n,6,M股,Verified,,,Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）股權報酬附註,,選擇權流通數（2026-10-31）,,tag
 opt_k,200.15,US$/股,Verified,,,"Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）股權報酬附註；庫藏股法：淨股數＝數量×max(0,1−履約價÷現價)",,選擇權加權平均履約價（2026-10-31）,,tag
 asr_sh,0,M股,Verified,,,Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）：ASR 於 2026 年 10 月最終結算，封面股數日 2026-11-27 晚於結算日；另扣會重複,,ASR 再交付股數（已含於封面股數，設 0）,,tag
 strat_hc,1.0,比例,Assumed,0.5,1.0,預設全額計入（帳面）；低端打五折反映流動性與評價風險；判斷題,,策略投資計入淨現金的比例,,tag
 debt,39500,US$M,Verified,,,"Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）債務附註本金合計 39,500（帳面值 39,295，差額為折價與發行成本）；標準規格 3a 用本金",,債務本金（2026-10-31；流動為 0）,,tag
 lease,560,US$M,Verified,,,"Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）租賃附註；營業租賃 2,408 不計入淨債務（美國準則口徑）",,融資租賃負債（營業租賃不計）,,tag
-dps,1.664,US$/股,Verified,,,FY2026 各季宣告每股 0.416 美元（Q3 FY27 10-Q 比較欄）× 4；標準規格 3a。FY2027 每季為 0.44,,每股股利（最近一次已發放年度：FY2026，每季 0.416）,,tag
+dps,1.76,US$/股,Derived,,,Q3 FY27 10-Q 股利表：FY2027 前三季每季宣告 0.44 美元（Verified）× 4；後續是否調升未公布，持平為假設。v0.6 由 FY2026 的 1.664 改：每股價值滾到目標日時，該扣的是這 12 個月會發的股利,,每股股利：評價日到目標日之間發放的四季（每季 0.44）,,tag
 crpo_g,0.1,比例,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）。Q3 FY27 實績 cRPO 33.6B，年增 14%（固定匯率 15%），高於 Q2 新聞稿的 Q3 指引 14%：失效條件未觸發；本列改記 Q4 指引,,Q4 FY27 cRPO 年增指引（固定匯率約 10%；名目約 9%，匯率影響 −300M）,,tag;source
 beta_raw,1.23,—,Verified,1.0,1.4,StockAnalysis CRM statistics 2026-11-15；規格要兩來源取 Blume 中位數，本次只取得一個（未找到第二來源）,,Beta（5 年，單一來源）,,tag
 erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）,,股權風險溢酬,,tag
@@ -16,6 +16,18 @@ g_tv,0.03,比例,Assumed,0.02,0.04,DCF 標準規格預設 3%（2–4%）,,永續
 ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC（新投資價值中性）,,RONIC 減 WACC 的利差,,tag
 tax,0.21,比例,Interested-party,0.18,0.25,"公司 FY2027 non-GAAP 稅率 20.5%（Q2、Q3 FY27 新聞稿，未變）；GAAP 有效稅率 FY2026＝2,063÷9,520＝21.7%（Derived）；Q3 FY27 前三季實際 GAAP 有效稅率 2,323÷9,990＝23.3%、公司指引 GAAP 稅率 Q4 約 21.3%、FY27 約 23.0%（含策略投資利得的稅）；基準 21% 不變，區間 18%–25% 已涵蓋 GAAP 讀數",,稅率（用於 NOPAT）,,tag;source
 w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
+pg_now,0.173,比例,Derived,,,本庫 ServiceNow 模型次年營收年增（2026-12-18 版）,,同業未來一年營收年增：ServiceNow,,tag
+pg_adbe,0.0314,比例,Derived,,,本庫 Adobe 模型 v0.4 FY2027 營收年增（扣第 53 週）；公司指引中點扣第 53 週約 3.1%,,同業未來一年營收年增：Adobe,,tag
+pg_wday,0.103,比例,Derived,,,本庫 Workday 模型次年營收年增（2026-12-18 版）；第四季訂閱營收指引約 10% 作對照,,同業未來一年營收年增：Workday,,tag
+pg_intu,0.085,比例,Interested-party,,,FY2027 公司指引約 8%–9%：https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm,,同業未來一年營收年增：Intuit,,tag
+pg_hubs,0.0937,比例,Derived,,,本庫 HubSpot 模型情境 B FY2027 營收年增（2026-12-22 版）,,同業未來一年營收年增：HubSpot,,tag
+pg_sap,0.1106,比例,Derived,,,本庫 SAP 模型情境 B FY2027 營收年增（歐元；2026-12-03 版）；公司稱 2027 年固定匯率成長將加速,,同業未來一年營收年增：SAP,,tag
+peer_g,"=MEDIAN(pg_now,pg_adbe,pg_wday,pg_intu,pg_hubs,pg_sap)",比例,Derived,0.085,0.1106,上列 6 家的中位數；低、高＝第二低（Intuit）與第二高（SAP）,,同業中位營收年增（未來一年；6 家，與 P/S 同業相同）,,tag
+rel_gr,=g_own/peer_g,比例,Derived,,,In 頁 g_own、peer_g；任一邊低於 2% 時 PSG 讀數不適用，只用 PS 讀數（檢查見 Val 頁方法對照表）,,相對倍數：成長比（本公司 ÷ 同業中位；兩邊都是未來一年）,,tag
+rel_psg,=psg_med*rel_gr,倍,Derived,,,In 頁 psg_med、rel_gr,,相對倍數：僅 PSG 讀數（PSG 歷史中位 × 成長比；psg_only；Sens 用）,,tag
+rel_div,"=MAX(rel_ps,rel_psg)/MIN(rel_ps,rel_psg)-1",比例,Derived,,,In 頁 rel_ps、rel_psg,,相對倍數：PS 與 PSG 兩讀數分歧度（大者 ÷ 小者 − 1）,,tag
+rel_raw,=SQRT(rel_ps*rel_psg),倍,Derived,,,In 頁 rel_ps、rel_psg；並列用,,相對倍數係數（未夾在歷史範圍內）＝√（PS 讀數 × PSG 讀數）,,tag
+ttm_rev,45309,US$M,Derived,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）；Q4 FY26 11,201 見 Q4 FY26 財報新聞稿。只用於現行相對 P/S 對照",,"近四季營收（Q4 FY26 11,201＋FY27 前三季 34,108）",,tag;source
 apps_9m,21499,US$M,Verified,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文） Revenue by Service Offering 九個月欄（＝上半年 14,102＋Q3 7,397）",,Agentforce Apps 營收：FY2027 前三季,,tag;source
 apps_q3,7397,US$M,Verified,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）,,Agentforce Apps 營收：Q3 FY27,,tag;source
 data_9m,10994,US$M,Verified,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）（＝上半年 7,299＋Q3 3,695）",,"Data 360, Headless Platform, and Other 營收：FY2027 前三季",,tag;source
@@ -26,6 +38,13 @@ ps_q3,530,US$M,Verified,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1�
 cogs_9m,7800,US$M,Verified,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文） 九個月欄（＝上半年 5,219＋Q3 2,581）",,營業成本：FY2027 前三季,,tag;source
 rev_9m,34108,US$M,Verified,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文） 九個月欄（＝上半年 22,478＋Q3 11,630）",,合併營收：FY2027 前三季,,tag;source
 ebit_9m,7335,US$M,Verified,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文） 九個月欄直接揭露 7,335（＝Q1 2,347＋Q2 2,331＋Q3 2,657）",,"營業利益：FY2027 前三季（2,347＋2,331＋2,657）",,tag;source
+om27,0.2,比例,Interested-party,0.195,0.215,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）：FY27 GAAP 營業利益率指引 20.0%，隱含 Q4 約 16%；低＝再低 0.5 個百分點（Assumed）；高＝前三季實績 21.5%（v0.5 的值）,,FY2027 全年 GAAP 營業利益率（往後各年扣除收購攤銷後持平）,,tag;source
+am27,2034,US$M,Derived,,,"Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm（Q4 489）；前三季 1,545 見 Q3 FY27 財報新聞稿 non-GAAP 調節表。約占營收 4.4%，與公司指引的調節項一致",,"收購無形資產攤銷 FY2027（前三季 1,545＋Q4 489）",,tag;source
+am28,1779,US$M,Verified,,,Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,,收購無形資產攤銷 FY2028,,tag;source
+am29,1456,US$M,Verified,,,Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,,收購無形資產攤銷 FY2029,,tag;source
+am30,1020,US$M,Verified,,,Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,,收購無形資產攤銷 FY2030,,tag;source
+am31,707,US$M,Verified,,,Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,,收購無形資產攤銷 FY2031,,tag;source
+am32,585,US$M,Assumed,439,877,"Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm：FY2031 之後合計 1,754，未分年；基準分 3 年、低分 4 年、高分 2 年。Braze 等尚未交割的併購不計",,收購無形資產攤銷 FY2032,,tag;source
 acq_q4,0,US$M,Assumed,0,100,"Q3 現金流量表併購支出 4,719（前三季 6,223），表示有交易已於 Q3 交割、部分營收已在 Q3 實績內；新聞稿只提 Informatica 貢獻（Q3 訂閱與支援 454），Fin、Qualified 只在 AWU 口徑說明中出現，Contentful、Braze 完全沒有出現，各交易交割日與營收貢獻不可分（要等 10-Q 企業合併附註，截至 2026-12-03 未找到）。故原 acq27（FY2027 全年 200M）不再整筆加入；基準 0、低 0、高 100M（原 200M 的一半，表示 Q3 只認列很少、Q4 才是第一個完整季；Assumed）。缺的數字：Q3 交割交易於 Q3 已認列的營收與其年化營收。Braze（2026-10-20 簽約）未見交割，不計入",,Q4 併購增量（Contentful、Fin 等 Q3 後完整一季相對 Q3 部分季的增量；歸 Data 360 等）,,tag
 agent27,1500,US$M,Interested-party,1200,1800,Futurum Q2 FY27 摘要：on track for roughly $1.5B revenue this year；Q2 Agentforce ARR 逾 1.5B（公司自揭，且自 Q2 起納入 Slackbot 與 Headless 360）；歸入 Apps 為假設,,Agentforce 代理營收：FY2027（歸 Agentforce Apps）,,tag
 p0,0.1,US$/任務,Assumed,0.05,0.15,list price 為每動作 $0.10（20 Flex Credits；2025-05-15 新聞稿）；實際混合 Flex Credits、每席位無限量與 AELA，實現單價未揭露,,每任務實現單價（FY2027）,,tag
@@ -39,7 +58,7 @@ gd0,0.12,比例,Assumed,0.08,0.16,Q2 FY27 年增 +20.3%（含 Informatica 併入
 gd_term,0.06,比例,Assumed,0.04,0.08,線性收斂；判斷題,,Data 360 等 FY2032 年增,,tag
 ps_g,-0.03,比例/年,Assumed,-0.06,0.0,"FY2023–FY2026 專業服務由 2,331 降到 2,137（Derived）",,專業服務與其他逐年成長（FY2028 起）,,tag
 cogs_dr,0.0,百分點/年,Assumed,-0.005,0.005,基準＝前三季營業成本率 22.87%（Q3 單季 22.19%）扣 FY2027 推論成本後全期持平（原則第 35 條）；FY2024–FY2026 毛利率 75.5%→77.7%（Derived）,,營業成本率（不含代理推論）逐年下降（基準持平）,,tag;source
-opx_dr,0.0,百分點/年,Assumed,-0.005,0.013,基準＝前三季營業費用率 55.6%（Q3 單季 55.0%）全期持平（原則第 35 條）；FY2026 57.6%、上半年 56.0%、前三季 55.6%（Derived）；高端 1.3 點/年為假設收斂，低端 −0.5 點為惡化。已知限制：公司 Q4 費用率歷來高於前三季（FY2025：前三季營業費用率 57.7%、Q4 59.6%），本模型依原則第 35 條讓 Q4 持平於前三季，故 FY2027 營業利益率高於公司指引（見 Recon），不調整,,營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）,,tag;source
+opx_dr,0.0,百分點/年,Assumed,-0.005,0.013,基準＝FY2027 全年營業費用率（由 om27 倒算）扣除收購攤銷後全期持平（原則第 35 條）；前三季 55.6%（Q3 單季 55.0%）；FY2026 57.6%、上半年 56.0%、前三季 55.6%（Derived）；高端 1.3 點/年為假設收斂，低端 −0.5 點為惡化。已知限制：公司 Q4 費用率歷來高於前三季（FY2025：前三季營業費用率 57.7%、Q4 59.6%），本模型依原則第 35 條讓 Q4 持平於前三季，故 FY2027 營業利益率高於公司指引（見 Recon），不調整,,營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）,,tag;source
 da_pct,0.085,比例,Assumed,0.075,0.095,"FY2026 3,631÷41,525＝8.7%、FY2025 9.2%（Derived）；Informatica 無形資產攤銷使其上升或持平",,折舊與攤銷占營收,,tag
 capex_pct,0.015,比例,Interested-party,0.012,0.02,"公司 FY2027 指引約 1.5%（Q3 FY27 新聞稿，未變）；前三季實際 484÷34,108＝1.4%；FY2026 594÷41,525＝1.4%",,資本支出占營收,,tag;source
 wc_k,0.1,比例,Assumed,0.05,0.15,獨立核對者由 10-K 現金流量表推得歷史比率：FY2025 約 8%、FY2026 約 11%（本代理未重算）；取約 10%,,營運資金流入（負營運資金）占營收增量比例,,tag
@@ -51,4 +70,6 @@ guid_fy_lo,46250,US$M,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-0
 guid_fy_hi,46400,US$M,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）；只作對照，不進模型,,公司指引：FY2027 營收上緣（對照；只作對照，不進模型）,,tag;source
 guid_q4_lo,12140,US$M,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）：Q4 營收 12.14–12.29B（年增 8%–10%；固定匯率 9%–10%，匯率影響 −50M）；只作對照，不進模型,,公司指引：Q4 FY27 營收下緣（對照；只作對照，不進模型）,,tag;source
 guid_q4_hi,12290,US$M,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）；只作對照，不進模型,,公司指引：Q4 FY27 營收上緣（對照；只作對照，不進模型）,,tag;source
-guid_om,0.2,比例,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）：GAAP 20.0%、non-GAAP 34.3%（GAAP 加攤銷 4.4%、股票薪酬 9.0%、重組與併購相關 0.9%＝non-GAAP）；只作對照，不進模型,,公司指引：FY2027 GAAP 營業利益率（對照；只作對照，不進模型）,,tag;source
+guid_eps_lo,10.63,US$,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）：FY27 GAAP 稀釋 EPS 10.63–10.65（non-GAAP 17.31–17.33）；只作對照，不進模型,,公司指引：FY2027 GAAP 稀釋 EPS 下緣（對照；只作對照，不進模型）,,tag;source
+guid_eps_hi,10.65,US$,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）；只作對照，不進模型,,公司指引：FY2027 GAAP 稀釋 EPS 上緣（對照；只作對照，不進模型）,,tag;source
+guid_om,0.2,比例,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）：GAAP 20.0%、non-GAAP 34.3%（GAAP 加攤銷 4.4%、股票薪酬 9.0%、重組與併購相關 0.9%＝non-GAAP）,,公司指引：FY2027 GAAP 營業利益率（Recon 對照用；模型的 om27 採同一數字）,,tag;source

@@ -1,5 +1,7 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
+eq_mult,15.0,倍,Assumed,10.0,25.0,自設；The Pokémon Company 未上市，沒有市場價格,,權益法投資收益的估值倍數（本益比）,,
+inv_v,=inv_bk-aff_bk+eq_inc*eq_mult,¥B,Assumed,510.0,1510.0,權益法投資收益不在 FCFF 內，只計帳面值會漏掉這塊價值,,投資有價證券估值（關聯公司帳面值換成權益法收益五年平均 × 倍數，其餘照帳面）,,
 div_pay,=div_int*sh_now/1000,¥B,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf（事實總帳 dps.int27）,,已宣告未付中間股利（每股 76 日圓 × 流通股；現金 cash_0 內含）,,source
 s2_h2r,1.2,倍,Assumed,0.9,1.6,FY3/2026 Switch 2 下半期÷上半期＝9.50÷10.36＝0.92（發售年）；Switch 在 FY3/2025＝(4.82＋1.26)÷(2.10＋2.63)＝1.29（無 Switch 2 的成熟年）。公司 FY3/2027 計畫 16.50 隱含下半期÷上半期 1.54（Interested-party，不作基準）,,Switch 2 硬體 FY2027 下半期 ÷ 上半期（台數）,,
 s2_g28,0.1,比率,Analogy,-0.15,0.25,Switch（Verified）第 2–5 個年度年增：FY3/2019 +13%（15.05→16.95）、FY3/2020 +24%（→21.03）、FY3/2021 +37%（→28.83）；之後 FY3/2022–26 −20%／−22%／−13%／−31%／−65%（事實總帳 u1.hw.fy*）。Switch 2 為更前載的發售（FY2026 上半期 10.36、FY2027 上半期 −37%），基準取類比第一年增幅 13% 的折扣值 +10%；只有一個前代機種可類比，峰值年份不可知,,Switch 2 硬體 FY2028 sell-in 較 FY2027 年增,,
@@ -51,10 +53,10 @@ nwc_pct,0.2,比率,Assumed,0.12,0.3,"FY3/2026 末 451.2÷2,313.1＝19.5%；FY3/2
 wacc_adj,0.0,pp,Assumed,-0.01,0.01,DCF 規格第 4 節：WACC ±1pt,,WACC 加減（Sens 用，基準 0）,,
 erp,0.05,比率,Assumed,0.04,0.06,DCF 規格預設 5%,,股權風險溢酬,,
 g_tv,0.02,比率,Assumed,0.01,0.03,DCF 規格預設 3%、敏感度 2–4%；日圓名目取 2% 並寫明,,永續成長率（RONIC＝WACC）,,
-tv_cyc,0,0／1,Assumed,,1,規格公式取最後一個明確年。FY2028–32 只是 Switch 2 世代後半，不是完整週期；平均法隱含 FY2033 NOPAT 約為 FY2032 的 5.6 倍，等於假設下一世代主機恢復獲利卻沒扣轉換成本（營運資金回補約 83 十億日圓）。週期股終值規格沒有條款，正式做法是延伸期（成本高、證據不足，本版不做）；平均法列 Sens,,終值基準 NOPAT：0＝FY2032 NOPAT×(1+g)（DCF 規格公式，基準）；1＝FY2028–FY2032 平均（Sens 對照）,,
+tv_cyc,1,0／1,Assumed,0,,FY2032 是 Switch 2 世代末段，把谷底利益永續下去不合理；實際的谷底年 FY3/2025 仍有營業利益 282.6 十億日圓、營業利益率 24.3%（年報，Verified）,,終值基準 NOPAT：1＝FY2028–FY2032 平均（基準）；0＝只用 FY2032（世代末段）,,
 tv_alt,0.0,開關,Assumed,,1.0,DCF 規格第 4 節要求的敏感度案；Sens 以 1 為對照,,終值方法（0＝NOPAT×(1−g÷RONIC)，基準；1＝替代法 FCFF×(1+g)）,,
 w_dcf,0.5,比率,Assumed,0.3,0.7,原則第 4 節預設各半,,DCF 權重（Comparable 為 1 減本值）,,
-ps_med,"=MEDIAN(ps_capc,ps_kona,ps_sqex,ps_bnam,ps_koei,ps_nexo,ps_ttwo)",倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_nintendo.json（companies.nintendo；Derived：2026-12-04 收盤市值÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv）,,同業 P/S 中位數（七家；Comparable 主腿；Sens 案改為資料庫最近一季中位）,,source
+ps_med,"=MEDIAN(ps_capc,ps_kona,ps_sqex,ps_bnam,ps_koei,ps_nexo,ps_ttwo)",倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261218_nintendo.json（companies.nintendo；Derived：2026-12-18 收盤市值÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_20261218.csv）,,同業 P/S 中位數（七家；Comparable 主腿；Sens 案改為資料庫最近一季中位）,,source
 tp_wA,0.25,比率,Assumed,,,DCF 規格第 3 節預設 25／50／25,,情境權重 A,,
 tp_wB,0.5,比率,Assumed,,,同上,,情境權重 B,,
 tp_wC,0.25,比率,Assumed,,,同上,,情境權重 C,,

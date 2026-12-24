@@ -25,16 +25,20 @@ debt0,=@bor@+@cb@*(1-@cb_conv@),百萬人民幣,Derived,,,上列兩項,,有息�
 lease,40.727,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,租賃負債（IFRS 16，流動＋非流動）,,source
 lease_in,1,旗標,Assumed,0,,DCF 規格 3a 預設全額計入；低案＝不計,,租賃負債是否列入淨債務（0＝否；1＝是）,,
 nci_v,-37.044,百萬人民幣,Verified,,,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,,非控制性權益（帳面，2026-06-30；負值）,,source
+q3_g,0.282,%,Interested-party,,,https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml,,3Q26 影像與設計收入年增（投資者日披露，媒體轉述）,,source
+q3_subs,19.83,百萬,Interested-party,,,https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml,,付費訂閱用戶合計（2026-09-30）,,source
+q3_subp,2.39,百萬,Interested-party,,,https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml,,其中生產力應用付費用戶（2026-09-30）,,source
+g_h2img,=@q3_g@,%,Derived,0.25,0.31,In 頁 q3_g；v0.1 用 1H26 年增 30.9%，第三季已放慢到 28.2%,,影像與設計 2H26E 年增（＝3Q26 年增持平）,,
 mau_l26,249,百萬,Assumed,240,255,FY2024 244、1H25 257、FY2025 252、1H26 249（Hist 頁）；基準＝1H26 持平,,生活場景應用 MAU（FY2026E 期末月）,,
-pen_l26,0.068,%,Assumed,0.065,0.072,FY2024 4.6%、FY2025 5.9%、1H26 6.5%（Hist 頁）；半年升 0.6 個百分點，2H26E 假設再升 0.3,,生活場景應用付費率（FY2026E 期末）,,
+pen_l26,0.0725,%,Assumed,0.071,0.074,2026-09-30 生活場景付費用戶 17.44 百萬 ÷ MAU 249 百萬＝7.0%（In 頁 q3_subs、q3_subp；MAU 沿用 1H26）；第四季假設再升約 0.25 個百分點，約為第三季速度的一半（v0.1 為 6.8%，已低於第三季讀數）,,生活場景應用付費率（FY2026E 期末）,,
 mau_p26,36,百萬,Assumed,33,40,FY2024 22、FY2025 24、1H26 33（年增 43.5%，逾 8 成在中國內地以外）,,生產力應用 MAU（FY2026E 期末月）,,
-pen_p26,0.075,%,Assumed,0.065,0.09,FY2024 5.9%、FY2025 9.0%、1H26 7.1%（MAU 急增、新用戶尚未轉付費）,,生產力應用付費率（FY2026E 期末）,,
+pen_p26,0.068,%,Assumed,0.066,0.07,2026-09-30 生產力付費用戶 2.39 百萬 ÷ FY2026E 期末 MAU 36 百萬＝6.6%；第四季假設小幅增加（v0.1 為 7.5%，1H26 7.1%）,,生產力應用付費率（FY2026E 期末）,,
 arppu_r,1.5,倍,Interested-party,1.3,1.7,https://finance.eastmoney.com/a/202608263855020343.html；公司稱生產力應用 ARPPU 約高 50%；MVLAND 月均 ARPPU 約 220 元,,生產力應用 ARPPU ÷ 生活場景應用 ARPPU,,source
 pen0,0.046,%,Assumed,0.04,0.055,FY2024 生活場景付費率 4.6%（Verified）；公司把付費率上升歸因於 AI 功能（Interested-party），無對照實驗,,反事實付費率：若無 AI 功能，生活場景應用付費率停在 FY2024 水準,,
 gl_A,0.01,%,Assumed,,,FY2024→1H26 由 244 到 249，大致持平；A＝AI 新功能帶回流量,,情境 A：生活場景應用 MAU 年增（FY2027 起）,,
 gl_B,0.0,%,Assumed,,,同上；基準持平,,情境 B：同上,,
 gl_C,-0.03,%,Assumed,,,同上；C＝豆包、即夢等免費大模型工具分走修圖與生成需求,,情境 C：同上,,
-penl32_A,0.095,%,Assumed,,,無證據；FY2024 4.6%→1H26 6.5%，每年升約 1.3 個百分點（每半年約 0.6）；A＝由 FY2026E 6.8% 起每年升約 0.45 個百分點（約為歷史速度的三分之一）,,情境 A：生活場景應用付費率 FY2032E,,
+penl32_A,0.095,%,Assumed,,,無證據；FY2024 4.6%→1H26 6.5%，每年升約 1.3 個百分點（每半年約 0.6）；A＝由 FY2026E 7.25% 起每年升約 0.4 個百分點（約為歷史速度的三分之一）,,情境 A：生活場景應用付費率 FY2032E,,
 penl32_B,0.085,%,Assumed,,,同上；基準＝由 FY2026E 6.8% 起每年升約 0.3 個百分點,,情境 B：同上,,
 penl32_C,0.06,%,Assumed,,,同上；C＝免費工具商品化，付費率回落到 FY2025 水準,,情境 C：同上,,
 adj_pen,0.0,pt,Assumed,-0.015,0.015,首要承重變數的單一參數敏感度；基準 0,,生活場景付費率 FY2032E 平移（三情境同加；敏感度與反解用）,,

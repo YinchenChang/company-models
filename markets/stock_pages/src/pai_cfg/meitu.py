@@ -1,4 +1,4 @@
-# 美圖公司閱讀頁 v2.0 設定。文字中的模型數字一律以 K.s.N 讀 software_ai/meitu/dist 成品的儲存格並登錄來源格；
+# 美圖公司閱讀頁 v2.1 設定。文字中的模型數字一律以 K.s.N 讀 software_ai/meitu/dist 成品的儲存格並登錄來源格；
 # 公司公告數字（付費用戶、MAU、1H26 營收）也取自成品 Hist／Q 頁（該頁逐列記公告出處，Verified）。
 
 
@@ -13,8 +13,26 @@ def _m(K, sh, prefix, col, nth=0, fig="命題", d=0, pct=False, sign=False):
 B = 1   # PL 頁情境 B 為第二個區塊
 
 
+def _sens(K, key, side, fig="重點觀察"):
+    x = next(x for x in K.s.sens_rows if x["key"] == key and x["side"] == side)
+    v = K.s.N(fig, f"敏感度 {key} {side}", "Sens", f"D{x['r']}")
+    return f"{K.F(v)} 港元（{K.rating(K.U(v))}）"
+
+
+def _find(K, text):
+    x = next(x for x in K.s.sens_rows if text in x["label"])
+    v = K.s.N("重點觀察", f"敏感度 {text}", "Sens", f"D{x['r']}")
+    return f"{K.F(v)} 港元（{K.rating(K.U(v))}）"
+
+
+def _rate_note(K):
+    t = "上檔 {up}：現金流折現 {up_dcf}、同業比較 {up_cmp}，{rate}只靠現金流折現撐著；樂觀 {upA}、基準 {upB}、保守 {upC}。".format(**K.V)
+    t += (f"最弱的輸入是營業費用率由 1H26 約 46% 降到 FY2032 的 {_m(K, 'In', 'opx32', 'E', fig='重點觀察', d=0, pct=True)}，屬假設。只有費用率停在 46% 是 {_sens(K, 'opx32', '高')}；再加上訂閱走保守情境是 {_find(K, '營業費用率停在 46%')}。")
+    return t + f"折現率用香港公債 {_m(K, 'Val', '無風險利率（香港', 'B', fig='重點觀察', d=2, pct=True)}，現金流是人民幣，改用中國公債 1.56% 是 {_sens(K, 'rf,cn', '低')}。"
+
+
 def _lede(K):
-    return (f"付費訂閱用戶由 FY2024 末 {_m(K, 'Hist', '付費訂閱用戶合計', 'C', d=2)} 百萬增到 1H26 {_m(K, 'Hist', '付費訂閱用戶合計', 'F', d=2)} 百萬、核心經營利潤率 1H26 {_m(K, 'Q', 'em', 'F', d=1, pct=True)}；"
+    return (f"付費訂閱用戶由 FY2024 末 {_m(K, 'Hist', '付費訂閱用戶合計', 'C', d=2)} 百萬增到 2026 年 9 月底 {_m(K, 'In', 'q3_subs', 'E', d=2)} 百萬、核心經營利潤率 1H26 {_m(K, 'Q', 'em', 'F', d=1, pct=True)}；"
             f"現價只隱含 FY2028–FY2032 核心經營利潤率約 {_m(K, 'RevDCF', '現價隱含 FY2028', 'B', d=1, pct=True)}，模型情境 B 約 {_m(K, 'RevDCF', '模型情境 B FY2028', 'B', d=1, pct=True)}，合為{K.V['rate']}。")
 
 
@@ -33,7 +51,7 @@ def _thesis(K):
             f"付費用戶 FY2032E {_m(K, 'Val', '付費訂閱用戶合計 FY2032E', 'C', d=1)} 百萬 [Assumed]。同業比較這一腿看法相反：美圖現行 P/S 是同業中位的 {_m(K, 'Val', '本公司現行倍數 ÷ 同業中位數', 'B', d=2)} 倍，高於歷史相對中位 {_m(K, 'Val', '相對倍數（歷史 PS 與 PSG 幾何平均', 'B', d=2)} 倍，同業比較目標價低於現價。"
             "<br><b>三、上檔：</b>"
             f"加權目標價 {K.V['tp']} 港元＝現金流折現 {K.V['dcf']}（{K.V['up_dcf']}）與同業比較 {K.V['cmp']}（{K.V['up_cmp']}）各半；"
-            "承重在三組輸入：生活場景付費率與 ARPPU 路徑 [Assumed]、營業費用率下降（營運槓桿）[Assumed]、歷史相對倍數（只有半年點、區間寬）[Derived]。")
+            "買進只由現金流折現支撐，同業比較單獨看並不支持；承重在三組輸入：生活場景付費率與 ARPPU 路徑 [Assumed]、營業費用率下降（營運槓桿）[Assumed]、歷史相對倍數（只有半年點、區間寬）[Derived]。")
 
 
 C = dict(
@@ -49,22 +67,18 @@ C = dict(
     lede=_lede,
     thesis=_thesis,
     core="付費訂閱用戶與 ARPPU 能否持續成長、海外 AI 生產力應用能否留住用戶，免費大模型工具會不會把影像生成商品化？",
-    rate_note=lambda K: "上檔 {up}：現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法方向相反；樂觀 {upA}（{rateA}）、基準 {upB}（{rateB}）、保守 {upC}（{rateC}）".format(**K.V) + ("；基準情境本身落在{rateB}，加權後的{rate}來自樂觀情境 25% 的權重".format(**K.V) if K.V["rateB"] != K.V["rate"] else "") + "。{nsens} 項敏感度中有 {nfl} 項改變評等，{fl_sum}。".format(**K.V),
-    why=lambda K: (f"成長來自付費人數、不是漲價：付費用戶 FY2024 末 {_m(K, 'Hist', '付費訂閱用戶合計', 'C', fig='為什麼', d=1)} →1H26 {_m(K, 'Hist', '付費訂閱用戶合計', 'F', fig='為什麼', d=1)} 百萬，"
-                   f"生活場景年 ARPPU FY2025 約 {_m(K, 'Hist', '生活場景應用年 ARPPU（FY2025', 'D', fig='為什麼', d=0)}、1H26 年化約 {_m(K, 'Hist', '生活場景應用年 ARPPU（1H26', 'D', fig='為什麼', d=0)} 人民幣，持平 [Derived]；"
-                   f"核心經營利潤率由 FY2024 {_m(K, 'Hist', '核心經營利潤率', 'C', fig='為什麼', d=1, pct=True)} 升到 1H26 {_m(K, 'Q', 'em', 'F', fig='為什麼', d=1, pct=True)}。"
-                   f"算力成本占影像與設計收入 FY2025 {_m(K, 'Hist', '算力成本占影像與設計收入', 'D', fig='為什麼', d=1, pct=True)}、情境 B 約 {_m(K, 'PL', '算力成本率', 'K', B, fig='為什麼', d=0, pct=True)}。"),
-    evid=lambda K: (f"2026 中期業績（2026-08-26 公告，Verified）：營收 {_m(K, 'Q', 'rev', 'F', fig='證據', d=1)} 百萬人民幣、年增 {_m(K, 'Recon', '合併營收', 'D', 2, fig='證據', d=1, pct=True)}；"
-                    f"影像與設計產品 {_m(K, 'Q', 'img', 'F', fig='證據', d=1)}、廣告 {_m(K, 'Q', 'ad', 'F', fig='證據', d=1)}（年增 {_m(K, 'Recon', '廣告', 'D', fig='證據', d=1, pct=True)}）；"
-                    f"付費訂閱用戶 {_m(K, 'Hist', '付費訂閱用戶合計', 'F', fig='證據', d=2)} 百萬（生活場景 {_m(K, 'Hist', '付費訂閱用戶：生活場景', 'F', fig='證據', d=2)}、生產力 {_m(K, 'Hist', '付費訂閱用戶：生產力', 'F', fig='證據', d=2)}）。"),
-    risk=lambda K: (f"免費大模型工具商品化：三情境同用保守情境的付費率與 ARPPU 路徑時，加權目標價降到 {_m(K, 'Sens', '三情境同受免費大模型工具商品化', 'D', fig='風險', d=2)} 港元（評等轉中立）；"
-                    f"歷史相對倍數取低值時 {_m(K, 'Sens', '同業倍數相對調整', 'D', fig='風險', d=2)} 港元。"
-                    f"阿里巴巴可換股債券（帳面 {_m(K, 'In', 'cb', 'E', fig='風險', d=0)} 百萬人民幣）列為有息負債。"),
-    watch="2026 年度業績（約 2027-03 下旬）：生活場景付費率是否續升、生產力應用付費率是否回升（海外留存）、ARPPU 走勢、算力成本占收入比；豆包、即夢等免費工具的功能與定價變化；回購與股利。",
+    rate_note=_rate_note,
+    why=lambda K: (f"成長主要來自付費人數：FY2024 末 {_m(K, 'Hist', '付費訂閱用戶合計', 'C', fig='為什麼', d=1)} 百萬增到 2026 年 9 月底 {_m(K, 'In', 'q3_subs', 'E', fig='為什麼', d=1)} 百萬；單價小幅上升，第三季換算約 197 元人民幣（收入為約數），1H26 約 {_m(K, 'Hist', '生活場景應用年 ARPPU（1H26', 'D', fig='為什麼', d=0)} 元。"
+                   f"核心經營利潤率由 FY2024 {_m(K, 'Hist', '核心經營利潤率', 'C', fig='為什麼', d=0, pct=True)} 升到 1H26 {_m(K, 'Q', 'em', 'F', fig='為什麼', d=0, pct=True)}。"),
+    evid=lambda K: (f"3Q26（投資者日 2026-10-26，TechNode、同花順轉述）：影像與設計收入年增 {_m(K, 'In', 'q3_g', 'E', fig='證據', d=1, pct=True)}，低於 1H26 的 {_m(K, 'Recon', '影像與設計產品', 'D', 1, fig='證據', d=1, pct=True)}；付費用戶單季增加 1.39 百萬。"
+                    f"1H26（公司公告）：營收 {_m(K, 'Q', 'rev', 'F', fig='證據', d=0)} 百萬人民幣、年增 {_m(K, 'Recon', '合併營收', 'D', 2, fig='證據', d=1, pct=True)}。"),
+    risk=lambda K: (f"免費大模型工具壓低付費率與單價：三情境同走保守路徑時是 {_find(K, '三情境同受免費大模型工具商品化')}。歷史相對倍數只有十個半年點，取低值時是 {_sens(K, 'rel_adj', '低', '風險')}。"),
+    watch="2026 年度業績（約 2027-03 下旬）：付費用戶停在約 20 百萬、影像與設計收入年增掉到兩成以下，或營業費用率沒有低於 46%，買進的理由就不成立；付費率與單價同升、費用率續降則支持買進。另看海外生產力應用的付費率與免費工具的定價。",
     scen_note=lambda K: (f"三情境只在訂閱與 AI 驅動分化：生活場景應用 MAU 年增、FY2032E 付費率、ARPPU 年增，生產力應用 MAU 年增與 FY2032E 付費率，以及算力成本率；"
                          f"FY2032E 付費訂閱用戶 A／B／C＝{_m(K, 'Val', '付費訂閱用戶合計 FY2032E', 'B', fig='情境', d=1)}／{_m(K, 'Val', '付費訂閱用戶合計 FY2032E', 'C', fig='情境', d=1)}／{_m(K, 'Val', '付費訂閱用戶合計 FY2032E', 'D', fig='情境', d=1)} 百萬。"
                          "同業比較腿按營收計算、三情境差距小，保守情境目標價大半來自該腿。"),
-    pend=["公司不出季報，最新實績停在 1H26；兩類應用各自收入、海外收入金額、訂閱與非訂閱拆分未揭露（模型以 ARPPU 倍數拆分 [Interested-party]）。",
+    pend=["無風險利率用港債、現金流用人民幣，兩者幣別不同；港股共用同一規則，本頁把中國公債的結果並列。",
+          "公司不出季報，財務報表實績到 1H26；3Q26 只有投資者日披露的影像與設計收入年增與付費用戶，取自媒體轉述，原始簡報未取得；兩類應用各自收入、海外收入金額、訂閱與非訂閱拆分未揭露（模型以 ARPPU 倍數拆分 [Interested-party]）。",
           "β 只取得 StockAnalysis 與 Yahoo Finance 同一口徑的 5 年 β（1.39），對恒生指數迴歸未找到；香港 10 年期無風險利率為 Trading Economics 單一來源。",
           "歷史相對倍數只有 10 個半年點，P/S 由本模型以市值 ÷ 近十二個月營收自算（StockAnalysis 的 P/S 欄對半年報公司不可用）；PSG 讀數不適用。"],
 )

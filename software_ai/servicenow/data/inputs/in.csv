@@ -33,7 +33,7 @@ tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關�
 sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
 ps_peer,"=MEDIAN(psp_crm,psp_wday,psp_adbe,psp_intu,psp_sap,psp_team,psp_hubs)",x,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_servicenow.json：groups.all.peer_median_ps＝3.3758（n_peers 7；n_stale 0）,,同業中位 P/S（7 家；價格日 2026-12-04）,,source
 rel_ps_now,=now_ps_now/ps_peer,x,Derived,,,now_ps_now ÷ ps_peer,,NOW 現行 P/S 相對值（現價日 NOW ÷ 同業中位）,,
-q4_yoy,0.209,%,Assumed,0.195,0.2275,"基準＝Q3 2026 實績年增 20.9%（3,988÷3,299 − 1，Derived）；低＝cRPO 年增 20.5%（Q3，Verified）再降 1 個百分點的減速；高＝公司指引中點 22.75%（Interested-party，只放高案、不作基準）",,"Q4 2026 訂閱營收年增（相對 Q4 2025 的 3,466）",,
+q4_yoy,0.226,%,Interested-party,0.209,0.23,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 新聞稿 2026-10-28）：Q4 訂閱營收指引 4,245–4,255，年增 22.5%–23%；中點 4,250÷3,466−1＝22.6%",,"Q4 2026 訂閱營收年增（相對 Q4 2025 的 3,466）",,
 g_up_27,0.18,%,Assumed,0.15,0.205,cRPO 年增 20.5%（2026-09-30，Verified；含 Armis，其貢獻未揭露）與 Q4 指引 18.5%（Interested-party，只作對照）；FY2026 訂閱成長 Q3 20.9%；未計 Armis 於 2026-04-20 前的基期缺口（未找到）,,FY2027 核心訂閱營收年增（不含席位侵蝕與按任務計價；含 Armis 於 2027 年初的未滿年效應）,,
 g_up_32,0.11,%,Assumed,0.08,0.14,收斂假設；類比（Analogy）：Salesforce 營收年增 11.2%（StockAnalysis 2026-11-20，規模 440 億美元）；無直接證據,,FY2032 核心訂閱營收年增,,
 seat_sh,0.65,%,Assumed,0.45,0.85,10-K FY2025 Item 1：主要為訂閱合約，部分 AI 與資料方案含超出服務額度的用量計價；席位占比未揭露（未找到）,,核心訂閱營收中按席位計價的占比,,
@@ -61,9 +61,9 @@ emb_pct,0.015,%,Assumed,0.005,0.03,10-Q：訂閱毛利率 Q3 74%（去年同期 
 emb_g,0.4,%,Assumed,0.2,1.0,『agentic 用量年增逾 13 倍』（Interested-party）為上界參照；基期未載,,內嵌 AI 使用量年增,,
 ng_cogs,=h_ngcogs_ltm/h_rev_ltm,%,Derived,,0.2336,近四季＝Q4 2025＋9M 2026（Hist 頁）,,非 GAAP 營業成本率（營收 − 公司非 GAAP 毛利；含內嵌 AI 推論）,,
 ng_opex,=h_ngopx_ltm/h_rev_ltm,%,Derived,,,近四季（Hist 頁）,,非 GAAP 營業費用率（只用於 Q4 2026 單季；FY2027 起改依增量利益率 inc_m）,,
-inc_m,=(h_ngoi_25-h_ngoi_23)/(h_rev_25-h_rev_23),%,Derived,0.31177499837988465,0.42,"FY2023 至 FY2025 斜率：非 GAAP 營業利益 2,489→4,149、營收 8,971→13,278（Hist 頁）；非 GAAP 營業利益率 FY2023 28%、FY2024 29.5%、FY2025 31%、近四季 31.2%（歷史有規模經濟，工作單 G3.1）",,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2027 起,,
+inc_m,0.326,%,Derived,0.307,0.385,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm：FY2026 指引非 GAAP 營業利益率 31.5% × 指引隱含營收，減 FY2025 實績 4,149，÷ 營收增量＝32.6%；9M26 對 9M25 實績 30.7%（低案）",,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2027 起,,
 sbc_pct,=h_sbc_ltm/h_rev_ltm,%,Derived,,,近四季現金流量表 SBC ÷ 營收（Hist 頁）,,股票薪酬占營收（只用於 Q4 2026 單季；FY2027 起改依增量 sbc_inc）,,
-sbc_inc,=(h_sbc_25-h_sbc_23)/(h_rev_25-h_rev_23),%,Derived,0.06,0.15054111852763916,"FY2023 至 FY2025 斜率：SBC 1,604→1,955（Hist 頁）；SBC 占營收 FY2023 17.9%、FY2024 15.9%、FY2025 14.7%、近四季 15.1%",,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2027 起,,
+sbc_inc,0.1505,%,Derived,0.0815,0.171,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 現金流量表）：近四季 SBC 2,323÷營收 15,431＝15.05%；FY2026 指引股票薪酬占營收約 15%；9M26 對 9M25 增量占比 17.1%（高案）",,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2027 起,,
 am_q4,197.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 商譽與無形資產附註：2026 年剩餘 197、2027 783、2028 730、2029 702、2030 649、其後 533,,Q4 2026 購入無形資產攤銷（10-Q 預估未來攤銷表）,,source
 am_27,783.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2027 購入無形資產攤銷,,source
 am_28,730.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2028 購入無形資產攤銷,,source

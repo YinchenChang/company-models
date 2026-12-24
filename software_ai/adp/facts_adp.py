@@ -19,7 +19,7 @@ SRC = {
     "Q1PR": (HI.Q1PR.split("（")[0], "8-K 附件 99 Q1 FY2027 新聞稿（2026-10-28）"),
     "Q4PR": (HI.Q4PR.split("（")[0], "8-K 附件 99 Q4／FY2026 新聞稿（2026-07-29）"),
     "Q4PR25": (HI.Q4PR25.split("（")[0], "8-K 附件 99 Q4／FY2025 新聞稿（2025-07-30）"),
-    "ZEN": (HI.ZEN.split("（")[0], "8-K 附件 99.1：宣布收購 ZenBusiness（2026-11-19）"),
+    "ZEN": (HI.ZEN.split("（")[0], "8-K 附件 99.1：完成收購 ZenBusiness（2026-11-19）"),
     "DIVPR": (HI.DIVPR.split("（")[0], "ADP 股利調升新聞稿（2026-11-11）"),
     "SAS": ("https://stockanalysis.com/stocks/adp/statistics/", "StockAnalysis ADP statistics（頁面 2026-12-05；β）"),
     "SAF": ("https://stockanalysis.com/stocks/adp/forecast/", "StockAnalysis ADP forecast（頁面 2026-12-19；賣方目標價與共識）"),
@@ -81,13 +81,13 @@ f("客戶資金新買入混合殖利率", 0.053, "比率", "FY2027 展望", "公
 f("客戶資金（Funds held for clients）", 44733.3, "US$M", "2026-09-30", "對應客戶資金義務 46,039.6；附買回 198.3", f"{HI.Q1Q}｜資產負債表", V)
 f("回購授權", "60 億（2026-01）；2026-06-30 餘額 4,864", "US$M", "", "", f"{HI.K26}｜股東權益", V)
 f("股利", "每季 1.90（+12%），連續第 52 年調升", "US$", "2026-11-11 宣告", "2027-01-01 發放", HI.DIVPR, V)
-f("收購 ZenBusiness", "金額未揭露", "文字", "2026-11-19 宣布", "中小企業設立與合規服務", HI.ZEN, V)
+f("收購 ZenBusiness", "金額未揭露", "文字", "2026-11-19 完成", "中小企業設立與合規服務", HI.ZEN, V)
 f("同業 P/S（中位）", HI.PP["peer_median_ps"], "倍", HI.PPD, f"{HI.PP_N} 家；市值（收盤×股數）÷最新 TTM 營收；逾期 {HI.PP['n_stale']} 家（{HI.PP_STALE}）", f"{SRC['PSJ'][0]}｜peer_median_ps", D)
 f("ADP 現價日 P/S", HI.PP_OWN, "倍", HI.PPD, "市值 311.02×394.759＝122,778 ÷ 近四季營收 22,262.9；StockAnalysis 比率頁 Current 5.51 一致", f"{SRC['PSJ'][0]}｜own_ps", D)
 f("相對倍數 geo_base（TTM）／ps_only／psg_only", f"{HI.RM['geo_base']:.4f}／{HI.RM['sens']['ps_only']:.4f}／{HI.RM['sens']['psg_only']:.4f}", "x", "窗口至 " + HI.RM_GEN, "TTM 成長比口徑；主模型用 geo_base（In 頁 rel_mult）", f"{SRC['RELJ'][0]}", D)
 f("無風險利率（美國 10 年期）", 0.0498, "比率", "2026-12-18", "12-17 4.99%、12-16 4.90%", f"{SRC['UST'][0]}", V)
 f("ADP 賣方共識營收年增 FY2027E／FY2028E", "6.09%／5.71%", "比率", "2026-12-19 頁面", "FY2027 23.28B；Revenue Next Year 24.61B（年度表 FY2028E 需付費）；只供 Sens 前瞻 PSG 案", f"{SRC['SAF'][0]}｜revenue forecast", I, INC_SELL)
-f("Workday 賣方共識營收 FY2028E", "11.78B（+10.44%）", "US$B", "2026-12-21 擷取", "預估頁摘要；本版同業前瞻年增仍用 FY2027E 11.67%", f"{SRC['SAFP'][0]}", I, INC_SELL)
+f("Workday 賣方共識營收 FY2028E", "11.78B（+10.44%）", "US$B", "2026-12-21 擷取", "預估頁摘要；v0.2 起同業前瞻年增用本值（原用 FY2027E 11.67%）", f"{SRC['SAFP'][0]}", I, INC_SELL)
 f("ADP 自身 P/S 近 18 季", f"最低 {HI.ADP_PS['min']:.2f}（{HI.ADP_PS['min_q']}）／中位 {HI.ADP_PS['median']:.3f}／最高 {HI.ADP_PS['max']:.2f}", "倍", "窗口至 " + HI.RM_GEN, "relmult_hist ps_series 的 company 欄", f"{SRC['RELJ'][0]}", D)
 f("賣方平均目標價（對照）", 314.06, "US$", "2026-12-19 頁面", "20 位；Hold；只作對照", f"{SRC['SAF'][0]}｜price target", I, INC_SELL)
 

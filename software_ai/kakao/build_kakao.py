@@ -15,12 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_kakao as FN  # noqa: E402
 
-VER = "0.2"
+VER = "0.3"
 PXDATE = FN.PXDATE            # 現價日＝data/px/closes_<日期>.csv 的價格日（G14：不寫死）
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
 DATADATE = datetime.date(2026, 12, 2)   # 財報實績資料截止：截至 2026-12-02 無 3Q26 之後的新季度實績
-BUILDDATE = datetime.date(2026, 12, 3)
+BUILDDATE = datetime.date(2026, 12, 24)
 FYE26 = datetime.date(2026, 12, 31)
 
 args = sys.argv[1:]
@@ -45,6 +45,8 @@ TKI = SNAP["items"]
 RMG = FN.RMG     # software_ai/data/relmult_hist/out/kakao.json（方法 v2）groups.all，建置時直接讀
 PSP = FN.PSP     # software_ai/data/relmult_hist/out/peer_ps_<現價日>_kakao.json
 RF = FN.PXRF
+# 規格第 5 節第 3 條：係數夾在自身近 20 季相對 P/S 的最低到最高
+REL_BASE = min(max(RMG["geo_base"], RMG["ps_stats"]["min"]), RMG["ps_stats"]["max"])
 FXQ = FN.PXFX
 _v = lambda k: TKI[k]["values"]
 tk_luna = _v("IF_FullCostDefault_Luna")["GB300 NVL72"]["基準"]
@@ -108,11 +110,25 @@ inp("sh_val", "評價日完全稀釋股數", "百萬股", None, "=@sh_out@*(1+@d
 inp("cash0", "現金及約當現金（合併，2026-09-30）", "十億韓元", None, sg("cash")[1], None, "Verified", FSRC, "含 Kakao Pay、Kakao Mobility 等子公司現金；客戶資金或受限比例未找到（見下列折減）", "#,##0.0")
 inp("cash_hc", "現金折減比例（子公司客戶資金、受限或不可上繳）", "%", 0.0, 0.0, 0.30, "Assumed", "Kakao Pay 客戶資金與受限現金比例未找到；基準不折減（偏高風險），高案 30%", "只作敏感度：基準 0 代表全數視為股東可得，淨現金占市值逾四成，是本模型最大的未查證輸入之一", "0%")
 inp("debt0", "借款（短期＋長期，2026-09-30）", "十億韓元", None, sg("std")[1] + sg("ltd")[1], None, "Verified", FSRC + "：短期 957.0＋長期 409.0", "債務本金；用於淨現金與資本結構權重", "#,##0.0")
-inp("lease_liab", "租賃負債（流動＋非流動，2026-09-30）", "十億韓元", None, sg("lease_cur")[1] + sg("lease_lt")[1], None, "Verified", sg("lease_cur")[5] + "；流動 328,755＋非流動 1,443,678 百萬韓元＝1,772.4 十億韓元", "只在 lease_on＝1 時於橋接扣除（見下）", "#,##0.0")
+inp("lease_liab", "租賃負債（流動＋非流動，2026-09-30）", "十億韓元", None, sg("lease_cur")[1] + sg("lease_lt")[1], None, "Verified", sg("lease_cur")[5] + "；流動 328,755＋非流動 1,443,678 百萬韓元＝1,772.4 十億韓元", "lease_on＝0 時用於估算租賃利息；lease_on＝1 時於橋接扣除", "#,##0.0")
 inp("lease_on", "租賃處理切換（0＝營業租賃式：租賃現金支出自 FCFF 扣除、租賃負債不扣；1＝債務式：不扣現金支出、扣租賃負債）", "0／1", 0, 0, 1, "Assumed", "G2 第 5 條要求同批一致並註明；Kakao 為 K-IFRS，租賃資本化（折舊與利息分列），本模型基準採營業租賃式（3Q26 租賃負債 1,772.4 已取得，作 lease_on＝1 對照用）", "高案＝1 為對照", "0")
-inp("nci_v", "非控制權益（帳面值，2026-09-30）", "十億韓元", 2544.2, sg("nci")[1], 3816.3, "Verified", FSRC + "（合併財務狀況表）", "DCF 股權橋與 P/S 主腿各扣一次（G8）；組成未取得；Sens 區間＝基準 ±20%（只有單一季末值，區間為判斷）", "#,##0.0")
-inp("eqm_inc", "權益法投資年化收益（4Q25–3Q26）", "十億韓元", 40, "=Q!N#eqm#", 130, "Derived", "Q 頁近四季權益法損益 12.6＋42.0＋31.3＋0.7＝86.6（Kakao Bank 等）；權益法投資帳面價值未找到", "同時作為預測期營業外收益（不入 EBIT）與非營運資產估值基礎", "#,##0.0")
-inp("pe_inv", "權益法投資採用的本益比", "倍", 6, 10, 14, "Assumed", "無被投資公司獨立估值（Kakao Bank 為上市公司，其本益比未取得）；取 10 倍", "判斷值，非觀測值", "0.0")
+inp("nci_v", "非控制權益帳面值（2026-09-30；只供並列對照）", "十億韓元", None, sg("nci")[1], None, "Verified", FSRC + "（合併財務狀況表）", "v0.3 起不進目標價：DCF 改扣市值口徑 nci_mv，P/S 主腿不扣", "#,##0.0")
+inp("kp_mcap", "Kakao Pay 市值（2026-12）", "十億韓元", None, 4513, None, "Derived", "2026-12-24 檢查報告所列市值（單一來源，未另行覆核）", "", "#,##0")
+inp("kp_nci", "Kakao Pay 少數股東比例", "%", None, 0.54, None, "Assumed", "估計：現行持股未取得原文；區間併入 nci_mv 低高案", "", "0.0%")
+inp("sm_mcap", "SM Entertainment 市值（2026-12）", "十億韓元", None, 2058, None, "Derived", "2026-12-24 檢查報告所列市值（單一來源，未另行覆核）", "", "#,##0")
+inp("sm_nci", "SM Entertainment 少數股東比例", "%", None, 0.59, None, "Assumed", "估計：Kakao 與 Kakao Entertainment 合計持股未取得現行原文；區間併入 nci_mv 低高案", "未再拆 Kakao Entertainment 自身的少數股東，偏低估", "0.0%")
+inp("mob_na", "Kakao Mobility 淨資產", "十億韓元", None, 1200, None, "Derived", "2026-12-08 起出表報導整理（https://sateconomy.co.kr/news/view/1065621267906034 ）；無市價，以淨資產代替", "估值未揭露，非公允價值", "#,##0")
+inp("mob_nci", "Kakao Mobility 少數股東比例", "%", None, 0.428, None, "Verified", "https://byline.network/2026/12/08_291828873/ （Kakao 持股 57.2%）", "", "0.0%")
+inp("nci_mv", "非控制權益（市值口徑估計；DCF 股權橋扣除）", "十億韓元", 3180.23, "=@kp_mcap@*@kp_nci@+@sm_mcap@*@sm_nci@+@mob_na@*@mob_nci@", 5000, "Assumed", "三家子公司市值或淨資產乘少數股東比例；低＝3Q26 帳面 3,180.2，高＝加計未列入的 Kakao Entertainment 等（判斷）", "持股改市價後，少數股東的部分也要同口徑；Kakao Entertainment 未計入", "#,##0.0")
+inp("ps_nci_on", "同業 P/S 法是否仍扣非控制權益帳面（0＝不扣；1＝前版扣法，只作對照）", "旗標", None, 0, 1, "Derived", "software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 2 條：市值型 P/S 乘合併營收得到的已是母公司股東的市值", "兩種扣法的目標價與評等並列於 Val 頁末", "0")
+inp("eqm_inc", "權益法投資年化收益（4Q25–3Q26）", "十億韓元", 40, "=Q!N#eqm#", 130, "Derived", "Q 頁近四季權益法損益 12.6＋42.0＋31.3＋0.7＝86.6（Kakao Bank 等）；權益法投資帳面價值未找到", "只作預測期營業外收益（不入 EBIT，不影響目標價）；持股價值改用市價 eqm_val", "#,##0.0")
+inp("kb_mcap", "Kakao Bank 市值（2026-12-24）", "十億韓元", None, 10419, None, "Verified", "https://alphasquare.co.kr/home/stock/stock-summary?code=323410", "單一來源；晚現價日數日", "#,##0")
+inp("kb_stake", "Kakao 對 Kakao Bank 持股（2025 年底）", "%", None, 0.2716, None, "Verified", "https://etfshopping.com/stock/323410/company", "第二來源整理", "0.00%")
+inp("dun_sh", "Dunamu 剩餘持股", "百萬股", None, 1.40605, None, "Verified", "https://www.ddaily.co.kr/page/view/2026051509243734600", "", "0.00000")
+inp("dun_px", "Dunamu 每股價格（Naver Financial 換股價）", "韓元", None, 439252, None, "Analogy", "https://www.hankyung.com/article/202511267388i （2025-11-26 換股評價）", "未上市，以交易價代替；區間併入 eqm_val 低案", "#,##0")
+inp("eqm_val", "持股價值（Kakao Bank 市價＋Dunamu 交易價）", "十億韓元", 2414, "=@kb_mcap@*@kb_stake@+@dun_sh@*@dun_px@/1000", None, "Derived", "上列各項相乘相加；低＝整體打 7 折", "v0.2 以權益法收益 86.6 乘 10 倍（866）近似，低估有市價的 Kakao Bank 持股", "#,##0.0")
+inp("mob_cut", "Kakao Mobility 出表：同業 P/S 法營收扣除比例", "%", None, 0.0, 0.094, "Interested-party", "公司 2026-12-08 公告預計轉為關聯企業、待外部查核確認（https://news.mtn.co.kr/article/2026120906510737252 ）；9M26 占營收 9.4%", "基準 0：尚未確認。高案只動 P/S 法；現金流折現端以持股價值大致補回，淨額未定", "0.0%")
+inp("tpg_claim", "TPG 國際仲裁求償（自 DCF 股權價值扣除）", "十億韓元", None, 0, 1500, "Interested-party", "https://view.asiae.co.kr/en/article/2026112310095010255 ：TPG 向 ICC 求償 1.5 兆韓元以上，公司全盤否認", "高案＝全額敗訴；求償方主張，不是估計值，不進基準", "#,##0")
 
 sec("B. 營收：Talk Biz 廣告（命題模組：KakaoTalk 開啟次數 x 每次開啟廣告營收）")
 inp("mau", "KakaoTalk 韓國月活（3Q26，月平均）", "百萬人", None, "=Q!J#mau_kr#", None, "Interested-party", FN.QSRC["mau_kr"], "公司自揭 KPI", "0.000")
@@ -200,7 +216,7 @@ inp("beta", "β（StockAnalysis 5 年月 1.14，Blume 調整）", "倍", 0.9, "=
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%", "", "0.0%")
 inp("kd_sp", "負債成本相對無風險利率的利差", "%", 0.003, 0.006, 0.015, "Assumed", "未逐檔查證公司債利率", "", "0.0%")
 inp("g_tv", "永續成長率", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標準規格預設 3%", "", "0.0%")
-inp("rel_adj", "同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 讀數）", "倍", RMG["sens"]["low"], RMG["geo_base"], RMG["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/kakao.json（方法 v2，建置時直接讀）：geo_base；" + RMG["base_source"] + "；規格 docs/plan/歷史相對倍數_PS與PSG.md", "G5 第 1 條：低／高＝sens.low／sens.high；PSG 有效點 10 個，少於 12，只採 PS 讀數（PSG 讀數僅供參考）。raw/KAKAO.txt 2025 三季 P/S 已補 2024Q4 單季營收（規格第 4 節 C）。G6：Comparable 主腿為 P/S 口徑，與此相對值同口徑", "0.000")
+inp("rel_adj", "同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 讀數）", "倍", RMG["sens"]["low"], REL_BASE, RMG["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/kakao.json（方法 v2，建置時直接讀）：geo_base；" + RMG["base_source"] + "；規格 docs/plan/歷史相對倍數_PS與PSG.md", "G5 第 1 條：低／高＝sens.low／sens.high；PSG 有效點 10 個，少於 12，只採 PS 讀數（PSG 讀數僅供參考）。raw/KAKAO.txt 2025 三季 P/S 已補 2024Q4 單季營收（規格第 4 節 C）。G6：Comparable 主腿為 P/S 口徑，與此相對值同口徑", "0.000")
 _dbm = PSP["db_last_quarter"]["median"]
 _dbq = PSP["db_last_quarter"]["q"]
 _pb = PSP["peer_median_ps"]
@@ -589,7 +605,7 @@ for s in "ABC":
     put(DC, f"A{row}", f"情境 {s}", BOLD, HDR)
     row += 1
     rows = {}
-    for k, lab in (("oi", "營業利益（EBIT；不含權益法損益）"), ("nopat", "NOPAT＝EBIT ×（1 − 稅率）"), ("da", "＋折舊攤銷"), ("cx", "− 資本支出"), ("ls", "− 租賃現金支出（營業租賃式時）"), ("wc", "− 營運資金增加"), ("fcff", "FCFF"),
+    for k, lab in (("oi", "營業利益（EBIT；不含權益法損益）"), ("nopat", "NOPAT＝EBIT ×（1 − 稅率）"), ("da", "＋折舊攤銷"), ("cx", "− 資本支出"), ("ls", "− 租賃現金支出（本金；營業租賃式時）"), ("li", "− 租賃利息（稅後；租賃負債 x 稅前負債成本，隨營收成長；營業租賃式時）"), ("wc", "− 營運資金增加"), ("fcff", "FCFF"),
                    ("pv", "FCFF 現值（含 stub 占比）"), ("int", "稅後淨利息（借款 x 稅前負債成本 x (1 − 稅率)）"), ("div", "股利（每股股利 x 股數）"), ("gap", "收支差：FCFF − 稅後利息 − 股利")):
         rows[k] = row
         put(DC, f"A{row}", lab)
@@ -603,8 +619,10 @@ for s in "ABC":
         put(DC, f"{c}{rows['da']}", f"={I('da0')}" if j == 3 else f"={p}{rows['da']}+(({p}{rows['cx']}+PL!{p}{R['rev']}*{I('lease_pct')})-{p}{rows['da']})/{I('life')}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['cx']}", f"=PL!{c}{R['rev']}*{I('capex_pct')}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['ls']}", f"=PL!{c}{R['rev']}*{I('lease_pct')}*(1-{I('lease_on')})", None, None, "#,##0.0")
+        # IFRS 16：營業利益已扣使用權資產折舊、未扣租賃利息；租賃負債不列債務時，利息要在預測期與終值都扣（規格 G6）
+        put(DC, f"{c}{rows['li']}", f"={I('lease_liab')}*(Val!$B$KDROW)*(1-{I('tax')})*PL!{c}{R['rev']}/Q!$N${QROW['rev']}*(1-{I('lease_on')})", None, None, "#,##0.0")
         put(DC, f"{c}{rows['wc']}", f"=(PL!{c}{R['rev']}-PL!{p}{R['rev']})*{I('wc_k')}", None, None, "#,##0.0")
-        put(DC, f"{c}{rows['fcff']}", f"={c}{rows['nopat']}+{c}{rows['da']}-{c}{rows['cx']}-{c}{rows['ls']}-{c}{rows['wc']}", None, None, "#,##0.0")
+        put(DC, f"{c}{rows['fcff']}", f"={c}{rows['nopat']}+{c}{rows['da']}-{c}{rows['cx']}-{c}{rows['ls']}-{c}{rows['li']}-{c}{rows['wc']}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['pv']}", f"={c}{rows['fcff']}*{c}$5*{c}$7", None, None, "#,##0.0")
         put(DC, f"{c}{rows['int']}", f"={I('debt0')}*(Val!$B$KDROW)*(1-{I('tax')})", None, None, "#,##0.0")
         put(DC, f"{c}{rows['div']}", f"={I('dps0')}*(1+{I('dps_g')})^{j-2}*{I('sh_out')}/1000", None, None, "#,##0.0")
@@ -636,8 +654,8 @@ CF.column_dimensions["A"].width = 70
 # =====================================================================================
 V = S["Val"]
 VR = {}
-put(V, "A1", "Val — 目標價（股價基準日＋12 個月）＝DCF（情境加權）x 權重 ＋ Comparable（同業中位 P/S x 相對倍數 x TTM 營收 − 非控制權益，情境加權）x 權重", BOLD)
-put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.0），評價日 2026-09-30，推到目標時點；Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），再扣非控制權益一次（G8）；同業前瞻本益比未取得，本版無前瞻本益比對照列。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
+put(V, "A1", "Val — 目標價（股價基準日＋12 個月）＝DCF（情境加權）x 權重 ＋ Comparable（同業中位 P/S x 相對倍數 x TTM 營收，情境加權）x 權重", BOLD)
+put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.0），評價日 2026-09-30，推到目標時點；Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），不再扣非控制權益；同業前瞻本益比未取得，本版無前瞻本益比對照列。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
 r = 4
 put(V, f"A{r}", "0.3 結論", BOLD); r += 1
 for j, h in enumerate(["項目", "數值", "對照", "對照", "說明"]):
@@ -656,12 +674,12 @@ VR["dh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
-for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝FY2032 NOPAT x (1 + g)"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
-               ("tvsh", "永續價值占 EV"), ("ncash", "＋淨現金（現金 x (1 − 折減) − 借款；2026-09-30）"), ("lease", "− 租賃負債（租賃處理切換為債務式時；基準 0）"), ("eqm", "＋權益法投資價值（年化收益 x 本益比，Assumed）"),
-               ("nci", "− 非控制權益"), ("eqv", "股權價值"), ("shv", "每股價值（韓元，評價日）"), ("nonop_ps", "其中非營運資產每股（淨現金、權益法投資 − 非控制權益）"), ("dcf12", "DCF 情境價值推到 12 個月後（x (1+ke) − 股利）")):
+for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝（FY2032 NOPAT − 稅後租賃利息）x (1 + g)"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
+               ("tvsh", "永續價值占 EV"), ("ncash", "＋淨現金（現金 x (1 − 折減) − 借款；2026-09-30）"), ("lease", "− 租賃負債（租賃處理切換為債務式時；基準 0）"), ("eqm", "＋權益法投資價值（Kakao Bank 市價＋Dunamu 交易價）"),
+               ("nci", "− 非控制權益（市值口徑估計）"), ("tpg", "− TPG 仲裁求償（基準 0，未判定）"), ("eqv", "股權價值"), ("shv", "每股價值（韓元，評價日）"), ("nonop_ps", "其中非營運資產每股（淨現金、權益法投資 − 非控制權益）"), ("dcf12", "DCF 情境價值推到 12 個月後（x (1+ke) − 股利）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
-put(V, f"A{r}", "0.0 Comparable 主腿：同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 − 非控制權益，÷ 股數（G6，與 PS 相對值同口徑）", BOLD); r += 1
+put(V, f"A{r}", "0.0 Comparable 主腿：同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 基本股數（G6，與 PS 相對值同口徑）", BOLD); r += 1
 for k, lab in (("ps_med", f"同業中位 P/S（{PXD} 現價口徑，取 In 頁；Val 同業表逐家列出、資料日早於現價日者標逾期；6 家，不做迴歸）"), ("ps_x", "主腿倍數＝同業中位 P/S x 相對倍數（歷史 PS 讀數）"), ("ttm_el", "目標日在 FY2027 內已過比例（TTM＝比例 x FY2027E ＋ (1 − 比例) x FY2026E）"),
                ("ntm_w", "NTM 中 FY2027E 權重 w＝(FY2027 年底 − 目標日) ÷ 365（只用於本公司現行本益比）"), ("rel", "相對倍數（歷史 PS 讀數，Derived）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
@@ -669,7 +687,7 @@ VR["sh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
-for k, lab in (("ttm_t", "目標時點 TTM 營收（十億韓元）"), ("ps_eq", "主腿股權價值＝主腿倍數 x TTM 營收 − 非控制權益（十億韓元）"), ("ps_ps", "主腿每股價值（韓元，目標時點）＝Comparable 主腿")):
+for k, lab in (("ttm_t", "目標時點 TTM 營收（十億韓元）"), ("ps_eq", "主腿股權價值＝主腿倍數 x TTM 營收（十億韓元；市值型倍數，不再扣非控制權益）"), ("ps_ps", "主腿每股價值（韓元，目標時點；÷ 基本股數）＝Comparable 主腿")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", f"同業逐家：P/S（主腿；TTM 營收口徑，{PXD} 現價，資料日逐家標示）", BOLD); r += 1
@@ -697,13 +715,13 @@ r += 1
 put(V, f"A{r}", "DCF 與 Comparable 落差分解（情境 B，每股，韓元，目標時點；G2 第 8 條、G12 第 3 條；全部公式）", BOLD); r += 1
 for k, lab in (("gp_gap", "總落差＝Comparable − DCF（目標時點，情境 B）"),
                ("gp_sbc", "其中股票薪酬項＝DCF（股票薪酬加回）− DCF（標準）：P/S 主腿是股權口徑、不扣股票薪酬，標準 DCF 把它當費用"),
-               ("gp_lev", "其中槓桿項＝−DCF 含的非營運資產（淨現金＋權益法投資，滾到目標時點）：DCF 股權價值加上它，P/S 主腿（股權口徑）不另加；非控制權益兩邊各扣一次，不入此項"),
+               ("gp_lev", "其中槓桿項＝−DCF 含的非營運資產（淨現金＋權益法投資，滾到目標時點）：DCF 股權價值加上它，P/S 主腿（股權口徑）不另加；非控制權益只在 DCF 扣，落在殘差"),
                ("gp_remult", "其中相對倍數重估＝（主腿倍數 − 本公司現行 P/S）x 目標時點 TTM 營收 ÷ 股數：相對倍數由現行值回到歷史相對倍數基準所隱含的重估"),
                ("gp_res", "其中其餘（殘差）＝總落差 − 上列三項：DCF 營運價值與同業現行倍數隱含營運價值之差（成長、利益率、折現率、終值假設的分歧，含 DCF 推到目標時點與股利的處理）；分不出來，不再拆"),
                ("gp_chk", "檢查：分項合計 − 落差"),
                ("gp_dcfmult", "DCF 隱含 P/S（DCF 目標時點股權價值 ÷ TTM 營收）"),
                ("gp_nonop", "備註：DCF 非營運資產每股（評價日，淨現金＋權益法投資，未扣非控制權益）"),
-               ("gp_nonop_nci", "備註：同上扣非控制權益後（＝0.1 彙總的非營運資產每股；非控制權益兩法各扣一次）")):
+               ("gp_nonop_nci", "備註：同上扣非控制權益後（＝0.1 彙總的非營運資產每股；非控制權益只在 DCF 扣）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", "情境目標價", BOLD); r += 1
@@ -713,6 +731,11 @@ for k, lab in (("t_A", "情境 A 目標價"), ("t_B", "情境 B 目標價"), ("t
 VR["ai_B"] = r; put(V, f"A{r}", "AI 淨效果（營業利益，相對 FY2026；不含既有 AI 分部虧損）FY2032E：A／B／C（十億韓元）"); r += 1
 VR["ai_net"] = r; put(V, f"A{r}", "AI 淨效果（營收層，增量 + 侵蝕 − 推論成本；不含既有 AI 分部虧損）FY2032E：A／B／C（十億韓元）"); r += 1
 VR["ai_tp"] = r; put(V, f"A{r}", "AI 淨效果 FY2032E 營業利益（不含既有 AI 分部虧損）：情境 A − 情境 C（十億韓元）"); r += 1
+
+r += 1
+put(V, f"A{r}", "兩種扣法並列（規格第 5 節第 2 條）：同業 P/S 法若照前版再扣一次非控制權益帳面值", BOLD); r += 1
+for k, lab in (("alt_c", "並列對照：扣非控制權益的同業法每股（韓元）"), ("alt_tp", "並列對照：扣非控制權益的兩法平均（韓元）"), ("alt_up", "並列對照：扣非控制權益的上檔"), ("alt_rt", "並列對照：扣非控制權益的評等"), ("nonop_net", "並列對照：淨現金與持股扣掉少數股東與租賃負債後的淨額（十億韓元）"), ("nonop_pct", "並列對照：上列淨額占市值比例")):
+    VR[k] = r; put(V, f"A{r}", lab); r += 1
 
 put(V, f"B{VR['rf']}", f"={I('rf')}", None, None, "0.00%")
 put(V, f"B{VR['rf_flag']}", f'=IF(ABS(NETWORKDAYS(MIN({I("rf_date")},{I("px_date")}),MAX({I("rf_date")},{I("px_date")}))-1)>2,"逾期","未逾期（取值日 '+RF['date']+'）")')
@@ -730,8 +753,9 @@ put(V, f"B{VR['g']}", f"={I('g_tv')}", None, None, "0.0%")
 for j in range(3, 10):
     DC[f"{CL[j]}7"].value = DC[f"{CL[j]}7"].value.replace("WACCROW", str(VR["wacc"]))
     for s in "ABC":
-        c_ = DC[f"{CL[j]}{DR[s]['int']}"]
-        c_.value = c_.value.replace("KDROW", str(VR["kd"]))
+        for k_ in ("int", "li"):
+            c_ = DC[f"{CL[j]}{DR[s][k_]}"]
+            c_.value = c_.value.replace("KDROW", str(VR["kd"]))
 SCOL = {"A": "B", "B": "C", "C": "D"}
 Tyrs = f"(({I('tp_date')}-{I('val_date')})/365)"
 w_ntm = f"B{VR['ntm_w']}"
@@ -745,29 +769,30 @@ put(V, f"B{VR['ttm_el']}", f"=({I('tp_date')}-DATE(2026,12,31))/365", None, None
 for s in "ABC":
     c = SCOL[s]; D_ = DR[s]; R = PR[s]
     put(V, f"{c}{VR['pvx']}", f"=SUM(DCF!{CL[3]}{D_['pv']}:{CL[9]}{D_['pv']})", None, None, "#,##0.0")
-    put(V, f"{c}{VR['nop33']}", f"=DCF!{CL[9]}{D_['nopat']}*(1+$B${VR['g']})", None, None, "#,##0.0")
+    put(V, f"{c}{VR['nop33']}", f"=(DCF!{CL[9]}{D_['nopat']}-DCF!{CL[9]}{D_['li']})*(1+$B${VR['g']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['tv']}", f"={c}{VR['nop33']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['pvtv']}", f"={c}{VR['tv']}*DCF!{CL[9]}7*(1+$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
     put(V, f"{c}{VR['ev']}", f"={c}{VR['pvx']}+{c}{VR['pvtv']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['tvsh']}", f"={c}{VR['pvtv']}/{c}{VR['ev']}", None, None, "0.0%")
     put(V, f"{c}{VR['ncash']}", f"={I('cash0')}*(1-{I('cash_hc')})-{I('debt0')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['lease']}", f"=-{I('lease_on')}*{I('lease_liab')}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['eqm']}", f"={I('eqm_inc')}*{I('pe_inv')}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['nci']}", f"=-{I('nci_v')}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['eqv']}", f"={c}{VR['ev']}+{c}{VR['ncash']}+{c}{VR['lease']}+{c}{VR['eqm']}+{c}{VR['nci']}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['eqm']}", f"={I('eqm_val')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['nci']}", f"=-{I('nci_mv')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['tpg']}", f"=-{I('tpg_claim')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['eqv']}", f"={c}{VR['ev']}+{c}{VR['ncash']}+{c}{VR['lease']}+{c}{VR['eqm']}+{c}{VR['nci']}+{c}{VR['tpg']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['shv']}", f"={c}{VR['eqv']}*1000/{I('sh_val')}", None, None, "#,##0")
     put(V, f"{c}{VR['nonop_ps']}", f"=({c}{VR['ncash']}+{c}{VR['lease']}+{c}{VR['eqm']}+{c}{VR['nci']})*1000/{I('sh_val')}", None, None, "#,##0")
     put(V, f"{c}{VR['dcf12']}", f"={c}{VR['shv']}*(1+$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "#,##0")
     put(V, f"{c}{VR['ttm_t']}", f"=$B${VR['ttm_el']}*PL!{CL[4]}{R['rev']}+(1-$B${VR['ttm_el']})*PL!{CL[3]}{R['rev']}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['ps_eq']}", f"=$B${VR['ps_x']}*{c}{VR['ttm_t']}-{I('nci_v')}", None, None, "#,##0")
-    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}*1000/{I('sh_val')}", None, None, "#,##0")
+    put(V, f"{c}{VR['ps_eq']}", f"=$B${VR['ps_x']}*{c}{VR['ttm_t']}*(1-{I('mob_cut')})-{I('ps_nci_on')}*{I('nci_v')}", None, None, "#,##0")
+    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}*1000/{I('sh_out')}", None, None, "#,##0")
     put(V, f"B{VR['t_' + s]}", f"={I('w_dcf')}*{c}{VR['dcf12']}+(1-{I('w_dcf')})*{c}{VR['ps_ps']}", None, None, "#,##0")
     put(V, f"B{VR['gate_' + s]}", f"=CF!{c}{CFR['gate']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['ai_B']}", f"=PL!{CL[9]}{R['ai_oi']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['ai_net']}", f"=PL!{CL[9]}{R['ai_net']}", None, None, "#,##0.0")
 put(V, f"B{VR['gp_gap']}", f"=C{VR['ps_ps']}-C{VR['dcf12']}", None, None, "#,##0")
 put(V, f"B{VR['gp_lev']}", f"=-(C{VR['ncash']}+C{VR['lease']}+C{VR['eqm']})*1000/{I('sh_val')}*(1+B{VR['ke']})^{Tyrs}", None, None, "#,##0")
-put(V, f"B{VR['gp_remult']}", f"=(B{VR['ps_x']}-B{VR['own_ps']})*C{VR['ttm_t']}*1000/{I('sh_val')}", None, None, "#,##0")
+put(V, f"B{VR['gp_remult']}", f"=(B{VR['ps_x']}-B{VR['own_ps']})*C{VR['ttm_t']}*1000/{I('sh_out')}", None, None, "#,##0")
 put(V, f"B{VR['gp_dcfmult']}", f"=C{VR['dcf12']}*{I('sh_val')}/1000/C{VR['ttm_t']}", None, None, "0.00")
 put(V, f"B{VR['gp_nonop']}", f"=(C{VR['ncash']}+C{VR['lease']}+C{VR['eqm']})*1000/{I('sh_val')}", None, None, "#,##0")
 put(V, f"B{VR['gp_nonop_nci']}", f"=C{VR['nonop_ps']}", None, None, "#,##0")
@@ -784,6 +809,12 @@ put(V, f"B{VR['tpdcf']}", f"={I('tpw_A')}*B{VR['dcf12']}+{I('tpw_B')}*C{VR['dcf1
 put(V, f"B{VR['tpcomp']}", f"={I('tpw_A')}*B{VR['ps_ps']}+{I('tpw_B')}*C{VR['ps_ps']}+{I('tpw_C')}*D{VR['ps_ps']}", None, None, "#,##0")
 put(V, f"B{VR['tp']}", f"={I('w_dcf')}*B{VR['tpdcf']}+(1-{I('w_dcf')})*B{VR['tpcomp']}", None, None, "#,##0")
 put(V, f"B{VR['px']}", f"={I('px')}", None, None, "#,##0")
+put(V, f"B{VR['alt_c']}", f"=B{VR['tpcomp']}-(1-{I('ps_nci_on')})*{I('nci_v')}*1000/{I('sh_out')}", None, None, "#,##0")
+put(V, f"B{VR['alt_tp']}", f"={I('w_dcf')}*B{VR['tpdcf']}+(1-{I('w_dcf')})*B{VR['alt_c']}", None, None, "#,##0")
+put(V, f"B{VR['alt_up']}", f"=B{VR['alt_tp']}/B{VR['px']}-1", None, None, "0.0%")
+put(V, f"B{VR['alt_rt']}", f'=IF(B{VR["alt_up"]}>0.5,"強力買進",IF(B{VR["alt_up"]}>0.25,"買進",IF(B{VR["alt_up"]}>=-0.25,"中立",IF(B{VR["alt_up"]}>=-0.5,"放空","強力放空"))))')
+put(V, f"B{VR['nonop_net']}", f"=C{VR['ncash']}+C{VR['eqm']}+C{VR['nci']}-{I('lease_liab')}", None, None, "#,##0")
+put(V, f"B{VR['nonop_pct']}", f"=B{VR['nonop_net']}/B{VR['emkt']}", None, None, "0.0%")
 put(V, f"B{VR['cons']}", f"={I('cons_tp')}", None, None, "#,##0")
 put(V, f"B{VR['up']}", f"=B{VR['tp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['upc']}", f"=B{VR['tpcomp']}/B{VR['px']}-1", None, None, "0.0%")
@@ -792,7 +823,7 @@ put(V, f"B{VR['val_rating']}", f'=IF(B{VR["up"]}>0.5,"強力買進",IF(B{VR["up"
 put(V, f"B{VR['gate_val']}", f"=B{VR['gate_B']}", None, None, "#,##0.0")
 put(V, f"B{VR['gate_chk']}", f'=IF(B{VR["gate_val"]}>=0,"通過（FY2026–FY2030 FCFF 扣稅後利息與股利合計為正）","不通過（資金缺口，不得買進）")')
 put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_val"]}<0,OR(B{VR["val_rating"]}="買進",B{VR["val_rating"]}="強力買進")),"收支不足",B{VR["val_rating"]})')
-notes = {"tpdcf": "三情境 DCF 推到目標時點（扣期間股利），依權重 25／50／25 加權", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 − 非控制權益，÷ 稀釋股數；情境加權（G6 主腿）",
+notes = {"tpdcf": "三情境 DCF 推到目標時點（扣期間股利），依權重 25／50／25 加權", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 基本股數；情境加權",
          "tp": "DCF 與 Comparable 依 In 頁權重加權", "px": f"{PXD} 收盤", "cons": "S&P Global 25 位分析師，2026-10-19，財報前；只作對照（Recon）",
          "up": "", "upc": "", "tier": "五級固定規則", "val_rating": "僅依上檔空間級距", "gate_val": "同 CF 頁收支關卡 B（FY2026–FY2030 FCFF − 稅後利息 − 股利）", "gate_chk": "先看收支再看估值（個股模型原則第 10 節第 63 條）；合計 ≥ 0 為通過", "rec": "收支關卡不通過且估值評等為買進以上時為收支不足"}
 labs = {"tpdcf": "DCF 目標價（情境加權）", "tpcomp": "Comparable 目標價（P/S 主腿，情境加權）", "tp": "目標價（DCF 與 Comparable 加權）", "px": f"現價（{PXD} 收盤）", "cons": "市場共識目標價（財報前，對照）",
@@ -818,14 +849,14 @@ RBd, DB = PR["B"], DR["B"]
 yrs_c = [CL[5], CL[6], CL[7], CL[8], CL[9]]
 put(RV, f"B{RVR['px']}", f"={I('px')}", None, None, "#,##0")
 put(RV, f"B{RVR['eqt']}", f"=B{RVR['px']}*{I('sh_val')}/1000", None, None, "#,##0")
-put(RV, f"B{RVR['evr']}", f"=B{RVR['eqt']}-({I('cash0')}*(1-{I('cash_hc')})-{I('debt0')})+{I('lease_on')}*{I('lease_liab')}-{I('eqm_inc')}*{I('pe_inv')}+{I('nci_v')}", None, None, "#,##0")
+put(RV, f"B{RVR['evr']}", f"=B{RVR['eqt']}-({I('cash0')}*(1-{I('cash_hc')})-{I('debt0')})+{I('lease_on')}*{I('lease_liab')}-{I('eqm_val')}+{I('nci_mv')}+{I('tpg_claim')}", None, None, "#,##0")
 
 
 def ev_expr(m):
     parts = [f"SUM(DCF!{CL[3]}{DB['pv']}:{CL[4]}{DB['pv']})"]
     for c in yrs_c:
-        parts.append(f"(({m})*PL!{c}{RBd['rev']}*(1-{I('tax')})+DCF!{c}{DB['da']}-DCF!{c}{DB['cx']}-DCF!{c}{DB['ls']}-DCF!{c}{DB['wc']})*DCF!{c}$7")
-    parts.append(f"({m})*PL!{CL[9]}{RBd['rev']}*(1-{I('tax')})*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)")
+        parts.append(f"(({m})*PL!{c}{RBd['rev']}*(1-{I('tax')})+DCF!{c}{DB['da']}-DCF!{c}{DB['cx']}-DCF!{c}{DB['ls']}-DCF!{c}{DB['li']}-DCF!{c}{DB['wc']})*DCF!{c}$7")
+    parts.append(f"(({m})*PL!{CL[9]}{RBd['rev']}*(1-{I('tax')})-DCF!{CL[9]}{DB['li']})*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)")
     return "+".join(parts)
 
 
@@ -834,7 +865,7 @@ put(RV, f"B{RVR['ev1']}", "=" + ev_expr("1"), None, None, "#,##0")
 put(RV, f"B{RVR['m1']}", f"=(B{RVR['evr']}-B{RVR['ev0']})/(B{RVR['ev1']}-B{RVR['ev0']})", None, None, "0.0%")
 put(RV, f"B{RVR['m0']}", "=AVERAGE(" + ",".join(f"PL!{c}{RBd['om']}" for c in yrs_c) + ")", None, None, "0.0%")
 put(RV, f"B{RVR['sps']}", f"=B{RVR['px']}/Val!C{VR['ps_ps']}", None, None, "0.00")
-put(RV, f"B{RVR['smul']}", f"=B{RVR['eqt']}/Val!C{VR['ttm_t']}", None, None, "0.00")
+put(RV, f"B{RVR['smul']}", f"=B{RVR['px']}*{I('sh_out')}/1000/Val!C{VR['ttm_t']}", None, None, "0.00")
 put(RV, f"B{RVR['smod']}", f"=Val!B{VR['ps_x']}", None, None, "0.00")
 put(RV, f"B{RVR['rv0']}", f"=PL!{CL[5]}{RBd['rev']}", None, None, "#,##0")
 put(RV, f"B{RVR['w0']}", f"=Val!B{VR['wacc']}", None, None, "0.00%")
@@ -954,7 +985,11 @@ SENS_DEF.append(("ptok_idx,r_link", "高", {"ptok_idx": 3, "r_link": 0.08}, "價
 SENS_DEF.append(("route", "高", {"route": 0.5}, "模型組合：50% 開啟路由到低價模型（品質代價 R 下修依 In 頁基準）", "route＝0.5"))
 SENS_DEF.append(("route,route_pen", "高", {"route": 0.5, "route_pen": 0.20}, "模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）", "route＝0.5；route_pen＝0.20"))
 SENS_DEF.append(("route,route_pen", "低", {"route": 0.5, "route_pen": 0.05}, "模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）", "route＝0.5；route_pen＝0.05"))
-SENS_DEF.append(("nci_v,cash_hc", "低", {"nci_v": 3180.23 * 1.2, "cash_hc": 0.30}, "非控制權益上調 20% 且現金折減 30%（兩個資產負債表保守項同時發生）", "nci_v＝+20%；cash_hc＝30%"))
+SENS_DEF.append(("nci_mv,cash_hc", "低", {"nci_mv": 5000, "cash_hc": 0.30}, "非控制權益取高案且現金折減 30%（兩個資產負債表保守項同時發生）", "nci_mv＝5,000；cash_hc＝30%"))
+SENS_DEF.append(("nci_mv,cash_hc,m_oi", "低", {"nci_mv": 5000, "cash_hc": 0.30, "m_oi": 0.10}, "現金折減 30%、非控制權益取高案、營業利益率回到公司指引 10%", "nci_mv＝5,000；cash_hc＝30%；m_oi＝10%"))
+SENS_DEF.append(("m_oi,guide", "低", {"m_oi": 0.10}, "營業利益率取公司 FY2026 指引 10%", "m_oi＝10%"))
+SENS_DEF.append(("mob_cut,tpg_claim", "低", {"mob_cut": 0.094, "tpg_claim": 1500}, "Mobility 出表且 TPG 求償全額敗訴", "mob_cut＝9.4%；tpg_claim＝1,500"))
+SENS_DEF.append(("eqm_val,old", "低", {"eqm_val": 866}, "持股改回前版算法（權益法收益 86.6 乘 10 倍）", "eqm_val＝866"))
 r = 4
 SE_ROWS = []
 sj = (SENS or {}).get("cases", {})
@@ -1009,11 +1044,11 @@ RD = S["README"]
 Vv = lambda k, col="B": f"Val!{col}{VR[k]}"
 PPL = lambda k, j=9, s="B": f"PL!{CL[j]}{PR[s][k]}"
 put(RD, "A1", f'="Kakao（035720）個股模型 v{VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 "&TEXT({I("data_date")},"yyyy-mm-dd")&"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&"｜評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&"｜目標時點 "&TEXT({I("tp_date")},"yyyy-mm-dd")&"（本版未預設投資觀點；Tokenomics 快照 {TKV}）"')
-put(RD, "A2", f"v0.2 要點（G14，{BUILDDATE.isoformat()}）：市場輸入改為建置時讀全批資料檔——現價與匯率 {PXD} 收盤（Yahoo Finance 日線）、韓國 10 年期國債 {RF['value']:.2%}（{RF['tag']}，Trading Economics 非官方收盤、單一來源）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家，逾期 {PSP['n_stale']} 家）；歷史相對倍數沿用方法 v2（讀 out/kakao.json，基準 {RMG['geo_base']:.3f}，數值與前版相同）。終值折現年數量測為評價日 2026-09-30 至 FY2032 年底 6.252 年，原公式（FY2032 期中折現因子再乘半年）已是年底，未改。財報實績不滾入：現行最近實績季為 3Q26（2026-11-05 發布），依公司季報節奏 4Q26 要到 2027-02 前後，截至 {DATADATE.isoformat()} 應無新季度；但本次無法開啟 Kakao IR 實績公告頁複查（缺：該頁 2026-12-02 版本），故為推定而非原文確認。非控制權益 3,180.2 為 3Q26 帳面值（已是最新），P/S 主腿只扣一次（G8 重確認）。v0.1 要點：命題＝原型 A（按廣告計價）的單位經濟：KakaoTalk 年開啟次數（月活 x 每日開啟 x 365）、廣告負載、點擊率、每次點擊價格；官方分部 Platform（Talk Biz［廣告與訂閱、商務］、Platform Others）與 Content（Music、Story、Media）；DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史 PS 相對倍數 x TTM 營收 − 非控制權益）各 50%，三情境在 AI 驅動與商務成長分化。非控制權益依 G8 只扣一次。持續營業口徑：Kakao Games（2026-06-19 起不再合併）與 Kakao Healthcare 已列停業單位，FY2025A 起為重編口徑。不適用項目：算力、Wattonomics 與 Tokenomics 自用讀法 2（Kakao 的自用 AI 成本放在命題模組）、三層協調、前瞻本益比 Comparable（同業前瞻本益比未取得）、SOTP。")
+put(RD, "A2", f"v0.3 要點（{BUILDDATE.isoformat()}）：(1) 同業 P/S 法不再扣非控制權益，每股改除基本股數，兩種扣法並列於 Val 頁末；(2) Kakao Bank 與 Dunamu 持股由收益乘 10 倍（866 十億韓元）改按市價與交易價（約 3,447）；(3) 現金流折現扣的非控制權益改市值口徑估計（約 4,165，原帳面 3,180）；(4) 預測期與終值補扣租賃利息；(5) 新增 Kakao Mobility 出表與 TPG 求償兩個敏感度案，都不進基準；(6) 分割日更新為 2027-03-01。市場輸入：現價與匯率 {PXD} 收盤、韓國 10 年期國債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業 P/S 同日現價口徑（{len(PSP['peers'])} 家，逾期 {PSP['n_stale']} 家）、歷史相對倍數方法 v2（基準 {REL_BASE:.3f}）。非控制權益比例中 Kakao Pay 54% 與 SM 59% 為估計，未取得原文。持續營業口徑：Kakao Games 與 Kakao Healthcare 已列停業單位，FY2025A 起為重編口徑。各版沿革見資料夾 README。")
 put(RD, "A3", "命題：AI 進入 KakaoTalk 後，每次開啟的廣告營收變化＝AI 對話帶來的營收增量（AI 回答開啟的廣告負載、點擊率與價格相對值，扣除版面擠壓）減去外部 AI 分流造成的侵蝕，再減去自用推論成本；三情境檢驗淨效果的正負與大小。")
 put(RD, "A4", f'="核心問題：FY2032E 的 AI 淨效果（營收層）三情境為 "&TEXT({Vv("ai_net")},"#,##0")&"／"&TEXT({Vv("ai_net","C")},"#,##0")&"／"&TEXT({Vv("ai_net","D")},"#,##0")&" 十億韓元（A／B／C），損益平衡 R* 在基準為 "&TEXT({PPL("rstar")},"0.00")&"（R 基準 "&TEXT({PPL("reff")},"0.00")&"）。"')
 put(RD, "A5", f'="投資建議："&{Vv("rec")}&"（估值評等 "&{Vv("val_rating")}&"）；加權目標價 "&TEXT({Vv("tp")},"#,##0")&" 韓元，上檔空間 "&TEXT({Vv("up")},"+0.0%;-0.0%")&"，現價 "&TEXT({I("px")},"#,##0")&"（"&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤）；收支合計 "&TEXT({Vv("gate_B")},"#,##0")&" 十億韓元。"')
-put(RD, "A6", f'="觀察一：目標價 "&TEXT({Vv("tp")},"#,##0")&"＝DCF "&TEXT({Vv("tpdcf")},"#,##0")&" x "&TEXT({I("w_dcf")},"0%")&"＋Comparable（P/S 主腿）"&TEXT({Vv("tpcomp")},"#,##0")&" x "&TEXT(1-{I("w_dcf")},"0%")&"；三情境 "&TEXT({Vv("t_A")},"#,##0")&"／"&TEXT({Vv("t_B")},"#,##0")&"／"&TEXT({Vv("t_C")},"#,##0")&"。"')
+put(RD, "A6", f'="觀察一：目標價 "&TEXT({Vv("tp")},"#,##0")&"＝DCF "&TEXT({Vv("tpdcf")},"#,##0")&" x "&TEXT({I("w_dcf")},"0%")&"＋Comparable（P/S 主腿）"&TEXT({Vv("tpcomp")},"#,##0")&" x "&TEXT(1-{I("w_dcf")},"0%")&"；三情境 "&TEXT({Vv("t_A")},"#,##0")&"／"&TEXT({Vv("t_B")},"#,##0")&"／"&TEXT({Vv("t_C")},"#,##0")&"。若 P/S 主腿照前版再扣非控制權益，為 "&TEXT({Vv("alt_tp")},"#,##0")&"（"&TEXT({Vv("alt_up")},"+0.0%;-0.0%")&"，"&{Vv("alt_rt")}&"）。"')
 put(RD, "A7", f'="觀察二：現價隱含 FY2028–FY2032 營業利益率 "&TEXT(RevDCF!B{RVR["m1"]},"0.0%")&"，模型為 "&TEXT(RevDCF!B{RVR["m0"]},"0.0%")&"；基準利益率持平於近四季 "&TEXT({I("m_oi")},"0.0%")&"（公司指引 FY2026 為 10%）。"')
 put(RD, "A8", f'="觀察三：FY2032E 推論成本情境 B "&TEXT({PPL("inf")},"0.0")&" 十億韓元，占廣告與訂閱營收 "&TEXT({PPL("inf")}/{PPL("ads")},"0.00%")&"；對照 AI 內部分部近四季營業損失 222 十億韓元（Interested-party，含人事與研發），推論成本只是其中一小部分；三個單價級距差距小，主導的是 R 與分流。"')
 put(RD, "A9", f'="觀察四：DCF 與 Comparable 落差 "&TEXT({Vv("gp_gap")},"#,##0")&" 韓元（Comparable − DCF，情境 B）＝股票薪酬項 "&TEXT(Recon!B{RCR["gp_sbc"]},"+#,##0;-#,##0")&"＋槓桿項（DCF 含淨現金與權益法投資、P/S 主腿不加） "&TEXT({Vv("gp_lev")},"+#,##0;-#,##0")&"＋相對倍數由現行回到歷史相對倍數基準的重估 "&TEXT({Vv("gp_remult")},"+#,##0;-#,##0")&"＋其餘（殘差）"&TEXT(Recon!B{RCR["gp_res"]},"+#,##0;-#,##0")&"；DCF 的非營運資產每股 "&TEXT({Vv("gp_nonop")},"#,##0")&"（評價日，未扣非控制權益）。"')
@@ -1021,7 +1056,7 @@ put(RD, "A10", f'="觀察五：FY2026E 營收 "&TEXT(Recon!C{RCR["rev26"]},"#,##
 put(RD, "A11", f'="橫幅："&{Vv("rec")}&"；加權目標價 "&TEXT({Vv("tp")},"#,##0")&" 韓元（上檔空間 "&TEXT({Vv("up")},"+0.0%;-0.0%")&"，現價 "&TEXT({I("px")},"#,##0")&"）。AI 淨效果三情境分化；開啟次數與利益率路徑為 Assumed。"')
 put(RD, "A12", f'="落差歸因（情境 B，每股，目標時點）：Comparable − DCF ＝ "&TEXT({Vv("gp_gap")},"+#,##0;-#,##0")&" 韓元＝股票薪酬項 "&TEXT(Recon!B{RCR["gp_sbc"]},"+#,##0;-#,##0")&"＋槓桿項（DCF 含淨現金與權益法投資、P/S 主腿不加） "&TEXT({Vv("gp_lev")},"+#,##0;-#,##0")&"＋相對倍數由現行回到歷史相對倍數基準的重估 "&TEXT({Vv("gp_remult")},"+#,##0;-#,##0")&"＋其餘（殘差）"&TEXT(Recon!B{RCR["gp_res"]},"+#,##0;-#,##0")&"（全部公式，合計為總落差）；DCF 隱含 P/S "&TEXT({Vv("gp_dcfmult")},"0.00")&" 倍，Comparable 主腿 P/S "&TEXT({Vv("ps_x")},"0.00")&" 倍（同業中位 "&TEXT({Vv("ps_med")},"0.00")&" x 相對倍數 "&TEXT({Vv("rel")},"0.00")&"）；本公司現行 P/S "&TEXT({Vv("own_ps")},"0.00")&" 倍，為同業中位的 "&TEXT({Vv("own_ratio")},"0.00")&" 倍。"')
 put(RD, "A13", "情境分化依據：A／B／C 在三個 AI 驅動與商務成長分化——FY2032 AI 回答占開啟次數比例（A 6%／B 3%／C 3%）、AI 回答開啟的每次開啟營收相對值 R（1.5／1.04／0.7）、外部 AI 分流占比（0%／1%／4%）、商務年增加減（+2／0／−3 個百分點）。依據：公司只揭露 AI 服務月活 2026 年底目標 1,000 萬（Interested-party）與 AI 內部分部虧損（3Q26 −64，3Q25 −46），無互動數、token 量與 AI 廣告營收；R 的基準以 Naver 2Q26 簡報 CTR +30% 為類比（非 Kakao 證據）。分化幅度為判斷，不是觀測值。其他分部成長三情境相同。權重 25／50／25（Assumed）。")
-put(RD, "A14", "與標準規格的偏離：(1) 股數取第二來源（2026-06-30，StockAnalysis），未取法定申報封面；RSU、選擇權明細未找到，以稀釋係數 Assumed 取代庫藏股法；(2) 非控制權益取 3Q26 帳面值 3,180.2 十億韓元（組成未取得），P/S 主腿與 DCF 股權橋各扣一次；歸屬母公司淨利拆分與停業單位損益未入模型，EPS 以持續營業合計淨利計，高於母公司 EPS；(3) 比率參數（營業利益率、營業成本率）基準持平於近四季，改善只放敏感度（G2 第 3 條；G3 第 1 條）；分部營業利益未揭露，營業利益以合併計；營運資金歷史比率未找到，取 Assumed 3%（G3 第 2 條）；(4) 現金 8,187 十億韓元占市值逾六成，內含 Kakao Pay 等子公司現金，客戶資金與受限比例未找到，基準不折減，Sens 列 30% 折減；(5) 租賃：基準採營業租賃式（租賃現金支出以 3Q26 租賃負債流動部分 328.755 近似，自 FCFF 扣除，租賃負債不扣），lease_on＝1 為對照（3Q26 租賃負債 1,772.4＝328,755＋1,443,678 百萬韓元，Fact Sheet）；(6) Comparable 的同業有 6 家，不足 8 家不做迴歸；歷史相對倍數只用 PS 讀數（PSG 有效點 10 個，少於 12）；同業 P/S 6 家資料日均為現價日（逾期 0 家）；(7) 人的分割（Kakao X：Kakao AI，臨時股東會 2027-01-15、分割基準日 2027-02-01）未入模型：目標時點 2027-12-02（現價日 2026-12-02 加 12 個月）晚於臨時股東會 2027-01-15、分割基準日 2027-02-01 與預定變更上市日 2027-02-25，本模型目標價是「分割前合併實體」的每股價值，分割後現在的 1 股將對應兩家公司的股份（淨資產帳面比例約 0.611：0.388），目標價不能與分割後單一檔股價直接相比，須把兩檔合計後再比；方向未判斷（分割後兩家各自的市場估值與控股折價變化無證據）；1,500 億韓元庫藏股買回（2026-11-05 決議）約占市值 1.1%（150 十億 ÷ 13,888 十億），股數與期限未定、未入模型：以高於每股價值買回則每股價值微降、低於則微升，量級上限約 1.1% 乘價差；(8) 權益法投資（Kakao Bank 等）價值＝近四季權益法收益 86.6 x 本益比 10 倍（Assumed）；(9) 稅率 27.5%（2026 年起最高級距 25% 含地方稅，KPMG 與 EY 查證，Assumed）；(10) 現金組成「待查」：Kakao Pay 證券客戶資金、受限現金等未逐項取得，基準不折減。")
+put(RD, "A14", "與標準規格的偏離：(1) 股數取第二來源（2026-06-30，StockAnalysis），未取法定申報封面；RSU、選擇權明細未找到，以稀釋係數 Assumed 取代庫藏股法；(2) 非控制權益取 3Q26 帳面值 3,180.2 十億韓元（只供對照），DCF 改扣市值口徑估計，P/S 主腿不扣；歸屬母公司淨利拆分與停業單位損益未入模型，EPS 以持續營業合計淨利計，高於母公司 EPS；(3) 比率參數（營業利益率、營業成本率）基準持平於近四季，改善只放敏感度（G2 第 3 條；G3 第 1 條）；分部營業利益未揭露，營業利益以合併計；營運資金歷史比率未找到，取 Assumed 3%（G3 第 2 條）；(4) 現金 8,187 十億韓元占市值逾六成，內含 Kakao Pay 等子公司現金，客戶資金與受限比例未找到，基準不折減，Sens 列 30% 折減；(5) 租賃：基準採營業租賃式（租賃現金支出以 3Q26 租賃負債流動部分 328.755 近似，自 FCFF 扣除，另扣稅後租賃利息，租賃負債不扣），lease_on＝1 為對照（3Q26 租賃負債 1,772.4＝328,755＋1,443,678 百萬韓元，Fact Sheet）；(6) Comparable 的同業有 6 家，不足 8 家不做迴歸；歷史相對倍數只用 PS 讀數（PSG 有效點 10 個，少於 12）；同業 P/S 6 家資料日均為現價日（逾期 0 家）；(7) 人的分割（Kakao X：Kakao AI；2026-12-08 再延後：臨時股東會 2027-02-12、分割日 2027-03-01、重新上市 2027-03-23，比例 61.13：38.87）未入模型：目標時點在分割之後，本模型目標價是分割前每股、兩家合計的價值，不能與分割後單一檔股價直接相比；方向未判斷（分割後兩家各自的市場估值與控股折價變化無證據）；1,500 億韓元庫藏股買回（2026-11-05 決議）約占市值 1.1%（150 十億 ÷ 13,888 十億），股數與期限未定、未入模型：以高於每股價值買回則每股價值微降、低於則微升，量級上限約 1.1% 乘價差；(8) 持股價值＝Kakao Bank 市價 x 27.16% ＋ Dunamu 剩餘持股 x 換股價；(9) 稅率 27.5%（2026 年起最高級距 25% 含地方稅，KPMG 與 EY 查證，Assumed）；(10) 現金組成「待查」：Kakao Pay 證券客戶資金、受限現金等未逐項取得，基準不折減。")
 put(RD, "A15", "不適用：算力與 Wattonomics、Tokenomics 自用 AI 讀法 2（Kakao 的自用推論成本在命題模組，只讀 Tokenomics 全成本，標類比）；三層協調（Coord 頁、C0、兩個讀數）：非 Siliconomics 覆蓋；前瞻本益比 Comparable 與 SOTP（同業前瞻本益比未取得、分部營業利益未揭露）。")
 put(RD, "A16", "已知限制：廣告曝光與點擊資料、AI 互動數與 token 量、分部營業利益、FY2021–FY2024 分部營收、1Q25–2Q25 廣告與商務拆分、RSU 與選擇權、非控制權益組成、權益法投資帳面價值、第二來源 β、GAAP 共識均未找到（見 data/research_kakao.md 第 9 節）；FY2023A–FY2024A 為原報口徑（含已停業單位），與 FY2025A 起的持續營業口徑不連續。")
 put(RD, "A17", f'="逾期標示（G2 第 10 條，與現價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 相差超過 2 個交易日者）：無風險利率 "&{Vv("rf_flag")}&"；同業 P/S 逾期 "&COUNTIF(Val!E{VR["peers"]["NAVER"]}:E{VR["peer_end"]},"逾期*")&" 家（同業 P/S 6 家資料日均為現價日）。逾期倍數若有，仍列入中位數，下次改版更新。"')
@@ -1033,7 +1068,7 @@ MAP = [("In→PL", "月活、每日開啟、廣告負載、點擊率、每次點
        ("In→PL", "商務、Platform Others、Music、Story、Media 成長；商務情境加減", "各分部營收與合併營收", "成長率由 FY2027 起點線性收斂到 FY2032"),
        ("In→PL", "近四季營業利益率（Derived）、AI 邊際流入流出", "營業利益", "利益率持平，AI 影響只加減相對 FY2026 的增減"),
        ("PL→DCF", "營業利益、折舊（滾動）、資本支出、租賃、營運資金", "FCFF 與現值", "FCFF＝NOPAT＋折舊−資本支出−租賃−營運資金增加"),
-       ("DCF／PL→Val", "WACC、永續成長率、同業 P/S、相對倍數、非控制權益", "DCF 與 Comparable 目標價、加權目標價", "兩法依權重加權；評等依上檔空間與收支關卡"),
+       ("DCF／PL→Val", "WACC、永續成長率、同業 P/S、相對倍數、持股市價、非控制權益", "DCF 與 Comparable 目標價、加權目標價", "兩法依權重加權；評等依上檔空間與收支關卡"),
        ("Val→Sens", "每個有區間的輸入", "加權目標價相對基準", "一次改一個輸入，整本重算")]
 for i_, rowv in enumerate(MAP):
     for j, v in enumerate(rowv):
@@ -1041,21 +1076,22 @@ for i_, rowv in enumerate(MAP):
 put(RD, "A28", "市場資料日期、失效條件與風險登錄", BOLD)
 put(RD, "A29", f"市場資料日期：現價與匯率 {PXD} 收盤（Yahoo Finance 日線，資料檔 closes_{FN.PX.DATE}.csv）；韓國 10 年期國債 {RF['value']:.2%}（{RF['date']}，Trading Economics，非官方收盤、單一來源，標記 {RF['tag']}）；同業 P/S（主腿）{PXD} 現價口徑，{len(PSP['peers'])} 家、資料日逾期 {PSP['n_stale']} 家；共識 2026-10-19（財報前）。")
 put(RD, f"A30", f'="合理性關卡診斷（G3 第 3 條）：DCF 目標價 "&TEXT({Vv("tpdcf")},"#,##0")&" 為現價的 "&TEXT({Vv("tpdcf")}/{Vv("px")},"0.00")&" 倍（界線 0.25 至 4 倍："&IF(OR({Vv("tpdcf")}/{Vv("px")}<0.25,{Vv("tpdcf")}/{Vv("px")}>4),"觸發","未觸發")&"）；EV 為負："&IF({Vv("ev","C")}<0,"是","否")&"；評等 "&{Vv("val_rating")}&"（強力評等："&IF(OR({Vv("val_rating")}="強力買進",{Vv("val_rating")}="強力放空"),"是","否")&"）；FY2027 營收對財報前共識 "&TEXT(Recon!E{RCR["rev27"]},"+0.0%;-0.0%")&"（公司無年度營收指引金額，改對共識，界線 10%）；FY2026 營收成長 "&TEXT(Recon!C{RCR["gd_rev_new"]},"0.0%")&"（重編基期）／"&TEXT(Recon!C{RCR["gd_rev_old"]},"0.0%")&"（原報基期）對指引 10% 以上，營業利益率 "&TEXT(Recon!C{RCR["gd_opm"]},"0.0%")&" 對指引 10%。診斷：Comparable 主腿（P/S，"&TEXT({Vv("tpcomp")},"#,##0")&"）與 DCF（"&TEXT({Vv("tpdcf")},"#,##0")&"）的落差（情境 B "&TEXT({Vv("gp_gap")},"#,##0")&" 韓元）拆為：股票薪酬項 "&TEXT(Recon!B{RCR["gp_sbc"]},"+#,##0;-#,##0")&"、槓桿項 "&TEXT({Vv("gp_lev")},"+#,##0;-#,##0")&"（DCF 股權價值含淨現金與權益法投資每股 "&TEXT({Vv("gp_nonop")},"#,##0")&"，P/S 主腿為股權口徑不另加）、相對倍數重估 "&TEXT({Vv("gp_remult")},"+#,##0;-#,##0")&"、其餘 "&TEXT(Recon!B{RCR["gp_res"]},"+#,##0;-#,##0")&"；主腿 P/S "&TEXT({Vv("ps_x")},"0.00")&" 倍（同業中位 "&TEXT({Vv("ps_med")},"0.00")&" x 相對倍數 "&TEXT({Vv("rel")},"0.00")&"），DCF 隱含 P/S "&TEXT({Vv("gp_dcfmult")},"0.00")&" 倍；現金折減未入基準。結論：不是建模錯誤（恆等式與分部對帳為零），關卡未觸發時不需另做反證；主導變數見 Recon 頁反解。"')
-put(RD, "A31", "(1) Talk Biz 廣告成長由 10% 以上降至個位數、或商務成長轉負：基準的成長路徑失效。(2) AI 內部分部虧損擴大（3Q26 −64 十億韓元）而無對應營收揭露：AI 單位經濟需重估。(3) 人的分割（Kakao X：Kakao AI，分割基準日 2027-02-01）條件定案，或 Kakao Bank、Kakao Pay 持股與合併範圍變動：非控制權益與權益法價值需重估。(4) 現金中客戶資金或受限比例揭露：淨現金需折減。")
+put(RD, "A31", "(1) Talk Biz 廣告成長由 10% 以上降至個位數、或商務成長轉負：基準的成長路徑失效。(2) AI 內部分部虧損擴大（3Q26 −64 十億韓元）而無對應營收揭露：AI 單位經濟需重估。(3) 人的分割（Kakao X：Kakao AI，分割日 2027-03-01）完成，或 Kakao Bank、Kakao Pay 持股與合併範圍變動：非控制權益與權益法價值需重估。(4) 現金中客戶資金或受限比例揭露：淨現金需折減。")
 put(RD, "A32", "風險登錄", BOLD)
 for j, h in enumerate(["風險", "是否建模", "理由", "觀察指標"]):
     put(RD, f"{L(j+1)}33", h, BOLD, HDR)
-RISKS = [("外部 AI 取代聊天入口廣告", "是（情境外部分流）", "KakaoTalk 為通訊入口，月活 49.7 百萬、日開啟 50 次以上（Interested-party）", "Talk Biz 廣告年增、月活"),
+RISKS = [("TPG 國際仲裁（求償 1.5 兆韓元以上）", "只入 Sens", "2026-11-23 公告；公司全盤否認，結果與時程不明", "ICC 仲裁進度、是否提列準備"),
+         ("外部 AI 取代聊天入口廣告", "是（情境外部分流）", "KakaoTalk 為通訊入口，月活 49.7 百萬、日開啟 50 次以上（Interested-party）", "Talk Biz 廣告年增、月活"),
          ("AI 對話壓縮廣告位", "是（R 與廣告負載相對值）", "CTR 相對值以 Naver 自揭為類比，非 Kakao 證據", "AI 服務廣告營收揭露"),
          ("推論成本", "是", "讀 Tokenomics 全成本；AI 內部分部虧損遠大於模型推論成本，其餘為人事與研發", "AI 分部損益、基礎設施費用"),
-         ("子公司（Kakao Pay、Kakao Mobility）價值與合併範圍", "部分（非控制權益扣一次、權益法收益 x 倍數）", "組成與市值未取得", "非控制權益、權益法損益"),
+         ("子公司（Kakao Pay、Kakao Mobility）價值與合併範圍", "部分（持股按市價、非控制權益按市值估計；出表只入 Sens）", "Mobility 預計轉為關聯企業，待外部查核確認", "非控制權益、權益法損益"),
          ("利益率下行（行銷、AI 投入）", "否（基準持平，低案入 Sens）", "近四季利益率 11.6%，單季 3Q26 11.5%", "營業利益率、AI 分部損益")]
 for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{34+i_}", v)
 put(RD, "A41", f'="歷史相對倍數（G4，PS 與 PSG）：相對倍數 基準＝PS 讀數 "&TEXT({Vv("rm_geo")},"0.00")&"（PSG 有效點 10 個，少於 12，PSG 讀數 "&TEXT({Vv("rm_psg")},"0.00")&" 僅供參考、不採，故不計兩讀數差）；Comparable 主腿為 P/S 口徑（G6），與 PS 相對值同口徑。本公司 TTM 營收年增 "&TEXT({Vv("rm_cg")},"0.0%")&" 對同業中位 "&TEXT({Vv("rm_pg")},"0.0%")&"（成長比 "&TEXT({Vv("rm_g")},"0.00")&"）。歷史資料修正（2026-11-30 主串，規格第 4 節 C）：先前讀到的「2025-12-31 TTM 營收 +37% 重編跳升使成長比失真」診斷是錯的，真正原因是資料商缺 2024Q4 單季營收，使 2025-03／06／09 三季 TTM 只加總 3 季、P/S 高估約 40%；已改以季度損益表單季營收加 Kakao 2025-02-13 新聞稿 2024Q4 連結營收 1 兆 9,591 億韓元自算四季 TTM，並補 2024-12-31 點，PS 讀數由 0.96 降為 "&TEXT({Vv("rm_geo")},"0.00")&"，成長比由 3.09 降為 "&TEXT({Vv("rm_g")},"0.00")&"。Sens 低／高案取 sens.low／sens.high（"&TEXT({RMG["sens"]["low"]},"0.00")&"／"&TEXT({RMG["sens"]["high"]},"0.00")&"）。"')
 put(RD, "A42", f'="DCF（股票薪酬加回）對照：每股價值 "&TEXT(Recon!C{SB["shv"]},"#,##0")&" 韓元（情境 B），目標價 "&TEXT(Recon!B{RCR["sbc_tp"]},"#,##0")&" 韓元（情境加權），標準 DCF "&TEXT({Vv("tpdcf")},"#,##0")&"；股票薪酬占營收 "&TEXT({I("sbc_pct")},"0.00%")&"（五季平均年化，Derived）。只作對照，不進加權目標價。"')
-put(RD, "A44", f"G6 口徑一致：歷史 PS 相對值已含利潤率差，不能再套前瞻本益比；Comparable 主腿因此為同業中位 P/S（{PXD} 現價口徑，資料日早於現價日者標逾期）乘相對倍數乘目標日 TTM 營收，扣非控制權益一次，除以稀釋股數。同業前瞻本益比未取得，無前瞻本益比對照列。敏感度：低案、高案（相對倍數 sens.low／sens.high）與「同業 P/S＝資料庫最近一季中位」案（G7）；只用 PSG 的案不適用（PSG 有效點 10 個，不足 12）。另加 Sens 案「AI 分部虧損隨 AI 月活擴大」（高案 +39%，Interested-party）；AI 淨效果各列不含既有 AI 分部虧損。")
+put(RD, "A44", f"G6 口徑一致：歷史 PS 相對值已含利潤率差，不能再套前瞻本益比；Comparable 主腿因此為同業中位 P/S（{PXD} 現價口徑，資料日早於現價日者標逾期）乘相對倍數乘目標日 TTM 營收，不扣非控制權益（市值型倍數），除以基本股數。同業前瞻本益比未取得，無前瞻本益比對照列。敏感度：低案、高案（相對倍數 sens.low／sens.high）與「同業 P/S＝資料庫最近一季中位」案（G7）；只用 PSG 的案不適用（PSG 有效點 10 個，不足 12）。另加 Sens 案「AI 分部虧損隨 AI 月活擴大」（高案 +39%，Interested-party）；AI 淨效果各列不含既有 AI 分部虧損。")
 put(RD, "A45", f'="G7 同業 P/S：中位數改取 {PXD} 現價口徑 "&TEXT({Vv("ps_med")},"0.00")&"（資料庫最近一季 {_dbq} 為 {_dbm:.2f}）；資料日早於現價日者於 Val 同業表標逾期（"&COUNTIF(Val!E{VR["peers"]["NAVER"]}:E{VR["peer_end"]},"逾期*")&" 家）。敏感度加一案：同業 P/S＝資料庫最近一季中位。"')
 put(RD, "A40", f"工作表：README／In／Q／Hist／PL／DCF／CF／Val／RevDCF／Recon／Sens／Sources。成品 dist/{BUILDDATE:%Y%m%d}_Kakao個股模型_v{VER}.xlsx 與 .html。")
 for rr_ in list(range(1, 18)) + [29, 30, 31, 41, 42]:

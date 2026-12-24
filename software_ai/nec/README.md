@@ -1,14 +1,29 @@
-# software_ai/nec/ — NEC（東證 6701）個股模型 v0.2（原型 L：按人力計價，套用於 IT Services）
+# software_ai/nec/ — NEC（東證 6701）個股模型 v0.3（原型 L：按人力計價，套用於 IT Services）
 
 **v0.2（2026-12-03，G14）：** 市場輸入（現價、rf、同業現價 P/S、歷史相對倍數）全改讀共用資料檔、價格日 2026-12-02；終值折現量測為 FY2032 年底、未改；截至 2026-12-02 未滾入新季度實績（見文末「v0.2」節）。**v0.1（2026-11-29，第二批 G11；2026-11-30 依獨立核對必修項同版重建，版號與檔名不變）：** 首版，未做先驗。價格基準 2026-11-27 收盤 4,659 日圓；無風險利率 2.704%（財務省 10 年期，2026-11-26，取自 `software_ai/data/batch2_market_params.json`）。（v0.2 已改為 2026-12-02 收盤 4,886 日圓、rf 2.724%，見文末。）
 
-**建置：** `bash software_ai/nec/make_v02.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數）。成品 `dist/20261203_NEC個股模型_v0.2.xlsx`／`.html`。目標價、評等與各數字見成品 README 頁與 HTML（由公式組字，本檔不手抄）。
+**建置：** `bash software_ai/nec/make_v02.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數）。成品 `dist/20261224_NEC個股模型_v0.3.xlsx`／`.html`。目標價、評等與各數字見成品 README 頁與 HTML（由公式組字，本檔不手抄）。
 
 **命題：** AI 進入 IT 服務後，人力計價營收＝人數 × 利用率 × 每人年工時 × 實現小時單價；AI 淨效果＝AI 新專案增量 − 價格侵蝕（客戶分享生產力）− 推論成本，營業利益再加省下的人力成本。恆等式驅動 IT Services（Domestic＋International）；Social Infrastructure（Aerospace／National Security、Submarine Systems、Network Infrastructure）與 Others 另列成長與利益率驅動，**無 AI 機制，三情境相同**（防衛預算與海纜訂單屬政策與合約驅動）。推論成本只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`、`data/tk_names.txt`）。
 
-**結構：** README、In、Hist、Q、Thesis、PL、CF、Val、RevDCF、Recon、Sens、Sources。官方分部取 2026-04 新口徑（IT Services［Domestic、International］、Social Infrastructure［三條子分部］、Others）；分部利益為公司定義的非 GAAP 營業利益（Interested-party），經調節表（M&A 攤銷、M&A 費用、結構改革與減損、股票薪酬、其他）回到 IFRS 營業利益。FY2024A 新口徑分部未找到，分部欄留白。2H27 利益率＝2H26 利益率＋延續比例 ×（1H27 − 1H26 利益率變化）；FY2028 起持平於 FY2027E（G2-3）。股票分割：2025-04-01 一分五，所有每股數字為分割後。非控制權益（80.2 十億日圓，2026-09-30）在 Comparable 與 DCF 各扣一次。
+**結構：** README、In、Hist、Q、Thesis、PL、CF、Val、RevDCF、Recon、Sens、Sources。官方分部取 2026-04 新口徑（IT Services［Domestic、International］、Social Infrastructure［三條子分部］、Others）；分部利益為公司定義的非 GAAP 營業利益（Interested-party），經調節表（M&A 攤銷、M&A 費用、結構改革與減損、股票薪酬、其他）回到 IFRS 營業利益。FY2024A 新口徑分部未找到，分部欄留白。2H27 利益率＝2H26 利益率＋延續比例 ×（1H27 − 1H26 利益率變化）；FY2028 起持平於 FY2027E（G2-3）。股票分割：2025-04-01 一分五，所有每股數字為分割後。非控制權益（80.2 十億日圓，2026-09-30）只在 DCF 扣一次（v0.3 起同業比較不扣）。
 
-**檔案：** `build_nec.py`、`facts_nec.py`（事實總帳，產出 `data/facts_nec.csv`）、`sens_nec.py`、`kreq_nec.py`、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v02.sh`、`data/`（`research_nec.md`、`facts_nec.csv`、Tokenomics 快照、`sens_v02_20261203.json`、`kreq_v02.json`；v0.1 的敏感度、反解與兩份市場輸入副本在 `data/_待刪除/`）、`dist/`（舊版在 `dist/_待刪除/`）。市場輸入不在本資料夾存副本，建置時直接讀共用位置：`software_ai/data/px/closes_20261202.csv`（現價）、`software_ai/data/market_params_20261202.json`（rf）、`software_ai/data/relmult_hist/out/nec.json`（歷史相對倍數，方法 v2）、`out/peer_ps_20261202_nec.json`（同業現價 P/S；原始資料 `companies.d/nec.json`、`peer_ps.d/20261202/nec.csv`）。
+**檔案：** `build_nec.py`、`facts_nec.py`（事實總帳，產出 `data/facts_nec.csv`）、`sens_nec.py`、`kreq_nec.py`、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v02.sh`、`data/`（`research_nec.md`、`facts_nec.csv`、Tokenomics 快照、`sens_v03_20261224.json`、`kreq_v03.json`；v0.1 的敏感度、反解與兩份市場輸入副本在 `data/_待刪除/`）、`dist/`（舊版在 `dist/_待刪除/`）。市場輸入不在本資料夾存副本，建置時直接讀共用位置：`software_ai/data/px/closes_20261202.csv`（現價）、`software_ai/data/market_params_20261202.json`（rf）、`software_ai/data/relmult_hist/out/nec.json`（歷史相對倍數，方法 v2）、`out/peer_ps_20261202_nec.json`（同業現價 P/S；原始資料 `companies.d/nec.json`、`peer_ps.d/20261202/nec.csv`）。
+
+## v0.3（目標價檢查修正，2026-12-24）
+加權目標價 4,243.40 → 4,269.66 日圓（DCF 5,205.29 → 5,121.19；同業比較 3,281.51 → 3,418.12）；以 2026-12-18 收盤 5,389 日圓計評等中立，以 2026-12-23 收盤 5,711 日圓計為放空，剛過分界。每項影響是在新版上只還原該項的差額。
+
+| 改動 | 原值 → 新值 | 理由與來源（標記） | 對加權目標價 |
+|---|---|---|---|
+| 公開收購買回自家股票 | 未計 → 股數減 32.559037 百萬股、現金減 1,127.2 億日圓（每股 3,462 日圓） | NEC 2026-12-15 公告（Verified）；2027-01-07 起交割 | +62.4 |
+| 流通股數基準日 | 2026-03-31 → 2026-09-30（1,329.755164 百萬股） | NEC 2026-12-15 公告所載已發行股數扣庫藏股（Verified） | −11.6 |
+| 租賃利息 | 未扣 → 租賃負債的 2.54%（低 2%、高 4%） | 租賃負債未列入債務，折現率也未反映，須在預測期與終值扣利息；FY2026 租賃利息 43 億日圓 ÷ 平均租賃負債（Derived） | −57.1 |
+| 同業比較的非控制權益 | 扣帳面值 → 不扣 | 市值 ÷ 營收乘出來的已是母公司股東的價值（Derived） | +30.9 |
+| 合計 | | 交互影響 +1.7 | +26.3 |
+
+- 最弱的輸入是相對倍數 0.587（近 20 季中位）。改用最近 8 季中位、現行相對值或 1，評等都是中立；評等對照與分界值見 Val 第 99 列起。
+- 「Domestic 2H27 基期下移」維持只作敏感度，不進基準：公司指引內的 1,000 億日圓營收、300 億日圓營業利益是對零件短缺與景氣的風險準備，不是標準化需求退潮的金額；上半年營業利益高於計畫、2Q 國內 IT 訂單實質年增 4%。原文字把它說成標準化需求退潮，已更正。
+- 未改並揭露：β 只有單一公司迴歸值；2026-09-30 租賃負債未揭露，用 2026-06-30 代替。
 
 ## G3 合理性關卡診斷（v0.2，2026-12-02 價格）
 關卡項目：DCF 目標價 ÷ 現價（界線 0.25–4）、EV 為負、評等強力買進／強力放空、FY2027 營收或利益率與指引差 > 10%。**本版皆未觸發**（DCF ÷ 現價 1.07；EV 情境 B 6,879 十億日圓為正；評等中立；數字見成品 README 頁 A11）。仍須說明的落差：
@@ -33,15 +48,15 @@
 - FY2027 DPS 取公司指引 40（Interested-party；中間 20 已除權，期末 20）：持有期間股利 57.0 → 46.2 日圓（PL 的 FY2027 DPS 仍為模型值 50.8，供收支關卡）；DCF +10.8、加權 +5.4。
 - 其餘：Sens 新增 Domestic 2H27 基期下移兩案、β 高案改為富士通 0.74（舊為 +0.3）、oth_2h 區間 ±4.6、最近 8 季中位 rel_mult 對照（Val 對照列與 Sens）、FY2022–FY2024 StockAnalysis 數字標 Derived；不影響基準。
 
-<!-- version-table: dist/_待刪除/20261129_NEC個股模型_v0.1.xlsx｜dist/20261203_NEC個股模型_v0.2.xlsx -->
-| 項目 | v0.1 | v0.2 |
-|---|---|---|
-| 現價 | 4,659.00 | 5,389.00 |
-| DCF 目標價 | 5,244.05 | 5,205.29 |
-| Comparable 目標價 | 3,058.43 | 3,281.51 |
-| 加權目標價（上檔空間） | 4,151.24（-10.9%） | 4,243.40（-21.3%） |
-| 投資建議 | 中立 | 中立 |
-| 收支關卡 A／B／C | 1,123.1／1,018.6／897.7 | 1,123.1／1,018.6／897.7 |
+<!-- version-table: dist/_待刪除/20261129_NEC個股模型_v0.1.xlsx｜dist/_待刪除/20261203_NEC個股模型_v0.2.xlsx｜dist/20261224_NEC個股模型_v0.3.xlsx -->
+| 項目 | v0.1 | v0.2 | v0.3 |
+|---|---|---|---|
+| 現價 | 4,659.00 | 5,389.00 | 5,389.00 |
+| DCF 目標價 | 5,244.05 | 5,205.29 | 5,121.19 |
+| Comparable 目標價 | 3,058.43 | 3,281.51 | 3,418.12 |
+| 加權目標價（上檔空間） | 4,151.24（-10.9%） | 4,243.40（-21.3%） | 4,269.66（-20.8%） |
+| 投資建議 | 中立 | 中立 | 中立 |
+| 收支關卡 A／B／C | 1,123.1／1,018.6／897.7 | 1,123.1／1,018.6／897.7 | 1,123.1／1,018.6／897.7 |
 <!-- /version-table -->
 
 ## v0.2（G14，2026-12-03）

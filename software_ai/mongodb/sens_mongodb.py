@@ -133,6 +133,7 @@ for k_, nm_ in (("ps", "ps_only：只用 PS 讀數"), ("psg", "psg_only：只用
     cases.append(("rel_mult", "高" if v_ > val("rel_mult") else "低", {"rel_mult": v_}, f"rel_mult＝{v_:.3f}（共用庫 {nm_}；基準 {val('rel_mult'):.3f}）", f"相對倍數 {nm_}（共用庫 relmult_hist）"))
 v_db = Vv.cell(rm["VR"]["cu_db"], 2).value
 cases.append(("peer_ps", "高", {"peer_ps": v_db}, f"peer_ps＝{v_db:.3f}（資料庫最近一季中位；基準 {val('peer_ps'):.3f}）", "同業 P/S＝資料庫最近一季中位（對照；同業組不變，故 rel_mult 不變；若同業組成改變須與 rel_mult 一起重算）"))
+cases.append(("cash_v", "高", {"cash_v": 2384.268}, "cash_v＝2384.268（不扣 Firebolt 淨付現 164；前版做法）", "現金不扣 Firebolt 併購款"))
 # 同業剔除 NET：中位數與 rel_mult 必須一起換。中位數讀現價 P/S 共用檔（不寫死）；rel_mult 為共用庫對該同業組重算的 geo_base，
 # 1.029 為 v0.1 獨立核對者量得、本代理未重現；歷史相對倍數序列本版沒有加新季（工作單 G14 第 1 節），故沿用
 _pp = json.load(open(os.path.join(HERE, "../data/relmult_hist/out", f"peer_ps_{PX.DATE}_mongodb.json"), encoding="utf-8"))["companies"]["mongodb"]["groups"]["all"]["peers"]

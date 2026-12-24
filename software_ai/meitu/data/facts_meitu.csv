@@ -152,6 +152,9 @@ AI 生產力應用年度經常性收入（ARR）,620,百萬人民幣,2026-06,開
 付費用戶中使用 AI 功能的比例（2Q26）,0.46,比例,2Q26,公司稱逾 46%,https://finance.eastmoney.com/a/202608263855020343.html,2026-12-21,Interested-party,管理層自揭 KPI 經媒體轉述
 AI 算力點消耗增長（1H26 累計）,1.13,比例,1H26,1Q26、2Q26 各季增逾 46%,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,2026-12-21,Interested-party,管理層自揭 KPI
 自研模型生成占比,0.96,比例,1H26,逾 96% 輸出由自研模型生成；第三方 API 成本約為影像與設計收入的中個位數百分比,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,2026-12-21,Interested-party,管理層自揭
+影像與設計產品收入年增（3Q26）,0.282,比例,3Q26,收入約 10 億人民幣；投資者日披露,https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml,2026-12-21,Interested-party,管理層自揭 KPI 經媒體轉述
+付費訂閱用戶合計,19.83,百萬,2026-09-30,單季增加 1.39 百萬,https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml,2026-12-21,Interested-party,管理層自揭 KPI 經媒體轉述
+付費訂閱用戶：生產力應用,2.39,百萬,2026-09-30,年增 18.3%,https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml,2026-12-21,Interested-party,管理層自揭 KPI 經媒體轉述
 VIP 訂閱收入占總收入,0.799,比例,1H26,1H25 74.5%,https://finance.eastmoney.com/a/202608263855020343.html,2026-12-21,Interested-party,媒體轉述公司資料
 算力、頻寬、儲存與 API 成本 FY2025,414.9,百萬人民幣,FY2025,FY2024 336.6；其中雲端算力 231.6（年增 16.4%，近半用於推論）；第三方 API 成本約為銷售成本的中個位數百分比,https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf,2026-12-21,Verified,
 毛利率,0.715,比例,1H26,1H25 75.3%；FY2025 73.6%（FY2024 76.0%）；公司稱廣告占比下降與算力、API 成本上升,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,2026-12-21,Verified,
@@ -166,13 +169,13 @@ VIP 訂閱收入占總收入,0.799,比例,1H26,1H25 74.5%,https://finance.eastmo
 共識營收 FY2027E,5850,百萬人民幣,FY2027,同上（摘要卡）,https://stockanalysis.com/quote/hkg/1357/forecast/,2026-12-21,Interested-party,賣方預估
 同業 P/S（TTM 營收口徑）：KUAISHOU,0.559,倍,2026-12-18,2026-12-18 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261218_meitu.json（data/relmult_hist/peer_ps.d/20261218/meitu.csv（Derived））,2026-12-21,Derived,
 同業 P/S（TTM 營收口徑）：TENCENT,3.2671,倍,2026-12-18,2026-12-18 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261218_meitu.json（data/relmult_hist/peer_ps.d/20261218/meitu.csv（Derived））,2026-12-21,Derived,
-同業 P/S（TTM 營收口徑）：ADBE,2.9961,倍,2026-12-18,2026-12-18 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261218_meitu.json（data/relmult_hist/peer_ps.d/20261218/meitu.csv（Derived））,2026-12-21,Derived,
+同業 P/S（TTM 營收口徑）：ADBE,3.0736,倍,2026-12-18,2026-12-18 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261218_meitu.json（data/relmult_hist/peer_ps.d/20261218/meitu.csv（Derived））,2026-12-21,Derived,
 2026-11 月底流通股數（只取得 2026-10 月報表轉載；11 月起回購未計）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 美圖自身對恒生指數迴歸的 β（StockAnalysis 與 Yahoo Finance 同為 1.39，視為同一路徑）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 影像與設計產品收入中訂閱與非訂閱（單次購買、企業版）的拆分；本模型 ARPPU 以全部影像與設計收入計,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 生活場景與生產力應用各自的收入（只有 ARPPU 相對倍數與 AI 生產力應用 ARR）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 海外收入金額與占比（只有用戶與付費用戶增速）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 1H26 折舊攤銷（中期公告未單列）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
-3Q26 經營數據（公司不出季報）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
+3Q26 完整損益（公司不出季報；只有投資者日披露的影像與設計年增與付費用戶，未讀到原始簡報）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 財報後（2026-10 之後）賣方共識更新,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 免費大模型工具（豆包、通義、即夢）對美圖付費轉換或流失的量化證據,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,

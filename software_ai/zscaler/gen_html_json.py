@@ -33,6 +33,7 @@ IN_E = find("In", "dl_fee", exact=True, col=1)
 YC = "CDEFGHIJK"
 RH_END = find("RelHist", "PS 讀數（歷史中位）") - 2
 DX = find("README", "合理性關卡診斷")
+DP = find("Val", "交割機率（Assumed）")
 EV = find("README", "CrowdStrike 全股票併購事件")
 BN = find("README", "併購進行中")
 DQ = find("README", "併購錨定價格量化")
@@ -53,7 +54,7 @@ cfg = {
  "scenarios": [{"key": "A", "name": "情境 A（代理單位多、加購高、侵蝕低）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（代理單位少、加購低、侵蝕高）"}],
  "wide_text": True, "layout": "v1.3",
  "hero": {"rec": f"@Val!B{rec}", "tiles": [[f"@Val!A{V['tp']}", f"@Val!B{V['tp']}|n2", ["上檔空間 ", f"@Val!B{V['up']}|sp1"]], [f"@Val!A{V['cmp']}", f"@Val!B{V['cmp']}|n2", ["上檔空間 ", f"@Val!B{V['cmp']+4}|sp1"]], [f"@Val!A{V['px']}", f"@Val!B{V['px']}|n2", ""]],
-          "note": [f"@README!A{RK0}", f"@README!A{BN}"]},
+          "note": ["@README!A4"]},
  "sections": [
   {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "parts": ["@README!A6"]},
@@ -70,6 +71,8 @@ cfg = {
     {"type": "bars", "title": "目標價與現價（美元；豎線＝現價）", "fmt": "n2",
      "items": [{"label": f"@Val!A{V[k]}", "value": f"@Val!B{V[k]}", "series": sr} for k, sr in (("dcf", 1), ("cmp", 2), ("tp", 0))],
      "ref": {"label": f"@Val!A{V['px']}", "value": f"@Val!B{V['px']}"}},
+    {"type": "table", "caption": "併購加權對照：交割依換股比例換成 CRWD，破局回到獨立價值（只作對照，不進加權目標價）", "head": ["項目", "基準機率", "低", "高"],
+     "rowgen": {"sheet": "Val", "rows": f"{DP}-{DP+9}", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"], "row_fmt": {str(DP): {c: "p0" for c in "BCD"}, str(DP + 4): {c: "" for c in "BCD"}, str(DP + 6): {c: "" for c in "BCD"}, str(DP + 7): {"B": "p0"}, str(DP + 8): {"B": ""}, str(DP + 9): {"B": "p1"}}}},
     {"type": "note", "parts": ["@README!A5"]},
     {"type": "kv", "items": [[f"@Val!A{V[k]}", f"@Val!B{V[k]}|p2"] for k in ("ke", "kd", "wacc", "ronic", "g")]},
     {"type": "table", "caption": "結論（三情境加權）", "head": ["項目", "值／情境 A", "情境 B", "情境 C"],
@@ -79,7 +82,7 @@ cfg = {
     {"type": "table", "caption": "DCF 彙總（三情境；百萬美元，股數為百萬股，每股為美元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{V['pvx']}-{V['vpsf']}", "cols": list("ABCD")[:1] + list("BCD"), "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(V["tvsh"]): {c: "p1" for c in "BCD"}, str(V["evf"]): {c: "n0" for c in "BCD"}, str(V["vpsf"]): {c: "n2" for c in "BCD"}, str(V["dcfv"]): {c: "n2" for c in "BCD"}, str(V["dcfv"] - 1): {c: "n2" for c in "BCD"}, str(V["dcfv"] - 2): {c: "n0" for c in "BCD"}}}},
     {"type": "table", "caption": "Comparable（同業 P/S × 歷史相對倍數 × 目標時點 TTM 營收；盈餘型倍數僅對照）", "head": ["項目", "值／情境 A", "情境 B", "情境 C"],
-     "rowgen": {"sheet": "Val", "rows": f"{V['peh']+1}-{V['pxpe']}", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"], "row_fmt": {str(V["rel"]): {"C": ""}, str(V["pe_rel"]): {"C": ""}, str(V["pemed"]): {"B": "n2"}}}},
+     "rowgen": {"sheet": "Val", "rows": f"{V['peh']+1}-{V['pxpe']}", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"], "row_fmt": {str(V["rel"]): {"C": ""}, str(V["pe_rel"]): {"C": ""}, str(V["pemed"]): {"B": "n2"}, str(find("Val", "同業中位數落在哪一家")): {"B": ""}}}},
     {"type": "table", "collapse": True, "summary": "展開：歷史相對倍數逐季（共用庫讀值；PS 與 PSG）", "head": ["財季末", "實際財季末", "ZS 市銷率", "同業中位市銷率", "同業家數", "PS 相對值", "PSG 相對值"], "rowgen": {"sheet": "RelHist", "rows": f"7-{RH_END}", "cols": list("ABCDEFG"), "fmts": ["", "", "n2", "n2", "n0", "n2", "n2"]}},
     {"type": "table", "collapse": True, "summary": "展開：歷史相對倍數讀數、Sens 區間與現行比值", "head": ["項目", "數值"], "rowgen": {"sheet": "RelHist", "rows": f"{RH_END+2}-{wb['RelHist'].max_row}", "cols": ["A", "B"], "fmts": ["", "n2"]}},
     {"type": "table", "collapse": True, "summary": "展開：折現率組成與期間、評等邊界", "head": ["項目", "數值"],

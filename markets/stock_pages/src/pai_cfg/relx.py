@@ -1,3 +1,83 @@
+# RELX 閱讀頁 v2.1 設定：文字裡的模型數字一律由程式從成品活頁簿讀出並登錄來源格（ledger/relx.json）；公司公告數字標明出處。
+def _r(K, sh, prefix, nth=0):
+    """列號：In 頁用鍵名，其餘頁用 A 欄開頭文字"""
+    return K.s.find(sh, prefix, nth)
+
+
+def _n(K, fig, sh, prefix, col, label, nth=0):
+    """讀成品儲存格並登錄來源格（ledger）"""
+    return K.s.N(fig, label, sh, f"{col}{_r(K, sh, prefix, nth)}")
+
+
+def _p(v, d=0, sign=False):
+    t = f"{v * 100:.{d}f}%"
+    return (t.replace("-", "−") if v < 0 else ("+" + t if sign else t))
+
+
+def _st(K, fig, key, side, label):
+    """Sens 一列的加權目標價（key＝鍵欄、side＝方向欄）"""
+    s = K.s
+    same = lambda v: str(v) == side or (isinstance(v, (int, float)) and side.replace(".", "").isdigit() and abs(v - float(side)) < 1e-9)
+    r = next(i for i in sorted(s.idx["Sens"]) if s.idx["Sens"][i].get("F") == key and same(s.idx["Sens"][i].get("C")))
+    return s.N(fig, label, "Sens", f"D{r}")
+
+
+def _tr(K, tp):
+    """目標價（對最新收盤的上檔空間、評等）"""
+    return f"{K.F(tp)} {K.V['un']}（{_p(K.U(tp), 0, True)}，{K.rating(K.U(tp))}）"
+
+
+
+
+def _flip(K, fig, bound, cm, w=0.5):
+    """相對倍數單獨變動時，評等跨過界線（bound＝上檔空間）的值：同業法對相對倍數是線性，本頁計算"""
+    cp = _n(K, fig, "Val", "Comparable 目標價", "B", "Comparable 目標價")
+    return cm + (K.px2 * (1 + bound) - K.tp) / (w * cp / cm)
+
+
+def _thesis(K):
+    T = "命題"
+    inc = _n(K, T, "Seg", "AI 淨效果之二：GenAI 加價營收增量", "K", "情境 B FY2032 GenAI 加價營收增量", 1) / 1000
+    ero = _n(K, T, "Seg", "AI 淨效果之一：替代侵蝕", "K", "情境 B FY2032 替代侵蝕", 1) / 1000
+    inf = _n(K, T, "Seg", "AI 淨效果之三：推論成本", "K", "情境 B FY2032 推論成本", 1) / 1000
+    rev = _n(K, T, "Seg", "合併營收", "K", "情境 B FY2032 合併營收", 1) / 1000
+    net = _n(K, T, "Seg", "AI 淨效果（增量 − 侵蝕 − 推論成本）", "K", "情境 B FY2032 AI 淨效果", 1) / 1000
+    cm = _n(K, T, "In", "cm_adj", "E", "相對倍數 rel_mult")
+    now = _n(K, T, "Val", "本公司現行 P／S ÷ 同業中位數", "B", "本公司現行 P／S ÷ 同業中位數")
+    ps = _n(K, T, "In", "ps_peer", "E", "同業中位 P／S")
+    mi = _n(K, T, "RevDCF", "現價隱含的 FY2032 營業利益率", "B", "現價隱含 FY2032 營業利益率")
+    m32 = _n(K, T, "RevDCF", "情境 B FY2032 營業利益率", "B", "情境 B FY2032 營業利益率")
+    ron = _st(K, T, "ronic_sp", "ROIC", "RONIC 改用公司投入資本報酬率 15.4% 的加權目標價（Sens）")
+    return (f"RELX 靠專有的風險資料、期刊與法律內容收訂閱費，近一年基礎營收成長約 7%。AI 對它的影響是分歧的：GenAI 產品可以加價，通用模型也可能取代部分客戶。模型算出來兩邊大致相抵，情境 B 的 FY2032 AI 淨效果為 {net:.2f} 十億英鎊".replace("-", "−")
+            + f"（加價 {inc:.2f}、替代 {ero:.2f}、推論成本 {inf:.2f}），約占當年營收的 {abs(net) / rev * 100:.0f}%，所以 AI 不是目標價低於現價的原因。<br>"
+            f"目標價低於現價，原因在估值。同業中位 P/S 為 {ps:.2f} 倍，RELX 過去 20 季的相對倍數中位只有 {cm:.2f}，現在則是 {now:.2f}。模型假設它回到歷史中位，也就是市場給的估值會往下修；現價則假設目前的相對位置能維持。"
+            f"現金流折現也偏低，因為終值採新投資報酬率等於資金成本的保守算法；若改用公司揭露的投入資本報酬率 15.4%，加權目標價為 {_tr(K, ron)}。在這個算法下，現價要成立，FY2032 營業利益率須為 {_p(mi, 1)}，情境 B 為 {_p(m32, 1)}，這個差距同樣取決於終值算法，不代表市場預期利益率會升到那裡。<br>"
+            "合計後目標價 {tp} 美元、上檔 {up}，評等{rate}：現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法同向低於現價。").format(**K.V)
+
+
+def _rate_note(K):
+    cm = _n(K, "投資建議", "In", "cm_adj", "E", "相對倍數 rel_mult")
+    now = _n(K, "投資建議", "Val", "本公司現行 P／S ÷ 同業中位數", "B", "本公司現行 P／S ÷ 同業中位數")
+    return (f"撐住中立的是相對倍數 {cm:.2f}，由歷史股價算出，不是公司數字；以最新收盤計，低於約 {_flip(K, '投資建議', -0.25, cm):.2f} 就轉為放空，現行值是 {now:.2f}。"
+            + "現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法同向；樂觀 {upA}、保守 {upC}。{nsens} 項敏感度有 {nfl} 項改變評等。".format(**K.V))
+
+
+def _why(K):
+    f = "理由"
+    r27 = _n(K, f, "Seg", "合併營收", "F", "情境 B FY2027E 營收", 1)
+    return (f"營運穩健，評等由估值決定。情境 B 的 FY2027E 營收 {r27:,.0f} 百萬英鎊，增幅有一部分來自匯率：約六成營收以美元計價，"
+            "英鎊由上半年平均 1.35 美元貶到約 1.28 美元，換算後的營收變大，美元債也同時變大。")
+
+
+def _risk(K):
+    f = "風險"
+    one = _st(K, f, "cm_adj", "1.00", "相對倍數取 1.00 的加權目標價（Sens）")
+    tri = _st(K, f, "ps_peer", "只用 TRI、WKL、FDS", "同業只用 TRI、WKL、FDS 的加權目標價（Sens）")
+    bt = _st(K, f, "beta_raw", "高", "β 取 0.9 的加權目標價（Sens）")
+    return (f"往上：相對倍數取 1.00，目標價 {_tr(K, one)}。往下：同業只留性質較近的 TRI、WKL、FactSet 為 {_tr(K, tri)}；"
+            f"β 由偏低的 0.27 改為 0.9 為 {_tr(K, bt)}。")
+
+
 C = dict(
     dir="software_ai",
     name='RELX',
@@ -8,16 +88,16 @@ C = dict(
     eps_fx=("Val", "匯率 FX_GBPUSD", "英鎊兌美元匯率", "；1 ADR＝1 股"),
     mu="百萬英鎊",
     gaap="IFRS（報表幣別英鎊；目標價以美元 ADR 計）",
-    lede="基礎營收成長約 7%，但模型認為 GenAI 加價補不回通用模型替代；兩法都低於現價，評等是貼近放空邊界的中立。",
-    thesis="RELX 位在垂直軟體與專業資訊次產業，本庫判斷 AI 方向為「分歧」。情境 B 的 FY2032 AI 淨效果為 −0.29 十億英鎊（營收增量 0.40 − 替代侵蝕 0.61 − 推論成本 0.08）。市場把專有內容與 Legal AI 採用當護城河定價（推論）：現價隱含 FY2032 營業利益率 45.3%，情境 B 為 33.0%。現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法同向低於現價；相對倍數取歷史 PS 讀數 0.62，是同業比較低於現價的主因。上檔 {up} 承重在相對倍數、替代率，以及每 1,000 美元 GenAI 營收的年 token 量 30 百萬 [Assumed]。",
-    core="通用模型與 AI 法律工具的替代，會不會快過 Lexis+ 與 STM AI 產品帶來的加價？",
-    rate_note="上檔 {up}：現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法同向；樂觀 {upA}、保守 {upC}，保守情境落在放空。{nsens} 項敏感度中有 {nfl} 項改變評等，{fl_sum}。",
-    why="情境 B FY2026E 營收 9,975 百萬英鎊，之後每年約 5–6% 成長，營業利益率由 32.2% 緩升到 FY2031E 32.9%；AI 暴露三分部 FY2027E 年增 6.8%。營運穩健，但要到現價隱含的利潤率需要大幅擴張，模型沒有這條路。",
-    evid="2026-10-22 交易更新（公司公告）：前九個月基礎營收成長 7%（Risk 8%、STM 6%、Legal 10%、Exhibitions 4%）；CFO 稱 Legal AI 美國採用逾 50%、token 成本不到成本基礎 1%（Interested-party）。2026 年買回 22.5 億英鎊已完成。",
-    risk="風險在兩側：同業 P/S 或相對倍數回升，同業比較腿就上修，相對倍數取 1.00 的對照案接近現價；相對倍數再低一點則降為放空。英鎊報表、美元 ADR 計價，匯率直接影響目標價；淨債務／EBITDA 2.3 倍。",
-    watch="FY2026 全年業績（2027-02-11）：Legal 基礎營收成長是否連兩期低於 8%、Lexis+ 含 Protégé 的採用比例、STM AI 產品是否帶來營收、2027 年買回規模，以及每週換價後同業中位 P/S 的變化。",
-    pend=["公司不揭露客戶或席位數、GenAI 占 ACV 比例與推論成本；客戶指數、年費溢價、暴露係數與 token 量為 Assumed。",
-          "股數與淨債務取 2026-06-30 半年報，之後的買回未計；英國 10 年期公債殖利率為自取，日期 2026-12-04 逾期。",
-          "PSG 讀數取不到，相對倍數只用 PS 讀數。"],
+    lede=lambda K: "基礎營收成長約 7%，AI 加價與替代大致相抵；目標價低於現價，是因為模型假設它回到對同業的歷史折價，終值也採保守算法。評等{rate}，但離放空界線不遠。".format(**K.V),
+    thesis=_thesis,
+    core="RELX 對同業的估值折價，會維持在現在的水準，還是回到過去 20 季的歷史中位？",
+    rate_note=_rate_note,
+    why=_why,
+    evid="2026-10-22 交易更新（公司公告）：前九個月基礎營收成長 7%（Risk 8%、STM 6%、Legal 10%、Exhibitions 4%）。財務長稱 token 成本不到成本基礎 1%（Interested-party）。2026 年 22.5 億英鎊買回已完成，2027 年初再買 2.5 億英鎊。",
+    risk=_risk,
+    watch="FY2026 全年業績（2027-02-11）與每週換價。Legal 基礎營收成長連兩期低於 8%，歷史折價就有理由維持，評等應往放空修；維持兩位數，折價收斂的理由增加，評等往上修。另看 2027 年買回規模。",
+    pend=["公司不揭露客戶或席位數、GenAI 占年度合約價值的比例與推論成本；客戶指數、年費溢價、暴露係數與 token 量為 Assumed。",
+          "公司只說多數借款以美元與歐元計價，沒有揭露比例；模型把淨債務全數隨美元重估（Assumed，區間 50% 到 100%），方向偏保守。",
+          "英國 10 年期公債殖利率為 2026-12-04 的值，已逾期。",
+          "Thomson Reuters、Wolters Kluwer 這類內容同業只有半年資料，相對倍數的歷史讀數因此有季別不一致；規格沒有訂處理方式，尚未改。"],
 )
-
