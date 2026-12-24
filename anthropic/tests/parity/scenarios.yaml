@@ -268,11 +268,11 @@ scenarios:
     inputs: {"INP_254": 0.01, "INP_255": 1.6}
   - id: kh_val_comp_nol
     description: v0.2.0 Val：Comparable 不調整（INP_264 → 0）、NOL 無限（INP_246 → 1）、延伸期 2033 年增 15%（INP_249）
-    inputs: {"INP_264": 0, "INP_246": 1, "INP_249": 0.15}
+    inputs: {"INP_316": 0, "INP_264": 0, "INP_246": 1, "INP_249": 0.15}
   # ── v0.3.0：營收改用三種方法的中位數、成本隨營收放大、最終招股說明書、倍數口徑
   - id: la_v030_off
     description: v0.3.0 全部關閉（回到 v0.2.6 的營收、成本、IPO、訂閱口徑）
-    inputs: {"INP_288": 0, "INP_291": 0, "INP_292": 0, "INP_243": 0, "INP_244": 74, "INP_030": 3, "INP_040": 3}
+    inputs: {"INP_288": 0, "INP_291": 0, "INP_292": 0, "INP_243": 0, "INP_244": 74, "INP_030": 3, "INP_040": 3, "INP_316": 0}
     expect_err: [inp_order]     # 舊值落在新的低／高區間外
   - id: lb_rev_hi
     description: 三種方法都取高端 → 中位數（情境 A 的營收）
@@ -283,6 +283,6 @@ scenarios:
   - id: ld_comp_floor_hi
     description: 算力成本占營收下限 50% → 60%
     inputs: {"INP_309": 0.6}
-  - id: le_mult_consistent
-    description: 同業倍數改用一致口徑（每家自己的 EV ÷ 自由現金流）
-    inputs: {"INP_316": 1}
+  - id: le_mult_old
+    description: 同業倍數改回 v0.3.0 算法（營收倍數中位數 × 調整係數）
+    inputs: {"INP_316": 0}
