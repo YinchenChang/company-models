@@ -31,8 +31,47 @@ def recon_googl(k):
     return out
 
 
+def extra_msft(k, D):
+    """2026-12-25 修正版：頁首與重點觀察用的公司專屬句子（數字全部讀模型）。"""
+    N, r, U, f = k.N, k.r, D["U"], fmt
+    ai, tot = N("重點", "分部加總企業價值：AI 模組（基準）", "Val", f"C{r('Val', 'EV：AI 基礎設施模組')}"), N("重點", "分部加總企業價值合計（基準）", "Val", f"C{r('Val', '分部加總 EV')}")
+    nonai = k.calc("重點", "非 AI 本業占分部加總企業價值", 1 - ai / tot, "1 − AI 模組 ÷ 合計")
+    hi, lo = N("重點", "Copilot 每年新增座席多一半的加權目標價", "Sens", f"C{r('Sens', 'Copilot 座席淨增 +50%')}"), N("重點", "Copilot 每年新增座席少一半的加權目標價", "Sens", f"C{r('Sens', 'Copilot 座席淨增 −50%')}")
+    own = N("重點", "非 AI 各線改用 Microsoft 自身倍數的加權目標價", "Sens", f"C{r('Sens', '非 AI 各線改用 Microsoft 自身倍數')}")
+    ant, apx = N("重點", "Anthropic 持股價值（扣折價）", "In", f"E{r('In', 'ant_v', exact=True)}"), N("重點", "Anthropic 股價", "In", f"E{r('In', 'ant_px', exact=True)}")
+    x, w = N("重點", "AI 增量報酬率 FY2029（基準）", "Thesis", f"H{r('Thesis', 'AI 增量 ROIC（評價口徑', nth=1)}"), D["wacc"]
+    why = (f"<b>為什麼{D['rate']}：撐住目標價的是本業，不是 AI。</b>分部加總的企業價值有 {pct(nonai, 0)} 來自 Office 訂閱、一般雲端、授權等非 AI 業務；AI 投資在 FY2029 的報酬率 {pct(x, 1)}，還低於資金成本 {pct(w, 1)}。"
+           f"Copilot 每年新增座席多一半或少一半，目標價是 {f(hi, 0)} 或 {f(lo, 0)} {UN}：方向一致，但影響不大。")
+    return dict(why=why, own=f"非 AI 業務全部改用 Microsoft 自己的倍數是 {f(own, 0)} {UN}（{rating(U(own))}）。", ant=f"持有的 Anthropic 以 {f(apx, 2)} {UN}市價計、折價 20%，約 {f(ant, 0)} {MU}；公司沒有公布股數，這是估計。",
+                event="沒有查到已簽約、會改變股數或業務範圍的併購或分割。",
+                watch="Azure 年增率（公司指引下一季 49–50%）、Windows 是否如公司所說續減三成多、Copilot 付費座席、資本支出指引。",
+                cons="共識是 10 月財報前的數字")
+
+
+def extra_amzn(k, D):
+    N, r, U, f = k.N, k.r, D["U"], fmt
+    top = max(j for j in range(1, 400) if str(k.idx["Val"].get(j, {}).get("A", "")).startswith("Val｜情境 B"))
+    v = lambda nm, lab: N("重點", nm, "Val", f"C{r('Val', lab, after=top)}")
+    ai, aws, ads, rt, tot = v("分部加總企業價值：AWS AI（基準）", "AWS AI：採用 EV"), v("分部加總企業價值：AWS 其他（基準）", "AWS 其他（非 AI 雲端）：EV"), v("分部加總企業價值：廣告（基準）", "廣告：EV"), v("分部加總企業價值：零售本業（基準）", "零售本業"), v("分部加總企業價值合計（基準）", "分部 EV 合計")
+    nonai = k.calc("重點", "非 AI 業務占分部加總企業價值", 1 - ai / tot, "1 − AWS AI ÷ 合計")
+    s = lambda nm, lab: N("重點", nm, "Sens", f"D{r('Sens', lab)}")
+    old = s("AWS 其他起點改回 2025 年增率的加權目標價", "AWS 其他成長起點改回")
+    own = s("Anthropic 改用本專案目標價的加權目標價", "Anthropic 改用本專案自己的目標價")
+    ant, apx = N("重點", "Anthropic 持股價值（扣折價）", "In", f"E{r('In', 'ant_v', exact=True)}"), N("重點", "Anthropic 股價", "In", f"E{r('In', 'ant_px', exact=True)}")
+    sh = N("重點", "稀釋股數", "In", f"E{r('In', 'sh_val', exact=True)}")
+    ps = k.calc("重點", "每股含的 Anthropic 持股價值", ant / sh, "持股價值 ÷ 稀釋股數")
+    j = r("Recon", "AWS 年增 FY2027"); g27 = N("重點", "AWS 2027 年增（基準）", "Recon", f"D{j}")
+    j = r("Recon", "AWS 年增 FY2028"); g28 = N("重點", "AWS 2028 年增（基準）", "Recon", f"D{j}")
+    why = (f"<b>為什麼{D['rate']}：撐住目標價的是零售、廣告與一般雲端，不是 AI。</b>這三塊占分部加總企業價值 {pct(nonai, 0)}。AWS 2027、2028 年成長模型用 {pct(g27, 0)}、{pct(g28, 0)}，低於公司說的「兩年都 40% 以上」，是刻意保守。"
+           f"AWS 其他的成長起點若改回舊寫法，目標價是 {f(old, 0)} {UN}（{rating(U(old))}）。")
+    return dict(why=why, own="", ant=f"持有的 Anthropic 34.8 億股以 {f(apx, 2)} {UN}市價計、折價 20%（鎖定到 2027 年 11 月，處分要繳稅），約 {f(ant, 0)} {MU}，每股約 {f(ps, 0)} {UN}；改用本專案自己的 Anthropic 目標價，目標價是 {f(own, 0)} {UN}（{rating(U(own))}）。",
+                event="已簽約收購 Globalstar（約 109 億美元，預計 2027 年完成），模型沒有計入。",
+                watch="AWS 成長能不能守在三成以上、第四季營業利益（公司指引 285–335 億美元）、資本支出指引、Anthropic 股價。",
+                cons="共識是 10 月財報後的數字")
+
+
 CFG = {
-    "amzn": dict(P="Amazon", glob="amazon/dist/*Amazon個股模型_v*.xlsx", code="AMZN", title="Amazon（AMZN）", fy=False, eps_lab="EPS（財報口徑", sens=("D", "E"),
+    "amzn": dict(extra=extra_amzn, P="Amazon", glob="amazon/dist/*Amazon個股模型_v*.xlsx", code="AMZN", title="Amazon（AMZN）", fy=False, eps_lab="EPS（財報口徑", sens=("D", "E"),
                  tpS="情境目標價（DCF 50%＋分部加總 50%", dcfS="DCF 情境價值推到 12 個月後", sotpS="Comparable（分部加總）情境價值", term="永續價值占 DCF 企業價值", wts=("In", "情境權重 {}（", "B", "E"), wacc="WACC／ke／g",
                  r1=("Val", "讀法 1：加權目標價", "B"), vol=[("量：AI 容量新增速度低案", "MW 速度乘數（三情境同乘）：低"), ("量：AI 容量新增速度高案", "MW 速度乘數（三情境同乘）：高")],
                  seg_sheet="PL", seg=[("北美零售", "North America"), ("國際零售", "International"), ("AWS 的 AI", "AWS AI（命題子列）"), ("AWS 其他", "AWS 其他")], ai=("AWS 的 AI", "AWS AI（命題子列）"),
@@ -41,7 +80,7 @@ CFG = {
                  seg_note="AWS 的 AI 是模型的命題子列（在役 AI 容量 × 每單位容量年收入），不是公司揭露的分部；AWS 其他＝AWS 減去它。",
                  inval="AWS 的 AI 營收與營業利益率、每單位 AI 容量的租金相對持有成本的倍數、資本支出指引、零售本業利益率。",
                  limits=["AWS 的 AI 營收、在役 AI 容量與對外出租比例是模型推估，公司沒有這樣揭露。", "自用 AI 的價值是判斷（基準假設價值中性）。", "2026 年淨利含業外的持股評價利益（模型預測期設為 0），2027 年每股盈餘因此比 2026 年低。"]),
-    "msft": dict(P="Microsoft", glob="microsoft/dist/*Microsoft個股模型_v*.xlsx", code="MSFT", title="Microsoft（MSFT）", fy=True, eps_lab="EPS（財報口徑", sens=("C", "E"),
+    "msft": dict(extra=extra_msft, P="Microsoft", glob="microsoft/dist/*Microsoft個股模型_v*.xlsx", code="MSFT", title="Microsoft（MSFT）", fy=True, eps_lab="EPS（財報口徑", sens=("C", "E"),
                  tpS="情境目標價（DCF 50%＋SOTP 50%）", dcfS="DCF 情境價值推到 12 個月後", sotpS="分部加總每股價值（目標價時點）", term="永續價值占比", wts=("In", "情境權重 {}", "B", "E"), wacc="WACC／永續成長率",
                  r1=("Sens", "讀法 1（自用 AI 只計成本）", "C"), vol=[("量：AI 容量只照可辨識站點的速度新增", "MW 速度：Epoch 可辨識站點"), ("量：AI 容量新增速度 +20%", "MW 速度 +20%")],
                  seg_sheet="Seg", seg=[("Azure 的 AI", "Azure AI（命題子列）"), ("Azure 其他", "Azure 其他"), ("Microsoft 365 雲端", "Microsoft 365 cloud")], ai=("Azure 的 AI", "Azure AI（命題子列）"),
@@ -49,7 +88,7 @@ CFG = {
                  biz="AI 能否同時在 Azure（出租算力）與 Microsoft 365（Copilot 應用）變現，撐得起大幅增加的資本支出",
                  seg_note="Azure 的 AI 是模型的命題子列，不是公司揭露的分部。",
                  inval="Azure 的 AI 營收、AI 增量報酬相對資金成本、資本支出指引、買回庫藏股是否放慢。",
-                 limits=["Azure 的 AI 營收、Copilot 營收與 AI 容量是模型推估，公司沒有這樣揭露。", "自用 AI 的價值是判斷（基準假設價值中性）；只計成本時目標價低很多。", "持有的 OpenAI 股權按模型設定的估值與比例計入。"]),
+                 limits=["Azure 的 AI 營收、Copilot 營收與 AI 容量是模型推估，公司沒有這樣揭露。", "自用 AI 的價值是判斷（基準假設價值中性）；只計成本時目標價低很多。", "持有的 OpenAI 股權按模型設定的估值與比例計入；Anthropic 股數公司沒有公布，是用帳面推估。"]),
     "googl": dict(P="Alphabet", glob="alphabet/dist/*Alphabet個股模型_v*.xlsx", code="GOOGL", title="Alphabet（GOOGL）", fy=False, eps_lab="EPS（GAAP 稀釋", sens=("D", "E"),
                   tpS="情境目標價（A／B／C", dcfS="DCF 情境價值推到 12 個月後（主值）", sotpS="分部加總每股價值（主值", term="DCF 終值占 EV", wts=("In", "情境權重 {}", "B", "E"), wacc="WACC（＋wacc_adj",
                   r1=("Val", "讀法 1（自用 AI 只計成本）：目標價", "B"), vol=[("量：AI 容量新增速度低案", "AI MW 新增速度：低"), ("量：AI 容量新增速度高案", "AI MW 新增速度：高")],
@@ -181,6 +220,10 @@ def build(key, argv):
     j27c = YCF.index(2027)
     pe27 = calc("表1", f"現價 ÷ FY2027 每股盈餘（基準）", px / e[YE.index(2027)], "現價 ÷ PL 情境 B 每股盈餘")
 
+    if c.get("extra"): calc("橫幅", "現價", px, "＝現價（模型用）；fix_finish.py 讀這一列")
+    X = c["extra"](k, dict(U=U, rate=rate, wacc=wacc)) if c.get("extra") else None    # 2026-12-25 修正版（Microsoft、Amazon）的公司專屬句子
+    r1_txt = f"拿掉「自用 AI 的價值等於成本」這項，目標價是 {fmt(tp_r1, 0)} {UN}，" + (f"會變{rating(U(tp_r1))}" if rating(U(tp_r1)) != rate else f"仍是{rate}")
+
     # ───────── 1 命題 ─────────
     thesis = S("表1", "模型命題（原文）", "README", f"A{r('README', '命題：')}").split("：", 1)[1]
     core = S("表1", "核心問題（原文）", "README", f"A{r('README', '核心問題：')}").split("：", 1)[1]
@@ -215,7 +258,7 @@ def build(key, argv):
 
     # ───────── 2 估值 ─────────
     c2 = card("c2", "圖 2", "四個目標價對現價，各在哪裡？",
-              f"現金流折現 {fmt(tp_dcf, 0)}、分部加總 {fmt(tp_sotp, 0)}，各半得 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>。市場共識目標價 {fmt(tp_cons, 0)} {UN}是模型的 {fmt(calc('圖2', '共識目標價 ÷ 模型', tp_cons / tp, '市場共識目標價 ÷ 加權目標價'), 2)} 倍（資料日期與現價日不同，粗略對照）。",
+              f"現金流折現 {fmt(tp_dcf, 0)}、分部加總 {fmt(tp_sotp, 0)}，各半得 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>。市場共識目標價 {fmt(tp_cons, 0)} {UN}是模型的 {fmt(calc('圖2', '共識目標價 ÷ 模型', tp_cons / tp, '市場共識目標價 ÷ 加權目標價'), 2)} 倍（{X['cons'] if X else '資料日期與現價日不同'}，粗略對照）。",
               hbar_chart([("現金流折現", tp_dcf), ("分部加總", tp_sotp), ("加權目標價", tp), ("市場共識目標價", tp_cons)], UN, colors=[C[0], C[0], RCOL[rate], "#9aa0a6"], ref=(px, f"現價 {fmt(px, 2)}"), ml=220),
               f"目標價是模型目標日的價值。現金流折現：折現率 {pct(wacc, 1)}，扣掉資本支出後的自由現金流折現，再推到目標日。分部加總：多數事業用同業倍數，AI 那一塊模型另外算（用自身的現金流折現，見模型估值頁）。兩個方法各 {pct(w_dcf, 0)} 是假設。", "Val 結論各列；In 權重。")
     t2 = tcard("t2", "表 2", "三個情境各值多少？",
@@ -335,7 +378,7 @@ def build(key, argv):
     for nm, mv, cv in rc_:
         d = calc("表6", f"{nm} 模型 ÷ 共識 − 1", mv / cv - 1, "模型基準 ÷ 共識 − 1")
         rows6.append([nm, fmt(mv, 2 if "每股" in nm else 0), fmt(cv, 2 if "每股" in nm else 0), f"模型{'高' if d > 0 else '低'} {pct(abs(d), 0)}"])
-    rows6.append(["加權目標價 對 市場共識目標價", f"{fmt(tp, 0)} {UN}", f"{fmt(tp_cons, 0)} {UN}", "資料日期與現價日不同，粗略對照"])
+    rows6.append(["加權目標價 對 市場共識目標價", f"{fmt(tp, 0)} {UN}", f"{fmt(tp_cons, 0)} {UN}", (X["cons"] if X else "資料日期與現價日不同") + "，粗略對照"])
     d_eps27 = rc_[1][1] / rc_[1][2] - 1; d_eps28 = rc_[3][1] / rc_[3][2] - 1
     t6 = tcard("t7", "表 6", "模型和市場共識對得起來嗎？",
                f"營收接近、獲利較低：{rows6[0][0]}{rows6[0][3]}；{rows6[1][0]}{rows6[1][3]}，{rows6[3][0]}{rows6[3][3]}。" if abs(rc_[0][1] / rc_[0][2] - 1) < 0.03 and d_eps28 < -0.03 else f"{rows6[0][0]}{rows6[0][3]}；{rows6[1][0]}{rows6[1][3]}，{rows6[3][0]}{rows6[3][3]}。",
@@ -353,23 +396,36 @@ def build(key, argv):
         f"<b>自用 AI 的價值。</b>基準假設價值中性；只計成本是 {fmt(tp_r1, 0)} {UN}（{rating(U(tp_r1))}）。這是判斷題，尚未決定。預設：維持。",
         "<b>量的對照。</b>Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。",
         ] + ([] if not px2 else [f"<b>股價日期。</b>模型用 {px_date} 的股價，最新是 {fmt(px2, 2)} {UN}（{px2_date}）。預設：下次更新時換價。"]), cls="pend")
+    if X:
+        assert "這是判斷題，尚未決定。預設：維持。" in pend
+        pend = pend.replace("這是判斷題，尚未決定。預設：維持。", "這是判斷題，沒有公司揭露可以驗證；本專案已決定以價值中性為主值，本頁頁首並列另一種讀法。")
     limits = box("模型的已知限制", c["limits"] + ["市場共識數字的日期與現價日不同，只作對照。"])
     sec9 = sec("s9", "9　資料狀態") + t7 + inval + pend + limits
 
     # ───────── 橫幅、重點觀察 ─────────
     banner = (f"<p>{P} 現價 {fmt(px, 2)} {UN}（{px_date}" + (f"；最新 {fmt(px2, 2)}" if px2 else "") + f"），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}。現金流折現 {fmt(tp_dcf, 0)}、分部加總 {fmt(tp_sotp, 0)}。"
               + ("AI 容量建得快或慢都不改變評等。" if vol_same else "AI 容量的新增速度會影響評等。") + (f"只把分母換成最新收盤是 {spct(up2)}（目標價未隨新股價重算，不構成評等變更）。" if px2 and rate2 != rate else "") + f"{gate_span} 自由現金流扣股利 {fmt(gate[1], 0)} {MU}。</p>")
+    if X:
+        same = rating(U(tp_dcf)) == rating(U(tp_sotp))
+        banner = (f"<p>{P} 現價 {fmt(px, 2)} {UN}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}。<b>{r1_txt}。</b>"
+                  f"兩種估值方法{'一致' if same else '不一致'}：只看現金流折現 {fmt(tp_dcf, 0)}（{rating(U(tp_dcf))}），只看同業倍數 {fmt(tp_sotp, 0)}（{rating(U(tp_sotp))}）。{X['event']}</p>")
     assert textlen(banner) <= 200, textlen(banner)
     obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，相對現價 {spct(up)}" + (f"；只把分母換成最新收盤 {fmt(px2, 2)} {UN}是 {spct(up2)}" + (f"（照門檻是{rate2}，但目標價是用舊股價與同業報價算的，沒有隨新股價重算，所以不構成評等變更）。" if rate2 != rate else "。") if px2 else "。") + edge_txt,
            f"<b>為什麼{'看多' if up > 0.25 else '看空' if up < -0.25 else '中立'}：</b>現價{pos0}，分部加總{sotp_side}現價；兩法各半是 {spct(up)}，{rate}。只看現金流折現、基準情境，現價要成立，{YP}2028–{YP}2032 等效營業利益率要由模型的 {pct(mm_, 1)} 變成 {pct(im, 1)}，或營收是模型的 {fmt(ir, 2)} 倍。",
            f"<b>方法決定高低。</b>現金流折現 {fmt(tp_dcf, 0)}（{rating(U(tp_dcf))}）、分部加總 {fmt(tp_sotp, 0)} {UN}（{rating(U(tp_sotp))}）；自用 AI 只計成本是 {fmt(tp_r1, 0)} {UN}（{rating(U(tp_r1))}）。",
            f"<b>資本支出。</b>基準情境 {yl(2027)} {fmt(capex[j27c], 0)} {MU}，是營運現金流的 {pct(cx_ocf[j27c], 0)}；{gate_span} 自由現金流扣股利合計 {fmt(gate[1], 0)} {MU}。",
            "<b>最需要觀察：</b>資本支出占營運現金流的比率、雲端營收成長與營業利益率、自用 AI 有沒有帶來可辨認的營收（廣告、訂閱）。" + ("AI 容量新增速度換了評等不變。" if vol_same else "AI 容量新增速度會影響評等（圖 1b）。")]
+    if X:
+        obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，相對現價 {spct(up)}。{edge_txt}{r1_txt}。", X["why"],
+               f"<b>兩種估值方法{'一致' if same else '不一致'}。</b>只看現金流折現 {fmt(tp_dcf, 0)} {UN}（{rating(U(tp_dcf))}），只看同業倍數 {fmt(tp_sotp, 0)} {UN}（{rating(U(tp_sotp))}）；模型沒有替同業倍數另做相對調整，所以只有這兩個數字。{X['own']}現金流折現把資本支出全部扣掉，同業倍數用折舊前獲利、看不到這筆支出，所以前者低、後者高。",
+               f"<b>資本支出與持股。</b>{yl(2027)} 資本支出 {fmt(capex[j27c], 0)} {MU}，是營運現金流的 {pct(cx_ocf[j27c], 0)}；{gate_span} 自由現金流扣股利合計 {fmt(gate[1], 0)} {MU}。{X['ant']}",
+               f"<b>最需要觀察：</b>{X['watch']}"]
     assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
     tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤" + (f"；最新 {fmt(px2, 2)}" if px2 else "")), ("加權目標價", fmt(tp, 0), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, spct(calc("橫幅", "現金流折現相對現價", U(tp_dcf), "現金流折現目標價 ÷ 現價 − 1"), 0)),
              ("分部加總", fmt(tp_sotp, 0), UN, spct(calc("橫幅", "分部加總相對現價", U(tp_sotp), "分部加總目標價 ÷ 現價 − 1"), 0)), ("自用 AI 只計成本", fmt(tp_r1, 0), UN, rating(U(tp_r1))), ("五年自由現金流扣股利", fmt(gate[1], 0), MU, f"基準情境 {gate_span}（收支關卡）")]
     navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
     sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：美元" + ("；會計年度到 6 月底" if c["fy"] else "")
+    if X: sub = sub.replace("個股閱讀頁 v2.0", "個股閱讀頁 v1.0", 1)    # fix_finish.py 會換成 fix_notes 的版本
     foot = (f"資料：{k.wb.rel}（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
             "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
     out = page(f"{c['title']}個股閱讀頁", sub, rate, banner, tiles, obs, navs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot)

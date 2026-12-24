@@ -60,6 +60,22 @@
    "anchor_close": 484.519989
   },
   {
+   "sheet": "In",
+   "cell": "E102",
+   "kind": "value",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "In",
+   "cell": "H102",
+   "kind": "note",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
    "sheet": "README",
    "cell": "A72",
    "kind": "date",
