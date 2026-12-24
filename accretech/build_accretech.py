@@ -1256,5 +1256,9 @@ print(px1120_post.apply(wb))
 # v0.3.9（2026-12-07，Gemini G-A01 第 08 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='依規格 3a 補入（Gemini G-A01 第 08 批 OBS-B08-02）——(1) 非營業投資 0 → 4.307 十億日圓：2026年3月期 決算補足資料 投資有価証券 2026-03-31 帳面值（中間期未單列，不推估）；(2) 租賃負債 0 → 0.412：同資料 リース債務 流動 261＋固定 151 百萬日圓。以 12 月 4 日收盤計加權目標價 10,278.14 → 10,333.15，中立不變；同版修正（2026-12-07 獨立核對，規格 3a）：期間股利 dps_tgt 由 2027年3月期 年間配當予想 316 円改為最近已發放年度 2026年3月期 配当金総額 10,682 百萬円（每股 111＋151＝262 円；2026年3月期決算短信 p.1）÷ 股數（約 263 円）。同版修正後以 12 月 4 日收盤計加權目標價 10,333.15 → 10,359.57，中立不變', short='非營業投資與租賃負債依規格 3a 補入（Gemini G-A01 第 08 批）'))
+# ---------------- v0.3.10（2026-12-25）：上游重建（設備市場 v0.2、2029 年保守顆數係數 0.512）；觀察名單，股價與同業倍數凍結不換 ----------------
+_c = next((c for row in wb["Val"].iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith("現價＝In 頁 px（2026-11-20 收盤")), None)
+if _c is not None: _c.value = "現價＝In 頁 px（收盤日見 In 頁）"   # 原寫死 2026-11-20 收盤 11,185
+print(_vn.apply(wb, prev='v0.3.9', ver='v0.3.10', built="2026-12-25", note='上游重建——設備市場模型 v0.2（2027 年設備支出上修、三情境不再相同）與 2029 年保守顆數係數 0.60 → 0.512；本模型的輸入、公式、股價與同業倍數都沒有改（觀察名單，價格凍結在 12 月 18 日）。加權目標價 10,468 → 11,060，中立不變；同版更正 Val 頁一處寫死的現價日期', short='上游重建（設備市場 v0.2、2029 年保守顆數係數），中立不變'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "accretech")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
