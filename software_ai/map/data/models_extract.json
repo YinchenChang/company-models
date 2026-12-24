@@ -2018,25 +2018,25 @@
    },
    "ccy": "KRW",
    "dcf": {
-    "value": 253324.797003284,
+    "value": 253520.231332669,
     "cell": "Val!B6",
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 151062.385973625,
+    "value": 151722.123405903,
     "cell": "Val!B7",
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 202193.591488455,
+    "value": 202621.177369286,
     "cell": "Val!B8",
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.289499945717186,
+    "value": 0.292226896487793,
     "cell": "Val!B11",
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
     "label": "上檔空間：加權目標價"
@@ -2065,9 +2065,9 @@
    },
    "scen": {
     "values": [
-     212264.258570645,
-     203212.885975713,
-     190084.335431749
+     212740.498065691,
+     203645.391938887,
+     190453.427533678
     ],
     "cells": [
      "Val!B110",
@@ -2078,7 +2078,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 280838.742713962,
+    "value": 281165.485108818,
     "cell": "Recon!B39",
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
     "label": "DCF 目標價（股票薪酬加回，情境加權）"
@@ -2178,19 +2178,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 641.568105978797,
+    "value": 644.179446504029,
     "cell": "Val!B7",
     "file": "software_ai/lycorp/dist/20261224_LY個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 716.077235878602,
+    "value": 717.382906141218,
     "cell": "Val!B8",
     "file": "software_ai/lycorp/dist/20261224_LY個股模型_v0.4.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.342728768031778,
+    "value": 0.34517705284707,
     "cell": "Val!B11",
     "file": "software_ai/lycorp/dist/20261224_LY個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
@@ -2224,9 +2224,9 @@
    },
    "scen": {
     "values": [
-     756.969501508267,
-     716.634544902316,
-     674.070352201508
+     758.294330534201,
+     717.940754436259,
+     675.355785158153
     ],
     "cells": [
      "Val!B79",
@@ -3088,19 +3088,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 33170.2392149538,
+    "value": 33770.8794253312,
     "cell": "Val!B7",
     "file": "software_ai/kakao/dist/20261224_Kakao個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 34550.5662649673,
+    "value": 34850.886370156,
     "cell": "Val!B8",
     "file": "software_ai/kakao/dist/20261224_Kakao個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.125425611236719,
+    "value": 0.135208025086515,
     "cell": "Val!B11",
     "file": "software_ai/kakao/dist/20261224_Kakao個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3134,9 +3134,9 @@
    },
    "scen": {
     "values": [
-     34863.7451915025,
-     34622.1697002947,
-     34094.1804677772
+     35165.0356387655,
+     34922.5774195454,
+     34393.3550027676
     ],
     "cells": [
      "Val!B97",
@@ -3246,19 +3246,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 1111.33321906705,
+    "value": 1122.80101030189,
     "cell": "Val!B7",
     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（分部 P/S 加總，情境加權）"
    },
    "tp": {
-    "value": 1482.31766546343,
+    "value": 1488.05156108085,
     "cell": "Val!B8",
     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.186803575230925,
+    "value": 0.191394364356162,
     "cell": "Val!B11",
     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3292,9 +3292,9 @@
    },
    "scen": {
     "values": [
-     1539.63191788014,
-     1486.27904196774,
-     1417.08066003808
+     1545.39866152864,
+     1492.01758783102,
+     1422.7724071327
     ],
     "cells": [
      "Val!B86",
@@ -6301,31 +6301,31 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 272.589968327004,
+    "value": 248.220329365992,
     "cell": "Val!B7",
     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 455.290186938189,
+    "value": 443.105367457682,
     "cell": "Val!B8",
     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.262590624965737,
+    "value": 0.228800222087856,
     "cell": "Val!B11",
     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
-    "value": "買進",
+    "value": "中立",
     "cell": "Val!B14",
     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx",
     "label": "估值評等（依加權目標價上檔空間）"
    },
    "rec": {
-    "value": "買進",
+    "value": "中立",
     "cell": "Val!B17",
     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx",
     "label": "投資建議"
@@ -6347,9 +6347,9 @@
    },
    "scen": {
     "values": [
-     489.546538264323,
-     457.740744344231,
-     416.132720799971
+     477.318389097468,
+     445.553325572017,
+     403.996429589227
     ],
     "cells": [
      "Val!B104",

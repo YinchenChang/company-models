@@ -281,7 +281,7 @@ for _k, _lab, _v, _tag, _src, _nt in (
         ("gn_wb", "微博", 0.0075, "Interested-party", "賣方共識 2027 年 1.76 對 2026 年 1.75 十億美元，17 位：https://finance.yahoo.com/quote/WB/analysis/（2026-11-11 頁面）", "低於 2%，不列入中位"),
         ("gn_ks", "快手", 128827.621 / 136057.343 - 1, "Derived", "本庫模型 software_ai/kuaishou PL!G73 ÷ F73 − 1（情境 B）", "負成長，不列入中位")):
     inp(_k, f"同業 2027 年營收年增：{_lab}", "%", None, _v, None, _tag, _src, _nt, "0.0%")
-inp("gn_peer", "同業 2027 年營收年增中位（低於 2% 者不列入，九家取七家）", "%", None, "=MEDIAN(@gn_goog@,@gn_meta@,@gn_naver@,@gn_kakao@,@gn_nexon@,@gn_bidu@,@gn_ttwo@)", None, "Derived", "上列七家", "規格第 5 節第 4 條；九家都取得，過半數", "0.0%")
+inp("gn_peer", "同業 2027 年營收年增中位（剔除一次性跳升與低於 2% 者，九家取六家）", "%", None, "=MEDIAN(@gn_goog@,@gn_meta@,@gn_naver@,@gn_kakao@,@gn_nexon@,@gn_bidu@)", None, "Derived", "上列九家去掉 Take-Two、微博、快手", "規格第 5 節第 4 條；九家都取得，過半數", "0.0%")
 inp("gn_co", "本公司 2027 年營收年增（情境 B；與 DCF 同一條營收路徑）", "%", None, "=PL!G81/PL!F81-1", None, "Derived", "PL 頁情境 B 合併營收 FY2027 ÷ FY2026 − 1", "股價基準日起 12 個月約為曆年 2027", "0.0%")
 inp("rm_psgm", "歷史相對 PSG 中位（未乘成長比）", "倍", None, RMG["psg_stats"]["median"], None, "Derived", "software_ai/data/relmult_hist/out/tencent.json：psg_stats.median", "", "0.000")
 inp("rm_psi", "PS 讀數（歷史相對 P/S 中位）", "倍", None, RMG["ps_reading"], None, "Derived", "software_ai/data/relmult_hist/out/tencent.json：ps_reading", "", "0.000")
@@ -1169,7 +1169,7 @@ _psgov = f'={I("rm_psgm")}*{I("gn_co")}/{I("gn_peer")}'
 SENS_DEF.append(("rel_adj,psg_only", "低", {"rel_adj": _psgov}, "相對倍數只用 PSG 讀數（未來四季成長比）", "rel_adj＝前瞻 PSG 讀數"))
 SENS_DEF.append(("rel_adj,one", "低", {"rel_adj": 1.0}, "相對倍數＝1.00（G16 第 3 節第 5 條診斷案）", "rel_adj＝1.000"))
 SENS_DEF.append(("rel_adj,ttm", "高", {"rel_adj": RMG["geo_base"]}, "成長比兩邊改用過去四季（原做法）", f"rel_adj＝{RMG['geo_base']:.3f}"))
-SENS_DEF.append(("gn_peer,no_gta", "低", {"gn_peer": f'=MEDIAN({I("gn_goog")},{I("gn_meta")},{I("gn_naver")},{I("gn_kakao")},{I("gn_nexon")},{I("gn_bidu")})'}, "同業成長中位剔除 Take-Two（GTA VI 一次性跳升）", "其餘六家中位"))
+SENS_DEF.append(("gn_peer,no_gta", "高", {"gn_peer": f'=MEDIAN({I("gn_goog")},{I("gn_meta")},{I("gn_naver")},{I("gn_kakao")},{I("gn_nexon")},{I("gn_bidu")},{I("gn_ttwo")})'}, "同業成長中位納入 Take-Two（含 GTA VI 一次性跳升）", "七家中位"))
 SENS_DEF.append(("gn_peer,all9", "高", {"gn_peer": f'=MEDIAN(E{INR["gn_goog"]}:E{INR["gn_ks"]})'}, "同業成長中位納入微博與快手（九家全算）", "九家中位"))
 SENS_DEF.append(("m_core,9m", "高", {"m_core": M_9M, "m_q4": M_9M}, "核心 EBITDA 利益率（含第四季）改用 2026 年前三季", f"m_core＝m_q4＝{M_9M:.3f}"))
 SENS_DEF.append(("g27,hold", "低", {"cpc_g27": HG["mkt"], "gd27_g": HG["gdom"], "gi27_g": HG["gint"], "so27_g": HG["soc"], "fb27_g": HG["fbs"]}, "FY2027 五條業務線都維持 3Q26 水準（v0.1 做法，幾乎零成長）", "五條年增＝3Q26 水準反推"))
@@ -1364,9 +1364,9 @@ put(RD, "A40", f"工作表：README／In／Q／Hist／PL／DCF／CF／Val／RevD
 put(RD, "A41", FX("歷史相對倍數（G4，PS 與 PSG，方法 v2）：相對倍數基準＝兩讀數幾何平均（超出自身歷史範圍時取邊界） ", T0(Vv("rm_geo"), "0.000"), "（PS 讀數 ", T0(Vv("rm_ps"), "0.000"), "、PSG 讀數 ", T0(Vv("rm_psg"), "0.000"),
                   "），Comparable 主腿為 P/S 口徑（G6）。兩讀數差 ", T0(Vv("rm_div"), "0%"), e(f'IF({Vv("rm_div")}>0.3,"，大於 30%","，未超過 30%")'),
                   "。原因：成長比 ", T0(Vv("rm_g"), "0.000"), "＝本公司 2027 年營收年增 ", T0(Vv("rm_cg"), "0.0%"), "（情境 B，與 DCF 相同）÷ 同業中位 ", T0(Vv("rm_pg"), "0.0%"), "。",
-                  "同業九家都有 2027 年數字：Alphabet、Meta、Naver、Kakao、Nexon、快手取本庫模型基準情境，百度、Take-Two、微博取賣方共識；微博與快手低於 2%，依共用規則不列入，中位取其餘七家。",
+                  "同業九家都有 2027 年數字：Alphabet、Meta、Naver、Kakao、Nexon、快手取本庫模型基準情境，百度、Take-Two、微博取賣方共識；微博與快手低於 2%，依共用規則不列入，Take-Two 的數字含 GTA VI 上市的一次性跳升，依規格第 5 節第 4 條剔除；中位取其餘六家。",
                   f"原做法兩邊用過去四季：本公司 {_GR['company_g']:.1%}、同業中位 {_GR['peer_median_g']:.1%}、成長比 {_GR['value']:.3f}、相對倍數 {RMG['geo_base']:.3f}，和 DCF 的 2027 年成長不一致，改列敏感度。",
-                  "同業中位剛好落在 Take-Two，它的數字含 GTA VI 上市的跳升，Sens 另列剔除與九家全算兩案。", PSO_TXT, "。"))
+                  "Sens 另列納入 Take-Two 與九家全算兩案，兩案都會變成買進。", PSO_TXT, "。"))
 put(RD, "A42", FX("DCF（股票薪酬加回）對照：每股價值 ", T0(f"Recon!C{SB['shv']}", "0.00"), " 港元（情境 B），目標價 ", T0(f"Recon!B{RCR['sbc_tp']}", "0.00"), " 港元（情境加權），標準 DCF ", T0(Vv("tpdcf"), "0.00"),
                   " 港元；股票薪酬近四季占營收 ", T0(I("sbc_pct"), "0.00%"), "（Derived；明確期最後一年同比例，低於 15%，G13 延伸期收斂不適用），主模型已計為費用，加回讀數只作對照，不進加權目標價。"))
 put(RD, "A43", FX("股數（DCF 規格第 3a 節）：股份獎勵明細取不到、且差距＜1%，基準取 3Q26 稀釋加權股數代理值 ", T0(I("sh_val"), "#,##0"), " 百萬股（應佔盈利 ÷ 每股攤薄盈利，Derived；分子另含聯營公司攤薄影響，為上界）；已發行約 ", T0(I("sh_iss"), "#,##0"), " 百萬股（媒體轉述，Interested-party）列 Sens 低案，3Q26 加權基本 ", T0(I("sh_basic"), "#,##0"), " 百萬股只作對照。同業 P/S 檔中本公司股數 8,990 百萬股（StockAnalysis）只用於計算本公司現行 P/S，不用於估值。"))
