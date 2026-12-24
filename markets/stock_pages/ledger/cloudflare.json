@@ -17,7 +17,7 @@
   "page": "Cloudflare",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Val!B16"
  },
  {
@@ -31,7 +31,7 @@
   "page": "Cloudflare",
   "fig": "估值",
   "label": "同業比較目標價",
-  "value": 363.118908962568,
+  "value": 440.889289514453,
   "source": "Val!B18"
  },
  {
@@ -45,7 +45,7 @@
   "page": "Cloudflare",
   "fig": "橫幅",
   "label": "模型投資建議",
-  "value": "強力放空",
+  "value": "放空",
   "source": "Val!B28"
  },
  {
@@ -59,35 +59,35 @@
   "page": "Cloudflare",
   "fig": "橫幅",
   "label": "上檔空間（收盤）",
-  "value": -0.5210066587088853,
+  "value": -0.42265526564430533,
   "source": "本頁計算：加權目標價 ÷ 收盤 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "橫幅",
   "label": "距最近評等邊界（百分點）",
-  "value": 2.10066526513524,
+  "value": 7.73447416570165,
   "source": "Val!B68"
  },
  {
   "page": "Cloudflare",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 199.718207798972,
+  "value": 239.962359711933,
   "source": "Val!B29"
  },
  {
   "page": "Cloudflare",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 190.311023865506,
+  "value": 229.217154410541,
   "source": "Val!C29"
  },
  {
   "page": "Cloudflare",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 177.178133855089,
+  "value": 214.662481955829,
   "source": "Val!D29"
  },
  {
@@ -115,21 +115,21 @@
   "page": "Cloudflare",
   "fig": "表2",
   "label": "情境同業比較 樂觀（A）",
-  "value": 375.64431476825,
+  "value": 456.132618594171,
   "source": "Val!B31"
  },
  {
   "page": "Cloudflare",
   "fig": "表2",
   "label": "情境同業比較 基準（B）",
-  "value": 363.311913210019,
+  "value": 441.12417430009,
   "source": "Val!C31"
  },
  {
   "page": "Cloudflare",
   "fig": "表2",
   "label": "情境同業比較 保守（C）",
-  "value": 350.207494661983,
+  "value": 425.176190863463,
   "source": "Val!D31"
  },
  {
@@ -170,22 +170,22 @@
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "同業中位股價營收比（7 家）",
-  "value": 16.4769,
+  "label": "同業中位股價營收比（6 家）",
+  "value": 17.5336157108117,
   "source": "Val!B57"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "歷史相對股價營收比（PS 讀數，歷史中位）",
-  "value": 1.89087136929461,
+  "value": 1.817977100044445,
   "source": "RelHist!B28"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "歷史相對倍數",
-  "value": 1.95367370332864,
+  "value": 2.21756510815323,
   "source": "Val!B58"
  },
  {
@@ -199,7 +199,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "Cloudflare 現行相對倍數",
-  "value": 3.1466234546547,
+  "value": 2.95698279551262,
   "source": "Val!B63"
  },
  {
@@ -241,14 +241,14 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "同業比較（相對倍數停在現況）",
-  "value": 581.9650821859381,
+  "value": 586.3247506437065,
   "source": "本頁計算：（同業比較 − 合約每股價值）× 現行相對倍數 ÷ 歷史相對倍數 ＋ 合約每股價值"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "兩法各半（相對倍數停在現況）",
-  "value": 298.8026839579533,
+  "value": 300.9825181868375,
   "source": "本頁計算：0.5 × 現金流折現 ＋ 0.5 × 上一列"
  },
  {
@@ -283,168 +283,168 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度基準加權目標價",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!D7"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：績效條件 PSU（基準不計；Sens 高案全額計入）（高案）",
-  "value": 189.327166491879,
+  "value": 228.261969436346,
   "source": "Sens!E12"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：績效條件 PSU（基準不計；Sens 高案全額計入）（高案）",
-  "value": -0.0002768558763652784,
+  "value": -1.2346126156193016e-05,
   "source": "本頁計算：Sens!E12 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：績效選擇權（基準不計；Sens 高案計入）（高案）",
-  "value": 188.250859837486,
+  "value": 228.204117390347,
   "source": "Sens!E13"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：績效選擇權（基準不計；Sens 高案計入）（高案）",
-  "value": -0.005960185387437478,
+  "value": -0.00026578883451977564,
   "source": "本頁計算：Sens!E13 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整後兩來源中位數）（低案）",
-  "value": 189.885794371677,
+  "value": 228.77098464762,
   "source": "Sens!D14"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整後兩來源中位數）（低案）",
-  "value": 0.0026729227039354875,
+  "value": 0.002217586999212484,
   "source": "本頁計算：Sens!D14 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整後兩來源中位數）（高案）",
-  "value": 188.907395429709,
+  "value": 227.792585705652,
   "source": "Sens!E14"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整後兩來源中位數）（高案）",
-  "value": -0.002493414935800242,
+  "value": -0.0020686586024846187,
   "source": "本頁計算：Sens!E14 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低案）",
-  "value": 190.992665259463,
+  "value": 229.877855535406,
   "source": "Sens!D15"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低案）",
-  "value": 0.008517643588847656,
+  "value": 0.007066652417125008,
   "source": "本頁計算：Sens!D15 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高案）",
-  "value": 188.067571717192,
+  "value": 226.952761993135,
   "source": "Sens!E15"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高案）",
-  "value": -0.006928019952841313,
+  "value": -0.005747823143214981,
   "source": "本頁計算：Sens!E15 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：永續成長率（低案）",
-  "value": 189.342890504296,
+  "value": 228.228080780239,
   "source": "Sens!D16"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（低案）",
-  "value": -0.00019382680334301128,
+  "value": -0.00016080816649111096,
   "source": "本頁計算：Sens!D16 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：永續成長率（高案）",
-  "value": 189.416913486327,
+  "value": 228.30210376227,
   "source": "Sens!E16"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（高案）",
-  "value": 0.0001970441408782886,
+  "value": 0.00016347742657862874,
   "source": "本頁計算：Sens!E16 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（Sens 用）（低案）",
-  "value": 190.720510095625,
+  "value": 229.605700371568,
   "source": "Sens!D17"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（Sens 用）（低案）",
-  "value": 0.007080555498833574,
+  "value": 0.005874374069364752,
   "source": "本頁計算：Sens!D17 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（Sens 用）（高案）",
-  "value": 188.244292256868,
+  "value": 227.12948253281,
   "source": "Sens!E17"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（Sens 用）（高案）",
-  "value": -0.005994864839237057,
+  "value": -0.004973632163012387,
   "source": "本頁計算：Sens!E17 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：RONIC 高於 WACC 的幅度（高案）",
-  "value": 189.963253351155,
+  "value": 228.848443627098,
   "source": "Sens!E18"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 高於 WACC 的幅度（高案）",
-  "value": 0.0030819370886072672,
+  "value": 0.0025569252751018734,
   "source": "本頁計算：Sens!E18 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）（高案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!E19"
  },
  {
@@ -458,21 +458,21 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：終值折現年數慣例（0＝永續價值視為最後一個預測年度年底的價值，折現年數＝評價日到（高案）",
-  "value": 189.622652022035,
+  "value": 228.507842297978,
   "source": "Sens!E20"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：終值折現年數慣例（0＝永續價值視為最後一個預測年度年底的價值，折現年數＝評價日到（高案）",
-  "value": 0.0012834258767726592,
+  "value": 0.0010647926835269939,
   "source": "本頁計算：Sens!E20 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；（低案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!D21"
  },
  {
@@ -486,1183 +486,1183 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值接 FY2032（低案）",
-  "value": 186.795094884102,
+  "value": 225.680285160044,
   "source": "Sens!D22"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值接 FY2032（低案）",
-  "value": -0.013647206448751725,
+  "value": -0.011322387868445416,
   "source": "本頁計算：Sens!D22 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營（低案）",
-  "value": 191.819250997843,
+  "value": 230.704441273786,
   "source": "Sens!D23"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營（低案）",
-  "value": 0.012882346809061085,
+  "value": 0.0106878230189964,
   "source": "本頁計算：Sens!D23 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營（高案）",
-  "value": 187.119962091428,
+  "value": 226.005152367371,
   "source": "Sens!E23"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營（高案）",
-  "value": -0.011931777691492451,
+  "value": -0.009899184532043526,
   "source": "本頁計算：Sens!E23 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 （低案）",
-  "value": 187.09322868168,
+  "value": 225.978418957623,
   "source": "Sens!D24"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 （低案）",
-  "value": -0.012072940784679909,
+  "value": -0.010016300316858517,
   "source": "本頁計算：Sens!D24 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益（高案）",
-  "value": 188.142182095676,
+  "value": 227.027372371619,
   "source": "Sens!E25"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益（高案）",
-  "value": -0.006534047320469694,
+  "value": -0.005420964238426307,
   "source": "本頁計算：Sens!E25 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金費用，Non-GAAP 營業利（低案）",
-  "value": 189.892024872338,
+  "value": 228.777215148281,
   "source": "Sens!D26"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金費用，Non-GAAP 營業利（低案）",
-  "value": 0.0027058222387761344,
+  "value": 0.0022448820574028083,
   "source": "本頁計算：Sens!D26 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金費用，Non-GAAP 營業利（高案）",
-  "value": 188.874020286808,
+  "value": 227.75921056275,
   "source": "Sens!E26"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金費用，Non-GAAP 營業利（高案）",
-  "value": -0.0026696490358230074,
+  "value": -0.00221487100453599,
   "source": "本頁計算：Sens!E26 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：延伸期資本支出占營收是否走到終值隱含再投資水準（1＝是；0＝維持 FY2032 （低案）",
-  "value": 188.304358629191,
+  "value": 227.189548905134,
   "source": "Sens!D27"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期資本支出占營收是否走到終值隱含再投資水準（1＝是；0＝維持 FY2032 （低案）",
-  "value": -0.005677690375014421,
+  "value": -0.004710488762973752,
   "source": "本頁計算：Sens!D27 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：用量型營收占 FY2026E 合併營收（低案）",
-  "value": 186.731767675425,
+  "value": 225.173927458836,
   "source": "Sens!D28"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：用量型營收占 FY2026E 合併營收（低案）",
-  "value": -0.013981599432813407,
+  "value": -0.013540678768599768,
   "source": "本頁計算：Sens!D28 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：用量型營收占 FY2026E 合併營收（高案）",
-  "value": 195.074601239601,
+  "value": 234.909142570971,
   "source": "Sens!E28"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：用量型營收占 FY2026E 合併營收（高案）",
-  "value": 0.030071897781681622,
+  "value": 0.02910810299728195,
   "source": "本頁計算：Sens!E28 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：每受保護單位模組數（低案）",
-  "value": 188.197125437638,
+  "value": 227.082315713581,
   "source": "Sens!D29"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：每受保護單位模組數（低案）",
-  "value": -0.0062439245050666115,
+  "value": -0.005180264205213447,
   "source": "本頁計算：Sens!D29 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：每受保護單位模組數（高案）",
-  "value": 189.886100082495,
+  "value": 228.771290358437,
   "source": "Sens!E29"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：每受保護單位模組數（高案）",
-  "value": 0.002674536979297093,
+  "value": 0.0022189262807554844,
   "source": "本頁計算：Sens!E29 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：每模組每受保護單位年價（低案）",
-  "value": 187.605757525689,
+  "value": 226.490947801632,
   "source": "Sens!D30"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組每受保護單位年價（低案）",
-  "value": -0.009366583546672524,
+  "value": -0.0077709743980083346,
   "source": "本頁計算：Sens!D30 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：每模組每受保護單位年價（高案）",
-  "value": 189.970517205199,
+  "value": 228.855707481142,
   "source": "Sens!E30"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組每受保護單位年價（高案）",
-  "value": 0.0031202931425107217,
+  "value": 0.0025887473275509887,
   "source": "本頁計算：Sens!E30 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：代理身分單價 ÷ AI 前單位單價（低案）",
-  "value": 187.401609316126,
+  "value": 225.970605295303,
   "source": "Sens!D31"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：代理身分單價 ÷ AI 前單位單價（低案）",
-  "value": -0.010444567724607556,
+  "value": -0.010050531011839614,
   "source": "本頁計算：Sens!D31 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：代理身分單價 ÷ AI 前單位單價（高案）",
-  "value": 194.273552088771,
+  "value": 233.938431228204,
   "source": "Sens!E31"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：代理身分單價 ÷ AI 前單位單價（高案）",
-  "value": 0.02584203795488449,
+  "value": 0.024855535823524066,
   "source": "本頁計算：Sens!E31 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：受保護代理身分數（每 1 個 AI 前單位）FY2026（低案）",
-  "value": 189.473286569127,
+  "value": 228.375537194724,
   "source": "Sens!D32"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護代理身分數（每 1 個 AI 前單位）FY2026（低案）",
-  "value": 0.0004947165596074221,
+  "value": 0.00048518027535759956,
   "source": "本頁計算：Sens!D32 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：受保護代理身分數（每 1 個 AI 前單位）FY2026（高案）",
-  "value": 189.071284714726,
+  "value": 227.900328409045,
   "source": "Sens!E32"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護代理身分數（每 1 個 AI 前單位）FY2026（高案）",
-  "value": -0.0016280139775473046,
+  "value": -0.0015966510514500154,
   "source": "本頁計算：Sens!E32 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（低案）",
-  "value": 190.014928913709,
+  "value": 229.015798076416,
   "source": "Sens!D33"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（低案）",
-  "value": 0.0033548047220701704,
+  "value": 0.003290084563756457,
   "source": "本頁計算：Sens!D33 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（高案）",
-  "value": 188.472468511202,
+  "value": 227.192442769447,
   "source": "Sens!E33"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（高案）",
-  "value": -0.004790002976969965,
+  "value": -0.004697811098831273,
   "source": "本頁計算：Sens!E33 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
-  "value": 188.525709408909,
+  "value": 227.354753103228,
   "source": "Sens!D34"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
-  "value": -0.0045088697479789275,
+  "value": -0.003986749460846095,
   "source": "本頁計算：Sens!D34 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
-  "value": 191.139280362795,
+  "value": 230.140149525502,
   "source": "Sens!E34"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
-  "value": 0.009291829960486941,
+  "value": 0.00821573017383126,
   "source": "本頁計算：Sens!E34 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（低案）",
-  "value": 189.222987441856,
+  "value": 228.108177717798,
   "source": "Sens!D35"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（低案）",
-  "value": -0.0008269629178990767,
+  "value": -0.000686088757028136,
   "source": "本頁計算：Sens!D35 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（高案）",
-  "value": 189.691991219916,
+  "value": 228.577181495859,
   "source": "Sens!E35"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（高案）",
-  "value": 0.0016495645678071824,
+  "value": 0.001368559193479335,
   "source": "本頁計算：Sens!E35 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：P 分析使用的模型層級（1 Luna／2 Terra／3 Sol）（低案）",
-  "value": 190.437762005893,
+  "value": 229.322952281836,
   "source": "Sens!D36"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：P 分析使用的模型層級（1 Luna／2 Terra／3 Sol）（低案）",
-  "value": 0.005587532524373273,
+  "value": 0.004635689414244304,
   "source": "本頁計算：Sens!D36 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：P 分析使用的模型層級（1 Luna／2 Terra／3 Sol）（高案）",
-  "value": 188.197125437638,
+  "value": 227.082315713581,
   "source": "Sens!E36"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：P 分析使用的模型層級（1 Luna／2 Terra／3 Sol）（高案）",
-  "value": -0.0062439245050666115,
+  "value": -0.005180264205213447,
   "source": "本頁計算：Sens!E36 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：受保護代理身分數 FY2032（低案）",
-  "value": 188.430073960432,
+  "value": 227.161796913268,
   "source": "Sens!D37"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：受保護代理身分數 FY2032（低案）",
-  "value": -0.005013863157074305,
+  "value": -0.004832066830949389,
   "source": "本頁計算：Sens!D37 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：受保護代理身分數 FY2032（高案）",
-  "value": 190.489775656372,
+  "value": 229.554011142606,
   "source": "Sens!E37"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：受保護代理身分數 FY2032（高案）",
-  "value": 0.005862185397268904,
+  "value": 0.005647929905547633,
   "source": "本頁計算：Sens!E37 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：模組加購 FY2032（低案）",
-  "value": 188.272018458692,
+  "value": 226.978163524344,
   "source": "Sens!D38"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：模組加購 FY2032（低案）",
-  "value": -0.005848459406906814,
+  "value": -0.005636542154703328,
   "source": "本頁計算：Sens!D38 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：模組加購 FY2032（高案）",
-  "value": 190.648569124283,
+  "value": 229.738382497701,
   "source": "Sens!E38"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：模組加購 FY2032（高案）",
-  "value": 0.006700678403570359,
+  "value": 0.0064556381684628406,
   "source": "本頁計算：Sens!E38 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：價格侵蝕 FY2032（低案）",
-  "value": 190.68541695448,
+  "value": 229.647340891976,
   "source": "Sens!D39"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：價格侵蝕 FY2032（低案）",
-  "value": 0.00689524968111721,
+  "value": 0.006056796075149196,
   "source": "本頁計算：Sens!D39 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：價格侵蝕 FY2032（高案）",
-  "value": 186.359350438702,
+  "value": 225.065495504354,
   "source": "Sens!E39"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：價格侵蝕 FY2032（高案）",
-  "value": -0.01594811135881602,
+  "value": -0.014015705844004245,
   "source": "本頁計算：Sens!E39 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：AI 資安分析次數 FY2032（低案）",
-  "value": 189.731177971249,
+  "value": 228.616368247192,
   "source": "Sens!D40"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：AI 資安分析次數 FY2032（低案）",
-  "value": 0.0018564862842016527,
+  "value": 0.0015402315383084009,
   "source": "本頁計算：Sens!D40 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：AI 資安分析次數 FY2032（高案）",
-  "value": 188.535803846314,
+  "value": 227.420994122257,
   "source": "Sens!E40"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：AI 資安分析次數 FY2032（高案）",
-  "value": -0.004455567082082168,
+  "value": -0.0036965556919383857,
   "source": "本頁計算：Sens!E40 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
-  "value": 189.863519574211,
+  "value": 228.630318366252,
   "source": "Sens!D41"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
-  "value": 0.002555302866433795,
+  "value": 0.0016013452966121555,
   "source": "本頁計算：Sens!D41 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
-  "value": 185.581872724694,
+  "value": 224.585454484539,
   "source": "Sens!E41"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
-  "value": -0.020053504573832925,
+  "value": -0.01611870659508574,
   "source": "本頁計算：Sens!E41 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（低案）",
-  "value": 189.824741237533,
+  "value": 228.650735771525,
   "source": "Sens!D42"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（低案）",
-  "value": 0.002350537742727754,
+  "value": 0.0016907914415287273,
   "source": "本頁計算：Sens!D42 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（高案）",
-  "value": 187.043658699658,
+  "value": 226.017642588527,
   "source": "Sens!E42"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（高案）",
-  "value": -0.012334690110988533,
+  "value": -0.009844466407158414,
   "source": "本頁計算：Sens!E42 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
-  "value": 189.581484508592,
+  "value": 228.362152032575,
   "source": "Sens!D43"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
-  "value": 0.0010660449444026554,
+  "value": 0.0004265415238953185,
   "source": "本頁計算：Sens!D43 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
-  "value": 188.76857855519,
+  "value": 227.897215044328,
   "source": "Sens!E43"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
-  "value": -0.0032264235410787157,
+  "value": -0.0016102903199041174,
   "source": "本頁計算：Sens!E43 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數（占 AI 前用量）FY2026（低案）",
-  "value": 189.663268301731,
+  "value": 228.595456315757,
   "source": "Sens!D44"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數（占 AI 前用量）FY2026（低案）",
-  "value": 0.001497896074540206,
+  "value": 0.0014486189350118028,
   "source": "本頁計算：Sens!D44 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數（占 AI 前用量）FY2026（高案）",
-  "value": 189.025508920499,
+  "value": 227.852013364431,
   "source": "Sens!E44"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數（占 AI 前用量）FY2026（高案）",
-  "value": -0.001869728475140775,
+  "value": -0.0018083133280423214,
   "source": "本頁計算：Sens!E44 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代 FY2026（低案）",
-  "value": 189.159785422417,
+  "value": 228.029893937478,
   "source": "Sens!D45"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代 FY2026（低案）",
-  "value": -0.001160694852725297,
+  "value": -0.0010290403841076712,
   "source": "本頁計算：Sens!D45 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代 FY2026（高案）",
-  "value": 189.831725678861,
+  "value": 228.747947301069,
   "source": "Sens!E45"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代 FY2026（高案）",
-  "value": 0.0023874183857637288,
+  "value": 0.0021166632133275964,
   "source": "本頁計算：Sens!E45 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數（每 1 美元 AI 前用量）FY2026（低案）",
-  "value": 189.670132902929,
+  "value": 228.608639773828,
   "source": "Sens!D46"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數（每 1 美元 AI 前用量）FY2026（低案）",
-  "value": 0.0015341439137699364,
+  "value": 0.0015063740456811026,
   "source": "本頁計算：Sens!D46 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數（每 1 美元 AI 前用量）FY2026（高案）",
-  "value": 189.035980600697,
+  "value": 227.858109233478,
   "source": "Sens!E46"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數（每 1 美元 AI 前用量）FY2026（高案）",
-  "value": -0.0018144338164514107,
+  "value": -0.0017816080744178509,
   "source": "本頁計算：Sens!E46 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數 FY2032（低案）",
-  "value": 188.468881213982,
+  "value": 227.190144819907,
   "source": "Sens!D47"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數 FY2032（低案）",
-  "value": -0.004808945340721293,
+  "value": -0.00470787813354101,
   "source": "本頁計算：Sens!D47 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數 FY2032（高案）",
-  "value": 191.200952604512,
+  "value": 230.413996220491,
   "source": "Sens!E47"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數 FY2032（高案）",
-  "value": 0.009617484057238501,
+  "value": 0.009415418911816742,
   "source": "本頁計算：Sens!E47 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：U 推論使用的模型層級（1 Luna／2 Terra／3 Sol）（低案）",
-  "value": 188.583602795293,
+  "value": 227.326684978898,
   "source": "Sens!D48"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：U 推論使用的模型層級（1 Luna／2 Terra／3 Sol）（低案）",
-  "value": -0.004203169518412264,
+  "value": -0.004109712466320525,
   "source": "本頁計算：Sens!D48 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：U 推論使用的模型層級（1 Luna／2 Terra／3 Sol）（高案）",
-  "value": 190.213883218456,
+  "value": 229.248050587746,
   "source": "Sens!E48"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：U 推論使用的模型層級（1 Luna／2 Terra／3 Sol）（高案）",
-  "value": 0.004405363005723029,
+  "value": 0.004307554291564042,
   "source": "本頁計算：Sens!E48 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心用量基礎年增 FY2027（不含代理乘數）（低案）",
-  "value": 183.916626023583,
+  "value": 221.787586149608,
   "source": "Sens!D49"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心用量基礎年增 FY2027（不含代理乘數）（低案）",
-  "value": -0.02884667302727617,
+  "value": -0.02837582414736295,
   "source": "本頁計算：Sens!D49 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心用量基礎年增 FY2027（不含代理乘數）（高案）",
-  "value": 192.778224239093,
+  "value": 232.262732330896,
   "source": "Sens!E49"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心用量基礎年增 FY2027（不含代理乘數）（高案）",
-  "value": 0.01794610898137461,
+  "value": 0.01751450475708838,
   "source": "本頁計算：Sens!E49 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心用量基礎年增 FY2032（低案）",
-  "value": 188.864647930424,
+  "value": 227.749838206367,
   "source": "Sens!D50"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心用量基礎年增 FY2032（低案）",
-  "value": -0.002719138825194811,
+  "value": -0.0022559301467743875,
   "source": "本頁計算：Sens!D50 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心用量基礎年增 FY2032（高案）",
-  "value": 190.005649676773,
+  "value": 228.890839952716,
   "source": "Sens!E50"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心用量基礎年增 FY2032（高案）",
-  "value": 0.003305806640618636,
+  "value": 0.002742658370686213,
   "source": "本頁計算：Sens!E50 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：代理工作負載乘數 FY2032（低案）",
-  "value": 188.276249676539,
+  "value": 226.999123319275,
   "source": "Sens!D51"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：代理工作負載乘數 FY2032（低案）",
-  "value": -0.005826116884764532,
+  "value": -0.005544719867309311,
   "source": "本頁計算：Sens!D51 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：代理工作負載乘數 FY2032（高案）",
-  "value": 190.647053777746,
+  "value": 229.717748777353,
   "source": "Sens!E51"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：代理工作負載乘數 FY2032（高案）",
-  "value": 0.006692676767923178,
+  "value": 0.0063652443737696185,
   "source": "本頁計算：Sens!E51 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：工作負載被替代 FY2032（低案）",
-  "value": 189.766947868574,
+  "value": 228.670688616883,
   "source": "Sens!D52"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：工作負載被替代 FY2032（低案）",
-  "value": 0.002045365645158448,
+  "value": 0.001778202406513163,
   "source": "本頁計算：Sens!D52 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：工作負載被替代 FY2032（高案）",
-  "value": 188.703889329175,
+  "value": 227.556616278476,
   "source": "Sens!E52"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：工作負載被替代 FY2032（高案）",
-  "value": -0.003568008521306121,
+  "value": -0.003102411682116446,
   "source": "本頁計算：Sens!E52 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：AI 推論轉售加成（低案）",
-  "value": 189.196199213152,
+  "value": 228.062226808651,
   "source": "Sens!D53"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：AI 推論轉售加成（低案）",
-  "value": -0.0009684154770943643,
+  "value": -0.000887394046493295,
   "source": "本頁計算：Sens!D53 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：情境 B：AI 推論轉售加成（高案）",
-  "value": 189.561341616517,
+  "value": 228.465513843643,
   "source": "Sens!E53"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：AI 推論轉售加成（高案）",
-  "value": 0.0009596824198367937,
+  "value": 0.0008793569236977827,
   "source": "本頁計算：Sens!E53 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 營收年增（對 Q4 2025 的 614.507）（低案）",
-  "value": 189.012422219722,
+  "value": 227.820037760095,
   "source": "Sens!D54"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 營收年增（對 Q4 2025 的 614.507）（低案）",
-  "value": -0.0019388314881388924,
+  "value": -0.0019483945235219124,
   "source": "本頁計算：Sens!D54 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 營收年增（對 Q4 2025 的 614.507）（高案）",
-  "value": 190.334646310273,
+  "value": 229.421614063725,
   "source": "Sens!E54"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 營收年增（對 Q4 2025 的 614.507）（高案）",
-  "value": 0.0050430404192840506,
+  "value": 0.005067914563452458,
   "source": "本頁計算：Sens!E54 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 非 GAAP 營業利益率（核心率）（低案）",
-  "value": 189.362092960257,
+  "value": 228.2472832362,
   "source": "Sens!D55"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 非 GAAP 營業利益率（核心率）（低案）",
-  "value": -9.243015750537431e-05,
+  "value": -7.668456529519307e-05,
   "source": "本頁計算：Sens!D55 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 非 GAAP 營業利益率（核心率）（高案）",
-  "value": 189.395700613662,
+  "value": 228.280890889605,
   "source": "Sens!E55"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 非 GAAP 營業利益率（核心率）（高案）",
-  "value": 8.503169095108731e-05,
+  "value": 7.054643671389194e-05,
   "source": "本頁計算：Sens!E55 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心非 GAAP 營業利益率起點（FY2027 以後由此逐年改善）（低案）",
-  "value": 186.003981496433,
+  "value": 224.889171772376,
   "source": "Sens!D56"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心非 GAAP 營業利益率起點（FY2027 以後由此逐年改善）（低案）",
-  "value": -0.017824601473108714,
+  "value": -0.014788158458420742,
   "source": "本頁計算：Sens!D56 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心非 GAAP 營業利益率起點（FY2027 以後由此逐年改善）（高案）",
-  "value": 191.695571713264,
+  "value": 230.580761989207,
   "source": "Sens!E56"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心非 GAAP 營業利益率起點（FY2027 以後由此逐年改善）（高案）",
-  "value": 0.012229270731637376,
+  "value": 0.010145999263053485,
   "source": "本頁計算：Sens!E56 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 股票薪酬（現金流量表口徑）占營收（低案）",
-  "value": 189.410167824873,
+  "value": 228.295358100816,
   "source": "Sens!D57"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 股票薪酬（現金流量表口徑）占營收（低案）",
-  "value": 0.0001614243510565938,
+  "value": 0.00013392551222390914,
   "source": "本頁計算：Sens!D57 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 股票薪酬（現金流量表口徑）占營收（高案）",
-  "value": 189.356395579424,
+  "value": 228.241585855367,
   "source": "Sens!E57"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 股票薪酬（現金流量表口徑）占營收（高案）",
-  "value": -0.00012251460647894064,
+  "value": -0.00010164409099489013,
   "source": "本頁計算：Sens!E57 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 重組與其他費用（低案）",
-  "value": 189.384664405377,
+  "value": 228.269854681319,
   "source": "Sens!D58"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 重組與其他費用（低案）",
-  "value": 2.6756098228108982e-05,
+  "value": 2.2198163636133472e-05,
   "source": "本頁計算：Sens!D58 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 重組與其他費用（高案）",
-  "value": 189.367774208348,
+  "value": 228.252964484291,
   "source": "Sens!E58"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 重組與其他費用（高案）",
-  "value": -6.243089586033257e-05,
+  "value": -5.179571515678827e-05,
   "source": "本頁計算：Sens!E58 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：FY2026 Q4 其他非 GAAP 調節項（併購、法律、租賃減損）（高案）",
-  "value": 189.364242621697,
+  "value": 228.24943289764,
   "source": "Sens!E59"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 Q4 其他非 GAAP 調節項（併購、法律、租賃減損）（高案）",
-  "value": -8.107908553067755e-05,
+  "value": -6.726716253946385e-05,
   "source": "本頁計算：Sens!E59 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2027（防護範圍子列）（低案）",
-  "value": 185.80705003227,
+  "value": 223.971408942107,
   "source": "Sens!D60"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2027（防護範圍子列）（低案）",
-  "value": -0.018864478349617797,
+  "value": -0.018808764701850333,
   "source": "本頁計算：Sens!D60 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2027（防護範圍子列）（高案）",
-  "value": 194.767164773713,
+  "value": 234.733602098815,
   "source": "Sens!E60"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2027（防護範圍子列）（高案）",
-  "value": 0.02844851030913431,
+  "value": 0.028339081747948747,
   "source": "本頁計算：Sens!E60 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2032（低案）",
-  "value": 188.458622300891,
+  "value": 227.343812576834,
   "source": "Sens!D61"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2032（低案）",
-  "value": -0.004863116504007947,
+  "value": -0.004034678563306304,
   "source": "本頁計算：Sens!D61 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2032（高案）",
-  "value": 190.243994980036,
+  "value": 229.129185255978,
   "source": "Sens!E61"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2032（高案）",
-  "value": 0.0045643651474636115,
+  "value": 0.0037868198716555224,
   "source": "本頁計算：Sens!E61 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：經銷夥伴流失（FY2028 一次性損失防護範圍單位比例）（高案）",
-  "value": 189.028324529585,
+  "value": 227.913514805528,
   "source": "Sens!E62"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：經銷夥伴流失（FY2028 一次性損失防護範圍單位比例）（高案）",
-  "value": -0.001854860933307001,
+  "value": -0.0015388830679586851,
   "source": "本頁計算：Sens!E62 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心非 GAAP 營業利益率每年改善（低案）",
-  "value": 183.689630787484,
+  "value": 222.574821063427,
   "source": "Sens!D63"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心非 GAAP 營業利益率每年改善（低案）",
-  "value": -0.030045298641016238,
+  "value": -0.024927044674981413,
   "source": "本頁計算：Sens!D63 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：核心非 GAAP 營業利益率每年改善（高案）",
-  "value": 196.193937379711,
+  "value": 235.079127655654,
   "source": "Sens!E63"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：核心非 GAAP 營業利益率每年改善（高案）",
-  "value": 0.035982440183265574,
+  "value": 0.029852786776386475,
   "source": "本頁計算：Sens!E63 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：股票薪酬（現金流量表口徑）占營收 TTM（低案）",
-  "value": 191.12171420417,
+  "value": 230.006904480113,
   "source": "Sens!D64"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬（現金流量表口徑）占營收 TTM（低案）",
-  "value": 0.00919907361887895,
+  "value": 0.007631999994608396,
   "source": "本頁計算：Sens!D64 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：股票薪酬（現金流量表口徑）占營收 TTM（高案）",
-  "value": 187.76960286037,
+  "value": 226.654793136313,
   "source": "Sens!E64"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬（現金流量表口徑）占營收 TTM（高案）",
-  "value": -0.00850141466376797,
+  "value": -0.00705318810960287,
   "source": "本頁計算：Sens!E64 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收每年下降（低案）",
-  "value": 187.733336776648,
+  "value": 226.618527052591,
   "source": "Sens!D65"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收每年下降（低案）",
-  "value": -0.008692914087307546,
+  "value": -0.007212065368332854,
   "source": "本頁計算：Sens!D65 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收每年下降（高案）",
-  "value": 190.61177956942,
+  "value": 229.496969845363,
   "source": "Sens!E65"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收每年下降（高案）",
-  "value": 0.0065064148430891144,
+  "value": 0.005398038987911358,
   "source": "本頁計算：Sens!E65 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：收購無形資產年攤銷（年化最近一季）（低案）",
-  "value": 189.380583511178,
+  "value": 228.265773787121,
   "source": "Sens!D66"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（低案）",
-  "value": 5.207345056268409e-06,
+  "value": 4.320267353863372e-06,
   "source": "本頁計算：Sens!D66 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：收購無形資產年攤銷（年化最近一季）（高案）",
-  "value": 189.378889411612,
+  "value": 228.264079687555,
   "source": "Sens!E66"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（高案）",
-  "value": -3.738178061096775e-06,
+  "value": -3.1013747822106197e-06,
   "source": "本頁計算：Sens!E66 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率（占平均餘額）（低案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!D67"
  },
  {
@@ -1676,7 +1676,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率（占平均餘額）（高案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!E67"
  },
  {
@@ -1690,7 +1690,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：GAAP 稅率（稅前利益為正時）（低案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!D68"
  },
  {
@@ -1704,7 +1704,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：GAAP 稅率（稅前利益為正時）（高案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!E68"
  },
  {
@@ -1718,7 +1718,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅下限（海外獲利地區稅）（低案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!D69"
  },
  {
@@ -1732,7 +1732,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅下限（海外獲利地區稅）（高案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!E69"
  },
  {
@@ -1746,7 +1746,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 稅率（低案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!D70"
  },
  {
@@ -1760,7 +1760,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 稅率（高案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!E70"
  },
  {
@@ -1774,147 +1774,147 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率 FY2027（NOPAT 用；正 EBIT 才課稅）（低案）",
-  "value": 189.512977289594,
+  "value": 228.398167565537,
   "source": "Sens!D71"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率 FY2027（NOPAT 用；正 EBIT 才課稅）（低案）",
-  "value": 0.0007042994345485276,
+  "value": 0.0005843211505172086,
   "source": "本頁計算：Sens!D71 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率 FY2027（NOPAT 用；正 EBIT 才課稅）（高案）",
-  "value": 189.146182445448,
+  "value": 228.031372721391,
   "source": "Sens!E71"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率 FY2027（NOPAT 用；正 EBIT 才課稅）（高案）",
-  "value": -0.0012325240104572588,
+  "value": -0.0010225620134031166,
   "source": "本頁計算：Sens!E71 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率 FY2032 起（含延伸期）與終值（NOL 用盡後）（低案）",
-  "value": 189.921602296437,
+  "value": 228.80679257238,
   "source": "Sens!D72"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率 FY2032 起（含延伸期）與終值（NOL 用盡後）（低案）",
-  "value": 0.002862002864954638,
+  "value": 0.0023744571197992226,
   "source": "本頁計算：Sens!D72 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率 FY2032 起（含延伸期）與終值（NOL 用盡後）（高案）",
-  "value": 188.836559615751,
+  "value": 227.721749891694,
   "source": "Sens!E72"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率 FY2032 起（含延伸期）與終值（NOL 用盡後）（高案）",
-  "value": -0.002867456358163545,
+  "value": -0.0023789816036617895,
   "source": "本頁計算：Sens!E72 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：折舊（不含無形資產攤銷）占營收（低案）",
-  "value": 188.073892897957,
+  "value": 226.959083173899,
   "source": "Sens!D73"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊（不含無形資產攤銷）占營收（低案）",
-  "value": -0.0068946415907920056,
+  "value": -0.005720130826630254,
   "source": "本頁計算：Sens!D73 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：折舊（不含無形資產攤銷）占營收（高案）",
-  "value": 190.875917452058,
+  "value": 229.761107728001,
   "source": "Sens!E73"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊（不含無形資產攤銷）占營收（高案）",
-  "value": 0.007901168482548071,
+  "value": 0.006555194611384874,
   "source": "本頁計算：Sens!E73 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：資本支出（不動產廠房設備＋資本化內部使用軟體）占營收（低案）",
-  "value": 191.438179981778,
+  "value": 230.323370257721,
   "source": "Sens!D74"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出（不動產廠房設備＋資本化內部使用軟體）占營收（低案）",
-  "value": 0.010870139467801243,
+  "value": 0.00901839769924151,
   "source": "本頁計算：Sens!D74 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：資本支出（不動產廠房設備＋資本化內部使用軟體）占營收（高案）",
-  "value": 186.858250552197,
+  "value": 225.74344082814,
   "source": "Sens!E74"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出（不動產廠房設備＋資本化內部使用軟體）占營收（高案）",
-  "value": -0.013313719267555979,
+  "value": -0.011045710643044715,
   "source": "本頁計算：Sens!E74 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入、遞延合約成本、租賃）（低案）",
-  "value": 188.226179534446,
+  "value": 227.111369810389,
   "source": "Sens!D75"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入、遞延合約成本、租賃）（低案）",
-  "value": -0.006090507256243938,
+  "value": -0.005052981775406251,
   "source": "本頁計算：Sens!D75 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入、遞延合約成本、租賃）（高案）",
-  "value": 190.108072283776,
+  "value": 228.993262559718,
   "source": "Sens!E75"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入、遞延合約成本、租賃）（高案）",
-  "value": 0.0038466389606692797,
+  "value": 0.0031913592328249862,
   "source": "本頁計算：Sens!E75 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：現金流量表股票薪酬 ÷ 含雇主稅股票薪酬（低案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!D76"
  },
  {
@@ -1928,7 +1928,7 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：現金流量表股票薪酬 ÷ 含雇主稅股票薪酬（高案）",
-  "value": 189.379597346268,
+  "value": 228.264787622211,
   "source": "Sens!E76"
  },
  {
@@ -1942,420 +1942,462 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：年度買回（占用現金，不計入 DCF）（高案）",
-  "value": 189.379597346268,
+  "value": 228.941881523215,
   "source": "Sens!E77"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：年度買回（占用現金，不計入 DCF）（高案）",
-  "value": 0.0,
+  "value": 0.002966265222319908,
   "source": "本頁計算：Sens!E77 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：年度淨發行（股票薪酬）占股數（低案）",
-  "value": 189.379597346268,
+  "value": 230.424050346429,
   "source": "Sens!D78"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：年度淨發行（股票薪酬）占股數（低案）",
-  "value": 0.0,
+  "value": 0.00945946480274329,
   "source": "本頁計算：Sens!D78 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：年度淨發行（股票薪酬）占股數（高案）",
-  "value": 189.379597346268,
+  "value": 226.147452329531,
   "source": "Sens!E78"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：年度淨發行（股票薪酬）占股數（高案）",
-  "value": 0.0,
+  "value": -0.009275785874535702,
   "source": "本頁計算：Sens!E78 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
-  "value": 258.875321992788,
+  "value": 313.314588379108,
   "source": "Sens!D79"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
-  "value": 0.3669652149457876,
+  "value": 0.3725927316378661,
   "source": "本頁計算：Sens!D79 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
-  "value": 119.883872699748,
+  "value": 143.214986865314,
   "source": "Sens!E79"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
-  "value": -0.36696521494578793,
+  "value": -0.3725927316378663,
   "source": "本頁計算：Sens!E79 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（低案）",
-  "value": 110.938290374045,
+  "value": 148.088248560442,
   "source": "Sens!D80"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（低案）",
-  "value": -0.41420146663844837,
+  "value": -0.3512435706661202,
   "source": "本頁計算：Sens!D80 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（高案）",
-  "value": 340.689582713918,
+  "value": 318.612416413386,
   "source": "Sens!E80"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（高案）",
-  "value": 0.7989772260999677,
+  "value": 0.3958018655978799,
   "source": "本頁計算：Sens!E80 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：合約計入模型（1＝計入；0＝不計）（低案）",
-  "value": 184.97173854076,
-  "source": "Sens!D81"
+  "label": "敏感度：同業法股數口徑（0＝目標時點基本流通股數；1＝評價日稀釋股數，前一版做法）（高案）",
+  "value": 226.630038737344,
+  "source": "Sens!E81"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：合約計入模型（1＝計入；0＝不計）（低案）",
-  "value": -0.023275257035469066,
-  "source": "本頁計算：Sens!D81 ÷ 基準 − 1"
+  "label": "敏感度相對基準：同業法股數口徑（0＝目標時點基本流通股數；1＝評價日稀釋股數，前一版做法）（高案）",
+  "value": -0.007161634091249258,
+  "source": "本頁計算：Sens!E81 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：合約總付款（各批自驗收起 84 個月）（低案）",
-  "value": 188.017402305032,
+  "label": "敏感度：合約計入模型（1＝計入；0＝不計）（低案）",
+  "value": 223.856928816702,
   "source": "Sens!D82"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：合約總付款（各批自驗收起 84 個月）（低案）",
-  "value": -0.007192934509969051,
+  "label": "敏感度相對基準：合約計入模型（1＝計入；0＝不計）（低案）",
+  "value": -0.01931028807125612,
   "source": "本頁計算：Sens!D82 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：合約營收 FY2027（下半年開始認列）（低案）",
-  "value": 189.213878951314,
+  "label": "敏感度：合約總付款（各批自驗收起 84 個月）（低案）",
+  "value": 226.902592580975,
   "source": "Sens!D83"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：合約營收 FY2027（下半年開始認列）（低案）",
-  "value": -0.0008750593901147852,
+  "label": "敏感度相對基準：合約總付款（各批自驗收起 84 個月）（低案）",
+  "value": -0.005967609176280364,
   "source": "本頁計算：Sens!D83 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：合約營業利益率（扣折舊與機房成本後）（低案）",
-  "value": 187.962721731256,
+  "label": "敏感度：合約營收 FY2027（下半年開始認列）（低案）",
+  "value": 228.099069227257,
   "source": "Sens!D84"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：合約營業利益率（扣折舊與機房成本後）（低案）",
-  "value": -0.007481669804278557,
+  "label": "敏感度相對基準：合約營收 FY2027（下半年開始認列）（低案）",
+  "value": -0.0007259919354196676,
   "source": "本頁計算：Sens!D84 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：合約營業利益率（扣折舊與機房成本後）（高案）",
-  "value": 190.667666087188,
-  "source": "Sens!E84"
+  "label": "敏感度：合約營業利益率（扣折舊與機房成本後）（低案）",
+  "value": 226.847912007199,
+  "source": "Sens!D85"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：合約營業利益率（扣折舊與機房成本後）（高案）",
-  "value": 0.006801518003889395,
-  "source": "本頁計算：Sens!E84 ÷ 基準 − 1"
+  "label": "敏感度相對基準：合約營業利益率（扣折舊與機房成本後）（低案）",
+  "value": -0.006207158054342576,
+  "source": "本頁計算：Sens!D85 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：合約增量資本支出合計（高案）",
-  "value": 189.019529694778,
+  "label": "敏感度：合約營業利益率（扣折舊與機房成本後）（高案）",
+  "value": 229.552856363131,
   "source": "Sens!E85"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：合約增量資本支出合計（高案）",
-  "value": -0.0019013011778226119,
+  "label": "敏感度相對基準：合約營業利益率（扣折舊與機房成本後）（高案）",
+  "value": 0.005642870958493251,
   "source": "本頁計算：Sens!E85 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：合約營收套用同業 P/S 的比例（0＝用現值計價；1＝與核心營收同倍數）（高案）",
-  "value": 197.945234471429,
+  "label": "敏感度：合約增量資本支出合計（高案）",
+  "value": 227.904719970721,
   "source": "Sens!E86"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：合約營收套用同業 P/S 的比例（0＝用現值計價；1＝與核心營收同倍數）（高案）",
-  "value": 0.04522998910753451,
+  "label": "敏感度相對基準：合約增量資本支出合計（高案）",
+  "value": -0.0015774121591014545,
   "source": "本頁計算：Sens!E86 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
-  "value": 190.311023865506,
-  "source": "Sens!D87"
+  "label": "敏感度：合約營收套用同業 P/S 的比例（0＝用現值計價；1＝與核心營收同倍數）（高案）",
+  "value": 239.201016477361,
+  "source": "Sens!E87"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
-  "value": 0.004918304465158174,
-  "source": "本頁計算：Sens!D87 ÷ 基準 − 1"
+  "label": "敏感度相對基準：合約營收套用同業 P/S 的比例（0＝用現值計價；1＝與核心營收同倍數）（高案）",
+  "value": 0.04791027547030158,
+  "source": "本頁計算：Sens!E87 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：股票薪酬口徑回復前一版（雇主薪資稅併入股票薪酬、sbc_term 視為含雇主稅；（低案）",
-  "value": 190.616950528806,
+  "label": "敏感度：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
+  "value": 229.217154410541,
   "source": "Sens!D88"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：股票薪酬口徑回復前一版（雇主薪資稅併入股票薪酬、sbc_term 視為含雇主稅；（低案）",
-  "value": 0.006533719576325758,
+  "label": "敏感度相對基準：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
+  "value": 0.004172201933774433,
   "source": "本頁計算：Sens!D88 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：只加延伸期：股票薪酬不收斂、資本支出維持 FY2032 比率（低案）",
-  "value": 186.113896485122,
+  "label": "敏感度：股票薪酬口徑回復前一版（雇主薪資稅併入股票薪酬、sbc_term 視為含雇主稅；（低案）",
+  "value": 229.502140804749,
   "source": "Sens!D89"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：只加延伸期：股票薪酬不收斂、資本支出維持 FY2032 比率（低案）",
-  "value": -0.017244206381825222,
+  "label": "敏感度相對基準：股票薪酬口徑回復前一版（雇主薪資稅併入股票薪酬、sbc_term 視為含雇主稅；（低案）",
+  "value": 0.005420692325904808,
   "source": "本頁計算：Sens!D89 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：費用率全期持平（核心營業利益率不再改善、股票薪酬占營收不再下降）（低案）",
-  "value": 182.71971579692,
+  "label": "敏感度：只加延伸期：股票薪酬不收斂、資本支出維持 FY2032 比率（低案）",
+  "value": 224.999086761065,
   "source": "Sens!D90"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：費用率全期持平（核心營業利益率不再改善、股票薪酬占營收不再下降）（低案）",
-  "value": -0.035166837624915015,
+  "label": "敏感度相對基準：只加延伸期：股票薪酬不收斂、資本支出維持 FY2032 比率（低案）",
+  "value": -0.014306634392295736,
   "source": "本頁計算：Sens!D90 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：歷史迴歸延伸（5 年實績迴歸：成本＋股票薪酬變動率 > 1，FY2032 GAA（低案）",
-  "value": 186.539039139472,
+  "label": "敏感度：費用率全期持平（核心營業利益率不再改善、股票薪酬占營收不再下降）（低案）",
+  "value": 221.604906072863,
   "source": "Sens!D91"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：歷史迴歸延伸（5 年實績迴歸：成本＋股票薪酬變動率 > 1，FY2032 GAA（低案）",
-  "value": -0.014999283167775657,
+  "label": "敏感度相對基準：費用率全期持平（核心營業利益率不再改善、股票薪酬占營收不再下降）（低案）",
+  "value": -0.029176123127542697,
   "source": "本頁計算：Sens!D91 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
+  "label": "敏感度：歷史迴歸延伸（5 年實績迴歸：成本＋股票薪酬變動率 > 1，FY2032 GAA（低案）",
+  "value": 225.424229415415,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖3",
+  "label": "敏感度相對基準：歷史迴歸延伸（5 年實績迴歸：成本＋股票薪酬變動率 > 1，FY2032 GAA（低案）",
+  "value": -0.012444136637917436,
+  "source": "本頁計算：Sens!D92 ÷ 基準 − 1"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖1",
   "label": "敏感度：最樂觀疊加（費用率改善加快、折現率下調、終值替代法同時取）（高案）",
-  "value": 199.711282005875,
-  "source": "Sens!E92"
- },
- {
-  "page": "Cloudflare",
-  "fig": "圖3",
-  "label": "敏感度相對基準：最樂觀疊加（費用率改善加快、折現率下調、終值替代法同時取）（高案）",
-  "value": 0.054555426267572926,
-  "source": "本頁計算：Sens!E92 ÷ 基準 − 1"
- },
- {
-  "page": "Cloudflare",
-  "fig": "圖1",
-  "label": "敏感度：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（低案）",
-  "value": 184.788612503045,
-  "source": "Sens!D93"
- },
- {
-  "page": "Cloudflare",
-  "fig": "圖3",
-  "label": "敏感度相對基準：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（低案）",
-  "value": -0.024242235740045026,
-  "source": "本頁計算：Sens!D93 ÷ 基準 − 1"
- },
- {
-  "page": "Cloudflare",
-  "fig": "圖1",
-  "label": "敏感度：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（高案）",
-  "value": 195.668156997175,
+  "value": 238.596472281818,
   "source": "Sens!E93"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（高案）",
-  "value": 0.03320610952302738,
+  "label": "敏感度相對基準：最樂觀疊加（費用率改善加快、折現率下調、終值替代法同時取）（高案）",
+  "value": 0.045261841597340036,
   "source": "本頁計算：Sens!E93 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：核心成長偏低且不計 CPU 運算合約（低案）",
-  "value": 180.378311908295,
+  "label": "敏感度：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（低案）",
+  "value": 222.768565931078,
   "source": "Sens!D94"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：核心成長偏低且不計 CPU 運算合約（低案）",
-  "value": -0.04753038639909435,
+  "label": "敏感度相對基準：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（低案）",
+  "value": -0.024078272204776097,
   "source": "本頁計算：Sens!D94 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照）（低案）",
-  "value": 225.684282767118,
+  "label": "敏感度：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（高案）",
+  "value": 235.795949118855,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心成長偏低（次年營收 ÷ Q4 年化 1.15；FY2024 水準）與偏高（1（高案）",
+  "value": 0.03299309356951019,
+  "source": "本頁計算：Sens!E94 ÷ 基準 − 1"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖1",
+  "label": "敏感度：核心成長偏低且不計 CPU 運算合約（低案）",
+  "value": 218.358265336328,
   "source": "Sens!D95"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照）（低案）",
-  "value": 0.19170325594509152,
+  "label": "敏感度相對基準：核心成長偏低且不計 CPU 運算合約（低案）",
+  "value": -0.04339925745480622,
   "source": "本頁計算：Sens!D95 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：歷史相對倍數：PS 單獨（共用庫）（高案）",
-  "value": 183.619065329908,
-  "source": "Sens!E96"
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照）（低案）",
+  "value": 256.640960671022,
+  "source": "Sens!D96"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：歷史相對倍數：PS 單獨（共用庫）（高案）",
-  "value": -0.030417912473576836,
-  "source": "本頁計算：Sens!E96 ÷ 基準 − 1"
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照）（低案）",
+  "value": 0.12431252907818147,
+  "source": "本頁計算：Sens!D96 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：歷史相對倍數：PSG 單獨（共用庫）（高案）",
-  "value": 195.331456420502,
+  "label": "敏感度：歷史相對倍數：PS 單獨（共用庫）（高案）",
+  "value": 188.967468113559,
   "source": "Sens!E97"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：歷史相對倍數：PSG 單獨（共用庫）（高案）",
-  "value": 0.03142819584388179,
+  "label": "敏感度相對基準：歷史相對倍數：PS 單獨（共用庫）（高案）",
+  "value": -0.17215673042699398,
   "source": "本頁計算：Sens!E97 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
-  "label": "敏感度：價格與成本聯動（路由到便宜模型）（低案）",
-  "value": 189.821849494151,
-  "source": "Sens!D98"
- },
- {
-  "page": "Cloudflare",
-  "fig": "圖3",
-  "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（低案）",
-  "value": 0.0023352681813677556,
-  "source": "本頁計算：Sens!D98 ÷ 基準 − 1"
- },
- {
-  "page": "Cloudflare",
-  "fig": "圖1",
-  "label": "敏感度：價格與成本聯動（路由到便宜模型）（高案）",
-  "value": 183.083728138984,
+  "label": "敏感度：歷史相對倍數：PSG 單獨（共用庫）（高案）",
+  "value": 276.199585362076,
   "source": "Sens!E98"
  },
  {
   "page": "Cloudflare",
   "fig": "圖3",
-  "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（高案）",
-  "value": -0.03324470690352377,
+  "label": "敏感度相對基準：歷史相對倍數：PSG 單獨（共用庫）（高案）",
+  "value": 0.20999646173723185,
   "source": "本頁計算：Sens!E98 ÷ 基準 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
+  "label": "敏感度：歷史相對倍數：成長比兩邊都用過去四季（低案）",
+  "value": 202.390274921941,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖3",
+  "label": "敏感度相對基準：歷史相對倍數：成長比兩邊都用過去四季（低案）",
+  "value": -0.11335306233519271,
+  "source": "本頁計算：Sens!D99 ÷ 基準 − 1"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖1",
+  "label": "敏感度：歷史相對倍數：停在現況（高案）",
+  "value": 300.982302096905,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖3",
+  "label": "敏感度相對基準：歷史相對倍數：停在現況（高案）",
+  "value": 0.3185665000378637,
+  "source": "本頁計算：Sens!E100 ÷ 基準 − 1"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動（路由到便宜模型）（低案）",
+  "value": 228.588648286192,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（低案）",
+  "value": 0.0014187937936227524,
+  "source": "本頁計算：Sens!D101 ÷ 基準 − 1"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動（路由到便宜模型）（高案）",
+  "value": 222.087309898828,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（高案）",
+  "value": -0.027062771212908232,
+  "source": "本頁計算：Sens!E101 ÷ 基準 − 1"
+ },
+ {
+  "page": "Cloudflare",
+  "fig": "圖1",
   "label": "相對倍數停在現況 相對收盤",
-  "value": -0.24424543096857798,
+  "value": -0.23873202775416058,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "相對倍數取高 相對收盤",
-  "value": -0.1383018875637555,
+  "value": -0.19414114269320892,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "現金流折現權重取低 相對收盤",
-  "value": -0.3452327642643904,
+  "value": -0.20754081397397883,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "只看同業比較 相對收盤",
-  "value": -0.08157192259764778,
+  "value": 0.11513086353150981,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
@@ -2502,7 +2544,7 @@
   "page": "Cloudflare",
   "fig": "命題",
   "label": "股票薪酬占核心營收 FY2025",
-  "value": 0.208241291144531,
+  "value": 0.20824129114453,
   "source": "PL!D64"
  },
  {
@@ -3083,7 +3125,7 @@
   "page": "Cloudflare",
   "fig": "命題",
   "label": "AI 淨效果 FY2032",
-  "value": 1766.38070597505,
+  "value": 1766.38070597504,
   "source": "PL!K51"
  },
  {
@@ -3335,21 +3377,21 @@
   "page": "Cloudflare",
   "fig": "橫幅",
   "label": "變成強力放空的收盤",
-  "value": 378.759194692536,
+  "value": 456.529575244422,
   "source": "本頁計算：加權目標價 ÷ (1 − 50%)"
  },
  {
   "page": "Cloudflare",
   "fig": "橫幅",
   "label": "變成強力放空所需漲幅",
-  "value": -0.04201331741777059,
+  "value": 0.15468946871138933,
   "source": "本頁計算：上一列 ÷ 收盤 − 1"
  },
  {
   "page": "Cloudflare",
   "fig": "橫幅",
   "label": "變成中立的收盤",
-  "value": 252.506129795024,
+  "value": 304.353050162948,
   "source": "本頁計算：加權目標價 ÷ (1 − 25%)"
  },
  {
@@ -3363,8 +3405,8 @@
   "page": "Cloudflare",
   "fig": "圖1",
   "label": "對照：股票薪酬加回的加權目標價",
-  "value": 210.056143535453,
-  "source": "Sens!G205"
+  "value": 248.941333811396,
+  "source": "Sens!G211"
  },
  {
   "page": "Cloudflare",
