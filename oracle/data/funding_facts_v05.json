@@ -558,7 +558,7 @@
    "energized": 515,
    "accepted": 515,
    "billable": 0,
-   "status": "法說：已交付 618 MW＝75%（口徑不明，÷1.2 換 IT 約 515）；Epoch 估設施 1.2 GW [Interested-party／Derived]",
+   "status": "法說：已交付 618 MW＝75%（v0.7.0 起視為 IT 口徑）；Epoch 估設施 1.2 GW [Interested-party／Derived]",
    "next": "其餘 2 棟",
    "date": "2026–2027",
    "confidence": "中"

@@ -17,6 +17,7 @@ upb = min([x for x in bounds if x > up], default=None); dnb = max([x for x in bo
 targets = [("px", "加權目標價＝現價", px)]
 if upb is not None: targets.append(("up", f"加權目標價＝升一級邊界（上檔 {upb:+.0%}）", px * (1 + upb)))
 if dnb is not None: targets.append(("dn", f"加權目標價＝降一級邊界（上檔 {dnb:+.0%}）", px * (1 + dnb)))
+if up >= 0.5: targets.append(("neu", "加權目標價＝買進門檻（上檔 +25%；低於此，估值評等與投資建議都是中立）", px * 1.25))   # v5.1.0
 pts = sorted((k, res[f"k{k}"]["tp"]) for k in grid)
 def bracket(t):
     for (k0, v0), (k1, v1) in zip(pts, pts[1:]):
