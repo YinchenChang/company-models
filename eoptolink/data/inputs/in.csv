@@ -1,10 +1,10 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
-rel_27,1.0,x,Assumed,0.8,1.15,https://lightcounting.com/newsletter/en/may-2026-optical-vendor-landscape-376：LightCounting 2025 排名新易盛第二（US$3.5B，+189%，首次超過 Coherent）（Interested-party）,,可插拔份額 2027 ÷ 2026（相對值）,中際旭創模型同年相對值 0.95（讓出份額給新易盛、Coherent）；新易盛持平時兩家合計仍在 65% 左右（Units 頁）,source
-rel_28,1.0,x,Assumed,0.65,1.2,同上；1.6T 份額仍在爬坡（西南證券 9-15，Interested-party）,,可插拔份額 2028 ÷ 2026,主要客戶轉單或 1.6T 落後為低值；美國限制另列,
-rel_29,0.95,x,Assumed,0.55,1.2,同上；2029 起 scale-up 光學與 CPO 比重上升,,可插拔份額 2029 ÷ 2026,—,
-usC_27,0.9,x,Assumed,0.8,1.0,美國 FCC 2026 年擬限制中國光模組：https://certifiedstrategic.com/insights/us-chinese-optical-transceiver-ban-australia-ai-data-centres（11 月中轉述路透：限制中國新型號光模組的方案仍在推進、未定案；門檻可能只管 3.2T 或涵蓋所有新型號，泰國產能是否豁免未定）；SCMP 2026-09-11 https://www.scmp.com/tech/big-tech/article/3367219/chinese-optical-transceiver-makers-dodge-us-ban-now-fcc-updates-rules（FCC 9 月定案的設備授權規則沒有點名光模組）；花旗情境 https://hao.cnyes.com/post/262773,,美國限制：保守情境的可插拔份額係數 2027（再乘份額相對值；1＝沒有限制）,三年依序 0.90／0.55／0.53：乘上份額相對值後約 0.90／0.55／0.50；沒有實證，低＝涵蓋所有新型號且泰國產能不豁免、高＝只管 3.2T 等新一代產品。境外營收占 97.92%（1H26，西南證券轉引公司）,
-usC_28,0.55,x,Assumed,0.4,0.85,同上,,美國限制：保守情境的可插拔份額係數 2028（再乘份額相對值；1＝沒有限制）,—,
-usC_29,0.53,x,Assumed,0.35,0.85,同上,,美國限制：保守情境的可插拔份額係數 2029（再乘份額相對值；1＝沒有限制）,—,
+rel_27,0.95,x,Assumed,0.8,1.15,https://lightcounting.com/newsletter/en/may-2026-optical-vendor-landscape-376：LightCounting 2025 排名新易盛第二（US$3.5B，+189%，首次超過 Coherent）（Interested-party）,,可插拔份額 2027 ÷ 2026（相對值）,兩檔同一規則：用和中際旭創相同的份額路徑。兩家合計營收裡，新易盛 2026 年第一到第三季占 30.0%、36.1%、28.3%（公司季報推導），看不出在搶份額，前版給它比中際旭創高的份額沒有實績支持,
+rel_28,0.9,x,Assumed,0.65,1.2,同上；1.6T 份額仍在爬坡（西南證券 9-15，Interested-party）,,可插拔份額 2028 ÷ 2026,主要客戶轉單或 1.6T 落後為低值；美國限制另列,
+rel_29,0.85,x,Assumed,0.55,1.2,同上；2029 起 scale-up 光學與 CPO 比重上升,,可插拔份額 2029 ÷ 2026,—,
+usC_27,0.95,x,Assumed,0.85,1.0,美國 FCC 2026 年擬限制中國光模組：https://certifiedstrategic.com/insights/us-chinese-optical-transceiver-ban-australia-ai-data-centres（11 月中轉述路透：限制中國新型號光模組的方案仍在推進、未定案；門檻可能只管 3.2T 或涵蓋所有新型號，泰國產能是否豁免未定）；SCMP 2026-09-11 https://www.scmp.com/tech/big-tech/article/3367219/chinese-optical-transceiver-makers-dodge-us-ban-now-fcc-updates-rules（FCC 9 月定案的設備授權規則沒有點名光模組）；花旗情境 https://hao.cnyes.com/post/262773,,美國限制：保守情境的可插拔份額係數 2027（再乘份額相對值；1＝沒有限制）,三年依序 0.95／0.61／0.59，和中際旭創同一組：乘上份額相對值後約 0.90／0.55／0.50；沒有實證，低＝涵蓋所有新型號且泰國產能不豁免、高＝只管 3.2T 等新一代產品。境外營收約 97.9%（1H26，公司），曝險略高於中際旭創的 90.6%,
+usC_28,0.61,x,Assumed,0.45,0.85,同上,,美國限制：保守情境的可插拔份額係數 2028（再乘份額相對值；1＝沒有限制）,—,
+usC_29,0.59,x,Assumed,0.4,0.85,同上,,美國限制：保守情境的可插拔份額係數 2029（再乘份額相對值；1＝沒有限制）,—,
 pxr_27,1.0,x,Assumed,0.9,1.05,網通模型每顆光學內容已含世代單價；本係數只在 Sens 動（降價快於模型）,,單價係數 2027（相對網通模型每顆內容；基準 1）,與中際旭創模型相同,
 pxr_28,1.0,x,Assumed,0.8,1.05,同上,,單價係數 2028,—,
 pxr_29,1.0,x,Assumed,0.72,1.05,同上,,單價係數 2029,—,
@@ -19,11 +19,11 @@ h1_gm,0.4844,%,Verified,,,https://stock.10jqka.com.cn/20260915/c679905127.shtml�
 h1_ni,7.529,RMB B,Verified,,,https://m.c114.com.cn/w123-1316262.html：75.29 億元（+90.98%）,,1H26 歸母淨利,https://finance.eastmoney.com/a/202608243851382445.html：同值,source;source2
 h1_eps,5.41,RMB,Verified,,,https://finance.eastmoney.com/a/202608243851382445.html：5.41 元（+90.49%）,,1H26 基本 EPS（轉增後）,https://quartr.com/events/eoptolink-technology-inc-ltd-300502-q2-2026_FgrWDhx6：5.41（去年同期 2.84）,source
 q1_rev,8.338,RMB B,Verified,,,https://www.nbd.com.cn/articles/2026-04-24/4356482.html：約 83.4 億元（+105.76%）,,1Q26 營收,1H26 209.10 − 2Q26 125.72 ＝ 83.38（長江證券轉引公司）,source
-q_g,0.2,%,Assumed,0.1,0.4,2Q26 ÷ 1Q26 − 1 ＝ +50.8%（公司）；1.6T 下半年放量節奏加快（公司說法，同花順 9-28）,,4Q26 營收季增（3Q26 已為實績）,https://pl.investing.com/equities/eoptolink-tech-earnings：3Q26 共識營收 177.6 億元（隱含季增約 +41%，Interested-party）；季報預計 2026-10-30 公布,source2
+q_g,=(q3_rev/q1_rev)^0.5-1,%,Assumed,=q3_rev/(h1_rev-q1_rev)-1,=(h1_rev-q1_rev)/q1_rev-1,最近兩季的平均季增（兩檔同一規則）：2026 年第一到第三季 83.38 → 125.72 → 109.40 億元（公司季報），兩季複合平均,,4Q26 營收季增（3Q26 已為實績）,低＝第三季季減再來一次、高＝第二季季增；高案約等於公司說法讀法：第三季有部分收入跨期、10 月已確認（公司公告轉載，https://www.sohu.com/a/1100646151_114984 ），金額沒有揭露，天風估約 45 億元（https://wap.eastmoney.com/a/202612193959756435.html）。前版 20%（低 10%、高 40%）,
 opx_h2,0.05,%,Assumed,0.04,0.07,2Q26 殘差約 4.9%（Q 頁推導；1Q26 含匯兌損失 5.22 億元，約 9.8%）,,2H26 營業費用、減值與其他 ÷ 營收,https://pdf.dfcfw.com/pdf/H3_AP202608251828397684_1.pdf：1H26 銷售 0.48%、管理 0.62%、研發 2.1%（開源證券）,source2
 tx,0.12,%,Assumed,0.08,0.15,成都母公司高新技術企業 15%；泰國子公司稅率與獲利占比：未找到,,有效稅率,低於 15% 的依據：FY2025 若用 15%，殘差營業費用（2.6%）低於研發費用率 2.83%，不合理（Q 頁）,
 attr,=9.532/(9.532+0.021),x,Derived,0.99,1.0,https://pdf.dfcfw.com/pdf/H3_AP202608251828397684_1.pdf：FY2025 少數股東損益 0.21 億元（開源證券財務摘要）,,歸母淨利 ÷ 淨利（含少數股權）,歸母 95.32 億元（公司）,source
-sh_post,1.394,十億股,Verified,,,https://pdf.dfcfw.com/pdf/H3_AP202608251828397684_1.pdf：總股本 13.94 億股（開源證券 8-25）,,轉增後總股數,https://quote.cfi.cn/300502.html：總股本 13.95 億股；10 轉 4 基數約 9.94 億股（每日經濟新聞）,source;source2
+sh_post,=1.394737-0.0042783,十億股,Verified,,,"2026-09-30 股本 1,394,737,276 股（公司第三季報）− 9 月底後回購 427.83 萬股；公司公告轉載：截至 2026-11-30 已回購 427.83 萬股、8.10 億元，最高 213.27 元（https://www.caiwennews.com/article/1730584.shtml）",,評價用流通股數（股本扣回購）,前版 13.94 億股,
 q_sh_h1,=h1_ni/h1_eps,十億股,Derived,,,歸母淨利 ÷ 基本 EPS,,1H26 加權股數,—,
 a25_rev_in,24.842,RMB B,Verified,,,https://finance.eastmoney.com/a/202604243717729349.html：248.42 億元（+187.29%）,,FY2025 營收,https://www.nbd.com.cn/articles/2026-04-24/4356482.html：約 248.4 億元,source;source2
 a25_gm_in,0.4781,%,Verified,,,每日經濟新聞轉載公司年報（網址見 Sources）：光互聯產品毛利率 47.81%（2024 年 44.85%）,,FY2025 毛利率（光互聯產品代用，占營收 99.7%）,虎嗅（網址見 Sources）：同值；全公司毛利率：未找到,
@@ -50,15 +50,15 @@ fade_mA,=PL!$G$86,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結�
 fade_mB,=(PL!$G$118+PL!$G$118*0.8)/2,%,Assumed,,,十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）,Andy 可改,value
 fade_mC,=PL!$G$150*0.8,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,value
 cons_tp,=tp_avg90,RMB,Interested-party,,,同花順 90 天內機構目標均價（In 頁 tp_avg90；15 家，10 轉 4 後口徑）,,市場共識目標價（賣方平均）,stockanalysis 預測頁平均 652.48（9 位；口徑疑為轉增前，不採）；多數目標價訂於 9 月前股價較高時,
-cons_feps,=2/12*cons_eps27+10/12*cons_eps28,RMB,Derived,,,In 頁同花順共識 FY2027、FY2028 EPS（與本模型前瞻 EPS 同期間）,,共識 12 個月後前瞻 EPS（2/12 × FY2027＋10/12 × FY2028）,共識只放 Recon 與本列，不作校準,
+cons_feps,"=fe_w*CHOOSE(MIN(YEAR(fe_t)-2026,2),cons_eps27,cons_eps28)+(1-fe_w)*cons_eps28",RMB,Derived,,,In 頁同花順共識 FY2027、FY2028 EPS（與本模型前瞻 EPS 同期間）,,共識 12 個月後前瞻 EPS（目標時點起算未來 12 個月；權重同 Val 第 36 列）,共識只放 Recon 與本列，不作校準,
 fc_nonop,=-0.797/a26_rev,%,Derived,-0.025,0.0,2026 年前三季財務費用 7.97 億元（去年同期 −2.55 億元；主要是匯兌損失）÷ FY2026 營收（時代財經 2026-12-19 引公司公告，https://finance.eastmoney.com/a/202612193959756435.html）,,非營業損益 ÷ 營收（損失為負；DCF 的 EBIT＝稅前利益 − 本值 × 營收）,v0.5 更正正負號：FY2027 起的稅前利益由 FY2026 費用推出，內含這筆損失，所以 DCF 要加回；前版扣的是 FY2025 的淨收益（+1.25%），等於扣兩次。未含投資收益；低＝損失占比維持前三季的 −2.5%，高＝0,
 beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：CN 光通訊 同業 6 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 上證綜指 000001.SS 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 CN 光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
 beta_u_med,2.69,x,Derived,,,自算產業 β：CN 光通訊 同業 6 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 上證綜指 000001.SS 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 CN 光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（v0.4.2 起）,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
-usA_27,1.0,x,Assumed,0.9,,FCC 限制沒有定案，樂觀情境不納入,,美國限制：情境 A 的可插拔份額係數 2027（1＝沒有納入限制）,低＝與保守情境相同（usC_27）,
-usA_28,1.0,x,Assumed,0.55,,FCC 限制沒有定案，樂觀情境不納入,,美國限制：情境 A 的可插拔份額係數 2028（1＝沒有納入限制）,低＝與保守情境相同（usC_28）,
-usA_29,1.0,x,Assumed,0.53,,FCC 限制沒有定案，樂觀情境不納入,,美國限制：情境 A 的可插拔份額係數 2029（1＝沒有納入限制）,低＝與保守情境相同（usC_29）,
-usB_27,1.0,x,Assumed,0.9,,FCC 限制沒有定案，基準情境不納入,,美國限制：情境 B 的可插拔份額係數 2027（1＝沒有納入限制）,低＝與保守情境相同（usC_27）,
-usB_28,1.0,x,Assumed,0.55,,FCC 限制沒有定案，基準情境不納入,,美國限制：情境 B 的可插拔份額係數 2028（1＝沒有納入限制）,低＝與保守情境相同（usC_28）,
-usB_29,1.0,x,Assumed,0.53,,FCC 限制沒有定案，基準情境不納入,,美國限制：情境 B 的可插拔份額係數 2029（1＝沒有納入限制）,低＝與保守情境相同（usC_29）,
+usA_27,1.0,x,Assumed,0.95,,FCC 限制沒有定案，樂觀情境不納入,,美國限制：情境 A 的可插拔份額係數 2027（1＝沒有納入限制）,低＝與保守情境相同（usC_27）,
+usA_28,1.0,x,Assumed,0.61,,FCC 限制沒有定案，樂觀情境不納入,,美國限制：情境 A 的可插拔份額係數 2028（1＝沒有納入限制）,低＝與保守情境相同（usC_28）,
+usA_29,1.0,x,Assumed,0.59,,FCC 限制沒有定案，樂觀情境不納入,,美國限制：情境 A 的可插拔份額係數 2029（1＝沒有納入限制）,低＝與保守情境相同（usC_29）,
+usB_27,1.0,x,Assumed,0.95,,FCC 限制沒有定案，基準情境不納入,,美國限制：情境 B 的可插拔份額係數 2027（1＝沒有納入限制）,低＝與保守情境相同（usC_27）,
+usB_28,1.0,x,Assumed,0.61,,FCC 限制沒有定案，基準情境不納入,,美國限制：情境 B 的可插拔份額係數 2028（1＝沒有納入限制）,低＝與保守情境相同（usC_28）,
+usB_29,1.0,x,Assumed,0.59,,FCC 限制沒有定案，基準情境不納入,,美國限制：情境 B 的可插拔份額係數 2029（1＝沒有納入限制）,低＝與保守情境相同（usC_29）,
