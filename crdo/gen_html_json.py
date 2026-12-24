@@ -78,7 +78,7 @@ SPEC = {
     ["AI 銅纜與光模組市場（讀本專案網通模型）", ["mcu_26", "mcu_27", "mcu_28", "mcu_29", "mso_26", "mso_27", "mso_28", "mso_29", "mpl_26", "mpl_27", "mpl_28", "mpl_29", "itc_26", "itc_27", "itc_28", "itc_29", "w8"]],
     ["網通 CPO 三情境（光模組市場）", ["mplB_26", "mplB_27", "mplB_28", "mplB_29", "mplC_26", "mplC_27", "mplC_28", "mplC_29"]],
     ["情境顆數係數（2028 年起三情境不同）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
-    ["AEC 份額與客戶集中（本專案權威）", ["rel_a_28", "rel_a_29", "cr_aec_sh", "cust_top", "cl_28", "cl_29"]],
+    ["AEC 份額與客戶集中（本專案權威）", ["rel_a_28", "rel_a_29", "cr_aec_sh", "cust_top", "closs_C", "cl_28", "cl_29"]],
     ["光學（光 DSP、矽光 PIC）", ["opt_26", "opt_27", "rel_o_28", "rel_o_29"]],
     ["Wattonomics 錨定係數（只用於敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   [GS, [
@@ -88,7 +88,7 @@ SPEC = {
     ["FY2025、FY2026 實績（non-GAAP）", ["a25_rev_in", "a25_gp_in", "a25_opx_in", "a25_ninc_in", "a25_ni_in", "a25_sh_in", "a25_eps_in", "a26_rev_in", "a26_gp_in", "a26_opx_in", "a26_ninc_in", "a26_ni_in", "a26_sh_in", "a26_eps_in"]],
     ["營業費用、毛利率、稅率、股數（FY2028 起）", ["phi", "opx_adj", "gm_28", "gm_29", "oth_f", "tx_28", "tx_29", "sh_g", "mf", "g2n"]],
     ["股價", ["px", "px_hi", "sh_out"]],
-    ["目標價規則與收斂法", ["tp_g", "tp_w_dcf", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC", "cons_tp", "cons_feps"]],
+    ["目標價規則與收斂法", ["tp_g", "tp_w_dcf", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC", "cons_tp", "cons_feps", "pe_ng"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta", "beta_u", "beta_de", "beta_du", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（GAAP 換算、折舊、資本支出、營運資金）", ["gaap_k", "fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]]]]],
@@ -256,7 +256,7 @@ def _v13():
     RD, PLW, RV, CW, SW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.1"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     assert old_note[0] == "投資建議依加權目標價判定：", old_note

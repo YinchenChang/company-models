@@ -14,7 +14,8 @@ env0["COORD_RUN"] = "1"; env0["CRDO_SENS"] = "1"; env0["PYTHONDONTWRITEBYTECODE"
 # (鍵, 白話標籤, 低案覆寫, 高案覆寫)；覆寫與 build_crdo.py Sens 頁 cases 相同；None＝該側無案例
 CASES = [
     ("rela", "AEC 有效份額相對值 低／高（FY2028 0.75／1.15、FY2029 0.60／1.20）", dict(rela="RLO"), dict(rela="RHI")),
-    ("cl", "最大客戶流失（FY2028 起 AEC × (1 − 33%)；只有低）", dict(rela="cl"), None),
+    ("cl", "最大客戶流失（三情境全部流失，FY2028 起 AEC × (1 − 51%)；只有低）", dict(rela="cl"), None),
+    ("closs", "保守情境的最大客戶流失比例 100%／25%（基準 50%；只動情境 C）", dict(closs="closs_C_hi"), dict(closs="closs_C_lo")),
     ("relo", "光學有效份額相對值 低／高（0.90／FY2028 1.60、FY2029 2.00）", dict(relo="OLO"), dict(relo="OHI")),
     ("gm", "毛利率 低／高（FY2028 63%、FY2029 60%／69%）", dict(gm="GMLO"), dict(gm="GMHI")),
     ("tx", "non-GAAP 稅率 17%／5%（FY2028 起）", dict(tx="TXHI"), dict(tx="TXLO")),
