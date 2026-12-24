@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v0.2.3",
+  "version": "v0.2.4",
   "built": "2026-12-25",
   "position_book": "AI軟體地圖_產業地位_v0.2.xlsx",
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
@@ -2542,19 +2542,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 154.768645262516,
+    "value": 154.677691498425,
     "cell": "Val!B9",
     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 90.1495363822056,
+    "value": 90.10405950016,
     "cell": "Val!B10",
     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.538168351599895,
+    "value": -0.538401327433627,
     "cell": "Val!B13",
     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
@@ -2573,9 +2573,9 @@
    },
    "scen": {
     "values": [
-     96.4052216526022,
-     90.65423909451,
-     82.8844456872003
+     96.356848533261,
+     90.6084794423494,
+     82.84243058268
     ],
     "cells": [
      "Val!B20",
@@ -2696,19 +2696,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 118.805521153162,
+    "value": 118.763923790976,
     "cell": "Val!B9",
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 89.831004074853,
+    "value": 89.8102053937599,
     "cell": "Val!B10",
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.567766909443358,
+    "value": -0.567866984893933,
     "cell": "Val!B13",
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
     "label": "上檔空間：加權目標價"
@@ -2727,9 +2727,9 @@
    },
    "scen": {
     "values": [
-     103.072539463193,
-     91.0921241727932,
-     74.0672284906324
+     103.04990479507,
+     91.0711053302811,
+     74.0487061194069
     ],
     "cells": [
      "Val!B11",
@@ -2848,19 +2848,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 209.393383081234,
+    "value": 206.296485626762,
     "cell": "Val!B7",
     "file": "software_ai/crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（同業 P/S 股權口徑；單一分部）"
    },
    "tp": {
-    "value": 112.972957584174,
+    "value": 111.424508856939,
     "cell": "Val!B8",
     "file": "software_ai/crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.56053621773086,
+    "value": -0.56655966926185,
     "cell": "Val!B11",
     "file": "software_ai/crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
@@ -2879,9 +2879,9 @@
    },
    "scen": {
     "values": [
-     123.033785426155,
-     112.000728110064,
-     104.856588690413
+     121.358212644351,
+     110.465248853753,
+     103.409325075898
     ],
     "cells": [
      "Val!B67",
@@ -3003,40 +3003,40 @@
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 444.236454561439,
+    "value": 420.383816564759,
     "cell": "Val!B18",
     "file": "software_ai/paloalto/dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 248.356828336866,
+    "value": 236.430509338526,
     "cell": "Val!B16",
     "file": "software_ai/paloalto/dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.499885571211883,
+    "value": -0.523901517354138,
     "cell": "Val!B20",
     "file": "software_ai/paloalto/dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx",
     "label": "加權目標價上檔空間"
    },
    "rating": {
-    "value": "放空",
+    "value": "強力放空",
     "cell": "Val!B24",
     "file": "software_ai/paloalto/dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
-    "value": "放空",
+    "value": "強力放空",
     "cell": "Val!B28",
     "file": "software_ai/paloalto/dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     255.673191276456,
-     249.604865957642,
-     238.544390155722
+     243.514240365215,
+     237.672259610305,
+     226.863277768278
     ],
     "cells": [
      "Val!B29",
@@ -3125,14 +3125,14 @@
    "link": "models/paloalto.html",
    "read": {
     "name": "Palo Alto Networks",
-    "ver": "v2.2",
+    "ver": "v2.3",
     "date": "2026-12-24",
     "model_ver": "v0.6",
     "px_date": "2026-12-23",
     "page": "stocks/paloalto.html",
     "url": "../stocks/paloalto.html"
    },
-   "tier": "放空",
+   "tier": "強力放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/paloalto.json",
     "generated": "2026-11-30",
@@ -3497,19 +3497,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 349.200646193778,
+    "value": 345.575228916244,
     "cell": "Val!B7",
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 222.368561872908,
+    "value": 220.555853234141,
     "cell": "Val!B8",
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.417172622549346,
+    "value": 0.40562008547359,
     "cell": "Val!B11",
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3528,9 +3528,9 @@
    },
    "scen": {
     "values": [
-     229.282491189786,
-     222.784145139116,
-     214.623466023616
+     227.44828067709,
+     220.969479125005,
+     212.836174009466
     ],
     "cells": [
      "Val!B40",
@@ -4949,64 +4949,64 @@
    "price": {
     "value": 395.369995,
     "cell": "Val!B15",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "現價（2026-12-23 收盤）",
     "date": "2026-12-23"
    },
    "dcf": {
     "value": 15.6402857299686,
     "cell": "Val!B17",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 363.118908962568,
+    "value": 440.889289514453,
     "cell": "Val!B18",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 189.379597346268,
+    "value": 228.264787622211,
     "cell": "Val!B16",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.521006652651352,
+    "value": -0.422655258342983,
     "cell": "Val!B20",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "加權目標價上檔空間"
    },
    "rating": {
-    "value": "強力放空",
+    "value": "放空",
     "cell": "Val!B24",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
-    "value": "強力放空",
+    "value": "放空",
     "cell": "Val!B28",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     199.718207798972,
-     190.311023865506,
-     177.178133855089
+     239.962359711933,
+     229.217154410541,
+     214.662481955829
     ],
     "cells": [
      "Val!B29",
      "Val!C29",
      "Val!D29"
     ],
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
     "value": 56.9933781083387,
     "cell": "Val!B32",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
@@ -5020,13 +5020,13 @@
      "Val!C33",
      "Val!D33"
     ],
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "情境 DCF（股票薪酬加回）目標價 A／B／C"
    },
    "ai_net": {
     "values": [
      3860.85002880915,
-     1766.38070597505,
+     1766.38070597504,
      -545.229923849914
     ],
     "cells": [
@@ -5034,26 +5034,26 @@
      "PL!K51",
      "PL_C!K51"
     ],
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A84",
-    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_q4（Derived）：FY2026 Q4 股票薪酬（現金流量表口徑）占營收｜%｜Derived｜Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）（網址見模型） 調節項股票薪酬（含雇主稅）174.103÷782.513 減雇主稅占營收 ptax（G14 口徑）；Q3 含重組相關股票薪酬 36.1 於"
    },
-   "version": "v0.4",
+   "version": "v0.5",
    "date": "2026-12-24",
-   "xlsx": "20261224_Cloudflare個股模型_v0.4.xlsx",
+   "xlsx": "20261224_Cloudflare個股模型_v0.5.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
      "value": 8871.91770719382,
      "cell": "Val!B25",
-     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
      "label": "入不敷出判定用（收支關卡：FY2027–FY2031 自由現金流扣股利合計，情境 B）"
     },
     "abc": {
@@ -5067,13 +5067,13 @@
       "Val!C26",
       "Val!D26"
      ],
-     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
      "label": "收支關卡 A／B／C（FY2027–FY2031 自由現金流扣股利合計，US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
      "label": "入不敷出判定"
     },
     "status": "通過",
@@ -5082,14 +5082,14 @@
    "link": "models/cloudflare.html",
    "read": {
     "name": "Cloudflare",
-    "ver": "v2.1",
+    "ver": "v2.2",
     "date": "2026-12-24",
-    "model_ver": "v0.4",
+    "model_ver": "v0.5",
     "px_date": "2026-12-23",
     "page": "stocks/cloudflare.html",
     "url": "../stocks/cloudflare.html"
    },
-   "tier": "強力放空",
+   "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/cloudflare.json",
     "generated": "2026-11-30",
@@ -8102,64 +8102,64 @@
    "price": {
     "value": 279,
     "cell": "Val!B5",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-23"
    },
    "dcf": {
     "value": 352.498811024643,
     "cell": "Val!B8",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 461.745849978917,
+    "value": 396.953319129563,
     "cell": "Val!B9",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 407.12233050178,
+    "value": 374.726065077103,
     "cell": "Val!B10",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.459219822587025,
+    "value": 0.343104175903595,
     "cell": "Val!B11",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "買進",
     "cell": "Val!B12",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "估值評等（依上檔空間五級；未套收支關卡）"
    },
    "rec": {
     "value": "買進",
     "cell": "Val!B16",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     427.027330969533,
-     407.788186832773,
-     385.885617372041
+     394.448640681302,
+     375.362568220568,
+     353.730483185975
     ],
     "cells": [
      "Val!C59",
      "Val!D59",
      "Val!E59"
     ],
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
     "value": 463.813018462612,
     "cell": "Val!B102",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
    },
    "sbc_abc": null,
@@ -8174,26 +8174,26 @@
      "Seg!K69",
      "Seg!K100"
     ],
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A69",
-    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+    "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（FY2028 起；DCF 不加回，只用於加回對照與收支關卡）｜比例｜Derived｜實績（Derived）：FY2024 11.9%（1,940÷16,285）、FY2025 10.5%、FY2026 9.6%、Q1 FY2027 11.4%；FY2027E 約 8.5%；基準 8.5%，高端 9.6%"
    },
-   "version": "v0.2",
+   "version": "v0.3",
    "date": "2026-12-24",
-   "xlsx": "20261224_Intuit個股模型_v0.2.xlsx",
+   "xlsx": "20261224_Intuit個股模型_v0.3.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
      "value": 28497.6166746576,
      "cell": "Val!B14",
-     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
      "label": "入不敷出判定用（情境 B 收支合計；US$ M）"
     },
     "abc": {
@@ -8207,13 +8207,13 @@
       "Val!D13",
       "Val!E13"
      ],
-     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
      "label": "收支關卡（FY2027–FY2031 自由現金流扣股利合計；US$ M；情境 A／B／C）"
     },
     "verdict": {
      "value": "通過（FY2027–FY2031 自由現金流扣股利合計為正）",
      "cell": "Val!B15",
-     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.2.xlsx",
+     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
      "label": "收支關卡判定"
     },
     "status": "通過",
@@ -8222,9 +8222,9 @@
    "link": "models/intuit.html",
    "read": {
     "name": "Intuit",
-    "ver": "v2.2",
+    "ver": "v2.3",
     "date": "2026-12-24",
-    "model_ver": "v0.2",
+    "model_ver": "v0.3",
     "px_date": "2026-12-23",
     "page": "stocks/intuit.html",
     "url": "../stocks/intuit.html"
@@ -14287,9 +14287,9 @@
    "sections": {
     "公司在做什麼": "<ul><li>經營一張全球分散式網路，客戶的網站與應用流量經過它，就能被加速、防護（擋攻擊與惡意機器人）與管控<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>產品敘事分五塊：Application Services、Zero Trust／SASE（安全存取服務邊緣）、Network Services、Developer Platform（Workers 無伺服器運算、Workers AI、R2 儲存）、AI 代理流量管控（pay-per-crawl 等）；皆無分項營收<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>官方只有一個應報導分部，營收拆分只有地區別；訂閱與用量營收的比例公司不揭露，模型以用量占比 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (2)\">8%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (2)\">30%</span>（基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (2)\">15%</span>）作 Assumed。</li><li>2025-12 收購 Replicate、2026 年收購 VoidZero（商譽 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (5)\">142.7M</span>，Q3 2026 10-Q）。</li><li>AI 為什麼影響它：公司稱 2026 年 5 月起非人類流量超過人類流量，AI 代理請求每月數千億；但沒有 AI 營收、token 量或 pay-per-crawl 營收數字<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>單一營收線</td><td>防護範圍訂閱加用量型服務；不拆分</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (2)(3)\">100%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (2)(3)\">2,167.9M</span>）</td><td>FY2025</td></tr><tr><td>地理：美國</td><td>揭露細項，非分部</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)\">51%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)\">1,078.2M</span>）</td><td>2026 前九個月</td></tr><tr><td>地理：EMEA</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">27%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">565.0M</span>）</td><td>2026 前九個月</td></tr><tr><td>地理：APAC</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">14%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">309.7M</span>）</td><td>2026 前九個月</td></tr><tr><td>地理：其他</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">8%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">165.4M</span>）</td><td>2026 前九個月</td></tr></tbody></table></div><ul><li>營收年增：FY2025 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)(8)\">2,167.9M</span>（FY2024 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)(8)\">1,669.6M</span>）；2026 Q3 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)(8)\">782.5M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)(8)\">39%</span>（Q1 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)(8)\">33.5%</span>、Q2 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)(8)\">35.9%</span>、Q3 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (3)(8)\">39.2%</span>）。</li><li>非 GAAP 毛利率 2026 前九個月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">72.8%</span>（上年同期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">76.2%</span>）；GAAP 營業利益率 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">15.8%</span>（含重組 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">161.7M</span>）。</li><li>股票薪酬（含雇主稅）占營收：FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">22.6%</span>、2026 前九個月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">20.9%</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>本專案產業地位分數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json 資安次產業 companies\">77</span>（資安次產業，與 Fortinet、Okta、Zscaler 並列）。</li><li>大客戶（年化營收逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">100K</span>）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">5,006</span> 家（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">25%</span>），淨留存率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">122%</span>；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">2,876.8M</span>。</li><li>付費客戶數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">332,466</span>（2025），2026 年起公司停止揭露。</li><li>開發者人數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">7.4</span> 百萬（Q2，二手轉述）；Developer ARR 2025 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">137%</span>（公司 Investor Day）。</li><li>估值位置：現價 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)(10)\">38.9 倍</span>，為七家同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)(10)\">13.0 倍</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)(10)\">3.0 倍</span>；歷史相對倍數基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)(10)\">1.92</span>，兩讀數差 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)(10)\">3.4%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本專案產業地位分數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json 資安次產業 companies\">77</span>（資安次產業，與 Fortinet、Okta、Zscaler 並列）。</li><li>大客戶（年化營收逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">100K</span>）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">5,006</span> 家（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">25%</span>），淨留存率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">122%</span>；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">2,876.8M</span>。</li><li>付費客戶數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">332,466</span>（2025），2026 年起公司停止揭露。</li><li>開發者人數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">7.4</span> 百萬（Q2，二手轉述）；Developer ARR 2025 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (4)\">137%</span>（公司 Investor Day）。</li><li>估值位置：2026-12-23 收盤 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：cloudflare 模型 v0.5 Val 頁\">51.8 倍</span>，為六家同業中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：cloudflare 模型 v0.5 Val 頁\">17.5 倍</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：cloudflare 模型 v0.5 Val 頁\">3.0 倍</span>（Zscaler 已宣布被收購，不計入）；模型採用的相對倍數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：cloudflare 模型 v0.5 Val 頁\">2.22</span>，歷史中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：cloudflare 模型 v0.5 Val 頁\">1.82</span>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>共同創辦人、執行長</td><td>Matthew Prince</td><td>創辦 2009</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、總裁</td><td>Michelle Zatlyn</td><td>創辦 2009</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Thomas Seifert</td><td>未確認</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>組織：2026-05-07 公告約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">20%</span> 人力（逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">1,100</span> 人）的重組，預估費用上限 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">165M</span>，前九個月已列 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)\">161.7M</span>。</li><li>資本支出與承諾：FY2026 網路資本支出指引占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\">14%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\">15%</span>；2026-10 新簽運算與機房承諾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\">461.1M</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\">3</span>–10 年）。</li><li>債務：2026 年票據已清償；2030 年票 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (11)\">2,000M</span>、2031 年票 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (11)\">2,500M</span>（零息）。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Zscaler、CrowdStrike、Palo Alto Networks、Fortinet、Okta</td><td>零信任、SASE、網路與身分安全</td><td>本專案未建立（P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">11.65</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">38.93</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">23.28</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">13.00</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">11.48 倍</span>）</td></tr><tr><td>Datadog、SentinelOne</td><td>開發者與資料／安全平台（同業估值組）</td><td>本專案未建立（P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">13.99</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">6.90 倍</span>）</td></tr><tr><td>超大規模雲端與模型商</td><td>內建基礎安全與流量管控；開發者平台</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>空方論點：模型商與超大規模雲端可能內建基礎安全與流量管控，無量測，屬推論<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\" aria-label=\"出處\">ⓘ</sup>。</li><li>P/S 為估值參考欄位，不代表市占；多家同業價格日逾期<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Zscaler、CrowdStrike、Palo Alto Networks、Fortinet、Okta</td><td>零信任、SASE、網路與身分安全</td><td>CrowdStrike、Palo Alto、Fortinet、Zscaler 已有個股模型；P/S 見 cloudflare 模型 v0.5 Val 頁<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Datadog、SentinelOne</td><td>開發者與資料／安全平台（同業估值組）</td><td>本專案未建立（P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">13.99</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\">6.90 倍</span>）</td></tr><tr><td>超大規模雲端與模型商</td><td>內建基礎安全與流量管控；開發者平台</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>空方論點：模型商與超大規模雲端可能內建基礎安全與流量管控，無量測，屬推論<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\" aria-label=\"出處\">ⓘ</sup>。</li><li>P/S 為估值參考欄位，不代表市占；多家同業價格日逾期<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (10)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案研究包未記錄單一客戶占比；通路夥伴約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (9)\">31%</span> 為二手轉述（SaaStr 引逐字稿），未經公司申報文件核對。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>本輪未查 10-K 客戶集中度章節<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶與單一客戶占比。查過：本專案研究包。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪外部查詢受限，未取得 13F 或委託書持股表，2026-11-30\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：無資料，不推估。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-05｜2026 Q3 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)(11)\">782.5M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)(11)\">39%</span>，高於指引上緣 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)(11)\">6.2%</span>）；全年營收指引上調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)(11)\">2,963</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)(11)\">2,964M</span>；Q4 營收指引 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)(11)\">845</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)(11)\">846M</span></li><li>2026-10｜新簽運算與機房承諾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\">461.1M</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (8)\">3</span>–10 年，未折現）</li><li>2026｜Investor Day（月日研究包未載）：管理層長期目標營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)\">30%</span>、自由現金流率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)\">30%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)\">35%</span>，並提出 2028 年底前年化營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)\">5,000M</span>、2028 年達 GAAP 獲利（投影片配對為推定）</li><li>2026-08-06｜Q2 財報後 FY2026 營收指引上調至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)\">2,864</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (7)\">2,870M</span></li><li>2026-05-07｜公告約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)(11)\">20%</span> 人力重組（費用上限 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)(11)\">165M</span>），Q2 認列 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_cloudflare.md (6)(11)\">150.7M</span></li></ul>",
@@ -14317,7 +14317,7 @@
     "市場定位與產業位置": [
      "本專案：map/dist/data.json 資安次產業 companies",
      "本專案：data/research_cloudflare.md (4)",
-     "本專案：data/research_cloudflare.md (8)(10)"
+     "本專案：cloudflare 模型 v0.5 Val 頁"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證",
@@ -16987,7 +16987,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261224_Snowflake個股模型_v0.5.xlsx；Datadog 20261224_Datadog個股模型_v0.4.xlsx；Palantir 20261224_Palantir個股模型_v0.5.xlsx；CrowdStrike 20261224_CrowdStrike個股模型_v0.4.xlsx；Palo Alto Networks 20261224_Palo Alto Networks個股模型_v0.6.xlsx；Trend Micro 趨勢科技 20261224_趨勢科技個股模型_v0.5.xlsx；Salesforce 20261224_Salesforce個股模型_v0.6.xlsx；HubSpot 20261224_HubSpot個股模型_v0.4.xlsx；Accenture 20261224_Accenture個股模型_v0.5.xlsx；Fujitsu 富士通 20261224_Fujitsu個股模型_v0.4.xlsx；野村總研 NRI 20261224_野村總研個股模型_v0.5.xlsx；AppLovin 20261224_AppLovin個股模型_v0.4.xlsx；Naver 20261224_Naver個股模型_v0.5.xlsx；LY Corp 20261224_LY個股模型_v0.4.xlsx；Zscaler 20261224_Zscaler個股模型_v0.4.xlsx；Fortinet 20261224_Fortinet個股模型_v0.3.xlsx；Cloudflare 20261224_Cloudflare個股模型_v0.4.xlsx；MongoDB 20261224_MongoDB個股模型_v0.3.xlsx；Kakao 20261224_Kakao個股模型_v0.3.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.3.xlsx；快手 20261224_快手個股模型_v0.3.xlsx；NEC 20261224_NEC個股模型_v0.3.xlsx；Samsung SDS 20261224_SamsungSDS個股模型_v0.4.xlsx；Cognizant 20261224_Cognizant個股模型_v0.3.xlsx；Adobe 20261224_Adobe個股模型_v0.4.xlsx；ServiceNow 20261224_ServiceNow個股模型_v0.3.xlsx；SAP 20261224_SAP個股模型_v0.3.xlsx；Recruit 瑞可利 20261224_Recruit個股模型_v0.3.xlsx；Capcom 20261224_Capcom個股模型_v0.3.xlsx；Thomson Reuters 20261224_ThomsonReuters個股模型_v0.3.xlsx；任天堂 20261224_任天堂個股模型_v0.2.xlsx；Nexon 20261224_Nexon個股模型_v0.2.xlsx；萬代南夢宮 20261224_萬代南夢宮個股模型_v0.2.xlsx；Workday 20261224_Workday個股模型_v0.2.xlsx；Atlassian 20261224_Atlassian個股模型_v0.2.xlsx；Intuit 20261224_Intuit個股模型_v0.2.xlsx；RELX 20261224_RELX個股模型_v0.2.xlsx；騰訊 20261224_騰訊個股模型_v0.2.xlsx；Teleperformance 20261224_Teleperformance個股模型_v0.2.xlsx；Tata Consultancy Services 20261224_TCS個股模型_v0.2.xlsx；Omnicom 20261224_Omnicom個股模型_v0.2.xlsx；美團 20261224_美團個股模型_v0.2.xlsx；阿里巴巴 20261224_阿里巴巴個股模型_v0.2.xlsx；拼多多 20261224_拼多多個股模型_v0.2.xlsx；Netflix 20261224_Netflix個股模型_v0.2.xlsx；S&P Global 20261224_SPGlobal個股模型_v0.2.xlsx；Veeva 20261224_Veeva個股模型_v0.2.xlsx；Autodesk 20261224_Autodesk個股模型_v0.2.xlsx；ADP 20261224_ADP個股模型_v0.2.xlsx；Publicis 20261224_Publicis個股模型_v0.2.xlsx；Shopify 20261224_Shopify個股模型_v0.2.xlsx；Booking Holdings 20261224_Booking個股模型_v0.2.xlsx；Spotify 20261224_Spotify個股模型_v0.2.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.2.xlsx；美圖 20261224_美圖公司個股模型_v0.2.xlsx"
+   "v": "Snowflake 20261224_Snowflake個股模型_v0.5.xlsx；Datadog 20261224_Datadog個股模型_v0.4.xlsx；Palantir 20261224_Palantir個股模型_v0.5.xlsx；CrowdStrike 20261224_CrowdStrike個股模型_v0.4.xlsx；Palo Alto Networks 20261224_Palo Alto Networks個股模型_v0.6.xlsx；Trend Micro 趨勢科技 20261224_趨勢科技個股模型_v0.5.xlsx；Salesforce 20261224_Salesforce個股模型_v0.6.xlsx；HubSpot 20261224_HubSpot個股模型_v0.4.xlsx；Accenture 20261224_Accenture個股模型_v0.5.xlsx；Fujitsu 富士通 20261224_Fujitsu個股模型_v0.4.xlsx；野村總研 NRI 20261224_野村總研個股模型_v0.5.xlsx；AppLovin 20261224_AppLovin個股模型_v0.4.xlsx；Naver 20261224_Naver個股模型_v0.5.xlsx；LY Corp 20261224_LY個股模型_v0.4.xlsx；Zscaler 20261224_Zscaler個股模型_v0.4.xlsx；Fortinet 20261224_Fortinet個股模型_v0.3.xlsx；Cloudflare 20261224_Cloudflare個股模型_v0.5.xlsx；MongoDB 20261224_MongoDB個股模型_v0.3.xlsx；Kakao 20261224_Kakao個股模型_v0.3.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.3.xlsx；快手 20261224_快手個股模型_v0.3.xlsx；NEC 20261224_NEC個股模型_v0.3.xlsx；Samsung SDS 20261224_SamsungSDS個股模型_v0.4.xlsx；Cognizant 20261224_Cognizant個股模型_v0.3.xlsx；Adobe 20261224_Adobe個股模型_v0.4.xlsx；ServiceNow 20261224_ServiceNow個股模型_v0.3.xlsx；SAP 20261224_SAP個股模型_v0.3.xlsx；Recruit 瑞可利 20261224_Recruit個股模型_v0.3.xlsx；Capcom 20261224_Capcom個股模型_v0.3.xlsx；Thomson Reuters 20261224_ThomsonReuters個股模型_v0.3.xlsx；任天堂 20261224_任天堂個股模型_v0.2.xlsx；Nexon 20261224_Nexon個股模型_v0.2.xlsx；萬代南夢宮 20261224_萬代南夢宮個股模型_v0.2.xlsx；Workday 20261224_Workday個股模型_v0.2.xlsx；Atlassian 20261224_Atlassian個股模型_v0.2.xlsx；Intuit 20261224_Intuit個股模型_v0.3.xlsx；RELX 20261224_RELX個股模型_v0.2.xlsx；騰訊 20261224_騰訊個股模型_v0.2.xlsx；Teleperformance 20261224_Teleperformance個股模型_v0.2.xlsx；Tata Consultancy Services 20261224_TCS個股模型_v0.2.xlsx；Omnicom 20261224_Omnicom個股模型_v0.2.xlsx；美團 20261224_美團個股模型_v0.2.xlsx；阿里巴巴 20261224_阿里巴巴個股模型_v0.2.xlsx；拼多多 20261224_拼多多個股模型_v0.2.xlsx；Netflix 20261224_Netflix個股模型_v0.2.xlsx；S&P Global 20261224_SPGlobal個股模型_v0.2.xlsx；Veeva 20261224_Veeva個股模型_v0.2.xlsx；Autodesk 20261224_Autodesk個股模型_v0.2.xlsx；ADP 20261224_ADP個股模型_v0.2.xlsx；Publicis 20261224_Publicis個股模型_v0.2.xlsx；Shopify 20261224_Shopify個股模型_v0.2.xlsx；Booking Holdings 20261224_Booking個股模型_v0.2.xlsx；Spotify 20261224_Spotify個股模型_v0.2.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.2.xlsx；美圖 20261224_美圖公司個股模型_v0.2.xlsx"
   },
   {
    "k": "相對倍數庫",

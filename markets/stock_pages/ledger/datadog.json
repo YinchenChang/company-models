@@ -10,7 +10,7 @@
   "page": "Datadog",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Val!B10"
  },
  {
@@ -24,7 +24,7 @@
   "page": "Datadog",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 154.768645262516,
+  "value": 154.677691498425,
   "source": "Val!B9"
  },
  {
@@ -59,21 +59,21 @@
   "page": "Datadog",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 96.4052216526022,
+  "value": 96.356848533261,
   "source": "Val!B20"
  },
  {
   "page": "Datadog",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 90.65423909451,
+  "value": 90.6084794423494,
   "source": "Val!C20"
  },
  {
   "page": "Datadog",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 82.8844456872003,
+  "value": 82.84243058268,
   "source": "Val!D20"
  },
  {
@@ -101,7 +101,7 @@
   "page": "Datadog",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.5381683515998947,
+  "value": -0.5384013274336269,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -612,623 +612,623 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收率（10-Q 未揭露；未找到）：高",
-  "value": 90.2048857147367,
+  "value": 90.1594088326911,
   "source": "Sens!D4"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收率（10-Q 未揭露；未找到）：高",
-  "value": 0.000613972459008849,
+  "value": 0.000614282340198447,
   "source": "Sens!E4"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：評價股數計入 RSU 與選擇權（1＝是；0＝只用流通股）：低",
-  "value": 90.771789323116,
+  "value": 90.7263124410703,
   "source": "Sens!D5"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：評價股數計入 RSU 與選擇權（1＝是；0＝只用流通股）：低",
-  "value": 0.00690245303394832,
+  "value": 0.00690593680642371,
   "source": "Sens!E5"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：2029 票據視為股份（1＝以 if-converted 計入股數並移除債務；0＝視為債務）：高",
-  "value": 91.4928242536581,
+  "value": 91.4473473716125,
   "source": "Sens!D6"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：2029 票據視為股份（1＝以 if-converted 計入股數並移除債務；0＝視為債務）：高",
-  "value": 0.0149006631133117,
+  "value": 0.0149081837034228,
   "source": "Sens!E6"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：Q4 26E 營收季增率（相對 3Q26）：低",
-  "value": 89.706324788744,
+  "value": 89.661085429851,
   "source": "Sens!D7"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 26E 營收季增率（相對 3Q26）：低",
-  "value": -0.00491640457897125,
+  "value": -0.00491624986450445,
   "source": "Sens!E7"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：Q4 26E 營收季增率（相對 3Q26）：高",
-  "value": 90.5927479756672,
+  "value": 90.5470335704689,
   "source": "Sens!D8"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 26E 營收季增率（相對 3Q26）：高",
-  "value": 0.00491640457897091,
+  "value": 0.00491624986450412,
   "source": "Sens!E8"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2026E（Bits AI 等；公司未揭露）：低",
-  "value": 90.6042519017893,
+  "value": 90.5585315467049,
   "source": "Sens!D9"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2026E（Bits AI 等；公司未揭露）：低",
-  "value": 0.00504401395538889,
+  "value": 0.00504385761380854,
   "source": "Sens!E9"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2026E（Bits AI 等；公司未揭露）：高",
-  "value": 89.331048446955,
+  "value": 89.2860098163791,
   "source": "Sens!D10"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2026E（Bits AI 等；公司未揭露）：高",
-  "value": -0.00907922511969983,
+  "value": -0.00907894370485496,
   "source": "Sens!E10"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶占 FY2026E 平台營收比（扣除 AI credits）：低",
-  "value": 90.2792240975349,
+  "value": 90.2336866974439,
   "source": "Sens!D11"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶占 FY2026E 平台營收比（扣除 AI credits）：低",
-  "value": 0.00143858438472111,
+  "value": 0.00143863881386719,
   "source": "Sens!E11"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶占 FY2026E 平台營收比（扣除 AI credits）：高",
-  "value": 90.0198486668763,
+  "value": 89.974432302876,
   "source": "Sens!D12"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶占 FY2026E 平台營收比（扣除 AI credits）：高",
-  "value": -0.00143858438472133,
+  "value": -0.00143863881386763,
   "source": "Sens!E12"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2027（情境 A）：低",
-  "value": 89.6440520683711,
+  "value": 89.5988028806876,
   "source": "Sens!D13"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2027（情境 A）：低",
-  "value": -0.00560717596695581,
+  "value": -0.00560747897791958,
   "source": "Sens!E13"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2027（情境 A）：高",
-  "value": 91.0067314108629,
+  "value": 90.9608750382138,
   "source": "Sens!D14"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2027（情境 A）：高",
-  "value": 0.00950859053809272,
+  "value": 0.00950917797496476,
   "source": "Sens!E14"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2027（情境 B）：低",
-  "value": 88.1650157804173,
+  "value": 88.12044967582,
   "source": "Sens!D15"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2027（情境 B）：低",
-  "value": -0.022013652886406,
+  "value": -0.0220146554477542,
   "source": "Sens!E15"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2027（情境 B）：高",
-  "value": 91.1605050098746,
+  "value": 91.1145727391048,
   "source": "Sens!D16"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2027（情境 B）：高",
-  "value": 0.0112143519339112,
+  "value": 0.0112149579558405,
   "source": "Sens!E16"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2027（情境 C）：低",
-  "value": 89.1806223024885,
+  "value": 89.135600809167,
   "source": "Sens!D17"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2027（情境 C）：低",
-  "value": -0.0107478542719202,
+  "value": -0.0107482248454216,
   "source": "Sens!E17"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2027（情境 C）：高",
-  "value": 91.1417966830998,
+  "value": 91.09586441233,
   "source": "Sens!D18"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2027（情境 C）：高",
-  "value": 0.0110068264432035,
+  "value": 0.0110073277238778,
   "source": "Sens!E18"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2032（線性收斂目標）：低",
-  "value": 89.7308796960574,
+  "value": 89.6854028140117,
   "source": "Sens!D19"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2032（線性收斂目標）：低",
-  "value": -0.00464402483861082,
+  "value": -0.00464636874820856,
   "source": "Sens!E19"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶用量成長 FY2032（線性收斂目標）：高",
-  "value": 90.5928270236523,
+  "value": 90.5473501416067,
   "source": "Sens!D20"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶用量成長 FY2032（線性收斂目標）：高",
-  "value": 0.00491728143301007,
+  "value": 0.00491976325934518,
   "source": "Sens!E20"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶單價年變動（量大折扣、承諾用量折價）：低",
-  "value": 86.5904192676484,
+  "value": 86.5457060136334,
   "source": "Sens!D21"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶單價年變動（量大折扣、承諾用量折價）：低",
-  "value": -0.0394801488436688,
+  "value": -0.0394916001150896,
   "source": "Sens!E21"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：非 AI 客戶單價年變動（量大折扣、承諾用量折價）：高",
-  "value": 93.9296279304976,
+  "value": 93.8833874204214,
   "source": "Sens!D22"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：非 AI 客戶單價年變動（量大折扣、承諾用量折價）：高",
-  "value": 0.0419313476251901,
+  "value": 0.0419440360537222,
   "source": "Sens!E22"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2027（情境 A）：低",
-  "value": 89.682146384626,
+  "value": 89.6368642591625,
   "source": "Sens!D23"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2027（情境 A）：低",
-  "value": -0.00518460788969599,
+  "value": -0.0051850631768332,
   "source": "Sens!E23"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2027（情境 A）：高",
-  "value": 90.6553893705261,
+  "value": 90.6097177318982,
   "source": "Sens!D24"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2027（情境 A）：高",
-  "value": 0.00561126555521962,
+  "value": 0.00561193618293454,
   "source": "Sens!E24"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2027（情境 B）：低",
-  "value": 88.8935081368838,
+  "value": 88.8486462756241,
   "source": "Sens!D25"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2027（情境 B）：低",
-  "value": -0.0139327199642675,
+  "value": -0.0139329263464941,
   "source": "Sens!E25"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2027（情境 B）：高",
-  "value": 90.9581062617429,
+  "value": 90.9122603672257,
   "source": "Sens!D26"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2027（情境 B）：高",
-  "value": 0.00896920729696493,
+  "value": 0.00896963878818702,
   "source": "Sens!E26"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2027（情境 C）：低",
-  "value": 89.6237421711302,
+  "value": 89.5785557155668,
   "source": "Sens!D27"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2027（情境 C）：低",
-  "value": -0.00583246716706565,
+  "value": -0.00583218766732962,
   "source": "Sens!E27"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2027（情境 C）：高",
-  "value": 90.6981608574713,
+  "value": 90.6523935489434,
   "source": "Sens!D28"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2027（情境 C）：高",
-  "value": 0.00608571599236729,
+  "value": 0.0060855643111446,
   "source": "Sens!E28"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2032（線性收斂目標）：低",
-  "value": 90.0602132868253,
+  "value": 90.0147364047796,
   "source": "Sens!D29"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2032（線性收斂目標）：低",
-  "value": -0.000990832554053411,
+  "value": -0.000991332642234721,
   "source": "Sens!E29"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶用量成長 FY2032（線性收斂目標）：高",
-  "value": 90.2457905682091,
+  "value": 90.2003136861634,
   "source": "Sens!D30"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶用量成長 FY2032（線性收斂目標）：高",
-  "value": 0.0010677169275215,
+  "value": 0.00106825582040804,
   "source": "Sens!E30"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶單價 FY2027 變動（情境 A）：低",
-  "value": 89.8181559415658,
+  "value": 89.7727781462023,
   "source": "Sens!D31"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶單價 FY2027 變動（情境 A）：低",
-  "value": -0.00367589733612006,
+  "value": -0.00367665292546637,
   "source": "Sens!E31"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶單價 FY2027 變動（情境 A）：高",
-  "value": 90.4911868044943,
+  "value": 90.4456108357664,
   "source": "Sens!D32"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶單價 FY2027 變動（情境 A）：高",
-  "value": 0.00378981896080099,
+  "value": 0.00379063204811358,
   "source": "Sens!E32"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶單價 FY2027 變動（情境 B）：低",
-  "value": 89.6272605812705,
+  "value": 89.5819613718963,
   "source": "Sens!D33"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶單價 FY2027 變動（情境 B）：低",
-  "value": -0.00579343856767955,
+  "value": -0.00579439074288035,
   "source": "Sens!E33"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶單價 FY2027 變動（情境 B）：高",
-  "value": 90.6860871478633,
+  "value": 90.6404325931462,
   "source": "Sens!D34"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶單價 FY2027 變動（情境 B）：高",
-  "value": 0.00595178618981351,
+  "value": 0.00595281828545446,
   "source": "Sens!E34"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶單價 FY2027 變動（情境 C）：低",
-  "value": 89.7970283308001,
+  "value": 89.7516949536045,
   "source": "Sens!D35"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶單價 FY2027 變動（情境 C）：低",
-  "value": -0.00391025917106202,
+  "value": -0.00391064008114794,
   "source": "Sens!E35"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 原生客戶單價 FY2027 變動（情境 C）：高",
-  "value": 90.3312846352779,
+  "value": 90.2857360008073,
   "source": "Sens!D36"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生客戶單價 FY2027 變動（情境 C）：高",
-  "value": 0.00201607529407277,
+  "value": 0.00201629650933777,
   "source": "Sens!E36"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：事件型尾端：最大客戶與同群體 FY2027 用量再下降比例（基準 0）：高",
-  "value": 84.301426722918,
+  "value": 84.2591001140091,
   "source": "Sens!D37"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：事件型尾端：最大客戶與同群體 FY2027 用量再下降比例（基準 0）：高",
-  "value": -0.0648712116997859,
+  "value": -0.0648689905712904,
   "source": "Sens!E37"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2027（情境 A）：低",
-  "value": 89.9529404369255,
+  "value": 89.907605634395,
   "source": "Sens!D38"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2027（情境 A）：低",
-  "value": -0.00218077599918653,
+  "value": -0.00218029983171419,
   "source": "Sens!E38"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2027（情境 A）：高",
-  "value": 90.4865580026858,
+  "value": 90.4408375557571,
   "source": "Sens!D39"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2027（情境 A）：高",
-  "value": 0.00373847314146269,
+  "value": 0.00373765685436789,
   "source": "Sens!E39"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2027（情境 B）：低",
-  "value": 89.8686850318055,
+  "value": 89.8234111204957,
   "source": "Sens!D40"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2027（情境 B）：低",
-  "value": -0.00311539428455176,
+  "value": -0.00311471404530628,
   "source": "Sens!E40"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2027（情境 B）：高",
-  "value": 90.5427282727658,
+  "value": 90.4969672316899,
   "source": "Sens!D41"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2027（情境 B）：高",
-  "value": 0.00436155199837285,
+  "value": 0.00436059966342839,
   "source": "Sens!E41"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2027（情境 C）：低",
-  "value": 90.0371958420456,
+  "value": 89.9918001482943,
   "source": "Sens!D42"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2027（情境 C）：低",
-  "value": -0.00124615771382031,
+  "value": -0.001245885618122,
   "source": "Sens!E42"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2027（情境 C）：高",
-  "value": 90.2899620574057,
+  "value": 90.2443836899921,
   "source": "Sens!D43"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2027（情境 C）：高",
-  "value": 0.00155769714227616,
+  "value": 0.00155735702265325,
   "source": "Sens!E43"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2028 年增：低",
-  "value": 90.1918883911659,
+  "value": 90.1464115091203,
   "source": "Sens!D44"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2028 年增：低",
-  "value": 0.000469797301904329,
+  "value": 0.000470034415710918,
   "source": "Sens!E44"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 營收 FY2028 年增：高",
-  "value": 90.1244143520111,
+  "value": 90.0789374699655,
   "source": "Sens!D45"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 營收 FY2028 年增：高",
-  "value": -0.000278670653257707,
+  "value": -0.000278811302552029,
   "source": "Sens!E45"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 年增每年下降（百分點）：低",
-  "value": 90.1604657528887,
+  "value": 90.114988870843,
   "source": "Sens!D46"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 年增每年下降（百分點）：低",
-  "value": 0.000121236016530801,
+  "value": 0.000121297206182147,
   "source": "Sens!E46"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 年增每年下降（百分點）：高",
-  "value": 90.1537478169116,
+  "value": 90.108270934866,
   "source": "Sens!D47"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 年增每年下降（百分點）：高",
-  "value": 4.67160994388482e-05,
+  "value": 4.67396777614759e-05,
   "source": "Sens!E47"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 年增下限：低",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D48"
  },
  {
@@ -1242,21 +1242,21 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：AI 產品 credits 年增下限：高",
-  "value": 90.1550081460065,
+  "value": 90.1095312639608,
   "source": "Sens!D49"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 產品 credits 年增下限：高",
-  "value": 6.06965273530768e-05,
+  "value": 6.07271618082716e-05,
   "source": "Sens!E49"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：每次 Bits Investigation 耗用 credits（官網估算）：低",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D50"
  },
  {
@@ -1270,7 +1270,7 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：每次 Bits Investigation 耗用 credits（官網估算）：高",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D51"
  },
  {
@@ -1284,7 +1284,7 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：每 credit 價格（年約牌價）：低",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D52"
  },
  {
@@ -1298,7 +1298,7 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：每 credit 價格（年約牌價）：高",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D53"
  },
  {
@@ -1312,203 +1312,203 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：每任務推論成本 ÷ 每任務 credit 收入（公司：credits 定價貼近推論成本）：低",
-  "value": 90.8541946600075,
+  "value": 90.8087177779618,
   "source": "Sens!D54"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務推論成本 ÷ 每任務 credit 收入（公司：credits 定價貼近推論成本）：低",
-  "value": 0.00781654910363994,
+  "value": 0.00782049423423126,
   "source": "Sens!E54"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：每任務推論成本 ÷ 每任務 credit 收入（公司：credits 定價貼近推論成本）：高",
-  "value": 89.7972072433047,
+  "value": 89.751730361259,
   "source": "Sens!D55"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務推論成本 ÷ 每任務 credit 收入（公司：credits 定價貼近推論成本）：高",
-  "value": -0.00390827455181963,
+  "value": -0.00391024711711607,
   "source": "Sens!E55"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：實際採用的 token 價格（Terra／Sol／Astra 層；Sens 低＝Terra、高＝As",
-  "value": 90.9252387326044,
+  "value": 90.8797618505588,
   "source": "Sens!D56"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：實際採用的 token 價格（Terra／Sol／Astra 層；Sens 低＝Terra、高＝As",
-  "value": 0.00860461829897896,
+  "value": 0.00860896118001708,
   "source": "Sens!E56"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：實際採用的 token 價格（Terra／Sol／Astra 層；Sens 低＝Terra、高＝As",
-  "value": 87.4794153103524,
+  "value": 87.4339384283067,
   "source": "Sens!D57"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：實際採用的 token 價格（Terra／Sol／Astra 層；Sens 低＝Terra、高＝As",
-  "value": -0.0296187998187006,
+  "value": -0.0296337488750829,
   "source": "Sens!E57"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型的任務占比（模型組合）：高",
-  "value": 90.5164814384534,
+  "value": 90.4710045564077,
   "source": "Sens!D58"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：路由到便宜模型的任務占比（模型組合）：高",
-  "value": 0.00407040425246397,
+  "value": 0.0040724586470724,
   "source": "Sens!E58"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動（市場價；待 AI供應鏈 登錄價格路徑）：低",
-  "value": 91.5215903514905,
+  "value": 91.4761134694449,
   "source": "Sens!D59"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動（市場價；待 AI供應鏈 登錄價格路徑）：低",
-  "value": 0.0152197562444227,
+  "value": 0.0152274378856649,
   "source": "Sens!E59"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動（市場價；待 AI供應鏈 登錄價格路徑）：高",
-  "value": 87.1117536103488,
+  "value": 87.0662767283031,
   "source": "Sens!D60"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動（市場價；待 AI供應鏈 登錄價格路徑）：高",
-  "value": -0.0336971535713458,
+  "value": -0.03371416103457,
   "source": "Sens!E60"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：token 價格變動轉嫁到 credit 價格的比例（聯動）：低",
-  "value": 90.7815466704518,
+  "value": 90.7360697884062,
   "source": "Sens!D61"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格變動轉嫁到 credit 價格的比例（聯動）：低",
-  "value": 0.00701068817000539,
+  "value": 0.0070142265703923,
   "source": "Sens!E61"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：token 價格變動轉嫁到 credit 價格的比例（聯動）：高",
-  "value": 87.1117536103488,
+  "value": 87.0662767283031,
   "source": "Sens!D62"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格變動轉嫁到 credit 價格的比例（聯動）：高",
-  "value": -0.0336971535713458,
+  "value": -0.03371416103457,
   "source": "Sens!E62"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：non-GAAP 毛利率（不含 AI 推論成本；近四季）：低",
-  "value": 88.5048047424397,
+  "value": 88.4593278603941,
   "source": "Sens!D63"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：non-GAAP 毛利率（不含 AI 推論成本；近四季）：低",
-  "value": -0.0182444825095136,
+  "value": -0.0182536907758628,
   "source": "Sens!E63"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：non-GAAP 毛利率（不含 AI 推論成本；近四季）：高",
-  "value": 91.0980370200726,
+  "value": 91.052560138027,
   "source": "Sens!D64"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：non-GAAP 毛利率（不含 AI 推論成本；近四季）：高",
-  "value": 0.0105214144845476,
+  "value": 0.0105267248016208,
   "source": "Sens!E64"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：單位成本年變動（工程效率；基準持平）：高",
-  "value": 92.0361454009733,
+  "value": 91.9906685189277,
   "source": "Sens!D65"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：單位成本年變動（工程效率；基準持平）：高",
-  "value": 0.0209275509833913,
+  "value": 0.0209381134349933,
   "source": "Sens!E65"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：non-GAAP 營業費用率每年變動（三項合計）：低",
-  "value": 88.1537362472406,
+  "value": 88.108259365195,
   "source": "Sens!D66"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：non-GAAP 營業費用率每年變動（三項合計）：低",
-  "value": -0.0221387731435849,
+  "value": -0.0221499469173353,
   "source": "Sens!E66"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：non-GAAP 營業費用率每年變動（三項合計）：高",
-  "value": 92.9056413304906,
+  "value": 92.8601644484449,
   "source": "Sens!D67"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：non-GAAP 營業費用率每年變動（三項合計）：高",
-  "value": 0.030572591483998,
+  "value": 0.0305880219334629,
   "source": "Sens!E67"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：non-GAAP 營業費用率（三項合計）下限：低",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D68"
  },
  {
@@ -1522,7 +1522,7 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：non-GAAP 營業費用率（三項合計）下限：高",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D69"
  },
  {
@@ -1536,35 +1536,35 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收每年變動（歷史規模經濟：FY2023 22.7% → 近四季 20.1%，斜率 ÷ 2",
-  "value": 84.8355101100067,
+  "value": 84.790033227961,
   "source": "Sens!D70"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收每年變動（歷史規模經濟：FY2023 22.7% → 近四季 20.1%，斜率 ÷ 2",
-  "value": -0.058946795351993,
+  "value": -0.0589765466914343,
   "source": "Sens!E70"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收每年變動（歷史規模經濟：FY2023 22.7% → 近四季 20.1%，斜率 ÷ 2",
-  "value": 92.4047212636337,
+  "value": 92.3592443815881,
   "source": "Sens!D71"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收每年變動（歷史規模經濟：FY2023 22.7% → 近四季 20.1%，斜率 ÷ 2",
-  "value": 0.0250160452502697,
+  "value": 0.0250286712267846,
   "source": "Sens!E71"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收下限（成熟大型軟體公司區間下緣）：低",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D72"
  },
  {
@@ -1578,21 +1578,21 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收下限（成熟大型軟體公司區間下緣）：高",
-  "value": 88.674349466815,
+  "value": 88.6288725847694,
   "source": "Sens!D73"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收下限（成熟大型軟體公司區間下緣）：高",
-  "value": -0.0163637770596654,
+  "value": -0.0163720361055203,
   "source": "Sens!E73"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：現金收益率（期初現金＋有價證券）：低",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D74"
  },
  {
@@ -1606,7 +1606,7 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：現金收益率（期初現金＋有價證券）：高",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D75"
  },
  {
@@ -1620,91 +1620,91 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅率 Q4 26E：低",
-  "value": 90.1515803095796,
+  "value": 90.106103427534,
   "source": "Sens!D76"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 所得稅率 Q4 26E：低",
-  "value": 2.26726332270832e-05,
+  "value": 2.26840764485647e-05,
   "source": "Sens!E76"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅率 Q4 26E：高",
-  "value": 90.1454485274576,
+  "value": 90.099971645412,
   "source": "Sens!D77"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 所得稅率 Q4 26E：高",
-  "value": -4.53452664546106e-05,
+  "value": -4.53681528961303e-05,
   "source": "Sens!E77"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅率 FY2027：低",
-  "value": 90.1693132818557,
+  "value": 90.1238363998101,
   "source": "Sens!D78"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 所得稅率 FY2027：低",
-  "value": 0.00021937882815326,
+  "value": 0.000219489551967378,
   "source": "Sens!E78"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅率 FY2027：高",
-  "value": 90.1258041026255,
+  "value": 90.0803272205798,
   "source": "Sens!D79"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 所得稅率 FY2027：高",
-  "value": -0.000263254593784068,
+  "value": -0.000263387462360876,
   "source": "Sens!E79"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅率長期（FY2030 起；自 FY2027 線性）：低",
-  "value": 90.3833339350508,
+  "value": 90.3378570530051,
   "source": "Sens!D80"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 所得稅率長期（FY2030 起；自 FY2027 線性）：低",
-  "value": 0.00259344154421348,
+  "value": 0.00259475049339719,
   "source": "Sens!E80"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：GAAP 所得稅率長期（FY2030 起；自 FY2027 線性）：高",
-  "value": 89.8375741408386,
+  "value": 89.7920972587929,
   "source": "Sens!D81"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：GAAP 所得稅率長期（FY2030 起；自 FY2027 線性）：高",
-  "value": -0.00346049745663024,
+  "value": -0.00346224402205231,
   "source": "Sens!E81"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：稀釋股數年增（股票薪酬；無回購）：低",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D82"
  },
  {
@@ -1718,7 +1718,7 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：稀釋股數年增（股票薪酬；無回購）：高",
-  "value": 90.1495363822056,
+  "value": 90.10405950016,
   "source": "Sens!D83"
  },
  {
@@ -1732,322 +1732,322 @@
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收：低",
-  "value": 90.0454752371104,
+  "value": 89.9999983550647,
   "source": "Sens!D84"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收：低",
-  "value": -0.00115431703002922,
+  "value": -0.00115489963129878,
   "source": "Sens!E84"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收：高",
-  "value": 90.3056280998484,
+  "value": 90.2601512178028,
   "source": "Sens!D85"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收：高",
-  "value": 0.00173147554504349,
+  "value": 0.00173234944694767,
   "source": "Sens!E85"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：資本支出＋資本化軟體占營收：低",
-  "value": 90.4096892449436,
+  "value": 90.364212362898,
   "source": "Sens!D86"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出＋資本化軟體占營收：低",
-  "value": 0.00288579257507249,
+  "value": 0.00288724907824567,
   "source": "Sens!E86"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：資本支出＋資本化軟體占營收：高",
-  "value": 89.8893835194676,
+  "value": 89.8439066374219,
   "source": "Sens!D87"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出＋資本化軟體占營收：高",
-  "value": -0.0028857925750726,
+  "value": -0.00288724907824611,
   "source": "Sens!E87"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：營運資金增加 ÷ 營收增量（負＝流入；歷史：FY2024 −11.1%、FY2025 −18.3%、",
-  "value": 90.4719228397899,
+  "value": 90.4264459577443,
   "source": "Sens!D88"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（負＝流入；歷史：FY2024 −11.1%、FY2025 −18.3%、",
-  "value": 0.0035761299560928,
+  "value": 0.00357793488298674,
   "source": "Sens!E88"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：營運資金增加 ÷ 營收增量（負＝流入；歷史：FY2024 −11.1%、FY2025 −18.3%、",
-  "value": 89.4430298900527,
+  "value": 89.3975530080071,
   "source": "Sens!D89"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（負＝流入；歷史：FY2024 −11.1%、FY2025 −18.3%、",
-  "value": -0.00783705075484298,
+  "value": -0.00784100623292794,
   "source": "Sens!E89"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年期美國公債，2026-12-02）：低",
-  "value": 90.4491313662778,
+  "value": 90.4036544842322,
   "source": "Sens!D90"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年期美國公債，2026-12-02）：低",
-  "value": 0.00332331142338882,
+  "value": 0.00332498874894438,
   "source": "Sens!E90"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年期美國公債，2026-12-02）：高",
-  "value": 89.8787292942241,
+  "value": 89.8332524121784,
   "source": "Sens!D91"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年期美國公債，2026-12-02）：高",
-  "value": -0.00300397649116435,
+  "value": -0.00300549264354832,
   "source": "Sens!E91"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：Blume 調整權重：低",
-  "value": 90.4038085676995,
+  "value": 90.3583316856538,
   "source": "Sens!D92"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：Blume 調整權重：低",
-  "value": 0.00282056010156118,
+  "value": 0.00282198368091713,
   "source": "Sens!E92"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：Blume 調整權重：高",
-  "value": 89.9694646234579,
+  "value": 89.9239877414123,
   "source": "Sens!D93"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：Blume 調整權重：高",
-  "value": -0.00199747847825049,
+  "value": -0.00199848663585833,
   "source": "Sens!E93"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 Blume 調整後中位數）：低",
-  "value": 90.5771933892353,
+  "value": 90.5317165071897,
   "source": "Sens!D94"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 Blume 調整後中位數）：低",
-  "value": 0.00474386252211612,
+  "value": 0.00474625682130303,
   "source": "Sens!E94"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 Blume 調整後中位數）：高",
-  "value": 89.5089475010531,
+  "value": 89.4634706190074,
   "source": "Sens!D95"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 Blume 調整後中位數）：高",
-  "value": -0.00710584775984446,
+  "value": -0.00710943418871635,
   "source": "Sens!E95"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 91.0166718729611,
+  "value": 90.9711949909154,
   "source": "Sens!D96"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.00961885690769515,
+  "value": 0.00962371169030285,
   "source": "Sens!E96"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 89.4871034455798,
+  "value": 89.4416265635342,
   "source": "Sens!D97"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.00734815688698942,
+  "value": -0.00735186561294265,
   "source": "Sens!E97"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：稅前債務利差（相對 rf）：低",
-  "value": 90.1574108799825,
+  "value": 90.1119339979368,
   "source": "Sens!D98"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務利差（相對 rf）：低",
-  "value": 8.73492875606008e-05,
+  "value": 8.73933740668242e-05,
   "source": "Sens!E98"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：稅前債務利差（相對 rf）：高",
-  "value": 90.1416778923029,
+  "value": 90.0962010102573,
   "source": "Sens!D99"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務利差（相對 rf）：高",
-  "value": -8.71717173275277e-05,
+  "value": -8.72157142114416e-05,
   "source": "Sens!E99"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 90.1048792028083,
+  "value": 90.0594023207627,
   "source": "Sens!D100"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.000495367820949943,
+  "value": -0.000495617840583384,
   "source": "Sens!E100"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 90.1941935616029,
+  "value": 90.1487166795573,
   "source": "Sens!D101"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.000495367820949832,
+  "value": 0.000495617840584162,
   "source": "Sens!E101"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（基準 0＝新投資價值中性）：低",
-  "value": 89.8222412557014,
+  "value": 89.7767643736557,
   "source": "Sens!D102"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（基準 0＝新投資價值中性）：低",
-  "value": -0.00363058025186713,
+  "value": -0.00363241266064918,
   "source": "Sens!E102"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（基準 0＝新投資價值中性）：高",
-  "value": 90.6247241864585,
+  "value": 90.5792473044128,
   "source": "Sens!D103"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（基準 0＝新投資價值中性）：高",
-  "value": 0.00527110646735029,
+  "value": 0.0052737668745324,
   "source": "Sens!E103"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：DCF 加回股票薪酬（稅後；0＝不加回，預設）：高",
-  "value": 108.545256728123,
+  "value": 108.499779846077,
   "source": "Sens!D104"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 加回股票薪酬（稅後；0＝不加回，預設）：高",
-  "value": 0.204057847484931,
+  "value": 0.204160838567816,
   "source": "Sens!E104"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（Comparable＝1−本值）：低",
-  "value": 115.99717993433,
+  "value": 115.933512299466,
   "source": "Sens!D105"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（Comparable＝1−本值）：低",
-  "value": 0.286719650365572,
+  "value": 0.286662476059252,
   "source": "Sens!E105"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（Comparable＝1−本值）：高",
-  "value": 64.3018928300815,
+  "value": 64.2746067008541,
   "source": "Sens!D106"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（Comparable＝1−本值）：高",
-  "value": -0.286719650365569,
+  "value": -0.28666247605925,
   "source": "Sens!E106"
  },
  {
@@ -2061,91 +2061,91 @@
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S 取值開關（0＝2026-12-23 現價中位；1＝資料庫最近一季中位，G7 第 2 條",
-  "value": 0.222708603837649,
+  "value": 0.223325723368794,
   "source": "Sens!E107"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平",
-  "value": 63.6905902852586,
+  "value": 63.6606626815395,
   "source": "Sens!D108"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平",
-  "value": -0.293500634154894,
+  "value": -0.293476198134819,
   "source": "Sens!E108"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平",
-  "value": 140.585737416236,
+  "value": 140.510620407001,
   "source": "Sens!D109"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平",
-  "value": 0.55947266129242,
+  "value": 0.559426081205049,
   "source": "Sens!E109"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 價格取 Astra 層，同時 credit 價格完全轉嫁（pt_k＝1）",
-  "value": 87.1117536103488,
+  "value": 87.0662767283031,
   "source": "Sens!D110"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 價格取 Astra 層，同時 credit 價格完全轉嫁（pt_k＝1）",
-  "value": -0.0336971535713458,
+  "value": -0.03371416103457,
   "source": "Sens!E110"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：模型組合：高價 Astra 層，但 70% 任務路由到 Terra 層便宜模型",
-  "value": 89.4572541445464,
+  "value": 89.4117772625007,
   "source": "Sens!D111"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：高價 Astra 層，但 70% 任務路由到 Terra 層便宜模型",
-  "value": -0.00767926564507393,
+  "value": -0.00768314148662774,
   "source": "Sens!E111"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PS 讀數（近 20 財季中位）",
-  "value": 97.5833779198536,
+  "value": 97.5335323501558,
   "source": "Sens!D112"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PS 讀數（近 20 財季中位）",
-  "value": 0.0824612287092732,
+  "value": 0.0824543632241412,
   "source": "Sens!E112"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：相對倍數的成長比兩邊都用今日往前四季",
-  "value": 97.9631866238616,
+  "value": 97.913117849837,
   "source": "Sens!D113"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數的成長比兩邊都用今日往前四季",
-  "value": 0.0866743252957904,
+  "value": 0.0866671090403333,
   "source": "Sens!E113"
  },
  {
@@ -2159,21 +2159,21 @@
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數停在現況",
-  "value": 0.528342733214787,
+  "value": 0.529114110915074,
   "source": "Sens!E114"
  },
  {
   "page": "Datadog",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（成長調整後）",
-  "value": 83.3672298140815,
+  "value": 83.3257387284519,
   "source": "Sens!D115"
  },
  {
   "page": "Datadog",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（成長調整後）",
-  "value": -0.0752339594889238,
+  "value": -0.0752276957254743,
   "source": "Sens!E115"
  },
  {
@@ -2243,14 +2243,14 @@
   "page": "Datadog",
   "fig": "表4",
   "label": "RevDCF：Comparable 目標價 ÷ 現價（情境 B；現價高於 Comparable 的程度）",
-  "value": 0.797802159875075,
+  "value": 0.797333310972782,
   "source": "RevDCF!B14"
  },
  {
   "page": "Datadog",
   "fig": "表4",
   "label": "RevDCF：現行 P/S（TTM，2026-12-23）÷ 同業中位數",
-  "value": 2.12838707796947,
+  "value": 2.12963861472509,
   "source": "RevDCF!B15"
  },
  {
@@ -2264,7 +2264,7 @@
   "page": "Datadog",
   "fig": "表4",
   "label": "RevDCF：隱含重估（同業中位數 ÷ 現行 − 1）：P/S",
-  "value": -0.530160650592738,
+  "value": -0.530436763737454,
   "source": "RevDCF!B17"
  },
  {
