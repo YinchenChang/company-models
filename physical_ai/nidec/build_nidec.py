@@ -44,12 +44,12 @@ L4 = "physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.
 FNX = "physical_ai/fanuc/dist/20261225_發那科個股模型_v0.2.xlsx"
 YKX = "physical_ai/yaskawa/dist/20261225_安川電機個股模型_v0.2.xlsx"
 NBX = "physical_ai/nabtesco/dist/20261225_Nabtesco個股模型_v0.2.xlsx"
-THX = "physical_ai/thk/dist/20261123_THK個股模型_v0.1.xlsx"
+THX = "physical_ai/thk/dist/20261224_THK個股模型_v0.2.xlsx"
 SMX = "physical_ai/smc/dist/20261225_SMC個股模型_v0.2.xlsx"
 RRXX = "physical_ai/regal_rexnord/dist/20261225_RegalRexnord個股模型_v0.2.xlsx"
 DNX = "physical_ai/denso/dist/20261225_電裝個股模型_v0.2.xlsx"
-SCX = "physical_ai/schaeffler/dist/20261124_舍弗勒個股模型_v0.1.xlsx"
-NKX = "physical_ai/nsk/dist/20261124_NSK個股模型_v0.1.xlsx"
+SCX = "physical_ai/schaeffler/dist/20261224_舍弗勒個股模型_v0.2.xlsx"
+NKX = "physical_ai/nsk/dist/20261224_NSK個股模型_v0.2.xlsx"
 
 # ---------------- In 列 ----------------
 ROWS = []
@@ -196,9 +196,9 @@ sec("G. 同業前瞻 P/E（2026-12-23 收盤 ÷ 次一年度 EPS；9 家：馬�
 OWNM = "本專案個股模型情境 B EPS（同一期間；不是賣方共識）"
 # 每家：(鍵, 名稱, 建檔時收盤（12-23 錨點；每週換價由 px_inputs.json 改寫 In 頁公式）, 代號, 情境 B EPS, 分母出處)
 PEER_IN = [("pe_rrx", "Regal Rexnord RRX（工業馬達、資料中心電力；最接近的全球馬達同業）", 171.270004, "RRX", 11.5065, RRXX + " PL 頁情境 B 調整後 EPS FY2027 11.507 美元（加回無形攤銷；GAAP 為 7.595）"),
-         ("pe_sch", "Schaeffler SHA0（汽車電驅、軸承）", 5.45, "SHA0.DE", 0.5633, SCX + " EPS（持續營業）FY2027 0.5633 歐元"),
+         ("pe_sch", "Schaeffler SHA0（汽車電驅、軸承）", 5.45, "SHA0.DE", 0.3826, SCX + " EPS（持續營業）FY2027 0.3826 歐元"),
          ("pe_denso", "Denso 6902（汽車電裝、馬達）", 2039, "6902.T", 163.629, DNX + " EPS FY2027（2028 年 3 月期）163.6"),
-         ("pe_nsk", "NSK 6471（軸承、汽車零件）", 1064.5, "6471.T", 92.2611, NKX + " 持續營業 EPS FY2027（2028 年 3 月期）92.3"),
+         ("pe_nsk", "NSK 6471（軸承、汽車零件）", 1064.5, "6471.T", 79.4662, NKX + " 持續營業 EPS FY2027（2028 年 3 月期）79.5"),
          ("pe_thk", "THK 6481（線性導軌、汽車零件）", 5477, "6481.T", 418.489, THX + " 持續營業 EPS FY2027 418.5"),
          ("pe_smc", "SMC 6273（氣動元件）", 64980, "6273.T", 3971.51, SMX + " EPS FY2027（2028 年 3 月期）3,971.5"),
          ("pe_nab", "Nabtesco 6268（精密減速機）", 4330, "6268.T", 226.7479, NBX + " EPS FY2027 226.7"),
@@ -863,6 +863,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 ## 版本紀錄
 - v0.1（2026-11-24）：初版；現價 1,644（2026-11-20 收盤）；加權目標價 2,051、上檔 +24.8%、估值評等 中立、投資建議 中立。
 - v0.2（2026-12-19）：滾入 FY2027 中間期（12 月 16 日決算短信）；現價 2,105（12 月 18 日收盤）、加權目標價 2,175、上檔 +3.3%、中立。
+- v0.3（補修，12 月 25 日）：Schaeffler、NSK 每股盈餘改讀現行 v0.2（0.5633→0.3826 歐元、92.3→79.5 日圓）；9 家中位數仍是 Regal Rexnord，目標價不變，只用馬達、汽車零件、軸承 5 家的敏感度案上移。
 - v0.3（2026-12-25）：**修正紀錄**：(1) FY2027 分部營收改為中間期實績＋下半年推估（v0.2 用成長率傾斜，沒用到自家上半年分部實績）；(2) 同業由機器人與 FA 零件 5 家改為馬達、汽車零件、軸承與自動化 9 家；(3) 股價與同業換到 12 月 23 日收盤，並接上每週換價；同業 EPS 一律取各模型現行版（中位數那一家 Regal Rexnord 由 10.58 改 11.51 美元），安川改用本專案模型 EPS；(4) WACC 上緣敏感度由 +1 改 +2 個百分點，並加治理折價案例。加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
 - v0.3（補修，12 月 25 日）：無框馬達市場改讀線 6 v0.2，低／高需求改用線模型自己的無框馬達低／高列，不再借用絲杠比例；Regal Rexnord 每股盈餘改讀其現行版。
 """

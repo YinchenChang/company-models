@@ -218,7 +218,7 @@ def in_rows(L):
                                 ("pe_yask", "安川電機 6506.T", 3180.0, 210.84, "physical_ai/yaskawa v0.2 成品 PL 頁「基本 EPS（円）」FY2027E 210.84 日圓（v0.1 為 193.79）"),
                                 ("pe_hiwin", "上銀 2049.TW", 242.5, 14.375, "physical_ai/hiwin v0.2 成品 PL 頁情境 B FY2027E EPS 14.375 元（v0.1 為 12.04）"),
                                 ("pe_inov", "匯川技術 300124.SZ", 52.66, 2.221, "physical_ai/inovance v0.2 成品：情境 B FY2027 EPS 2.221 元（v0.1 為 2.255）"),
-                                ("pe_estun", "埃斯頓 002747.SZ", 24.25, 0.198, "physical_ai/estun v0.2 成品：情境 B FY2027 EPS 0.198 元")):
+                                ("pe_estun", "埃斯頓 002747.SZ", 24.25, 0.1982, "physical_ai/estun v0.3 成品：情境 B FY2027 EPS 0.1982 元（v0.1 為 0.19）")):
         inp(k, f"前瞻本益比：{nm}（2026-11-20 收盤 ÷ 本專案模型 FY2027 EPS）", "x", N, f"={px}/{eps}", N, "Derived", f"收盤 {px:g}（{S_PX}）÷ {src}", VENDOR,
             "分母為本專案各模型情境 B 的 FY2027 EPS（非市場共識；日本公司會計年度月份不同）。會計口徑：日本 IFRS／日本基準、中國會計準則、台灣 IFRS；P/E 為股權口徑")
     inp("pe_peer", "有獲利工業機器人同業前瞻本益比中位數（5 家）", "x", "=MIN(pe_fanuc,pe_yask,pe_hiwin,pe_inov,pe_estun)", "=MEDIAN(pe_fanuc,pe_yask,pe_hiwin,pe_inov,pe_estun)", "=32.04*88.82/86.6", "Derived", "5 家中位數；少於 8 家不做迴歸", "",
@@ -998,7 +998,7 @@ def write_readme(x, chk, cells):
     A(f"- DCF：rf {f(iv('rf'), '.2%')}、ERP {f(iv('erp'), '.0%')}＋CRP {f(iv('crp'), '.2%')}、β {f(iv('beta'), '.2f')}（達明與同業各自 Blume 調整後中位數；達明上市僅約 1 年，β 統計意義有限）、g＝MIN(3%, rf)、RONIC＝WACC。租賃視為營業成本（折舊攤銷扣除租賃本金、租賃負債不列債務）；金融資產以帳面另加、利息不進 FCFF。")
     A(f"- Comparable（FY2028）：核心業務＝（1 − {f(iv('w_evs'), '.0%')}）× 核心稅後營業利益 × 同業前瞻本益比中位數 {f(iv('pe_peer'), '.1f')} 倍 ＋ {f(iv('w_evs'), '.0%')} × 營收 × 協作同業 EV ÷ 營收 {f(iv('evs_peer'), '.2f')} 倍；再加金融資產帳面。相對倍數係數 1.00（未調整：缺歷史）。")
     A(f"  - 同業前瞻本益比（最新收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS，同口徑）：Fanuc {f(iv('pe_fanuc'), '.1f')}（`physical_ai/fanuc` EPS 287.83 日圓）、安川 {f(iv('pe_yask'), '.1f')}（`physical_ai/yaskawa` 210.84 日圓）、上銀 {f(iv('pe_hiwin'), '.1f')}（`physical_ai/hiwin` 14.375 元）、"
-      f"匯川 {f(iv('pe_inov'), '.1f')}（`physical_ai/inovance` 2.221 元）、埃斯頓 {f(iv('pe_estun'), '.1f')}（`physical_ai/estun` 0.198 元，離群）。")
+      f"匯川 {f(iv('pe_inov'), '.1f')}（`physical_ai/inovance` 2.221 元）、埃斯頓 {f(iv('pe_estun'), '.1f')}（`physical_ai/estun` 0.1982 元，離群）。")
     A(f"  - 協作純同業：越疆前瞻 EV ÷ 營收 {f(iv('evs_dobot'), '.2f')} 倍（分母為本專案越疆模型情境 B 的 FY2027 營收）；Doosan Robotics 近四季 {f(iv('evs_doosan'), '.1f')} 倍只作高案。股數、淨現金為 2026-09 資料商頁面值。"); A("")
     A("## 對帳（線層級變數；xlsx「對帳」頁與 Thesis 頁）")
     A("- 讀線 2a `physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx` 下游取數：`IR.inst.cobot.<年>.<lo/base/hi>`（2025–2032 全球協作裝機）、`IR.share.cobot.*`、`IR.payback.cncobot`、輸入頁中國國產協作本體價（後三者只作依據）。")

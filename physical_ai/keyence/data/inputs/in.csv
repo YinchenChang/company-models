@@ -37,7 +37,7 @@ stub_frac,0.5,x,Derived,,,半年 ÷ 一年；上半現金流量表未取得，�
 stub_div,=325*(sh_iss-sh_trs)/1000,¥B,Derived,,,公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：中間配當 325 円（分割前）,,Stub 期支付的股利（FY2026 中間 325 円 × 分割前流通股；2026-12 支付）,,source
 rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 physical_ai/fanuc、harmonic_drive 同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,與現價日相差逾 2 個交易日：逾期（跨模型一致，下次全面改版更新）,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
-crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 Nabtesco v0.1.1 同值）,,日本國家風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 Nabtesco v0.2 同值）,,日本國家風險溢酬,,
 beta,"=MEDIAN(0.67*1.02+0.33,0.67*MEDIAN(1.48,1.14,1.70,0.85,0.83,0.98)+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com statistics 頁：Keyence 5 年 β 1.02（2026-10-23）；同業 6 家 5 年 β 中位數 1.06（Cognex 1.48、Omron 1.14、Novanta 1.70、Hexagon 0.85、SMC 0.83、Fanuc 0.98）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
 ronic_sp,0.0,pt,Assumed,,0.05,DCF 標準規格第 3 節預設：RONIC＝WACC（新投資價值中性）,,RONIC − WACC,高 +5pt；+10pt 另列 Sens。資本需求低的公司用預設值偏保守：FY2023→FY2025 增加的 NOPAT 70.6 ÷ 淨再投資 92.9 ≈ 76%，但只有兩年，不足以支持 2033 年以後永遠維持,
@@ -62,7 +62,7 @@ mcash,1,x,Assumed,,,淨現金與投資占市值約兩成，利息收益率低；
 y_nc,0.01,%,Assumed,0.005,0.02,"Keyence 32 × 70% ÷ 3,194 ＝ 0.7%；SMC 22 × 72% ÷ 812 ＝ 2.0%（Derived）；其他同業未取得",,同業淨現金的稅後收益率（把利息從同業 EPS 扣除用）,,
 nc_na,0.0,%,Assumed,-0.1,0.1,淨現金已取得（nc_cgnx、nc_hexa），但頁面是 10 月底、11 月中，給 ±10 個百分點區間,,淨現金 ÷ 市值的調整：報價較舊的同業（Cognex、Hexagon）,,
 nc_omron,=-67.65/985.33,%,Derived,,,stockanalysis.com 統計頁 2026-12-17：現金 171.17、負債 238.82、市值 985.33（十億日圓）,,淨現金 ÷ 市值：omron,,
-nc_novt,=(149.2-829.8)/(101.99*42.709),%,Derived,,,physical_ai/novanta v0.1 In 頁（2026-10-02）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：novt,,
+nc_novt,=(149.2-829.8)/(101.99*42.709),%,Derived,,,physical_ai/novanta v0.2 In 頁（2026-10-02）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：novt,,
 nc_smc,=(689.169+46.678+76.636)/(55300*0.061566),%,Derived,,,physical_ai/smc In 頁（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：smc,,
 g_smc,=3972/3789.21-1,%,Derived,,,physical_ai/smc v0.2 情境 B FY2027 EPS 對公司 FY2026 財測（本庫模型，非共識）,,FY2026→FY2027 EPS 成長：smc,,
 nc_fanuc,=(787.085+55.401-7.611)/(5047*0.9249),%,Derived,,,physical_ai/fanuc v0.2：現金與有價證券、政策持股、租賃負債（2026-09-30）；市值以 2026-11-20 收盤為錨點、每週換價,,淨現金 ÷ 市值：fanuc,,

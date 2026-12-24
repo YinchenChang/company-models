@@ -1,6 +1,6 @@
 # physical_ai/techman/ — 達明機器人 Techman Robot（4585.TW）個股模型 v0.2
 
-達明機器人 Techman Robot（4585.TW）個股模型 v0.2｜build_id techman-v0.2-308d2e8d｜基本面資料截止日 2026-12-24｜成品日 2026-12-25｜股價基準日 2026-12-23（收盤 236.00 元）
+達明機器人 Techman Robot（4585.TW）個股模型 v0.2｜build_id techman-v0.2-bf3fd559｜基本面資料截止日 2026-12-24｜成品日 2026-12-25｜股價基準日 2026-12-23（收盤 236.00 元）
 
 > 亞太掛牌（台股）。網站不公開本檔目標價。本 README 的數字由 `build_techman.py` 從重算後的成品儲存格產生，不手寫。
 
@@ -99,7 +99,7 @@
 - 業外：利息收入＝金融資產收益率 2.76% × 期初金融資產；其他業外基準 0。有效稅率 11.4% → 長期 17%。
 - DCF：rf 1.98%、ERP 5%＋CRP 0.78%、β 1.02（達明與同業各自 Blume 調整後中位數；達明上市僅約 1 年，β 統計意義有限）、g＝MIN(3%, rf)、RONIC＝WACC。租賃視為營業成本（折舊攤銷扣除租賃本金、租賃負債不列債務）；金融資產以帳面另加、利息不進 FCFF。
 - Comparable（FY2028）：核心業務＝（1 − 50%）× 核心稅後營業利益 × 同業前瞻本益比中位數 26.1 倍 ＋ 50% × 營收 × 協作同業 EV ÷ 營收 5.04 倍；再加金融資產帳面。相對倍數係數 1.00（未調整：缺歷史）。
-  - 同業前瞻本益比（最新收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS，同口徑）：Fanuc 21.0（`physical_ai/fanuc` EPS 287.83 日圓）、安川 20.7（`physical_ai/yaskawa` 210.84 日圓）、上銀 26.4（`physical_ai/hiwin` 14.375 元）、匯川 26.1（`physical_ai/inovance` 2.221 元）、埃斯頓 137.8（`physical_ai/estun` 0.198 元，離群）。
+  - 同業前瞻本益比（最新收盤 ÷ 本專案各模型情境 B 的 FY2027 EPS，同口徑）：Fanuc 21.0（`physical_ai/fanuc` EPS 287.83 日圓）、安川 20.7（`physical_ai/yaskawa` 210.84 日圓）、上銀 26.4（`physical_ai/hiwin` 14.375 元）、匯川 26.1（`physical_ai/inovance` 2.221 元）、埃斯頓 137.6（`physical_ai/estun` 0.1982 元，離群）。
   - 協作純同業：越疆前瞻 EV ÷ 營收 5.04 倍（分母為本專案越疆模型情境 B 的 FY2027 營收）；Doosan Robotics 近四季 63.8 倍只作高案。股數、淨現金為 2026-09 資料商頁面值。
 
 ## 對帳（線層級變數；xlsx「對帳」頁與 Thesis 頁）
@@ -124,7 +124,7 @@
 - LibreOffice 重算後錯誤值 0 格。核對程式：
   - check_in_layout.py：In 頁版面核對通過（情境專屬 18 列皆已列入對照）
   - check_sens_coverage.py：敏感度覆蓋核對通過（24 個有低／高區間的鍵皆有案例或豁免；豁免 0）
-  - check_governance.py：治理核對：build_id techman-v0.2-308d2e8d；全部通過
+  - check_governance.py：治理核對：build_id techman-v0.2-bf3fd559；全部通過
   - check_rating_gate.py：收支關卡評等檢查：符合：投資建議 放空（估值評等 放空）；收支合計 230.1（Val 頁，通過）
   - check_zero_rows.py：掃描 1 檔；有問題 0 檔；項目 0（新增 0、已知 0）；基準清單可刪 0
   - check_cached_values.py：掃描 1 檔；公式格 1749；無快取值的檔 0；刻意回傳空字串的格 0

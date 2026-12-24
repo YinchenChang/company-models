@@ -218,10 +218,10 @@ sec("G. 同業前瞻 P/E（2026-11-20 收盤 ÷ 該同業在本專案個股模�
 # 不二越 2026-11-27 一拆五：錨點收盤改寫 899（＝4,495÷5），px_inputs.json 的 anchor_close 同步為 899，分母用分割後 EPS（v0.2 更正；v0.1 分子已換成分割後收盤、分母仍為分割前 421）
 PEERS = [("pe_fanuc", "Fanuc 6954（機器人、CNC）", 5047.0, 287.8, "physical_ai/fanuc/README.md「FY2027 情境 B … EPS 287.8」（3 月期，FY2027＝2028 年 3 月期）"),
          ("pe_nab", "Nabtesco 6268（精密減速機、油壓）", 3105.0, 226.8, "physical_ai/nabtesco/README.md 營收分部表 EPS FY2027 226.8（12 月期）"),
-         ("pe_nachi", "不二越 6474（機器人、油壓、軸承；一拆五後口徑）", 899.0, 84.1, "physical_ai/nachi/README.md EPS FY2027 84（11 月期；2026-11-27 一拆五後口徑）"),
+         ("pe_nachi", "不二越 6474（機器人、油壓、軸承；一拆五後口徑）", 899.0, 84.1, "physical_ai/nachi/README.md（v0.2）EPS FY2027 84.1（11 月期；2026-11-27 一拆五後口徑）"),
          ("pe_daifuku", "Daifuku 6383（物流與半導體搬運）", 4129.0, 279.3, "physical_ai/daifuku/README.md EPS FY2027 279.3（12 月期）"),
-         ("pe_nsk", "NSK 6471（軸承）", 892.5, 92.3, "physical_ai/nsk/README.md 標準損益表 持續營業 EPS FY2027 92.3（3 月期，FY2027＝2028 年 3 月期）"),
-         ("pe_thk", "THK 6481（線性導軌）", 4249.0, 418.0, "physical_ai/thk/README.md 持續營業 EPS FY2027 418（12 月期）"),
+         ("pe_nsk", "NSK 6471（軸承）", 892.5, 79.5, "physical_ai/nsk/README.md（v0.2）標準損益表 持續營業 EPS FY2027 79.5（3 月期，FY2027＝2028 年 3 月期）"),
+         ("pe_thk", "THK 6481（線性導軌）", 4249.0, 418.5, "physical_ai/thk/README.md（v0.2）持續營業 EPS FY2027 418.5（12 月期）"),
          ("pe_nidec", "Nidec 6594（馬達）", 1644.0, 124.0, "physical_ai/nidec/README.md EPS FY2028 124（該模型稱呼 FY2028＝2028 年 3 月期，與他家 FY2027 同期間）"),
          ("pe_smc", "SMC 6273（氣動元件）", 55300.0, 3971.5, "physical_ai/smc/README.md EPS FY2027 3971.5（3 月期，FY2027＝2028 年 3 月期）")]
 for k, lab, p, e, src in PEERS:
@@ -1066,6 +1066,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 ## 版本紀錄
 - v0.1（2026-11-29）：初版；現價 1,529（11 月 20 日收盤，分割後）；加權目標價 2,011、上檔 +31.5%、估值評等 買進、投資建議 買進。換到 12 月 23 日收盤 1,943 時為 2,156、+11.0%、中立。
+- v0.2（補修，12 月 25 日）：NSK 每股盈餘改讀現行 v0.2（92.3→79.5 日圓）、THK 418→418.5 日圓；8 家同業中位數不變，只有同業倍數敏感度的低案由 NSK 換成 THK。
 - v0.2（2026-12-25）：修正同業選法、倍數期間、一次性項目、非營業資產、不二越分割口徑與期間股利；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

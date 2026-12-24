@@ -237,6 +237,7 @@ LG_EV = PM["px"] * PM["sh_v"] / 1000 - PM["cash_v"] + PM["debt_v"] + PM["lease_v
 EVM_CATL = (1110 * 227.779999 / 237.60 - 241.035 + 36.336 - 72.841) / 152.48
 EVM_PANA = (9860 - 9250 * (1 - 2687 / 3963)) / (0.25 * 1068.086 + 0.75 * 1225.415)
 EVM_LGES = LG_EV / PM["ebitda"]      # 只供 Python 端反解基準；成品用 In 頁公式（扣 AMPC 現值）
+LG_PX0 = 299500      # 公式裡寫 2026-11-20 錨點收盤；最新收盤由每週換價改寫（lges 成品已換到新收盤，照抄其 px 會讓換價找不到錨點）
 PEERS_EV = [EVM_CATL, EVM_PANA, EVM_LGES]
 sec("G. 同業 EV/EBITDA（兩家電池模型統一口徑：分子＝2026-12-23 收盤的企業價值，分母＝同業 FY2027 前瞻 EBITDA；中位數只取寧德時代、億緯鋰能、LG Energy Solution 三家純電池公司，Panasonic 只作對照）")
 inp("evm_catl", "EV/EBITDA：寧德時代 300750.SZ（2026-11-20 市值 − 淨現金＋少數股東權益 − 長期股權投資，÷ FY2027 前瞻 EBITDA）", "x", None, "=(1110*227.779999/237.60-241.035+36.336-72.841)/152.48", None, "Derived",
@@ -246,7 +247,7 @@ inp("evm_pana", "EV/EBITDA：Panasonic Holdings 6752.T（2026-11-20 企業價值
     PPA + "：企業價值 9.86 兆、市值 9.25 兆日圓（頁面價 3,963）；" + YCL + "：2,687；" + MSP,
     "整家公司口徑（綜合電機，電池只是其中一個事業；Panasonic Energy 分部的倍數未取得）。3 月決算，以 FY2027／3 × 0.25＋FY2028／3 × 0.75 換算為曆年 2027。預估頁面早於 10-16 之後 32% 的股價下跌，EBITDA 預估可能已下修（倍數偏低的風險）", DV)
 inp("evm_lges", "EV/EBITDA：LG Energy Solution 373220.KS（lges 模型 In 頁同一組數字，扣 AMPC 現值，÷ 其情境 B FY2027 不含 AMPC 的 EBITDA）", "x", None,
-    f"=({PM['px']:.0f}*{PM['sh_v']:.4f}/1000-{PM['cash_v']:.3f}+{PM['debt_v']:.3f}+{PM['lease_v']:.3f}+{PM['nci_v']:.3f}-lg_ampc_pv)/({PM['ebitda']:.3f}-{PM['ampc'][0]:.3f})", None, "Derived",
+    f"=({LG_PX0}*{PM['sh_v']:.4f}/1000-{PM['cash_v']:.3f}+{PM['debt_v']:.3f}+{PM['lease_v']:.3f}+{PM['nci_v']:.3f}-lg_ampc_pv)/({PM['ebitda']:.3f}-{PM['ampc'][0]:.3f})", None, "Derived",
     f"{PM['file']}：In 頁 px {PM['px']:,.0f}、sh_v {PM['sh_v']:,.2f}、cash_v {PM['cash_v']:,.1f}、debt_v {PM['debt_v']:,.1f}、lease_v {PM['lease_v']:,.1f}、nci_v {PM['nci_v']:,.1f}；Val 頁情境 B FY2027 EBITDA {PM['ebitda']:,.1f}、PL 頁北美生產補助 {PM['ampc'][0]:,.1f}",
     "企業價值＝市值＋借款與公司債＋租賃 − 現金＋非控制權益帳面 − AMPC 現值（lg_ampc_pv）；分母不含 AMPC，為對方模型的情境 B 預估（不是資料商共識），不另取資料商值。兩家互為同業、共用同一組倍數證據，兩家評等不算兩條獨立證據。長期投資帳面未取得、未扣（倍數略高估；只影響上緣）")
 inp("ev_med", "同業 EV/EBITDA 中位數（不含 AMPC、扣除非併表投資；寧德時代、億緯鋰能、LG Energy Solution 三家純電池公司；其中 1 家互為同業）", "x",

@@ -31,7 +31,7 @@ JGB10 = "日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 phy
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方）"
 L5 = "physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx"
-THX = "physical_ai/thk/dist/20261123_THK個股模型_v0.1.xlsx"
+THX = "physical_ai/thk/dist/20261224_THK個股模型_v0.2.xlsx"
 KGS = "stockanalysis.com KION statistics（2026-11-23 價 30.66 歐元、前瞻 P/E 8.17）https://stockanalysis.com/quote/etr/KGX/statistics/"
 ATS = "stockanalysis.com AutoStore statistics（2026-11-23 價 15.55 挪威克朗、前瞻 P/E 24.04）https://stockanalysis.com/quote/osl/AUTO/statistics/"
 
@@ -151,7 +151,7 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 sec("G. 同業前瞻 P/E（全部換算至最新收盤，與標的同一天；SMC 見 H 節）")
 PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", "=22.37*5047/5339", "Derived", "physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx Comps!F12：資料商 2026-11-27 頁面前瞻 P/E 22.37（當日股價 5,339）× 最新收盤 ÷ 5,339；錨點 2026-11-20 收盤 5,047"),
          ("pe_yask", "安川電機 6506（伺服、機器人）", "=16.95*3180/3714", "Derived", "同上 Comps!F13：資料商 2026-12-15 頁面前瞻 P/E 16.95（當日股價 3,714）× 最新收盤 ÷ 3,714；錨點 2026-11-20 收盤 3,180"),
-         ("pe_nab", "Nabtesco 6268（精密減速機）", "=18.4*3105/4149", "Derived", "physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx Comp!F5：資料商 2026-11-13 頁面前瞻 P/E 18.40（當日股價 4,149）× 最新收盤 ÷ 4,149；錨點 2026-11-20 收盤 3,105"),
+         ("pe_nab", "Nabtesco 6268（精密減速機）", "=18.4*3105/4149", "Derived", "physical_ai/harmonic_drive/dist/20261224_哈默納科個股模型_v0.2.xlsx Comp!F5：資料商 2026-11-13 頁面前瞻 P/E 18.40（當日股價 4,149）× 最新收盤 ÷ 4,149；錨點 2026-11-20 收盤 3,105"),
          ("pe_kion", "KION KGX.DE（堆高機、供應鏈解決方案）", "=29.2/(30.66/8.17)", "Derived", KGS + "；換算：2026-11-20 收盤 29.20（收盤檔）÷ 隱含前瞻 EPS（30.66 ÷ 8.17 ＝ 3.753）"),
          ("pe_auto", "AutoStore AUTO.OL（立方格 AS/RS）", "=14.79/(15.55/24.04)", "Derived", ATS + "；換算：2026-11-20 收盤 14.79（收盤檔）÷ 隱含前瞻 EPS（15.55 ÷ 24.04 ＝ 0.647）")]
 for k, lab, v, tag, src in PEERS:
@@ -554,7 +554,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
     for i, s_ in enumerate([TS3Q, TS2Q, LN25, SAF, SAS, KGS, ATS, YCL, JGB10, L5 + "（下游取數）",
-                            "physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx（Comps 頁 Fanuc、安川換算 P/E）", "physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx（Comp 頁 Nabtesco 換算 P/E）",
+                            "physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx（Comps 頁 Fanuc、安川換算 P/E）", "physical_ai/harmonic_drive/dist/20261224_哈默納科個股模型_v0.2.xlsx（Comp 頁 Nabtesco 換算 P/E）",
                             "physical_ai/map/profiles/6383.md（公司背景；數字未採用）"], 1):
         SO.cell(i, 1, s_)
 

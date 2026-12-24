@@ -1,6 +1,6 @@
 # physical_ai/regal_rexnord — Regal Rexnord（RRX，NYSE）個股模型 v0.2
 
-資料截止日 2026-12-25（第 3 季財報 2026-11-03）；成品日 2026-12-25；股價基準日 2026-12-23（收盤 171.27 美元）；目標價時點 2027-12-23｜build_id `v0.2-9c0515e372`｜成品 `dist/20261225_RegalRexnord個股模型_v0.2.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026-12-25（第 3 季財報 2026-11-03）；成品日 2026-12-25；股價基準日 2026-12-23（收盤 171.27 美元）；目標價時點 2027-12-23｜build_id `v0.2-df162e9f5f`｜成品 `dist/20261225_RegalRexnord個股模型_v0.2.xlsx`（LibreOffice 重算，錯誤值 0）
 
 線 6 共用零組件（無框力矩馬達；線模型成品 `physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx`）。本 README 的數字由 `build_rrx.py` 從重算後的成品讀出產生，不手寫。
 

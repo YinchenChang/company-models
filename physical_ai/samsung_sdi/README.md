@@ -1,6 +1,6 @@
 # physical_ai/samsung_sdi — Samsung SDI 三星 SDI（006400.KS）個股模型 v0.2
 
-資料截止日 2026 年 12 月 24 日（財報為 2026 年第三季業績，10 月 29 日公告；資產負債表 9 月 30 日速報）；成品日 2026 年 12 月 25 日；股價基準日 2026-12-23（收盤 431,500 韓元）；目標價時點 2027-12-23｜build_id `samsung_sdi-v0.2-822800a5f0`｜成品 `dist/20261225_Samsung SDI個股模型_v0.2.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026 年 12 月 24 日（財報為 2026 年第三季業績，10 月 29 日公告；資產負債表 9 月 30 日速報）；成品日 2026 年 12 月 25 日；股價基準日 2026-12-23（收盤 431,500 韓元）；目標價時點 2027-12-23｜build_id `samsung_sdi-v0.2-febe61e53d`｜成品 `dist/20261225_Samsung SDI個股模型_v0.2.xlsx`（LibreOffice 重算，錯誤值 0）
 
 韓國交易所上市；報表與股價皆為韓元（K-IFRS 合併；金額十億韓元）。本 README 的數字由 `build_samsung_sdi.py` 從重算後的成品讀出產生，不手寫。本模型適用《高不確定性預估工作原則》（`docs/plan/高不確定性預估工作原則.md`）。
 
@@ -119,14 +119,14 @@
 ## 核對結果（建置時自動執行）
 - `check_in_layout.py`：通過：In 頁版面核對通過（情境專屬 63 列皆已列入對照）
 - `check_sens_coverage.py`：通過：敏感度覆蓋核對通過（45 個有低／高區間的鍵皆有案例或豁免；豁免 0）
-- `check_governance.py`：通過：治理核對：build_id samsung_sdi-v0.2-822800a5f0；全部通過
+- `check_governance.py`：通過：治理核對：build_id samsung_sdi-v0.2-febe61e53d；全部通過
 - `check_rating_gate.py`：通過：收支關卡評等檢查：符合：投資建議 放空（估值評等 放空）；收支合計 3776.2（Val 頁，通過）
 - `check_zero_rows.py`：通過：掃描 1 檔；有問題 0 檔；項目 0（新增 0、已知 0）；基準清單可刪 0
 - `check_cached_values.py`：通過：[通過] physical_ai/samsung_sdi/dist/20261225_Samsung SDI個股模型_v0.2.xlsx：公式格 1593，全部有快取值（其中刻意回傳空字串 0）
 - `check_segments.py`：通過：[符合] physical_ai/samsung_sdi
 - `check_company_html.py`：通過：全部通過
 - `check_layout_v13.py`：通過：ok   physical_ai/samsung_sdi/dist/20261225_Samsung SDI個股模型_v0.2.html（章節 ['thesis', 'valuation', 'sens', 'revdcf', 'pl', 'drivers', 'recon', 'status']；個別模組 []）
-- `check_governance.py（--html）`：通過：治理核對：build_id samsung_sdi-v0.2-822800a5f0；全部通過
+- `check_governance.py（--html）`：通過：治理核對：build_id samsung_sdi-v0.2-febe61e53d；全部通過
 - 具名儲存格掃描（正則 `^[A-Za-z]{1,3}[0-9]+$` 與 `^[RrCc][0-9]`）：具名儲存格 237 個，命中「像儲存格位址」或「R／C 接數字開頭」規則 0 個
 - 收支關卡公式（第四批補充 7）：A =SUM(PL!F39:J39) ＝ 6,357.3（PL 五格相加 6,357.3）相符；B =SUM(PL!F82:J82) ＝ 3,776.2（PL 五格相加 3,776.2）相符；C =SUM(PL!F125:J125) ＝ 1,371.7（PL 五格相加 1,371.7）相符
 

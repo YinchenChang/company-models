@@ -67,7 +67,6 @@ ltac_v,16008.6,RMB m,Verified,,,"公司公告：截至 2026 年 6 月 30 日止�
 eqm_v,6614.9,RMB m,Verified,,,"公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：6,614.9",,權益法投資（帳面值，2026-06-30）,以帳面值計入（逐檔市值未取得）,source
 mi_v,119.5,RMB m,Verified,,,公司公告：截至 2026 年 6 月 30 日止六個月中期業績公告（港交所 2026-08-18）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf：非控制性權益 119.5,,少數股東權益（帳面值，2026-06-30）,未見可贖回少數股東權益（夾層權益）；基金投資人負債另列 fund_v,source
 hd,0.1,%,Assumed,0.0,0.2,大型集團分部加總慣用 10–20%；同股不同權,,控股折價（套用於分部價值與投資，不含淨現金）,基準 10%,
-evn_bidu,=(61.900002*2743/8*6.6665+105149+9454+21922-233701-43127*0.7)/(10069.13*(1-0.2)),x,Derived,,,百度模型（physical_ai/baidu/dist/20261207_百度個股模型_v0.1.xlsx）淨現金橋與 FY2027 營業利益,,對照（剔除，不進中位數）：百度 BIDU EV／前瞻 NOPAT,剔除理由：百度市值幾乎全由淨現金支撐（EV／NOPAT 約 1.8 倍），倍數反映的是市場對其現金與本業的折價，與小米手機×AIoT 業務不可比,
 peer_k,1,x,Assumed,0,,Apple 前瞻 NOPAT 來自資料商共識（Interested-party），倍數明顯高於其他三家；低案＝三家,,同業是否含 Apple（1＝含，四家；0＝不含，三家）,聯想 0992.HK：資料商前瞻 P/E 5.18 隱含淨利與公司量級不符、有效稅率 94.7%（stockanalysis.com 0992.HK 統計頁（資料商；報價日 2026-11-23：前瞻 P/E 5.18、有效稅率 94.73%）https://stockanalysis.com/quote/hkg/0992/statistics/），前瞻 NOPAT 視為未取得，不納入,source2
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺同期歷史倍數）,,相對倍數調整係數,第五批補充第 4 節統一口徑,
 stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
