@@ -17,14 +17,14 @@
   "page": "Credo",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 117.707582948546,
+  "value": 113.398415209493,
   "source": "Val!B39"
  },
  {
   "page": "Credo",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 0.213605375561988,
+  "value": 0.169176384656626,
   "source": "Val!B42"
  },
  {
@@ -38,21 +38,21 @@
   "page": "Credo",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 50.6453391667504,
+  "value": 50.2480850460143,
   "source": "Val!B24"
  },
  {
   "page": "Credo",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 184.769826730342,
+  "value": 176.548745372972,
   "source": "Val!B149"
  },
  {
   "page": "Credo",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 184.769826730342,
+  "value": 176.548745372972,
   "source": "Val!B35"
  },
  {
@@ -115,7 +115,7 @@
   "page": "Credo",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 32.2133840991196,
+  "value": 30.2271134954388,
   "source": "Val!D21"
  },
  {
@@ -143,35 +143,35 @@
   "page": "Credo",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 23.9345653566485,
+  "value": 22.7963122608631,
   "source": "Val!B33"
  },
  {
   "page": "Credo",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 7.71979035245014,
+  "value": 7.74461866255768,
   "source": "Val!B34"
  },
  {
   "page": "Credo",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 102.084578738806,
+  "value": 98.6973754164471,
   "source": "Coord!C11"
  },
  {
   "page": "Credo",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.132727253575241,
+  "value": -0.129640610637172,
   "source": "Coord!D11"
  },
  {
   "page": "Credo",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": 0.0525268671395005,
+  "value": 0.0176036442071803,
   "source": "Coord!C14"
  },
  {
@@ -395,119 +395,119 @@
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：最大客戶流失（低案）（相對基準）",
-  "value": -0.346051001595599,
+  "value": -0.343754126809133,
   "source": "Sens!B567"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：最大客戶流失（低案） 的目標價",
-  "value": 76.9747559738046,
+  "value": 74.41724200761422,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B567）"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：AEC 有效份額相對值 低（相對基準）",
-  "value": -0.231975171453632,
+  "value": -0.24125019371354,
   "source": "Sens!B566"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：AEC 有效份額相對值 低 的目標價",
-  "value": 90.40234621266444,
+  "value": 86.04102557339436,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B566）"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：AEC 有效份額相對值 高（相對基準）",
-  "value": 0.158603723723197,
+  "value": 0.168501190919262,
   "source": "Sens!C566"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：AEC 有效份額相對值 高 的目標價",
-  "value": 136.3764439146425,
+  "value": 132.50618322064952,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C566）"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 119.603317452654,
+  "value": 115.273664472365,
   "source": "Sens!C497"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 116.068419904146,
+  "value": 111.776879309847,
   "source": "Sens!E497"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 117.7075829485462,
+  "value": 113.39841520949315,
   "source": "本頁計算：In!E105 × Val!B24 ＋（1 − 權重）× Val!B35"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": 0.21360537556198333,
+  "value": 0.16917638465662188,
   "source": "本頁計算：目標價 ÷ In!E100 − 1"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": 0.05252686713949628,
+  "value": 0.01760364420718008,
   "source": "本頁計算：目標價 ÷ In!E100 − 1"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：最大客戶流失（低案） 上檔",
-  "value": -0.20636398019304414,
+  "value": -0.2327328225368741,
   "source": "本頁計算：目標價 ÷ In!E100 − 1"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：AEC 有效份額相對值 低 上檔",
-  "value": -0.06792093951105715,
+  "value": -0.11288764462708445,
   "source": "本頁計算：目標價 ÷ In!E100 − 1"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "營運單項：AEC 有效份額相對值 高 上檔",
-  "value": 0.4060877072566029,
+  "value": 0.36618399786594,
   "source": "本頁計算：目標價 ÷ In!E100 − 1"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": 0.23315104566404865,
+  "value": 0.1885108449261439,
   "source": "本頁計算：目標價 ÷ In!E100 − 1"
  },
  {
   "page": "Credo",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": 0.1967050448247869,
+  "value": 0.1524577958012434,
   "source": "本頁計算：目標價 ÷ In!E100 − 1"
  },
  {
   "page": "Credo",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 1.7085560247032856,
+  "value": 1.773481574927375,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
@@ -528,7 +528,7 @@
   "page": "Credo",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 4.70491542745922,
+  "value": 4.35898116416205,
   "source": "Val!D15"
  },
  {
@@ -549,7 +549,7 @@
   "page": "Credo",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.48095109514979,
+  "value": 0.459959779558251,
   "source": "Val!D22"
  },
  {
@@ -570,14 +570,14 @@
   "page": "Credo",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.6678690095537521,
+  "value": -0.6883481377591244,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Credo",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.47782925857210146,
+  "value": -0.48192508421317526,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -591,7 +591,7 @@
   "page": "Credo",
   "fig": "表3",
   "label": "同業前瞻本益比 28",
-  "value": 32.312500152439,
+  "value": 29.5737706313219,
   "source": "Val!C28"
  },
  {
@@ -633,7 +633,7 @@
   "page": "Credo",
   "fig": "表3",
   "label": "同業前瞻本益比 31",
-  "value": 27.8233337777778,
+  "value": 25.5468275862069,
   "source": "Val!C31"
  },
  {
@@ -661,224 +661,224 @@
   "page": "Credo",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
-  "value": -0.281230319288813,
+  "value": -0.319116807540516,
   "source": "Sens!B564"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
-  "value": 0.348862869358098,
+  "value": 0.388675218846684,
   "source": "Sens!C564"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 100%／0% 低案",
-  "value": -0.569735968591853,
+  "value": -0.55688900102188,
   "source": "Sens!B565"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 100%／0% 高案",
-  "value": 0.569735968591853,
+  "value": 0.55688900102188,
   "source": "Sens!C565"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "AEC 有效份額相對值 低／高 低案",
-  "value": -0.231975171453632,
+  "value": -0.24125019371354,
   "source": "Sens!B566"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "AEC 有效份額相對值 低／高 高案",
-  "value": 0.158603723723197,
+  "value": 0.168501190919262,
   "source": "Sens!C566"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "最大客戶流失 低案",
-  "value": -0.346051001595599,
+  "value": -0.343754126809133,
   "source": "Sens!B567"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "保守情境的最大客戶流失比例 100%／25% 低案",
-  "value": -0.0342649012021297,
+  "value": -0.0319553419744883,
   "source": "Sens!B568"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "保守情境的最大客戶流失比例 100%／25% 高案",
-  "value": 0.0149359538505187,
+  "value": 0.0139583605963842,
   "source": "Sens!C568"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "光學有效份額相對值 低／高 低案",
-  "value": -0.100537014487524,
+  "value": -0.105172721032163,
   "source": "Sens!B569"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "光學有效份額相對值 低／高 高案",
-  "value": 0.141081646494914,
+  "value": 0.149389145545673,
   "source": "Sens!C569"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "毛利率 低／高 低案",
-  "value": -0.0983098735918212,
+  "value": -0.102908890670012,
   "source": "Sens!B570"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "毛利率 低／高 高案",
-  "value": 0.0491549367959139,
+  "value": 0.0514544453350099,
   "source": "Sens!C570"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "non-GAAP 稅率 17%／5% 低案",
-  "value": -0.0392426918268434,
+  "value": -0.0379312559688514,
   "source": "Sens!B571"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "non-GAAP 稅率 17%／5% 高案",
-  "value": 0.0992030697387944,
+  "value": 0.100622580639225,
   "source": "Sens!C571"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "AI 銅纜市場 ×0.8／×1.2 低案",
-  "value": -0.137297727087599,
+  "value": -0.135930848364894,
   "source": "Sens!B572"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "AI 銅纜市場 ×0.8／×1.2 高案",
-  "value": 0.135370869162311,
+  "value": 0.134177205090127,
   "source": "Sens!C572"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "營業費用彈性 0.9 低案",
-  "value": -0.0302264908011973,
+  "value": -0.0315649087339249,
   "source": "Sens!B573"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "營業費用額外占營收 ＋2 個百分點 低案",
-  "value": -0.0378298074769907,
+  "value": -0.0379021176216982,
   "source": "Sens!B574"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0161054577506399,
+  "value": 0.0165368207254653,
   "source": "Sens!B575"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0139257217193652,
+  "value": -0.0142994582124496,
   "source": "Sens!C575"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0219777594641239,
+  "value": 0.0225573792476006,
   "source": "Sens!B576"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0176397578539518,
+  "value": -0.0181049139136449,
   "source": "Sens!C576"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0284916861947371,
+  "value": 0.0292431048693744,
   "source": "Sens!B577"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0216042823919875,
+  "value": -0.0221739693399977,
   "source": "Sens!C577"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00108884763198325,
+  "value": -0.00111754714590673,
   "source": "Sens!B578"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.00108884763198347,
+  "value": 0.00111754714590684,
   "source": "Sens!C578"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.00758606177691501,
+  "value": 0.00778601288044523,
   "source": "Sens!C579"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00356637271519133,
+  "value": 0.00367440958215659,
   "source": "Sens!B580"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00356637271519122,
+  "value": -0.00367440958215659,
   "source": "Sens!C580"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.0105647654244163,
+  "value": 0.0107683577211408,
   "source": "Sens!B581"
  },
  {
   "page": "Credo",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00220473320597936,
+  "value": -0.00224722034876379,
   "source": "Sens!C581"
  },
  {
@@ -892,7 +892,7 @@
   "page": "Credo",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0110616005993227,
+  "value": 0.0113017678342313,
   "source": "Sens!C583"
  },
  {
@@ -1130,7 +1130,7 @@
   "page": "Credo",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 5.59114887502193,
+  "value": 5.22841227491881,
   "source": "PL!G40"
  },
  {
@@ -1228,7 +1228,7 @@
   "page": "Credo",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 2.6225000150426,
+  "value": 2.49082266696606,
   "source": "PL!G31"
  },
  {
@@ -2187,7 +2187,7 @@
   "page": "Credo",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 2.6225000150426,
+  "value": 2.49082266696606,
   "source": "PL!G31"
  },
  {
@@ -2271,7 +2271,7 @@
   "page": "Credo",
   "fig": "圖 8",
   "label": "AEC 營收（情境 C） FY2029",
-  "value": 1.49563194110626,
+  "value": 1.42098933104137,
   "source": "PL!G33"
  },
  {
@@ -2355,7 +2355,7 @@
   "page": "Credo",
   "fig": "圖 9",
   "label": "光學營收（情境 C） FY2029",
-  "value": 0.984729955681344,
+  "value": 0.927695217669687,
   "source": "PL!G34"
  },
  {
@@ -2594,42 +2594,70 @@
   "fig": "重點觀察",
   "label": "FY2029 營收年增（基準）",
   "value": -0.0152918092298119,
-  "source": "Method!C19"
- },
- {
-  "page": "Credo",
-  "fig": "重點觀察",
-  "label": "較低倍數讀法的目標價",
-  "value": 97.0407452568919,
-  "source": "Method!B8"
- },
- {
-  "page": "Credo",
-  "fig": "重點觀察",
-  "label": "較低倍數讀法對現價",
-  "value": 0.00052322154797757,
-  "source": "Method!C8"
- },
- {
-  "page": "Credo",
-  "fig": "重點觀察",
-  "label": "較低倍數讀法的評等",
-  "value": "中立",
-  "source": "Method!D8"
+  "source": "Method!C23"
  },
  {
   "page": "Credo",
   "fig": "重點觀察",
   "label": "買進需要的同業倍數",
-  "value": 24.849075826569,
-  "source": "Method!B14"
+  "value": 24.8207069101195,
+  "source": "Method!B18"
  },
  {
   "page": "Credo",
   "fig": "重點觀察",
   "label": "同業本益比中位數",
-  "value": 23.9345653566485,
-  "source": "Method!C21"
+  "value": 22.7963122608631,
+  "source": "Method!C25"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "保守情境最大客戶流失比例",
+  "value": 0.5,
+  "source": "In!E155"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "自研晶片讀法的目標價",
+  "value": 126.214686389741,
+  "source": "Method!B12"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "自研晶片讀法對現價",
+  "value": 0.301316517088092,
+  "source": "Method!C12"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "自研晶片讀法的評等",
+  "value": "買進",
+  "source": "Method!D12"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "剔除 Broadcom 的目標價",
+  "value": 124.049261369648,
+  "source": "Method!B11"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "剔除 Broadcom 對現價",
+  "value": 0.278990245670979,
+  "source": "Method!C11"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "剔除 Broadcom 的評等",
+  "value": "買進",
+  "source": "Method!D11"
  },
  {
   "page": "Credo",
@@ -2641,36 +2669,43 @@
  {
   "page": "Credo",
   "fig": "重點觀察",
-  "label": "保守情境最大客戶流失比例",
-  "value": 0.5,
-  "source": "In!E155"
+  "label": "只看同業比較的評等",
+  "value": "強力買進",
+  "source": "Method!D6"
+ },
+ {
+  "page": "Credo",
+  "fig": "重點觀察",
+  "label": "模型 FY2028 每股盈餘（基準）相對共識",
+  "value": -0.253219244387772,
+  "source": "Recon!F10"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "買進需要的同業倍數",
-  "value": 24.849075826569,
-  "source": "Method!B14"
+  "value": 24.8207069101195,
+  "source": "Method!B18"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "同業本益比中位數",
-  "value": 23.9345653566485,
-  "source": "Method!C21"
+  "value": 22.7963122608631,
+  "source": "Method!C25"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "兩法各半（模型採用）",
-  "value": 117.707582948546,
+  "value": 113.398415209493,
   "source": "Method!B4"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "兩法各半（模型採用）對現價",
-  "value": 0.213605375561988,
+  "value": 0.169176384656626,
   "source": "Method!C4"
  },
  {
@@ -2684,14 +2719,14 @@
   "page": "Credo",
   "fig": "表2b",
   "label": "只看現金流折現",
-  "value": 50.6453391667504,
+  "value": 50.2480850460143,
   "source": "Method!B5"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "只看現金流折現對現價",
-  "value": -0.477829258572101,
+  "value": -0.481925084213175,
   "source": "Method!C5"
  },
  {
@@ -2705,14 +2740,14 @@
   "page": "Credo",
   "fig": "表2b",
   "label": "只看同業比較",
-  "value": 184.769826730342,
+  "value": 176.548745372972,
   "source": "Method!B6"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "只看同業比較對現價",
-  "value": 0.905040009696076,
+  "value": 0.820277853526427,
   "source": "Method!C6"
  },
  {
@@ -2726,14 +2761,14 @@
   "page": "Credo",
   "fig": "表2b",
   "label": "不做相對倍數調整",
-  "value": 117.707582948546,
+  "value": 113.398415209493,
   "source": "Method!B7"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "不做相對倍數調整對現價",
-  "value": 0.213605375561988,
+  "value": 0.169176384656626,
   "source": "Method!C7"
  },
  {
@@ -2747,14 +2782,14 @@
   "page": "Credo",
   "fig": "表2b",
   "label": "營收不再成長的情境用較低本益比",
-  "value": 97.0407452568919,
+  "value": 95.7673439002406,
   "source": "Method!B8"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "營收不再成長的情境用較低本益比對現價",
-  "value": 0.00052322154797757,
+  "value": -0.0126059812864353,
   "source": "Method!C8"
  },
  {
@@ -2768,14 +2803,14 @@
   "page": "Credo",
   "fig": "表2b",
   "label": "同上，較低本益比取低值",
-  "value": 87.5763532246434,
+  "value": 86.4833278125451,
   "source": "Method!B9"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "同上，較低本益比取低值對現價",
-  "value": -0.097057892251494,
+  "value": -0.108327357501903,
   "source": "Method!C9"
  },
  {
@@ -2789,14 +2824,14 @@
   "page": "Credo",
   "fig": "表2b",
   "label": "同上，較低本益比取高值",
-  "value": 117.707582948546,
+  "value": 113.398415209493,
   "source": "Method!B10"
  },
  {
   "page": "Credo",
   "fig": "表2b",
   "label": "同上，較低本益比取高值對現價",
-  "value": 0.213605375561988,
+  "value": 0.169176384656626,
   "source": "Method!C10"
  },
  {
@@ -2808,9 +2843,72 @@
  },
  {
   "page": "Credo",
+  "fig": "表2b",
+  "label": "同業剔除 Broadcom",
+  "value": 124.049261369648,
+  "source": "Method!B11"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "同業剔除 Broadcom對現價",
+  "value": 0.278990245670979,
+  "source": "Method!C11"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "同業剔除 Broadcom的評等",
+  "value": "買進",
+  "source": "Method!D11"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "自研晶片用較高的顆數係數",
+  "value": 126.214686389741,
+  "source": "Method!B12"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "自研晶片用較高的顆數係數對現價",
+  "value": 0.301316517088092,
+  "source": "Method!C12"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "自研晶片用較高的顆數係數的評等",
+  "value": "買進",
+  "source": "Method!D12"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "同上，但總量不變（輝達部分下修）",
+  "value": 122.467063011497,
+  "source": "Method!B13"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "同上，但總量不變（輝達部分下修）對現價",
+  "value": 0.262677240301593,
+  "source": "Method!C13"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2b",
+  "label": "同上，但總量不變（輝達部分下修）的評等",
+  "value": "買進",
+  "source": "Method!D13"
+ },
+ {
+  "page": "Credo",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.47782925857210146,
+  "value": -0.48192508421317526,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

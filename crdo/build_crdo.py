@@ -189,7 +189,7 @@ inp("fade_mA", "收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨
 inp("fade_mB", "收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2", "Andy 可改")
 inp("fade_mC", "收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替", "Andy 可改")
 inp("cons_tp", "市場共識目標價（賣方平均）", 'US$', None, '=tp_street', None, "Interested-party", '賣方平均目標價（In 頁 tp_street：stockanalysis 21 家 201.11，2026-12-14）', '247wallst 2026-12-15：202.86')
-inp("cons_feps", '共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）', 'US$', None, '=cons_eps28', None, "Derived", 'FY2028 non-GAAP 共識 9.92（In 頁 cons_eps28；247wallst 2026-12-15）；本模型前瞻 EPS 含 6／12 的 FY2029', "共識只放 Recon 與本列，不作校準")
+inp("cons_feps", '共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）', 'US$', None, '=cons_eps28', None, "Derived", 'FY2028 non-GAAP 共識 9.92（In 頁 cons_eps28；247wallst 2026-12-15）；本模型前瞻 EPS 約三分之二是 FY2029', "共識只放 Recon 與本列，不作校準")
 # v0.3：標準版 DCF（無槓桿自由現金流 FCFF＋WACC；tools/fcff_dcf.py；docs/plan/個股DCF標準規格.md v1.0）。評價日沿用 v0.2 DCF 基準日 2026-12-31（FY2027 只計 2027-01～04 四個月）；資產負債為 1Q27（2026-08-01）
 SA_BS = "公司 2Q27 新聞稿與 10-Q 資產負債表（2026-10-31，千美元）"
 SA_CF = "stockanalysis（S&P Global）Credo 年度現金流量表 FY2024–FY2026（US$ 百萬）（2026-11-05 讀取）"
@@ -241,6 +241,14 @@ inp("q3_gm", "3Q27 non-GAAP 毛利率指引（中點）", "%", 0.65, 0.66, 0.67,
 inp("q3_opx", "3Q27 non-GAAP 營業費用指引（中點）", "US$B", 0.100, 0.1025, 0.105, "Interested-party", PR2 + "：1.00–1.05 億美元（GAAP 2.04–2.09 億美元）", "只作參考；2H27 營業費用見 g_opx27")
 inp("closs_C", "情境 C：最大客戶流失的採購比例（FY2028 起；AEC 份額再乘 1 − 51% × 本值）", "%", 0.25, 0.50, 1.00, "Assumed", "大客戶採購一季內大減的兩個實例：(1) " + Q10 + " 附註 3：Customer B 占營收 2Q27 21%、上半年 31% → 推得 1Q27 約 42%（約 2.0 億美元）→ 2Q27 約 1.1 億，少 44%；(2) " + ZAC + "：1Q27 最大終端客戶 33%（約 1.6 億），2Q27 除 Customer A 外最多 12%（約 0.65 億），少約 59%。取約一半", "低 25%＝部分轉單、高 100%＝整個流失。沒有證據顯示現在的最大客戶（A，2Q27 51%、上半年 40%）正在流失，這是保守情境的設定；假設該客戶占 AEC 的比重等於占總營收的比重（若只買 AEC，影響更大）")
 inp("pe_ng", "營收不再成長的情境：較低的前瞻本益比（只供 Method 頁對照，不進基準）", "x", 11.2, 15.2, 25.4, "Analogy", "Marvell、Broadcom、MACOM 2016-11～2018-10 兩個年度窗口前瞻本益比的中位數（Val 0.5 節的 Bloomberg 資料：15.1、15.3、14.3、11.8、17.0、19.9）", "低＝Credo 自己現在的前瞻本益比；高＝同三家十年中位數的中位數")
+inp("px_date", "股價日（每週換價程式更新；目標時點＝本日＋12 個月）", "日期", None, "=DATE(2026,11,20)", None, "Derived", "同 In 頁 px 的收盤日", "由 tools/weekly_px/hook.py 換成最新收盤日")
+inp("w_f28", "同業比較的前瞻 12 個月中落在 FY2028 的比重（其餘 FY2029；隨股價日自動算）", "x", None, "=MAX(0,MIN(1,(DATE(2028,4,29)-(px_date+365))/366))", None, "Derived", "窗口＝股價日＋12 個月起算的 12 個月；FY2028 於 2028-04-29 結束（10-K：最接近 4 月 30 日的星期六）", "前一版固定各半；股價日超過 2027-04 後要加入 FY2030")
+inp("cst_sh", "自研晶片讀法：Credo 的 AI 營收裡賣給自研晶片平台的比重（只供 Method 頁對照，不進基準）", "x", 0.22, 0.49, 0.60, "Assumed", "上限推導：2Q27 終端客戶表最大客戶占 51%（" + Q10 + "），公司法說指為 xAI（https://www.simpletechtrend.com/en/post/crdo-q2-fy2027-earnings-xai-zeroflap-microvcsel-en），用輝達晶片；其餘 49% 全部當成自研晶片", "低 22%＝網通模型 2028 年銅纜市場裡 TPU、Trainium、其他自研晶片的金額占比；高 60%＝1H27 最大客戶以外的占比。其餘客戶也買輝達平台，所以 49% 偏高")
+inp("cst_mk", "自研晶片占 AI 銅纜市場（2028 年金額；自研晶片讀法用）", "x", None, 0.22, None, "Derived", "markets/network 每顆銅內容 × 顆數：TPU 7.1＋Trainium 2.3＋其他 3.9 ＝13.3，÷ 合計 59.5 十億美元", "用來算「總量不變」時輝達部分要同步下修多少")
+inp("cu_b28", "基準情境：自研晶片平台 CY2028 顆數 ÷ 原始顆數（只供 Method 頁對照）", "x", 0.94, 0.95, 0.96, "Assumed", "自研晶片占產業電力維持 2027 年水準、總電力不變的讀法（本專案 Broadcom、Marvell、Astera Labs 模型的另一條工作線；基準 2028 約 0.94–0.96、2029 約 0.80–0.81）", "不進基準；樂觀情境本來就是 1，不另設")
+inp("cu_b29", "基準情境：自研晶片平台 CY2029 顆數 ÷ 原始顆數（只供 Method 頁對照）", "x", 0.8, 0.8, 0.81, "Assumed", "自研晶片占產業電力維持 2027 年水準、總電力不變的讀法（本專案 Broadcom、Marvell、Astera Labs 模型的另一條工作線；基準 2028 約 0.94–0.96、2029 約 0.80–0.81）", "不進基準；樂觀情境本來就是 1，不另設")
+inp("cu_c28", "保守情境：自研晶片平台 CY2028 顆數 ÷ 原始顆數（只供 Method 頁對照）", "x", None, 0.9, None, "Assumed", "自研晶片占產業電力維持 2027 年水準、總電力不變的讀法（本專案 Broadcom、Marvell、Astera Labs 模型的另一條工作線；基準 2028 約 0.94–0.96、2029 約 0.80–0.81）", "不進基準；樂觀情境本來就是 1，不另設")
+inp("cu_c29", "保守情境：自研晶片平台 CY2029 顆數 ÷ 原始顆數（只供 Method 頁對照）", "x", None, 0.74, None, "Assumed", "自研晶片占產業電力維持 2027 年水準、總電力不變的讀法（本專案 Broadcom、Marvell、Astera Labs 模型的另一條工作線；基準 2028 約 0.94–0.96、2029 約 0.80–0.81）", "不進基準；樂觀情境本來就是 1，不另設")
 
 r = 4
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -320,7 +328,13 @@ Q.freeze_panes = "B4"
 # ---------------- 引擎 ----------------
 FYS = (2025, 2026, 2027, 2028, 2029); FC = {2025: "C", 2026: "D", 2027: "E", 2028: "F", 2029: "G"}
 BU = (2027, 2028, 2029); F_ = (2028, 2029)
-umx = lambda cy, s: {2026: "1", 2027: "1", 2028: f"um28_{s}", 2029: f"um29_{s}"}[cy]
+def umx(cy, s):
+    """顆數係數；DEFP['cst'] 有值時（只在 Method 頁對照案例）＝自研晶片讀法：自研部分用 cu28／cu29，cstf＝1 時輝達部分同步下修、總量不變"""
+    if cy <= 2027: return "1"
+    u, c = f"um{cy % 100}_{s}", f"cu_{s.lower()}{cy % 100}"
+    if not DEFP.get("cst") or s == "A": return u
+    nv = f"({u}-cst_mk*{c})/(1-cst_mk)" if DEFP.get("cstf") else u
+    return f"((1-{DEFP['cst']})*{nv}+{DEFP['cst']}*{c})"
 mk = lambda b, y, s: f"{b}_{y % 100}" if s == "A" else f"{b}{s}_{y % 100}"   # 網通 CPO 三情境：情境 A 讀 A 節，B、C 讀同字母列
 def fymkt(base, y, s, mf, wta=None):
     """FY(y) 市場＝w8 × CY(y−1)＋（1 − w8）× CY(y)；FY2028 起乘市場係數 mf。
@@ -847,8 +861,8 @@ PE_N = {}
 for _q in _csv5.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "inputs", "peers.csv"), encoding="utf-8")):
     PE_N[_q["symbol"]] = (_q["formula"], _q["note"])
 _shift_rows(wb, "Val", 4, 47)
-TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2028, '6/12'), (2029, '6/12')],
-    '約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 6／12 × FY2028＋6／12 × FY2029（會計年度 4 月底／5 月初結束）',
+TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2028, 'w_f28'), (2029, '(1-w_f28)')],
+    '="目標時點 "&TEXT(px_date+365,"yyyy-mm")&" 起算的未來 12 個月＝"&TEXT(w_f28,"0%")&" × FY2028＋"&TEXT(1-w_f28,"0%")&" × FY2029（隨股價日自動算；FY2028 於 2028-04-29 結束）"',
     [('Astera Labs', 'ALAB', PE_N["ALAB"][0], '2026-11-20', PE_N["ALAB"][1]), ('Marvell', 'MRVL', PE_N["MRVL"][0], '2026-11-20', PE_N["MRVL"][1]),
      ('Broadcom', 'AVGO', PE_N["AVGO"][0], '2026-11-20', PE_N["AVGO"][1]), ('MACOM', 'MTSI', PE_N["MTSI"][0], '2026-11-20', PE_N["MTSI"][1])],
     '美股高速連接晶片同業（Astera Labs、Marvell、Broadcom、MACOM；不放 A 股）',
@@ -887,7 +901,7 @@ V[f"E{SDCF['dcf']}"] = "Σ 權重 × 情境價值（已推到 12 個月後）；
 _E = lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}"
 V[f"B{TPT['tpw']}"] = f"=tp_w_dcf*B{SDCF['dcf']}+(1-tp_w_dcf)*B{TPT['comptp']}"
 V[f"B{TPT['band']}"] = f'=TEXT(D{SDCF["v12"]},"#,##0.00")&"～"&TEXT(B{SDCF["v12"]},"#,##0.00")'
-V[f"B{TPT['feps']}"] = "=" + "+".join(f"tp_w{s_}*(6/12*{_E(s_, 2028)}+6/12*{_E(s_, 2029)})" for s_ in SC)
+V[f"B{TPT['feps']}"] = "=" + "+".join(f"tp_w{s_}*(w_f28*{_E(s_, 2028)}+(1-w_f28)*{_E(s_, 2029)})" for s_ in SC)
 _pr = V[f"B{TPT['pr']}"].value; _pe = re.search(r"MAX\(([^)]*)\)", _pr).group(1)
 for _c, s_ in zip("BCD", SC):
     V[f"{_c}{TPT['pr']}"] = f"=IF(px/{_E(s_, 2028)}>MAX({_pe}),1,IF(px/{_E(s_, 2028)}<MIN({_pe}),0,PERCENTRANK({_pe},px/{_E(s_, 2028)})))"
@@ -1032,7 +1046,7 @@ _ew = lambda y: f"{FCX[y]}{SB_W['eps']}"; _eb = lambda y: f"PL!{FCX[y]}{SUMR[('B
 RW_ = FD.write_detail(wb["DCF"], RD_["end"] + 1, [_dpath("W", "Wattonomics 錨定（情境 B × wta；Sens 案例，未進基準）", SB_W, "Sens!")], FY_X, 4 / 12,
                       title="Sens 案例路徑：Wattonomics 錨定（情境 B × wta）FCFF 明細", stub=True)
 _W_V = {"W": f"DCF!$C${RW_['paths']['W']['v12']}", "B": f"DCF!$C${RD_['paths']['B']['v12']}"}
-_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, TPT, [(2028, '6/12'), (2029, '6/12')], '#,##0.00', floor=False, dcfmap=_W_V)
+_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, TPT, [(2028, 'w_f28'), (2029, '(1-w_f28)')], '#,##0.00', floor=False, dcfmap=_W_V)
 _e = lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}"
 _wta_table(SE, _t0, [("FY2027 EPS", '0.00'), ("FY2028 EPS", '0.00'), ("FY2029 EPS", '0.00'), ("目標價", '#,##0.00')],
            [("基準（Sens 主表基準＝情境 A；目標價＝情境加權）", [_e("A", 2027), _e("A", 2028), _e("A", 2029), _W["tp_base"]]),
@@ -1196,7 +1210,7 @@ print("g867:", _g867(wb))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import method5 as _m5; _m5.apply(wb, PB, SUMR, FCX)   # v0.5：Method 頁（單看各法與方法選擇的對照）
 import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.0", ver="v0.4.1", built="2026-12-21", note="揭露用流通股數改用 10-Q 封面 189,091,968 股（2026-11-24；原為資料商 2026-10 的 187.95 百萬；Gemini G-A01R2 crdo-01）；評價用稀釋股數不變，目標價與評等不變", short="揭露用流通股數改用 10-Q 封面股數（評價不變）"))  # v0.4.1
-print(_vn.apply(wb, prev="v0.4.1", ver="v0.5", built="2026-12-25", note="(1) 保守情境納入最大客戶流失一半採購：FY2028 起 AEC 份額再乘 1 − 51% × 50%（低 25%、高 100%；Assumed），前版三情境份額相同；(2) 四家同業前瞻本益比改為收盤 ÷ 未來 12 個月每股盈餘：Broadcom、Marvell 用 12 月 10 日財報後的共識，Astera Labs、MACOM 的財報後共識未取得、用公司最新一季指引乘四（data/inputs/peers.csv），前版四家都用 10 月 23 日的共識按股價換算；(3) 新增 Method 頁，並列只看現金流折現、只看同業比較、以及營收不再成長的情境改用較低本益比的結果（方法選擇，不進基準）；(4) 最大客戶流失案例與顆數係數的過期標籤改正。各項影響見 crdo/README.md，現行目標價與評等見 Val 頁", short="保守情境納入最大客戶部分流失；同業每股盈餘更新到財報後；新增 Method 頁"))  # v0.5
+print(_vn.apply(wb, prev="v0.4.1", ver="v0.5", built="2026-12-25", note="(1) 四家同業前瞻本益比改為收盤 ÷ 財報後的未來 12 個月每股盈餘（data/inputs/peers.csv；中位數由 Marvell 與 MACOM 決定，MACOM 由資料商財報後的前瞻本益比反推），前版四家都用 10 月 23 日的共識按股價換算；(2) 保守情境納入最大客戶流失一半採購：FY2028 起 AEC 份額再乘 1 − 51% × 50%（低 25%、高 100%；Assumed）；(3) 同業比較的前瞻 12 個月改由股價日自動算（約 35% FY2028、65% FY2029，前版固定各半）；(4) 上游保守情境 2029 年顆數係數 0.60 改 0.512；(5) 新增 Method 頁，並列只看現金流折現、只看同業比較、較低本益比、剔除 Broadcom、自研晶片係數等讀法（不進基準）。各項影響見 crdo/README.md，現行目標價與評等見 Val 頁", short="同業每股盈餘更新到財報後；保守情境納入最大客戶部分流失；前瞻期間由股價日自動算；新增 Method 頁"))  # v0.5
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "crdo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("CRDO_NOOP"): pass

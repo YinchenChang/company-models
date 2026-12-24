@@ -160,6 +160,13 @@
      "anchor_close": 194.910004
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E157",
+   "kind": "datefn",
+   "symbol": "CRDO",
+   "anchor": "2026-11-20"
   }
  ]
 }
