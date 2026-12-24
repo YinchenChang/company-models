@@ -50,7 +50,9 @@ if STAGE >= "0.4.6":
             "rmhi__hi": O("_rmhi=3"), "tx__lo": O(f"tx_f={b['ctax']}"),
             "sbc_rev__lo": O(f"sbc_rev={1.513 / 35.166}"), "sbc_rev__hi": O(f"sbc_rev={(1.407 / 25.785 + 1.638 / 34.639 + 1.513 / 35.166) / 3}"),
             "gw_30__lo": O("gw_30=6"), "gw_30__hi": O("gw_30=10"),
-            "pg__lo": O("pg_27=1;pg_28=1;pg_29=1"), "gmfl__lo": O("gm_fl=0.52"), "gmfl__hi": O("gm_fl=0.55"),
+            "pg__lo": O("pg_27=1;pg_28=1;pg_29=1"), "gmw__lo": O("gm_w=0"), "gmw__hi": O("gm_w=1"),
+            "nnv__hi": O("um28_B=0.95;um29_B=0.8"), "cpu28__hi": O("g_cpu28=0.4;g_cpu29=0.25"),
+            "wfull__lo": O("gw_26=40;gw_27=40;gw_28=40;gw_29=40;gw_30=40"), "rmnow__lo": O("_rmhi=1.5"),
             "phi__lo": O("phi=0.4"), "phi__hi": O(f"phi={b['phi26']}")}
     PK = (0.25, 0.5, 0.8, 1.25, 1.5, 2.0, 3.0, 4.0)
     for k in PK: JOBS[f"pk_{k}"] = O(f"_pgk={k}")
