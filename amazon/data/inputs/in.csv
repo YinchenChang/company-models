@@ -25,17 +25,20 @@ mw_ye24,360,MW,Assumed,,,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役
 mw_ye25,1440,MW,Assumed,1100,1800,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役 MW（2025 年底）,"Trainium2 1.4M 顆 × 0.871 kW ≈ 1,220 MW-IT（事實總帳 chip.trn2.mwFromLanded）",
 mw_open,2080,MW,Derived,1400,2970,S28；S29,,"對外 AI 在役 MW（2026-06-30；期初機隊錨點）＝在役 AI 2,600 × 對外 80%","Epoch 三站 1,422 MW（Trainium2）＋NVIDIA 推估；第三方估計",source
 pace_A,3733,MW/年,Derived,,,沿用 v0.2.2（scenarios.mwPath.pace.high）；S39,,情境 A：對外 AI MW 每年新增（公司「2027 年底容量為 2025 年兩倍」，以 MS 6＋8 GW 對照）,每年 +7 GW × AI 占新增 80% ÷ PUE 1.2 × 對外 80%,source
-pace_C,=pace_B,MW/年,Assumed,,,判斷（v0.3 報告第 5 節）,,情境 C：對外 AI MW 每年新增（與 B 相同：資本支出照指引投入，下檔在變現）,,
+pace_C,=pace_B,MW/年,Assumed,,,判斷（v0.3 報告第 5 節；v0.4.0 補上 2028 起的倍數）,,情境 C：對外 AI MW 每年新增（2026–2027 與 B 相同：公司已給指引；2028 起另乘 cx_C）,,
+cx_A,1.0,x,Assumed,,,不調整：近年擴產受電力與晶片供應限制，租金較高時也不假設蓋得更快,,情境 A：2028 年 起 MW 新增速度倍數,Sens 替代案另列等比例加快,
+cx_B,1.0,x,Assumed,,,不調整（基準）,,情境 B：2028 年 起 MW 新增速度倍數,—,
+cx_C,=k_C/k_B,x,Assumed,0.5,1.0,＝情境 C 的 k ÷ 基準 k：每一元資本支出換到的 AI 營收較少時，擴產等比例放慢；2026–2027 依公司指引不變,,情境 C：2028 起 MW 新增速度倍數（資本支出跟著營收縮）,v0.4.0 新增。v0.3.11 以前＝1（營收減、資本支出不減）；高＝1 即舊口徑。Microsoft 模型用同一規則,
 pace_x,1.0,x,Assumed,0.75,1.25,Sens,,MW 速度乘數（Sens 用；三情境同乘，評價日前實績不變）,,
 mw_q3,=mw_open+pace_B*0.25,MW,Derived,,,C10 速度（實績期三情境相同）,,對外 AI 在役 MW（評價日 2026-09-30）＝6/30 機隊＋情境 B 速度 × 1 季,公司未揭露；Q3 現金資本支出 75.9,
 ext_sh,0.8,%,Assumed,0.6,1.0,沿用 v0.2.2（對照表 r1 C23：公司未揭露、最大不確定）,,對外比例（AI MW 中租給客戶的比例）,Sens ±20pt,
 long_sh,0.8,%,Assumed,0.7,0.9,沿用 v0.2.2（pricing.longShare）,,長約占對外容量比例,Anthropic Trainium2 三站＋OpenAI 兩筆占多數,
 p_spot,2.82,US$/GPU-hr,Verified,,,S27,,H100 現貨價（Silicon Data 指數）,2026-10-06；MAG 三家共用（C1）,source
 p_list,6.88,US$/GPU-hr,Verified,,,S27,,AWS p5.48xlarge 隨需（每 GPU 小時）,公開牌價（賣價，非成交價）；k 高軸,source
-p_long,9.5715,US$m/MW-年,Assumed,,,沿用 v0.2.2（legacy_v0.2/kspec.py long.base）,,長約等值價格（判斷倍數 0.75 × v5.27 VR200 成本 12.762）,判斷值，不是觀察到的市場價格,
+p_long,9.7,US$m/MW-年,Analogy,,,microsoft/data/kevidence_microsoft_20261008.json｜lc.iren：合約總額 97 億美元 ÷ 5 年 ÷ 200 MW,,長約證據價格：IREN–Microsoft GB300 五年約（與 Microsoft 模型同一筆）,v0.4.0：取代判斷值 9.5715（0.75 × 12.762）。這是 Microsoft 付給租賃商的價格，不是 AWS 的實收；反證：Anthropic 等 AWS 合約下限只有持有成本的 0.22–0.45 倍,
 p_long_lo,7.0191,US$m/MW-年,Assumed,,,沿用 v0.2.2（legacy_v0.2/kspec.py long.low）,,長約等值價格下緣（判斷倍數 0.55 × 12.762）,Anthropic 下限 0.22–0.45 只作對照,
 fac_life,20,年,Assumed,15,30,沿用 v0.2.2（AI 機房 20 年）,,機房折舊年限,管理層：資料中心建築 30 年以上,
-k_long,=p_long/tk_he_vr200,x,Derived,=p_long_lo/tk_he_vr200,,legacy_v0.2/kspec.py（隨目前快照重算）,,k_長約＝長約等值價格 ÷ 目前 VR200 IF_HoldEcon,低＝長約下緣（Sens）,
+k_long,=p_long/tk_he_gb300,x,Derived,=p_long_lo/tk_he_vr200,,v0.4.0：分母由 VR200 改為合約實際世代 GB300，與 Microsoft 模型的 k_long 同值,,k_長約＝長約證據價格 ÷ 同世代 GB300 IF_HoldEcon（兩檔共用口徑）,低＝長約下緣（Sens）,
 k_spot,=p_spot/tk_gpuhr,x,Derived,,=p_list/tk_gpuhr,legacy_v0.2/kspec.py（三家一致，C1）,,k_現貨＝現貨價 ÷ IF_GPUhrEcon｜H100,高＝AWS 牌價（Sens）,
 k_long_lo2,=p_long_lo/tk_he_vr200,x,Derived,,,v0.3.1：情境值改用專屬列（原則第 8 節，不讀敏感度欄）,,k_長約下緣＝長約下緣價格 ÷ VR200 IF_HoldEcon（情境 C 用）,,
 k_spot_lst,=p_list/tk_gpuhr,x,Derived,,,同上,,k_現貨（AWS 牌價）＝牌價 ÷ IF_GPUhrEcon｜H100（情境 A 用）,,
@@ -65,9 +68,10 @@ aws_rr,184,US$bn,Interested-party,,,S14；S15,,AWS 年化營收 run-rate（2026Q
 aws_bl,578,US$bn,Interested-party,,,S15,,AWS backlog（2026-09-30）,年增三位數；只作 Recon 驗證列（不反推 k）,source
 aws_g40,0.4,%,Interested-party,,,S14；S15,,公司說法：AWS 2027、2028 年各成長 40% 以上,只作 Recon 驗證列（不校準）,source
 g_awso_lt,0.08,%,Assumed,0.05,0.11,沿用 v0.2.2（gLT 8%）,,AWS 其他長期年增（2030 起）,2027–2030 由 FY2025 年增（Derived）線性收斂,
-awso_g0,0,0/1,Assumed,,1,v0.3 規則（AI 分拆低估時殘差成長偏高）,,AWS 其他成長起點（0＝FY2025 年增，v0.3 規則；1＝9M26 年增）,高＝9M26 年增（Sens；2026Q3 AWS 年增 39%）,
+awso_g0,1,0/1,Assumed,0,,v0.4.0：原規則使 2026Q4 AWS 營收 451 億低於已公布的 Q3 460 億，故改用今年實績,,AWS 其他成長起點（1＝9M26 年增，v0.4.0 起主值；0＝FY2025 年增，v0.3 規則）,高＝9M26 年增（Sens；2026Q3 AWS 年增 39%）,
 cx_awso,0.2,%,Assumed,0.15,0.27,沿用 v0.2.2（cx 20%）,,AWS 其他資本支出 ÷ AWS 其他營收,上緣＝2023 年 AWS PP&E 淨增加 ÷ AWS 營收 27.4%,
 m_ad,0.5,%,Assumed,0.4,0.6,沿用 v0.2.2（廣告 EBITDA 率 50%，分部未揭露）,,廣告營業利益率（分攤到北美／國際的方法：見 PL 頁）,數位廣告同業 META、GOOGL EBITDA 率 50%–60%；零售本業利益率＝分部利益扣廣告利潤後的殘差,
+cmna_q4,0.0376,%,Derived,0.018,0.056,使 2026Q4 合併營業利益落在公司指引上緣 335 億美元（指引 285–335 億，Interested-party）,,2026Q4 北美零售本業利益率,v0.4.0 新增。原規則（去年 Q4＋前三季改善幅度）約 5.6%，使 Q4 營業利益高於指引上緣；低＝指引下緣、高＝原規則,
 step_na,0.003,pt,Assumed,0.0,0.006,判斷：9M26 對 9M25 改善（Q 頁推導）,,北美零售本業利益率每年改善（2027–2030）,,
 step_in,0.0,pt,Assumed,-0.003,0.003,判斷,,國際零售本業利益率每年改善（2027–2030）,,
 sbc_r,=«Q.sbc.Q»/«Q.tot.Q»,%,Derived,,,S14,,股份基礎給付 ÷ 營收（近四季 2025Q4–2026Q3）,SBC 計入費用；DCF 不加回（視同現金成本）,source
@@ -79,10 +83,13 @@ y_cash,=«Q.inti.M»*4/«Q.cash.M»,%,Derived,,,S14,,現金與有價證券收益
 min_cash,50,US$bn,Assumed,30,80,沿用 v0.2.2（minCash 50）,,最低現金（低於即舉債）,,
 inv_q4,0,US$bn,Assumed,,15.0,S02；S14,,2026Q4 策略投資,Q3 收購與投資 24.0（含 OpenAI 承諾的期後補足 21.3）；Anthropic 可動用額度 15.0 依里程碑，高＝全數於 Q4 動用,source
 dps,0,US$,Verified,,,S14,,每股股利,Amazon 未發放現金股利；9M26 無回購（現金流量表融資段無買回列）,source
-ant_sh,0.18,%,Assumed,0.15,0.21,沿用 v0.2.2；S35,,Amazon 持有 Anthropic 比例,Fortune 15%–19%；10-Q 帳面（優先股 92.5＋票據公允價值 146.2＝238.7）÷ 投後 965＝24.7%；票據轉換受 12% 持股上限限制，但上限可由 Amazon 選擇放棄（10-Q 第 11 頁）,source
+ant_shs,3.484128662,十億股,Verified,1.936452353,,"Anthropic 424B4（2026-11-19；SEC EDGAR accession 0001628280-26-074944）：發行後持有 1,936,452,353 股；可轉換票據全數轉換後 3,484,128,662 股（占全部股本 23.6%）",,Amazon 持有的 Anthropic 普通股（含可轉換票據全數轉換）,交叉核對：Amazon 10-Q（2026-09-30）1.64 億＋1.84 億股優先股 × 10＝34.8 億股。低＝未轉換的票據完全不計（極端值；票據仍有價值）,
+ant_px,88.910004,US$,Verified,,,markets/prices/closes_latest.csv｜ANT（錨點 2026-11-20 收盤 88.910004）,,Anthropic 股價（最新收盤；每週換價）,"每週換價自動跟著收盤走；v0.3.11 以前用 Series H 投後估值 9,650 億美元 × 持股 18%",
+ant_disc,0.2,%,Assumed,0.0,0.35,424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11，晚於目標價時點）；處分利得約課 21% 稅（成本約 180 億美元）,,Anthropic 持股折價（鎖定期＋處分稅）,市價本來就是少數股東成交的價格，不另打少數股權折價；與 Microsoft 模型同一個折價,
+ant_v,=ant_shs*ant_px*(1-ant_disc),US$bn,Derived,,,股數 × 市價 ×（1 − 折價）,,Anthropic 持股價值（扣折價）,,
 oai_val,840,US$bn,Derived,,,S36,,OpenAI 投後估值（投前 730＋該輪 110）,,source
 oai_sh,0.0595,%,Derived,,,沿用 v0.2.2,,Amazon 持有 OpenAI 比例（投入 50 ÷ 840）,資本結構（PBC＋基金會）可能使比例不同,
-liq_disc,0.2,%,Assumed,0.0,0.4,工作單第 2 節（20%）,,持股流動性折價,,
+liq_disc,0.2,%,Assumed,0.0,0.4,工作單第 2 節（20%）,,OpenAI 持股流動性折價,,
 m_ai,6,x,Assumed,4,10,沿用 v0.2.2（對照表 D6）,,AWS AI 的 EV/EBITDA 倍數（只在 ai_leg＝0 時使用）,CRWV TTM 25.0×、ORCL 16.5×（只作對照）,
 sbc_ab,1,0/1,Assumed,0,,修正二（F2 敏感度）,,分部加總 EBITDA 是否加回 SBC（1＝加回，與同業倍數同口徑；0＝視同成本）,,
 ai_leg,1,0/1,Assumed,0,,修正一（F3）,,分部加總中 AWS AI 的評價法（1＝自身 DCF，主值；0＝EBITDA × m_ai 倍數，對照）,AI 是資本密集業務，EBITDA 倍數忽略汰換與成長資本支出,
