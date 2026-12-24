@@ -35,9 +35,9 @@ bv_v,8369.259,¥B,Verified,,,"stockanalysis.com Sony Group 資產負債表（資
 cash_v,2009.3,¥B,Verified,,,"公司 Form 6-K：FY2026 第 2 季（2026-11；2026-09-30 連結財務狀態表、股數、權益法投資、其他非流動金融資產）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122935/tm2628525d4_6k.htm：2,009.3",,現金及約當現金（2026-09-30）,"2026-03-31 為 2,208.9（公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm）；7 月音樂事業收購付款",source;source2
 debt_v,=45.9+165.9+1236.0,¥B,Verified,,,"公司 Form 6-K：FY2026 第 2 季（2026-11；2026-09-30 連結財務狀態表、股數、權益法投資、其他非流動金融資產）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122935/tm2628525d4_6k.htm：短期 45.9、一年內到期 165.9、長期 1,236.0",,有息借款（短期＋一年內到期長期＋長期；2026-09-30）,"含 2026-07-15 音樂事業收購承接的有擔保借款 308.7；2026-03-31 公司口徑合計 1,669.7＝借款 1,042.0＋租賃 627.7（已調和，公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm）",source;source2
 lease_v,=98.0+541.0,¥B,Verified,,,公司 Form 6-K：FY2026 第 2 季（2026-11；2026-09-30 連結財務狀態表、股數、權益法投資、其他非流動金融資產）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122935/tm2628525d4_6k.htm：流動 98.0、非流動 541.0,,租賃負債（流動＋非流動；2026-09-30）,WACC 的負債只算有息借款與融資租賃（第五批補充第 4 節）,source
-inv_v,349.0,¥B,Verified,,,公司 Form 6-K：FY2026 第 2 季（2026-11；2026-09-30 連結財務狀態表、股數、權益法投資、其他非流動金融資產）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122935/tm2628525d4_6k.htm：權益法投資 349.0,,權益法投資（帳面；2026-09-30；只作對照，不進模型）,"不含 SFG：2026-06-25 起 Sony 對 SFGI 已無重大影響力，持股改列 FVOCI 權益工具（在其他非流動金融資產 1,341.4 內）；其他非流動金融資產中 SFG 以外的策略持股不計（保守）",source
+inv_v,349.0,¥B,Verified,,,公司 Form 6-K：FY2026 第 2 季（2026-11；2026-09-30 連結財務狀態表、股數、權益法投資、其他非流動金融資產）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122935/tm2628525d4_6k.htm：權益法投資 349.0,,權益法投資（帳面；2026-09-30；只作對照，不進模型）,"不含 SFG：2026-06-25 起 Sony 對 SFGI 已無重大影響力，持股改列 FVOCI 權益工具（在其他非流動金融資產 1,341.4 內）；這 1,341.4 還含其他策略持股與非股權項目，明細未取得，模型沒有計入；扣掉 SFG 後全數計入的上限約使上檔加 5 個百分點，評等不變",source
 mi_v,453.2,¥B,Verified,,,公司 Form 6-K：FY2026 第 2 季（2026-11；2026-09-30 連結財務狀態表、股數、權益法投資、其他非流動金融資產）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122935/tm2628525d4_6k.htm：453.2,,非支配股東權益（帳面；2026-09-30）,以帳面值扣除（第五批補充第 4 節）,source
-stub_k,0.5,x,Derived,0.35,0.65,六個月 ÷ 十二個月；下期現金流季節性未建模,,Stub 期（2026-10 至 2027-03）自由現金流占 FY2026 FCFF 的比例,只用於整家 DCF（對照）,
+stub_k,0.5,x,Derived,0.35,0.65,六個月 ÷ 十二個月；下期現金流季節性未建模,,Stub 期（2026-10 至 2027-03）自由現金流占 FY2026 FCFF 的比例,用於整家 DCF 與淨現金推算,
 rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與本專案 Nabtesco、Fanuc、川崎重工等日本模型同一取值，跨模型一致；逾期）,,無風險利率（日本 10 年期國債）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
 crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與本專案日本個股同值）,,日本國家風險溢酬,,
@@ -45,11 +45,21 @@ kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt（未查核 Sony 公司債利率）,,稅�
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC（整家 DCF 與實體 AI DCF）,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.02,檢驗結論對折現率的依賴,,WACC 調整（基準 0；Sens 用 −1pt／+2pt；另有 WACC＝9% 案）,,
-dps_tgt,=divd_fy26,¥,Assumed,,,公司 Form 6-K：FY2026 第 2 季決算（2026-11-05；分部營收與營業利益、FY2026 通期預測 7 月與 11 月）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122964/tm2628525d5_6k.htm：中間 17.5（2026-12 支付）、期末 17.5（2027-06 支付）,,評價日到目標時點之每股股利（FY2026 中間 17.5＋期末 17.5）,只用於整家 DCF（對照）,source
-t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 2027-11-20,,評價日到目標時點（年）,,
-hold_disc,0.1,%,Assumed,0.0,0.2,大型綜合企業常見折價 0–20%；基準 10%（第五批補充第 2 節：控股折價屬 Assumed，給區間）,,控股折價（套用於分部價值合計）,Sony 為事業子公司由集團直接經營，非純控股；區間取寬,
+dps_tgt,25.0,¥,Verified,,,公司 Form 6-K：FY2025 全年決算每股年度股利 25 日圓（與 divd_fy26 列出處相同）,,評價日到目標時點之每股股利（最近一次已發放的年度股利：FY2025 25 日圓）,DCF 標準規格第 3a 節：用最近一次已發放年度股利；12 月 25 日由 FY2026 預定的 35 改為此口徑，與 Panasonic 一致,source
+t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 目標價時點（tp_date）,,評價日到目標時點（年）,,
+hold_disc,0.1,%,Assumed,0.0,0.3,沒有找到可引用的折價統計；基準 10% 為假設，區間 0–30%（12 月 25 日把高端由 20% 放寬，因為現價隱含的折價見 Val 頁）,,控股折價（套用於分部價值合計）,Sony 為事業子公司由集團直接經營，非純控股；區間取寬,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Sony I&SS 對同業的同期歷史倍數；第五批補充第 4 節統一口徑）,,相對倍數調整係數（套用於 I&SS 同業倍數）,第 10 節第 18 條：列為承重輸入,
 evn_q1,"=QUARTILE({PEER_RNG},1)",x,Derived,,,三情境用倍數區間的低、中、高（第五批補充第 2 節）；4 家第一四分位,,同業 EV/NOPAT 第一四分位（情境 C 用）,,
 evn_q3,"=QUARTILE({PEER_RNG},3)",x,Derived,,,4 家第三四分位,,同業 EV/NOPAT 第三四分位（情境 A 用）,,
 pe_self,=px/(guid_ni/sh_v*1000),x,Derived,,,"資料商 2026-10-20 頁面前瞻 P/E 18.55（價 3,937，賣方 NTM；stockanalysis.com Sony Group statistics（資料商；頁面報價日 2026-10-20，價 3,937）https://stockanalysis.com/quote/tyo/6758/statistics/）",,Sony 現行前瞻 P/E（現價 ÷ FY2026 公司預測淨利 ÷ 評價日股數）,只作對照，不進模型,source
-cons_tp,4845.22,¥,Interested-party,,,"stockanalysis.com Sony Group statistics（資料商；頁面報價日 2026-10-20，價 3,937）https://stockanalysis.com/quote/tyo/6758/statistics/：4,845.22、共識 Strong Buy（23 位分析師）",,賣方平均目標價（23 位；資料商 2026-10-20 頁面）,只作對照，不進模型；第 2 季決算前，只作歷史對照,source
+cons_tp,5087.27,¥,Interested-party,,,MarketScreener Sony 共識頁（資料截至 2026-12-09；22 位分析師）https://in.marketscreener.com/quote/stock/SONY-GROUP-CORPORATION-6492482/finances/：平均目標價 5,087.27,,賣方平均目標價（22 位；12 月 9 日頁面，第 2 季決算後）,只作對照，不進模型；先前用的是決算前 4,845.22（23 位）,source
+f12_w,"=(DATE(2028,3,31)-tp_date)/365",x,Derived,,,個股模型原則第 26 條：目標價看 12 個月後，倍數應乘當時的未來 12 個月利益；3 月決算＝FY2027 尾段＋FY2028,,目標時點往後 12 個月中，落在 FY2027 的比例（其餘為 FY2028）,設 1＝修正前口徑（只用 FY2027）,
+roll_k,1.0,x,Derived,0.0,1.0,1＝加計評價日到目標時點的自由現金流、扣股利（整家 DCF 本來就有算）；0＝修正前口徑（停在 2026-09-30）,,分部加總的淨現金推到目標時點的比例,期間利息略過；實體 AI 部分自己的自由現金流已在它的 DCF 內，扣除以免重複,
+w_dcf,0.5,x,Assumed,0.0,1.0,個股模型原則第 4 節預設兩法各半；低＝只用分部加總，高＝只用整家 DCF,,整家 DCF 在目標價中的權重（其餘為分部加總）,修正前＝0（只用分部加總，而其中多數分部是永續法，等於只有一種方法）,
+w_peer,1.0,x,Assumed,0.0,1.0,有兩家以上真正同業的分部用市場倍數；沒有的（音樂、電影、娛樂科技）保留永續法,,遊戲分部採市場同業倍數的權重（其餘為永續法）,0＝修正前口徑,
+tv_rev,500.0,¥B,Assumed,300.0,650.0,"Sony 新聞稿 2026-03-31（https://www.sony.co.jp/en/news-release/202603/26-0331E/）：電視、商用顯示、投影機、家庭音響移入新公司，TCL 51%、Sony 49%，預定 2027 年 4 月營運，Sony 改以權益法認列。移轉營收未找到公司數字；賣方共識 FY2027 營收 12,980 低於 FY2026 的 13,273，若其他業務成長 1.5%，隱含移出約 490，取 500",,電視事業移轉後不再合併的年營收（FY2027 起自娛樂科技扣除）,需主管機關核准；設 0＝修正前口徑,
+tv_op,0.0,¥B,Assumed,-10.0,20.0,"移轉事業的損益未找到公司數字；假設接近損平（交易企業價值只有約 1,028 億日圓）",,電視事業移轉後減少的年營業利益,,
+tv_cash,75.4,¥B,Interested-party,0.0,125.8,"Sony 新聞稿 2026-03-31（https://www.sony.co.jp/en/news-release/202603/26-0331E/）：TCL 支付約 754 億日圓（企業價值約 1,028 億）；低＝交易未成，高＝再加 49% 持股價值 1,028 × 49%",,電視事業移轉對價（FY2027 收現）,稅與價格調整略過；49% 持股價值未計入基準,incentive
+cons_rev27,12979.526,¥B,Interested-party,,,"MarketScreener Sony 共識頁（資料截至 2026-12-09；22 位分析師）https://in.marketscreener.com/quote/stock/SONY-GROUP-CORPORATION-6492482/finances/：2028 年 3 月期 12,979.5；2027 年 3 月期 13,272.8",,賣方共識：FY2027 營收,只作對照，不進模型,incentive
+cons_op27,1917.012,¥B,Interested-party,,,"MarketScreener Sony 共識頁（資料截至 2026-12-09；22 位分析師）https://in.marketscreener.com/quote/stock/SONY-GROUP-CORPORATION-6492482/finances/：2028 年 3 月期 1,917.0；2027 年 3 月期 1,936.0",,賣方共識：FY2027 營業利益,只作對照，不進模型,incentive
+cons_eps27,244.4,¥,Interested-party,,,MarketScreener Sony 共識頁（資料截至 2026-12-09；22 位分析師）https://in.marketscreener.com/quote/stock/SONY-GROUP-CORPORATION-6492482/finances/：2028 年 3 月期 244.4；2027 年 3 月期 237.7,,賣方共識：FY2027 EPS,只作對照，不進模型,incentive

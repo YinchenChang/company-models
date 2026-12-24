@@ -1,16 +1,33 @@
-# software_ai/paloalto/ — Palo Alto Networks（PANW）個股模型 v0.5（原型 P：按防護範圍計價）
+# software_ai/paloalto/ — Palo Alto Networks（PANW）個股模型 v0.6（原型 P：按防護範圍計價）
+
+**v0.6（2026-12-24）：Zscaler 移出同業、修正同業比較法的口徑，FY2027 對齊公司指引。** 12-23 收盤 496.60 美元，加權目標價 188.98 → 248.36，上檔 −61.9% → −50.0%，評等由強力放空改為放空，**但正好壓在 −50% 界線上（界線 248.30 美元，只差 0.06 美元）**。DCF 48.5 → 52.5、Comparable 329.5 → 444.2。
+
+| 只改這一項 | 前 → 後（低–高） | 依據 | 上檔（前版 −61.9%） |
+|---|---|---|---|
+| 相對倍數係數 | 1.29 → 1.80（0.69–2.93） | 歷史值以五家直接對手重算（不含 Zscaler）；成長比兩邊都用目標日往前四季：20.3% ÷ 11.2%＝1.80；低高案夾在近 20 季範圍 | −48.8% |
+| 同業中位 P/S | 13.97（Fortinet、Zscaler、Check Point）→ 12.76（CrowdStrike、Fortinet、Okta、SentinelOne、Check Point） | Zscaler 是 CrowdStrike 的全股票收購對象，股價跟著收購方走 | −64.8% |
+| 每股分母 | 837 → 流通 821 百萬股 | 與同業市值同一口徑 | −61.3% |
+| 受保護單位年增 FY2027 | 13% → 24%（20%–28%） | 對齊公司指引，不是獨立推導：年底 NGS ARR 10.48 → 11.50 十億美元，指引 11.475–11.525 | −59.3% |
+| 其他 Subscription and support 年增 | +3% → −4.5%（−10%–+3%） | 公司 Q1 FY2027 推得約 685，一年前約 717 | −62.8% |
+| 核心 non-GAAP 營業利益率起點 | FY2026 29.2% → 近四季 29.5% | 3,669÷12,451（10-Q、8-K） | −61.9% |
+| 股票薪酬占營收起點 | FY2026 14.9% → 近四季 15.6%（12%–19%） | 1,947÷12,451；第一輪只把利益率改成近四季，兩者要同一段期間 | −62.1% |
+
+- **放空與強力放空的分別在這一檔不可靠：** 相對倍數低於約 1.803 就是強力放空；多數不利的單項都會換級。停在現況 2.57 是 −31.1%（放空）。
+- 成長比若兩邊都用過去四季，係數 1.53、目標價 215.12、上檔 −56.7%（強力放空）。
+- 同業成長中位 11.2% 是 Okta 最近四季年增（沒有本庫模型）；若用次低的 Fortinet 10.5%，係數略升、離界線遠一點，仍是放空。
+- FY2030 NGS ARR 約 19.7 十億美元，接近管理層 20 十億美元目標，偏寬鬆。
 
 **v0.5（2026-12-22，Gemini 稽核成立項目）：** 可轉債以本金 1,097 百萬美元列債務（capped call 基準不計，高案 169），或有對價 144 與訴訟準備 153 百萬美元自股權扣除，無形資產年化攤銷起點由 282×4 改為 283×4＝1,132 百萬美元。加權目標價 186.87 → 187.09 美元（現價 487.45），評等強力放空不變。
 
 **本版未做先驗**（工作單 G 節：先驗跳過）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2、G3）。
 
-**建置：** `bash software_ai/paloalto/make_paloalto.sh`（約 2 分鐘；含敏感度整本重算、html.json、HTML 與全部核對，包含 `check_rating_gate.py --strict`；多代理同時建置時先 `export SWAI_LO_PROFILE=<各自的 LibreOffice 設定檔資料夾>`）。成品 `dist/20261222_Palo Alto Networks個股模型_v0.5.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
+**建置：** `bash software_ai/paloalto/make_paloalto.sh`（約 2 分鐘；含敏感度整本重算、html.json、HTML 與全部核對，包含 `check_rating_gate.py --strict`；多代理同時建置時先 `export SWAI_LO_PROFILE=<各自的 LibreOffice 設定檔資料夾>`）。成品 `dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
 **命題：** AI 讓資安的受保護範圍從人與端點擴大到代理（非人類身分）。NGS ARR ＝ 受保護單位 × 每單位營收；每單位營收 ＝ R0 ×（1 − 價格侵蝕 ＋ 模組加購 ＋ 代理身分數 × 代理單價比）；推論成本 ＝ 分析次數 × 每次 token × 市場價，只讀 Tokenomics v22.0 快照（`software_ai/unit_economics/data/tk_snapshot.json`）。變數名稱沿用 `software_ai/unit_economics`（P_mod、P_px、P_rho、P_n26／n32、P_m26／m32、P_e26／e32、P_k26／k32、P_tier、g_px、g_tok、ovh）；該模型 v0.1 完成前在本模型 In 頁自建，v0.2 改讀 unit_economics。
 
 **結構：** README、In、Q、Hist、TK、PL（情境 B）、PL_A、PL_C、Val、RevDCF、Recon、Sens、Sources。官方分部只有一個（10-K 附註 19）；營收列取 Product 與 Subscription and support。估值＝FCFF DCF（至 FY2032，各年現金流期中折現，永續價值 NOPAT×(1−g/RONIC)/(WACC−g) 視為 FY2032 年底的價值、折 6.0 年）與同業 P/S 的 Comparable 各半，情境 25／50／25。會計年度 7 月底；FY2026 含 CyberArk（2026-02-11 完成）。
 
-**檔案：** `build_paloalto.py`（Excel 產生器，全部活公式）、`gen_html_json.py`（依列標籤產生 `html.json`）、`segments.json`、`make_paloalto.sh`、`data/`（研究包 `research_paloalto.md`、`facts_paloalto.csv`、`make_research.py`、`sens_v03_20261203.json`）、`dist/`。
+**檔案：** `build_paloalto.py`（Excel 產生器，全部活公式）、`gen_html_json.py`（依列標籤產生 `html.json`）、`segments.json`、`make_paloalto.sh`、`data/`（研究包 `research_paloalto.md`、`facts_paloalto.csv`、`make_research.py`、`sens_v06_20261224.json`）、`dist/`。
 
 ## 不適用與未做
 - 不適用：Wattonomics 對照與自用算力：PANW 不自建算力，推論成本為向模型商購買的市場價。
@@ -124,9 +141,9 @@ Q1 併購現金 624（10-Q）不在模型 FCFF 內，已反映在 10-31 現金�
 ## 已知限制
 - 現價 404.58（2026-12-02）為 Yahoo Finance 日線收盤（共用資料檔），非交易所官方收盤價；rf 的第二來源 FRED 於 12-02 尚未公布，公布後應複核；同業 P/S 與現價同日，無逾期。前瞻本益比對照列（2026-11-13）逾期 13 個交易日，只作對照。
 - 可轉債以公允價值計為債務（深度價內，不再計股數），未採「本金＋股數」；營業租賃不計。股數 821 百萬（10-Q 封面，2026-11-11）加 RSU 16 百萬，PSU（10 百萬）只在 Sens。
-- Comparable 為同業前瞻本益比中位數 × 模型 FY2028 Non-GAAP EPS，同業為 US GAAP 資料商前瞻口徑，未取得 NTM 對齊。
-- 本模型成本不隨價格侵蝕下降；FY2027 營收略高於新指引上緣（0.04%）、NGS ARR 低於新指引下緣 8.7%（單位成長不以指引校準，見 Recon 1b、1c）。
-- 評價日 v0.4 已前移到 2026-10-31；Q1 SBC 占營收 18.1% 高於原 Sens 區間上緣 17%，v0.3 把上緣放寬到 19%，基準不改（重判條件已寫定）。
+- Comparable 為同業中位 P/S × 相對倍數 × 目標日往前四季營收 ÷ 流通股數（未計未來一年淨發行，約 1–3%）；同業前瞻本益比只作對照。
+- 本模型成本不隨價格侵蝕下降；FY2027 營收高於指引上緣約 1.8%；NGS ARR 對齊公司指引（v0.6 起；不是獨立推導，見 Recon 1b、1c）。
+- 評價日 v0.4 已前移到 2026-10-31；Q1 SBC 占營收 18.1% 高於原 Sens 區間上緣 17%，v0.3 把上緣放寬到 19%；v0.6 基準改用近四季 15.6%（重判條件已寫定）。
 
 ## G3 合理性關卡診斷
 觸發（v0.3 重跑，仍成立）：DCF 目標價（約 48 美元）低於現價（404.58）的 25%、評等強力放空；FY2027 營收（對新指引高 0.04%）與非 GAAP 營業利益率（低於指引 0.6 個百分點）差距都未超過 10%。診斷：費用率已依歷史規模經濟延伸（Non-GAAP 營業利益率每年 +0.3pt，SBC 占營收每年 −0.5pt，標 Derived，全期持平案為 Sens 下緣）；將費用率改善、折現率下調、終值替代法同時取最樂觀，DCF 目標價仍遠低於現價；現價隱含核心營業利益率超過 100%。結論：經濟判斷（現價依賴 FY2032 之後長期高成長，而終值只給 RONIC＝WACC），不是建模錯誤。數字見成品 README 頁「合理性關卡診斷」列（公式組字）。

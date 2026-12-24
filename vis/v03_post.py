@@ -13,7 +13,7 @@ SAIS = "https://stockanalysis.com/quote/tpex/5347/financials/income-statement/"
 VQ3 = "https://news.nextapple.com/finance/20261106/8A39A01AEB8B43D60002F799C6B267EB"
 VQ3B = "https://udn.com/news/story/7240/9862010"
 VSEP = "https://finance.technews.tw/2026/10/08/vis-5347-202609-financial-report/"
-VDA_KEYS = ["設備 50%＋廠房 35%", "設備 70%＋廠房 20%", "設備年限 5 年", "設備年限 8 年"]
+VDA_KEYS = ["設備 50%＋廠房 35%", "設備 70%＋廠房 20%", "設備年限 5 年", "設備年限 6 年（v0.3 基準）", "設備年限 10 年", "現金毛利率 −10 個百分點", "現金毛利率 ＋5 個百分點", "客戶預付款 489 億元不扣除"]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 
@@ -240,8 +240,8 @@ def sens_tor(wb, G):
         SE.cell(r, 4, "Sens 頁目標價參數案例：" + "／".join(x for x in (lo, hi) if x)); r += 1
     for nm in VDA_KEYS:   # v0.3：VSMC 建廠折舊拆分（驗收 C-04 建議區間；Sens 頁 VSMC 折舊表）
         rr_ = lab(SE, nm, exact=True)
-        SE.cell(r, 1, "VSMC 折舊：" + nm); SE.cell(r, 2, f"=J{rr_}").number_format = SP
-        SE.cell(r, 4, f"Sens 頁 VSMC 建廠折舊假設表第 {rr_} 列（每案三情境重算 PL、8 吋 DCF 與 VSMC SOTP）"); r += 1
+        SE.cell(r, 1, ("" if nm.startswith("客戶") else "VSMC：") + nm); SE.cell(r, 2, f"=J{rr_}").number_format = SP
+        SE.cell(r, 4, f"Sens 頁 VSMC 折舊與現金毛利率假設表第 {rr_} 列（每案三情境重算 PL、8 吋 DCF 與 VSMC SOTP）"); r += 1
     last = r - 1
     SE.cell(r, 1, "核對：基準列相對基準（應為 0）"); SE.cell(r, 2, "=J4").number_format = "0.000000"
     return dict(t0=r0, first=first, last=last, state=r)
@@ -514,7 +514,7 @@ def readme13(wb, PLA, RVA, SNS, CO):
     put("o1", T("目標價：加權目標價 "), TX(tp, "#,##0.0"), T(" 元，現價 "), TX("px", "#,##0.0"), T(" 元，差距 "), TX(up, SP), T("；DCF "), TX(dcf, "#,##0.0"), T(" 元、同業比較法 "), TX(cadj, "#,##0.0"),
         T(" 元，分析師共識 "), TX(cons, "#,##0.0"), T(" 元。"))
     put("o2", T("8 吋稼動率與售價決定本業：情境 B 的 FY2028 稼動率 "), TX(f"PL!H{PLA['s_ut']}", "0%"), T("、售價每片約 "), TX(f"PL!H{PLA['s_asp']}", "#,##0"),
-        T(" 美元；VSMC 占營收 FY2028 "), TX(f"PL!H{PLA['s_sh']}", "0.0%"), T("，100% 企業價值情境 B 為 "), TX(f"VSMC!D{r_evv}", "#,##0.0"), T(" 十億元（建廠支出與折舊期虧損大於穩態現金流）。"))
+        T(" 美元；VSMC 占營收 FY2028 "), TX(f"PL!H{PLA['s_sh']}", "0.0%"), T("，100% 企業價值情境 B 為 "), TX(f"VSMC!D{r_evv}", "#,##0.0"), T(" 十億元（建廠剩餘支出先流出，滿載後現金流才轉正）。"))
     put("o3", T("最大變數（加權目標價相對基準）：匯率低／高案 "), TX(f"Sens!B{s_fx}", SP), T("／"), TX(f"Sens!C{s_fx}", SP),
         T("；8 吋售價 ±3% "), TX(f"Sens!B{s_asp}", SP), T("／"), TX(f"Sens!C{s_asp}", SP), T("；8 吋稼動率 ±3 個百分點 "), TX(f"Sens!B{s_ut}", SP), T("／"), TX(f"Sens!C{s_ut}", SP),
         T("；VSMC 售價低／高 "), TX(f"Sens!B{s_vasp}", SP), T("／"), TX(f"Sens!C{s_vasp}", SP), T("。"))
@@ -533,7 +533,7 @@ def readme13(wb, PLA, RVA, SNS, CO):
                   "Comparable（相對倍數調整後）19.36 → 60.96，加權目標價 9.68 → 47.41，上檔空間 −92.3% → −62.4%，投資建議 強力放空 → 強力放空。")
     out["cmp"] = r; r += 1
     # README A4 核心問題：倍數改由公式帶出（原文為 v0.1 的 25 倍、27.4 倍）
-    RD["A4"] = F(T("核心問題：8 吋稼動率與售價回升能走多遠（情境 A 稼動率 95%、售價 +6%），VSMC 量產初期的毛利率與非控制權益讓 EPS 增加多少；現價約 "), TX(vb("現價 ÷ FY2026 EPS（錨點）"), "0.0"),
+    RD["A4"] = F(T("核心問題：8 吋稼動率與售價回升能走多遠（情境 A 稼動率 95%、售價 +10%），VSMC 量產初期的毛利率與非控制權益讓 EPS 增加多少；現價約 "), TX(vb("現價 ÷ FY2026 EPS（錨點）"), "0.0"),
                  T(" 倍 FY2026 EPS、"), TX(vb("現價 ÷ 未來 12 月 EPS（模型 B）"), "0.0"), T(" 倍未來 12 月 EPS（模型 B），與同業前瞻 P/E 中位數 "), TX(pmed, "0.0"), T(" 倍差多少。"))
     return out
 

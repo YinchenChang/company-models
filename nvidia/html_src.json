@@ -62,7 +62,7 @@
           ],
           "rows": [
             [
-              "NVIDIA 認列顆數係數 k_rec（FY2027 校準；FY2028 起沿用）",
+              "NVIDIA 認列顆數係數 k_rec（只用於 FY2027 校準）",
               [
                 "@Units!C116|n3"
               ],

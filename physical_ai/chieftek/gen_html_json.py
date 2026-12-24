@@ -131,7 +131,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：上檔空間 ", vv("up", "B", "sp1"), "（DCF 貢獻 ", vv("a1", "B", "sp1"), "、Comparable 貢獻 ", vv("a2", "B", "sp1"), "），投資建議", vv("rec"), "；距評等邊界 ", vv("dist", "B", "n1"), " 個百分點。"],
         ["本益比：現價是模型情境 B 的 FY2027 每股盈餘的 ", vv("pe1", "B", "x1"), " 倍、情境 A 的 ", vv("pea", "B", "x1"), " 倍；同業前瞻本益比中位數 ", iv("pe_med", "n1"), " 倍。"],
-        ["財報：最近一季營收 ", f"@Q!{QC}{QR['rev']}|n0", " 百萬元、毛利率 ", f"@Q!{QC}{QR['gm']}|p1", "、營業利益率 ", f"@Q!{QC}{QR['opm']}|p1", "；十月營收 ", iv("oct_rev", "n0"), " 百萬元。"],
+        ["財報：最近一季營收 ", f"@Q!{QC}{QR['rev']}|n0", " 百萬元、毛利率 ", f"@Q!{QC}{QR['gm']}|p1", "、營業利益率 ", f"@Q!{QC}{QR['opm']}|p1", "；十月、十一月營收 ", iv("oct_rev", "n0"), "、", iv("nov_rev", "n0"), " 百萬元。"],
         ["實體 AI：人形子列占 FY2030 營收 ", vv("pai30", "B", "p1"), "；把它歸零時加權價值降 ", vv("paiv", "B", "p1"), "。評等由微型線性滑軌（占 FY2027 營收 ", vv("mic", "B", "p1"), "）與線性馬達（", vv("lm", "B", "p1"), "）決定。"],
         ["折現率改為九趴：上檔空間 ", vv("w9u", "B", "sp1"), "，估值評等", vv("w9r"), "。"]]},
     {"type": "note", "parts": ["@README!A10"]},
@@ -221,10 +221,10 @@ drivers = {"id": "drivers", "title": "驅動因子：設備訂單、產品線與
     {"type": "h3", "text": "二、人形機器人微型線性元件（實體 AI 線二乙，命題子列）"},
     ptab("有敏感度區間的參數", (("huc_fy26", "n0"), ("huc_dec", "p1"), ("hum_sh", "p1"), ("hum_k", "n2"))),
     {"type": "h3", "text": "三、利潤結構與全公司（現金流、資產負債、折現）"},
-    ptab("有敏感度區間的參數", (("gm_B", "p1"), ("opex_el", "n2"), ("nonop", "n0"), ("tax_w", "p1"), ("capex_fy26", "n0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("pay", "p0"),
+    ptab("有敏感度區間的參數", (("gm_B", "p1"), ("opex_el", "n2"), ("nonop", "n0"), ("tax_w", "p1"), ("capex_fy26", "n0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("cxde_fy27", "n0"), ("cxde_fy28", "n0"), ("fc_wc", "p0"), ("pay", "p0"),
                              ("sh_out", "n2"), ("inv_k", "n2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（前三季實績、十月營收、產品別、淨現金與股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["ytd_rev", "ytd_gp", "ytd_op", "ytd_pbt", "ytd_ni", "ytd_eps", "oct_rev", "qtr4_rev", "rev_fy26", "gm_fy26",
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ["ytd_rev", "ytd_gp", "ytd_op", "ytd_pbt", "ytd_ni", "ytd_eps", "oct_rev", "nov_rev", "qtr4_rev", "rev_fy26", "gm_fy26",
                                                                   "p25_mic", "p25_lg", "p25_lm", "ytd_mic", "ytd_lg", "ytd_lm", "ramp_fy27", "ramp_fy28", "ramp_fy29", "fx_usd",
                                                                   "cash_v", "debt_v", "sh_v", "kd"]]}]}
 

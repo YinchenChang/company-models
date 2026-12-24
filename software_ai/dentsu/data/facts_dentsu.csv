@@ -47,7 +47,7 @@ FY2026 有機成長指引,-0.01,比例,FY2026,下修；日本略高於 +3%、Ame
 全球總部費用削減,0.3,比例,FY2028,對 FY2026 計畫,https://www.group.dentsu.com/en/ir/common/pdf/MTMP2026E.pdf（中期經營計畫更新，2026-09-17）,2026-12-21,Interested-party,公司計畫
 FY2028 調整後營業利益率目標,0.16,比例,FY2028,有機成長 2–3%,https://www.group.dentsu.com/en/ir/common/pdf/MTMP2026E.pdf（中期經營計畫更新，2026-09-17）,2026-12-21,Interested-party,公司計畫
 裁員人數,3400,人,2025–2026,提前完成；年人事費約 260 億圓,https://www.group.dentsu.com/en/news/release/pdf-cms/2026003-0213en.pdf（國際事業重組，2026-02-13）,2026-12-21,Interested-party,公司說明
-Americas 商譽測試假設成長,-0.036,比例,FY2027,FY2026 −8.2%,https://www.group.dentsu.com/en/ir/common/pdf/2026_semiannual.pdf（2026 半期報告書）,2026-12-21,Verified,公司減損測試假設
+Americas 淨營收成長（本模型判斷）,-0.036,比例,FY2027,"2026-12-24 更正：原列為「Americas 商譽測試假設成長，FY2027，Verified」，查無此揭露；公司只揭露 5 年範圍 −8.2%～1.5%",本模型判斷（原出處 https://www.group.dentsu.com/en/ir/common/pdf/2026_semiannual.pdf 查無此數）,2026-12-24,Assumed,
 現金及約當現金,293252,JPY M,2026-09-30,,https://stockanalysis.com/quote/tyo/4324/financials/?period=quarterly（轉載公司 IFRS 報表）,2026-12-21,Interested-party,轉載
 金融負債（公司債與借款）,461123,JPY M,2026-09-30,不含租賃,https://stockanalysis.com/quote/tyo/4324/financials/?period=quarterly（轉載公司 IFRS 報表）,2026-12-21,Interested-party,轉載
 非控制權益（帳面）,59862,JPY M,2026-09-30,,https://stockanalysis.com/quote/tyo/4324/financials/?period=quarterly（轉載公司 IFRS 報表）,2026-12-21,Interested-party,轉載
@@ -85,3 +85,21 @@ TTM P/S,0.5872,倍,2026-09-30,"市值 874,026 ÷ TTM 營收 1,488,526",https://s
 股份基礎給付費用,1532,JPY M,FY2025,"員工給付費用附註（FY2024 1,370）",電通集團 FY2025 有價證券報告書（第 177 期）,2026-12-24,Verified,
 員工給付費用,822222,JPY M,FY2025,"員工給付費用附註；其中銷管費用 751,793",電通集團 FY2025 有價證券報告書（第 177 期）,2026-12-24,Verified,
 其他金融資產中的股票,64192,JPY M,2025-12-31,"上市 40,587、未上市 23,605",電通集團 FY2025 有價證券報告書（第 177 期）,2026-12-24,Verified,
+Americas 商譽減損測試成長低端,-0.082,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+Americas 商譽減損測試成長高端,0.015,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+Americas 商譽減損測試調整後營業利益率低端,0.166,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+Americas 商譽減損測試調整後營業利益率高端,0.182,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+Americas 商譽減損測試稅前折現率,0.103,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+Americas 商譽減損測試永續成長率,0.015,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+EMEA 商譽減損測試成長低端,-0.02,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+EMEA 商譽減損測試成長高端,0.01,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+EMEA 商譽減損測試調整後營業利益率低端,0.125,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+EMEA 商譽減損測試調整後營業利益率高端,0.135,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+EMEA 商譽減損測試稅前折現率,0.107,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+EMEA 商譽減損測試永續成長率,0.01,比例,2025-12-31,翌期起 5 年；利益率是否已分攤總部費用未揭露,https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf（FY2025 決算短信，2026-02-13）,2026-12-24,Verified,公司減損測試假設
+退休福利負債,16180,JPY M,2026-06-30,,https://www.group.dentsu.com/en/ir/common/pdf/2026_semiannual.pdf（2026 半期報告書）,2026-12-24,Verified,
+股票買取義務,4006,JPY M,2026-06-30,第三級公允價值負債,https://www.group.dentsu.com/en/ir/common/pdf/2026_semiannual.pdf（2026 半期報告書）,2026-12-24,Verified,
+實測 β（對東證指數，90 日）,0.49,—,2026-12-24,R² 0.11,https://www.traders.co.jp/stocks/61_4324/technical,2026-12-24,Interested-party,
+實測 β（對東證指數，180 日）,0.32,—,2026-12-24,R² 0.04,https://www.traders.co.jp/stocks/61_4324/technical,2026-12-24,Interested-party,
+實測 β（對日經平均，90 日）,0.03,—,2026-12-24,R² 0.00,https://www.traders.co.jp/stocks/61_4324/technical,2026-12-24,Interested-party,
+實測 β（對日經平均，180 日）,-0.07,—,2026-12-24,R² 0.00,https://www.traders.co.jp/stocks/61_4324/technical,2026-12-24,Interested-party,

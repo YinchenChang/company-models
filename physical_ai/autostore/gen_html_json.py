@@ -114,7 +114,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
          "，投資建議", vv("rec"), "；距評等邊界僅 ", vv("dist", "B", "n1"), " 個百分點。"],
         ["最近一季：第三季營收 ", f"@Q!C{QR}|n1", " 百萬美元（年增 ", f"@Q!D{QR}|p1", "），接單 ", f"@Q!C{find(Q, '接單')}|n1", "，毛利率 ", f"@Q!C{find(Q, '毛利率')}|p1", "；本年公司指引營收約 ", iv("g26_rev", "n0"), " 百萬美元。"],
         ["折現率：β ", iv("beta", "n2"), "、美國十年期公債 ", iv("rf", "p2"), "，WACC 偏高是 DCF 低於現價的主因；β 調低後仍為放空（見敏感度）。"],
-        ["同業：前瞻本益比只有三家（中位數 ", iv("pe_med", "n1"), " 倍），AutoStore 現行 ", iv("pe_self", "n1"), " 倍；家數少、離散大。"],
+        ["同業：前瞻本益比 十三家（倉儲四家、自動化與傳動六家、視覺與量測三家；中位數 ", iv("pe_med", "n1"), " 倍），AutoStore 現行 ", iv("pe_self", "n1"), " 倍；沒有真正的立方格同業，離散大。"],
         "@README!A6"]},
     {"type": "h3", "text": "範圍"},
     {"type": "note", "parts": ["@README!A7"]}]}
@@ -127,7 +127,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n2"), ("cmp", "n2"), ("tp", "n2"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 挪威克朗；同業倍數只有三家，皆已換算到股價基準日收盤。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n2"), " 挪威克朗；同業十三家中九家已換算到股價基準日收盤，四家是資料商頁面值。"]},
     {"type": "table", "caption": "情境目標價（挪威克朗）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", "n2"]}},
     {"type": "h3", "text": "DCF 折現率"},

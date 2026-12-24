@@ -1,4 +1,4 @@
-# 耐世特 Nexteer（1316.HK）個股模型 v0.1 — AI實體應用 Project（線 2 智慧車：線控轉向 SBW）
+# 耐世特 Nexteer（1316.HK）個股模型 v0.2 — AI實體應用 Project（線 2 智慧車：線控轉向 SBW）
 # 用法：python3 physical_ai/nexteer/build_nexteer.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json
 #       python3 physical_ai/nexteer/build_nexteer.py --raw OUT  → 只寫一本（讀環境變數 NEX_OVERRIDE 的 JSON 覆寫 In 頁基準值），供重算
 # 會計年度＝曆年（12 月決算，IFRS）。報表美元：金額 US$M（百萬美元）；股數百萬股；EPS 美元；股價、目標價港元（HK$，以 HKD=X 換算）。
@@ -12,8 +12,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261123"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_耐世特個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -72,8 +72,8 @@ for s, col in (("A", "E"), ("B", "D"), ("C", "C")):
             f"{lref(MKT, y, col)}（線 2 智慧車；滲透率 × 每套價值 × 國內零售）",
             ("敏感度低／高＝線模型低／高值（" + lref(MKT, y, 'C') + "、" + lref(MKT, y, 'E') + "）") if lo_ is not None else "情境 A＝線模型高值、B＝基準、C＝低值；中間年以幾何內插（PL 頁）", LM)
 inp("fx_cny", "匯率 USD/CNY（預測期固定）", "RMB/US$", None, 6.6665, None, "Verified", YCL + "：CNY=X 2026-11-20 收盤 6.6665", "")
-inp("sbw26", "耐世特 2026 中國 SBW 有效份額（÷ 線模型 2026 市場）", "%", 0.01, 0.02, 0.04, "Assumed",
-    PR26 + "：2 個 SbW 專案量產（1H26 新增 1 個，首個 ASIL D 全線控）；累計 7 個專案、3 地區、8 家客戶（含 3 個開發中）", "SBW 營收公司未揭露；以 2% × 線模型 2026 市場約 1,098 百萬美元 ≈ 22 百萬美元。線模型 2026 市場 × 媒體所稱份額 35% ≈ 384 百萬美元，與公司 2 個量產專案的規模不符（見對帳頁）")
+inp("sbw26", "耐世特 2026 中國 SBW 有效份額（÷ 線模型 2026 市場）", "%", 0.01, 0.02, 0.06, "Assumed",
+    PR26 + "：2 個 SbW 專案量產（1H26 新增 1 個，首個 ASIL D 全線控）；累計 7 個專案、3 地區、8 家客戶（含 3 個開發中）", "SBW 營收公司未揭露；以 2% × 線模型 2026 市場約 1,098 百萬美元 ≈ 22 百萬美元。線模型 2026 市場 × 媒體所稱份額 35% ≈ 384 百萬美元，與公司 2 個量產專案的規模不符（見對帳頁）。高案 6%：蓋世汽車報導標題稱耐世特今年線控轉向出貨超過 5 萬套（只取得標題，內文未讀到；https://autonews.gasgoo.com/articles/news/nexteer-steer-by-wire-shipments-exceed-50000-units-this-year-emb-essentially-ready-for-mass-production-2123034828609605633），若全在中國約為線模型 2026 市場的 5.5%；基準可能偏低")
 for s, v in (("A", 0.30), ("B", 0.15), ("C", 0.06)):
     inp(f"shr30_{s}", f"情境 {s}：耐世特中國 SBW 份額 FY2030（FY2027 起線性爬升，FY2031–32 持平）", "%", 0.08 if s == "B" else None, v, 0.25 if s == "B" else None, "Assumed",
         "產業媒體稱耐世特中國 SBW 份額約 35%（線模型 輸入!I17 引 36氪／車云；Interested-party，口徑為早期定點）", "競爭者：博世華域、採埃孚、捷太格特、浙江世宝、拓普、伯特利（陸廠國產替代）；份額數據未取得")
@@ -161,10 +161,18 @@ for k, lab, pe, p0, p1, d, cur in PEERS:
         f"{SA}：{d} 頁面 forward P/E {pe}、報價 {p0:,g} {cur}；2026-11-20 收盤 {p1:,g}（{CSV}）", "會計口徑：韓國 K-IFRS、日本 IFRS、中國企業會計準則；P/E 為股權口徑，不受租賃處理影響", DV)
 inp("pe_jtekt", "前瞻 P/E：捷太格特 6473.T（轉向；報價日未取得 2026-11-20）", "x", None, 11.28, None, "Interested-party",
     SA + "：2026-11-13 頁面值 11.28（報價 2,088.5 日圓）", "報價日未更新：6473.T 不在收盤 csv，未換算到 2026-11-20", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（5 家）", "x", None, "=MEDIAN(pe_mobis,pe_denso,pe_nsk,pe_tuopu,pe_jtekt)", None, "Derived",
-    "少於 8 家，不做迴歸（第 10 節第 7 條）；伯特利 603596.SS 資料商頁面日期不明，不列", "")
+inp("pe_med", "同業前瞻 P/E 中位數（9 家）", "x", None, "=MEDIAN(pe_mobis,pe_denso,pe_nsk,pe_tuopu,pe_jtekt,pe_mando,pe_sha,pe_bwa,pe_aptv)", None, "Derived",
+    "v0.2 由 5 家補到 9 家：原名單缺業務最接近的 HL 萬都與舍弗勒，中位數剛好落在電裝（12.6 倍）；不做迴歸；伯特利 603596.SS 資料商頁面日期不明，不列", "")
 inp("pe_self", "耐世特現行前瞻 P/E（換算至 2026-11-20；只作對照，不進模型）", "x", None, "=9.22*px/px_prev", None, "Derived",
     SA + "：2026-11-13 forward P/E 9.22 × 2026-11-20 收盤 ÷ 11-13 收盤", "", DV)
+inp("pe_mando", "前瞻 P/E：HL 萬都 204320.KS（煞車、轉向、線控底盤；資料商 2027 年 EPS）", "x", None, "=39700/4500", None, "Interested-party",
+    "stockanalysis.com 預估頁（2026-12-11 收盤 39,700 韓元、2027 年 EPS 共識 4,500 韓元）https://stockanalysis.com/quote/krx/204320/forecast/", "停在 2026-12-11，未換算到最新收盤；K-IFRS", DV)
+inp("pe_bwa", "前瞻 P/E：BorgWarner BWA（傳動與底盤電動化；資料商 NTM）", "x", None, 9.01, None, "Interested-party",
+    "stockanalysis.com 統計頁（2026-12-18 收盤 49.22 美元、Forward PE 9.01）https://stockanalysis.com/stocks/bwa/statistics/", "停在 2026-12-18，未換算到最新收盤；US GAAP 調整後盈餘", DV)
+inp("pe_aptv", "前瞻 P/E：Aptiv APTV（汽車電子、ADAS；資料商 NTM）", "x", None, 7.25, None, "Interested-party",
+    "stockanalysis.com 統計頁（2026-10-27 盤中 43.63 美元、Forward PE 7.25）https://stockanalysis.com/stocks/aptv/statistics/", "停在 2026-10-27（第三季財報前），未換算到最新收盤；US GAAP 調整後盈餘", DV)
+inp("pe_sha", "前瞻 P/E：舍弗勒 SHA0.DE（底盤、線控轉向；資料商 NTM）", "x", None, "=9.66*5.45/5.07", None, "Derived",
+    "physical_ai/schaeffler 模型所引資料商頁面：價格 5.07 歐元時前瞻 P/E 9.66；× 2026-12-23 收盤 5.45 ÷ 5.07（EPS 不變）", "不在本檔換價清單，下次換價需手動更新；IFRS", DV)
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "HK$", None, 7.19, None, "Interested-party", SA + " forecast 頁（2026-11-18）：15 位分析師平均 7.19（5.00–11.40）", "", DV)
 inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "US$M", None, 4800.0, None, "Interested-party", SA + " forecast 頁（2026-11-18）：4.8B（4.7–5.2B）", "取整到億美元", DV)
 inp("cons_eps26", "共識 FY2026 EPS（美元；只作對照，不進模型）", "US$", None, 0.06, None, "Interested-party", SA + " forecast 頁（2026-11-18）：0.06（0.06–0.07）", "取整到美分", DV)
@@ -588,7 +596,7 @@ def build(path, ov=None, sens=None, rev=None):
     # ---------------- README（工作表；文字由公式組字） ----------------
     bid = sens["build_id"] if sens else "（基準檔）"
     RD["A1"] = f"耐世特 Nexteer（1316.HK）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-18（財報與資料商）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-18（財報與資料商）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：耐世特是電動轉向（EPS）為主的轉向與傳動軸 Tier 1；實體 AI 的切入點是線控轉向（SBW）——SBW 營收＝中國 SBW 市場（線模型）× 份額 ＋ 海外 SBW，扣除替代自家 EPS 的抵減；北美、亞太、EMEASA 三個官方地區分部的傳統業務以成長路徑建模"
     RD["A4"] = (f'="在北美／亞太傳統業務 EBITDA 率維持近四季 "&TEXT(m_na,"0.0%")&"／"&TEXT(m_ap,"0.0%")&"、中國 SBW 市場依線模型基準且耐世特 FY2030 份額 "&TEXT(shr30_B,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬美元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 港元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"。SBW 在 FY2030 占營收 "&TEXT(Val!B{r_sbws},"0.0%")&"（情境 B）"'
@@ -614,7 +622,7 @@ def recalc_many(srcs, outdir):
 
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
-    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value)
+    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, px=V[f"B{VR['tp']}"].value / (1 + V[f"B{VR['up']}"].value), rt=V[f"B{VR['rt']}"].value)
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -657,7 +665,6 @@ def main():
     if "--raw" in sys.argv:
         ov = json.loads(os.environ.get("NEX_OVERRIDE", "{}"))
         build(sys.argv[sys.argv.index("--raw") + 1], ov); return
-    px0 = in_val("px", "base")
     beta_b = (0.67 * 1.85 + 0.33 + 0.67 * 0.67 + 0.33) / 2
     specs = []   # (drv, set, key, ov)
     for k, drv in CASES:
@@ -674,13 +681,17 @@ def main():
     for s in SC:
         specs.append((f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}", {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}))
     specs.append(("SBW 全無（中國與海外 SBW 皆為 0）", "sbw26＝0、shr30_B＝0、os26＝0、os30_B＝0", "sbw26,shr30_B,os26,os30_B", {"sbw26": 0.0, "shr30_B": 0.0, "os26": 0.0, "os30_B": 0.0}))
+    _p = dict(mobis=8.928, denso=12.613, nsk=15.102, tuopu=29.306, jtekt=11.28, mando=39700 / 4500, sha=9.66 * 5.45 / 5.07, bwa=9.01, aptv=7.25)   # 2026-12-23 收盤口徑；只用於下面兩個案例
+    _med = lambda ks: sorted(_p[k] for k in ks)[(len(ks) - 1) // 2]
+    for lab, ks in (("同業只留原本 5 家（中位數＝電裝）", ("mobis", "denso", "nsk", "tuopu", "jtekt")), ("同業去掉拓普與 NSK（轉向、底盤 7 家）", ("mobis", "denso", "jtekt", "mando", "sha", "bwa", "aptv"))):
+        specs.append((lab, f"pe_med＝{_med(ks):.4g}", "pe_med", {"pe_med": _med(ks)}))
     vals = run_cases([{}] + [s[3] for s in specs], with_dr=True)
     base = vals[0]; print("基準", base)
     cases = []
     for (drv, st, key, ov), v in zip(specs, vals[1:]):
         v.pop("alt_dcf", None); v.pop("alt_tp", None)
         cases.append(dict(drv=drv, set=st, key=key, **v)); print(drv, round(v["tp"], 3), v["rt"])
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / base["px"] - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     # 反解：格點搜尋（兩輪），找使上檔＝0、升一級、降一級的值
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -766,15 +777,15 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 {RD['A5'].value}
 
-**一句話：** 耐世特 FY2025 營收 {wb['Hist']['D3'].value/1000:,.2f} 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 {inv('pe_self'):.1f} 倍、EV／EBITDA 約 {g(f"B{VR['evx']}"):.1f} 倍、淨現金約占市值 {wb['DCF']['B10'].value/wb['DCF']['B4'].value*100:.0f}%）。把 SBW 全部拿掉，加權目標價 {f2(nosbw['tp'])} 港元（{pc(nosbw['tp']/base_tp-1)}），上檔仍有 {pc(nosbw['tp']/inv('px')-1)}、評等 {rating(nosbw['tp']/inv('px')-1)}：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境是加分項，在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
+**一句話：** 耐世特 FY2025 營收 {wb['Hist']['D3'].value/1000:,.2f} 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 {inv('pe_self'):.1f} 倍、EV／EBITDA 約 {g(f"B{VR['evx']}"):.1f} 倍、淨現金約占市值 {wb['DCF']['B10'].value/wb['DCF']['B4'].value*100:.0f}%）。把 SBW 全部拿掉，加權目標價 {f2(nosbw['tp'])} 港元（{pc(nosbw['tp']/base_tp-1)}），上檔仍有 {pc(nosbw['tp']/inv('px')-1)}、評等 {rating(nosbw['tp']/inv('px')-1)}：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境貢獻不大，但離買進門檻很近，拿掉它就降到中立；在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；港元）
 | 情境 | DCF（推到 12 個月後） | Comparable（P/E） | 情境目標價 |
 |---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(base_tp)} 港元**（DCF {f2(g(f"B{VR['dcf']}"))}、Comparable {f2(g(f"B{VR['cmp']}"))}），現價 {f2(inv('px'))}（2026-11-20 收盤），上檔 {pc(g(f"B{VR['up']}"))}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 自由現金流扣股利 {g(f"C{VR['gate']}"):,.0f} 百萬美元；情境 A／C {g(f"B{VR['gate']}"):,.0f}／{g(f"D{VR['gate']}"):,.0f}）→ 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC；美元現金流、美國 10 年期 rf）50%＋Comparable 50%（同業 5 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × FY2028 EPS）。相對倍數係數 1.00（未調整：缺歷史相對倍數）；Sens 另列 0.75（現行折價持續）。
+- 加權目標價 **{f2(base_tp)} 港元**（DCF {f2(g(f"B{VR['dcf']}"))}、Comparable {f2(g(f"B{VR['cmp']}"))}），現價 {f2(inv('px'))}（{str(inv("px_date"))[:10]} 收盤），上檔 {pc(g(f"B{VR['up']}"))}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 自由現金流扣股利 {g(f"C{VR['gate']}"):,.0f} 百萬美元；情境 A／C {g(f"B{VR['gate']}"):,.0f}／{g(f"D{VR['gate']}"):,.0f}）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC；美元現金流、美國 10 年期 rf）50%＋Comparable 50%（同業 9 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × FY2028 EPS）。相對倍數係數 1.00（未調整：缺歷史相對倍數）；Sens 另列 0.75（現行折價持續）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍；賣方 15 位平均目標價 {inv('cons_tp'):.2f} 港元（2026-11-18，Interested-party）。
 
 ## 營收分部（官方地區分部；PL 頁三情境，情境 B，US$M）
@@ -812,7 +823,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 失效條件：{RD['A6'].value.split('：', 1)[1]}。各 Sens 案例的估值評等出現「{'、'.join(rts)}」。
 
-**區間穩健性：** 強力買進只在點值成立，**不穩健**——距下緣 {g(f"B{VR['dist']}"):.1f} 個百分點，Sens 共 {len(sens['cases'])} 案中有 {sum(1 for c in sens['cases'] if rating(c['tp']/inv('px')-1) != g(f"B{VR['rt']}"))} 案降到買進或以下（最低 {min(c['tp'] for c in sens['cases']):.2f} 港元，{min(sens['cases'], key=lambda c: c['tp'])['drv']}）；除「只看情境 C」為中立外，其餘案例都在買進以上。反解：北美 EBITDA 率降到 {next(r['val'] for r in revs if r['key']=='m_na' and '降一級' in r['label'])*100:.2f}%、或亞太降到 {next(r['val'] for r in revs if r['key']=='m_ap' and '降一級' in r['label'])*100:.2f}%（其他不變）即降為買進；中國 SBW 份額在 0–60% 內都不會使評等降級。
+**區間穩健性：** 評等 {g(f"B{VR['rt']}")}，距最近評等邊界 {g(f"B{VR['dist']}"):.1f} 個百分點；Sens 共 {len(sens['cases'])} 案中有 {sum(1 for c in sens['cases'] if rating(c['tp']/inv('px')-1) != g(f"B{VR['rt']}"))} 案評等不同，其中降到中立的是：{'、'.join(c['drv'] for c in sens['cases'] if c['rt'] == '中立') or '無'}；最低 {min(c['tp'] for c in sens['cases']):.2f} 港元（{min(sens['cases'], key=lambda c: c['tp'])['drv']}）。反解：北美 EBITDA 率降到 {next(r['val'] for r in revs if r['key']=='m_na' and '降一級' in r['label'])*100:.2f}%、或亞太降到 {next(r['val'] for r in revs if r['key']=='m_ap' and '降一級' in r['label'])*100:.2f}%（其他不變）即降一級；中國 SBW 份額（FY2030，情境 B）降到 {next(r['val'] for r in revs if r['key']=='shr30_B' and '降一級' in r['label'])*100:.1f}% 也會降級，因為上檔離買進門檻只有約 3 個百分點。
 
 ## 敏感度（整本重算；Sens 頁；影響最大的 8 項）
 | 驅動 | 設定 | 鍵 | 加權目標價 | 相對基準 | 估值評等 |
@@ -834,7 +845,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 - FY2023 地區分部 EBITDA、折舊攤銷、資本支出未取得（本版只取 2024 年度公告的比較期損益）；FY2025 工程研發、銷管費為年報管理層討論取整值。
 - 1H 分部 EBITDA 取自中期簡報（百萬美元取整）；1H 其他與未分配 EBITDA 由合計減分部推得。
 - 合資權益帳面值未取得，DCF 未計合資價值（年應佔利益約 5 百萬美元，估計影響低於 1%）；國家風險溢酬未查 Damodaran 當期值（Assumed 0.8%）。
-- 同業前瞻 P/E 頁面日期 2026-09-18 到 11-13 不一，已用頁面報價與 2026-11-20 收盤等比例換算（Derived）；捷太格特不在收盤 csv，報價日未取得 11-20；伯特利頁面日期不明，不列；同業 5 家少於 8 家，不做迴歸。
+- 同業前瞻 P/E 頁面日期 2026-09-18 到 11-13 不一，已用頁面報價與最新收盤等比例換算（Derived）；捷太格特不在收盤檔，停在 2026-11-13 頁面值；HL 萬都停在 2026-12-11、BorgWarner 2026-12-18、Aptiv 2026-10-27；伯特利頁面日期不明，不列；同業 9 家，不做迴歸。
 - β 兩來源差距大（耐世特 5 年 β 1.85 vs 同業 0.67）；Sens 已列 ±0.3。
 - 共識 FY2027 起逐年值未取得（資料商付費牆）。
 - 未做：未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）。
@@ -861,7 +872,8 @@ python3 tools/company_html/check_layout_v13.py physical_ai/nexteer/dist/{NAME[:-
 ```
 
 ## 版本紀錄
-- v0.1（2026-11-23）：初版。
+- v0.2（2026-12-24）：接上每週換價（v0.1 沒有換價清單，現價與同業倍數一直停在 2026-11-20）；同業由 5 家補到 9 家（加入 HL 萬都、舍弗勒、BorgWarner、Aptiv），中位數由 12.6 降到 {inv('pe_med'):.1f} 倍；營運假設未改。現價 {f2(inv('px'))} 港元（{str(inv("px_date"))[:10]}），加權目標價 {f2(base_tp)}、上檔 {pc(g(f"B{VR['up']}"))}、{g(f"B{VR['rec']}")}。
+- v0.1（2026-11-23）：初版。現價 4.18（2026-11-20 收盤）；加權目標價 6.70、上檔 +60.2%、強力買進。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

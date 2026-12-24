@@ -132,7 +132,7 @@ inp("fc_wc", "營運資金增加 ÷ 營收增量 FY2027 起", "%", 0.20, 0.30, 0
 inp("pay_r", "配息率（股利 ÷ 淨利）FY2027 起", "%", 0.0, 0.0, 0.2, "Assumed", "上市前未配息；股利政策未揭露（未找到）", "只用於收支關卡；不進 DCF")
 
 sec("E. 估值輸入（評價日 2026-12-31；資產負債表 2026-09-30）")
-inp("px", "股價（2026-11-20 收盤；單一來源）", "元", None, 590.0, None, "Verified", ETN, "單一來源（待交易所資料複核）；Yahoo 日線檔無本檔。另見 " + SAH + "；2026-11-23 漲停收 708.00（同 etnet 頁，不進模型）")
+inp("px", "股價（2026-11-20 收盤）", "元", None, 590.0, None, "Verified", ETN, "建模當時的錨點 590.00 取自 etnet；目前的股價每週換成 Yahoo Finance 日線收盤（physical_ai/map/data/prices.csv）。另見 " + SAH + "；2026-11-23 漲停收 708.00（同 etnet 頁，不進模型）")
 inp("px_date", "股價基準日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同上", "")
 inp("tp_date", "目標價時點（股價日 ＋ 12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "個股模型原則第 10 節第 26 條", "")
 inp("sh_out", "總股本（發行後）", "百萬股", None, "=40.4464/0.1", None, "Derived", "發行 4,044.64 萬股、占發行後總股本 10%（" + CSJ8 + "；" + SINA + "）", "員工持股平台上海宇翼持股已發行在外，無選擇權揭露 → 評價日股數不另加")
@@ -459,7 +459,7 @@ def build(path, ov=None, sens=None, rev=None):
     r_tp = one("加權目標價（元）", f"=E{r_tps}"); dn("tp", f"Val!$B${r_tp}")
     r_dcft = one("DCF 目標價（情境加權）", f"=E{r_dcf}")
     r_cmpt = one("Comparable 目標價（情境加權，進加權；同業 EV／營收）", f"=E{r_ca}")
-    r_px = one("現價（In 頁 px）", "=px", "2026-11-20 收盤，單一來源（etnet），待交易所資料複核")
+    r_px = one("現價（In 頁 px）", "=px", "每週換價：Yahoo Finance 日線收盤")
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
     r_gate = vr; V.cell(vr, 1, "收支關卡：FY2026–FY2030 自由現金流扣股利合計（億元；情境 A／B／C）")
@@ -556,7 +556,7 @@ def build(path, ov=None, sens=None, rev=None):
              ("存貨快速累積（2026-09-30 10.19 億，較年初 +177%）", "部分（dwc26）", "可能為備貨或滯銷，無法分辨（分不出來）", "第四季與年報存貨、存貨跌價準備"),
              ("中國人形廠價格戰與產能過剩（發改委警示）", "部分（情境 C、hgm32_C）", "", "競品售價、人形平均售價季度變化"),
              ("限售股解禁（上市後一年起）", "否", "解禁日與股數未查核（未取得）", "交易所解禁公告"),
-             ("股價波動極大（上市首日 +460%，11-20 至 11-23 單日漲停 +20%）", "否", "現價只取單一來源收盤；評等對現價敏感", "交易所收盤資料"),
+             ("股價波動極大（上市首日 +460%，11-20 至 11-23 單日漲停 +20%）", "否", "現價取 Yahoo Finance 日線收盤；現價是目標價的數倍，評等對單日漲跌不敏感", "交易所收盤資料"),
              ("上市後新股權激勵（股份支付）", "部分（sbc_r）", "未揭露", "董事會公告")]
     for i, row in enumerate(risks, 3):
         for j, v in enumerate(row): RK.cell(i, 1 + j, v)
@@ -569,7 +569,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"宇樹科技 Unitree（688836.SS）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-11-23（財報與資料商）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 元，單一來源）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-23（財報與資料商）；股價更新重建日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：宇樹的股價由人形機器人能否從科研、教育與展示市場走到大量付費採用決定——人形營收＝全球人形出貨（線 2b）× 宇樹份額 × 平均售價；四足、組件及其他兩個官方產品分部以量 × 價或成長路徑建模"
     RD["A4"] = (f'="在情境 B 讀線 2b 基準出貨、宇樹人形份額 FY2032 收斂到 "&TEXT(shr32_B,"0%")&"、人形毛利率 FY2032 收斂到 "&TEXT(hgm32_B,"0%")&"、同業 EV／營收中位數 "&TEXT(ev_med,"0.0")&" 倍的假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 元（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.0")&" 億元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"；現價本益比（情境 B FY2027 EPS）"&TEXT(Val!B{r_pex},"#,##0")&" 倍"'
@@ -579,7 +579,7 @@ def build(path, ov=None, sens=None, rev=None):
                     f'人形份額、人形毛利率單獨調整在搜尋區間內都無法翻轉評等。往有利方向的可觀察指標：年報人形銷量與平均售價、人形毛利率、工廠或商用場景千台級付費訂單、同業倍數重估"')
     else:
         RD["A6"] = "評等翻轉與失效條件：見 Recon 頁反解（本檔為敏感度重算用，未寫入反解）"
-    RD["A7"] = "範圍與限制：上市約三個月，2026 年分產品營收、毛利率未揭露（以區間假設）；現價只有單一來源；市場共識未找到。不讀 Siliconomics／Tokenomics／Wattonomics（算力線）"
+    RD["A7"] = "範圍與限制：上市約三個月，2026 年分產品營收、毛利率未揭露（以區間假設）；市場共識未找到。不讀 Siliconomics／Tokenomics／Wattonomics（算力線）"
     RD["A8"] = "高不確定性原則：證據到哪裡判斷到哪裡——FY2023–FY2025 分產品量價為招股書實績（經媒體轉述），2026 年只有合併營收與淨利；FY2027 起的出貨、份額、毛利率皆為 Assumed 或讀線模型，結論是條件式"
     wb.save(path)
     return VR, PR, DR
@@ -661,7 +661,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
     rts = sorted(set(c['rt'] for c in sens['cases']))
     txt = f"""# physical_ai/unitree — 宇樹科技 Unitree（688836.SS，上交所科創板）個股模型 {VER}
 
-> **上市狀態與現價（先讀）：** 已於 2026-08-19 在上交所科創板掛牌，代號 688836（發行價 150.80 元、發行 4,044.64 萬股、發行後總股本約 404.46 百萬股）。現價用 **2026-11-20 收盤 {inv('px'):,.2f} 元**，**單一來源**：etnet 經濟通 688836 報價頁的「前收市」（2026-11-23 讀取；同頁 11-23 漲停收 708.00）。Yahoo 日線檔 `physical_ai/data/closes2_20261109_20261120.csv` 沒有本檔；**須以交易所資料複核**，複核不符時只需改 In 頁 `px` 重跑本程式。
+> **上市狀態與現價（先讀）：** 已於 2026-08-19 在上交所科創板掛牌，代號 688836（發行價 150.80 元、發行 4,044.64 萬股、發行後總股本約 404.46 百萬股）。現價 **{str(inv('px_date'))[:10]} 收盤 {inv('px'):,.2f} 元**，取自 Yahoo Finance 日線（`physical_ai/map/data/prices.csv`，每週更新）。建模當時的 2026-11-20 收盤是 590.00 元（etnet）。
 >
 > **財報期數：** 招股書 FY2023–FY2025 三個完整年度（分產品營收、銷量、單價、毛利率；經媒體轉述，原文 PDF 未逐頁核對）；上市後公告 2026 年第一季（招股書內）、上半年（上市公告書）、第三季報（2026-10-28，上市後首份定期報告）。**2026 年分產品營收、毛利率、費用明細未揭露**，FY2026 只錨定合併營收與淨利；分產品以區間假設。市場共識與公司全年指引未找到。
 
@@ -683,7 +683,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 |---|---|---|---|
 {scn}
 
-- 加權目標價 **{f1(tp)} 元**（DCF {f1(dcf)}、Comparable {f1(cmp_)}），現價 {inv('px'):,.2f}（2026-11-20 收盤，單一來源），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 自由現金流扣股利 {f1(g(f"C{VR['gate']}"))} 億元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{f1(tp)} 元**（DCF {f1(dcf)}、Comparable {f1(cmp_)}），現價 {inv('px'):,.2f}（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–30 自由現金流扣股利 {f1(g(f"C{VR['gate']}"))} 億元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 方法：DCF 標準版 FCFF（{g('B' + str(VR['pe'] - 1))}，為 WACC／ke／g／RONIC；無有息負債，WACC＝ke）50%＋Comparable 50%（6 家同業 EV／營收 TTM 中位數 {inv('ev_med'):.2f} 倍 × FY2027 營收＋淨現金）。相對倍數係數 1.00（未調整：缺歷史相對倍數）。
 - 對照：宇樹現行 EV／營收 TTM {inv('evs_self'):.1f} 倍，為同業中位數的 {g(f"B{VR['evr']}"):.1f} 倍；現價 ÷ 情境 B FY2027 EPS＝{g(f"B{VR['pex']}"):,.0f} 倍；隱含本益比（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍。
 - 終值占 EV 高（見 DCF 頁）：FY2032 後以 g＝MIN(3%, rf)＝1.61% 收斂，對仍在成長期的公司偏保守；Sens 有終值替代法與 g 案。
@@ -737,7 +737,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 ## 限制與未取得資料
 - **2026 年分產品營收、銷量、毛利率、費用明細未揭露**（第三季報只有合併數）；FY2026 分產品以 Assumed 占比拆分。
 - 招股書數字經媒體轉述（中國證券報、虎嗅、鈦媒體等），上交所原文 PDF 未逐頁核對；FY2025 人形「出貨逾 5,500 台」與「銷量 5,215 台」口徑不同，模型用銷量。
-- **現價單一來源**（etnet）；stockanalysis 歷史頁只到 2026-11-13（696.00），無法交叉核對 11-20。
+- 現價取自單一資料商（Yahoo Finance 日線），未以交易所資料複核；11-13 收盤 696.00、11-20 收盤 590.00，波動很大。
 - β 未用兩來源 Blume 中位數（上市僅三個月，Analogy 1.3）；有息負債 2026-09-30 未取得（以 0 計）；稅率、業外為 Analogy／Assumed。
 - 同業 EV／營收取自資料商頁面，頁面日期 2026-09-04 到 2026-10-23 不一，TTM 營收未更新到同一估值日；市值以 2026-11-20 收盤等比例調整（Derived）；6 家少於 8 家，不做迴歸；多數同業虧損，無法用本益比。
 - 市場共識 EPS、目標價、公司全年指引：未找到。
@@ -749,7 +749,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-23）：初版。
+- v0.1（2026-11-23）：初版。2026-12-24 以 2026-12-23 收盤重建並更正股價來源的說明，假設與公式未改。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -786,7 +786,7 @@ def main():
         with ThreadPoolExecutor(4) as ex:
             cases = list(ex.map(work, jobs))
         for c in cases: print(c["key"], round(c["tp"], 1), c["rt"])
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rt_of(up_)))
     # 反解
     up0 = base["up"]

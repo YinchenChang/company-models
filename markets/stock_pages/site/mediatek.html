@@ -38,15 +38,15 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>聯發科（2454）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.2（12 月 24 日修正假設後重出；從底層資料重做）｜模型 v0.4｜現價日 2026-12-23｜金額：新台幣</p></header><!--PXNOW--><div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid #5f6368;border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6"><b>最新價格（自動更新）</b>　收盤 <b>3,510</b> 新台幣（2026-12-23）｜目標價 <b>2,904</b> 新台幣（模型 v0.4）｜上檔空間 <b>−17.3%</b>｜評等 <b style="color:#5f6368">中立</b></div><!--/PXNOW-->
-<div class="banner"><span class="rt">中立</span><p>聯發科現價 3,510 元（2026-12-23），模型加權目標價 <b>2,904 元（−17.3%）</b>，中立。現金流折現 2,769、同業比較 3,039，都低於現價。現價落在基準與樂觀情境的現金流價值之間。第二顆 ASIC 若不加價是 2,050 元（放空）。</p></div>
-<div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">3,510 <span class="u">元</span></div><div class="n">2026-12-23 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">2,904 <span class="u">元</span></div><div class="n">上檔 −17.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">2,769 <span class="u">元</span></div><div class="n">−21%</div></div><div class="tile"><div class="k">同業比較（加調整）</div><div class="v">3,039 <span class="u">元</span></div><div class="n">不調整 4,170 元</div></div><div class="tile"><div class="k">量換低後的目標價</div><div class="v">2,646 <span class="u">元</span></div><div class="n">−24.6%｜中立</div></div><div class="tile"><div class="k">變成買進的目標價</div><div class="v">4,388 <span class="u">元</span></div><div class="n">還差 51.1%</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立。</b>加權目標價 2,904 元，比現價低 17.3%。評等邊界：往上到買進要 4,388 元（比現在的目標價多 51.1%）；往下到放空是 2,633 元（少 9.4%）。</li><li><b>為什麼中立：市場看起來照賣方對 ASIC 的預期定價（推論）；模型照 Google TPU 顆數 × 份額算，小很多。</b>現價落在基準與樂觀情境的現金流價值之間（比基準情境高 62%、比樂觀情境低 18%）；同業比較 3,039 元，兩個方法都低於現價。</li><li><b>2028 年模型與賣方差在 ASIC。</b>ASIC 營收基準 21.5 十億美元，凱基估 50；2028 年每股盈餘基準 175.5 元，凱基 246.6 元。</li><li><b>差距主要在顆數口徑。</b>凱基假設 4 百萬顆；本專案市場層 2028 年 TPU 顆數 4.57 百萬顆、聯發科份額 18%。第二顆 ASIC 單價取高時目標價 4,236 元（中立），不加價時 2,050 元（放空）。</li><li><b>最需要觀察：</b>Google TPU 實際顆數與聯發科拿到的份額、第二顆 ASIC 的單價與時程、ASIC 毛利率。</li></ol></div>
-<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價由 1,848 改為 <b>2,904</b>，上檔空間由 −47.3% 改為 <b>−17.3%</b>，評等由放空改為<b>中立</b>（同以 2026-12-23 收盤 3,510 計；模型 v0.3.8 → v0.4）。前版讓第二顆 ASIC 完全不加價，2028 年 ASIC 營收變成零成長，和公司法說的「仍強勁成長」對不上；毛利率也低於公司自己的第四季指引。</p><div class="tw"><table><thead><tr><th>假設</th><th>修正前</th><th>修正後（低–高）</th><th>依據強度</th><th class="n">只改這一項的上檔</th></tr></thead><tbody><tr><td class="">ASIC 核心毛利率</td><td class="">45%</td><td class="">50%（43%–58%）</td><td class="">由公司第四季毛利率指引 45% 與 ASIC 25 億美元反推；代購 HBM 的占比借自 Broadcom，是假設</td><td class="n">−43.4%</td></tr><tr><td class="">第二顆 ASIC 使核心售價變成幾倍（2028／2029 年）</td><td class="">1.0／1.0</td><td class="">1.5／1.8（1.0–2.5／1.0–3.0）</td><td class="">假設：公司沒有揭露單價</td><td class="n">−26.6%</td></tr><tr><td class="">第二家 ASIC 客戶占其他 ASIC 顆數（2028 年起）</td><td class="">0%</td><td class="">1.7%（0%–5%）</td><td class="">客戶由公司證實；規模取賣方估計 25 億美元的約一半，是假設</td><td class="n">−45.7%</td></tr></tbody></table></div><p><b>最脆弱的假設：</b>第二顆 ASIC 的單價。完全不加價是 −41.6%（放空），2029 年只到 1.5 倍是 −24.1%（貼著放空界線），取高是 +20.7%（中立）。中立離放空界線 7.7 個百分點：核心毛利率 43% 是 −26.5%，營業費用跟著營收多長一些是 −31.7%，都會變回放空；換用資料中心層的顆數是 −24.6%，貼著界線。所以這一檔只能說是略偏空的中立，不能當作看多。</p><p><b>獨立挑戰：</b>由沒有參與製作的代理重查，指出 2029 年單價不該和 2028 年相同、第二家客戶已有賣方數字，兩項都已補進基準；毛利率區間也放寬。</p></div><!--/FIXNOTE-->
+<header><h1>聯發科（2454）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.2（12 月 24 日修正假設後重出；從底層資料重做）｜模型 v0.4｜現價日 2026-12-23｜金額：新台幣</p></header><!--PXNOW--><div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid #5f6368;border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6"><b>最新價格（自動更新）</b>　收盤 <b>3,510</b> 新台幣（2026-12-23）｜目標價 <b>2,900</b> 新台幣（模型 v0.4）｜上檔空間 <b>−17.4%</b>｜評等 <b style="color:#5f6368">中立</b></div><!--/PXNOW-->
+<div class="banner"><span class="rt">中立</span><p>聯發科現價 3,510 元（2026-12-23），模型加權目標價 <b>2,900 元（−17.4%）</b>，中立。現金流折現 2,769、同業比較 3,031，都低於現價。現價落在基準與樂觀情境的現金流價值之間。第二顆 ASIC 若不加價是 2,046 元（放空）。</p></div>
+<div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">3,510 <span class="u">元</span></div><div class="n">2026-12-23 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">2,900 <span class="u">元</span></div><div class="n">上檔 −17.4%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">2,769 <span class="u">元</span></div><div class="n">−21%</div></div><div class="tile"><div class="k">同業比較（加調整）</div><div class="v">3,031 <span class="u">元</span></div><div class="n">不調整 4,170 元</div></div><div class="tile"><div class="k">量換低後的目標價</div><div class="v">2,642 <span class="u">元</span></div><div class="n">−24.7%｜中立</div></div><div class="tile"><div class="k">變成買進的目標價</div><div class="v">4,388 <span class="u">元</span></div><div class="n">還差 51.3%</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立。</b>加權目標價 2,900 元，比現價低 17.4%。評等邊界：往上到買進要 4,388 元（比現在的目標價多 51.3%）；往下到放空是 2,633 元（少 9.2%）。</li><li><b>為什麼中立：市場看起來照賣方對 ASIC 的預期定價（推論）；模型照 Google TPU 顆數 × 份額算，小很多。</b>現價落在基準與樂觀情境的現金流價值之間（比基準情境高 62%、比樂觀情境低 18%）；同業比較 3,031 元，兩個方法都低於現價。</li><li><b>2028 年模型與賣方差在 ASIC。</b>ASIC 營收基準 21.5 十億美元，凱基估 50；2028 年每股盈餘基準 175.5 元，凱基 246.6 元。</li><li><b>差距主要在顆數口徑。</b>凱基假設 4 百萬顆；本專案市場層 2028 年 TPU 顆數 4.57 百萬顆、聯發科份額 18%。第二顆 ASIC 單價取高時目標價 4,230 元（中立），不加價時 2,046 元（放空）。</li><li><b>最需要觀察：</b>Google TPU 實際顆數與聯發科拿到的份額、第二顆 ASIC 的單價與時程、ASIC 毛利率。</li></ol></div>
+<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價由 1,848 改為 <b>2,900</b>，上檔空間由 −47.3% 改為 <b>−17.4%</b>，評等由放空改為<b>中立</b>（同以 2026-12-23 收盤 3,510 計；模型 v0.3.8 → v0.4）。前版讓第二顆 ASIC 完全不加價，2028 年 ASIC 營收變成零成長，和公司法說的「仍強勁成長」對不上；毛利率也低於公司自己的第四季指引。</p><div class="tw"><table><thead><tr><th>假設</th><th>修正前</th><th>修正後（低–高）</th><th>依據強度</th><th class="n">只改這一項的上檔</th></tr></thead><tbody><tr><td class="">ASIC 核心毛利率</td><td class="">45%</td><td class="">50%（43%–58%）</td><td class="">由公司第四季毛利率指引 45% 與 ASIC 25 億美元反推；代購 HBM 的占比借自 Broadcom，是假設</td><td class="n">−43.4%</td></tr><tr><td class="">第二顆 ASIC 使核心售價變成幾倍（2028／2029 年）</td><td class="">1.0／1.0</td><td class="">1.5／1.8（1.0–2.5／1.0–3.0）</td><td class="">假設：公司沒有揭露單價</td><td class="n">−26.6%</td></tr><tr><td class="">第二家 ASIC 客戶占其他 ASIC 顆數（2028 年起）</td><td class="">0%</td><td class="">1.7%（0%–5%）</td><td class="">客戶由公司證實；規模取賣方估計 25 億美元的約一半，是假設</td><td class="n">−45.7%</td></tr></tbody></table></div><p><b>最脆弱的假設：</b>第二顆 ASIC 的單價。完全不加價是 −41.6%（放空），2029 年只到 1.5 倍是 −24.1%（貼著放空界線），取高是 +20.7%（中立）。中立離放空界線 7.7 個百分點：核心毛利率 43% 是 −26.5%，營業費用跟著營收多長一些是 −31.7%，都會變回放空；換用資料中心層的顆數是 −24.6%，貼著界線。所以這一檔只能說是略偏空的中立，不能當作看多。</p><p><b>獨立挑戰：</b>由沒有參與製作的代理重查，指出 2029 年單價不該和 2028 年相同、第二家客戶已有賣方數字，兩項都已補進基準；毛利率區間也放寬。</p></div><!--/FIXNOTE-->
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
 <h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：聯發科的 AI ASIC 營收＝Google TPU 市場顆數 × 聯發科份額 × 每顆營收。會計年度＝日曆年；金額為新台幣（ASIC 另列美元）。</p><section class="card" id="c0">
 <div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，相當於模型的哪一個情境？</h2>
-<p class="take"><b>現價 3,510 元落在基準與樂觀情境的現金流價值之間（比基準情境高 62%、比樂觀情境低 18%）。</b>同業比較是 3,039 元，兩個方法都低於現價；加權目標價 2,904（−17.3%），中立。情境差在 TPU 顆數、聯發科份額與每顆營收。</p>
+<p class="take"><b>現價 3,510 元落在基準與樂觀情境的現金流價值之間（比基準情境高 62%、比樂觀情境低 18%）。</b>同業比較是 3,031 元，兩個方法都低於現價；加權目標價 2,900（−17.4%），中立。情境差在 TPU 顆數、聯發科份額與每顆營收。</p>
 <svg viewBox="0 0 860 228" role="img">
 <line x1="260.0" x2="260.0" y1="34" y2="184" class="grid zero"/>
 <text x="260.0" y="200" class="tick" text-anchor="middle">0</text>
@@ -71,17 +71,17 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="260.0" y="99" width="209.1" height="20" rx="2" fill="#f47230" data-tip="現金流折現：保守情境｜1,972 元"/>
 <text x="475.1" y="113" class="val">1,972</text>
 <text x="252" y="143" class="lab" text-anchor="end">同業比較</text>
-<rect x="260.0" y="129" width="322.2" height="20" rx="2" fill="#9aa0a6" data-tip="同業比較｜3,039 元"/>
-<text x="588.2" y="143" class="val">3,039</text>
+<rect x="260.0" y="129" width="321.3" height="20" rx="2" fill="#9aa0a6" data-tip="同業比較｜3,031 元"/>
+<text x="587.3" y="143" class="val">3,031</text>
 <text x="252" y="173" class="lab" text-anchor="end">模型目標價（加權）</text>
-<rect x="260.0" y="159" width="307.9" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（加權）｜2,904 元"/>
-<text x="573.9" y="173" class="val">2,904</text>
+<rect x="260.0" y="159" width="307.4" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（加權）｜2,900 元"/>
+<text x="573.4" y="173" class="val">2,900</text>
 <line x1="632.1" x2="632.1" y1="28" y2="184" class="ref"/><text x="637.1" y="24" class="refl">現價 3,510</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值。長條顏色＝該數字對現價的評等。</p><p class="src">來源：Val!B21:D21；Val 目標價區。</p></details>
 </section><section class="card" id="c1">
 <div class="kind">圖 1b</div><h2>把量換低、把關鍵假設換掉，評等會變嗎？</h2>
-<p class="take"><b>量換低不會變：改用資料中心層較低的讀數，目標價 2,904 → 2,646 元（−8.9%），比現價低 24.6%，仍是中立。</b>圖上測過的讀法裡會改變評等的：營運單項：第二顆 ASIC 不加價是 2,050 元（−41.6%，放空）；改用美元利率折現是 2,628 元（−25.1%，放空）。</p>
+<p class="take"><b>量換低不會變：改用資料中心層較低的讀數，目標價 2,900 → 2,642 元（−8.9%），比現價低 24.7%，仍是中立。</b>圖上測過的讀法裡會改變評等的：營運單項：第二顆 ASIC 不加價是 2,046 元（−41.7%，放空）；改用美元利率折現是 2,624 元（−25.2%，放空）。</p>
 <svg viewBox="0 0 860 318" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
 <text x="300.0" y="290" class="tick" text-anchor="middle">0</text>
@@ -97,31 +97,31 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="790.0" y="290" class="tick" text-anchor="middle">5,000</text>
 <text x="790" y="310" class="unit" text-anchor="end">單位：元</text>
 <text x="292" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
-<rect x="300.0" y="39" width="284.6" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（三情境加權）｜2,904 元"/>
-<text x="590.6" y="53" class="val">2,904</text>
+<rect x="300.0" y="39" width="284.2" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（三情境加權）｜2,900 元"/>
+<text x="590.2" y="53" class="val">2,900</text>
 <text x="292" y="83" class="lab" text-anchor="end">量：改用資料中心層讀數（基準、保守下修）</text>
-<rect x="300.0" y="69" width="259.3" height="20" rx="2" fill="#9aa0a6" data-tip="量：改用資料中心層讀數（基準、保守下修）｜2,646 元"/>
-<text x="565.3" y="83" class="val">2,646</text>
+<rect x="300.0" y="69" width="258.9" height="20" rx="2" fill="#9aa0a6" data-tip="量：改用資料中心層讀數（基準、保守下修）｜2,642 元"/>
+<text x="564.9" y="83" class="val">2,642</text>
 <text x="292" y="113" class="lab" text-anchor="end">營運單項：第二顆 ASIC 單價取高（2028 年 2.5 倍、2029 年 3 倍）</text>
-<rect x="300.0" y="99" width="415.1" height="20" rx="2" fill="#9aa0a6" data-tip="營運單項：第二顆 ASIC 單價取高（2028 年 2.5 倍、2029 年 3 倍）｜4,236 元"/>
-<text x="721.1" y="113" class="val">4,236</text>
+<rect x="300.0" y="99" width="414.6" height="20" rx="2" fill="#9aa0a6" data-tip="營運單項：第二顆 ASIC 單價取高（2028 年 2.5 倍、2029 年 3 倍）｜4,230 元"/>
+<text x="720.6" y="113" class="val">4,230</text>
 <text x="292" y="143" class="lab" text-anchor="end">營運單項：第二顆 ASIC 不加價</text>
-<rect x="300.0" y="129" width="200.9" height="20" rx="2" fill="#f47230" data-tip="營運單項：第二顆 ASIC 不加價｜2,050 元"/>
-<text x="506.9" y="143" class="val">2,050</text>
+<rect x="300.0" y="129" width="200.6" height="20" rx="2" fill="#f47230" data-tip="營運單項：第二顆 ASIC 不加價｜2,046 元"/>
+<text x="506.6" y="143" class="val">2,046</text>
 <text x="292" y="173" class="lab" text-anchor="end">折現率低一個百分點</text>
-<rect x="300.0" y="159" width="299.6" height="20" rx="2" fill="#9aa0a6" data-tip="折現率低一個百分點｜3,057 元"/>
-<text x="605.6" y="173" class="val">3,057</text>
+<rect x="300.0" y="159" width="299.2" height="20" rx="2" fill="#9aa0a6" data-tip="折現率低一個百分點｜3,053 元"/>
+<text x="605.2" y="173" class="val">3,053</text>
 <text x="292" y="203" class="lab" text-anchor="end">折現率高一個百分點</text>
-<rect x="300.0" y="189" width="272.4" height="20" rx="2" fill="#9aa0a6" data-tip="折現率高一個百分點｜2,779 元"/>
-<text x="578.4" y="203" class="val">2,779</text>
+<rect x="300.0" y="189" width="272.0" height="20" rx="2" fill="#9aa0a6" data-tip="折現率高一個百分點｜2,775 元"/>
+<text x="578.0" y="203" class="val">2,775</text>
 <text x="292" y="233" class="lab" text-anchor="end">同業比較不加歷史倍數調整</text>
 <rect x="300.0" y="219" width="340.0" height="20" rx="2" fill="#9aa0a6" data-tip="同業比較不加歷史倍數調整｜3,470 元"/>
 <text x="646.0" y="233" class="val">3,470</text>
 <text x="292" y="263" class="lab" text-anchor="end">改用美元利率折現</text>
-<rect x="300.0" y="249" width="257.6" height="20" rx="2" fill="#f47230" data-tip="改用美元利率折現｜2,628 元"/>
-<text x="563.6" y="263" class="val">2,628</text>
+<rect x="300.0" y="249" width="257.2" height="20" rx="2" fill="#f47230" data-tip="改用美元利率折現｜2,624 元"/>
+<text x="563.2" y="263" class="val">2,624</text>
 <line x1="644.0" x2="644.0" y1="28" y2="274" class="ref"/><text x="649.0" y="24" class="refl">現價 3,510</text>
-</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">2,904</td><td class="n">−17.3%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：改用資料中心層讀數（基準、保守下修）</td><td class="n">2,646</td><td class="n">−24.6%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">營運單項：第二顆 ASIC 單價取高（2028 年 2.5 倍、2029 年 3 倍）</td><td class="n">4,236</td><td class="n">+20.7%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">營運單項：第二顆 ASIC 不加價</td><td class="n">2,050</td><td class="n">−41.6%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">折現率低一個百分點</td><td class="n">3,057</td><td class="n">−12.9%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">折現率高一個百分點</td><td class="n">2,779</td><td class="n">−20.8%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">同業比較不加歷史倍數調整</td><td class="n">3,470</td><td class="n">−1.1%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">改用美元利率折現</td><td class="n">2,628</td><td class="n">−25.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr></tbody></table></div></details>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">2,900</td><td class="n">−17.4%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：改用資料中心層讀數（基準、保守下修）</td><td class="n">2,642</td><td class="n">−24.7%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">營運單項：第二顆 ASIC 單價取高（2028 年 2.5 倍、2029 年 3 倍）</td><td class="n">4,230</td><td class="n">+20.5%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">營運單項：第二顆 ASIC 不加價</td><td class="n">2,046</td><td class="n">−41.7%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">折現率低一個百分點</td><td class="n">3,053</td><td class="n">−13.0%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">折現率高一個百分點</td><td class="n">2,775</td><td class="n">−20.9%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">同業比較不加歷史倍數調整</td><td class="n">3,470</td><td class="n">−1.1%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">改用美元利率折現</td><td class="n">2,624</td><td class="n">−25.2%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>每一列都是換掉該項輸入後的結果（多數取自模型的重算；「同業比較不加歷史倍數調整」是本頁用模型的未調整值、照同樣權重算出）（長條顏色＝該讀法的評等）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。「資料中心層讀數」＝把 2027–2029 年的產業部署量由 Siliconomics 基準換成 Wattonomics 換算值（2028 年為基準的 0.78 倍），只下修基準與保守情境，樂觀情境不變，其餘不動。「營運單項」取自模型的目標價敏感度表（一次只改一項；低案、高案是模型輸入頁的兩個設定（多數是輸入值的低與高，少數是兩種設定，不代表目標價的低與高）；圖上每項取影響較大的一側，同一項的另一側若會改變評等也一併列出；其餘單項見圖 3）。</p><p class="src">來源：Val!B39、Val!B24、Val!B35；Coord 兩讀數目標價；Sens 目標價參數表與「加權目標價相對基準」表；In!E132、In!E143。</p></details>
 </section><section class="card" id="t1">
 <div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
@@ -130,7 +130,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <details><summary>怎麼算的、資料從哪來</summary><p>標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：PL 情境 B 推導區塊；Recon 對照列；Val。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
-<p class="take">模型的兩個方法都低於現價 3,510 元：現金流折現 2,769、同業比較 3,039，各半得 <b>2,904 元（−17.3%）</b>。市場共識目標價 6,067 元是模型的 2.09 倍；那是 2026-10-23 的資料，當時股價與現在不同，只能粗略對照。</p>
+<p class="take">模型的兩個方法都低於現價 3,510 元：現金流折現 2,769、同業比較 3,031，各半得 <b>2,900 元（−17.4%）</b>。市場共識目標價 6,067 元是模型的 2.09 倍；那是 2026-10-23 的資料，當時股價與現在不同，只能粗略對照。</p>
 <svg viewBox="0 0 860 198" role="img">
 <line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
 <text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
@@ -147,11 +147,11 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="260.0" y="39" width="183.5" height="20" rx="2" fill="#257de0" data-tip="現金流折現（DCF）｜2,769 元"/>
 <text x="449.5" y="53" class="val">2,769</text>
 <text x="252" y="83" class="lab" text-anchor="end">同業比較（加歷史倍數調整）</text>
-<rect x="260.0" y="69" width="201.4" height="20" rx="2" fill="#f47230" data-tip="同業比較（加歷史倍數調整）｜3,039 元"/>
-<text x="467.4" y="83" class="val">3,039</text>
+<rect x="260.0" y="69" width="200.8" height="20" rx="2" fill="#f47230" data-tip="同業比較（加歷史倍數調整）｜3,031 元"/>
+<text x="466.8" y="83" class="val">3,031</text>
 <text x="252" y="113" class="lab" text-anchor="end">兩法各半（主要目標價）</text>
-<rect x="260.0" y="99" width="192.4" height="20" rx="2" fill="#9aa0a6" data-tip="兩法各半（主要目標價）｜2,904 元"/>
-<text x="458.4" y="113" class="val">2,904</text>
+<rect x="260.0" y="99" width="192.1" height="20" rx="2" fill="#9aa0a6" data-tip="兩法各半（主要目標價）｜2,900 元"/>
+<text x="458.1" y="113" class="val">2,900</text>
 <text x="252" y="143" class="lab" text-anchor="end">市場共識（2026-10-23）</text>
 <rect x="260.0" y="129" width="401.9" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識（2026-10-23）｜6,067 元"/>
 <text x="667.9" y="143" class="val">6,067</text>
@@ -165,12 +165,12 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <details><summary>怎麼算的、資料從哪來</summary><p>明確期到 2032 年，之後用永續成長。</p><p class="src">來源：Val!B21:D21 與企業價值、終值占比列；In 情境權重。</p></details>
 </section><section class="card" id="t3">
 <div class="kind">表 3</div><h2>同業比較：同業現在幾倍？</h2>
-<p class="take">5 家同業前瞻本益比中位數 <b>23.0 倍</b>；聯發科十年來的倍數是同業的 0.73 倍（18.1 對 24.9），所以目標倍數打折。<b>這個打折讓同業比較法由 4,170 變成 3,039 元</b>。</p>
+<p class="take">5 家同業前瞻本益比中位數 <b>23.0 倍</b>；聯發科十年來的倍數是同業的 0.73 倍（18.1 對 24.9），所以目標倍數打折。<b>這個打折讓同業比較法由 4,170 變成 3,031 元</b>。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">公司</th><th class="n">前瞻本益比（倍）</th></tr></thead><tbody><tr><td class="">高通</td><td class="n">17.7</td></tr><tr><td class="">博通</td><td class="n">23.0</td></tr><tr><td class="">邁威爾</td><td class="n">29.2</td></tr><tr><td class="">世芯-KY</td><td class="n">20.6</td></tr><tr><td class="">創意</td><td class="n">74.2</td></tr><tr><td class="">中位數</td><td class="n">23.0</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>同業資料日 2026-12-23（倍數是用較早的前瞻每股盈餘按股價變動換算，假設共識每股盈餘不變）。同業比較用的每股盈餘是 12 個月後起算的一年，同業倍數是現在起算的一年，兩者差一年。</p><p class="src">來源：Val 同業表、相對倍數調整各列。</p></details>
 </section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">圖 3 是加權目標價相對基準的變動；圖 4 是 2028 年每股盈餘的變動。</p><section class="card" id="c3">
 <div class="kind">圖 3</div><h2>哪幾項最能推動目標價？</h2>
-<p class="take">影響最大的是<b>第二顆 ASIC 核心售價不加價／取高 ×2.5、×3.0</b>（−29.4%／+45.9%），其次情境權重 全押保守情境 C／全押樂觀情境 A（−25.2%／+40.6%）、同業比較法不做相對倍數調整（+19.5%）。量（改用資料中心層讀數）是 −8.9%（不在這張表內，取自對帳頁）。評等邊界：往上到買進要 4,388 元（比現在的目標價多 51.1%）；往下到放空是 2,633 元（少 9.4%）。</p>
+<p class="take">影響最大的是<b>第二顆 ASIC 核心售價不加價／取高 ×2.5、×3.0</b>（−29.4%／+45.9%），其次情境權重 全押保守情境 C／全押樂觀情境 A（−25.2%／+40.6%）、同業比較法不做相對倍數調整（+19.6%）。量（改用資料中心層讀數）是 −8.9%（不在這張表內，取自對帳頁）。評等邊界：往上到買進要 4,388 元（比現在的目標價多 51.3%）；往下到放空是 2,633 元（少 9.2%）。</p>
 <svg viewBox="0 0 860 324" role="img">
 <line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
 <text x="450.0" y="290" class="tick" text-anchor="middle">-40</text>
@@ -193,13 +193,13 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="678.2" y="53" class="val">+45.9%</text>
 <text x="472.5" y="53" class="val" text-anchor="end">−29.4%</text>
 <text x="292" y="83" class="lab" text-anchor="end" data-tip="情境權重 全押保守情境 C／全押樂觀情境 A">情境權重 全押保守情境 C／全押樂觀情境 A</text>
-<rect x="554.0" y="69" width="105.6" height="20" rx="2" fill="#f47230" data-tip="情境權重 全押保守情境 C／全押樂觀情境 A｜高案｜+40.6%"/>
+<rect x="554.0" y="69" width="105.7" height="20" rx="2" fill="#f47230" data-tip="情境權重 全押保守情境 C／全押樂觀情境 A｜高案｜+40.6%"/>
 <rect x="488.5" y="69" width="65.5" height="20" rx="2" fill="#257de0" data-tip="情境權重 全押保守情境 C／全押樂觀情境 A｜低案｜−25.2%"/>
-<text x="664.6" y="83" class="val">+40.6%</text>
+<text x="664.7" y="83" class="val">+40.6%</text>
 <text x="483.5" y="83" class="val" text-anchor="end">−25.2%</text>
 <text x="292" y="113" class="lab" text-anchor="end" data-tip="同業比較法不做相對倍數調整">同業比較法不做相對倍數調整</text>
-<rect x="554.0" y="99" width="50.6" height="20" rx="2" fill="#257de0" data-tip="同業比較法不做相對倍數調整｜低案｜+19.5%"/>
-<text x="609.6" y="113" class="val">+19.5%</text>
+<rect x="554.0" y="99" width="51.1" height="20" rx="2" fill="#257de0" data-tip="同業比較法不做相對倍數調整｜低案｜+19.6%"/>
+<text x="610.1" y="113" class="val">+19.6%</text>
 <text x="292" y="143" class="lab" text-anchor="end" data-tip="聯發科占 TPU 份額 −5 個百分點／取上限 20%">聯發科占 TPU 份額 −5 個百分點／取上限 20%</text>
 <rect x="504.0" y="129" width="50.0" height="20" rx="2" fill="#257de0" data-tip="聯發科占 TPU 份額 −5 個百分點／取上限 20%｜低案｜−19.2%"/>
 <rect x="554.0" y="129" width="18.4" height="20" rx="2" fill="#f47230" data-tip="聯發科占 TPU 份額 −5 個百分點／取上限 20%｜高案｜+7.1%"/>
@@ -211,10 +211,10 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="503.6" y="173" class="val" text-anchor="end">−17.5%</text>
 <text x="571.1" y="173" class="val">+4.7%</text>
 <text x="292" y="203" class="lab" text-anchor="end" data-tip="營業費用額外占營收 −2／＋2 個百分點">營業費用額外占營收 −2／＋2 個百分點</text>
-<rect x="511.1" y="189" width="42.9" height="20" rx="2" fill="#f47230" data-tip="營業費用額外占營收 −2／＋2 個百分點｜高案｜−16.5%"/>
 <rect x="554.0" y="189" width="42.9" height="20" rx="2" fill="#257de0" data-tip="營業費用額外占營收 −2／＋2 個百分點｜低案｜+16.5%"/>
-<text x="506.1" y="203" class="val" text-anchor="end">−16.5%</text>
+<rect x="511.1" y="189" width="42.9" height="20" rx="2" fill="#f47230" data-tip="營業費用額外占營收 −2／＋2 個百分點｜高案｜−16.5%"/>
 <text x="601.9" y="203" class="val">+16.5%</text>
+<text x="506.1" y="203" class="val" text-anchor="end">−16.5%</text>
 <text x="292" y="233" class="lab" text-anchor="end" data-tip="聯發科 ASIC 顆數 ×0.8／×1.2">聯發科 ASIC 顆數 ×0.8／×1.2</text>
 <rect x="516.0" y="219" width="38.0" height="20" rx="2" fill="#257de0" data-tip="聯發科 ASIC 顆數 ×0.8／×1.2｜低案｜−14.6%"/>
 <rect x="554.0" y="219" width="37.8" height="20" rx="2" fill="#f47230" data-tip="聯發科 ASIC 顆數 ×0.8／×1.2｜高案｜+14.5%"/>
@@ -579,14 +579,14 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 </section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
 <div class="kind">表 6</div><h2>模型和各層、和外部預估對得起來嗎？</h2>
 <p class="take">量讀自 Siliconomics；<b>資料中心層換算的量是它的 0.78 倍</b>（還在對帳）。和外部預估比：2027 年每股盈餘模型基準相對 2 個來源是 −4%～+14%（負＝模型較低）。另外：2026 年每股盈餘比共識高 6%、2028 年每股盈餘比凱基低 29%、2028 年每股盈餘比Citi低 33%。市場共識目標價 6,067 元是模型的 2.09 倍（不同日期，粗略對照）。</p>
-<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">產業部署量：資料中心層換算 ÷ 模型基準（2028 年）</td><td class="">1</td><td class="">0.78</td><td class="">兩層之間的差距還在對帳。換成較低讀數後目標價 2,646 元，中立</td></tr><tr><td class="">2026 年每股盈餘（基準）對 共識</td><td class="">72.7 元</td><td class="">68.3 元</td><td class="">模型高 6%</td></tr><tr><td class="">2027 年每股盈餘（基準）對 凱基</td><td class="">128.5 元</td><td class="">112.6 元</td><td class="">模型高 14%</td></tr><tr><td class="">2027 年每股盈餘（基準）對 Citi</td><td class="">128.5 元</td><td class="">133.9 元</td><td class="">模型低 4%</td></tr><tr><td class="">2028 年每股盈餘（基準）對 凱基</td><td class="">175.5 元</td><td class="">246.6 元</td><td class="">模型低 29%</td></tr><tr><td class="">2028 年每股盈餘（基準）對 Citi</td><td class="">175.5 元</td><td class="">260.4 元</td><td class="">模型低 33%</td></tr><tr><td class="">2028 年 AI ASIC 營收（基準）對 凱基</td><td class="">21.5 十億美元</td><td class="">50.0 十億美元</td><td class="">模型低 57%</td></tr><tr><td class="">加權目標價 對 市場共識目標價</td><td class="">2,904 元</td><td class="">6,067 元</td><td class="">共識資料是 2026-10-23 的，時點與現價日不同，只能粗略對照</td></tr></tbody></table></div></details>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">產業部署量：資料中心層換算 ÷ 模型基準（2028 年）</td><td class="">1</td><td class="">0.78</td><td class="">兩層之間的差距還在對帳。換成較低讀數後目標價 2,642 元，中立</td></tr><tr><td class="">2026 年每股盈餘（基準）對 共識</td><td class="">72.7 元</td><td class="">68.3 元</td><td class="">模型高 6%</td></tr><tr><td class="">2027 年每股盈餘（基準）對 凱基</td><td class="">128.5 元</td><td class="">112.6 元</td><td class="">模型高 14%</td></tr><tr><td class="">2027 年每股盈餘（基準）對 Citi</td><td class="">128.5 元</td><td class="">133.9 元</td><td class="">模型低 4%</td></tr><tr><td class="">2028 年每股盈餘（基準）對 凱基</td><td class="">175.5 元</td><td class="">246.6 元</td><td class="">模型低 29%</td></tr><tr><td class="">2028 年每股盈餘（基準）對 Citi</td><td class="">175.5 元</td><td class="">260.4 元</td><td class="">模型低 33%</td></tr><tr><td class="">2028 年 AI ASIC 營收（基準）對 凱基</td><td class="">21.5 十億美元</td><td class="">50.0 十億美元</td><td class="">模型低 57%</td></tr><tr><td class="">加權目標價 對 市場共識目標價</td><td class="">2,900 元</td><td class="">6,067 元</td><td class="">共識資料是 2026-10-23 的，時點與現價日不同，只能粗略對照</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>外部預估多為單一來源、日期與現價日不同，只作對照。</p><p class="src">來源：Coord 部署 GW 對照列；Recon 對照列；Val 共識目標價。</p></details>
 </section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
 <div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
 <p class="take">模型版本 v0.4，另一側讀數快照狀態 <b>CURRENT</b>；18 格核對值全數通過（為 0，或只有 0.01 以內的進位差）。股價是 2026-12-23 的；市場共識的日期見下表。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-23</td></tr><tr><td class="">同業前瞻本益比</td><td class="">2026-12-23（用較早的前瞻每股盈餘按股價變動換算）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-10-23</td></tr><tr><td class="">上游</td><td class="">Siliconomics</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>往上（買進）</b>：加權目標價要到 4,388 元，比現在多 51.1%。圖 1b 列出的讀法都到不了。圖 3 的單項敏感度（含權重列）沒有一項單獨過線。</li><li><b>往下（放空）</b>：加權目標價跌到 2,633 元 以下，比現在少 9.4%。圖 1b 列出的讀法裡，營運單項：第二顆 ASIC 不加價、改用美元利率折現會過線。圖 3 的單項敏感度裡會過線的有：第二顆 ASIC 核心售價不加價／取高 ×2.5、×3.0（低案 −29.4%）、聯發科占 TPU 份額 −5 個百分點／取上限 20%（低案 −19.2%）、營業費用對營收成長的彈性 0.2／0.6（高案 −17.5%）、營業費用額外占營收 −2／＋2 個百分點（高案 −16.5%）等。權重類的情境權重 全押保守情境 C／全押樂觀情境 A（低案 −25.2%）也會過線。</li><li><b>營運面</b>：第二顆 ASIC 的單價與份額。公司每季法說的 ASIC 營收、客戶數與毛利率是最直接的觀察點。</li><li><b>上游</b>：市場層的 TPU 顆數與 Broadcom 份額如果修訂，聯發科的份額上限會跟著變。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>保守情境沒有跟著下修。</b>這次下修後，基準情境從 2029 年起的顆數係數低於保守情境原本的設定，所以 2029 年以後有些數字基準低於保守；保守情境目前不是每一項都較低的下檔情境（見圖 5 與各圖說明）。預設：請模型端把保守情境的顆數係數一併調整；本頁沒有改模型。</li><li><b>第二顆 ASIC 的單價。</b>模型基準假設平均核心售價 2028 年為 1.5 倍、2029 年 1.8 倍；賣方說新世代單價是數倍。取高（2.5 倍、3 倍）時加權目標價 4,236 元（+20.7%，中立）。若完全不加價是 2,050 元（−41.6%，放空）。預設：維持基準，等公司或上游有數字再改。</li><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 2,904 → 2,646 元，評等不變。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修 2028 年與 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（181.5 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司沒有揭露 ASIC 客戶、每顆單價與 HBM 採購方式；份額與單價是假設。</li><li>份額受本專案 Broadcom 的 TPU 份額口徑限制；賣方路徑與這個口徑不相容，模型沒有自行修改。</li><li>十年歷史倍數是手機晶片為主的時期，不含 ASIC 成長的溢價。</li><li>現金流折現的折舊、資本支出、營運資金用 2023–2025 年占營收平均推估，ASIC 比重提高後可能偏離。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>往上（買進）</b>：加權目標價要到 4,388 元，比現在多 51.3%。圖 1b 列出的讀法都到不了。圖 3 的單項敏感度（含權重列）沒有一項單獨過線。</li><li><b>往下（放空）</b>：加權目標價跌到 2,633 元 以下，比現在少 9.2%。圖 1b 列出的讀法裡，營運單項：第二顆 ASIC 不加價、改用美元利率折現會過線。圖 3 的單項敏感度裡會過線的有：第二顆 ASIC 核心售價不加價／取高 ×2.5、×3.0（低案 −29.4%）、聯發科占 TPU 份額 −5 個百分點／取上限 20%（低案 −19.2%）、營業費用對營收成長的彈性 0.2／0.6（高案 −17.5%）、營業費用額外占營收 −2／＋2 個百分點（高案 −16.5%）等。權重類的情境權重 全押保守情境 C／全押樂觀情境 A（低案 −25.2%）也會過線。</li><li><b>營運面</b>：第二顆 ASIC 的單價與份額。公司每季法說的 ASIC 營收、客戶數與毛利率是最直接的觀察點。</li><li><b>上游</b>：市場層的 TPU 顆數與 Broadcom 份額如果修訂，聯發科的份額上限會跟著變。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>保守情境沒有跟著下修。</b>這次下修後，基準情境從 2029 年起的顆數係數低於保守情境原本的設定，所以 2029 年以後有些數字基準低於保守；保守情境目前不是每一項都較低的下檔情境（見圖 5 與各圖說明）。預設：請模型端把保守情境的顆數係數一併調整；本頁沒有改模型。</li><li><b>第二顆 ASIC 的單價。</b>模型基準假設平均核心售價 2028 年為 1.5 倍、2029 年 1.8 倍；賣方說新世代單價是數倍。取高（2.5 倍、3 倍）時加權目標價 4,230 元（+20.5%，中立）。若完全不加價是 2,046 元（−41.7%，放空）。預設：維持基準，等公司或上游有數字再改。</li><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 2,900 → 2,642 元，評等不變。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修 2028 年與 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（181.5 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司沒有揭露 ASIC 客戶、每顆單價與 HBM 採購方式；份額與單價是假設。</li><li>份額受本專案 Broadcom 的 TPU 份額口徑限制；賣方路徑與這個口徑不相容，模型沒有自行修改。</li><li>十年歷史倍數是手機晶片為主的時期，不含 ASIC 成長的溢價。</li><li>現金流折現的折舊、資本支出、營運資金用 2023–2025 年占營收平均推估，ASIC 比重提高後可能偏離。</li></ul></div>
 <footer>資料：mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}

@@ -143,62 +143,42 @@
   {
    "sheet": "Val",
    "cell": "C28",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "CRDO",
-     "text": "99.86",
-     "anchor_close": 99.860001
-    }
-   ]
+   "kind": "scale",
+   "symbol": "CRDO",
+   "anchor": 11.547579240722966,
+   "anchor_close": 99.860001
   },
   {
    "sheet": "Val",
    "cell": "C29",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "MRVL",
-     "text": "122.28",
-     "anchor_close": 122.279999
-    }
-   ]
+   "kind": "scale",
+   "symbol": "MRVL",
+   "anchor": 14.8936687291418,
+   "anchor_close": 122.279999
   },
   {
    "sheet": "Val",
    "cell": "C30",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "AVGO",
-     "text": "304.41",
-     "anchor_close": 304.410004
-    }
-   ]
+   "kind": "scale",
+   "symbol": "AVGO",
+   "anchor": 14.260016770427834,
+   "anchor_close": 304.410004
   },
   {
    "sheet": "Val",
    "cell": "C31",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "RMBS",
-     "text": "66.35",
-     "anchor_close": 66.349998
-    }
-   ]
+   "kind": "scale",
+   "symbol": "RMBS",
+   "anchor": 19.544597030752914,
+   "anchor_close": 66.349998
   },
   {
    "sheet": "Val",
    "cell": "C32",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "MTSI",
-     "text": "194.91",
-     "anchor_close": 194.910004
-    }
-   ]
+   "kind": "scale",
+   "symbol": "MTSI",
+   "anchor": 21.65666711111111,
+   "anchor_close": 194.910004
   },
   {
    "sheet": "Val",
@@ -206,6 +186,13 @@
    "kind": "date",
    "anchor": "2026-11-20",
    "need_px_formula": false
+  },
+  {
+   "sheet": "Hist",
+   "cell": "C46",
+   "kind": "datefn",
+   "symbol": "ALAB",
+   "anchor": "2026-11-20"
   }
  ]
 }

@@ -76,7 +76,7 @@ if ONLY == "ceo":
     json.dump(old, open(path, "w"), ensure_ascii=False, indent=2)   # indent=2：與 repo 內既有 sens.json 排版一致（外部稽核優化 W3-4）
     sys.exit(0)
 SPEC = {"uk": ("_P:uf=uk_lo", "_P:uf=uk_hi"), "cn_amt": ("_P:cn=cn_amt_lo", "_P:cn=cn_amt_hi"), "opx_adj": ("_P:opxa=opx_adj_lo", "_P:opxa=opx_adj_hi"),
-        "krdecay": (None, "_krdecay=1"), "sh_v": ("sh_v==h_shout", None)}
+        "krdecay": ("_krdecay=lo", "_krdecay=hi"), "sh_v": ("sh_v==h_shout", None)}
 JOBS = {}
 for _, key, _ in BIZ + (BIZ36 if STAGE >= "0.3.6" else []):
     lo, hi = SPEC.get(key, (f"{key}=@lo", f"{key}=@hi"))

@@ -125,7 +125,7 @@
    "cell": "C27",
    "kind": "scale",
    "symbol": "NVDA",
-   "anchor": 10.38,
+   "anchor": 7.907252083425195,
    "anchor_close": 125.529999
   },
   {
@@ -133,7 +133,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "AMD",
-   "anchor": 37.9,
+   "anchor": 24.34741288309066,
    "anchor_close": 424.390015
   },
   {
@@ -141,7 +141,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "MRVL",
-   "anchor": 21.66,
+   "anchor": 14.8936687291418,
    "anchor_close": 122.279999
   },
   {
@@ -149,7 +149,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "QCOM",
-   "anchor": 16.2,
+   "anchor": 15.584496783112117,
    "anchor_close": 149.940002
   },
   {
@@ -157,7 +157,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "TSM",
-   "anchor": 14.96,
+   "anchor": 13.701474184256911,
    "anchor_close": 318.709991
   },
   {

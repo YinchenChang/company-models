@@ -78,7 +78,7 @@ inp("gw_27", "部署 GW 2027（三情境相同）", "GW", None, GW["A"][1], None
 for y, j in ((28, 2), (29, 3)):
     for s in SC:
         inp(f"gw{y}_{s}", f"情境 {s}：部署 GW 20{y}", "GW", None, GW[s][j], None, "Derived", f"{SNAP}｜SIF_DeployGW_Base[20{y}]" + ("" if s == "B" else f" × 情境 {s} 係數（個股自建）"),
-            "B＝基準（Siliconomics SIF_UnitsCoef_Base：CY2028 ×0.8、CY2029 ×0.85）；A＝原始顆數、C＝CY2028–29 ×0.6 為個股自建情境係數（markets/scen 參考值 ÷ 基準係數；與台光電、台積電模型同一套）")
+            "B＝基準（Siliconomics SIF_UnitsCoef_Base）；A＝原始顆數、C＝CY2028–29 ×0.6 為個股自建情境係數（markets/scen 參考值 ÷ 基準係數；與台光電、台積電模型同一套）")
 for y, j in ((26, 0), (27, 1), (28, 2), (29, 3)):
     inp(f"pgw_{y}", f"每 GW 高速 CCL 金額 20{y}（加速器／運算板＋交換器板＋UBB／中板，不含價格指數）", "US$M/GW", None, PGW[j], None, "Derived", f"{SNAP}｜SIF_CCLperGW[20{y}]",
         "2026 年三項 190／90／70（Assumed）× 世代指數（Analogy／Assumed）；元件與指數見 Siliconomics In 頁 M16（原在台光電模型）")
@@ -92,7 +92,7 @@ for y, v in ((27, (0.95, 1.10, 1.25)), (28, (0.95, 1.15, 1.35)), (29, (0.90, 1.1
 for y, v in ((27, (0.97, 1.05, 1.12)), (28, (0.90, 1.00, 1.08)), (29, (0.85, 0.95, 1.03))):
     inp(f"pp_{y}", f"台燿 CCL 年均售價指數 20{y}（FY2026 年均＝1；含 2026 年中漲價的全年效果）", "x", *v, "Assumed",
         "毛利率 1Q26 25.2% → 2Q26 29.7% → 3Q26 36.9%（財報），2026 年中漲價使 FY2026 年均價低於年底水準；美系外資預期 M7 以上 CCL 第二波季漲 10–15%（經濟日報 2026-07-20）" if y == 27 else "同上",
-        "高階 CCL 價格屬行業變數，Siliconomics 尚無價格路徑：待併入 Siliconomics；台光電模型 2027–29 用 1.00／0.97／0.93（以 FY2026 年均為基期，台光電漲價較早）" if y == 27 else "新產能到位後回落（Assumed）；待併入 Siliconomics")
+        "由台燿自己的毛利率反推：4Q26 毛利率 36.9%、全年平均 33.3%，單位成本不變時第四季價格約為全年平均的 1.06 倍，所以 1.05＝價格大致停在第四季水準，沒有再加一輪漲價。台光電模型 2027–29 用 1.10／1.05／1.00，另計原料成本 1.05，扣成本後與本列相同。高階 CCL 價格屬行業變數，Siliconomics 尚無價格路徑：待併入 Siliconomics" if y == 27 else "新產能到位後回落（Assumed）；待併入 Siliconomics")
 
 sec("C. 產能（全產全銷：營收上限＝平均月產能 × 12 × 每張營收）")
 inp("cap_26", "平均月產能 2026", "百萬張／月", 2.25, 2.35, 2.45, "Derived", "集團 CCL 月產能逾 220 萬張（官方資料，理財周刊 2026-09-10）；泰國廠 2026-07 起量產、4Q 滿載（富果 2026-07-30）",
@@ -345,7 +345,7 @@ def engine(ws, r0, title, s, wm=None):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — 台燿損益（十億新台幣；EPS 新台幣；歸屬母公司）。FY2025A 實績、FY2026 錨點（1H26、3Q26 財報＋4Q26 假設），FY2027 起為模型。FY(t)＝CY(t)。三情境各一個完整推導區塊（本頁下方），頂端為摘要；最下方延伸到 FY2032（FY2030 起為收斂法）"
 PB = {}; r0 = 60
-SCN_T = {"A": "情境 A：順利（原始顆數；個股自建情境係數 × Siliconomics 基準）", "B": "情境 B：平平（Siliconomics 基準：CY2028 顆數 ×0.8、CY2029 ×0.85）", "C": "情境 C：不如預期（CY2028–29 顆數 ×0.6；個股自建情境係數 × Siliconomics 基準）"}
+SCN_T = {"A": "情境 A：順利（原始顆數；個股自建情境係數 × Siliconomics 基準）", "B": f"情境 B：平平（Siliconomics 基準：CY2028 顆數 ×{SIL.base('um28_B'):.2f}、CY2029 ×{SIL.base('um29_B'):.2f}）", "C": "情境 C：不如預期（CY2028–29 顆數 ×0.6；個股自建情境係數 × Siliconomics 基準）"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], s); r0 = PB[s]["end"] + 2
 hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "說明"])
@@ -502,8 +502,8 @@ P2 = r_ - 1; T["p1"], T["p2"] = P1, P2
 tset(r_, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{P1}:C{P2})", None, None], "0.0",
      "高速 CCL 與 AI 伺服器 PCB 同業：台光電、聯茂（CCL）、金像電（下游 PCB）。生益科技（600183.SS）為 A 股，依規則不列；斗山電子材料、松下非單獨上市，未列"); r_ += 1
 EPSPL = lambda s, y: f"PL!{XC[y]}{XR[s]['eps']}"   # v0.2：0.1 節改為 FCFF 摘要後，EPS 直接讀 PL 延伸表
-tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*({2/12}*{EPSPL(s, 2027)}+{10/12}*{EPSPL(s, 2028)})" for s in SC), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）"); r_ += 1
+tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*{EPSPL(s, 2028)}" for s in SC), None, None], "0.00",
+     "目標日 2027 年底起的未來 12 月 EPS ＝ FY2028（會計年度＝日曆年；與 DCF 推到同一時點）"); r_ += 1
 tset(r_, "comptp", "Comparable 目標價", [f"=B{T['pmed']}*B{T['feps']}", None, None], "#,##0", "同業中位數 × 上列 EPS"); r_ += 2
 V.cell(r_, 1, "0.3 結論").font = BOLD; r_ += 1
 hdr(V, r_, ["項目", "數值", "", "", "說明"]); T["h3"] = r_; r_ += 1
@@ -843,6 +843,10 @@ px1120_post.apply(wb, dict(ver="v0.2.7", prev="v0.2.6", px="6274.TWO", fpe=None,
 # v0.2.8（2026-12-06，Gemini G-A01 第 06 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.2.7', ver='v0.2.8', built="2026-12-06", note='依 115 年第三季合併財務報告（勤業眾信 2026-10-28 核閱）更正（Gemini G-A01 第 06 批）——(1) 評價用股數 0.2994 → 0.3025 十億股：期末流通 299.497 百萬股（含預收股本 37 千股）＋員工認股權 3,784.75 千股以庫藏股法計（加權履約價 170.08 元）；(2) 12 個月內股利改 FY2025 現金股利 2,168,000 千元（原沿用前一年度 1,797 百萬元）；(3) 現金扣存入保證金 0.017；(4) Hist 頁 FY2025 稀釋 EPS 文字 11.61 → 12.02（114 年度財報）。以 12 月 4 日收盤 828 計加權目標價 1,032.20 → 1,027.00，中立不變', short='評價用股數計入員工認股權、股利改 FY2025 實績（Gemini G-A01 第 06 批）'))
+# v0.3（2026-12-24）：4Q26 改用月營收與 3Q26 毛利率實績（見 README.md v0.3）
+print(_vn.apply(wb, prev='v0.2.8', ver='v0.3', built="2026-12-24", note='第四季改用台燿自己的數據：營收季增 5% → 7.5%（10、11 月月營收，12 月假設持平）；毛利率 36% → 36.9%（與第三季財報持平）。2027 年售價指數 1.05 不改，補上依據：約等於第四季價格水準，沒有再加漲價；(2) 同業前瞻本益比改用最新共識每股盈餘計算（前版倍數分母是 9–10 月的舊共識）、同業比較法的本公司每股盈餘改取 FY2028，與 DCF 同一時點', short='第四季營收改用月營收、毛利率改與第三季財報持平'))
+import peer_eps as _pe  # noqa: E402
+_pe.apply(wb)   # 同業前瞻 P/E 改用未來 12 個月共識每股盈餘（data/peer_eps.csv）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "tuc")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("TUC_ROWMAP"):

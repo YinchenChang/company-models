@@ -2,7 +2,7 @@
  "folder": "physical_ai/hyundai_mobis",
  "own_symbol": "012330.KS",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py 掃描 v0.1 成品，再手動補伯特利、舍弗勒（2026-12-24）",
  "items": [
   {
    "sheet": "In",
@@ -66,11 +66,6 @@
      "symbol": "1316.HK",
      "anchor_close": 4.18,
      "text": "4.18"
-    },
-    {
-     "symbol": "HKD=X",
-     "anchor_close": 7.8426,
-     "text": "7.8426"
     }
    ]
   },
@@ -152,10 +147,14 @@
   {
    "sheet": "In",
    "cell": "E123",
-   "kind": "scale",
-   "symbol": "603596.SS",
-   "anchor": 14.4,
-   "anchor_close": 17.66
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "603596.SS",
+     "anchor_close": 17.66,
+     "text": "17.66"
+    }
+   ]
   },
   {
    "sheet": "In",
@@ -164,6 +163,26 @@
    "symbol": "603596.SS",
    "anchor": 17.66,
    "anchor_close": 17.66
+  },
+  {
+   "sheet": "In",
+   "cell": "E130",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SHA0.DE",
+     "anchor_close": 4.83,
+     "text": "4.83"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H130",
+   "kind": "note",
+   "symbol": "SHA0.DE",
+   "anchor": 4.83,
+   "anchor_close": 4.83
   }
  ]
 }

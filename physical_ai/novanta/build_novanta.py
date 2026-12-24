@@ -1,4 +1,4 @@
-# Novanta（NOVT）個股模型 v0.1 — AI實體應用 Project（線 6 共用零組件：六維力與扭矩感測；並讀線 4 人形）
+# Novanta（NOVT）個股模型 v0.2 — AI實體應用 Project（線 6 共用零組件：六維力與扭矩感測；並讀線 4 人形）
 # 用法：python3 physical_ai/novanta/build_novanta.py → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json
 # 會計年度＝曆年（52／53 週制，近似曆年）。金額：百萬美元（US$M）；股數：百萬股；EPS、股價：美元。美國 GAAP。
 # 兩個報告分部：Automation Enabling Technologies（AET，含 ATI 力感測）與 Medical Solutions（2026-07 併入 Riverpoint Medical）。
@@ -10,8 +10,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261124"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_Novanta個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -137,24 +137,31 @@ inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00�
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("G. 同業前瞻 P/E（全部以 2026-11-20 收盤換算；收盤檔沒有的同業不納入中位數，列在下方「報價日未取得」）")
+sec("G. 同業前瞻 P/E（v0.2：自動化與傳動 6 家隨收盤換價；視覺與量測 3 家、醫療器材 2 家為資料商頁面值，日期見來源）")
 PEV = dict(pe_fanuc=21.1499, pe_yask=15.6739, pe_nab=13.7701, pe_smc=55300 / 3789.21, pe_kyn=28.6, pe_rrx=152.35 / 12.39)
-PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", "21.1499", "Derived", HWX + " Comps!F12（換算至 2026-11-20；收盤 5,047）"),
-         ("pe_yask", "安川電機 6506（伺服、機器人）", "15.6739", "Derived", HWX + " Comps!F13（換算至 2026-11-20；收盤 3,180）"),
-         ("pe_nab", "Nabtesco 6268（精密減速機）", "13.7701", "Derived", HDX + " Comp!F5（換算至 2026-11-20；收盤 3,105）"),
+PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", "5047/238.63", "Derived", HWX + " Comps!F12（21.15 倍，2026-11-20 收盤 5,047 → 前瞻 EPS 238.63；v0.2 起隨收盤換價）"),
+         ("pe_yask", "安川電機 6506（伺服、機器人）", "3180/202.885", "Derived", HWX + " Comps!F13（15.67 倍，2026-11-20 收盤 3,180 → 前瞻 EPS 202.89；v0.2 起隨收盤換價）"),
+         ("pe_nab", "Nabtesco 6268（精密減速機）", "3105/225.489", "Derived", HDX + " Comp!F5（13.77 倍，2026-11-20 收盤 3,105 → 前瞻 EPS 225.49；v0.2 起隨收盤換價）"),
          ("pe_smc", "SMC 6273（氣動元件）", "55300/3789.21", "Derived", f"{SMCR}：2026-11-20 收盤 55,300 ÷ 公司 FY2026 指引 EPS 3,789.21（14.59 倍）"),
-         ("pe_kyn", "Keyence 6861（感測、視覺）", "28.6", "Derived", f"{KYR}：現價 ÷ 共識 FY2026 EPS 28.6 倍（收盤 14,025，2026-11-20）"),
+         ("pe_kyn", "Keyence 6861（感測、視覺）", "14025/490.385", "Derived", f"{KYR}：現價 ÷ 共識 FY2026 EPS 28.6 倍（2026-11-20 收盤 14,025 → EPS 490.39；v0.2 起隨收盤換價）"),
          ("pe_rrx", "Regal Rexnord RRX（工業動力傳動、馬達）", "152.35/12.39", "Interested-party", f"2026-11-20 收盤 152.35（{YCL}）÷ 未來 12 個月 EPS 預期 12.39（{RRXS}；非曆年 2027 共識，資料商代理）")]
 for k, lab, f, tag, src in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, "=" + f, None, tag, src, "股權口徑 P/E；Novanta 的分母用調整後 EPS（排除攤銷與股票報酬），日本同業用 IFRS／日本基準 EPS，口徑不同", DV)
 for k, lab, v, src in (("pe_cgnx", "Cognex CGNX（機器視覺）", 31.30, KYB.split("；")[0] + "；Cognex 2026-10-30 頁面值 31.30，見 physical_ai/keyence In 頁"),
                        ("pe_omron", "Omron 6645（感測、控制）", 26.57, "physical_ai/keyence In 頁：2026-09-18 頁面值 26.57"),
                        ("pe_hexa", "Hexagon HEXA-B（量測）", 27.28, "physical_ai/keyence In 頁：2026-11-13 頁面值 27.28")):
-    inp(k, f"報價日未取得（不進中位數）：{lab}", "x", None, v, None, "Interested-party", src + "；收盤檔無此檔，報價日未取得 2026-11-20", "只作對照；若納入，中位數見 pe_med 高案", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（6 家，有 2026-11-20 收盤者；進 Comparable）", "x", 12.30, "=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_smc,pe_kyn,pe_rrx)", 21.15, "Derived",
-    "6 家中位數；日本與美國工業自動化同業，非 Novanta 的醫療光學直接對手", "低＝6 家最低值（RRX 12.30）；高＝加入未取得報價日的 Cognex、Omron、Hexagon 後 9 家中位數 21.15（Derived）；少於約 8 家不做迴歸")
+    inp(k, f"前瞻 P/E：{lab}（頁面值，未隨收盤換價）", "x", None, v, None, "Interested-party", src + "；收盤檔沒有這一檔，不能換價", "v0.2 起進中位數：這三家在本模型的 β 已當同業，前版只因沒有收盤價就排除；頁面日期不同是限制", DV)
+inp("pe_med", "同業前瞻 P/E 中位數（11 家：自動化與傳動 6、視覺與量測 3、醫療器材 2；進 Comparable）", "x", "=MEDIAN(pe_itgr,pe_mmsi)", "=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_smc,pe_kyn,pe_rrx,pe_cgnx,pe_omron,pe_hexa,pe_itgr,pe_mmsi)", "=MEDIAN(pe_kyn,pe_cgnx,pe_hexa)", "Derived",
+    "11 家中位數。v0.1 只有 6 家自動化與傳動股，沒有醫療同業，也沒有視覺與量測同業；其中 4 家停在 2026-11-20 收盤、公司自己的股價卻每週換", "低＝醫療器材兩家（Integer、Merit Medical；Novanta 醫療部門占營收約一半）中位數；高＝感測與量測三家（Keyence、Cognex、Hexagon）中位數")
 inp("pe_self", "Novanta 現行前瞻 P/E（換算至 2026-11-20）", "x", None, "=29.67*101.99/118.88", None, "Derived", KYB + "：2026-11-13 頁面值 29.67 × 11-20 收盤 101.99 ÷ 11-13 收盤 118.88（分母 EPS 不變）", "只作對照，不進模型", DV)
 inp("cons_eps", "隱含共識前瞻 EPS（現價 ÷ 現行前瞻 P/E）", "US$", None, "=px/pe_self", None, "Derived", "同上", "只作對照，不進模型（口徑：資料商前瞻，非曆年 FY2027）", DV)
+inp("pe_itgr", "前瞻 P/E：Integer Holdings ITGR（醫療器材代工；頁面值，未隨收盤換價）", "x", None, 18.89, None, "Interested-party",
+    "stockanalysis.com Integer 統計頁（2026-10-26，價 126.54 美元）https://stockanalysis.com/stocks/itgr/statistics/：前瞻 18.89", "v0.2 新增：Novanta 醫療部門占 FY2026 營收約 51%，前版沒有任何醫療同業", DV)
+inp("pe_mmsi", "前瞻 P/E：Merit Medical MMSI（醫療器材；頁面值，未隨收盤換價）", "x", None, 20.45, None, "Interested-party",
+    "stockanalysis.com Merit Medical 統計頁（2026-10-18，2026-10-16 收盤 89.20 美元）https://stockanalysis.com/stocks/mmsi/statistics/：前瞻 20.45", "v0.2 新增：介入治療耗材與代工，對應 Novanta 醫療部門", DV)
+inp("tv_am", "終值是否把併購無形資產攤銷加回（1＝加回；0＝前版）", "x", 0.0, 1.0, None, "Derived",
+    "併購無形資產攤銷不是現金支出，攤完也不必再花錢買回；AMD、Marvell 模型同樣不把這項攤銷算進營業利益", "只影響終值；預估期間的自由現金流原本就把折舊攤銷加回，不變。加回金額＝折舊攤銷 ×（1 − dep_sh）×（1 − 稅率）")
+inp("sbc_cmp", "同業比較的每股盈餘是否扣掉股票報酬（1＝扣；0＝用公司的調整後 EPS）", "x", 0.0, 1.0, None, "Derived", "日本五家同業的本益比分母是 IFRS 或日本基準盈餘，股票報酬已列為費用；公司的調整後 EPS 卻把它加回，直接相乘會高估。本模型的現金流折現也把股票報酬當成本", "攤銷仍不扣（非現金、不必重置）。美歐同業的調整後 EPS 定義未逐家查核")
 
 
 def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
@@ -361,7 +368,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
             D[f"{c}{b+7}"] = j + 0.5; D[f"{c}{b+8}"] = f"=1/(1+wacc)^{c}{b+7}"; D[f"{c}{b+9}"] = f"={c}{b+5}*{c}{b+8}"
         t = b + 11
         items = [("明確期現值合計", f"=SUM(B{b+9}:G{b+9})"),
-                 ("NOPAT FY2033＝NOPAT FY2032 ×(1＋g)", f"=G{b+1}*(1+g_tv)"),
+                 ("NOPAT FY2033＝（NOPAT FY2032 ＋ 併購無形資產攤銷稅後加回）×(1＋g)", f"=(G{b+1}+tv_am*G{b+2}*(1-dep_sh)*(1-tax_w))*(1+g_tv)"),
                  ("終值（FY2032 年底）", f"=B{t+1}*(1-g_tv/ronic)/(wacc-g_tv)"),
                  ("終值現值", f"=B{t+2}/(1+wacc)^6"),
                  ("企業價值 EV", f"=B{t}+B{t+3}"),
@@ -394,7 +401,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2028 調整後 EPS", [f"=pe_med*PL!H{PR[s]['epsa']}" for s in SC],
+    r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2028 調整後 EPS（扣股票報酬）", [f"=pe_med*(PL!H{PR[s]['epsa']}-sbc_cmp*PL!H{PR[s]['sbc']}*(1-tax_adj)/PL!H{PR[s]['sh']})" for s in SC],
                 "目標時點的 NTM 以 FY2028 代；分母為調整後 EPS（排除攤銷與股票報酬），與資料商前瞻 P/E 口徑相近；GAAP EPS 低很多（見 PL 頁）")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
@@ -519,7 +526,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"Novanta（NOVT）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-20（第 3 季財報 2026-11-10）；成品日 2026-11-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-20（第 3 季財報 2026-11-10）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：Novanta 的股價由兩件事決定：ATI 力感測與工業精密元件（AET）能否維持高於營收的獲利成長，以及併入 Riverpoint 後的醫療部門與槓桿能否消化；人形機器人六維力感測是小型選擇權，不是承重項"
     RD["A4"] = (f'="在 FY2027 AET 年增（情境 B）"&TEXT(ga27_B,"0%")&"、Medical 年增 "&TEXT(gmed27_B,"0%")&"、FY2027 調整後 EBITDA 率 "&TEXT(eb27_B,"0.0%")&"、同業前瞻 P/E 中位數 "&TEXT(pe_med,"0.0")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0.00")&" 美元（DCF "&TEXT(Val!B{r_dcft},"#,##0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣稅後利息 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬美元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 美元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
@@ -556,6 +563,7 @@ def read_vals(path, VR, DR=None):
             if row[0] in ("w_A", "w_B", "w_C"): w[row[0][-1]] = row[4]
             if row[0] == "w_dcf": wd = row[4]
         alt = sum(w[s] * wb["DCF"][f"B{DR[s]['alt']}"].value for s in SC)
+        d["_in"] = {row[0]: (row[3], row[4], row[5]) for row in I.iter_rows(values_only=True) if row[0]}
         d["alt_dcf"] = alt; d["alt_tp"] = wd * alt + (1 - wd) * d["cmp"]
     return d
 
@@ -616,10 +624,9 @@ CASES = [
     ("gap26", "GAAP 與調整後毛利率差"), ("da_26", "FY2026 折舊攤銷"), ("sbc_26", "FY2026 股票報酬"), ("oth_26", "FY2026 其他調整項"), ("fin_26", "FY2026 業外淨額"), ("sh_26", "FY2026 平均股數"),
     ("da_pct", "折舊攤銷 ÷ 營收"), ("dep_sh", "折舊占折舊攤銷比例"), ("sbc_pct", "股票報酬 ÷ 營收"), ("oth_27", "FY2027 其他調整項"), ("oth_lt", "FY2028 起其他調整項"), ("fin_x", "業外淨額（FY2027 起）"),
     ("tax_w", "有效稅率"), ("tax_adj", "調整後稅率"), ("sh_v", "評價日股數"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"),
-    ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"), ("pe_med", "同業前瞻 P/E 中位數")]
+    ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"), ("pe_med", "同業前瞻 P/E 中位數"), ("tv_am", "終值加回併購攤銷"), ("sbc_cmp", "同業比較的盈餘不扣股票報酬")]
 BETA_B = statistics.median([0.67 * 1.70 + 0.33, 0.67 * 1.06 + 0.33])
 FXD = {"pe_med": statistics.median(PEV.values())}
-PXN = 101.99
 
 
 def solve_batch(key, lo, hi, targets):
@@ -641,20 +648,20 @@ def solve_batch(key, lo, hi, targets):
 
 
 def main():
-    jobs = [("base", {})]; meta = []
+    jobs = []; meta = []
+    base = run_cases([("base", {})])["base"]; IV = base.pop("_in"); PXN = base["tp"] / (1 + base["up"])   # 低／基準／高與現價都讀重算後的值（換價後），不用 2026-11-20 錨點
+    FXD["pe_med"] = IV["pe_med"][1]
     for k, drv in CASES:
         for side in ("lo", "hi"):
-            v = in_val(k, side)
-            if k == "beta": v = BETA_B + (-0.3 if side == "lo" else 0.3)
+            v = IV[k][0 if side == "lo" else 2]
             if v is None: continue
-            b_ = in_val(k, "base")
-            if not isinstance(b_, (int, float)): b_ = FXD.get(k, BETA_B if k == "beta" else None)
+            b_ = IV[k][1]
             if b_ is not None and abs(v - b_) < 1e-12: continue
             tag = f"{k}_{side}"; jobs.append((tag, {k: v})); meta.append((tag, drv + ("（低）" if side == "lo" else "（高）"), f"{k}＝{v:.4g}", k))
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
     res = run_cases(jobs)
-    base = res["base"]; print("基準", base)
+    print("基準", base)
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
     up_ = base["alt_tp"] / PXN - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
@@ -721,9 +728,9 @@ NASDAQ 上市。本 README 的數字由 `build_novanta.py` 從重算後的成品
 
 ## 未完成與限制（先看）
 - 未取得：FY2026 前三季分部營收與 GAAP 損益（只有 Q3 與全年指引）、期末股數、營業租賃負債、Riverpoint 或有對價金額、Riverpoint 單獨營收與利潤、FY2023 毛利以下細項、賣方共識目標價與逐年 EPS。FY2026 分部拆分與 GAAP 營業利益是由指引反推（Assumed／Derived，見 In 頁）。
-- 同業前瞻 P/E 只納入收盤檔有 2026-11-20 收盤的 6 家（Fanuc、安川、Nabtesco、SMC、Keyence、Regal Rexnord）；Cognex、Omron、Hexagon 收盤檔沒有，**報價日未取得**，不進中位數，只在 pe_med 高案（9 家中位數 21.15）出現。6 家多為日本 FA 同業，不是 Novanta 的醫療光學直接對手，Comparable 偏低的可能性要看高案。
-- Comparable 分母用調整後 EPS（排除攤銷、股票報酬、併購成本）；DCF 用 GAAP 現金流並把股票報酬當成本。兩者口徑不同，現價對 GAAP EPS 的本益比見 Val 頁。
-- DCF 偏低的結構原因：FY2032 營業利益仍扣除約 9% 營收的折舊攤銷（多為併購無形資產攤銷，非現金），終值用 NOPAT 法只約 9.9 倍；終值替代法（FCFF 法）見 Sens 頁 `tv_alt`，加權目標價較高。毛利率輸入（gm_aet、gm_med、gmadj、gap26）只影響營業費用拆分，不影響目標價（營業利益由 EBITDA 率推得），所以敏感度為零。
+- 同業前瞻 P/E 共 11 家：自動化與傳動 6 家（Fanuc、安川、Nabtesco、SMC、Keyence、Regal Rexnord）隨收盤換價；視覺與量測 3 家（Cognex 2026-10-30、Omron 2026-09-18、Hexagon 2026-11-13）與醫療器材 2 家（Integer 2026-10-26、Merit Medical 2026-10-18）是資料商頁面值，沒有收盤檔可換價，日期不同步是限制。
+- Comparable 的每股盈餘＝公司調整後 EPS 再扣稅後股票報酬（攤銷仍加回）；多數同業的盈餘已把股票報酬列為費用，DCF 也把它當成本，三者口徑一致。現價對 GAAP EPS 的本益比見 Val 頁。
+- v0.2 起終值把併購無形資產攤銷加回（非現金、不必重置；`tv_am`＝0 即前版算法），預估期間不變。DCF 仍低於同業法，主因是折現率 10% 以上、股票報酬當成本、淨債務每股約 16 美元。毛利率輸入（gm_aet、gm_med、gmadj、gap26）只影響營業費用拆分，不影響目標價（營業利益由 EBITDA 率推得），所以敏感度為零。
 - 人形六維力份額、營收爬坡、FY2028 起 EBITDA 率改善為 Assumed；無公司中期目標可引。
 
 ## 命題
@@ -740,8 +747,8 @@ NASDAQ 上市。本 README 的數字由 `build_novanta.py` 從重算後的成品
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 6 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2028 調整後 EPS）。相對倍數係數 1.00（未調整）。
+- 加權目標價 **{f2(tp)} 美元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(inv('px'))}（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 11 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2028 調整後 EPS 再扣稅後股票報酬；目標價在 2027 年 12 月，所以乘 FY2028）。相對倍數係數 1.00（未調整）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 調整後 EPS）{g(f"B{VR['pe']}"):.1f} 倍；資料商現行前瞻 P/E {inv('pe_self'):.1f} 倍 ＝ 同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍；現價 ÷ 情境 B FY2027 GAAP EPS {g(f"B{VR['gaap']}"):.1f} 倍。
 
 ## 營收與標準損益（情境 B，US$M；FY2023–25 實績、FY2026 公司指引、FY2027 起模型）
@@ -795,7 +802,8 @@ NASDAQ 上市。本 README 的數字由 `build_novanta.py` 從重算後的成品
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-24）：初版；現價 {f2(inv('px'))}（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- {VER}（2026-12-24）：(0) 同業比較的每股盈餘改扣稅後股票報酬，與同業和 DCF 同口徑；(1) 同業由 6 家改 11 家，補上醫療器材 2 家、視覺與量測 3 家（前版完全沒有醫療同業）；(2) Fanuc、安川、Nabtesco、Keyence 前版停在 2026-11-20 收盤，改為隨收盤換價；(3) 終值加回併購無形資產攤銷；(4) 敏感度與反解的基準、低高值改讀換價後的值。加權目標價 55.27 → {f2(tp)}（現價 {f2(inv('px'))}），評等 強力放空 → {g(f"B{VR['rt']}")}。
+- v0.1（2026-11-24）：初版；2026-12-23 收盤 140.45 下，加權目標價 55.27、上檔 -60.6%、強力放空。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

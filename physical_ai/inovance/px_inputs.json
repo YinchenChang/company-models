@@ -2,7 +2,7 @@
  "folder": "physical_ai/inovance",
  "own_symbol": "300124.SZ",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；12 月 25 日移除 Comp 頁 L、M 欄（原報價與原報價日不可換價，否則倍數停在舊價）",
  "items": [
   {
    "sheet": "In",
@@ -44,22 +44,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L5",
-   "kind": "value",
-   "symbol": "6506.T",
-   "anchor": 3180,
-   "anchor_close": 3180.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D5",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6506.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M5",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6506.T"
@@ -74,22 +59,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L6",
-   "kind": "value",
-   "symbol": "6954.T",
-   "anchor": 5047,
-   "anchor_close": 5047.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D6",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6954.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M6",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6954.T"
@@ -134,22 +104,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L9",
-   "kind": "value",
-   "symbol": "6861.T",
-   "anchor": 14025,
-   "anchor_close": 14025.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D9",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6861.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M9",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6861.T"
@@ -164,22 +119,7 @@
   },
   {
    "sheet": "Comp",
-   "cell": "L10",
-   "kind": "value",
-   "symbol": "6273.T",
-   "anchor": 55300,
-   "anchor_close": 55300.0
-  },
-  {
-   "sheet": "Comp",
    "cell": "D10",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "6273.T"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "M10",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "6273.T"

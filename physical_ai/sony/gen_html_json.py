@@ -47,10 +47,10 @@ YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
 VR = {k: find(V, t, exact=False) for k, t in dict(
-    m_gns="永續法 EV/NOPAT：遊戲", m_mus="永續法 EV/NOPAT：音樂", m_pic="永續法 EV/NOPAT：電影", m_ets="永續法 EV/NOPAT：娛樂科技", m_isso="同業 EV/NOPAT（影像感測", m_oth="資本化倍數",
-    v_gns="分部價值：Game", v_mus="分部價值：Music", v_pic="分部價值：Pictures", v_ets="分部價值：Entertainment", v_isso="分部價值：其他 I&SS", v_pai="分部價值：實體 AI 子列",
-    v_oth="分部價值：全部其他", sum="分部價值合計", disc="− 控股折價", nc="＋淨現金", inv="＋ SFG 16.40%", mi="− 非支配股東權益", eq="股權價值", tps="各情境目標價",
-    tp="加權目標價（日圓）", pai_ps="實體 AI 子列每股價值", dcf="整家 DCF 每股價值", cons="市場共識目標價", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
+    m_first="永續法 EV/NOPAT：遊戲", m_gns="採用倍數：遊戲", m_mus="永續法 EV/NOPAT：音樂", m_pic="永續法 EV/NOPAT：電影", m_ets="永續法 EV/NOPAT：娛樂科技", m_isso="同業 EV/NOPAT（影像感測", m_oth="資本化倍數",
+    v_gns="分部價值：Game", v_mus="分部價值：Music", v_pic="分部價值：Pictures", v_ets="分部價值：Entertainment", v_isso="分部價值：其他 I&SS", v_pai="分部價值（DCF）：實體 AI 子列",
+    v_oth="分部價值：全部其他", sum="分部價值合計", disc="− 控股折價", nc="＋淨現金", inv="＋ SFG 持股市值", mi="− 非支配股東權益", eq="股權價值", tps="各情境目標價",
+    tp="加權目標價（日圓）", pai_ps="實體 AI 子列每股價值", dcf="DCF 目標價（情境加權", sotw="分部加總目標價", impd="現價隱含的控股折價", dcfs="DCF 情境目標價（整家", sotp="分部加總每股價值（目標時點", cons="市場共識目標價", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
     gate="收支關卡：", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", pd2="期間：持有", wk="WACC／ke／g", pe="隱含前瞻 P/E", pe1="現價 ÷ 情境 B FY2027 EPS",
     pb="現價 ÷ 每股淨資產", pai1="實體 AI 子列占 FY2026", pai3="實體 AI 子列占 FY2030", pai2="實體 AI 子列占估值", paiw="實體 AI 子列價值由情境 C", tvb="實體 AI 子列 DCF 終值",
     tab0="分部表（情境 B）").items()}
@@ -100,20 +100,20 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['pai_ps']}", vv("pai_ps", "B", "n0"), ""],
                   [f"@Val!A{VR['dcf']}", vv("dcf", "B", "n0"), ""],
                   [il("px"), iv("px", "n0"), ["股價基準日 ", iv("px_date")]]],
-        "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。目標價為分部加總：遊戲占分部價值 ", f"@Val!C{TROWS[0]}|p0", "、音樂 ", f"@Val!C{TROWS[1]}|p0",
+        "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。目標價＝整家現金流折現 ", vv("dcf", "B", "n0"), " 與分部加總 ", vv("sotw", "B", "n0"), " 日圓各半：遊戲占分部價值 ", f"@Val!C{TROWS[0]}|p0", "、音樂 ", f"@Val!C{TROWS[1]}|p0",
                  "；實體 AI 子列只占 ", vv("pai2", "B", "p1"), "，評等不反映實體 AI 前景。只看保守情境為 ", vv("tps", "D", "n0"), " 日圓。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：遊戲、音樂等分部的永續法倍數（情境 B 遊戲 ", vv("m_gns", "C", "x1"), "、音樂 ", vv("m_mus", "C", "x1"), "）、控股折價（", iv("hold_disc", "p0"),
+        ["承重變數：遊戲的同業倍數與音樂的永續法倍數（情境 B 遊戲 ", vv("m_gns", "C", "x1"), "、音樂 ", vv("m_mus", "C", "x1"), "）、控股折價（", iv("hold_disc", "p0"),
          "）、其他影像感測業務的同業企業價值對稅後營業利益倍數中位數（", iv("evn_med", "x1"), "）與折現率（", f"@DCF!B{DK['wacc']}|p2", "）；實體 AI 子列不是承重項。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
-        ["估值：分部加總的加權目標價 ", vv("tp", "B", "n0"), " 日圓，對現價 ", iv("px", "n0"), " 日圓上檔 ", vv("up", "B", "sp1"), "，投資建議", vv("rec"),
-         "；整家折現現金流（對照）", vv("dcf", "B", "n0"), " 日圓；賣方平均目標價 ", iv("cons_tp", "n0"), " 日圓（決算前，只作對照）。"],
+        ["估值：整家現金流折現與分部加總各半的加權目標價 ", vv("tp", "B", "n0"), " 日圓，對現價 ", iv("px", "n0"), " 日圓上檔 ", vv("up", "B", "sp1"), "，投資建議", vv("rec"),
+         "；兩法分別為 ", vv("dcf", "B", "n0"), " 與 ", vv("sotw", "B", "n0"), " 日圓，現價隱含的控股折價 ", vv("impd", "B", "p0"), "；賣方平均目標價 ", iv("cons_tp", "n0"), " 日圓（只作對照）。"],
         ["多角化：實體 AI 子列（車用與工業用影像感測，推估）占 FY2026 營收 ", vv("pai1", "B", "p1"), "、占估值 ", vv("pai2", "B", "p1"), "，從保守到樂觀只差每股 ", vv("paiw", "B", "n0"),
          " 日圓；遊戲、音樂與其他影像感測合占分部價值大部分。"],
         ["盈利：FY2026 公司預測營收 ", f"@PL!F{B['rev']}|n0", " 十億日圓、營業利益 ", f"@PL!F{B['op']}|n0", "（利益率 ", f"@PL!F{B['opm']}|p1",
@@ -123,24 +123,25 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "範圍與多角化說明"},
     {"type": "note", "parts": ["@README!A7"]}]}
 
-valuation = {"id": "valuation", "title": "估值（分部加總）", "blocks": [
+valuation = {"id": "valuation", "title": "估值（整家現金流折現＋分部加總）", "blocks": [
     {"type": "bars", "title": "目標價與現價（日圓；豎線＝現價）", "fmt": "n0",
      "items": [{"label": f"@Val!A{VR['tp']}", "value": vv("tp"), "series": 0}, {"label": f"@Val!A{VR['dcf']}", "value": vv("dcf"), "series": 1},
+               {"label": f"@Val!A{VR['sotw']}", "value": vv("sotw"), "series": 1},
                {"label": f"@Val!A{VR['cons']}", "value": vv("cons"), "series": 1}],
      "ref": {"label": il("px"), "value": iv("px")}},
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
-     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("tp", "n0"), ("pai_ps", "n0"), ("dcf", "n0"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；遊戲、音樂、電影、娛樂科技的純業務同業不在收盤檔（報價日未取得），改用永續法倍數，屬假設。"]},
+     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("tp", "n0"), ("pai_ps", "n0"), ("dcf", "n0"), ("sotw", "n0"), ("impd", "p1"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；遊戲用四家遊戲公司的市場倍數；音樂、電影、娛樂科技缺同口徑同業，用永續法倍數，屬假設。"]},
     {"type": "table", "caption": "分部表（情境 B；十億日圓）", "head": [f"@Val!{c}{TH}" for c in "ABCDEF"],
      "rowgen": {"sheet": "Val", "rows": f"{TROWS[0]}-{TROWS[-1]}", "cols": ["A", "B", "C", "D", "E", "F"], "fmts": ["", "n0", "p1", "", "n2", "tag"]}},
     {"type": "table", "caption": "分部加總：三情境（十億日圓；每股為日圓）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['v_gns']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
     {"type": "table", "collapse": True, "summary": "展開：各分部倍數（三情境）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3"],
-     "rowgen": {"sheet": "Val", "rows": f"{VR['m_gns']}-{VR['m_oth']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"]}},
+     "rowgen": {"sheet": "Val", "rows": f"{VR['m_first']}-{VR['m_oth']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"]}},
     {"type": "table", "caption": "@Val!A" + str(VR["gate"]), "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3"],
      "rows": [[f"@Val!A{VR['gate']}", vv("gate", "B", "n0"), vv("gate", "C", "n0"), vv("gate", "D", "n0")]]},
-    {"type": "h3", "text": "折現率（實體 AI 子列與永續法倍數共用）"},
+    {"type": "h3", "text": "折現率（實體 AI 子列、整家 DCF 與永續法倍數共用）"},
     {"type": "kv", "items": [[f"@DCF!A{DK['ke']}", f"@DCF!B{DK['ke']}|p2"], [f"@DCF!A{DK['kd']}", f"@DCF!B{DK['kd']}|p2"], [f"@DCF!A{DK['wacc']}", f"@DCF!B{DK['wacc']}|p2"],
                              [f"@DCF!A{DK['pr']}", f"@DCF!B{DK['pr']}|p2"], [f"@DCF!A{DK['ronic']}", f"@DCF!B{DK['ronic']}|p2"], [f"@DCF!A{DK['g']}", f"@DCF!B{DK['g']}|p2"]]},
     {"type": "table", "caption": "實體 AI 子列 DCF 彙總（十億日圓）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
@@ -151,7 +152,7 @@ valuation = {"id": "valuation", "title": "估值（分部加總）", "blocks": [
     {"type": "table", "caption": "倍數與多角化比重", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pb", "n2"), ("pai1", "p1"), ("pai3", "p1"), ("pai2", "p1"), ("paiw", "n0"), ("tvb", "p1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：影像感測與相機同業企業價值倍數與 Sony 現行本益比", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("evn_omni", "evn_sunny", "evn_largan", "evn_lgi", "evn_q1", "evn_med", "evn_q3", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("evn_omni", "evn_sunny", "evn_largan", "evn_lgi", "evn_q1", "evn_med", "evn_q3", "evg_ntd", "evg_cap", "evg_ban", "evg_nex", "evg_q1", "evg_med", "evg_q3", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -231,8 +232,8 @@ MD = find(RE, "多角化說明", exact=False)
 RE_END = MD - 2
 recon = {"id": "recon", "title": "對帳：公司預測、共識、分部與線層級變數", "blocks": [
     {"type": "table", "caption": "@Recon!A1", "head": [f"@Recon!{c}2" for c in "ABCDE"],
-     "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, '整家 DCF 每股價值', exact=False)}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", ""],
-                "row_fmt": {str(find(RC, "加權目標價 vs 賣方平均目標價")): {c: "n0" for c in "BCD"}, str(find(RC, "整家 DCF 每股價值", exact=False)): {c: "n0" for c in "BCD"}}}},
+     "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, '現價隱含控股折價', exact=False)}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", ""],
+                "row_fmt": {str(find(RC, "加權目標價 vs 賣方平均目標價")): {c: "n0" for c in "BCD"}, str(find(RC, "整家 DCF vs 分部加總", exact=False)): {c: "n0" for c in "BCD"}}}},
     {"type": "table", "caption": "官方分部：實績與公司預測（十億日圓）", "head": [f"@Q!{c}2" for c in "ABCDEF"],
      "rowgen": {"sheet": "Q", "rows": f"{QS}-{QE}", "cols": ["A", "B", "C", "D", "E", "F"], "fmts": ["", "n1", "n1", "n1", "n1", "tag"]}},
     {"type": "note", "parts": [f"@Q!A{find(Q, '註：', exact=False)}"]},
@@ -253,7 +254,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "Sony Group 索尼", "ticker": "6758.T", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "遊戲、音樂、電影、娛樂科技與影像感測各分部的利益能否支持高於現價的分部加總價值；車用與工業用影像感測（實體 AI 子列）對結論有多重要",
+       "question": "遊戲、音樂、電影、娛樂科技與影像感測各分部的利益能否支持高於現價的價值；車用與工業用影像感測（實體 AI 子列）對結論有多重要",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：遊戲與音樂成長延續、手機感測器回升、車用份額達公司目標）"}, {"key": "B", "name": "情境 B（基準）"},
                      {"key": "C", "name": "情境 C（保守：主機與手機循環下行、車用份額流失）"}],
        "hero": hero,

@@ -34,7 +34,7 @@ B = PR["B"]
 STD = list("CDEFGHIJKL")   # FY2023 … FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到目標時點", ntm="目標時點 NTM EPS（4/12 × FY2027 ＋ 8/12 × FY2028；分割後）", cu="Comparable（未調整）：同業前瞻 P/E 中位數 × NTM EPS",
+VR = {k: find(V, t) for k, t in dict(dcfr="DCF 情境價值推到目標時點", ntm="目標時點 NTM EPS（FY2027 與 FY2028 依天數加權；分割後）", cu="Comparable（未調整）：同業本益比中位數 × 本業 EPS ＋ 每股淨現金",
                                        ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", tp="加權目標價（日圓，分割後）",
                                        dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權，進加權）", px="現價（In 頁 px，分割調整後）", up="上檔空間", rt="估值評等（只看上檔空間）",
                                        gate="收支關卡：FY2026–FY2030 自由現金流扣股利合計（¥B；情境 A／B／C）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）",
@@ -79,10 +79,10 @@ def main_tor(side, rs):
     return dict(TOR, title=f"加權目標價相對基準：輸入取{side}值（沒有變動達兩位數百分比的案例；列出影響最大的六項）", rows=",".join(map(str, top(rs))))
 sens_blocks = [main_tor("低", lo), main_tor("高", hi),
                {"type": "note", "parts": ["@Sens!A1"]},
-               {"type": "note", "parts": ["單一參數一次只動一個，其餘不變、整本重算；所有單一參數案例的估值評等都維持基準評等，只有「只看情境 C」一案跨級。情境權重與終值替代法見下圖。"]},
+               {"type": "note", "parts": ["單一參數一次只動一個，其餘不變、整本重算；各案評等見下方全部案例表。情境權重、終值替代法與其他作法見下圖。"]},
                {"type": "kv", "items": [["@Sens!A6", "@Sens!D6|n0"], ["@Sens!A7", "@Sens!D7"], ["@Sens!A3", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法與其他作法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in rs if r not in shown]
@@ -100,7 +100,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n0"), ""],
                   [il("px"), iv("px", "n0"), ["現價日 ", iv("px_date")]]],
         "note": ["估值評等", vv("rt"), "；收支關卡", vv("gj"), "（情境 B 自由現金流扣股利 FY2026–FY2030 合計 ", vv("gate", "C", "n0"),
-                 " 十億日圓）。DCF 低於現價、同業倍數法略高；實體 AI 只占營收一小部分。股價與每股數字皆為一股分五股後的口徑。"]}
+                 " 十億日圓）。DCF 低於現價、同業倍數法（另計淨現金）大致等於現價；實體 AI 只占營收一小部分。股價與每股數字皆為一股分五股後的口徑。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "theme", "title": "合併營收依國內／海外堆疊（十億日圓）與營業利益率：FY2023–FY2032（情境 B）", "x": f"@PL!C{B['hdr']}:L{B['hdr']}", "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.3,
@@ -151,7 +151,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因、期間與隱含倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("dsh", "p1"), ("pd1", "n2"), ("pd2", "n2"), ("pe", "x1"), ("pe2", "n2"), ("cash", "n0"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_cgnx", "pe_omron", "pe_hexa", "pe_novt", "pe_smc", "pe_fanuc", "pe_med", "pe_vm", "pe_fa", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_cgnx", "pe_omron", "pe_hexa", "pe_novt", "pe_smc", "pe_fanuc", "pe_med", "pe_x", "pe_alt", "pe_vm", "pe_fa", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": PH,
      "rows": prm((("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0")))}]}
 
@@ -214,7 +214,7 @@ drivers = {"id": "drivers", "title": "驅動因子：國內＋海外（當地貨
     {"type": "h3", "text": "三、全公司（損益下半段、現金流、折現、股數）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": PH,
      "rows": prm((("nonop", "n1"), ("tax_r", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"),
-                  ("wacc_adj", "p1"), ("inv_k", "p0"), ("dps_tgt", "n0"), ("w_dcf", "p0")))},
+                  ("wacc_adj", "p1"), ("inv_k", "p0"), ("dps_tgt", "n0"), ("w_dcf", "p0"), ("y_nc", "p1"), ("nc_na", "p0")))},
     {"type": "table", "collapse": True, "summary": "展開：股票分割、股數與資產負債表（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("split_r", "n0"), ("sh_iss", "n3"), ("sh_trs", "n3"), ("sh_v", "n2"), ("sh_26", "n2"), ("cash_v", "n1"), ("inv_v", "n1"),
                                                                    ("debt_v", "n1"), ("stub_frac", "n2"), ("stub_div", "n1"), ("dps_26", "n0"), ("pay_r", "p0"))]}]}

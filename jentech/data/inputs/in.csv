@@ -19,9 +19,9 @@ ytd_oi,7.994647,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損�
 ytd_pbt,8.210396,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：稅前淨利 1–9 月累計 8,210,396 千元",,1–3Q26 稅前淨利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
 ytd_ni,6.607391,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：母公司業主淨利 1–9 月累計 6,607,391 千元",,1–3Q26 歸屬母公司淨利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
 ytd_eps,45.03,NT$,Verified,,,公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：基本每股盈餘 1–9 月累計 45.03 元（稀釋 44.96）,,1–3Q26 基本 EPS（財報累計）,3Q26 基本 EPS 19.70,source
-q_gm,0.49,%,Assumed,0.47,0.51,2Q26 46.81%、3Q26 49.97%（實績，公開資訊觀測站）；v0.2.6 不改 4Q 假設（只滾實績）,,4Q26 毛利率,https://money.udn.com/money/amp/story/5607/9786948：大和估 3Q26 毛利率約 51%、營益率至 42%（Interested-party）,source2
-q_opx,0.085,%,Derived,0.08,0.09,1Q26 9.8%、2Q26 9.0%（HiStock：毛利 − 營業利益）；3Q26 實績 12.6%（公開資訊觀測站；v0.2.6 不改 4Q 假設，見 README）,,4Q26 營業費用 ÷ 營收,營收放大、費用率下降（Assumed）,
-q4g,0.1,%,Interested-party,0.03,0.15,https://money.udn.com/money/amp/story/5607/9802684：本國投顧估 4Q26 季增約 10%；v0.2.6 不改,,4Q26 營收季增（對 3Q26 財報營收）,VR 均熱片 4Q 月出貨 50–60 萬片（工商時報 2026-08-07）；10 月營收 30.73 億（TechNews 2026-11-06）× 3＝92.19 億，較 4Q26 模型營收低約 12%（Q 頁檢查列）,source
+q_gm,0.5,%,Assumed,0.48,0.515,與 3Q26 實績 49.97%（公開資訊觀測站）持平；2Q26 46.81%,,4Q26 毛利率,經濟日報 2026-10-01（大和）：大和估 3Q26 毛利率約 51%、營益率至 42%（Interested-party）,source2
+q_opx,0.08,%,Derived,0.075,0.09,3Q26 營業費用 11.95 億扣限制員工權利新股費用約 4.5 億＝7.45 億，占營收 7.8%；2Q26 9.0%、1Q26 9.8%,,4Q26 營業費用 ÷ 營收,不含限制員工權利新股費用（另列 rsa_q4）；前版 8.5% 沒有計入這筆費用,
+q4g,0.055,%,Derived,0.015,0.11,經濟日報 2026-10-08：本國投顧估 4Q26 季增約 10%；v0.2.6 不改,,4Q26 營收季增（對 3Q26 財報營收）,低＝12 月 31 億、高＝12 月 40 億。前版為本國投顧估季增約 10%（經濟日報 2026-10-08），需要 12 月做到 39 億,source
 q_nop,0.08,NT$B,Derived,-0.1,0.2,1Q26 +0.079、2Q26 +0.092（HiStock：稅前 − 營業利益）；3Q26 +0.045（公開資訊觀測站）,,4Q26 業外收益,FY2025 −0.37～+0.24（匯兌）,
 q_nir,0.805,%,Derived,0.78,0.82,1H26：歸母淨利 37.16 ÷ 稅前 46.16＝0.805（stockanalysis、HiStock）；3Q26 28.91 ÷ 35.94＝0.804（公開資訊觀測站）,,4Q26 歸屬母公司淨利 ÷ 稅前,FY2025：52.77 ÷ 66.07＝0.799,
 q_sh,=3.716/25.33,十億股,Derived,,,1H26 歸母淨利 37.16 億 ÷ EPS 25.33（HiStock）,,1H26 加權股數（十億股；EPS 換算）,https://stockanalysis.com/quote/tpe/3653/：流通股數 146.73 百萬股,source2
@@ -43,8 +43,12 @@ ld_g27,1.47,%,Interested-party,,,https://money.udn.com/money/amp/story/5607/9802
 px,3705,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,"v0.2.7 為 2026-11-13 收盤 5,345；v0.2.6 為 2026-11-05 收盤 5,805；v0.2.3 為 2026-11-04 收盤 6,450（Yahoo Finance 日線收盤）；v0.2.2 為 2026-10-22 收盤 6,070（財報狗）",
 pe_ttm,136.99,x,Interested-party,,,https://statementdog.com/analysis/3653,,近 12 月 P/E（財報狗，10-22）,近 4 季 EPS 44.31,source
 fpe,59.27,x,Interested-party,,,https://stockanalysis.com/quote/tpe/3653/,,"前瞻 P/E（stockanalysis，2026-08-27 價格 5,645）",較新的前瞻 P/E：未找到（頁面快取）,source
-cons_feps,=0.2*cons_eps26+0.8*fs_eps27,NT$,Derived,,,stockanalysis FY2026 69.96（10-22）、FactSet FY2027 中位數 117.18（05-22，較舊）,,共識前瞻 12 月 EPS（≈ 0.2 × 共識 FY2026＋0.8 × FactSet FY2027）,共識前瞻 EPS 的直接數字：未找到；大和稱其 2027–28 EPS 高於 Bloomberg 共識 14–21%,
+cons_feps,154.1945,NT$,Interested-party,,,stockanalysis 預測頁（分析師共識平均；S&P Global），頁面 2026-10-22（第三季財報前）：本年度 69.96、下年度 156.06；自 2026-12-23 起 12 個月加權（本年度 0.26 個月）；https://stockanalysis.com/quote/tpe/3653/forecast/,,共識前瞻 12 月 EPS（2026-10-22 頁面）,理財周刊 2026-08-05 轉述 123.83；FactSet 中位數 117.18（05-22，較舊）,
 cons_tp,7204,NT$,Interested-party,,,"https://stockanalysis.com/quote/tpe/3653/forecast/：11 位分析師平均 7,204、中位數 7,300、區間 4,500–10,000（頁面 2026-10-22）",,市場共識目標價（賣方平均）,"大和 10,000（2026-10-01）；FactSet 中位數 4,920（2026-05-22，較舊）",source
+rsa_q3,0.45,NT$B,Interested-party,,,口袋學堂 2026-12-08（https://www.pocket.tw/school/articles/article-mxecqwr1/ ）轉述公司：第三季限制員工權利新股費用約 4.5 億元，多數列在營業費用,,3Q26 營業費用內的限制員工權利新股費用,含在 3Q26 財報營業費用 11.95 億內；新股 471 千股於 2026-08-12 給與（財報附註六(十二)）,
+rsa_q4,0.77,NT$B,Interested-party,0.6,0.9,口袋學堂 2026-12-08（https://www.pocket.tw/school/articles/article-mxecqwr1/ ）轉述公司：公司估第四季相關費用約 7.7 億元,,4Q26 限制員工權利新股費用（公司估計）,—,
+rsa_27,1.2,NT$B,Assumed,0.6,1.8,"471 千股 × 給與前後股價約 5,600 元 ≈ 26 億，扣 2026 年下半年 12.2 億，剩約 14 億；假設大多在 2027 年認列",,2027 年限制員工權利新股費用,攤銷年限：未找到；低＝大半在 2026 年認完、高＝另有新一輪給與,
+rsa_28,0.2,NT$B,Assumed,0.0,0.8,同上，剩餘部分,,2028 年限制員工權利新股費用,2029 年起假設為 0（未假設新一輪給與）,
 nim_avg,=PL!G42*0.8,%,Assumed,,,工作單 2026-10-25：找不到十年平均時用最後一年 × 0.8；本值＝情境 C FY2029 淨利率 × 0.8（公式於建置時連結）,,十年平均淨利率替代值（2016–2020 營收與淨利未找到；依工作單以情境最後一年 × 0.8）,參考：FY2021–25 五年平均 21.6%（stockanalysis：13.6%、21.7%、19.1%、24.0%、26.0%）,value
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,

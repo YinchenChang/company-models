@@ -173,6 +173,8 @@ CONFIG["obs"] = [
  "2027 A 營業利益對一般 DRAM 收入最敏感（±20% → ±13.0%），NAND ±30% → ±9.0%、HBM ±30% → ±6.0%；折現率 ±1pt 使加權目標價 −6.2%／+8.6%。下一個檢驗事件是 3Q26 財報（2026-10 下旬，日期未確認）的 DRAM 價格與 2027 年 HBM 供貨協議。"]   # 重點觀察（與 README.md 相同文字）
 
 # v0.6（2026-10-29）：滾入 2026Q3 實績（2026-10-28 公布）與 4Q 指引
+# (d) 前瞻年度：DCF 推到 2027-12-31，同業法同一時點的未來 12 個月＝2028 年（前版 2/12 × 2027＋10/12 × 2028 是 10 月時點；只影響對照用的前瞻 EPS，目標價用 2028 年底每股淨值不變）
+CONFIG["tp"]["fwd_w"] = ("0/12", "12/12"); CONFIG["tp"]["fwd_note"] = "目標時點 2027-12 的未來 12 個月＝2028 年（會計年度＝日曆年）"
 CONFIG["version"] = "v0.6"
 CONFIG["readme_extra"] = CONFIG["readme_extra"] + ["v0.6（2026-10-29）：滾入 2026Q3 實績（營收 104.616、營業利益 83.334、淨利 39.776 兆；業外淨損 32.6 兆＝匯兌損失 11.6＋投資資產評價損失 22.9−其他淨收益 1.9）；4Q DRAM 位元季增改為公司指引中 20% 段（原 5%）、NAND 中個位數；資產負債錨點移到 9-30（淨現金 98.7 兆為公司數字；權益、股數為推估，假設 40 兆買回於 3Q 執行完畢）；4Q 股東回饋改為 10-28 決議的買回 20 兆與 3Q 每股 20,000 韓元股利；2027 每股股利改為 FY2026 年度股利下限 22,050 韓元（6-K：全年現金股利 30 兆以上）。結果：2027 EPS（A）550,036 → 617,759（+12.3%）、加權目標價 3,087,845 → 3,408,692（+10.4%）。3Q 資產負債表待季報後校正。"]
 CONFIG["obs"] = [
@@ -454,3 +456,83 @@ CONFIG["date"] = "2026-11-21"
 CONFIG["v13_ver"] = ("v0.7.9（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線收盤）；共識、rf、預測匯率與模型假設不變。上一版（v0.7.8，2026-11-16）：" + CONFIG["v13_ver"])
 CONFIG["a1_note"] = CONFIG["a1_note"] + "；v0.7.9（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）"
 CONFIG["readme_tail"] = CONFIG["readme_tail"] + ["v0.7.9：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；現價 1,216,000 → 1,113,000"]
+
+# v0.8（2026-12-24）：NAND 合約價改用 TrendForce 2026-11-19 下修、買回均價不再等於現價、9 月 30 日資產負債表（見 README.md v0.8）
+# 覆寫值放在 skhynix/data/inputs/override.csv（上游 Siliconomics v0.24 的 NAND 路徑尚未更新；上游更新後刪掉該檔的 nq 各列即可）
+import csv as _csv
+def _num(s):
+    if s == "": return None
+    if s.startswith("="): return s
+    return float(s)
+_OV = {r["name"]: r for r in _csv.DictReader(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "inputs", "override.csv"), encoding="utf-8", newline=""))}
+import market as _MKT   # 共用市場層（只在本次建置的記憶體內改 In 頁的 NAND 季價輸入，不改檔案）
+for _k, _r in _OV.items():
+    if _k.startswith("nq"):
+        _MKT._V[_k].update(lo=_num(_r["low"]), base=_num(_r["value"]), hi=_num(_r["high"]), tag=_r["tag"], src=_r["source"])
+_i = next(j for j, x in enumerate(CONFIG["inputs"]) if x[0] == "bb_px")
+_b = _OV["bb_px"]
+CONFIG["inputs"][_i] = ("bb_px", "未來買回均價（2027 年起）", "KRW", _b["low"], _b["value"], _b["high"], _b["tag"], _b["source"])
+# 9 月 30 日資產負債表（季度報表，現金、借款與公司新聞稿一致）
+_S9 = "2026-09-30 季度資產負債表（https://stockanalysis.com/quote/krx/000660/financials/balance-sheet/?p=quarterly，2026-12-24 讀取，百萬韓元）"
+_f8 = CONFIG["dcf"]["fd"]
+_f8["lease"] = ("=(1862.814+465.357)/1000", "Verified", _S9 + "：Long-Term Leases 1,862,814＋Current Portion of Leases 465,357", "同表 Total Debt 18,127,761 扣掉租賃＝15.8 兆，與公司公布的借款相同，所以租賃不含在借款內")
+_f8["mi"] = (0.592642, "Verified", _S9 + "：Minority Interest 592,642", "—")
+_f8["inv"] = (0, "Assumed", "鎧俠持股未計入：海力士間接持有約 14.1%（https://www.mt.co.kr/industry/2026/11/20/2026112016350353841），以 2026-12-18 收盤 9,623 日圓計約 19 兆韓元；同表長期投資合計 88.7 兆，其餘組成未查到", "偏保守（計入 19 兆的試算見 README v0.8）")
+CONFIG["dcf"]["nc_bs"] = "114.5+inv_k*inv_v-15.8-lease_v-mi_v"  # 鎧俠持股已計入淨現金與投資，核對式同步
+CONFIG["dcf"]["nc_bs_note"] = "2026-09-30：現金 114.5 ＋ 鎧俠持股（In 頁 inv_v）− 借款 15.8 − 租賃 2.33 − 少數股權 0.59（" + _S9 + "）"
+_d8 = CONFIG["dcf"]["stub"]["div"]
+CONFIG["dcf"]["stub"] = dict(CONFIG["dcf"]["stub"], bs_src="公司第三季新聞稿：現金 114.5 兆、借款 15.8 兆；租賃、少數股權為 " + _S9,
+    div=("=div_0+bb_0", "Derived", "＝In 頁 div_0（第三季股利每股 20,000 韓元，第四季支付）＋ bb_0（10 月決議的 20 兆買回＋ 40 兆買回中 10 月才付款的約 9.0 兆）",
+         "前版假設 40 兆買回在第三季全部付清，少扣約 9.0 兆；庫藏股金額顯示 9-30 以前只付了約 31.0 兆"))
+for _j, _x in enumerate(CONFIG["inputs"]):
+    if _x[0] == "eq_last": CONFIG["inputs"][_j] = (_x[0], "最後實績季末權益（2026-09-30）", _x[2], None, 308.494939, None, "Verified", _S9)
+    if _x[0] == "bb_0": CONFIG["inputs"][_j] = (_x[0], "基準年其餘買回（9-30 以後付款）", _x[2], None, "=20+40-(31.069123-0.092746)", None, "Derived", _x[7])
+_o3 = "待校正：3Q 季報（權益、股數為推估；8 月 40 兆買回依新聞稿於 10-28 前一週完成，本模型假設 3Q 執行完畢）公布後更新"
+assert _o3 in CONFIG["obs_tpl"][3]
+CONFIG["obs_tpl"][3] = CONFIG["obs_tpl"][3].replace(_o3, "9 月 30 日資產負債表已換入（權益 308.5 兆、40 兆買回中約 9.0 兆在 10 月付款）；待更新的是鎧俠持股的評價損益與 20 兆買回的執行進度")
+
+# ---- v0.8 第二輪（2026-12-24，獨立檢查後同版修正；依據見 README.md 最上節）----
+# (a) 收斂期營業利益：淨利率由最後明確年線性收斂到十年平均，利息占比也應同步收斂；原樣板每年都扣「ncy × 最後明確年年底淨現金」，
+#     十年平均淨利率裡幾乎沒有這筆利息，等於多扣一次。改為扣「仍留在淨利率裡的業外淨收益」：
+#     第 k 年扣率＝（1 − k/3）× 最後明確年業外淨收益占營收 ＋ k/3 × 近三年實績業外淨收益占營收（2023–2025；負值以 0 計）。
+#     只在本公司建置時改寫 DCF 頁公式，不改共用樣板 tools/memory_model/build.py。
+import re as _re
+import fcff_dcf as _FD
+_NOPH = "MAX(0,(-3.927503/32.765719+0.418031/66.19296+3.259233/97.146675)/3)"   # 2023–2025 年（稅前利益 − 營業利益）÷ 營收，數字同 PL 頁第 14、6 列（PL 頁在 Coord 試算時不存在，所以直接寫數字）
+_wd0 = _FD.write_detail
+def _write_detail(ws, r0, paths, years, frac0, **kw):
+    out = []
+    for p in paths:
+        p = dict(p); eb = dict(p["ebit"]); y9 = 2029
+        for y in (2030, 2031, 2032):
+            m = _re.fullmatch(r"=(\w+)!([A-Z]+)(\d+)/\(1-tax\)-ncy\*\1!([A-Z]+)(\d+)", eb[y]); assert m, eb[y]
+            sh, c, rn, c9, _ = m.groups(); k = y - 2029
+            op9 = str(eb[y9]).lstrip("="); rv9 = str(p["rev"][y9]).lstrip("="); rv = str(p["rev"][y]).lstrip("=")
+            eb[y] = (f"={sh}!{c}{rn}/(1-tax)-{rv}*((1-{k}/3)*({sh}!{c9}{rn}/(1-tax)-{op9})/{rv9}+{k}/3*{_NOPH})")
+        p["ebit"] = eb; p["ebit_note"] = "2030 起＝淨利 ÷（1 − tax）− 仍留在淨利率內的業外淨收益（占比由 2029 線性收斂到近三年實績平均，負值以 0 計）"
+        out.append(p)
+    if isinstance(ws["A2"].value, str):
+        ws["A2"] = _re.sub(r"EBIT＝淨利 ÷（1 − tax）− ncy × \S+ 年底淨現金（與 Y 頁淨利同一稅率、同一利息口徑；", "EBIT＝淨利 ÷（1 − tax）− 仍留在淨利率內的業外淨收益（占營收比由 2029 線性收斂到近三年實績平均，負值以 0 計；2023–2025 年，同 PL 頁第 14 列 ÷ 第 6 列；", ws["A2"].value)
+    return _wd0(ws, r0, out, years, frac0, **kw)
+_FD.write_detail = _write_detail
+# (b) 韓元匯率：上游 fx_krw 1,420（第二季水準）→ 1,336（2026-12-23 收盤；10 月中以來都在 1,320–1,363）。合約價是美元報價，
+#     第四季起的 DRAM、NAND 韓元售價同乘 1,336 ÷ 1,423（第三季平均）；Path 頁因此是韓元口徑的價格指數。
+_FXS = "Yahoo Finance 2026-12-23 收盤 1,336.33（markets/prices/closes_latest.csv）；10 月中到 12 月都在 1,320–1,363。前版 1,420 是第二季水準"
+_FX3 = "第三季平均 1,423（現代汽車第三季法說，https://www.viva100.com/article/20261029501152）"
+_i = next(j for j, x in enumerate(CONFIG["inputs"]) if x[0] == "fx"); _x = CONFIG["inputs"][_i]
+CONFIG["inputs"][_i] = ("fx", "美元兌韓元（2026 年第四季起）", _x[2], 1250, 1336, 1423, "Assumed", _FXS + "；預測期沿用現價是假設。高值＝" + _FX3 + "；低值 1,250 為 1,200 元台可能性的壓力值")
+for _k in ("cq_7", "nq_7"):
+    _r = _MKT._V[_k]; _f = lambda s: None if s is None else (f"=(1+({str(s).lstrip('=')}))*fx/1423-1")
+    _r.update(lo=_f(_r["lo"]), base=_f(_r["base"]), hi=_f(_r["hi"]), src=("一般 DRAM 美元合約價季增 12.5%（TrendForce 4Q26 +10–15%）" if _k == "cq_7" else str(_r["src"])) + "。再乘 fx ÷ " + _FX3 + "，換成韓元口徑")
+# (c) 鎧俠持股：間接 14.19%（77.4 百萬股，1 拆 3 後 232.2 百萬股）以市值計入非營業投資（docs/plan/個股DCF標準規格.md 第 3a 節：上市權益投資計入）；第四季評價損失同步進 nonop_q（in.csv）
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "tools", "weekly_px"))
+import hook as _hk
+_kpx, _kd = _hk.latest("285A.T"); _kk = _hk.latest("KRW=X")[0]; _kj = _hk.latest("JPY=X")[0]
+_f8["inv"] = (f"=232.2*{_kpx:g}*({_kk:g}/{_kj:g})/1000000", "Derived", f"鎧俠持股：貝恩特殊目的公司 77.4 百萬股、14.19%（https://en.edaily.co.kr/news/eda202608115365/），1 拆 3 後 232.2 百萬股 × {_kd} 收盤 {_kpx:g} 日圓 × 韓元／日圓。海力士經可轉換公司債間接持有，2018 年成本 3,950 億日圓；未扣出售稅負",
+               "可轉債轉換原定 12 月 4 日完成，是否完成未查到；季度表的長期投資合計 88.7 兆，其餘組成未查到、不計")
+CONFIG["version"] = "v0.8"
+CONFIG["date"] = "2026-12-24"
+_N = "(1) NAND 合約價改用 TrendForce 2026 年 11 月 19 日的下修：第四季季增 17.5% → 10.5%（區間 8–13%），2027 年四季由 +5%／+2%／−10%／−20% 改為 −2.5%／−2.5%／−7.5%／−12.5%（第四季比前一年低 23.1%；TrendForce 逐季區間的中點）；樂觀情境 2027 年第一季 +3% → 0%，保守情境全年 −25%。上游 Siliconomics 尚未更新，先在本公司覆寫。(2) 未來買回股票的均價由現價改為現價 × 1.15：前版等於假設股價三年不漲，和本模型自己的目標價矛盾，使註銷股數與每股淨值偏高。(3) 40 兆韓元買回的註銷股數改用公司公布的 23.693 百萬股（原推估 24.07）。(4) 9 月 30 日資產負債表改用實際數字：權益 308.5 兆（原推估 302.6）；庫藏股金額顯示 40 兆買回在 9 月底前只付約 31.0 兆，其餘 9.0 兆在 10 月付款，前版漏扣；租賃 2.33 兆、少數股權 0.59 兆。(第二輪檢查，同版修正) 收斂期營業利益：前版 2030–2032 年每年都扣 2029 年底淨現金的利息，但目標淨利率是十年平均、裡面幾乎沒有這筆利息，等於多扣；改為只扣仍留在淨利率裡的業外淨收益。匯率：韓元由 1,420 改 1,336（12 月 23 日收盤；第三季平均 1,423），第四季起的美元合約價換成韓元，同步下修。NAND 2027 年各季改用 TrendForce 逐季區間的中點（−2.5%／−2.5%／−7.5%／−12.5%）。鎧俠間接持股 14.19% 以市值計入淨現金，第四季評價損失約 15.6 兆同步計入淨利與淨值。"
+CONFIG["v13_ver"] = "v0.8（2026-12-24）：" + _N + "上一版（v0.7.9，2026-11-21）：" + CONFIG["v13_ver"]
+CONFIG["a1_note"] = CONFIG["a1_note"] + "；v0.8（2026-12-24）：NAND 價格路徑下修、買回均價改現價 × 1.15、9 月 30 日資產負債表"
+CONFIG["readme_tail"] = CONFIG["readme_tail"] + ["v0.8：" + _N]

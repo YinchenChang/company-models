@@ -81,7 +81,7 @@ sens_blocks = [main_tor("低", lo), main_tor("高", hi),
                {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "kv", "items": [["@Sens!A2", "@Sens!B2|n0"], ["@Sens!C2", "@Sens!D2|n0"], ["@Sens!A4", "@Sens!D4"], ["@Sens!A3", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、單一估值方法、折現率加兩個百分點、終值替代法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -131,7 +131,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n0"), ("cmp", "n0"), ("tp", "n0"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數皆換算至與現價同一天的收盤；收盤檔沒有的同業（如 SMC）報價日未取得，未納入。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數皆換算至與現價同一天的收盤；沒有可比的上市半導體搬運同業。"]},
     {"type": "table", "caption": "情境目標價（日圓）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
     {"type": "h3", "text": "DCF 折現率"},
@@ -146,7 +146,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_yask", "pe_nab", "pe_kion", "pe_auto", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_fanuc", "pe_yask", "pe_nab", "pe_kion", "pe_auto", "pe_smc", "pe_med", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0"))]}]}
 
@@ -204,13 +204,13 @@ drivers = {"id": "drivers", "title": "驅動因子：半導體循環（電子）
                ("lease_v", "n1"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))]},
     {"type": "table", "collapse": True, "summary": "展開：FY2025 實績與 FY2026 公司指引（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ([f"a25_{k}" for k, _ in IND] + [f"a9_{k}" for k, _ in IND] +
-                                                                  ["a9_rev", "g26_rev", "g26_gp", "g26_sga", "g26_op", "g26_pbt", "g26_ni", "g26_eps", "g26_ord", "da_26", "cx_26", "dps_26", "eq_26", "pay"])]}]}
+                                                                  ["a9_rev", "g26_rev", "g26_gp", "g26_sga", "g26_op", "g26_pbt", "g26_ni", "g26_eps", "g26_ord", "o9_el", "bl_9", "r3_q", "bb_sh", "bb_cap", "da_26", "cx_26", "dps_26", "eq_26", "pay"])]}]}
 
 RE = wb["對帳"]
 QS = find(Q, "Daifuku（日本本體）營收"); QE = find(Q, "檢查：分部合計", exact=False)
 recon = {"id": "recon", "title": "對帳：公司指引、共識、官方分部與線層級變數", "blocks": [
     {"type": "table", "caption": "@Recon!A1", "head": [f"@Recon!{c}2" for c in "ABCDE"],
-     "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, 'FY2026 訂單指引中值', exact=False)}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", ""],
+     "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, '電子：FY2027 營收 vs', exact=False)}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", ""],
                 "row_fmt": {str(find(RC, "FY2027 EPS（模型 B）", exact=False)): {c: "n0" for c in "BCD"}, str(find(RC, "FY2026 EPS")): {c: "n1" for c in "BCD"}, str(find(RC, "FY2026 訂單指引中值", exact=False)): {c: "n2" for c in "BCD"}, str(find(RC, "加權目標價 vs 賣方平均目標價")): {c: "n0" for c in "BCD"}}}},
     {"type": "table", "caption": "官方報告分部（公司別，外部客戶營收，九個月累計，十億日圓）與分部對帳", "head": [f"@Q!{c}2" for c in "ABCD"],
      "rowgen": {"sheet": "Q", "rows": f"{QS}-{QE}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n3", "n3", "tag"]}},

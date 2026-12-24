@@ -5,6 +5,9 @@
 # 口徑：歸屬母公司淨利（中國企業會計準則）。每 GW PCB 金額讀 Siliconomics（行業變數單一來源）；滬電份額、產能、毛利率在本模型。
 # FY2030–FY2032 為收斂法（上游只到 2029）；目標價＝DCF 與 Comparable 加權（Val 第 0 節）。
 import sys, os, glob
+VNOTE = ("(1) 三個情境自 2027 年起分開：樂觀的份額、價格、毛利率改善取高值，保守取低值（前版 2027、2028 年三情境相同，保守 2029 年還高於基準）；"
+         "(2) 2027 年 AI 毛利率額外改善 +3 → +1.5 個百分點（全公司毛利率約 44%，在 2026 全年約 42% 與下半年約 46% 之間）；(3) 費用隨營收成長的比例 0.8 → 0.9（公司前三季實績）；"
+         "(4) 四家同業與本公司的前瞻每股盈餘改用第三季財報後的共識；(5) 敏感度基準由情境 A 改為情境 B；(6) 市場目標價更新。價格指數仍借用勝宏模型，公司沒有揭露價格")
 import openpyxl
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "siliconomics"))
 import reader as SIL   # Siliconomics 快照（行業變數單一來源）
@@ -125,9 +128,9 @@ for y, v in ((27, (0.0, 0.08, 0.15)), (28, (0.0, 0.08, 0.15)), (29, (0.0, 0.06, 
 
 sec("E. 毛利率")
 inp("d_ai", "AI 相關（高速交換器、AI 伺服器）毛利率高於其他營收的幅度", "pt", 0.08, 0.12, 0.16, "Assumed", "部門別毛利率：企業通訊（資料通訊）接近 40%（市值風雲 2026-03-31，經新浪）；PCB 整體 36.91%（華金證券 2026-03-29）；汽車板毛利率未揭露：未找到", "1H26 PCB 毛利率 40.52%（+4.06pt）（公司半年報）")
-for y, v in ((27, (0.0, 0.03, 0.05)), (28, (-0.01, 0.03, 0.05)), (29, (-0.02, 0.03, 0.05))):
+for y, v in ((27, (0.0, 0.015, 0.03)), (28, (-0.01, 0.03, 0.05)), (29, (-0.02, 0.03, 0.05))):
     inp(f"gmu_{y}", f"AI 相關毛利率額外改善 20{y}（FY2026 下半年組合延續；不含價格）", "pt", *v, "Assumed",
-        "毛利率：1Q26 35.6%、2Q26 38.2%、3Q26 46.4%（stockanalysis 季報：毛利 2,214／2,857／4,427 ÷ 營收 6,214／7,475／9,536 百萬元）；FY2026 平均約 42%，下半年水準高於全年校準值" if y == 27 else "同上",
+        "毛利率：1Q26 35.6%、2Q26 38.2%、3Q26 46.4%（stockanalysis 季報：毛利 2,214／2,857／4,427 ÷ 營收 6,214／7,475／9,536 百萬元）；FY2026 平均約 42%、下半年約 45.7%；2027 年基準 +1.5 個百分點使全公司毛利率約 44%，在兩者中間（東吳證券 2026-10-27 預估 44.1%，Interested-party，只作對照）；高值 +3 點約等於下半年水準延續（v0.2，2026-12-24；原基準 +3、高 +5）" if y == 27 else "同上",
         "下行風險：新廠爬坡折舊、原料（銅箔、玻纖布）上漲；華安證券預估毛利率 2026–28 年 36.9%／37.1%／37.3%（Interested-party，只作 Recon）" if y == 27 else "—")
 
 sec("F. FY2026 錨點（1Q–3Q26 實績＋4Q26 假設；3Q26 季報 2026-10-27 公布）")
@@ -142,7 +145,7 @@ inp("sh_1h", "1H26 加權股數（十億股）", "十億股", None, "=(1.242+1.6
 inp("sh_h2", "下半年股數（2026-09-30 股本＋9-30 行權、10-08 交收；十億股）", "十億股", None, "=1.928555322+0.002020738", None, "Verified", "滬電 2026 年第三季度報告（官方 PDF，Gemini 留存） p.4–5：股本 1,928,555,322 股＋2026-09-30 自主行權 2,020,738 股（10-08 交收，未含在 9-30 股本）", "3Q26 加權股數 1,924 百萬股（stockanalysis 季報）")
 
 sec("G. 營業費用、業外、稅與股數（FY2027 起）")
-inp("phi", "營業費用成長對營收成長的彈性", "x", 0.6, 0.8, 1.0, "Assumed", "前三季營業費用（銷管＋研發）24.09 億、年增 64%；營收 +71.9%（stockanalysis 季報）→ 彈性約 0.9", "研發年增約八成（公司）")
+inp("phi", "營業費用成長對營收成長的彈性", "x", 0.8, 0.9, 1.0, "Assumed", "前三季營業費用（銷管＋研發）24.09 億、年增 64%；營收 +71.9%（stockanalysis 季報）→ 彈性約 0.9", "研發年增約八成（公司）")
 inp("opx_adj", "營業費用額外占營收比（Sens 用；基準 0）", "pt", -0.01, 0.0, 0.01, "Assumed", "無", "Sens 用 ±1 個百分點")
 inp("nop_f", "營業外與財務淨額（每年）", "RMB B", -1.5, -0.8, 0.0, "Assumed", "前三季 −0.60 十億元（stockanalysis 季報）；借款 94.3 億元（9/30）且擴產持續舉債", "匯兌、公允價值變動不外推")
 inp("nir_f", "歸屬母公司淨利 ÷ 稅前（FY2027 起）", "%", 0.86, 0.88, 0.90, "Derived", "同 q_nir（前三季 0.881）", "—")
@@ -168,9 +171,9 @@ for j, y in enumerate((26, 27, 28)):
 sec("I. 價格與估值")
 inp("px", "股價（2026-10-22 收盤，深交所 A 股）", "RMB", None, 106.96, None, "Interested-party", "stockanalysis（2026-10-22 收盤 106.96；與勝宏模型同業列同日）", "之後由後處理換到 11-20 收盤錨點，再由每週換價換到最新收盤")
 inp("pe_ttm", "近 12 月 P/E（stockanalysis，10-22）", "x", None, 41.12, None, "Interested-party", SA, "近 12 月 EPS 2.60")
-inp("fpe", "前瞻 P/E（stockanalysis，10-22）", "x", None, 20.66, None, "Interested-party", SA, "勝宏模型同業列同值（002463.SZ 20.66，2026-10-22）")
+inp("fpe", "前瞻 P/E（收盤 ÷ 共識每股盈餘，10-22）", "x", None, 20.66, None, "Interested-party", SA, "勝宏模型同業列同值（002463.SZ 20.66，2026-10-22）")
 inp("cons_feps", "共識前瞻 12 月 EPS（10-22 股價 106.96 ÷ 當日前瞻 P/E）", "RMB", None, "=106.96/fpe", None, "Derived", "stockanalysis 前瞻 P/E 20.66（2026-10-22）", "共識前瞻 EPS 的直接數字：未找到")
-inp("cons_tp", "市場共識目標價（賣方平均）", "RMB", None, 147.52, None, "Interested-party", SA + "：11 位分析師平均 147.52（2026-10-22 擷取）", "華泰證券 2026-11-14 目標價 121.22（原 142.56；同花順研報列表）")
+inp("cons_tp", "市場共識目標價（賣方平均）", "RMB", None, 144.01, None, "Interested-party", "https://cj.sina.com.cn/articles/view/1850649324/6e4eaaec02002o4up：最近 90 天 13 家機構目標均價 144.01（2026-12-08）", "華泰證券 2026-11-14 目標價 121.22（原 142.56；同花順研報列表）")
 REV10 = [None, 4.6267, 5.4969, 7.1285, 7.4600, 7.419, 8.336, 8.938, 13.342, 18.945]
 NI10 = [None, 0.2035, 0.5704, 1.2060, 1.3428, 1.064, 1.362, 1.513, 2.587, 3.822]
 inp("nim_avg", "九年平均淨利率（2017–2025，歸屬母公司淨利 ÷ 營收；2016 年缺）", "%", None,
@@ -307,8 +310,10 @@ Q.freeze_panes = "B4"
 FYS = (2025, 2026, 2027, 2028, 2029); FC = {2025: "C", 2026: "D", 2027: "E", 2028: "F", 2029: "G", 2030: "H", 2031: "I", 2032: "J"}
 FADE = (2030, 2031, 2032); FADEFILL = PatternFill("solid", fgColor="E7E6E6")
 BU = (2026, 2027, 2028, 2029)
+# v0.2（2026-12-24）：情境與行業一致——A＝份額、價格、AI 毛利率改善取高值；B＝基準；C＝取低值（產能、非 AI 各情境相同；作法同 gce/build_gce.py）
+SCN_P = {"A": dict(rel="RHI", pp="PPHI", gmu="GUHI"), "B": dict(), "C": dict(rel="RLO", pp="PPLO", gmu="GULO")}
 umx = lambda y, s: {2026: "1", 2027: "1", 2028: f"um28_{s}", 2029: f"um29_{s}"}[y]
-DEFP = dict(scn="A", cmpx="cmpx", swx="swx", midx="midx", rel="rel", pp="pp", cx="cx", mf="1", gn="g_nai", d="d_ai", gmu="gmu", opxa="0", phi="phi")
+DEFP = dict(scn="B", cmpx="cmpx", swx="swx", midx="midx", rel="rel", pp="pp", cx="cx", mf="1", gn="g_nai", d="d_ai", gmu="gmu", opxa="0", phi="phi")
 YH = ["項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "FY2030（收斂）", "FY2031（收斂）", "FY2032（收斂）", "說明"]
 def engine(ws, r0, title, **over):
     P = dict(DEFP); P.update(over); s = P["scn"]
@@ -395,13 +400,13 @@ def engine(ws, r0, title, **over):
 
 # ---------------- PL ----------------
 PL = wb.create_sheet("PL")
-PL["A1"] = "PL — 滬電股份損益（十億人民幣；EPS 人民幣；歸屬母公司）。FY2025A 實績、FY2026 錨點（1H26 實績＋3Q、4Q 假設），FY2027 起為模型。FY(t)＝CY(t)。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026–FY2027 三情境相同（顆數係數從 CY2028 開始）"
+PL["A1"] = "PL — 滬電股份損益（十億人民幣；EPS 人民幣；歸屬母公司）。FY2025A 實績、FY2026 錨點（1H26 實績＋3Q、4Q 假設），FY2027 起為模型。FY(t)＝CY(t)。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026 三情境相同；顆數係數從 CY2028 開始，份額、價格、AI 毛利率改善從 FY2027 起依情境取高／基準／低值"
 PL["A2"] = "灰底＝FY2030–FY2032 收斂法（上游只到 2029）：營收年增線性收斂到 fade_g、淨利率線性收斂到 fade_m（In 頁 J 節），非驅動因子推導"
 PB = {}; r0 = 60
 UB28 = f"CY2028 顆數 ×{TS['um28_B'][0]:.2f}、CY2029 ×{TS['um29_B'][0]:.2f}"   # v0.4.7（Gemini G-A01 第 10 批第三類）：原寫死 ×0.8／0.85
-SCN_T = {"A": "情境 A（順利）：顆數基準（係數 1.0）", "B": "情境 B（平平）：" + UB28, "C": "情境 C（不如預期）：CY2028–29 顆數 ×0.6"}
+SCN_T = {"A": "情境 A（順利）：顆數基準（係數 1.0）；份額、價格、AI 毛利率改善取高值", "B": "情境 B（平平）：" + UB28 + "；公司特有變數取基準", "C": "情境 C（不如預期）：CY2028–29 顆數 ×0.6；份額、價格、AI 毛利率改善取低值"}
 for s in SC:
-    PB[s] = engine(PL, r0, SCN_T[s], scn=s)
+    PB[s] = engine(PL, r0, SCN_T[s], scn=s, **SCN_P[s])
     r0 = PB[s]["end"] + 2
 hdr(PL, 3, ["情境／項目"] + YH[1:])
 sr = 4; SUMR = {}
@@ -425,9 +430,9 @@ for k in ("fade_mA", "fade_mB"): IN.cell(INROW[k], 5).font = Font(color="000000"
 PL.cell(sr, 1, "核對（應為 0）：FY2026 模型 − 錨點").font = BOLD; sr += 1
 CHK = []
 for lab, f in (("  三情境：營收差（RMB B）", "+".join(f"ABS(D{PB[s]['rev']}-a26_rev)" for s in SC)),
-               ("  情境 A：AI 相關差（RMB B）", f"D{PB['A']['ai']}-a26_ai"),
-               ("  情境 A：毛利差（RMB B）", f"D{PB['A']['gma']}*D{PB['A']['ai']}+D{PB['A']['gmn']}*D{PB['A']['nai']}-a26_gp"),
-               ("  情境 A：產能上限 − 營收（RMB B；FY2026 校準恆等）", f"D{PB['A']['rcap']}-D{PB['A']['rev']}")):
+               ("  情境 B：AI 相關差（RMB B）", f"D{PB['B']['ai']}-a26_ai"),
+               ("  情境 B：毛利差（RMB B）", f"D{PB['B']['gma']}*D{PB['B']['ai']}+D{PB['B']['gmn']}*D{PB['B']['nai']}-a26_gp"),
+               ("  情境 B：產能上限 − 營收（RMB B；FY2026 校準恆等）", f"D{PB['B']['rcap']}-D{PB['B']['rev']}")):
     PL.cell(sr, 1, lab); PL[f"D{sr}"] = "=" + f; PL[f"D{sr}"].number_format = "0.0000"; CHK.append(sr); sr += 1
 assert sr < 60, sr
 PL.column_dimensions["A"].width = 62; PL.column_dimensions["B"].width = 10; PL.column_dimensions["K"].width = 70
@@ -436,12 +441,12 @@ for c in "CDEFGHIJ": PL.column_dimensions[c].width = 13
 # ---------------- Units：每 GW PCB 金額與份額（權威） ----------------
 UN = wb.create_sheet("Units")
 UN["A1"] = "Units — 每 GW AI 高速 PCB 金額（加速器卡／運算板、交換器板、中板／背板／其他）、滬電份額與產能（本專案權威，規則第 13 條；與台光電模型的每 GW CCL 金額口徑分開）。部署 GW＝AI IT 資本支出（markets/network）÷ 每 GW IT 資本支出（Tokenomics，經橋接表）"
-A_ = PB["A"]
+A_ = PB["B"]   # v0.2：Units 頁改用基準情境 B（原情境 A）
 cyc = lambda y: chr(ord("C") + y - 2026)
 hdr(UN, 3, ["項目", "單位", "CY2026", "CY2027", "CY2028", "CY2029", "說明"])
 ur = 4; UR = {}
 for key, lab, unit, f, fmt, note in (
-        ("gw", "部署 GW（情境 A）", "GW", lambda y: f"=PL!{FC[y]}{A_['gw']}", "0.0", "AI IT 資本支出 ÷ 每 GW IT 資本支出"),
+        ("gw", "部署 GW（情境 B）", "GW", lambda y: f"=PL!{FC[y]}{A_['gw']}", "0.0", "AI IT 資本支出 × 顆數係數 B ÷ 每 GW IT 資本支出"),
         ("vcmp", "每 GW PCB：加速器卡／運算板", "US$M/GW", lambda y: f"=PL!{FC[y]}{A_['vcmp']}", "#,##0", "2026 Assumed、之後 × 指數（Analogy）"),
         ("vsw", "每 GW PCB：交換器板", "US$M/GW", lambda y: f"=PL!{FC[y]}{A_['vsw']}", "#,##0", "Assumed"),
         ("vmid", "每 GW PCB：中板／背板／其他", "US$M/GW", lambda y: f"=PL!{FC[y]}{A_['vmid']}", "#,##0", "Assumed；VR200 中板與 CPX、Kyber 正交背板"),
@@ -485,7 +490,7 @@ V.cell(O + 7, 1, "未來 12 月 EPS（模型 A）≈ 0.2 × FY2026＋0.8 × FY20
 V.cell(O + 8, 1, "  現價 ÷ 未來 12 月 EPS（模型 A）"); V[f"B{O + 8}"] = f"=px/B{O + 7}"; V[f"B{O + 8}"].number_format = "0.0"
 V.cell(O + 9, 1, "近 12 月 P/E（stockanalysis，10-22 收盤口徑）"); V[f"B{O + 9}"] = "=pe_ttm"; V[f"B{O + 9}"].number_format = "0.0"
 V.cell(O + 10, 1, "前瞻 P/E（stockanalysis；換算到現價日）"); V[f"B{O + 10}"] = "=fpe"; V[f"B{O + 10}"].number_format = "0.0"
-V[f"E{O + 3}"] = "FY2026 三情境相同（錨點）"; V[f"E{O + 4}"] = "FY2027 三情境相同（顆數係數從 CY2028 開始）"
+V[f"E{O + 3}"] = "FY2026 三情境相同（錨點）"; V[f"E{O + 4}"] = "份額、價格、AI 毛利率改善從 FY2027 起分情境"
 CY0 = O + 12
 V.cell(CY0, 1, "2. 循環位置（本模型營收最高年；FY(t)＝CY(t)）").font = BOLD
 hdr(V, CY0 + 1, ["情境", "營收最高年（FY2026–FY2029）", "FY2027 判定", "規則倍數（P/E）", "見頂年是否未知", "說明"])
@@ -576,6 +581,9 @@ tset(23, "dcf12", "  DCF 情境價值推到 12 個月後（×(1＋tp_r)）", [f"
 tset(24, "dcftp", "DCF 目標價（情境加權）", ["=tp_wA*B23+tp_wB*C23+tp_wC*D23", None, None], "0.00", "Σ 權重 × 情境價值 ×(1＋r)；權重見 In 頁")
 V.cell(26, 1, "0.2 Comparable（市場主流同業前瞻 P/E；A 股公司只用 A 股同業）").font = BOLD
 hdr(V, 27, ["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "日期", "來源", "標記"])
+# v0.2（2026-12-24）：四家同業與本公司的前瞻每股盈餘改用第三季財報後的同花順一致預期；＝0.0219 × FY2026＋0.9781 × FY2027（12 月 23 日起算的未來 12 個月）
+FEPS = {"300476.SZ": (7.14, 12.08, "2026-12-24；7 家，其中 3 家為 7–8 月舊報告"), "002916.SZ": (8.95, 13.65, "2026-12-23；18 家"), "688183.SS": (3.31, 5.05, "2026-12-19；8 家"), "002938.SZ": (2.13, 3.39, "2026-12-22；19 家"), "002463.SZ": (3.81, 6.35, "2026-12-17；17–18 家")}
+feps_ = lambda t: 0.0219 * FEPS[t][0] + 0.9781 * FEPS[t][1]
 PEERS = [("勝宏科技（Victory Giant）", "300476.SZ", 14.84, "2026-10-23"), ("深南电路（Shennan Circuits）", "002916.SZ", 40.68, "2026-09-14"),
          ("生益电子（Shengyi Electronics）", "688183.SS", 29.59, "2026-09-28"), ("鹏鼎控股（Avary）", "002938.SZ", 31.99, "2026-09-18")]
 for i, (nm, tk, pe, dt) in enumerate(PEERS, 28):
@@ -592,7 +600,7 @@ V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
 tset(39, "tpw", "目標價（DCF 與 Comparable 加權）", ["=tp_w_dcf*B24+(1-tp_w_dcf)*B35", None, None], "0.00", "tp_w_dcf × DCF＋（1 − tp_w_dcf）× Comparable；tp_w_dcf 見 In 頁")
 tset(40, "comp2", "Comparable 目標價（市場主流同業法）", ["=B35", None, None], "0.00")
-tset(41, "cons", "市場共識目標價", ["=cons_tp", None, None], "0.00", "stockanalysis：11 位分析師平均 147.52（2026-10-22 擷取）；多數目標價訂於 10 月股價下跌前")
+tset(41, "cons", "市場共識目標價", ["=cons_tp", None, None], "0.00", "最近 90 天 13 家機構目標均價 144.01（新浪財經 2026-12-08 轉述公司調研公告；其中 10 家買進、3 家增持）")
 tset(42, "upw", "上檔空間：加權目標價", ["=B39/px-1", None, None], "0.0%", "現價＝In 頁 px（2026-10-22 收盤）")
 tset(43, "upc", "上檔空間：Comparable 目標價", ["=B40/px-1", None, None], "0.0%")
 tset(44, "geps", "與市場共識目標價的差距：EPS 因素", ["=B34/cons_feps-1", None, None], "0.0%", "本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；共識前瞻 EPS＝現價 ÷ 前瞻 P/E（In 頁 cons_feps）")
@@ -607,7 +615,7 @@ V["B48"] = ("DCF（標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊
             "rf＝中國 10 年期國債、ERP 5%＋中國 CRP（Damodaran），β＝自算 CN PCB 產業無槓桿 β（Blume 調整 1.670）以市值 D/E 重新加槓桿。EBIT FY2027–29 取 PL 推導區塊營業利益，FY2030 起由淨利 ÷ nir_f − nop_f 還原；稅率＝1 − nir_f；"
             "折舊、資本支出占營收取近三年實績（FY2025 資本支出 31.98 億、1H26 購建長期資產 36.02 億），FY2029 起收斂到折舊 ×（1＋g）＋0.5pt。"
             "Comparable：勝宏、深南、生益电子、鹏鼎前瞻 P/E 中位數（只用 A 股同業；A 股倍數含結構性溢價）。"
-            "情境對應：A＝順利（原始顆數）、B＝平平（" + UB28 + "）、C＝不如預期（顆數 ×0.6）")
+            "情境對應：A＝順利（原始顆數；份額、價格、毛利率改善取高值）、B＝平平（" + UB28 + "；取基準）、C＝不如預期（顆數 ×0.6；取低值）")
 for r_ in (24, 35, 39):
     V[f"B{r_}"].fill = KEY
 # ---------------- v0.4：標準版 DCF（FCFF＋WACC）——DCF 明細頁＋Val 0.1 節摘要（取代 v0.2 股東現金流法；tools/fcff_dcf.py） ----------------
@@ -642,7 +650,7 @@ for c in "BCDEFGH": V.column_dimensions[c].width = 16
 
 # ---------------- Sens ----------------
 SE = wb.create_sheet("Sens")
-SE["A1"] = "Sens — 一次動一個輸入（情境 A；有效份額、其他營收毛利率在每個案例內依 FY2026 錨點重算，FY2026 恆等於錨點）：對 FY2027、FY2028 的營收、AI 相關營收、毛利率與 EPS 的影響。每個案例是一個完整推導區塊（本頁下方）"
+SE["A1"] = "Sens — 一次動一個輸入（基準情境 B；有效份額、其他營收毛利率在每個案例內依 FY2026 錨點重算，FY2026 恆等於錨點）：對 FY2027、FY2028 的營收、AI 相關營收、毛利率與 EPS 的影響。每個案例是一個完整推導區塊（本頁下方）"
 hdr(SE, 3, ["案例", "設定", "FY2027 營收", "FY2027 AI 相關", "FY2027 毛利率", "FY2027 EPS", "FY2027 EPS 相對基準", "FY2028 營收", "FY2028 AI 相關", "FY2028 毛利率", "FY2028 EPS", "FY2028 EPS 相對基準"])
 def alias(new, base, suf, years=(27, 28, 29), sep="_"):
     for y in years:
@@ -664,12 +672,12 @@ cases = [("每 GW 金額成長 低", "三項指數皆取低值（運算板 2027 
          ("價格延續", "價格指數 2027 1.03、2028 1.02、2029 1.00", dict(pp="PPHI")),
          ("擴產延遲", "產能指數 2027 1.30、2028 1.55、2029 1.80", dict(cx="CAPLO")),
          ("擴產提前", "產能指數 2027 1.60、2028 2.10、2029 2.50", dict(cx="CAPHI")),
-         ("AI 毛利率未改善", "額外改善 2027 0、2028 −1pt、2029 −2pt", dict(gmu="GULO")),
-         ("AI 毛利率改善 快", "額外改善 2027–29 皆 +5pt", dict(gmu="GUHI")),
+         ("AI 毛利率未改善", "額外改善 2027 0、2028 −1pt、2029 −2pt（基準 +1.5、+3、+3）", dict(gmu="GULO")),
+         ("AI 毛利率改善 快", "額外改善 2027 +3pt、2028–29 +5pt", dict(gmu="GUHI")),
          ("AI 部署 ×0.8", "FY2027 起 AI IT 資本支出 ×0.8", dict(mf="mf_lo")), ("AI 部署 ×1.2", "×1.2", dict(mf="mf_hi")),
          ("AI 毛利率差距 8pt", "AI 相關毛利率只高 8 個百分點（基準 12）", dict(d="d_ai_lo")), ("AI 毛利率差距 16pt", "高 16 個百分點", dict(d="d_ai_hi")),
          ("非 AI 成長 低", "2027–29 皆 0%（基準 8%、8%、6%）", dict(gn="GNLO")), ("非 AI 成長 高", "2027–28 +15%、2029 +12%", dict(gn="GNHI")),
-         ("營業費用彈性 1.0", "基準 0.8", dict(phi="phi_hi"))]
+         ("營業費用彈性 1.0", "基準 0.9", dict(phi="phi_hi"))]
 def put_case(i, name, setting, R, pre):
     SE.cell(i, 1, name); SE.cell(i, 2, setting)
     for c, key, y, fmt in (("C", "rev", 2027, "#,##0.0"), ("D", "ai", 2027, "#,##0.0"), ("E", "gm", 2027, "0.0%"), ("F", "eps", 2027, "0.00"),
@@ -677,18 +685,18 @@ def put_case(i, name, setting, R, pre):
         SE[f"{c}{i}"] = f"={pre}{FC[y]}{R[key]}"; SE[f"{c}{i}"].number_format = fmt
     SE[f"G{i}"] = f"=F{i}/F$4-1"; SE[f"L{i}"] = f"=K{i}/K$4-1"
     for c in "GL": SE[f"{c}{i}"].number_format = "0.0%"
-put_case(4, "基準（情境 A）", "PL 區塊 A", PB["A"], "PL!")
+put_case(4, "基準（情境 B）", "PL 區塊 B", PB["B"], "PL!")
 base_row = 45; SB = {}
 for nm, setting, ov in cases:
-    SB[nm] = engine(SE, base_row, f"案例區塊：{nm}（情境 A）", scn="A", **ov)
+    SB[nm] = engine(SE, base_row, f"案例區塊：{nm}（情境 B）", scn="B", **ov)
     base_row = SB[nm]["end"] + 2
 for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
-put_case(nn, "顆數情境 B", UB28 + "（Siliconomics 基準係數）", PB["B"], "PL!")
-put_case(nn + 1, "顆數情境 C", "CY2028–29 ×0.6", PB["C"], "PL!")
+put_case(nn, "情境 A（全部）", "原始顆數＋份額、價格、AI 毛利率改善高值", PB["A"], "PL!")
+put_case(nn + 1, "情境 C（全部）", "CY2028–29 顆數 ×0.6＋份額、價格、AI 毛利率改善低值", PB["C"], "PL!")
 SENS_LAST = nn + 1; SENS_NOTE = nn + 3
-SE.cell(nn + 3, 1, "讀法：FY2027 三情境相同；顆數情境 B、C 的差異從 FY2028 起。產能受限的年度，需求面輸入（每 GW 金額、份額、AI 部署）對營收的影響被產能上限截斷，只有產能與價格會改變營收；價格指數同時改變產能上限營收與 AI 毛利率（成本不變），所以對 EPS 的影響大於對營收。")
+SE.cell(nn + 3, 1, "讀法：基準為情境 B（顆數係數 B 從 CY2028 起）。產能受限的年度，需求面輸入（每 GW 金額、份額、AI 部署）對營收的影響被產能上限截斷，只有產能與價格會改變營收；價格指數同時改變產能上限營收與 AI 毛利率（成本不變），所以對 EPS 的影響大於對營收。")
 TPS0 = nn + 5
 _tvs = FD.write_sens(SE, TPS0, RD_, list(SC), ["tp_wA", "tp_wB", "tp_wC"], comp_ref=f"Val!$B${T['comptp']}", base_ref=f"Val!$B${T['tpw']}", beta_du="beta_du", usd=True,
                     title="目標價參數敏感度（v0.4.1 標準版 DCF）：加權目標價一次動一個參數；Comparable 不變（DCF 權重案例除外）")
@@ -785,7 +793,7 @@ lines = [("滬電股份（002463.SZ）收支與估值模型 v0.1（AI 半導體 
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
  ("需求面：markets/network 的 AI IT 資本支出 × 情境顆數係數 ÷ 每 GW IT 資本支出（Tokenomics，經橋接表）＝部署 GW；× 每 GW PCB 金額（讀 Siliconomics）× 匯率 × 有效份額（FY2026 以錨點 AI 營收校準）× 份額相對值 × 價格指數（Assumed）。", False),
  ("產能面：FY2026 營收（公司稱產能維持高位）× 產值產能指數（2027 1.45、2028 1.80、2029 2.15；Assumed，依已公告投資換算）× 價格指數。AI 相關營收＝MIN（需求面、產能上限 − 非 AI）。", False),
- ("毛利率：AI 相關比其他營收高 d_ai 12pt（Assumed），其他毛利率為 FY2026 殘差（Derived）；價格指數變動全部落在 AI 毛利；另加新廠爬坡完成的額外改善（Assumed）。營業費用：彈性 phi 0.8（Assumed）。淨利 ÷ 稅前 0.88（前三季實績）。", False),
+ ("毛利率：AI 相關比其他營收高 d_ai 12pt（Assumed），其他毛利率為 FY2026 殘差（Derived）；價格指數變動全部落在 AI 毛利；另加新廠爬坡完成的額外改善（Assumed）。營業費用：彈性 phi 0.9（前三季實績換算）。淨利 ÷ 稅前 0.88（前三季實績）。", False),
  ("校準：FY2026 ＝ 前三季實績＋4Q 假設（季增 8%、毛利率 45%、營業費用率 9.5%）。不用券商數字（只在 Recon 對帳）。", False),
  ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（FCFF＋WACC，三情境權重 0.3／0.5／0.2）＋0.5 × Comparable 目標價（A 股同業勝宏、深南、生益电子、鹏鼎前瞻 P/E 中位數 × 12 個月後前瞻 EPS，再經相對倍數調整）；另列 Comparable 單獨目標價、市場共識目標價與差距拆解。十年 P/E 規則值只作參考。", False),
  ("預估期間：FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（營收年增由 FY2029 線性收斂到 fade_g、淨利率收斂到 fade_m，FY2032 達到；PL 頁灰底）。", False),
@@ -863,7 +871,7 @@ def wta_sens():
     RW = engine(SE, b0, "案例區塊：Wattonomics 錨定（情境 B；FY2027 起 mf＝wta_27／wta_28／wta_29）", scn="B", mf=WTA_MF)
     SE.cell(t0, 1, "Wattonomics 錨定（三層校準原則）").font = BOLD
     for c in range(1, 12 + 1): SE.cell(t0 + 1, c, SE.cell(3, c).value).font = BOLD
-    put_case(t0 + 2, "基準（情境 A；同第 4 列）", "PL 區塊 A", PB["A"], "PL!")
+    put_case(t0 + 2, "基準（情境 B；同第 4 列）", "PL 區塊 B", PB["B"], "PL!")
     put_case(t0 + 3, "顆數情境 B（本案例的底）", UB28 + "（Siliconomics 基準係數）", PB["B"], "PL!")
     put_case(t0 + 4, "Wattonomics 錨定", "情境 B；FY2027 起 AI IT 資本支出 × wta_27／wta_28／wta_29（mf 年別 dict）", RW, "")
     SE.cell(t0 + 5, 1, "差異%：Wattonomics 錨定 ÷ 基準 − 1"); SE.cell(t0 + 6, 1, "差異%：Wattonomics 錨定 ÷ 情境 B − 1")
@@ -893,7 +901,7 @@ _vp = _row(V, "現價（"); _vcons = _row(V, "市場共識目標價"); _vpe27 = 
 _vrm = _row(V, "相對倍數調整係數"); _vmed = _row(V, "同業前瞻 P/E 中位數"); _vrec = _row(V, "投資建議"); _v12e = _row(V, "12 個月後的前瞻 EPS"); _vge = _row(V, "與市場共識目標價的差距：EPS")
 _P = lambda c_, s_, k: f"PL!{c_}{SUMR[(s_, k)]}"
 _se = lambda lab: _row(SE, lab, 4, 40)
-_s_dly, _s_shl, _s_ppl, _s_gw, _s_c = _se("擴產延遲"), _se("份額流失"), _se("價格回落快"), _se("每 GW 金額成長 低"), _se("顆數情境 C")
+_s_dly, _s_shl, _s_ppl, _s_gw, _s_c = _se("擴產延遲"), _se("份額流失"), _se("價格回落快"), _se("每 GW 金額成長 低"), _se("情境 C（全部）")
 _T = lambda ref, f: f'TEXT({ref},"{f}")'
 _hi = lambda ref: f'IF({ref}<0,"低 ","高 ")&TEXT(ABS({ref}),"0.0%")'
 _sg = lambda ref: f'IF({ref}<0,"少 ","多 ")&TEXT(ABS({ref}),"0.0%")'
@@ -908,14 +916,14 @@ for t_ in (
     "命題 3：現價合不合理——以標準版 DCF（自由現金流折現）與 A 股同業倍數估出的每股價值，和現價相比是高還是低。",
     f'="重點 1：加權目標價"&IF(Val!B{_vup}>=0,"高於","低於")&"現價，投資建議"&Val!B{_vrec}&"。DCF 與同業倍數法各半的加權目標價約 "&{_T(f"Val!B{_vt}", "0.00")}&" 元，比現價 "&{_T(f"Val!B{_vp}", "0.00")}&" 元"&{_hi(f"Val!B{_vup}")}&"；只看市場主流同業法（A 股同業前瞻本益比中位數 × 12 個月後的前瞻 EPS）約 "&{_T(f"Val!B{_vc0}", "0.00")}&" 元（"&{_hi(f"Val!B{_vup0}")}&"），進加權的是乘上滬電長期相對同業倍數比 "&{_T(f"Val!B{_vrm}", "0.00")}&" 後的約 "&{_T(f"Val!B{_vc}", "0.00")}&" 元；標準版 DCF 約 "&{_T(f"Val!B{_vd}", "0.00")}&" 元。市場分析師平均目標價約 "&{_T(f"Val!B{_vcons}", "0.00")}&" 元。"',
     f'="重點 2：加權目標價相對現價的差距中，Comparable 那一半貢獻 "&TEXT((1-tp_w_dcf)*(Val!B{_vc}-px)/px,{_SP})&"、DCF 那一半貢獻 "&TEXT(tp_w_dcf*(Val!B{_vd}-px)/px,{_SP})&"。同為「目前前瞻 12 個月」口徑，滬電前瞻本益比約 "&{_T(f"Val!B{_row(V, '前瞻 P/E（stockanalysis')}", "0.0")}&" 倍，A 股同業中位數為 "&{_T(f"Val!B{_vmed}", "0.0")}&" 倍（A 股倍數含結構性溢價）；本模型 12 個月後前瞻 EPS（情境加權）約 "&{_T(f"Val!B{_v12e}", "0.00")}&" 元，比共識前瞻 EPS "&{_hi(f"Val!B{_vge}")}&"（時間窗不同）。"',
-    f'="重點 3：產能與價格是最大變數。情境 A 的需求面 ÷ 產能上限 FY2027 為 "&{_T(_P("E", "A", "util"), "0%")}&IF({_P("E", "A", "util")}>1,"（產能受限）。","（產能未受限）。")&"敏感度測試（以情境 A 為基準、一次改一個輸入）中，擴產延遲（"&Sens!B{_s_dly}&"）時 FY2027 EPS "&{_sg(f"Sens!G{_s_dly}")}&"；份額流失（"&Sens!B{_s_shl}&"）時 FY2028 EPS "&{_sg(f"Sens!L{_s_shl}")}&"（情境 A 需求遠高於產能，需求面變動被產能上限擋掉；基準情境 B 的 FY2028 需求只比產能高 "&TEXT({_P("F", "B", "util")}-1,"0%")&"，份額降幅超過這個緩衝時 EPS 會下降）；價格回落快時 FY2028 EPS "&{_sg(f"Sens!L{_s_ppl}")}&"。份額、價格與產能指數皆為假設；這些是測試案例，不是門檻。"',
+    f'="重點 3：產能與價格是最大變數。基準情境 B 的需求面 ÷ 產能上限 FY2027 為 "&{_T(_P("E", "B", "util"), "0%")}&IF({_P("E", "B", "util")}>1,"（產能受限）。","（產能未受限）。")&"敏感度測試（以情境 B 為基準、一次改一個輸入）中，擴產延遲（"&Sens!B{_s_dly}&"）時 FY2027 EPS "&{_sg(f"Sens!G{_s_dly}")}&"；份額流失（"&Sens!B{_s_shl}&"）時 FY2028 EPS "&{_sg(f"Sens!L{_s_shl}")}&"（基準情境的 FY2028 需求只比產能高 "&TEXT({_P("F", "B", "util")}-1,"0%")&"，份額降幅超過這個緩衝時 EPS 會下降）；價格回落快時 FY2028 EPS "&{_sg(f"Sens!L{_s_ppl}")}&"。份額、價格與產能指數皆為假設；這些是測試案例，不是門檻。"',
     f'="重點 4：DCF 為標準版（無槓桿自由現金流以 WACC 折現）；淨現金用 2026-09-30 資產負債表並以 stub 期（→ 12-31）滾到評價日（本模型沒有逐年資本支出排程，折舊、資本支出維持近三年占營收比例），DCF 目標價為 "&{_T(f"Val!B{_vd}", "0.00")}&" 元、加權目標價為 "&{_T(f"Val!B{_vt}", "0.00")}&" 元，投資建議為"&Val!B{_vrec}&"。WACC "&TEXT(wacc,"0.0%")&"（股權成本 "&TEXT(ke,"0.0%")&"＝中國 10 年期國債 "&TEXT(rf,"0.00%")&" ＋ β "&TEXT(beta,"0.00")&" ×（ERP "&TEXT(erp,"0%")&" ＋ 中國國家風險溢酬 "&TEXT(crp,"0.00%")&"）；β 為 自算 CN PCB 產業 β（Blume 調整） 重新加槓桿，ERP 5% 與 RONIC＝WACC 為假設），永續成長率 "&TEXT(g_tv,"0.00%")&"（＝中國 10 年期國債殖利率，低於 3% 上限）。終值現值占企業價值：情境 A "&TEXT(Val!B{SDCF["tvsh"]},"0%")&"、B "&TEXT(Val!C{SDCF["tvsh"]},"0%")&"、C "&TEXT(Val!D{SDCF["tvsh"]},"0%")&IF(MAX(Val!B{SDCF["tvsh"]}:Val!D{SDCF["tvsh"]})>0.8,"（情境 "&IF(Val!B{SDCF["tvsh"]}>0.8,"A ","")&IF(Val!C{SDCF["tvsh"]}>0.8,"B ","")&IF(Val!D{SDCF["tvsh"]}>0.8,"C ","")&"超過 80%：該情境 DCF 價值主要來自明確期以後）","（三情境皆未超過 80%）")&"，隱含終值 EV／EBITDA 約 "&TEXT(Val!C{SDCF["mult"]},"0.0")&" 倍（情境 B）。DCF 參數中 β 與 ERP 對加權目標價的影響最大（以情境加權目標價為基準：β_u ∓ 0.3 時 "&TEXT(Sens!D{_tvs[0] + 1},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0] + 1},"+0.0%;-0.0%")&"；ERP 4%／6% 時 "&TEXT(Sens!D{_tvs[0] + 2},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0] + 2},"+0.0%;-0.0%")&"；WACC ±1pt 時 "&TEXT(Sens!D{_tvs[0]},"+0.0%;-0.0%")&"／"&TEXT(Sens!F{_tvs[0]},"+0.0%;-0.0%")&"）。美元口徑折現（Sens 案例：rf 改用美國 10 年期 "&TEXT(rf_us,"0.00%")&"，ke＝"&TEXT(rf_us,"0.00%")&"＋β "&TEXT(beta,"0.00")&" ×（ERP "&TEXT(erp,"0%")&"＋CRP "&TEXT(crp,"0.00%")&"）＝"&TEXT(rf_us+beta*(erp+crp),"0.0%")&"，g＝MIN(3%, "&TEXT(rf_us,"0.00%")&")＝"&TEXT(MIN(g_cap,rf_us),"0.0%")&"，其他不變）時加權目標價 "&TEXT(Sens!C{_tvs[0] + 9},"#,##0")&" 元（相對基準 "&TEXT(Sens!D{_tvs[0] + 9},"+0.0%;-0.0%")&"）；基準維持人民幣利率＋固定匯率。"'):
     RD.cell(r, 1, t_); r += 1
 r += 1
 RD.cell(r, 1, "命題回覆（HTML 用；依本模型計算逐一回答上方三個命題）").font = BOLD; r += 1
 for t_ in (
-    f'="擴產能帶來多少成長？答：情境 A 的營收由 FY2026 約 "&{_T(_P("D", "A", "rev") + "*10", "#,##0")}&" 億元增至 FY2028 約 "&{_T(_P("F", "A", "rev") + "*10", "#,##0")}&" 億元（情境 B 約 "&{_T(_P("F", "B", "rev") + "*10", "#,##0")}&" 億、情境 C 約 "&{_T(_P("F", "C", "rev") + "*10", "#,##0")}&" 億）；EPS 由 FY2026 的 "&{_T(_P("D", "A", "eps"), "0.00")}&" 元到 FY2027 的 "&{_T(_P("E", "A", "eps"), "0.00")}&" 元、FY2028 的 "&{_T(_P("F", "A", "eps"), "0.00")}&" 元（情境 B "&{_T(_P("F", "B", "eps"), "0.00")}&"、情境 C "&{_T(_P("F", "C", "eps"), "0.00")}&"）。FY2027 三情境相同（顆數情境係數從 CY2028 起），"&IF({_P("E", "A", "util")}>1,"且需求面大於產能，營收由產能指數（假設）決定。","且需求面小於產能，營收由需求面決定。")',
-    f'="份額與價格的風險？答：份額流失（"&Sens!B{_s_shl}&"）時 FY2028 EPS 比情境 A "&{_sg(f"Sens!L{_s_shl}")}&"、每 GW 金額成長取低值時 "&{_sg(f"Sens!L{_s_gw}")}&"、價格回落快時 "&{_sg(f"Sens!L{_s_ppl}")}&"（價格變動全部落在毛利）；加速器顆數最少的情境 C，FY2028 EPS "&{_T(_P("F", "C", "eps"), "0.00")}&" 元，比情境 A "&{_sg(f"Sens!L{_s_c}")}&"。Sens 以情境 A 為底，A 的需求遠高於產能，需求面變動多被產能上限擋掉；基準情境 B 的 FY2028 緩衝只有 "&TEXT({_P("F", "B", "util")}-1,"0%")&"。份額相對值與價格指數為假設。"',
+    f'="擴產能帶來多少成長？答：情境 A 的營收由 FY2026 約 "&{_T(_P("D", "A", "rev") + "*10", "#,##0")}&" 億元增至 FY2028 約 "&{_T(_P("F", "A", "rev") + "*10", "#,##0")}&" 億元（情境 B 約 "&{_T(_P("F", "B", "rev") + "*10", "#,##0")}&" 億、情境 C 約 "&{_T(_P("F", "C", "rev") + "*10", "#,##0")}&" 億）；EPS 由 FY2026 的 "&{_T(_P("D", "A", "eps"), "0.00")}&" 元到 FY2027 的 "&{_T(_P("E", "A", "eps"), "0.00")}&" 元、FY2028 的 "&{_T(_P("F", "A", "eps"), "0.00")}&" 元（情境 B "&{_T(_P("F", "B", "eps"), "0.00")}&"、情境 C "&{_T(_P("F", "C", "eps"), "0.00")}&"）。三情境從 FY2027 起不同（份額、價格與毛利率改善取高、基準、低值；顆數係數從 CY2028 起），"&IF({_P("E", "B", "util")}>1,"基準情境需求面大於產能，營收由產能指數（假設）決定。","基準情境需求面小於產能，營收由需求面決定。")',
+    f'="份額與價格的風險？答：份額流失（"&Sens!B{_s_shl}&"）時 FY2028 EPS 比基準情境 B "&{_sg(f"Sens!L{_s_shl}")}&"、每 GW 金額成長取低值時 "&{_sg(f"Sens!L{_s_gw}")}&"、價格回落快時 "&{_sg(f"Sens!L{_s_ppl}")}&"（價格變動全部落在毛利）；情境 C（顆數最少，份額、價格、毛利率同取低值）的 FY2028 EPS "&{_T(_P("F", "C", "eps"), "0.00")}&" 元，比基準 "&{_sg(f"Sens!L{_s_c}")}&"。基準情境的 FY2028 需求只比產能高 "&TEXT({_P("F", "B", "util")}-1,"0%")&"。份額相對值與價格指數為假設。"',
     f'="現價合不合理？答："&IF(Val!B{_vup}>0.25,"依本模型偏低估",IF(Val!B{_vup}<-0.25,"依本模型偏高估","依本模型大致合理"))&"。現價 "&{_T(f"Val!B{_vp}", "0.00")}&" 元約為情境 A FY2027 EPS 的 "&{_T(f"Val!B{_vpe27}", "0.0")}&" 倍、FY2028 EPS 的 "&{_T(f"Val!B{_vpe28}", "0.0")}&" 倍；加權目標價約 "&{_T(f"Val!B{_vt}", "0.00")}&" 元（"&TEXT(Val!B{_vup},{_SP})&"），投資建議"&Val!B{_vrec}&"。標準版 DCF 約 "&{_T(f"Val!B{_vd}", "0.00")}&" 元、同業倍數法（市場主流約 "&{_T(f"Val!B{_vc0}", "0.00")}&" 元、相對倍數調整後約 "&{_T(f"Val!B{_vc}", "0.00")}&" 元）"&IF(AND(Val!B{_vd}>px,Val!B{_vc}>px),"都高於現價",IF(AND(Val!B{_vd}<px,Val!B{_vc}<px),"都低於現價","一高一低"))&"；A 股同業倍數含結構性溢價，且本模型 FY2028 起的份額與價格（假設）若回落，兩種估值都會下修。"'):
     RD.cell(r, 1, t_); r += 1
 r += 1
@@ -957,7 +965,18 @@ print(_vn.apply(wb, prev="v0.1.0", ver="v0.1.1", built="2026-12-20", note="依�
 for _r in range(2, wb["README"].max_row + 1):   # 版本字樣跟上目前版本（Gemini 12-19 稽核後的獨立核對指出 A2 停在 v0.1.0）
     _v = wb["README"].cell(_r, 1).value
     if isinstance(_v, str) and _v.startswith("版本：v0.1.0（初版）"):
-        wb["README"].cell(_r, 1).value = _v.replace("版本：v0.1.0（初版）", "版本：v0.1.1（初版 v0.1.0 為 2026-12-18；本版修正見版本沿革）", 1)
+        wb["README"].cell(_r, 1).value = _v.replace("版本：v0.1.0（初版）", "版本：v0.2（初版 v0.1.0 為 2026-12-18；本版修正見版本沿革）", 1)
+for _r in range(28, 28 + len(PEERS)):   # v0.2：同業前瞻 P/E＝11 月 20 日收盤（換價錨點）÷ 財報後共識每股盈餘；最新收盤由下方掛鉤換算
+    _t = V.cell(_r, 2).value
+    if not os.environ.get("COORD_RUN"): assert V.cell(_r, 4).value == "2026-11-20", V.cell(_r, 4).value
+    V.cell(_r, 3).value = round(px1120_post.close(_t, "2026-11-20") / feps_(_t), 4)
+    V.cell(_r, 5).value = (f"收盤 ÷ 前瞻每股盈餘 {feps_(_t):.3f} 元（同花順一致預期 FY2026 {FEPS[_t][0]}、FY2027 {FEPS[_t][1]}，依天數加權；{FEPS[_t][2]}；"
+                           f"https://basic.10jqka.com.cn/{_t[:6]}/worth.html）；前一版用 9–10 月的 stockanalysis 前瞻 P/E 隨股價換算")
+_ri = {IN.cell(x, 1).value: x for x in range(1, IN.max_row + 1) if IN.cell(x, 1).value}
+IN.cell(_ri["fpe"], 5).value = round(80.32 / feps_("002463.SZ"), 4)
+IN.cell(_ri["fpe"], 8).value = f"收盤 ÷ 前瞻每股盈餘 {feps_('002463.SZ'):.3f} 元（同花順一致預期 FY2026 3.81、FY2027 6.35；2026-12-17；https://basic.10jqka.com.cn/002463/worth.html）"
+IN.cell(_ri["fpe"], 9).value = "與四家同業同一來源、同一算法；前一版用 10 月 22 日 stockanalysis 前瞻 P/E 20.66 隨股價換算"
+print(_vn.apply(wb, prev="v0.1.1", ver="v0.2", built="2026-12-24", note=VNOTE, short="三情境分開、毛利率與費用假設改用公司實績、同業前瞻盈餘更新到第三季財報後"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "wus")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("VG_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

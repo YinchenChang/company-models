@@ -1,4 +1,4 @@
-# KION（KGX.DE，法蘭克福）個股模型 v0.1 — AI實體應用 Project（線 5 倉儲物流自動化）
+# KION（KGX.DE，法蘭克福）個股模型 v0.2 — AI實體應用 Project（線 5 倉儲物流自動化）
 # 用法：python3 physical_ai/kion/build_kion.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json
 #       python3 physical_ai/kion/build_kion.py --raw OUT  → 只寫一本（讀環境變數 KION_OVERRIDE 的 JSON 覆寫 In 頁基準值）
 # 金額：十億歐元（EUR B）；股數：百萬股；EPS、股價：歐元。會計年度＝曆年（12 月底）。評價日 2026-12-31。
@@ -10,7 +10,7 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.1"; DATE = "20261124"
+VER = "v0.2"; DATE = "20261224"
 NAME = f"{DATE}_KION個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
 SC = ("A", "B", "C"); SCN = {"A": "樂觀", "B": "基準", "C": "保守"}
@@ -44,15 +44,15 @@ inp("cor_rev", "公司本部與內部抵銷營收（FY2026 起維持）", "EUR B
 inp("ias_e26", "公司指引：IAS 調整後 EBIT FY2026（2.30–2.50 億歐元中點）", "EUR B", 0.230, 0.240, 0.250, "Interested-party", Q3R + "：IAS 調整後 EBIT 指引 230–250 百萬歐元", "前三季 0.1722（率 6.8%）", CO)
 inp("its_e26", "公司指引：ITS 調整後 EBIT FY2026（6.90–7.40 億歐元中點）", "EUR B", 0.690, 0.715, 0.740, "Interested-party", Q3R + "：ITS 調整後 EBIT 指引 690–740 百萬歐元（7 月為 765–835）", "前三季 0.5287（率 8.8%）", CO)
 inp("cor_e", "公司本部調整後 EBIT（＝集團指引中點 8.45 − IAS − ITS；FY2026 起維持）", "EUR B", -0.130, "=0.845-ias_e26-its_e26", -0.090, "Derived", Q3R + "：集團調整後 EBIT 指引 815–875 百萬歐元", "前三季 0.6325 − 0.1722 − 0.5287 ＝ −0.0684；區間 Assumed")
-inp("adj26", "調整後 EBIT → EBIT 的調整項 FY2026（購買價格分攤攤銷＋非經常項目）", "EUR B", 0.080, 0.120, 0.160, "Assumed", "FY2025 調整後 788.6 − EBIT 500.9 ＝ 287.7（含非經常項目 201.1）；FY2024 139.4（" + KF + "；" + KS + "）", "FY2026 前三季淨利 309.1 反推調整項約 0.08–0.12（Derived 粗估）；未取得 9M 報告 EBIT")
+inp("adj26", "調整後 EBIT → EBIT 的調整項 FY2026（購買價格分攤攤銷＋非經常項目）", "EUR B", 0.085, 0.095, 0.105, "Interested-party", "KION 2026 年第三季法說簡報（2026-10-29）https://www.kiongroup.com/KION-Website-Main/Investor-Relations/Reports-Presentations/2026-Reports-Presentations/Q3-2026/20261028_KION-Group-Update-Call-Q3-2026-final-Chorus-Call.pdf：購買價格分攤 85–90 百萬、非經常項目 0–15 百萬歐元", "對齊公司指引中點，不是獨立推導；前版 0.12 是反推值", CO)
 inp("adjx", "調整項 FY2027 起（購買價格分攤攤銷為主）", "EUR B", 0.060, 0.090, 0.120, "Assumed", "FY2024 調整項 0.139 含非經常 0.028（Derived）→ 攤銷約 0.11；假設逐年下降", "")
 inp("fcf26", "公司指引：自由現金流 FY2026（4.0–5.0 億歐元中點；股權口徑，利息後）", "EUR B", 0.400, 0.450, 0.500, "Interested-party", Q3R + "：自由現金流指引 400–500 百萬歐元（7 月為 420–540）", "前三季 0.1211（去年同期 0.3928）", CO)
 
 sec("B. 命題模組：IAS（Dematic 倉儲自動化）營收＝市場成長 × 相對表現；ITS（堆高機與服務）循環")
 for s, v, lo, hi, tag, note in (("A", 0.12, None, None, "Assumed", "樂觀：訂單回補，新簽專案加速（FY2025 SCS 訂單 +39.5%、營收 +4.4%）"),
-                                ("B", 0.06, 0.00, 0.12, "Analogy", "類比：FY2026 前三季 IAS 訂單 25.75 億（−12.4%）仍略高於營收 25.19（訂單營收比約 1.02）；FY2026 營收 +10.7%（指引）後減速"),
-                                ("C", -0.04, None, None, "Assumed", "保守：訂單下滑傳導到營收")):
-    inp(f"g27i_{s}", f"情境 {s}：IAS 營收年增 FY2027", "%", lo, v, hi, tag, note, "區間見情境 A／B／C 三列" if s != "B" else "類比對象：前三季訂單營收比（Interested-party 數字，推論 Assumed）")
+                                ("B", 0.00, -0.07, 0.08, "Derived", "第三季 IAS 訂單 751、營收 890 百萬歐元（訂單營收比 0.84），前三季 1.02；在手訂單 2,830，年減 4%。近四季訂單約 32.4 億歐元（2025 年 36 億，前三季由 29.4 降到 25.75 億），低於 FY2026 營收 34 億，撐不起成長"),
+                                ("C", -0.07, None, None, "Derived", "保守：營收降到近四季訂單加服務的水準（約 −7%）")):
+    inp(f"g27i_{s}", f"情境 {s}：IAS 營收年增 FY2027", "%", lo, v, hi, tag, note, "區間見情境 A／B／C 三列" if s != "B" else "前版 +6%：只看前三季訂單營收比 1.02，沒有看第三季與在手訂單")
 for s, ref, fml, lo, hi in (("A", "高／樂觀欄 E8、E11", "=(19.60365/10.92945)^(1/6)-1", None, None),
                             ("B", "基準欄 D8、D11", "=(16.94452/10.69434)^(1/6)-1", 0.053, 0.102),
                             ("C", "低／悲觀欄 C8、C11", "=(14.27712/10.45241)^(1/6)-1", None, None)):
@@ -67,14 +67,14 @@ for s, a, lo, hi in (("A", 0.04, None, None), ("B", 0.02, -0.02, 0.04), ("C", -0
 for s, a, lo, hi in (("A", 0.04, None, None), ("B", 0.03, 0.01, 0.05), ("C", 0.01, None, None)):
     inp(f"g28t_{s}", f"情境 {s}：ITS 營收年增 FY2028 起", "%", lo, a, hi, "Assumed", "名目成長 1–5%（通膨加輕微成長）", "")
 inp("its_tm_A", "情境 A：ITS 調整後 EBIT 率 FY2029 目標（FY2026 起線性收斂）", "%", None, 0.105, None, "Assumed", "FY2024 10.7%、FY2025 8.7%、9M FY2026 8.8%（" + KS + "；" + Q3R + "）", "回到 FY2024 水準")
-inp("its_tm_B", "情境 B：ITS 調整後 EBIT 率 FY2029 目標", "%", 0.085, 0.090, 0.105, "Assumed", "FY2026 指引中點 8.7%；公司兩位數 EBIT 率目標已延到 2027 年之後（" + PROF + "）", "")
+inp("its_tm_B", "情境 B：ITS 調整後 EBIT 率 FY2029 目標", "%", 0.083, 0.087, 0.105, "Derived", "FY2026 指引中點 0.715 ÷ 8.2＝8.7%，持平外推；第三季單季 8.3%（KION 2026 年第三季法說簡報（2026-10-29）https://www.kiongroup.com/KION-Website-Main/Investor-Relations/Reports-Presentations/2026-Reports-Presentations/Q3-2026/20261028_KION-Group-Update-Call-Q3-2026-final-Chorus-Call.pdf）", "公司財務長說 2027 年 ITS 利潤率不會比第四季隱含水準好，兩位數目標的時間表另訂（KION 2026 年第三季法說逐字稿（2026-10-29）https://stockanalysis.com/quote/etr/KGX/transcripts/659999-q3-2026/）。前版 9.0% 假設會自己回升")
 inp("its_tm_C", "情境 C：ITS 調整後 EBIT 率 FY2029 目標", "%", None, 0.075, None, "Assumed", "Q3 FY2026 8.3% 續降", "")
 
 sec("C. 損益表下半段與現金流（歐元；FY2026 起）")
 for s, v, lo, hi in (("A", 0.270, None, None), ("B", 0.265, 0.258, 0.272), ("C", 0.255, None, None)):
     inp(f"gm_{s}", f"情境 {s}：毛利率 FY2026 起（營業費用由毛利與營業利益倒推）", "%", lo, v, hi, "Assumed", "FY2023–FY2025 毛利率 FY2024 26.9%、FY2025 26.1%（" + KP + "）", "FY2023 毛利未找到；毛利率只影響營業費用列的拆分，不影響營業利益與估值")
-inp("fin", "淨財務費用 FY2026 起（負值）", "EUR B", -0.150, -0.130, -0.110, "Assumed", "FY2025 −0.1474、FY2024 −0.1880（" + KP + "）", "債務下降趨勢；FY2026 前三季未取得")
-inp("tax_w", "有效稅率", "%", 0.25, 0.28, 0.32, "Assumed", "FY2025 32.0%（含非經常項目）、FY2024 37.4%（" + KP + "）", "德國企業稅率約 30%；高稅率年與非經常項目有關")
+inp("fin", "淨財務費用 FY2026 起（負值）", "EUR B", -0.16, -0.15, -0.13, "Interested-party", "KION 2026 年第三季法說簡報（2026-10-29）https://www.kiongroup.com/KION-Website-Main/Investor-Relations/Reports-Presentations/2026-Reports-Presentations/Q3-2026/20261028_KION-Group-Update-Call-Q3-2026-final-Chorus-Call.pdf：FY2026 指引 −140 至 −160 百萬歐元", "對齊公司指引中點；FY2025 −0.1474。前版 −0.13 假設費用下降，沒有依據", CO)
+inp("tax_w", "有效稅率", "%", 0.3, 0.33, 0.36, "Interested-party", "KION 2026 年第三季法說簡報（2026-10-29）https://www.kiongroup.com/KION-Website-Main/Investor-Relations/Reports-Presentations/2026-Reports-Presentations/Q3-2026/20261028_KION-Group-Update-Call-Q3-2026-final-Chorus-Call.pdf：FY2026 指引 32%–36%", "FY2025 32.0%、FY2024 37.4%；基準略低於指引中點 34%，低值 30% 為德國法定稅率附近。前版 28% 低於公司任何一年的實績與指引", CO)
 inp("nci", "非控制權益損益 FY2026 起", "EUR B", 0.008, 0.012, 0.016, "Assumed", "FY2025 0.0104、FY2024 0.0089（" + KP + "）", "")
 inp("sh_v", "股數（流通普通股；基本＝稀釋）", "百萬股", None, 131.1, None, "Verified", KP + "：131.1 百萬股（FY2024、FY2025 相同；基本與稀釋 EPS 同值）", "")
 inp("pay_r", "配息率（占前一年歸屬母公司淨利）FY2027 起", "%", 0.30, 0.35, 0.45, "Assumed", "FY2025 建議股利 0.62 歐元＝81.3 百萬，占淨利約 35%；FY2024 0.82（" + KP + "）", "FY2026 已付股利為 0.0813（Hist）")
@@ -106,13 +106,14 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 
 sec("E. 同業前瞻 P/E（資料商頁面報價日各異，以 2026-11-20 收盤等比例換算；KION 自身不納入中位數；Derived）")
 PEERS = [("pe_auto", "AutoStore AUTO.OL（立方格 AS/RS）", "=26.20*14.79/14.68", "2026-10-22 頁面 26.20 倍、收盤 14.68 挪威克朗 → 2026-11-20 收盤 14.79"),
-         ("pe_daif", "Daifuku 大福 6383.T（物料搬運系統）", "=21.33*4129/5429", "2026-09-11 頁面 21.33 倍、收盤 5,429 日圓 → 2026-11-20 收盤 4,129"),
+         ("pe_daif", "Daifuku 大福 6383.T（物料搬運系統）", "=13.85*4129/4372", "2026-11-24 頁面 13.85 倍、價 4,372 日圓 → 2026-11-20 收盤 4,129（決算後共識；與 AutoStore、大福模型同一口徑，前版用 9 月 11 日頁面的舊共識）"),
          ("pe_geek", "極智嘉 Geek+ 2590.HK（AMR 貨到人）", "=56.32*5.405/9.22", "2026-09-04 頁面 56.32 倍、收盤 9.22 港元 → 2026-11-20 收盤 5.405")]
 for k, lab, v, note in PEERS:
     inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, v, None, "Derived", f"{SAS}：{note}（{YCL}）", "原值 Interested-party（賣方共識 EPS）；P/E 為股權口徑", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（3 家，供 IAS 部分）", "x", None, "=MEDIAN(pe_auto,pe_daif,pe_geek)", None, "Derived", "少於 8 家，不做迴歸（第 10 節第 7 條）。報價日未取得、不納入：Symbotic（GAAP 虧損，無前瞻 P/E）、Ocado（虧損）、Jungheinrich／豐田自動織機／Hyster-Yale（收盤檔無資料）", "同業皆為自動化設備或系統商，偏高成長；與 KION 的 ITS 堆高機部分不可比")
-inp("pe_its", "ITS（堆高機與服務）適用前瞻 P/E", "x", 6.5, 8.0, 12.0, "Analogy", "類比：KION 自身頁面前瞻 P/E 9.85（2026-09-18，價 40.58）換算 2026-11-20 收盤 29.20 ＝ 7.1 倍（" + SAS + "）；歐洲工業機械常見 10–14 倍", "自我參照；缺獨立的堆高機同業報價（見 pe_med 說明），為承重 Analogy", DV)
+inp("pe_med", "IAS 適用前瞻 P/E（大福、Kardex 兩家平均；AutoStore、極智嘉只作對照）", "x", 10.0, "=AVERAGE(pe_daif,pe_kdx)", 31.6, "Derived", "Dematic 是系統整合商，調整後 EBIT 率約 7%；大福（系統整合）與 Kardex（自動倉儲設備與整合）最接近。AutoStore 毛利率約 72%、賣標準化產品，極智嘉 2026 年才剛轉盈、本益比沒有意義", "只有兩家，所以區間放寬：低 10 倍（一般工業機械）、高 31.6 倍（v0.1 三家中位數，實際上就是 AutoStore）。SSI Schäfer 未上市")
+inp("pe_its", "ITS（堆高機與服務）適用前瞻 P/E", "x", 6.9, 7.7, 11.3, "Analogy", "獨立同業 Jungheinrich：2026-12-23 收盤 20.72 歐元 ÷ 13 位分析師 2027 年每股盈餘共識 2.70 歐元＝7.7 倍（finanzen.net 預估頁 https://www.finanzen.net/schaetzungen/jungheinrich ，2026-12-24 讀取；頁面自列 2027 年 7.76 倍、2028 年 6.91 倍）", "低＝Jungheinrich 以 2028 年共識計的 6.9 倍；高＝它過去五個年底前瞻本益比的中位數 11.3 倍（stockanalysis 比率頁）。KION 自己目前也約 7.7 倍。前一稿的 10 倍是把 Simply Wall St 的 12.9 倍除以盈餘成長推算，12.9 倍經核對是近四季本益比，不採用。Hyster-Yale 虧損（近四季每股虧損），本益比不適用")
 inp("cons_pe", "對照：KION 自身前瞻 P/E（換算至 2026-11-20；不進模型）", "x", None, "=9.85*29.2/40.58", None, "Derived", SAS + "：2026-09-18 頁面 9.85 倍、收盤 40.58 歐元 → 29.20", "", DV)
+inp("pe_kdx", "前瞻 P/E：Kardex KARN（自動倉儲設備與整合；頁面值，未隨收盤換價）", "x", None, "=240.5/12.67", None, "Interested-party", "finanzen.net Kardex 預估頁（2 位分析師，2026-12-22 讀取）https://www.finanzen.net/schaetzungen/kardex ：240.50 歐元 ÷ 2027 年每股盈餘共識 12.67 歐元＝19.0 倍（頁面自列 18.75 倍；2028 年 14.90 歐元）", "自動倉儲設備與整合商，也是 AutoStore 的整合夥伴；只有 2 位分析師，收盤檔沒有這一檔，不隨收盤換價", DV)
 
 # ---------------- Hist ----------------
 # (鍵, 項目, FY2023, FY2024, FY2025)  單位 EUR B
@@ -320,9 +321,9 @@ def build(path, ov=None, sens=None, rev=None):
         for j, f in enumerate(fs): V.cell(vr, 2 + j, f)
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}"); V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
-    r_wi = vrow("IAS 占 FY2028 調整後 EBIT 比例（混合倍數權重）", [f"=PL!H{PR[s]['ias']}*PL!H{PR[s]['iasm']}/PL!H{PR[s]['adj']}" for s in SC], "IAS 適用同業 P/E 中位數，其餘適用 ITS 倍數 pe_its")
-    r_mx = vrow("混合前瞻 P/E＝權重 × 同業中位數 ＋ (1 − 權重) × pe_its", [f"={L}{r_wi}*pe_med+(1-{L}{r_wi})*pe_its" for L in "BCD"], "KION 一半以上盈餘來自堆高機，不能直接套自動化同業倍數")
-    r_cu = vrow("Comparable（未調整）：混合前瞻 P/E × FY2028 EPS", [f"=MAX(0,PL!H{PR[s]['eps']})*{L}{r_mx}" for s, L in zip(SC, "BCD")], "目標時點 2027-11 的 NTM 約 10/12 FY2028＋2/12 FY2029，以 FY2028 代")
+    r_wi = vrow("IAS 占 FY2028 調整後 EBIT 比例（混合倍數權重）", [f"=PL!H{PR[s]['ias']}*PL!H{PR[s]['iasm']}/PL!H{PR[s]['adj']}" for s in SC], "IAS 適用大福與 Kardex 平均 P/E，其餘適用 ITS 倍數 pe_its")
+    r_mx = vrow("混合前瞻 P/E＝權重 × 同業中位數 ＋ (1 − 權重) × pe_its", [f"={L}{r_wi}*pe_med+(1-{L}{r_wi})*pe_its" for L in "BCD"], "KION 約七成盈餘來自堆高機，不能直接套自動化同業倍數")
+    r_cu = vrow("Comparable（未調整）：混合前瞻 P/E × FY2028 EPS", [f"=MAX(0,PL!H{PR[s]['eps']})*{L}{r_mx}" for s, L in zip(SC, "BCD")], "目標價在 2027-12-23，之後 12 個月約等於 FY2028（曆年制），所以乘 FY2028")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -379,7 +380,7 @@ def build(path, ov=None, sens=None, rev=None):
           ("FY2026 IAS 營收：模型 − 前三季 → 隱含第 4 季", f"=PL!F{B_['ias']}-h_ias9m", "=h_ias9m/3", "對照：前三季平均每季；第 4 季隱含值應在其附近"),
           ("FY2026 EPS（模型）vs 前三季 EPS 2.30", f"=PL!F{B_['eps']}", "=h_eps9m", "全年應高於前三季；第 4 季隱含 EPS 為差額"),
           ("FY2026 股權口徑自由現金流（模型 FCFF＋稅後淨利息）vs 指引中點 0.45", f"=PL!F{B_['fcff']}+PL!F{B_['intr']}", "=fcf26", "資本支出比率校準的結果；落在指引 0.40–0.50 內才合理"),
-          ("IAS 訂單營收比（前三季）", "=h_iaso9m/h_ias9m", "", "約 1.02＝g27i 基準的 Analogy 依據"),
+          ("IAS 訂單營收比（前三季）", "=h_iaso9m/h_ias9m", "", "前三季約 1.02；第三季單季 0.84（751 ÷ 890），是 g27i 基準取零成長的依據"),
           ("FY2025 實績 EPS vs 模型 FY2026 EPS 年增", f"=PL!F{B_['eps']}/h_eps_25-1", "", "FY2026 EPS 年增主要來自非經常項目減少"),
           ("加權目標價 vs 現價", "=tp", "=px", "現價 2026-11-20；收盤檔 2026-11-18 為 31.53"),
           ("市值隱含：EV ÷ FY2026 調整後 EBIT（倍）", f"=Val!B{VR['evs']}", "", "工業淨負債口徑")]
@@ -423,7 +424,7 @@ def build(path, ov=None, sens=None, rev=None):
            ("AS/RS 市場規模 2032（WH_ASRS_MKT_2032）", "5 倉儲", "14.28／16.94／19.60", "同左", "十億美元", "同上", "Derived", "In go_* 分子；下游取數 C11:E11"),
            ("市場年增（由上兩列推得）", "5 倉儲", "5.3%／8.0%／10.2%", "=TEXT(go_C,\"0.0%\")&\"／\"&TEXT(go_B,\"0.0%\")&\"／\"&TEXT(go_A,\"0.0%\")", "%/年", "市場年複合當作 IAS FY2028 起基本成長，另加相對差 ias_sp", "Derived", "PL IAS 營收列；一致。FY2027 用 g27i 自設（訂單減速的 Analogy），與線模型不同，理由見 In g27i_B"),
            ("KION IAS 調整後 EBIT 率（追蹤指標 D10）", "5 倉儲", "6.8%（9M 2026）", "=TEXT(PL!F" + str(PR['B']['iasm']) + ",\"0.0%\")&\"（FY2026 指引）\"", "%", "線模型追蹤頁取 2026 前三季；本模型取全年指引中點", "Verified", "一致（前三季 6.8% vs 全年指引中點 7.1%）"),
-           ("IAS 訂單年減（追蹤指標 D10）", "5 倉儲", "−12.4%（9M 2026）", "−12.4%（Hist h_iaso9m）", "%", "同上", "Verified", "一致；用於 g27i_B 的 Analogy"),
+           ("IAS 訂單年減（追蹤指標 D10）", "5 倉儲", "−12.4%（9M 2026）", "−12.4%（Hist h_iaso9m）", "%", "同上", "Verified", "一致；用於 g27i_B"),
            ("AMR 與 AS/RS 每行成本（WH_COST_AMR／ASRS／MANUAL）", "5 倉儲", "0.205／0.197／0.351", "未進公式", "美元/訂單行", "線模型單位經濟", "Derived", "自動化相對人工的成本優勢只作需求背景；未建 Dematic 單位經濟"),
            ("人形每人工當量小時成本（WH_HUMANOID_COST_HR）", "5 倉儲", "155.6／40.0／12.5", "未進公式", "美元/時", "Agility 示意 RaaS", "Derived", "人形進倉經濟性未過關（40 > 35.1）；對 KION 非承重"),
            ("堆高機（ITS）市場", "—", "線模型無此變數", "ITS 全由自設成長率驅動", "—", "線模型只涵蓋自主堆高機於 Interact 行動機器人口徑，未拆分", "Assumed", "ITS 占營收約七成，為承重 Assumed；線模型無可讀變數")]
@@ -451,8 +452,8 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- README ----------------
     RD["A1"] = f"KION（KGX.DE）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-11-24（最新為 2026-10-29 前三季財報）；成品日 2026-11-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 歐元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
-    RD["A3"] = "命題：KION 的盈餘七成靠堆高機（ITS）循環，三成來自 Dematic 倉儲自動化（IAS）；股價取決於 IAS 訂單減速是否傳導到營收、IAS 利潤率能否站穩 7% 以上，以及 ITS 利潤率能否回到 9% 以上；市場把它當堆高機公司定價，倉儲自動化的成長只獲得部分估值"
+    RD["A2"] = '="資料截止日 2026-12-24（最新為 2026-10-29 前三季財報）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 歐元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A3"] = "命題：KION 的盈餘七成靠堆高機（ITS），三成來自 Dematic 倉儲自動化（IAS）。現價約為獲利與現金流的低檔倍數，上檔來自兩項：利潤率不再下滑、倍數回到一般堆高機與系統整合同業的水準；不是靠倉儲自動化重估。自動化訂單已經少於營收，2027 年營收基準是零成長"
     RD["A4"] = (f'="在 IAS 營收 FY2027 年增 "&TEXT(g27i_B,"0%")&"、之後隨線模型市場年增 "&TEXT(go_B,"0.0%")&"、IAS 與 ITS 調整後 EBIT 率 FY2029 達 "&TEXT(ias_tm_B,"0.0%")&"／"&TEXT(its_tm_B,"0.0%")&"、ITS 適用 P/E "&TEXT(pe_its,"0.0")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 歐元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"0.00")&" 十億歐元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 歐元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
     RD["A6"] = "失效條件（可觀察）：IAS 季度訂單連兩季年減超過 10% 且營收年增掉到個位數以下；ITS 調整後 EBIT 率跌破 8%；FY2026 全年指引再下修；自由現金流低於 3 億歐元"
@@ -526,7 +527,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 線 5 倉儲物流自動化。本 README 的數字由 `build_kion.py` 從重算後的成品讀出產生，不手寫。
 
-**本版沒有做的部分：** FY2023 分部、毛利、稅與非控制權益未找到（只取到合併營收、EBIT、淨利與 EPS）；FY2026 前三季報告 EBIT、資本支出、非控制權益帳面金額、Smart Innovation 收購金額未找到；FY2026 的第 4 季以公司指引中點代；Jungheinrich、豐田自動織機、Hyster-Yale 等堆高機同業的報價日 2026-11-20 收盤不在收盤檔，未納入。ITS 倍數（pe_its）為自我參照的 Analogy，是承重輸入。
+**本版沒有做的部分：** FY2023 分部、毛利、稅與非控制權益未找到（只取到合併營收、EBIT、淨利與 EPS）；FY2026 前三季報告 EBIT 已找到（5.71 億歐元，未改模型）、資本支出、Smart Innovation 收購金額未找到；FY2026 的第 4 季以公司指引中點代；豐田自動織機的同日預估本益比未取得，Hyster-Yale 虧損、本益比不適用。ITS 倍數以 Jungheinrich 為參照（單一家，2026-12-23 收盤 ÷ 2027 年共識），仍是承重輸入。
 
 ## 命題
 {RD['A3'].value}
@@ -542,8 +543,8 @@ def write_readme(path, VR, PR, bid, sens, revs):
 |---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 歐元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(Iv['px'])}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–FY2030 自由現金流扣股利 {g(f"C{VR['gate']}"):.2f} 十億歐元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF 50%＋Comparable 50%；Comparable 倍數＝IAS 盈餘占比 × 同業（AutoStore、Daifuku、極智嘉）前瞻 P/E 中位數 {Iv['pe_med']:.1f} 倍＋ITS 占比 × ITS 倍數 {Iv['pe_its']:.1f} 倍（Analogy），再乘情境 FY2028 EPS；相對倍數係數 1.00。
+- 加權目標價 **{f2(tp)} 歐元**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {f2(Iv['px'])}（{Iv['px_date']:%Y-%m-%d} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FY2026–FY2030 自由現金流扣股利 {g(f"C{VR['gate']}"):.2f} 十億歐元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 方法：DCF 標準版 FCFF 50%＋Comparable 50%；Comparable 倍數＝IAS 盈餘占比 × 大福與 Kardex 平均前瞻 P/E {Iv['pe_med']:.1f} 倍＋ITS 占比 × ITS 倍數 {Iv['pe_its']:.1f} 倍（Analogy），再乘情境 FY2028 EPS；相對倍數係數 1.00。
 - 現價相當於情境 B FY2026 EPS 的 {g(f"B{VR['pe4']}"):.1f} 倍；全球 AI 與半導體股 2026-11-16 至 11-20 當週大跌，收盤價下跌不是資料錯誤。
 
 ## 營收與損益（情境 B，EUR B）
@@ -563,7 +564,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 |---|---|
 | ITS 與 IAS 調整後 EBIT 率 FY2029 目標（its_tm、ias_tm） | 季度分部調整後 EBIT 率；公司全年指引 |
 | IAS 營收年增 FY2027（g27i） | IAS 季度訂單與訂單營收比 |
-| ITS 適用 P/E（pe_its） | 歐洲堆高機同業前瞻 P/E（本版缺報價） |
+| ITS 適用 P/E（pe_its） | 歐洲堆高機同業前瞻 P/E（目前只有 Jungheinrich 一家） |
 | 資本支出比率（fc_cx）、工業淨負債口徑 | 年報資本支出、淨財務負債 vs 工業淨負債 |
 | β | 資料商 5 年 β 2.05（2025-11 頁面） |
 
@@ -582,11 +583,11 @@ def write_readme(path, VR, PR, bid, sens, revs):
 {rv}
 
 ## 對帳（線層級變數；xlsx「對帳」頁）
-讀 `physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx`「下游取數」：WH_ASRS_MKT_2026／2032 的低／基準／高 → IAS FY2028 起市場年增 go_C／go_B／go_A（{Iv['go_C']*100:.1f}%／{Iv['go_B']*100:.1f}%／{Iv['go_A']*100:.1f}%）。與線模型不一致：FY2027 IAS 年增用自設的訂單減速 Analogy（基準 {Iv['g27i_B']*100:.0f}%），不用市場年增；ITS（堆高機）線模型沒有可讀變數，全為自設。
+讀 `physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx`「下游取數」：WH_ASRS_MKT_2026／2032 的低／基準／高 → IAS FY2028 起市場年增 go_C／go_B／go_A（{Iv['go_C']*100:.1f}%／{Iv['go_B']*100:.1f}%／{Iv['go_A']*100:.1f}%）。與線模型不一致：FY2027 IAS 年增用依第三季訂單與在手訂單自設（基準 {Iv['g27i_B']*100:.0f}%），不用市場年增；ITS（堆高機）線模型沒有可讀變數，全為自設。
 
 ## 限制與未找到資料
-- FY2023 分部、毛利、稅、非控制權益；資本支出、FY2026 前三季報告 EBIT、非控制權益帳面金額、Smart Innovation 收購金額：未找到。
-- 同業前瞻 P/E 取自資料商頁面（報價日 2026-09-04～10-22），以 2026-11-20 收盤等比例換算（Derived）；只有 3 家，不做迴歸；同業皆為自動化高成長公司，對 ITS 不可比，故用混合倍數。報價日未取得、不納入：Symbotic、Ocado（虧損）、堆高機同業（收盤檔無資料）。
+- FY2023 分部、毛利、稅、非控制權益；資本支出、非控制權益帳面金額、Smart Innovation 收購金額：未找到。
+- 同業前瞻 P/E 取自資料商頁面，以現價等比例換算（Derived）。IAS 用大福與 Kardex 兩家（AutoStore、極智嘉與 Dematic 商業模式不同，只列對照；Kardex 只有 2 位分析師）；ITS 用 Jungheinrich 一家。同業太少是本版最大的弱點，區間已放寬。
 - β 取自資料商 2025-11 頁面（未更新）；rf 為德國 10 年期公債 2026-11 初至中的區間彙整（日期標示不一致）。
 - 工業淨負債（2,685.8）與淨確定給付義務取自搜尋摘要轉述年報，未逐頁回原表核對。
 - 未做：未參與製作的代理獨立核對（Project 規則第 10 條）；tools/model_governance/check_display.py（無 display_check.json）。
@@ -597,7 +598,8 @@ def write_readme(path, VR, PR, bid, sens, revs):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-24）：初版；現價 {f2(Iv['px'])}（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（2026-12-24）：IAS 倍數由三家中位數（31.6 倍，實際就是 AutoStore）改用大福與 Kardex 平均（{Iv['pe_med']:.1f} 倍）；ITS 倍數改用 Jungheinrich 2026-12-23 收盤 ÷ 2027 年共識（8.0 → 7.7 倍）；稅率、淨財務費用、調整項改用公司 2026 年指引；ITS 利潤率不再假設回升（9.0% → 8.7%）；IAS 2027 年營收由 +6% 改為 0%。現價 {f2(Iv['px'])}（{Iv['px_date']:%Y-%m-%d} 收盤）、加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}；前版（v0.1）同一收盤是 55.23 歐元、+73.6%、強力買進。
+- v0.1（2026-11-24）：初版；以 2026-11-20 收盤 29.20 歐元建模。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
@@ -627,15 +629,15 @@ def main():
         cases.append(dict(drv=lab + ("（低）" if side == "lo" else "（高）"), set=f"{k}＝{v:.4g}", key=k, **r))
     for s, r in zip(SC, res[1 + len(specs):]):
         cases.append(dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}", **r))
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rate(up_)))
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
     upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)
     targets = [("目標價＝現價（上檔 0%）", 0.0)] + ([(f"升一級邊界（上檔 {upper:+.0%}）", upper)] if upper is not None else []) + ([(f"降一級邊界（上檔 {lower:+.0%}）", lower)] if lower is not None else [])
     revs = []
-    for key, grid, b0, note in (("its_tm_B", [0.03, 0.05, 0.07, 0.09, 0.105, 0.12], 0.09, "情境 B ITS 調整後 EBIT 率 FY2029 目標（整本重算；情境 A／C 不動）"),
+    for key, grid, b0, note in (("its_tm_B", [0.03, 0.05, 0.07, 0.087, 0.105, 0.12], 0.087, "情境 B ITS 調整後 EBIT 率 FY2029 目標（整本重算；情境 A／C 不動）"),
                                 ("ias_tm_B", [0.0, 0.03, 0.05, 0.075, 0.10, 0.13], 0.075, "情境 B IAS 調整後 EBIT 率 FY2029 目標（整本重算；情境 A／C 不動）"),
-                                ("pe_its", [3, 5, 6.5, 8, 10, 12, 16], 8.0, "ITS 適用前瞻 P/E（整本重算）")):
+                                ("pe_its", [3, 5, 6.5, 7.7, 10, 12, 16], 7.7, "ITS 適用前瞻 P/E（整本重算）")):
         rs = run_cases([{key: x} for x in grid]); ups = [r["up"] for r in rs]
         for lab, tgt in targets:
             val = None

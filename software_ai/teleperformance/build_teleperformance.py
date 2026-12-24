@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Teleperformance（TP）個股模型 v0.1（原型 L：按人力計價的 BPO／客服中心；命題＋官方分部營收 → 損益表 → FCFF DCF＋P/S Comparable）。
-用法：python3 build_teleperformance.py <raw.xlsx> [--sens data/sens_v01_20261219.json] [--rowmap rowmap.json] [--rev data/rev_solve_v01.json] [--set key=value ...]
+用法：python3 build_teleperformance.py <raw.xlsx> [--sens data/sens_v02_20261224.json] [--rowmap rowmap.json] [--rev data/rev_solve_v02.json] [--set key=value ...]
 所有計算為活公式；輸入在 In 頁（藍字），寫死的輸入由 data/inputs/in.csv 擁有。LibreOffice 重算後才有快取值。本版未做事前驗證。
 樣板：software_ai/accenture/（原型 L）；與樣板的差異見 README.md。
 """
@@ -17,7 +17,7 @@ SETS = {}
 for i, a in enumerate(sys.argv):
     if a == "--set":
         k, v = sys.argv[i + 1].split("=", 1); SETS[k] = float(v)
-VER, VDATE = "0.1", os.environ.get("VDATE", "20261219")
+VER, VDATE = "0.2", os.environ.get("VDATE", "20261224")
 SLUG, CODE = "teleperformance", "TEP"
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）
 DATA = os.path.join(HERE, "..", "data")
@@ -76,6 +76,7 @@ add("fx_eurusd", "匯率 EUR/USD（只用於把 Tokenomics 美元推論成本換
 add("bs_date", "資產負債表日（2026 上半年底）", "日期", None, datetime.date(2026, 6, 30), None, D0, H1PR + " 資產負債表")
 add("sh_v", "評價股數（2026 上半年稀釋加權；淨利 216 ÷ 稀釋 EPS 3.70）", "M股", 58.13, 58.38, 59.874, DE,
     "DCF 規格第 3a 節：庫藏股與績效股明細未取得 → 用最近一期稀釋加權股數（Derived＝" + H1PR + " 歸屬母公司淨利 216 ÷ 稀釋 EPS 3.70＝58.38）；低＝StockAnalysis 流通股 58.13（已扣庫藏股，第三方）；高＝已發行總股數 59.874（" + CAPN + "；不扣庫藏股）")
+add("sh_ps", "同業比較用股數（基本流通股；已扣庫藏股）", "M股", None, 58.13, None, D0, "StockAnalysis 流通股 58.13（第三方，單一來源）；同業 P/S、本公司現行 P/S 與歷史相對倍數的市值都用基本流通股，反推每股也要除以同一種股數（2026-12-24 改；原本除以稀釋股數 58.38，低估約 0.4%）")
 add("cash", "現金及約當現金（2026-06-30）", "EUR M", None, 1027.0, None, D0, H1PR + " 資產負債表（2025-12-31 為 996）")
 add("debt", "金融負債（2026-06-30；非流動 3,629＋流動 617；帳面值）", "EUR M", None, 4246.0, None, D0,
     H1PR + " 資產負債表：Other financial liabilities 非流動 3,629、流動 617（2025-12-31：3,182＋1,003）。公司債本金未取得（半年報附註未讀到；帳面值近似本金，DCF 規格 3a 要本金，列為未找到）")
@@ -129,6 +130,7 @@ add("cps", "每成功任務推論成本（Sol 層級市場價；Terra 為低、A
 add("px_dec", "每件推論成本逐年變動（FY2027 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%")
 add("k_ai", "AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）", "比例", 0.3, 0.5, 0.8, AS, "公司未揭露 AI 方案毛利；被自動化工時中保留向客戶收取的部分，需由 TP 付平台與整合成本（第三方 AI 客服平台授權、整合工程與人工監管）；0.5＝保留營收的一半付給 AI 平台與整合、另一半成為 EBITA，也就是保留營收的 EBITA 率 50%，高於 Core（FY2025 約 11.6%）與 Specialized（約 29%）兩個分部（不在兩者之間）；理由是保留營收不再需要坐席人力，但 TP 是轉售第三方 AI 平台的整合商，50% 偏樂觀。這是承重假設，區間 0.3–0.8 保留（0.8＝保留營收 EBITA 率 20%）")
 add("cs", "自動化工時省下的交付成本比例（相對交付成本全額）", "比例", 0.65, 0.85, 1.0, AS, "人事費占營收 71%（H1 2026：3,466÷4,883，Derived），坐席是變動成本（年流動率高，人數可隨量調整）。2026 上半年 LFL −1.7% 而經常性 EBITA 率持平 13.6%、全年指引持平約 14.6%（Verified／Interested-party），但這個持平含 Future Forward 效率計畫的節省（年化 150–170 百萬歐元、重組費用 120–140，TP 2026 第三季營收公告；見 eff_sv）：2026 年內節省約 80 時，重現指引約需 0.82，約 150 時約需 0.67，不扣節省約 0.95。實績與 0.67–0.95 都相容，0.85 為中間值（2026-12-19 依獨立核對，專案預設；v0.1 建置時 0.95）；低端 0.65、高端 1.0")
+add("cmp_ev", "同業比較是否改用企業價值口徑（0＝P/S 股權口徑，規則預設；1＝EV/S 後扣淨債務，處理槓桿差異）", "旗標", None, 0, 1, AS, "TP 淨債務（含租賃）40 億歐元、高於股權市值；同業 P/S 不分槓桿，規則的 P/S 主腿會高估 TP。只列對照，不改規則")
 add("eff_on", "效率計畫節省是否另外加回 Core 成本（1＝加回；0＝不另加：cs 0.85 已由含節省的 2026 實績校準，另加會重複計算）", "旗標", None, 0, None, AS, "2026-12-19 依獨立核對，專案預設：節省另列一個輸入讓讀者看得到，基準不另加；Sens 另列「cs 降到與加回節省相容的值＋加回節省」兩個組合案")
 add("eff_sv", "Future Forward 效率計畫年化節省（eff_on＝1 時自 FY2027 起每年減少 Core 成本）", "EUR M", None, 160, None, IP, Q3PR + "：效率計畫年化節省 150–170、重組費用落在 120–140 高端；取中點 160", "公司指引")
 add("eff_ph26", "FY2026 年內實現的節省占年化節省比例（eff_on＝1 時用）", "比例", None, 0.5, None, AS, "公司未揭露年內實現時點；重組費用上半年已認列 109，取一半（獨立核對 2026-12-19 的估法）")
@@ -575,9 +577,10 @@ vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp",
          "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "ownh", "own_ev", "own_mult", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "stale_rf",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps_med", "ps_n", "evs_med", "own_evs", "ps_note",
-         "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note"]
+         "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note",
+         "sp11", "evh", "ev_comp", "ev_tp", "ev_rec"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
-V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 股數）加權；目標價為 12 個月後（股價基準日＋12 個月），歐元。三情境 25／50／25。上檔空間不是年化報酬。")
+V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 基本流通股數）加權；目標價為 12 個月後（股價基準日＋12 個月），歐元。三情境 25／50／25。上檔空間不是年化報酬。")
 V.cell(VR["hint"], 1, "P/S 主腿與歷史相對倍數（PS）同口徑；本公司只出半年報，PSG 讀數取不到，rel_mult 只用 PS 讀數（5 年內 10 個半年點）。同業 4 家（CNXC、Genpact、EXL、TTEC），少於 8 家不做迴歸。對照列：相對倍數＝1.00 與本公司現行相對值。")
 V.cell(VR["cap"], 1, "結論（情境加權）").font = BOLD
 
@@ -634,26 +637,26 @@ for si, s in enumerate("ABC"):
     V[f"{col}{VR['pvext']}"] = f"={I('ext_on')}*SUM(DCF!C{e['pv']}:G{e['pv']})"
     V[f"{col}{VR['tvpv']}"] = f"=IF({I('ext_on')}=1,{tv37},{tv32})"
     V[f"{col}{VR['ev']}"] = f"={col}{VR['pvx']}+{col}{VR['pvext']}+{col}{VR['tvpv']}"
-    V[f"{col}{VR['eq']}"] = f"=MAX(0,{col}{VR['ev']})+$B${VR['netcash']}"
+    V[f"{col}{VR['eq']}"] = f"=MAX(0,{col}{VR['ev']}+$B${VR['netcash']})"
     V[f"{col}{VR['vps0']}"] = f"={col}{VR['eq']}/$B${VR['sh']}"
-    V[f"{col}{VR['dcf12']}"] = f"={col}{VR['vps0']}*(1+$B${VR['ke']})-$B${VR['dps']}"
+    V[f"{col}{VR['dcf12']}"] = f"=MAX(0,{col}{VR['vps0']}*(1+$B${VR['ke']})-$B${VR['dps']})"
     V[f"{col}{VR['tvsh']}"] = f"={col}{VR['tvpv']}/{col}{VR['ev']}"
     # Comparable：目標日 TTM（窗口＝[股價基準日, 目標日]）：FY2027 占 w、FY2026 占 1−w
     w = f"MIN(1,MAX(0,($B${VR['tp_date']}-DCF!${FC}${DR[s]['end']})/365))"
     V[f"{col}{VR['ttm_rev']}"] = f"={w}*PL!G{PR[s]['rev']}+(1-{w})*PL!{FC}{PR[s]['rev']}"
     V[f"{col}{VR['mult']}"] = f"=$B${VR['ps_med']}*{I('cm_adj')}"
-    V[f"{col}{VR['ev_c']}"] = f"={col}{VR['ttm_rev']}*{col}{VR['mult']}-$B${VR['nciv']}"
-    V[f"{col}{VR['comp12']}"] = f"={col}{VR['ev_c']}/$B${VR['sh']}"
-    V[f"{col}{VR['ref1']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['ps_med']}*{I('rel_one')}-$B${VR['nciv']})/$B${VR['sh']}"
-    V[f"{col}{VR['ref2']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['ps_med']}*$B${VR['own_ratio']}-$B${VR['nciv']})/$B${VR['sh']}"
-    V[f"{col}{VR['ref3']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['evs_med']}*{I('cm_adj')}+$B${VR['netcash']})/$B${VR['sh']}"
+    V[f"{col}{VR['ev_c']}"] = f"={col}{VR['ttm_rev']}*{col}{VR['mult']}"
+    V[f"{col}{VR['comp12']}"] = f"=IF({I('cmp_ev')}=1,{col}{VR['ref3']},{col}{VR['ev_c']}/{I('sh_ps')})"
+    V[f"{col}{VR['ref1']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['ps_med']}*{I('rel_one')})/{I('sh_ps')}"
+    V[f"{col}{VR['ref2']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['ps_med']}*$B${VR['own_ratio']})/{I('sh_ps')}"
+    V[f"{col}{VR['ref3']}"] = f"=({col}{VR['ttm_rev']}*$B${VR['evs_med']}*{I('cm_adj')}+$B${VR['netcash']})/{I('sh_ps')}"
     V[f"{col}{VR['wb']}"] = f"={I('w_dcf')}*{col}{VR['dcf12']}+(1-{I('w_dcf')})*{col}{VR['comp12']}"
     V[f"{col}{VR['wc']}"] = f"={col}{VR['wb']}/$B${VR['px']}-1"
 vrow("pvx", "明確期 FCFF 現值（EUR M）"); vrow("pvext", "延伸期 FCFF 現值（FY2033–FY2037；EUR M；ext_on＝0 時為 0）"); vrow("tvpv", "永續價值現值（EUR M；ext_on＝1 時接 FY2037 年底）"); vrow("ev", "企業價值 EV（EUR M）"); vrow("eq", "股權價值（EV〔下限 0〕＋淨現金減非控制權益；EUR M）")
 vrow("vps0", "每股價值（評價日；EUR）"); vrow("dcf12", "DCF 情境目標價（12 個月後＝每股價值×(1+ke)−股利；EUR）"); vrow("tvsh", "永續價值占 EV 比例")
-V.cell(VR["ch"], 1, "Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標日 TTM 營收 ÷ 股數；股權口徑，不加淨現金）").font = BOLD
+V.cell(VR["ch"], 1, "Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標日 TTM 營收 ÷ 基本流通股數；股權口徑，不加淨現金、不再扣非控制權益）").font = BOLD
 vrow("ttm_rev", "目標日 TTM 營收（EUR M；FY2026 與 FY2027 依目標日窗口加權）"); vrow("mult", "套用 P/S（同業中位 P/S × rel_mult〔cm_adj，PS 讀數〕）")
-vrow("ev_c", "Comparable 股權價值（P/S × 目標日 TTM 營收 − 非控制權益帳面值；EUR M）"); vrow("comp12", "Comparable 情境目標價（P/S 主腿；EUR；股權價值÷評價股數）")
+vrow("ev_c", "Comparable 股權價值（P/S × 目標日 TTM 營收；市值口徑；EUR M）"); vrow("comp12", "Comparable 情境目標價（P/S 主腿；EUR；股權價值÷基本流通股數）")
 vrow("ref1", "對照（不進加權）：P/S 主腿，相對倍數＝1.00（EUR）"); vrow("ref2", "對照（不進加權）：P/S 主腿，相對倍數＝本公司現行相對值（EUR）")
 vrow("ref3", "對照（不進加權）：EV/S 讀數＝同業中位 EV/S × rel_mult × 目標日 TTM 營收 ＋ 淨現金（處理槓桿差異；EUR）")
 V.cell(VR["gaph"], 1, "DCF 與 Comparable 落差分解（情境 B；每股 EUR；公式組成）").font = BOLD
@@ -709,14 +712,19 @@ for si, s_ in enumerate("ABC"):
     V[f"{col}{VR['sbc_pv']}"] = f"={I('sbc_pct')}*(1-{I('tax')})*({terms_})+{I('ext_on')}*SUM(DCF!C{e['sbcpv']}:G{e['sbcpv']})"
     V[f"{col}{VR['sbc_tv']}"] = f"={I('sbc_pct')}*(1-{I('tax')})*IF({I('ext_on')}=1,DCF!G{e['rev']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^((DATE(2037,12,31)-{I('px_date')})/365),PL!{LC}{PR[s_]['rev']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!{LC}{pvr+1})"
     V[f"{col}{VR['sbc_ev']}"] = f"={col}{VR['ev']}+{col}{VR['sbc_pv']}+{col}{VR['sbc_tv']}"
-    V[f"{col}{VR['sbc_vps']}"] = f"=(MAX(0,{col}{VR['sbc_ev']})+$B${VR['netcash']})/$B${VR['sh']}"
-    V[f"{col}{VR['sbc_dcf12']}"] = f"={col}{VR['sbc_vps']}*(1+$B${VR['ke']})-$B${VR['dps']}"
+    V[f"{col}{VR['sbc_vps']}"] = f"=MAX(0,{col}{VR['sbc_ev']}+$B${VR['netcash']})/$B${VR['sh']}"
+    V[f"{col}{VR['sbc_dcf12']}"] = f"=MAX(0,{col}{VR['sbc_vps']}*(1+$B${VR['ke']})-$B${VR['dps']})"
 vrow("sbc_pv", "加回股票薪酬（稅後）：明確期現值（EUR M）"); vrow("sbc_tv", "加回股票薪酬（稅後）：永續價值現值（EUR M）"); vrow("sbc_ev", "企業價值（股票薪酬加回；EUR M）")
 vrow("sbc_vps", "每股價值（股票薪酬加回；評價日；EUR）")
 vrow("sbc_dcf12", "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）", f"={wr('A')}*C{VR['sbc_dcf12']}+{wr('B')}*D{VR['sbc_dcf12']}+{wr('C')}*E{VR['sbc_dcf12']}")
 vrow("sbc_cmp", "對照：DCF（股票薪酬加回；情境加權）相對標準 DCF 目標價的差距", f"=B{VR['sbc_dcf12']}/B{VR['dcf_tp']}-1")
 vrow("sbc_w", "對照：若 DCF 改用加回讀數，加權目標價（EUR）與上檔空間", f"={I('w_dcf')}*B{VR['sbc_dcf12']}+(1-{I('w_dcf')})*B{VR['comp_tp']}", f"=B{VR['sbc_w']}/B{VR['px']}-1")
 V.cell(VR["sbc_note"], 1, "標準 DCF 把股票薪酬當費用（營業利益已扣）；加回讀數未計入稀釋，因此高估，只作與標準讀數對照；不進加權目標價、不改評等。TP 股票薪酬占營收不到 1%，兩讀數差距小。")
+
+V.cell(VR["evh"], 1, "企業價值口徑對照（同業中位 EV/S 之後扣淨債務；不進加權、不改評等）").font = BOLD
+vrow("ev_comp", "同業法目標價：企業價值口徑（情境加權；EUR）與相對現價", f"={wr('A')}*C{VR['ref3']}+{wr('B')}*D{VR['ref3']}+{wr('C')}*E{VR['ref3']}", f"=B{VR['ev_comp']}/B{VR['px']}-1")
+vrow("ev_tp", "加權目標價：同業法改企業價值口徑（EUR）與上檔空間", f"={I('w_dcf')}*B{VR['dcf_tp']}+(1-{I('w_dcf')})*B{VR['ev_comp']}", f"=B{VR['ev_tp']}/B{VR['px']}-1")
+vrow("ev_rec", "同上，依上檔空間級距的評等（對照）", "=" + tier(f"C{VR['ev_tp']}"))
 
 for s in "ABC":
     for y in FCST:
@@ -921,7 +929,7 @@ Rm["A5"] = (f'="投資建議（在自動化、價格保留、新服務與口譯�
 Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 歐元；情境 B 落差 "&TEXT({VB("gap")},"+0.00;-0.00")&" 歐元，其中時點 "&TEXT({VB("gap_t")},"+0.00;-0.00")&"、倍數 "&TEXT({VB("gap_m")},"+0.00;-0.00")&"、股票薪酬 0、槓桿 0。"')
 Rm["A7"] = (f'="二、情境 B FY2026 營收 "&TEXT(PL!{FC}{STR["營收"]}/1000,"0.00")&" 十億歐元（報表年增 "&TEXT(PL!{FC}{STR["營收年增率"]},"0.0%")&"），對照公司 LFL 指引 −1.5% 至 −2.5%；經常性 EBITA 率 "&TEXT(PL!{FC}{STR["經常性 EBITA 率"]},"0.0%")&"，指引約 14.6%（Recon）；FY2032 營收 "&TEXT(PL!{LC}{STR["營收"]}/1000,"0.00")&" 十億歐元、EBITA 率 "&TEXT(PL!{LC}{STR["經常性 EBITA 率"]},"0.0%")&"。"')
 Rm["A8"] = (f'="三、每通 AI 互動推論成本（Tokenomics Sol 層級）"&TEXT(Seg!{FC}{sb["cps"]},"0.000")&" 歐元，FY2032 推論成本只占營收 "&TEXT(Seg!{LC}{sb["inf"]}/Seg!{LC}{sb["rev"]},"0.00%")&"；AI 對 TP 的影響在坐席工時被取代與定價，不在算力成本——AI 互動便宜正是坐席被替代的原因。"')
-Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；反解：主導變數 "&LEFT(Recon!B{RC_REV},FIND("：",Recon!B{RC_REV})-1)&" 要由 "&TEXT(Recon!B{RC_REV+1},"0.00")&" 改為 "&TEXT(Recon!B{RC_REV+2},"0.00")&" 加權目標價才等於現價；只加快自動化（照 FY2026 速度延伸約 "&TEXT({I("a26")}*7,"0%")&"）不改變結論；現行 P/S 為同業中位的 "&TEXT({VB("own_ratio")},"0.00")&" 倍，歷史相對倍數 "&TEXT({I("cm_adj")},"0.00")&"。"')
+Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；反解：主導變數 "&LEFT(Recon!B{RC_REV},FIND("：",Recon!B{RC_REV})-1)&" 要由 "&TEXT(Recon!B{RC_REV+1},"0.00")&" 改為 "&TEXT(Recon!B{RC_REV+2},"0.00")&" 加權目標價才等於現價；只加快自動化（照 FY2026 速度延伸約 "&TEXT({I("a26")}*7,"0%")&"）仍是強力買進，但倍數不回升時基準就只到買進；現行 P/S 為同業中位的 "&TEXT({VB("own_ratio")},"0.00")&" 倍，歷史相對倍數 "&TEXT({I("cm_adj")},"0.00")&"。"')
 Rm["A10"] = (f'="五、情境 A／B／C 加權目標價 "&TEXT(Val!C{VR["wb"]},"0.00")&"／"&TEXT(Val!D{VR["wb"]},"0.00")&"／"&TEXT(Val!E{VR["wb"]},"0.00")&" 歐元；分化來自自動化比例、價格保留率、新服務占比與口譯侵蝕（FY2032 AI 淨效果 A／B／C 為 "&TEXT(Seg!{LC}{SR["A"]["net"]}/1000,"0.0")&"／"&TEXT(Seg!{LC}{SR["B"]["net"]}/1000,"0.0")&"／"&TEXT(Seg!{LC}{SR["C"]["net"]}/1000,"0.0")&" 十億歐元）。"')
 Rm["A12"] = "v1.3 展示層"
 Rm["A13"] = (f'="Teleperformance："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 歐元（上檔 "&TEXT({VB("up")},"+0.0%;-0.0%")&"）；本版未做事前驗證。"')
@@ -929,9 +937,9 @@ Rm["A14"] = "本版要點"
 Rm["A15"] = "官方報告分部三個（Core Services Americas、Core Services Europe, MEA & Asia-Pacific、Specialized Services；另有控股 EBITA）；分部營收合計與合併值差 0，分部 EBITA＋控股與合併 EBITA 差 0（FY2024 起；FY2023 為舊分部口徑，未找到同口徑 EBITA）。"
 Rm["A16"] = "命題模組為原型 L 的 BPO 版：公司不揭露坐席工時、時薪與價量拆分，時薪由 FY2025 Core 營收與期末人數反推（Derived）；FY2026 的自動化比例由前九月 LFL 實績反推（Derived，主要是 T&S 內容審核被 AI 取代），FY2027 起的自動化比例、價格保留率、新服務占比、口譯侵蝕為 Assumed，情境分化依據見 In 頁。"
 Rm["A17"] = ("推論成本只讀 Tokenomics v22.0 快照任務 2（6 分鐘短互動，類比）；公司未揭露 token 量與 AI 互動量，不以聊天基數乘倍數。Comparable 主腿為 P/S 口徑：同業中位 P/S（現價日 " + PXS + "，" + PPF + "，逾期 " + str(PPC["n_stale"]) +
-             " 家，4 家 BPO 同業）× rel_mult（只有 PS 讀數：半年報公司成長比取不到，Derived）× 目標時點 TTM 營收 ÷ 股數；歷史相對倍數 5 年內由 1.49 一路降到 0.38–0.51，回到中位數 0.78 本身就是「AI 侵蝕被高估」的假設，並列相對倍數＝1.00 與現行相對值兩讀數。")
+             " 家，4 家 BPO 同業）× rel_mult（只有 PS 讀數：半年報公司成長比取不到，Derived）× 目標時點 TTM 營收 ÷ 基本流通股數；歷史相對倍數 5 年內由 1.49 一路降到 0.38–0.51，回到中位數 0.78 本身就是「AI 侵蝕被高估」的假設，並列相對倍數＝1.00 與現行相對值兩讀數。")
 Rm["A18"] = "未做事項：股票薪酬加回 DCF 只作對照（Val 與 Recon 並列，不進加權目標價）；事前驗證（專案負責人指示本版跳過）；三層基準協調不適用：非 Siliconomics 覆蓋；算力、Tokenomics 自用讀法、Wattonomics 對照不適用：TP 不自建算力；G13 不適用（股票薪酬占營收不到 1%）。"
-Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")}/1000,"0.0")&" 十億歐元、FY2026 營收年增對 LFL 指引中點差 "&TEXT({VB("g3_rev")}*100,"0.0")&" 點、EBITA 率相對差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"。診斷見 README.md「合理性關卡」：評等同時依賴 cs（被替代工時的成本彈性，基準 "&TEXT({I("cs")},"0.00")&"）、k_ai（保留營收的 AI 交付成本，基準 "&TEXT({I("k_ai")},"0.00")&"）、WACC（"&TEXT({VB("wacc")},"0.00%")&"，β 依現行槓桿重新加槓桿為 "&TEXT({VB("beta_l")},"0.00")&"）與相對倍數回歸（"&TEXT({I("cm_adj")},"0.00")&"，現行 "&TEXT({VB("own_ratio")},"0.00")&"）四項，另有兩個單項可降為買進：延伸期自動化一路走到上限（ext_tomax）、併購支出高端（acq_run）；FY2032 前的自動化速度幾乎不影響（Recon 第 4 節）。屬經濟判斷；恆等式核對皆為 0。"')
+Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")}/1000,"0.0")&" 十億歐元、FY2026 營收年增對 LFL 指引中點差 "&TEXT({VB("g3_rev")}*100,"0.0")&" 點、EBITA 率相對差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"。診斷見 README.md「合理性關卡」：評等同時依賴 cs（被替代工時的成本彈性，基準 "&TEXT({I("cs")},"0.00")&"）、k_ai（保留營收的 AI 交付成本，基準 "&TEXT({I("k_ai")},"0.00")&"）、WACC（"&TEXT({VB("wacc")},"0.00%")&"，β 依現行槓桿重新加槓桿為 "&TEXT({VB("beta_l")},"0.00")&"）與相對倍數回歸（"&TEXT({I("cm_adj")},"0.00")&"，現行 "&TEXT({VB("own_ratio")},"0.00")&"）四項，另有兩個單項可降為買進：延伸期自動化一路走到上限（ext_tomax）、併購支出高端（acq_run）；FY2032 前的自動化要比三情境各再快約 37 個百分點才會把目標價拉到現價（Recon 第 4 節）。屬經濟判斷；恆等式核對皆為 0。"')
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率 "&TEXT({I("rf_date")},"yyyy-mm-dd")&"（與現價日相差 "&TEXT({VB("stale_rf")},"0")&" 個交易日，"&{VB("stale_rf","C")}&"）；同業 P/S 價格日 {PP["as_of"]}（逾期 {PPC["n_stale"]} 家）；無風險利率取 {RFC["source"].split("（")[0]}（非官方收盤，單一來源）。2026 上半年（2026-07-30 公布）與第三季營收（2026-11-05 公布）已滾入；下一次公告為 2026 年報（2027-02-25）。"')
 Rm["A22"] = "主要失效條件（可觀察）：Core LFL 除 T&S 轉負（AI 侵蝕擴散到一般客服量，2026 Q3 為 +2.9%）、經常性 EBITA 率跌破 13%（2026 上半年 13.6%）、Specialized 口譯量持續下滑（9M 2026 LFL −3.6%）、2027 指引 LFL 仍為負、2028 目標大幅下修。"
@@ -950,7 +958,7 @@ mp = [("Seg", "hc_y25、util、hrs、hg、rg、fx26、a26、a32_A/B/C、r26、r3
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.1（2026-12-19）：首版；樣板 software_ai/accenture/（原型 L）；2026 上半年財報與第三季營收滾入。"
+Rm["A39"] = "版本沿革：v0.2（2026-12-24）：AI 保留營收的利潤率由 50% 降到 30%（對齊公司自己利潤率最高的分部，Specialized 約 29%）；股權價值與每股價值以 0 為下限（股東責任有限，保守情境原為負值）；同業比較加企業價值口徑對照（Val 頁尾列加權結果）；同業比較的股數改用基本流通股 58.13 百萬股、不再扣非控制權益。v0.1（2026-12-19）：首版；樣板 software_ai/accenture/（原型 L）；2026 上半年財報與第三季營收滾入。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJKL": ws_.column_dimensions[col].width = 14

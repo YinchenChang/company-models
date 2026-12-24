@@ -36,7 +36,7 @@ def solve(name, mk, lo, hi, incr, iters=14):
     v = (lo + hi) / 2
     return {"value": v + incr, "tp": tp(mk(v))[0], "note": None}
 res = {"wacc_adj": solve("wacc_adj", lambda v: [("wacc_adj", v)], -0.085, 0.0, 0.0),
-       "wl27": solve("wl27", lambda d: [("wl27_A", 0.42 + d), ("wl27_B", 0.32 + d), ("wl27_C", 0.20 + d)], 0.0, 6.0, 0.32)}
+       "wl27": solve("wl27", lambda d: [("wl27_A", 0.68 + d), ("wl27_B", 0.64 + d), ("wl27_C", 0.50 + d)], 0.0, 6.0, 0.64)}
 res["_base"] = {"tp": base_tp, "px": px}
 json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(res)

@@ -1,7 +1,7 @@
 # NVIDIA（NVDA）收支與估值模型 v0.2.1（AI 半導體 Project：運算層第一個樣板）
 # 用法：python3 nvidia/build_nvidia.py raw.xlsx ；再以 LibreOffice headless 重算
 # 會計年度 FY(t)＝t−1 年 2 月～t 年 1 月，約等於日曆年 t−1（FY(t) 直接取 CY(t−1)，不跨年加權；11/12 落在同一日曆年）。金額：十億美元（US$B）。
-import sys, os, glob
+import sys, os, glob, re
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
@@ -277,6 +277,24 @@ inp("beta_u", "產業無槓桿 β（採用）：自算 US 半導體 同業中位
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v)", "與 WACC 權重同一口徑")
 inp("blume_a", "Blume 調整係數（調整後 β＝a × 原始 β ＋ 1 − a）", "x", None, 0.67, None, "Derived", "Blume（1971）；Andy 2026-11-05 22:55", "—")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代 v0.3.1 的 beta_med（同業中位數 2.32；低＝× 0.8 再 Blume、高＝未調整）")
+# v0.4（2026-12-24）：FY2028 起的營收校準係數（值由 data/inputs/in.csv 擁有；放在 In 頁價格列之後）
+inp("k_f28", "營收校準係數 FY2028（1＝上游顆數 × 售價照單全收；FY2027 校準值 0.805）", "x", 0.805, 1.0, 1.1, "Assumed", "見輸入表", "見輸入表")
+inp("k_f29", "營收校準係數 FY2029 起：情境 A（顆數＝賣方原始規劃）", "x", 0.805, 0.9, 1.0, "Assumed", "見輸入表", "見輸入表")
+# v0.4：校準缺口來自「賣方原始顆數」。情境 B、C 的顆數由產業部署電力決定，不再乘缺口；情境 A 直接用 2028 年原始顆數，保留 k_f29
+inp("k_f29bc", "營收校準係數 FY2029 起：情境 B、C（顆數已由產業部署電力決定）", "x", 0.805, 1.0, 1.1, "Assumed", "見輸入表", "見輸入表")
+sec("O. NVIDIA 用的顆數係數（v0.4 新增；情境 B、C；讓 NVIDIA 與自研晶片加總後的產業部署電力不變）")
+_NG, _NS = SIL.NAMES["SIF_DeployGW_Base"], {y: SIL.NAMES[f"SIF_DeployGW_Supply_{y}"] for y in (2028, 2029)}
+_NI = {"bw": SIL.NAMES["SIF_it_GB"], "rb": SIL.NAMES["SIF_it_VR"], "ru": SIL.NAMES["SIF_it_RU"], "hp": SIL.NAMES["SIF_it_HP"]}   # 每顆 IT 資本支出（千美元）：上游用它把顆數換成部署電力
+_nw = lambda y: "(" + "+".join(f"{_NI[p]:.6g}*u_{p}_{min(y, 2028) % 100}" + (f"*(1+g29_{p})" if y == 2029 else "") for p in ("bw", "rb", "ru", "hp")) + ")"
+for _y in (2028, 2029):
+    inp(f"unv{_y % 100}_A", f"情境 A：NVIDIA {_y} 顆數 ÷ 原始顆數", "x", None, f"=um{_y % 100}_A", None, "Derived", "＝全產業係數（情境 A 所有平台都照原始規劃，沒有分配問題）", "—")
+for _y, _i, _lo in ((2028, 2, 0.546), (2029, 3, 0.428)):
+    inp(f"unv{_y % 100}_B", f"情境 B：NVIDIA {_y} 顆數 ÷ 原始顆數", "x", _lo, f"={_NG[_i]!r}/{_NG[1]!r}*{_nw(2027)}/{_nw(_y)}", f"=um{_y % 100}_B", "Assumed",
+        f"NVIDIA 占產業部署電力維持 2027 年的比重（約 63%）：產業部署 2027 年 {_NG[1]:.1f} GW → {_y} 年 {_NG[_i]:.1f} GW（Siliconomics {SIL.VERSION} SIF_DeployGW_Base，讀入不改）；各世代以上游每顆 IT 資本支出換算電力（SIF_it_*）",
+        "和 Broadcom、Marvell、Astera Labs 三檔同一假設：自研晶片若維持 2027 年比重（係數 0.94／0.80），總量不變時 NVIDIA 就必須低於全產業平均係數。低＝自研晶片按原始規劃全部部署、AMD 維持比重時的餘額；高＝全產業同一係數（v0.3.16 以前；等於 NVIDIA 比重由 63% 升到 73%）")
+for _y in (2028, 2029):
+    inp(f"unv{_y % 100}_C", f"情境 C：NVIDIA {_y} 顆數 ÷ 原始顆數", "x", None, f"=MIN(unv{_y % 100}_B,{_NS[_y]!r}*um{_y % 100}_C/{_NG[1]!r}*{_nw(2027)}/{_nw(_y)})", None, "Assumed",
+        "情境 C 的產業部署（原始規劃 × 情境 C 係數）× NVIDIA 維持 2027 年比重；不高於情境 B", "加上限的理由：上游情境 C 的 2029 年總量反而比情境 B 多約 8%，不加上限時保守情境會高於基準")
 
 r = 4
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -371,6 +389,7 @@ def uexp(k, y, s):
     if y <= 2027: return f"u_{k}_{y % 100}"
     if y == 2028: return f"u_{k}_28*um28_{s}"
     return f"u_{k}_28*(1+g29_{k})*um29_{s}"
+NVU = lambda t, s: re.sub(r"\bum(2[89])_" + s, r"unv\1_" + s, t) if s in ("B", "C") else t   # v0.4：NVIDIA 自己的顆數與網通用 NVIDIA 係數；Units 頁產業金額份額仍用上游的全產業係數
 UN = wb.create_sheet("Units")
 UN["A1"] = "Units — 加速器顆數（百萬顆；日曆年；與 HBM、台積電、網通模型同一份）與金額份額（模組層級每顆價 × 顆數）。NVIDIA 會計年度 FY(t) 對照日曆年 t−1（FY2027＝CY2026 … FY2030＝CY2029）"
 hdr(UN, 3, ["項目", "單位", "CY2026（FY2027）", "CY2027（FY2028）", "CY2028（FY2029）", "CY2029（FY2030）", "說明"])
@@ -404,8 +423,10 @@ BU = (2027, 2028, 2029, 2030)   # 有「由下而上」推導的會計年度（C
 DEFP = dict(scn="A", flat29=False, krec="k_rec", cnh="c_nh", uf="1", nvm=None, abs="abs_mem", cn="0", opxa="0", pf="1", pm_bw="pm_bw", pm_rb="pm_rb", pm_ru="pm_ru", pm_hp="pm_hp", wta=None)
 for _k, _v in OVR.items():
     if _k.startswith("_P:"): DEFP[_k[3:]] = _v
+DEFP["krpath"] = {2027: "k_rec", 2028: "k_f28", 2029: "k_f29", 2030: "k_f29"}; DEFP["krpathBC"] = {2027: "k_rec", 2028: "k_f28", 2029: "k_f29bc", 2030: "k_f29bc"}   # v0.4（2026-12-24）：校準缺口不再全額延續到 FY2028 之後（In 頁 N 節；原基準＝k_rec 持續，保留為 Sens 低案）
 if "_krdecay" in OVR:   # 原則 48：k_rec 自 FY2028 起線性衰減、FY2030 回到 1（Sens 案例）
-    DEFP["krpath"] = {2027: "k_rec", 2028: "(k_rec+(1-k_rec)/3)", 2029: "(k_rec+2*(1-k_rec)/3)", 2030: "1"}
+    DEFP["krpath"] = ({y: "k_rec" for y in (2027, 2028, 2029, 2030)} if OVR["_krdecay"] == "lo" else {2027: "k_rec", 2028: "k_f28_hi", 2029: "k_f29_hi", 2030: "k_f29_hi"})
+    DEFP["krpathBC"] = DEFP["krpath"] if OVR["_krdecay"] == "lo" else {2027: "k_rec", 2028: "k_f28_hi", 2029: "k_f29bc_hi", 2030: "k_f29bc_hi"}
 import coord_post as CO   # 三層協調試作（2026-11-14；規則 v1.1 C4）：另一側讀數建置（nvidia/coord_alt.py）情境 B、C 於 CY2027 起產業量 × co_r_<yy>（情境 A 不縮放）
 if "_coord" in OVR:   # 另一側讀數：情境 B、C 的產業量 × co_r；情境 A 定義即供給側讀數，不隨讀數縮放（chat 端 2026-11-14）
     DEFP["wta"] = dict(CO.WTA_CO); DEFP["wta_skipA"] = True
@@ -433,9 +454,9 @@ def engine(ws, r0, title, **over):
     c_ = lambda fy: FC[fy]
     cyu = lambda fy: 2028 if (P["flat29"] and cy(fy) == 2029) else cy(fy)   # flat29：CY2029 顆數與 CY2028 持平（FY2030 顆數持平）
     cym = lambda c: 2028 if (P["flat29"] and c == 2029) else c
-    sec_("A. 由下而上（C 欄空白；D＝FY2027≈CY2026 … G＝FY2030≈CY2029；顆數為「認列顆數」＝市場層顆數 × k_rec，FY2027 的 Data Center 營收與毛利率因此等於錨點，FY2028 起沿用 k_rec）")
+    sec_("A. 由下而上（C 欄空白；D＝FY2027≈CY2026 … G＝FY2030≈CY2029；顆數為「認列顆數」＝市場層顆數 × k_rec，FY2027 的 Data Center 營收與毛利率因此等於錨點；v0.4 起 FY2028 改乘 k_f28；FY2029 起情境 A 乘 k_f29、情境 B 與 C 乘 k_f29bc，見 In 頁）")
     def ufx(fy):
-        parts = [P["krpath"][fy] if (P.get("krpath") and P["krec"] == "k_rec") else P["krec"]]
+        parts = [P["krpath" if s == "A" else "krpathBC"][fy] if (P.get("krpath") and P["krec"] == "k_rec") else P["krec"]]
         if cy(fy) >= 2027:
             parts.append(P["uf"])
             if P["nvm"]: parts.append(P["nvm"](cy(fy)))
@@ -444,7 +465,7 @@ def engine(ws, r0, title, **over):
         return "*".join(parts) or "1"
     row("ufac", "NVIDIA 認列顆數乘數（k_rec × Sens 乘數）", "x", {c_(fy): "=" + ufx(fy) for fy in BU}, fmt="0.000")
     for p in NVP:
-        row("u_" + p, f"{PNAME[p]} 認列顆數", "百萬顆", {c_(fy): (f"={W(fy, lambda c: uexp(p, cym(c), s))}*{c_(fy)}{R['ufac']}" if MW else f"=({uexp(p, cyu(fy), s)})*{c_(fy)}{R['ufac']}") for fy in BU}, fmt="0.00")
+        row("u_" + p, f"{PNAME[p]} 認列顆數", "百萬顆", {c_(fy): (f"={NVU(W(fy, lambda c: uexp(p, cym(c), s)), s)}*{c_(fy)}{R['ufac']}" if MW else f"=({NVU(uexp(p, cyu(fy), s), s)})*{c_(fy)}{R['ufac']}") for fy in BU}, fmt="0.00")
     row("nvu", "NVIDIA 認列顆數合計", "百萬顆", {c_(fy): f"=SUM({c_(fy)}{R['u_bw']}:{c_(fy)}{R['u_hp']})" for fy in BU}, fmt="0.00", note="2026＝7.6、2027＝9.7、2028＝9.5（A）")
     pb = lambda p: f"({P['pm_' + p]}+pcpu_{p}+plp_{p}+k_tray*pres_{p})"
     hb = lambda p, fy: f"hbm_{s}_{cy(fy) % 100}/hbm_{s}_26"
@@ -479,8 +500,8 @@ def engine(ws, r0, title, **over):
     row("hbmc", "其中 HBM 成本", "US$B", {c_(fy): "=" + "+".join(f"{c_(fy)}{R['u_' + p]}*{c_(fy)}{R['hc_' + p]}" for p in NVP) for fy in BU})
     row("cn", "中國資料中心運算營收（基準為 0＝公司指引假設；Sens 列恢復）", "US$B", {c_(fy): ("=" + P["cn"] if fy >= 2028 else "=0") for fy in BU})
     row("cnc", "中國部分成本（毛利率同運算）", "US$B", {c_(fy): f"={c_(fy)}{R['cn']}*{c_(fy)}{R['compc']}/{c_(fy)}{R['comp']}" for fy in BU})
-    umx = lambda fy: {2026: "1", 2027: "1", 2028: f"um28_{s}", 2029: f"um29_{s}"}[cyu(fy)]
-    umc = lambda c: {2026: "1", 2027: "1", 2028: f"um28_{s}", 2029: f"um29_{s}"}[cym(c)]
+    umx = lambda fy: {2026: "1", 2027: "1", 2028: NVU(f"um28_{s}", s), 2029: NVU(f"um29_{s}", s)}[cyu(fy)]
+    umc = lambda c: {2026: "1", 2027: "1", 2028: NVU(f"um28_{s}", s), 2029: NVU(f"um29_{s}", s)}[cym(c)]
     row("net", "NVIDIA 網通營收（本模型歸屬 × 情境顆數係數 × 乘數）", "US$B", {c_(fy): (f"={W(fy, lambda c: f'net_{cym(c) % 100}*{umc(c)}')}*{c_(fy)}{R['ufac']}" if MW else f"=net_{cyu(fy) % 100}*{umx(fy)}*{c_(fy)}{R['ufac']}") for fy in BU}, note="markets/network；網通金額與 NVIDIA 顆數成正比" + ("（月數加權）" if MW else ""))
     row("netc", "網通成本（c_net × 營收）", "US$B", {c_(fy): f"=c_net*{c_(fy)}{R['net']}" for fy in BU})
     row("edge", "Edge Computing 營收", "US$B", {"D": "=a27_edge", **{c_(fy): f"={c_(fy - 1)}{r}*(1+eg)" for fy in BU[1:]}})
@@ -543,7 +564,7 @@ cal = CAL_ROW + 1
 pbraw = "+".join(f"u_{p}_26*(pm_{p}+pcpu_{p}+plp_{p}+k_tray*pres_{p})" for p in NVP)
 UN.cell(cal, 1, "NVIDIA 認列顆數係數 k_rec ＝ 錨點 Data Center 營收 ÷ （市場層顆數 × 基準售價的運算營收 ＋ 網通歸屬）（FY2027；營收與成本同比例縮放）"); UN.cell(cal, 2, "x")
 UN[f"C{cal}"] = f"=a27_dc/(PL!D{Z_['comp']}+PL!D{Z_['net']})" if MW else f"=a27_dc/({pbraw}+net_26)"; UN[f"C{cal}"].number_format = "0.0000"
-UN.cell(cal, 7, "Derived：以已發生的實績校準，FY2028 起沿用。不改 markets/memory 的共用顆數（市場層顆數維持原值，只在本模型內縮放）。顆數層與售價層無法分開識別，k_rec 是兩者的合併係數；k_tray 變動時 k_rec 隨之重算，營收水準不變")
+UN.cell(cal, 7, "Derived：以已發生的實績校準，只用於 FY2027；FY2028 起改用 In 頁 k_f28、k_f29、k_f29bc（v0.4）。不改 markets/memory 的共用顆數（市場層顆數維持原值，只在本模型內縮放）。顆數層與售價層無法分開識別，k_rec 是兩者的合併係數；k_tray 變動時 k_rec 隨之重算，營收水準不變")
 defname("k_rec", f"Units!$C${cal}"); UN[f"D{cal}"] = "Derived"; K_ROW = cal
 pbu = "+".join(f"PL!D{A_['u_' + p]}*(pm_{p}+pcpu_{p}+plp_{p}+k_tray*pres_{p})" for p in NVP)
 UN.cell(cal + 1, 1, "非 HBM 成本占基準售價 c_nh ＝ [(1−錨點毛利率) × 由下而上營收 − HBM 成本 − 網通成本 − Edge 成本] ÷ Σ 認列顆數 × 基準售價（FY2027）"); UN.cell(cal + 1, 2, "x")
@@ -732,18 +753,18 @@ def rec(label, ref, getter, src, note="", fmt="#,##0.0", pt=False, fmts=None):
     RC.cell(rr_, 9, src); RC.cell(rr_, 10, note); rr_ += 1
 pl = lambda key, y: (lambda s: f"=PL!{FC[y]}{SUMR[(s, key)]}")
 RC.cell(rr_, 1, "A. FY2028 vs 公司指引與共識（校準時未使用）").font = BOLD; rr_ += 1
-rec("FY2028 營收 vs 指引推算（FY2027 錨點 ×(1＋70%)）", "=a27_rev*(1+g28_gr)", pl("rev", 2028), "公司 Q2 FY27 法說（二手）；美元金額：未找到公司直接陳述", "工作單記約 US$690B；本列用錨點 × 1.7 推算")
-rec("FY2028 營收年增 vs 指引 70%（差距以百分點計）", "=g28_gr", pl("g", 2028), "同上", "", fmt="0.0%", pt=True)
+rec("FY2028 營收 vs 指引推算（FY2027 錨點 ×(1＋75%)）", "=a27_rev*(1+g28_gr)", pl("rev", 2028), "公司 Q3 FY27 法說逐字稿；美元金額：公司沒有直接陳述", "本列用錨點 × 1.75 推算")
+rec("FY2028 營收年增 vs 指引 75%（差距以百分點計）", "=g28_gr", pl("g", 2028), "同上", "", fmt="0.0%", pt=True)
 rec("FY2028 營收 vs 共識推算（共識 FY2027 營收 ×(1＋63%)）", "=cons_rev27*(1+cons_g28)", pl("rev", 2028), "stockanalysis／Yahoo（二手）", "共識 FY2028 營收直接值：未找到")
 rec("FY2028 毛利率 vs 指引 72–73% 中點（百分點）", "=g28_gm", pl("gm", 2028), "二手報導；逐字稿未取得", "", fmt="0.0%", pt=True)
 rec("FY2027 錨點 EPS vs 共識 FY2027 EPS", "=cons_eps27", pl("eps", 2027), "stockanalysis（二手）", "")
-rec("FY2028 EPS vs 共識 FY2028 EPS", "=cons_eps28", pl("eps", 2028), "247wallst／Wallstreetzen（二手）", "共識區間 15.70–16.13（In 頁）", fmt="0.00")
+rec("FY2028 EPS vs 共識 FY2028 EPS", "=cons_eps28", pl("eps", 2028), "stockanalysis（二手；2026-12-21）", "分析師區間 13.13–19.65（In 頁；10 月）", fmt="0.00")
 rec("FY2028 毛利率：v0.1 對照案例（只調售價 pf_cal）vs 指引 72–73% 中點（百分點）", "=g28_gm", lambda s: f"=Sens!E{SB[PFCASE]['gm']}", "Sens 對照案例（只調售價，顆數不縮放）", "與公司指引不一致：只調售價時 HBM 成本相對營收被放大，FY2028 毛利率偏低", fmt="0.0%", pt=True)
 rec("FY2029 EPS（共識：未找到）", None, pl("eps", 2029), "—", "WallStreetSmart 自有模型 FY2029 EPS 20.70（非共識，不採）", fmt="0.00")
 RC.cell(rr_, 1, "B. FY2027 水準差與 k_rec（v0.1.1：基準已用 k_rec 校準到錨點；未校準的差額保留供查）").font = BOLD; rr_ += 1
 ABU = PB["A"]; ZBU = PB0
 rec("Data Center 營收：未校準由下而上（k_rec＝1；運算＋網通）vs 公司錨點", "=a27_dc", lambda s: f"=PL!D{ZBU['comp']}+PL!D{ZBU['net']}", "公司 Q1～Q3 實績＋Q4 指引（v0.1 基準的差額）", "FY2027 三情境相同（情境係數從 CY2028 起）")
-rec("認列顆數係數 k_rec（Derived）", None, lambda s: "=k_rec", "錨點 Data Center ÷ 未校準由下而上", "以已發生的實績校準，FY2028 起沿用；營收與成本同比例縮放；顆數層與售價層無法分開識別", fmt="0.000")
+rec("認列顆數係數 k_rec（Derived）", None, lambda s: "=k_rec", "錨點 Data Center ÷ 未校準由下而上", "以已發生的實績校準，只用於 FY2027（v0.4 起 FY2028 改用 k_f28、FY2029 起 k_f29／k_f29bc）；營收與成本同比例縮放；顆數層與售價層無法分開識別", fmt="0.000")
 rec("認列後 FY2027 Data Center 營收 vs 錨點（應為 0）", "=a27_dc", lambda s: f"=PL!D{ABU['comp']}+PL!D{ABU['net']}", "校準恆等式，非獨立檢驗", "")
 rec("認列後 FY2027 毛利率 vs 錨點毛利率（應為 0；百分點）", "=a27_gp/a27_rev", lambda s: f"=PL!D{ABU['bugm']}", "c_nh 校準恆等式，非獨立檢驗", "", fmt="0.0%", pt=True)
 rec("認列顆數（百萬顆）：k_rec × 市場層 vs 市場層 CY2026 NVIDIA 顆數", "=u_bw_26+u_rb_26+u_ru_26+u_hp_26", lambda s: f"=PL!D{ABU['nvu']}", "市場層 UNITS（markets/memory，未修改）", "認列顆數低於市場層＝顆數層與售價層的合併下調", fmt="0.00")
@@ -789,7 +810,7 @@ srcs = [("公司：Q2 FY27 新聞稿（2026-08-26）", PR + "second-quarter-fisc
         ("公司：Q4 FY25 新聞稿（FY2025 全年；EPS 歷史）", PR + "fourth-quarter-and-fiscal-2025"),
         ("公司：FY2016–FY2024 第四季新聞稿（EPS 歷史）", "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024 等"),
         ("公司：Q1 FY27 CFO 書面說明（網通 14.8 之外的拆分；無法開啟：未找到）", "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q127/Q1FY27-CFO-Commentary.pdf"),
-        ("二手：Q2 FY27 法說摘要（FY2028 營收約 +70%、毛利率路徑）", "https://finance.yahoo.com/technology/ai/articles/nvidia-q2-earnings-call-highlights-230417656.html"),
+        ("二手：Q2 FY27 法說摘要（FY2028 營收約 +75%、毛利率路徑）", "https://finance.yahoo.com/technology/ai/articles/nvidia-q2-earnings-call-highlights-230417656.html"),
         ("二手：CNBC（70% 成長）", "https://www.cnbc.com/2026/08/26/nvidia-70percent-growth-forecast-puts-it-on-track-to-be-tech-no-2-company.html"),
         ("二手：implicator.ai（毛利率路徑 Q4 FY27 71–72%、FY2028 72–73%）", "https://www.implicator.ai/nvidia-70-percent-growth-forecast-margin-outlook/"),
         ("二手：Webull（Q3 指引 108B）", "https://www.webull.com/blog/304-Nvidia-Q2-FY2027-Earnings-Beats-Revenue-EPS-Estimates-Guides-Q3-to-108B"),
@@ -821,10 +842,10 @@ lines = [("NVIDIA（NVDA）收支與估值模型 v0.2.1（AI 半導體 Project�
  ("各世代顆數（markets/memory UNITS × 情境係數）× 每顆售價（橋接表 Rack 頁：GPU 模組＋CPU＋LPDDR＋匣級加價中 NVIDIA 保留的部分；Rubin Ultra 為 Assumed 區間）→ 運算營收；＋網通附掛（markets/network 的「NVIDIA 網通（本模型歸屬）」列，B／C 依顆數係數縮放）＋Edge Computing（公司實績＋成長率）", False),
  ("毛利率：非 HBM 成本占基準售價的比例（c_nh）在 FY2027 校準到公司錨點毛利率；FY2028 起毛利率的變化來自 HBM 與 LPDDR 成本（markets/memory 的情境別價格路徑 × 每顆容量）、NVIDIA 吸收比例（In 頁 abs_mem，Assumed 0–1，基準 0.5）、世代與顆數組合。中國資料中心運算基準為 0（公司 Q3 FY27 指引假設），Sens 列恢復。", False),
  ("EPS 口徑：GAAP 扣除權益證券損益（一次性），含股票薪酬；近似公司自 Q1 FY27 起的新 non-GAAP（含 SBC；Q 頁檢查列差 −0.03～−0.02）。營業費用、稅率、股數：公司實績（Q 頁）＋In 頁假設。", False),
- ("校準：FY2027 ＝ Q1～Q3 實績＋Q4 公司指引（$130.0B ±3%，含多一週）。k_rec（Derived）＝錨點 Data Center 營收 ÷ 未校準的由下而上（市場層顆數 × 橋接表售價＋網通歸屬）；以已發生的實績校準，不用公司對 FY2028 的預測；顆數層與售價層無法分開識別，k_rec 是合併係數，FY2028 起沿用。c_nh 另讓 FY2027 毛利率等於錨點毛利率。驅動因子從 FY2028 起作用。公司指引（FY2028 營收約 +70%、毛利率 72–73%）與共識只在 Recon 對帳，不作校準。", False),
+ ("校準：FY2027 ＝ Q1～Q3 實績＋Q4 公司指引（$130.0B ±3%，含多一週）。k_rec（Derived）＝錨點 Data Center 營收 ÷ 未校準的由下而上（市場層顆數 × 橋接表售價＋網通歸屬）；以已發生的實績校準，不用公司對 FY2028 的預測；顆數層與售價層無法分開識別，k_rec 是合併係數，只用於 FY2027；v0.4 起 FY2028 用 k_f28（1.0）、FY2029 起情境 A 用 k_f29（0.9）、情境 B 與 C 用 k_f29bc（1.0），依據見 In 頁。c_nh 另讓 FY2027 毛利率等於錨點毛利率。驅動因子從 FY2028 起作用。公司指引（FY2028 營收約 +75%、毛利率 72–73%）與共識只在 Recon 對帳，不作校準。", False),
  ("估值：P/E 規則——FY2016–FY2025 年底 P/E 分位（見頂 25 分位、中段中位數、谷底 75 分位）；循環位置用 tools/cycle_position.py 的共用規則（lag 版：FY(t) 對照 CY t−1；見頂年度讀設備市場模型 " + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2028：" + "、".join(f"{s_} {CP.classify_lag(2028, PEAK[s_])}" for s_ in SC) + "）；另列以本模型營收路徑自己的見頂年判斷的對照欄（只作對照）。10 年落後 P/E 規則值標「不適用」（歷史倍數含高成長期溢價；保留計算，不進結論）；結論用現價 ÷ FY2028 EPS（模型與共識）。前瞻 P/E 歷史資料由擁有者另行提供，本版不做。", False), ("", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未單獨使用。公司原文＝8-K 新聞稿（nvidianews.nvidia.com，已抓取）；CFO 書面說明、10-Q、法說逐字稿無法開啟，相關數字只經搜尋摘要（標二手），原文待人工複核。", False),
- ("已知限制：(1) k_rec 是顆數層與售價層的合併係數（無法分開識別，Recon B2 列各候選來源與公開資料，皆未驗證）；FY2028 起沿用 k_rec 假設該缺口持續；Sens 對照案例顯示 v0.1 未校準基準與只調售價（pf_cal）的結果，後者 FY2028 毛利率與公司指引不一致。(2) 吸收比例、Rubin Ultra 售價、ASIC 單價、Edge 與網通毛利率為 Assumed。(3) P/E 歷史只有一個可用序列（Macrotrends，9 年）；自算需要會計年度年底收盤價（未找到）。(4) 10 年落後 P/E 規則值不適用：歷史倍數含高成長期溢價，乘在 FY2028 EPS 上得到的價格遠高於現價（Val 頁 What must be true）。(5) FY↔CY 近似：Rubin 在 CY2026 的 1.7M 顆多數出貨在 FY2027 Q4 之後。(6) 網通的 B／C 縮放假設組合不變。(7) 公司 FY2028 美元指引（約 $690B）未找到直接陳述。", False)]
+ ("已知限制：(1) k_rec 是顆數層與售價層的合併係數（無法分開識別，Recon B2 列各候選來源與公開資料，皆未驗證）；v0.4 起不再假設該缺口全額持續（FY2028 消失；FY2029 起只有情境 A 保留一半，Assumed）；Sens 對照案例顯示 v0.1 未校準基準與只調售價（pf_cal）的結果，後者 FY2028 毛利率與公司指引不一致。(2) 吸收比例、Rubin Ultra 售價、ASIC 單價、Edge 與網通毛利率為 Assumed。(3) P/E 歷史只有一個可用序列（Macrotrends，9 年）；自算需要會計年度年底收盤價（未找到）。(4) 10 年落後 P/E 規則值不適用：歷史倍數含高成長期溢價，乘在 FY2028 EPS 上得到的價格遠高於現價（Val 頁 What must be true）。(5) FY↔CY 近似：Rubin 在 CY2026 的 1.7M 顆多數出貨在 FY2027 Q4 之後。(6) 網通的 B／C 縮放假設組合不變。(7) 公司 FY2028 美元指引（約 $690B）未找到直接陳述。", False)]
 lines.append(("v0.1.2（2026-10-25）：Val 頁新增「0. 目標價與上檔空間」（放在 Val 既有內容之後，不位移既有儲存格）與 In 頁目標價情境權重 tp_wA／tp_wB／tp_wC（0.3／0.5／0.2，Assumed）。主估值法標「不適用」，目標價改用十年 P/E 中位數 × 各情境 FY2027 EPS；其餘儲存格不變。", False))
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
@@ -861,8 +882,8 @@ XH, XR, XC = TP.extend_pl(PL, PB, FC, FYS, 2030, {"rev": "rev", "ni": "ni", "sh"
 _h = next(r for r in range(1, V.max_row + 1) if V.cell(r, 1).value == "P/E：十年歷史倍數")
 TPL, TPN = TP.add_tp_section(wb, V,
     eps={s: [f"PL!{XC[y]}{XR[(s, 'eps')]}" for y in range(2027, 2033)] for s in SC}, e_mon=1,
-    fwd={s: [(f"PL!{XC[2028]}{XR[(s, 'eps')]}", 0.25), (f"PL!{XC[2029]}{XR[(s, 'eps')]}", 0.75)] for s in SC},
-    fwd_note="會計年度 FY(t)＝t−1 年 2 月～t 年 1 月：約 12 個月後（2027-10 底）的未來 12 個月＝2027-11～2028-10＝FY2028 的 3 個月＋FY2029 的 9 個月（3/12 × FY2028＋9/12 × FY2029）",
+    fwd={s: [(f"PL!{XC[2028]}{XR[(s, 'eps')]}", "1/12"), (f"PL!{XC[2029]}{XR[(s, 'eps')]}", "11/12")] for s in SC},
+    fwd_note="目標時點 2027 年 12 月下旬（同 DCF）的未來 12 個月＝2028 年 1–12 月；會計年度 FY(t)＝t−1 年 2 月～t 年 1 月 → 1/12 × FY2028＋11/12 × FY2029（前版以 2027-10 底為準，用 3/12、9/12）",
     peers=[("AMD", "AMD", 37.90, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 45.09（2026-10-30 頁面，價格 504.8）→ 前瞻 EPS 11.2；P/E＝2026-11-13 基準 47.70（v0.3.13）× Yahoo Finance 日線收盤 2026-11-20 424.39 ÷ 2026-11-13 收盤 534.06（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）；v0.3.11 為 2026-11-13 換算、v0.3.10 為 2026-11-05 基準", "Interested-party（資料商彙整賣方預估）"),
            ("Broadcom", "AVGO", 17.50, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 18.74（2026-10-30 頁面，價格 326.08）→ 前瞻 EPS 17.4；P/E＝2026-11-13 基準 19.95（v0.3.13）× Yahoo Finance 日線收盤 2026-11-20 304.41 ÷ 2026-11-13 收盤 347.01（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）；v0.3.11 為 2026-11-13 換算、v0.3.10 為 2026-11-05 基準", "Interested-party（資料商彙整賣方預估）"),
            ("Marvell", "MRVL", 21.66, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 42.09（2026-10-27 頁面，價格 237.6）→ 前瞻 EPS 5.645；P/E＝2026-11-13 基準 27.77（v0.3.13）× Yahoo Finance 日線收盤 2026-11-20 122.28 ÷ 2026-11-13 收盤 156.76（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）；v0.3.11 為 2026-11-13 換算、v0.3.10 為 2026-11-05 基準", "Interested-party（資料商彙整賣方預估）"),
@@ -1073,7 +1094,7 @@ SE.cell(_w0 + 2, 1, f"做法：認列顆數乘數（k_rec × Sens 乘數）自 C
 _t0 = _w0 + 4
 _W = None
 SB_W = engine(SE, _t0 + 7, "案例區塊：Wattonomics 錨定（情境 B × wta）", scn="B", wta=WTA_D)
-_W = _wta_tp(SE, SB_W["end"] + 1, SB_W, FYS, 2030, {"rev": "rev", "ni": "ni", "sh": "sh", "eps": "eps"}, TPL, XC, XR, [(2028, 0.25), (2029, 0.75)], "nm10", "#,##0.00", "US$")
+_W = _wta_tp(SE, SB_W["end"] + 1, SB_W, FYS, 2030, {"rev": "rev", "ni": "ni", "sh": "sh", "eps": "eps"}, TPL, XC, XR, [(2028, "1/12"), (2029, "11/12")], "nm10", "#,##0.00", "US$")
 _e = lambda s_, y: f"PL!{XC[y]}{XR[(s_, 'eps')]}"
 _wta_table(SE, _t0, [("FY2027 EPS", "0.00"), ("FY2028 EPS", "0.00"), ("FY2029 EPS", "0.00"), ("目標價", "#,##0.00")],
            [("基準（Sens 主表基準＝情境 A；目標價＝情境加權）", [_e("A", 2027), _e("A", 2028), _e("A", 2029), _W["tp_base"]]),
@@ -1214,7 +1235,12 @@ if V36 and not OVR:
                                            "已公布月數 6 → 9；主讀數（累計實績對層級同期間換算）差距 −31.1% → −23.9%，仍超過 ±15%；第二讀數（最近一季 × 4 對層級全年）由 Q2 改 Q3，差距 −25.3% → −9.7%，在門檻內；"
                                            "判定由「對帳中」改為「時差邊界（參考）」，對帳中項目數 1 → 0。兩讀數的定義沒有改。第二讀數改用較晚的一季後差距偏小（成長年度裡最近一季年化高於全年平均），讀法見 Coord 頁 F3。"
                                            "Siliconomics 的公司錨點（375.46）與它自己的 C0 判定還沒有納入第三季，與本頁不同步。加權目標價 316.02、上檔空間、評等與所有估值數字不變。"))
+if V36 and not OVR:   # v0.4（2026-12-24）：FY2028 起不再全額延續 FY2027 校準缺口（見 README.md v0.4）
+    print(px1120_post.apply(wb, "v0.4", "v0.4（2026-12-24）：營收校準係數改用公司自己的數據判斷。原本把 FY2027 的校準缺口（係數 0.805）全額延續到 FY2028 之後，FY2028 營收只比第四季指引年化多約 6%（公司過去三年這個比率是 1.37～1.56 倍）。"
+                                           "改為 FY2028 係數 1.0（區間 0.805～1.10）；FY2029 起情境 A 0.9、情境 B 與 C 1.0，標籤 Assumed。同時把情境 B、C 的 NVIDIA 顆數係數由全產業平均（2028 年 0.65、2029 年 0.56）降為 0.56、0.48：Broadcom 等三檔已假設自研晶片維持 2027 年電力比重，總量不變時 NVIDIA 要用同一假設。同業倍數改用 12 月的前瞻盈餘；同業法的盈餘年度與 DCF 對齊到 2027 年 12 月。依據：上游 2027 年顆數與每封裝售價已改自建估計與 NVIDIA 認列口徑，再乘 0.805 是重複下修；採購承諾可支撐的 FY2028 營收也在這個範圍。"
+                                           "公司 FY2028 成長說法由約 70% 更新為約 75%（第三季法說逐字稿；只作對照，不拿來反推基準）。目標價前後值見 README.md 與 Val 頁。"))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peer_eps as _pe; _pe.apply(wb)   # 同業前瞻 P/E 改用未來 12 個月共識每股盈餘（data/peer_eps.csv）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "nvidia")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("NV_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

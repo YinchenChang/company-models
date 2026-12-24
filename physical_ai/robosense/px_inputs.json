@@ -2,7 +2,7 @@
  "folder": "physical_ai/robosense",
  "own_symbol": "2498.HK",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；12-25 補匯率",
  "items": [
   {
    "sheet": "In",
@@ -113,6 +113,52 @@
    "symbol": "9660.HK",
    "anchor": 3.12,
    "anchor_close": 3.12
+  },
+  {
+   "sheet": "In",
+   "cell": "E75",
+   "kind": "value",
+   "symbol": "HKD=X",
+   "anchor": 7.8426,
+   "anchor_close": 7.8426
+  },
+  {
+   "sheet": "In",
+   "cell": "B75",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "HKD=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H75",
+   "kind": "note",
+   "symbol": "HKD=X",
+   "anchor": 7.8426,
+   "anchor_close": 7.8426
+  },
+  {
+   "sheet": "In",
+   "cell": "E76",
+   "kind": "value",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "B76",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CNY=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H76",
+   "kind": "note",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
   }
  ]
 }

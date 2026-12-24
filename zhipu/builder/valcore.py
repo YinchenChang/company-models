@@ -261,10 +261,18 @@ def build_val(wb, cfg):
     row("adj", "相對倍數調整係數（開關＝0 時 1；開關＝1 時＝MIN(上限, MAX(0, 1 ＋ FY2030 EBIT 利益率)))", "倍",
         s3(lambda s: f"=IF({I('val_comp_adj_sw')}=1,MIN({I('val_comp_cap')},MAX(0,1+$G${P['d' + s + '_m']})),1)"), fmt="0.000",
         note="基準不調整：同業同為虧損中的 AI 模型公司，倍數已反映同一獲利型態（判斷類，待 Andy 確認）")
-    row("cmev", "Comparable EV＝同業倍數 × 調整係數 × 本模型 NTM 營收", U, s3(lambda s: f"={c('mult')}*{X[s]}{P['adj']}*{X[s]}{P['ntm']}"))
-    row("cmpsm", f"Comparable 每股（{cfg['cur']}）＝MAX(淨現金每股, (EV ＋ 淨現金) ÷ 股數)", PSU,
-        s3(lambda s: f"=MAX({X[s]}{P['ncps']},({X[s]}{P['cmev']}+{c('netcash')})/{c('shares')})"), fmt="#,##0.00")
+    row("ntmT", "本模型目標日的未來 12 個月營收（各情境）＝FY2027 剩餘權重 × FY2027 ＋ 其餘 × FY2028", U,
+        s3(lambda s: f"={w26}*$D${P[s + '_rev']}+(1-{w26})*$E${P[s + '_rev']}"), name="VAL_NTMRevT", span=("D", "D"),
+        note="目標價是 12 個月後的價格，DCF 也推到目標日，倍數乘目標日（2027-12-23）往後 12 個月的營收；兩個日期離年底都是 8 天，權重相同（v0.2 第二輪改正，前版乘現在的未來 12 個月，少算一年）")
+    row("ncT", "目標日淨現金（各情境）＝評價日淨現金 ＋ 2H26 與 FY2027 的 FCFF", U,
+        s3(lambda s: f"={c('netcash')}+$C${P['d' + s + '_fcff']}+$D${P['d' + s + '_fcff']}"), note="扣掉到目標日前模型自己估的燒錢；不計利息收入")
+    row("cmev", "Comparable EV＝同業倍數 × 調整係數 × 目標日的未來 12 個月營收", U, s3(lambda s: f"={c('mult')}*{X[s]}{P['adj']}*{X[s]}{P['ntmT']}"))
+    row("cmpsm", f"Comparable 每股（{cfg['cur']}）＝MAX(淨現金每股, (EV ＋ 目標日淨現金) ÷ 股數)", PSU,
+        s3(lambda s: f"=MAX({X[s]}{P['ncps']},({X[s]}{P['cmev']}+{X[s]}{P['ncT']})/{c('shares')})"), fmt="#,##0.00")
     row("cmps", "Comparable 每股（港元）", "HKD／股", s3(lambda s: f"={X[s]}{P['cmpsm']}/{c('pxfx')}"), fmt="#,##0.00", bold=True)
+    row("cmpsN", "對照（不進目標價）：若乘現在的未來 12 個月營收、用評價日淨現金，Comparable 每股（港元）", "HKD／股",
+        s3(lambda s: f"=MAX({X[s]}{P['ncps']},({c('mult')}*{X[s]}{P['adj']}*{X[s]}{P['ntm']}+{c('netcash')})/{c('shares')})/{c('pxfx')}"), fmt="#,##0.00",
+        note="兩種年度口徑並列；此列是前版寫法")
     row("scen", "情境目標價＝DCF × 權重 ＋ Comparable ×（1 − 權重）", "HKD／股", s3(lambda s: f"={I('val_w_dcf')}*{X[s]}{P['dcf']}+(1-{I('val_w_dcf')})*{X[s]}{P['cmps']}"),
         fmt="#,##0.00")
     row("scenup", "情境上檔空間", "比例", s3(lambda s: f"={X[s]}{P['scen']}/{c('px')}-1"), fmt="0.0%")

@@ -135,6 +135,18 @@
    "symbol": "9868.HK",
    "anchor": 36.619999,
    "anchor_close": 36.619999
+  },
+  {
+   "sheet": "In",
+   "cell": "E54",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HKD=X",
+     "anchor_close": 7.8426,
+     "text": "7.8426"
+    }
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "folder": "physical_ai/regal_rexnord",
  "own_symbol": "RRX",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；2026-12-25 v0.2 新增歐美四家同業（格式同 Fanuc 列）",
  "items": [
   {
    "sheet": "In",
@@ -39,7 +39,7 @@
    "cell": "E136",
    "kind": "scale",
    "symbol": "6954.T",
-   "anchor": 21.1499,
+   "anchor": 21.146542423674845,
    "anchor_close": 5047.0
   },
   {
@@ -55,7 +55,7 @@
    "cell": "E137",
    "kind": "scale",
    "symbol": "6506.T",
-   "anchor": 15.6739,
+   "anchor": 14.512924071082391,
    "anchor_close": 3180.0
   },
   {
@@ -81,6 +81,70 @@
    "symbol": "6268.T",
    "anchor": 3105.0,
    "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E143",
+   "kind": "scale",
+   "symbol": "ETN",
+   "anchor": 18.937347141119222,
+   "anchor_close": 311.329987
+  },
+  {
+   "sheet": "In",
+   "cell": "H143",
+   "kind": "note",
+   "symbol": "ETN",
+   "anchor": 311.329987,
+   "anchor_close": 311.329987
+  },
+  {
+   "sheet": "In",
+   "cell": "E144",
+   "kind": "scale",
+   "symbol": "SU.PA",
+   "anchor": 17.994440031771248,
+   "anchor_close": 226.55
+  },
+  {
+   "sheet": "In",
+   "cell": "H144",
+   "kind": "note",
+   "symbol": "SU.PA",
+   "anchor": 226.55,
+   "anchor_close": 226.55
+  },
+  {
+   "sheet": "In",
+   "cell": "E145",
+   "kind": "scale",
+   "symbol": "NVT",
+   "anchor": 14.482365756541524,
+   "anchor_close": 101.839996
+  },
+  {
+   "sheet": "In",
+   "cell": "H145",
+   "kind": "note",
+   "symbol": "NVT",
+   "anchor": 101.839996,
+   "anchor_close": 101.839996
+  },
+  {
+   "sheet": "In",
+   "cell": "E146",
+   "kind": "scale",
+   "symbol": "HUBB",
+   "anchor": 17.497182661465107,
+   "anchor_close": 403.660004
+  },
+  {
+   "sheet": "In",
+   "cell": "H146",
+   "kind": "note",
+   "symbol": "HUBB",
+   "anchor": 403.660004,
+   "anchor_close": 403.660004
   }
  ]
 }
