@@ -286,7 +286,7 @@ def _v13(cfg):
     fx_ = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip() == p)
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n2", "十億股": "n4", "US$": "n2", "x": "n3"}.get(str(u).strip(), "n2")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -323,7 +323,10 @@ def _v13(cfg):
             "rows": [[f"@Val!A{r}", f"@Val!B{r}|n2", f"@Val!C{r}|sp1", f"@Val!D{r}"] for r in gr] + [[f"@Val!A{r_pxg}", f"@Val!B{r_pxg}|n2", "", f"@Val!D{r_pxg}"]]}
     keep = [b for b in va if not (b.get("type") == "bars" and b.get("title") == "目標價與現價")]
     head_note = {"type": "note", "parts": old_note[:i_cd]}
-    S["valuation"]["blocks"] = [four, head_note, tbl4] + keep
+    g8 = fnd(wb["Val"], "0.8 相對倍數係數")   # v0.4：係數與單一方法並列
+    tbl8 = {"type": "table", "caption": f"@Val!A{g8}", "head": [f"@Val!{c}{g8 + 1}" for c in "ABCDEF"],
+            "rows": [[f"@Val!A{r}", (f"@Val!B{r}|n2" if r != g8 + 7 else "—"), f"@Val!C{r}|n2", f"@Val!D{r}|sp1", f"@Val!E{r}", f"@Val!F{r}"] for r in range(g8 + 2, g8 + 10)]}
+    S["valuation"]["blocks"] = [four, head_note, tbl4, tbl8] + keep
     v_intro = S["valuation"].pop("intro", None)
     if v_intro:
         S["valuation"]["blocks"].insert(2, {"type": "note", "parts": [v_intro]})
@@ -507,7 +510,7 @@ SPEC = {
     ["公司說法（對帳用，不進盈餘）", ["co_wfe25", "co_wfe26", "co_wfe27", "co_sys26"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["中國與出口管制", [
-    ["中國占比與出口管制折損", ["cn_sh", "cutC", "cut_sens"]]]],
+    ["中國占比與出口管制折損", ["cn_sh", "cutC", "cutAB", "cut_sens"]]]],
   ["客戶支援事業群 CSBG（服務、備件、升級、Reliant）", [
     ["CSBG 年增與季拆分", ["g_cs27", "g_cs_A", "g_cs_B", "g_cs_C", "csq2_g", "co_cs26"]]]],
   ["全公司（指引、利潤率、股價與目標價規則）", [

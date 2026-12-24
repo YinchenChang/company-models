@@ -41,11 +41,14 @@ assert all(v == 3 for v in cnt.values()), cnt
 for r in ws_.iter_rows(min_row=40, max_row=50):
     if r[0].value == "SEMI 晶圓前段設備（WFE）":
         SEMI_WFE = ([r[2 + j].value for j in range(5)], f"{rel(EQ_F)}｜Mkt!C{r[0].row}:G{r[0].row}")
-# 2025–2027 三情境相同（設備市場模型的設計）；建置時檢查
+# 2025–2026 三情境相同（設備市場模型 v0.2 起 2027 年也分情境）；建置時檢查
 for k in SER:
-    for j in range(3):
+    for j in range(2):
         assert abs(EQ[(k, "A")][0][j] - EQ[(k, "C")][0][j]) < 1e-9, (k, j)
 PEAK, PEAK_SRC = CP.peak_years(ROOT)
+def _wg(s, y):   # 晶圓前段設備年增文字（讀設備市場成品，不寫死）
+    v = EQ[("wf", s)][0]; return f"{v[y - 2025] / v[y - 2026] - 1:+.0%}".replace("-", "−")
+WGT = {s: f"2027 {_wg(s, 2027)}、2028 {_wg(s, 2028)}、2029 {_wg(s, 2029)}" for s in SC}
 
 # ---------------- In ----------------
 IN = wb.active; IN.title = "In"
@@ -60,7 +63,7 @@ for k in SER:
     for s in SC:
         for j, y in enumerate(YRS):
             inp(f"{k}{s}_{y % 100}", f"{SNM[k]} {y}（情境 {s}）", "US$B", None, EQ[(k, s)][0][j], None, "Derived",
-                EQ[(k, s)][1] if j == 0 else "同上", "設備市場模型：公司資本支出 × 設備占比＋其他廠；2025–2027 三情境相同，2028–29 依情境係數" if (j == 0 and s == "A") else "同上")
+                EQ[(k, s)][1] if j == 0 else "同上", "設備市場模型：公司資本支出 × 設備占比＋其他廠；2025–2026 三情境相同，2027 起依情境" if (j == 0 and s == "A") else "同上")
 for j, y in enumerate(YRS):
     inp(f"semi_wfe_{y % 100}", f"SEMI 晶圓前段設備（WFE）{y}", "US$B", None, SEMI_WFE[0][j], None, "Interested-party" if j else "Verified", SEMI_WFE[1] if j == 0 else "同上",
         "SEMI 2025 實績；2026 起為 SEMI 預測（設備商協會，傾向樂觀；只用於對帳）" if j == 0 else "同上")
@@ -95,12 +98,12 @@ inp("g_int", "微影強度與價格提升（每年；相對晶圓前段設備支
 inp("cap_27", "2027 產能成長（Low-NA EUV 與 DUV 浸潤式）", "%", 0.20, 0.30, 0.35, "Interested-party", "Q2、Q3 2026 法說：2027 產能約 +30%", "Q1 2026 法說：Low-NA EUV 2027「至少 80 台」（2026 約 65 台 → +23%）；低＝20%（Assumed）")
 inp("cap_28", "2028 產能成長", "%", 0.0, 0.15, 0.30, "Assumed", "公司：研究 2028 再 +30%（未確定）", "基準取一半；高＝公司研究值")
 inp("cap_29", "2029 產能成長", "%", 0.0, 0.10, 0.20, "Assumed", "無", "—")
-for s, g, lo, hi in (("A", 0.0, -0.10, 0.10), ("B", -0.10, -0.20, 0.0), ("C", -0.25, -0.40, -0.10)):
+for s, g, lo, hi in (("A", 0.0, -0.10, 0.10), ("B", -0.10, -0.20, 0.0), ("C", -0.40, -0.60, -0.25)):
     inp(f"g_cn_{s}", f"中國系統營收年成長 FY2027–29（情境 {s}）", "%", lo, g, hi, "Assumed",
-        "Analogy：中國占總營收 2024 約 36%→2025 33%→2026 約 20%（公司）；CEO：2027 以後中國需求「仍非常強」（Q3 2026 法說）" if s == "A" else ("出口管制擴大、成熟製程擴產放緩" if s == "B" else "管制擴及浸潤式與維修服務（Assumed 下行）"),
+        "Analogy：中國占總營收 2024 約 36%→2025 33%→2026 約 20%（公司）；CEO：2027 以後中國需求「仍非常強」（Q3 2026 法說）" if s == "A" else ("出口管制擴大、成熟製程擴產放緩" if s == "B" else "MATCH 法案（關鍵機台對中國全國管制）兩院已通過、尚待總統簽署：保守情境視為荷蘭跟進並全面執行；每年 −40% 使 2028 年總營收約少一成，與摩根大通 2026-11-30 的估計（約 10%）同量級（v0.3.8 以前 −25%）"),
         "第二來源：未找到")
 for s, g in (("A", 0.12), ("B", 0.08), ("C", 0.03)):
-    inp(f"g_ibm_{s}", f"IBM 年成長 FY2027–29（情境 {s}）", "%", g - 0.04, g, g + 0.04, "Assumed",
+    inp(f"g_ibm_{s}", f"IBM 年成長 FY2028–29（情境 {s}；FY2027 另列）", "%", g - 0.04, g, g + 0.04, "Assumed",
         "Analogy：IBM 2024 €6,494M→2025 €8,193M（+26%）→2026 錨點約 +49%（公司：EUV 裝機量與生產力升級）" if s == "A" else ("升級需求隨設備支出持平而降溫" if s == "B" else "設備下行時升級需求回落，服務仍隨裝機量成長"),
         "第二來源：未找到")
 
@@ -129,9 +132,9 @@ inp("fx_f", "歐元兌美元 FY2026 以後（Assumed）", "US$/€", 1.05, 1.16,
 inp("px", "股價（Euronext Amsterdam，2026-10-23 收盤）", "€", None, 1407.2, None, "Interested-party", "stockanalysis.com（AMS:ASML）2026-10-23 收盤 €1,407.20", "eulerpool 同為 €1,407.20")
 inp("sa_fpe", "前瞻 P/E（stockanalysis）", "x", None, 24.48, None, "Interested-party", "stockanalysis.com 2026-10-23", "近 12 月 P/E 40.24、EPS 34.97（同站）")
 inp("cons_rev26", "共識營收 FY2026", "€M", None, 44460, None, "Interested-party", "stockanalysis.com（35 位分析師；2026-10-17 更新）", "第二來源：未找到（eulerpool 只有 EPS）")
-inp("cons_eps26", "共識 EPS FY2026", "€", None, 41.21, None, "Interested-party", "stockanalysis.com（non-GAAP 調整後）", "eulerpool：41.24")
+inp("cons_eps26", "共識 EPS FY2026", "€", None, 41.41, None, "Interested-party", "Yahoo Finance 共識 2026-11-17（第三季財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）", "前版 stockanalysis 2026-10-17：41.21")
 inp("cons_rev27", "共識營收 FY2027", "€M", None, 57210, None, "Interested-party", "stockanalysis.com 摘要「Next Year」", "第二來源：未找到")
-inp("cons_eps27", "共識 EPS FY2027", "€", None, 55.93, None, "Interested-party", "stockanalysis.com 摘要「Next Year」", "eulerpool：P/E 2027 24.81 → 隱含 €56.7（Derived）")
+inp("cons_eps27", "共識 EPS FY2027", "€", None, 56.43, None, "Interested-party", "Yahoo Finance 共識 2026-11-17（第三季財報後；docs/workorders/20261117_新增五家_Yahoo基本面快照.md）", "前版 stockanalysis 2026-10-17：55.93")
 inp("eul_pe28", "eulerpool P/E 2028（共識）", "x", None, 18.80, None, "Interested-party", "eulerpool.com（ASML.AS）", "隱含 FY2028 EPS＝現價 ÷ 18.80；第二來源：未找到")
 for s, w in (("A", 0.3), ("B", 0.5), ("C", 0.2)):
     inp(f"tp_w{s}", f"目標價情境權重 {s}", "%", None, w, None, "Assumed", "Andy 可改（工作單 2026-10-25 預設 A 0.3／B 0.5／C 0.2）", "三者合計應為 100%（Val 頁第 0 節列示）")
@@ -182,6 +185,12 @@ for _row in FD.in_rows(dict(
 inp("beta_u", "產業無槓桿 β（採用）：自算 EU 半導體設備 同業中位數 Blume 調整", "x", None, 1.824, None, "Derived", "自算產業 β：EU 半導體設備 同業中位數（Yahoo Finance 月報酬 2021-11～2026-10，對本地大盤迴歸，Hamada 去槓桿、現金修正）；見 In 頁 beta 列來源", "Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）")
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v)", "與 WACC 權重同一口徑")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代上一版的「中位數 × 0.8 再 Blume／中位數未調整」")
+
+# v0.4（2026-12-25）：IBM 的 FY2027 成長改由公司自己的 2026 下半年實績加指引推得（前版各情境 +12%／+8%／+3%，基準比下半年年化還低）；列放在最後，不位移 px 等既有列
+_IB = "Q3 2026 實績 3,288.8（6-K）、Q4 指引約 3,700（公司 2026-10-14）；FY2026 錨點 12,238.8"
+inp("g_ibm27_A", "IBM 年成長 FY2027（情境 A）", "%", 0.142, "=4*g_q4_ibm/a26_ibm-1", 0.30, "Derived", "第四季指引 × 4 ÷ FY2026 − 1：" + _IB, "公司稱升級銷售能否延續是 2027 年最大變數，未給 2027 年數字（Q3 2026 法說 https://www.benzinga.com/news/26/10/62356129）；第四季有認列集中，只放樂觀情境")
+inp("g_ibm27_B", "IBM 年成長 FY2027（情境 B）", "%", 0.08, "=2*(Q!$I$5+g_q4_ibm)/a26_ibm-1", 0.21, "Derived", "（第三季實績＋第四季指引）× 2 ÷ FY2026 − 1，等於 2027 年維持 2026 下半年水準：" + _IB, "低＝前版 8%；高＝第四季年化")
+inp("g_ibm27_C", "IBM 年成長 FY2027（情境 C）", "%", -0.05, 0.03, 0.08, "Assumed", "升級銷售退潮：比 2026 下半年年化低約 10%", "公司列為主要變數，沒有量化")
 
 # ASML_OVERRIDE（v0.3.5 起，敏感度快照用，asml/sens_asml.py；「鍵=@lo／@hi／*倍數／數值；…」＝該鍵的基準欄改取 In 頁低／高欄、乘倍數或改數值；低／高欄是參照本鍵的公式者以基準式代入；正式建置不設）
 OVR = dict(kv.split("=", 1) for kv in os.environ.get("ASML_OVERRIDE", "").split(";") if "=" in kv)
@@ -294,19 +303,19 @@ for s in SC:
     UN.cell(ur, 1, "  其他（類比、功率、光罩、廠務）＝合計 − 邏輯 − 記憶體"); UN.cell(ur, 2, "US$B")
     for y in YRS: UN[f"{YC[y]}{ur}"] = f"={YC[y]}{UR[(s,'wf')]}-{YC[y]}{UR[(s,'lg')]}-{YC[y]}{UR[(s,'mm')]}"; UN[f"{YC[y]}{ur}"].number_format = "0.0"
     UN.cell(ur, 8, "不進 ASML 的需求指數（其他前段的微影含量低；Assumed）"); ur += 2
-UN.cell(ur, 1, "讀法：邏輯指數 2027 約 1.16、記憶體約 1.35（三情境相同）；2028–29 依設備市場情境係數。設備市場的其他代工與記憶體廠含中國廠（中芯、長鑫等）；本模型另以中國系統營收列處理中國，指數的中國成分重疊（限制，見 README）。")
+UN.cell(ur, 1, "讀法：2025–2026 三情境相同，2027 起依設備市場模型各情境。設備市場的其他代工與記憶體廠含中國廠（中芯、長鑫等）；本模型另以中國系統營收列處理中國，指數的中國成分重疊（限制，見 README）。")
 UN.column_dimensions["A"].width = 60; UN.column_dimensions["B"].width = 8; UN.column_dimensions["H"].width = 70
 for c in "CDEFG": UN.column_dimensions[c].width = 11
 
 # ---------------- 引擎：一個情境的完整推導（PL 與 Sens 共用） ----------------
 FYC = YC
-DEFP = dict(gi="g_int", cn="cn_sh26", gcn=None, gibm=None, c28="cap_28", c27="cap_27", gmb="gm_b", phi="phi", nioi="nioi", bb="bb", scn="A", lix=None, mix=None)   # v0.13：Wattonomics 錨定案例用；預設不變（lix／mix＝年→邏輯／記憶體指數儲存格）
+DEFP = dict(gi="g_int", cn="cn_sh26", gcn=None, gibm=None, gibm27=None, c28="cap_28", c27="cap_27", gmb="gm_b", phi="phi", nioi="nioi", bb="bb", scn="A", lix=None, mix=None)   # v0.13：Wattonomics 錨定案例用；預設不變（lix／mix＝年→邏輯／記憶體指數儲存格）
 def engine(ws, r0, title, **over):
     P = dict(DEFP); P.update(over); s = P["scn"]
     if SIL.COORD_ALT and P["lix"] is None and P["mix"] is None and s != "A":   # v0.3.5 三層協調 C4 另一側讀數建置（tools/coord/alt_run.py）：情境 B、C 於 CY2027 起設備市場 AI 分項 × wta（＝另一側讀數比值）；情境 A 不縮放
         P["lix"] = {y: f"(la{s}_{y % 100}*wta_{y % 100}+lo{s}_{y % 100})/(la{s}_26+lo{s}_26)" for y in (2027, 2028, 2029)}
         P["mix"] = {y: f"(dr{s}_{y % 100}*wta_{y % 100}+na{s}_{y % 100})/(dr{s}_26+na{s}_26)" for y in (2027, 2028, 2029)}
-    gcn = P["gcn"] or f"g_cn_{s}"; gibm = P["gibm"] or f"g_ibm_{s}"
+    gcn = P["gcn"] or f"g_cn_{s}"; gibm = P["gibm"] or f"g_ibm_{s}"; gibm27 = P["gibm27"] or f"g_ibm27_{s}"   # v0.4：2027 年另用下半年年化推得的成長率
     ws.cell(r0, 1, title).font = BOLD
     R = {}; r = r0 + 1
     hdr(ws, r, ["項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "說明"]); r += 1
@@ -331,7 +340,7 @@ def engine(ws, r0, title, **over):
     row("sys", "系統營收＝MIN(需求, 產能)", "€B", {"C": "=a25_sys/1000", "D": "=a26_sys/1000", **{FYC[y]: f"=MIN({FYC[y]}{R['dem']},{FYC[y]}{R['cap']})" for y in F3}})
     row("bind", "產能限制生效（1＝是）", "", {FYC[y]: f"=IF({FYC[y]}{R['dem']}>{FYC[y]}{R['cap']},1,0)" for y in F3}, "0")
     row("cnsh", "中國占系統營收", "%", {FYC[y]: f"={FYC[y]}{R['cn']}/{FYC[y]}{R['dem']}" for y in (2026,) + F3}, "0.0%", "產能限制時各組成同比例縮減")
-    row("ibm", "裝機基礎管理（IBM）營收", "€B", {"C": "=a25_ibm/1000", "D": "=a26_ibm/1000", **{FYC[y]: f"={chr(ord(FYC[y])-1)}{r}*(1+{gibm})" for y in F3}})
+    row("ibm", "裝機基礎管理（IBM）營收", "€B", {"C": "=a25_ibm/1000", "D": "=a26_ibm/1000", **{FYC[y]: f"={chr(ord(FYC[y])-1)}{r}*(1+{gibm27 if y == 2027 else gibm})" for y in F3}})
     row("rev", "營收", "€B", {FYC[y]: f"={FYC[y]}{R['sys']}+{FYC[y]}{R['ibm']}" for y in YRS})
     row("revg", "營收年增", "%", {FYC[y]: f"={FYC[y]}{R['rev']}/{chr(ord(FYC[y])-1)}{R['rev']}-1" for y in (2026,) + F3}, "0.0%")
     ws.cell(r, 1, "C. 損益").font = BOLD; r += 1
@@ -354,8 +363,8 @@ def engine(ws, r0, title, **over):
 # ---------------- PL：三情境 ----------------
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — ASML 損益（€B；EPS 為歐元）。FY2025 為實績，FY2026 為錨點（前三季實績＋第四季公司指引；三情境相同），FY2027–FY2029 為模型。三情境各一個完整推導區塊（見下方），本頁頂端為摘要"
-SNAME = {"A": "情境 A：基準（設備支出續增；中國持平；IBM +12%）", "B": "情境 B：設備支出 2028 持平、2029 −5%；中國每年 −10%；IBM +8%",
-         "C": "情境 C：設備支出 2028 −20%；中國每年 −25%（管制擴大）；IBM +3%"}
+SNAME = {"A": f"情境 A：樂觀（設備支出 {WGT['A']}；中國持平；IBM 2028 年起每年 +12%）", "B": f"情境 B：基準（設備支出 {WGT['B']}；中國每年 −10%；IBM 2028 年起每年 +8%）",
+         "C": f"情境 C：保守（設備支出 {WGT['C']}；中國每年 −40%（管制法案全面執行）；IBM 每年 +3%）"}
 PB = {}; r0 = 50
 for s in SC:
     PB[s] = engine(PL, r0, SNAME[s], scn=s); r0 = PB[s]["end"] + 2
@@ -467,7 +476,7 @@ hdr(SE, 3, ["案例", "設定", "FY2027 營收 €B", "FY2027 EPS €", "相對�
 cases = [("微影強度與價格 0%／年", "g_int＝0", dict(gi="g_int_lo")), ("微影強度與價格 +6%／年", "g_int＝6%", dict(gi="g_int_hi")),
          ("中國占 FY2026 系統 17%", "非中國基期較大", dict(cn="cn_sh26_lo")), ("中國占 FY2026 系統 23%", "非中國基期較小", dict(cn="cn_sh26_hi")),
          ("中國年成長 −10%", "情境 A（原始顆數） 0%", dict(gcn="g_cn_A_lo")), ("中國年成長 +10%", "", dict(gcn="g_cn_A_hi")),
-         ("IBM 年成長 +8%", "基準 +12%", dict(gibm="g_ibm_A_lo")), ("IBM 年成長 +16%", "", dict(gibm="g_ibm_A_hi")),
+         ("IBM 年成長 低", "FY2027 取低欄、FY2028–29 +8%（基準 +12%）", dict(gibm="g_ibm_A_lo", gibm27="g_ibm27_A_lo")), ("IBM 年成長 高", "FY2027 取高欄、FY2028–29 +16%", dict(gibm="g_ibm_A_hi", gibm27="g_ibm27_A_hi")),
          ("毛利率斜率 ×0.5", "營收規模帶動毛利率的效果減半", dict(gmb="gm_b_lo")), ("毛利率斜率 ×1.5", "", dict(gmb="gm_b_hi")),
          ("營業費用全固定（phi＝0）", "", dict(phi="phi_lo")), ("營業費用變動比例 40%", "營業費用隨營收成長較多", dict(phi="phi_hi")),
          ("2027 產能 +20%", "Low-NA「至少 80 台」的下緣口徑", dict(c27="cap_27_lo")), ("2028 產能 0%", "", dict(c28="cap_28_lo")),
@@ -487,10 +496,10 @@ for n, (nm, setting, ov) in enumerate(cases):
 for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm])
 nn = 5 + len(cases)
-put_case(nn, "情境 B", "設備支出 2028 持平；中國 −10%；IBM +8%", PB["B"], "PL!")
-put_case(nn + 1, "情境 C", "設備支出 2028 −20%；中國 −25%；IBM +3%", PB["C"], "PL!")
+put_case(nn, "情境 B", f"設備支出 {WGT['B']}；中國 −10%；IBM 2028 年起 +8%", PB["B"], "PL!")
+put_case(nn + 1, "情境 C", f"設備支出 {WGT['C']}；中國 −40%；IBM +3%", PB["C"], "PL!")
 SENS_LAST = nn + 1
-SE.cell(nn + 3, 1, "讀法：FY2027 三個設備情境相同（設備市場模型 2027 年三情境相同），B、C 在 FY2027 的差異只來自中國與 IBM；設備情境的差異從 FY2028 才出現。產能上限在基準下未生效（Recon），所以產能案例對 EPS 影響為 0 時，代表需求低於產能。")
+SE.cell(nn + 3, 1, "讀法：設備市場模型 v0.2 起 2027 年三情境不同，B、C 在 FY2027 的差異來自設備市場、中國與 IBM。產能上限在基準下未生效（Recon），所以產能案例對 EPS 影響為 0 時，代表需求低於產能。")
 SE.column_dimensions["A"].width = 34; SE.column_dimensions["B"].width = 36
 for c in "CDEFGH": SE.column_dimensions[c].width = 14
 
@@ -517,10 +526,10 @@ rec("IBM 成長（差距以百分點計）", "=g_ibm26", lambda s: f"=PL!D{PB[s]
 rec("系統營收（€B）vs 指引成長推得（邏輯 +10%、記憶體 +75%）", "=(a25_log*(1+g_log)+a25_mem*(1+g_mem))/1000", pl("sys"), "Q3 2026 法說", "獨立檢驗：錨點系統營收（由第四季總營收與 IBM 指引推得）vs 邏輯／記憶體成長指引")
 RC.cell(rr_, 1, "B. vs 共識（stockanalysis 2026-10-17；eulerpool）").font = BOLD; rr_ += 1
 rec("FY2026 營收（€B）", "=cons_rev26/1000", pl("rev"), "stockanalysis 44.46B")
-rec("FY2026 EPS（€）", "=cons_eps26", pl("eps"), "stockanalysis 41.21（non-GAAP；eulerpool 41.24）", "模型為報告口徑，含 Mistral 評價益約 €1.3／股", fmt="0.00")
+rec("FY2026 EPS（€）", "=cons_eps26", pl("eps"), "Yahoo Finance 2026-11-17：41.41", "模型為報告口徑，含 Mistral 評價益約 €1.3／股", fmt="0.00")
 rec("FY2027 營收（€B）", "=cons_rev27/1000", pl("rev", 2027), "stockanalysis 57.21B")
-rec("FY2027 EPS（€）", "=cons_eps27", pl("eps", 2027), "stockanalysis 55.93（eulerpool 隱含 56.7）", fmt="0.00")
-rec("FY2028 EPS（€；eulerpool P/E 18.80 隱含）", "=px/eul_pe28", pl("eps", 2028), "eulerpool（單一來源）", fmt="0.00")
+rec("FY2027 EPS（€）", "=cons_eps27", pl("eps", 2027), "Yahoo Finance 2026-11-17：56.43", fmt="0.00")
+rec("FY2028 EPS（€；eulerpool P/E 18.80 × 報價日收盤 1,407.2 隱含）", "=1407.2/eul_pe28", pl("eps", 2028), "eulerpool（單一來源）", fmt="0.00")
 RC.cell(rr_, 1, "C. FY2029 vs 公司 2030 目標（2024 投資人日；目標年較模型末年晚一年）").font = BOLD; rr_ += 1
 rec("營收（€B）vs 目標下緣 44", "=t30_rev_lo/1000", pl("rev", 2029), "公司：€44–60B")
 rec("營收（€B）vs 目標上緣 60", "=t30_rev_hi/1000", pl("rev", 2029), "同上")
@@ -576,20 +585,20 @@ SO.column_dimensions["A"].width = 70; SO.column_dimensions["B"].width = 130
 # ---------------- README ----------------
 RD = wb.create_sheet("README", 0)
 lines = [("ASML（ASML.AS／ASML ADR）收支與估值模型 v0.2（AI 半導體 Project 步驟 5：設備與材料）　2026-10-25", True),
- ("模型命題：ASML 是 EUV 唯一供應者，營收由晶圓廠的微影設備支出與裝機基礎服務決定。2026 年 AI 帶動記憶體與先進邏輯擴產，營收約 +36%、毛利率升到 56%；股價約 25 倍前瞻本益比，問題是設備支出在 2027 年後放緩、中國營收占比續降時，產能 +30% 與漲價能否撐住盈餘成長。", False), ("", False),
+ ("模型命題：ASML 是 EUV 唯一供應者，營收由晶圓廠的微影設備支出與裝機基礎服務決定。2026 年 AI 帶動記憶體與先進邏輯擴產，營收約 +36%、毛利率升到 56%；股價約 22 倍前瞻本益比（2026-12-23 收盤 ÷ 未來 12 個月共識），問題是設備支出在 2027 年後放緩、中國營收占比續降時，產能 +30% 與漲價能否撐住盈餘成長。", False), ("", False),
  ("會計年度＝日曆年（FY2026＝2026-01～12）；金額以歐元為主（Q 頁 €M，PL 頁 €B）。FY2026 錨點＝前三季實績（含 2026-10-14 公布的第三季）＋第四季公司指引中點，三情境相同；FY2027–FY2029 由驅動推導。第四季財報預定 2027-01 下旬公布。", False), ("", False),
  ("驅動因子 → 推導量", True),
  ("系統營收（非中國）＝FY2026 錨點 × 晶圓前段設備指數（markets/equipment：邏輯＝先進邏輯＋其他代工邏輯，記憶體＝DRAM 含 HBM＋NAND；FY2026＝1）× 微影強度與價格係數（Assumed +3%／年）；邏輯與記憶體分開，權重＝FY2026 指引成長推得的邏輯占比", False),
  ("中國系統營收：FY2026＝錨點 × 20%（公司：2026 年約 20%），之後 × (1＋情境別年成長)；系統營收＝MIN(需求, 產能上限)，產能＝FY2026 ×（2027 +30%、2028 +15%、2029 +10%）× 強度係數", False),
  ("IBM：前一年 × (1＋情境別成長)。毛利率＝FY2026 錨點毛利率＋斜率 × ln(營收比)（FY2025 與 FY2026 兩點推導）；營業費用＝FY2026 ×［固定＋變動 × 營收比］（兩點推導）；不寫死利益率", False),
- ("情境 A／B／C：設備市場模型的三情境（A 續增；B 2028 持平、2029 −5%；C 2028 −20%）＋中國年成長（0%／−10%／−25%）＋IBM 年成長（+12%／+8%／+3%）", False),
+ (f"情境 A／B／C：設備市場模型的三情境（A {WGT['A']}；B {WGT['B']}；C {WGT['C']}）＋中國年成長（0%／−10%／−40%）＋IBM 年成長（2028 年起 +12%／+8%／+3%；2027 年由 2026 下半年年化推得）", False),
  ("Val：P/E 規則——10 年（2016–2025 年底）P/E 分位，見頂年 25 分位、中段中位數、谷底 75 分位；循環位置依設備股共用規則（各情境見頂年度讀設備市場模型：" + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + CP.fy2027_text(PEAK) + "）。本版未做先驗，無 Andy 合理 P/E 對照。Recon：公司指引、共識、2030 目標、微影占設備支出、產能。Sens：強度與價格、中國、IBM、毛利率斜率、營業費用等", False), ("", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。實績取自 SEC 6-K；法說內容取自公司逐字稿與第三方轉述。", False),
  ("已知限制：(1) 設備市場的其他代工與記憶體廠含中國廠，本模型另以中國系統營收列處理，指數的中國成分重疊；(2) 微影強度與價格（g_int）無直接實證，只有 FY2025 一年可比；(3) 毛利率、營業費用都只有兩點，毛利率對規模的斜率可能高估（FY2026 的 +2.9pt 含漲價與產品組合）；(4) 指數只連結設備支出的成長，匯率變動不進營收；(5) 產能上限以系統總額近似，未分 EUV／DUV；(6) Euronext 年底收盤價未找到，10 年 P/E 用 ADR 價格與 ECB 匯率換算；(7) 2028–29 依設備市場情境係數（Assumed）。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
-CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('應用材料（Applied Materials）', 'AMAT', 21.39, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('科林研發（Lam Research）', 'LRCX', 22.39, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('科磊（KLA）', 'KLAC', 26.65, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('東京威力科創（Tokyo Electron）', '8035.T', 27.09, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('ASM International', 'ASM.AS', 25.77, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）')], fwd={2027: "2/12", 2028: "10/12"}, fwd_note='約 2027-10 時的未來 12 月 ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
+CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('應用材料（Applied Materials）', 'AMAT', 21.39, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('科林研發（Lam Research）', 'LRCX', 22.39, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('科磊（KLA）', 'KLAC', 26.65, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('東京威力科創（Tokyo Electron）', '8035.T', 27.09, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('ASM International', 'ASM.AS', 25.77, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）')], fwd={2028: "12/12"}, fwd_note='目標時點 2027-12-31 之後的 12 個月＝FY2028 全年（會計年度＝日曆年；v0.4 起，前版停在 2027-10 的權重 2／12＋10／12）', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
     cur='€',
     unit_rev='€B',
     unit_ni='€B',
@@ -599,7 +608,7 @@ CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"},
     roe=('FY2023–FY2025', [0.7042, 0.4743, 0.5046], 'stockanalysis 比率頁（2026-10-25 讀取）：FY2023 70.42%、FY2024 47.43%、FY2025 50.46%', '單一來源；近 12 月 65.64%（同站）'),
     nim=('FY2016–FY2025', [(6.88, 1.56), (8.96, 2.07), (10.94, 2.59), (11.82, 2.59), (13.98, 3.55), (18.61, 5.88), (21.17, 5.62), (27.56, 7.84), (28.26, 7.57), (32.67, 9.61)], 'vcpscanner.com 年度損益（十億；網站標示美元，數值與公司歐元報表相同量級；比率不受幣別影響）', '第二來源：FY2025 與 Q 頁實績核對；其餘年度單一來源'),
     cons_tp=(2108, 'stockanalysis（AMS:ASML）：41 位分析師平均 €2,108（中位數 2,100；區間 1,288–2,600），資料更新 2026-10-21', '第二來源：未找到'),
-    cons_feps=('=cons_eps27', '共識前瞻 EPS＝共識 FY2027 EPS（In 頁 cons_eps27，stockanalysis 55.93）；本模型前瞻 EPS 以 FY2028 為主，約晚一年，EPS 因素偏大', 'Derived'),
+    cons_feps=('=cons_eps27', '共識前瞻 EPS＝共識 FY2027 EPS（In 頁 cons_eps27，56.43）；本模型前瞻 EPS 以 FY2028 為主，約晚一年，EPS 因素偏大', 'Derived'),
     peer_note='前段設備同業：應用材料、科林研發、科磊、東京威力科創、ASM International',
     dcf_note='',
     pe10='F26:F35',
@@ -1000,9 +1009,9 @@ for t_ in [
     "命題 2：中國占比下降與產能擴充會不會卡住盈餘——中國營收占比續降時，非中國需求能否補上；公司擴充的產能會不會限制出貨。",
     "命題 3：每股值多少——以 DCF 與同業倍數加權的目標價，相對現價的上檔空間是多少。",
     f'="重點 1：加權目標價"&IF(Val!B{vup}>=0,"略高於","略低於")&"現價，投資建議"&Val!B{vrec}&"：加權目標價約 "&{T0(f"Val!B{vw}")}&" 歐元，比現價 "&TEXT(Val!B{vpx},"#,##0.0")&" "&{UP(f"Val!B{vup}")}&"（上檔空間在正負 25% 之間為中立）。兩種方法差很多：DCF 約 "&{T0(f"Val!B{vd}")}&"、Comparable（相對倍數調整後）約 "&{T0(f"Val!B{vca}")}&"，各占 "&TEXT({I_("tp_w_dcf")},"0%")&" 與 "&TEXT(1-{I_("tp_w_dcf")},"0%")&"。"',
-    f'="重點 2：設備市場情境是最大變數：2027 年三情境每股盈餘相近（順利／平平／不如預期 "&{T2(f"DCF!B{E27}")}&"／"&{T2(f"DCF!C{E27}")}&"／"&{T2(f"DCF!D{E27}")}&" 歐元；設備市場模型 2027 年三情境相同，差異只來自中國與 IBM 成長假設），2028 年拉開到 "&{T2(f"DCF!B{E28}")}&"／"&{T2(f"DCF!C{E28}")}&"／"&{T2(f"DCF!D{E28}")}&"。不如預期情境（2028 年晶圓前段設備支出 "&{WFC}&"）的 2028 年每股盈餘比順利情境低 "&TEXT(-Sens!H{s_c},"0.0%")&"，也低於 2026 年錨點的 "&{T2(f"Recon!C{r_eps26}")}&"。"',
+    f'="重點 2：設備市場情境是最大變數：2027 年三情境每股盈餘相近（順利／平平／不如預期 "&{T2(f"DCF!B{E27}")}&"／"&{T2(f"DCF!C{E27}")}&"／"&{T2(f"DCF!D{E27}")}&" 歐元；差異來自設備市場、中國與 IBM 成長假設），2028 年拉開到 "&{T2(f"DCF!B{E28}")}&"／"&{T2(f"DCF!C{E28}")}&"／"&{T2(f"DCF!D{E28}")}&"。不如預期情境（2028 年晶圓前段設備支出 "&{WFC}&"）的 2028 年每股盈餘比順利情境低 "&TEXT(-Sens!H{s_c},"0.0%")&"，也低於 2026 年錨點的 "&{T2(f"Recon!C{r_eps26}")}&"。"',
     f'="重點 3：DCF 改為標準版（無槓桿自由現金流折現）："&"WACC "&TEXT(wacc,"0.0%")&"（股權成本 "&TEXT(ke,"0.0%")&"＝rf "&TEXT(rf,"0.00%")&" ＋ β "&TEXT(beta,"0.00")&" × ERP "&TEXT(erp,"0%")&"；β 為自算產業 β（歐洲半導體設備同業中位數，Blume 調整）依 ASML 資本結構重新加槓桿，ERP 5% 與 RONIC＝WACC 為假設）、永續成長率 "&TEXT(g_tv,"0.0%")&"，DCF 目標價 "&{T0(f"Val!B{vd}")}&"（舊法股東現金流 "&{T0(f"README!B{OLD['dcf']}")}&"）。平平情境 2030 年起依收斂法（非驅動因子推導）每股盈餘逐年下滑，2032 年 "&{T2(f"DCF!C{E32}")}&"，低於 2029 年的 "&{T2(f"DCF!C{E29}")}&"；終值現值占平平情境企業價值 "&TEXT(Val!C{_rw(V, "其中：終值現值占 EV")},"0%")&"、隱含終值 EV／EBITDA "&TEXT(Val!C{_rw(V, "隱含終值 EV／EBITDA")},"0.0")&" 倍。以情境加權目標價為基準，β 改為 "&TEXT(beta_lo,"0.00")&"（敏感度低案例）時加權目標價 "&{SG(f"Sens!D{_rw(_SE, "β 低／高")}")}&"、WACC −1pt／＋1pt 時 "&{SG(f"Sens!D{_rw(_SE, "WACC ±1pt")}")}&"／"&{SG(f"Sens!F{_rw(_SE, "WACC ±1pt")}")}&"；「"&Sens!A{s_w8}&"」時 "&{SG(f"Sens!D{s_w8}")}&"／"&{SG(f"Sens!F{s_w8}")}&"。Comparable 用同業前瞻本益比中位數 "&TEXT(Val!B{vm},"0.0")&" 倍 × 相對倍數調整係數 "&TEXT(Val!B{vk},"0.00")&"（ASML 過去十年前瞻本益比相對同業的比值），得 "&{T0(f"Val!B{vca}")}&"。"',
-    f'="重點 4：中國與產能都不是主要變數：模型的中國占系統營收由 2026 年 "&TEXT({I_("cn_sh26")},"0%")&" 降到 2029 年 "&TEXT(Recon!G{r_cn},"0.0%")&"～"&TEXT(Recon!C{r_cn},"0.0%")&"（不如預期～順利）；以順利情境為底，中國年成長由 "&TEXT({I_("g_cn_A")},"0%")&" 改為 "&TEXT({I_lo("g_cn_A")},"0%")&"，2028 年每股盈餘只少 "&TEXT(-Sens!H{s_cn},"0.0%")&"。依本模型假設的產能成長，2027 年系統需求只用到產能上限的 "&TEXT(Recon!E{r_cap27},"0%")&"（平平情境），出貨由需求決定、不受產能限制。"',
+    f'="重點 4：基準情境的中國與產能都不是主要變數：模型的中國占系統營收由 2026 年 "&TEXT({I_("cn_sh26")},"0%")&" 降到 2029 年 "&TEXT(Recon!G{r_cn},"0.0%")&"～"&TEXT(Recon!C{r_cn},"0.0%")&"（不如預期～順利）；以順利情境為底，中國年成長由 "&TEXT({I_("g_cn_A")},"0%")&" 改為 "&TEXT({I_lo("g_cn_A")},"0%")&"，2028 年每股盈餘只少 "&TEXT(-Sens!H{s_cn},"0.0%")&"。依本模型假設的產能成長，2027 年系統需求只用到產能上限的 "&TEXT(Recon!E{r_cap27},"0%")&"（平平情境），出貨由需求決定；順利情境用到 "&TEXT(Recon!C{r_cap27},"0%")&"，已貼著上限，再多的設備需求要靠產能增加才接得住。"',
     _r2pt(5, True, amt_fmt="0.00", unit="（€B）"),
 ]:
     RD.cell(rr, 1, t_); rr += 1
@@ -1010,7 +1019,7 @@ rr += 1
 RD.cell(rr, 1, "命題回覆（HTML 用；依本模型計算回答開頭三個命題）").font = BOLD; rr += 1
 for t_ in [
     f'="設備支出放緩時盈餘還能成長嗎？答：2027 年可以，2028 年起要看設備市場。2027 年三情境每股盈餘 "&{T2(f"DCF!B{E27}")}&"／"&{T2(f"DCF!C{E27}")}&"／"&{T2(f"DCF!D{E27}")}&" 歐元，都高於 2026 年錨點 "&{T2(f"Recon!C{r_eps26}")}&"。2028 年設備支出持平的平平情境，每股盈餘 "&{T2(f"DCF!C{E28}")}&"、2029 年 "&{T2(f"DCF!C{E29}")}&"，大致持平；2028 年設備支出 "&{WFC}&" 的不如預期情境降到 "&{T2(f"DCF!D{E28}")}&"，低於 2026 年。盈餘續增要靠設備支出續增（順利情境 2028 年 "&{T2(f"DCF!B{E28}")}&"）；本模型假設的微影強度與價格提升（每年 "&TEXT({I_("g_int")},"0%")&"）不足以抵銷設備支出下滑。"',
-    f'="中國占比下降與產能擴充會卡住盈餘嗎？答：影響都不大。模型的中國占系統營收由 2026 年 "&TEXT({I_("cn_sh26")},"0%")&" 降到 2029 年 "&TEXT(Recon!G{r_cn},"0.0%")&"～"&TEXT(Recon!C{r_cn},"0.0%")&"（對照的 2025 年 "&TEXT(Recon!B{r_cn},"0%")&" 是占總營收，口徑不同）；以順利情境為底，中國年成長由 "&TEXT({I_("g_cn_A")},"0%")&" 改為 "&TEXT({I_lo("g_cn_A")},"0%")&"，2028 年每股盈餘少 "&TEXT(-Sens!H{s_cn},"0.0%")&"。產能方面，依本模型假設（2027 年產能成長 "&TEXT({I_("cap_27")},"0%")&"），2027 年系統需求只用到產能上限的 "&TEXT(Recon!C{r_cap27},"0%")&"～"&TEXT(Recon!G{r_cap27},"0%")&"（順利～不如預期）；把 2027 年產能成長降到 "&TEXT({I_lo("cap_27")},"0%")&"，每股盈餘變動 "&TEXT(Sens!H{s_cap},"0.0%")&"。"',
+    f'="中國占比下降與產能擴充會卡住盈餘嗎？答：基準情境影響不大；順利情境的產能已貼著上限。模型的中國占系統營收由 2026 年 "&TEXT({I_("cn_sh26")},"0%")&" 降到 2029 年 "&TEXT(Recon!G{r_cn},"0.0%")&"～"&TEXT(Recon!C{r_cn},"0.0%")&"（對照的 2025 年 "&TEXT(Recon!B{r_cn},"0%")&" 是占總營收，口徑不同）；以順利情境為底，中國年成長由 "&TEXT({I_("g_cn_A")},"0%")&" 改為 "&TEXT({I_lo("g_cn_A")},"0%")&"，2028 年每股盈餘少 "&TEXT(-Sens!H{s_cn},"0.0%")&"。產能方面，依本模型假設（2027 年產能成長 "&TEXT({I_("cap_27")},"0%")&"），2027 年系統需求只用到產能上限的 "&TEXT(Recon!C{r_cap27},"0%")&"～"&TEXT(Recon!G{r_cap27},"0%")&"（順利～不如預期）；把 2027 年產能成長降到 "&TEXT({I_lo("cap_27")},"0%")&"，每股盈餘變動 "&TEXT(Sens!H{s_cap},"0.0%")&"。"',
     f'="每股值多少？答：加權目標價約 "&TEXT(Val!B{vw},"#,##0.00")&" 歐元，比現價 "&TEXT(Val!B{vpx},"#,##0.0")&" "&{UP(f"Val!B{vup}")}&"，投資建議"&Val!B{vrec}&"。加權目標價＝DCF "&TEXT(Val!B{vd},"#,##0.00")&" 與 Comparable 各占 "&TEXT({I_("tp_w_dcf")},"0%")&"／"&TEXT(1-{I_("tp_w_dcf")},"0%")&"；進加權的 Comparable 是相對倍數調整後的 "&TEXT(Val!B{vca},"#,##0.00")&"（同業前瞻本益比中位數 "&TEXT(Val!B{vm},"0.0")&" 倍 × 相對倍數調整係數 "&TEXT(Val!B{vk},"0.00")&"，上檔空間 "&{SG(f"README!B{rr + 4}")}&"）。只看 Comparable 目標價（市場主流同業法，不做相對倍數調整）為 "&TEXT(Val!B{vc},"#,##0.00")&"（上檔空間 "&{SG(f"Val!B{vuc}")}&"），頁首橫幅中間格放這個值，用來對照市場主流的目標價；兩者只差在相對倍數調整係數。市場共識目標價 "&{T0(f"Val!B{vcons}")}&" 高出許多：共識目標價 ÷ 共識前瞻每股盈餘約 "&TEXT({I_("cons_tp")}/{I_("cons_feps")},"0.0")&" 倍，遠高於同業前瞻本益比中位數 "&TEXT(Val!B{vm},"0.0")&" 倍。"',
 ]:
     RD.cell(rr, 1, t_); rr += 1
@@ -1231,5 +1240,8 @@ print(px1120_post.apply(wb))
 # v0.3.8（2026-12-06，Gemini G-A01 第 17 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-06", note='更正（Gemini G-A01 第 17 批 A01-asml-01、02）——(1) 12 個月內股利 8.24 → 7.50 歐元（FY2025 全年股利；原以 2026 前三季已付 × 4/3 推估，重複放大期末股利）；(2) 長期折舊率改用 20-F 合併現金流量表折舊攤銷 739.8／918.6／1,025.9。以 12 月 3 日收盤 1,263.80 計加權目標價 1,292.70 → 1,293.67，中立不變', short='股利與折舊率改 20-F（Gemini G-A01 第 17 批）'))
+# ---------------- v0.4（2026-12-25）：設備市場 v0.2、IBM 2027 年、前瞻期間、同業未來 12 個月 EPS（asml/v040_post.py） ----------------
+import v040_post  # noqa: E402
+print(v040_post.apply(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "asml")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
