@@ -176,14 +176,14 @@
      "q": "2026-09-30",
      "actual": "2026-09-30",
      "company": 1.93,
-     "peer_median": null,
-     "n_peers": 1,
-     "rel": null
+     "peer_median": 1.92,
+     "n_peers": 2,
+     "rel": 1.0052083333333333
     }
    ],
    "ps_stats": {
-    "n": 19,
-    "median": 1.0093457943925235,
+    "n": 20,
+    "median": 1.0072770638629285,
     "min": 0.8413793103448276,
     "max": 1.325153374233129
    },
@@ -345,7 +345,7 @@
      "actual": "2026-09-30",
      "company": null,
      "peer_median": null,
-     "n_peers": 1,
+     "n_peers": 2,
      "rel": null
     }
    ],
@@ -372,21 +372,21 @@
     ],
     "method": "v2"
    },
-   "ps_reading": 1.0093457943925235,
+   "ps_reading": 1.0072770638629285,
    "psg_reading": 1.1186673334392203,
    "psg_reading_ref_only": 1.1186673334392203,
-   "geo_base": 1.0093457943925235,
+   "geo_base": 1.0072770638629285,
    "base_source": "只有 PS（PSG 讀數無法計：PSG 有效點不足 12）",
    "sens": {
     "low": 0.8413793103448276,
     "high": 1.325153374233129,
-    "ps_only": 1.0093457943925235,
+    "ps_only": 1.0072770638629285,
     "psg_only": null
    },
    "divergence": null,
    "divergence_gt_30pct": null,
    "valid_points": {
-    "ps": 19,
+    "ps": 20,
     "psg": 5,
     "window_quarters": 20,
     "min_required": 12,
@@ -565,14 +565,14 @@
    "q": "2026-09-30",
    "actual": "2026-09-30",
    "company": 1.93,
-   "peer_median": null,
-   "n_peers": 1,
-   "rel": null
+   "peer_median": 1.92,
+   "n_peers": 2,
+   "rel": 1.0052083333333333
   }
  ],
  "ps_stats": {
-  "n": 19,
-  "median": 1.0093457943925235,
+  "n": 20,
+  "median": 1.0072770638629285,
   "min": 0.8413793103448276,
   "max": 1.325153374233129
  },
@@ -734,7 +734,7 @@
    "actual": "2026-09-30",
    "company": null,
    "peer_median": null,
-   "n_peers": 1,
+   "n_peers": 2,
    "rel": null
   }
  ],
@@ -761,18 +761,18 @@
   ],
   "method": "v2"
  },
- "ps_reading": 1.0093457943925235,
+ "ps_reading": 1.0072770638629285,
  "psg_reading": 1.1186673334392203,
- "geo_base": 1.0093457943925235,
+ "geo_base": 1.0072770638629285,
  "base_source": "只有 PS（PSG 讀數無法計：PSG 有效點不足 12）",
  "sens": {
   "low": 0.8413793103448276,
   "high": 1.325153374233129,
-  "ps_only": 1.0093457943925235,
+  "ps_only": 1.0072770638629285,
   "psg_only": null
  },
  "valid_points": {
-  "ps": 19,
+  "ps": 20,
   "psg": 5,
   "window_quarters": 20,
   "min_required": 12,

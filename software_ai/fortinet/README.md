@@ -1,5 +1,21 @@
 # software_ai/fortinet/ — Fortinet（FTNT）個股模型 v0.3（原型 P：按防護範圍計價）
 
+<!-- fix2 -->
+**現行結果（2026-12-24 建置；股價與同業價格 2026-12-23）：** 加權目標價 186.32 美元，現價 199.41 美元，上檔 −6.6%，評等中立（現金流折現 62.96、同業比較 309.67）。
+
+**同版第二輪修正（獨立挑戰後；版本號不變）：**
+
+| 改動 | 舊 → 新 | 理由與來源（標記） | 對加權目標價 |
+|---|---|---|---|
+| 股價與同業價格換到 2026-12-23 | 138.56 美元 → 140.44 美元（仍是四家同業） | software_ai/data/px（Verified） | +1.9 |
+| 同業剔除 Zscaler，剩 Palo Alto、Check Point、CrowdStrike | 4 家，中位 23.08 倍 → 3 家，中位 32.74 倍；歷史相對倍數一併重算 | Zscaler 已簽約由 CrowdStrike 換股收購；software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節（Derived） | +45.9 |
+| 新增敏感度：現金流折現的終值與營運資金都取上緣 | 無 → 營運資金流入係數 0.35 → 0.71、終值改用 FCFF | 前九個月營業現金流 3,066.7、資本支出 212.8（10-Q）（Derived） | 0 |
+
+- **同業處理決定評等，三種並列：** 剔除 Zscaler（基準）186.3（中立）；保留但用公告前股價 194.34 美元 130.2（放空）；保留最新收盤 140.4（放空）。只剩三家同業，所以評等不穩。
+- 再拿掉一家或另加三家的結果見 Val 頁「同業處理」各列；同業中位 P/S 低於 24.97 倍就變放空。
+- 現價約為模型 FY2028 non-GAAP 每股盈餘 4.39 的 45 倍；FY2027 自由現金流低於 FY2026，原因是營運資金流入係數取 0.35，低於最近四季 0.71。
+<!-- /fix2 -->
+
 **本版未做先驗**（工作單 G 節：先驗跳過）。工作單：`software_ai/docs/workorders/20261203_G14_12月全批更新.md`（G14，本版）、`20261129_第二批_個股模型.md`（G11、G12）與 `20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2–G10）。樣板：`software_ai/paloalto/`，參照 `software_ai/crowdstrike/`。
 
 **建置：** `bash software_ai/fortinet/make_fortinet.sh`（約 3 分鐘；含敏感度整本重算、html.json、HTML 與全部核對，含 `check_rating_gate.py --strict` 、第 8 條掃描 `data/check_clause8.py`、LibreOffice 重算後錯誤值掃描與 Tokenomics `--check`）。`--check` 預設讀 `/home/claude/tokenomics`（環境變數 `TOKENOMICS_DIR` 可覆寫），找不到 clone 或被略過即失敗，不得靜默略過。暫存目錄 `WD`（預設 `/tmp/g14/fortinet/wd`）、LibreOffice 設定檔 `SWAI_LO_PROFILE`（多代理同時建置時各自指定）。成品 `dist/20261224_Fortinet個股模型_v0.3.xlsx`／`.html`；前兩版在 `dist/_待刪除/`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔只寫規則、假設與未做項目，不手寫數字結論）。
@@ -19,7 +35,7 @@
 **檔案：** `build_fortinet.py`（Excel 產生器，全部活公式；含敏感度整本重算）、`gen_html_json.py`（依列標籤產生 `html.json`）、`segments.json`、`make_fortinet.sh`、`data/`（`research_fortinet.md`、`facts_fortinet.csv`、`make_research.py`、`check_clause8.py`、`sens_v03_20261224.json`（前一版在 `data/_待刪除/`）、`tk_names.txt`、`tokenomics_snapshot_v22.0.json`）、`dist/`。共用位置：`software_ai/data/relmult_hist/companies.d/fortinet.json`、`peer_ps.d/20261202/fortinet.csv`；`raw/FTNT.txt` 已存在，未修改。共用庫產物 `out/fortinet.json`、`out/peer_ps_20261202_fortinet.json` 由 `data/tools/relmult_hist.py`、`peer_ps_current.py` 產生（工作單 G11 第 7 條 c、d）。
 
 ## v0.3 版本要點（2026-12-24；逐檔查核後修正）
-**先看這一點：評等由同業組合決定。** 本模型的 4 家（PANW、CHKP、ZS、CRWD）是加權目標價 138.56 美元、−27.0%、放空；Zscaler 模型的 7 家（另加 NET、OKTA、S）是 101.69 美元、−46.4%、放空。4 家逐一拿掉一家：拿掉 PANW 93.71（強力放空）、CHKP 177.39（中立）、ZS 183.27（中立）、CRWD 99.97（放空）。每一種組合都以同一支共用程式、同一批歷史資料重算自己的相對倍數（Val 頁「評等對同業組合的敏感度」、RelHist 頁）。價格基準 2026-12-18 的 189.82 美元。
+**（第一輪、12-18 口徑的紀錄；同業組合已由檔首第二輪取代）** 本模型的 4 家（PANW、CHKP、ZS、CRWD）是加權目標價 138.56 美元、−27.0%、放空；Zscaler 模型的 7 家（另加 NET、OKTA、S）是 101.69 美元、−46.4%、放空。4 家逐一拿掉一家：拿掉 PANW 93.71（強力放空）、CHKP 177.39（中立）、ZS 183.27（中立）、CRWD 99.97（放空）。每一種組合都以同一支共用程式、同一批歷史資料重算自己的相對倍數（Val 頁「評等對同業組合的敏感度」、RelHist 頁）。價格基準 2026-12-18 的 189.82 美元。
 
 **改了什麼、為什麼：**
 1. 同業檔的 ZS 近四季營收與股數改用 FY2027 Q1 10-Q（3,513.7 百萬美元、164.13 百萬股），ZS 的 P/S 13.83 → 13.29。共用檔已更新，本版只是讀進來（Derived）。

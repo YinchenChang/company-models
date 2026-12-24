@@ -762,7 +762,7 @@ for s_ in "ABC":
 # ---------------------------------------------------------------- Val 頁
 V = SH["Val"]
 VR = {}
-vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_use", "gate_res", "rec", "tp_ref", "alt_h", "alt_cur", "alt_one", "alt_dil", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
+vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_use", "gate_res", "rec", "tp_ref", "alt_h", "alt_cur", "alt_one", "alt_ps", "alt_zs", "alt_lo", "alt_hi", "alt_dil", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
          "sp2", "ndh", "cashx", "ndebt", "netcash", "sh", "dps", "sp3", "sumh", "pvx", "pvext", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ntm", "mult", "eqc", "comp12", "sp5", "scenh", "wa", "wb", "wc", "chk_w", "dec_h", "dec_gap", "dec_sbc", "dec_res", "rerate",
          "sp6", "peerh", "pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "pe7", "pe8", "pe_med", "pe_n", "pe_own", "pe_pe", "cu_h", "cu1", "cu2", "cu3", "cu4", "cu5", "cu6", "cu7", "cu8", "cu_med", "cu_own", "cu_db", "cu_pe", "fwd_h", "fwd_ntm", "fwd_cmp", "rmx"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
@@ -796,6 +796,25 @@ def alt_row(k_, lab_, cmp_):
 V.cell(VR["alt_h"], 1, "並列結果：換一種做法的加權目標價（欄：目標價、上檔空間、評等；不進主結果）").font = BOLD
 alt_row("alt_cur", "對照：相對倍數維持現況（自身 P/S ÷ 同業中位），不回到歷史中位", f"B{VR['comp_tp']}/{I('rel_mult')}*B{VR['cu_own']}/B{VR['cu_med']}")
 alt_row("alt_one", "對照：不乘相對倍數（直接用同業中位 P/S）", f"B{VR['comp_tp']}/{I('rel_mult')}")
+# 2026-12-24：Zscaler 已宣布由 CrowdStrike 換股收購，移出同業（規格第 5 節第 6 條）。並列「放回 Zscaler」與「七家再拿掉一家」：
+# 每一種組合都用共用程式與同一批歷史資料重算自己的相對倍數，只讀共用庫、不寫檔。
+def _peer_alts():
+    import importlib.util, statistics
+    sp = importlib.util.spec_from_file_location("swai_rmh", os.path.join(HERE, "../data/tools/relmult_hist.py"))
+    rm = importlib.util.module_from_spec(sp); sp.loader.exec_module(rm); rm.write_csv = lambda R: None
+    base = list(PPG["peers"]); ps = dict(PPG["peers"])
+    ps["ZS"] = json.load(open(os.path.join(HERE, "../data/relmult_hist/out", _pp.replace("snowflake", "zscaler")), encoding="utf-8"))["companies"]["zscaler"]["own_ps"]
+    res = rm.analyse("snowflake_alt", "SNOW", {"all": base, "ZS": base + ["ZS"], **{"x" + k: [q for q in base if q != k] for k in base}})[0]["groups"]
+    if abs(res["all"]["geo_base"] - RMJ["geo_base"]) > 1e-9: raise SystemExit("共用庫重算的七家係數與 out/snowflake.json 不同")
+    f = lambda k, q: (statistics.median([ps[x] for x in q]), min(max(res[k]["geo_base"], res[k]["ps_stats"]["min"]), res[k]["ps_stats"]["max"]))
+    loo = sorted(((k,) + f("x" + k, [q for q in base if q != k]) for k in base), key=lambda x: x[1] * x[2])
+    return f("ZS", base + ["ZS"]), loo[0], loo[-1]
+_AZ, _ALO, _AHI = _peer_alts()
+_c0 = f"B{VR['comp_tp']}/{I('rel_mult')}/{I('peer_ps')}"
+alt_row("alt_ps", "對照：相對倍數只用 P/S 讀數（不與 PSG 平均）", f"B{VR['comp_tp']}/{I('rel_mult')}*{RMJ['sens']['ps_only']!r}")
+alt_row("alt_zs", f"對照：放回 Zscaler（併購標的，股價含收購溢價；中位 {_AZ[0]:.2f} 倍 × {_AZ[1]:.2f}）", f"{_c0}*{_AZ[0]!r}*{_AZ[1]!r}")
+alt_row("alt_lo", f"對照：七家再拿掉一家，結果最低（拿掉 {_ALO[0]}；中位 {_ALO[1]:.2f} 倍 × {_ALO[2]:.2f}）", f"{_c0}*{_ALO[1]!r}*{_ALO[2]!r}")
+alt_row("alt_hi", f"對照：七家再拿掉一家，結果最高（拿掉 {_AHI[0]}；中位 {_AHI[1]:.2f} 倍 × {_AHI[2]:.2f}）", f"{_c0}*{_AHI[1]!r}*{_AHI[2]!r}")
 alt_row("alt_dil", "對照：同業法除以稀釋股數（前版做法）", f"B{VR['comp_tp']}*{I('sh_out')}*(1+{I('sh_net')})/B{VR['sh']}")
 V.cell(VR["wh"], 1, "折現率（DCF）").font = BOLD
 vrow("ke", "股權成本 ke（rf＋β×(ERP＋CRP)；β＝Blume 調整；DCF 摘要區，見下）", "=ke")
@@ -832,18 +851,18 @@ vrow("dec_gap", "Comparable 減 DCF（情境 B）", f"=D{VR['comp12']}-D{VR['dcf
 vrow("dec_sbc", "其中：股票薪酬（DCF 扣除、P/S 未扣；稅後現值加永續價值，推到目標時點；ext_on＝1 含延伸期與收斂後終值期占比）", f"=(1-{I('tax')})*DCF!$C${_XB['ab_s']}/B{VR['sh']}*(1+B{VR['ke']})")
 vrow("dec_res", "其餘：槓桿（淨債務）、時點、前瞻期間與倍數水準差（殘差）", f"=B{VR['dec_gap']}-B{VR['dec_sbc']}")
 vrow("rerate", "SNOW P/S 調整到同業現價中位數所隱含的價格（現價×同業中位數÷SNOW 自身；US$）", f"=B{VR['px']}*B{VR['cu_med']}/B{VR['cu_own']}")
-V.cell(VR["peerh"], 1, "對照：同業前瞻倍數（StockAnalysis statistics；八家；欄：前瞻 P/S、前瞻 P/E、市值 US$B、日期；不進加權目標價）").font = BOLD
+V.cell(VR["peerh"], 1, "對照：同業前瞻倍數（StockAnalysis statistics；七家，Zscaler 為併購標的，另列不進中位；欄：前瞻 P/S、前瞻 P/E、市值 US$B、日期；不進加權目標價）").font = BOLD
 PEERS = [("Datadog（DDOG）", 12.73, 61.83, 66.49, "2026-11-13"), ("MongoDB（MDB）", 7.67, 45.04, 25.20, "2026-11-06（逾期）"), ("Cloudflare（NET）", 29.98, 174.39, 109.60, "2026-11-13"),
          ("CrowdStrike（CRWD）", 22.82, 115.53, 122.72, "頁面未載日期"), ("ServiceNow（NOW）", 5.75, 22.46, 105.84, "2026-11-06（逾期）"), ("Palantir（PLTR）", 33.91, 73.10, 404.77, "2026-11-13"),
-         ("Elastic（ESTC）", 4.36, 24.48, 9.04, "2026-11-06（逾期）"), ("Zscaler（ZS）", 7.98, 39.22, 31.38, "2026-11-13")]
+         ("Elastic（ESTC）", 4.36, 24.48, 9.04, "2026-11-06（逾期）"), ("Zscaler（ZS；併購標的，不進中位）", 7.98, 39.22, 31.38, "2026-11-13")]
 for i, (nm, ps_, pe_, mc, dt) in enumerate(PEERS):
     rw = VR[f"pe{i+1}"]
     V.cell(rw, 1, f"{nm}｜{dt}" + ("；逾期（早於現價日 " + PX_DATE.isoformat() + "；本版未更新）" if F_MKT else ""))
     V.cell(rw, 2, ps_).font = BLUE; V.cell(rw, 3, pe_).font = BLUE; V.cell(rw, 4, mc).font = BLUE
     V.cell(rw, 5, "Verified（第二來源）"); V.cell(rw, 6, "US GAAP；P/S＝市值÷營收，租賃處理不影響分子分母；分母期間：前瞻（見 Recon）")
-vrow("pe_med", "同業中位數前瞻 P/S", f"=MEDIAN(B{VR['pe1']}:B{VR['pe8']})", f"=MEDIAN(C{VR['pe1']}:C{VR['pe8']})")
+vrow("pe_med", "同業中位數前瞻 P/S", f"=MEDIAN(B{VR['pe1']}:B{VR['pe7']})", f"=MEDIAN(C{VR['pe1']}:C{VR['pe7']})")
 V.cell(VR["pe_med"], 4, "（C 欄＝同業中位數前瞻 P/E，只作對照）")
-vrow("pe_n", "家數", f"=COUNT(B{VR['pe1']}:B{VR['pe8']})")
+vrow("pe_n", "家數", f"=COUNT(B{VR['pe1']}:B{VR['pe7']})")
 vrow("pe_own", "Snowflake 自身前瞻 P/S（2026-11-13" + ("，逾期；未更新" if F_MKT else "") + "；僅對照）", 14.31, 115.37, 102.56)
 V.cell(VR["pe_own"], 5, "C＝前瞻 P/E；D＝市值 US$B；隱含前瞻營收（US$M）見 Recon")
 for col in "BCD": V[f"{col}{VR['pe_own']}"].font = BLUE
@@ -863,7 +882,7 @@ vrow("fwd_cmp", "對照：前瞻 P/S 口徑 Comparable 情境目標價（US$）"
 # rel_mult 表與 FD 摘要區在 DCF 檢查之後（見下）
 # ---- rel_mult：讀共用庫 JSON（工作單 G5 第 1 條；Derived）
 RM0 = VR["rmx"] + 1
-V.cell(RM0, 1, "相對倍數 rel_mult：讀 software_ai/data/relmult_hist/out/snowflake.json（八家同業；近 20 個財季 PS 相對值與 PSG 相對值；Derived）").font = BOLD
+V.cell(RM0, 1, "相對倍數 rel_mult：讀 software_ai/data/relmult_hist/out/snowflake.json（七家同業，不含 Zscaler；近 20 個財季 PS 相對值與 PSG 相對值；Derived）").font = BOLD
 RMROWS = [("ps", "PS 讀數（相對值 20 季中位）", RMG["ps_reading"]), ("psg", "PSG 讀數（PS÷成長；相對值 16 季中位）", RMG["psg_reading"]),
           ("geo", "geo_base＝兩讀數幾何平均（未夾住）", None), ("psmin", "近 20 季相對 P/S 最低", RMG["ps_stats"]["min"]), ("psmax", "近 20 季相對 P/S 最高", RMG["ps_stats"]["max"]), ("use", "採用值＝geo_base 限制在近 20 季最低到最高之間（＝rel_mult 基準）", None), ("low", "sens.low", RMG["sens"]["low"]), ("high", "sens.high", RMG["sens"]["high"]),
           ("div", "兩讀數差距 divergence（> 30% 時須說明成長比）", RMG["divergence"]), ("gr", "成長比（SNOW TTM 營收年增 ÷ 同業中位；" + RMG["growth_ratio"]["basis"] + "）", RMG["growth_ratio"]["value"])]
@@ -1082,7 +1101,7 @@ Rm["A7"] = (f'="二、情境 B FY2027 產品營收 "&TEXT(PL!F{SPR["Product reve
 Rm["A8"] = (f'="三、情境 B FY2032 推論成本（市場價）占產品營業成本 "&TEXT(Seg!K{SB["infc"]}/(Seg!K{SB["infc"]}+Seg!K{SB["cogsx"]}),"0%")&"，產品毛利率由 FY2027 的 "&TEXT(Seg!F{SB["pgm"]},"0.0%")&" 變為 "&TEXT(Seg!K{SB["pgm"]},"0.0%")&"；以全成本計的推論成本僅 "&TEXT(Seg!K{SB["inf_full"]}/1000,"0.0")&" 十億美元（對照用）。"')
 Rm["A9"] = (f'="四、現價隱含 FY2032 EBIT 率（扣股票薪酬）"&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"。"')
 Rm["A10"] = (f'="五、情境 A／B／C 加權目標價 "&TEXT(Val!C{VR["wb"]},"0.00")&"／"&TEXT(Val!D{VR["wb"]},"0.00")&"／"&TEXT(Val!E{VR["wb"]},"0.00")&" 美元；分化來自 AI 工作負載、被替代、轉售加成與股票薪酬占比。"')
-Rm["A11"] = (f'="評等最弱的一環：FY2028 核心消耗年增 "&TEXT({I("g_b28")},"0%")&" 是假設，不是公司數據，公司要到 2027-02 下旬才給 FY2028 指引；兩種方法方向相反（現金流折現 "&TEXT({VB("dcf_tp")}/{VB("px")}-1,"0%")&"、同業比較 "&TEXT({VB("comp_tp")}/{VB("px")}-1,"0%")&"），評等是兩者的平均。離放空界線（目標價低於現價 25%）只有 "&TEXT(({VB("up")}+0.25)*100,"0.0")&" 個百分點，把握低。相對倍數維持現況時加權目標價 "&TEXT({VB("alt_cur")},"0.00")&" 美元、評等"&{VB("alt_cur","D")}&"；不乘相對倍數時 "&TEXT({VB("alt_one")},"0.00")&" 美元、評等"&{VB("alt_one","D")}&"。"')
+Rm["A11"] = (f'="評等最弱的一環：FY2028 核心消耗年增 "&TEXT({I("g_b28")},"0%")&" 是假設，不是公司數據，公司要到 2027-02 下旬才給 FY2028 指引；兩種方法方向相反（現金流折現 "&TEXT({VB("dcf_tp")}/{VB("px")}-1,"0%")&"、同業比較 "&TEXT({VB("comp_tp")}/{VB("px")}-1,"0%")&"），評等是兩者的平均。離放空界線（目標價低於現價 25%）"&TEXT(({VB("up")}+0.25)*100,"0.0")&" 個百分點，把握低。相對倍數維持現況時加權目標價 "&TEXT({VB("alt_cur")},"0.00")&" 美元、評等"&{VB("alt_cur","D")}&"；不乘相對倍數時 "&TEXT({VB("alt_one")},"0.00")&" 美元、評等"&{VB("alt_one","D")}&"。"')
 Rm["A12"] = "v1.3 展示層"
 Rm["A13"] = (f'="Snowflake："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元（上檔 "&TEXT({VB("up")},"0.0%")&"）；本版未做事前驗證。"')
 Rm["A14"] = "本版要點"
@@ -1153,11 +1172,11 @@ Rm["A42"] = tf("診斷：這不是計算錯誤。FCFF 營運資金符號（遞�
                "；DCF 目標價 ", (f"Val!B{VR['dcf_tp']}", "0.00"), " 美元", ("raw", f'IF(Val!B{VR["dcf_tp"]}<Val!B{VR["px"]},"仍低於現價，現價由 P/S 倍數承擔","")'), "；DCF 對股票薪酬與規模經濟的路徑高度敏感，Comparable 則由同業倍數與 rel_mult 決定，兩者落差分解見 Val。")
 
 # ---- v0.5：本版改了什麼與評等邊界（v0.3 的逐步影響拆解見 README.md 與 data/decomp_v03_20261203.json）
-Rm["A44"] = tf("v0.5（2026-12-24）改了什麼：(1) 同業法每股改除以目標時點的基本流通股數（", (f"{I('sh_out')}*(1+{I('sh_net')})", "0.0"), " 百萬股），不再除以稀釋股數（", ("sh_v", "0.0"), " 百萬股），因為 P/S 用的市值就是基本股數市值；(2) FY2028 核心消耗年增由 22% 改為 ", (I("g_b28"), "0%"), "，錨定 Q3 實績；(3) 產品毛利率與自由現金流率改對齊公司下修後的 FY2027 指引（往下修）；(4) 股票薪酬改用最近一年的實際邊際；(5) 同業最新一季營收更新。逐項影響見 README.md。")
+Rm["A44"] = tf("v0.5（2026-12-24）改了什麼：(1) 同業法每股改除以目標時點的基本流通股數（", (f"{I('sh_out')}*(1+{I('sh_net')})", "0.0"), " 百萬股），不再除以稀釋股數（", ("sh_v", "0.0"), " 百萬股），因為 P/S 用的市值就是基本股數市值；(2) FY2028 核心消耗年增由 22% 改為 ", (I("g_b28"), "0%"), "，錨定 Q3 實績；(3) 產品毛利率與自由現金流率改對齊公司下修後的 FY2027 指引（往下修）；(4) 股票薪酬改用最近一年的實際邊際；(5) 同業最新一季營收更新；(6) Zscaler 已宣布被 CrowdStrike 收購，移出同業，同業由 8 家變 7 家。逐項影響見 README.md。")
 _pxv, _dcf, _w = "Val!$B$" + str(VR["px"]), "Val!$B$" + str(VR["dcf_tp"]), I("w_dcf")
 _cb = lambda th: f"(({th})*{_pxv}-{_w}*{_dcf})/(1-{_w})"
 Rm["A45"] = tf("評等邊界：現上檔 ", (f"Val!B{VR['up']}", "0.0%"), "，和放空界線（−25%）相差 ", (f"ABS(Val!B{VR['up']}+0.25)*100", "0.0"), " 個百分點，和買進界線（+25%）相差 ", (f"(0.25-Val!B{VR['up']})*100", "0.0"), " 個百分點。")
-Rm["A46"] = tf("評等邊界說明：其餘輸入取基準時，同業中位 P/S 低於約 ", (f"{I('peer_ps')}*{_cb(0.75)}/Val!B{VR['comp_tp']}", "0.0"), " 倍（現為 ", (I("peer_ps"), "0.0"), " 倍）或相對倍數低於約 ", (f"{I('rel_mult')}*{_cb(0.75)}/Val!B{VR['comp_tp']}", "0.00"), "（現為 ", (I("rel_mult"), "0.00"), "），評等就是放空。八家同業 P/S 分成高低兩群，中位數是 Datadog 與 Zscaler 兩家的平均，穩定性弱。DCF 權重取 0.3／0.7 時評等為 ", ("raw", SR_("w_dcf", "低", "I")), "／", ("raw", SR_("w_dcf", "高", "I")), "。")
+Rm["A46"] = tf("評等邊界說明：其餘輸入取基準時，同業中位 P/S 低於約 ", (f"{I('peer_ps')}*{_cb(0.75)}/Val!B{VR['comp_tp']}", "0.0"), " 倍（現為 ", (I("peer_ps"), "0.0"), " 倍）或相對倍數低於約 ", (f"{I('rel_mult')}*{_cb(0.75)}/Val!B{VR['comp_tp']}", "0.00"), "（現為 ", (I("rel_mult"), "0.00"), "），評等就是放空。七家同業 P/S 分成高低兩群，中位數就是 Datadog 一家，往下一家是 MongoDB，差距大，再拿掉一家結果就會大幅移動（見 Val 頁並列結果）。DCF 權重取 0.3／0.7 時評等為 ", ("raw", SR_("w_dcf", "低", "I")), "／", ("raw", SR_("w_dcf", "高", "I")), "。")
 Rm["A39"] = Rm["A39"].value + "；v0.5（2026-12-24）：見 A44"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52

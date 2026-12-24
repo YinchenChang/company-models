@@ -2221,9 +2221,9 @@
  {
   "page": "AppLovin",
   "fig": "命題",
-  "label": "Q4 營收（Recon!B12）",
+  "label": "Q4 營收（Recon!B14）",
   "value": 2457.916875,
-  "source": "Recon!B12"
+  "source": "Recon!B14"
  },
  {
   "page": "AppLovin",
@@ -2242,9 +2242,23 @@
  {
   "page": "AppLovin",
   "fig": "命題",
-  "label": "情境 B：FY2027 AI 提升（Recon!C33）",
-  "value": 0.350605704029165,
-  "source": "Recon!C33"
+  "label": "現價要求的情境 B FY2027 營收年增（Recon!C37）",
+  "value": 0.550435381332222,
+  "source": "Recon!C37"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "FY2027 營收年增：財報後共識（Recon!F8）",
+  "value": 0.26,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
  },
  {
   "page": "AppLovin",
@@ -2824,7 +2838,7 @@
   "page": "AppLovin",
   "fig": "表8",
   "label": "營收 說明",
-  "value": "財報前共識（四季相加 10,490 為推導值）；財報後未取得官方彙總（未找到）",
+  "value": "財報前共識（四季相加 10,490 為推導值）；財報後的年增預期見下方成長率一列",
   "source": "Recon!H6"
  },
  {
@@ -2851,58 +2865,100 @@
  {
   "page": "AppLovin",
   "fig": "表8",
+  "label": "FY2027 營收年增：財報後共識 模型",
+  "value": 0.323018829,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 營收年增：財報後共識 對照",
+  "value": 0.26,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 營收年增：財報後共識 說明",
+  "value": "財報後共識（247wallst 2026-12-21 轉述，Interested-party，二手；https://247wallst.com/investing/2026/12/21/applovin-has-lost-27-in-2026-the-bull-case-for-655-rests-on-one-profit-margin-number/）。差＝情境 B − 共識（百分點）；本模型高於共識，FY2027 AI 提升的上修沒有共識支持",
+  "source": "Recon!H8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘（US$）：財報後共識 模型",
+  "value": 21.9330087850397,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘（US$）：財報後共識 對照",
+  "value": 20.8357,
+  "source": "Recon!F9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘（US$）：財報後共識 說明",
+  "value": "同上來源（年增 28%；90 天前為 20.02）；頁面未載 GAAP 或 non-GAAP，本模型為 GAAP 稀釋",
+  "source": "Recon!H9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "表8",
   "label": "Q4 營收 模型",
   "value": 2457.916875,
-  "source": "Recon!B12"
+  "source": "Recon!B14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 營收 對照",
   "value": 2365.0,
-  "source": "Recon!C12"
+  "source": "Recon!C14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 營收 對照上緣",
   "value": 2395.0,
-  "source": "Recon!D12"
+  "source": "Recon!D14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 營收 說明",
   "value": "基準取介於指引與歷史 Q4 季增之間；公司近年指引多被超越（Q3 指引 2,055–2,085，實際 2,184.8）",
-  "source": "Recon!F12"
+  "source": "Recon!F14"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 模型",
   "value": 2049.22829598337,
-  "source": "Recon!B14"
+  "source": "Recon!B16"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 對照",
   "value": 1995.0,
-  "source": "Recon!C14"
+  "source": "Recon!C16"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 對照上緣",
   "value": 2025.0,
-  "source": "Recon!D14"
+  "source": "Recon!D16"
  },
  {
   "page": "AppLovin",
   "fig": "表8",
   "label": "Q4 調整後 EBITDA（本模型口徑） 說明",
   "value": "公司定義含其他調整；本模型＝營業利益＋折舊攤銷＋股票薪酬",
-  "source": "Recon!F14"
+  "source": "Recon!F16"
  },
  {
   "page": "AppLovin",
@@ -2910,6 +2966,34 @@
   "label": "核對格數",
   "value": 118.0,
   "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "FY2027 營收年增：財報後共識（Recon!F8）",
+  "value": 0.26,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "FY2027 每股盈餘（US$）：財報後共識（Recon!F9）",
+  "value": 20.8357,
+  "source": "Recon!F9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "營收年增率（PL!G9）",
+  "value": 0.323018829,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "待補",
+  "label": "FY2027 每股盈餘（US$）：財報後共識（Recon!D9）",
+  "value": 21.9330087850397,
+  "source": "Recon!D9"
  },
  {
   "page": "AppLovin",
@@ -2931,6 +3015,20 @@
   "label": "另一種算法：加權結果（Val!B86）",
   "value": 426.68226286372,
   "source": "Val!B86"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "對照：相對倍數 1.00（Val!B60）",
+  "value": 498.844813999292,
+  "source": "Val!B60"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "命題",
+  "label": "對照目標價：以相對倍數 1.00（Val!B62）",
+  "value": 410.960034634598,
+  "source": "Val!B62"
  },
  {
   "page": "AppLovin",
@@ -2970,9 +3068,51 @@
  {
   "page": "AppLovin",
   "fig": "重點觀察",
-  "label": "本公司 TTM 營收年增（Recon!B64）",
+  "label": "本公司 TTM 營收年增（Recon!B67）",
   "value": 0.5782876154209646,
-  "source": "Recon!B64"
+  "source": "Recon!B67"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "對照：相對倍數 1.00（Val!B60）",
+  "value": 498.844813999292,
+  "source": "Val!B60"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "對照目標價：以相對倍數 1.00（Val!B62）",
+  "value": 410.960034634598,
+  "source": "Val!B62"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "WACC（Val!B25）",
+  "value": 0.149787964686303,
+  "source": "Val!B25"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "pg_peer（In!E103）",
+  "value": 0.2220347152229922,
+  "source": "In!E103"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "DCF 目標價（情境加權（Val!B9）",
+  "value": 323.075255269903,
+  "source": "Val!B9"
+ },
+ {
+  "page": "AppLovin",
+  "fig": "重點觀察",
+  "label": "Comparable 目標價（Val!B10）",
+  "value": 396.328052642132,
+  "source": "Val!B10"
  },
  {
   "page": "AppLovin",
@@ -3022,19 +3162,5 @@
   "label": "敏感度 beta 低",
   "value": 392.80044941106,
   "source": "Sens!D13"
- },
- {
-  "page": "AppLovin",
-  "fig": "風險",
-  "label": "敏感度 pe_rel 低",
-  "value": 220.69425770319,
-  "source": "Sens!D104"
- },
- {
-  "page": "AppLovin",
-  "fig": "風險",
-  "label": "敏感度 pe_rel 高",
-  "value": 848.410302411797,
-  "source": "Sens!D105"
  }
 ]

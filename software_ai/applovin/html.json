@@ -556,7 +556,7 @@
     {
      "type": "note",
      "parts": [
-      "@Recon!A56"
+      "@Recon!A59"
      ]
     },
     {
@@ -1902,12 +1902,12 @@
     {
      "type": "note",
      "parts": [
-      "@Recon!A8"
+      "@Recon!A10"
      ]
     },
     {
      "type": "table",
-     "caption": "@Recon!A10",
+     "caption": "@Recon!A12",
      "head": [
       "項目",
       "本模型（情境 B）",
@@ -1918,7 +1918,7 @@
      ],
      "rowgen": {
       "sheet": "Recon",
-      "rows": "12-14",
+      "rows": "14-16",
       "cols": [
        "A",
        "B",
@@ -1936,7 +1936,7 @@
        ""
       ],
       "row_fmt": {
-       "13": {
+       "15": {
         "B": "sp1",
         "E": "sp1"
        }
@@ -1946,12 +1946,12 @@
     {
      "type": "note",
      "parts": [
-      "@Recon!A27"
+      "@Recon!A29"
      ]
     },
     {
      "type": "table",
-     "caption": "@Recon!A16",
+     "caption": "@Recon!A18",
      "head": [
       "項目",
       "數值",
@@ -1959,7 +1959,7 @@
      ],
      "rowgen": {
       "sheet": "Recon",
-      "rows": "18-26",
+      "rows": "20-28",
       "cols": [
        "A",
        "B",
@@ -1971,10 +1971,10 @@
        ""
       ],
       "row_fmt": {
-       "21": {
+       "23": {
         "B": "n1"
        },
-       "26": {
+       "28": {
         "B": "p1"
        }
       }
@@ -1982,7 +1982,7 @@
     },
     {
      "type": "table",
-     "caption": "@Recon!A29",
+     "caption": "@Recon!A31",
      "head": [
       "主導變數",
       "基準值",
@@ -1992,38 +1992,38 @@
      ],
      "rows": [
       [
-       "@Recon!A31",
-       "@Recon!B31|n3",
-       "@Recon!C31|n3",
-       "@Recon!D31|n3",
-       "@Recon!E31"
-      ],
-      [
-       "@Recon!A32",
-       "@Recon!B32|n3",
-       "@Recon!C32|n3",
-       "@Recon!D32|n3",
-       "@Recon!E32"
-      ],
-      [
        "@Recon!A33",
-       "@Recon!B33|p1",
-       "@Recon!C33|p1",
-       "@Recon!D33|p1",
+       "@Recon!B33|n3",
+       "@Recon!C33|n3",
+       "@Recon!D33|n3",
        "@Recon!E33"
       ],
       [
        "@Recon!A34",
-       "@Recon!B34|p1",
-       "@Recon!C34|p1",
-       "@Recon!D34|p1",
+       "@Recon!B34|n3",
+       "@Recon!C34|n3",
+       "@Recon!D34|n3",
        "@Recon!E34"
+      ],
+      [
+       "@Recon!A35",
+       "@Recon!B35|p1",
+       "@Recon!C35|p1",
+       "@Recon!D35|p1",
+       "@Recon!E35"
+      ],
+      [
+       "@Recon!A36",
+       "@Recon!B36|p1",
+       "@Recon!C36|p1",
+       "@Recon!D36|p1",
+       "@Recon!E36"
       ]
      ]
     },
     {
      "type": "table",
-     "caption": "@Recon!A58",
+     "caption": "@Recon!A61",
      "head": [
       "項目",
       "數值",
@@ -2031,33 +2031,18 @@
      ],
      "rows": [
       [
-       "@Recon!A60",
-       "@Recon!B60|n3",
-       "@Recon!C60"
-      ],
-      [
-       "@Recon!A61",
-       "@Recon!B61|n3",
-       "@Recon!C61"
-      ],
-      [
-       "@Recon!A62",
-       "@Recon!B62|n3",
-       "@Recon!C62"
-      ],
-      [
        "@Recon!A63",
-       "@Recon!B63|n2",
+       "@Recon!B63|n3",
        "@Recon!C63"
       ],
       [
        "@Recon!A64",
-       "@Recon!B64|p1",
+       "@Recon!B64|n3",
        "@Recon!C64"
       ],
       [
        "@Recon!A65",
-       "@Recon!B65|p1",
+       "@Recon!B65|n3",
        "@Recon!C65"
       ],
       [
@@ -2067,17 +2052,17 @@
       ],
       [
        "@Recon!A67",
-       "@Recon!B67|n3",
+       "@Recon!B67|p1",
        "@Recon!C67"
       ],
       [
        "@Recon!A68",
-       "@Recon!B68|n3",
+       "@Recon!B68|p1",
        "@Recon!C68"
       ],
       [
        "@Recon!A69",
-       "@Recon!B69|n3",
+       "@Recon!B69|n2",
        "@Recon!C69"
       ],
       [
@@ -2086,26 +2071,41 @@
        "@Recon!C70"
       ],
       [
+       "@Recon!A71",
+       "@Recon!B71|n3",
+       "@Recon!C71"
+      ],
+      [
        "@Recon!A72",
        "@Recon!B72|n3",
        "@Recon!C72"
       ],
       [
        "@Recon!A73",
-       "@Recon!B73|n2",
+       "@Recon!B73|n3",
        "@Recon!C73"
       ],
       [
-       "@Recon!A74",
-       "@Recon!B74|n3",
-       "@Recon!C74"
+       "@Recon!A75",
+       "@Recon!B75|n3",
+       "@Recon!C75"
+      ],
+      [
+       "@Recon!A76",
+       "@Recon!B76|n2",
+       "@Recon!C76"
+      ],
+      [
+       "@Recon!A77",
+       "@Recon!B77|n3",
+       "@Recon!C77"
       ]
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Recon!A75"
+      "@Recon!A78"
      ]
     },
     {
@@ -2117,12 +2117,12 @@
     {
      "type": "note",
      "parts": [
-      "@Recon!A98"
+      "@Recon!A101"
      ]
     },
     {
      "type": "table",
-     "caption": "@Recon!A37",
+     "caption": "@Recon!A40",
      "head": [
       "項目",
       "數值",
@@ -2130,7 +2130,7 @@
      ],
      "rowgen": {
       "sheet": "Recon",
-      "rows": "39-43",
+      "rows": "42-46",
       "cols": [
        "A",
        "B",
@@ -2142,10 +2142,10 @@
        ""
       ],
       "row_fmt": {
-       "42": {
+       "45": {
         "B": "n1"
        },
-       "43": {
+       "46": {
         "B": "p1"
        }
       }

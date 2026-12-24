@@ -2,36 +2,36 @@
  {
   "page": "Workday",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 164.009995,
+  "label": "最新收盤（2026-12-23）",
+  "value": 162.770004,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Workday",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Val!B8"
  },
  {
   "page": "Workday",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 131.435529105625,
+  "value": 131.684943308849,
   "source": "Val!B6"
  },
  {
   "page": "Workday",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 118.533229981506,
+  "value": 119.07509446266,
   "source": "Val!B7"
  },
  {
   "page": "Workday",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 164.009995,
+  "value": 162.770004,
   "source": "In!E9"
  },
  {
@@ -59,28 +59,28 @@
   "page": "Workday",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 135.99712487974,
+  "value": 136.425656843448,
   "source": "Val!B25"
  },
  {
   "page": "Workday",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 124.246527901907,
+  "value": 124.641244086955,
   "source": "Val!C25"
  },
  {
   "page": "Workday",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 115.44733749071,
+  "value": 115.811930525663,
   "source": "Val!D25"
  },
  {
   "page": "Workday",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.23794656817368964,
+  "value": -0.22971053754010473,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -94,7 +94,7 @@
   "page": "Workday",
   "fig": "命題",
   "label": "模型命題（模型原文）",
-  "value": "命題：Workday 是大型企業的人資與財務記錄系統，換掉很難，留存率約 97%，營收仍在成長但逐年放慢：情境 B 營收年增由 FY2027 的 12.1% 降到 FY2033 的 5.3%；非 GAAP 營業利益率由 31.4% 升到 37.4%。股東拿到的比表面少，因為股票薪酬占近四季營收 16.3%，把它當費用，每股現值約少 US$82。現價把 P/S 放在同業中位的 1.12 倍，高於自身歷史最高 0.97 倍。AI 是次要因素：客戶員工數減少是假設、公司沒有揭露，FY2033 AI 淨效果 US$M -316，占當年營收 1.9%。",
+  "value": "命題：Workday 是大型企業的人資與財務記錄系統，換掉很難，留存率約 97%，營收仍在成長但逐年放慢：情境 B 營收年增由 FY2027 的 12.1% 降到 FY2033 的 5.3%；非 GAAP 營業利益率由 31.4% 升到 37.4%。股東拿到的比表面少，因為股票薪酬占近四季營收 16.3%，把它當費用，每股現值約少 US$82。現價把 P/S 放在同業中位的 1.11 倍，高於自身歷史最高 0.97 倍。AI 是次要因素：客戶員工數減少是假設、公司沒有揭露，FY2033 AI 淨效果 US$M -316，占當年營收 1.9%。",
   "source": "README!A3"
  },
  {
@@ -451,35 +451,35 @@
   "page": "Workday",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 5.75076310236611,
+  "value": 5.75083512443917,
   "source": "PL!G63"
  },
  {
   "page": "Workday",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 7.28506870956417,
+  "value": 7.28543776317345,
   "source": "PL!H63"
  },
  {
   "page": "Workday",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 8.88078779623114,
+  "value": 8.88179100936639,
   "source": "PL!I63"
  },
  {
   "page": "Workday",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 10.5922339953063,
+  "value": 10.5943028869252,
   "source": "PL!J63"
  },
  {
   "page": "Workday",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 12.0946234533804,
+  "value": 12.0981829573772,
   "source": "PL!K63"
  },
  {
@@ -612,35 +612,35 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：CEO 市場型 RSU：高",
-  "value": 124.847948058846,
+  "value": 125.243268687099,
   "source": "Sens!D4"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：CEO 市場型 RSU：高",
-  "value": -0.00109158828661671,
+  "value": -0.00109068573980997,
   "source": "Sens!E4"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收率：高",
-  "value": 125.818100724664,
+  "value": 126.215691919232,
   "source": "Sens!D5"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收率：高",
-  "value": 0.00667060303169786,
+  "value": 0.00666512129208274,
   "source": "Sens!E5"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：選擇權庫藏股法淨增股數：高",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D6"
  },
  {
@@ -654,63 +654,63 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：股數口徑切換：高",
-  "value": 128.471929623993,
+  "value": 128.875781487702,
   "source": "Sens!D7"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：股數口徑切換：高",
-  "value": 0.0279038876151041,
+  "value": 0.0278813373375904,
   "source": "Sens!E7"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：ConductorOne 交割現金：高",
-  "value": 123.14568808186,
+  "value": 123.538872374892,
   "source": "Sens!D8"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：ConductorOne 交割現金：高",
-  "value": -0.0147113700801699,
+  "value": -0.0146845289004179,
   "source": "Sens!E8"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：稅前債務成本：低",
-  "value": 125.853318693058,
+  "value": 126.257011627039,
   "source": "Sens!D9"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務成本：低",
-  "value": 0.00695238199097759,
+  "value": 0.0069946770552276,
   "source": "Sens!E9"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：稅前債務成本：高",
-  "value": 123.850697403704,
+  "value": 124.236073625812,
   "source": "Sens!D10"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務成本：高",
-  "value": -0.0090705906130184,
+  "value": -0.00912382427526326,
   "source": "Sens!E10"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 回購金額：低",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D11"
  },
  {
@@ -724,7 +724,7 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 回購金額：高",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D12"
  },
  {
@@ -738,511 +738,511 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：β：低",
-  "value": 135.239840199197,
+  "value": 135.635985320789,
   "source": "Sens!D13"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：β：低",
-  "value": 0.0820539390048853,
+  "value": 0.08179905000955,
   "source": "Sens!E13"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：β：高",
-  "value": 117.310467641843,
+  "value": 117.704963040714,
   "source": "Sens!D14"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：β：高",
-  "value": -0.061398967853002,
+  "value": -0.061214345900157,
   "source": "Sens!E14"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 131.674172348139,
+  "value": 132.07027642167,
   "source": "Sens!D15"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0535250311199196,
+  "value": 0.0533598383169116,
   "source": "Sens!E15"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 119.495040671519,
+  "value": 119.889926688317,
   "source": "Sens!D16"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0439201994048655,
+  "value": -0.0437876166093126,
   "source": "Sens!E16"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 126.509999581229,
+  "value": 126.907961401129,
   "source": "Sens!D17"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.0122064856683264,
+  "value": 0.0121864913480867,
   "source": "Sens!E17"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 121.921381194448,
+  "value": 122.312271849235,
   "source": "Sens!D18"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0245070492833077,
+  "value": -0.024467591118447,
   "source": "Sens!E18"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 124.583887189012,
+  "value": 124.978665779903,
   "source": "Sens!D19"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00320433926236519,
+  "value": -0.00320109304033145,
   "source": "Sens!E19"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 125.38487189812,
+  "value": 125.781371991607,
   "source": "Sens!D20"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00320433926236818,
+  "value": 0.00320109304033456,
   "source": "Sens!E20"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 131.566351697511,
+  "value": 131.983502870709,
   "source": "Sens!D21"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.0526623581121266,
+  "value": 0.0526677539502625,
   "source": "Sens!E21"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：低",
-  "value": 122.403919718742,
+  "value": 122.858049116517,
   "source": "Sens!D22"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：低",
-  "value": -0.0206462586304582,
+  "value": -0.0201146067104665,
   "source": "Sens!E22"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：高",
-  "value": 127.56483936839,
+  "value": 127.901988654993,
   "source": "Sens!D23"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：高",
-  "value": 0.0206462586304612,
+  "value": 0.0201146067104696,
   "source": "Sens!E23"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：低",
-  "value": 133.258044494319,
+  "value": 133.67423733772,
   "source": "Sens!D24"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：低",
-  "value": 0.066197591898828,
+  "value": 0.0661526336147933,
   "source": "Sens!E24"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：高",
-  "value": 118.329870509729,
+  "value": 118.709721162805,
   "source": "Sens!D25"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：高",
-  "value": -0.0532427256761093,
+  "value": -0.0532006437886066,
   "source": "Sens!E25"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：終值方法開關：高",
-  "value": 143.256759264149,
+  "value": 143.706214676107,
   "source": "Sens!D26"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法開關：高",
-  "value": 0.146197307113998,
+  "value": 0.14616520202514,
   "source": "Sens!E26"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：DCF 是否加回股票薪酬：高",
-  "value": 145.987963767905,
+  "value": 146.414515584724,
   "source": "Sens!D27"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
-  "value": 0.168049673895593,
+  "value": 0.167765939787708,
   "source": "Sens!E27"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：低（歷史低／高）",
-  "value": 119.953167589116,
+  "value": 120.389931159999,
   "source": "Sens!D28"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
-  "value": -0.0402547260131501,
+  "value": -0.0397997046906073,
   "source": "Sens!E28"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：高（歷史低／高）",
-  "value": 144.93689836072,
+  "value": 145.517411850979,
   "source": "Sens!D29"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
-  "value": 0.15964009974702,
+  "value": 0.160610862433935,
   "source": "Sens!E29"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 訂閱營收年增：低",
-  "value": 124.578755298041,
+  "value": 124.981550545639,
   "source": "Sens!D30"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 訂閱營收年增：低",
-  "value": -0.00324539952117309,
+  "value": -0.00317808486277937,
   "source": "Sens!E30"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 訂閱營收年增：高",
-  "value": 125.62010458482,
+  "value": 126.004510821239,
   "source": "Sens!D31"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 訂閱營收年增：高",
-  "value": 0.00508643594964275,
+  "value": 0.00498079312025967,
   "source": "Sens!E31"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：FY2028 核心訂閱營收年增：低",
-  "value": 111.043429399248,
+  "value": 111.43929617063,
   "source": "Sens!D32"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 核心訂閱營收年增：低",
-  "value": -0.111541539792646,
+  "value": -0.111187754149467,
   "source": "Sens!E32"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：FY2028 核心訂閱營收年增：高",
-  "value": 136.039995981569,
+  "value": 136.569958826437,
   "source": "Sens!D33"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 核心訂閱營收年增：高",
-  "value": 0.0884559852869418,
+  "value": 0.0892481915390231,
   "source": "Sens!E33"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：FY2033 核心訂閱營收年增：低",
-  "value": 120.620996977244,
+  "value": 121.007722815554,
   "source": "Sens!D34"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 核心訂閱營收年增：低",
-  "value": -0.0349114231894944,
+  "value": -0.0348723513447928,
   "source": "Sens!E34"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：FY2033 核心訂閱營收年增：高",
-  "value": 131.864208327082,
+  "value": 132.273914269476,
   "source": "Sens!D35"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 核心訂閱營收年增：高",
-  "value": 0.0550455089559259,
+  "value": 0.054984003392142,
   "source": "Sens!E35"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：核心訂閱營收中按客戶員工數計價的占比：低",
-  "value": 127.429876561601,
+  "value": 127.848024941452,
   "source": "Sens!D36"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：核心訂閱營收中按客戶員工數計價的占比：低",
-  "value": 0.0195664212357254,
+  "value": 0.0196842054868887,
   "source": "Sens!E36"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：核心訂閱營收中按客戶員工數計價的占比：高",
-  "value": 123.164907022221,
+  "value": 123.543550559893,
   "source": "Sens!D37"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：核心訂閱營收中按客戶員工數計價的占比：高",
-  "value": -0.0145575993415289,
+  "value": -0.0146472168546663,
   "source": "Sens!E37"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：FY2027 AI 用量計價營收：低",
-  "value": 121.281487561832,
+  "value": 121.649375884215,
   "source": "Sens!D38"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 AI 用量計價營收：低",
-  "value": -0.029626838131745,
+  "value": -0.0297546852735693,
   "source": "Sens!E38"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：FY2027 AI 用量計價營收：高",
-  "value": 133.290629497924,
+  "value": 133.747617759041,
   "source": "Sens!D39"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 AI 用量計價營收：高",
-  "value": 0.0664583045072673,
+  "value": 0.0667378976941346,
   "source": "Sens!E39"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：每計價任務單價：低",
-  "value": 124.706633082295,
+  "value": 125.101741451235,
   "source": "Sens!D40"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：每計價任務單價：低",
-  "value": -0.00222224939056481,
+  "value": -0.00221947194611105,
   "source": "Sens!E40"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：每計價任務單價：高",
-  "value": 125.123252774201,
+  "value": 125.519157603015,
   "source": "Sens!D41"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：每計價任務單價：高",
-  "value": 0.00111112469528085,
+  "value": 0.00110973597305786,
   "source": "Sens!E41"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：任務年增每年減速幅度：低",
-  "value": 126.514124181881,
+  "value": 126.912932025108,
   "source": "Sens!D42"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：任務年增每年減速幅度：低",
-  "value": 0.0122394865974589,
+  "value": 0.0122261358147504,
   "source": "Sens!E42"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：任務年增每年減速幅度：高",
-  "value": 123.773058322298,
+  "value": 124.16619479625,
   "source": "Sens!D43"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：任務年增每年減速幅度：高",
-  "value": -0.00969178089047185,
+  "value": -0.00968116052535317,
   "source": "Sens!E43"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
-  "value": 125.16954385108,
+  "value": 125.565537175435,
   "source": "Sens!D44"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
-  "value": 0.00148149959371247,
+  "value": 0.00147964796407662,
   "source": "Sens!E44"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
-  "value": 124.336304467267,
+  "value": 124.730704871875,
   "source": "Sens!D45"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
-  "value": -0.00518524857798663,
+  "value": -0.00517876787426119,
   "source": "Sens!E45"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 125.234829388997,
+  "value": 125.63094752097,
   "source": "Sens!D46"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 0.00200384917175911,
+  "value": 0.00200134469148416,
   "source": "Sens!E46"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：低",
-  "value": 126.364612250433,
+  "value": 126.762858883714,
   "source": "Sens!D47"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：低",
-  "value": 0.0110432416587394,
+  "value": 0.0110291895809909,
   "source": "Sens!E47"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": 122.22391412983,
+  "value": 122.614338889836,
   "source": "Sens!D48"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": -0.02208648331749,
+  "value": -0.0220583791619848,
   "source": "Sens!E48"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D49"
  },
  {
@@ -1256,357 +1256,357 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：低",
-  "value": 127.048562481744,
+  "value": 127.448235097273,
   "source": "Sens!D50"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：低",
-  "value": 0.0165155273460287,
+  "value": 0.016495580634764,
   "source": "Sens!E50"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：高",
-  "value": 113.487390817284,
+  "value": 113.859862788917,
   "source": "Sens!D51"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：高",
-  "value": -0.0919874048922594,
+  "value": -0.0918819138744498,
   "source": "Sens!E51"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：內嵌：低",
-  "value": 124.694418448846,
+  "value": 125.089491764632,
   "source": "Sens!D52"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：低",
-  "value": -0.0023199786707645,
+  "value": -0.00231717241474927,
   "source": "Sens!E52"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：內嵌：高",
-  "value": 125.605724746537,
+  "value": 126.002577002447,
   "source": "Sens!D53"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：高",
-  "value": 0.00497138286592547,
+  "value": 0.00496536946018056,
   "source": "Sens!E53"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：低",
-  "value": 126.270473327354,
+  "value": 126.668637343259,
   "source": "Sens!D54"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
-  "value": 0.0102900361507967,
+  "value": 0.0102777018934601,
   "source": "Sens!E54"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：高",
-  "value": 110.740373782145,
+  "value": 111.107180281377,
   "source": "Sens!D55"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
-  "value": -0.113966287734827,
+  "value": -0.113836628285908,
   "source": "Sens!E55"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業成本率：高",
-  "value": 124.888873476732,
+  "value": 125.284384747345,
   "source": "Sens!D56"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業成本率：高",
-  "value": -0.000764144024898106,
+  "value": -0.000762754219210571,
   "source": "Sens!E56"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：低",
-  "value": 109.089388906208,
+  "value": 109.453876770726,
   "source": "Sens!D57"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
-  "value": -0.127175817453391,
+  "value": -0.127022967906398,
   "source": "Sens!E57"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：高",
-  "value": 132.702455917528,
+  "value": 133.113221376449,
   "source": "Sens!D58"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
-  "value": 0.0617523277880649,
+  "value": 0.0616781091550209,
   "source": "Sens!E58"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：低",
-  "value": 128.12186531961,
+  "value": 128.523653600187,
   "source": "Sens!D59"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：低",
-  "value": 0.0251030231737925,
+  "value": 0.0250728524558339,
   "source": "Sens!E59"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：高",
-  "value": 117.898601316476,
+  "value": 118.280353738738,
   "source": "Sens!D60"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：高",
-  "value": -0.0566933104198026,
+  "value": -0.0566251720976846,
   "source": "Sens!E60"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 調節其他項：低",
-  "value": 125.476860888488,
+  "value": 125.873433907751,
   "source": "Sens!D61"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 調節其他項：低",
-  "value": 0.00394034315904679,
+  "value": 0.00393535609885154,
   "source": "Sens!E61"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 調節其他項：高",
-  "value": 124.318081253377,
+  "value": 124.712457385407,
   "source": "Sens!D62"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 調節其他項：高",
-  "value": -0.00533105250929822,
+  "value": -0.00532430531021122,
   "source": "Sens!E62"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 重組、併購相關費用與雇主薪資稅：低",
-  "value": 125.001274439462,
+  "value": 125.396936437342,
   "source": "Sens!D63"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 重組、併購相關費用與雇主薪資稅：低",
-  "value": 0.000135176059263387,
+  "value": 0.000134930204489958,
   "source": "Sens!E63"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 重組、併購相關費用與雇主薪資稅：高",
-  "value": 124.926936897518,
+  "value": 125.322499210357,
   "source": "Sens!D64"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 重組、併購相關費用與雇主薪資稅：高",
-  "value": -0.000459598601501909,
+  "value": -0.000458762695276227,
   "source": "Sens!E64"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：低",
-  "value": 120.32539735283,
+  "value": 120.664721939143,
   "source": "Sens!D65"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：低",
-  "value": -0.037276515735407,
+  "value": -0.0376080414448521,
   "source": "Sens!E65"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：高",
-  "value": 127.723472307622,
+  "value": 128.151636296856,
   "source": "Sens!D66"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：高",
-  "value": 0.0219154807509481,
+  "value": 0.0221057345160129,
   "source": "Sens!E66"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：低",
-  "value": 124.278366022496,
+  "value": 124.672963349766,
   "source": "Sens!D67"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：低",
-  "value": -0.00564881406499051,
+  "value": -0.00563929996400048,
   "source": "Sens!E67"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：高",
-  "value": 126.166057961402,
+  "value": 126.563441358775,
   "source": "Sens!D68"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：高",
-  "value": 0.00945460882513172,
+  "value": 0.00943868475644849,
   "source": "Sens!E68"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：低",
-  "value": 125.231171695753,
+  "value": 125.627175281823,
   "source": "Sens!D69"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：低",
-  "value": 0.00197458396872041,
+  "value": 0.00197125824564925,
   "source": "Sens!E69"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：高",
-  "value": 123.967930038001,
+  "value": 124.362069188596,
   "source": "Sens!D70"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：高",
-  "value": -0.00813261232545071,
+  "value": -0.00811891484947347,
   "source": "Sens!E70"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：低",
-  "value": 124.84797743725,
+  "value": 125.243416464423,
   "source": "Sens!D71"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：低",
-  "value": -0.00109135323001119,
+  "value": -0.00108950710444755,
   "source": "Sens!E71"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：高",
-  "value": 125.425106643611,
+  "value": 125.821393221086,
   "source": "Sens!D72"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：高",
-  "value": 0.00352625745436908,
+  "value": 0.00352029246169883,
   "source": "Sens!E72"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：低",
-  "value": 124.322379144345,
+  "value": 124.717130758269,
   "source": "Sens!D73"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：低",
-  "value": -0.00529666508437598,
+  "value": -0.00528703164488942,
   "source": "Sens!E73"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：高",
-  "value": 125.5248074161,
+  "value": 125.921171460417,
   "source": "Sens!D74"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：高",
-  "value": 0.00432396331851859,
+  "value": 0.00431609900422236,
   "source": "Sens!E74"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：低",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D75"
  },
  {
@@ -1620,7 +1620,7 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：高",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D76"
  },
  {
@@ -1634,7 +1634,7 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：低",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D77"
  },
  {
@@ -1648,7 +1648,7 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：高",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Sens!D78"
  },
  {
@@ -1662,175 +1662,175 @@
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：token 價格與任務售價聯動（價格 2 倍）",
-  "value": 133.119297919801,
+  "value": 133.635975734054,
   "source": "Sens!D79"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與任務售價聯動（價格 2 倍）",
-  "value": 0.0650874805791199,
+  "value": 0.0658474685334187,
   "source": "Sens!E79"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：token 價格與任務售價聯動（價格 0.5 倍）",
-  "value": 120.841283865987,
+  "value": 121.173169439061,
   "source": "Sens!D80"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與任務售價聯動（價格 0.5 倍）",
-  "value": -0.0331489078291952,
+  "value": -0.0335527900225239,
   "source": "Sens!E80"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 137.25806839656,
+  "value": 137.390500681489,
   "source": "Sens!D81"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 0.098201782477273,
+  "value": 0.0957926302968419,
   "source": "Sens!E81"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": 126.116976539946,
+  "value": 126.58920507192,
   "source": "Sens!D82"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": 0.00906190838020193,
+  "value": 0.00964416975616333,
   "source": "Sens!E82"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：購入無形資產攤銷年別分配：FY2032／FY2033 均分（合計 122 不變）",
-  "value": 124.889423957289,
+  "value": 125.284859466256,
   "source": "Sens!D83"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：購入無形資產攤銷年別分配：FY2032／FY2033 均分（合計 122 不變）",
-  "value": -0.000759739630052825,
+  "value": -0.000758967978665925,
   "source": "Sens!E83"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：購入無形資產攤銷年別分配：全放 FY2032（合計 122 不變）",
-  "value": 125.533011819831,
+  "value": 125.92982886508,
   "source": "Sens!D84"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：購入無形資產攤銷年別分配：全放 FY2032（合計 122 不變）",
-  "value": 0.00438960675140976,
+  "value": 0.00438514832117054,
   "source": "Sens!E84"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝1.00（同業中位，無折價；工作單 G16 第 3 節第 5 條診斷案）",
-  "value": 147.577536154317,
+  "value": 148.173243190865,
   "source": "Sens!D85"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝1.00（同業中位，無折價；工作單 G16 第 3 節第 5 條診斷案）",
-  "value": 0.180767842295652,
+  "value": 0.181793115902137,
   "source": "Sens!E85"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝現行相對值（股價對同業的倍數維持現狀；診斷案）",
-  "value": 157.480837463203,
+  "value": 157.028680582603,
   "source": "Sens!D86"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝現行相對值（股價對同業的倍數維持現狀；診斷案）",
-  "value": 0.260004154425633,
+  "value": 0.252421892882997,
   "source": "Sens!E86"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：相對倍數改用過去四季成長比：歷史相對倍數檔的 geo_base（v0.1 的做法）",
-  "value": 125.120294888556,
+  "value": 125.586788772318,
   "source": "Sens!D87"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數改用過去四季成長比：歷史相對倍數檔的 geo_base（v0.1 的做法）",
-  "value": 0.00108745865272564,
+  "value": 0.00164914544120154,
   "source": "Sens!E87"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：未歸屬 RSU 改用庫藏股法（只計淨增股數；未認列費用 29 億美元視為行權價款）",
-  "value": 130.199667288857,
+  "value": 130.650618046793,
   "source": "Sens!D88"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：未歸屬 RSU 改用庫藏股法（只計淨增股數；未認列費用 29 億美元視為行權價款）",
-  "value": 0.041727516385144,
+  "value": 0.0420369944739019,
   "source": "Sens!E88"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：客戶員工數不因 AI 減少、也沒有按任務計價營收（AI 全部拿掉；診斷案）",
-  "value": 129.505710564596,
+  "value": 129.951313257029,
   "source": "Sens!D89"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：客戶員工數不因 AI 減少、也沒有按任務計價營收（AI 全部拿掉；診斷案）",
-  "value": 0.0361751687494212,
+  "value": 0.0364595125435379,
   "source": "Sens!E89"
  },
  {
   "page": "Workday",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
-  "value": 124.140060046348,
+  "value": 124.600913912579,
   "source": "Sens!D90"
  },
  {
   "page": "Workday",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
-  "value": -0.00675540015721332,
+  "value": -0.00621394844329792,
   "source": "Sens!E90"
  },
  {
   "page": "Workday",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 30.120453781045228,
+  "value": 29.892729296300185,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
@@ -1886,14 +1886,14 @@
   "page": "Workday",
   "fig": "命題",
   "label": "落差分解 1：股票薪酬（Val!B28）",
-  "value": 81.7650062587754,
+  "value": 81.9182562856658,
   "source": "Val!B28"
  },
  {
   "page": "Workday",
   "fig": "命題",
   "label": "現行相對倍數（Val!B26）",
-  "value": 1.12097885341161,
+  "value": 1.10755926643805,
   "source": "Val!B26"
  },
  {
@@ -1914,14 +1914,14 @@
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：現價（美元）",
-  "value": 164.009995,
+  "value": 162.770004,
   "source": "RevDCF!B6"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：支持現價所需的評價日每股價值（美元）",
-  "value": 146.894132927214,
+  "value": 145.58915283801,
   "source": "RevDCF!B7"
  },
  {
@@ -1942,28 +1942,28 @@
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：支持現價所需的企業價值 EV（US$M）",
-  "value": 37536.7033551908,
+  "value": 37199.9206186694,
   "source": "RevDCF!B10"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：模型企業價值 EV（情境 B）",
-  "value": 29649.4021798272,
+  "value": 29666.1981514628,
   "source": "RevDCF!B11"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：現價所需 EV 為模型的倍數",
-  "value": 1.26601889399072,
+  "value": 1.25394971168003,
   "source": "RevDCF!B12"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：模型：情境 B 評價日每股價值（美元）",
-  "value": 116.332082455981,
+  "value": 116.397164202123,
   "source": "RevDCF!B13"
  },
  {
@@ -1991,7 +1991,7 @@
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：折現因子",
-  "value": 0.988640722231763,
+  "value": 0.988646412213099,
   "source": "RevDCF!B19"
  },
  {
@@ -2012,49 +2012,49 @@
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：營收 × 貢獻係數合計（US$M）",
-  "value": 124151.960044054,
+  "value": 124225.873277414,
   "source": "RevDCF!B24"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：與 FY2029 起營業利益無關的 EV（US$M）",
-  "value": 2291.63172250594,
+  "value": 2291.67693788616,
   "source": "RevDCF!B25"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：模型：基準的等效營業利益率（FY2029–FY2033，以同一係數加權）",
-  "value": 0.220357136912004,
+  "value": 0.220360867598374,
   "source": "RevDCF!B26"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率（GAAP，SBC 費用化）",
-  "value": 0.283886550161418,
+  "value": 0.281006224869341,
   "source": "RevDCF!B27"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：FY2029–FY2033 營業利益 × 貢獻係數合計（US$M；調整一倍所改變的 EV）",
-  "value": 27357.7704573213,
+  "value": 27374.5212135766,
   "source": "RevDCF!B31"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收倍數（模型＝1）",
-  "value": 1.28830204521483,
+  "value": 1.27520928707496,
   "source": "RevDCF!B32"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2029 營收（US$M）",
-  "value": 16647.2431980099,
+  "value": 16478.0605675105,
   "source": "RevDCF!B33"
  },
  {
@@ -2068,7 +2068,7 @@
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2029 營收年增率",
-  "value": 0.409435724263798,
+  "value": 0.395111908571643,
   "source": "RevDCF!B35"
  },
  {
@@ -2082,14 +2082,14 @@
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 WACC",
-  "value": 0.0761443644919973,
+  "value": 0.0767888566044303,
   "source": "RevDCF!B80"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：模型 WACC",
-  "value": 0.094884890496495,
+  "value": 0.0948348911099722,
   "source": "RevDCF!B81"
  },
  {
@@ -2103,28 +2103,28 @@
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：核對：隱含 WACC 下的評價日每股價值 − 支持現價所需值（美元；在區間內有解時應接近 0）",
-  "value": 5.41234612683184e-10,
+  "value": 1.07007736005471e-10,
   "source": "RevDCF!B83"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（目標時點；Comparable 主腿 P/S，美元）",
-  "value": 164.009995,
+  "value": 162.770004,
   "source": "RevDCF!B88"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：隱含 P/S（現價 ÷ 目標時點每股 TTM 營收；倍）",
-  "value": 3.34246668070468,
+  "value": 3.31290970702008,
   "source": "RevDCF!B89"
  },
  {
   "page": "Workday",
   "fig": "表4",
   "label": "RevDCF：加權（DCF 不變）：支持現價所需的 Comparable 每股價值（情境加權；美元）",
-  "value": 196.584460894375,
+  "value": 193.855064691151,
   "source": "RevDCF!B90"
  },
  {
@@ -2439,28 +2439,28 @@
   "page": "Workday",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2028",
-  "value": 5.75076310236611,
+  "value": 5.75083512443917,
   "source": "PL!G63"
  },
  {
   "page": "Workday",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2029",
-  "value": 7.28506870956417,
+  "value": 7.28543776317345,
   "source": "PL!H63"
  },
  {
   "page": "Workday",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2030",
-  "value": 8.88078779623114,
+  "value": 8.88179100936639,
   "source": "PL!I63"
  },
  {
   "page": "Workday",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2031",
-  "value": 10.5922339953063,
+  "value": 10.5943028869252,
   "source": "PL!J63"
  },
  {
@@ -2572,7 +2572,7 @@
   "page": "Workday",
   "fig": "表8",
   "label": "目標價（US$）：模型加權 vs 賣方平均 模型",
-  "value": 124.984379543566,
+  "value": 125.380018885755,
   "source": "Recon!B10"
  },
  {
@@ -2586,7 +2586,7 @@
   "page": "Workday",
   "fig": "表8",
   "label": "目標價（US$）：模型加權 vs 賣方平均 說明",
-  "value": "低於對照 38.0%；StockAnalysis 42 位（2026-11-29 查閱）；只作對照；FY2027／FY2028 共識營收與 EPS 未找到",
+  "value": "低於對照 37.8%；StockAnalysis 42 位（2026-11-29 查閱）；只作對照；FY2027／FY2028 共識營收與 EPS 未找到",
   "source": "Recon!E10"
  },
  {
@@ -2614,42 +2614,42 @@
   "page": "Workday",
   "fig": "命題",
   "label": "rel_mult（In!E72）",
-  "value": 0.72400171453281,
+  "value": 0.723150604813397,
   "source": "In!E72"
  },
  {
   "page": "Workday",
   "fig": "命題",
   "label": "DCF 目標價（門檻反算）",
-  "value": 131.435529105625,
+  "value": 131.684943308849,
   "source": "Val!B6"
  },
  {
   "page": "Workday",
   "fig": "命題",
   "label": "Comparable 目標價（門檻反算）",
-  "value": 118.533229981506,
+  "value": 119.07509446266,
   "source": "Val!B7"
  },
  {
   "page": "Workday",
   "fig": "命題",
   "label": "rel_mult（門檻反算）",
-  "value": 0.72400171453281,
+  "value": 0.723150604813397,
   "source": "In!E72"
  },
  {
   "page": "Workday",
   "fig": "命題",
   "label": "現行相對倍數（Val!B26）",
-  "value": 1.12097885341161,
+  "value": 1.10755926643805,
   "source": "Val!B26"
  },
  {
   "page": "Workday",
   "fig": "命題",
   "label": "DCF（股票薪酬加回）目標價",
-  "value": 213.200535364401,
+  "value": 213.603199594515,
   "source": "Val!B33"
  }
 ]

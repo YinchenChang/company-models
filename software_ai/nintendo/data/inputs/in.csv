@@ -3,7 +3,7 @@ tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目�
 eq_mult,15.0,倍,Assumed,10.0,25.0,自設；The Pokémon Company 未上市，沒有市場價格,,權益法投資收益的估值倍數（本益比）,,
 inv_v,=inv_bk-aff_bk+eq_inc*eq_mult,¥B,Assumed,510.0,1510.0,權益法投資收益不在 FCFF 內，只計帳面值會漏掉這塊價值,,投資有價證券估值（關聯公司帳面值換成權益法收益五年平均 × 倍數，其餘照帳面）,,
 div_pay,=div_int*sh_now/1000,¥B,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf（事實總帳 dps.int27）,,已宣告未付中間股利（每股 76 日圓 × 流通股；現金 cash_0 內含）,,source
-s2_h2r,1.2,倍,Assumed,0.9,1.6,FY3/2026 Switch 2 下半期÷上半期＝9.50÷10.36＝0.92（發售年）；Switch 在 FY3/2025＝(4.82＋1.26)÷(2.10＋2.63)＝1.29（無 Switch 2 的成熟年）。公司 FY3/2027 計畫 16.50 隱含下半期÷上半期 1.54（Interested-party，不作基準）,,Switch 2 硬體 FY2027 下半期 ÷ 上半期（台數）,,
+s2_h2r,1.5424,倍,Interested-party,0.9,1.8,公司 FY3/2027 計畫 16.50 百萬台（Interested-party；2026-05-08 公布、2026-11-05 維持）÷ 上半期實績 6.49 − 1＝1.54。Switch 歷年下半期÷上半期：FY3/2019 2.34（11.88÷5.07）、FY3/2020 2.03、FY3/2021 1.30、FY3/2022 1.79、FY3/2023 1.69、FY3/2024 1.30、FY3/2025 1.29，中位 1.69，計畫落在範圍內（上半期台數：任天堂決算經 nintendoeverything、videogameschronicle、vgchartz 轉載，及 https://nintendo.co.jp/ir/pdf/2024/241105_5e.pdf）。原基準 1.2 低於 Switch 任何一年，只高於 Switch 2 發售年的 0.92，沒有依據，改掉,,Switch 2 硬體 FY2027 下半期 ÷ 上半期（台數）,,
 s2_g28,0.1,比率,Analogy,-0.15,0.25,Switch（Verified）第 2–5 個年度年增：FY3/2019 +13%（15.05→16.95）、FY3/2020 +24%（→21.03）、FY3/2021 +37%（→28.83）；之後 FY3/2022–26 −20%／−22%／−13%／−31%／−65%（事實總帳 u1.hw.fy*）。Switch 2 為更前載的發售（FY2026 上半期 10.36、FY2027 上半期 −37%），基準取類比第一年增幅 13% 的折扣值 +10%；只有一個前代機種可類比，峰值年份不可知,,Switch 2 硬體 FY2028 sell-in 較 FY2027 年增,,
 s2_g29,0.0,比率,Analogy,-0.15,0.25,同上：Switch 年增 +13%／+24%／+37% 後見頂（第 5 個年度）；FY2029 為 Switch 2 第 4 個年度，基準取持平,,Switch 2 硬體 FY2029 sell-in 較 FY2028 年增,,
 s2_dec,0.15,比率,Analogy,0.08,0.25,類比 Switch 見頂後 FY3/2022–25 年降 20%／22%／13%／31%（平均 21.5%）；Switch 2 取較緩的 15%（區間 8%–25%）,,Switch 2 硬體 FY2030 起年降幅,,

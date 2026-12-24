@@ -214,6 +214,8 @@ sec("D. 資本支出與折舊（AI 基礎設施）；Tokenomics 單位成本口�
 inp("capex_2h", "資本支出 FY2027E 下半年（購置物業及設備）", "百萬人民幣", 85000, 110000, 140000, "Assumed", "FY27Q1 67,660、FY27Q2 50,463（Q 頁）；管理層稱投資高峰在 2027 上半年至 2028 年（Interested-party）", "FY2027E＝上半年實績＋本列", "#,##0")
 inp("cxi28", "雲端資本支出占雲營收：FY2028（高峰後路徑起點）", "%", 0.50, 0.60, 0.67, "Assumed", "公司指引：投資高峰在曆年 2027–2028 年（FY27Q2 電話會議，https://quartr.com/events/alibaba-group-holding-limited-baba-q2-2027_337hVsuz ）、自由現金流 2028 年下半年才整體轉正（https://www.tikr.com/blog/alibaba-is-down-44-this-year-wu-now-sees-positive-cash-flow-in-the-second-half-of-2028 ）；公司沒有給年度金額，基準 60% 使 FY2028E 資本支出約等於 FY2027E，不低於高峰年", "v0.2 由 48% 改為 60%：48% 是由自設的 200,000 回推，會讓 FY2028 資本支出比 FY2027 少約兩成，和公司指引相反。低 50%＝轉述稱整體資本支出可能稍降；高 67%＝原區間上緣。FY2027E 約 75%（PL 頁）", "0%")
 inp("cxi33", "雲端資本支出占雲營收：FY2033（FY2028 起線性）", "%", 0.25, 0.35, 0.45, "Assumed", "無證據；成熟雲端大廠資本支出約占雲營收 30%–50%（Analogy，未逐家量測）", "", "0%")
+inp("cx_mode", "高峰後雲端資本支出的算法（0＝雲營收 x 資本密集度，金額隨營收上升；1＝FY2029 高峰後金額依 cx_chg 變動）", "0／1", None, 0, 1, "Assumed", "公司說投資高峰在曆年 2027–2028 年、自由現金流 2028 年下半年轉正（Interested-party，FY27Q2 電話會議）；基準的金額到 FY2032 仍在增加，比公司說法保守", "高案＝FY2029 後金額持平（cx_chg＝0）；另有「每年降 10%、連兩年後持平」的組合案。兩案都沒有同步下修雲營收，因此是偏樂觀的讀法", "0")
+inp("cx_chg", "高峰後雲端資本支出金額的年變動（FY2030、FY2031 兩年，之後持平；cx_mode＝1 時才作用）", "%", None, 0, None, "Assumed", "沒有公司數據；只供敏感度組合案使用", "", "0%")
 inp("ncx_pct", "非雲端資本支出占非雲端營收（FY2028 起）", "%", 0.015, 0.025, 0.035, "Assumed", "FY2026 資本支出 122,021 x (1 − 雲端占比) ÷ 非雲端營收約 2.8%（推得）", "", "0.0%")
 inp("da_g2h", "FY2027E 下半年折舊相對『FY27Q2 x 2』的成長", "%", 0.05, 0.10, 0.20, "Assumed", "折舊 FY27Q1 11,814、FY27Q2 13,419（季增 13.6%；Q 頁）", "", "0%")
 inp("dep_sl", "折舊滾動法（0＝餘額遞減滾動；1＝直線，每年資本支出自次年起按年限平均攤提）", "0／1", None, 0, 1, "Assumed", "計算方式；PL 頁雲端折舊與非雲端折舊", "已知限制：0 的寫法五年後仍有約三分之一沒攤完，後段折舊偏低。FY2033 雲端 EBITDA 利益率是配合這個折舊訂的，只改折舊會讓雲端 EBITA 利益率由約 12% 掉到約 6%，低於最近一季 14.5% 與公司目標 20% 以上，所以兩者要一起改；Sens 列出只改折舊與一起改兩案", "0")
@@ -243,8 +245,21 @@ inp("beta", "β（港股同業快手、騰訊 Blume β 的中位數；資料商�
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%", "", "0.0%")
 inp("kd_sp", "負債成本相對無風險利率的利差", "%", 0.005, 0.01, 0.02, "Assumed", "公司為投資級發行人；票據殖利率未逐檔查證（未找到）", "", "0.0%")
 inp("g_tv", "永續成長率（人民幣名目）", "%", 0.015, 0.02, 0.025, "Assumed", "沿用 2026-12-19 專案預設（美團同法）：人民幣名目永續成長不宜高於人民幣長期無風險利率（中國 10 年期約 1.6%）太多，基準 2.0%、區間 1.5%–2.5%；RONIC＝WACC 時 g 只經 (1+g) 影響", "", "0.0%")
-inp("rel_adj", "同業倍數相對調整：相對倍數（本公司 ÷ 同業；歷史 PS 與 PSG 兩讀數幾何平均）", "倍", RMG["sens"]["low"], RMG["geo_base"], RMG["sens"]["high"], "Derived",
-    "software_ai/data/relmult_hist/out/alibaba.json：geo_base；" + RMG["base_source"] + "；規格 docs/plan/歷史相對倍數_PS與PSG.md", "G5 第 1 條：低／高＝sens.low／sens.high；Sens 另列只用 PS、只用 PSG、相對倍數＝1.00 三案。G6：Comparable 主腿為 P/S 口徑", "0.000")
+PSG_MED = RMG["psg_stats"]["median"]
+PEER_G = RMG["growth_ratio"]["peer_median_g"]
+PS_LO, PS_HI = RMG["sens"]["ps_low"], RMG["sens"]["ps_high"]
+inp("lfl_q3", "同口徑營收年增 FY26Q3（剔除高鑫零售與銀泰）", "%", None, 0.09, None, "Interested-party", FN.SRC["FY26Q3"] + "（公司業績公告：同口徑年增 9%，帳面 2%）", "公司自算的非 GAAP 口徑，四捨五入到整數", "0%")
+inp("lfl_q4", "同口徑營收年增 FY26Q4（剔除高鑫零售與銀泰）", "%", None, 0.11, None, "Interested-party", FN.SRC["FY26Q4"] + "（公司業績公告：同口徑年增 11%，帳面 3%）", "同上", "0%")
+inp("g_lfl", "本公司同口徑近四季營收年增", "%", None, f"=Q!N{Qr['rev']}/(Q!H{Qr['rev']}/(1+@lfl_q3@)+Q!I{Qr['rev']}/(1+@lfl_q4@)+Q!F{Qr['rev']}+Q!G{Qr['rev']})-1", None, "Derived", "近四季營收 ÷ 去年同期同口徑營收 − 1；兩家子公司在 2025 年 3 月底以前處分，FY27Q1、Q2 的比較基期已不含它們", "規格第 5 節第 4 條：處分要剔除。帳面年增約 5.6%", "0.0%")
+inp("peer_g", "同業近四季營收年增中位", "%", None, PEER_G, None, "Derived", "software_ai/data/relmult_hist/out/alibaba.json growth_ratio.peer_median_g（" + "、".join(RMG["growth_ratio"]["peers_used"]) + "）", "", "0.0%")
+_iv = {x[0]: x[4] for x in IN_ROWS if x[0] != "#"}
+_rv = dict(zip(FN.QS, FN.QDATA["rev"]))
+LFL_G = sum(_rv[q] for q in ("FY26Q3", "FY26Q4", "FY27Q1", "FY27Q2")) / (_rv["FY26Q3"] / (1 + _iv["lfl_q3"]) + _rv["FY26Q4"] / (1 + _iv["lfl_q4"]) + _rv["FY26Q1"] + _rv["FY26Q2"]) - 1
+GEO_LFL = (RMG["ps_reading"] * PSG_MED * LFL_G / PEER_G) ** 0.5   # 未夾
+REL_B = min(PS_HI, max(PS_LO, GEO_LFL))
+REL_LO = max(PS_LO, (PS_LO * RMG["sens"]["psg_low"] * LFL_G / RMG["growth_ratio"]["company_g"]) ** 0.5)
+inp("rel_adj", "同業倍數相對調整：相對倍數（本公司 ÷ 同業；PS 與 PSG 兩讀數幾何平均，夾在近 20 季範圍）", "倍", REL_LO, f"=MIN({PS_HI!r},MAX({PS_LO!r},SQRT({RMG['ps_reading']!r}*{PSG_MED!r}*@g_lfl@/@peer_g@)))", None, "Derived",
+    "software_ai/data/relmult_hist/out/alibaba.json 的 ps_reading、psg_stats.median、ps_stats；規格 docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 3、4 條", f"成長比改用同口徑成長後，未夾讀數約 {GEO_LFL:.2f}，超過自身近 20 季最高 {PS_HI:.2f}，取最高值。歷史 PSG 中位仍是帳面口徑，沒有重算。Sens 另列未夾、帳面成長、只用 PS、相對倍數＝1", "0.000")
 _dbm = PSP["db_last_quarter"]["median"]
 _pb = PSP["peer_median_ps"]
 inp("ps_med_in", f"同業 P/S＝{PXD} 現價中位（高案：資料庫最近一季中位）", "倍", None, _pb, _dbm, "Derived", PSP["source"] + "；Val 同業表 P/S 欄之中位數", f"G7：主腿同業中位 P/S 取 {PXD} 現價口徑；高案改取資料庫最近一季中位 {_dbm:.2f}（季末日 {PSP['db_last_quarter']['q']}）", "0.00")
@@ -500,7 +515,7 @@ HS.column_dimensions["A"].width = 56
 # =====================================================================================
 PL = S["PL"]
 put(PL, "A1", "PL — 營收分部推導與損益（百萬人民幣；三情境 A／B／C；FY2024A–FY2026A 合併實績，FY2027E＝上半年實績＋下半年預測，FY2028E–FY2033E 預測）", BOLD)
-put(PL, "A2", "命題模組：AI 雲營收＝前一年 x (1＋情境成長率)；雲端 EBITA＝雲營收 x 雲端 EBITDA 利益率 − 雲端折舊；雲端折舊隨雲端資本支出滾動（年限 life），雲端資本支出 FY2027E＝上半年實績＋下半年絕對值（x 雲端占比）、FY2028 起＝雲營收 x 資本密集度（FY2028 起點 cxi28 線性降到 FY2033 cxi33；投資高峰後只降不升）；資本支出採自由現金流口徑，不含辦公園區（FY2026 約 4,042）。"
+put(PL, "A2", "命題模組：AI 雲營收＝前一年 x (1＋情境成長率)；雲端 EBITA＝雲營收 x 雲端 EBITDA 利益率 − 雲端折舊；雲端折舊隨雲端資本支出滾動（年限 life），雲端資本支出 FY2027E＝上半年實績＋下半年絕對值（x 雲端占比）、FY2028 起＝雲營收 x 資本密集度（FY2028 起點 cxi28 線性降到 FY2033 cxi33；比例只降不升，金額仍隨雲營收增加）；資本支出採自由現金流口徑，不含辦公園區（FY2026 約 4,042）。"
              "因果：資本支出↑→折舊↑→雲端 EBITA↓，除非雲營收成長足夠；回本比＝雲營收 ÷（近 5 年雲端資本支出 x Tokenomics 年持有成本率，Analogy）。電商集團 EBITA＝營收 x 情境利益率（即時零售補貼戰與虧損收斂）。"
              "AI 實驗室與應用 EBITA＝情境虧損路徑。經調整 EBITA 合計 − 非現金股份薪酬＝EBIT（DCF）；再扣無形資產攤銷＝營業利益（不預測商譽減值與投資市值變動）。", None)
 HRW = 4
@@ -606,7 +621,8 @@ for s in "ABC":
                 f["e_ue"] = f"={I('ue_pct')}*{c}{R['rev']}"
                 f["sbc"] = f"={I('sbc_pct')}*{c}{R['rev']}"; f["amort"] = f"={I('amort_pct')}*{c}{R['rev']}"
                 f["oi"] = f"={c}{R['ebit']}-{c}{R['amort']}"
-                f["cx_cl"] = f"={c}{R['cloud']}*{path('cxi28', 'cxi33', c)}"
+                _cxb = f"{c}{R['cloud']}*{path('cxi28', 'cxi33', c)}"
+                f["cx_cl"] = f"={_cxb}" if j <= 5 else f"=IF({I('cx_mode')}=1,{p}{R['cx_cl']}*(1+{I('cx_chg') if j <= 7 else 0}),{_cxb})"   # cx_mode＝1：FY2029（涵蓋曆年 2028 年大半，公司說的高峰尾端）之後改用金額路徑（敏感度）
                 f["cx_nc"] = f"={I('ncx_pct')}*({c}{R['rev']}-{c}{R['cloud']})"
                 f["capex"] = f"={c}{R['cx_cl']}+{c}{R['cx_nc']}"
                 # 折舊：dep_sl＝1 為直線法（FY2027E 既有折舊逐年遞減到 0，之後每年資本支出自次年起按年限平均攤提；第一年與舊式相同），只供 Sens 揭露；基準仍為餘額遞減滾動，理由見 In 頁 dep_sl。
@@ -858,7 +874,7 @@ put(V, f"A{r}", "本公司現行倍數 vs 同業（G2 第 6 條，第 47 條）"
 for k, lab in (("own_ps", "本公司現行 P/S（股權市值 ÷ 近四季營收）"), ("own_ratio", "本公司現行倍數 ÷ 同業中位數"), ("own_rerate", "隱含重估（Comparable 目標價 ÷ 現價 − 1）"),
                ("own_pe", "本公司現行本益比（現價 ÷ 情境 B FY2028E EPS）"),
                ("rm_geo", "歷史相對倍數基準 相對倍數（PS 與 PSG 兩讀數幾何平均；Derived，歷史相對倍數資料庫）"), ("rm_ps", "　PS 讀數（歷史相對中位）"), ("rm_psg", "　PSG 讀數（歷史相對中位 x 成長比）"),
-               ("rm_g", f"　成長比（本公司 ÷ 同業中位的 TTM 營收年增；取 {RMG['growth_ratio']['quarter']} 季，同業 {RMG['growth_ratio']['n_peers']} 家：{'、'.join(RMG['growth_ratio']['peers_used'])}）"), ("rm_cg", f"　本公司 TTM 營收年增（{RMG['growth_ratio']['quarter']}；人民幣報表幣別口徑）"), ("rm_pg", "　同業中位 TTM 營收年增"), ("rm_div", "　兩讀數差異（相對）")):
+               ("rm_g", f"　成長比（本公司 ÷ 同業中位的 TTM 營收年增；取 {RMG['growth_ratio']['quarter']} 季，同業 {RMG['growth_ratio']['n_peers']} 家：{'、'.join(RMG['growth_ratio']['peers_used'])}）"), ("rm_cg", f"　本公司 TTM 營收年增（{RMG['growth_ratio']['quarter']}；同口徑，剔除高鑫零售與銀泰）"), ("rm_pg", "　同業中位 TTM 營收年增"), ("rm_div", "　兩讀數差異（相對）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", "DCF 與 Comparable 落差分解（情境 B，每股，港元；G2 第 8 條）", BOLD); r += 1
@@ -947,9 +963,9 @@ put(V, f"B{VR['own_ps']}", f"=B{VR['emkt']}/Q!N{QROW['rev']}", None, None, "0.00
 put(V, f"B{VR['own_ratio']}", f"=B{VR['own_ps']}/B{VR['ps_med']}", None, None, "0.00")
 put(V, f"B{VR['own_rerate']}", f"=B{VR['tpcomp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['own_pe']}", f"=IF(PL!{CL[4]}{PR['B']['eps']}<=0,\"不適用（EPS 非正）\",B{VR['px']}/(PL!{CL[4]}{PR['B']['eps']}*{I('fxh')}))", None, None, "0.0")
-for k_, v_, f_ in (("rm_geo", RMG["geo_base"], "0.000"), ("rm_ps", RMG["ps_reading"], "0.000"), ("rm_psg", RMG["psg_reading"], "0.000"), ("rm_g", RMG["growth_ratio"]["value"], "0.000"),
-                   ("rm_cg", RMG["growth_ratio"]["company_g"], "0.0%"), ("rm_pg", RMG["growth_ratio"]["peer_median_g"], "0.0%"), ("rm_div", RMG["divergence"], "0.0%")):
-    put(V, f"B{VR[k_]}", v_, BLUE, None, f_)
+for k_, v_, f_ in (("rm_geo", f"=SQRT(B{VR['rm_ps']}*B{VR['rm_psg']})", "0.000"), ("rm_ps", RMG["ps_reading"], "0.000"), ("rm_psg", f"={PSG_MED!r}*B{VR['rm_g']}", "0.000"), ("rm_g", f"=B{VR['rm_cg']}/B{VR['rm_pg']}", "0.000"),
+                   ("rm_cg", f"={I('g_lfl')}", "0.0%"), ("rm_pg", f"={I('peer_g')}", "0.0%"), ("rm_div", f"=MAX(B{VR['rm_ps']},B{VR['rm_psg']})/MIN(B{VR['rm_ps']},B{VR['rm_psg']})-1", "0.0%")):
+    put(V, f"B{VR[k_]}", v_, None if isinstance(v_, str) else BLUE, None, f_)
 put(V, f"B{VR['wsum']}", f"={I('tpw_A')}+{I('tpw_B')}+{I('tpw_C')}", None, None, "0%")
 put(V, f"B{VR['per']}", f"=IF(PL!{CL[4]}{PR['B']['eps']}<=0,\"不適用（EPS 非正）\",B{VR['tp']}/(PL!{CL[4]}{PR['B']['eps']}*{I('fxh')}))", None, None, "0.0")
 put(V, f"B{VR['tpdcf']}", f"={I('tpw_A')}*B{VR['dcf12']}+{I('tpw_B')}*C{VR['dcf12']}+{I('tpw_C')}*D{VR['dcf12']}", None, None, "0.00")
@@ -962,7 +978,7 @@ put(V, f"B{VR['upc']}", f"=B{VR['tpcomp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['tier']}", f'=IF(B{VR["up"]}>0.5,"> +50%",IF(B{VR["up"]}>0.25,"+25% 至 +50%",IF(B{VR["up"]}>=-0.25,"−25% 至 +25%",IF(B{VR["up"]}>=-0.5,"−50% 至 −25%","< −50%"))))')
 put(V, f"B{VR['val_rating']}", f'=IF(B{VR["up"]}>0.5,"強力買進",IF(B{VR["up"]}>0.25,"買進",IF(B{VR["up"]}>=-0.25,"中立",IF(B{VR["up"]}>=-0.5,"放空","強力放空"))))')
 put(V, f"B{VR['gate_val']}", f"=B{VR['gate_B']}", None, None, "#,##0.0")
-put(V, f"B{VR['gate_chk']}", f'=IF(B{VR["gate_val"]}<0,"不通過","通過")')
+put(V, f"B{VR['gate_chk']}", f'=IF(B{VR["gate_val"]}<0,"不通過（情境 B 評價日到 FY2031 的現金收支合計 "&TEXT(B{VR["gate_val"]},"#,##0")&" 百萬人民幣，已扣利息與股利、加計利息收入）","通過")')
 put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_val"]}<0,OR(B{VR["val_rating"]}="買進",B{VR["val_rating"]}="強力買進")),"收支不足",B{VR["val_rating"]})')
 notes = {"tpdcf": "三情境 DCF 推到目標時點（扣期間股利），依權重 25／50／25 加權；人民幣估值以港元兌人民幣換算", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 已發行股數；情境加權（G6 主腿）",
          "tp": "DCF 與 Comparable 依 In 頁權重加權", "px": f"9988.HK {PXD} 收盤（Yahoo Finance 日線，單一來源）", "cons": "StockAnalysis 2026-11-24：40 位分析師平均每 ADS 157.63 美元，換算每股港元；只作對照",
@@ -1163,12 +1179,14 @@ for row_ in IN_ROWS:
         if isinstance(v, str): continue
         ex = ""
         SENS_DEF.append((k, side, {k: v}, _FULL.get(k, lab) + ex, f"基準 → {v}"))
-SENS_DEF.append(("rel_adj,ps_only", "高", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
-SENS_DEF.append(("rel_adj,psg_only", "低", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
-SENS_DEF.append(("rel_adj,one", "低" if RMG["geo_base"] > 1 else "高", {"rel_adj": 1.0}, "相對倍數＝1.00（G16 第 3 節第 5 條診斷案）", "rel_adj＝1.000"))
+SENS_DEF.append(("rel_adj,ps_only", "低", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
+SENS_DEF.append(("rel_adj,book", "低", {"rel_adj": RMG["geo_base"]}, "相對倍數的成長比用帳面成長（未剔除高鑫零售與銀泰處分，舊版做法）", f"rel_adj＝{RMG['geo_base']:.3f}"))
+SENS_DEF.append(("rel_adj,raw", "高", {"rel_adj": GEO_LFL}, "相對倍數不夾在近 20 季範圍（同口徑成長）", f"rel_adj＝{GEO_LFL:.3f}"))
+SENS_DEF.append(("rel_adj,one", "低" if REL_B > 1 else "高", {"rel_adj": 1.0}, "相對倍數＝1.00（G16 第 3 節第 5 條診斷案）", "rel_adj＝1.000"))
 SENS_DEF.append(("hc_u,zero", "低", {"hc_u": 0.0}, "權益法投資（含螞蟻集團）估值係數＝0（DCF 規格第 3a 節：非上市投資設 0 案）", "hc_u＝0"))
 SENS_DEF.append(("dep_sl,mc33", "高", {"dep_sl": 1, "mc33_A": 0.50, "mc33_B": 0.44, "mc33_C": 0.38}, "折舊改直線法，且 FY2033 雲端 EBITDA 利益率同時上調 8 個百分點（情境 B 雲端 EBITA 利益率約 14%，與最近一季 14.5% 相近）", "dep_sl＝1、mc33＝0.50／0.44／0.38"))
 SENS_DEF.append(("rel_adj,ps_low", "低", {"rel_adj": RMG["sens"]["ps_low"]}, "相對倍數取自身近 20 季相對 P/S 最低值", f"rel_adj＝{RMG['sens']['ps_low']:.3f}"))
+SENS_DEF.append(("cx_mode,cx_chg", "低", {"cx_mode": 1, "cx_chg": -0.10}, "FY2029 高峰後雲端資本支出金額每年降 10%、連兩年，之後持平（雲營收不變）", "cx_mode＝1；cx_chg＝−10%"))
 SENS_DEF.append(("cl_bear", "低", {"cg28_B": 0.28, "cg33_B": 0.06, "mc33_B": 0.30}, "雲端組合案：情境 B 的雲成長與利益率改用情境 C 值（cg28_B＝0.28、cg33_B＝0.06、mc33_B＝0.30）", "cg28_B、cg33_B、mc33_B＝C 值"))
 SENS_DEF.append(("ecg_bear", "低", {"me28_B": 0.19, "me33_B": 0.19}, "電商組合案：情境 B 的電商利益率改用情境 C 值（me28_B＝me33_B＝0.19，補貼戰延續）", "me28_B、me33_B＝0.19"))
 r = 4
@@ -1229,7 +1247,7 @@ Vv = lambda k, col="B": f"Val!{col}{VR[k]}"
 
 
 _GR = RMG["growth_ratio"]
-_so = (SENS or {}).get("cases", {}).get("rel_adj,ps_only|高")
+_so = (SENS or {}).get("cases", {}).get("rel_adj,ps_only|低")
 
 
 def _tier(u):
@@ -1248,17 +1266,17 @@ if _so and SENS:
     _tb, _tp_ = SENS["base_tp"], _so["tp"]
     _ub, _up_ = _tb / _px - 1, _tp_ / _px - 1
     DIR_UNDET = _tier(_ub) != _tier(_up_)
-    DIR_TXT = (f"基準（PS 與 PSG 幾何平均，相對倍數 {RMG['geo_base']:.3f}）加權目標價 {_tb:.2f} 港元、上檔空間 {_ub:+.1%}、評等 {_tier(_ub)}；只用 PS 讀數（相對倍數 {RMG['sens']['ps_only']:.3f}）加權目標價 {_tp_:.2f} 港元、上檔空間 {_up_:+.1%}、評等 {_tier(_up_)}。")
+    DIR_TXT = (f"基準（PS 與 PSG 幾何平均並夾在近 20 季範圍，相對倍數 {REL_B:.3f}）加權目標價 {_tb:.2f} 港元、上檔空間 {_ub:+.1%}、評等 {_tier(_ub)}；只用 PS 讀數（相對倍數 {RMG['sens']['ps_only']:.3f}）加權目標價 {_tp_:.2f} 港元、上檔空間 {_up_:+.1%}、評等 {_tier(_up_)}。")
 DIR_BANNER = ("方向未定（兩讀數評等落在不同級距）：" + DIR_TXT + " 判準於看結果前寫定：兩讀數評等不同級距即標方向未定並列兩讀數，不另換方法；主表仍依規格取基準。") if DIR_UNDET else ""
 PB_ = PR["B"]
 put(RD, "A1", FX("阿里巴巴集團（9988；ADS BABA）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), f"（本版未預設投資觀點；Tokenomics 快照 {TKV}）"))
-put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v{VER}（{BUILDDATE.isoformat()}）改四處：(1) FY2028 雲端資本支出占雲營收 48% → 60%，使 FY2028 資本支出不低於 FY2027，和公司『投資高峰在 2027–2028 年』一致；(2) 收支關卡只計評價日之後並加計現金利息收入；(3) 同業比較不再扣非控制權益；(4) 同業比較每股除以已發行股數。逐項影響見 README.md。v0.1.1（2026-12-23）：股權投資改用期中報告附註 7、票據與可轉債、可交換債改用面額（債務合計 {DEBT0:,.0f} 百萬人民幣）、補獎勵股明細。v0.1 要點（首版，2026-12-21）：樣板＝騰訊（整家公司、港股、人民幣報表），依 G16 規則與 DCF 標準規格 v1.1.4。會計年度結束於 3 月 31 日：FY2027＝2026-04～2027-03，FY2027E＝上半年實績（FY27Q1、Q2）＋下半年預測。"
-              f"市場輸入建置時讀資料檔：9988.HK 與匯率 {PXD} 收盤（Yahoo Finance）、中國 10 年期國債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（geo_base {RMG['geo_base']:.3f}）。"
+put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v{VER}（{BUILDDATE.isoformat()}）改五處：(1) FY2028 雲端資本支出占雲營收 48% → 60%，使 FY2028 資本支出不低於 FY2027；之後金額隨雲營收上升到 FY2032，比公司『投資高峰在 2027–2028 年』的說法保守；(2) 收支關卡只計評價日之後並加計現金利息收入；(3) 同業比較不再扣非控制權益；(4) 同業比較每股除以已發行股數；(5) 相對倍數的成長比改用同口徑成長，剔除高鑫零售與銀泰處分。逐項影響見 README.md。v0.1.1（2026-12-23）：股權投資改用期中報告附註 7、票據與可轉債、可交換債改用面額（債務合計 {DEBT0:,.0f} 百萬人民幣）、補獎勵股明細。v0.1 要點（首版，2026-12-21）：樣板＝騰訊（整家公司、港股、人民幣報表），依 G16 規則與 DCF 標準規格 v1.1.4。會計年度結束於 3 月 31 日：FY2027＝2026-04～2027-03，FY2027E＝上半年實績（FY27Q1、Q2）＋下半年預測。"
+              f"市場輸入建置時讀資料檔：9988.HK 與匯率 {PXD} 收盤（Yahoo Finance）、中國 10 年期國債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（同口徑成長，夾後 {REL_B:.3f}）。"
               "分部採 FY27Q1 起的新報告分部：電商集團（中國電商＝淘天、中國即時零售、國際電商、全球批發）、AI 雲與算力服務（阿里雲＋平頭哥）、AI 實驗室與應用（通義千問模型、千問 App、QwenWork）、所有其他（segments.json）。"
               "DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%。目標價為每股普通股港元（1 ADS＝8 股）。")
 put(RD, "A3", FX("命題：阿里巴巴的價值取決於一件事：AI 雲收入能不能長得比算力折舊快。FY27Q2 AI 雲營收年增 53%、雲端 EBITA 利益率 14.5%，但 FY27 上半年資本支出 118 十億人民幣、自由現金流 −79 十億，公司說投資高峰落在曆年 2027–2028 年（Interested-party）。"
-                 "電商本業負責供應現金：即時零售補貼高峰的 FY26Q2 電商集團 EBITA 利益率只有 5.9%，FY27 上半年回到 19.5%。模型因此假設 FY2028 雲端資本支出占雲營收仍有 ", T0(I("cxi28"), "0%"), "，之後逐年下降，雲收入成長由 38% 走到 12%。",
+                 "電商本業負責供應現金：即時零售補貼高峰的 FY26Q2 電商集團 EBITA 利益率只有 5.9%，FY27 上半年回到 19.5%。模型因此假設 FY2028 雲端資本支出占雲營收仍有 ", T0(I("cxi28"), "0%"), "，之後比例逐年下降，但金額仍隨雲收入增加到 FY2032，比公司說的高峰時點保守；雲收入成長由 38% 走到 12%。",
                  "市場的看法：現價隱含 FY2029–FY2033 EBIT 利益率只有 ", T0(f"RevDCF!B{RVR['m1']}", "0.0%"), "，低於 FY2024、FY2025 實績約 16%，等於假設補貼戰與高折舊長期不退；模型情境 B 平均為 ", T0(f"RevDCF!B{RVR['m0']}", "0.0%"), "（Assumed）。差異在我們認為電商利益率已經回升，雲端資本密集度會在高峰後下降。",
                  "結論：加權目標價 ", T0(Vv("tp"), "0.00"), " 港元，上檔 ", T0(Vv("up"), "+0.0%;-0.0%"), "，但評價日之後到 FY2031 的現金收支合計為 ", T0(Vv("gate_B"), "#,##0"), " 百萬人民幣，依規則投資建議為", e(Vv("rec")), "。"))
 put(RD, "A4", FX("核心問題的數字：FY2033E AI 淨效果（EBITA 層：AI 雲＋AI 實驗室）三情境 ", T0(Vv("ai_B"), "#,##0"), "／", T0(Vv("ai_B", "C"), "#,##0"), "／", T0(Vv("ai_B", "D"), "#,##0"),
@@ -1326,9 +1344,9 @@ for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{34+i_}", v)
 put(RD, "A40", f"工作表：README／In／Q／Seg／Hist／PL／DCF／CF／Val／RevDCF／Recon／Sens／Sources。成品 dist/{VDATE}_阿里巴巴個股模型_v{VER}.xlsx 與同名 .html。")
-put(RD, "A41", FX("歷史相對倍數（G4，PS 與 PSG，方法 v2）：相對倍數基準＝兩讀數幾何平均 ", T0(Vv("rm_geo"), "0.000"), "（PS 讀數 ", T0(Vv("rm_ps"), "0.000"), "、PSG 讀數 ", T0(Vv("rm_psg"), "0.000"),
-                  "），Comparable 主腿為 P/S 口徑（G6）。兩讀數差 ", T0(Vv("rm_div"), "0%"), e(f'IF({Vv("rm_div")}>0.3,"，大於 30%","，未超過 30%")'),
-                  f"。成長比 {_GR['value']:.3f}＝本公司 TTM 營收年增 {_GR['company_g']:.1%}（人民幣）÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家：{'、'.join(_GR['peers_used'])}）。同業名單在看結果前定好：中國電商（拼多多、京東）、即時零售（美團）、中國雲與 AI 平台（騰訊、百度）、全球電商與雲（Amazon）。規格取 geo_base 為基準；", PSO_TXT, "。"))
+put(RD, "A41", FX("歷史相對倍數（G4，PS 與 PSG，方法 v2）：相對倍數基準 ", T0(Vv("rel"), "0.000"), "＝兩讀數幾何平均 ", T0(Vv("rm_geo"), "0.000"), "（PS 讀數 ", T0(Vv("rm_ps"), "0.000"), "、PSG 讀數 ", T0(Vv("rm_psg"), "0.000"),
+                  f"）夾在自身近 20 季 {PS_LO:.3f} 到 {PS_HI:.3f} 之間，Comparable 主腿為 P/S 口徑（G6）。兩讀數差 ", T0(Vv("rm_div"), "0%"), e(f'IF({Vv("rm_div")}>0.3,"，大於 30%","，未超過 30%")'),
+                  "。成長比 ", T0(Vv("rm_g"), "0.000"), "＝本公司同口徑近四季營收年增 ", T0(I("g_lfl"), "0.0%"), f"（剔除高鑫零售與銀泰；帳面 {_GR['company_g']:.1%}）÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家：{'、'.join(_GR['peers_used'])}）。同業名單在看結果前定好：中國電商（拼多多、京東）、即時零售（美團）、中國雲與 AI 平台（騰訊、百度）、全球電商與雲（Amazon）。歷史 PSG 仍是帳面口徑，沒有重算；", PSO_TXT, "。"))
 put(RD, "A42", FX("DCF（股票薪酬加回）對照：每股價值 ", T0(f"Recon!C{SB['shv']}", "0.00"), " 港元（情境 B），目標價 ", T0(f"Recon!B{RCR['sbc_tp']}", "0.00"), " 港元（情境加權），標準 DCF ", T0(Vv("tpdcf"), "0.00"),
                   " 港元；非現金股份薪酬近四季占營收 ", T0(I("sbc_pct"), "0.00%"), "（Derived；低於 15%，G13 延伸期收斂不適用），主模型已計為費用，加回讀數只作對照。"))
 put(RD, "A43", FX("股數（DCF 規格第 3a 節）：基準取 2026-11-30 港交所月報表已發行股份 ", T0(I("sh_val"), "#,##0"), " 百萬股（Verified；含 2026-08 配售 710 百萬股與股份獎勵預發股，近於完全攤薄）；Sens 低案＝配售後基本股數推估、高案＝加 FY27Q2 攤薄差。FY27Q2 加權攤薄 19,777 只含配售約 1.5 個月，不用。"))
@@ -1348,7 +1366,7 @@ _LB = lambda k: (lambda d: (d[3].split("（")[0] + ("（" + {"低": "取低值",
 _PS = [(k, v) for k, v in _SC if isinstance(v.get("gate"), (int, float)) and v["gate"] >= 0]
 _BG = max(_SC, key=lambda kv: kv[1].get("gate", -1e18)) if _SC else None
 if _PS:
-    _GTX = "；通過的案例：" + "、".join(f"「{_LB(k)}」（合計 {v['gate']:+,.0f} 百萬人民幣，投資建議 {v['rec']}）" for k, v in _PS) + f"。所以營運觀察只有{'這一項' if len(_PS) == 1 else '這幾項'}可能推翻收支不足，其餘雲成長、利益率與估值參數在 In 頁區間內都推翻不了"
+    _GTX = "；通過的案例：" + "、".join(f"「{_LB(k)}」（合計 {v['gate']:+,.0f} 百萬人民幣，投資建議 {v['rec']}）" for k, v in _PS) + "。所以能推翻收支不足的是資本支出：FY2028 占比較低，或高峰之後金額真的下降；雲成長、利益率與估值參數在 In 頁區間內都推翻不了"
 elif _BG:
     _GTX = f"（最好的是「{_LB(_BG[0])}」，合計 {_BG[1]['gate']:,.0f} 百萬人民幣，仍為負）。所以營運觀察在 In 頁區間內都推翻不了收支不足"
 else:

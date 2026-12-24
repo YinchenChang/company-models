@@ -617,7 +617,7 @@ V = SH["Val"]
 VR = {}
 vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_b", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
          "sp2", "ndh", "cashx", "cash_roll", "ndebt", "netcash", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "rv", "psm", "ps_eq", "psc12", "ntm", "mult", "ev_c", "comp12", "ref_cur", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
-         "sp6", "peerh", "pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "pe_med", "pe_n", "pe_own", "pe_ratio", "pe_reval", "ev_med", "ev_own", "ev_ratio", "sp7", "dh", "d_sbc", "d_lev", "d_time", "d_mult", "d_tot", "uh", "u_dcf", "u_comp", "u_adj", "u_tot", "sp8", "sbh", "sb_pvx", "sb_tvpv", "sb_ev", "sb_eq", "sb_vps0", "sb_dcf12", "sb_tp", "sb_up", "sb_tpw", "sp9", "alth", "alt_base", "alt_ev", "alt_raw", "alt_ttm", "alt_ps", "alt_cur", "alt_one", "alt_lo", "alt_hi", "alt_dil", "alt_chk", "alt_app"]
+         "sp6", "peerh", "pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "pe_med", "pe_n", "pe_own", "pe_ratio", "pe_reval", "ev_med", "ev_own", "ev_ratio", "sp7", "dh", "d_sbc", "d_lev", "d_time", "d_mult", "d_tot", "uh", "u_dcf", "u_comp", "u_adj", "u_tot", "sp8", "sbh", "sb_pvx", "sb_tvpv", "sb_ev", "sb_eq", "sb_vps0", "sb_dcf12", "sb_tp", "sb_up", "sb_tpw", "sp9", "alth", "alt_base", "alt_ev", "alt_raw", "alt_ttm", "alt_ps", "alt_cur", "alt_one", "alt_lo", "alt_hi", "alt_dil", "alt_chk", "alt_app", "sp10", "pfh", "pf_med", "pf_own", "pf_tp", "pf_owntp"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
 V["A1"] = None
 for k in ("intro", "hint", "cap"): pass
@@ -715,6 +715,19 @@ for i, (nm, mc, ev, evf, dt, acc, ls) in enumerate(PEERS):
     V.cell(r_, 6, dt).number_format = "yyyy-mm-dd"; V.cell(r_, 6).font = BLUE
     V.cell(r_, 7, acc); V.cell(r_, 8, ls)
     V.cell(r_, 9, f'=IF(NETWORKDAYS(F{r_},{I("px_date")})-1>2,"逾期","")')
+# 2026-12-24：P／FCF 對照列另用現價日市值重算。上表市值停在 10-26～11-13，之後股價下跌、本公司又大量買回，倍數已失真；
+# 自由現金流沿用上表隱含值（市值 ÷ P／FCF），只換市值（現價日 P／S × TTM 營收＝市值）。只作對照，不進目標價。
+import csv as _csv
+_PF = {r["代號"]: float(r["最新 TTM 營收（百萬）"]) for r in _csv.DictReader(open(os.path.join(_SA, "data", "px", f"peer_fundamentals_{PXD}.csv"), encoding="utf-8-sig"))}
+for j, h in ((10, "市值（US$B；%s 收盤）" % PPD), (11, "P／FCF（只換市值）")): V.cell(VR["peerh"], j, h).font = BOLD
+for i, tk_ in enumerate(("NOW", "ADBE", "WDAY", "INTU", "HUBS", "SAP")):
+    r_ = VR[f"pe{i+1}"]; V.cell(r_, 10, f"={PP['peers'][tk_]!r}*{_PF[tk_]!r}/1000"); V.cell(r_, 11, f"=J{r_}/(D{r_}/E{r_})")
+V.cell(VR["pe_own"], 10, f"={I('px')}*{SHB}/1000"); V.cell(VR["pe_own"], 11, f"=J{VR['pe_own']}/(D{VR['pe_own']}/E{VR['pe_own']})")
+V.cell(VR["pfh"], 1, "P／FCF 對照：市值換成 %s 收盤（自由現金流仍是資料商 10–11 月的近四季值；不進加權；情境 B）" % PPD).font = BOLD
+vrow("pf_med", "同業中位數 P／FCF（市值已更新）", f"=MEDIAN(K{VR['pe1']}:K{VR['pe6']})")
+vrow("pf_own", "Salesforce 自身 P／FCF（市值已更新）", f"=K{VR['pe_own']}")
+vrow("pf_tp", "P／FCF 對照目標價：同業中位（市值已更新；US$）", f"=D{VR['ntm']}*B{VR['pf_med']}/{SHB}")
+vrow("pf_owntp", "P／FCF 對照目標價：自身倍數（市值已更新；US$）", f"=D{VR['ntm']}*B{VR['pf_own']}/{SHB}")
 vrow("pe_med", "同業中位數 P／FCF（TTM）", f"=MEDIAN(B{VR['pe1']}:B{VR['pe6']})")
 vrow("pe_n", "家數", f"=COUNT(B{VR['pe1']}:B{VR['pe6']})")
 r_ = VR["pe_own"]; V.cell(r_, 1, "Salesforce 自身（2026-11-13）P／FCF（TTM；StockAnalysis 市值 179.28、EV 210.26、EV／FCF 13.87）")

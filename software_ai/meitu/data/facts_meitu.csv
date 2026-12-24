@@ -162,8 +162,8 @@ VIP 訂閱收入占總收入,0.799,比例,1H26,1H25 74.5%,https://finance.eastmo
 β（Yahoo Finance，5 年月）,1.39,倍,2026-10-27,與 StockAnalysis 相同（同一類資料商口徑，有效獨立路徑 1）,https://finance.yahoo.com/quote/1357.HK/key-statistics/,2026-12-21,Verified,
 快手 β（StockAnalysis；快手模型 In 頁沿用值）,1.27,倍,2026-10-15,software_ai/kuaishou/data/inputs/in.csv 的 beta 列,https://stockanalysis.com/quote/hkg/1024/statistics/,2026-12-21,Verified,
 騰訊 β（StockAnalysis；騰訊模型 In 頁沿用值）,0.75,倍,2026-11-14,software_ai/tencent/data/inputs/in.csv 的 beta 列,https://stockanalysis.com/quote/hkg/0700/statistics/,2026-12-21,Verified,
-無風險利率（香港 10 年期政府債）,0.0394,比例,2026-12-18,"Trading Economics 頁面：rose to 3.94% on December 18, 2026；共用利率檔 HK 為 2026-12-02 的 4.00%（逾期），本模型改用 12-18 讀數、只寫進本模型 in.csv",https://tradingeconomics.com/hong-kong/government-bond-yield,2026-12-21,Interested-party,非官方收盤；單一來源
-無風險利率（中國 10 年期，對照）,0.0156,比例,2026-12-02,共用利率檔；只作敏感度對照,software_ai/data/market_params_20261223.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-21,Interested-party,非官方收盤；單一來源。
+無風險利率（香港 10 年期政府債）,0.0394,比例,2026-12-18,"Trading Economics 頁面：rose to 3.94% on December 18, 2026；2026-12-24 起只作對照（v0.1 的基準）",https://tradingeconomics.com/hong-kong/government-bond-yield,2026-12-21,Interested-party,非官方收盤；單一來源
+無風險利率（中國 10 年期公債）,0.0156,比例,2026-12-02,共用利率檔；現金流為人民幣，2026-12-24 起為基準,software_ai/data/market_params_20261223.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-21,Interested-party,非官方收盤；單一來源。
 共識平均目標價（13 位分析師）,7.72,港元,2026-10-02,StockAnalysis 預測頁，分析師資料更新 2026-10-02；中位 7.01、低 4.50、高 13.34,https://stockanalysis.com/quote/hkg/1357/forecast/,2026-12-21,Interested-party,賣方預估
 共識營收 FY2026E,4780,百萬人民幣,FY2026,StockAnalysis 預測頁（2026-10-02 資料）；區間 4.7–5.0 十億,https://stockanalysis.com/quote/hkg/1357/forecast/,2026-12-21,Interested-party,賣方預估
 共識營收 FY2027E,5850,百萬人民幣,FY2027,同上（摘要卡）,https://stockanalysis.com/quote/hkg/1357/forecast/,2026-12-21,Interested-party,賣方預估
