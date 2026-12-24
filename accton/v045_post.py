@@ -70,10 +70,10 @@ VER46 = ("v0.4.6（2026-11-15）：滾入 3Q26 財報（公開資訊觀測站 t1
 
 
 VER50 = ("4Q26 改用公司實績：10 月 446.63 億、11 月 466.0 億，12 月取兩月平均，季增由假設 3% 改 13.4%；4Q26 毛利率 18.5% → 19.9%（法說後外資估計；3Q26 實績 17.63%）；"
-         "同業前瞻 P/E 改為收盤價 ÷ 三季財報後的未來 12 個月共識每股盈餘；寫入 2026-12-18 出口管制名單事件（模型沒有計入斷料情境）。各項單獨影響見 repo accton/README.md")
+         "同業前瞻 P/E 改為收盤價 ÷ 三季財報後的未來 12 個月共識每股盈餘；同業法的每股盈餘改用「股價日＋12 個月」起算的一年，由股價日自動算；保守情境 2029 年顆數係數改讀上游 0.512（原 0.60）；寫入 2026-12-18 出口管制名單事件，斷料沒有計入目標價，試算列在 Sens 頁最後的「讀法與事件試算」。各項單獨影響見 repo accton/README.md")
 BIS = ["出口管制事件（v0.5 新增）：2026-12-18 美國商務部工業安全局把華運國際物流列入實體清單，別名欄列有「Accton Technology Corporation」，也就是智邦的英文公司名（聯邦公報文件 2026-26009 原文）。名單 12 月 18 日生效：受美國出口管制規則管轄的所有品項都要許可，審查政策為推定拒絕。智邦股價 12 月 22 日、23 日連兩天跌停。",
        "公司說法（Interested-party）：與華運沒有股權或控制關係，往來只有倉庫租賃與報關貨運，已即刻暫停；12 月 24 日公告已向美國商務部最終用戶審查委員會遞交書面申請，要求把智邦的名稱從別名欄移除，對方已確認收件、審查中，時程未說明。",
-       "模型沒有計入斷料情境：目標價假設美國晶片與設計軟體供應不中斷。若供應商因名單停止出貨，本頁的目標價與投資建議都不適用。"]
+       "目標價沒有計入斷料：假設美國晶片與設計軟體供應不中斷、客戶不轉單。Sens 頁最後的「讀法與事件試算」列出停供一季、兩季與永久失去份額時的目標價；傷害主要來自客戶轉單，不是單純晚一兩季出貨。"]
 BIS_SRC = ("[Verified／實體清單原文；Interested-party／公司重大訊息經媒體轉述] v0.5：實體清單別名與公司申請更正（聯邦公報 2026-26009；中央社 2026-12-19、經濟日報 2026-12-24）", "https://public-inspection.federalregister.gov/2026-26009.pdf；https://cna.com.tw/news/afe/202612190163.aspx；https://udn.com/news/story/7240/9960916")
 
 
@@ -453,11 +453,45 @@ def val_g(wb):
 
 
 # ---------- Sens：業務主因快照與加權目標價相對基準 ----------
+CASES = [  # (白話標籤, ACCTON_OVR 設定, 鍵)
+    ("斷料一季，之後完全恢復", "cut_27=@0.25", "cut1"),
+    ("斷料兩季，之後完全恢復", "cut_27=@0.5", "cut2"),
+    ("斷料一季，之後永久少一成份額", "cut_27=@0.25;cut_sh=@0.1", "cut1s10"),
+    ("斷料一季，之後永久少兩成份額", "cut_27=@0.25;cut_sh=@0.2", "cut1s20"),
+    ("斷料兩季，之後永久少兩成份額", "cut_27=@0.5;cut_sh=@0.2", "cut2s20"),
+    ("份額長期走低案（交換器與 Trainium 都是）", "rel_27=lo;rel_28=lo;rel_29=lo;nrel_27=lo;nrel_28=lo;nrel_29=lo", "cutlong"),
+    ("非 NVIDIA scale-up 市場改和 scale-out 同步成長", "su_k=@0", "susync"),
+    ("Trainium 與非 NVIDIA scale-up 改用非 NVIDIA 平台係數", "asic_k=@1", "asic"),
+    ("三個情境 2028 年起都不打折", "um28_B=@1;um29_B=@1;um28_C=@1;um29_C=@1", "nodisc"),
+    ("第四季毛利率停在第三季的 17.6%", "q4_gm=lo", "gm176"),
+    ("廣達共識每股盈餘上修一成", "peer_q=x1.1", "qhi"),
+    ("廣達共識每股盈餘下修一成", "peer_q=x0.9", "qlo"),
+    ("情境權重改 25%／50%／25%", "tp_wA=@0.25;tp_wC=@0.25", "w25"),
+]
 BIZ = K['BIZ']   # (白話標籤, 低案設定, 高案設定, 鍵)；設定＝{ENV}_OVR 覆寫的 In 輸入（lo／hi 取 In 頁敏感度低／高欄；x＝基準 × 倍數；mf＝引擎 AI 部署係數）
 TOR_LABEL = {"WACC ±1pt": "折現率 WACC 低一個百分點／高一個百分點", "β 低／高": "β（風險係數）取低／高", "ERP 低／高": "股權風險溢酬 4%／6%",
              "永續成長率": "永續成長率低一個百分點／上限", "RONIC": "永續期新投資報酬率提高（只有高）", "資本支出 ÷ 營收": "資本支出占營收 −1／＋1 個百分點",
              "營運資金 ÷ 營收": "營運資金占營收 −5%／5%", "淨現金不含權益投資": "淨現金不含權益投資（只有低）", "終值改用 FCFF": "終值改用 FCFF ×（1＋g）替代法（只有高）",
              "美元口徑折現": "改用美元口徑折現（只有低）", "DCF 權重": "DCF 權重 0.3／0.7"}
+
+
+def cases_post(wb, here):
+    """讀法與事件試算（整本重算快照；每週換價的快照步驟會一起重跑）。放在 Sens 頁最後；相對現價與評等是公式。"""
+    SE = wb["Sens"]; f = os.path.join(here, "sens.json")
+    S = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    r = SE.max_row + 3; tpc = f"Val!$B${lab(wb['Val'], '目標價（DCF 與 Comparable 加權）')}"
+    SE.cell(r, 1, "讀法與事件試算（整本重算；一次換一種讀法或事件，不進目標價）").font = BOLD; r += 1
+    for j, h in enumerate(["試算", "設定（In 輸入；@＝直接給值）", "加權目標價", "相對現價", "照評等規則", "DCF 目標價", "快照狀態"], 1):
+        c = SE.cell(r, j, h); c.font = BOLD; c.fill = HDR
+    r += 1
+    for lab_, ovr, key in CASES:
+        SE.cell(r, 1, lab_); SE.cell(r, 2, ovr); e = S.get("cases", {}).get(key)
+        if e:
+            SE[f"C{r}"] = e["tp"]; SE[f"F{r}"] = e["dcf"]
+            for c in "CF": SE[f"{c}{r}"].number_format = "#,##0.00"; SE[f"{c}{r}"].font = BLUE
+            SE[f"D{r}"] = f"=C{r}/px-1"; SE[f"D{r}"].number_format = "+0.0%;-0.0%"
+            SE[f"E{r}"] = f'=IF(D{r}>0.5,"強力買進",IF(D{r}>0.25,"買進",IF(D{r}>=-0.25,"中立",IF(D{r}>=-0.5,"放空","強力放空"))))'
+        SE[f"G{r}"] = f'=IF(ABS({tpc}-{S.get("_base", {}).get("tp", 0)!r})<=1E-6*ABS({tpc}),"CURRENT","STALE")'; r += 1
 
 
 def sens_post(wb, here):
@@ -786,7 +820,7 @@ def apply(wb, SIL, here, coord_rows):
     PLA = pl_standard(wb, SIL)
     RVA = revdcf(wb)
     VG = val_g(wb)
-    ST = sens_post(wb, here)
+    ST = sens_post(wb, here); cases_post(wb, here)
     C0 = coord_c0(wb, SIL, coord_rows) if coord_rows else None
     RMA = readme13(wb, SIL, PLA, RVA, coord_rows)
     if coord_rows:
