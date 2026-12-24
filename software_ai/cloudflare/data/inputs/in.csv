@@ -1,13 +1,13 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,公式,,"目標時點＝EDATE(股價基準日, 12)",,
 sh_out,=325.094+33.298,百萬股,Verified,,,Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；封面,,流通股數（Class A 325.094＋Class B 33.298；2026-10-22，10-Q 封面）,,source
-rsu,=8.614-0.102,百萬股,Verified,,,"Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；Note 9 準備股表「Outstanding unsettled RSUs and PSUs」8,614 千股（2026-09-30）；Note 10：績效條件 PSU 102,310 股",,未歸屬 RSU（不含績效條件 PSU；全額計入 DCF 股數）,,source
+rsu,=8.614-0.102-0.350,百萬股,Verified,,,"Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；Note 9 準備股表「Outstanding unsettled RSUs and PSUs」8,614 千股（2026-09-30）；Note 10：績效條件 PSU 102,310 股、共同創辦人市值條件 PSU 350,220 股（2025 年第一季授予數；10-Q 沒有另列 9 月 30 日仍流通的股數，所以扣除量是上限）",,未歸屬 RSU（不含績效條件與市值條件 PSU；全額計入 DCF 股數）,10-Q 準備股表期末 8.614 扣績效條件 PSU 0.102 與市值條件 PSU 0.350＝8.162；v0.3 沒有扣市值條件 PSU（8.512）,source
 psu,0.0,百萬股,Verified,0.0,0.102,"Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；Note 10：「102,310 outstanding PSUs with performance conditions」（2026-09-30）",,績效條件 PSU（基準不計；Sens 高案全額計入）,,source
 opt_n,=4.320-2.4,百萬股,Derived,,,"Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；Note 9 準備股表「Stock options issued and outstanding」4,320 千股（2026-09-30；2025-12-31 為 5,661）；Note 10：績效選擇權約 2.4 百萬",,選擇權在外股數（不含績效選擇權；2026-09-30）,,source
 opt_perf,0.0,百萬股,Verified,0.0,2.4,Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；Note 10：「approximately 2.4 million outstanding Performance Options」（2026-09-30）,,績效選擇權（基準不計；Sens 高案計入）,,source
 opt_k,31.56,US$,Verified,,,Cloudflare 10-K FY2025（2026-02）https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm；Note 股票薪酬（2025-12-31）,,選擇權加權平均行使價,,source
 cash_0,=h_q326_cash+h_q326_afs,US$M,Derived,,,"Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm；資產負債表 1,969.500＋3,159.193",,現金與可供出售證券（2026-09-30）,,source
-debt_p,=h_q326_cv30+h_q326_cv31,US$M,Verified,,,Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；可轉換票據附註,,"可轉換票據本金（2030 年票 2,000＋2031 年票 2,500；零息）",,source
+debt_p,=h_q326_cv30+h_q326_cv31,US$M,Verified,,,Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；可轉換票據附註,,"可轉換票據本金（2030 年票 2,000＋2031 年票 2,500；零息）",債務只計本金（營業租賃 265.6 不計）；2030 票換股價約 247.67（價內），capped call 上限 469.73 高於現價，換股價值超額部分由 capped call 抵銷，故不計股數、不計 capped call 資產價值（下緣）；2031 票換股價 496.94（價外）。10-Q Note 6：全部是營業租賃，沒有融資租賃,source
 sh_q3,=h_q326_ngsh,百萬股,Interested-party,,,Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm；調節表,,FY2026 Q3 非 GAAP 稀釋加權股數（期末水準）,,source
 beta,"=MEDIAN(0.67*1.37+0.33,0.67*1.64+0.33)",x,Derived,=0.67*1.37+0.33,=0.67*1.64+0.33,StockAnalysis.com NET 統計頁 https://stockanalysis.com/stocks/net/statistics/（2026-11-13 收盤；頁面更新 2026-11-14）原始 1.37；Yahoo Finance NET 統計頁 https://finance.yahoo.com/quote/NET/key-statistics/（頁面日期未標；頁內報價日為 10 月中、年份未標）原始 1.64,,β（Blume 調整後兩來源中位數）,,source
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節（預設 5%，區間 4–6%）,,股權風險溢酬,,
@@ -34,16 +34,16 @@ P_e26,0.01,%,Assumed,0.0,0.03,software_ai/unit_economics/build_unit_economics.py
 P_k26,4,次/年,Assumed,1,10,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）,,AI 資安分析次數（每單位每年）FY2026,,source
 P_tier,2,序號,Assumed,1,3,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）,,P 分析使用的模型層級（1 Luna／2 Terra／3 Sol）,,source
 n32_A,1.5,個,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_n32 區間 0.20–3.00）,,情境 A：受保護代理身分數 FY2032,,source
-n32_B,0.8,個,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_n32 基準）,,情境 B：受保護代理身分數 FY2032,,source
+n32_B,0.8,個,Assumed,0.2,1.5,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_n32 基準）,,情境 B：受保護代理身分數 FY2032,,source
 n32_C,0.2,個,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_n32 下緣）,,情境 C：受保護代理身分數 FY2032,,source
 m32_A,0.18,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_m32 區間 3–25%）,,情境 A：模組加購 FY2032,,source
-m32_B,0.1,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_m32 基準）,,情境 B：模組加購 FY2032,,source
+m32_B,0.1,%,Assumed,0.03,0.18,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_m32 基準）,,情境 B：模組加購 FY2032,,source
 m32_C,0.03,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_m32 下緣）,,情境 C：模組加購 FY2032,,source
 e32_A,0.02,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_e32 區間 0–15%）,,情境 A：價格侵蝕 FY2032,,source
-e32_B,0.05,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_e32 基準）,,情境 B：價格侵蝕 FY2032,,source
+e32_B,0.05,%,Assumed,0.02,0.12,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_e32 基準）,,情境 B：價格侵蝕 FY2032,,source
 e32_C,0.12,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_e32 上緣附近）,,情境 C：價格侵蝕 FY2032,,source
 k32_A,100,次/年,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_k32 區間 10–150）,,情境 A：AI 資安分析次數 FY2032,,source
-k32_B,40,次/年,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_k32 基準）,,情境 B：AI 資安分析次數 FY2032,,source
+k32_B,40,次/年,Assumed,15,100,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_k32 基準）,,情境 B：AI 資安分析次數 FY2032,,source
 k32_C,15,次/年,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（P_k32 下緣）,,情境 C：AI 資安分析次數 FY2032,,source
 g_px,-0.25,%/年,Assumed,-0.5,0.0,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）,,模型 API 市場單價年變化｜待 AI供應鏈 登錄,,source
 g_tok,0.2,%/年,Assumed,0.0,0.5,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）,,每任務 token 數年變化,,source
@@ -53,24 +53,24 @@ U_e26,0.01,比例,Assumed,0.0,0.03,software_ai/unit_economics/build_unit_economi
 U_j26,0.5,次/$,Assumed,0.1,1.0,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）,,AI 功能呼叫數（每 1 美元 AI 前用量）FY2026,,source
 U_j32,4.0,次/$,Assumed,1.0,10.0,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）,,AI 功能呼叫數 FY2032,,source
 U_tier,2,序號,Assumed,1,3,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）,,U 推論使用的模型層級（1 Luna／2 Terra／3 Sol）,,source
-gb_27,0.35,%,Assumed,0.2,0.55,Developer ARR 2025 年 +137%（Investor Day 簡報投影片 167，Interested-party）；開發者人數 Q1 2026 超過 5.5M、Q2 7.4M（Q1 逐字稿；SaaStr 二手）,,核心用量基礎年增 FY2027（不含代理乘數）,,
+gb_27,0.42,%,Assumed,0.2,0.55,Developer ARR 2025 年 +137%（Investor Day 簡報投影片 167，Interested-party）；開發者人數 Q1 2026 超過 5.5M、Q2 7.4M（Q1 逐字稿；SaaStr 二手）,,核心用量基礎年增 FY2027（不含代理乘數）,FY2027 起線性收斂到 FY2032；不以指引校準,source
 gb_32,0.15,%,Assumed,0.08,0.22,同上；無直接證據,,核心用量基礎年增 FY2032,,
 w32_A,1.0,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_w32 高案 90%）,,情境 A：代理工作負載乘數 FY2032,,source
-w32_B,0.6,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_w32 基準 40%，上調：非人類流量已過半）,,情境 B：代理工作負載乘數 FY2032,,source
+w32_B,0.6,比例,Assumed,0.25,1.00,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_w32 基準 40%，上調：非人類流量已過半）,,情境 B：代理工作負載乘數 FY2032,,source
 w32_C,0.25,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_w32 區間低端）,,情境 C：代理工作負載乘數 FY2032,,source
 ue32_A,0.04,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_e32 區間 0–20%）,,情境 A：工作負載被替代 FY2032,,source
-ue32_B,0.08,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_e32 基準）,,情境 B：工作負載被替代 FY2032,,source
+ue32_B,0.08,比例,Assumed,0.04,0.15,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_e32 基準）,,情境 B：工作負載被替代 FY2032,,source
 ue32_C,0.15,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_e32 區間高端）,,情境 C：工作負載被替代 FY2032,,source
 mk_A,0.5,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_mk 區間 0–100%）,,情境 A：AI 推論轉售加成（售價÷推論成本−1）,,source
-mk_B,0.3,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_mk 基準）,,情境 B：AI 推論轉售加成,,source
+mk_B,0.3,比例,Assumed,0.10,0.50,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_mk 基準）,,情境 B：AI 推論轉售加成,,source
 mk_C,0.1,比例,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P、U 原型輸入（Assumed 區間；變數名稱一致）（U_mk 區間低端）,,情境 C：AI 推論轉售加成,,source
 rev_q4py,614.507,US$M,Verified,,,Cloudflare 8-K 附件 99.1 Q4 與 FY2025 新聞稿（2026-02-10）https://cloudflare.net/files/doc_financials/2025/q4/Q4-25-Exhibit-99-1_FINAL.pdf；Q4 2025 營收,,FY2025 Q4 營收（去年同季，Q4 預測基期）,,source
-q4_g,0.37,%,Analogy,0.32,0.41,類比：2026 年各季年增 Q1 33.5%、Q2 35.9%、Q3 39.2%（Q 頁，Derived）；基準取 Q2 與 Q3 的平均,,FY2026 Q4 營收年增（對 Q4 2025 的 614.507）,,
-nm_q4,=h_q326_ngebit/h_q326_rev,%,Derived,0.15,0.19,Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm；Q3 2026 非 GAAP 營業利益 137.084÷782.513,,FY2026 Q4 非 GAAP 營業利益率（核心率）,,source
+q4_g,=875.5/614.507-1,%,Interested-party,0.415,0.45,Cloudflare 2026-12-14 投資人簡報 https://cloudflare.net/files/content_files/Cloudflare-Presentation_12-14-2026.pdf 與說明會逐字稿 https://stockanalysis.com/stocks/net/transcripts/837534-status-update/；Q4 營收指引 875–876（2026-12-14 上調，原 845–846）,,FY2026 Q4 營收年增（對 Q4 2025 的 614.507）,,source
+nm_q4,=186.5/875.5,%,Interested-party,0.2,0.225,Cloudflare 2026-12-14 投資人簡報 https://cloudflare.net/files/content_files/Cloudflare-Presentation_12-14-2026.pdf 與說明會逐字稿 https://stockanalysis.com/stocks/net/transcripts/837534-status-update/；Q4 非 GAAP 營業利益指引 186–187（原 156–157）,,FY2026 Q4 非 GAAP 營業利益率（核心率）,,source
 sbc_q4,=h_q326_sbc/h_q326_rev-ptax,%,Derived,0.182,0.222,Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm；174.103÷782.513,,FY2026 Q4 股票薪酬（現金流量表口徑）占營收,,source
 rs_q4,3.3,US$M,Assumed,0,11,Cloudflare 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm；重組計畫預估總費用上限 165（現金 125、股票薪酬 35、其他 5），九個月已列 161.7,,FY2026 Q4 重組與其他費用,,source
 otha_q4,0,US$M,Assumed,0,10,Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm；九個月 14.2（法律準備 11.7、併購 2.5）,,FY2026 Q4 其他非 GAAP 調節項（併購、法律、租賃減損）,,source
-gu_27,0.26,%,Assumed,0.18,0.34,類比：FY2026 合併營收年增約 36%（Derived）、大客戶（年化 100 千美元以上）數年增 25%（Q3 2026 10-Q）、淨留存 122%（Q3 2026 10-Q）；單位口徑未揭露,,受保護單位數年增 FY2027（防護範圍子列）,,
+gu_27,0.32,%,Assumed,0.29,0.365,公司自己的歷史：次年營收 ÷ 前一年 Q4 年化（×4）＝FY2024 1.15、FY2025 1.18、FY2026 1.22（Hist、財報）；本版取 1.18，核心營收 FY2027 約 41 億美元、年增約 38%。合計比率由公司數字推得（Derived）；32% 與用量基礎 42% 的分配公司不揭露，是 Assumed,,受保護單位數年增 FY2027（防護範圍子列）,與 gb_27 一起設，使核心營收 ÷ Q4 年化落在 1.18；低 1.15、高 1.22。v0.3 的 26% 沒有依據，當時比率約 1.156；第四季基期上調後若不動會降到 1.12，低於公司三年內任何一年；FY2027 起線性收斂到 FY2032,source
 gu_32,0.1,%,Assumed,0.05,0.14,同上；無直接證據,,受保護單位數年增 FY2032,,
 tail_dist,0.0,%,Assumed,0.0,0.1,Cloudflare 10-K FY2025（2026-02）https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm；Item 1：通路夥伴部分協議可在 90 天通知後終止；SaaStr 引逐字稿夥伴占營收 31%（二手）,,經銷夥伴流失（FY2028 一次性損失防護範圍單位比例）,,source
 nm_adj,0.0,pt,Assumed,,,RevDCF 頁解此值,,核心非 GAAP 營業利益率起點調整（反向 DCF 解用；基準 0）,,
@@ -103,3 +103,11 @@ t_fcf,0.3,%,Interested-party,,,Cloudflare Investor Day 2026 簡報（Master Deck
 cons_rev27,3890.0,US$M,Interested-party,,,Simply Wall St 經 Webull 轉載（2026-11-09）https://www.webull.com/news/15893415939731456,,共識 FY2027 營收（30 家，2026-11-09，財報後）,,source
 cons_eps27,0.014,US$,Interested-party,,,Simply Wall St 經 Webull 轉載（2026-11-09）https://www.webull.com/news/15893415939731456,,共識 FY2027 EPS（口徑未標，數值接近 GAAP；30 家）,,source
 cons_tp,341,US$,Interested-party,165,430,Simply Wall St 經 Webull 轉載（2026-11-09）https://www.webull.com/news/15893415939731456；對照 StockAnalysis.com NET 預測頁（S&P Global）https://stockanalysis.com/stocks/net/forecast/（頁面更新 2026-10-22）（34 家平均 343.42，中位 370，2026-10-22）,,賣方共識目標價（30 家平均 341，2026-11-09）,,source
+nm_st,=(h_q326_ngebit+186.5)/(h_q326_rev+875.5),%,Derived,0.165,0.213,Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm；Q3 實績 137.084÷782.513，加 Q4 指引 186.5÷875.5,,核心非 GAAP 營業利益率起點（FY2027 以後由此逐年改善）,,source
+cc_on,1,0/1,Verified,0,,Cloudflare 8-K（2026-12-14 申報，2026-12-10 簽約）https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001477333&type=8-K；Item 1.01、8.01；Item 1.01,,合約計入模型（1＝計入；0＝不計）,79 億美元是 CPU 運算合約的總付款；新聞稿的「逾 86 億」另加逾 7.5 億的雲端服務承諾。後者七年平均每年約 1.1 億，前期較低，視為已含在核心成長內，不另加（避免重複）；若它是額外的，屬上檔，幅度小於核心成長高案,source
+cc_tot,7900,US$M,Interested-party,6300,,Cloudflare 8-K（2026-12-14 申報，2026-12-10 簽約）https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001477333&type=8-K；Item 1.01、8.01；「aggregate payments … approximately $7.9 billion」,,合約總付款（各批自驗收起 84 個月）,,source
+cc_r27,250,US$M,Interested-party,125,,Cloudflare 2026-12-14 投資人簡報 https://cloudflare.net/files/content_files/Cloudflare-Presentation_12-14-2026.pdf 與說明會逐字稿 https://stockanalysis.com/stocks/net/transcripts/837534-status-update/；簡報：2026 年與 2027 上半年為 0、2027 下半年 250,,合約營收 FY2027（下半年開始認列）,,source
+cc_ry,=1125*cc_tot/7900,US$M,Interested-party,,,"Cloudflare 2026-12-14 投資人簡報 https://cloudflare.net/files/content_files/Cloudflare-Presentation_12-14-2026.pdf 與說明會逐字稿 https://stockanalysis.com/stocks/net/transcripts/837534-status-update/；全年運轉率 1,125",,合約營收 FY2028–FY2033（每年）,,source
+cc_m,0.55,%,Assumed,0.44,0.65,低：公司 2025 年單位經濟利潤率 44%，公司只說合約對它有增益；該指標與營業利益率口徑不同，這裡只當保守下限（Cloudflare 2026-12-14 投資人簡報 https://cloudflare.net/files/content_files/Cloudflare-Presentation_12-14-2026.pdf 與說明會逐字稿 https://stockanalysis.com/stocks/net/transcripts/837534-status-update/）；高：Bernstein 2026-12 報告摘要 https://longbridge.com/news/308938195（二手）：毛利率約 66%（七年折舊）、增量費用 1%,,合約營業利益率（扣折舊與機房成本後）,公司沒有揭露合約利潤率；基準取兩者中間。折舊改五年時券商估毛利率 54%,source
+cc_cx,2300,US$M,Interested-party,,2650,Cloudflare 8-K（2026-12-14 申報，2026-12-10 簽約）https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001477333&type=8-K；Item 1.01、8.01；約一半在 2026 年第四季、約 40% 在 2027 上半年、其餘在第三季,,合約增量資本支出合計,,source
+cc_ps,0.0,比例,Assumed,,1.0,無直接證據,,合約營收套用同業 P/S 的比例（0＝用現值計價；1＝與核心營收同倍數）,合約有期限、單一客戶、每 1 元年營收要先投 2 元設備，不適用本模型給核心營收的約 33 倍 P/S（同業中位 17 倍 × 歷史相對倍數），所以同業法只加合約現值；高案是市場可能的作法,source

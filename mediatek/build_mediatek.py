@@ -110,9 +110,9 @@ for k in XP:
         _r = SIL.V[f"mtk_{k}_{y}"]; lo, b_, hi = _r["lo"], _r["base"], _r["hi"]
         inp(*SIL.row9(f"mtk_{k}_{y}"))
         assert AV[f"sh_{k}_{y}"][0][1] + MV[f"msh_{k}_{y}"][0][1] + hi <= 1.0 + 1e-9, (k, y)   # Broadcom＋Marvell（基準）＋聯發科（高）≤ 100%
-inp("pfc", "CY2028 起 ASIC 核心售價係數（第二顆 ASIC；Sens 用；基準 1）", "x", 0.8, 1.0, 2.0, "Assumed", "經濟日報 2026-05-03 轉述高盛：下一代 ASIC 平均單價為現行數倍（Interested-party）；凱基：v9 單價至少 +200%", "基準沿用 Broadcom 模型規格（不另訂）；高值 2.0 只放 Sens")
+inp("pfc", "CY2028 ASIC 核心售價係數（第二顆 ASIC；基準 1.5）", "x", 1.0, 1.5, 2.5, "Assumed", "公司 3Q26 法說：第二代 AI 加速器 2028 年第一季量產、多晶粒設計、每瓦效能與總持有成本數倍改善，2028 年相對 2027 年仍強勁成長（未給數字）。賣方：高盛稱單價為現行數倍、凱基稱至少 +200%（Interested-party）", "判斷值：2028 年出貨約一半是第二代、單價約兩倍，平均 1.5 倍；低 1.0＝不加價（v0.3.8 以前的基準），高 2.5＝全年多數為第二代、單價接近三倍")
 inp("uf", "聯發科 ASIC 顆數係數（Sens 用；CY2027 起）", "x", 0.8, 1.0, 1.2, "Assumed", "無", "±20%")
-inp("m_core", "ASIC 核心（不含代購 HBM）毛利率", "x", 0.35, 0.45, 0.55, "Assumed", "公司：ASIC 放量將使營業利益率上升（營業費用低；4Q25 法說）；ASIC 毛利率未揭露", "第二來源：未找到")
+inp("m_core", "ASIC 核心（不含代購 HBM）毛利率", "x", 0.43, 0.50, 0.58, "Derived", "公司 3Q26 法說（富果整理 2026-10-30）：4Q26 毛利率指引 45% ± 1.5pt、ASIC 25 億美元；扣掉非 ASIC（46.0%–46.3%）後，ASIC 整體約 43%，扣代購 HBM 後核心約 50%。公司另稱 2027 年營業利益率超過 20%（風傳媒 2026-10-30）", "指引區間 ±1.5pt 對應核心毛利率約 45%–56%；基準 50% 時情境 B 2027 年營業利益率約 20%，與公司說法相符。v0.3.8 以前 45%（無來源），4Q 毛利率 43.4%，低於指引下緣")
 inp("hf26", "CY2026 TPU 每顆營收中代購 HBM 的比例（Q 頁第四季毛利用）", "x", None, "=f_hbm*gb_tpu_26*hbm_A_26/1000/(core_tpu+f_hbm*gb_tpu_26*hbm_A_26/1000)", None, "Derived", "In 頁 B、C 節", "—")
 
 sec("C. 記憶體價格路徑（讀 Broadcom 模型成品，其來源為 skhynix 成品；唯讀；情境別）")
@@ -266,6 +266,8 @@ inp("cb_cp", "可轉債轉換價（每股）", "NT$", None, 4513.75, None, "Veri
 inp("cb_px", "現價 ÷ 轉換價（價內程度）", "x", None, "=px/cb_cp", None, "Derived", "＝px ÷ cb_cp",
     '=IF(px/cb_cp<0.8,"基準不計稀釋的前提成立：本列低於 80%","本列已達 "&TEXT(px/cb_cp,"0%")&"，超過 80% 門檻：依本模型讀法應評估全數轉換。基準暫維持帳面計債務、不計稀釋；兩種處理的目標價見 Sens 頁「可轉債處理敏感度」，是否改基準待決定")')
 inp("cb_sh", "全數轉換時新增股數", "十億股", None, "=cb_face/cb_cp", None, "Derived", "＝面額 cb_face ÷ 轉換價 cb_cp（123.408e9 ÷ 4,513.75 ≈ 0.02734 十億股）", "Sens「可轉債視為全數轉換」用（債務減 cb_bv、股數加本列；Comparable 以 EPS 稀釋同比例調整）")
+inp("pfc29", "CY2029 ASIC 核心售價係數（第二顆 ASIC 成為主力；基準 1.8）", "x", 1.0, 1.8, 3.0, "Assumed", "同 pfc 的依據；第二代在 2029 年成為主力（賣方稱第三代 v10 要到 2029 年底才放量）", "判斷值：第二代約占八成、單價約兩倍，平均 1.8 倍；低 1.0＝不加價，高 3.0＝幾乎全為第二代、單價三倍")
+inp("oth28", "第二家 ASIC 客戶占其他 ASIC 顆數（CY2028 起）", "%", 0.0, 0.017, 0.05, "Assumed", "公司 3Q26 法說證實第二家客戶（非中國業者，2028 年起貢獻，未給規模）。摩根士丹利估 2028 年約 25 億美元（https://www.ftnn.com.tw/news/592339）；另一美系券商 2026-12-14 稱只是小量出貨、客戶身分未明（https://www.chinatimes.com/realtimenews/20261214001627-260410）。兩者皆 Interested-party", "取摩根士丹利估計的約一半：情境 B 約 12 億美元；低 0＝沒有貢獻，高 5%＝約 35 億美元。Siliconomics M7 的份額仍是 0，本列在本模型另加")
 TP_KEYS += ["tp_g", "tp_w_dcf", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC"]
 
 r = 4; INROW = {}
@@ -353,7 +355,7 @@ Q.freeze_panes = "B4"
 FYS = (2025, 2026, 2027, 2028, 2029); FC = {2025: "C", 2026: "D", 2027: "E", 2028: "F", 2029: "G", 2030: "H", 2031: "I", 2032: "J"}
 FADE = (2030, 2031, 2032); FADEFILL = PatternFill("solid", fgColor="E7E6E6")
 BU = (2026, 2027, 2028, 2029); F3 = (2027, 2028, 2029)
-DEFP = dict(scn="A", uf="1", shs="", shp="0", sho="0", pfc="1", fh="f_hbm", mh="m_hbm", mc="m_core", fx="fx",
+DEFP = dict(scn="A", uf="1", shs="", shp="0", sho="oth28", pfc="pfc", pfc29="pfc29", fh="f_hbm", mh="m_hbm", mc="m_core", fx="fx",
             gmob27="g_mob27_{s}", gmobL="g_mobL_{s}", gsep27="g_sep27_{s}", gsepL="g_sepL_{s}", gpic27="g_pic27_{s}", gpicL="g_picL_{s}",
             gma="0", phi="phi", opxa="0", nonop="nonop_f", tax="tax", fg="fade_g{s}", fm="fade_m{s}", wta=None)
 def engine(ws, r0, title, **over):
@@ -383,14 +385,14 @@ def engine(ws, r0, title, **over):
     for k in XP:
         row("u_" + k, f"{PNAME[k]} 市場顆數（含情境係數）", "百萬顆", {FC[y]: "=" + uexp(k, y) for y in BU}, "0.000")
     for k in XP:
-        row("s_" + k, f"聯發科份額：{PNAME[k]}", "%", {FC[y]: (f"=mtk_{k}_26" if y == 2026 else f"=MIN(1,MAX(0,mtk_{k}_{min(y, 2028) % 100}{P['shs'] if k == 'tpu' else ''}+{shx[k]}))") for y in BU}, "0.0%")
+        row("s_" + k, f"聯發科份額：{PNAME[k]}", "%", {FC[y]: (f"=mtk_{k}_26" if y == 2026 else f"=MIN(1,MAX(0,mtk_{k}_{min(y, 2028) % 100}{P['shs'] if k == 'tpu' else ''}+{shx[k] if k == 'tpu' or y >= 2028 else 0}))") for y in BU}, "0.0%")
     for k in XP:
         row("b_" + k, f"聯發科顆數：{PNAME[k]}", "百萬顆", {FC[y]: f"={FC[y]}{R['u_' + k]}*{FC[y]}{R['s_' + k]}" + ("" if y == 2026 else f"*{P['uf']}") + _wx(y) for y in BU}, "0.000")
     for k in XP:
         row("g_" + k, f"每顆 HBM：{PNAME[k]}", "GB", {FC[y]: f"=gb_{k}_{min(y, 2028) % 100}" for y in BU}, "0")
     row("hpx", "HBM 單價", "US$/GB", {FC[y]: f"=hbm_{s}_{y % 100}" for y in BU})
     for k in XP:
-        row("c_" + k, f"每顆核心售價：{PNAME[k]}", "US$K", {FC[y]: f"=core_{k}" + (f"*{P['pfc']}" if y >= 2028 else "") for y in BU})
+        row("c_" + k, f"每顆核心售價：{PNAME[k]}", "US$K", {FC[y]: f"=core_{k}" + (f"*{P['pfc']}" if y == 2028 else f"*{P['pfc29']}" if y > 2028 else "") for y in BU})
     for k in XP:
         row("h_" + k, f"每顆 HBM 金額（全部）：{PNAME[k]}", "US$K", {FC[y]: f"={FC[y]}{R['g_' + k]}*{FC[y]}{R['hpx']}/1000" for y in BU})
     for k in XP:
@@ -710,10 +712,10 @@ SE["A1"] = "Sens — 一次動一個輸入（情境 A；FY2026 恆等於錨點�
 hdr(SE, 3, ["案例", "設定", "FY2027 營收", "FY2027 毛利率", "FY2027 EPS", "FY2027 EPS 相對基準", "FY2028 營收", "FY2028 毛利率", "FY2028 EPS", "FY2028 EPS 相對基準"])
 cases = [("TPU 份額 −5pt", "CY2027 起聯發科占 TPU −5 個百分點", dict(shp="(-0.05)")), ("TPU 份額取高值（上限）", "CY2027 20%、CY2028 起 20%", dict(shs="_hi")),
          ("ASIC 顆數 ×0.8", "CY2027 起聯發科顆數 ×0.8", dict(uf="uf_lo")), ("ASIC 顆數 ×1.2", "×1.2（超出份額上限，僅示意）", dict(uf="uf_hi")),
-         ("第二顆 ASIC 單價 ×2", "CY2028 起核心售價 ×2（賣方：新世代單價數倍）", dict(pfc="pfc_hi")), ("核心售價 ×0.8", "CY2028 起 ×0.8", dict(pfc="pfc_lo")),
-         ("其他 ASIC 份額 +5pt", "CY2027 起第二客戶（基準 0）", dict(sho="0.05")),
+         ("第二顆 ASIC 單價 取高", "核心售價 CY2028 ×2.5、CY2029 ×3.0（基準 ×1.5、×1.8）", dict(pfc="pfc_hi", pfc29="pfc29_hi")), ("核心售價不加價（×1.0）", "CY2028 起 ×1.0（基準 ×1.5、×1.8）", dict(pfc="pfc_lo", pfc29="pfc29_lo")),
+         ("第二客戶占其他 ASIC 5%", "CY2028 起（基準 1.7%）", dict(sho="oth28_hi")),
          ("HBM 代購比例 低", "代購比例取低值（k_x 重算）", dict(fh="f_hbm_lo")), ("HBM 代購比例 高", "代購比例取高值", dict(fh="f_hbm_hi")),
-         ("ASIC 核心毛利率 35%", "基準 45%", dict(mc="m_core_lo")), ("ASIC 核心毛利率 55%", "", dict(mc="m_core_hi")),
+         ("ASIC 核心毛利率 43%", "基準 50%", dict(mc="m_core_lo")), ("ASIC 核心毛利率 58%", "", dict(mc="m_core_hi")),
          ("手機 情境 C 路徑", "FY2027 −8%、之後 −3%", dict(gmob27="g_mob27_C", gmobL="g_mobL_C")),
          ("智慧邊緣 情境 C 路徑", "FY2027 −3%、之後 +1%", dict(gsep27="g_sep27_C", gsepL="g_sepL_C")),
          ("非 ASIC 毛利率 −2pt", "FY2027 起", dict(gma="gmadj_lo")), ("營業費用彈性 0.6", "基準 0.3", dict(phi="phi_hi")),
@@ -737,7 +739,7 @@ nn = 5 + len(cases)
 put_case(nn, "情境 B", "CY2028 顆數 ×0.8、CY2029 ×0.85；非 ASIC 成長較低", PB["B"], "PL!")
 put_case(nn + 1, "情境 C", "CY2028–29 顆數 ×0.6；手機 −8%", PB["C"], "PL!")
 SENS_LAST = nn + 1
-SE.cell(nn + 3, 1, "讀法：FY2027 三情境只差非 ASIC 成長率；顆數情境 B、C 的差異從 FY2028 起。TPU 份額高值受 Broadcom、Marvell 份額上限限制；第二顆 ASIC 單價 ×2 是賣方路徑的主要差異來源。")
+SE.cell(nn + 3, 1, "讀法：FY2027 三情境只差非 ASIC 成長率；顆數情境 B、C 的差異從 FY2028 起。TPU 份額高值受 Broadcom、Marvell 份額上限限制；第二顆 ASIC 單價是賣方路徑的主要差異來源。")
 SENS_NOTE = nn + 3
 TPS0 = nn + 5
 # v0.3：舊 tp_r／tp_g／tp_w_dcf 七案改為標準版 DCF 參數案例（tools/fcff_dcf.write_sens：閉式公式與 DCF 頁明細同式；加權目標價）
@@ -832,13 +834,13 @@ lines = [("聯發科（2454.TW）收支與估值模型 v0.1.1（AI 半導體 Pro
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
  ("AI ASIC：tsmc 成品的 Google TPU 顆數 × 情境係數（CY2028–29）× 聯發科份額（Assumed；CY2026 5%、CY2027 15%、CY2028 起 18%，高值以 1 − Broadcom − Marvell 份額為上限）×（核心售價 8K × 第二顆 ASIC 單價係數＋代購比例 0.6 × HBM 金額）× k_x（FY2026 以公司「超過 20 億美元」校準）× 匯率 32。", False),
  ("非 ASIC：手機、智慧邊緣平台（不含 ASIC）、電源 IC 由 FY2026 錨點依情境成長率推（A 順利／B 平平／C 不如預期）。", False),
- ("毛利：ASIC 核心毛利率 45%（Assumed）、代購 HBM 10%（Broadcom 模型）；非 ASIC 毛利率為 FY2026 殘差（Derived）後沿用。營業費用彈性 0.3（ASIC 營業費用低）、年增下限 6%；營業外 18、稅率 14%、股數持平。", False),
- ("校準：FY2026 ＝ 1H26 實績＋3Q26 營收實績（月營收）＋3Q26 指引（毛利率 46%、費用 48.5）＋4Q26 假設（手機 −5%、智慧邊緣 −5%、ASIC 約 17 億美元量產）。不用券商數字（只在 Recon 對帳）。", False),
+ ("毛利：ASIC 核心毛利率 50%（由公司 4Q26 毛利率指引反推，Derived）、代購 HBM 10%（Broadcom 模型）；非 ASIC 毛利率為 FY2026 殘差（Derived）後沿用。營業費用彈性 0.3（ASIC 營業費用低）、年增下限 6%；營業外 18、稅率 14%、股數持平。", False),
+ ("校準：FY2026 ＝ 1H26 實績＋3Q26 營收實績（月營收）＋3Q26 指引（毛利率 46%、費用 48.5）＋4Q26 指引反推（非 ASIC 季減 14%、ASIC 25 億美元量產）。不用券商數字（只在 Recon 對帳）。", False),
  ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（v0.3 起為標準版：無槓桿自由現金流 FCFF＋WACC，FY2027–32 明確期＋永續，三情境權重 0.3／0.5／0.2；明細見 DCF 頁）＋0.5 × Comparable 目標價（高通、博通、邁威爾、世芯、創意前瞻 P/E 中位數 × 12 個月後前瞻 EPS；不含 A 股）；另列 Comparable 單獨目標價、市場共識目標價與差距拆解。十年 P/E 規則值 × FY2027 EPS 保留為參考（不是目標價）。本版未做先驗，無 Andy 合理 P/E 對照。", False),
  ("預估期間：FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（營收年增由 FY2029 線性收斂到 fade_g、淨利率收斂到 fade_m，FY2032 達到；PL 頁灰底）。十年平均淨利率未找到，B、C 依工作單以 FY2029 × 0.8 代替。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司數字取自聯發科法說營運報告與講稿；券商與資料商為 Interested-party。", False),
  ("", False),
- ("已知限制：(1) 公司未揭露 ASIC 客戶、每顆單價、HBM 採購方式，TPU 份額與單價為 Assumed；(2) ASIC 份額受 avgo 的 Broadcom TPU 份額（CY2028 75%）限制，賣方路徑（FY2028 約 500 億美元）與本專案市場層口徑不相容，需由 avgo 或市場層修訂，不在本模型自改；(3) 第二顆 ASIC 單價數倍（賣方說法）只放 Sens；(4) FY2025 產品線占比為 Derived；(5) 3Q26 毛利與費用為指引值；(6) 十年 P/E 為手機 SoC 期，未含 ASIC 成長溢價；2016 EPS 未找到；(7) R4 產業部署路徑未建（Recon 預留列）；(8) v0.3 標準版 DCF 的折舊、資本支出、營運資金以 FY2023–25 占營收平均推估（手機 SoC 為主時期），AI ASIC（含代購 HBM 的低毛利營收）比重提高後可能偏離（Sens 測資本支出 ±1pt、營運資金 0%／15%）。", False)]
+ ("已知限制：(1) 公司未揭露 ASIC 客戶、每顆單價、HBM 採購方式，TPU 份額與單價為 Assumed；(2) ASIC 份額受 avgo 的 Broadcom TPU 份額（CY2028 75%）限制，賣方路徑（FY2028 約 500 億美元）與本專案市場層口徑不相容，需由 avgo 或市場層修訂，不在本模型自改；(3) 第二顆 ASIC 單價係數（2028 年 1.5、2029 年 1.8）與第二家客戶份額 1.7% 是判斷值，公司沒有給數字；(4) FY2025 產品線占比為 Derived；(5) 3Q26 毛利與費用為指引值；(6) 十年 P/E 為手機 SoC 期，未含 ASIC 成長溢價；2016 EPS 未找到；(7) R4 產業部署路徑未建（Recon 預留列）；(8) v0.3 標準版 DCF 的折舊、資本支出、營運資金以 FY2023–25 占營收平均推估（手機 SoC 為主時期），AI ASIC（含代購 HBM 的低毛利營收）比重提高後可能偏離（Sens 測資本支出 ±1pt、營運資金 0%／15%）。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
@@ -852,7 +854,7 @@ V.cell(GRADE_ROW, 5, f"以「上檔空間：加權目標價」（B{_up}）分六
 V.cell(REC_ROW, 1, "投資建議")
 V.cell(REC_ROW, 2, f'=IF(B{_up}>0.5,"強力買進",IF(B{_up}>0.25,"買進",IF(B{_up}>=-0.25,"中立",IF(B{_up}>=-0.5,"放空","強力放空"))))')
 V.cell(REC_ROW, 5, "依上檔空間固定規則（Andy 2026-10-25 14:17）：大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空")
-OBS = ["目標價 NT$1,996（DCF 2,138、Comparable 相對倍數調整後 1,855 各半），比現價 3,915（2026-10-30）低 49.0%，級距 −25%～−50%，投資建議由強力放空改為放空（離強力放空界線 −50% 只差 1.0 個百分點）。v0.2 滾入 3Q26（營收 1,680.58 億、毛利率 46.3%、EPS 17.50）與 4Q26 指引；加權目標價 1,749 → 1,996（+14.1%），主因是 AI ASIC：4Q26 預估貢獻 25 億美元（原「FY2026 超過 20 億」），FY2027 EPS（A）114.57 → 125.06。", "FY2026 EPS 73.25 → 70.88（−3.2%）：4Q 營業費用率指引 26% 高於原假設，非 ASIC 業務 4Q 依營收指引中點反推約季減 14%。4Q 模型毛利率 43.4%，略低於指引 45% ± 1.5pt 下緣——本模型 ASIC 毛利率（核心 45%、代購 HBM 低毛利，沿用 Broadcom 模型）可能偏保守。", "與市場的差距仍在 2027 年 ASIC 規模：公司目標 2027 年 160 億美元（AI ASIC 市場約 20%）。本模型 ASIC 營收由 Siliconomics TPU 顆數 × 聯發科份額（M7：2027 年 15%）推導；若份額照公司說法，FY2027 EPS 與目標價都會明顯上修。下一個檢驗點是 4Q26 實際營收（2027-01 月營收）與第二款 ASIC（2028Q1 量產）。"]   # 重點觀察（與 README.md 相同文字；數字取自重算後的 Val／PL／Sens 頁）
+OBS = ["目標價 NT$1,996（DCF 2,138、Comparable 相對倍數調整後 1,855 各半），比現價 3,915（2026-10-30）低 49.0%，級距 −25%～−50%，投資建議由強力放空改為放空（離強力放空界線 −50% 只差 1.0 個百分點）。v0.2 滾入 3Q26（營收 1,680.58 億、毛利率 46.3%、EPS 17.50）與 4Q26 指引；加權目標價 1,749 → 1,996（+14.1%），主因是 AI ASIC：4Q26 預估貢獻 25 億美元（原「FY2026 超過 20 億」），FY2027 EPS（A）114.57 → 125.06。", "FY2026 EPS 73.25 → 70.88（−3.2%）：4Q 營業費用率指引 26% 高於原假設，非 ASIC 業務 4Q 依營收指引中點反推約季減 14%。v0.4 起 ASIC 核心毛利率改 50%（由公司第四季毛利率指引反推），4Q 模型毛利率約 45%，與指引中點一致，FY2026 EPS 因此約 72.7。", "與市場的差距仍在 2027 年 ASIC 規模：公司目標 2027 年 160 億美元（AI ASIC 市場約 20%）。本模型 ASIC 營收由 Siliconomics TPU 顆數 × 聯發科份額（M7：2027 年 15%）推導；若份額照公司說法，FY2027 EPS 與目標價都會明顯上修。下一個檢驗點是 4Q26 實際營收（2027-01 月營收）與第二款 ASIC（2028Q1 量產）。"]   # 重點觀察（與 README.md 相同文字；數字取自重算後的 Val／PL／Sens 頁）
 _rr = RD.max_row + 1
 RD.cell(_rr, 1, 'v0.1.1（2026-10-25）：補上檔空間級距、投資建議、重點觀察（數值不變）。Val 頁末新增「上檔空間級距」「投資建議」兩列（Andy 2026-10-25 14:00、14:17 固定規則），README 頁末新增投資建議與重點觀察三點；既有儲存格位置與數值不變。')
 RD.cell(_rr + 1, 1, f'="投資建議："&Val!B{REC_ROW}&"（依上檔空間固定規則）"').font = Font(bold=True)
@@ -1045,10 +1047,10 @@ RD.cell(_r, 1, XF("重點 2：AI ASIC 規模受市場層 TPU 顆數與份額上�
     "，而本模型份額假設 CY2028 起 ", _T("mtk_tpu_28", "0%"), "（上限為 1 − Broadcom − Marvell 份額，假設）。FY2028 EPS 三情境約 ", _T(_E("A", 2028), "0"), "／", _T(_E("B", 2028), "0"), "／", _T(_E("C", 2028), "0"),
     " 元，凱基 ", _T("kgi_eps28", "0"), " 元。"))
 _r += 1
-RD.cell(_r, 1, XF("重點 3：差距最大的單一變數是第二款 ASIC 的每顆單價。以情境 A 為基準（Sens 頁 FY2028 EPS），第二款 ASIC 單價 ×2（賣方說法）時 ", _S(_SF("第二顆 ASIC 單價 ×2", "J")), "，ASIC 顆數 ×1.2 時 ",
-    _S(_SF("ASIC 顆數 ×1.2", "J")), "，TPU 份額取上限時 ", _S(_SF("TPU 份額取高值（上限）", "J")), "，第二客戶（其他 ASIC 份額 +5pt）時 ", _S(_SF("其他 ASIC 份額 +5pt", "J")), "；營業費用彈性 0.6 時 ", _S(_SF("營業費用彈性 0.6", "J")), "。"))
+RD.cell(_r, 1, XF("重點 3：差距最大的單一變數是第二款 ASIC 的每顆單價。以情境 A 為基準（Sens 頁 FY2028 EPS），第二款 ASIC 單價取高（2028 年 ×2.5、2029 年 ×3.0；基準 ×1.5、×1.8）時 ", _S(_SF("第二顆 ASIC 單價 取高", "J")), "，ASIC 顆數 ×1.2 時 ",
+    _S(_SF("ASIC 顆數 ×1.2", "J")), "，TPU 份額取上限時 ", _S(_SF("TPU 份額取高值（上限）", "J")), "，第二客戶占其他 ASIC 5% 時 ", _S(_SF("第二客戶占其他 ASIC 5%", "J")), "；營業費用彈性 0.6 時 ", _S(_SF("營業費用彈性 0.6", "J")), "。"))
 _r += 1
-RD.cell(_r, 1, XF("重點 4：v0.3 起 DCF 改為標準版（無槓桿自由現金流折現），DCF 目標價 ", _T(_B("dcftp")), " 元（舊法股東現金流、折現率 10%、成長率 4% 為 2,138 元；差異拆解見上方 v0.3 版本說明），投資建議因此由放空轉為「", (_rec,), "」。WACC ",
+RD.cell(_r, 1, XF("重點 4：v0.3 起 DCF 改為標準版（無槓桿自由現金流折現），DCF 目標價 ", _T(_B("dcftp")), " 元（舊法股東現金流、折現率 10%、成長率 4% 為 2,138 元；差異拆解見上方 v0.3 版本說明）；目前投資建議為「", (_rec,), "」。WACC ",
     _T("wacc", "0.0%"), "（股權成本 ", _T("ke", "0.0%"), "＝rf ", _T("rf", "0.00%"), " ＋ β ", _T("beta", "0.00"), " ×（ERP ", _T("erp", "0%"), " ＋ 台灣國家風險溢酬 ", _T("crp", "0.00%"),
     "）；β 是自算台灣半導體產業無槓桿 β（Blume 調整）依市值 D/E 重新加槓桿，ERP 5% 與 RONIC＝WACC 為假設），永續成長率 ", _T("g_tv", "0.00%"), "（＝新台幣 10 年期公債殖利率）。終值現值占情境 B 企業價值 ",
     (f'TEXT(Val!C{SDCF["tvsh"]},"0%")',), "，隱含終值 EV／EBITDA 約 ", (f'TEXT(Val!C{SDCF["mult"]},"0.0")',), " 倍，低於同業交易倍數（WACC 高、永續成長率低、RONIC＝WACC）。以情境加權目標價為基準：WACC −1pt／＋1pt 時 ", _S(_TS(0)), "／", _S(_TS(0, "F")),
@@ -1067,7 +1069,7 @@ RD.cell(_r, 1, XF("ASIC 能做多大？答：FY2027 ASIC 營收三情境約 ", _
 _r += 1
 RD.cell(_r, 1, XF("差距靠什麼補？答：份額已接近上限，主要看每顆單價。本模型 CY2028 TPU 份額 ", _T("mtk_tpu_28", "0%"), "（Broadcom＋Marvell＋聯發科合計 ", (f'TEXT(Units!E{UR["sum_tpu"]},"0%")',),
     "），要達到凱基 ASIC 營收，情境 A／B／C 需要市場層 TPU 顆數的 ", (f'TEXT(ss_asic28/{_P("ppu", "A", 2028)}/{_P("u_tpu", "A", 2028)},"0%")',), "／", (f'TEXT(ss_asic28/{_P("ppu", "B", 2028)}/{_P("u_tpu", "B", 2028)},"0%")',), "／",
-    (f'TEXT(ss_asic28/{_P("ppu", "C", 2028)}/{_P("u_tpu", "C", 2028)},"0%")',), "，與 Broadcom 模型的 TPU 份額口徑衝突；需由 Broadcom 模型或市場層修訂。以情境 A 為基準，第二款 ASIC 單價 ×2 時 FY2028 EPS ", _S(_SF("第二顆 ASIC 單價 ×2", "J")),
+    (f'TEXT(ss_asic28/{_P("ppu", "C", 2028)}/{_P("u_tpu", "C", 2028)},"0%")',), "，與 Broadcom 模型的 TPU 份額口徑衝突；需由 Broadcom 模型或市場層修訂。以情境 A 為基準，第二款 ASIC 單價取高時 FY2028 EPS ", _S(_SF("第二顆 ASIC 單價 取高", "J")),
     "、顆數 ×1.2 時 ", _S(_SF("ASIC 顆數 ×1.2", "J")), "、份額取上限 ", _S(_SF("TPU 份額取高值（上限）", "J")), "；份額與單價係數都是假設（公司未揭露客戶與單價）。"))
 _r += 1
 RD.cell(_r, 1, XF("每股值多少？答：加權目標價約 ", _T(_B("tpw")), " 元（DCF ", _T(_B("dcftp")), "、Comparable 相對倍數調整後 ", _T("tp_comp_adj"), "，權重各半），比現價 ", _T("px"), " 元", _HL(_B("upw")),
@@ -1202,6 +1204,12 @@ if os.environ.get("COORD_RUN") != "1":
     _a2 = str(wb["README"]["A2"].value)
     if _a2.startswith("版本：v0.3.7（"):
         wb["README"]["A2"].value = _a2.replace("版本：v0.3.7（", "版本：v0.3.8（2026-12-07：3Q26 歸屬母公司淨利與股數改財報實績；前版 v0.3.7，2026-11-21）；v0.3.7（", 1)
+# v0.4（2026-12-24）：ASIC 核心毛利率改由公司 4Q26 毛利率指引反推；第二顆 ASIC 加入單價係數（README.md v0.4）
+if os.environ.get("COORD_RUN") != "1":
+    print(_vn.apply(wb, prev="v0.3.8", ver="v0.4", built="2026-12-24", note="(1) ASIC 核心毛利率 45% → 50%（43%–58%）：由公司 4Q26 毛利率指引 45% 與 ASIC 25 億美元反推，2027 年營業利益率約 20%，與公司「超過 20%」相符；(2) 第二顆 ASIC（2028 年第一季量產）核心售價係數 1.0 → 2028 年 1.5（1.0–2.5）、2029 年 1.8（1.0–3.0），假設；前版假設第二代不加價，2028 年 ASIC 營收零成長，與公司「仍強勁成長」不符；(3) 計入公司 10 月 30 日證實的第二家 ASIC 客戶：占其他 ASIC 顆數 1.7%（0–5%），約為摩根士丹利估計的一半，假設", short="ASIC 毛利率由公司指引反推；第二顆 ASIC 加入單價係數"))
+    _a2 = str(wb["README"]["A2"].value)
+    if _a2.startswith("版本：v0.3.8（"):
+        wb["README"]["A2"].value = "版本：v0.4（2026-12-24：ASIC 毛利率與第二顆 ASIC 單價改用公司說法；前版 v0.3.8，2026-12-07）；" + _a2[3:]
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mediatek")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("MTK_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
