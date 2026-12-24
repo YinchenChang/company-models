@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Val 情境 A／C 快照（工作單 20261111 F7）：改 Inputs → LibreOffice 重算 → 讀 Val 第 3 節「情境 B」來源列（活公式）→ 寫 data/val_scenarios.yaml。
 
-情境（J7 預設）：
-- A：API 任務數年增率（api_gn_2027–2030）取 Inputs 高端；2027 營收依 2026Q4 年化校準（D2 讀法）——基準 D2 比值 ≥ 1（模型 2027 已高於 2026Q4 年化），
-  高端任務數使 2027 更高，校準下限不生效，故 A 不另加機制（報告列出）。
+情境（v0.3.0 起）：
+- A：營收估計取高情境（re_sw_hi＝1；RevEst 三種方法各取高端後的中位數，算力占營收下限取 45%）。
 - B：基準（快照只供過期檢查）。
-- C：API 任務數年增率取低端＋2026Q4＝Q3（p_q4_rr_switch＝0）。
+- C：營收估計取低情境（re_sw_lo＝1；算力占營收下限取 60%）。
+v0.2.6 以前：A、C 取 api_gn_2027–2030 的高、低端（C 另設 2026Q4＝Q3）。
 用法：python3 tools/val_snapshots.py model/<現行>.xlsx
 """
 from __future__ import annotations
@@ -23,11 +23,10 @@ from val_recalc import ROOT, run_many  # noqa: E402
 sys.path.insert(0, str(ROOT / "builder"))
 from a11 import SRC_ZH, SRCK  # noqa: E402
 
-GN = [f"api_gn_{y}" for y in (2027, 2028, 2029, 2030)]
 SCN = {
-    "A": dict(desc="API 任務數年增率取高端（2027–2030）；2027 營收依 2026Q4 年化校準（下限不生效）", ov={k: "hi" for k in GN}),
+    "A": dict(desc="營收估計取高情境（2027 年 1,460 億、2028 年 2,530 億美元；算力占營收下限 45%）", ov={"re_sw_hi": 1}),
     "B": dict(desc="基準", ov={}),
-    "C": dict(desc="API 任務數年增率取低端（2027–2030）＋2026Q4＝Q3（p_q4_rr_switch＝0）", ov={**{k: "lo" for k in GN}, "p_q4_rr_switch": 0}),
+    "C": dict(desc="營收估計取低情境（2027 年 833 億、2028 年 963 億美元；算力占營收下限 60%）", ov={"re_sw_lo": 1}),
 }
 
 

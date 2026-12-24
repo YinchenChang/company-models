@@ -104,7 +104,9 @@ def test_inputs_ranges_and_tags():
     """共同規則第 4 節：Analogy／Assumed 一律給區間；低 ≤ 值 ≤ 高；標記只限 Assumed／Analogy／Decision。"""
     for r in INP:
         # px1120：mkt_px 是已掛牌收盤價（Verified，低＝高＝值），是 Inputs 中唯一允許 Verified 的列
-        assert r["tag"] in ("Assumed", "Analogy", "Decision") or (r["key"] == "mkt_px" and r["tag"] == "Verified"), r["key"]
+        # v0.3.0：公司揭露的實際數（發行價、客戶集中度、大客戶家數）可標 Verified，低＝高＝值、依據寫明文件；由公司揭露數字換算者可標 Derived
+        assert r["tag"] in ("Assumed", "Analogy", "Decision", "Derived") or (r["tag"] == "Verified" and r["lo"] == r["hi"] == r["value"]
+                                                                          and (r["key"] == "mkt_px" or "招股" in r["basis"])), r["key"]
         assert r["lo"] is not None and r["hi"] is not None, r["key"]
         if isinstance(r["value"], str):          # 文字鍵（Tokenomics 任務名稱）：Decision，低＝高＝值
             assert r["tag"] == "Decision" and r["lo"] == r["hi"] == r["value"], r["key"]
@@ -276,9 +278,15 @@ V020_SWITCHES = ("p_ipo_base_switch", "p_cond_pp_switch", "p_cmt_post_switch", "
                  "p_sbc_ipo_switch", "p_sbc_floor_switch")
 
 
+def _v030_off():
+    """v0.3.0 全部改動關閉（營收做法、成本下限、最終招股說明書、訂閱成長）→ v0.2.6 口徑。"""
+    _s, i = _ids()
+    return {i["rev_est_switch"]: 0, i["cost_scale_switch"]: 0, i["ipo_final_switch"]: 0, i["p_overallot_switch"]: 0, i["ipo_px"]: 74, i["g_cons_2026"]: 3, i["g_seats_2026"]: 3}
+
+
 def _v020_off():
     _s, i = _ids()
-    return {i[k]: 0 for k in V020_SWITCHES}
+    return {**_v030_off(), **{i[k]: 0 for k in V020_SWITCHES}}       # v0.3.0 的改動一併關閉
 
 
 def _post0930(eng):
@@ -587,16 +595,57 @@ def test_v020_switches_off_reproduce_v019(eng):
     assert n_cmp > 1700
 
 
+def test_v030_switches_off_reproduce_v026(eng):
+    """v0.3.0 的改動全部關閉 → v0.2.6 的全部計算具名範圍逐位重現（估值頁讀情境快照與股價，另行檢查）。"""
+    assert _reproduce(eng, REPO / "model" / "archive" / "20261213_Anthropic_v0.2.6.xlsx", _v030_off()) > 1700
+
+
+def test_v030_revenue_estimate(eng):
+    """RevEst：另以 Python 重算三種方法與中位數，三個情境 2027–2030 都要一致；模型營收總額＝採用的基準估計。"""
+    import statistics
+    s, i = _ids()
+    from engine import resolve_key  # noqa: F401
+    rows = {r["key"]: r for r in INP}
+    for scn, col in (("Lo", "lo"), ("Base", "value"), ("Hi", "hi")):
+        x = lambda k, c=col: rows[k][c]  # noqa: E731
+        b = lambda k: rows[k]["value"]  # noqa: E731
+        q4 = b("re_q4_26") * 4
+        m1 = {y: x("re_rr_dec") + x("re_add_m") * (12 * (y - 2027) + 6.5) for y in range(2027, 2031)}
+        spend = q4 * (b("re_ent_share") - b("re_top5_share")) / (b("re_cust_sep") + b("re_cust_add_act") / 2)
+        n27, n28 = x("re_cust_sep") + 3 * x("re_cust_add_q"), x("re_cust_sep") + 7 * x("re_cust_add_q")
+        rest = q4 * (1 - b("re_ent_share")) * x("re_rest_27")
+        m2 = (x("re_top5_27") + n27 * spend * x("re_spend_g27") + rest, x("re_top5_28") + n28 * spend * x("re_spend_g27") * x("re_spend_g28") + rest * x("re_rest_28"))
+        a = eng.get_name(s["rev_s1a_2026q3"]) * x("re_ref1")
+        m3 = (a, a * x("re_ref2"))
+        r27, r28 = statistics.median((m1[2027], m2[0], m3[0])), statistics.median((m1[2028], m2[1], m3[1]))
+        want = [r27, r28, r28 * m1[2029] / m1[2028], r28 * m1[2030] / m1[2028]]
+        got = eng.get_name(f"REV_Est_{scn}")[2:]
+        assert all(abs(g - w) < 1e-9 * w for g, w in zip(got, want)), (scn, got, want)
+        if scn == "Base":
+            assert all(abs(g - w) < 1e-9 * w for g, w in zip(eng.get_name("REV_Gross")[2:], want))
+
+
+def test_v030_cost_floor(eng):
+    """2027 起：算力成本 ≥ 50% × 營收總額且 ≥ 合約實付；非算力費用 ≥ 下限；補足的錢有對應 GW。"""
+    _s, i = _ids()
+    g, cc, pay, own, top = (eng.get_name(n) for n in ("REV_Gross", "COST_Compute", "COST_ContractPay", "COST_OwnedCapex", "COST_ComputeTopUp"))
+    fl = eng.get_name(i["comp_floor"])
+    for k in range(2, 6):
+        assert abs(cc[k] - max(pay[k] + own[k], fl * g[k])) < 1e-9 and abs(cc[k] - pay[k] - own[k] - top[k]) < 1e-9
+        assert (eng.get_name("CMP_TopUpGW")[k] > 0) == (top[k] > 0)
+
+
 def test_v020_b1_ipo_in_base(eng):
     """B1：2026 股權流入＝已到位 110.40 ＋（淨募資 84.6 − RSU 代扣稅款 3.8，依 ipo_px 每 $1 ±0.793／±0.052）；S2 不重複計入 NVIDIA（B2）。"""
     s, i = _ids()
     g = lambda k: eng.get_name(s[k])  # noqa: E731
     px = eng.get_name(i["ipo_px"])
-    net = g("pros_net_proceeds") + g("pros_net_per_dollar") * (px - g("pros_px_mid")) - (g("pros_rsu_withhold") + g("pros_rsu_withhold_per_dollar") * (px - g("pros_px_mid")))
-    assert abs(eng.get_name("FND_IPONet") - net) < 1e-9 and abs(net - 80.8) < 1e-9
+    assert px == 83
+    net = g("fin_net_proceeds") - g("fin_rsu_withhold")          # v0.3.0：最終招股說明書
+    assert abs(eng.get_name("FND_IPONet") - net) < 1e-9 and abs(net - 100.519) < 1e-9
     eq = eng.get_name("FND_EquityIn")
-    assert abs(eq[1] - (eng.get_name("FND_Committed")[1] + net)) < 1e-9 and all(v == 0 for k, v in enumerate(eq) if k != 1)
-    assert abs(eng.get_name("FND_ProFormaCash") - g("pros_cash_pf")) < 1e-9            # 價格 74 時＝原文 212.684
+    assert abs(eq[1] - (eng.get_name("FND_Committed")[1] + net + g("fin_oa_net"))) < 1e-9 and all(v == 0 for k, v in enumerate(eq) if k != 1)
+    assert abs(eng.get_name("FND_ProFormaCash") - g("fin_cash_pf")) < 1e-9            # 最終招股說明書 232.351
 
 
 def test_v020_d1_q4_and_e_sbc(eng):
@@ -627,12 +676,12 @@ def test_v020_val_identities(eng):
     assert abs(n("VAL_Up_W") - up) < 1e-12
     want = "強力買進" if up > 0.5 else "買進" if up > 0.25 else "中立" if up >= -0.25 else "放空" if up >= -0.5 else "強力放空"
     assert n("VAL_Rating") == want
-    px = eng.get_name(i["ipo_px"])   # 股數讀發行價 ipo_px（74），不讀市價 mkt_px
-    sh = (g("pros_shares_post") - g("pros_pp_shares_mid") + g("pros_pp_total") / px * 1000 + g("pros_options") * max(0, 1 - g("pros_option_strike") / px)
+    px = eng.get_name(i["ipo_px"])   # 股數讀發行價 ipo_px（83），不讀市價 mkt_px
+    sh = (g("fin_shares_post") + g("fin_oa_shares") + g("pros_options") * max(0, 1 - g("pros_option_strike") / px)
           + g("pros_rsu_unvested") + g("pros_rsu_new") + g("pros_vmo")
-          + g("pros_rollover_shares") + g("pros_acq_issuances") + g("pros_acq_holdback") + g("pros_matching_issuance")) / 1000   # v0.2.5：Amazon 滾存票據與小額增發
+          + g("fin_rollover_shares") + g("pros_acq_issuances") + g("pros_acq_holdback") + g("pros_matching_issuance")) / 1000   # v0.2.5：Amazon 滾存票據與小額增發
     assert abs(n("VAL_Shares") - sh) < 1e-9
-    assert abs(n("VAL_NetCash") - (g("pros_cash_pf") - g("pros_fin_lease_pv"))) < 1e-9
+    assert abs(n("VAL_NetCash") - (g("fin_cash_pf") + g("fin_oa_net") - g("pros_fin_lease_pv"))) < 1e-9
     assert all(n(f"VAL_TP_DCF_{x}") >= n("VAL_NetCashPS") * (1 + n("VAL_Ke")) - 1e-9 for x in "ABC")          # 下限＝淨現金每股（推到目標時點）
     assert abs(n("VAL_Ke") - (n("VAL_Rf") + n("VAL_Beta") * n("VAL_ERP"))) < 1e-12
     assert abs(n("VAL_EV_B") - (n("VAL_PVExp_B") + n("VAL_PVTV_B"))) < 1e-9

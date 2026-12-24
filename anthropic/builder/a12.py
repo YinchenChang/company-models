@@ -313,9 +313,9 @@ def build_revdcf(ctx):
     kv("cev", "現價隱含的企業價值＝現價 × 評價股數 − 淨現金", "=VAL_Px*VAL_Shares-VAL_NetCash", name="RVD_CompEV")
     kv("cm", "現價隱含的 EV／未來 12 個月營收倍數", f"={b('cev')}/VAL_NTMRev", "0.00", name="RVD_CompMult", bold=True)
     kv("pm", "模型：同業 EV／遠期營收中位數（未調整）", "=VAL_PeerMult", "0.00", name="RVD_PeerMult")
-    kv("am", "模型：調整後倍數＝同業中位數 × 調整係數（情境 B）", "=VAL_PeerMult*VAL_AdjFactor", "0.00", name="RVD_AdjMult")
+    kv("am", "模型：調整後倍數＝同業中位數 × 調整係數（情境 B；val_comp_method＝1 時為一致口徑倍數）", f"=(1-{I('val_comp_method')})*VAL_PeerMult*VAL_AdjFactor+{I('val_comp_method')}*VAL_MultConsistent", "0.00", name="RVD_AdjMult")
     kv("cc", "現價隱含的相對同業係數＝隱含倍數 ÷ 同業中位數", f"={b('cm')}/VAL_PeerMult", "0.000", name="RVD_CompCoef", bold=True)
-    kv("ac", "模型：調整係數（情境 B）", "=VAL_AdjFactor", "0.000", name="RVD_AdjCoef")
+    kv("ac", "模型：調整係數（情境 B）", "=RVD_AdjMult/VAL_PeerMult", "0.000", name="RVD_AdjCoef")
     kv("cchk", "核對：（隱含倍數 × 營收 ＋ 淨現金）÷ 股數 − 現價（應為 0）", f"=({b('cm')}*VAL_NTMRev+VAL_NetCash)/VAL_Shares-VAL_Px", "0.000000", name="RVD_CompChk")
     ws.column_dimensions["A"].width = 70
     ws.column_dimensions["B"].width = 14
