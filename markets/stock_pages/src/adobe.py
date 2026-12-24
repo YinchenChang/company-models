@@ -4,14 +4,19 @@ import sys, re
 from swp import *
 
 P = "Adobe"
-s = S(P, "software_ai/adobe/dist/*Adobe個股模型_v*.xlsx", "美元", "百萬美元", 205.089996, "2026-12-18",
+import csv as _csv, glob as _glob
+_CL = sorted(_glob.glob("software_ai/data/px/closes_2*.csv"))[-1]   # 最新一份收盤（每週換價產生）
+_px = {r["代號"]: (float(r["收盤價"]), r["價格日"]) for r in _csv.DictReader(open(_CL, encoding="utf-8-sig")) if r["收盤價"]}
+PXD = _px["ADBE"][1]
+_px = {k: v[0] for k, v in _px.items()}
+s = S(P, "software_ai/adobe/dist/*Adobe個股模型_v*.xlsx", "美元", "百萬美元", _px["ADBE"], PXD,
       "Yahoo Finance 日線收盤（AI 軟體地圖每週換價）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
 U = lambda v: v / s.px2 - 1
 
-px = N("橫幅", "模型現價（2026-12-18）", "Val", f"B{A('Val', 9, '現價')}")
+px = N("橫幅", f"模型現價（{PXD}）", "Val", f"B{A('Val', 9, '現價')}")
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 8, '目標價（DCF 與 Comparable 加權）')}")
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 6, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價", "Val", f"B{A('Val', 7, 'Comparable 目標價')}")
@@ -121,11 +126,10 @@ ctv0 = N("命題", "保守情境每股價值（終值成長 0%）", "Val", f"B{A
 ctv1 = N("命題", "保守情境每股價值（終值成長 −1%）", "Val", f"B{A('Val', 116, '保守情境（C）DCF 每股價值')}")
 tvg = N("命題", "永續成長率（基準）", "In", f"E{_in('g_tv')}")
 # 同業本益比（同一天收盤 ÷ 各公司本年度非 GAAP 每股盈餘指引中點；只作對照）
-_px = {r["代號"]: float(r["收盤價"]) for r in __import__("csv").DictReader(open(__import__("glob").glob("software_ai/data/relmult_hist/peer_ps.d/20261218/adobe.csv")[0], encoding="utf-8-sig"))}
-_SRC_CRM = "Salesforce Q3 FY27 新聞稿（SEC 8-K 附件 99.1）：FY27 非 GAAP 每股盈餘指引 17.31–17.33；股價 2026-12-18 收盤（software_ai 同業現價檔）"
-_SRC_INTU = "Intuit Q1 FY27 新聞稿（SEC 8-K 附件 99）：FY27 非 GAAP 每股盈餘指引中點約 23.0（取自第一階段查核紀錄）；股價 2026-12-18 收盤（software_ai 同業現價檔）"
-pe_crm = reg(P, "命題", "Salesforce 股價 ÷ FY2027 非 GAAP 每股盈餘指引（2026-12-18）", _px["CRM"] / 17.32, _SRC_CRM)
-pe_intu = reg(P, "命題", "Intuit 股價 ÷ FY2027 非 GAAP 每股盈餘指引（2026-12-18）", _px["INTU"] / 23.0, _SRC_INTU)
+_SRC_CRM = f"Salesforce Q3 FY27 新聞稿（SEC 8-K 附件 99.1）：FY27 非 GAAP 每股盈餘指引 17.31–17.33；股價 {PXD} 收盤（software_ai 同業現價檔）"
+_SRC_INTU = f"Intuit Q1 FY27 新聞稿（SEC 8-K 附件 99）：FY27 非 GAAP 每股盈餘指引中點約 23.0（取自第一階段查核紀錄）；股價 {PXD} 收盤（software_ai 同業現價檔）"
+pe_crm = reg(P, "命題", f"Salesforce 股價 ÷ FY2027 非 GAAP 每股盈餘指引（{PXD}）", _px["CRM"] / 17.32, _SRC_CRM)
+pe_intu = reg(P, "命題", f"Intuit 股價 ÷ FY2027 非 GAAP 每股盈餘指引（{PXD}）", _px["INTU"] / 23.0, _SRC_INTU)
 uD = N("橫幅", "上檔歸因：現金流折現", "Val", f"B{A('Val', 23, '上檔空間三段歸因')}")
 uC = N("橫幅", "上檔歸因：同業倍數（係數＝1）", "Val", f"C{A('Val', 23, '上檔空間三段歸因')}")
 uR = N("橫幅", "上檔歸因：相對倍數調整", "Val", f"D{A('Val', 23, '上檔空間三段歸因')}")
@@ -198,7 +202,7 @@ four = [("現金流折現", tp_dcf), ("同業比較（股價營收比）", tp_cm
 c2 = card("c2", "圖 2", "幾個目標價對最新收盤，各在哪裡？",
           f"<b>現金流折現高於同業比較：現金流折現 {fmt(tp_dcf, 0)}（{spct(U(tp_dcf), 0)}）、同業比較 {fmt(tp_cmp, 0)}（{spct(U(tp_cmp), 0)}）</b>，各半得 {fmt(tp, 0)} {UN}（{spct(up)}，{rate}）。賣方平均 {fmt(cons, 0)} 是 10 月、財報前的舊值。以模型現價拆上檔：現金流 {spct(uD, 1)}、同業倍數（不打折）{spct(uC, 1)}、按成長打折 {spct(uR, 1)}。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(s.px2, f"最新收盤 {fmt(s.px2, 2)}"), ml=250),
-          f"目標價是 12 個月後的價值。折現率 {pct(wacc, 1)}；股票薪酬當成本（加回的對照值是 {fmt(tp_sbc, 0)}）；終值占企業價值 {pct(tvs, 0)}。同業比較＝同業中位股價營收比 × 相對倍數係數＝{fmt(ps_use, 2)} 倍 × 12 個月後營收。上檔拆解用模型現價 {fmt(px, 2)}（12-18）。", "Val!B6:B10、B23:D23、B35、B55、C74、C83。")
+          f"目標價是 12 個月後的價值。折現率 {pct(wacc, 1)}；股票薪酬當成本（加回的對照值是 {fmt(tp_sbc, 0)}）；終值占企業價值 {pct(tvs, 0)}。同業比較＝同業中位股價營收比 × 相對倍數係數＝{fmt(ps_use, 2)} 倍 × 12 個月後營收。上檔拆解用模型現價 {fmt(px, 2)}（{PXD}）。", "Val!B6:B10、B23:D23、B35、B55、C74、C83。")
 t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
            f"樂觀 {fmt(tpS[0], 0)}、基準 {fmt(tpS[1], 0)}、保守 {fmt(tpS[2], 0)} {UN}；<b>三個情境的差距不大（{pct(tpS[0] / tpS[2] - 1, 0)}），因為同業比較那一半只看 12 個月後的營收</b>。情境之間的差別主要在現金流折現。",
            table(["項目"] + SC, [["現金流折現（12 個月後）"] + [fmt(v, 0) for v in dcfS], ["同業比較"] + [fmt(v, 0) for v in cmpS], ["兩法加權"] + [fmt(v, 0) for v in tpS], ["相對最新收盤"] + [spct(U(v), 0) for v in tpS],
@@ -214,7 +218,7 @@ sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動。") + c
 t4 = tcard("t4", "表 4", "股價要成立，哪一項要變成多少？",
            f"<b>現金流那一半：FY2028 起營收要比模型少 {pct(1 - rev_k, 0)}（倍數 {fmt(rev_k, 2)}），或長期營業利益率由 {pct(om_mod, 0)} 掉到 {pct(om_imp, 0)}。</b>整本來看，相對倍數係數由 {fmt(rel_mult, 2)} 變成 {fmt(rel_need, 2)}，目標價就等於現價；要到買進界線得升到 {fmt(rel_buy, 2)}（市場現在給的是 {fmt(rel_now, 2)}）。",
            table(["要改的那一項", "模型", "現價成立要"], [["FY2028–FY2032 營收（模型＝1）", "1.00", fmt(rev_k, 2)], ["FY2028 營收年增", spct(g28_mod, 0), spct(g28_imp, 0)], ["FY2028–FY2032 營業利益率（GAAP）", pct(om_mod, 1), pct(om_imp, 1)], ["相對倍數係數（整本重算）", fmt(rel_mult, 2), fmt(rel_need, 2)], ["　到買進界線（+25%）要", fmt(rel_mult, 2), fmt(rel_buy, 2)], ["增量非 GAAP 營業利益率（整本重算）", pct(inc_base, 1), pct(inc_need, 1)]]),
-           f"前三列只看現金流折現那一半、以基準情境反解；後三列是整本重算。都用模型現價 {fmt(px, 2)}（12-18，即最新收盤）。", "RevDCF!B26:B36；Recon!B29:C34。")
+           f"前三列只看現金流折現那一半、以基準情境反解；後三列是整本重算。都用模型現價 {fmt(px, 2)}（{PXD} 收盤）。", "RevDCF!B26:B36；Recon!B29:C34。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 
 # ── 第 5 節：損益 ──
@@ -249,7 +253,7 @@ t8 = tcard("t8", "表 8", "模型和公司指引、賣方共識對得上嗎？",
            table(["項目", "模型或實績", "指引、目標或共識", "差"], rr),
            "指引與目標是公司的說法（利害關係方），只作對照，不作模型基準。公司指引含 FY2027 多出的一週。", "Recon!B5:D15。")
 sec8 = sec("s8", "8　對帳") + t8
-t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-18 收盤 {fmt(px, 2)} {UN}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"], ["模型財報截止", "FY2026 第四季（2026-11-27）實績與 FY2027 指引（12-09 公布）已滾入；評價日仍是第三季資產負債表日（10-K 未申報）"], ["賣方共識", "2026-10-13，財報前（模型標逾期）"]],
+t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"{PXD} 收盤 {fmt(px, 2)} {UN}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"], ["模型財報截止", "FY2026 第四季（2026-11-27）實績與 FY2027 指引（12-09 公布）已滾入；評價日仍是第三季資產負債表日（10-K 未申報）"], ["賣方共識", "2026-10-13，財報前（模型標逾期）"]],
                       "本頁的上檔、評等與目標價都用同一收盤。", "", "Val；README。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     f"<b>往上（買進）</b>：成長回來，市場重新給它成長股的倍數。相對倍數係數要由 {fmt(rel_mult, 2)} 升到 {fmt(rel_buy, 2)}（模型現價反解）；觀察點是創意訂閱營收維持正成長、AI-first 營收超過公司目標。",
