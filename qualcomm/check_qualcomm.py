@@ -2,7 +2,7 @@
 """Qualcomm 個股模型 v0.2 核對：(1) 成品值＝程式值（LibreOffice 重算後每個程式寫出的格，相對誤差 ≤ 1e-9）；(2) 無錯誤值；
 (3) 「核對：…應為 0」各列為 0；(4) 評等與規則一致；(5) 無個人情境字樣（xlsx、HTML、README、in.csv、閱讀頁）。
 用法：python3 qualcomm/check_qualcomm.py <成品 xlsx> <expected.json> [其他要掃字樣的檔案 ...]"""
-import json, sys, re, os
+import datetime, json, sys, re, os
 import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model_qualcomm import rating
@@ -16,6 +16,7 @@ n = 0
 for k, v in exp.items():
     sh, ce = k.split("!")
     got = wb[sh][ce].value
+    if isinstance(got, datetime.datetime): got = float((got - datetime.datetime(1899, 12, 30)).days)   # 日期格式的格
     n += 1
     if isinstance(v, str):
         if got != v: fail.append(f"{k} 程式 {v} 成品 {got}")
