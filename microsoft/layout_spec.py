@@ -13,7 +13,7 @@ SPEC = {
         [AI, [
             ["AI 容量與擴產速度（在役對外 MW、租用、對外比例、資本支出指引）",
              ["mw_ext_24", "mw_ext_25", "mw_ext_26", "rent_ext_24", "rent_ext_25", "rent_ext_26", "rent_ext_f",
-              "pace", "pace_v03", "pace_nv0", "pace_y0", "pace_y1", "pace_epoch", "cap_epoch", "ext_sh", "capex_floor27"]],
+              "pace", "pace_v03", "pace_nv0", "pace_y0", "pace_y1", "cx_A", "cx_B", "cx_C", "pace_epoch", "cap_epoch", "ext_sh", "capex_floor27"]],
             ["每 MW 價格 k（長約與現貨證據、情境長約占比）",
              ["p_long", "p_spot", "k_long", "p_long_lo", "k_long_lo", "k_spot", "ls_A", "ls_B", "ls_C", "k_A", "k_B", "k_C", "k_ramp", "rent_mw"]],
             ["世代組合與自研晶片（Maia）",
@@ -23,15 +23,15 @@ SPEC = {
               "tk_opex_h100", "tk_opex_gb200", "tk_opex_gb300", "tk_opex_vr200", "tk_cxfac", "tk_gpuhr_h100", "life_it", "life_fac", "fac_wacc", "fac_rent",
               "self_build", "cxit_open", "ai_net_open"]],
             ["自用 AI 讀法", ["internal_ai_reading", "shadow_base"]],
-            ["Azure 其他（非 AI 雲端）", ["glt_azo", "cx_azo", "m_cloud"]],
-            ["估值：AI 倍數對照與 OpenAI 持股", ["m_ai", "oai_stake", "oai_stake26", "oai_val", "liq_disc", "oai_v"]]]],
+            ["Azure 其他（非 AI 雲端）", ["g27_azo", "glt_azo", "cx_azo", "m_cloud"]],
+            ["估值：AI 倍數對照、OpenAI 與 Anthropic 持股", ["m_ai", "oai_stake", "oai_stake26", "oai_val", "liq_disc", "oai_v", "ant_bk", "ant_fvps", "ant_paid", "ant_ipo", "ant_shs", "ant_px", "ant_disc", "ant_v"]]]],
         [M365, [
-            ["Copilot 座席與月費", ["cop_s24", "cop_s25", "cop_s26", "cop_px", "cop_add_A", "cop_add_B", "cop_add_C", "cop_tail"]],
-            ["產品線長期成長", ["glt_m365b", "glt_lic", "glt_ind", "glt_fro"]],
+            ["Copilot 座席與月費", ["cop_s24", "cop_s25", "cop_s26", "cop_px", "cop_add_A", "cop_add_B", "cop_add_C", "cop_tail", "cop_add_ref", "cop_px_ref"]],
+            ["產品線長期成長", ["glt_m365b", "g27_lic", "glt_lic", "glt_ind", "glt_fro"]],
             ["非 AI 資本支出", ["cx_m365", "cx_lic", "cx_ind"]],
             ["估值：企業軟體同業倍數與利益率分配", ["m_sw", "al_m365", "al_lic", "al_ind", "al_fro"]]]],
         [DC, [
-            ["產品線長期成長", ["glt_srch", "glt_xbox", "glt_win"]],
+            ["產品線長期成長", ["glt_srch", "glt_xbox", "g27_win", "glt_win"]],
             ["非 AI 資本支出", ["cx_srch", "cx_dev"]],
             ["估值：數位廣告、遊戲、PC 同業倍數與利益率分配", ["m_ads", "m_game", "m_pc", "al_srch"]]]],
         [CO, [

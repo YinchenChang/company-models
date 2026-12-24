@@ -20,6 +20,22 @@
    "anchor_close": 246.820007
   },
   {
+   "sheet": "In",
+   "cell": "E133",
+   "kind": "value",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "In",
+   "cell": "H133",
+   "kind": "note",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
    "sheet": "README",
    "cell": "A38",
    "kind": "date",
@@ -115,14 +131,6 @@
   },
   {
    "sheet": "Val",
-   "cell": "C51",
-   "kind": "scale",
-   "symbol": "ORCL",
-   "anchor": 6.69,
-   "anchor_close": 101.190002
-  },
-  {
-   "sheet": "Val",
    "cell": "C52",
    "kind": "scale",
    "symbol": "IBM",
@@ -136,14 +144,6 @@
    "symbol": "SAP",
    "anchor": 14.32,
    "anchor_close": 198.929993
-  },
-  {
-   "sheet": "Val",
-   "cell": "C54",
-   "kind": "scale",
-   "symbol": "CRM",
-   "anchor": 8.7,
-   "anchor_close": 180.619995
   },
   {
    "sheet": "Val",
