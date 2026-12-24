@@ -3,14 +3,14 @@ import sys
 from swp import *
 
 P = "CyberAgent"
-s = S(P, "software_ai/cyberagent/dist/*CyberAgent個股模型_v*.xlsx", "日圓", "十億日圓", 1224.5, "2026-12-17",
-      "stockanalysis.com 歷史頁 4751（東證）收盤（2026-12-17 抓取）")
+s = S(P, "software_ai/cyberagent/dist/*CyberAgent個股模型_v*.xlsx", "日圓", "十億日圓", 1249.0, "2026-12-23",
+      "software_ai/data/px/closes_20261223.csv（Yahoo Finance 日線收盤；AI 軟體地圖每週換價）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
 U = lambda v: v / s.px2 - 1
 
-px = N("橫幅", "模型現價（2026-12-11）", "Val", f"B{A('Val', 9, '現價')}")
+px = N("橫幅", "模型現價（2026-12-23）", "Val", f"B{A('Val', 9, '現價')}")
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 8, '目標價（DCF 與 Comparable 加權）')}")
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 6, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價（分部股價營收比加總）", "Val", f"B{A('Val', 7, 'Comparable 目標價')}")
@@ -120,7 +120,7 @@ t1 = tcard("t1", "表 1", "看多的理由拆成四個命題：模型怎麼設�
            table(["命題", "模型怎麼設", "已公布的證據", "判讀"], T1, num_from=9),
            "實績取自公司決算短信（2026-11-11）；指引與新作計畫是公司的說法，只作對照。", "In 頁 om_game；PL；Recon；RevDCF!B9、B10；Val!C89；Sens。")
 sec1 = sec("s1", "1　命題與核心問題",
-           f"<b>命題：</b>CyberAgent 有三個事業：網路廣告（營收最大、利潤率約 4%）、遊戲（占分部營業利益六成以上）、Media&IP（ABEMA）。公司預想 FY2027 營業利益 {spct(g_oi, 1)}，現價（12-11 模型現價反解）只要長期營業利益率約 {pct(om_wb, 1)} 就成立，比公司指引隱含的 {pct(om_g, 1)} 還低。模型的看法是利潤率守得住 FY2026 的 {pct(om[2], 1)}，因為遊戲的利潤率只是三年的中間值，而公司年初的指引過去兩年都偏低。"
+           f"<b>命題：</b>CyberAgent 有三個事業：網路廣告（營收最大、利潤率約 4%）、遊戲（占分部營業利益六成以上）、Media&IP（ABEMA）。公司預想 FY2027 營業利益 {spct(g_oi, 1)}，現價（12-23 模型現價反解）只要長期營業利益率約 {pct(om_wb, 1)} 就成立，比公司指引隱含的 {pct(om_g, 1)} 還低。模型的看法是利潤率守得住 FY2026 的 {pct(om[2], 1)}，因為遊戲的利潤率只是三年的中間值，而公司年初的指引過去兩年都偏低。"
            f"<b>核心問題：FY2027 的利潤率是公司說的那樣，還是守得住？</b>會計年度 9 月制（FY2027＝2026-10～2027-09）。") + c0 + t1 + c1
 
 banner = (f"<p>CyberAgent 最新收盤 {fmt(s.px2, 1)} {UN}，模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}（低信度）。市場的定價比公司偏保守的 FY2027 指引還低一點；模型認為利潤率守得住，過去兩年實績都比年初指引高很多。</p>")
@@ -146,7 +146,7 @@ sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動。") + c
 t4 = tcard("t4", "表 4", "股價要成立，哪一項要變成多少？",
            f"<b>FY2029–FY2033 營業利益率只要 {pct(om_imp, 1)}</b>（模型 {pct(om_mod, 1)}）；或全公司利益率每年下調 {fmt(-opm_need * 100, 1)} 個百分點。公司 FY2027 指引隱含的利益率約 {pct(om_g, 1)}，整本反解（兩法各半）對應約 {pct(om_wb, 1)}。",
            table(["要改的那一項", "模型", "現價成立要"], [["FY2029–33 營業利益率", pct(om_mod, 1), pct(om_imp, 1)], ["全公司營業利益率調整（整本重算）", "0", f"{fmt(opm_need * 100, 2)} 個百分點"]]),
-           f"以模型現價 {fmt(px, 1)} 反解；最新收盤低 {pct(1 - s.px2 / px, 0)}，所需利益率更低。", "RevDCF!B9:B10；Recon!C19。")
+           f"以模型現價 {fmt(px, 1)} {UN}（2026-12-23 收盤）反解。", "RevDCF!B9:B10；Recon!C19。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 
 # ── 5 損益 ──
@@ -184,8 +184,8 @@ t8 = tcard("t8", "表 8", "模型和公司指引對得上嗎？",
            f"<b>營收比指引低 {pct(-gd['合併營收'][2], 1)}，營業利益卻比指引高 {pct(gd['合併營業利益'][2], 1)}</b>：模型讓分部利益率持平於 FY2026 實績，公司指引利益率下降。",
            table(["項目", "模型（基準）", "公司指引", "差距"], rr), "公司指引為 FY2026 決算短信（2026-11-11）的 FY2027 預想，只有合併數字。賣方 FY2027 共識未取得。", "Recon!C5:E8。")
 sec8 = sec("s8", "8　對帳") + t8
-t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-11 收盤 {fmt(px, 1)}（模型評等 {rate_m}，{esc(conf)}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 1)}（{spct(up)}，{rate}）"], ["市場共識目標價", "10-22，決算前（逾期）"]],
-                      "本頁的上檔與評等用最新收盤；目標價是模型用 12-11 資料算的。", "", "Val；Recon。")
+t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-23 收盤 {fmt(px, 1)}（模型評等 {rate_m}，{esc(conf)}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 1)}（{spct(up)}，{rate}）"], ["市場共識目標價", "10-22，決算前（逾期）"]],
+                      "本頁的上檔與評等用最新收盤；模型與本頁用同一個現價（12-23 收盤），下週換價時一併更新。", "", "Val；Recon。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     f"<b>利益率掉下來</b>：FY2027 上半年營業利益率明顯低於 FY2026 實績（{pct(om[2], 1)}），往公司指引的 {pct(om_g, 1)} 走。",
     "<b>遊戲失速</b>：FY2027 唯一新作表現不如預期，或既有熱門作品營收年減。",
@@ -197,5 +197,5 @@ sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
 
 tiles = [("最新收盤", fmt(s.px2, 1), UN, s.px2_date), ("加權目標價", fmt(tp, 0), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, f"折現率 {pct(wacc, 2)}"),
          ("同業比較", fmt(tp_cmp, 0), UN, "分部股價營收比加總"), ("FY2027 營業利益指引", fmt(gd['合併營業利益'][1], 1), MU, f"模型 {fmt(gd['合併營業利益'][0], 1)}"), ("遊戲成長取低", fmt(tp_gm, 0), UN, rating(U(tp_gm)))]
-foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 stockanalysis.com。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
-build(s, "CyberAgent（4751）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.0", rec=False)
+foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 AI 軟體地圖每週換價的收盤檔（Yahoo Finance 日線）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
+build(s, "CyberAgent（4751）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2], ver="v2.1", rec=False)

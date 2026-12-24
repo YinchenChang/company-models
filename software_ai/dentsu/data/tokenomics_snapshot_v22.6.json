@@ -1,10 +1,10 @@
 {
  "source": {
-  "file": "20261105_Tokenomics_v22.0.xlsx",
-  "current": "20261105_Tokenomics_v22.0.xlsx",
-  "version": "v22.0",
-  "commit": "79f6b300735444bc0892be8fa2f3c89a478e6e9c",
-  "extractedAt": "2026-11-16",
+  "file": "20261212_Tokenomics_v22.6.xlsx",
+  "current": "20261212_Tokenomics_v22.6.xlsx",
+  "version": "v22.6",
+  "commit": "58468b7d378cb6bc8025199942c5f9bfcb583ebb",
+  "extractedAt": "2026-12-22",
   "repo": "YinchenChang/Tokenomics",
   "recalculated": false,
   "optional": [],
@@ -666,7 +666,7 @@
    "label": "新鮮輸入 $/M — OpenAI 有效",
    "unit": "$/M",
    "kind": "single",
-   "values": 8,
+   "values": 6.4,
    "cell": "Interface!C122"
   },
   "IF_PriceCached_Astra": {
@@ -675,7 +675,7 @@
    "label": "快取輸入 $/M — OpenAI 有效",
    "unit": "$/M",
    "kind": "single",
-   "values": 0.8,
+   "values": 0.32,
    "cell": "Interface!C123"
   },
   "IF_PriceThink_Astra": {
@@ -684,7 +684,7 @@
    "label": "思考 $/M — OpenAI 有效（依輸出計費）",
    "unit": "$/M",
    "kind": "single",
-   "values": 40,
+   "values": 32,
    "cell": "Interface!C124"
   },
   "IF_PriceOut_Astra": {
@@ -693,7 +693,7 @@
    "label": "可見輸出 $/M — OpenAI 有效",
    "unit": "$/M",
    "kind": "single",
-   "values": 40,
+   "values": 32,
    "cell": "Interface!C125"
   },
   "IF_PriceRef_Astra": {
@@ -702,7 +702,7 @@
    "label": "參考請求混合 $/M — OpenAI 有效",
    "unit": "$/M",
    "kind": "single",
-   "values": 8.03555555555555,
+   "values": 6.272,
    "cell": "Interface!C126"
   },
   "IF_FullCost_Astra": {
@@ -989,7 +989,7 @@
    "label": "付費層級組合的有效牌價 — 2026 快照（＝表列 ×（1 − IF_Disc）；Luna／Sol／Astra／Terra 依 IF_MixPaid_* 加權（v22.0 起四項）；基準）",
    "unit": "$/M",
    "kind": "single",
-   "values": 1.82547555555556,
+   "values": 1.56094222222222,
    "cell": "Interface!C357"
   },
   "IFC_Use": {
