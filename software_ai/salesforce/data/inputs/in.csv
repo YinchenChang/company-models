@@ -22,11 +22,11 @@ pg_wday,0.1044,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/W
 pg_intu,0.0796,比例,Derived,,,賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）,,tag
 pg_hubs,0.1098,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/HUBS/analysis（頁面 2026-12-20）：4.09B 對 3.69B，32 位,,同業未來 12 個月營收年增：HubSpot 2027E（曆年）,,tag
 pg_sap,0.118,比例,Derived,,,"賣方共識：SAP 官網彙整共識 https://www.sap.com/investors/en/financial-documents-and-events/consensus.html（2026-11-10，20 位，中位）：45,226 ÷ 40,454 − 1",,同業未來 12 個月營收年增：SAP 2027E（曆年；歐元）,,tag
-peer_g,"=MEDIAN(pg_now,pg_adbe,pg_wday,pg_intu,pg_hubs,pg_sap)",比例,Derived,0.0796,0.118,上列 6 家的中位數；低、高＝第二低（Intuit）與第二高（SAP）,,同業中位營收年增（未來一年；6 家，與 P/S 同業相同）,,tag
-rel_gr,=g_own/peer_g,比例,Derived,,,In 頁 g_own、peer_g；任一邊低於 2% 時 PSG 讀數不適用，只用 PS 讀數（檢查見 Val 頁方法對照表）,,相對倍數：成長比（本公司 ÷ 同業中位；兩邊都是未來一年）,,tag
-rel_psg,=psg_med*rel_gr,倍,Derived,,,In 頁 psg_med、rel_gr,,相對倍數：僅 PSG 讀數（PSG 歷史中位 × 成長比；psg_only；Sens 用）,,tag
-rel_div,"=MAX(rel_ps,rel_psg)/MIN(rel_ps,rel_psg)-1",比例,Derived,,,In 頁 rel_ps、rel_psg,,相對倍數：PS 與 PSG 兩讀數分歧度（大者 ÷ 小者 − 1）,,tag
-rel_raw,=SQRT(rel_ps*rel_psg),倍,Derived,,,In 頁 rel_ps、rel_psg；並列用,,相對倍數係數（未夾在歷史範圍內）＝√（PS 讀數 × PSG 讀數）,,tag
+peer_g,"=MEDIAN($E$32,$E$33,$E$34,$E$35,$E$36,$E$37)",比例,Derived,0.0796,0.118,上列 6 家的中位數；低、高＝第二低（Intuit）與第二高（SAP）,,同業中位營收年增（未來一年；6 家，與 P/S 同業相同）,,value;tag
+rel_gr,=$E$31/$E$38,比例,Derived,,,In 頁 g_own、peer_g；任一邊低於 2% 時 PSG 讀數不適用，只用 PS 讀數（檢查見 Val 頁方法對照表）,,相對倍數：成長比（本公司 ÷ 同業中位；兩邊都是未來一年）,,value;tag
+rel_psg,=$E$42*$E$40,倍,Derived,,,In 頁 psg_med、rel_gr,,相對倍數：僅 PSG 讀數（PSG 歷史中位 × 成長比；psg_only；Sens 用）,,value;tag
+rel_div,"=MAX($E$41,$E$43)/MIN($E$41,$E$43)-1",比例,Derived,,,In 頁 rel_ps、rel_psg,,相對倍數：PS 與 PSG 兩讀數分歧度（大者 ÷ 小者 − 1）,,value;tag
+rel_raw,=SQRT($E$41*$E$43),倍,Derived,,,In 頁 rel_ps、rel_psg；並列用,,相對倍數係數（未夾在歷史範圍內）＝√（PS 讀數 × PSG 讀數）,,value;tag
 ttm_rev,45309,US$M,Derived,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）；Q4 FY26 11,201 見 Q4 FY26 財報新聞稿。只用於現行相對 P/S 對照",,"近四季營收（Q4 FY26 11,201＋FY27 前三季 34,108）",,tag;source
 apps_9m,21499,US$M,Verified,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文） Revenue by Service Offering 九個月欄（＝上半年 14,102＋Q3 7,397）",,Agentforce Apps 營收：FY2027 前三季,,tag;source
 apps_q3,7397,US$M,Verified,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）,,Agentforce Apps 營收：Q3 FY27,,tag;source

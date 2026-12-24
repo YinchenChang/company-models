@@ -11,7 +11,7 @@ h2_pers,0.75,比例,Assumed,0.4,1.0,判斷；3Q26 年增 SI＋ITO −3.9%、Clou
 pg,0.015,%,Assumed,0.0,0.03,判斷；公司未揭露單價趨勢,,每小時單價年增（工資與組合；AI 前；SI＋ITO）,,
 gv_27,-0.035,%,Assumed,-0.06,-0.01,判斷；SI＋ITO 營收 FY2023–FY2025 年增 −12.1%／−3.5%／−5.3%、9M26 −3.3%（Hist Derived；部分轉入 Cloud 的分類移動不可分）,,SI＋ITO 需求量年增 FY2027（AI 前）,,
 gv_32,-0.005,%,Assumed,-0.02,0.01,判斷,,SI＋ITO 需求量年增 FY2032（線性收斂）,,
-gc_27,0.137,%,Assumed,0.09,0.18,2026 前三季 Cloud 營收對前一年同期 +13.7%（公司 IR 簡報 3Q26 與前期季表相減，見 Hist 頁逐季與 facts_samsungsds.csv；3Q26 單季 7,961 億韓元、+18% 另見新聞稿 https://www.samsungsds.com/en/news/fr-261030.html ）；把實績年增延伸到 2027 年是假設；低＝v0.3 的 9%，高＝3Q26 單季增速；Cloud 年增 FY2023–FY2025 +61.7%（FY2023 起 +61.7%）／+23.5%／+15.4%，9M26 +13.7%；公司 1Q26 口頭 2026 中個位數（Interested-party，與實績不符，不採）,,Cloud 基線年增 FY2027（不含 AI 資料中心增量）,,
+gc_27,0.137,%,Assumed,0.09,0.18,"2026 前三季 Cloud 營收對前一年同期 +13.7%（公司 IR 簡報 3Q26 與前期季表相減，見 Hist 頁逐季與 facts_samsungsds.csv；3Q26 單季 7,961 億韓元、+18% 另見新聞稿 https://www.samsungsds.com/en/news/fr-261030.html ）；把實績年增延伸到 2027 年是假設；低＝v0.3 的 9%，高＝3Q26 單季增速；Cloud 年增 FY2023–FY2025 +61.7%（FY2023 起 +61.7%）／+23.5%／+15.4%，9M26 +13.7%；公司 1Q26 口頭 2026 中個位數（Interested-party，與實績不符，不採）",,Cloud 基線年增 FY2027（不含 AI 資料中心增量）,,
 gc_32,0.05,%,Assumed,0.03,0.08,判斷,,Cloud 基線年增 FY2032,,
 gl_27,0.02,%,Assumed,-0.03,0.07,判斷；FY2023–FY2025 −36.4%（運價高峰回落）／+3.6%／−0.5%，9M26 +4.9%；公司口頭 FY2027 持平或小幅增加（Interested-party）,,Logistics 營收年增 FY2027（轉手性質；貨量×運價）,,
 gl_32,0.025,%,Assumed,0.0,0.04,判斷,,Logistics 營收年增 FY2032,,
@@ -50,4 +50,4 @@ w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設各半,,目標價中 DCF �
 tp_wA,0.25,比例,Assumed,,,預設 25／50／25（X4）,,情境權重 A,,
 tp_wB,0.5,比例,Assumed,,,同上,,情境權重 B,,
 tp_wC,0.25,比例,Assumed,,,同上,,情境權重 C,,
-ps_med,=MEDIAN(Val!C117:C124),倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_samsungsds.json（價格＝2026-12-04；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv；Derived）；中位數與該檔 peer_median_ps 核對一致；非價格日者逐家標價格日（> 2 個交易日者標逾期）,,同業中位 P/S（8 家；peer_ps_20261204_samsungsds.json，市值÷最新 TTM 營收）,,value;source
+ps_med,=MEDIAN(Val!C127:C134),倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_samsungsds.json（價格＝2026-12-04；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv；Derived）；中位數與該檔 peer_median_ps 核對一致；非價格日者逐家標價格日（> 2 個交易日者標逾期）,,同業中位 P/S（8 家；peer_ps_20261204_samsungsds.json，市值÷最新 TTM 營收）,,value;source
