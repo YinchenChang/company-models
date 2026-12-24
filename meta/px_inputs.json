@@ -190,6 +190,75 @@
    "cell": "A9",
    "kind": "date",
    "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "E75",
+   "kind": "value",
+   "symbol": "GOOGL",
+   "anchor": 265.290009,
+   "anchor_close": 265.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "B75",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GOOGL"
+  },
+  {
+   "sheet": "In",
+   "cell": "H75",
+   "kind": "note",
+   "symbol": "GOOGL",
+   "anchor": 265.290009,
+   "anchor_close": 265.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "E78",
+   "kind": "value",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "In",
+   "cell": "B78",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "In",
+   "cell": "H78",
+   "kind": "note",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "In",
+   "cell": "E80",
+   "kind": "value",
+   "symbol": "SPCX",
+   "anchor": 127.790001,
+   "anchor_close": 127.790001
+  },
+  {
+   "sheet": "In",
+   "cell": "B80",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SPCX"
+  },
+  {
+   "sheet": "In",
+   "cell": "H80",
+   "kind": "note",
+   "symbol": "SPCX",
+   "anchor": 127.790001,
+   "anchor_close": 127.790001
   }
  ]
 }

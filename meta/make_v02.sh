@@ -9,9 +9,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-VER="${VER:-0.2.4}"; VDATE="${VDATE:-20261206}"
+VER="${VER:-0.2.5}"; VDATE="${VDATE:-20261225}"
 OUTNAME="${VDATE}_Meta個股模型_v${VER}.xlsx"
-SJ="meta/data/sens_v${VER//./}_${VDATE}.json"; KJ="meta/data/kreq_v${VER//./}.json"
+SJ="meta/data/sens_v024_20261206.json"; KJ="meta/data/kreq_v024.json"   # 快照檔名固定（tools/weekly_px/run_buyers.sh 寫死這兩個檔名；內容隨重跑更新）
 python3 meta/facts_2026q3.py                           # 事實總帳（兩讀核對；不一致即失敗）
 if [ -n "${TOKENOMICS_DIR:-}" ]; then python3 tools/tokenomics/import_tokenomics.py --check meta/data/tokenomics_snapshot_v22.0.json --tokenomics "$TOKENOMICS_DIR"; fi
 if [ "${KREQ:-0}" = "1" ]; then python3 meta/kreq_v020.py "$WD/kreq" "$KJ"; fi

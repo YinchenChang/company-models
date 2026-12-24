@@ -23,7 +23,7 @@ BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC"); SUB = PatternFill("solid", fgColor="E2EFDA")
 wb = openpyxl.Workbook()
 
-VER = "v0.2.4"; VDATE = "2026-12-06"   # 成品日（README 首列「成品日」）
+VER = "v0.2.5"; VDATE = "2026-12-25"   # 成品日（README 首列「成品日」）
 # v0.2.0（原則第 10 節第 1 條）：build_id＝版本＋建置輸入雜湊（建置腳本與 data/ 下非敏感度、非 k 反解 json），README!A1、Sens、HTML 三處相同
 def _build_id():
     h = hashlib.sha256()
@@ -184,7 +184,7 @@ inp("tp_wC", "情境權重 C", "%", None, 0.25, None, "Assumed", "同上", judg=
 inp("w_dcf", "目標價中 DCF 的權重（其餘＝分部加總）", "%", 0.3, 0.5, 0.7, "Assumed", "同 Alphabet（DCF 50%＋分部加總 50%）", judg=True)
 inp("t_tgt", "折現期間：評價日 → 目標時點（年）", "年", None, "=(tp_date-val_date)/365", None, "Derived", "(tp_date − val_date) ÷ 365（v0.1.6 寫死 395 天）", "原則第 5 條：與持有期間 t_hold 並列")
 inp("t_hold", "持有期間：股價基準日 → 目標時點（年；上檔空間的期間）", "年", None, "=(tp_date-px_date)/365", None, "Derived", "(tp_date − px_date) ÷ 365", "上檔空間不是年化報酬")
-inp("w_ntm27", "目標時點 NTM 中 FY2027 的權重", "%", None, "=(DATE(2027,12,31)-tp_date)/365", None, "Derived", "(2027-12-31 − tp_date) ÷ 365（v0.1.6 寫死 62 天）")
+inp("w_ntm27", "目標時點 NTM 中 FY2027 的權重", "%", None, "=MAX(0,(DATE(2027,12,31)-tp_date)/365)", None, "Derived", "(2027-12-31 − tp_date) ÷ 365；下限 0（v0.1.6 寫死 62 天）")
 inp("cons_tp", "市場共識目標價（平均）", "US$", None, PT_["mean"], None, "Interested-party",
     f"MarketBeat {PT_['url']}（{PT_['analysts']} 位，頁面 {PT_['pageUpdated']}；consensus_meta_20261030.json）", "TipRanks 851.15（45 位，10-28）、valueinvesting 841.37；賣方有承銷關係（2026-10-26 股權融資），只作對照")
 inp("dps_tgt", "評價日到目標時點的每股股利（推到目標價時扣除）", "US$", None, "=dps/4+dps*(1+dps_g)*(1-w_ntm27)", None, "Derived", "Q4 26 一季＋2027 年至目標時點（1 − w_ntm27）")
@@ -201,11 +201,29 @@ for p in PEER["peers"]:
     inp(f"pm_ads_{p['ticker'].lower()}", f"數位廣告：{p['name']}（{p['ticker']}）NTM EV/EBITDA", "x", None, p["ntmEvEbitda"], None, "Derived",
         "data/peers_ads_20261120.json（工作單 px1120 由 11-13 換價至 2026-11-20；px1113 先由報價日換至 11-13：" + ("GOOGL 由 repo 內 Alphabet 資料推算，用市值法：EV 新＝EV 舊＋市值舊 ×（價格比−1）" if p["ticker"] == "GOOGL" else "倍數 × 11-20 收盤 ÷ 11-13 收盤，近似，無市值") + "）",
         f"EV ÷ NTM EBITDA（MarketScreener 共識 FY1／FY2 時間加權）；2026-11-20 換價；11-13 為 {p['ntmEvEbitda1113']}、原報價日為 {p['ntmEvEbitda1007']}")
-inp("pm_meta_own", "Meta 自身 NTM EV/EBITDA（2026-11-20 換價；只作對照與 Sens）", "x", None, PS["ntmEvEbitda"], None, "Derived", "data/peers_ads_20261120.json selfReference（工作單 px1120：EV 新＝EV 舊 1,641.5＋市值舊 1,640.3 ×（560.84 ÷ 641.69 − 1）；EBITDA 不變）", f"11-13 為 {PS['ntmEvEbitda1113']}；2026-10-28 為 {PS['ntmEvEbitda1007']}")
-inp("ads_mode", "FoA 與 RL 的倍數（0＝六家中位數；1＝GOOGL；2＝Meta 自身）", "x", None, 0, 2, "Assumed",
-    "M7：同業照 A 段檔，預設中位數；Alphabet v0.3.2 對 Alphabet 用大型同業（META）而非小型廣告科技，對應到 Meta 為 GOOGL " + f"{PG['GOOGL']['ntmEvEbitda']}×（2026-11-20 換價；11-13 為 {PG['GOOGL']['ntmEvEbitda1113']}×、2026-10-07 為 {PG['GOOGL']['ntmEvEbitda1007']}×）" + "，列 Sens 與判斷題", f"Sens：GOOGL {PG['GOOGL']['ntmEvEbitda']}×（高）／Meta 自身 {PS['ntmEvEbitda']}×", judg=True)
+
+inp("ads_mode", "FoA 與 RL 的倍數（1＝另一家大型廣告平台 GOOGL，本業倍數；0＝六家中位數；2＝Meta 自身本業倍數）", "x", 0, 1, 2, "Assumed",
+    "本系列對 Alphabet 與 Meta 同一規則：大型廣告平台只和對方比（規模、獲利率、AI 資本支出強度相近），倍數＝（最新市值＋淨負債 − 非本業持股）÷ 未來 12 個月共識 EBITDA（C2 節，公式可見）。GOOGL 一定要先扣掉 Anthropic、SpaceX 等持股，否則等於把 AI 公司的市值算進廣告倍數",
+    "v0.2.5 前主值為六家中位數：六家裡五家是小型廣告科技，Alphabet 模型同時認為它們不可比，兩檔口徑不一致", judg=True)
 inp("rl_mode", "Reality Labs 在分部加總的計法（0＝NTM EBITDA × 廣告倍數，虧損為負值；1＝以 0 計）", "x", None, 0, 1, "Assumed",
     "判斷：同 Alphabet 對 Alphabet 層級負 EBITDA 的處理（× 倍數）；DCF 已逐年扣 RL 虧損", "Sens：RL 以 0 計", judg=True)
+
+sec("C2. 大型廣告平台本業倍數（v0.2.5 新增；價格格每週換價；公式與 Alphabet 模型 C3 節相同）")
+inp("googl_px", "GOOGL 股價（2026-11-20 收盤；每週換價）", "US$", None, 265.290009, None, "Verified", "Yahoo Finance 日線收盤 GOOGL（markets/prices/closes_latest.csv）")
+inp("googl_sh", "GOOGL 股數＝流通股數 12.294＋強制轉換特別股上限 0.0546", "十億股", None, 12.3486, None, "Verified", "Alphabet 10-Q（2026-09-30）；8-K 2026-06-05（alphabet/data/inputs/in.csv conv_sh）")
+inp("googl_nd", "GOOGL 淨負債＝債務面額＋融資租賃 − 現金與債權類證券（負值＝淨現金）", "US$B", None, -43.524, None, "Derived", "Alphabet 10-Q（2026-09-30）：127.485＋3.705 − 174.714（與 Alphabet 模型 debt_0、fin_lease、cash_0 相同）")
+inp("ant_px", "Anthropic 股價（2026-11-20 收盤；每週換價）", "US$", None, 88.910004, None, "Verified", "Yahoo Finance 日線收盤 ANT（markets/prices/closes_latest.csv）", "只用來從 GOOGL 市值中扣掉持股")
+inp("ant_sh_g", "Google 持有 Anthropic 股數（上市與同時私募後）", "十億股", None, 1.774959745, None, "Verified", "Anthropic 424B4（SEC accession 0001628280-26-074944）：1,774,959,745 股 https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm")
+inp("spx_px", "SpaceX 股價（2026-11-20 收盤；每週換價）", "US$", None, 127.790001, None, "Verified", "Yahoo Finance 日線收盤 SPCX（markets/prices/closes_latest.csv）", "只用來從 GOOGL 市值中扣掉持股")
+inp("spx_sh_g", "Google 持有 SpaceX 股數＝9-30 公允價值 75.2 ÷ 9-30 收盤 150.86", "十億股", None, 0.498475, None, "Derived", "Alphabet 10-Q（2026-09-30）；spacex/data/inputs/in.csv px_val")
+inp("googl_oth", "GOOGL 其他非本業持股（其他上市股票 15.184＋權益法等 7.061 − 9-30 後 Anthropic 私募付款 10.0）", "US$B", None, 12.245, None, "Derived", "Alphabet 10-Q（2026-09-30）；Anthropic 424B4", "Waymo 與其虧損留在 GOOGL 本業內（Meta 的 Reality Labs 同樣處理）")
+for y_, v_ in ((26, 233.956), (27, 305.081), (28, 393.759)):
+    inp(f"googl_e{y_}", f"GOOGL 共識 EBITDA FY20{y_}（含股權報酬加回）", "US$B", None, v_, None, "Interested-party", "MarketScreener 2026-10-26 頁面（與 Alphabet 模型 c_ebitda 相同）", "Alphabet 財報（10-28）前；財報後共識因讀取額度未能更新" if y_ == 26 else "")
+_NTM = lambda a, b, c: f"IF(px_date<=DATE(2026,12,31),(DATE(2026,12,31)-px_date)/365*{a}+(1-(DATE(2026,12,31)-px_date)/365)*{b},(DATE(2027,12,31)-px_date)/365*{b}+(1-(DATE(2027,12,31)-px_date)/365)*{c})"
+inp("mult_googl_core", "GOOGL 本業 NTM EV/EBITDA＝（市值＋淨負債 − 非本業持股）÷ NTM 共識 EBITDA", "x", None, "=(googl_px*googl_sh+googl_nd-ant_px*ant_sh_g-spx_px*spx_sh_g-googl_oth)/(" + _NTM("googl_e26", "googl_e27", "googl_e28") + ")", None, "Derived", "上列各格；NTM＝股價基準日起 12 個月，依天數在相鄰兩個年度間加權（跨年自動換年度）")
+for y_ in (26, 27, 28):
+    inp(f"meta_e{y_}", f"Meta 共識 EBITDA FY20{y_}（含股權報酬加回）", "US$B", None, AE[f"20{y_}"]["ebitda"], None, "Interested-party", "MarketScreener（data/consensus_meta_20261030.json；頁面 2026-10-08，第三季財報前）")
+inp("pm_meta_own", "Meta 自身本業 NTM EV/EBITDA（只作對照與 Sens）", "x", None, "=(px*(sh_out+conv_sh)+debt_0+fin_lease-cash_0-mcps-inv_nm)/(" + _NTM("meta_e26", "meta_e27", "meta_e28") + ")", None, "Derived", "上列各格與 A 節；與 Alphabet 模型 mult_meta_core 同式", "遠期出售 46M 股尚未交割，現金與股數都不計")
 
 sec("D. 命題模組：自用 AI 容量（M4：由資本支出經 Tokenomics 每 MW 資本支出反推，同 Alphabet C10；MTIA 不套 NonNV 係數）")
 inp("cx_na", "非 AI 資本支出占營收（辦公室、一般伺服器、網路；其餘＝AI）", "%", 0.02, 0.04, 0.07, "Assumed",
@@ -257,6 +275,7 @@ inp("life_na", "非 AI 資本支出折舊年限", "年", 8, 10, 15, "Assumed", "
 inp("phi_0", "資本支出當期折舊比例（年度批次）", "x", 0.0, 0.25, 0.5, "Assumed", "同 Alphabet")
 inp("phi_q4", "Q4 26 批次（在建工程轉入與 Q4 資本支出）當期折舊比例（年）", "x", 0.0625, 0.125, 0.25, "Assumed",
     "判斷：季中上線 → 一季的一半（0.125 年）；最後一年補足 1 − 本值（全期合計＝金額）", "Alphabet 以 phi_0（0.25）計 Q4 批次，使 Q4 折舊跳升；高＝Alphabet 口徑", judg=True)
+inp("phi_c27", "2027 年轉入的在建工程當期折舊比例（各季中轉入）", "x", None, "=1-MIN(4,cip_q-1)/8", None, "Derived", "cip_q＝4：Q1、Q2、Q3 轉入，(0.875＋0.625＋0.375) ÷ 3＝0.625", "v0.2.4 以前誤用 phi_0（0.25），少提 FY2027 折舊；只移動年度，不改總額")
 inp("da_base", "評價日在役資產年折舊（2026Q3 × 4）", "US$B/年", None, fv("cf.da.2026q3") * 4 / 1000, None, "Derived", fs("cf.da.2026q3") + " × 4")
 inp("rent_l", "租用算力年租金滿載值（尚未起租租賃＋第三方雲端；只進 Sens）", "US$B/年", None, 0.0, round(fv("lease.notCommenced.20260930") / 1000 / 20, 2), "Assumed",
     fs("lease.notCommenced.20260930") + "：355.73 ÷ 約 20 年租期（假設）＝17.79／年；第三方雲端與 AI token 成本法說未給金額",
@@ -273,9 +292,9 @@ for code, nm in (("H100", "h"), ("GB200", "b2"), ("GB300", "b3")):
 inp("cfac", "IF_CapexFacility（每 MW 機房資本支出）", "US$m/MW", None, tk("IF_CapexFacility", "VR200"), None, "Derived", f"data/tokenomics_snapshot_{TKV}.json")
 
 sec("E. 營收分部（Seg 頁）：Advertising＝曝光 × 價格；情境軸＝AI 對每則廣告價格的提升")
-inp("conv_n", "成長率收斂年數（FY2026 起始 → 長期值）", "年", None, 4, None, "Assumed", "同 Alphabet：近四季年增在 FY2030 收斂到長期值")
-inp("g0_q", "起始年增改用最新一季（1＝是；0＝近四季）", "x", None, 0, 1, "Assumed",
-    "工作單 B 段第 3 項：近四季年增；2026Q3 曝光年增 +10%（近四季平均 +15.25%），法說未給 2027 營收展望", "Sens 用", judg=True)
+inp("conv_n", "成長率收斂年數（FY2026 起始 → 長期值）", "年", None, 4, None, "Assumed", "同 Alphabet：起始年增在 FY2030 收斂到長期值")
+inp("g0_q", "起始年增（1＝2026Q3 單季；0＝近四季）", "x", 0, 1, None, "Interested-party",
+    "2026Q3 新聞稿：廣告曝光年增 +10%、每則價格 +14%（近四季曝光平均 +15.25%）；第四季營收指引 73–76 十億美元", "v0.2.5：與 Alphabet 同一規則，起點用公司最近一季實績；代入後 Q4 26 營收落在指引區間內。v0.2.4 以前為近四季", judg=True)
 inp("gl_impr", "廣告曝光數長期年增", "%", 0.03, 0.05, 0.07, "Assumed", "判斷：DAP 年增 3%（2026Q3 新聞稿）＋使用時間與新版位（Threads、WhatsApp）", "")
 inp("gl_price", "每則廣告平均價格長期年增", "%", 0.01, 0.03, 0.05, "Assumed", "判斷：約等於名目 GDP 與廣告通膨", "")
 inp("pA", "情境 A：AI 對每則廣告價格的提升（相對 B 路徑）FY2030 達到", "%", 0.05, 0.10, 0.15, "Assumed",
@@ -289,7 +308,7 @@ inp("rl_loss26", "2026 Reality Labs 虧損（指引中點）", "US$B", 18.0, 18.
 inp("rl_loss27", "2027 Reality Labs 虧損", "US$B", 12.0, 15.0, 18.0, "Interested-party", "法說 CEO／CFO：約 15B（事實總帳 call.rlLoss2027）", "")
 inp("rl_loss32", "FY2032 Reality Labs 虧損（FY2028 起線性）", "US$B", 0.0, 5.0, 10.0, "Assumed", "法說：之後「trending towards profitability」（事實總帳 A 段報告第 5 節）", "", judg=True)
 inp("rl_da_sh", "折舊中歸 Reality Labs 的比例（基礎折舊）", "%", 0.02, 0.05, 0.08, "Assumed", "判斷：公司不揭露分部折舊", "只影響分部 EBITDA 拆分")
-inp("mb_q3", "FoA EBITDA 率起點改用 2026Q3 單季（1＝是；0＝9M26）", "x", None, 0, 1, "Assumed", "同 Alphabet 預設 9M26（最新年初至今）；兩者皆排除一次性項目", "Sens 用", judg=True)
+inp("mb_q3", "FoA EBITDA 率起點（1＝2026Q3 單季；0＝9M26）", "x", 0, 1, None, "Interested-party", "2026Q3 新聞稿分部表，排除一次性法律費用；2026 全年總費用指引 175–179 十億美元隱含 Q4 營業利益約 24.6", "v0.2.5：第三季 AI 成本已進損益，利潤率比前三季平均低；用第三季後 Q4 26 營業利益與公司指引一致。v0.2.4 以前為 9M26", judg=True)
 inp("ot_legal_q2", "一次性：2026Q2 法律費用", "US$B", None, fv("txt.legal_charge.2026q2"), None, "Verified", fs("txt.legal_charge.2026q2"), "M5 擴大（chat 端審查第 3 條）")
 inp("ot_sev_q2", "一次性：2026Q2 遣散費用", "US$B", None, fv("txt.severance.2026q2"), None, "Verified", fs("txt.severance.2026q2"), "未揭露分部；推定 FoA")
 inp("ot_legal_q3", "一次性：2026Q3 法律費用（多州檢察長協議）", "US$B", None, fv("txt.legal_charge.2026q3"), None, "Verified", fs("txt.legal_charge.2026q3"), "新聞稿未寫分部；FoA 營業利益跌幅顯示在 FoA（推論）")
@@ -369,7 +388,7 @@ r += 1
 IN.cell(r, 1, "J. 情境驅動對照（三情境並排，進主模型的加權目標價；本節只引用上方各列，修改請改上方藍字。上方「敏感度低／高」欄只用於 Sens 頁，不進目標價）").font = BOLD; r += 1
 hdr(IN, r, ["鍵", "項目", "單位", "情境 A（樂觀）", "情境 B（基準）", "情境 C（保守）", "標記", "說明"]); r += 1
 for key, item, unit, ks, fmt, note in (
-        ("scn_p", "AI 對每則廣告價格的提升 FY2030 達到（相對 B 路徑）", "%", ("pA", None, "pC"), "0.0%", "情境 B＝近四季成長收斂，不另加調整（0）"),
+        ("scn_p", "AI 對每則廣告價格的提升 FY2030 達到（相對 B 路徑）", "%", ("pA", None, "pC"), "0.0%", "情境 B＝第三季實績起收斂，不另加調整（0）"),
         ("scn_cx27", "FY2027 資本支出（含融資租賃本金）", "US$B", ("cx27_A", "cx27_B", "cx27_C"), "#,##0.0", "M6：B＝2026 指引中點 ×(1＋2026 年增率的一半)，A／C 各 ±15%"),
         ("scn_w", "情境權重", "%", ("tp_wA", "tp_wB", "tp_wC"), "0%", "[判斷] 黃底，Andy 可改")):
     IN.cell(r, 1, key); IN.cell(r, 2, item); IN.cell(r, 3, unit)
@@ -485,8 +504,8 @@ qd("g0_impr_ttm", "近四季平均：廣告曝光數年增", f"=AVERAGE(F{QR['im
 qd("g0_impr", "起始：廣告曝光數年增（g0_q＝1 時用 2026Q3）", f"=IF(g0_q=1,I{QR['impr']},g0_impr_ttm)")
 qd("g0_price", "起始：每則廣告價格年增（＝(1＋廣告金額年增) ÷ (1＋曝光年增) − 1）", f"=(1+IF(g0_q=1,g0_ads_q,g0_ads_ttm))/(1+g0_impr)-1",
    note="以金額年增反推，使曝光 × 價格＝廣告金額年增；近四季公司揭露價格年增平均 +11.0%")
-qd("g0_other", "近四季年增：Other revenue", f"=IF(g0_q=1,I{QR['other']}/E{QR['other']}-1,M{QR['other']}/N{QR['other']}-1)")
-qd("g0_rl", "近四季年增：Reality Labs 營收", f"=IF(g0_q=1,I{QR['rl']}/E{QR['rl']}-1,M{QR['rl']}/N{QR['rl']}-1)")
+qd("g0_other", "起始年增：Other revenue（g0_q＝1：2026Q3 單季；0：近四季）", f"=IF(g0_q=1,I{QR['other']}/E{QR['other']}-1,M{QR['other']}/N{QR['other']}-1)")
+qd("g0_rl", "起始年增：Reality Labs 營收（g0_q＝1：2026Q3 單季；0：近四季）", f"=IF(g0_q=1,I{QR['rl']}/E{QR['rl']}-1,M{QR['rl']}/N{QR['rl']}-1)")
 qd("ot_oi_9m", "9M26 一次性項目（營業利益內：法律 2.40＋遣散 1.18＋法律 9.89）", "=ot_legal_q2+ot_sev_q2+ot_legal_q3", "#,##0.000")
 qd("m_foa_9m", "FoA EBITDA 率（9M26；排除一次性；營業利益＋一次性＋折舊 ×(1 − RL 占比)）", f"=(L{QR['oi_foa']}+ot_oi_9m+L{QR['da']}*(1-rl_da_sh))/L{QR['foa']}")
 qd("m_foa_q3", "FoA EBITDA 率（2026Q3 單季；排除一次性）", f"=(I{QR['oi_foa']}+ot_legal_q3+I{QR['da']}*(1-rl_da_sh))/I{QR['foa']}")
@@ -501,9 +520,9 @@ def QA(k, p):
 
 # =====================================================================================================
 # Seg：營收分部（三情境）
-SG["A1"] = "Seg — 營收分部層：官方分部 Family of Apps（子列 Advertising、Other revenue）、Reality Labs。命題模組：Advertising＝廣告曝光數 × 每則廣告平均價格；情境差異只在每則價格（A：AI 提升／B：近四季成長收斂／C：提升消退）"
-SG["A2"] = "成長路徑：Q4 26 年增＝近四季年增（Q 頁），之後線性收斂到長期值（conv_n 年，FY2030 到達）。曝光與價格各自收斂；價格情境＝B 路徑 ×(1＋情境調整)，調整自 FY2026 的 0 線性到 FY2030 的 In 頁值。非 AI 資本支出＝營收 × cx_na"
-SCN = {"A": ("pA", "情境 A（AI 提高每則廣告價格）"), "B": ("0", "情境 B（近四季成長收斂；基準）"), "C": ("pC", "情境 C（AI 價格提升消退）")}
+SG["A1"] = "Seg — 營收分部層：官方分部 Family of Apps（子列 Advertising、Other revenue）、Reality Labs。命題模組：Advertising＝廣告曝光數 × 每則廣告平均價格；情境差異只在每則價格（A：AI 提升／B：第三季實績起收斂／C：提升消退）"
+SG["A2"] = "成長路徑：Q4 26 年增＝2026Q3 單季年增（Q 頁），之後線性收斂到長期值（conv_n 年，FY2030 到達）。曝光與價格各自收斂；價格情境＝B 路徑 ×(1＋情境調整)，調整自 FY2026 的 0 線性到 FY2030 的 In 頁值。非 AI 資本支出＝營收 × cx_na"
+SCN = {"A": ("pA", "情境 A（AI 提高每則廣告價格）"), "B": ("0", "情境 B（第三季實績起收斂；基準）"), "C": ("pC", "情境 C（AI 價格提升消退）")}
 SR = {s: {} for s in "ABC"}
 r = 4
 def gpath(g0, gl):
@@ -514,10 +533,10 @@ def sput(s, key, label, unit, vals, fmt="#,##0.00", note=None, **kw):
 def depf(amt, age, life, f0="phi_0"):
     a = f"({age})"
     return f"{amt}/{life}*IF({a}<0,0,IF({a}=0,{f0},IF({a}<{life},1,IF({a}={life},1-{f0},0))))"
-def dep_row(srcs, life, lag=False):
+def dep_row(srcs, life, lag=False, cip=False):
     out = {}
     for p in FC:
-        terms = [depf(a, f"{PY[p] - vy}" + ("-dep_lag" if lag else ""), life, "phi_q4" if vy == 2026 else "phi_0") for a, vy in srcs if PY[p] >= vy]   # Q4 26 批次當期 phi_q4、最後一年 1 − phi_q4；全期合計＝金額
+        terms = [depf(a, f"{PY[p] - vy}" + ("-dep_lag" if lag else ""), life, "phi_q4" if vy == 2026 else ("phi_c27" if cip and vy == 2027 else "phi_0")) for a, vy in srcs if PY[p] >= vy]   # Q4 26 批次當期 phi_q4、最後一年 1 − phi_q4；全期合計＝金額
         out[p] = "=" + "+".join(terms)
     return out
 for s in "ABC":
@@ -525,8 +544,8 @@ for s in "ABC":
     SG.cell(r, 1, title).font = BOLD; SG.cell(r, 1).fill = SUB; r += 1
     hdr(SG, r, MODEL_HDR); r += 1
     R = SR[s]
-    sput(s, "g_impr", "  廣告曝光數年增（B 路徑）", "%", gpath("g0_impr", "gl_impr"), "0.0%", "Q4 26＝近四季平均（Q 頁），FY2030 收斂到 gl_impr")
-    sput(s, "g_price", "  每則廣告價格年增（B 路徑）", "%", gpath("g0_price", "gl_price"), "0.0%", "Q4 26＝由近四季廣告金額年增反推，FY2030 收斂到 gl_price")
+    sput(s, "g_impr", "  廣告曝光數年增（B 路徑）", "%", gpath("g0_impr", "gl_impr"), "0.0%", "Q4 26＝2026Q3 單季（Q 頁），FY2030 收斂到 gl_impr")
+    sput(s, "g_price", "  每則廣告價格年增（B 路徑）", "%", gpath("g0_price", "gl_price"), "0.0%", "Q4 26＝由 2026Q3 廣告金額年增反推，FY2030 收斂到 gl_price")
     v = {"24": "=" + QA("ads", "24"), "25": "=" + QA("ads", "25"), "1H": "=" + QA("ads", "1H"),
          "2H": f"=Q!F{QR['ads']}*(1+F{R['g_impr']})*(1+F{R['g_price']})", "26": f"=E{r}+F{r}"}
     for p in ANN: v[p] = f"={COL[prevfy(p)]}{r}*(1+{COL[p]}{R['g_impr']})*(1+{COL[p]}{R['g_price']})"
@@ -693,10 +712,10 @@ for s in "ABC":
     it_src = [(f"${COL[p]}${TS['cip_itv']}", PY[p]) for p in FC]; it_g = [(f"${COL[p]}${TS['v_it']}", PY[p]) for p in FC]
     fac_src = [(f"${COL[p]}${TS['cip_facv']}", PY[p]) for p in FC]; fac_g = [(f"${COL[p]}${TS['v_fac']}", PY[p]) for p in FC]
     _m = lambda a, b: {p: a[p] + "+" + b[p][1:] for p in FC}
-    d = _m(dep_row(it_src, "life_it"), dep_row(it_g, "life_it", True)); d["26"] = f"=F{r}"; tput("da_it", "新增 AI 折舊：IT（含在建工程；成長與汰換批次 dep_lag 年後起提，基準 0）", "US$B", d, "#,##0.00")
-    d = _m(dep_row(fac_src, "life_fac"), dep_row(fac_g, "life_fac", True)); d["26"] = f"=F{r}"; tput("da_fac", "新增 AI 折舊：機房（含在建工程；同上）", "US$B", d, "#,##0.00")
+    d = _m(dep_row(it_src, "life_it", cip=True), dep_row(it_g, "life_it", True)); d["26"] = f"=F{r}"; tput("da_it", "新增 AI 折舊：IT（含在建工程；成長與汰換批次 dep_lag 年後起提，基準 0）", "US$B", d, "#,##0.00")
+    d = _m(dep_row(fac_src, "life_fac", cip=True), dep_row(fac_g, "life_fac", True)); d["26"] = f"=F{r}"; tput("da_fac", "新增 AI 折舊：機房（含在建工程；同上）", "US$B", d, "#,##0.00")
     tput("da_ai", "新增 AI 折舊合計（含在建工程轉入）", "US$B", {p: f"={COL[p]}{TS['da_it']}+{COL[p]}{TS['da_fac']}" for p in FC + ["26"]}, "#,##0.00", bold=True)
-    _d0i = _m(dep_row(it_src, "life_it"), dep_row(it_g, "life_it")); _d0f = _m(dep_row(fac_src, "life_fac"), dep_row(fac_g, "life_fac"))
+    _d0i = _m(dep_row(it_src, "life_it", cip=True), dep_row(it_g, "life_it")); _d0f = _m(dep_row(fac_src, "life_fac", cip=True), dep_row(fac_g, "life_fac"))
     tput("da_ai0", "  對照：新增 AI 折舊（dep_lag＝0；終值 NOPAT 用，使 dep_lag 只作用於明確期）", "US$B", {p: _d0i[p] + "+" + _d0f[p][1:] for p in FC}, "#,##0.00")
     TH.cell(r, 1, "E. 自用 AI 增量營運成本（相對評價日在役機隊；基準機隊成本已在 FoA 利益率內）").font = BOLD; r += 1
     SUMOP = lambda c: "+".join(f"{c}{TS['avg_' + b]}*opx_{b}" for b, _ in BK)
@@ -965,7 +984,7 @@ for s in "ABC":
 
 # =====================================================================================================
 # Val
-V["A1"] = '="Val — 目標價（股價基準日＋12 個月＝"&TEXT(tp_date,"yyyy-mm-dd")&"）＝DCF "&TEXT(w_dcf,"0%")&"＋分部加總（SOTP）"&TEXT(1-w_dcf,"0%")&"；情境權重 A "&TEXT(tp_wA,"0%")&"／B "&TEXT(tp_wB,"0%")&"／C "&TEXT(tp_wC,"0%")&"。主值＝自用 AI 讀法 2（k＝"&TEXT(k_ai,"0.00")&"），讀法 1 並列。每股為 Class C 股票股利（2027-01，1:1）前的口徑；股票股利後每股數字約 ÷ 2"'
+V["A1"] = '="Val — 目標價（股價基準日＋12 個月＝"&TEXT(tp_date,"yyyy-mm-dd")&"）＝DCF "&TEXT(w_dcf,"0%")&"＋分部加總（SOTP）"&TEXT(1-w_dcf,"0%")&"；情境權重 A "&TEXT(tp_wA,"0%")&"／B "&TEXT(tp_wB,"0%")&"／C "&TEXT(tp_wC,"0%")&"。主值＝自用 AI 讀法 2（k＝"&TEXT(k_ai,"0.00")&"），讀法 1 並列。每股為 Class C 股票股利（1:1；因訴訟暫緩）前的口徑；股票股利後每股數字約 ÷ 2"'
 V["A2"] = ("DCF：無槓桿自由現金流（NOPAT＋折舊 − 資本支出＋營運資金 − 協議付款；股權報酬不加回）以 WACC 折現到評價日 2026-09-30（期中慣例），終值＝NOPAT(FY2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)，RONIC＝WACC；"
            "以 ke 推到目標時點並扣期間股利。SOTP：目標時點 NTM EBITDA（股權報酬加回）× 數位廣告同業 NTM EV/EBITDA；讀法 2 加回自用 AI 增量營運成本並按帳面加自用 AI 新增資產")
 VR_ = {}
@@ -1061,7 +1080,7 @@ hdr(V, r, ["同業組／倍數", "倍數", "家數", "", "說明"]); r += 1
 pkeys = [f"pm_ads_{p['ticker'].lower()}" for p in PEER["peers"]]
 vput("mult_ads", "數位廣告 NTM EV/EBITDA 中位數（GOOGL、PINS、TTD、APP、RDDT、SNAP）", ["=MEDIAN(" + ",".join(pkeys) + ")", len(pkeys)], ["0.00", "0"], note="data/peers_ads_20261120.json：五家與 GOOGL 由 2026-10-07／10-08 經 11-13 換到 2026-11-20 收盤（工作單 px1113、px1120；GOOGL 市值法，其餘倍數 × 收盤比近似）")
 dn("mult_ads", f"Val!$B${VR_['mult_ads']}")
-vput("mult_x", "FoA 與 RL 採用倍數（ads_mode：0 中位數／1 GOOGL／2 Meta 自身）", ["=CHOOSE(ads_mode+1,mult_ads,pm_ads_googl,pm_meta_own)"], "0.00")
+vput("mult_x", "FoA 與 RL 採用倍數（ads_mode：1 GOOGL 本業／0 六家中位數／2 Meta 自身本業）", ["=CHOOSE(ads_mode+1,mult_ads,mult_googl_core,pm_meta_own)"], "0.00", note="v0.2.5：主值＝GOOGL 本業倍數（In 頁 C2 節）；與 Alphabet 模型同一規則，大型廣告平台互比")
 dn("mult_x", f"Val!$B${VR_['mult_x']}")
 r += 1
 hdr(V, r, ["分部（NTM EBITDA，SBC 加回）", "情境 A", "情境 B", "情境 C", "倍數與說明", "EV：A", "EV：B", "EV：C"]); r += 1
@@ -1132,7 +1151,7 @@ vput("bdist", "距最近評等邊界（百分點）／升一級所需目標價�
      note="原則第 36 條：不到 5 個百分點時 README 與橫幅寫明距離與翻轉目標價（同一套邊界，第 24 條）")
 vput("uattr", "上檔空間歸因：DCF 貢獻／Comparable（分部加總）貢獻／相對倍數調整（本模型無）", [
     f"=w_dcf*(B{VR_['tpdcf']}/px-1)", f"=(1-w_dcf)*(B{VR_['tpcomp']}/px-1)", "=0"], ["+0.0%;-0.0%", "+0.0%;-0.0%", "0.0%"],
-     note="原則第 47 條：加權上檔空間＝DCF 權重 ×(DCF ÷ 現價 − 1)＋Comparable 權重 ×(Comparable ÷ 現價 − 1)；Meta 不做相對倍數調整（Comparable＝同業中位數）")
+     note="原則第 47 條：加權上檔空間＝DCF 權重 ×(DCF ÷ 現價 − 1)＋Comparable 權重 ×(Comparable ÷ 現價 − 1)；Meta 不做相對倍數調整（Comparable＝各分部同業倍數，FoA 用 GOOGL 本業倍數）")
 vput("band", "價格帶（DCF 不如預期～順利）", [f"=D{VR_['dcf12']}", f"=B{VR_['dcf12']}"], "#,##0.00", note="B＝C 情境 DCF、C＝A 情境 DCF")
 vput("pess", "悲觀情境價（C 情境 DCF）", [f"=D{VR_['dcf12']}"], "#,##0.00", note="地圖「悲觀情境空間」＝本列 ÷ 現價 − 1")
 vput("scen", "情境目標價（A／B／C；DCF 與分部加總加權）", S3(lambda s: "=w_dcf*{0}{1}+(1-w_dcf)*{0}{2}".format(X3(s), VR_["dcf12"], VR_["sotp"])), "#,##0.00")
@@ -1207,7 +1226,7 @@ def rc2(lab, model, lo, hi, cons, note):
     RC2[lab] = r; r += 1
 RC2 = {}
 g = fv("txt.guid_q4rev.2026q3")
-rc2("2026Q4 營收", f"=PL!F{PB['rev']}", g["low"], g["high"], "=c_q4rev", "公司指引（匯率約 1% 逆風）；共識 TipRanks；本模型 Q4 年增＝近四季年增")
+rc2("2026Q4 營收", f"=PL!F{PB['rev']}", g["low"], g["high"], "=c_q4rev", "公司指引（匯率約 1% 逆風）；共識 TipRanks；本模型 Q4 年增＝2026Q3 單季年增")
 g = fv("txt.guid_exp2026.2026q3")
 rc2("2026 總費用（營收 − 財報營業利益）", f"=PL!G{PB['rev']}-PL!G{PB['oi']}", g["low"], g["high"], None, "含 Q3 法律費用 9.89")
 g = fv("txt.guid_capex2026.2026q3")
@@ -1265,7 +1284,7 @@ RC.cell(r, 1, "5b. 指引差距分解（原則第 50 條；只展示、不校準
 hdr(RC, r, ["項目", "數值", "說明"]); r += 1
 _gq = fv("txt.guid_q4rev.2026q3")
 rc3("q4g_mid", "2026Q4 營收指引中點", f"=({_gq['low']}+{_gq['high']})/2", "#,##0.00", note="公司指引（Interested-party）")
-rc3("q4g_gap", "本模型 Q4 26 營收 − 指引中點（情境 B）", f"=PL!F{PB['rev']}-B{r - 1}", "+#,##0.00;-#,##0.00", note="差距全部來自 Advertising：Q4 年增＝近四季曝光年增 × 近四季價格年增（Seg 頁 Q4 26 欄）")
+rc3("q4g_gap", "本模型 Q4 26 營收 − 指引中點（情境 B）", f"=PL!F{PB['rev']}-B{r - 1}", "+#,##0.00;-#,##0.00", note="差距全部來自 Advertising：Q4 年增＝2026Q3 單季曝光年增 × 單季價格年增（Seg 頁 Q4 26 欄）")
 rc3("q4g_px", "反解：達到指引中點所需的 Q4 每則價格年增（曝光年增照模型）", f"=(B{r - 2}-PL!F{PB['other']}-PL!F{PB['rl']})/(Q!F{QR['ads']}*(1+Seg!F{SR['B']['g_impr']}))-1", "0.0%",
     note='="模型輸出，非獨立證據；本模型 Q4 價格年增 "&TEXT(Seg!F' + str(SR['B']['g_price']) + ',"0.0%")&"、2026Q3 公司揭露 "&TEXT(Q!I' + str(QR['price']) + ',"0%")')
 r += 1
@@ -1383,9 +1402,10 @@ for p_ in PEER["peers"]:
 for g_, ts in (("平台", ["GOOGL"]), ("社群", ["PINS", "SNAP", "RDDT"]), ("ad-tech", ["TTD", "APP"])):
     RC.cell(r, 1, f"子群中位數：{g_}（{'、'.join(ts)}）"); RC.cell(r, 2, g_)
     RC.cell(r, 3, "=MEDIAN(" + ",".join(f"C{RC8[t]}" for t in ts) + ")").number_format = "0.00"; RC.cell(r, 7, "只作展示（原則第 18 條）"); RC8["m_" + g_] = r; r += 1
-RC.cell(r, 1, "全體中位數（主值採用；Val 頁 mult_ads）"); RC.cell(r, 3, "=mult_ads").number_format = "0.00"; RC8["all"] = r; r += 1
-RC.cell(r, 1, "Meta 自身（現行；只作對照）"); RC.cell(r, 3, "=pm_meta_own").number_format = "0.00"; RC.cell(r, 4, "2026-10-28")
-RC.cell(r, 5, '="現行相對倍數（Meta ÷ 全體中位數）"&TEXT(pm_meta_own/mult_ads,"0.00")&"x"'); RC8["own"] = r; r += 1
+RC.cell(r, 1, "全體中位數（v0.2.4 以前主值；現只作 Sens；Val 頁 mult_ads）"); RC.cell(r, 3, "=mult_ads").number_format = "0.00"; RC8["all"] = r; r += 1
+RC.cell(r, 1, "GOOGL 本業倍數（主值採用；扣掉 Anthropic、SpaceX 等持股）"); RC.cell(r, 3, "=mult_googl_core").number_format = "0.00"; RC.cell(r, 4, '=TEXT(px_date,"yyyy-mm-dd")'); r += 1
+RC.cell(r, 1, "Meta 自身本業（只作對照）"); RC.cell(r, 3, "=pm_meta_own").number_format = "0.00"; RC.cell(r, 4, '=TEXT(px_date,"yyyy-mm-dd")')
+RC.cell(r, 5, '="現行相對倍數（Meta 本業 ÷ GOOGL 本業）"&TEXT(pm_meta_own/mult_googl_core,"0.00")&"x"'); RC8["own"] = r; r += 1
 RC.cell(r, 1, "估值日差距"); RC.cell(r, 7, '="同業倍數原報價日 2026-10-07／10-08，已依工作單 px1113、px1120 以 2026-11-20 收盤換算（倍數 × 收盤比，GOOGL 用市值法；近似），股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"；EBITDA 共識仍為原報價日的 MarketScreener 值"'); r += 1
 RC.column_dimensions["A"].width = 70
 for c in "BCDEFG": RC.column_dimensions[c].width = 13
@@ -1395,15 +1415,15 @@ RC.column_dimensions["H"].width = 60
 # Sens
 SENS_CASES = [
     ("internal_ai_reading", "自用 AI 讀法 1（只計成本）", "lo", None, "讀法 2 → 讀法 1"),
-    ("ads_mode", f"FoA 倍數改用 GOOGL {PG['GOOGL']['ntmEvEbitda']}×", None, "hi1", f"中位數 {PEER['median']['value']}× → GOOGL {PG['GOOGL']['ntmEvEbitda']}×"),
-    ("ads_mode", f"FoA 倍數改用 Meta 自身 {PS['ntmEvEbitda']}×", None, "hi", f"中位數 {PEER['median']['value']}× → {PS['ntmEvEbitda']}×"),
+    ("ads_mode", "FoA 倍數改用六家廣告同業中位數", "lo", None, "GOOGL 本業 → 六家中位數"),
+    ("ads_mode", "FoA 倍數改用 Meta 自身本業倍數", None, "hi", "GOOGL 本業 → Meta 自身本業"),
     ("rl_mode", "Reality Labs 在分部加總以 0 計", None, "hi", "負 EBITDA × 倍數 → 0"),
     ("gl_impr", "曝光長期年增", "lo", "hi", "3%／7%"),
     ("gl_price", "每則價格長期年增", "lo", "hi", "1%／5%"),
-    ("g0_q", "起始年增改用 2026Q3 單季", None, "hi", "近四季 → 2026Q3"),
+    ("g0_q", "起始年增改用近四季", "lo", None, "2026Q3 單季 → 近四季"),
     ("pA", "情境 A 價格提升幅度", "lo", "hi", "5%／15%（只影響 A）"),
     ("pC", "情境 C 價格消退幅度", "lo", "hi", "−15%／−5%（只影響 C）"),
-    ("mb_q3", "FoA EBITDA 率改用 2026Q3 單季", None, "hi", "9M26 → 2026Q3（皆排除一次性）"),
+    ("mb_q3", "FoA EBITDA 率改用 9M26", "lo", None, "2026Q3 → 9M26（皆排除一次性）"),
     ("gl_other", "Other revenue 長期年增", "lo", "hi", "8%／25%"),
     ("rl_loss32", "FY2032 Reality Labs 虧損", "lo", "hi", "0／10"),
     ("rl_loss27", "2027 Reality Labs 虧損", "lo", "hi", "12／18"),
@@ -1530,7 +1550,8 @@ SRCS = [
     ("CoinDataFlow META", "2026-10-30", "https://coindataflow.com/en/stock/META", "Interested-party", "β（5Y Monthly）1.185"),
     ("美國財政部每日殖利率曲線（經 Alphabet v0.3.1）", "2026-10-27", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202610", "Verified", "rf 4.99%"),
     ("Wattonomics v0.3.2 快照與追公式（meta/data/wattonomics_c0_v0.3.2.json、wattonomics_trace_v0.3.2.json；wattonomics/model/20261114_Wattonomics_v0.3.2.xlsx，tools/coord/trace_wattonomics.py --player meta）", "2026-11-14", "repo 內（YinchenChang/company-models）", "Derived", "Coord 頁 F1b 追公式與 F2 C0（實績）對帳的層級側（Meta 2026 年資本支出、新增 GW、上線 GW）；本模型仍讀 v0.3 快照"),
-    ("Meta 2023Q4 財報新聞稿（8-K 附件 99.1）FY2023 欄", "2024-02-01", "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Fourth-Quarter-and-Full-Year-2023-Results-Initiates-Quarterly-Dividend/", "Verified", "PL 頁標準損益表 FY2023A 欄（營收 134.902、營業利益 46.751、淨利 39.098、EPS 14.87 等；IR 頁與 SEC EDGAR 0001326801-24-000010 各讀一次）")
+    ("Meta 2023Q4 財報新聞稿（8-K 附件 99.1）FY2023 欄", "2024-02-01", "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Fourth-Quarter-and-Full-Year-2023-Results-Initiates-Quarterly-Dividend/", "Verified", "PL 頁標準損益表 FY2023A 欄（營收 134.902、營業利益 46.751、淨利 39.098、EPS 14.87 等；IR 頁與 SEC EDGAR 0001326801-24-000010 各讀一次）"),
+    ("Meta 8-K（Class C 暫緩發行）", "2026-11-23", "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm", "Verified", "Item 8.01：德拉瓦州衡平法院訴訟（預計 2027-04-19 開庭）審理期間不發行 Class C，含原定股票股利"),
 ]
 for i, (doc, dt, url, tag, use) in enumerate(SRCS, 1):
     for j, v in enumerate((f"S{i:02d}", doc, dt, url, tag, use), 1): SO.cell(3 + i, j, v)
@@ -1551,8 +1572,8 @@ _allup = f'IF(MIN({VB("scen")},{VB("scen", "C")},{VB("scen", "D")})>px,"三種�
 _near = f'IF({VB("bdist")}<5,"；距最近評等邊界 "&TEXT({VB("bdist")},"0.0")&" 個百分點（目標價升至 "&TEXT({VB("bdist", "C")},"0.00")&" 升級、降至 "&TEXT({VB("bdist", "D")},"0.00")&" 降級）","")'
 V.cell(VR_["banner"], 2, f'="讀法 1（只計成本）目標價 "&TEXT({VB("tp_r1")},"0.00")&"（"&TEXT({VB("tp_r1", "C")},"+0.0%;-0.0%")&"，"&{VB("tp_r1", "D")}&"）；支持現價所需 k＝"&{_KT("kreq")}&"；評等翻轉 k＝"&{_KT("kflip")}&"（買進／中立邊界；主值 k＝"&TEXT(k_ai,"0.00")&"）"&{_near}')
 RD["A1"] = (f'="Meta（META）個股模型 {VER}｜build_id {BUILD_ID}｜資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"｜成品日 {VDATE}｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
-            f'&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（v0.2.4：淨現金橋計入非上市權益投資 32.62 與融資租賃 1.18、遠期出售含超額配售 6M 股（Gemini G-A01 第 18 批）；v0.2.3：只換現價與股價基準日為 2026-11-20；v0.2.2：換為 2026-11-13；v0.2.1：v0.2.0 ＋ 版面規格 v1.3 ＋ Coord 三層協調；命題模組＋官方營收分部 → 損益表）"')
-RD["A2"] = "v0.2.4 要點：依完整 10-Q（2026-09-30）、FY2025 10-K 與 2026-11-05 8-K 更正淨現金橋——非上市權益投資 32.624（衡量替代 21.077＋權益法 11.547）計入評價日與 FY2027 年底淨現金；融資租賃負債 0 → 1.184（10-K 最近揭露）；Class A 遠期出售 40M → 46M 股（超額配售全額行使）；現價仍為 2026-11-20（Meta 尚未接入每週換價）。v0.2.3 要點：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；現價 641.69（11-13）→ 560.84；股價基準日 11-13 → 11-20，目標時點隨公式 2027-11-13 → 2027-11-20；同業倍數由 11-13 依價格檔收盤比換到 11-20（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似；無未換價同業）；共識、rf、β、模型假設不變。v0.2.2 要點：現價與同業報價改 2026-11-13 收盤（工作單 px1113）；現價 605.08（11-05）→ 641.69；股價基準日 11-05 → 11-13，目標時點隨公式 2027-11-05 → 2027-11-13；同業倍數報價日 2026-10-07／10-08 依價格檔同日收盤換到 2026-11-13（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似）；共識、rf、β、模型假設不變。v0.2.1 要點：只改展示層與新增頁——個股 HTML 版面規格 v1.3（章節重排、RevDCF 反向 DCF、標準損益表）與 Coord 三層協調（讀取層級、追公式、C0 實績對帳）；數值與目標價不變。v0.2.0 要點：Tokenomics 快照 v22.0；目標時點公式化（股價基準日＋12 個月）；評價股數計入未歸屬 RSU；在建工程對應 MW 與折舊分 4 季轉入在役（J2）；自用在役容量讀 Wattonomics 上線時程（Andy 11-12 選項 a）；k 梯度、支持現價所需 k、隱含 AI 歸因比例；融資可行性檢查與期間流動性；Wattonomics 對照；build_id 與 STALE 旗標。逐項目標價歸因見 meta/docs/reports/20261111_meta_v0.2.0_驗收採用.md"
+            f'&"｜評價日 "&TEXT(val_date,"yyyy-mm-dd")&"｜目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（v0.2.5：成長與利潤率起點改用 2026Q3 實績、FoA 倍數改用 GOOGL 本業倍數；v0.2.4：淨現金橋計入非上市權益投資 32.62 與融資租賃 1.18、遠期出售含超額配售 6M 股（Gemini G-A01 第 18 批）；v0.2.3：只換現價與股價基準日為 2026-11-20；v0.2.2：換為 2026-11-13；v0.2.1：v0.2.0 ＋ 版面規格 v1.3 ＋ Coord 三層協調；命題模組＋官方營收分部 → 損益表）"')
+RD["A2"] = "v0.2.5 要點：起始年增與 FoA 利益率改用公司第三季實績（代入後 Q4 26 與公司營收、費用指引一致）；FoA 倍數由六家中位數改為 GOOGL 扣掉 Anthropic、SpaceX 等持股後的本業倍數，與 Alphabet 模型同一規則；修正 2027 年轉入在建工程的當期折舊比例。1:1 Class C 股票股利原訂 2027-01-19 生效後配發；公司 2026-11-23 的 8-K 說明，德拉瓦州股東訴訟（預計 2027-04-19 開庭）審理期間暫不發行，所以 1 月不會除權。恢復配發、除權時，股價、股數、目標價要一起調整。v0.2.4 要點：依完整 10-Q（2026-09-30）、FY2025 10-K 與 2026-11-05 8-K 更正淨現金橋——非上市權益投資 32.624（衡量替代 21.077＋權益法 11.547）計入評價日與 FY2027 年底淨現金；融資租賃負債 0 → 1.184（10-K 最近揭露）；Class A 遠期出售 40M → 46M 股（超額配售全額行使）；2026-12-21 起接入每週換價。v0.2.3 要點：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；現價 641.69（11-13）→ 560.84；股價基準日 11-13 → 11-20，目標時點隨公式 2027-11-13 → 2027-11-20；同業倍數由 11-13 依價格檔收盤比換到 11-20（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似；無未換價同業）；共識、rf、β、模型假設不變。v0.2.2 要點：現價與同業報價改 2026-11-13 收盤（工作單 px1113）；現價 605.08（11-05）→ 641.69；股價基準日 11-05 → 11-13，目標時點隨公式 2027-11-05 → 2027-11-13；同業倍數報價日 2026-10-07／10-08 依價格檔同日收盤換到 2026-11-13（GOOGL 與 Meta 自身市值法，其餘倍數 × 收盤比，近似）；共識、rf、β、模型假設不變。v0.2.1 要點：只改展示層與新增頁——個股 HTML 版面規格 v1.3（章節重排、RevDCF 反向 DCF、標準損益表）與 Coord 三層協調（讀取層級、追公式、C0 實績對帳）；數值與目標價不變。v0.2.0 要點：Tokenomics 快照 v22.0；目標時點公式化（股價基準日＋12 個月）；評價股數計入未歸屬 RSU；在建工程對應 MW 與折舊分 4 季轉入在役（J2）；自用在役容量讀 Wattonomics 上線時程（Andy 11-12 選項 a）；k 梯度、支持現價所需 k、隱含 AI 歸因比例；融資可行性檢查與期間流動性；Wattonomics 對照；build_id 與 STALE 旗標。逐項目標價歸因見 meta/docs/reports/20261111_meta_v0.2.0_驗收採用.md"
 RD["A3"] = f'="命題：Meta 的 AI 資本支出（2026 指引 "&TEXT(Recon!C{RC2["2026 資本支出（含融資租賃本金）"]}*10,"#,##0")&"–"&TEXT(Recon!D{RC2["2026 資本支出（含融資租賃本金）"]}*10,"#,##0")&" 億美元，含融資租賃本金）能否由廣告現金流支撐，且自用算力（GPU＋自研 MTIA）是否帶來足以回本的廣告變現提升。"'
 RD["A4"] = "核心問題：FY2028 AI 增量營業利益（讀法 2：自用 AI 影子效益＝自用增量在役 MW × Tokenomics 每 MW 持有成本 × k）能否覆蓋 AI 資本支出的資金成本；收支關卡＝FY2026–FY2030 自由現金流扣股利合計，旁列期間流動性。"
 RD["A5"] = (f'="投資建議："&{VB("rec")}&"——在自用 AI 採讀法 2（k＝"&TEXT(k_ai,"0.00")&"：自用 AI 報酬剛好等於資金成本，這是假設，不是可觀察現金流）的基準假設下；加權目標價 US$"&TEXT({VB("tp")},"0.00")&"，上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")'
@@ -1568,10 +1589,10 @@ r = 10
 RD.cell(r, 1, "驅動 → 推導對照表（每頁輸入、推導量、因果方向）").font = BOLD; r += 1
 hdr(RD, r, ["頁", "輸入（In 頁鍵）", "推導量", "因果方向"]); r += 1
 DRV = [("Thesis", "capex_g、cx27_A／B／C、cx_na、selfb、a28、cip_0、cip_ai、cip_q、bd_delay、ec_press、k_ai、Tokenomics IF_CapexIT／Facility／OpexGW／HoldEcon", "在役 MW、支出口徑 MW、AI 資本支出、新增 AI 折舊、自用 AI 增量營運成本、影子效益", "資本支出 → MW（C10）→ 折舊與營運成本 → FoA 營業利益；在建工程分 cip_q 季轉在役；MW → 影子效益（讀法 2，× k）"),
-       ("Seg", "近四季年增（Q 頁）、gl_impr、gl_price、pA／pC、gl_other、gl_rl、conv_n", "Advertising（曝光 × 價格）、Other revenue、FoA、RL、合併營收；非 AI 資本支出與折舊", "近四季年增 → 長期值；Advertising＝B 路徑 ×(1＋價格情境調整)"),
+       ("Seg", "2026Q3 單季年增（Q 頁）、gl_impr、gl_price、pA／pC、gl_other、gl_rl、conv_n", "Advertising（曝光 × 價格）、Other revenue、FoA、RL、合併營收；非 AI 資本支出與折舊", "起始年增 → 長期值；Advertising＝B 路徑 ×(1＋價格情境調整)"),
        ("PL", "m_foa（Q 頁）、inc_m、rl_loss26／27／32、rl_da_sh、tax、一次性項目", "分部 EBITDA、分部營業利益、合併營業利益、EPS（財報／排除一次性／評價口徑）", "分部營收 → EBITDA − 折舊 → 營業利益 → 業外、稅 → EPS"),
        ("CF", "sbc_r、wc_k、ag_pay、dps、dps_g、bb_t、min_cash、r_cash、r_debt、mcps、fwd_cash、lev_max、icr_min", "自由現金流、股利、回購、新債、淨現金、收支關卡、期間流動性與融資可行性檢查", "淨利＋折舊 − 協議付款 − 資本支出 → 自由現金流 → 股利 → 回購／舉債 → 槓桿與保障倍數 WARN"),
-       ("Val", "rf、beta、erp、kd_sp、g_tv、ronic_sp、同業倍數、ads_mode、rl_mode、tp_w*、w_dcf、rsu_unv、dil_inc、px_date", "DCF、分部加總、目標價、上檔空間、投資建議、讀法 2 依賴占比", "無槓桿 FCF 折現＋分部 EBITDA × 倍數 → 情境加權 → 加權"),
+       ("Val", "rf、beta、erp、kd_sp、g_tv、ronic_sp、GOOGL 本業倍數、ads_mode、rl_mode、tp_w*、w_dcf、rsu_unv、dil_inc、px_date", "DCF、分部加總、目標價、上檔空間、投資建議、讀法 2 依賴占比", "無槓桿 FCF 折現＋分部 EBITDA × 倍數 → 情境加權 → 加權"),
        ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、評等", "一次改一個輸入、整本重算")]
 for row in DRV:
     for j, v in enumerate(row, 1): RD.cell(r, j, v)
@@ -1611,7 +1632,7 @@ for row in (("AI 資本支出屬防守性必要支出：影子效益含避免營
     r += 1
 r += 1
 RD.cell(r, 1, "工作表：README → In → Q → Thesis → Seg → PL → CF → Val → RevDCF → Recon → Coord → Sens → Sources。藍字＝輸入、黑字＝公式；黃底＝判斷題。建置：bash meta/make_v02.sh").font = BOLD; r += 1
-RD.cell(r, 1, "數字標記：Verified（公司正式財報或申報文件）／Interested-party（公司指引、賣方、第三方網站）／Analogy／Assumed（給區間）／Derived（換算）。每股數字為 Class C 股票股利（2027-01 下旬，1:1）前的口徑。"); r += 1
+RD.cell(r, 1, "數字標記：Verified（公司正式財報或申報文件）／Interested-party（公司指引、賣方、第三方網站）／Analogy／Assumed（給區間）／Derived（換算）。每股數字為 Class C 股票股利（1:1；原訂 2027-01，因德拉瓦州訴訟暫緩，8-K 2026-11-23）前的口徑。"); r += 1
 RD.cell(r, 1, "模型狀態（README、Sens、HTML 三處 build_id 相同；Sens 頁比對輸入指紋）").font = BOLD; r += 1
 RD.cell(r, 1, f'="build_id "&Sens!D{SE_BID}&"；模型狀態 "&Sens!D{SE_STATUS}&"（Sens、k 梯度與 HTML 為建置快照：只在 Excel 改 In 頁而未重跑 bash meta/make_v02.sh 時顯示 STALE）"'); r += 2
 RD.cell(r, 1, "展示層：命題摘要、命題分項與白話重點（HTML 用）").font = BOLD; r += 1

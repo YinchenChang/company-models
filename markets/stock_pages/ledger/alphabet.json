@@ -2,43 +2,43 @@
  {
   "page": "Alphabet",
   "fig": "橫幅",
-  "label": "現價（模型用）",
-  "value": 282.48999,
+  "label": "現價",
+  "value": 289.420013,
   "source": "Val!B9"
  },
  {
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "現價日",
-  "value": "現價（2026-12-18 收盤）",
+  "value": "現價（2026-12-23 收盤）",
   "source": "Val!A9"
  },
  {
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "GOOGL 最新收盤",
-  "value": 282.48999,
+  "value": 289.420013,
   "source": "markets/prices/closes_latest.csv GOOGL"
  },
  {
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 253.970686403278,
+  "value": 258.868668792267,
   "source": "Val!B8"
  },
  {
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "現金流折現目標價",
-  "value": 189.191587615958,
+  "value": 195.501373090983,
   "source": "Val!B6"
  },
  {
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "分部加總目標價",
-  "value": 318.749785190599,
+  "value": 322.235964493552,
   "source": "Val!B7"
  },
  {
@@ -52,7 +52,7 @@
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "上檔（對模型用現價）",
-  "value": -0.10095686433604956,
+  "value": -0.1055605792116836,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
@@ -66,91 +66,91 @@
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "Alphabet（GOOGL）個股模型 v0.3.13（2026-12-06；v0.3.13 依 10-Q 更正淨現金橋：權益法及其他投資 7.061 計入、融資租賃到期表改 9 月底、分部加總不再重複扣除已付租賃本金〔Gemini G-A01 第 18 批〕；v0.3.12：v0.3.12 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.11 只換現價與同業報價為 2026-11-20 收盤 265.29〔工作單 px1120〕，其餘輸入不變；v0.3.10 只換現價為 2026-11-13 收盤 295.77〔工作單 px1113〕；v0.3.9 版面 v1.3＋RevDCF 頁＋Coord 頁〔三層協調〕，數值不變；v0.3.8 只換現價為 2026-11-05 收盤 282.57，目標價不變；v0.3.7 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；v0.3.6：2026Q3 季度滾動＋10-Q 補入＋Tokenomics v21.10；外部稽核優化 W3-5〔2026-11-23〕換 Tokenomics v22.0 快照，基準數值不變）— 命題模組＋官方營收分部 → 損益表",
+  "value": "Alphabet（GOOGL）個股模型 v0.3.14（2026-12-25；v0.3.14 依公司第三季實績修正起點：Anthropic 與 SpaceX 持股改用市價、Google Services 成長與兩個分部利益率用 2026Q3 單季、評價日折舊用 2026Q3 × 4、廣告倍數改為大型廣告平台互比〔本業倍數〕、目標時點改為股價基準日＋12 個月；v0.3.13 依 10-Q 更正淨現金橋：權益法及其他投資 7.061 計入、融資租賃到期表改 9 月底、分部加總不再重複扣除已付租賃本金〔Gemini G-A01 第 18 批〕；v0.3.12：v0.3.12 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.11 只換現價與同業報價為 2026-11-20 收盤 265.29〔工作單 px1120〕，其餘輸入不變；v0.3.10 只換現價為 2026-11-13 收盤 295.77〔工作單 px1113〕；v0.3.9 版面 v1.3＋RevDCF 頁＋Coord 頁〔三層協調〕，數值不變；v0.3.8 只換現價為 2026-11-05 收盤 282.57，目標價不變；v0.3.7 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；v0.3.6：2026Q3 季度滾動＋10-Q 補入＋Tokenomics v21.10；外部稽核優化 W3-5〔2026-11-23〕換 Tokenomics v22.0 快照，基準數值不變）— 命題模組＋官方營收分部 → 損益表",
   "source": "README!A1"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "情境目標價 樂觀",
-  "value": 277.523994921363,
+  "value": 281.504940233558,
   "source": "Val!B17"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "情境目標價 基準",
-  "value": 258.092242026453,
+  "value": 262.828150835148,
   "source": "Val!C17"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "情境目標價 保守",
-  "value": 222.174266638844,
+  "value": 228.313433265215,
   "source": "Val!D17"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 樂觀",
-  "value": 218.907075134318,
+  "value": 223.647688692975,
   "source": "Val!B109"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 基準",
-  "value": 194.219273758035,
+  "value": 200.264014093699,
   "source": "Val!C109"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "現金流折現每股（目標時點） 保守",
-  "value": 149.420727813443,
+  "value": 157.829775483557,
   "source": "Val!D109"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "分部加總每股 樂觀",
-  "value": 336.140914708407,
+  "value": 339.362191774141,
   "source": "Val!B153"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "分部加總每股 基準",
-  "value": 321.965210294872,
+  "value": 325.392287576596,
   "source": "Val!C153"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "分部加總每股 保守",
-  "value": 294.927805464244,
+  "value": 298.797091046873,
   "source": "Val!D153"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "永續價值占企業價值 樂觀",
-  "value": 0.772923675161486,
+  "value": 0.77856951468605,
   "source": "Val!B19"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "永續價值占企業價值 基準",
-  "value": 0.786827711283122,
+  "value": 0.793432895353782,
   "source": "Val!C19"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "永續價值占企業價值 保守",
-  "value": 0.827375694643139,
+  "value": 0.836783716045276,
   "source": "Val!D19"
  },
  {
@@ -192,126 +192,126 @@
   "page": "Alphabet",
   "fig": "圖8",
   "label": "五年自由現金流扣股利 樂觀",
-  "value": 75.5815155241593,
+  "value": 26.4964647607058,
   "source": "CF!B6"
  },
  {
   "page": "Alphabet",
   "fig": "圖8",
   "label": "五年自由現金流扣股利 基準",
-  "value": -2.8145721610275,
+  "value": -47.0311808113397,
   "source": "CF!C6"
  },
  {
   "page": "Alphabet",
   "fig": "圖8",
   "label": "五年自由現金流扣股利 保守",
-  "value": -147.929048202137,
+  "value": -182.859708586051,
   "source": "CF!D6"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "自用 AI 只計成本的加權目標價",
-  "value": 184.122048333315,
+  "value": 187.850847291072,
   "source": "Val!B21"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "敏感度：量：AI 容量新增速度低案 的加權目標價",
-  "value": 254.815632385917,
+  "value": 259.512686480031,
   "source": "Sens!D7"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "敏感度：量：AI 容量新增速度高案 的加權目標價",
-  "value": 250.441617276181,
+  "value": 255.503551824465,
   "source": "Sens!D8"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "敏感度：折現率低案 的加權目標價",
-  "value": 266.619278736767,
-  "source": "Sens!D34"
+  "value": 270.926441052235,
+  "source": "Sens!D36"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "敏感度：折現率高案 的加權目標價",
-  "value": 243.603300402778,
-  "source": "Sens!D35"
+  "value": 248.985253853121,
+  "source": "Sens!D37"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.10095686433604956,
+  "value": -0.1055605792116836,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "只看樂觀情境 上檔",
-  "value": -0.017579366541932928,
+  "value": -0.027348049239573458,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "只看保守情境 上檔",
-  "value": -0.21351455094446348,
+  "value": -0.21113460365570846,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "量：AI 容量新增速度低案 上檔",
-  "value": -0.09796579912117587,
+  "value": -0.10333537826207273,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "量：AI 容量新增速度高案 上檔",
-  "value": -0.11344958709446296,
+  "value": -0.11718768451418382,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "折現率低案 上檔",
-  "value": -0.056181499610775565,
+  "value": -0.06389873235119015,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "折現率高案 上檔",
-  "value": -0.13765687625682588,
+  "value": -0.13970961692576167,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "自用 AI 只計成本、不計價值 上檔",
-  "value": -0.3482174418523112,
+  "value": -0.350940367447665,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "只看現金流折現 上檔",
-  "value": -0.33027153416672206,
+  "value": -0.3245063772041811,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖1",
   "label": "只看分部加總 上檔",
-  "value": 0.12835780549462683,
+  "value": 0.11338521878081731,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
@@ -325,35 +325,35 @@
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2026（情境 A）",
-  "value": 18.9485745858775,
+  "value": 19.0231919853804,
   "source": "PL!G65"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2027（情境 A）",
-  "value": 11.3314753823108,
+  "value": 10.7214182939371,
   "source": "PL!H65"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2028（情境 A）",
-  "value": 11.948640995327,
+  "value": 10.7641229149716,
   "source": "PL!I65"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2029（情境 A）",
-  "value": 12.8686193297474,
+  "value": 11.4867910171278,
   "source": "PL!J65"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2030（情境 A）",
-  "value": 13.7548752865493,
+  "value": 12.2436024650893,
   "source": "PL!K65"
  },
  {
@@ -367,35 +367,35 @@
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2026（情境 B）",
-  "value": 18.9485745858775,
+  "value": 19.0231919853804,
   "source": "PL!G124"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2027（情境 B）",
-  "value": 10.8536837611461,
+  "value": 10.2637998099689,
   "source": "PL!H124"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2028（情境 B）",
-  "value": 10.8639765907567,
+  "value": 9.74674328336432,
   "source": "PL!I124"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2029（情境 B）",
-  "value": 11.0590627405137,
+  "value": 9.79831801805161,
   "source": "PL!J124"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2030（情境 B）",
-  "value": 11.1311820984273,
+  "value": 9.79711620645999,
   "source": "PL!K124"
  },
  {
@@ -409,35 +409,35 @@
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2026（情境 C）",
-  "value": 18.9485745858775,
+  "value": 19.0231919853804,
   "source": "PL!G183"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2027（情境 C）",
-  "value": 9.92179266532074,
+  "value": 9.37125466768402,
   "source": "PL!H183"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2028（情境 C）",
-  "value": 8.80652420596623,
+  "value": 7.81153892073394,
   "source": "PL!I183"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2029（情境 C）",
-  "value": 7.68716740386683,
+  "value": 6.6562310526878,
   "source": "PL!J183"
  },
  {
   "page": "Alphabet",
   "fig": "圖5",
   "label": "每股盈餘 FY2030（情境 C）",
-  "value": 6.39335493736912,
+  "value": 5.37820715789634,
   "source": "PL!K183"
  },
  {
@@ -451,35 +451,35 @@
   "page": "Alphabet",
   "fig": "圖6",
   "label": "合併營收 FY2026（情境 B）",
-  "value": 502.873452394731,
+  "value": 498.222324400472,
   "source": "PL!G83"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "合併營收 FY2027（情境 B）",
-  "value": 631.20297365841,
+  "value": 616.50033557906,
   "source": "PL!H83"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "合併營收 FY2028（情境 B）",
-  "value": 756.240116300531,
+  "value": 732.70321340034,
   "source": "PL!I83"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "合併營收 FY2029（情境 B）",
-  "value": 868.284053543359,
+  "value": 838.37773996398,
   "source": "PL!J83"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "合併營收 FY2030（情境 B）",
-  "value": 944.172061019383,
+  "value": 911.660539924239,
   "source": "PL!K83"
  },
  {
@@ -493,35 +493,35 @@
   "page": "Alphabet",
   "fig": "圖6",
   "label": "搜尋與其他 FY2026（情境 B）",
-  "value": 260.220130811674,
+  "value": 256.079315329167,
   "source": "PL!G72"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "搜尋與其他 FY2027（情境 B）",
-  "value": 296.760643624354,
+  "value": 284.230927921541,
   "source": "PL!H72"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "搜尋與其他 FY2028（情境 B）",
-  "value": 332.455319505998,
+  "value": 312.641358526583,
   "source": "PL!I72"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "搜尋與其他 FY2029（情境 B）",
-  "value": 365.747566417523,
+  "value": 340.772116873108,
   "source": "PL!J72"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "搜尋與其他 FY2030（情境 B）",
-  "value": 395.007371730925,
+  "value": 368.033886222956,
   "source": "PL!K72"
  },
  {
@@ -535,35 +535,35 @@
   "page": "Alphabet",
   "fig": "圖6",
   "label": "YouTube 廣告 FY2026（情境 B）",
-  "value": 44.7024479560027,
+  "value": 44.5774413799825,
   "source": "PL!G73"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "YouTube 廣告 FY2027（情境 B）",
-  "value": 49.0556486301965,
+  "value": 48.5513110982455,
   "source": "PL!H73"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "YouTube 廣告 FY2028（情境 B）",
-  "value": 53.5485477838786,
+  "value": 52.7314270983073,
   "source": "PL!I73"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "YouTube 廣告 FY2029（情境 B）",
-  "value": 58.1426866566148,
+  "value": 57.1106896376401,
   "source": "PL!J73"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "YouTube 廣告 FY2030（情境 B）",
-  "value": 62.7941015891439,
+  "value": 61.6795448086513,
   "source": "PL!K73"
  },
  {
@@ -577,35 +577,35 @@
   "page": "Alphabet",
   "fig": "圖6",
   "label": "聯播網 FY2026（情境 B）",
-  "value": 29.4625448893643,
+  "value": 29.6645099265706,
   "source": "PL!G74"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "聯播網 FY2027（情境 B）",
-  "value": 29.1959166378503,
+  "value": 29.9700697072257,
   "source": "PL!H74"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "聯播網 FY2028（情境 B）",
-  "value": 29.0197730803554,
+  "value": 30.1758745100833,
   "source": "PL!I74"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "聯播網 FY2029（情境 B）",
-  "value": 28.9322326525025,
+  "value": 30.2794835434501,
   "source": "PL!J74"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "聯播網 FY2030（情境 B）",
-  "value": 28.9322326525025,
+  "value": 30.2794835434501,
   "source": "PL!K74"
  },
  {
@@ -619,35 +619,35 @@
   "page": "Alphabet",
   "fig": "圖6",
   "label": "訂閱、平台與裝置 FY2026（情境 B）",
-  "value": 55.2483875230552,
+  "value": 54.6611165501165,
   "source": "PL!G75"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "訂閱、平台與裝置 FY2027（情境 B）",
-  "value": 62.9936216261504,
+  "value": 60.5508837121891,
   "source": "PL!H75"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "訂閱、平台與裝置 FY2028（情境 B）",
-  "value": 70.9807645048962,
+  "value": 66.9188418399629,
   "source": "PL!I75"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "訂閱、平台與裝置 FY2029（情境 B）",
-  "value": 79.0297306046472,
+  "value": 73.7836126977104,
   "source": "PL!J75"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "訂閱、平台與裝置 FY2030（情境 B）",
-  "value": 86.9327036651119,
+  "value": 81.1619739674815,
   "source": "PL!K75"
  },
  {
@@ -759,35 +759,35 @@
   "page": "Alphabet",
   "fig": "圖6",
   "label": "其他 FY2026（基準）",
-  "value": 1.6649999999993952,
+  "value": 1.6650000000000205,
   "source": "本頁計算：合併營收 − 已列各項"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "其他 FY2027（基準）",
-  "value": 1.599999999999568,
+  "value": 1.5999999999994543,
   "source": "本頁計算：合併營收 − 已列各項"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "其他 FY2028（基準）",
-  "value": 1.799999999999045,
+  "value": 1.7999999999997272,
   "source": "本頁計算：合併營收 − 已列各項"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "其他 FY2029（基準）",
-  "value": 2.0000000000001137,
+  "value": 2.0,
   "source": "本頁計算：合併營收 − 已列各項"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "其他 FY2030（基準）",
-  "value": 2.1999999999995907,
+  "value": 2.199999999999932,
   "source": "本頁計算：合併營收 − 已列各項"
  },
  {
@@ -801,35 +801,35 @@
   "page": "Alphabet",
   "fig": "圖7",
   "label": "營運現金流 FY2026（情境 B）",
-  "value": 188.491510550905,
+  "value": 185.311568528026,
   "source": "CF!G50"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "營運現金流 FY2027（情境 B）",
-  "value": 243.316185495775,
+  "value": 234.80602112142,
   "source": "CF!H50"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "營運現金流 FY2028（情境 B）",
-  "value": 290.386307995653,
+  "value": 279.667055327006,
   "source": "CF!I50"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "營運現金流 FY2029（情境 B）",
-  "value": 339.030874381552,
+  "value": 325.805990224256,
   "source": "CF!J50"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "營運現金流 FY2030（情境 B）",
-  "value": 376.973578498456,
+  "value": 362.352174244198,
   "source": "CF!K50"
  },
  {
@@ -850,28 +850,28 @@
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 FY2027（情境 B）",
-  "value": 290.365139656517,
+  "value": 289.482981371756,
   "source": "CF!H53"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 FY2028（情境 B）",
-  "value": 317.398835385521,
+  "value": 315.98662121151,
   "source": "CF!I53"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 FY2029（情境 B）",
-  "value": 292.560872189637,
+  "value": 290.766493374874,
   "source": "CF!J53"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 FY2030（情境 B）",
-  "value": 271.669536929429,
+  "value": 269.71884566372,
   "source": "CF!K53"
  },
  {
@@ -885,70 +885,70 @@
   "page": "Alphabet",
   "fig": "圖7",
   "label": "自由現金流扣股利 FY2026（情境 B）",
-  "value": -25.485169449095,
+  "value": -28.6651114719741,
   "source": "CF!G58"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "自由現金流扣股利 FY2027（情境 B）",
-  "value": -60.2427560207419,
+  "value": -67.8707621103363,
   "source": "CF!H58"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "自由現金流扣股利 FY2028（情境 B）",
-  "value": -40.845236348879,
+  "value": -50.1522748435144,
   "source": "CF!I58"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "自由現金流扣股利 FY2029（情境 B）",
-  "value": 32.5246593408842,
+  "value": 21.0941539983512,
   "source": "CF!J58"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "自由現金流扣股利 FY2030（情境 B）",
-  "value": 91.2339303168041,
+  "value": 78.5628136161339,
   "source": "CF!K58"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "雲端的 AI占營收 FY2026",
-  "value": 0.038119353408939176,
+  "value": 0.03847521460399244,
   "source": "本頁計算：該列 ÷ 合併營收"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "雲端的 AI占營收 FY2027",
-  "value": 0.058009547550398076,
+  "value": 0.05939299105165627,
   "source": "本頁計算：該列 ÷ 合併營收"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "雲端的 AI占營收 FY2028",
-  "value": 0.07576318566227266,
+  "value": 0.07819695517730783,
   "source": "本頁計算：該列 ÷ 合併營收"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "雲端的 AI占營收 FY2029",
-  "value": 0.0877356581550513,
+  "value": 0.09086533345510267,
   "source": "本頁計算：該列 ÷ 合併營收"
  },
  {
   "page": "Alphabet",
   "fig": "圖6",
   "label": "雲端的 AI占營收 FY2030",
-  "value": 0.09578031553956519,
+  "value": 0.09919602085178908,
   "source": "本頁計算：該列 ÷ 合併營收"
  },
  {
@@ -962,43 +962,155 @@
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 ÷ 營運現金流 FY2026",
-  "value": 1.0610557441842292,
+  "value": 1.0792634350280867,
   "source": "本頁計算：CF 資本支出 ÷ 營運現金流"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 ÷ 營運現金流 FY2027",
-  "value": 1.1933654929896103,
+  "value": 1.2328601284975658,
   "source": "本頁計算：CF 資本支出 ÷ 營運現金流"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 ÷ 營運現金流 FY2028",
-  "value": 1.0930227309142702,
+  "value": 1.1298671587972229,
   "source": "本頁計算：CF 資本支出 ÷ 營運現金流"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 ÷ 營運現金流 FY2029",
-  "value": 0.8629328308913342,
+  "value": 0.8924528771700487,
   "source": "本頁計算：CF 資本支出 ÷ 營運現金流"
  },
  {
   "page": "Alphabet",
   "fig": "圖7",
   "label": "資本支出 ÷ 營運現金流 FY2030",
-  "value": 0.720659357643925,
+  "value": 0.7443555326425332,
   "source": "本頁計算：CF 資本支出 ÷ 營運現金流"
  },
  {
   "page": "Alphabet",
   "fig": "表1",
   "label": "現價 ÷ FY2027 每股盈餘（基準）",
-  "value": 26.027107129401966,
+  "value": 28.1981350336642,
   "source": "本頁計算：現價 ÷ PL 情境 B 每股盈餘"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "Google 持有 Anthropic 股數（十億股）",
+  "value": 1.774959745,
+  "source": "In!E18"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "Anthropic 股價",
+  "value": 152.910004,
+  "source": "In!E17"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "本系列 Anthropic 模型目標價",
+  "value": 91.0585,
+  "source": "In!D17"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "Anthropic 持股市值",
+  "value": 271.409101707789,
+  "source": "本頁計算：股數 × 股價"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "流通股數",
+  "value": 12.294,
+  "source": "In!E7"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "轉換股數",
+  "value": 0.0546,
+  "source": "In!E10"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "Alphabet 約當股數（十億股）",
+  "value": 12.348600000000001,
+  "source": "本頁計算：流通股＋轉換股"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "Anthropic 改用本系列目標價時的加權目標價",
+  "value": 249.49560723938,
+  "source": "Val!B160"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "折舊合計 FY2026（基準）",
+  "value": 31.9675351032383,
+  "source": "PL!G103"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "折舊合計 FY2027（基準）",
+  "value": 64.400183624664,
+  "source": "PL!H103"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "折舊合計 FY2028（基準）",
+  "value": 107.248106949353,
+  "source": "PL!I103"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "2026 年每股盈餘（不含權益證券損益）",
+  "value": 10.8801962687875,
+  "source": "PL!G125"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "2027 年每股盈餘（不含權益證券損益）",
+  "value": 10.2637998099689,
+  "source": "PL!H125"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "搜尋與 YouTube 採用倍數（META 本業）",
+  "value": 10.2279542507247,
+  "source": "Val!B128"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "六家廣告同業中位數",
+  "value": 9.12921115285483,
+  "source": "Val!B125"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "重點",
+  "label": "Anthropic 持股每股價值",
+  "value": 21.97893702183154,
+  "source": "本頁計算：持股市值 ÷ 約當股數"
  },
  {
   "page": "Alphabet",
@@ -1018,847 +1130,896 @@
   "page": "Alphabet",
   "fig": "圖2",
   "label": "共識目標價 ÷ 模型",
-  "value": 1.6896438170766048,
+  "value": 1.6576745343576271,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "情境目標價相對現價 樂觀",
-  "value": -0.017579366541932928,
+  "value": -0.027348049239573458,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "情境目標價相對現價 基準",
-  "value": -0.08636676992889902,
+  "value": -0.09187983197572447,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "表2",
   "label": "情境目標價相對現價 保守",
-  "value": -0.21351455094446348,
+  "value": -0.21113460365570846,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "自用 AI 讀法 1（只計成本；C16） 低",
-  "value": -0.275026378276787,
+  "value": -0.27433919227276,
   "source": "Sens!E4"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "對外比例（C23） 低",
-  "value": 0.0679478450500857,
+  "value": 0.0669269169181792,
   "source": "Sens!E5"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "對外比例（C23） 高",
-  "value": -0.0578124742362024,
+  "value": -0.0555672792143819,
   "source": "Sens!E6"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "AI MW 新增速度 低",
-  "value": 0.00332694294213609,
+  "value": 0.00248781627675654,
   "source": "Sens!E7"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "AI MW 新增速度 高",
-  "value": -0.0138955766001017,
+  "value": -0.0129993211751038,
   "source": "Sens!E8"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "C10 校準視窗改用下半年（Q4 公式 × 2＝指引 − 上半年） 高",
-  "value": 0.00149620217043656,
+  "value": 0.00111676863376897,
   "source": "Sens!E9"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "C10 指引取區間兩端（195／205） 低",
-  "value": 0.00258299591435196,
+  "value": 0.00243500827248244,
   "source": "Sens!E10"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "C10 指引取區間兩端（195／205） 高",
-  "value": -0.00252249166034424,
+  "value": -0.00215635042151896,
   "source": "Sens!E11"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "k：長約價格（低＝判斷倍數 0.60） 低",
-  "value": -0.00629179420972559,
+  "value": -0.00675256580365857,
   "source": "Sens!E12"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "k：現貨價格（高＝GCP 牌價） 高",
-  "value": 0.0366965076915133,
+  "value": 0.0398942339225303,
   "source": "Sens!E13"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "TPU 係數（收入與資本支出雙邊；Tokenomics 低端／舊 C2 口徑） 低",
-  "value": 0.0010134232149972,
+  "value": 0.000638495670769457,
   "source": "Sens!E14"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "TPU 係數（收入與資本支出雙邊；Tokenomics 低端／舊 C2 口徑） 高",
-  "value": -0.00871461406261964,
+  "value": -0.00639702264826481,
   "source": "Sens!E15"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "TPU 收入係數改用產出比（資本支出仍用持有比） 低",
-  "value": -0.010313833339832,
+  "value": -0.0105198310577886,
   "source": "Sens!E16"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "評價日在建工程 低",
-  "value": -0.000485829865389364,
+  "value": -3.25921032802157e-05,
   "source": "Sens!E17"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "評價日在建工程 高",
-  "value": 0.000318679814623524,
+  "value": 2.13787709866242e-05,
   "source": "Sens!E18"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "Alphabet 層級未分攤費用率 低",
-  "value": 0.0314914674762781,
+  "value": 0.0299309030257477,
   "source": "Sens!E19"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "Alphabet 層級未分攤費用率 高",
-  "value": -0.0134578920838797,
+  "value": -0.0127759571689506,
   "source": "Sens!E20"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "AI IT 折舊年限 低",
-  "value": -0.0011836703928807,
+  "value": -0.001910115744996,
   "source": "Sens!E21"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "AI IT 折舊年限 高",
-  "value": 0.0154244751986947,
+  "value": 0.0192376518218278,
   "source": "Sens!E22"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "Search 情境 C 分流幅度 低",
-  "value": 0.0114633084940399,
+  "value": 0.0108061327811884,
   "source": "Sens!E23"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "Search 情境 C 分流幅度 高",
-  "value": -0.0114633084940412,
+  "value": -0.0107838956409648,
   "source": "Sens!E24"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "Search 長期成長 低",
-  "value": -0.0253023813402712,
+  "value": -0.0231292484485404,
   "source": "Sens!E25"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "Search 長期成長 高",
-  "value": 0.0273506571483486,
+  "value": 0.0249879537745008,
   "source": "Sens!E26"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Search 起始年增改用 2026Q3 單季 高",
-  "value": -0.0271635622903964,
+  "label": "Google Services 起始年增改用近四季 低",
+  "value": 0.0327439175700197,
   "source": "Sens!E27"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Search 差額增量 EBITDA 率 低",
-  "value": 0.00253832090183104,
+  "label": "Search Q4 26 高基期調整 低",
+  "value": -0.000571892177369193,
   "source": "Sens!E28"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Search 差額增量 EBITDA 率 高",
-  "value": -0.00253832090183237,
+  "label": "Search Q4 26 高基期調整 高",
+  "value": 0.00285946088685507,
   "source": "Sens!E29"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Cloud 其他長期成長 低",
-  "value": -0.00836423415743359,
+  "label": "Search 差額增量 EBITDA 率 低",
+  "value": 0.00238947112392385,
   "source": "Sens!E30"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Cloud 其他長期成長 高",
-  "value": 0.0122012052254068,
+  "label": "Search 差額增量 EBITDA 率 高",
+  "value": -0.00238492797795353,
   "source": "Sens!E31"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "YouTube 長期成長 低",
-  "value": -0.00426637999273127,
+  "label": "Cloud 其他長期成長 低",
+  "value": -0.00966559404149503,
   "source": "Sens!E32"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "YouTube 長期成長 高",
-  "value": 0.00461407933071478,
+  "label": "Cloud 其他長期成長 高",
+  "value": 0.0140679884452997,
   "source": "Sens!E33"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "WACC 低",
-  "value": 0.0498033553108732,
+  "label": "YouTube 長期成長 低",
+  "value": -0.00408579258732167,
   "source": "Sens!E34"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "WACC 高",
-  "value": -0.0408211914033176,
+  "label": "YouTube 長期成長 高",
+  "value": 0.00441607609034422,
   "source": "Sens!E35"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "β（Blume 調整後的單一來源） 低",
-  "value": 0.0107563493121525,
+  "label": "WACC 低",
+  "value": 0.0465787239383677,
   "source": "Sens!E36"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "β（Blume 調整後的單一來源） 高",
-  "value": -0.0102266943946672,
+  "label": "WACC 高",
+  "value": -0.0381792628101987,
   "source": "Sens!E37"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "股權風險溢酬 低",
-  "value": 0.0536870174790607,
+  "label": "β（Blume 調整後的單一來源） 低",
+  "value": 0.00984560906842691,
   "source": "Sens!E38"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "股權風險溢酬 高",
-  "value": -0.0427361012978152,
+  "label": "β（Blume 調整後的單一來源） 高",
+  "value": -0.00935692867684201,
   "source": "Sens!E39"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "永續成長 g 低",
-  "value": -0.00151790224026893,
+  "label": "股權風險溢酬 低",
+  "value": 0.0491765085419793,
   "source": "Sens!E40"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "永續成長 g 高",
-  "value": 0.00153427089954827,
+  "label": "股權風險溢酬 高",
+  "value": -0.0390721779915855,
   "source": "Sens!E41"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "RONIC＝WACC＋5pt 高",
-  "value": 0.0343606366886331,
+  "label": "永續成長 g 低",
+  "value": -0.00134648269532756,
   "source": "Sens!E42"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "終值改用 FY2032 自由現金流 高",
-  "value": 0.039666823878119,
+  "label": "永續成長 g 高",
+  "value": 0.00136265350029219,
   "source": "Sens!E43"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售倍數 低",
-  "value": -0.00101801681422642,
+  "label": "RONIC＝WACC＋5pt 高",
+  "value": 0.0321271628002058,
   "source": "Sens!E44"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售倍數 高",
-  "value": 0.00203603362845084,
+  "label": "終值改用 FY2032 自由現金流 高",
+  "value": 0.0424823056205448,
   "source": "Sens!E45"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "搜尋／YouTube 倍數：六家中位數 8.92× 低",
-  "value": -0.0521119584292242,
+  "label": "TPU 系統銷售倍數 低",
+  "value": -0.000998755200022905,
   "source": "Sens!E46"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "搜尋／YouTube 倍數：Alphabet 自身 11.73× 高",
-  "value": 0.032059203073366,
+  "label": "TPU 系統銷售倍數 高",
+  "value": 0.0019975104000427,
   "source": "Sens!E47"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非上市持股折價 低",
-  "value": 0.0139236166998493,
+  "label": "搜尋／YouTube 倍數：六家中位數 9.13× 低",
+  "value": -0.0297317974145976,
   "source": "Sens!E48"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非上市持股折價 高",
-  "value": -0.0139236166998465,
+  "label": "搜尋／YouTube 倍數：Alphabet 自身本業 高",
+  "value": 0.00580606614630463,
   "source": "Sens!E49"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "DCF 權重 低",
-  "value": 0.102026103413301,
+  "label": "非上市持股（Waymo）折價 低",
+  "value": 0.00581784018314035,
   "source": "Sens!E50"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "DCF 權重 高",
-  "value": -0.102026103413302,
+  "label": "非上市持股（Waymo）折價 高",
+  "value": -0.00581784018313869,
   "source": "Sens!E51"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "回購目標 低",
-  "value": 0.000379710315920878,
+  "label": "DCF 權重 低",
+  "value": 0.0979141987277483,
   "source": "Sens!E52"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "回購目標 高",
-  "value": -0.000563076372011251,
+  "label": "DCF 權重 高",
+  "value": -0.0979141987277504,
   "source": "Sens!E53"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "分部利益率起點改用近四季 高",
-  "value": -0.0127127027413605,
+  "label": "回購目標 低",
+  "value": 0.000348129777880013,
   "source": "Sens!E54"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "DCF 加回股權報酬 高",
-  "value": 0.0885213454003904,
+  "label": "回購目標 高",
+  "value": -0.000194037016841841,
   "source": "Sens!E55"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Alphabet 持有 Waymo 比例 低",
-  "value": -0.00336047064131229,
+  "label": "分部利益率起點改用 9M26／近四季 低",
+  "value": 0.00113124070907844,
   "source": "Sens!E56"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Alphabet 持有 Waymo 比例 高",
-  "value": 0.00336047064131506,
+  "label": "分部利益率起點改用 9M26／近四季 高",
+  "value": -0.011173001965291,
   "source": "Sens!E57"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "資本支出延後一年折舊（修正二口徑） 高",
-  "value": 0.0204082467350881,
+  "label": "DCF 加回股權報酬 高",
+  "value": 0.0852673397137083,
   "source": "Sens!E58"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "IF_HoldEcon 四世代同時取低／高（每 MW 年持有成本；k 的分母同步變動） 低",
-  "value": -0.0553154812274462,
+  "label": "Alphabet 持有 Waymo 比例 低",
+  "value": -0.00332448010465058,
   "source": "Sens!E59"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "IF_HoldEcon 四世代同時取低／高（每 MW 年持有成本；k 的分母同步變動） 高",
-  "value": 0.106603591623846,
+  "label": "Alphabet 持有 Waymo 比例 高",
+  "value": 0.00332448010465236,
   "source": "Sens!E60"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Tokenomics IF_NonNV_Hold_TPU（tpu_f、tpu_cf 同時跟隨） 低",
-  "value": 0.0010134232149972,
+  "label": "資本支出延後一年折舊（修正二口徑） 高",
+  "value": 0.0210185936883036,
   "source": "Sens!E61"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Tokenomics IF_NonNV_Hold_TPU（tpu_f、tpu_cf 同時跟隨） 高",
-  "value": -0.00598803870171194,
+  "label": "IF_HoldEcon 四世代同時取低／高（每 MW 年持有成本；k 的分母同步變動） 低",
+  "value": -0.0556553966016055,
   "source": "Sens!E62"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 收入係數改用產出比低／高端（資本支出仍用持有比） 低",
-  "value": -0.0896514949984806,
+  "label": "IF_HoldEcon 四世代同時取低／高（每 MW 年持有成本；k 的分母同步變動） 高",
+  "value": 0.108972635111099,
   "source": "Sens!E63"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 收入係數改用產出比低／高端（資本支出仍用持有比） 高",
-  "value": 0.0361891254920008,
+  "label": "Tokenomics IF_NonNV_Hold_TPU（tpu_f、tpu_cf 同時跟隨） 低",
+  "value": 0.000638495670769457,
   "source": "Sens!E64"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "AI 在役 IT MW（2026-06-30） 低",
-  "value": 0.0146786673401877,
+  "label": "Tokenomics IF_NonNV_Hold_TPU（tpu_f、tpu_cf 同時跟隨） 高",
+  "value": -0.00427511267289882,
   "source": "Sens!E65"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "AI 在役 IT MW（2026-06-30） 高",
-  "value": -0.0166828253697332,
+  "label": "TPU 收入係數改用產出比低／高端（資本支出仍用持有比） 低",
+  "value": -0.0913088808081217,
   "source": "Sens!E66"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "長約占比 低",
-  "value": 0.0142006551020302,
+  "label": "TPU 收入係數改用產出比低／高端（資本支出仍用持有比） 高",
+  "value": 0.0370094672680641,
   "source": "Sens!E67"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "長約占比 高",
-  "value": -0.0138996398304556,
+  "label": "AI 在役 IT MW（2026-06-30） 低",
+  "value": 0.0199157544933213,
   "source": "Sens!E68"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "自建機房比例 低",
-  "value": 0.00667010780081889,
+  "label": "AI 在役 IT MW（2026-06-30） 高",
+  "value": -0.0229228655157342,
   "source": "Sens!E69"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "自建機房比例 高",
-  "value": -0.00733588057747647,
+  "label": "長約占比 低",
+  "value": 0.0153778124943855,
   "source": "Sens!E70"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "機房折舊年限 低",
-  "value": -0.00469067262660583,
+  "label": "長約占比 高",
+  "value": -0.0148875451377776,
   "source": "Sens!E71"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "機房折舊年限 高",
-  "value": 0.00281440357596563,
+  "label": "自建機房比例 低",
+  "value": 0.00658657883958913,
   "source": "Sens!E72"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非 AI 資本支出折舊年限 低",
-  "value": -0.00719758864014541,
+  "label": "自建機房比例 高",
+  "value": -0.00712065796028194,
   "source": "Sens!E73"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非 AI 資本支出折舊年限 高",
-  "value": 0.009596784853527,
+  "label": "機房折舊年限 低",
+  "value": -0.00463152900417385,
   "source": "Sens!E74"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "資本支出當期折舊比例 低",
-  "value": 0.0027833835749822,
+  "label": "機房折舊年限 高",
+  "value": 0.00277891740250347,
   "source": "Sens!E75"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "資本支出當期折舊比例 高",
-  "value": -0.00278338357498353,
+  "label": "非 AI 資本支出折舊年限 低",
+  "value": -0.00702436324063016,
   "source": "Sens!E76"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "在建工程與資本支出中 IT 占比 低",
-  "value": -0.00109186050656196,
+  "label": "非 AI 資本支出折舊年限 高",
+  "value": 0.00936581765417244,
   "source": "Sens!E77"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "在建工程與資本支出中 IT 占比 高",
-  "value": 0.000549260728328171,
+  "label": "資本支出當期折舊比例 低",
+  "value": 0.00762270661859121,
   "source": "Sens!E78"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Google Network 長期成長 低",
-  "value": -0.0019655167208924,
+  "label": "資本支出當期折舊比例 高",
+  "value": -0.00761993966655428,
   "source": "Sens!E79"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Google Network 長期成長 高",
-  "value": 0.00212980236541527,
+  "label": "在建工程與資本支出中 IT 占比 低",
+  "value": -0.00101332548143462,
   "source": "Sens!E80"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Subscriptions, platforms, and devices 長期成長 低",
-  "value": -0.00601917258186146,
+  "label": "在建工程與資本支出中 IT 占比 高",
+  "value": 0.000506662740715758,
   "source": "Sens!E81"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Subscriptions, platforms, and devices 長期成長 高",
-  "value": 0.00649593047372088,
+  "label": "Google Network 長期成長 低",
+  "value": -0.0019959376719858,
   "source": "Sens!E82"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "情境 A 查詢分流幅度（只影響 A 情境） 低",
-  "value": 0.00669814715345374,
+  "label": "Google Network 長期成長 高",
+  "value": 0.00216034007317245,
   "source": "Sens!E83"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "情境 A 查詢分流幅度（只影響 A 情境） 高",
-  "value": -0.00669814715345518,
+  "label": "Subscriptions, platforms, and devices 長期成長 低",
+  "value": -0.0056045857276168,
   "source": "Sens!E84"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "情境 A 每次查詢變現變動（只影響 A 情境） 低",
-  "value": -0.00645652392684559,
+  "label": "Subscriptions, platforms, and devices 長期成長 高",
+  "value": 0.00604000612898981,
   "source": "Sens!E85"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "情境 A 每次查詢變現變動（只影響 A 情境） 高",
-  "value": 0.00645652392684437,
+  "label": "情境 A 查詢分流幅度（只影響 A 情境） 低",
+  "value": 0.0063169342990248,
   "source": "Sens!E86"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "情境 C 每次查詢變現變動（只影響 C 情境） 低",
-  "value": -0.00524840779380187,
+  "label": "情境 A 查詢分流幅度（只影響 A 情境） 高",
+  "value": -0.00631693429902302,
   "source": "Sens!E87"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "情境 C 每次查詢變現變動（只影響 C 情境） 高",
-  "value": 0.00524840779380442,
+  "label": "情境 A 每次查詢變現變動（只影響 A 情境） 低",
+  "value": -0.00608846732191859,
   "source": "Sens!E88"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售 Q4 26 低",
-  "value": -5.98019526673044e-05,
+  "label": "情境 A 每次查詢變現變動（只影響 A 情境） 高",
+  "value": 0.00608846732191637,
   "source": "Sens!E89"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售 Q4 26 高",
-  "value": 0.00011960390533261,
+  "label": "情境 C 每次查詢變現變動（只影響 C 情境） 低",
+  "value": -0.00494070064480701,
   "source": "Sens!E90"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售 FY2027 起每年 低",
-  "value": -0.00283758849813009,
+  "label": "情境 C 每次查詢變現變動（只影響 C 情境） 高",
+  "value": 0.00494613243637909,
   "source": "Sens!E91"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售 FY2027 起每年 高",
-  "value": 0.00283758849812887,
+  "label": "TPU 系統銷售 Q4 26 低",
+  "value": -5.9068011287855e-05,
   "source": "Sens!E92"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售 EBITDA 率 低",
-  "value": -0.00321963842659279,
+  "label": "TPU 系統銷售 Q4 26 高",
+  "value": 0.000118136022572379,
   "source": "Sens!E93"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "TPU 系統銷售 EBITDA 率 高",
-  "value": 0.00321963842659168,
+  "label": "TPU 系統銷售 FY2027 起每年 低",
+  "value": -0.0028336953077196,
   "source": "Sens!E94"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Google Network EBITDA 率 低",
-  "value": 0.000396335362314204,
+  "label": "TPU 系統銷售 FY2027 起每年 高",
+  "value": 0.00283636448054625,
   "source": "Sens!E95"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Google Network EBITDA 率 高",
-  "value": -0.000792670724630296,
+  "label": "TPU 系統銷售 EBITDA 率 低",
+  "value": -0.00318683001331943,
   "source": "Sens!E96"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Subscriptions, platforms, and devices EBITDA 率 低",
-  "value": -0.00320797126586281,
+  "label": "TPU 系統銷售 EBITDA 率 高",
+  "value": 0.00318683001332132,
   "source": "Sens!E97"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Subscriptions, platforms, and devices EBITDA 率 高",
-  "value": 0.00320797126586547,
+  "label": "Google Network EBITDA 率 低",
+  "value": 0.000254687013864219,
   "source": "Sens!E98"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非 AI 資本支出占營收：Google Services 低",
-  "value": 0.0134711632752933,
+  "label": "Google Network EBITDA 率 高",
+  "value": -0.000509374027727771,
   "source": "Sens!E99"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非 AI 資本支出占營收：Google Services 高",
-  "value": -0.0319248487191927,
+  "label": "Subscriptions, platforms, and devices EBITDA 率 低",
+  "value": -0.00419143520369392,
   "source": "Sens!E100"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非 AI 資本支出占營收：Cloud 其他 低",
-  "value": 0.0142999874517447,
+  "label": "Subscriptions, platforms, and devices EBITDA 率 高",
+  "value": 0.00419143520369181,
   "source": "Sens!E101"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "非 AI 資本支出占營收：Cloud 其他 高",
-  "value": -0.0207055246580192,
+  "label": "非 AI 資本支出占營收：Google Services 低",
+  "value": 0.0127009445903634,
   "source": "Sens!E102"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "有效稅率（預測期） 低",
-  "value": 0.0110994722552729,
+  "label": "非 AI 資本支出占營收：Google Services 高",
+  "value": -0.0298825485551705,
   "source": "Sens!E103"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "有效稅率（預測期） 高",
-  "value": -0.0135658112080241,
+  "label": "非 AI 資本支出占營收：Cloud 其他 低",
+  "value": 0.0142064421791186,
   "source": "Sens!E104"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "股數年稀釋 低",
-  "value": 0.00785876184397738,
+  "label": "非 AI 資本支出占營收：Cloud 其他 高",
+  "value": -0.0204279957481137,
   "source": "Sens!E105"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "股數年稀釋 高",
-  "value": -0.00386843998363695,
+  "label": "有效稅率（預測期） 低",
+  "value": 0.0104278325547769,
   "source": "Sens!E106"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "營運資金變動 ÷ 營收增量 低",
-  "value": -0.00113808890207978,
+  "label": "有效稅率（預測期） 高",
+  "value": -0.0127228436958403,
   "source": "Sens!E107"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "營運資金變動 ÷ 營收增量 高",
-  "value": 0.000807362212587259,
+  "label": "股數年稀釋 低",
+  "value": 0.00779434495455233,
   "source": "Sens!E108"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "AA 公司債利差（債務成本） 低",
-  "value": 0.000224798134030202,
+  "label": "股數年稀釋 高",
+  "value": -0.00383673113269367,
   "source": "Sens!E109"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "AA 公司債利差（債務成本） 高",
-  "value": -0.000336779058959458,
+  "label": "營運資金變動 ÷ 營收增量 低",
+  "value": -0.00105920366525436,
   "source": "Sens!E110"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Anthropic 持股比例 低",
-  "value": -0.0038605406772233,
+  "label": "營運資金變動 ÷ 營收增量 高",
+  "value": 0.00075140089073833,
   "source": "Sens!E111"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "Anthropic 持股比例 高",
-  "value": 0.00386054067722186,
+  "label": "AA 公司債利差（債務成本） 低",
+  "value": 0.000210246498916433,
   "source": "Sens!E112"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
-  "label": "強制轉換特別股轉換股數 低",
-  "value": 0.000880433131569269,
+  "label": "AA 公司債利差（債務成本） 高",
+  "value": -0.000314978731762672,
   "source": "Sens!E113"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
+  "label": "Anthropic 持股改用本系列自己的目標價 低",
+  "value": -0.036207786738413,
+  "source": "Sens!E114"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "圖3",
+  "label": "上市持股（Anthropic、SpaceX）變現折讓 21% 高",
+  "value": -0.0241459711297476,
+  "source": "Sens!E115"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "圖3",
+  "label": "Q4 26 批次當期折舊比例 低",
+  "value": -0.000579570427824416,
+  "source": "Sens!E116"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "圖3",
+  "label": "Q4 26 批次當期折舊比例 高",
+  "value": 0.00115914085564972,
+  "source": "Sens!E117"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "圖3",
+  "label": "在建工程 Q4 26 轉入比例 低",
+  "value": -0.000169496962544646,
+  "source": "Sens!E118"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "圖3",
+  "label": "在建工程 Q4 26 轉入比例 高",
+  "value": 0.000338993925090181,
+  "source": "Sens!E119"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "圖3",
+  "label": "強制轉換特別股轉換股數 低",
+  "value": 0.000880677995577228,
+  "source": "Sens!E120"
+ },
+ {
+  "page": "Alphabet",
+  "fig": "圖3",
   "label": "升一級所需的目標價變動",
-  "value": 0.3903671029943019,
+  "value": 0.3975233771542732,
   "source": "本頁計算：現價 ×（1＋門檻）÷ 加權目標價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "圖3",
   "label": "降一級所需的目標價變動",
-  "value": -0.16577973820341885,
+  "value": -0.161485973707436,
   "source": "本頁計算：現價 ×（1＋門檻）÷ 加權目標價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "表4",
   "label": "企業價值需放大倍數",
-  "value": 1.52217481070016,
+  "value": 1.55865206199737,
   "source": "RevDCF!B12"
  },
  {
   "page": "Alphabet",
   "fig": "表4",
   "label": "現價隱含營業利益率",
-  "value": 0.30948438718258,
+  "value": 0.298786168274505,
   "source": "RevDCF!B27"
  },
  {
   "page": "Alphabet",
   "fig": "表4",
   "label": "模型等效營業利益率",
-  "value": 0.173895973598451,
+  "value": 0.159137213438111,
   "source": "RevDCF!B26"
  },
  {
   "page": "Alphabet",
   "fig": "表4",
   "label": "現價隱含營收倍數",
-  "value": 1.77970990804664,
+  "value": 1.87753801778554,
   "source": "RevDCF!B32"
  },
  {
   "page": "Alphabet",
   "fig": "表4",
   "label": "現價隱含折現率",
-  "value": 0.0783560194468601,
+  "value": 0.0771005845544323,
   "source": "RevDCF!B80"
  },
  {
@@ -1893,42 +2054,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "營收 FY2026",
-  "value": 502.873452394731,
+  "value": 498.222324400472,
   "source": "PL!F193"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 631.20297365841,
+  "value": 616.50033557906,
   "source": "PL!G193"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 756.240116300531,
+  "value": 732.70321340034,
   "source": "PL!H193"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 868.284053543359,
+  "value": 838.37773996398,
   "source": "PL!I193"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 944.172061019383,
+  "value": 911.660539924239,
   "source": "PL!J193"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營收 FY2031",
-  "value": 1020.69909456935,
+  "value": 985.36345712137,
   "source": "PL!K193"
  },
  {
@@ -1956,42 +2117,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業成本 FY2026",
-  "value": 199.99882942379,
+  "value": 194.678501815711,
   "source": "PL!F195"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 270.625022016885,
+  "value": 265.738744078254,
   "source": "PL!G195"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 349.268227989217,
+  "value": 346.536557761276,
   "source": "PL!H195"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 424.089137900184,
+  "value": 419.126550566993,
   "source": "PL!I195"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 480.702897655527,
+  "value": 474.706148010947,
   "source": "PL!J195"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業成本 FY2031",
-  "value": 531.000874595868,
+  "value": 523.882511115676,
   "source": "PL!K195"
  },
  {
@@ -2019,42 +2180,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "毛利 FY2026",
-  "value": 302.874622970941,
+  "value": 303.543822584762,
   "source": "PL!F196"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 360.577951641525,
+  "value": 350.761591500807,
   "source": "PL!G196"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 406.971888311315,
+  "value": 386.166655639064,
   "source": "PL!H196"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 444.194915643175,
+  "value": 419.251189396987,
   "source": "PL!I196"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 463.469163363856,
+  "value": 436.954391913292,
   "source": "PL!J196"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "毛利 FY2031",
-  "value": 489.698219973486,
+  "value": 461.480946005694,
   "source": "PL!K196"
  },
  {
@@ -2082,42 +2243,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業費用 FY2026",
-  "value": 141.782128963174,
+  "value": 141.343872122073,
   "source": "PL!F198"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 196.453804649014,
+  "value": 195.024492994299,
   "source": "PL!G198"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 238.268490718998,
+  "value": 233.679084554929,
   "source": "PL!H198"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 269.606938766568,
+  "value": 262.719318988011,
   "source": "PL!I198"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 287.347506793016,
+  "value": 279.844032967216,
   "source": "PL!J198"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業費用 FY2031",
-  "value": 310.577809673224,
+  "value": 302.408761790184,
   "source": "PL!K198"
  },
  {
@@ -2145,42 +2306,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 161.092494007767,
+  "value": 162.199950462689,
   "source": "PL!F199"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 164.124146992511,
+  "value": 155.737098506508,
   "source": "PL!G199"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 168.703397592317,
+  "value": 152.487571084135,
   "source": "PL!H199"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 174.587976876607,
+  "value": 156.531870408976,
   "source": "PL!I199"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 176.121656570841,
+  "value": 157.110358946076,
   "source": "PL!J199"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 179.120410300262,
+  "value": 159.07218421551,
   "source": "PL!K199"
  },
  {
@@ -2208,42 +2369,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "稅後淨利 FY2026",
-  "value": 234.669140230462,
+  "value": 235.590544000957,
   "source": "PL!F204"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 136.617309132467,
+  "value": 129.257713121117,
   "source": "PL!G204"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 137.852862305154,
+  "value": 123.800017442822,
   "source": "PL!H204"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 141.193356186944,
+  "value": 125.167643564734,
   "source": "PL!I204"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 142.834285450269,
+  "value": 125.719393131601,
   "source": "PL!J204"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 147.595419662043,
+  "value": 129.278654343059,
   "source": "PL!K204"
  },
  {
@@ -2271,42 +2432,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "每股盈餘 FY2026",
-  "value": 18.9485745858775,
+  "value": 19.0231919853804,
   "source": "PL!F207"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "每股盈餘 FY2027",
-  "value": 10.8536837611461,
+  "value": 10.2637998099689,
   "source": "PL!G207"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "每股盈餘 FY2028",
-  "value": 10.8639765907567,
+  "value": 9.74674328336432,
   "source": "PL!H207"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "每股盈餘 FY2029",
-  "value": 11.0590627405137,
+  "value": 9.79831801805161,
   "source": "PL!I207"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "每股盈餘 FY2030",
-  "value": 11.1311820984273,
+  "value": 9.79711620645999,
   "source": "PL!J207"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "每股盈餘 FY2031",
-  "value": 11.4163576831308,
+  "value": 9.99927794859581,
   "source": "PL!K207"
  },
  {
@@ -2334,42 +2495,42 @@
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.32034400153881515,
+  "value": 0.3255573717172745,
   "source": "本頁計算：營業利益 ÷ 營收"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.2600180193088421,
+  "value": 0.2526147830239685,
   "source": "本頁計算：營業利益 ÷ 營收"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.22308178838435755,
+  "value": 0.20811642189539253,
   "source": "本頁計算：營業利益 ÷ 營收"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.20107242113238774,
+  "value": 0.1867080469189237,
   "source": "本頁計算：營業利益 ÷ 營收"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.186535551984762,
+  "value": 0.17233427582500413,
   "source": "本頁計算：營業利益 ÷ 營收"
  },
  {
   "page": "Alphabet",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.1754879682496788,
+  "value": 0.16143503502780765,
   "source": "本頁計算：營業利益 ÷ 營收"
  },
  {
@@ -2383,7 +2544,7 @@
   "page": "Alphabet",
   "fig": "圖6",
   "label": "合併營收 FY2028 ÷ FY2026 − 1",
-  "value": 0.5038378198316971,
+  "value": 0.47063505089224345,
   "source": "本頁計算：合併營收 FY2028 ÷ FY2026 − 1"
  },
  {
@@ -2397,7 +2558,7 @@
   "page": "Alphabet",
   "fig": "表6",
   "label": "2027 年營收 模型基準",
-  "value": 631.20297365841,
+  "value": 616.50033557906,
   "source": "Recon!D6"
  },
  {
@@ -2411,7 +2572,7 @@
   "page": "Alphabet",
   "fig": "表6",
   "label": "2027 年每股盈餘（GAAP） 模型基準",
-  "value": 10.8536837611461,
+  "value": 10.2637998099689,
   "source": "Recon!D12"
  },
  {
@@ -2425,7 +2586,7 @@
   "page": "Alphabet",
   "fig": "表6",
   "label": "2027 年資本支出 模型基準",
-  "value": 290.365139656517,
+  "value": 289.482981371756,
   "source": "Recon!D15"
  },
  {
@@ -2439,7 +2600,7 @@
   "page": "Alphabet",
   "fig": "表6",
   "label": "2028 年每股盈餘（GAAP） 模型基準",
-  "value": 10.8639765907567,
+  "value": 9.74674328336432,
   "source": "Recon!D13"
  },
  {
@@ -2453,28 +2614,28 @@
   "page": "Alphabet",
   "fig": "表6",
   "label": "2027 年營收 模型 ÷ 共識 − 1",
-  "value": 0.006997215548413704,
+  "value": -0.016458814009415845,
   "source": "本頁計算：模型基準 ÷ 共識 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "表6",
   "label": "2027 年每股盈餘（GAAP） 模型 ÷ 共識 − 1",
-  "value": -0.28216377241097224,
+  "value": -0.3211772612454431,
   "source": "本頁計算：模型基準 ÷ 共識 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "表6",
   "label": "2027 年資本支出 模型 ÷ 共識 − 1",
-  "value": -0.0573294949207952,
+  "value": -0.060193422032841615,
   "source": "本頁計算：模型基準 ÷ 共識 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "表6",
   "label": "2028 年每股盈餘（GAAP） 模型 ÷ 共識 − 1",
-  "value": -0.4034060081956783,
+  "value": -0.46475874336275014,
   "source": "本頁計算：模型基準 ÷ 共識 − 1"
  },
  {
@@ -2488,14 +2649,14 @@
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.33027153416672206,
+  "value": -0.3245063772041811,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
   "page": "Alphabet",
   "fig": "橫幅",
   "label": "分部加總相對現價",
-  "value": 0.12835780549462683,
+  "value": 0.11338521878081731,
   "source": "本頁計算：分部加總目標價 ÷ 現價 − 1"
  }
 ]
