@@ -132,6 +132,8 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
               [f"@Val!A{VR['z_rev']}", vv("z_rev", "B", "sp1"), f"@Val!C{VR['z_rev']}"], [f"@Val!A{VR['z_ebt']}", vv("z_ebt", "B", "sp1"), f"@Val!C{VR['z_ebt']}"], [f"@Val!A{VR['z_any']}", vv("z_any"), ""]]},
     {"type": "table", "caption": "逾期核對", "head": ["項目", "資料日", "狀態"],
      "rows": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}", f"@Val!C{VR[k]}"] for k in ("o_rf", "o_peer", "o_cons")]},
+    {"type": "table", "caption": "做法換掉時的結果（不進目標價）", "head": ["做法", "加權目標價", "上檔空間", "評等", "DCF 目標價", "Comparable 目標價"],
+     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", "n0"), vv(k, "C", "sp1"), vv(k, "D"), vv(k, "E", "n0"), vv(k, "F", "n0")] for k in ("x_new", "x_cmp", "x_dcf", "x_old", "x_dts")]},
     {"type": "table", "caption": "情境目標價與收支關卡", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("t_A", "n2"), ("t_B", "n2"), ("t_C", "n2"), ("wsum", "p0"), ("per", "n1"), ("gate_A", "n0"), ("fcf_gate", "n0"), ("gate_C", "n0"))]}]}
 # ---------- 3. 敏感度 ----------
@@ -175,7 +177,7 @@ drivers = {"id": "drivers", "title": "驅動因子：分部營收推導", "block
     {"type": "table", "caption": "單一參數區間（基準進主模型；敏感度低／高只用於敏感度頁）", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[f"@In!B{INR[k]}", f"@In!D{INR[k]}|{f}", f"@In!E{INR[k]}|{f}", f"@In!F{INR[k]}|{f}", f"@In!G{INR[k]}|tag"]
               for k, f in (("adg27", "p1"), ("adg33", "p1"), ("srch_sh", "p0"), ("mdg27", "p1"), ("gmg27", "p1"), ("ai_tpd", "n0"), ("fx", "n0"), ("om_media", "p1"), ("om_ad", "p1"), ("om_game", "p1"),
-                           ("m_inc", "p0"), ("m_lost", "p0"), ("beta", "n2"), ("erp", "p1"), ("g_tv", "p1"), ("nci_mult", "n1"), ("ivs_pct", "p0"), ("w_dcf", "p0"))]}]}
+                           ("m_inc", "p0"), ("m_lost", "p0"), ("beta", "n2"), ("erp", "p1"), ("g_tv", "p1"), ("nci_ev", "p1"), ("opm27", "p1"), ("kd_sp", "p1"), ("ivs_pct", "p0"), ("w_dcf", "p0"))]}]}
 # ---------- 7. 對帳 ----------
 recon = {"id": "recon", "title": "對帳：公司指引與市場共識", "blocks": [
     {"type": "note", "parts": ["@Recon!A2"]},
@@ -185,6 +187,7 @@ recon = {"id": "recon", "title": "對帳：公司指引與市場共識", "blocks
      "rows": [[f"@Recon!A{RCR['sv_base']}", f"@Recon!C{RCR['sv_base']}|p2", "", "", f"@Recon!F{RCR['sv_base']}"],
               [f"@Recon!A{RCR['sv_x']}", f"@Recon!C{RCR['sv_x']}|p2", "", "", f"@Recon!F{RCR['sv_x']}"],
               [f"@Recon!A{RCR['sv_d']}", f"@Recon!C{RCR['sv_d']}|n2", "", "", ""],
+              [f"@Recon!A{RCR['sv_game']}", f"@Recon!C{RCR['sv_game']}|p1", f"@Recon!D{RCR['sv_game']}|p1", "", f"@Recon!F{RCR['sv_game']}"],
               [f"@Recon!A{RCR['sv_tp']}", f"@Recon!C{RCR['sv_tp']}|n2", f"@Recon!D{RCR['sv_tp']}|n2", f"@Recon!E{RCR['sv_tp']}|sp2", f"@Recon!F{RCR['sv_tp']}"]]},
     {"type": "table", "caption": "共識", "head": ["項目", "數值", "對照", "差距", "說明"],
      "rows": [[f"@Recon!A{RCR['tpc']}", f"@Recon!C{RCR['tpc']}|n2", f"@Recon!D{RCR['tpc']}|n0", f"@Recon!E{RCR['tpc']}|sp1", f"@Recon!F{RCR['tpc']}"]]}]}

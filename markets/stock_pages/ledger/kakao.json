@@ -2,36 +2,36 @@
  {
   "page": "Kakao",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 29250.0,
+  "label": "最新收盤（2026-12-23）",
+  "value": 30700.0,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Kakao",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Val!B8"
  },
  {
   "page": "Kakao",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 35955.9222322226,
+  "value": 35930.8933149807,
   "source": "Val!B6"
  },
  {
   "page": "Kakao",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 31683.3568332933,
+  "value": 32876.6129093205,
   "source": "Val!B7"
  },
  {
   "page": "Kakao",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 29250.0,
+  "value": 30700.0,
   "source": "Val!B9"
  },
  {
@@ -59,28 +59,28 @@
   "page": "Kakao",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 36476.0599727051,
+  "value": 36450.0772620484,
   "source": "Val!B50"
  },
  {
   "page": "Kakao",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 36089.947090722,
+  "value": 36064.4232464425,
   "source": "Val!C50"
  },
  {
   "page": "Kakao",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 35167.7347747412,
+  "value": 35144.6495049896,
   "source": "Val!D50"
  },
  {
   "page": "Kakao",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.1562269925729196,
+  "value": 0.12064342384855387,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -94,21 +94,21 @@
   "page": "Kakao",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 34130.2258911594,
+  "value": 34716.457681569,
   "source": "Val!B97"
  },
  {
   "page": "Kakao",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 33891.2132836889,
+  "value": 34475.3137168568,
   "source": "Val!B98"
  },
  {
   "page": "Kakao",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 33365.9056724946,
+  "value": 33947.9273333199,
   "source": "Val!B99"
  },
  {
@@ -360,42 +360,42 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1029.64633445286,
+  "value": 1029.65255617421,
   "source": "PL!G86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 1101.22027279151,
+  "value": 1101.23275749486,
   "source": "PL!H86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1172.34698999485,
+  "value": 1172.36577909385,
   "source": "PL!I86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 1240.4760448018,
+  "value": 1240.50117986307,
   "source": "PL!J86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 1303.0183646438,
+  "value": 1303.04988738691,
   "source": "PL!K86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 1357.5106922938,
+  "value": 1357.54864459122,
   "source": "PL!L86"
  },
  {
@@ -416,42 +416,42 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 869.108492478325,
+  "value": 869.1130032263,
   "source": "PL!G94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 920.999597773846,
+  "value": 921.008649183771,
   "source": "PL!H94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 972.566467746267,
+  "value": 972.580089843038,
   "source": "PL!I94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 1021.96003248131,
+  "value": 1021.97825540072,
   "source": "PL!J94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 1067.30321436676,
+  "value": 1067.32606835551,
   "source": "PL!K94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 1106.81015191301,
+  "value": 1106.83766732863,
   "source": "PL!L94"
  },
  {
@@ -465,42 +465,42 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 1954.53626314877,
+  "value": 1954.54640736042,
   "source": "PL!G95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 2071.23406084921,
+  "value": 2071.25441654598,
   "source": "PL!H95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 2187.20268641259,
+  "value": 2187.23332111741,
   "source": "PL!I95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 2298.28377039271,
+  "value": 2298.32475187791,
   "source": "PL!J95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 2400.25595689033,
+  "value": 2400.30735317762,
   "source": "PL!K95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 2489.1030257527,
+  "value": 2489.16490511311,
   "source": "PL!L95"
  },
  {
@@ -535,147 +535,147 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.115143633756038,
+  "value": 0.115144329520768,
   "source": "PL!G87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.114697096337116,
+  "value": 0.114698396675711,
   "source": "PL!H87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.114293524658414,
+  "value": 0.114295356430379,
   "source": "PL!I87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.113920552685939,
+  "value": 0.113922860993369,
   "source": "PL!J87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.113565848585494,
+  "value": 0.113568595981208,
   "source": "PL!K87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.113217424764829,
+  "value": 0.113220590015314,
   "source": "PL!L87"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：低",
-  "value": 33913.4310291692,
+  "value": 34497.3263333514,
   "source": "Sens!D4"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：低",
-  "value": 0.00277328492281637,
+  "value": 0.00271985503720362,
   "source": "Sens!E4"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：高",
-  "value": 33543.9872761547,
+  "value": 34128.7343063998,
   "source": "Sens!D5"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）：高",
-  "value": -0.00815065625806632,
+  "value": -0.00799386057835871,
   "source": "Sens!E5"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：現金折減比例（子公司客戶資金、受限或不可上繳）：高",
-  "value": 30738.6298801714,
+  "value": 31318.9458672179,
   "source": "Sens!D6"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：現金折減比例（子公司客戶資金、受限或不可上繳）：高",
-  "value": -0.0911011972674114,
+  "value": -0.0896648465903338,
   "source": "Sens!E6"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：租賃處理切換（0＝營業租賃式：租賃現金支出自 FCFF 扣除、租賃負債不扣；1＝債務式：不扣現金支出",
-  "value": 35293.963877173,
+  "value": 35874.6843942853,
   "source": "Sens!D7"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃處理切換（0＝營業租賃式：租賃現金支出自 FCFF 扣除、租賃負債不扣；1＝債務式：不扣現金支出",
-  "value": 0.0435937332503806,
+  "value": 0.0427549656381878,
   "source": "Sens!E7"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：非控制權益（市值口徑估計；DCF 股權橋扣除）：低",
-  "value": 35054.7608337657,
+  "value": 35640.3967995603,
   "source": "Sens!D8"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益（市值口徑估計；DCF 股權橋扣除）：低",
-  "value": 0.0365208298512889,
+  "value": 0.0359450227240743,
   "source": "Sens!E8"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：非控制權益（市值口徑估計；DCF 股權橋扣除）：高",
-  "value": 32771.9923366603,
+  "value": 33354.8146065727,
   "source": "Sens!D9"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益（市值口徑估計；DCF 股權橋扣除）：高",
-  "value": -0.0309774796707357,
+  "value": -0.0304890719962597,
   "source": "Sens!E9"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：同業 P/S 法是否仍扣非控制權益帳面（0＝不扣；1＝前版扣法，只作對照）：高",
-  "value": 30225.7532179201,
+  "value": 30809.8667973128,
   "source": "Sens!D10"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S 法是否仍扣非控制權益帳面（0＝不扣；1＝前版扣法，只作對照）：高",
-  "value": -0.106266251340638,
+  "value": -0.1044620423569,
   "source": "Sens!E10"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：權益法投資年化收益（4Q25–3Q26）：低",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D11"
  },
  {
@@ -689,7 +689,7 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：權益法投資年化收益（4Q25–3Q26）：高",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D12"
  },
  {
@@ -703,959 +703,959 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：持股價值（Kakao Bank 市價＋Dunamu 交易價）：低",
-  "value": 32523.3013512574,
+  "value": 33105.8170895164,
   "source": "Sens!D13"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：持股價值（Kakao Bank 市價＋Dunamu 交易價）：低",
-  "value": -0.0383309284016727,
+  "value": -0.0377265822831347,
   "source": "Sens!E13"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Kakao Mobility 出表：同業 P/S 法營收扣除比例：高",
-  "value": 32330.5217615931,
+  "value": 32858.5523054125,
   "source": "Sens!D14"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Kakao Mobility 出表：同業 P/S 法營收扣除比例：高",
-  "value": -0.0440311544338743,
+  "value": -0.0449137279209335,
   "source": "Sens!E14"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：TPG 國際仲裁求償（自 DCF 股權價值扣除）：高",
-  "value": 31937.999135533,
+  "value": 32519.793441708,
   "source": "Sens!D15"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：TPG 國際仲裁求償（自 DCF 股權價值扣除）：高",
-  "value": -0.0556375059941829,
+  "value": -0.0547602950265689,
   "source": "Sens!E15"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每人每日開啟 KakaoTalk 次數：低",
-  "value": 33909.6123203541,
+  "value": 34493.3685963385,
   "source": "Sens!D16"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：每人每日開啟 KakaoTalk 次數：低",
-  "value": 0.00266037098086236,
+  "value": 0.00260481709352356,
   "source": "Sens!E16"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每人每日開啟 KakaoTalk 次數：高",
-  "value": 33684.6803513636,
+  "value": 34269.3298858688,
   "source": "Sens!D17"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：每人每日開啟 KakaoTalk 次數：高",
-  "value": -0.00399055647129543,
+  "value": -0.00390722564028423,
   "source": "Sens!E17"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：開啟次數年增（FY2027 起）：低",
-  "value": 33756.2649135975,
+  "value": 34339.1902700462,
   "source": "Sens!D18"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：開啟次數年增（FY2027 起）：低",
-  "value": -0.00187389990064901,
+  "value": -0.00187662206195749,
   "source": "Sens!E18"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：開啟次數年增（FY2027 起）：高",
-  "value": 33886.0557935056,
+  "value": 34471.3480754006,
   "source": "Sens!D19"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：開啟次數年增（FY2027 起）：高",
-  "value": 0.0019638370386339,
+  "value": 0.00196475550297226,
   "source": "Sens!E19"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 暴露廣告占 Talk Biz 廣告與訂閱比例：低",
-  "value": 33891.7369383817,
+  "value": 34476.8568918895,
   "source": "Sens!D20"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 暴露廣告占 Talk Biz 廣告與訂閱比例：低",
-  "value": 0.00213182064090134,
+  "value": 0.00212487804747918,
   "source": "Sens!E20"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 暴露廣告占 Talk Biz 廣告與訂閱比例：高",
-  "value": 33747.5421271341,
+  "value": 34330.6493324117,
   "source": "Sens!D21"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 暴露廣告占 Talk Biz 廣告與訂閱比例：高",
-  "value": -0.00213182064090278,
+  "value": -0.00212487804747929,
   "source": "Sens!E21"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每次開啟廣告曝光數年增：低",
-  "value": 33736.1323062401,
+  "value": 34319.1418763255,
   "source": "Sens!D22"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：每次開啟廣告曝光數年增：低",
-  "value": -0.00246919327560957,
+  "value": -0.00245936062700158,
   "source": "Sens!E22"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每次開啟廣告曝光數年增：高",
-  "value": 33907.6566551278,
+  "value": 34492.8583193259,
   "source": "Sens!D23"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：每次開啟廣告曝光數年增：高",
-  "value": 0.00260254466297982,
+  "value": 0.0025899850776403,
   "source": "Sens!E23"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：點擊率年增：低",
-  "value": 33736.1323062401,
+  "value": 34319.1418763255,
   "source": "Sens!D24"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：點擊率年增：低",
-  "value": -0.00246919327560957,
+  "value": -0.00245936062700158,
   "source": "Sens!E24"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：點擊率年增：高",
-  "value": 33907.6566551278,
+  "value": 34492.8583193259,
   "source": "Sens!D25"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：點擊率年增：高",
-  "value": 0.00260254466297982,
+  "value": 0.0025899850776403,
   "source": "Sens!E25"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每次點擊價格（CPC）年增：低",
-  "value": 33636.4896332814,
+  "value": 34218.0804628292,
   "source": "Sens!D26"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：每次點擊價格（CPC）年增：低",
-  "value": -0.00541548940221914,
+  "value": -0.00539687192604066,
   "source": "Sens!E26"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每次點擊價格（CPC）年增：高",
-  "value": 33964.4603286247,
+  "value": 34550.3264300719,
   "source": "Sens!D27"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：每次點擊價格（CPC）年增：高",
-  "value": 0.00428215078184091,
+  "value": 0.00426038744794766,
   "source": "Sens!E27"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：廣告與訂閱 Q4 26E 年增：低",
-  "value": 33764.1698089285,
+  "value": 34346.9205077244,
   "source": "Sens!D28"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告與訂閱 Q4 26E 年增：低",
-  "value": -0.00164016307080084,
+  "value": -0.00165193036471756,
   "source": "Sens!E28"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：廣告與訂閱 Q4 26E 年增：高",
-  "value": 33875.1092565873,
+  "value": 34460.5857165768,
   "source": "Sens!D29"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告與訂閱 Q4 26E 年增：高",
-  "value": 0.00164016307079939,
+  "value": 0.00165193036471734,
   "source": "Sens!E29"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：FY2026 由 AI 回答（Kakao AI 服務）的開啟次數占比：低",
-  "value": 33801.324263532,
+  "value": 34385.516293277,
   "source": "Sens!D30"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 由 AI 回答（Kakao AI 服務）的開啟次數占比：低",
-  "value": -0.000541557198094456,
+  "value": -0.000530082250449593,
   "source": "Sens!E30"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：FY2026 由 AI 回答（Kakao AI 服務）的開啟次數占比：高",
-  "value": 33856.298289756,
+  "value": 34440.2549738197,
   "source": "Sens!D31"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 由 AI 回答（Kakao AI 服務）的開啟次數占比：高",
-  "value": 0.00108394877960083,
+  "value": 0.00106098487424044,
   "source": "Sens!E31"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 回答開啟的廣告負載相對值：低",
-  "value": 33792.5607499584,
+  "value": 34376.6851180428,
   "source": "Sens!D32"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答開啟的廣告負載相對值：低",
-  "value": -0.000800682182709123,
+  "value": -0.000786774455088346,
   "source": "Sens!E32"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 回答開啟的廣告負載相對值：高",
-  "value": 33846.6620591968,
+  "value": 34430.7648723114,
   "source": "Sens!D33"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答開啟的廣告負載相對值：高",
-  "value": 0.000799018759874759,
+  "value": 0.000785139925657097,
   "source": "Sens!E33"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 對話廣告 CTR 相對值：低",
-  "value": 33794.6457345157,
+  "value": 34378.7692719033,
   "source": "Sens!D34"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 對話廣告 CTR 相對值：低",
-  "value": -0.000739032070936507,
+  "value": -0.000726195196374624,
   "source": "Sens!E34"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 回答開啟的每次點擊價格相對值：低",
-  "value": 33808.814780233,
+  "value": 34392.9326724088,
   "source": "Sens!D35"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答開啟的每次點擊價格相對值：低",
-  "value": -0.000320072971636498,
+  "value": -0.000314513352846379,
   "source": "Sens!E35"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 回答開啟的每次點擊價格相對值：高",
-  "value": 33830.4552842733,
+  "value": 34414.564554469,
   "source": "Sens!D36"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 回答開啟的每次點擊價格相對值：高",
-  "value": 0.000319806824224278,
+  "value": 0.000314251828373191,
   "source": "Sens!E36"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：其他廣告（非 AI 暴露）年增：FY2027：低",
-  "value": 33693.5188933512,
+  "value": 34275.0907383889,
   "source": "Sens!D37"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告（非 AI 暴露）年增：FY2027：低",
-  "value": -0.00372921300017282,
+  "value": -0.00373977726622687,
   "source": "Sens!E37"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：其他廣告（非 AI 暴露）年增：FY2027：高",
-  "value": 33953.6214579498,
+  "value": 34540.2489942444,
   "source": "Sens!D38"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告（非 AI 暴露）年增：FY2027：高",
-  "value": 0.00396166035602175,
+  "value": 0.00396747068986469,
   "source": "Sens!E38"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：其他廣告年增：FY2032：低",
-  "value": 33774.7848092943,
+  "value": 34359.0528087191,
   "source": "Sens!D39"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告年增：FY2032：低",
-  "value": -0.00132629218061808,
+  "value": -0.00129928567054272,
   "source": "Sens!E39"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：其他廣告年增：FY2032：高",
-  "value": 33867.5130866686,
+  "value": 34451.4620473072,
   "source": "Sens!D40"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：其他廣告年增：FY2032：高",
-  "value": 0.00141555482471389,
+  "value": 0.00138673635405628,
   "source": "Sens!E40"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Talk Biz 商務 Q4 26E 年增：低",
-  "value": 33767.8288009921,
+  "value": 34350.7049926027,
   "source": "Sens!D41"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Talk Biz 商務 Q4 26E 年增：低",
-  "value": -0.00153197173244968,
+  "value": -0.00154192827087707,
   "source": "Sens!E41"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Talk Biz 商務 Q4 26E 年增：高",
-  "value": 33864.0487314143,
+  "value": 34449.2229289059,
   "source": "Sens!D42"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Talk Biz 商務 Q4 26E 年增：高",
-  "value": 0.0013131186278128,
+  "value": 0.00132165280360774,
   "source": "Sens!E42"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Platform Others Q4 26E 年增：低",
-  "value": 33641.1528675353,
+  "value": 34221.1498202854,
   "source": "Sens!D43"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Platform Others Q4 26E 年增：低",
-  "value": -0.00527760401023025,
+  "value": -0.00530765615222117,
   "source": "Sens!E43"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Platform Others Q4 26E 年增：高",
-  "value": 33944.5801984138,
+  "value": 34531.5754164563,
   "source": "Sens!D44"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Platform Others Q4 26E 年增：高",
-  "value": 0.00369432280716242,
+  "value": 0.0037153593065562,
   "source": "Sens!E44"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Music Q4 26E 年增：低",
-  "value": 33694.0856250749,
+  "value": 34275.1075445574,
   "source": "Sens!D45"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Music Q4 26E 年增：低",
-  "value": -0.00371245552636401,
+  "value": -0.00373928876811314,
   "source": "Sens!E45"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Music Q4 26E 年增：高",
-  "value": 33903.3421378799,
+  "value": 34489.5168238794,
   "source": "Sens!D46"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Music Q4 26E 年增：高",
-  "value": 0.00247497035090816,
+  "value": 0.00249285917874187,
   "source": "Sens!E46"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Story Q4 26E 年增：低",
-  "value": 33789.3858515916,
+  "value": 34372.7298407692,
   "source": "Sens!D47"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Story Q4 26E 年增：低",
-  "value": -0.000894559539495354,
+  "value": -0.000901740902519377,
   "source": "Sens!E47"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Story Q4 26E 年增：高",
-  "value": 33865.0200545074,
+  "value": 34450.2880192227,
   "source": "Sens!D48"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Story Q4 26E 年增：高",
-  "value": 0.00134183930924281,
+  "value": 0.00135261135377873,
   "source": "Sens!E48"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Media Q4 26E 年增：低",
-  "value": 33776.0394397057,
+  "value": 34359.112482719,
   "source": "Sens!D49"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Media Q4 26E 年增：低",
-  "value": -0.00128919449333542,
+  "value": -0.00129755115048302,
   "source": "Sens!E49"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Media Q4 26E 年增：高",
-  "value": 33877.7729901609,
+  "value": 34463.2739513928,
   "source": "Sens!D50"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Media Q4 26E 年增：高",
-  "value": 0.00171892599111434,
+  "value": 0.00173006820064581,
   "source": "Sens!E50"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：商務年增：FY2027：低",
-  "value": 33612.3622654051,
+  "value": 34192.3460079895,
   "source": "Sens!D51"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：商務年增：FY2027：低",
-  "value": -0.00612890232469965,
+  "value": -0.00614488493368581,
   "source": "Sens!E51"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：商務年增：FY2027：高",
-  "value": 34039.9106971278,
+  "value": 34628.1082295776,
   "source": "Sens!D52"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：商務年增：FY2027：高",
-  "value": 0.00651311390106701,
+  "value": 0.00652123960707529,
   "source": "Sens!E52"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：商務年增：FY2032：低",
-  "value": 33745.6928975731,
+  "value": 34330.0609660314,
   "source": "Sens!D53"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：商務年增：FY2032：低",
-  "value": -0.00218649980326369,
+  "value": -0.00214197985548203,
   "source": "Sens!E53"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：商務年增：FY2032：高",
-  "value": 33898.5357126351,
+  "value": 34482.3780835831,
   "source": "Sens!D54"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：商務年增：FY2032：高",
-  "value": 0.00233285099921776,
+  "value": 0.00228536029706383,
   "source": "Sens!E54"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Platform Others 年增：FY2027：低",
-  "value": 32993.7766106088,
+  "value": 33563.0655167747,
   "source": "Sens!D55"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Platform Others 年增：FY2027：低",
-  "value": -0.0244196252106468,
+  "value": -0.02443592687796,
   "source": "Sens!E55"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Platform Others 年增：FY2027：高",
-  "value": 34495.306436615,
+  "value": 35090.340081831,
   "source": "Sens!D56"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Platform Others 年增：FY2027：高",
-  "value": 0.0199785365306044,
+  "value": 0.0199567462143515,
   "source": "Sens!E56"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Platform Others 年增：FY2032：低",
-  "value": 33546.6993241859,
+  "value": 34131.7514335309,
   "source": "Sens!D57"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Platform Others 年增：FY2032：低",
-  "value": -0.00807046474601392,
+  "value": -0.00790616296230884,
   "source": "Sens!E57"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Platform Others 年增：FY2032：高",
-  "value": 34116.4941305075,
+  "value": 34699.5884492379,
   "source": "Sens!D58"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Platform Others 年增：FY2032：高",
-  "value": 0.00877758018272301,
+  "value": 0.00859892628931846,
   "source": "Sens!E58"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Music 年增：FY2027：低",
-  "value": 33370.9287917995,
+  "value": 33944.9843997045,
   "source": "Sens!D59"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Music 年增：FY2027：低",
-  "value": -0.0132677564621526,
+  "value": -0.0133348449208606,
   "source": "Sens!E59"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Music 年增：FY2027：高",
-  "value": 34218.4995786839,
+  "value": 34810.9065878488,
   "source": "Sens!D60"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Music 年增：FY2027：高",
-  "value": 0.0117937403070083,
+  "value": 0.0118345656757548,
   "source": "Sens!E60"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Music 年增：FY2032：低",
-  "value": 33697.789601214,
+  "value": 34282.3230710633,
   "source": "Sens!D61"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Music 年增：FY2032：低",
-  "value": -0.00360293407107137,
+  "value": -0.00352955797268573,
   "source": "Sens!E61"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Music 年增：FY2032：高",
-  "value": 33949.9039653023,
+  "value": 34533.5692105695,
   "source": "Sens!D62"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Music 年增：FY2032：高",
-  "value": 0.00385173923625648,
+  "value": 0.003773312114981,
   "source": "Sens!E62"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Story 年增：FY2027：低",
-  "value": 33666.1686318265,
+  "value": 34246.2392508384,
   "source": "Sens!D63"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Story 年增：FY2027：低",
-  "value": -0.00453792243358397,
+  "value": -0.00457839180506658,
   "source": "Sens!E63"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Story 年增：FY2027：高",
-  "value": 33983.5225430257,
+  "value": 34571.6421288305,
   "source": "Sens!D64"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Story 年增：FY2027：高",
-  "value": 0.0048457941164346,
+  "value": 0.00487996225680964,
   "source": "Sens!E64"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Story 年增：FY2032：低",
-  "value": 33773.6376886832,
+  "value": 34357.9101782796,
   "source": "Sens!D65"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Story 年增：FY2032：低",
-  "value": -0.0013602109516917,
+  "value": -0.00133249804815083,
   "source": "Sens!E65"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Story 年增：FY2032：高",
-  "value": 33870.1520276024,
+  "value": 34454.0914309265,
   "source": "Sens!D66"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Story 年增：FY2032：高",
-  "value": 0.00149358466093497,
+  "value": 0.00146316358601339,
   "source": "Sens!E66"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Media 年增：FY2027：低",
-  "value": 33674.2477199727,
+  "value": 34255.4937893191,
   "source": "Sens!D67"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 年增：FY2027：低",
-  "value": -0.00429903496293615,
+  "value": -0.00430939387188956,
   "source": "Sens!E67"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Media 年增：FY2027：高",
-  "value": 33979.9145011301,
+  "value": 34566.84301223,
   "source": "Sens!D68"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 年增：FY2027：高",
-  "value": 0.00473910930413468,
+  "value": 0.00474046827239305,
   "source": "Sens!E68"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Media 年增：FY2032：低",
-  "value": 33785.4107374376,
+  "value": 34369.6421245352,
   "source": "Sens!D69"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 年增：FY2032：低",
-  "value": -0.00101209817115777,
+  "value": -0.000991490303520193,
   "source": "Sens!E69"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Media 年增：FY2032：高",
-  "value": 33868.8466105045,
+  "value": 34452.7910596419,
   "source": "Sens!D70"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 年增：FY2032：高",
-  "value": 0.0014549852815231,
+  "value": 0.00142536621895406,
   "source": "Sens!E70"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：任務倍數（IF_TaskTokMult 第 1／2 項）：高",
-  "value": 33579.712099168,
+  "value": 34164.7784876497,
   "source": "Sens!D71"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：任務倍數（IF_TaskTokMult 第 1／2 項）：高",
-  "value": -0.00709432261563669,
+  "value": -0.00694617891605842,
   "source": "Sens!E71"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：採用的單價級距（1／2／3）：低",
-  "value": 33998.7544997025,
+  "value": 34582.156770822,
   "source": "Sens!D72"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：採用的單價級距（1／2／3）：低",
-  "value": 0.00529618202379378,
+  "value": 0.00518558710992467,
   "source": "Sens!E72"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：採用的單價級距（1／2／3）（上界：只動成本一邊）：高",
-  "value": 32900.6205351144,
+  "value": 33488.3837582381,
   "source": "Sens!D73"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：採用的單價級距（1／2／3）（上界：只動成本一邊）：高",
-  "value": -0.0271741216151448,
+  "value": -0.0266066713979881,
   "source": "Sens!E73"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：模型組合：改走低價模型（級距 1）的開啟比例：高",
-  "value": 33895.9227004189,
+  "value": 34479.6857028047,
   "source": "Sens!D74"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：改走低價模型（級距 1）的開啟比例：高",
-  "value": 0.00225558783934088,
+  "value": 0.00220710195212037,
   "source": "Sens!E74"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
-  "label": "敏感度：韓元兌美元（2026-12-18 收盤）：低",
-  "value": 33826.1583339971,
+  "label": "敏感度：韓元兌美元（2026-12-23 收盤）：低",
+  "value": 34409.8439106522,
   "source": "Sens!D75"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
-  "label": "敏感度相對基準：韓元兌美元（2026-12-18 收盤）：低",
-  "value": 0.000192751943226988,
+  "label": "敏感度相對基準：韓元兌美元（2026-12-23 收盤）：低",
+  "value": 0.000177038780674321,
   "source": "Sens!E75"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
-  "label": "敏感度：韓元兌美元（2026-12-18 收盤）：高",
-  "value": 33775.7552952853,
+  "label": "敏感度：韓元兌美元（2026-12-23 收盤）：高",
+  "value": 34359.5482386596,
   "source": "Sens!D76"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
-  "label": "敏感度相對基準：韓元兌美元（2026-12-18 收盤）：高",
-  "value": -0.00129759625114034,
+  "label": "敏感度相對基準：韓元兌美元（2026-12-23 收盤）：高",
+  "value": -0.00128488520850922,
   "source": "Sens!E76"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營業利益率（持續營業，近四季 4Q25–3Q26）：低",
-  "value": 30771.0423221517,
+  "value": 31360.3881256206,
   "source": "Sens!D77"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率（持續營業，近四季 4Q25–3Q26）：低",
-  "value": -0.0901428061541972,
+  "value": -0.0884602611990946,
   "source": "Sens!E77"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營業利益率（持續營業，近四季 4Q25–3Q26）：高",
-  "value": 36714.916603107,
+  "value": 37294.0610975901,
   "source": "Sens!D78"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率（持續營業，近四季 4Q25–3Q26）：高",
-  "value": 0.0856093415053905,
+  "value": 0.0840114151504798,
   "source": "Sens!E78"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營業利益率漂移：FY2032 相對基準的百分點（FY2027 起線性）：低",
-  "value": 31899.2351644898,
+  "value": 32487.7815195395,
   "source": "Sens!D79"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率漂移：FY2032 相對基準的百分點（FY2027 起線性）：低",
-  "value": -0.0567837030435527,
+  "value": -0.0556907726423146,
   "source": "Sens!E79"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營業利益率漂移：FY2032 相對基準的百分點（FY2027 起線性）：高",
-  "value": 36700.2460851601,
+  "value": 37277.7105010672,
   "source": "Sens!D80"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率漂移：FY2032 相對基準的百分點（FY2027 起線性）：高",
-  "value": 0.0851755545653288,
+  "value": 0.0835361589634702,
   "source": "Sens!E80"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營業成本率（Cost of Revenue，近四季）：低",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D81"
  },
  {
@@ -1669,7 +1669,7 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營業成本率（Cost of Revenue，近四季）：高",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D82"
  },
  {
@@ -1683,105 +1683,105 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 增量營收的流入營業利益比（邊際）：低",
-  "value": 33804.4225681798,
+  "value": 34388.569504685,
   "source": "Sens!D83"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量營收的流入營業利益比（邊際）：低",
-  "value": -0.000449944611721431,
+  "value": -0.000441335787293551,
   "source": "Sens!E83"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 增量營收的流入營業利益比（邊際）：高",
-  "value": 33828.7697115048,
+  "value": 34412.86327663,
   "source": "Sens!D84"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量營收的流入營業利益比（邊際）：高",
-  "value": 0.000269966767032948,
+  "value": 0.000264801472377174,
   "source": "Sens!E84"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失營收）的流出營業利益比（邊際）：低",
-  "value": 33843.664836359,
+  "value": 34427.7258032735,
   "source": "Sens!D85"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失營收）的流出營業利益比（邊際）：低",
-  "value": 0.000710395022921695,
+  "value": 0.000696804533061979,
   "source": "Sens!E85"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失營收）的流出營業利益比（邊際）：高",
-  "value": 33803.6226636905,
+  "value": 34387.7713180687,
   "source": "Sens!D86"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失營收）的流出營業利益比（邊際）：高",
-  "value": -0.000473596681949018,
+  "value": -0.000464536355374023,
   "source": "Sens!E86"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：AI 分部虧損隨 AI 月活擴大：FY2027 起額外增加的虧損占近四季 AI 虧損比例（一次墊高、",
-  "value": 32915.6815437809,
+  "value": 33501.2343047541,
   "source": "Sens!D87"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 分部虧損隨 AI 月活擴大：FY2027 起額外增加的虧損占近四季 AI 虧損比例（一次墊高、",
-  "value": -0.0267287884041888,
+  "value": -0.0262331497512623,
   "source": "Sens!E87"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：稅率（韓國法人稅最高級距 25%，含地方稅 10% 附加＝27.5%；2026 年起）：低",
-  "value": 34725.8888663967,
+  "value": 35310.1380406076,
   "source": "Sens!D88"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（韓國法人稅最高級距 25%，含地方稅 10% 附加＝27.5%；2026 年起）：低",
-  "value": 0.0267965402990467,
+  "value": 0.0263455247310469,
   "source": "Sens!E88"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：稅率（韓國法人稅最高級距 25%，含地方稅 10% 附加＝27.5%；2026 年起）：高",
-  "value": 33240.324794593,
+  "value": 33824.4710113937,
   "source": "Sens!D89"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（韓國法人稅最高級距 25%，含地方稅 10% 附加＝27.5%；2026 年起）：高",
-  "value": -0.0171295361561674,
+  "value": -0.016837758917422,
   "source": "Sens!E89"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：預測期淨財務收益（近四季金融收益 − 金融費用）：低",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D90"
  },
  {
@@ -1795,7 +1795,7 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：預測期淨財務收益（近四季金融收益 − 金融費用）：高",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D91"
  },
  {
@@ -1809,119 +1809,119 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（近四季 681 ÷ 營收）：低",
-  "value": 34666.0619919022,
+  "value": 35250.7266218264,
   "source": "Sens!D92"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（近四季 681 ÷ 營收）：低",
-  "value": 0.0250275423049506,
+  "value": 0.0246186370107586,
   "source": "Sens!E92"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（近四季 681 ÷ 營收）：高",
-  "value": 32854.5242312677,
+  "value": 33438.0094869502,
   "source": "Sens!D93"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（近四季 681 ÷ 營收）：高",
-  "value": -0.0285371256117442,
+  "value": -0.028070880001151,
   "source": "Sens!E93"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：租賃現金支出占營收（代理）：低",
-  "value": 34190.7613006039,
+  "value": 34775.1164932066,
   "source": "Sens!D94"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃現金支出占營收（代理）：低",
-  "value": 0.0109735577603218,
+  "value": 0.0107942694462844,
   "source": "Sens!E94"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：租賃現金支出占營收（代理）：高",
-  "value": 33284.9924202866,
+  "value": 33868.7579257685,
   "source": "Sens!D95"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃現金支出占營收（代理）：高",
-  "value": -0.0158087761980271,
+  "value": -0.0155504890596705,
   "source": "Sens!E95"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：折舊年限（資本支出與租賃）：低",
-  "value": 34281.2786146839,
+  "value": 34865.5764366333,
   "source": "Sens!D96"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊年限（資本支出與租賃）：低",
-  "value": 0.013650029636739,
+  "value": 0.0134236320955226,
   "source": "Sens!E96"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：折舊年限（資本支出與租賃）：高",
-  "value": 33475.4906278017,
+  "value": 34059.4834331268,
   "source": "Sens!D97"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊年限（資本支出與租賃）：高",
-  "value": -0.0101760074829561,
+  "value": -0.0100067477493383,
   "source": "Sens!E97"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：低",
-  "value": 33932.6666703673,
+  "value": 34516.8480925807,
   "source": "Sens!D98"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：低",
-  "value": 0.00334205624811301,
+  "value": 0.00328728613013318,
   "source": "Sens!E98"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：高",
-  "value": 33631.2609700756,
+  "value": 34215.2614781005,
   "source": "Sens!D99"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：高",
-  "value": -0.00557009374685558,
+  "value": -0.00547881021688679,
   "source": "Sens!E99"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每股股利年增：低",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D100"
  },
  {
@@ -1935,7 +1935,7 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：每股股利年增：高",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Sens!D101"
  },
  {
@@ -1949,371 +1949,371 @@
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：β（StockAnalysis 5 年月 1.14，Blume 調整）：低",
-  "value": 34970.8969274724,
+  "value": 35552.8740664934,
   "source": "Sens!D102"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：β（StockAnalysis 5 年月 1.14，Blume 調整）：低",
-  "value": 0.0340410900476737,
+  "value": 0.0334010347823637,
   "source": "Sens!E102"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：β（StockAnalysis 5 年月 1.14，Blume 調整）：高",
-  "value": 32447.404066887,
+  "value": 33035.2075588898,
   "source": "Sens!D103"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：β（StockAnalysis 5 年月 1.14，Blume 調整）：高",
-  "value": -0.0405751062054274,
+  "value": -0.0397789609988064,
   "source": "Sens!E103"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 35139.9617033666,
+  "value": 35721.6873486251,
   "source": "Sens!D104"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.039040101812138,
+  "value": 0.0383078622898567,
   "source": "Sens!E104"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 32794.1294436093,
+  "value": 33380.8632164112,
   "source": "Sens!D105"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0303229160132031,
+  "value": -0.0297319275721155,
   "source": "Sens!E105"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：低",
-  "value": 33926.8435267606,
+  "value": 34509.4488750268,
   "source": "Sens!D106"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：低",
-  "value": 0.00316987393963308,
+  "value": 0.00307221606118513,
   "source": "Sens!E106"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：高",
-  "value": 33501.1300808289,
+  "value": 34089.5857208833,
   "source": "Sens!D107"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：高",
-  "value": -0.00941788429236545,
+  "value": -0.00913177670596499,
   "source": "Sens!E107"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 33744.9112635551,
+  "value": 34329.2476943626,
   "source": "Sens!D108"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00220961164090594,
+  "value": -0.00216561889469225,
   "source": "Sens!E108"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 33894.3678019607,
+  "value": 34478.2585299386,
   "source": "Sens!D109"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00220961164090472,
+  "value": 0.00216561889469213,
   "source": "Sens!E109"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 讀數）：低",
-  "value": 27814.7218174551,
+  "value": 28172.6786613879,
   "source": "Sens!D110"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 讀數）：低",
-  "value": -0.177557117647171,
+  "value": -0.181116125047474,
   "source": "Sens!E110"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 讀數）：高",
-  "value": 45341.5180367113,
+  "value": 46359.5676918939,
   "source": "Sens!D111"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整 相對倍數（本公司 ÷ 同業；歷史 PS 讀數）：高",
-  "value": 0.340686023362053,
+  "value": 0.347514834813786,
   "source": "Sens!E111"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S：基準取 2026-12-18 現價中位；對照案取資料庫最近一季中位：高",
-  "value": 36765.2934609327,
+  "label": "敏感度：同業 P/S：基準取 2026-12-23 現價中位；對照案取資料庫最近一季中位：高",
+  "value": 36771.2015150817,
   "source": "Sens!D112"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S：基準取 2026-12-18 現價中位；對照案取資料庫最近一季中位：高",
-  "value": 0.0870989155671396,
+  "label": "敏感度相對基準：同業 P/S：基準取 2026-12-23 現價中位；對照案取資料庫最近一季中位：高",
+  "value": 0.0688136667884345,
   "source": "Sens!E112"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
-  "value": 32965.1264529721,
+  "value": 33792.8970310186,
   "source": "Sens!D113"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
-  "value": -0.025266770775547,
+  "value": -0.0177555070558935,
   "source": "Sens!E113"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
-  "value": 34674.1526125438,
+  "value": 35014.6091932827,
   "source": "Sens!D114"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
-  "value": 0.0252667707755487,
+  "value": 0.0177555070558959,
   "source": "Sens!E114"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
-  "value": 32921.8484070463,
+  "value": 33509.6035109824,
   "source": "Sens!D115"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 單價取市場價級距，同時 R 上調 0.08（高價模型換得較高變現）：高",
-  "value": -0.0265464427804446,
+  "value": -0.0259898854131821,
   "source": "Sens!E115"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：模型組合：50% 開啟路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
-  "value": 33895.9227004189,
+  "value": 34479.6857028047,
   "source": "Sens!D116"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：50% 開啟路由到低價模型（品質代價 R 下修依 In 頁基準）：高",
-  "value": 0.00225558783934088,
+  "value": 0.00220710195212037,
   "source": "Sens!E116"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
-  "value": 33882.6430762865,
+  "value": 34466.4111578323,
   "source": "Sens!D117"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：50% 路由到低價模型，品質代價加重（R 全數下修 0.20）：高",
-  "value": 0.00186292770706653,
+  "value": 0.00182125611346651,
   "source": "Sens!E117"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）：低",
-  "value": 33902.5605216658,
+  "value": 34486.320985233,
   "source": "Sens!D118"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：50% 路由到低價模型，品質代價輕微（R 全數下修 0.05）：低",
-  "value": 0.00245185903970269,
+  "value": 0.00239996702723788,
   "source": "Sens!E118"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：非控制權益取高案且現金折減 30%（兩個資產負債表保守項同時發生）：低",
-  "value": 29690.9826840738,
+  "value": 30270.00736164,
   "source": "Sens!D119"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益取高案且現金折減 30%（兩個資產負債表保守項同時發生）：低",
-  "value": -0.122078676938147,
+  "value": -0.120153918586593,
   "source": "Sens!E119"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：現金折減 30%、非控制權益取高案、營業利益率回到公司指引 10%：低",
-  "value": 27831.1603296587,
+  "value": 28413.3769695039,
   "source": "Sens!D120"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：現金折減 30%、非控制權益取高案、營業利益率回到公司指引 10%：低",
-  "value": -0.177071053560424,
+  "value": -0.174119844515773,
   "source": "Sens!E120"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：營業利益率取公司 FY2026 指引 10%：低",
-  "value": 31959.8171783428,
+  "value": 32547.1227200145,
   "source": "Sens!D121"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率取公司 FY2026 指引 10%：低",
-  "value": -0.0549923766222785,
+  "value": -0.0539659259291796,
   "source": "Sens!E121"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：Mobility 出表且 TPG 求償全額敗訴：低",
-  "value": 30448.8813643682,
+  "value": 30974.5926349699,
   "source": "Sens!D122"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：Mobility 出表且 TPG 求償全額敗訴：低",
-  "value": -0.0996686604280564,
+  "value": -0.0996740229475023,
   "source": "Sens!E122"
  },
  {
   "page": "Kakao",
   "fig": "圖1",
   "label": "敏感度：持股改回前版算法（權益法收益 86.6 乘 10 倍）：低",
-  "value": 30581.4484613213,
+  "value": 31161.5707096196,
   "source": "Sens!D123"
  },
  {
   "page": "Kakao",
   "fig": "圖3",
   "label": "敏感度相對基準：持股改回前版算法（權益法收益 86.6 乘 10 倍）：低",
-  "value": -0.0957488345876688,
+  "value": -0.0942392067505549,
   "source": "Sens!E123"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 14.965186653983112,
+  "value": 15.706969087247103,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "現金流折現目標價",
-  "value": 35955.9222322226,
+  "value": 35930.8933149807,
   "source": "Val!B6"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "同業比較目標價",
-  "value": 31683.3568332933,
+  "value": 32876.6129093205,
   "source": "Val!B7"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "仍扣少數股權的加權目標價",
-  "value": 30225.7532179201,
+  "value": 30809.8667973128,
   "source": "Val!B111"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "AI 淨效果 FY2032E 情境 A",
-  "value": -9.45847017388136,
+  "value": -9.37027030468516,
   "source": "Val!B106"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "AI 淨效果 FY2032E 情境 B",
-  "value": -34.947593080781,
+  "value": -34.9039341455288,
   "source": "Val!C106"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "AI 淨效果 FY2032E 情境 C",
-  "value": -85.3174101433835,
+  "value": -85.2750742061693,
   "source": "Val!D106"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "現價隱含 FY2028–FY2032 營業利益率",
-  "value": 0.0974356097455023,
+  "value": 0.105024354926881,
   "source": "RevDCF!B9"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "模型 FY2028–FY2032 平均營業利益率",
-  "value": 0.113938889406358,
+  "value": 0.113941160019196,
   "source": "RevDCF!B10"
  },
  {
@@ -2355,14 +2355,14 @@
   "page": "Kakao",
   "fig": "命題",
   "label": "上列占市值",
-  "value": 0.332999476720863,
+  "value": 0.317271488406685,
   "source": "Val!B115"
  },
  {
   "page": "Kakao",
   "fig": "命題",
   "label": "升為買進所需的相對倍數",
-  "value": 0.9818234038193802,
+  "value": 0.9467686680097712,
   "source": "本頁計算：（2 × 1.25 × 最新收盤 − 現金流折現）÷ 同業比較 × 相對倍數"
  },
  {
@@ -2383,56 +2383,56 @@
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：現價（韓元）",
-  "value": 29250.0,
+  "value": 30700.0,
   "source": "RevDCF!B4"
  },
  {
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：現價隱含股權價值（十億韓元；以 ke 倒推 12 個月前＝現價）",
-  "value": 13006.3708125,
+  "value": 13651.131075,
   "source": "RevDCF!B5"
  },
  {
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：現價隱含企業價值 EV（扣淨現金與權益法投資，加非控制權益與租賃負債處理）",
-  "value": 6902.8231379,
+  "value": 7547.5834004,
   "source": "RevDCF!B6"
  },
  {
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：現價隱含 FY2028–FY2032 營業利益率",
-  "value": 0.0974356097455023,
+  "value": 0.105024354926881,
   "source": "RevDCF!B9"
  },
  {
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：模型情境 B FY2028–FY2032 平均營業利益率",
-  "value": 0.113938889406358,
+  "value": 0.113941160019196,
   "source": "RevDCF!B10"
  },
  {
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：Comparable：現價 ÷ 模型每股價值",
-  "value": 0.922931890562402,
+  "value": 0.933522148837194,
   "source": "RevDCF!B11"
  },
  {
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：Comparable 主腿：現價隱含 P/S（現價市值 ÷ 目標時點 TTM 營收）",
-  "value": 1.45094864199529,
+  "value": 1.52137838376317,
   "source": "RevDCF!B12"
  },
  {
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：Comparable 主腿：模型 P/S（同業中位 x 相對倍數）",
-  "value": 1.57210803617495,
+  "value": 1.62971857246046,
   "source": "RevDCF!B13"
  },
  {
@@ -2446,7 +2446,7 @@
   "page": "Kakao",
   "fig": "表4",
   "label": "RevDCF：模型 WACC",
-  "value": 0.0882755076968419,
+  "value": 0.088525151925435,
   "source": "RevDCF!B15"
  },
  {
@@ -2537,28 +2537,28 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1029.64633445286,
+  "value": 1029.65255617421,
   "source": "PL!G86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 1101.22027279151,
+  "value": 1101.23275749486,
   "source": "PL!H86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1172.34698999485,
+  "value": 1172.36577909385,
   "source": "PL!I86"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 1240.4760448018,
+  "value": 1240.50117986307,
   "source": "PL!J86"
  },
  {
@@ -2593,28 +2593,28 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.115143633756038,
+  "value": 0.115144329520768,
   "source": "PL!G87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.114697096337116,
+  "value": 0.114698396675711,
   "source": "PL!H87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.114293524658414,
+  "value": 0.114295356430379,
   "source": "PL!I87"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.113920552685939,
+  "value": 0.113922860993369,
   "source": "PL!J87"
  },
  {
@@ -2635,28 +2635,28 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 869.108492478325,
+  "value": 869.1130032263,
   "source": "PL!G94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 920.999597773846,
+  "value": 921.008649183771,
   "source": "PL!H94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 972.566467746267,
+  "value": 972.580089843038,
   "source": "PL!I94"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 1021.96003248131,
+  "value": 1021.97825540072,
   "source": "PL!J94"
  },
  {
@@ -2670,28 +2670,28 @@
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS（持續營業合計淨利 ÷ 完全稀釋股數，韓元） FY2027",
-  "value": 1954.53626314877,
+  "value": 1954.54640736042,
   "source": "PL!G95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS（持續營業合計淨利 ÷ 完全稀釋股數，韓元） FY2028",
-  "value": 2071.23406084921,
+  "value": 2071.25441654598,
   "source": "PL!H95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS（持續營業合計淨利 ÷ 完全稀釋股數，韓元） FY2029",
-  "value": 2187.20268641259,
+  "value": 2187.23332111741,
   "source": "PL!I95"
  },
  {
   "page": "Kakao",
   "fig": "表5",
   "label": "EPS（持續營業合計淨利 ÷ 完全稀釋股數，韓元） FY2030",
-  "value": 2298.28377039271,
+  "value": 2298.32475187791,
   "source": "PL!J95"
  },
  {
@@ -2754,7 +2754,7 @@
   "page": "Kakao",
   "fig": "表8",
   "label": "EPS（韓元） 模型",
-  "value": 1954.53626314877,
+  "value": 1954.54640736042,
   "source": "Recon!C8"
  },
  {
@@ -2838,7 +2838,7 @@
   "page": "Kakao",
   "fig": "表8",
   "label": "券商目標價：Korea Investment & Securities（3Q26 預覽） 模型",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Recon!C20"
  },
  {
@@ -2859,7 +2859,7 @@
   "page": "Kakao",
   "fig": "表8",
   "label": "共識平均目標價 模型",
-  "value": 33819.6395327579,
+  "value": 34403.7531121506,
   "source": "Recon!C21"
  },
  {

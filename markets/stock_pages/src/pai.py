@@ -239,6 +239,12 @@ def blocks(s):
     return out
 
 
+def page_ver(key):
+    """頁首版本讀 manifest.csv（出新版前先把該列版本加一）；還沒列入的新頁用 v2.0。"""
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manifest.csv")
+    return next((r["version"] for r in csv.DictReader(open(p, encoding="utf-8")) if r["folder"] == key), "v2.0")
+
+
 def find_in(s, b, prefixes, exclude=("率", "檢查", "年增", "：")):
     j0, j1, sc = b[0], b[1], b[3]
     for p in prefixes:
@@ -669,13 +675,13 @@ def make(key, out_html, out_json):
         t0 = f"<b>{'連保守情境都高於現價' if tpS[2] >= s.px2 else '保守情境低於現價，基準情境以上都高於現價' if tpS[1] >= s.px2 else '只有樂觀情境高於現價'}。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}。"
         q0 = f"現價相當於模型的哪一種算法？{P}的上檔靠什麼？"
     elif vrate == "中立" and not above:   # 加權目標價仍在 −25% 以內，但所有算法都低於最新收盤
-        t0 = (f"<b>沒有任何一種算法到得了現價，加權目標價仍在中立區間。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
+        t0 = (f"<b>沒有任何一種加權結果到得了現價，加權目標價仍在中立區間。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
         q0 = f"現價相當於模型的哪一種算法？"
     elif vrate == "中立":
         t0 = f"<b>現價落在模型的算法之間。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}；高於現價的有 {len(above)} 種。"
         q0 = f"現價相當於模型的哪一種算法？"
     else:
-        t0 = (f"<b>{'沒有任何一種算法到得了現價' if not above else '下列算法裡只有「' + '、'.join(above) + '」到得了現價'}。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
+        t0 = (f"<b>{'沒有任何一種加權結果到得了現價' if not above else '下列算法裡只有「' + '、'.join(above) + '」到得了現價'}。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
         q0 = f"用哪一種算法，{P}才值現在的股價？"
     c0 = card("c0", "圖 1｜本頁最重要的一張", q0, t0,
               hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=250),
@@ -958,7 +964,7 @@ def make(key, out_html, out_json):
             "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果；「我們怎麼看」與重點觀察是研究判讀，市場怎麼想屬推論。")
     if bad:
         print("WARN checks not zero:", bad[:3])
-    build(s, f"{c['title']}（{c['code']}）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec8 + sec9, foot, out_html, out_json, ver="v2.0", rec=False,
+    build(s, f"{c['title']}（{c['code']}）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec8 + sec9, foot, out_html, out_json, ver=page_ver(key), rec=False,
           navs=[("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s8", "8 對帳"), ("s9", "9 資料狀態")])
     return dict(rate=rate, up=up, tp=tp, px=s.px2, segs=[x[1] for x in segs] if segs else None)
 

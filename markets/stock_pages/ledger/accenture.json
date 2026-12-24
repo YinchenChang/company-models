@@ -2,36 +2,36 @@
  {
   "page": "Accenture",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 222.149994,
+  "label": "最新收盤（2026-12-23）",
+  "value": 223.889999,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Accenture",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Val!B10"
  },
  {
   "page": "Accenture",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 163.358750275144,
+  "value": 163.52968714832,
   "source": "Val!B8"
  },
  {
   "page": "Accenture",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 268.802031514647,
+  "value": 271.752298739349,
   "source": "Val!B9"
  },
  {
   "page": "Accenture",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 222.149994,
+  "value": 223.889999,
   "source": "Val!B5"
  },
  {
@@ -59,70 +59,70 @@
   "page": "Accenture",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 236.591851647072,
+  "value": 238.22339031228,
   "source": "Val!C81"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 220.636896284001,
+  "value": 222.209406383599,
   "source": "Val!D81"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 186.455919364508,
+  "value": 187.921768695861,
   "source": "Val!E81"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 201.809934364866,
+  "value": 202.016348537047,
   "source": "Val!C44"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 172.140726673225,
+  "value": 172.319713121064,
   "source": "Val!D44"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 107.343613389262,
+  "value": 107.462973814107,
   "source": "Val!E44"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "同業比較 樂觀（A）",
-  "value": 271.373768929279,
+  "value": 274.430432087514,
   "source": "Val!C55"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "同業比較 基準（B）",
-  "value": 269.133065894776,
+  "value": 272.099099646134,
   "source": "Val!D55"
  },
  {
   "page": "Accenture",
   "fig": "表2",
   "label": "同業比較 保守（C）",
-  "value": 265.568225339755,
+  "value": 268.380563577614,
   "source": "Val!E55"
  },
  {
   "page": "Accenture",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.0273220943913417,
+  "value": -0.02791105491123347,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -521,595 +521,595 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": 215.834313144634,
+  "value": 217.394756823584,
   "source": "Sens!D10"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": -0.00113882499583784,
+  "value": -0.00113138667913704,
   "source": "Sens!E10"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": 216.296878711729,
+  "value": 217.857619723739,
   "source": "Sens!D11"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": 0.00100188552944069,
+  "value": 0.00099533997237411,
   "source": "Sens!E11"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：短期投資（5.945）＋非流動投資（934.199，未上市股權）（2026-11-30；帳面）",
-  "value": 215.234224470185,
+  "value": 216.794826519124,
   "source": "Sens!D12"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：短期投資（5.945）＋非流動投資（934.199，未上市股權）（2026-11-30；帳面）",
-  "value": -0.00391597970184199,
+  "value": -0.00388790003788109,
   "source": "Sens!E12"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年美債）",
-  "value": 221.46845629985,
+  "value": 223.026365565704,
   "source": "Sens!D13"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": 0.0249354667614208,
+  "value": 0.024744293568165,
   "source": "Sens!E13"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年美債）",
-  "value": 212.55727235536,
+  "value": 214.119573112959,
   "source": "Sens!D14"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": -0.0163046657077236,
+  "value": -0.0161799474595513,
   "source": "Sens!E14"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": 221.94601413554,
+  "value": 223.506690675534,
   "source": "Sens!D15"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": 0.0271455601146964,
+  "value": 0.0269512542300012,
   "source": "Sens!E15"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": 210.918823693473,
+  "value": 212.47955119484,
   "source": "Sens!D16"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": -0.0238872540911552,
+  "value": -0.023715393314378,
   "source": "Sens!E16"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 225.813536995217,
+  "value": 227.374385066087,
   "source": "Sens!D17"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0450440970604122,
+  "value": 0.0447222372522627,
   "source": "Sens!E17"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 208.143618727983,
+  "value": 209.70449036826,
   "source": "Sens!D18"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0367306451735042,
+  "value": -0.036466028151337,
   "source": "Sens!E18"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 216.300434184745,
+  "value": 217.859339715346,
   "source": "Sens!D19"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": 0.0010183399286634,
+  "value": 0.00100324285676989,
   "source": "Sens!E19"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 215.534789572461,
+  "value": 217.099564417658,
   "source": "Sens!D20"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": -0.00252499229650094,
+  "value": -0.00248771391295999,
   "source": "Sens!E20"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 215.507561998435,
+  "value": 217.067695123575,
   "source": "Sens!D21"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": -0.00265099898277743,
+  "value": -0.00263414448034505,
   "source": "Sens!E21"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 216.653219791356,
+  "value": 218.214290764095,
   "source": "Sens!D22"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": 0.00265099898277721,
+  "value": 0.00263414448034682,
   "source": "Sens!E22"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 209.711569293857,
+  "value": 211.272408761133,
   "source": "Sens!D23"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.0294743154372411,
+  "value": -0.0292618779971534,
   "source": "Sens!E23"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 220.321351966568,
+  "value": 221.882361441836,
   "source": "Sens!D24"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.0196267743412928,
+  "value": 0.0194879119077338,
   "source": "Sens!E24"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 220.106431835853,
+  "value": 221.67226133573,
   "source": "Sens!D25"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": 0.0186321439177504,
+  "value": 0.0185225601912942,
   "source": "Sens!E25"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 213.607225385175,
+  "value": 215.164665563808,
   "source": "Sens!D26"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": -0.0114455805058381,
+  "value": -0.0113780375035593,
   "source": "Sens!E26"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 237.169047142796,
+  "value": 239.285515262041,
   "source": "Sens!D27"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.0975963444001648,
+  "value": 0.0994505769590559,
   "source": "Sens!E27"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 194.991734646995,
+  "value": 195.996470625629,
   "source": "Sens!D28"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.097596344400165,
+  "value": -0.0994505769590542,
   "source": "Sens!E28"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；只用 PS 讀數）",
-  "value": 173.37690786602,
+  "value": 174.468812987146,
   "source": "Sens!D29"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；只用 PS 讀數）",
-  "value": -0.197627757206562,
+  "value": -0.198364193127119,
   "source": "Sens!E29"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；只用 PS 讀數）",
-  "value": 239.375769001781,
+  "value": 241.192052118786,
   "source": "Sens!D30"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；只用 PS 讀數）",
-  "value": 0.107808848412426,
+  "value": 0.108210585039137,
   "source": "Sens!E30"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：利用率（FY2026；全預測期持平）",
-  "value": 216.097461535458,
+  "value": 217.658079332002,
   "source": "Sens!D31"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：利用率（FY2026；全預測期持平）",
-  "value": 7.90013406204437e-05,
+  "value": 7.85072147304611e-05,
   "source": "Sens!E31"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：利用率（FY2026；全預測期持平）",
-  "value": 216.07356263867,
+  "value": 217.634158388568,
   "source": "Sens!D32"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：利用率（FY2026；全預測期持平）",
-  "value": -3.1600536250509e-05,
+  "value": -3.14028858918736e-05,
   "source": "Sens!E32"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：每人年可用工時",
-  "value": 216.093902125298,
+  "value": 217.654516638299,
   "source": "Sens!D33"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：每人年可用工時",
-  "value": 6.25287206605929e-05,
+  "value": 6.21376252756267e-05,
   "source": "Sens!E33"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：每人年可用工時",
-  "value": 216.066879664493,
+  "value": 217.62746924937,
   "source": "Sens!D34"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：每人年可用工時",
-  "value": -6.25287206607039e-05,
+  "value": -6.21376252786243e-05,
   "source": "Sens!E34"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 前淨人力成長（含併購併入）",
-  "value": 206.275762448369,
+  "value": 207.774341556085,
   "source": "Sens!D35"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前淨人力成長（含併購併入）",
-  "value": -0.0453749107261455,
+  "value": -0.0453345266178602,
   "source": "Sens!E35"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 前淨人力成長（含併購併入）",
-  "value": 226.391770142504,
+  "value": 228.015834767481,
   "source": "Sens!D36"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前淨人力成長（含併購併入）",
-  "value": 0.04772010641458,
+  "value": 0.0476695207245428,
   "source": "Sens!E36"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 206.156475779699,
+  "value": 207.654428366656,
   "source": "Sens!D37"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": -0.0459269583607133,
+  "value": -0.0458854944654474,
   "source": "Sens!E37"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 226.522918932498,
+  "value": 228.147640192209,
   "source": "Sens!D38"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 0.0483270508460061,
+  "value": 0.0482751300950257,
   "source": "Sens!E38"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 217.712098699805,
+  "value": 219.284486528698,
   "source": "Sens!D39"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 0.00755139232279145,
+  "value": 0.00755139720065201,
   "source": "Sens!E39"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 213.632829187531,
+  "value": 215.17575256654,
   "source": "Sens!D40"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": -0.0113270884841885,
+  "value": -0.011327095800978,
   "source": "Sens!E40"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": 213.821120698332,
+  "value": 215.365902980581,
   "source": "Sens!D41"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": -0.0104556928428663,
+  "value": -0.0104534073865438,
   "source": "Sens!E41"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": 219.845841222502,
+  "value": 221.432809549257,
   "source": "Sens!D42"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": 0.0174261547381134,
+  "value": 0.0174223456442359,
   "source": "Sens!E42"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）",
-  "value": 216.220033000201,
+  "value": 217.780763868483,
   "source": "Sens!D43"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）",
-  "value": 0.0006462507066336,
+  "value": 0.000642208633390373,
   "source": "Sens!E43"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一邊）",
-  "value": 214.93876877847,
+  "value": 216.498317685086,
   "source": "Sens!D44"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一邊）",
-  "value": -0.00528332122918462,
+  "value": -0.00525027589376836,
   "source": "Sens!E44"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：每件推論成本逐年變動（FY2028 起）",
-  "value": 216.306677798794,
+  "value": 217.867483493177,
   "source": "Sens!D45"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：每件推論成本逐年變動（FY2028 起）",
-  "value": 0.00104723479516733,
+  "value": 0.00104066125723201,
   "source": "Sens!E45"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 193.895011709397,
+  "value": 195.4351943963,
   "source": "Sens!D46"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": -0.102671876395715,
+  "value": -0.102029485563252,
   "source": "Sens!E46"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 245.66089647556,
+  "value": 247.248724340547,
   "source": "Sens!D47"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 0.136895835194286,
+  "value": 0.136039314084332,
   "source": "Sens!E47"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 225.083040423824,
+  "value": 226.652002924126,
   "source": "Sens!D48"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 0.0416634267072735,
+  "value": 0.0414030916621329,
   "source": "Sens!E48"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 207.077741365967,
+  "value": 208.629982963544,
   "source": "Sens!D49"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": -0.0416634267072736,
+  "value": -0.0414030916621311,
   "source": "Sens!E49"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：營業費用率逐年變動（FY2027 起）",
-  "value": 221.789212045023,
+  "value": 223.355115573908,
   "source": "Sens!D50"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用率逐年變動（FY2027 起）",
-  "value": 0.0264198945886964,
+  "value": 0.026254808677278,
   "source": "Sens!E50"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：營業費用率逐年變動（FY2027 起）",
-  "value": 212.775283913243,
+  "value": 214.332816684319,
   "source": "Sens!D51"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用率逐年變動（FY2027 起）",
-  "value": -0.0152957284460864,
+  "value": -0.0152001523921073,
   "source": "Sens!E51"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：EMEA 營收占比逐年變動",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D52"
  },
  {
@@ -1123,7 +1123,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：EMEA 營收占比逐年變動",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D53"
  },
  {
@@ -1137,7 +1137,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：Asia Pacific 營收占比逐年變動",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D54"
  },
  {
@@ -1151,7 +1151,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：Asia Pacific 營收占比逐年變動",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D55"
  },
  {
@@ -1165,175 +1165,175 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷占營收",
-  "value": 215.373603941899,
+  "value": 216.933336843242,
   "source": "Sens!D56"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷占營收",
-  "value": -0.00327094443910136,
+  "value": -0.00325148351430027,
   "source": "Sens!E56"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷占營收",
-  "value": 216.752700435551,
+  "value": 218.314129234642,
   "source": "Sens!D57"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷占營收",
-  "value": 0.00311138617378059,
+  "value": 0.00309287456238039,
   "source": "Sens!E57"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收",
-  "value": 216.942326203428,
+  "value": 218.50398818846,
   "source": "Sens!D58"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收",
-  "value": 0.0039889566330511,
+  "value": 0.00396522379792619,
   "source": "Sens!E58"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收",
-  "value": 215.218455586363,
+  "value": 216.77799769921,
   "source": "Sens!D59"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收",
-  "value": -0.00398895663305132,
+  "value": -0.00396522379792452,
   "source": "Sens!E59"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 216.367627373553,
+  "value": 217.92858190851,
   "source": "Sens!D60"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 0.00132930377193374,
+  "value": 0.0013213915300847,
   "source": "Sens!E60"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 215.410172444696,
+  "value": 216.96995202626,
   "source": "Sens!D61"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": -0.00310170880117255,
+  "value": -0.0030832469035279,
   "source": "Sens!E61"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2027 併購現金支出（全年；FCFF 內）",
-  "value": 217.836414720673,
+  "value": 219.399288924961,
   "source": "Sens!D62"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 併購現金支出（全年；FCFF 內）",
-  "value": 0.00812671533268206,
+  "value": 0.0080788823711162,
   "source": "Sens!E62"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2027 併購現金支出（全年；FCFF 內）",
-  "value": 215.202378982007,
+  "value": 216.761844953272,
   "source": "Sens!D63"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 併購現金支出（全年；FCFF 內）",
-  "value": -0.00406335766634003,
+  "value": -0.00403944118555688,
   "source": "Sens!E63"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": 222.819540544454,
+  "value": 224.388337493357,
   "source": "Sens!D64"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": 0.0311881592848307,
+  "value": 0.0310021768337705,
   "source": "Sens!E64"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": 211.026028657727,
+  "value": 212.580484531693,
   "source": "Sens!D65"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": -0.0233911194636214,
+  "value": -0.0232516326253287,
   "source": "Sens!E65"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2027 匯率對營收的影響（美元相對當地幣；乘在 FY2027 時薪，之後匯率持平）",
-  "value": 213.628215378766,
+  "value": 215.172683928833,
   "source": "Sens!D66"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 匯率對營收的影響（美元相對當地幣；乘在 FY2027 時薪，之後匯率持平）",
-  "value": -0.0113484407630599,
+  "value": -0.0113411953401572,
   "source": "Sens!E66"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2027 匯率對營收的影響（美元相對當地幣；乘在 FY2027 時薪，之後匯率持平）",
-  "value": 220.984741927154,
+  "value": 222.577610973838,
   "source": "Sens!D67"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 匯率對營收的影響（美元相對當地幣；乘在 FY2027 時薪，之後匯率持平）",
-  "value": 0.022696881526117,
+  "value": 0.0226823906803124,
   "source": "Sens!E67"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：業外淨額（利息收入－利息費用＋其他；只影響 EPS 與收支關卡，不進目標價）",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D68"
  },
  {
@@ -1347,7 +1347,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：業外淨額（利息收入－利息費用＋其他；只影響 EPS 與收支關卡，不進目標價）",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D69"
  },
  {
@@ -1361,7 +1361,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：非控制權益占淨利比例",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D70"
  },
  {
@@ -1375,7 +1375,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：非控制權益占淨利比例",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D71"
  },
  {
@@ -1389,7 +1389,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2027 加權稀釋股數（僅 EPS 顯示）",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D72"
  },
  {
@@ -1403,7 +1403,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2027 加權稀釋股數（僅 EPS 顯示）",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D73"
  },
  {
@@ -1417,7 +1417,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D74"
  },
  {
@@ -1431,7 +1431,7 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Sens!D75"
  },
  {
@@ -1445,140 +1445,140 @@
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：PS 與 PSG 兩讀數幾何平均（前一版做法，未採用）",
-  "value": 225.024126025534,
+  "value": 226.682891055139,
   "source": "Sens!D76"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：PS 與 PSG 兩讀數幾何平均（前一版做法，未採用）",
-  "value": 0.0413907763383714,
+  "value": 0.0415450140573361,
   "source": "Sens!E76"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：只用 PSG 讀數（未採用）",
-  "value": 234.563023310538,
+  "value": 236.326483590626,
   "source": "Sens!D77"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：只用 PSG 讀數（未採用）",
-  "value": 0.0855359079049087,
+  "value": 0.0858546471142649,
   "source": "Sens!E77"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：近 8 季中位",
-  "value": 208.974311556165,
+  "value": 210.456920024285,
   "source": "Sens!D78"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：近 8 季中位",
-  "value": -0.0328862758406755,
+  "value": -0.0330088225677401,
   "source": "Sens!E78"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：本公司現行 P/S 相對同業（溢價不變）",
-  "value": 195.43106942475,
+  "value": 196.458933109821,
   "source": "Sens!D79"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：本公司現行 P/S 相對同業（溢價不變）",
-  "value": -0.0955631438124787,
+  "value": -0.097325690107838,
   "source": "Sens!E79"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
-  "value": 231.034324737561,
+  "value": 231.180647252461,
   "source": "Sens!D80"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
-  "value": 0.0692054183201625,
+  "value": 0.0622109563345001,
   "source": "Sens!E80"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 222.134412300442,
+  "value": 223.734877766106,
   "source": "Sens!D81"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 0.0280174493413021,
+  "value": 0.0279997106236498,
   "source": "Sens!E81"
  },
  {
   "page": "Accenture",
   "fig": "圖1",
   "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": 212.942527294648,
+  "value": 214.483095373822,
   "source": "Sens!D82"
  },
  {
   "page": "Accenture",
   "fig": "圖3",
   "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": -0.0145217415946541,
+  "value": -0.0145096634935301,
   "source": "Sens!E82"
  },
  {
   "page": "Accenture",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 15.4267344700043,
+  "value": 15.547565421327574,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；US$）",
-  "value": 162.098199224041,
+  "value": 162.260302604776,
   "source": "RevDCF!B5"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：現價（US$）",
-  "value": 222.149994,
+  "value": 223.889999,
   "source": "RevDCF!B6"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
-  "value": 36602.2414960482,
+  "value": 37563.9902054885,
   "source": "RevDCF!B7"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（US$M）",
-  "value": 6757.46195906084,
+  "value": 6764.10890453276,
   "source": "RevDCF!B8"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
-  "value": 5.41656641469799,
+  "value": 5.5534277664152,
   "source": "RevDCF!B9"
  },
  {
@@ -1592,35 +1592,35 @@
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 營業利益率",
-  "value": 0.225072419224134,
+  "value": 0.226441032741306,
   "source": "RevDCF!B11"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：情境 B 企業價值（US$M）",
-  "value": 103418.928926885,
+  "value": 103517.732753,
   "source": "RevDCF!B12"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：現價隱含的企業價值（US$M）",
-  "value": 140021.170422933,
+  "value": 141081.722958489,
   "source": "RevDCF!B13"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B）",
-  "value": 1.35392207089986,
+  "value": 1.36287493172903,
   "source": "RevDCF!B14"
  },
  {
   "page": "Accenture",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 EV／TTM 營業利益倍數（情境 B；目標日 TTM）",
-  "value": 11.3899925717457,
+  "value": 11.4688734798599,
   "source": "RevDCF!B15"
  },
  {
@@ -2474,7 +2474,7 @@
   "page": "Accenture",
   "fig": "表8",
   "label": "個別賣方目標價（US$） 模型",
-  "value": 216.080390894896,
+  "value": 217.640992943835,
   "source": "Recon!B15"
  },
  {

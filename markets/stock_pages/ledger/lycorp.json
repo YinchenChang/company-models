@@ -2,36 +2,36 @@
  {
   "page": "LY Corp",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 524.599976,
+  "label": "最新收盤（2026-12-23）",
+  "value": 533.299988,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "LY Corp",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Val!B8"
  },
  {
   "page": "LY Corp",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 801.101381867918,
+  "value": 798.383089236518,
   "source": "Val!B6"
  },
  {
   "page": "LY Corp",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 639.454166635664,
+  "value": 640.413447824859,
   "source": "Val!B7"
  },
  {
   "page": "LY Corp",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 524.599976,
+  "value": 533.299988,
   "source": "Val!B9"
  },
  {
@@ -59,49 +59,49 @@
   "page": "LY Corp",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 879.964488909416,
+  "value": 877.074469967245,
   "source": "Val!B48"
  },
  {
   "page": "LY Corp",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 802.121730098383,
+  "value": 799.401318884611,
   "source": "Val!C48"
  },
  {
   "page": "LY Corp",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 720.197578365491,
+  "value": 717.655249209603,
   "source": "Val!D48"
  },
  {
   "page": "LY Corp",
   "fig": "表2",
   "label": "同業比較 樂觀（A）",
-  "value": 642.963259018111,
+  "value": 643.947876860252,
   "source": "Val!B64"
  },
  {
   "page": "LY Corp",
   "fig": "表2",
   "label": "同業比較 基準（B）",
-  "value": 639.553066029702,
+  "value": 640.512933172842,
   "source": "Val!C64"
  },
  {
   "page": "LY Corp",
   "fig": "表2",
   "label": "同業比較 保守（C）",
-  "value": 635.747275465141,
+  "value": 636.680048093499,
   "source": "Val!D64"
  },
  {
   "page": "LY Corp",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.3730038261606612,
+  "value": 0.3489560936024023,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -115,21 +115,21 @@
   "page": "LY Corp",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 761.463873963763,
+  "value": 760.511173413749,
   "source": "Val!B79"
  },
  {
   "page": "LY Corp",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 720.837398064043,
+  "value": 719.957126028727,
   "source": "Val!B80"
  },
  {
   "page": "LY Corp",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 677.972426915316,
+  "value": 677.167648651551,
   "source": "Val!B81"
  },
  {
@@ -374,49 +374,49 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 369.472896734841,
+  "value": 369.472609564889,
   "source": "PL!F85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 413.026398650652,
+  "value": 413.025965411321,
   "source": "PL!G85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 456.523124582014,
+  "value": 456.522548566427,
   "source": "PL!H85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 497.162471769831,
+  "value": 497.16175357478,
   "source": "PL!I85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 531.978189241656,
+  "value": 531.977326701071,
   "source": "PL!J85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 558.231177553425,
+  "value": 558.230165594377,
   "source": "PL!K85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 573.860760863173,
+  "value": 573.85959127864,
   "source": "PL!L85"
  },
  {
@@ -444,49 +444,49 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利 FY2026",
-  "value": 166.05433995436,
+  "value": 166.054195220704,
   "source": "PL!F94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 188.005304919929,
+  "value": 188.005086567306,
   "source": "PL!G94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 209.927654789335,
+  "value": 209.927364477479,
   "source": "PL!H94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 230.409885771995,
+  "value": 230.409523801689,
   "source": "PL!I94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 247.957007377795,
+  "value": 247.95657265734,
   "source": "PL!J94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 261.188513486926,
+  "value": 261.188003459566,
   "source": "PL!K94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 269.065823475039,
+  "value": 269.065234004434,
   "source": "PL!L94"
  },
  {
@@ -514,49 +514,49 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS FY2026",
-  "value": 24.0917588200455,
+  "value": 24.0917378215679,
   "source": "PL!F95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 27.2764834948905,
+  "value": 27.2764518155093,
   "source": "PL!G95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 30.4570565890207,
+  "value": 30.4570144695361,
   "source": "PL!H95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 33.4286920733226,
+  "value": 33.4286395573733,
   "source": "PL!I95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 35.974491369078,
+  "value": 35.9744282982763,
   "source": "PL!J95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 37.8941657003528,
+  "value": 37.8940917037553,
   "source": "PL!K95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 39.0370340676385,
+  "value": 39.0369485451304,
   "source": "PL!L95"
  },
  {
@@ -584,1092 +584,1092 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.160802847103469,
+  "value": 0.160802722120699,
   "source": "PL!F96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.160701310667053,
+  "value": 0.160701142101246,
   "source": "PL!G96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.160820590300229,
+  "value": 0.160820387385718,
   "source": "PL!H96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.161127569619473,
+  "value": 0.161127336856484,
   "source": "PL!I96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.161617628595102,
+  "value": 0.161617366550968,
   "source": "PL!J96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.162317120624266,
+  "value": 0.162316826376497,
   "source": "PL!K96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.16328928771394,
+  "value": 0.163288954914351,
   "source": "PL!L96"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：信託股預期沒收率：高",
-  "value": 720.568633883047,
+  "value": 719.687673742109,
   "source": "Sens!D4"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：信託股預期沒收率：高",
-  "value": 0.000403815918876393,
+  "value": 0.000402287889866404,
   "source": "Sens!E4"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：選擇權、可轉債、ASR 稀釋股數（庫藏股法）：低",
-  "value": 720.948188328511,
+  "value": 720.065329817085,
   "source": "Sens!D5"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：選擇權、可轉債、ASR 稀釋股數（庫藏股法）：低",
-  "value": 0.000930771572698053,
+  "value": 0.000927248946204884,
   "source": "Sens!E5"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：選擇權、可轉債、ASR 稀釋股數（庫藏股法）：高",
-  "value": 718.829366928055,
+  "value": 717.957099484242,
   "source": "Sens!D6"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：選擇權、可轉債、ASR 稀釋股數（庫藏股法）：高",
-  "value": -0.00201090103778478,
+  "value": -0.00200329790811105,
   "source": "Sens!E6"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：非控制權益估值倍數（市值 ÷ 帳面；帳面＝1）：低",
-  "value": 798.561571158017,
+  "value": 797.682065436914,
   "source": "Sens!D7"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益估值倍數（市值 ÷ 帳面；帳面＝1）：低",
-  "value": 0.108685565075981,
+  "value": 0.10881843942454,
   "source": "Sens!E7"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：非控制權益估值倍數（市值 ÷ 帳面；帳面＝1）：高",
-  "value": 685.273530228046,
+  "value": 684.394024506943,
   "source": "Sens!D8"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益估值倍數（市值 ÷ 帳面；帳面＝1）：高",
-  "value": -0.0485982564991776,
+  "value": -0.0486576706602847,
   "source": "Sens!E8"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：權益法投資（帳面，2026-09-30；股權價值加項）：低",
-  "value": 707.835852111896,
+  "value": 706.956346390793,
   "source": "Sens!D9"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法投資（帳面，2026-09-30；股權價值加項）：低",
-  "value": -0.0172737832328919,
+  "value": -0.0172949014254745,
   "source": "Sens!E9"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Yahoo! JAPAN 搜尋查詢量基期（FY2025，十億次／年）：低",
-  "value": 720.675257259923,
+  "value": 719.795173520362,
   "source": "Sens!D10"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Yahoo! JAPAN 搜尋查詢量基期（FY2025，十億次／年）：低",
-  "value": 0.000551846832348435,
+  "value": 0.000551718021902348,
   "source": "Sens!E10"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Yahoo! JAPAN 搜尋查詢量基期（FY2025，十億次／年）：高",
-  "value": 719.615302571572,
+  "value": 718.736760214565,
   "source": "Sens!D11"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Yahoo! JAPAN 搜尋查詢量基期（FY2025，十億次／年）：高",
-  "value": -0.000919744720580096,
+  "value": -0.000919530036504357,
   "source": "Sens!E11"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：搜尋基礎成長：FY2026（無 AI 影響的有機查詢×價格）：低",
-  "value": 717.776659896714,
+  "value": 716.889269710709,
   "source": "Sens!D12"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋基礎成長：FY2026（無 AI 影響的有機查詢×價格）：低",
-  "value": -0.0034724302824356,
+  "value": -0.00348763533321217,
   "source": "Sens!E12"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：搜尋基礎成長：FY2026（無 AI 影響的有機查詢×價格）：高",
-  "value": 722.910213178661,
+  "value": 722.039386409492,
   "source": "Sens!D13"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋基礎成長：FY2026（無 AI 影響的有機查詢×價格）：高",
-  "value": 0.00365475518053326,
+  "value": 0.00367128751115553,
   "source": "Sens!E13"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：搜尋基礎成長：FY2032（線性收斂）：低",
-  "value": 719.772999452317,
+  "value": 718.892702405604,
   "source": "Sens!D14"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋基礎成長：FY2032（線性收斂）：低",
-  "value": -0.00070080574122755,
+  "value": -0.000702762499160348,
   "source": "Sens!E14"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：搜尋基礎成長：FY2032（線性收斂）：高",
-  "value": 720.813489757982,
+  "value": 719.934692751543,
   "source": "Sens!D15"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋基礎成長：FY2032（線性收斂）：高",
-  "value": 0.000743762372436452,
+  "value": 0.00074565681392369,
   "source": "Sens!E15"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 搜尋查詢分流到聊天介面的占比：低",
-  "value": 722.233034333573,
+  "value": 721.350079239291,
   "source": "Sens!D16"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 搜尋查詢分流到聊天介面的占比：低",
-  "value": 0.00271459171958033,
+  "value": 0.00271311566066057,
   "source": "Sens!E16"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 搜尋查詢分流到聊天介面的占比：高",
-  "value": 716.367254088227,
+  "value": 715.494647113484,
   "source": "Sens!D17"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 搜尋查詢分流到聊天介面的占比：高",
-  "value": -0.00542918343916188,
+  "value": -0.00542623132131947,
   "source": "Sens!E17"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 搜尋查詢分流占比：低",
-  "value": 727.702601146724,
+  "value": 726.810088268244,
   "source": "Sens!D18"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 搜尋查詢分流占比：低",
-  "value": 0.0103082826658722,
+  "value": 0.0103028045267524,
   "source": "Sens!E18"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 搜尋查詢分流占比：高",
-  "value": 709.140533909392,
+  "value": 708.280538924355,
   "source": "Sens!D19"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 搜尋查詢分流占比：高",
-  "value": -0.0154624239988084,
+  "value": -0.0154542067901279,
   "source": "Sens!E19"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 搜尋查詢分流占比：低",
-  "value": 725.591685788008,
+  "value": 724.702932771592,
   "source": "Sens!D20"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 搜尋查詢分流占比：低",
-  "value": 0.0073775864342569,
+  "value": 0.00737375174913635,
   "source": "Sens!E20"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 搜尋查詢分流占比：高",
-  "value": 714.963862715575,
+  "value": 714.093604289784,
   "source": "Sens!D21"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 搜尋查詢分流占比：高",
-  "value": -0.00737758643425612,
+  "value": -0.0073737517491369,
   "source": "Sens!E21"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 AI 轉換率提升帶動的每次點擊價格提升：低",
-  "value": 718.293091318135,
+  "value": 717.416857483826,
   "source": "Sens!D22"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 AI 轉換率提升帶動的每次點擊價格提升：低",
-  "value": -0.00275544103206282,
+  "value": -0.00275426162883197,
   "source": "Sens!E22"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 AI 轉換率提升帶動的每次點擊價格提升：高",
-  "value": 723.113035585586,
+  "value": 722.228855740492,
   "source": "Sens!D23"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 AI 轉換率提升帶動的每次點擊價格提升：高",
-  "value": 0.00393634433151835,
+  "value": 0.00393465946976068,
   "source": "Sens!E23"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 每次點擊價格提升：低",
-  "value": 717.215072164548,
+  "value": 716.340497961941,
   "source": "Sens!D24"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 每次點擊價格提升：低",
-  "value": -0.00425211244429236,
+  "value": -0.00425045583580919,
   "source": "Sens!E24"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2032 每次點擊價格提升：高",
-  "value": 723.850926686908,
+  "value": 722.96566752756,
   "source": "Sens!D25"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2032 每次點擊價格提升：高",
-  "value": 0.00496079785167391,
+  "value": 0.00495886514177712,
   "source": "Sens!E25"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 每次點擊價格提升：低",
-  "value": 719.852226782245,
+  "value": 718.973373623318,
   "source": "Sens!D26"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 每次點擊價格提升：低",
-  "value": -0.000590810218999649,
+  "value": -0.000590625423992241,
   "source": "Sens!E26"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2032 每次點擊價格提升：高",
-  "value": 721.55441666043,
+  "value": 720.672953252799,
   "source": "Sens!D27"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2032 每次點擊價格提升：高",
-  "value": 0.00177243065699884,
+  "value": 0.00177187627197672,
   "source": "Sens!E27"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：帳號廣告基礎成長：FY2026：低",
-  "value": 709.224462832407,
+  "value": 708.346450694082,
   "source": "Sens!D28"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：帳號廣告基礎成長：FY2026：低",
-  "value": -0.0153459010044649,
+  "value": -0.0153625860945963,
   "source": "Sens!E28"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：帳號廣告基礎成長：FY2026：高",
-  "value": 728.453071455626,
+  "value": 727.571974155365,
   "source": "Sens!D29"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：帳號廣告基礎成長：FY2026：高",
-  "value": 0.0113502005699495,
+  "value": 0.0113618644667728,
   "source": "Sens!E29"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：帳號廣告基礎成長：FY2032：低",
-  "value": 714.626756950398,
+  "value": 713.757639845712,
   "source": "Sens!D30"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：帳號廣告基礎成長：FY2032：低",
-  "value": -0.00784560832418213,
+  "value": -0.0078407593286216,
   "source": "Sens!E30"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：帳號廣告基礎成長：FY2032：高",
-  "value": 726.511134859191,
+  "value": 725.619844371744,
   "source": "Sens!D31"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：帳號廣告基礎成長：FY2032：高",
-  "value": 0.00865410655475918,
+  "value": 0.00864830527568938,
   "source": "Sens!E31"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 LINE 官方帳號 AI Mode／Agent i BIZ 帶動帳號廣告增量",
-  "value": 717.583878817376,
+  "value": 716.709190934871,
   "source": "Sens!D32"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 LINE 官方帳號 AI Mode／Agent i BIZ 帶動帳號廣告增量",
-  "value": -0.00374007852347469,
+  "value": -0.00373795394491216,
   "source": "Sens!E32"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 LINE 官方帳號 AI Mode／Agent i BIZ 帶動帳號廣告增量",
-  "value": 723.869634831012,
+  "value": 722.983705325112,
   "source": "Sens!D33"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 LINE 官方帳號 AI Mode／Agent i BIZ 帶動帳號廣告增量",
-  "value": 0.00498677136463344,
+  "value": 0.00498393859321733,
   "source": "Sens!E33"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：低",
-  "value": 714.88998338296,
+  "value": 714.020113339053,
   "source": "Sens!D34"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：低",
-  "value": -0.00748015704695026,
+  "value": -0.00747590788982544,
   "source": "Sens!E34"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：高",
-  "value": 725.665565120623,
+  "value": 724.776423722324,
   "source": "Sens!D35"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：高",
-  "value": 0.00748015704695115,
+  "value": 0.00747590788982611,
   "source": "Sens!E35"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：低",
-  "value": 719.379809106986,
+  "value": 718.501909332082,
   "source": "Sens!D36"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：低",
-  "value": -0.00124669284115841,
+  "value": -0.00124598464830472,
   "source": "Sens!E36"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：高",
-  "value": 722.971669686207,
+  "value": 722.087346126506,
   "source": "Sens!D37"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：高",
-  "value": 0.00374007852347535,
+  "value": 0.00373795394491272,
   "source": "Sens!E37"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：展示廣告成長：FY2026：低",
-  "value": 713.148903365541,
+  "value": 712.265779242463,
   "source": "Sens!D38"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：展示廣告成長：FY2026：低",
-  "value": -0.00989739117475286,
+  "value": -0.00991452106604696,
   "source": "Sens!E38"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：展示廣告成長：FY2026：高",
-  "value": 730.059676803398,
+  "value": 729.18506369749,
   "source": "Sens!D39"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：展示廣告成長：FY2026：高",
-  "value": 0.0135807363510112,
+  "value": 0.0136041405642948,
   "source": "Sens!E39"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：展示廣告成長：FY2032：低",
-  "value": 717.093998011969,
+  "value": 716.218898406769,
   "source": "Sens!D40"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：展示廣告成長：FY2032：低",
-  "value": -0.00442020613940153,
+  "value": -0.00441948537131298,
   "source": "Sens!E40"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：展示廣告成長：FY2032：高",
-  "value": 723.717107858088,
+  "value": 722.832584932248,
   "source": "Sens!D41"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：展示廣告成長：FY2032：高",
-  "value": 0.00477501004368674,
+  "value": 0.00477387359935411,
   "source": "Sens!E41"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Media 其他（含用戶付費）成長：FY2026：低",
-  "value": 710.985944677111,
+  "value": 710.103796347279,
   "source": "Sens!D42"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 其他（含用戶付費）成長：FY2026：低",
-  "value": -0.0129003419331277,
+  "value": -0.0129197867022846,
   "source": "Sens!E42"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Media 其他（含用戶付費）成長：FY2026：高",
-  "value": 727.125729588704,
+  "value": 726.24779253125,
   "source": "Sens!D43"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 其他（含用戶付費）成長：FY2026：高",
-  "value": 0.00950738115448058,
+  "value": 0.00952118499610966,
   "source": "Sens!E43"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Media 其他成長：FY2032：低",
-  "value": 716.942901234063,
+  "value": 716.069029553075,
   "source": "Sens!D44"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 其他成長：FY2032：低",
-  "value": -0.00462998184442442,
+  "value": -0.00462781066239282,
   "source": "Sens!E44"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Media 其他成長：FY2032：高",
-  "value": 723.867471882572,
+  "value": 722.981720332975,
   "source": "Sens!D45"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 其他成長：FY2032：高",
-  "value": 0.00498376842810355,
+  "value": 0.0049811793536918,
   "source": "Sens!E45"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Commerce 成長：FY2026：低",
-  "value": 670.576695225974,
+  "value": 669.82895016942,
   "source": "Sens!D46"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Commerce 成長：FY2026：低",
-  "value": -0.0690026553678483,
+  "value": -0.06890386108728,
   "source": "Sens!E46"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Commerce 成長：FY2026：高",
-  "value": 776.630321774963,
+  "value": 775.60812670253,
   "source": "Sens!D47"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Commerce 成長：FY2026：高",
-  "value": 0.0782372433769869,
+  "value": 0.0781345474831983,
   "source": "Sens!E47"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Commerce 成長：FY2032：低",
-  "value": 706.876086728084,
+  "value": 706.025164999701,
   "source": "Sens!D48"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Commerce 成長：FY2032：低",
-  "value": -0.0186062766376883,
+  "value": -0.0185892906835885,
   "source": "Sens!E48"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Commerce 成長：FY2032：高",
-  "value": 741.659120432638,
+  "value": 740.733667360363,
   "source": "Sens!D49"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Commerce 成長：FY2032：高",
-  "value": 0.0296848617924623,
+  "value": 0.0296572840983487,
   "source": "Sens!E49"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Strategic 成長：FY2026：低",
-  "value": 673.77165695699,
+  "value": 672.729205688188,
   "source": "Sens!D50"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Strategic 成長：FY2026：低",
-  "value": -0.064566919815221,
+  "value": -0.0648723591423398,
   "source": "Sens!E50"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Strategic 成長：FY2026：高",
-  "value": 760.263158156468,
+  "value": 759.506590650802,
   "source": "Sens!D51"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Strategic 成長：FY2026：高",
-  "value": 0.05551383831913,
+  "value": 0.0557525975174109,
   "source": "Sens!E51"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Strategic 成長：FY2032：低",
-  "value": 710.035173008649,
+  "value": 709.172074323791,
   "source": "Sens!D52"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Strategic 成長：FY2032：低",
-  "value": -0.0142203488838483,
+  "value": -0.0142149274667889,
   "source": "Sens!E52"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Strategic 成長：FY2032：高",
-  "value": 742.280130692952,
+  "value": 741.364159176888,
   "source": "Sens!D53"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Strategic 成長：FY2032：高",
-  "value": 0.0305470434153217,
+  "value": 0.030533699630753,
   "source": "Sens!E53"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Other 分部（FY2026 起每年，十億日圓）：低",
-  "value": 719.440360679111,
+  "value": 718.562685196362,
   "source": "Sens!D54"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Other 分部（FY2026 起每年，十億日圓）：低",
-  "value": -0.00116262586826332,
+  "value": -0.00116150312125829,
   "source": "Sens!E54"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Other 分部（FY2026 起每年，十億日圓）：高",
-  "value": 720.63666578294,
+  "value": 719.756375673971,
   "source": "Sens!D55"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Other 分部（FY2026 起每年，十億日圓）：高",
-  "value": 0.000498268229255805,
+  "value": 0.000497787051968013,
   "source": "Sens!E55"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Adjustments（分部間消除，每年）：低",
-  "value": 719.953062866466,
+  "value": 719.074266829623,
   "source": "Sens!D56"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Adjustments（分部間消除，每年）：低",
-  "value": -0.000450814112184061,
+  "value": -0.000450378761304271,
   "source": "Sens!E56"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Adjustments（分部間消除，每年）：高",
-  "value": 720.63666578294,
+  "value": 719.756375673971,
   "source": "Sens!D57"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Adjustments（分部間消除，每年）：高",
-  "value": 0.000498268229255805,
+  "value": 0.000497787051968013,
   "source": "Sens!E57"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i「日活」基期（2026-06，跨服務累計加總；百萬）：低",
-  "value": 713.860895033506,
+  "value": 712.994249043878,
   "source": "Sens!D58"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i「日活」基期（2026-06，跨服務累計加總；百萬）：低",
-  "value": -0.00890889521747484,
+  "value": -0.00890191117625283,
   "source": "Sens!E58"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i「日活」基期（2026-06，跨服務累計加總；百萬）：高",
-  "value": 723.486213860934,
+  "value": 722.600278274094,
   "source": "Sens!D59"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i「日活」基期（2026-06，跨服務累計加總；百萬）：高",
-  "value": 0.00445444760873759,
+  "value": 0.00445095558812714,
   "source": "Sens!E59"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 使用者年增（FY2027 起）：低",
-  "value": 708.041172011296,
+  "value": 707.188440293939,
   "source": "Sens!D60"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 使用者年增（FY2027 起）：低",
-  "value": -0.0169887266800733,
+  "value": -0.0169722791544755,
   "source": "Sens!E60"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 使用者年增（FY2027 起）：高",
-  "value": 747.682331661778,
+  "value": 746.739986940983,
   "source": "Sens!D61"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 使用者年增（FY2027 起）：高",
-  "value": 0.0380472067716568,
+  "value": 0.0380063722785127,
   "source": "Sens!E61"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 付費占 Agent i 使用者比例：低",
-  "value": 718.5121470924,
+  "value": 717.636155195891,
   "source": "Sens!D62"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 付費占 Agent i 使用者比例：低",
-  "value": -0.00245131423251999,
+  "value": -0.00244942671101533,
   "source": "Sens!E62"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2032 付費占 Agent i 使用者比例：高",
-  "value": 722.631943797647,
+  "value": 721.747752977085,
   "source": "Sens!D63"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2032 付費占 Agent i 使用者比例：高",
-  "value": 0.00326841897669428,
+  "value": 0.00326590228135437,
   "source": "Sens!E63"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：低",
-  "value": 717.923604705936,
+  "value": 717.048784084291,
   "source": "Sens!D64"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：低",
-  "value": -0.00326841897669372,
+  "value": -0.00326590228135504,
   "source": "Sens!E64"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：高",
-  "value": 723.809028570575,
+  "value": 722.922495200284,
   "source": "Sens!D65"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：高",
-  "value": 0.00490262846504175,
+  "value": 0.00489885342203222,
   "source": "Sens!E65"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：低",
-  "value": 719.689231865327,
+  "value": 718.810897419089,
   "source": "Sens!D66"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：低",
-  "value": -0.000817104744174069,
+  "value": -0.000816475570338704,
   "source": "Sens!E66"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：高",
-  "value": 721.454859024719,
+  "value": 720.573010753887,
   "source": "Sens!D67"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：高",
-  "value": 0.00163420948834703,
+  "value": 0.00163295114067785,
   "source": "Sens!E67"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 付費方案月費（日圓／月）：低",
-  "value": 717.40863011778,
+  "value": 716.534834361642,
   "source": "Sens!D68"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 付費方案月費（日圓／月）：低",
-  "value": -0.00398338562784561,
+  "value": -0.00398031840540092,
   "source": "Sens!E68"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 付費方案月費（日圓／月）：高",
-  "value": 726.972443897818,
+  "value": 726.07961492513,
   "source": "Sens!D69"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 付費方案月費（日圓／月）：高",
-  "value": 0.00929456646497395,
+  "value": 0.00928740961260299,
   "source": "Sens!E69"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 廣告 ARPU：FY2032 年化（日圓／使用者／年）：低",
-  "value": 712.920994420992,
+  "value": 712.056129635697,
   "source": "Sens!D70"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 廣告 ARPU：FY2032 年化（日圓／使用者／年）：低",
-  "value": -0.01021380930217,
+  "value": -0.0102059446292344,
   "source": "Sens!E70"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 廣告 ARPU：FY2032 年化（日圓／使用者／年）：高",
-  "value": 732.539073969789,
+  "value": 731.635166689006,
   "source": "Sens!D71"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 廣告 ARPU：FY2032 年化（日圓／使用者／年）：高",
-  "value": 0.0170230155036153,
+  "value": 0.0170099077153891,
   "source": "Sens!E71"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：一般聊天每次互動 token 數：低",
-  "value": 721.072360971531,
+  "value": 720.191656426313,
   "source": "Sens!D72"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：一般聊天每次互動 token 數：低",
-  "value": 0.00110316706712932,
+  "value": 0.00110284932606963,
   "source": "Sens!E72"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：一般聊天每次互動 token 數：高",
-  "value": 718.688600812312,
+  "value": 717.81149273944,
   "source": "Sens!D73"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：一般聊天每次互動 token 數：高",
-  "value": -0.00220633413425819,
+  "value": -0.00220569865213749,
   "source": "Sens!E73"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：任務倍數（IF_TaskTokMult 第 2 個任務類別）：低",
-  "value": 721.0979928012,
+  "value": 720.217249584236,
   "source": "Sens!D74"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：任務倍數（IF_TaskTokMult 第 2 個任務類別）：低",
-  "value": 0.00113875310155276,
+  "value": 0.0011384251107811,
   "source": "Sens!E74"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：任務倍數（IF_TaskTokMult 第 2 個任務類別）：高",
-  "value": 714.792562702619,
+  "value": 713.921332735088,
   "source": "Sens!D75"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：任務倍數（IF_TaskTokMult 第 2 個任務類別）：高",
-  "value": -0.0076154113666359,
+  "value": -0.0076132179283479,
   "source": "Sens!E75"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：向模型商購買的市場價（US$／百萬 token，參考請求混合）：低",
-  "value": 721.502094734931,
+  "value": 720.620741833547,
   "source": "Sens!D76"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：向模型商購買的市場價（US$／百萬 token，參考請求混合）：低",
-  "value": 0.00169978934087145,
+  "value": 0.00169929975694205,
   "source": "Sens!E76"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：向模型商購買的市場價（US$／百萬 token，參考請求混合）：高（上界：只動成本一邊，未連動價格與",
-  "value": 690.856970398768,
+  "value": 690.021852997128,
   "source": "Sens!D77"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：向模型商購買的市場價（US$／百萬 token，參考請求混合）：高（上界：只動成本一邊，未連動價格與",
-  "value": -0.0408464691050406,
+  "value": -0.0408347042502051,
   "source": "Sens!E77"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型（IF_PriceRef_Luna 級）的 token 占比；只在 ptok 高於 L",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D78"
  },
  {
@@ -1682,204 +1682,204 @@
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：日圓兌美元（2026-12-18 收盤）：低",
-  "value": 720.489301936752,
+  "label": "敏感度：日圓兌美元（2026-12-23 收盤）：低",
+  "value": 719.61043882953,
   "source": "Sens!D79"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：日圓兌美元（2026-12-18 收盤）：低",
-  "value": 0.000293675152173822,
+  "label": "敏感度相對基準：日圓兌美元（2026-12-23 收盤）：低",
+  "value": 0.000294927452737959,
   "source": "Sens!E79"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：日圓兌美元（2026-12-18 收盤）：高",
-  "value": 720.194092132212,
+  "label": "敏感度：日圓兌美元（2026-12-23 收盤）：高",
+  "value": 719.315880509728,
   "source": "Sens!D80"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：日圓兌美元（2026-12-18 收盤）：高",
-  "value": -0.000116180343987748,
+  "label": "敏感度相對基準：日圓兌美元（2026-12-23 收盤）：高",
+  "value": -0.000114523518563003,
   "source": "Sens!E80"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 每使用者每月互動次數：低",
-  "value": 720.608630795377,
+  "value": 719.728600605026,
   "source": "Sens!D81"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 每使用者每月互動次數：低",
-  "value": 0.000459345762722663,
+  "value": 0.000459178300515672,
   "source": "Sens!E81"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Agent i 每使用者每月互動次數：高",
-  "value": 719.616061164619,
+  "value": 718.737604382012,
   "source": "Sens!D82"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Agent i 每使用者每月互動次數：高",
-  "value": -0.000918691525445992,
+  "value": -0.000918356601032122,
   "source": "Sens!E82"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：FY2032 LINE／Yahoo! 自家搜尋由 AI 回答的比例：低",
-  "value": 720.940245932011,
+  "value": 720.059776846812,
   "source": "Sens!D83"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 LINE／Yahoo! 自家搜尋由 AI 回答的比例：低",
-  "value": 0.000919744720580651,
+  "value": 0.000919530036505245,
   "source": "Sens!E83"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：FY2032 LINE／Yahoo! 自家搜尋由 AI 回答的比例：高",
-  "value": 719.615302571572,
+  "value": 718.736760214565,
   "source": "Sens!D84"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 LINE／Yahoo! 自家搜尋由 AI 回答的比例：高",
-  "value": -0.000919744720580096,
+  "value": -0.000919530036504357,
   "source": "Sens!E84"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業利益率（無 AI 營收基礎）：FY2026（上半年實績＋下半年＝去年下半年加上半年的同期改善）：",
-  "value": 683.350321755598,
+  "value": 682.556961398889,
   "source": "Sens!D85"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率（無 AI 營收基礎）：FY2026（上半年實績＋下半年＝去年下半年加上半年的同期改善）：",
-  "value": -0.0512683492622727,
+  "value": -0.0512112813491261,
   "source": "Sens!E85"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業利益率（無 AI 營收基礎）：FY2026（上半年實績＋下半年＝去年下半年加上半年的同期改善）：",
-  "value": 762.375635960734,
+  "value": 761.397923204161,
   "source": "Sens!D86"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率（無 AI 營收基礎）：FY2026（上半年實績＋下半年＝去年下半年加上半年的同期改善）：",
-  "value": 0.058446703777127,
+  "value": 0.0583816454816517,
   "source": "Sens!E86"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業利益率（無 AI 營收基礎）：FY2032（基準＝持平於 FY2026）：低",
-  "value": 620.27003819068,
+  "value": 619.603609628029,
   "source": "Sens!D87"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率（無 AI 營收基礎）：FY2032（基準＝持平於 FY2026）：低",
-  "value": -0.138846066942711,
+  "value": -0.138719626204386,
   "source": "Sens!E87"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業利益率（無 AI 營收基礎）：FY2032（基準＝持平於 FY2026）：高",
-  "value": 812.098892827259,
+  "value": 811.023752410256,
   "source": "Sens!D88"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：營業利益率（無 AI 營收基礎）：FY2032（基準＝持平於 FY2026）：高",
-  "value": 0.127480149822545,
+  "value": 0.127364059503097,
   "source": "Sens!E88"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：AI 增量營收的流入營業利益比（邊際）：低",
-  "value": 707.531616578969,
+  "value": 706.680063016755,
   "source": "Sens!D89"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量營收的流入營業利益比（邊際）：低",
-  "value": -0.0176961696285335,
+  "value": -0.0176789492973193,
   "source": "Sens!E89"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：AI 增量營收的流入營業利益比（邊際）：高",
-  "value": 727.925468855485,
+  "value": 727.029191839048,
   "source": "Sens!D90"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量營收的流入營業利益比（邊際）：高",
-  "value": 0.0106177017771205,
+  "value": 0.0106073695783913,
   "source": "Sens!E90"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失營收）的流出營業利益比（邊際）：低",
-  "value": 725.315765587091,
+  "value": 724.425364027639,
   "source": "Sens!D91"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失營收）的流出營業利益比（邊際）：低",
-  "value": 0.00699451172227716,
+  "value": 0.00698791714806068,
   "source": "Sens!E91"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失營收）的流出營業利益比（邊際）：高",
-  "value": 716.919113361592,
+  "value": 716.046871532721,
   "source": "Sens!D92"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失營收）的流出營業利益比（邊際）：高",
-  "value": -0.00466300781485041,
+  "value": -0.0046586114320406,
   "source": "Sens!E92"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業成本占營收（不含推論成本；基準＝最近四季）：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D93"
  },
  {
@@ -1893,7 +1893,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業成本占營收（不含推論成本；基準＝最近四季）：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D94"
  },
  {
@@ -1907,7 +1907,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業外淨額（稅前利益 − 營業利益，每年）：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D95"
  },
  {
@@ -1921,7 +1921,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營業外淨額（稅前利益 − 營業利益，每年）：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D96"
  },
  {
@@ -1935,35 +1935,35 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 741.511044460447,
+  "value": 740.628575090873,
   "source": "Sens!D97"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.0294792800329184,
+  "value": 0.0295112005253306,
   "source": "Sens!E97"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 698.816224162321,
+  "value": 697.943051453575,
   "source": "Sens!D98"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0297962131509112,
+  "value": -0.029823837525956,
   "source": "Sens!E98"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：非控制權益占稅後淨利比例：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D99"
  },
  {
@@ -1977,7 +1977,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：非控制權益占稅後淨利比例：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D100"
  },
  {
@@ -1991,91 +1991,91 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收：低",
-  "value": 698.802312826618,
+  "value": 697.957485621502,
   "source": "Sens!D101"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收：低",
-  "value": -0.0298155269992628,
+  "value": -0.0298037733020644,
   "source": "Sens!E101"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收：高",
-  "value": 736.700185929865,
+  "value": 735.794161343595,
   "source": "Sens!D102"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收：高",
-  "value": 0.0228001088817895,
+  "value": 0.0227911207604015,
   "source": "Sens!E102"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（含使用權資產取得）：低",
-  "value": 741.753235676965,
+  "value": 740.839051439875,
   "source": "Sens!D103"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（含使用權資產取得）：低",
-  "value": 0.0298155269992635,
+  "value": 0.0298037733020651,
   "source": "Sens!E103"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（含使用權資產取得）：高",
-  "value": 703.855362573717,
+  "value": 703.002375717781,
   "source": "Sens!D104"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（含使用權資產取得）：高",
-  "value": -0.0228001088817901,
+  "value": -0.0227911207604024,
   "source": "Sens!E104"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：低",
-  "value": 724.653226644718,
+  "value": 723.761678295037,
   "source": "Sens!D105"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：低",
-  "value": 0.00607467361806613,
+  "value": 0.00606536039245764,
   "source": "Sens!E105"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：高",
-  "value": 715.902321858865,
+  "value": 715.03485876634,
   "source": "Sens!D106"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：高",
-  "value": -0.00607467361806546,
+  "value": -0.00606536039245709,
   "source": "Sens!E106"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D107"
  },
  {
@@ -2089,7 +2089,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D108"
  },
  {
@@ -2103,21 +2103,21 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：12 個月持有期股利（日圓／股）＝FY2026 年度股利（2027 年 6 月支付）：低",
-  "value": 722.627774251791,
+  "value": 721.748268530688,
   "source": "Sens!D109"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：12 個月持有期股利（日圓／股）＝FY2026 年度股利（2027 年 6 月支付）：低",
-  "value": 0.00326263017408923,
+  "value": 0.00326661892695324,
   "source": "Sens!E109"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：每股股利年增（FY2027 起）：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D110"
  },
  {
@@ -2131,7 +2131,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：每股股利年增（FY2027 起）：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D111"
  },
  {
@@ -2145,301 +2145,301 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整＝0.67 × 原始 β ＋ 0.33）：低",
-  "value": 738.568755671806,
+  "value": 737.68437333951,
   "source": "Sens!D112"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整＝0.67 × 原始 β ＋ 0.33）：低",
-  "value": 0.0253943437849586,
+  "value": 0.025418611093087,
   "source": "Sens!E112"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整＝0.67 × 原始 β ＋ 0.33）：高",
-  "value": 608.245204104652,
+  "value": 607.446371103179,
   "source": "Sens!D113"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整＝0.67 × 原始 β ＋ 0.33）：高",
-  "value": -0.155540784613986,
+  "value": -0.155618802997902,
   "source": "Sens!E113"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 784.978566695285,
+  "value": 784.092359278404,
   "source": "Sens!D114"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0898275564738944,
+  "value": 0.0899280601270394,
   "source": "Sens!E114"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 667.316671261451,
+  "value": 666.464467972053,
   "source": "Sens!D115"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0735287202848305,
+  "value": -0.0735806616086917,
   "source": "Sens!E115"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：公司債對日本公債利差：低",
-  "value": 727.13394687237,
+  "value": 726.138310138406,
   "source": "Sens!D116"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：公司債對日本公債利差：低",
-  "value": 0.00951878964709252,
+  "value": 0.00936899892945786,
   "source": "Sens!E116"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：公司債對日本公債利差：高",
-  "value": 700.611054513074,
+  "value": 700.0523885624,
   "source": "Sens!D117"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：公司債對日本公債利差：高",
-  "value": -0.027304354572299,
+  "value": -0.0268917521970141,
   "source": "Sens!E117"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 715.958740739543,
+  "value": 715.090361752424,
   "source": "Sens!D118"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00599634428083629,
+  "value": -0.00598820843294889,
   "source": "Sens!E118"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 724.59680776404,
+  "value": 723.706175308952,
   "source": "Sens!D119"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00599634428083706,
+  "value": 0.00598820843294812,
   "source": "Sens!E119"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Media 相對倍數 rel_mult＝P/S 與 PSG 歷史相對讀數的幾何平均：低",
-  "value": 674.260737600399,
+  "value": 673.409649741627,
   "source": "Sens!D120"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 相對倍數 rel_mult＝P/S 與 PSG 歷史相對讀數的幾何平均：低",
-  "value": -0.063887903106817,
+  "value": -0.0639265074726816,
   "source": "Sens!E120"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Media 相對倍數 rel_mult＝P/S 與 PSG 歷史相對讀數的幾何平均：高",
-  "value": 787.399193079008,
+  "value": 786.478236465398,
   "source": "Sens!D121"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 相對倍數 rel_mult＝P/S 與 PSG 歷史相對讀數的幾何平均：高",
-  "value": 0.0931882410184612,
+  "value": 0.0932445501595591,
   "source": "Sens!E121"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Commerce 相對倍數 rel_mult（P/S、PSG 幾何平均）：低",
-  "value": 695.849402572658,
+  "value": 695.250904094461,
   "source": "Sens!D122"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Commerce 相對倍數 rel_mult（P/S、PSG 幾何平均）：低",
-  "value": -0.0339152095932834,
+  "value": -0.0335660585972027,
   "source": "Sens!E122"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Commerce 相對倍數 rel_mult（P/S、PSG 幾何平均）：高",
-  "value": 811.929661519647,
+  "value": 809.995855311938,
   "source": "Sens!D123"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Commerce 相對倍數 rel_mult（P/S、PSG 幾何平均）：高",
-  "value": 0.127245196983985,
+  "value": 0.125935230517427,
   "source": "Sens!E123"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Strategic 相對倍數 rel_mult（P/S、PSG 幾何平均）：低",
-  "value": 684.874523866499,
+  "value": 683.224372894215,
   "source": "Sens!D124"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Strategic 相對倍數 rel_mult（P/S、PSG 幾何平均）：低",
-  "value": -0.0491522182842146,
+  "value": -0.0502835455947864,
   "source": "Sens!E124"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：Strategic 相對倍數 rel_mult（P/S、PSG 幾何平均）：高",
-  "value": 791.814252051618,
+  "value": 792.491926710923,
   "source": "Sens!D125"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：Strategic 相對倍數 rel_mult（P/S、PSG 幾何平均）：高",
-  "value": 0.0993179025607687,
+  "value": 0.10160388393695,
   "source": "Sens!E125"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：Media 同業中位 P/S（2026-12-18 現價；Comparable 主腿）：低",
-  "value": 646.595549215988,
+  "label": "敏感度：Media 同業中位 P/S（2026-12-23 現價；Comparable 主腿）：低",
+  "value": 647.503503764226,
   "source": "Sens!D126"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：Media 同業中位 P/S（2026-12-18 現價；Comparable 主腿）：低",
-  "value": -0.102296957742925,
+  "label": "敏感度相對基準：Media 同業中位 P/S（2026-12-23 現價；Comparable 主腿）：低",
+  "value": -0.0999373614191501,
   "source": "Sens!E126"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：Media 同業中位 P/S（2026-12-18 現價；Comparable 主腿）：高",
-  "value": 800.514603063738,
+  "label": "敏感度：Media 同業中位 P/S（2026-12-23 現價；Comparable 主腿）：高",
+  "value": 799.520203166066,
   "source": "Sens!D127"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：Media 同業中位 P/S（2026-12-18 現價；Comparable 主腿）：高",
-  "value": 0.111397063300051,
+  "label": "敏感度相對基準：Media 同業中位 P/S（2026-12-23 現價；Comparable 主腿）：高",
+  "value": 0.111373543891091,
   "source": "Sens!E127"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：Commerce 同業中位 P/S（2026-12-18 現價）：低",
-  "value": 688.999018355218,
+  "label": "敏感度：Commerce 同業中位 P/S（2026-12-23 現價）：低",
+  "value": 689.237136333096,
   "source": "Sens!D128"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：Commerce 同業中位 P/S（2026-12-18 現價）：低",
-  "value": -0.0434259628919758,
+  "label": "敏感度相對基準：Commerce 同業中位 P/S（2026-12-23 現價）：低",
+  "value": -0.0419255001255339,
   "source": "Sens!E128"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：Commerce 同業中位 P/S（2026-12-18 現價）：高",
-  "value": 742.129086791887,
+  "label": "敏感度：Commerce 同業中位 P/S（2026-12-23 現價）：高",
+  "value": 739.574564506542,
   "source": "Sens!D129"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：Commerce 同業中位 P/S（2026-12-18 現價）：高",
-  "value": 0.0303373411220336,
+  "label": "敏感度相對基準：Commerce 同業中位 P/S（2026-12-23 現價）：高",
+  "value": 0.0280460724725708,
   "source": "Sens!E129"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：Strategic 同業中位 P/S（2026-12-18 現價）：低",
-  "value": 692.668838477975,
+  "label": "敏感度：Strategic 同業中位 P/S（2026-12-23 現價）：低",
+  "value": 691.559298335824,
   "source": "Sens!D130"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：Strategic 同業中位 P/S（2026-12-18 現價）：低",
-  "value": -0.0383309561404915,
+  "label": "敏感度相對基準：Strategic 同業中位 P/S（2026-12-23 現價）：低",
+  "value": -0.0386975774235919,
   "source": "Sens!E130"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
-  "label": "敏感度：Strategic 同業中位 P/S（2026-12-18 現價）：高",
-  "value": 732.921237907915,
+  "label": "敏感度：Strategic 同業中位 P/S（2026-12-23 現價）：高",
+  "value": 731.283564169948,
   "source": "Sens!D131"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
-  "label": "敏感度相對基準：Strategic 同業中位 P/S（2026-12-18 現價）：高",
-  "value": 0.0175535940550957,
+  "label": "敏感度相對基準：Strategic 同業中位 P/S（2026-12-23 現價）：高",
+  "value": 0.0165211624202746,
   "source": "Sens!E131"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：P/S 主腿的非控制權益（0＝不扣；1＝v0.3.1 扣帳面一次，只作對照）：高",
-  "value": 668.142313430369,
+  "value": 667.262807709266,
   "source": "Sens!D132"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：P/S 主腿的非控制權益（0＝不扣；1＝v0.3.1 扣帳面一次，只作對照）：高",
-  "value": -0.0723824372834209,
+  "value": -0.0724709289722154,
   "source": "Sens!E132"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：對照列：Media EV／TTM EBITDA 倍數（同業原始中位數，rel_mult＝1.00；不",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D133"
  },
  {
@@ -2453,7 +2453,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：對照列：Media EV／TTM EBITDA 倍數（同業原始中位數，rel_mult＝1.00；不",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D134"
  },
  {
@@ -2467,7 +2467,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：對照列：Commerce EV／TTM EBITDA 倍數（同業原始中位數；不進加權）：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D135"
  },
  {
@@ -2481,7 +2481,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：對照列：Commerce EV／TTM EBITDA 倍數（同業原始中位數；不進加權）：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D136"
  },
  {
@@ -2495,7 +2495,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：對照列：Strategic EV／TTM EBITDA 倍數（同業原始中位數；不進加權）：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D137"
  },
  {
@@ -2509,7 +2509,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：對照列：Strategic EV／TTM EBITDA 倍數（同業原始中位數；不進加權）：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D138"
  },
  {
@@ -2523,35 +2523,35 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
-  "value": 687.94833120534,
+  "value": 687.804340248357,
   "source": "Sens!D139"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
-  "value": -0.0448846878276015,
+  "value": -0.0439171591931397,
   "source": "Sens!E139"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
-  "value": 752.607217298242,
+  "value": 750.99219681302,
   "source": "Sens!D140"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
-  "value": 0.0448846878276008,
+  "value": 0.0439171591931402,
   "source": "Sens!E140"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：本公司 TTM EBITDA（資料商口徑＝營業利益＋折舊攤銷，與同業倍數同源）：低",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D141"
  },
  {
@@ -2565,7 +2565,7 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：本公司 TTM EBITDA（資料商口徑＝營業利益＋折舊攤銷，與同業倍數同源）：高",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Sens!D142"
  },
  {
@@ -2579,217 +2579,217 @@
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季（2026-06-30）中位（即 v0.2／v0.2.1 的值）；其餘不",
-  "value": 682.748751593955,
+  "value": 681.786447075222,
   "source": "Sens!D143"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季（2026-06-30）中位（即 v0.2／v0.2.1 的值）；其餘不",
-  "value": -0.0521035411606592,
+  "value": -0.0522823352526067,
   "source": "Sens!E143"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 P/S 讀數（三分部同時，G5 第 1 條 ps_only）",
-  "value": 699.190963102917,
+  "value": 697.610356383291,
   "source": "Sens!D144"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 P/S 讀數（三分部同時，G5 第 1 條 ps_only）",
-  "value": -0.0292759431189985,
+  "value": -0.0302863005104214,
   "source": "Sens!E144"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（三分部同時，psg_only）",
-  "value": 755.301141615376,
+  "value": 755.405367560918,
   "source": "Sens!D145"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（三分部同時，psg_only）",
-  "value": 0.0486248064504924,
+  "value": 0.0500516898709962,
   "source": "Sens!E145"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：相對倍數 sens.low（三分部同時）",
-  "value": 614.429115535973,
+  "value": 613.088389668927,
   "source": "Sens!D146"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 sens.low（三分部同時）",
-  "value": -0.146955330984316,
+  "value": -0.14777611166467,
   "source": "Sens!E146"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：相對倍數 sens.high（三分部同時）",
-  "value": 950.587558146689,
+  "value": 950.169481426882,
   "source": "Sens!D147"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 sens.high（三分部同時）",
-  "value": 0.319751340563213,
+  "value": 0.320783664613935,
   "source": "Sens!E147"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：β 回到前版的 0.9；其餘不變",
-  "value": 665.538989072331,
+  "value": 664.68804067477,
   "source": "Sens!D148"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：β 回到前版的 0.9；其餘不變",
-  "value": -0.075996771157241,
+  "value": -0.0760499854519519,
   "source": "Sens!E148"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：同業 P/S 法仍扣非控制權益帳面，且 β 回到前版的 0.9；其餘不變",
-  "value": 613.403528250909,
+  "value": 612.552579853348,
   "source": "Sens!D149"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S 法仍扣非控制權益帳面，且 β 回到前版的 0.9；其餘不變",
-  "value": -0.148379208440662,
+  "value": -0.148520914424167,
   "source": "Sens!E149"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：全部回到 v0.3.1 的輸入（只保留 P/S 腿除基本股數）",
-  "value": 609.731164026935,
+  "value": 608.463087937361,
   "source": "Sens!D150"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：全部回到 v0.3.1 的輸入（只保留 P/S 腿除基本股數）",
-  "value": -0.153477747303378,
+  "value": -0.154205515145183,
   "source": "Sens!E150"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：DCF 腿非控制權益用 v0.3 的判斷值 1.5 倍；其餘不變",
-  "value": 770.930341662902,
+  "value": 770.050835941799,
   "source": "Sens!D151"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 腿非控制權益用 v0.3 的判斷值 1.5 倍；其餘不變",
-  "value": 0.0703236573747226,
+  "value": 0.070409632086778,
   "source": "Sens!E151"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：目標時點 TTM 營收與分部 EBITDA 用 v0.2.3 的錯移口徑（FY2027E／FY202",
-  "value": 753.097853809461,
+  "value": 752.386452942774,
   "source": "Sens!D152"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：目標時點 TTM 營收與分部 EBITDA 用 v0.2.3 的錯移口徑（FY2027E／FY202",
-  "value": 0.0455658646301595,
+  "value": 0.0458552457729171,
   "source": "Sens!E152"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 價格取 Sol 級（高案），同時 Agent i 月費取高案 1,500",
-  "value": 697.551640044795,
+  "value": 696.70319939157,
   "source": "Sens!D153"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動：token 價格取 Sol 級（高案），同時 Agent i 月費取高案 1,500",
-  "value": -0.0315519026400664,
+  "value": -0.0315472946376019,
   "source": "Sens!E153"
  },
  {
   "page": "LY Corp",
   "fig": "圖1",
   "label": "敏感度：模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型",
-  "value": 711.451533095884,
+  "value": 710.58534387062,
   "source": "Sens!D154"
  },
  {
   "page": "LY Corp",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型",
-  "value": -0.0122539407315126,
+  "value": -0.0122504112750618,
   "source": "Sens!E154"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 19.232683571482717,
+  "value": 19.551662789834246,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "仍扣少數股權的加權目標價",
-  "value": 668.142313430369,
+  "value": 667.262807709266,
   "source": "Val!B138"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "AI 淨效果 FY2032E 情境 A",
-  "value": 52.2583138654542,
+  "value": 52.2570585953789,
   "source": "Val!B87"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "AI 淨效果 FY2032E 情境 B",
-  "value": 10.3664590695709,
+  "value": 10.3652894850378,
   "source": "Val!C87"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "AI 淨效果 FY2032E 情境 C",
-  "value": -33.4716352005593,
+  "value": -33.472676256779,
   "source": "Val!D87"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "現價隱含 FY2028–FY2032 營業利益率",
-  "value": 0.125780843791769,
+  "value": 0.127452837914957,
   "source": "RevDCF!B9"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "模型 FY2028–FY2032 平均營業利益率",
-  "value": 0.161834439370602,
+  "value": 0.161834174416804,
   "source": "RevDCF!B10"
  },
  {
@@ -2824,21 +2824,21 @@
   "page": "LY Corp",
   "fig": "命題",
   "label": "現行 P/S ÷ 同業中位",
-  "value": 0.61227349763242,
+  "value": 0.624976268009002,
   "source": "Val!B109"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "評等為買進的最高股價",
-  "value": 576.2222194014328,
+  "value": 575.5186148245505,
   "source": "本頁計算：加權目標價 ÷ 1.25"
  },
  {
   "page": "LY Corp",
   "fig": "命題",
   "label": "仍扣少數股權時評等為買進的最高股價",
-  "value": 534.5138507442952,
+  "value": 533.8102461674127,
   "source": "本頁計算：對照目標價 ÷ 1.25"
  },
  {
@@ -2852,56 +2852,56 @@
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：現價（日圓）",
-  "value": 524.599976,
+  "value": 533.299988,
   "source": "RevDCF!B4"
  },
  {
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：現價隱含股權價值（十億日圓，評價日；以 ke 倒推 12 個月前＝現價）",
-  "value": 3615.84653928511,
+  "value": 3675.81205533756,
   "source": "RevDCF!B5"
  },
  {
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：現價隱含企業價值 EV（十億日圓）",
-  "value": 5901.51951475174,
+  "value": 5961.48503080419,
   "source": "RevDCF!B6"
  },
  {
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：現價隱含 FY2028–FY2032 營業利益率",
-  "value": 0.125780843791769,
+  "value": 0.127452837914957,
   "source": "RevDCF!B9"
  },
  {
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：模型情境 B FY2028–FY2032 平均營業利益率",
-  "value": 0.161834439370602,
+  "value": 0.161834174416804,
   "source": "RevDCF!B10"
  },
  {
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：P/S 主腿：現價 ÷ 模型每股價值（現價／Comparable）",
-  "value": 0.820260278410793,
+  "value": 0.832613926089279,
   "source": "RevDCF!B11"
  },
  {
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：P/S 主腿：現價隱含股權價值／目標時點 TTM 分部營收合計（倍）",
-  "value": 1.44280171268249,
+  "value": 1.46453872272836,
   "source": "RevDCF!B12"
  },
  {
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：P/S 主腿：模型加總／同一營收（倍，含 rel_mult）",
-  "value": 1.75895596880278,
+  "value": 1.75896496183673,
   "source": "RevDCF!B13"
  },
  {
@@ -2915,7 +2915,7 @@
   "page": "LY Corp",
   "fig": "表4",
   "label": "RevDCF：模型 WACC",
-  "value": 0.0532737784392998,
+  "value": 0.0534069242192128,
   "source": "RevDCF!B15"
  },
  {
@@ -2999,35 +2999,35 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 369.472896734841,
+  "value": 369.472609564889,
   "source": "PL!F85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 413.026398650652,
+  "value": 413.025965411321,
   "source": "PL!G85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 456.523124582014,
+  "value": 456.522548566427,
   "source": "PL!H85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 497.162471769831,
+  "value": 497.16175357478,
   "source": "PL!I85"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 531.978189241656,
+  "value": 531.977326701071,
   "source": "PL!J85"
  },
  {
@@ -3055,35 +3055,35 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.160802847103469,
+  "value": 0.160802722120699,
   "source": "PL!F96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.160701310667053,
+  "value": 0.160701142101246,
   "source": "PL!G96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.160820590300229,
+  "value": 0.160820387385718,
   "source": "PL!H96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.161127569619473,
+  "value": 0.161127336856484,
   "source": "PL!I96"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.161617628595102,
+  "value": 0.161617366550968,
   "source": "PL!J96"
  },
  {
@@ -3111,35 +3111,35 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2026",
-  "value": 166.05433995436,
+  "value": 166.054195220704,
   "source": "PL!F94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 188.005304919929,
+  "value": 188.005086567306,
   "source": "PL!G94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 209.927654789335,
+  "value": 209.927364477479,
   "source": "PL!H94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 230.409885771995,
+  "value": 230.409523801689,
   "source": "PL!I94"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 247.957007377795,
+  "value": 247.95657265734,
   "source": "PL!J94"
  },
  {
@@ -3167,35 +3167,35 @@
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS（完全稀釋，日圓） FY2026",
-  "value": 24.0917588200455,
+  "value": 24.0917378215679,
   "source": "PL!F95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS（完全稀釋，日圓） FY2027",
-  "value": 27.2764834948905,
+  "value": 27.2764518155093,
   "source": "PL!G95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS（完全稀釋，日圓） FY2028",
-  "value": 30.4570565890207,
+  "value": 30.4570144695361,
   "source": "PL!H95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS（完全稀釋，日圓） FY2029",
-  "value": 33.4286920733226,
+  "value": 33.4286395573733,
   "source": "PL!I95"
  },
  {
   "page": "LY Corp",
   "fig": "表5",
   "label": "EPS（完全稀釋，日圓） FY2030",
-  "value": 35.974491369078,
+  "value": 35.9744282982763,
   "source": "PL!J95"
  },
  {
@@ -3286,7 +3286,7 @@
   "page": "LY Corp",
   "fig": "表8",
   "label": "調整後 EBITDA（公司非 IFRS）vs 模型 EBITDA＝營業利益＋折舊攤銷（差異含公司調整項，口徑不同） 模型",
-  "value": 569.37073806627,
+  "value": 569.370450896317,
   "source": "Recon!C9"
  },
  {
@@ -3307,7 +3307,7 @@
   "page": "LY Corp",
   "fig": "表8",
   "label": "EPS：模型 IFRS 歸屬母公司 EPS vs 公司調整後 EPS 指引（口徑不同） 模型",
-  "value": 24.0917588200455,
+  "value": 24.0917378215679,
   "source": "Recon!C10"
  },
  {
@@ -3328,7 +3328,7 @@
   "page": "LY Corp",
   "fig": "表8",
   "label": "共識目標價 vs 加權目標價 模型",
-  "value": 720.277774251791,
+  "value": 719.398268530688,
   "source": "Recon!C17"
  },
  {
@@ -3349,14 +3349,14 @@
   "page": "LY Corp",
   "fig": "表8",
   "label": "標準 DCF 目標價 vs SBC 加回 DCF 目標價（日圓） 模型",
-  "value": 801.101381867918,
+  "value": 798.383089236518,
   "source": "Recon!C20"
  },
  {
   "page": "LY Corp",
   "fig": "表8",
   "label": "標準 DCF 目標價 vs SBC 加回 DCF 目標價（日圓） 對照",
-  "value": 804.710839626305,
+  "value": 801.984128170652,
   "source": "Recon!D20"
  },
  {
@@ -3370,14 +3370,14 @@
   "page": "LY Corp",
   "fig": "表8",
   "label": "情境 B 每股價值（評價日）：標準 vs SBC 加回 模型",
-  "value": 764.785422493338,
+  "value": 762.229869972674,
   "source": "Recon!C21"
  },
  {
   "page": "LY Corp",
   "fig": "表8",
   "label": "情境 B 每股價值（評價日）：標準 vs SBC 加回 對照",
-  "value": 768.17655472306,
+  "value": 765.613092734636,
   "source": "Recon!D21"
  },
  {
