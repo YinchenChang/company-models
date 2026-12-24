@@ -543,14 +543,14 @@ def readme13(wb, C, PLA, CRD):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
     put("hero", T("加權目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0.00")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec,
-        T("：雲端營收長得快，但評等完全看新增產能的合約價：每 MW 年收入在 "), f'TEXT({C["REV_NEU"]},"0.00")', T(" 百萬美元以上是中立、以下是放空，本版由公司訂單推得 "), 'TEXT(p_new,"0.00")', T("，幾乎壓在線上，把握很低。"))
+        T("：雲端營收長得快，但評等完全看新增產能的合約價：每 MW 年收入在 "), f'TEXT({C["REV_NEU"]},"0.00")', T(" 百萬美元以上是中立、以下是放空，本版由公司訂單推得 "), 'TEXT(p_new,"0.00")', T("，離分界不遠：中立和放空都站得住，把握很低。"))
     put("rec", T("投資建議「"), rec, T("」成立的前提：新增產能合約價 "), 'TEXT(p_new,"0.00")', T("（百萬美元／計費 MW·年）、計費比例 "), 'TEXT(u_bill,"0%")', T("、AI 設備折舊 "), 'TEXT(life_ai,"0")',
         T(" 年（Tokenomics）的基準假設；現價 "), 'TEXT(px,"0.00")', T(" 美元為 "), 'TEXT(px_date,"yyyy-mm-dd")', T(" 收盤。"))
     put("o1", T("目標價 "), f'TEXT({tp},"0")', T("＝現金流折現 "), f'TEXT({dcf},"0")', T("、分部加總 "), f'TEXT({cmpv},"0")', T(" 各半，比現價 "), f'IF({up}<0,"低 ","高 ")', f'TEXT(ABS({up}),"0%")',
         T("；市場共識 "), f'TEXT({cons},"0")', T("。三情境依序 "), f'TEXT({C["TPS_A"]},"0")', T("／"), f'TEXT({C["TPS_B"]},"0")', T("／"), f'TEXT({C["TPS_C"]},"0")', T("。"))
-    put("o2", T("AI 算力有賺錢，但賺不回資金成本：情境 B 的 FY2029 OCI 營收 "), f'TEXT(PL!F{C["PR"]["B"]["oci"]},"0")', T(" 十億美元，AI 營業利益率 "), f'TEXT(Thesis!G{TB["om"]},"0.0%")', T("、AI 增量 ROIC "),
+    put("o2", T("AI 算力有賺錢；能不能賺回資金成本看 AI 增量 ROIC：情境 B 的 FY2029 OCI 營收 "), f'TEXT(PL!F{C["PR"]["B"]["oci"]},"0")', T(" 十億美元，AI 營業利益率 "), f'TEXT(Thesis!G{TB["om"]},"0.0%")', T("、AI 增量 ROIC "),
         f'TEXT(Thesis!G{TB["roic"]},"0.0%")', f'IF(Thesis!G{TB["roic"]}<wacc,"，低於 WACC ","，高於 WACC ")', 'TEXT(wacc,"0.0%")', T("；毛利率由 FY2026 "), f'TEXT(IS!E{PLA["idx"]["gm"]},"0%")', T(" 降到 FY2029 "), f'TEXT(IS!H{PLA["idx"]["gm"]},"0%")', T("。"))
-    put("o3", T("錢不夠用：FY2027–FY2031 自由現金流扣股利合計，情境 A／B／C 為 "), f'TEXT(CF!C{C["GATE"]},"0")', T("／"), f'TEXT(CF!D{C["GATE"]},"0")', T("／"), f'TEXT(CF!E{C["GATE"]},"0")',
+    put("o3", T("收支：FY2027–FY2031 自由現金流扣股利合計，情境 A／B／C 為 "), f'TEXT(CF!C{C["GATE"]},"0")', T("／"), f'TEXT(CF!D{C["GATE"]},"0")', T("／"), f'TEXT(CF!E{C["GATE"]},"0")',
         T(" 十億美元；情境 B 的調整後槓桿峰值 "), f'TEXT(MAX(Fund!D{C["FB_LEV"]}:H{C["FB_LEV"]}),"0.0")', T(" 倍，"), f'IF(MAX(Fund!D{C["FB_LEV"]}:H{C["FB_LEV"]})>lev_max,"超過","低於")', T("投資級上限 "), 'TEXT(lev_max,"0.0")', T(" 倍。"))
     put("o4", T("反向 DCF：現價隱含的新增產能合約價約 "), f'TEXT({C["REV_EQ"]},"0.0")', T("（基準 "), 'TEXT(p_new,"0.0")', T("，敏感度上限 "), f'TEXT({C["REV_HI"]},"0.0")', T("）；分部加總的 OCI AI 以 AI 模組現金流折現計，只占情境 B 分部企業價值 "),
         f'TEXT({C["OCI_SH"]},"0%")', T("。"))
@@ -561,7 +561,7 @@ def readme13(wb, C, PLA, CRD):
                  "加總為官方三分部（Cloud and software、Hardware、Services）與合併營收。FY2029 合併營收 "), f'TEXT(PL!F{PB["rev"]},"0")', T(" 十億美元，其中 OCI "), f'TEXT(PL!F{PB["oci"]},"0")', T("（AI 算力 "), f'TEXT(PL!F{PB["ai"]},"0")', T("）、SaaS "),
         f'TEXT(PL!F{PB["saas"]},"0")', T("、軟體授權與支援 "), f'TEXT(PL!F{PB["lic"]}+PL!F{PB["sup"]},"0")', T("、硬體與服務 "), f'TEXT(PL!F{PB["hw"]}+PL!F{PB["svc"]},"0")', T("。"))
     # v0.6.2（2026-12-19）：Q2 10-Q 租賃、租金、利息收入補入；v0.6.1 列凍結為固定文字
-    RD.cell(r, 1, F(T("v0.7.0（2026-12-25）：每 MW 年收入不再借 IREN–Microsoft 合約（9.70 套全部 MW），改用 Oracle 自己的數據：既有機隊由 Q1 FY27 的 CPU 與 GPU 營收 6.5 換算 "), 'TEXT(p_old,"0.00")', T("，新增產能由 RPO 37–60 個月桶換算 "), 'TEXT(p_new,"0.00")', T("（媒體報導的 OpenAI 合約換算 "), 'TEXT(p_oai,"0.00")', T("，並列對照）；"),
+    RD.cell(r, 1, F(T("v0.7.0（2026-12-25）：每 MW 年收入不再借 IREN–Microsoft 合約（9.70 套全部 MW），改用 Oracle 自己的數據：既有機隊由 Q1 FY27 的 CPU 與 GPU 營收 6.5 換算 "), 'TEXT(p_old,"0.00")', T("，新增產能由 RPO 第 13–60 個月兩桶合看換算 "), 'TEXT(p_new,"0.00")', T("（媒體報導的 OpenAI 合約換算 "), 'TEXT(p_oai,"0.00")', T("，並列對照）；"),
                     T("公司 MW 視為 IT 口徑、不再除 1.2；現貨占比 10% → 2%；非 AI 資本支出率 8% → 13%；非 AI 雲端年增 20% → "), 'TEXT(gna0,"0%")', T("。現價與同業改 2026-12-23 收盤。現價 120.46 → "), 'TEXT(px,"0.00")', T("；加權目標價 60.46 → "), f'TEXT({tp},"0.00")', T("；上檔空間 -49.8% → "), f'TEXT({up},"+0.0%;-0.0%")', T("；投資建議 放空 → "), f'{rec}', T("。")))
     out["ver"] = r; r += 1
     RD.cell(r, 1, F(T("v0.6.2（2026-12-19）：Q2 10-Q 租賃、租金與利息收入補入：在帳租賃負債 43.8 → 53.0（營業 42.488、融資 10.515）、未起租承諾 288 → 263 且起租排程改為 FY27 Q3 起 10 季（288 → 263 的淨減少 25 視為 Q2 已起租、自 Q2 起付租，避免重複計入）、營業租賃費用改 Q2 1.318、利息收入 FY27 H1 改實績 0.594 與現金收益率改 Q2；"
