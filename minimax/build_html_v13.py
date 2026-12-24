@@ -94,8 +94,10 @@ def alt_note(B):
     ws = B.wb['Val']
     lab = {ws.cell(r, 1).value: r for r in range(1, ws.max_row + 1) if isinstance(ws.cell(r, 1).value, str)}
     g = lambda t: (lambda r: f'{sp(f"Val!C{r}", ws[f"C{r}"].value, "n0")} 港元（{sp(f"Val!E{r}", ws[f"E{r}"].value, "t")}）')(lab[t])  # noqa: E731
-    return ('對照：同業只用智譜 ' + g('讀法：同業只用智譜，兩法各半') + '、把失效的 DCF 剔除 ' + g('讀法：只看同業比較（等於把失效的現金流折現剔除）')
-            + '、同業倍數依虧損程度打折 ' + g('讀法：同業倍數依 2030 年虧損程度打折，兩法各半') + '。')
+    return ('把握低：可比同業只剩智譜一家，而智譜模型的同業也只有 MiniMax，兩家互相參照。換讀法就會變：同業倍數依虧損程度打折 '
+            + g('讀法：同業倍數依 2030 年虧損程度打折，兩法各半') + '、營收改用現在起算 12 個月 ' + g('讀法：營收用現在起算 12 個月，兩法各半')
+            + '、淨現金扣掉到目標時點的燒錢 ' + g('讀法：淨現金扣掉到目標時點的燒錢，兩法各半')
+            + '、同業納入 Anthropic ' + g('讀法：同業納入 Anthropic 取中位數，兩法各半') + '。')
 
 
 def hero(B):
@@ -109,8 +111,8 @@ def hero(B):
              f'<div class="hero-t"><div class="hero-l">收支關卡：FY2026–FY2030 現金收支合計（百萬美元）</div><div class="hero-n">{sp(*V(B, "VAL_Gate"), "sn0")}</div>'
              f'<div class="hero-s">入不敷出；估值評等 {sp(*vr, "t")}</div></div>')
     floor = V(B, 'VAL_DCFFloorAll')[1] == 1
-    note = (f'同業倍數法（智譜與 Anthropic 的倍數中位數）給 {sp(*V(B, "VAL_TP_Comp"), "n0")} 港元；DCF '
-            + ('因基準情境到 FY2030 仍大幅虧損，只剩淨現金價值 ' if floor else '給 ') + f'{sp(*V(B, "VAL_TP_DCF"), "n0")} 港元。'
+    note = (f'同業倍數法（只有智譜一家）給 {sp(*V(B, "VAL_TP_Comp"), "n0")} 港元；DCF '
+            + ('因基準情境到 FY2030 仍大幅虧損，只剩淨現金（還沒花掉的現金，不是估值） ' if floor else '給 ') + f'{sp(*V(B, "VAL_TP_DCF"), "n0")} 港元。'
             f'兩者各半得 {sp(*w, "n0")} 港元，上檔空間 {sp(*uw, "sp0")}，估值評等{sp(*vr, "t")}。'
             + ('收支關卡不通過（入不敷出），依規則不給買進。' if V(B, 'VAL_GateFail')[1] == 1 else '')
             + alt_note(B))
@@ -170,7 +172,7 @@ def val_rows(B, keys):
 def valuation(B):
     px = V(B, 'VAL_Px')
     four = [('DCF 目標價（單純 DCF，三情境加權）', 'VAL_TP_DCF', 'VAL_Up_DCF', '無槓桿自由現金流折現；基準情境到 FY2030 仍虧損，三情境皆觸及淨現金下限'),
-            ('Comparable 目標價（同業 EV ÷ 未來 12 個月營收，三情境加權）', 'VAL_TP_Comp', 'VAL_Up_Comp', '同業為智譜與 Anthropic（' + PX.D + ' 收盤）；未做相對倍數調整'),
+            ('Comparable 目標價（同業 EV ÷ 未來 12 個月營收，三情境加權）', 'VAL_TP_Comp', 'VAL_Up_Comp', '同業只有智譜（' + PX.D + ' 收盤）；營收取目標時點起算 12 個月；未做相對倍數調整'),
             ('加權目標價（DCF 與 Comparable 各半；橫幅主值）', 'VAL_TP_W', 'VAL_Up_W', '評等依此判定'),
             ('市場共識目標價（12 月五家券商平均，2026-12-14）', 'VAL_TP_Cons', 'VAL_Up_Cons', '中金、高盛、傑富瑞、摩根士丹利、花旗；二手、高低差三倍以上，只作對照')]
     ch = bar_chart(sp, ['DCF', 'Comparable', '加權', '市場共識', '現價'],
@@ -191,7 +193,7 @@ def valuation(B):
             ('Comparable 每股（港元）', 'n2'), ('情境目標價', 'n2'))]) for col in 'CDE'])]], 'rd')
     peer = tbl(['同業（' + PX.D + ' 市值）', '值'], [f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in val_rows(B, [
         ('同業 EV／NTM 營收中位數', 'C', 'n2'), ('對照：本公司市場 EV ÷ 共識 NTM 營收', 'C', 'n2'), ('對照：本公司倍數 ÷ 同業中位數', 'C', 'n2'),
-        ('本模型 NTM 營收', 'D', 'n0')])], 'rd')
+        ('本模型 NTM 營收', 'D', 'n0'), ('對照：Anthropic 的營收倍數', 'C', 'n2')])], 'rd')
     old = [f'<tr><td>{T(B, "Valuation", f"B{B.rows[k][1]}")}</td><td>{sp(*B.y(k, y), f)}</td></tr>' for k, y, f in
            (('V09', 2030, 'n0'), ('V12', 2030, 'n0'), ('V13', 2030, 'n2'), ('V14', 2030, 'n0'))]
     return ('<section id="valuation"><h2>估值</h2>'
@@ -204,7 +206,7 @@ def valuation(B):
             '<p class="note"><b>DCF 淨現金下限：</b>三情境皆觸及下限，下限以評價日（2026-06-30 pro forma）淨現金按股東權益成本推到目標時點，'
             '未扣評價日之後的燒錢，所以這個下限偏高。</p>'
             + '<h3>DCF 與同業法（三情境）</h3>' + dcf + '<h3>同業倍數</h3>' + peer
-            + '<p class="note">智譜模型的同業也只有 MiniMax，只用智譜等於兩家互相參照，不是獨立的檢驗。v0.3.0 起納入第二家已上市的模型公司 Anthropic：營收約為 MiniMax 的百倍、2026 年自由現金流已為正，倍數本來就該較高，所以把只用智譜的結果並列在橫幅與 xlsx Val 頁第 8 節。</p>'
+            + '<p class="note">智譜模型的同業也只有 MiniMax，兩家互相參照，不是獨立的檢驗。Anthropic 未來 12 個月營收約是 MiniMax 的近百倍，2026 年自由現金流已為正，規模與獲利都不可比，所以只並列、不進基準；納入後的結果列在橫幅與 xlsx Val 頁第 8 節。</p>'
             + f'<details class="more"><summary>展開：估值方法（模型原文）</summary><p class="note">{sp(*V(B, "VAL_Method"), "t")}</p></details>'
             + '<details class="more"><summary>展開：原收支模型的反向檢驗（2030 年退出倍數折現；只作對照）</summary>' + tbl(['項目（FY2030）', '值'], old, 'rd')
             + '<p class="note">本摺疊沿用原收支模型 Valuation 頁的股數基準 349.2 百萬股（2026-07-14 配售後已發行股數，中期業績公告）；估值章正文的評價股數為 2026-09-30 已發行股份 352.5 百萬股，兩者不同。</p>'
@@ -293,7 +295,7 @@ def revdcf(B):
         tr('支持現價所需的企業價值（百萬美元）', 'RVD_EVReq', 'RVD_EVB', 'n0', 'n0', 'DCF 情境 B 路徑；模型 EV 為負＝基準現金流不支持任何正價值'),
         tr('(b) 隱含終值期營業利益率（只改 2033 年）', 'RVD_TermMargin', 'RVD_TermMargin0', 'p1', 'p1', '其餘不變，永續期營業利益率要到這個水準'),
         tr('(c) 隱含 2031–2033 營業利益率加碼（相對 FY2030）', 'RVD_ExtAdd', None, 'p0', 'p0', '對應 2033 年營業利益率 ' + sp(*R('RVD_ExtMargin33'), 'p0') + '（不計稅的上限讀法）'),
-        tr('(d) 隱含 EV ÷ 未來 12 個月營收（本模型營收）', 'RVD_CompMult', 'RVD_PeerMult', 'n2', 'n2', '模型欄為同業（智譜與 Anthropic）中位數'),
+        tr('(d) 隱含 EV ÷ 未來 12 個月營收（本模型營收）', 'RVD_CompMult', 'RVD_PeerMult', 'n2', 'n2', '模型欄為同業（智譜）倍數'),
         tr('　隱含相對同業係數', 'RVD_CompCoef', None, 'n2', 'n2', '1＝與同業同價'),
         tr('　支持現價所需的未來 12 個月營收（同業倍數；百萬美元）', 'RVD_NTMReq', 'RVD_NTMB', 'n0', 'n0', '模型欄為本模型基準')], 'rd')
     read = ('<p class="note">讀法：以 DCF 看，基準情境到 FY2030 仍大幅虧損，要支持現價 ' + sp(*R('RVD_Px'), 'n2') + ' 港元，永續期營業利益率須達 '
@@ -419,10 +421,10 @@ def status(B, xlsx_name, ver):
             '<div><dt>公司資料</dt><dd>招股書（2025-12-31）、FY2025 年度業績公告（2026-03-02）、2026 中期業績公告（2026-08-26）；SRC_MM 頁逐筆列出處與一手／二手。</dd></div>'
             '<div><dt>口徑</dt><dd>美元；曆年制（公司財年＝曆年）；MW＝IT 關鍵電力。</dd></div></dl>'
             '<h3>附錄</h3><details class="hist"><summary>版本要點</summary><p class="note">'
-            'v0.3.0：2027 年營收對齊公司年化營收目標、估值日期隨換價自動算、同業納入 Anthropic、共識目標價改 12 月券商平均。v0.2.7：Val 淨現金補租賃負債 3.868、扣受限現金 0.793、加上市權益投資 7.653（規格 3a；Gemini G-A01 第 10 批）。v0.2.6：Tokenomics 快照 v19.0 → v22.0（外部稽核優化 W3-5）；算力與成本的中間列改變，加權目標價與評等不變。v0.2.5：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；其餘數值不變。v0.2.4：現價與同業報價改 2026-11-13 收盤（工作單 px1113）。v0.2.3：估值頁 Val 與反向 DCF 頁 RevDCF（目標價、評等、收支關卡）；既有收支數值不變。v0.2.2：版面 v1.3（新增 PL 標準損益表、Coord 三層協調：讀取層級與 C0 實績）；既有數值不變。v0.2.1：現價改 2026-11-05 收盤。'
+            'v0.3.0：2027 年營收對齊券商轉述的年底年化營收 10 億美元、估值日期隨換價自動算、同業法營收改取目標時點起算 12 個月、同業仍只用智譜（Anthropic 並列）、共識目標價改 12 月券商平均。v0.2.7：Val 淨現金補租賃負債 3.868、扣受限現金 0.793、加上市權益投資 7.653（規格 3a；Gemini G-A01 第 10 批）。v0.2.6：Tokenomics 快照 v19.0 → v22.0（外部稽核優化 W3-5）；算力與成本的中間列改變，加權目標價與評等不變。v0.2.5：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；其餘數值不變。v0.2.4：現價與同業報價改 2026-11-13 收盤（工作單 px1113）。v0.2.3：估值頁 Val 與反向 DCF 頁 RevDCF（目標價、評等、收支關卡）；既有收支數值不變。v0.2.2：版面 v1.3（新增 PL 標準損益表、Coord 三層協調：讀取層級與 C0 實績）；既有數值不變。v0.2.1：現價改 2026-11-05 收盤。'
             'v0.2：P×Q 回本比值、M3.1 降價、合約價證據。v0.1：首版。</p></details>'
             '<details class="hist"><summary>已知限制</summary><p class="note">季度層未建；自建集群規模找不到；2026 消費端付費人數與 ARPPU 缺一手資料；'
-            'Tokenomics 缺中國晶片世代、租價與中國 API 有效牌價；同業只有智譜與 Anthropic 兩家；激勵計劃未授出額度與價外可轉債換股股數不計（FF301 2026-10-31 未行使購股權 0）。</p></details></section>')
+            'Tokenomics 缺中國晶片世代、租價與中國 API 有效牌價；同業只有智譜一家；激勵計劃未授出額度與價外可轉債換股股數不計（FF301 2026-10-31 未行使購股權 0）。</p></details></section>')
 
 
 def main(xlsx, out):

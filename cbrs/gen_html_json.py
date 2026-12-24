@@ -61,7 +61,7 @@ va.insert(i_bar + 1, tbl4)
 assert i_bar == 0
 # v0.2：同業倍數依毛利率差距打折、只看單一方法的評等（Val 0.8），橫幅多一格並列
 a0 = find("Val", "0.8 對照"); a1 = next(r for r in range(a0, VW.max_row + 1) if str(VW.cell(r, 1).value).startswith("放空與中立的分界"))
-AF = {"Cerebras FY": "p1", "晶片同業": "p1", "毛利率差距": "n2", "同業倍數依": "n2", "只看": "sp1", "放空與": "n2"}
+AF = {"Cerebras FY": "p1", "晶片同業": "p1", "毛利率差距": "n2", "同業倍數依": "n2", "只看": "sp1", "認股權證": "n2", "放空與": "n2"}
 def alt_v(r):
     lb = str(VW.cell(r, 1).value)
     return f"@Val!B{r}" + ("" if isinstance(VW.cell(r, 2).value, str) else "|" + ("sp1" if "上檔空間" in lb else next(f for k, f in AF.items() if lb.startswith(k))))

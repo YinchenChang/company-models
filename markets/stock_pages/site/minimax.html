@@ -39,117 +39,121 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
 <header><h1>MiniMax（00100.HK）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.1（12 月 25 日修正假設後重出；從底層資料重做）｜模型 v0.3.0｜現價日 2026-12-23｜金額：百萬美元；股價：港元</p></header>
-<div class="banner"><span class="rt">中立</span><p>MiniMax 現價 241.0 港元（2026-12-23），模型加權目標價 <b>258.8 港元（+7.4%）</b>，中立。現金流折現三個情境都是負的，取淨現金當下限；同業比較 456 港元。同業只用智譜時是放空。覆蓋率到 2030 年只有 0.75 倍，2029 年起需新融資。</p></div>
-<div class="tiles"><div class="tile"><div class="k">現價（模型用）</div><div class="v">241.0 <span class="u">港元</span></div><div class="n">2026-12-23 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">258.8 <span class="u">港元</span></div><div class="n">上檔 +7.4%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">62 <span class="u">港元</span></div><div class="n">取淨現金下限</div></div><div class="tile"><div class="k">同業比較</div><div class="v">456 <span class="u">港元</span></div><div class="n">營收倍數 13.49 倍</div></div><div class="tile"><div class="k">2030 年覆蓋率</div><div class="v">0.75 <span class="u">倍</span></div><div class="n">每 MW 營收 ÷ 全成本</div></div><div class="tile"><div class="k">上檔滿 25% 的目標價</div><div class="v">301 <span class="u">港元</span></div><div class="n">還差 16%；收支未過，仍不列買進</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立，把握很低。</b>加權目標價 258.8 港元，相對現價 +7.4%。它靠把 Anthropic 納入同業：只用智譜時是 171 港元（−29.1%），放空。</li><li><b>兩種估值方法不一致。</b>只看現金流折現 62 港元（−74%，強力放空）：到 2030 年都燒錢，只剩淨現金。只看同業比較 456 港元（+89%）：上檔夠買進，但收支沒過關。同業倍數沒有打折；依虧損打折是 174 港元（−27.8%，放空）。</li><li><b>營收在追上市場預期，成本沒有。</b>2027 年營收 1,366 百萬美元，接近券商平均 1,500；但每 MW 營收到 2030 年只付得起 75% 的成本，2029 年起要新融資，到 2030 年累計 1,448 百萬美元。</li><li><b>價格比量重要。</b>token 量取高低端是 222～305 港元；API 單價若不再下跌則到 520 港元。</li><li><b>最需要觀察：</b>年底年化營收能否到公司說的 10 億美元、M4 實收單價、下半年毛利率能否由上半年的 18% 改善。</li></ol></div>
-<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價由 142 改為 <b>259</b>，上檔空間由 −41.0% 改為 <b>+7.4%</b>，評等由放空改為<b>中立</b>（同以 2026-12-23 收盤 241 計；模型 v0.2.7 → v0.3.0）。前版 2027 年營收 8.7 億美元，等於假設公司年化營收停在 8 月的水準；公司自己的目標是年底到 10 億美元。前版同業也只有智譜一家，而智譜的同業又只有 MiniMax，兩檔互相參照。評等由放空改為中立，靠的是把 Anthropic 納入同業；不納入的話營收修完仍是放空（171 港元，−29.1%）。</p><div class="tw"><table><thead><tr><th>假設</th><th>修正前</th><th>修正後（低–高）</th><th>依據強度</th><th class="n">只改這一項的上檔</th></tr></thead><tbody><tr><td class="">2027 年營收（API token 量年增）</td><td class="">8.7 億美元（+200%）</td><td class="">13.7 億美元（+380%；低 8.5、高 19.0 億）</td><td class="">由公司 2026 年底年化營收 10 億美元的目標推得；12 月兩家券商平均 15.0 億。訓練算力跟著放大，不影響目標價</td><td class="n">−27.0%</td></tr><tr><td class="">同業營收倍數</td><td class="">只有智譜（7.6 倍）</td><td class="">智譜 7.6 倍與 Anthropic 19.4 倍，取中位數 13.5 倍</td><td class="">打破兩檔互相參照；但 Anthropic 規模約是百倍、2026 年自由現金流為正，這一項把握最低</td><td class="n">−17.9%</td></tr><tr><td class="">2026 年下半年企業端年化營收</td><td class="">6.0 億美元</td><td class="">6.4 億美元（4.8–7.5）</td><td class="">公司 8 月年化營收超過 8 億美元、企業端約占八成；前版在這個數字上再打折，沒有依據</td><td class="n">−39.4%</td></tr><tr><td class="">目標時點與未來 12 個月權重</td><td class="">停在 11 月 5 日</td><td class="">依現價日自動計算</td><td class="">日曆計算；以後每週換價一起動</td><td class="n">−41.7%</td></tr><tr><td class="">智譜的營收共識</td><td class="">10 月 6 日的彙整</td><td class="">11 月 19 日的彙整（2027 年高 10%）</td><td class="">28 位分析師平均；數字變高，同一股價的倍數變低</td><td class="n">−43.9%</td></tr></tbody></table></div><p><b>最脆弱的假設：</b>Anthropic 能不能當 MiniMax 的同業。兩家倍數差 2.5 倍，取中位數等於取平均。同業倍數低於 8.3 倍就是放空，現在用 13.5 倍；只用智譜的 7.6 倍，目標價是 171 港元（−29.1%，放空）。</p><p><b>獨立挑戰：</b>由沒有參與製作的代理挑戰（進行中）。</p></div><!--/FIXNOTE-->
+<div class="banner"><span class="rt">中立</span><p><b>在門檻上，中立與放空都站得住，不宜單獨作為方向依據。</b>加權目標價 <b>227.6 港元（−5.6%）</b>，中立；倍數依虧損打折是 161（−33.1%），放空。把握低：可比同業只有智譜一家，智譜的同業也只有 MiniMax，兩檔互相參照。現金流折現三情境都是負的，只剩還沒花掉的淨現金。</p></div>
+<div class="tiles"><div class="tile"><div class="k">現價（模型用）</div><div class="v">241.0 <span class="u">港元</span></div><div class="n">2026-12-23 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">227.6 <span class="u">港元</span></div><div class="n">上檔 −5.6%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">62 <span class="u">港元</span></div><div class="n">取淨現金下限</div></div><div class="tile"><div class="k">同業比較</div><div class="v">393 <span class="u">港元</span></div><div class="n">營收倍數 7.61 倍</div></div><div class="tile"><div class="k">2030 年覆蓋率</div><div class="v">0.75 <span class="u">倍</span></div><div class="n">每 MW 營收 ÷ 全成本</div></div><div class="tile"><div class="k">上檔滿 25% 的目標價</div><div class="v">301 <span class="u">港元</span></div><div class="n">還差 32%；收支未過，仍不列買進</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立，把握低。</b>加權目標價 227.6 港元，相對現價 −5.6%。同業倍數依虧損打折是 161（放空），改用現在起算的營收是 171（放空）。</li><li><b>兩種估值方法相反。</b>只看現金流折現 62 港元（−74%，強力放空）：到 2030 年都燒錢，這是還沒花掉的現金，不是估值。只看同業比較 393 港元（+63%）：上檔夠買進，但收支沒過關。</li><li><b>營收在追，成本沒有。</b>2027 年營收 1,366 百萬美元，接近券商平均 1,500；2028 年 2,029 只有摩根士丹利的 54%。每 MW 營收到 2030 年只付得起 75% 的成本，2029 年起要新融資。</li><li><b>最關鍵的假設是 2028 年營收與智譜的倍數。</b>用摩根士丹利的 2028 年營收是 372 港元；智譜倍數由 7.6 掉到 5.5 倍就是放空。</li><li><b>最需要觀察：</b>年底年化營收能否到 10 億美元（券商會議紀要轉述，公司沒有公告）、M4 實收單價、毛利率能否由上半年的 18% 改善。</li></ol></div>
+<!--FIXNOTE--><div class="lead"><h3>這次改了什麼</h3><p>目標價由 142.28 改為 <b>227.6</b>，上檔空間由 −41.0% 改為 <b>−5.6%</b>，評等由放空改為<b>中立</b>（同以 2026-12-23 收盤 241 計；模型 v0.2.7 → v0.3.0）。前版 2027 年營收 8.7 億美元，等於假設年化營收停在 8 月的水準；券商會議紀要轉述，管理層有信心年底到 10 億美元（公司沒有公告）。前版同業比較用現在起算 12 個月的營收，目標價卻是 12 個月後的，這版改成同一個時點。評等由放空改為中立主要靠時點這一項；用舊時點算，其他全改完仍是 171 港元（−29.1%，放空）。</p><div class="tw"><table><thead><tr><th>假設</th><th>修正前</th><th>修正後（低–高）</th><th>依據強度</th><th class="n">只改這一項的上檔</th></tr></thead><tbody><tr><td class="">同業比較用的營收期間</td><td class="">現在起算 12 個月（約 2027 年），日期停在 11 月 5 日</td><td class="">目標時點起算 12 個月（約 2028 年），依現價日自動算</td><td class="">和其他個股同一規則；反面是成長會放慢，倍數本來就可能收縮</td><td class="n">−22.3%</td></tr><tr><td class="">2027 年營收（API token 量年增）</td><td class="">8.7 億美元（+200%）</td><td class="">13.7 億美元（+380%；低 8.5、高 19.0 億）</td><td class="">先定營收、再倒推用量，不是用量證據；錨是券商轉述的年底年化營收 10 億美元。12 月兩家券商平均 15.0 億</td><td class="n">−27.0%</td></tr><tr><td class="">2026 年下半年企業端年化營收</td><td class="">6.0 億美元</td><td class="">6.4 億美元（4.8–7.5）</td><td class="">公司 8 月年化營收超過 8 億美元、企業端約占八成；前版在這個數字上再打折，沒有依據</td><td class="n">−39.4%</td></tr><tr><td class="">智譜的營收共識</td><td class="">10 月 6 日的彙整</td><td class="">11 月 19 日的彙整（2027 年高 10%）</td><td class="">28 位分析師平均；數字變高，同一股價的倍數變低（7.6 倍）</td><td class="n">−43.9%</td></tr></tbody></table></div><p><b>最脆弱的假設：</b>同業只剩智譜一家，而智譜模型的同業也只有 MiniMax，兩檔互相參照，不是獨立的檢驗。智譜的倍數由 7.6 掉到 5.5 倍以下就是放空；依虧損程度打折是 161 港元（−33.1%，放空）。2028 年營收 20.3 億美元是第二個弱點：只有摩根士丹利預估的 54%，照它的數字目標價是 372 港元。</p><p><b>獨立挑戰：</b>獨立代理重算並查證，抓出：前一稿把營收大近百倍的 Anthropic 不打折納入同業，中立全靠它；同業比較的時點和其他檔不一致；「公司目標 10 億美元」其實是券商轉述；62 港元的現金流折現沒有扣掉燒錢。前三項已改，Anthropic 只並列；燒錢屬共用規則沒改，扣掉後是 196 港元（−18.8%，仍是中立）。仍不確定：8 月以後的年化營收、M4 的單位成本。</p></div><!--/FIXNOTE-->
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
 <h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題（和 OpenAI 模型同一句）：MiniMax 每 MW 算力一年帶來的營收，能不能付得起每 MW 一年的全部成本；不能的話，缺口何時出現、要多少外部資金。MiniMax 的算力主要向雲端租用；營收來自企業端（開放平台 API 與程式開發方案）與消費端（Talkie／星野、海螺影片、語音）。金額為百萬美元；股價與目標價為港元；會計年度＝日曆年。這一檔是算力買方：模型不讀資料中心層的 GW（Wattonomics），本庫對 AI 硬體年新增量的下修不直接改變它的評等，影響它的是租用算力的價格與自身的 token 需求。</p><section class="card" id="c0">
 <div class="kind">圖 1｜本頁最重要的一張</div><h2>現價裡有多少是現金、多少要靠同業倍數？</h2>
-<p class="take"><b>模型用的現價 241.0 港元裡，約 53 港元（22%）是帳上淨現金；其餘要靠未來。</b>看多的理由：以共識營收計，現價的企業價值只有 5.77 倍營收，是同業中位數 13.49 倍（智譜 7.6、Anthropic 19.4）的 0.43 倍，照同業倍數每股值 456 港元。看空的理由：模型裡每 MW 營收到 2030 年只付得起 75% 的成本，現金流折現是負的，只剩淨現金 62 港元；2029 年起還要再募資。兩者各半得 258.8 港元，中立。</p>
+<p class="take"><b>模型用的現價 241.0 港元裡，約 53 港元（22%）是帳上淨現金；其餘要靠未來。</b>看多的理由：以共識營收計，現價的企業價值只有 5.77 倍營收，是智譜 7.61 倍的 0.76 倍，照智譜倍數乘上 2028 年營收，每股值 393 港元。看空的理由：模型裡每 MW 營收到 2030 年只付得起 75% 的成本，現金流折現是負的，只剩淨現金 62 港元（還沒花掉的錢，不是估值；扣掉到目標時點的燒錢約剩 26）；2029 年起還要再募資。兩者各半得 227.6 港元，中立。</p>
 <svg viewBox="0 0 860 258" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="214" class="grid zero"/>
 <text x="300.0" y="230" class="tick" text-anchor="middle">0</text>
-<line x1="398.0" x2="398.0" y1="34" y2="214" class="grid"/>
-<text x="398.0" y="230" class="tick" text-anchor="middle">100</text>
-<line x1="496.0" x2="496.0" y1="34" y2="214" class="grid"/>
-<text x="496.0" y="230" class="tick" text-anchor="middle">200</text>
-<line x1="594.0" x2="594.0" y1="34" y2="214" class="grid"/>
-<text x="594.0" y="230" class="tick" text-anchor="middle">300</text>
-<line x1="692.0" x2="692.0" y1="34" y2="214" class="grid"/>
-<text x="692.0" y="230" class="tick" text-anchor="middle">400</text>
+<line x1="422.5" x2="422.5" y1="34" y2="214" class="grid"/>
+<text x="422.5" y="230" class="tick" text-anchor="middle">100</text>
+<line x1="545.0" x2="545.0" y1="34" y2="214" class="grid"/>
+<text x="545.0" y="230" class="tick" text-anchor="middle">200</text>
+<line x1="667.5" x2="667.5" y1="34" y2="214" class="grid"/>
+<text x="667.5" y="230" class="tick" text-anchor="middle">300</text>
 <line x1="790.0" x2="790.0" y1="34" y2="214" class="grid"/>
-<text x="790.0" y="230" class="tick" text-anchor="middle">500</text>
+<text x="790.0" y="230" class="tick" text-anchor="middle">400</text>
 <text x="790" y="250" class="unit" text-anchor="end">單位：港元</text>
 <text x="292" y="53" class="lab" text-anchor="end">淨現金每股</text>
-<rect x="300.0" y="39" width="51.9" height="20" rx="2" fill="#9aa0a6" data-tip="淨現金每股｜52.9 港元"/>
-<text x="357.9" y="53" class="val">52.9</text>
+<rect x="300.0" y="39" width="64.8" height="20" rx="2" fill="#9aa0a6" data-tip="淨現金每股｜52.9 港元"/>
+<text x="370.8" y="53" class="val">52.9</text>
 <text x="292" y="83" class="lab" text-anchor="end">現金流折現（淨現金推到目標時點）</text>
-<rect x="300.0" y="69" width="60.6" height="20" rx="2" fill="#f47230" data-tip="現金流折現（淨現金推到目標時點）｜61.9 港元"/>
-<text x="366.6" y="83" class="val">61.9</text>
+<rect x="300.0" y="69" width="75.8" height="20" rx="2" fill="#f47230" data-tip="現金流折現（淨現金推到目標時點）｜61.9 港元"/>
+<text x="381.8" y="83" class="val">61.9</text>
 <text x="292" y="113" class="lab" text-anchor="end">模型用的現價（2026-12-23）</text>
-<rect x="300.0" y="99" width="236.2" height="20" rx="2" fill="#191919" data-tip="模型用的現價（2026-12-23）｜241 港元"/>
-<text x="542.2" y="113" class="val">241</text>
+<rect x="300.0" y="99" width="295.2" height="20" rx="2" fill="#191919" data-tip="模型用的現價（2026-12-23）｜241 港元"/>
+<text x="601.2" y="113" class="val">241</text>
 <text x="292" y="143" class="lab" text-anchor="end">加權目標價</text>
-<rect x="300.0" y="129" width="253.6" height="20" rx="2" fill="#9aa0a6" data-tip="加權目標價｜259 港元"/>
-<text x="559.6" y="143" class="val">259</text>
+<rect x="300.0" y="129" width="278.8" height="20" rx="2" fill="#9aa0a6" data-tip="加權目標價｜228 港元"/>
+<text x="584.8" y="143" class="val">228</text>
 <text x="292" y="173" class="lab" text-anchor="end">價格檔最新收盤（2026-12-23）</text>
-<rect x="300.0" y="159" width="236.2" height="20" rx="2" fill="#191919" data-tip="價格檔最新收盤（2026-12-23）｜241 港元"/>
-<text x="542.2" y="173" class="val">241</text>
-<text x="292" y="203" class="lab" text-anchor="end">同業比較（智譜與 Anthropic 的營收倍數）</text>
-<rect x="300.0" y="189" width="446.6" height="20" rx="2" fill="#257de0" data-tip="同業比較（智譜與 Anthropic 的營收倍數）｜456 港元"/>
-<text x="752.6" y="203" class="val">456</text>
+<rect x="300.0" y="159" width="295.2" height="20" rx="2" fill="#191919" data-tip="價格檔最新收盤（2026-12-23）｜241 港元"/>
+<text x="601.2" y="173" class="val">241</text>
+<text x="292" y="203" class="lab" text-anchor="end">同業比較（只有智譜的營收倍數）</text>
+<rect x="300.0" y="189" width="481.9" height="20" rx="2" fill="#257de0" data-tip="同業比較（只有智譜的營收倍數）｜393 港元"/>
+<text x="787.9" y="203" class="val">393</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>淨現金＝評價日 2026-06-30 現金加 7 月配售與可轉債淨額，減銀行借款、可轉債本金與租賃負債。企業價值＝市值減淨現金；未來 12 個月共識營收 1,478、本模型 1,347 百萬美元。同業只有 2 家，倍數代表性有限。</p><p class="src">來源：Val 第 1、5 節、5a 同業表；markets/prices/closes_latest.csv。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>淨現金＝評價日 2026-06-30 現金加 7 月配售與可轉債淨額，減銀行借款、可轉債本金與租賃負債。企業價值＝市值減淨現金；未來 12 個月共識營收 1,478、本模型目標時點起算 12 個月 2,014 百萬美元。同業只有 1 家，倍數代表性有限。</p><p class="src">來源：Val 第 1、5 節、5a 同業表；markets/prices/closes_latest.csv。</p></details>
 </section><section class="card" id="c1">
 <div class="kind">圖 1b</div><h2>把量和價換掉、把關鍵假設換掉，評等會變嗎？</h2>
-<p class="take"><b>會，這個中立很不穩：15 種讀法裡 5 種是中立，落在 62～520 港元。</b>最關鍵的是同業算不算 Anthropic：只用智譜時 171 港元（−29.1%），放空。同業倍數依虧損打折時 174 港元（−27.8%），放空。往上的是 API 單價持平（520 港元）與 2031–2033 年營業利益率加碼 110 個百分點（415 港元）。token 量取高低端是 222～305 港元。</p>
-<svg viewBox="0 0 860 528" role="img">
-<line x1="320.0" x2="320.0" y1="34" y2="484" class="grid zero"/>
-<text x="320.0" y="500" class="tick" text-anchor="middle">0</text>
-<line x1="476.7" x2="476.7" y1="34" y2="484" class="grid"/>
-<text x="476.7" y="500" class="tick" text-anchor="middle">200</text>
-<line x1="633.3" x2="633.3" y1="34" y2="484" class="grid"/>
-<text x="633.3" y="500" class="tick" text-anchor="middle">400</text>
-<line x1="790.0" x2="790.0" y1="34" y2="484" class="grid"/>
-<text x="790.0" y="500" class="tick" text-anchor="middle">600</text>
-<text x="790" y="520" class="unit" text-anchor="end">單位：港元</text>
+<p class="take"><b>會，這個中立很不穩：17 種讀法裡 5 種是中立，落在 62～521 港元。</b>變成放空的有：同業倍數依虧損程度打折 161 港元（−33.1%）、營收改用現在起算 12 個月 171 港元（−29.1%）。同業納入 Anthropic 是 359 港元，但它的營收約是 MiniMax 的 89 倍，不可比，只並列。往上的是 API 單價持平（521 港元）與 2031–2033 年營業利益率加碼 110 個百分點（384 港元）。token 量取高低端是 181～284 港元。</p>
+<svg viewBox="0 0 860 588" role="img">
+<line x1="320.0" x2="320.0" y1="34" y2="544" class="grid zero"/>
+<text x="320.0" y="560" class="tick" text-anchor="middle">0</text>
+<line x1="476.7" x2="476.7" y1="34" y2="544" class="grid"/>
+<text x="476.7" y="560" class="tick" text-anchor="middle">200</text>
+<line x1="633.3" x2="633.3" y1="34" y2="544" class="grid"/>
+<text x="633.3" y="560" class="tick" text-anchor="middle">400</text>
+<line x1="790.0" x2="790.0" y1="34" y2="544" class="grid"/>
+<text x="790.0" y="560" class="tick" text-anchor="middle">600</text>
+<text x="790" y="580" class="unit" text-anchor="end">單位：港元</text>
 <text x="312" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
-<rect x="320.0" y="39" width="202.7" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（三情境加權）｜259 港元"/>
-<text x="528.7" y="53" class="val">259</text>
+<rect x="320.0" y="39" width="178.3" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（三情境加權）｜228 港元"/>
+<text x="504.3" y="53" class="val">228</text>
 <text x="312" y="83" class="lab" text-anchor="end">只看現金流折現（只剩淨現金）</text>
 <rect x="320.0" y="69" width="48.5" height="20" rx="2" fill="#ec4647" data-tip="只看現金流折現（只剩淨現金）｜61.9 港元"/>
 <text x="374.5" y="83" class="val">61.9</text>
 <text x="312" y="113" class="lab" text-anchor="end">只看同業比較</text>
-<rect x="320.0" y="99" width="357.0" height="20" rx="2" fill="#008a17" data-tip="只看同業比較｜456 港元"/>
-<text x="683.0" y="113" class="val">456</text>
-<text x="312" y="143" class="lab" text-anchor="end">同業只用智譜，兩法各半</text>
-<rect x="320.0" y="129" width="133.9" height="20" rx="2" fill="#f47230" data-tip="同業只用智譜，兩法各半｜171 港元"/>
-<text x="459.9" y="143" class="val">171</text>
-<text x="312" y="173" class="lab" text-anchor="end">同業只用智譜，只看同業比較</text>
-<rect x="320.0" y="159" width="219.4" height="20" rx="2" fill="#9aa0a6" data-tip="同業只用智譜，只看同業比較｜280 港元"/>
-<text x="545.4" y="173" class="val">280</text>
-<text x="312" y="203" class="lab" text-anchor="end">量：token 量成長取低端</text>
-<rect x="320.0" y="189" width="173.5" height="20" rx="2" fill="#9aa0a6" data-tip="量：token 量成長取低端｜222 港元"/>
-<text x="499.5" y="203" class="val">222</text>
-<text x="312" y="233" class="lab" text-anchor="end">量：只看保守情境</text>
-<rect x="320.0" y="219" width="143.6" height="20" rx="2" fill="#9aa0a6" data-tip="量：只看保守情境｜183 港元"/>
-<text x="469.6" y="233" class="val">183</text>
-<text x="312" y="263" class="lab" text-anchor="end">量：token 量成長取高端</text>
-<rect x="320.0" y="249" width="239.2" height="20" rx="2" fill="#00b894" data-tip="量：token 量成長取高端｜305 港元"/>
-<text x="565.2" y="263" class="val">305</text>
-<text x="312" y="293" class="lab" text-anchor="end">量：只看樂觀情境</text>
-<rect x="320.0" y="279" width="263.3" height="20" rx="2" fill="#00b894" data-tip="量：只看樂觀情境｜336 港元"/>
-<text x="589.3" y="293" class="val">336</text>
-<text x="312" y="323" class="lab" text-anchor="end">價：API 單價每年腰斬</text>
-<rect x="320.0" y="309" width="186.5" height="20" rx="2" fill="#9aa0a6" data-tip="價：API 單價每年腰斬｜238 港元"/>
-<text x="512.5" y="323" class="val">238</text>
-<text x="312" y="353" class="lab" text-anchor="end">價：API 單價持平</text>
-<rect x="320.0" y="339" width="407.1" height="20" rx="2" fill="#008a17" data-tip="價：API 單價持平｜520 港元"/>
-<text x="733.1" y="353" class="val">520</text>
-<text x="312" y="383" class="lab" text-anchor="end">同業倍數依獲利能力下調</text>
-<rect x="320.0" y="369" width="136.2" height="20" rx="2" fill="#f47230" data-tip="同業倍數依獲利能力下調｜174 港元"/>
-<text x="462.2" y="383" class="val">174</text>
-<text x="312" y="413" class="lab" text-anchor="end">同業只用智譜，且依獲利能力下調</text>
-<rect x="320.0" y="399" width="96.4" height="20" rx="2" fill="#f47230" data-tip="同業只用智譜，且依獲利能力下調｜123 港元"/>
-<text x="422.4" y="413" class="val">123</text>
-<text x="312" y="443" class="lab" text-anchor="end">現金流折現權重降到 25%</text>
-<rect x="320.0" y="429" width="279.9" height="20" rx="2" fill="#00b894" data-tip="現金流折現權重降到 25%｜357 港元"/>
-<text x="605.9" y="443" class="val">357</text>
-<text x="312" y="473" class="lab" text-anchor="end">2031–2033 年營業利益率加碼 110 個百分點</text>
-<rect x="320.0" y="459" width="324.9" height="20" rx="2" fill="#008a17" data-tip="2031–2033 年營業利益率加碼 110 個百分點｜415 港元"/>
-<text x="650.9" y="473" class="val">415</text>
-<line x1="508.8" x2="508.8" y1="28" y2="484" class="ref"/><text x="513.8" y="24" class="refl">現價 241</text>
-</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（港元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">258.8</td><td class="n">+7.4%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">只看現金流折現（只剩淨現金）</td><td class="n">61.9</td><td class="n">−74.3%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">只看同業比較</td><td class="n">455.7</td><td class="n">+89.1%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">同業只用智譜，兩法各半</td><td class="n">171.0</td><td class="n">−29.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">同業只用智譜，只看同業比較</td><td class="n">280.1</td><td class="n">+16.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：token 量成長取低端</td><td class="n">221.5</td><td class="n">−8.1%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：只看保守情境</td><td class="n">183.3</td><td class="n">−23.9%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：token 量成長取高端</td><td class="n">305.4</td><td class="n">+26.7%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">量：只看樂觀情境</td><td class="n">336.1</td><td class="n">+39.5%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">價：API 單價每年腰斬</td><td class="n">238.1</td><td class="n">−1.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">價：API 單價持平</td><td class="n">519.7</td><td class="n">+115.6%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">同業倍數依獲利能力下調</td><td class="n">173.9</td><td class="n">−27.8%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">同業只用智譜，且依獲利能力下調</td><td class="n">123.1</td><td class="n">−48.9%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">現金流折現權重降到 25%</td><td class="n">357.3</td><td class="n">+48.2%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">2031–2033 年營業利益率加碼 110 個百分點</td><td class="n">414.8</td><td class="n">+72.1%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr></tbody></table></div></details>
+<rect x="320.0" y="99" width="308.1" height="20" rx="2" fill="#008a17" data-tip="只看同業比較｜393 港元"/>
+<text x="634.1" y="113" class="val">393</text>
+<text x="312" y="143" class="lab" text-anchor="end">同業倍數依虧損程度打折</text>
+<rect x="320.0" y="129" width="126.3" height="20" rx="2" fill="#f47230" data-tip="同業倍數依虧損程度打折｜161 港元"/>
+<text x="452.3" y="143" class="val">161</text>
+<text x="312" y="173" class="lab" text-anchor="end">營收改用現在起算 12 個月</text>
+<rect x="320.0" y="159" width="133.9" height="20" rx="2" fill="#f47230" data-tip="營收改用現在起算 12 個月｜171 港元"/>
+<text x="459.9" y="173" class="val">171</text>
+<text x="312" y="203" class="lab" text-anchor="end">淨現金扣掉到目標時點的燒錢</text>
+<rect x="320.0" y="189" width="153.2" height="20" rx="2" fill="#9aa0a6" data-tip="淨現金扣掉到目標時點的燒錢｜196 港元"/>
+<text x="479.2" y="203" class="val">196</text>
+<text x="312" y="233" class="lab" text-anchor="end">淨現金扣燒錢，倍數也打折</text>
+<rect x="320.0" y="219" width="101.2" height="20" rx="2" fill="#f47230" data-tip="淨現金扣燒錢，倍數也打折｜129 港元"/>
+<text x="427.2" y="233" class="val">129</text>
+<text x="312" y="263" class="lab" text-anchor="end">同業納入 Anthropic，取中位數</text>
+<rect x="320.0" y="249" width="281.4" height="20" rx="2" fill="#00b894" data-tip="同業納入 Anthropic，取中位數｜359 港元"/>
+<text x="607.4" y="263" class="val">359</text>
+<text x="312" y="293" class="lab" text-anchor="end">營收改用摩根士丹利 2028 年預估</text>
+<rect x="320.0" y="279" width="291.7" height="20" rx="2" fill="#008a17" data-tip="營收改用摩根士丹利 2028 年預估｜372 港元"/>
+<text x="617.7" y="293" class="val">372</text>
+<text x="312" y="323" class="lab" text-anchor="end">量：token 量成長取低端</text>
+<rect x="320.0" y="309" width="141.8" height="20" rx="2" fill="#9aa0a6" data-tip="量：token 量成長取低端｜181 港元"/>
+<text x="467.8" y="323" class="val">181</text>
+<text x="312" y="353" class="lab" text-anchor="end">量：只看保守情境</text>
+<rect x="320.0" y="339" width="104.4" height="20" rx="2" fill="#f47230" data-tip="量：只看保守情境｜133 港元"/>
+<text x="430.4" y="353" class="val">133</text>
+<text x="312" y="383" class="lab" text-anchor="end">量：token 量成長取高端</text>
+<rect x="320.0" y="369" width="222.4" height="20" rx="2" fill="#9aa0a6" data-tip="量：token 量成長取高端｜284 港元"/>
+<text x="548.4" y="383" class="val">284</text>
+<text x="312" y="413" class="lab" text-anchor="end">量：只看樂觀情境</text>
+<rect x="320.0" y="399" width="253.9" height="20" rx="2" fill="#00b894" data-tip="量：只看樂觀情境｜324 港元"/>
+<text x="579.9" y="413" class="val">324</text>
+<text x="312" y="443" class="lab" text-anchor="end">價：API 單價每年腰斬</text>
+<rect x="320.0" y="429" width="149.2" height="20" rx="2" fill="#9aa0a6" data-tip="價：API 單價每年腰斬｜190 港元"/>
+<text x="475.2" y="443" class="val">190</text>
+<text x="312" y="473" class="lab" text-anchor="end">價：API 單價持平</text>
+<rect x="320.0" y="459" width="407.7" height="20" rx="2" fill="#008a17" data-tip="價：API 單價持平｜521 港元"/>
+<text x="733.7" y="473" class="val">521</text>
+<text x="312" y="503" class="lab" text-anchor="end">現金流折現權重降到 25%</text>
+<rect x="320.0" y="489" width="243.2" height="20" rx="2" fill="#00b894" data-tip="現金流折現權重降到 25%｜310 港元"/>
+<text x="569.2" y="503" class="val">310</text>
+<text x="312" y="533" class="lab" text-anchor="end">2031–2033 年營業利益率加碼 110 個百分點</text>
+<rect x="320.0" y="519" width="300.5" height="20" rx="2" fill="#008a17" data-tip="2031–2033 年營業利益率加碼 110 個百分點｜384 港元"/>
+<text x="626.5" y="533" class="val">384</text>
+<line x1="508.8" x2="508.8" y1="28" y2="544" class="ref"/><text x="513.8" y="24" class="refl">現價 241</text>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（港元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">227.6</td><td class="n">−5.6%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">只看現金流折現（只剩淨現金）</td><td class="n">61.9</td><td class="n">−74.3%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">只看同業比較</td><td class="n">393.4</td><td class="n">+63.2%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">同業倍數依虧損程度打折</td><td class="n">161.2</td><td class="n">−33.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">營收改用現在起算 12 個月</td><td class="n">171.0</td><td class="n">−29.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">淨現金扣掉到目標時點的燒錢</td><td class="n">195.6</td><td class="n">−18.8%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">淨現金扣燒錢，倍數也打折</td><td class="n">129.2</td><td class="n">−46.4%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">同業納入 Anthropic，取中位數</td><td class="n">359.2</td><td class="n">+49.0%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">營收改用摩根士丹利 2028 年預估</td><td class="n">372.3</td><td class="n">+54.5%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">量：token 量成長取低端</td><td class="n">181.0</td><td class="n">−24.9%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：只看保守情境</td><td class="n">133.3</td><td class="n">−44.7%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">量：token 量成長取高端</td><td class="n">283.9</td><td class="n">+17.8%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：只看樂觀情境</td><td class="n">324.1</td><td class="n">+34.5%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">價：API 單價每年腰斬</td><td class="n">190.5</td><td class="n">−21.0%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">價：API 單價持平</td><td class="n">520.5</td><td class="n">+116.0%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">現金流折現權重降到 25%</td><td class="n">310.5</td><td class="n">+28.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">2031–2033 年營業利益率加碼 110 個百分點</td><td class="n">383.6</td><td class="n">+59.2%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>相對 2026-12-23 收盤 241.0 港元（模型用的現價）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。這一檔的「量」是 API token 需求：樂觀、保守情境就是 token 量年增取高端、低端。「只看某情境」是該情境單獨的目標價，其餘是模型換掉該項輸入或同業後的重算。這張圖只看上檔空間；模型另有收支關卡（2026–2030 年自由現金流合計為負），所以上檔超過 +25% 的讀法在模型裡標「收支不足」，不列買進。</p><p class="src">來源：Val 結論、情境目標價與第 7 節敏感度。</p></details>
 </section><section class="card" id="t1">
 <div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
 <p class="take">核心問題的答案：<b>不能。覆蓋率 2026 年 0.40 倍，到 2030 年也只有 0.75 倍</b>；現有現金在 2029 年跌破模型設定的最低現金，該年起要再募資。</p>
-<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">營收</td><td class="">2025 年 79.1 → 2026 年 485（+514%）→ 2027 年 1,366 → 2030 年 3,337 百萬美元</td><td class="">2025 年與 2026 年上半年是財報實績；之後由 API token 量 × 實收單價與消費端成長路徑推；2027 年的錨是公司 2026 年底年化營收 10 億美元的目標 [Assumed]</td></tr><tr><td class="">算力</td><td class="">年均 71 MW（2026 年）→ 274 MW（2030 年）；每 MW 合約價 12 百萬美元／年</td><td class="">合約價沿用 OpenAI 模型的類比值（區間 8–20）[Assumed]；訓練算力 2030 年 2,458 百萬美元</td></tr><tr><td class="">覆蓋率（每 MW 營收 ÷ 每 MW 全成本）</td><td class="">2025 年 0.20 → 2026 年 0.40 → 2030 年 0.75 倍</td><td class="">到 2030 年都不到 1 倍，2028 年後升得很慢</td></tr><tr><td class="">資金</td><td class="">累計外部資金 4,276 百萬美元；2029 年起需新融資，到 2030 年累計 1,448 百萬美元</td><td class="">依現價折價發行時，到 2030 年累計稀釋 15%</td></tr><tr><td class="">估值</td><td class="">現金流折現取淨現金下限；同業比較用營收倍數 13.49 倍</td><td class="">同業 2 家：智譜 7.6 倍、Anthropic 19.4 倍，取中位數</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">營收</td><td class="">2025 年 79.1 → 2026 年 485（+514%）→ 2027 年 1,366 → 2030 年 3,337 百萬美元</td><td class="">2025 年與 2026 年上半年是財報實績；之後由 API token 量 × 實收單價與消費端成長路徑推；2027 年先定營收、再倒推用量，錨是券商會議紀要轉述的「年底年化營收 10 億美元」（公司沒有公告）[Assumed]</td></tr><tr><td class="">算力</td><td class="">年均 71 MW（2026 年）→ 274 MW（2030 年）；每 MW 合約價 12 百萬美元／年</td><td class="">合約價沿用 OpenAI 模型的類比值（區間 8–20）[Assumed]；訓練算力 2030 年 2,458 百萬美元</td></tr><tr><td class="">覆蓋率（每 MW 營收 ÷ 每 MW 全成本）</td><td class="">2025 年 0.20 → 2026 年 0.40 → 2030 年 0.75 倍</td><td class="">到 2030 年都不到 1 倍，2028 年後升得很慢</td></tr><tr><td class="">資金</td><td class="">累計外部資金 4,276 百萬美元；2029 年起需新融資，到 2030 年累計 1,448 百萬美元</td><td class="">依現價折價發行時，到 2030 年累計稀釋 15%</td></tr><tr><td class="">估值</td><td class="">現金流折現取淨現金下限；同業比較用營收倍數 7.61 倍</td><td class="">同業只有智譜一家，而智譜模型的同業也只有 MiniMax；Anthropic 19.4 倍只並列</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>標 [Assumed] 的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：PnL、Funding、Val 各列。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
-<p class="take">兩個方法一低一高：現金流折現 62 港元（其實是淨現金）低於現價，同業比較 456 港元高於現價，各半得 <b>258.8 港元（+7.4%）</b>。市場共識目標價 524 港元是模型的 2.0 倍；那是 12 月 M4 上線後五家券商的平均（最低 240、最高 786，屬 Interested-party），彼此差三倍以上。</p>
+<p class="take">兩個方法一低一高：現金流折現 62 港元（其實是淨現金）低於現價，同業比較 393 港元高於現價，各半得 <b>227.6 港元（−5.6%）</b>。市場共識目標價 524 港元是模型的 2.3 倍；那是 12 月 M4 上線後五家券商的平均（最低 240、最高 786，屬 Interested-party），彼此差三倍以上。</p>
 <svg viewBox="0 0 860 198" role="img">
 <line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
 <text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
@@ -164,96 +168,90 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="260.0" y="39" width="54.6" height="20" rx="2" fill="#257de0" data-tip="現金流折現（取淨現金下限）｜61.9 港元"/>
 <text x="320.6" y="53" class="val">61.9</text>
 <text x="252" y="83" class="lab" text-anchor="end">同業比較</text>
-<rect x="260.0" y="69" width="402.6" height="20" rx="2" fill="#f47230" data-tip="同業比較｜456 港元"/>
-<text x="668.6" y="83" class="val">456</text>
+<rect x="260.0" y="69" width="347.5" height="20" rx="2" fill="#f47230" data-tip="同業比較｜393 港元"/>
+<text x="613.5" y="83" class="val">393</text>
 <text x="252" y="113" class="lab" text-anchor="end">加權（主要目標價）</text>
-<rect x="260.0" y="99" width="228.6" height="20" rx="2" fill="#9aa0a6" data-tip="加權（主要目標價）｜259 港元"/>
-<text x="494.6" y="113" class="val">259</text>
+<rect x="260.0" y="99" width="201.0" height="20" rx="2" fill="#9aa0a6" data-tip="加權（主要目標價）｜228 港元"/>
+<text x="467.0" y="113" class="val">228</text>
 <text x="252" y="143" class="lab" text-anchor="end">市場共識（2026-12-14）</text>
 <rect x="260.0" y="129" width="462.7" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識（2026-12-14）｜524 港元"/>
 <text x="728.7" y="143" class="val">524</text>
 <line x1="472.9" x2="472.9" y1="28" y2="154" class="ref"/><text x="477.9" y="24" class="refl">現價 241</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>現金流折現：折現率 10.61%；三個情境的企業價值都是負的，每股價值取淨現金每股（再以股權成本推到目標時點）。同業比較：同業的企業價值 ÷ 未來 12 個月營收 13.49 倍（智譜 7.61、Anthropic 19.36 的中位數）× 本模型未來 12 個月營收，加淨現金。權重：現金流折現 50%；情境樂觀／基準／保守 25%／50%／25%。現金流折現占加權目標價金額的 12%。</p><p class="src">來源：Val 結論各列；Inputs 估值權重。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>現金流折現：折現率 10.61%；三個情境的企業價值都是負的，每股價值取淨現金每股（再以股權成本推到目標時點）。同業比較：同業的企業價值 ÷ 未來 12 個月營收 7.61 倍（只有智譜）× 本模型目標時點起算 12 個月（約 2028 年）的營收，加淨現金。權重：現金流折現 50%；情境樂觀／基準／保守 25%／50%／25%。現金流折現占加權目標價金額的 14%。</p><p class="src">來源：Val 結論各列；Inputs 估值權重。</p></details>
 </section><section class="card" id="t2">
 <div class="kind">表 2</div><h2>三個情境各值多少？</h2>
-<p class="take">樂觀 336、<b>基準 258</b>、保守 183 港元：三個情境的現金流折現都被淨現金下限接住，差距全部來自同業比較那一半（營收不同）。</p>
-<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀</th><th class="n">基準</th><th class="n">保守</th></tr></thead><tbody><tr><td class="">情境目標價（港元）</td><td class="n">336.1</td><td class="n">257.9</td><td class="n">183.3</td></tr><tr><td class="">相對現價</td><td class="n">+39%</td><td class="n">+7%</td><td class="n">−24%</td></tr><tr><td class="">現金流折現企業價值（百萬美元）</td><td class="n">-17,113</td><td class="n">-11,120</td><td class="n">-9,562</td></tr><tr><td class="">同業比較每股（港元）</td><td class="n">610.4</td><td class="n">453.9</td><td class="n">304.8</td></tr><tr><td class="">未來 12 個月營收（百萬美元）</td><td class="n">1,873</td><td class="n">1,347</td><td class="n">846</td></tr></tbody></table></div></details>
+<p class="take">樂觀 324、<b>基準 226</b>、保守 133 港元：三個情境的現金流折現都被淨現金下限接住，差距全部來自同業比較那一半（營收不同）。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀</th><th class="n">基準</th><th class="n">保守</th></tr></thead><tbody><tr><td class="">情境目標價（港元）</td><td class="n">324.1</td><td class="n">226.5</td><td class="n">133.3</td></tr><tr><td class="">相對現價</td><td class="n">+34%</td><td class="n">−6%</td><td class="n">−45%</td></tr><tr><td class="">現金流折現企業價值（百萬美元）</td><td class="n">-17,113</td><td class="n">-11,120</td><td class="n">-9,562</td></tr><tr><td class="">同業比較每股（港元）</td><td class="n">586.4</td><td class="n">391.1</td><td class="n">204.8</td></tr><tr><td class="">目標時點起算 12 個月營收（百萬美元）</td><td class="n">3,178</td><td class="n">2,014</td><td class="n">905</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>淨現金（評價日 2026-06-30，計入 2026 年 7 月配售與可轉債，可轉債本金列為債務）2,398 百萬美元，每股 6.80 美元，約 52.9 港元。</p><p class="src">來源：Val 第 1、5 節。</p></details>
 </section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
 <div class="kind">圖 3</div><h2>哪幾項最能推動目標價？</h2>
-<p class="take">15 項裡只有 9 項會讓目標價變動。最大的是API 單價年變動（−8.0%／+100.8%），其次是2031–2033 營業利益率改善（0.0%／+60.3%）與DCF 與同業法的權重（+38.0%／−38.0%）。折現率、永續成長率、稅率、訓練算力都是 0：現金流折現在這些讀法下仍是負的，仍取淨現金下限。換句話說，目標價完全看營收與同業倍數，燒錢快慢不會反映在目標價上。</p>
+<p class="take">15 項裡只有 9 項會讓目標價變動。最大的是API 單價年變動（−16.3%／+128.7%），其次是2031–2033 營業利益率改善（0.0%／+68.5%）與同業納不納入 Anthropic（0.0%／+57.8%）。折現率、永續成長率、稅率、訓練算力都是 0：現金流折現在這些讀法下仍是負的，仍取淨現金下限。換句話說，目標價完全看營收與同業倍數，燒錢快慢不會反映在目標價上。</p>
 <svg viewBox="0 0 860 354" role="img">
 <line x1="450.0" x2="450.0" y1="34" y2="304" class="grid"/>
 <text x="450.0" y="320" class="tick" text-anchor="middle">-50</text>
-<line x1="487.1" x2="487.1" y1="34" y2="304" class="grid"/>
-<text x="487.1" y="320" class="tick" text-anchor="middle">-25</text>
-<line x1="524.3" x2="524.3" y1="34" y2="304" class="grid zero"/>
-<text x="524.3" y="320" class="tick" text-anchor="middle">+0</text>
-<line x1="561.4" x2="561.4" y1="34" y2="304" class="grid"/>
-<text x="561.4" y="320" class="tick" text-anchor="middle">+25</text>
-<line x1="598.6" x2="598.6" y1="34" y2="304" class="grid"/>
-<text x="598.6" y="320" class="tick" text-anchor="middle">+50</text>
-<line x1="635.7" x2="635.7" y1="34" y2="304" class="grid"/>
-<text x="635.7" y="320" class="tick" text-anchor="middle">+75</text>
-<line x1="672.9" x2="672.9" y1="34" y2="304" class="grid"/>
-<text x="672.9" y="320" class="tick" text-anchor="middle">+100</text>
+<line x1="515.0" x2="515.0" y1="34" y2="304" class="grid zero"/>
+<text x="515.0" y="320" class="tick" text-anchor="middle">+0</text>
+<line x1="580.0" x2="580.0" y1="34" y2="304" class="grid"/>
+<text x="580.0" y="320" class="tick" text-anchor="middle">+50</text>
+<line x1="645.0" x2="645.0" y1="34" y2="304" class="grid"/>
+<text x="645.0" y="320" class="tick" text-anchor="middle">+100</text>
 <line x1="710.0" x2="710.0" y1="34" y2="304" class="grid"/>
-<text x="710.0" y="320" class="tick" text-anchor="middle">+125</text>
+<text x="710.0" y="320" class="tick" text-anchor="middle">+150</text>
 <text x="800" y="342" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
 <rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
 <rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
 <text x="292" y="53" class="lab" text-anchor="end" data-tip="API 單價年變動">API 單價年變動</text>
-<rect x="524.3" y="39" width="149.8" height="20" rx="2" fill="#f47230" data-tip="API 單價年變動｜高案｜+100.8%"/>
-<rect x="512.4" y="39" width="11.9" height="20" rx="2" fill="#257de0" data-tip="API 單價年變動｜低案｜−8.0%"/>
-<text x="679.1" y="53" class="val">+100.8%</text>
-<text x="507.4" y="53" class="val" text-anchor="end">−8.0%</text>
+<rect x="515.0" y="39" width="167.3" height="20" rx="2" fill="#f47230" data-tip="API 單價年變動｜高案｜+128.7%"/>
+<rect x="493.8" y="39" width="21.2" height="20" rx="2" fill="#257de0" data-tip="API 單價年變動｜低案｜−16.3%"/>
+<text x="687.3" y="53" class="val">+128.7%</text>
+<text x="488.8" y="53" class="val" text-anchor="end">−16.3%</text>
 <text x="292" y="83" class="lab" text-anchor="end" data-tip="2031–2033 營業利益率改善">2031–2033 營業利益率改善</text>
-<rect x="524.3" y="69" width="89.6" height="20" rx="2" fill="#f47230" data-tip="2031–2033 營業利益率改善｜高案｜+60.3%"/>
-<rect x="524.3" y="69" width="1.0" height="20" rx="2" fill="#257de0" data-tip="2031–2033 營業利益率改善｜低案｜0.0%"/>
-<text x="618.9" y="83" class="val">+60.3%</text>
-<text x="529.3" y="83" class="val">0.0%</text>
-<text x="292" y="113" class="lab" text-anchor="end" data-tip="DCF 與同業法的權重">DCF 與同業法的權重</text>
-<rect x="524.3" y="99" width="56.5" height="20" rx="2" fill="#257de0" data-tip="DCF 與同業法的權重｜低案｜+38.0%"/>
-<rect x="467.8" y="99" width="56.5" height="20" rx="2" fill="#f47230" data-tip="DCF 與同業法的權重｜高案｜−38.0%"/>
-<text x="585.8" y="113" class="val">+38.0%</text>
-<text x="462.8" y="113" class="val" text-anchor="end">−38.0%</text>
-<text x="292" y="143" class="lab" text-anchor="end" data-tip="同業納不納入 Anthropic">同業納不納入 Anthropic</text>
-<rect x="473.9" y="129" width="50.4" height="20" rx="2" fill="#257de0" data-tip="同業納不納入 Anthropic｜低案｜−33.9%"/>
-<rect x="524.3" y="129" width="1.0" height="20" rx="2" fill="#f47230" data-tip="同業納不納入 Anthropic｜高案｜0.0%"/>
-<text x="468.9" y="143" class="val" text-anchor="end">−33.9%</text>
-<text x="529.3" y="143" class="val">0.0%</text>
+<rect x="515.0" y="69" width="89.1" height="20" rx="2" fill="#f47230" data-tip="2031–2033 營業利益率改善｜高案｜+68.5%"/>
+<rect x="515.0" y="69" width="1.0" height="20" rx="2" fill="#257de0" data-tip="2031–2033 營業利益率改善｜低案｜0.0%"/>
+<text x="609.1" y="83" class="val">+68.5%</text>
+<text x="520.0" y="83" class="val">0.0%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="同業納不納入 Anthropic">同業納不納入 Anthropic</text>
+<rect x="515.0" y="99" width="75.2" height="20" rx="2" fill="#f47230" data-tip="同業納不納入 Anthropic｜高案｜+57.8%"/>
+<rect x="515.0" y="99" width="1.0" height="20" rx="2" fill="#257de0" data-tip="同業納不納入 Anthropic｜低案｜0.0%"/>
+<text x="595.2" y="113" class="val">+57.8%</text>
+<text x="520.0" y="113" class="val">0.0%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="DCF 與同業法的權重">DCF 與同業法的權重</text>
+<rect x="515.0" y="129" width="47.3" height="20" rx="2" fill="#257de0" data-tip="DCF 與同業法的權重｜低案｜+36.4%"/>
+<rect x="467.7" y="129" width="47.3" height="20" rx="2" fill="#f47230" data-tip="DCF 與同業法的權重｜高案｜−36.4%"/>
+<text x="567.3" y="143" class="val">+36.4%</text>
+<text x="462.7" y="143" class="val" text-anchor="end">−36.4%</text>
 <text x="292" y="173" class="lab" text-anchor="end" data-tip="同業倍數是否依獲利差異打折">同業倍數是否依獲利差異打折</text>
-<rect x="475.6" y="159" width="48.7" height="20" rx="2" fill="#f47230" data-tip="同業倍數是否依獲利差異打折｜高案｜−32.8%"/>
-<rect x="524.3" y="159" width="1.0" height="20" rx="2" fill="#257de0" data-tip="同業倍數是否依獲利差異打折｜低案｜0.0%"/>
-<text x="470.6" y="173" class="val" text-anchor="end">−32.8%</text>
-<text x="529.3" y="173" class="val">0.0%</text>
+<rect x="477.1" y="159" width="37.9" height="20" rx="2" fill="#f47230" data-tip="同業倍數是否依獲利差異打折｜高案｜−29.2%"/>
+<rect x="515.0" y="159" width="1.0" height="20" rx="2" fill="#257de0" data-tip="同業倍數是否依獲利差異打折｜低案｜0.0%"/>
+<text x="472.1" y="173" class="val" text-anchor="end">−29.2%</text>
+<text x="520.0" y="173" class="val">0.0%</text>
 <text x="292" y="203" class="lab" text-anchor="end" data-tip="API token 量成長">API token 量成長</text>
-<rect x="524.3" y="189" width="26.8" height="20" rx="2" fill="#f47230" data-tip="API token 量成長｜高案｜+18.0%"/>
-<rect x="502.9" y="189" width="21.4" height="20" rx="2" fill="#257de0" data-tip="API token 量成長｜低案｜−14.4%"/>
-<text x="556.1" y="203" class="val">+18.0%</text>
-<text x="497.9" y="203" class="val" text-anchor="end">−14.4%</text>
+<rect x="515.0" y="189" width="32.2" height="20" rx="2" fill="#f47230" data-tip="API token 量成長｜高案｜+24.7%"/>
+<rect x="488.4" y="189" width="26.6" height="20" rx="2" fill="#257de0" data-tip="API token 量成長｜低案｜−20.5%"/>
+<text x="552.2" y="203" class="val">+24.7%</text>
+<text x="483.4" y="203" class="val" text-anchor="end">−20.5%</text>
 <text x="292" y="233" class="lab" text-anchor="end" data-tip="2026 下半年企業端年化營收">2026 下半年企業端年化營收</text>
-<rect x="513.8" y="219" width="10.5" height="20" rx="2" fill="#257de0" data-tip="2026 下半年企業端年化營收｜低案｜−7.1%"/>
-<rect x="524.3" y="219" width="7.2" height="20" rx="2" fill="#f47230" data-tip="2026 下半年企業端年化營收｜高案｜+4.9%"/>
-<text x="508.8" y="233" class="val" text-anchor="end">−7.1%</text>
-<text x="536.5" y="233" class="val">+4.9%</text>
+<rect x="506.1" y="219" width="8.9" height="20" rx="2" fill="#257de0" data-tip="2026 下半年企業端年化營收｜低案｜−6.9%"/>
+<rect x="515.0" y="219" width="6.1" height="20" rx="2" fill="#f47230" data-tip="2026 下半年企業端年化營收｜高案｜+4.7%"/>
+<text x="501.1" y="233" class="val" text-anchor="end">−6.9%</text>
+<text x="526.1" y="233" class="val">+4.7%</text>
 <text x="292" y="263" class="lab" text-anchor="end" data-tip="股價波動係數（β）">股價波動係數（β）</text>
-<rect x="524.3" y="249" width="1.0" height="20" rx="2" fill="#f47230" data-tip="股價波動係數（β）｜高案｜+0.3%"/>
-<rect x="524.0" y="249" width="1.0" height="20" rx="2" fill="#257de0" data-tip="股價波動係數（β）｜低案｜−0.2%"/>
-<text x="529.7" y="263" class="val">+0.3%</text>
-<text x="519.0" y="263" class="val" text-anchor="end">−0.2%</text>
+<rect x="515.0" y="249" width="1.0" height="20" rx="2" fill="#f47230" data-tip="股價波動係數（β）｜高案｜+0.3%"/>
+<rect x="514.7" y="249" width="1.0" height="20" rx="2" fill="#257de0" data-tip="股價波動係數（β）｜低案｜−0.2%"/>
+<text x="520.4" y="263" class="val">+0.3%</text>
+<text x="509.7" y="263" class="val" text-anchor="end">−0.2%</text>
 <text x="292" y="293" class="lab" text-anchor="end" data-tip="股權風險溢酬">股權風險溢酬</text>
-<rect x="524.3" y="279" width="1.0" height="20" rx="2" fill="#f47230" data-tip="股權風險溢酬｜高案｜+0.2%"/>
-<rect x="524.0" y="279" width="1.0" height="20" rx="2" fill="#257de0" data-tip="股權風險溢酬｜低案｜−0.2%"/>
-<text x="529.6" y="293" class="val">+0.2%</text>
-<text x="519.0" y="293" class="val" text-anchor="end">−0.2%</text>
+<rect x="515.0" y="279" width="1.0" height="20" rx="2" fill="#f47230" data-tip="股權風險溢酬｜高案｜+0.2%"/>
+<rect x="514.7" y="279" width="1.0" height="20" rx="2" fill="#257de0" data-tip="股權風險溢酬｜低案｜−0.2%"/>
+<text x="520.3" y="293" class="val">+0.2%</text>
+<text x="509.7" y="293" class="val" text-anchor="end">−0.2%</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項、其餘不動，整本重算。圖上只列有變動的 9 項；括號內依序是低值／高值設定的結果。升到買進需 +16%。</p><p class="src">來源：Val 第 7 節敏感度表。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項、其餘不動，整本重算。圖上只列有變動的 9 項；括號內依序是低值／高值設定的結果。升到買進需 +32%。</p><p class="src">來源：Val 第 7 節敏感度表。</p></details>
 </section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由模型用的現價倒推需要成立的條件。</p><section class="card" id="t4">
 <div class="kind">表 4</div><h2>股價要成立，什麼必須是真的？</h2>
-<p class="take">照現金流折現：2033 年營業利益率要從模型的 -33% 翻到 <b>53%</b>（不計稅的上限讀法）。照同業比較：現價的企業價值只是本模型未來 12 個月營收的 6.33 倍，同業 13.49 倍；套同業倍數，營收只要 632 百萬美元就撐得住現價（模型 1,347）。兩種方法給出相反的答案，這就是評等落在中間的原因。</p>
-<div class="tw"><table><thead><tr><th class="">一次只動一項</th><th class="n">模型基準</th><th class="n">現價隱含</th></tr></thead><tbody><tr><td class="">2033 年營業利益率</td><td class="n">-33%</td><td class="n">53%</td></tr><tr><td class="">企業價值 ÷ 未來 12 個月營收</td><td class="n">13.49 倍（同業）</td><td class="n">6.33 倍（本模型營收）；5.77 倍（共識營收）</td></tr><tr><td class="">未來 12 個月營收（百萬美元）</td><td class="n">1,347</td><td class="n">632</td></tr></tbody></table></div>
+<p class="take">照現金流折現：2033 年營業利益率要從模型的 -33% 翻到 <b>53%</b>（不計稅的上限讀法）。照同業比較：現價的企業價值只是本模型目標時點起算 12 個月營收的 4.23 倍，同業 7.61 倍；套同業倍數，營收只要 1,120 百萬美元就撐得住現價（模型 2,014）。兩種方法給出相反的答案，這就是評等落在中間的原因。</p>
+<div class="tw"><table><thead><tr><th class="">一次只動一項</th><th class="n">模型基準</th><th class="n">現價隱含</th></tr></thead><tbody><tr><td class="">2033 年營業利益率</td><td class="n">-33%</td><td class="n">53%</td></tr><tr><td class="">企業價值 ÷ 營收</td><td class="n">7.61 倍（同業）</td><td class="n">4.23 倍（本模型營收）；5.77 倍（共識營收）</td></tr><tr><td class="">目標時點起算 12 個月營收（百萬美元）</td><td class="n">2,014</td><td class="n">1,120</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>第一列是把 2031–2033 年營業利益率由 2030 年水準逐年加碼、求基準情境現金流折現等於現價（模型註明不計稅與虧損扣抵，是上限讀法）。後兩列只看同業比較。模型沒有做折現率與營收規模的反解（基準情境各年自由現金流都是負的）。</p><p class="src">來源：RevDCF 各列。</p></details>
 </section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
 <div class="kind">圖 5</div><h2>賺不賺錢？虧損往哪裡走？</h2>
@@ -445,15 +443,15 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <details><summary>怎麼算的、資料從哪來</summary><p>營運燒錢以經調整淨利近似（股份支付不付現）。2026–2030 年自由現金流合計 -4,182 百萬美元；照本專案的收支關卡規則屬收支不過（不列買進）。可轉債基準以到期現金贖回處理（轉換價高於 2026-12-23 收盤）。</p><p class="src">來源：Funding 各列；Val 收支關卡。</p></details>
 </section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
 <div class="kind">表 6</div><h2>模型和資料中心層、和市場對得起來嗎？</h2>
-<p class="take">量：模型 2026 年年均算力約 71 MW，是資料中心層中國合計 11.7 GW 的 0.6%（只看量級）。營收：模型 2026 年 485、2027 年 1,366 百萬美元；12 月 M4 上線後的券商平均是 474、1,500，Yahoo 彙整的共識 2027 年是 1,360。2028 年模型 2,029，只有摩根士丹利 3,727 的 54%（共識與券商預估皆屬 Interested-party）。<b>2027 年和市場差不多，2028 年起比市場保守；但目標價只看未來 12 個月營收，所以保守的部分不影響目標價。</b></p>
-<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">2026 年算力（GW）</td><td class="">0.071</td><td class="">11.7</td><td class="">資料中心層只有中國合計，沒有 MiniMax 單獨的讀數</td></tr><tr><td class="">2027 年營收（百萬美元）</td><td class="">1,366</td><td class="">1,500</td><td class="">中金、摩根士丹利 12 月預估平均；Yahoo 共識 1,360</td></tr><tr><td class="">2028 年營收（百萬美元）</td><td class="">2,029</td><td class="">3,727</td><td class="">摩根士丹利 12 月預估</td></tr><tr><td class="">2030 年營收（百萬美元）</td><td class="">3,337</td><td class="">5,800</td><td class="">M4 上線前的賣方預估</td></tr><tr><td class="">加權目標價（港元）</td><td class="">258.8</td><td class="">524</td><td class="">12 月五家券商平均（2026-12-14）</td></tr></tbody></table></div></details>
+<p class="take">量：模型 2026 年年均算力約 71 MW，是資料中心層中國合計 11.7 GW 的 0.6%（只看量級）。營收：模型 2026 年 485、2027 年 1,366 百萬美元；12 月 M4 上線後的券商平均是 474、1,500，Yahoo 彙整的共識 2027 年是 1,360。2028 年模型 2,029，只有摩根士丹利 3,727 的 54%（共識與券商預估皆屬 Interested-party）。<b>2027 年和市場差不多，2028 年起比市場保守；同業比較用的正是 2028 年營收，所以這個保守假設會壓低目標價：改用摩根士丹利的數字是 372 港元（+54.5%）。</b></p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">2026 年算力（GW）</td><td class="">0.071</td><td class="">11.7</td><td class="">資料中心層只有中國合計，沒有 MiniMax 單獨的讀數</td></tr><tr><td class="">2027 年營收（百萬美元）</td><td class="">1,366</td><td class="">1,500</td><td class="">中金、摩根士丹利 12 月預估平均；Yahoo 共識 1,360</td></tr><tr><td class="">2028 年營收（百萬美元）</td><td class="">2,029</td><td class="">3,727</td><td class="">摩根士丹利 12 月預估；只有一家券商，只作對照</td></tr><tr><td class="">2030 年營收（百萬美元）</td><td class="">3,337</td><td class="">5,800</td><td class="">M4 上線前的賣方預估</td></tr><tr><td class="">加權目標價（港元）</td><td class="">227.6</td><td class="">524</td><td class="">12 月五家券商平均（2026-12-14）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>公司層的實績對帳（營收、資本支出、算力）沒有可判定的項目：資料中心層的玩家名單沒有 MiniMax。</p><p class="src">來源：Coord C、D 節；Revenue 對照列；Val。</p></details>
 </section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
 <div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
 <p class="take">模型版本 v0.3.0；檢查頁錯誤數 0；敏感度與情境快照狀態 CURRENT／CURRENT。股價是 2026-12-23 收盤。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.3.0</td></tr><tr><td class="">檢查頁錯誤數</td><td class="n">0</td></tr><tr><td class="">敏感度／情境快照</td><td class="n">CURRENT／CURRENT</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-23 收盤 241.0 港元</td></tr><tr><td class="">市場共識目標價</td><td class="n">2026-12-14 的資料</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>本頁的評等用模型自己的現價；模型換價後評等可能改變。</p><p class="src">來源：Checks；Val 第 7 節；markets/prices/closes_latest.csv。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>往上</b>：加權目標價到 301 港元（多 16%）時上檔超過 +25%，但只要 2026–2030 年自由現金流合計仍為負，模型仍標「收支不足」而不列買進。要同時改變，得靠 API 單價不再跌、或訓練支出占營收明顯下降。</li><li><b>往下（放空）</b>：加權目標價低於 180.8 港元，等於同業倍數由 13.5 倍掉到 8.3 倍以下。不把 Anthropic 當同業就會發生（171 港元）；依虧損程度打折也會（174 港元）。</li><li><b>股價</b>：最新收盤下評等不變。</li><li><b>每半年可觀察</b>：中期與年度業績的企業端營收與 API 單價、毛利率、訓練算力支出、現金餘額與新的融資。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>現價</b>已是最新。</li><li><b>公司年化營收。</b>公司自己揭露的最新數字停在 8 月（超過 8 億美元，約八成是企業端）；只有半年報，沒有第三季營收。預設：下一次公司更新年化營收時，重定 2026 下半年與 2027 年的量。</li><li><b>M4 的服務成本。</b>M4 每次運算啟用的參數約是 M3 的近三倍，模型沒有把它算進每 token 成本；若單位成本真的上升，毛利率會比模型低。預設：等年報毛利率。</li><li><b>每 MW 合約價</b>沿用 OpenAI 模型的類比值，中國雲租價格不同；它決定換算出來的 MW 有多少，不改變覆蓋率，也不改變目標價。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>2026 年下半年以後的 token 量、API 單價、消費端成長、每 MW 合約價與訓練算力擴張都是假設。</li><li>自建集群規模與持有成本找不到資料，未建；1H26 現金流量表未取得。</li><li>同業只有兩家，中位數就是平均：智譜和 MiniMax 處境最像，但智譜模型的同業也只有 MiniMax，兩檔互相參照；Anthropic 不受這個循環影響，但規模約是 MiniMax 的百倍，2026 年自由現金流為正。</li><li>現金流折現失效（三個情境都是負的）時取淨現金當下限，所以虧損多寡不影響目標價。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>往上</b>：加權目標價到 301 港元（多 32%）時上檔超過 +25%，但只要 2026–2030 年自由現金流合計仍為負，模型仍標「收支不足」而不列買進。要同時改變，得靠 API 單價不再跌、或訓練支出占營收明顯下降。</li><li><b>往下（放空）</b>：加權目標價低於 180.8 港元，等於同業倍數由 7.6 倍掉到 5.5 倍以下。依虧損程度打折（161 港元）或改用現在起算的營收（171 港元）都會發生。</li><li><b>股價</b>：最新收盤下評等不變。</li><li><b>每半年可觀察</b>：中期與年度業績的企業端營收與 API 單價、毛利率、訓練算力支出、現金餘額與新的融資。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>現價</b>已是最新。</li><li><b>公司年化營收。</b>公司自己揭露的最新數字停在 8 月（超過 8 億美元，約八成是企業端）；只有半年報，沒有第三季營收。預設：下一次公司更新年化營收時，重定 2026 下半年與 2027 年的量。</li><li><b>M4 的服務成本。</b>M4 每次運算啟用的參數約是 M3 的近三倍，模型沒有把它算進每 token 成本；若單位成本真的上升，毛利率會比模型低。預設：等年報毛利率。</li><li><b>每 MW 合約價</b>沿用 OpenAI 模型的類比值，中國雲租價格不同；它決定換算出來的 MW 有多少，不改變覆蓋率，也不改變目標價。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>2026 年下半年以後的 token 量、API 單價、消費端成長、每 MW 合約價與訓練算力擴張都是假設。</li><li>自建集群規模與持有成本找不到資料，未建；1H26 現金流量表未取得。</li><li>同業只有智譜一家，而智譜模型的同業也只有 MiniMax，兩檔互相參照，不是獨立的檢驗。Anthropic 的營收約是 MiniMax 的 89 倍、2026 年自由現金流為正，只並列。</li><li>現金流折現失效（三個情境都是負的）時取淨現金當下限，沒有扣掉到目標時點的燒錢，所以虧損多寡不影響目標價；扣掉後淨現金只剩每股約 26 港元，目標價是 196 港元（−18.8%）。</li></ul></div>
 <footer>資料：minimax/dist/20261225_MiniMax收支模型_v0_3_0.xlsx（收支模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
