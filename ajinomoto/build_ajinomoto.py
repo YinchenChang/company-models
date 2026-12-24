@@ -151,7 +151,7 @@ inp("m_ho", "ヘルスケア等（扣除 FM）事業利益率（FY2027 起）", 
 inp("g_cc", "全社共通費年增（負值，費用）", "%", 0.02, 0.03, 0.05, "Assumed", "FY2025 +6.9%（39.9 → 42.6）；FY2026 預測 +8.5%（46.2）", "—")
 
 sec("D. 淨利與股數（FY2027 起）")
-inp("ni_bp", "淨利（歸屬母公司）÷ 事業利益", "x", 0.58, 0.62, 0.66, "Derived", "FY2026 預測 123.5 ÷ 202.0＝0.611（" + TANQ1 + "）；2026-11-09 修正後 135.0 ÷ 210.0＝0.643、上半年實績 73.311 ÷ 108.603＝0.675（" + TAN2Q + "）；本版基準值 0.62 不改（待判斷）", "FY2025 0.743（含本社土地出售利益）、FY2024 0.441（減損）；2027-04 吸收合併味之素ファインテクノ可能有稅務正面影響（金額未定，" + PRQ1 + "）")
+inp("ni_bp", "淨利（歸屬母公司）÷ 事業利益", "x", 0.62, 0.643, 0.675, "Derived", "FY2026 預測 123.5 ÷ 202.0＝0.611（" + TANQ1 + "）；2026-11-09 修正後 135.0 ÷ 210.0＝0.643、上半年實績 73.311 ÷ 108.603＝0.675（" + TAN2Q + "）；v0.4 起基準值取 11-09 公司全年修正預測 0.643，高值取上半年實績 0.675，低值 0.62＝v0.3.10 前的基準值", "FY2025 0.743（含本社土地出售利益）、FY2024 0.441（減損）；2027-04 吸收合併味之素ファインテクノ可能有稅務正面影響（金額未定，" + PRQ1 + "）")
 inp("sh_g", "股數年變動（自社株買回）", "%", -0.03, -0.015, 0.0, "Assumed", "期中平均股數 FY2024 10.07 億 → FY2025 9.73 億 → 1Q FY26 9.56 億（" + TANQ1 + "）→ 上半年 9.547 億（" + TAN2Q + "）", "上半年自己株式取得 38.569 十億日圓（中間 CF）；買回計畫金額：未找到")
 
 sec("E. FY2026 錨點（v0.3.6 起：公司 2026-11-09 第 2 四半期決算時修正後預測；v0.3.5 為 2026-08-06 預測）")
@@ -291,10 +291,16 @@ TP_KEYS += [k for k in FD.JUDG]
 r = 4; INROW = {}
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
 rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+# AJ_OVERRIDE（v0.4 起；敏感度快照用，ajinomoto/sens_ajinomoto.py）：「鍵=值;…」，值 @lo／@hi＝In 頁低／高欄；正式建置不設
+OVR = dict(x.split("=", 1) for x in __import__("os").environ.get("AJ_OVERRIDE", "").split(";") if x.strip())
+_KEYS = {x[0] for x in rows}; assert set(OVR) <= _KEYS, set(OVR) - _KEYS
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue
     key, item, unit, lo, base, hi, tag, s1, s2 = srow
+    if key in OVR:
+        base = {"@lo": lo, "@hi": hi}[OVR[key]] if OVR[key].startswith("@") else float(OVR[key])
+        assert base is not None, key
     IN.cell(r, 1, key); IN.cell(r, 2, item); IN.cell(r, 3, unit)
     for j, v in ((4, lo), (5, base), (6, hi)):
         if v is not None:
@@ -604,7 +610,7 @@ assert FD.summary_rows(stub=True) <= 20   # 摘要寫在第 5–24 列，0.2 節
 SDCF = FD.write_summary(wb, V, 5, RDCF, list(SC), ["tp_wA", "tp_wB", "tp_wC"], fmt="#,##0", beta_note="自算產業 β 重新加槓桿",
                         title="0.1 DCF（標準版：無槓桿自由現金流 FCFF＋WACC；v0.3.2；FY2026 評價日後一季至 FY2032 明確期＋永續；明細見 DCF 頁）")
 T.update(dcfv=SDCF["dcfv"], dcf12=SDCF["v12"], dcftp=SDCF["dcf"], tvsh=SDCF["tvsh"], mult=SDCF["mult"])
-V.cell(26, 1, "0.2 Comparable（市場主流同業前瞻 P/E：食品同業）").font = BOLD
+V.cell(26, 1, "0.2 Comparable（市場主流同業前瞻 P/E：食品 6 家＋電子材料 5 家；v0.4 起與歷史相對倍數用同一份名單）").font = BOLD
 hdr(V, 27, ["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "日期", "來源", "標記"])
 PEERS = [("龜甲萬（Kikkoman）", "2801.T", "=1944/(1662/22.86)", "2026-11-05", "tyo/2801"), ("日清食品 HD（Nissin Foods）", "2897.T", "=3214/(2938.5/16.97)", "2026-11-05", "tyo/2897"),
          ("明治 HD（Meiji）", "2269.T", "=4422/(4323/17.79)", "2026-11-05", "tyo/2269"), ("Kewpie（丘比）", "2809.T", "=4809/(4645/23.40)", "2026-11-05", "tyo/2809"),
@@ -615,7 +621,7 @@ for i, (nm, tk, pe, dt, _u) in enumerate(PEERS, 28):
     V.cell(i, 4, dt); V.cell(i, 5, "2026-11-05 收盤（Yahoo Finance 日線收盤 2026-11-05）÷ stockanalysis.com 前瞻 EPS（＝取得日價格 ÷ Forward PE，見 build 註解）；＝現行倍數 × 11-05 收盤 ÷ 11-04 收盤，共識 EPS 不變"); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(34, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0",
-     "食品與調味料同業：日本四家（東證食料品）＋全球調味料兩家（不含 A 股）。理由：東證與 GICS 皆歸食品，賣方由食品分析師覆蓋，事業利益約三分之二來自食品本業；電子材料同業與 SOTP 見第 7 節（參考，不進目標價）")
+     "11 家：上列食品與調味料 6 家＋第 7 節電子材料 5 家（v0.4 起；v0.3.10 前這裡只用食品 6 家、第 0.5 節歷史相對倍數卻用 11 家，兩邊不是同一群公司）。理由：電子材料占 5／11，接近 FM 占事業利益的比重，也與 DCF 的混合 β 一致。C 欄＝只取食品 6 家的中位數（第 7 節分部加總用）")
 tset(35, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(5/12*{EPSPL(s_, 2027)}+7/12*{EPSPL(s_, 2028)})" for s_ in SC), None, None], "#,##0.00",
      "約 2027-10 時的未來 12 月（2027-11～2028-10）EPS ≈ 5／12 × FY2027＋7／12 × FY2028（會計年度 3 月底結束，依月份調整）")
 tset(36, "comptp", "Comparable 目標價", ["=B34*B35", None, None], "#,##0", "同業中位數 × 前瞻 EPS")
@@ -643,8 +649,8 @@ tset(50, "rec", "投資建議", ['=IF(B43>0.5,"強力買進",IF(B43>0.25,"買進
 V.cell(51, 1, "目標價方法")
 V["B51"] = ("DCF（v0.3 標準版）：無槓桿自由現金流 FCFF＝NOPAT（事業利益 ×（1 − 30.6%））＋折舊 − 資本支出 − 營運資金增加，以 WACC 折到 2026-12-31（期中慣例；FY2026 只計評價日後一季；淨現金為 2026-09-30 資產負債表以 stub 期滾到評價日），"
             "終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 日本 10 年期公債殖利率)、RONIC＝WACC；β＝自算 JP 食品與 JP 電子材料產業無槓桿 β 依 FY2026 事業利益占比加權、Blume 調整後重新加槓桿，ERP 5%＋日本 CRP；EV 加淨現金與投資、減少數股權 ÷ 股數，以 ke 推到 12 個月後並扣期間股利（DCF 頁、tools/fcff_dcf.py）。"
-            "Comparable：龜甲萬、日清食品、明治、Kewpie、McCormick、Nestlé 前瞻 P/E 中位數（食品同業，不含 A 股）× 2027-11～2028-10 的 EPS（5/12 × FY2027＋7/12 × FY2028）。"
-            "偏誤：食品同業倍數未反映 ABF 的獨占與成長（Comparable 偏低）；食品 β 低使 WACC 約 7%、終值占 DCF 企業價值約七成，DCF 對 WACC 與永續成長率敏感（Sens 頁）。"
+            "Comparable：食品 6 家（龜甲萬、日清食品、明治、Kewpie、McCormick、Nestlé）與電子材料 5 家（Resonac、東京應化、日東紡、信越化學、Ibiden）前瞻 P/E 中位數 × 2027-11～2028-10 的 EPS（5/12 × FY2027＋7/12 × FY2028）。"
+            "偏誤：同業中位數未反映 ABF 的獨占與成長（Comparable 可能偏低）；食品 β 低使 WACC 約 7%、終值占 DCF 企業價值約七成，DCF 對 WACC 與永續成長率敏感（Sens 頁）。"
             "情境對應：A＝順利（原始顆數）、B＝平平（" + UB28 + "）、C＝不如預期（顆數 ×0.6），ABF 價格乘數 1.0／0.95／0.88")
 for r_ in (T["dcftp"], 36, 40):
     V[f"B{r_}"].fill = KEY
@@ -733,7 +739,7 @@ for nm, rw in zip(("pe_peak", "pe_mid", "pe_trough"), rule_rows):
     defname(nm, f"Val!$C${rw}")
 # 7. 參考：分部加總（SOTP）與現價隱含 ABF 價值（不進目標價）
 S0 = block_end + 1
-V.cell(S0, 1, "7. 參考：分部加總（SOTP）與現價隱含的 ABF 價值（不進目標價；Comparable 目標價仍為第 0.2 節食品同業法）").font = BOLD
+V.cell(S0, 1, "7. 參考：分部加總（SOTP）與現價隱含的 ABF 價值（不進目標價；Comparable 目標價用第 0.2 節 11 家的中位數）").font = BOLD
 hdr(V, S0 + 1, ["電子材料同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "日期", "來源", "標記"])
 EPEERS = [("Resonac（力森諾科）", "4004.T", "=11335/(14960/20.86)", "2026-11-05"), ("東京應化（Tokyo Ohka Kogyo）", "4186.T", "=6852/(8277/20.85)", "2026-11-05"),
           ("日東紡（Nitto Boseki）", "3110.T", "=2321/(3080/24.44)", "2026-11-05"), ("信越化學（Shin-Etsu）", "4063.T", "=5693/(5882/18.85)", "2026-11-05"), ("Ibiden", "4062.T", "=6726/(8512/46.82)", "2026-11-05")]
@@ -742,6 +748,8 @@ for i, (nm, tk, pe, dt) in enumerate(EPEERS, S0 + 2):
     V.cell(i, 1, nm); V.cell(i, 2, tk); c = V.cell(i, 3, pe); c.font = BLUE; c.number_format = "0.0"
     V.cell(i, 4, dt); V.cell(i, 5, "2026-11-05 收盤（Yahoo Finance 日線收盤 2026-11-05）÷ stockanalysis.com 前瞻 EPS（＝取得日價格 ÷ Forward PE）；＝現行倍數 × 11-05 收盤 ÷ 11-04 收盤，共識 EPS 不變"); V.cell(i, 6, "Interested-party")
 EP1, EP2 = S0 + 2, S0 + 1 + len(EPEERS)
+V["B34"] = f"=MEDIAN(C28:C{PEER_LAST},C{EP1}:C{EP2})"
+V["C34"] = f"=MEDIAN(C28:C{PEER_LAST})"; V["C34"].number_format = "0.0"
 SR = {}
 srow_ = EP2 + 1
 def sotp(key, label, f, fmt, note=""):
@@ -753,11 +761,11 @@ sotp("emed", "電子材料同業前瞻 P/E 中位數", f"=MEDIAN(C{EP1}:C{EP2})"
 FW = lambda key: "+".join(f"tp_w{s}*(5/12*PL!E{PB[s][key]}+7/12*PL!F{PB[s][key]})" for s in SC)
 sotp("ffeps", "12 個月後前瞻 EPS：FM（ABF 等）部分（情境加權）", "=" + FW("fmeps"), "#,##0.00", "FM 每股貢獻（PL）；5/12 × FY2027＋7/12 × FY2028")
 sotp("fceps", "12 個月後前瞻 EPS：FM 以外（食品等）部分（情境加權）", "=" + FW("coreeps"), "#,##0.00", "EPS − FM 每股貢獻；全社共通費全部歸本業")
-sotp("sotp", "SOTP 價值 ＝ 本業 × 食品同業中位數 ＋ FM × 電子材料同業中位數", f"=B{SR['fceps']}*B{T['pmed']}+B{SR['ffeps']}*B{SR['emed']}", "#,##0", "參考，不進目標價")
+sotp("sotp", "SOTP 價值 ＝ 本業 × 食品同業中位數 ＋ FM × 電子材料同業中位數", f"=B{SR['fceps']}*C{T['pmed']}+B{SR['ffeps']}*B{SR['emed']}", "#,##0", "參考，不進目標價")
 sotp("sotpup", "  SOTP 相對現價", f"=B{SR['sotp']}/px-1", "0.0%")
 sotp("ceps", "現在的未來 12 月 EPS：FM 以外（模型 B；5/12 × FY2026＋7/12 × FY2027）", f"=5/12*PL!D{PB['B']['coreeps']}+7/12*PL!E{PB['B']['coreeps']}", "#,##0.00")
 sotp("feps0", "現在的未來 12 月 EPS：FM（模型 B）", f"=5/12*PL!D{PB['B']['fmeps']}+7/12*PL!E{PB['B']['fmeps']}", "#,##0.00")
-sotp("cval", "本業價值（× 食品同業中位數）", f"=B{SR['ceps']}*B{T['pmed']}", "#,##0")
+sotp("cval", "本業價值（× 食品同業中位數）", f"=B{SR['ceps']}*C{T['pmed']}", "#,##0")
 sotp("ival", "現價隱含的 ABF（FM）每股價值 ＝ 現價 − 本業價值", f"=px-B{SR['cval']}", "#,##0")
 sotp("ish", "  ABF 占現價比例", f"=B{SR['ival']}/px", "0.0%")
 sotp("ipe", "  現價隱含的 ABF 前瞻 P/E（÷ FM 未來 12 月 EPS）", f"=B{SR['ival']}/B{SR['feps0']}", "0.0", "對照：電子材料同業中位數（上方）、Ibiden 前瞻 P/E")
@@ -776,8 +784,8 @@ cases = [("AI 占比 30%", "FY2026 FM 營收中 AI 用 30%", dict(aish="ai_sh_lo
          ("份額流失", "份額相對值 0.95／0.88／0.80", dict(rel="rel_{y}_lo")), ("單位成本 +6%／年", "c_g 高值", dict(cg="c_g_hi")),
          ("非 AI ABF −2%／年", "g_nai 低值", dict(gnai="g_nai_lo")), ("調味料・食品利益率 13.5%", "m_sf 低值", dict(msf="m_sf_lo")),
          ("調味料・食品利益率 15.5%", "m_sf 高值", dict(msf="m_sf_hi")), ("調味料・食品成長 2%", "g_sf 低值", dict(gsf="g_sf_lo")),
-         ("冷凍食品利益率 6%", "m_ff 高值（重整成功）", dict(mff="m_ff_hi")), ("淨利 ÷ 事業利益 0.58", "ni_bp 低值", dict(nibp="ni_bp_lo")),
-         ("淨利 ÷ 事業利益 0.66", "ni_bp 高值（合併稅務利益）", dict(nibp="ni_bp_hi")), ("買回 多（−3%）", "股數年變動 −3%", dict(shg="sh_g_lo"))]
+         ("冷凍食品利益率 6%", "m_ff 高值（重整成功）", dict(mff="m_ff_hi")), ("淨利 ÷ 事業利益 0.62", "ni_bp 低值（前版基準）", dict(nibp="ni_bp_lo")),
+         ("淨利 ÷ 事業利益 0.675", "ni_bp 高值（上半年實績）", dict(nibp="ni_bp_hi")), ("買回 多（−3%）", "股數年變動 −3%", dict(shg="sh_g_lo"))]
 def put_case(i, name, setting, R, pre):
     SE.cell(i, 1, name); SE.cell(i, 2, setting)
     for c, key, y, fmt in (("C", "rev", 2027, "#,##0.0"), ("D", "bpm", 2027, "0.0%"), ("E", "eps", 2027, "#,##0.00"),
@@ -796,7 +804,7 @@ nn = 5 + len(cases)
 put_case(nn, "情境 B", "" + UB28 + "；ABF 價格 ×0.95", PB["B"], "PL!")
 put_case(nn + 1, "情境 C", "CY2028–29 顆數 ×0.6；ABF 價格 ×0.88", PB["C"], "PL!")
 SENS_LAST = nn + 1
-SE.cell(nn + 3, 1, "讀法：FY2027 起需求量高於可出貨量上限，AI 占比、面積層數與顆數假設的變動大多被產能上限吸收；EPS 對 ABF 價格與產能上限最敏感，其次是調味料・食品利益率（本業事業利益約三分之二）。情境 B、C 的差異從 FY2028 起。")
+SE.cell(nn + 3, 1, "讀法：FY2027、FY2028 三情境的需求量都低於可出貨量上限，只有情境 A 的 FY2029 碰到上限，所以產能上限調高不影響這兩年；產能上限取低值才會限制營收。EPS 對 ABF 價格最敏感，其次是顆數與面積層數、調味料・食品利益率（本業仍占事業利益過半）。情境 B、C 的差異從 FY2028 起。")
 SENS_NOTE = nn + 3
 TPS0 = nn + 5
 # v0.3：目標價參數敏感度改為標準版 DCF 的標準案例（tools/fcff_dcf.py；每格為閉式公式，與 DCF 頁明細同式）；舊 tp_r／tp_g 案例刪除
@@ -900,11 +908,11 @@ lines = [("味之素（Ajinomoto，2802.T）收支與估值模型 v0.1（AI 半�
  ("AI 用 ABF：tsmc 成品的 NVIDIA 與非 NVIDIA 加速器顆數（非 NVIDIA × 欣興模型的面積係數 0.8）× 同字母情境係數 × Ibiden 模型的每顆載板面積層數年增 18% × 份額相對值 → 需求量；與非 AI 需求（年增 3%）加權後，受可出貨量上限（Assumed）限制。", False),
  ("價格：2026-05 宣布的約 30% 漲價在 FY2026 只反映部分，FY2027 價格指數 1.12、FY2028 1.15、FY2029 1.12（Assumed），FY2028 起再乘情境乘數 1.0／0.95／0.88；FM 事業利益率＝1 −（1 − 校準值）× 單位成本指數 ÷ 價格指數。", False),
  ("校準：FY2026 ＝ 公司 2026-11-09 修正後預測（營收 1,767、事業利益 210.0、淨利 135.0、EPS 141.78；FM 133.0／76.5；v0.3.6 起，v0.3.5 為 2026-08-06 預測 1,732／202.0／123.5／129.84；FM 120.6／65.5）。AI 占比 40%（Assumed）。不用券商數字（只在 Recon 對帳）。", False),
- ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（v0.3 起為標準版：無槓桿自由現金流 FCFF 以 WACC 折現，FY2026 評價日後一季至 FY2032＋永續，明細在 DCF 頁；三情境權重 0.3／0.5／0.2）＋0.5 × Comparable 目標價（食品同業：龜甲萬、日清食品、明治、Kewpie、McCormick、Nestlé 前瞻 P/E 中位數 × 12 個月後前瞻 EPS；不含 A 股）；另列 Comparable 單獨目標價、市場共識目標價、差距拆解與上檔空間級距。第 7 節 SOTP（FM 用電子材料同業倍數）與現價隱含 ABF 價值只作參考。本版未做先驗，無 Andy 合理 P/E 對照。", False),
+ ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（v0.3 起為標準版：無槓桿自由現金流 FCFF 以 WACC 折現，FY2026 評價日後一季至 FY2032＋永續，明細在 DCF 頁；三情境權重 0.3／0.5／0.2）＋0.5 × Comparable 目標價（同業 11 家：龜甲萬、日清食品、明治、Kewpie、McCormick、Nestlé、Resonac、東京應化、日東紡、信越化學、Ibiden 前瞻 P/E 中位數 × 12 個月後前瞻 EPS；不含 A 股）；另列 Comparable 單獨目標價、市場共識目標價、差距拆解與上檔空間級距。第 7 節 SOTP（FM 用電子材料同業倍數）與現價隱含 ABF 價值只作參考。本版未做先驗，無 Andy 合理 P/E 對照。", False),
  ("預估期間：FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（上游顆數到 CY2029＝FY2029；營收年增由 FY2029 線性收斂到 fade_g、淨利率收斂到 fade_m，FY2032 達到；PL 頁灰底）。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。", False),
  ("", False),
- ("已知限制：(1) 公司不單獨揭露 ABF 與 AI 占比，FM 以子部門揭露值、AI 占比 40% 為 Assumed；(2) 可出貨量上限與價格指數是 Assumed，FY2027 起產能受限，EPS 對兩者最敏感；(3) FY2026 錨點用公司 11-09 修正預測，上半年 FM 營收、事業利益已達全年 55%、56%，隱含下半年放緩；(4) 本業以成長率推，中東情勢（公司估最多 −25 十億）未納入；(5) 共識 FY2027 EPS 單一來源推導、FY2028 未找到；(6) 十年 P/E 2020、2024 年受減損影響；(7) 錨點已於 v0.3.6 改為上半年決算（2026-11-09）時的修正預測；修正後營業利益預測未取得（f_oi 沿用 8-06）。", False)]
+ ("已知限制：(1) 公司不單獨揭露 ABF 與 AI 占比，FM 以子部門揭露值、AI 占比 40% 為 Assumed；(2) 可出貨量上限與價格指數是 Assumed；基準情境沒有碰到出貨上限，EPS 對價格最敏感；(3) FY2026 錨點用公司 11-09 修正預測，上半年 FM 營收、事業利益已達全年 55%、56%，隱含下半年放緩；(4) 本業以成長率推，中東情勢（公司估最多 −25 十億）未納入；(5) 共識 FY2027 EPS 單一來源推導、FY2028 未找到；(6) 十年 P/E 2020、2024 年受減損影響；(7) 錨點已於 v0.3.6 改為上半年決算（2026-11-09）時的修正預測；修正後營業利益預測未取得（f_oi 沿用 8-06）。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
@@ -1015,17 +1023,17 @@ PRES = [
  "命題：味之素的本業是調味料、冷凍食品與生技醫藥；AI 曝險集中在ファンクショナルマテリアルズ（FM）的 ABF 增層膜——營收約 7%、事業利益約三分之一。股價取決於 ABF 能長多大，以及現價已經替 ABF 付了多少。三個問題如下。",
  "命題 1：ABF 能長多大：AI 加速器顆數、每顆載板面積層數、份額與漲價，讓 FM 營收與事業利益在 FY2027 成長多少、對集團 EPS 貢獻多少。",
  "命題 2：現價替 ABF 付了多少：本業以食品同業倍數計價後，現價其餘部分隱含的 ABF 價值與倍數是多少。",
- "命題 3：現價合不合理：以標準版 DCF（自由現金流折現）與食品同業倍數估出的每股價值，和現價相比是高還是低。",
- "重點 1：合理價值{updesc}現價，{src}。加權目標價約 ¥{tpw|#,##0}（DCF ¥{dcftp|#,##0} 占 {wdcf|0%}、Comparable〔相對倍數調整後〕¥{compadj|#,##0} 占其餘），比現價 ¥{px|#,##0} {upw|SP}，投資建議{rec}（級距 {grade}）。把加權目標價與現價的差距拆成兩個來源（各自權重 ×（目標價 − 現價））：DCF 占 {dcfsh|0%}、Comparable 占 {compsh|0%}。Comparable ¥{compadj|#,##0} 比現價 {upcadj|SP}，同一時間窗拆成兩個因素相乘：12 個月後前瞻 EPS ¥{feps|#,##0.0} 比目前未來 12 月 EPS ¥{ntm|#,##0.0} 成長 {epsg|SP}，食品同業倍數（相對倍數調整後 {pmadj|0.0} 倍）比現價 ÷ 目前未來 12 月 EPS（{pxntm|0.0} 倍）{mulg2|SP}，{cdrv2}；本模型前瞻 EPS 比共識 {geps|SP}。DCF 比現價 {dcfup|SP}：{dcfwho}。",
+ "命題 3：現價合不合理：以標準版 DCF（自由現金流折現）與同業倍數（食品與電子材料 11 家）估出的每股價值，和現價相比是高還是低。",
+ "重點 1：合理價值{updesc}現價，{src}。加權目標價約 ¥{tpw|#,##0}（DCF ¥{dcftp|#,##0} 占 {wdcf|0%}、Comparable〔相對倍數調整後〕¥{compadj|#,##0} 占其餘），比現價 ¥{px|#,##0} {upw|SP}，投資建議{rec}（級距 {grade}）。把加權目標價與現價的差距拆成兩個來源（各自權重 ×（目標價 − 現價））：DCF 占 {dcfsh|0%}、Comparable 占 {compsh|0%}。Comparable ¥{compadj|#,##0} 比現價 {upcadj|SP}，同一時間窗拆成兩個因素相乘：12 個月後前瞻 EPS ¥{feps|#,##0.0} 比目前未來 12 月 EPS ¥{ntm|#,##0.0} 成長 {epsg|SP}，同業倍數（相對倍數調整後 {pmadj|0.0} 倍）比現價 ÷ 目前未來 12 月 EPS（{pxntm|0.0} 倍）{mulg2|SP}，{cdrv2}；本模型前瞻 EPS 比共識 {geps|SP}。DCF 比現價 {dcfup|SP}：{dcfwho}。",
  "重點 2：ABF 是成長來源，但仍只占集團一部分。情境 A 的 FM 營收由 FY2026 公司預測 ¥{fm26|#,##0.0}B 升到 FY2027 ¥{fm27|#,##0.0}B（其中 AI 用 ¥{fmai26|#,##0.0}B → ¥{fmai27|#,##0.0}B），FM 事業利益 ¥{fmbp27|#,##0.0}B 占全公司 {fmbpsh27|0%}、每股貢獻 ¥{fmeps27|#,##0.0}（EPS ¥{eps27|#,##0.0}）。漲價、產能與 AI 占比為假設（Assumed）。",
- "重點 3：EPS 對 ABF 價格與產能上限最敏感（情境 A 的 FY2028 EPS；敏感度測試，不是門檻）：「{l_plo}」「{l_phi}」為 {e_plo|SP}／{e_phi|SP}，「{l_clo}」「{l_chi}」為 {e_clo|SP}／{e_chi|SP}；本業「{l_msf}」為 {e_msf|SP}。",
+ "重點 3：EPS 對 ABF 價格最敏感，產能上限只有取低值才有影響（情境 A 的 FY2028 EPS；敏感度測試，不是門檻）：「{l_plo}」「{l_phi}」為 {e_plo|SP}／{e_phi|SP}，「{l_clo}」「{l_chi}」為 {e_clo|SP}／{e_chi|SP}；本業「{l_msf}」為 {e_msf|SP}。",
  "重點 4：v0.3 起 DCF 改為標準版（無槓桿自由現金流折現）：DCF 目標價 ¥{dcftp|#,##0}，三種情境推到 12 個月後為 A ¥{dcfA|#,##0}、B ¥{dcfB|#,##0}、C ¥{dcfC|#,##0}（{dcfwho}）。折現率 WACC {wacc|0.0%}：股權成本 {ke|0.0%}＝rf {rfv|0.00%}（日本 10 年期公債）＋ β {beta|0.00} ×（ERP {erp|0%} ＋ 日本國家風險溢酬 {crp|0.00%}）；β 為自算 JP 食品與 JP 電子材料產業無槓桿 β 依 FM 事業利益占比 {wfm|0%} 加權、Blume 調整（{betau|0.000}）後重新加槓桿，ERP 5%、RONIC＝WACC 與加權方法為假設；永續成長率 g＝{gtv|0.00%}。食品 β 低使 WACC 低於舊法的 10%，DCF 目標價因此上升；情境 B 的終值現值占企業價值 {tvshB|0%}、隱含終值 EV／EBITDA 約 {multB|0.0} 倍。以三情境加權目標價為基準，WACC −1pt／＋1pt 使加權目標價變動 {s_wlo|SP}／{s_whi|SP}，g −1pt／＋1pt 為 {s_glo|SP}／{s_ghi|SP}，β 低／高案例（β_u ∓ 0.3 各自重新加槓桿）為 {s_blo|SP}／{s_bhi|SP}（敏感度測試，不是門檻）。"
  "淨現金與投資以 2026-09-30 資產負債表 ¥{dcfnc|#,##0}B 加 stub 期 FCFF（FY2026 FCFF × stub_frac；情境 B ¥{stubB|#,##0}B）滾到評價日為 ¥{ncrB|#,##0}B。"
  "美元口徑折現（Sens 案例：rf 改用美國 10 年期 {rfus|0.00%}、CRP 照基準、g＝MIN(3%, {rfus|0.00%})，現金流與匯率不變）下加權目標價 ¥{usd|#,##0}，相對基準 {usdp|SP}；基準仍採日本利率＋固定匯率。{tvflag}"]
 ANS = [
  "ABF 能長多大？答：依本模型情境 A，FM 營收 FY2027 為 ¥{fm27|#,##0.0}B（FY2026 公司預測 ¥{fm26|#,##0.0}B），AI 用 ¥{fmai27|#,##0.0}B；FM 事業利益占全公司由 FY2026 的 {fmbpsh26|0%} 升到 {fmbpsh27|0%}，每股貢獻 ¥{fmeps27|#,##0.0}。FY2028 EPS 情境 A／B／C 為 ¥{eps28A|#,##0.0}／¥{eps28B|#,##0.0}／¥{eps28C|#,##0.0}（顆數與 ABF 價格乘數依情境；漲價、產能、AI 占比為假設）。",
  "現價替 ABF 付了多少？答：本業（FM 以外）的未來 12 月 EPS 以食品同業倍數計價約 ¥{cval|#,##0}，現價其餘 ¥{ival|#,##0}（占現價 {ish|0%}）都是 ABF（FM）的價值，等於 FM 未來 12 月 EPS 的 {ipe|0.0} 倍，電子材料同業中位數 {emed|0.0} 倍；以電子材料同業倍數計 FM 的分部加總為 ¥{sotp|#,##0}（{sotpup|SP}）。分部加總只作參考，不進目標價。",
- "現價合不合理？答：依本模型{verdict}。標準版 DCF 目標價 ¥{dcftp|#,##0}（{dcfup|SP}），{dcfwho}；Comparable（食品同業倍數，相對倍數調整後）¥{compadj|#,##0}（{upcadj|SP}）。加權目標價 ¥{tpw|#,##0}，比現價 {upw|SP}，投資建議{rec}。市場共識目標價 ¥{cons|#,##0}，{cgap}：本模型 12 個月後前瞻 EPS 比共識 {geps|SP}，共識目標價隱含的前瞻 P/E 比食品同業中位數高 {gmul|SP}，等於市場替 ABF 付了遠高於食品同業的倍數。"]
+ "現價合不合理？答：依本模型{verdict}。標準版 DCF 目標價 ¥{dcftp|#,##0}（{dcfup|SP}），{dcfwho}；Comparable（11 家同業倍數，相對倍數調整後）¥{compadj|#,##0}（{upcadj|SP}）。加權目標價 ¥{tpw|#,##0}，比現價 {upw|SP}，投資建議{rec}。市場共識目標價 ¥{cons|#,##0}，{cgap}：本模型 12 個月後前瞻 EPS 比共識 {geps|SP}，共識目標價隱含的前瞻 P/E 比同業中位數高 {gmul|SP}，等於市場替 ABF 付了遠高於同業的倍數。"]
 RD["A1"] = RD["A1"].value + "；v0.3（2026-11-05）：DCF 改為標準版（無槓桿自由現金流 FCFF＋WACC；DCF 頁、Val 0.1 節、Sens 目標價參數）＋HTML 新版面 v1.0（README 新增展示層與命題回覆）；Comparable、情境權重、DCF 權重 50% 與投資建議規則不變；v0.3.1（2026-11-05）：β 改自算產業 β（JP 食品＋JP 電子材料依 FM 占比加權，Blume 調整），評價日統一為 2026-12-31；v0.3.2（2026-11-05）：第二輪修正（6-30 淨現金以 stub 期滾到評價日、β 敏感度 ±0.3、Sens 美元口徑折現）；v0.3.3（2026-11-06）：第三輪修正（現價與同業報價統一 2026-11-04、上市子公司非控制權益改市值、README 同一時間窗、版本沿革固定文字）"
 _r = RD.max_row + 2
 RD.cell(_r, 1, "展示層：命題摘要、命題分項與白話重點（HTML 用；v0.3 新增，上方原列保留給下游）").font = BOLD; _r += 1
@@ -1036,7 +1044,7 @@ REF["dcfsh"] = f"((tp_w_dcf*({_V('dcftp')}-px))/(tp_w_dcf*({_V('dcftp')}-px)+(1-
 REF["upsrc"] = f'IF({REF["dcfsh"]}>=0.6,"差距主要來自 DCF",IF({REF["dcfsh"]}<=0.4,"差距主要來自 Comparable","差距由 DCF 與 Comparable 約各半貢獻"))'
 _o1 = next(r_ for r_ in range(1, RD.max_row + 1) if str(RD.cell(r_, 1).value or "").startswith(("重點觀察 1：", '="重點觀察 1：')))
 RD.cell(_o1, 1, _fx("重點觀察 1：目標價 ¥{tpw|#,##0}（DCF {dcftp|#,##0}、Comparable（相對倍數調整後）{compadj|#,##0}；DCF 權重 {wdcf|0%}），相對現價 ¥{px|#,##0}（2026-11-05）為 {upw|SP}，投資建議{rec}。"
-                    "{upsrc}（DCF 占 {dcfsh|0.0%}；各自權重 ×（目標價 − 現價））。{cgap}：本模型前瞻 EPS 比共識 {geps|SP}、共識目標價隱含倍數比食品同業高 {gmul|SP}。"))
+                    "{upsrc}（DCF 占 {dcfsh|0.0%}；各自權重 ×（目標價 − 現價））。{cgap}：本模型前瞻 EPS 比共識 {geps|SP}、共識目標價隱含倍數比同業中位數高 {gmul|SP}。"))
 for t_ in PRES:
     RD.cell(_r, 1, _fx(t_)); _r += 1
 _r += 1
@@ -1146,6 +1154,9 @@ px1120_post.apply(wb, dict(ver="v0.3.8", prev="v0.3.7", px="2802.T", fpe=None, p
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='情境 B 說明文字（PL 頁情境 B 標題、Sens 頁情境 B 列、README 情境對應）原寫死顆數 ×0.8／0.85，改讀 tsmc 成品的 Siliconomics 基準係數（0.69／0.61；Gemini G-A01 第 09 批第三類）；上游 Ibiden v0.5.9 重建（來源檔名；本模型讀其 Units 頁數值）；同版修正（2026-12-07 獨立核對，規格 3a）：期間股利 dps_tgt 由 2027年3月期 年間配當予想 ¥52 改為最近已發放年度 2026年3月期 配當總額 46,372 百萬円（每股 24＋24＝48 円；2026年3月期決算短信英文版 p.2）÷ 評價用股數（約 48.7 円）。同版修正後以 12 月 4 日收盤計加權目標價 3,299.90 → 3,301.53，中立不變', short='情境 B 係數文字改讀現行值；上游 Ibiden v0.5.9（Gemini G-A01 第 09 批）'))
 print(_vn.apply(wb, prev='v0.3.9', ver='v0.3.10', built="2026-12-19", note='依 Gemini G-A01R2 第 09 批 A02-ajinomoto-01 更正：WACC 與 NOPAT 用稅率 tax_w 由法定實效稅率 30.6%（Assumed）改為近三年財報有效稅率平均 26.55%（Derived）；In 頁少數股權標記改為 Derived（A02-ajinomoto-02）'))
+# v0.4（2026-12-25）：同業兩邊同一份 11 家名單、淨利 ÷ 事業利益 0.643；營運主因敏感度（v04_post.py、sens.json）
+import v04_post as _v04; print(_v04.apply(wb))
+print(_vn.apply(wb, prev='v0.3.10', ver='v0.4', built="2026-12-25", note='同業倍數中位數改用與歷史相對倍數相同的 11 家（食品 6＋電子材料 5；前版中位數只用食品 6 家、係數卻用 11 家）；淨利 ÷ 事業利益 0.62 → 0.643（公司 2026 年 11 月 9 日全年修正預測 135.0 ÷ 210.0）；Val 0.8 節並列兩邊都只用食品 6 家的結果與兩種估值方法各自的評等；Sens 補營運主因；改正「產能受限」的說法', short='同業兩邊用同一份 11 家名單、淨利比率改用公司最新預測'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ajinomoto")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AJI_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

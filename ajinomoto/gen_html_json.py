@@ -209,7 +209,7 @@ def _v13():
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.10"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "¥": "n2", "十億股": "n3", "x": "n3", "百萬顆": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：≤200 字白話＋對帳中揭露句；評等規則與 Comparable 說明移到估值章 ----
@@ -368,7 +368,7 @@ def _v13():
     seg_chart = {"type": "theme", "title": "FM 營收（情境 B，十億日圓）與有效加速器顆數（百萬顆，右軸）", "x": f"@PL!D{hdrB}:G{hdrB}", "fmt": "n0", "fmt_r": "n1", "stack": True, "pad": 1.25,
                  "bars": [{"name": f"@PL!A{r_fmai}", "y": f"@PL!D{r_fmai}:G{r_fmai}", "color": "#0b7a80"}, {"name": f"@PL!A{r_fmn}", "y": f"@PL!D{r_fmn}:G{r_fmn}", "color": "#6fc7cb"}],
                  "lines": [{"name": [f"@PL!A{r_eff}"], "y": f"@PL!D{r_eff}:G{r_eff}", "axis": "r", "color": "#3b3838", "labels": True}],
-                 "caption": "長條＝FM 營收的 AI 用與非 AI 部分；折線＝有效加速器顆數（NVIDIA ＋ 面積係數 × 非 NVIDIA；情境 B 在 CY2028 起顆數低於原始值）。FY2027 起需求高於可出貨量上限，出貨由上限決定。FY2026 為校準年。"}
+                 "caption": "長條＝FM 營收的 AI 用與非 AI 部分；折線＝有效加速器顆數（NVIDIA ＋ 面積係數 × 非 NVIDIA；情境 B 在 CY2028 起顆數低於原始值）。基準情境的需求低於可出貨量上限，出貨由需求決定。FY2026 為校準年。"}
     dr = S["drivers"]["blocks"]
     S["drivers"].update(title="驅動因子：分部營收推導")
     S["drivers"].pop("intro", None)
