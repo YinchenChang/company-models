@@ -1,5 +1,5 @@
 note: tools/val_snapshots.py 產生；值＝LibreOffice 重算後的 Val 第 3 節 B 列（各情境改 Inputs 後）；勿手改
-model: 20261224_Anthropic_v0.3.0.xlsx
+model: 20261225_Anthropic_v0.3.1.xlsx
 date: '2026-12-24'
 scenarios:
   A:
@@ -7,7 +7,7 @@ scenarios:
     desc: 營收估計取高情境（2027 年 1,460 億、2028 年 2,530 億美元；算力占營收下限 45%）
     overrides:
       re_sw_hi: '1'
-    model: 20261224_Anthropic_v0.3.0.xlsx
+    model: 20261225_Anthropic_v0.3.1.xlsx
     d2_ratio: 1.8023207982362
     values:
       rev:
@@ -50,7 +50,7 @@ scenarios:
     id: VAL_SCN_B
     desc: 基準
     overrides: {}
-    model: 20261224_Anthropic_v0.3.0.xlsx
+    model: 20261225_Anthropic_v0.3.1.xlsx
     d2_ratio: 1.41004858076754
     values:
       rev:
@@ -94,7 +94,7 @@ scenarios:
     desc: 營收估計取低情境（2027 年 833 億、2028 年 963 億美元；算力占營收下限 60%）
     overrides:
       re_sw_lo: '1'
-    model: 20261224_Anthropic_v0.3.0.xlsx
+    model: 20261225_Anthropic_v0.3.1.xlsx
     d2_ratio: 1.02824779439261
     values:
       rev:
