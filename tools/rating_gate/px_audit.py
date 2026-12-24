@@ -64,6 +64,7 @@ def audit(F, site=None):
     obs = {(r["map"], r["folder"]) for r in X.rd(os.path.join(X.ROOT, "markets/prices/observe_list.csv"))}
     quar = {r["symbol"]: r for r in X.rd(os.path.join(X.ROOT, "markets/prices/quarantine.csv"))}
     skip = {r["folder"] for r in X.rd(os.path.join(X.ROOT, "markets/prices/model_skipped.csv"))}
+    buy = set(re.search(r'^ALL="([^"]+)"', open(os.path.join(X.ROOT, "tools/weekly_px/run_buyers.sh"), encoding="utf-8").read(), re.M)[1].split())
     out = []
     for f in F:
         r = dict(key=f["key"], map=f["map"], name=f["name"], tk=f["tk"], ccy=f["ccy"], px=f["px"], px_date=f["px_date"], tp=f["tp"], tp_date=f["model_date"],
@@ -93,12 +94,14 @@ def audit(F, site=None):
                            f"換價當時來源還缺 {r['week']} 那一天的收盤，流程沿用前一日而沒有補抓")
             if f["px_date"] in c and abs(f["px"] / c[f["px_date"]] - 1) > TOL:
                 bad.append("現價錯誤"); why.append(f"地圖 {f['px']:g}，{f['px_date']} 實際收盤 {c[f['px_date']]:g}")
-            if (f["model_date"] or "") < r["week"]:
+            hooked = f["map"] == "AI 軟體地圖" or os.path.exists(os.path.join(full, "px_inputs.json")) or f["folder"] in buy
+            if (f["model_date"] or "") < max(r["week"], f["px_date"]):      # 地圖現價比模型現價新，也算落後（2026-12-25：Oracle、尼得科原本漏報）
                 bad.append("目標價落後")
-                if f["key"] in skip:
-                    why.append("模型換價失敗被隔離")
-                elif f["map"] != "AI 軟體地圖" and not os.path.exists(os.path.join(full, "px_inputs.json")):
-                    why.append(f"模型沒有接上每週重算，目標價仍用 {f['model_date']} 的同業股價")
+                why.append("模型換價失敗被隔離" if f["key"] in skip else
+                           f"模型沒有接上每週重算，目標價仍用 {f['model_date']} 的股價" if not hooked else
+                           f"模型停在 {f['model_date']}，地圖現價已是 {f['px_date']}：查最近一次換價紀錄，多半是重建失敗後沿用舊版")
+            elif not hooked:
+                bad.append("沒有接上每週重算"); why.append("這次的目標價是新的，但下一次換價不會跟著更新")
         if f["model_px"] and f["model_px_date"] == f["px_date"] and abs(f["model_px"] / f["px"] - 1) > 1e-4:
             bad.append("現價不一致"); why.append(f"模型 {f['model_px']:g}、地圖 {f['px']:g}，同一天")
         if site:

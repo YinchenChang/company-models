@@ -15,10 +15,10 @@ env0["COORD_RUN"] = "1"; env0["MTK_SENS"] = "1"; env0["PYTHONDONTWRITEBYTECODE"]
 CASES = [
     ("uf", "聯發科 ASIC 顆數 ×0.8／×1.2（FY2027 起）", dict(uf="uf_lo"), dict(uf="uf_hi")),
     ("sh", "聯發科占 TPU 份額 −5 個百分點／取上限 20%（CY2027 起）", dict(shp="(-0.05)"), dict(shs="_hi")),
-    ("pfc", "第二顆 ASIC 核心售價 ×0.8／×2（CY2028 起；基準 ×1）", dict(pfc="pfc_lo"), dict(pfc="pfc_hi")),
-    ("oth", "其他 ASIC 份額 +5 個百分點（第二客戶；基準 0；只有高案）", None, dict(sho="0.05")),
+    ("pfc", "第二顆 ASIC 核心售價不加價／取高 ×2.5、×3.0（2028、2029 年；基準 ×1.5、×1.8）", dict(pfc="pfc_lo", pfc29="pfc29_lo"), dict(pfc="pfc_hi", pfc29="pfc29_hi")),
+    ("oth", "第二家 ASIC 客戶占其他 ASIC 顆數 0%／5%（基準 1.7%）", dict(sho="0"), dict(sho="oth28_hi")),
     ("fh", "HBM 由聯發科代購的比例 30%／100%（基準 60%）", dict(fh="f_hbm_lo"), dict(fh="f_hbm_hi")),
-    ("mc", "ASIC 核心毛利率 35%／55%（基準 45%）", dict(mc="m_core_lo"), dict(mc="m_core_hi")),
+    ("mc", "ASIC 核心毛利率 43%／58%（基準 50%）", dict(mc="m_core_lo"), dict(mc="m_core_hi")),
     ("mob", "手機走保守情境路徑（FY2027 −8%、之後 −3%；只有低案）", dict(gmob27="g_mob27_C", gmobL="g_mobL_C"), None),
     ("sep", "智慧邊緣平台走保守情境路徑（FY2027 −3%、之後 +1%；只有低案）", dict(gsep27="g_sep27_C", gsepL="g_sepL_C"), None),
     ("gma", "非 ASIC 毛利率 −2／＋2 個百分點", dict(gma="gmadj_lo"), dict(gma="gmadj_hi")),
