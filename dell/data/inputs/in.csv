@@ -1,6 +1,6 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 mf,1.0,x,Assumed,0.8,1.2,無,,AI 部署係數（Sens 用；FY2028 起）,±20%,
-rel_28,0.9,x,Assumed,0.75,1.05,"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q FY27 AI 訂單 602 億美元、季末 AI 在手訂單 1,323 億美元（公司；v0.2.9 以前：2Q 訂單 609 億、在手 950 億）",,Dell 份額相對值 FY2028 ÷ FY2027（全部情境）,"https://pulse2.com/dell-technologies-q2-revenue-hits-record-47-billion-as-ai-server-backlog-reaches-95-billion-and-fy27-outlook-rises-to-192-billion/：近四季 AI 訂單 1,317 億美元；份額下檔：雲端與 neocloud 直接向 ODM 採購、Supermicro／HPE 競價",source;source2
+rel_28,1.0,x,Assumed,0.9,1.05,"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q FY27 AI 訂單 602 億美元、季末 AI 在手訂單 1,323 億美元（公司；v0.2.9 以前：2Q 訂單 609 億、在手 950 億）",,Dell 份額相對值 FY2028 ÷ FY2027（全部情境）,"v0.3.0 為 0.90（沒有公司數據支持的流失）。在手 1,323 億扣掉 4Q 出貨約 234 億，剩約 1,089 億，多於 FY2028 模型 AI 營收；公司說 2027 日曆年需求『further ahead of supply』。低 0.90（雲端與 neocloud 直接向 ODM 採購、Supermicro／HPE 競價）；https://pulse2.com/dell-technologies-q2-revenue-hits-record-47-billion-as-ai-server-backlog-reaches-95-billion-and-fy27-outlook-rises-to-192-billion/：近四季 AI 訂單 1,317 億美元；份額下檔：雲端與 neocloud 直接向 ODM 採購、Supermicro／HPE 競價",source;source2
 rel_29,0.85,x,Assumed,0.65,1.0,同上；客戶集中於 neocloud 與大型 AI 實驗室（xAI、CoreWeave 等，媒體）,,Dell 份額相對值 FY2029 ÷ FY2027,—,
 rel_30,0.8,x,Assumed,0.55,1.0,同上,,Dell 份額相對值 FY2030 ÷ FY2027,—,
 srel_A,1.0,x,Assumed,,,公司特有變數依情境調整，方向 A 最有利,,情境 A：FY2029 起份額額外乘數,—,
@@ -43,7 +43,7 @@ fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目�
 fade_mA,=PL!G14,%,Derived,,,PL 頁情境 A FY2030（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2030 淨利率）,—,value
 fade_mB,=PL!G28*(1+nm10_k)/2,%,Derived,,,PL 頁情境 B FY2030 × (1＋nm10_k) ÷ 2,,情境 B：FY2032 淨利率收斂目標（FY2030 與替代十年平均的中點）,—,value
 fade_mC,=PL!G42*nm10_k,%,Assumed,=PL!G42*0.7,=PL!G42*0.9,PL 頁情境 C FY2030 × nm10_k,,情境 C：FY2032 淨利率收斂目標（替代十年平均＝FY2030 × nm10_k）,—,value
-gaap_k,=8.718/a26_oi,x,Derived,,,"stockanalysis（S&P Global）Dell 年度損益表 FY2024–FY2026（GAAP，US$ 百萬）https://stockanalysis.com/stocks/dell/financials/income-statement/（2026-11-05 讀取）：FY2026 GAAP 營業利益 8,718 ÷ 本模型 FY2026 分部營業利益（Q 頁）",,GAAP 營業利益 ÷ non-GAAP 分部營業利益（FY2026；EBIT 換成 GAAP 口徑，股權報酬視為費用）,差額為股權報酬（FY2026 723）、無形資產攤銷與其他；各年沿用 FY2026 比例,source
+gaap_k,=16.483/17.970,x,Derived,0.82,0.951,"Dell 10-Q 3Q FY27（2026-12-08 申報）合併損益表與分部附註：9M FY27 GAAP 營業利益 16,483 ÷ 分部營業利益 17,970（ISG 14,954＋CSG 3,016）；SEC XBRL companyfacts（https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json；accession 0001571996-26-000054，2026-12-08 申報）",,GAAP 營業利益 ÷ non-GAAP 分部營業利益（9M FY2027；EBIT 換成 GAAP 口徑，股權報酬視為費用）,"v0.3.0 用 FY2026 全年 0.877（分子取資料商 8,718；10-K 原值 8,149，應為 0.820，列為低值）。高＝3Q 單季 7,442 ÷ 7,826＝0.951。股權報酬與攤銷沒有跟營收等比例成長；仍視為費用",source
 beta_u,1.322,x,Analogy,1.022,1.622,自算產業 β：US 伺服器／EMS 同業 8 家（DELL SMCI HPE HPQ NTAP CLS FLEX JBL）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）1.48 → Blume 調整 1.322,,產業無槓桿 β（採用）：自算 US 伺服器／EMS 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；本組不變（工作單第二輪修正：只改 Sens 規則）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的低＝中位數 × 0.8 再 Blume、高＝未調整中位數,
