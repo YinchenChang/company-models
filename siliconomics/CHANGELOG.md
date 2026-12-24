@@ -8,7 +8,7 @@
 - **Interface**：新增 32 個（NAND 2027–2028 季價的低／高）、刪除 0 個；NAND 季價 36 個改值；`SIF_GWvsWT_Base`、`SIF_WTAnchor_Base` 差 0.005% 以內（R4 橋接 r17 改讀 Wattonomics v0.4.1）。部署 GW、顆數、HBM、一般 DRAM 不變。
 - **工具**：R4 橋接 r17、recon 快照 v0.25（個股值沿用現行 dist，下游重建後要重跑）；`markets/nand` 成品重建（同檔名）。
 - **下游尚未重建**：試算見報告第 4 節；`tools/nomics_pages/siliconomics.py`、Amphenol、Celestica、Qualcomm 仍寫死 v0.24 快照檔名。
-- **沒有做**：一般 DRAM；`nq_7`（2026Q4 季增；TrendForce 已把合約價下修到 +8–13%，換算實現價約 +1.7%，兩家公司指引平均約 +5%，現值 +8.1%）。
+- **沒有做**：一般 DRAM；（後補，已做）`nq_7`（2026Q4 季增）+8.1% → +1.7%：TrendForce 2026-11-19 把合約價下修到 +8–13%；改後 2026Q4 營收對公司指引，SanDisk −2.6%、Kioxia +1.6%。
 
 ## v0.24 r1（2026-12-22；**原地修補、不升版、不改任何既有數值**；`model/20261218_Siliconomics_v0.24.xlsx` 同檔名重建；決策 S63）
 
