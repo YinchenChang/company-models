@@ -1,14 +1,16 @@
 # 合理讀法並列（第二輪，2026-12-25）：在成品活頁簿上換掉指定輸入、用 tools/textdb/engine.py 整本重算，結果寫 <資料夾>/readings.json；
 # 正式建置（build_<資料夾>.py 的 _round2）讀入 Sens 頁末「合理讀法並列」表，閱讀頁再讀那張表。kyec、amkr、alchip 共用。
-# 用法：python3 kyec/readings.py <資料夾> <重算後的 xlsx>；模型或現價改動後重跑，再正式建置（否則該表快照狀態顯示 STALE）。
-import json, os, re, sys, threading
+# 用法：python3 kyec/readings.py <資料夾> <重算後的 xlsx>；模型改動後重跑，再正式建置（否則該表快照狀態顯示 STALE）。
+#   現價改動由每週換價自動重跑（tools/weekly_px/run.sh 的快照步驟）。計算失敗時結束碼 1，不寫檔。
+import csv, json, os, re, sys, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "textdb"))
 import engine  # noqa: E402
 
 NN = {"um28_B": 0.95, "um29_B": 0.80, "um28_C": "=um28_C*0.95/um28_B", "um29_C": "=um29_C*0.80/um29_B"}   # 非 NVIDIA 平台係數（跨檔裁定 3）；保守情境同比例
-SIG = 130 / 14.6   # 矽格 2026-12-23 收盤 ÷ 單一投顧 2026-10-07 估計換算的未來 12 個月每股盈餘
+PX = os.environ.get("WEEKLY_PX_FILE", os.path.join(ROOT, "markets", "prices", "closes_latest.csv"))
+SIG = {r["symbol"]: float(r["close"]) for r in csv.DictReader(open(PX, encoding="utf-8"))}["6257.TW"] / 14.6   # 矽格最新收盤 ÷ 單一投顧 2026-10-07 估計換算的未來 12 個月每股盈餘
 CASES = {
     "kyec": [("2027 年非 AI 成長 20%（營收約 560 億，只算自有資本支出依過去比例能支撐的量）", {"g_nai27": 0.20}), ("2027 年非 AI 成長 37.5%（約等於高盛：第一季季增 15%，之後持平）", {"g_nai27": 0.375}),
              ("2027 年非 AI 成長 60%（營收約等於大摩估的 683 億）", {"g_nai27": 0.60}), ("2027 年資本支出用 341 億（預算的 87%，過去的現金付款比率）", {"capex_27": 34.1}),
@@ -49,4 +51,4 @@ def main():
     json.dump(out, open(os.path.join(ROOT, f, "readings.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-sys.setrecursionlimit(10 ** 6); threading.stack_size(512 << 20); t = threading.Thread(target=main); t.start(); t.join()
+sys.setrecursionlimit(10 ** 6); threading.stack_size(512 << 20); done = []; t = threading.Thread(target=lambda: done.append(main())); t.start(); t.join(); sys.exit(0 if done else 1)

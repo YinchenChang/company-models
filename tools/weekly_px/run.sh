@@ -3,7 +3,7 @@
 # 用法：bash tools/weekly_px/run.sh <工作資料夾> [並行數，預設 4] [步驟：all／snap／build，預設 all] [分片 i/n，只用於 snap]
 #   GitHub Actions 把快照拆成多個分片並行（snap），再在一個 job 做 build。
 # 步驟：
-#   1. 各模型快照重跑（有 sens_<資料夾>.py → 敏感度快照；有 coord_alt.json → tools/coord/alt_run.py）
+#   1. 各模型快照重跑（有 sens_<資料夾>.py → 敏感度快照；有 coord_alt.json → tools/coord/alt_run.py；有 readings.json → kyec/readings.py「合理讀法並列」）
 #   2. siliconomics/tools/cascade.sh 三輪（第 1 輪後更新治理快照）（與 CI ai-semis-build 同順序：建檔 → LibreOffice 重算 → 有差異就覆寫 dist）
 #   3. 有變動的模型重產 HTML（tools/company_html/build_company_html.py；html.json 沿用已提交版本）
 #   4. markets/overview/extract.py
@@ -34,6 +34,12 @@ snap() {   # $1＝資料夾
     python3 "$f/coord_alt.py" "/tmp/wpx_coord_$f" > "$W/log/$f.coord.txt" 2>&1 || { skip "$f" 三層協調快照 "$W/log/$f.coord.txt"; return 0; }
   elif [ -f "$f/coord_alt.json" ]; then
     python3 tools/coord/alt_run.py "$f" "/tmp/wpx_coord_$f" > "$W/log/$f.coord.txt" 2>&1 || { skip "$f" 三層協調快照 "$W/log/$f.coord.txt"; return 0; }
+  fi
+  if [ -f "$f/readings.json" ]; then        # 京元電、Amkor、世芯：先以新收盤建一份，再逐項整本重算（2026-12-25）
+    R=/tmp/wpx_readings_$f; rm -rf "$R"; mkdir -p "$R/out"
+    { python3 "$f/build_$f.py" "$R/$f.xlsx" \
+      && soffice "-env:UserInstallation=$LO_PROFILE" --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$R/out" "$R/$f.xlsx" \
+      && python3 kyec/readings.py "$f" "$R/out/$f.xlsx"; } > "$W/log/$f.readings.txt" 2>&1 || { skip "$f" 合理讀法快照 "$W/log/$f.readings.txt"; return 0; }
   fi
   echo "SNAP $f"
 }
