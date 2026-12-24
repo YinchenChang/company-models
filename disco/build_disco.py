@@ -236,8 +236,20 @@ inp('ship9', '公司預測：FY2026 前三季累計出貨額（2026-04～12）',
 inp('cl_mar', '合約負債（2026-03-31）', '¥B', None, 50.0, None, 'Verified', '公司決算短信（2026-10-22）資產負債表', '只作核對，不進計算')
 inp('cl_sep', '合約負債（2026-09-30）', '¥B', None, 79.6, None, 'Verified', '公司決算短信（2026-10-22）資產負債表', '比 3 月底增加 59%；只作核對，不進計算')
 
-inp("ai_alt", "敏感度開關：情境 B 的 AI 裝置 FY2028–29 改跟本庫設備市場的先進封裝設備走（1＝是、0＝否）", "0/1", None, 0, None, "Assumed", "基準 0＝用顆數推下一年產能增量（現行做法）；1＝下一列的比值", "同一組顆數，本庫設備市場的 AI 先進封裝設備只少兩成左右，本模型因為看「增量」會少七成以上；兩種讀法並列")
-inp("ai_alt_28", "敏感度：情境 B 的 AI 裝置 FY2028 ÷ FY2027（FY2029 持平）", "x", None, f"=(0.75*{ADVB[0][3]}+0.25*{ADVB[0][4]})/(0.75*{ADVB[0][2]}+0.25*{ADVB[0][3]})", 1.12, "Derived", ADVB[1] + "（情境 B 先進封裝〔AI〕，日曆年轉會計年度）", "高＝SEMI 整體組裝與封裝設備同一換算（約 +12%）")
+inp("ai_alt", "情境 B 的 AI 裝置 FY2028–29：跟本庫設備市場的先進封裝設備走的比重（其餘用顆數推的產能增量）", "x", 0.0, 0.5, 1.0, "Assumed", "兩種推法取中間：只看產能增量會少七成以上（比保守情境還低），設備市場的先進封裝設備只少約兩成；沒有公司數字可以判斷哪一種對", "低＝0（只看產能增量，上一輪的做法）；高＝1（只跟設備市場）")
+inp("ai_alt_28", "設備市場的推法：情境 B 的 AI 裝置 FY2028 ÷ FY2027（FY2029 持平）", "x", None, f"=(0.75*{ADVB[0][3]}+0.25*{ADVB[0][4]})/(0.75*{ADVB[0][2]}+0.25*{ADVB[0][3]})", 1.12, "Derived", ADVB[1] + "（情境 B 先進封裝〔AI〕，日曆年轉會計年度）", "高＝SEMI 整體組裝與封裝設備同一換算（約 +12%）")
+
+sec("O. 目標時點（由股價日自動算）")
+inp("px_d", "股價日", "日期", None, "=DATE(2026,11,20)", None, "Verified", "錨點日；每週換價由 tools/weekly_px/hook.py 換成最新收盤日", "—")
+inp("tgt_d", "目標時點（股價日＋12 個月）", "日期", None, "=EDATE(px_d,12)", None, "Derived", "同業倍數用「現在起算未來 12 個月」的共識；本公司用「目標時點起算未來 12 個月」的每股盈餘", "前版寫死月份，現改由股價日自動算")
+inp("ntm_a", "目標時點起算 12 個月，落在 FY2027 的比例", "%", None, "=MAX(0,MIN(1,(DATE(2028,3,31)-tgt_d)/365))", None, "Derived", "（FY2027 會計年度底 − 目標時點）÷ 365", "—")
+inp("ntm_c", "目標時點起算 12 個月，落在 FY2029 的比例", "%", None, "=MAX(0,MIN(1,(tgt_d-DATE(2028,3,31))/365))", None, "Derived", "目標時點過了 FY2027 會計年度底才大於 0", "—")
+inp("ntm_b", "目標時點起算 12 個月，落在 FY2028 的比例", "%", None, "=1-ntm_a-ntm_c", None, "Derived", "其餘部分", "—")
+sec("P. 中國營收與出口管制法案（只放進保守情境）")
+inp("cn_sh", "中國占營收比重", "%", 0.28, 0.31, 0.34, "Interested-party", "公司 2027年3月期 第 2 四半期決算說明資料（2026-10-22；https://www.disco.co.jp/jp/ir/library/doc/film/20261022.pdf）：地域別構成比，中國 31%（驗收基準）", "含外商在中國的工廠；FY2025 全年 30.9%（有價證券報告書，經 the-shashi.com），低／高＝FY2025 各季的範圍")
+inp("cn_cutC", "情境 C（保守）：中國營收折損（FY2028 起）", "%", 0.2, 0.4, 0.6, "Assumed", "美國國會 2026 年 12 月已通過限制對中國出售晶圓設備的法案、待總統簽署；本公司的機台適不適用、寬限期多長，都沒有查證到條文。幅度比照科林研發模型的保守情境", "類比：2022 年 10 月管制，科林研發估 2023 年影響 20～25 億美元，約為中國營收的三到四成。設 0＝不計入")
+inp("cn_cutAB", "情境 A、B（樂觀、基準）：中國營收折損（FY2028 起）", "%", 0.0, 0.0, 0.4, "Assumed", "法案尚未簽署，不計入；高＝三個情境都執行（只作對照）", "—")
+inp("cons_e27", "市場共識 FY2027 每股盈餘（只作對照）", "¥", None, 2186.8, None, "Interested-party", "Yahoo Finance，2026 年 11 月 17 日（第二季財報後）；docs/workorders/20261117 快照", "FY2027＝到 2028 年 3 月；目標時點起算的 12 個月有約四分之三落在 FY2028，FY2028 共識沒有找到")
 
 # DISCO_OVERRIDE（v0.3.5 起，敏感度快照用，disco/sens_disco.py；「鍵=@lo／@hi／*倍數／數值；…」＝該鍵的基準欄改取 In 頁低／高欄、乘倍數或改數值；正式建置不設）
 OVR = dict(kv.split("=", 1) for kv in os.environ.get("DISCO_OVERRIDE", "").split(";") if "=" in kv)
@@ -398,7 +410,7 @@ def engine(ws, r0, title, **over):
     ws.cell(r, 1, "C. 會計年度（C＝FY2025 … G＝FY2029）").font = BOLD; r += 1
     FY = range(2025, 2030); FY1 = range(2026, 2030)
     row("shf", "市占係數（相對 2025）", "x", {FYC[y]: f"=1-{P['shl']}/sh*{(y - 2025) / 4}" for y in FY}, fmt="0.000")
-    _alt = lambda y, f: f if (s != "B" or y < 2028) else f"=IF(ai_alt=1,{FYC[y - 1]}{r}*{'ai_alt_28' if y == 2028 else '1'},{f[1:]})"   # v0.4 敏感度開關（只有情境 B）
+    _alt = lambda y, f: f if (s != "B" or y < 2028) else f"=ai_alt*{FYC[2027]}{r}*ai_alt_28+(1-ai_alt)*({f[1:]})"   # v0.4：情境 B 兩種推法加權（ai_alt＝跟設備市場走的比重）
     row("ehd", "HBM 研削／切割裝置（驅動推導）", "¥B", {FYC[y]: _alt(y, f"=$C${R['kh']}*{fw('xh', y)}*{FYC[y]}{R['shf']}") for y in FY}, fmt="#,##0.0")
     row("eld", "先進封裝（CoWoS 等）裝置（驅動推導）", "¥B", {FYC[y]: _alt(y, f"=$C${R['kl']}*{fw('xl', y)}*{FYC[y]}{R['shf']}") for y in FY}, fmt="#,##0.0")
     row("eaid", "AI 裝置合計（驅動推導）", "¥B", {FYC[y]: f"={FYC[y]}{R['ehd']}+{FYC[y]}{R['eld']}" for y in FY}, fmt="#,##0.0")
@@ -420,13 +432,14 @@ def engine(ws, r0, title, **over):
     row("cf", "非 AI 兩項的基期調整（FY2027 起；用情境 A 的 sc）", "x", {"D": f"=1+{P['carry']}*({sc_ref}-1)"}, fmt="0.000", note="anc_carry＝1：非 AI 裝置與非 AI 消耗品以情境 A 的錨定水準為基期（B、C 較大的 sc 來自較低的 AI 驅動推導，不算非 AI）；Sens 案例皆為情境 A，用自己區塊的 sc")
     ws.cell(r, 1, "E. 損益（FY2025 實績；FY2026 錨點；FY2027 起驅動推導）").font = BOLD; r += 1
     mult = lambda y, ai: ("1" if y == 2025 else (f"$D${R['sc']}" if y == 2026 else ("1" if ai else f"$D${R['cf']}")))
-    row("eh", "HBM 研削／切割裝置", "¥B", {FYC[y]: f"={FYC[y]}{R['ehd']}*{mult(y, True)}" for y in FY}, fmt="#,##0.0")
-    row("el", "先進封裝（CoWoS 等）裝置", "¥B", {FYC[y]: f"={FYC[y]}{R['eld']}*{mult(y, True)}" for y in FY}, fmt="#,##0.0")
+    _cn = lambda y: "" if y < 2028 else f"*(1-cn_sh*cn_cut{'C' if s == 'C' else 'AB'})"   # 出口管制法案：中國營收折損（FY2028 起）
+    row("eh", "HBM 研削／切割裝置", "¥B", {FYC[y]: f"={FYC[y]}{R['ehd']}*{mult(y, True)}{_cn(y)}" for y in FY}, fmt="#,##0.0")
+    row("el", "先進封裝（CoWoS 等）裝置", "¥B", {FYC[y]: f"={FYC[y]}{R['eld']}*{mult(y, True)}{_cn(y)}" for y in FY}, fmt="#,##0.0")
     row("eai", "AI 裝置合計", "¥B", {FYC[y]: f"={FYC[y]}{R['eh']}+{FYC[y]}{R['el']}" for y in FY}, fmt="#,##0.0")
-    row("en", "非 AI 裝置", "¥B", {FYC[y]: f"={FYC[y]}{R['end']}*{mult(y, False)}" for y in FY}, fmt="#,##0.0")
+    row("en", "非 AI 裝置", "¥B", {FYC[y]: f"={FYC[y]}{R['end']}*{mult(y, False)}{_cn(y)}" for y in FY}, fmt="#,##0.0")
     row("eq", "精密加工裝置營收", "¥B", {FYC[y]: f"={FYC[y]}{R['eai']}+{FYC[y]}{R['en']}" for y in FY}, fmt="#,##0.0")
-    row("tai", "AI 消耗品", "¥B", {FYC[y]: f"={FYC[y]}{R['taid']}*{mult(y, True)}" for y in FY}, fmt="#,##0.0")
-    row("tna", "非 AI 消耗品", "¥B", {FYC[y]: f"={FYC[y]}{R['tnad']}*{mult(y, False)}" for y in FY}, fmt="#,##0.0")
+    row("tai", "AI 消耗品", "¥B", {FYC[y]: f"={FYC[y]}{R['taid']}*{mult(y, True)}{_cn(y)}" for y in FY}, fmt="#,##0.0")
+    row("tna", "非 AI 消耗品", "¥B", {FYC[y]: f"={FYC[y]}{R['tnad']}*{mult(y, False)}{_cn(y)}" for y in FY}, fmt="#,##0.0")
     row("tl", "精密加工ツール（消耗品）營收", "¥B", {FYC[y]: f"={FYC[y]}{R['tai']}+{FYC[y]}{R['tna']}" for y in FY}, fmt="#,##0.0")
     row("ot", "その他", "¥B", {FYC[y]: f"=r_ot*({FYC[y]}{R['eq']}+{FYC[y]}{R['tl']})" for y in FY}, fmt="#,##0.0")
     row("rev", "營收", "¥B", {FYC[y]: f"={FYC[y]}{R['eq']}+{FYC[y]}{R['tl']}+{FYC[y]}{R['ot']}" for y in FY}, fmt="#,##0.0", note="FY2026＝錨點營收")
@@ -718,7 +731,7 @@ lines = [("Disco（6146.T）收支與估值模型 v0.2.2（AI 半導體 Project 
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 180
 
-CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('東京威力科創（Tokyo Electron）', '8035.T', 27.09, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('Advantest', '6857.T', 37.69, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('Lasertec', '6920.T', 34.02, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('Kokusai Electric', '6525.T', 35.83, '2026-10-02', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('東京精密（Accretech）', '7729.T', 21.86, '2026-09-29', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）')], fwd={2027: "5/12", 2028: "7/12"}, fwd_note='約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 5／12 × FY2027（2027-04～2028-03）＋7／12 × FY2028（會計年度 4–3 月，依月份調整）', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
+CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"}, peers=[('東京威力科創（Tokyo Electron）', '8035.T', 27.09, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('Advantest', '6857.T', 37.69, '2026-10-21', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('Lasertec', '6920.T', 34.02, '2026-10-23', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('Kokusai Electric', '6525.T', 35.83, '2026-10-02', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）'),('東京精密（Accretech）', '7729.T', 21.86, '2026-09-29', 'stockanalysis.com statistics：Forward PE（分析師共識；價格日期如左）')], fwd={2027: "ntm_a", 2028: "ntm_b", 2029: "ntm_c"}, fwd_note='目標時點（股價日＋12 個月）起算的未來 12 個月；FY2027／FY2028／FY2029 的權重 ntm_a／ntm_b／ntm_c 由股價日自動算（In 頁「目標時點」；會計年度 3 月底結束）', a3='目標價（DCF 與 Comparable 加權）：見本頁第 {row} 列起「0. 目標價」（估值 v2 新增，放在既有內容之後以免位移既有列）；原「0. 目標價與上檔空間」改名為「舊法：規則值情境加權（參考）」',
     cur='¥',
     unit_rev='¥B',
     unit_ni='¥B',
@@ -1430,7 +1443,7 @@ print(px1120_post.apply(wb))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-07", note='更正（Gemini G-A01 第 08 批 A01-disco-01、02）——(1) 非營業投資 24.622 → 3.944 十億日圓：原值為 9 月底投資その他の資産合計（3 月底 64% 為遞延所得稅資產），改取 FY2025 決算短信 p. 5 投資有価証券 2026-03-31 帳面值（9 月底未單列，不推估）；(2) Val 頁去掉 2023 年的 P/E 分位改用 K 欄輔助欄，不再用聯集運算子（LibreOffice 存檔時改寫成波浪號，Microsoft Excel 無法開檔），數值不變；(3) 情境 B 顆數係數說明文字改讀 um28_B／um29_B（原寫死 ×0.8／0.85）。以 12 月 4 日收盤計加權目標價 33,772.98 → 33,665.92，放空不變；同版修正（2026-12-07 獨立核對，規格 3a）：期間股利 dps_tgt 由現金流量表 2026-03 期實付 45,309 百萬日圓（跨兩年度）÷ 股數（約 418 日圓）改為 FY2025 年度股利 505 日圓（中間 129＋期末 376）× 2026-03-31 流通股數 108,462,025 ÷ 股數（約 505 日圓）。同版修正後以 12 月 4 日收盤計加權目標價 33,665.92 → 33,622.30，放空不變', short='非營業投資改投資有価証券、Excel 開檔修正（Gemini G-A01 第 08 批）'))
 # ---------------- v0.4（2026-12-25）：算力線個股檢查修正——同業前瞻本益比改用共用表「未來 12 個月共識 EPS」（錨點＝2026-11-20 收盤 ÷ EPS；每週換價照 px_inputs.json 滾動）----------------
-V08_NOTE = '算力線個股檢查修正。(1) 上游換成設備市場 v0.2 與 2029 年保守顆數係數 0.512；(2) 同業東京威力科創、Advantest 改用財報後的未來 12 個月共識 EPS（原用 2026 年度或上修前的值），中位數 21.5 → 17.3 倍，Kokusai、Lasertec、東京精密查不到財報後共識、沿用舊值並註明；(3) 第四季營收對第三季 +10% → +21.7%（公司三年最低；出貨比營收多 44.7、合約負債 50.0 → 79.6 佐證）；(4) 毛利率、銷管費迴歸以 FY2026 錨點校正（毛利率約 −1.9 個百分點、銷管費約 −3.5 十億日圓）；(5) 資本支出占營收 10.1% → 約 6.0%（公司計畫約 33）；(6) 十年平均淨利率改用 Hist 頁實際值約 24.6%（原誤寫未找到、以 FY2029 × 0.8 代替）；(7) 新增敏感度開關 ai_alt（基準情境 AI 裝置改跟本庫設備市場先進封裝走）與出貨、合約負債核對列。以 12 月 23 日收盤計加權目標價 31,973 → 27,323，放空不變'
+V08_NOTE = '算力線個股檢查修正。(1) 上游換成設備市場 v0.2 與 2029 年保守顆數係數 0.512；(2) 同業東京威力科創、Advantest 改用財報後的未來 12 個月共識 EPS（原用 2026 年度或上修前的值），中位數 21.5 → 17.3 倍，Kokusai、Lasertec、東京精密查不到財報後共識、沿用舊值並註明；(3) 第四季營收對第三季 +10% → +21.7%（公司三年最低；出貨比營收多 44.7、合約負債 50.0 → 79.6 佐證）；(4) 毛利率、銷管費迴歸以 FY2026 錨點校正（毛利率約 −1.9 個百分點、銷管費約 −3.5 十億日圓）；(5) 資本支出占營收 10.1% → 約 6.0%（公司計畫約 33）；(6) 十年平均淨利率改用 Hist 頁實際值約 24.6%（原誤寫未找到、以 FY2029 × 0.8 代替）；(7) 基準情境的 AI 裝置 FY2028 起取兩種推法各半（ai_alt＝0.5，Assumed：產能增量推導與本庫設備市場的先進封裝設備），新增出貨、合約負債核對列；(8) 保守情境 FY2028 起計入美國出口管制法案：中國營收（占 31%）折損 40%（20–60%，Assumed；法案待總統簽署，適用機台與寬限期沒有查證到條文），樂觀與基準不計入；(9) 同業法的目標時點由股價日＋12 個月自動算。以 12 月 23 日收盤計加權目標價 31,973 → 27,171，放空不變'
 V08_PEERS = {'8035.T': (8309.0, 479.474, 'Yahoo Finance，2026 年 11 月 17 日，財報後；本年度與下年度按剩餘月數加權'), '6857.T': (24255.0, 1289.194, 'Yahoo Finance，2026 年 11 月 17 日，財報後；本年度與下年度按剩餘月數加權')}   # 代號 -> (11-20 收盤, 未來 12 個月 EPS, 出處)
 V08_STALE = {'6920.T': 'EPS 約 1,118 日圓（stockanalysis，2026 年 10 月 23 日，早於 10 月 30 日財報）；沒查到財報後共識', '6525.T': 'EPS 約 280.5 日圓（stockanalysis，2026 年 10 月 2 日，早於 11 月 9 日財報）；沒查到財報後共識', '7729.T': 'EPS 約 841.9 日圓（stockanalysis，2026 年 9 月 29 日，早於 11 月 4 日財報）；沒查到財報後共識'}   # 查不到財報後共識，維持舊 EPS
 def _v08_peers(wb):
@@ -1446,5 +1459,8 @@ def _v08_peers(wb):
     return f"v0.4：同業 EPS 換共用表 {len(V08_PEERS)} 家，沿用舊值 {len(V08_STALE)} 家"
 print(_v08_peers(wb))
 print(_vn.apply(wb, prev='v0.3.8', ver='v0.4', built='2026-12-25', note=V08_NOTE, short='同業倍數換財報後共識；第四季、毛利率、資本支出、十年淨利率依公司數字修正'))
+for _r in range(4, wb["In"].max_row + 1):   # 目標時點與權重的顯示格式
+    if wb["In"].cell(_r, 1).value in ("px_d", "tgt_d"): wb["In"].cell(_r, 5).number_format = "yyyy-mm-dd"
+    elif wb["In"].cell(_r, 1).value in ("ntm_a", "ntm_b", "ntm_c", "cn_sh", "cn_cutC", "cn_cutAB"): wb["In"].cell(_r, 5).number_format = "0.0%"
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "disco")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

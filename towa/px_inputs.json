@@ -195,6 +195,12 @@
      "anchor_close": 54.709999
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E169",
+   "kind": "datefn",
+   "symbol": "6315.T"
   }
  ]
 }

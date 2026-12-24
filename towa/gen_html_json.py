@@ -163,6 +163,8 @@ SPEC = {
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta", "beta_u", "beta_u_med", "beta_du", "beta_de", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]],
+    ["目標時點與每股盈餘的年度權重（由股價日自動算）", ["px_d", "tgt_d", "ntm_a", "ntm_b", "ntm_c"]],
+    ["中國營收與出口管制法案（折損只進保守情境）", ["cn_sh", "cn_cutC", "cn_cutAB"]],
     ["目標價規則、情境權重與收斂期", ["tp_w_dcf", "tp_wA", "tp_wB", "tp_wC", "tp_g", "nim10"]]]]],
  "blocks_to": {},
  "main": {

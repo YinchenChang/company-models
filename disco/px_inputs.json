@@ -175,6 +175,20 @@
    "symbol": "6525.T",
    "anchor": 17.46,
    "anchor_close": 4897.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E173",
+   "kind": "datefn",
+   "symbol": "6146.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H123",
+   "kind": "note",
+   "symbol": "6146.T",
+   "anchor": 41350.0,
+   "anchor_close": 41350.0
   }
  ]
 }
