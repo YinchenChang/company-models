@@ -2696,143 +2696,143 @@
    "ticker": "NET",
    "status": "ok",
    "html": {
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.html",
-    "name": "20261203_Cloudflare個股模型_v0.3.html",
-    "date": "20261203",
-    "version": "v0.3",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.html",
+    "name": "20261224_Cloudflare個股模型_v0.4.html",
+    "date": "20261224",
+    "version": "v0.4",
     "title": "Cloudflare個股模型"
    },
-   "xlsx": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.3",
+   "xlsx": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
+   "date": "2026-12-24",
+   "version": "v0.4",
    "title": "Cloudflare個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 395.369995,
     "cell": "Val!B15",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "現價（2026-12-23 收盤）",
     "date": "2026-12-23"
    },
    "ccy": "USD",
    "dcf": {
-    "value": 2.7104299270277,
+    "value": 15.6402857299686,
     "cell": "Val!B17",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 337.974737597457,
+    "value": 363.118908962568,
     "cell": "Val!B18",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 170.342583762242,
+    "value": 189.379597346268,
     "cell": "Val!B16",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.569156521950427,
+    "value": -0.521006652651352,
     "cell": "Val!B20",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "加權目標價上檔空間"
    },
    "rating": {
     "value": "強力放空",
     "cell": "Val!B24",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "強力放空",
     "cell": "Val!B28",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 4746.58677631122,
+     "value": 8871.91770719382,
      "cell": "Val!B25",
-     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
      "label": "入不敷出判定用（收支關卡：FY2027–FY2031 自由現金流扣股利合計，情境 B）"
     },
     "abc": {
      "values": [
-      5446.71466150256,
-      4746.58677631122,
-      3329.01089092383
+      9810.06227771785,
+      8871.91770719382,
+      7262.08354329881
      ],
      "cells": [
       "Val!B26",
       "Val!C26",
       "Val!D26"
      ],
-     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
      "label": "收支關卡 A／B／C（FY2027–FY2031 自由現金流扣股利合計，US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
      "label": "入不敷出判定"
     }
    },
    "scen": {
     "values": [
-     177.373063369906,
-     170.056188136468,
-     163.884895406127
+     199.718207798972,
+     190.311023865506,
+     177.178133855089
     ],
     "cells": [
      "Val!B29",
      "Val!C29",
      "Val!D29"
     ],
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 35.0846060204343,
+    "value": 56.9933781083387,
     "cell": "Val!B32",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     47.5123928023859,
-     36.8387074538276,
-     19.148616371696
+     73.1702050574928,
+     58.7322904556273,
+     37.3387264646076
     ],
     "cells": [
      "Val!B33",
      "Val!C33",
      "Val!D33"
     ],
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "情境 DCF（股票薪酬加回）目標價 A／B／C"
    },
    "sbc_note": null,
    "ai_net": {
     "values": [
-     3279.41466755713,
-     1498.88734614525,
-     -467.709632675182
+     3860.85002880915,
+     1766.38070597505,
+     -545.229923849914
     ],
     "cells": [
-     "PL_A!K49",
-     "PL!K49",
-     "PL_C!K49"
+     "PL_A!K51",
+     "PL!K51",
+     "PL_C!K51"
     ],
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
-    "cell": "In!A83",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "cell": "In!A84",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_q4（Derived）：FY2026 Q4 股票薪酬（現金流量表口徑）占營收｜%｜Derived｜Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）（網址見模型） 調節項股票薪酬（含雇主稅）174.103÷782.513 減雇主稅占營收 ptax（G14 口徑）；Q3 含重組相關股票薪酬 36.1 於"
    },
