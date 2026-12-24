@@ -2,7 +2,7 @@
  "folder": "physical_ai/hota",
  "own_symbol": "1536.TW",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；拓普、Schaeffler 三列為 2026-12-25 手動補上",
  "items": [
   {
    "sheet": "In",
@@ -193,6 +193,66 @@
    "symbol": "2049.TW",
    "anchor": 242.5,
    "anchor_close": 242.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E119",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "601689.SS",
+     "anchor_close": 48.110001,
+     "text": "48.110001"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H119",
+   "kind": "note",
+   "symbol": "601689.SS",
+   "anchor": 48.110001,
+   "anchor_close": 48.110001
+  },
+  {
+   "sheet": "In",
+   "cell": "E120",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "601689.SS",
+     "anchor_close": 48.110001,
+     "text": "48.110001"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H120",
+   "kind": "note",
+   "symbol": "601689.SS",
+   "anchor": 48.110001,
+   "anchor_close": 48.110001
+  },
+  {
+   "sheet": "In",
+   "cell": "E121",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SHA0.DE",
+     "anchor_close": 4.83,
+     "text": "4.83"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H121",
+   "kind": "note",
+   "symbol": "SHA0.DE",
+   "anchor": 4.83,
+   "anchor_close": 4.83
   }
  ]
 }

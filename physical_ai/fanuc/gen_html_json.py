@@ -131,7 +131,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "DCF 三情境彙總（十億日圓；每股為円）", "head": ["@Val!A11", "@Val!B11", "@Val!C11", "@Val!D11", "@Val!E11"],
      "rowgen": {"sheet": "Val", "rows": "12-16", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", "n0"],
                 "row_fmt": {"13": {c: "p1" for c in "BCD"}, "15": {c: "n0" for c in "BCD"}, "16": {c: "n0" for c in "BCDE"}}}},
-    {"type": "table", "collapse": True, "summary": "展開：Comparable 三情境（目標時點 NTM EPS × 同業本益比中位數）", "head": ["@Val!A18", "@Val!B18", "@Val!C18", "@Val!D18", "@Val!E18"],
+    {"type": "table", "collapse": True, "summary": "展開：Comparable 三情境（FY2027 EPS × 同業本益比中位數）", "head": ["@Val!A18", "@Val!B18", "@Val!C18", "@Val!D18", "@Val!E18"],
      "rowgen": {"sheet": "Val", "rows": "19-21", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", "n1"]}},
     {"type": "table", "collapse": True, "summary": "展開：同業本益比（現價日收盤；倍數按收盤比例換算）", "head": ["@Val!A39", "@Val!B39", "@Val!C39", "@Val!D39", "@Val!E39"],
      "rowgen": {"sheet": "Val", "rows": "40-47", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "", "n1", "n2", "tag"]}},
@@ -211,7 +211,7 @@ drivers = {"id": "drivers", "title": "驅動因子：訂單 → 部門營收 →
                 "row_fmt": {**{str(B[k]): {c: "n2" for c in "CDEFGHIJK"} for k in ("bb_fa",)},
                             **{str(B["bb_fa"] + i): {c: "n2" for c in "CDEFGHIJK"} for i in (1, 2)},
                             str(B["g"]): {c: "sp1" for c in "CDEFGHIJK"}, str(B["chk"]): {c: "n3" for c in "CDEFGHIJK"}}}},
-    {"type": "table", "caption": "@In!A85", "head": ["@In!B86", "@In!D86", "@In!E86", "@In!F86"],
+    {"type": "table", "caption": f"@In!A{scn0 - 2}", "head": [f"@In!{c}{scn0 - 1}" for c in "BDEF"],
      "rows": [[f"@In!B{r}", f"@In!D{r}|p1", f"@In!E{r}|p1", f"@In!F{r}|p1"] for r in range(scn0, IN.max_row + 1) if IN.cell(r, 2).value]},
     {"type": "h3", "text": "一、FY2026 下半（部門營收與訂單）"},
     in_table(rng(rB, rC), "@In!A" + str(rB)),
@@ -223,7 +223,7 @@ drivers = {"id": "drivers", "title": "驅動因子：訂單 → 部門營收 →
     in_table(fixed(rD, rE), "固定輸入（無敏感度區間）", True, "展開：損益固定輸入"),
     {"type": "h3", "text": "四、全公司（折現率與估值）"},
     in_table(rng(rE, IN.max_row), "@In!A" + str(rE)),
-    in_table(fixed(rE, find("In", "scw_C")) + fixed(4, rB), "固定輸入（價格、股數、日期、折現率與權重）", True, "展開：全公司固定輸入")]}
+    in_table(fixed(rE, find("In", "eq_run")) + fixed(4, rB), "固定輸入（價格、股數、日期、折現率與權重）", True, "展開：全公司固定輸入")]}
 
 recon = {"id": "recon", "title": "對帳：公司指引與線層級變數", "blocks": [
     {"type": "note", "parts": ["@Recon!A1"]},
@@ -239,7 +239,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["版本與日期", "@README!A1"], ["build_id", "@Sens!D2"],
                              ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"]]},
     {"type": "h3", "text": "限制與協調檔"},
-    {"type": "list", "items": [rd("限制"), rd("協調檔"), "@In!I70", rd("可證偽指標")]},
+    {"type": "list", "items": [rd("限制"), rd("協調檔"), f"@In!I{find('In', 'beta')}", rd("可證偽指標")]},
     {"type": "table", "caption": "風險登錄", "head": ["@Risk!A3", "@Risk!B3", "@Risk!C3", "@Risk!D3"],
      "rowgen": {"sheet": "Risk", "rows": f"4-{wb['Risk'].max_row}", "cols": ["A", "B", "C", "D"]}},
     {"type": "note", "parts": ["來源全文與網址見 xlsx「Sources」頁（本頁自含、不放外部網址）。"]},

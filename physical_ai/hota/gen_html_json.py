@@ -59,10 +59,10 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（新台幣百萬元）", dd="負債 D（有息借款含融資租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(上限, 無風險利率)＋加減", ronic="RONIC",
-                                       nc="淨現金（負值＝淨負債；推算至 2026-09-30）", dw="負債 ÷（負債＋股權市值）").items()}
+                                       nc="淨現金＋長期投資（負值＝淨負債；推算至 2026-09-30）", dw="負債 ÷（負債＋股權市值）").items()}
 DT = dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日；股權價值為負時以 0 計）",
           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）",
-          stub="＋Stub 期 FCFF（FY2026 FCFF × Stub 比例）", nci="− 非控制權益（帳面值）", ncash="＋淨現金（負值＝淨負債；推算至 2026-09-30）")
+          stub="＋Stub 期 FCFF（FY2026 FCFF × Stub 比例）", nci="− 非控制權益（帳面值）", ncash="＋淨現金＋長期投資（負值＝淨負債；推算至 2026-09-30）")
 DBR = {k: find(D, t, DB) for k, t in DT.items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
 def dsc(k):
@@ -119,8 +119,8 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：FY2030 毛利率（情境 B ", iv("gm_fy30_B", "p0"), "）、汽車傳動零件 FY2027 年增（", iv("autg_fy27_B", "p0"), "）、同業股價淨值比中位數（", iv("pb_med", "n2"),
-         " 倍）與 EV／營收中位數（", iv("evs_med", "n2"), " 倍）。"]]},
+        ["承重變數：FY2030 毛利率（情境 B ", iv("gm_fy30_B", "p0"), "）、汽車傳動零件 FY2027 年增（", iv("autg_fy27_B", "p0"), "）、基準情境套用的股價淨值比（", iv("pbm_B", "n2"),
+         " 倍）與 EV／營收（", iv("evsm_B", "n2"), " 倍）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A9"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
@@ -151,13 +151,13 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "DCF 彙總（新台幣百萬元）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n0"), ("pvtv", "n0"), ("ev", "n0"), ("ncash", "n0"), ("nci", "n0"))]},
     {"type": "table", "collapse": True, "summary": "展開：折現率組成、淨負債與股數（淨負債為推算）", "head": ["項目", "數值"],
-     "rows": [[il(k), iv(k, f)] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("kd", "p2"), ("sh_v", "n2"), ("nd_v", "n0"), ("debt_w", "n0"), ("nci_v", "n0"), ("eq_q3", "n0"), ("fcf_q3", "n0"))]
+     "rows": [[il(k), iv(k, f)] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("kd", "p2"), ("sh_v", "n2"), ("nd_v", "n0"), ("debt_w", "n0"), ("nci_v", "n0"), ("ltinv_v", "n0"), ("eq_q3", "n0"), ("fcf_q3", "n0"))]
              + [[f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0"], [f"@DCF!A{DBR['stub']}", f"@DCF!B{DBR['stub']}|n0"]]},
     {"type": "table", "caption": "上檔歸因、倍數與實體 AI 比重", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pbx", "n2"), ("pbr", "n2"), ("evr", "n2"), ("nde", "n2"), ("e27", "n2"),
                                                             ("op30", "p1"), ("wk", ""), ("pai", "p1"), ("pai30", "p1"), ("paiv", "p1"), ("aut", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：同業股價淨值比、EV／營收與中位數（資料商；換算至股價基準日）", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pb_shh", "pb_zdl", "pb_nxt", "pb_hiwin", "pb_tuopu", "pb_med", "evs_shh", "evs_zdl", "evs_nxt", "evs_hiwin", "evs_tuopu", "evs_sha", "evs_med", "pb_self", "evs_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pb_shh", "pb_zdl", "pb_nxt", "pb_hiwin", "pb_tuopu", "pb_med", "evs_shh", "evs_zdl", "evs_nxt", "evs_hiwin", "evs_tuopu", "evs_sha", "evs_med", "evs_auto", "pbm_A", "pbm_B", "pbm_C", "evsm_A", "evsm_B", "evsm_C", "pb_self", "evs_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與評等規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_pb", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -217,7 +217,7 @@ drivers = {"id": "drivers", "title": "驅動因子：汽車傳動零件、其他
     {"type": "h3", "text": "二、機器人減速機（命題子列）"},
     ptab("有敏感度區間的參數", (("rshr_B", "p1"), ("rbt_on", "n0"))),
     {"type": "h3", "text": "三、利潤結構與全公司（現金流、資產負債、折現、同業倍數）"},
-    ptab("有敏感度區間的參數", (("gm_fy27_B", "p1"), ("gm_fy30_B", "p1"), ("gm_adj", "p1"), ("opx_r", "p1"), ("nonop_x", "n0"), ("tax_w", "p1"), ("payout", "p0"), ("da_est", "n0"), ("cx_est", "n0"),
+    ptab("有敏感度區間的參數", (("gm_fy27_B", "p1"), ("gm_fy30_B", "p1"), ("gm_adj", "p1"), ("opx_fy27", "p1"), ("opx_r", "p1"), ("opx_opt", "p1"), ("rbt_ramp", "p0"), ("nonop_x", "n0"), ("tax_w", "p1"), ("payout", "p0"), ("da_est", "n0"), ("cx_est", "n0"),
                              ("da_k", "n3"), ("fc_cx", "p1"), ("fc_cx_lt", "p1"), ("fc_wc", "p0"), ("fcf_q3", "n0"), ("beta", "n3"), ("erp", "p1"), ("kd", "p2"),
                              ("g_adj", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("w_pb", "p0"), ("pb_med", "n2"), ("evs_med", "n2"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、資產負債、股數）", "head": ["@In!B3", "@In!E3", "@In!G3"],
@@ -246,7 +246,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "和大工業 Hota Industrial", "ticker": "1536.TW", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "本業（北美電動車傳動齒輪）能否把毛利率拉回、在高負債下撐過虧損期，支撐現價；人形機器人減速機（實體 AI）對結論有多重要",
+       "question": "本業（燃油車與電動車的傳動齒輪）能否把毛利率拉回、在高負債下撐過虧損期，支撐現價；人形機器人減速機（實體 AI）對結論有多重要",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：電動車新專案放量、毛利率回到過去高點）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：需求轉弱、毛利率停在低檔）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}

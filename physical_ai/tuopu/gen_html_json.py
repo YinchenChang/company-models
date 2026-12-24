@@ -33,9 +33,9 @@ PR = {}
 for s, nm in (("A", "情境 A（樂觀）"), ("B", "情境 B（基準）"), ("C", "情境 C（保守）")):
     h = find(P, nm); pre = "" if s == "B" else f"（情境 {s}）"
     lab = lambda t, h=h, pre=pre: find(P, t + pre, h)
-    PR[s] = dict(hdr=h + 1, auto=lab("汽車零部件營收（歷史含未揭露的機器人）"), hum=lab("機器人（人形）致動器營收"), rev=lab("營收（合併）"),
-                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用及其他營業損益淨額"),
-                 op=lab("營業利益（資料商口徑）"), opm=lab("營業利益率"),
+    PR[s] = dict(hdr=h + 1, auto=lab("汽車零部件營收（歷史含機器人）"), hum=lab("機器人（人形）致動器營收"), rev=lab("營收（合併）"),
+                 yoy=lab("營收年增率"), cogs=lab("營業成本"), gp=lab("毛利"), gm=lab("毛利率"), opex=lab("營業費用及其他營業損益淨額（預測期含減值）"),
+                 op=lab("營業利益（歷史為資料商口徑；預測期已扣減值）"), opm=lab("營業利益率"),
                  nonop=lab("其他收入淨額（業外：利息、投資收益等）"), pbt=lab("稅前利益"), tax=lab("所得稅"), nit=lab("稅後淨利（含少數股東）"),
                  nci=lab("少數股東損益"), ni=lab("歸屬母公司淨利"), nim=lab("淨利率"), niy=lab("淨利年增率"), sh=lab("股數（百萬股）"), eps=lab("EPS（元）"),
                  da=lab("折舊攤銷"), cx=lab("資本支出"), fcff=lab("FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加）"), gate=lab("FCFF 扣股利（收支）"))
@@ -50,7 +50,7 @@ TR = {k: find(TH, t, TB) for k, t in dict(hum="機器人（人形）致動器營
                                        ship="全球人形出貨（線 4 × 出貨倍數，千台）", cont="每台致動器內容（美元）", pool="全球人形致動器市場（百萬元人民幣）").items()}
 THDR = 3
 
-VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2027 EPS（模型）", cmpu3="Comparable 未調整（同業 P/E × FY2027 EPS）",
+VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後", eps27="FY2028 EPS（模型；目標時點的前瞻 12 個月）", cmpu3="Comparable 未調整（同業 P/E × FY2028 EPS）",
                                        cmp3="Comparable（× 相對倍數係數）", wt="情境目標價：DCF × w ＋ Comparable ×（1 − w）", w="情境權重",
                                        ev="企業價值 EV（百萬元）", tvs="終值占 EV",
                                        dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權；同業 P/E × 相對倍數係數）", cmpu="Comparable 未調整（情境加權）",
@@ -59,7 +59,7 @@ VR = {k: find(V, t) for k, t in dict(dcf3="DCF 情境價值推到 12 個月後",
                                        gb="入不敷出判定用（情境 B 合計）", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界（百分點）", upb="升一級所需目標價（上一級邊界）",
                                        a1="DCF 貢獻＝w ×（DCF − 現價）÷ 現價", a2="未調整 Comparable 貢獻＝(1 − w) ×（未調整 − 現價）÷ 現價", a3="相對倍數調整貢獻",
                                        relnow="本公司現行前瞻倍數 ÷ 同業中位數（資料商 NTM 口徑）", relreq="支持現價所需的相對倍數係數（DCF 不變）",
-                                       relflip="評等升一級所需的相對倍數係數", pei="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS",
+                                       relflip="評等升一級所需的相對倍數係數", pei="隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2028 EPS",
                                        ke="股權成本 ke＝rf＋β ×（ERP＋CRP）", kd="稅後債務成本", wacc="WACC", g="永續成長率 g", ronic="RONIC",
                                        tm="模型折現期間（評價日→目標時點，年）", th="持有期間（股價基準日→目標時點，年；上檔空間不是年化報酬）").items()}
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
@@ -110,7 +110,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
      "total": pl("rev", c1="F"),
      "bars": [{"name": [f"@PL!A{B[k]}"], "y": pl(k, c1="F"), "color": c} for k, c in (("auto", "#0b7a80"), ("hum", "#c29a2b"))],
      "lines": [{"name": [f"@PL!A{B['gm']}"], "y": pl("gm", c1="F"), "axis": "r", "color": "#3b3838", "labels": True}],
-     "caption": "堆疊＝汽車零部件與人形致動器（合計等於合併營收；公司未揭露機器人營收，歷史全數計入汽車零部件）；折線＝毛利率（右軸）。FY2026 為一至九月實績加第四季假設；歷史見損益節。"},
+     "caption": "堆疊＝汽車零部件與人形致動器（合計等於合併營收；機器人營收規模很小，歷史併入汽車零部件）；折線＝毛利率（右軸）。FY2026 為一至九月實績加第四季假設；歷史見損益節。"},
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A2",
@@ -166,7 +166,7 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "bars": [{"name": ["情境 ", s, "：合併營收"], "y": pl("rev", s), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['opm']}", "（情境 B）"], "y": pl("opm"), "axis": "r", "color": "#3b3838", "labels": True}],
      "caption": "三組長條＝三情境合併營收；折線＝情境 B 營業利益率（右軸）。歷史與 FY2026 三情境相同，分化從 FY2027 開始。"},
-    {"type": "note", "parts": ["會計口徑：以 GAAP（中國會計準則）財報為基礎的資料商標準化損益，未做 Non-GAAP 調整，非公司財報逐項轉錄：營業利益與稅前利益含近似處理，所得稅為稅前利益減淨利的近似值；營業費用及其他營業損益淨額＝毛利減營業利益，含銷管研、稅金及附加、減值與其他收益。公司未揭露機器人營收，歷史全數計入汽車零部件。"]},
+    {"type": "note", "parts": ["會計口徑：以 GAAP（中國會計準則）財報為基礎的資料商標準化損益，未做 Non-GAAP 調整，非公司財報逐項轉錄：營業利益與稅前利益含近似處理，所得稅為稅前利益減淨利的近似值；營業費用及其他營業損益淨額＝毛利減營業利益，含銷管研、稅金及附加與其他收益，預測期另含減值（歷史的減值在業外）。機器人營收規模很小，歷史併入汽車零部件。"]},
     {"type": "table", "caption": "標準損益表（資料商標準化口徑；百萬元，EPS 為元）：FY2023–FY2025 實績、FY2026 一至九月實績加第四季假設、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [prow("rev", "n1"), prow("yoy", "p1"), prow("cogs", "n1"), prow("gp", "n1"), prow("gm", "p1"), prow("opex", "n1"),
@@ -190,7 +190,7 @@ drivers = {"id": "drivers", "title": "驅動因子：汽車本業年增、毛利
      "total": f"@PL!F{B['rev']}:L{B['rev']}",
      "bars": [{"name": [f"@Thesis!A{TR[k]}"], "y": f"@Thesis!E{TR[k]}:K{TR[k]}", "color": c} for k, c in (("auto", "#0b7a80"), ("hum", "#c29a2b"))],
      "lines": [{"name": [f"@Thesis!A{TR['humsh']}"], "y": f"@Thesis!E{TR['humsh']}:K{TR['humsh']}", "axis": "r", "color": "#3b3838", "labels": True}],
-     "caption": "堆疊＝汽車零部件與人形致動器；折線＝人形占合併營收（右軸）。機器人營收公司未揭露，FY2026 為假設值。"},
+     "caption": "堆疊＝汽車零部件與人形致動器；折線＝人形占合併營收（右軸）。機器人營收上半年為公司揭露，FY2026 全年為推估。"},
     {"type": "note", "parts": ["@Thesis!A1"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@In!B{r}", f"@In!D{r}|p1", f"@In!E{r}|p1", f"@In!F{r}|p1"] for r in range(SCN + 1, SCN + 4)]},

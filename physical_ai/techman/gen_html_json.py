@@ -24,8 +24,8 @@ def find(ws, label, start=1, col=1, exact=True):
 VX = {k: find(V, l, exact=False) for k, l in dict(
     px="現價（元）", pxd="股價基準日", ke="股權成本", kdat="稅後債務成本", wacc="加權平均資金成本", ronic="新投資報酬率", g="永續成長率", w="情境權重",
     pv="明確期 FCFF 現值合計", pvtv="終值現值", ev="企業價值 EV", fin="＋金融資產 × 計入比例", stub="＋Stub", tvsh="終值現值占 EV", flag="標示：EV", finsh="金融資產占股權價值",
-    c_ni="核心稅後營業利益 FY2027", c_rev="營收 FY2027", up="上檔空間（加權目標價", rate="估值評等", gate="收支關卡（FY2026", gateB="入不敷出判定用", rec="投資建議", dist="距最近級距邊界",
-    a_dcf="上檔空間歸因：DCF", a_cu="上檔空間歸因：未調整", a_rel="上檔空間歸因：相對倍數", finps="每股金融資產", finpx="金融資產 ÷ 市值", ev_now="現價隱含核心 EV（市值", evs_now="現價隱含核心 EV ÷ 近四季營收",
+    c_ni="核心稅後營業利益 FY2028", c_rev="營收 FY2028", up="上檔空間（加權目標價", rate="估值評等", gate="收支關卡（FY2026", gateB="入不敷出判定用", rec="投資建議", dist="距最近級距邊界",
+    a_dcf="上檔空間歸因：DCF", a_cu="上檔空間歸因：未調整", a_rel="上檔空間歸因：相對倍數", finps="每股金融資產", finpx="金融資產 ÷ 市值", ev_now="現價隱含核心 EV（市值", evs_now="現價隱含核心 EV ÷ FY2027 營收",
     evs_rel="現價隱含倍數 ÷ 越疆倍數", pe_now="現價 ÷ FY2027 EPS", pe_core="現價隱含核心 EV ÷ FY2027 核心", pai="實體 AI 相關營收占比", newsh="新品（命題二）占 FY2030 營收", om="FY2032 營業利益率", cagr="營收年複合成長").items()}
 VX["gatej"] = find(V, "入不敷出判定")
 v = lambda k, f="", col="C": f"@Val!{col}{VX[k]}" + (f"|{f}" if f else "")
@@ -52,7 +52,7 @@ srow = lambda name: find(S, name, SE0)
 se = lambda name, f="sp1": f"@Sens!E{srow(name)}|{f}"
 RV0 = find(RC, "主導變數")
 RCx = {k: find(RC, l, exact=False) for k, l in dict(g26="FY2026 營收年增", q4="4Q26 營收年增", gm="毛利率（基準）", cagr="全球協作裝機 2026–2032", rcagr="營收年複合成長 FY2026–FY2032", om="OMRON 集團占營收",
-                                                     evs="現價隱含核心 EV ÷ 近四季營收", dk="FY2025→FY2026E", nf1="市場共識目標價與共識 EPS：未找到", nf2="達明年出貨台數").items()}
+                                                     evs="現價隱含核心 EV ÷ FY2027 營收", dk="FY2025→FY2026E", nf1="市場共識目標價與共識 EPS：未找到", nf2="達明年出貨台數").items()}
 hr = {k: find(H, l, col=2) for k, l in dict(rev="營業收入", arm="商品銷售（機器人手臂）", sol="自動化整合方案", oth="其他").items()}
 hchk = find(H, "檢查：產品線合計 − 營業收入", exact=False)
 SCN = [{"key": "A", "name": "情境 A（樂觀）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守）"}]
@@ -86,7 +86,7 @@ GROUPS = [("一、協作手臂與新品（命題模組）", ["grow_q4", "opexq_a
           ("二、損益：毛利率、營業費用、業外與稅", ["gm_base", "gmadj_A", "gmadj_B", "gmadj_C", "elas_A", "elas_B", "elas_C", "int_yield", "oth_nonop", "tax_r", "tax_lt", "payout"]),
           ("三、全公司：股數、折現率、現金流與估值規則", ["px", "px_date", "tp_date", "val_yrs", "hold_yrs", "sh_issued", "sh_esop", "sh_dil", "sh_v", "rf", "erp", "crp", "blume_a", "beta_own", "beta_peer", "beta", "kd",
                                          "wacc_adj", "g_cap", "g_tv", "ronic_sp", "fin_v", "fin_k", "debt_v", "fc_da", "fc_cx", "fc_wc", "t_tgt", "dps_tgt",
-                                         "pe_fanuc", "pe_yask", "pe_hiwin", "pe_inov", "pe_estun", "pe_peer", "evs_dobot", "evs_doosan", "evs_peer", "w_evs", "rel_k", "dcf_w", "w_A", "w_B", "w_C"])]
+                                         "pe_fanuc", "pe_yask", "pe_hiwin", "pe_inov", "pe_estun", "pe_peer", "evs_dobot", "evs_doosan", "evs_peer", "w_evs", "rel_k", "dcf_w", "w_A", "w_B", "w_C", "evs_ttm", "evs_fy"])]
 allk = [k for _, ks in GROUPS for k in ks]
 missing = [k for k, r in inr.items() if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", str(k)) and r < SCN0 and k not in allk]
 assert not missing and len(allk) == len(set(allk)), (missing, [k for k in allk if allk.count(k) > 1])
@@ -119,7 +119,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
         ["估值評等", v("rate"), "：上檔空間 ", v("up", "sp1"), "，距最近級距邊界 ", v("dist", "n1"), " 個百分點；現金流折現貢獻 ", v("a_dcf", "sp1"), "、同業比較貢獻 ", v("a_cu", "sp1"), "。"],
-        ["金融資產是價值的大宗：每股金融資產 ", v("finps", "n1"), " 元，占市值 ", v("finpx", "p0"), "；現價隱含的核心業務企業價值是近四季營收的 ", v("evs_now", "n1"), " 倍（越疆 ", iv("evs_dobot", "n1"),
+        ["金融資產是價值的大宗：每股金融資產 ", v("finps", "n1"), " 元，占市值 ", v("finpx", "p0"), "；現價隱含的核心業務企業價值是 FY2027 營收的 ", v("evs_now", "n1"), " 倍（越疆 ", iv("evs_dobot", "n1"),
          " 倍）、FY2027 核心稅後營業利益的 ", v("pe_core", "n0"), " 倍。"],
         ["利益率能否擴張取決於營業費用彈性：情境 B 的 FY2032 營業利益率 ", v("om", "p1", "D"), "（情境 A ", v("om", "p1", "C"), "、情境 C ", v("om", "p1", "E"), "）；彈性取低值時加權目標價相對基準 ",
          se("營業費用彈性（情境 B）（低）"), "，取高值 ", se("營業費用彈性（情境 B）（高）"), "。"],
@@ -131,10 +131,10 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
 
 valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "compare", "title": "現價隱含的核心業務倍數與本模型上檔空間歸因（台股模型網站不公開本檔目標價，也不列賣方目標價；現價見頁首橫幅）",
-     "groups": [{"name": "核心業務企業價值 ÷ 近四季營收（倍）", "fmt": "n2", "items": [{"name": "達明（現價隱含，扣除金融資產）", "v": v("evs_now")},
+     "groups": [{"name": "核心業務企業價值 ÷ FY2027 營收（倍）", "fmt": "n2", "items": [{"name": "達明（現價隱含，扣除金融資產）", "v": v("evs_now")},
                                                                        {"name": [il("evs_dobot")], "v": iv("evs_dobot"), "ref": True}]},
                 {"name": "本模型：上檔空間與歸因", "fmt": "sp1", "items": [{"name": "加權上檔空間", "v": v("up")}, {"name": "現金流折現貢獻", "v": v("a_dcf")}, {"name": "同業比較貢獻", "v": v("a_cu")}]}],
-     "caption": "左組：以現價扣除金融資產後的核心業務企業價值，對近四季營收的倍數，與協作純同業越疆並列（灰色＝同業）。右組：加權上檔空間，及現金流折現與同業比較兩段貢獻（相對倍數未調整，合計等於上檔空間）。"},
+     "caption": "左組：以現價扣除金融資產後的核心業務企業價值，對 FY2027 營收的倍數，與協作純同業越疆並列（灰色＝同業）。右組：加權上檔空間，及現金流折現與同業比較兩段貢獻（相對倍數未調整，合計等於上檔空間）。"},
     {"type": "note", "parts": ["現金流折現與同業比較各占一半，三情境權重 ", v("w", "p0", "C"), "／", v("w", "p0", "D"), "／", v("w", "p0", "E"),
                                "；投資建議依加權上檔空間的五級規則判定，並經收支關卡檢查。同業比較把核心業務與金融資產分開：核心業務以有獲利工業機器人同業的前瞻本益比、與協作純同業的企業價值對營收倍數兩法加權，金融資產以帳面計。",
                                "市場共識目標價：未找到（本頁亦不列賣方目標價）。"]},
@@ -149,7 +149,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
         [vl(k), f"@Val!C{VX[k]}:E{VX[k]}|{f}"] for k, f in (("pv", "n0"), ("pvtv", "n0"), ("ev", "n0"), ("fin", "n0"), ("tvsh", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：其他調整項、標示與情境權重", "grid": True, "head": ["項目", "情境 A", "情境 B", "情境 C"], "rows": [
         [vl(k), f"@Val!C{VX[k]}:E{VX[k]}|{f}"] for k, f in (("stub", "n0"), ("flag", ""), ("w", "p0"), ("gate", "n0"), ("cagr", "p1"), ("om", "p1"), ("newsh", "p1"))]},
-    {"type": "h3", "text": "同業比較（FY2027；核心業務兩法）"},
+    {"type": "h3", "text": "同業比較（FY2028；核心業務兩法）"},
     {"type": "table", "grid": True, "head": ["項目", "情境 A", "情境 B", "情境 C"], "rows": [
         [vl("c_ni"), f"@Val!C{VX['c_ni']}:E{VX['c_ni']}|n0"], [vl("c_rev"), f"@Val!C{VX['c_rev']}:E{VX['c_rev']}|n0"],
         [il("pe_peer"), iv("pe_peer", "n2"), "", ""], [il("evs_peer"), iv("evs_peer", "n2"), "", ""], [il("w_evs"), iv("w_evs", "p0"), "", ""], [il("rel_k"), iv("rel_k", "n2"), "", ""]]},
@@ -185,7 +185,7 @@ sens = {"id": "sens", "title": "敏感度", "blocks": sens_blocks}
 revdcf = {"id": "revdcf", "title": "反向檢驗：現價隱含什麼", "blocks": [
     {"type": "note", "parts": ["本模型未建反向現金流折現頁，以整本重算反解代替：一次只動情境 B 的一個主導變數（情境 A、C 不動），求加權目標價等於現價、以及落在升一級與降一級邊界所需的值。「搜尋範圍內無解」表示只動這個變數到不了該門檻。"]},
     {"type": "table", "head": [f"@Recon!{c}{RV0}" for c in "ABCDE"],
-     "rows": [[f"@Recon!A{r}"] + [f"@Recon!{c}{r}|{f}" for c in "BCDE"] for r, f in ((RV0 + 1, "sp1"), (RV0 + 2, "p2"), (RV0 + 3, "n2"))]},
+     "rows": [[f"@Recon!A{r}"] + [f"@Recon!{c}{r}|{f}" for c in "BCDE"] for r, f in ((RV0 + 1, "sp1"), (RV0 + 2, "n1"), (RV0 + 3, "n2"))]},
     {"type": "table", "head": ["對照", "值"], "rows": [
         ["情境 B 現行假設：份額乘單價年變化", iv("dk_B", "sp1")], ["情境 B 現行假設：人形與雙臂新品台數份額", iv("hshare_B", "p2")], ["情境 B 現行假設：營業費用彈性", iv("elas_B", "n2")],
         [vl("evs_now"), v("evs_now", "n2")], [vl("pe_core"), v("pe_core", "n1")]]}]}

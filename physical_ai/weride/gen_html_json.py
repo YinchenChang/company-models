@@ -62,7 +62,7 @@ def nourl(sh, coord, f=""):
     return "（出處含網址，見 xlsx）" if isinstance(v, str) and "http" in v else f"@{sh}!{coord}" + (f"|{f}" if f else "")
 
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（US$M）", dd="負債 D（租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金與投資（2026-09-30）＝流動資金 ＋ 其他投資 × inv_k − 租賃 − 非控制權益").items()}
+                                       nc="淨現金與投資（2026-09-30）＝流動資金 ＋ 其他投資 × inv_k − 租賃 − 非控制權益與類債（賣權負債）").items()}
 DB = find(D, "情境 B（基準）")
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2035 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2035)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）").items()}
@@ -107,8 +107,8 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['dcf']}", vv("dcf", "B", "n2"), ""],
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n2"), ""],
                   [il("px"), iv("px", "n2"), ["股價基準日 ", iv("px_date")]]],
-        "note": ["估值評等", vv("rt"), "，但收支關卡", vv("gj"), "（情境 B 自由現金流，FY2026–FY2030 合計 ", vv("gate", "C", "n0"),
-                 " 百萬美元），投資建議為收支不足。加權值主要來自樂觀情境的 DCF；只看基準情境為 ", vv("tps", "C", "n2"), " 美元。"]}
+        "note": ["估值評等", vv("rt"), "；收支關卡", vv("gj"), "（情境 B 自由現金流，FY2026–FY2030 合計 ", vv("gate", "C", "n0"),
+                 " 百萬美元），投資建議", vv("rec"), "。加權值主要來自樂觀情境的 DCF；只看基準情境為 ", vv("tps", "C", "n2"), " 美元。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "theme", "title": "營收分部堆疊（百萬美元）與滲透率：FY2026–FY2035（情境 B）", "x": f"@PL!F{B['hdr']}:O{B['hdr']}", "fmt": "n0", "fmt_r": "p1", "stack": True, "pad": 1.3,
@@ -164,7 +164,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
 
 RVH = find(RC, "反解目標")
 revdcf = {"id": "revdcf", "title": "反向檢驗：現價隱含什麼（整本重算反解）", "blocks": [
-    {"type": "note", "parts": ["本模型未建反向 DCF 頁；以整本重算的反解代替：單獨調整一個情境 B 的承重驅動，求使加權目標價等於現價（上檔為零）及落在評等邊界所需的值，其他輸入不變。「無解」表示在搜尋區間內達不到：在搜尋區間內達不到所求上檔。"]},
+    {"type": "note", "parts": ["本模型未建反向 DCF 頁；以整本重算的反解代替：單獨調整一個情境 B 的承重驅動，求使加權目標價等於現價（上檔為零）及落在評等邊界所需的值，其他輸入不變。「無解」表示在搜尋區間內，單獨調整這一個情境 B 驅動達不到該邊界。"]},
     {"type": "table", "caption": f"@Recon!A{find(RC, '反解（整本重算', exact=False)}", "head": [f"@Recon!{c}{RVH}" for c in "ABCDE"],
      "rowgen": {"sheet": "Recon", "rows": f"{RVH + 1}-{RC.max_row}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "", "n3", "n2", ""]}}]}
 
@@ -219,7 +219,7 @@ drivers = {"id": "drivers", "title": "驅動因子：車隊 × 每英里經濟 �
     {"type": "h3", "text": "三、全公司（費用、現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("g_anc", "p0"), ("grd_B", "p0"), ("sga_v", "p0"), ("yld", "p1"), ("tax_w", "p0"), ("dil_g", "p1"), ("cx_oth", "n0"), ("fc_wc", "p0"), ("sh_dil", "p0"), ("inv_k", "p0"),
+              (("g_anc", "p0"), ("grd_B", "p0"), ("rd_el", "n2"), ("fix_sh", "p0"), ("om_A", "n3"), ("sga_v", "p0"), ("yld", "p1"), ("tax_w", "p0"), ("dil_g", "p1"), ("cx_oth", "n0"), ("fc_wc", "p0"), ("sh_dil", "p0"), ("inv_k", "p0"),
                ("beta", "n3"), ("erp", "p1"), ("crp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"))]},
     {"type": "table", "collapse": True, "summary": "展開：FY2026 錨點（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("rt26", "n1"), ("rk_q4", "n1"), ("gm26", "p1"), ("rd26", "n1"), ("sga26", "n1"),

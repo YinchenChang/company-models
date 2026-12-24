@@ -57,7 +57,7 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t, exact=False) for k, t in dict(ke="ke（股權成本）", e="股權市值 E", dd="負債 D", kd="稅後 kd", wacc="WACC", g="永續成長率 g", ronic="RONIC", nc="淨現金與投資（2026-09-30）＝").items()}
-DT = dict(pvx="明確期現值合計", tv="終值（FY2032 年底", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）", d12="DCF 情境價值推到目標時點", tvsh="終值占 EV", alt="終值替代法",
+DT = dict(pvx="明確期現值合計", tv="終值（FY2032 年底", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）", d12="DCF 情境價值推到目標時點", tvsh="終值占 EV", alt="終值替代法", mnow="對照：現價隱含的 EV", mtv="對照：模型終值 ÷", altm="對照：終值改用現價隱含倍數",
           stub="＋Stub 期 FCFF")
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
 DBR = {k: find(D, t, DB, exact=False) for k, t in DT.items()}
@@ -82,7 +82,7 @@ sens_blocks = [main_tor("低", lo), main_tor("高", hi),
                {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "kv", "items": [["@Sens!A2", "@Sens!B2|n0"], ["@Sens!C2", "@Sens!D2|n0"], ["@Sens!A4", "@Sens!D4"], ["@Sens!A3", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、β 來源、組合案與終值做法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -100,7 +100,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n0"), ""],
                   [il("px"), iv("px", "n0"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等 ", vv("rt"), "；收支關卡", vv("gj"), "。現金流折現腿含持有股權（每股 ", vv("invps", "B", "n0"), " 日圓）且折現率 ", f"@DCF!B{DK['wacc']}|p1",
-                 " 偏低；同業倍數腿只有 ", vv("cmp", "B", "n0"), " 日圓。距級距邊界 ", vv("dist", "B", "n1"), " 個百分點，目標價達 ", vv("bnd"), " 日圓即升或降一級。ADAS 與工廠自動化只占營收 ", vv("ai1", "B", "p0"), "，評等不由實體 AI 決定。"]}
+                 "；同業倍數腿只有 ", vv("cmp", "B", "n0"), " 日圓。距級距邊界 ", vv("dist", "B", "n1"), " 個百分點，目標價達 ", vv("bnd"), " 日圓即升或降一級。ADAS 與工廠自動化只占營收 ", vv("ai1", "B", "p0"), "，評等不由實體 AI 決定。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
@@ -113,7 +113,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n0"), " 日圓（現金流折現 ", vv("dcf", "B", "n0"), "、同業倍數 ", vv("cmp", "B", "n0"), "），對現價 ", iv("px", "n0"), " 日圓上檔 ", vv("up", "B", "sp1"),
          "，投資建議", vv("rec"), "；資料商彙整的賣方平均目標價 ", iv("cons_tp", "n0"), " 日圓（決算前，只作對照）。"],
-        ["兩法分歧：現金流折現腿含持有股權每股 ", vv("invps", "B", "n0"), " 日圓、終值占企業價值 ", vv("tvb", "B", "p0"), "；同業倍數腿用韓、港、德、中同業中位數 ", iv("pe_med", "n1"),
+        ["兩法分歧：現金流折現腿含持有股權每股 ", vv("invps", "B", "n0"), " 日圓、終值占企業價值 ", vv("tvb", "B", "p0"), "；同業倍數腿用九家（韓、港、德、中、美、日）同業中位數 ", iv("pe_med", "n1"),
          " 倍，電裝現行前瞻本益比是其 ", vv("pe2", "B", "n2"), " 倍。"],
         ["盈利：FY2026 公司見通し營業利益 ", f"@PL!F{B['op']}|n1", " 十億日圓（利益率 ", f"@PL!F{B['opm']}|p1", "），FY2025 實績 ", f"@PL!E{B['op']}|n1",
          "；情境 B FY2030 利益率 ", f"@PL!J{B['opm']}|p1", "，低於公司中期目標。"],
@@ -131,7 +131,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n0"), ("cmp", "n0"), ("tp", "n0"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數的分子為同一日收盤、分母為各同業在本專案模型的次年度每股盈餘（同口徑，不是賣方共識），取用年度 FY2027。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 日圓；同業倍數的分子為同一日收盤、分母為各同業在本專案模型的次年度每股盈餘（同口徑，不是賣方共識），乘上電裝目標時點之後一年的每股盈餘。"]},
     {"type": "table", "caption": "情境目標價（日圓）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
     {"type": "table", "caption": "@Val!A" + str(VR["gate"]), "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3"],
@@ -142,7 +142,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "DCF 彙總（十億日圓；每股為日圓）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n1"), ("eq", "n1"), ("psv", "n0"), ("d12", "n0"), ("tvsh", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
-     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n1"), ("tv", "n1"), ("pvtv", "n1"), ("stub", "n1"), ("alt", "n0"))]
+     "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n1"), ("tv", "n1"), ("pvtv", "n1"), ("stub", "n1"), ("alt", "n0"), ("mnow", "n1"), ("mtv", "n1"), ("altm", "n0"))]
              + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n3"), ("cash_v", "n1"), ("debt_v", "n1"), ("lease_v", "n1"),
                                                      ("inv_v", "n1"), ("inv_k", "n2"), ("eqi_v", "n1"), ("pens_v", "n1"), ("pens_k", "n2"), ("mi_v", "n1"))]
              + [[f"@DCF!A{DK['nc']}", f"@DCF!B{DK['nc']}|n1", "", ""], [f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n1", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n1", "", ""]]},
@@ -150,7 +150,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("pb", "n2"), ("tvb", "p1"),
                                                              ("ncps", "n0"), ("invps", "n0"), ("ai1", "p1"), ("ai2", "p1"), ("ai3", "p1"), ("sme", "p1"), ("sth", "p1"), ("spt", "p1"), ("sel", "p1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E、中位數與子群", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_mobis", "pe_nexteer", "pe_schaeffler", "pe_bethel", "pe_tuopu", "pe_mbly", "pe_med", "pe_self")]
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_mobis", "pe_nexteer", "pe_schaeffler", "pe_bethel", "pe_tuopu", "pe_mando", "pe_bwa", "pe_aptv", "pe_jtk", "pe_mbly", "pe_med", "pe_self")]
              + [[f"@Val!A{VR[k]}", vv(k, "B", "n2"), "", f"@Val!F{VR[k]}"] for k in ("g1", "g2")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0"))]}]}
