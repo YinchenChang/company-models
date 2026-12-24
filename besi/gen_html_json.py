@@ -218,6 +218,7 @@ SPEC = {
     ["毛利、營業費用、稅與股數", SK["G"]],
     ["估值、共識與對帳來源", SK["H"]],
     ["目標價規則與收斂法", _J + [k for k in SK.get("M2", []) if k not in _DCFK + _CAPK + _FCK]],
+    ["目標時點與每股盈餘的年度權重（由股價日自動算）", ["px_d", "tgt_d", "ntm_a", "ntm_b", "ntm_c"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", [k for k in _DCFK if k in I]],
     ["資本結構、淨現金與股數（評價用）", _CAPK],
     ["自由現金流（折舊、資本支出、營運資金）", _FCK],
