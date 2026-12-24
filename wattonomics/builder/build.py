@@ -191,7 +191,7 @@ FUND = os.path.join(HERE, "seed", "funding_v0.1.4.json")        # tools/import_f
 CAMPUS_ADD = sorted(__import__("glob").glob(os.path.join(HERE, "seed", "campus_v*_add.json")))   # v0.1.2 起新增的 T2 園區列（各版一檔；園區候選回查＋獨立抽查後合併；值之後由 Excel 讀回）
 SEG = os.path.join(ROOT, "markets", "invest_map", "data", "segments_ai_semis_v0.2.3.csv")   # AI半導體 次產業比例（最新版）
 SEG_COMMIT = "5dea5c8"
-GAPSEED = os.path.join(HERE, "seed", "gap_models_v0.4.1.json")   # v0.4.1：Oracle v0.6.1 重取（--only orcl；其餘 10 家與 v0.3.6 種子逐值相同）； v0.3.6：OpenAI v0_6_6、Anthropic v0_2_3、WhiteFiber v0.4.2 重取（--only oai,ant,wyfi；Y9 值與 v0.3.5 種子逐值相同，只換檔名與 commit）； v0.3.5 ⑥：11 家全部重取（Meta、Oracle 列位修正、Anthropic v0_2_2、OpenAI／Anthropic 營業現金流不加回自有資本支出）；v0.3.4：   # v0.3.4：CoreWeave v5.0.3、Nebius v0.6.1、WhiteFiber v0.4.1 改讀 Thesis／CF 頁（--only crwv,nbis,wyfi；其餘同 v0.2.1 種子）   # v0.2.1 W4：Anthropic 改 v0.1.8（其餘同 v0.1.8 種子）   # tools/import_gap_models.py：Gap 頁個股模型基準值（In Y9 首建；--refresh-y9 時改以本檔覆寫 Y9）
+GAPSEED = os.path.join(HERE, "seed", "gap_models_v0.4.2.json")   # v0.4.2：Oracle v0.7.0 重取（--only orcl；其餘 10 家與 v0.4.1 種子逐值相同）； v0.4.1：Oracle v0.6.1 重取（--only orcl；其餘 10 家與 v0.3.6 種子逐值相同）； v0.3.6：OpenAI v0_6_6、Anthropic v0_2_3、WhiteFiber v0.4.2 重取（--only oai,ant,wyfi；Y9 值與 v0.3.5 種子逐值相同，只換檔名與 commit）； v0.3.5 ⑥：11 家全部重取（Meta、Oracle 列位修正、Anthropic v0_2_2、OpenAI／Anthropic 營業現金流不加回自有資本支出）；v0.3.4：   # v0.3.4：CoreWeave v5.0.3、Nebius v0.6.1、WhiteFiber v0.4.1 改讀 Thesis／CF 頁（--only crwv,nbis,wyfi；其餘同 v0.2.1 種子）   # v0.2.1 W4：Anthropic 改 v0.1.8（其餘同 v0.1.8 種子）   # tools/import_gap_models.py：Gap 頁個股模型基準值（In Y9 首建；--refresh-y9 時改以本檔覆寫 Y9）
 GP = ["msft", "googl", "amzn", "meta", "orcl", "crwv", "nbis", "wyfi", "xai", "oai", "ant"]   # Gap 頁：11 家代表玩家（本專案覆蓋，不含中國；Andy 2026-10-31 12:58）
 GPN = {"msft": "Microsoft", "googl": "Alphabet", "amzn": "Amazon", "meta": "Meta", "orcl": "Oracle", "crwv": "CoreWeave", "nbis": "Nebius",
        "wyfi": "WhiteFiber", "xai": "SpaceX／xAI", "oai": "OpenAI", "ant": "Anthropic"}
@@ -3577,6 +3577,12 @@ def main():
         {"id": "GL01-128", "cat": "工程", "item": "In Y9 Oracle 六列改讀 Oracle 個股模型 v0.6.1（原 v0.5.2）",
          "decision": "tools/import_gap_models.py --only orcl（MODEL_OVERRIDE 指 oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx；列位與 v0.5.2 相同，期初現金標籤改 Q2 末）→ builder/seed/gap_models_v0.4.1.json；寫入 data/inputs/in.csv 的 gocf_orcl、gcapai_orcl、gnai_orcl、gcap_orcl、gbb_orcl、gcash_orcl（標記 Derived 不變，說明加「Oracle v0.6.1 寫回」）。其餘 In 輸入與公式不變；Siliconomics 固定讀 v0.22（與 v0.4.0 相同，單層改值）",
          "date": "2026-12-19", "quote": "Oracle v0.6.1（FY27 Q2 滾入）報告：Coord F1 反向讀取核對 0.863，寫回值過期", "status": "執行（上游值換新，不是判斷類）"},
+    ]
+    # ---- v0.4.2（Oracle 個股模型 v0.7.0 寫回值換新；機械同步）----
+    decisions += [
+        {"id": "GL01-129", "cat": "工程", "item": "In Y9 Oracle 五列改讀 Oracle 個股模型 v0.7.0（原 v0.6.1）",
+         "decision": "tools/import_gap_models.py --only orcl（models_extract.json 已指 oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx，MODEL_OVERRIDE 清空；列位與 v0.6.1 相同）→ builder/seed/gap_models_v0.4.2.json；寫入 data/inputs/in.csv 的 gocf_orcl、gcapai_orcl、gnai_orcl、gcap_orcl（gbb_orcl、gcash_orcl 重取後同值，只改出處）。變動大的原因在 Oracle 模型：v0.7.0 把客戶自備硬體從 FY2028 起的資本支出扣除、非 AI 資本支出率改用公司自己的數據（資本支出合計 FY2028 86.46→71.55、FY2029 38.07→14.56）。其餘 In 輸入與公式不變；Siliconomics 固定讀 v0.22（與 v0.4.0、v0.4.1 相同，單層改值）",
+         "date": "2026-12-25", "quote": "Oracle v0.7.0：Coord 頁反向讀取核對 137.41，寫回值過期", "status": "執行（上游值換新，不是判斷類）"},
     ]
     # ---- v0.3.9（C4b：xAI 前一年存量；原草稿 #658 以 v0.3.8 為底重做；草稿 PR、待 Andy 確認）----
     QB39 = "工作單 20261118 三層對帳 watt PR 乙 C4b（原草稿 PR #658，版號原為 v0.3.8）；Andy 2026-11-19 18:11「把这些依序做完」（#658 以新版為底重做成 v0.3.9；Gap 頁修法 Andy 19:16 選定改讀實績、19:29 決定合併）"
