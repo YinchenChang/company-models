@@ -385,7 +385,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 <p class="lead">加權目標價 <b>${n("VAL_TP_W", None, "f2")}</b>，現價 ${n("VAL_Px", None, "f2")}（{px_day()} 收盤），上檔空間 <b>{n("VAL_Up_W", None, "pct1")}</b>，評等 <b>{n("VAL_Rating", None, "text")}</b>。
 現金流折現 ${n("VAL_TP_DCF", None, "f2")}，同業比較（調整後）${n("VAL_TP_CompAdj", None, "f2")}，各半。</p>
 <p class="note">{n("VAL_RatingNote", None, "text")}</p>
-<h3>v0.3.0 改了什麼（舊算法對現行）</h3>
+<h3>v0.3.0、v0.3.1 改了什麼（舊算法對現行）</h3>
 {compare(V, [("營收總額 2026", "REV_GrossCapped", 2026, "f1"), ("營收總額 2027", "REV_GrossCapped", 2027, "f1"), ("營收總額 2028", "REV_GrossCapped", 2028, "f1"), ("營收總額 2030", "REV_GrossCapped", 2030, "f1"),
              ("算力成本 2030", "COST_Compute", 2030, "f1"), ("自由現金流 2030", "FND_FCF", 2030, "f1"), ("上市與私募淨額", "FND_IPONet", None, "f1")])}
 <p class="note">目標價的逐項影響見 data/val_effects.csv 與 docs/reports/{stamp}_v{ver}.md。</p></section>""",
@@ -398,7 +398,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 {V.src("REV_GrossCapped", "COST_Compute", "COST_Coverage", "FND_FCF", "FND_CashEnd")}</section>""",
          f"""<section id="s4"><h2>估值</h2>
 {table(V, ["項目", "值"], [("折現率 WACC", "VAL_WACC", "pct1"), ("永續成長率", "VAL_g", "pct1"), ("現金流折現每股：高情境", "VAL_TP_DCF_A", "f1"), ("現金流折現每股：基準", "VAL_TP_DCF_B", "f1"), ("現金流折現每股：低情境", "VAL_TP_DCF_C", "f1"),
-                          ("未來 12 個月營收總額（基準）", "VAL_NTMRev", "f1"), ("同業企業價值 ÷ 營收 中位數（倍）", "VAL_PeerMult", "f1"), ("調整係數（基準）", "VAL_AdjFactor", "f2"), ("對照：倍數與利益率取自同一家公司時的倍數", "VAL_MultConsistent", "f1"),
+                          ("未來 12 個月營收總額（基準）", "VAL_NTMRev", "f1"), ("採用的同業倍數（營收，倍；基準）", "VAL_MultConsistent", "f1"), ("　＝同業企業價值 ÷ 自由現金流 中位數（倍）", "VAL_PeerEVFCF", "f1"), ("對照：同業企業價值 ÷ 營收 中位數（倍；v0.3.0 以前採用）", "VAL_PeerMult", "f1"),
                           ("淨現金", "VAL_NetCash", "f1"), ("評價股數（十億股）", "VAL_Shares", "f2")])}
 <h3>敏感度（加權目標價，美元；一次改一項）</h3>
 <div class="tw"><table><thead><tr><th>案例</th><th>一端</th><th>另一端</th></tr></thead><tbody>{sens}</tbody></table></div>

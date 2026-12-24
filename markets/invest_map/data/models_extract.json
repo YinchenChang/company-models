@@ -14199,7 +14199,7 @@
   }
  },
  "Anthropic": {
-  "model": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx",
+  "model": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx",
   "unlisted": false,
   "cash": {
    "basis": "現金流",
@@ -14231,64 +14231,64 @@
      "Funding!I14"
     ]
    ],
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "v2": true,
   "ipo": false,
   "tp": {
-   "value": 123.141044134791,
+   "value": 91.0584880883364,
    "cell": "Val!C10",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "tp_dcf": {
    "value": 52.1710116594477,
    "cell": "Val!C7",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "tp_comp": {
-   "value": 194.111076610134,
+   "value": 129.945964517225,
    "cell": "Val!C9",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "tp_comp_adj": {
-   "value": 194.111076610134,
+   "value": 129.945964517225,
    "cell": "Val!C9",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "tp_comp_main": {
    "value": 237.902166819307,
    "cell": "Val!C8",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "dcf_A": {
    "value": 91.8820387656875,
    "cell": "Val!C158",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "dcf_C": {
    "value": 14.7575786482115,
    "cell": "Val!E158",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "up": {
-   "value": -0.194682879383151,
+   "value": -0.404496202299907,
    "cell": "Val!C12",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "up_comp": {
    "value": 0.555831277195618,
    "cell": "Val!C13",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "rec": {
-   "value": "中立",
+   "value": "放空",
    "cell": "Val!C15",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
   },
   "model_px": {
    "value": 152.910004,
    "cell": "Val!C46",
-   "file": "anthropic/dist/20261224_Anthropic收支模型_v0_3_0.xlsx",
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx",
    "date": "2026-12-23"
   },
   "tp_comp_role": "相對倍數調整後，進加權（未調整值見 tp_comp_main，不進加權）"
