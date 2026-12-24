@@ -61,8 +61,8 @@ nc_2432,2.31,HK$B,Interested-party,,,同上,,淨現金（港元十億）：越�
 rv_2432,1.08,¥B,Interested-party,,,stockanalysis.com forecast 頁「Revenue Next Year」；與 physical_ai/ubtech/dist/20261224_優必選個股模型_v0.2.xlsx In 頁同一取值,,FY2027 營收共識（人民幣十億）：越疆,賣方共識；本專案無越疆個股模型,source
 evs_2432,=(pxp_2432*sh_2432/1000-nc_2432)/(rv_2432*fx_hc),x,Derived,,,＝(股價 × 股數 − 淨現金) ÷ (營收 × 港元／人民幣),,EV／營收 FY2027：越疆,港股,
 pxp_4585,171.0,NT$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：4585.TW 2026-11-20 收盤,,股價：達明機器人 Techman 4585.TW（協作機器人；新台幣）,,source
-sh_4585,105.879,百萬股,Verified,,,physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx In 頁 sh_v（2026-09-30 已發行＋認股待登記＋員工酬勞）,,股數：達明機器人（稀釋）,,source
-nc_4585,6809.661,NT$M,Verified,,,physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx In 頁 fin_v（2026-09-30）、debt_v＝0,,金融資產：達明機器人（新台幣百萬；無借款）,,source
+sh_4585,105.879,百萬股,Verified,,,physical_ai/techman/dist/20261225_達明機器人個股模型_v0.2.xlsx In 頁 sh_v（2026-09-30 已發行＋認股待登記＋員工酬勞）,,股數：達明機器人（稀釋）,,source
+nc_4585,6809.661,NT$M,Verified,,,physical_ai/techman/dist/20261225_達明機器人個股模型_v0.2.xlsx In 頁 fin_v（2026-09-30）、debt_v＝0,,金融資產：達明機器人（新台幣百萬；無借款）,,source
 evs_4585,=(pxp_4585*sh_4585-nc_4585)/rv_4585,x,Derived,,,＝(股價 × 股數 − 金融資產) ÷ 營收,,EV／營收 FY2027：達明機器人,IFRS；台股,
 ms_all,"=MEDIAN(evs_9880,evs_2432,evs_4585)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；Rainbow Robotics 與本公司互為同業（循環），自 v0.2 起只作對照,,非韓國同業 3 家（優必選、越疆、達明）EV／營收中位數（進 Comparable）,Universal Robots 為 Teradyne 旗下部門、Neuromeka（348340.KQ）與 ROBOTIS（108490.KQ）不在收盤檔：報價日未取得，未納入,
 ms_kr,=evs_277810,x,Derived,,,韓國機器人股的掛牌地與題材溢價,,韓國同業（Rainbow Robotics 1 家）EV／營收（只作對照，不進模型）,另作 Sens 案例；兩家互為同業，屬循環參照,
