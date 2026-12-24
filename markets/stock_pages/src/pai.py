@@ -746,6 +746,8 @@ def make(key, out_html, out_json):
             return "—"
         if v == -1 and re.search(r"[−-]1＝|無解", str(nt or "")):
             return "找不到解"
+        if "乘數" in item and isinstance(base, float) and base == 1:
+            return fmt(v, 2 if abs(v) < 100 else 0) + " 倍"
         if re.search(r"β|彈性|P/E|EV/|EV／|倍數|本益比", item) and not ("倍" in item and base == 1):
             return fmt(v, 2 if abs(v) < 100 else 0)
         if "倍" in item and not isinstance(base, str) and base == 1:
@@ -769,6 +771,8 @@ def make(key, out_html, out_json):
                 return None if v is None else N("表4", nm, "Recon", f"{cc}{j}") if isinstance(v, float) else Sx("表4", nm, "Recon", f"{cc}{j}")
             base = rv(c_base, f"基準值：{a}")
             nt = rv(c_note, f"說明：{a}")
+            if isinstance(nt, str):
+                nt = re.split(r"[；;，]\s*驗證[：:]", nt)[0]   # 模型內部的重算驗證字串不上頁
             if hdr.get(c_sol, "").startswith("反解值"):            # 版式一：A＝反解目標，說明＝要改的那一項
                 tgt, item = a, short(str(nt or ""), 40, keep=True)
                 outs = [(tgt, rv(c_sol, f"反解值：{a}"))]
@@ -869,13 +873,16 @@ def make(key, out_html, out_json):
             sser.append({"name": short(nm, 16), "y": y_})
         # 設定 seg_skip_empty=True 時：開頭幾年所有分部都是空白（模型未收該年分部實績）就不畫那幾年，不把空白畫成 0。
         # 預設關閉：2026-12-21 試產全部 pai 頁，另有約 50 頁的開頭年度同樣是空白，一律打開會改到那些頁；其餘空白照舊以 0 計（堆疊圖本來就不畫 0）
-        k0 = next((i for i in range(len(Y7)) if any(x["y"][i] is not None for x in sser)), 0) if c.get("seg_skip_empty") else 0
+        # 2026-12-25 起（重出的頁才生效）：開頭幾年分部有缺、加總對不上合併營收（差超過 1%）就不畫，不把未取得的分部畫成 0
+        ok6 = [all(x["y"][i] is not None for x in sser) or (rev[i] and abs(sum(x["y"][i] or 0 for x in sser) / rev[i] - 1) <= 0.01) for i in range(len(Y7))]
+        k0 = next((i for i in range(len(Y7)) if ok6[i]), 0)
+        gap6 = [y for i, y in enumerate(Y7) if i >= k0 and rev[i] and abs(sum(x["y"][i] or 0 for x in sser) / rev[i] - 1) > 0.01]
         for x in sser:
             x["y"] = [0.0 if v is None else v for v in x["y"][k0:]]
         big = max(sser, key=lambda x: x["y"][len(Y7) - k0 - 1])
         c6 = card("c6", "圖 6", "營收由哪幾塊組成？", f"{Y7[-1]} 最大的一塊是「{esc(big['name'])}」{fmt(big['y'][-1], 1)} {MU}（占 {pct(big['y'][-1] / rev[len(Y7) - 1], 0)}）。" + (T(c["seg_note"]) if c.get("seg_note") else ""),
                   bar_chart(Y7[k0:], sser, MU, stacked=True, split=max(na - 1 - k0, 0)),
-                  "基準情境的分部營收（模型 PL 頁）；未揭露的年度為 0。" if not k0 else f"基準情境的分部營收（模型 PL 頁）；{'、'.join(Y7[:k0])} 模型未收分部實績，不畫。", f"PL 第 {segs[0][0]}–{segs[-1][0]} 列（情境 B）。")
+                  ("基準情境的分部營收（模型 PL 頁）。" if not k0 else f"基準情境的分部營收（模型 PL 頁）；{'、'.join(Y7[:k0])} 分部實績不完整，不畫。") + (f"分部加總與合併營收不同（{'、'.join(gap6)} 差超過 1%），差額是分部間沖銷或未列出的其他營收，合併營收以表 5 為準。" if gap6 else ""), f"PL 第 {segs[0][0]}–{segs[-1][0]} 列（情境 B）。")
     else:
         c6 = ""
     if len(SCS) < 3 and len(rev_alt) == 2:

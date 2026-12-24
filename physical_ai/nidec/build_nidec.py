@@ -459,7 +459,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
     r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境目標時點起算 NTM EPS（FY2028 ×1/3＋FY2029 ×2/3）", [f"=pe_med*(PL!H{PR[s]['epsc']}/3+PL!I{PR[s]['epsc']}*2/3)" for s in SC],
-                "目標時點 2027-12-23 起算 NTM（3 月期）＝約 3.4 個月 FY2028＋8.6 個月 FY2029，沿用 1/3、2/3 近似；分母：模型各情境對應 EPS 加權")
+                "目標時點（股價基準日＋12 個月）起算 NTM（3 月期）＝約 3.4 個月 FY2028＋8.6 個月 FY2029，沿用 1/3、2/3 近似；分母：模型各情境對應 EPS 加權")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
