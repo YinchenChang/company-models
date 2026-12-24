@@ -96,35 +96,6 @@
    "anchor_close": 900.0
   },
   {
-   "sheet": "README",
-   "cell": "A40",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "DELTA.BK"
-  },
-  {
-   "sheet": "README",
-   "cell": "A40",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "DELTA.BK",
-     "text": "173.5",
-     "anchor_close": 173.5
-    },
-    {
-     "symbol": "TWD=X",
-     "text": "33.026",
-     "anchor_close": 33.026299
-    },
-    {
-     "symbol": "THB=X",
-     "text": "33.942",
-     "anchor_close": 33.942001
-    }
-   ]
-  },
-  {
    "sheet": "Val",
    "cell": "A6",
    "kind": "date",
@@ -251,6 +222,36 @@
      "anchor_close": 175.5
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E162",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "DELTA.BK",
+     "text": "173.5",
+     "anchor_close": 173.5
+    },
+    {
+     "symbol": "TWD=X",
+     "text": "33.026",
+     "anchor_close": 33.026299
+    },
+    {
+     "symbol": "THB=X",
+     "text": "33.942",
+     "anchor_close": 33.942001
+    }
+   ]
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2308.TW",
+   "need_px_formula": true
   }
  ]
 }

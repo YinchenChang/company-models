@@ -11,12 +11,12 @@ q2_ic,15.8,NT$B,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘
 g1_cl,0.26,%,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 雲端及物聯網季增,1Q26＝2Q26 ÷（1＋季增）（Derived）,source
 g1_op,0.12,%,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 光電季增,同上,source
 g1_ic,0.18,%,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 資訊及消費性電子季增,同上；1Q26 三者合計 434.7 億 vs 公司 434.07 億（季增四捨五入，差額併入資訊及消費性電子）,source
-s2h_cl,0.55,%,Assumed,0.53,0.58,沿用 2Q26 55%；3Q26 各事業群營收：未找到（月營收新聞稿未取得）,,3Q、4Q26 雲端及物聯網 ÷ 營收,公司：雲端運算全年年增超過 70%（富果 2026-07-31）,
-s2h_op,0.152,%,Assumed,0.14,0.16,沿用 2Q26 15.2%（80 ÷ 527）,,3Q、4Q26 光電 ÷ 營收,—,
+s2h_cl,=33.753/57.403,%,Assumed,0.57,0.6,沿用 3Q26 實績 58.8%（337.53 ÷ 574.03 億；股感 3Q26 法說整理（https://www.stockfeel.com.tw/光寶科-2301-2026q3-法說會/））；v0.5.0 前沿用 2Q26 55%,,4Q26 雲端及物聯網 ÷ 營收,公司：雲端運算全年年增超過 70%（富果 2026-07-31）,
+s2h_op,=8.138/57.403,%,Assumed,0.135,0.152,沿用 3Q26 實績 14.2%（81.38 ÷ 574.03 億；同上）；v0.5.0 前沿用 2Q26 15.2%,,4Q26 光電 ÷ 營收,—,
 d_ai,0.12,pt,Assumed,0.08,0.16,https://uanalyze.com.tw/articles/3402052563：2Q26 雲端與物聯網營收 288.9 億、營業利益 69 億（營益率約 24%）vs 公司 15.6%；其他部門合計約 5–6%（Derived）,,AI 相關毛利率高於其他營收的幅度,部門別毛利率未揭露：未找到；毛利率 FY2025 22.9% → 2Q26 27.2%（AI 占比上升）,source
 ytd9,153.559,NT$B,Verified,,,"https://finance.technews.tw/2026/10/08/ltc-2301-202609-financial-report/：9 月 188.48 億元、前 9 月 1,535.59 億元（年增 26.1%）",,2026 年 1–9 月營收（月營收累計，實績）,"https://www.nstock.tw/2301?status=2：9 月 188.48 億、前 9 月 1,535.59 億（同值）",source;source2
 q3_rev,=ytd9-(43.407+52.703),NT$B,Derived,,,1H26 營收 961.1 億（優分析 2026-07-31）,,3Q26 營收（＝1–9 月累計 − 1H26）,7、8 月個別營收：未找到,
-q4g,0.03,%,Assumed,-0.03,0.08,公司：下半年「非常樂觀」；800V HVDC 電源櫃 11 月小量（富果 2026-07-31）,,4Q26 營收季增,"9 月月減 3.8%（technews）；資訊與消費電子下半年與上半年持平；共識 FY2026 營收 2,198 億（MarketScreener，只作 Recon）",
+q4g,0.07,%,Derived,0.04,0.09,11 月營收 220.05 億（月增約 10%，反推 10 月約 200 億），兩月約 420 億，加 12 月估 190–200 億＝約 614 億，季增 7%（經濟日報、鉅亨 2026-12 月營收）；v0.5.0 前假設 3%,,4Q26 營收季增,"9 月月減 3.8%（technews）；資訊與消費電子下半年與上半年持平；共識 FY2026 營收 2,198 億（MarketScreener，只作 Recon）",
 q_gm,0.26,%,Assumed,0.25,0.275,1Q26 21.7%、2Q26 27.2%、1H26 24.7%（stockanalysis、優分析）,,3Q、4Q26 毛利率,公司 2026 年毛利率目標約 25%（富果 2026-07-31，Interested-party）,
 q_opx,0.118,%,Assumed,0.112,0.125,1Q26 12.2%、2Q26 11.7%（毛利 − 營業利益；Q 頁）,,3Q、4Q26 營業費用 ÷ 營收,FY2025 12.8%；研發約占營收 5–5.5%（富果 2026-07-31）,
 q_nop,0.9,NT$B,Assumed,0.5,1.2,1H26 稅前 − 營業利益＝約 20.4 億（stockanalysis 稅前淨利率推算）,,3Q、4Q26 營業外淨額（每季）,FY2025 約 29.7 億（同上）,

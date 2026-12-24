@@ -20,7 +20,7 @@ shutil.rmtree(TMP, ignore_errors=True); os.makedirs(os.path.join(TMP, "raw")); o
 jobs = {"base": ""}
 for k in KEYS:
     jobs[f"{k}__lo"] = f"{k}=@lo"; jobs[f"{k}__hi"] = f"{k}=@hi"
-CASES = {"share_back": "rel_27=1.20;rel_28=1.45;rel_29=1.45"}  # 與 build_part2.py 的 CASES 同步
+CASES = {"share_back": "rel_27=1.20;rel_28=1.45;rel_29=1.45", "co_target": "lt_sw=1"}  # 與 build_part2.py 的 CASES 同步
 for ck, cov in CASES.items():
     jobs[f"case_{ck}"] = cov
 for nm, ov in jobs.items():
