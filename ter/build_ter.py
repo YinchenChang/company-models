@@ -1329,6 +1329,6 @@ def _w3_scen_note(wb):
 _w3_scen_note(wb)
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.7", ver="v0.5", built="2026-12-24", note="2027 年起 SoC 測試機市占由 FY2026 全年平均 26.7% 改用下半年（第三季實績加第四季指引推得）23.4%；保守情境不再假設泰瑞達取得 Advantest 讓出的全部份額。同日第二輪複核：記憶體測試機市占同樣改用下半年水準（37.0% → 43.8%），不再只對 SoC 用近期數字；同業比較法的前瞻每股盈餘改用目標日之後的 12 個月（2028 年全年；前版的權重等於 2027 年 10 月的時點，與現金流折現差兩個月）；同業前瞻本益比改用 2026-12-23 收盤與最新共識", short="SoC 與記憶體測試機市占都改用 2026 年下半年水準；保守情境不再高於基準；同業倍數與時點更新"))
 import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
-import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ter")  # 每週換價（tools/weekly_px/README.md）
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; sys.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import peerfix as _pf0; _pf0.anchor(wb, _o.path.dirname(_o.path.abspath(__file__))); _wpx.apply(wb, "ter")  # 每週換價（tools/weekly_px/README.md）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peerfix as _pf; print(_pf.apply(wb, os.path.dirname(os.path.abspath(__file__))))  # 同業前瞻本益比改最新共識（data/inputs/peers.csv）
 wb.save(sys.argv[1])

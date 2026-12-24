@@ -11084,78 +11084,78 @@
    "price": {
     "value": 3466,
     "cell": "Val!B5",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "現價（JPY）",
     "date": "2026-12-23"
    },
    "dcf": {
-    "value": 7385.02289658847,
+    "value": 5510.30590087179,
     "cell": "Val!B8",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權；JPY）"
    },
    "comp": {
-    "value": 4026.70578539384,
+    "value": 3729.20351183529,
     "cell": "Val!B9",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；JPY）"
    },
    "tp": {
-    "value": 5705.86434099115,
+    "value": 4619.75470635354,
     "cell": "Val!B10",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；JPY）"
    },
    "upside": {
-    "value": 0.646238990476386,
+    "value": 0.332877872577478,
     "cell": "Val!B11",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
-    "value": "強力買進",
+    "value": "買進",
     "cell": "Val!B12",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
    },
    "rec": {
-    "value": "強力買進",
+    "value": "買進",
     "cell": "Val!B14",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     6807.58378008672,
-     5923.2161073551,
-     4169.4413691677
+     5406.93171171574,
+     4774.90910719764,
+     3522.26889930314
     ],
     "cells": [
-     "Val!C79",
-     "Val!D79",
-     "Val!E79"
+     "Val!C85",
+     "Val!D85",
+     "Val!E85"
     ],
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；JPY）"
    },
    "sbc_dcf": {
-    "value": 7523.88009604095,
-    "cell": "Val!B99",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "value": 5615.80072522582,
+    "cell": "Val!B105",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     9731.43434584646,
-     7960.87147235268,
-     4442.34309361197
+     7191.243397006,
+     5927.7667362814,
+     3416.4260313345
     ],
     "cells": [
-     "Val!C99",
-     "Val!D99",
-     "Val!E99"
+     "Val!C105",
+     "Val!D105",
+     "Val!E105"
     ],
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "ai_net": {
@@ -11169,26 +11169,26 @@
      "Seg!K74",
      "Seg!K121"
     ],
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A28",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜FY2025 有價證券報告書：股份基礎給付費用 1,532 ÷ 營收 1,435,245＝0.11%（FY2024 1,370，0.10%）；低於 15%，G13 延伸期收斂不適用"
    },
-   "version": "v0.1.1",
+   "version": "v0.2",
    "date": "2026-12-24",
-   "xlsx": "20261224_電通集團個股模型_v0.1.1.xlsx",
+   "xlsx": "20261224_電通集團個股模型_v0.2.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
-     "value": 379494.968085078,
+     "value": 361671.865217768,
      "cell": "Val!B13",
-     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
      "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（JPY M）"
     },
     "abc": null,
@@ -11199,14 +11199,14 @@
    "link": "models/dentsu.html",
    "read": {
     "name": "電通集團",
-    "ver": "v2.1",
+    "ver": "v2.2",
     "date": "2026-12-24",
-    "model_ver": "v0.1.1",
+    "model_ver": "v0.2",
     "px_date": "2026-12-23",
     "page": "stocks/dentsu.html",
     "url": "../stocks/dentsu.html"
    },
-   "tier": "強力買進",
+   "tier": "買進",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/dentsu.json",
     "generated": "2026-11-30",
@@ -12170,7 +12170,7 @@
     "founded": "本專案未查",
     "employees": "本專案未查",
     "fiscal_year_end": "12 月底（曆年；季報公司）",
-    "asof": "2026-12-21"
+    "asof": "2026-12-24"
    },
    "oneliner": "日本最大的廣告代理與行銷服務集團：國內以媒體佣金與企劃為主、市占極高，海外（Americas、EMEA、APAC）按人力與專案計費、正在重組；AI 方向「侵蝕」：AI 壓縮按工時計價的創意、製作與媒體企劃人力，日本以媒體佣金為主，受影響較小<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/dentsu/README.md 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
@@ -12182,7 +12182,7 @@
     "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>本專案未查</td><td>—</td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-17｜第三季決算：集團有機 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">3.7%</span>、第三季調整後營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">10.5%</span>（年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">4.5</span> 點）；全年有機成長指引下修為約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party（媒體轉載）\">1%</span></li><li>2026-09-17｜中期經營計畫更新：國際事業自行重組，FY2028 調整後營業利益率目標 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Interested-party\">16%</span></li><li>2026 第一季｜出售電通銀座大樓，利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">296 億</span>圓（一次性）</li><li>2026-02-13｜FY2025 決算：商譽減損 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_dentsu.csv，Verified\">3,961 億</span>圓；FY2025、FY2026 無股利</li></ul>",
-    "需要觀察的事項": "<ul><li>日本有機成長能否回正｜日本貢獻調整後營業利益過半，第三季首次轉負<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 核心問題 (a)\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年決算</li><li>國際重組進度與 Americas 有機成長｜模型只取公司重組目標的一半<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README「國際出售、重組與一次性項目」\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年決算</li><li>實測 β 偏低｜β 是評等最敏感的輸入，取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 1\">1.0</span> 時評等降一級｜下次全批更新</li><li>AI 省下的工時有多少變成成本節省｜省下比例 cs 是第二承重輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 2\" aria-label=\"出處\">ⓘ</sup>｜半年報人事費率</li></ul>",
+    "需要觀察的事項": "<ul><li>日本有機成長能否回正｜日本貢獻調整後營業利益過半，第三季首次轉負<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 核心問題 (a)\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年決算</li><li>國際重組進度與 Americas 有機成長｜模型只取公司重組目標的一半，Americas 不計利益率改善<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README「國際出售、重組與一次性項目」\" aria-label=\"出處\">ⓘ</sup>｜2027-02 全年決算</li><li>折現率｜β 改用同業去槓桿後加回（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 2\">0.94</span>）；高於 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 2\">1.17</span> 或低於 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 2\">0.62</span> 時評等都會變動一級｜下次全批更新</li><li>AI 省下的工時有多少變成成本節省｜省下比例 cs 是最弱的假設，沒有電通自己的數字可校準<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 1\" aria-label=\"出處\">ⓘ</sup>｜半年報人事費率</li></ul>",
     "來源": "<ol><li>本專案：`software_ai/dentsu/data/facts_dentsu.csv`；`software_ai/dentsu/README.md`；`software_ai/dentsu/data/research_dentsu.md`；`software_ai/data/relmult_hist/companies.d/dentsu.json`；`software_ai/data/relmult_hist/peer_ps.d/20261223/dentsu.csv`；`software_ai/map/build_position.py`</li></ol>"
    },
    "notes": {
@@ -12226,8 +12226,8 @@
     "需要觀察的事項": [
      "本專案：README 核心問題 (a)",
      "本專案：README「國際出售、重組與一次性項目」",
-     "本專案：README 承重輸入 1",
-     "本專案：README 承重輸入 2"
+     "本專案：README 承重輸入 2",
+     "本專案：README 承重輸入 1"
     ]
    },
    "missing": []
@@ -17047,7 +17047,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261224_Datadog個股模型_v0.4.xlsx；Palantir 20261224_Palantir個股模型_v0.5.xlsx；CrowdStrike 20261224_CrowdStrike個股模型_v0.4.xlsx；Palo Alto Networks 20261224_Palo Alto Networks個股模型_v0.6.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261224_HubSpot個股模型_v0.4.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261224_Cloudflare個股模型_v0.4.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.2.1.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261224_Cognizant個股模型_v0.2.1.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261224_Intuit個股模型_v0.2.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261224_Teleperformance個股模型_v0.2.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261224_美團個股模型_v0.2.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261224_拼多多個股模型_v0.2.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261224_Shopify個股模型_v0.2.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.1.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261224_Datadog個股模型_v0.4.xlsx；Palantir 20261224_Palantir個股模型_v0.5.xlsx；CrowdStrike 20261224_CrowdStrike個股模型_v0.4.xlsx；Palo Alto Networks 20261224_Palo Alto Networks個股模型_v0.6.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261224_HubSpot個股模型_v0.4.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261224_Cloudflare個股模型_v0.4.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.2.1.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261224_Cognizant個股模型_v0.2.1.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261224_Intuit個股模型_v0.2.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261224_Teleperformance個股模型_v0.2.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261224_美團個股模型_v0.2.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261224_拼多多個股模型_v0.2.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261224_Shopify個股模型_v0.2.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.2.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",

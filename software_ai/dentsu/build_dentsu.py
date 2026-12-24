@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""電通集團（Dentsu Group，4324.T）個股模型 v0.1.1（原型 L＋A：按人力計價的服務淨營收＋日本媒體量佣金；四個報告分部〔日本、Americas、EMEA、APAC〕→ 損益表 → FCFF DCF＋P/S Comparable）。
-用法：python3 build_dentsu.py <raw.xlsx> [--sens data/sens_v011_20261224.json] [--rowmap rowmap.json] [--rev data/rev_solve_v011.json] [--set key=value ...]
+"""電通集團（Dentsu Group，4324.T）個股模型 v0.2（原型 L＋A：按人力計價的服務淨營收＋日本媒體量佣金；四個報告分部〔日本、Americas、EMEA、APAC〕→ 損益表 → FCFF DCF＋P/S Comparable）。
+用法：python3 build_dentsu.py <raw.xlsx> [--sens data/sens_v02_20261224.json] [--rowmap rowmap.json] [--rev data/rev_solve_v02.json] [--set key=value ...]
 所有計算為活公式；輸入在 In 頁（藍字），寫死的輸入值由 data/inputs/in.csv 擁有。LibreOffice 重算後才有快取值。本版未做事前驗證。
 樣板：software_ai/publicis（同次產業，淨營收口徑、四條業務線）；季報（前三季實績＋第四季估計）處理參照 software_ai/omnicom；日圓與日本 rf 參照 software_ai/cyberagent。
 """
@@ -17,7 +17,7 @@ SETS = {}
 for i, a in enumerate(sys.argv):
     if a == "--set":
         k, v = sys.argv[i + 1].split("=", 1); SETS[k] = float(v)
-VER, VDATE = "0.1.1", os.environ.get("VDATE", "20261224")
+VER, VDATE = "0.2", os.environ.get("VDATE", "20261224")
 SLUG = "dentsu"
 DATA = os.path.join(HERE, "..", "data")
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
@@ -28,23 +28,21 @@ PP = json.load(open(os.path.join(DATA, "relmult_hist", "out", PPF), encoding="ut
 PPC = PP["companies"][SLUG]["groups"]["all"]
 RM = json.load(open(os.path.join(DATA, "relmult_hist", "out", SLUG + ".json"), encoding="utf-8"))
 RM_VP = RM.get("valid_points") or {}
-# 季報公司：有效點須 ≥ 12（valid_points.meets_12）；未達時依規格第 1 節與第 2 節第 6 條用退路值 1.00 並列承重輸入（Assumed）。半年報例外只適用本公司是半年報的情況（同 Omnicom）。
+# v0.2：有效點只有 10（同業三家只出半年報），規格的退路值是 1.00；但 10 點已涵蓋滿 5 年，且退路值高於 2022 年底以來的每一點，故改用本公司自己的 PS 讀數（Derived），退路值列對照案。偏離規格，README 明講。
+RM_PSR0 = RM["ps_reading"]
 RM_OK = bool(RM_VP.get("meets_12")) and RM.get("geo_base") is not None
-RM_BASE = RM["geo_base"] if RM_OK else 1.0
+RM_BASE = RM["geo_base"] if RM_OK else round(RM_PSR0, 4)
 RM_PTS = [(p["q"], p["rel"]) for p in RM["groups"]["all"]["ps_series"] if p.get("rel") is not None]
 RM_PSR = RM.get("ps_reading")
 RM_LO = round(min(v for q, v in RM_PTS), 4)   # 敏感度區間＝實測序列最低／最高（退路值不是推導值）
 RM_HI = round(max(v for q, v in RM_PTS), 4)
 RM_METHOD = (RM.get("method_version") or "v2").split("（")[0]
 OWN_PS = PP["companies"][SLUG]["own_ps"]
-import csv as _csv
-_NCI = float(next(r["value"] for r in _csv.DictReader(open(os.path.join(HERE, "data", "inputs", "in.csv"), encoding="utf-8")) if r["name"] == "nci_pct"))
-# 本公司現行 P/S 與 Comparable 腿同口徑：Comparable 以同業 P/S × 營收得到含非控制權益的股權價值再 ×(1−nci_pct)，故現行市值先 ÷(1−nci_pct)
-OWN_REL = OWN_PS / (1 - _NCI) / PPC["peer_median_ps"]
-OWN_REL_RAW = OWN_PS / PPC["peer_median_ps"]
-RM_TXT = ("序列已建立（%s～%s），PS 有效點 %d < 12（PUB、WPP_L、HAVAS 只有半年資料，Q1／Q3 同業中位不足 2 家）、PSG %d 點；本公司為季報公司，半年報例外不適用，依規格用退路值 1.00 並列承重；"
-          "PS 參考讀數 %.2f（10 個半年點中位，不進基準；序列 %.2f–%.2f）；現行 P/S 相對值 %.2f（市值 ÷(1−非控制權益比例)，與 Comparable 腿同口徑；未換算為 %.2f，與 relmult 序列同口徑）。退路值高於參考讀數與現行值，Comparable 因此偏高，見 Sens 對照案" % (
-              RM["window"]["first"], RM["window"]["last"], RM_VP.get("ps", 0), RM_VP.get("psg", 0), RM_PSR or float("nan"), RM_LO, RM_HI, OWN_REL, OWN_REL_RAW))
+# 本公司現行 P/S 與 Comparable 腿同口徑：同業與本公司市值都不含非控制權益、營收都是合併口徑，相除已只剩母公司股東價值，不可再扣一次
+OWN_REL = OWN_PS / PPC["peer_median_ps"]
+RM_TXT = ("序列已建立（%s～%s），PS 有效點 %d < 12（PUB、WPP_L、HAVAS 只有半年資料，Q1／Q3 同業中位不足 2 家）、PSG %d 點；規格的退路值為 1.00，本模型改用自己的歷史讀數："
+          "%.2f（10 個半年點中位，涵蓋滿 5 年；序列 %.2f–%.2f）；現行 P/S 相對值 %.2f。2022 年底以來沒有一點超過 0.86，退路值 1.00 等於假設追平同業，沒有依據，只列 Sens 對照案" % (
+              RM["window"]["first"], RM["window"]["last"], RM_VP.get("ps", 0), RM_VP.get("psg", 0), RM_PSR or float("nan"), RM_LO, RM_HI, OWN_REL))
 PXS = PXD.isoformat()
 TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
@@ -69,6 +67,7 @@ IRP = "電通集團 Integrated Report 2026（2026-08-31）https://www.group.dent
 H1R = "電通集團 2026 半期報告書英文版（2026-06-30 止）https://www.group.dentsu.com/en/ir/common/pdf/2026_semiannual.pdf"
 Q3B = "電通集團 FY2026 第三季決算（2026-11-16）經 BigGo Finance 轉載 https://finance.biggo.com/news/JP_4324.T_2026-11-16（只用於說明會內容；財報數字改取決算短信原檔）"
 Q3T = "電通集團 2026 年 12 月期第三季決算短信（2026-11-16，TDnet 原檔）"
+TSN = "電通集團 2025 年 12 月期決算短信（2026-02-13）https://www2.jpx.co.jp/disc/43240/140120260108531049.pdf"
 YSR = "電通集團 FY2025 有價證券報告書（第 177 期）"
 Q3M = "medianews4u 2026-11-17（電通 Q3 FY2026 報導）https://www.medianews4u.com/dentsu-reports-3-7-organic-revenue-decline-in-q3-fy2026-india-supports-apac-growth-recovery/"
 Q3MP = "MediaPost 2026-11-17 https://www.mediapost.com/publications/article/419465/dentsu-downgrades-outlook-after-q3-revenue-shortfa.html"
@@ -101,9 +100,9 @@ add("dps", "持有期間股利（股價基準日起 12 個月；FY2026 期末股
 add("rf_date", "無風險利率基準日", "日期", None, datetime.date(2026, 12, 18), None, D0, "本模型自填（共用 market_params_%s.json 的 JP 值日期為 %s，早於現價日 13 個交易日，依工作單只寫進本模型）" % (PX.DATE, RFC["date"]))
 add("rf", "無風險利率（日本 10 年期公債，2026-12-18）", "比例", 0.022, 0.0270, 0.032, IP,
     "Trading Economics 日本 10 年期公債頁 https://tradingeconomics.com/japan/government-bond-yield（2026-12-21 擷取：「rose to 2.71%% on December 21, 2026」，前一交易日 2.70%%）；第二來源日本財務省 jgbcme.csv 2026-12-17＝2.701（12-18 尚未收錄）；共用檔 px.rf(\"JP\") 為 %s 的 %.3f%%" % (RFC["date"], RFC["value"] * 100), "非官方收盤、單一來源（官方值只到前一日）")
-add("beta_raw", "Beta 原始值（兩來源平均；Blume 調整後等於兩來源各自調整後的中位數）", "—", 0.1357, 0.2429, 1.0, DE,
+add("beta_raw", "本公司實測 Beta 原始值（兩來源平均；v0.2 起只供對照，不進基準）", "—", None, 0.2429, None, DE,
     "StockAnalysis 統計頁 Beta (5Y) 0.35（https://stockanalysis.com/quote/tyo/4324/statistics/，頁面更新 2026-09-24）；GuruFocus 摘要頁 Beta 0.1357（https://www.gurufocus.com/stock/TSE:4324/summary，2026-12-18 價格頁）；DCF 規格第 2 節：兩來源 Blume 調整後取中位數＝0.67×(0.35＋0.1357)/2＋0.33＝0.49；低＝較低來源、高＝1.0（市場；涵蓋同業 OMC 0.69、PUB 0.64）")
-add("beta_peer", "同業 β 中位（只用於 Sens 對照案；不進基準）", "—", None, 0.715, None, DE,
+add("beta_peer", "同業 β 原始中位（不去槓桿；只用於 Sens 對照案）", "—", None, 0.715, None, DE,
     "四家同業 Beta 原始值中位（與 Comparable 同業組相同）：Omnicom 0.69（software_ai/omnicom In 頁 beta_raw；Fox Business，第二來源 StockAnalysis 0.70）、Publicis 0.64（StockAnalysis 統計頁 Beta (5Y)，2026-11-08）、WPP 0.74（https://stockanalysis.com/quote/lon/WPP/statistics/ Beta (5Y)，頁面更新 2026-11-07）、Havas 1.03（https://stockanalysis.com/quote/ams/HAVAS/statistics/ Beta (5Y)，頁面更新 2026-12-19；Havas 2024-12 自 Vivendi 分拆上市，未滿 5 年，5 年 β 實際涵蓋約 2 年）；中位＝(0.69＋0.74)/2＝0.715，Blume 後 0.809")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）")
 add("kd_sp", "稅前債務信用利差（相對 rf）", "比例", 0.004, 0.008, 0.015, AS, "2026 前三季利息費用約 20,464（StockAnalysis 季度 6,450＋7,122＋6,892，含租賃利息）÷（借款約 455,000＋租賃約 190,000）＝約 3.2%，約 rf＋0.5 點；A 級國內發行體；基準 0.8 點")
@@ -111,7 +110,7 @@ add("g_tv", "永續成長率", "比例", 0.0, 0.01, 0.02, AS, "DCF 標準規格�
 add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF 標準規格預設 RONIC＝WACC（新投資價值中性）")
 add("tax", "稅率（NOPAT 與損益）", "比例", 0.30, 0.33, 0.37, AS, "2026 前三季所得稅 33,632 ÷ 稅前利益 93,364＝36.0%（決算短信，Derived；含海外虧損不可抵稅）；日本法定約 30.6%；基準 33%")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
-add("cm_adj", "Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）", "倍", RM_LO, RM_BASE, RM_HI, DE if RM_OK else AS,
+add("cm_adj", "Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）", "倍", RM_LO, RM_BASE, RM_HI, DE,
     "software_ai/data/relmult_hist/out/dentsu.json（產生日 %s；方法 %s）：%s；低／高＝序列實測最低／最高；同業 OMC、PUB、WPP_L、HAVAS（companies.d/dentsu.json）" % (RM.get("generated", "—"), RM_METHOD, RM_TXT))
 add("ps_use_db", "同業 P/S 來源切換（0＝現價日同業 P/S；1＝資料庫最近一季中位；Sens 對照案）", "旗標", None, 0, None, AS, "G7 第 2 條：Sens 對照案，基準 0")
 add("ps_med_db", "同業 P/S：資料庫最近一季中位（對照用）", "倍", None, PPC["db_last_quarter"]["median"], None, DE, PPF + " db_last_quarter（季末 %s，%d 家；Derived）" % (PPC["db_last_quarter"]["q"], PPC["db_last_quarter"]["n_peers"]))
@@ -162,9 +161,9 @@ add("hc26", "員工數（約，2025-12-31）", "千人", None, 72.4, None, IP, I
 add("hrs", "每人年可計費工時", "小時/年", 1400, 1600, 1800, AS, "公司不揭露；廣告代理業無利用率揭露，取與 Publicis、Omnicom 相同的值；只影響每工時淨營收與代理任務數（推論成本），不影響營收")
 add("hg", "AI 前員工數成長（任務數與所需人力換算用）", "比例/年", -0.02, 0.0, 0.01, AS, "國際事業 2025–2026 減約 3,400 人（約 8%）、2026 年再刪 70–80 個法人（中期計畫，Interested-party）；基準 0")
 add("g_jp", "AI 前日本淨營收成長（FY2027 起）", "比例/年", 0.0, 0.02, 0.035, AS, "日本有機 FY2024 +4.0%、FY2025 +6.2%（" + IRP + "，Interested-party）、FY2026 指引略高於 3%；但 2026 第三季 −2.4%（首次負成長）；日本廣告市場名目約 1–3%；基準 2%")
-add("g_am27", "AI 前 Americas 淨營收成長 FY2027（大客戶流失延續）", "比例", -0.07, -0.036, 0.0, AS, "FY2025 有機 −3.0%、FY2026 指引 −5%～−6%；執行長稱大客戶流失影響延續到下一年度（" + Q3B + "）；商譽減損測試假設 FY2026 −8.2%、FY2027 −3.6%（同一來源，Interested-party）；基準取公司減損測試的 −3.6%")
-add("g_am", "AI 前 Americas 淨營收成長（FY2028 起）", "比例/年", -0.02, 0.01, 0.03, AS, "第三季 CXM 有機 +0.8%（2022 年以來首次轉正）、媒體 −6.6%；中期計畫目標有機 2–3%（FY2028，Interested-party）；減損測試 FY2028 起約 1%；基準 1%")
-add("g_em", "AI 前 EMEA 淨營收成長（FY2027 起）", "比例/年", -0.02, 0.0, 0.02, AS, "FY2025 有機 −1.8%、FY2026 指引約 −2%、第三季 −7.1%；義大利、德國能源成本為隱憂（" + Q3B + "）；基準 0")
+add("g_am27", "AI 前 Americas 淨營收成長 FY2027（大客戶流失延續）", "比例", -0.082, -0.036, 0.0, AS, "FY2025 有機 −3.0%、FY2026 指引 −5%～−6%；執行長稱大客戶流失影響延續到下一年度（" + Q3B + "）；2025 年底商譽減損測試假設翌期起 5 年成長 −8.2%～1.5%（" + TSN + "，只揭露範圍、沒有逐年）；基準 −3.6% 介於範圍之間，是本模型的判斷（前一版寫成公司 FY2027 的假設，查無此揭露，更正）；低＝公司範圍下緣")
+add("g_am", "AI 前 Americas 淨營收成長（FY2028 起）", "比例/年", -0.02, 0.01, 0.03, AS, "第三季 CXM 有機 +0.8%（2022 年以來首次轉正）、媒體 −6.6%；中期計畫目標有機 2–3%（FY2028，Interested-party）；減損測試永續成長 1.5%；基準 1%")
+add("g_em", "AI 前 EMEA 淨營收成長（FY2027 起）", "比例/年", -0.02, 0.0, 0.02, AS, "FY2025 有機 −1.8%、FY2026 指引約 −2%、第三季 −7.1%、減損測試範圍 −2.0%～1.0%；義大利、德國能源成本為隱憂（" + Q3B + "）；基準 0")
 add("g_ap", "AI 前 APAC 淨營收成長（FY2027 起）", "比例/年", -0.01, 0.02, 0.05, AS, "FY2025 有機 −6.8%、FY2026 指引約 +1%、第三季 +10.3%（一次性）；印度、波蘭等市場 >5%；公司稱多年衰退已見底（Interested-party）；基準 2%")
 add("mi_d", "國際三分部調整後營業利益率的重組改善（FY2028 前累計；FY2027 一半）", "比例", 0.0, 0.015, 0.03, AS, "公司目標 FY2027 營業成本較 FY2025 初始預測減少 500 億圓以上（" + MTMP + "；FY2026 已實現約 420 億、" + RST + "）、FY2028 集團利益率 16%（Interested-party）；國際淨營收約 7,000 億圓，增量節省約 100 億圓＝約 1.4 點；基準 1.5 點，不假設達成 16%")
 add("cen_cut", "總部與全公司職能費用削減比例（FY2028 前；FY2027 一半）", "比例", 0.0, 0.15, 0.3, AS, "中期計畫：全球總部費用 FY2028 較 FY2026 計畫減約 30%（" + MTMP + "，Interested-party）；第三季說明會：間接職能較 FY2026 預算減 20%、FY2027–28 再減 20%（約 120 億圓）；基準取目標一半")
@@ -175,6 +174,8 @@ add("n27", "AI 新服務營收占 AI 前國際淨營收 FY2027（情境共同）
 add("d27", "客戶自製或改用平台 AI 工具流失的國際淨營收占比 FY2027（情境共同）", "比例", 0.0, 0.01, 0.03, AS, "Americas、EMEA 大客戶流失（媒體與創意；公司未揭露原因與金額）；同業 WPP 前三季淨營收 LFL −3.9%（Verified）為產業侵蝕訊號；起點為假設")
 add("u27", "AI 對日本淨營收的淨效果 FY2027（AI 解決方案增量 − 平台自助投放分流；情境共同）", "比例", -0.01, 0.005, 0.02, AS, "公司稱日本 AI 相關銷售已反映在營收（" + Q3B + "，Interested-party），金額未揭露；起點為假設")
 add("c_u", "日本 AI 增量的人事成本強度（相對人事成本率）", "比例", 0.3, 0.5, 1.0, AS, "AI 解決方案以平台與工具收費，人力需求低於按工時計價的服務；無揭露；基準 0.5（同 Publicis）")
+add("mi_am", "Americas 調整後營業利益率的重組改善（FY2028 前累計；FY2027 一半；EMEA、APAC 另用 mi_d）", "比例", -0.035, 0.0, 0.015, AS,
+    TSN + "：Americas 商譽減損測試（使用價值，翌期起 5 年）假設調整後營業利益率 16.6%～18.2%，低於 FY2025 實績 22.9% 與 2026 前三季 19.6%，公司自己沒有假設利益率回升；EMEA 同表 12.5%～13.5%，高於本模型，故 EMEA、APAC 仍用 mi_d。基準 0＝維持 FY2026 水準；低＝降到約 17.6%（公司區間內）；高＝與 mi_d 相同（原做法）。減損測試的利益率是否含總部費用分攤未揭露，所以不直接代入")
 add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, None, D0, "Tokenomics v22.6 IF_TaskLen 第 5 項（8 小時；長程代理任務）；快照 data/tokenomics_snapshot_v22.6.json")
 add("cps", "每成功任務推論成本（美元；Sol 層級市場價；Terra 為低、Astra 為高）", "US$/件", CPS["Terra"], CPS["Sol"], CPS["Astra"], AN,
     "Tokenomics v22.6：任務 5 每次嘗試 token × 層級有效牌價 ÷ 成功率（IF_TaskTok*、IF_Price*、IF_TaskSucc）；公司未揭露 token 量與代理任務量；廣告創意、媒體規劃與 CXM 任務以長程代理任務類比。高端＝只動成本一邊的上界")
@@ -196,7 +197,7 @@ add("lease_pct", "租賃付款（本金＋利息）占淨營收", "比例", 0.03
 add("li_pct", "租賃付款中的利息比例（現金財務收支與終值用）", "比例", 0.14, 0.16, 0.18, DE, YSR + "：FY2025 租賃債務利息費用 7,152 ÷（本金 37,040＋利息 7,152）＝16.2%；FY2024 7,080 ÷（39,482＋7,080）＝15.2%")
 add("wc_k", "營運資金增加占營收增量比例（負值＝流入）", "比例", -0.10, 0.0, 0.10, AS, "代理商應付媒體款大於應收；年度營運資金變動方向不穩（FY2024 全年 −114,899、FY2025 全年 −28,649、2026 前三季 −19,575，負值為流出；有價證券報告書、決算短信）；基準 0")
 add("m9_wc", "2026 前三季營運資金流出", "JPY M", None, 19575.0, None, D0, Q3T + "現金流量表「營運資金增減額」−19,575：應收減少 244,907、存貨增加 12,359、其他流動資產增加 12,529、應付減少 210,597、其他流動負債減少 28,996（各項捨去尾數，加總差 1）")
-add("wc_q4r", "前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）", "比例", 0.5, 1.0, 1.0, AS, "公司口徑：2025 前三季流出 77,348、全年流出 28,649，即第四季流入 48,699（回流 63%；有價證券報告書、決算短信）；基準假設全數回流、比 2025 年樂觀，低案回流一半；資產負債表日用 9-30 現金，口徑一致")
+add("wc_q4r", "前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）", "比例", 0.5, 0.63, 1.0, DE, "公司口徑：2025 前三季流出 77,348、全年流出 28,649，即第四季流入 48,699（回流 63%；有價證券報告書、決算短信）；基準採公司自己的 2025 年實績（只有一年可算）；高＝全數回流（前一版假設）；資產負債表日用 9-30 現金，口徑一致")
 add("m9_ocf", "2026 前三季營業現金流", "JPY M", None, 49250.0, None, D0, SAQ + "：−32,461＋127,576−45,865（上半年 95,115 與 " + H1R + " 相同）")
 add("m9_capex", "2026 前三季資本支出", "JPY M", None, 21165.0, None, D0, SAQ + "：3,332＋5,201＋12,632（上半年 8,533 與 " + H1R + " 相同）")
 add("m9_lease", "2026 前三季租賃付款（本金＋利息）", "JPY M", None, 32290.0, None, DE, Q3T + "現金流量表：租賃債務償還 26,926；利息季報未單列，以 FY2025 全年 7,152 × 3/4＝5,364 估計（" + YSR + "）；合計 32,290")
@@ -208,6 +209,27 @@ add("bb", "FY2027 起每年股數淨減少（僅 EPS 顯示）", "比例/年", 0
 add("dps_f", "FY2027 起每股股利（收支關卡用）", "JPY/股", 0.0, 50.0, 139.5, AS, "FY2024 139.5、FY2025 與 FY2026 0（" + DIVR + "）；公司稱致力早日恢復配息、未給時程；基準 50（約前次一半）")
 add("cons_eps26", "賣方共識 FY2026 EPS（調整後口徑為主，與本模型 IFRS 稀釋 EPS 不可比；僅 Recon 對照）", "JPY/股", None, 321.29, None, IP, SAF + "：平均 321.29（241.10–375.10）；公司 FY2026 調整後基本 EPS 指引 328.21（" + Q3B + "）", "賣方預估；調整後口徑")
 add("cons_tp", "賣方平均目標價（9 家；僅 Recon 對照）", "JPY/股", None, 3620.0, None, IP, SAF + "：平均 3,620、中位 3,600、低 3,000、高 4,000；共識評等 Hold（Q3 決算前）", "賣方預估")
+# ---------------- β 與估值橋補列（v0.2；放在清單最後，不移動既有列）
+add("beta_src", "β 做法（1＝四家同業去槓桿中位 → Blume → 依本公司負債比重新加槓桿；0＝本公司兩來源實測 Blume；2＝同業原始中位 Blume、不調槓桿）", "旗標", None, 1, None, AS,
+    "docs/plan/自算產業β_20261105.md（先去槓桿、取同業中位、再 Blume、最後以本公司負債比加槓桿）；不用本公司實測的理由：對東證指數 R² 只有 0.04～0.11、對日經平均 0.00（トレーダーズ・ウェブ https://www.traders.co.jp/stocks/61_4324/technical ，2026-12-24：對東證 90 日 0.49、180 日 0.32；對日經 0.03、−0.07），資料商的兩個值也沒有寫明對哪個大盤；與阿里、美團、拼多多不用資料商低 β 的處理一致")
+add("b_omc", "同業 β 原始值：Omnicom", "—", None, 0.69, None, DE, "software_ai/omnicom In 頁（Fox Business 0.69、StockAnalysis 0.70）")
+add("de_omc", "同業負債 ÷ 市值：Omnicom", "倍", None, 0.419, None, DE, "債務 10,243.1 百萬美元（2026-09-30）÷ 市值 24,425（12-23 收盤）")
+add("b_pub", "同業 β 原始值：Publicis", "—", None, 0.64, None, DE, "StockAnalysis 統計頁 Beta (5Y)，2026-11-08")
+add("de_pub", "同業負債 ÷ 市值：Publicis", "倍", None, 0.126, None, DE, "金融負債 3,326 百萬歐元（2026-06-30）÷ 市值 26,303（12-23 收盤）")
+add("b_wpp", "同業 β 原始值：WPP", "—", None, 0.74, None, DE, "https://stockanalysis.com/quote/lon/WPP/statistics/，2026-11-07")
+add("de_wpp", "同業負債 ÷ 市值：WPP", "倍", None, 0.662, None, DE, "調整後淨負債 2,935 百萬英鎊（2026-06-30，https://www.wpp.com/en/news/2026-interim-results）÷ 市值 4,436；總債務未取得，用淨負債會使去槓桿 β 略偏高")
+add("b_hav", "同業 β 原始值：Havas", "—", None, 1.03, None, DE, "https://stockanalysis.com/quote/ams/HAVAS/statistics/，2026-12-19；2024-12 上市，未滿 5 年")
+add("de_hav", "同業負債 ÷ 市值：Havas", "倍", None, 0.21, None, DE, "金融負債 378 百萬歐元（2026-06-30，https://www.havas.com/wp-content/uploads/2026/07/havas-financial-report-half-year-2026.pdf）÷ 市值 1,801")
+add("tx_peer", "同業稅率（去槓桿用）", "比例", None, 0.26, None, AS, "Omnicom 25.5%、Publicis 25.9%；Havas 2026 上半年 30.6%；單一值近似，影響不到 0.01")
+add("wacc_adj", "WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）", "比例", -0.01, 0.0, 0.01, AS, "DCF 規格第 4 節：敏感度至少涵蓋 WACC ±1pt；基準 0。方向參考：公司 2025 年底商譽減損測試的稅前折現率 Americas 10.3%、EMEA 10.7%（" + TSN + "），約當稅後 8.1%～8.3%，高於本模型")
+add("beta_adj", "β 平移（Blume 後、加槓桿前；±0.3）", "—", -0.3, 0.0, 0.3, AN, "docs/plan/自算產業β_20261105.md：敏感度低／高＝採用值 ±0.3")
+add("inv_eq", "非營業股票投資（2025-12-31 帳面；上市 40,587＋未上市 23,605）", "JPY M", 0.0, 64192.0, None, D0, YSR + "：其他金融資產中的股票 64,192；DCF 標準規格 3a「非營業權益投資計入」（以帳面計，未扣出售稅負；9-30 分項未揭露）；低＝不計入")
+add("pens", "退休福利負債（2026-06-30）", "JPY M", None, 16180.0, None, D0, H1R + "：Liability for retirement benefits 16,180；類債項目，自股權價值扣除")
+add("putl", "股票買取義務（2026-06-30；對子公司少數股東）", "JPY M", None, 4006.0, None, D0, H1R + "：第三級公允價值負債 stock purchase obligations 4,006；類債項目")
+add("nds_omc", "同業淨負債 ÷ 近四季營收：Omnicom（企業價值口徑對照）", "倍", None, 0.2604, None, DE, "（10,243.1 − 3,796.4）÷ 24,757；來源同 de_omc")
+add("nds_pub", "同業淨負債 ÷ 近四季營收：Publicis（企業價值口徑對照）", "倍", None, 0.067, None, DE, "（3,326 − 2,111）÷ 18,129；來源同 de_pub")
+add("nds_wpp", "同業淨負債 ÷ 近四季營收：WPP（企業價值口徑對照）", "倍", None, 0.2211, None, DE, "2,935 ÷ 13,272；來源同 de_wpp")
+add("nds_hav", "同業淨負債 ÷ 近四季營收：Havas（企業價值口徑對照）", "倍", None, 0.0256, None, DE, "76 ÷ 2,964；來源同 de_hav")
 SC = {
  "a32": ("AI 自動化工時占比 FY2032（國際三分部；占 AI 前工時；線性自 a27）", "比例", 0.10, 0.15, 0.25, AS, "三情境分化依據：創意、製作、媒體企劃與 CXM 的自動化強度。unit_economics L_a32 區間 0.15–0.60（Assumed）；與 Omnicom、Publicis 同取區間下段", ""),
  "r": ("價格保留率（被自動化工時中仍向客戶收取的比例）", "比例", 0.50, 0.35, 0.20, AS, "分化依據：計價模式。國際的代理費多按投入工時計價，工時減少時客戶要求降費；日本媒體佣金按媒體量計價（另由 k_jp 降低自動化強度）；unit_economics L_r 0.10–0.70", ""),
@@ -464,7 +486,7 @@ for si, s in enumerate("ABC"):
             for k in INTL: S[R("seg_" + k)] = f"={R(k + '0')}*(1-{R('a')}*(1-{I('r_'+s)})-{R('d')}+{R('n')})"
             E = lambda k: f"$E${rows[k]}"
             S[R("m_jp")] = f"={E('m_jp')}"
-            for k in INTL: S[R("m_" + k)] = f"={E('m_' + k)}+{I('mi_d')}*MIN({R('t')},2)/2"
+            for k in INTL: S[R("m_" + k)] = f"={E('m_' + k)}+{I('mi_am' if k == 'am' else 'mi_d')}*MIN({R('t')},2)/2"
             SL = I("salr")
             S[R("op_jp")] = f"={R('seg_jp')}*({R('m_jp')}+{SL})-{SL}*({R('jp0')}*(1-{I('cs')}*{R('ajp')})+{I('c_u')}*{R('m_incr')})"
             for k in INTL:
@@ -665,12 +687,12 @@ RCR_REV27, RCR_OM27 = 5, 6
 # ---------------- Val 頁
 V = SH["Val"]
 VR = {}
-vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "valr", "gate", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
-         "sp2", "ndh", "cashx", "ndebt", "nciv", "nci_r", "assocv", "netcash", "oncfav", "sh_dil", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
+vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "valr", "gate", "rec", "tp_ref", "sp1", "wh", "b_un", "de_now", "beta_l", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
+         "sp2", "ndh", "cashx", "ndebt", "nciv", "nci_r", "assocv", "inveqv", "pensv", "putv", "netcash", "oncfav", "sh_dil", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
          "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "ownh", "own_ev", "own_mult", "own_ps", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "stale_rf",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps_med", "ps_n", "ps_note",
-         "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note", "sp11", "cm_be"]
+         "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note", "sp11", "cm_be", "sp12", "evh", "ev1", "ev2", "ev3", "ev4", "ev_med", "ev_own", "ev_comp", "ev_tp"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
 V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 股數）加權；目標價為 12 個月後（股價基準日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
 V.cell(VR["hint"], 1, "同業 4 家（Omnicom、Publicis、WPP、Havas；名單在看結果前依「全球上市廣告控股公司」定好，少於 8 家，不做迴歸；博報堂 DY 2433.T 不在收盤檔，未列）；P/S 分母皆為毛額營收，各家毛額對淨營收的差距不同（電通營收約為淨營收 1.2 倍），口徑只近似可比。rel_mult：" + RM_TXT + "（承重輸入，見 In 頁 cm_adj；評等分界見本頁「評等分界」列）。")
@@ -697,22 +719,30 @@ vrow("gate", "入不敷出判定用：基準情境 FY2026–FY2030 收支合計�
 vrow("rec", "投資建議", f'=IF(AND(B{VR["gate"]}<0,OR(B{VR["valr"]}="買進",B{VR["valr"]}="強力買進")),"收支不足",B{VR["valr"]})')
 vrow("tp_ref", "只看 Comparable 的目標價（上檔空間見右）", f"=B{VR['comp_tp']}", f"=B{VR['comp_tp']}/B{VR['px']}-1")
 V.cell(VR["wh"], 1, "折現率（DCF）").font = BOLD
-vrow("ke", "股權成本 ke（rf＋β×ERP；β＝Blume 調整＝0.67×原始＋0.33）", f"={I('rf')}+(0.67*{I('beta_raw')}+0.33)*{I('erp')}")
+_un = ",".join(f"{I('b_' + k)}/(1+(1-{I('tx_peer')})*{I('de_' + k)})" for k in ("omc", "pub", "wpp", "hav"))
+vrow("b_un", "四家同業去槓桿 β 中位（β÷(1＋(1−稅率)×負債÷市值)）", f"=MEDIAN({_un})")
+vrow("de_now", "本公司負債 ÷ 市值（不含租賃）", f"=B{VR['dmkt']}/B{VR['emkt']}")
+vrow("beta_l", "採用 β（(0.67×去槓桿中位＋0.33＋平移)×(1＋(1−稅率)×本公司負債÷市值)；beta_src＝0 為本公司實測、2 為同業原始中位）",
+     f"=IF({I('beta_src')}=1,(0.67*B{VR['b_un']}+0.33+{I('beta_adj')})*(1+(1-{I('tax')})*B{VR['de_now']}),IF({I('beta_src')}=0,0.67*{I('beta_raw')}+0.33,0.67*{I('beta_peer')}+0.33))")
+vrow("ke", "股權成本 ke（rf＋採用 β×ERP）", f"={I('rf')}+B{VR['beta_l']}*{I('erp')}")
 vrow("kd", "稅前債務成本（rf＋利差）", f"={I('rf')}+{I('kd_sp')}")
 vrow("kdat", "稅後債務成本", f"=B{VR['kd']}*(1-{I('tax')})")
 vrow("emkt", "股權市值（JPY M；評價股數 × 現價）", f"={I('px')}*B{VR['sh']}")
 vrow("dmkt", "金融負債（JPY M；不含租賃）", f"={I('debt')}")
 vrow("ewt", "股權權重", f"=B{VR['emkt']}/(B{VR['emkt']}+B{VR['dmkt']})")
-vrow("wacc", "WACC", f"=B{VR['ewt']}*B{VR['ke']}+(1-B{VR['ewt']})*B{VR['kdat']}")
+vrow("wacc", "WACC", f"=B{VR['ewt']}*B{VR['ke']}+(1-B{VR['ewt']})*B{VR['kdat']}+{I('wacc_adj')}")
 vrow("ronic", "RONIC（＝WACC＋利差）", f"=B{VR['wacc']}+{I('ronic_sp')}")
 vrow("g", "永續成長率", f"={I('g_tv')}")
 V.cell(VR["ndh"], 1, "淨現金（2026-09-30 資產負債表；JPY M；金融負債為公司債與借款，不含租賃負債〔FCFF 已扣租賃付款〕；加權益法投資〔9-30 帳面〕；FY2025、FY2026 無股利；非控制權益占淨利約 11–12%〔主要為電通綜研〕，帳面 59,862 明顯低於其分得的價值，改按比例扣除）").font = BOLD
 vrow("cashx", "現金及約當現金", f"={I('cash')}")
 vrow("ndebt", "金融負債", f"={I('debt')}")
 vrow("nciv", "非控制權益（帳面；只作對照，估值改按 nci_pct 比例扣除）", f"={I('nci')}")
-vrow("nci_r", "非控制權益分走的價值比例（＝非控制權益占淨利 nci_pct；DCF 與 Comparable 的股權價值 × (1 − 本列)）", f"={I('nci_pct')}")
+vrow("nci_r", "非控制權益分走的價值比例（＝非控制權益占淨利 nci_pct；只乘 DCF 的股權價值；同業市值本來就不含非控制權益）", f"={I('nci_pct')}")
 vrow("assocv", "加：權益法投資帳面值（權益法損益不在 FCFF 內）", f"={I('assoc_bs')}")
-vrow("netcash", "淨現金加權益法投資（負值＝淨債務；非控制權益另按比例扣）", f"=B{VR['cashx']}-B{VR['ndebt']}+B{VR['assocv']}")
+vrow("inveqv", "加：非營業股票投資（帳面）", f"={I('inv_eq')}")
+vrow("pensv", "減：退休福利負債", f"={I('pens')}")
+vrow("putv", "減：股票買取義務", f"={I('putl')}")
+vrow("netcash", "淨現金加權益投資、減類債（負值＝淨債務；非控制權益另按比例扣）", f"=B{VR['cashx']}-B{VR['ndebt']}+B{VR['assocv']}+B{VR['inveqv']}-B{VR['pensv']}-B{VR['putv']}")
 vrow("oncfav", "對照（不計入）：其他非流動金融資產（JPY M；含上市與未上市股票、押金等）；C 欄＝若計入，評價日每股價值增加（JPY）", f"={I('oncfa')}", f"=B{VR['oncfav']}*(1-B{VR['nci_r']})/B{VR['sh']}")
 vrow("sh_dil", "稀釋股（股票報酬計畫；M）", f"={I('sh_dil')}")
 vrow("sh", "評價股數（M；流通＋稀釋股）", f"={I('sh_basic')}+B{VR['sh_dil']}")
@@ -732,15 +762,15 @@ for si, s in enumerate("ABC"):
     w = f"MIN(1,(DCF!$E${DR[s]['end']}-{I('px_date')})/365)"
     V[f"{col}{VR['ttm_rev']}"] = f"={w}*PL!E{PR[s]['rev']}+(1-{w})*PL!F{PR[s]['rev']}"
     V[f"{col}{VR['mult']}"] = f"=$B${VR['ps_med']}*{I('cm_adj')}"
-    V[f"{col}{VR['ev_c']}"] = f"={col}{VR['ttm_rev']}*{col}{VR['mult']}*(1-$B${VR['nci_r']})"
-    V[f"{col}{VR['comp12']}"] = f"={col}{VR['ev_c']}/$B${VR['sh']}"
-    V[f"{col}{VR['ref1']}"] = f"={col}{VR['ttm_rev']}*$B${VR['ps_med']}*$B${VR['own_ratio']}*(1-$B${VR['nci_r']})/$B${VR['sh']}"
+    V[f"{col}{VR['ev_c']}"] = f"={col}{VR['ttm_rev']}*{col}{VR['mult']}"
+    V[f"{col}{VR['comp12']}"] = f"={col}{VR['ev_c']}/{I('sh_basic')}"
+    V[f"{col}{VR['ref1']}"] = f"={col}{VR['ttm_rev']}*$B${VR['ps_med']}*$B${VR['own_ratio']}/{I('sh_basic')}"
     V[f"{col}{VR['wb']}"] = f"={I('w_dcf')}*{col}{VR['dcf12']}+(1-{I('w_dcf')})*{col}{VR['comp12']}"
     V[f"{col}{VR['wc']}"] = f"={col}{VR['wb']}/$B${VR['px']}-1"
 vrow("pvx", "明確期 FCFF 現值（JPY M）"); vrow("tvpv", "永續價值現值（JPY M）"); vrow("ev", "企業價值 EV（JPY M）"); vrow("eq", "歸屬母公司股權價值（(EV＋淨現金)×(1−非控制權益比例)；JPY M）")
 vrow("vps0", "每股價值（評價日；JPY）"); vrow("dcf12", "DCF 情境目標價（12 個月後＝每股價值×(1+ke)−股利；JPY）"); vrow("tvsh", "永續價值占 EV 比例")
 V.cell(VR["ch"], 1, "Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標日 TTM 營收 ÷ 股數）").font = BOLD
-vrow("ttm_rev", "目標日 TTM 營收（JPY M；FY2026 與 FY2027 依目標日窗口加權）"); vrow("mult", "套用 P/S（同業中位 P/S × rel_mult〔cm_adj，退路值 1.00〕）"); vrow("ev_c", "Comparable 歸屬母公司股權價值（P/S × 目標日 TTM 營收 ×(1−非控制權益比例)；JPY M）"); vrow("comp12", "Comparable 情境目標價（P/S 主腿；JPY；股權價值÷評價股數）")
+vrow("ttm_rev", "目標日 TTM 營收（JPY M；FY2026 與 FY2027 依目標日窗口加權）"); vrow("mult", "套用 P/S（同業中位 P/S × rel_mult〔cm_adj，本公司歷史讀數〕）"); vrow("ev_c", "Comparable 歸屬母公司股權價值（P/S × 目標日 TTM 營收；同業市值已不含非控制權益，不再扣；JPY M）"); vrow("comp12", "Comparable 情境目標價（P/S 主腿；JPY；股權價值÷流通股數）")
 vrow("ref1", "對照（不進加權）：同業中位 P/S × 本公司現行 P/S 相對值（JPY）")
 V.cell(VR["gaph"], 1, "DCF 與 Comparable 落差分解（情境 B；每股 JPY；公式組成）").font = BOLD
 vrow("gap", "落差：DCF 情境 B 目標價 − Comparable 情境 B 目標價", f"=D{VR['dcf12']}-D{VR['comp12']}")
@@ -752,7 +782,7 @@ V.cell(VR["ownh"], 1, "本公司現行倍數 ÷ 同業中位數與隱含重估�
 vrow("own_ev", "電通現行企業價值（現價 × 評價股數 ÷(1−非控制權益比例) ＋ 金融負債 − 現金 − 權益法投資；JPY M）", f"=B{VR['emkt']}/(1-B{VR['nci_r']})+B{VR['dmkt']}-B{VR['cashx']}-B{VR['assocv']}")
 vrow("own_mult", "電通現行 EV ÷ FY2026E EBITA（情境 B）", f"=B{VR['own_ev']}/PL!E{PR['B']['ebita']}")
 vrow("own_ps", "電通現行 P/S（%s；市值 ÷ TTM 營收至 2026-09-30；股數 259.586M）" % PPF, OWN_PS)
-vrow("own_ratio", "現行 P/S ÷ 同業中位 P/S（與 Comparable 腿同口徑：現行 P/S ÷(1−非控制權益比例)，即含非控制權益的股權價值 ÷ 營收；C 欄＝未換算的市值口徑，與 relmult 序列同口徑）", f"=B{VR['own_ps']}/(1-B{VR['nci_r']})/B{VR['ps_med']}", f"=B{VR['own_ps']}/B{VR['ps_med']}")
+vrow("own_ratio", "現行 P/S ÷ 同業中位 P/S（兩邊都是市值 ÷ 合併營收，市值已不含非控制權益；與歷史相對倍數序列同口徑）", f"=B{VR['own_ps']}/B{VR['ps_med']}")
 vrow("rerate", "若相對倍數由現行值回到 rel_mult 基準的隱含股價變動", f"={I('cm_adj')}/B{VR['own_ratio']}-1")
 V.cell(VR["g3h"], 1, "合理性關卡（工作單 G3 第 3 條；發布前必查）").font = BOLD
 vrow("g3_dcf", "DCF 目標價 ÷ 現價（小於 0.25 或大於 4 觸發）", f"=B{VR['dcf_tp']}/B{VR['px']}")
@@ -778,7 +808,7 @@ for i, tk in enumerate(PPC["peers"]):
     V.cell(rw, 5, f'=IF(NETWORKDAYS(MIN(C{rw},{I("px_date")}),MAX(C{rw},{I("px_date")}))-1>2,"逾期","")')
 vrow("ps_med", "同業中位數 P/S（現價日同業 P/S；Sens 對照案可切換為資料庫最近一季中位）", f"=IF({I('ps_use_db')}=1,{I('ps_med_db')},MEDIAN(B{VR['ps1']}:B{VR['ps4']}))")
 vrow("ps_n", "家數", f"=COUNT(B{VR['ps1']}:B{VR['ps4']})")
-V.cell(VR["ps_note"], 1, "G14：同業 P/S 取 %s 現價日（逾期家數 %d／%d）；資料庫最近一季（%s）同業中位 %.2f（%d 家），現價日中位相對它 %+.1f%%。WPP 擇倫敦普通股（便士）並把 TTM 營收換成便士。電通自身 P/S %.4f（股數改用公司半期報告 259.586M、前三季營收用精確值）。rel_mult 用退路值 1.00（方法 %s；PS 有效點不足 12，Assumed）。未納入：博報堂 DY（2433.T，收盤檔無代號）、Stagwell、S4 Capital（收盤檔無代號）、Interpublic（已併入 Omnicom）。" % (
+V.cell(VR["ps_note"], 1, "G14：同業 P/S 取 %s 現價日（逾期家數 %d／%d）；資料庫最近一季（%s）同業中位 %.2f（%d 家），現價日中位相對它 %+.1f%%。WPP 擇倫敦普通股（便士）並把 TTM 營收換成便士。電通自身 P/S %.4f（股數改用公司半期報告 259.586M、前三季營收用精確值）。rel_mult 用本公司 10 個半年點中位（方法 %s；規格退路值 1.00 只作對照）。未納入：博報堂 DY（2433.T，收盤檔無代號）、Stagwell、S4 Capital（收盤檔無代號）、Interpublic（已併入 Omnicom）。" % (
     PP["as_of"], PPC["n_stale"], PPC["n_listed"], PPC["db_last_quarter"]["q"], PPC["db_last_quarter"]["median"], PPC["db_last_quarter"]["n_peers"], PPC["change_vs_db"] * 100, OWN_PS, RM_METHOD))
 
 V.cell(VR["sbch"], 1, "股票薪酬加回 DCF 對照讀數（G5 第 3 條；只作對照，不進加權目標價；FCFF 與永續價值的營業利潤基礎各加回股票薪酬＝營收 × 股票薪酬占營收）").font = BOLD
@@ -797,8 +827,16 @@ vrow("sbc_dcf12", "DCF（股票薪酬加回）情境目標價（JPY；12 個月�
 vrow("sbc_cmp", "對照：DCF（股票薪酬加回；情境加權）相對標準 DCF 目標價的差距", f"=B{VR['sbc_dcf12']}/B{VR['dcf_tp']}-1")
 vrow("sbc_w", "對照：若 DCF 改用加回讀數，加權目標價（JPY）與上檔空間", f"={I('w_dcf')}*B{VR['sbc_dcf12']}+(1-{I('w_dcf')})*B{VR['comp_tp']}", f"=B{VR['sbc_w']}/B{VR['px']}-1")
 vrow("cm_be", "評等分界：加權上檔達 +25%（買進）所需的 Comparable 倍數調整係數 cm_adj（其他輸入不變；Comparable 對 cm_adj 為線性）",
-     f"=((1.25*B{VR['px']}-{I('w_dcf')}*B{VR['dcf_tp']})/(1-{I('w_dcf')})*B{VR['sh']})/(B{VR['ps_med']}*(1-B{VR['nci_r']})*({wr('A')}*C{VR['ttm_rev']}+{wr('B')}*D{VR['ttm_rev']}+{wr('C')}*E{VR['ttm_rev']}))")
+     f"=((1.25*B{VR['px']}-{I('w_dcf')}*B{VR['dcf_tp']})/(1-{I('w_dcf')})*{I('sh_basic')})/(B{VR['ps_med']}*({wr('A')}*C{VR['ttm_rev']}+{wr('B')}*D{VR['ttm_rev']}+{wr('C')}*E{VR['ttm_rev']}))")
 V.cell(VR["sbc_note"], 1, "標準 DCF 把股票薪酬當費用（營業利益已扣）；加回讀數未計入加回後的稀釋，因此高估，只作與標準讀數對照；不進加權目標價、不改評等。電通 FY2025 股份基礎給付費用 1,532 百萬日圓（占營收 0.11%，有價證券報告書），兩讀數差距小。")
+
+V.cell(VR["evh"], 1, "企業價值口徑對照（不進加權）：同業 EV/S＝P/S＋淨負債÷近四季營收").font = BOLD
+for i_, (k_, n_) in enumerate((("omc", "Omnicom"), ("pub", "Publicis"), ("wpp", "WPP"), ("hav", "Havas")), 1):
+    vrow(f"ev{i_}", f"{n_} EV/S", f"=B{VR['ps' + str(i_)]}+{I('nds_' + k_)}")
+vrow("ev_med", "同業中位 EV/S", f"=MEDIAN(B{VR['ev1']}:B{VR['ev4']})")
+vrow("ev_own", "本公司現行 EV/S（市值＋金融負債−現金，÷近四季營收）與相對同業中位", f"=B{VR['own_ps']}*(1+(B{VR['ndebt']}-B{VR['cashx']})/({I('px')}*{I('sh_basic')}))", f"=B{VR['ev_own']}/B{VR['ev_med']}")
+vrow("ev_comp", "若同業腿改用 EV/S：情境 B 目標價（(營收×EV/S×rel_mult＋淨現金)×(1−非控制權益比例)÷流通股數）", f"=(D{VR['ttm_rev']}*B{VR['ev_med']}*{I('cm_adj')}+B{VR['netcash']})*(1-B{VR['nci_r']})/{I('sh_basic')}")
+vrow("ev_tp", "若同業腿改用 EV/S：加權目標價（情境 B 同業腿近似）與上檔", f"={I('w_dcf')}*B{VR['dcf_tp']}+(1-{I('w_dcf')})*B{VR['ev_comp']}", f"=B{VR['ev_tp']}/B{VR['px']}-1")
 
 for s in "ABC":
     for y in FC:
@@ -823,7 +861,7 @@ RV = {}
 RD["A1"] = "反向 DCF：現價隱含什麼。以情境 B 路徑為底，兩個封閉解（DCF 對營業利益率與營收規模都是線性）；主導變數的整本重算反解在 Recon 第 4 節。"
 RD["A2"] = "讀法：隱含值是「DCF 每股價值（評價日）＝現價」的點，不是評等門檻。營業利益率以營收為分母（IFRS 營業利益；營收約為淨營收 1.2 倍）。"
 rv_rows = [("lab", "項目"), ("v0", "情境 B 每股價值（評價日；JPY）"), ("px", "現價（JPY）"), ("gap", "現價與 DCF 每股價值之差（換算為含非控制權益的股權價值；JPY M）"),
-           ("k_m", "營業利益率全期平移 1 個百分點對股權價值的影響（JPY M）"), ("d_m", "現價隱含的營業利益率平移（百分點）"), ("m_fy32", "情境 B FY2032E 營業利益率"), ("m_imp", "現價隱含的 FY2032 營業利益率"),
+           ("k_m", "營業利益率全期平移 1 個百分點對股權價值的影響（JPY M）"), ("d_m", "現價隱含的營業利益率平移（百分點）"), ("m_fy32", "情境 B FY2032E 營業利益率"), ("m_imp", "現價隱含的 FY2032 營業利益率"), ("m_fy26", "情境 B FY2026E 營業利益率（扣除一次性利得）"),
            ("ev0", "情境 B 企業價值（JPY M）"), ("ev_imp", "現價隱含的企業價值（JPY M）"), ("scale", "現價隱含的營收規模倍數（相對情境 B）"),
            ("mult_imp", "現價隱含的 P/S（目標日 TTM 營收；情境 B）"), ("mult_peer", "同業中位數 P/S"), ("ps", "說明：P/S 為股權口徑")]
 for i, (k, lab) in enumerate(rv_rows): RV[k] = 4 + i; RD.cell(4 + i, 1, lab)
@@ -834,11 +872,12 @@ terms = "+".join(f"PL!{YC[y]}{b_['rev']}*DCF!{YC[y]}{DR['B']['frac']}*DCF!{YC[y]
 RD[f"B{RV['k_m']}"] = f"=0.01*(1-{I('tax')})*(({terms})+PL!K{b_['rev']}*(1+Val!B{VR['g']})*(1-Val!B{VR['g']}/Val!B{VR['ronic']})/(Val!B{VR['wacc']}-Val!B{VR['g']})/(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1})"
 RD[f"B{RV['d_m']}"] = f"=B{RV['gap']}/B{RV['k_m']}"
 RD[f"B{RV['m_fy32']}"] = f"=PL!K{STR['營業利益率']}"
+RD[f"B{RV['m_fy26']}"] = f"=(PL!E{b_['ebit']}-PL!E{b_['gain']})/PL!E{b_['rev']}"
 RD[f"B{RV['m_imp']}"] = f"=B{RV['m_fy32']}+B{RV['d_m']}/100"
 RD[f"B{RV['ev0']}"] = f"=Val!D{VR['ev']}"
 RD[f"B{RV['ev_imp']}"] = f"=B{RV['px']}*Val!B{VR['sh']}/(1-Val!B{VR['nci_r']})-Val!B{VR['netcash']}"
 RD[f"B{RV['scale']}"] = f"=B{RV['ev_imp']}/B{RV['ev0']}"
-RD[f"B{RV['mult_imp']}"] = f"=B{RV['px']}*Val!B{VR['sh']}/(1-Val!B{VR['nci_r']})/Val!D{VR['ttm_rev']}"
+RD[f"B{RV['mult_imp']}"] = f"=B{RV['px']}*{I('sh_basic')}/Val!D{VR['ttm_rev']}"
 RD[f"B{RV['mult_peer']}"] = f"=Val!B{VR['ps_med']}"
 RD.cell(RV["ps"], 2, "—")
 
@@ -927,10 +966,10 @@ if sens:
     Se.cell(rr + 1, 1, "註：tp_w（情境權重）不列；he_*（Tokenomics 持有成本）不適用：電通不持有算力。")
     if sens.get("beta_be"):
         bbe = sens["beta_be"]
-        Se.cell(rr + 3, 1, "β 評等分界（整本重算割線法）：加權上檔恰為 +50%（強力買進／買進分界）所需的 β；其他輸入維持基準").font = BOLD
-        Se.cell(rr + 4, 1, "β 原始值（beta_raw）"); Se.cell(rr + 4, 4, bbe["raw"])
-        Se.cell(rr + 5, 1, "β（Blume 調整後＝0.67×原始＋0.33）"); Se.cell(rr + 5, 4, f"=0.67*D{rr + 4}+0.33")
-        Se.cell(rr + 6, 1, "該 β 下的加權目標價（JPY；目標＝現價×1.5）"); Se.cell(rr + 6, 4, bbe["tp"]); Se.cell(rr + 6, 5, f"=D{rr + 6}/{I('px')}-1")
+        Se.cell(rr + 3, 1, "β 評等分界（整本重算割線法）：加權上檔恰為 +25%（買進／中立分界）與 +50%（買進／強力買進分界）所需的採用 β；其他輸入維持基準").font = BOLD
+        Se.cell(rr + 4, 1, "採用 β（降為中立的分界，上檔 +25%）"); Se.cell(rr + 4, 4, bbe["b25"]); Se.cell(rr + 4, 5, bbe["w25"])
+        Se.cell(rr + 5, 1, "採用 β（升為強力買進的分界，上檔 +50%）"); Se.cell(rr + 5, 4, bbe["b50"]); Se.cell(rr + 5, 5, bbe["w50"])
+        Se.cell(rr + 6, 1, "說明：D 欄為 β，E 欄為該 β 下的 WACC")
         SE_BBE = rr + 4
 SE_END = hdr_r + len(SE_ROWS)
 
@@ -943,8 +982,8 @@ src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['f
             ("季度報表", SAQ),
             ("同業", "Omnicom：SEC 10-Q 2026 Q3；Publicis：公司新聞稿；WPP：SEC 6-K 與 20-F；Havas：公司新聞稿（皆經 data/px/peer_fundamentals_%s.csv）" % PX.DATE),
             ("同業倍數", "同業 P/S：software_ai/data/relmult_hist/out/%s（價格日 %s）；同業 OMC、PUB、WPP_L、HAVAS（companies.d/dentsu.json）" % (PPF, PP["as_of"])),
-            ("歷史相對倍數", "software_ai/data/relmult_hist/out/dentsu.json（產生日 %s；方法 %s；PS %d 點、PSG %d 點；季報公司，未達 12 點，用退路值 1.00）" % (RM.get("generated", "—"), RM_METHOD, RM_VP.get("ps", 0), RM_VP.get("psg", 0))),
-            ("市場資料", "software_ai/data/px/%s（DENTSU 收盤 %s；USDJPY %.2f）；日本 10 年期 rf 2.70%%（Trading Economics 2026-12-18，本模型自填）；Beta：StockAnalysis 統計頁（2026-09-24）與 GuruFocus；賣方共識：StockAnalysis 預測頁（2026-09-11）" % (PXF, PXS, FXC["rate"])),
+            ("歷史相對倍數", "software_ai/data/relmult_hist/out/dentsu.json（產生日 %s；方法 %s；PS %d 點、PSG %d 點；季報公司，未達 12 點，用本公司歷史讀數，見 In 頁 cm_adj）" % (RM.get("generated", "—"), RM_METHOD, RM_VP.get("ps", 0), RM_VP.get("psg", 0))),
+            ("市場資料", "software_ai/data/px/%s（DENTSU 收盤 %s；USDJPY %.2f）；日本 10 年期 rf 2.70%%（Trading Economics 2026-12-18，本模型自填）；Beta：四家同業（In 頁 b_*、de_*）；本公司實測只作對照；賣方共識：StockAnalysis 預測頁（2026-09-11）" % (PXF, PXS, FXC["rate"])),
             ("本版事前驗證", "未做")]
 for i, (a, b2) in enumerate(src_rows, 3): So.cell(i, 1, a); So.cell(i, 2, b2)
 
@@ -957,44 +996,45 @@ Rm["A2"] = "命題、結論與重點觀察的數字由公式自本檔其他頁�
 Rm["A3"] = (f'="命題：電通在廣告代理與行銷服務次產業中 AI 方向屬「侵蝕」：國際三分部（Americas、EMEA、APAC，FY2025 占淨營收 58%）按工時計價，AI 壓縮創意與媒體企劃工時，2026 年又流失大客戶；日本（42%、調整後營業利益過半）以媒體佣金為主、市占高。情境 B 在 FY2032 的 AI 淨效果（淨營收口徑）為 "&TEXT(Seg!K{sb["net"]}/1000,"#,##0")&" 十億圓（新服務 "&TEXT(Seg!K{sb["incr"]}/1000,"#,##0")&" − 定價侵蝕 "&TEXT(Seg!K{sb["eros"]}/1000,"#,##0")&" − 自製流失 "&TEXT(Seg!K{sb["dis"]}/1000,"#,##0")&" ＋ 日本淨增量 "&TEXT(Seg!K{sb["m_incr"]}/1000,"#,##0")&" − 推論成本 "&TEXT(Seg!K{sb["inf"]}/1000,"0.0")&"），調整後營業利益率 FY2026 "&TEXT(PL!E{OMR},"0.0%")&" → FY2028 "&TEXT(PL!G{OMR},"0.0%")&" → FY2032 "&TEXT(PL!K{OMR},"0.0%")&"。"')
 Rm["A4"] = "命題的可證偽指標：日本有機成長能否回到正值（2026 第三季 −2.4%，首次轉負）、Americas 大客戶流失是否在 FY2027 止血（FY2026 指引 −5%～−6%）、國際三分部利益率能否隨重組回升（2026 前三季 Americas 19.6%、EMEA 9.0%、APAC −2.5%）、總部費用是否如計畫削減；任何一項偏離情境區間即須重估。"
 Rm["A5"] = (f'="投資建議（在自動化、價格保留、新服務、客戶自製流失與日本 AI 淨效果五項落在情境 A 到 C 區間的基準假設下）："&{VB("rec")}&"；加權目標價 "&TEXT({VB("tp")},"0.00")&" 圓，上檔空間 "&TEXT({VB("up")},"+0.0%;-0.0%")&"（現價 "&TEXT({VB("px")},"#,##0")&" 圓，"&TEXT({VB("px_date")},"yyyy-mm-dd")&"）"')
-Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 圓；情境 B 落差 "&TEXT({VB("gap")},"+#,##0;-#,##0")&" 圓，其中時點 "&TEXT({VB("gap_t")},"+#,##0;-#,##0")&"、倍數 "&TEXT({VB("gap_m")},"+#,##0;-#,##0")&"、股票薪酬 0、槓桿 0；WACC "&TEXT({VB("wacc")},"0.0%")&"（β 兩來源 0.35／0.14，Blume 後 0.49）。"')
+Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 圓；情境 B 落差 "&TEXT({VB("gap")},"+#,##0;-#,##0")&" 圓，其中時點 "&TEXT({VB("gap_t")},"+#,##0;-#,##0")&"、倍數 "&TEXT({VB("gap_m")},"+#,##0;-#,##0")&"、股票薪酬 0、槓桿 0；WACC "&TEXT({VB("wacc")},"0.0%")&"（β "&TEXT({VB("beta_l")},"0.00")&"：四家同業去槓桿後取中位、再依本公司負債比加回）。"')
 Rm["A7"] = (f'="二、情境 B FY2026 淨營收 "&TEXT(PL!E{b["nr"]}/1000,"#,##0")&" 十億圓（公司指引 1,230）、調整後營業利益 "&TEXT(PL!E{b["om"]}/1000,"#,##0")&" 十億圓（指引 166）、利益率 "&TEXT(PL!E{OMR},"0.0%")&"；分部利益率日本 "&TEXT(Seg!E{sb["m_jp"]},"0.0%")&"、Americas "&TEXT(Seg!E{sb["m_am"]},"0.0%")&"、EMEA "&TEXT(Seg!E{sb["m_em"]},"0.0%")&"、APAC "&TEXT(Seg!E{sb["m_ap"]},"0.0%")&"。"')
 Rm["A8"] = (f'="三、每任務推論成本（Tokenomics Sol 層級）"&TEXT(Seg!E{sb["cps"]},"#,##0")&" 圓，FY2032 推論成本僅占淨營收 "&TEXT(Seg!K{sb["inf"]}/Seg!K{sb["nr"]},"0.00%")&"；AI 對電通的影響在國際按工時計費業務的定價與流失，不在推論成本。"')
-Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率（營收口徑）"&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；現行 P/S "&TEXT({VB("own_ps")},"0.00")&" 倍，為同業中位數 "&TEXT({VB("ps_med")},"0.00")&" 倍的 "&TEXT({VB("own_ratio","C")},"0.00")&" 倍；換成與 Comparable 腿同口徑（含非控制權益）為 "&TEXT({VB("own_ratio")},"0.00")&" 倍（Comparable 用退路值 "&TEXT({I("cm_adj")},"0.00")&"）；現行 EV／FY2026E EBITA "&TEXT({VB("own_mult")},"0.0")&" 倍；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"。"')
+Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率（營收口徑）"&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"；FY2026 扣除一次性利得為 "&TEXT(RevDCF!B{RV["m_fy26"]},"0.0%")&"）；現行 P/S "&TEXT({VB("own_ps")},"0.00")&" 倍，為同業中位數 "&TEXT({VB("ps_med")},"0.00")&" 倍的 "&TEXT({VB("own_ratio")},"0.00")&" 倍（同業比較用本公司 5 年中位 "&TEXT({I("cm_adj")},"0.00")&"）；現行 EV／FY2026E EBITA "&TEXT({VB("own_mult")},"0.0")&" 倍；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"。"')
 Rm["A10"] = (f'="五、情境 A／B／C 加權目標價 "&TEXT(Val!C{VR["wb"]},"#,##0")&"／"&TEXT(Val!D{VR["wb"]},"#,##0")&"／"&TEXT(Val!E{VR["wb"]},"#,##0")&" 圓；FY2032 AI 淨效果 A／B／C 為 "&TEXT(Seg!K{SR["A"]["net"]}/1000,"#,##0")&"／"&TEXT(Seg!K{SR["B"]["net"]}/1000,"#,##0")&"／"&TEXT(Seg!K{SR["C"]["net"]}/1000,"#,##0")&" 十億圓。"')
 if SE_BBE and sens:
-    _jr = next((SE_ROWS[i] for i, c_ in enumerate(sens["cases"]) if c_["key"] == "joint:beta_peer+cm_read"), None)
-    _pr = next((SE_ROWS[i] for i, c_ in enumerate(sens["cases"]) if c_["key"] == "beta_raw:peer"), None)
-    if _jr and _pr:
-        Rm["A11"] = (f'="六、評等的脆弱性：強力買進主要靠低實測 β（兩來源 Blume 後 "&TEXT(0.67*{I("beta_raw")}+0.33,"0.00")&"）；β（Blume 後）達約 "&TEXT(Sens!D{SE_BBE + 1},"0.00")&"（原始 "&TEXT(Sens!D{SE_BBE},"0.00")&"）時降為買進；'
-                     f'β 改用四家同業中位（原始 "&TEXT({I("beta_peer")},"0.000")&"，Blume 後 "&TEXT(0.67*{I("beta_peer")}+0.33,"0.00")&"）時加權目標價 "&TEXT(Sens!D{_pr},"#,##0")&" 圓（"&TEXT(Sens!D{_pr}/{I("px")}-1,"+0.0%;-0.0%")&"，"&Sens!I{_pr}&"），再與相對倍數實測讀數 "&TEXT({RM_PSR},"0.00")&" 組合時 "&TEXT(Sens!D{_jr},"#,##0")&" 圓（"&TEXT(Sens!D{_jr}/{I("px")}-1,"+0.0%;-0.0%")&"，"&Sens!I{_jr}&"）。"')
+    _row = lambda key: next((SE_ROWS[i] for i, c_ in enumerate(sens["cases"]) if c_["key"] == key), None)
+    _o, _f, _t = _row("beta_src:own"), _row("cm_adj:fallback"), _row("wacc_adj:imp")
+    _txt = lambda rw: f'TEXT(Sens!D{rw},"#,##0")&" 圓（"&TEXT(Sens!D{rw}/{I("px")}-1,"+0.0%;-0.0%")&"，"&Sens!I{rw}&"）'
+    if _o and _f and _t:
+        Rm["A11"] = (f'="六、評等的邊界：採用 β 高於 "&TEXT(Sens!D{SE_BBE},"0.00")&"（WACC "&TEXT(Sens!E{SE_BBE},"0.0%")&"）降為中立、低於 "&TEXT(Sens!D{SE_BBE + 1},"0.00")&" 升為強力買進；'
+                     f'改回本公司實測 β 為 "&{_txt(_o)}；相對倍數改用規格退路值 1.00 為 "&{_txt(_f)}；國際業務改用公司減損測試的折現率為 "&{_txt(_t)}。"')
 Rm["A12"] = "v1.3 展示層"
 Rm["A13"] = (f'="電通集團："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 圓（上檔 "&TEXT({VB("up")},"+0.0%;-0.0%")&"）；本版未做事前驗證。"')
 Rm["A14"] = "本版要點"
 Rm["A15"] = "公司以淨營收（營收扣營業成本）與調整後營業利益管理；本模型直接用四個報告分部（日本、Americas、EMEA、APAC）的淨營收與調整後營業利益率，加其他與消除、總部費用等於集團數，核對差 0。"
 Rm["A16"] = "命題模組為原型 L＋A：國際三分部按工時計價（自動化、價格保留、新服務、客戶自製流失），日本套部分自動化（k_jp）與日本 AI 淨效果 u；國際另加重組改善 mi_d、總部費用削減 cen_cut。各分部 AI 前成長率、自動化比例、價格保留率、新服務、流失與 u 皆為 Assumed，情境分化依據見 In 頁。"
-Rm["A17"] = "國際事業：2025 年起評估出售，2026 年改為自行整頓（減法人、成本減 500 億圓以上、FY2027 無虧損市場、FY2028 利益率 16%）；本模型只計一半的總部削減與 1.5 點國際利益率改善，不假設出售或達成 16%。FY2025 商譽減損 396.1bn、FY2025 與 FY2026 停發股利；2026 第一季出售電通銀座大樓（利益 29.6bn）屬一次性，不進 NOPAT。Comparable 主腿為 P/S；rel_mult：" + RM_TXT + "。"
+Rm["A17"] = "國際事業：2025 年起評估出售，2026 年改為自行整頓（減法人、成本減 500 億圓以上、FY2027 無虧損市場、FY2028 利益率 16%）；本模型只計一半的總部削減與 EMEA、APAC 1.5 點利益率改善，Americas 不計改善（公司減損測試假設 16.6%～18.2%，低於現況），不假設出售或達成 16%。FY2025 商譽減損 396.1bn、FY2025 與 FY2026 停發股利；2026 第一季出售電通銀座大樓（利益 29.6bn）屬一次性，不進 NOPAT。Comparable 主腿為 P/S；rel_mult：" + RM_TXT + "。"
 Rm["A18"] = "未做事項：股票薪酬加回 DCF 只作對照（不進加權目標價）；事前驗證；匯率：國際三分部占淨營收約 58%，本模型以 2026 年日圓口徑外推、不另做匯率走勢；2026-12-18 美元兌日圓 161.5 為近年弱勢日圓，若日圓回升，以日圓計的國際營收與利潤會下降，屬未建模的下檔；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：電通不自建算力。"
-Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")}/1000,"#,##0")&" 十億圓、FY2026 淨營收對指引差 "&TEXT({VB("g3_rev")},"0.0%")&"、調整後營業利益率相對差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"；"&IF({VB("up")}>0.25,"cm_adj 須降到 "&TEXT({VB("cm_be")},"0.00")&" 以下評等才落到中立（診斷：上檔主要來自 DCF：β 低使 WACC 僅 "&TEXT({VB("wacc")},"0.0%")&"、永續價值占 EV "&TEXT(Val!D{VR["tvsh"]},"0%")&"；β 取 1.0 時仍為買進，見 Sens 頁）","cm_adj 達 "&TEXT({VB("cm_be")},"0.00")&" 時評等升為買進")&"；恆等式核對皆為 0。"')
+Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")}/1000,"#,##0")&" 十億圓、FY2026 淨營收對指引差 "&TEXT({VB("g3_rev")},"0.0%")&"、調整後營業利益率相對差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"；"&IF({VB("up")}>0.25,"cm_adj 須降到 "&TEXT({VB("cm_be")},"0.00")&" 以下評等才落到中立（診斷：現價隱含的 FY2032 利益率低於 2026 年扣除一次性利得後的水準，模型則假設日本小幅成長、重組費用退場、總部費用降目標的一半；WACC "&TEXT({VB("wacc")},"0.0%")&"、永續價值占 EV "&TEXT(Val!D{VR["tvsh"]},"0%")&"）","cm_adj 達 "&TEXT({VB("cm_be")},"0.00")&" 時評等升為買進")&"；恆等式核對皆為 0。"')
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率 "&TEXT({I("rf_date")},"yyyy-mm-dd")&"（與現價日相差 "&TEXT({VB("stale_rf")},"0")&" 個交易日，"&{VB("stale_rf","C")}&"）；同業 P/S 價格日 {PP["as_of"]}（逾期 {PPC["n_stale"]} 家）；無風險利率取 Trading Economics 日本 10 年期（本模型自填；共用參數檔 JP 值為 {RFC["date"]}）。2026 第三季（2026-11-16 公布）已滾入。"')
-Rm["A22"] = "主要失效條件（可觀察）：日本有機成長連續兩季為負、Americas FY2027 有機仍低於 −3%、國際三分部利益率未回升、大客戶續流失、商譽再減損（FY2025 末 Americas 商譽測試假設 FY2026 −8.2%、FY2027 −3.6%）、日圓大幅升值。"
+Rm["A22"] = "主要失效條件（可觀察）：日本有機成長連續兩季為負、Americas FY2027 有機仍低於 −3%、國際三分部利益率未回升、大客戶續流失、商譽再減損（FY2025 末 Americas 商譽測試假設淨營收成長 −8.2%～1.5%、利益率 16.6%～18.2%）、日圓大幅升值。"
 Rm["A23"] = "風險登錄"
 Rm["A24"] = "風險"; Rm["B24"] = "是否建模"; Rm["C24"] = "理由"; Rm["D24"] = "觀察指標"
 risks = [("AI 取代創意、製作與媒體企劃工時（定價侵蝕）", "是", "a32、r 三情境；k_jp", "國際分部利益率、員工數"), ("客戶自製或改用平台 AI 工具、大客戶流失", "是", "d32 三情境；g_am27", "Americas、EMEA 有機成長"),
-         ("日本國內成長放緩（電視廣告式微、平台分流）", "是", "g_jp、u32", "日本有機成長、日本利益率"), ("國際重組成效不如計畫", "是", "mi_d、cen_cut、rx27、rx_run", "國際利益率、總部費用"),
+         ("日本國內成長放緩（電視廣告式微、平台分流）", "是", "g_jp、u32", "日本有機成長、日本利益率"), ("國際重組成效不如計畫", "是", "mi_d、mi_am、cen_cut、rx27、rx_run", "國際利益率、總部費用"),
          ("推論成本", "是", "Tokenomics 任務 5 成本，Sens 上界", "總部與其他費用")]
 for i, rk in enumerate(risks, 25):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
 Rm.cell(31, 1, "工作表：README、In、Q、Seg、PL、DCF、Val、RevDCF、Recon、Sens、Sources")
 Rm["A33"] = "頁"; Rm["B33"] = "輸入"; Rm["C33"] = "推導量"; Rm["D33"] = "因果方向"
-mp = [("Seg", "m9_jp/am/em/ap、y9_*、f25_*、m25_*、o9_*、g4_*、om_q4d、g_jp、g_am27、g_am、g_em、g_ap、mi_d、cen_cut、salr、k_jp、hc26、hrs、hg、a27、a32_A/B/C、r_A/B/C、n27、n32_A/B/C、d27、d32_A/B/C、u27、u32_A/B/C、c_u、cs、tlen、cps、fxj、px_dec", "四分部淨營收、分部利益率、定價侵蝕、自製流失、新服務、日本淨增量、推論成本、AI 後人力、總部費用", "AI 前成長 → 自動化與流失 → 侵蝕；重組 → 國際利益率"),
+mp = [("Seg", "m9_jp/am/em/ap、y9_*、f25_*、m25_*、o9_*、g4_*、om_q4d、g_jp、g_am27、g_am、g_em、g_ap、mi_d、mi_am、cen_cut、salr、k_jp、hc26、hrs、hg、a27、a32_A/B/C、r_A/B/C、n27、n32_A/B/C、d27、d32_A/B/C、u27、u32_A/B/C、c_u、cs、tlen、cps、fxj、px_dec", "四分部淨營收、分部利益率、定價侵蝕、自製流失、新服務、日本淨增量、推論成本、AI 後人力、總部費用", "AI 前成長 → 自動化與流失 → 侵蝕；重組 → 國際利益率"),
       ("PL", "am_h1、am_run、h1_gain、m9_opu、m9_op、rx_q4、rx27、rx_run、oth9、q4_fin、oth_net、m9_ebt、m9_tax、m9_nci、tax、nci_pct、dep_r、capex_pct、lease_pct、li_pct、wc_k、m9_wc、wc_q4r、m9_acq、acq_q4、acq_run、dps_f", "調整後營業利益、IFRS 營業利益、EBITA、FCFF、淨利、EPS", "分部利益 − 總部 − 推論成本 → 調整後營業利益 → NOPAT → FCFF"),
-      ("Val", "rf、beta_raw、erp、kd_sp、g_tv、ronic_sp、li_pct、w_dcf、cm_adj、股數與淨現金", "WACC、DCF、P/S Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × TTM 營收 → 加權"),
+      ("Val", "rf、beta_src、b_*、de_*、beta_adj、wacc_adj、erp、kd_sp、g_tv、ronic_sp、li_pct、w_dcf、cm_adj、股數與淨現金", "WACC、DCF、P/S Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × TTM 營收 → 加權"),
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.1.1（2026-12-24，Gemini 稽核第 26 批）：前三季數字改取決算短信原檔（權益法投資 62,797、營運資金流出 19,575、2025 前三季分部營業利益等）；租賃付款補上利息（原只計本金），終值也扣稅後租賃利息；股票薪酬改用實際金額；推論價格上界改讀 Tokenomics v22.6；15 列情境輸入補區間；營收與營業利益預測幾乎不變。v0.1（2026-12-21）：首版；結構以 Publicis（淨營收口徑、四條業務線）為樣板，改為四個報告分部（日本、Americas、EMEA、APAC；原型 L＋A）；季報處理參照 Omnicom；資料為 CSV（data/inputs/in.csv）＋建置程式。"
+Rm["A39"] = "版本沿革：v0.2（2026-12-24）：折現率改用同業 β（去槓桿後依本公司負債比加回）；同業比較不再重複扣非控制權益、每股改除流通股數、相對倍數改用本公司 5 年實測中位；Americas 利益率不再假設回升；營運資金回流率改用 2025 年實績；股權價值加入股票投資並扣退休福利負債與股票買取義務。v0.1.1（2026-12-24，Gemini 稽核第 26 批）：前三季數字改取決算短信原檔（權益法投資 62,797、營運資金流出 19,575、2025 前三季分部營業利益等）；租賃付款補上利息（原只計本金），終值也扣稅後租賃利息；股票薪酬改用實際金額；推論價格上界改讀 Tokenomics v22.6；15 列情境輸入補區間；營收與營業利益預測幾乎不變。v0.1（2026-12-21）：首版；結構以 Publicis（淨營收口徑、四條業務線）為樣板，改為四個報告分部（日本、Americas、EMEA、APAC；原型 L＋A）；季報處理參照 Omnicom；資料為 CSV（data/inputs/in.csv）＋建置程式。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14
