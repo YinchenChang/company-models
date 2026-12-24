@@ -1,0 +1,12 @@
+symbol,name,anchor_px,ntm_eps,tag,asof,after_results,source,note
+2801.T,龜甲萬,1783.0,71.0389,Interested-party,2026-12-03,Y,https://stockanalysis.com/quote/tyo/2801/,"Forward PE 24.93（2026-12-03 頁面，股價 1,771）→ 1771÷24.93＝71.04；期間為資料商的未來 12 個月，沒有做年度加權。頁面晚於 11-09 財報。前一版為 72.7（財報前）。"
+2269.T,明治 HD,4618.0,255.8442,Interested-party,2026-12-17,Y,https://stockanalysis.com/quote/tyo/2269/statistics/,"Forward PE 18.48（2026-12-17 頁面，股價 4,728）→ 4728÷18.48＝255.8；期間為資料商的未來 12 個月，兩個年度的個別共識未取得，沒有做年度加權。頁面晚於 Q2 財報（11 月）。"
+2809.T,Kewpie,4858.0,207.0345,Interested-party,2026-11-16,Y,https://stockanalysis.com/quote/tyo/2809/statistics/,"Forward PE 23.74（2026-11-16 頁面，股價 4,915）→ 4915÷23.74＝207.0；期間為資料商的未來 12 個月，個別年度共識未取得，沒有做年度加權。會計年度 11 月結束；頁面晚於 Q3 財報（10 月初）。"
+MKC,McCormick,47.400002,3.21,Interested-party,2026-12-11,Y,https://stockanalysis.com/stocks/mkc/forecast/,FY2026（2026-11-30 止，4Q 未公布）共識 3.09、FY2027 3.21。FY2027 涵蓋未來 12 個月的 11.24/12；FY2028 未取得，故直接用 FY2027（若 FY2028 同樣成長 3.9%，換算值約 3.218，差 0.3%）。3Q26 財報（10 月初）後。
+NESN.SW,Nestlé,85.55,4.7743,Interested-party,2026-11-27,Y,https://stockanalysis.com/quote/swx/NESN/forecast/,換算：0.0219×4.52＋0.9781×4.78＝4.774（2026-12-31 為本年度結束日，距 2026-12-23 8 天）。頁面標示更新 2026-11-27，19 家；公司半年度才公布盈餘，10 月為九個月營收；共識晚於兩者。
+2897.T,日清食品 HD,2825.5,173.1585,Interested-party,2026-08-07,N,https://stockanalysis.com/quote/tyo/2897/statistics/,2938.5 ÷ 16.97；早於 11-11 財報。11-06 頁面為 173.9，幾乎相同；財報後共識未取得
+4004.T,Resonac,10995.0,717.162,Interested-party,2026-09-25,N,https://stockanalysis.com/quote/tyo/4004/statistics/,"14,960 ÷ 20.86；早於 11 月財報；10-06 個股頁為 17,815 ÷ 25.10＝709.8；財報後共識未取得"
+4186.T,東京應化,6416.0,396.9784,Interested-party,2026-10-19,N,https://stockanalysis.com/quote/tyo/4186/statistics/,"8,277 ÷ 20.85；早於 11-10 財報；財報後共識未取得"
+3110.T,日東紡,2098.5,126.0229,Interested-party,2026-09-18,N,https://stockanalysis.com/quote/tyo/3110/statistics/,"3,080 ÷ 24.44；早於 11 月財報；10-30 個股頁為 2,814.5 ÷ 21.95＝128.2；財報後共識未取得"
+4063.T,信越化學,5237.0,312.0424,Interested-party,2026-10-21,N,https://stockanalysis.com/quote/tyo/4063/statistics/,"5,882 ÷ 18.85；10-23 個股頁為 5,826 ÷ 18.67＝312.1，相同；10 月底財報後共識未取得"
+4062.T,Ibiden,4672.0,181.8026,Interested-party,2026-10-23,N,https://stockanalysis.com/quote/tyo/4062/statistics/,"8,512 ÷ 46.82；早於 10-29 財報；財報後共識未取得"

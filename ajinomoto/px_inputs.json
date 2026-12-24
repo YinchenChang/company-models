@@ -31,12 +31,6 @@
   },
   {
    "sheet": "In",
-   "cell": "I106",
-   "kind": "date",
-   "anchor": "11-20"
-  },
-  {
-   "sheet": "In",
    "cell": "H104",
    "kind": "note",
    "symbol": "2802.T",
@@ -417,6 +411,13 @@
      "anchor_close": 85.55
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E163",
+   "kind": "datefn",
+   "symbol": "2802.T",
+   "anchor": "2026-11-20"
   }
  ]
 }

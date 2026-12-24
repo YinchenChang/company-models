@@ -22,10 +22,10 @@ c_g27,0.2363,%,Interested-party,,,https://www.stockopedia.com/share-prices/ajino
 c_eps27,=c_eps26*(1+c_g27),¥,Derived,,,上兩列推導,,共識 FY2027 EPS（＝共識 FY2026 EPS ×（1＋年增））,直接數字：未找到,
 c_rev27,1840.0,¥B,Interested-party,,,https://stockanalysis.com/quote/tyo/2802/forecast/：Revenue Next Year 1.84 兆（+6.41%）,,共識 FY2027 營收,—,source
 px,4872,¥,Verified,,,Yahoo Finance 日線收盤 2026-11-05（2802.T）,,股價（2026-11-05 收盤）,"v0.3.3 為 2026-11-04 收盤 4,945（Yahoo Finance 日線收盤 2026-11-04）；v0.3.2 為 2026-10-23 收盤 5,064（https://finance.matsui.co.jp/stock/2802/index）",source2
-pe_cf,=px/129.12,x,Derived,,,https://finance.yahoo.co.jp/quote/2802.T：EPS（會社予想）129.12（10-22 頁面 PER 39.08 倍）,,P/E（公司預測；2026-11-05 收盤 ÷ 公司預測 EPS 129.12；11-09 修正後 EPS 141.78 對應倍數見 Val 頁）,v0.3.4 起以 11-05 收盤重算（v0.3.3 為 11-04 收盤）,source
-fpe,=px/(5051/32.76),x,Derived,,,"https://stockanalysis.com/quote/tyo/2802/statistics/：2026-09-25 價格 5,051、Forward PE 32.76（前瞻 EPS＝5,051 ÷ 32.76）",,前瞻 P/E（2026-11-05 收盤 ÷ stockanalysis 前瞻 EPS）,v0.3.4 起以 11-05 收盤重算（v0.3.3 為 11-04 收盤）；https://www.stockopedia.com/share-prices/ajinomoto-co-TYO:2802/：12 月滾動預估 P/E 30.66（10-26）,source;source2
-cons_feps,=5051/32.76,¥,Derived,,,"stockanalysis 2026-09-25 價格 5,051 ÷ 前瞻 P/E 32.76",,共識前瞻 12 月 EPS（＝取得時價格 ÷ 前瞻 P/E）,DBS：FY26F 正常化 EPS 155,
-cons_tp,6321.43,¥,Interested-party,5800,7300,"https://www.simplywall.st/stocks/jp/food-beverage-tobacco/tse-2802/ajinomoto-shares/valuation：14 位平均 6,321（最高 7,300、最低 5,800；2026-10-26）",,市場共識目標價（賣方平均）,"https://stockanalysis.com/quote/tyo/2802/forecast/：14 位平均 6,104、中位數 6,200（2026-08-07）；https://kabuyoho.jp/report?bcode=2802：5,906（2026-08）；高盛 6,500（https://cdnfinance.technews.tw/2026/06/23/abf-drives-strong-performance-brokers-raise-target-prices-ajinomoto-consecutive-record-highs/）、DBS 6,200",source;source2
+pe_cf,=px/141.78,x,Derived,,,公司 2026-11-09 決算短信：全年 EPS 預測 141.78 円,,P/E（公司預測；2026-11-05 收盤 ÷ 公司 11-09 修正預測 EPS 141.78）,v0.3.4 起以 11-05 收盤重算（v0.3.3 為 11-04 收盤）,source
+fpe,=px/(4339/26.02),x,Derived,,,"https://stockanalysis.com/quote/tyo/2802/：2026-12-22 價格 4,339、Forward PE 26.02（前瞻 EPS＝4,339 ÷ 26.02＝166.8）",,前瞻 P/E（2026-11-05 收盤 ÷ stockanalysis 前瞻 EPS）,"v0.4 起改用 11 月財報後的頁面（前版 2026-09-25 為 5,051 ÷ 32.76＝154.2）",source;source2
+cons_feps,=4339/26.02,¥,Derived,,,"stockanalysis 2026-12-22 價格 4,339 ÷ 前瞻 P/E 26.02",,共識前瞻 12 月 EPS（＝取得時價格 ÷ 前瞻 P/E）,DBS：FY26F 正常化 EPS 155,
+cons_tp,6021,¥,Interested-party,5100,7200,"https://stockanalysis.com/quote/tyo/2802/forecast/：平均 6,021、中位數 5,950（最高 7,200、最低 5,100；2026-12-10 頁面，資料更新 2026-11-25，晚於 11-09 決算）",,市場共識目標價（賣方平均）,"前版為 Simply Wall St 14 位平均 6,321（2026-10-26）",source;source2
 so,0.977735616,十億股,Verified,,,"https://www.release.tdnet.info/inbs/140120261106566777.pdf：2026-09-30 977,735,616 股（與 03-31、06-30 同）；自己株式 26,419,939 股（06-30 為 23,173,875）",,期末發行股數（含庫藏）,—,source
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法 B 的 FY2032 營收年增（v0.3 起不再用於 DCF；DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑 fade_gA／B／C,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
@@ -44,3 +44,8 @@ beta_w_fm,=f_fmbp/f_bp,%,Derived,,,公司 FY2026 預測（2026-11-09 修正）�
 beta_u,=0.67*((1-beta_w_fm)*beta_u_food+beta_w_fm*beta_u_chem)+0.33,x,Derived,,,自算產業 β（Andy 2026-11-05 22:55 對照表：JP 食品 0.437 × 68% ＋ JP 電子材料 1.389 × 32%＝0.742；本模型 FM 占比取 Q 頁 FY2026 錨點 32.4%）；用現金修正值：淨現金與投資另計，β 只對營業資產,,產業無槓桿 β（採用值）＝Blume 調整（0.67 ×〔（1 − FM 占比）× 食品 ＋ FM 占比 × 電子材料〕＋ 0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；β 低／高見 Sens,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.3.1 的加權中位數 × 0.8 再 Blume／中位數未調整,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+px_d,"=DATE(2026,11,20)",日期,Verified,,,每週換價時由 tools/weekly_px/hook.py 換成最新收盤日,,股價日,錨點日,
+tgt_d,"=EDATE(px_d,12)",日期,Derived,,,同業倍數用「現在起算未來 12 個月」的共識；本公司用「目標時點起算未來 12 個月」的每股盈餘,,目標時點（股價日＋12 個月）,前版寫死，現改由股價日自動算,
+ntm_a,"=MAX(0,MIN(1,(DATE(2028,3,31)-tgt_d)/365))",%,Derived,,,（會計年度底 − 目標時點）÷ 365,,未來 12 個月落在 FY2027 的比例（2028-03-31 前）,算「現在起算未來 12 個月」時，同一比例用在 FY2026,
+ntm_c,"=MAX(0,MIN(1,(tgt_d-DATE(2028,3,31))/365))",%,Derived,,,目標時點過了會計年度底才會大於 0,,未來 12 個月落在 FY2029 的比例,—,
+ntm_b,=1-ntm_a-ntm_c,%,Derived,,,其餘部分,,未來 12 個月落在 FY2028 的比例,—,
