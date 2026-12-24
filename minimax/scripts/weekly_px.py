@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """MiniMax 每週換價（2026-12-24 接入 tools/weekly_px；由 tools/weekly_px/run_buyers.sh 呼叫，也可單獨執行）。
 
-只換三個價格：MiniMax（0100.HK）、同業智譜（2513.HK）與 Anthropic（ANT）的收盤，取 markets/prices/closes_latest.csv。
-目標時點與未來 12 個月營收的年度權重由 px.py 依現價日自動算；Anthropic 的股數與淨現金讀本專案模型。其餘輸入不動。
+只換三個價格：MiniMax（0100.HK）、同業智譜（2513.HK）與對照用 Anthropic（ANT）的收盤，取 markets/prices/closes_latest.csv。
+目標時點與同業法營收（目標時點起算 12 個月）的年度權重由 px.py 依現價日自動算；Anthropic 的股數與淨現金讀本專案模型。其餘輸入不動。
 兩檔港股收盤日不同（例如其中一檔被 ±40% 隔離而沿用舊價）就停下，不用不同天的價格算同業倍數。
 之後照 build_all.sh 重算情境、敏感度、活頁簿與網頁並核對，覆寫 dist 現行檔。
 用法（repo 根目錄）：python3 minimax/scripts/weekly_px.py

@@ -1,6 +1,6 @@
 """現價與同業報價（data/inputs/px.csv；每週由 scripts/weekly_px.py 換成最新收盤）。
 
-MiniMax 與港股同業智譜必須同一天收盤；第二家同業 Anthropic（ANT，美股）取同一次更新的最新收盤，休市日不同時最多容許相差 5 天，否則停下。可轉債以債務計的前提是現價低於轉換價 335 港元，不成立也停下（要改模型，不是換價）。
+MiniMax 與港股同業智譜必須同一天收盤；對照用的 Anthropic（ANT，美股；不進基準）取同一次更新的最新收盤，休市日不同時最多容許相差 5 天，否則停下。可轉債以債務計的前提是現價低於轉換價 335 港元，不成立也停下（要改模型，不是換價）。
 """
 import csv
 import datetime as _dt
@@ -18,10 +18,11 @@ MM_T, ZP_T, CONV_X = f'{MM:.1f}', f'{ZP:.1f}', f'{CONV / MM:.1f}'
 # 隨現價日走的兩個估值日期參數（v0.3 起自動算；以前停在 2026-11-05）
 _day = _dt.date.fromisoformat(D)
 assert abs((_dt.date.fromisoformat(D_ANT) - _day).days) <= 5, f'ANT 收盤日 {D_ANT} 與 MiniMax {D} 相差超過 5 天'
-assert _day <= _dt.date(2027, 6, 30), '現價日已過 2027 年中：未來 12 個月營收要改用 2027、2028 年加權，評價日也要往前滾'
+assert _day <= _dt.date(2027, 6, 30), '現價日已過 2027 年中：同業的 2027、2028 年共識要重取，評價日也要往前滾'
 VAL_DATE = _dt.date(2026, 6, 30)
 T_TGT = round((_day - VAL_DATE).days / 365 + 1, 6)                                    # 評價日到現價日，再加 12 個月
 W26 = round(max(0, (_dt.date(2026, 12, 31) - _day).days) / 365, 6)                     # 未來 12 個月營收中 2026 年的權重
+W29 = round(max(0, (_day - _dt.date(2026, 12, 31)).days) / 365, 6)                     # 目標時點（現價日＋12 個月）起算 12 個月中 2029 年的比例；2027 年的比例與 W26 相同
 W26_DAYS = max(0, (_dt.date(2026, 12, 31) - _day).days)
 
 
