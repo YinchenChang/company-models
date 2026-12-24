@@ -28,7 +28,7 @@ da_y,0.16,$B,Assumed,0.12,0.25,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）�
 cap_r,0.06,%,Interested-party,0.03,0.09,Motley Fool 2026-08-29：SanDisk FY27 毛資本支出約營收 6%（含與 Kioxia 合資的分攤）,,資本支出 ÷ 營收（含合資群分攤；FY2027 起）,FY26 毛資本支出 0.562（其中合資分攤 0.519；SanDisk FQ4 FY26 簡報，markets/equipment In 頁）,
 payout,0.5,%,Assumed,0.3,0.8,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：新增 $14B 授權（合計剩餘 $15.5B）；FQ4 買回 $4.524B,,買回 ÷ 自由現金流,無現金股利,source
 px,79.24,USD,Verified,,,"工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（closes_20261109_20261120.csv；報價資料最近成交價）（分割後口徑；2026-11-20 起 8:1 分割）；v0.5.6 為 2026-11-13 收盤 885.01（分割前；＝分割後 110.63）；工作單 px1113；Yahoo Finance 日線收盤 2026-11-13（closes_20261020_20261113.csv）（分割前；8:1 分割 11-20 起，分割調整另案）；v0.5.5 為 2026-11-05 收盤 806.43；v0.5.3 為 2026-11-04 收盤 1,037.40；v0.5.2 為 2026-10-23 收盤 1,238.03（stockanalysis）",,股價（2026-11-20 收盤）,"MarketScreener 參考價 1,238.03（同日，分割前）；10-09 為 1,581.82（分割前）",
-bb_px,=px,USD,Derived,,,＝現價,,未來買回均價,,
+bb_px,=px*1.15,USD,Assumed,=px,=px*1.3,＝現價 × 1.15（v0.6：買回分散在未來三年，股價通常隨股東權益成本每年約 14% 上移；原＝現價，等於假設三年都買在今天的價格）,,未來買回均價,記憶體三檔同一做法；低＝現價、高＝現價 × 1.3,
 cons_rev27,49.135,$B,Interested-party,43.4,53.2,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）：49,135；stockanalysis（21 位）平均 49.1、區間 43.4–53.2",,共識營收 FY2027,,source
 cons_rev28,58.436,$B,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）,,共識營收 FY2028,,source
 cons_eps27,27.175,USD,Interested-party,23.37125,29.795,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）：217.4（分割前）÷ 8；stockanalysis（21 位）non-GAAP 214.82、區間 186.97–238.36,,共識 EPS FY2027,,source
@@ -50,3 +50,8 @@ beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案�
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價用股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 cyc_mB,1,x,Assumed,,,＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）,,循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均,v0.5.3 前 fade_mB 直接＝nim10，數值不變；Andy 可改,
 g_epsg,6.575,USD,Verified,,,SanDisk FQ1 FY27 10-Q（2026-10-02 止）合併損益表：Diluted 52.60（分割前，稀釋股數 154 百萬）；8-K EX-99.1 新聞稿同值,,FQ1 FY27 GAAP 稀釋 EPS 實績（分割後＝分割前 52.60 ÷ 8；Q 頁 G8）,"v0.5.9 起（Gemini G-A01R2 sndk-01：Q 頁 GAAP 列原誤填 non-GAAP 49.51 ÷ 8）；10-Q 期後事項 8 比 1 分割擬制表列 6.58（稀釋股數 1,232 百萬，四捨五入差）",
+lta_rpo,88.9,$B,Verified,,,SanDisk FQ1 FY27 10-Q（2026-10-02；SEC XBRL：RevenueRemainingPerformanceObligation 88.9、RevenueRemainingPerformanceObligationPercentage 0.20）,,剩餘履約義務（以合約最低價計，2026-10-02）,前一季（2026-07-03）59.8；是依合約量與最低價算出的金額，不是營收預測,
+lta_12m,0.2,%,Verified,,,SanDisk FQ1 FY27 10-Q（2026-10-02；SEC XBRL：RevenueRemainingPerformanceObligation 88.9、RevenueRemainingPerformanceObligationPercentage 0.20）,,其中未來 12 個月認列的比例（2026-10-02 起）,前一季 19%,
+lta_yrs,4,年,Assumed,3,6,逐年時程的文字未取得；4 年使之後每年的合約量維持約占出貨一半，與公司所說「FY27 約一半位元在長約」一致,,其餘 80% 平均分攤的年數（第 13 個月起）,低 3 年＝集中在前面、高 6 年＝拉長；只影響保護落在哪幾年,
+lta_gm,0.8,%,Interested-party,0.7,0.85,公司財務長：長約底價「每一年至少 80% 毛利率」（媒體標題轉述，https://finance.yahoo.com/markets/stocks/articles/sandisk-cfo-contract-floors-deliver-143633447.html；原文未讀到）,,底價毛利率,底價＝基準每位元成本 ÷（1 − 本值），所以底價會跟著成本每年下降；反查：未來 12 個月合約量約占出貨一半，與公司說法一致,
+lta_real,0.6,%,Assumed,0.19,1.0,低＝客戶財務擔保 16.5 ÷ 88.9＝19%（客戶違約、公司只拿到擔保；擔保金額為媒體標題轉述）；高＝全數履約；基準取兩端中點 60%,,合約保護的兌現比例,市場價遠低於底價時，客戶會要求重談（2019、2023 年記憶體長約都重談過，推論）,
