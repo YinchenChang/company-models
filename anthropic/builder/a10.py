@@ -82,15 +82,15 @@ def build(ctx):
 
     # ═════════════ Funding 第十六節：B1–B3 ═════════════
     F.section("十六、v0.2.0 初步招股說明書（2026-11-10）：B1 IPO＋同步私募進基準（p_ipo_base_switch）、B2 條件式改讀、B3 流動性與 pro forma 對照")
-    px, mid = I("ipo_px"), S("pros_px_mid")
-    F.add("p_px", "發行價（ipo_px＝區間中點 74，區間 70–78；現價另讀 mkt_px）", "$/股", only25(f"={px}"), "INP；SRC_ANT_522")
-    F.add("p_net", "B1 公司淨募資（IPO＋私募；不含超額配售）＝84.6 ＋ 0.793 ×（價格 − 74）", "$B", only25(f"={S('pros_net_proceeds')}+{S('pros_net_per_dollar')}*(«p_px@$»-{mid})"),
+    px, mid, fin = I("ipo_px"), S("pros_px_mid"), I("ipo_final_switch")     # v0.3.0：1＝最終招股說明書（424B4）與 8-K
+    F.add("p_px", "發行價（ipo_px；v0.3.0 起＝實際定價 83；現價另讀 mkt_px）", "$/股", only25(f"={px}"), "INP；SRC_ANT_522")
+    F.add("p_net", "B1 公司淨募資（IPO＋私募；不含超額配售）：最終招股說明書 104.8（開關 0＝84.6 ＋ 0.793 ×（價格 − 74））", "$B", only25(f"={fin}*{S('fin_net_proceeds')}+(1-{fin})*({S('pros_net_proceeds')}+{S('pros_net_per_dollar')}*(«p_px@$»-{mid}))"),
           "SRC_ANT_534、536")
-    F.add("p_wh", "B1 RSU 淨結算代扣稅款＝3.8 ＋ 0.052 ×（價格 − 74）", "$B", only25(f"={S('pros_rsu_withhold')}+{S('pros_rsu_withhold_per_dollar')}*(«p_px@$»-{mid})"),
+    F.add("p_wh", "B1 RSU 淨結算代扣稅款：最終 4.28（開關 0＝3.8 ＋ 0.052 ×（價格 − 74））", "$B", only25(f"={fin}*{S('fin_rsu_withhold')}+(1-{fin})*({S('pros_rsu_withhold')}+{S('pros_rsu_withhold_per_dollar')}*(«p_px@$»-{mid}))"),
           "SRC_ANT_537、538；以募資支付")
-    F.add("p_ipo_net", "B1 進基準的 IPO＋私募淨額＝淨募資 − 代扣稅款", "$B", only25("=«p_net@$»-«p_wh@$»"), "價格 74 時 80.8", name="FND_IPONet", name_cols="D")
-    F.add("p_oa", "B1 超額配售淨額（不計；Sens）＝（93.7 − 84.6）× 價格 ÷ 74", "$B",
-          only25(f"=({S('pros_net_proceeds_oa')}-{S('pros_net_proceeds')})*«p_px@$»/{mid}"), "SRC_ANT_535、534（Derived）")
+    F.add("p_ipo_net", "B1 進基準的 IPO＋私募淨額＝淨募資 − 代扣稅款", "$B", only25("=«p_net@$»-«p_wh@$»"), "v0.3.0：100.5；開關 0、價格 74 時 80.8", name="FND_IPONet", name_cols="D")
+    F.add("p_oa", "B1 超額配售淨額：最終 147M 股 × 83（該部分無承銷費；8-K：全額行使）；開關 0＝（93.7 − 84.6）× 價格 ÷ 74", "$B",
+          only25(f"={fin}*{S('fin_oa_net')}+(1-{fin})*({S('pros_net_proceeds_oa')}-{S('pros_net_proceeds')})*«p_px@$»/{mid}"), "SRC_ANT_535、534（Derived）")
     F.add("p_ipo_base", "B1 計入基準的 IPO 流入（開關 × IPO 列＋超額配售開關 × 超額配售淨額）", "$B",
           lambda i, c: f"={I('p_ipo_base_switch')}*«c_ipo»+{I('p_overallot_switch')}*«p_oa@$»*({c}$6={I('ipo_year')})", "第四節 eq 引用本列", name="FND_IPOInBase")
     F.add("p_pp", "B1 其中：同步私募（Google 10、NVIDIA 10、AMD 2.5、Broadcom 1、Micron 1、Microsoft 1、TSMC 0.5）", "$B",
@@ -103,16 +103,16 @@ def build(ctx):
     # B3
     F.add("p_liq", "B3 9-30 流動性（發行前）＝現金 95.6＋短投 36.3＋循環額度可用 14.8", "$B", only26(f"={S('pros_liq_0930')}"), "SRC_ANT_561；只對照")
     F.add("p_liqc", "B3 檢查：流動性 −（S-1/A 9-30 現金與短投＋循環額度可用）", "$B", only26(f"=«p_liq»-({S('cash_s1a_2026_09_30')}+{S('pros_revolver_avail')})"), "原文捨入")
-    F.add("p_pf", "B3 pro forma as adjusted 現金、約當現金與短投（9-30；以 74；已扣代扣稅款）", "$B", only26(f"={S('pros_cash_pf')}"), "SRC_ANT_560")
-    F.add("p_pfm", "B3 pro forma 依價格連動＝212.684 ＋（淨募資 − 代扣稅款）對價格的變動", "$B",
-          only26(f"=«p_pf»+(«p_ipo_net@$»-({S('pros_net_proceeds')}-{S('pros_rsu_withhold')}))"), "估值頁淨現金使用", name="FND_ProFormaCash", name_cols="E")
+    F.add("p_pf", "B3 pro forma as adjusted 現金、約當現金與短投（9-30；最終 232.351；已扣代扣稅款）", "$B", only26(f"={fin}*{S('fin_cash_pf')}+(1-{fin})*{S('pros_cash_pf')}"), "SRC_ANT_560")
+    F.add("p_pfm", "B3 pro forma 估值用（最終版直接採用；開關 0＝212.684 ＋（淨募資 − 代扣稅款）對價格的變動）", "$B",
+          only26(f"=«p_pf»+(1-{fin})*(«p_ipo_net@$»-({S('pros_net_proceeds')}-{S('pros_rsu_withhold')}))"), "估值頁淨現金使用", name="FND_ProFormaCash", name_cols="E")
     F.add("p_q4f", "B3 模型 2026 Q4 自由現金流＝2026 全年 − 前九月（S-1/A 營業現金流 − 資本支出 − 租賃資產預付）", "$B",
           only26(f"=«fcf»-({S('ocf_s1a_2026_9m')}-{S('capex_s1a_2026_9m')}-{S('leasepre_s1a_2026_9m')})"), "SRC_ANT_518–520")
     F.add("p_pfx", "B3 模型 2026 年底現金 − Q4 自由現金流（模型隱含 9-30 pro forma）", "$B", only26("=«end»-«p_q4f»"), "")
     F.add("p_pfd", "B3 差：模型隱含 − pro forma", "$B", only26("=«p_pfx»-«p_pfm»"),
           "只對照（Checks）；組成：模型年初現金＋已到位股權＋前九月自由現金流（模型）＋IPO 淨額 vs 原文 9-30 現金＋IPO 淨額", name="FND_ProFormaGap", name_cols="E")
 
-    for sh in (R, C, K, F):
+    for sh in (R, C, K, F, Sheet.all["V"]):
         sh.resolve()
     ctx.P["a10"] = dict(R=R, K=K, F=F)
 
