@@ -122,7 +122,7 @@ CONFIG = {
   ("Yahoo Finance 共識", "https://finance.yahoo.com/quote/MU/analysis/"),
   ("Macrotrends P/B", "https://www.macrotrends.net/stocks/charts/MU/micron-technology/price-book"),
  ],
- "readme_extra": ["vv0.3.1：Val 頁新增「十年倍數與規則值」區塊（倍數歷史、分位、規則值與隱含股價；原放在 markets/overview/extract.py），總覽與 HTML 展示層改讀此處；損益、EPS 與原有儲存格不變。", "v0.3：HBM 出貨位元隨情境變動（markets/memory）：2028–29 需求位元 × 情境顆數係數（B 0.8／0.85、C 0.6／0.6；與台積電、Advantest 同一套），供給與 2028 前的單價假設不變。2026–27 與 v0.2.1 相同；情境 A 全部相同；B、C 的 2028–29 HBM 營收下降，營業成本量指數隨 HBM 位元同步下降。", "v0.2.1：Tokenomics v19.0 同步。只有對帳頁的「每顆 GPU 的 NVIDIA 內容」由 51.6 改 42.8 千美元（橋接表 v0.2：GB300 機架基準價 $4.3M）；損益、淨值、估值與 v0.2 相同。", "v0.2：預測延長到 FY2029，情境 C 的谷底（FY28–29）已可見；前兩年與 v0.1 相同。", "複製測試：本檔只換參數（設定檔 micron/company.py）；樣板結構不變。為了美光而改的樣板結構（會計年度、幣別、季價路徑）已先回頭改進樣板 v0.2，SK 海力士 v0.2 同步重建。",
+ "readme_extra": ["vv0.3.1：Val 頁新增「十年倍數與規則值」區塊（倍數歷史、分位、規則值與隱含股價；原放在 markets/overview/extract.py），總覽與 HTML 展示層改讀此處；損益、EPS 與原有儲存格不變。", "v0.3：HBM 出貨位元隨情境變動（markets/memory）：2028–29 需求位元 × 情境顆數係數（係數由 markets/scen 單一來源讀取，現行值見 Mkt 頁；與台積電、Advantest 同一套），供給與 2028 前的單價假設不變。2026–27 與 v0.2.1 相同；情境 A 全部相同；B、C 的 2028–29 HBM 營收下降，營業成本量指數隨 HBM 位元同步下降。", "v0.2.1：Tokenomics v19.0 同步。只有對帳頁的「每顆 GPU 的 NVIDIA 內容」由 51.6 改 42.8 千美元（橋接表 v0.2：GB300 機架基準價 $4.3M）；損益、淨值、估值與 v0.2 相同。", "v0.2：預測延長到 FY2029，情境 C 的谷底（FY28–29）已可見；前兩年與 v0.1 相同。", "複製測試：本檔只換參數（設定檔 micron/company.py）；樣板結構不變。為了美光而改的樣板結構（會計年度、幣別、季價路徑）已先回頭改進樣板 v0.2，SK 海力士 v0.2 同步重建。",
                   "已知簡化：會計年度與日曆季對齊差約 1 個月；HBM 營收美光未揭露（由市場 × 市占推得）；FQ4-26 為 14 週。"],
 }
 
@@ -515,3 +515,60 @@ CONFIG["recon"] = CONFIG["recon"] + [
     ("未來 12 個月以最低價計的已簽約營收（剩餘履約義務 172 × 約 1/4）vs 模型同期營收（B；FY27 × 0.75＋FY28 × 0.25）", "=Y!G{rev}*0.75+Y!H{rev}*0.25", 43.0,
      _10Q1 + " 附註 13：剩餘履約義務 1,720 億美元，約四分之一預計在未來 12 個月認列、其餘 7 年內；以承諾量與最低價計算，公司註明不代表未來營收 [Derived：172 × 1/4]。同期營收＝2026-12～2027-11 約等於 FY2027 後 3/4＋FY2028 前 1/4 [Derived]；剩餘履約義務不含沒有固定價或價格區間的合約，43 是下限。讀法：合約的最低價營收遠低於模型同期營收，合約底價不構成反駁 2028 年回落的證據"),
 ]
+
+# v0.7.0（2026-12-25）：算力線個股檢查修正。(1) 上游 Siliconomics v0.25（NAND 2026Q4–2029 季價）與 markets/scen v0.2；(2) FY27 以 FQ1 實績＋FQ2 指引為起點（cb_1 校準）；
+# (3) 買回均價＝現價 ×1.15；(4) 收斂期營業利益不再扣淨現金利息；(5) FY2030 營收年增不得違反自己的 2029 年底價格路徑。
+# (4)(5) 屬共用樣板 tools/memory_model/build.py 的寫法；共用檔由主線統一處理，本檔在寫 DCF 頁之前改本公司的公式（樣板日後若已改，以下替換不會重複作用）。
+_set_in("cb_1", base=0.137, tag="Derived", src="Micron FQ1-27 新聞稿（8-K Ex.99.1，2026-12-17；網址見 Recon 頁）：取值使 FY27 上半年（基準情境 FY27 ÷ 2）＝FQ1 實績 63.613＋FQ2 指引 68.0 ± 1.5＝131.6；v0.6.0 為 12%。低高依產業 DRAM 位元 CY27 低 20% 段、HBM 占用部分晶圓")
+CONFIG["inputs"] = [(x[:3] + (0.08, x[4], 0.20) + x[6:]) if x[0] == "cb_1" else x for x in CONFIG["inputs"]]
+_set_in("bb_px", base="=px*1.15", tag="Assumed", src="＝現價 × 1.15：未來三年陸續買回，均價取現價與一年後價格（現價 × 約 1.3）的中間；低＝現價、高＝現價 × 1.3；v0.6.0 為現價")
+CONFIG["inputs"] = [(x[:3] + ("=px", x[4], "=px*1.3") + x[6:]) if x[0] == "bb_px" else x for x in CONFIG["inputs"]]
+import re as _re
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "tools"))
+import fcff_dcf as _FD
+if not hasattr(_FD, "_mu_write_detail"):
+    _FD._mu_write_detail = _FD.write_detail
+    # FY2030 年增＝三者取中：(甲) 2029Q4 價格維持、位元零成長；(乙) 原樣板線性收斂值；(丙) 2029Q4 價格維持、位元照 FY2029 假設再長一年。HBM、其他持平
+    _CGN = ("FY2030 年增＝MEDIAN(2029Q4 價格維持且位元零成長、FY2029 年增線性收斂值、2029Q4 價格維持且位元照 FY2029 假設成長；HBM 持平)；"
+            "FY2031＝FY2030 與 fade_g 的中點；FY2032＝fade_g。v0.6.0 直接外插 FY2029 跌幅，保守情境 FY2030 會再跌約 25%，與自己 2029 年底已回升的價格路徑矛盾")
+    def _path_row(P, lab, s):
+        return next(r for r in range(3, 60) if P.cell(r, 1).value == lab and P.cell(r, 2).value == s)
+    def _mu_cg(wb, ws, sh, c9, cols, row, s):
+        P = wb["Path"]; h = next(r for r in range(1, 8) if P.cell(r, 3).value == "2025Q1")
+        assert P.cell(h, 18).value == "2028Q4" and P.cell(h, 22).value == "2029Q4"
+        rt = lambda lab: (lambda r: f"Path!V{r}/AVERAGE(Path!R{r}:U{r})")(_path_row(P, lab, s))
+        d, n = rt("一般 DRAM"), rt("NAND")
+        g = lambda bd, bn: f"({c9}{row['conv']}*({d}*{bd}-1)+{c9}{row['nand']}*({n}*{bn}-1))/{c9}{row['crev']}"
+        ws[f"{cols[0]}{row['cg']}"] = f"=MEDIAN({g('1', '1')},{c9}{row['cg']}+(fade_g{s}-{c9}{row['cg']})/3,{g('(1+cb_3)', '(1+nb_3)')})"
+        ws[f"{cols[1]}{row['cg']}"] = f"=({cols[0]}{row['cg']}+fade_g{s})/2"
+        assert str(ws[f"{cols[2]}{row['cg']}"].value).startswith("=")
+    def _rows(ws, r0, r1):
+        lab = {"conv": "  一般 DRAM", "nand": "  NAND", "crev": "合併營收", "cg": "合併營收年增"}
+        return {k: max(r for r in range(r0, r1) if ws.cell(r, 1).value == t) for k, t in lab.items()}
+    def _wd(ws, r0, paths, *a, **k):
+        wb = ws.parent
+        for p in paths:
+            for y, f in list(p["ebit"].items()):
+                p["ebit"][y] = _re.sub(r"-ncy\*(Y|Sens)![A-Z]+\d+$", "", f)
+            if p.get("ebit_note"): p["ebit_note"] = "FY2030 起＝淨利 ÷（1 − tax）；收斂期淨利率不含利息收入，不再扣（v0.7.0）"
+        ws["A2"] = str(ws["A2"].value).replace(" − ncy × FY2029 年底淨現金（與 Y 頁淨利同一稅率、同一利息口徑；利息收入不進 NOPAT，淨現金另在評價時加入）",
+                                               "（收斂期淨利率是營運口徑的目標值，沒有另加利息收入，所以不再扣淨現金利息；v0.6.0 以前多扣一次；淨現金另在評價時加入）")
+        if paths[0]["name"] == "W":
+            S = wb["Sens"]; _mu_cg(wb, S, "Sens", "E", "FGH", _rows(S, 1, S.max_row + 1), "B")
+        else:
+            Y = wb["Y"]; rw = _rows(Y, 4, 40)
+            for s, c9, cs in (("A", "F", "MNO"), ("B", "I", "PQR"), ("C", "L", "STU")): _mu_cg(wb, Y, "Y", c9, cs, rw, s)
+            Y.cell(rw["cg"], 22, _CGN)
+            Y.cell(rw["crev"], 22, "FY2030 起為收斂法：年增見「合併營收年增」列說明；淨利率由 FY2029 線性收斂到 fade_m（FY2032 達到）；非驅動因子推導")
+            Y["A2"] = "灰底＝FY2030–FY2032 收斂法（上游 DRAM 價格路徑只到 2029Q4）：FY2030 年增受 2029Q4 價格約束（見第 " + str(rw["cg"]) + " 列說明），之後收斂到 fade_g；淨利率線性收斂到 fade_m；股數固定"
+        return _FD._mu_write_detail(ws, r0, paths, *a, **k)
+    _FD.write_detail = _wd
+
+_g = next(i for i, r in enumerate(CONFIG["recon"]) if str(r[0]).startswith("FY27 平均每季營收（A）vs FQ1-27 指引"))
+CONFIG["recon"][_g] = ("FY27 平均每季營收（B）vs FQ2-27 指引 68.0", "=Y!G{rev}/4", 68.0, "Micron FQ1-27 新聞稿（8-K Ex.99.1，2026-12-17；網址見本頁下方）：FQ2-27 指引 68.0 ± 1.5；FQ1 實績 63.613。讀法：模型下半年約等於上半年，低於公司「價格仍緊」的說法")
+CONFIG["version"] = "v0.7.0"
+CONFIG["date"] = "2026-12-25"
+CONFIG["v13_ver"] = ("v0.7.0（2026-12-25）：算力線個股檢查修正——(1) 上游 Siliconomics v0.25 的 NAND 新季價；(2) FY27 以 FQ1 實績 63.613＋FQ2 指引 68.0 為起點（一般 DRAM 位元成長 12% → 13.7%）；"
+                     "(3) 買回均價由現價改為現價 × 1.15；(4) 收斂期營業利益不再多扣一次淨現金利息；(5) FY2030 營收年增受 2029 年底價格約束（保守情境由再跌 25% 改為回升 14%）。上一版（v0.6.0，2026-12-18）：" + CONFIG["v13_ver"])
+CONFIG["a1_note"] = CONFIG["a1_note"] + "；v0.7.0（2026-12-25）：NAND 新季價、FY27 以實績＋指引為起點、買回均價 ×1.15、收斂期營業利益與 FY2030 年增更正"
+CONFIG["readme_tail"] = CONFIG["readme_tail"] + ["v0.7.0：Siliconomics v0.25 的 NAND 新季價；一般 DRAM 位元成長 12% → 13.7%（FY27 上半年＝FQ1 實績＋FQ2 指引）；買回均價＝現價 × 1.15；收斂期營業利益不再扣淨現金利息；FY2030 年增受 2029Q4 價格約束"]
