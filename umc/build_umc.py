@@ -71,7 +71,7 @@ C["px"] = 98.4; C["px_date"] = "2026-11-05"
 C["px_src"] = "Yahoo Finance 日線收盤 2026-11-05（2303.TW）：98.40"; C["px_src2"] = "第 35 點統一價格日；v0.2.2 為 2026-11-04 收盤 105.50；v0.2.1 為 2026-10-22 收盤 125.50（stockanalysis 股價歷史）"
 C["eps_ttm"] = 6.81; C["eps_ttm_src"] = "4Q25 0.81＋1Q–3Q26 6.00（公司 6-K）；含 2Q26 一次性業外"
 C["fpe_lab"] = "前瞻 P/E（stockanalysis，2026-10-22；股價 125.5）"; C["fpe"] = 20.22; C["fpe_src"] = SA
-C["cfeps_lab"] = "共識未來 12 個月 EPS（Yahoo 2026-11-17，第三季財報後）"; C["cfeps"] = "=(0.26/12*1.135+11.74/12*0.9)/5*32.962898"; C["cfeps_src"] = "Yahoo Finance 共識 2026-11-17 快照：ADR 每單位 FY2026 1.135、FY2027 0.900 美元（1 ADR＝5 股，匯率 32.963）；FY2026 剩 0.26 個月＋FY2027 11.74 個月。v0.2.7 為 2026-10-22 股價 125.5 ÷ 前瞻 P/E 20.22＝6.21"
+C["cfeps_lab"] = "共識未來 12 個月 EPS（Yahoo 2026-11-17，第三季財報後）"; C["cfeps"] = "=(0.26/12*1.135+11.74/12*0.9)/5*33.0779"; C["cfeps_src"] = "Yahoo Finance 共識 2026-11-17 快照：ADR 每單位 FY2026 1.135、FY2027 0.900 美元（1 ADR＝5 股，2026-12-23 匯率 33.078）；FY2026 剩 0.26 個月＋FY2027 11.74 個月。v0.2.7 為 2026-10-22 股價 125.5 ÷ 前瞻 P/E 20.22＝6.21"
 C["cons_tp"] = 140.69; C["cons_tp_src"] = "stockanalysis：25 位分析師平均 140.69（2026-10-08 擷取；中位數 135、區間 41–258）"
 C["cons_tp_src2"] = "旺得富 2026-10-17：法人目標價 130–185；FactSet 共識均值 84（口徑不同，未採用）"
 C["nim5"] = "=AVERAGE(51.246/213.011,89.479/278.705,60.99/222.533,47.211/232.303,41.716/237.553)"
@@ -114,8 +114,8 @@ C["seg"] = dict(title="官方報告分部與製程別（最近完整年度＋最
           ("檢查：分部合計 − 合併營收", {"B": "=B36-B4", "C": "=C36-61.81", "D": "=D36-C4", "E": "=E36-D4", "F": "=F36-E4"}, "#,##0.000", "Derived", "—", "應為 0"),
           ("檢查：子列合計 − 分部", {c: f"={c}37+{c}38-{c}36" for c in "CDEFG"}, "#,##0.000", "Derived", "—", "應為 0")])
 C["scn_t"] = {"A": "情境 A（樂觀）：稼動率 95%／94%／93%；售價 +10%／+3%／+2%（公司估 2027 年約一成）；AI 相關 FY2027 +60%、之後 +45% × 顆數 A；Intel 12 奈米 FY2028 2.5 億、FY2029 5 億美元",
-              "B": "情境 B（基準）：稼動率 90%／87%／88%；售價 +9%／0／0（公司口徑約 +10%，扣掉已另列的 AI 相關與產品組合約 1 個百分點）；AI 相關 +40%、之後 × 顆數 B（0.8／0.85）；Intel 12 奈米 1.2 億、3 億美元",
-              "C": "情境 C（保守）：稼動率 82%／76%／80%；售價 0／−6%／−3%（中國成熟製程擴產的價格壓力）；AI 相關 +20%、之後 × 顆數 C（0.6）；Intel 12 奈米 0、0.8 億美元"}
+              "B": "情境 B（基準）：稼動率 90%／87%／88%；售價 +9%／0／0（公司口徑約 +10%，扣掉已另列的 AI 相關與產品組合約 1 個百分點）；AI 相關 +40%、之後 × 顆數 B（@B@）；Intel 12 奈米 1.2 億、3 億美元",
+              "C": "情境 C（保守）：稼動率 82%／76%／80%；售價 0／−6%／−3%（中國成熟製程擴產的價格壓力）；AI 相關 +20%、之後 × 顆數 C（@C@）；Intel 12 奈米 0、0.8 億美元"}
 C["units_a1"] = "Units — 聯電成熟製程晶圓（千片 12 吋約當）、稼動率、售價與新業務（三情境）。產能 FY2026 由出貨 ÷ 稼動率推得；AI 相關營收 FY2028–29 乘 Siliconomics 同字母顆數係數"
 C["units_note"] = "讀法：聯電 EPS 主要由稼動率與美元售價決定；AI 相關（先進封裝矽中介層、矽光子）與 Intel 12 奈米在 FY2029 合計仍低於營收一成，影響在情境 A 的上緣。"
 # v0.2.3（第 35 點）：同業前瞻 P/E 換算到 2026-11-05 收盤＝原 P/E × 11-05 收盤 ÷ 原報價日收盤（共識 EPS 不變；等同 11-04 基準 × 11-05 ÷ 11-04）；原報價日收盤未取得者沿用並註明
@@ -147,7 +147,7 @@ C["recon"] = [("sec", "A. FY2026 錨點 vs 共識與券商"),
     ("FY2027 平均售價年增 vs 公司約一成（百分點）", "=co_asp27", ("aspg", 2027), "優分析 2026-10-28（法說）", "A＝公司說法；B＝公司說法扣掉已另列的 AI 相關與產品組合約 1 個百分點（v0.3 前為 +5%）；C＝漲價落空", "0.0%", True),
     ("FY2027 EPS vs 本土投顧", "=loc_eps27", ("eps", 2027), "旺得富 2026-10-17", "FY2027 共識：未找到", "#,##0.00", False),
     ("FY2029 AI 相關營收 vs 公司目標（US$B）", "=co_ai29", ("ai_usd", 2029), "科技新報 2026-10-06（大摩轉述）", "B、C 乘同字母顆數係數", "0.000", False),
-    ("共識前瞻 12 月 EPS vs 模型（情境加權 2／12 × FY2027＋10／12 × FY2028）", "=cons_feps", ("feps", 0), "Yahoo 共識 2026-11-17", "三欄同值（情境加權）", "#,##0.00", False)]
+    ("共識未來 12 個月 EPS（現在起算）vs 模型（目標時點起算，情境加權）", "=cons_feps", ("feps", 0), "Yahoo 共識 2026-11-17", "三欄同值（情境加權）；兩者期間差一年：共識沒有 FY2028 的免費數字，只作參考", "#,##0.00", False)]
 C["sources"] = [("公司：6-K 3Q26 財報（2026-10-28；營收、毛利率、營業利益、9M26 累計、稼動率 92%、出貨逾 120 萬片、4Q26 指引、資本預算約 1,028 億元）", K3),
     ("公司：6-K 2Q26 財報（2026-07-29；1H26 累計、稼動率 85%、22 奈米 17.5%、2026 資本支出 20 億美元、P4／台南擴產預算 1,487 億元）", K2),
     ("公司：6-K 1Q26 財報（稼動率 79%、22／28 奈米 34%）", K1), ("公司：6-K 4Q25 財報（2026-01-28；4Q25 營收 618.1 億、稼動率 78%、22／28 奈米 36%、FY2025 EPS 3.34）", K4),
@@ -182,7 +182,7 @@ C["readme"] = [
  ("已知限制：(1) 公司不揭露產能、出貨片數（只說 3Q26 逾 120 萬片 12 吋約當）與售價絕對值，產能與售價為推得；(2) 稼動率與售價為公司層級假設，Siliconomics 尚無成熟製程行業層（待併入）；(3) AI 相關營收與 Intel 12 奈米的金額、毛利率、營收分配方式未揭露，皆 Assumed；(4) 2Q26 含約 302 億元投資與股利收益，FY2026 EPS 不能直接外推；(5) 海外可轉債約 18 億美元的轉換稀釋未建模；(6) PL 只有折舊路徑、沒有資本支出推導；v0.2 標準版 DCF 的資本支出、折舊以 FY2023–25 占營收平均推估（資本支出 33.1%、折舊 20.6%），與 PL 折舊路徑口徑不同；(7) 現價為 2026-10-22 收盤（10-28 法說後股價未取得）。", False),
  ("", False),
  ("情境對照表（A／B／C 讀同字母的行業情境；公司特有變數 A 最有利、C 最不利）", True),
- ("行業：AI 相關營收 FY2028–29 乘 Siliconomics um28／um29（A 1.0／1.0、B 0.8／0.85、C 0.6／0.6）；匯率 fx_twd 32（三情境相同）。成熟製程稼動率與價格：Siliconomics 未建，公司層級（待併入 Siliconomics）。不讀 markets/equipment、markets/network（聯電無設備、網通營收）。", False),
+ ("行業：AI 相關營收 FY2028–29 乘 Siliconomics um28／um29（A 1.0／1.0、B @B@、C @C@）；匯率 fx_twd 32（三情境相同）。成熟製程稼動率與價格：Siliconomics 未建，公司層級（待併入 Siliconomics）。不讀 markets/equipment、markets/network（聯電無設備、網通營收）。", False),
  ("公司特有：稼動率 FY2027 95%／90%／82%、FY2028 94%／87%／76%、FY2029 93%／88%／80%；售價 FY2027 +10%／+9%／0、FY2028 +3%／0／−6%、FY2029 +2%／0／−3%（C＝中國成熟製程擴產的價格壓力）；AI 相關 FY2027 +60%／+40%／+20%；Intel 12 奈米 FY2028 2.5／1.2／0、FY2029 5／3／0.8 億美元。", False)]
 C["obs"] = [
  "目標價 NT$76.4（DCF 82.5、Comparable 相對倍數調整後 70.3 各半），比現價 105.5（2026-11-04）低 39.1%，級距 −25%～−50%，投資建議放空；Comparable 單獨為 +12.1%。",
@@ -253,6 +253,11 @@ def hdr(ws, row, labels):
 SC = ("A", "B", "C")
 SCN_NAME = {"A": "樂觀", "B": "基準", "C": "保守"}
 SILV = f"Siliconomics {SIL.VERSION}（siliconomics/data/{SIL.FILE}）"
+def _coef(t):   # 顆數係數文字讀上游，不寫死（v0.3）
+    for k_ in "BC": t = t.replace(f"@{k_}@", "／".join(f"{v:.3g}" for v in (SCN.base(f"um28_{k_}"), SCN.base(f"um29_{k_}")))) if isinstance(t, str) else t
+    return t
+C["scn_t"] = {k_: _coef(v_) for k_, v_ in C["scn_t"].items()}
+C["readme"] = [(_coef(t_), b_) for t_, b_ in C["readme"]]
 TBD = "待併入 Siliconomics"
 
 # ---------------- In ----------------
@@ -793,8 +798,8 @@ for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
 PEER_LAST = 27 + len(PEERS)
 assert PEER_LAST <= 32
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", C["peer_note"])
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "#,##0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(ntm_w27*{_PE(c, 2027)}+ntm_w28*{_PE(c, 2028)}+ntm_w29*{_PE(c, 2029)})" for c in "BCD"), None, None], "#,##0.00",
+     '="目標時點 "&TEXT(tgt_date,"yyyy-mm-dd")&"（股價日＋12 個月，自動算）起算的未來 12 個月：FY2027 "&TEXT(ntm_w27,"0.0%")&"、FY2028 "&TEXT(ntm_w28,"0.0%")&"、FY2029 "&TEXT(ntm_w29,"0.0%")')
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "#,##0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -803,7 +808,7 @@ tset(40, "comp2", "Comparable 目標價（市場主流同業法）", ["=B35", No
 tset(41, "cons", "市場共識目標價", ["=cons_tp", None, None], "#,##0.00", C["cons_tp_src"])
 tset(42, "upw", "上檔空間：加權目標價", ["=B39/px-1", None, None], "0.0%", f"現價＝In 頁 px（{C['px_date']} 收盤）")
 tset(43, "upc", "上檔空間：Comparable 目標價", ["=B40/px-1", None, None], "0.0%")
-tset(44, "geps", "與市場共識目標價的差距：EPS 因素", ["=B34/cons_feps-1", None, None], "0.0%", "本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；共識前瞻 EPS 見 In 頁 cons_feps")
+tset(44, "geps", "與市場共識目標價的差距：EPS 因素", ["=B34/cons_feps-1", None, None], "0.0%", "本模型前瞻 EPS（12 個月後起算）÷ 共識前瞻 EPS（現在起算；沒有 FY2028 共識，期間差一年）− 1；共識前瞻 EPS 見 In 頁 cons_feps")
 tset(45, "gmul", "與市場共識目標價的差距：倍數因素", ["=(cons_tp/cons_feps)/B33-1", None, None], "0.0%")
 V["E45"] = '="共識目標價隱含 "&TEXT(cons_tp/cons_feps,"0.0")&"x，同業中位數 "&TEXT(B33,"0.0")&"x"'
 tset(46, "band", "價格帶（DCF 保守～樂觀）", [f'=TEXT(D{T["dcf12"]},"#,##0")&"～"&TEXT(B{T["dcf12"]},"#,##0")', None, None], "@", "C 情境價值～A 情境價值（推到 12 個月後）")
@@ -830,7 +835,7 @@ def put_case(i, name, setting, keys, blocks, pre, dref, w="tp_w_dcf"):
     SE[f"D{i}"] = f"={pre}E{blocks['A']['eps']}"; SE[f"E{i}"] = f"={pre}F{blocks['A']['eps']}"
     SE[f"F{i}"] = f"=E{i}/E$4-1"
     SE[f"G{i}"] = "=" + "+".join(f"tp_w{s}*{dref[s]}" for s in SC)
-    fe = "+".join(f"tp_w{s}*(2/12*{pre}E{blocks[s]['eps']}+10/12*{pre}F{blocks[s]['eps']})" for s in SC)
+    fe = "+".join(f"tp_w{s}*(ntm_w27*{pre}E{blocks[s]['eps']}+ntm_w28*{pre}F{blocks[s]['eps']}+ntm_w29*{pre}G{blocks[s]['eps']})" for s in SC)
     SE[f"H{i}"] = f"=Val!$B$33*({fe})*rm_factor"
     SE[f"I{i}"] = f"={w}*G{i}+(1-{w})*H{i}"
     SE[f"J{i}"] = f"=I{i}/I$4-1"
@@ -969,6 +974,15 @@ def wta_in_rows():
         wb.defined_names[key] = DefinedName(key, attr_text=f"In!$E${r}")
         r += 1
     SIL.wta_rows(_inp)
+    # v0.3（2026-12-25）：同業法目標時點＝股價日＋12 個月，權重自動算（不寫死）
+    r += 1; IN.cell(r, 1, "Z2. 同業法目標時點（v0.3）").font = BOLD; r += 1
+    _dt = f"DATEVALUE(MID($B${INROW['px']},FIND(\"（\",$B${INROW['px']})+1,10))"
+    for a in (("tgt_date", "同業法目標時點＝股價日＋12 個月", "日期", None, f"=EDATE({_dt},12)", None, "Derived", "股價日讀本頁現價列的日期，每週換價自動跟著變", None),
+              ("ntm_f", "目標時點到當年底占一年的比例", "%", None, "=(DATE(YEAR(tgt_date),12,31)-tgt_date)/365", None, "Derived", "日曆日 ÷ 365", None),
+              ("ntm_w27", "目標時點起未來 12 個月：FY2027 權重", "%", None, "=IF(YEAR(tgt_date)=2027,ntm_f,0)", None, "Derived", "會計年度＝日曆年", None),
+              ("ntm_w28", "目標時點起未來 12 個月：FY2028 權重", "%", None, "=IF(YEAR(tgt_date)=2027,1-ntm_f,ntm_f)", None, "Derived", "同上", None),
+              ("ntm_w29", "目標時點起未來 12 個月：FY2029 權重", "%", None, "=1-ntm_w27-ntm_w28", None, "Derived", "同上", None)):
+        _inp(*a); IN.cell(r - 1, 5).number_format = "yyyy-mm-dd" if a[0] == "tgt_date" else "0.0%"
 def wta_sens():
     t0 = SE.max_row + 3; brow_ = t0 + 9; WB = {}
     for s in SC:

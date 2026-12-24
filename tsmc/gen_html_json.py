@@ -242,7 +242,7 @@ SPEC = {
   ["AI 加速器（HPC 的 AI 子列）", [
     ["加速器顆數（markets/memory，唯讀）", [k for k in I if re.match(r"^(u_(bw|rb|ru|hp|amd|tpu|trn|oth)_\d\d|g29_\w+)$", k)]],
     ["情境顆數係數（個股自訂）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
-    ["每顆台積電內容、價格調升與其他 AI", [k for k in I if k.startswith("ct_")] + ["px27", "px28", "px29", "ai_oth"]],
+    ["每顆台積電內容、價格調升與其他 AI", [k for k in I if k.startswith("ct_")] + ["px27", "px28", "px29", "ai_oth", "ai_cpu", "g_cpu28", "g_cpu29"]],
     ["AI 實績與公司口徑（對帳用）", ["ai25_share", "ai_cagr"]]]],
   ["CoWoS 先進封裝（瓶頸檢查）", [
     ["每片 CoWoS 封裝數", [k for k in I if k.startswith("pp_")]],
@@ -261,6 +261,7 @@ SPEC = {
     ["資本支出與自由現金流", ["capex26", "capex27", "capex28", "capex29", "da_rev", "cx_rev"]],
     ["股價與股數", ["px", "shares"]],
     ["目標價規則（情境權重、DCF 權重）", ["tp_w_dcf", "tp_wA", "tp_wB", "tp_wC"]],
+    ["目標價日與前瞻一年的年度權重（同業法）", ["tgt_date", "ntm_f", "ntm_w27", "ntm_w28", "ntm_w29"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_u_med", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["非控制權益（上市子公司市值、其餘帳面）", ["nci_bk", "nci_bk_l", "own_guc", "sh_guc", "eq_guc", "px_guc", "nci_mv_guc", "own_vis", "sh_vis", "eq_vis", "px_vis", "nci_mv_vis"]],
