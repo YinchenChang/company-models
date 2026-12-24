@@ -113,7 +113,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n0"), " 日圓（現金流折現 ", vv("dcf", "B", "n0"), "、同業倍數 ", vv("cmp", "B", "n0"), "），對現價 ", iv("px", "n0"), " 日圓上檔 ", vv("up", "B", "sp1"),
          "，投資建議", vv("rec"), "；資料商彙整的賣方平均目標價 ", iv("cons_tp", "n0"), " 日圓（決算前，只作對照）。"],
-        ["兩法分歧：現金流折現腿含持有股權每股 ", vv("invps", "B", "n0"), " 日圓、終值占企業價值 ", vv("tvb", "B", "p0"), "；同業倍數腿用韓、港、德、中同業中位數 ", iv("pe_med", "n1"),
+        ["兩法分歧：現金流折現腿含持有股權每股 ", vv("invps", "B", "n0"), " 日圓、終值占企業價值 ", vv("tvb", "B", "p0"), "；同業倍數腿用九家（韓、港、德、中、美、日）同業中位數 ", iv("pe_med", "n1"),
          " 倍，電裝現行前瞻本益比是其 ", vv("pe2", "B", "n2"), " 倍。"],
         ["盈利：FY2026 公司見通し營業利益 ", f"@PL!F{B['op']}|n1", " 十億日圓（利益率 ", f"@PL!F{B['opm']}|p1", "），FY2025 實績 ", f"@PL!E{B['op']}|n1",
          "；情境 B FY2030 利益率 ", f"@PL!J{B['opm']}|p1", "，低於公司中期目標。"],
@@ -150,7 +150,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("pb", "n2"), ("tvb", "p1"),
                                                              ("ncps", "n0"), ("invps", "n0"), ("ai1", "p1"), ("ai2", "p1"), ("ai3", "p1"), ("sme", "p1"), ("sth", "p1"), ("spt", "p1"), ("sel", "p1"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E、中位數與子群", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_mobis", "pe_nexteer", "pe_schaeffler", "pe_bethel", "pe_tuopu", "pe_mbly", "pe_med", "pe_self")]
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_mobis", "pe_nexteer", "pe_schaeffler", "pe_bethel", "pe_tuopu", "pe_mando", "pe_bwa", "pe_aptv", "pe_jtk", "pe_mbly", "pe_med", "pe_self")]
              + [[f"@Val!A{VR[k]}", vv(k, "B", "n2"), "", f"@Val!F{VR[k]}"] for k in ("g1", "g2")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"), ("dps_tgt", "n0"))]}]}
