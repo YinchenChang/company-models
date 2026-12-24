@@ -1,0 +1,7 @@
+key,kind,year,q,revenue,unit,source
+anthropic,Q,2026,1,4.8,$B,anthropic/data/inputs/src.csv SRC_ANT_053
+anthropic,Q,2026,2,11.6,$B,anthropic/data/inputs/src.csv SRC_ANT_382
+anthropic,Q,2026,3,16.8,$B,anthropic/data/inputs/src.csv SRC_ANT_384
+anthropic,Q,2025,2,0.787,$B,anthropic/data/inputs/src.csv SRC_ANT_006
+anthropic,H1,2026,2,16.3,$B,anthropic/data/inputs/src.csv SRC_ANT_380
+anthropic,H1,2025,2,1.1,$B,anthropic/data/inputs/src.csv SRC_ANT_381
