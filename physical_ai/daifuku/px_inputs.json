@@ -2,7 +2,7 @@
  "folder": "physical_ai/daifuku",
  "own_symbol": "6383.T",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）；同業 E116–E118 由 scale 改為公式 sub（2026-12-25）",
  "items": [
   {
    "sheet": "In",
@@ -37,10 +37,14 @@
   {
    "sheet": "In",
    "cell": "E116",
-   "kind": "scale",
-   "symbol": "6954.T",
-   "anchor": 21.1499,
-   "anchor_close": 5047.0
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6954.T",
+     "anchor_close": 5047.0,
+     "text": "5047"
+    }
+   ]
   },
   {
    "sheet": "In",
@@ -53,10 +57,14 @@
   {
    "sheet": "In",
    "cell": "E117",
-   "kind": "scale",
-   "symbol": "6506.T",
-   "anchor": 15.6739,
-   "anchor_close": 3180.0
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6506.T",
+     "anchor_close": 3180.0,
+     "text": "3180"
+    }
+   ]
   },
   {
    "sheet": "In",
@@ -69,10 +77,14 @@
   {
    "sheet": "In",
    "cell": "E118",
-   "kind": "scale",
-   "symbol": "6268.T",
-   "anchor": 13.7701,
-   "anchor_close": 3105.0
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6268.T",
+     "anchor_close": 3105.0,
+     "text": "3105"
+    }
+   ]
   },
   {
    "sheet": "In",

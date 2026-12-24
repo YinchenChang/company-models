@@ -28,8 +28,8 @@ HOMEDIR = os.path.expanduser("~")
 TMP = os.path.join(HOMEDIR, "ov_build")
 LO = ["soffice", f"-env:UserInstallation=file://{HOMEDIR}/lo_omnivision", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML"]
 
-L4 = os.path.join(ROOT, "physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx")
-L6 = os.path.join(ROOT, "physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx")
+L4 = os.path.join(ROOT, "physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx")
+L6 = os.path.join(ROOT, "physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx")
 L4N, L6N = (os.path.relpath(p, ROOT) for p in (L4, L6))
 
 BLUE = Font(color="0000FF")
@@ -79,11 +79,15 @@ def line_data():
     d["cam_pd"] = [(ws6.cell(pr, c).value, f"{L6N} 輸入!{L(c)}{pr}") for c in (7, 8, 9)]
     cv = [r for r in range(1, ws6.max_row + 1) if ws6.cell(r, 1).value == "CAMV" and ws6.cell(r, 3).value == "顆"]
     d["veh_n"] = [(ws6.cell(r, 8).value, f"{L6N} 輸入!H{r}") for r in cv[:3]]
-    for rr, nm in ((89, "low"), (156, "base"), (223, "high")):
-        assert wc.cell(rr, 1).value == "CAMV", rr
+    # 市場規模列：依「5.x 市場規模（…）— 某情境」標題往下找代號，不寫死列號
+    def mkt_row(sc, code):
+        h = [r for r in range(1, wc.max_row + 1) if str(wc.cell(r, 1).value or "").startswith("5.") and str(wc.cell(r, 1).value).endswith(sc)]
+        assert len(h) == 1, (sc, h)
+        return next(r for r in range(h[0], h[0] + 40) if wc.cell(r, 1).value == code)
+    for sc, nm in (("低情境", "low"), ("基準情境", "base"), ("高情境", "high")):
+        rr = mkt_row(sc, "CAMV")
         d["veh_mkt_" + nm] = (wc.cell(rr, 3).value, f"{L6N} 計算!C{rr}")
-    assert wc.cell(155, 1).value == "CAM"
-    d["rob_mkt30"] = (wc.cell(155, 7).value, f"{L6N} 計算!G155")
+    rr = mkt_row("基準情境", "CAM"); d["rob_mkt30"] = (wc.cell(rr, 7).value, f"{L6N} 計算!G{rr}")
     return d
 
 
@@ -528,9 +532,9 @@ def make(over=None, sens=None):
     DC.column_dimensions["A"].width = 70
 
     # ================= Comp =================
-    CP["A1"] = ("Comp：同業前瞻 P/E（stockanalysis.com statistics，資料商）。股價＝" + S_CLOSE + "（Verified）；前瞻 P/E＝原值 × 2026-11-20 收盤 ÷ 原報價（Derived，EPS 不變）。"
+    CP["A1"] = ("Comp：同業前瞻 P/E（stockanalysis.com statistics，資料商）。股價＝最新收盤（日期見 D 欄；Yahoo Finance 日線，每週換價；Verified）；前瞻 P/E＝原值 × 最新收盤（日期見 D 欄）÷ 原報價（Derived，EPS 不變）。"
                 "核心同業 4 家：Sony、舜宇、高通（股價隨每週換價更新）與思特威（取券商報告日的 2027 年預測本益比，不隨換價更新），不做迴歸。")
-    hdr(CP, 4, ["公司", "代號", "股價（2026-11-20）", "報價日", "前瞻 P/E 分母", "前瞻 P/E", "近 12 月 P/E（原報價日）", "5 年 β", "會計口徑", "進中位數", "說明", "原報價", "原報價日", "原前瞻 P/E", "標記與換算"])
+    hdr(CP, 4, ["公司", "代號", "股價（最新收盤，日期見 D 欄）", "報價日", "前瞻 P/E 分母", "前瞻 P/E", "近 12 月 P/E（原報價日）", "5 年 β", "會計口徑", "進中位數", "說明", "原報價", "原報價日", "原前瞻 P/E", "標記與換算"])
     PEERS = [  # (公司, 代號, 11-20 收盤, 原報價, 原報價日, 原前瞻 P/E, 近 12 月 P/E, β, 口徑, 進中位數, 說明, 分母)
         ("Sony", "6758.T", 4312.0, 4322.0, "2026-11-24", 18.07, None, 0.84, "日本基準／IFRS（未查核）", "是", "CIS 全球龍頭（影像感測器為其一部門）；近 12 月每股虧損", "資料商 NTM 共識 EPS"),
         ("舜宇光學", "2382.HK", 58.5, 63.0, "2026-11-24", 13.16, 12.35, 1.22, "IFRS（未查核）", "是", "相機模組（下游客戶端）", "資料商 NTM 共識 EPS"),
@@ -553,10 +557,10 @@ def make(over=None, sens=None):
         if px0: CP.cell(rr, 12, px0).font = BLUE
         CP.cell(rr, 13, d0)
         if pe0 is not None: CP.cell(rr, 14, pe0).font = BLUE
-        CP.cell(rr, 15, ("股價 Verified（" + S_CLOSE + "）；前瞻 P/E Derived：＝原值 × 2026-11-20 收盤 ÷ 原報價（分母 EPS 不變）；原值 " + S_PEER) if px1 else S_SMT if pe0 is not None else "收盤檔無報價或未查，不進中位數")
+        CP.cell(rr, 15, ("股價 Verified（Yahoo Finance 日線最新收盤，日期見 D 欄）；前瞻 P/E Derived：＝原值 × 最新收盤（日期見 D 欄）÷ 原報價（分母 EPS 不變）；原值 " + S_PEER) if px1 else S_SMT if pe0 is not None else "收盤檔無報價或未查，不進中位數")
     CP.cell(15, 1, "核心同業前瞻 P/E 中位數"); CP["F15"] = "=pe_peer"
     CP.cell(14, 1, "對照：再加回 Ambarella 的五家中位數"); CP["F14"] = "=MEDIAN(F5:F9)"
-    CP.cell(16, 1, "本公司現價 ÷ 資料商前瞻 EPS（換算至 2026-11-20；分母：資料商 NTM 共識）"); CP["F16"] = "=F11"
+    CP.cell(16, 1, "本公司現價 ÷ 資料商前瞻 EPS（換算至最新收盤；分母：資料商 NTM 共識）"); CP["F16"] = "=F11"
     CP.cell(17, 1, "本公司現價 ÷ 模型 FY2026 EPS（分母：情境 B，FY2026）"); CP["F17"] = f"=px/PL!F{PR['B']['eps']}"
     CP.cell(18, 1, "本公司現價 ÷ 模型 FY2027 EPS（分母：情境 B，FY2027）"); CP["F18"] = f"=px/PL!G{PR['B']['eps']}"
     CP.cell(19, 1, "本公司現行倍數 ÷ 同業中位數（資料商 NTM 口徑）"); CP["F19"] = "=F16/F15"
@@ -697,7 +701,7 @@ def make(over=None, sens=None):
             RC.cell(rr, 1, lab); RC.cell(rr, 2, v).number_format = "#,##0.00"; RC.cell(rr, 3, b0).number_format = "#,##0.00"; RC.cell(rr, 5, note); rr += 1
     RC.column_dimensions["A"].width = 70; RC.column_dimensions["E"].width = 90
     # ================= 對帳 =================
-    DZ["A1"] = "對帳：本模型使用的「線層級」變數（與 physical_ai/lines/ 各線模型對帳；本模型讀線 v0.1 成品，不靜默改口徑）。"
+    DZ["A1"] = "對帳：本模型使用的「線層級」變數（與 physical_ai/lines/ 各線模型對帳；本模型讀線 4 v0.4、線 6 v0.2 成品（2026-12-02），不靜默改口徑）。"
     hdr(DZ, 3, ["變數名", "所屬線", "本模型使用值（或區間）", "單位", "口徑", "出處（檔案與儲存格）", "標記", "影響本模型哪些儲存格", "與線模型是否一致"])
     h26 = LD["hum"][(2026, "B")]; h30 = LD["hum"][(2030, "B")]
     ZR = [
@@ -746,7 +750,7 @@ def make(over=None, sens=None):
         (f'="收支關卡：情境 B FY2026–FY2030 FCFF 扣股利合計 "&{S(v("gate_b"),"#,##0.0")}&" 百萬元，"&{v("gate_t")}&"；距最近級距邊界 "&{S(v("dist"),"0.0%")}&"。"'),
         "主要失效條件（可觀察）：(1) 分銷毛利率與占比；(2) 設計業務毛利率能否回到 40%；(3) 同業中位數僅 4 家；(4) 長期投資與負債的實際內容。",
         "方法：DCF（FCFF，WACC 折現，明確期到 FY2032，RONIC＝WACC；金融資產以淨現金計入）50%＋同業前瞻 P/E × 模型 FY2028 EPS（目標時點後 12 個月）50%；三情境 25／50／25。",
-        "限制：分市場營收 2026 年未揭露（Assumed）；歷史數字取自資料商與新聞轉載（年報原文未直接讀取）；稅前與稅額為近似；同業 P/E 由原報價日按 2026-11-20 收盤等比例換算；不讀 Siliconomics／Tokenomics／Wattonomics。詳見 repo README.md。",
+        "限制：分市場營收 2026 年未揭露（Assumed）；歷史數字取自資料商與新聞轉載（年報原文未直接讀取）；稅前與稅額為近似；同業 P/E 由原報價日按最新收盤等比例換算；不讀 Siliconomics／Tokenomics／Wattonomics。詳見 repo README.md。",
     ]
     for i, t in enumerate(lines):
         RD.cell(1 + i, 1, t).alignment = WRAP
@@ -1013,6 +1017,7 @@ def write_readme(path, meta, sens):
 
 ## 修正紀錄
 
+- 補修（12 月 25 日）：線 4 改讀 v0.4、線 6 改讀 v0.2；人形出貨、每台顆數與單價不變，只有對照用的 2030 年機器人與 Robotaxi 相機市場小幅改動，目標價不變。
 - 修正紀錄（12 月 25 日）：(1) 同業前瞻本益比改乘目標時點後 12 個月的 FY2028 EPS（前版乘 FY2027，少算一年成長）；(2) 同業移出 Ambarella（近虧損、倍數失真）、加入 A 股影像感測器同業思特威；(3) 改用公司半年報與第三季的分市場數字：汽車上半年 −16.6%、消費電子 −31.0%、新興市場 17.26 億元，FY2026 汽車年增由 +8% 改為 −11%、新興由 +30% 改為 +50%、分銷占比由 25.6% 改為 26.8%；(4) 分銷 FY2027 起年增由 −8% 改為持平；(5) 收購鐳芯光電（約 84.3 億元現金）計入，基準以成本計價值中性；(6) 股數由 1,250 改為 1,258.78 百萬股（券商報告引述的總股本）；(7) 收購支付現金的標記由 Verified 改為 Interested-party（依據是券商報告，公告原文未讀）
 """
     open(os.path.join(HERE, "README.md"), "w", encoding="utf-8").write(t)

@@ -10,21 +10,21 @@
   "page": "Regal Rexnord",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 204.047617091242,
+  "value": 202.446848998456,
   "source": "Val!B9"
  },
  {
   "page": "Regal Rexnord",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 170.440196825103,
+  "value": 167.410276265904,
   "source": "Val!B10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 237.655037357381,
+  "value": 237.483421731007,
   "source": "Val!B11"
  },
  {
@@ -59,70 +59,70 @@
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 265.9195020163,
+  "value": 260.772343794506,
   "source": "Val!B7"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 207.386196854554,
+  "value": 206.742394619537,
   "source": "Val!C7"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 135.498572639559,
+  "value": 135.530262960242,
   "source": "Val!D7"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 241.190166613571,
+  "value": 231.617478006679,
   "source": "Val!B4"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 171.855999215781,
+  "value": 170.561144503564,
   "source": "Val!C4"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 96.8586222552808,
+  "value": 96.9013380498122,
   "source": "Val!D4"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "同業比較（未調整） 樂觀（A）",
-  "value": 290.64883741903,
+  "value": 289.927209582334,
   "source": "Val!B5"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "同業比較（未調整） 基準（B）",
-  "value": 242.916394493328,
+  "value": 242.923644735511,
   "source": "Val!C5"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表2",
   "label": "同業比較（未調整） 保守（C）",
-  "value": 174.138523023837,
+  "value": 174.159187870671,
   "source": "Val!D5"
  },
  {
   "page": "Regal Rexnord",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.1913797648492026,
+  "value": 0.18203330571800547,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -171,42 +171,42 @@
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 A FY2027",
-  "value": 7495.82090592081,
+  "value": 7492.09866592081,
   "source": "PL!F10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 A FY2028",
-  "value": 8120.05167909909,
+  "value": 8105.87439909909,
   "source": "PL!G10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 A FY2029",
-  "value": 8688.17056794455,
+  "value": 8648.23112794455,
   "source": "PL!H10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 A FY2030",
-  "value": 9363.83676210934,
+  "value": 9264.76996210934,
   "source": "PL!I10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 A FY2031",
-  "value": 9956.25250318826,
+  "value": 9746.68322318826,
   "source": "PL!J10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 A FY2032",
-  "value": 10686.175901726,
+  "value": 10282.547501726,
   "source": "PL!K10"
  },
  {
@@ -234,42 +234,42 @@
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 B FY2027",
-  "value": 7093.15830608038,
+  "value": 7093.28622608038,
   "source": "PL!F53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 B FY2028",
-  "value": 7265.44905501372,
+  "value": 7265.59325501372,
   "source": "PL!G53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 B FY2029",
-  "value": 7498.51135781386,
+  "value": 7498.33167781386,
   "source": "PL!H53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 B FY2030",
-  "value": 7803.35556091639,
+  "value": 7802.00692091639,
   "source": "PL!I53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 B FY2031",
-  "value": 8075.6887550702,
+  "value": 8054.3120750702,
   "source": "PL!J53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 B FY2032",
-  "value": 8380.91476198553,
+  "value": 8321.31700198553,
   "source": "PL!K53"
  },
  {
@@ -297,42 +297,42 @@
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 C FY2027",
-  "value": 6497.63806755431,
+  "value": 6497.82258755431,
   "source": "PL!F96"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 C FY2028",
-  "value": 6259.79663248449,
+  "value": 6260.23729248449,
   "source": "PL!G96"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 C FY2029",
-  "value": 6210.61182733418,
+  "value": 6211.40695733418,
   "source": "PL!H96"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 C FY2030",
-  "value": 6284.22775688087,
+  "value": 6285.50663688087,
   "source": "PL!I96"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 C FY2031",
-  "value": 6410.45607921848,
+  "value": 6412.02481921848,
   "source": "PL!J96"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖7",
   "label": "營收 情境 C FY2032",
-  "value": 6539.66660060285,
+  "value": 6541.56126060285,
   "source": "PL!K96"
  },
  {
@@ -360,42 +360,42 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 933.293794897722,
+  "value": 933.321993647257,
   "source": "PL!F63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 986.948603498405,
+  "value": 986.980679419379,
   "source": "PL!G63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1054.11014809575,
+  "value": 1054.06982062562,
   "source": "PL!H63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 1137.33624643175,
+  "value": 1137.03085970765,
   "source": "PL!I63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 1199.0035127332,
+  "value": 1194.1629664961,
   "source": "PL!J63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 1268.11904420216,
+  "value": 1254.62369726764,
   "source": "PL!K63"
  },
  {
@@ -423,42 +423,42 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 7.59450029970394,
+  "value": 7.59482956653982,
   "source": "PL!F71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 8.73776297049882,
+  "value": 8.73814051397794,
   "source": "PL!G71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 10.1782824340027,
+  "value": 10.1778328216907,
   "source": "PL!H71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 11.8740896860691,
+  "value": 11.8705579206483,
   "source": "PL!I71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 13.3980496662814,
+  "value": 13.3415072555665,
   "source": "PL!J71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 14.8073780610432,
+  "value": 14.649797662706,
   "source": "PL!K71"
  },
  {
@@ -486,42 +486,42 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.362759933879026,
+  "value": 0.362760104810107,
   "source": "PL!F59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.366543284702778,
+  "value": 0.366543437424029,
   "source": "PL!G59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.369504183686627,
+  "value": 0.369504022321044,
   "source": "PL!H59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.371664734317837,
+  "value": 0.371663598036691,
   "source": "PL!I59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.371886409514825,
+  "value": 0.371869551372253,
   "source": "PL!J59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2032",
-  "value": 0.372117737423,
+  "value": 0.372073902127541,
   "source": "PL!K59"
  },
  {
@@ -549,189 +549,189 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.131576619980085,
+  "value": 0.13157822254735,
   "source": "PL!F64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.135841376909433,
+  "value": 0.135843095639616,
   "source": "PL!G64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.140575922045822,
+  "value": 0.140573912427002,
   "source": "PL!H64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.145749637774827,
+  "value": 0.145735689705605,
   "source": "PL!I64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.148470743375347,
+  "value": 0.148263806438825,
   "source": "PL!J64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.151310337858839,
+  "value": 0.150772251191522,
   "source": "PL!K64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季年增 AMC（低）",
-  "value": 201.989707077388,
+  "value": 200.393283319993,
   "source": "Sens!D7"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季年增 AMC（低）",
-  "value": -0.01008544007124457,
+  "value": -0.01014372754440185,
   "source": "Sens!E7"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季年增 AMC（高）",
-  "value": 206.105731673781,
+  "value": 204.50065306018,
   "source": "Sens!D8"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季年增 AMC（高）",
-  "value": 0.01008644262490321,
+  "value": 0.01014490505475663,
   "source": "Sens!E8"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季年增 IPS（低）",
-  "value": 202.148401531578,
+  "value": 200.551868325114,
   "source": "Sens!D9"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季年增 IPS（低）",
-  "value": -0.00930770761618227,
+  "value": -0.009360386109820262,
   "source": "Sens!E9"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季年增 IPS（高）",
-  "value": 205.946458234726,
+  "value": 204.341487394143,
   "source": "Sens!D10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季年增 IPS（高）",
-  "value": 0.009305872671058646,
+  "value": 0.009358695406029405,
   "source": "Sens!E10"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季年增 PES（低）",
-  "value": 202.78594594155,
+  "value": 201.187879442464,
   "source": "Sens!D11"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季年增 PES（低）",
-  "value": -0.006183219229302761,
+  "value": -0.006218765874699272,
   "source": "Sens!E11"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季年增 PES（高）",
-  "value": 205.309301520609,
+  "value": 203.705844949399,
   "source": "Sens!D12"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季年增 PES（高）",
-  "value": 0.006183284310558035,
+  "value": 0.006218896254357453,
   "source": "Sens!E12"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季毛利率（低）",
-  "value": 200.468960967846,
+  "value": 198.887077426998,
   "source": "Sens!D13"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季毛利率（低）",
-  "value": -0.01753833822913875,
+  "value": -0.01758373414587033,
   "source": "Sens!E13"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季毛利率（高）",
-  "value": 207.626273214638,
+  "value": 206.006620569914,
   "source": "Sens!D14"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季毛利率（高）",
-  "value": 0.01753833822913875,
+  "value": 0.01758373414587022,
   "source": "Sens!E14"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季營業費用（低）",
-  "value": 206.179740850638,
+  "value": 204.571842616039,
   "source": "Sens!D15"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季營業費用（低）",
-  "value": 0.01044914804588304,
+  "value": 0.01049655071489508,
   "source": "Sens!E15"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季營業費用（高）",
-  "value": 200.849431452148,
+  "value": 199.25935857208,
   "source": "Sens!D16"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季營業費用（高）",
-  "value": -0.01567372206882423,
+  "value": -0.01574482607235006,
   "source": "Sens!E16"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 有效稅率（低）",
-  "value": 204.047617091242,
+  "value": 202.446848998456,
   "source": "Sens!D17"
  },
  {
@@ -745,7 +745,7 @@
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 有效稅率（高）",
-  "value": 204.047617091242,
+  "value": 202.446848998456,
   "source": "Sens!D18"
  },
  {
@@ -759,1141 +759,1141 @@
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 資本支出（低）",
-  "value": 204.070494021149,
+  "value": 202.469725928363,
   "source": "Sens!D19"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 資本支出（低）",
-  "value": 0.0001121156435597293,
+  "value": 0.0001130021535042935,
   "source": "Sens!E19"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 資本支出（高）",
-  "value": 203.997703789626,
+  "value": 202.39693569684,
   "source": "Sens!D20"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 資本支出（高）",
-  "value": -0.000244615949588245,
+  "value": -0.0002465501531041525,
   "source": "Sens!E20"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 營運資金流出（低）",
-  "value": 204.359575226342,
+  "value": 202.758807133555,
   "source": "Sens!D21"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 營運資金流出（低）",
-  "value": 0.001528849684926836,
+  "value": 0.00154093845689518,
   "source": "Sens!E21"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 營運資金流出（高）",
-  "value": 203.839645001175,
+  "value": 202.238876908389,
   "source": "Sens!D22"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 營運資金流出（高）",
-  "value": -0.001019233123286112,
+  "value": -0.001027292304601857,
   "source": "Sens!E22"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季償債（低）",
-  "value": 203.281904526403,
+  "value": 201.681136433617,
   "source": "Sens!D23"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季償債（低）",
-  "value": -0.003752617039857853,
+  "value": -0.003782289369417824,
   "source": "Sens!E23"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 第四季償債（高）",
-  "value": 204.813329656081,
+  "value": 203.212561563294,
   "source": "Sens!D24"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 第四季償債（高）",
-  "value": 0.003752617039858075,
+  "value": 0.003782289369412828,
   "source": "Sens!E24"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2027（情境 B）（低）",
-  "value": 202.285237353543,
+  "value": 200.684469260757,
   "source": "Sens!D25"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2027（情境 B）（低）",
-  "value": -0.008637100314241364,
+  "value": -0.008705394756292062,
   "source": "Sens!E25"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2027（情境 B）（高）",
-  "value": 205.809996828941,
+  "value": 204.209228736155,
   "source": "Sens!D26"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2027（情境 B）（高）",
-  "value": 0.008637100314241586,
+  "value": 0.008705394756292062,
   "source": "Sens!E26"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2027（情境 B）（低）",
-  "value": 201.744588939809,
+  "value": 200.143820847023,
   "source": "Sens!D27"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2027（情境 B）（低）",
-  "value": -0.01128671917008062,
+  "value": -0.01137596442141009,
   "source": "Sens!E27"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2027（情境 B）（高）",
-  "value": 206.350645242674,
+  "value": 204.749877149888,
   "source": "Sens!D28"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2027（情境 B）（高）",
-  "value": 0.01128671917007584,
+  "value": 0.01137596442140509,
   "source": "Sens!E28"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2027（情境 B）（低）",
-  "value": 202.593918041844,
+  "value": 200.993149949058,
   "source": "Sens!D29"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2027（情境 B）（低）",
-  "value": -0.007124312795811494,
+  "value": -0.007180645471093983,
   "source": "Sens!E29"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2027（情境 B）（高）",
-  "value": 205.501316140639,
+  "value": 203.900548047853,
   "source": "Sens!D30"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2027（情境 B）（高）",
-  "value": 0.00712431279580672,
+  "value": 0.007180645471088987,
   "source": "Sens!E30"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2028（情境 B）（低）",
-  "value": 202.312545152771,
+  "value": 200.711777059985,
   "source": "Sens!D31"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2028（情境 B）（低）",
-  "value": -0.008503269791654167,
+  "value": -0.0085705060219744,
   "source": "Sens!E31"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2028（情境 B）（高）",
-  "value": 205.782689029713,
+  "value": 204.181920936926,
   "source": "Sens!D32"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2028（情境 B）（高）",
-  "value": 0.008503269791654278,
+  "value": 0.008570506021969404,
   "source": "Sens!E32"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2028（情境 B）（低）",
-  "value": 201.794085840163,
+  "value": 200.193317747377,
   "source": "Sens!D33"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2028（情境 B）（低）",
-  "value": -0.01104414392681341,
+  "value": -0.01113147111070223,
   "source": "Sens!E33"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2028（情境 B）（高）",
-  "value": 206.301148342321,
+  "value": 204.700380249534,
   "source": "Sens!D34"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2028（情境 B）（高）",
-  "value": 0.01104414392681341,
+  "value": 0.01113147111069712,
   "source": "Sens!E34"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2028（情境 B）（低）",
-  "value": 202.590511868477,
+  "value": 200.98974377569,
   "source": "Sens!D35"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2028（情境 B）（低）",
-  "value": -0.007141005827641878,
+  "value": -0.007197470496451808,
   "source": "Sens!E35"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2028（情境 B）（高）",
-  "value": 205.504722314007,
+  "value": 203.903954221221,
   "source": "Sens!D36"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2028（情境 B）（高）",
-  "value": 0.007141005827641989,
+  "value": 0.007197470496446812,
   "source": "Sens!E36"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2029–30（情境 B）（低）",
-  "value": 202.791467219109,
+  "value": 201.190699126323,
   "source": "Sens!D37"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2029–30（情境 B）（低）",
-  "value": -0.006156160459209303,
+  "value": -0.006204837854219103,
   "source": "Sens!E37"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2029–30（情境 B）（高）",
-  "value": 205.350603861048,
+  "value": 203.749835768261,
   "source": "Sens!D38"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2029–30（情境 B）（高）",
-  "value": 0.006385699516517018,
+  "value": 0.006436191900496935,
   "source": "Sens!E38"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2029–30（情境 B）（低）",
-  "value": 202.50245673004,
+  "value": 200.901688637254,
   "source": "Sens!D39"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2029–30（情境 B）（低）",
-  "value": -0.007572547933804352,
+  "value": -0.00763242485050375,
   "source": "Sens!E39"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2029–30（情境 B）（高）",
-  "value": 205.651423070143,
+  "value": 204.050654977357,
   "source": "Sens!D40"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2029–30（情境 B）（高）",
-  "value": 0.007859959365190017,
+  "value": 0.007922108873688716,
   "source": "Sens!E40"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2029–30（情境 B）（低）",
-  "value": 203.025867507521,
+  "value": 201.425099414735,
   "source": "Sens!D41"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2029–30（情境 B）（低）",
-  "value": -0.005007407576164358,
+  "value": -0.00504700166377392,
   "source": "Sens!E41"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2029–30（情境 B）（高）",
-  "value": 205.107795579548,
+  "value": 203.507027486762,
   "source": "Sens!D42"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2029–30（情境 B）（高）",
-  "value": 0.005195740599273746,
+  "value": 0.005236823855500505,
   "source": "Sens!E42"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2031–32（情境 B）（低）",
-  "value": 202.972113660652,
+  "value": 201.371345567866,
   "source": "Sens!D43"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2031–32（情境 B）（低）",
-  "value": -0.00527084533464095,
+  "value": -0.005312522451748292,
   "source": "Sens!E43"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：AMC 年增 FY2031–32（情境 B）（高）",
-  "value": 205.163450250043,
+  "value": 203.562682157257,
   "source": "Sens!D44"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：AMC 年增 FY2031–32（情境 B）（高）",
-  "value": 0.005468493946205077,
+  "value": 0.00551173389124715,
   "source": "Sens!E44"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2031–32（情境 B）（低）",
-  "value": 202.736843508454,
+  "value": 201.136075415668,
   "source": "Sens!D45"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2031–32（情境 B）（低）",
-  "value": -0.006423861260785313,
+  "value": -0.006474655393614026,
   "source": "Sens!E45"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：IPS 年增 FY2031–32（情境 B）（高）",
-  "value": 205.408243701419,
+  "value": 203.807475608633,
   "source": "Sens!D46"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：IPS 年增 FY2031–32（情境 B）（高）",
-  "value": 0.006668181817426344,
+  "value": 0.006720907818068333,
   "source": "Sens!E46"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2031–32（情境 B）（低）",
-  "value": 203.175288670219,
+  "value": 201.574520577432,
   "source": "Sens!D47"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2031–32（情境 B）（低）",
-  "value": -0.004275121824299011,
+  "value": -0.004308925653027429,
   "source": "Sens!E47"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：PES 年增 FY2031–32（情境 B）（高）",
-  "value": 204.952966044223,
+  "value": 203.352197951437,
   "source": "Sens!D48"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：PES 年增 FY2031–32（情境 B）（高）",
-  "value": 0.004436949403707979,
+  "value": 0.004472032819774263,
   "source": "Sens!E48"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：Kollmorgen 無框馬達份額（情境 B）（低）",
-  "value": 203.109872065545,
+  "value": 201.75052981089,
   "source": "Sens!D49"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：Kollmorgen 無框馬達份額（情境 B）（低）",
-  "value": -0.004595716622741386,
+  "value": -0.003439516055749214,
   "source": "Sens!E49"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：Kollmorgen 無框馬達份額（情境 B）（高）",
-  "value": 205.923107142635,
+  "value": 203.839487373587,
   "source": "Sens!D50"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：Kollmorgen 無框馬達份額（情境 B）（高）",
-  "value": 0.009191433245477887,
+  "value": 0.0068790321114931,
   "source": "Sens!E50"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：每年毛利率變動（情境 B）（低）",
-  "value": 196.740692513777,
+  "value": 195.164292903868,
   "source": "Sens!D51"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：每年毛利率變動（情境 B）（低）",
-  "value": -0.03580989908937593,
+  "value": -0.0359726818699142,
   "source": "Sens!E51"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：每年毛利率變動（情境 B）（高）",
-  "value": 211.354541668707,
+  "value": 209.729405093044,
   "source": "Sens!D52"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：每年毛利率變動（情境 B）（高）",
-  "value": 0.03580989908937604,
+  "value": 0.03597268186991398,
   "source": "Sens!E52"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：營業費用彈性（低）",
-  "value": 213.36968784531,
+  "value": 211.39914267577,
   "source": "Sens!D53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用彈性（低）",
-  "value": 0.04568576142645941,
+  "value": 0.0442204643915316,
   "source": "Sens!E53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：營業費用彈性（高）",
-  "value": 190.064510960139,
+  "value": 189.018408482485,
   "source": "Sens!D54"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用彈性（高）",
-  "value": -0.0685286421396939,
+  "value": -0.0663306965872974,
   "source": "Sens!E54"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 214.749126687261,
+  "value": 213.079384247978,
   "source": "Sens!D55"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.05244613854634594,
+  "value": 0.05252013208465933,
   "source": "Sens!E55"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 193.283026462773,
+  "value": 191.752734784722,
   "source": "Sens!D56"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.05275528713307887,
+  "value": -0.05282430557274598,
   "source": "Sens!E56"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：淨利息率（低）",
-  "value": 211.416080095707,
+  "value": 209.761682012174,
   "source": "Sens!D57"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：淨利息率（低）",
-  "value": 0.03611148764932715,
+  "value": 0.03613211591045196,
   "source": "Sens!E57"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：淨利息率（高）",
-  "value": 196.751957280581,
+  "value": 195.202035488539,
   "source": "Sens!D58"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：淨利息率（高）",
-  "value": -0.03575469253041397,
+  "value": -0.03578624980215062,
   "source": "Sens!E58"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 203.004722743248,
+  "value": 201.407817182452,
   "source": "Sens!D59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.00511103419319836,
+  "value": -0.005132368427289924,
   "source": "Sens!E59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 205.785774337899,
+  "value": 204.178568691794,
   "source": "Sens!D60"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.008518390321999192,
+  "value": 0.008553947378806548,
   "source": "Sens!E60"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：無形資產攤銷（低）",
-  "value": 196.91581697356,
+  "value": 195.315048880773,
   "source": "Sens!D61"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：無形資產攤銷（低）",
-  "value": -0.03495164618606128,
+  "value": -0.03522801245346829,
   "source": "Sens!E61"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：無形資產攤銷（高）",
-  "value": 206.289039985371,
+  "value": 204.688271892584,
   "source": "Sens!D62"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：無形資產攤銷（高）",
-  "value": 0.01098480308704963,
+  "value": 0.01107166105679958,
   "source": "Sens!E62"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（低）",
-  "value": 204.742879989905,
+  "value": 203.139536875791,
   "source": "Sens!D63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
-  "value": 0.003407356128800609,
+  "value": 0.003421578951521731,
   "source": "Sens!E63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（高）",
-  "value": 200.91893404726,
+  "value": 199.329753550446,
   "source": "Sens!D64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
-  "value": -0.0153331025795953,
+  "value": -0.01539710528185989,
   "source": "Sens!E64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 205.543747649277,
+  "value": 203.891807435367,
   "source": "Sens!D65"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.007332261848301824,
+  "value": 0.007137470620360409,
   "source": "Sens!E65"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 201.91028772262,
+  "value": 200.38262266001,
   "source": "Sens!D66"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.01047465978329087,
+  "value": -0.01019638660052324,
   "source": "Sens!E66"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：租賃負債代理（高）",
-  "value": 203.279406649445,
+  "value": 201.670261004742,
   "source": "Sens!D67"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃負債代理（高）",
-  "value": -0.003764858677342331,
+  "value": -0.003836009291109943,
   "source": "Sens!E67"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 一次性營業費用（不延續）（低）",
-  "value": 199.33620877959,
+  "value": 197.751317135905,
   "source": "Sens!D68"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 一次性營業費用（不延續）（低）",
-  "value": -0.02308974923997875,
+  "value": -0.02319389946438144,
   "source": "Sens!E68"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：FY2026 一次性營業費用（不延續）（高）",
-  "value": 213.72434194691,
+  "value": 212.090965338903,
   "source": "Sens!D69"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 一次性營業費用（不延續）（高）",
-  "value": 0.04742385622342726,
+  "value": 0.04763776955856969,
   "source": "Sens!E69"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 營收 FY2027（情境 B）（低）",
-  "value": 203.948711223294,
+  "value": 202.347943130508,
   "source": "Sens!D70"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 營收 FY2027（情境 B）（低）",
-  "value": -0.0004847195441824992,
+  "value": -0.0004885522715581958,
   "source": "Sens!E70"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 營收 FY2027（情境 B）（高）",
-  "value": 204.14652295919,
+  "value": 202.545754866403,
   "source": "Sens!D71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 營收 FY2027（情境 B）（高）",
-  "value": 0.0004847195441826102,
+  "value": 0.0004885522715531998,
   "source": "Sens!E71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 營收 FY2028（情境 B）（低）",
-  "value": 200.164300802457,
+  "value": 198.563532709671,
   "source": "Sens!D72"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 營收 FY2028（情境 B）（低）",
-  "value": -0.01903142190113649,
+  "value": -0.01918190531488406,
   "source": "Sens!E72"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 營收 FY2028（情境 B）（高）",
-  "value": 208.166285882377,
+  "value": 206.565517789591,
   "source": "Sens!D73"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 營收 FY2028（情境 B）（高）",
-  "value": 0.02018484141029342,
+  "value": 0.02034444503093469,
   "source": "Sens!E73"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod FY2028 以後營收倍率（低）",
-  "value": 192.156536748783,
+  "value": 190.555768655996,
   "source": "Sens!D74"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod FY2028 以後營收倍率（低）",
-  "value": -0.05827600690451473,
+  "value": -0.05873680129519188,
   "source": "Sens!E74"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod FY2028 以後營收倍率（高）",
-  "value": 221.034874723327,
+  "value": 219.43410663054,
   "source": "Sens!D75"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod FY2028 以後營收倍率（高）",
-  "value": 0.0832514384350247,
+  "value": 0.08390971613597964,
   "source": "Sens!E75"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 毛利率（低）",
-  "value": 200.109474749672,
+  "value": 198.504844496738,
   "source": "Sens!D76"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 毛利率（低）",
-  "value": -0.01930011434443279,
+  "value": -0.01947179974012869,
   "source": "Sens!E76"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 毛利率（高）",
-  "value": 207.985759432812,
+  "value": 206.388853500174,
   "source": "Sens!D77"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 毛利率（高）",
-  "value": 0.01930011434443268,
+  "value": 0.01947179974012858,
   "source": "Sens!E77"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 營業費用率（低）",
-  "value": 205.661820011738,
+  "value": 204.061051918952,
   "source": "Sens!D78"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 營業費用率（低）",
-  "value": 0.007910912871744946,
+  "value": 0.007973465274869751,
   "source": "Sens!E78"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：E-Pod 營業費用率（高）",
-  "value": 201.626312710498,
+  "value": 200.025544617712,
   "source": "Sens!D79"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：E-Pod 營業費用率（高）",
-  "value": -0.01186636930761742,
+  "value": -0.01196019791230474,
   "source": "Sens!E79"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：相對倍數調整係數（低）",
-  "value": 177.90556298193,
+  "value": 176.323672608045,
   "source": "Sens!D80"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數調整係數（低）",
-  "value": -0.1281174192670053,
+  "value": -0.1290372091225299,
   "source": "Sens!E80"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：無風險利率（低）",
-  "value": 209.20760238397,
+  "value": 207.515458325657,
   "source": "Sens!D81"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（低）",
-  "value": 0.02528814286726355,
+  "value": 0.02503674101264797,
   "source": "Sens!E81"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：無風險利率（高）",
-  "value": 200.152709825569,
+  "value": 198.620551606716,
   "source": "Sens!D82"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（高）",
-  "value": -0.0190882271559748,
+  "value": -0.01890025658917116,
   "source": "Sens!E82"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 219.344427877822,
+  "value": 217.471397664306,
   "source": "Sens!D83"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.07496686805090147,
+  "value": 0.07421478151020566,
   "source": "Sens!E83"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 192.037262704903,
+  "value": 190.646903174451,
   "source": "Sens!D84"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.05886054714850431,
+  "value": -0.05828663613378837,
   "source": "Sens!E84"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 214.190745979173,
+  "value": 212.409891262342,
   "source": "Sens!D85"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.04970961696355114,
+  "value": 0.04921312588057125,
   "source": "Sens!E85"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 195.462265974753,
+  "value": 194.012267191828,
   "source": "Sens!D86"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.04207523341304187,
+  "value": -0.04166319134308849,
   "source": "Sens!E86"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 203.339785834391,
+  "value": 201.752409956399,
   "source": "Sens!D87"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.003468951350382499,
+  "value": -0.00343022894894407,
   "source": "Sens!E87"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 204.755448348093,
+  "value": 203.141288040512,
   "source": "Sens!D88"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.003468951350382721,
+  "value": 0.003430228948938963,
   "source": "Sens!E88"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 217.752494205949,
+  "value": 215.89242892012,
   "source": "Sens!D89"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.06716509268804027,
+  "value": 0.06641535784914376,
   "source": "Sens!E89"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：WACC −1pt／＋2pt（低）",
-  "value": 219.34697851583,
+  "value": 217.474235657731,
   "source": "Sens!D90"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC −1pt／＋2pt（低）",
-  "value": 0.07497936826062879,
+  "value": 0.07422879997203413,
   "source": "Sens!E90"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：WACC −1pt／＋2pt（高）",
-  "value": 182.042857184901,
+  "value": 180.825537970728,
   "source": "Sens!D91"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC −1pt／＋2pt（高）",
-  "value": -0.1078412981245516,
+  "value": -0.1067999385255579,
   "source": "Sens!E91"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 217.490585197697,
+  "value": 216.461478091476,
   "source": "Sens!D92"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": 0.06588152460728725,
+  "value": 0.06922621499101167,
   "source": "Sens!E92"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 190.604648984786,
+  "value": 188.432219905435,
   "source": "Sens!D93"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": -0.06588152460729224,
+  "value": -0.06922621499101667,
   "source": "Sens!E93"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：同業前瞻 P/E 中位數（低）",
-  "value": 178.036076860008,
+  "value": 176.454092239348,
   "source": "Sens!D94"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：同業前瞻 P/E 中位數（低）",
-  "value": -0.1274777946541893,
+  "value": -0.1283929924703656,
   "source": "Sens!E94"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：同業前瞻 P/E 中位數（高）",
-  "value": 227.537932031985,
+  "value": 225.920201096092,
   "source": "Sens!D95"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：同業前瞻 P/E 中位數（高）",
-  "value": 0.1151217312684376,
+  "value": 0.1159482215394472,
   "source": "Sens!E95"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 265.9195020163,
+  "value": 260.772343794506,
   "source": "Sens!D96"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 0.3032227761689144,
+  "value": 0.2881027543011787,
   "source": "Sens!E96"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 207.386196854554,
+  "value": 206.742394619537,
   "source": "Sens!D97"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": 0.01636176795840316,
+  "value": 0.02121814018016033,
   "source": "Sens!E97"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 135.498572639559,
+  "value": 135.530262960242,
   "source": "Sens!D98"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.3359463120857255,
+  "value": -0.3305390346615094,
   "source": "Sens!E98"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 250.2604328282475,
+  "value": 248.7383548906786,
   "source": "Sens!D99"
  },
  {
   "page": "Regal Rexnord",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 0.2264805460400989,
+  "value": 0.2286600464331043,
   "source": "Sens!E99"
  },
  {
   "page": "Regal Rexnord",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 22.55184636791399,
+  "value": 22.55086865340022,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
@@ -1935,7 +1935,7 @@
   "page": "Regal Rexnord",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +25%）",
-  "value": 1.591024644837041,
+  "value": 1.685258106615042,
   "source": "Recon!C12"
  },
  {
@@ -1977,7 +1977,7 @@
   "page": "Regal Rexnord",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": -0.01594331540923807,
+  "value": -0.01512412213158231,
   "source": "Recon!C14"
  },
  {
@@ -1998,7 +1998,7 @@
   "page": "Regal Rexnord",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +25%）",
-  "value": 0.007496094999924706,
+  "value": 0.008393719924901143,
   "source": "Recon!C15"
  },
  {
@@ -2040,7 +2040,7 @@
   "page": "Regal Rexnord",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 13.90653425630179,
+  "value": 14.1615935258848,
   "source": "Recon!C17"
  },
  {
@@ -2061,7 +2061,7 @@
   "page": "Regal Rexnord",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 +25%）",
-  "value": 20.82627507833693,
+  "value": 21.08633484709947,
   "source": "Recon!C18"
  },
  {
@@ -2082,7 +2082,7 @@
   "page": "Regal Rexnord",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 -25%）",
-  "value": 6.986793434266644,
+  "value": 7.236852204670111,
   "source": "Recon!C19"
  },
  {
@@ -2110,35 +2110,35 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 7093.15830608038,
+  "value": 7093.28622608038,
   "source": "PL!F53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 7265.44905501372,
+  "value": 7265.59325501372,
   "source": "PL!G53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 7498.51135781386,
+  "value": 7498.33167781386,
   "source": "PL!H53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 7803.35556091639,
+  "value": 7802.00692091639,
   "source": "PL!I53"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營收 FY2031",
-  "value": 8075.6887550702,
+  "value": 8054.3120750702,
   "source": "PL!J53"
  },
  {
@@ -2166,35 +2166,35 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.362759933879026,
+  "value": 0.362760104810107,
   "source": "PL!F59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.366543284702778,
+  "value": 0.366543437424029,
   "source": "PL!G59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.369504183686627,
+  "value": 0.369504022321044,
   "source": "PL!H59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.371664734317837,
+  "value": 0.371663598036691,
   "source": "PL!I59"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.371886409514825,
+  "value": 0.371869551372253,
   "source": "PL!J59"
  },
  {
@@ -2222,35 +2222,35 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 933.293794897722,
+  "value": 933.321993647257,
   "source": "PL!F63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 986.948603498405,
+  "value": 986.980679419379,
   "source": "PL!G63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1054.11014809575,
+  "value": 1054.06982062562,
   "source": "PL!H63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 1137.33624643175,
+  "value": 1137.03085970765,
   "source": "PL!I63"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 1199.0035127332,
+  "value": 1194.1629664961,
   "source": "PL!J63"
  },
  {
@@ -2278,35 +2278,35 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.131576619980085,
+  "value": 0.13157822254735,
   "source": "PL!F64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.135841376909433,
+  "value": 0.135843095639616,
   "source": "PL!G64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.140575922045822,
+  "value": 0.140573912427002,
   "source": "PL!H64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.145749637774827,
+  "value": 0.145735689705605,
   "source": "PL!I64"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.148470743375347,
+  "value": 0.148263806438825,
   "source": "PL!J64"
  },
  {
@@ -2334,35 +2334,35 @@
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2027",
-  "value": 7.59450029970394,
+  "value": 7.59482956653982,
   "source": "PL!F71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2028",
-  "value": 8.73776297049882,
+  "value": 8.73814051397794,
   "source": "PL!G71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2029",
-  "value": 10.1782824340027,
+  "value": 10.1778328216907,
   "source": "PL!H71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2030",
-  "value": 11.8740896860691,
+  "value": 11.8705579206483,
   "source": "PL!I71"
  },
  {
   "page": "Regal Rexnord",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2031",
-  "value": 13.3980496662814,
+  "value": 13.3415072555665,
   "source": "PL!J71"
  },
  {
@@ -2579,7 +2579,7 @@
   "page": "Regal Rexnord",
   "fig": "表8",
   "label": "FY2027 營收 vs 第 3 季年化（1,588.0 × 4） 模型",
-  "value": 7093.15830608038,
+  "value": 7093.28622608038,
   "source": "Recon!B5"
  },
  {
@@ -2621,7 +2621,7 @@
   "page": "Regal Rexnord",
   "fig": "表8",
   "label": "加權目標價 vs 賣方平均目標價 模型",
-  "value": 204.047617091242,
+  "value": 202.446848998456,
   "source": "Recon!B7"
  },
  {

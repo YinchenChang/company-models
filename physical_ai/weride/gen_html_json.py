@@ -62,7 +62,7 @@ def nourl(sh, coord, f=""):
     return "（出處含網址，見 xlsx）" if isinstance(v, str) and "http" in v else f"@{sh}!{coord}" + (f"|{f}" if f else "")
 
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（US$M）", dd="負債 D（租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金與投資（2026-09-30）＝流動資金 ＋ 其他投資 × inv_k − 租賃 − 非控制權益").items()}
+                                       nc="淨現金與投資（2026-09-30）＝流動資金 ＋ 其他投資 × inv_k − 租賃 − 非控制權益與類債（賣權負債）").items()}
 DB = find(D, "情境 B（基準）")
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2035 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2035)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）").items()}

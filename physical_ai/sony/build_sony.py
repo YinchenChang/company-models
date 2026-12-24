@@ -1,4 +1,4 @@
-# Sony Group 索尼（6758.T）個股模型 v0.1 — AI實體應用 Project（線 6 共用零組件，6B 影像感測；集團主體為遊戲、音樂、電影、娛樂科技）
+# Sony Group 索尼（6758.T）個股模型 v0.2 — AI實體應用 Project（線 6 共用零組件，6B 影像感測；集團主體為遊戲、音樂、電影、娛樂科技）
 # 用法：python3 physical_ai/sony/build_sony.py   → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json，結尾跑各項核對與 HTML
 # 會計年度：3 月決算，IFRS；FY2026＝2026-04-01～2027-03-31（公司稱 FY2026）。金額：十億日圓（¥B）；股數：百萬股；EPS、股價：日圓（2024-10 一拆五之後的口徑）。
 # 金融（Sony Financial Group）已於 2025-10-01 部分分拆，自 FY2025 起列停業單位；本模型全部為繼續營業口徑。
@@ -248,14 +248,14 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 
 sec("G. 分部倍數：其他 I&SS＝影像感測與相機同業 EV/NOPAT（企業價值＝2026-11-20 收盤市值 − 該同業模型淨現金（含長期投資與少數股東權益的處理，依各模型 DCF 頁定義）；÷ 該同業模型情境 B FY2027 NOPAT）；遊戲、音樂、電影、娛樂科技＝永續法 EV/NOPAT（v0.2 起遊戲改用同業倍數）")
 # (鍵, 名稱, 收盤, 股數, 換算係數（股價幣別→報表幣別）, 淨現金（報表幣別）, FY2027 NOPAT（報表幣別）, 出處)
-PEERS = [("evn_omni", "豪威 OmniVision 603501.SS（影像感測器）", CL["603501.SS"], 1250.0, "1", "=15494+0.5*6535-13444+19.38", 4115.62207147412,
-          "physical_ai/omnivision/dist/20261124_豪威集團個股模型_v0.1.xlsx：In 股數 1,250、現金 15,494、長期投資 6,535 × 計入 0.5、有息負債 13,444、少數股東權益 −19.38（不含 Stub FCFF）；PL!G33 情境 B FY2027 NOPAT（百萬元人民幣）"),
+PEERS = [("evn_omni", "豪威 OmniVision 603501.SS（影像感測器）", CL["603501.SS"], 1258.78, "1", "=15494+0.5*6535-13444+19.38", 4045.60365189958,
+          "physical_ai/omnivision/dist/20261225_豪威集團個股模型_v0.2.xlsx：In 股數 1,258.78、現金 15,494、長期投資 6,535 × 計入 0.5、有息負債 13,444、少數股東權益 −19.38（不含 Stub FCFF）；PL!G33 情境 B FY2027 NOPAT（百萬元人民幣）"),
          ("evn_sunny", "舜宇光學 2382.HK（相機模組）", CL["2382.HK"], 1073.4648, f"{CL['CNY=X']}/{CL['HKD=X']}", "=13464.425", 5239.94392697763 * (1 - 0.115),
           f"physical_ai/sunny/dist/20261124_舜宇光學個股模型_v0.1.xlsx：In 股數 1,073.4648；DCF!B10 淨現金與投資 13,464.4（已扣非支配）；DCF!B46 情境 B FY2027 NOPAT 4,637.4（百萬元人民幣；港元 × 美元兌人民幣 ÷ 美元兌港元，兩個匯率接每週換價）"),
-         ("evn_largan", "大立光 3008.TW（鏡頭）", CL["3008.TW"], 130.8, "1", "=125139.09+12670-2027", 15600.0312892611,
-          "physical_ai/largan/dist/20261129_大立光個股模型_v0.1.xlsx：In 股數 130.8；DCF!B10 淨現金 125,139.1＋長期投資 12,670 − 少數股東權益 2,027；DCF!B47 情境 B FY2027 NOPAT（百萬元新台幣）"),
+         ("evn_largan", "大立光 3008.TW（鏡頭）", CL["3008.TW"], 130.8, "1", "=125139.09+12670-2027", 15416.1404201411,
+          "physical_ai/largan/dist/20261225_大立光個股模型_v0.2.xlsx：In 股數 130.8；DCF!B10 淨現金 125,139.1＋長期投資 12,670 − 少數股東權益 2,027；DCF!B47 情境 B FY2027 NOPAT（百萬元新台幣）"),
          ("evn_lgi", "LG Innotek 011070.KS（相機模組）", CL["011070.KS"], 23.6645022065289, "1/1000", "=-942.544", 717.932375602604,
-          "physical_ai/lg_innotek/dist/20261129_LG Innotek個股模型_v0.1.xlsx：In 股數 23.6645（百萬股）；DCF!B10 淨現金 −942.5；DCF!B46 情境 B FY2027 NOPAT（十億韓元）")]
+          "physical_ai/lg_innotek/dist/20261225_LG Innotek個股模型_v0.2.xlsx：In 股數 23.6645（百萬股）；DCF!B10 淨現金 −942.5；DCF!B46 情境 B FY2027 NOPAT（十億韓元）")]
 def _nc(x): return eval(x[1:])
 PSYM = {"evn_omni": "603501.SS", "evn_sunny": "2382.HK", "evn_largan": "3008.TW", "evn_lgi": "011070.KS"}
 def _fx(k): return live("CNY=X", CL["CNY=X"]) / live("HKD=X", CL["HKD=X"]) if k == "evn_sunny" else 1 / 1000 if k == "evn_lgi" else 1.0
@@ -265,7 +265,7 @@ for k, lab, p, sh, fx, nc, nop, src in PEERS:
         "分母口徑：本專案模型情境 B NOPAT（同口徑；不是賣方共識）；Comparable 取用年度 FY2027；淨現金依各同業模型自身定義", OWN)
 EV_MED = statistics.median(PEV)
 inp("evn_med", "影像感測與相機同業 EV/NOPAT 中位數（4 家；情境 B 用）", "x", round(min(PEV), 4), "=MEDIAN(" + ",".join(k for k, *_ in PEERS) + ")", round(max(PEV), 4), "Derived",
-    "4 家中位數；只有豪威是純影像感測器同業，其餘為光學模組與鏡頭，中位數代表性有限", "低＝同業最低（舜宇）；高＝同業最高（豪威）；少於約 8 家不做迴歸。未納入（報價日未取得）：Samsung 005930、onsemi（收盤檔無）")
+    "4 家中位數；只有豪威是純影像感測器同業，其餘為光學模組與鏡頭，中位數代表性有限", "低＝同業最低（舜宇）；高＝同業最高（大立光）；少於約 8 家不做迴歸。未納入（報價日未取得）：Samsung 005930、onsemi（收盤檔無）")
 inp("evn_q1", "同業 EV/NOPAT 第一四分位（情境 C 用）", "x", None, "=QUARTILE({PEER_RNG},1)", None, "Derived", "三情境用倍數區間的低、中、高（第五批補充第 2 節）；4 家第一四分位", "")
 inp("evn_q3", "同業 EV/NOPAT 第三四分位（情境 A 用）", "x", None, "=QUARTILE({PEER_RNG},3)", None, "Derived", "4 家第三四分位", "")
 PG = {"gns": ((0.025, 0.02, 0.01), 0.15, (0.10, 0.25), "主機平台與網路服務；FY2026 預測營業利益率 14.5%"),
@@ -1090,6 +1090,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - Sony Financial Group 持股改用公司揭露的持股數 1,172.2 百萬股（原本用分拆時的比率 16.40% 乘買回後的股數，少算約 72 百萬股）。
 - 遊戲同業 Capcom、萬代南夢宮、Nexon 改用 12 月 23 日收盤（原為 12 月 18 日，和任天堂、Sony 不同天），Nexon 股數改 781.2 百萬股、稅後營業利益改用現行模型值。
 - 舜宇光學換算用的港元、人民幣匯率接上每週換價。
+- 影像感測同業中豪威、大立光的股數與稅後營業利益改讀兩家現行 v0.2 模型（原為 v0.1）。
 
 ## 未找到與限制（先讀）
 - **遊戲同業**：任天堂、Capcom、萬代南夢宮、Nexon 四家 EV/NOPAT，中位數 {inv('evg_med'):.1f} 倍；後三家價格日固定 12 月 23 日（收盤檔沒有，未接每週換價）。Sony 遊戲利益率低於這幾家，未調整，是偏高的一邊。
