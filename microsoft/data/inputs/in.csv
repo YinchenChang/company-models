@@ -33,14 +33,25 @@ fy28_end,"=DATE(2028,6,30)",日期,Verified,,,財年 6 月結束,,FY2028 年底,
 w_ntm28,=(fy28_end-roll_d2)/days_yr,x,Derived,,,目標價時點起 12 個月：FY2028 約 0.67、FY2029 約 0.33,,目標價時點的未來 12 個月中 FY2028 的比重,SOTP 用 NTM EBITDA,
 w_dcf,0.5,%,Assumed,0.3,0.7,[判斷] 預設：工作單 20261027 第 2 節（與 AI半導體 DCF＋Comparable 各半一致；Comparable 在分部層做）,,目標價中 DCF 的權重（其餘為分部加總 SOTP）,Andy 可改,
 liq_disc,0.2,%,Assumed,0.0,0.4,工作單 20261027：20%,,未上市持股流動性折價,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）,source2
-oai_v,=oai_stake*oai_val*(1-liq_disc),US$B,Derived,,,比例 × 估值 ×（1 − 折價）,,OpenAI 持股價值（扣折價）,Anthropic 持股比例未揭露 → 不估值（資料缺口）,
+oai_v,=oai_stake*oai_val*(1-liq_disc),US$B,Derived,,,比例 × 估值 ×（1 − 折價）,,OpenAI 持股價值（扣折價）,Anthropic 另計（v0.4.0 起，見 ant_v）,
 m_ai,6,x,Assumed,4,10,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（valuation.evEbitda 6×）,,Azure AI 倍數（EV／NTM EBITDA）,AI 基礎設施租賃同業（CRWV TTM 25×、NBIS 不具意義、ORCL NTM 9.5×）口徑不一，沿用 v0.2.2,source
+ant_bk,=5+3.2,US$B,Assumed,5.0,12.4,公司：對 Anthropic 投資承諾上限 50 億美元（2025-11 公告）；FY26Q4 該季無公開報價投資上調利得約 32 億美元（推測屬 Anthropic）,,Anthropic 持股：估計含在衡量替代投資內的帳面,Microsoft 未揭露 Anthropic 帳面與股數；兩項都推測在衡量替代 12.4 之內。低＝只計投入成本；高＝12.4 全是 Anthropic,
+ant_fvps,=92.5/1.64,US$,Derived,,,Amazon 10-Q（2026-09-30）：1.64 億股無表決權優先股帳面 925 億美元、每股可轉 10 股普通股,,Anthropic 每普通股帳面（2026-09-30，參考）,＝56.4 美元；以同日同業持有人的帳面單價，把 Microsoft 的帳面換成股數,source
+ant_paid,1.0,US$B,Interested-party,,,"Anthropic 424B4（2026-11-19；SEC EDGAR accession 0001628280-26-074944）：Microsoft 以發行價私募認購 12,048,192 股、約 10 億美元",,IPO 同時私募認購金額（評價日後付款）,付款在 2026-09-30 之後，故從淨資產扣除,
+ant_ipo,83,US$,Verified,,,Anthropic 424B4（發行價 83 美元）,,Anthropic 發行價（2026-11-19）,—,
+ant_shs,=ant_bk/ant_fvps+ant_paid/ant_ipo,十億股,Derived,0.1,0.23,帳面 ÷ 每股帳面＋私募金額 ÷ 發行價,,Microsoft 持有的 Anthropic 普通股（估計）,約 1.6 億股；公司未揭露，屬推估。低＝只計投入成本；高＝衡量替代 12.4 全是 Anthropic,
+ant_px,88.910004,US$,Verified,,,markets/prices/closes_latest.csv｜ANT（錨點 2026-11-20 收盤 88.910004）,,Anthropic 股價（最新收盤；每週換價）,每週換價自動跟著收盤走,
+ant_disc,0.2,%,Assumed,0.0,0.35,"424B4：持股超過 0.5% 的股東鎖定最長 365 天（至 2027-11，晚於目標價時點；私募的 1,200 萬股不受鎖定）；處分利得約課 21% 稅",,Anthropic 持股折價（鎖定期＋處分稅）,市價本來就是少數股東成交的價格，不另打少數股權折價；與 Amazon 模型同一個折價,
+ant_v,=ant_shs*ant_px*(1-ant_disc),US$B,Derived,,,股數 × 市價 ×（1 − 折價）,,Anthropic 持股價值（扣折價）,—,
 life_it,6,年,Derived,5,7,Tokenomics v22.0（20261105_Tokenomics_v22.0.xlsx，master 79f6b30）；10-K 伺服器與網路設備 2–6 年（pl.usefulLife.servers）,,AI IT 折舊年限（IF_DeprLifeIT）,Sens ±1 年,source
 fac_wacc,0.1,%,Derived,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（tokenomics.holdEconWacc：Tokenomics Inputs!E28 基準 10%）,,機房租金年金折現率（Tokenomics 經濟 WACC）,與 IF_HoldEcon 同一折現率,source
 fac_rent,=tk_cxfac*fac_wacc/(1-(1+fac_wacc)^(-life_fac)),US$M/MW-年,Derived,,,IF_CapexFacility × 年金因子（fac_wacc、機房年限）,,租用機房每 MW 年租金（資本回收年金）,C22：租用機房的租金計入 AI 營運成本,
 rent_ext_f,756,MW,Derived,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（rentedExt.path：加 Nscale 對外 205.5；到期以相同條件續約）,,租用 neocloud 的對外 AI MW（FY2027 起）,—,source
 pace_y0,2029,年,Assumed,,,共同修正工作單 F5：FY2029 之後逐年收斂，終值不得落在建置高峰,,MW 新增速度開始收斂的年度（此年後逐年線性收斂）,—,
 pace_y1,2032,年,Assumed,,,同上：FY2032 只剩與永續成長 g 一致的增量（＝g_tv × FY2029 年底在役對外 MW）,,MW 新增速度收斂完成的年度,汰換另計,
+cx_A,1.0,x,Assumed,,,不調整：近年擴產受電力與晶片供應限制，租金較高時也不假設蓋得更快,,情境 A：FY2028 起 MW 新增速度倍數,Sens 替代案另列等比例加快,
+cx_B,1.0,x,Assumed,,,不調整（基準）,,情境 B：FY2028 起 MW 新增速度倍數,—,
+cx_C,=k_C/k_B,x,Assumed,0.5,1.0,＝情境 C 的 k ÷ 基準 k：每一元資本支出換到的 AI 營收較少時，擴產等比例放慢；FY2027 依公司指引不變,,情境 C：FY2028 起 MW 新增速度倍數（資本支出跟著營收縮）,v0.4.0 新增。v0.3.12 以前＝1（營收減、資本支出不減）；高＝1 即舊口徑。Amazon 模型用同一規則,
 k_ramp,3,年,Assumed,,,無：合約重新定價需時,,情境 k 由基準 k 移到情境值的年數,—,
 pace_epoch,650,MW／年,Derived,,,"沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（scenarios.mwPath.pace.low；Fairwater Wisconsin 369 → 2,263）",,替代：Epoch 可辨識站點速度,上限 cap_epoch,source
 cap_epoch,4386,MW,Derived,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）,,替代：Epoch 可辨識站點上限,—,source
@@ -59,9 +70,14 @@ chip_f,1.0,x,Assumed,0.7,1.0,沿用 v0.2.2（microsoft/legacy_v0.2/company.json�
 rent_mw,8.89,US$M/MW-年,Derived,,,"沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（已揭露合約全額年租金 13.96 ÷ 1,571 MW）",,租用 neocloud 每 MW 年租金（全額）,租用 MW 不另計營運成本,source
 ai_net_open,0.8,%,Assumed,0.65,0.9,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（capexModel.aiNetShare）,,期初 AI PP&E 淨額 ÷ 毛額,AI 增量 ROIC 的期初投入資本,source
 cop_px,25,US$／月,Assumed,18,30,無：牌價 30 美元／月，大客戶折扣未揭露,,Copilot 每座席月費（實收）,Sens 18／30,
+cop_add_ref,20,百萬席,Assumed,,,＝情境 B 的每年淨增座席（固定值，不隨情境或敏感度變動）,,影子效益用的參考路徑：Copilot 每年淨增座席,v0.4.0 新增。影子效益只扣這條參考路徑的 Copilot 利潤；賣得比參考多（少）的部分直接增加（減少）價值,
+cop_px_ref,25,US$／月,Assumed,,,＝基準實收月費（固定值）,,影子效益用的參考路徑：Copilot 每座席月費,同上,
 cop_tail,0.5,x,Assumed,,,無：滲透率上升後放緩,,Copilot FY2030 起淨增相對前期的比例,—,
 internal_ai_reading,2,代碼,Assumed,1,,共同修正工作單 F1；Andy 2026-10-27 15:03 決定讀法 2 為主值、讀法 1 為敏感度,,自用 AI 讀法（2＝主值：自用 AI MW 以 k＝1 計影子效益；1＝敏感度：自用 AI 只計成本）,"影子效益＝MAX(0, 評價日後新增的自用在役 MW（相對 FY2026 平均）× 每 MW 持有成本（k＝1）− Copilot 增量 × 核心利益率)：扣 Copilot 已計的部分，避免重複",
 shadow_base,1,代碼,Assumed,0,,"修正三：FY2026 核心利益率反映的是 FY2026 平均自用 MW（約 1,310），不是年底 1,800；下半年新增的約 490 MW 尚未反映在利益率內",,影子效益的 FY2026 自用 MW 基準（1＝FY2026 平均，主值；0＝FY2026 年底）,Sens 判斷預設表：年底基準,
+g27_azo,0.285,%,Derived,0.225,0.3,FY27Q1 法說（2026-10-28）指引：FY27Q2 Azure 年增 49–50%（cc）；本值使 FY2027 Azure 全年約符合該速度,,Azure 其他（非 AI）FY2027 第二至第四季年增,v0.4.0 新增，取代收斂路徑的 21.5%,source
+g27_lic,-0.07,%,Interested-party,-0.09,-0.04,FY27Q1 法說（2026-10-28）指引：FY27Q2 年減 mid- to high-single digits,,授權（Productivity and server licensing）FY2027 第二至第四季年增,v0.4.0 新增，取代收斂路徑的 +4.8%,source
+g27_win,-0.35,%,Interested-party,-0.38,-0.3,FY27Q1 法說（2026-10-28）指引：FY27Q2 年減 mid-thirties，且趨勢延續本財年其餘各季,,Windows OEM and devices FY2027 第二至第四季年增,v0.4.0 新增，取代收斂路徑的 −0.8%,source
 n_conv,6,年,Assumed,,,與 AI半導體 v2 DCF 明確期（到 FY2032）一致,,收斂年數,—,
 dm_seg,0.0,pt,Assumed,-0.02,0.02,無,,分部核心利益率調整（Sens 用；基準 0）,加在 Agents and Infra 核心利益率與 Devices and Consumer 利益率,
 oie_f,-1.2,US$B,Interested-party,-2.0,-0.4,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.oie：FY27Q2 約 −0.3（每季，含資料中心融資租賃利息）× 4,,業外收支（不含持股評價損益；每年）,v0.3：−0.4（FY27Q1 指引 −0.1 × 4；實際 Q1 不含 OpenAI 為 −0.234）；持股評價損益（OpenAI 權益法、Anthropic）預測期設 0；FY2027＝Q1 實績＋3／4 × 本值,source
