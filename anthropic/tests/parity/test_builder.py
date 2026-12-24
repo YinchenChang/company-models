@@ -281,7 +281,7 @@ V020_SWITCHES = ("p_ipo_base_switch", "p_cond_pp_switch", "p_cmt_post_switch", "
 def _v030_off():
     """v0.3.0 全部改動關閉（營收做法、成本下限、最終招股說明書、訂閱成長）→ v0.2.6 口徑。"""
     _s, i = _ids()
-    return {i["rev_est_switch"]: 0, i["cost_scale_switch"]: 0, i["ipo_final_switch"]: 0, i["p_overallot_switch"]: 0, i["ipo_px"]: 74, i["g_cons_2026"]: 3, i["g_seats_2026"]: 3}
+    return {i["rev_est_switch"]: 0, i["cost_scale_switch"]: 0, i["ipo_final_switch"]: 0, i["p_overallot_switch"]: 0, i["ipo_px"]: 74, i["g_cons_2026"]: 3, i["g_seats_2026"]: 3, i["val_comp_method"]: 0}
 
 
 def _v020_off():

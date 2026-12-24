@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""電通集團個股模型 v0.1 專屬核對：
+"""電通集團個股模型 v0.1.1 專屬核對：
 1. 無錯誤值（#… 或 Err:）。
 2. 成品值＝程式值：(a) tools/textdb/engine.py 照活頁簿公式文字由 repo 程式整本重算，逐格對照 LibreOffice 存下的值（相對誤差 ≤ 1e-9）；
    (b) 本檔以 data/inputs/in.csv 與成品 In 頁基準欄，獨立重算關鍵數字（股權成本、WACC、評價股數、淨現金、同業中位 P/S、Comparable 每股、
@@ -147,7 +147,7 @@ a, b, c = (V.cell(VR["ev"], k).value for k in (3, 4, 5))
 if not (a >= b >= c):
     fail.append(f"情境 EV 排序不是 A ≥ B ≥ C：{a} {b} {c}")
 # 5. README
-snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))["source"]["version"]
+snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))["source"]["version"]
 if snap not in str(wb["README"]["A1"].value):
     fail.append("README 未記 Tokenomics 快照版本")
 if "合理性關卡" not in str(wb["README"]["A19"].value):

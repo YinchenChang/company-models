@@ -286,7 +286,7 @@ def build(ctx):
     row("evfcf", "同業 EV ÷ 自由現金流 中位數（每家用自己的倍數與自己的利益率；v0.3.0）", "倍",
         [f"=LARGE($G${P['peer0']}:$G${P['peer1']},(COUNT($G${P['peer0']}:$G${P['peer1']})+1)/2)"], fmt="0.0", name="VAL_PeerEVFCF",
         note="舊做法的倍數中位數與利益率中位數來自不同公司；本列兩者同一家")
-    row("multc", "一致口徑的營收倍數＝EV ÷ 自由現金流中位數 × FY2030 自由現金流率（與舊做法比較用）", "倍",
+    row("multc", "一致口徑的營收倍數＝EV ÷ 自由現金流中位數 × FY2030 自由現金流率（v0.3.1 起採用）", "倍",
         s3(lambda s: f"={c('evfcf')}*MAX(0,$G${P[s + '_fcfm']})"), fmt="0.00", name="VAL_MultConsistent", name_span=("D", "D"))
     row("caev", "調整後 Comparable EV＝營收倍數 × NTM 營收總額（val_comp_method：0＝倍數中位數 × 調整係數；1＝一致口徑）", "$B",
         s3(lambda s: f"=((1-{msw})*{c('mult')}*{X[s]}{P['adj']}+{msw}*{X[s]}{P['multc']})*{X[s]}{P['ntm']}"))
@@ -339,7 +339,7 @@ def build(ctx):
     W3 = lambda key: f"{I('val_w_a')}*$C${P[key]}+{I('val_w_b')}*$D${P[key]}+{I('val_w_c')}*$E${P[key]}"  # noqa: E731
     row("tpdcf", "DCF 目標價（三情境加權 25／50／25）", "$/股", [f"={W3('dcf')}"], fmt="#,##0.00", name="VAL_TP_DCF")
     row("tpcm", "Comparable 目標價：市場主流（未調整；三情境加權）", "$/股", [f"={W3('cmps')}"], fmt="#,##0.00", name="VAL_TP_CompMain")
-    row("tpca", "Comparable 目標價：調整後（FCF 利益率比例；三情境加權；進加權）", "$/股", [f"={W3('caps')}"], fmt="#,##0.00", name="VAL_TP_CompAdj")
+    row("tpca", "Comparable 目標價：調整後（依 FY2030 自由現金流率；三情境加權；進加權）", "$/股", [f"={W3('caps')}"], fmt="#,##0.00", name="VAL_TP_CompAdj")
     row("tpw", "加權目標價＝DCF × 50% ＋ 調整後 Comparable × 50%", "$/股", [f"={I('val_w_dcf')}*{c('tpdcf')}+(1-{I('val_w_dcf')})*{c('tpca')}"], fmt="#,##0.00",
         name="VAL_TP_W", bold=True)
     row("pxc", "現價（2026-11-20 收盤）", "$/股", [f"={c('px')}"], fmt="#,##0.00")
@@ -357,7 +357,7 @@ def build(ctx):
     row("rnote", "評等說明（含距邊界揭露）", "—", [note_f], fmt="@", name="VAL_RatingNote")
     row("pricez", "對照：若股價為初步招股說明書的價格區間 70／78，上檔空間（加權目標價不變；實際發行價 83）", "比例", [f"={c('tpw')}/{c('pxlo')}-1", f"={c('tpw')}/{c('pxhi')}-1"], fmt="0.0%")
     row("meth", "方法", "—", ["DCF（FCFF；EBIT＝Funding F06 現金口徑、股權報酬只扣未來新授；稅 21% 扣自身 NOL；WACC≈ke；終值 RONIC＝WACC、g 3%）50%＋調整後 Comparable"
-                              "（同業 EV／NTM 營收中位數 × MIN(1, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)）50%；情境 A／B／C 25／50／25；現價＝2026-11-20 收盤（px1120；v0.2.3 為 IPO 區間中點 74，J8）；"
+                              "（v0.3.1 起：同業 EV ÷ 自由現金流中位數 × FY2030 自由現金流率 × NTM 營收；val_comp_method＝0 時為 EV／NTM 營收中位數 × MIN(1, FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)）50%；情境 A／B／C 25／50／25；現價＝2026-11-20 收盤（px1120；v0.2.3 為 IPO 區間中點 74，J8）；"
                               "判斷題 J5 DCF＋Comparable、J6 FCF 利益率調整、J7 API 任務數高／低端＋Q4 讀法、J8 區間中點"], fmt="@", name="VAL_Method")
     row("wsum", "檢查：情境權重合計 − 1", "—", [f"={I('val_w_a')}+{I('val_w_b')}+{I('val_w_c')}-1"], fmt="0.000000")
     row("tvmax", "檢查：三情境終值占 EV 最大值", "比例", [f"=MAX($C${P['tvsh']}:$E${P['tvsh']})"], fmt="0.0%")
