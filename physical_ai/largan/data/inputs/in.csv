@@ -16,7 +16,7 @@ core_adj,0.0,pt,Assumed,-0.1,0.1,Sens：±10pt（三情境同向移動，之後�
 cust_loss,0.0,%,Assumed,,0.2,客戶集中度未找到（年報主要銷貨客戶未取得）；媒體稱美系客戶新機訂單下修（財報狗 2026-10-12「大立光 Q3 毛利率創 13 年新低」（第 3 季法說整理）https://statementdog.com/news/17860）,,主要美系客戶轉單：手機鏡頭 FY2027 起營收減少比例（尾端 Sens，基準 0）,原則第 10 節第 19 條：單一客戶占營收一成以上的事件風險進 Sens、不進基準,source
 fau_k,1.0,x,Assumed,0.0,3.0,Sens：0 倍（CPO 歸零）與 3 倍,,CPO 光纖陣列營收倍數（全部情境；Sens 與反解用，基準 1）,反解用：求現價隱含的 CPO 規模,
 fau_gm,0.45,%,Assumed,0.3,0.55,未揭露；賣方稱 2026–2028 年公司毛利率約 50%（經濟日報 2026-10-11 高盛報告摘要（EPS 預估、FAU 占營收預估）https://money.udn.com/money/amp/story/5607/9808162；Interested-party）,,CPO 光纖陣列毛利率,量產初期良率與擴產折舊壓低毛利；與手機鏡頭毛利率分開計,source
-lens_k,0.2,%,Analogy,0.1,0.3,線 6 未拆鏡頭價值（相機模組 25 美元／顆，physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx 輸入!E113，Assumed）；以手機相機模組中鏡頭約占一至三成類比,,鏡頭占相機模組價值,類比未逐一查證；子列極小，結論不靠它,source
+lens_k,0.2,%,Analogy,0.1,0.3,線 6 未拆鏡頭價值（相機模組 25 美元／顆，physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx 輸入!E150，Assumed）；以手機相機模組中鏡頭約占一至三成類比,,鏡頭占相機模組價值,類比未逐一查證；子列極小，結論不靠它,source
 gm_adj,0.0,pt,Assumed,-0.03,0.03,Sens：±3pt,,毛利率加減（手機鏡頭、全部情境、FY2027 起；Sens 與反解用，基準 0）,,
 opx_r,0.12,%,Derived,0.11,0.135,FY2025 11.9%、2026 前三季 11.9%（Derived，stockanalysis.com 大立光損益表（年度與季度；資料商，源自 S&P Global；讀取 2026-11-30）https://stockanalysis.com/quote/tpe/3008/financials/income-statement/）；研發占營收 FY2025 8.7%,,營業費用率（FY2027 起）,高值＝CPO 研發與新廠費用增加,source
 nonop_x,4000.0,NT$M,Derived,2500.0,5000.0,"利息與投資收益 FY2023 4,018、FY2024 4,507、FY2025 4,382（stockanalysis.com 大立光損益表（年度與季度；資料商，源自 S&P Global；讀取 2026-11-30）https://stockanalysis.com/quote/tpe/3008/financials/income-statement/）",,業外收支淨額（FY2027 起，每年；利息與投資收益）,"匯兌損益（FY2024 +3,430、FY2025 −2,314）不預測；DCF 不含業外（淨現金另計）",source

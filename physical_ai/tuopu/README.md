@@ -6,7 +6,7 @@
 
 **未完成項目（先看這裡）：** (1) 分產品營收只有上半年數字、客戶集中度未取得，營收只分汽車零部件與人形致動器兩列；(2) 損益為資料商標準化數字，公司財報原文未直接讀取；(3) 券商三季報後預測為媒體轉載，未讀原表；(4) 三花智控為最近同業，其前瞻 P/E 來自資料商 11 月 24 日頁面，按最新收盤換算；恆立液壓報價日未取得、未進中位數。
 
-- 成品：`dist/20261225_拓普集團個股模型_v0.2.xlsx`（build_id `v0.2+5b59c468`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261225_拓普集團個股模型_v0.2.html`
+- 成品：`dist/20261225_拓普集團個股模型_v0.2.xlsx`（build_id `v0.2+3e8806cf`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261225_拓普集團個股模型_v0.2.html`
 - 建置：`python3 physical_ai/tuopu/build_tuopu.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）
 - 日期：資料截止日 2026-12-24｜成品日 2026-12-25｜股價基準日 2026-12-23（收盤 50.70 元）｜評價日 2026-12-31｜目標時點 2027-12-23
 - 會計年度＝日曆年；單位百萬元人民幣。上海主板。

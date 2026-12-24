@@ -491,9 +491,9 @@ def make(over=None, sens=None):
     DC.column_dimensions["A"].width = 70
 
     # ================= Comp =================
-    CP["A1"] = ("Comp：同業前瞻 P/E。股價＝" + S_CLOSE + "（Verified）；前瞻 P/E 由原報價日按 2026-11-20 收盤等比例換算（Derived，EPS 分母不變）。"
+    CP["A1"] = ("Comp：同業前瞻 P/E。股價＝" + S_CLOSE + "（Verified）；前瞻 P/E 由原報價日按最新收盤（日期見 D 欄）等比例換算（Derived，EPS 分母不變）。"
                 "核心同業 6 家進中位數（少於 8 家不做迴歸）；EPS 分母統一為資料商 NTM 共識。前瞻 P/E 逾 50 倍者不進中位數。報價日未取得前瞻 EPS 者另列。")
-    hdr(CP, 4, ["公司", "代號", "股價（2026-11-20）", "報價日", "前瞻 P/E 分母", "前瞻 P/E", "近 12 月 P/E（原報價日）", "5 年 β", "會計口徑", "進中位數", "說明", "原報價", "原報價日", "原前瞻 P/E", "標記與換算"])
+    hdr(CP, 4, ["公司", "代號", "股價（最新收盤，日期見 D 欄）", "報價日", "前瞻 P/E 分母", "前瞻 P/E", "近 12 月 P/E（原報價日）", "5 年 β", "會計口徑", "進中位數", "說明", "原報價", "原報價日", "原前瞻 P/E", "標記與換算"])
     S_SAP = "stockanalysis.com statistics 頁（資料商；原報價日見 M 欄；數值取自本專案同業模型 Comp 頁）"
     PEERS = [  # (公司, 代號, 11-20 收盤, 原報價, 原報價日, 原前瞻 P/E, 近 12 月 P/E, β, 口徑, 進中位數, 說明, 分母)
         ("美的集團", "000333.SZ", 94.82, 94.23, "2026-11-24", 14.63, None, 0.43, "中國會計準則", "是", "家電與空調（本公司制冷板塊的下游客戶之一）", "資料商 NTM 共識 EPS"),
@@ -516,7 +516,7 @@ def make(over=None, sens=None):
         CP.cell(rr, 9, acc); CP.cell(rr, 10, med); CP.cell(rr, 11, note)
         CP.cell(rr, 12, px0).font = BLUE; CP.cell(rr, 13, d0)
         CP.cell(rr, 14, pe0).font = BLUE
-        CP.cell(rr, 15, "股價 Verified（" + S_CLOSE + "）；前瞻 P/E Derived：＝原值 × 2026-11-20 收盤 ÷ 原報價（分母 EPS 不變）；原值 " + S_SAP)
+        CP.cell(rr, 15, "股價 Verified（" + S_CLOSE + "）；前瞻 P/E Derived：＝原值 × 最新收盤（日期見 D 欄）÷ 原報價（分母 EPS 不變）；原值 " + S_SAP)
     CP.cell(14, 1, "報價日未取得（不納入中位數）：海爾智家、格力電器、盾安環境、銀輪股份（收盤檔無或前瞻 EPS 未取得）；日本同業與本公司業務無重疊，不列。")
     CP.cell(15, 1, "核心同業前瞻 P/E 中位數"); CP["F15"] = "=MEDIAN(F5:F10)"
     CP.cell(16, 1, "本公司現價 ÷ 資料商前瞻 EPS（分母：資料商 NTM 共識）"); CP["F16"] = "=F13"

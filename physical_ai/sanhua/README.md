@@ -6,7 +6,7 @@
 
 **未完成項目（誠實揭露）：** (1) 2026 三季報資產負債表取自資料商、現金流未讀原文；(2) 人形與液冷營收公司未揭露；(3) 2023 年分部、稅金及附加、投資收益等為估計或以 0 計；(4) 同業 6 家進中位數，共識 EPS 為 10–11 月值、未更新；(5) 未讀取三季報原文，三季報數字取自券商與媒體轉錄。
 
-- 成品：`dist/20261225_三花智控個股模型_v0.2.xlsx`（build_id `v0.2+22b2600c`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261225_三花智控個股模型_v0.2.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261225_三花智控個股模型_v0.2.xlsx`（build_id `v0.2+ee164546`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261225_三花智控個股模型_v0.2.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/sanhua/build_sanhua.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑各項核對）
 - 日期：資料截止日 2026-12-24｜成品日 2026-12-25｜股價基準日 2026-12-23（收盤 34.32 元）｜評價日 2026-12-31｜目標時點 2027-12-23
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。深交所 A 股（另有港股 2050）。

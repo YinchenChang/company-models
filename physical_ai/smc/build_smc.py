@@ -37,8 +37,9 @@ YCL = "Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_2026110
 JGB10 = "日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與本專案 Nabtesco、哈默納科、Fanuc 模型同一取值，跨模型一致）"
 FAN = "physical_ai/fanuc/dist/20261123_發那科個股模型_v0.1.1.xlsx"
 HDS = "physical_ai/harmonic_drive/dist/20261123_哈默納科個股模型_v0.1.1.xlsx"
+HWX = "physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx"
 NAB = "physical_ai/nabtesco/dist/20261123_Nabtesco個股模型_v0.1.1.xlsx"
-LC = "physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx"
+LC = "physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx"
 LIR = "physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx"
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整（立場：中立彙整，來源為公司申報或賣方；未逐項核對法定原文）"
@@ -138,7 +139,7 @@ PEERS = [("pe_keyence", "Keyence 6861（感測、FA 零組件）", 29.8353471749
          ("pe_nab", "Nabtesco 6268（減速機）", 14.6736010072748, FAN + " Val!D42", "traders.co.jp PER（公司本期 EPS 予想）"),
          ("pe_okuma", "Okuma 6103（工具機）", 10.5625158831004, FAN + " Val!D43", "traders.co.jp PER（公司本期 EPS 予想）"),
          ("pe_dmg", "DMG Mori 6141（工具機）", 23.7848260447036, FAN + " Val!D44", "traders.co.jp PER（公司本期 EPS 予想）"),
-         ("pe_yask", "安川電機 6506（伺服、機器人）", 15.6738990825688, HDS + " Comp!F7", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
+         ("pe_yask", "安川電機 6506（伺服、機器人）", 16.95 * 3180 / 3714, HWX + " Comps!F13（資料商 12 月 15 日頁面 16.95 倍）", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
          ("pe_thk", "THK 6481（線性傳動）", 10.6780788096795, HDS + " Comp!F8", "stockanalysis.com forward P/E（賣方共識 NTM EPS）"),
          ("pe_nidec", "Nidec 6594（馬達）", 11.5719333333333, HDS + " Comp!F10", "stockanalysis.com forward P/E（賣方共識 NTM EPS）")]
 for k, lab, v, cell, basis in PEERS:
@@ -153,7 +154,7 @@ inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "¥B"
 sec("G. 實體 AI 曝險（只作對照，不進模型；Recon 頁「實體 AI 曝險」節使用，不影響目標價）")
 for cy, col in ((2026, "D"), (2030, "H"), (2031, "I")):
     inp(f"pne_{cy}", f"機器人（工業＋協作）拉動的氣動元件市場 CY{cy}", "百萬美元", f"={{lo{cy}}}", f"={{b{cy}}}", f"={{hi{cy}}}", "Derived",
-        f"線 6 {LC} 情境!{col}44／{col}45／{col}46（低／基準／高）；每台內容 傳統 500、協作 300 美元（輸入!D57、E57，Assumed）", "五線歸因口徑：人形、AMR、車用的氣動內容基準為 0；只作對照，不進模型")
+        f"線 6 {LC} 情境!{col}44／{col}45／{col}46（低／基準／高）；每台內容 傳統 500、協作 300 美元（輸入!D94、E94，Assumed）", "五線歸因口徑：人形、AMR、車用的氣動內容基準為 0；只作對照，不進模型")
 inp("pai_sh", "SMC 在機器人用氣動元件的份額", "%", 0.25, 0.36, 0.45, "Assumed", BR2Q + "：SMC 全球氣動份額 36%（FY2025，公司自稱，Interested-party）", "機器人末端與周邊氣動的份額未取得，以全球份額代、給區間；只作對照，不進模型")
 inp("fx_usd", "美元兌日圓（換算用）", "¥", None, 158.0, None, "Interested-party", TS2Q + "：通期想定レート USD 158.00", "只作對照，不進模型", CO)
 inp("ir_25", "全球工業機器人裝機 CY2025（含協作）", "台", None, 603307, None, "Verified", f"線 3 {LIR} 下游取數 IR.inst.global.2025.base（E12；IFR）", "只作對照，不進模型")
@@ -592,15 +593,15 @@ def build(path, ov=None, sens=None, rev=None):
     RE["A1"] = "對帳 — 本模型讀到的線層級變數（線 6 共用零組件、線 3 工業機器人；取自 physical_ai/lines/ 成品，寫明檔名與儲存格）。與線模型不一致的自設值列在下方，不靜默改口徑"
     hdr(RE, 2, ["變數", "所屬線", "本模型使用值（或區間）", "單位", "口徑", "出處（檔名＋儲存格）", "標記", "影響本模型哪些儲存格"])
     f0 = lambda x: f"{x:,.0f}"
-    rec = [("每台工業機器人氣動內容（傳統／協作）", "6", "低 200／100、基準 500／300、高 1,500／800", "美元／台", "末端夾爪與周邊氣動", LC + " 輸入!D35:E35、D57:E57、D79:E79", "Assumed", "未進公式；說明 pne_*"),
+    rec = [("每台工業機器人氣動內容（傳統／協作）", "6", "低 200／100、基準 500／300、高 1,500／800", "美元／台", "末端夾爪與周邊氣動", LC + " 輸入!D72:E72、D94:E94、D116:E116", "Assumed", "未進公式；說明 pne_*"),
            ("機器人拉動的氣動市場 CY2026", "6", f"{f0(LV['lo2026'])}／{f0(LV['b2026'])}／{f0(LV['hi2026'])}", "百萬美元", "五線歸因", LC + " 情境!D44:D46", "Derived", "In pne_2026 → Recon 實體 AI 曝險"),
            ("機器人拉動的氣動市場 CY2030", "6", f"{f0(LV['lo2030'])}／{f0(LV['b2030'])}／{f0(LV['hi2030'])}", "百萬美元", "五線歸因", LC + " 情境!H44:H46", "Derived", "In pne_2030 → Recon"),
            ("機器人拉動的氣動市場 CY2031", "6", f"{f0(LV['lo2031'])}／{f0(LV['b2031'])}／{f0(LV['hi2031'])}", "百萬美元", "五線歸因", LC + " 情境!I44:I46", "Derived", "In pne_2031 → Recon"),
-           ("人形、AMR、車用每台氣動內容", "6", "0（基準）", "美元／台", "線模型假設", LC + " 輸入!F57:L57", "Assumed", "未計入曝險（若人形末端改用氣動夾爪才會增加）"),
+           ("人形、AMR、車用每台氣動內容", "6", "0（基準）", "美元／台", "線模型假設", LC + " 輸入!F94:L94", "Assumed", "未計入曝險（若人形末端改用氣動夾爪才會增加）"),
            ("SMC 份額（氣動元件）", "6", "線模型：未取得（份額!F17）；本模型 36%（25–45%）", "%", "公司自稱全球份額", LC + " 份額!F17；" + BR2Q, "Interested-party", "In pai_sh（本模型自設，線模型無值）"),
            ("全球工業機器人裝機 CY2025、CY2026、CY2032（基準）", "3", f"{f0(LV['ir']['IR.inst.global.2025.base'])}、{f0(LV['ir']['IR.inst.global.2026.base'])}、{f0(LV['ir']['IR.inst.global.2032.base'])}", "台", "IFR 新裝機（含協作）", LIR + " 下游取數 E12、E13、E19（IR.inst.global.*.base）", "Derived", "In ir_* → Recon 對照列"),
            ("不一致 1：SMC 銷售量年增 vs 機器人裝機年增", "3", "本模型 FY2028–29 5%、FY2030–32 4%（情境 B）；線 3 裝機 2026→2032 年複合 6.6%", "%/年", "SMC 量的路徑不讀機器人裝機", "本模型 In vgm_B、vglt_B；" + LIR + " 下游取數", "Assumed", "理由：機器人拉動的氣動市場（基準 CY2026 約 3 億美元）只占 SMC 營收約 4–5%，需求主體是半導體、汽車、工具機、食品等一般工廠自動化"),
-           ("不一致 2：氣動市場口徑", "6", "線模型為五線歸因（只計機器人）；SMC 營收為全部工廠自動化", "—", "口徑不同", LC + " 說明!A14", "—", "曝險節只作對照，不進目標價")]
+           ("不一致 2：氣動市場口徑", "6", "線模型為五線歸因（只計機器人）；SMC 營收為全部工廠自動化", "—", "口徑不同", LC + " 說明!A15", "—", "曝險節只作對照，不進目標價")]
     for i, row in enumerate(rec, 3):
         for j, v in enumerate(row): RE.cell(i, 1 + j, v)
     RE.column_dimensions["A"].width = 40; RE.column_dimensions["C"].width = 44; RE.column_dimensions["F"].width = 56
@@ -621,7 +622,7 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
-    for i, s_ in enumerate([TS2Q, BR2Q, KBT, FWM, EDB, SAI, SAB, SAC, SAF, SHA, YCL, JGB10, FAN, HDS, NAB, LC, LIR], 1):
+    for i, s_ in enumerate([TS2Q, BR2Q, KBT, FWM, EDB, SAI, SAB, SAC, SAF, SHA, YCL, JGB10, FAN, HDS, HWX, NAB, LC, LIR], 1):
         SO.cell(i, 1, s_)
 
     # ---------------- README（工作表；文字由公式組字） ----------------
@@ -927,7 +928,7 @@ def write_readme(X, M, bid, sens, revs, chk=None):
 {rv}
 
 ## 對帳（線層級變數；xlsx「對帳」頁）
-- 線 6（`{LC}`）：每台工業機器人氣動內容 傳統 500、協作 300 美元（輸入!D57:E57，Assumed）；機器人拉動的氣動市場 CY2026 基準約 3.1 億美元、CY2030 約 3.9 億美元（情境!D45、H45；低／高列 44、46）→ In pne_* → Recon「實體 AI 曝險」節。人形、AMR、車用每台氣動內容基準為 0。
+- 線 6（`{LC}`）：每台工業機器人氣動內容 傳統 500、協作 300 美元（輸入!D94:E94，Assumed）；機器人拉動的氣動市場 CY2026 基準約 3.1 億美元、CY2030 約 4.0 億美元（情境!D45、H45；低／高列 44、46）→ In pne_* → Recon「實體 AI 曝險」節。人形、AMR、車用每台氣動內容基準為 0。
 - 線 3（`{LIR}`）：全球工業機器人裝機 CY2025 603,307 台、CY2026 655,010、CY2032 959,984（下游取數 E12、E13、E19）→ Recon 對照列。
 - 與線模型不一致（自設值）：SMC 銷售量路徑不讀機器人裝機（線 3 裝機年複合 6.6%，本模型中期 4–5%）；理由：機器人拉動的氣動需求只占 SMC 營收約 {wb['Recon'].cell(M['PAI']['start'] + 5, 3).value*100:.1f}%（FY2026，情境 B），需求主體是一般工廠自動化。線 6 未給 SMC 份額（份額!F17 未取得），本模型以公司自稱 36%（25–45%）。
 
@@ -949,6 +950,7 @@ def write_readme(X, M, bid, sens, revs, chk=None):
 
 ## 版本紀錄
 - v0.2（2026-12-25）：修正紀錄：(1) FY2026 下半改以第二季單季營收延續（原用公司指引，隱含下半比上半低 6%，與受注上升不符）；(2) 本益比法把淨現金分開計，同業倍數扣淨現金並換成前瞻 12 個月；(3) NTM 權重改依目標時點天數；(4) Nabtesco 與 DMG Mori 是 12 月年結，本期財測換成前瞻 12 個月的權重改約 0.98，Nabtesco 的盈餘成長改用現行模型；(5) 本益比乘的是歸屬母公司盈餘，淨現金不再扣非支配股東權益（SMC、Nabtesco、安川）；(6) 同業淨現金占市值的比率改隨每週收盤更新；(7) 反解表的基準倍數改讀模型值；(8) 終值替代法案的評等改用最新收盤計算。終值的 RONIC 維持規格預設（等於 WACC），較高的做法列在敏感度。
+- v0.2（補修，12 月 25 日）：安川前瞻本益比改用上銀 v0.2 的 12 月 15 日頁面（進加權的扣現金中位數不變；未調整中位數 20.99→20.19 倍，只作對照）；氣動市場改讀線 6 v0.2（只作對照）。
 - v0.1（2026-11-23）：初版。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

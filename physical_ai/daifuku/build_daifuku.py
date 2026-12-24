@@ -148,10 +148,10 @@ inp("rel_k", "相對倍數調整係數", "x", None, 1.0, None, "Assumed", "1.00�
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("G. 同業前瞻 P/E（全部換算至 2026-11-20 收盤，與標的同一天；SMC 見 H 節）")
-PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", 21.1499, "Derived", "physical_ai/hiwin/dist/20261123_上銀個股模型_v0.1.1.xlsx Comps!F12（已換算至 2026-11-20；收盤檔 6954.T 5,047）"),
-         ("pe_yask", "安川電機 6506（伺服、機器人）", 15.6739, "Derived", "同上 Comps!F13（已換算至 2026-11-20；收盤檔 6506.T 3,180）"),
-         ("pe_nab", "Nabtesco 6268（精密減速機）", 13.7701, "Derived", "physical_ai/harmonic_drive/dist/20261123_哈默納科個股模型_v0.1.1.xlsx Comp!F5（已換算至 2026-11-20；收盤檔 6268.T 3,105）"),
+sec("G. 同業前瞻 P/E（全部換算至最新收盤，與標的同一天；SMC 見 H 節）")
+PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", "=22.37*5047/5339", "Derived", "physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx Comps!F12：資料商 2026-11-27 頁面前瞻 P/E 22.37（當日股價 5,339）× 最新收盤 ÷ 5,339；錨點 2026-11-20 收盤 5,047"),
+         ("pe_yask", "安川電機 6506（伺服、機器人）", "=16.95*3180/3714", "Derived", "同上 Comps!F13：資料商 2026-12-15 頁面前瞻 P/E 16.95（當日股價 3,714）× 最新收盤 ÷ 3,714；錨點 2026-11-20 收盤 3,180"),
+         ("pe_nab", "Nabtesco 6268（精密減速機）", "=18.4*3105/4149", "Derived", "physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx Comp!F5：資料商 2026-11-13 頁面前瞻 P/E 18.40（當日股價 4,149）× 最新收盤 ÷ 4,149；錨點 2026-11-20 收盤 3,105"),
          ("pe_kion", "KION KGX.DE（堆高機、供應鏈解決方案）", "=29.2/(30.66/8.17)", "Derived", KGS + "；換算：2026-11-20 收盤 29.20（收盤檔）÷ 隱含前瞻 EPS（30.66 ÷ 8.17 ＝ 3.753）"),
          ("pe_auto", "AutoStore AUTO.OL（立方格 AS/RS）", "=14.79/(15.55/24.04)", "Derived", ATS + "；換算：2026-11-20 收盤 14.79（收盤檔）÷ 隱含前瞻 EPS（15.55 ÷ 24.04 ＝ 0.647）")]
 for k, lab, v, tag, src in PEERS:
@@ -431,7 +431,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         V.cell(vr, 6, note); vr += 1; return vr - 1
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁")
     r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2028 EPS（持續營業）", [f"=pe_med*PL!H{PR[s]['epsc']}" for s in SC],
-                "目標時點的 NTM 以 FY2028 代（2027-11 起算 NTM 約 1/12 FY2027＋11/12 FY2028）；分母：模型各情境 FY2028 持續營業 EPS")
+                "目標時點（股價日＋12 個月）的 NTM 以 FY2028 代（目標時點在 2027 年 12 月下旬，往後 12 個月幾乎全在 FY2028）；分母：模型各情境 FY2028 持續營業 EPS")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -463,7 +463,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
     r_pe = one("隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2028 持續營業 EPS", f"=B{r_tp}/PL!H{PR['B']['epsc']}", "分母：模型情境 B FY2028 持續營業 EPS")
     r_pe1 = one("現價 ÷ 情境 B FY2027 持續營業 EPS", f"=px/PL!G{PR['B']['epsc']}", "分母：模型情境 B FY2027")
-    r_pe2 = one("現行前瞻 P/E（資料商，換算至 2026-11-20）÷ 同業中位數", "=pe_self/pe_med", "只作對照；相對重估需要的倍數＝1 ÷ 本值")
+    r_pe2 = one("現行前瞻 P/E（資料商，換算至最新收盤）÷ 同業中位數", "=pe_self/pe_med", "只作對照；相對重估需要的倍數＝1 ÷ 本值")
     r_hum = one("電子（半導體廠）營收占 FY2030 合併營收（情境 B）", f"=PL!J{PR['B']['c_el']}/PL!J{PR['B']['rev']}")
     for rr_ in (r_up, r_a1, r_a2, r_a3, r_hum): V[f"B{rr_}"].number_format = "0.0%"
     for rr_ in (r_dcf, r_cu, r_ca, r_tps):
@@ -554,7 +554,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
     for i, s_ in enumerate([TS3Q, TS2Q, LN25, SAF, SAS, KGS, ATS, YCL, JGB10, L5 + "（下游取數）",
-                            "physical_ai/hiwin/dist/20261123_上銀個股模型_v0.1.1.xlsx（Comps 頁 Fanuc、安川換算 P/E）", "physical_ai/harmonic_drive/dist/20261123_哈默納科個股模型_v0.1.1.xlsx（Comp 頁 Nabtesco 換算 P/E）",
+                            "physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx（Comps 頁 Fanuc、安川換算 P/E）", "physical_ai/harmonic_drive/dist/20261222_哈默納科個股模型_v0.1.2.xlsx（Comp 頁 Nabtesco 換算 P/E）",
                             "physical_ai/map/profiles/6383.md（公司背景；數字未採用）"], 1):
         SO.cell(i, 1, s_)
 
@@ -819,7 +819,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 ## 版本紀錄
 - v0.1（2026-11-24）：初版；估值評等 中立。
-- {VER}（12 月 25 日）修正紀錄：FY2027 電子營收年增改用公司自己的電子訂單推估（20% → 30%）；Eisenmann 全年化 8pt → 20pt；銷管費用彈性 0.7 → 1.0；計入庫藏股買回；同業加入 SMC；修正敏感度中同業本益比的高低案與終值替代法評等沿用舊股價的錯誤；新增只看單一估值方法、WACC 加 2 個百分點、同業不計 SMC、只看同業比較且不計 SMC 五案（最後一案會單獨變成買進）；電子訂單與 9 月底受注殘取自媒體轉述，標記由 Verified 改為 Interested-party（數值不變）。
+- {VER}（12 月 25 日）修正紀錄：FY2027 電子營收年增改用公司自己的電子訂單推估（20% → 30%）；Eisenmann 全年化 8pt → 20pt；銷管費用彈性 0.7 → 1.0；計入庫藏股買回；同業加入 SMC；修正敏感度中同業本益比的高低案與終值替代法評等沿用舊股價的錯誤；新增只看單一估值方法、WACC 加 2 個百分點、同業不計 SMC、只看同業比較且不計 SMC 五案（最後一案會單獨變成買進）；電子訂單與 9 月底受注殘取自媒體轉述，標記由 Verified 改為 Interested-party（數值不變）；安川電機的前瞻 P/E 改讀上銀模型 v0.2（資料商 12 月 15 日頁面 16.95 倍，原用 9 月 16 日頁面），Fanuc 改用同一來源的 11 月 27 日頁面。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
