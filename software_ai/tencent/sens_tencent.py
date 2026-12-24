@@ -14,7 +14,7 @@ base_raw = os.path.join(WD, "base_raw.xlsx")
 subprocess.run([sys.executable, os.path.join(HERE, "build_tencent.py"), base_raw], check=True, env=dict(os.environ, ROWMAP=rm_path), stdout=subprocess.DEVNULL)
 rm = json.load(open(rm_path, encoding="utf-8"))
 VR = rm["VR"]
-NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "sh_val", "fxh", "fxu", "ptok_idx", "tok_mult", "route", "ps_med_in", "hc_l", "hc_u", "pp_k", "lease_in", "dps_g", "fin_net", "og_y", "life", "nci_pl"}
+NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "sh_val", "fxh", "fxu", "ptok_idx", "tok_mult", "route", "ps_med_in", "hc_l", "hc_u", "pp_k", "lease_in", "dps_g", "fin_net", "og_y", "life", "nci_pl", "dep_sl", "comp_nci", "lease_r", "tax"}
 
 
 def recalc(raw, tag):

@@ -1,3 +1,71 @@
+# Salesforce 閱讀頁設定（v2.1 起對應模型 v0.6）。文字中的模型數字一律以 K.s.N 讀 software_ai/salesforce/dist 成品的儲存格；
+# 公司公告數字標明出處與標記；上檔與評等一律用最新收盤重算。
+
+
+def _row(K, sh, prefix, nth=0):
+    if sh == "In":
+        return next(i for i in sorted(K.s.idx["In"]) if K.s.idx["In"][i].get("A") == prefix)
+    return K.s.find(sh, prefix, nth)
+
+
+def _v(K, sh, prefix, col, nth=0, fig="命題"):
+    r = _row(K, sh, prefix, nth)
+    return K.s.N(fig, prefix.rstrip("（：") + f"（{sh}!{col}{r}）", sh, f"{col}{r}")
+
+
+def _m(K, sh, prefix, col, nth=0, d=0, pct=False, k=1.0):
+    v = _v(K, sh, prefix, col, nth) * k
+    return (f"{v * 100:.{d}f}%" if pct else f"{v:,.{d}f}").replace("-", "−")
+
+
+def _show(K, v):
+    u = v / K.px2 - 1
+    return f"{v:,.0f} 美元（{u * 100:+.1f}%，{K.rating(u)}）".replace("-", "−")
+
+
+def _alt(K, pre):
+    return _v(K, "Val", "方法對照：" + pre, "C", fig="重點觀察")
+
+
+def _need(K, edge):
+    """加權目標價到評等界線 edge 所需的相對倍數係數（同業法與係數成正比）。"""
+    dcf, cmp_ = _v(K, "Val", "DCF 目標價（情境加權", "B"), _v(K, "Val", "Comparable 目標價（", "B")
+    m = _v(K, "In", "cm_adj", "E")
+    return K.s.calc("重點觀察", f"評等界線 {edge:+.0%} 所需的相對倍數係數", (2 * K.px2 * (1 + edge) - dcf) / (cmp_ / m),
+                    "（2 × 最新收盤 ×（1＋界線）− 現金流折現）÷（同業比較 ÷ 係數）")
+
+
+B = 1   # Seg 頁情境 B 為第二個區塊
+
+
+def _thesis(K):
+    return ("Salesforce 賣前台客戶管理軟體，按席位收費。AI 代理會取代一部分客服與業務席位，公司則用按任務計價的 Agentforce 補回來。"
+            f"模型的基準情境裡，這兩件事大致抵銷：FY2032 代理營收 {_m(K, 'Seg', 'AI 淨效果之二', 'K', B, 1, k=1e-3)} 十億美元，席位流失 {_m(K, 'Seg', 'AI 淨效果之一', 'K', B, 1, k=1e-3)}，"
+            f"推論成本 {_m(K, 'Seg', 'AI 淨效果之三', 'K', B, 1, k=1e-3)}，淨效果 {_m(K, 'Seg', 'AI 淨效果（增量', 'K', B, 1, k=1e-3)}；席位與代理的拆分公司沒有揭露 [Assumed]。"
+            f"所以營收靠其餘席位、漲價與資料產品成長：FY2027 年增 {_m(K, 'PL', '營收年增率', 'F', 0, 1, True)}（含 2025-11 併入的 Informatica），FY2028 降到 {_m(K, 'PL', '營收年增率', 'G', 0, 1, True)}，FY2032 {_m(K, 'PL', '營收年增率', 'K', 0, 1, True)}。"
+            f"營業利益率由 FY2027 的 {_m(K, 'PL', '營業利益率', 'F', 0, 1, True)}（公司指引）升到 FY2032 的 {_m(K, 'PL', '營業利益率', 'K', 0, 1, True)}，只因收購攤銷逐年減少，費用率沒有改善。"
+            f"市場價格要成立，FY2032 營業利益率得到 {_m(K, 'RevDCF', '現價隱含的 FY2032 營業利益率', 'B', 0, 1, True)}（推論：市場預期費用率會再下降）；我們沒有這樣假設，因為公司沒有給 FY2028 以後的利益率目標。"
+            f"現金流折現得 {K.V['dcf']} 美元、同業比較得 {K.V['cmp']} 美元，兩法各半的目標價是 {K.V['tp']} 美元（{K.V['up']}），{K.rate}。")
+
+
+def _rate_note(K):
+    base, ev, lo = _alt(K, "基準（市值口徑"), _alt(K, "企業價值口徑"), _alt(K, "係數用近 20 季最低")
+    both = K.s.calc("重點觀察", "係數取最低且扣淨負債的加權目標價", ev + lo - base, "企業價值口徑＋係數最低 − 基準（兩項影響可相加）")
+    return (f"最弱的輸入是同業法的相對倍數係數 {_m(K, 'In', 'cm_adj', 'E', d=2)}，由歷史倍數推得，不是公司數據。"
+            f"低到 {_need(K, -0.25):.2f} 才放空、高到 {_need(K, 0.25):.2f} 才買進，都在近 20 季 {_m(K, 'In', 'rm_min', 'E', d=2)}–{_m(K, 'In', 'rm_max', 'E', d=2)} 之外。"
+            f"同業法有兩種口徑：本版用市值倍數、不扣淨負債，目標價 {_show(K, base)}；改用企業價值倍數、扣淨負債 {_m(K, 'Val', '淨現金（評價日', 'B', d=1, k=-1e-3)} 十億美元，是 {_show(K, ev)}。"
+            f"若係數又落到歷史最低，是 {_show(K, both)}。").format(**K.V)
+
+
+def _why(K):
+    ox = next(x for x in K.s.sens_rows if x["key"] == "opx_dr" and x["side"] == "高")
+    hi = K.s.calc("重點觀察", "FY2027 營收對指引上緣", _v(K, "Recon", "營收（US$M）", "B") / _v(K, "Recon", "營收（US$M）", "D") - 1, "Recon!B ÷ D − 1")
+    am = [_m(K, "In", k, "E") for k in ("am28", "am31")]
+    return (f"FY2027 營收 {_m(K, 'PL', '營收', 'F')} 百萬美元，對公司指引上緣 {hi * 100:+.1f}%。全年利益率採公司指引，因為第四季歷來低於前三季（前三季 21.5%）。"
+            f"收購攤銷照 10-Q 攤銷表由 FY2028 的 {am[0]} 降到 FY2031 的 {am[1]} 百萬美元 [Verified]。"
+            f"費用率若每年再降 {_m(K, 'In', 'opx_dr', 'F', d=1, k=100)} 個百分點，目標價是 {_show(K, ox['tp'])}。")
+
+
 C = dict(
     dir="software_ai",
     name='Salesforce',
@@ -9,15 +77,17 @@ C = dict(
     mu="百萬美元",
     gaap="美國 GAAP（公司另列 non-GAAP 口徑）",
     fy="會計年度到 1 月底（FY2027＝2026 年 2 月至 2027 年 1 月）。",
-    lede="Agentforce 代理營收在模型裡大致只補回席位侵蝕，營收照指引約一成成長、利潤率不再擴張；兩法都略低於現價，合為中立。",
-    thesis="Salesforce 位在前台 CRM 次產業，按席位計價（原型 S），本庫判斷這一層 AI 方向為侵蝕：客服與業務席位被代理取代後，要看按任務計價能否補回。情境 B 的 FY2032 AI 淨效果為 −0.3 十億美元（代理營收 5.1 − 席位侵蝕 4.3 − 推論成本 1.0）。市場給的價格高於模型（推論：市場預期代理轉型拉高利潤率）：現價隱含 FY2032 營業利益率 25.2%，情境 B 只有 20.3%。現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法同向小幅低於現價。上檔 {up} 承重在席位替代率與每任務實現單價 [Assumed]，以及加速回購結算後的評價股數。",
-    core="Agentforce 按任務收的錢，能否大於代理取代人工席位的侵蝕與推論成本？",
-    rate_note="上檔 {up}：現金流折現 {up_dcf}、同業比較 {up_cmp}，兩法同向；樂觀 {upA}、保守 {upC}，三情境都落在中立。{nsens} 項敏感度中有 {nfl} 項改變評等。",
-    why="情境 B FY2027E 營收 46,472 百萬美元、GAAP 營業利益率 21.5%；之後營收每年約 6–8% 成長，利益率緩降到 FY2031E 20.5%，因為代理營收要付推論成本，每任務推論成本占實現單價 13%。看多需要利潤率擴張，模型沒有。",
-    evid="Q3 FY27 財報（2026-12-02，公司公告）：營收 116 億美元、年增 13%（含 Informatica 4.7 億美元），cRPO 336 億美元、年增 14%；FY27 營收指引上調至 46.25–46.40 十億美元；250 億美元加速回購結算，流通股減少 14%（Interested-party）。",
-    risk="席位壓縮難以驗證：公司不揭露總席位、每席位收入與淨留存率，Agentforce ARR 自 Q3 起不再揭露，改報口徑不可比的 Agentic Work Units。公司 Q4 費用率歷來偏高，模型 FY2027E 利益率高於指引 20.0%；回購與併購使債務大增。",
-    watch="Q4 FY27 財報（約 2027-02）：固定匯率 cRPO 年增是否低於公司指引約 10%、席位年增是否轉負、Agentic Work Units 季增，以及每任務推論成本占單價是否超過 13%；FY2028 指引與 Braze 是否交割。",
-    pend=["Q3 FY27 10-Q 未取得：封面股數、融資租賃、RSU、選擇權沿用舊值；Q3 交割併購的營收貢獻以 0 假設。",
-          "每任務 token 為舊口徑推得值，與新口徑 Agentic Work Units 不可比，待登錄；席位型與代理營收的拆分為 Assumed。",
-          "無風險利率日期 2026-12-02 逾期；P/FCF 對照列同業倍數逾期 6 家。"],
+    lede=lambda K: ("Agentforce 代理營收在模型裡大致只補回席位流失 [Assumed]，成長由 FY2027 的約一成降到 FY2028 的 " + _m(K, "PL", "營收年增率", "G", 0, 1, True)
+                    + "，費用率不再改善。現金流折現 {up_dcf}、同業比較 {up_cmp}，合為{rate}。").format(**K.V),
+    thesis=_thesis,
+    core="Agentforce 按任務收的錢，能否大於代理取代人工席位的流失與推論成本？",
+    rate_note=_rate_note,
+    why=_why,
+    evid="Q3 FY27 財報（2026-12-02）：營收 116 億美元、年增 13%，不含 Informatica 約 9%；cRPO 年增 14%；流通股因舉債回購降到 7.96 億股（Verified）。公司指引 FY27 GAAP 營業利益率 20.0%（Interested-party）。",
+    risk="公司不揭露席位數與淨留存率，席位流失無法直接驗證。舉債後負債高於同業，歷史倍數多數取自舉債之前。Braze 併購（約 57 億美元現金）未交割，沒有放進模型。",
+    watch="Q4 FY27 財報（約 2027-02）。往上推翻：FY2028 指引的營業利益率明顯高於 20%，或固定匯率 cRPO 年增高於公司指引約 10%。往下推翻：cRPO 年增低於 10%、席位年增轉負，或每任務推論成本占單價超過模型的 13%。",
+    pend=["Braze 交割後的現金支出與營收；Q3 交割併購的營收貢獻公司未逐案揭露，Q4 增量以 0 假設。",
+          "FY2031 之後的收購攤銷，10-Q 只給合計，FY2032 分攤為假設；重組與併購相關費用約 0.9% 營收沒有另外遞減。",
+          "每任務 token 為舊口徑推得值，與新口徑 Agentic Work Units 不可比；席位與代理營收的拆分為 Assumed。",
+          "共用無風險利率停在 2026-12-02；自由現金流倍數對照列的同業報價逾期 6 家，不進目標價。"],
 )

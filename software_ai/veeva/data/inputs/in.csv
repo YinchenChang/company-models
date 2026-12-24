@@ -38,9 +38,9 @@ ps_peer,"=MEDIAN(psp_crm,psp_iqv,psp_wday,psp_now,psp_tri,psp_relx,psp_wkl,psp_v
 rel_ps_now,=veev_ps_now/ps_peer,x,Derived,,,veev_ps_now ÷ ps_peer,,VEEV 現行 P/S 相對值（現價日 VEEV ÷ 同業中位）,,
 q4_yoy,0.155,%,Assumed,0.14,0.17,趨勢：訂閱營收年增 Q1 15.0%、Q2 16.3%、Q3 16.1%（Derived）；低＝較 Q3 減速 2 個百分點；高＝再加速 1 個百分點,,Q4 FY2027 訂閱營收年增（相對 Q4 FY2026 的 707.7）,,
 q4_ps_yoy,0.18,%,Assumed,0.12,0.24,趨勢：專業服務年增 Q1 22.9%、Q2 24.1%、Q3 25.2%（Derived；含 Vault CRM 遷移與 Ostro）；Q4 季節性較低,,Q4 FY2027 專業服務與其他營收年增（相對 Q4 FY2026 的 128.2）,,
-g_com_28,0.12,%,Assumed,0.09,0.14,商業解決方案訂閱年增 Q1 10.6%、Q2 13.0%、Q3 13.9%（Derived）；FY2025／FY2026 為 11.0%／13.8%；含 Vault CRM 套件（Campaign Manager、Patient CRM）、資料雲與 Crossix,,FY2028 商業解決方案訂閱年增（不含業務代表減少與 Salesforce 流失；不含 AI 加價）,,
+g_com_28,0.139,%,Assumed,0.1,0.15,v0.2：錨定 Q3 FY2027 實績 13.9%（10-Q，2026-12-04；原 12% 低於最近兩季）；商業解決方案訂閱年增 Q1 10.6%、Q2 13.0%、Q3 13.9%（Derived）；FY2025／FY2026 為 11.0%／13.8%；含 Vault CRM 套件（Campaign Manager、Patient CRM）、資料雲與 Crossix,,FY2028 商業解決方案訂閱年增（不含業務代表減少與 Salesforce 流失；不含 AI 加價）,,
 g_com_33,0.07,%,Assumed,0.05,0.09,收斂假設；無直接證據,,FY2033 商業解決方案訂閱年增（同上口徑）,,
-g_rd_28,0.16,%,Assumed,0.13,0.19,R&D 與品質訂閱年增 Q1 19.1%、Q2 19.3%、Q3 18.0%（Derived）；FY2025／FY2026 為 30.2%（含會計口徑）／20.9%；臨床（EDC、eTMF、CTMS、RTSM）、安全、品質（LIMS）與法規；IQVIA 採用 eTMF／CTMS 標準化（Interested-party，Q3 新聞稿）,,FY2028 R&D 與品質解決方案訂閱年增（不含席位侵蝕與 AI 加價）,,
+g_rd_28,0.18,%,Assumed,0.14,0.2,v0.2：錨定 Q3 FY2027 實績 18.0%（10-Q，2026-12-04；原 16% 低於近三季任一季）；R&D 與品質訂閱年增 Q1 19.1%、Q2 19.3%、Q3 18.0%（Derived）；FY2025／FY2026 為 30.2%（含會計口徑）／20.9%；臨床（EDC、eTMF、CTMS、RTSM）、安全、品質（LIMS）與法規；IQVIA 採用 eTMF／CTMS 標準化（Interested-party，Q3 新聞稿）,,FY2028 R&D 與品質解決方案訂閱年增（不含席位侵蝕與 AI 加價）,,
 g_rd_33,0.09,%,Assumed,0.07,0.12,收斂假設；無直接證據,,FY2033 R&D 與品質解決方案訂閱年增,,
 crm_sh,0.55,%,Assumed,0.4,0.7,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm（10-K FY2026）：訂閱營收取決於『the number of end users or other subscription usage metric』；『If a customer adds end users … to an existing order for a CRM application』；CRM 營收占比未揭露（未找到）；商業解決方案另含資料雲（OpenData、Link、Compass）、Crossix 與 PromoMats 等內容產品，不全按席位,,商業解決方案訂閱中按 CRM 使用者席位計價的占比,,source
 repl_A,0.01,%,Assumed,,,情境設定：減少慢,,情境 A：每年因 AI 而減少的生技醫藥業務代表（CRM 席位）占比（淨）,,

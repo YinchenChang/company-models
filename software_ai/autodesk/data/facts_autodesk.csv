@@ -260,7 +260,7 @@ In：持有期間：股價基準日 → 目標時點（t_hold）,=(tp_date-px_da
 In：WACC 調整（只用於敏感度；基準 0）（wacc_adj）,0.0,%,見項目,；區間 -0.01～0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,2026-12-21,Assumed,
 In：終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）（tv_alt）,0,0／1,見項目,只用於敏感度；區間 0～1,個股 DCF 標準規格第 4 節,2026-12-21,Assumed,
 In：DCF 是否加回股票薪酬（0＝不加回；1＝加回）（sbc_ab）,0,0／1,見項目,只用於敏感度；區間 0～1,個股 DCF 標準規格第 1 節：預設不加回,2026-12-21,Assumed,
-In：同業 P/S：Adobe（設計軟體同一次產業；已建模）（價格日 2026-12-18）（psp_adbe）,2.9961,x,見項目,分母＝最新 TTM 營收；租賃處理未核,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：peers.ADBE（市值＝收盤×股數，÷最新 TTM 營收；逐列來源見 data/relmult_hist/peer_ps.d/20261218/autodesk.csv）,2026-12-21,Derived,
+In：同業 P/S：Adobe（設計軟體同一次產業；已建模）（價格日 2026-12-18）（psp_adbe）,3.0736,x,見項目,分母＝最新 TTM 營收；租賃處理未核,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：peers.ADBE（市值＝收盤×股數，÷最新 TTM 營收；逐列來源見 data/relmult_hist/peer_ps.d/20261218/autodesk.csv）,2026-12-21,Derived,
 In：同業 P/S：PTC（CAD／PLM，製造業直接競爭）（價格日 2026-12-18）（psp_ptc）,7.81,x,見項目,分母＝最新 TTM 營收；租賃處理未核；會計年度 9 月底,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：peers.PTC（市值＝收盤×股數，÷最新 TTM 營收；逐列來源見 data/relmult_hist/peer_ps.d/20261218/autodesk.csv）,2026-12-21,Derived,
 In：同業 P/S：Bentley Systems（基礎建設工程軟體，AEC 直接競爭）（價格日 2026-12-18）（psp_bsy）,7.2999,x,見項目,分母＝最新 TTM 營收；租賃處理未核,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：peers.BSY（市值＝收盤×股數，÷最新 TTM 營收；逐列來源見 data/relmult_hist/peer_ps.d/20261218/autodesk.csv）,2026-12-21,Derived,
 In：同業 P/S：Trimble（營建與測量軟硬體，AEC 競爭）（價格日 2026-12-18）（psp_trmb）,3.36,x,見項目,分母＝最新 TTM 營收；租賃處理未核；含硬體，P/S 結構性偏低,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：peers.TRMB（市值＝收盤×股數，÷最新 TTM 營收；逐列來源見 data/relmult_hist/peer_ps.d/20261218/autodesk.csv）,2026-12-21,Derived,
@@ -270,8 +270,9 @@ In：同業 P/S 最舊資料日（ps_peer_date）,2026-12-18,日期,見項目,�
 In：同業中位 P/S：資料庫最近一季（2026-09-30；5 家，Sens 對照案）（ps_peer_db）,5.57,x,見項目,只供 Sens 對照案；不進主模型,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：groups.all.db_last_quarter.median（n_peers 5）,2026-12-21,Derived,
 In：ADSK 現價日 P/S（市值÷近四季營收；2026-12-18）（adsk_ps_now）,5.7224,x,見項目,只供對照；不進主模型,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：own_ps,2026-12-21,Derived,
 In：ADSK 現行 P/S 相對值（現價日 ADSK ÷ 同業中位）（rel_ps_now）,=adsk_ps_now/ps_peer,x,見項目,只供對照；不進主模型,adsk_ps_now ÷ ps_peer,2026-12-21,Derived,
-In：ADSK 前瞻營收年增（賣方共識 FY2028 對 FY2027 指引中點）（g_ntm_co）,0.1043,%,見項目,PSG 成長比的公司端；與同業端同為賣方共識『下一年度』口徑（工作單補充：兩邊同口徑）,"https://stockanalysis.com/stocks/adsk/forecast/（頁面 2026-11-18）：Revenue Next Year 9.24B ÷ FY2027 指引中點 g_rev27 8,367.5 − 1＝10.43%（頁面的 +10.99% 以賣方 FY2027 估值為基期，未用）",2026-12-21,Derived,
-In：Adobe 前瞻營收年增（賣方共識 FY2027）（g_ntm_adbe）,0.0524,%,見項目,同業成長比用,https://stockanalysis.com/stocks/adbe/forecast/（FY2027 Revenue This Year 卡片；Adobe 十一月底年度，2026-12-14 頁面上 FY2027 為『This Year』）,2026-12-21,Interested-party,賣方預估；賣方有評等與投行業務關係
+In：對照：ADSK 前瞻營收年增（賣方共識 FY2028 對 FY2027 指引中點；v0.1 的分子）（g_ntm_cons）,0.1043,%,見項目,只供對照，不進模型,"https://stockanalysis.com/stocks/adsk/forecast/（頁面 2026-11-18）：Revenue Next Year 9.24B ÷ FY2027 指引中點 g_rev27 8,367.5 − 1＝10.43%",2026-12-21,Derived,
+In：ADSK 前瞻營收年增（模型情境 B 的 FY2028，與 DCF 同一個成長率）（g_ntm_co）,=PL!G49/PL!F49-1,%,見項目,PSG 成長比的公司端；同業端為賣方共識次一會計年度，都是未來一年。FY2028 含新交易模式逆風約 0.7 個百分點，未剔除（幅度公司未揭露）,PL 頁情境 B 營收 FY2028 ÷ FY2027 − 1,2026-12-21,Derived,
+In：Adobe 前瞻營收年增（FY2027 公司指引中點，扣第 53 週）（g_ntm_adbe）,0.0314,%,見項目,v0.2 由賣方 5.24%（含第 53 週）改為剔除一次性的公司指引；不是中位數，不影響係數,"https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（FY2027 指引 27,900–28,100，含第 53 週約 520；(28,000 − 520) ÷ 26,642 − 1）",2026-12-21,Interested-party,公司指引
 In：PTC 前瞻營收年增（賣方共識 FY2027，9 月底年度）（g_ntm_ptc）,0.0637,%,見項目,同上,https://stockanalysis.com/stocks/ptc/forecast/（Revenue Next Year 卡片；頁面 2026-12）,2026-12-21,Interested-party,賣方預估；賣方有評等與投行業務關係
 In：Bentley 前瞻營收年增（賣方共識 FY2027）（g_ntm_bsy）,0.1051,%,見項目,同上,https://stockanalysis.com/stocks/bsy/forecast/（Revenue Next Year 卡片；頁面 2026-12）,2026-12-21,Interested-party,賣方預估；賣方有評等與投行業務關係
 In：Trimble 前瞻營收年增（賣方共識 FY2027）（g_ntm_trmb）,0.0787,%,見項目,同上,https://stockanalysis.com/stocks/trmb/forecast/（Revenue Next Year 卡片；頁面 2026-12）,2026-12-21,Interested-party,賣方預估；賣方有評等與投行業務關係
@@ -280,7 +281,10 @@ In：同業前瞻營收年增中位數（5 家）（g_ntm_peer）,"=MEDIAN(g_ntm
 In：relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）（rm_ps）,1.0642979186082635,x,見項目,幾何平均的一個讀數,software_ai/data/relmult_hist/out/autodesk.json：sens.ps_only,2026-12-21,Derived,
 In：relmult_hist：PSG 相對值歷史中位數（未乘成長比）（rm_psg_med）,0.8376332903997159,x,見項目,只供前瞻 PSG 讀數使用,software_ai/data/relmult_hist/out/autodesk.json：psg_stats.median,2026-12-21,Derived,
 In：前瞻 PSG 讀數＝PSG 歷史中位數 × 前瞻成長比（rm_psg）,=rm_psg_med*g_ntm_co/g_ntm_peer,x,見項目,工具的 psg_only 用 TTM 成長比 1.417（ADSK TTM 年增 17.6%、同業中位 12.4%，含 NTM 營收墊高）；本版改用前瞻同口徑,In 頁 rm_psg_med、g_ntm_co、g_ntm_peer,2026-12-21,Derived,
-In：相對倍數係數（ADSK 對同業中位數；P/S 歷史讀數與前瞻 PSG 讀數的幾何平均）（rel_mult）,=SQRT(rm_ps*rm_psg),x,見項目,ADSK 近 20 季對同業 P/S 相對值中位 1.06（最低 0.70、最高 1.43）；工具原方法 geo_base 1.124（TTM 成長比）；區間 0.820635608946093～1.405522402542243,software_ai/data/relmult_hist/out/autodesk.json（方法 v2，生成日 2026-11-30）：ps_only 1.064；前瞻 PSG 見 rm_psg；低／高＝工具 sens.low／sens.high（歷史相對值的低與高）,2026-12-21,Derived,
+In：近 20 季 ADSK 相對 P/S 的最低值（係數下限）（rm_min）,0.7008250108554059,x,見項目,v0.2（G3）：係數代表回到歷史上出現過的相對位置,software_ai/data/relmult_hist/out/autodesk.json：ps_stats.min,2026-12-21,Derived,
+In：近 20 季 ADSK 相對 P/S 的最高值（係數上限）（rm_max）,1.43018018018018,x,見項目,v0.2（G3）,software_ai/data/relmult_hist/out/autodesk.json：ps_stats.max,2026-12-21,Derived,
+In：相對倍數係數（未夾在歷史範圍內）＝√（P/S 歷史讀數 × 前瞻 PSG 讀數）（rel_mult_raw）,=SQRT(rm_ps*rm_psg),x,見項目,並列用；任一方前瞻年增低於 2% 時 PSG 讀數不可用（檢查見 Val 頁方法對照表）,In 頁 rm_ps、rm_psg,2026-12-21,Derived,
+In：相對倍數係數（ADSK 對同業中位數；P/S 歷史讀數與前瞻 PSG 讀數的幾何平均，夾在近 20 季最低到最高之間）（rel_mult）,"=MIN(rm_max,MAX(rm_min,rel_mult_raw))",x,見項目,ADSK 近 20 季對同業 P/S 相對值中位 1.06（最低 0.70、最高 1.43）；工具原方法 geo_base 1.124（TTM 成長比）；區間 0.820635608946093～1.405522402542243,software_ai/data/relmult_hist/out/autodesk.json（方法 v2，生成日 2026-11-30）：ps_only 1.064；前瞻 PSG 見 rm_psg；低／高＝工具 sens.low／sens.high（歷史相對值的低與高）,2026-12-21,Derived,
 "In：Q4 FY2027 三大產品家族（AEC＋AutoCAD＋MFG）營收年增（相對 Q4 FY2026 的 1,852.7）（q4_yoy）",0.135,%,見項目,"公司只給總營收指引（2,220–2,235）；對指引差距見 Recon；區間 0.12～0.15",三大家族年增 Q1 16.2%、Q2 15.8%、Q3 15.5%（Derived；Q1 含 NTM 墊高約 3.5 個百分點，Q3 起無 NTM 效果，Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法））,2026-12-21,Assumed,
 In：Q4 FY2027 其他產品營收年增（相對 Q4 FY2026 的 104.3；含 MaintainX 整季）（q4_ps_yoy）,0.32,%,見項目,低／高＝MaintainX 貢獻少／多；區間 0.25～0.4,其他產品年增 Q3 35%（135 對 100；MaintainX 2026-08-03 起併入，Derived）,2026-12-21,Assumed,
 In：FY2028 AutoCAD 與 AutoCAD LT 年增（席位 × 單價；不含 AI 席位侵蝕與 NTM）（g_acad_28）,0.08,%,見項目,承重 Assumed；線性收斂到 FY2033 值；區間 0.06～0.1,AutoCAD 與 LT 年增 Q3 11%（固定匯率 9%）、9M 13.5%（含 NTM）、FY2026 13.4%（含 NTM 與 FY2025 年度開票轉換）（Derived）,2026-12-21,Assumed,
@@ -378,7 +382,7 @@ AI：Fusion 限制條件統計,380 萬,次,Q3 FY2027,使用量指標；AI 營收
 員工,14300,人,2026-01-31,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026）｜Item 1,2026-12-21,Verified,
 同業 P/S（中位；G14）,5.6402,倍,2026-12-18,5 家；市值（收盤×股數）÷最新 TTM 營收；逾期 0 家（無）,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json｜groups.all.peer_median_ps,2026-12-21,Derived,
 ADSK 現價日 P/S,5.7224,倍,2026-12-18,"市值 222.76×208＝46,334 ÷ 近四季營收 8,097；StockAnalysis 比率頁 Current 5.72 一致",software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json｜own_ps,2026-12-21,Derived,
-相對倍數 ps_only／psg 歷史中位／前瞻 PSG／幾何平均,1.0643／0.8376／1.1101／1.0870,x,窗口至 2026-11-30,工具原方法 geo_base 1.1240（TTM 成長比 1.417）,software_ai/data/relmult_hist/out/autodesk.json,2026-12-21,Derived,
+相對倍數 ps_only／psg 歷史中位／前瞻 PSG／幾何平均,1.0643／0.8376／1.0462／1.0552,x,窗口至 2026-11-30,工具原方法 geo_base 1.1240（TTM 成長比 1.417）,software_ai/data/relmult_hist/out/autodesk.json,2026-12-21,Derived,
 無風險利率（美國 10 年期）,0.0498,比率,2026-12-18,12-17 4.99%、12-16 4.90%,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve,2026-12-21,Verified,
 賣方平均目標價（對照）,307.69,US$,2026-12-05 頁面,36 位；預測頁 2026-11-18 平均 309.6、中位 310、低 215、高 375；只作對照,https://stockanalysis.com/stocks/adsk/statistics/｜analyst price targets,2026-12-21,Interested-party,賣方預估與目標價；賣方有評等與投行業務關係
 賣方營收共識,FY2027 8.32B（+15.53%）、FY2028 9.24B（+10.99%）；EPS 12.61／14.20,US$M,2026-11-18 頁面,,https://stockanalysis.com/stocks/adsk/forecast/,2026-12-21,Interested-party,賣方預估與目標價；賣方有評等與投行業務關係

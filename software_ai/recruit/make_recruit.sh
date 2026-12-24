@@ -1,12 +1,12 @@
 #!/bin/bash
-# Recruit 個股模型 v0.2：建置 → LibreOffice 重算 → 核對 → HTML。市場輸入（現價、rf、同業 P/S、相對倍數）由建置程式讀 software_ai/data/ 的共用檔。
-#   bash software_ai/recruit/make_recruit.sh              # 沿用 data/sens_v02_20261203.json
+# Recruit 個股模型 v0.3：建置 → LibreOffice 重算 → 核對 → HTML。市場輸入（現價、rf、同業 P/S、相對倍數）由建置程式讀 software_ai/data/ 的共用檔。
+#   bash software_ai/recruit/make_recruit.sh              # 沿用 data/sens_v03_20261224.json
 #   SENS=1 bash software_ai/recruit/make_recruit.sh       # 重跑敏感度（整本重算；JOBS 預設 1）
 #   WD=/tmp/g14/recruit/wd bash ...                       # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-VDATE="${VDATE:-20261203}"; VER="${VER:-0.2}"
+VDATE="${VDATE:-20261224}"; VER="${VER:-0.3}"
 OUTNAME="${VDATE}_Recruit個股模型_v${VER}.xlsx"
 SJ="software_ai/recruit/data/sens_v${VER//./}_${VDATE}.json"
 TKD="${TOKENOMICS_DIR:-/home/claude/tokenomics}"

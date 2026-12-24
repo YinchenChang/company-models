@@ -1,21 +1,37 @@
-# software_ai/servicenow/ — ServiceNow（NOW）個股模型 v0.2（原型 S：席位＋用量混合；「工作流／ITSM」次產業樣板）
+# software_ai/servicenow/ — ServiceNow（NOW）個股模型 v0.3（原型 S：席位＋用量混合；「工作流／ITSM」次產業樣板）
 
-**本版未做先驗。** 工作單：`software_ai/docs/workorders/20261203_G14_12月全批更新.md`（本版）；前版依據 `20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2–G10）。v0.1（2026-11-29）為新建；v0.2（2026-12-03）依 G14 全批更新市場輸入與口徑量測，預測驅動與公式不變。
+**本版（v0.3，2026-12-24）為目標價與論述檢查後的修正，改值與影響見下節。** 本版未做先驗。前版（v0.2）工作單：`software_ai/docs/workorders/20261203_G14_12月全批更新.md`；更早依據 `20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（共同規則、研究包格式、G、G2–G10）。v0.1（2026-11-29）為新建；v0.2（2026-12-03）依 G14 全批更新市場輸入與口徑量測，預測驅動與公式不變。
 
-**建置：** `WD=<工作目錄> bash software_ai/servicenow/make_v02.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；LibreOffice 設定檔放 `$WD/lo`，或以 `LO_PROFILE` 指定；`TOKENOMICS_DIR` 指定 Tokenomics clone）。成品 `dist/20261203_ServiceNow個股模型_v0.2.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
+**建置：** `WD=<工作目錄> bash software_ai/servicenow/make_v02.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；LibreOffice 設定檔放 `$WD/lo`，或以 `LO_PROFILE` 指定；`TOKENOMICS_DIR` 指定 Tokenomics clone）。成品 `dist/20261224_ServiceNow個股模型_v0.3.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
 **版本表（由建置成品產生，不手寫）：**
 
-<!-- version-table: dist/_待刪除/20261129_ServiceNow個股模型_v0.1.xlsx｜dist/20261203_ServiceNow個股模型_v0.2.xlsx -->
-| 項目 | v0.1 | v0.2 |
-|---|---|---|
-| 現價 | 92.80 | 79.49 |
-| DCF 目標價 | 69.50 | 69.02 |
-| Comparable 目標價 | 112.58 | 102.80 |
-| 加權目標價（上檔空間） | 91.04（-1.9%） | 85.91（+8.1%） |
-| 投資建議 | 中立 | 中立 |
-| 收支關卡 A／B／C（FY2026–FY2030，US$M） | 36,920.2／35,480.3／34,055.3 | 36,920.2／35,480.3／34,055.3 |
+<!-- version-table: dist/_待刪除/20261129_ServiceNow個股模型_v0.1.xlsx｜dist/_待刪除/20261203_ServiceNow個股模型_v0.2.xlsx｜dist/20261224_ServiceNow個股模型_v0.3.xlsx -->
+| 項目 | v0.1 | v0.2 | v0.3 |
+|---|---|---|---|
+| 現價 | 92.80 | 79.49 | 79.49 |
+| DCF 目標價 | 69.50 | 69.02 | 51.16 |
+| Comparable 目標價 | 112.58 | 102.80 | 112.59 |
+| 加權目標價（上檔空間） | 91.04（-1.9%） | 85.91（+8.1%） | 81.88（+3.0%） |
+| 投資建議 | 中立 | 中立 | 中立 |
+| 收支關卡 A／B／C（FY2026–FY2030，US$M） | 36,920.2／35,480.3／34,055.3 | 36,920.2／35,480.3／34,055.3 | 35,855.8／34,546.7／33,247.7 |
 <!-- /version-table -->
+
+## v0.3 變更（2026-12-24，目標價與論述檢查）
+加權目標價 85.91 → 81.88 美元（DCF 69.02 → 51.16、Comparable 102.80 → 112.59），評等中立不變。逐項依序換入、整本重算：
+
+| 項目 | 舊 → 新 | 為什麼 | 標記與來源 | 對加權目標價 |
+|---|---|---|---|---|
+| Comparable 每股分母 | 稀釋股數 1,078 → 流通股 1,037.9 百萬股 | 同業與自身的市值都用流通股算，分母要同口徑；DCF 仍用稀釋股數 | Verified（10-Q） | +1.95 |
+| 第四季訂閱營收年增 | 20.9% → 22.6% | 舊值沿用第三季實績，低於公司第四季指引；改取指引中點 4,250 百萬美元 | Interested-party（2026-10-28 新聞稿） | +0.37 |
+| 每多 1 元營收帶來的非 GAAP 營業利益 | 0.385 → 0.326 元 | 舊斜率取 FY2023→FY2025，近兩年已走平；改取 FY2024→最近四季 | Derived（低 0.307、高 0.385） | −4.21 |
+| 每多 1 元營收增加的股票薪酬 | 0.082 → 0.151 元 | 舊斜率同樣過時，使股票薪酬占營收一路降到 11%；2026 年實際沒有下降 | Derived（低 0.082、高 0.171） | −4.89 |
+| 相對倍數 | 1.76 → 1.85 | 成長比兩邊改用未來 12 個月：本公司 17.3%（模型情境 B）對同業中位 9.4%；落在近 20 季 1.33–2.10 之內，沒有夾住 | Derived | +2.75 |
+| 合計 | | | | −4.03 |
+
+- 交互影響已含在依序換入的各步，沒有另列餘數；步序不同，各項會差 0.3 美元以內。
+- **未完成：** 三家同業的未來 12 個月年增沒有讀到 2027 年指引，用最近一季年增或本庫模型代替；中位數對單一家不敏感。FY2032 股票薪酬占營收約 15%，略高於 15% 門檻，本版沒有加延伸期。已交割併購的營收貢獻公司未揭露，成長比可能偏高。
+- **下面 v0.2 變更、G2、G3、G12 各節的數字是當時版本的紀錄**，現行數字以成品與上面版本表為準。
 
 ## v0.2 變更（2026-12-03，工作單 G14）
 適用高不確定性預估工作原則（`docs/plan/高不確定性預估工作原則.md`）：量測到的事實與自訂假設分開；本版改值只有市場輸入，附影響拆解與回復方式，須由未參與製作者獨立核對。
@@ -60,7 +76,7 @@
 
 **結構：** README、In、Hist、Q4E、Thesis、PL、CF、Val、RevDCF、Recon、Sens、Sources。官方分部單一；營收線訂閱、專業服務與其他。
 
-**檔案：** `build_servicenow.py`、`now_inputs.py`（In 頁輸入與 Hist 頁歷史；市場輸入讀 `software_ai/data`）、`sens_servicenow.py`、`facts_servicenow.py`、`gen_research.py`、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v02.sh`、`data/`（`research_servicenow.md`、`facts_servicenow.csv`、`sens_v02_20261203.json`、`kreq_v02.json`、Tokenomics 快照）、`dist/`。共用位置：`software_ai/data/relmult_hist/companies.d/servicenow.json`、`peer_ps.d/20261202/servicenow.csv`（`raw/` 已有 NOW 與全部同業，未新增）。
+**檔案：** `build_servicenow.py`、`now_inputs.py`（In 頁輸入與 Hist 頁歷史；市場輸入讀 `software_ai/data`）、`sens_servicenow.py`、`facts_servicenow.py`、`gen_research.py`、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v02.sh`、`data/`（`research_servicenow.md`、`facts_servicenow.csv`、`sens_v03_20261224.json`、`kreq_v03.json`、Tokenomics 快照）、`dist/`。共用位置：`software_ai/data/relmult_hist/companies.d/servicenow.json`、`peer_ps.d/20261202/servicenow.csv`（`raw/` 已有 NOW 與全部同業，未新增）。
 
 **市場資料（G14，全讀共用檔）：** 現價 90.04（2026-12-02 收盤；`software_ai/data/px/closes_20261202.csv`，經 `software_ai/data/tools/px.py`；Yahoo Finance 日線，未還原股利）。rf＝美國 10 年期 5.08%（2026-12-02；`software_ai/data/market_params_20261202.json` 的 US；CBOE ^TNX 收盤，與現價日同日；FRED 公布 12-02 值後應複核）。同業現價 P/S 讀 `relmult_hist/out/peer_ps_20261202_servicenow.json`（7 家，價格日 2026-12-02，逾期 0 家）；相對倍數讀 `relmult_hist/out/servicenow.json`（方法 v2）。報表幣別 USD。最近實績：Q3 2026（2026-10-28 新聞稿；10-Q）。賣方目標價與 β 本版未換（只作對照或承重區間；賣方目標價頁面檢查日 2026-11-28，距現價日 2 個交易日，未逾期）。
 
@@ -106,7 +122,7 @@
 
 ## 承重最大的三個 Assumed／Analogy 輸入（區間見 In 頁）
 1. **席位占比與取代率** `seat_sh`（0.45／0.65／0.85）× `repl_B`（情境 A／B／C＝0.8%／2.0%／4.0%）：核心營收年侵蝕；證據只有續約率 98%。
-2. **增量非 GAAP 營業利益率** `inc_m`（低＝近四季利益率持平／基準＝FY2023→FY2025 斜率約 38.5%／高 42%）：決定 FY2027 起利益率走勢。
+2. **增量非 GAAP 營業利益率** `inc_m`（v0.3：低 30.7%／基準＝FY2024→最近四季斜率 32.6%／高 38.5%）：決定 FY2027 起利益率走勢。
 3. **AI 用量** `ai_rev_26`（100／250／600）、`price_0`（0.25／0.50／1.00）、`ctx_m`（2／6／20）：AI 用量營收與推論成本的量級；公司未揭露，Analogy／Assumed。
 
 ## G3 合理性關卡與診斷（發布前）
@@ -128,7 +144,7 @@ P/S 讀數 1.652、PSG 讀數 1.874，相差 13.4%，未超過 30%，旗標不�
 10. 逾期標記：資料日距股價基準日超過兩個交易日者標逾期（Recon 第 4 節；同業 P/S 價格日全為 2026-12-02，逾期 0 家；賣方共識 2026-11-28 距現價日 2 個交易日，未逾期，只作對照）。做到。
 
 ## G3 四條逐條
-1. 有證據的規模經濟不凍結：`inc_m`、`sbc_inc` 為 FY2023→FY2025 斜率，全期持平案放在 Sens 下緣。做到。
+1. 有證據的規模經濟不凍結：`inc_m`、`sbc_inc` 為 FY2024→最近四季斜率（v0.3），全期持平案放在 Sens 下緣。做到。
 2. 營運資金符號與比率：`nwc_k` 為三個比率平均，`nwc_q4r` 反映第四季收款季節性；營運資金為現金流入。做到。
 3. 發布前合理性關卡：見上節。
 4. `rel_mult` 讀 relmult_hist 的 `geo_base`（Derived）。做到。

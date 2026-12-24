@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autodesk 個股模型 v0.1 專屬核對：
+"""Autodesk 個股模型 v0.2 專屬核對：
 1. 無錯誤值（#… 或 Err:）。
 2. 成品值＝程式值：(a) tools/textdb/engine.py 照活頁簿公式文字由 repo 程式整本重算，逐格對照 LibreOffice 存下的值（相對誤差 ≤ 1e-9）；
    (b) 本檔以 data/inputs/in.csv 與成品 In 頁基準欄，獨立重算幾個關鍵數字（股權成本、評價股數、同業中位 P/S、Comparable 每股、加權目標價、上檔空間、評等），與 Val 頁比對。
@@ -80,12 +80,16 @@ opt = max(0.0, E["opt_n"] * (1 - E["opt_k"] / E["px"])) if "opt_k" in E else Non
 shv = V.cell(vrow("評價股數合計"), 2).value
 if opt is not None:
     near(shv, E["sh_basic"] + (E["rsu_dil"] + E["prsu"]) * (1 - E["forfeit"]) + opt, 1e-9, "評價股數（流通＋RSU＋選擇權庫藏股法）")
+sys.path.insert(0, HERE)
+import autodesk_inputs as _AI
+if abs(E["g_ntm_co"] - _AI.G_CO_REF) > 0.001:
+    fail.append(f"autodesk_inputs.G_CO_REF {_AI.G_CO_REF} 與 In 頁 g_ntm_co {E['g_ntm_co']:.4f} 不同（只影響 Sens 標籤，請同步）")
 peers = [E[k] for k in E if k.startswith("psp_")]
 near(E["ps_peer"], statistics.median(peers), 1e-9, f"同業中位 P/S（{len(peers)} 家）")
 rc = vrow("主腿每股價值")
 rt = vrow("目標時點 TTM 營收")
 for j, col in enumerate((2, 3, 4)):
-    near(V.cell(rc, col).value, E["ps_peer"] * E["rel_mult"] * V.cell(rt, col).value / shv, 1e-9, f"Comparable 每股（情境 {'ABC'[j]}）")
+    near(V.cell(rc, col).value, E["ps_peer"] * E["rel_mult"] * V.cell(rt, col).value / E["sh_basic"], 1e-9, f"Comparable 每股（情境 {'ABC'[j]}）")
 cmp_w = E["tp_wA"] * V.cell(rc, 2).value + E["tp_wB"] * V.cell(rc, 3).value + E["tp_wC"] * V.cell(rc, 4).value
 near(V["B7"].value, cmp_w, 1e-9, "Comparable 目標價（情境加權）")
 tp = E["w_dcf"] * V["B6"].value + (1 - E["w_dcf"]) * V["B7"].value

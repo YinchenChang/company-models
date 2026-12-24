@@ -10,21 +10,21 @@
   "page": "Snowflake",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Val!B10"
  },
  {
   "page": "Snowflake",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 35.9198109243375,
+  "value": 34.8774498590171,
   "source": "Val!B8"
  },
  {
   "page": "Snowflake",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 381.341047877418,
+  "value": 415.3389306213,
   "source": "Val!B9"
  },
  {
@@ -38,14 +38,14 @@
   "page": "Snowflake",
   "fig": "橫幅",
   "label": "模型估值評等",
-  "value": "放空",
+  "value": "中立",
   "source": "Val!B12"
  },
  {
   "page": "Snowflake",
   "fig": "橫幅",
   "label": "模型投資建議",
-  "value": "放空",
+  "value": "中立",
   "source": "Val!B16"
  },
  {
@@ -59,70 +59,70 @@
   "page": "Snowflake",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 224.771065873493,
-  "source": "Val!C55"
+  "value": 242.317856300595,
+  "source": "Val!C59"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 209.14124096518,
-  "source": "Val!D55"
+  "value": 225.402175351789,
+  "source": "Val!D59"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 191.468169799658,
-  "source": "Val!E55"
+  "value": 207.310553956463,
+  "source": "Val!E59"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 54.8414761034599,
-  "source": "Val!C44"
+  "value": 54.676329458367,
+  "source": "Val!C48"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 36.462669602364,
-  "source": "Val!D44"
+  "value": 34.9414710980537,
+  "source": "Val!D48"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 15.9124283891621,
-  "source": "Val!E44"
+  "value": 14.9505277815939,
+  "source": "Val!E48"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
-  "label": "同業比較（未調整） 樂觀（A）",
-  "value": 394.700655643525,
-  "source": "Val!C51"
+  "label": "同業比較 樂觀（A）",
+  "value": 429.959383142823,
+  "source": "Val!C55"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
-  "label": "同業比較（未調整） 基準（B）",
-  "value": 381.819812327996,
-  "source": "Val!D51"
+  "label": "同業比較 基準（B）",
+  "value": 415.862879605524,
+  "source": "Val!D55"
  },
  {
   "page": "Snowflake",
   "fig": "表2",
-  "label": "同業比較（未調整） 保守（C）",
-  "value": 367.023911210153,
-  "source": "Val!E51"
+  "label": "同業比較 保守（C）",
+  "value": 399.670580131331,
+  "source": "Val!E55"
  },
  {
   "page": "Snowflake",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.2924904169040623,
+  "value": -0.23661087078400245,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -136,7 +136,7 @@
   "page": "Snowflake",
   "fig": "命題",
   "label": "模型命題（模型原文）",
-  "value": "命題：AI 進入按用量計價的資料平台後，產品營收＝核心平台消耗＋AI 工作負載；AI 淨效果＝AI 營收增量−核心被替代的侵蝕−推論成本。情境 B 在 FY2032 的 AI 淨效果為 2.5 十億美元（AI 營收 5.0 − 核心侵蝕 1.0 − 推論成本 1.5），AI 營收占產品營收 31%。",
+  "value": "命題：AI 進入按用量計價的資料平台後，產品營收＝核心平台消耗＋AI 工作負載；AI 淨效果＝AI 營收增量−核心被替代的侵蝕−推論成本。情境 B 在 FY2032 的 AI 淨效果為 2.8 十億美元（AI 營收 5.6 − 核心侵蝕 1.1 − 推論成本 1.6），AI 營收占產品營收 31%。",
   "source": "README!A3"
  },
  {
@@ -171,35 +171,35 @@
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 B FY2028",
-  "value": 8369.73132180668,
+  "value": 8703.335013684,
   "source": "PL!G30"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 B FY2029",
-  "value": 10421.3582555426,
+  "value": 11172.8612322301,
   "source": "PL!H30"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 B FY2030",
-  "value": 12568.9961239262,
+  "value": 13763.6739176983,
   "source": "PL!I30"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 B FY2031",
-  "value": 14692.1856740399,
+  "value": 16267.185218765,
   "source": "PL!J30"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 B FY2032",
-  "value": 16649.7376823613,
+  "value": 18437.4138067523,
   "source": "PL!K30"
  },
  {
@@ -227,42 +227,42 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1009.9562712014,
+  "value": 942.981011339996,
   "source": "PL!F101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 1448.49083261429,
+  "value": 1459.46763518798,
   "source": "PL!G101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1927.8921595664,
+  "value": 2030.46788719938,
   "source": "PL!H101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 2430.21119748322,
+  "value": 2624.74282232921,
   "source": "PL!I101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 2930.39773054225,
+  "value": 3198.02062469992,
   "source": "PL!J101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 3397.49556586637,
+  "value": 3696.51884354471,
   "source": "PL!K101"
  },
  {
@@ -290,42 +290,42 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 984.307853401053,
+  "value": 934.076408504997,
   "source": "PL!F17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 1313.20877446072,
+  "value": 1321.44137639098,
   "source": "PL!G17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 1672.7597696748,
+  "value": 1749.69156539954,
   "source": "PL!H17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 2049.49904811242,
+  "value": 2195.39776674691,
   "source": "PL!I17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 2424.63894790669,
+  "value": 2625.35611852494,
   "source": "PL!J17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 2774.96232439977,
+  "value": 2999.22978265853,
   "source": "PL!K17"
  },
  {
@@ -353,42 +353,42 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 2.56999439530301,
+  "value": 2.43884179766318,
   "source": "PL!F19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 3.39479558064452,
+  "value": 3.41607780262902,
   "source": "PL!G19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 4.28146160266067,
+  "value": 4.47837005023963,
   "source": "PL!H19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 5.19379525922976,
+  "value": 5.56352857228956,
   "source": "PL!I19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 6.08363021254783,
+  "value": 6.58724706832941,
   "source": "PL!J19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 6.89368521166541,
+  "value": 7.45082043720062,
   "source": "PL!K19"
  },
  {
@@ -416,42 +416,42 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.720066731158983,
+  "value": 0.709771142898372,
   "source": "PL!F10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.708718940151097,
+  "value": 0.699447083128067,
   "source": "PL!G10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.70062238921159,
+  "value": 0.691864603652983,
   "source": "PL!H10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.695016986458398,
+  "value": 0.686487915676833,
   "source": "PL!I10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.691330325275835,
+  "value": 0.682859699150993,
   "source": "PL!J10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2032",
-  "value": 0.689120678397556,
+  "value": 0.680595231135267,
   "source": "PL!K10"
  },
  {
@@ -479,889 +479,889 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.155252759765752,
+  "value": 0.144957171505141,
   "source": "PL!F13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.173063002493325,
+  "value": 0.16769061892864,
   "source": "PL!G13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.1849943272549,
+  "value": 0.181732131545869,
   "source": "PL!H13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.193349665599554,
+  "value": 0.190700741533416,
   "source": "PL!I13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.199452810872113,
+  "value": 0.196593361524577,
   "source": "PL!J13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.204057002619666,
+  "value": 0.200490094884725,
   "source": "PL!K13"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": 209.155150481783,
+  "label": "敏感度：目標時點基本流通股數相對現在的淨增率（12 個月；同業法分母）",
+  "value": 233.560337478302,
   "source": "Sens!D10"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": 0.00251507453832223,
+  "label": "敏感度相對基準：目標時點基本流通股數相對現在的淨增率（12 個月；同業法分母）",
+  "value": 0.0375470445083583,
   "source": "Sens!E10"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": 208.314734587614,
+  "value": 225.804904032986,
   "source": "Sens!D11"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": -0.0015131772204573,
+  "value": 0.00309501752061525,
   "source": "Sens!E11"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 208.645237620793,
+  "label": "敏感度：稅率（非 GAAP 稅與 NOPAT 稅）",
+  "value": 224.688669681031,
   "source": "Sens!D12"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": 7.0978236290431e-05,
+  "label": "敏感度相對基準：稅率（非 GAAP 稅與 NOPAT 稅）",
+  "value": -0.00186363969556225,
   "source": "Sens!E12"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 208.600901984796,
+  "value": 225.133136039234,
   "source": "Sens!D13"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": -0.000141529767093029,
+  "value": 0.00011081693228765,
   "source": "Sens!E13"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：在外 RSU／PSU（權益分類 23.529＋負債分類 1.435；沒收率未揭露，全額計入）",
-  "value": 209.388935803858,
+  "label": "敏感度：稅前負債信用利差（相對 rf）",
+  "value": 225.058521256003,
   "source": "Sens!D14"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：在外 RSU／PSU（權益分類 23.529＋負債分類 1.435；沒收率未揭露，全額計入）",
-  "value": 0.00363564608076872,
+  "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
+  "value": -0.000220644944560866,
   "source": "Sens!E14"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：在外 RSU／PSU（權益分類 23.529＋負債分類 1.435；沒收率未揭露，全額計入）",
-  "value": 208.564617519323,
+  "label": "敏感度：在外 RSU／PSU（2026-10-31；沒收率未揭露，全額計入）",
+  "value": 225.175259768909,
   "source": "Sens!D15"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：在外 RSU／PSU（權益分類 23.529＋負債分類 1.435；沒收率未揭露，全額計入）",
-  "value": -0.00031544718449561,
+  "label": "敏感度相對基準：在外 RSU／PSU（2026-10-31；沒收率未揭露，全額計入）",
+  "value": 0.000297943529636635,
   "source": "Sens!E15"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": 135.738267062337,
+  "value": 145.717437723803,
   "source": "Sens!D16"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": -0.349384136091099,
+  "value": -0.352678205229481,
   "source": "Sens!E16"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": 352.780805433142,
+  "value": 382.110074414832,
   "source": "Sens!D17"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": 0.690936487291043,
+  "value": 0.697450785807368,
   "source": "Sens!E17"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）",
-  "value": 212.701070363468,
+  "value": 229.343936538678,
   "source": "Sens!D18"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）",
-  "value": 0.0195112523819272,
+  "value": 0.0188164912791504,
   "source": "Sens!E18"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）",
-  "value": 206.910287180495,
+  "value": 223.318278992796,
   "source": "Sens!D19"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）",
-  "value": -0.0082449248909775,
+  "value": -0.00795133773432743,
   "source": "Sens!E19"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": 214.49306658792,
+  "value": 231.832623625641,
   "source": "Sens!D20"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": 0.0281005853454745,
+  "value": 0.0298720067817535,
   "source": "Sens!E20"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": 191.620135062173,
+  "value": 207.709713116322,
   "source": "Sens!D21"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": -0.0815331415822369,
+  "value": -0.0772894007333763,
   "source": "Sens!E21"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）",
-  "value": 210.80735931726,
+  "value": 228.168178349287,
   "source": "Sens!D22"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）",
-  "value": 0.0104343835299281,
+  "value": 0.0135934108210976,
   "source": "Sens!E22"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）",
-  "value": 206.998491886077,
+  "value": 224.234325609797,
   "source": "Sens!D23"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）",
-  "value": -0.00782214521384561,
+  "value": -0.003881976170789,
   "source": "Sens!E23"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值接 FY2032 年底，即 v0.2",
-  "value": 202.347867268935,
+  "value": 220.930161124684,
   "source": "Sens!D24"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值接 FY2032 年底，即 v0.2",
-  "value": -0.0301133547487977,
+  "value": -0.0185600937532188,
   "source": "Sens!E24"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營收｜終值期股票薪酬占",
-  "value": 212.204720710548,
+  "value": 229.253977452201,
   "source": "Sens!D25"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營收｜終值期股票薪酬占",
-  "value": 0.0171321667694144,
+  "value": 0.0184168652754007,
   "source": "Sens!E25"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營收｜終值期股票薪酬占",
-  "value": 205.056138091207,
+  "value": 220.962403028116,
   "source": "Sens!D26"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期終點（FY2037）與終值期股票薪酬（現金流量表口徑，不含雇主薪資稅）占營收｜終值期股票薪酬占",
-  "value": -0.0171321667694156,
+  "value": -0.0184168652754028,
   "source": "Sens!E26"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：延伸期股票薪酬占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比）｜",
-  "value": 204.624763761076,
+  "value": 223.939130094041,
   "source": "Sens!D27"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期股票薪酬占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比）｜",
-  "value": -0.0191998149613394,
+  "value": -0.00519332568428776,
   "source": "Sens!E27"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：延伸期股票薪酬占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，利",
-  "value": 206.661097774429,
+  "value": 224.525823398165,
   "source": "Sens!D28"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期股票薪酬占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，利",
-  "value": -0.00943933074434034,
+  "value": -0.0025870531026545,
   "source": "Sens!E28"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：是否把雇主薪資稅（員工股票交易）當現金費用從 EBIT 扣除（1＝扣；0＝不扣，即 v0.2.4 以",
-  "value": 211.049923184304,
+  "value": 227.883344876915,
   "source": "Sens!D29"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：是否把雇主薪資稅（員工股票交易）當現金費用從 EBIT 扣除（1＝扣；0＝不扣，即 v0.2.4 以",
-  "value": 0.0115970320838354,
+  "value": 0.0123280926997618,
   "source": "Sens!E29"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：雇主薪資稅（員工股票交易相關；現金費用，非 GAAP 營業利益已排除）占營收｜雇主薪資稅占營收取低值",
-  "value": 209.321713339,
+  "value": 225.901091564946,
   "source": "Sens!D30"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：雇主薪資稅（員工股票交易相關；現金費用，非 GAAP 營業利益已排除）占營收｜雇主薪資稅占營收取低值",
-  "value": 0.00331343773824133,
+  "value": 0.00352231219993082,
   "source": "Sens!E30"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：雇主薪資稅（員工股票交易相關；現金費用，非 GAAP 營業利益已排除）占營收｜雇主薪資稅占營收取高值",
-  "value": 206.902219555573,
+  "value": 223.12593692819,
   "source": "Sens!D31"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：雇主薪資稅（員工股票交易相關；現金費用，非 GAAP 營業利益已排除）占營收｜雇主薪資稅占營收取高值",
-  "value": -0.00828359434559722,
+  "value": -0.00880578049982972,
   "source": "Sens!E31"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：延伸期資本支出占營收是否由 FY2032 比率走向維持再投資的目標比率 c37（1＝照規則；0＝維持",
-  "value": 209.614054010691,
+  "value": 226.064723796251,
   "source": "Sens!D32"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期資本支出占營收是否由 FY2032 比率走向維持再投資的目標比率 c37（1＝照規則；0＝維持",
-  "value": 0.00471467471278308,
+  "value": 0.00424921703236025,
   "source": "Sens!E32"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：延伸期股票薪酬沿公司自身迴歸延伸、不向 sbc_term 收斂（1＝延伸期股票薪酬＝FY2032 金",
-  "value": 206.845420859539,
+  "value": 226.621830005004,
   "source": "Sens!D33"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期股票薪酬沿公司自身迴歸延伸、不向 sbc_term 收斂（1＝延伸期股票薪酬＝FY2032 金",
-  "value": -0.00855583984783348,
+  "value": 0.00672405461227532,
   "source": "Sens!E33"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：延伸期收斂目標分情境（1＝情境 A／B／C A 收斂到 sbc_term_A、B 收斂到 sbc_t",
-  "value": 209.028062713333,
+  "value": 225.570066810075,
   "source": "Sens!D34"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：延伸期收斂目標分情境（1＝情境 A／B／C A 收斂到 sbc_term_A、B 收斂到 sbc_t",
-  "value": 0.00190592193860328,
+  "value": 0.00205179815724832,
   "source": "Sens!E34"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 277.714676791494,
+  "value": 301.200486392615,
   "source": "Sens!D35"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.331132172756415,
+  "value": 0.338025444881754,
   "source": "Sens!E35"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 139.546182010262,
+  "value": 149.015894087702,
   "source": "Sens!D36"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.331132172756411,
+  "value": -0.338025444881756,
   "source": "Sens!E36"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：產品營收 Q4 FY27 季增率（自 Q3 實績起算）",
-  "value": 207.178365814942,
+  "value": 223.522747908486,
   "source": "Sens!D37"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：產品營收 Q4 FY27 季增率（自 Q3 實績起算）",
-  "value": -0.00695997985579344,
+  "value": -0.00704302375662691,
   "source": "Sens!E37"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：產品營收 Q4 FY27 季增率（自 Q3 實績起算）",
-  "value": 210.082495192864,
+  "value": 226.693634685511,
   "source": "Sens!D38"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：產品營收 Q4 FY27 季增率（自 Q3 實績起算）",
-  "value": 0.0069599904297577,
+  "value": 0.00704303314624322,
   "source": "Sens!E38"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：專業服務及其他：下半年營收÷上半年營收（Q4＝上半年×本值−Q3 實績）",
-  "value": 208.536208270298,
+  "value": 225.008038957687,
   "source": "Sens!D39"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務及其他：下半年營收÷上半年營收（Q4＝上半年×本值−Q3 實績）",
-  "value": -0.000451617392775328,
+  "value": -0.00044490288143173,
   "source": "Sens!E39"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：專業服務及其他：下半年營收÷上半年營收（Q4＝上半年×本值−Q3 實績）",
-  "value": 208.724654989023,
+  "value": 225.208345703209,
   "source": "Sens!D40"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務及其他：下半年營收÷上半年營收（Q4＝上半年×本值−Q3 實績）",
-  "value": 0.000451638758621975,
+  "value": 0.000444921452850799,
   "source": "Sens!E40"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜只動成本端價",
-  "value": 220.631337104167,
+  "value": 238.960390806811,
   "source": "Sens!D41"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜只動成本端價",
-  "value": 0.0575223266220191,
+  "value": 0.0615357466641882,
   "source": "Sens!E41"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜上界：只動成",
-  "value": 190.670523938709,
+  "value": 207.66946531065,
   "source": "Sens!D42"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜上界：只動成",
-  "value": -0.0860847840544831,
+  "value": -0.0774681938978057,
   "source": "Sens!E42"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": 197.164161796157,
+  "value": 212.200345146156,
   "source": "Sens!D43"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": -0.0549597085988281,
+  "value": -0.0573406284339627,
   "source": "Sens!E43"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": 247.253893606202,
+  "value": 268.63106528334,
   "source": "Sens!D44"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": 0.185128623452672,
+  "value": 0.193342032543323,
   "source": "Sens!E44"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": 209.337928621115,
+  "value": 226.133173467982,
   "source": "Sens!D45"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": 0.00339116025533315,
+  "value": 0.00455329158272622,
   "source": "Sens!E45"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": 203.727734913994,
+  "value": 219.128832824916,
   "source": "Sens!D46"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": -0.0234994219249928,
+  "value": -0.0265621495551255,
   "source": "Sens!E46"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": 209.069930172081,
+  "value": 225.828670738932,
   "source": "Sens!D47"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": 0.0021065995620364,
+  "value": 0.00320059655761362,
   "source": "Sens!E47"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": 208.255844800944,
+  "value": 224.535247717605,
   "source": "Sens!D48"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": -0.00179544566441869,
+  "value": -0.00254518736942666,
   "source": "Sens!E48"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較便宜模",
-  "value": 209.203533952004,
+  "value": 226.057010554349,
   "source": "Sens!D49"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較便宜模",
-  "value": 0.00274698447763422,
+  "value": 0.0042149524332189,
   "source": "Sens!E49"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較貴模型",
-  "value": 207.872932522227,
+  "value": 224.042052038237,
   "source": "Sens!D50"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較貴模型",
-  "value": -0.00363080726443377,
+  "value": -0.00473611466905899,
   "source": "Sens!E50"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 前核心消耗的產品毛利率（非 GAAP；基期 FY2027）",
-  "value": 205.308656353557,
+  "value": 223.200743828088,
   "source": "Sens!D51"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前核心消耗的產品毛利率（非 GAAP；基期 FY2027）",
-  "value": -0.0159218051597734,
+  "value": -0.00847346518150116,
   "source": "Sens!E51"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 前核心消耗的產品毛利率（非 GAAP；基期 FY2027）",
-  "value": 212.858140552013,
+  "value": 227.01563665223,
   "source": "Sens!D52"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前核心消耗的產品毛利率（非 GAAP；基期 FY2027）",
-  "value": 0.0202641156578935,
+  "value": 0.00847346518150349,
   "source": "Sens!E52"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：核心產品毛利率逐年變化（FY2028 起；基準持平，改善只放 Sens）",
-  "value": 211.977560695009,
+  "value": 228.972641211314,
   "source": "Sens!D53"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：核心產品毛利率逐年變化（FY2028 起；基準持平，改善只放 Sens）",
-  "value": 0.0160433514120797,
+  "value": 0.0171670829347987,
   "source": "Sens!E53"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數（占 AI 前用量）— 基期 FY2027（對應 unit_economics 的 ",
-  "value": 210.811335720481,
+  "value": 227.465045968376,
   "source": "Sens!D54"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數（占 AI 前用量）— 基期 FY2027（對應 unit_economics 的 ",
-  "value": 0.0104534430852981,
+  "value": 0.0104698799528478,
   "source": "Sens!E54"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數（占 AI 前用量）— 基期 FY2027（對應 unit_economics 的 ",
-  "value": 205.9163715182,
+  "value": 222.174869141717,
   "source": "Sens!D55"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數（占 AI 前用量）— 基期 FY2027（對應 unit_economics 的 ",
-  "value": -0.0130089263127702,
+  "value": -0.0130307168980048,
   "source": "Sens!E55"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代（模型直接讀資料、開放格式外移）— 基期 FY2027",
-  "value": 207.931933599902,
+  "value": 224.353297209817,
   "source": "Sens!D56"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代（模型直接讀資料、開放格式外移）— 基期 FY2027",
-  "value": -0.00334800538436064,
+  "value": -0.00335346763499089,
   "source": "Sens!E56"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代（模型直接讀資料、開放格式外移）— 基期 FY2027",
-  "value": 210.069715410279,
+  "value": 226.663616931666,
   "source": "Sens!D57"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代（模型直接讀資料、開放格式外移）— 基期 FY2027",
-  "value": 0.00689873482758263,
+  "value": 0.00690968502677691,
   "source": "Sens!E57"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數（每 1 美元 AI 前用量）— 基期 FY2027",
-  "value": 211.049873229036,
+  "value": 227.728119108857,
   "source": "Sens!D58"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數（每 1 美元 AI 前用量）— 基期 FY2027",
-  "value": 0.0115967926400107,
+  "value": 0.0116385319694639,
   "source": "Sens!E58"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數（每 1 美元 AI 前用量）— 基期 FY2027",
-  "value": 205.77644096632,
+  "value": 222.017451118361,
   "source": "Sens!D59"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數（每 1 美元 AI 前用量）— 基期 FY2027",
-  "value": -0.0136796364880877,
+  "value": -0.0137300163023848,
   "source": "Sens!E59"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數 — FY2032",
-  "value": 206.88340049558,
+  "value": 223.483787069873,
   "source": "Sens!D60"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數 — FY2032",
-  "value": -0.0083737971987814,
+  "value": -0.00721609981650484,
   "source": "Sens!E60"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數 — FY2032",
-  "value": 212.250507875069,
+  "value": 228.869111112183,
   "source": "Sens!D61"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數 — FY2032",
-  "value": 0.0173516321880136,
+  "value": 0.0167071703078057,
   "source": "Sens!E61"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": 198.543018671392,
+  "value": 214.519987873272,
   "source": "Sens!D62"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": -0.0483506205612172,
+  "value": -0.047036060107767,
   "source": "Sens!E62"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": 216.867842149629,
+  "value": 238.1266423619,
   "source": "Sens!D63"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": 0.0394832756295747,
+  "value": 0.0578319789602164,
   "source": "Sens!E63"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2032",
-  "value": 205.424845565529,
+  "value": 221.769319373339,
   "source": "Sens!D64"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2032",
-  "value": -0.0153648911357469,
+  "value": -0.0148322940327389,
   "source": "Sens!E64"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2032",
-  "value": 212.307241292314,
+  "value": 228.928764386521,
   "source": "Sens!D65"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2032",
-  "value": 0.0176235647982657,
+  "value": 0.0169721685483157,
   "source": "Sens!E65"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：專業服務及其他逐年成長（FY2028 起）",
-  "value": 208.672250293719,
+  "value": 225.152269679925,
   "source": "Sens!D66"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務及其他逐年成長（FY2028 起）",
-  "value": 0.000200454425375307,
+  "value": 0.00019581446467698,
   "source": "Sens!E66"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：專業服務及其他逐年成長（FY2028 起）",
-  "value": 208.543288487602,
+  "value": 225.01523296515,
   "source": "Sens!D67"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務及其他逐年成長（FY2028 起）",
-  "value": -0.000417680745449567,
+  "value": -0.000412944881790223,
   "source": "Sens!E67"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：專業服務及其他非 GAAP 毛利率",
-  "value": 208.48414007006,
+  "value": 224.955933368056,
   "source": "Sens!D68"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務及其他非 GAAP 毛利率",
-  "value": -0.000701188849765333,
+  "value": -0.000676371978915014,
   "source": "Sens!E68"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：專業服務及其他非 GAAP 毛利率",
-  "value": 208.776718731695,
+  "value": 225.260447112262,
   "source": "Sens!D69"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務及其他非 GAAP 毛利率",
-  "value": 0.000701188849764112,
+  "value": 0.000676371978917567,
   "source": "Sens!E69"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：現金與投資的利息收益率（用於非 GAAP 其他收入）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D70"
  },
  {
@@ -1375,7 +1375,7 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：現金與投資的利息收益率（用於非 GAAP 其他收入）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D71"
  },
  {
@@ -1389,7 +1389,7 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：FY2027 非 GAAP 稀釋加權股數（僅用於 EPS 顯示）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D72"
  },
  {
@@ -1403,7 +1403,7 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：FY2027 非 GAAP 稀釋加權股數（僅用於 EPS 顯示）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D73"
  },
  {
@@ -1417,7 +1417,7 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年稀釋股數增加（僅 EPS 顯示）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D74"
  },
  {
@@ -1431,7 +1431,7 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年稀釋股數增加（僅 EPS 顯示）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D75"
  },
  {
@@ -1445,7 +1445,7 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：GAAP 與非 GAAP 營業利益差異中 SBC 以外的調整占營收（僅參考列）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D76"
  },
  {
@@ -1459,7 +1459,7 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：GAAP 與非 GAAP 營業利益差異中 SBC 以外的調整占營收（僅參考列）",
-  "value": 208.630429400878,
+  "value": 225.108190240159,
   "source": "Sens!D77"
  },
  {
@@ -1473,546 +1473,637 @@
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：β（各來源 Blume 調整後的中位數）",
-  "value": 210.035171176359,
+  "value": 226.68749567976,
   "source": "Sens!D78"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：β（各來源 Blume 調整後的中位數）",
-  "value": 0.00673315862655,
+  "value": 0.00701576178954832,
   "source": "Sens!E78"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：β（各來源 Blume 調整後的中位數）",
-  "value": 207.144582524471,
+  "value": 223.422378605817,
   "source": "Sens!D79"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：β（各來源 Blume 調整後的中位數）",
-  "value": -0.0071219087295824,
+  "value": -0.00748889515100815,
   "source": "Sens!E79"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬 ERP（成熟市場）",
-  "value": 210.245356012948,
+  "value": 226.922795617843,
   "source": "Sens!D80"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬 ERP（成熟市場）",
-  "value": 0.0077406091561425,
+  "value": 0.00806103667640135,
   "source": "Sens!E80"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬 ERP（成熟市場）",
-  "value": 207.343974579158,
+  "value": 223.649690446538,
   "source": "Sens!D81"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬 ERP（成熟市場）",
-  "value": -0.00616618978072347,
+  "value": -0.00647910585600964,
   "source": "Sens!E81"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（Sens 用；基準 0）",
-  "value": 210.1659333785,
+  "value": 226.843210695208,
   "source": "Sens!D82"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（Sens 用；基準 0）",
-  "value": 0.00735992339196101,
+  "value": 0.00770749590762665,
   "source": "Sens!E82"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（Sens 用；基準 0）",
-  "value": 207.359742075043,
+  "value": 223.671687827373,
   "source": "Sens!D83"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（Sens 用；基準 0）",
-  "value": -0.00609061357676188,
+  "value": -0.00638138670677946,
   "source": "Sens!E83"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": 208.569578722467,
+  "value": 225.036876675454,
   "source": "Sens!D84"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": -0.000291667320943323,
+  "value": -0.000316796846123846,
   "source": "Sens!E84"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": 208.692686094896,
+  "value": 225.180849605173,
   "source": "Sens!D85"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": 0.000298406585257815,
+  "value": 0.00032277530611724,
   "source": "Sens!E85"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：永續期新投資報酬率 RONIC 相對 WACC 的差（RONIC＝WACC＋本值）",
-  "value": 209.541498418435,
+  "value": 226.136543784824,
   "source": "Sens!D86"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期新投資報酬率 RONIC 相對 WACC 的差（RONIC＝WACC＋本值）",
-  "value": 0.00436690381251514,
+  "value": 0.00456826356947815,
   "source": "Sens!E86"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：非營業投資計入評價的比例（1＝全部；Sens 低＝0）",
-  "value": 208.630429400878,
+  "value": 224.649391223854,
   "source": "Sens!D87"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：非營業投資計入評價的比例（1＝全部；Sens 低＝0）",
-  "value": 0.0,
+  "value": -0.00203812671504877,
   "source": "Sens!E87"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": 208.159106896326,
+  "value": 224.576361786854,
   "source": "Sens!D88"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": -0.0022591263695575,
+  "value": -0.00236254599504959,
   "source": "Sens!E88"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": 209.101751905429,
+  "value": 225.640018693463,
   "source": "Sens!D89"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": 0.00225912636955639,
+  "value": 0.00236254599504737,
   "source": "Sens!E89"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（明確期近期）",
-  "value": 208.89630257611,
+  "value": 225.401656315352,
   "source": "Sens!D90"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（明確期近期）",
-  "value": 0.00127437390603036,
+  "value": 0.00130366680519334,
   "source": "Sens!E90"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（明確期近期）",
-  "value": 208.326574343469,
+  "value": 224.772800439938,
   "source": "Sens!D91"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（明確期近期）",
-  "value": -0.00145642732117846,
+  "value": -0.00148990492022039,
   "source": "Sens!E91"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": 209.921164759256,
+  "value": 227.070783460524,
   "source": "Sens!D92"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": 0.00618670709773705,
+  "value": 0.00871844431014024,
   "source": "Sens!E92"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": 206.991630575072,
+  "value": 223.371382080543,
   "source": "Sens!D93"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": -0.00785503260723641,
+  "value": -0.00771543744260406,
   "source": "Sens!E93"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": 209.573074409981,
+  "value": 226.171847146768,
   "source": "Sens!D94"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": 0.00451825273911544,
+  "value": 0.00472509199009807,
   "source": "Sens!E94"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": 207.687784391774,
+  "value": 224.04453333355,
   "source": "Sens!D95"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": -0.00451825273911688,
+  "value": -0.00472509199009585,
   "source": "Sens!E95"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（成本端與轉售售價同步不降價）",
-  "value": 200.670431327579,
+  "value": 215.647228814053,
   "source": "Sens!D96"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（成本端與轉售售價同步不降價）",
-  "value": -0.0381535814126314,
+  "value": -0.0420285082298082,
   "source": "Sens!E96"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（成本端與轉售售價同步每年降一半）",
-  "value": 208.914146301793,
+  "value": 225.765201035478,
   "source": "Sens!D97"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（成本端與轉售售價同步每年降一半）",
-  "value": 0.00135990182127377,
+  "value": 0.00291864456205837,
   "source": "Sens!E97"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：不計 RSU 與選擇權稀釋",
-  "value": 227.761385521445,
+  "value": 226.584018823901,
   "source": "Sens!D98"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：不計 RSU 與選擇權稀釋",
-  "value": 0.0916978226786265,
+  "value": 0.00655608568558863,
   "source": "Sens!E98"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：股票薪酬變動部分（三情境同步）（低＝數值減）",
-  "value": 210.75138067136,
+  "value": 227.501418280029,
   "source": "Sens!D99"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬變動部分（三情境同步）（低＝數值減）",
-  "value": 0.010166068663009,
+  "value": 0.0106314569777182,
   "source": "Sens!E99"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：股票薪酬變動部分（三情境同步）（高＝數值加）",
-  "value": 206.509478130395,
+  "value": 222.714962200288,
   "source": "Sens!D100"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬變動部分（三情境同步）（高＝數值加）",
-  "value": -0.0101660686630103,
+  "value": -0.0106314569777204,
   "source": "Sens!E100"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數 FY2032（三情境同步）（低＝數值減）",
-  "value": 202.395892292006,
+  "value": 218.330170903906,
   "source": "Sens!D101"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數 FY2032（三情境同步）（低＝數值減）",
-  "value": -0.0298831629056955,
+  "value": -0.0301100520999327,
   "source": "Sens!E101"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數 FY2032（三情境同步）（高＝數值加）",
-  "value": 214.946488390634,
+  "value": 231.974554180378,
   "source": "Sens!D102"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數 FY2032（三情境同步）（高＝數值加）",
-  "value": 0.030273910703698,
+  "value": 0.0305025060744961,
   "source": "Sens!E102"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代 FY2032（三情境同步）（低＝數值減）",
-  "value": 211.147804351389,
+  "value": 227.844932219976,
   "source": "Sens!D103"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代 FY2032（三情境同步）（低＝數值減）",
-  "value": 0.0120661926342216,
+  "value": 0.0121574518319281,
   "source": "Sens!E103"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代 FY2032（三情境同步）（高＝數值加）",
-  "value": 206.126065401676,
+  "value": 222.385547902236,
   "source": "Sens!D104"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代 FY2032（三情境同步）（高＝數值加）",
-  "value": -0.012003829002286,
+  "value": -0.0120948168745796,
   "source": "Sens!E104"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：轉售加成 FY2032（三情境同步）（低＝數值減）",
-  "value": 207.567168257774,
+  "value": 223.907107640785,
   "source": "Sens!D105"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：轉售加成 FY2032（三情境同步）（低＝數值減）",
-  "value": -0.0050963857293348,
+  "value": -0.00533557929674766,
   "source": "Sens!E105"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：轉售加成 FY2032（三情境同步）（高＝數值加）",
-  "value": 209.689493620019,
+  "value": 226.304567798216,
   "source": "Sens!D106"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：轉售加成 FY2032（三情境同步）（高＝數值加）",
-  "value": 0.00507626918174231,
+  "value": 0.00531467805227748,
   "source": "Sens!E106"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：營業費用占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": 194.499715766259,
+  "value": 208.80925577703,
   "source": "Sens!D107"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": -0.0677308371324246,
+  "value": -0.0724048931571085,
   "source": "Sens!E107"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": 201.149659693532,
+  "value": 214.520851324458,
   "source": "Sens!D108"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": -0.0358565609476437,
+  "value": -0.0470322243913273,
   "source": "Sens!E108"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：兩者同時全期持平（工作單原 G2 第 3 條口徑；Sens 下緣）",
-  "value": 190.670523938709,
+  "value": 207.66946531065,
   "source": "Sens!D109"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：兩者同時全期持平（工作單原 G2 第 3 條口徑；Sens 下緣）",
-  "value": -0.0860847840544831,
+  "value": -0.0774681938978057,
   "source": "Sens!E109"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
   "label": "敏感度：全樣本規模經濟（營業費用與股票薪酬皆用六點迴歸；情境 A、C 變動部分不變）",
-  "value": 193.057659670637,
+  "value": 209.19172604113,
   "source": "Sens!D110"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
   "label": "敏感度相對基準：全樣本規模經濟（營業費用與股票薪酬皆用六點迴歸；情境 A、C 變動部分不變）",
-  "value": -0.0746428494393691,
+  "value": -0.0707058422976441,
   "source": "Sens!E110"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：只加延伸期（股票薪酬不收斂、資本支出維持 FY2032 比率）",
-  "value": 205.370069870801,
+  "label": "敏感度：股票薪酬用最近三點迴歸（前版做法）",
+  "value": 223.556612760411,
   "source": "Sens!D111"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：只加延伸期（股票薪酬不收斂、資本支出維持 FY2032 比率）",
-  "value": -0.0156274400596279,
+  "label": "敏感度相對基準：股票薪酬用最近三點迴歸（前版做法）",
+  "value": -0.0068925856411195,
   "source": "Sens!E111"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：相對倍數 ps_only：只用 PS 讀數（共用庫 relmult_hist）",
-  "value": 217.338761705524,
+  "label": "敏感度：股票薪酬照公司 GAAP 獲利目標的方向壓低（FY2028 金額約與 Q3 年化持平）",
+  "value": 225.932430057052,
   "source": "Sens!D112"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數 ps_only：只用 PS 讀數（共用庫 relmult_hist）",
-  "value": 0.0417404705998738,
+  "label": "敏感度相對基準：股票薪酬照公司 GAAP 獲利目標的方向壓低（FY2028 金額約與 Q3 年化持平）",
+  "value": 0.00366152744604231,
   "source": "Sens!E112"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：相對倍數 psg_only：只用 PSG 讀數（共用庫 relmult_hist）",
-  "value": 200.302453634317,
+  "label": "敏感度：只加延伸期（股票薪酬不收斂、資本支出維持 FY2032 比率）",
+  "value": 224.807174305151,
   "source": "Sens!D113"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數 psg_only：只用 PSG 讀數（共用庫 relmult_hist）",
-  "value": -0.039917359085518,
+  "label": "敏感度相對基準：只加延伸期（股票薪酬不收斂、資本支出維持 FY2032 比率）",
+  "value": -0.00133720561071815,
   "source": "Sens!E113"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝資料庫最近一季中位（v0.2 舊值；對照）",
-  "value": 221.741770606462,
+  "label": "敏感度：相對倍數 ps_only：只用 PS 讀數（共用庫 relmult_hist）",
+  "value": 234.592900703506,
   "source": "Sens!D114"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（v0.2 舊值；對照）",
-  "value": 0.0628448172360865,
+  "label": "敏感度相對基準：相對倍數 ps_only：只用 PS 讀數（共用庫 relmult_hist）",
+  "value": 0.0421340087769726,
   "source": "Sens!E114"
  },
  {
   "page": "Snowflake",
   "fig": "圖1",
-  "label": "敏感度：股票薪酬加回（對照；公式讀 Recon 第 7 節，非整本重算；不進加權目標價）",
-  "value": 233.627421274161,
+  "label": "敏感度：相對倍數 psg_only：只用 PSG 讀數（共用庫 relmult_hist）",
+  "value": 216.037746425164,
   "source": "Sens!D115"
  },
  {
   "page": "Snowflake",
   "fig": "圖3",
-  "label": "敏感度相對基準：股票薪酬加回（對照；公式讀 Recon 第 7 節，非整本重算；不進加權目標價）",
-  "value": 0.119814697908963,
+  "label": "敏感度相對基準：相對倍數 psg_only：只用 PSG 讀數（共用庫 relmult_hist）",
+  "value": -0.040293708573277,
   "source": "Sens!E115"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（v0.2 舊值；對照）",
+  "value": 243.380024216966,
+  "source": "Sens!D116"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（v0.2 舊值；對照）",
+  "value": 0.0811691212004051,
+  "source": "Sens!E116"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬加回（對照；公式讀 Recon 第 7 節，非整本重算；不進加權目標價）",
+  "value": 251.568799155037,
+  "source": "Sens!D117"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬加回（對照；公式讀 Recon 第 7 節，非整本重算；不進加權目標價）",
+  "value": 0.117546184732986,
+  "source": "Sens!E117"
  },
  {
   "page": "Snowflake",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 114.73955178226477,
+  "value": 120.9098537193124,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "Product revenue（產品營收）（Seg!G62）",
+  "value": 8473.533773684,
+  "source": "Seg!G62"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "AI 營收增量（Seg!K59）",
+  "value": 5552.7993898676,
+  "source": "Seg!K59"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "AI 營收占產品營收（Seg!K66）",
+  "value": 0.305455167826987,
+  "source": "Seg!K66"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "核心侵蝕（B×e）（Seg!K60）",
+  "value": 1097.9105301492,
+  "source": "Seg!K60"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "推論成本（市場價；US$M）（Seg!K56）",
+  "value": 1632.17614088567,
+  "source": "Seg!K56"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "產品毛利率（非 GAAP）（Seg!F70）",
+  "value": 0.73497845329567,
+  "source": "Seg!F70"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "產品毛利率（非 GAAP）（Seg!K70）",
+  "value": 0.690278581854826,
+  "source": "Seg!K70"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "現價隱含的 FY2032 EBIT 率（RevDCF!B11）",
+  "value": 0.793375017438385,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "情境 B FY2032E EBIT 率（RevDCF!B10）",
+  "value": 0.0591167678345287,
+  "source": "RevDCF!B10"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；US$）",
-  "value": 32.804330648449,
+  "value": 31.4357556301764,
   "source": "RevDCF!B5"
  },
  {
@@ -2026,70 +2117,70 @@
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
-  "value": 103970.564707612,
+  "value": 101538.762919577,
   "source": "RevDCF!B7"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：EBIT 率全期平移 1 個百分點對股權價值的影響（US$M）",
-  "value": 1240.92090040482,
+  "value": 1382.8753435778,
   "source": "RevDCF!B8"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 EBIT 率平移（百分點）",
-  "value": 83.7850056951201,
+  "value": 73.4258249603856,
   "source": "RevDCF!B9"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：情境 B FY2032E EBIT 率（非 GAAP 營業利益率−SBC 占營收）",
-  "value": 0.0375516528045923,
+  "value": 0.0591167678345287,
   "source": "RevDCF!B10"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 EBIT 率",
-  "value": 0.875401709755793,
+  "value": 0.793375017438385,
   "source": "RevDCF!B11"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：情境 B 企業價值（US$M）",
-  "value": 9752.76693563344,
+  "value": 10574.8391721933,
   "source": "RevDCF!B12"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：現價隱含的企業價值（US$M）",
-  "value": 113723.331643245,
+  "value": 112113.60209177,
   "source": "RevDCF!B13"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B；FCFF 與營收同比例）",
-  "value": 11.6606223027577,
+  "value": 10.6019203002703,
   "source": "RevDCF!B14"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 EV／目標時點 TTM 營收倍數（情境 B）",
-  "value": 13.9623993227251,
+  "value": 13.2861853502383,
   "source": "RevDCF!B15"
  },
  {
   "page": "Snowflake",
   "fig": "表4",
   "label": "RevDCF：同業現價中位 P/S",
-  "value": 15.48985,
+  "value": 15.2162,
   "source": "RevDCF!B16"
  },
  {
@@ -2124,28 +2215,28 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 8369.73132180668,
+  "value": 8703.335013684,
   "source": "PL!G30"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 10421.3582555426,
+  "value": 11172.8612322301,
   "source": "PL!H30"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 12568.9961239262,
+  "value": 13763.6739176983,
   "source": "PL!I30"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營收 FY2031",
-  "value": 14692.1856740399,
+  "value": 16267.185218765,
   "source": "PL!J30"
  },
  {
@@ -2173,35 +2264,35 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.720066731158983,
+  "value": 0.709771142898372,
   "source": "PL!F10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.708718940151097,
+  "value": 0.699447083128067,
   "source": "PL!G10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.70062238921159,
+  "value": 0.691864603652983,
   "source": "PL!H10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.695016986458398,
+  "value": 0.686487915676833,
   "source": "PL!I10"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.691330325275835,
+  "value": 0.682859699150993,
   "source": "PL!J10"
  },
  {
@@ -2229,35 +2320,35 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1009.9562712014,
+  "value": 942.981011339996,
   "source": "PL!F101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 1448.49083261429,
+  "value": 1459.46763518798,
   "source": "PL!G101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1927.8921595664,
+  "value": 2030.46788719938,
   "source": "PL!H101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 2430.21119748322,
+  "value": 2624.74282232921,
   "source": "PL!I101"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 2930.39773054225,
+  "value": 3198.02062469992,
   "source": "PL!J101"
  },
  {
@@ -2285,35 +2376,35 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.155252759765752,
+  "value": 0.144957171505141,
   "source": "PL!F13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.173063002493325,
+  "value": 0.16769061892864,
   "source": "PL!G13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.1849943272549,
+  "value": 0.181732131545869,
   "source": "PL!H13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.193349665599554,
+  "value": 0.190700741533416,
   "source": "PL!I13"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.199452810872113,
+  "value": 0.196593361524577,
   "source": "PL!J13"
  },
  {
@@ -2341,35 +2432,35 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 984.307853401053,
+  "value": 934.076408504997,
   "source": "PL!F17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 1313.20877446072,
+  "value": 1321.44137639098,
   "source": "PL!G17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 1672.7597696748,
+  "value": 1749.69156539954,
   "source": "PL!H17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 2049.49904811242,
+  "value": 2195.39776674691,
   "source": "PL!I17"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2031",
-  "value": 2424.63894790669,
+  "value": 2625.35611852494,
   "source": "PL!J17"
  },
  {
@@ -2397,35 +2488,35 @@
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS（非 GAAP 稀釋，美元） FY2027",
-  "value": 2.56999439530301,
+  "value": 2.43884179766318,
   "source": "PL!F19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS（非 GAAP 稀釋，美元） FY2028",
-  "value": 3.39479558064452,
+  "value": 3.41607780262902,
   "source": "PL!G19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS（非 GAAP 稀釋，美元） FY2029",
-  "value": 4.28146160266067,
+  "value": 4.47837005023963,
   "source": "PL!H19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS（非 GAAP 稀釋，美元） FY2030",
-  "value": 5.19379525922976,
+  "value": 5.56352857228956,
   "source": "PL!I19"
  },
  {
   "page": "Snowflake",
   "fig": "表5",
   "label": "EPS（非 GAAP 稀釋，美元） FY2031",
-  "value": 6.08363021254783,
+  "value": 6.58724706832941,
   "source": "PL!J19"
  },
  {
@@ -2460,28 +2551,28 @@
   "page": "Snowflake",
   "fig": "圖6",
   "label": "Product revenue FY2028",
-  "value": 8139.93008180668,
+  "value": 8473.533773684,
   "source": "PL!G31"
  },
  {
   "page": "Snowflake",
   "fig": "圖6",
   "label": "Product revenue FY2029",
-  "value": 10184.6629783426,
+  "value": 10936.1659550301,
   "source": "PL!H31"
  },
  {
   "page": "Snowflake",
   "fig": "圖6",
   "label": "Product revenue FY2030",
-  "value": 12325.1999884102,
+  "value": 13519.8777821823,
   "source": "PL!I31"
  },
  {
   "page": "Snowflake",
   "fig": "圖6",
   "label": "Product revenue FY2031",
-  "value": 14441.0756544584,
+  "value": 16016.0751991835,
   "source": "PL!J31"
  },
  {
@@ -2572,35 +2663,35 @@
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 A FY2028",
-  "value": 8682.168847172,
+  "value": 9028.57735566266,
   "source": "PL!G72"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 A FY2029",
-  "value": 11154.8720066134,
+  "value": 11960.4992845707,
   "source": "PL!H72"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 A FY2030",
-  "value": 13829.5371097228,
+  "value": 15146.3987484051,
   "source": "PL!I72"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 A FY2031",
-  "value": 16570.047256273,
+  "value": 18349.8536455741,
   "source": "PL!J72"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 A FY2032",
-  "value": 19205.4176258205,
+  "value": 21271.8260859269,
   "source": "PL!K72"
  },
  {
@@ -2635,35 +2726,35 @@
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 C FY2028",
-  "value": 8010.84218562447,
+  "value": 8329.73730634678,
   "source": "PL!G122"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 C FY2029",
-  "value": 9577.38571549783,
+  "value": 10266.6138896283,
   "source": "PL!H122"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 C FY2030",
-  "value": 11116.4070212353,
+  "value": 12170.2858059778,
   "source": "PL!I122"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 C FY2031",
-  "value": 12525.1749047554,
+  "value": 13863.8318766207,
   "source": "PL!J122"
  },
  {
   "page": "Snowflake",
   "fig": "圖7",
   "label": "營收 情境 C FY2032",
-  "value": 13696.72877106,
+  "value": 15162.3383263008,
   "source": "PL!K122"
  },
  {
@@ -2747,7 +2838,7 @@
   "page": "Snowflake",
   "fig": "表8",
   "label": "非 GAAP 營業利益率 模型",
-  "value": 0.155252759765752,
+  "value": 0.144957171505141,
   "source": "Recon!B7"
  },
  {
@@ -2775,7 +2866,7 @@
   "page": "Snowflake",
   "fig": "表8",
   "label": "非 GAAP 產品毛利率 模型",
-  "value": 0.745639686301922,
+  "value": 0.73497845329567,
   "source": "Recon!B10"
  },
  {
@@ -2803,7 +2894,7 @@
   "page": "Snowflake",
   "fig": "表8",
   "label": "公司口徑自由現金流率（調整後） 模型",
-  "value": 0.279353502593598,
+  "value": 0.237420938369507,
   "source": "Recon!B11"
  },
  {
@@ -2830,120 +2921,204 @@
  {
   "page": "Snowflake",
   "fig": "表8",
+  "label": "GAAP 營業利益率 FY2028（公司目標：Q4 FY2028 達 GAAP 獲利，以 0 為對照） 模型",
+  "value": -0.101241481859411,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "表8",
+  "label": "GAAP 營業利益率 FY2028（公司目標：Q4 FY2028 達 GAAP 獲利，以 0 為對照） 對照",
+  "value": 0.0,
+  "source": "Recon!C12"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "表8",
+  "label": "GAAP 營業利益率 FY2028（公司目標：Q4 FY2028 達 GAAP 獲利，以 0 為對照） 對照上緣",
+  "value": 0.0,
+  "source": "Recon!D12"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "表8",
+  "label": "GAAP 營業利益率 FY2028（公司目標：Q4 FY2028 達 GAAP 獲利，以 0 為對照） 說明",
+  "value": "公司 2026-12-02 法說會重申 Q4 FY2028 達 GAAP 獲利仍在軌道上（Interested-party）；公司目標是單季、且口徑含利息收入，模型是全年營業利益率的近似，兩者不完全可比。模型沒有照公司目標設假設；Q3 FY27 實績 −13%，一年前 −27%",
+  "source": "Recon!F12"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "表8",
   "label": "非 GAAP 稀釋加權股數（M） 模型",
   "value": 383.0,
-  "source": "Recon!B12"
+  "source": "Recon!B13"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "非 GAAP 稀釋加權股數（M） 對照",
   "value": 383.0,
-  "source": "Recon!C12"
+  "source": "Recon!C13"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "非 GAAP 稀釋加權股數（M） 對照上緣",
   "value": 383.0,
-  "source": "Recon!D12"
+  "source": "Recon!D13"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "非 GAAP 稀釋加權股數（M） 說明",
   "value": "公司 FY2027 指引（Q3 FY27 新聞稿，2026-12-02；括號內為前一版 Q2 FY27 新聞稿 2026-09-02 的指引）：383M（前 380M；含可轉債 if-converted，Q4 指引 391M）；本模型直接採用指引（Interested-party）",
-  "source": "Recon!F12"
+  "source": "Recon!F13"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2027 非 GAAP EPS（US$） 模型",
-  "value": 2.56999439530301,
-  "source": "Recon!B14"
+  "value": 2.43884179766318,
+  "source": "Recon!B15"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2027 非 GAAP EPS（US$） 對照",
   "value": 2.23,
-  "source": "Recon!E14"
+  "source": "Recon!E15"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2027 非 GAAP EPS（US$） 說明",
   "value": "賣方平均 2.23（區間 2.07–2.56；2026-11-12，早於 Q3 FY27 實績，已逾期；Interested-party）",
-  "source": "Recon!F14"
+  "source": "Recon!F15"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2028 營收（US$M） 模型",
-  "value": 8369.73132180668,
-  "source": "Recon!B15"
+  "value": 8703.335013684,
+  "source": "Recon!B16"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2028 營收（US$M） 對照",
   "value": 8160.0,
-  "source": "Recon!E15"
+  "source": "Recon!E16"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2028 營收（US$M） 說明",
   "value": "賣方平均 8,160（頁面摘要欄，早於 Q3 FY27 實績，已逾期；Interested-party）",
-  "source": "Recon!F15"
+  "source": "Recon!F16"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2028 非 GAAP EPS（US$） 模型",
-  "value": 3.39479558064452,
-  "source": "Recon!B16"
+  "value": 3.41607780262902,
+  "source": "Recon!B17"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2028 非 GAAP EPS（US$） 對照",
   "value": 3.06,
-  "source": "Recon!E16"
+  "source": "Recon!E17"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "FY2028 非 GAAP EPS（US$） 說明",
   "value": "賣方平均 3.06（早於 Q3 FY27 實績，已逾期；Interested-party）",
-  "source": "Recon!F16"
+  "source": "Recon!F17"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "賣方平均目標價與本模型加權目標價（US$） 模型",
-  "value": 208.630429400878,
-  "source": "Recon!B17"
+  "value": 225.108190240159,
+  "source": "Recon!B18"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "賣方平均目標價與本模型加權目標價（US$） 對照",
   "value": 434.09,
-  "source": "Recon!E17"
+  "source": "Recon!E18"
  },
  {
   "page": "Snowflake",
   "fig": "表8",
   "label": "賣方平均目標價與本模型加權目標價（US$） 說明",
   "value": "StockAnalysis 51 家平均 434.09、中位 447、區間 280–540（2026-11-12）；MarketBeat 41 家 414.24（2026-11-16 讀取）；共識早於 Q3 FY27 實績與現價日（2026-12-02），已逾期、未更新；本模型加權目標價見左（Interested-party 共識）",
-  "source": "Recon!F17"
+  "source": "Recon!F18"
  },
  {
   "page": "Snowflake",
   "fig": "表 9",
   "label": "核對格數",
-  "value": 105.0,
+  "value": 104.0,
   "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "重點觀察",
+  "label": "對照：相對倍數維持現況（Val!B19）",
+  "value": 217.869801053068,
+  "source": "Val!B19"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "重點觀察",
+  "label": "對照：不乘相對倍數（Val!B20）",
+  "value": 190.407307260105,
+  "source": "Val!B20"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "重點觀察",
+  "label": "對照：同業法除以稀釋股數（Val!B21）",
+  "value": 217.171331361634,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "重點觀察",
+  "label": "g_b28（In!E61）",
+  "value": 0.27,
+  "source": "In!E61"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "Comparable 減 DCF（情境 B）（Val!B63）",
+  "value": 380.92140850747,
+  "source": "Val!B63"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "其中：股票薪酬（Val!B64）",
+  "value": 53.4506882913491,
+  "source": "Val!B64"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "GAAP 營業利益率 FY2028（Recon!B12）",
+  "value": -0.101241481859411,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "命題",
+  "label": "產品營收（US$M）（Recon!B4）",
+  "value": 6282.130765,
+  "source": "Recon!B4"
  }
 ]

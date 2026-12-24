@@ -134,7 +134,7 @@ S.append({"id": "valuation", "title": "估值", "blocks": [
      "rowgen": {"sheet": "Val", "rows": f"{VR['dsum0']}-{VR['dsum0'] + 8}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"],
                 "row_fmt": {str(VR["dsum0"] + 4 + 1): {c: "n3" for c in "BCD"}, str(VR["dsum0"] + 6): {c: "n2" for c in "BCD"}, str(VR["dsum0"] + 7): {c: "n2" for c in "BCD"},
                             str(VR["dsum0"] + 8): {c: "p1" for c in "BCD"}}}},
-    {"type": "table", "caption": "Comparable 主腿（同業中位 P/S × 相對倍數係數 × 目標時點 TTM 營收 ÷ 稀釋股數）與 EPS 對照列", "head": ["項目", "情境 A", "情境 B", "情境 C"],
+    {"type": "table", "caption": "Comparable 主腿（同業中位 P/S × 相對倍數係數 × 目標時點 TTM 營收 ÷ 流通股數）與 EPS 對照列", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['cmp0']}-{VR['c_ntm']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"],
                 "row_fmt": {str(VR["c_" + k]): {c: f for c in "BCD"} for k, f in (("r1", "n1"), ("r2", "n1"), ("wt", "n3"), ("ttm", "n1"), ("ps", "n2"), ("shs", "n3"), ("w1", "n3"), ("e1", "n2"), ("e2", "n2"), ("ntm", "n2"))}}},
     {"type": "table", "collapse": True, "summary": "展開：同業 P/S（逐家）", "head": ["同業", "P/S（倍）"],

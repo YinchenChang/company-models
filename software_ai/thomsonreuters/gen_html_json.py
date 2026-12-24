@@ -67,7 +67,7 @@ cfg = {
      "caption": "長條＝營收（百萬美元，軸以十億計）；折線＝IFRS 營業利益率（右軸）。FY2026E 起為情境 B；FY2024 重編後營業利益未找到，圖自 FY2025 起。"},
     {"type": "table", "caption": "標準損益表（IFRS，持續經營；百萬美元，EPS 為美元）：FY2024A–FY2025A 實績、FY2026E–FY2027E–FY2032E 情境 B", "head": ["項目"] + [f"@PL!{c}{PHDR}" for c in "CDEFGHIJK"],
      "rowgen": {"sheet": "PL", "rows": f"{STR['營收']}-{STR['淨利年增率']}", "cols": ["A"] + list("CDEFGHIJK"), "fmts": [""] + ["n0"] * 9,
-                "row_fmt": {**{str(STR[n]): {c: "p1" for c in "CDEFGHIJK"} for n in ("營收年增率", "毛利率", "營業利益率", "淨利率", "淨利年增率")}, str(STR["EPS（GAAP 稀釋，美元）"]): {c: "n2" for c in "CDEFGHIJK"}}}},
+                "row_fmt": {**{str(STR[n]): {c: "p1" for c in "CDEFGHIJK"} for n in ("營收年增率", "毛利率", "營業利益率", "淨利率", "淨利年增率")}, str(STR["EPS（IFRS，非 US GAAP；稀釋，美元）"]): {c: "n2" for c in "CDEFGHIJK"}}}},
     {"type": "note", "parts": [f"@PL!A{STR['淨利年增率']+1}"]},
     {"type": "theme", "title": "FCFF：情境 A／B／C（十億美元）", "x": f"@PL!F{PHDR}:K{PHDR}", "fmt": "n0", "stack": False, "pad": 1.2,
      "bars": [{"name": ["情境 ", s, "：FCFF"], "y": f"@PL!F{PR[s]['fcff']}:K{PR[s]['fcff']}", "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#3b3838"), ("C", "#d9a08f"))],

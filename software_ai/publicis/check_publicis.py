@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publicis 個股模型 v0.1 專屬核對：
+"""Publicis 個股模型 v0.2 專屬核對：
 1. 無錯誤值（#… 或 Err:）。
 2. 成品值＝程式值：(a) tools/textdb/engine.py 照活頁簿公式文字由 repo 程式整本重算，逐格對照 LibreOffice 存下的值（相對誤差 ≤ 1e-9）；
    (b) 本檔以 data/inputs/in.csv 與成品 In 頁基準欄，獨立重算關鍵數字（股權成本、WACC、評價股數、淨現金、同業中位 P/S、Comparable 每股、
@@ -81,7 +81,7 @@ near(Seg.cell(SR["B"]["rev"], 5).value, core26, 1e-9, "情境 B FY2026 核心淨
 comp = []
 for j, col in enumerate((3, 4, 5)):
     ttm = V.cell(VR["ttm_rev"], col).value
-    cv = (ttm * psm * E["cm_adj"] - E["nci"]) / sh
+    cv = ttm * psm * E["cm_adj"] / E["sh_basic"]
     near(V.cell(VR["comp12"], col).value, cv, 1e-9, f"Comparable 每股（情境 {'ABC'[j]}）")
     comp.append(cv)
     # DCF 情境目標價＝(EV＋淨現金)/股數×(1+ke)−股利

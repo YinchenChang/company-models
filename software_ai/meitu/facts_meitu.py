@@ -160,6 +160,9 @@ SINGLE_BASE = {
   "ai_pen": ("付費用戶中使用 AI 功能的比例（2Q26）", 0.46, "比例", "2Q26", "公司稱逾 46%", DOC["EM"], "Interested-party", "管理層自揭 KPI 經媒體轉述"),
   "ai_pts": ("AI 算力點消耗增長（1H26 累計）", 1.13, "比例", "1H26", "1Q26、2Q26 各季增逾 46%", DOC["1H26"], "Interested-party", "管理層自揭 KPI"),
   "own_model": ("自研模型生成占比", 0.96, "比例", "1H26", "逾 96% 輸出由自研模型生成；第三方 API 成本約為影像與設計收入的中個位數百分比", DOC["1H26"], "Interested-party", "管理層自揭"),
+  "q3_g": ("影像與設計產品收入年增（3Q26）", 0.282, "比例", "3Q26", "收入約 10 億人民幣；投資者日披露", "https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml", "Interested-party", "管理層自揭 KPI 經媒體轉述"),
+  "q3_subs": ("付費訂閱用戶合計", 19.83, "百萬", "2026-09-30", "單季增加 1.39 百萬", "https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml", "Interested-party", "管理層自揭 KPI 經媒體轉述"),
+  "q3_subp": ("付費訂閱用戶：生產力應用", 2.39, "百萬", "2026-09-30", "年增 18.3%", "https://technode.com/2026/10/26/meitus-paying-subscribers-approach-20-million-as-ai-productivity-revenue-expands/ ；https://stock.10jqka.com.cn/20261027/c681141535.shtml", "Interested-party", "管理層自揭 KPI 經媒體轉述"),
   "vip_share": ("VIP 訂閱收入占總收入", 0.799, "比例", "1H26", "1H25 74.5%", DOC["EM"], "Interested-party", "媒體轉述公司資料"),
   "comp25": ("算力、頻寬、儲存與 API 成本 FY2025", 414.9, "百萬人民幣", "FY2025", "FY2024 336.6；其中雲端算力 231.6（年增 16.4%，近半用於推論）；第三方 API 成本約為銷售成本的中個位數百分比", DOC["FY25"], "Verified", ""),
   "gm": ("毛利率", 0.715, "比例", "1H26", "1H25 75.3%；FY2025 73.6%（FY2024 76.0%）；公司稱廣告占比下降與算力、API 成本上升", DOC["1H26"], "Verified", ""),
@@ -181,7 +184,7 @@ NOTFOUND = ["2026-11 月底流通股數（只取得 2026-10 月報表轉載；11
             "生活場景與生產力應用各自的收入（只有 ARPPU 相對倍數與 AI 生產力應用 ARR）",
             "海外收入金額與占比（只有用戶與付費用戶增速）",
             "1H26 折舊攤銷（中期公告未單列）",
-            "3Q26 經營數據（公司不出季報）",
+            "3Q26 完整損益（公司不出季報；只有投資者日披露的影像與設計年增與付費用戶，未讀到原始簡報）",
             "財報後（2026-10 之後）賣方共識更新",
             "免費大模型工具（豆包、通義、即夢）對美圖付費轉換或流失的量化證據"]
 

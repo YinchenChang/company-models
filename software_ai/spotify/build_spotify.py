@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spotify Technology（NYSE SPOT）個股模型 v0.1：命題（Premium 訂閱數與提價能否持續、毛利率能否擴張；AI 生成音樂壓低版稅占比或稀釋平台內容）
+"""Spotify Technology（NYSE SPOT）個股模型 v0.2：命題（Premium 訂閱數與提價能否持續、毛利率能否擴張；AI 生成音樂壓低版稅占比或稀釋平台內容）
 ＋營收分部（Premium＝訂閱數 × ARPU；Ad-Supported＝廣告 MAU × 廣告 ARPU）＋版稅結構（音樂版稅＋其他營收成本）→ 損益 → DCF／P/S 主腿 → 目標價（美元，每股）。
 
 用法：
@@ -18,14 +18,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_spotify as FN  # noqa: E402
 
-VER = "0.1"
+VER = "0.2"
 PXDATE = FN.PXDATE
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
 DATADATE = datetime.date(2026, 12, 21)
 BUILDDATE = datetime.date(2026, 12, 21)
 FYE26 = datetime.date(2026, 12, 31)
-VDATE = os.environ.get("VDATE", "20261221")
+VDATE = os.environ.get("VDATE", "20261224")
 
 args = sys.argv[1:]
 OUT = args[0]
@@ -121,8 +121,8 @@ sec("B. 營收：Premium＝訂閱數 × ARPU；Ad-Supported＝廣告 MAU × 廣�
 inp("h_q4", "Q4'26 分部營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整", "%", -0.03, 0.0, 0.03, "Assumed", "規則：第四季＝最新季 x 上年同期季節性（不外推改善或惡化）；公司 Q4 營收指引約 5,200（Interested-party，Recon 頁對照）", "", "0.0%")
 inp("h_subs", "Q4'26 Premium 訂閱淨增相對 Q4'25 淨增（9 百萬）的調整", "%", -0.3, 0.0, 0.3, "Assumed", "規則：第四季淨增＝上年同期淨增；公司指引 Q4 約 +10 百萬（Interested-party）", "只影響 FY2026E 期末訂閱數與 ARPU 拆法，不影響 FY2026E 營收", "0%")
 for k_, lab_, l27, b27, h27, l32, b32, h32, s_ in (
-        ("sg", "Premium 訂閱數年增", 0.05, 0.075, 0.09, 0.02, 0.04, 0.06, "期末訂閱數 2024 +11.4%、2025 +10.3%、FY2026E +8.6%（Seg 頁）；新興市場占比上升"),
-        ("ag", "Premium ARPU 年增（歐元，固定匯率）", 0.02, 0.05, 0.07, 0.01, 0.03, 0.05, "Q3'26 ARPU 4.95 歐元、年增 9.3%（固定匯率 7.5%），公司稱主因提價、部分被產品與市場組合抵銷（Interested-party）"),
+        ("sg", "Premium 訂閱數年增", 0.05, 0.085, 0.09, 0.02, 0.05, 0.07, "公司 2030 目標（投資人日 2026-05-21）：營收年複合成長 mid-teens、營業利益率高於 20%、毛利率 35%–40%（Interested-party，固定匯率）；v0.2 基準取原值與目標之間的折衷，高案＝目標達成。期末訂閱數 2024 +11.4%、2025 +10.3%、FY2026E +8.6%（Seg 頁）；新興市場占比上升"),
+        ("ag", "Premium ARPU 年增（歐元，固定匯率）", 0.02, 0.06, 0.07, 0.01, 0.035, 0.055, "公司 2030 目標（投資人日 2026-05-21）：營收年複合成長 mid-teens、營業利益率高於 20%、毛利率 35%–40%（Interested-party，固定匯率）；v0.2 基準取原值與目標之間的折衷，高案＝目標達成。Q3'26 ARPU 4.95 歐元、年增 9.3%（固定匯率 7.5%），公司稱主因提價、部分被產品與市場組合抵銷（Interested-party）"),
         ("am", "廣告 MAU 年增", 0.05, 0.08, 0.11, 0.02, 0.04, 0.06, "期末廣告 MAU 2025 +12.0%、FY2026E 約 +11%（Seg 頁）")):
     inp(f"{k_}27", f"{lab_} FY2027（情境侵蝕前）", "%", l27, b27, h27, "Assumed", s_, "FY2027 起線性走到 FY2032 值", "0.0%")
     inp(f"{k_}32", f"{lab_} FY2032（FY2027 起線性；情境侵蝕前）", "%", l32, b32, h32, "Assumed", "無證據；滲透率上升後成長收斂", "", "0.0%")
@@ -150,10 +150,15 @@ inp("oc_d27", "其他營收成本占營收（播客、有聲書、影音內容�
 inp("oc_d32", "其他營收成本占營收 FY2032 相對 FY2026E 的變動（百分點；FY2027 起線性）", "%", -0.019, -0.004, 0.011, "Assumed", "無證據；交付成本規模化、內容成本隨影音擴張", "", "0.0%")
 inp("opx_q4", "Q4'26 營業費用相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整", "%", -0.05, 0.0, 0.05, "Assumed", "Q4'25 含社會負擔 −50（股價下跌），Q4'26 指引含 6（Interested-party）", "另加裁員費用（restr）", "0.0%")
 inp("restr", "Q4'26 裁員費用（約 400 人；公司估 40–45 百萬歐元）", "百萬歐元", 40, sg("restr")[1], 45, "Interested-party", sg("restr")[5] + "：" + sg("restr")[4], "一次性，只進 Q4'26 營業費用", "#,##0.0")
-inp("opx32", "營業費用占營收 FY2032（研發＋行銷＋管理；由 FY2026E 線性）", "%", 0.145, 0.165, 0.19, "Assumed", "FY2023 29.0%、FY2024 21.4%、FY2025 19.2%、9M'26 18.8%（Hist、Q 頁）；2026 年雲端與 AI 支出推高（Interested-party）；2026-12 裁員約 5%", "", "0.0%")
+inp("opx32", "營業費用占營收 FY2032（研發＋行銷＋管理；由 FY2026E 線性）", "%", 0.13, 0.15, 0.19, "Assumed", "公司 2030 目標（投資人日 2026-05-21）：營收年複合成長 mid-teens、營業利益率高於 20%、毛利率 35%–40%（Interested-party，固定匯率）；v0.2 基準取原值與目標之間的折衷，高案＝目標達成。FY2023 29.0%、FY2024 21.4%、FY2025 19.2%、9M'26 18.8%（Hist、Q 頁）；2026 年雲端與 AI 支出推高（Interested-party）；2026-12 裁員約 5%", "", "0.0%")
 inp("sbc_pct", "股份基礎薪酬占營收（近四季；營業利益已含）", "%", None, f"=Q!N{Qr['sbc']}/Q!N{Qr['rev']}", None, "Derived", "Q 頁近四季", "低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數", "0.00%")
 inp("da_pct", "折舊攤銷占營收（物業設備、使用權資產、無形資產；Q1'26–Q3'26）", "%", None, f"=Q!M{Qr['da']}/Q!M{Qr['rev']}", None, "Derived", "Q 頁前三季", "持平", "0.00%")
 inp("cx_pct", "資本支出占營收（FY2027 起）", "%", 0.002, 0.003, 0.006, "Assumed", "FY2025 0.35%、Q1'26–Q3'26 0.22%（Q 頁）；輕資產（雲端租用）", "", "0.0%")
+
+inp("lease_pct", "新增租賃占營收（以近四季租賃本金付款推估，維持使用權資產不縮水所需）", "%", None, f"=Q!N{Qr['lease']}/Q!N{Qr['rev']}", None, "Derived", "Q 頁近四季", "折舊攤銷加回時含使用權資產折舊，原本沒有扣新增租賃，v0.2 補扣；既有租賃負債已在股權橋扣除，終值用稅後營業利益計、不含折舊加回，所以不再扣利息", "0.00%")
+inp("tg_g", "公司 2030 目標：營收年複合成長（mid-teens，以 15% 表示）", "%", None, 0.15, None, "Interested-party", FN.SINGLE["tg_g"][5], "固定匯率；起算年公司沒寫，本檔以 FY2025 起算。只作對照", "0%")
+inp("tg_om", "公司 2030 目標：營業利益率（高於）", "%", None, 0.20, None, "Interested-party", FN.SINGLE["tg_om"][5], "只作對照", "0%")
+inp("tg_gm", "公司 2030 目標：毛利率（35%–40% 的下緣）", "%", None, 0.35, None, "Interested-party", FN.SINGLE["tg_gm"][5], "只作對照", "0%")
 
 sec("E. 損益與現金流（比率參數基準＝持平於最近實績；G2 第 3 條）")
 inp("y_cash", "現金與短期投資收益率（EPS 用）", "%", 0.015, 0.023, 0.03, "Assumed", "利息收入 Q3'26 56 x 4 ÷ 現金與短期投資 9,888 ≈ 2.3%（期中報告附註 4）", "只進 EPS，不進 FCFF", "0.0%")
@@ -177,10 +182,10 @@ inp("rm_psgh", "相對倍數 PSG 歷史中位（未乘成長比）", "倍", None
 for k_, lab_ in (("pfg_nflx", "Netflix FY2027E（曆年）"), ("pfg_dis27", "Disney FY2027E（10 月制）"), ("pfg_dis28", "Disney FY2028E（10 月制）"), ("pfg_googl", "Alphabet FY2027E（曆年）"), ("pfg_meta", "Meta FY2027E（曆年）")):
     inp(k_, f"同業前瞻營收年增（共識）：{lab_}", "%", None, sg(k_)[1], None, "Interested-party", sg(k_)[5] + "：" + sg(k_)[4], "賣方預估；只用於下列同業中位前瞻年增", "0.0%")
 _pf = sorted([sg("pfg_nflx")[1], 0.75 * sg("pfg_dis27")[1] + 0.25 * sg("pfg_dis28")[1], sg("pfg_googl")[1], sg("pfg_meta")[1]])
-inp("rm_pg", "同業中位前瞻營收年增（曆年 2027；Disney 依重疊月數 9／12 x FY2027E＋3／12 x FY2028E；只用於前瞻版相對倍數）", "%", None,
+inp("rm_pg", "同業中位前瞻營收年增（曆年 2027；Disney 依重疊月數 9／12 x FY2027E＋3／12 x FY2028E；相對倍數成長比的分母）", "%", None,
     "=MEDIAN(@pfg_nflx@,9/12*@pfg_dis27@+3/12*@pfg_dis28@,@pfg_googl@,@pfg_meta@)", None, "Derived",
     "上列 StockAnalysis forecast 頁共識；分子＝本公司模型情境 B FY2027E 營收年增（歐元），同為曆年 2027",
-    f"資料庫（基準）用 TTM：本公司 {RMG['growth_ratio']['company_g']:.1%}（美元換算序列）÷ 同業中位 {RMG['growth_ratio']['peer_median_g']:.1%}", "0.0%")
+    f"資料庫（近四季版，敏感度）用 TTM：本公司 {RMG['growth_ratio']['company_g']:.1%}（美元換算序列）÷ 同業中位 {RMG['growth_ratio']['peer_median_g']:.1%}", "0.0%")
 inp("rm_geo_in", "相對倍數資料庫 geo_base（PS 讀數與 PSG 讀數幾何平均；PSG 成長比＝本公司 ÷ 同業 TTM 營收年增，分子分母同口徑）", "倍", None, RMG["geo_base"], None, "Derived",
     "software_ai/data/relmult_hist/out/spotify.json：geo_base（relmult_hist 同口徑讀數）", "", "0.000")
 import math as _m, statistics as _st
@@ -191,11 +196,13 @@ RM_PROF = dict(n_ps=len(_pw_ps), n_psg=len(_pw_psg), ps=_st.median(_pw_ps), psg=
 RM_PROF["geo"] = _m.sqrt(RM_PROF["ps"] * RM_PROF["psg"])
 inp("rm_prof", f"獲利期窗口相對倍數（只取 {_PW[:7]} 以後 {RM_PROF['n_ps']} 季：PS 讀數 {RM_PROF['ps']:.3f} 與 PSG 讀數 {RM_PROF['psg']:.3f} 幾何平均；只當敏感度）", "倍", None, RM_PROF["geo"], None, "Derived",
     "software_ai/data/relmult_hist/out/spotify.json 的 ps_series、psg_series（q ≥ 2024-03-31）中位數；PSG 讀數乘資料庫 TTM 成長比", "2024 年起轉為穩定獲利；有效點 11 季（少於資料庫規格的 12 點），只當敏感度", "0.000")
-inp("rel_fwd", "前瞻版相對倍數（PS 讀數與前瞻 PSG 讀數幾何平均；前瞻成長比＝模型情境 B FY2027E 營收年增 ÷ 同業中位前瞻年增；只當敏感度）", "倍", None, f"=SQRT(@rm_ps@*@rm_psgh@*(PL!G{{REVB}}/PL!F{{REVB}}-1)/@rm_pg@)", None, "Derived",
+inp("rel_fwd", "前瞻版相對倍數（PS 讀數與前瞻 PSG 讀數幾何平均；前瞻成長比＝模型情境 B FY2027E 營收年增 ÷ 同業中位前瞻年增；本版基準）", "倍", None, f"=SQRT(@rm_ps@*@rm_psgh@*(PL!G{{REVB}}/PL!F{{REVB}}-1)/@rm_pg@)", None, "Derived",
     "同上 psg_stats.median 乘本版前瞻成長比", "", "0.000")
-inp("rel_sw", "相對倍數讀法（0＝資料庫 geo_base，基準；1＝前瞻版，敏感度高案）", "0／1", None, 0, 1, "Assumed", "工作單：PSG／相對倍數一律以 relmult_hist 同口徑讀數為基準，前瞻版只當敏感度", "", "0")
-inp("rel_adj", "同業倍數相對調整：相對倍數（基準＝資料庫 geo_base；rel_sw＝1 時改用前瞻版）", "倍", RMG["sens"]["low"], "=IF(@rel_sw@=1,@rel_fwd@,@rm_geo_in@)", RMG["sens"]["high"], "Derived",
-    "software_ai/data/relmult_hist/out/spotify.json；規格 docs/plan/歷史相對倍數_PS與PSG.md（README 決策紀錄）", "低／高＝資料庫 sens.low／sens.high", "0.000")
+inp("rm_min", "本公司近 20 季相對 P/S 最低值（相對倍數下限）", "倍", None, RMG["ps_stats"]["min"], None, "Derived", "software_ai/data/relmult_hist/out/spotify.json：ps_stats.min", "", "0.000")
+inp("rm_max", "本公司近 20 季相對 P/S 最高值（相對倍數上限）", "倍", None, RMG["ps_stats"]["max"], None, "Derived", "software_ai/data/relmult_hist/out/spotify.json：ps_stats.max", "", "0.000")
+inp("rel_sw", "相對倍數讀法（1＝前瞻成長比，基準；0＝近四季成長比，資料庫 geo_base）", "0／1", 0, 1, None, "Assumed", "歷史相對倍數規格第 5 節：成長比先用未來 12 個月、兩邊同期，且與 DCF 用同一個自家成長率；與 Netflix 一致", "v0.1 用近四季成長比（0），改列敏感度", "0")
+inp("rel_adj", "同業倍數相對調整：相對倍數（成長比用模型 FY2027E 年增 ÷ 同業共識 FY2027 年增；限制在自家近 20 季相對 P/S 範圍）", "倍", max(RMG["sens"]["low"], RMG["ps_stats"]["min"]), "=MAX(@rm_min@,MIN(@rm_max@,IF(@rel_sw@=1,@rel_fwd@,@rm_geo_in@)))", min(RMG["sens"]["high"], RMG["ps_stats"]["max"]), "Derived",
+    "software_ai/data/relmult_hist/out/spotify.json；規格 docs/plan/歷史相對倍數_PS與PSG.md 第 5 節", "低／高＝資料庫 sens.low／sens.high，超出自家歷史範圍時截到範圍內", "0.000")
 _dbm = PSP["db_last_quarter"]["median"]
 _pb = PSP["peer_median_ps"]
 inp("ps_med_in", f"同業 P/S＝{PXD} 現價中位（低案：資料庫最近一季中位）", "倍", _pb, _pb, _dbm, "Derived", PSP["source"] + "；Val 同業表 P/S 欄之中位數", f"G7：主腿同業中位 P/S 取 {PXD} 現價口徑；高案改取資料庫最近一季中位 {_dbm:.2f}（季末日 {PSP['db_last_quarter']['q']}）", "0.00")
@@ -216,7 +223,7 @@ inp("cons_eps27", "市場共識 FY2027 EPS（歐元）", "歐元", None, sg("con
 
 NAMES_SCN = {"adg27_A", "adg27_B", "adg27_C", "adg32_A", "adg32_B", "adg32_C", "erm_A", "erm_B", "erm_C", "era_A", "era_B", "era_C", "drr_A", "drr_B", "drr_C", "tpw_A", "tpw_B", "tpw_C"}
 SENS_SKIP = set()
-SENS_NOMODEL = {"cons_tp", "cons_rev26", "cons_rev27", "cons_oi26", "cons_eps27", "g_q4rev", "g_q4gm", "g_q4oi", "g_q4subs", "rm_ps", "rm_psgh", "rm_geo_in", "rel_fwd", "beta_raw", "rf_us", "rm_prof", "roy_usd"}
+SENS_NOMODEL = {"cons_tp", "cons_rev26", "cons_rev27", "cons_oi26", "cons_eps27", "g_q4rev", "g_q4gm", "g_q4oi", "g_q4subs", "rm_ps", "rm_psgh", "rm_geo_in", "rel_fwd", "beta_raw", "rf_us", "rm_prof", "roy_usd", "rm_min", "rm_max", "tg_g", "tg_om", "tg_gm"}
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未預設投資觀點。", BOLD)
 put(IN, "A2", "事實來源：facts_spotify.py（寫出 data/facts_spotify.csv）、data/research_spotify.md。金額百萬歐元（IFRS），會計年度＝曆年；每股價值以現價日 EURUSD 換成美元。Tokenomics：不適用（見 README）。", None)
@@ -706,7 +713,7 @@ PL.column_dimensions["A"].width = 66
 # =====================================================================================
 DC = S["DCF"]
 put(DC, "A1", "DCF — 無槓桿自由現金流（FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；股份薪酬已計為費用、不加回；虧損年度不認列稅盾；百萬歐元）", BOLD)
-put(DC, "A2", "金額百萬歐元。期中折現；FY2026 只計評價日（2026-09-30）之後的第四季 stub（Q 頁 O 欄：營業利益、折舊攤銷、資本支出）。IFRS 16 下租賃本金付款不在 FCFF 內，股權橋另扣租賃負債。NOPAT＝EBIT − MAX(0, EBIT) x 稅率（DCF 規格 v1.1）。收支關卡取全年 FCFF。", None)
+put(DC, "A2", "金額百萬歐元。期中折現；FY2026 只計評價日（2026-09-30）之後的第四季 stub（Q 頁 O 欄：營業利益、折舊攤銷、資本支出）。IFRS 16 下租賃本金付款不在 FCFF 內：既有租賃負債在股權橋扣除，未來新增租賃以近四季本金付款占營收比推估、併入資本支出列扣除。NOPAT＝EBIT − MAX(0, EBIT) x 稅率（DCF 規格 v1.1）。收支關卡取全年 FCFF。", None)
 put(DC, "A4", "項目", BOLD, HDR); put(DC, "B4", "單位", BOLD, HDR)
 for j, y in enumerate(YRS):
     put(DC, f"{CL[j]}4", y, BOLD, HDR)
@@ -729,7 +736,7 @@ for s in "ABC":
     row += 1
     rows = {}
     for k, lab in (("oi", "EBIT（營業利益；股份薪酬計為費用；不含財務收入）"), ("nopat", "NOPAT＝EBIT − MAX(0, EBIT) × 稅率（虧損年度不認列稅盾）"), ("da", "＋折舊攤銷"),
-                   ("cx", "− 資本支出"), ("wc", "− 營運資金增加（負＝流入）"), ("fcff", "FCFF"),
+                   ("cx", "− 資本支出與新增租賃（租賃本金付款推估）"), ("wc", "− 營運資金增加（負＝流入）"), ("fcff", "FCFF"),
                    ("stub", "FY2026 第四季 stub FCFF（Q4 EBIT 稅後 ＋ 折舊攤銷 − Q4 資本支出）"), ("pv", "FCFF 現值（FY2026 取 stub）"), ("int", "稅後利息（只算租賃負債 x 稅前負債成本 x (1 − 稅率)；未計現金利息收入，故偏保守）"),
                    ("div", "股利（Spotify 不發股利＝每股股利 x 流通股數 ÷ 匯率）"), ("gap", "收支差：FCFF − 稅後利息 − 股利")):
         rows[k] = row
@@ -742,11 +749,11 @@ for s in "ABC":
         put(DC, f"{c}{rows['oi']}", f"=PL!{c}{R['ebit']}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['nopat']}", f"={c}{rows['oi']}-MAX(0,{c}{rows['oi']})*{I('tax')}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['da']}", f"=PL!{c}{R['da']}", None, None, "#,##0.0")
-        put(DC, f"{c}{rows['cx']}", f"=PL!{c}{R['capex']}", None, None, "#,##0.0")
+        put(DC, f"{c}{rows['cx']}", f"=PL!{c}{R['capex']}+{I('lease_pct')}*PL!{c}{R['rev']}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['wc']}", f"=(PL!{c}{R['rev']}-PL!{p}{R['rev']})*{I('wc_k')}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['fcff']}", f"={c}{rows['nopat']}+{c}{rows['da']}-{c}{rows['cx']}-{c}{rows['wc']}", None, None, "#,##0.0")
         if j == 3:
-            put(DC, f"{c}{rows['stub']}", f"=Q!O{QROW['oi']}-MAX(0,Q!O{QROW['oi']})*{I('tax')}+Q!O{QROW['da']}-Q!O{QROW['capex']}", None, None, "#,##0.0")
+            put(DC, f"{c}{rows['stub']}", f"=Q!O{QROW['oi']}-MAX(0,Q!O{QROW['oi']})*{I('tax')}+Q!O{QROW['da']}-Q!O{QROW['capex']}-{I('lease_pct')}*Q!O{QROW['rev']}", None, None, "#,##0.0")
             put(DC, f"{c}{rows['pv']}", f"={c}{rows['stub']}*{c}$7", None, None, "#,##0.0")
         else:
             put(DC, f"{c}{rows['pv']}", f"={c}{rows['fcff']}*{c}$7", None, None, "#,##0.0")
@@ -785,7 +792,7 @@ VR = {}
 FXI = I("fx")
 put(V, "A1", "Val — 目標價（股價基準日＋12 個月；美元／股）＝DCF（情境加權）x 權重 ＋ Comparable（同業中位 P/S x 相對倍數 x TTM 營收，情境加權）x 權重", BOLD)
 put(V, "A2", "DCF 為標準 FCFF 版（個股DCF標準規格 v1.1.4），歐元現金流，評價日 2026-09-30，推到目標時點；股權橋＝EV＋現金及短期投資＋長期投資（騰訊音樂股權等）− 租賃負債，每股歐元以現價日 EURUSD 換成美元（不預測匯率）。"
-         "Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），除以評價日股數（不加淨現金），同樣換成美元。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
+         "Comparable 主腿（G6）以同業中位 P/S 乘相對倍數乘目標時點 TTM 營收（FY2026E 與 FY2027E 依已過天數加權），除以流通股數（基本；不加淨現金），同樣換成美元。五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。", None)
 r = 4
 put(V, f"A{r}", "0.3 結論", BOLD); r += 1
 for j, h in enumerate(["項目", "數值", "對照", "對照", "說明"]):
@@ -813,8 +820,8 @@ for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", "0.0 Comparable 主腿：同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 股數（G6，與 PS／PSG 相對值同口徑）", BOLD); r += 1
-for k, lab in (("ps_med", f"同業中位 P/S（{PXD} 現價口徑，取 In 頁；Val 同業表逐家列出、資料日早於現價日者標逾期）"), ("ps_x", "主腿倍數＝同業中位 P/S x 相對倍數（資料庫 geo_base：歷史 PS 與 PSG 讀數幾何平均）"),
-               ("ttm_el", "目標日在 FY2027 內已過比例（TTM＝比例 x FY2027E ＋ (1 − 比例) x FY2026E）"), ("rel", "相對倍數（資料庫 geo_base，Derived；rel_sw＝1 改前瞻版）")):
+for k, lab in (("ps_med", f"同業中位 P/S（{PXD} 現價口徑，取 In 頁；Val 同業表逐家列出、資料日早於現價日者標逾期）"), ("ps_x", "主腿倍數＝同業中位 P/S x 相對倍數（歷史 PS 與 PSG 讀數幾何平均，成長比用前瞻）"),
+               ("ttm_el", "目標日在 FY2027 內已過比例（TTM＝比例 x FY2027E ＋ (1 − 比例) x FY2026E）"), ("rel", "相對倍數（前瞻成長比，Derived；rel_sw＝0 改近四季版 geo_base）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 VR["sh"] = r
 for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
@@ -913,7 +920,7 @@ for s in "ABC":
     put(V, f"{c}{VR['dcf12']}", f"={c}{VR['shvf']}*(1+$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
     put(V, f"{c}{VR['ttm_t']}", f"=$B${VR['ttm_el']}*PL!{CL[4]}{R['rev']}+(1-$B${VR['ttm_el']})*PL!{CL[3]}{R['rev']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['ps_eq']}", f"=$B${VR['ps_x']}*{c}{VR['ttm_t']}", None, None, "#,##0")
-    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}/{I('sh_val')}*{FXI}", None, None, "0.00")
+    put(V, f"{c}{VR['ps_ps']}", f"={c}{VR['ps_eq']}/{I('sh_out')}*{FXI}", None, None, "0.00")
     put(V, f"B{VR['t_' + s]}", f"={I('w_dcf')}*{c}{VR['dcf12']}+(1-{I('w_dcf')})*{c}{VR['ps_ps']}", None, None, "0.00")
     put(V, f"B{VR['gate_' + s]}", f"=CF!{c}{CFR['gate']}", None, None, "#,##0.0")
     put(V, f"{c}{VR['ai_B']}", f"=PL!{CL[9]}{R['ai_net']}", None, None, "#,##0.0")
@@ -949,7 +956,7 @@ put(V, f"B{VR['val_rating']}", f'=IF(B{VR["up"]}>0.5,"強力買進",IF(B{VR["up"
 put(V, f"B{VR['gate_val']}", f"=B{VR['gate_B']}", None, None, "#,##0.0")
 put(V, f"B{VR['gate_chk']}", f'=IF(B{VR["gate_val"]}<0,"不通過","通過")')
 put(V, f"B{VR['rec']}", f'=IF(AND(B{VR["gate_val"]}<0,OR(B{VR["val_rating"]}="買進",B{VR["val_rating"]}="強力買進")),"收支不足",B{VR["val_rating"]})')
-notes = {"tpdcf": "三情境 DCF 推到目標時點（無股利），依權重 25／50／25 加權", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 評價日股數 x EURUSD；情境加權（G6 主腿）",
+notes = {"tpdcf": "三情境 DCF 推到目標時點（無股利），依權重 25／50／25 加權", "tpcomp": "同業中位 P/S x 相對倍數 x 目標時點 TTM 營收 ÷ 流通股數（基本）x EURUSD；情境加權（G6 主腿）",
          "tp": "DCF 與 Comparable 依 In 頁權重加權", "px": f"SPOT {PXD} 收盤（Yahoo Finance 日線，單一來源）", "cons": "StockAnalysis（頁面更新 2026-11-09）：41 位分析師平均；只作對照",
          "up": "", "upc": "", "tier": "五級固定規則", "val_rating": "僅依上檔空間級距", "gate_val": "同 CF 頁收支關卡 B（FY2026–FY2030 FCFF − 稅後利息 − 股利，百萬歐元）", "gate_chk": "合計小於 0＝不通過；先看收支再看估值（原則第 63 條）", "rec": "收支關卡不通過且估值評等為買進或強力買進時為收支不足（原則第 63 條）；其餘＝估值評等"}
 labs = {"tpdcf": "DCF 目標價（情境加權）", "tpcomp": "Comparable 目標價（P/S 主腿，情境加權）", "tp": "目標價（DCF 與 Comparable 加權）", "px": f"現價（{PXD} 收盤）", "cons": "市場共識目標價（對照）",
@@ -991,7 +998,7 @@ put(RV, f"B{RVR['ev1']}", "=" + ev_expr("1"), None, None, "#,##0")
 put(RV, f"B{RVR['m1']}", f"=(B{RVR['evr']}-B{RVR['ev0']})/(B{RVR['ev1']}-B{RVR['ev0']})", None, None, "0.0%")
 put(RV, f"B{RVR['m0']}", "=AVERAGE(" + ",".join(f"PL!{c}{RBd['ebit']}/PL!{c}{RBd['rev']}" for c in yrs_c) + ")", None, None, "0.0%")
 put(RV, f"B{RVR['sps']}", f"=B{RVR['px']}/Val!C{VR['ps_ps']}", None, None, "0.00")
-put(RV, f"B{RVR['smul']}", f"=B{RVR['eqt']}/(Val!C{VR['ttm_t']}*{FXI})", None, None, "0.00")
+put(RV, f"B{RVR['smul']}", f"={I('px')}*{I('sh_out')}/(Val!C{VR['ttm_t']}*{FXI})", None, None, "0.00")
 put(RV, f"B{RVR['smod']}", f"=Val!B{VR['ps_x']}", None, None, "0.00")
 put(RV, f"B{RVR['rv0']}", f"=PL!{CL[5]}{RBd['rev']}", None, None, "#,##0")
 put(RV, f"B{RVR['w0']}", f"=Val!B{VR['wacc']}", None, None, "0.00%")
@@ -1044,6 +1051,20 @@ def e(x): return ("e", x)
 
 
 T0 = lambda ref, f: e(f'TEXT({ref},"{f}")')
+RCR["t30"] = r
+put(RC_, f"A{r}", "公司 2030 目標（投資人日 2026-05-21，Interested-party）vs 模型 FY2030E", BOLD)
+for c_, h_ in zip("BCDEF", ("情境 A", "情境 B", "情境 C", "公司目標", "說明")):
+    put(RC_, f"{c_}{r}", h_, BOLD)
+r += 1
+for k, lab, fn_, tk_, note, fm in (("t30g", "營收年複合成長 FY2025–FY2030E", lambda R_: f"=(PL!{CL[7]}{R_['rev']}/PL!{CL[2]}{R_['rev']})^(1/5)-1", "tg_g", "公司說 mid-teens，以 15% 表示；公司口徑為固定匯率，模型不預測匯率", "0.0%"),
+                                   ("t30m", "營業利益率 FY2030E", lambda R_: f"=PL!{CL[7]}{R_['om']}", "tg_om", "公司目標為高於 20%", "0.0%"),
+                                   ("t30gm", "毛利率 FY2030E", lambda R_: f"=PL!{CL[7]}{R_['gm']}", "tg_gm", "公司目標 35%–40%，列下緣", "0.0%")):
+    RCR[k] = r
+    put(RC_, f"A{r}", lab)
+    for s_, c_ in zip("ABC", "BCD"): put(RC_, f"{c_}{r}", fn_(PR[s_]), None, None, fm)
+    put(RC_, f"E{r}", f"={I(tk_)}", None, None, fm); put(RC_, f"F{r}", note)
+    r += 1
+r += 1
 RCR["arm"] = r
 put(RC_, f"A{r}", "推得 Premium ARPU（歐元／月）vs 公司揭露 ARPU（Q1'26–Q3'26，同為重編後口徑）", BOLD)
 for c_, h_ in zip("CDEF", ("推得 ARPU（Derived，期初期末平均訂閱數）", "公司揭露 ARPU（Verified，日平均訂閱數）", "差距", "說明")):
@@ -1092,7 +1113,7 @@ put(RC_, f"A{r}", "DCF 目標價（股票薪酬加回，情境加權）"); put(R
 RCR["sbc_tp2"] = r
 put(RC_, f"A{r}", "加權目標價（以加回後 DCF 代入，診斷對照）"); put(RC_, f"B{r}", f"={I('w_dcf')}*B{RCR['sbc_tp']}+(1-{I('w_dcf')})*Val!B{VR['tpcomp']}", None, None, "0.00"); put(RC_, f"E{r}", "只作對照"); r += 2
 _ttm = f"C{VR['ttm_t']}"
-_sh = I('sh_val')
+_sh = I('sh_out')   # P/S 主腿與落差分解用流通股數（基本）；DCF 每股仍用稀釋
 put(V, f"B{VR['gp_gap']}", f"=C{VR['ps_ps']}-C{VR['dcf12']}", None, None, "0.00")
 put(V, f"B{VR['gp_sbc']}", f"=Recon!C{SB['shv']}-C{VR['shvf']}", None, None, "0.00")
 put(V, f"B{VR['gp_lev']}", f"=-C{VR['nonop_ps']}", None, None, "0.00")
@@ -1113,7 +1134,7 @@ RC_.column_dimensions["A"].width = 70; RC_.column_dimensions["F"].width = 70
 # =====================================================================================
 SE = S["Sens"]
 put(SE, "A1", "Sens — 一次改一個輸入（In 頁敏感度低／高值），整本活頁簿重算；加權目標價與 DCF 目標價取自重算後的 Val 頁。", BOLD)
-put(SE, "A2", "相對基準＝案例加權目標價 ÷ 基準加權目標價 − 1。組合案另列：侵蝕組合案（情境 B 侵蝕改用情境 C 值）、版稅組合案、美國 rf 版本、相對倍數前瞻版（rel_sw）、獲利期窗口與現行倍數。In 頁改過而未重跑時模型狀態顯示 STALE。", None)
+put(SE, "A2", "相對基準＝案例加權目標價 ÷ 基準加權目標價 − 1。組合案另列：侵蝕組合案（情境 B 侵蝕改用情境 C 值）、版稅組合案、美國 rf 版本、相對倍數近四季版（rel_sw＝0）、獲利期窗口與現行倍數。In 頁改過而未重跑時模型狀態顯示 STALE。", None)
 for j, h in enumerate(["驅動", "設定", "方向", "加權目標價", "相對基準", "鍵", "說明", "收支關卡 B（五年，百萬歐元）", "DCF 目標價", "投資建議"]):
     put(SE, f"{L(j+1)}3", h, BOLD, HDR)
 SENS_DEF = []
@@ -1138,10 +1159,13 @@ for k_, lo_, hi_, lab_ in (("adg27_B", -0.02, 0.06, "情境 B 廣告 ARPU 年增
     SENS_DEF.append((k_ + ",scn", "高", {k_: hi_}, lab_, f"{k_}＝{hi_}"))
 SENS_DEF.append(("tpw,bear", "低", {"tpw_A": 0.0, "tpw_B": 0.5, "tpw_C": 0.5}, "情境權重改為 A／B／C＝0／50／50", "tpw＝0／0.5／0.5"))
 SENS_DEF.append(("tpw,bull", "高", {"tpw_A": 0.5, "tpw_B": 0.5, "tpw_C": 0.0}, "情境權重改為 A／B／C＝50／50／0", "tpw＝0.5／0.5／0"))
-SENS_DEF.append(("grow_bull", "高", {"sg27": 0.09, "sg32": 0.06, "ag27": 0.07, "ag32": 0.05}, "成長組合案：訂閱數與 ARPU 年增 FY2027、FY2032 全取高值", "sg27＝0.09、sg32＝0.06、ag27＝0.07、ag32＝0.05"))
+SENS_DEF.append(("grow_bull", "高", {"sg27": 0.09, "sg32": 0.07, "ag27": 0.07, "ag32": 0.055}, "成長組合案：訂閱數與 ARPU 年增 FY2027、FY2032 全取高值", "sg27＝0.09、sg32＝0.07、ag27＝0.07、ag32＝0.055"))
 SENS_DEF.append(("grow_bear", "低", {"sg27": 0.05, "sg32": 0.02, "ag27": 0.02, "ag32": 0.01}, "成長組合案：訂閱數與 ARPU 年增 FY2027、FY2032 全取低值", "sg27＝0.05、sg32＝0.02、ag27＝0.02、ag32＝0.01"))
-SENS_DEF.append(("margin_bull", "高", {"opx32": 0.145, "oc_d32": -0.019, "drr_B": 0.006}, "利潤率組合案：營業費用率 FY2032 14.5%、其他營收成本率 FY2032 較 FY2026E 降 1.9 個百分點、版稅占比每年降 0.6 個百分點", "opx32＝0.145、oc_d32＝−0.019、drr_B＝0.006"))
-SENS_DEF.append(("all_bull", "高", {"sg27": 0.09, "sg32": 0.06, "ag27": 0.07, "ag32": 0.05, "opx32": 0.145, "oc_d32": -0.019, "drr_B": 0.006, "beta": 1.0082}, "多頭全組合：成長與利潤率全取高值、β 取低值（檢查現價需要多少條件同時成立）", "成長組合高＋利潤率組合高＋β＝1.008"))
+SENS_DEF.append(("margin_bull", "高", {"opx32": 0.13, "oc_d32": -0.019, "drr_B": 0.006}, "利潤率組合案：營業費用率 FY2032 13%、其他營收成本率 FY2032 較 FY2026E 降 1.9 個百分點、版稅占比每年降 0.6 個百分點", "opx32＝0.13、oc_d32＝−0.019、drr_B＝0.006"))
+SENS_DEF.append(("all_bull", "高", {"sg27": 0.09, "sg32": 0.07, "ag27": 0.07, "ag32": 0.055, "opx32": 0.13, "oc_d32": -0.019, "drr_B": 0.006, "beta": 1.0082}, "多頭全組合：成長與利潤率全取高值、β 取低值（檢查現價需要多少條件同時成立）", "成長組合高＋利潤率組合高＋β＝1.008"))
+_T30 = {"sg27": 0.09, "sg32": 0.07, "ag27": 0.07, "ag32": 0.055, "opx32": 0.13}
+SENS_DEF.append(("tgt2030", "高", _T30, "公司 2030 目標達成：成長與營業費用率全取高值", "sg27＝0.09、sg32＝0.07、ag27＝0.07、ag32＝0.055、opx32＝0.13"))
+SENS_DEF.append(("tgt2030,prof", "高", {**_T30, "rel_adj": round(RM_PROF["geo"], 6)}, "公司 2030 目標達成，且相對倍數取獲利期窗口", f"同上＋rel_adj＝{RM_PROF['geo']:.3f}"))
 SENS_DEF.append(("ero_bear", "低", {"erm_B": 0.015, "era_B": 0.015}, "侵蝕組合案：情境 B 的訂閱數與 ARPU 侵蝕改用情境 C 值（erm_B＝era_B＝0.015）", "erm_B、era_B＝C 值"))
 SENS_DEF.append(("roy_bull", "高", {"drr_B": 0.006, "oc_d32": -0.019}, "版稅組合案：情境 B 版稅占比每年降 0.6 個百分點（A 值）且其他營收成本率取低值（drr_B＝0.006、oc_d32＝−0.019）", "drr_B＝0.006、oc_d32＝−0.019"))
 SENS_DEF.append(("rf_us", "低", {"rf": sg("rf_us")[1]}, f"美國 rf 版本：rf 改用美國 10 年期 {sg('rf_us')[1]:.2%}（{sg('rf_us')[3]}；初版基準）", f"rf＝{sg('rf_us')[1]}"))
@@ -1216,13 +1240,13 @@ if _so and SENS:
     _tb, _tp_ = SENS["base_tp"], _so["tp"]
     _ub, _up_ = _tb / _px - 1, _tp_ / _px - 1
     DIR_UNDET = _tier(_ub) != _tier(_up_)
-    DIR_TXT = (f"基準（資料庫 geo_base）加權目標價 {_tb:.2f} 美元、上檔空間 {_ub:+.1%}、評等 {_tier(_ub)}；只用 PS 讀數（相對倍數 {RMG['sens']['ps_only']:.3f}）加權目標價 {_tp_:.2f} 美元、上檔空間 {_up_:+.1%}、評等 {_tier(_up_)}。")
+    DIR_TXT = (f"基準加權目標價 {_tb:.2f} 美元、上檔空間 {_ub:+.1%}、評等 {_tier(_ub)}；只用 PS 讀數（相對倍數 {RMG['sens']['ps_only']:.3f}）加權目標價 {_tp_:.2f} 美元、上檔空間 {_up_:+.1%}、評等 {_tier(_up_)}。")
 DIR_BANNER = ("方向未定（兩讀數評等落在不同級距）：" + DIR_TXT + " 判準於看結果前寫定：兩讀數評等不同級距即標方向未定並列兩讀數，不另換方法；主表仍依規格取基準。") if DIR_UNDET else ""
 PB_ = PR["B"]
 put(RD, "A1", FX("Spotify（SPOT）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), "（本版未預設投資觀點；Tokenomics：不適用）"))
-put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.1 要點（首版，{BUILDDATE.isoformat()}）：樣板＝Netflix v0.1（訂閱＋廣告的串流樣板；版面、檢查與流程）；依 G16 規則與 DCF 標準規格 v1.1.4。會計年度＝曆年：FY2026E＝前三季實績（Q1'26–Q3'26）＋第四季預測。報表歐元，每股價值以現價日 EURUSD 換成美元。"
-              f"市場輸入建置時讀資料檔：SPOT 與 EURUSD {PXD} 收盤（Yahoo Finance）、德國 10 年期公債 {RF['value']:.2%}（{RF['date']}，Trading Economics；Bundesbank 前一日 3.19%；歐元現金流用歐元 rf）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（基準＝資料庫 geo_base {RMG['geo_base']:.3f}，PSG 成長比分子分母同為 TTM、本公司年增以歐元報表幣別計；前瞻版與獲利期窗口只當敏感度）。"
+put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.2（{BUILDDATE.isoformat()}）：納入公司 2030 目標（成長與營業費用率基準往目標移動約一半）；相對倍數成長比改用前瞻、與 DCF 同一個成長率；同業比較改除以流通股數；現金流補扣新增租賃。v0.1（2026-12-21）：樣板＝Netflix v0.1（訂閱＋廣告的串流樣板；版面、檢查與流程）；依 G16 規則與 DCF 標準規格 v1.1.4。會計年度＝曆年：FY2026E＝前三季實績（Q1'26–Q3'26）＋第四季預測。報表歐元，每股價值以現價日 EURUSD 換成美元。"
+              f"市場輸入建置時讀資料檔：SPOT 與 EURUSD {PXD} 收盤（Yahoo Finance）、德國 10 年期公債 {RF['value']:.2%}（{RF['date']}，Trading Economics；Bundesbank 前一日 3.19%；歐元現金流用歐元 rf）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（成長比用模型 FY2027E 年增 ÷ 同業共識 FY2027 年增；資料庫近四季版 geo_base {RMG['geo_base']:.3f} 與獲利期窗口列敏感度）。"
               "營收拆兩個報告分部：Premium＝訂閱數 x ARPU、Ad-Supported＝廣告 MAU x 廣告 ARPU；營收成本拆成音樂版稅與其他營收成本。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%。")
 put(RD, "A3", "命題（營運因果）：(1) 對上投資主軸——軟體地圖「內容、串流與 IP」次產業，AI 方向「分歧」。受益面：AI 生成音樂讓曲目供給暴增，若播放能導向低費率或自有內容（市集計畫、AI 音樂政策），音樂版稅占營收可下降；毛利率 FY2023 25.6% → FY2025 32.0% → 2026 前三季 33.1%（Verified）持續改善，原因可能是版稅結構（推論：公司只說營收成長超過音樂成本，未揭露版稅占比）。"
               "侵蝕面：同一股力量也可能稀釋平台內容、讓使用時間被 YouTube 與短影音分走（公司稱 2025-09 前 12 個月移除逾 7,500 萬首垃圾曲目，Interested-party）。黏著面：AI DJ 近 1 億 Premium 用戶使用、Prompted Playlist 擴到美加（Interested-party）。"
@@ -1256,7 +1280,7 @@ put(RD, "A12", FX("落差歸因（情境 B，每股，美元；G12 第 3 條）�
 put(RD, "A13", "情境分化依據：A／B／C 只在廣告 ARPU 年增（FY2027 +6%／+2%／−2%、FY2032 +5%／+3%／+1%）、AI 內容稀釋與競爭對訂閱數年增與 ARPU 年增的侵蝕（每年各扣 0／0.5／1.5 個百分點）、版稅占營收每年下降（0.6／0.3／0 個百分點）分化；"
               "訂閱數、ARPU、廣告 MAU 的基準路徑與其他營收成本、營業費用率三情境相同。依據：公司稱毛利改善來自營收成長超過音樂成本（扣除市集計畫）、自動化廣告通路是成長主力但價格偏軟、AI DJ 近 1 億 Premium 用戶使用、已移除逾 7,500 萬首垃圾曲目（均為 Interested-party）。分化幅度為判斷，不是觀測值；權重 25／50／25（Assumed）。")
 put(RD, "A14", "與標準規格與樣板的偏離：(1) 報表歐元：DCF 以歐元現金流折現，每股價值以現價日 EURUSD 換美元，不預測匯率；折現率用德國 10 年期公債（歐元現金流配歐元 rf，比照 Publicis），初版的美國 10 年期列 Sens「美國 rf 版本」案；(2) 版稅金額未揭露，FY2025 版稅占營收由公司「支付超過 110 億美元」推得（Interested-party＋Assumed 平均匯率），只影響版稅與其他營收成本的拆分；"
-              "(3) EBIT（DCF）＝IFRS 營業利益（股份薪酬與社會負擔計為費用）；IFRS 16 租賃本金付款不在 FCFF 內，股權橋扣租賃負債 452；(4) 相對倍數基準＝relmult_hist 資料庫 geo_base（PSG 成長比分子分母同為 TTM）；前瞻版（模型 FY2027E 年增 ÷ 同業前瞻中位，同為曆年 2027）列在 Sens（rel_sw）；"
+              "(3) EBIT（DCF）＝IFRS 營業利益（股份薪酬與社會負擔計為費用）；IFRS 16 租賃本金付款不在 FCFF 內，股權橋扣租賃負債 452，現金流另扣新增租賃（v0.2）；(4) 相對倍數的成長比＝模型 FY2027E 年增 ÷ 同業前瞻中位，同為曆年 2027；資料庫近四季版 geo_base 列在 Sens（rel_sw＝0）；"
               "(5) 收支關卡期間 FY2026–FY2030；股利為 0；(6) 長期投資（騰訊音樂約 9% 股權 990、其他 76）以公允價值加回，未扣出售稅負；(7) FY2024A 分部為重編前口徑，FY2025A 起為重編後。")
 put(RD, "A15", "路線歸屬：Spotify 屬 AI 軟體地圖「內容、串流與 IP」次產業（AI 方向分歧）；模型檔放 software_ai/spotify。整合由主持者依 README.md「整合待辦」處理。")
 put(RD, "A16", "已知限制：音樂版稅金額與占比、AI 生成曲目播放占比、Q4'24 與 FY2023–FY2024 重編後分部、各地區營收與 ARPU、FY2027–FY2028 共識明細均未找到（見 research_spotify.md）；匯率不預測；德國 10 年期 rf 為非官方收盤（Trading Economics）並以 Bundesbank 前一日讀數對照。")
@@ -1298,13 +1322,13 @@ for i_, rowv in enumerate(RISKS):
 put(RD, "A40", f"工作表：README／In／Q／Seg／Hist／PL／DCF／CF／Val／RevDCF／Recon／Sens／Sources。成品 dist/{VDATE}_Spotify個股模型_v{VER}.xlsx 與同名 .html。")
 put(RD, "A41", FX("歷史相對倍數（G4，PS 與 PSG，方法 v2）：資料庫 geo_base ", T0(Vv("rm_geo"), "0.000"), "（PS 讀數 ", T0(Vv("rm_ps"), "0.000"), "、PSG 讀數 ", T0(Vv("rm_psg"), "0.000"),
                   "，兩讀數差 ", T0(Vv("rm_div"), "0%"), e(f'IF({Vv("rm_div")}>0.3,"，大於 30%","，未超過 30%")'),
-                  f"）。TTM 成長比 {_GR['value']:.3f}＝本公司 TTM 營收年增 {_GR['company_g']:.1%}（報表幣別歐元：資料商美元序列以季末 EURUSD 換回；方法 v2）÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家）。基準相對倍數＝資料庫 geo_base（relmult_hist 同口徑讀數，成長比分子分母同為 TTM）＝", T0(Vv("rel"), "0.000"), "。前瞻版只當敏感度（In 頁 rel_sw＝1）：模型情境 B FY2027E 營收年增（歐元）÷ 同業中位前瞻年增（StockAnalysis 共識，曆年 2027）＝", T0(Vv("rm_fg"), "0.000"),
+                  f"）。TTM 成長比 {_GR['value']:.3f}＝本公司 TTM 營收年增 {_GR['company_g']:.1%}（報表幣別歐元：資料商美元序列以季末 EURUSD 換回；方法 v2）÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家）。本版相對倍數改用前瞻成長比（In 頁 rel_sw＝1）＝", T0(Vv("rel"), "0.000"), "，資料庫近四季版只當敏感度：模型情境 B FY2027E 營收年增（歐元）÷ 同業中位前瞻年增（StockAnalysis 共識，曆年 2027）＝", T0(Vv("rm_fg"), "0.000"),
                   "，前瞻 PSG 讀數 ", T0(Vv("rm_fpsg"), "0.000"), "，前瞻版相對倍數 ", T0(I("rel_fwd"), "0.000"), "。獲利期窗口（只當敏感度）：只取 2024-03 以後 ", str(RM_PROF['n_ps']), " 季，相對倍數 ", T0(I("rm_prof"), "0.000"), "。同業名單在看結果前定好：訂閱制串流（Netflix）、串流與內容 IP（Disney）、音樂串流直接競爭者與影音廣告（Alphabet／YouTube Music）、注意力與短影音（Meta）；騰訊音樂、環球音樂、華納音樂、Sirius XM、Apple 不在本批收盤檔（缺）。"))
 put(RD, "A42", FX("DCF（股票薪酬加回）對照：每股價值 ", T0(f"Recon!C{SB['shv']}", "0.00"), " 美元（情境 B），目標價 ", T0(f"Recon!B{RCR['sbc_tp']}", "0.00"), " 美元（情境加權），標準 DCF ", T0(Vv("tpdcf"), "0.00"),
                   " 美元；股份薪酬近四季占營收 ", T0(I("sbc_pct"), "0.00%"), "（Derived；低於 15%，G13 延伸期收斂不適用），主模型已計為費用，加回讀數只作對照。"))
 put(RD, "A43", FX("股數（DCF 規格第 3a 節）：基準＝2026-09-30 流通股 ", T0(I("sh_out"), "#,##0.000"), " 百萬（已發行 − 庫藏）＋選擇權 ", T0(I("opt_n"), "#,##0.000"), " 百萬（加權履約價 ", T0(I("opt_k"), "0.00"), " 美元）以現價做庫藏股法＋RSU ", T0(I("rsu_n"), "0.000"), "＝",
                   T0(I("sh_val"), "#,##0.000"), " 百萬股（Derived）；Sens 低案＝流通股、高案＝全部選擇權與 RSU。現金、長期投資、租賃負債與股數同為 2026-09-30；評價日後買回（2026 年至 10-21 共 11 億美元）不計。"))
-put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收（歐元 x EURUSD），除以評價日股數（稀釋口徑，不加淨現金、無非控制權益）。股數口徑：所有 P/S 倍數一律用基本流通股（市值＝價格 x 流通股），每股價值一律除以稀釋股數（庫藏股法）；WACC 權重與反向 DCF 的現價股權價值亦用稀釋股數。")
+put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收（歐元 x EURUSD），除以流通股數（基本；不加淨現金、無非控制權益）。股數口徑：P/S 倍數與由它換算的每股價值都用基本流通股（v0.2 改，原除以稀釋股數）；DCF 每股價值除以稀釋股數（庫藏股法）；WACC 權重與反向 DCF 的現價股權價值亦用稀釋股數。")
 put(RD, "A45", FX("G7 同業 P/S：中位數取 " + PXD + " 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者標逾期（",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。本公司 TTM 營收以現價日 EURUSD 換美元；歷史序列（relmult_hist.py）的年增以季末 EURUSD 換回歐元報表幣別後計（方法 v2，換匯表已收錄 SPOT）。"))
 put(RD, "A46", "無風險利率（G11 第 5 條）：現金流為歐元，rf 用德國 10 年期 " + f"{RF['value']:.2%}（{RF['date']}，Trading Economics；第二來源 Bundesbank 2026-12-17 剩餘 10 年 Bund 3.19%；共用檔 market_params_{FN.PX.DATE}.json 的 DE 為 3.31%、2026-12-02，未改共用檔）" + f"；初版的美國 10 年期 {sg('rf_us')[1]:.2%}（美國財政部）改列 Sens「美國 rf 版本」案。ERP 5%，β＝StockAnalysis 5 年 {sg('beta_ss')[1]} 的 Blume 調整（區間 ∓0.30；第二來源 Yahoo Finance 1.44）。")
@@ -1319,7 +1343,7 @@ _SC = list((SENS or {}).get("cases", {}).items())
 _NG = [(k, v) for k, v in _SC if isinstance(v.get("gate"), (int, float)) and v["gate"] < 0]
 put(RD, "A52", FX("失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B ", T0(Vv("gate_B"), "#,##0"), " 百萬歐元）", e(Vv("gate_chk")), "；敏感度 ", str(len(_SC)), " 案中收支關卡不通過 ", str(len(_NG)), " 案。",
                   "估值評等（", e(Vv("val_rating")), "）的推翻條件見重判觸發點與 Recon 頁反解。"))
-put(RD, "A53", "待判斷（交專案負責人）：(1) 歷史相對倍數窗口（20 季）含 2021–2024 虧損期，PS 讀數 0.54 倍遠低於現行 0.98 倍；獲利期窗口（2024-03 以後 11 季）列 Sens，主表仍用資料庫 20 季（屬共用方法，本版未改）；"
+put(RD, "A53", "待判斷（交專案負責人）：(1) 歷史相對倍數窗口（20 季）含 2021–2024 虧損期，PS 讀數 0.54 倍遠低於現行 0.98 倍；獲利期窗口（2024-03 以後 11 季）列 Sens，主表的 PS 與 PSG 讀數仍取 20 季（屬共用方法，本版未改）；"
               "(2) relmult_hist.py 的 FX_CONV 已加 SPOT（歐元報表），本公司 TTM 年增改以歐元計；Netflix 的同業名單含 SPOT，Netflix 下次重跑 relmult_hist 時其 geo_base 會由 1.969 變為 1.653（本版未重跑 Netflix）；"
               "(3) 折現率改用德國 10 年期（歐元現金流），美國 rf 版本列 Sens（rf_us）；德國 rf 為非官方收盤，以 Bundesbank 前一日讀數對照；"
               "(4) 同業名單是否加入騰訊音樂、環球音樂、華納音樂、Sirius XM（需補收盤檔與歷史倍數原始檔）；"

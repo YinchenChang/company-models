@@ -337,7 +337,7 @@ AIGC 帶動的營銷消耗,4000,百萬人民幣,4Q25,公司稱 AIGC 驅動營銷
 騰訊減持（B 類股）,272.9477,百萬股,2026-07-06,場外大宗交易；持股由約 15.68% 降至 9.37%；同公告：2024-05 起回購計畫累計 174.84 百萬股、總價 8.35 十億港元（計畫上限 16 十億港元）,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602205.pdf,2026-11-29,Verified,
 β（StockAnalysis，5 年月）,1.27,倍,2026-10-15,頁面資料日 2026-10-15,https://stockanalysis.com/quote/hkg/1024/statistics/,2026-11-29,Verified,
 無風險利率（中國 10 年期國債）,0.0156,比例,2026-12-02,殖利率；非官方收盤；單一來源。,software_ai/data/market_params_20261218.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-03,Interested-party,非官方收盤；單一來源。
-共識平均目標價（財報前）,47.82,港元,2026-10-15,StockAnalysis 32 位分析師，頁面資料日 2026-10-15（Q3 財報 2026-11-19 之前，只作歷史對照）,https://stockanalysis.com/quote/hkg/1024/statistics/,2026-11-29,Interested-party,賣方預估
+共識平均目標價（財報後）,32.09,港元,2026-12-04,31 家券商平均，範圍 10–61.24 港元；FY2026 每股盈餘共識 1.2884 港元,https://longbridge.com/news/307815510,2026-11-29,Interested-party,賣方預估
 公司展望（4Q26）,0,—,4Q26,「營收與獲利可能持續承壓」；無數值指引；稱將加強核心業務成本控制並持續股東回報,https://ir.kuaishou.com/static-files/e82439cf-ae56-4261-bf0d-23ac328b71ae,2026-11-29,Interested-party,管理層說法
 同業 P/S（TTM 營收口徑）：META,7.5527,倍,2026-12-18,2026-12-18 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261218_kuaishou.json（data/relmult_hist/peer_ps.d/20261218/kuaishou.csv（Derived））,2026-12-03,Derived,
 同業 P/S（TTM 營收口徑）：PINS,2.4227,倍,2026-12-18,2026-12-18 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261218_kuaishou.json（data/relmult_hist/peer_ps.d/20261218/kuaishou.csv（Derived））,2026-12-03,Derived,

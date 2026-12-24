@@ -1,8 +1,8 @@
-# software_ai/sap/ — SAP（SAP.DE，法蘭克福 Xetra，EUR，IFRS）個股模型 v0.2（原型 S：記錄系統 × 代理取用費）
+# software_ai/sap/ — SAP（SAP.DE，法蘭克福 Xetra，EUR，IFRS）個股模型 v0.3（原型 S：記錄系統 × 代理取用費）
 
 **本版未做事前驗證。** 工作單：`software_ai/docs/workorders/20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（G、G2–G10）。本家為 ERP 次產業的樣板（G11 第 10 條）。
 
-**建置：** `bash software_ai/sap/make_v02.sh`（`SENS=1` 重跑敏感度與反解；`WD`（暫存與 LibreOffice 設定檔 `$WD/lo`）、`JOBS`、`TOKENOMICS_DIR` 可由環境變數指定）。成品 `dist/20261203_SAP個股模型_v0.2.xlsx`／`.html`；v0.1 成品在 `dist/_待刪除/`。`build_sap.py` 支援 `--set key=value`（數值或 YYYY-MM-DD 日期）覆寫 In 頁基準欄，只供影響拆解與回復用（成品不使用）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫數字）。
+**建置：** `bash software_ai/sap/make_v02.sh`（`SENS=1` 重跑敏感度與反解；`WD`（暫存與 LibreOffice 設定檔 `$WD/lo`）、`JOBS`、`TOKENOMICS_DIR` 可由環境變數指定）。成品 `dist/20261224_SAP個股模型_v0.3.xlsx`／`.html`；舊版成品在 `dist/_待刪除/`。`build_sap.py` 支援 `--set key=value`（數值或 YYYY-MM-DD 日期）覆寫 In 頁基準欄，只供影響拆解與回復用（成品不使用）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫數字）。
 
 **命題：** AI 進入企業軟體後，SAP 每單位營收的 AI 淨效果＝代理取用費增量 − ERP 計價基礎被代理替代的侵蝕 − 推論成本。Cloud ERP Suite 沿「無代理替代的對照路徑」成長，情境自 FY2028 起分化：依使用者計價的比例（`ex`）× 替代率（`rho`），加代理加深（＋）或繞過（−）記錄系統的額外增減（`ds`）；代理取用費增量（歸 Cloud，本模型拆分、非公司揭露）＝動作數 × 每動作實現單價（AI Units 計價）；推論成本＝動作數 × 每動作 token × 市場價，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`）。
 
@@ -10,15 +10,31 @@
 
 **情境：** A 樂觀／B 基準／C 保守，在 `rho`、`ds`、`gt0`、`dp` 上分化（依據與標記見 In 頁）；權重 25／50／25。
 
-**估值：** FCFF DCF（FY2026 評價日後一小段到 FY2032，各年現金流期中折現、永續價值折現到 FY2032 年底，RONIC＝WACC，g＝3%）與 Comparable（主腿 P／S：同業中位 P／S × rel_mult × 目標日 TTM 營收，減非控制權益，÷ 評價股數）50／50 加權。同業為 CRM、NOW、WDAY、ADBE、INTU 五家（價格日 2026-12-02，逾期 0 家；HUBS 價格過舊且客群為中小企業而排除）；同業 P/S 讀 `software_ai/data/relmult_hist/out/peer_ps_20261202_sap.json`；相對倍數讀 `out/sap.json`（方法 v2）；現價、匯率、rf 讀 `software_ai/data/px/closes_20261202.csv` 與 `market_params_20261202.json`（經 `data/tools/px.py`），程式不寫死、`data/` 不留副本。
+**估值：** FCFF DCF（FY2026 評價日後一小段到 FY2032，各年現金流期中折現、永續價值折現到 FY2032 年底，RONIC＝WACC，g＝3%）與 Comparable（主腿 P／S：同業中位 P／S × rel_mult × 目標日 TTM 營收 ÷ 基本流通股數）50／50 加權。同業為 CRM、NOW、WDAY、ADBE、INTU 五家（價格日 2026-12-02，逾期 0 家；HUBS 價格過舊且客群為中小企業而排除）；同業 P/S 讀 `software_ai/data/relmult_hist/out/peer_ps_20261202_sap.json`；相對倍數讀 `out/sap.json`（方法 v2）；現價、匯率、rf 讀 `software_ai/data/px/closes_20261202.csv` 與 `market_params_20261202.json`（經 `data/tools/px.py`），程式不寫死、`data/` 不留副本。
 
-**檔案：** `build_sap.py`（Excel 產生器，全部活公式）、`sens_sap.py`（敏感度，整本重算）、`kreq_sap.py`（主導變數整本重算反解）、`gen_html_json.py`、`html.json`、`segments.json`、`make_v02.sh`、`data/`（研究包 `research_sap.md`、`facts_sap.csv`、`consensus_sap.json`、Tokenomics 快照與 `tk_names.txt`、`sens_v02_20261203.json`、`kreq_v02.json`）、`dist/`。共用資料檔（本資料夾外，唯讀）：`software_ai/data/relmult_hist/companies.d/sap.json`、`out/sap.json`、`peer_ps.d/20261202/sap.csv`、`out/peer_ps_20261202_sap.json`。
+**檔案：** `build_sap.py`（Excel 產生器，全部活公式）、`sens_sap.py`（敏感度，整本重算）、`kreq_sap.py`（主導變數整本重算反解）、`gen_html_json.py`、`html.json`、`segments.json`、`make_v02.sh`、`data/`（研究包 `research_sap.md`、`facts_sap.csv`、`consensus_sap.json`、Tokenomics 快照與 `tk_names.txt`、`sens_v03_20261224.json`、`kreq_v03.json`）、`dist/`。共用資料檔（本資料夾外，唯讀）：`software_ai/data/relmult_hist/companies.d/sap.json`、`out/sap.json`、`peer_ps.d/20261202/sap.csv`、`out/peer_ps_20261202_sap.json`。
 
 ## 本次產業的單位經濟原型（G11 第 10 條；ERP 次產業樣板）
 - **營收恆等式：** 營收＝Cloud（Cloud ERP Suite ＋ Extension Suite ＋ IaaS ＋ 代理取用費增量）＋ Software licenses ＋ Software support ＋ Services。Cloud ERP Suite（FY2025 占營收 49%）＝無替代對照路徑 −（依使用者計價比例 × 替代率）＋ 代理加深／繞過額外項；代理取用費增量＝動作數 × 每動作實現單價；支援與授權為遞減的存量；成本端 Cost of cloud 率（9M26 25.7%）、授權與支援成本黏著、服務成本率（約 75%）、營業費用以對營收的彈性 η 成長。ERP 與 SaaS 不同處：計價單位為「模組＋使用者＋交易量」的混合，且記錄系統的資料與權限是代理的來源，所以代理可能加深而不只是侵蝕。
 - **AI 變數：** `ex`（依使用者計價比例）、`rho`（替代率）、`ds`（加深或繞過）、`ag27`（FY2027 代理取用費）、`p0`（每動作實現單價）、`gt0`／`gt_dec`（動作量成長）、`dp`（單價年變動）、`ctx_m` 與模型組合（每動作 token 與價格）。公司只揭露 AI Units 的消耗單位（Joule Agents 每動作 0.02 AI Units）與 Business AI 納入約三分之二新雲端訂單，**未揭露 AI 營收、AI Unit 歐元單價與動作量**，故皆為 Assumed／Analogy。
 - **可證偽指標：** current cloud backlog 年增（2026-09-30 為 +26% 固定匯率）、Cloud ERP Suite 單季年增（Q3 2026 為 +29%）、Business AI 納入新雲端訂單比例、每動作推論成本占單價比、Software support 年增（約 −8%）。
 - **對應既有五原型（定義取自 `docs/workorders/20261116_第一批_研究包與單位經濟.md` A 節）：** S＝按席位計價（席位 × 每席位年費；AI 變數＝客戶人力替代率、每任務定價、推論成本）；U＝按用量計價（運算單位 × 單價；AI 變數＝代理工作負載乘數、推論成本與轉售毛利）；L＝按人力計價（人數 × 利用率 × 計費工時 × 時薪；IT 服務、BPO）；A＝按廣告計價（查詢 × 廣告負載 × 點擊率 × 每次點擊價格）；P＝按防護範圍計價（受保護數 × 模組數 × 單價；資安）。**SAP 的 ERP 不是五個原型中的任何一個，是 S 與 U 的混合加一項自建：** (1) 對 S：Cloud ERP Suite 以依使用者計價的比例 `ex` × 替代率 `rho` 表達席位被代理替代的侵蝕，這是 S 的「客戶人力替代率 → 席位縮減」；差異在 ERP 是「模組＋使用者＋交易量」的混合計價，只有 `ex` 這一部分適用席位邏輯，且記錄系統的資料與權限是代理的來源，所以多了 `ds`（代理加深或繞過記錄系統的額外增減，可正可負）；(2) 對 U：代理取用費增量＝動作數 `tasks` × 每動作實現單價（AI Units 計價），是 U 的「用量 × 單價」，推論成本沿用 U／S 共通的 token × 市場價；(3) L、A、P 不適用（無人力計費、無廣告、無防護範圍計價）。**自建變數（標「待 unit_economics 擴充」）：** `ex`、`rho`、`ds`、`p0`、`gt0`（含 `gt_dec`）、`dp`、`ag27`；其中 `ex`、`rho` 與 S 原型的席位替代率同義但分列、`ds` 與 `p0`／`dp`／`gt0`／`ag27` 為 SAP 的 AI Units 取用費專屬，尚無共用原型欄位對應。
+
+## v0.3 版本要點（2026-12-24，模型邏輯檢查後修正）
+加權目標價 145.36 → 171.81 歐元（DCF 203.93 → 206.60、Comparable 86.79 → 137.01），評等維持中立。現價仍讀共用收盤檔的 2026-12-17 值 183.34 歐元（上檔 −20.7% → −6.3%）；以 12-23 收盤 189.72 歐元計為 171.71 歐元、−9.5%、中立。
+
+| 改了什麼 | 為什麼 | 對目標價的影響（歐元） |
+|---|---|---|
+| 同業法改除以基本流通股數 1,146（原 1,153.5），不再扣非控制權益 513 | 同業 P/S 的市值以基本股數計算，而且市值倍數已反映少數股權，再扣是重複 | ＋0.51 |
+| FY2027 總成本費用年增＝營收年增 × 85%（低 80%、高 90%），營業費用為殘差；FY2028 起彈性 0.65 不變 | Q3 2026 季報 p.4 指引 2027 年 non-IFRS 總費用以營收成長的 80–90% 增加（Interested-party）；原式隱含約 81%，貼近最樂觀的一端 | −1.17 |
+| 明確期 FCFF 扣新增租賃，占營收 0.70%（0.60–0.80%） | 租賃負債已列債務、折舊加回含使用權資產，所以每年新增租賃要像資本支出一樣扣；以租賃本金還款代理（Derived：近四季 277 ÷ 39,387） | −0.88 |
+| 非流動金融資產計入 81%（原 0）、流動金融資產計入 84%（原 50%） | 20-F FY2025 明細：非流動 7,269 中股權投資 6,716；流動 1,552 中定期存款與債券 1,311（Derived） | ＋3.39 |
+| 相對倍數係數 0.673 → 1.050：成長比由過去四季 0.497 改為未來 12 個月 1.211（SAP 11.0% ÷ 同業中位 9.1%），並夾在自身近 20 季最低 0.349～最高 1.168（未夾住結果相同） | 成長比兩邊用同一段期間；SAP 的成長已由低於同業變成高於同業 | ＋24.60 |
+
+- **兩種結果並列：** 係數用過去四季成長比（0.673）時加權 147.21 歐元（−19.7%），仍為中立；成本費用增速在 2028 年以後也維持營收增速的約 85% 時 168.82 歐元，中立；兩者同時成立且以 189.72 歐元計為 144.12 歐元（−24.0%），中立但貼近放空。
+- **最弱的輸入是相對倍數係數。** P/S 讀數 0.64 與 PSG 讀數 1.71 差很大，前者停在 2021–2024 年 SAP 成長慢於同業的折價，後者反映成長已反超；幾何平均只是折衷。
+- **未做：** Pigment（2026-12-22 公告獨家協商，金額未揭露，預計 2027 上半年完成）未建模；季報日 2026-09-30 到現價日之間的現金流未計入淨現金（方向為目標價略低）；SAP 的 2027 年賣方共識未取得，未來 12 個月成長用本模型情境 B；三情境的 FY2027 營收相同，所以同業法三情境同值，情境差只反映 DCF。
+- 以下各節保留 v0.2 與更早版本當時的讀數，與本節不同處以本節與 xlsx 為準。
 
 ## v0.2 版本要點（G14，2026-12-03）：只換市場輸入與終值折現量測，無新財報
 **影響拆解（整本重算，EUR；加權目標價＝DCF 與 Comparable 各 50%）：**

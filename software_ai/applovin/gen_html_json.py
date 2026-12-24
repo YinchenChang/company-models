@@ -46,7 +46,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [f"@README!A{RM[k]}" for k in ("o1", "o2", "o3", "o4", "o5")]},
     {"type": "h3", "text": "本版要點"}, {"type": "note", "parts": [f"@README!A{RM['ver']}"]}, {"type": "note", "parts": [f"@README!A{RM['prior']}"]}]}
 # ---- valuation ----
-dcf_rows = ["pvx", "pvtv", "ev", "cash", "debt", "fl", "legal", "eqinv", "eqv", "shs", "ps0", "ps12", "tvsh"]
+dcf_rows = ["pvx", "pvtv", "ev", "cash", "debt", "fl", "legal", "eqinv", "ma", "eqv", "shs", "ps0", "ps12", "tvsh"]
 dcf_fmt = {str(VR["tvsh"]): {c: "p1" for c in "BCD"}, str(VR["shs"]): {c: "n3" for c in "BCD"}, str(VR["ps0"]): {c: "n2" for c in "BCD"}, str(VR["ps12"]): {c: "n2" for c in "BCD"}}
 cmp_fmt = {str(VR["fw"]): {c: "n3" for c in "BCD"}, str(VR["mult"]): {c: "n2" for c in "BCD"}, str(VR["rev26"]): {c: "n0" for c in "BCD"}, str(VR["rev27"]): {c: "n0" for c in "BCD"},
            str(VR["ttm_t"]): {c: "n0" for c in "BCD"}, str(VR["tpc_s"]): {c: "n2" for c in "BCD"}}
@@ -62,13 +62,14 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rowgen": {"sheet": "Val", "rows": f"{VR['pvx']}-{VR['ps12']},{VR['tvsh']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n0", "n0", "n0"], "row_fmt": dcf_fmt}},
     {"type": "note", "parts": [f"@README!A{RM['g6_2']}"]},
     {"type": "note", "parts": [f"@README!A{RM['g7_1']}"]},
-    {"type": "table", "caption": "Comparable 主腿：同業中位 P/S × 相對倍數 × 目標時點 TTM 營收 ÷ 稀釋股數（三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
+    {"type": "table", "caption": "Comparable 主腿：同業中位 P/S × 相對倍數 × 目標時點 TTM 營收 ÷ 流通股數（基本；三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['fw']}-{VR['tpc_s']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"], "row_fmt": cmp_fmt}},
     {"type": "table", "caption": "前瞻本益比對照（不進加權目標價；固定相對倍數與現行相對值兩讀）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['eps27']}-{VR['pe_tp2']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"], "row_fmt": pe_fmt}},
     {"type": "note", "parts": [f"@README!A{RM['g6_3']}"]},
     {"type": "table", "caption": "情境加權", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['w']}-{VR['up_s']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"], "row_fmt": wt_fmt}},
+    {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}"] for k, f in (("g_own", "p1"), ("alt_rel", "n2"), ("alt_cmp", "n2"), ("alt_tp", "n2"), ("alt_up", "sp1"), ("alt_rate", ""))]},
     {"type": "note", "parts": [f"@README!A{RM['g5_div']}"]},
     {"type": "table", "caption": "DCF（股票薪酬稅後加回）對照讀數：只作對照，不進加權目標價", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['sb_pvx']}-{VR['sb_ps12']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n0", "n0", "n0"], "row_fmt": {str(VR["sb_ps12"]): {c: "n2" for c in "BCD"}}}},
@@ -160,7 +161,7 @@ recon = {"id": "recon", "title": "對帳：共識、指引、DCF 與 Comparable 
     {"type": "table", "caption": f"@Recon!A{cr['s4']}", "head": ["主導變數", "基準值", "使加權目標價＝現價", "使上檔空間為買進邊界", "狀態"],
      "rows": [[f"@Recon!A{rm['SE_KREQ'][k]}"] + [f"@Recon!{c}{rm['SE_KREQ'][k]}|{f}" for c, f in zip("BCD", (("n3",) * 3 if k in ("beta", "pe_rel") else ("p1",) * 3))] + [f"@Recon!E{rm['SE_KREQ'][k]}"] for k in ("pe_rel", "beta", "u0_B", "e0_B")]},
     {"type": "table", "caption": f"@Recon!A{cr['s8']}", "head": ["項目", "數值", "說明"],
-     "rows": [[f"@Recon!A{rm['RL'][k]}", f"@Recon!B{rm['RL'][k]}|{f}", f"@Recon!C{rm['RL'][k]}"] for k, f in (("ps", "n3"), ("psg", "n3"), ("geo", "n3"), ("gr", "n2"), ("cg", "p1"), ("pg", "p1"), ("div", "n2"), ("lo", "n3"), ("hi", "n3"), ("pso", "n3"), ("pgo", "n3"))]},
+     "rows": [[f"@Recon!A{rm['RL'][k]}", f"@Recon!B{rm['RL'][k]}|{f}", f"@Recon!C{rm['RL'][k]}"] for k, f in (("ps", "n3"), ("psg", "n3"), ("geo", "n3"), ("gr", "n2"), ("cg", "p1"), ("pg", "p1"), ("div", "n2"), ("lo", "n3"), ("hi", "n3"), ("pso", "n3"), ("pgo", "n3"), ("use", "n3"), ("gu", "n2"), ("unc", "n3"))]},
     {"type": "note", "parts": [f"@Recon!A{cr['rel_txt']}"]},
     {"type": "note", "parts": [f"@README!A{RM['gate3_d']}"]},
     {"type": "note", "parts": [f"@Recon!A{cr['ver_txt']}"]},

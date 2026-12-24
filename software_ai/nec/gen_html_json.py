@@ -41,7 +41,7 @@ cfg = {
      "bars": [{"name": [f"@PL!A{B['seg'][s]}"], "y": yrs("PL", B["seg"][s], "H", "M"), "color": c} for s, c in (("Domestic", "#6fa8dc"), ("International", "#0b7a80"), ("Aerospace／National Security", "#c29a2b"), ("Submarine Systems", "#8e7cc3"), ("Network Infrastructure", "#d9a08f"), ("Others", "#999999"))],
      "caption": "堆疊＝官方報告分部下的產品線外部客戶營收（新口徑：IT Services＝Domestic＋International；Social Infrastructure＝Aerospace／National Security＋Submarine Systems＋Network Infrastructure）；單位十億日圓。"},
     {"type": "h3", "text": "重點觀察"},
-    {"type": "list", "ordered": True, "items": [f"@README!A{r}" for r in range(6, 11)]},
+    {"type": "list", "ordered": True, "items": [f"@README!A{r}" for r in (41, 6, 7, 9, 10)]},
     {"type": "h3", "text": "本版要點"},
     {"type": "list", "items": [f"@README!A{r}" for r in range(15, 19)]}]},
   {"id": "valuation", "title": "估值", "blocks": [
@@ -106,7 +106,7 @@ cfg = {
   {"id": "status", "title": "資料狀態", "blocks": [
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["版本與日期", "@README!A1"], ["build_id", "@Sens!D3"], ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"], ["Tokenomics 快照", "@Sources!B3"]]},
     {"type": "h3", "text": "市場資料日期與失效條件"},
-    {"type": "list", "items": ["@README!A11", "@README!A40", "@README!A21", "@README!A22"]},
+    {"type": "list", "items": ["@README!A11", "@README!A8", "@README!A40", "@README!A21", "@README!A22"]},
     {"type": "table", "caption": "風險登錄", "head": ["風險", "是否建模", "理由", "觀察指標"], "rowgen": {"sheet": "README", "rows": "25-29", "cols": list("ABCD")}},
     {"type": "table", "collapse": True, "summary": "展開：每頁的輸入、推導量與因果方向", "head": ["頁", "輸入", "推導量", "因果方向"], "rowgen": {"sheet": "README", "rows": "34-37", "cols": list("ABCD")}},
     {"type": "h3", "text": "「未找到」清單"},
