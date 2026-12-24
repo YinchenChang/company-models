@@ -136,6 +136,29 @@
    "symbol": "8035.T",
    "anchor": 17.3294,
    "anchor_close": 8309.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E162",
+   "kind": "datefn",
+   "symbol": "LRCX",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C194",
+   "kind": "scale",
+   "symbol": "ASM.AS",
+   "anchor": 23.5493,
+   "anchor_close": 639.6
+  },
+  {
+   "sheet": "Val",
+   "cell": "C195",
+   "kind": "scale",
+   "symbol": "6920.T",
+   "anchor": 27.0531,
+   "anchor_close": 30250.0
   }
  ]
 }

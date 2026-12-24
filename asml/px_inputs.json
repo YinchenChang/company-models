@@ -159,6 +159,21 @@
    "symbol": "ASM.AS",
    "anchor": 23.55,
    "anchor_close": 639.6
+  },
+  {
+   "sheet": "In",
+   "cell": "E191",
+   "kind": "datefn",
+   "symbol": "ASML.AS",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C182",
+   "kind": "scale",
+   "symbol": "6920.T",
+   "anchor": 27.0531,
+   "anchor_close": 30250.0
   }
  ]
 }

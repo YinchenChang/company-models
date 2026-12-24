@@ -493,7 +493,7 @@ SPEC = {
     ["晶圓前段設備支出合計與 SEMI 對照、見頂年度", _eq("wf") + [f"semi_wfe_{y}" for y in range(25, 30)] + ["pk_A", "pk_B", "pk_C"]],
     ["微影強度與價格、產能上限", ["g_int", "cap_27", "cap_28", "cap_29"]],
     ["邏輯與記憶體組成（FY2026 錨點拆分）", ["a25_log", "a25_mem", "log_sh26", "g_log", "g_mem", "g_euv"]],
-    ["中國", ["cn_sh26", "cn_tot25", "g_cn_A", "g_cn_B", "g_cn_C"]],
+    ["中國", ["cn_sh26", "cn_tot25", "g_cn_A", "g_cn_B", "g_cn_C", "cn_cut_C", "cn_cut_AB"]],
     ["EUV 顯示與產能核對（不影響每股盈餘）", ["euv_sh_27", "euv_sh_28", "euv_sh_29", "hna_n_27", "hna_n_28", "hna_n_29", "hna_asp", "lna_asp", "euv_cap27"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["裝機基礎管理（IBM：服務與升級）", [
@@ -504,7 +504,7 @@ SPEC = {
     ["匯率與股價", ["fx_25", "fx_f", "px"]],
     ["共識與公司長期目標", ["sa_fpe", "cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27", "eul_pe28", "t30_rev_lo", "t30_rev_hi", "t30_gm_lo", "t30_gm_hi"]],
     ["目標價規則（情境權重、DCF 權重、延伸期收斂與共識）", ["tp_g", "tp_w_dcf", "tp_wA", "tp_wB", "tp_wC", "nim10", "cons_tp", "cons_feps"]],
-    ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
+    ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "rf_us", "beta_u", "beta_de", "beta_du", "beta", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "px_date", "t_tgt", "wf27", "wf28", "wf29", "wn26", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（折舊、資本支出、營運資金）", ["fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]]]]],
  "in_skip": [],
