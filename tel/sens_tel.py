@@ -10,13 +10,16 @@ TMP = sys.argv[1] if len(sys.argv) > 1 else "/tmp/tel_w/sens"
 BUILD = os.path.join(HERE, "build_tel.py")
 env0 = {k: v for k, v in os.environ.items() if k not in ("TEL_OVERRIDE", "TEL_SNAP", "SIL_COORD_ALT", "COORD_RUN")}
 
-# 案例：(代號, 白話標籤, 低案覆寫, 高案覆寫, 設定說明)；覆寫值 @lo／@hi＝In 頁敏感度低／高欄（三情境同時受影響）
+# 案例：(代號, 白話標籤, 低案覆寫, 高案覆寫, 設定說明)；覆寫值 @lo／@hi＝In 頁敏感度低／高欄，*倍數＝基準乘倍數（三情境同時受影響）
 _3 = lambda k, v, ss="ABC": ";".join(f"{k}_{s}={v}" for s in ss)
+_E = lambda m: ";".join(f"{k}{s}_{y}=*{m}" for k in ("la", "lo", "of", "dr", "nd") for s in "ABC" for y in (27, 28, 29))
 CASES = [
+    ("wfe", "晶圓廠設備市場 −15%／＋15%（CY2027 起）", _E(0.85), _E(1.15), "設備市場模型三情境的五個分項 CY2027–CY2029 同乘 0.85／1.15"),
     ("exc", "新設備相對設備市場的年超額成長 低／高", _3("exc", "@lo"), _3("exc", "@hi"), "A 0%／4%、B −2%／+2%、C −4%／0%（基準 2%／0%／−2%；Assumed）"),
     ("chh", "中國新設備營收水準變化 低／高（情境 B、C）", _3("chh", "@lo", "BC"), _3("chh", "@hi", "BC"), "B −10%／0%、C −30%／−10%（基準 −5%／−20%；情境 A 中國持平）"),
+    ("cut", "中國新設備營收三情境再少 20%／40%", "chh_A=-0.2;chh_B=-0.25;chh_C=-0.4", "chh_A=-0.4;chh_B=-0.45;chh_C=-0.6", "出口管制擴大的測試（FY2027 一半、FY2028 起全額；基準 A 0%／B −5%／C −20%）"),
     ("chn", "中國占新設備營收 30%／40%", "chn=@lo", "chn=@hi", "基準 34%（公司：FY2026 上半中國占營收約 34%；Interested-party）"),
-    ("gfso", "Field Solutions 與其他年增 低／高", _3("gfso", "@lo"), _3("gfso", "@hi"), "A 8%／16%、B 4%／12%、C 0%／6%（基準 12%／8%／3%；Analogy）"),
+    ("gfso", "Field Solutions 與其他年增 低／高", _3("gfso", "@lo"), _3("gfso", "@hi"), "A 10%／20%、B 8%／15%、C 0%／6%（基準 15%／12%／3%；Assumed）"),
     ("tail", "CY2030 設備市場相對 CY2029 −10%／＋10%", "g_tail=@lo", "g_tail=@hi", "基準 0%（Assumed）"),
     ("dm", "邊際營業利益率 −3／＋3 個百分點", "dm=@lo", "dm=@hi", "基準 0（Assumed；價格最適化、組合）"),
     ("madj", "情境 C 的營業利益率額外調整 −3／0 個百分點", "madjC=@lo", "madjC=@hi", "基準 −1.5 個百分點（只影響情境 C）"),
