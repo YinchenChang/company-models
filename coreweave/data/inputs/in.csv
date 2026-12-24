@@ -4,7 +4,7 @@ px_date,"=DATE(2026,11,20)",日期,Verified,,,同 px,,現價日（px 的收盤�
 cutoff,"=DATE(2026,11,10)",日期,Verified,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）,,資料截止日（Q3 新聞稿）,,source
 built,"=DATE(2026,12,25)",日期,Verified,,,建置日,,成品日,,
 sh_out,=0.465847732+0.090277992,十億股,Verified,,,"CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 封面：As of October 30, 2026，A 類 465,847,732 股＋B 類 90,277,992 股＋C 類 0 股＝556,125,724 股（Gemini G-A01 第 19 批 A01-crwv-01）",,普通股流通在外（期末流通：2026-10-30，10-Q 封面）,,source
-rsu_net,=0.023*(1-1.85/px)+0.030+0.004*(1-1.5495/px),十億股,Derived,0.03,0.057,CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 附註 11：選擇權流通 23 百萬股（加權履約價 1.85）、未歸屬 RSU 30 百萬股；附註 13：認股權證 4 百萬股（履約價 1.5495，附註 11 Warrants 段）（Gemini G-A01 第 19 批 A01-crwv-01）,,選擇權、未歸屬 RSU、認股權證淨股數（庫藏股法，以現價 px）,,source
+rsu_net,"=0.023*(1-1.85/px)+0.030+0.004*(1-1.5495/px)+0.050*MAX(0,1-95/px)",十億股,Derived,0.03,0.057,CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 附註 11：選擇權流通 23 百萬股（加權履約價 1.85）、未歸屬 RSU 30 百萬股；附註 13：認股權證 4 百萬股（履約價 1.5495，附註 11 Warrants 段）（Gemini G-A01 第 19 批 A01-crwv-01）,,選擇權、未歸屬 RSU、認股權證淨股數（庫藏股法，以現價 px）,,source
 val_date,"=DATE(2026,9,30)",日期,Verified,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）,,評價日（Q3 資產負債表日）,,source
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,公式（原則第 10 節第 26 條）,,目標價時點（現價日＋12 個月）,,
 fy27_end,"=DATE(2027,12,31)",日期,Derived,,,會計年度＝日曆年,,Comparable 錨定日（FY2027 年底）,,
@@ -26,7 +26,7 @@ p_spot,2.82,US$／GPU-hr,Verified,,,Silicon Data H100 Index（2026-10-06；沿�
 od_share,0.1,%,Assumed,,,CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 附註 2：承諾合約（committed contracts，含 3–6 個月短約）占營收 98%，餘下約 2% 推得為隨需（Derived）；承諾合約中短約與多年長約的比例未揭露（找不到）,,隨需（現貨）占計費產能比例,,source
 k_long,=p_long/he_gb300,x,Derived,,,CLAUDE.md 第 14 條：每 MW 收入＝IF_HoldEcon × 公司因素 k；不以營收、ARR、RPO 反推 k,,長約定價倍數 k_長約（＝長約價 ÷ GB300 持有成本）,,
 k_spot,=p_spot/gh_h100,x,Derived,,,H100 現貨指數 ÷ H100 每 GPU 小時持有成本,,現貨定價倍數 k_現貨,,
-k_mix,"=IF(k_src=1,k_own,od_share*k_spot+(1-od_share)*k_long)",x,Derived,,,v5.1.0：k＝k_own（In 頁 M 節）；舊法＝隨需占比 × k_現貨＋（1 − 隨需占比）× k_長約,,定價倍數 k（單一 k；k_src＝1 用公司自己的指引校準 k_own，＝0 用舊法 IREN 長約）,,
+k_mix,"=IF(k_src=1,k_own,od_share*k_spot+(1-od_share)*k_long)",x,Derived,,,v5.1.0：k＝k_own（In 頁 M 節）；舊法＝隨需占比 × k_現貨＋（1 − 隨需占比）× k_長約,,定價倍數 k（FY2027 起；k_src＝1 用公司自己的實績與指引校準的 k_own，＝0 用舊法 IREN 長約）,,
 k_adj,1.0,x,Assumed,0.9,1.2,敏感度 ×0.9／×1.2,,k 調整係數（敏感度與反解用；基準 1）,,
 p_new_ovr,0,US$M／MW·年,Assumed,,22.5,公司宣稱新約 4–5 年約每 MW 年收入 US$20–25m（Interested-party，K 節 p_claim_*）；高＝中點 22.5,,新增產能每 MW 年收入改用公司宣稱值（0＝不用；J4 Sens）,,
 p_tier,0,US$M／MW·年,Assumed,15,22.5,高＝公司宣稱新簽 4–5 年約中點 22.5（Interested-party，K 節 p_claim_*）；低 15＝比他家 5–6 年約的媒體報導換算值（Nscale–Anthropic 約 16.3、Lambda–Anthropic 16.7–20.0；Analogy，非當事公司揭露）再低一些的保守值（Assumed）。低、高兩案都高於基準，這個鍵沒有下行案,,分批定價：2027 年底在役量以上的新增產能與 2027、2028 年到期續約的每 MW 年收入（0＝不用；Sens）,,
@@ -35,10 +35,10 @@ ren28_mw,=(170000/718.048+170000/501.768)/2,MW,Derived,,,CoreWeave Q3 2026 法�
 lam,0.35,%,Assumed,0.2,0.5,沿用 v4.13 defaults.lambda,,成長型資本支出提前比例 λ（次年新增產能的設備在本年付款）,,
 own_share,0.15,%,Derived,,,1 − 承租比例 85%（legacy_v4/company.json leases.facts.share）,,自建機房比例（其餘租賃）,,
 rent_mw,1.0,US$M／MW·年,Derived,0.8,1.57,v4.13 站點檢查：FY2030 每 MW 年租金 1.00（Helios、Polaris 等租約總額 ÷ MW ÷ 年）,,租賃機房每 MW 年租金,,
-sga_r,0.0551,%,Derived,0.045,0.065,CoreWeave Q2 2026 10-Q（2026-08-12）：（銷售行銷 0.060 − SBC 0.012＋一般管理 0.178 − SBC 0.084）÷ 營收 2.575,,管銷費用率（扣 SBC）,,source
+sga_r,=(0.058+0.188+0.154-0.160)/rev_q3,%,Derived,0.0551,0.09,Q3 10-Q（SEC XBRL，2026-07-01～09-30）：銷售行銷 0.058＋一般管理 0.188＋研發 0.154 − 股票薪酬 0.160,,管銷與研發費用率（扣 SBC）,,
 sbc_r,=sbc9m/rev9m,%,Derived,0.045,0.065,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）：9M SBC 0.478 ÷ 9M 營收 8.314,,股票薪酬 ÷ 營收,,source
 q4cx_ovr,0,US$B,Assumed,,7.35,高＝指引中點 38 − 9M 公司口徑 30.65（Interested-party 推得）,,Q4 資本支出改用公司指引隱含值（0＝不用；J5 Sens）,,
-pp_q4,0,US$B,Assumed,,9,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）：CEO 稱未來三個月約 90 億美元客戶預付與押金（Interested-party）,,Q4 額外客戶預付（0＝不計；公司稱未來三個月約 9）,,source
+pp_q4,0,US$B,Assumed,,10.5,CoreWeave 新聞稿 2026-12-07：預計收取的客戶預付與押金合計 more than $10.5 billion（Interested-party；第三季財報時為 9）,,Q4 額外客戶預付（0＝不計；公司稱三個月內逾 10.5）,,
 cx9m_def,=cx_1h_def+cx_q3_def,US$B,Derived,,,16.139＋14.511（J5）,,公司口徑資本支出（9M26）＝1H 實績＋Q3,,
 cip_q2,9.339,US$B,Verified,,,"CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 附註 5：Construction in progress 9,339 百萬美元（2025-12-31 為 9,376）（Gemini G-A01 第 19 批 A01-crwv-04）",,在建工程（2026-09-30；Q4 起分 6 年折舊）,,source
 def_open,=2.269+7.733,US$B,Verified,,,"CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 資產負債表：Deferred revenue, current 2,269＋non-current 7,733＝10,002 百萬美元（Gemini G-A01 第 19 批 A01-crwv-04）",,遞延收入（客戶預付）餘額（2026-09-30）,,source
@@ -60,7 +60,7 @@ tax_lt,0.21,%,Assumed,,0.25,美國聯邦 21%（B3：Assumed）,,長期現金稅�
 nol0,4.0,US$B,Interested-party,,,沿用 v4.13 valuation.nol（10-K 稅務附註，聯邦 NOL 約 4）,,淨營業虧損（NOL）餘額（2025 年底）,,
 nol_lim,0.8,%,Verified,,,美國稅法（TCJA 後 NOL 抵減上限 80%）,,NOL 每年可抵稅前所得上限,,
 beta_u,1.322,x,Analogy,1.022,1.622,docs/plan/自算產業β_20261105.md：US 伺服器／EMS 同業 8 家中位數（Yahoo 月報酬 2021-11～2026-10，對 S&P 500 迴歸，Hamada 去槓桿、現金修正），Blume 調整後 1.322,,無槓桿 β（自算產業 β：US 伺服器／EMS 代理）,,
-beta,=beta_u*(1+(1-tax_lt)*(debt_q3+finl_q3)/(px*(sh_out+rsu_net))),x,Derived,,,Hamada（自算產業 β 檔寫法）,,β（依市值 D/E 重新加槓桿：β_u ×（1＋(1 − 稅率) × D/E））,,
+beta,=beta_u*(1+(1-tax_lt)*(debt_q3+finl_q3)/(px*(sh_pf+rsu_net))),x,Derived,,,Hamada（自算產業 β 檔寫法）,,β（依市值 D/E 重新加槓桿：β_u ×（1＋(1 − 稅率) × D/E））,,
 erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%（敏感度 4–6%）,,股權風險溢酬,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.01,Sens：±1 個百分點,,WACC 調整（敏感度用；基準 0）,,
 ronic_adj,0.0,pt,Assumed,,0.05,DCF 標準規格：RONIC＝WACC,,永續期 RONIC − WACC（基準 0）,,
@@ -70,22 +70,22 @@ pn_px,81.31,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11
 pn_sh,=0.292902405+0.021065936,十億股,Verified,,,"Nebius Q3 2026 6-K 附件 99.1（2026-11-12；URL 見 Sources NBIS_6K）：流通 292,902,405 股（不含庫藏 29.1 百萬股）；6-K 附件 99.2 附註：NVIDIA 預付認股權證 21,065,936 股（履約價 0.0001，明載計入基本與稀釋股數）；與 Nebius 模型 sh_out 0.313968341 一致（Gemini G-A01 第 19 批 A01-crwv-05）",,Nebius 評價股數（2026-09-30；流通 292.902＋NVIDIA 預付認股權證 21.066 百萬股）,,
 pn_nd,=(16.478-2.1437+0.0152)+(0.1012+0.0759+0.001+0.0255)-7.4256-1.6039,US$B,Derived,,,Nebius Q3 2026 6-K 附件 99.2 附註 12：當前累加本金 14.3495（到期本金 16.478 − 未累加折價 2.1437＋Term Loan 折價 0.0152）；類債 SAFE 0.1771＋非控制權益 0.001＋Tavily 保留款與或有對價 0.0255（附註 4）；現金 7.4256；非營業權益投資 1.6039（ClickHouse 1.5177＋Toloka 特別股 0.0837＋其他 0.0025，附註 5）,,Nebius 淨負債：最新申報（2026-09-30；當前累加本金＋類債 − 現金 − 非營業投資；受限現金不扣）,,
 pn_ndf,13.659,US$B,Interested-party,,,MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）,,Nebius 淨負債：MarketScreener 2026 年預估,,
-pn_eb,=1.348*1.6/12+6.556*10.4/12,US$B,Interested-party,,,"MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：2026 1,348、2027 6,556、2028 13,700（US$M）",,Nebius NTM 共識 EBITDA（2026 × 1.6/12＋2027 × 10.4/12；12 月制）,,
+pn_eb,"=1.348*MAX(0,1-(px_date-DATE(2025,12,31))/365)+6.556*(1-ABS((px_date-DATE(2025,12,31))/365-1))+13.7*MAX(0,(px_date-DATE(2025,12,31))/365-1)",US$B,Interested-party,,,"MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：2026 1,348、2027 6,556、2028 13,700（US$M）",,Nebius 未來 12 個月共識 EBITDA（自現價日起，依會計年度月份加權；12 月制）,,
 ir_px,11.82,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）：11.82,,IREN 股價（2026-11-20 收盤）,,
 ir_sh,0.424357,十億股,Derived,,,"MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：424,357 千股",,IREN 股數（Nbr of stocks）,,
 ir_nd,=10.208-3.522,US$B,Derived,,,IREN Q1 FY27 新聞稿（2026-11-05；URL 見 Sources IREN_Q1）：GAAP 借款含融資租賃 10.208（公司自列）；現金與約當現金 3.522；受限現金 2.256 不扣（與 CoreWeave 自身口徑一致；公司自算淨負債 4.430 有扣受限現金）,,IREN 淨負債：最新申報（2026-09-30；借款＋融資租賃 − 現金；受限現金不扣）,,
 ir_ndf,18.889,US$B,Interested-party,,,MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）,,IREN 淨負債：MarketScreener FY2027 預估,,
-ir_eb,=1.395*7.6/12+5.123*4.4/12,US$B,Interested-party,,,"MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：FY2027 1,395、FY2028 5,123、FY2029 9,826（US$M）",,IREN NTM 共識 EBITDA（FY27 × 7.6/12＋FY28 × 4.4/12；6 月制）,,
+ir_eb,"=1.395*MAX(0,1-(px_date-DATE(2026,6,30))/365)+5.123*(1-ABS((px_date-DATE(2026,6,30))/365-1))+9.826*MAX(0,(px_date-DATE(2026,6,30))/365-1)",US$B,Interested-party,,,"MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：FY2027 1,395、FY2028 5,123、FY2029 9,826（US$M）",,IREN 未來 12 個月共識 EBITDA（自現價日起加權；6 月制）,,
 ir_use,1,—,Assumed,,,2026-11-13 起取得同日股價、股數與共識,,IREN 進同業中位數（1＝是；拆解用）,,
 po_px,101.19,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）：101.19,,Oracle 股價（2026-11-20 收盤）,,
 po_sh,3.139447,十億股,Derived,,,"Oracle Q2 FY27 10-Q 封面（申報 2026-12）：3,139,447 千股；v5.1.0 前為 3.117708（11-04 增資後）",,Oracle 股數（Nbr of stocks）,,
 po_nd,108.614,US$B,Derived,,,Oracle 個股模型 v0.7.0 Val 頁淨負債（2026-11-30 資產負債表，含融資租賃）；v5.1.0 前為 87.208（8-31 加 11 月增資推估）,,Oracle 淨負債：最新實際（含融資租賃；2026-11 增資 pro forma）,,
 po_ndf,115.597,US$B,Interested-party,,,MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）,,Oracle 淨負債：MarketScreener FY2027 預估,,
-po_eb,=52.09*6.6/12+74.148*5.4/12,US$B,Interested-party,,,"MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：FY2027 52,090、FY2028 74,148（US$M）",,Oracle NTM 共識 EBITDA（FY27 × 6.6/12＋FY28 × 5.4/12；5 月制）,,
+po_eb,"=52.09*MAX(0,1-(px_date-DATE(2026,5,31))/365)+74.148*MIN(1,(px_date-DATE(2026,5,31))/365)",US$B,Interested-party,,,"MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：FY2027 52,090、FY2028 74,148（US$M）",,Oracle 未來 12 個月共識 EBITDA（自現價日起加權；5 月制）,,
 peer_nd_mode,0,—,Assumed,,1,主口徑同 Oracle 樣板（EV 以估值日的資產負債計）,,同業淨負債口徑（0＝最新實際；1＝MarketScreener 當年度預估）,,
-pn_rev,=3.379*2/12+11.43*10/12,US$B,Interested-party,,,nebius/data/consensus_nbis_20261007.json（FY27 營收由 EBITDA 6.194 ÷ EBITDA 率 54.2% 推得）,,Nebius NTM 共識營收（FY26 × 2/12＋FY27 × 10/12）,,
-po_rev,=90.423*7/12+131.711*5/12,US$B,Interested-party,,,oracle/data/consensus_orcl_20261022.json,,Oracle NTM 共識營收（FY27 × 7/12＋FY28 × 5/12）,,
-po_cx,=93.961*7/12+100.962*5/12,US$B,Interested-party,,,oracle/In cx2027、cx2028（MarketScreener）,,Oracle NTM 共識資本支出（FY27 × 7/12＋FY28 × 5/12）,,
+pn_rev,"=3.379*MAX(0,1-(px_date-DATE(2025,12,31))/365)+11.43*MIN(1,(px_date-DATE(2025,12,31))/365)",US$B,Interested-party,,,nebius/data/consensus_nbis_20261007.json（FY27 營收由 EBITDA 6.194 ÷ EBITDA 率 54.2% 推得）,,Nebius 未來 12 個月共識營收（自現價日起加權）,,
+po_rev,"=90.423*MAX(0,1-(px_date-DATE(2026,5,31))/365)+131.711*MIN(1,(px_date-DATE(2026,5,31))/365)",US$B,Interested-party,,,oracle/data/consensus_orcl_20261022.json,,Oracle 未來 12 個月共識營收（自現價日起加權）,,
+po_cx,"=93.961*MAX(0,1-(px_date-DATE(2026,5,31))/365)+100.962*MIN(1,(px_date-DATE(2026,5,31))/365)",US$B,Interested-party,,,oracle/In cx2027、cx2028（MarketScreener）,,Oracle 未來 12 個月共識資本支出（自現價日起加權）,,
 rel_mult,1.0,x,Assumed,,,1.00（未調整：缺 CoreWeave 10 年歷史倍數，上市不足 2 年；tools/relative_multiple.py 需要 10 年比值）,,相對倍數調整係數,,
 mult_adj,1.0,x,Assumed,0.8,1.2,敏感度 ±20%,,Comparable 倍數調整（敏感度用；基準 1）,,
 cons_eb27,16.656,US$B,Interested-party,,,coreweave/data/consensus_crwv_20260925.json（MarketScreener，S&P 系）,,共識 FY2027 EBITDA（2026-09-25，財報前）,,
@@ -95,11 +95,17 @@ tp_v413,25.51,US$,Derived,,,coreweave/dist/_待刪除/20261106_CoreWeave收支�
 dcf_v413,25.51,US$,Derived,,,v4.13 基準情境（DCF 45%＋EV/EBITDA 55% 的加權結果，融資後股數）,,v4.13 融資調整 DCF（舊法，不進結論）,,
 wat26,1850,MW,Derived,,,wattonomics/data/wattonomics_snapshot_v0.3.json 列 mw_crwv（2026）,,Wattonomics：CoreWeave 2026 年底上線 MW,,
 wat30,8000,MW,Derived,,,同上 mw_crwv（2030；公司目標最多 8 GW）,,Wattonomics：CoreWeave 2030 年底上線 MW,,
-k_src,1,—,Assumed,0,,判斷：公司自己的指引優先於別家合約,,每 MW 年收入來源（1＝公司自己的第四季指引；0＝舊法：借 IREN–Microsoft 合約 9.70）,,
+k_src,1,—,Assumed,0,,判斷：公司自己的數據優先於別家合約,,每 MW 年收入來源（1＝公司自己的第三季實績與第四季指引；0＝舊法：借 IREN–Microsoft 合約 9.70）,,
 p_q3act,=rev_q3*4/((mw_q2+mw_q3)/2*u_bill)*1000,US$M／MW·年,Derived,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）：營收 3.661；在役 1.5 → 1.7 GW,,公司實績：2026 年第三季每計費 MW 年收入（營收 × 4 ÷ 平均在役 ÷ 計費比例）,,source
 p_q4g,=((g_rev_lo+g_rev_hi)/2-rev9m)*4/((mw_q3+mw_ye26)/2*u_bill)*1000,US$M／MW·年,Derived,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）：全年營收指引 13.0–13.3、年底在役 1.85 GW 以上,,公司指引：2026 年第四季每計費 MW 年收入（（全年指引中點 − 前三季實績）× 4 ÷ 平均在役 ÷ 計費比例）,,source
 p_arr,=(g_arr_lo+g_arr_hi)/2/(mw_ye26*u_bill)*1000,US$M／MW·年,Derived,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）：年底年化營收 20–21,,對照：2026 年底年化營收指引中點 ÷ 年底計費 MW,,source
 p_inc,=(((g_rev_lo+g_rev_hi)/2-rev9m)-2.078)*4/(((mw_q3+mw_ye26)/2-(mw_ye25+mw_q1)/2)*u_bill)*1000,US$M／MW·年,Derived,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）；第一季營收 2.078（10-Q）,,對照：2026 年第一季到第四季（指引）新增營收 ÷ 新增計費 MW,,source
 mw_q1,1000,MW,Derived,,,Q2 新聞稿：單季新增近 500 MW 至 1.5 GW 倒推,,在役 MW（2026-03-31；只供上一列）,,
-p_own_q4,=p_q4g,US$M／MW·年,Derived,=p_q3act,=p_inc,基準＝公司第四季指引換算；低＝第三季實績；高＝今年新增產能的平均,,採用：2026 年第四季每計費 MW 年收入（全機隊）,,
+p_own_q4,=(p_q3act+p_q4g)/2,US$M／MW·年,Assumed,=p_q3act,=p_q4g,基準＝第三季實績與第四季指引換算的中點；低＝第三季實績；高＝第四季指引換算,,採用：每計費 MW 年收入（FY2027 起的價格水準，以第四季機隊組成表示）,,
 ret_opt,1,—,Assumed,0,,判斷：理性的經營者不會用虧本價格換新設備,,DCF 允許停止汰換（1＝企業價值取「持續汰換」與「停止汰換、把現有設備用到報廢」較高者；0＝舊法：一律換新）,,
+eq12_sh,=0.007+0.043,十億股,Verified,,,CoreWeave 8-K（2026-12-09；https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm）,,"2026-12-09 增資股數（700 萬股＋4,300 萬股預付認股權證）",,
+eq12_cash,2.9604,US$B,Verified,,,"CoreWeave 8-K（2026-12-09；https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm）：net proceeds approximately $2,960.4 million",,2026-12-09 增資淨額,,
+atm_cash,0.65,US$B,Verified,,,CoreWeave 新聞稿 2026-12-07（investors.coreweave.com，Advances Financing Strategy）：approximately $650 million,,2026 年第四季市價發行（ATM）取得的現金,,
+atm_sh,=atm_cash/50,十億股,Assumed,=atm_cash/60,=atm_cash/40,股數未揭露；以第四季股價約 40–60 美元的中段估,,2026 年第四季市價發行股數（＝金額 ÷ 平均價 50 美元）,,
+sh_pf,=sh_out+eq12_sh+atm_sh,十億股,Derived,,,公式,,評價用流通股數（10-30 封面＋12 月增資＋市價發行）,,
+cash_pf,=cash_q3+eq12_cash+atm_cash,US$B,Derived,,,公式,,評價用現金（9-30＋12 月增資＋市價發行）,,
