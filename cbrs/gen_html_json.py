@@ -25,7 +25,7 @@ S = {x["id"]: x for x in cfg["sections"]}
 RD, PLW, RV, CW, SW, VW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"], wb["Val"]
 r13 = find("README", "v1.3 展示層")
 RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-assert str(RD[f"A{RM['ver']}"].value).startswith("v0.1.6"), RD[f"A{RM['ver']}"].value
+assert str(RD[f"A{RM['ver']}"].value).startswith("v0.2"), RD[f"A{RM['ver']}"].value
 cfg["layout"] = "v1.3"
 old_note = list(cfg["hero"]["note"])
 assert old_note[0] == "投資建議依加權目標價判定：", old_note
@@ -59,9 +59,19 @@ va[i_bar] = four
 va.insert(i_bar + 1, {"type": "note", "parts": old_note})
 va.insert(i_bar + 1, tbl4)
 assert i_bar == 0
+# v0.2：同業倍數依毛利率差距打折、只看單一方法的評等（Val 0.8），橫幅多一格並列
+a0 = find("Val", "0.8 對照"); a1 = next(r for r in range(a0, VW.max_row + 1) if str(VW.cell(r, 1).value).startswith("放空與中立的分界"))
+AF = {"Cerebras FY": "p1", "晶片同業": "p1", "毛利率差距": "n2", "同業倍數依": "n2", "只看": "sp1", "放空與": "n2"}
+def alt_v(r):
+    lb = str(VW.cell(r, 1).value)
+    return f"@Val!B{r}" + ("" if isinstance(VW.cell(r, 2).value, str) else "|" + ("sp1" if "上檔空間" in lb else next(f for k, f in AF.items() if lb.startswith(k))))
+va.insert(i_bar + 2, {"type": "table", "caption": "兩種估值方法一不一致，以及同業倍數依毛利率差距打折的結果（對照，不進目標價）", "head": ["項目", "數值", "說明"],
+                      "rows": [[f"@Val!A{r}", alt_v(r), f"@Val!E{r}"] for r in range(a0 + 2, a1 + 1)]})
+r_at, r_au = find("Val", "同業倍數依毛利率差距打折：加權目標價"), find("Val", "同業倍數依毛利率差距打折：上檔空間")
+cfg["hero"]["tiles"].insert(2, [["同業倍數依毛利率差距打折時的目標價", "（美元）"], f"@Val!B{r_at}|n2", ["上檔空間 ", f"@Val!B{r_au}|sp1", "，評等 ", f"@Val!B{r_au + 1}"]])
 va_intro = S["valuation"].pop("intro", None)
 if va_intro:
-    va.insert(3, {"type": "note", "parts": [va_intro]})
+    va.insert(4, {"type": "note", "parts": [va_intro]})
 
 # ---- 3. 敏感度：加權目標價相對基準（H 位置） ----
 t0 = find("Sens", "加權目標價相對基準（HTML"); r1 = t0 + 2; r2 = r1

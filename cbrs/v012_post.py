@@ -268,7 +268,7 @@ def val_g(wb):
             ("④ 市場共識目標價", cons, "=" + cons_src)]
     for labl, ref, note in rows:
         V.cell(r, 1, labl); V.cell(r, 2, "=" + ref).number_format = "0.00"; V.cell(r, 3, f"=B{r}/px-1").number_format = "+0.0%;-0.0%"; V.cell(r, 4, note); r += 1
-    V.cell(r, 1, f"=A{r_px}"); V.cell(r, 2, "=px").number_format = "0.00"; V.cell(r, 4, "equibles 11-06 收盤 − 當日漲跌（In 頁 px 列；Derived）"); r += 1
+    V.cell(r, 1, f"=A{r_px}"); V.cell(r, 2, "=px").number_format = "0.00"; V.cell(r, 4, "In 頁 px 列（每週換價）"); r += 1
     return r0
 
 
@@ -463,7 +463,7 @@ def readme13(wb, PR, RVA, PLA, SEN, CO):
     put("hero", T("現金流折現 "), f'TEXT({dcf},"0")', T(" 美元遠低於現價 "), 'TEXT(px,"0")', T(" 美元（擴建期自由現金流為負）；同業營收倍數法 "), f'TEXT({cadj},"0")',
         T(" 美元。兩者各半加權 "), f'TEXT({tp},"0")', T(" 美元，評等「"), rec, T("」。關鍵在 OpenAI 合約每 MW 年營收與計費 MW 的擴張速度。"))
     put("rec", T("評等「"), rec, T("」的前提：兩種方法各半。只看現金流折現時評等為"), REC5(f"({dcf}/px-1)"), T("（"), f'TEXT({dcf}/px-1,"+0%;-0%")',
-        T("），只看同業營收倍數法時為"), REC5(f"({cadj}/px-1)"), T("（"), f'TEXT({cadj}/px-1,"+0%;-0%")', T("）；兩法分歧大，加權結果落在中立區間。"))
+        T("），只看同業營收倍數法時為"), REC5(f"({cadj}/px-1)"), T("（"), f'TEXT({cadj}/px-1,"+0%;-0%")', T("）；兩法相差很大，評等是兩者平均的結果。"))
     put("o1", T("目標價：加權目標價 "), f'TEXT({tp},"0.00")', T(" 美元，比現價 "), 'TEXT(px,"0.00")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0.0%")', T("，評等「"), rec,
         T("」。現金流折現 "), f'TEXT({dcf},"0.00")', T(" 美元（折現率 "), 'TEXT(wacc,"0.0%")', T("），同業比較法 "), f'TEXT({cadj},"0.00")',
         T(" 美元＝同業前瞻營收倍數中位數 "), f'TEXT({pmed},"0.0")', T(" 倍 × FY2028 營收（情境加權）÷ 股數。"))
