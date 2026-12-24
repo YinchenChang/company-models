@@ -16,6 +16,7 @@ CASES = [
     ("shp", "Trainium 份額 −10／＋10 個百分點（CY2027 起）", dict(shp="(-0.10)"), dict(shp="0.10")),
     ("shs", "Trainium 份額取低／高值（CY2027 起；低 40%、30%，高 75%、85%，高值受 1 − Marvell 上限）", dict(shs="_lo"), dict(shs="_hi")),
     ("uf", "世芯 Trainium 顆數 ×0.8／×1.2（CY2027 起）", dict(uf="uf_lo"), dict(uf="uf_hi")),
+    ("nn", "AI 晶片顆數改用非輝達平台係數（2028 年 0.95、2029 年 0.80，保守情境同比例；基準用全體係數；只有高案）", None, dict(um28="MIN(1,um28_{s}*0.95/um28_B)", um29="MIN(1,um29_{s}*0.8/um29_B)")),
     ("pfc", "2 奈米每顆營收係數 ×0.8／×2.5（CY2028 起；基準 B 1.2）", dict(pfc="pfc_A_lo"), dict(pfc="pfc_A_hi")),
     ("fh", "代購 HBM 並計入營收的比例 0.6（基準 0；只有高案）", None, dict(fh="f_al_hi")),
     ("mc", "Trainium 量產毛利率 10%／16%（基準 13%）", dict(mc="m_trn_lo"), dict(mc="m_trn_hi")),

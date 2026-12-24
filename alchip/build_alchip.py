@@ -147,8 +147,8 @@ for s in SC:
         "FY2025 營收 −40.1%（舊量產專案結束；經濟日報）" if s == "A" else "—")
     inp(f"g_oL_{s}", f"其他營收年增 FY2028–29（情境 {s}）", "%", -0.15, GO[s][1], 0.25, "Assumed", "同上", "—")
 # v0.3（2026-12-25）：公司稱約 US$1B、明年約第二季起；基準打七折（理由見 README.md v0.3）
-inp("new27_A", "美系新客戶量產營收 FY2027（情境 A；Trainium 以外的第二個大專案）", "US$B", 0.7, 1.0, 1.3, "Interested-party", "公司 3Q26 法說（2026-11-06；媒體整理）：美系新客戶 2027 年約第二季起量產、貢獻約 10 億美元，2027 年營收三位數成長：https://uanalyze.com.tw/articles/6561158625", "A＝公司說法全額")
-inp("new27_B", "美系新客戶量產營收 FY2027（情境 B）", "US$B", 0.48, 0.70, 1.0, "Assumed", "同上（公司說法打七折；折扣幅度是假設）", "使 2027 年營收約 45 億美元，落在公司答覆「40–50 億美元以目前展望可以達成，但不保證」的中間；低值 0.48＝剛好達到三位數成長（+100%）；高值＝公司說法全額。前版沒有這一項")
+inp("new27_A", "美系新客戶量產營收 FY2027（情境 A；Trainium 以外的第二個大專案）", "US$B", 0.7, 1.0, 1.3, "Interested-party", "公司 3Q26 法說（2026-11-06；媒體整理）：美系新客戶 2027 年約第二季起量產、貢獻約 10 億美元，2027 年營收三位數成長：https://uanalyze.com.tw/articles/6561158625", "A＝公司說法全額；FY2028 再乘三季換全年後約 13 億美元，高於公司說的滿一年約 10 億，偏樂觀")
+inp("new27_B", "美系新客戶量產營收 FY2027（情境 B）", "US$B", 0.48, 0.70, 1.0, "Assumed", "同上；公司說法是滿一年約 10 億美元，2027 年約第二季起量產、只有三季（約 7.5 億），再扣放量初期", "使 2027 年營收約 45 億美元。公司對 40–50 億美元的說法有兩種轉述：「可以達成，但不保證」與「可以實現」。低值 0.48＝剛好達到三位數成長（+100%）；高值＝全額。前版沒有這一項")
 inp("new27_C", "美系新客戶量產營收 FY2027（情境 C）", "US$B", 0.0, 0.35, 0.7, "Assumed", "同上（遞延約半年）", "C＝公司說法的三分之一；低值＝沒有這個客戶")
 inp("new_an", "美系新客戶：全年化倍數（2027 年約第二季起出貨，只有三季）", "x", 1.0, "=4/3", 1.6, "Derived", "4 季 ÷ 3 季；FY2028、FY2029＝FY2027 金額 × 本值 × 該年情境顆數係數 um28／um29", "公司沒有給 2028 年以後的金額：未找到")
 inp("gmadj", "其他營收毛利率調整（Sens 用；基準 0）", "pt", -0.03, 0.0, 0.03, "Assumed", "無", "其他營收毛利率為 FY2026 殘差（Derived），之後沿用")
@@ -366,7 +366,7 @@ FYS = (2025, 2026, 2027, 2028, 2029); FC = {2025: "C", 2026: "D", 2027: "E", 202
 FADE = (2030, 2031, 2032); FADEFILL = PatternFill("solid", fgColor="E7E6E6")
 BU = (2026, 2027, 2028, 2029); F3 = (2027, 2028, 2029)
 DEFP = dict(scn="A", new="new27_{s}", uf="1", shs="", shp="0", pfc="pfc_{s}", fh="f_al", mh="m_hbm", mc="m_trn", gta="gta_{s}", fx="fx",
-            go27="g_o27_{s}", goL="g_oL_{s}", gma="0", phi="phi", opxa="0", nonop="nonop_f", tax="tax", fg="fade_g{s}", fm="fade_m{s}", wta=None)
+            go27="g_o27_{s}", goL="g_oL_{s}", gma="0", phi="phi", opxa="0", nonop="nonop_f", tax="tax", fg="fade_g{s}", fm="fade_m{s}", wta=None, um28="um28_{s}", um29="um29_{s}")
 def engine(ws, r0, title, **over):
     P = dict(DEFP); P.update(over); s = P["scn"]
     if SIL.COORD_ALT and P["wta"] is None and s != "A":   # 三層協調 C4 另一側讀數建置（tools/coord/alt_run.py）：情境 B、C 於 CY2027 起產業量（顆數）× wta（＝另一側讀數比值）；情境 A＝供給側讀數不縮放
@@ -387,8 +387,8 @@ def engine(ws, r0, title, **over):
         ws.cell(r, 1, t).font = BOLD; r += 1
     def uexp(y):
         if y <= 2027: return f"u_trn_{y % 100}"
-        if y == 2028: return f"u_trn_28*um28_{s}"
-        return f"u_trn_28*(1+g29_trn)*um29_{s}"
+        if y == 2028: return f"u_trn_28*{p('um28')}"
+        return f"u_trn_28*(1+g29_trn)*{p('um29')}"
     def shr_(y):
         if y == 2026: return "=al_trn_26"
         k = f"al{min(y, 2028) % 100}_{s}{P['shs']}"
@@ -413,7 +413,7 @@ def engine(ws, r0, title, **over):
     row("ppu", "每顆世芯營收（校準後）", "US$K", {FC[y]: f"=IF({FC[y]}{R['b']}>0,{FC[y]}{R['asu']}/{FC[y]}{R['b']},0)" for y in BU})
     sec_("B. 其他營收（NRE＋非 Trainium 量產；FY2027 起簡化成長率）")
     row("oth", "其他（NRE＋非 Trainium 量產）", "NT$B", {"C": "=a25_oth", "D": "=a26_oth", "E": f"=D{r}*(1+{p('go27')})", "F": f"=E{r}*(1+{p('goL')})", "G": f"=F{r}*(1+{p('goL')})"})
-    row("new", "美系新客戶量產（v0.3；FY2028 起＝FY2027 × 全年化倍數 × 情境顆數係數）", "NT$B", {"C": 0, "D": 0, **{FC[y]: f"={p('new')}*{P['fx']}" + ("" if y == 2027 else f"*new_an*um{y % 100}_{s}") + _wx(y) for y in F3}},
+    row("new", "美系新客戶量產（v0.3；FY2028 起＝FY2027 × 全年化倍數 × 情境顆數係數）", "NT$B", {"C": 0, "D": 0, **{FC[y]: f"={p('new')}*{P['fx']}" + ("" if y == 2027 else f"*new_an*{p('um' + str(y % 100))}") + _wx(y) for y in F3}},
         note="公司稱 2027 年起的第二大營收專案（量產，不是設計費），毛利率比照 Trainium 量產")
     row("rev", "營收", "NT$B", {FC[y]: f"={FC[y]}{R['oth']}+{FC[y]}{R['trn']}+{FC[y]}{R['new']}" for y in FYS})
     row("g", "營收年增", "%", {FC[y]: f"={FC[y]}{R['rev']}/{FC[y - 1]}{R['rev']}-1" for y in FYS[1:]}, "0.0%")
@@ -461,7 +461,7 @@ PL["A1"] = "PL — 世芯-KY 損益（十億新台幣；EPS 新台幣、基本�
 PB = {}; r0 = 60
 SCN_T = {"A": "情境 A（順利）：顆數基準（tsmc 情境 A）；世芯 Trainium 份額 55%；2 奈米每顆營收 ×1.5；Trainium 毛利率 +1pt；其他營收 +15%／+12%",
          "B": f"情境 B（平平）：CY2028 顆數 ×{TS['um28_B'][0]:.3f}、CY2029 ×{TS['um29_B'][0]:.3f}（tsmc 情境 B）；份額 50%／45%；2 奈米 ×1.2；其他營收 +5%",
-         "C": "情境 C（不如預期）：CY2028–29 顆數 ×0.6（tsmc 情境 C）；份額 40%／35%；2 奈米 ×1.0；Trainium 毛利率 −2pt；其他營收 −10%／−5%"}
+         "C": f"情境 C（不如預期）：CY2028 顆數 ×{TS['um28_C'][0]:.3f}、CY2029 ×{TS['um29_C'][0]:.3f}（tsmc 情境 C）；份額 40%／35%；2 奈米 ×1.0；Trainium 毛利率 −2pt；其他營收 −10%／−5%"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s, **_SENS_OV)
     r0 = PB[s]["end"] + 2
@@ -680,8 +680,8 @@ for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
     V.cell(i, 4, dt); V.cell(i, 5, src); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "台灣 ASIC 設計服務（創意、智原）＋ASIC 對手（聯發科、博通、邁威爾）；不含 A 股（非 A 股公司，Andy 2026-10-25 11:53）")
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "#,##0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(fwd_w27*{_PE(c, 2027)}+fwd_w28*{_PE(c, 2028)}+fwd_w29*{_PE(c, 2029)})" for c in "BCD"), None, None], "#,##0.00",
+     "目標時點＝現價日＋12 個月；前瞻 EPS＝目標時點起算未來 12 個月，依 FY2027／FY2028／FY2029 落在該區間的天數加權（權重見本頁第 36 列，隨現價日自動更新；會計年度＝日曆年）")
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "#,##0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -783,7 +783,7 @@ RC.cell(rr_, 1, "C. EPS 與營收 vs 券商（校準未使用）").font = BOLD; 
 rec("FY2027 EPS vs 美系外資甲", "=b1_eps27", pl("eps", 2027), "旺得富 2026-08-17", "")
 rec("FY2027 EPS vs 理財周刊作者", "=aut_eps27", pl("eps", 2027), "理財周刊 2026-09-06", "")
 rec("FY2027 營收 vs 理財周刊作者", "=aut_rev27", pl("rev", 2027), "理財周刊 2026-09-06", "", fmt="#,##0.0")
-rec("共識前瞻 12 月 EPS vs 模型（情境加權 2／12 × FY2027＋10／12 × FY2028）", "=cons_feps", lambda s: f"=Val!B{T['feps']}", "stockanalysis 前瞻 P/E 推得", "三欄同值（情境加權）")
+rec("共識前瞻 12 月 EPS vs 模型（情境加權；目標時點起算未來 12 個月）", "=cons_feps", lambda s: f"=Val!B{T['feps']}", "stockanalysis 前瞻 P/E 推得", "三欄同值（情境加權）")
 RC.cell(rr_, 1, "D. 校準與份額").font = BOLD; rr_ += 1
 rec("k_x（校準係數）", None, lambda s: f"=PL!D{PB[s]['kx']}", "公司 FY2026 3 奈米營收 ÷ 未校準", "< 1：世芯營收為晶片與封裝轉售，不含模組其他價值；CY2026 只有約 7 個月量產", fmt="0.000")
 rec("其他營收毛利率（FY2026 殘差）", None, lambda s: f"=PL!D{PB[s]['gmx']}", "FY2026 毛利殘差", "1Q26 綜合毛利率 50.2%（NRE 比重高）", fmt="0.00%")
@@ -902,7 +902,7 @@ def _wta_in(wb):
     from openpyxl.styles import Font as _F
     from openpyxl.workbook.defined_name import DefinedName as _DN
     ws = wb["In"]; r = ws.max_row + 2
-    ws.cell(r, 1, "Z. Wattonomics 錨定係數（敏感度用；Siliconomics v0.13）").font = _F(bold=True); r += 1
+    ws.cell(r, 1, f"Z. Wattonomics 錨定係數（敏感度用；Siliconomics {SIL.VERSION}）").font = _F(bold=True); r += 1
     rows = []; SIL.wta_rows(lambda *a: rows.append(a))
     for a in rows:
         for j, v in enumerate(a, 1):
@@ -961,7 +961,7 @@ SB_W = engine(SE, _t0 + 6, "案例區塊：Wattonomics 錨定（情境 B × wta�
 for _y in FADE:   # 淨利率收斂目標：情境 B 規則（FY2029 淨利率 × 0.9）套用在本案例自己的 FY2029
     _c = SE[f"{FC[_y]}{SB_W['nim']}"]; assert "fade_mB" in _c.value; _c.value = _c.value.replace("fade_mB", f"($G{SB_W['nim']}*0.9)")
 _ew = lambda y: f"{FC[y]}{SB_W['eps']}"; _eb = lambda y: f"PL!{FC[y]}{SUMR[('B', 'eps')]}"
-_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, T, [(2027, "2/12"), (2028, "10/12")], '#,##0.00')
+_W = _wta_tp_t(SE, SB_W["end"] + 1, _ew, _eb, T, [(2027, "fwd_w27"), (2028, "fwd_w28"), (2029, "fwd_w29")], '#,##0.00')
 # v0.2：DCF 改為標準版（FCFF＋WACC）：本路徑在 DCF 頁另寫一個明細區塊（與三情境同式），覆寫 _wta_tp_t 的舊股東現金流 DCF 列
 _RW = ddetail(dpaths({"B": SB_W}, "Sens!", lab="Wattonomics 錨定 × 情境", names=("B",)), "Sens 案例路徑：Wattonomics 錨定（情境 B × wta）FCFF 明細（未進基準）")
 _wr = int(_W["tp_w"][1:]) - 3
@@ -1185,11 +1185,34 @@ if os.environ.get("ALCHIP_SENS") != "1":
       assert _a2.startswith("版本：v0.2.7（"), _a2[:40]
       wb["README"]["A2"].value = _a2.replace("版本：v0.2.7（", "版本：v0.2.8（2026-12-07：淨現金橋、股利與評價用股數改 3Q26 財報附註；前版 v0.2.7，2026-11-21）；v0.2.7（", 1)
 if os.environ.get("ALCHIP_SENS") != "1":
-    print(_vn.apply(wb, prev="v0.2.8", ver="v0.3", built="2026-12-25", note="公司最新數據與說法進模型——(1) 新增美系新客戶量產營收：2027 年 10／7／3.5 億美元（樂觀／基準／保守），公司說約 10 億美元、2027 年約第二季起，基準打七折是假設，使 2027 年營收約 45 億美元、落在公司答覆 40 至 50 億美元可以達成但不保證的中間；毛利率比照 Trainium 量產 13%；(2) 4Q26 營收改用 10、11 月月營收；(3) 同業聯發科、博通、邁威爾的未來 12 個月每股盈餘改成最近一次財報後的共識（103.5 → 150.7 元、17.4 → 21.3 美元、5.6 → 8.2 美元），同業中位數倍數因此下降。舊值、單獨影響與累加影響見資料夾 README.md", short="加入美系新客戶量產、4Q26 改用月營收、三家同業的前瞻每股盈餘改用最近財報後的共識"))
+    print(_vn.apply(wb, prev="v0.2.8", ver="v0.3", built="2026-12-25", note="公司最新數據與說法進模型——(1) 新增美系新客戶量產營收：2027 年 10／7／3.5 億美元（樂觀／基準／保守）；公司說滿一年約 10 億美元、2027 年約第二季起量產，基準只算三季；毛利率比照 Trainium 量產 13%；(2) 4Q26 營收改用 10、11 月月營收；(3) 五家同業倍數改用跨檔共用的未來 12 個月每股盈餘（智原是財報前舊值），同業法改以目標時點起算未來 12 個月；(4) 並列非輝達平台顆數係數的讀法。舊值、單獨影響與各種讀法見資料夾 README.md 與 Sens 頁末表", short="加入美系新客戶量產、4Q26 改用月營收、同業倍數改共用表"))
     if os.environ.get("COORD_RUN") != "1":
         _a2 = str(wb["README"]["A2"].value)
         assert _a2.startswith("版本：v0.2.8（"), _a2[:40]
         wb["README"]["A2"].value = _a2.replace("版本：v0.2.8（", "版本：v0.3（2026-12-25：加入美系新客戶量產、4Q26 改用月營收、同業前瞻每股盈餘更新；前版 v0.2.8，2026-12-07）；v0.2.8（", 1)
+# 第二輪（2026-12-25）：同業倍數照共用表（收盤 ÷ 未來 12 個月每股盈餘，跨檔同值）；目標時點與前瞻權重由現價日自動算
+def _round2(wb):
+    V, I = wb["Val"], wb["In"]
+    for r, f, e in ((28, 38.010716206361586, '收盤 ÷ 未來 12 個月 EPS 142.07 元（S&P Global 共識，stockanalysis 2026-12-04，18 位：2026 年 57.51、2027 年 143.96 加權；https://stockanalysis.com/quote/tpe/3443/forecast/；3Q26 財報後）'), (29, 32.855939342881214, '收盤 ÷ 前瞻 EPS 4.748 元（stockanalysis 統計頁 2026-10-16：197.5 ÷ Forward PE 41.6）。3Q26 財報前舊值；財報後共識沒有找到'), (30, 21.912238541207437, '收盤 ÷ 未來 12 個月 EPS 152.88 元（S&P Global 共識，stockanalysis 2026-12-16，23 位：2026 年 73.12、2027 年 154.67 加權；https://stockanalysis.com/quote/tpe/2454/forecast/；3Q26 財報後）'), (31, 14.260016770427834, '收盤 ÷ 未來 12 個月 EPS 21.35 美元（S&P Global 共識，stockanalysis 2026-12-10，4Q26 財報後：FY2027 19.76、FY2028 30.69 加權；https://stockanalysis.com/stocks/avgo/forecast/）'), (32, 14.8936687291418, '收盤 ÷ 未來 12 個月 EPS 8.21 美元（S&P Global 共識，stockanalysis 2026-12-10，3Q FY27 財報後：FY2027 4.34、FY2028 8.66 加權；https://stockanalysis.com/stocks/mrvl/forecast/）'),):
+        assert V.cell(r, 1).value and V.cell(r, 6).value == "Interested-party", (r, V.cell(r, 1).value)
+        V.cell(r, 3).value = f; V.cell(r, 4).value = "2026-11-20"; V.cell(r, 5).value = e
+    assert all(V.cell(36, c).value is None for c in range(1, 7)), "Val 第 36 列不是空列"
+    V["A36"] = "目標時點起算未來 12 個月：FY2027／FY2028／FY2029 的權重"
+    V["F36"] = "=DATE(2026,11,20)"; V["F36"].number_format = "yyyy-mm-dd"
+    V["B36"] = "=MAX(0,DATE(2027,12,31)-F36-365)/365"; V["D36"] = "=MAX(0,F36+365-DATE(2027,12,31))/365"; V["C36"] = "=1-B36-D36"
+    V["E36"] = "F 欄＝現價日（每週換價時自動更新）；目標時點＝現價日＋365 天"
+    for c in "BCD": V[c + "36"].number_format = "0.0%"
+    for n, c in (("px_date", "F"), ("fwd_w27", "B"), ("fwd_w28", "C"), ("fwd_w29", "D")):
+        wb.defined_names[n] = DefinedName(n, attr_text=f"Val!${c}$36")
+    import json as _js; _S, _r = wb["Sens"], wb["Sens"].max_row + 3   # 合理讀法並列（kyec/readings.py 的整本重算快照）
+    _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "readings.json")
+    if os.path.exists(_p):
+        _J = _js.load(open(_p, encoding="utf-8")); _S.cell(_r, 1, "合理讀法並列（第二輪；換掉該項輸入後整本重算的快照，kyec/readings.py；不回饋計算）").font = Font(bold=True)
+        for _j, _h in enumerate(("讀法", "加權目標價", "相對現價", "快照狀態"), 1): _S.cell(_r + 1, _j, _h).font = Font(bold=True)
+        for _i, _d in enumerate(_J, _r + 2):
+            _S.cell(_i, 1, _d["label"]); _S.cell(_i, 2, _d["tp"]).number_format = "#,##0.00"; _S.cell(_i, 3, f"=B{_i}/px-1").number_format = "+0.0%;-0.0%"
+        _S.cell(_r + 2, 4, f'=IF(ABS(B{_r + 2}/Val!B39-1)<0.0005,"CURRENT","STALE")')
+_round2(wb)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "alchip")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ALCHIP_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
