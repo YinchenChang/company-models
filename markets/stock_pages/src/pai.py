@@ -459,6 +459,7 @@ def make(key, out_html, out_json):
         if wc:
             tp_cmp, r_cmp = N("估值", "同業比較目標價（情境加權）", "Val", f"{wc}{j}"), j
     cmp_lab = lab(s, "Val", r_cmp) if r_cmp else ""
+    CMP0 = bool(cmp_lab and re.fullmatch(r"(同業比較|Comparable)[（(]?[^（(]{0,8}目標價[）)]?", short(cmp_lab, 80).strip()))   # 列名沒有多說口徑，就不印
     CMPN = "分部加總（倍數為假設）" if cmp_lab.startswith("分部加總") else "同業比較"
     import openpyxl as _ox
     _wb = _ox.load_workbook(s.wb.path, read_only=False, data_only=True)
@@ -487,7 +488,10 @@ def make(key, out_html, out_json):
     cmpS, r_cmpS = vscen("表2", "同業比較", [r"^Comparable（未調整", r"^Comparable 未調整（", r"^分部加總每股價值", r"^Comparable 情境目標價", r"^Comparable 目標價（股權價值", r"^每股價值.*Comparable 主腿"])
     # 標示跟著取到的列走：列名寫明「未調整」才標（未調整）；情境加權後等於同業比較目標價者是相對倍數調整後（2026-12-24 更正，原先一律標未調整）
     cmpS_tag = ("（未調整）" if cmpS and "未調整" in str(lab(s, "Val", r_cmpS)) else
-                "（相對倍數調整後）" if cmpS and tp_cmp and abs(0.25 * cmpS[0] + 0.5 * cmpS[1] + 0.25 * cmpS[2] - tp_cmp) <= abs(tp_cmp) * 0.002 else "")
+                "（相對倍數調整後）" if cmpS and tp_cmp and "分部加總" not in str(lab(s, "Val", r_cmpS)) and abs(0.25 * cmpS[0] + 0.5 * cmpS[1] + 0.25 * cmpS[2] - tp_cmp) <= abs(tp_cmp) * 0.002 else "")
+    if c.get("cmp_row"):   # Val 頁有兩列都叫「未調整」時，指定進加權的那一列
+        cmpS = [N("表2", f"同業比較 情境 {SC[i]}", "Val", f"{cc}{c['cmp_row']}") for i, cc in enumerate("BCD")]
+        cmpS_tag = ""
     if tpS is None and dcfS and cmpS:
         wv, _ = vn("表2", "DCF 權重", [r"^DCF 權重"])
         if wv is not None:
@@ -689,7 +693,7 @@ def make(key, out_html, out_json):
         q0 = f"用哪一種算法，{P}才值現在的股價？"
     c0 = card("c0", "圖 1｜本頁最重要的一張", q0, t0,
               hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=250),
-              "每一列是模型在那個算法、情境或換法下的 12 個月目標價；長條顏色＝用最新收盤算的評等。" + (f"顏色是估值評等；收支關卡不通過（{esc(gate_why)}），頁面評等為收支不足。" if GF else "") + (f"{CMPN}的口徑：{esc(short(cmp_lab, 60))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), "Val；Sens 頁各案。")
+              "每一列是模型在那個算法、情境或換法下的 12 個月目標價；長條顏色＝用最新收盤算的評等。" + (f"顏色是估值評等；收支關卡不通過（{esc(gate_why)}），頁面評等為收支不足。" if GF else "") + ("" if CMP0 else f"{CMPN}的口徑：{esc(short(cmp_lab, 60))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), "Val；Sens 頁各案。")
 
     i27 = iy.get("FY2027")
     pe_ok = (not c.get("no_pe")) and eps and i27 is not None and eps[i27] and eps[i27] > 0
@@ -729,7 +733,7 @@ def make(key, out_html, out_json):
     c2 = card("c2", "圖 2", "分部加總的目標價對最新收盤，在哪裡？" if SOTP else "三個目標價對最新收盤，各在哪裡？",
               (f"<b>本模型採分部加總</b>，沒有單獨的現金流折現與同業比較；加權目標價 {F(tp)} {UN}（{spct(up)}，{rate_lbl}）。" if (tp_dcf is None and tp_cmp is None) else f"<b>現金流折現 {F(tp_dcf)}（{sp(U(tp_dcf), 0)}）、{CMPN} {F(tp_cmp)}（{sp(U(tp_cmp), 0)}）</b>，兩法加權 {F(tp)} {UN}（{spct(up)}，{rate_lbl}）。"),
               hbar_chart([w for w in [("現金流折現", tp_dcf), (CMPN, tp_cmp), ("分部加總（加權目標價）" if SOTP else "兩法加權（主要目標價）", tp)] if w[1] is not None], UN, colors=[C[0], C[1], RCOL[vrate]], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=230),
-              "目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。" + (f"{CMPN}：{esc(short(cmp_lab, 80))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), f"Val!B{r_tp} 起。")
+              "目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。" + ("" if CMP0 else f"{CMPN}：{esc(short(cmp_lab, 80))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), f"Val!B{r_tp} 起。")
     t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
                f"樂觀 {F(tpS[0])}、基準 {F(tpS[1])}、保守 {F(tpS[2])} {UN}；相對最新收盤 {sp(U(tpS[0]), 0)}／{sp(U(tpS[1]), 0)}／{sp(U(tpS[2]), 0)}。",
                table(["項目"] + SC, ([["現金流折現（12 個月後）"] + [F(v) for v in dcfS]] if dcfS else []) + ([[f"{CMPN}{cmpS_tag}"] + [F(v) for v in cmpS]] if cmpS else []) + [["情境目標價"] + [F(v) for v in tpS], ["相對最新收盤"] + [sp(U(v), 0) for v in tpS]]),
@@ -759,6 +763,12 @@ def make(key, out_html, out_json):
             return "—"
         if v == -1 and re.search(r"[−-]1＝|無解", str(nt or "")):
             return "找不到解"
+        if isinstance(base, float) and base == 0 and "百分點" in item and abs(v) < 1:
+            return fmt(v * 100, 1) + " 個百分點"
+        if "乘數" in item and isinstance(base, float) and base == 1:
+            return fmt(v, 2 if abs(v) < 100 else 0) + " 倍"
+        if "P/B" in item and isinstance(base, float):
+            return fmt(v, 2) + " 倍"
         if re.search(r"β|彈性|P/E|EV/|EV／|倍數|本益比", item) and not ("倍" in item and base == 1):
             return fmt(v, 2 if abs(v) < 100 else 0)
         if "倍" in item and not isinstance(base, str) and base == 1:
@@ -782,6 +792,8 @@ def make(key, out_html, out_json):
                 return None if v is None else N("表4", nm, "Recon", f"{cc}{j}") if isinstance(v, float) else Sx("表4", nm, "Recon", f"{cc}{j}")
             base = rv(c_base, f"基準值：{a}")
             nt = rv(c_note, f"說明：{a}")
+            if isinstance(nt, str):
+                nt = re.split(r"[；;，]\s*驗證[：:]", nt)[0]   # 模型內部的重算驗證字串不上頁
             if hdr.get(c_sol, "").startswith("反解值"):            # 版式一：A＝反解目標，說明＝要改的那一項
                 tgt, item = a, short(str(nt or ""), 40, keep=True)
                 outs = [(tgt, rv(c_sol, f"反解值：{a}"))]
@@ -799,7 +811,7 @@ def make(key, out_html, out_json):
                 rr.append([esc(tg), esc(short(item, 50, keep=True)), fz(base, base, item), fz(sv, base, item, nt)])
     zero = [r for r in rr if "現價" in r[0] and not r[0].startswith(("升", "降"))]
     if zero:
-        txt4 = f"<b>以模型現價 {F(px)}（{pxd}）反解：</b>" + "；".join(f"{r[1]}要 {r[3]}（模型 {r[2]}）" for r in zero[:3]) + "。"
+        txt4 = f"<b>以模型現價 {F(px)}（{pxd}）反解：</b>" + "；".join((f"只改{r[1]}，找不到能讓目標價等於現價的值（模型 {r[2]}）" if r[3] in ("找不到解", "超出可行範圍") else f"{r[1]}要 {r[3]}（模型 {r[2]}）") for r in zero[:3]) + "。"
         txt4 += " 最新收盤與模型現價相同，所需變動不變。" if abs(mv) < 0.005 else f" 最新收盤比模型現價 {spct(mv, 0)}，所需變動{'更大' if (mv > 0) == (rate in ('放空', '強力放空', '中立')) else '較小'}。"
     else:
         has_rev = any("反解" in str(lab(s, "Recon", j) or "") for j in s.idx.get("Recon", {}))
@@ -852,7 +864,8 @@ def make(key, out_html, out_json):
         na = sum(1 for cc in COLS if re.search(r"A\s*$", str(s.idx["PL"][hdr_pl].get(cc, ""))))
     epsv = [v for v in (eps or []) if v is not None]
 
-    take5 = f"營收 {Y[0]} {fmt(rev[0], 1)} → {Y7[-1]} {fmt(rev[len(Y7) - 1], 1)} {MU}"
+    i0 = next((i for i, v in enumerate(rev) if v), 0)   # 第一個有數字的年度（未取得的年度不寫成 0）
+    take5 = f"營收 {Y[i0]} {fmt(rev[i0], 1)} → {Y7[-1]} {fmt(rev[len(Y7) - 1], 1)} {MU}"
     if om and i27 is not None and om[i27] is not None:
         take5 += f"；FY2027 營業利益率 {pct(om[i27], 1)}"
     if pe27:
@@ -882,13 +895,16 @@ def make(key, out_html, out_json):
             sser.append({"name": short(nm, 16), "y": y_})
         # 設定 seg_skip_empty=True 時：開頭幾年所有分部都是空白（模型未收該年分部實績）就不畫那幾年，不把空白畫成 0。
         # 預設關閉：2026-12-21 試產全部 pai 頁，另有約 50 頁的開頭年度同樣是空白，一律打開會改到那些頁；其餘空白照舊以 0 計（堆疊圖本來就不畫 0）
-        k0 = next((i for i in range(len(Y7)) if any(x["y"][i] is not None for x in sser)), 0) if c.get("seg_skip_empty") else 0
+        # 2026-12-25 起（重出的頁才生效）：開頭幾年分部有缺、加總對不上合併營收（差超過 1%）就不畫，不把未取得的分部畫成 0
+        ok6 = [all(x["y"][i] is not None for x in sser) or (rev[i] and abs(sum(x["y"][i] or 0 for x in sser) / rev[i] - 1) <= 0.01) for i in range(len(Y7))]
+        k0 = next((i for i in range(len(Y7)) if ok6[i]), 0)
+        gap6 = [y for i, y in enumerate(Y7) if i >= k0 and rev[i] and abs(sum(x["y"][i] or 0 for x in sser) / rev[i] - 1) > 0.01]
         for x in sser:
             x["y"] = [0.0 if v is None else v for v in x["y"][k0:]]
         big = max(sser, key=lambda x: x["y"][len(Y7) - k0 - 1])
         c6 = card("c6", "圖 6", "營收由哪幾塊組成？", f"{Y7[-1]} 最大的一塊是「{esc(big['name'])}」{fmt(big['y'][-1], 1)} {MU}（占 {pct(big['y'][-1] / rev[len(Y7) - 1], 0)}）。" + (T(c["seg_note"]) if c.get("seg_note") else ""),
                   bar_chart(Y7[k0:], sser, MU, stacked=True, split=max(na - 1 - k0, 0)),
-                  "基準情境的分部營收（模型 PL 頁）；未揭露的年度為 0。" if not k0 else f"基準情境的分部營收（模型 PL 頁）；{'、'.join(Y7[:k0])} 模型未收分部實績，不畫。", f"PL 第 {segs[0][0]}–{segs[-1][0]} 列（情境 B）。")
+                  ("基準情境的分部營收（模型 PL 頁）。" if not k0 else f"基準情境的分部營收（模型 PL 頁）；{'、'.join(Y7[:k0])} 分部實績不完整，不畫。") + (f"分部加總與合併營收不同（{'、'.join(gap6)} 差超過 1%），差額是分部間沖銷或未列出的其他營收，合併營收以表 5 為準。" if gap6 else ""), f"PL 第 {segs[0][0]}–{segs[-1][0]} 列（情境 B）。")
     else:
         c6 = ""
     if len(SCS) < 3 and len(rev_alt) == 2:

@@ -36,13 +36,13 @@ STD = list("CDEFGHIJKL")   # FY2023 … FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
 VL = dict(dcfr="DCF 情境價值推到 12 個月後（港元）", cu="Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2027 營收 ＋ 淨現金（港元）", ca="Comparable（相對倍數調整後，進加權）",
-          tps="各情境目標價（DCF 權重 × DCF ＋ (1 − DCF 權重) × Comparable）", tp="加權目標價（港元）", dcf="DCF 目標價（情境加權，港元）", cmp="Comparable 目標價（EV ÷ 營收，情境加權，進加權，港元）",
+          tps="各情境目標價（DCF 權重 × DCF ＋ (1 − DCF 權重) × Comparable）", tp="加權目標價（港元）", dcf="DCF 目標價（情境加權，港元）", cmp="Comparable 目標價（EV ÷ 毛利，情境加權，進加權，港元）",
           cmpu="Comparable 目標價（未調整，情境加權，港元）", px="現價（In 頁 px，港元）", up="上檔空間", rt="估值評等（只看上檔空間）",
           gate="收支關卡：FY2026–FY2030 自由現金流扣股利合計（百萬人民幣；情境 A／B／C）", gj="入不敷出判定", rec="投資建議",
           lq="期間流動性：情境 B 最低年末淨現金（FY2026–FY2030，百萬人民幣；不含新增舉債）", dist="距最近級距邊界（百分點）", bnd="翻轉目標價：升一級／降一級（港元）",
           a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻", a3="上檔三段歸因：相對倍數調整貢獻", pd2="期間：持有（股價日 → 目標價時點，年）", wk="WACC／ke／g／RONIC",
-          evs="現行 EV ÷ 近四季營收：速騰聚創", evm="同業 EV ÷ 近四季營收中位數（4 家）", rel="現行相對倍數（速騰聚創 ÷ 同業中位數）",
-          sg1="子群中位數（純展示）：LiDAR（禾賽、Ouster）", sg2="子群中位數（純展示）：感知晶片與系統（Mobileye、地平線）",
+          evs="現行 EV ÷ 近四季毛利：速騰聚創", evm="同業 EV ÷ 近四季毛利中位數（4 家）", rel="現行相對倍數（速騰聚創 ÷ 同業中位數）",
+          sg1="子群 EV ÷ 毛利中位數（純展示）：LiDAR（禾賽、Ouster）", sg2="子群 EV ÷ 毛利中位數（純展示）：感知晶片與系統（Mobileye、地平線）",
           ipe="隱含 EV ÷ FY2027 營收（加權目標價，情境 B 營收）", pe="隱含 P/E：加權目標價 ÷ 情境 B FY2028 EPS（港元換算）")
 VR = {k: find(V, t) for k, t in VL.items()}
 def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
@@ -53,9 +53,9 @@ def nourl(sh, coord, f=""):
     return "（出處含網址，見 xlsx）" if isinstance(v, str) and "http" in v else f"@{sh}!{coord}" + (f"|{f}" if f else "")
 
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（百萬人民幣）", dd="負債 D（借款＋租賃）", kd="稅後 kd", wacc="WACC", g="永續成長率 g（上限 3% 與 rf 取小）", ronic="RONIC",
-                                       nc="淨現金（2026-06-30）＝現金 − 借款 − 租賃 − 6-30 後買回").items()}
+                                       nc="淨現金（2026-09-30 推算）＝現金 − 借款 − 租賃 − 買回 − 未付保固準備").items()}
 DB = find(D, "情境 B（基準）")
-DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", stub="＋Stub 期 FCFF（2026 下半年＝FY2026 模型 FCFF − 上半年實績）",
+DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", stub="＋Stub 期 FCFF（2026 第四季）",
                                           eq="股權價值（百萬人民幣）", psv="每股價值（評價日，人民幣）", d12="DCF 情境價值推到 12 個月後（港元；×(1＋ke)^t − 期間股利）", tvsh="終值占 EV",
                                           alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（港元，推到 12 個月後）").items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
@@ -79,7 +79,7 @@ def main_tor(side, rs):
 sens_blocks = [main_tor("低", lo), main_tor("高", hi), {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "kv", "items": [["建置快照代號", "@Sens!D2"], ["@Sens!A3", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、同業選法、折現率加碼、終值替代法", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -96,7 +96,7 @@ hero = {"rec": vv("rec"),
                   [f"@Val!A{VR['cmp']}", vv("cmp", "B", "n2"), ""],
                   [il("px"), iv("px", "n3"), ["股價基準日 ", iv("px_date")]]],
         "note": ["估值評等", vv("rt"), "（只看上檔空間）；收支關卡", vv("gj"), "（情境 B 自由現金流扣股利，FY2026–FY2030 合計 ", vv("gate", "C", "n0"),
-                 " 百萬人民幣）。Comparable 用同業營收倍數 ", vv("evm", "B", "n2"), " 倍（現行 ", vv("evs", "B", "n2"), " 倍）；只看 DCF 的目標價為 ", vv("dcf", "B", "n2"), " 港元。"]}
+                 " 百萬人民幣）。Comparable 用同業 EV ÷ 毛利倍數 ", vv("evm", "B", "n2"), " 倍（現行 ", vv("evs", "B", "n2"), " 倍）；只看 DCF 的目標價為 ", vv("dcf", "B", "n2"), " 港元。"]}
 
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "theme", "title": "營收依分部堆疊（百萬人民幣）與營業利益率：FY2026–FY2032（情境 B）：FY2024–FY2032（情境 B）", "x": f"@PL!F{B['hdr']}:L{B['hdr']}", "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.3,
@@ -108,13 +108,13 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：每台 NOA 車對應速騰 ADAS 出貨的年變化（情境 B ", iv("shr_B", "p1"), "）、ADAS 單價年變化（", iv("dasp_B", "p0"), "）、毛利率起點（", iv("gm0", "p1"), "）、營業費用對營收成長的彈性（", iv("e_ox", "n2"), "）。"]]},
+        ["承重變數：每台 NOA 車對應速騰 ADAS 出貨的年變化（情境 B ", iv("shr_B", "p1"), "）、ADAS 單價年變化（", iv("dasp_B", "p0"), "）、毛利率起點（", iv("gm0", "p1"), "）、營業費用對營收成長的彈性（", iv("e_ox2", "n2"), "）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 港元（DCF ", vv("dcf", "B", "n2"), "、Comparable ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n3"), " 港元上檔 ", vv("up", "B", "sp1"),
          "，估值評等", vv("rt"), "、投資建議", vv("rec"), "。"],
-        ["上檔來源：DCF 貢獻 ", vv("a1", "B", "sp1"), "、Comparable 貢獻 ", vv("a2", "B", "sp1"), "。市場給速騰的營收倍數 ", vv("evs", "B", "n2"), " 倍，為同業中位數 ", vv("evm", "B", "n2"),
+        ["上檔來源：DCF 貢獻 ", vv("a1", "B", "sp1"), "、Comparable 貢獻 ", vv("a2", "B", "sp1"), "。市場給速騰的 EV ÷ 毛利倍數 ", vv("evs", "B", "n2"), " 倍，為同業中位數 ", vv("evm", "B", "n2"),
          " 倍的 ", vv("rel", "B", "n2"), "；LiDAR 同業中位數 ", vv("sg1", "B", "n2"), " 倍。結論承重在這個類比。"],
         ["獲利拐點：情境 B 的營業利益 FY2025 ", f"@PL!E{B['op']}|n0", " → FY2026 ", f"@PL!F{B['op']}|n0", " → FY2028 ", f"@PL!H{B['op']}|n0", " 百萬人民幣；FY2032 ", f"@PL!L{B['op']}|n0", "；毛利率 ", f"@PL!F{B['gm']}|p1", " → ", f"@PL!L{B['gm']}|p1", "，情境 B 到 FY2032 仍未轉正。"],
         ["收支：情境 B FY2026–FY2030 自由現金流合計 ", vv("gate", "C", "n0"), " 百萬人民幣，", vv("gj"), "；情境 C 合計 ", vv("gate", "D", "n0"), "。"],
@@ -147,8 +147,8 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
              + [[f"@DCF!A{DK['nc']}", f"@DCF!B{DK['nc']}|n0", "", ""], [f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n0", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n1", "", ""]]},
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("evs", "n2"), ("evm", "n2"), ("rel", "n2"), ("sg1", "n2"), ("sg2", "n2"), ("ipe", "n2"), ("pe", "n1"), ("wk", ""))]},
-    {"type": "table", "collapse": True, "summary": "展開：同業 EV ÷ 近四季營收", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("ev_hsai", "ev_oust", "ev_mbly", "ev_hor", "ev_med", "ev_self")]},
+    {"type": "table", "collapse": True, "summary": "展開：同業 EV ÷ 近四季營收、毛利率與 EV ÷ 毛利", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!I3"],
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"I{inr(k)}")] for k in ("ev_hsai", "ev_oust", "ev_mbly", "ev_hor", "ev_med", "ev_self", "gm_hsai", "gm_oust", "gm_mbly", "gm_hor", "gm_self", "egp_hsai", "egp_oust", "egp_mbly", "egp_hor", "evgp_med")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -186,7 +186,7 @@ drivers = {"id": "drivers", "title": "驅動因子：中國城市 NOA 新車 →
     {"type": "theme", "title": "中國城市 NOA 新車數（萬台，智慧車線）× 三情境與 ADAS 出貨（萬顆，情境 B）：FY2026–FY2032", "x": f"@PL!F{B['hdr']}:L{B['hdr']}", "fmt": "n0", "fmt_r": "n0", "stack": False, "pad": 1.25,
      "bars": [{"name": ["情境 ", s, "：中國城市 NOA 新車"], "y": pl("mkt", s, "F"), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#0b7a80"), ("C", "#d9a08f"))],
      "lines": [{"name": [f"@PL!A{B['au']}", "（情境 B）"], "y": pl("au", "B", "F"), "axis": "r", "color": "#3b3838", "labels": True}],
-     "caption": "長條＝智慧車線模型的中國城市 NOA 新車數（情境 A 讀高、B 讀基準、C 讀低）；折線＝情境 B 速騰 ADAS LiDAR 出貨（右軸，萬顆）。FY2026 出貨以上半年實績、第三季公告與第四季假設合成。"},
+     "caption": "長條＝智慧車線模型的中國城市 NOA 新車數（情境 A 讀高、B 讀基準、C 讀低）；折線＝情境 B 速騰 ADAS LiDAR 出貨（右軸，萬顆）。FY2026 出貨以前三季實績與第四季假設合成。"},
     {"type": "note", "parts": [f"@PL!A{find(P, 'PL — ', exact=False)}"]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照；進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@In!B{inr(f + '_scn')}", f"@In!D{inr(f + '_scn')}|{fm}", f"@In!E{inr(f + '_scn')}|{fm}", f"@In!F{inr(f + '_scn')}|{fm}"]
@@ -205,15 +205,15 @@ drivers = {"id": "drivers", "title": "驅動因子：中國城市 NOA 新車 →
     {"type": "h3", "text": "二、毛利與費用"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("gm0", "p1"), ("gmd_B", "p1"), ("e_ox", "n2"), ("oi26", "n0"), ("oi_lt", "n0"), ("tax_w", "p0"))]},
+              (("gm0", "p1"), ("gmd_B", "p1"), ("e_ox", "n2"), ("e_ox2", "n2"), ("oi26", "n0"), ("oi_lt", "n0"), ("tax_w", "p0"))]},
     {"type": "h3", "text": "三、全公司（現金流、折現、評價）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p1"), ("beta", "n2"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("sh_v", "n1"), ("cash_v", "n0"),
-               ("ev_med", "n2"), ("rel_k", "n2"), ("w_dcf", "p0"))]},
+              (("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p1"), ("beta", "n2"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("sh_v", "n1"), ("cash_v", "n0"), ("prov_pay", "n0"), ("stub_fcf", "n0"),
+               ("evgp_med", "n2"), ("rel_k", "n2"), ("w_dcf", "p0"))]},
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績、換算值）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("u_a_h1", "n2"), ("u_r_h1", "n2"), ("u_a_q3", "n2"), ("u_r_q3", "n2"), ("prod_h1", "n1"), ("asp_a0", "n0"), ("asp_r0", "n0"), ("sh_26", "n1"), ("pay_r", "p0"),
-                                                                   ("fx_hk", "n4"), ("fx_cn", "n4"), ("hkcny", "n4"), ("debt_v", "n1"), ("lease_v", "n1"), ("h1fcf", "n1"), ("rf", "p2"), ("crp", "p2"), ("kd", "p2"))]}]}
+                                                                   ("fx_hk", "n4"), ("fx_cn", "n4"), ("hkcny", "n4"), ("debt_v", "n1"), ("lease_v", "n1"), ("prod_9m", "n1"), ("prov26", "n1"), ("fcf9m", "n1"), ("rf", "p2"), ("crp", "p2"), ("kd", "p2"))]}]}
 
 Q = wb["Q"]
 RE = wb["對帳"]
@@ -238,7 +238,7 @@ status = {"id": "status", "title": "資料狀態", "blocks": [
 
 cfg = {"company": "速騰聚創 RoboSense", "ticker": "2498.HK", "layout": "v1.3", "wide_text": True,
        "thesis": "@README!A3",
-       "question": "車用 LiDAR 出貨成長能否跑贏單價年降、機器人 LiDAR 能否把營收規模推到攤平研發費用；市場給的營收倍數低於同業，是否合理",
+       "question": "車用 LiDAR 出貨成長能否跑贏單價年降、機器人 LiDAR 能否把營收規模推到攤平研發費用；市場給的 EV ÷ 毛利倍數低於同業，是否合理",
        "scenarios": [{"key": "A", "name": "情境 A（樂觀：中國城市 NOA 讀智慧車線 高、份額上升、單價年降放緩、毛利率改善）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（保守：中國城市 NOA 讀智慧車線 低、份額流失、價格戰）"}],
        "hero": hero,
        "sections": [thesis, valuation, sens, revdcf, pl_sec, drivers, recon, status]}

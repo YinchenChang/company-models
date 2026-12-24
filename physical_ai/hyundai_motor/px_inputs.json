@@ -235,6 +235,22 @@
    "symbol": "6902.T",
    "anchor": 1900.0,
    "anchor_close": 1900.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E136",
+   "kind": "value",
+   "symbol": "KRW=X",
+   "anchor": 1334.79,
+   "anchor_close": 1334.790039
+  },
+  {
+   "sheet": "In",
+   "cell": "H136",
+   "kind": "note",
+   "symbol": "KRW=X",
+   "anchor": 1334.79,
+   "anchor_close": 1334.790039
   }
  ]
 }

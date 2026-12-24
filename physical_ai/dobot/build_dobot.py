@@ -46,11 +46,16 @@ ETN = "經濟通公告列表（2026-11-29 讀取）：2026-08-24 中期業績公
 CSV = "Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）"
 LINE_I = "physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx"
 LINE_H = "physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx"
-UBT = "physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx"
-TCM = "physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx"
-EST = "physical_ai/estun/dist/20261124_埃斯頓個股模型_v0.1.xlsx"
-RBR = "physical_ai/rainbow_robotics/dist/20261129_RainbowRobotics個股模型_v0.1.xlsx"
-GEK = "physical_ai/geekplus/dist/20261123_極智嘉個股模型_v0.1.1.xlsx"
+def _cur(folder):
+    """同業個股模型的現行成品（dist 頂層最新的 xlsx；對方改版、舊檔移走後不必再改這裡）。"""
+    c = [p for p in glob.glob(os.path.join(ROOT, "physical_ai", folder, "dist", "*.xlsx")) if not os.path.basename(p).startswith("~$")]
+    if not c: raise FileNotFoundError(f"physical_ai/{folder}/dist 沒有成品")
+    return os.path.relpath(max(c, key=lambda p: (os.path.basename(p)[:8], os.path.basename(p))), ROOT).replace(os.sep, "/")
+UBT = _cur("ubtech")
+TCM = _cur("techman")
+EST = _cur("estun")
+RBR = _cur("rainbow_robotics")
+GEK = _cur("geekplus")
 CO = "發行公司（立場：自家業績與前景；招股書另有發行定價誘因）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方，賣方有承銷與交易誘因）"
 SELL = "賣方券商（立場：承銷與交易誘因；單一券商，非共識）"

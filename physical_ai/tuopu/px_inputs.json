@@ -2,7 +2,7 @@
  "folder": "physical_ai/tuopu",
  "own_symbol": "601689.SS",
  "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
- "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "source": "tools/physical_px/make_px_inputs.py 格式；12 月 25 日 v0.2 同業表改列後依新表更新",
  "items": [
   {
    "sheet": "In",
@@ -33,6 +33,29 @@
    "symbol": "601689.SS",
    "anchor": 48.110001,
    "anchor_close": 48.110001
+  },
+  {
+   "sheet": "In",
+   "cell": "E17",
+   "kind": "value",
+   "symbol": "CNY=X",
+   "anchor": 6.67,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "B17",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CNY=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "H17",
+   "kind": "note",
+   "symbol": "CNY=X",
+   "anchor": 6.67,
+   "anchor_close": 6.6665
   },
   {
    "sheet": "Comp",
@@ -69,7 +92,7 @@
    "cell": "C7",
    "kind": "value",
    "symbol": "300580.SZ",
-   "anchor": 14,
+   "anchor": 14.0,
    "anchor_close": 14.0
   },
   {
@@ -83,50 +106,20 @@
    "sheet": "Comp",
    "cell": "C8",
    "kind": "value",
-   "symbol": "603009.SS",
-   "anchor": 41.1,
-   "anchor_close": 41.099998
-  },
-  {
-   "sheet": "Comp",
-   "cell": "D8",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "603009.SS"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "C9",
-   "kind": "value",
    "symbol": "002472.SZ",
    "anchor": 35.45,
    "anchor_close": 35.450001
   },
   {
    "sheet": "Comp",
-   "cell": "D9",
+   "cell": "D8",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "002472.SZ"
   },
   {
    "sheet": "Comp",
-   "cell": "C10",
-   "kind": "value",
-   "symbol": "003021.SZ",
-   "anchor": 76.83,
-   "anchor_close": 76.830002
-  },
-  {
-   "sheet": "Comp",
-   "cell": "D10",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "003021.SZ"
-  },
-  {
-   "sheet": "Comp",
-   "cell": "C11",
+   "cell": "C9",
    "kind": "value",
    "symbol": "300124.SZ",
    "anchor": 52.66,
@@ -134,10 +127,40 @@
   },
   {
    "sheet": "Comp",
-   "cell": "D11",
+   "cell": "D9",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "300124.SZ"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C10",
+   "kind": "value",
+   "symbol": "603009.SS",
+   "anchor": 41.1,
+   "anchor_close": 41.099998
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D10",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "603009.SS"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C11",
+   "kind": "value",
+   "symbol": "003021.SZ",
+   "anchor": 76.83,
+   "anchor_close": 76.830002
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D11",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "003021.SZ"
   },
   {
    "sheet": "Comp",

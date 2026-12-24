@@ -65,12 +65,13 @@
    "parent": "Energy",
    "labels": [
     "子列：實體 AI（車用電池）營收",
-    "子列：產業與民生電池（含資料中心儲能）營收"
+    "子列：產業與民生電池（含資料中心儲能）營收",
+    "子列：能源分部內消去與其他 營收"
    ]
   }
  ],
  "check_labels": [
   "檢查：分部合計 − 合併營收（應為 0）"
  ],
- "note": "官方報告分部六個（Smart Life、HVAC & CC、Electric Works、Connect、Industry、Energy）加 Other；Automotive 於 FY2024 底出售，FY2025 起不再是報告分部。Energy 之下的實體 AI 分部（車用電池）與產業與民生電池為命題拆分：產業與民生 FY2025 322、FY2026 預測 550 為公司說明資料數字（標籤「Data center (Industrial/Consumer)」），車用＝Energy − 產業與民生（Q 頁車用標「未揭露」）；PL 頁三情境另有「檢查：能源子列合計 − 能源分部」核對列。"
+ "note": "官方報告分部六個（Smart Life、HVAC & CC、Electric Works、Connect、Industry、Energy）加 Other；Automotive 於 FY2024 底出售，FY2025 起不再是報告分部。Energy 之下的實體 AI 分部（車用電池）與產業與民生電池為命題拆分：FY2025 產業與民生 544.2、車用 434.1 為公司統合報告書實績；FY2026 產業與民生 823 為公司 5 月預測，車用＝Energy 10 月預測 − 產業與民生；PL 頁三情境另有「檢查：能源子列合計 − 能源分部」核對列。"
 }
