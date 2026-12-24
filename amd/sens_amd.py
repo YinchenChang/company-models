@@ -34,7 +34,7 @@ def read(rc, nm):
     try: ctx = wb.defined_names["cash_tx"].attr_text.split("!"); ctax = wb[ctx[0]][ctx[1].replace("$", "")].value
     except KeyError: ctax = None
     return dict(tp=V.cell(lab(V, "目標價（DCF 與 Comparable 加權）"), 2).value, dcf=V.cell(lab(V, "DCF 目標價（情境加權）"), 2).value,
-                fp=SE.cell(lab(SE, "輸入指紋（本檔即時重算"), 4).value, px=V.cell(lab(V, "現價（"), 2).value, ctax=ctax)
+                fp=SE.cell(lab(SE, "輸入指紋（本檔即時重算"), 4).value, px=V.cell(lab(V, "現價（"), 2).value, ctax=ctax, phi26=wb["Q"]["B36"].value)
 
 
 rc0 = run({"base": {}}, "base")
@@ -49,12 +49,11 @@ if STAGE >= "0.4.6":
             "oseg05__lo": O("_oseg=-0.5"), "oseg05__hi": O("_oseg=0.5"), "wf__lo": O("wf=0"), "wf__hi": O("wf=0.5"),
             "rmhi__hi": O("_rmhi=3"), "tx__lo": O(f"tx_f={b['ctax']}"),
             "sbc_rev__lo": O(f"sbc_rev={1.513 / 35.166}"), "sbc_rev__hi": O(f"sbc_rev={(1.407 / 25.785 + 1.638 / 34.639 + 1.513 / 35.166) / 3}"),
-            "gw_30__lo": O("gw_30=6"), "gw_30__hi": O("gw_30=10")}
+            "gw_30__lo": O("gw_30=6"), "gw_30__hi": O("gw_30=10"),
+            "pg__lo": O("pg_27=1;pg_28=1;pg_29=1"), "gmfl__lo": O("gm_fl=0.52"), "gmfl__hi": O("gm_fl=0.55"),
+            "phi__lo": O("phi=0.4"), "phi__hi": O(f"phi={b['phi26']}")}
     PK = (0.25, 0.5, 0.8, 1.25, 1.5, 2.0, 3.0, 4.0)
     for k in PK: JOBS[f"pk_{k}"] = O(f"_pgk={k}")
-    STEPS = [("v0.4.5 口徑", ""), ("目標時點改現價日＋12 個月", "tt"), ("評價股數改流通股＋庫藏股法", "tt,sh"), ("股票薪酬比率改最近四季", "tt,sh,sbc"),
-             ("認股權證閘門式歸屬（J1a）", "tt,sh,sbc,w"), ("情境 A／C 帶 AMD 顆數與 CPU 路徑（J2b）", "tt,sh,sbc,w,j2")]
-    for i, (_, parts) in enumerate(STEPS): JOBS[f"step{i}"] = {"AMD_V46_PARTS": parts}
     rc = run(JOBS, "cases")
     biz = {}
     for nm in JOBS:
@@ -75,9 +74,6 @@ if STAGE >= "0.4.6":
     out["pk"] = {"pts": pts, "up": solve(b["px"] * (1 + e_up)) if e_up is not None else None,
                  "dn": solve(b["px"] * (1 + e_dn)) if e_dn is not None else None, "px": solve(b["px"])}
     print("pk", out["pk"])
-    st = [(lab_, read(rc, f"step{i}")["tp"]) for i, (lab_, _) in enumerate(STEPS)]
-    parts = "；".join(f"{l} {t1 - t0:+.2f}" for (_, t0), (l, t1) in zip(st, st[1:]))
-    out["attr"] = (f"v0.4.6 目標價變動拆解（逐項累加，amd/sens_amd.py 整本重算）：v0.4.5 加權目標價 {st[0][1]:.2f} 美元 → {parts} → v0.4.6 {st[-1][1]:.2f} 美元"
-                   f"（合計 {st[-1][1] - st[0][1]:+.2f}，{st[-1][1] / st[0][1] - 1:+.1%}）。")
-    print(out["attr"])
+    # v0.4.6 目標價變動拆解是歷史說明，沿用原文、不以現行輸入重算
+    out["attr"] = json.load(open(os.path.join(HERE, "sens.json"), encoding="utf-8"))["attr"]
 json.dump(out, open(os.path.join(HERE, "sens.json"), "w"), ensure_ascii=False, indent=1)

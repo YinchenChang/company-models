@@ -229,10 +229,12 @@ def governance(wb, SJ, bid, OVR):
 
 # ---------- 原則 32：目標價 Sens 加 DCF 單法美元欄；業務主因（整本重算快照）----------
 BIZ = [("AMD 顆數係數 ×0.8／×1.2（三情境同乘；認股權證歸屬隨之）", "uf", "In 頁 uf 基準換成低／高（大單延後／提前）"),
-       ("世代售價係數 高（隨 HBM 容量；三情境）", "pg", "FY2027 ×1.25、FY2028 起 ×1.5（只有高；成本隨營收等比例，見 Sens 讀法）"),
+       ("世代售價係數 低／高（三情境）", "pg", "低＝1.0（沿用 2026 年水準，前版基準）；高＝FY2027 ×1.25、FY2028 起 ×1.5（隨 HBM 容量）"),
        ("HBM 漲價吸收比例 0／1（三情境）", "abs", "全額轉嫁／全額吸收"),
        ("GPU 毛利率 40%／55%", "gm_gpu", "非 GPU 毛利率在 FY2026 重新校準"),
        ("資料中心 CPU 成長 低／高（三情境同用）", "cpu", "低 +40／+10／+5%、高（公司說法）+100／+40／+25%"),
+       ("毛利率下限 52%／55%（三情境，FY2027–29）", "gmfl", "55%＝公司 2026 第四季指引，財務長稱「是好的參考點」；52%＝與模型推得值之間"),
+       ("營業費用彈性 低／高（三情境同用）", "phi", "營業費用年增 ÷ 營收年增：低 0.40、高＝FY2026 實際推得的彈性（Q 頁）"),
        ("FY2026 GPU 占資料中心 40%／60%（J3；整本重算 k_rec）", "gsh", "基準 53%；各季 GPU＝占比 × 資料中心，非 GPU 為餘額；k_rec、非 GPU 毛利率隨之重算（原則 39）"),
        ("Q4 其他分部合計 −1.0／+1.0（US$B；A2）", "oseg1", "誤差全數由 Q4 資料中心 GPU 吸收（餘額法），整本重算 k_rec"),
        ("Q4 其他分部合計 −0.5／+0.5（US$B；A2）", "oseg05", "同上"),
@@ -336,7 +338,7 @@ def val(wb, ctx):
     rc = lab(V, "投資建議")
     V.cell(rc, 5).value = str(V.cell(rc, 5).value) + "。本列為估值評等，未評估借券、流通量與時點"
     for lbl in ("現價 ÷ 共識 FY2027 EPS",):
-        rr = lab(V, lbl); V.cell(rr, 5).value = "分母：B＝stockanalysis 共識 FY2027 EPS 15.76、C＝tickflow 四季合計 11.23（皆 2026-10-23，3Q26 財報前；FY 口徑，非 NTM）；兩來源口徑與日期未釐清前不據以判斷市場錯估（原則 43）"
+        rr = lab(V, lbl); V.cell(rr, 5).value = "分母：B＝共識平均 FY2027 EPS 17.65、C＝最低一家 14.5（Yahoo Finance，2026-12-24 查，3Q26 財報後；FY 口徑，非 NTM）"
     rr = lab(V, "現價 ÷ 共識 FY2028 EPS"); V.cell(rr, 5).value = "分母：Motley Fool 經 ts2.tech 轉述約 20 美元（2026-07-30，二手；FY 口徑）"
     for lbl in ("現價 ÷ FY2026 EPS", "現價 ÷ FY2027 EPS", "現價 ÷ FY2028 EPS", "現價 ÷ FY2029 EPS"):
         rr = lab(V, lbl)
@@ -397,7 +399,7 @@ def readme(wb, ctx, bid, G):
         w = v
         if v.startswith("模型命題：") and "股價約為 FY2027 共識 EPS 的 33 倍" in v:   # A6
             a, b = v.split("股價約為 FY2027 共識 EPS 的 33 倍", 1)
-            w = "=" + lit(a) + '&"股價約為 FY2027 共識 EPS 的 "&TEXT(px/cons_eps27,"0")&" 倍（分母：stockanalysis 共識 15.76，2026-10-23，3Q26 財報前；FY 口徑）"&' + lit(b)
+            w = "=" + lit(a) + '&"股價約為 FY2027 共識 EPS 的 "&TEXT(px/cons_eps27,"0")&" 倍（分母：Yahoo Finance 共識 17.65，3Q26 財報後；FY 口徑）"&' + lit(b)
         elif v.startswith("估值：目標價＝十年 non-GAAP P/E 中位數"):   # A4
             w = ("估值：目標價＝DCF（標準版：無槓桿自由現金流 FCFF＋WACC）與 Comparable（同業前瞻 P/E 中位數 × 相對倍數調整係數 × 12 個月後前瞻 EPS）加權，DCF 權重 tp_w_dcf（Andy 2026-10-25 定 50％）；"
                  "DCF 與 Comparable 各自以情境權重 A 0.3／B 0.5／C 0.2 加權。舊法（十年 non-GAAP P/E 中位數 × FY2027 EPS、循環位置規則值）保留在 Val 頁，標「舊法，不進結論」（v0.4.5 起；驗收 A4、原則 42）。")
@@ -410,14 +412,14 @@ def readme(wb, ctx, bid, G):
             w = v.replace("FY2027 三情境相同，情境差從 FY2028 起。", "v0.4.6 起情境 A／C 自 FY2027 起另帶 AMD 顆數係數（×1.2／×0.8）與資料中心 CPU 成長（高／低）路徑（驗收 J2）。")
         elif v.startswith("重點觀察 2：Q3 實績營收"):   # A6：手寫舊數字改公式
             a = v.split("FY2027 EPS 9.14 → 11.02")[0]
-            w = ("=" + lit(a) + f'&"FY2027 EPS（情境 B）"&TEXT({eps("B", "E")},"0.00")&"，比共識 15.76（stockanalysis，2026-10-23，財報前；FY 口徑）低 "&TEXT(1-{eps("B", "E")}/cons_eps27,"0.0%")&"；'
+            w = ("=" + lit(a) + f'&"FY2027 EPS（情境 B）"&TEXT({eps("B", "E")},"0.00")&"，比共識 17.65（Yahoo Finance，財報後；FY 口徑）低 "&TEXT(1-{eps("B", "E")}/cons_eps27,"0.0%")&"；'
                  f'12 個月後前瞻 EPS（情境加權）"&TEXT({feps},"0.00")&" 比同時間窗共識 "&TEXT(2/12*cons_eps27+10/12*cons_eps28,"0.00")&" 低 "&TEXT(1-{feps}/(2/12*cons_eps27+10/12*cons_eps28),"0.0%")&"（分母：2/12 × 共識 FY2027＋10/12 × 共識 FY2028 約 20，二手）。"')
         elif v.startswith("重點觀察 3：Q4 資料中心＝指引 − 其他分部"):
             b = v.split("下一個檢驗點：", 1)[1]
             w = ('="重點觀察 3：Q4 資料中心＝指引 − 其他分部，推得 "&TEXT(Q!J5,"0.00")&"（季增 "&TEXT(Q!J5/Q!I5-1,"0%")&"）；GPU／CPU 拆分仍為 Assumed，Q4 GPU 推得約 "&TEXT(Q!J6,"0.0")&"（季增約 "&TEXT(Q!J6/Q!I6-1,"0%")&"），k_rec 對這個拆分最敏感（Sens 業務主因表有 GPU 占比 40%／60% 與 Q4 其他分部 ±0.5／±1.0 案例）。下一個檢驗點："&' + lit(b))
         elif v.startswith("="):
             if '命題 4：股價約為共識 FY2027 EPS 的 "' in v:
-                w = v.replace('&" 倍；', '&" 倍（分母：stockanalysis 共識 FY2027 EPS 15.76，2026-10-23，財報前；FY 口徑）；')
+                w = v.replace('&" 倍；', '&" 倍（分母：Yahoo Finance 共識 FY2027 EPS 17.65，財報後；FY 口徑）；')
             if "重點 1：加權目標價約" in v and j2:
                 w = w.replace("（三情境相同，時間窗約等於未來 12 個月）", "（情境 B，時間窗約等於未來 12 個月）")
             if "重點 2：FY2027 三情境相同" in v and j2:
@@ -428,11 +430,11 @@ def readme(wb, ctx, bid, G):
             if "資料中心營收能否「2027 年逾一倍」" in v:   # A9：條件式
                 if j2:
                     w = w.replace("Recon!C7", "Recon!E7").replace("Recon!D7", "Recon!F7").replace("Recon!C14", "Recon!E14").replace("Recon!C22", "Recon!E22").replace("（十億美元，三情境相同）", "（十億美元，情境 B）")
-                w = w.replace('答：本模型差一點。', '答：在情境 B 的路徑下（AMD 顆數、世代售價係數 1.0、HBM 吸收比例為基準假設），本模型差一點；這是一條路徑的結果，不是機率結論。')
+                w = w.replace('答：本模型差一點。', '答：在情境 B 的路徑下（AMD 顆數、世代售價係數、HBM 吸收比例為基準假設），本模型差一點；這是一條路徑的結果，不是機率結論。')
             if "EPS 撐得住現價嗎？" in v and j2:
                 w = w.replace("Recon!C10", "Recon!E10").replace("Recon!D10", "Recon!F10").replace('FY2027 EPS "&TEXT(Recon!E10', 'FY2027 EPS（情境 B）"&TEXT(Recon!E10')
             if "EPS 撐得住現價嗎？" in v:
-                w = w.replace('&"（另一共識來源為 "', '&"（分母：stockanalysis 共識，2026-10-23，財報前；另一共識來源為 tickflow 四季合計 "')
+                w = w.replace('&"（另一共識來源為 "', '&"（分母：Yahoo Finance 共識，財報後；最低一家為 "')
                 w = w.replace('現價約為情境 B FY2028 EPS 的 "', '現價約為本模型情境 B FY2028 EPS（FY 口徑）的 "')
             if "認股權證會稀釋多少？" in v and "w" in P46:
                 w = w.replace('"認股權證會稀釋多少？答：依已歸屬 GW 換算，', '"認股權證會稀釋多少？答：依閘門式歸屬（出貨 GW、到期日 OpenAI 2030-10-05／Meta 2031-02-23、股價門檻與條件 wf "&TEXT(wf,"0%")&"）換算，')
@@ -472,9 +474,9 @@ def readme(wb, ctx, bid, G):
     G["asof_h"] = put(f"資料基準日（as_of）：{AS_OF}（現價日）。市場資料與基準日相差超過 2 個交易日標「逾期」；最近一次財報（3Q26，2026-11-03）前的共識標「財報前，只作歷史對照」（原則 15）。", True)
     RD.cell(r, 1, "項目").font = BOLD; RD.cell(r, 2, "資料日期").font = BOLD; RD.cell(r, 3, "狀態").font = BOLD; G["asof_t"] = r; r += 1
     items = [("股價 px（Yahoo Finance 日線收盤）", "2026-11-20", 0), ("同業股價（五家；Comparable 前瞻 P/E 換算）", "2026-11-20", 0),
-             ("同業前瞻 EPS（stockanalysis 統計頁）", "2026-10-30", 0), ("無風險利率 rf（美國 10 年期公債殖利率）", "2026-10-23", 0),
+             ("同業前瞻 EPS（中位數那一家＝Broadcom，財報後）", "2026-12-10", 0), ("無風險利率 rf（美國 10 年期公債殖利率）", "2026-10-23", 0),
              ("相對倍數歷史資料（Bloomberg 前瞻倍數，10 年）", "2026-10-29", 0),
-             ("市場共識目標價 cons_tp", "2026-10-25", 1), ("共識 FY2026／FY2027 EPS（stockanalysis、tickflow）", "2026-10-23", 1), ("共識 FY2028 EPS（約 20，二手）", "2026-07-30", 1),
+             ("市場共識目標價 cons_tp", "2026-10-25", 1), ("共識 FY2027 營收與 EPS（Yahoo Finance，財報後）", "2026-12-24", 0), ("共識 FY2028 EPS（約 20，二手）", "2026-07-30", 1),
              ("資產負債（3Q26；8-K 與 10-Q）", "2026-09-26", 2)]
     G["asof_rows"] = []
     for labl, dd, kind in items:
