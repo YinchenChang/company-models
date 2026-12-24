@@ -83,7 +83,7 @@ sec8 = m.sec_recon(extra_rows=extra_rows)
 inval = m.std_inval() + ["<b>營運面</b>：每季法說的 IT datacom 營收與 AI 占比、訂單出貨比，是最直接的觀察點。",
                          "<b>上游</b>：Siliconomics 的部署 GW 或每 GW IT 資本支出修訂，AI 營收會等比例變動；網通模型的銅互連強度（scale-up 轉光的時點）修訂，銅營收跟著變。"]
 limits = ["AI 營收中銅與其他內容的拆分、銅份額與轉光折減都沒有公司揭露，是模型最大的假設。", "2026 年各終端市場是用公司全年成長說法換算，不是公司揭露的金額。",
-          "第三季訂單 122 億美元沒有拆產品，也沒有說交貨時點；基準假設年化後 95% 在 2027 年認列。", "Corning 的前瞻本益比共識日期是 2026-10-26，早於第三季財報；它是四家最高，更新後不影響中位數。",
+          "第三季訂單 122 億美元沒有拆產品，也沒有說交貨時點；基準假設年化後 95% 在 2027 年認列。", "同業共識日期不一：TE 是 11 月 27 日、Corning 是 11 月 30 日、Credo 是 12 月中。",
           "β 用本公司自己的 5 年 β（1.28）去槓桿後再調整；前版借用光通訊公司的 β，折現率偏高。"]
 pend = m.std_pend()
 pend.insert(0, f"<b>同業名單是否保留 Credo。</b>Credo 的前瞻本益比是四家最低，四家中位數 {fmt(m.pe_peer, 1)} 倍因此偏低。不含 Credo 時加權目標價 {fmt(tp_nocr, 2)} {un}（{spct(U(tp_nocr))}，{rating(U(tp_nocr))}）。預設：維持現行名單（看結果前定好）。")
@@ -93,7 +93,7 @@ r_dcf, r_cmp = rating(U(m.tp_dcf)), rating(U(m.tp_cadj))
 banner = m.std_banner("Amphenol", f"放空的把握不高：同業法改用本公司現價倍數時，加權目標價是 {fmt(tp_own, 2)} {un}（{spct(U(tp_own))}，{rating(U(tp_own))}）。")
 obs = m.std_obs([
     f"<b>兩種估值方法{'一致' if r_dcf == r_cmp else '不一致'}。</b>只看現金流折現是{r_dcf}（{spct(U(m.tp_dcf))}），只看同業比較是{r_cmp}（{spct(U(m.tp_cadj))}）；本公司不做相對倍數調整，所以沒有第三個讀法。各占一半後是{m.rate}。",
-    f"<b>什麼會讓評等變成中立？</b>2028 年營收照共識（{fmt(tp_c28, 2)} {un}）、AI 營收 2027 年起多兩成（{fmt(tp_aiup, 2)}）、同業只用 TE 與 Corning（{fmt(tp_te, 2)}），任何一項成立就變中立。沒有任何一項會變成強力放空。模型 {fmt(tp, 0)} {un}低於分析師目標價最低值 85（平均 {fmt(cons_tp, 2)}，stockanalysis 2026-12-01）。"])
+    f"<b>什麼會讓評等變成中立？</b>2028 年營收照共識（{fmt(tp_c28, 2)} {un}）、AI 營收 2027 年起多兩成（{fmt(tp_aiup, 2)}），任何一項成立就變中立；同業只用 TE 與 Corning 是 {fmt(tp_te, 2)}，{'仍是放空、只差一點' if tp_te < 0.75 * px else '也會變中立'}。沒有任何一項會變成強力放空。模型 {fmt(tp, 0)} {un}低於分析師目標價最低值 85（平均 {fmt(cons_tp, 2)}，stockanalysis 2026-12-01）。"])
 sec1, banner, obs = m.core(sec1, banner, obs, f"2027 年模型和共識幾乎一樣（每股盈餘 {fmt(eps27, 2)} 對 {fmt(cons27, 2)} {un}），差在 2028 年以後。市場用約 {fmt(pe_own, 0)} 倍本益比，等於假設 AI 成長延續；模型照 Siliconomics 的部署量，AI 資本支出 2028 年只小增（{fmt(cy[1], 0)} → {fmt(cy[2], 0)} 十億美元）、2029 年 {fmt(cy[3], 0)}。",
                            "每季訂單與訂單出貨比、IT datacom 的 AI 占比，以及 Siliconomics 2028–2029 年部署量修訂。", "情境差在銅份額、轉光速度、其他 AI 內容與非 AI 成長。")
 m.finish("Amphenol（APH）個股閱讀頁", "金額：美元；曆年制；每股已按 2026-09 一拆二調整", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)

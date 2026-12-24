@@ -408,28 +408,28 @@
  {
   "page": "Lumentum",
   "fig": "圖1",
-  "label": "營運單項：市場路徑以外的 CPO／NPO／scale-up 與長約營收 ×0／×1.5（低案）（相對基準）",
+  "label": "營運單項：長約與 CPO 營收歸零（相對基準）",
   "value": -0.346228759056972,
   "source": "Sens!B1077"
  },
  {
   "page": "Lumentum",
   "fig": "圖1",
-  "label": "營運單項：市場路徑以外的 CPO／NPO／scale-up 與長約營收 ×0／×1.5（低案） 的目標價",
+  "label": "營運單項：長約與 CPO 營收歸零 的目標價",
   "value": 389.2283136287831,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B1077）"
  },
  {
   "page": "Lumentum",
   "fig": "圖1",
-  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 49／46／42%（相對基準）",
+  "label": "營運單項：毛利率走低案（相對基準）",
   "value": -0.206126045276442,
   "source": "Sens!B1076"
  },
  {
   "page": "Lumentum",
   "fig": "圖1",
-  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 49／46／42% 的目標價",
+  "label": "營運單項：毛利率走低案 的目標價",
   "value": 472.6396654969878,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B1076）"
  },
@@ -471,14 +471,14 @@
  {
   "page": "Lumentum",
   "fig": "圖1",
-  "label": "營運單項：市場路徑以外的 CPO／NPO／scale-up 與長約營收 ×0／×1.5（低案） 上檔",
+  "label": "營運單項：長約與 CPO 營收歸零 上檔",
   "value": -0.3955988141542649,
   "source": "本頁計算：目標價 ÷ In!E110 − 1"
  },
  {
   "page": "Lumentum",
   "fig": "圖1",
-  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 49／46／42% 上檔",
+  "label": "營運單項：毛利率走低案 上檔",
   "value": -0.2660760682056754,
   "source": "本頁計算：目標價 ÷ In!E110 − 1"
  },
@@ -828,28 +828,28 @@
  {
   "page": "Lumentum",
   "fig": "圖3",
-  "label": "non-GAAP 毛利率 FY2027–FY2029 49／46／42% 對 56／56 低案",
+  "label": "毛利率 低／高 低案",
   "value": -0.206126045276442,
   "source": "Sens!B1076"
  },
  {
   "page": "Lumentum",
   "fig": "圖3",
-  "label": "non-GAAP 毛利率 FY2027–FY2029 49／46／42% 對 56／56 高案",
+  "label": "毛利率 低／高 高案",
   "value": 0.0731871497785304,
   "source": "Sens!C1076"
  },
  {
   "page": "Lumentum",
   "fig": "圖3",
-  "label": "市場路徑以外的 CPO／NPO／scale-up 與長約營收 ×0／×1.5 低案",
+  "label": "長約與 CPO 營收 ×0／×1.5 低案",
   "value": -0.346228759056972,
   "source": "Sens!B1077"
  },
  {
   "page": "Lumentum",
   "fig": "圖3",
-  "label": "市場路徑以外的 CPO／NPO／scale-up 與長約營收 ×0／×1.5 高案",
+  "label": "長約與 CPO 營收 ×0／×1.5 高案",
   "value": 0.176002657890606,
   "source": "Sens!C1077"
  },
