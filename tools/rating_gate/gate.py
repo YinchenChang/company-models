@@ -234,6 +234,9 @@ def main():
             print(f"|{r['name']}|{r['rating']}|{r['verdict']}|" + "<br>".join(f"{n}（{r['c' + c]}）：{r['w' + c]}" for c, n in zip("0123", NAMES) if r["c" + c] in (BLOCK, WARN, NA)) + "|")
         return
     out, meta = run(X.all_facts(keys))
+    miss = sorted(set(keys or ()) - {r["key"] for r in out})
+    if miss:      # 地圖資料還指向舊檔名時會讀不到；不可看起來像通過
+        print("沒有檢查到（地圖資料找不到這個模型的現行檔，先重抽地圖）：" + "、".join(miss))
     import collections
     print(meta, dict(collections.Counter(r["verdict"] for r in out)))
     for r in out:
