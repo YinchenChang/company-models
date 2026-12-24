@@ -30,7 +30,7 @@ IN_GROUPS = lambda K: [
   [B_ABF, [
     ["FY2026 起點：ABF 占營收與 AI 占比", ["mx_abf", "ai_abf"]],
     ["交換器等其他 AI 載板（交換器市場，讀網通市場模型）與非 AI ABF", ["swm_26", "swm_27", "swm_28", "swm_29", "el_o", "g_nai"]],
-    ["產能、組合與漲價", ["cap_27", "cap_28", "cap_29", "g_mix", "carry"]],
+    ["產能、組合與漲價", ["cap_27", "cap_28", "cap_29", "g_mix", "carry", "nai_cy"]],
     ["ABF 增量現金毛利率", ["ft_abf"]]]],
   [B_OTH, [
     ["FY2026 起點：BT 占營收", ["mx_bt"]],
@@ -276,7 +276,7 @@ def _v13(cfg):
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.9"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4（"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "元": "n2", "十億股": "n3", "x": "n3", "百萬顆": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：≤200 字白話＋對帳中揭露句；評等規則與相對倍數說明移到估值章 ----
