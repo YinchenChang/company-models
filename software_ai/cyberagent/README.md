@@ -1,6 +1,30 @@
-# CyberAgent（東證 4751）個股模型 v0.2
+# CyberAgent（東證 4751）個股模型 v0.2.1
 
-資料截止日 2026-12-02（現價日）；最新財報為 FY2026（2025-10 至 2026-09，9 月制，2026-11-11 發布）。本版沒有做先驗（未預先設定任何投資觀點）。成品：`dist/20261203_CyberAgent個股模型_v0.2.xlsx` 與同名 `.html`。舊版（v0.1，git 原始檔）在 `dist/_待刪除/`。
+## v0.2.1 結果與改動（2026-12-24，Gemini 稽核第 26 批）
+成品：`dist/20261224_CyberAgent個股模型_v0.2.1.xlsx` 與同名 `.html`。現價 1,226 日圓（2026-12-18 收盤）。
+
+| | v0.2（同一現價） | v0.2.1 |
+|---|---|---|
+| DCF 目標價 | 2,399.3 | 2,380.0 |
+| Comparable 目標價 | 913.1 | 913.4 |
+| 加權目標價（上檔） | 1,656.2（+35.1%） | 1,646.7（+34.3%） |
+| 投資建議 | 買進（低信度） | 買進（低信度） |
+
+改動（營運預測不變）：
+1. 現金 234.222 扣掉 12-21 發放的期末股利 10.142，用 224.080（十億日圓，下同）；現價日已除息，不扣會重複計算。
+2. 有息負債補「一年內到期長期借入金」2.110；轉換公司債由帳面 40.217 改用面額 39.950；合計 98.347。
+3. FY2026 分部營收與營業利益改讀決算短信原檔（原為二次來源、億圓精度；投資育成原為年化估計）。
+4. 選擇權稀釋股數改 FY2026 平均 2.644 百萬股；股票薪酬由「未揭露」改為實際 0.473（占營收 0.05%）。
+5. 12 列情境輸入補敏感度區間（以相鄰情境為界）；敏感度共 122 案：中立 10、買進 102、強力買進 10，沒有低於中立。
+6. 評等與信度的說明改由公式組字，隨現價變動（舊版寫死「中立」，與換價後的「買進」不一致）。
+
+**以下各節為 v0.2（2026-12-03）當時的紀錄，數字是當時現價 1,332.5 日圓下的值；與上表不同處以上表與成品為準。**
+
+---
+
+# v0.2 紀錄（2026-12-03）
+
+資料截止日 2026-12-02（現價日）；最新財報為 FY2026（2025-10 至 2026-09，9 月制，2026-11-11 發布）。本版沒有做先驗（未預先設定任何投資觀點）。成品（v0.2）在 `dist/_待刪除/`。
 
 ## 結果（基準，情境 B 為主）
 - 現價 1,332.5 日圓（2026-12-02 收盤，Yahoo Finance 日線，單一來源，讀 `software_ai/data/px/closes_20261202.csv`）。
@@ -63,8 +87,8 @@ A／B／C 只在四個 AI 驅動分化：搜尋查詢分流占比（10%／20%／
 3. 資產負債表 2026-09-30，現價與評價日 2026-12-02。9-30 至 12-02 之間的現金流未計入（方向為淨現金增加；未量測，未修正）。
 4. 非控制權益：DCF 腿以帳面 × 1.5（Assumed），P/S 主腿只扣帳面 86.77 一次、不乘倍數（G8）。兩腿口徑不同，落差分解的「槓桿」項含 (1.5 − 1) × 86.77 的口徑差，不是經濟差異。
 5. 同業不含日本廣告代理（電通、博報堂）：現價檔沒有其收盤與基本資料。
-6. 現金 234.2 含代收廣告款相關資金（應付帳款 100.8 十億日圓），淨現金可能高估；未拆出受限或待付部分。
-7. 轉換公司債（2029，面額 40.0，轉換價 1,507）現價價外，視為債務；Sens 列轉換案（−2.9%）。營業租賃不計入淨債務。
+6. 現金 234.2（v0.2.1 起扣除期末股利後為 224.1）含代收廣告款相關資金（應付帳款 100.8 十億日圓），淨現金可能高估；未拆出受限或待付部分。
+7. 轉換公司債（2029，發行總額 40.0、v0.2.1 起用 2026-09-30 面額 39.95，轉換價 1,507）現價價外，視為債務；Sens 列轉換案（−2.9%）。營業租賃不計入淨債務。
 8. 投資有價證券 45.6 以 50% 計入 DCF 股權價值（Assumed）。
 
 ## G3 合理性關卡診斷
@@ -84,14 +108,14 @@ Comparable 914.2 − DCF 2,384.2＝−1,470.0：倍數 −1,240.2、槓桿 −22
 ## 實測事實與自設假設
 - 實測：FY2024–FY2026 合併損益、現金流、資產負債表與股數（決算短信，XBRL 轉載；現金流與資產負債表為二次來源）、FY2025 分部（有價證券報告書）、CB 條款、FY2027 公司預想、2026-12-02 現價、JGB 10 年期。
 - 自設假設（Assumed）：搜尋占比、分流、增幅、回收、遊戲成長、AI 邊際、任務數、稅率、NCI 倍數、證券計入比例、負債成本、永續成長率、ERP；本版另有分部相對倍數 1.00 讀數（只在 Sens）。
-- 二次來源、未回原檔核對（標 Derived）：FY2024 分部營業利益、FY2026 全年／九個月累計／上半年分部營收與營業利益（媒體與第三方簡報轉載，億圓精度）。
-- 未實測：廣告媒體類別占比與分部毛利率、token 量、SBC、FY2027 共識、第二來源現價與 β、電通與博報堂 P/S、分部市值。
+- 二次來源、未回原檔核對（標 Derived）：FY2024 分部營業利益、FY2026 九個月累計與上半年分部數字。FY2026 全年分部數字自 v0.2.1 起取決算短信原檔（Verified）。
+- 未實測：廣告媒體類別占比與分部毛利率、token 量、FY2027 共識、第二來源現價與 β、電通與博報堂 P/S、分部市值。
 
 ## 股票薪酬
-SBC 未揭露（以新株予約權為主、無 RSU）：基準 0，高案 0.2% 營收只作量級；SBC 加回 DCF 讀數與標準 DCF 相同（差 0）。沒有逐年 SBC 預測列，明確期最後一年（FY2033E）股票薪酬占營收基準 0%、高案 0.2%，未高於 15%。
+v0.2.1 起改用實際金額：FY2026 股票選擇權費用 451 百萬日圓＋限制股票報酬 22 百萬日圓＝473 百萬日圓，占營收 0.05%（有價證券報告書 FY2026 p.86、p.93）；高案 0.2%。只用於加回 DCF 的對照讀數，不進目標價。v0.2 當時誤記為「未揭露」、基準 0。
 
 ## 檢查
-`TOKENOMICS_DIR=/home/claude/yinchenchang/tokenomics WD=/tmp/g14/cyberagent/wd bash software_ai/cyberagent/make_cyberagent.sh`（`SENS=1` 重跑敏感度，`JOBS` 預設 1；`LO_PROFILE` 由 `$WD/lo` 設定）依序執行：Tokenomics 快照核對、建置、LibreOffice 重算、`excel_names.py --fix` 與 `--check`、錯誤值掃描、`check_cyberagent.py`、`check_rating_gate.py --strict`、`check_in_layout`、`check_sens_coverage --require-keycol`、`check_segments`、HTML 產生與 `check_company_html`、`check_layout_v13`（含 `--xlsx`）、`check_governance`。`decomp_cyberagent.py` 重現影響拆解。
+`TOKENOMICS_DIR=/home/claude/yinchenchang/tokenomics WD=/tmp/g14/cyberagent/wd bash software_ai/cyberagent/make_cyberagent.sh`（`SENS=1` 重跑敏感度，`JOBS` 預設 1，可調高；`LO_PROFILE` 由 `$WD/lo` 設定）依序執行：Tokenomics 快照核對、建置、LibreOffice 重算、`excel_names.py --fix` 與 `--check`、錯誤值掃描、`check_cyberagent.py`、`check_rating_gate.py --strict`、`check_in_layout`、`check_sens_coverage --require-keycol`、`check_segments`、HTML 產生與 `check_company_html`、`check_layout_v13`（含 `--xlsx`）、`check_governance`。`decomp_cyberagent.py` 重現影響拆解。
 
 ## 檔案
-`build_cyberagent.py`（建置）、`facts_cyberagent.py` 與 `data/facts_cyberagent.csv`（事實；v0.2 起不含現價與 JGB）、`data/research_cyberagent.md`（研究包，寫於 v0.1，其中現價第二來源一行為當時狀態）、`segments.json`、`sens_cyberagent.py` 與 `data/sens_v02_20261203.json`、`check_cyberagent.py`、`decomp_cyberagent.py`、`gen_html_json.py` 與 `html.json`、`make_cyberagent.sh`。共用位置：`software_ai/data/relmult_hist/companies.d/cyberagent.json`（all、Media、Game 三組）、`software_ai/data/relmult_hist/peer_ps.d/20261202/cyberagent.csv`、`software_ai/data/relmult_hist/out/cyberagent.json` 與 `out/peer_ps_20261202_cyberagent.json`。
+`build_cyberagent.py`（建置）、`facts_cyberagent.py` 與 `data/facts_cyberagent.csv`（事實；v0.2 起不含現價與 JGB）、`data/research_cyberagent.md`（研究包，寫於 v0.1，其中現價第二來源一行為當時狀態）、`segments.json`、`sens_cyberagent.py` 與 `data/sens_v021_20261224.json`、`check_cyberagent.py`、`decomp_cyberagent.py`、`gen_html_json.py` 與 `html.json`、`make_cyberagent.sh`。共用位置：`software_ai/data/relmult_hist/companies.d/cyberagent.json`（all、Media、Game 三組）、`software_ai/data/relmult_hist/peer_ps.d/20261202/cyberagent.csv`、`software_ai/data/relmult_hist/out/cyberagent.json` 與 `out/peer_ps_20261202_cyberagent.json`。
