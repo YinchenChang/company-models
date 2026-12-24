@@ -479,7 +479,7 @@ for si, s in enumerate("ABC"):
         S[R("opu")] = "=" + "+".join(R("op_" + k) for k in SEGK) + f"+{R('cen')}-{R('inf')}"
         S[R("chk1")] = f"=ROUND({'+'.join(R('seg_' + k) for k in SEGK)}+{R('otn')}-{R('nr')},6)"
 SEG_END = 4 + 3 * (len(SEGLAB) + 4)
-S.cell(SEG_END, 1, "註：推論成本取 Tokenomics 市場價（有效牌價，美元，以 2026-12-18 美元兌日圓換算）；公司未揭露 token 量與代理任務量，每任務 token 取 Tokenomics 任務 5 值（類比）。分部淨營收與利益率為公司揭露（前三季取決算短信原檔）；第四季分部利益率＝FY2025 分部利益率＋第四季季節性加碼（集團口徑）＋om_q4d，屬假設。").font = BOLD
+S.cell(SEG_END, 1, "註：推論成本取 Tokenomics 市場價（有效牌價，美元，以現價日美元兌日圓換算）；公司未揭露 token 量與代理任務量，每任務 token 取 Tokenomics 任務 5 值（類比）。分部淨營收與利益率為公司揭露（前三季取決算短信原檔）；第四季分部利益率＝FY2025 分部利益率＋第四季季節性加碼（集團口徑）＋om_q4d，屬假設。").font = BOLD
 
 # ---------------- PL 頁
 P = SH["PL"]
