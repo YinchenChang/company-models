@@ -6,14 +6,14 @@
  "items": [
   {
    "sheet": "In",
-   "cell": "B105",
+   "cell": "B107",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "2449.TW"
   },
   {
    "sheet": "In",
-   "cell": "H105",
+   "cell": "H107",
    "kind": "note",
    "symbol": "2449.TW",
    "anchor": 157.5,
@@ -21,7 +21,7 @@
   },
   {
    "sheet": "In",
-   "cell": "E105",
+   "cell": "E107",
    "kind": "value",
    "symbol": "2449.TW",
    "anchor": 157.5,

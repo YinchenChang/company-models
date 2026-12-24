@@ -19,6 +19,7 @@ CASES = [
     ("pfc", "2 奈米每顆營收係數 ×0.8／×2.5（CY2028 起；基準 B 1.2）", dict(pfc="pfc_A_lo"), dict(pfc="pfc_A_hi")),
     ("fh", "代購 HBM 並計入營收的比例 0.6（基準 0；只有高案）", None, dict(fh="f_al_hi")),
     ("mc", "Trainium 量產毛利率 10%／16%（基準 13%）", dict(mc="m_trn_lo"), dict(mc="m_trn_hi")),
+    ("new", "美系新客戶量產營收 0／公司說法全額 10 億美元（2027 年；基準 7 億；之後同比例）", dict(new="0"), dict(new="new27_A")),
     ("oth", "其他營收走保守（C）／樂觀（A）情境路徑（FY2027 起）", dict(go27="g_o27_C", goL="g_oL_C"), dict(go27="g_o27_A", goL="g_oL_A")),
     ("gma", "其他營收毛利率 −3／＋3 個百分點（FY2027 起）", dict(gma="gmadj_lo"), dict(gma="gmadj_hi")),
     ("phi", "營業費用彈性 0.2／0.6（基準 0.3）", dict(phi="phi_lo"), dict(phi="phi_hi")),
