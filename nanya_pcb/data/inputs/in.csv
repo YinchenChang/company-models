@@ -23,8 +23,8 @@ q4_gm,0.325,%,Assumed,0.29,0.34,TechNews 2026-10-02（美銀報告）：4Q26 毛
 q4_opx,0.52,NT$B,Assumed,0.48,0.58,同上,,4Q26 營業費用,—,
 q_nonop,0.15,NT$B,Assumed,0.0,0.4,1Q26 0.246、2Q26 0.077（stockanalysis 推得）；3Q26 0.131（富邦證券 e 點通 南電綜合損益表季表（2026.3Q；https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_8046.djhtm；百萬新台幣；2026-11-10 讀取；資料源為公開資訊觀測站 115 年第三季財報））,,4Q26 營業外淨額,v0.3.4 起 3Q26 改用財報實績（Q 頁 E 欄），本參數只用於 4Q26,source
 q_sh,0.64617,十億股,Interested-party,,,stockanalysis.com（8046）：流通股數 646.17M,,4Q26 加權股數,凱基 PCB 產業報告 2026-07-20（Interested-party）：約 6.46 億股,source;source2
-cons_eps26,13.19,NT$,Interested-party,8.56,20.48,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識 EPS FY2026（FactSet 平均，2026-06）,中位數 12.57；凱基 2026-07：17.27；美銀 2026-10：18.44,source
-cons_eps27,32.12,NT$,Interested-party,21.66,52.88,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識 EPS FY2027（FactSet 平均，2026-06）,中位數 28.9；凱基 38.88；美銀 43.80,source
+cons_eps26,18.22,NT$,Interested-party,,,stockanalysis 預測頁（分析師平均；https://stockanalysis.com/quote/tpe/8046/forecast/；頁面 2026-12-23）,,共識 EPS FY2026（stockanalysis，2026-12-23）,中位數 12.57；凱基 2026-07：17.27；美銀 2026-10：18.44,
+cons_eps27,53.25,NT$,Interested-party,,,stockanalysis 預測頁（分析師平均；https://stockanalysis.com/quote/tpe/8046/forecast/；頁面 2026-12-23）,,共識 EPS FY2027（stockanalysis，2026-12-23）,中位數 28.9；凱基 38.88；美銀 43.80,
 cons_eps28,59.21,NT$,Interested-party,42.03,80.8,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識 EPS FY2028（FactSet 平均，2026-06）,中位數 54.25；凱基 61.35；美銀 70.09,source
 cons_rev27,90.26,NT$B,Interested-party,69.31,127.93,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識營收 FY2027（FactSet 平均，2026-06）,美銀 90.33；凱基 88.41,source
 cons_rev28,133.54,NT$B,Interested-party,109.36,178.55,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識營收 FY2028（FactSet 平均，2026-06）,美銀 120.65；凱基 123.31,source

@@ -24,7 +24,7 @@ IN_GROUPS = lambda K: [
   [B_AI, [
     ["加速器顆數與 AI IT 資本支出（讀網通市場模型）", [k for k in K if re.match(r"^(u_|g29_|itc_)", k)]],
     ["情境顆數係數（個股自訂）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
-    ["每顆載板金額與 ABF 溢價（讀 Ibiden 模型）", ["v26", "g_asp", "ibpp_27", "ibpp_28", "ibpp_29", "ibrel_27", "ibrel_28", "ibrel_29", "ib_sh26", "ib_w_ot", "v_ot"]],
+    ["每顆載板金額（讀 Ibiden 模型）與 ABF 溢價（自存）", ["v26", "g_asp", "ibpp_27", "ibpp_28", "ibpp_29", "ibrel_27", "ibrel_28", "ibrel_29", "ib_sh26", "ib_w_ot", "v_ot"]],
     ["同業份額（讀欣興、南電模型；份額合計檢查用）", [k for k in K if re.match(r"^(un_|np_)(nv|ot)_\d\d$", k)]],
     ["景碩 GPU 與 ASIC 加速器載板份額", ["sh_nv_26", "sh_nv_27", "sh_nv_28", "sh_nv_29", "sh_ot_26", "sh_ot_27", "sh_ot_28", "sh_ot_29"]],
     ["NVIDIA CPU（Grace／Vera）載板", ["cpu_r", "v_cpu", "sh_cpu_26", "sh_cpu_27", "sh_cpu_28", "sh_cpu_29"]],
@@ -46,7 +46,7 @@ IN_GROUPS = lambda K: [
     ["營業費用、業外、稅與股數", ["phi", "nonop27", "nonop28", "nonop29", "tax", "sh_g"]],
     ["FY2026 錨點（季報實績與第四季假設）", ["q3_rev", "q3_gm", "q3_opx", "q4_g", "q4_gm", "q4_opx", "q_nonop", "q_tax", "q_sh"]],
     ["共識與券商（只作對照）", ["cons_eps26", "cons_eps27", "fs_eps26", "fs_eps27", "fs_eps28", "fs_rev27", "fs_rev28", "bk_eps27", "bk_eps28", "cons_feps", "cons_tp"]],
-    ["股價、市場倍數與匯率", ["px", "fpe", "pe_ttm", "fx", "nim5"]],
+    ["股價、市場倍數與匯率", ["px", "px_date", "w_fe", "y_fe", "fpe", "pe_ttm", "fx", "nim5"]],
     ["折現率（標準版 DCF：無風險利率、β、股權風險溢酬、WACC、永續成長率、RONIC）", FCFF_KEYS["rate"]],
     ["資本結構與淨現金（WACC 權重、EV 到每股價值）", FCFF_KEYS["bs"]],
     ["自由現金流假設（DCF：折舊、資本支出、營運資金）", FCFF_KEYS["fcf"]],
