@@ -99,7 +99,11 @@ inp("v26", "FY2026 每顆 NVIDIA 加速器載板金額（全市場；Ibiden 模�
 inp("g_asp", "每顆載板金額年增（面積、層數；Ibiden 模型）", "%", IB["g_asp"][0], IB["g_asp"][1], IB["g_asp"][2], "Analogy", IB["g_asp"][3], "Ibiden 路線圖 2026 年 90×90 mm → 2028 年 110×110 mm（Tom's Hardware，經 Ibiden 模型）")
 for y in (27, 28, 29):
     k = f"pp_{y}"
-    inp(f"ibpp_{y}", f"ABF 價格溢價指數 20{y}（FY2026＝1；Ibiden 模型）", "x", IB[k][0], IB[k][1], IB[k][2], "Assumed", IB[k][3], "全市場短缺溢價；新產能到位後回落（Ibiden 模型）" if y == 27 else "同上")
+    # v0.5（2026-12-24）：改用欣興自己的漲價證據，不再沿用 Ibiden 模型的 pp_{y}（1.00／0.95／0.90）；區間只供敏感度
+    _lo, _b, _hi = {27: (1.00, 1.10, 1.20), 28: (0.90, 1.05, 1.15), 29: (0.80, 1.00, 1.05)}[y]
+    inp(f"ibpp_{y}", f"ABF 價格溢價指數 20{y}（FY2026＝1；欣興自有證據，2027 年新一輪漲價）", "x", _lo, _b, _hi, "Assumed",
+        ("經濟日報 2026-10-27（https://money.udn.com/money/story/5607/9838104）：摩根士丹利估 2027 年 ABF 價格增加 25% 以上（券商估計）；公司 2026 年 7 月法說只說價格滾動式調整、未給幅度（自由財經 https://ec.ltn.com.tw/article/breakingnews/5521744）" if y == 27 else "同上；新產能（光復二廠 2027、楊梅二廠 2028）陸續到位，假設溢價逐年回落"),
+        ("券商講的是整體市場，不是欣興。基準 +10%，再乘漲價年度化 1.05，2027 年比 2026 年平均高 15.5%，約券商幅度的六成；公司沒有證實幅度，所以不全採。低＝沒有新漲價且回落；高＝合計約 +26%，相當於券商幅度全數實現。前版沿用 Ibiden 模型 1.00／0.95／0.90" if y == 27 else "同上"))
     k = f"rel_{y}"
     inp(f"ibrel_{y}", f"Ibiden NVIDIA 份額 20{y} ÷ 2026（Ibiden 模型）", "x", None, IB[k][1], None, "Assumed", IB[k][3], "Units 頁份額合計檢查用")
 inp("ib_sh26", "Ibiden 占 NVIDIA 加速器載板 FY2026（Ibiden 模型假設）", "%", *SIL.vals("abf_ibsh26"), "Interested-party", IB_V26[1] + "（列標籤：假設 FY2026 份額 70%）", "BofA（經 thebuildout 2026-03-26）：Ibiden 70–80%")
@@ -155,8 +159,8 @@ sec("F. FY2026 錨點（1H26 實績＋3Q26 營收實績＋假設）")
 inp("q3_rev", "3Q26 營收（月營收實績加總）", "NT$B", None, 52.65, None, "Verified", TN9 + "：前 9 月 1,329.86 億 − 1H26 803.36 億", SETN + "：3Q26 526.5 億（季增 22.8%）")
 inp("q3_gm", "3Q26 毛利率", "%", 0.2885, 0.2885, 0.2885, "Verified", "優分析／鉅亨 2026-10-27：3Q26 毛利率 28.85%（季增 4.05pt）；v0.3 前為假設 27%", SETN + "：法人估 27.2%")
 inp("q3_opx", "3Q26 營業費用（財報實績；扣其他收益及費損淨額）", "NT$B", None, "=4.680018-0.018283", None, "Verified", "欣興 115 年第三季合併財務報告（資誠 2026-10-27 核閱；公開資訊觀測站）綜合損益表：營業費用合計 4,680,018 − 其他收益及費損淨額 18,283 千元（毛利 15,189,468 − 營業利益 10,527,733）", "v0.4.6 以前為假設 4.3（低 4.0、高 4.6）")
-inp("q4_g", "4Q26 營收季增", "%", 0.0, 0.05, 0.10, "Assumed", SETN + "：法人估 4Q26 579.2 億（季增 10%）", "公司未給指引")
-inp("q4_gm", "4Q26 毛利率", "%", 0.28, 0.295, 0.31, "Assumed", SETN + "：法人估 30.5%", "—")
+inp("q4_g", "4Q26 營收季增", "%", 0.078, 0.111, 0.130, "Derived", "公司月營收（TechNews 2026-12-08，https://finance.technews.tw/2026/12/08/unimicron-3037-202611-financial-report/）：11 月 197.51 億、前 11 月 1,717.24 億 → 10＋11 月 387.4 億；12 月假設與 11 月持平 → 全季 584.9 億 ÷ 526.5 億 − 1", "低＝12 月 180 億、高＝12 月 207 億；" + SETN + "：法人估 579.2 億。前版為假設 5%")
+inp("q4_gm", "4Q26 毛利率", "%", 0.290, 0.305, 0.320, "Assumed", "3Q26 毛利率 28.85%，2Q26→3Q26 營收增量的毛利率約 47%，套在 4Q26 營收增量上約 30.6%", SETN + "：法人估 30.5%；另有機構估 31.5–34.3%。前版 29.5%")
 inp("q4_opx", "4Q26 營業費用", "NT$B", 4.1, 4.4, 4.8, "Assumed", "同上", "—")
 inp("q_nonop", "4Q26 營業外淨額（3Q26 已改實績，見 q3_nonop）", "NT$B", 0.0, 1.0, 3.0, "Assumed", "1Q26 3.54、2Q26 8.92（含一次性評價利益）", "3Q26 實績 2.636（利息收入 1.633、其他利益 1.630、財務成本 −0.945）")
 inp("q_sh", "4Q26 加權股數（＝2026-09-30 流通在外股數）", "十億股", None, "=1.643916716-0.000901935", None, "Verified", "欣興 115 年第三季合併財務報告（資誠 2026-10-27 核閱；公開資訊觀測站）附註六(二十四)：期末流通在外 1,643,916,716 股 − 子公司持有母公司股票 901,935 股", UA_GDR2 + "：5,000 萬單位（2026-07 發行，已含在期末股數內）；v0.4.6 以前為 stockanalysis 1.64；3Q26 加權股數見 q3_sh")
@@ -359,7 +363,7 @@ def engine(ws, r0, title, **over):
     row("unv", "NVIDIA 加速器顆數 × 情境係數", "百萬顆", {FC[y]: "=(" + "+".join(units_f(g, y) for g in NV) + f")*{um(y)}{mf(y)}" for y in BU}, note="markets/network In：Blackwell、Rubin、Rubin Ultra、Hopper")
     row("uot", "非 NVIDIA 加速器顆數 × 情境係數", "百萬顆", {FC[y]: "=(" + "+".join(units_f(g, y) for g in OT) + f")*{um(y)}{mf(y)}" for y in BU}, note="AMD、TPU、Trainium、其他 ASIC")
     row("idx", "每顆載板面積與層數指數（FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"={FC[y - 1]}{r}*(1+{P['ga']})" for y in F3}}, "0.000", note="Ibiden 模型 g_asp（Analogy）")
-    row("pp", "ABF 價格溢價指數（全市場；FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"={p('pp', y)}" for y in F3}}, "0.00", note="Ibiden 模型 pp（Assumed）")
+    row("pp", "ABF 價格溢價指數（全市場；FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"={p('pp', y)}" for y in F3}}, "0.00", note="In 頁 ibpp（欣興自有證據；Assumed）")
     row("cy", "欣興漲價年度化（CY2026 基期；FY2026＝1）", "x", {"D": "=1", **{FC[y]: f"=1+{P['carry']}" for y in F3}}, "0.00", note="In 頁 carry（Assumed）")
     row("v", "每顆 NVIDIA 加速器載板金額（全市場）＝ FY2026 金額 × 面積層數 × 溢價", "US$／顆", {FC[y]: f"=v26*{FC[y]}{R['idx']}*{FC[y]}{R['pp']}" for y in BU}, "#,##0.0", note="FY2026 金額取自 Ibiden 模型 Units 頁（權威）")
     row("shnv", "欣興份額：NVIDIA 加速器載板", "%", {FC[y]: f"={p('shnv', y)}" for y in BU}, "0.0%")
@@ -716,7 +720,7 @@ SE["A1"] = "Sens — 一次動一個輸入（情境 A；FY2026 恆等於錨點�
 hdr(SE, 3, ["案例", "設定", "FY2027 營收", "FY2027 毛利率", "FY2027 EPS", "FY2027 EPS 相對基準", "FY2028 營收", "FY2028 毛利率", "FY2028 EPS", "FY2028 EPS 相對基準"])
 cases = [("AI 部署 ×0.8", "FY2027 起顆數與其他 AI ×0.8", dict(mf="0.8")), ("AI 部署 ×1.2", "×1.2", dict(mf="1.2")),
          ("ABF 產能 低", "產能指數 1.25／1.50／1.70", dict(cap="cap_{y}_lo")), ("ABF 產能 高", "1.45／1.90／2.30", dict(cap="cap_{y}_hi")),
-         ("ABF 溢價 低（Ibiden 低值）", "0.95／0.85／0.75", dict(pp="ibpp_{y}_lo")), ("ABF 溢價 高（Ibiden 高值）", "1.05／1.05／1.00", dict(pp="ibpp_{y}_hi")),
+         ("ABF 溢價 低（沒有新漲價且回落）", "1.00／0.90／0.80", dict(pp="ibpp_{y}_lo")), ("ABF 溢價 高（券商漲幅全數實現）", "1.20／1.15／1.05", dict(pp="ibpp_{y}_hi")),
          ("漲價年度化 0%", "基準 5%", dict(carry="carry_lo")), ("漲價年度化 10%", "", dict(carry="carry_hi")),
          ("ABF 現金毛利率 40%", "基準 50%", dict(ftabf="ft_abf_lo")), ("ABF 現金毛利率 60%", "", dict(ftabf="ft_abf_hi")),
          ("其他產品現金毛利率 15%", "基準 25%", dict(ftoth="ft_oth_lo")), ("其他產品現金毛利率 35%", "", dict(ftoth="ft_oth_hi")),
@@ -838,10 +842,10 @@ lines = [("欣興電子（3037.TW）收支與估值模型 v0.1（AI 半導體 Pr
  ("核心問題：ABF 短缺與漲價能不能抵過擴產折舊，讓毛利率從 FY2026 約 25% 持續上升、EPS 在 FY2027–28 倍增；約 42 倍前瞻 P/E 隱含什麼路徑。", False), ("", False),
  ("會計年度＝日曆年，FY(t)＝CY(t)，不平移。預測期 FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（延伸到 FY2032；PL 頁灰底）。金額：十億新台幣；EPS：新台幣（基本、歸屬母公司）。3Q26 財報約 2026-10-29 公布，本版只納入 3Q26 營收實績。", False), ("", False),
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
- ("加速器載板：markets/network 的 NVIDIA 與非 NVIDIA 顆數 × 情境係數（tsmc）× 每顆 NVIDIA 載板金額（Ibiden 模型 FY2026 校準 US$215 × 面積層數 +18%／年 × Ibiden 溢價指數）× 欣興份額（NVIDIA 25%→30%、非 NVIDIA 金額 30%→33%，Assumed；非 NVIDIA 每顆金額 ＝ 0.8 × NVIDIA）× 漲價年度化 1.05。", False),
+ ("加速器載板：markets/network 的 NVIDIA 與非 NVIDIA 顆數 × 情境係數（tsmc）× 每顆 NVIDIA 載板金額（Ibiden 模型 FY2026 校準 US$215 × 面積層數 +18%／年 × 欣興 ABF 溢價指數）× 欣興份額（NVIDIA 25%→30%、非 NVIDIA 金額 30%→33%，Assumed；非 NVIDIA 每顆金額 ＝ 0.8 × NVIDIA）× 漲價年度化 1.05。", False),
  ("其他 AI 載板＝FY2026 AI 載板（ABF × 75%）− 加速器載板（校準殘差），之後 × AI IT 資本支出成長 ^ 0.5；非 AI ABF +3%。ABF 產能指數 1.35／1.70／2.00（Assumed）× 組合 +5%／年 × 溢價；營收＝MIN（需求, 產能）。BT +5%、AI HDI／PCB +20%／+15%／+10%（× 顆數情境係數）、非 AI HDI／PCB +2%、軟板與其他持平。", False),
  ("毛利＝FY2026 錨點＋ABF 現金毛利增量（50%）＋其他產品現金毛利增量（25%）＋漲價溢價營收 − 折舊增量；折舊＝前一年 ×（1 − 1／8 年）＋前一年資本支出 ÷ 8 年；資本支出依情境。營業費用彈性 0.6；業外每年 20 億；稅與少數股權 18%；股數持平（GDR 後 16.4 億股）。", False),
- ("校準：FY2026 ＝ 1H26 財報實績（EPS 11.70，含 2Q26 一次性業外約 89 億）＋3Q26 營收實績 526.5 億＋3Q26 毛利率 27%、4Q26 營收季增 5%、毛利率 28.5%（Assumed）。不用券商數字（只在 Recon 對帳）。", False),
+ ("校準：FY2026 ＝ 1H26 財報實績（EPS 11.70，含 2Q26 一次性業外約 89 億）＋3Q26 營收實績 526.5 億＋3Q26 毛利率 28.85%（實績）、4Q26 營收季增 11.1%（10、11 月月營收實績，12 月假設持平）、毛利率 30.5%（Assumed）。不用券商數字（只在 Recon 對帳）。", False),
  ("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（股東現金流＝每股（淨利＋折舊－資本支出），FY2027–32 明確期＋永續，r 10%、g 4%，三情境權重 0.3／0.5／0.2）＋0.5 × Comparable 目標價（Ibiden、景碩、南電、三星電機、AT&S 前瞻 P/E 中位數 × 12 個月後前瞻 EPS；無 A 股）；另列 Comparable 單獨目標價、市場共識目標價與差距拆解。十年 P/E 規則值 × FY2027 EPS 保留為參考（不是目標價）。情境對應：A＝順利、B＝平平、C＝不如預期（原為顆數情境，另含資本支出路徑）。本版未做先驗，無 Andy 合理 P/E 對照。", False),
  ("預估期間：FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法，非驅動因子推導（營收年增由 FY2029 線性收斂到 fade_g、淨利率收斂到 fade_m，FY2032 達到；十年平均淨利率未找到，依工作單以 FY2029 × 0.8 代替）。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司數字經媒體與資料商轉載（公司原文待人工複核）；券商與資料商為 Interested-party。", False),
@@ -1046,8 +1050,7 @@ if _CR:
                        *[(f"cap_{y}", f"欣興 ABF 產能指數 20{y}", f"abfcap_un_{y}") for y in (27, 28, 29)],
                        ("v_ot", "非 NVIDIA 加速器每顆載板金額 ÷ NVIDIA", "abf_vot"), ("ib_sh26", "Ibiden 占 NVIDIA 加速器載板 2026", "abf_ibsh26"), ("fx", "匯率（新台幣 ÷ 美元）", "fx_twd")],
             sil_use="PL 引擎 A、B 節（份額、產能、每顆金額、匯率）",
-            peer_reads=[("v26", "FY2026 每顆 NVIDIA 加速器載板金額（US$）", "ibiden/dist Units 頁（Ibiden 模型權威）"), ("g_asp", "每顆載板金額年增", "ibiden/dist In 頁 g_asp"),
-                        *[(f"ibpp_{y}", f"ABF 價格溢價指數 20{y}", f"ibiden/dist In 頁 pp_{y}") for y in (27, 28, 29)]],
+            peer_reads=[("v26", "FY2026 每顆 NVIDIA 加速器載板金額（US$）", "ibiden/dist Units 頁（Ibiden 模型權威）"), ("g_asp", "每顆載板金額年增", "ibiden/dist In 頁 g_asp")],
             c0_nocomp_note="無可比層級量的項目：欣興 ABF、AI 載板營收（層級 abfrev_un26 由本模型推得，見本頁 4. C0（實績））；AI IT 資本支出（itc_* 唯讀上游，與 Siliconomics 部署 GW × 每 GW IT 資本支出同源，等於顆數核對的重述）。",
             act=dict(cum=151.972, q3="=q3_rev", sil_key="abfrev_un26", sil_fx=32.5,
                      sil_note="欣興模型 Q!G19：FY2026 ABF 營收 NT$99.8B ÷ 32.5（2026-10-27 dist）",
@@ -1089,6 +1092,8 @@ for _r7, _new7 in zip(_vr7, ["v0.4.7（2026-12-06）：依 115 年第三季合�
 # v0.4.8（2026-12-07，Gemini G-A01 ibiden-01 連動）：上游 Ibiden v0.5.9 FY2026 營收預測 550 → 565 十億日圓（每顆 NVIDIA 加速器載板金額讀 Ibiden Units 頁），本模型公式不改；版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev="v0.4.7", ver="v0.4.8", built="2026-12-07", note="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）：Ibiden FY2026 營收預測 550 → 565 十億日圓（公司中間期決算短信上修，預設全數歸電子事業），本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 v26 215.31 → 223.92 美元，加權目標價 369.38 → 372.93 元、評等放空不變；本模型公式與自身假設不變。現行數字見 Val 頁", short="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）"))
+# v0.5（2026-12-24）：ABF 價格與第四季改用欣興自己的數據（見 README.md v0.5）
+print(_vn.apply(wb, prev="v0.4.8", ver="v0.5", built="2026-12-24", note="兩組假設改用欣興自己的數據：(1) ABF 價格溢價指數 2027–2029 由沿用 Ibiden 模型的 1.00／0.95／0.90 改為 1.10／1.05／1.00（Assumed；依據為券商估 2027 年漲價 25% 以上，與漲價年度化合計採約六成；公司只說滾動式調整）；(2) 4Q26 營收季增 5% → 11.1%（10、11 月月營收實績，12 月假設持平）、毛利率 29.5% → 30.5%。公式不改；兩項的影響分開列在 unimicron/README.md。現行目標價與評等見 Val 頁", short="ABF 價格與第四季營收改用欣興自己的數據"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "unimicron")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("UNIMICRON_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
