@@ -436,7 +436,7 @@ CFG = {
                          ("AI GPU 平台占營收多少？", "AI GPU 平台 ÷ 營收", "%", 100, 0, "AI GPU 平台營收 ÷ 總營收。"),
                          ("毛利率往哪裡走？", "毛利率", "%", 100, 1, "AI 平台毛利率以最近實績校準後的路徑是假設。")],
                  inval="商用 GPU 系統的份額、毛利率、營運資金與融資需求。", limits=["有效份額以公司營收指引校準，指引是利害關係方的數字。", "每顆 GPU 的系統價值讀自上游；AI 毛利率路徑是假設。", "同業倍數與市場共識多為非 GAAP 口徑，模型是 GAAP（含特別股股利）；兩者相比時要留意。", "模型說明頁另列治理面風險（內控、出口管制案件）與客戶、供應商集中，未量化進情境。"]),
-    "dell": dict(name="Dell", why=W["dell"], watch_top=W["dell_watch"], title="Dell Technologies", code="DELL", glob="dell/dist/*戴爾個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP", basis="公司公布的非 GAAP 口徑（排除攤銷、股權報酬等，與模型損益頁一致）。",
+    "dell": dict(banner_head=lambda m: "<b>在門檻上，中立與放空都站得住，不宜單獨作為方向依據。</b>" if abs(1 - m.dn_b[1] / m.tp) < 0.05 else "", name="Dell", why=W["dell"], watch_top=W["dell_watch"], title="Dell Technologies", code="DELL", glob="dell/dist/*戴爾個股模型_v*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP", basis="公司公布的非 GAAP 口徑（排除攤銷、股權報酬等，與模型損益頁一致）。",
                  fy="會計年度到 1 月底或 2 月初（FY2027＝約 ⁠2026 年 2 月至 ⁠2027 年 1 月，模型把 FY(t) 對照日曆年 t−1）；下文的年份都是會計年度",
                  intro="Dell 的 AI 伺服器營收＝商用 GPU 系統市場（GPU 顆數 × 每顆系統價值）× Dell 有效份額（FY2027 以公司指引校準，之後依情境變動）；傳統伺服器、儲存、PC 以成長率推，不隨 AI 情境。",
                  seg=[("AI 伺服器", "AI 伺服器營收"), ("傳統伺服器與網通", "傳統伺服器與網通"), ("儲存", "儲存"), ("PC（CSG）", "CSG（PC）"), ("其他業務", "", "rest")], key=("AI 伺服器營收", "AI 伺服器"), seg_pre="FY2026 的分部是公司揭露的實績（ISG 的 AI 伺服器、傳統伺服器與網通、儲存，以及 CSG；其他業務是營收減 ISG 與 CSG 的差額）；", key_basis="FY2027 是公司第三季財報時上修的指引 780 億美元（原 740 億；利害關係方的數字）；FY2028 起的份額相對值是假設", gm_lab="營業利益率", summ_ng=True,
@@ -445,6 +445,8 @@ CFG = {
                          ("營業利益率往哪裡走？", "營業利益率", "%", 100, 1, "分部營業利益 ÷ 營收。AI 伺服器的營業利益率低於非 AI 部分，所以整體利益率同時受 AI 占比與 AI 營業利益率假設影響（見圖 9）。")],
                  watch="季報的 AI 伺服器訂單與在手訂單能否轉成 FY2028 出貨（模型假設 FY2028 份額與 FY2027 相同）、ISG 營業利益率能否守住第三季的水準、傳統伺服器在記憶體漲價高峰後的回落幅度、PC 需求。",
                  inval="Dell 在商用 GPU 系統的份額、AI 伺服器營業利益率、PC 與傳統伺服器需求。", limits=["有效份額以公司營收指引校準，指引是利害關係方的數字。", "每顆 GPU 的系統價值讀自上游；AI 伺服器營業利益率路徑是假設。", "傳統伺服器、儲存、PC 以成長率推，不隨 AI 情境變動。",
+                         "融資子公司的債務沒有單獨揭露全額：公司財報標明的部分是 96.4 億美元；模型改用融資應收款 209.4 億 × 7/8（公司以往揭露的約 7:1 負債權益比；這次沒有讀到原文，屬推算）＝183 億，從有息負債扣除。這一項單獨就會決定評等是中立還是放空。",
+                         "FY2029 份額相對值由 1.00 降到 0.85 是假設（在手訂單只看得到 FY2028），沒有公司數字可對。",
                          lambda m: "FY2027 的第四季是假設（以第三季為基期）：ISG 營益率 " + pct(m.N("限制", "4Q FY27 ISG 營業利益率（假設）", "In", f"E{m.r('In', 'isg_q4m', exact=True)}"), 1) + "、儲存為第三季的 " + fmt(m.N("限制", "4Q FY27 儲存營收 ÷ 3Q（假設）", "In", f"E{m.r('In', 'st_q4', exact=True)}"), 2) + " 倍；第四季營益率的設定會帶到 FY2027 校準的 AI 伺服器營業利益率。"]),
     "avgo": dict(name="Broadcom", why=W["avgo"], title="Broadcom", code="AVGO", glob="avgo/dist/*.xlsx", cur="美元", unit="美元", munit="十億美元", fyfmt=True, gaap="非 GAAP", basis="公司公布的非 GAAP 口徑（排除股票薪酬等項目，明細見模型損益頁的註記）。", seg_pre="分部金額取自模型摘要列；實績年度的拆分哪些是公司揭露、哪些是推估，以模型各列的標記為準；", watch="季報與法說的 AI 半導體營收指引與毛利率（代購 HBM 的占比）、主要 XPU 客戶的部署與融資進度；FY2028 AI 營收展望公司這次沒有重申。",
                  fy="會計年度到 10 月底或 11 月初（模型把 FY 直接對照同一個日曆年）",
@@ -737,6 +739,8 @@ def build(key, argv):
         f"<b>{gmn}。</b>{c.get('gm25', '2025 年實績')} {pct(gmB[0], 1)} → 基準情境 2027 年 {pct(gmB[2], 1)} → 2028 年 {pct(gmB[3], 1)}。"])
     if c.get("why"):
         sec1, banner, obs = m.core(sec1, banner, obs, c["why"](m) if callable(c["why"]) else c["why"], (c["watch_top"](m) if callable(c.get("watch_top")) else c.get("watch_top")) or c.get("watch", "季報或月營收、法說的產品比重與毛利率、主要雲端客戶的資本支出指引。"), c.get("scen", ""))
+    if c.get("banner_head"):   # 個股設定：頁首第一句（例：在門檻上，兩個評等都站得住）
+        banner = banner.replace("<p>", "<p>" + c["banner_head"](m), 1)
     body = sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9
     if c.get("fy") and not m.fyfmt:   # 會計年度不是日曆年、且 FY2026 已是實績的公司
         for x, y in (("台灣採用的國際財務報導準則（IFRS）合併財報，歸屬母公司。2026 年含已公布各季實績與第四季估計。", "美國一般公認會計原則（GAAP）。FY2025、FY2026 是實績，FY2027 起是模型預估。"),

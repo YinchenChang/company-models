@@ -330,7 +330,7 @@ PEERS = [("pe_flex", "Flex（EMS；資料中心電源與機櫃）", "FLEX"), ("p
 for i, (k, nm, tk) in enumerate(PEERS):
     rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, m.rows[IR[k] - 4]["date"]); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
 vrow(35, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "6 家中位數（v0.2 加入智邦：白牌交換器最直接的對手）；缺：Sanmina（SANM）收盤檔沒有")
-vrow(36, "feps", "12 個月後的前瞻 EPS（情境加權；公司調整後；＝FY2028）", [V["feps"]], N, "目標時點 2027-12-31 起算的 12 個月＝2028 曆年")
+vrow(36, "feps", "12 個月後的前瞻 EPS（情境加權；公司調整後）", [V["feps"]], N, f"目標時點＝股價日＋12 個月（{int(PXD[:4]) + 1}{PXD[4:]}）起算的 12 個月；由 In 頁 ntm_x 依天數在兩個曆年間加權（2028 年占 {(I['ntm_x'].v % 1) * 100:.0f}%）")
 vrow(37, "comp", "Comparable 目標價（市場主流同業法）", [V["comp"]], N, "同業中位數 × 前瞻 EPS（未調整，不進加權）")
 text(VA, 38, 1, "  各情境前瞻 EPS（A／B／C）"); [put(VA, f"{c}38", V["S"][s]["feps"], N) for c, s in zip("BCD", SC)]
 text(VA, 40, 1, "0.5 相對倍數調整（Comparable 目標倍數＝同業中位數 × 本公司 10 年相對同業的前瞻 P/E 比；tools/relative_multiple.py 同法）", True)
@@ -354,7 +354,7 @@ vrow(61, "up_comp", "上檔空間：Comparable 目標價（未調整）", [V["up
 vrow(62, "gate", "收支關卡（FY2026–FY2030 FCFF − 稅後淨利息 − 股利，情境 B；十億美元）", [O["gateB"]], N, "2026 為前三季實績＋第四季指引差額；不配息；≥ 0 為通過")
 vrow(63, "rate", "投資建議", [V["rate"]], None, "上檔 >50% 強力買進、>25% 買進、下檔 >25% 放空、>50% 強力放空，其餘中立；收支關卡未過且買進以上＝收支不足")
 vrow(64, "px", f"現價（{PXD} 收盤）", [I["px"]], N)
-vrow(65, "pe_own", "本公司前瞻 P/E（2027 年共識 EPS）", [I["pe_own"]], "0.00")
+vrow(65, "pe_own", "本公司前瞻 P/E（未來 12 個月共識 EPS）", [I["pe_own"]], "0.00")
 vrow(66, "pe27", "現價 ÷ FY2027／FY2028 調整後 EPS（情境 B）", [I["px"] / S["B"]["eps_adj"][2027], I["px"] / S["B"]["eps_adj"][2028]], "0.00", "B 欄 FY2027、C 欄 FY2028")
 vrow(67, "w_sum", "核對：情境權重合計 − 1（應為 0）", [I["tp_wA"] + I["tp_wB"] + I["tp_wC"] - 1], "0.000")
 RM["VR"] = VR
@@ -451,7 +451,7 @@ _alt = _cs("產業部署 GW 改用另一側讀數（情境 B、C"); _alt3 = _cs(
 CO_TXT = [
     ("Coord（續）— 讀取的上游層級（AI 算力：Siliconomics v0.24 快照、markets/network v0.2.3 成品；只讀）", True),
     ("讀取項目：SIF_AIITCapex_Base（CY2026–CY2029 AI IT 資本支出）→ aic_*；SIF_UnitsPlat_tpu、SIF_UnitsPlat_oth（TPU 與其他 ASIC 顆數）、SIF_UnitsCoef_Base（基準顆數係數）、SIF_it_TPU、SIF_it_ASIC（每顆 IT 資本支出）→ u_*、ucoef_*、it_*；網通模型 Mkt 頁「交換晶片與交換器」÷「AI IT 資本支出」→ swint_*。建置時逐值核對。", False),
-    ("用途：AI 交換器營收＝AI IT 資本支出 × 交換器強度 × Celestica 份額；AI 運算平台營收＝ASIC 系統市場 × Celestica 份額。份額以 2026 年校準，之後的份額倍數是本模型假設（Assumed），不是上游的值。三個情境的 2028、2029 年產業量各乘自己的顆數係數（樂觀＝原始顆數、基準＝Siliconomics 基準、保守 0.60；um28_*／um29_*，與台積電、智邦、Arista 同一組）；AI IT 資本支出的上游基準已含基準係數，所以情境量＝基準量 × um ÷ ucoef。網通模型的 AI IT 資本支出 CY2028–CY2029 高於 Siliconomics v0.24，所以只讀它的強度（比例），不讀金額。", False),
+    (f"用途：AI 交換器營收＝AI IT 資本支出 × 交換器強度 × Celestica 份額；AI 運算平台營收＝ASIC 系統市場 × Celestica 份額。份額以 2026 年校準，之後的份額倍數是本模型假設（Assumed），不是上游的值。三個情境的 2028、2029 年產業量各乘自己的顆數係數（樂觀＝原始顆數、基準＝Siliconomics 基準、保守 {I['um28_C'].v:.3f}、{I['um29_C'].v:.3f}；um28_*／um29_*，與台積電、智邦、Arista 同一組）；AI IT 資本支出的上游基準已含基準係數，所以情境量＝基準量 × um ÷ ucoef。網通模型的 AI IT 資本支出 CY2028–CY2029 高於 Siliconomics v0.24，所以只讀它的強度（比例），不讀金額。", False),
     (f"兩讀數的算法（tools/coord/README.md 固定規格）：另一側讀數＝情境 B、C 的 AI IT 資本支出與 ASIC 系統市場 CY2027 起 × wta_27／28／29（＝SIF_DeployGW_AltRatio，CY2030 起沿 wta_29），情境 A 不縮放；2026 年校準份額不重算。"
      f"Sens 頁同算法一案 {_alt['tp']:,.2f}（{_alt['rate']}），與上表另一側讀數相同。若情境 A 也縮放為 {_alt3['tp']:,.2f}（{pc(_alt3['tp'] / I['px'].v - 1)}，{_alt3['rate']}），只供對照、不進兩讀數表。"
      f"三個情境的 2028、2029 年產業量都不打折（顆數係數＝1；基準 {I['ucoef_2028'].v:.3f}、{I['ucoef_2029'].v:.3f}）：{_uc['tp']:,.2f}（{pc(_uc['rel'])}），{_uc['rate']}。", False),
@@ -468,7 +468,7 @@ for i, (a_, b_) in enumerate([
     ("SEC XBRL companyfacts（CIK 1030894）", "https://data.sec.gov/api/xbrl/companyfacts/CIK0001030894.json"),
     ("2026 第三季法說暨投資人日逐字稿（roic.ai）", "https://www.roic.ai/quote/CLS/transcripts/2026-year/3-quarter"),
     ("stockanalysis：CLS 預測與統計頁", "https://stockanalysis.com/stocks/cls/forecast/ ；https://stockanalysis.com/stocks/cls/statistics/"),
-    ("stockanalysis：同業統計頁（FLEX、JBL、2317、2382、6669）", "https://stockanalysis.com/stocks/<代號>/statistics/ ；https://stockanalysis.com/quote/tpe/<代號>/statistics/"),
+    ("同業未來 12 個月共識（FLEX、JBL、2317、2382、6669、2345）", "https://stockanalysis.com/stocks/<代號>/forecast/ ；https://stockanalysis.com/quote/tpe/<代號>/forecast/；逐家出處與日期見 In 頁 pe_*"),
     ("TIKR：2027 年共識 EPS 22.24（2026-11-03）", "https://www.tikr.com/blog/celestica-lost-36-in-a-month-cibc-sees-101-upside-from-here"),
     ("Siliconomics v0.24 快照", "siliconomics/data/siliconomics_snapshot_v0.24.json"),
     ("AI 網通市場模型 v0.2.3", "markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx"),
@@ -513,10 +513,10 @@ README = [
     f"Celestica（CLS）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤 {I['px'].v:.2f} 美元）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable（相對倍數調整後）{f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（AI IT 資本支出、TPU 與其他 ASIC 顆數、基準顆數係數）與 AI 網通模型 v0.2.3（交換器強度）。",
     "命題與核心問題",
     f"(1) 對上投資主軸：算力硬體多屬「靠出貨量」的段落，12-15 方向表為偏空；代工毛利薄（2026E 調整後營業利益率 {SBv['opm_adj'][2026].v * 100:.1f}%）、客戶集中（2026 前三季前三大客戶占 34%、16%、15%）。Celestica 的差異在設計參與（HPS，客戶出規格、Celestica 做設計與製造）：超大規模業者的白牌交換器（800G 以上出貨第一）與客製 ASIC 運算平台（Google TPU 等）[Interested-party：公司法說]。2026E AI 營收約 {f2(SBv['ai'][2026].v)} 十億美元、占營收 {SBv['ai_sh'][2026].v * 100:.0f}%（Assumed 拆分）。核心問題：超大規模業者自研 ASIC 與白牌交換器的出貨量、Celestica 的份額能否持續，以及利益率能否守住；Siliconomics 與網通模型的量是否支持現價。",
-    f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是 2027 年共識 EPS 的 {I['pe_own'].v:.1f} 倍，與 6 家同業中位數 {V['peer_med'].v:.1f} 倍相近；Celestica 十年來倍數是同業的 {V['rm_raw'].v:.2f} 倍。模型基準接受公司 2027 年指引（營收 {f2(SBv['rev'][2027].v)}、調整後 EPS {SBv['eps_adj'][2027].v:.2f}；指引 40.0、21.50），差在 2028 年以後：Siliconomics 基準的 ASIC 系統市場 2028 年比 2027 年少 {(1 - O['asm'][2028].v / O['asm'][2027].v) * 100:.0f}%（基準顆數係數 {I['ucoef_2028'].v:.3f}），AI 交換器市場只增 {(O['swm'][2028].v / O['swm'][2027].v - 1) * 100:.0f}%；即使份額在 2028 年再升（[Assumed]），基準營收 FY2028 {f2(SBv['rev'][2028].v)}、FY2029 {f2(SBv['rev'][2029].v)}，與公司說的「2028 年客戶需求預測明顯高於 2027 年」[Interested-party] 不同。最主要證據可驗證：2027 年指引、各案（OpenAI 推論系統、AMD Helios 交換器、1.6T 十案）與 Siliconomics 的量；承重而沒有實證的是 2028 年以後的份額路徑與 AI 占比 [Assumed]。",
+    f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是未來 12 個月共識 EPS 的 {I['pe_own'].v:.1f} 倍，與 6 家同業中位數 {V['peer_med'].v:.1f} 倍相近；Celestica 十年來倍數是同業的 {V['rm_raw'].v:.2f} 倍。模型基準接受公司 2027 年指引（營收 {f2(SBv['rev'][2027].v)}、調整後 EPS {SBv['eps_adj'][2027].v:.2f}；指引 40.0、21.50），差在 2028 年以後：Siliconomics 基準的 ASIC 系統市場 2028 年比 2027 年少 {(1 - O['asm'][2028].v / O['asm'][2027].v) * 100:.0f}%（基準顆數係數 {I['ucoef_2028'].v:.3f}），AI 交換器市場只增 {(O['swm'][2028].v / O['swm'][2027].v - 1) * 100:.0f}%；即使份額在 2028 年再升（[Assumed]），基準營收 FY2028 {f2(SBv['rev'][2028].v)}、FY2029 {f2(SBv['rev'][2029].v)}，與公司說的「2028 年客戶需求預測明顯高於 2027 年」[Interested-party] 不同。最主要證據可驗證：2027 年指引、各案（OpenAI 推論系統、AMD Helios 交換器、1.6T 十案）與 Siliconomics 的量；承重而沒有實證的是 2028 年以後的份額路徑與 AI 占比 [Assumed]。",
     f"(3) 上檔空間：DCF {f2(V['dcf_tp'].v)}、同業法（相對倍數調整後）{f2(V['comp_adj'].v)}，各半得 {f2(V['tp'].v)}（{pc(V['up'].v)}），{V['rate'].v}。"
     f"Siliconomics 把 2027–2029 年標為對帳中，並列兩讀數：另一側讀數（情境 B、C 的產業量 × Wattonomics 換算比值）{f2(_alt['tp'])}（{pc(_alt['tp'] / I['px'].v - 1)}，{_alt['rate']}）；情境 A 也縮放時 {f2(_alt3['tp'])}（{pc(_alt3['tp'] / I['px'].v - 1)}，{_alt3['rate']}，只供對照）。"
-    f"分析師平均目標價 {f2(I['cons_tp'].v)} 約是 2027 年共識 EPS 的 {I['cons_tp'].v / I['cons_eps27'].v:.1f} 倍；模型低約一半，主因是估值水準：同業法用 6 家同業中位數 {V['peer_med'].v:.2f} 倍 × 相對倍數調整 {V['rm'].v:.3f}（約 {V['peer_med'].v * V['rm'].v:.1f} 倍）× 2028 年 EPS，DCF 用 WACC {V['wacc'].v * 100:.2f}%。"
+    f"分析師平均目標價 {f2(I['cons_tp'].v)} 約是 2027 年共識 EPS 的 {I['cons_tp'].v / I['cons_eps27'].v:.1f} 倍；模型低約一半，主因是估值水準：同業法用 6 家同業中位數 {V['peer_med'].v:.2f} 倍 × 相對倍數調整 {V['rm'].v:.3f}（約 {V['peer_med'].v * V['rm'].v:.1f} 倍）× 股價日＋12 個月起算的 12 個月 EPS，DCF 用 WACC {V['wacc'].v * 100:.2f}%。"
     f"三個情境的 2028–2029 年產業量都不打折時是 {f2(_uc['tp'])}（{pc(_uc['tp'] / I['px'].v - 1)}，{_uc['rate']}）；同業法改用本公司現價倍數為 {f2(own['tp'])}（{pc(own['tp'] / I['px'].v - 1)}，{own['rate']}）。",
     "重點觀察",
     f"1. 2026E 營收 {f2(O['rev26'].v)}（年增 {(O['rev26'].v / H['rev'][2025].v - 1) * 100:.0f}%）：Networking {f2(O['m26']['net'].v)}、Compute & Storage {f2(O['m26']['cs'].v)}、ATS {f2(O['m26']['ats'].v)}；2027 年指引 40.0（CCS 年增約 110%）。",
@@ -530,7 +530,7 @@ README = [
     "D3（2026-12-21）：基準接受公司 2027 年指引（份額倍數使營收約 400 億美元，Assumed）；2028 年以後的量照 Siliconomics 基準（含顆數係數），不採用公司「2028 年明顯更高」的說法作為量；v0.2 起樂觀情境反映這個說法。",
     "D4（2026-12-21）：β 用自算產業 β「US 伺服器／EMS」（含本公司，Analogy）；調整後利益＝兩分部利益（公司口徑），GAAP 另扣股票薪酬、攤銷、重組。細節見 celestica/README.md。",
     f"D5（2026-12-21，獨立核對後修正）：Siliconomics 把 2027–2029 年標為對帳中，依三層協調規則 C4 並列兩讀數（Coord 頁；tools/coord 固定規格：情境 B、C 的產業量 × 另一側讀數比值、情境 A 不縮放、2026 年校準份額不重算），另一側讀數 {f2(_alt['tp'])}（{_alt['rate']}）；刪除原「AI 營收 × 讀數比 ÷ 2026 讀數比」重新校準的敏感度一案（189.85）；營運資金比率 nwc_r 改標 Assumed（區間 0.04–0.12）。",
-    f"D6（2026-12-25，v0.2）：(1) 樂觀情境的 2028、2029 年 AI 市場改用原始顆數、保守改 0.60（前版三情境共用基準係數，樂觀情境也先打折）；ASIC 系統市場與 AI 交換器市場同一口徑，因為上游 AI IT 資本支出已含同一個係數。(2) 同業補智邦（6 家），相對倍數同步重算；Jabil 改用 12 月財報後全年指引。只換回 v0.1 的共用係數是 {f2(_cs('2028、2029 年產業量三個情境都用基準係數')['tp'])}；只用 Flex、Jabil 兩家同業是 {f2(_cs('同業比較法：只用美股 EMS')['tp'])}（{_cs('同業比較法：只用美股 EMS')['rate']}）。",
+    f"D6（2026-12-25，v0.2）：(1) 樂觀情境的 2028、2029 年 AI 市場改用原始顆數、保守用上游的保守係數（{I['um28_C'].v:.3f}、{I['um29_C'].v:.3f}；前版三情境共用基準係數，樂觀情境也先打折）；ASIC 系統市場與 AI 交換器市場同一口徑，因為上游 AI IT 資本支出已含同一個係數。(2) 同業補智邦（6 家），相對倍數同步重算；Jabil 改用 12 月財報後全年指引。(3) 獨立挑戰後：同業本益比的每股盈餘改用全庫共用同業表的未來 12 個月共識；同業法的每股盈餘改為股價日＋12 個月起算、依天數加權；敏感度加列非 NVIDIA 平台係數讀法、樂觀情境只留產業量不打折、情境權重 30／50／20。只換回 v0.1 的共用係數是 {f2(_cs('2028、2029 年產業量三個情境都用基準係數')['tp'])}；只用 Flex、Jabil 兩家同業是 {f2(_cs('同業比較法：只用美股 EMS')['tp'])}（{_cs('同業比較法：只用美股 EMS')['rate']}；買進線 {f2(I['px'].v * 1.25)}）；ASIC 系統市場改用非 NVIDIA 平台係數是 {f2(_cs('ASIC 系統市場改用非 NVIDIA')['tp'])}（{_cs('ASIC 系統市場改用非 NVIDIA')['rate']}）；樂觀情境的份額與利益率改用基準值是 {f2(_cs('樂觀情境的份額與利益率')['tp'])}。",
     "整合待辦（由主持者整合；本版沒有改共用檔）：見 celestica/README.md 最後一節。",
 ]
 for i, t in enumerate(README, 1):
