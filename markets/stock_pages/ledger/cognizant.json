@@ -10,14 +10,14 @@
   "page": "Cognizant",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Val!B10"
  },
  {
   "page": "Cognizant",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 77.4422204142627,
+  "value": 77.3886086341078,
   "source": "Val!B8"
  },
  {
@@ -59,42 +59,42 @@
   "page": "Cognizant",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 70.5190284347248,
+  "value": 70.4922225446473,
   "source": "Val!C80"
  },
  {
   "page": "Cognizant",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 64.9645742976196,
+  "value": 64.9377684075422,
   "source": "Val!D80"
  },
  {
   "page": "Cognizant",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 52.7650037603331,
+  "value": 52.7381978702556,
   "source": "Val!E80"
  },
  {
   "page": "Cognizant",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 91.7200150998588,
+  "value": 91.6664033197039,
   "source": "Val!C46"
  },
  {
   "page": "Cognizant",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 80.75295770753,
+  "value": 80.699345927375,
   "source": "Val!D46"
  },
  {
   "page": "Cognizant",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 56.5429511421321,
+  "value": 56.4893393619772,
   "source": "Val!E46"
  },
  {
@@ -122,7 +122,7 @@
   "page": "Cognizant",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.06017913679037745,
+  "value": 0.05973020209725344,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -563,427 +563,427 @@
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：未歸屬 PSU 1.6（2025-12-31；以最高績效計；基準 0＝不計入股數，只放 Sens）",
-  "value": 63.0900002133742,
+  "value": 63.0632820994276,
   "source": "Sens!D10"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：未歸屬 PSU 1.6（2025-12-31；以最高績效計；基準 0＝不計入股數，只放 Sens）",
-  "value": -0.00336941360689658,
+  "value": -0.00336945381140086,
   "source": "Sens!E10"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": 63.2731818800833,
+  "value": 63.2463883817621,
   "source": "Sens!D11"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": -0.000475699051637246,
+  "value": -0.000475704737480598,
   "source": "Sens!E11"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": 63.3318703733573,
+  "value": 63.305052724662,
   "source": "Sens!D12"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收比例（以全額計入評價股數再扣沒收）",
-  "value": 0.000451401079419433,
+  "value": 0.000451406477789407,
   "source": "Sens!E12"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：長期投資（2026-09-30；帳面，視為非營運資產計入淨現金）",
-  "value": 63.1729210958338,
+  "value": 63.1461152057563,
   "source": "Sens!D13"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：長期投資（2026-09-30；帳面，視為非營運資產計入淨現金）",
-  "value": -0.00205951524851267,
+  "value": -0.00206038772326567,
   "source": "Sens!E13"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：融資租賃負債（2026-09-30）",
-  "value": 63.1814502426766,
+  "label": "敏感度：融資租賃負債（2025-12-31；2026-09-30 未單列）",
+  "value": 63.3032951975743,
   "source": "Sens!D14"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：融資租賃負債（2026-09-30）",
-  "value": -0.00192478060608714,
+  "label": "敏感度相對基準：融資租賃負債（2025-12-31；2026-09-30 未單列）",
+  "value": 0.000423631120671342,
   "source": "Sens!E14"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：無風險利率（10 年美債）",
-  "value": 68.3160806868971,
+  "label": "敏感度：融資租賃負債（2025-12-31；2026-09-30 未單列）",
+  "value": 63.1814502426766,
   "source": "Sens!D15"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": 0.0791868017877666,
+  "label": "敏感度相對基準：融資租賃負債（2025-12-31；2026-09-30 未單列）",
+  "value": -0.00150196488238108,
   "source": "Sens!E15"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：無風險利率（10 年美債）",
-  "value": 61.6593128935153,
+  "value": 68.2895390774857,
   "source": "Sens!D16"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（10 年美債）",
-  "value": -0.0259699325118544,
+  "value": 0.0792245243826279,
   "source": "Sens!E16"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：Beta（5 年；兩來源平均；Blume 調整後用）",
-  "value": 65.2326299671182,
+  "label": "敏感度：無風險利率（10 年美債）",
+  "value": 61.6324042276233,
   "source": "Sens!D17"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：Beta（5 年；兩來源平均；Blume 調整後用）",
-  "value": 0.0304776356984624,
+  "label": "敏感度相對基準：無風險利率（10 年美債）",
+  "value": -0.0259825584172972,
   "source": "Sens!E17"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年；兩來源平均；Blume 調整後用）",
-  "value": 61.3185158130282,
+  "value": 65.205938843367,
   "source": "Sens!D18"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年；兩來源平均；Blume 調整後用）",
-  "value": -0.0313534923948502,
+  "value": 0.0304923607012058,
   "source": "Sens!E18"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬",
-  "value": 67.1556068962373,
+  "label": "敏感度：Beta（5 年；兩來源平均；Blume 調整後用）",
+  "value": 61.291578761435,
   "source": "Sens!D19"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0608548368080943,
+  "label": "敏感度相對基準：Beta（5 年；兩來源平均；Blume 調整後用）",
+  "value": -0.0313688475417149,
   "source": "Sens!E19"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 60.1108423352482,
+  "value": 67.1290194781771,
   "source": "Sens!D20"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0504310692257365,
+  "value": 0.0608840694678654,
   "source": "Sens!E20"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 63.3765737642562,
+  "label": "敏感度：股權風險溢酬",
+  "value": 60.0838179731534,
   "source": "Sens!D21"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": 0.00115757902417557,
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.0504558860531656,
   "source": "Sens!E21"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 63.1212492603905,
+  "value": 63.3497678741787,
   "source": "Sens!D22"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": -0.00287577347459755,
+  "value": 0.00115806941067453,
   "source": "Sens!E22"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：永續成長率",
-  "value": 63.055387688121,
+  "label": "敏感度：稅前債務信用利差（相對 rf）",
+  "value": 63.094443370313,
   "source": "Sens!D23"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率",
-  "value": -0.00391618649044356,
+  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
+  "value": -0.00287699174173761,
   "source": "Sens!E23"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 63.5512027070276,
+  "value": 63.0285817980435,
   "source": "Sens!D24"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": 0.00391618649044356,
+  "value": -0.00391784550891561,
   "source": "Sens!E24"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 59.9403140257614,
+  "label": "敏感度：永續成長率",
+  "value": 63.5243968169501,
   "source": "Sens!D25"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.0531248991275538,
+  "label": "敏感度相對基準：永續成長率",
+  "value": 0.00391784550891505,
   "source": "Sens!E25"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 65.4724678955023,
+  "value": 59.913508135684,
   "source": "Sens!D26"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.0342663472913669,
+  "value": -0.0531474044881055,
   "source": "Sens!E26"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 64.433837775727,
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 65.4456620054248,
   "source": "Sens!D27"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": 0.0178591426342687,
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": 0.034280863582471,
   "source": "Sens!E27"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 62.1711412971045,
+  "value": 64.4070318856495,
   "source": "Sens!D28"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": -0.0178845966380781,
+  "value": 0.017866708322877,
   "source": "Sens!E28"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 57.6477251108989,
+  "label": "敏感度：稅率（NOPAT 與損益）",
+  "value": 62.144335407027,
   "source": "Sens!D29"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.0893408481979326,
+  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
+  "value": -0.0178921731097949,
   "source": "Sens!E29"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 68.9588652842497,
+  "value": 57.6316415768524,
   "source": "Sens!D30"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.0893408481979325,
+  "value": -0.089209243313308,
   "source": "Sens!E30"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 55.6884218810534,
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 68.9213370381412,
   "source": "Sens!D31"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": -0.120291894643941,
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": 0.0892092433133076,
   "source": "Sens!E31"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 75.1475980367834,
+  "value": 55.6616159909759,
   "source": "Sens!D32"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 0.187104048884693,
+  "value": -0.120342854034077,
   "source": "Sens!E32"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 營收年增率（Q4E）",
-  "value": 63.0444863959762,
+  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 75.120792146706,
   "source": "Sens!D33"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 營收年增率（Q4E）",
-  "value": -0.00408839383147963,
+  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 0.187183311982605,
   "source": "Sens!E33"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 營收年增率（Q4E）",
-  "value": 63.5297528989726,
+  "value": 63.0176805058987,
   "source": "Sens!D34"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 營收年增率（Q4E）",
-  "value": 0.00357734460254422,
+  "value": -0.00409012580234047,
   "source": "Sens!E34"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 重組費用（Project Leap；Q4E）",
-  "value": 63.3055678563495,
+  "label": "敏感度：Q4 2026 營收年增率（Q4E）",
+  "value": 63.5029470088952,
   "source": "Sens!D35"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 重組費用（Project Leap；Q4E）",
-  "value": 3.59011133324039e-05,
+  "label": "敏感度相對基準：Q4 2026 營收年增率（Q4E）",
+  "value": 0.00357886007704833,
   "source": "Sens!E35"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 重組費用（Project Leap；Q4E）",
-  "value": 63.3010225387991,
+  "value": 63.278761966272,
   "source": "Sens!D36"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 重組費用（Project Leap；Q4E）",
-  "value": -3.59011133322928e-05,
+  "value": 3.59163221610448e-05,
   "source": "Sens!E36"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：FY2027 重組費用（Project Leap 剩餘；一次性）",
-  "value": 63.3376849373671,
+  "label": "敏感度：Q4 2026 重組費用（Project Leap；Q4E）",
+  "value": 63.2742166487216,
   "source": "Sens!D37"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 重組費用（Project Leap 剩餘；一次性）",
-  "value": 0.000543253549210476,
+  "label": "敏感度相對基準：Q4 2026 重組費用（Project Leap；Q4E）",
+  "value": -3.59163221614889e-05,
   "source": "Sens!E37"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：FY2027 重組費用（Project Leap 剩餘；一次性）",
-  "value": 63.2603080228333,
+  "value": 63.3108790472897,
   "source": "Sens!D38"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 重組費用（Project Leap 剩餘；一次性）",
-  "value": -0.000679066936513095,
+  "value": 0.000543483688321578,
   "source": "Sens!E38"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：Q4 2026 加權稀釋股數（僅 EPS 顯示）",
-  "value": 63.3032951975743,
+  "label": "敏感度：FY2027 重組費用（Project Leap 剩餘；一次性）",
+  "value": 63.2335021327558,
   "source": "Sens!D39"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 2026 加權稀釋股數（僅 EPS 顯示）",
-  "value": 0.0,
+  "label": "敏感度相對基準：FY2027 重組費用（Project Leap 剩餘；一次性）",
+  "value": -0.000679354610400584,
   "source": "Sens!E39"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 加權稀釋股數（僅 EPS 顯示）",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Sens!D40"
  },
  {
@@ -996,316 +996,316 @@
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：利用率（計費工時 ÷ 可用工時；全預測期持平）",
-  "value": 63.3191136285557,
+  "label": "敏感度：Q4 2026 加權稀釋股數（僅 EPS 顯示）",
+  "value": 63.2764893074968,
   "source": "Sens!D41"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：利用率（計費工時 ÷ 可用工時；全預測期持平）",
-  "value": 0.000249883215905689,
+  "label": "敏感度相對基準：Q4 2026 加權稀釋股數（僅 EPS 顯示）",
+  "value": 0.0,
   "source": "Sens!E41"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：利用率（計費工時 ÷ 可用工時；全預測期持平）",
-  "value": 63.2874767665929,
+  "value": 63.2923077384782,
   "source": "Sens!D42"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：利用率（計費工時 ÷ 可用工時；全預測期持平）",
-  "value": -0.000249883215905689,
+  "value": 0.000249989074212253,
   "source": "Sens!E42"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：每人年可用工時",
-  "value": 63.3100264448004,
+  "label": "敏感度：利用率（計費工時 ÷ 可用工時；全預測期持平）",
+  "value": 63.2606708765155,
   "source": "Sens!D43"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：每人年可用工時",
-  "value": 0.000106333283363735,
+  "label": "敏感度相對基準：利用率（計費工時 ÷ 可用工時；全預測期持平）",
+  "value": -0.000249989074211254,
   "source": "Sens!E43"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：每人年可用工時",
-  "value": 63.2965639503482,
+  "value": 63.2832205547229,
   "source": "Sens!D44"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：每人年可用工時",
-  "value": -0.000106333283363735,
+  "value": 0.000106378329451484,
   "source": "Sens!E44"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：AI 前淨人力成長（含併購併入）",
-  "value": 59.4299245271011,
+  "label": "敏感度：每人年可用工時",
+  "value": 63.2697580602707,
   "source": "Sens!D45"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 前淨人力成長（含併購併入）",
-  "value": -0.0611875046691349,
+  "label": "敏感度相對基準：每人年可用工時",
+  "value": -0.000106378329451928,
   "source": "Sens!E45"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：AI 前淨人力成長（含併購併入）",
-  "value": 67.4927814314813,
+  "value": 59.4031186370236,
   "source": "Sens!D46"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前淨人力成長（含併購併入）",
-  "value": 0.0661811714671614,
+  "value": -0.0612134256003092,
   "source": "Sens!E46"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 60.3713929872567,
+  "label": "敏感度：AI 前淨人力成長（含併購併入）",
+  "value": 67.4659755414038,
   "source": "Sens!D47"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": -0.0463151594425996,
+  "label": "敏感度相對基準：AI 前淨人力成長（含併購併入）",
+  "value": 0.066209207870997,
   "source": "Sens!E47"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 66.4121510313365,
+  "value": 60.3445870971792,
   "source": "Sens!D48"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前每工時價格與組合成長（含工資轉嫁）",
-  "value": 0.0491104898103525,
+  "value": -0.0463347799854985,
   "source": "Sens!E48"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 63.6395286129115,
+  "label": "敏感度：AI 前每工時價格與組合成長（含工資轉嫁）",
+  "value": 66.385345141259,
   "source": "Sens!D49"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 0.0053114678199262,
+  "label": "敏感度相對基準：AI 前每工時價格與組合成長（含工資轉嫁）",
+  "value": 0.0491312945421871,
   "source": "Sens!E49"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": 62.7989450745686,
+  "value": 63.612722722834,
   "source": "Sens!D50"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
-  "value": -0.00796720172988763,
+  "value": 0.00531371792299073,
   "source": "Sens!E50"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": 62.8245923563266,
+  "label": "敏感度：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
+  "value": 62.7721391844911,
   "source": "Sens!D51"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": -0.00756205249274366,
+  "label": "敏感度相對基準：AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）",
+  "value": -0.00797057688448533,
   "source": "Sens!E51"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": 64.1011332663205,
+  "value": 62.7977864662491,
   "source": "Sens!D52"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
-  "value": 0.0126034208212398,
+  "value": -0.00756525601351599,
   "source": "Sens!E52"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）",
-  "value": 63.3728644008191,
+  "label": "敏感度：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
+  "value": 64.074327376243,
   "source": "Sens!D53"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）",
-  "value": 0.00109898233619066,
+  "label": "敏感度相對基準：AI 新專案營收占 AI 前營收 FY2027（情境共同）",
+  "value": 0.0126087600225264,
   "source": "Sens!E53"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一邊）",
-  "value": 62.7345430946701,
+  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）",
+  "value": 63.3460585107416,
   "source": "Sens!D54"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一邊）",
-  "value": -0.00898455761471939,
+  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）",
+  "value": 0.00109944789930916,
   "source": "Sens!E54"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：每件推論成本逐年變動（FY2028 起）",
-  "value": 63.4162779684346,
+  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一邊）",
+  "value": 62.9301910909712,
   "source": "Sens!D55"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：每件推論成本逐年變動（FY2028 起）",
-  "value": 0.00178478498643186,
+  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本一邊）",
+  "value": -0.00547277859937445,
   "source": "Sens!E55"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 54.7056188076885,
+  "label": "敏感度：每件推論成本逐年變動（FY2028 起）",
+  "value": 63.3894720783571,
   "source": "Sens!D56"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": -0.13581720134871,
+  "label": "敏感度相對基準：每件推論成本逐年變動（FY2028 起）",
+  "value": 0.00178554107689566,
   "source": "Sens!E56"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 74.7668637174221,
+  "value": 54.678812917611,
   "source": "Sens!D57"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 0.181089601798281,
+  "value": -0.135874737741924,
   "source": "Sens!E57"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 66.8563015852704,
+  "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
+  "value": 74.7400578273446,
   "source": "Sens!D58"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 0.0561267209962277,
+  "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
+  "value": 0.181166316989233,
   "source": "Sens!E58"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 57.3816178847474,
+  "value": 66.8294956951929,
   "source": "Sens!D59"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：營業成本率（不含推論）逐年變動（FY2027 起）",
-  "value": -0.0935445349937141,
+  "value": 0.0561504980219429,
   "source": "Sens!E59"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：SG&A 費用率逐年變動（FY2027 起）",
-  "value": 67.9279987580525,
+  "label": "敏感度：營業成本率（不含推論）逐年變動（FY2027 起）",
+  "value": 57.3548119946699,
   "source": "Sens!D60"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：SG&A 費用率逐年變動（FY2027 起）",
-  "value": 0.0730562847643894,
+  "label": "敏感度相對基準：營業成本率（不含推論）逐年變動（FY2027 起）",
+  "value": -0.0935841633699064,
   "source": "Sens!E60"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：SG&A 費用率逐年變動（FY2027 起）",
-  "value": 59.7458309202834,
+  "value": 67.901192867975,
   "source": "Sens!D61"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：SG&A 費用率逐年變動（FY2027 起）",
-  "value": -0.0561971421264531,
+  "value": 0.073087233680176,
   "source": "Sens!E61"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：FS 營收占比逐年變動",
-  "value": 63.3032951975743,
+  "label": "敏感度：SG&A 費用率逐年變動（FY2027 起）",
+  "value": 59.7190250302059,
   "source": "Sens!D62"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：FS 營收占比逐年變動",
-  "value": 0.0,
+  "label": "敏感度相對基準：SG&A 費用率逐年變動（FY2027 起）",
+  "value": -0.0562209489847509,
   "source": "Sens!E62"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：FS 營收占比逐年變動",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Sens!D63"
  },
  {
@@ -1318,14 +1318,14 @@
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：P&R 營收占比逐年變動",
-  "value": 63.3032951975743,
+  "label": "敏感度：FS 營收占比逐年變動",
+  "value": 63.2764893074968,
   "source": "Sens!D64"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：P&R 營收占比逐年變動",
+  "label": "敏感度相對基準：FS 營收占比逐年變動",
   "value": 0.0,
   "source": "Sens!E64"
  },
@@ -1333,7 +1333,7 @@
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：P&R 營收占比逐年變動",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Sens!D65"
  },
  {
@@ -1346,14 +1346,14 @@
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：CMT 營收占比逐年變動",
-  "value": 63.3032951975743,
+  "label": "敏感度：P&R 營收占比逐年變動",
+  "value": 63.2764893074968,
   "source": "Sens!D66"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：CMT 營收占比逐年變動",
+  "label": "敏感度相對基準：P&R 營收占比逐年變動",
   "value": 0.0,
   "source": "Sens!E66"
  },
@@ -1361,7 +1361,7 @@
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：CMT 營收占比逐年變動",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Sens!D67"
  },
  {
@@ -1374,162 +1374,162 @@
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：折舊與攤銷占營收（FY2027 起；損益表單列）",
-  "value": 63.6526278836525,
+  "label": "敏感度：CMT 營收占比逐年變動",
+  "value": 63.2764893074968,
   "source": "Sens!D68"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：折舊與攤銷占營收（FY2027 起；損益表單列）",
-  "value": 0.0055183965540484,
+  "label": "敏感度相對基準：CMT 營收占比逐年變動",
+  "value": 0.0,
   "source": "Sens!E68"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：折舊與攤銷占營收（FY2027 起；損益表單列）",
-  "value": 62.9976290972558,
+  "value": 63.6258219935751,
   "source": "Sens!D69"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與攤銷占營收（FY2027 起；損益表單列）",
-  "value": -0.00482859698479343,
+  "value": 0.00552073431856615,
   "source": "Sens!E69"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：資本支出占營收",
-  "value": 63.6401178725447,
+  "label": "敏感度：折舊與攤銷占營收（FY2027 起；損益表單列）",
+  "value": 62.9708232071784,
   "source": "Sens!D70"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出占營收",
-  "value": 0.00532077633429906,
+  "label": "敏感度相對基準：折舊與攤銷占營收（FY2027 起；損益表單列）",
+  "value": -0.0048306425287441,
   "source": "Sens!E70"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收",
-  "value": 62.9664725226039,
+  "value": 63.6133119824672,
   "source": "Sens!D71"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收",
-  "value": -0.00532077633429906,
+  "value": 0.00532303038074011,
   "source": "Sens!E71"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：營運資金增加占營收增量比例（正值＝使用現金）",
-  "value": 64.0861549104615,
+  "label": "敏感度：資本支出占營收",
+  "value": 62.9396666325265,
   "source": "Sens!D72"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金增加占營收增量比例（正值＝使用現金）",
-  "value": 0.0123668082434547,
+  "label": "敏感度相對基準：資本支出占營收",
+  "value": -0.005323030380739,
   "source": "Sens!E72"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量比例（正值＝使用現金）",
-  "value": 62.3377682183467,
+  "value": 64.059349020384,
   "source": "Sens!D73"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量比例（正值＝使用現金）",
-  "value": -0.0152523968335948,
+  "value": 0.0123720472082898,
   "source": "Sens!E73"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：FY2027 併購現金支出（FCFF 內）",
-  "value": 63.988766362364,
+  "label": "敏感度：營運資金增加占營收增量比例（正值＝使用現金）",
+  "value": 62.3109623282693,
   "source": "Sens!D74"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 併購現金支出（FCFF 內）",
-  "value": 0.0108283646633289,
+  "label": "敏感度相對基準：營運資金增加占營收增量比例（正值＝使用現金）",
+  "value": -0.0152588582235571,
   "source": "Sens!E74"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：FY2027 併購現金支出（FCFF 內）",
-  "value": 62.3738427707408,
+  "value": 63.9619604722865,
   "source": "Sens!D75"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 併購現金支出（FCFF 內）",
-  "value": -0.0146825283570564,
+  "value": 0.0108329518955861,
   "source": "Sens!E75"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": 66.8926928923043,
+  "label": "敏感度：FY2027 併購現金支出（FCFF 內）",
+  "value": 62.3470368806634,
   "source": "Sens!D76"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": 0.0567015932350317,
+  "label": "敏感度相對基準：FY2027 併購現金支出（FCFF 內）",
+  "value": -0.0146887483329973,
   "source": "Sens!E76"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": 59.7138975028444,
+  "value": 66.8658870022268,
   "source": "Sens!D77"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 起每年併購現金支出（FCFF 內）",
-  "value": -0.0567015932350303,
+  "value": 0.0567256137945176,
   "source": "Sens!E77"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：業外淨額（利息收入－利息費用＋匯兌等）",
-  "value": 63.3032951975743,
+  "label": "敏感度：FY2028 起每年併購現金支出（FCFF 內）",
+  "value": 59.6870916127669,
   "source": "Sens!D78"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：業外淨額（利息收入－利息費用＋匯兌等）",
-  "value": 0.0,
+  "label": "敏感度相對基準：FY2028 起每年併購現金支出（FCFF 內）",
+  "value": -0.0567256137945165,
   "source": "Sens!E78"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：業外淨額（利息收入－利息費用＋匯兌等）",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Sens!D79"
  },
  {
@@ -1542,14 +1542,14 @@
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：FY2027 加權稀釋股數（僅 EPS 顯示）",
-  "value": 63.3032951975743,
+  "label": "敏感度：業外淨額（利息收入－利息費用＋匯兌等）",
+  "value": 63.2764893074968,
   "source": "Sens!D80"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 加權稀釋股數（僅 EPS 顯示）",
+  "label": "敏感度相對基準：業外淨額（利息收入－利息費用＋匯兌等）",
   "value": 0.0,
   "source": "Sens!E80"
  },
@@ -1557,7 +1557,7 @@
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：FY2027 加權稀釋股數（僅 EPS 顯示）",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Sens!D81"
  },
  {
@@ -1570,14 +1570,14 @@
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：FY2028 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 63.3032951975743,
+  "label": "敏感度：FY2027 加權稀釋股數（僅 EPS 顯示）",
+  "value": 63.2764893074968,
   "source": "Sens!D82"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2028 起每年股數淨減少（僅 EPS 顯示）",
+  "label": "敏感度相對基準：FY2027 加權稀釋股數（僅 EPS 顯示）",
   "value": 0.0,
   "source": "Sens!E82"
  },
@@ -1585,7 +1585,7 @@
   "page": "Cognizant",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Sens!D83"
  },
  {
@@ -1598,58 +1598,324 @@
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
-  "value": 63.3032951975743,
+  "label": "敏感度：FY2028 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 63.2764893074968,
   "source": "Sens!D84"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "label": "敏感度相對基準：FY2028 起每年股數淨減少（僅 EPS 顯示）",
   "value": 0.0,
   "source": "Sens!E84"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
-  "value": 63.4038545262819,
+  "label": "敏感度：情境 A：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 63.1060104164303,
   "source": "Sens!D85"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
-  "value": 0.0015885322935203,
+  "label": "敏感度相對基準：情境 A：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": -0.00269419010018179,
   "source": "Sens!E85"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 65.0650825089164,
+  "label": "敏感度：情境 A：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 63.4469681985633,
   "source": "Sens!D86"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 0.0278308942029548,
+  "label": "敏感度相對基準：情境 A：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 0.00269419010018113,
   "source": "Sens!E86"
  },
  {
   "page": "Cognizant",
   "fig": "圖1",
-  "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": 62.3671750202332,
+  "label": "敏感度：情境 B：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 63.5404619306712,
   "source": "Sens!D87"
  },
  {
   "page": "Cognizant",
   "fig": "圖3",
-  "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": -0.0147878585849188,
+  "label": "敏感度相對基準：情境 B：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 0.00417173307279395,
   "source": "Sens!E87"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 62.748544061148,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": -0.0083434661455889,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 64.3470358044145,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 0.0169185507703389,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": 61.6706695621203,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）",
+  "value": -0.025377826155508,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 62.318193373967,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": -0.0151445812499633,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 63.9153532631833,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 0.0100963874999744,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 59.9144596110075,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": -0.0531323676974442,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 65.7980115798638,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 0.0398492757730831,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 61.4107977660059,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": -0.0294847511596993,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 65.7640780294847,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：價格保留率（被自動化工時中仍向客戶收取的比例）",
+  "value": 0.0393130015462655,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 62.9781580183375,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": -0.00471472568128029,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 A：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 63.5748205966561,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 A：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 0.00471472568127984,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 62.6798267291782,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": -0.00942945136256035,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 63.8731518858154,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 0.0094294513625599,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 62.9781580183375,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": -0.00471472568128029,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：情境 C：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 63.5748205966561,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 C：AI 新專案營收占 AI 前營收 FY2032（線性自 n27）",
+  "value": 0.00471472568127984,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "value": 63.2764893074968,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "value": 0.0,
+  "source": "Sens!E103"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
+  "value": 63.3770486362045,
+  "source": "Sens!D104"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
+  "value": 0.00158920524523731,
+  "source": "Sens!E104"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 65.1495035620282,
+  "source": "Sens!D105"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 0.029600476812633,
+  "source": "Sens!E105"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖1",
+  "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": 62.3403691301557,
+  "source": "Sens!D106"
+ },
+ {
+  "page": "Cognizant",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": -0.0147941231820238,
+  "source": "Sens!E106"
  },
  {
   "page": "Cognizant",
@@ -1662,7 +1928,7 @@
   "page": "Cognizant",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；US$）",
-  "value": 74.9223670009585,
+  "value": 74.8734261368719,
   "source": "RevDCF!B5"
  },
  {
@@ -1676,7 +1942,7 @@
   "page": "Cognizant",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
-  "value": -6838.29560976366,
+  "value": -6816.29560976366,
   "source": "RevDCF!B7"
  },
  {
@@ -1690,7 +1956,7 @@
   "page": "Cognizant",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
-  "value": -3.32711345711878,
+  "value": -3.31640954780663,
   "source": "RevDCF!B9"
  },
  {
@@ -1704,7 +1970,7 @@
   "page": "Cognizant",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 營業利益率",
-  "value": 0.150420403109847,
+  "value": 0.150527442202969,
   "source": "RevDCF!B11"
  },
  {
@@ -1718,21 +1984,21 @@
   "page": "Cognizant",
   "fig": "表4",
   "label": "RevDCF：現價隱含的企業價值（US$M）",
-  "value": 26882.4641414779,
+  "value": 26904.4641414779,
   "source": "RevDCF!B13"
  },
  {
   "page": "Cognizant",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B）",
-  "value": 0.797208139430729,
+  "value": 0.797860556522227,
   "source": "RevDCF!B14"
  },
  {
   "page": "Cognizant",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 EV／營收倍數（情境 B；目標日 TTM 營收）",
-  "value": 1.18108831958109,
+  "value": 1.18205489552048,
   "source": "RevDCF!B15"
  },
  {
@@ -2642,7 +2908,7 @@
   "page": "Cognizant",
   "fig": "表8",
   "label": "賣方目標價平均（US$） 模型",
-  "value": 63.3032951975743,
+  "value": 63.2764893074968,
   "source": "Recon!B15"
  },
  {
