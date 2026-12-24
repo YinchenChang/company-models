@@ -89,6 +89,7 @@ SPEC = {
     ["營業費用、毛利率、稅率、股數（FY2028 起）", ["phi", "opx_adj", "gm_28", "gm_29", "oth_f", "tx_28", "tx_29", "sh_g", "mf", "g2n"]],
     ["股價", ["px", "px_hi", "sh_out"]],
     ["目標價規則與收斂法", ["tp_g", "tp_w_dcf", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC", "cons_tp", "cons_feps", "pe_ng"]],
+    ["同業比較的前瞻期間與自研晶片讀法（只供對照）", ["px_date", "w_f28", "cst_sh", "cst_mk", "cu_b28", "cu_b29", "cu_c28", "cu_c29"]],
     ["折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）", ["rf", "beta", "beta_u", "beta_de", "beta_du", "erp", "crp", "kd", "tax_w", "wacc_adj", "g_cap", "g_tv", "ronic_sp", "t_tgt", "dps_tgt"]],
     ["資本結構、淨現金與股數（評價用）", ["debt_v", "lease_v", "cash_v", "inv_v", "inv_k", "mi_v", "bs_date", "stub_frac", "stub_div", "sh_v"]],
     ["自由現金流（GAAP 換算、折舊、資本支出、營運資金）", ["gaap_k", "fc_da", "fc_da_ss", "fc_cx", "fc_cx_ss", "fc_cx_d", "fc_wc"]]]]],

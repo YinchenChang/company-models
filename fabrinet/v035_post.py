@@ -364,9 +364,9 @@ def sens_tor(wb, here):
     r_dcfs = lab(V, "DCF 情境價值推到 12 個月後")               # B、C、D＝情境 A、B、C
     pmed, coef = f"Val!$B${lab(V, '同業前瞻 P/E 中位數')}", f"Val!$B${lab(V, '相對倍數調整係數')}"
     e_ = {}
-    for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：8／12 × FY2028 ＋ 4／12 × FY2029；PL 頁摘要區 F、G 欄）
+    for s in "ABC":   # 各情境 12 個月後前瞻 EPS（與 Val 頁同式：w_f28 × FY2028 ＋其餘 FY2029；PL 頁摘要區 F、G 欄）
         h = lab(P, f"情境 {s}", 1, exact=True); er = lab(P, "EPS", h, exact=True)
-        e_[s] = f"(8/12*PL!$F${er}+4/12*PL!$G${er})"
+        e_[s] = f"(w_f28*PL!$F${er}+(1-w_f28)*PL!$G${er})"
     r_par = lab(SE, "目標價參數敏感度"); hr = r_par + 1
     assert SE.cell(hr, 1).value == "參數", SE.cell(hr, 1).value
     src = []; rr = hr + 1
@@ -384,7 +384,7 @@ def sens_tor(wb, here):
         ("同業比較法的相對倍數調整係數 夾值下限 0.5／上限 2.0（基準＝歷史倍數比 約 1.65）",
          f"=tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}*0.5", f"=tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}*2", "Val 頁：Comparable（未調整）× 係數；低＝夾值下限 0.5、高＝夾值上限 2.0（tools/relative_multiple.py 的夾值區間）"),
         ("情境權重 全押保守情境 C／全押樂觀情境 A（基準＝A 30%、B 50%、C 20%）",
-         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*{e_['C']}", f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*{e_['A']}", "Val 頁：單一情境的 DCF 價值與前瞻 EPS"),
+         f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*comp_ptax*sh_q1/sh_v*{e_['C']}", f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*comp_ptax*sh_q1/sh_v*{e_['A']}", "Val 頁：單一情境的 DCF 價值與前瞻 EPS"),
         ("DCF 在加權中的權重 0%（只看同業比較法）／100%（只看現金流折現）（基準＝50%）",
          f"={cadj}", f"={dcf}", "Val 頁：Comparable（調整後）與 DCF 目標價"),
     ]
@@ -573,13 +573,15 @@ def readme13(wb, RVA, PLA, SEN, CO):
     def put(key, *parts):
         nonlocal r
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
-    put("hero", T("加權目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("。現金流折現 "), f'TEXT({dcf},"0")',
-        T(" 美元，同業比較法 "), f'TEXT({cadj},"0")', T(" 美元（已含相對倍數調整 "), f'TEXT({coef},"0.00")', T(" 倍）。不做這項調整是「"), REC5(f"({noadj}/px-1)"), T("」。"))
+    gate = 'IF(OR(Method!D9<>Method!D4,Method!D8<>Method!D4),"在門檻上，"&Method!D4&"與"&IF(Method!D9<>Method!D4,Method!D9,Method!D8)&"都站得住，不宜單獨作為方向依據：","換幾種讀法評等不變：")'
+    put("hero", T("目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等「"), rec, T("」。"), gate,
+        T("模型給同業 "), f'TEXT({coef},"0.00")', T(" 倍的歷史溢價；改用市場現在給的 "), 'TEXT(Method!B19,"0.00")', T(" 倍是 "), 'TEXT(Method!B9,"0")', T(" 美元（"), "Method!D9",
+        T("），完全不給溢價是 "), f'TEXT({noadj},"0")', T(" 美元（"), "Method!D8", T("）。只看現金流折現是"), "Method!D5", T("，只看同業比較（含溢價）是"), "Method!D6", T("。"))
     put("rec", T("投資建議「"), rec, T("」依加權目標價判定，且取決於同業比較法的相對倍數調整：不做調整時加權目標價 "), f'TEXT({noadj},"0")', T(" 美元（"), f'TEXT({noadj}/px-1,"+0%;-0%")', T("），評等"), REC5(f"({noadj}/px-1)"),
         T("；現金流折現權重提高到七成時為 "), f'TEXT(0.7*{dcf}+0.3*{cadj},"0")', T(" 美元（"), f'TEXT((0.7*{dcf}+0.3*{cadj})/px-1,"+0%;-0%")', T("），評等"), REC5(f"((0.7*{dcf}+0.3*{cadj})/px-1)"),
         T("。評等依上檔空間五級固定規則；現價隱含的條件見反向 DCF。"))
-    put("o1", T("目標價 "), f'TEXT({tp},"0.00")', T(" 美元＝現金流折現 "), f'TEXT({dcf},"0.00")', T(" 與同業比較法 "), f'TEXT({cadj},"0.00")', T(" 各半；比現價 "), 'TEXT(px,"0.00")', T(" "), f'IF({up}<0,"低","高")', f'TEXT(ABS({up}),"0%")',
-        T("，評等"), rec, T("；市場共識 "), 'TEXT(cons_tp,"0")', T(" 美元（2026-10-21，財報前的舊值）。"))
+    put("o1", T("目標價 "), f'TEXT({tp},"0.00")', T(" 美元＝現金流折現 "), f'TEXT({dcf},"0.00")', T(" 與同業比較法 "), f'TEXT({cadj},"0.00")', T(" 各半；比現價 "), 'TEXT(px,"0.00")', T(" "), f'IF({up}<0,"低 ","高 ")', f'TEXT(ABS({up}),"0%")',
+        T("，評等"), rec, T("；市場共識 "), 'TEXT(cons_tp,"0")', T(" 美元（2026-12-12 彙整）。"))
     put("o2", T("現價隱含：現金流折現要支持現價，折現率須"), f'IF({rv("w1")}<wacc,"降到","升到")', f'TEXT({rv("w1")},"0.0%")', T("（模型 "), 'TEXT(wacc,"0.0%")', T("），或 FY2028 起營收"), f'IF({rv("s1")}>=1,"放大","縮小")', f'TEXT({rv("s1")},"0.00")',
         T(" 倍（FY2028 營收 "), f'TEXT({rv("rv1")},"0.0")', T("，模型 "), f'TEXT({rv("rv0")},"0.0")', T(" 十億美元）。"))
     put("o3", T("盈餘對共識：情境 B 的 FY2027 EPS "), f'TEXT(Recon!E{reps27},"0.00")', T(" 美元比共識 "), f'TEXT(Recon!B{reps27},"0.00")', f'IF(Recon!F{reps27}>=0," 高 "," 低 ")', f'TEXT(ABS(Recon!F{reps27}),"0%")',
