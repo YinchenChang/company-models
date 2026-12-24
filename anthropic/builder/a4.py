@@ -361,10 +361,10 @@ def build(ctx):
 
     F.section("五、情境（同一規則；基準開關不影響情境列）：S1 IPO、S2 條件式、S3 全部、S4 逐家錨定招股書／S-1 草稿、S5 機房租金、S6 D22 非算力補足、S7 S4＋S5＋S6 合併、S8 談判中新協議（U6）")
     mn = "«min»"
-    waterfall(F, "s1", "S1：＋IPO（v0.2.0：IPO＋私募淨額已進基準，本情境與基準相同；開關 0 時為報導約 $100B）", "«fcf»", lambda i, c: "«committed»+«c_ipo»", cash25, mn, dict(cum="FND_ExtNeedCumIPO", end="FND_CashEndIPO"))
+    waterfall(F, "s1", "S1：＋IPO（v0.2.0：IPO＋私募淨額已進基準，本情境與基準只差超額配售淨額，本列不含；開關 0 時為報導約 $100B）", "«fcf»", lambda i, c: "«committed»+«c_ipo»", cash25, mn, dict(cum="FND_ExtNeedCumIPO", end="FND_CashEndIPO"))
     waterfall(F, "s2", "S2：＋條件式（Amazon、Google、NVIDIA、AMD）", "«fcf»", lambda i, c: "«committed»+«p_ipo_base»+«c_amzn»+«c_googl»+«c_nvda»+«c_amd»", cash25, mn,
               dict(cum="FND_ExtNeedCumCond"))
-    waterfall(F, "s3", "S3：＋IPO＋條件式（NVIDIA 視為 IPO 基石，不另計）", "«fcf»", lambda i, c: "«committed»+«c_ipo»+«c_amzn»+«c_googl»+«c_amd»", cash25, mn,
+    waterfall(F, "s3", "S3：＋IPO（不含超額配售淨額）＋條件式（NVIDIA 視為 IPO 基石，不另計）", "«fcf»", lambda i, c: "«committed»+«c_ipo»+«c_amzn»+«c_googl»+«c_amd»", cash25, mn,
               dict(cum="FND_ExtNeedCumAll", end="FND_CashEndAll"))
     waterfall(F, "s4", "S4：逐家錨定招股書金額", "«K:an_fcf»", lambda i, c: "«eq»", cash25, mn, dict(cum="FND_ExtNeedCumAnchor"),
               "自由現金流改用 Cost 第十三節（算力成本、容量上限、營收連動）")

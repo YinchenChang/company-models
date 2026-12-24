@@ -12,6 +12,10 @@ Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不�
 - 交接：`docs/handoff/Anthropic_handoff.md`；進度：`docs/reports/20261008_anthropic_進度.md`
 - 工作規範：`CLAUDE.md`
 
+## v0.3.0：營收改以公司自己的數據為起點重估（2026-12-24）
+
+工作單 `docs/workorders/20261224_v0.3.0.md`、報告 `docs/reports/20261224_v0.3.0.md`。新頁 `RevEst`（`builder/revest.py`）；每項改動都有開關，全部關閉即回到 v0.2.6。逐項影響 `data/val_effects.csv`、全部假設逐項改成低、高端的結果 `data/input_scan.csv`（`tools/input_scan.py`）。摘要 HTML 重寫成只呈現現行版（`tools/build_html.py`），不再產生「個股模型」HTML；閱讀版在 `markets/stock_pages/site/anthropic.html`。
+
 ## v0.2.6：Tokenomics 來源改讀文字資料庫名稱快照（2026-12-13）
 
 **依據：** 工作單 `docs/workorders/20261213_anthropic_v0.2.6_TK切換文字資料庫.md`。建置：`python3 builder/build.py --tk-dir <Tokenomics checkout@a5be5ee> --tk-source snapshot --oai-xlsx ../openai/model/archive/20261029_OpenAI_v0.6.4.xlsx --out model/20261213_Anthropic_v0.2.6.xlsx --base model/archive/20261207_Anthropic_v0.2.5.xlsx --date 2026-12-13`。TK_Link 值改取自 `data/results/names_snapshot.json`（版本字串 `textdb@<Tokenomics HEAD 前 7 碼>`）；公式邏輯、公司財務輸入、OAI_Link 不變。營收、成本、資金、目標價 76.42、評等中立逐位不變；變動只在 TK 對照列，見 `docs/reports/20261213_v0.2.6.md`。本分支疊在 OpenAI v0.6.8（#821）之上（共用 `tools/tokenomics/snapshot_workbook.py`），須在其後合併。
