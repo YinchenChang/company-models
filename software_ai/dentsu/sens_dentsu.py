@@ -27,17 +27,17 @@ _rm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".
 for _k, _lab in (("ps_only", "只用 PS 讀數"), ("psg_only", "只用 PSG 讀數")):
     if (_rm.get("sens") or {}).get(_k) is not None:
         cases.append(dict(key=f"cm_adj:{_k}", side="相對倍數", label=f"歷史相對倍數：{_lab}（Comparable 倍數調整係數 cm_adj）", setting=f"cm_adj＝{_rm['sens'][_k]:g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _rm["sens"][_k])]))
-# 歷史相對倍數的對照案：PS 參考讀數（10 個半年點中位，不進基準）、本公司現行 P/S ÷ 同業中位
-for _key, _v, _lab in (("cm_adj:ps_read", rm.get("RM_PRE_MED"), "Comparable 倍數調整係數改用 PS 參考讀數（10 個半年點中位；退路值 1.00 之外的實測值）"),
-                       ("cm_adj:own_rel", rm.get("OWN_REL"), "Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位")):
+# 相對倍數與 β 的對照案
+for _key, _v, _lab in (("cm_adj:fallback", 1.0, "相對倍數改用規格退路值 1.00（等於假設追平同業）"),
+                       ("cm_adj:own_rel", rm.get("OWN_REL"), "相對倍數停在本公司現行 P/S ÷ 同業中位")):
     if _v:
         cases.append(dict(key=_key, side="相對倍數", label=_lab, setting=f"cm_adj＝{_v:.4g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _v)]))
-# β 改用同業類比：四家同業（OMC 0.69、PUB 0.64、WPP 0.74、HAVAS 1.03〔上市未滿 5 年〕）原始 β 中位（In 頁 beta_peer）；本公司兩來源 0.35／0.14 偏低
-_bp = base["beta_peer"]
-cases.append(dict(key="beta_raw:peer", side="對照", label="β 改用四家同業中位（OMC 0.69、PUB 0.64、WPP 0.74、Havas 1.03〔上市未滿 5 年〕；原始 %.3f，Blume 後 %.3f）" % (_bp, 0.67 * _bp + 0.33), setting="beta_raw＝%g（基準 %g）" % (_bp, base["beta_raw"]), sets=[("beta_raw", _bp)]))
-# 組合：同業 β＋相對倍數用實測讀數（PS 參考讀數）
-if rm.get("RM_PRE_MED"):
-    cases.append(dict(key="joint:beta_peer+cm_read", side="組合", label="組合：β 改用四家同業中位且相對倍數改用 PS 參考讀數（實測 %.2f）" % rm["RM_PRE_MED"], setting="beta_raw＝%g；cm_adj＝%.4g" % (_bp, rm["RM_PRE_MED"]), sets=[("beta_raw", _bp), ("cm_adj", rm["RM_PRE_MED"])]))
+cases.append(dict(key="beta_src:own", side="對照", label="β 改用本公司兩來源實測（0.35／0.14，Blume 後 0.49；v0.1.1 的做法）", setting="beta_src＝0（基準 1）", sets=[("beta_src", 0)]))
+cases.append(dict(key="beta_src:peer_raw", side="對照", label="β 改用同業原始中位、不依負債比調整（Blume 後 0.81）", setting="beta_src＝2（基準 1）", sets=[("beta_src", 2)]))
+cases.append(dict(key="wacc_adj:imp", side="對照", label="國際業務改用公司減損測試折現率（稅前 10.3%～10.7%，約當稅後 8.2%，占利潤約 45%），WACC 約加 1.1 點", setting="wacc_adj＝0.0114（基準 0）", sets=[("wacc_adj", 0.0114)]))
+cases.append(dict(key="joint:tv_shrink", side="組合", label="終值改為永續每年萎縮 1% 且收不回資本（AI 侵蝕在 FY2032 後延續）", setting="g_tv＝-0.01；ronic_sp＝1000（再投資項歸零）", sets=[("g_tv", -0.01), ("ronic_sp", 1000.0)]))
+cases.append(dict(key="joint:am_imp+tv", side="組合", label="營運組合：Americas 利益率降到公司減損測試水準且相對倍數停在現況", setting="mi_am＝%g；cm_adj＝%.4g" % (ws.cell(IR["mi_am"], 4).value, rm["OWN_REL"]), sets=[("mi_am", ws.cell(IR["mi_am"], 4).value), ("cm_adj", rm["OWN_REL"])]))
+cases.append(dict(key="joint:own+fb", side="組合", label="組合：β 用本公司實測且相對倍數用退路值 1.00（v0.1.1 的兩個估值假設）", setting="beta_src＝0；cm_adj＝1", sets=[("beta_src", 0), ("cm_adj", 1.0)]))
 if "ps_use_db" in IR:
     cases.append(dict(key="ps_use_db:db_quarter", side="同業 P/S", label="同業 P/S＝資料庫最近一季中位（2026-06-30，對照）", setting="ps_use_db＝1（ps_med_db＝%g）" % base["ps_med_db"], sets=[("ps_use_db", 1)]))
 # 聯動與模型路由（原則第 44 條）
@@ -50,7 +50,7 @@ if "cps" in IR:
                       sets=[("cps", cps_lo), ("a27", base["a27"] * 1.25)] + [(k, base[k] * 1.25) for k in a_keys]))
 cases.append(dict(key="joint:am_lo+jp_lo", side="組合", label="營運組合：Americas 流失擴大且日本成長停滯（兩者同取低值）", setting="g_am27＝%g；g_jp＝%g" % (ws.cell(IR["g_am27"], 4).value, ws.cell(IR["g_jp"], 4).value),
                   sets=[("g_am27", ws.cell(IR["g_am27"], 4).value), ("g_jp", ws.cell(IR["g_jp"], 4).value)]))
-cases.append(dict(key="joint:mi_lo+cen_lo", side="組合", label="營運組合：國際重組改善與總部費用削減都沒有實現（兩者同取低值）", setting="mi_d＝%g；cen_cut＝%g" % (ws.cell(IR["mi_d"], 4).value, ws.cell(IR["cen_cut"], 4).value),
+cases.append(dict(key="joint:mi_lo+cen_lo", side="組合", label="營運組合：國際重組改善與總部費用削減都沒有實現（兩者同取低值）", setting="mi_d＝%g；mi_am＝0；cen_cut＝%g" % (ws.cell(IR["mi_d"], 4).value, ws.cell(IR["cen_cut"], 4).value),
                   sets=[("mi_d", ws.cell(IR["mi_d"], 4).value), ("cen_cut", ws.cell(IR["cen_cut"], 4).value)]))
 cases.append(dict(key="joint:cs_hi+u_hi", side="組合", label="營運組合：自動化省下的人力成本全額實現且日本 AI 淨效果取高值（兩者同取高值）", setting="cs＝%g；u27＝%g" % (ws.cell(IR["cs"], 6).value, ws.cell(IR["u27"], 6).value),
                   sets=[("cs", ws.cell(IR["cs"], 6).value), ("u27", ws.cell(IR["u27"], 6).value)]))
@@ -101,7 +101,7 @@ for i, c in enumerate(cases):
 json.dump({"fingerprint": rm["FP"], "build_id": rm["BUILD_ID"], "base_tp": base_tp, "base_dcf": base_dcf, "base_rec": base_rec, "cases": out_cases}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 # ---- 反解：主導變數（AI 命題與營運參數中，低高案加權目標價差最大者）
 px = openpyxl.load_workbook(RAW, data_only=False)["In"].cell(IR["px"], 5).value
-CAND = os.environ.get("REV_CAND", "g_jp,g_am27,g_am,g_em,g_ap,mi_d,cen_cut,salr,cs,k_jp,c_u,a27,n27,d27,u27,om_q4d,g4_jp,g4_am,g4_em,g4_ap").split(",")
+CAND = os.environ.get("REV_CAND", "g_jp,g_am27,g_am,g_em,g_ap,mi_d,mi_am,cen_cut,salr,cs,k_jp,c_u,a27,n27,d27,u27,om_q4d,g4_jp,g4_am,g4_em,g4_ap").split(",")
 span = {}
 for c, (tp, dcf, rec) in zip(cases, [res[i] for i in range(len(cases))]):
     if c["key"] in CAND: span.setdefault(c["key"], []).append(tp)
@@ -120,17 +120,25 @@ for it in range(6):
     if abs(tp - px) < 0.05: break
     s2 = (tp - base_tp) / (x - e) if x != e else slope
     x = e + (px - base_tp) / s2
-# ---- β 評等分界：加權上檔恰為 +50%（強力買進／買進分界）所需的 beta_raw（整本重算割線法）
-tgt = 1.5 * px
-bh = [(base["beta_raw"], base_tp)] + [(c["sets"][0][1], res[i][0]) for i, c in enumerate(cases) if c["key"] == "beta_raw" and c["side"] == "高"]
-(xa, ya), (xb, yb) = bh[0], bh[-1]
-bhist = []
-for it in range(8):
-    xn = xb + (tgt - yb) * (xb - xa) / (yb - ya)
-    tp, _, _ = run(f"bbe{it}", [("beta_raw", xn)], os.path.join(WD, "lo0"))
-    bhist.append((xn, tp)); xa, ya, xb, yb = xb, yb, xn, tp
-    if abs(tp - tgt) < 0.05: break
-beta_be = {"raw": bhist[-1][0], "blume": 0.67 * bhist[-1][0] + 0.33, "tp": bhist[-1][1], "target_tp": tgt, "converged": abs(bhist[-1][1] - tgt) < 0.5, "history": bhist}
+# ---- β 評等分界：加權上檔恰為 +25%、+50% 所需的採用 β（以 beta_adj 平移、整本重算割線法；記錄該案的 β 與 WACC）
+def beta_wacc(adj):
+    d = os.path.join(WD, "bw"); os.makedirs(d, exist_ok=True)
+    wb = openpyxl.load_workbook(RAW); wb["In"].cell(IR["beta_adj"], 5).value = adj; p = os.path.join(d, "case.xlsx"); wb.save(p); recalc(p, os.path.join(WD, "lo0"))
+    v = openpyxl.load_workbook(os.path.join(d, "out", "case.xlsx"), data_only=True)["Val"]
+    return v.cell(VR["beta_l"], 2).value, v.cell(VR["wacc"], 2).value
+
+
+beta_be = {}
+for name, up in (("25", 1.25), ("50", 1.5)):
+    tgt = up * px
+    (xa, ya), (xb, yb) = (0.0, base_tp), next((c["sets"][0][1], res[i][0]) for i, c in enumerate(cases) if c["key"] == "beta_adj" and c["side"] == ("高" if base_tp > tgt else "低"))
+    for it in range(8):
+        xn = xb + (tgt - yb) * (xb - xa) / (yb - ya)
+        tp, _, _ = run(f"bbe{name}_{it}", [("beta_adj", xn)], os.path.join(WD, "lo0"))
+        xa, ya, xb, yb = xb, yb, xn, tp
+        if abs(tp - tgt) < 0.05: break
+    bl, wa = beta_wacc(xn)
+    beta_be.update({"b" + name: bl, "w" + name: wa, "adj" + name: xn, "tp" + name: tp, "ok" + name: abs(tp - tgt) < 0.5})
 d_ = json.load(open(OUT, encoding="utf-8")); d_["beta_be"] = beta_be; json.dump(d_, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 label = openpyxl.load_workbook(RAW)["In"].cell(IR[dom], 2).value
 ok = abs(hist[-1][1] - px) < 0.5

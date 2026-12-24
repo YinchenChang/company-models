@@ -1,16 +1,16 @@
 #!/bin/bash
-# 電通集團個股模型 v0.1.1：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/dentsu/make_v01.sh            # 沿用已提交的 data/sens_v011_20261224.json 與 data/rev_solve_v011.json
-#   SENS=1 bash software_ai/dentsu/make_v01.sh     # 改了輸入或公式後重跑敏感度與反解（約 140 次整本重算）
+# 電通集團個股模型 v0.2：建置 → （敏感度與反解）→ LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/dentsu/make_v01.sh            # 沿用已提交的 data/sens_v02_20261224.json 與 data/rev_solve_v02.json
+#   SENS=1 bash software_ai/dentsu/make_v01.sh     # 改了輸入或公式後重跑敏感度與反解（約 160 次整本重算）
 #   WD=/tmp/g14/dentsu/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 F=software_ai/dentsu
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
 export TMPDIR="${TMPDIR:-$WD/tmp}"; mkdir -p "$TMPDIR"
-S=$F/data/sens_v011_${VDATE:-20261224}.json; RV=$F/data/rev_solve_v011.json
+S=$F/data/sens_v02_${VDATE:-20261224}.json; RV=$F/data/rev_solve_v02.json
 VDATE="${VDATE:-20261224}"
-OUT=$F/dist/${VDATE}_電通集團個股模型_v0.1.1.xlsx
+OUT=$F/dist/${VDATE}_電通集團個股模型_v0.2.xlsx
 python3 $F/build_dentsu.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then python3 $F/sens_dentsu.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "$RV" "${JOBS:-4}"; fi
 python3 $F/build_dentsu.py "$WD/raw.xlsx" --rowmap "$WD/rowmap.json" --sens "$S" --rev "$RV"

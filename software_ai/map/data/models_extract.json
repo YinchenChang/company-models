@@ -8968,67 +8968,67 @@
    "ticker": "4324",
    "status": "ok",
    "html": {
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.html",
-    "name": "20261224_電通集團個股模型_v0.1.1.html",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.html",
+    "name": "20261224_電通集團個股模型_v0.2.html",
     "date": "20261224",
-    "version": "v0.1.1",
+    "version": "v0.2",
     "title": "電通集團個股模型"
    },
-   "xlsx": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+   "xlsx": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
    "date": "2026-12-24",
-   "version": "v0.1.1",
+   "version": "v0.2",
    "title": "電通集團個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 3466,
     "cell": "Val!B5",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "現價（JPY）",
     "date": "2026-12-23"
    },
    "ccy": "JPY",
    "dcf": {
-    "value": 7385.02289658847,
+    "value": 5510.30590087179,
     "cell": "Val!B8",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權；JPY）"
    },
    "comp": {
-    "value": 4026.70578539384,
+    "value": 3729.20351183529,
     "cell": "Val!B9",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；JPY）"
    },
    "tp": {
-    "value": 5705.86434099115,
+    "value": 4619.75470635354,
     "cell": "Val!B10",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；JPY）"
    },
    "upside": {
-    "value": 0.646238990476386,
+    "value": 0.332877872577478,
     "cell": "Val!B11",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
-    "value": "強力買進",
+    "value": "買進",
     "cell": "Val!B12",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
    },
    "rec": {
-    "value": "強力買進",
+    "value": "買進",
     "cell": "Val!B14",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 379494.968085078,
+     "value": 361671.865217768,
      "cell": "Val!B13",
-     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
      "label": "入不敷出判定用：基準情境 FY2026–FY2030 收支合計（JPY M）"
     },
     "abc": null,
@@ -9036,36 +9036,36 @@
    },
    "scen": {
     "values": [
-     6807.58378008672,
-     5923.2161073551,
-     4169.4413691677
+     5406.93171171574,
+     4774.90910719764,
+     3522.26889930314
     ],
     "cells": [
-     "Val!C79",
-     "Val!D79",
-     "Val!E79"
+     "Val!C85",
+     "Val!D85",
+     "Val!E85"
     ],
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；JPY）"
    },
    "sbc_dcf": {
-    "value": 7523.88009604095,
-    "cell": "Val!B99",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "value": 5615.80072522582,
+    "cell": "Val!B105",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     9731.43434584646,
-     7960.87147235268,
-     4442.34309361197
+     7191.243397006,
+     5927.7667362814,
+     3416.4260313345
     ],
     "cells": [
-     "Val!C99",
-     "Val!D99",
-     "Val!E99"
+     "Val!C105",
+     "Val!D105",
+     "Val!E105"
     ],
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（JPY；12 個月後）"
    },
    "sbc_note": null,
@@ -9080,13 +9080,13 @@
      "Seg!K74",
      "Seg!K121"
     ],
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A28",
-    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.1.1.xlsx",
+    "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜FY2025 有價證券報告書：股份基礎給付費用 1,532 ÷ 營收 1,435,245＝0.11%（FY2024 1,370，0.10%）；低於 15%，G13 延伸期收斂不適用"
    },
