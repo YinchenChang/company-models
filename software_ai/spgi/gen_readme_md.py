@@ -39,7 +39,7 @@ A("未觸發：DCF 目標價約 %.1f 美元，為現價 %.2f 的 %.0f%%（在 25
 A("")
 A("**評等邊界：** 加權上檔空間 %+.1f%%，距放空邊界（−25%%）%.1f 個百分點；評等中立在邊界附近成立，成立條件、反解與重判觸發點見成品 README 頁與 HTML 估值章（只動相對倍數：低於約 %.3f 轉放空）。" % (up * 100, abs(up + .25) * 100, wb["README"]["B31"].value))
 A("")
-A("DCF 與 Comparable 的落差（%.1f 對 %.1f 美元）：主要來自 (a) 終值公式 NOPAT×(1+g)×(1−g÷RONIC)，RONIC＝WACC 時再投資率 g÷WACC 約 %.0f%%，而本公司資產輕，明確期 FCFF÷NOPAT 約 1.08（收購攤銷約 8 億美元為非現金費用，資本支出約營收 1%%），兩者不連續，基準終值偏保守；(b) Comparable 用同業中位 P/S %.2f × 相對倍數 %.3f（歷史 PS 讀數，量測值），同業 P/S 本身包含市場對資料與基準業務的高評價；(c) 非控制權益（CME 持有 S&P DJI 27%%）%.0fM 在兩種方法各扣一次。" % (dcf, comp, inn("g_tv") / v("wacc") * 100, inn("ps_peer"), inn("cm_adj"), inn("nci")))
+A("DCF 與 Comparable 的落差（%.1f 對 %.1f 美元）：主要來自 (a) 終值公式 NOPAT×(1+g)×(1−g÷RONIC)，RONIC＝WACC 時再投資率 g÷WACC 約 %.0f%%，而本公司資產輕，明確期 FCFF÷NOPAT 約 1.08（收購攤銷約 8 億美元為非現金費用，資本支出約營收 1%%），兩者不連續，基準終值偏保守；(b) Comparable 用同業中位 P/S %.2f × 相對倍數 %.3f（歷史 PS 讀數，量測值），同業 P/S 本身包含市場對資料與基準業務的高評價；(c) 非控制權益（CME 持有 S&P DJI 27%%）%.0fM 只在 DCF 扣一次。" % (dcf, comp, inn("g_tv") / v("wacc") * 100, inn("ps_peer"), inn("cm_adj"), inn("nci")))
 A("")
 A("Sens 實測（先寫 DCF 變動，再寫加權目標價變動，兩者不是同一個數）：")
 for k, s_, nm in (("tv_alt", "高", "終值改用最後預測年度 FCFF×(1+g)（DCF 規格 4 節）"), ("ronic_sp", "高", "RONIC＝WACC＋2 點"), ("g_tv", "高", "永續成長 4%"), ("wacc_adj", "低", "WACC −1 點"), ("wacc_adj", "高", "WACC ＋1 點"), ("beta_raw", "低", "β 低端 0.85"), ("beta_raw", "高", "β 高端 1.20"), ("w_dcf", "低", "DCF 權重 30%"), ("g_rat", "低", "Ratings 年成長 3%"), ("g_idx", "低", "Indices 年成長 4%"), ("nci", "高", "非控制權益 8,000（市場給 S&P DJI 較高價值）"), ("rsu", "高", "未歸屬股票獎勵全數計入股數"), ("sh_out,cash", "買回", "Q4 續買回（股數與現金同步調整）"), ("ptok", "高", "token 價格高端"), ("tok_k", "高", "tok_k＝100"), ("e_mi", "高", "MI 暴露係數 1.3"), ("cm_adj", "半年點", "相對倍數只取半年點 %.3f" % inn("rel_half"))):

@@ -109,7 +109,8 @@ add("opt_n", "流通在外員工認股權（2025-12-31；含 IPG 轉換 86,000�
 add("opt_k", "認股權加權平均履約價", "US$/股", None, 75.82, None, D0, K25 + " 股份獎酬附註")
 add("cash", "現金及約當現金（2026-09-30；季節性低點）", "US$M", None, 3796.4, None, D0, Q10Q + " 資產負債表（2025-12-31 為 6,881.1；營運資金在第四季回流）")
 add("debt", "債務本金（2026-09-30；優先票據面額 10,182.6＋短期借款 60.5；不含營業租賃）", "US$M", None, 10243.1, None, D0, Q10Q + " Note 6 Long-Term Debt, Gross 10,182.6（帳面 9,957.8，未攤銷折價 185.3 與發行成本 39.5）＋Short-term debt 60.5；依 DCF 標準規格 3a 用本金；Q3 簡報 Total Debt, Gross 10,243.1 相符")
-add("nci", "非控制權益（375.1）＋可贖回非控制權益（266.9）（2026-09-30）", "US$M", None, 642.0, None, D0, Q10Q + " 資產負債表；DCF 股權橋扣除；Comparable 不扣（市值型 P/S 已只屬母公司股東）")
+add("nci", "非控制權益（375.1）＋可贖回非控制權益（266.9）（2026-09-30）", "US$M", None, 642.0, None, D0, Q10Q + " 資產負債表；帳面值，只作對照：DCF 改按獲利占比扣（見 nci_mode）；Comparable 不扣（市值型 P/S 已只屬母公司股東）")
+add("nci_mode", "DCF 非控制權益扣法（1＝占合併淨利的比例 nci_pct × 整個股權價值；0＝扣帳面 nci）", "開關", None, 1, None, DE, "少數股東拿走的獲利是永續的；帳面 642 只約其年化淨利 70 的 9 倍，低於同一個 DCF 給全公司的倍數；software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 8 條")
 add("pens", "確定給付退休金短絀（2025-12-31）", "US$M", None, 263.2, None, D0, K25 + " Note 12：Funded status (263.2)；最近一次揭露為年底")
 add("pemp", "離職後給付負債（2025-12-31）", "US$M", None, 143.5, None, D0, K25 + " Note 12：Postemployment Arrangements Funded status (143.5)")
 add("sevl", "未付遣散與終止合約負債（2026-09-30）", "US$M", None, 229.5, None, D0, Q10Q + " Note 10：遣散 186.5＋終止合約及其他 43.0；已在損益認列、尚未付現")
@@ -191,7 +192,7 @@ add("capex_pct", "資本支出占營收", "比例", 0.007, 0.009, 0.012, DE, "20
 add("wc_k", "營運資金增加占營收增量比例（負值＝流入）", "比例", -0.10, 0.0, 0.10, AS, "代理商應付媒體款大於應收（應付 18,148.8 對應收 13,223.6，2026-09-30）；年度營運資金變動 FY2023 −462.9、FY2024 −231.2、FY2025 +712.1（10-K，含 IPG 併入，Derived），方向不穩，基準 0")
 add("acq26", "FY2026 併購與買回非控制權益現金（前三季 303.5＋第四季 50）", "US$M", None, 353.5, None, DE, Q3IP + " p.20：前三季 303.5（併購 7.1＋買回非控制權益 288.5＋或有對價 7.9）；第四季以 50 估")
 add("acq_run", "FY2027 起每年併購與買回非控制權益現金", "US$M", 100, 250, 600, AS, "FY2023／FY2024 併購淨額 93.3／902.1（10-K；2024 含 Flywheel）、買回非控制權益 87.6／53.6；整合期以小型併購為主")
-add("nci_bb", "每年併購現金中屬於買回既有非控制權益的部分（FY2027–FY2032 不進 FCFF，因為非控制權益已在股權橋全額扣除）", "US$M", 0, 86.0, 116.7, DE, "10-K FY2025 現金流量表 Acquisition of additional noncontrolling interests：FY2023／FY2024／FY2025 87.6／53.6／116.7，三年平均 86.0；六年合計 516，小於股權橋已扣的 642；低案 0＝兩邊都扣（重複），高案＝FY2025。收支檢查仍照付現扣除")
+add("nci_bb", "每年併購現金中屬於買回既有非控制權益的部分（FY2027–FY2032 不進 FCFF，因為股權橋已按獲利占比扣掉全部非控制權益）", "US$M", 0, 86.0, 116.7, DE, "10-K FY2025 現金流量表 Acquisition of additional noncontrolling interests：FY2023／FY2024／FY2025 87.6／53.6／116.7，三年平均 86.0；六年合計 516，小於股權橋已扣的金額；低案 0＝兩邊都扣（重複），高案＝FY2025。收支檢查仍照付現扣除")
 add("disp26", "FY2026 處分業務收現（前三季 413.9；第四季假設 0）", "US$M", None, 413.9, None, D0, Q10Q + " 現金流量表 Proceeds from assets held for sale and dispositions 413.9；待售資產 490.8 對待售負債 684.7，剩餘處分收現不大，第四季假設 0")
 add("q_ocf", "2026 前三季營業現金流（含營運資金季節性流出 2,315.4）", "US$M", None, 37.8, None, D0, Q10Q + " 現金流量表")
 add("q_wc9", "2026 前三季營運資金季節性流出（營業現金流量表 Changes in operating capital）", "US$M", None, 2315.4, None, D0, Q10Q + " 現金流量表")
@@ -525,7 +526,7 @@ for si, s in enumerate("ABC"):
         P[R("dwc")] = f"={I('wc_k')}*({R('rev')}-{Pv('rev')})" if y != "FY2026" else f"=(1-{I('wc_q4r')})*{I('q_wc9')}"
         P[R("acq")] = f"={I('acq26')}" if y == "FY2026" else f"={I('acq_run')}-{I('nci_bb')}"
         P[R("dsp")] = f"={I('disp26')}" if y == "FY2026" else "=0"
-        # 買回既有非控制權益＝清償股權橋已全額扣除的 nci，FCFF 再扣就重複；只留併購現金。終值採 NOPAT×(1−g/RONIC)，本來就不含這一列
+        # 買回既有非控制權益＝清償股權橋已按獲利占比扣除的權利，FCFF 再扣就重複；只留併購現金。終值採 NOPAT×(1−g/RONIC)，本來就不含這一列
         P[R("fcff")] = f"={R('nopat')}+{R('da')}-{R('capex')}-{R('dwc')}-{R('acq')}+{R('dsp')}"
         P[R("oth")] = f"={I('oth26')}" if y == "FY2026" else f"={I('oth_net')}"
         P[R("ebt")] = f"={R('ebit')}+{R('oth')}"; P[R("taxx")] = f"=MAX(0,{R('ebt')})*{I('tax')}"; P[R("ni")] = f"={R('ebt')}-{R('taxx')}"
@@ -625,8 +626,8 @@ RCR_REV27, RCR_OM27 = 5, 6
 V = SH["Val"]
 VR = {}
 vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "valr", "gate", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
-         "sp2", "ndh", "cashx", "ndebt", "nciv", "dlike", "netcash", "sh_opt", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
-         "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "ownh", "own_ev", "own_mult", "own_ps", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
+         "sp2", "ndh", "cashx", "ndebt", "dlike", "netcash", "sh_opt", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "ncid", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
+         "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "ownh", "nciv", "own_ev", "own_mult", "own_ps", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "stale_rf",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps_med", "ps_n", "ps_note",
          "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note", "sp11", "cm_be", "alt100", "sp12", "rmh"] + ["rmp%d" % i for i in range(len(RM_FIX))] + ["rmmed"]
@@ -668,9 +669,9 @@ vrow("g", "永續成長率", f"={I('g_tv')}")
 V.cell(VR["ndh"], 1, "淨現金（2026-09-30 資產負債表；US$M；債務為本金，營業租賃不計；現金為季節性低點，DCF 的 FY2026 第四季含營運資金回流）").font = BOLD
 vrow("cashx", "現金及約當現金", f"={I('cash')}")
 vrow("ndebt", "債務本金", f"={I('debt')}")
-vrow("nciv", "非控制權益（含可贖回；自股權價值扣除）", f"={I('nci')}")
+vrow("nciv", "非控制權益帳面（含可贖回；只用於本列以下的現行倍數）", f"={I('nci')}")
 vrow("dlike", "類債務項目（退休金短絀＋離職後給付＋未付遣散，稅後；加第三季未付股利、現價日已除息的第四季股利、或有對價）× 計入比例", f"=(({I('pens')}+{I('pemp')}+{I('sevl')})*(1-{I('tax')})+{I('dvp')}+IF({I('px_date')}>={I('dv4x')},{I('dv4')}*{I('sh_basic')},0)+{I('earno')})*{I('dlk')}")
-vrow("netcash", "淨現金減非控制權益與類債務項目（負值＝淨債務）", f"=B{VR['cashx']}-B{VR['ndebt']}-B{VR['nciv']}-B{VR['dlike']}")
+vrow("netcash", "淨現金減類債務項目（負值＝淨債務；未扣非控制權益）", f"=B{VR['cashx']}-B{VR['ndebt']}-B{VR['dlike']}")
 vrow("sh_opt", "認股權庫藏股法增加股數（M；現價高於履約價時）", f"=MAX(0,{I('opt_n')}*(1-{I('opt_k')}/{I('px')}))")
 vrow("sh", "評價股數（M；流通＋PRSU＋認股權庫藏股法）", f"={I('sh_basic')}+{I('prsu')}+B{VR['sh_opt']}")
 vrow("dps", "期間股利（US$/股；持有期間）", f"={I('dps')}")
@@ -681,7 +682,9 @@ for si, s in enumerate("ABC"):
     V[f"{col}{VR['pvx']}"] = f"=SUM(DCF!E{pvr}:K{pvr})"
     V[f"{col}{VR['tvpv']}"] = f"=PL!K{PR[s]['nopat']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
     V[f"{col}{VR['ev']}"] = f"={col}{VR['pvx']}+{col}{VR['tvpv']}"
-    V[f"{col}{VR['eq']}"] = f"={col}{VR['ev']}+$B${VR['netcash']}"
+    # 非控制權益按獲利占比扣整個股權價值（含淨債務），不按帳面（規格第 5 節第 8 條）；nci_mode＝0 改扣帳面
+    V[f"{col}{VR['ncid']}"] = f"=IF({I('nci_mode')}=1,{I('nci_pct')}*MAX(0,{col}{VR['ev']}+$B${VR['netcash']}),{I('nci')})"
+    V[f"{col}{VR['eq']}"] = f"={col}{VR['ev']}+$B${VR['netcash']}-{col}{VR['ncid']}"
     V[f"{col}{VR['vps0']}"] = f"={col}{VR['eq']}/$B${VR['sh']}"
     V[f"{col}{VR['dcf12']}"] = f"={col}{VR['vps0']}*(1+$B${VR['ke']})-$B${VR['dps']}"
     V[f"{col}{VR['tvsh']}"] = f"={col}{VR['tvpv']}/{col}{VR['ev']}"
@@ -694,7 +697,7 @@ for si, s in enumerate("ABC"):
     V[f"{col}{VR['ref1']}"] = f"={col}{VR['ttm_rev']}*$B${VR['ps_med']}*$B${VR['own_ratio']}/{I('sh_basic')}"
     V[f"{col}{VR['wb']}"] = f"={I('w_dcf')}*{col}{VR['dcf12']}+(1-{I('w_dcf')})*{col}{VR['comp12']}"
     V[f"{col}{VR['wc']}"] = f"={col}{VR['wb']}/$B${VR['px']}-1"
-vrow("pvx", "明確期 FCFF 現值（US$M）"); vrow("tvpv", "永續價值現值（US$M）"); vrow("ev", "企業價值 EV（US$M）"); vrow("eq", "股權價值（EV＋淨現金減非控制權益與類債務項目；US$M）")
+vrow("pvx", "明確期 FCFF 現值（US$M）"); vrow("tvpv", "永續價值現值（US$M）"); vrow("ev", "企業價值 EV（US$M）"); vrow("ncid", "− 非控制權益（占合併淨利比例 × 扣除前的股權價值；US$M）"); vrow("eq", "股權價值（EV＋淨現金−類債務項目−非控制權益；US$M）")
 vrow("vps0", "每股價值（評價日；US$）"); vrow("dcf12", "DCF 情境目標價（12 個月後＝每股價值×(1+ke)−股利；US$）"); vrow("tvsh", "永續價值占 EV 比例")
 V.cell(VR["ch"], 1, "Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標日 TTM 營收 ÷ 股數）").font = BOLD
 vrow("ttm_rev", "目標日 TTM 營收（US$M；FY2026 與 FY2027 依目標日窗口加權）"); vrow("mult", "套用 P/S（同業中位 P/S × rel_mult〔cm_adj〕）"); vrow("ev_c", "Comparable 股權價值（P/S × 目標日 TTM 營收；US$M；市值口徑，不再扣非控制權益）"); vrow("comp12", "Comparable 情境目標價（P/S 主腿；US$；股權價值÷基本流通股數）")
@@ -748,7 +751,7 @@ for si, s_ in enumerate("ABC"):
     V[f"{col}{VR['sbc_pv']}"] = f"={I('sbc_pct')}*({terms_})"
     V[f"{col}{VR['sbc_tv']}"] = f"={I('sbc_pct')}*PL!K{PR[s_]['rev']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
     V[f"{col}{VR['sbc_ev']}"] = f"={col}{VR['ev']}+{col}{VR['sbc_pv']}+{col}{VR['sbc_tv']}"
-    V[f"{col}{VR['sbc_vps']}"] = f"=({col}{VR['sbc_ev']}+$B${VR['netcash']})/$B${VR['sh']}"
+    V[f"{col}{VR['sbc_vps']}"] = f"=({col}{VR['sbc_ev']}+$B${VR['netcash']}-IF({I('nci_mode')}=1,{I('nci_pct')}*MAX(0,{col}{VR['sbc_ev']}+$B${VR['netcash']}),{I('nci')}))/$B${VR['sh']}"
     V[f"{col}{VR['sbc_dcf12']}"] = f"={col}{VR['sbc_vps']}*(1+$B${VR['ke']})-$B${VR['dps']}"
 vrow("sbc_pv", "加回股票薪酬：明確期現值（US$M）"); vrow("sbc_tv", "加回股票薪酬：永續價值現值（US$M）"); vrow("sbc_ev", "企業價值（股票薪酬加回；US$M）")
 vrow("sbc_vps", "每股價值（股票薪酬加回；評價日；US$）")
@@ -788,21 +791,21 @@ RD = SH["RevDCF"]
 RV = {}
 RD["A1"] = "反向 DCF：現價隱含什麼。以情境 B 路徑為底，兩個封閉解（DCF 對營業利益率與營收規模都是線性）；主導變數的整本重算反解在 Recon 第 4 節。"
 RD["A2"] = "讀法：隱含值是「DCF 每股價值（評價日）＝現價」的點，不是評等門檻。"
-rv_rows = [("lab", "項目"), ("v0", "情境 B 每股價值（評價日；US$）"), ("px", "現價（US$）"), ("gap", "現價與 DCF 每股價值之差（股權價值；US$M）"),
+rv_rows = [("lab", "項目"), ("v0", "情境 B 每股價值（評價日；US$）"), ("px", "現價（US$）"), ("gap", "現價與 DCF 每股價值之差（全公司股權價值，含非控制權益；US$M）"),
            ("k_m", "營業利益率全期平移 1 個百分點對股權價值的影響（US$M）"), ("d_m", "現價隱含的營業利益率平移（百分點）"), ("m_fy32", "情境 B FY2032E 營業利益率"), ("m_imp", "現價隱含的 FY2032 營業利益率"),
            ("ev0", "情境 B 企業價值（US$M）"), ("ev_imp", "現價隱含的企業價值（US$M）"), ("scale", "現價隱含的營收規模倍數（相對情境 B）"),
            ("mult_imp", "現價隱含的 P/S（目標日 TTM 營收；情境 B）"), ("mult_peer", "同業中位數 P/S"), ("ps", "說明：P/S 為股權口徑")]
 for i, (k, lab) in enumerate(rv_rows): RV[k] = 4 + i; RD.cell(4 + i, 1, lab)
 b_ = PR["B"]
 RD[f"B{RV['v0']}"] = f"=Val!D{VR['vps0']}"; RD[f"B{RV['px']}"] = f"=Val!B{VR['px']}"
-RD[f"B{RV['gap']}"] = f"=(B{RV['px']}-B{RV['v0']})*Val!B{VR['sh']}"
+RD[f"B{RV['gap']}"] = f"=(B{RV['px']}-B{RV['v0']})*Val!B{VR['sh']}/IF({I('nci_mode')}=1,1-{I('nci_pct')},1)"
 terms = "+".join(f"PL!{YC[y]}{b_['rev']}*DCF!{YC[y]}{DR['B']['frac']}*DCF!{YC[y]}{DR['B']['df']}" for y in FC)
 RD[f"B{RV['k_m']}"] = f"=0.01*(1-{I('tax')})*(({terms})+PL!K{b_['rev']}*(1+Val!B{VR['g']})*(1-Val!B{VR['g']}/Val!B{VR['ronic']})/(Val!B{VR['wacc']}-Val!B{VR['g']})/(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1})"
 RD[f"B{RV['d_m']}"] = f"=B{RV['gap']}/B{RV['k_m']}"
 RD[f"B{RV['m_fy32']}"] = f"=PL!K{STR['營業利益率']}"
 RD[f"B{RV['m_imp']}"] = f"=B{RV['m_fy32']}+B{RV['d_m']}/100"
 RD[f"B{RV['ev0']}"] = f"=Val!D{VR['ev']}"
-RD[f"B{RV['ev_imp']}"] = f"=B{RV['px']}*Val!B{VR['sh']}-Val!B{VR['netcash']}"
+RD[f"B{RV['ev_imp']}"] = f"=IF({I('nci_mode')}=1,B{RV['px']}*Val!B{VR['sh']}/(1-{I('nci_pct')}),B{RV['px']}*Val!B{VR['sh']}+{I('nci')})-Val!B{VR['netcash']}"
 RD[f"B{RV['scale']}"] = f"=B{RV['ev_imp']}/B{RV['ev0']}"
 RD[f"B{RV['mult_imp']}"] = f"=B{RV['px']}*{I('sh_basic')}/Val!D{VR['ttm_rev']}"
 RD[f"B{RV['mult_peer']}"] = f"=Val!B{VR['ps_med']}"
@@ -947,7 +950,7 @@ mp = [("Seg", "c9_26、g4q、tps_pct、inc_pct、k_pm、hc26、hrs、hg、rg、g
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.2（2026-12-24）：相對倍數由規格退路值 1.00 改用自身歷史（IPG 併入後兩點改用合併營收重算）；Comparable 不再扣非控制權益、每股改除以基本流通股；股權橋加扣退休金短絀、離職後給付、未付遣散、第三季未付股利、已除息的第四季股利與或有對價；買回既有非控制權益不再同時從 FCFF 與股權橋扣兩次；第四季營運資金回流比例 1.0 改 0.83。v0.1（2026-12-19）：首版；結構以 Accenture（原型 L）為樣板，加自營媒體與商務一腿（A 原型）；IPG 併入後以 FY2026 為基期；資料為 CSV（data/inputs/in.csv）＋建置程式。"
+Rm["A39"] = "版本沿革：v0.2（2026-12-24）：相對倍數由規格退路值 1.00 改用自身歷史（IPG 併入後兩點改用合併營收重算）；Comparable 不再扣非控制權益、每股改除以基本流通股；股權橋加扣退休金短絀、離職後給付、未付遣散、第三季未付股利、已除息的第四季股利與或有對價；買回既有非控制權益不再同時從 FCFF 與股權橋扣兩次；DCF 的非控制權益由扣帳面 642 百萬美元改為按獲利占比 3.1% 扣整個股權價值；第四季營運資金回流比例 1.0 改 0.83。v0.1（2026-12-19）：首版；結構以 Accenture（原型 L）為樣板，加自營媒體與商務一腿（A 原型）；IPG 併入後以 FY2026 為基期；資料為 CSV（data/inputs/in.csv）＋建置程式。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14

@@ -86,12 +86,11 @@ add("g_tv", "永續成長率", "比例", 0.02, 0.03, 0.04, AS, "DCF 標準規格
 add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF 標準規格預設 RONIC＝WACC")
 add("tax", "稅率（用於 NOPAT 與稅前利益）", "比例", 0.25, 0.28, 0.30, DE, f"IFRS 有效稅率 FY2025 28.7%（2,944÷10,270，{F20} F-5）、2026 前 9 月 26.6%（{Q3S} p.13）；公司 non-IFRS 稅率指引約 29%（Interested-party，只作對照）")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
-SAG = "https://stockanalysis.com/stocks/%s/forecast/（2026-12-24 擷取；賣方共識營收年增；資料商整理值，口徑未核）"
-add("pg_crm", "同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）", "比例", None, 0.0910, None, DE, SAG % "crm" + "，頁面 2026-12-15：50.56B")
-add("pg_now", "同業未來 12 個月營收年增：ServiceNow 2027E（曆年）", "比例", None, 0.1839, None, DE, SAG % "now" + "，頁面 2026-02（較舊；高於中位很多，更新不影響中位）")
-add("pg_wday", "同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）", "比例", None, 0.1044, None, DE, SAG % "wday" + "，頁面 2026-10-16")
-add("pg_adbe", "同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）", "比例", None, 0.0524, None, DE, SAG % "adbe" + "，頁面 2026-12-14")
-add("pg_intu", "同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止）", "比例", None, 0.0796, None, DE, SAG % "intu" + "，頁面 2026-12-13")
+add("pg_crm", "同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）", "比例", None, 0.0910, None, DE, "賣方共識：https://stockanalysis.com/stocks/crm/forecast/（頁面 2026-12-15）：50.56B；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_now", "同業未來 12 個月營收年增：ServiceNow 2027E（曆年）", "比例", None, 0.1869, None, DE, "賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_wday", "同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）", "比例", None, 0.1044, None, DE, "賣方共識：https://finance.yahoo.com/quote/WDAY/analysis/（頁面 2026-11-01）：11.78B 對 10.67B，40 位；StockAnalysis 2026-12-21 擷取相同；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_adbe", "同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）", "比例", None, 0.0524, None, DE, "賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
+add("pg_intu", "同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）", "比例", None, 0.0796, None, DE, "賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）；賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）")
 add("pg_med", "同業中位：未來 12 個月營收年增（五家）", "比例", None, "=MEDIAN({pg_crm},{pg_now},{pg_wday},{pg_adbe},{pg_intu})", None, DE, "pg_* 五列中位；成長比的分母")
 add("g_own", "SAP 未來 12 個月營收年增（本模型情境 B：FY2026、FY2027 依日數加權；歐元）", "比例", None, "=((DATE(2026,12,31)-{px_date})*PL!F7+(365-DATE(2026,12,31)+{px_date})*PL!G7)/365", None, DE, "PL 頁標準損益表營收年增 × 現價日後 12 個月落在兩個年度的日數；與 DCF 用同一條營收路徑；公司稱 2027 年固定匯率營收成長加速（Interested-party）")
 add("rel_psgh", "相對 PSG 歷史中位（未乘成長比）", "倍", None, RM["psg_stats"]["median"], None, DE, "relmult_hist JSON psg_stats.median")
@@ -805,13 +804,14 @@ rec_rows = [
  ("h1", "1. 合併層：FY2026（9M 實績＋Q4 預估；三情境相同）", None),
  ("cloud26", "Cloud 營收（EUR M）", (f"=PL!F{SPR['Cloud']}", 25800, 26200, cg("cloud26"), "公司 2026 指引（固定匯率；Q3 statement p.4；Q3 更新為傾向區間上緣）；本模型為歐元帳面，匯率影響未調整")),
  ("cs26", "Cloud 與 Software 營收（Cloud＋授權＋支援；EUR M）", (f"=PL!F{SPR['Cloud']}+PL!F{SPR['Software licenses']}+PL!F{SPR['Software support']}", 36300, 36800, cg("cs26"), "公司 2026 指引（固定匯率）；同上")),
- ("rev26", "合併營收（EUR M）", (f"=PL!F{STR['營收']}", nf, nf, cg("rev26"), "公司稱 2026 總營收成長與 2025（+10.6%）相近；未給金額；共識 40.4B（StockAnalysis 2026-10-26，24 位）")),
+ ("rev26", "合併營收（EUR M）", (f"=PL!F{STR['營收']}", nf, nf, cg("rev26"), "公司稱 2026 總營收成長與 2025（+10.6%）相近；未給金額；共識見右欄（SAP 官網彙整，2026-11-10，20 位）")),
  ("ebit26", "IFRS 營業利益（EUR M）vs 公司 non-IFRS 營業利益指引", (f"=PL!F{STR['營業利益']}", 11800, 12200, cg("ebit26"), "口徑不同，不判定：指引為 non-IFRS 營業利益（加回股票薪酬等；9M26 non-IFRS 8,639 對 IFRS 8,313，差 326）；本模型為 IFRS")),
  ("fcf26", "自由現金流（EUR M；本模型取 FCFF＋股票薪酬）", (f"=PL!F{PR['B']['fcf_u']}", 10000, 10000, nf, "公司指引約 100 億歐元（歐元帳面）；公司 FCF 為營運現金流減資本支出與租賃還本，與本模型 FCFF＋股票薪酬口徑不同，只作量級對照")),
  ("tax26", "稅率", (f"={I('tax')}", 0.29, 0.29, nf, "公司 non-IFRS 稅率指引約 29%；IFRS 有效稅率 9M26 為 26.6%；本模型取 28%")),
  ("h2", "2. 共識", None),
  ("c1", "FY2026 EPS 共識（EUR；non-IFRS adjusted，口徑不同不判定）", (f"=PL!F{STR['EPS（IFRS 稀釋，歐元）']}", None, None, cg("eps26"), cg("c1_note") if cons else "未找到")),
  ("c2", "FY2027 營收共識（EUR M）", (f"=PL!G{STR['營收']}", None, None, cg("rev27"), cg("c2_note") if cons else "未找到")),
+ ("c2e", "FY2027 營業利益：本模型 IFRS 對共識 non-IFRS（EUR M）", (f"=PL!G{STR['營業利益']}", None, None, cg("ebit27"), cg("ebit27_note") if cons else "未找到")),
  ("c3", "賣方平均目標價與家數", (f"=Val!B{VR['tp']}", None, None, cg("tp"), cg("c3_note") if cons else "未找到；StockAnalysis ETR 統計頁（2026-10-23 價格日）列 29 位分析師平均目標價 236.90 歐元，頁面檢查日 2026-10-26，過舊，不採用為對照")),
 ]
 r = 3
@@ -909,7 +909,7 @@ Rm["A15"] = "官方營運分部為 Applications, Technology & Support 與 Core S
 Rm["A16"] = "命題子列（代理取用費增量、ERP 侵蝕）為本模型拆分（Assumed／Analogy），不是公司揭露；公司未揭露 AI 營收、AI Units 歐元單價與代理動作量。"
 Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照，不自行估 token 價格；每動作 token 與模型組合為 Analogy，待 AI供應鏈 登錄。"
 Rm["A19"] = (f'="DCF（股票薪酬加回）每股價值（情境 B，評價日）"&TEXT({VB("sb_vps0","D")},"0.00")&" 歐元、目標價（情境加權）"&TEXT({VB("sb_tp")},"0.00")&" 歐元（相對現價 "&TEXT({VB("sb_up")},"0.0%")&"），不加回的 DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&" 歐元；僅作對照，不進加權目標價。"')
-Rm["A18"] = "未做事項：事前驗證（本版跳過）；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：SAP 不自建算力於本模型範圍；SAP 官方 non-IFRS 預測、FY2027 賣方共識：未找到。"
+Rm["A18"] = "未做事項：事前驗證（本版跳過）；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：SAP 不自建算力於本模型範圍；SAP 官方 non-IFRS 絕對數預測：未找到（FY2027 賣方共識已取自 SAP 官網彙整，見 Recon）。"
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率日期 "&TEXT({I("rf_date")},"yyyy-mm-dd")&IF(NETWORKDAYS({I("rf_date")},{I("px_date")})-1>2,"（逾期）","")&"；同業 P／S 價格日 "&TEXT(MIN(Val!E{VR["pp1"]}:E{VR["pp5"]}),"yyyy-mm-dd")&" 至 "&TEXT(MAX(Val!E{VR["pp1"]}:E{VR["pp5"]}),"yyyy-mm-dd")&"，逾期 "&COUNTIF(Val!G{VR["pp1"]}:G{VR["pp5"]},"逾期")&" 家；同業 TTM 營收為各家上一個已公布季。"')
 Rm["A22"] = (f'="失效條件（可觀察）：會讓看法轉弱的是 current cloud backlog 年增（固定匯率）低於 "&TEXT({I("crpo_g")}-0.05,"0%")&"（2026-09-30 為 26%）；Cloud ERP Suite 單季年增降至 20% 以下；Business AI 納入新雲端訂單比例（Q4 2025 約三分之二）下降；每動作推論成本占單價超過本頁基準 "&TEXT(Seg!C{TOP["cpa"]}/Seg!G{SBr["price"]},"0%")&" 的兩倍；2027 年總成本費用增速達營收增速的九成以上。會讓看法轉強：FY2027 指引營收成長高於 "&TEXT(PL!G7,"0%")&"、成本費用增速落在八成。"')

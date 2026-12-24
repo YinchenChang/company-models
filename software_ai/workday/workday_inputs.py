@@ -71,8 +71,6 @@ PSN = "分母＝最新 TTM 營收；租賃處理未核"
 EXRNG = "區間豁免：每任務成本乘數，量級不確定性由 ctx_m（2／6／20，10 倍）與 tk_pscale（0.5／1／2，4 倍）涵蓋，單獨再加區間會重複計算"
 MIXRNG = "區間豁免：模型組合只決定有效 token 單價；依 Tokenomics 單價，全 Luna 為組合價的 0.10 倍（route 案，Sens 有）、全 Sol 為 1.96 倍（tk_pscale 高案 2.0 倍涵蓋）；三占比合計須為 100%，不單獨列區間"
 
-SAG = "https://stockanalysis.com/stocks/{t}/forecast/（2026-12-24 擷取；賣方共識營收年增）"
-SELLN = "賣方預估整理值；賣方有評等與投行業務關係，口徑未核"
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源, 說明, 來源誘因)
 INP = [
     (SEC, "A. 日期、現價、股數與資產負債（評價日 2026-10-31；US$M；股數百萬股）"),
@@ -130,13 +128,13 @@ INP = [
     ("ps_peer_db", "同業中位 P/S：資料庫最近一季（" + PP["db_last_quarter"]["q"] + f"；僅 {PP['db_last_quarter']['n_peers']} 家同業有該季資料，Sens 對照案）", "x", None, PP["db_last_quarter"]["median"], None, "Derived", PSJ + f"：groups.all.db_last_quarter.median（n_peers {PP['db_last_quarter']['n_peers']}）", "只供 Sens 對照案；不進主模型", None),
     ("wday_ps_now", "WDAY 現價日 P/S（市值÷近四季營收；" + PPD + "）", "x", None, PP_OWN, None, "Derived", PSJ + "：own_ps", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),
     ("rel_ps_now", "WDAY 現行 P/S 相對值（現價日 WDAY ÷ 同業中位）", "x", None, "=wday_ps_now/ps_peer", None, "Derived", "wday_ps_now ÷ ps_peer", "只供對照；不進主模型", None),
-    ("pg_crm", "同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）", "%", None, 0.0910, None, "Derived", SAG.format(t="crm") + "，頁面 2026-12-15：50.56B", SELLN, None),
-    ("pg_now", "同業未來 12 個月營收年增：ServiceNow 2027E（曆年）", "%", None, 0.1839, None, "Derived", SAG.format(t="now") + "，頁面 2026-02（較舊，未取得更新頁面）", SELLN + "；高於中位很多，更新不影響中位", None),
-    ("pg_adbe", "同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）", "%", None, 0.0524, None, "Derived", SAG.format(t="adbe") + "，頁面 2026-12-14", SELLN, None),
-    ("pg_intu", "同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）", "%", None, 0.0796, None, "Derived", SAG.format(t="intu") + "，頁面 2026-12-13", SELLN, None),
-    ("pg_sap", "同業未來 12 個月營收年增：SAP 2027E（曆年）", "%", None, 0.1106, None, "Derived", "本庫 SAP 模型情境 B FY2027 營收年增（software_ai/sap/；賣方共識未取得）", "SAP 指引 2027 年固定匯率營收成長加速（Interested-party）；本列恰為七家中位", None),
-    ("pg_team", "同業未來 12 個月營收年增：Atlassian FY2027E 與 FY2028E 平均（6 月底年度）", "%", None, 0.1440, None, "Derived", SAG.format(t="team") + "，頁面 2026-11-19：14.00% 與 14.80%", SELLN, None),
-    ("pg_hubs", "同業未來 12 個月營收年增：HubSpot 2027E（曆年）", "%", None, 0.1111, None, "Derived", "software_ai/hubspot/data/inputs/in.csv 的賣方共識：4,100 ÷ 3,690 − 1", SELLN, None),
+    ("pg_crm", "同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）", "%", None, 0.0910, None, "Derived", "賣方共識：https://stockanalysis.com/stocks/crm/forecast/（頁面 2026-12-15）：50.56B", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
+    ("pg_now", "同業未來 12 個月營收年增：ServiceNow 2027E（曆年）", "%", None, 0.1869, None, "Derived", "賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
+    ("pg_adbe", "同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）", "%", None, 0.0524, None, "Derived", "賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
+    ("pg_intu", "同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）", "%", None, 0.0796, None, "Derived", "賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
+    ("pg_sap", "同業未來 12 個月營收年增：SAP 2027E（曆年；歐元）", "%", None, 0.1180, None, "Derived", "賣方共識：SAP 官網彙整共識 https://www.sap.com/investors/en/financial-documents-and-events/consensus.html（2026-11-10，20 位，中位）：45,226 ÷ 40,454 − 1", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
+    ("pg_team", "同業未來 12 個月營收年增：Atlassian FY2027E 與 FY2028E 平均（6 月底年度）", "%", None, 0.1440, None, "Derived", "賣方共識：https://stockanalysis.com/stocks/team/forecast/（頁面 2026-11-19）：14.00% 與 14.80%", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
+    ("pg_hubs", "同業未來 12 個月營收年增：HubSpot 2027E（曆年）", "%", None, 0.1098, None, "Derived", "賣方共識：https://finance.yahoo.com/quote/HUBS/analysis（頁面 2026-12-20）：4.09B 對 3.69B，32 位", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
     ("pg_med", "同業中位：未來 12 個月營收年增（七家）", "%", None, "=MEDIAN(pg_crm,pg_now,pg_adbe,pg_intu,pg_sap,pg_team,pg_hubs)", None, "Derived", "pg_* 七列中位", "成長比的分母", None),
     ("g_own", "WDAY 未來 12 個月營收年增（本模型情境 B：FY2027、FY2028 依日數加權）", "%", None, "=((DATE(2027,1,31)-(tp_date-365))*PL!F{GB}+(tp_date-DATE(2027,1,31))*PL!G{GB})/365", None, "Derived", "PL 頁情境 B 營收年增 × 目標時點前 12 個月落在兩個年度的日數", "與 DCF 用同一條營收路徑", None),
     ("rm_psgh", "相對 PSG 歷史中位（未乘成長比）", "x", None, RM["psg_stats"]["median"], None, "Derived", RELJ + "：psg_stats.median", f"近 {RM['psg_stats']['n']} 季", None),

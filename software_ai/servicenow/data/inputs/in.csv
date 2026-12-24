@@ -33,6 +33,13 @@ tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關�
 sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
 ps_peer,"=MEDIAN(psp_crm,psp_wday,psp_adbe,psp_intu,psp_sap,psp_team,psp_hubs)",x,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_servicenow.json：groups.all.peer_median_ps＝3.3758（n_peers 7；n_stale 0）,,同業中位 P/S（7 家；價格日 2026-12-04）,,source
 rel_ps_now,=now_ps_now/ps_peer,x,Derived,,,now_ps_now ÷ ps_peer,,NOW 現行 P/S 相對值（現價日 NOW ÷ 同業中位）,,
+gp_crm,0.091,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/crm/forecast/（頁面 2026-12-15）：50.56B,,同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）,,
+gp_wday,0.1044,%,Derived,,,賣方共識：https://finance.yahoo.com/quote/WDAY/analysis/（頁面 2026-11-01）：11.78B 對 10.67B，40 位；StockAnalysis 2026-12-21 擷取相同,,同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）,,
+gp_adbe,0.0524,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）,,同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）,,
+gp_intu,0.0796,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）,,
+gp_sap,0.118,%,Derived,,,"賣方共識：SAP 官網彙整共識 https://www.sap.com/investors/en/financial-documents-and-events/consensus.html（2026-11-10，20 位，中位）：45,226 ÷ 40,454 − 1",,同業未來 12 個月營收年增：SAP 2027E（曆年；歐元）,,
+gp_team,0.144,%,Derived,,,賣方共識：https://stockanalysis.com/stocks/team/forecast/（頁面 2026-11-19）：14.00% 與 14.80%,,同業未來 12 個月營收年增：Atlassian FY2027E 與 FY2028E 平均（6 月底年度）,,
+gp_hubs,0.1098,%,Derived,,,賣方共識：https://finance.yahoo.com/quote/HUBS/analysis（頁面 2026-12-20）：4.09B 對 3.69B，32 位,,同業未來 12 個月營收年增：HubSpot 2027E（曆年）,,
 q4_yoy,0.226,%,Interested-party,0.209,0.23,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 新聞稿 2026-10-28）：Q4 訂閱營收指引 4,245–4,255，年增 22.5%–23%；中點 4,250÷3,466−1＝22.6%",,"Q4 2026 訂閱營收年增（相對 Q4 2025 的 3,466）",,
 g_up_27,0.18,%,Assumed,0.15,0.205,cRPO 年增 20.5%（2026-09-30，Verified；含 Armis，其貢獻未揭露）與 Q4 指引 18.5%（Interested-party，只作對照）；FY2026 訂閱成長 Q3 20.9%；未計 Armis 於 2026-04-20 前的基期缺口（未找到）,,FY2027 核心訂閱營收年增（不含席位侵蝕與按任務計價；含 Armis 於 2027 年初的未滿年效應）,,
 g_up_32,0.11,%,Assumed,0.08,0.14,收斂假設；類比（Analogy）：Salesforce 營收年增 11.2%（StockAnalysis 2026-11-20，規模 440 億美元）；無直接證據,,FY2032 核心訂閱營收年增,,
@@ -61,9 +68,9 @@ emb_pct,0.015,%,Assumed,0.005,0.03,10-Q：訂閱毛利率 Q3 74%（去年同期 
 emb_g,0.4,%,Assumed,0.2,1.0,『agentic 用量年增逾 13 倍』（Interested-party）為上界參照；基期未載,,內嵌 AI 使用量年增,,
 ng_cogs,=h_ngcogs_ltm/h_rev_ltm,%,Derived,,0.2336,近四季＝Q4 2025＋9M 2026（Hist 頁）,,非 GAAP 營業成本率（營收 − 公司非 GAAP 毛利；含內嵌 AI 推論）,,
 ng_opex,=h_ngopx_ltm/h_rev_ltm,%,Derived,,,近四季（Hist 頁）,,非 GAAP 營業費用率（只用於 Q4 2026 單季；FY2027 起改依增量利益率 inc_m）,,
-inc_m,0.326,%,Derived,0.307,0.385,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm：FY2026 指引非 GAAP 營業利益率 31.5% × 指引隱含營收，減 FY2025 實績 4,149，÷ 營收增量＝32.6%；9M26 對 9M25 實績 30.7%（低案）",,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2027 起,,
+inc_m,0.3501,%,Derived,0.307,0.385,"FY2024 到最近四季（截至 2026-09-30）的斜率：非 GAAP 營業利益（4,811 − 3,254）÷ 營收（15,431 − 10,984）＝35.0%；https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm 與 10-K FY2025。低案＝9M26 對 9M25 實績 30.7%；高案＝FY2023–FY2025 斜率 38.5%",,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2027 起,,
 sbc_pct,=h_sbc_ltm/h_rev_ltm,%,Derived,,,近四季現金流量表 SBC ÷ 營收（Hist 頁）,,股票薪酬占營收（只用於 Q4 2026 單季；FY2027 起改依增量 sbc_inc）,,
-sbc_inc,0.1505,%,Derived,0.0815,0.171,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 現金流量表）：近四季 SBC 2,323÷營收 15,431＝15.05%；FY2026 指引股票薪酬占營收約 15%；9M26 對 9M25 增量占比 17.1%（高案）",,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2027 起,,
+sbc_inc,0.1298,%,Derived,0.0815,0.171,"FY2024 到最近四季（截至 2026-09-30）的斜率：股票薪酬（2,323 − 1,746）÷ 營收（15,431 − 10,984）＝13.0%；https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 現金流量表）與 10-K FY2025。低案＝FY2023–FY2025 斜率 8.15%；高案＝9M26 對 9M25 斜率 17.1%",,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2027 起,,
 am_q4,197.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 商譽與無形資產附註：2026 年剩餘 197、2027 783、2028 730、2029 702、2030 649、其後 533,,Q4 2026 購入無形資產攤銷（10-Q 預估未來攤銷表）,,source
 am_27,783.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2027 購入無形資產攤銷,,source
 am_28,730.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2028 購入無形資產攤銷,,source

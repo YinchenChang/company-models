@@ -10,21 +10,21 @@
   "page": "ServiceNow",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Val!B8"
  },
  {
   "page": "ServiceNow",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 51.2755410902349,
+  "value": 57.6406872305675,
   "source": "Val!B6"
  },
  {
   "page": "ServiceNow",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 113.324080827873,
+  "value": 107.359814216888,
   "source": "Val!B7"
  },
  {
@@ -59,28 +59,28 @@
   "page": "ServiceNow",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 85.4392669647706,
+  "value": 86.224289883534,
   "source": "Val!B25"
  },
  {
   "page": "ServiceNow",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 82.2047131024659,
+  "value": 82.3604498036656,
   "source": "Val!C25"
  },
  {
   "page": "ServiceNow",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 79.3505506665124,
+  "value": 79.0558134040456,
   "source": "Val!D25"
  },
  {
   "page": "ServiceNow",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.054044683029768725,
+  "value": 0.05661179060584187,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -346,42 +346,42 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 2262.64274230832,
+  "value": 2424.28208362713,
   "source": "PL!G56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 2855.86623104898,
+  "value": 3153.23536928662,
   "source": "PL!H56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 3458.67707595415,
+  "value": 3899.67969621656,
   "source": "PL!I56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 4108.34246661094,
+  "value": 4697.55722251168,
   "source": "PL!J56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 5008.28172350503,
+  "value": 5745.89376516408,
   "source": "PL!K56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 5758.49425147893,
+  "value": 6639.37864502169,
   "source": "PL!L56"
  },
  {
@@ -416,42 +416,42 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 1831.75226250052,
+  "value": 1959.44734214238,
   "source": "PL!G61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 2388.68958885284,
+  "value": 2624.42781239422,
   "source": "PL!H61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 2968.23767319946,
+  "value": 3318.96124059742,
   "source": "PL!I61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 3600.89407593405,
+  "value": 4070.96909893807,
   "source": "PL!J61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 4447.9039764494,
+  "value": 5038.2603684405,
   "source": "PL!K61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 5192.62759468426,
+  "value": 5900.01331011679,
   "source": "PL!L61"
  },
  {
@@ -486,42 +486,42 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 1.75623055206017,
+  "value": 1.87977422357869,
   "source": "PL!G63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 2.29058762586028,
+  "value": 2.52213594654913,
   "source": "PL!H63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 2.84779996304215,
+  "value": 3.19872858769844,
   "source": "PL!I63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 3.4577105363387,
+  "value": 3.93860434481513,
   "source": "PL!J63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 4.27547609359856,
+  "value": 4.89680946620043,
   "source": "PL!K63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 4.99715193341293,
+  "value": 5.76383862585167,
   "source": "PL!L63"
  },
  {
@@ -556,42 +556,42 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.736580985003997,
+  "value": 0.737595376726038,
   "source": "PL!G54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.739593854423985,
+  "value": 0.741203841176978,
   "source": "PL!H54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.741832016505107,
+  "value": 0.743916778752891,
   "source": "PL!I54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.743956798850746,
+  "value": 0.746419815197171,
   "source": "PL!J54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.74774713744295,
+  "value": 0.750510265921185,
   "source": "PL!K54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2032",
-  "value": 0.749917373197891,
+  "value": 0.752916496047292,
   "source": "PL!L54"
  },
  {
@@ -626,133 +626,133 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.118842389056247,
+  "value": 0.127332286788934,
   "source": "PL!G57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.129407972204839,
+  "value": 0.142882670969528,
   "source": "PL!H57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.136842859861678,
+  "value": 0.154291166956538,
   "source": "PL!I57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.143733195423105,
+  "value": 0.164347280140809,
   "source": "PL!J57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.157021309138803,
+  "value": 0.18014716643119,
   "source": "PL!K57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.164089593776276,
+  "value": 0.189190593445272,
   "source": "PL!L57"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：績效型 PRSU：高",
-  "value": 82.2372624451991,
+  "value": 82.4298544150148,
   "source": "Sens!D4"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：績效型 PRSU：高",
-  "value": -0.000760007989395128,
+  "value": -0.000853285997258868,
   "source": "Sens!E4"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：RSU 預期沒收率：高",
-  "value": 82.4485442368079,
+  "value": 82.6676466104284,
   "source": "Sens!D5"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU 預期沒收率：高",
-  "value": 0.00180721287231411,
+  "value": 0.00202903488452733,
   "source": "Sens!E5"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：選擇權庫藏股法淨增股數：高",
-  "value": 82.1279122874465,
+  "value": 82.3067852490825,
   "source": "Sens!D6"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：選擇權庫藏股法淨增股數：高",
-  "value": -0.00208868853529576,
+  "value": -0.00234502892958566,
   "source": "Sens!E6"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：策略性投資帳面值：低",
-  "value": 81.7646916928606,
+  "value": 81.9651314575346,
   "source": "Sens!D7"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：策略性投資帳面值：低",
-  "value": -0.00650207163245287,
+  "value": -0.00648627442339644,
   "source": "Sens!E7"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：稅前債務成本：低",
-  "value": 82.4109237141188,
+  "value": 82.6280615074251,
   "source": "Sens!D8"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務成本：低",
-  "value": 0.00135009733036195,
+  "value": 0.00154921691238741,
   "source": "Sens!E8"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：稅前債務成本：高",
-  "value": 82.0615576192681,
+  "value": 82.2262035577465,
   "source": "Sens!D9"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前債務成本：高",
-  "value": -0.00289494394955692,
+  "value": -0.00332177373495401,
   "source": "Sens!E9"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 回購金額：低",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Sens!D10"
  },
  {
@@ -766,7 +766,7 @@
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 回購金額：高",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Sens!D11"
  },
  {
@@ -780,511 +780,511 @@
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：β：低",
-  "value": 86.126620708847,
+  "value": 86.9154100185653,
   "source": "Sens!D12"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：β：低",
-  "value": 0.0464984026718755,
+  "value": 0.053516919719709,
   "source": "Sens!E12"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：β：高",
-  "value": 79.4630670390392,
+  "value": 79.2275218068961,
   "source": "Sens!D13"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：β：高",
-  "value": -0.0344684135596112,
+  "value": -0.0396693208580799,
   "source": "Sens!E13"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 84.6848943538752,
+  "value": 85.2519972884862,
   "source": "Sens!D14"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0289804237340003,
+  "value": 0.0333544024487076,
   "source": "Sens!E14"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 80.341251999034,
+  "value": 80.2406661336524,
   "source": "Sens!D15"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0237978549063025,
+  "value": -0.0273888208854307,
   "source": "Sens!E15"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 83.3711659416984,
+  "value": 83.7269606062106,
   "source": "Sens!D16"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.0130177089128156,
+  "value": 0.014869165508246,
   "source": "Sens!E16"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 81.22491560375,
+  "value": 81.2694583549785,
   "source": "Sens!D17"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0130607269054175,
+  "value": -0.0149186500398746,
   "source": "Sens!E17"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 82.1562024933877,
+  "value": 82.3344953130851,
   "source": "Sens!D18"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00174494283756543,
+  "value": -0.00200915038667793,
   "source": "Sens!E18"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 82.4434194247197,
+  "value": 82.6660061343702,
   "source": "Sens!D19"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00174494283756577,
+  "value": 0.00200915038667682,
   "source": "Sens!E19"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
-  "value": 84.6702915602503,
+  "value": 85.2363010230563,
   "source": "Sens!D20"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
-  "value": 0.028802989625043,
+  "value": 0.0331641452641269,
   "source": "Sens!E20"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：低",
-  "value": 94.7095189065812,
+  "value": 92.4440761209918,
   "source": "Sens!D21"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：低",
-  "value": 0.150786591158778,
+  "value": 0.120530850634181,
   "source": "Sens!E21"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：高",
-  "value": 69.8901030115262,
+  "value": 72.5564253264636,
   "source": "Sens!D22"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：高",
-  "value": -0.150786591158777,
+  "value": -0.120530850634181,
   "source": "Sens!E22"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：低",
-  "value": 85.3047785613101,
+  "value": 85.9578307559828,
   "source": "Sens!D23"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：低",
-  "value": 0.0365124484156041,
+  "value": 0.0419099336295794,
   "source": "Sens!E23"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：高",
-  "value": 79.8787311324063,
+  "value": 79.7161972912271,
   "source": "Sens!D24"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：高",
-  "value": -0.0294178054412778,
+  "value": -0.0337459996554881,
   "source": "Sens!E24"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：終值方法開關：高",
-  "value": 91.280796578385,
+  "value": 92.5391192657297,
   "source": "Sens!D25"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法開關：高",
-  "value": 0.109125227806411,
+  "value": 0.121682885251096,
   "source": "Sens!E25"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：DCF 是否加回股票薪酬：高",
-  "value": 91.9595124356035,
+  "value": 91.6327211546197,
   "source": "Sens!D26"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
-  "value": 0.117372097991279,
+  "value": 0.110696274869204,
   "source": "Sens!E26"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：低（歷史低／高）",
-  "value": 70.3642184728829,
+  "value": 73.5467915430492,
   "source": "Sens!D27"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
-  "value": -0.145025758225727,
+  "value": -0.10852644812755,
   "source": "Sens!E27"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：高（歷史低／高）",
-  "value": 90.0800798086293,
+  "value": 93.2626528787956,
   "source": "Sens!D28"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
-  "value": 0.0945356831189625,
+  "value": 0.130452962998966,
   "source": "Sens!E28"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 訂閱營收年增：低",
-  "value": 81.9874297432273,
+  "value": 82.1763272659073,
   "source": "Sens!D29"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 訂閱營收年增：低",
-  "value": -0.00379564925102693,
+  "value": -0.00392633301085521,
   "source": "Sens!E29"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 訂閱營收年增：高",
-  "value": 82.3733124089776,
+  "value": 82.5764679959616,
   "source": "Sens!D30"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 訂閱營收年增：高",
-  "value": 0.000893093788034038,
+  "value": 0.000923842916418893,
   "source": "Sens!E30"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：FY2027 核心訂閱營收年增：低",
-  "value": 74.1285847979301,
+  "value": 74.2459571475786,
   "source": "Sens!D31"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 核心訂閱營收年增：低",
-  "value": -0.0992860866374162,
+  "value": -0.100051739282474,
   "source": "Sens!E31"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：FY2027 核心訂閱營收年增：高",
-  "value": 89.0506010122205,
+  "value": 89.345728708745,
   "source": "Sens!D32"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 核心訂閱營收年增：高",
-  "value": 0.0820267990229711,
+  "value": 0.0829752385594689,
   "source": "Sens!E32"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：FY2032 核心訂閱營收年增：低",
-  "value": 80.6969648488392,
+  "value": 80.5324244852911,
   "source": "Sens!D33"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 核心訂閱營收年增：低",
-  "value": -0.0194756961350974,
+  "value": -0.0238523667646339,
   "source": "Sens!E33"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：FY2032 核心訂閱營收年增：高",
-  "value": 83.99716518854,
+  "value": 84.5840855806129,
   "source": "Sens!D34"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2032 核心訂閱營收年增：高",
-  "value": 0.0206240355804801,
+  "value": 0.0252585275633093,
   "source": "Sens!E34"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：核心訂閱營收中按席位計價的占比：低",
-  "value": 83.6646619449171,
+  "value": 83.9378078435695,
   "source": "Sens!D35"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：核心訂閱營收中按席位計價的占比：低",
-  "value": 0.0165838896828385,
+  "value": 0.0174248818304299,
   "source": "Sens!E35"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：核心訂閱營收中按席位計價的占比：高",
-  "value": 80.9438165481376,
+  "value": 81.0743162041371,
   "source": "Sens!D36"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：核心訂閱營收中按席位計價的占比：高",
-  "value": -0.0164762761313112,
+  "value": -0.0172840022555287,
   "source": "Sens!E36"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：FY2026 AI 用量計價營收：低",
-  "value": 81.0731578952158,
+  "value": 81.1766924951874,
   "source": "Sens!D37"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 AI 用量計價營收：低",
-  "value": -0.0149046887173068,
+  "value": -0.0160430812867778,
   "source": "Sens!E37"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：FY2026 AI 用量計價營收：高",
-  "value": 85.1541162660843,
+  "value": 85.5810830799126,
   "source": "Sens!D38"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 AI 用量計價營收：高",
-  "value": 0.0346817966380348,
+  "value": 0.0373433090100759,
   "source": "Sens!E38"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：每計價任務單價：低",
-  "value": 82.1598454739875,
+  "value": 82.3602852386615,
   "source": "Sens!D39"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：每計價任務單價：低",
-  "value": -0.0017006780870471,
+  "value": -0.00169654617820381,
   "source": "Sens!E39"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：每計價任務單價：高",
-  "value": 82.3697937015868,
+  "value": 82.5702334662608,
   "source": "Sens!D40"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：每計價任務單價：高",
-  "value": 0.00085033904352394,
+  "value": 0.000848273089101959,
   "source": "Sens!E40"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：任務年增每年減速幅度：低",
-  "value": 82.6386669936318,
+  "value": 82.9372299019631,
   "source": "Sens!D41"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：任務年增每年減速幅度：低",
-  "value": 0.00411733673053893,
+  "value": 0.00529670121486925,
   "source": "Sens!E41"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：任務年增每年減速幅度：高",
-  "value": 82.0320437805588,
+  "value": 82.1546599843368,
   "source": "Sens!D42"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：任務年增每年減速幅度：高",
-  "value": -0.00325355763730872,
+  "value": -0.00418896592869999,
   "source": "Sens!E42"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
-  "value": 82.3931212824311,
+  "value": 82.5935610471051,
   "source": "Sens!D43"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
-  "value": 0.00113378539136422,
+  "value": 0.00113103078546839,
   "source": "Sens!E43"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
-  "value": 81.9732248272327,
+  "value": 82.1736645919067,
   "source": "Sens!D44"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
-  "value": -0.00396824886977531,
+  "value": -0.0039586077491407,
   "source": "Sens!E44"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 82.4260207906394,
+  "value": 82.6264605553134,
   "source": "Sens!D45"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
-  "value": 0.00153353732062045,
+  "value": 0.00152981149122011,
   "source": "Sens!E45"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：低",
-  "value": 83.052544042838,
+  "value": 83.252983807512,
   "source": "Sens!D46"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：低",
-  "value": 0.00914623101818313,
+  "value": 0.00912400965064952,
   "source": "Sens!E46"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": 80.794344791485,
+  "value": 80.994784556159,
   "source": "Sens!D47"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
-  "value": -0.0182924620363671,
+  "value": -0.0182480193013003,
   "source": "Sens!E47"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Sens!D48"
  },
  {
@@ -1298,357 +1298,357 @@
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：低",
-  "value": 83.4138070492809,
+  "value": 83.6142468139549,
   "source": "Sens!D49"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：低",
-  "value": 0.0135358280565365,
+  "value": 0.0135029418753851,
   "source": "Sens!E49"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：高",
-  "value": 76.0931918549002,
+  "value": 76.2936316195742,
   "source": "Sens!D50"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：高",
-  "value": -0.0754147431425018,
+  "value": -0.0752315180827496,
   "source": "Sens!E50"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：內嵌：低",
-  "value": 81.8185968069017,
+  "value": 82.0190365715757,
   "source": "Sens!D51"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：低",
-  "value": -0.00584708696829705,
+  "value": -0.00583288108739777,
   "source": "Sens!E51"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：內嵌：高",
-  "value": 83.0216321872816,
+  "value": 83.2220719519556,
   "source": "Sens!D52"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：高",
-  "value": 0.00877063045244464,
+  "value": 0.00874932163109521,
   "source": "Sens!E52"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：低",
-  "value": 83.0073764273552,
+  "value": 83.2078161920292,
   "source": "Sens!D53"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
-  "value": 0.00859741304452744,
+  "value": 0.0085765250662202,
   "source": "Sens!E53"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：高",
-  "value": 74.4613709034766,
+  "value": 74.6618106681506,
   "source": "Sens!D54"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
-  "value": -0.0952425037704754,
+  "value": -0.095011105867133,
   "source": "Sens!E54"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業成本率：高",
-  "value": 82.2641590590133,
+  "value": 82.4645988236873,
   "source": "Sens!D55"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業成本率：高",
-  "value": -0.000433195406221887,
+  "value": -0.000432142929599033,
   "source": "Sens!E55"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：低",
-  "value": 80.9500589873314,
+  "value": 79.4384449352418,
   "source": "Sens!D56"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
-  "value": -0.0164004261491417,
+  "value": -0.0371126846479425,
   "source": "Sens!E56"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：高",
-  "value": 86.4911460291388,
+  "value": 84.9795319770492,
   "source": "Sens!D57"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
-  "value": 0.0509276390947049,
+  "value": 0.0300518026499579,
   "source": "Sens!E57"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：低",
-  "value": 87.2015418037295,
+  "value": 85.9314623150008,
   "source": "Sens!D58"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：低",
-  "value": 0.0595594423310954,
+  "value": 0.0415903171344696,
   "source": "Sens!E58"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：高",
-  "value": 80.8434996211428,
+  "value": 79.573420132414,
   "source": "Sens!D59"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：高",
-  "value": -0.0176951966346003,
+  "value": -0.0354766266240197,
   "source": "Sens!E59"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 調節其他項：低",
-  "value": 82.9955849292972,
+  "value": 83.1960246939712,
   "source": "Sens!D60"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 調節其他項：低",
-  "value": 0.00845413813392204,
+  "value": 0.00843359825139767,
   "source": "Sens!E60"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 調節其他項：高",
-  "value": 78.960095901885,
+  "value": 79.160535666559,
   "source": "Sens!D61"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 調節其他項：高",
-  "value": -0.0405798630428238,
+  "value": -0.0404812716067077,
   "source": "Sens!E61"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 併購整合費用與資遣：低",
-  "value": 82.329169506638,
+  "value": 82.529609271312,
   "source": "Sens!D62"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 併購整合費用與資遣：低",
-  "value": 0.000356726792470008,
+  "value": 0.000355860101354244,
   "source": "Sens!E62"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 併購整合費用與資遣：高",
-  "value": 82.2822773820242,
+  "value": 82.4827171466982,
   "source": "Sens!D63"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 併購整合費用與資遣：高",
-  "value": -0.00021304516772469,
+  "value": -0.000212527560530806,
   "source": "Sens!E63"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：低",
-  "value": 81.5149815574579,
+  "value": 81.7298120257348,
   "source": "Sens!D64"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：低",
-  "value": -0.00953622362493955,
+  "value": -0.00933862250398365,
   "source": "Sens!E64"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：高",
-  "value": 83.0410004203055,
+  "value": 83.2279064684429,
   "source": "Sens!D65"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：高",
-  "value": 0.00900596796778275,
+  "value": 0.00882004282813553,
   "source": "Sens!E65"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：低",
-  "value": 81.6942071892242,
+  "value": 81.8946469538982,
   "source": "Sens!D66"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：低",
-  "value": -0.00735850742270583,
+  "value": -0.00734062944678204,
   "source": "Sens!E66"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：高",
-  "value": 82.9776769633296,
+  "value": 83.1781167280036,
   "source": "Sens!D67"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：高",
-  "value": 0.00823654387995099,
+  "value": 0.00821653265692368,
   "source": "Sens!E67"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：低",
-  "value": 83.0797823028858,
+  "value": 83.2802220675598,
   "source": "Sens!D68"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：低",
-  "value": 0.00947719484094778,
+  "value": 0.00945416937512134,
   "source": "Sens!E68"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：高",
-  "value": 81.3372086284746,
+  "value": 81.5376483931486,
   "source": "Sens!D69"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：高",
-  "value": -0.0116962884769931,
+  "value": -0.0116678715777799,
   "source": "Sens!E69"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：營運資金流入 ÷ 營收增量：低",
-  "value": 81.5021664284845,
+  "value": 81.7026061931585,
   "source": "Sens!D70"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：低",
-  "value": -0.00969193636381538,
+  "value": -0.00966838916938939,
   "source": "Sens!E70"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：營運資金流入 ÷ 營收增量：高",
-  "value": 83.2193562004656,
+  "value": 83.4197959651397,
   "source": "Sens!D71"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：高",
-  "value": 0.0111731148674132,
+  "value": 0.0111459690527647,
   "source": "Sens!E71"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：低",
-  "value": 82.1394630426466,
+  "value": 82.3399028073206,
   "source": "Sens!D72"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：低",
-  "value": -0.00194833881801826,
+  "value": -0.00194360520120196,
   "source": "Sens!E72"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：高",
-  "value": 82.365062950273,
+  "value": 82.565502714947,
   "source": "Sens!D73"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：高",
-  "value": 0.000792857121528323,
+  "value": 0.000790930823202141,
   "source": "Sens!E73"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：低",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Sens!D74"
  },
  {
@@ -1662,7 +1662,7 @@
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：高",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Sens!D75"
  },
  {
@@ -1676,7 +1676,7 @@
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：低",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Sens!D76"
  },
  {
@@ -1690,7 +1690,7 @@
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：高",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Sens!D77"
  },
  {
@@ -1704,210 +1704,238 @@
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：token 價格與任務售價聯動（價格 2 倍）",
-  "value": 87.2498304375017,
+  "value": 87.5040975658459,
   "source": "Sens!D78"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與任務售價聯動（價格 2 倍）",
-  "value": 0.0601461828498098,
+  "value": 0.0606525046678319,
   "source": "Sens!E78"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：token 價格與任務售價聯動（價格 0.5 倍）",
-  "value": 79.7843040060587,
+  "value": 79.9599614644903,
   "source": "Sens!D79"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與任務售價聯動（價格 0.5 倍）",
-  "value": -0.0305651607662442,
+  "value": -0.0307912913833944,
   "source": "Sens!E79"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 117.554126546851,
+  "value": 115.899125386548,
   "source": "Sens!D80"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
-  "value": 0.428364478325925,
+  "value": 0.404833614077909,
   "source": "Sens!E80"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": 76.2420386734051,
+  "value": 79.4246117435714,
   "source": "Sens!D81"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
-  "value": -0.0736061506710202,
+  "value": -0.0372803591889173,
   "source": "Sens!E81"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：購入無形資產攤銷年別分配：FY2031／FY2032 均分（合計 533 不變）",
-  "value": 82.0865183869988,
+  "value": 82.2869581516728,
   "source": "Sens!D82"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：購入無形資產攤銷年別分配：FY2031／FY2032 均分（合計 533 不變）",
-  "value": -0.00259165324402755,
+  "value": -0.00258535665266224,
   "source": "Sens!E82"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：購入無形資產攤銷年別分配：全放 FY2031（合計 533 不變）",
-  "value": 82.7672665361321,
+  "value": 82.9677063008061,
   "source": "Sens!D83"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：購入無形資產攤銷年別分配：全放 FY2031（合計 533 不變）",
-  "value": 0.00567991070248008,
+  "value": 0.00566611098727177,
   "source": "Sens!E83"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：相對倍數取前瞻 PSG 單讀數",
-  "value": 89.0827514256103,
+  "value": 85.7628216660709,
   "source": "Sens!D84"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取前瞻 PSG 單讀數",
-  "value": 0.0824174489286653,
+  "value": 0.0395461942687754,
   "source": "Sens!E84"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：舊法對照：係數用過去 12 個月成長比（v0.2）",
-  "value": 79.5330728257647,
+  "value": 82.715645895931,
   "source": "Sens!D85"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：舊法對照：係數用過去 12 個月成長比（v0.2）",
-  "value": -0.0336177945131065,
+  "value": 0.00261084263761346,
   "source": "Sens!E85"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：相對倍數 1.00（同業中位，不加溢價）",
-  "value": 56.2706869598973,
+  "value": 59.4532600300636,
   "source": "Sens!D86"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 1.00（同業中位，不加溢價）",
-  "value": -0.31627197797704,
+  "value": -0.279356613967667,
   "source": "Sens!E86"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：成長比扣除 Armis 未滿年效應（NOW 年增少算 1 個百分點，Assumed）",
-  "value": 80.6358430193253,
+  "value": 80.9238577138127,
   "source": "Sens!D87"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：成長比扣除 Armis 未滿年效應（NOW 年增少算 1 個百分點，Assumed）",
-  "value": -0.0202183689165003,
+  "value": -0.0191077359897238,
   "source": "Sens!E87"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
   "label": "敏感度：利益率與股票薪酬都回到 FY2023–FY2025 斜率（v0.2 基準）",
-  "value": 91.4229866366777,
+  "value": 88.4408533311854,
   "source": "Sens!D88"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
   "label": "敏感度相對基準：利益率與股票薪酬都回到 FY2023–FY2025 斜率（v0.2 基準）",
-  "value": 0.110852936006901,
+  "value": 0.0720070854978521,
   "source": "Sens!E88"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
-  "label": "敏感度：不利組合：相對倍數取歷史低讀數、增量利益率 30.7%、FY2027 核心年增 15%",
-  "value": 66.258122770661,
+  "label": "敏感度：股票薪酬占營收持平於最近四季（第一輪的做法；Assumed）",
+  "value": 81.0268104274957,
   "source": "Sens!D89"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
-  "label": "敏感度相對基準：不利組合：相對倍數取歷史低讀數、增量利益率 30.7%、FY2027 核心年增 15%",
-  "value": -0.194917679657537,
+  "label": "敏感度相對基準：股票薪酬占營收持平於最近四季（第一輪的做法；Assumed）",
+  "value": -0.0178598281012039,
   "source": "Sens!E89"
  },
  {
   "page": "ServiceNow",
   "fig": "圖1",
-  "label": "敏感度：AI 取代席位全部設為零",
-  "value": 86.77014481167,
+  "label": "敏感度：增量營業利益率只看最近一年（FY2025 實績到 FY2026 指引；第一輪的做法）",
+  "value": 80.7881969069641,
   "source": "Sens!D90"
  },
  {
   "page": "ServiceNow",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 取代席位全部設為零",
-  "value": 0.0543176685404589,
+  "label": "敏感度相對基準：增量營業利益率只看最近一年（FY2025 實績到 FY2026 指引；第一輪的做法）",
+  "value": -0.0207521044087106,
   "source": "Sens!E90"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "圖1",
+  "label": "敏感度：不利組合：相對倍數取歷史低讀數、增量利益率 30.7%、FY2027 核心年增 15%",
+  "value": 67.5359868111053,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "圖3",
+  "label": "敏感度相對基準：不利組合：相對倍數取歷史低讀數、增量利益率 30.7%、FY2027 核心年增 15%",
+  "value": -0.181384465881612,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "圖1",
+  "label": "敏感度：AI 取代席位全部設為零",
+  "value": 87.2172534954012,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 取代席位全部設為零",
+  "value": 0.0571756174107825,
+  "source": "Sens!E92"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 44.45885644593029,
+  "value": 41.53690428383058,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "DCF 目標價（情境加權）（Val!B6）",
-  "value": 51.2755410902349,
+  "value": 57.6406872305675,
   "source": "Val!B6"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "Comparable 目標價（Val!B7）",
-  "value": 113.324080827873,
+  "value": 107.359814216888,
   "source": "Val!B7"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "現價所需 EV 為模型的倍數（RevDCF!B12）",
-  "value": 1.54702230454033,
+  "value": 1.37289338685564,
   "source": "RevDCF!B12"
  },
  {
@@ -1942,21 +1970,21 @@
   "page": "ServiceNow",
   "fig": "命題",
   "label": "sbc_inc（In!E119）",
-  "value": 0.1505,
+  "value": 0.1298,
   "source": "In!E119"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "inc_m（In!E117）",
-  "value": 0.326,
+  "value": 0.3501,
   "source": "In!E117"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "營業利益率（GAAP）（PL!J57）",
-  "value": 0.143733195423105,
+  "value": 0.164347280140809,
   "source": "PL!J57"
  },
  {
@@ -1991,14 +2019,14 @@
   "page": "ServiceNow",
   "fig": "命題",
   "label": "g_cy_peer（In!E68）",
-  "value": 0.0937,
+  "value": 0.1044,
   "source": "In!E68"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "rel_mult（In!E71）",
-  "value": 1.8497109333866,
+  "value": 1.75236031664763,
   "source": "In!E71"
  },
  {
@@ -2040,21 +2068,21 @@
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：模型企業價值 EV（情境 B）",
-  "value": 47425.6854330819,
+  "value": 53440.8526368741,
   "source": "RevDCF!B11"
  },
  {
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：現價所需 EV 為模型的倍數",
-  "value": 1.54702230454033,
+  "value": 1.37289338685564,
   "source": "RevDCF!B12"
  },
  {
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：模型：情境 B 評價日每股價值（美元）",
-  "value": 45.3356405886254,
+  "value": 50.9195874927468,
   "source": "RevDCF!B13"
  },
  {
@@ -2110,42 +2138,42 @@
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：與 FY2028 起營業利益無關的 EV（US$M）",
-  "value": 7673.81473157735,
+  "value": 7793.11053707068,
   "source": "RevDCF!B25"
  },
  {
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：模型：基準的等效營業利益率（FY2028–FY2032，以同一係數加權）",
-  "value": 0.158571313823918,
+  "value": 0.1820901082169,
   "source": "RevDCF!B26"
  },
  {
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率（GAAP，SBC 費用化）",
-  "value": 0.262058291723306,
+  "value": 0.261582417449292,
   "source": "RevDCF!B27"
  },
  {
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：FY2028–FY2032 營業利益 × 貢獻係數合計（US$M；調整一倍所改變的 EV）",
-  "value": 39751.8707015046,
+  "value": 45647.7420998035,
   "source": "RevDCF!B31"
  },
  {
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收倍數（模型＝1）",
-  "value": 1.65262105360559,
+  "value": 1.43655479153048,
   "source": "RevDCF!B32"
  },
  {
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2028 營收（US$M）",
-  "value": 36471.2048206896,
+  "value": 31702.902443209,
   "source": "RevDCF!B33"
  },
  {
@@ -2159,7 +2187,7 @@
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2028 營收年增率",
-  "value": 0.915602950304316,
+  "value": 0.665154023619469,
   "source": "RevDCF!B35"
  },
  {
@@ -2173,7 +2201,7 @@
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 WACC",
-  "value": 0.0617448245160131,
+  "value": 0.0697753033872732,
   "source": "RevDCF!B80"
  },
  {
@@ -2194,7 +2222,7 @@
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：核對：隱含 WACC 下的評價日每股價值 − 支持現價所需值（美元；在區間內有解時應接近 0）",
-  "value": -2.22513563130633e-10,
+  "value": 5.19833065482089e-11,
   "source": "RevDCF!B83"
  },
  {
@@ -2215,7 +2243,7 @@
   "page": "ServiceNow",
   "fig": "表4",
   "label": "RevDCF：加權（DCF 不變）：支持現價所需的 Comparable 每股價值（情境加權；美元）",
-  "value": 104.884462909765,
+  "value": 98.5193167694325,
   "source": "RevDCF!B90"
  },
  {
@@ -2306,28 +2334,28 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.736580985003997,
+  "value": 0.737595376726038,
   "source": "PL!G54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.739593854423985,
+  "value": 0.741203841176978,
   "source": "PL!H54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.741832016505107,
+  "value": 0.743916778752891,
   "source": "PL!I54"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.743956798850746,
+  "value": 0.746419815197171,
   "source": "PL!J54"
  },
  {
@@ -2362,28 +2390,28 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 2262.64274230832,
+  "value": 2424.28208362713,
   "source": "PL!G56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 2855.86623104898,
+  "value": 3153.23536928662,
   "source": "PL!H56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 3458.67707595415,
+  "value": 3899.67969621656,
   "source": "PL!I56"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 4108.34246661094,
+  "value": 4697.55722251168,
   "source": "PL!J56"
  },
  {
@@ -2418,28 +2446,28 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.118842389056247,
+  "value": 0.127332286788934,
   "source": "PL!G57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.129407972204839,
+  "value": 0.142882670969528,
   "source": "PL!H57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.136842859861678,
+  "value": 0.154291166956538,
   "source": "PL!I57"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.143733195423105,
+  "value": 0.164347280140809,
   "source": "PL!J57"
  },
  {
@@ -2474,28 +2502,28 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 1831.75226250052,
+  "value": 1959.44734214238,
   "source": "PL!G61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 2388.68958885284,
+  "value": 2624.42781239422,
   "source": "PL!H61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 2968.23767319946,
+  "value": 3318.96124059742,
   "source": "PL!I61"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 3600.89407593405,
+  "value": 4070.96909893807,
   "source": "PL!J61"
  },
  {
@@ -2530,28 +2558,28 @@
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2027",
-  "value": 1.75623055206017,
+  "value": 1.87977422357869,
   "source": "PL!G63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2028",
-  "value": 2.29058762586028,
+  "value": 2.52213594654913,
   "source": "PL!H63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2029",
-  "value": 2.84779996304215,
+  "value": 3.19872858769844,
   "source": "PL!I63"
  },
  {
   "page": "ServiceNow",
   "fig": "表5",
   "label": "EPS（GAAP 稀釋，US$） FY2030",
-  "value": 3.4577105363387,
+  "value": 3.93860434481513,
   "source": "PL!J63"
  },
  {
@@ -2663,7 +2691,7 @@
   "page": "ServiceNow",
   "fig": "表8",
   "label": "目標價（US$）：模型加權 vs 賣方平均 模型",
-  "value": 82.2998109590537,
+  "value": 82.5002507237277,
   "source": "Recon!B10"
  },
  {
@@ -2677,14 +2705,14 @@
   "page": "ServiceNow",
   "fig": "表8",
   "label": "目標價（US$）：模型加權 vs 賣方平均 說明",
-  "value": "低於對照 46.9%；StockAnalysis 49 位（2026-11-28 查閱）；只作對照；FY2026／FY2027 共識營收與 EPS 在 Q3 後未找到",
+  "value": "低於對照 46.7%；StockAnalysis 49 位（2026-11-28 查閱）；只作對照；FY2026／FY2027 共識營收與 EPS 在 Q3 後未找到",
   "source": "Recon!E10"
  },
  {
   "page": "ServiceNow",
   "fig": "表8",
   "label": "模型 FY2027 非 GAAP 營業利益率（情境 B）／FY2026 指引 31.5% 模型",
-  "value": 0.315501779527183,
+  "value": 0.320068889691419,
   "source": "Recon!B17"
  },
  {
@@ -2703,23 +2731,37 @@
  },
  {
   "page": "ServiceNow",
+  "fig": "資料狀態",
+  "label": "股票薪酬（PL!L71）",
+  "value": 4875.20522950557,
+  "source": "PL!L71"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "資料狀態",
+  "label": "營收（PL!L46）",
+  "value": 35093.5980701508,
+  "source": "PL!L46"
+ },
+ {
+  "page": "ServiceNow",
   "fig": "命題",
   "label": "DCF 目標價（情境加權）（Val!B6）",
-  "value": 51.2755410902349,
+  "value": 57.6406872305675,
   "source": "Val!B6"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "Comparable 目標價（Val!B7）",
-  "value": 113.324080827873,
+  "value": 107.359814216888,
   "source": "Val!B7"
  },
  {
   "page": "ServiceNow",
   "fig": "重點觀察",
   "label": "rel_mult（In!E71）",
-  "value": 1.8497109333866,
+  "value": 1.75236031664763,
   "source": "In!E71"
  },
  {
@@ -2733,14 +2775,14 @@
   "page": "ServiceNow",
   "fig": "重點觀察",
   "label": "敏感度 rel_mult 低",
-  "value": 70.3642184728829,
+  "value": 73.5467915430492,
   "source": "Sens!D27"
  },
  {
   "page": "ServiceNow",
   "fig": "重點觀察",
   "label": "rel_mult（In!E71）",
-  "value": 1.8497109333866,
+  "value": 1.75236031664763,
   "source": "In!E71"
  },
  {
@@ -2754,28 +2796,42 @@
   "page": "ServiceNow",
   "fig": "重點觀察",
   "label": "敏感度 rel_mult 高",
-  "value": 90.0800798086293,
+  "value": 93.2626528787956,
   "source": "Sens!D28"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "DCF 目標價（情境加權）（Val!B6）",
-  "value": 51.2755410902349,
+  "value": 57.6406872305675,
   "source": "Val!B6"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "Comparable 目標價（Val!B7）",
-  "value": 113.324080827873,
+  "value": 107.359814216888,
   "source": "Val!B7"
  },
  {
   "page": "ServiceNow",
   "fig": "重點觀察",
+  "label": "rm_min（In!E58）",
+  "value": 1.332922318125771,
+  "source": "In!E58"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "重點觀察",
+  "label": "rm_max（In!E59）",
+  "value": 2.103694874851013,
+  "source": "In!E59"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "重點觀察",
   "label": "rel_mult（In!E71）",
-  "value": 1.8497109333866,
+  "value": 1.75236031664763,
   "source": "In!E71"
  },
  {
@@ -2795,15 +2851,29 @@
  {
   "page": "ServiceNow",
   "fig": "重點觀察",
+  "label": "rm_ps（In!E56）",
+  "value": 1.651957242434546,
+  "source": "In!E56"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "重點觀察",
+  "label": "敏感度 rel_mult+ps_only 低",
+  "value": 79.4246117435714,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "重點觀察",
   "label": "敏感度 rel_mult+inc_m+g_up_27+bad 低",
-  "value": 66.258122770661,
-  "source": "Sens!D89"
+  "value": 67.5359868111053,
+  "source": "Sens!D91"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "Comparable 目標價（Val!B7）",
-  "value": 113.324080827873,
+  "value": 107.359814216888,
   "source": "Val!B7"
  },
  {
@@ -2817,28 +2887,35 @@
   "page": "ServiceNow",
   "fig": "重點觀察",
   "label": "營業利益率（GAAP）（PL!J57）",
-  "value": 0.143733195423105,
+  "value": 0.164347280140809,
   "source": "PL!J57"
  },
  {
   "page": "ServiceNow",
   "fig": "命題",
   "label": "DCF 目標價（情境加權）（Val!B6）",
-  "value": 51.2755410902349,
+  "value": 57.6406872305675,
   "source": "Val!B6"
  },
  {
   "page": "ServiceNow",
   "fig": "重點觀察",
   "label": "敏感度 repl_all+zero 高",
-  "value": 86.77014481167,
-  "source": "Sens!D90"
+  "value": 87.2172534954012,
+  "source": "Sens!D92"
  },
  {
   "page": "ServiceNow",
   "fig": "風險",
   "label": "敏感度 sbc_inc 低",
-  "value": 87.2015418037295,
+  "value": 85.9314623150008,
   "source": "Sens!D58"
+ },
+ {
+  "page": "ServiceNow",
+  "fig": "風險",
+  "label": "敏感度 sbc_inc+flat 低",
+  "value": 81.0268104274957,
+  "source": "Sens!D89"
  }
 ]

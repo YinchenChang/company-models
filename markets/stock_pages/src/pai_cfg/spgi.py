@@ -33,7 +33,7 @@ def _thesis(K):
     V = K.V
     return (f"S&P Global 位在垂直軟體與專業資訊次產業，本庫判斷 AI 方向為「分歧」：評等、指數與商品價格這些專有資料，是可以授權給模型商的護城河，還是會被通用代理繞過；最受威脅的是 Market Intelligence（Capital IQ 終端與研究工具）。"
             f"近四季 Ratings＋Indices 占分部調整後營業利益 {_p(sh_ri)}、MI 占 {_p(sh_mi)}（公司揭露數字相加）。模型把 Ratings、Indices 視為不受通用代理替代 [Assumed]；在情境 A 到 C 的替代率下，FY2032 MI＋Energy 的替代侵蝕占合併營收 {_p(eA, 1)}–{_p(eC, 1)}。"
-            f"所以評等不是由 AI 決定，而是由估值方法決定。現價 P/S 為同業中位的 {ps:.2f} 倍，接近歷史相對值 {rm:.2f}，同業比較因此略高於現價（{V['up_cmp']}）。"
+            f"所以評等不是由 AI 決定，而是由估值方法決定。現價 P/S 為同業中位的 {ps:.2f} 倍，{'略高於' if ps > rm else '略低於'}歷史相對值 {rm:.2f}，等於市場沒有給 MI 的替代風險折價。同業比較用歷史相對值乘上未來一年的營收，結果是現價的 {V['up_cmp']}。"
             f"現金流折現為 {V['up_dcf']}：終值採新投資報酬率等於資金成本，等於假設 FY2032 之後的成長不再創造價值，對資產輕、報酬率高的公司明顯偏低，單獨看沒有參考價值；"
             f"終值改用最後預測年度現金流延續時，加權目標價為 {_tr(K, alt)}。"
             f"兩法各半，目標價 {V['tp']} 美元、上檔 {V['up']}，評等{V['rate']}。"
@@ -49,8 +49,8 @@ def _why(K):
     g27 = s.N("理由", "FY2027E 營收年增率（情境 B）", "PL", f"F{s.find('PL', '營收年增率')}")
     sh32 = _n(K, "理由", "Val", "Ratings＋Indices 占分部調整後營業利益：FY2032E", "D", "Ratings＋Indices 占分部調整後營業利益 FY2032E（情境 B）")
     return (f"情境 B FY2026E 營收 {rev:,.0f} 百萬美元（年增 {_p(g, 1)}，公司指引 7.4%–8.4%），FY2027E 年增 {_p(g27, 1)}；Ratings＋Indices 的利潤占比到 FY2032E 約 {_p(sh32)}。"
-            "營運穩、AI 侵蝕小。"
-            f"目標價是一低一高兩個方法的平均：單看同業比較是{K.rating(K.U(cp))}，單看現金流折現是{K.rating(K.U(dc))}。")
+            "AI 侵蝕小。"
+            f"單看同業比較是{K.rating(K.U(cp))}，單看現金流折現是{K.rating(K.U(dc))}。")
 
 
 def _sens_tp(K, key, side, label):
@@ -74,7 +74,7 @@ def _pend_rm(K):
     rm = K.s.N("待判斷", "相對倍數 rel_mult（歷史 PS 讀數）", "In", f"E{K.s.find('In', 'cm_adj')}")
     hf = K.s.N("待判斷", "相對倍數只取半年點的中位", "In", f"E{K.s.find('In', 'rel_half')}")
     hi = K.s.N("待判斷", "相對倍數敏感度高端（歷史 PS 序列最大值）", "In", f"F{K.s.find('In', 'cm_adj')}")
-    return (f"相對倍數讀數 {rm:.3f} 只有 PS（PSG 有效點不足）。歷史序列的失真點：2022-03（{hi:.3f}，即敏感度高端）受 IHS Markit 併購完成時點影響偏高；"
+    return (f"相對倍數讀數 {rm:.3f} 只用 PS；PSG 剔除併購季後有效點不足 12。S&P Global 與同業 Verisk 有多季歷史營收被資料商少算一季，2026-12-24 已依 SEC 申報更正，更正前讀數是 1.09。剩下的失真點：2022-03（{hi:.3f}，即敏感度高端）受 IHS Markit 併購完成時點影響偏高；"
             f"另外 LSEG 只有半年資料，3 月與 9 月底的同業家數不一致；規格沒有訂處理方式，只取半年點的中位 {hf:.2f} 放在敏感度對照，未採用。")
 
 
@@ -84,7 +84,14 @@ def _rate_note(K):
     dc = _n(K, "投資建議", "Val", "DCF 目標價", "B", "DCF 目標價")
     w = (cp - K.px2 * 0.75) / (cp - dc)
     return (f"撐住中立的是相對倍數 {cm:.2f}（由歷史股價算出，不是公司數字）與兩法各半的權重（規格設定）：以最新收盤計，相對倍數低於約 {_flip(K, '投資建議', -0.25, cm):.2f}，"
-            f"或現金流折現的權重高於約 {w * 100:.0f}%，就轉為放空。" + "現金流折現 {up_dcf}、同業比較 {up_cmp}，方向相反。{nsens} 項敏感度有 {nfl} 項改變評等。".format(**K.V))
+            f"或現金流折現的權重高於約 {w * 100:.0f}%，就轉為放空。" + f"相對倍數若也算進成長率，目標價是 {_tr(K, _sens_tp(K, 'cm_adj', '含PSG', '相對倍數含 PSG、不剔除併購季的加權目標價（Sens）'))}；剔除 IHS Markit 併購造成的成長後是 {_tr(K, _sens_tp(K, 'cm_adj', '含PSG剔併購', '相對倍數含 PSG、剔除併購季的加權目標價（Sens）'))}，但資料點不足，所以模型不用。"
+            + "現金流折現 {up_dcf}、同業比較 {up_cmp}，方向相反。{nsens} 項敏感度有 {nfl} 項改變評等。".format(**K.V))
+
+
+def _lede2(K):
+    v = _sens_tp(K, "cm_adj", "含PSG", "相對倍數含 PSG、不剔除併購季的加權目標價（Sens）")
+    r = K.rating(K.U(v))
+    return f"相對倍數換一種算法，也把含併購的成長率算進來，評等就會是{r}（{K.F(v)} 美元）。" if r != K.V["rate"] else ""
 
 
 C = dict(
@@ -96,14 +103,14 @@ C = dict(
     un='美元',
     mu="百萬美元",
     gaap="US GAAP（持續經營口徑；Mobility 已於 2026-07-01 分拆）",
-    lede=lambda K: "評等與指數兩個寡占業務占六成以上利潤，AI 對 Market Intelligence 的侵蝕在模型裡只動幾個百分點；兩法落差來自估值口徑，平均後評等為{rate}。".format(**K.V),
+    lede=lambda K: "評等與指數兩個寡占業務占六成以上利潤，AI 對 Market Intelligence 的侵蝕在模型裡只動幾個百分點；兩法落差來自估值口徑，平均後評等為{rate}，把握低。".format(**K.V) + _lede2(K),
     thesis=_thesis,
     core="兩個寡占業務（Ratings、Indices）的利潤占比，對上 MI 被通用代理侵蝕多少？",
     rate_note=_rate_note,
     why=_why,
     evid="Q3 2026 財報（2026-10-27，公司公告）：營收 3,678 百萬美元、年增 7%；前九個月有機成長 Ratings 10%、Indices 18%、Energy 5%、MI 7%。同日宣布 Capital IQ 策略檢討。管理層稱 AI 產品對 MI 成長貢獻約 0.5 個百分點、API 呼叫量年增逾 4,000%（Interested-party）。",
-    risk="風險在兩側。向下：同業倍數若向 FactSet、LSEG 這類終端公司靠攏（只用這兩家時轉為放空），或 DCF 權重加大，評等就轉放空。向上：終值改用最後預測年度現金流延續，現金流折現大幅上修（見圖 1b）。",
-    watch="Q4 2026 財報與 2027 年指引（約 2027-02）：MI 有機成長是否連兩季低於 5%、Capital IQ 策略檢討的結果、Ratings 發行量。發行量轉弱或 MI 連兩季低於 5%，歷史溢價難以維持，評等往下修；兩者都守住則相反。",
+    risk="風險在兩側。向下：同業倍數若向 FactSet、LSEG 這類終端公司靠攏，評等就轉放空。向上：終值改用最後預測年度現金流延續，現金流折現大幅上修（見圖 1b）。",
+    watch="Q4 2026 財報與 2027 年指引（約 2027-02）：MI 有機成長是否連兩季低於 5%、Capital IQ 策略檢討的結果、Ratings 發行量。任一轉弱，現在的相對估值難以維持，評等往下修。",
     pend=["公司未揭露 AI 產品營收、占 ACV 比例、token 量與推論成本；客戶指數、年費溢價、暴露係數與 token 量為本模型自建（Assumed）。",
           _pend_tv,
           _pend_rm,

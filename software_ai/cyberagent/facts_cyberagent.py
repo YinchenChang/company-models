@@ -63,6 +63,12 @@ for y, pbt, tax, nci, nio, src in (("FY2024", 31213, 10837, 4398, 15977, U_Y25 +
     add("所得稅", tax, MJ, FY[y], JG, src, "Verified")
     add("非控制權益淨利", nci, MJ, FY[y], JG, src, "Verified")
     add("歸屬母公司淨利", nio, MJ, FY[y], JG, src, "Verified")
+# ---- 子公司 Cygames（少數股權主要在這裡；2026-12-24 補）----
+_CY = "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf 有價證券報告書 FY2025「関係会社の状況」（2026-12-24 讀取）"
+add("Cygames：母公司表決權比例", 64.5, "%", "2025-09-30", JG, _CY, "Verified")
+add("Cygames：淨資產", 219861, MJ, "2025-09-30", JG + "；單體", _CY, "Verified")
+add("Cygames：總資產", 258991, MJ, "2025-09-30", JG + "；單體", _CY, "Verified")
+add("Cygames：淨利", 21782, MJ, FY["FY2025"], JG + "；單體", _CY, "Verified")
 add("經常利益", 78884, MJ, FY["FY2026"], JG, U_TAN, "Verified")
 add("基本 EPS", 31.56, "日圓", FY["FY2024"], JG, U_SA + "income-statement", "Verified")
 add("基本 EPS", 62.52, "日圓", FY["FY2025"], JG, U_TAN, "Verified")

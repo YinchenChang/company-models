@@ -1640,44 +1640,58 @@
  {
   "page": "TCS",
   "fig": "圖1",
+  "label": "敏感度：對同業溢價用近 8 季中位，且自動化工時省下的成本比例取低值",
+  "value": 1865.36967715684,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "TCS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：對同業溢價用近 8 季中位，且自動化工時省下的成本比例取低值",
+  "value": -0.14590359705522,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "TCS",
+  "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
   "value": 1974.8276763429,
-  "source": "Sens!D90"
+  "source": "Sens!D91"
  },
  {
   "page": "TCS",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
   "value": -0.0957860870928849,
-  "source": "Sens!E90"
+  "source": "Sens!E91"
  },
  {
   "page": "TCS",
   "fig": "圖1",
   "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
   "value": 2258.33033043055,
-  "source": "Sens!D91"
+  "source": "Sens!D92"
  },
  {
   "page": "TCS",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
   "value": 0.0340212106490956,
-  "source": "Sens!E91"
+  "source": "Sens!E92"
  },
  {
   "page": "TCS",
   "fig": "圖1",
   "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
   "value": 2145.58070404438,
-  "source": "Sens!D92"
+  "source": "Sens!D93"
  },
  {
   "page": "TCS",
   "fig": "圖3",
   "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
   "value": -0.0176034359338664,
-  "source": "Sens!E92"
+  "source": "Sens!E93"
  },
  {
   "page": "TCS",

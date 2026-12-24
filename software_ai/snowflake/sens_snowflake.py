@@ -111,9 +111,9 @@ cases.append(("sbc_v", "高", {"sbc_a": qv("sbca"), "sbc_v_A": 0.05, "sbc_v_B": 
 cases.append(("sbc_v", "低", {"sbc_a": 1500.0, "sbc_v_A": 0.015, "sbc_v_B": 0.0285, "sbc_v_C": 0.08}, "sbc_a＝1500、sbc_v A／B／C＝0.015／0.0285／0.08", "股票薪酬照公司 GAAP 獲利目標的方向壓低（FY2028 金額約與 Q3 年化持平）"))
 cases.append(("sbc_conv", "低", {"sbc_conv": 0, "ext_cx": 0}, "sbc_conv＝0 且 ext_cx＝0", "只加延伸期（股票薪酬不收斂、資本支出維持 FY2032 比率）"))
 Vv = wbv["Val"]; RMr = rm["RM"]
-for k_, nm_ in (("ps", "ps_only：只用 PS 讀數"), ("psg", "psg_only：只用 PSG 讀數")):
+for k_, nm_ in (("ps", "ps_only：只用 PS 讀數"), ("psg", "psg_only：只用未來 12 個月 PSG 讀數"), ("ttm", "成長比改用過去四季（前一輪做法）")):
     v_ = Vv.cell(RMr[k_], 2).value
-    cases.append(("rel_mult", "高" if v_ > val("rel_mult") else "低", {"rel_mult": v_}, f"rel_mult＝{v_:.3f}（共用庫 {nm_}；基準 {val('rel_mult'):.3f}）", f"相對倍數 {nm_}（共用庫 relmult_hist）"))
+    cases.append(("rel_mult", "高" if v_ > val("rel_mult") else "低", {"rel_mult": v_}, f"rel_mult＝{v_:.3f}（{nm_}；基準 {val('rel_mult'):.3f}）", f"相對倍數 {nm_}"))
 v_db = Vv.cell(rm["VR"]["cu_db"], 2).value
 cases.append(("peer_ps", "高", {"peer_ps": v_db}, f"peer_ps＝{v_db:.3f}（資料庫最近一季中位；基準 {val('peer_ps'):.3f}）", "同業 P/S＝資料庫最近一季中位（v0.2 舊值；對照）"))
 groups = defaultdict(list)

@@ -107,7 +107,18 @@ else:
         add(f"cv{_t}_cap", f"可轉債 {_t} 組 capped call 上限價（無此組）", "US$/股", None, 820.30, None, D0, Q2Q)
 _NP = len(PPG["peers"])
 add("peer_ps", "同業中位 P/S（主腿；現價日市值÷TTM 營收；Val 頁表）", "倍", None, "=Val!$B$@@PSMED@@", None, DE, "讀 software_ai/data/relmult_hist/out/" + _pp + "（價格日 " + PPJ["as_of"] + "；Derived）：" + str(_NP) + " 家同業" + ("（CRWD 缺值已排除）" if PPG.get("missing") else "全部有值") + "；逾期者：" + ("、".join(PPG["stale"]) if PPG["stale"] else "無") + "；Sens 對照案＝資料庫最近一季（" + PPG["db_last_quarter"]["q"] + "）中位 " + str(PPG["db_last_quarter"]["median"]))
-add("rel_mult", "相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PSG 兩讀數幾何平均）", "倍", "=Val!$B$@@RELLO@@", "=Val!$B$@@RELM@@", "=Val!$B$@@RELHI@@", DE, "讀 software_ai/data/relmult_hist/out/snowflake.json（" + RMJ["generated"] + " 產生，" + RMJ["method_version"][:2] + "）：base_source＝" + RMJ["base_source"] + "；低／高＝sens.low／sens.high（近 20 個財季 PS 與 PSG 相對值的區間）；Comparable 倍數為前瞻 P/S，與庫內 TTM P/S 相對值同為 P/S 口徑，直接套用")
+add("rel_mult", "相對倍數 rel_mult（本公司 P/S 相對同業中位數；PS 讀數與未來 12 個月 PSG 讀數的幾何平均，夾在近 20 季範圍）", "倍", "=Val!$B$@@RELLO@@", "=Val!$B$@@RELM@@", "=Val!$B$@@RELHI@@", DE, "讀 software_ai/data/relmult_hist/out/snowflake.json（" + RMJ["generated"] + " 產生，" + RMJ["method_version"][:2] + "）的 PS 讀數與 PSG 歷史中位；成長比改用未來 12 個月（g_ntm ÷ pg_med）；低／高＝sens.low／sens.high（近 20 個財季 PS 與 PSG 相對值的區間）；主腿為同業現價 P/S（TTM 營收），與庫內相對值同口徑")
+# 2026-12-24 第二輪：成長比兩邊改用未來 12 個月（規格第 5 節第 4 條）
+add("pg_ddog", "同業未來 12 個月營收年增：Datadog 2027E（曆年）", "比例", None, 0.23, None, DE, "賣方共識：https://tikr.com/blog/datadog-sinks-13-as-flat-q4-revenue-outlook-overshadows-earnings-beat（2026-11-09，Q3 財報後；二手整理）；Yahoo 2026-10-24 為 22.64%；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_mdb", "同業未來 12 個月營收年增：MongoDB FY2028E（2028-01 止）", "比例", None, 0.1985, None, DE, "賣方共識：https://finance.yahoo.com/quote/MDB/analysis（頁面 2026-12-01 收盤）：3.63B 對 3.03B，36 位；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_net", "同業未來 12 個月營收年增：Cloudflare 2027E（曆年）", "比例", None, 0.2871, None, DE, "賣方共識：https://finance.yahoo.com/quote/NET/analysis（頁面 2026-10-20，財報前）；高於中位很多，更新不影響中位；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_crwd", "同業未來 12 個月營收年增：CrowdStrike FY2028E（2028-01 止）", "比例", None, 0.2282, None, DE, "賣方共識：https://finance.yahoo.com/quote/CRWD/analysis（頁面 2026-11-01，財報前）：7.38B 對 6.01B，50 位；目前就是中位；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_now", "同業未來 12 個月營收年增：ServiceNow 2027E（曆年）", "比例", None, 0.1869, None, DE, "賣方共識：https://ca.finance.yahoo.com/quote/NOW/analysis（頁面 2026-12-06）：19.26B 對 16.23B，46 位（與 Workday、SAP 模型同值）；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_pltr", "同業未來 12 個月營收年增：Palantir 2027E（曆年）", "比例", None, 0.5037, None, DE, "賣方共識：https://finance.yahoo.com/quote/PLTR/analysis（頁面 2026-10-24，財報前）；高於中位很多，更新不影響中位；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_estc", "同業未來 12 個月營收年增：Elastic FY2028E（2028-04 止）", "比例", None, 0.1463, None, DE, "賣方共識：https://finance.yahoo.com/quote/ESTC/analysis（頁面 2026-12-24）：28 位；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_zs", "同業未來 12 個月營收年增：Zscaler FY2027E 與 FY2028E 平均（7 月底年度；併購標的，只供「放回」對照）", "比例", None, 0.1709, None, DE, "賣方共識：https://finance.yahoo.com/quote/ZS/analysis（頁面 2026-12-01）：17.67% 與 16.50%；賣方預估整理值，賣方有評等與投行業務關係")
+add("pg_med", "同業中位：未來 12 個月營收年增（七家）", "比例", None, "=MEDIAN(pg_ddog,pg_mdb,pg_net,pg_crwd,pg_now,pg_pltr,pg_estc)", None, DE, "上列七家中位（不含 Zscaler）；成長比的分母")
+add("g_ntm", "Snowflake 未來 12 個月營收年增（本模型情境 B）", "比例", None, "=((DATE(2027,1,31)-px_date)*PL!F7+(365-DATE(2027,1,31)+px_date)*PL!G7)/365", None, DE, "PL 頁標準損益表（情境 B）營收年增 × 現價日後 12 個月落在兩個年度的日數；與 DCF 用同一條營收路徑。未找到財報後的 Snowflake 賣方共識，FY2028 核心用量年增是 Assumed，所以這一邊的把握較低")
 add("opx_a", "非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）", "US$M", 500, "=Q!$B$@@OPXA@@", 1000, DE, "Q 頁迴歸（FY2022–FY2027 實績）：最近三點（FY2025、FY2026、LTM 至 " + ("Q3" if F_PL else "Q2") + " FY27）的截距，原則 G3 第 1 條；「全期持平」（固定 0、變動＝最近四季營業費用率）為 Sens 下緣案例")
 add("opx_v", "非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）", "比例", 0.40, "=Q!$B$@@OPXV@@", "=Q!$B$@@OPXV6@@", DE, "Q 頁迴歸：最近三點斜率；低案 0.40 較強規模經濟（假設）；高案＝六點全樣本斜率（Q 頁 opxv6；較弱的規模經濟）")
 add("sbc_a", "股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）", "US$M", 800, "=Q!$B$@@SBCA@@", 1500, DE, "Q 頁：最近兩點（FY2026 與最近四季）推得，使最近四季等於實績 1,669；v0.5 由三點迴歸截距改來，理由見 sbc_v；「全期持平」（占營收比固定為最近四季）為 Sens 下緣案例")
@@ -604,6 +615,7 @@ for y, c in YC.items():
     P[f"{c}{STR['淨利年增率']}"] = f"={c}{STR['稅後淨利']}/{p}{STR['稅後淨利']}-1" if y != "FY2024" else "未找到"
 P[f"A{STR['淨利年增率']+1}"] = "非 GAAP 稅前、稅額與其他收入的歷史值為推算（公司未揭露；見 Q 頁）。FY2024 營收年增率分母為 FY2023 營收 2,065.659（10-K FY2024 損益表）。GAAP 參考列見下。"
 # GAAP 參考列
+assert STR["營收年增率"] == 7, "In 頁 g_ntm 引用 PL 第 7 列"
 GR0 = STR["淨利年增率"] + 3
 P.cell(GR0 - 1, 1, "參考：GAAP 與股票薪酬（GAAP 預測為近似，不進估值）").font = BOLD
 P.cell(GR0, 1, "GAAP 營業利益（損失）"); P.cell(GR0 + 1, 1, "股票薪酬"); P.cell(GR0 + 2, 1, "GAAP 營業利益率"); P.cell(GR0 + 3, 1, "公司口徑自由現金流（FY2027E 起為模型值）"); P.cell(GR0 + 4, 1, "公司口徑自由現金流率")
@@ -762,7 +774,7 @@ for s_ in "ABC":
 # ---------------------------------------------------------------- Val 頁
 V = SH["Val"]
 VR = {}
-vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_use", "gate_res", "rec", "tp_ref", "alt_h", "alt_cur", "alt_one", "alt_ps", "alt_zs", "alt_lo", "alt_hi", "alt_dil", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
+vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_use", "gate_res", "rec", "tp_ref", "alt_h", "alt_cur", "alt_one", "alt_ps", "alt_zs", "alt_lo", "alt_hi", "alt_ttm", "alt_dil", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
          "sp2", "ndh", "cashx", "ndebt", "netcash", "sh", "dps", "sp3", "sumh", "pvx", "pvext", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ntm", "mult", "eqc", "comp12", "sp5", "scenh", "wa", "wb", "wc", "chk_w", "dec_h", "dec_gap", "dec_sbc", "dec_res", "rerate",
          "sp6", "peerh", "pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "pe7", "pe8", "pe_med", "pe_n", "pe_own", "pe_pe", "cu_h", "cu1", "cu2", "cu3", "cu4", "cu5", "cu6", "cu7", "cu8", "cu_med", "cu_own", "cu_db", "cu_pe", "fwd_h", "fwd_ntm", "fwd_cmp", "rmx"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
@@ -806,15 +818,21 @@ def _peer_alts():
     ps["ZS"] = json.load(open(os.path.join(HERE, "../data/relmult_hist/out", _pp.replace("snowflake", "zscaler")), encoding="utf-8"))["companies"]["zscaler"]["own_ps"]
     res = rm.analyse("snowflake_alt", "SNOW", {"all": base, "ZS": base + ["ZS"], **{"x" + k: [q for q in base if q != k] for k in base}})[0]["groups"]
     if abs(res["all"]["geo_base"] - RMJ["geo_base"]) > 1e-9: raise SystemExit("共用庫重算的七家係數與 out/snowflake.json 不同")
-    f = lambda k, q: (statistics.median([ps[x] for x in q]), min(max(res[k]["geo_base"], res[k]["ps_stats"]["min"]), res[k]["ps_stats"]["max"]))
-    loo = sorted(((k,) + f("x" + k, [q for q in base if q != k]) for k in base), key=lambda x: x[1] * x[2])
+    # 每種組合：同業中位倍數；相對倍數公式＝√(PS 讀數 × PSG 歷史中位 × g_ntm ÷ 該組合的同業未來年增中位)，夾在該組合的近 20 季範圍
+    gv = {k_[3:].upper(): row_[4] for row_ in INP for k_ in [row_[0]] if k_.startswith("pg_") and k_ != "pg_med"}
+    def f(k, q):
+        s_, a_ = res[k]["sens"], res[k]["ps_stats"]; m_ = statistics.median([ps[x] for x in q]); g_ = statistics.median([gv[x] for x in q])
+        cf = f"MIN({a_['max']!r},MAX({a_['min']!r},SQRT({s_['ps_only']!r}*{res[k]['psg_stats']['median']!r}*g_ntm/MEDIAN({','.join('pg_' + x.lower() for x in q)}))))"
+        return m_, cf, m_ * (s_["ps_only"] * res[k]["psg_stats"]["median"] / g_) ** 0.5
+    loo = sorted(((k,) + f("x" + k, [q for q in base if q != k]) for k in base), key=lambda x: x[3])
     return f("ZS", base + ["ZS"]), loo[0], loo[-1]
 _AZ, _ALO, _AHI = _peer_alts()
 _c0 = f"B{VR['comp_tp']}/{I('rel_mult')}/{I('peer_ps')}"
 alt_row("alt_ps", "對照：相對倍數只用 P/S 讀數（不與 PSG 平均）", f"B{VR['comp_tp']}/{I('rel_mult')}*{RMJ['sens']['ps_only']!r}")
-alt_row("alt_zs", f"對照：放回 Zscaler（併購標的，股價含收購溢價；中位 {_AZ[0]:.2f} 倍 × {_AZ[1]:.2f}）", f"{_c0}*{_AZ[0]!r}*{_AZ[1]!r}")
-alt_row("alt_lo", f"對照：七家再拿掉一家，結果最低（拿掉 {_ALO[0]}；中位 {_ALO[1]:.2f} 倍 × {_ALO[2]:.2f}）", f"{_c0}*{_ALO[1]!r}*{_ALO[2]!r}")
-alt_row("alt_hi", f"對照：七家再拿掉一家，結果最高（拿掉 {_AHI[0]}；中位 {_AHI[1]:.2f} 倍 × {_AHI[2]:.2f}）", f"{_c0}*{_AHI[1]!r}*{_AHI[2]!r}")
+alt_row("alt_zs", f"對照：放回 Zscaler（併購標的，股價含收購溢價；中位 {_AZ[0]:.2f} 倍，相對倍數照八家重算）", f"{_c0}*{_AZ[0]!r}*{_AZ[1]}")
+alt_row("alt_lo", f"對照：七家再拿掉一家，結果最低（拿掉 {_ALO[0]}；中位 {_ALO[1]:.2f} 倍，相對倍數重算）", f"{_c0}*{_ALO[1]!r}*{_ALO[2]}")
+alt_row("alt_hi", f"對照：七家再拿掉一家，結果最高（拿掉 {_AHI[0]}；中位 {_AHI[1]:.2f} 倍，相對倍數重算）", f"{_c0}*{_AHI[1]!r}*{_AHI[2]}")
+alt_row("alt_ttm", "對照：成長比改用過去四季（前一輪做法）", f"B{VR['comp_tp']}/{I('rel_mult')}*{min(max(RMJ['geo_base'], RMJ['groups']['all']['ps_stats']['min']), RMJ['groups']['all']['ps_stats']['max'])!r}")
 alt_row("alt_dil", "對照：同業法除以稀釋股數（前版做法）", f"B{VR['comp_tp']}*{I('sh_out')}*(1+{I('sh_net')})/B{VR['sh']}")
 V.cell(VR["wh"], 1, "折現率（DCF）").font = BOLD
 vrow("ke", "股權成本 ke（rf＋β×(ERP＋CRP)；β＝Blume 調整；DCF 摘要區，見下）", "=ke")
@@ -883,17 +901,18 @@ vrow("fwd_cmp", "對照：前瞻 P/S 口徑 Comparable 情境目標價（US$）"
 # ---- rel_mult：讀共用庫 JSON（工作單 G5 第 1 條；Derived）
 RM0 = VR["rmx"] + 1
 V.cell(RM0, 1, "相對倍數 rel_mult：讀 software_ai/data/relmult_hist/out/snowflake.json（七家同業，不含 Zscaler；近 20 個財季 PS 相對值與 PSG 相對值；Derived）").font = BOLD
-RMROWS = [("ps", "PS 讀數（相對值 20 季中位）", RMG["ps_reading"]), ("psg", "PSG 讀數（PS÷成長；相對值 16 季中位）", RMG["psg_reading"]),
-          ("geo", "geo_base＝兩讀數幾何平均（未夾住）", None), ("psmin", "近 20 季相對 P/S 最低", RMG["ps_stats"]["min"]), ("psmax", "近 20 季相對 P/S 最高", RMG["ps_stats"]["max"]), ("use", "採用值＝geo_base 限制在近 20 季最低到最高之間（＝rel_mult 基準）", None), ("low", "sens.low", RMG["sens"]["low"]), ("high", "sens.high", RMG["sens"]["high"]),
-          ("div", "兩讀數差距 divergence（> 30% 時須說明成長比）", RMG["divergence"]), ("gr", "成長比（SNOW TTM 營收年增 ÷ 同業中位；" + RMG["growth_ratio"]["basis"] + "）", RMG["growth_ratio"]["value"])]
+RMROWS = [("ps", "PS 讀數（相對值 20 季中位）", RMG["ps_reading"]), ("psg", "PSG 讀數（PSG 相對值 16 季中位 × 未來 12 個月成長比）", None), ("psgm", "PSG 相對值 16 季中位（未乘成長比）", RMG["psg_stats"]["median"]),
+          ("geo", "兩讀數幾何平均（未夾住）", None), ("psmin", "近 20 季相對 P/S 最低", RMG["ps_stats"]["min"]), ("psmax", "近 20 季相對 P/S 最高", RMG["ps_stats"]["max"]), ("use", "採用值＝兩讀數幾何平均，限制在近 20 季最低到最高之間（＝rel_mult 基準）", None), ("low", "sens.low", RMG["sens"]["low"]), ("high", "sens.high", RMG["sens"]["high"]),
+          ("div", "兩讀數差距 divergence（> 30% 時須說明成長比）", None), ("gr", "成長比（未來 12 個月：SNOW 本模型情境 B ÷ 同業中位賣方共識）", None), ("grt", "對照：成長比（過去四季；" + RMG["growth_ratio"]["quarter"] + "）", RMG["growth_ratio"]["value"]), ("ttm", "對照：過去四季成長比的兩讀數幾何平均（geo_base；前一輪基準）", RMG["geo_base"])]
 RMX = {}
 for i_, (k_, lab_, v_) in enumerate(RMROWS):
     rw = RM0 + 1 + i_; RMX[k_] = rw
     V.cell(rw, 1, lab_)
     if v_ is not None: V.cell(rw, 2, v_).font = BLUE
 V[f"B{RMX['geo']}"] = f"=SQRT(B{RMX['ps']}*B{RMX['psg']})"
-V.cell(RMX["geo"], 3, "Derived；與 JSON geo_base 核對差（應為 0）："); V[f"D{RMX['geo']}"] = f"=ROUND(B{RMX['geo']}-{RMG['geo_base']!r},6)"
-V.cell(RMX["div"], 3, "未超過 30%" if not RMG["divergence_gt_30pct"] else "超過 30%：兩讀數差距來自成長比（見 README）")
+V[f"B{RMX['gr']}"] = "=g_ntm/pg_med"; V[f"B{RMX['psg']}"] = f"=B{RMX['psgm']}*B{RMX['gr']}"; V[f"B{RMX['div']}"] = f"=ABS(B{RMX['ps']}-B{RMX['psg']})/B{RMX['ps']}"
+V.cell(RMX["ttm"], 3, "Derived；用本頁讀數重算後與 JSON 的差（應為 0）："); V[f"D{RMX['ttm']}"] = f"=ROUND(SQRT(B{RMX['ps']}*B{RMX['psgm']}*B{RMX['grt']})-B{RMX['ttm']},6)"
+V[f"C{RMX['div']}"] = f'=IF(B{RMX["div"]}>0.3,"超過 30%：兩讀數差距來自成長比","未超過 30%")'
 RMR = RM0 + 1 + len(RMROWS)
 V[f"B{RMX['use']}"] = f"=MIN(MAX(B{RMX['geo']},B{RMX['psmin']}),B{RMX['psmax']})"   # 規格第 5 節第 3 點
 RELM_ROW = RMX["use"]
@@ -933,6 +952,8 @@ for si, s_ in enumerate("ABC"):
     V[f"{col}{VR['eqc']}"] = f"={col}{VR['ntm']}*{col}{VR['mult']}"
     V[f"{col}{VR['comp12']}"] = f"={col}{VR['eqc']}/({I('sh_out')}*(1+{I('sh_net')}))"   # v0.5：目標時點基本股數（規格第 5 節第 1 點）
 wb.defined_names["px"] = DefinedName("px", attr_text=f"In!$E${IR['px']}")
+for _k in IR:   # 未來 12 個月成長比用到的輸入以名稱引用
+    if _k.startswith("pg_") or _k in ("g_ntm", "px_date"): wb.defined_names[_k] = DefinedName(_k, attr_text=f"In!$E${IR[_k]}")
 
 for _row in SH['In'].iter_rows():
     for _c in _row:

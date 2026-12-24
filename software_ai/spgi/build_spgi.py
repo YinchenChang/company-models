@@ -139,21 +139,29 @@ add("tax", "稅率（用於 NOPAT）", "比例", 0.21, 0.225, 0.24, IP, "公司 
 add("wacc_adj", "WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨之平移）", "比例", -0.01, 0.0, 0.01, AS, "DCF 標準規格 v1.1.4 第 4 節：WACC ±1 點敏感度；基準 0")
 add("tv_alt", "終值方法開關：0＝NOPAT×(1+g)×(1−g/RONIC)（基準）；1＝最後預測年度 FCFF×(1+g)（替代法；Sens 用）", "0／1", 0, 0, 1, AS, "DCF 標準規格 v1.1.4 第 4 節替代法；替代法不假設再投資率，只作對照")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
-add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）", "倍", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], DE,
-    "讀 software_ai/data/relmult_hist/out/spgi.json（方法 %s；產生日 %s）：geo_base＝%.4f（%s）；PS 有效點 %d、PSG 有效點 %d＜12（PSG 讀數 %.3f 只作參考）；sens.low／sens.high＝%.4f／%.4f（PS 序列單季最小與最大）。注意：歷史序列中 SPGI 的 P/S 以含 Mobility 的營收計（資料商口徑），分拆後持續經營營收較低，現行自身 P/S 較歷史口徑高約 12%%（16,290÷14,546），見 Val 頁對照列。序列有兩個失真點：2022-03（1.604，即高端）受 IHS Markit 併購完成時點影響偏高（市值已含合併後股數、TTM 營收仍多為併購前）；2026-09（1.133）的 TTM 營收仍含已分拆的 Mobility，偏低" % (RM_METHOD, _RMJ["generated"], RM["geo_base"], RM["base_source"], RM["valid_points"]["ps"], RM["valid_points"]["psg"], RM["psg_reading_ref_only"], RM["sens"]["low"], RM["sens"]["high"]))
+# 2026-12-24：歷史 P/S 更正後 PSG 有效點由 11 變 15，工具會自動改用兩讀數幾何平均。但 PSG 的分母是營收年增，2022-02-28 併入 IHS Markit
+# 使 2022-12 至 2023-12 五季的年增含併購（12%–38%），規格第 5 節第 4 條要求剔除併購；剔除後剩 10 點，少於 12，只用 PS 讀數。另兩種算法並列（rel_geo、rel_geox）。
+_PSGX = [x["rel"] for x in RM["psg_series"] if x["rel"] is not None and x["q"] >= "2024-03-31"]
+assert len(_PSGX) < 12, "剔除併購季後 PSG 有效點已達 12，須改回兩讀數幾何平均"
+CM = RM["ps_reading"]; CM_LO, CM_HI = RM["ps_stats"]["min"], RM["ps_stats"]["max"]
+_clamp = lambda x: min(max(x, CM_LO), CM_HI)
+add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）", "倍", CM_LO, CM, CM_HI, DE,
+    "讀 software_ai/data/relmult_hist/out/spgi.json（方法 %s）：PS 讀數 %.4f（%d 個有效點）；低／高＝PS 序列單季最小與最大 %.4f／%.4f。PSG 讀數不進基準：併入 IHS Markit（2022-02-28 完成）使 2022-12 至 2023-12 五季的營收年增含併購，依規格第 5 節第 4 條剔除後剩 %d 點，少於 12。S&P Global 6 季與 Verisk 12 季的歷史營收已於 2026-12-24 依 SEC 申報更正（資料商少算一季或缺值），更正前基準為 1.087。2026-09 起為持續經營口徑，之前的營收含已分拆的 Mobility。2022-03（%.3f，即高端）受併購完成時點影響偏高" % (RM_METHOD, CM, RM["valid_points"]["ps"], CM_LO, CM_HI, len(_PSGX), CM_HI))
+add("rel_geo", "相對倍數：PS 與 PSG 兩讀數幾何平均，不剔除併購季（對照；Sens 用）", "倍", None, _clamp(RM["geo_base"]), None, DE, "relmult_hist JSON geo_base %.4f（PSG 歷史中位 %.3f × 過去四季成長比 %.3f）；併購季的 PSG 被壓低，所以係數偏低" % (RM["geo_base"], RM["psg_stats"]["median"], RM["growth_ratio"]["value"]))
+add("rel_geox", "相對倍數：PS 與 PSG 兩讀數幾何平均，剔除併購季（對照；Sens 用）", "倍", None, _clamp((CM * _st.median(_PSGX) * RM["growth_ratio"]["value"]) ** 0.5), None, DE, "PSG 只取 2024-03 起 %d 點，中位 %.3f × 過去四季成長比 %.3f；點數不足 12，只作對照" % (len(_PSGX), _st.median(_PSGX), RM["growth_ratio"]["value"]))
 add("ps_peer", "同業中位 P／S（現價日；Comparable 主腿）", "倍", None, PP["peer_median_ps"], None, DE, "software_ai/data/relmult_hist/out/%s（價格＝%s 收盤；股數與 TTM 營收見 peer_ps.d/%s/spgi.csv；市值÷最新 TTM 營收；同業 %d 家中位數；逾期 %d 家：%s）" % (PPF, PPD, PPDATE, PP["n_peers"], PP["n_stale"], "、".join(PP["stale"]) or "無"))
 add("ps_peer_date", "同業 P／S 價格日（目標日；個別同業逾期見說明）", "日期", None, datetime.date.fromisoformat(PPD), None, DE, "peer_ps JSON as_of；逾期同業 %s（照原則第 15 條標示）" % ("、".join(PP["stale"]) or "無"))
 PSR_ = {r_["代號"]: r_ for r_ in PPCSV}
 _ps = lambda t: float(PSR_[t]["市值（百萬，幣別同左）"]) / float(PSR_[t]["最新 TTM 營收（百萬）"])
 PS_SUB = _st.median(_ps(t) for t in ("MCO", "MSCI", "ICE"))
 PS_SUB2 = _st.median(_ps(t) for t in ("FDS", "LSEG"))
-add("ps_peer_sub", "同業中位 P／S：只用 MCO、MSCI、ICE（評等與指數寡占類；Sens 用）", "倍", None, PS_SUB, None, DE, "MCO、MSCI、ICE 三家 P／S（peer_ps %s 檔）中位數。注意：換同業組後相對倍數 rel_mult（%.3f）未重算，只作方向參考" % (PPDATE, RM["geo_base"]))
+add("ps_peer_sub", "同業中位 P／S：只用 MCO、MSCI、ICE（評等與指數寡占類；Sens 用）", "倍", None, PS_SUB, None, DE, "MCO、MSCI、ICE 三家 P／S（peer_ps %s 檔）中位數。注意：換同業組後相對倍數 rel_mult（%.3f）未重算，只作方向參考" % (PPDATE, CM))
 add("ps_peer_sub2", "同業中位 P／S：只用 FDS、LSEG（金融資料終端與資料平台類，與 Market Intelligence 直接競爭；Sens 用）", "倍", None, PS_SUB2, None, DE, "FDS、LSEG 兩家 P／S（peer_ps %s 檔）中位數；換組後 rel_mult 未重算，只作方向參考；LSEG 為半年報、英鎊" % PPDATE)
 add("ps_peer_db", "同業中位 P／S：資料庫最近一季中位（對照；Sens 用）", "倍", None, PP["db_last_quarter"]["median"], None, DE, "peer_ps JSON db_last_quarter（季末 %s，%d 家）" % (PP["db_last_quarter"]["q"], PP["db_last_quarter"]["n_peers"]))
 _h = [x["rel"] for x in RM["ps_series"] if x["rel"] is not None and x["q"][5:7] in ("06", "12") and x["n_peers"] >= 5]
 REL_H = _st.median(_h)
 add("rel_half", "相對倍數：只取 6 月底與 12 月底的季點（LSEG 只有半年資料；Sens 用）", "倍", None, REL_H, None, DE, "relmult_hist/out/spgi.json 的 ps_series 只取半年點（%d 點）中位數；LSEG 只有半年資料，3 月與 9 月底的同業中位少一家；規格未訂此做法，只作對照" % len(_h))
-add("rel_one", "相對倍數：＝1.00 對照（Sens 用；非量測值）", "倍", None, 1.0, None, AS, "對照案；基準為量測值 %.3f" % RM["geo_base"])
+add("rel_one", "相對倍數：＝1.00 對照（Sens 用；非量測值）", "倍", None, 1.0, None, AS, "對照案；基準為量測值 %.3f" % CM)
 # 分部基期與 Q4 2026 假設
 GQ4 = {"rat": (0.0, 0.01, 0.03), "idx": (0.06, 0.12, 0.18), "en": (0.01, 0.035, 0.06), "mi": (0.025, 0.045, 0.065)}
 GQ4_SRC = {"rat": "Q3 2026 年增 +2.5%、9M +10.6%（Verified）；公司稱再融資牆約 11 兆美元（CEO，Interested-party）；公司 12-08 會議稱全年發行量年增 6.5%–8% 可能落在下緣（第三方會議摘要，Interested-party）；Q4 取 +1%（v0.1 為 +3%）",
@@ -647,7 +655,7 @@ vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp",
          "sp11", "amh", "am_dcf12", "am_tp", "am_tpw"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
 V.cell(VR["intro"], 1, "估值：DCF（FCFF，美元現金流與美國 10 年期 rf）與 Comparable（P／S 主腿：同業中位 P／S × rel_mult × 目標日 TTM 營收，再 ÷ 基本流通股數）加權。目標價為 12 個月後（評價日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
-V.cell(VR["hint"], 1, "口徑一致：PS 歷史相對值已內含本公司與同業的利潤率差，故主腿用 P／S，不套在盈餘型倍數（工作單 G6）。同業 P／S 取 " + PPF + "（價格日 " + PPD + "；逾期 " + str(PP["n_stale"]) + " 家）；P／S 一律股權口徑。同業家數 6，不做迴歸；LSEG 為半年報、英鎊；ICE 營收為資料商總營收口徑；同業會計準則見下表。相對倍數基準為歷史 PS 讀數 %.3f（量測值；PSG 有效點不足）。" % RM["geo_base"])
+V.cell(VR["hint"], 1, "口徑一致：PS 歷史相對值已內含本公司與同業的利潤率差，故主腿用 P／S，不套在盈餘型倍數（工作單 G6）。同業 P／S 取 " + PPF + "（價格日 " + PPD + "；逾期 " + str(PP["n_stale"]) + " 家）；P／S 一律股權口徑。同業家數 6，不做迴歸；LSEG 為半年報、英鎊；ICE 營收為資料商總營收口徑；同業會計準則見下表。相對倍數基準為歷史 PS 讀數 %.3f（量測值；PSG 剔除併購季後有效點不足）。" % CM)
 V.cell(VR["cap"], 1, "結論（情境加權）").font = BOLD
 
 
@@ -913,7 +921,7 @@ if sens:
         Se.cell(rr, 1, case["label"]); Se.cell(rr, 2, case["setting"]); Se.cell(rr, 3, case["side"])
         Se.cell(rr, 4, case["tp"]); Se.cell(rr, 5, f"=D{rr}/$D$5-1"); Se.cell(rr, 6, case["key"]); Se.cell(rr, 7, case["dcf"]); Se.cell(rr, 8, f"=G{rr}-Val!$B${VR['dcf_tp']}"); Se.cell(rr, 9, case["rec"])
         SE_ROWS.append(rr); SEROW[(case["key"], case["side"])] = rr; rr += 1
-    Se.cell(rr + 1, 1, "註：tp_w（情境權重）與 scn_*（情境驅動）不列：三情境並列已涵蓋；he_*（Tokenomics 持有成本）不適用。psg_only 案：PSG 有效點不足（資料庫為 null），未列；相對倍數＝1.00 對照案列為 cm_adj 的「1.00」案（rel_one）。")
+    Se.cell(rr + 1, 1, "註：tp_w（情境權重）與 scn_*（情境驅動）不列：三情境並列已涵蓋；he_*（Tokenomics 持有成本）不適用。含 PSG 的兩案（不剔除與剔除併購季）列為 cm_adj 的「含PSG」「含PSG剔併購」；相對倍數＝1.00 對照案列為 cm_adj 的「1.00」案（rel_one）。")
 SE_END = hdr_r + len(SE_ROWS)
 
 # ---------------------------------------------------------------- Sources 頁
@@ -942,15 +950,16 @@ Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable
 Rm["A7"] = (f'="二、情境 B FY2026 營收 "&TEXT(PL!E{STR["營收"]}/1000,"0.00")&" 十億美元（年增 "&TEXT(PL!E{STR["營收年增率"]},"0.0%")&"；公司指引 7.4%–8.4%）；Ratings＋Indices 占分部調整後營業利益 FY2032E 情境 B "&TEXT({VB("th_share32","D")},"0%")&"（TTM "&TEXT({VB("th_share")},"0%")&"）；MI＋Energy 的替代侵蝕 FY2032E 占合併營收 "&TEXT({VB("th_mi_eros","D")},"0.0%")&"（情境 C "&TEXT({VB("th_mi_eros","E")},"0.0%")&"）。"')
 Rm["A8"] = (f'="三、情境 B FY2032 推論成本全額 "&TEXT(Seg!K{SB["inf"]}/Seg!K{SB["ai_rev"]},"0.0%")&" 占 AI 產品營收（公司未揭露 token 量，tok_k 為承重 Assumed，基準 "&TEXT({I("tok_k")},"0")&"，區間見 Sens）；以模型商全成本計僅約 "&TEXT(Seg!K{SB["inf_full"]}/Seg!K{SB["ai_rev"]},"0.0%")&"（只作下限對照）。"')
 Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（這是讓現價成立所需的讀數，實際上不可能達到，只說明現價與 DCF 的距離；情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）、現價隱含企業價值為情境 B DCF 的 "&TEXT(RevDCF!B{RV["scale"]},"0.00")&" 倍；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"。"')
-Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.00")&"（只有 PS 讀數，Derived），套在同業中位 P／S 上（口徑一致，G6）；本公司現行 P／S 為同業中位數的 "&TEXT({VB("pe_ratio")},"0.00")&" 倍。"')
+Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.00")&"（只用 PS 讀數，Derived；PSG 受 IHS Markit 併購扭曲，剔除後點數不足），套在同業中位 P／S 上（口徑一致，G6）；本公司現行 P／S 為同業中位數的 "&TEXT({VB("pe_ratio")},"0.00")&" 倍。"')
 Rm["A12"] = "v1.3 展示層"
 _up, _tp, _px = VB("up"), VB("tp"), VB("px")
 Rm["B30"] = f"=MIN(ABS({_up}-0.5),ABS({_up}-0.25),ABS({_up}+0.25),ABS({_up}+0.5))*100"
 Rm["B31"] = f"=(((0.75*{_px}-{I('w_dcf')}*{VB('dcf_tp')})/(1-{I('w_dcf')})))/{VB('comp_tp')}*{I('cm_adj')}"
 _s_lo = SEROW.get(("cm_adj", "低")); _s_one = SEROW.get(("cm_adj", "1.00"))
 _lo_txt = (f'TEXT(Sens!D{_s_lo},"0.00")&" 美元、評等"&Sens!I{_s_lo}' if _s_lo else '"（未跑）"')
+_s_geo = SEROW.get(("cm_adj", "含PSG")); _geo_txt = (f'TEXT(Sens!D{_s_geo},"0.00")&" 美元、評等"&Sens!I{_s_geo}' if _s_geo else '"（未跑）"')
 _one_txt = (f'TEXT(Sens!D{_s_one},"0.00")&" 美元、評等"&Sens!I{_s_one}' if _s_one else '"（未跑）"')
-Rm["A30"] = (f'="合理性關卡診斷與評等邊界：加權上檔空間 "&TEXT({_up},"+0.0%;-0.0%")&"，距最近的評等邊界 "&TEXT(B30,"0.0")&" 個百分點。只動相對倍數時，低於約 "&TEXT(B31,"0.000")&"（基準 "&TEXT({I("cm_adj")},"0.000")&"，歷史 PS 讀數）加權目標價即低於現價的 75%（"&TEXT(0.75*{_px},"0.00")&" 美元，放空邊界）；Sens 低端 {RM["sens"]["low"]:.3f} 讀數 "&{_lo_txt}&"；相對倍數＝1.00 對照案 "&{_one_txt}&"。終值自洽："&{VB("tv_flag")}&"。重判觸發點：(1) 現價低於 "&TEXT({_tp}/1.25,"0.00")&" 或高於 "&TEXT({_tp}/0.75,"0.00")&" 美元；(2) 每週換價後同業中位 P／S 變動使 Comparable 目標價移動；(3) FY2026 全年業績（預計 2027-02）或 Capital IQ 策略檢討結果使營收或利潤率偏離本模型；任一發生即重跑。"')
+Rm["A30"] = (f'="合理性關卡診斷與評等邊界：加權上檔空間 "&TEXT({_up},"+0.0%;-0.0%")&"，距最近的評等邊界 "&TEXT(B30,"0.0")&" 個百分點。只動相對倍數時，低於約 "&TEXT(B31,"0.000")&"（基準 "&TEXT({I("cm_adj")},"0.000")&"，歷史 PS 讀數）加權目標價即低於現價的 75%（"&TEXT(0.75*{_px},"0.00")&" 美元，放空邊界）；Sens 低端 {CM_LO:.3f} 讀數 "&{_lo_txt}&"；PS 與 PSG 兩讀數平均、不剔除併購季（"&TEXT({I("rel_geo")},"0.00")&"）"&{_geo_txt}&"；相對倍數＝1.00 對照案 "&{_one_txt}&"。終值自洽："&{VB("tv_flag")}&"。重判觸發點：(1) 現價低於 "&TEXT({_tp}/1.25,"0.00")&" 或高於 "&TEXT({_tp}/0.75,"0.00")&" 美元；(2) 每週換價後同業中位 P／S 變動使 Comparable 目標價移動；(3) FY2026 全年業績（預計 2027-02）或 Capital IQ 策略檢討結果使營收或利潤率偏離本模型；任一發生即重跑。"')
 Rm["A13"] = (f'="S&P Global："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元（上檔 "&TEXT({VB("up")},"0.0%")&"）；本版未做事前驗證。"&IF(B30<5," 加權上檔距評等邊界只差 "&TEXT(B30,"0.0")&" 個百分點（成立條件與重判觸發點見估值章）。","")')
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方報告分部四個（Ratings、Indices、Energy、Market Intelligence）；Mobility 2026-07-01 分拆為 Mobility Global，所有期間列終止營業；2026-07-06 重編把 451 Research 與 Maritime & Trade 由 MI 移到 Energy。Ratings 與 Indices 不受通用代理替代，預測與 AI 命題分開。"

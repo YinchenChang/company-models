@@ -15,7 +15,7 @@ def parts(c):
         m = 1.0 - (b[0] - 0.5 * px) / slope
         cross = f"；三分部 rel_mult 同步由 1.00 降到約 {m:.2f}，加權目標價即越過 −50%（強力放空邊界，約 {0.5 * px:,.0f} 日圓）"
     NM = {"beta|高": "β 高案（1.2）", "beta|低": "β 低案（0.8）", "erp|高": "ERP 高案（6%）", "erp|低": "ERP 低案（4%）", "@cost_prop|聯動": "HR Technology 成本隨營收成長",
-          "@rel_low|聯動": "三分部 rel_mult 取 0.7", "@rel_high|聯動": "三分部 rel_mult 取 1.5", "@ps_db|聯動": "同業 P/S 取資料庫最近一季", "fx|低": "匯率 140", "arpj_shift|低": "ARPJ 年增整體 −5 個百分點"}
+          "@rel_low|聯動": "三分部 rel_mult 取 0.7", "@rel_high|聯動": "三分部 rel_mult 取 1.5", "@ps_db|聯動": "同業 P/S 取資料庫最近一季", "fx_fwd|低": "匯率 140", "arpj_shift|低": "ARPJ 年增整體 −5 個百分點"}
     crs = [n for k, n in NM.items() if sc(k) and sc(k)[2] == "強力放空"]
     stay = [n for k, n in NM.items() if sc(k) and sc(k)[2] != "強力放空"]
     rob = ("Sens 中" + "、".join(crs) + "跨進強力放空" if crs else "Sens 所列案例皆未跨進強力放空") + ("；" + "、".join(stay) + "則維持放空。" if stay else "。")

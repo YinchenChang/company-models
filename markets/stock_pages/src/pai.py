@@ -676,7 +676,7 @@ def make(key, out_html, out_json):
     hi_w = max(ways, key=lambda t: t[1])
     above = [nm for nm, v in ways if v >= s.px2]
     if vrate in ("強力買進", "買進"):
-        t0 = f"<b>{'連保守情境都高於現價' if tpS[2] >= s.px2 else '保守情境低於現價，基準情境以上都高於現價' if tpS[1] >= s.px2 else '只有樂觀情境高於現價'}。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}。"
+        t0 = f"<b>{'連保守情境都高於現價' if tpS[2] >= s.px2 * 1.05 and (not dcfS or dcfS[2] >= s.px2) else f'保守情境只比現價高 {(tpS[2] / s.px2 - 1) * 100:.0f}%，而且不是兩種方法都高於現價' if tpS[2] >= s.px2 and dcfS and dcfS[2] < s.px2 else '保守情境大致等於現價' if tpS[2] >= s.px2 else '保守情境低於現價，基準情境以上都高於現價' if tpS[1] >= s.px2 else '只有樂觀情境高於現價'}。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}。"
         q0 = f"現價相當於模型的哪一種算法？{P}的上檔靠什麼？"
     elif vrate == "中立" and not above:   # 加權目標價仍在 −25% 以內，但所有算法都低於最新收盤
         t0 = (f"<b>沒有任何一種加權結果到得了現價，加權目標價仍在中立區間。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")

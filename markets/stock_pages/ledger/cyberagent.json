@@ -17,14 +17,14 @@
   "page": "CyberAgent",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Val!B8"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 2024.58823858659,
+  "value": 1853.30211185981,
   "source": "Val!B6"
  },
  {
@@ -45,14 +45,14 @@
   "page": "CyberAgent",
   "fig": "橫幅",
   "label": "模型投資建議",
-  "value": "買進",
+  "value": "中立",
   "source": "Val!B17"
  },
  {
   "page": "CyberAgent",
   "fig": "橫幅",
   "label": "評等信度",
-  "value": "低信度：兩法讀數差 2 級",
+  "value": "兩法讀數差 1 級",
   "source": "Val!B18"
  },
  {
@@ -66,78 +66,78 @@
   "page": "CyberAgent",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.2542857820448998,
+  "value": 0.1857164759092793,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 1629.39953148133,
-  "source": "Val!B81"
+  "value": 1538.26635241038,
+  "source": "Val!B86"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 1570.92948294374,
-  "source": "Val!B82"
+  "value": 1484.92015373632,
+  "source": "Val!B87"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 1495.15326972751,
-  "source": "Val!B83"
+  "value": 1415.73285375974,
+  "source": "Val!B88"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "同業比較每股 樂觀（A）",
   "value": 1112.12353791026,
-  "source": "Val!B70"
+  "source": "Val!B75"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "同業比較每股 基準（B）",
   "value": 1109.11396695654,
-  "source": "Val!C70"
+  "source": "Val!C75"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "同業比較每股 保守（C）",
   "value": 1104.11910802293,
-  "source": "Val!D70"
+  "source": "Val!D75"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "現金流折現每股（12 個月後） 樂觀（A）",
-  "value": 2146.6755250524,
-  "source": "Val!B47"
+  "value": 1964.40916691049,
+  "source": "Val!B52"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "現金流折現每股（12 個月後） 基準（B）",
-  "value": 2032.74499893094,
-  "source": "Val!C47"
+  "value": 1860.72634051609,
+  "source": "Val!C52"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "現金流折現每股（12 個月後） 保守（C）",
-  "value": 1886.18743143208,
-  "source": "Val!D47"
+  "value": 1727.34659949655,
+  "source": "Val!D52"
  },
  {
   "page": "CyberAgent",
   "fig": "表2",
   "label": "終值占企業價值（基準）",
-  "value": 0.758274751458893,
-  "source": "Val!C41"
+  "value": 0.749878956637485,
+  "source": "Val!C45"
  },
  {
   "page": "CyberAgent",
@@ -158,48 +158,48 @@
   "fig": "估值",
   "label": "現行股價營收比",
   "value": 0.652582370446458,
-  "source": "Val!B104"
+  "source": "Val!B109"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "同業中位股價營收比（分部加權）",
   "value": 2.89698652427914,
-  "source": "Val!B105"
+  "source": "Val!B110"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "現行股價營收比 ÷ 同業",
   "value": 0.225262480504234,
-  "source": "Val!B106"
+  "source": "Val!B111"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "模型相對倍數（加權）",
   "value": 0.186832806602551,
-  "source": "Val!B107"
+  "source": "Val!B112"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "兩法落差：倍數",
-  "value": -1093.81652647055,
-  "source": "Val!B94"
+  "value": -898.368062970768,
+  "source": "Val!B99"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "兩法落差合計",
-  "value": -923.631031974403,
-  "source": "Val!B93"
+  "value": -751.612373559557,
+  "source": "Val!B98"
  },
  {
   "page": "CyberAgent",
   "fig": "表4",
   "label": "現價隱含 FY2029–33 營業利益率",
-  "value": 0.0480995968623287,
+  "value": 0.0512936355584914,
   "source": "RevDCF!B9"
  },
  {
@@ -213,7 +213,7 @@
   "page": "CyberAgent",
   "fig": "表4",
   "label": "支持現價所需的全公司營業利益率調整",
-  "value": -0.02673976264136832,
+  "value": -0.023863633350849,
   "source": "Recon!C19"
  },
  {
@@ -332,7 +332,7 @@
   "page": "CyberAgent",
   "fig": "重點觀察",
   "label": "遊戲成長率的評等分界（加權目標價＝模型現價 × 1.25）",
-  "value": 0.07784628314064283,
+  "value": 0.113698798185583,
   "source": "Recon!C22"
  },
  {
@@ -347,202 +347,223 @@
   "fig": "命題",
   "label": "遊戲營收 FY2033 對 FY2026 累計增幅",
   "value": 0.358488197390317,
-  "source": "Val!B141"
+  "source": "Val!B146"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "電通現行股價營收比",
   "value": 0.6044,
-  "source": "Val!B142"
+  "source": "Val!B147"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
-  "label": "非控制權益占企業價值比例",
+  "label": "非控制權益占整個股權價值比例",
   "value": 0.22,
-  "source": "In!E27"
+  "source": "In!E28"
  },
  {
   "page": "CyberAgent",
   "fig": "表2b",
-  "label": "DCF 按比例扣少數股權，同業比較不扣（本版）：加權",
-  "value": 1566.60294177408,
-  "source": "Val!B134"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "DCF 按比例扣少數股權，同業比較不扣（本版）：現金流折現",
-  "value": 2024.58823858659,
-  "source": "Val!E134"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "DCF 按比例扣少數股權，同業比較不扣（本版）：同業比較",
-  "value": 1108.61764496157,
-  "source": "Val!F134"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "同業比較仍扣少數股權帳面：加權",
-  "value": 1481.05326716079,
-  "source": "Val!B135"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "同業比較仍扣少數股權帳面：現金流折現",
-  "value": 2024.58823858659,
-  "source": "Val!E135"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "同業比較仍扣少數股權帳面：同業比較",
-  "value": 937.518295734994,
-  "source": "Val!F135"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "現金流折現仍只扣帳面 1.5 倍：加權",
-  "value": 1675.36233180121,
-  "source": "Val!B136"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "現金流折現仍只扣帳面 1.5 倍：現金流折現",
-  "value": 2242.10701864086,
-  "source": "Val!E136"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "現金流折現仍只扣帳面 1.5 倍：同業比較",
-  "value": 1108.61764496157,
-  "source": "Val!F136"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "兩個方法都用舊做法：加權",
-  "value": 1589.81265718793,
-  "source": "Val!B137"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "兩個方法都用舊做法：現金流折現",
-  "value": 2242.10701864086,
-  "source": "Val!E137"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "兩個方法都用舊做法：同業比較",
-  "value": 937.518295734994,
-  "source": "Val!F137"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "現金流折現改扣整個股權價值的同一比例：加權",
-  "value": 1532.44156435864,
-  "source": "Val!B138"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "現金流折現改扣整個股權價值的同一比例：現金流折現",
-  "value": 1956.26548375571,
-  "source": "Val!E138"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "現金流折現改扣整個股權價值的同一比例：同業比較",
-  "value": 1108.61764496157,
-  "source": "Val!F138"
- },
- {
-  "page": "CyberAgent",
-  "fig": "表2b",
-  "label": "現金流折現改用本益比估少數股權：加權",
-  "value": 1633.20597008601,
+  "label": "DCF 按獲利占比扣整個股權價值，同業比較不扣（本版）：加權",
+  "value": 1480.95987841069,
   "source": "Val!B139"
  },
  {
   "page": "CyberAgent",
   "fig": "表2b",
-  "label": "現金流折現改用本益比估少數股權：現金流折現",
-  "value": 2157.79429521045,
+  "label": "DCF 按獲利占比扣整個股權價值，同業比較不扣（本版）：現金流折現",
+  "value": 1853.30211185981,
   "source": "Val!E139"
  },
  {
   "page": "CyberAgent",
   "fig": "表2b",
-  "label": "現金流折現改用本益比估少數股權：同業比較",
+  "label": "DCF 按獲利占比扣整個股權價值，同業比較不扣（本版）：同業比較",
   "value": 1108.61764496157,
   "source": "Val!F139"
  },
  {
   "page": "CyberAgent",
   "fig": "表2b",
-  "label": "廣告分部直接用電通現行股價營收比：加權",
-  "value": 1662.36237427466,
+  "label": "同業比較仍扣少數股權帳面：加權",
+  "value": 1395.4102037974,
   "source": "Val!B140"
  },
  {
   "page": "CyberAgent",
   "fig": "表2b",
-  "label": "廣告分部直接用電通現行股價營收比：現金流折現",
-  "value": 2024.58823858659,
+  "label": "同業比較仍扣少數股權帳面：現金流折現",
+  "value": 1853.30211185981,
   "source": "Val!E140"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "同業比較仍扣少數股權帳面：同業比較",
+  "value": 937.518295734994,
+  "source": "Val!F140"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現仍只扣帳面 1.5 倍：加權",
+  "value": 1616.08614383905,
+  "source": "Val!B141"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現仍只扣帳面 1.5 倍：現金流折現",
+  "value": 2123.55464271654,
+  "source": "Val!E141"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現仍只扣帳面 1.5 倍：同業比較",
+  "value": 1108.61764496157,
+  "source": "Val!F141"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "兩個方法都用舊做法：加權",
+  "value": 1530.53646922577,
+  "source": "Val!B142"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "兩個方法都用舊做法：現金流折現",
+  "value": 2123.55464271654,
+  "source": "Val!E142"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "兩個方法都用舊做法：同業比較",
+  "value": 937.518295734994,
+  "source": "Val!F142"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現只按企業價值扣，淨現金全算母公司股東的：加權",
+  "value": 1522.16651932957,
+  "source": "Val!B143"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現只按企業價值扣，淨現金全算母公司股東的：現金流折現",
+  "value": 1935.71539369758,
+  "source": "Val!E143"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現只按企業價值扣，淨現金全算母公司股東的：同業比較",
+  "value": 1108.61764496157,
+  "source": "Val!F143"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現改用本益比估少數股權（口徑不一致，只作參考）：加權",
+  "value": 1576.01365202689,
+  "source": "Val!B144"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現改用本益比估少數股權（口徑不一致，只作參考）：現金流折現",
+  "value": 2043.40965909221,
+  "source": "Val!E144"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "現金流折現改用本益比估少數股權（口徑不一致，只作參考）：同業比較",
+  "value": 1108.61764496157,
+  "source": "Val!F144"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "廣告分部直接用電通現行股價營收比：加權",
+  "value": 1576.71931091127,
+  "source": "Val!B145"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "表2b",
+  "label": "廣告分部直接用電通現行股價營收比：現金流折現",
+  "value": 1853.30211185981,
+  "source": "Val!E145"
  },
  {
   "page": "CyberAgent",
   "fig": "表2b",
   "label": "廣告分部直接用電通現行股價營收比：同業比較",
   "value": 1300.13650996273,
-  "source": "Val!F140"
+  "source": "Val!F145"
  },
  {
   "page": "CyberAgent",
   "fig": "重點觀察",
   "label": "β 的評等分界（加權目標價＝模型現價 × 1.25）",
-  "value": 0.7806472681087605,
+  "value": 0.650043036039931,
   "source": "Recon!C23"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "目標價隱含 FY2027 本益比",
-  "value": 23.2254765060525,
-  "source": "Val!B85"
+  "value": 21.9557859526822,
+  "source": "Val!B90"
  },
  {
   "page": "CyberAgent",
   "fig": "估值",
   "label": "最新收盤隱含 FY2027 本益比",
-  "value": 18.51689370837586,
+  "value": 18.516893708375918,
   "source": "本頁計算：Val 目標價隱含本益比 × 最新收盤 ÷ 加權目標價"
  },
  {
   "page": "CyberAgent",
   "fig": "橫幅",
   "label": "上檔與買進門檻 25% 的差（百分點）",
-  "value": 0.4285782044899822,
+  "value": -6.428352409072069,
   "source": "本頁計算：上檔空間 − 25%"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "重點觀察",
+  "label": "Cygames 母公司表決權比例（%）",
+  "value": 64.5,
+  "source": "software_ai/cyberagent/data/facts_cyberagent.csv（有價證券報告書 FY2025，關係公司表）"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "重點觀察",
+  "label": "Cygames 淨資產（百萬日圓，2025-09-30）",
+  "value": 219861.0,
+  "source": "software_ai/cyberagent/data/facts_cyberagent.csv（有價證券報告書 FY2025，關係公司表）"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "重點觀察",
+  "label": "Cygames 少數股東對應的淨資產（億日圓）",
+  "value": 780.5065500000001,
+  "source": "本頁計算：淨資產 ×（1 − 表決權比例）"
  },
  {
   "page": "CyberAgent",
   "fig": "命題",
   "label": "整本反解：現價成立的長期營業利益率",
-  "value": 0.055563580765676385,
+  "value": 0.05843971005619571,
   "source": "本頁計算：RevDCF!B10 + Recon!C19"
  },
  {
@@ -1131,1119 +1152,1119 @@
   "fig": "圖7",
   "label": "FY2033 AI 淨效果（營業利益）A",
   "value": 6.86957192668274,
-  "source": "Val!B89"
+  "source": "Val!B94"
  },
  {
   "page": "CyberAgent",
   "fig": "圖7",
   "label": "FY2033 AI 淨效果（營業利益）B",
   "value": -0.267120773659441,
-  "source": "Val!C89"
+  "source": "Val!C94"
  },
  {
   "page": "CyberAgent",
   "fig": "圖7",
   "label": "FY2033 AI 淨效果（營業利益）C",
   "value": -9.44189023055019,
-  "source": "Val!D89"
+  "source": "Val!D94"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：新株予約權稀釋股數（庫藏股法；FY2026 平均股價下的值）：低",
-  "value": 1572.35282189537,
+  "value": 1485.8259997504,
   "source": "Sens!D4"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：新株予約權稀釋股數（庫藏股法；FY2026 平均股價下的值）：低",
-  "value": 0.00367028553819826,
+  "value": 0.00328578877162822,
   "source": "Sens!E4"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：新株予約權稀釋股數（庫藏股法；FY2026 平均股價下的值）：高",
-  "value": 1566.16904453918,
+  "value": 1480.5925146788,
   "source": "Sens!D5"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：新株予約權稀釋股數（庫藏股法；FY2026 平均股價下的值）：高",
-  "value": -0.000276966947608592,
+  "value": -0.00024805785574733,
   "source": "Sens!E5"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
-  "label": "敏感度：非控制權益占企業價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：低",
-  "value": 1650.06593514343,
+  "label": "敏感度：非控制權益占整個股權價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：低",
+  "value": 1571.11863378856,
   "source": "Sens!D6"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
-  "label": "敏感度相對基準：非控制權益占企業價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：低",
-  "value": 0.0532764181298138,
+  "label": "敏感度相對基準：非控制權益占整個股權價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：低",
+  "value": 0.0608785941416785,
   "source": "Sens!E6"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
-  "label": "敏感度：非控制權益占企業價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：高",
-  "value": 1533.21774442634,
+  "label": "敏感度：非控制權益占整個股權價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：高",
+  "value": 1444.89637625954,
   "source": "Sens!D7"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
-  "label": "敏感度相對基準：非控制權益占企業價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：高",
-  "value": -0.0213105672519236,
+  "label": "敏感度相對基準：非控制權益占整個股權價值的比例（DCF 腿；＝非控制權益占稅後淨利的比例）：高",
+  "value": -0.0243514376566694,
   "source": "Sens!E7"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：投資有價證券計入股權價值的比例：低",
-  "value": 1542.76653925927,
+  "value": 1463.28654218149,
   "source": "Sens!D8"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：投資有價證券計入股權價值的比例：低",
-  "value": -0.0152153439006151,
+  "value": -0.0119337035978063,
   "source": "Sens!E8"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：投資有價證券計入股權價值的比例：高",
-  "value": 1590.43934428888,
+  "value": 1498.63321463989,
   "source": "Sens!D9"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：投資有價證券計入股權價值的比例：高",
-  "value": 0.0152153439006113,
+  "value": 0.0119337035978111,
   "source": "Sens!E9"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：廣告基礎成長：FY2027（無 AI 影響的有機成長）：低",
-  "value": 1542.65465606034,
+  "value": 1458.11364149003,
   "source": "Sens!D10"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告基礎成長：FY2027（無 AI 影響的有機成長）：低",
-  "value": -0.0152867616133914,
+  "value": -0.015426641365311,
   "source": "Sens!E10"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：廣告基礎成長：FY2027（無 AI 影響的有機成長）：高",
-  "value": 1581.93239111016,
+  "value": 1495.55186098531,
   "source": "Sens!D11"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告基礎成長：FY2027（無 AI 影響的有機成長）：高",
-  "value": 0.00978515291100024,
+  "value": 0.00985305732271646,
   "source": "Sens!E11"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：廣告基礎成長：FY2033（線性收斂）：低",
-  "value": 1558.31958916194,
+  "value": 1473.38649606592,
   "source": "Sens!D12"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告基礎成長：FY2033（線性收斂）：低",
-  "value": -0.0052874614181162,
+  "value": -0.00511383357184114,
   "source": "Sens!E12"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：廣告基礎成長：FY2033（線性收斂）：高",
-  "value": 1572.49759544234,
+  "value": 1486.34819708619,
   "source": "Sens!D13"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告基礎成長：FY2033（線性收斂）：高",
-  "value": 0.00376269794411788,
+  "value": 0.0036383961200126,
   "source": "Sens!E13"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：搜尋型廣告占廣告分部營收比例（受聊天介面分流影響的部分）：低",
-  "value": 1582.54947931762,
+  "value": 1495.53499816605,
   "source": "Sens!D14"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋型廣告占廣告分部營收比例（受聊天介面分流影響的部分）：低",
-  "value": 0.0101790550230192,
+  "value": 0.00984167091076449,
   "source": "Sens!E14"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：搜尋型廣告占廣告分部營收比例（受聊天介面分流影響的部分）：高",
-  "value": 1550.65640464779,
+  "value": 1466.38475907257,
   "source": "Sens!D15"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：搜尋型廣告占廣告分部營收比例（受聊天介面分流影響的部分）：高",
-  "value": -0.0101790547566759,
+  "value": -0.0098416706290233,
   "source": "Sens!E15"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2033 搜尋查詢分流到聊天介面的占比：低",
-  "value": 1568.60317764882,
+  "value": 1482.78720414141,
   "source": "Sens!D16"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2033 搜尋查詢分流到聊天介面的占比：低",
-  "value": 0.00127679823738691,
+  "value": 0.00123387929501817,
   "source": "Sens!E16"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2033 搜尋查詢分流到聊天介面的占比：高",
-  "value": 1562.60247006058,
+  "value": 1477.30522698523,
   "source": "Sens!D17"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2033 搜尋查詢分流到聊天介面的占比：高",
-  "value": -0.00255359645180275,
+  "value": -0.00246775856573389,
   "source": "Sens!E17"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2033 搜尋查詢分流占比：低",
-  "value": 1576.26414838048,
+  "value": 1489.7916755365,
   "source": "Sens!D18"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2033 搜尋查詢分流占比：低",
-  "value": 0.00616697846581427,
+  "value": 0.00596356272344911,
   "source": "Sens!E18"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：FY2033 搜尋查詢分流占比：高",
-  "value": 1552.11113221045,
+  "value": 1467.71218306794,
   "source": "Sens!D19"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：FY2033 搜尋查詢分流占比：高",
-  "value": -0.00925046747787717,
+  "value": -0.00894534385155876,
   "source": "Sens!E19"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2033 搜尋查詢分流占比：低",
-  "value": 1575.1266266798,
+  "value": 1488.75523693535,
   "source": "Sens!D20"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2033 搜尋查詢分流占比：低",
-  "value": 0.00544087124978176,
+  "value": 0.00526372026568978,
   "source": "Sens!E20"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 C：FY2033 搜尋查詢分流占比：高",
-  "value": 1558.07925721217,
+  "value": 1473.16452022984,
   "source": "Sens!D21"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：FY2033 搜尋查詢分流占比：高",
-  "value": -0.00544087103031698,
+  "value": -0.00526372003353126,
   "source": "Sens!E21"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2033 AI 優化帶動廣告主預算增幅（轉換率提升→預算上調）：低",
-  "value": 1565.29257846439,
+  "value": 1479.75872696386,
   "source": "Sens!D22"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2033 AI 優化帶動廣告主預算增幅（轉換率提升→預算上調）：低",
-  "value": -0.000836436134994067,
+  "value": -0.000811062787275052,
   "source": "Sens!E22"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2033 AI 優化帶動廣告主預算增幅（轉換率提升→預算上調）：高",
-  "value": 1567.91330509959,
+  "value": 1482.16102987334,
   "source": "Sens!D23"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2033 AI 優化帶動廣告主預算增幅（轉換率提升→預算上調）：高",
-  "value": 0.000836436145094988,
+  "value": 0.000811062797962281,
   "source": "Sens!E23"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：低",
-  "value": 1564.63622237572,
+  "value": 1479.15556150214,
   "source": "Sens!D24"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：低",
-  "value": -0.00125540387159662,
+  "value": -0.00121834286995182,
   "source": "Sens!E24"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：高",
-  "value": 1568.96300508025,
+  "value": 1483.12505872909,
   "source": "Sens!D25"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：高",
-  "value": 0.00150648466388015,
+  "value": 0.00146201146294866,
   "source": "Sens!E25"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：低",
-  "value": 1566.43885275249,
+  "value": 1480.80908704584,
   "source": "Sens!D26"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：低",
-  "value": -0.000104741933780628,
+  "value": -0.000101820020275034,
   "source": "Sens!E26"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：高",
-  "value": 1567.42338688813,
+  "value": 1481.71383524104,
   "source": "Sens!D27"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：高",
-  "value": 0.000523709672805239,
+  "value": 0.000509100105509086,
   "source": "Sens!E27"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：被分流的搜尋廣告中，由聊天介面廣告（如 ChatGPT）回收的比例：低",
-  "value": 1565.64247849361,
+  "value": 1480.08006995144,
   "source": "Sens!D28"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：被分流的搜尋廣告中，由聊天介面廣告（如 ChatGPT）回收的比例：低",
-  "value": -0.000613086605965485,
+  "value": -0.000594079874865039,
   "source": "Sens!E28"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：被分流的搜尋廣告中，由聊天介面廣告（如 ChatGPT）回收的比例：高",
-  "value": 1567.56340506186,
+  "value": 1481.83968687725,
   "source": "Sens!D29"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：被分流的搜尋廣告中，由聊天介面廣告（如 ChatGPT）回收的比例：高",
-  "value": 0.000613086610634417,
+  "value": 0.000594079879805864,
   "source": "Sens!E29"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：低",
-  "value": 1562.76108884379,
+  "value": 1477.44064476528,
   "source": "Sens!D30"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：低",
-  "value": -0.00245234630156965,
+  "value": -0.00237631937009863,
   "source": "Sens!E30"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：高",
-  "value": 1570.44479476354,
+  "value": 1484.47911211527,
   "source": "Sens!D31"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：高",
-  "value": 0.00245234633934199,
+  "value": 0.00237631941005745,
   "source": "Sens!E31"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：低",
-  "value": 1564.92213124572,
+  "value": 1479.42021381946,
   "source": "Sens!D32"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：低",
-  "value": -0.00107290142482075,
+  "value": -0.00103963963755627,
   "source": "Sens!E32"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：高",
-  "value": 1569.96456289991,
+  "value": 1484.03920766225,
   "source": "Sens!D33"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：高",
-  "value": 0.00214580289376043,
+  "value": 0.00207927932177898,
   "source": "Sens!E33"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media&IP 成長：FY2027：低",
-  "value": 1546.4130360795,
+  "value": 1462.13368627466,
   "source": "Sens!D34"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media&IP 成長：FY2027：低",
-  "value": -0.0128876980606931,
+  "value": -0.0127121554138454,
   "source": "Sens!E34"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media&IP 成長：FY2027：高",
-  "value": 1588.54088035939,
+  "value": 1501.38352114848,
   "source": "Sens!D35"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media&IP 成長：FY2027：高",
-  "value": 0.0140035091217618,
+  "value": 0.0137908143465113,
   "source": "Sens!E35"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media&IP 成長：FY2033（線性收斂）：低",
-  "value": 1555.33442550986,
+  "value": 1470.70565904256,
   "source": "Sens!D36"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media&IP 成長：FY2033（線性收斂）：低",
-  "value": -0.00719296253296764,
+  "value": -0.00692403590239787,
   "source": "Sens!E36"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media&IP 成長：FY2033（線性收斂）：高",
-  "value": 1574.6142096307,
+  "value": 1488.24896003588,
   "source": "Sens!D37"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media&IP 成長：FY2033（線性收斂）：高",
-  "value": 0.00511378323313361,
+  "value": 0.00492186299673159,
   "source": "Sens!E37"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：ゲーム成長：FY2027（hololive Dreams 全年貢獻對既有作品衰退）：低",
-  "value": 1233.44803281113,
+  "value": 1199.28665539569,
   "source": "Sens!D38"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：ゲーム成長：FY2027（hololive Dreams 全年貢獻對既有作品衰退）：低",
-  "value": -0.212660719624126,
+  "value": -0.190196390274447,
   "source": "Sens!E38"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：ゲーム成長：FY2027（hololive Dreams 全年貢獻對既有作品衰退）：高",
-  "value": 1908.94995994739,
+  "value": 1796.08245855494,
   "source": "Sens!D39"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：ゲーム成長：FY2027（hololive Dreams 全年貢獻對既有作品衰退）：高",
-  "value": 0.218528262040429,
+  "value": 0.212782658556849,
   "source": "Sens!E39"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：ゲーム成長：FY2033（線性收斂）：低",
-  "value": 1489.55744872953,
+  "value": 1410.98689812396,
   "source": "Sens!D40"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：ゲーム成長：FY2033（線性收斂）：低",
-  "value": -0.0491799747020127,
+  "value": -0.0472483970070944,
   "source": "Sens!E40"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：ゲーム成長：FY2033（線性收斂）：高",
-  "value": 1629.79522395553,
+  "value": 1538.3391980767,
   "source": "Sens!D41"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：ゲーム成長：FY2033（線性收斂）：高",
-  "value": 0.0403371399966164,
+  "value": 0.0387446820825363,
   "source": "Sens!E41"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：分部間消除占四分部營收合計比例：低",
-  "value": 1564.62623275172,
+  "value": 1478.86129056176,
   "source": "Sens!D42"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：分部間消除占四分部營收合計比例：低",
-  "value": -0.0012617804867131,
+  "value": -0.0014170457144177,
   "source": "Sens!E42"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：分部間消除占四分部營收合計比例：高",
-  "value": 1569.56800530762,
+  "value": 1484.10776018407,
   "source": "Sens!D43"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：分部間消除占四分部營收合計比例：高",
-  "value": 0.00189267073007304,
+  "value": 0.0021255685716226,
   "source": "Sens!E43"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2033 AI 降低遊戲開發成本，占遊戲營收的營業利益增量：低",
-  "value": 1559.08685952225,
+  "value": 1474.12018720037,
   "source": "Sens!D44"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2033 AI 降低遊戲開發成本，占遊戲營收的營業利益增量：低",
-  "value": -0.00479769445812239,
+  "value": -0.00461841762901527,
   "source": "Sens!E44"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 A：FY2033 AI 降低遊戲開發成本，占遊戲營收的營業利益增量：高",
-  "value": 1574.11902402591,
+  "value": 1487.79956962101,
   "source": "Sens!D45"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 A：FY2033 AI 降低遊戲開發成本，占遊戲營收的營業利益增量：高",
-  "value": 0.00479769445812517,
+  "value": 0.00461841762902027,
   "source": "Sens!E45"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：低",
-  "value": 1551.57077727042,
+  "value": 1467.28049599005,
   "source": "Sens!D46"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：低",
-  "value": -0.00959538891624634,
+  "value": -0.00923683525803321,
   "source": "Sens!E46"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 B：同上：高",
-  "value": 1581.63510627773,
+  "value": 1494.63926083132,
   "source": "Sens!D47"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：同上：高",
-  "value": 0.00959538891624279,
+  "value": 0.00923683525803143,
   "source": "Sens!E47"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：情境 C：同上：高",
-  "value": 1574.11902402591,
+  "value": 1487.79956962101,
   "source": "Sens!D48"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 C：同上：高",
-  "value": 0.00479769445812517,
+  "value": 0.00461841762902027,
   "source": "Sens!E48"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每名廣告員工每工作日由 AI 代理執行的任務數（FY2033 滿速）：低",
-  "value": 1567.13488922695,
+  "value": 1481.44415562622,
   "source": "Sens!D49"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每名廣告員工每工作日由 AI 代理執行的任務數（FY2033 滿速）：低",
-  "value": 0.000339554738911563,
+  "value": 0.000327002252116015,
   "source": "Sens!E49"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每名廣告員工每工作日由 AI 代理執行的任務數（FY2033 滿速）：高",
-  "value": 1560.61853292931,
+  "value": 1475.51175973592,
   "source": "Sens!D50"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每名廣告員工每工作日由 AI 代理執行的任務數（FY2033 滿速）：高",
-  "value": -0.00381999081272688,
+  "value": -0.00367877533631311,
   "source": "Sens!E50"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每任務新輸入 token（Tokenomics 任務類別 3）：低",
-  "value": 1566.7826537514,
+  "value": 1481.1234855781,
   "source": "Sens!D51"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務新輸入 token（Tokenomics 任務類別 3）：低",
-  "value": 0.000114714438821828,
+  "value": 0.000110473733825334,
   "source": "Sens!E51"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每任務新輸入 token（Tokenomics 任務類別 3）：高",
-  "value": 1565.9123631646,
+  "value": 1480.33118569996,
   "source": "Sens!D52"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務新輸入 token（Tokenomics 任務類別 3）：高",
-  "value": -0.000440812787377842,
+  "value": -0.000424517044581241,
   "source": "Sens!E52"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每任務快取輸入 token：低",
-  "value": 1566.63215338387,
+  "value": 1480.9864722349,
   "source": "Sens!D53"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務快取輸入 token：低",
-  "value": 1.86464668316955e-05,
+  "value": 1.79571537362033e-05,
   "source": "Sens!E53"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每任務快取輸入 token：高",
-  "value": 1566.51025885544,
+  "value": 1480.87550123109,
   "source": "Sens!D54"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務快取輸入 token：高",
-  "value": -5.91617161990188e-05,
+  "value": -5.69746559824225e-05,
   "source": "Sens!E54"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每任務輸出 token：低",
-  "value": 1566.38419123989,
+  "value": 1480.76073110953,
   "source": "Sens!D55"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務輸出 token：低",
-  "value": -0.000139633680210083,
+  "value": -0.000134471773381217,
   "source": "Sens!E55"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每任務輸出 token：高",
-  "value": 1565.39140035394,
+  "value": 1479.85690874275,
   "source": "Sens!D56"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務輸出 token：高",
-  "value": -0.000773355767330397,
+  "value": -0.000744766744876335,
   "source": "Sens!E56"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：新輸入 token 價格（US$／百萬；Terra 級向模型商購買）：低",
-  "value": 1566.81011535692,
+  "value": 1481.1484862239,
   "source": "Sens!D57"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：新輸入 token 價格（US$／百萬；Terra 級向模型商購買）：低",
-  "value": 0.000132243836212576,
+  "value": 0.000127355113371364,
   "source": "Sens!E57"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：新輸入 token 價格（US$／百萬；Terra 級向模型商購買）：高（上界：只動價格一邊，未連動",
-  "value": 1566.37274890425,
+  "value": 1480.75031417378,
   "source": "Sens!D58"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：新輸入 token 價格（US$／百萬；Terra 級向模型商購買）：高（上界：只動價格一邊，未連動",
-  "value": -0.000146937595793761,
+  "value": -0.000141505681525378,
   "source": "Sens!E58"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：快取輸入 token 價格：低",
-  "value": 1566.62765721905,
+  "value": 1480.98237899191,
   "source": "Sens!D59"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：快取輸入 token 價格：低",
-  "value": 1.57764576542707e-05,
+  "value": 1.5193241593936e-05,
   "source": "Sens!E59"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：快取輸入 token 價格：高（上界：只動價格一邊，未連動路由）",
-  "value": 1566.57204746786,
+  "value": 1480.93175268415,
   "source": "Sens!D60"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：快取輸入 token 價格：高（上界：只動價格一邊，未連動路由）",
-  "value": -1.97205720696703e-05,
+  "value": -1.89915519969164e-05,
   "source": "Sens!E60"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：輸出 token 價格：低",
-  "value": 1566.96640420012,
+  "value": 1481.29076931107,
   "source": "Sens!D61"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：輸出 token 價格：低",
-  "value": 0.000232006730199741,
+  "value": 0.000223430023464921,
   "source": "Sens!E61"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：輸出 token 價格：高（上界：只動價格一邊，未連動路由）",
-  "value": 1566.19909463403,
+  "value": 1480.59222185471,
   "source": "Sens!D62"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：輸出 token 價格：高（上界：只動價格一邊，未連動路由）",
-  "value": -0.00025778525577802,
+  "value": -0.00024825558162378,
   "source": "Sens!E62"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型（Luna 級）的 token 占比：高",
-  "value": 1567.01968779178,
+  "value": 1481.33927791706,
   "source": "Sens!D63"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：路由到便宜模型（Luna 級）的 token 占比：高",
-  "value": 0.000266018916848187,
+  "value": 0.000256184864900533,
   "source": "Sens!E63"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：日圓兌美元（2026-12-23 收盤，現價日即期匯率）：低",
-  "value": 1566.69185119237,
+  "value": 1481.04082025051,
   "source": "Sens!D64"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：日圓兌美元（2026-12-23 收盤，現價日即期匯率）：低",
-  "value": 5.67530009814021e-05,
+  "value": 5.46549849214095e-05,
   "source": "Sens!E64"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：日圓兌美元（2026-12-23 收盤，現價日即期匯率）：高",
-  "value": 1566.5684172857,
+  "value": 1480.92844781917,
   "source": "Sens!D65"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：日圓兌美元（2026-12-23 收盤，現價日即期匯率）：高",
-  "value": -2.20378038731095e-05,
+  "value": -2.12231215540593e-05,
   "source": "Sens!E65"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media&IP 分部營業利益率（基準＝FY2026 實績，全期持平）：低",
-  "value": 1476.08493566578,
+  "value": 1398.17835861787,
   "source": "Sens!D66"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media&IP 分部營業利益率（基準＝FY2026 實績，全期持平）：低",
-  "value": -0.0577798009275995,
+  "value": -0.0558972062643957,
   "source": "Sens!E66"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media&IP 分部營業利益率（基準＝FY2026 實績，全期持平）：高",
-  "value": 1662.04681118233,
+  "value": 1568.24625273791,
   "source": "Sens!D67"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media&IP 分部營業利益率（基準＝FY2026 實績，全期持平）：高",
-  "value": 0.060924096887095,
+  "value": 0.058939054055196,
   "source": "Sens!E67"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：インターネット広告 分部營業利益率（基準＝FY2026 實績）：低",
-  "value": 1461.2515930036,
+  "value": 1384.60463441413,
   "source": "Sens!D68"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：インターネット広告 分部營業利益率（基準＝FY2026 實績）：低",
-  "value": -0.0672482771232219,
+  "value": -0.065062697106934,
   "source": "Sens!E68"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：インターネット広告 分部營業利益率（基準＝FY2026 實績）：高",
-  "value": 1695.65515970929,
+  "value": 1598.99213991059,
   "source": "Sens!D69"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：インターネット広告 分部營業利益率（基準＝FY2026 實績）：高",
-  "value": 0.0823771068558501,
+  "value": 0.0796998373963862,
   "source": "Sens!E69"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：ゲーム 分部營業利益率（基準＝FY2026 實績）：低",
-  "value": 1336.77690299154,
+  "value": 1293.26913714091,
   "source": "Sens!D70"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：ゲーム 分部營業利益率（基準＝FY2026 實績）：低",
-  "value": -0.146703438793671,
+  "value": -0.126735871785534,
   "source": "Sens!E70"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：ゲーム 分部營業利益率（基準＝FY2026 實績）：高",
-  "value": 1682.91522782379,
+  "value": 1587.35979211926,
   "source": "Sens!D71"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：ゲーム 分部營業利益率（基準＝FY2026 實績）：高",
-  "value": 0.074244904658481,
+  "value": 0.0718452371733112,
   "source": "Sens!E71"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：投資育成＋全社費用等 對合併營收比（基準＝FY2026 實績）：低",
-  "value": 1466.64477501126,
+  "value": 1389.53447304927,
   "source": "Sens!D72"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：投資育成＋全社費用等 對合併營收比（基準＝FY2026 實績）：低",
-  "value": -0.0638056804933748,
+  "value": -0.0617338840128004,
   "source": "Sens!E72"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：投資育成＋全社費用等 對合併營收比（基準＝FY2026 實績）：高",
-  "value": 1644.80806652983,
+  "value": 1552.48915374344,
   "source": "Sens!D73"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：投資育成＋全社費用等 對合併營收比（基準＝FY2026 實績）：高",
-  "value": 0.0499201952647874,
+  "value": 0.0482992661553507,
   "source": "Sens!E73"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：全公司營業利益率調整（百分點；基準 0＝不調整；反解用旋鈕）：低",
-  "value": 1329.05188641599,
+  "value": 1285.71709552814,
   "source": "Sens!D74"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：全公司營業利益率調整（百分點；基準 0＝不調整；反解用旋鈕）：低",
-  "value": -0.151634501010879,
+  "value": -0.131835295289751,
   "source": "Sens!E74"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：全公司營業利益率調整（百分點；基準 0＝不調整；反解用旋鈕）：高",
-  "value": 1804.15399713217,
+  "value": 1698.2327860029,
   "source": "Sens!D75"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：全公司營業利益率調整（百分點；基準 0＝不調整；反解用旋鈕）：高",
-  "value": 0.151634501010882,
+  "value": 0.146710866890859,
   "source": "Sens!E75"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：FY2027 營業利益率相對 FY2026 實績的差（只作用於 FY2027；基準＝公司預想隱含值）",
-  "value": 1561.40495941565,
+  "value": 1476.02299526784,
   "source": "Sens!D76"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 營業利益率相對 FY2026 實績的差（只作用於 FY2027；基準＝公司預想隱含值）",
-  "value": -0.00331799604087402,
+  "value": -0.00333356981159028,
   "source": "Sens!E76"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：FY2027 營業利益率相對 FY2026 實績的差（只作用於 FY2027；基準＝公司預想隱含值）",
-  "value": 1574.29805461196,
+  "value": 1488.26845897753,
   "source": "Sens!D77"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 營業利益率相對 FY2026 實績的差（只作用於 FY2027；基準＝公司預想隱含值）",
-  "value": 0.00491197394865606,
+  "value": 0.00493502941800617,
   "source": "Sens!E77"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：AI 增量廣告營收流入營業利益比（邊際；代理商以毛額認列營收，邊際只是毛利率扣變動費用）：低",
-  "value": 1559.65520744932,
+  "value": 1474.63739109531,
   "source": "Sens!D78"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量廣告營收流入營業利益比（邊際；代理商以毛額認列營收，邊際只是毛利率扣變動費用）：低",
-  "value": -0.00443490442887207,
+  "value": -0.00426918204034088,
   "source": "Sens!E78"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：AI 增量廣告營收流入營業利益比（邊際；代理商以毛額認列營收，邊際只是毛利率扣變動費用）：高",
-  "value": 1580.49841042359,
+  "value": 1493.60485304143,
   "source": "Sens!D79"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 增量廣告營收流入營業利益比（邊際；代理商以毛額認列營收，邊際只是毛利率扣變動費用）：高",
-  "value": 0.00886980885774191,
+  "value": 0.00853836408067576,
   "source": "Sens!E79"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失廣告營收）流出營業利益比（邊際）：低",
-  "value": 1585.56715449937,
+  "value": 1498.21498909435,
   "source": "Sens!D80"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失廣告營收）流出營業利益比（邊際）：低",
-  "value": 0.0121053090222187,
+  "value": 0.0116513019260056,
   "source": "Sens!E80"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：AI 侵蝕（損失廣告營收）流出營業利益比（邊際）：高",
-  "value": 1521.08883123337,
+  "value": 1439.54761276991,
   "source": "Sens!D81"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 侵蝕（損失廣告營收）流出營業利益比（邊際）：高",
-  "value": -0.0290527416533293,
+  "value": -0.0279631246224026,
   "source": "Sens!E81"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：營業成本占營收（不含推論成本；基準＝FY2026 實績）：低",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D82"
  },
  {
@@ -2257,7 +2278,7 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：營業成本占營收（不含推論成本；基準＝FY2026 實績）：高",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D83"
  },
  {
@@ -2271,7 +2292,7 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：營業外淨額（稅前利益 − 營業利益，含特別損益，每年）：低",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D84"
  },
  {
@@ -2285,7 +2306,7 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：營業外淨額（稅前利益 − 營業利益，含特別損益，每年）：高",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D85"
  },
  {
@@ -2299,147 +2320,147 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：稅率（稅金 ÷ 稅前利益）：低",
-  "value": 1619.18088595381,
+  "value": 1530.1907467202,
   "source": "Sens!D86"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（稅金 ÷ 稅前利益）：低",
-  "value": 0.0335617550418941,
+  "value": 0.0332425402113841,
   "source": "Sens!E86"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：稅率（稅金 ÷ 稅前利益）：高",
-  "value": 1500.43111132184,
+  "value": 1419.17882620863,
   "source": "Sens!D87"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（稅金 ÷ 稅前利益）：高",
-  "value": -0.0422390566797369,
+  "value": -0.041716898008309,
   "source": "Sens!E87"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：非控制權益占稅後淨利比例：低",
-  "value": 1622.24493735365,
+  "value": 1541.06571532927,
   "source": "Sens!D88"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益占稅後淨利比例：低",
-  "value": 0.035517612086545,
+  "value": 0.0405857294277865,
   "source": "Sens!E88"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：非控制權益占稅後淨利比例：高",
-  "value": 1510.96094619451,
+  "value": 1420.8540414921,
   "source": "Sens!D89"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：非控制權益占稅後淨利比例：高",
-  "value": -0.0355176120865425,
+  "value": -0.0405857294277884,
   "source": "Sens!E89"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收（CF 表）：低",
-  "value": 1541.79552537974,
+  "value": 1457.54791827851,
   "source": "Sens!D90"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收（CF 表）：低",
-  "value": -0.0158351652054509,
+  "value": -0.0158086390276158,
   "source": "Sens!E90"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷占營收（CF 表）：高",
-  "value": 1594.57726238897,
+  "value": 1507.3605994108,
   "source": "Sens!D91"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷占營收（CF 表）：高",
-  "value": 0.0178566756572109,
+  "value": 0.0178267631588007,
   "source": "Sens!E91"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（有形＋無形固定資產取得支出）：低",
-  "value": 1660.55443365052,
+  "value": 1569.62645082616,
   "source": "Sens!D92"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（有形＋無形固定資產取得支出）：低",
-  "value": 0.0599714767355461,
+  "value": 0.0598710158918196,
   "source": "Sens!E92"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（有形＋無形固定資產取得支出）：高",
-  "value": 1539.15643852927,
+  "value": 1455.0572842219,
   "source": "Sens!D93"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（有形＋無形固定資產取得支出）：高",
-  "value": -0.0175197572485895,
+  "value": -0.0174904091369336,
   "source": "Sens!E93"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（負＝現金流入）：低",
-  "value": 1592.3692283758,
+  "value": 1505.30676406831,
   "source": "Sens!D94"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（負＝現金流入）：低",
-  "value": 0.0164472349148939,
+  "value": 0.0164399360256484,
   "source": "Sens!E94"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（負＝現金流入）：高",
-  "value": 1532.90856698721,
+  "value": 1449.12164331995,
   "source": "Sens!D95"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（負＝現金流入）：高",
-  "value": -0.0215079225810154,
+  "value": -0.0214983778796924,
   "source": "Sens!E95"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）：低",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D96"
  },
  {
@@ -2453,7 +2474,7 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）：高",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D97"
  },
  {
@@ -2467,7 +2488,7 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每股股利年增（FY2028 起）：低",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D98"
  },
  {
@@ -2481,7 +2502,7 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：每股股利年增（FY2028 起）：高",
-  "value": 1566.60294177408,
+  "value": 1480.95987841069,
   "source": "Sens!D99"
  },
  {
@@ -2495,449 +2516,463 @@
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 0.64、0.68 平均後 Blume 調整＝0.67×0.66＋0.33）：低",
-  "value": 1692.4119693407,
+  "value": 1599.05692956042,
   "source": "Sens!D100"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 0.64、0.68 平均後 Blume 調整＝0.67×0.66＋0.33）：低",
-  "value": 0.0803069011374071,
+  "value": 0.0797435858130549,
   "source": "Sens!E100"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 0.64、0.68 平均後 Blume 調整＝0.67×0.66＋0.33）：高",
-  "value": 1398.74124314899,
+  "value": 1333.21321878408,
   "source": "Sens!D101"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 0.64、0.68 平均後 Blume 調整＝0.67×0.66＋0.33）：高",
-  "value": -0.107150123460764,
+  "value": -0.0997641204062616,
   "source": "Sens!E101"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 1677.7674284543,
+  "value": 1585.26842839785,
   "source": "Sens!D102"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0709589416156307,
+  "value": 0.0704330694624245,
   "source": "Sens!E102"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 1478.30237227536,
+  "value": 1398.56315367915,
   "source": "Sens!D103"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0563643582838693,
+  "value": -0.0556373781171989,
   "source": "Sens!E103"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：公司債對日本公債利差：低",
-  "value": 1570.94318848369,
+  "value": 1483.24375736789,
   "source": "Sens!D104"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：公司債對日本公債利差：低",
-  "value": 0.0027704829308548,
+  "value": 0.00154216126344675,
   "source": "Sens!E104"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：公司債對日本公債利差：高",
-  "value": 1553.82094654171,
+  "value": 1474.1812542158,
   "source": "Sens!D105"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：公司債對日本公債利差：高",
-  "value": -0.00815905223431601,
+  "value": -0.00457718287558262,
   "source": "Sens!E105"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
-  "value": 1560.15143247166,
+  "value": 1475.14185118037,
   "source": "Sens!D106"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
-  "value": -0.00411815216886546,
+  "value": -0.0039285515530374,
   "source": "Sens!E106"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
-  "value": 1573.0544510765,
+  "value": 1486.777905641,
   "source": "Sens!D107"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
-  "value": 0.00411815216886824,
+  "value": 0.00392855155303562,
   "source": "Sens!E107"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media 組相對倍數 rel_mult（Media&IP、インターネット広告；P/S 與 PSG ",
-  "value": 1478.05119966541,
+  "value": 1392.40813630202,
   "source": "Sens!D108"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 組相對倍數 rel_mult（Media&IP、インターネット広告；P/S 與 PSG ",
-  "value": -0.0565246877478659,
+  "value": -0.0597934781350706,
   "source": "Sens!E108"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media 組相對倍數 rel_mult（Media&IP、インターネット広告；P/S 與 PSG ",
-  "value": 1767.55793946551,
+  "value": 1681.91487610212,
   "source": "Sens!D109"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 組相對倍數 rel_mult（Media&IP、インターネット広告；P/S 與 PSG ",
-  "value": 0.128274365081852,
+  "value": 0.135692398302574,
   "source": "Sens!E109"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Game 組相對倍數 rel_mult（ゲーム；P/S 與 PSG 歷史相對讀數的幾何平均）：低",
-  "value": 1459.90389133233,
+  "value": 1374.26082796894,
   "source": "Sens!D110"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Game 組相對倍數 rel_mult（ゲーム；P/S 與 PSG 歷史相對讀數的幾何平均）：低",
-  "value": -0.0681085472244282,
+  "value": -0.0720472255847011,
   "source": "Sens!E110"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Game 組相對倍數 rel_mult（ゲーム；P/S 與 PSG 歷史相對讀數的幾何平均）：高",
-  "value": 1831.52551530071,
+  "value": 1745.88245193732,
   "source": "Sens!D111"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Game 組相對倍數 rel_mult（ゲーム；P/S 與 PSG 歷史相對讀數的幾何平均）：高",
-  "value": 0.169106393497911,
+  "value": 0.178885719585421,
   "source": "Sens!E111"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：低",
-  "value": 1513.23445360633,
+  "value": 1427.59139024294,
   "source": "Sens!D112"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：低",
-  "value": -0.0340663781132132,
+  "value": -0.036036417289724,
   "source": "Sens!E112"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：高",
-  "value": 1625.78325535313,
+  "value": 1540.14019198973,
   "source": "Sens!D113"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：高",
-  "value": 0.0377762048065824,
+  "value": 0.0399607811405087,
   "source": "Sens!E113"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Game 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：低",
-  "value": 1540.23734613273,
+  "value": 1454.59428276934,
   "source": "Sens!D114"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Game 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：低",
-  "value": -0.0168297881602919,
+  "value": -0.0178030451909615,
   "source": "Sens!E114"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Game 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：高",
-  "value": 1694.75499514696,
+  "value": 1609.11193178357,
   "source": "Sens!D115"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Game 組同業中位 P/S（2026-12-23 現價；Comparable 主腿）：高",
-  "value": 0.0818025103589797,
+  "value": 0.0865331027808882,
   "source": "Sens!E115"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
-  "value": 1383.40882304907,
+  "value": 1332.02298503104,
   "source": "Sens!D116"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
-  "value": -0.116937172681134,
+  "value": -0.100567811154668,
   "source": "Sens!E116"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
-  "value": 1749.79706049908,
+  "value": 1629.89677179033,
   "source": "Sens!D117"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
-  "value": 0.11693717268113,
+  "value": 0.100567811154666,
   "source": "Sens!E117"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：公司 FY2027 預想的營業利益率全期都不回升（FY2027–FY2033 都比 FY2026 實",
-  "value": 1361.63047230263,
+  "value": 1317.6680143524,
   "source": "Sens!D118"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：公司 FY2027 預想的營業利益率全期都不回升（FY2027–FY2033 都比 FY2026 實",
-  "value": -0.130838813081335,
+  "value": -0.1102608291006,
   "source": "Sens!E118"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：遊戲成長 FY2027 為 3.5%（之後線性走到 1%）",
-  "value": 1460.13234539485,
+  "value": 1382.75922128572,
   "source": "Sens!D119"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：遊戲成長 FY2027 為 3.5%（之後線性走到 1%）",
-  "value": -0.0679627195507859,
+  "value": -0.0663087896954722,
   "source": "Sens!E119"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：遊戲成長 3.5%，且 FY2027 不採公司預想的利益率",
-  "value": 1467.73828103457,
+  "value": 1389.98310410332,
   "source": "Sens!D120"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：遊戲成長 3.5%，且 FY2027 不採公司預想的利益率",
-  "value": -0.0631076695333853,
+  "value": -0.0614309513941723,
   "source": "Sens!E120"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：β 只用 Investing.com 的 0.68（調整後 0.79）；其餘不變",
-  "value": 1558.14456801805,
+  "value": 1473.04929195433,
   "source": "Sens!D121"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：β 只用 Investing.com 的 0.68（調整後 0.79）；其餘不變",
-  "value": -0.00539918158614539,
+  "value": -0.00534152651376729,
   "source": "Sens!E121"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：原 v0.1『全公司單一 P/S』讀數：Game 組改用 Media 組的同業中位 P/S 與 re",
-  "value": 1437.47068240444,
+  "value": 1351.82761904104,
   "source": "Sens!D122"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：原 v0.1『全公司單一 P/S』讀數：Game 組改用 Media 組的同業中位 P/S 與 re",
-  "value": -0.0824281992113483,
+  "value": -0.0871949748619973,
   "source": "Sens!E122"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：分部相對倍數 1.00（兩組同時；Assumed 讀數，分部與同業同倍數）",
-  "value": 3979.25327116465,
+  "value": 3893.61020780126,
   "source": "Sens!D123"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：分部相對倍數 1.00（兩組同時；Assumed 讀數，分部與同業同倍數）",
-  "value": 1.54005221428884,
+  "value": 1.62911255366333,
   "source": "Sens!E123"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：ゲーム分部相對倍數 1.00（Media 組維持全公司相對值）",
-  "value": 2755.96233551981,
+  "value": 2670.31927215641,
   "source": "Sens!D124"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：ゲーム分部相對倍數 1.00（Media 組維持全公司相對值）",
-  "value": 0.759196451143427,
+  "value": 0.803100348013548,
   "source": "Sens!E124"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：Media&IP 與インターネット広告 相對倍數 1.00（Game 組維持全公司相對值）",
-  "value": 2789.89387741892,
+  "value": 2704.25081405553,
   "source": "Sens!D125"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：Media&IP 與インターネット広告 相對倍數 1.00（Game 組維持全公司相對值）",
-  "value": 0.78085576314541,
+  "value": 0.826012205649782,
   "source": "Sens!E125"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季（2026-09-30）中位（Media 組 2 家、Game 組 3 ",
-  "value": 1968.04873347272,
+  "value": 1882.40567010933,
   "source": "Sens!D126"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季（2026-09-30）中位（Media 組 2 家、Game 組 3 ",
-  "value": 0.256252417887094,
+  "value": 0.271071348758929,
   "source": "Sens!E126"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 P/S 讀數（兩組同時，ps_only）",
-  "value": 1487.73691263371,
+  "value": 1402.09384927032,
   "source": "Sens!D127"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 P/S 讀數（兩組同時，ps_only）",
-  "value": -0.0503420662871072,
+  "value": -0.053253319208757,
   "source": "Sens!E127"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（兩組同時，psg_only）",
-  "value": 1658.78444106865,
+  "value": 1573.14137770525,
   "source": "Sens!D128"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（兩組同時，psg_only）",
-  "value": 0.0588416482801841,
+  "value": 0.0622444271707683,
   "source": "Sens!E128"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型",
-  "value": 1566.82020749695,
+  "value": 1481.15767396124,
   "source": "Sens!D129"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：模型組合：token 價格取 Sol 級，但 70% token 路由到 Luna 級便宜模型",
-  "value": 0.00013868588975452,
+  "value": 0.000133559020360607,
   "source": "Sens!E129"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
   "label": "敏感度：DCF 權重 70%（顯示評等翻轉點；其餘不變）",
-  "value": 1749.79706049908,
+  "value": 1629.89677179033,
   "source": "Sens!D130"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重 70%（顯示評等翻轉點；其餘不變）",
-  "value": 0.11693717268113,
+  "value": 0.100567811154666,
   "source": "Sens!E130"
  },
  {
   "page": "CyberAgent",
   "fig": "圖1",
-  "label": "敏感度：轉換公司債視為轉換（價內假設；現價價外）：債務扣除、股數加 26.51 百萬股",
-  "value": 1524.44639430329,
+  "label": "敏感度：轉換公司債兩個方法都視為轉換：債務扣除、股數加 26.51 百萬股",
+  "value": 1453.42358923986,
   "source": "Sens!D131"
  },
  {
   "page": "CyberAgent",
   "fig": "圖3",
-  "label": "敏感度相對基準：轉換公司債視為轉換（價內假設；現價價外）：債務扣除、股數加 26.51 百萬股",
-  "value": -0.0269095291133874,
+  "label": "敏感度相對基準：轉換公司債兩個方法都視為轉換：債務扣除、股數加 26.51 百萬股",
+  "value": -0.01859354164299,
   "source": "Sens!E131"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "圖1",
+  "label": "敏感度：轉換公司債三情境都當債務（前次口徑）",
+  "value": 1532.44156435864,
+  "source": "Sens!D132"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "圖3",
+  "label": "敏感度相對基準：轉換公司債三情境都當債務（前次口徑）",
+  "value": 0.034762377224697,
+  "source": "Sens!E132"
  },
  {
   "page": "CyberAgent",
@@ -3279,7 +3314,7 @@
   "page": "CyberAgent",
   "fig": "表5",
   "label": "其他收入（淨額，含特別損益） FY2026",
-  "value": -0.649999999999991,
+  "value": -0.649999999999992,
   "source": "PL!E118"
  },
  {
