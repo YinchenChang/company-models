@@ -1,0 +1,140 @@
+{
+ "folder": "physical_ai/li_auto",
+ "own_symbol": "2015.HK",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E49",
+   "kind": "value",
+   "symbol": "2015.HK",
+   "anchor": 43.62,
+   "anchor_close": 43.619999
+  },
+  {
+   "sheet": "In",
+   "cell": "B49",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2015.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H49",
+   "kind": "note",
+   "symbol": "2015.HK",
+   "anchor": 43.619999,
+   "anchor_close": 43.619999
+  },
+  {
+   "sheet": "In",
+   "cell": "E50",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "2015.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "E51",
+   "kind": "value",
+   "symbol": "LI",
+   "anchor": 10.39,
+   "anchor_close": 10.39
+  },
+  {
+   "sheet": "In",
+   "cell": "B51",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "LI"
+  },
+  {
+   "sheet": "In",
+   "cell": "H51",
+   "kind": "note",
+   "symbol": "LI",
+   "anchor": 10.39,
+   "anchor_close": 10.39
+  },
+  {
+   "sheet": "In",
+   "cell": "E53",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "CNY=X",
+     "anchor_close": 6.6665,
+     "text": "6.6665"
+    },
+    {
+     "symbol": "HKD=X",
+     "anchor_close": 7.8426,
+     "text": "7.8426"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H53",
+   "kind": "note",
+   "symbol": "CNY=X",
+   "anchor": 6.6665,
+   "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "E77",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "1211.HK",
+     "anchor_close": 62.349998,
+     "text": "62.35"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B77",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "1211.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H77",
+   "kind": "note",
+   "symbol": "1211.HK",
+   "anchor": 62.349998,
+   "anchor_close": 62.349998
+  },
+  {
+   "sheet": "In",
+   "cell": "E78",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9868.HK",
+     "anchor_close": 36.619999,
+     "text": "36.62"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B78",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9868.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H78",
+   "kind": "note",
+   "symbol": "9868.HK",
+   "anchor": 36.619999,
+   "anchor_close": 36.619999
+  }
+ ]
+}

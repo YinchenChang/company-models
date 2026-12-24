@@ -11,7 +11,7 @@ px_inputs.json 列的代號在三份收盤檔都找不到時直接報錯停下�
 被 tools/physical_px 隔離（沿用舊收盤）的代號，prices.csv 仍是舊值，本程式照用，所以不會換到可疑價格。
 敏感度案例改過的格（值不再等於錨點）由 hook 略過，保留案例值；讀回 LibreOffice 重算檔再存的步驟同樣略過（已換過價）。
 """
-import csv, json, os, runpy, sys, tempfile
+import csv, glob, json, os, runpy, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -44,6 +44,9 @@ def missing_symbols(folder, closes):
 def main():
     folder = sys.argv[1]
     script = os.path.join(ROOT, "physical_ai", folder, f"build_{folder}.py")
+    if not os.path.exists(script):      # 少數模型的建置程式用股票代號命名（build_rrx.py）；只有一支時才採用
+        alt = glob.glob(os.path.join(ROOT, "physical_ai", folder, "build_*.py"))
+        script = alt[0] if len(alt) == 1 else script
     if not os.path.exists(os.path.join(ROOT, "physical_ai", folder, "px_inputs.json")):
         sys.exit(f"physical_ai/{folder}/px_inputs.json 不存在（先跑 tools/physical_px/make_px_inputs.py）")
     os.environ.setdefault("WEEKLY_PX_FILE", merged_closes())
