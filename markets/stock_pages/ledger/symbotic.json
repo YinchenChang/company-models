@@ -2,36 +2,36 @@
  {
   "page": "Symbotic",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-21）",
-  "value": 34.419998,
-  "source": "Yahoo Finance 日線 SYM（physical_ai/map/data/prices.csv，每週換價 2026-12-22 抓取）"
+  "label": "最新收盤（2026-12-23）",
+  "value": 33.619999,
+  "source": "Yahoo Finance 日線 SYM（physical_ai/map/data/prices.csv，每週換價 2026-12-24 抓取）"
  },
  {
   "page": "Symbotic",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 13.8185542935835,
+  "value": 12.7592229451119,
   "source": "Val!B9"
  },
  {
   "page": "Symbotic",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 12.1396137043076,
+  "value": 12.1480990936912,
   "source": "Val!B10"
  },
  {
   "page": "Symbotic",
   "fig": "估值",
   "label": "同業比較目標價（前瞻本益比）",
-  "value": 15.4974948828593,
+  "value": 13.3703467965325,
   "source": "Val!B11"
  },
  {
   "page": "Symbotic",
   "fig": "橫幅",
-  "label": "模型現價（2026-12-21）",
-  "value": 34.419998,
+  "label": "模型現價（2026-12-23）",
+  "value": 33.619999,
   "source": "Val!B12"
  },
  {
@@ -52,84 +52,84 @@
   "page": "Symbotic",
   "fig": "橫幅",
   "label": "上檔空間（收盤）",
-  "value": -0.5985312290377385,
+  "value": -0.620487111105747,
   "source": "本頁計算：加權目標價 ÷ 收盤 − 1"
  },
  {
   "page": "Symbotic",
   "fig": "橫幅",
   "label": "距最近評等邊界（百分點）",
-  "value": 9.85312290377392,
+  "value": 12.0487111105748,
   "source": "Val!B20"
  },
  {
   "page": "Symbotic",
   "fig": "橫幅",
   "label": "翻轉目標價（升一級／降一級）",
-  "value": "17.21／（已是最低級）",
+  "value": "16.81／（已是最低級）",
   "source": "Val!B21"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境現金流折現 樂觀（A）",
-  "value": 18.5486506801577,
+  "value": 18.5616158804841,
   "source": "Val!B4"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境現金流折現 基準（B）",
-  "value": 11.896331368769,
+  "value": 11.9046467078201,
   "source": "Val!C4"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境現金流折現 保守（C）",
-  "value": 6.21714139953484,
+  "value": 6.2214870786407,
   "source": "Val!D4"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境同業比較 樂觀（A）",
-  "value": 20.7728228189377,
+  "value": 19.0230105162207,
   "source": "Val!B6"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境同業比較 基準（B）",
-  "value": 15.1925608170929,
+  "value": 13.0860401998706,
   "source": "Val!C6"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境同業比較 保守（C）",
-  "value": 10.8320350783138,
+  "value": 8.28629627016825,
   "source": "Val!D6"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 19.6607367495477,
+  "value": 18.7923131983524,
   "source": "Val!B7"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 13.544446092931,
+  "value": 12.4953434538453,
   "source": "Val!C7"
  },
  {
   "page": "Symbotic",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 8.5245882389243,
+  "value": 7.25389167440447,
   "source": "Val!D7"
  },
  {
@@ -143,14 +143,14 @@
   "page": "Symbotic",
   "fig": "命題",
   "label": "現價 ÷ 模型 FY2028 每股盈餘",
-  "value": 57.7002704930092,
+  "value": 56.3591850375674,
   "source": "Val!B33"
  },
  {
   "page": "Symbotic",
   "fig": "命題",
   "label": "加權目標價 ÷ 模型 FY2028 每股盈餘",
-  "value": 23.1648566790184,
+  "value": 21.3890371293329,
   "source": "Val!B31"
  },
  {
@@ -178,28 +178,28 @@
   "page": "Symbotic",
   "fig": "命題",
   "label": "市值（全部普通股，十億美元）",
-  "value": 20.8483111933931,
+  "value": 20.3637490470966,
   "source": "Val!B40"
  },
  {
   "page": "Symbotic",
   "fig": "命題",
   "label": "只以 A 類計的市值",
-  "value": 4.50182984787777,
+  "value": 4.39719708826889,
   "source": "Val!B41"
  },
  {
   "page": "Symbotic",
   "fig": "命題",
   "label": "企業價值（十億美元）",
-  "value": 18.6736941933931,
+  "value": 18.1891320470966,
   "source": "Val!B44"
  },
  {
   "page": "Symbotic",
   "fig": "命題",
   "label": "企業價值 ÷ FY2026 營收",
-  "value": 6.65750446570392,
+  "value": 6.48474943290373,
   "source": "Val!B45"
  },
  {
@@ -241,14 +241,14 @@
   "page": "Symbotic",
   "fig": "圖1",
   "label": "目標價＝現價所需的一般新簽訂單",
-  "value": 28.3096169411419,
+  "value": 27.09461339086693,
   "source": "Recon!C16"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "升一級所需的一般新簽訂單",
-  "value": 6.74882304352347,
+  "value": 7.275818648267241,
   "source": "Recon!C17"
  },
  {
@@ -262,7 +262,7 @@
   "page": "Symbotic",
   "fig": "圖1",
   "label": "升一級所需的 Systems 毛利率",
-  "value": 0.33488118566721,
+  "value": 0.3594650120716514,
   "source": "Recon!C19"
  },
  {
@@ -290,7 +290,7 @@
   "page": "Symbotic",
   "fig": "命題",
   "label": "FY2027–FY2032 累計營收中既有 backlog 占比",
-  "value": 0.446722994802367,
+  "value": 0.446722994802366,
   "source": "Recon!B9"
  },
  {
@@ -899,980 +899,980 @@
   "page": "Symbotic",
   "fig": "表4",
   "label": "股權價值（基準）",
-  "value": 6.24350680497181,
+  "value": 6.2435068049718,
   "source": "DCF!B64"
  },
  {
   "page": "Symbotic",
   "fig": "表4",
   "label": "現金流折現（基準，12 個月後）",
-  "value": 11.896331368769,
+  "value": 11.9046467078201,
   "source": "DCF!B66"
  },
  {
   "page": "Symbotic",
   "fig": "表4",
   "label": "現金流折現（基準，終值改用 FY2031）",
-  "value": 13.154829850028955,
+  "value": 13.164024858722959,
   "source": "本頁計算：DCF!B66 ×（B64 ＋ B59 ×（F46 ÷ G46 − 1））÷ B64"
  },
  {
   "page": "Symbotic",
   "fig": "表4",
   "label": "基準情境目標價（終值改用 FY2031）",
-  "value": 14.173695333560929,
+  "value": 13.12503252929678,
   "source": "本頁計算：0.5 × 上一列 ＋ 0.5 × Val!C6"
  },
  {
   "page": "Symbotic",
   "fig": "表4",
   "label": "加權目標價（只換基準情境的終值年）",
-  "value": 14.133178913898464,
+  "value": 13.07406748283764,
   "source": "本頁計算：Val!B9 ＋ 情境權重 50% ×（上一列 − Val!C7）"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：運作中系統數（FY2026 年末）（低）",
-  "value": 13.8406225834534,
+  "value": 12.7797909495814,
   "source": "Sens!D5"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：運作中系統數（FY2026 年末）（低）",
-  "value": 0.00159700424523757,
+  "value": 0.001612010743756276,
   "source": "Sens!E5"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：運作中系統數（FY2026 年末）（高）",
-  "value": 13.7979097643503,
+  "value": 12.7399819086727,
   "source": "Sens!D6"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：運作中系統數（FY2026 年末）（高）",
-  "value": -0.0014939717132918,
+  "value": -0.001508010050609743,
   "source": "Sens!E6"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：RPO 中 FY2027 認列比例（2026-09-27～2027-09）（低）",
-  "value": 14.1419988515081,
+  "value": 13.0033944532417,
   "source": "Sens!D7"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：RPO 中 FY2027 認列比例（2026-09-27～2027-09）（低）",
-  "value": 0.0234065410210669,
+  "value": 0.01913686352062238,
   "source": "Sens!E7"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：RPO 中 FY2027 認列比例（2026-09-27～2027-09）（高）",
-  "value": 13.4951097356588,
+  "value": 12.5150514369821,
   "source": "Sens!D8"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：RPO 中 FY2027 認列比例（2026-09-27～2027-09）（高）",
-  "value": -0.0234065410210739,
+  "value": -0.01913686352062227,
   "source": "Sens!E8"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：RPO 中 Systems 占比（其餘為 15 年期軟體維護與營運服務）（低）",
-  "value": 12.6780575986656,
+  "value": 11.8202904892585,
   "source": "Sens!D9"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：RPO 中 Systems 占比（其餘為 15 年期軟體維護與營運服務）（低）",
-  "value": -0.0825337202928296,
+  "value": -0.07358852963793594,
   "source": "Sens!E9"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：RPO 中 Systems 占比（其餘為 15 年期軟體維護與營運服務）（高）",
-  "value": 14.8164889016366,
+  "value": 13.5807888439836,
   "source": "Sens!D10"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：RPO 中 Systems 占比（其餘為 15 年期軟體維護與營運服務）（高）",
-  "value": 0.0722170052562214,
+  "value": 0.06438996343319214,
   "source": "Sens!E10"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：其餘 RPO（FY2027 以後）認列年數（自 FY2028 起平均）（低）",
-  "value": 18.6134427258008,
+  "value": 16.6670726445147,
   "source": "Sens!D11"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：其餘 RPO（FY2027 以後）認列年數（自 FY2028 起平均）（低）",
-  "value": 0.34698915171204,
+  "value": 0.3062764649707694,
   "source": "Sens!E11"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：其餘 RPO（FY2027 以後）認列年數（自 FY2028 起平均）（高）",
-  "value": 10.2223879694205,
+  "value": 9.82833567055977,
   "source": "Sens!D12"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：其餘 RPO（FY2027 以後）認列年數（自 FY2028 起平均）（高）",
-  "value": -0.260241863784031,
+  "value": -0.2297073487280792,
   "source": "Sens!E12"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：尾端：既有 Systems backlog 取消或無限期遞延比例（高）",
-  "value": 11.3094615647642,
+  "value": 10.6935715422344,
   "source": "Sens!D13"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：尾端：既有 Systems backlog 取消或無限期遞延比例（高）",
-  "value": -0.181574184644219,
+  "value": -0.1618947652034607,
   "source": "Sens!E13"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：一般新簽 Systems 訂單速度 FY2027（不含 EMAA 與 Walmart 門市",
-  "value": 13.0203462553395,
+  "value": 11.9110381932981,
   "source": "Sens!D14"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：一般新簽 Systems 訂單速度 FY2027（不含 EMAA 與 Walmart 門市",
-  "value": -0.0577634983577579,
+  "value": -0.06647620748242677,
   "source": "Sens!E14"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：一般新簽 Systems 訂單速度 FY2027（不含 EMAA 與 Walmart 門市",
-  "value": 14.6167623318274,
+  "value": 13.6074076969257,
   "source": "Sens!D15"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：一般新簽 Systems 訂單速度 FY2027（不含 EMAA 與 Walmart 門市",
-  "value": 0.0577634983577509,
+  "value": 0.06647620748242677,
   "source": "Sens!E15"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：新簽訂單年增 FY2028 起（讀線模型 AS/RS 市場 2026→2032 年複合）（",
-  "value": 13.7328174823878,
+  "value": 12.6674304063376,
   "source": "Sens!D16"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：新簽訂單年增 FY2028 起（讀線模型 AS/RS 市場 2026→2032 年複合）（",
-  "value": -0.006204470407987,
+  "value": -0.007194210742235363,
   "source": "Sens!E16"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：新簽訂單年增 FY2028 起（讀線模型 AS/RS 市場 2026→2032 年複合）（",
-  "value": 13.8932611081589,
+  "value": 12.8389800362333,
   "source": "Sens!D17"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：新簽訂單年增 FY2028 起（讀線模型 AS/RS 市場 2026→2032 年複合）（",
-  "value": 0.00540626848425729,
+  "value": 0.006250936398282558,
   "source": "Sens!E17"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：Walmart 門市後場系統（400 套）簽約金額，FY2028 簽約（低）",
-  "value": 13.5293544921557,
+  "value": 12.2903294601475,
   "source": "Sens!D18"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：Walmart 門市後場系統（400 套）簽約金額，FY2028 簽約（低）",
-  "value": -0.0209283688643237,
+  "value": -0.03674937627326547,
   "source": "Sens!E18"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：Walmart 門市後場系統（400 套）簽約金額，FY2028 簽約（高）",
-  "value": 14.1077540950113,
+  "value": 13.2281164300763,
   "source": "Sens!D19"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：Walmart 門市後場系統（400 套）簽約金額，FY2028 簽約（高）",
-  "value": 0.0209283688643238,
+  "value": 0.03674937627326558,
   "source": "Sens!E19"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：門市後場系統認列年數（FY2029 起平均）（低）",
-  "value": 13.9713379792485,
+  "value": 13.0072973550355,
   "source": "Sens!D20"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：門市後場系統認列年數（FY2029 起平均）（低）",
-  "value": 0.0110564160634332,
+  "value": 0.01944275219508085,
   "source": "Sens!E20"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：門市後場系統認列年數（FY2029 起平均）（高）",
-  "value": 13.5893787650859,
+  "value": 12.3871113302265,
   "source": "Sens!D21"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：門市後場系統認列年數（FY2029 起平均）（高）",
-  "value": -0.0165846240951569,
+  "value": -0.02916412829262127,
   "source": "Sens!E21"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：新簽 Systems 訂單認列年數（簽約次年起平均）（低）",
-  "value": 16.4004452679094,
+  "value": 14.9463984229983,
   "source": "Sens!D22"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：新簽 Systems 訂單認列年數（簽約次年起平均）（低）",
-  "value": 0.186842336721489,
+  "value": 0.171419175548172,
   "source": "Sens!E22"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：新簽 Systems 訂單認列年數（簽約次年起平均）（高）",
-  "value": 11.2008442823939,
+  "value": 10.536203393447,
   "source": "Sens!D23"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：新簽 Systems 訂單認列年數（簽約次年起平均）（高）",
-  "value": -0.189434433991775,
+  "value": -0.1742284433172747,
   "source": "Sens!E23"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：新簽訂單中 Walmart 占比（不含門市後場）（低）",
-  "value": 14.3670744334756,
+  "value": 13.1884373228859,
   "source": "Sens!D24"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：新簽訂單中 Walmart 占比（不含門市後場）（低）",
-  "value": 0.0396944664570882,
+  "value": 0.03363953899233607,
   "source": "Sens!E24"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：新簽訂單中 Walmart 占比（不含門市後場）（高）",
-  "value": 13.2700341536913,
+  "value": 12.3300085673379,
   "source": "Sens!D25"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：新簽訂單中 Walmart 占比（不含門市後場）（高）",
-  "value": -0.0396944664570952,
+  "value": -0.03363953899233596,
   "source": "Sens!E25"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：尾端：Walmart 停止新簽約（含門市後場）（高）",
-  "value": 11.4081817753873,
+  "value": 9.66895408509636,
   "source": "Sens!D26"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：尾端：Walmart 停止新簽約（含門市後場）（高）",
-  "value": -0.17443015144612,
+  "value": -0.2421988292946501,
   "source": "Sens!E26"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：每年新增運作中系統數 FY2027 起（低）",
-  "value": 13.7133520350253,
+  "value": 12.6611727320245,
   "source": "Sens!D27"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：每年新增運作中系統數 FY2027 起（低）",
-  "value": -0.00761311612800542,
+  "value": -0.00768465395652973,
   "source": "Sens!E27"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：每年新增運作中系統數 FY2027 起（高）",
-  "value": 13.9412902619013,
+  "value": 12.8736148603804,
   "source": "Sens!D28"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：每年新增運作中系統數 FY2027 起（高）",
-  "value": 0.00888196881599912,
+  "value": 0.008965429615940934,
   "source": "Sens!E28"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：軟體維護收入：每套運作中系統每年（低）",
-  "value": 13.38061311311,
+  "value": 12.3824713037246,
   "source": "Sens!D29"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：軟體維護收入：每套運作中系統每年（低）",
-  "value": -0.0316922574655189,
+  "value": -0.02952778887930896,
   "source": "Sens!E29"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：軟體維護收入：每套運作中系統每年（高）",
-  "value": 13.970846477924,
+  "value": 12.8902367272795,
   "source": "Sens!D30"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：軟體維護收入：每套運作中系統每年（高）",
-  "value": 0.0110208478473914,
+  "value": 0.01026816309513534,
   "source": "Sens!E30"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營運服務營收 ÷ Systems 營收（低）",
-  "value": 13.6485962471141,
+  "value": 12.6119097716238,
   "source": "Sens!D31"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運服務營收 ÷ Systems 營收（低）",
-  "value": -0.0122992639359038,
+  "value": -0.01154562265443726,
   "source": "Sens!E31"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營運服務營收 ÷ Systems 營收（高）",
-  "value": 13.9416565909925,
+  "value": 12.8659233366009,
   "source": "Sens!D32"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運服務營收 ÷ Systems 營收（高）",
-  "value": 0.00890847875932721,
+  "value": 0.008362608910276847,
   "source": "Sens!E32"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：Systems 毛利率 FY2029 目標（FY2026 起線性收斂）（低）",
-  "value": 12.7462306239641,
+  "value": 11.7419937619452,
   "source": "Sens!D33"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：Systems 毛利率 FY2029 目標（FY2026 起線性收斂）（低）",
-  "value": -0.077600279076757,
+  "value": -0.07972501049183434,
   "source": "Sens!E33"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：情境 B：Systems 毛利率 FY2029 目標（FY2026 起線性收斂）（高）",
-  "value": 14.8908779632028,
+  "value": 13.7764521282786,
   "source": "Sens!D34"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 B：Systems 毛利率 FY2029 目標（FY2026 起線性收斂）（高）",
-  "value": 0.07760027907675,
+  "value": 0.07972501049183434,
   "source": "Sens!E34"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：軟體維護毛利率（低）",
-  "value": 13.6053819370357,
+  "value": 12.5760878392955,
   "source": "Sens!D35"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：軟體維護毛利率（低）",
-  "value": -0.0154265310262437,
+  "value": -0.01435315509449253,
   "source": "Sens!E35"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：軟體維護毛利率（高）",
-  "value": 13.9265415832779,
+  "value": 12.8519941845225,
   "source": "Sens!D36"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：軟體維護毛利率（高）",
-  "value": 0.00781465900123446,
+  "value": 0.007270916090242219,
   "source": "Sens!E36"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營運服務毛利率（低）",
-  "value": 13.3391919007691,
+  "value": 12.3461623267956,
   "source": "Sens!D37"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運服務毛利率（低）",
-  "value": -0.0346897644015471,
+  "value": -0.03237349328350314,
   "source": "Sens!E37"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營運服務毛利率（高）",
-  "value": 13.8374254929436,
+  "value": 12.7754840231458,
   "source": "Sens!D38"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運服務毛利率（高）",
-  "value": 0.00136564208955381,
+  "value": 0.001274456767771381,
   "source": "Sens!E38"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營業費用（研發＋銷管＋重組）年增 FY2027 起（低）",
-  "value": 15.1275968585156,
+  "value": 13.9631808120838,
   "source": "Sens!D39"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用（研發＋銷管＋重組）年增 FY2027 起（低）",
-  "value": 0.0947307900031149,
+  "value": 0.09435981110692504,
   "source": "Sens!E39"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營業費用（研發＋銷管＋重組）年增 FY2027 起（高）",
-  "value": 11.574057623773,
+  "value": 10.6649678559062,
   "source": "Sens!D40"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用（研發＋銷管＋重組）年增 FY2027 起（高）",
-  "value": -0.162426301776931,
+  "value": -0.1641365699317932,
   "source": "Sens!E40"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：業外收入淨額 FY2027 起（利息收入為主）（低）",
-  "value": 13.3397759254833,
+  "value": 12.4023817427165,
   "source": "Sens!D41"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：業外收入淨額 FY2027 起（利息收入為主）（低）",
-  "value": -0.0346475005943651,
+  "value": -0.02796731461864665,
   "source": "Sens!E41"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：業外收入淨額 FY2027 起（利息收入為主）（高）",
-  "value": 14.4569254510503,
+  "value": 13.2350112149724,
   "source": "Sens!D42"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：業外收入淨額 FY2027 起（利息收入為主）（高）",
-  "value": 0.0461966674591436,
+  "value": 0.03728975282485969,
   "source": "Sens!E42"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：權益法投資損益（Exol）FY2027 起（低）",
-  "value": 13.1967642051417,
+  "value": 12.2957928121308,
   "source": "Sens!D43"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法投資損益（Exol）FY2027 起（低）",
-  "value": -0.0449967540186547,
+  "value": -0.0363211878164289,
   "source": "Sens!E43"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：權益法投資損益（Exol）FY2027 起（高）",
-  "value": 14.4403443820252,
+  "value": 13.2226530780929,
   "source": "Sens!D44"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：權益法投資損益（Exol）FY2027 起（高）",
-  "value": 0.0449967540186473,
+  "value": 0.03632118781642135,
   "source": "Sens!E44"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：有效稅率（經濟口徑：全部 V 類視同轉換為 A 類，公司層級課稅）（低）",
-  "value": 15.1360932823096,
+  "value": 13.9501208078156,
   "source": "Sens!D45"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（經濟口徑：全部 V 類視同轉換為 A 類，公司層級課稅）（低）",
-  "value": 0.095345646203951,
+  "value": 0.0933362374673401,
   "source": "Sens!E45"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：有效稅率（經濟口徑：全部 V 類視同轉換為 A 類，公司層級課稅）（高）",
-  "value": 13.3244771728112,
+  "value": 12.312636246598,
   "source": "Sens!D46"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（經濟口徑：全部 V 類視同轉換為 A 類，公司層級課稅）（高）",
-  "value": -0.0357546173264824,
+  "value": -0.03500108905025345,
   "source": "Sens!E46"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：RSU＋PSU 流通在外（2026-09-26）（高）",
-  "value": 13.6780413690312,
+  "value": 12.6294817512834,
   "source": "Sens!D47"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：RSU＋PSU 流通在外（2026-09-26）（高）",
-  "value": -0.010168424392814,
+  "value": -0.01016842439281962,
   "source": "Sens!E47"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：Exol 投資計入比例（低）",
-  "value": 13.6761414434114,
+  "value": 12.6167105507108,
   "source": "Sens!D48"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：Exol 投資計入比例（低）",
-  "value": -0.0103059153039061,
+  "value": -0.01116936313552663,
   "source": "Sens!E48"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：TRA 扣除比例（高）",
-  "value": 13.3483986812109,
+  "value": 12.2887387017352,
   "source": "Sens!D49"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：TRA 扣除比例（高）",
-  "value": -0.0340235021973978,
+  "value": -0.03687405145287026,
   "source": "Sens!E49"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 14.3453638148841,
+  "value": 13.2858552912069,
   "source": "Sens!D50"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.0381233456198251,
+  "value": 0.04127464096837929,
   "source": "Sens!E50"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 13.4210032451502,
+  "value": 12.3618560665517,
   "source": "Sens!D51"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.028769366171532,
+  "value": -0.03114350147102263,
   "source": "Sens!E51"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 Blume 調整後中位數）（低）",
-  "value": 14.2748419648003,
+  "value": 13.2153539215734,
   "source": "Sens!D52"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 Blume 調整後中位數）（低）",
-  "value": 0.0330199282444961,
+  "value": 0.0357491187687291,
   "source": "Sens!E52"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：β（兩來源 Blume 調整後中位數）（高）",
-  "value": 13.4625261432143,
+  "value": 12.4033569334104,
   "source": "Sens!D53"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源 Blume 調整後中位數）（高）",
-  "value": -0.0257645005986276,
+  "value": -0.02789088436124809,
   "source": "Sens!E53"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 13.7967764808347,
+  "value": 12.7374299100318,
   "source": "Sens!D54"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.00157598344125709,
+  "value": -0.001708022124376152,
   "source": "Sens!E54"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 13.8403321063323,
+  "value": 12.7810159801919,
   "source": "Sens!D55"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.0015759834412572,
+  "value": 0.00170802212436838,
   "source": "Sens!E55"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 13.989192271009,
+  "value": 12.929980195664,
   "source": "Sens!D56"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.0123484681392998,
+  "value": 0.0133830446639791,
   "source": "Sens!E56"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（只用於 Sens ±1pt）（低）",
-  "value": 14.1792479181595,
+  "value": 13.1201686885713,
   "source": "Sens!D57"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（只用於 Sens ±1pt）（低）",
-  "value": 0.0261021244996291,
+  "value": 0.02828900670613943,
   "source": "Sens!E57"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（只用於 Sens ±1pt）（高）",
-  "value": 13.5092642081801,
+  "value": 12.4497166710495,
   "source": "Sens!D58"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（只用於 Sens ±1pt）（高）",
-  "value": -0.0223822318045973,
+  "value": -0.02425745481475194,
   "source": "Sens!E58"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（低）",
-  "value": 13.7617380854403,
+  "value": 12.702367023378,
   "source": "Sens!D59"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（低）",
-  "value": -0.00411158844377679,
+  "value": -0.004456064603501564,
   "source": "Sens!E59"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（高）",
-  "value": 14.0392240602135,
+  "value": 12.9800469562625,
   "source": "Sens!D60"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（高）",
-  "value": 0.0159690921308944,
+  "value": 0.01730701094420484,
   "source": "Sens!E60"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（含資本化軟體）（低）",
-  "value": 14.0327411489665,
+  "value": 12.9735595135676,
   "source": "Sens!D61"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（含資本化軟體）（低）",
-  "value": 0.0154999467261532,
+  "value": 0.01679855970678945,
   "source": "Sens!E61"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（含資本化軟體）（高）",
-  "value": 13.3923888994898,
+  "value": 12.3327596684497,
   "source": "Sens!D62"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（含資本化軟體）（高）",
-  "value": -0.0308400853692477,
+  "value": -0.03342392232636537,
   "source": "Sens!E62"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收（FY2030 起；FY2026 起線性收斂）（低）",
-  "value": 14.4648489609649,
+  "value": 13.4059693617864,
   "source": "Sens!D63"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收（FY2030 起；FY2026 起線性收斂）（低）",
-  "value": 0.0467700639046953,
+  "value": 0.05068854266883638,
   "source": "Sens!E63"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收（FY2030 起；FY2026 起線性收斂）（高）",
-  "value": 13.3569152454539,
+  "value": 12.2972612189158,
   "source": "Sens!D64"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收（FY2030 起；FY2026 起線性收斂）（高）",
-  "value": -0.0334071885033558,
+  "value": -0.03620610190631379,
   "source": "Sens!E64"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable：同業前瞻本益比）（低）",
-  "value": 14.4901305292938,
+  "value": 13.0036724856801,
   "source": "Sens!D65"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable：同業前瞻本益比）（低）",
-  "value": 0.0485996017703632,
+  "value": 0.0191586542236768,
   "source": "Sens!E65"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable：同業前瞻本益比）（高）",
-  "value": 13.1469780578731,
+  "value": 12.5147734045436,
   "source": "Sens!D66"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable：同業前瞻本益比）（高）",
-  "value": -0.0485996017703703,
+  "value": -0.01915865422368435,
   "source": "Sens!E66"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 19.6607367495477,
+  "value": 18.7923131983524,
   "source": "Sens!D67"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 0.422778123662108,
+  "value": 0.4728415107404167,
   "source": "Sens!E67"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 13.544446092931,
+  "value": 12.4953434538453,
   "source": "Sens!D68"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": -0.0198362429838104,
+  "value": -0.02068147036867107,
   "source": "Sens!E68"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 8.5245882389243,
+  "value": 7.25389167440447,
   "source": "Sens!D69"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.383105637694487,
+  "value": -0.4314785700030846,
   "source": "Sens!E69"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 13.4215797042475,
+  "value": 12.36197087709762,
   "source": "Sens!D70"
  },
  {
   "page": "Symbotic",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": -0.0287276498613396,
+  "value": -0.03113450323136369,
   "source": "Sens!E70"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "只看樂觀情境 相對收盤",
-  "value": -0.428799015341381,
+  "value": -0.4410376633755284,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "RPO 5 年認列 相對收盤",
-  "value": -0.4592259207626682,
+  "value": -0.5042512450843708,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Symbotic",
   "fig": "圖1",
   "label": "終值改用 FY2031 相對收盤",
-  "value": -0.5893904783521933,
+  "value": -0.6111223119656357,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {

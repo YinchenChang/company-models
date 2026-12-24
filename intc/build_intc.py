@@ -7,6 +7,8 @@
 R3 = "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
 R2 = "https://www.intc.com/news-events/press-releases/detail/1776/intel-reports-second-quarter-2026-financial-results"
 R1 = "https://www.intc.com/news-events/press-releases/detail/1767/intel-reports-first-quarter-2026-financial-results/"
+R3C = "https://d1io3yog0oux5.cloudfront.net/_47986fe477a6ac84fe34efbcbf38dd13/intel/db/887/9273/prepared_remarks/Q3%2726_Prepared_Remarks.pdf"
+R3U = "https://www.webull.com/news/16027836809503744"
 R4 = "https://www.intc.com/news-events/press-releases/detail/1759/intel-reports-fourth-quarter-and-full-year-2025-financial-results"
 YFW = "repo docs/workorders/20261117_新增五家_Yahoo基本面快照.md（Yahoo Finance 2026-11-17 擷取；第三方彙整）"
 CMC = "https://companiesmarketcap.com/intel/pe-ratio/"
@@ -16,25 +18,25 @@ CSV13 = "repo markets/invest_map/data/closes_20261020_20261113.csv"
 CSV13X = "repo markets/invest_map/data/closes_extra_20261113.csv"
 CSV20 = "repo markets/invest_map/data/closes_20261109_20261120.csv"
 C = dict(kind="intc", folder="intc", name="英特爾")
-C["urlname"] = {R3: "公司新聞稿 3Q26 財報（2026-10-29）", R2: "公司新聞稿 2Q26 財報（2026-07-23）", R1: "公司新聞稿 1Q26 財報（2026-04-23）", R4: "公司新聞稿 4Q25 與 FY2025 財報（2026-01-22）",
+C["urlname"] = {R3C: "公司 3Q26 法說書面稿（2026-10-29）", R3U: "UBS 科技會議報導（2026-12-01 財務長談話）", R3: "公司新聞稿 3Q26 財報（2026-10-29）", R2: "公司新聞稿 2Q26 財報（2026-07-23）", R1: "公司新聞稿 1Q26 財報（2026-04-23）", R4: "公司新聞稿 4Q25 與 FY2025 財報（2026-01-22）",
                 CMC: "companiesmarketcap", SAI: "stockanalysis.com 統計頁"}
 C["q_inputs"] = [
     ("q4_rev", "4Q26 營收（公司指引中點）", "US$B", 15.5, "Interested-party", "公司 4Q26 指引：營收 150–160 億美元（新聞稿 3Q26）", "取區間中點"),
     ("q4_gm", "4Q26 GAAP 毛利率", "%", 0.371, "Interested-party", "公司 4Q26 指引：GAAP 毛利率 37.1%（新聞稿 3Q26）", "較 3Q26 43.0% 低約 6 點，公司未在新聞稿中拆因"),
     ("q4_opx", "4Q26 GAAP 營業費用", "US$B", 4.9, "Interested-party", "公司 4Q26 指引：GAAP 營業費用約 49 億美元（新聞稿 3Q26）", "FY2026 全年約 226 億美元（同新聞稿）"),
     ("q4_tax", "4Q26 GAAP 稅率", "%", 0.31, "Interested-party", "公司 4Q26 指引：GAAP 稅率 31%（non-GAAP 11%）", "—"),
-    ("q4_ccpg", "4Q26 CCPG 營收", "US$B", 7.7, "Assumed", "3Q26 8.097；總營收指引中點 15.5 較 3Q26 低 1.0，分部拆分公司未揭露", "按比例分攤季減：CCPG −5%"),
-    ("q4_dcai", "4Q26 DCAI 營收", "US$B", 6.85, "Assumed", "3Q26 7.318；同上", "DCAI −6%"),
-    ("q4_oth", "4Q26 All Other 營收", "US$B", 0.6, "Assumed", "3Q26 0.692", "外部代工營收為餘額（營收指引中點扣上列三項）"),
-    ("q4_ccpg_oi", "4Q26 CCPG 營業利益", "US$B", 1.7, "Assumed", "3Q26 2.285（28.2%）", "毛利率指引降 6 點，分部營業利益率下調到約 22%；Corporate 為餘額"),
-    ("q4_dcai_oi", "4Q26 DCAI 營業利益", "US$B", 2.1, "Assumed", "3Q26 3.039（41.5%）", "約 31%"),
-    ("q4_fnd_oi", "4Q26 Intel Foundry 營業利益", "US$B", -2.1, "Assumed", "3Q26 −1.853、2Q26 −2.089", "—"),
+    ("q4_ccpg", "4Q26 CCPG 營收", "US$B", 6.3, "Interested-party", "公司 3Q26 法說（2026-10-29）：第四季 CCPG 季減逾 20%；3Q26 8.097 ×（1 − 22%）", "對齊公司指引。前值 7.7 是按比例分攤，方向與公司說法不同"),
+    ("q4_dcai", "4Q26 DCAI 營收", "US$B", 8.4, "Interested-party", "公司 3Q26 法說（2026-10-29）：第四季 DCAI 季增 mid-teens %；3Q26 7.318 × 1.15（"+R3C+"）", "對齊公司指引。前值 6.85（季減 6%）與公司說法方向相反"),
+    ("q4_oth", "4Q26 All Other 營收", "US$B", 0.45, "Assumed", "3Q26 0.692；總營收指引中點扣 CCPG、DCAI 後只剩 0.8，與外部代工（3Q26 0.406）分攤", "外部代工營收為餘額（營收指引中點扣上列三項）"),
+    ("q4_ccpg_oi", "4Q26 CCPG 營業利益", "US$B", 1.45, "Assumed", "3Q26 2.285（28.2%）", "營收季減 22%，營業利益率假設 23%；Corporate 為餘額"),
+    ("q4_dcai_oi", "4Q26 DCAI 營業利益", "US$B", 3.3, "Assumed", "3Q26 3.039（41.5%）", "約 39%：以色列 Fab 28 事故影響的主要是伺服器晶片"),
+    ("q4_fnd_oi", "4Q26 Intel Foundry 營業利益", "US$B", -2.6, "Assumed", "3Q26 −1.853、2Q26 −2.089", "公司：第四季毛利率下降主因營收減少、固定成本不變，另有 Fab 28 事故（營收約 3 億美元、毛利率 2 個百分點）"),
     ("q4_oth_oi", "4Q26 All Other 營業利益", "US$B", 0.1, "Assumed", "3Q26 0.179", "—"),
     ("q4_iota", "4Q26 內部銷售占 Intel Products 營收比", "%", 0.41, "Assumed", "1Q26 41.1%、2Q26 36.2%、3Q26 40.8%（分部間沖銷 ÷ Intel Products 營收）", "—"),
-    ("q4_nci", "4Q26 非控制權益損益", "US$B", 0.2, "Assumed", "3Q26 0.200、2Q26 0.185", "—"),
+    ("q4_nci", "4Q26 非控制權益損益", "US$B", 0.25, "Interested-party", "公司 3Q26 法說：第四季約 2.5 億美元", "—"),
     ("q4_int", "4Q26 利息及其他淨額（不含 Escrowed Shares 評價）", "US$B", 0.15, "Assumed", "3Q26 約 +0.125、2Q26 約 −0.047、1Q26 約 +0.352（扣除 Escrowed Shares 評價後；Q 頁 Derived）", "Escrowed Shares 評價為非現金、不可預測，4Q26 取 0"),
     ("q4_da", "4Q26 折舊", "US$B", "=Q!E36", "Derived", "3Q26 折舊（Q 頁；9M26 折舊 89.33 億減 1Q26 29.02 億後兩季平分）", "—"),
-    ("q4_cx", "4Q26 總資本支出（投資活動＋融資活動的 PP&E 增加）", "US$B", 4.5, "Assumed", "1Q26 4.963、2Q26 2.652、3Q26 4.219（公司定義的 gross capex）", "公司全年資本支出指引：未找到；取 3Q26 略上調"),
+    ("q4_cx", "4Q26 總資本支出（投資活動＋融資活動的 PP&E 增加）", "US$B", 8.2, "Interested-party", "公司 3Q26 法說：2026 年總資本支出維持 200 億美元；減前三季 11.834（4.963＋2.652＋4.219）", "對齊公司指引。前值 4.5（全年 163 億）漏用這項指引"),
     ("q_sh", "稀釋加權股數（3Q26）", "十億股", 5.307, "Verified", "公司新聞稿 3Q26：稀釋加權股數 5,307 百萬股；期末流通 5,310 百萬股", "—")]
 C["cons"] = [
     ("cons_eps26", "共識 EPS FY2026（只作對照，不進模型）", "US$", 1.487, YFW + "：2026-12 期共識 EPS 1.487；營收 61.74B", "Yahoo 共識為 non-GAAP 口徑，與本模型 GAAP 不同"),
@@ -48,7 +50,7 @@ C["eps_ttm"] = -3.51
 C["eps_ttm_src"] = "近四季 GAAP 稀釋 EPS：4Q25 −0.12、1Q26 −0.73、2Q26 −2.16、3Q26 0.60＝−2.41（公司新聞稿）；含 Escrowed Shares 非現金評價損失（2Q26 每股 −2.45）"
 C["eps_ttm"] = -2.41
 C["fpe_lab"] = "前瞻 P/E（Yahoo 2026-11-17；股價約 55.5）"; C["fpe"] = 30.98; C["fpe_src"] = YFW + "：Intel forwardPE 30.98"
-C["cfeps_lab"] = "共識前瞻 12 月 EPS（2/12 × FY2026 共識＋10/12 × FY2027 共識）"; C["cfeps"] = "=2/12*cons_eps26+10/12*cons_eps27"; C["cfeps_src"] = YFW + "；non-GAAP 共識（偏高於 GAAP）"
+C["cfeps_lab"] = "共識未來 12 個月 EPS（0.26/12 × FY2026 共識＋11.74/12 × FY2027 共識）"; C["cfeps"] = "=0.26/12*cons_eps26+11.74/12*cons_eps27"; C["cfeps_src"] = YFW + "；non-GAAP 共識（偏高於 GAAP）"
 C["cons_tp"] = 90.65; C["cons_tp_src"] = YFW + "：目標價均值 90.65（43 家）；stockanalysis 2026-11-13 頁面 49 家、均值 90.65（Hold）"
 C["cons_tp_src2"] = "賣方有目標價誘因；只作對照，不進目標價"
 C["nim5"] = "=AVERAGE(1689/54228,-18756/53101,-267/52853)"
@@ -56,35 +58,35 @@ C["nim5_src"] = YFW + "：FY2023–FY2025 歸屬普通股淨利 ÷ 營收（FY20
 C["pe_cmc"] = [13.6, 19.0, 8.84, 11.0, 9.04, 9.75, 12.9, None, None, None]   # 2023 年 127 倍（>200 規則外但淨利近零，扭曲）、2024 −4.58、2025 −461 依規則剔除
 C["pe_sa"] = [None] * 10
 C["pe_note"] = "companiesmarketcap 年底 P/E：2023 年 127 倍（淨利近零）、2024–2025 年為負值，2023 年 127 倍（淨利近零）與負值年依規則剔除後只剩 2016–2022 的 7 年；Intel 近三年獲利被重組與認股權／Escrowed Shares 評價扭曲，十年 P/E 規則值參考性低，只作參考，不進目標價。"
-C["scn_t"] = {"A": "情境 A（樂觀）：18A／14A 外部客戶與先進封裝放量（外部代工營收 FY2027–29 25／55／90 億美元）、Foundry 營業利益率 −24%／−14%／−5%；DCAI AI 相關年增 +40% 再乘顆數係數；CCPG 穩定成長、營業利益率 27%；資本支出 FY2027–29 180／190／190 億美元",
-              "B": "情境 B（基準）：外部代工營收 20／35／55 億美元、Foundry 營業利益率 −27%／−20%／−13%；DCAI AI 相關 +25% 再乘顆數係數（Siliconomics 基準係數，見 In 頁 um28_B、um29_B）；CCPG +2%／+1%／+1%、營業利益率 25%；資本支出 160／160／150 億美元",
-              "C": "情境 C（保守）：外部代工營收 15／20／25 億美元、Foundry 營業利益率 −32%／−28%／−24%（良率與客戶延遲）；DCAI AI 相關 +8% 再乘顆數係數（0.6）；CCPG −3%／−2%／−1%、營業利益率 22%／21%／20%；資本支出 140／130／120 億美元"}
+C["scn_t"] = {"A": "情境 A（樂觀）：18A／14A 外部客戶與先進封裝放量（外部代工營收 FY2027–29 25／55／90 億美元）、Foundry 營業利益率 −20%／−8%／0%；DCAI 營收 +51%／約 +27%／約 +21%；CCPG −8%／+5%／+3%、營業利益率 27%；資本支出 FY2027–29 280／280／260 億美元",
+              "B": "情境 B（基準）：外部代工營收 20／35／55 億美元、Foundry 營業利益率 −27%／−17%／−9%；DCAI 營收 +35%／約 +9%／約 +10%（只有約 16% 的 AI 伺服器主機 CPU 隨 AI 加速器顆數變動）；CCPG −12%／+2%／+1%、營業利益率 23%／24%／25%；資本支出 250／240／220 億美元",
+              "C": "情境 C（保守）：外部代工營收 15／20／25 億美元、Foundry 營業利益率 −32%／−28%／−24%（良率與客戶延遲）；DCAI 營收 +20% 後轉為衰退；CCPG −18%／−2%／−1%、營業利益率 20%；資本支出 220／180／140 億美元"}
 C["tp_method"] = ("DCF（標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 美國 10 年期公債殖利率)、RONIC＝WACC；"
                   "ke＝rf＋β ×（ERP 5%＋CRP 0），β 為自算 US 半導體產業無槓桿 β（Blume 調整 1.884）依市值 D/E 重新加槓桿；EV 加現金與短期投資、權益投資，扣債務與非控制權益（帳面），÷ 股數，以 ke 推到 12 個月後（DCF 頁、tools/fcff_dcf.py）。"
                   "資本支出與折舊逐年取 PL 頁各情境（總資本支出＝投資活動＋融資活動的 PP&E 增加，不計合資夥伴挹注與政府補助），FY2030 起線性收斂。"
                   "Comparable：台積電 ADR、AMD、聯電 ADR、格芯、高塔前瞻 P/E 中位數（2026-11-20 收盤 ÷ Yahoo 共識 EPS 時間加權）× 相對倍數調整係數（Intel 自身 10 年相對同業的倍數比）× 12 個月後前瞻 EPS。"
                   "主要偏誤：Foundry 營業利益率路徑、外部代工營收與 DCAI AI 相關為 Assumed；FY2030 起只用收斂法（淨利率往 FY2029 × 0.9 或 0.8 收斂，對正在轉虧為盈的公司偏保守）；高 β 使 WACC 偏高。")
 C["pe_peers_note"] = "Comparable 同業：台積電（ADR）、AMD、聯電（ADR）、格芯、高塔；相對倍數調整係數的 Bloomberg 前瞻倍數只有台積電、AMD、聯電（2303.TW）滿 7 年（格芯、高塔資料不足未納入）。"
-C["ccg"] = {27: {"A": 0.04, "B": 0.02, "C": -0.03}, 28: {"A": 0.04, "B": 0.01, "C": -0.02}, 29: {"A": 0.03, "B": 0.01, "C": -0.01}}
-C["ccg_src"] = "公司：3Q26 CCPG 80.97 億（年減 5%）、4Q26 營收指引季減（新聞稿 3Q26）；FY2026 約 324 億，FY2025 322 億（Q 頁）"
-C["ccm"] = {27: {"A": 0.27, "B": 0.25, "C": 0.22}, 28: {"A": 0.27, "B": 0.25, "C": 0.21}, 29: {"A": 0.27, "B": 0.25, "C": 0.20}}
-C["ccm_src"] = "FY2025 28.9%、FY2026 約 27%（Q 頁）；4Q26 毛利率指引大降（37.1%）顯示成本壓力"
-C["ai_src"] = "公司：DCAI 3Q26 營收 73.18 億，年增 78%（新聞稿 3Q26）；AI 相關占比與增速公司未揭露（Assumed）"
-C["aig27"] = {"A": 0.40, "B": 0.25, "C": 0.08}
-C["dng"] = {27: {"A": 0.06, "B": 0.03, "C": 0.0}, 28: {"A": 0.05, "B": 0.03, "C": 0.0}, 29: {"A": 0.05, "B": 0.03, "C": 0.0}}
-C["dng_src"] = "DCAI 其他（傳統伺服器 CPU）：公司未揭露；FY2025 DCAI 169 億、FY2026 約 255 億（Q 頁）"
-C["dcm"] = {27: {"A": 0.38, "B": 0.36, "C": 0.30}, 28: {"A": 0.39, "B": 0.36, "C": 0.28}, 29: {"A": 0.39, "B": 0.36, "C": 0.27}}
-C["dcm_src"] = "FY2025 20.2%、FY2026 約 36%（Q 頁）；Granite Rapids／Clearwater Forest 產品組合：未找到"
+C["ccg"] = {27: {"A": -0.08, "B": -0.12, "C": -0.18}, 28: {"A": 0.05, "B": 0.02, "C": -0.02}, 29: {"A": 0.03, "B": 0.01, "C": -0.01}}
+C["ccg_src"] = "公司：3Q26 CCPG 80.97 億（年減 5%）、4Q26 季減逾 20%；公司預期 2027 年個人電腦出貨再減約 10%（3Q26 法說，"+R3C+"）；基準 −12%＝出貨減 10% 再扣產能讓給伺服器、份額流失約 2 個百分點（Assumed）；FY2026 約 310 億，FY2025 322 億（Q 頁）"
+C["ccm"] = {27: {"A": 0.27, "B": 0.23, "C": 0.20}, 28: {"A": 0.27, "B": 0.24, "C": 0.20}, 29: {"A": 0.27, "B": 0.25, "C": 0.20}}
+C["ccm_src"] = "FY2025 28.9%、FY2026 約 27%（Q 頁）；4Q26 毛利率指引大降（37.1%）顯示量減與固定成本壓力；2027 年量再減，基準 23%＝4Q26 假設水準"
+C["ai_src"] = "公司：DCAI 3Q26 營收 73.18 億，年增 78%；公司預期伺服器 CPU 產業顆數 2026、2027 年各增逾三成（3Q26 法說，"+R3C+"）；AI 相關占比與增速公司未揭露（Assumed）"
+C["aig27"] = {"A": 0.55, "B": 0.35, "C": 0.20}
+C["dng"] = {27: {"A": 0.50, "B": 0.35, "C": 0.20}, 28: {"A": 0.25, "B": 0.12, "C": -0.05}, 29: {"A": 0.18, "B": 0.08, "C": 0.0}}
+C["dng_src"] = "DCAI 其他（傳統伺服器 CPU）：4Q26 指引年化 336 億美元已比 FY2026 的 270 億高 24%；財務長 2026-12-01：上半年缺產能、第一季較弱、下半年改善，Granite Rapids 產能 2027 年增加逾一倍，單價只小漲，全年仍供不應求（"+R3U+"）。基準 +35%＝比 4Q26 年化高約 9%（A +50%、C +20%＝低於 4Q26 年化）；2028 年供需趨於平衡後放慢，且慢於本專案 AMD 伺服器假設（+25%／+15%），反映份額流失（Assumed）"
+C["dcm"] = {27: {"A": 0.42, "B": 0.39, "C": 0.35}, 28: {"A": 0.42, "B": 0.38, "C": 0.30}, 29: {"A": 0.41, "B": 0.36, "C": 0.27}}
+C["dcm_src"] = "FY2025 20.2%、1Q–3Q26 30.5%／39.5%／41.5%（Q 頁）；缺貨時維持近兩季水準，2028 年供需平衡後逐年回落（Assumed）"
 C["ext"] = {27: {"A": 2.5, "B": 2.0, "C": 1.5}, 28: {"A": 5.5, "B": 3.5, "C": 2.0}, 29: {"A": 9.0, "B": 5.5, "C": 2.5}}
 C["ext_src"] = "外部代工營收：FY2025 1.4 億、FY2026 約 12 億美元（Q 頁：Intel Foundry 營收＋分部間沖銷）；18A／14A 外部客戶與先進封裝（EMIB／Foveros）合約金額公司未揭露（Assumed）"
-C["fm"] = {27: {"A": -0.24, "B": -0.27, "C": -0.32}, 28: {"A": -0.14, "B": -0.20, "C": -0.28}, 29: {"A": -0.05, "B": -0.13, "C": -0.24}}
-C["fm_src"] = "Foundry 營業利益率（占 Foundry 營收）：FY2025 −57.9%、FY2026 約 −35%（Q 頁；3Q26 −27.7%）；18A 良率與 14A 客戶決定收斂速度（Assumed；公司未給目標損益兩平時點）"
+C["fm"] = {27: {"A": -0.20, "B": -0.27, "C": -0.32}, 28: {"A": -0.08, "B": -0.17, "C": -0.28}, 29: {"A": 0.0, "B": -0.09, "C": -0.24}}
+C["fm_src"] = "Foundry 營業利益率（占 Foundry 營收）：FY2025 −57.9%、1Q–3Q26 −45%／−36%／−28%（Q 頁）；4Q26 因營收減少會回落（全年約 −37%），2027 年基準 −27% 維持前值，2028、2029 年由 −20%／−13% 改 −17%／−9%（內部伺服器晶片產量增加分攤固定成本）；交叉核對：基準 2027 年毛利增額約為營收增額的 64%，落在財務長 40%–60% 說法的上緣（3Q26 法說逐字稿）；18A 良率與 14A 客戶決定收斂速度（Assumed；3Q26 法說沒有給損益兩平時點）"
 C["nonop_src"] = "FY2026 前三季權益投資損益＋利息及其他（扣除 Escrowed Shares 評價）約 +6.5 億（Q 頁 Derived）"
 C["nci_src"] = "公司新聞稿 3Q26：2026-09-26 非控制權益 16,642 百萬美元（2025-12-27 為 12,079）"
 C["sh_src"] = "3Q26 期末流通 5,310 百萬股（新聞稿），較 2025-12 的 4,994 百萬股多 3.16 億股；主因為 3Q26 約 230 億美元公開增資（現金流量表「公開發行普通股淨收入」22,617 百萬美元，公司新聞稿 3Q26），其餘為員工股權計畫與託管股份轉交等（股數明細未取得）"
 C["sh_note"] = "美國政府認股權證（Foundry 持股低於 51% 時行使）與託管股份餘額的未來稀釋未建模：金額未取得"
-C["cx"] = {27: {"A": 18.0, "B": 16.0, "C": 14.0}, 28: {"A": 19.0, "B": 16.0, "C": 13.0}, 29: {"A": 19.0, "B": 15.0, "C": 12.0}}
-C["cx_src"] = "FY2025 總資本支出約 176.7 億、FY2026 約 163 億（Q 頁）；公司 FY2027 資本支出指引：未找到。資本支出強度是估值主軸"
+C["cx"] = {27: {"A": 28.0, "B": 25.0, "C": 22.0}, 28: {"A": 28.0, "B": 24.0, "C": 18.0}, 29: {"A": 26.0, "B": 22.0, "C": 14.0}}
+C["cx_src"] = "FY2025 總資本支出約 176.7 億、FY2026 公司指引 200 億；公司：2027 年總資本支出「up strongly」、金額未定，且 2027 年自由現金流大概不會是正的（3Q26 法說，"+R3C+"）；基準 +25%（Assumed）。未扣政府補助（FY2025 約為總額的 9%）"
 C["units_a1"] = "Units — Intel 分部、外部代工與資本支出（三情境）。DCAI 中 AI 相關營收 FY2028–29 乘 Siliconomics 同字母顆數係數（um28／um29）；其餘為公司層級假設（待併入 Siliconomics）"
 C["units_note"] = "讀法：Intel 的 EPS 由 Foundry 虧損收斂速度與資本支出決定；DCAI 的 AI 相關成長是營收端變數，但 Foundry 年虧 50–90 億美元的規模使其影響被稀釋。"
 _YH = "收盤 2026-11-20（工作單 px1120；closes_20261109_20261120.csv）÷ Yahoo 共識 EPS（2026-11-17；2/12 × 本年度＋10/12 × 次年度）"
@@ -99,7 +101,7 @@ C["sens_cases"] = [("ai_adj", "DCAI 中 AI 相關營收係數", "x", "0.00"), ("
                    ("cx_adj", "總資本支出係數", "x", "0.00"), ("opx_adj", "營業費用係數", "x", "0.00"), ("nonop_f", "營業外淨額", "US$B", "0.0"),
                    ("tax", "稅率", "%", "0%"), ("nci_r", "非控制權益報酬率", "%", "0.0%"),
                    ("cu_f", "Corporate Unallocated（FY2027 起每年）", "US$B", "0.0"), ("da_g", "折舊年增（FY2027 起）", "%", "0.0%")]
-C["sens_read"] = "資本支出、Foundry 營業利益率與 CCPG／DCAI 營業利益率是加權目標價最敏感的輸入（Foundry 年虧規模大，利益率每 5 個百分點約 4–7 億美元／年；資本支出每 10% 約 16 億美元／年的自由現金流）；DCAI 中 AI 相關營收 ±30% 與外部代工營收 ±50% 的影響較小。"
+C["sens_read"] = "資本支出、Foundry 營業利益率與 CCPG／DCAI 營業利益率是加權目標價最敏感的輸入（Foundry 年虧規模大，利益率每 5 個百分點約 4–7 億美元／年；資本支出每 10% 約 25 億美元／年的自由現金流）；DCAI 中 AI 相關營收 ±30% 與外部代工營收 ±50% 的影響較小。"
 C["recon"] = [("sec", "A. FY2026 錨點 vs 共識（non-GAAP；GAAP 與 non-GAAP 口徑不同，差距不代表錯誤）"),
     ("FY2026 營收 vs 共識（Yahoo 61.74B）", "=61.74", ("rev", 2026), "Yahoo 2026-11-17", "共識營收與 4Q26 指引中點接近", "#,##0.00", False),
     ("FY2026 EPS（GAAP）vs 共識（non-GAAP 1.487）", "=cons_eps26", ("eps", 2026), "Yahoo 2026-11-17", "本模型含 Escrowed Shares 非現金評價損失（每股約 −2.3），口徑不同；不含評價的參考值見 Q 頁", "#,##0.00", False),
@@ -107,7 +109,7 @@ C["recon"] = [("sec", "A. FY2026 錨點 vs 共識（non-GAAP；GAAP 與 non-GAAP
     ("FY2027 營收 vs 共識（Yahoo 69.13B）", "=cons_rev27", ("rev", 2027), "Yahoo 2026-11-17", "A／B／C 對共識的位置", "#,##0.00", False),
     ("FY2027 EPS（GAAP）vs 共識（non-GAAP 1.791）", "=cons_eps27", ("eps", 2027), "Yahoo 2026-11-17", "共識為 non-GAAP，排除股票薪酬與攤銷；GAAP 與 non-GAAP 差距約每股 0.9–1.0 美元（FY2026 營業費用 GAAP 226 億 vs non-GAAP 163 億）", "#,##0.00", False),
     ("FY2027 總資本支出年增 vs Siliconomics 代工與邏輯設備年增（百分點）", "=eqfd27", ("cxg", 2027), "Siliconomics 現行基準 eq_g_fd_27", "層級為全產業代工與邏輯設備成長，Intel 資本支出為公司自有假設", "0.0%", True),
-    ("共識前瞻 12 月 EPS vs 模型（情境加權 2／12 × FY2027＋10／12 × FY2028）", "=cons_feps", ("feps", 0), "Yahoo 共識推得（non-GAAP）", "三欄同值（情境加權）", "#,##0.00", False)]
+    ("共識前瞻 12 月 EPS vs 模型（情境加權 FY2028 全年）", "=cons_feps", ("feps", 0), "Yahoo 共識推得（non-GAAP）", "三欄同值（情境加權）", "#,##0.00", False)]
 C["sources"] = [("公司：新聞稿 3Q26 財報（2026-10-29；3Q26 損益、分部、資產負債表、現金流量、4Q26 指引）", R3),
     ("公司：新聞稿 2Q26 財報（2026-07-23；2Q26 損益、分部、Escrowed Shares 評價 125.29 億、資產負債表、1H26 現金流）", R2),
     ("公司：新聞稿 1Q26 財報（2026-04-23；1Q26 損益、分部、資產負債表、資本支出、折舊）", R1),
@@ -137,28 +139,28 @@ C["dcf_P"] = dict(
     stub=dict(bs_date="2026-09-26", val_date="2026-12-31", bs_src=SABS,
               div=(0, "Verified", "Intel 2025 年起未配發現金股利", "評價日前無已宣告股利或買回")),
     dps=(0.0, "Assumed", "Intel 目前不配息", "—"),
-    sh=(5.31, "Verified", "公司新聞稿 3Q26：2026-09-26 期末流通 5,310 百萬股", "美國政府認股權證與託管股份餘額的未來稀釋未建模"),
+    sh=(5.44, "Interested-party", "公司 3Q26 法說：第四季完全稀釋股數 54.4 億股（期末流通 5,310 百萬股，前值）", "美國政府認股權證與託管股份餘額的未來稀釋未建模"),
     fc_da=(None, "=AVERAGE(10.757/52.853,11.9/61.7)", None, "Derived",
            "折舊 ÷ 營收：FY2025 10.757／52.853（新聞稿 4Q25）、FY2026 約 11.9／61.7（Q 頁）；平均約 19.8%", "DCF 頁 FY2027–29 取 PL 頁各情境折舊，本比例用於 stub 後的收斂與 Sens"),
-    fc_cx=(None, "=AVERAGE(17.672/52.853,16.3/61.7)", None, "Derived",
-           "總資本支出 ÷ 營收：FY2025 17.672／52.853、FY2026 約 16.3／61.7（Q 頁）；平均約 29.9%", "FY2027–29 取 PL 頁各情境資本支出；Sens 用 fc_cx_d ±1pt"),
+    fc_cx=(None, "=AVERAGE(17.672/52.853,20/61.7)", None, "Derived",
+           "總資本支出 ÷ 營收：FY2025 17.672／52.853、FY2026 指引 20／61.7；平均約 32.9%", "FY2027–29 取 PL 頁各情境資本支出；Sens 用 fc_cx_d ±1pt"),
     fc_cx_ss=("=MAX(fc_da_ss*(1+g_tv),(fc_cx+fc_da_ss*(1+g_tv))/2)", "Assumed", "FY2030 起線性收斂，FY2032 達到：近期比例與維持水準（折舊 ×（1＋g））的中點，下限為維持水準", "可改"),
     fc_wc=(0.05, "=(3.839+11.618-9.882)/52.853", 0.20, "Derived",
            "FY2025 年底營運資金 ÷ 營收：應收 3.839＋存貨 11.618 − 應付 9.882（公司新聞稿 4Q25 資產負債表）÷ 52.853＝10.5%；FY2023–24 資產負債表未取得", "Sens 低／高 5%／20%（Assumed）"))
 C["dcf_ncbs"] = ("21.846+32.159+8.798-50.134-0+0-16.642", "2026-09-30 資產負債表（US$B）：現金 21.846＋短期投資 32.159＋權益投資 8.798（3Q26）− 債務 50.134 − 租賃 0（未找到）− 非控制權益 16.642")
 C["readme"] = [
- ("英特爾（INTC）個股模型 v0.1.1（AI 半導體 Project：代工層，IDM＋Intel Foundry；樣板 tsmc/、umc/，產品線參 amd/）　2026-11-21", True),
- ("版本：v0.1.1（現價與同業報價改 2026-11-20 收盤；v0.1.0 為初版）。營收＝CCPG＋DCAI（拆 AI 相關與其他）＋All Other＋外部代工營收。滾入 3Q26 實績（2026-10-29 財報）與 4Q26 指引。本版未做先驗。", False),
- ("模型命題：Intel 的獲利由兩個變數決定——Intel Foundry 的虧損收斂速度（FY2026 年虧約 85 億美元、營業利益率約 −35%）與資本支出強度（總資本支出約占營收 26–30%）；Intel Products（CCPG、DCAI）是現金來源，DCAI 受 AI 伺服器 CPU 需求帶動。少數股權（Arizona Fab 與 Brookfield、Ireland 合資與 Apollo、Mobileye 等）持續上升，股數因美國政府、SoftBank、NVIDIA 入股增加。", False),
- ("核心問題：Foundry 能否在 FY2029 前把營業利益率由 −35% 收斂到接近損益兩平（情境 A −5%、B −13%、C −24%）；外部客戶（18A／14A、先進封裝）能把外部代工營收帶到多大（FY2029 A／B／C 90／55／25 億美元，Assumed）；現價 51.28 美元隱含的前瞻 P/E 約 29 倍（Yahoo 共識 EPS），模型要多少獲利才撐得住。", False),
+ ("英特爾（INTC）個股模型 v0.2（AI 半導體 Project：代工層，IDM＋Intel Foundry；樣板 tsmc/、umc/，產品線參 amd/）　2026-12-24", True),
+ ("版本：v0.2（2026-12-24：資料中心營收、第四季分部、資本支出、個人電腦、代工利益率與股數改用公司第三季法說與 12 月談話；v0.1.1 換價、v0.1.0 為初版）。營收＝CCPG＋DCAI（拆 AI 相關與其他）＋All Other＋外部代工營收。滾入 3Q26 實績（2026-10-29 財報）與 4Q26 指引。本版未做先驗。", False),
+ ("模型命題：Intel 的獲利由兩個變數決定——Intel Foundry 的虧損收斂速度（FY2026 年虧約 90 億美元、營業利益率約 −37%）與資本支出強度（FY2026 總資本支出 200 億美元、約占營收三成，2027 年還要大增）；Intel Products 是現金來源，其中 DCAI 受伺服器 CPU 缺貨帶動快速成長、CCPG 隨個人電腦市場衰退。少數股權（Arizona Fab 與 Brookfield、Ireland 合資與 Apollo、Mobileye 等）持續上升，股數因美國政府、SoftBank、NVIDIA 入股增加。", False),
+ ("核心問題：Foundry 能否在 FY2029 前把營業利益率由 −37% 收斂到接近損益兩平（情境 A 0%、B −9%、C −24%）；外部客戶（18A／14A、先進封裝）能把外部代工營收帶到多大（FY2029 A／B／C 90／55／25 億美元，Assumed）；現價 51.28 美元隱含的前瞻 P/E 約 29 倍（Yahoo 共識 EPS），模型要多少獲利才撐得住。", False),
  ("", False),
  ("會計年度近似日曆年（Intel 會計年度為 12 月最後一個週六），FY(t)≈CY(t)，不平移。FY2025A 實績、FY2026 錨點（1Q–3Q26 實績＋4Q26 指引）、FY2027–FY2029 驅動因子推導、FY2030–FY2032 收斂法。金額：十億美元；EPS：美元（稀釋）；口徑：GAAP、歸屬 Intel。", False),
  ("", False),
  ("驅動因子 → 推導量（行業變數讀 Siliconomics；其餘為公司層級，待併入 Siliconomics）", True),
- ("Intel Products：CCPG 營收年增（FY2027–29：A +4／+4／+3%、B +2／+1／+1%、C −3／−2／−1%）× 營業利益率（A 27%、B 25%、C 22／21／20%）；DCAI＝AI 相關（FY2026 占 35%，年增 A／B／C +40／+25／+8%，FY2028–29 起乘 Siliconomics 顆數係數 um28／um29）＋其他（年增 +6／+3／0%），營業利益率 A 38–39%、B 36%、C 30→27%。", False),
- ("Intel Foundry：營收＝內部銷售（Intel Products 營收 × 約 40%）＋外部代工營收（A／B／C FY2029 90／55／25 億美元）；營業利益率（占 Foundry 營收）FY2027–29 A −24／−14／−5%、B −27／−20／−13%、C −32／−28／−24%；Corporate Unallocated 每年 −40 億美元。", False),
- ("費用與現金：GAAP 營業費用 FY2027 208 億、之後年增 2%；營業外 +3 億；稅率 13%（稅前為負不計稅）；非控制權益損益＝期初餘額 × 5%（餘額 166 億，每年增 20 億夥伴挹注）；股數 FY2027 起年增 1%。總資本支出（投資活動＋融資活動的 PP&E 增加）FY2027–29 A 180／190／190 億、B 160／160／150 億、C 140／130／120 億；折舊年增 4%。", False),
- ("校準：FY2026 ＝ 1Q–3Q26 實績（公司新聞稿）＋4Q26 公司指引（營收中點 155 億、GAAP 毛利率 37.1%、營業費用 49 億、稅率 31%）；4Q26 分部拆分為假設（Corporate 為餘額）。不用券商數字（只在 Recon 對帳）。", False),
+ ("Intel Products：CCPG 營收年增（FY2027–29：A −8／+5／+3%、B −12／+2／+1%、C −18／−2／−1%）× 營業利益率（A 27%、B 23→25%、C 20%）；DCAI＝AI 相關（FY2026 占 16%，年增 A／B／C +55／+35／+20%，FY2028–29 起乘 Siliconomics 顆數係數 um28／um29）＋其他（一般伺服器 CPU 等，不隨 AI 加速器顆數變動；FY2027 +50／+35／+20%），營業利益率 A 41–42%、B 39→36%、C 35→27%。", False),
+ ("Intel Foundry：營收＝內部銷售（Intel Products 營收 × 約 40%）＋外部代工營收（A／B／C FY2029 90／55／25 億美元）；營業利益率（占 Foundry 營收）FY2027–29 A −20／−8／0%、B −27／−17／−9%、C −32／−28／−24%；Corporate Unallocated 每年 −40 億美元。", False),
+ ("費用與現金：GAAP 營業費用 FY2027 193 億、之後年增 2%；營業外 +3 億；稅率 13%（稅前為負不計稅）；非控制權益損益＝期初餘額 × 6.3%（公司：2027、2028 年約 11 億美元；餘額 166 億，每年增 20 億夥伴挹注）；股數 FY2027 起年增 2%。總資本支出（投資活動＋融資活動的 PP&E 增加）FY2027–29 A 280／280／260 億、B 250／240／220 億、C 220／180／140 億；折舊年增 8%。", False),
+ ("校準：FY2026 ＝ 1Q–3Q26 實績（公司新聞稿）＋4Q26 公司指引（營收中點 155 億、GAAP 毛利率 37.1%、營業費用 49 億、稅率 31%）；4Q26 DCAI、CCPG 營收對齊公司指引方向，分部營業利益為假設（Corporate 為餘額）。不用券商數字（只在 Recon 對帳）。", False),
  ("估值：目標價＝0.5 × DCF（標準版 FCFF＋WACC，三情境權重 0.3／0.5／0.2，情境價值負值取 0）＋0.5 × Comparable（台積電、AMD、聯電、格芯、高塔前瞻 P/E 中位數 × 相對倍數調整係數 × 12 個月後前瞻 EPS）；另列 Comparable（市場主流同業法）目標價、市場共識目標價與差距拆解。EV 到股權：加現金與短期投資 540 億美元、權益投資 85 億，扣債務 501 億、非控制權益帳面 166 億（租賃負債未找到，以 0 計）。", False),
  ("預估期間：FY2027–FY2029 由驅動因子推導；FY2030 起為收斂法（營收年增收斂到 4%、淨利率往 FY2029 × 0.9（B）／ × 0.8（C）／持平（A）收斂；PL 頁灰底），對正在轉虧為盈的公司偏保守（待判斷）。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司數字取自公司新聞稿（IR 頁，來源等級：公司原文）；Yahoo 為第三方彙整，只作交叉檢查與同業 EPS（Interested-party）。", False),
@@ -261,13 +263,13 @@ inp("opx_adj", "營業費用係數（Sens 用；FY2027 起）", "x", 0.95, 1.0, 
 inp("nonop_f", "營業外淨額（FY2027 起每年；權益投資損益＋利息及其他，不含 Escrowed Shares 評價）", "US$B", -0.5, 0.3, 1.0, "Assumed", C["nonop_src"], "Escrowed Shares 評價為非現金、不可預測，FY2027 起取 0")
 inp("tax", "有效稅率（FY2027 起；正稅前利益）", "%", 0.10, 0.13, 0.20, "Assumed", "公司 non-GAAP 稅率 11%、4Q26 GAAP 指引 31%（含一次性）；FY2025 GAAP 稅率 98%（稅前微幅正）", "稅前為負時不計稅負（不認遞延稅利益）")
 inp("nci_bs", "非控制權益餘額（2026-09-26）", "US$B", None, 16.642, None, "Verified", C["nci_src"], "含 Arizona Fab（Brookfield）、Ireland 合資（Apollo）、Mobileye 少數股東等；12.079（2025-12）→ 16.642")
-inp("nci_r", "非控制權益損益 ÷ 期初非控制權益餘額（FY2027 起）", "%", 0.03, 0.05, 0.07, "Assumed", "3Q26 0.200 ×4 ÷ 16.642＝4.8%；2Q26 0.185（Q 頁）", "合資夥伴挹注（財務活動）增加餘額，報酬率另計")
+inp("nci_r", "非控制權益損益 ÷ 期初非控制權益餘額（FY2027 起）", "%", 0.05, 0.063, 0.08, "Assumed", "3Q26 0.200 ×4 ÷ 16.642＝4.8%；2Q26 0.185（Q 頁）", "合資夥伴挹注（財務活動）增加餘額，報酬率另計")
 inp("nci_g", "非控制權益餘額年增（夥伴挹注，FY2027 起）", "US$B", None, 2.0, None, "Assumed", "FY2025 夥伴挹注 51.08 億（新聞稿 4Q25）；FY2026 至 9M 餘額增加 45.6 億", "不含 Mobileye 等因素")
 inp("sh_g", "加權股數年變動（FY2027 起）", "%", None, 0.01, None, "Assumed", C["sh_src"], C["sh_note"])
 inp("da_g", "折舊年增（FY2027 起）", "%", 0.02, 0.04, 0.06, "Assumed", "FY2025 107.57 億、FY2026 約 119 億（Q 頁）", "資本支出高於折舊使折舊上升")
 for y in (27, 28, 29):
     for s in SC:
-        inp(f"cx{y}_{s}", f"FY20{y} 總資本支出（情境 {s}）：投資活動＋融資活動的 PP&E 增加", "US$B", None, C["cx"][y][s], None, "Assumed", C["cx_src"] if (s == "A" and y == 27) else "同上", "A 最有利者資本支出最高（外部客戶需要產能）；FY2026 約 163 億（Q 頁）" if (s == "A" and y == 27) else "—")
+        inp(f"cx{y}_{s}", f"FY20{y} 總資本支出（情境 {s}）：投資活動＋融資活動的 PP&E 增加", "US$B", None, C["cx"][y][s], None, "Assumed", C["cx_src"] if (s == "A" and y == 27) else "同上", "A 最有利者資本支出最高（外部客戶需要產能）；FY2026 200 億（公司指引）" if (s == "A" and y == 27) else "—")
 inp("cx_adj", "總資本支出係數（Sens 用；FY2027 起）", "x", 0.9, 1.0, 1.1, "Assumed", "無", "±10%")
 
 sec("E. FY2026 錨點（1Q–3Q26 實績＋4Q26 公司指引或假設）")
@@ -737,8 +739,8 @@ for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
 PEER_LAST = 27 + len(PEERS)
 assert PEER_LAST <= 32
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", C["peer_note"])
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(2/12*{_PE(c, 2027)}+10/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "#,##0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{dict(zip('BCD', SC))[c]}*(0/12*{_PE(c, 2027)}+12/12*{_PE(c, 2028)})" for c in "BCD"), None, None], "#,##0.00",
+     "目標日 2027-12-23 之後的 12 個月 ≈ FY2028 全年（會計年度＝日曆年），與 DCF 推到 2027 年底同一時點；前版用 2／12 × FY2027＋10／12 × FY2028，等於 2027 年 10 月的時點")
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "#,##0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -774,7 +776,7 @@ def put_case(i, name, setting, keys, blocks, pre, dref, w="tp_w_dcf"):
     SE[f"D{i}"] = f"={pre}E{blocks['A']['eps']}"; SE[f"E{i}"] = f"={pre}F{blocks['A']['eps']}"
     SE[f"F{i}"] = f"=E{i}/E$4-1"
     SE[f"G{i}"] = "=" + "+".join(f"tp_w{s}*{dref[s]}" for s in SC)
-    fe = "+".join(f"tp_w{s}*(2/12*{pre}E{blocks[s]['eps']}+10/12*{pre}F{blocks[s]['eps']})" for s in SC)
+    fe = "+".join(f"tp_w{s}*(0/12*{pre}E{blocks[s]['eps']}+12/12*{pre}F{blocks[s]['eps']})" for s in SC)
     SE[f"H{i}"] = f"=Val!$B$33*({fe})*rm_factor"
     SE[f"I{i}"] = f"={w}*G{i}+(1-{w})*H{i}"
     SE[f"J{i}"] = f"=I{i}/I$4-1"
@@ -895,7 +897,7 @@ RMX._peers = lambda folder: ([("台積電（TSMC）", "TSM"), ("超微（AMD）"
 RMX.apply(wb, C["folder"])
 RD.cell(RD.max_row, 1, "相對倍數調整（tools/relative_multiple.py；Val 第 0.5 節）已含在加權目標價：Comparable（相對倍數調整後）＝同業前瞻倍數中位數 × 本公司 10 年相對同業的倍數比（Bloomberg 前瞻倍數；同業取台積電、AMD、聯電）。「Comparable 目標價（市場主流同業法）」維持不調整。tools/target_summary 未含 Intel，本檔在建置時於行程內補上（未改 tools/）。")
 sys.path.insert(0, os.path.join(ROOT, "tools", "in_layout")); import apply_in_layout  # noqa: E402
-apply_in_layout.apply(wb, "v0.1.1", "2026-11-21")
+apply_in_layout.apply(wb, "v0.2", "2026-12-24")
 for _r in range(4, IN.max_row + 1):   # v0.2.2（第三輪修正第 15、23 點）：表頭統一順利／平平／不如預期；收斂法列名中性
     if str(IN.cell(_r, 1).value or "").startswith("情境驅動對照"):
         for _j, _h in zip((4, 5, 6), ("情境 A（樂觀）", "情境 B（基準）", "情境 C（保守）")): IN.cell(_r + 1, _j).value = _h
@@ -972,6 +974,7 @@ def _g_intc(wb):
     return n
 print("g_intc:", _g_intc(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "intc")  # 每週換價（tools/weekly_px/README.md）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peerfix as _pf; print(_pf.apply(wb, os.path.dirname(os.path.abspath(__file__))))  # 同業前瞻本益比改最新共識（data/inputs/peers.csv）
 wb.save(sys.argv[1])
 if os.environ.get("ROWMAP"):   # 除錯用：輸出列號對照；CI 不設此變數
     json.dump({"PB": PB, "SUMR": {f"{k[0]}|{k[1]}": v for k, v in SUMR.items()}, "UR": UR, "CHK": CHK, "VAL": VAL, "INROW": INROW,

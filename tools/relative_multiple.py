@@ -59,12 +59,24 @@ def _valid(v, metric):
     return lo < v <= hi
 
 
+def stale_years(d):
+    """停更年度（2026-12-24）：相鄰兩個年度窗口的中位數完全相同，代表 Bloomberg 前瞻倍數停在舊值沒有更新（沒有券商覆蓋），
+    兩年都不算有效值。例：2368.TW 2018–2020 三年都是 19.303。d＝{年度: (值, 來源)}。"""
+    out = set()
+    for y in d:
+        if y + 1 in d and abs(d[y][0] - d[y + 1][0]) < 1e-9:
+            out |= {y, y + 1}
+    return out
+
+
 def summary(own, peers, metric="PE", hist=None):
     """Python 端同口徑計算（供總表、稽核與測試用；Excel 端以公式重算，兩者須一致）。"""
     hist = hist if hist is not None else load()
 
     def med(t):
-        vals = [v for y, (v, _) in hist.get((norm(t), metric), {}).items() if y in YEARS and _valid(v, metric)]
+        d = hist.get((norm(t), metric), {})
+        st = stale_years(d)
+        vals = [v for y, (v, _) in d.items() if y in YEARS and y not in st and _valid(v, metric)]
         return (statistics.median(vals) if len(vals) >= MIN_YEARS else None), len(vals)
     om, on = med(own)
     pm = []
@@ -89,7 +101,7 @@ def add_block(wb, ws, own, peers, metric="PE", comp_ref=None, pxfmt="#,##0", own
     lab = "P/E" if metric == "PE" else "P/B"
     ws.cell(r0, 1, f"0.5 相對倍數調整（Comparable 目標倍數＝同業中位數 × 本公司 10 年相對同業的 {lab} 比；Andy 2026-10-27 新增，放在本頁最後以免位移既有儲存格）").font = BOLD
     ws.cell(r0 + 1, 1, f"資料：{YEARS[0]}–{YEARS[-1]} 各年度窗口（前一年 11 月～當年 10 月）Bloomberg 月底前瞻 {lab}（BF）的中位數（tools/data/fwd_mult_hist.csv），[Verified] 來源、[Derived] 彙總；"
-                       f"有效值 {VALID[metric][0]:g} < 值 ≤ {VALID[metric][1]:g}，無效值以「剔除:」文字列示、不進中位數。"
+                       f"有效值 {VALID[metric][0]:g} < 值 ≤ {VALID[metric][1]:g}，無效值以「剔除:」文字列示、不進中位數；相鄰兩年完全相同＝資料停更，也剔除。"
                        f"本公司或同業有效年數 < {MIN_YEARS} 不納入；有效同業 < {MIN_PEERS} 家或本公司不足時係數＝1（不調整）。")
     h = r0 + 2
     heads = ["公司", "代號", "角色"] + [f"{y - 1}/11–{y}/10" for y in YEARS] + ["有效年數", "10 年中位數", "納入值", "來源"]
@@ -110,12 +122,15 @@ def add_block(wb, ws, own, peers, metric="PE", comp_ref=None, pxfmt="#,##0", own
         ws.cell(r, 3, role)
         d = hist.get((tk, metric), {})
         urls = []
+        st = stale_years(d)
         for y in YEARS:
             if y in d:
                 v, u = d[y]
                 if u and u not in urls:
                     urls.append(u)
-                if _valid(v, metric):
+                if y in st:
+                    ws.cell(r, CY[y], f"剔除:{v:g}（停更）")
+                elif _valid(v, metric):
                     c = ws.cell(r, CY[y], v)
                     c.font = BLUE
                     c.number_format = "0.00"

@@ -1,5 +1,5 @@
 # 漢威科技（300007.SZ，深圳證券交易所創業板）個股模型 v0.1 建置腳本
-# 產出：physical_ai/hanwei/dist/20261129_漢威科技個股模型_v0.1.xlsx（LibreOffice 重算後的成品，含公式與快取值）
+# 產出：physical_ai/hanwei/dist/20261224_漢威科技個股模型_v0.2.xlsx（LibreOffice 重算後的成品，含公式與快取值）
 # 結構：命題模組（Thesis：傳感器分部內的「機器人柔性觸覺」子列＝線 6 觸覺感測（指尖陣列）市場（五線歸因，全部來自人形）× 本公司金額份額；
 #       其餘為氣體等傳感器、智能儀表、智慧化綜合解決方案等既有業務）→ 官方產品分部（智能儀表／智慧化綜合解決方案／傳感器／其他／公用事業（2025 年出表））
 #       → 標準損益表 → FCFF DCF＋同業 P/E。
@@ -25,8 +25,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-NAME = f"20261129_漢威科技個股模型_{VER}.xlsx"
+VER = "v0.2"
+NAME = f"20261224_漢威科技個股模型_{VER}.xlsx"
 OUT = os.path.join(HERE, "dist", NAME)
 HOMEDIR = os.path.expanduser("~")
 TMP = os.path.join(HOMEDIR, "hanwei_build")
@@ -182,7 +182,7 @@ IN = [
     ("crp", "中國國家風險溢酬", "%", None, 0.0091, None, "Verified", S_CRP, "", ""),
     ("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%（敏感度 4–6%）", "", ""),
     ("b_own", "本公司 5 年 β（原始）", "x", None, 0.66, None, "Interested-party", S_SAP, IP_SA, "題材股價波動大但與大盤相關性中等"),
-    ("b_peer", "同業 5 年 β 中位數（原始）", "x", None, "=MEDIAN(Comp!H5:H11)", None, "Derived", "＝Comp 頁核心同業 7 家 β 中位數", "", ""),
+    ("b_peer", "同業 5 年 β 中位數（原始）", "x", None, "=MEDIAN(Comp!H5:H11)", None, "Derived", "＝Comp 頁核心同業 β 中位數", "", ""),
     ("beta", "β（兩來源 Blume 調整後中位數）", "x", "=beta-0.3", "=MEDIAN(0.67*b_own+0.33,0.67*b_peer+0.33)", "=beta+0.3", "Derived", "Blume 0.67β＋0.33；兩來源＝本公司、同業中位數（DCF 標準規格第 2 節）", "", "敏感度 ∓0.3（跨模型慣例）"),
     ("kd", "稅前債務成本", "%", None, "=rf+0.005", None, "Assumed", "rf ＋ 0.5pt；2025 年財務費用 23.2 百萬元 ÷ 有息負債約 1,000 百萬元約 2.3%", "", ""),
     ("wacc_adj", "WACC 調整（敏感度用）", "pt", -0.01, 0, 0.01, "Assumed", "基準 0；敏感度 ±1pt；另有「WACC 改為 9%」案例", "", ""),
@@ -191,7 +191,7 @@ IN = [
     ("ronic_sp", "RONIC − WACC", "pt", None, 0, 0.05, "Assumed", "RONIC 預設＝WACC（新投資價值中性）", "", ""),
     ("tv_alt", "終值改用 FCFF ×（1＋g）（0＝否，1＝是）", "開關", None, 0, 1, "Assumed", "DCF 標準規格第 4 節敏感度", "", ""),
     ("sec", "7. 同業倍數與權重"),
-    ("pe_peer", "同業前瞻 P/E 中位數", "x", "=MIN(Comp!F5:F11)", "=MEDIAN(Comp!F5:F11)", "=MAX(Comp!F5:F11)", "Derived", "＝Comp 頁核心同業 7 家前瞻 P/E 中位數；分母取各家既有個股模型所列同口徑數字（" + S_PEER + "）；逾 100 倍者不進中位數", "", "敏感度＝同業最低／最高；Comparable 取用年度 FY2027（預設）"),
+    ("pe_peer", "同業前瞻 P/E 中位數", "x", "=MIN(Comp!Q5:Q14)", "=MEDIAN(Comp!Q5:Q14)", "=MAX(Comp!Q5:Q14)", "Derived", "＝Comp 頁核心同業前瞻 P/E 中位數；分母取各家既有個股模型所列同口徑數字（" + S_PEER + "）；逾 100 倍者不進中位數", "", "敏感度＝同業最低／最高；Comparable 取用年度 FY2028（預設）"),
     ("rel_k", "相對倍數係數（本公司 ÷ 同業）", "x", None, 1.0, 1.5, "Assumed", "1.00（本專案統一口徑：缺本公司與同業同期的歷史倍數）", "", "高案 1.5 倍（未查核，不作依據）；現行相對倍數見 Val"),
     ("w_dcf", "DCF 權重（Comparable＝1 − 本值）", "%", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設 DCF 50%＋同業倍數 50%", "", ""),
 ]
@@ -562,8 +562,8 @@ def make(over=None, sens=None):
 
     # ================= Comp =================
     CP["A1"] = ("Comp：同業前瞻 P/E。股價＝" + S_CLOSE + "（Verified）；前瞻 P/E 分母取各家在本專案既有個股模型所列的同口徑數字（工作單第四批補充第 4 點），"
-                "＝原值 × 2026-11-20 收盤 ÷ 原報價（Derived，EPS 不變）。核心同業 7 家進中位數（力與觸覺感測、精密感測、工業自動化、人形零組件），少於 8 家不做迴歸；燃氣儀表與氣體感測同業在本專案無模型（未取得）；"
-                "前瞻 P/E 逾 100 倍者（獲利基期過低）與無前瞻值者不進中位數。Comparable 取用年度 FY2027。")
+                "＝原值 × 2026-11-20 收盤 ÷ 原報價（Derived，EPS 不變）。核心同業進中位數（力與觸覺感測、精密感測、工業自動化、人形零組件），少於 8 家不做迴歸；燃氣儀表與氣體感測同業在本專案無模型（未取得）；"
+                "前瞻 P/E 逾 100 倍者（獲利基期過低）與無前瞻值者不進中位數。Comparable 取用年度 FY2028。")
     hdr(CP, 4, ["公司", "代號", "股價（2026-11-20）", "報價日", "前瞻 P/E 分母", "前瞻 P/E", "近 12 月 P/E（原報價日）", "5 年 β", "會計口徑", "進中位數", "說明", "原報價", "原報價日", "原前瞻 P/E", "標記與換算"])
     PEERS = [  # (公司, 代號, 11-20 收盤, 原報價, 原報價日, 原前瞻 P/E, 近 12 月 P/E, β, 口徑, 進中位數, 說明, 分母)
         ("柯力傳感", "603662.SS", 43.81, 49.05, "2026-09-18", 42.41, 45.83, 0.37, "中國會計準則", "是", "力與觸覺感測、工業物聯網；取 physical_ai/keli 模型 Comp 頁本公司列（stockanalysis 前瞻 P/E）", "資料商 NTM 共識 EPS（三季報前）"),
@@ -584,14 +584,23 @@ def make(over=None, sens=None):
         CP.cell(rr, 1, nm); CP.cell(rr, 2, tk)
         CP.cell(rr, 3, px1).font = BLUE; CP.cell(rr, 4, "2026-11-20"); CP.cell(rr, 5, den)
         if rr == OWN: CP.cell(rr, 6, f"=C{rr}/cons_eps")
-        elif pe0 is not None: CP.cell(rr, 6, f"=N{rr}*C{rr}/L{rr}")
+        elif pe0 is not None: 
+            if px0 == px1 and d0 == "2026-11-20":   # 原報價日＝錨點日：每週換價會連「原報價」一起改寫，改用固定的隱含 EPS，倍數才會隨股價變動
+                CP.cell(4, 16, "原隱含 EPS（11 月 20 日收盤 ÷ 當日前瞻 P/E）").font = BOLD
+                CP.cell(rr, 16, f"={px0}/{pe0}").number_format = "#,##0.00"; CP.cell(rr, 6, f"=C{rr}/P{rr}")
+            else: CP.cell(rr, 6, f"=N{rr}*C{rr}/L{rr}")
         else: CP.cell(rr, 6, "未取得")
         if ttm is not None: CP.cell(rr, 7, ttm).font = BLUE
         CP.cell(rr, 8, bt).font = BLUE; CP.cell(rr, 9, acc); CP.cell(rr, 10, med); CP.cell(rr, 11, note)
         CP.cell(rr, 12, px0).font = BLUE; CP.cell(rr, 13, d0)
         if pe0 is not None: CP.cell(rr, 14, pe0).font = BLUE
         CP.cell(rr, 15, "股價 Verified（" + S_CLOSE + "）；前瞻 P/E Derived：＝原值 × 2026-11-20 收盤 ÷ 原報價（分母 EPS 不變）；原值 " + (S_CONS + "；近 12 月 P/E 與 β 取 " + S_SAP if rr == OWN else S_PEER))
-    CP.cell(17, 1, "核心同業前瞻 P/E 中位數"); CP["F17"] = "=MEDIAN(F5:F11)"
+    # 逾 100 倍不進中位數：用公式判斷，換價後自動更新（不靠文字標示）
+    CP.cell(4, 17, "進中位數的倍數（逾 100 倍留空）").font = BOLD
+    for rr in range(5, 15):
+        CP.cell(rr, 17, f'=IF(F{rr}<=100,F{rr},"")').number_format = "0.0"
+        CP.cell(rr, 10, f'=IF(F{rr}<=100,"是","否（逾 100 倍）")')
+    CP.cell(17, 1, "核心同業前瞻 P/E 中位數"); CP["F17"] = "=MEDIAN(Q5:Q14)"
     CP.cell(18, 1, "本公司現價 ÷ 資料商共識 FY2027 EPS（分母：1 家，截至 2026-09-04）"); CP["F18"] = f"=F{OWN}"
     CP.cell(19, 1, "本公司現價 ÷ 模型 FY2027 EPS（分母：情境 B，FY2027）"); CP["F19"] = f"=px/PL!G{PR['B']['eps']}"
     CP.cell(20, 1, "本公司現行倍數 ÷ 同業中位數（本公司以資料商共識 FY2027 EPS）"); CP["F20"] = "=F18/F17"
@@ -600,7 +609,7 @@ def make(over=None, sens=None):
     CP.column_dimensions["A"].width = 60; CP.column_dimensions["K"].width = 60; CP.column_dimensions["O"].width = 80
 
     # ================= Val =================
-    V["A1"] = ("Val：DCF（FCFF，WACC）50% ＋ 同業 P/E（Comparable；同業前瞻 P/E × 模型 FY2027 EPS）50%，三情境 25／50／25 加權；約 12 個月目標價（元）。"
+    V["A1"] = ("Val：DCF（FCFF，WACC）50% ＋ 同業 P/E（Comparable；同業前瞻 P/E × 模型 FY2028 EPS）50%，三情境 25／50／25 加權；約 12 個月目標價（元）。"
                "少數股東權益以帳面值扣除；WACC 的負債只計有息借款與租賃負債；相對倍數係數 1.00（本專案統一口徑）。")
     VR = {}
     r = 3
@@ -629,7 +638,8 @@ def make(over=None, sens=None):
     row3("tvs", "終值占 EV", [f"=DCF!B{DR[s]['tvs']}" for s in SC], "0.0%")
     row3("dcf", "DCF 情境價值推到 12 個月後", [f"=DCF!B{DR[s]['v12']}" for s in SC])
     row3("eps27", "FY2027 EPS（模型）", [f"=PL!G{PR[s]['eps']}" for s in SC], "0.00", "分母：模型各情境 FY2027 EPS（歸屬母公司）")
-    row3("cmpu", "Comparable 未調整（同業 P/E × FY2027 EPS）", [f"=MAX(0,{c}{r - 1}*pe_peer)" for c in "BCD"], "#,##0.0", "同業 P/E＝In 頁 pe_peer（核心同業前瞻 P/E 中位數）")
+    row3("eps28", "FY2028 EPS（模型；目標時點的未來 12 個月）", [f"=PL!H{PR[s]['eps']}" for s in SC], "0.00", "Comparable 取用年度：目標時點 2027 年 12 月起算的未來 12 個月≈FY2028，與 DCF 同一時點")
+    row3("cmpu", "Comparable 未調整（同業 P/E × FY2028 EPS）", [f"=MAX(0,{c}{r - 1}*pe_peer)" for c in "BCD"], "#,##0.0", "同業 P/E＝In 頁 pe_peer（核心同業前瞻 P/E 中位數）")
     row3("cmp", "Comparable（× 相對倍數係數）", [f"={c}{VR['cmpu']}*rel_k" for c in "BCD"], "#,##0.0", "rel_k＝1.00（本專案統一口徑：缺本公司與同業同期歷史倍數）")
     row3("wt", "情境目標價：DCF × w ＋ Comparable ×（1 − w）", [f"=w_dcf*{c}{VR['dcf']}+(1-w_dcf)*{c}{VR['cmp']}" for c in "BCD"])
     row3("w", "情境權重", ["=tp_wA", "=tp_wB", "=tp_wC"], "0%")
@@ -675,7 +685,8 @@ def make(over=None, sens=None):
     row1("relreq", "支持現價所需的相對倍數係數（DCF 不變）", f"=(px-w_dcf*B{VR['dcf_tp']})/((1-w_dcf)*B{VR['cmpu_tp']})", "0.00",
          "反解：目標價＝現價；DCF 以 RONIC＝WACC（無超額報酬）而高相對倍數隱含持續超額報酬，兩法對競爭優勢的假設相反")
     row1("relflip", "評等升一級所需的相對倍數係數", f'=IF(ISNUMBER(B{VR["up_b"]}),(B{VR["up_b"]}-w_dcf*B{VR["dcf_tp"]})/((1-w_dcf)*B{VR["cmpu_tp"]}),"—")', "0.00")
-    row1("pe_impl", "隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2027 EPS", f"=B{VR['tp']}/C{VR['eps27']}", "0.0")
+    row1("tp_fy27", "對照：年度口徑改用 FY2027 EPS 的加權目標價（舊口徑，不進評等）", f"=w_dcf*B{VR['dcf_tp']}+(1-w_dcf)*(B{VR['cmp_tp']}+pe_peer*rel_k*(SUMPRODUCT(B{VR['eps27']}:D{VR['eps27']},B{VR['w']}:D{VR['w']})-SUMPRODUCT(B{VR['eps28']}:D{VR['eps28']},B{VR['w']}:D{VR['w']})))", "#,##0.0")
+    row1("pe_impl", "隱含前瞻 P/E：加權目標價 ÷ 情境 B FY2028 EPS", f"=B{VR['tp']}/C{VR['eps28']}", "0.0")
     row1("pe_now", "現價 ÷ 情境 B FY2027 EPS（模型）", f"=px/C{VR['eps27']}", "0.0")
     r += 1
     V.cell(r, 1, "4. 期間").font = BOLD; r += 1
@@ -796,14 +807,14 @@ def make(over=None, sens=None):
     S = T
     v = lambda k: f"Val!B{VR[k]}"
     lines = [
-        ('="漢威科技（300007.SZ）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-11-30｜成品日 2026-11-29｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
+        ('="漢威科技（300007.SZ）個股模型 ' + VER + '｜build_id "&Sens!D2&"｜資料截止日 2026-12-24｜成品日 2026-12-24｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'),
         "命題：漢威科技的獲利來自智能儀表（燃氣表與管網監測）、氣體等傳感器與智慧化綜合解決方案；股價另含機器人柔性觸覺（電子皮膚）的選擇權。營收＝既有分部（年增自設）＋機器人柔性觸覺（共用零組件線模型的觸覺感測市場 × 本公司金額份額）；公用事業（漢威智源）2025 年已出表。",
         (f'="結論（條件式）：在 FY2026 以 1–9 月實績為錨、既有業務年增 "&{S("gcore_B","0%")}&"、線 6 基準觸覺感測市場（× "&{S("hu_k","0.0")}&"）、FY2026 機器人柔性觸覺營收 "&{S("rob_rev26","#,##0")}&" 百萬元、情境 B 的 2030 年金額份額 "&{S("fshare_B","0.0%")}&"、同業 P/E 未加溢價（相對倍數係數 "&{S("rel_k","0.00")}&"）的假設下，加權目標價約 "&{S(v("tp"),"#,##0.0")}&" 元，相對現價 "&{S("px","#,##0.00")}&" 元 "&{S(v("up"),"+0.0%;-0.0%")}&"，估值評等 "&{v("rating")}&"，投資建議 "&{v("rec")}&"。"'),
-        (f'="DCF 目標價 "&{S(v("dcf_tp"),"#,##0.0")}&"、Comparable 目標價 "&{S(v("cmp_tp"),"#,##0.0")}&"（各半；同業前瞻 P/E 中位數 "&{S("pe_peer","0.0")}&" 倍 × FY2027 EPS）；WACC "&{S("wacc","0.00%")}&"、ke "&{S("ke","0.00%")}&"、g "&{S("g_tv","0.00%")}&"；情境 B 終值占 EV "&{S(f"Val!C{VR['tvs']}","0%")}&"；WACC 改為 9% 時加權目標價 "&{S(v("w9_tp"),"#,##0.0")}&" 元、評等 "&{v("w9_rt")}&"。"'),
+        (f'="DCF 目標價 "&{S(v("dcf_tp"),"#,##0.0")}&"、Comparable 目標價 "&{S(v("cmp_tp"),"#,##0.0")}&"（各半；同業前瞻 P/E 中位數 "&{S("pe_peer","0.0")}&" 倍 × FY2028 EPS）；WACC "&{S("wacc","0.00%")}&"、ke "&{S("ke","0.00%")}&"、g "&{S("g_tv","0.00%")}&"；情境 B 終值占 EV "&{S(f"Val!C{VR['tvs']}","0%")}&"；WACC 改為 9% 時加權目標價 "&{S(v("w9_tp"),"#,##0.0")}&" 元、評等 "&{v("w9_rt")}&"。"'),
         (f'="上檔空間歸因：DCF 貢獻 "&{S(v("att_d"),"+0.0%;-0.0%")}&"、未調整 Comparable 貢獻 "&{S(v("att_c"),"+0.0%;-0.0%")}&"、相對倍數調整貢獻 "&{S(v("att_r"),"+0.0%;-0.0%")}&"。本公司現價對資料商共識 FY2027 EPS 的倍數是同業中位數的 "&{S(v("relnow"),"0.00")}&" 倍；支持現價需要相對倍數係數 "&{S(v("relreq"),"0.00")}&"。"'),
         (f'="收支關卡：情境 B FY2026–FY2030 FCFF 扣股利合計 "&{S(v("gate_b"),"#,##0.0")}&" 百萬元，"&{v("gate_t")}&"；距最近級距邊界 "&{S(v("dist"),"0.0%")}&"。"'),
         "主要失效條件（可觀察）：一、年報或 H 股招股書單獨揭露機器人觸覺營收且達億元以上、客戶具名；二、主流人形機型量產版搭載指尖或全身觸覺；三、扣非淨利連續兩季年增逾五成且其他收益不靠補助；四、同業前瞻本益比重新定價（見敏感度的同業前瞻本益比案例）。",
-        "方法：DCF（FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，WACC 折現，明確期到 FY2032，RONIC＝WACC；少數股東權益以帳面值扣除、有息負債以淨額扣除）50%＋同業前瞻 P/E × 模型 FY2027 EPS 50%；三情境 25／50／25。",
+        "方法：DCF（FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，WACC 折現，明確期到 FY2032，RONIC＝WACC；少數股東權益以帳面值扣除、有息負債以淨額扣除）50%＋同業前瞻 P/E × 模型 FY2028 EPS 50%；三情境 25／50／25。",
         "限制：機器人柔性觸覺的營收、單價與份額公司皆未揭露，以 Assumed 區間處理；年報與季報原文未直接讀取（分業務取自港股招股書的媒體轉錄，公用事業為餘數）；同業 P/E 由原報價日按 2026-11-20 收盤等比例換算（EPS 未更新）；實體 AI 分部占營收不到百分之一，評等由既有業務決定；不讀 Siliconomics／Tokenomics／Wattonomics。詳見 repo README.md。",
     ]
     for i, t in enumerate(lines):
@@ -1021,7 +1032,7 @@ def write_readme(path, meta, sens, n_names, bad):
 
 - 成品：`dist/{NAME}`（build_id `{sens['build_id']}`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/{NAME[:-5]}.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/hanwei/build_hanwei.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/hanwei/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/hanwei`，再跑 `tools/company_html/check_company_html.py physical_ai/hanwei` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
-- 日期：資料截止日 2026-11-30｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 {I['px']:,.2f} 元，A 股）｜評價日 2026-12-31｜目標時點 2027-11-20
+- 日期：資料截止日 2026-12-24｜成品日 2026-12-24｜股價基準日 {I["px_date"].strftime("%Y-%m-%d") if hasattr(I["px_date"], "strftime") else I["px_date"]}（收盤 {I['px']:,.2f} 元，A 股）｜評價日 2026-12-31｜目標時點 {str(I['tp_date'])[:10]}
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則（法定財報口徑，GAAP）。深圳證券交易所創業板；H 股上市申請進行中。
 - 具名儲存格掃描（`^[A-Za-z]{{1,3}}[0-9]+$` 與 `^[RrCc][0-9]`）：{n_names} 個名稱，不合規 {len(bad)} 個{('（' + '、'.join(bad) + '）') if bad else ''}。跨頁範圍公式一律寫成 `SUM(PL!F86:J86)` 形式（第四批補充第 7 點）。
 
@@ -1042,7 +1053,7 @@ def write_readme(path, meta, sens, n_names, bad):
 | WACC／ke／g／β | {g('wacc'):.2%}／{g('ke'):.2%}／{I['g_tv']:.2%}／{I['beta']:.2f} |
 | **WACC 改為 9% 時的目標價與評等**（Sens 整本重算案例） | **{w9['tp']:,.1f} 元（{w9['tp'] / I['px'] - 1:+.1%}），{w9['rating']}** |
 | 終值占 EV（情境 B） | {g('tvs','C'):.0%}（超過 80%，標示） |
-| 同業前瞻 P/E 中位數（7 家；Comparable 取用年度 FY2027） | {I['pe_peer']:.1f} 倍 |
+| 同業前瞻 P/E 中位數（逾 100 倍者不進；Comparable 取用年度 FY2028） | {I['pe_peer']:.1f} 倍 |
 | 資料商共識 2027 年 EPS（只作對照） | {I['cons_eps']:.2f} 元（1 家，三季報前；賣方目標價未找到） |
 
 上檔空間歸因：DCF 貢獻 {g('att_d'):+.1%}、未調整 Comparable 貢獻 {g('att_c'):+.1%}、相對倍數調整 {g('att_r'):+.1%}。本公司現價對資料商共識 FY2027 EPS 的倍數是核心同業中位數的 {g('relnow'):.2f} 倍；現價是模型情境 B FY2027 EPS 的 {g('pe_now'):.1f} 倍；要讓目標價＝現價，Comparable 的相對倍數係數須達 {g('relreq'):.2f}（升一級需 {fn(g('relflip'), '{:.2f}')}）。DCF 以 RONIC＝WACC（新投資無超額報酬），而高相對倍數隱含持續超額報酬，兩法對競爭優勢的隱含假設相反。
@@ -1063,10 +1074,11 @@ def write_readme(path, meta, sens, n_names, bad):
 
 | 承重假設 | 基準（A／B／C 或區間） | 標記 | 可觀察指標 |
 |---|---|---|---|
-| 同業前瞻 P/E | 中位數 {I['pe_peer']:.1f} 倍（7 家；最低 {pe[0]:.1f}、最高 {pe[1]:.1f}） | Derived | 同一估值日重抓 |
+| 同業前瞻 P/E | 中位數 {I['pe_peer']:.1f} 倍（最低 {pe[0]:.1f}、最高 {pe[1]:.1f}） | Derived | 同一估值日重抓 |
 | 既有業務年增 | {I['gcore_A']:.0%}／{I['gcore_B']:.0%}／{I['gcore_C']:.0%} | Assumed | 季營收（剔除漢威智源）；智能儀表訂單 |
-| FY2030 毛利率 | {I['gmend_A']:.1%}／{I['gmend_B']:.1%}／{I['gmend_C']:.1%} | Assumed | 季毛利率（2026 年 1–9 月 36.1%） |
-| 其他營業損益（政府補助等）÷ 營收 | {I['oi_r']:.1%}（0.5–3.5%） | Derived | 年報其他收益與信用減值 |
+| FY2030 毛利率 | {I['gmend_A']:.1%}／{I['gmend_B']:.1%}／{I['gmend_C']:.1%} | Derived（分部毛利率 × 組合） | 季毛利率（2026 年 1–9 月 36.1%） |
+| 其他營業損益（政府補助等）÷ 營收 | {I['oi_r']:.1%}（0.5–3.8%） | Derived | 年報其他收益與信用減值 |
+| FY2030 銷售＋管理＋研發費用率 | {I['opex_end']:.0%}（24.5–30%） | Assumed（依公司單季費用推估） | 單季三項費用是否停在 1.5–1.6 億元 |
 | 營運資金增加 ÷ 營收增量 | {I['nwc_r']:.0%}（30–80%） | Assumed | 季報應收帳款 |
 | 2030 年觸覺金額份額 | {I['fshare_A']:.0%}／{I['fshare_B']:.0%}／{I['fshare_C']:.0%} | Assumed | 年報或 H 股招股書分產品；客戶具名 |
 | FY2026 機器人柔性觸覺營收 | {I['rob_rev26']:,.0f} 百萬元（3–30） | Assumed | 是否揭露機器人營收 |
@@ -1092,7 +1104,7 @@ def write_readme(path, meta, sens, n_names, bad):
 - **公用事業出表：** 漢威智源 2025 年出表，2025 年第 4 季投資收益約 81 百萬元推定為處分收益（公告原文未直接讀取）；FY2026 營運資金增加以 2025 年持續經營營收為基期，避免把出表當成營運資金回收。
 - **少數股東：** 以 2026-09-30 帳面值 {I['nci_bk']:,.2f} 百萬元扣除（本專案口徑）；損益表上少數股東分擔虧損，FY2027 起持平於 FY2026 金額。
 - **WACC：** 負債只計有息借款與租賃負債 {I['debt_v']:,.1f} 百萬元（長期應付款不計）；β＝本公司（0.66，資料商）與同業中位數兩來源 Blume 調整後中位數；WACC {g('wacc'):.2%} 低，主因中國 rf 1.61%，WACC 改為 9% 的結果見上。
-- **同業倍數：** 7 家進中位數（柯力傳感、Novanta、Keyence、匯川、兆威、雙環、拓普），分母取各家既有個股模型所列同口徑數字（多數經 physical_ai/keli 模型轉引），原報價日 2026-09-18～11-24，依 2026-11-20 收盤等比例換算（EPS 未更新）；奧比中光、綠的諧波、鳴志電器前瞻 P/E 逾 100 倍不進中位數；燃氣儀表與氣體感測同業本專案無模型（未取得）；少於 8 家不做迴歸。Comparable 取用年度 FY2027（預設）。本公司倍數以資料商共識 FY2027 EPS 計（1 家），與同業 NTM 口徑不同。
+- **同業倍數：** 7 家進中位數（柯力傳感、Novanta、Keyence、匯川、兆威、雙環、拓普），分母取各家既有個股模型所列同口徑數字（多數經 physical_ai/keli 模型轉引），原報價日 2026-09-18～11-24，依 2026-11-20 收盤等比例換算（EPS 未更新）；奧比中光、綠的諧波、鳴志電器前瞻 P/E 逾 100 倍不進中位數；燃氣儀表與氣體感測同業本專案無模型（未取得）；少於 8 家不做迴歸。Comparable 取用年度 FY2028（預設）。本公司倍數以資料商共識 FY2027 EPS 計（1 家），與同業 NTM 口徑不同。
 - **H 股：** 發行規模與價格未知，基準不計股數與現金；尾端案例 `h_iss` 見 Sens。
 - **rf 逾期：** 中國 10 年期國債 1.61% 為 2026-11-05 值（跨模型一致）。
 - **協調檔：** 實體 AI 模型不讀 Siliconomics／Tokenomics／Wattonomics；相關條文不適用。
@@ -1104,7 +1116,8 @@ def write_readme(path, meta, sens, n_names, bad):
 
 ## 版本紀錄
 
-- {VER}（2026-11-29）：首版。現價 {I['px']:,.2f}（2026-11-20 收盤）；加權目標價 {g('tp'):,.1f}；上檔空間 {g('up'):+.1%}；{g('rating')}／{g('rec')}；收支關卡 {g('gate_b'):,.1f}（{g('gate_t')}）；WACC 9% 時 {w9['tp']:,.1f}（{w9['rating']}）。
+- {VER}（2026-12-24）：長期費用率與毛利率改以公司自己的數字為依據。(1) FY2026 毛利率 35.5% → {I['gm_fy26']:.1%}：第 4 季改等於第 3 季實績 33.1%（前版說明寫「約同第 3 季」，數值卻隱含 34.3%；2025 年第 4 季為 31.8%）。(2) FY2030 毛利率三情境維持 37／35.5／32%，依據改為分部毛利率 × 情境 B 的 2030 年營收組合：用 2025 年分部毛利率是 34.6%，用 2026 年上半年是 37.2%；保守值接近 2025 年第 4 季實績。(3) FY2030 費用率維持 27%，依據改為單季費用：2026 年三季分別 150.9、152.1、157.6 百萬元，營收增加而費用幾乎不動，但 2023–2025 年報表費用增 14%、營收只增 5.5%；基準取費用成長約為營收成長的四分之三；區間由 25–29% 放寬為 24.5–30%。(4) 其他營業損益高案由 3.5% 改為 3.8%（2025 年實績）。(5) Novanta 與 Keyence 的同業倍數改用固定的隱含 EPS 計算：前版每週換價時連原報價一起改寫，倍數停在 11 月 20 日，股價上漲沒有反映；同業中位數 28.0 → {I['pe_peer']:.1f} 倍。加權目標價 {g('tp'):,.1f}，上檔空間 {g('up'):+.1%}，{g('rating')}。(6) 同業法的盈餘年度由 FY2027 改為 FY2028：目標價是 2027 年 12 月的價格，屆時的未來 12 個月約等於 FY2028，與 DCF 推到同一時點；用 FY2027 時加權目標價是 {g('tp_fy27'):,.1f} 元。逾 100 倍不進中位數改由公式判斷。
+- v0.1（2026-11-29）：首版。現價 30.08（2026-11-20 收盤；其後每週換價，改版前為 2026-12-23 的 37.75）；改版前加權目標價 13.0；強力放空。
 """
     open(os.path.join(HERE, "README.md"), "w", encoding="utf-8").write(t)
 

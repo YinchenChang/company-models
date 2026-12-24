@@ -135,7 +135,7 @@ SPEC = {
  "in_skip": skip,
  "in_groups": [
   ["客製 XPU（ASIC）", [
-    ["加速器顆數與情境係數（市場層）", ["u_trn_26", "u_trn_27", "u_trn_28", "g29_trn", "u_oth_26", "u_oth_27", "u_oth_28", "g29_oth", "u_tpu_26", "u_tpu_27", "u_tpu_28", "g29_tpu", "um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"]],
+    ["加速器顆數與情境係數（市場層）", ["u_trn_26", "u_trn_27", "u_trn_28", "g29_trn", "u_oth_26", "u_oth_27", "u_oth_28", "g29_oth", "u_tpu_26", "u_tpu_27", "u_tpu_28", "g29_tpu", "um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C", "uma28_B", "uma29_B"]],
     ["每顆 HBM 容量與 ASIC 每顆規格（讀 Broadcom 模型）", ["gb_trn_26", "gb_trn_27", "gb_trn_28", "gb_oth_26", "gb_oth_27", "gb_oth_28", "gb_tpu_26", "gb_tpu_27", "gb_tpu_28", "core_tpu", "core_oth", "f_hbm", "m_hbm", "pa_trn", "core_trn",
                                      "av_tpu_26", "av_tpu_27", "av_tpu_28", "av_oth_26", "av_oth_27", "av_oth_28"]],
     ["Marvell 各平台份額與顆數敏感度", ["msh_trn_26", "msh_trn_27", "msh_trn_28", "msh_oth_26", "msh_oth_27", "msh_oth_28", "msh_tpu_26", "msh_tpu_27", "msh_tpu_28", "pfc", "uk"]],
@@ -144,7 +144,7 @@ SPEC = {
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["光互連（DSP、相干 DCI）", [
     ["AI 後端可插拔光模組（讀 markets/network；CPO 三情境）", ["plug_26", "plug_27", "plug_28", "plug_29", "plugB_26", "plugB_27", "plugB_28", "plugB_29", "plugC_26", "plugC_27", "plugC_28", "plugC_29", "rep_opt26", "asp_26", "asp_27", "asp_28", "asp_29"]],
-    ["線性直驅、每模組晶片組金額與份額", ["lpo_26", "lpo_27", "lpo_28", "lpo_29", "dsp_26", "dsp_27", "dsp_28", "dsp_29", "msh_dsp_26", "msh_dsp_27", "msh_dsp_28", "msh_dsp_29", "of"]],
+    ["線性直驅、每模組晶片組金額與份額", ["lpo_26", "lpo_27", "lpo_28", "lpo_29", "dsp_26", "dsp_27", "dsp_28", "dsp_29", "msh_dsp_26", "msh_dsp_27", "msh_dsp_28", "msh_dsp_29", "of", "opt_x"]],
     ["相干 DSP／DCI 與毛利率", ["coh27", "g_coh", "gm_opt"]]]],
   ["交換器、AEC、儲存與通訊", [
     ["交換器、AEC／retimer、儲存", ["sw26", "sw27", "g_sw28", "g_sw", "aec26", "aec27", "g_aec", "sto26", "g_sto", "gm_oth"]],
@@ -212,7 +212,7 @@ def _v13():
     RD, PLW, RV, CW, SW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.1"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     assert old_note[0] == "投資建議依加權目標價判定：", old_note

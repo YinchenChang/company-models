@@ -9,7 +9,7 @@ def apply(cfg, WB, row_of):
     r13 = row_of("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver", "cmp"], range(r13 + 1, r13 + 11)))
     assert str(RD[f"A{RM['cmp']}"].value).startswith("v0.3 新舊對照"), RD[f"A{RM['cmp']}"].value
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"] or [])
     cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]
@@ -191,7 +191,7 @@ def apply(cfg, WB, row_of):
     for r in range(1, IW.max_row + 1):
         k, t = str(IW.cell(r, 1).value or ""), str(IW.cell(r, 2).value or "")
         if _re.match(r"^vgm2\d_[ABC]$", k) or ("vda_adj" in t and "情境" in t):
-            PLAIN[f"In!B{r}"] = _re.sub(r"（.*情境 ([ABC])）$", r"（情境 \1；現金毛利率＝本值＋八吋折舊強度）", t)
+            PLAIN[f"In!B{r}"] = _re.sub(r"（.*情境 ([ABC])）$", r"（情境 \1；未扣建廠折舊）", t)
         elif k == "g_tv":
             PLAIN[f"In!B{r}"] = "永續成長率 g（最後一年後；長期成長上限與無風險利率取小者）"
 

@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.6.6"
-BUILT = "2026-12-07"
+VER = "v0.6.7"
+BUILT = "2026-12-24"
 OVR = json.loads(os.environ.get("SENS_OVR", "{}"))
 TKV = os.environ.get("NBIS_TKV", "v22.0")
 TKS = json.load(open(os.path.join(HERE, "data", f"tokenomics_snapshot_{TKV}.json"), encoding="utf-8"))
@@ -1567,6 +1567,7 @@ RD.cell(r, 1, "v0.6.1（2026-11-15）：Andy 2026-11-15 決定每 MW 收入比�
 RD.cell(r, 1, "v0.6.2（2026-11-15）：Wattonomics 快照由 v0.3.2 改讀 v0.3.5（追公式改讀 nebius/data/wattonomics_trace_v0.3.5.json）。層級 nbis 的 2026 年資本支出已重匯本公司 v0.6.1 回寫值 24.185（v0.3.2 讀 v0.5.2 的 26.046），Gap 主讀法改付款年：CapexAI 2026 13.17 → 20.56；年底上線 GW 2026 0.4365 → 0.4214、2030 2.364 → 2.482。Wattonomics 不進估值，基準輸入、目標價與評等不變；Coord 頁同源說明更新（層級 nbis 資本支出就是本公司模型的值，只列參考）。"); RL["v062"] = r; r += 1
 RD.cell(r, 1, "v0.6.3（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113；Yahoo Finance 日線，markets/invest_map/data/closes_20261020_20261113.csv）。現價 128.64（2026-11-12）→ 115.88；同業報價：CoreWeave 60.77（11-11）→ 53.13、Oracle 128.38（11-11）→ 125.35（EV＝市值＋淨負債，依公式重算）；IREN 20.84（2026-11-11）→ 18.17（2026-11-13 收盤；價格檔補 IREN 後原地修改，不升版號；EV 15.530 → 14.397＝股價 × 股數＋淨負債，公式重算，無未換價同業）。同業前瞻 EV/EBITDA 中位數 5.62 → 5.21（中位數仍為 IREN；IREN 5.62 → 5.21、CoreWeave 5.01 → 4.73、Oracle 7.86 → 7.71）；Comparable 目標價 60.62 → 49.87；加權目標價 30.31 → 24.94；上檔空間 −76.4% → −78.5%；評等 強力放空 → 強力放空。rf、共識、淨負債、股數、營運假設與情境權重不變。Sens、RevDCF 快照已重跑；拆解沿用。")
 RD.cell(r, 1, "v0.6.4（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線，markets/invest_map/data/closes_20261109_20261120.csv）。現價 115.88（2026-11-13）→ 81.31；同業報價：CoreWeave 53.13 → 39.51、Oracle 125.35 → 101.19、IREN 18.17 → 11.82（EV＝股價 × 股數＋淨負債，依公式重算；無未換價同業）。數值見 Val 頁。rf、共識、淨負債、股數、營運假設與情境權重不變。"); RL["v064"] = r; r += 1
+RD.cell(r, 1, "v0.6.7（2026-12-24）：目標價與論述一致性檢查（基準不變）。每 MW 年收入照 Andy 2026-11-15 決定維持 CoreWeave 口徑；Sens 頁新增本公司自己的微軟合約三種換算（11.6／13.92／16.96 百萬美元／MW·年）與「對齊公司 2027 年營收指引」一案，供並列第二種讀法。目標價與評等現值見 Val 頁。"); r += 1
 RD.cell(r, 1, "v0.6.6（2026-12-07）：同步修正（承 v0.6.5 之 Gemini 第 19 批）——類債加 Tavily 保留款與或有對價 0.0255（6-K 附件 99.2 附註 4）；同業 CoreWeave 股數改 10-Q 封面 556.1 百萬、淨負債改本金並扣非營業投資（與 CoreWeave v5.0.8 同口徑）。加權目標價 11.24 → 11.18；投資建議 強力放空。之後只隨每週收盤換價，現值見 Val 頁。"); r += 1
 RD.cell(r, 1, "v0.6.5（2026-12-06）：依 Q3 6-K 附件 99.2 修正（Gemini G-A01 第 19 批 A01-nbis-01 至 04）——借款改 9-30 當前累加本金 14.350（可轉債累加本金＋Term Loan 本金；原帳面 14.191；到期累加本金 16.478 只放 Sens），加類債 Avride SAFE 0.177＋非控制權益 0.001；未歸屬 RSU 0.005493 計入評價股數（選擇權價外不計）；尚未啟用資產 7.836 → 12.500、未起租租約 12.054 → 13.862；Debt 頁補寫入逐檔表（Q3 附註 12）。現價 81.31（11 月 20 日收盤）；加權目標價 11.80 → 11.24；投資建議 強力放空不變。"); RL["v065"] = r; r += 1
 RD.column_dimensions["A"].width = 180

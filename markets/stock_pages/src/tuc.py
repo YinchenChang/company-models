@@ -64,7 +64,7 @@ c11 = m.fcf_card("c11", "圖 11")
 sec7 = sec("s7", "7　台燿專屬：產能、份額與現金流") + c8 + c9 + c10 + c11
 sec8 = m.sec_recon()
 inval = m.std_inval() + ["<b>營運面</b>：售價指數與份額。新產能開出後如果需求跟不上（圖 8），價格與稼動率會先反映（推論）。", "<b>每季可觀察</b>：月營收、高速材料占比、毛利率；新廠量產時程。"]
-limits = ["高速材料（M7 以上）當作 AI 相關的代理，口徑未經公司確認。", "份額相對值、價格指數、組合指數都是假設。", "年底本益比的分位檢查只有 8 年資料（這項檢查不進目標價）。", "10 月營收與第三季法說尚未納入模型。", "模型沒有另列收支關卡；本頁以現金流折現用的無槓桿自由現金流代替說明（圖 11）。"]
+limits = ["高速材料（M7 以上）當作 AI 相關的代理，口徑未經公司確認。", "份額相對值、價格指數、組合指數都是假設。", "年底本益比的分位檢查只有 8 年資料（這項檢查不進目標價）。", "第四季營收用 10、11 月月營收加 12 月假設（與前兩月平均相同），毛利率假設與第三季相同；公司都還沒公布。", "模型沒有另列收支關卡；本頁以現金流折現用的無槓桿自由現金流代替說明（圖 11）。"]
 pend = m.std_pend()
 sec9 = m.sec_data(inval, pend, limits)
 banner = m.std_banner("台燿", f"其他單項案例裡最低的約 {fmt(worst, 0)} {un}（{worst_rate}" + (f"，離邊界約 {fmt(gap_w, 0)} {un}" if gap_w is not None else "") + "）。")
@@ -72,5 +72,10 @@ obs = m.std_obs([
     f"<b>其他單項假設換掉，評等大致不變{'，但很貼邊' if gap_w is not None and gap_w < 0.1 * worst else ''}。</b>{fmt(n_cases, 0)} 個單項案例（含匯率與估值設定）裡目標價最低約 {fmt(worst, 0)} {un}（{spct(U(worst))}），{worst_rate}" + (f"，離邊界只差約 {fmt(gap_w, 0)} {un}" if gap_w is not None else "") + "。" if worst_rate == m.rate else f"<b>單項假設換掉，評等會變。</b>營運單項案例裡目標價最低是 {fmt(worst, 0)} {un}（{spct(U(worst))}），{worst_rate}。",
     f"<b>產能愈來愈有餘。</b>基準情境需求 ÷ 產能上限 2027 年 {pct(B8[1], 0)} → 2028 年 {pct(B8[2], 0)} → 2029 年 {pct(B8[3], 0)}；月產能 2029 年是 2026 年的 {fmt(capB[3] / capB[0], 2)} 倍。",
     f"<b>現價對獲利的倍數低。</b>現價是基準情境 2027 年每股盈餘的 {fmt(pe27, 1)} 倍；同業前瞻本益比中位數 {fmt(m.pe_peer, 1)} 倍（兩者期間不同，粗略對照）。"])
-sec1, banner, obs = m.core(sec1, banner, obs, "現價對模型獲利的本益比很低（市場看起來在擔心產能過剩，這是推論）；模型已把產能有餘放進去，獲利仍高。", "高速材料的售價與稼動率（需求 ÷ 產能）、台燿在新平台的份額、同業擴產進度。", "情境差在部署量、每 GW 金額、份額與售價。")
-m.finish("台燿（6274）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
+sec1, banner, obs = m.core(sec1, banner, obs, "現價對模型獲利的本益比很低（市場看起來在擔心產能過剩，這是推論）；模型已把產能有餘放進去，獲利仍高。前提是 2026 年的漲價大致留得住：售價指數三年同時走低案時，評等會降到中立。", "高速材料的售價與稼動率（需求 ÷ 產能）、台燿在新平台的份額、同業擴產進度。", "情境差在部署量、每 GW 金額、份額與售價。")
+from simple_cfg2 import R2_REPL
+body = sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9
+for _x, _y in R2_REPL:
+    assert _x in body, _x
+    body = body.replace(_x, _y)
+m.finish("台燿（6274）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, body, sys.argv)

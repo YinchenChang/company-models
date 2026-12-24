@@ -29,7 +29,7 @@
    "cell": "E99",
    "kind": "scale",
    "symbol": "002463.SZ",
-   "anchor": 15.51,
+   "anchor": 12.7606,
    "anchor_close": 80.32
   },
   {
@@ -117,7 +117,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "300476.SZ",
-   "anchor": 8.75,
+   "anchor": 9.0396,
    "anchor_close": 108.220001
   },
   {
@@ -125,7 +125,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "002916.SZ",
-   "anchor": 21.96,
+   "anchor": 15.5015,
    "anchor_close": 210.0
   },
   {
@@ -133,7 +133,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "688183.SS",
-   "anchor": 19.97,
+   "anchor": 14.272,
    "anchor_close": 71.529999
   },
   {
@@ -141,7 +141,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "002938.SZ",
-   "anchor": 15.3,
+   "anchor": 12.7885,
    "anchor_close": 43.0
   }
  ]

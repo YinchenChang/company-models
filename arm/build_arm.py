@@ -83,7 +83,7 @@ inp("dc_s", "FY2026 資料中心（Neoverse）÷ 權利金", "%", 0.10, 0.14, 0.
 inp("au_s", "FY2026 車用 ÷ 權利金", "%", 0.07, 0.09, 0.11, "Assumed", "管理層：車用雙位數成長（3Q26 法說）；占比未揭露：未找到", "物聯網與其他（含 PC、消費電子、嵌入式）＝殘差")
 inp("ph_u26", "FY2026 智慧型手機出貨（全球）", "十億支", 1.15, 1.22, 1.28, "Assumed", "全球手機年出貨約 12 億支（IDC 量級；本專案未建立）", "Siliconomics 無手機出貨：待併入 Siliconomics")
 inp("g_ph27", "FY2027 手機權利金年增", "%", 0.08, 0.12, 0.18, "Interested-party", "Hudson Labs：管理層預期 FY2027 手機權利金年增 high-teens（原 20% 以上）", "記憶體漲價使手機出貨下修（聯發科預期約 −15%；管理層：出貨 −20% 使權利金 −1–2%）；本模型取保守值")
-inp("g_dc27", "FY2027 資料中心權利金年增", "%", 0.50, 0.70, 0.95, "Interested-party", "1Q27 資料中心權利金年增逾一倍、2Q27 年增一倍（股東信 2026-11-04）；全年假設低於上半年（Assumed）", "Neoverse 核心出貨逾 15 億顆，近 9 個月 5 億（新聞稿 2026-07-29）")
+inp("g_dc27", "FY2027 資料中心權利金年增", "%", 0.70, 0.90, 1.05, "Interested-party", "1Q27 資料中心權利金年增逾一倍、2Q27 年增一倍（股東信 2026-11-04）；全年假設低於上半年（Assumed）", "Neoverse 核心出貨逾 15 億顆，近 9 個月 5 億（新聞稿 2026-07-29）")
 inp("g_au27", "FY2027 車用權利金年增", "%", 0.08, 0.15, 0.22, "Assumed", "管理層：車用雙位數成長（3Q26 法說）", "物聯網與其他 FY2027＝錨點權利金 − 三個市場（殘差）")
 
 sec("C. 權利金驅動（FY2028 起：出貨 × 每顆權利金率）")
@@ -111,17 +111,17 @@ for y, j in ((28, 3), (29, 4)):
         inp(f"uc{y}_{s}", f"情境 {s}：CY20{y} 顆數係數", "x", None, float(UC[s][j]), None, "Derived", f"{SNAP}｜In um{y}_{s}（個股自訂情境係數）", "A＝1；B＝0.8／0.85；C＝0.6（與台積電、NVIDIA 模型同一套）")
 inp("nv_cy25", "NVIDIA 資料中心 GPU 顆數 CY2025（Blackwell＋Hopper）", "百萬顆", 5.0, 6.0, 7.0, "Assumed", "Siliconomics 加速器顆數從 2026 年起：CY2025 未建立，待併入 Siliconomics", "只用於 FY2026 的 NVIDIA CPU 指數基期")
 inp("w_nv", "FY2027 資料中心權利金中 NVIDIA Grace／Vera 的比重", "%", 0.20, 0.35, 0.50, "Assumed", "公司未揭露客戶別：未找到；NVIDIA Vera 88 核、AWS Graviton5 192 核、Microsoft Cobalt 200 132 核（3Q26 法說）", "其餘＝雲端自研 CPU（Graviton、Axion、Cobalt 等）與網通、DPU")
-inp("g_hc", "雲端自研 Arm CPU 顆數年增（Graviton、Axion、Cobalt 等；× 同字母顆數係數）", "%", 0.15, 0.30, 0.45, "Assumed", "管理層：預期 Arm 在前幾大雲端業者的 CPU 份額達 50%（3Q26 法說）；IDC：Arm 加速伺服器平台支出兩季近倍增（新聞稿 2026-07-29）", "Siliconomics 無 CPU 顆數：待併入 Siliconomics")
+inp("g_hc", "雲端自研 Arm CPU 顆數年增（Graviton、Axion、Cobalt 等）", "%", 0.25, 0.40, 0.60, "Assumed", "管理層：預期 Arm 在前幾大雲端業者的 CPU 份額達 50%（3Q26 法說）；IDC：Arm 加速伺服器平台支出兩季近倍增（新聞稿 2026-07-29）", "Siliconomics 無 CPU 顆數：待併入 Siliconomics")
 inp("dcr", "資料中心每顆權利金率年增（核心數、CSS）", "%", 0.04, 0.10, 0.15, "Assumed", "核心數：Graviton4 96 → Graviton5 192、Vera 72 → 88（3Q26 法說）", "—")
 inp("g_au", "車用權利金年增（FY2028 起）", "%", 0.08, 0.15, 0.22, "Assumed", "車用雙位數成長（3Q26 法說）", "—")
 inp("g_iot", "物聯網與其他權利金年增（FY2028 起）", "%", -0.02, 0.04, 0.08, "Assumed", "含 PC（Windows on Arm、NVIDIA RTX Spark）、消費電子、嵌入式；FY2027 殘差約持平", "—")
 
 sec("D. 授權及其他（含 SoftBank 協議）與 Arm AGI CPU 晶片")
 inp("g_lic", "授權（不含晶片）年增（FY2028 起）", "%", 0.02, 0.10, 0.15, "Assumed", "ACV 1Q27 年增 13%、2Q27 12%（股東信）；SoftBank 協議 3Q26 認列 2.0 億美元／季（3Q26 法說）", "SoftBank 協議期間與續約：未找到")
-for y, vals in ((28, (1.4, 1.0, 0.5)), (29, (3.0, 2.0, 0.8))):
+for y, vals in ((28, (1.85, 1.3, 0.6)), (29, (3.7, 2.6, 1.0))):
     for s, v in zip(SC, vals):
         inp(f"chip{y}_{s}", f"情境 {s}：Arm AGI CPU 晶片營收 FY20{y}", "US$B", None, v, None, "Assumed",
-            "客戶需求 FY2027–28 逾 20 億美元，已取得 10 億美元的產能（股東信 2026-07-29）；公司稱朝此業務 150 億美元的預估前進（4Q26 股東信）" if (y == 28 and s == "A") else "同上",
+            "v0.4：情境 A＝FY2027 加 FY2028 合計 20 億美元（2Q27 股東信：對「最多 20 億美元」的信心提高）；情境 B＝合計約 14.5 億，介於已取得的 10 億產能與 20 億之間；情境 C＝7.5 億，產能未補足。公司稱朝此業務 150 億美元的預估前進（4Q26 股東信）" if (y == 28 and s == "A") else ("v0.4：財務長說原計畫 FY2029 約 20 億、FY2030 約 50 億美元（2Q27 法說逐字稿，https://www.webull.com/news/15867963059313664）；FY2027–28 的說法已由 10 億提高到最多 20 億，情境 A 把 FY2029 同比例提高到 37 億；B＝FY2028 的兩倍；C＝產能與客戶轉換不順" if (y == 29 and s == "A") else "同上"),
             "產能為主要限制：第二個 10 億美元的製造產能尚未鎖定（Yahoo Finance 轉述 WSJ）" if (y == 28 and s == "A") else "—")
 inp("chip_gm1", "首代晶片毛利率（FY2027–FY2028）", "%", 0.30, 0.35, 0.40, "Interested-party", "公司 CFO：首代 AGI CPU 毛利率約 30%–40%，後續版本目標 50% 以上（2Q27 法說 2026-11-04，Zacks 與 Futurum 轉述）；1Q27 法說「high-30% 到 low-40%」、4Q26 法說「約 30% 以上」", "v0.3.4 新增（驗收 J2 選項 a，Andy 2026-11-09）：首代區間取公司揭露 30–40%；對公司不利的揭露（低毛利）可信度高於對公司有利的目標")
 inp("chip_gm", "晶片毛利率（FY2029 起；後續版本）", "%", 0.35, 0.45, 0.55, "Assumed", "公司後續版本目標 50% 以上（2Q27 法說）為管理層目標，不直接採用；長期晶片業務 EBITDA 率約 35%（4Q26 法說）", "Analogy：CPU 晶片業者 50–60%；委外製造與客戶議價（Assumed 較低）；v0.3.3 起區間不變，v0.3.4 起只用於 FY2029 起")
@@ -189,6 +189,12 @@ inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "
 inp("sbc_rev", "股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排除股票薪酬，標準版 DCF 視為費用）", "%", 0.209, "=AVERAGE(h_sbc_24/h_rev_24,h_sbc_25/h_rev_25,h_sbc_26/h_rev_26)", 0.264, "Derived",
     "Hist 頁 h_sbc ÷ h_rev（" + XB + "：ShareBasedCompensation ÷ 營收，FY2024–FY2026）",
     "FY2024 含上市相關一次性股票薪酬；規格第 1 節：股票薪酬不加回（預設）。v0.3.4 Sens（驗收 A6）：低＝FY2025–FY2026 平均 20.9%（排除含上市一次性的 FY2024；一次性金額未取得，以兩年平均代理）；高＝1Q27＋2Q27（3.43＋3.77）÷（12.89＋14.43）＝26.4%（股東信）")
+
+inp("hc_cyc", "雲端自研 Arm CPU 中隨 AI 加速器顆數變動的比例（v0.4 新增）", "x", 0.0, 0.16, 1.0, "Assumed", "AI 伺服器主機 CPU 占伺服器 CPU 約 16%（DIGITIMES 產業口徑，與 Intel 模型同一值）", "1＝v0.3.9 以前的做法（整塊乘加速器顆數係數，等於假設一般雲端伺服器也跟著 AI 晶片減量）；0＝完全不隨加速器顆數")
+sec("N. 公司 FY2031 目標（v0.4 新增；只作對照，不進目標價）")
+inp("co_rev31", "公司目標：FY2031 營收（晶片 150 億＋IP 與運算子系統 100 億）", "US$B", None, 25.0, None, "Interested-party", "https://www.investing.com/news/company-news/arm-q1-fy27-slides-ai-surge-drives-record-results-25b-revenue-target-93CH-4821969：約 250 億美元；IP 業務 100 億、營業利益率 65% 以上，AGI CPU 晶片 150 億、利益率 30% 以上", "公司目標，不是指引；校準未使用")
+inp("co_eps31", "公司目標：FY2031 non-GAAP EPS（公司說「超過 9 美元」）", "US$", None, 9.0, None, "Interested-party", "https://www.investing.com/news/company-news/arm-q1-fy27-slides-ai-surge-drives-record-results-25b-revenue-target-93CH-4821969：non-GAAP EPS exceeding $9", "取 9；校準未使用")
+inp("co_lag31", "目標時點到 FY2031 開始（2030 年 3 月底）的年數", "年", None, "=(DATE(2030,3,31)-DATE(2026,12,31))/365-t_tgt", None, "Derived", "評價日 2026-12-31；同業比較法用未來 12 個月 EPS，所以 FY2031 EPS 對應 2030 年 3 月底的價格", "以股權成本折回目標時點")
 
 r = 4; INROW = {}
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -297,15 +303,15 @@ def engine(ws, r0, title, s):
     def sec_(t):
         nonlocal r
         ws.cell(r, 1, t).font = BOLD; r += 1
-    sec_("A. 資料中心 CPU 顆數指數（NVIDIA Grace／Vera 讀 Siliconomics；雲端自研 CPU Assumed × 同字母係數）")
+    sec_("A. 資料中心 CPU 顆數指數（NVIDIA Grace／Vera 讀 Siliconomics；雲端自研 CPU Assumed）")
     row("nvcy", "NVIDIA 資料中心 GPU 顆數（會計年度＝9/12 × CY(t−1)＋3/12 × CY(t)）", "百萬顆",
         {"D": f"=0.75*nv_cy25+0.25*{cyu(26, s)}", "E": f"=0.75*{cyu(26, s)}+0.25*{cyu(27, s)}", "F": f"=0.75*{cyuw(27, s)}+0.25*{cyuw(28, s)}", "G": f"=0.75*{cyuw(28, s)}+0.25*{cyuw(29, s)}"},
         fmt="0.00", note=f"Siliconomics SIF_UnitsPlat_bw＋rb＋ru × 個股自訂情境係數 um28／um29_{s}；CY2025 為 In 頁 nv_cy25（待併入 Siliconomics）")
     row("nvcpu", "NVIDIA Grace／Vera CPU 顆數 ＝ GPU × 機櫃內每顆 GPU 搭配 CPU ×（1＋獨立 CPU 機櫃倍數；FY2028 起）", "百萬顆",
         {**{c: f"={c}{R['nvcy']}*cpu_gpu" for c in "DE"}, "F": f"=F{R['nvcy']}*cpu_gpu*(1+cpu_rk28)", "G": f"=G{R['nvcy']}*cpu_gpu*(1+cpu_rk29)"}, fmt="0.00",
         note="v0.3.9：FY2028 起加計獨立 CPU 機櫃（cpu_rk28、cpu_rk29，Assumed）；FY2026–27 只有機櫃內主機 CPU")
-    row("hcx", "雲端自研 Arm CPU 顆數指數（FY2027＝1）", "x", {"E": "=1", "F": f"=E{r}*(1+g_hc)*(0.75*{cycw(27, s)}+0.25*{cycw(28, s)})", "G": f"=F{r}*(1+g_hc)*(0.75*{cycw(28, s)}+0.25*{cycw(29, s)})/(0.75*{cycw(27, s)}+0.25*{cycw(28, s)})"},
-        fmt="0.00", note="年增 g_hc × 同字母顆數係數（行業情境）；Siliconomics 無 CPU 顆數：待併入 Siliconomics")
+    row("hcx", "雲端自研 Arm CPU 顆數指數（FY2027＝1）", "x", {"E": "=1", "F": f"=E{r}*(1+g_hc)*(1+hc_cyc*(0.75*{cycw(27, s)}+0.25*{cycw(28, s)}-1))", "G": f"=F{r}*(1+g_hc)*(1+hc_cyc*(0.75*{cycw(28, s)}+0.25*{cycw(29, s)}-1))/(1+hc_cyc*(0.75*{cycw(27, s)}+0.25*{cycw(28, s)}-1))"},
+        fmt="0.00", note="年增 g_hc；v0.4 起只有 hc_cyc 的部分隨 AI 加速器顆數係數變動（一般雲端伺服器不隨加速器顆數折減）；Siliconomics 無 CPU 顆數：待併入 Siliconomics")
     row("dcx", "資料中心 CPU 顆數指數（FY2027＝1）＝ w_nv × NVIDIA 指數＋（1 − w_nv）× 雲端自研指數", "x",
         {"E": "=1", **{c: f"=w_nv*{c}{R['nvcpu']}/$E${R['nvcpu']}+(1-w_nv)*{c}{R['hcx']}" for c in "FG"}}, fmt="0.00")
     row("dcrx", "資料中心每顆權利金率指數（FY2027＝1）", "x", {"E": "=1", "F": "=E{0}*(1+dcr)".format(r), "G": "=F{0}*(1+dcr)".format(r)}, fmt="0.00")
@@ -511,8 +517,8 @@ for nm, tk, pe, dt, src in PEERS:
 P2 = r_ - 1; T["p1"], T["p2"] = P1, P2
 tset(r_, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C{P1}:C{P2})", None, None], "0.0",
      "IP 授權與 EDA（Rambus、新思、益華）、手機與資料中心晶片客戶兼競爭者（高通、博通、邁威爾）；Synopsys、Cadence 已在 Bloomberg 前瞻倍數資料外，相對倍數只計 csv 內同業；非 A 股公司不列 A 股"); r_ += 1
-tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*({5/12}*{_PE(c, 2028)}+{7/12}*{_PE(c, 2029)})" for s, c in zip(SC, "BCD")), None, None], "0.00",
-     "約 2027-10 時的未來 12 月（2027-11～2028-10）≈ 5／12 × FY2028＋7／12 × FY2029（會計年度 3 月底）"); r_ += 1
+tset(r_, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s}*({3/12}*{_PE(c, 2028)}+{9/12}*{_PE(c, 2029)})" for s, c in zip(SC, "BCD")), None, None], "0.00",
+     "目標日 2027-12-23 之後的 12 個月 ≈ 3／12 × FY2028（到 2028-03）＋9／12 × FY2029（會計年度 3 月底），與 DCF 推到 2027 年底同一時點；前版 5／12、7／12 等於 2027 年 10 月的時點"); r_ += 1
 tset(r_, "comptp", "Comparable 目標價", [f"=B{T['pmed']}*B{T['feps']}", None, None], PXF, "同業中位數 × 上列 EPS"); r_ += 1
 # v0.3.4（驗收 B1、J3 選項 a）：依商業模式並列子群中位數與對應 Comparable 目標價（純展示，不進目標價）
 _pr = {tk: P1 + i for i, (_, tk, _, _, _) in enumerate(PEERS)}
@@ -534,7 +540,7 @@ V[f"E{r_}"] = "以「上檔空間：加權目標價」分六級（Andy 2026-10-2
 V.cell(r_, 1, "投資建議"); T["rec"] = r_
 V[f"B{r_}"] = f'=IF({_u}>0.5,"強力買進",IF({_u}>0.25,"買進",IF({_u}>=-0.25,"中立",IF({_u}>=-0.5,"放空","強力放空"))))'
 V[f"E{r_}"] = "依上檔空間固定規則（Andy 2026-10-25 14:17）：大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空"; r_ += 1
-tset(r_, "geps", "與市場共識目標價的差距：EPS 因素", [f"=B{T['feps']}/cons_feps-1", None, None], "0.0%", "本模型前瞻 EPS（約 2027-10 起 12 個月）÷ 共識前瞻 EPS（現在起 12 個月）− 1；期間差約一年"); r_ += 1
+tset(r_, "geps", "與市場共識目標價的差距：EPS 因素", [f"=B{T['feps']}/cons_feps-1", None, None], "0.0%", "本模型前瞻 EPS（2027 年底起 12 個月）÷ 共識前瞻 EPS（現在起 12 個月）− 1；期間差約一年"); r_ += 1
 tset(r_, "gmul", "與市場共識目標價的差距：倍數因素", [f"=(cons_tp/cons_feps)/B{T['pmed']}-1", None, None], "0.0%"); r_ += 1
 V[f"E{T['gmul']}"] = f'="共識目標價 ÷ 共識前瞻 EPS 隱含 "&TEXT(cons_tp/cons_feps,"0.0")&"x，同業中位數 "&TEXT(B{T["pmed"]},"0.0")&"x"'
 tset(r_, "band", "價格帶（DCF 不如預期～順利）", [f'=TEXT(D{T["dcf12"]},"#,##0.00")&"～"&TEXT(B{T["dcf12"]},"#,##0.00")', None, None], "@", "C 情境價值～A 情境價值（推到 12 個月後）"); r_ += 1
@@ -707,7 +713,7 @@ OBS = [   # 重點觀察（數字取自重算後的 Val／PL／Sens；與 README
  "3Q27 指引營收 15.4 億 ± 0.5 億、non-GAAP EPS 0.56 ± 0.04、營業費用約 8.25 億（模型 3Q27 EPS 0.57）；公司未給分列，本版權利金年增 8%（Assumed）、授權及其他為指引減權利金。FY2027 錨點營收 58.9 → 60.3 億、EPS 2.12 → 2.19（共識 2.23，10-21）。",
  "目標價 US$53.52 → 55.10（DCF 35.51、Comparable 74.68 各半），比現價 228.88（2026-10-30，未更新）低 75.9%，仍小於 −50%、強力放空；Comparable 單獨 −67.4%。差距全部來自倍數：12 個月後前瞻 EPS 2.99 比共識前瞻 EPS 高 23.7%（期間晚約一年），但現價約 94.7 倍共識前瞻 EPS、共識目標價 290.71 隱含 120.3 倍，同業中位數 25.0 倍。"
  "單一參數都翻不過來：DCF 權重 0.3 +14.2%、授權成長 15% +7.2%、營業費用年增 8% +7.3%；授權成長 2% −10.8%、FY2027 晶片營收 4 億 −7.2%（Sens 頁）。SoftBank 持股約九成、流通市值約 247 億美元，流通量低可能撐住溢價，本模型不調整。",
- "可追蹤的三件事：(1) AGI CPU 首批商業出貨按計畫在 4Q27，公司對 FY2027–28 最多 20 億美元營收的信心提高、訂單延伸到 CY2027（模型 FY2027 1.5 億、FY2028 情境 A／B／C 14／10／5 億）；(2) 權利金能否如公司所說加速（2Q27 只 +8%），資料中心占權利金 FY2026 14% → FY2029 情境 B 25.4%；(3) Qualcomm：陪審團 10 月判 Arm 違約但只判賠 2 美元，權利金與未來授權條件由法官裁定、未判（2Q27 股東信未提）。下一個檢驗點：3Q27 財報（2027-02 初）與 Qualcomm 法官判決。"]
+ "可追蹤的三件事：(1) AGI CPU 首批商業出貨按計畫在 4Q27，公司對 FY2027–28 最多 20 億美元營收的信心提高、訂單延伸到 CY2027（模型 FY2027 1.5 億、FY2028 情境 A／B／C 18.5／13／6 億）；(2) 權利金能否如公司所說加速（2Q27 只 +8%），資料中心占權利金 FY2026 14% → FY2029 情境 B 34.4%；(3) Qualcomm：陪審團 10 月判 Arm 違約但只判賠 2 美元，權利金與未來授權條件由法官裁定、未判（2Q27 股東信未提）。下一個檢驗點：3Q27 財報（2027-02 初）與 Qualcomm 法官判決。"]
 lines = [(f"Arm Holdings（ARM）個股模型 {LEG}（AI 半導體 Project：運算次產業；CPU 架構授權與權利金）　{LEGD}", True),
  (f"版本：{LEG}（{LEGD}）：現價與同業報價改 2026-11-05 收盤；情境名稱改回樂觀／基準／保守；v0.3.2 第三輪修正；v0.3.1 換用共用模組 tools/fcff_dcf.py v2（資產負債表改 2026-09-30 並滾到評價日、β 敏感度 β_u ± 0.3）；v0.3 DCF 改標準版；v0.2 滾入 2Q27 實績（2026-11-04 股東信）與 3Q27 公司指引；v0.1（2026-10-31）初版。樣板 crdo/（美股、估值 v2）；敏感度與份額寫法比照 tuc/；行業變數讀 {SNAP}。", False),
  ("模型命題：Arm 的權利金＝各市場晶片出貨 × 每顆權利金率：智慧型手機（出貨持平到下滑，成長靠 v9 與 CSS 費率）、資料中心 Neoverse（NVIDIA Grace／Vera 顆數讀 Siliconomics、雲端自研 CPU 年增、每顆費率隨核心數上升）、車用、物聯網與其他；授權及其他＝授權（含 SoftBank 協議）＋自研 Arm AGI CPU 晶片。", False),
@@ -898,6 +904,21 @@ print(px1105_post.apply(wb, os.path.dirname(os.path.abspath(__file__)), "v0.3.3"
 import v034_post  # noqa: E402
 V34 = v034_post.apply(wb, HERE, dict(VER=VER, DATE=DATE, LEG=LEG, T=T, SDCF=SDCF, SE_LAST=SE.max_row, SJ=SJ, OVR=OVR, INROW=INROW, PB=PB, FC=FC, RECON_LAST=RECON_LAST, OBSROW=OBSROW))
 RECON_LAST = V34["RECON_LAST"]
+# ---------------- v0.4（2026-12-24）：Recon D 節，公司 FY2031 目標對照（不進目標價） ----------------
+_RC = wb["Recon"]; _r = RECON_LAST + 2
+_RC.cell(_r, 1, "D. 公司 FY2031 目標對照（v0.4；公司目標為利害關係方說法，不進目標價）").font = BOLD; _r += 1
+for _lab, _ref, _k, _fm in (("FY2031 營收 vs 公司目標（US$B）", "co_rev31", "rev", "#,##0.0"), ("FY2031 non-GAAP EPS vs 公司目標（美元）", "co_eps31", "eps", "0.00")):
+    _RC.cell(_r, 1, _lab); _RC.cell(_r, 2, f"={_ref}").number_format = _fm
+    for _s, _c in zip(SC, (3, 5, 7)):
+        _RC.cell(_r, _c, f"=PL!{XC[2031]}{XR[_s][_k]}").number_format = _fm
+        _RC.cell(_r, _c + 1, f"={_RC.cell(_r, _c).coordinate}/$B{_r}-1").number_format = "0.0%"
+    _r += 1
+_med = f"Val!B{next(q for q in range(1, V.max_row + 1) if V.cell(q, 1).value == '同業前瞻 P/E 中位數')}"
+T31 = {}
+for _k, _lab, _f, _fm in (("v", "目標全數達成：FY2031 EPS 目標 × 同業中位數，以股權成本折回 12 個月後（美元）", f"=co_eps31*{_med}/(1+ke)^co_lag31", "0.00"),
+                          ("u", "  相對現價", None, "0.0%"),
+                          ("m", "目標全數達成時，支持現價所需的前瞻 P/E（倍）", "=px*(1+ke)^co_lag31/co_eps31", "0.0")):
+    _RC.cell(_r, 1, _lab); _RC.cell(_r, 2, _f or f"=B{_r - 1}/px-1").number_format = _fm; T31[_k] = f"Recon!B{_r}"; _r += 1
 # ---------------- v0.3.5（2026-11-15）：個股 HTML 版面規格 v1.3＋三層協調（Coord 頁兩讀數、讀取層級、C0 實績；arm/v035_post.py；只新增，既有數值不變） ----------------
 # COORD_RUN（tools/coord/alt_run.py）與 ARM_OVERRIDE（sens_arm.py）建置不加 Coord 頁與 v1.3 頁面
 if os.environ.get("COORD_RUN") != "1" and not OVR:
@@ -905,7 +926,7 @@ if os.environ.get("COORD_RUN") != "1" and not OVR:
     import coord as COORD  # noqa: E402
     CR = COORD.add_sheet(wb, "arm", SIL)
     import v035_post  # noqa: E402
-    print(v035_post.apply(wb, HERE, SIL, CR))
+    print(v035_post.apply(wb, HERE, SIL, CR, T31))
     import px1113_post  # noqa: E402   v0.3.6：現價與同業報價改 2026-11-13 收盤（工作單 px1113）
     print(px1113_post.apply(wb))
     import px1120_post  # noqa: E402   v0.3.7：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
@@ -914,8 +935,10 @@ if os.environ.get("COORD_RUN") != "1" and not OVR:
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-06", note='租賃負債另計融資租賃 0.059（20-F 附註 9，2026-03-31 流動 25＋非流動 34 百萬美元；規格 3a 租賃全額列債務；Gemini G-A01 第 17 批 A01-arm-01）。以 12 月 4 日收盤 161.39 計加權目標價 39.18 → 39.15，強力放空不變', short='融資租賃負債補計（Gemini G-A01 第 17 批）'))
 print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-16", note='資料中心權利金的 NVIDIA CPU 顆數新增「獨立 CPU 機櫃」一項：FY2028 起每顆 NVIDIA GPU 在機櫃內主機 CPU 0.5 顆之外，另配獨立 Vera CPU 機櫃 0.15 顆（FY2028；輸入為機櫃內 CPU 的 0.3 倍，低 0、高 0.9）與 0.25 顆（FY2029；0.5 倍，低 0、高 1.0），均為假設值。依據：NVIDIA 獨立販售 Vera CPU 機櫃；NVIDIA 3Q FY2027 法說稱 FY2028 CPU 營收將增加逾一倍（隱含另配 0.27–0.46 顆，基準取約一半）。公司未揭露 CPU 機櫃對 GPU 機櫃的配比。結果數字見 arm/README.md', short='資料中心權利金加計 NVIDIA 獨立 CPU 機櫃（Agent 推升 CPU 需求）'))
+print(_vn.apply(wb, prev='v0.3.9', ver='v0.4', built="2026-12-24", note='自研晶片營收（十億美元）樂觀／基準／保守 FY2028 1.4／1.0／0.5 → 1.85／1.3／0.6、FY2029 3.0／2.0／0.8 → 3.7／2.6／1.0，使樂觀情境對得上公司「FY2027 加 FY2028 最多 20 億美元」的說法；雲端自研 CPU 不再整塊乘 AI 加速器顆數係數；資料中心權利金 FY2027 年增 70% → 90%、雲端自研 CPU 年增 30% → 40%；新增公司 FY2031 目標對照（不進目標價）。同日第二輪複核：同業比較法的前瞻每股盈餘改用目標日之後的 12 個月（3／12 × FY2028＋9／12 × FY2029；前版的權重等於 2027 年 10 月的時點，與現金流折現差兩個月）；同業前瞻本益比改用 2026-12-23 收盤與最新共識', short='自研晶片與資料中心權利金上調；新增公司 FY2031 目標對照；同業倍數與時點更新'))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "arm")  # 每週換價（tools/weekly_px/README.md）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peerfix as _pf; print(_pf.apply(wb, os.path.dirname(os.path.abspath(__file__))))  # 同業前瞻本益比改最新共識（data/inputs/peers.csv）
 wb.save(sys.argv[1])
 if os.environ.get("ARM_ROWMAP"):
     json.dump({"PB": PB, "SUMR": {f"{k[0]}|{k[1]}": v for k, v in SUMR.items()}, "UR": UR, "CHK": CHK, "XT": XT, "XH": XH, "XR": XR, "T": T, "EPSR": EPSR, "CFR": CFR,

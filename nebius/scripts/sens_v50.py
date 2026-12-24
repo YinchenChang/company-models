@@ -14,6 +14,10 @@ def one(k, lab, note=None):
     fmt = lambda v: "—" if v is None else (f"{v:.4g}" if isinstance(v, (int, float)) else str(v))
     return (k, lab, note or f"{fmt(lo)}／{fmt(hi)}（基準 {fmt(b)}）", f(lo), f(hi))
 CASES = [
+    # v0.6.7：本公司自己的證據（基準不改，Andy 2026-11-15 決定比照 CoreWeave）。微軟合約 174 億美元 ÷ 5 年 ÷ 容量；容量公司未證實
+    ("p_long", "第二種讀法：本公司微軟合約 174 億美元 ÷ 5 年，300 MW 當 IT 電力／當設施電力（250 MW）", "11.60／13.92（基準 9.70）", {"p_long": 11.6}, {"p_long": 13.92}),
+    ("p_long", "第二種讀法：本公司微軟合約，容量照約 10 萬顆 GB300 換算 205 MW", "—／16.96（基準 9.70）", None, {"p_long": 16.96}),
+    ("k_adj", "第二種讀法：對齊公司 2027 年營收指引中值 125 億美元（不是獨立推導）", "—／1.565（基準 1.00）", None, {"k_adj": 1.565}),
     ("he_all", "IF_HoldEcon 四世代同時（Tokenomics 低／高成本）", "Tokenomics 低成本／高成本", {f"he_{g}": RG[f"he_{g}"][0] for g in GEN}, {f"he_{g}": RG[f"he_{g}"][2] for g in GEN}),
     one("k_adj", "定價倍數 k 調整"), one("p_long", "長約價格證據（IREN–Microsoft，Analogy）"), one("od_share", "隨需占計費產能比例"), one("u_bill", "計費比例"),
     one("p_new_ovr", "新增 MW 每 MW 年收入改用公司宣稱 ACV（Interested-party）"), one("k_claim", "定價倍數改以公司說法：全部在役 MW 的長約價改用公司宣稱 ACV（Interested-party）"), one("mw_q3", "2026-09-30 在役 MW 假設"),

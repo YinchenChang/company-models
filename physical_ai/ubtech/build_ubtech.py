@@ -1,4 +1,4 @@
-# 優必選 UBTech（9880.HK）個股模型 v0.1 — AI實體應用 Project（線 4 人形機器人：整機）
+# 優必選 UBTech（9880.HK）個股模型 v0.2 — AI實體應用 Project（線 4 人形機器人：整機）
 # 用法：python3 physical_ai/ubtech/build_ubtech.py   → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、sens.json、segments.json，並跑核對程式
 # 會計年度＝曆年（12 月決算；中國企業會計準則 CAS，港交所公告採用）。金額：十億元人民幣（¥B）；股數：百萬股；EPS：人民幣元；股價與目標價：港元。
 # 結構：README、In、Hist、PL（三情境：命題模組→產品類別營收→標準損益表→現金流）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261123"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_優必選個股模型_{VER}.xlsx"
 OUT = os.path.join(HERE, "dist", NAME)
 TMP = os.path.join(tempfile.gettempdir(), "ubt_build")
@@ -38,6 +38,11 @@ SA = "stockanalysis.com（資料商；S&P Global 彙整；讀取 2026-11-23）"
 CSV = "Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）"
 TE = "Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與 AI半導體 勝宏科技、中際旭創 模型同一取值，跨模型一致）"
 DAM = "Damodaran Country Risk Premium 表（2026-01 更新）：China CRP 0.91%（與 AI半導體 中國個股模型同值）"
+TP26 = "澎湃新聞 2026-09-01（中期業績會）https://m.thepaper.cn/newsDetail_forward_33983268"
+SS12 = "證券之星 2026-12-11（人形機器人週報）https://wap.stockstar.com/detail/SS2026121100018870"
+CPQ3 = "Counterpoint 2026 年第三季人形出貨（SpecsLib 2026-12-05 轉述）https://specslib.com/en/news/counterpoint-q3-2026-humanoid-shipments-top-16000-agibot-leads/"
+HD12 = "Humanoids Daily 公司頁（讀取 2026-12-24）https://www.humanoidsdaily.com/companies/ubtech-robotics"
+DW12 = "大和 2026-12（虎嗅轉述標題：Walker S3 成本下降 20% 至 30%、維持 2026 年出貨量指引）https://www.huxiu.com/moment/1301589.html"
 LINE = "physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx"
 CO = "發行公司（立場：自家業績與前景、募資需求）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方，賣方有承銷與交易誘因）"
@@ -45,6 +50,7 @@ MED = "媒體轉述公司說法（立場：公司宣傳）"
 
 # ---------------- In 列 ----------------
 ROWS = []
+len_labs = 39   # PL 每個情境區塊的列數（建置時核對）
 def sec(t): ROWS.append(("sec", t))
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
@@ -55,31 +61,25 @@ inp("u_h126", "全尺寸具身智能人形銷量 2026H1", "台", None, 921, None
 inp("asp_h1", "全尺寸人形每台營收 2026H1（含解決方案與服務）", "千元／台", None, "=h_fs_h126/u_h126*1000000", None, "Derived", "＝全尺寸人形營收 5.903 億元 ÷ 921 台 ＝ 約 64.1 萬元", "2025 全年：8.206 億 ÷ 1,079 台 ＝ 約 76.0 萬元（Derived）；含客製解決方案，非列表價")
 inp("bl_25", "2025 年底待交付訂單（粗估）", "¥B", None, "=1.4-h_fs_25", None, "Derived", "＝2025 年人形訂單約 14 億元（" + CD26 + "，Interested-party）− 2025 全尺寸人形營收 8.21 億", "假設訂單全為全尺寸人形且全數轉營收；只作對照，不進模型")
 
-sec("B. 命題模組：全尺寸人形＝全球人形出貨（線模型）× 優必選占比 × 每台營收（線模型售價路徑）")
-for s, v, lo, hi, note in (("A", 2500, None, None, "樂觀：產能已逾 6,000 台（2025 年底，" + GAS25 + "），下半年驗收集中；約 H1 的 2.7 倍"),
-                           ("B", 1400, 900, 2500, "基準：H1 921 台、2025 下半年約 1,034 台（Derived）；下半年約 H1 的 1.5 倍（年底驗收季節性）"),
-                           ("C", 900, None, None, "保守：維持 H1 速度（2026 年新訂單總額未找到，2025 年底待交付粗估已在 H1 消化）")):
-    inp(f"u26h2_{s}", f"情境 {s}：全尺寸人形銷量 2026H2", "台", lo, v, hi, "Assumed", note,
-        "錨點：已公告訂單——2025 年約 14 億元（約 1,800–2,200 台）；2026 年訂單總額未找到（只有個別公告：Airbus、海外逾 5,000 萬元）" if s == "B" else "區間見情境 A／B／C 三列")
+sec("B. 命題模組：全尺寸人形＝銷量（2027 年前由訂單推算，2028 年起全球出貨 × 占比）× 每台營收（線模型售價路徑）")
+for s, v, lo, hi, note in (("A", 2700, None, None, "樂觀"), ("B", 1900, 1400, 2700, "基準"), ("C", 1400, None, None, "保守")):
+    inp(f"u26h2_{s}", f"情境 {s}：全尺寸人形銷量 2026H2", "台", lo, v, hi, "Assumed", note + "：上半年底待交付約 9.9 億元（2025 年底約 5.8 億＋上半年新增約 10 億 − 上半年營收 5.9 億），加下半年新增訂單，乘 2025 年實際轉換率約 59%，推得約 1,900 台（In 頁 H 段）",
+        "對照：公司 2026 年營收目標 35–40 億元（" + TP26 + "）；第三季全公司人形約 3,200 台（19.8% × 逾 1.6 萬台，含 U1；" + CPQ3 + "）；全年出貨指引 6,000–7,000 台，是否含 U1 未寫明（" + SS12 + "）" if s == "B" else "區間見情境 A／B／C 三列")
 inp("asp_adj", "2026H2 每台營收相對 H1", "%", -0.15, 0.0, 0.10, "Assumed", "H1 每台 64.1 萬元，較 2025 全年 76.0 萬元低 16%（Derived）", "低 −15%：降價延續；高 +10%：大單含解決方案")
-for s, v, lo, hi, note in (("A", 0.06, None, None, "樂觀：2027 年約 8,400 台（全球高情境 13.9 萬台 × 6%），接近公司 2027 年 1 萬台產量目標（" + KR25 + "，Interested-party）"),
-                           ("B", 0.04, 0.025, 0.06, "基準：2026 年隱含占比約 4.2%（約 2,300 台 ÷ 線模型 5.5 萬台；Derived），2027 年 4%"),
-                           ("C", 0.03, None, None, "保守：中國整機廠（宇樹、智元等）與 Tesla 量產擠壓；2027 年約 1,800 台")):
-    inp(f"shr27_{s}", f"情境 {s}：優必選全尺寸人形占全球人形出貨（台數）FY2027", "%", lo, v, hi, "Assumed", note,
-        "全球出貨含小型機（線模型口徑）；優必選只計全尺寸，占比為台數比" if s == "B" else "區間見情境 A／B／C 三列")
+for s, v, lo, hi, note in (("A", 8300, None, None, "樂觀"), ("B", 5600, 3800, 10000, "基準"), ("C", 3800, None, None, "保守")):
+    inp(f"u27_{s}", f"情境 {s}：優必選全尺寸人形銷量 FY2027", "台", lo, v, hi, "Assumed", note + {"A": "：新增訂單年增 120%", "B": "：2026 年底待交付約 12.7 億元（不含下修），2027 年新增訂單年增 50% 至約 37.5 億元，乘轉換率約 59%、每台約 52.7 萬元，推得約 5,600 台（In 頁 H 段）", "C": "：新增訂單與 2026 年相同"}[s],
+        "高值 10,000＝公司 2027 年產量目標（" + KR25 + "，產量不等於銷量）；月產能可達 1,500 台（" + HD12 + "）。12 月 7 日新簽逾 5 億元合約（" + SS12 + "）計入 2026 下半年新增訂單" if s == "B" else "區間見情境 A／B／C 三列")
 for s, v, lo, hi in (("A", 0.0, None, None), ("B", -0.0025, -0.005, 0.0), ("C", -0.004, None, None)):
     inp(f"dshr_{s}", f"情境 {s}：占比每年變化（FY2028 起）", "pt/年", lo, v, hi, "Assumed", "無公開份額時序；以中國競爭者擴產為方向（線模型：宇樹產能 7.5 萬台／年，Interested-party）", "")
-inp("gm_fs26", "全尺寸人形毛利率 FY2026", "%", 0.45, 0.55, 0.65, "Derived",
-    "殘差法：2025 年全公司毛利 7.54 億 − 其他類別營收 11.80 億 × 30% ＝ 4.00 億 ÷ 8.21 億 ≈ 49%；2026H1 同法（另扣鋒龍 1.39 億 × 18.35%）≈ 66%",
-    "公司未揭露分類別毛利率（未取得）；結果依賴其他類別毛利率 30% 的假設；區間 45–65%")
-for s, v, lo, hi in (("A", 0.45, None, None), ("B", 0.35, 0.25, 0.45), ("C", 0.25, None, None)):
+inp("gm_fs26", "全尺寸人形毛利率 FY2026", "%", 0.58, 0.65, 0.68, "Derived", TP26, "")
+for s, v, lo, hi in (("A", 0.55, None, None), ("B", 0.45, 0.30, 0.55), ("C", 0.30, None, None)):
     inp(f"gm_fslt_{s}", f"情境 {s}：全尺寸人形毛利率 FY2030 起（FY2027–FY2030 由 FY2026 線性收斂）", "%", lo, v, hi, "Assumed",
-        "線模型整機定價毛利率 25%（Analogy，區間 15–45%；高值即優必選 2026H1 44.7%）", "售價與成本同隨學習曲線下降時毛利率不變；收斂反映價格競爭（中國同業價格戰）")
+        "公司 2026H1 揭露 66.8%、說法是維持 50% 以上（" + TP26 + "，Interested-party）；2030 年每台營收約 32 萬元，45% 隱含每台成本由約 21 萬降到約 18 萬元（−16%）", "Walker S3 成本降 20–30%（" + DW12 + "）支持高值；低值 30% 接近線模型整機定價毛利率 25%（Analogy），反映中國同業價格戰")
 
 sec("C. 其他產品類別（財報按產品類別揭露的營收組成；成長路徑）")
-inp("ne26", "非具身智能人形機器人營收 FY2026", "¥B", 0.065, 0.075, 0.09, "Assumed", "2026H1 0.0327（+22%，" + IR26 + "）；2025 0.0480", "下半年約同上半年＋U1 少量交付")
-for s, v, lo, hi, note in (("A", 0.60, None, None, "樂觀：U1 訂單逾 13,361 台（" + TIG + "，Interested-party）約三成在 FY2027 交付 × 每台約 15 萬元"),
-                           ("B", 0.15, 0.08, 0.30, "基準：U1 交付少量（約 1,000 台）"), ("C", 0.06, None, None, "保守：U1 交付延誤、退訂")):
+inp("ne26", "非具身智能人形機器人營收 FY2026（含 U1）", "¥B", 0.10, 0.27, 0.40, "Assumed", TP26, "")
+for s, v, lo, hi, note in (("A", 1.30, None, None, "樂觀：U1 剩餘訂單約 9,400 台交付（訂單逾 13,361 台，" + TIG + "，Interested-party）× 未稅約 13 萬元"),
+                           ("B", 0.60, 0.25, 1.30, "基準：U1 剩餘訂單約三分之一交付（約 4,000 台 × 未稅約 13 萬元）＋既有小型機 0.08"), ("C", 0.25, None, None, "保守：U1 交付延誤、退訂（約 1,300 台）")):
     inp(f"ne27_{s}", f"情境 {s}：非具身智能人形機器人營收 FY2027（含優世界 U1）", "¥B", lo, v, hi, "Assumed", note, "U1 是否列入本類別未取得（公司未說明）" if s == "B" else "")
 for s, v, lo, hi in (("A", 0.20, None, None), ("B", 0.10, 0.0, 0.20), ("C", 0.0, None, None)):
     inp(f"gne_{s}", f"情境 {s}：非具身智能人形營收年增 FY2028 起", "%/年", lo, v, hi, "Assumed", "無公司指引", "")
@@ -167,6 +167,19 @@ inp("cons_eps27", "共識 FY2027 EPS（只作對照，不進模型）", "¥", No
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "HK$", None, 143.28, None, "Interested-party", SA + "：11 位分析師平均 143.28（區間 118.36–177.26；2026-09-16 頁面，資料 2026-09-03）", "財報前後未更新者混雜", DV)
 inp("ev_self", "優必選現行 EV／共識 FY2027 營收（只作對照，不進模型）", "x", None, "=(px*sh_v/1000/fx-cash_v-fvtpl_v+debt_v+mi_v)/cons_rev27", None, "Derived", "＝(市值 − 淨現金 ＋ 少數股東權益) ÷ 共識 FY2027 營收", "")
 
+sec("H. 訂單推算（全尺寸人形；In 頁銷量假設的依據）")
+inp("ord_25", "全尺寸人形新增訂單 2025", "¥B", None, 1.4, None, "Interested-party", CD26, "", MED)
+inp("ord_h126", "全尺寸人形新增訂單 2026H1", "¥B", None, 1.0, None, "Interested-party", TP26, "", MED)
+inp("ord_h226", "全尺寸人形新增訂單 2026H2", "¥B", 1.0, 1.5, 2.0, "Assumed", SS12, "")
+inp("ord_conv", "訂單轉營收比率（當年全尺寸營收 ÷ 可交付訂單）", "%", None, "=h_fs_25/ord_25", None, "Derived", "", "")
+for s, v, lo, hi in (("A", 1.2, None, None), ("B", 0.5, 0.0, 1.2), ("C", 0.0, None, None)):
+    inp(f"gord_{s}", f"情境 {s}：新增訂單年增 FY2027", "%", lo, v, hi, "Assumed", "2025 年約 14 億元 → 2026 年約 25 億元（+79%，Derived）；基準取較低的增速，因約六成訂單來自數據採集中心，續購未驗證", "低 0%：2026 年大單不再重複；高 120%：約 55 億元")
+inp("chk_u26h2", "訂單推算：2026H2 銷量", "台", None, "=((ord_25-h_fs_25+ord_h126+ord_h226)*ord_conv-h_fs_h126)/asp_h1*1000000", None, "Derived", "", "")
+inp("bl_26", "訂單推算：2026 年底待交付訂單（以基準銷量計）", "¥B", None, "=ord_25-h_fs_25+ord_h126+ord_h226-h_fs_h126-u26h2_B*asp_h1/1000000", None, "Derived", "", "")
+for s in SC:
+    inp(f"chk_u27_{s}", f"情境 {s}：訂單推算 FY2027 銷量", "台", None, f"=(bl_26+(ord_h126+ord_h226)*(1+gord_{s}))*ord_conv/(asp_h1*(1+asp_adj)*{{PIDX_{s}}})*1000000", None, "Derived", "", "")
+inp("tgt_rev26", "公司 2026 年全年營收目標（中點；只作對照，不進模型）", "¥B", 3.5, 3.75, 4.0, "Interested-party", TP26, "", CO)
+
 # ---------------- 線模型下游取數（抄入對帳頁；值與儲存格）----------------
 LINE_ROWS = [  # (代號, 名稱, 低 C, 基準 D, 高 E, 單位, 儲存格)
     ("SHIP_2026", "全球人形出貨 2026", 40000, 55000, 75000, "台/年", "下游取數!C34:E34"),
@@ -204,6 +217,8 @@ def build(path, ov=None, sens=None, rev=None):
             IN.cell(r, 1, row[1]).font = BOLD; r += 1; continue
         k, lab, u, lo, b, hi, tag, s1, s2, inc = row
         if k in ov: b = ov[k]
+        if isinstance(b, str) and "{PIDX_" in b:
+            for j_, s_ in enumerate(SC): b = b.replace("{PIDX_%s}" % s_, f"PL!G{4 + 1 + j_ * (len_labs + 4) + 3}")
         IN.cell(r, 1, k); IN.cell(r, 2, lab); IN.cell(r, 3, u)
         for col, v in ((4, lo), (5, b), (6, hi)):
             if v is None: continue
@@ -214,8 +229,8 @@ def build(path, ov=None, sens=None, rev=None):
     LAST_IN = r - 1
     r += 1; IN.cell(r, 1, "情境驅動對照（純展示；修改請改上方藍字）").font = BOLD; r += 1
     hdr(IN, r, ["鍵", "驅動", "", "情境 A（樂觀）", "情境 B（基準）", "情境 C（保守）", "", "說明"]); r += 1
-    FAM = [("u26h2", "全尺寸人形銷量 2026H2（台）"), ("shr27", "優必選占全球人形出貨 FY2027"), ("dshr", "占比每年變化"), ("gm_fslt", "全尺寸人形毛利率 FY2030 起"),
-           ("ne27", "非具身人形營收 FY2027"), ("gne", "非具身人形年增"), ("gor", "其他智能機器人年增"), ("ghw", "其他智能硬件年增"), ("gop", "核心營業費用年增")]
+    FAM = [("u26h2", "全尺寸人形銷量 2026H2（台）"), ("u27", "全尺寸人形銷量 FY2027（台）"), ("dshr", "占比每年變化"), ("gm_fslt", "全尺寸人形毛利率 FY2030 起"),
+           ("ne27", "非具身人形營收 FY2027"), ("gne", "非具身人形年增"), ("gor", "其他智能機器人年增"), ("ghw", "其他智能硬件年增"), ("gop", "核心營業費用年增"), ("gord", "新增訂單年增 FY2027"), ("chk_u27", "訂單推算 FY2027 銷量（台）")]
     for f, lab in FAM:
         IN.cell(r, 1, f + "_scn"); IN.cell(r, 2, lab)
         for j, s in enumerate(SC): IN.cell(r, 4 + j, f"=E{KR[f + '_' + s]}")
@@ -330,12 +345,12 @@ def build(path, ov=None, sens=None, rev=None):
     RE.cell(i, 5, "優必選含解決方案與服務；線模型為出廠硬體售價"); RE_ASP = i; i += 1
     RE.cell(i, 1, "優必選 FY2026 全尺寸銷量占線模型 2026 全球出貨（情境 B）"); RE.cell(i, 2, "=PL!F{u}"); RE.cell(i, 3, f"=D{LR['SHIP_2026']}"); RE.cell(i, 4, f"=B{i}/C{i}")
     RE.cell(i, 5, "線模型全球出貨含小型機；優必選只計全尺寸"); RE_SH = i; i += 1
-    RE.cell(i, 1, "與線模型不一致的自設值：無。全尺寸毛利率（FY2026 起點 55%、FY2030 起情境 B 35%）高於線模型定價毛利率 25%——線模型為整機廠出廠定價假設，優必選營收含解決方案；以殘差法推得，標 Derived／Assumed 並列區間。相對人工生產力無已驗證實例（線模型「現價下回本所需相對生產力」為門檻值，非實績），本模型不據以推需求。")
+    RE.cell(i, 1, "與線模型不一致的自設值：無。全尺寸毛利率（FY2026 起點 65%、FY2030 起情境 B 45%）高於線模型定價毛利率 25%——線模型為整機廠出廠定價假設，優必選營收含解決方案；公司 2026H1 已揭露 66.8%，標 Derived／Assumed 並列區間。相對人工生產力無已驗證實例（線模型「現價下回本所需相對生產力」為門檻值，非實績），本模型不據以推需求。")
     RE.column_dimensions["A"].width = 50; RE.column_dimensions["B"].width = 34; RE.column_dimensions["G"].width = 60; RE.column_dimensions["H"].width = 50
 
     # ---------------- PL ----------------
     P = wb.create_sheet("PL")
-    P["A1"] = "PL — 三情境：命題模組（全尺寸人形＝全球出貨 × 占比 × 每台營收）→ 產品類別營收 → 標準損益表 → 現金流（¥B；FY2023–FY2025 實績、FY2026 起模型；CAS）"
+    P["A1"] = "PL — 三情境：命題模組（全尺寸人形＝銷量 × 每台營收；2027 年前銷量由訂單推算，2028 年起＝全球出貨 × 占比）→ 產品類別營收 → 標準損益表 → 現金流（¥B；FY2023–FY2025 實績、FY2026 起模型；CAS）"
     PR = {}; rr = 3
     labs = [("u", "全尺寸人形：銷量（台）"), ("glob", "全尺寸人形：全球人形出貨（台；線模型）"), ("shr", "全尺寸人形：占全球出貨比例"), ("pidx", "全尺寸人形：售價指數（線模型；2026＝1）"),
             ("asp", "全尺寸人形：每台營收（千元）"),
@@ -349,6 +364,7 @@ def build(path, ov=None, sens=None, rev=None):
             ("sh", "平均股數（百萬股）"), ("eps", "EPS（基本＝稀釋，元）"),
             ("da", "折舊攤銷"), ("cx", "資本支出"), ("dwc", "營運資金增加"), ("fcff", "FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加）"),
             ("div", "股利"), ("fcfad", "自由現金流扣股利（收支關卡用）")]
+    assert len(labs) == len_labs, len(labs)
     for s in SC:
         P.cell(rr, 1, f"情境 {s}（{SCN[s]}）").font = BOLD
         hdr(P, rr + 1, ["項目", "說明"] + [f"FY{y}" for y in YRS]); b = rr + 2
@@ -380,8 +396,8 @@ def build(path, ov=None, sens=None, rev=None):
                 w("ne", "=ne26"); w("or", "=or26"); w("hw", "=hw26"); w("fl", "=fl26"); w("ot", "=ot26")
                 w("gmfs", "=gm_fs26"); w("core", "=op26"); w("nop", "=nonop26"); w("tax", "=tax26"); w("sh", "=sh_v"); w("cx", "=cx26")
             else:
-                w("glob", f"=對帳!{'CDE'[SC.index(s)]}{MAP[('ship', y)]}"); w("shr", f"=MAX(0,shr27_{s}+dshr_{s}*({y}-2027))")
-                w("u", f"={cell('glob')}*{cell('shr')}"); w("pidx", f"=對帳!{'CDE'[SC.index(s)]}{MAP[('pidx', y)]}")
+                w("glob", f"=對帳!{'CDE'[SC.index(s)]}{MAP[('ship', y)]}"); w("shr", f"={cell('u')}/{cell('glob')}" if y == 2027 else f"=MAX(0,{prev('shr')}+dshr_{s})")
+                w("u", f"=u27_{s}" if y == 2027 else f"={cell('glob')}*{cell('shr')}"); w("pidx", f"=對帳!{'CDE'[SC.index(s)]}{MAP[('pidx', y)]}")
                 w("asp", f"=asp_h1*(1+asp_adj)*{cell('pidx')}"); w("fs", f"={cell('u')}*{cell('asp')}/1000000")
                 w("ne", f"=ne27_{s}" if y == 2027 else f"={prev('ne')}*(1+gne_{s})")
                 w("or", f"={prev('or')}*(1+gor_{s})"); w("hw", f"={prev('hw')}*(1+ghw_{s})")
@@ -403,9 +419,9 @@ def build(path, ov=None, sens=None, rev=None):
                 w("gr", f"={cell('rev')}/{prev('rev')}-1")
                 w("nig", f'=IF({prev("ni")}<=0,"N/M（前一年虧損）",{cell("ni")}/{prev("ni")}-1)')
             w("gm", f"={cell('gp')}/{cell('rev')}"); w("opm", f"={cell('op')}/{cell('rev')}"); w("nim", f"={cell('ni')}/{cell('rev')}")
-        P.cell(R["u"], 2, "FY2026＝H1 實績 921 ＋ H2 假設；FY2027 起＝全球出貨 × 占比")
+        P.cell(R["u"], 2, "FY2026＝H1 實績 921 ＋ H2 假設；FY2027＝訂單推算的銷量假設；FY2028 起＝全球出貨 × 占比")
         P.cell(R["asp"], 2, "FY2027 起＝H1 每台營收 ×(1＋H2 調整)× 線模型售價指數")
-        P.cell(R["gmfs"], 2, "FY2026 起點為殘差法推得（非揭露值）；FY2030 起為情境值")
+        P.cell(R["gmfs"], 2, "FY2026 起點以公司 2026H1 揭露的 66.8% 為錨；FY2030 起為情境值")
         P.cell(R["core"], 2, "實績＝營業費用合計 − 減值；FY2026＝H1 × 2；之後 ×(1＋年增)")
         P.cell(R["op"], 2, "本模型口徑：稅前 − 業外（含稅金及附加、投資收益等於營業費用內）")
         P.cell(R["tax"], 2, "FY2027 起只對正的稅前利益課稅，虧損不認列稅盾")
@@ -530,6 +546,9 @@ def build(path, ov=None, sens=None, rev=None):
     rc = [("FY2026 營收 vs 共識", f"=PL!F{PR['B']['rev']}", "=cons_rev26", "資料商共識（2026-09-03，中期業績後；Interested-party）"),
           ("FY2027 營收 vs 共識", f"=PL!G{PR['B']['rev']}", "=cons_rev27", "同上"),
           ("FY2027 EPS vs 共識", f"=PL!G{PR['B']['eps']}", "=cons_eps27", "同上；共識為正、模型情境 B 仍虧損"),
+          ("FY2026 營收 vs 公司全年目標 35–40 億元中點", f"=PL!F{PR['B']['rev']}", "=tgt_rev26", "2026-08 中期業績會（Interested-party）；模型由訂單推算，不是對齊目標"),
+          ("2026H2 全尺寸銷量假設 vs 訂單推算", "=u26h2_B", "=chk_u26h2", "訂單推算見 In 頁 H 段"),
+          ("FY2027 全尺寸銷量假設 vs 訂單推算", "=u27_B", "=chk_u27_B", "同上"),
           ("FY2026 全尺寸人形銷量 vs 公司 2026 年產量目標 5,000 台", f"=PL!F{PR['B']['u']}", 5000, "產量目標為 Interested-party（KrASIA 2025-11-20 轉述公司）；2026 年工業人形產能預期逾 1 萬台（China Daily 2026-01-21）"),
           ("FY2027 全尺寸人形銷量 vs 公司 2027 年產量目標 1 萬台", f"=PL!G{PR['B']['u']}", 10000, "同上；目標≠銷量"),
           ("2026H1 每台營收（美元）vs 線模型 2026 出廠售價", f"=對帳!B{RE_ASP}", f"=對帳!C{RE_ASP}", "口徑不同：公司含解決方案；只看量級"),
@@ -541,14 +560,14 @@ def build(path, ov=None, sens=None, rev=None):
     hdr(RC, i, ["反解目標", "鍵", "反解值", "基準值", "說明"]); i += 1
     for item in (rev or []):
         RC.cell(i, 1, item["label"]); RC.cell(i, 2, item["key"]); RC.cell(i, 3, item["val"]); RC.cell(i, 4, item["base"]); RC.cell(i, 5, item["note"]); i += 1
-    sv = [it for it in (rev or []) if it["key"] == "shr27_B" and isinstance(it["val"], (int, float))]
+    sv = [it for it in (rev or []) if it["key"] == "u27_B" and isinstance(it["val"], (int, float))]
     if sv:
         i += 1
-        RC.cell(i, 1, "對照：反解占比對應的情境 B FY2027 全尺寸人形銷量（台）").font = BOLD; i += 1
+        RC.cell(i, 1, "對照：反解銷量與公司 2027 年產量目標").font = BOLD; i += 1
         hdr(RC, i, ["項目", "銷量（台）", "公司 2027 年產量目標（台）", "比", "說明"]); i += 1
         for it in sv:
-            RC.cell(i, 1, "反解：" + it["label"]); RC.cell(i, 2, f"={it['val']}*對帳!D{MAP[('ship', 2027)]}"); RC.cell(i, 3, 10000); RC.cell(i, 4, f"=B{i}/C{i}")
-            RC.cell(i, 5, "＝反解占比 × 線模型 2027 全球出貨（基準）；產量目標為 Interested-party（KrASIA 2025-11-20 轉述公司）"); i += 1
+            RC.cell(i, 1, "反解：" + it["label"]); RC.cell(i, 2, it["val"]); RC.cell(i, 3, 10000); RC.cell(i, 4, f"=B{i}/C{i}")
+            RC.cell(i, 5, "反解銷量為整本重算的格點內插；產量目標為 Interested-party（KrASIA 2025-11-20 轉述公司）"); i += 1
     RC.column_dimensions["A"].width = 62; RC.column_dimensions["E"].width = 70
 
     # ---------------- Sens ----------------
@@ -580,7 +599,7 @@ def build(path, ov=None, sens=None, rev=None):
     risks = [("再融資稀釋（收支缺口需配售或借款）", "否（Val 頁列缺口 ÷ 淨現金）", "模型未建融資模組；DCF 以負 FCFF 直接減值，等同按公允價格融資", "港交所配售公告、現金餘額、在建工程"),
              ("客戶集中（2026H1 單一客戶 3.085 億、約占營收 24%）", "否", "尾端 Sens 未建（第 19 條，下版補）", "中報主要客戶揭露、應收帳款逾期"),
              ("應收帳款回收（應收 16.8 億 ÷ 年化營收）", "部分（imp_r、fc_wc）", "減值率與營運資金率 Sens", "信用減值、應收周轉天數"),
-             ("付費採用多為展示、教育與政府專案；相對人工生產力無已驗證實例", "部分（u26h2、shr27 區間）", "出貨與占比為 Assumed", "客戶揭露的部署規模、續購訂單、工廠單位工時產出"),
+             ("付費採用多為展示、教育與政府專案；相對人工生產力無已驗證實例", "部分（u26h2、u27 區間）", "出貨與占比為 Assumed", "客戶揭露的部署規模、續購訂單、工廠單位工時產出"),
              ("中國人形價格戰（宇樹、智元等）", "是（gm_fslt、dshr）", "情境 C 與 Sens", "同業售價、每台營收"),
              ("鋒龍少數股東權益按市值計遠高於帳面（43% 持股的 A 股市值高於收購對價）", "否", "Comparable 與 DCF 以帳面扣少數股東權益；鋒龍營運價值以並表營收 × 群組倍數計", "鋒龍股價、新鋒龍注入計畫"),
              ("政策補貼與政府採購變化", "否", "無可量化資料", "地方政府人形機器人專案招標")]
@@ -590,16 +609,16 @@ def build(path, ov=None, sens=None, rev=None):
 
     # ---------------- Sources ----------------
     SO = wb.create_sheet("Sources")
-    for i, s_ in enumerate([AR25, AR24, IR26, GAS25, CD26, KR25, TIG, EM0910, FL1, FL2, SA + " statistics／forecast 頁（9880、2432、9660、2590、2498）", CSV, TE, DAM, LINE + "「下游取數」頁"], 1):
+    for i, s_ in enumerate([TP26, SS12, CPQ3, HD12, DW12, AR25, AR24, IR26, GAS25, CD26, KR25, TIG, EM0910, FL1, FL2, SA + " statistics／forecast 頁（9880、2432、9660、2590、2498）", CSV, TE, DAM, LINE + "「下游取數」頁"], 1):
         SO.cell(i, 1, s_)
 
     # ---------------- README（工作表；文字由公式組字）----------------
     RD["A1"] = f"優必選 UBTech（9880.HK）個股模型 {VER}｜build_id {{BID}}"
-    RD["A2"] = '="資料截止日 2026-11-23（財報、公告與資料商）；成品日 2026-11-23；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
-    RD["A3"] = "命題：優必選的股價由全尺寸人形機器人（Walker S 系列）能否從展示與專案訂單走到規模出貨決定——全尺寸人形營收＝全球人形出貨（線模型）× 優必選占比 × 每台營收（線模型售價學習曲線）；其他產品類別（非具身人形、教育物流服務機器人、消費硬件、鋒龍零部件）以成長路徑建模"
-    RD["A4"] = (f'="在 2026 下半年全尺寸人形銷量情境 B "&TEXT(u26h2_B,"#,##0")&" 台、FY2027 占全球人形出貨 "&TEXT(shr27_B,"0.0%")&"、全尺寸毛利率由 "&TEXT(gm_fs26,"0%")&" 收斂到 "&TEXT(gm_fslt_B,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、分部 EV／營收加總 "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.00")&" 十億元）；投資建議 "&Val!B{r_rec}')
+    RD["A2"] = '="資料截止日 2026-12-24（財報、公告與媒體；資料商 2026-11-23）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 港元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A3"] = "命題：優必選的股價由全尺寸人形機器人（Walker S 系列）能否從展示與專案訂單走到規模出貨決定——2026、2027 年銷量由公司訂單推算（待交付＋新增訂單 × 2025 年實際轉換率），2028 年起接全球人形出貨（線模型）× 占比；每台營收走線模型售價學習曲線；其他產品類別（非具身人形、教育物流服務機器人、消費硬件、鋒龍零部件）以成長路徑建模"
+    RD["A4"] = (f'="在 2026 下半年全尺寸人形銷量情境 B "&TEXT(u26h2_B,"#,##0")&" 台、FY2027 "&TEXT(u27_B,"#,##0")&" 台、全尺寸毛利率由 "&TEXT(gm_fs26,"0%")&" 收斂到 "&TEXT(gm_fslt_B,"0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 港元（DCF "&TEXT(Val!B{r_dcft},"0.00")&"、分部 EV／營收加總 "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0.00")&" 十億元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 港元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
-    RD["A6"] = "失效條件（可觀察）：全尺寸人形半年銷量超過 2,500 台且每台營收不低於 50 萬元；公司揭露 2026 年新訂單總額超過 30 億元；全公司毛利率連兩個半年度超過 45% 且核心營業費用年增低於 10%；同業 EV／營收倍數重估到 5 倍以上"
+    RD["A6"] = "失效條件（可觀察）：全尺寸人形 2027 年新增訂單超過 45 億元（基準 37.5 億）且每台營收不低於 50 萬元；全公司毛利率連兩個半年度超過 47%；同業 EV／營收倍數重估到 5 倍以上"
     RD["A7"] = "範圍：本模型只讀線 4 人形機器人線模型（全球出貨、全尺寸售價路徑）；不讀 Siliconomics／Tokenomics／Wattonomics（算力線），自用 AI 讀法、對帳中旗標不適用。未建：融資模組、分類別毛利率（未揭露）、季度分部頁（公司只發半年報）。HTML 展示層見 dist/ 同名 .html"
     for i in range(1, 8): RD.cell(i, 1).alignment = Alignment(wrap_text=True)
     RD.column_dimensions["A"].width = 160
@@ -666,7 +685,7 @@ def main():
         for side, val in (("敏感度低", lo), ("敏感度高", hi)):
             if isinstance(val, (int, float)) and isinstance(e, (int, float)) and abs(val - e) > 1e-12:
                 specs.append(dict(drv=f"{lab}（{side}）", set=f"{k}＝{val:.4g}（基準 {e:.4g}）", key=k, val=val, ov={k: val}))
-    for k in ("u26h2", "shr27", "dshr", "gm_fslt", "ne27", "gop"):
+    for k in ("u26h2", "u27", "dshr", "gm_fslt", "ne27", "gop"):
         for s in ("A", "C"):
             specs.append(dict(drv=f"情境 B 的「{iv[k + '_B'][3].split('：', 1)[1]}」改為情境 {s} 值", set=f"{k}_B＝{ivE[k + '_' + s]:.4g}", key=f"{k}_B", val=ivE[k + "_" + s], ov={f"{k}_B": ivE[k + "_" + s]}))
     specs.append(dict(drv="全部分部改用系統與整機群組倍數（零組件群組＝系統群組）", set=f"ms_cmp＝{ivE['ms_sys']:.4g}", key="ms_cmp", val=ivE["ms_sys"], ov={"ms_cmp": ivE["ms_sys"]}))
@@ -684,7 +703,7 @@ def main():
     tiers = [0.5, 0.25, -0.25, -0.5]
     upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)
     revs = []
-    GRID = {"shr27_B": ([0.02, 0.04, 0.06, 0.08, 0.10, 0.13, 0.16, 0.20, 0.25, 0.30, 0.40, 0.50], "情境 B 的 FY2027 優必選占全球人形出貨（FY2028 起每年變化不動；情境 A／C 不動）"),
+    GRID = {"u27_B": ([2000, 3800, 5600, 7500, 10000, 13000, 16000, 20000, 25000, 32000, 40000], "情境 B 的 FY2027 全尺寸人形銷量（FY2028 起占比每年變化不動；情境 A／C 不動）"),
             "gm_fslt_B": ([0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85], "情境 B 全尺寸人形 FY2030 起毛利率（情境 A／C 不動）"),
             "gop_B": ([-0.10, -0.05, 0.0, 0.03, 0.05, 0.08, 0.12, 0.15], "情境 B 核心營業費用年增 FY2027 起（情境 A／C 不動）")}
     for key, (grid, note) in GRID.items():
@@ -696,7 +715,7 @@ def main():
                 a, b_ = ups[j] - tgt, ups[j + 1] - tgt
                 if a == 0: x = grid[j]; break
                 if a * b_ < 0: x = grid[j] + (grid[j + 1] - grid[j]) * (-a) / (b_ - a); break
-            revs.append(dict(label=lab, key=key, val=x if x is not None else f"格點 {grid[0]:+.0%}～{grid[-1]:+.0%} 內無解", base=ivE[key], note=note))
+            revs.append(dict(label=lab, key=key, val=x if x is not None else (f"格點 {grid[0]:,}～{grid[-1]:,} 台內無解" if key == "u27_B" else f"格點 {grid[0]:+.0%}～{grid[-1]:+.0%} 內無解"), base=ivE[key], note=note))
             print("反解", key, lab, x)
     h = hashlib.sha1(json.dumps([list(map(str, x)) for x in ROWS], ensure_ascii=False).encode() + open(__file__, "rb").read()).hexdigest()[:8]
     bid = f"{VER}+{h}"

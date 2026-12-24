@@ -165,7 +165,7 @@ label = In0.cell(IR[dom], 2).value
 rng = [v for v in (In0.cell(IR[dom], 4).value, In0.cell(IR[dom], 6).value) if v is not None]
 outside = "" if (not rng or min(rng) <= h2[-1][0] <= max(rng)) else f"；解落在敏感度區間 {min(rng):g}～{max(rng):g} 之外（區間內無解）"
 a_txt = (f"只動 FY2032 自動化工時占比（a32_A/B/C 同加 δ，上限 {A_MAX:g}）：δ 由 −0.2 到 +{A_MAX:g}，加權目標價只在 {auto['tp_range'][0]:.0f}～{auto['tp_range'][1]:.0f} 歐元之間，"
-         f"{'可' if ok_a else '到不了'}現價 {px:.2f}——本模型中被替代的工時連同交付成本一起消失（cs），自動化對利潤近乎中性。")
+         f"{'可' if ok_a else '到不了'}現價 {px:.2f}——本模型中被替代的工時連同交付成本一起消失（cs），自動化加快仍會拖低利潤，但三情境區間內的影響小於 cs。")
 json.dump({"key": dom, "label": f"{dom}：{label}", "base": e, "solved": h2[-1][0], "tp_at_solved": h2[-1][1], "px": px, "converged": ok,
            "note": f"整本重算割線法：將 {dom} 由基準 {e:g} 改為 {h2[-1][0]:.4g}，加權目標價 {h2[-1][1]:.2f} 對現價 {px:.2f}（{'收斂' if ok else '未收斂，值僅供參考'}）{outside}；其他輸入維持基準；{dom} 為 Sens 頁營運參數中影響最大者。",
            "auto_note": a_txt, "auto": auto, "history": h2}, open(REVOUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

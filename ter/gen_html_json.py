@@ -285,7 +285,7 @@ def _v13(cfg):
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.7"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.5"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n2", "US$M": "n1", "百萬股": "n1", "US$": "n2", "x": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -501,7 +501,7 @@ SPEC = {
   ["半導體測試（SoC 與記憶體測試機）", [
     ["測試機市場（讀 Advantest 模型，三情境）", ["mk_soc25", "mk_mem25"] + _y("ms") + _y("mm") + _y("as")],
     ["情境顆數係數與晶圓前段設備（對帳用）", ["um28_A", "um29_A", "um28_B", "um29_B", "um28_C", "um29_C"] + [f"wfe_{s}_{y}" for s in "ABC" for y in range(2025, 2030)]],
-    ["泰瑞達市占", ["s_soc", "s_mem", "adv_sh26", "an_share"]],
+    ["泰瑞達市占", ["s_soc", "s_mem", "adv_sh26", "c_take", "an_share"]],
     ["Wattonomics 錨定係數與 Advantest AI SoC 市場（只進敏感度）", ["wta_27", "wta_28", "wta_29", "adv_aiB_27", "adv_aiB_28", "adv_aiB_29", "adv_aiC_27", "adv_aiC_28", "adv_aiC_29"]]]],
   ["其他事業（Product Test 與機器人）", [
     ["成長率與機器人利益率", ["g_pt_A", "g_pt_B", "g_pt_C", "g_rob", "rm_2027", "rm_2028", "rm_2029"]]]],

@@ -305,7 +305,7 @@ BIZ = [("NVIDIA 顆數係數 ×0.9／×1.1（FY2028 起，三情境同乘）", "
        ("Q4 FY27 其他收益 低／高（錨點）", "q_oth", "同上"),
        ("Q4 FY27 稅率 16%／18%（錨點）", "tx_27", "同上"),
        ("Q4 FY27 股數季變動 低／高（錨點）", "q_sh", "同上")]
-BIZ36 = [("k_rec 自 FY2028 起線性衰減、FY2030 回到 1（原則 48；基準＝持續）", "krdecay", "只有高：k_rec＝校準值 → FY2028 +1/3、FY2029 +2/3、FY2030 回到 1 的差距（整本重算）"),
+BIZ36 = [("k_rec 自 FY2028 起全額延續／補回較多（原則 48；基準＝FY2028 起補回，情境 A 自 FY2029 起取一半）", "krdecay", "低＝校準缺口全額延續（v0.3.16 以前的基準）；高＝FY2028 1.10（等於公司成長 75% 的說法）、FY2029 起 1.0（整本重算）"),
          ("折舊 ÷ 營收 低／高（原則 35）", "da_rev", "低＝H1 FY27、高＝FY2026（v0.3.5 基準）；基準＝最近四季"),
          ("資本支出 ÷ 營收 低／高（原則 35）", "cx_rev", "低＝Q4 FY26（最近四季最低季）、高＝FY2026（v0.3.5 基準）；基準＝最近四季"),
          ("評價股數只計流通股（原則 11 原口徑）", "sh_v", "只有低：不計 RSU（潛在稀釋全不計）")]
@@ -473,7 +473,7 @@ def recon(wb, SJ, ctx):
         RC.cell(r, 9, "nvidia/sens.json：abs_mem 0／0.5／1 整本重算，線性內插或外推")
         RC.cell(r, 10, '=IF(ISNUMBER(B' + str(r) + '),IF(B' + str(r) + '<0,"所需值小於 0：即使記憶體漲價全額轉嫁，毛利率仍低於指引下緣；要達到指引需售價漲幅超過記憶體成本增加，或非記憶體成本下降","所需值落在 0 以上"),"—")')
         G["abs72"] = r; r += 1
-        RC.cell(r, 1, "k_rec 持續性（原則 48）：基準假設校準殘差 k_rec 自 FY2028 起持續；Sens 業務主因表有「FY2028 起線性衰減、FY2030 回到 1」案例。基準選持續的理由：k_rec 是顆數層與售價層的合併係數（Recon B2 各候選來源皆未驗證），沒有證據顯示缺口會收斂；收斂到 1 等於假設市場層顆數 × 橋接表售價在 FY2030 完全實現，對目標價是上偏")
+        RC.cell(r, 1, "k_rec 持續性（原則 48）：v0.4 起基準不再讓校準缺口 k_rec 全額延續：FY2028 係數 1.0；FY2029 起情境 A 0.9、情境 B 與 C 1.0（Assumed；B、C 的顆數已由產業部署電力決定，不是賣方原始顆數）。理由：缺口來自 2026 年的賣方顆數；2027 年上游顆數已改自建估計（613 萬封裝）、每封裝售價已改 NVIDIA 認列口徑，再乘 0.805 是重複下修。旁證是第四季指引年化、採購承諾可支撐的營收。2028 年以後沒有公司數據，取延續與消失的中間值。Sens 業務主因表列兩端")
         G["krec"] = r; r += 1
     return G
 
@@ -500,7 +500,7 @@ def val(wb, ctx):
                       ("檢查用：現價 ÷ 各情境 FY2028 EPS", "分母：本模型各情境 FY2028 EPS（FY 口徑）；現價日 2026-11-20")):
         V.cell(lab(V, lbl), 5).value = note
     rr = lab(V, "同業前瞻 P/E 中位數")
-    V.cell(rr, 5).value = "分母：各同業資料商未來 12 個月共識 EPS（stockanalysis 統計頁 2026-10-27～10-30）；價格 2026-11-20 收盤（原則 43）"
+    V.cell(rr, 5).value = "分母：各同業資料商未來 12 個月共識 EPS（各家共識日期見本節各列）；價格 2026-11-20 收盤（原則 43）"
     rr = lab(V, "相對倍數調整係數")
     V.cell(rr, 3).value = f'=IF(B{lab(V, "原始比值")}>B{lab(V, "夾值上限")},"已達夾值上限：原始比值 "&TEXT(B{lab(V, "原始比值")},"0.00"),"未觸及夾值（原始比值 "&TEXT(B{lab(V, "原始比值")},"0.00")&"，夾值 0.5–2.0）")'
     G = {}
@@ -512,7 +512,7 @@ def val(wb, ctx):
     tp = lab(V, "目標價（DCF 與 Comparable 加權）"); dcf = lab(V, "DCF 目標價（情境加權）")
     fe, pm = lab(V, "12 個月後的前瞻 EPS（情境加權）"), lab(V, "同業前瞻 P/E 中位數")
     V.cell(r, 1, "現價 ÷ 12 個月前瞻 EPS（情境加權；統一分母，原則 43）"); V.cell(r, 2, f"=px/B{fe}").number_format = "0.0"
-    V.cell(r, 5, '="現價日 "&TEXT(h_asof,"yyyy-mm-dd")&"；前瞻 EPS＝3/12 × FY2028＋9/12 × FY2029（情境加權），與同業前瞻 P/E 同口徑"'); G["pe12"] = r; r += 1
+    V.cell(r, 5, '="現價日 "&TEXT(h_asof,"yyyy-mm-dd")&"；前瞻 EPS＝1/12 × FY2028＋11/12 × FY2029（情境加權），與同業前瞻 P/E 同口徑"'); G["pe12"] = r; r += 1
     V.cell(r, 1, "現行相對倍數（現價 ÷ 12 個月前瞻 EPS ÷ 同業前瞻 P/E 中位數；原則 47）"); V.cell(r, 2, f"=px/B{fe}/B{pm}").number_format = "0.00"
     V.cell(r, 5, '="10 年相對倍數比（調整係數）"&TEXT(rm_factor,"0.00")&"；調整後 Comparable 需要的相對重估 "&TEXT(rm_factor/B' + str(r) + ',"0.0")&" 倍"'); G["rel"] = r; r += 1
     V.cell(r, 1, "DCF 在加權目標價中的占比（金額）"); V.cell(r, 2, f"=tp_w_dcf*B{dcf}/B{tp}").number_format = "0.0%"
@@ -520,7 +520,7 @@ def val(wb, ctx):
     pe = [lab(V, n) for n in ("AMD", "Broadcom", "Marvell", "台積電 ADR", "Qualcomm")]
     V.cell(r, 1, "子群中位數（純展示）：GPU／客製 ASIC 設計（AMD、Broadcom、Marvell）"); V.cell(r, 2, f"=MEDIAN(C{pe[0]},C{pe[1]},C{pe[2]})").number_format = "0.00"; G["sub1"] = r; r += 1
     V.cell(r, 1, "子群中位數（純展示）：代工與手機 SoC（台積電 ADR、Qualcomm）"); V.cell(r, 2, f"=MEDIAN(C{pe[3]},C{pe[4]})").number_format = "0.00"; G["sub2"] = r; r += 1
-    V.cell(r, 1, "同業口徑（原則 7、30）"); V.cell(r, 2, "前瞻 P/E：價格日 2026-11-20、EPS 為資料商 NTM 共識（2026-10-27～10-30 頁面）。AMD、Broadcom、Marvell、Qualcomm 為 US GAAP（各家 non-GAAP 口徑不一），台積電 ADR 為 TIFRS；P/E 不涉 EV 與租賃處理。各同業成長率、EBITDA 率、淨負債 ÷ EBITDA、資本強度：未取得（同業少於 8 家不做迴歸，X8）")
+    V.cell(r, 1, "同業口徑（原則 7、30）"); V.cell(r, 2, "前瞻 P/E：價格日 2026-11-20、EPS 為資料商未來 12 個月共識（日期見本節各列）。AMD、Broadcom、Marvell、Qualcomm 為 US GAAP（各家 non-GAAP 口徑不一），台積電 ADR 為 TIFRS；P/E 不涉 EV 與租賃處理。各同業成長率、EBITDA 率、淨負債 ÷ EBITDA、資本強度：未取得（同業少於 8 家不做迴歸，X8）")
     G["peer"] = r
     return G
 
@@ -644,12 +644,12 @@ def readme(wb, ctx, bid, G, SJ):
             if v.startswith('="顆數持平以後 EPS 還能不能成長？'):   # 原則 31：方向詞由表格判定
                 sf = lab(SE, "CY2029 顆數與 CY2028 持平"); e8, e9, e0 = eps("B", "E"), eps("B", "F"), eps("B", "G")
                 w = (f'="顆數持平以後 EPS 還能不能成長？答："&IF(Sens!N{sf}<=0,"不能",IF(Sens!N{sf}<0.05,"能，但幅度小","能"))&"。敏感度案例「CY2029 顆數與 CY2028 持平」（以情境 A 為底、網通同步持平）中，FY2030 EPS 比 FY2029 "&TEXT(Sens!N{sf},{SG})&"（情境 A 原本為 "&TEXT(Sens!N4,{SG})&"）。'
-                     f'情境 B（基準）的顆數在 CY2028 先降到原始的 "&TEXT(um28_B,"0.00")&" 倍，FY2029 EPS "&TEXT({e9},"0.00")&" 比 FY2028 的 "&TEXT({e8},"0.00")&" "&IF({e9}<{e8},"低","高")&" "&TEXT(ABS({e9}/{e8}-1),"0.0%")&"；CY2029 顆數回升後，FY2030 為 "&TEXT({e0},"0.00")&"（"&TEXT({e0}/{e9}-1,{SG})&"）。"')
+                     f'情境 B（基準）的 NVIDIA 顆數在 CY2028 先降到原始的 "&TEXT(unv28_B,"0.00")&" 倍，FY2029 EPS "&TEXT({e9},"0.00")&" 比 FY2028 的 "&TEXT({e8},"0.00")&" "&IF({e9}<{e8},"低","高")&" "&TEXT(ABS({e9}/{e8}-1),"0.0%")&"；CY2029 顆數回升後，FY2030 為 "&TEXT({e0},"0.00")&"（"&TEXT({e0}/{e9}-1,{SG})&"）。"')
         if w != v: RD.cell(r, 1).value = w
     rr = lab(RD, '="投資建議：')
     s_w3 = lab(SE, "DCF 權重 0.3")
     RD.cell(rr, 1).value = (f'="投資建議："&{rec}&"（依上檔空間的估值評等；加權目標價上檔空間 "&TEXT({up},{SG})&"；未評估借券、流通量與時點）。'
-                            f'條件式（原則 3）：在 DCF 權重 "&TEXT(tp_w_dcf,"0%")&"、Comparable 採相對倍數調整（係數 "&TEXT(rm_factor,"0.00")&"）、k_rec 校準殘差自 FY2028 起持續、HBM 漲價吸收比例 "&TEXT(abs_mem,"0.0")&" 的基準假設下成立；'
+                            f'條件式（原則 3）：在 DCF 權重 "&TEXT(tp_w_dcf,"0%")&"、Comparable 採相對倍數調整（係數 "&TEXT(rm_factor,"0.00")&"）、FY2027 校準缺口在 FY2028 消失（情境 A 自 FY2029 起保留一半）、HBM 漲價吸收比例 "&TEXT(abs_mem,"0.0")&" 的基準假設下成立；'
                             f'移除相對倍數調整時評等為"&{REC5(noadj + "/px-1")}&"（"&TEXT({noadj}/px-1,{SG})&"），DCF 權重 0.3 時為"&{REC5(f"Sens!C{s_w3}/px-1")}&"。主要失效條件見本頁末。"')
     # 版本沿革列（插在 v0.3.4 列前）
     h = lab(RD, "v0.3.4：")
@@ -685,19 +685,20 @@ def readme(wb, ctx, bid, G, SJ):
     gB, g27 = gmr("B", "E"), f"PL!E{SUMR[('B', 'g')]}"
     G["guide50"] = put(f'="基準與公司指引（原則 50）：FY2028 毛利率（情境 B）"&TEXT({gB},"0.0%")&IF({gB}<g28_gm_lo,"，低於指引區間 "&TEXT(g28_gm_lo,"0%")&"～"&TEXT(g28_gm_hi,"0%")&" 下緣 "&TEXT((g28_gm_lo-{gB})*100,"0.0")&" 個百分點",IF({gB}>g28_gm_hi,"，高於指引上緣 "&TEXT(({gB}-g28_gm_hi)*100,"0.0")&" 個百分點","，落在指引區間內"))'
                        f'&"；FY2028 營收年增（情境 B）"&TEXT({g27},"0.0%")&IF({g27}<g28_gr,"，低於","，高於")&"公司說法約 "&TEXT(g28_gr,"0%")&" "&TEXT(ABS({g27}-g28_gr)*100,"0.0")&" 個百分點。指引只作對照、不校準（X3）"&IF({"TRUE" if V36 else "FALSE"},"；毛利率差距分解與 abs_mem 反解見 Recon G 節。","。")')
-    G["asof_h"] = put(f"資料基準日（as_of）：{AS_OF}（現價日）。市場資料與基準日相差超過 2 個交易日標「逾期」；最近一次財報（Q2 FY27，2026-08-26）之後的共識不標財報前（原則 15）。", True)
+    _AO = "2026-12-23"   # 本次建置的現價日
+    G["asof_h"] = put(f"資料基準日（as_of）：{_AO}（現價日）。市場資料與基準日相差超過 2 個交易日標「逾期」；最近一次財報（Q2 FY27，2026-08-26）之後的共識不標財報前（原則 15）。", True)
     RD.cell(r, 1, "項目").font = BOLD; RD.cell(r, 2, "資料日期").font = BOLD; RD.cell(r, 3, "狀態").font = BOLD; G["asof_t"] = r; r += 1
-    items = [("股價 px（Yahoo Finance 日線收盤）", "2026-11-20", 0), ("同業股價（五家；Comparable 前瞻 P/E 換算）", "2026-11-20", 0),
-             ("同業前瞻 EPS（stockanalysis 統計頁，最早一頁）", "2026-10-27", 0), ("無風險利率 rf（美國 10 年期公債殖利率）", "2026-10-23", 0),
+    items = [("股價 px（Yahoo Finance 日線收盤）", "2026-12-23", 0), ("同業股價（五家；Comparable 前瞻 P/E 換算）", "2026-12-23", 0),
+             ("同業前瞻 EPS（五家共識，最早一家為 AMD）", "2026-11-17", 0), ("無風險利率 rf（美國 10 年期公債殖利率）", "2026-10-23", 0),
              ("相對倍數歷史資料（Bloomberg 前瞻倍數，10 年）", "2026-10-29", 0), ("市場共識目標價 cons_tp（stockanalysis）", "2026-10-25", 0),
-             ("共識 FY2028 EPS（247wallst）", "2026-10-19", 0), ("資產負債與股數（10-Q）", "2026-07-26", 2)]
+             ("共識 FY2028 EPS（stockanalysis）", "2026-12-21", 0), ("資產負債與股數（10-Q）", "2026-07-26", 2)]
     G["asof_rows"] = []
     for labl, dd, kind in items:
         RD.cell(r, 1, labl); RD.cell(r, 2, dd)
         RD.cell(r, 3, '="最近一季資產負債表（以 stub 期滾到評價日）"' if kind == 2 else
-                f'=IF(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")),MAX(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")))-1)>2,"逾期 "&TEXT(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")),MAX(DATEVALUE(B{r}),DATEVALUE("{AS_OF}")))-1),"0")&" 個交易日","同期")')
+                f'=IF(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{_AO}")),MAX(DATEVALUE(B{r}),DATEVALUE("{_AO}")))-1)>2,"逾期 "&TEXT(ABS(NETWORKDAYS(MIN(DATEVALUE(B{r}),DATEVALUE("{_AO}")),MAX(DATEVALUE(B{r}),DATEVALUE("{_AO}")))-1),"0")&" 個交易日","同期")')
         G["asof_rows"].append(r); r += 1
-    G["asof_n"] = put("說明：rf、同業前瞻 EPS、相對倍數資料與共識逾期，但與其他 AI半導體 個股模型同一取值日，為維持跨模型一致暫不單獨更新（原則 15；不需驗收清單 X24）；同業 P/E 已以 2026-11-20 收盤換算。共識只作對帳，不進目標價。")
+    G["asof_n"] = put("說明：rf、同業中 AMD 的前瞻 EPS、相對倍數資料與共識目標價逾期，但與其他 AI半導體 個股模型同一取值日，為維持跨模型一致暫不單獨更新（原則 15；不需驗收清單 X24）；同業 P/E 已以 2026-11-20 收盤換算。共識只作對帳，不進目標價。")
     inv = G["recon"]["inv"]
     G["fail_h"] = put("主要失效條件（可觀察；原則 3、20）", True)
     E_up, E_dn = f"Recon!B{G['recon']['e_up']}", f"Recon!B{G['recon']['e_dn']}"
@@ -705,7 +706,7 @@ def readme(wb, ctx, bid, G, SJ):
              f'="(2) 毛利率：FY2028 實際毛利率是否 ≥ "&TEXT(g28_gm_lo,"0%")&"（公司指引下緣）；模型情境 B 為 "&TEXT({gB},"0.0%")&"。高於指引下緣表示吸收比例 abs_mem 或非記憶體成本假設偏保守。"',
              f'="(3) DCF：DCF 目標價（目前 "&TEXT(Recon!C{inv["dcf_up"]},"0.00")&"）"&IF(ISNUMBER({E_up}),"升到約 "&TEXT(Recon!B{inv["dcf_up"]},"0.00")&" 評等升一級（上檔 "&TEXT({E_up},"+0%;-0%")&"；Comparable 不變）","；已是最高評等級（強力買進），沒有升一級邊界")&IF(Recon!B{inv["dcf_dn"]}>0,"，降到約 "&TEXT(Recon!B{inv["dcf_dn"]},"0.00")&" 降一級","；即使 DCF 為 0 也不會降一級（Comparable 不變時）")&"。可觀察：WACC 組成（rf、自算產業 β）與 FY2028–FY2030 營收、營業利益率。"',
              f'="(4) 倍數：Comparable 採用倍數（同業中位數 × 相對倍數係數；目前 "&TEXT({pmed}*rm_factor,"0.0")&" 倍）降到約 "&TEXT(Recon!B{inv["pe_dn"]},"0.0")&" 倍評等降一級；支持現價需約 "&TEXT(Recon!B{inv["pe_px"]},"0.0")&" 倍。可觀察：同業前瞻本益比中位數。"',
-             f'="(5) 顆數與 k_rec：Q3 FY27 已公布（營收 "&TEXT(Q!I4*10,"#,##0")&" 億美元，高於原指引 1,080）；下一個檢驗點是 Q4 FY27 財報（約 2027-02），營收對照 Q4 指引 "&TEXT(q4_rev*10,"#,##0")&" 億美元（區間 "&TEXT(q4_rev_lo*10,"#,##0")&"～"&TEXT(q4_rev_hi*10,"#,##0")&"）；Rubin 出貨與認列節奏若使 k_rec 缺口收斂，目標價上升（Sens 業務主因表「k_rec 衰減」）。"']
+             f'="(5) 顆數與 k_rec：Q3 FY27 已公布（營收 "&TEXT(Q!I4*10,"#,##0")&" 億美元，高於原指引 1,080）；下一個檢驗點是 Q4 FY27 財報（約 2027-02），營收對照 Q4 指引 "&TEXT(q4_rev*10,"#,##0")&" 億美元（區間 "&TEXT(q4_rev_lo*10,"#,##0")&"～"&TEXT(q4_rev_hi*10,"#,##0")&"）；若缺口沒有像基準假設在 FY2028 消失，目標價下降（Sens 業務主因表「k_rec」列低案）。"']
     G["fail"] = [put(t) for t in fails]
     G["frame"] = put(f'="估值框架並列：100% DCF＝"&TEXT({dcf},"0.00")&" 美元、100% Comparable（相對倍數調整後）＝"&TEXT(tp_comp_adj,"0.00")&" 美元、只看 Comparable（未調整）"&TEXT({cu},"0.00")&" 美元、加權（DCF "&TEXT(tp_w_dcf,"0%")&"）＝"&TEXT({tp},"0.00")&" 美元；DCF 情境價格帶 "&TEXT(Val!B{band},"0.0")&"～"&TEXT(Val!C{band},"0.0")&" 美元。"')
     G["risk_h"] = put("風險登錄（原則 10、19；是否建模、理由、觀察指標）", True)
@@ -721,7 +722,7 @@ def readme(wb, ctx, bid, G, SJ):
         "執行長異動：未建模於基準（Andy 2026-11-20 決定：只進 Sens 與風險登錄）。見 Sens 頁「執行長異動敏感度」。")]
     G["ind_h"] = put("主要假設驅動與可證偽的公開指標（原則 20）", True)
     G["ind"] = [put(t) for t in (
-        "k_rec（Derived，校準殘差、FY2028 起持續）：季度 Data Center 營收 ÷ 市場層 NVIDIA 顆數 × 橋接表售價；Rubin 出貨節奏（CFO 書面說明）。",
+        "校準缺口 k_rec（Derived，只用於 FY2027）與 FY2028 起的係數 k_f28、k_f29（Assumed）：季度 Data Center 營收 ÷ 市場層 NVIDIA 顆數 × 橋接表售價；Rubin 出貨節奏（CFO 書面說明）。",
         '="HBM／LPDDR 吸收比例 abs_mem（Assumed，基準 "&TEXT(abs_mem,"0.0")&"）：公司季度毛利率與 FY2028 毛利率指引 "&TEXT(g28_gm_lo,"0%")&"～"&TEXT(g28_gm_hi,"0%")&" 的實現。"',
         "Rubin Ultra 模組售價 pm_ru（Assumed）：Rubin Ultra 機架報價（OEM、ODM 揭露）。",
         "匣級加價保留比例 k_tray（Assumed）：ODM（鴻海、廣達、緯創）AI 伺服器毛利率與認列方式。",

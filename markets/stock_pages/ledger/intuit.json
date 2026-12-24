@@ -2,36 +2,36 @@
  {
   "page": "Intuit",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-18）",
-  "value": 277.76001,
-  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價；software_ai/data/px/closes_20261218.csv）"
+  "label": "最新收盤（2026-12-23）",
+  "value": 279.0,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價；software_ai/data/px/closes_20261223.csv）"
  },
  {
   "page": "Intuit",
   "fig": "橫幅",
-  "label": "模型現價（2026-12-18）",
-  "value": 277.76001,
+  "label": "模型現價（2026-12-23）",
+  "value": 279.0,
   "source": "Val!B5"
  },
  {
   "page": "Intuit",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Val!B10"
  },
  {
   "page": "Intuit",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 352.528315145956,
+  "value": 352.498811024643,
   "source": "Val!B8"
  },
  {
   "page": "Intuit",
   "fig": "估值",
   "label": "同業比較目標價",
-  "value": 441.210707125678,
+  "value": 461.745849978917,
   "source": "Val!B9"
  },
  {
@@ -59,7 +59,7 @@
   "page": "Intuit",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.4288216332358894,
+  "value": 0.4592198225870252,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -73,98 +73,98 @@
   "page": "Intuit",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 416.65622155714,
+  "value": 427.027330969533,
   "source": "Val!C59"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 397.518850633306,
+  "value": 407.788186832773,
   "source": "Val!D59"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 375.784121719515,
+  "value": 385.885617372041,
   "source": "Val!E59"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "現金流折現情境目標價 樂觀（A）",
-  "value": 389.700753102758,
+  "value": 389.708699799844,
   "source": "Val!C44"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "現金流折現情境目標價 基準（B）",
-  "value": 353.440662477981,
+  "value": 353.412151002393,
   "source": "Val!D44"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "現金流折現情境目標價 保守（C）",
-  "value": 313.531182525102,
+  "value": 313.462242293942,
   "source": "Val!E44"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "同業比較情境目標價 樂觀（A）",
-  "value": 443.611690011522,
+  "value": 464.345962139222,
   "source": "Val!C54"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "同業比較情境目標價 基準（B）",
-  "value": 441.597038788631,
+  "value": 462.164222663152,
   "source": "Val!D54"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "同業比較情境目標價 保守（C）",
-  "value": 438.037060913928,
+  "value": 458.30899245014,
   "source": "Val!E54"
  },
  {
   "page": "Intuit",
   "fig": "表2",
   "label": "永續價值占企業價值（基準）",
-  "value": 0.574502366318815,
+  "value": 0.575094459649901,
   "source": "Val!D45"
  },
  {
   "page": "Intuit",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.0960835132031697,
+  "value": 0.0961020935339946,
   "source": "Val!B23"
  },
  {
   "page": "Intuit",
   "fig": "估值",
   "label": "同業中位股價營收比",
-  "value": 4.48481959617511,
+  "value": 4.48321907911214,
   "source": "Val!B70"
  },
  {
   "page": "Intuit",
   "fig": "估值",
   "label": "Intuit 現行股價營收比（模型現價）",
-  "value": 3.34593279372861,
+  "value": 3.36086987270156,
   "source": "Val!B72"
  },
  {
   "page": "Intuit",
   "fig": "估值",
   "label": "Intuit 現行 ÷ 同業中位",
-  "value": 0.74605738803456,
+  "value": 0.749655507213612,
   "source": "Val!B73"
  },
  {
@@ -185,798 +185,798 @@
   "page": "Intuit",
   "fig": "估值",
   "label": "模型用的相對倍數",
-  "value": 1.13505931640145,
+  "value": 1.135059316401448,
   "source": "Recon!B32"
  },
  {
   "page": "Intuit",
   "fig": "估值",
   "label": "Intuit 相對倍數（最新收盤）",
-  "value": 0.74605738803456,
+  "value": 0.749655507213612,
   "source": "本頁計算：Val!B73 × 最新收盤 ÷ 模型現價"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "相對倍數取現行值時的加權目標價",
-  "value": 321.264732862139,
+  "value": 328.730564147779,
   "source": "Val!B76"
  },
  {
   "page": "Intuit",
   "fig": "表3",
   "label": "同業股價營收比 SAP",
-  "value": 5.22712720769059,
+  "value": 5.29775765705343,
   "source": "Val!B64"
  },
  {
   "page": "Intuit",
   "fig": "表3",
   "label": "同業股價營收比 CRM",
-  "value": 2.95302621337569,
+  "value": 2.88072663714115,
   "source": "Val!B65"
  },
  {
   "page": "Intuit",
   "fig": "表3",
   "label": "同業股價營收比 NOW",
-  "value": 5.3470675912125,
+  "value": 5.25221955803253,
   "source": "Val!B66"
  },
  {
   "page": "Intuit",
   "fig": "表3",
   "label": "同業股價營收比 ADBE",
-  "value": 3.07358490566038,
+  "value": 3.07313823642665,
   "source": "Val!B67"
  },
  {
   "page": "Intuit",
   "fig": "表3",
   "label": "同業股價營收比 WDAY",
-  "value": 3.74251198465964,
+  "value": 3.71421860019175,
   "source": "Val!B68"
  },
  {
   "page": "Intuit",
   "fig": "表3",
   "label": "同業股價營收比 ADSK",
-  "value": 5.97677792041078,
+  "value": 5.79003851091143,
   "source": "Val!B69"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：未歸屬 RSU 與限制性股票（2026-10-31）（假設約 1.1M 屬市場條件 RSU 而不計；",
-  "value": 398.542326254309,
+  "value": 407.883698772031,
   "source": "Sens!D10"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：未歸屬 RSU 與限制性股票（2026-10-31）（假設約 1.1M 屬市場條件 RSU 而不計；",
-  "value": 0.00421502552238096,
+  "value": 0.00187012161507516,
   "source": "Sens!E10"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：長期投資計入淨現金的比例",
-  "value": 396.13017892717,
+  "value": 406.382998293133,
   "source": "Sens!D11"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：長期投資計入淨現金的比例",
-  "value": -0.00186291006968697,
+  "value": -0.00181599522614151,
   "source": "Sens!E11"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：擔保循環信貸是否計入債務（0＝不計；1＝計入）（擔保循環信貸計入債務）",
-  "value": 396.083647980969,
+  "value": 406.33186678769,
   "source": "Sens!D12"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：擔保循環信貸是否計入債務（0＝不計；1＝計入）（擔保循環信貸計入債務）",
-  "value": -0.00198015502021953,
+  "value": -0.00194158771177111,
   "source": "Sens!E12"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：營業租賃負債是否計入債務（1＝計入全額；0＝不計）（營業租賃負債不計入債務）",
-  "value": 397.499767495284,
+  "value": 407.756402817067,
   "source": "Sens!D13"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：營業租賃負債是否計入債務（1＝計入全額；0＝不計）（營業租賃負債不計入債務）",
-  "value": 0.00158806948325063,
+  "value": 0.00155744911979072,
   "source": "Sens!E13"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：目標價扣除的股利口徑（0＝最近一次已發放年度股利總額÷評價股數，規格第 3a 節；1＝現行年化 5.",
-  "value": 396.548394210656,
+  "value": 406.801213576619,
   "source": "Sens!D14"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價扣除的股利口徑（0＝最近一次已發放年度股利總額÷評價股數，規格第 3a 節；1＝現行年化 5.",
-  "value": -0.000809124702579545,
+  "value": -0.000788748003002215,
   "source": "Sens!E14"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：無風險利率（美國 10 年期公債）",
-  "value": 404.095003996775,
+  "value": 414.346027087437,
   "source": "Sens!D15"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（美國 10 年期公債）",
-  "value": 0.0182062180596323,
+  "value": 0.0177433072186286,
   "source": "Sens!E15"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：無風險利率（美國 10 年期公債）",
-  "value": 390.22095450402,
+  "value": 400.475335508661,
   "source": "Sens!D16"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（美國 10 年期公債）",
-  "value": -0.0167525003691235,
+  "value": -0.0163267757504887,
   "source": "Sens!E16"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年；兩個讀數 0.98 與 1.01 平均）",
-  "value": 405.088112152557,
+  "value": 415.341520307812,
   "source": "Sens!D17"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年；兩個讀數 0.98 與 1.01 平均）",
-  "value": 0.0207085724303164,
+  "value": 0.0201885015638958,
   "source": "Sens!E17"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Beta（5 年；兩個讀數 0.98 與 1.01 平均）",
-  "value": 388.902677132261,
+  "value": 399.15501593753,
   "source": "Sens!D18"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Beta（5 年；兩個讀數 0.98 與 1.01 平均）",
-  "value": -0.0200741900801477,
+  "value": -0.0195698294280005,
   "source": "Sens!E18"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 414.659467720087,
+  "value": 424.913685571996,
   "source": "Sens!D19"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0448257074053295,
+  "value": 0.0437002682910765,
   "source": "Sens!E19"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬",
-  "value": 382.227299607144,
+  "value": 392.479301237723,
   "source": "Sens!D20"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0368942715875743,
+  "value": -0.0359671483654784,
   "source": "Sens!E20"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 397.468240047091,
+  "value": 407.718421061528,
   "source": "Sens!D21"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": 0.00150862914503258,
+  "value": 0.00146415589391391,
   "source": "Sens!E21"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 396.037862418809,
+  "value": 406.294318331182,
   "source": "Sens!D22"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": -0.00209552181175998,
+  "value": -0.00203381664075586,
   "source": "Sens!E22"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 395.860006905841,
+  "value": 406.111865297005,
   "source": "Sens!D23"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": -0.0025436678849089,
+  "value": -0.00248196949435187,
   "source": "Sens!E23"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：永續成長率",
-  "value": 397.879015365792,
+  "value": 408.132795706554,
   "source": "Sens!D24"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率",
-  "value": 0.00254366788490801,
+  "value": 0.00248196949435009,
   "source": "Sens!E24"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 384.461192520654,
+  "value": 394.708722707475,
   "source": "Sens!D25"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.0312654871865838,
+  "value": -0.0304911002523617,
   "source": "Sens!E25"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 405.002177413185,
+  "value": 415.259147958736,
   "source": "Sens!D26"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.0204920409584832,
+  "value": 0.0199861733128897,
   "source": "Sens!E26"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（百分點；DCF 規格第 4 節 WACC ±1pt 案）",
-  "value": 418.473987291272,
+  "value": 428.719511703452,
   "source": "Sens!D27"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（百分點；DCF 規格第 4 節 WACC ±1pt 案）",
-  "value": 0.0544372282305705,
+  "value": 0.0530483827184167,
   "source": "Sens!E27"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（百分點；DCF 規格第 4 節 WACC ±1pt 案）",
-  "value": 379.412754791717,
+  "value": 389.670555680929,
   "source": "Sens!D28"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（百分點；DCF 規格第 4 節 WACC ±1pt 案）",
-  "value": -0.0439861361336109,
+  "value": -0.0428661694860645,
   "source": "Sens!E28"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：終值改用 FCFF×(1＋g)（0＝NOPAT 型；1＝替代法）（終值改用 FCFF×(1＋g)；D",
-  "value": 448.202529653091,
+  "value": 458.490570737414,
   "source": "Sens!D29"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：終值改用 FCFF×(1＋g)（0＝NOPAT 型；1＝替代法）（終值改用 FCFF×(1＋g)；D",
-  "value": 0.129344827649678,
+  "value": 0.126173968822399,
   "source": "Sens!E29"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：11-01 至評價日的現金流是否計入（0＝不計；1＝Q2–Q4 全計，從評價日起算）（Q2–Q4 現",
-  "value": 398.794748502471,
+  "value": 409.249438778643,
   "source": "Sens!D30"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：11-01 至評價日的現金流是否計入（0＝不計；1＝Q2–Q4 全計，從評價日起算）（Q2–Q4 現",
-  "value": 0.00485105888115323,
+  "value": 0.00522473988160144,
   "source": "Sens!E30"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Mailchimp 出售量化案（0＝不建模；1＝依簽約條件扣除分部貢獻、加對價）（Mailchimp",
-  "value": 389.583089088025,
+  "value": 399.610394818064,
   "source": "Sens!D31"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Mailchimp 出售量化案（0＝不建模；1＝依簽約條件扣除分部貢獻、加對價）（Mailchimp",
-  "value": -0.0183597425434328,
+  "value": -0.0184512985923847,
   "source": "Sens!E31"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：稅率（用於 NOPAT 與稅前利益）",
-  "value": 401.319614422465,
+  "value": 411.573394190007,
   "source": "Sens!D32"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（用於 NOPAT 與稅前利益）",
-  "value": 0.0112130137533428,
+  "value": 0.0109329883299232,
   "source": "Sens!E32"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：稅率（用於 NOPAT 與稅前利益）",
-  "value": 392.410112017069,
+  "value": 402.66200998109,
   "source": "Sens!D33"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（用於 NOPAT 與稅前利益）",
-  "value": -0.0112364366463553,
+  "value": -0.0109557255559833,
   "source": "Sens!E33"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 414.605989531761,
+  "value": 428.971738292634,
   "source": "Sens!D34"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.0446909573506507,
+  "value": 0.0536679178563471,
   "source": "Sens!E34"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 379.133032739872,
+  "value": 385.272922710925,
   "source": "Sens!D35"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.0446909573506513,
+  "value": -0.0536679178563489,
   "source": "Sens!E35"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
-  "value": 354.923863677357,
+  "value": 374.726065077103,
   "source": "Sens!D36"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
-  "value": -0.10569128210029,
+  "value": -0.0795737865440796,
   "source": "Sens!E36"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
-  "value": 479.879188320179,
+  "value": 467.933876313912,
   "source": "Sens!D37"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
-  "value": 0.209161134466575,
+  "value": 0.149369222113613,
   "source": "Sens!E37"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 QuickBooks Online Accounting 營收年增（對 Q",
-  "value": 386.742832745021,
+  "value": 396.874958673813,
   "source": "Sens!D38"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 QuickBooks Online Accounting 營收年增（對 Q",
-  "value": -0.0255163929368464,
+  "value": -0.0251702524283964,
   "source": "Sens!E38"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 QuickBooks Online Accounting 營收年增（對 Q",
-  "value": 405.014617405111,
+  "value": 415.360040322705,
   "source": "Sens!D39"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 QuickBooks Online Accounting 營收年增（對 Q",
-  "value": 0.020523386253541,
+  "value": 0.0202339916132139,
   "source": "Sens!E39"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Online Services（不含 Mailchimp） 營收年增（對 ",
-  "value": 389.375326665484,
+  "value": 399.540459840355,
   "source": "Sens!D40"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Online Services（不含 Mailchimp） 營收年增（對 ",
-  "value": -0.0188832456514101,
+  "value": -0.0186230773735259,
   "source": "Sens!E40"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Online Services（不含 Mailchimp） 營收年增（對 ",
-  "value": 404.98231382583,
+  "value": 415.325137748674,
   "source": "Sens!D41"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Online Services（不含 Mailchimp） 營收年增（對 ",
-  "value": 0.0204419902823851,
+  "value": 0.0201482616705995,
   "source": "Sens!E41"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Desktop Ecosystem（QuickBooks Desktop ",
-  "value": 395.868378127761,
+  "value": 406.102294353441,
   "source": "Sens!D42"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Desktop Ecosystem（QuickBooks Desktop ",
-  "value": -0.0025225747505534,
+  "value": -0.00250547826026071,
   "source": "Sens!E42"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Desktop Ecosystem（QuickBooks Desktop ",
-  "value": 397.87032585009,
+  "value": 408.142048031097,
   "source": "Sens!D43"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Desktop Ecosystem（QuickBooks Desktop ",
-  "value": 0.00252177273938004,
+  "value": 0.00250469564776834,
   "source": "Sens!E43"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Mailchimp 營收年增（對 Q2–Q4 FY2026）",
-  "value": 396.247639320606,
+  "value": 406.488715989285,
   "source": "Sens!D44"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Mailchimp 營收年增（對 Q2–Q4 FY2026）",
-  "value": -0.0015669427803382,
+  "value": -0.0015563246351874,
   "source": "Sens!E44"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Mailchimp 營收年增（對 Q2–Q4 FY2026）",
-  "value": 397.284024080776,
+  "value": 407.544671841841,
   "source": "Sens!D45"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Mailchimp 營收年增（對 Q2–Q4 FY2026）",
-  "value": 0.0010444565110912,
+  "value": 0.00103738190813707,
   "source": "Sens!E45"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 TurboTax（含 Live） 營收年增（對 Q2–Q4 FY2026）",
-  "value": 392.31871384193,
+  "value": 402.486886144114,
   "source": "Sens!D46"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 TurboTax（含 Live） 營收年增（對 Q2–Q4 FY2026）",
-  "value": -0.0114667344459456,
+  "value": -0.0113858759649775,
   "source": "Sens!E46"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 TurboTax（含 Live） 營收年增（對 Q2–Q4 FY2026）",
-  "value": 400.279258450139,
+  "value": 410.595559689742,
   "source": "Sens!D47"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 TurboTax（含 Live） 營收年增（對 Q2–Q4 FY2026）",
-  "value": 0.00859160811966597,
+  "value": 0.00853116846644442,
   "source": "Sens!E47"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Credit Karma 營收年增（對 Q2–Q4 FY2026）",
-  "value": 394.95336778578,
+  "value": 405.171964412313,
   "source": "Sens!D48"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Credit Karma 營收年增（對 Q2–Q4 FY2026）",
-  "value": -0.00482814450662317,
+  "value": -0.00479061437642836,
   "source": "Sens!E48"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Credit Karma 營收年增（對 Q2–Q4 FY2026）",
-  "value": 399.264350779386,
+  "value": 409.559948220439,
   "source": "Sens!D49"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Credit Karma 營收年增（對 Q2–Q4 FY2026）",
-  "value": 0.00603432507756896,
+  "value": 0.00598743310310401,
   "source": "Sens!E49"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 ProTax 營收年增（對 Q2–Q4 FY2026）",
-  "value": 396.450915550433,
+  "value": 406.696096497112,
   "source": "Sens!D50"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 ProTax 營收年增（對 Q2–Q4 FY2026）",
-  "value": -0.00105474362136215,
+  "value": -0.00104694332080113,
   "source": "Sens!E50"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 ProTax 營收年增（對 Q2–Q4 FY2026）",
-  "value": 397.288080373149,
+  "value": 407.548538131455,
   "source": "Sens!D51"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 ProTax 營收年增（對 Q2–Q4 FY2026）",
-  "value": 0.00105467723165331,
+  "value": 0.00104687853685115,
   "source": "Sens!E51"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Cost of service 占營收比相對去年同期的變動",
-  "value": 400.070747180326,
+  "value": 410.322775316003,
   "source": "Sens!D52"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Cost of service 占營收比相對去年同期的變動",
-  "value": 0.00806621812632469,
+  "value": 0.00786113797854959,
   "source": "Sens!E52"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 Cost of service 占營收比相對去年同期的變動",
-  "value": 393.668275091307,
+  "value": 403.921885687557,
   "source": "Sens!D53"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 Cost of service 占營收比相對去年同期的變動",
-  "value": -0.00806621812632546,
+  "value": -0.00786113797854882,
   "source": "Sens!E53"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 營業費用成長對營收成長的彈性",
-  "value": 401.883755727579,
+  "value": 412.135128681159,
   "source": "Sens!D54"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 營業費用成長對營收成長的彈性",
-  "value": 0.012634491819268,
+  "value": 0.0123127566429502,
   "source": "Sens!E54"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 營業費用成長對營收成長的彈性",
-  "value": 389.974924822144,
+  "value": 400.229733005134,
   "source": "Sens!D55"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Q2–Q4 FY2027 營業費用成長對營收成長的彈性",
-  "value": -0.017372426251492,
+  "value": -0.0169300403840553,
   "source": "Sens!E55"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：營業費用成長對營收成長的彈性（FY2028 起）",
-  "value": 407.966518767296,
+  "value": 418.230645910167,
   "source": "Sens!D56"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用成長對營收成長的彈性（FY2028 起）",
-  "value": 0.027961350822139,
+  "value": 0.0272849573117155,
   "source": "Sens!E56"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：營業費用成長對營收成長的彈性（FY2028 起）",
-  "value": 385.178666485338,
+  "value": 395.419585639329,
   "source": "Sens!D57"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用成長對營收成長的彈性（FY2028 起）",
-  "value": -0.0294576537689181,
+  "value": -0.0287450330912263,
   "source": "Sens!E57"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：取得無形資產攤銷：FY2032",
-  "value": 396.85754705344,
+  "value": 407.110352410121,
   "source": "Sens!D58"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：取得無形資產攤銷：FY2032",
-  "value": -3.01461363015898e-05,
+  "value": -2.94213575662283e-05,
   "source": "Sens!E58"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：取得無形資產攤銷：FY2032",
-  "value": 396.881475218193,
+  "value": 407.134308593439,
   "source": "Sens!D59"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：取得無形資產攤銷：FY2032",
-  "value": 3.01461363008126e-05,
+  "value": 2.94213575668945e-05,
   "source": "Sens!E59"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：取得無形資產攤銷：FY2033",
-  "value": 397.212515444731,
+  "value": 407.465659120517,
   "source": "Sens!D60"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：取得無形資產攤銷：FY2033",
-  "value": 0.00086427477871176,
+  "value": 0.000843305790458659,
   "source": "Sens!E60"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：取得無形資產攤銷：FY2033",
-  "value": 396.526506826903,
+  "value": 406.779001883042,
   "source": "Sens!D61"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：取得無形資產攤銷：FY2033",
-  "value": -0.000864274778709984,
+  "value": -0.000843305790460325,
   "source": "Sens!E61"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 每季股票薪酬",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D62"
  },
  {
@@ -990,7 +990,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Q2–Q4 FY2027 每季股票薪酬",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D63"
  },
  {
@@ -1004,7 +1004,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（FY2028 起；DCF 不加回，只用於加回對照與收支關卡）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D64"
  },
  {
@@ -1018,7 +1018,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收（FY2028 起；DCF 不加回，只用於加回對照與收支關卡）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D65"
  },
  {
@@ -1032,119 +1032,119 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：折舊占營收（FY2028 起；FY2027 Q2–Q4 同）",
-  "value": 396.59235951495,
+  "value": 406.845534137751,
   "source": "Sens!D66"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊占營收（FY2028 起；FY2027 Q2–Q4 同）",
-  "value": -0.0006983444509846,
+  "value": -0.000679884995961166,
   "source": "Sens!E66"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：折舊占營收（FY2028 起；FY2027 Q2–Q4 同）",
-  "value": 397.423814377549,
+  "value": 407.675923229838,
   "source": "Sens!D67"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊占營收（FY2028 起；FY2027 Q2–Q4 同）",
-  "value": 0.00139668890196676,
+  "value": 0.00135976999192322,
   "source": "Sens!E67"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（購置不動產設備＋內部使用軟體）",
-  "value": 397.700965998416,
+  "value": 407.952719593866,
   "source": "Sens!D68"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（購置不動產設備＋內部使用軟體）",
-  "value": 0.00209503335295214,
+  "value": 0.00203965498788206,
   "source": "Sens!E68"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（購置不動產設備＋內部使用軟體）",
-  "value": 395.483753031485,
+  "value": 405.738348681636,
   "source": "Sens!D69"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（購置不動產設備＋內部使用軟體）",
-  "value": -0.00349172225491878,
+  "value": -0.00339942497980417,
   "source": "Sens!E69"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：營運資金增加（流出）占營收增量比例",
-  "value": 397.696334050393,
+  "value": 407.946725386095,
   "source": "Sens!D70"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加（流出）占營收增量比例",
-  "value": 0.00208336214140004,
+  "value": 0.00202493163000694,
   "source": "Sens!E70"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：營運資金增加（流出）占營收增量比例",
-  "value": 395.71195905541,
+  "value": 405.968177663738,
   "source": "Sens!D71"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加（流出）占營收增量比例",
-  "value": -0.00291670699795965,
+  "value": -0.00283490428201116,
   "source": "Sens!E71"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Cost of service 占營收比逐年變動（FY2028 起）",
-  "value": 408.380664827705,
+  "value": 418.645164080087,
   "source": "Sens!D72"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Cost of service 占營收比逐年變動（FY2028 起）",
-  "value": 0.029004882886932,
+  "value": 0.0283031234472086,
   "source": "Sens!E72"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Cost of service 占營收比逐年變動（FY2028 起）",
-  "value": 385.358357443928,
+  "value": 395.599496923473,
   "source": "Sens!D73"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Cost of service 占營收比逐年變動（FY2028 起）",
-  "value": -0.0290048828869328,
+  "value": -0.0283031234472079,
   "source": "Sens!E73"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年業外與財務淨額（利息費用 − 利息與其他收入，不含長期投資損益）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D74"
  },
  {
@@ -1158,7 +1158,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年業外與財務淨額（利息費用 − 利息與其他收入，不含長期投資損益）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D75"
  },
  {
@@ -1172,7 +1172,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2027 加權稀釋股數（僅 EPS 顯示）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D76"
  },
  {
@@ -1186,7 +1186,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2027 加權稀釋股數（僅 EPS 顯示）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D77"
  },
  {
@@ -1200,7 +1200,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年稀釋股數淨減少（僅 EPS 顯示）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D78"
  },
  {
@@ -1214,7 +1214,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年稀釋股數淨減少（僅 EPS 顯示）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D79"
  },
  {
@@ -1228,385 +1228,385 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：線上產品（QBO、Online Services）成長逐年衰減係數（FY2028 起，年增＝前一年年",
-  "value": 386.486974129925,
+  "value": 396.699145807007,
   "source": "Sens!D80"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：線上產品（QBO、Online Services）成長逐年衰減係數（FY2028 起，年增＝前一年年",
-  "value": -0.0261610849777234,
+  "value": -0.0256020952766856,
   "source": "Sens!E80"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：線上產品（QBO、Online Services）成長逐年衰減係數（FY2028 起，年增＝前一年年",
-  "value": 410.7304811964,
+  "value": 421.027380405481,
   "source": "Sens!D81"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：線上產品（QBO、Online Services）成長逐年衰減係數（FY2028 起，年增＝前一年年",
-  "value": 0.034925761923394,
+  "value": 0.0341544760921444,
   "source": "Sens!E81"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：TurboTax 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": 393.101099827491,
+  "value": 403.318815846249,
   "source": "Sens!D82"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：TurboTax 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": -0.00949534091833026,
+  "value": -0.00934243683180691,
   "source": "Sens!E82"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：TurboTax 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": 400.963600472029,
+  "value": 411.251846777159,
   "source": "Sens!D83"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：TurboTax 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": 0.0103159583221581,
+  "value": 0.0101431829354326,
   "source": "Sens!E83"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Credit Karma 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": 393.458913159245,
+  "value": 403.684144034774,
   "source": "Sens!D84"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Credit Karma 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": -0.0085937515502531,
+  "value": -0.00844509428595641,
   "source": "Sens!E84"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Credit Karma 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": 402.112894671192,
+  "value": 412.403188742601,
   "source": "Sens!D85"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Credit Karma 對照路徑年增（FY2028 起；無 AI 替代）",
-  "value": 0.0132118577725184,
+  "value": 0.0129711829717434,
   "source": "Sens!E85"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：ProTax 年增（FY2028 起）",
-  "value": 396.364350351552,
+  "value": 406.612839953695,
   "source": "Sens!D86"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：ProTax 年增（FY2028 起）",
-  "value": -0.0012728636745587,
+  "value": -0.00125144338670125,
   "source": "Sens!E86"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：ProTax 年增（FY2028 起）",
-  "value": 397.41716503678,
+  "value": 407.67435634186,
   "source": "Sens!D87"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：ProTax 年增（FY2028 起）",
-  "value": 0.00137993442579143,
+  "value": 0.0013559213010983,
   "source": "Sens!E87"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Desktop Ecosystem 年增（FY2028 起）",
-  "value": 394.913720055126,
+  "value": 405.147158770798,
   "source": "Sens!D88"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Desktop Ecosystem 年增（FY2028 起）",
-  "value": -0.00492804568205119,
+  "value": -0.0048515435853087,
   "source": "Sens!E88"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Desktop Ecosystem 年增（FY2028 起）",
-  "value": 398.993147083356,
+  "value": 409.265513990102,
   "source": "Sens!D89"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Desktop Ecosystem 年增（FY2028 起）",
-  "value": 0.00535096773108523,
+  "value": 0.0052642248478012,
   "source": "Sens!E89"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Mailchimp 年增（FY2028 起；未計 2026-11-19 簽約之出售，交割後須重估）",
-  "value": 395.293961357471,
+  "value": 405.530596311195,
   "source": "Sens!D90"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Mailchimp 年增（FY2028 起；未計 2026-11-19 簽約之出售，交割後須重估）",
-  "value": -0.00396994411043705,
+  "value": -0.0039097196870117,
   "source": "Sens!E90"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Mailchimp 年增（FY2028 起；未計 2026-11-19 簽約之出售，交割後須重估）",
-  "value": 398.724874532553,
+  "value": 408.994156514235,
   "source": "Sens!D91"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Mailchimp 年增（FY2028 起；未計 2026-11-19 簽約之出售，交割後須重估）",
-  "value": 0.00467499604952359,
+  "value": 0.0045976991980472,
   "source": "Sens!E91"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：TurboTax 營收中被通用模型取代自助報稅的風險比例（自助型占比）",
-  "value": 399.220312923355,
+  "value": 409.494793094709,
   "source": "Sens!D92"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：TurboTax 營收中被通用模型取代自助報稅的風險比例（自助型占比）",
-  "value": 0.00592336201591914,
+  "value": 0.00582739490119599,
   "source": "Sens!E92"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：TurboTax 營收中被通用模型取代自助報稅的風險比例（自助型占比）",
-  "value": 395.179654134514,
+  "value": 405.416016605389,
   "source": "Sens!D93"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：TurboTax 營收中被通用模型取代自助報稅的風險比例（自助型占比）",
-  "value": -0.00425796629342068,
+  "value": -0.00419115771490053,
   "source": "Sens!E93"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Credit Karma 營收中被通用模型或代理繞過轉介（比價、推薦）的風險比例",
-  "value": 397.712476393078,
+  "value": 407.971880712265,
   "source": "Sens!D94"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Credit Karma 營收中被通用模型或代理繞過轉介（比價、推薦）的風險比例",
-  "value": 0.00212403632329639,
+  "value": 0.00208671975678176,
   "source": "Sens!E94"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：Credit Karma 營收中被通用模型或代理繞過轉介（比價、推薦）的風險比例",
-  "value": 395.798751461057,
+  "value": 406.042843680263,
   "source": "Sens!D95"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：Credit Karma 營收中被通用模型或代理繞過轉介（比價、推薦）的風險比例",
-  "value": -0.00269801444735629,
+  "value": -0.00265150481966048,
   "source": "Sens!E95"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2027 代理取用費增量營收（Intuit Assist／AI 代理計價；Q2–Q4；趨勢成長之",
-  "value": 392.960259103528,
+  "value": 403.171385831534,
   "source": "Sens!D96"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 代理取用費增量營收（Intuit Assist／AI 代理計價；Q2–Q4；趨勢成長之",
-  "value": -0.00985022009148695,
+  "value": -0.00970456389698959,
   "source": "Sens!E96"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：FY2027 代理取用費增量營收（Intuit Assist／AI 代理計價；Q2–Q4；趨勢成長之",
-  "value": 410.02834674384,
+  "value": 420.420270097492,
   "source": "Sens!D97"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 代理取用費增量營收（Intuit Assist／AI 代理計價；Q2–Q4；趨勢成長之",
-  "value": 0.0331565797794937,
+  "value": 0.0326632527852804,
   "source": "Sens!E97"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：每個代理任務實現單價（FY2027）",
-  "value": 391.796943548294,
+  "value": 402.045441520637,
   "source": "Sens!D98"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：每個代理任務實現單價（FY2027）",
-  "value": -0.012781449431591,
+  "value": -0.0124701805840166,
   "source": "Sens!E98"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：每個代理任務實現單價（FY2027）",
-  "value": 398.560366998324,
+  "value": 408.814626828827,
   "source": "Sens!D99"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：每個代理任務實現單價（FY2027）",
-  "value": 0.00426048314386307,
+  "value": 0.00415672686133761,
   "source": "Sens!E99"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：任務量成長逐年衰減係數",
-  "value": 394.053663132142,
+  "value": 404.30367573624,
   "source": "Sens!D100"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：任務量成長逐年衰減係數",
-  "value": -0.0070951482153816,
+  "value": -0.00692336075514666,
   "source": "Sens!E100"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：任務量成長逐年衰減係數",
-  "value": 403.889067114361,
+  "value": 414.148787167329,
   "source": "Sens!D101"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：任務量成長逐年衰減係數",
-  "value": 0.0176873148014187,
+  "value": 0.0172588338666881,
   "source": "Sens!E101"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：每個計價任務相對基準聊天的 token 倍數（上下文、多步驟）",
-  "value": 399.12398561916,
+  "value": 409.37872560451,
   "source": "Sens!D102"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：每個計價任務相對基準聊天的 token 倍數（上下文、多步驟）",
-  "value": 0.00568064419181802,
+  "value": 0.00554230248178511,
   "source": "Sens!E102"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：每個計價任務相對基準聊天的 token 倍數（上下文、多步驟）",
-  "value": 388.978850444115,
+  "value": 399.224947642224,
   "source": "Sens!D103"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：每個計價任務相對基準聊天的 token 倍數（上下文、多步驟）",
-  "value": -0.0198822546713631,
+  "value": -0.0193980586862488,
   "source": "Sens!E103"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型（0＝基準組合；1＝全部走 Luna）（模型組合路由到便宜模型：全部走 Luna）",
-  "value": 399.915670632551,
+  "value": 410.171085065803,
   "source": "Sens!D104"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：路由到便宜模型（0＝基準組合；1＝全部走 Luna）（模型組合路由到便宜模型：全部走 Luna）",
-  "value": 0.00767546866479218,
+  "value": 0.00748854664951826,
   "source": "Sens!E104"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數（基準 1；只動成本一邊）",
-  "value": 398.560366998324,
+  "value": 408.814626828827,
   "source": "Sens!D105"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數（基準 1；只動成本一邊）",
-  "value": 0.00426048314386307,
+  "value": 0.00415672686133761,
   "source": "Sens!E105"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數（基準 1；只動成本一邊）（上界：只動成本一邊，售價不同步）",
-  "value": 393.487799410802,
+  "value": 403.737737847685,
   "source": "Sens!D106"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數（基準 1；只動成本一邊）（上界：只動成本一邊，售價不同步）",
-  "value": -0.00852096628772614,
+  "value": -0.00831345372267667,
   "source": "Sens!E106"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：token 價格是否同步傳導到每任務售價（0＝否；1＝是）",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D107"
  },
  {
@@ -1620,21 +1620,21 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：token 價格逐年變動（FY2028 起；待 AI供應鏈 登錄）",
-  "value": 399.499203807902,
+  "value": 409.754661070714,
   "source": "Sens!D108"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格逐年變動（FY2028 起；待 AI供應鏈 登錄）",
-  "value": 0.00662608892418914,
+  "value": 0.00646569930391627,
   "source": "Sens!E108"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 價格 2 倍並同步傳導到每任務售價",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D109"
  },
  {
@@ -1648,7 +1648,7 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動：token 價格 0.5 倍並同步傳導到每任務售價",
-  "value": 396.869511135817,
+  "value": 407.12233050178,
   "source": "Sens!D110"
  },
  {
@@ -1662,112 +1662,112 @@
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：同業 P／S＝資料庫最近一季中位（對照；2026-06-30，6 家；ps_peer_db）",
-  "value": 379.417054071043,
+  "value": 388.933466050879,
   "source": "Sens!D111"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P／S＝資料庫最近一季中位（對照；2026-06-30，6 家；ps_peer_db）",
-  "value": -0.0439753031539907,
+  "value": -0.0446766563467128,
   "source": "Sens!E111"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：相對倍數僅 PS 讀數（ps_only）",
-  "value": 399.158652871121,
+  "value": 409.518015101495,
   "source": "Sens!D112"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數僅 PS 讀數（ps_only）",
-  "value": 0.00576799595603328,
+  "value": 0.00588443428480678,
   "source": "Sens!E112"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：相對倍數僅 PSG 讀數（psg_only）",
-  "value": 394.603879042944,
+  "value": 404.751249747012,
   "source": "Sens!D113"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數僅 PSG 讀數（psg_only）",
-  "value": -0.00570875824244732,
+  "value": -0.00582400074160871,
   "source": "Sens!E113"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝現行相對值（Val 頁 Intuit 現行 P／S ÷ 同業中位；Comparable 不",
-  "value": 321.264732862139,
+  "value": 328.730564147779,
   "source": "Sens!D114"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝現行相對值（Val 頁 Intuit 現行 P／S ÷ 同業中位；Comparable 不",
-  "value": -0.190502863415487,
+  "value": -0.192550888224143,
   "source": "Sens!E114"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
-  "label": "敏感度：相對倍數＝1.00（Comparable 不加歷史溢價；Intuit 現行相對值約 0.72，歷史相",
-  "value": 370.619950592005,
+  "label": "敏感度：相對倍數＝1.00（Comparable 不加歷史溢價；Intuit 現行相對值約 0.75，歷史相",
+  "value": 379.651044222631,
   "source": "Sens!D115"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數＝1.00（Comparable 不加歷史溢價；Intuit 現行相對值約 0.72，歷史相",
-  "value": -0.0661415397435973,
+  "label": "敏感度相對基準：相對倍數＝1.00（Comparable 不加歷史溢價；Intuit 現行相對值約 0.75，歷史相",
+  "value": -0.0674767366488848,
   "source": "Sens!E115"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：營業費用與營收同比例成長（FY2028 起費用率持平；η＝1.0，G3 第 1 條下緣）",
-  "value": 385.178666485338,
+  "value": 395.419585639329,
   "source": "Sens!D116"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用與營收同比例成長（FY2028 起費用率持平；η＝1.0，G3 第 1 條下緣）",
-  "value": -0.0294576537689181,
+  "value": -0.0287450330912263,
   "source": "Sens!E116"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：債務口徑：擔保循環信貸 970 計入、營業租賃 789 不計",
-  "value": 396.723788560853,
+  "value": 406.975741931679,
   "source": "Sens!D117"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：債務口徑：擔保循環信貸 970 計入、營業租賃 789 不計",
-  "value": -0.000367180070211526,
+  "value": -0.000360060254911976,
   "source": "Sens!E117"
  },
  {
   "page": "Intuit",
   "fig": "圖1",
   "label": "敏感度：命題兩端偏空：代理取用費增量取低（40）且 TurboTax 風險基數取高（0.60）",
-  "value": 391.274895809803,
+  "value": 401.469570202992,
   "source": "Sens!D118"
  },
  {
   "page": "Intuit",
   "fig": "圖3",
   "label": "敏感度相對基準：命題兩端偏空：代理取用費增量取低（40）且 TurboTax 風險基數取高（0.60）",
-  "value": -0.0140968635005551,
+  "value": -0.0138846726776712,
   "source": "Sens!E118"
  },
  {
@@ -1788,7 +1788,7 @@
   "page": "Intuit",
   "fig": "圖7",
   "label": "AI 淨效果 FY2033 保守（C）",
-  "value": -4420.05304651641,
+  "value": -4420.0530465164,
   "source": "Seg!L100"
  },
  {
@@ -1872,28 +1872,28 @@
   "page": "Intuit",
   "fig": "表5",
   "label": "營業利益率 FY2033",
-  "value": 0.359867138471024,
+  "value": 0.359867138471023,
   "source": "PL!L13"
  },
  {
   "page": "Intuit",
   "fig": "表4",
   "label": "現價隱含 FY2033 營業利益率",
-  "value": 0.30736030551486,
+  "value": 0.308751331651728,
   "source": "RevDCF!B11"
  },
  {
   "page": "Intuit",
   "fig": "表4",
   "label": "現價隱含營收規模（相對基準）",
-  "value": 0.854954258861258,
+  "value": 0.858784681577017,
   "source": "RevDCF!B14"
  },
  {
   "page": "Intuit",
   "fig": "表4",
   "label": "加權目標價等於現價所需的費用彈性",
-  "value": 2.46561650696265,
+  "value": 2.557550279668616,
   "source": "Recon!C35"
  },
  {
@@ -1907,21 +1907,21 @@
   "page": "Intuit",
   "fig": "表4",
   "label": "加權目標價等於現價所需的相對倍數",
-  "value": 0.52221675953382,
+  "value": 0.5051610947639325,
   "source": "Recon!C32"
  },
  {
   "page": "Intuit",
   "fig": "表4",
   "label": "維持買進所需的相對倍數",
-  "value": 0.879499665390922,
+  "value": 0.8480786859999638,
   "source": "Recon!C33"
  },
  {
   "page": "Intuit",
   "fig": "表4",
   "label": "TurboTax 反解",
-  "value": "區間內無解（-0.50 時目標價差 59.50）",
+  "value": "區間內無解（-0.50 時目標價差 67.41）",
   "source": "Recon!C34"
  },
  {
@@ -2208,49 +2208,49 @@
   "page": "Intuit",
   "fig": "圖1b",
   "label": "現金流價值（評價日每股） 樂觀（A）",
-  "value": 358.50160635129,
+  "value": 358.508826469801,
   "source": "Val!C43"
  },
  {
   "page": "Intuit",
   "fig": "圖1b",
   "label": "現金流價值（評價日每股） 基準（B）",
-  "value": 325.556830847409,
+  "value": 325.530926219308,
   "source": "Val!D43"
  },
  {
   "page": "Intuit",
   "fig": "圖1b",
   "label": "現金流價值（評價日每股） 保守（C）",
-  "value": 289.296335220685,
+  "value": 289.233698299497,
   "source": "Val!E43"
  },
  {
   "page": "Intuit",
   "fig": "圖1b",
   "label": "企業價值 樂觀（A）",
-  "value": 100097.577095515,
+  "value": 100099.570938462,
   "source": "Val!C41"
  },
  {
   "page": "Intuit",
   "fig": "圖1b",
   "label": "企業價值 基準（B）",
-  "value": 90999.8443953427,
+  "value": 90992.6908063881,
   "source": "Val!D41"
  },
  {
   "page": "Intuit",
   "fig": "圖1b",
   "label": "企業價值 保守（C）",
-  "value": 80986.4722675274,
+  "value": 80969.1750191043,
   "source": "Val!E41"
  },
  {
   "page": "Intuit",
   "fig": "圖1b",
   "label": "現價隱含的企業價值",
-  "value": 77800.70452151,
+  "value": 78143.129,
   "source": "RevDCF!B13"
  },
  {
@@ -2271,28 +2271,28 @@
   "page": "Intuit",
   "fig": "橫幅",
   "label": "上檔歸因：現金流折現",
-  "value": 0.134591558277154,
+  "value": 0.131718299327318,
   "source": "Val!B90"
  },
  {
   "page": "Intuit",
   "fig": "橫幅",
   "label": "上檔歸因：同業倍數回到同業中位",
-  "value": 0.199725612117553,
+  "value": 0.229038131578171,
   "source": "Val!B91"
  },
  {
   "page": "Intuit",
   "fig": "橫幅",
   "label": "上檔歸因：歷史相對倍數",
-  "value": 0.0945044628411815,
+  "value": 0.0984633916815365,
   "source": "Val!B92"
  },
  {
   "page": "Intuit",
   "fig": "橫幅",
   "label": "維持買進所需的相對倍數（最新收盤）",
-  "value": 0.8794996653909231,
+  "value": 0.8480786859999606,
   "source": "本頁計算：加權目標價對相對倍數線性：由 Val!B76、B10、B73 與 Recon!B32 內插到最新收盤 × 1.25"
  },
  {
@@ -2341,7 +2341,7 @@
   "page": "Intuit",
   "fig": "表3",
   "label": "隱含重估",
-  "value": 0.521410195255473,
+  "value": 0.514107887528686,
   "source": "Val!B75"
  },
  {
@@ -2810,7 +2810,7 @@
   "page": "Intuit",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 8891.1990616446,
+  "value": 8891.19906164459,
   "source": "PL!H12"
  },
  {
@@ -2978,7 +2978,7 @@
   "page": "Intuit",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 8801.1990616446,
+  "value": 8801.19906164459,
   "source": "PL!H15"
  },
  {
@@ -3244,7 +3244,7 @@
   "page": "Intuit",
   "fig": "圖6",
   "label": "線上服務（不含 Mailchimp） FY2028",
-  "value": 4886.39646358999,
+  "value": 4886.39646358998,
   "source": "PL!G29"
  },
  {
@@ -3993,7 +3993,7 @@
   "page": "Intuit",
   "fig": "圖8",
   "label": "Credit Karma B FY2033",
-  "value": 3596.43897482271,
+  "value": 3596.4389748227,
   "source": "Seg!L61"
  },
  {

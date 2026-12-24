@@ -1,4 +1,4 @@
-# AutoStore（AUTO.OL）個股模型 v0.1 — AI實體應用 Project（線 5 倉儲物流自動化：立方格 AS/RS）
+# AutoStore（AUTO.OL）個股模型 v0.2 — AI實體應用 Project（線 5 倉儲物流自動化：立方格 AS/RS）
 # 用法：python3 physical_ai/autostore/build_autostore.py → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json
 # 會計年度＝曆年（12 月決算，IFRS）。金額：百萬美元（US$M，公司以美元報告）；股數：百萬股；股價與每股目標價：挪威克朗（NOK）；EPS 另列 NOK。
 # 結構：README、In、Hist、Q、PL（三情境：AS/RS 市場 × 份額 → 營收 → 標準損益表 → 現金流）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
@@ -10,8 +10,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261124"
+VER = "v0.2"
+DATE = "20261224"
 NAME = f"{DATE}_AutoStore個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -104,9 +104,24 @@ PEERS = [("pe_daif", "Daifuku 大福 6383.T（物料搬運系統）", "=13.85*41
 for k, lab, v, note in PEERS:
     inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, v, None, "Derived", f"{SAS}：{note}（{YCL}）；與 {SYMX} 同一取值",
         "原值 Interested-party（賣方共識 EPS）；P/E 為股權口徑不受租賃處理影響；會計口徑：KION、Geek+ IFRS、Daifuku 日本基準", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（3 家；進 Comparable）", "x", 7.09, "=MEDIAN(pe_daif,pe_kion,pe_geek)", 33.0, "Derived",
-    "3 家中位數；少於約 8 家，不做迴歸（第 10 節第 7 條）。未納入：Symbotic（收盤檔有價，但無前瞻 EPS 可換算）、Ocado（虧損）、Kardex（收盤檔無報價，報價日未取得）", "低＝KION 7.09、高＝極智嘉約 33.0（同業最低與最高；Analogy，家數少、離散大）")
+inp("pe_med", "同業前瞻 P/E 中位數（13 家：倉儲 4、自動化與傳動 6、視覺與量測 3；進 Comparable）", "x", 14.8, "=MEDIAN(pe_daif,pe_kion,pe_geek,pe_fanuc,pe_yask,pe_nab,pe_smc,pe_kyn,pe_rrx,pe_cgnx,pe_omron,pe_hexa,pe_kdx)", 31.6, "Derived",
+    "13 家中位數。v0.1 只用倉儲三家，中位數等於大福一家；大福是毛利率約兩成多的系統整合商，AutoStore 是毛利率約 72% 的設備與軟體商，兩者不同類（本專案 KION 模型也因此不拿 AutoStore 當大福的同業）", "低＝大福一家（v0.1 的中位數，2026-12-23 收盤 14.8 倍）；高＝AutoStore 自己現行的倍數（2026-12-23 收盤 31.6 倍，等於市場現在願意給的）。未納入：Symbotic（無前瞻 EPS 可換算）、Ocado（虧損）")
 inp("pe_self", "AutoStore 現行前瞻 P/E（換算至 2026-11-20）", "x", None, "=26.20*14.79/14.68", None, "Derived", SAS + "：2026-10-22 頁面 26.20 倍、收盤 14.68 挪威克朗 → 2026-11-20 收盤 14.79（physical_ai/symbotic 取值）", "只作對照，不進模型", DV)
+
+sec("F. 自動化產品商前瞻 P/E（v0.2 新增；毛利率與商業模式比倉儲系統整合商接近 AutoStore；Derived）")
+for k, lab, f, note in (("pe_fanuc", "Fanuc 6954（機器人、數控）", "5047/238.63", "2026-11-20 收盤 5,047 → 前瞻 EPS 238.63"),
+              ("pe_yask", "安川電機 6506（伺服、機器人）", "3180/202.885", "2026-11-20 收盤 3,180 → 前瞻 EPS 202.89"),
+              ("pe_nab", "Nabtesco 6268（精密減速機）", "3105/225.489", "2026-11-20 收盤 3,105 → 前瞻 EPS 225.49"),
+              ("pe_smc", "SMC 6273（氣動元件）", "55300/3789.21", "2026-11-20 收盤 55,300 ÷ 公司 FY2026 指引 EPS 3,789.21"),
+              ("pe_kyn", "Keyence 6861（感測、視覺）", "14025/490.385", "2026-11-20 收盤 14,025 → 共識 EPS 490.39"),
+              ("pe_rrx", "Regal Rexnord RRX（工業動力傳動、馬達）", "152.35/12.39", "2026-11-20 收盤 152.35 ÷ 未來 12 個月 EPS 預期 12.39（非 GAAP）")):
+    inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, "=" + f, None, "Derived", "physical_ai/novanta In 頁同業列（同一分母、同一收盤）：" + note, "賣方共識或公司指引 EPS；會計口徑：日本公司 IFRS 或日本基準，美國公司 GAAP 或調整後，未統一", DV)
+for k, lab, v, note in (("pe_cgnx", "Cognex CGNX（機器視覺）", 31.3, "2026-10-30 頁面值 31.30"),
+              ("pe_omron", "Omron 6645（感測、控制）", 26.57, "2026-09-18 頁面值 26.57"),
+              ("pe_hexa", "Hexagon HEXA-B（量測）", 27.28, "2026-11-13 頁面值 27.28")):
+    inp(k, f"前瞻 P/E：{lab}（頁面值，未隨收盤換價）", "x", None, v, None, "Interested-party", "physical_ai/novanta In 頁同業列（同一分母、同一收盤）：" + note + "；收盤檔沒有這一檔，不能換價", "頁面日期不同是限制", DV)
+inp("pe_kdx", "前瞻 P/E：Kardex KARN（自動倉儲設備與整合；頁面值，未隨收盤換價）", "x", None, "=240.5/12.67", None, "Interested-party", "finanzen.net Kardex 預估頁（2 位分析師，2026-12-22 讀取）https://www.finanzen.net/schaetzungen/kardex ：240.50 歐元 ÷ 2027 年每股盈餘共識 12.67 歐元＝19.0 倍（頁面自列 18.75 倍；2028 年 14.90 歐元）", "自動倉儲設備與整合商，也是 AutoStore 的整合夥伴；只有 2 位分析師，收盤檔沒有這一檔，不隨收盤換價", DV)
+
 
 
 def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
@@ -439,7 +454,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"AutoStore（AUTO.OL）個股模型 {VER}｜build_id {bid}"
-    RD["A2"] = '="資料截止日 2026-11-20（第 3 季公告 2026-11-05）；成品日 2026-11-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 挪威克朗）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
+    RD["A2"] = '="資料截止日 2026-11-20（第 3 季公告 2026-11-05）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.00")&" 挪威克朗）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：AutoStore 是立方格 AS/RS 的核心設備與軟體供應商，毛利率 70% 以上、資本支出輕；股價由倉儲自動化資本支出循環（市場規模）與其市場份額，加上高折現率（高 β）下的現金流決定"
     RD["A4"] = (f'="在線 5 AS/RS 市場基準成長、份額持平、毛利率 "&TEXT(gm_B,"0%")&"、同業前瞻 P/E 中位數 "&TEXT(pe_med,"0.0")&" 倍的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0.00")&" 挪威克朗（DCF "&TEXT(Val!B{r_dcft},"#,##0.00")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬美元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 挪威克朗。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
@@ -506,7 +521,7 @@ CASES = [("g_anc", "FY2026 實績相對公司指引"), ("gm26", "FY2026 毛利�
          ("tax_w", "有效稅率"), ("fc_da", "折舊 ÷ 營收"), ("fc_cx", "資本支出 ÷ 營收"), ("fc_wc", "營運資金 ÷ 營收增量"), ("nd_v", "淨負債"),
          ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"), ("pe_med", "同業前瞻 P/E 中位數")]
 BETA_B = statistics.median([0.67 * 1.98 + 0.33, 0.67 * 1.03 + 0.33, 0.67 * 2.05 + 0.33])
-FXD = {"pe_med": statistics.median([21.33 * 4129 / 5429, 9.85 * 29.2 / 40.58, 56.32 * 5.405 / 9.22])}
+FXD = {}   # 同業中位數讀重算後的值（換價後），在 main() 填入
 
 
 def solve_batch(key, lo, hi, targets, px0):
@@ -527,8 +542,15 @@ def solve_batch(key, lo, hi, targets, px0):
     return out
 
 
+def base_pe():
+    """基準的同業中位數：建一本、重算、讀 In 頁（換價後的值，不用寫死的舊讀數）。"""
+    d = tempfile.mkdtemp(prefix="aspe_"); p = os.path.join(d, "p.xlsx"); build(p, {})
+    I = openpyxl.load_workbook(recalc_many([p], os.path.join(d, "o"))[0], data_only=True)["In"]
+    v = next(I.cell(r, 5).value for r in range(4, I.max_row + 1) if I.cell(r, 1).value == "pe_med"); shutil.rmtree(d, ignore_errors=True); return v
+
+
 def main():
-    px0 = in_val("px", "base")
+    px0 = in_val("px", "base"); FXD["pe_med"] = base_pe()
     jobs = [("base", {})]; meta = []
     for k, drv in CASES:
         for side in ("lo", "hi"):
@@ -544,7 +566,7 @@ def main():
     res = run_cases(jobs)
     base = res["base"]; print("基準", base)
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
-    up_ = base["alt_tp"] / px0 - 1
+    up_ = base["alt_tp"] / (base["tp"] / (1 + base["up"])) - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
     for c in cases: print(c["key"], c["drv"], round(c["tp"], 2), c["rt"])
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -605,8 +627,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 ## 未完成與限制（先讀）
 - **未建分部**：公司為單一報告分部；可取得的公告摘要沒有系統與軟體服務、地區的營收金額，營收只用「線 5 AS/RS 市場 × AutoStore 份額」推導。
-- **未取得**：FY2025 全年與 9M'26 的完整損益、現金流量表與資本支出金額（資本支出由公司「現金流轉換率」反推，Derived）；Q3'26 淨負債 48 百萬美元只有二手財報會議摘要；賣方共識目標價與共識 EPS；股權激勵金額；Kardex 同業報價（收盤檔無）。
-- 同業前瞻 P/E 只有 3 家（Daifuku、KION、極智嘉；報價一律換算到 2026-11-20 收盤），家數少、離散大（7.1–33 倍）；不做迴歸。
+- **未取得**：FY2025 全年與 9M'26 的完整損益、現金流量表與資本支出金額（資本支出由公司「現金流轉換率」反推，Derived）；Q3'26 淨負債 48 百萬美元只有二手財報會議摘要；賣方共識目標價與共識 EPS；股權激勵金額。
+- 同業前瞻 P/E 共 13 家：倉儲 4 家（大福、KION、極智嘉、Kardex）、自動化與傳動 6 家、視覺與量測 3 家；Kardex 是 12 月 22 日、視覺與量測 3 家是 9–11 月的頁面值，不能隨收盤換價。沒有一家是真正的立方格倉儲同業，離散大（{inv('pe_kion'):.1f}–{inv('pe_geek'):.1f} 倍）。v0.1 只用大福、KION、極智嘉三家時中位數就是大福一家，評等會回到強力放空。
 - 2026-11-16 至 20 全球 AI 與半導體股大跌，收盤檔的下跌不是資料錯誤。
 
 ## 命題
@@ -618,15 +640,15 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 
 {RD['A8'].value}
 
-**讀法：** 估值偏低主要來自兩件事：(1) 折現率高：β 取 Blume 調整後 {inv('beta'):.2f}（AutoStore、KION 5 年 β 約 2）加美國 10 年期公債 5.10%，ke 約 {g(f"B{VR['wk']}").split('／')[1]}，WACC {g(f"B{VR['wk']}").split('／')[0]}；(2) Comparable 的同業中位數只有 {inv('pe_med'):.1f} 倍，低於 AutoStore 現行 {inv('pe_self'):.1f} 倍。現價為模型情境 B FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍。結論主要建立在 Derived 的市場規模（線 5）、Assumed 的份額與毛利率、以及 Analogy 的高 β 與少數同業倍數上。
+**讀法：** 估值偏低主要來自兩件事：(1) 折現率高：β 取 Blume 調整後 {inv('beta'):.2f}（AutoStore、KION 5 年 β 約 2）加美國 10 年期公債 5.10%，ke 約 {g(f"B{VR['wk']}").split('／')[1]}，WACC {g(f"B{VR['wk']}").split('／')[0]}；(2) Comparable 的同業中位數 {inv('pe_med'):.1f} 倍，低於 AutoStore 現行 {inv('pe_self'):.1f} 倍。現價為模型情境 B FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍。結論主要建立在 Derived 的市場規模（線 5）、Assumed 的份額與毛利率、以及 Analogy 的高 β 與同業倍數上。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；每股為挪威克朗）
 | 情境 | DCF（推到 12 個月後） | Comparable（P/E × FY2028 EPS） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，US$M） |
 |---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{f2(tp)} 挪威克朗**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {inv('px'):.2f}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 3 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2028 EPS）。相對倍數係數 1.00（未調整）。
+- 加權目標價 **{f2(tp)} 挪威克朗**（DCF {f2(dcf)}、Comparable {f2(cmp_)}），現價 {inv('px'):.2f}（{str(inv('px_date'))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
+- 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（同業 13 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 各情境 FY2028 EPS；目標價在 2027 年 12 月、倍數看之後 12 個月，所以乘 FY2028）。相對倍數係數 1.00（未調整）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍；AutoStore 現行前瞻 P/E {inv('pe_self'):.1f} 倍 ＝ 同業中位數的 {g(f"B{VR['pe2']}"):.2f} 倍。
 
 ## 營收與標準損益（情境 B，US$M；FY2023–25 實績、FY2026 公司指引、FY2027 起模型）
@@ -672,7 +694,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-24）：初版；現價 {inv('px'):.2f}（2026-11-20 收盤）；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.2（2026-12-24）：同業由倉儲 3 家擴為 13 家（加入 Kardex、自動化與傳動 6 家、視覺與量測 3 家），中位數 14.8 → {inv('pe_med'):.1f} 倍，理由是 v0.1 的中位數等於大福一家、而大福與 AutoStore 不同類；現價 {inv('px'):.2f}；加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.1（2026-11-24）：初版；同一收盤價（2026-12-23，17.72）下加權目標價 7.47、上檔 -57.9%、強力放空。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 

@@ -42,7 +42,7 @@ YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 FC = "FGHIJKL"      # FY2026–FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VT = dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：FY2028 調整後淨利 × 同業前瞻 P/E 中位數 ÷ 股數", ca="Comparable（相對倍數調整後，進加權）",
+VT = dict(dcfr="DCF 情境價值推到 12 個月後", cu="Comparable（未調整）：FY2028 淨利 × 同業前瞻 P/E 中位數 ÷ 股數（口徑見 cmp_sbc）", ca="Comparable（相對倍數調整後，進加權）",
           tps="各情境目標價（w_dcf × DCF ＋ (1 − w_dcf) × Comparable）", tp="加權目標價（美元）", dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（情境加權，進加權）",
           px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）", gate="收支關卡：FY2026–FY2030 自由現金流扣股利合計（US$M；情境 A／B／C）", gj="入不敷出判定",
           rec="投資建議", dist="距最近級距邊界（百分點）", bnd="翻轉目標價：升一級／降一級", a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻",
@@ -117,13 +117,13 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
         ["承重變數：EyeQ 出貨相對車產的年變化（情境 B ", iv("pen_B", "sp1"), "）、基礎 ADAS 單價年變化（", iv("asp_B", "sp1"), "）、Surround ADAS 出貨（FY2032 情境 B ", iv("srd_B", "n1"),
-         " 百萬套）、股票報酬占營收（", iv("sbc_r", "p1"), "）、同業前瞻本益比中位數（", iv("pe_med", "n2"), " 倍）。"]]},
+         " 百萬套）、股票報酬占營收（", iv("sbc_r", "p1"), "）、同業前瞻本益比中位數（扣股票報酬；", iv("pe_med_x", "n2"), " 倍）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A4", " ", "@README!A5"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 美元（DCF ", vv("dcf", "B", "n2"), "、Comparable ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 美元上檔 ", vv("up", "B", "sp1"),
          "，估值評等", vv("rt"), "、投資建議", vv("rec"), "。"],
-        ["兩種讀法：現行企業價值約為調整後營業利益的 ", vv("ev", "B", "n1"), " 倍，但約為扣除股票報酬後營業利益的 ", vv("ev2", "B", "n0"), " 倍。DCF 扣股票報酬，Comparable 用同業調整後本益比，兩法差距就是爭議所在。"],
+        ["兩種讀法：現行企業價值約為調整後營業利益的 ", vv("ev", "B", "n1"), " 倍，但約為扣除股票報酬後營業利益的 ", vv("ev2", "B", "n0"), " 倍。兩種方法都把股票報酬當成本（本公司與同業同口徑）；若都不扣，目標價會高很多，這是爭議所在。"],
         ["營收結構：FY2026 合併營收 ", f"@PL!F{B['rev']}|n0", " 百萬美元，基礎 ADAS ", f"@PL!F{B['base']}|n0", "；情境 B 到 FY2032，Surround ADAS ", f"@PL!L{B['srd']}|n0",
          "、SuperVision 與 Chauffeur ", f"@PL!L{B['sv']}|n0", "、Drive ", f"@PL!L{B['drv']}|n0", "，基礎 ADAS 降到 ", f"@PL!L{B['base']}|n0", "。"],
         ["利潤來源：FY2026 調整後營業利益 ", f"@PL!F{B['aoi']}|n0", " 百萬美元中，以色列研發補助約 ", f"@PL!F{B['inc']}|n0", "；股票報酬 ", f"@PL!F{B['sbc']}|n0", "。"],
@@ -155,7 +155,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "上檔三段歸因與現行倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe2", "n2"), ("ev", "n1"), ("ev2", "n0"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：同業前瞻 P/E 與中位數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_qcom", "pe_hsai", "pe_amba", "pe_denso", "pe_med", "pe_self")]},
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_qcom", "pe_hsai", "pe_amba", "pe_denso", "pe_med", "sb_qcom", "sb_hsai", "pe_med_x", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("cmp_sbc", "n0"), ("t_tgt", "n2"))]}]}
 
@@ -220,7 +220,7 @@ drivers = {"id": "drivers", "title": "驅動因子：出貨 × 單價 → Mobile
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
               (("opex_g", "p1"), ("inc_k", "n2"), ("sbc_r", "p1"), ("fin_y", "p1"), ("tax_w", "p1"), ("da_r", "p1"), ("cx_r", "p1"), ("wc_r", "p1"), ("recv_k", "n2"),
-               ("crp", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("cmp_sbc", "n0"))]},
+               ("crp", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("cmp_sbc", "n0"), ("pe_med_x", "n2"), ("sb_qcom", "p1"), ("sb_hsai", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：前三季實績、公司指引與校準值（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n1"), f"@In!G{inr(k)}|tag"] for k in ("n9_rev", "n9_agp", "n9_aoi", "n9_inc", "n9_fin", "n9_tax", "n9_ani", "n9_mbly", "n9_oth", "n9_sys", "n9_u", "q3_asp",
                                                                     "n9_sbc", "n9_am", "n9_amc", "int_bal", "g26_rev", "g26_aoi", "g26_inc", "g26_sbc", "g26_am", "g26_oth", "q4_oth", "q4_rev", "q4_mo",
