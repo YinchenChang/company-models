@@ -156,7 +156,7 @@
    "cell": "C28",
    "kind": "scale",
    "symbol": "3443.TW",
-   "anchor": 66.44,
+   "anchor": 38.010716206361586,
    "anchor_close": 5400.0
   },
   {
@@ -164,7 +164,7 @@
    "cell": "C29",
    "kind": "scale",
    "symbol": "3035.TW",
-   "anchor": 32.86,
+   "anchor": 32.855939342881214,
    "anchor_close": 156.0
   },
   {
@@ -172,7 +172,7 @@
    "cell": "C30",
    "kind": "scale",
    "symbol": "2454.TW",
-   "anchor": 22.23,
+   "anchor": 21.912238541207437,
    "anchor_close": 3350.0
   },
   {
@@ -180,7 +180,7 @@
    "cell": "C31",
    "kind": "scale",
    "symbol": "AVGO",
-   "anchor": 14.26,
+   "anchor": 14.260016770427834,
    "anchor_close": 304.410004
   },
   {
@@ -188,8 +188,15 @@
    "cell": "C32",
    "kind": "scale",
    "symbol": "MRVL",
-   "anchor": 14.89,
+   "anchor": 14.8936687291418,
    "anchor_close": 122.279999
+  },
+  {
+   "sheet": "Val",
+   "cell": "F36",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "3661.TW"
   }
  ]
 }
