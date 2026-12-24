@@ -1,4 +1,5 @@
 # TRI USD millions; FY Dec; source https://stockanalysis.com/stocks/tri/financials/ratios/?p=quarterly ; fetched 2026-11-29 ; note: 2022-03-31/06-30/09-30 PS set to '-' because implied TTM revenue (market cap / PS) is 4.7-4.9B vs about 6.5B reported (data vendor basis change), Dec 2021 PS missing at source; Sep-2026 quarter-end row not shown by source (only a 'Current' 2026-10-19 snapshot, excluded)
+# 2026-12-24 更正：缺值四季以市值 ÷ 公司 2021–2022 年單季營收合計補上（1,580、1,532、1,526、1,710、1,674、1,614、1,574；與年報 6,348 相符；Derived）：2022-09-30 -→7.60；2022-06-30 -→7.76；2022-03-31 -→8.21；2021-12-31 -→9.17
 2026-06-30,35582,4.54
 2026-03-31,39925,5.21
 2025-12-31,59005,7.89
@@ -14,8 +15,8 @@
 2023-06-30,59115,8.79
 2023-03-31,61612,9.21
 2022-12-31,54882,8.28
-2022-09-30,49937,-
-2022-06-30,50607,-
-2022-03-31,52868,-
-2021-12-31,58230,-
+2022-09-30,49937,7.60
+2022-06-30,50607,7.76
+2022-03-31,52868,8.21
+2021-12-31,58230,9.17
 2021-09-30,54923,8.78

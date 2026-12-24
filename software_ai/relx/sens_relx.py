@@ -27,10 +27,12 @@ COMBO = [("ptok,pu", "高", {"ptok": "F", "pu_risk": "F", "pu_stm": "F", "pu_leg
          ("ps_peer", "資料庫", {"ps_peer": ("in", "ps_peer_db")}, "同業 P／S＝資料庫最近一季中位（對照）"),
          ("ps_peer", "只用 TRI、WKL、FDS", {"ps_peer": ("in", "ps_peer_sub")}, "同業 P／S＝只用 TRI、WKL、FDS 三家中位（換組後 rel_mult 未重算，只作方向）"),
          ("cm_adj", "1.00", {"cm_adj": ("in", "rel_one")}, "相對倍數＝1.00（對照；舊版預設值，非量測值）"),
-         ("rf", "US", {"rf": ("in", "rf_us")}, "rf＝美國 10 年期 5.08%（現金流為英鎊而折現率取美元利率：幣別錯配案）"),
+         ("rf", "US", {"rf": ("in", "rf_us")}, "rf＝美國 10 年期（現金流為英鎊而折現率取美元利率：幣別錯配案）"),
          ("sh_out", "稀釋", {"sh_out": ("in", "sh_dil")}, "評價股數改用 H1 2026 加權稀釋股數 1,794.1M（DCF 規格 3a 並列；差距來自買回）"),
          ("beta_raw", "LSE", {"beta_raw": ("in", "beta_lse")}, "β 改用倫敦普通股 5 年 β 0.28（基準未載明；ADR 與倫敦 β 同量級，不能代表幣別錯配的影響）"),
-         ("sh_out,cash", "買回", {"sh_out": ("in", "sh_pb"), "cash": ("in", "cash_pb")}, "2026-07-01 起買回 £500M：流通股數 −17.5M 且現金 −500（Assumed；股數與現金同步調整）")]
+         ("sh_out,bb_h2", "舊口徑", {"sh_out": ("in", "sh_0630"), "bb_h2": ("val", 0.0)}, "股數與買回同取 2026-06-30 口徑：1,749.8M 且不扣下半年買回（v0.1 的股數）"),
+         ("usd_rev,usd_debt", "舊口徑", {"usd_rev": ("val", 0.0), "usd_debt": ("val", 0.0)}, "營收與淨債務同時不做匯率換算（v0.1 的口徑：營收用約 1.345、目標價用現匯）"),
+         ("ronic_sp", "ROIC", {"ronic_sp": ("in", "ronic_alt")}, "RONIC 改用公司揭露的投入資本報酬率 15.4%（對照；基準為 RONIC＝WACC）")]
 WD = tempfile.mkdtemp(prefix="relxsens_")  # 外部稽核優化 W3-9（2026-11-23）：寫死的容器路徑改為系統暫存資料夾（換機器也能跑）
 
 
@@ -50,7 +52,7 @@ def run(i):
         d = os.path.join(WD, f"c{i}"); os.makedirs(d)
         wb = openpyxl.load_workbook(RAW)
         for kk, col in cmap.items():
-            wb["In"].cell(IR[kk], 5).value = wb["In"].cell(IR[col[1]], 5).value if isinstance(col, tuple) else wb["In"].cell(IR[kk], 4 if col == "D" else 6).value
+            wb["In"].cell(IR[kk], 5).value = (col[1] if col[0] == "val" else wb["In"].cell(IR[col[1]], 5).value) if isinstance(col, tuple) else wb["In"].cell(IR[kk], 4 if col == "D" else 6).value
         p = os.path.join(d, "case.xlsx"); wb.save(p)
         tp, dcf, rec = recalc(p, os.path.join(WD, f"lo{i % JOBS}"))
         return {"key": k, "side": side, "label": lab, "setting": lab, "tp": tp, "dcf": dcf, "rec": rec}

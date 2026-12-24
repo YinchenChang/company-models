@@ -1,5 +1,5 @@
 #!/bin/bash
-# Salesforce 個股模型 v0.5：影響拆解（整本重算）→ 建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# Salesforce 個股模型 v0.6（檔名 make_v05.sh 不變，方便每週換價）：影響拆解（整本重算）→ 建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/salesforce/make_v05.sh            # 沿用已提交的敏感度與反解
 #   SENS=1 bash software_ai/salesforce/make_v05.sh     # 改了輸入或公式後重跑敏感度與反解
 # 影響拆解（data/impact_v04.json）每次都重跑（約 8 次整本重算），README 頁與資料夾 README.md 的拆解表由它產生；
@@ -8,8 +8,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" software_ai/salesforce/dist
 export LO_PROFILE="${LO_PROFILE:-$WD/lo}"   # LibreOffice 設定檔路徑（多代理同時建置時各用各的）
-S=software_ai/salesforce/data/sens_v05_20261222.json; K=software_ai/salesforce/data/kreq_v05.json; IMP=software_ai/salesforce/data/impact_v04.json
-OUT=software_ai/salesforce/dist/20261222_Salesforce個股模型_v0.5.xlsx
+S=software_ai/salesforce/data/sens_v06_20261224.json; K=software_ai/salesforce/data/kreq_v06.json; IMP=software_ai/salesforce/data/impact_v04.json
+OUT=software_ai/salesforce/dist/20261224_Salesforce個股模型_v0.6.xlsx
 V03=software_ai/salesforce/dist/_待刪除/20261203_Salesforce個股模型_v0.3.xlsx
 # v0.5 起預設不重跑（IMPACT=1 才跑；輸入已改用 Q3 10-Q，不能再重現 v0.3）：影響拆解是 v0.4 建置當時（2026-12-02 市場輸入）的紀錄，沿用已提交的 json
 [ "${IMPACT:-0}" = 0 ] || python3 software_ai/salesforce/impact_v04.py "$WD/impact" "$IMP" "$V03"

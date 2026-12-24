@@ -10,7 +10,7 @@ opt_dil,"=MAX(0,opt_n*(1-opt_k/px))",百萬股,Derived,,,庫藏股法（opt_n、
 sh_wd,397.6,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28） 損益表：Diluted weighted average shares 397.6,,對照：最近一期稀釋加權股數（Q1 FY2027，三個月；GAAP）,,source
 sh_alt,0,0／1,Assumed,0,1,DCF 標準規格 3a：差距超過 1% 時放一個 Sens 案,,股數口徑切換（0＝流通股＋RSU＋選擇權庫藏股法；1＝最近一期稀釋加權股數；只用於敏感度）,,
 cash_0,3522.2,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 附註（Corporate investments and funds held for clients）：現金 3,277.0＋短期有價證券 50.0＋長期有價證券 195.2＝3,522.2；受限現金 22.2 排除",,公司自有現金與投資（Corporate investments；2026-09-30；不含受限現金）,,source
-acq_cash,0.0,US$M,Assumed,0.0,1000.0,https://www.sec.gov/Archives/edgar/data/8670/000095014226003130/eh260857214_ex9901.htm（8-K 附件 99.1，2026-11-19：宣布收購 ZenBusiness，金額未揭露）；Futurum 等報導亦未見金額（未找到）,,評價日後併購現金：ZenBusiness（金額未揭露）,,source
+acq_cash,0.0,US$M,Assumed,0.0,1000.0,https://www.sec.gov/Archives/edgar/data/8670/000095014226003130/eh260857214_ex9901.htm（8-K 附件 99.1，2026-11-19：完成收購 ZenBusiness，金額未揭露）；Futurum 等報導亦未見金額（未找到）,,評價日後併購現金：ZenBusiness（金額未揭露）,,source
 strat_inv,0.0,US$M,Assumed,0.0,300.0,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）：未見策略性投資單列（未找到）,,策略性投資（ADP Ventures 等）帳面值,,source
 debt_0,5213.5,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 債務附註：五檔各 10 億美元票券（1.70% 2028、1.25% 2030、4.75% 2032、4.45% 2034、5.00% 2036）＋其他 15.2；帳面長期債務 4,965.3（含折價與發行成本）；商業本票 0；附買回義務 198.3（擔保品＝長期有價證券 195.2＋現金 3.1，已計入現金與投資，故義務同列債務）",,債務本金（2026-09-30；含附買回義務）,,source
 kd_pre,0.0343,%,Derived,0.03,0.04,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027） 債務附註：(1.70＋1.25＋4.75＋4.45＋5.00)÷5＝3.43%,,稅前債務成本（五檔票面本金加權平均）,,source
@@ -18,6 +18,7 @@ sh_eps0,395.0,百萬股,Assumed,393.0,397.0,https://www.sec.gov/Archives/edgar/d
 bb_s,1500,US$M,Assumed,0,2500,"https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）：Q1 回購 758.8（2.9 百萬股）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm（10-K FY2026）：FY2026 回購 2,083.3；授權 60 億（2026-01），2026-06-30 餘額 4,864",,Q2–Q4 FY2027 回購金額,,source
 dps_q2,1.7,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）：2026-08 宣告每股 1.70,,已宣告股利（2026-10-01 發放；每股）,,source
 dps_new,1.9,US$,Verified,,,https://s205.q4cdn.com/887941133/files/doc_news/ADP-Increases-Cash-Dividend-Marks-52nd-Consecutive-Year-of-Dividend-Increases-2026.pdf（ADP 股利新聞稿，2026-11-11）：quarterly dividend $1.90（前為 1.70），連續第 52 年調升,,新股利（2026-11-11 宣告，+12%，2027-01-01 起發放；每股每季）,,source
+div_int,=dps_q2+4*dps_new,US$,Derived,,,dps_q2（2026-10-01）＋dps_new × 4（2027-01、2027-04、2027-07、2027-10）,,評價日到目標時點之間會發放的股利（每股）,,
 beta_sa,0.75,x,Verified,,,https://stockanalysis.com/stocks/adp/statistics/（頁面 2026-12-05；Beta (5Y) 0.75）,,原始 β：StockAnalysis（5 年）,,source
 blume_a,0.67,x,Assumed,0.5,0.8,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
 beta,=blume_a*beta_sa+1-blume_a,x,Derived,0.53,1.13,StockAnalysis β 的 Blume 調整；低／高＝基準 ∓ 0.3（Analogy）,,β（Blume 調整；單一來源）,,
@@ -39,13 +40,15 @@ ps_peer,"=MEDIAN(psp_payx,psp_payc,psp_wday,psp_intu)",x,Derived,,,software_ai/d
 rel_ps_now,=adp_ps_now/ps_peer,x,Derived,,,adp_ps_now ÷ ps_peer,,ADP 現行 P/S 相對值（現價日 ADP ÷ 同業中位）,,
 pfg_payx,0.0541,%,Derived,,,https://stockanalysis.com/stocks/payx/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Paychex FY2027E（2027-05 止）,,source
 pfg_payc,0.0746,%,Derived,,,https://stockanalysis.com/stocks/payc/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Paycom 2027E（曆年）,,source
-pfg_wday,0.1167,%,Derived,,,https://stockanalysis.com/stocks/wday/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Workday FY2027E（2027-01 止）,,source
+pfg_wday,0.1044,%,Derived,,,https://stockanalysis.com/stocks/wday/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Workday FY2028E（2028-01 止）,,source
 pfg_intu,0.0796,%,Derived,,,https://stockanalysis.com/stocks/intu/forecast/（2026-12-21 擷取；營收預估年增）,,同業前瞻營收年增：Intuit FY2027E（2027-07 止）,,source
 rm_pg,"=MEDIAN(pfg_payx,pfg_payc,pfg_wday,pfg_intu)",%,Derived,,,pfg_* 四列中位,,同業中位前瞻營收年增（四家中位）,,
 cg_27,0.0609,%,Interested-party,,,https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）：FY2027 revenue 23.28B（+6.09%）,,ADP 賣方共識 FY2027E 營收年增,,source
 cg_28,0.0571,%,Interested-party,,,https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）：摘要 Revenue Next Year 24.61B（+5.71%；年度表 FY2028E 需付費，未顯示）,,ADP 賣方共識 FY2028E 營收年增,,source
 rm_psgf,"=rm_psgh*AVERAGE(cg_27,cg_28)/rm_pg",x,Derived,,,"rm_psgh × AVERAGE(cg_27, cg_28) ÷ rm_pg",,前瞻 PSG 讀數（PSG 歷史中位 × 前瞻成長比：ADP 賣方共識 ÷ 同業中位前瞻；只供 Sens）,,
 rel_fwd,=SQRT(rm_ps*rm_psgf),x,Derived,,,SQRT(rm_ps × rm_psgf),,相對倍數係數：前瞻 PSG 版（P/S 讀數與前瞻 PSG 讀數的幾何平均；只供 Sens）,,
+pe_peer,22.45,x,Derived,,,收盤 2026-12-18 ÷ SEC XBRL 近四季 EPS：Paychex 21.7、Paycom 23.2、Workday 33.2、Intuit 15.9,,對照：同業 GAAP 本益比中位（現價 ÷ 近四季稀釋 EPS）,,
+eveb_peer,16.0,x,Derived,,,收盤 2026-12-18 市值＋淨債務 ÷ SEC XBRL 近四季營業利益：Paychex 16.5、Paycom 15.5、Workday 33.7、Intuit 12.2,,對照：同業 GAAP EV／EBIT 中位（近四季）,,
 ps_impl,=ps_peer*rel_mult,x,Derived,,,ps_peer × rel_mult,,係數對應的 ADP P/S（同業中位 P/S × 相對倍數係數）,,
 gx_28,0.04,%,Assumed,0.03,0.05,https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）：FY2027 雇主服務營收指引約 6%（含客戶資金利息）；扣利息成長後的核心約 4.8%，其中受薪人數貢獻約 0.75 個百分點（Derived）；https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）：FY2026 新簽約 bookings 22 億、+6%，留存率 92.1%（Interested-party）,,FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分（新客戶、價格、加購與留存）,,source
 gx_33,0.03,%,Assumed,0.02,0.04,收斂假設；無直接證據,,FY2033 雇主服務核心營收年增（同上口徑）,,

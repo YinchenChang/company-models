@@ -1,11 +1,11 @@
 #!/bin/bash
-# 任天堂個股模型 v0.1：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → LibreOffice 重算 → 核對 → HTML → 治理。
+# 任天堂個股模型 v0.2：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → LibreOffice 重算 → 核對 → HTML → 治理。
 #   bash software_ai/nintendo/make_v01.sh          # 沿用 data/sens_v01.json
 #   SENS=1 bash software_ai/nintendo/make_v01.sh   # 重跑敏感度與反解
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"; T=software_ai/nintendo
 WD="${WD:-${TMPDIR:-/tmp}/scratch/nintendo}"; mkdir -p "$WD" $T/dist
-VDATE="${VDATE:-20261207}"; OUT="${VDATE}_任天堂個股模型_v0.1.xlsx"
+VDATE="${VDATE:-20261224}"; OUT="${VDATE}_任天堂個股模型_v0.2.xlsx"
 LO="${LO_PROFILE:-$WD/lo}"          # LibreOffice 設定檔；多代理同機時由環境變數指定專屬路徑
 python3 $T/facts_nintendo.py
 # Tokenomics 重現檢查：預設 /home/claude/tokenomics；找不到 clone 就失敗，不得靜默略過（import_tokenomics.py 找不到 clone 時只警告並略過，故先自行檢查）

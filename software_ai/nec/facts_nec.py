@@ -176,7 +176,7 @@ def rows():
         a(f"FY2027 指引：{nm}", rv * 1000, "百萬日圓", "FY2027（2026-10-28）", f"非 GAAP 營業利益 {op} 十億日圓", "P2", "Interested-party", "管理層指引", "p.15-16")
     a("FY2027 指引：Others／調整額", OTHER["guid_oth27"][0] * 1000, "百萬日圓", "FY2027（2026-10-28）", f"Others 非 GAAP 營業利益 {OTHER['guid_oth27'][1]}；調整額 {OTHER['guid_adj27']}（含約 30,000 備抵；公司說明）", "P2", "Interested-party", "管理層指引", "p.14")
     a("中期目標（FY2031）", "非 GAAP 營業利益率 ≥15%、營業利益為 FY2026 的 2 倍、非 GAAP EPS 年複合 ≥15%", "—", "FY2031", "公司目標（Quartr 摘要；有價證券報告書 FY2030 寫法不一致，未核對原文）", "QT", "Interested-party", "管理層目標", "")
-    a("現價（%s 收盤；v0.2 基準）" % _PXC["date"], OTHER["px"], "日圓", _PXC["date"], "software_ai/data/px/closes_%s.csv 代號 NEC（Yahoo Finance 6701.T 日線收盤；單一來源）" % PX.DATE, "PXF", "Verified")
+    a("現價（%s 收盤；v0.3 基準）" % _PXC["date"], OTHER["px"], "日圓", _PXC["date"], "software_ai/data/px/closes_%s.csv 代號 NEC（Yahoo Finance 6701.T 日線收盤；單一來源）" % PX.DATE, "PXF", "Verified")
     a("現價（2026-11-27 收盤；v0.1 基準，對照）", 4659, "日圓", "2026-11-27", "TSE 收盤（Traders Web；單一來源，StockAnalysis 歷史頁停在 2026-10-20、統計頁停在 2026-11-13＝4,315）", "TRD", "Verified")
     a("現價（2026-11-13 收盤；對照）", 4315, "日圓", "2026-11-13", "StockAnalysis 統計頁與 Traders Web 日足互證", "SAS", "Verified")
     a("10 年期日本公債殖利率（v0.2 統一值）", OTHER["rf"], "比率", _RFC["date"], "財務省 JGB 利率 CSV 10 年欄（software_ai/data/market_params_%s.json）" % PX.DATE, "MPF", "Verified")

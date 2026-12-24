@@ -1,0 +1,51 @@
+{
+ "base_tp": 362.653861296419,
+ "pe_rel": {
+  "req": {
+   "solved": true,
+   "value": 2.7353900356742598,
+   "tp": 496.489989999995
+  },
+  "flip": {
+   "solved": true,
+   "value": 3.749036992713693,
+   "tp": 620.612487499992
+  }
+ },
+ "beta": {
+  "req": {
+   "solved": false,
+   "value": null,
+   "tp": null
+  },
+  "flip": {
+   "solved": false,
+   "value": null,
+   "tp": null
+  }
+ },
+ "u0_B": {
+  "req": {
+   "solved": true,
+   "value": 0.34499138698894205,
+   "tp": 496.488634624895
+  },
+  "flip": {
+   "solved": true,
+   "value": 0.5004496892283252,
+   "tp": 620.612963485016
+  }
+ },
+ "e0_B": {
+  "req": {
+   "solved": true,
+   "value": 0.2813707339967345,
+   "tp": 496.486106248124
+  },
+  "flip": {
+   "solved": true,
+   "value": 0.4268871876106292,
+   "tp": 620.613414961125
+  }
+ }
+}

@@ -66,3 +66,5 @@ dl_ratio,1.135,x,Verified,,,ZS 8-K 合併協議摘要（協議日 2026-11-22）h
 dl_val,260.41,US$,Verified,,,ZS 8-K 附件 99.1 併購聯合新聞稿（2026-11-23）https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm,,公告隱含每股價值（2026-11-20 CRWD 收盤）,,source
 dl_unaff,194.34,US$,Derived,,,facts_zscaler.csv：併購隱含價 260.41 ÷ 1.34（溢價約 34%）反推，ZS 8-K 附件 99.1（accession 0001193125-26-471211）,,ZS 未受干擾價格（2026-11-20 收盤；Derived）,,
 dl_fee,1400,US$M,Verified,,,ZS 8-K 合併協議摘要（協議日 2026-11-22）https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803d8k.htm,,ZS 付 CRWD 終止費（特定情形）,,source
+dl_p,0.9,%,Assumed,0.8,0.95,參考 2026-12-18 現價對換股價值折讓約 2%：市價隱含約九成；沒有監管審查結果或股東表決可佐證,,併購交割機率（只用於併購加權對照）,,
+dl_csh,1030.596521,百萬股,Verified,,,CrowdStrike 10-Q（季度截至 2026-10-31；accession 0001535527-26-000038）封面；同 software_ai/crowdstrike/data/inputs/in.csv 的 sh_out,,CRWD 流通股數（2026-11-19，10-Q 封面）,,

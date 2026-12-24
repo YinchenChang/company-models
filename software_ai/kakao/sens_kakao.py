@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kakao 個股模型 v0.2 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本以 LibreOffice 重算；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
+"""Kakao 個股模型 v0.3 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本以 LibreOffice 重算；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
 用法：python3 software_ai/kakao/sens_kakao.py <工作目錄> <輸出 sens.json> [JOBS]
 """
 import json, os, subprocess, sys, concurrent.futures as cf
@@ -14,7 +14,7 @@ base_raw = os.path.join(WD, "base_raw.xlsx")
 subprocess.run([sys.executable, os.path.join(HERE, "build_kakao.py"), base_raw], check=True, env=dict(os.environ, ROWMAP=rm_path), stdout=subprocess.DEVNULL)
 rm = json.load(open(rm_path, encoding="utf-8"))
 VR = rm["VR"]
-NONOP = {"beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "pe_inv", "dil", "fx", "ptok_idx", "tok_mult", "route", "ps_med_in", "nci_v", "eqm_inc", "dps_g", "cash_hc", "lease_on", "tax", "life", "fin_inc", "lease_pct", "capex_pct", "wc_k"}
+NONOP = {"beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "eqm_val", "nci_mv", "ps_nci_on", "mob_cut", "tpg_claim", "dil", "fx", "ptok_idx", "tok_mult", "route", "ps_med_in", "eqm_inc", "dps_g", "cash_hc", "lease_on", "tax", "life", "fin_inc", "lease_pct", "capex_pct", "wc_k"}
 
 
 def recalc(raw, tag):

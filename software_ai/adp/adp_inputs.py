@@ -63,7 +63,7 @@ Q1Q = E + "000000867026000044/adp-20260930.htm（10-Q Q1 FY2027）"
 Q1PR = E + "000000867026000033/q1fy27exhibit99.htm（8-K 附件 99 Q1 FY2027 新聞稿，2026-10-28）"
 Q4PR = E + "000000867026000025/q4fy26exhibit99.htm（8-K 附件 99 Q4／FY2026 新聞稿，2026-07-29）"
 Q4PR25 = E + "000000867025000026/q4fy25exhibit99.htm（8-K 附件 99 Q4／FY2025 新聞稿，2025-07-30）"
-ZEN = E + "000095014226003130/eh260857214_ex9901.htm（8-K 附件 99.1，2026-11-19：宣布收購 ZenBusiness，金額未揭露）"
+ZEN = E + "000095014226003130/eh260857214_ex9901.htm（8-K 附件 99.1，2026-11-19：完成收購 ZenBusiness，金額未揭露）"
 DIVPR = "https://s205.q4cdn.com/887941133/files/doc_news/ADP-Increases-Cash-Dividend-Marks-52nd-Consecutive-Year-of-Dividend-Increases-2026.pdf（ADP 股利新聞稿，2026-11-11）"
 SAS = "https://stockanalysis.com/stocks/adp/statistics/（頁面 2026-12-05；Beta (5Y) 0.75）"
 SAF = "https://stockanalysis.com/stocks/adp/forecast/（頁面 2026-12-19）"
@@ -98,7 +98,7 @@ INP = [
     ("sh_wd", "對照：最近一期稀釋加權股數（Q1 FY2027，三個月；GAAP）", "百萬股", None, 397.6, None, "Verified", Q1PR + " 損益表：Diluted weighted average shares 397.6", "與評價股數差距見 Val；差距超過 1% 時以 Sens 一案呈現", None),
     ("sh_alt", "股數口徑切換（0＝流通股＋RSU＋選擇權庫藏股法；1＝最近一期稀釋加權股數；只用於敏感度）", "0／1", 0, 0, 1, "Assumed", "DCF 標準規格 3a：差距超過 1% 時放一個 Sens 案", "基準用現行規則；高案＝稀釋加權股數", None),
     ("cash_0", "公司自有現金與投資（Corporate investments；2026-09-30；不含受限現金）", "US$M", None, 3522.2, None, "Verified", Q1Q + " 附註（Corporate investments and funds held for clients）：現金 3,277.0＋短期有價證券 50.0＋長期有價證券 195.2＝3,522.2；受限現金 22.2 排除", "不含客戶資金（Funds held for clients 44,733.3）：客戶資金與客戶資金義務（46,039.6）對沖，其利息收入已在營收（Thesis 頁）計入，不再計入淨現金", None),
-    ("acq_cash", "評價日後併購現金：ZenBusiness（金額未揭露）", "US$M", 0.0, 0.0, 1000.0, "Assumed", ZEN + "；Futurum 等報導亦未見金額（未找到）", "基準 0（金額未揭露）；高案 10 億美元（本專案設定的量級上限）；預計 FY2027 內交割", None),
+    ("acq_cash", "評價日後併購現金：ZenBusiness（金額未揭露）", "US$M", 0.0, 0.0, 1000.0, "Assumed", ZEN + "；Futurum 等報導亦未見金額（未找到）", "已於 2026-11-19 完成（8-K：completion of its acquisition）；付出現金在評價日之後、金額未揭露，故基準 0、高案 10 億美元（本專案設定的量級上限）；Q2 FY2027 10-Q 揭露後更新", None),
     ("strat_inv", "策略性投資（ADP Ventures 等）帳面值", "US$M", 0.0, 0.0, 300.0, "Assumed", Q1Q + "：未見策略性投資單列（未找到）", "以 0 計（保守）；高案 3 億美元為量級上限（Assumed）", None),
     ("debt_0", "債務本金（2026-09-30；含附買回義務）", "US$M", None, 5213.5, None, "Verified", Q1Q + " 債務附註：五檔各 10 億美元票券（1.70% 2028、1.25% 2030、4.75% 2032、4.45% 2034、5.00% 2036）＋其他 15.2；帳面長期債務 4,965.3（含折價與發行成本）；商業本票 0；附買回義務 198.3（擔保品＝長期有價證券 195.2＋現金 3.1，已計入現金與投資，故義務同列債務）", "票券 5,000＋其他 15.2＋附買回 198.3＝5,213.5", None),
     ("kd_pre", "稅前債務成本（五檔票面本金加權平均）", "%", 0.030, 0.0343, 0.040, "Derived", Q1Q + " 債務附註：(1.70＋1.25＋4.75＋4.45＋5.00)÷5＝3.43%", "低／高＝再融資成本較低／較高（Assumed）", None),
@@ -106,6 +106,7 @@ INP = [
     ("bb_s", "Q2–Q4 FY2027 回購金額", "US$M", 0, 1500, 2500, "Assumed", Q1Q + "：Q1 回購 758.8（2.9 百萬股）；" + K26 + "：FY2026 回購 2,083.3；授權 60 億（2026-01），2026-06-30 餘額 4,864", "基準約等於 FY2026 年度水準扣 Q1", None),
     ("dps_q2", "已宣告股利（2026-10-01 發放；每股）", "US$", None, 1.70, None, "Verified", Q1Q + "：2026-08 宣告每股 1.70", "Q2 FY2027 發放", None),
     ("dps_new", "新股利（2026-11-11 宣告，+12%，2027-01-01 起發放；每股每季）", "US$", None, 1.90, None, "Verified", DIVPR + "：quarterly dividend $1.90（前為 1.70），連續第 52 年調升", "Q3、Q4 FY2027 各發放一次", None),
+    ("div_int", "評價日到目標時點之間會發放的股利（每股）", "US$", None, "=dps_q2+4*dps_new", None, "Derived", "dps_q2（2026-10-01）＋dps_new × 4（2027-01、2027-04、2027-07、2027-10）", "目標價是除息後的股價，DCF 以 ke 滾到目標時點後要扣掉期間股利（v0.2）；後三次依現行每季 1.90 美元假設，若 2027-11 再調升也在 2028-01 才發放", None),
     (SEC, "B. 折現率、估值與目標價設定"),
     ("rf", "無風險利率（美國 10 年期公債，" + PXR["date"] + "）", "%", None, PXR["value"], None, PXR["tag"], PXR["source"], "與股價日同日", None),
     ("rf_date", "rf 資料日", "日期", None, RFDATE, None, "Verified", "同上", "供逾期核對（Recon）", None),
@@ -137,19 +138,25 @@ INP = [
     ("rel_ps_now", "ADP 現行 P/S 相對值（現價日 ADP ÷ 同業中位）", "x", None, "=adp_ps_now/ps_peer", None, "Derived", "adp_ps_now ÷ ps_peer", "只供對照；不進主模型", None),
     ("rm_ps", "relmult_hist：P/S 相對值歷史中位數（ps_only 讀數）", "x", None, RM["sens"]["ps_only"], None, "Derived", RELJ + "：sens.ps_only", f"近 {RM['ps_stats']['n']} 季；最低 {RM['ps_stats']['min']:.2f}、最高 {RM['ps_stats']['max']:.2f}", None),
     ("rm_psgh", "relmult_hist：PSG 相對值歷史中位數（未乘成長比）", "x", None, RM["psg_stats"]["median"], None, "Derived", RELJ + "：psg_stats.median", f"近 {RM['psg_stats']['n']} 季", None),
-    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 歷史中位 × TTM 成長比）", "x", None, RM["sens"]["psg_only"], None, "Derived", RELJ + f"：sens.psg_only（TTM 成長比 {GR['value']:.3f}＝ADP {GR['company_g']:.1%} ÷ 同業中位 {GR['peer_median_g']:.1%}，{GR['quarter']}）", "分子分母同為 TTM，與 PSG 歷史序列同口徑；主模型用本讀數（見 rel_mult）", None),
+    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 歷史中位 × TTM 成長比）", "x", None, RM["sens"]["psg_only"], None, "Derived", RELJ + f"：sens.psg_only（TTM 成長比 {GR['value']:.3f}＝ADP {GR['company_g']:.1%} ÷ 同業中位 {GR['peer_median_g']:.1%}，{GR['quarter']}）", "TTM 版只供對照（v0.2 起不進主模型）：Paychex 併入 Paycor 使截至 2026-05 的近四季成長約 17%，最新一季只有約 4.4%，TTM 同業成長被一次性併購墊高", None),
     ("pfg_payx", "同業前瞻營收年增：Paychex FY2027E（2027-05 止）", "%", None, 0.0541, None, "Derived", SAFP.format(t="payx"), "賣方共識整理值（" + VEND + "）；Derived：營收預估 ÷ 上年 − 1", SELL),
     ("pfg_payc", "同業前瞻營收年增：Paycom 2027E（曆年）", "%", None, 0.0746, None, "Derived", SAFP.format(t="payc"), "同上", SELL),
-    ("pfg_wday", "同業前瞻營收年增：Workday FY2027E（2027-01 止）", "%", None, 0.1167, None, "Derived", SAFP.format(t="wday"), "期間較 ADP 的前瞻窗口早約半年（未調整）；同頁摘要另有 FY2028E 11.78B（+10.44%），未採用", SELL),
+    ("pfg_wday", "同業前瞻營收年增：Workday FY2028E（2028-01 止）", "%", None, 0.1044, None, "Derived", SAFP.format(t="wday"), "v0.2 由 FY2027E（2027-01 止）11.67% 改為 FY2028E 10.44%：後者的期間才與未來 12 個月重疊；中位不受影響", SELL),
     ("pfg_intu", "同業前瞻營收年增：Intuit FY2027E（2027-07 止）", "%", None, 0.0796, None, "Derived", SAFP.format(t="intu"), "同上", SELL),
-    ("rm_pg", "同業中位前瞻營收年增（四家中位）", "%", None, "=MEDIAN(pfg_payx,pfg_payc,pfg_wday,pfg_intu)", None, "Derived", "pfg_* 四列中位", "只供 Sens 前瞻 PSG 案：成長比的分母（分子＝ADP 賣方共識 cg_27、cg_28 平均）", None),
-    ("cg_27", "ADP 賣方共識 FY2027E 營收年增", "%", None, 0.0609, None, "Interested-party", SAF + "：FY2027 revenue 23.28B（+6.09%）", "只供 Sens 前瞻 PSG 案的分子；" + VEND, SELL),
-    ("cg_28", "ADP 賣方共識 FY2028E 營收年增", "%", None, 0.0571, None, "Interested-party", SAF + "：摘要 Revenue Next Year 24.61B（+5.71%；年度表 FY2028E 需付費，未顯示）", "只供 Sens 前瞻 PSG 案的分子；" + VEND, SELL),
-    ("rm_psgf", "前瞻 PSG 讀數（PSG 歷史中位 × 前瞻成長比：ADP 賣方共識 ÷ 同業中位前瞻；只供 Sens）", "x", None, "=rm_psgh*AVERAGE(cg_27,cg_28)/rm_pg", None, "Derived", "rm_psgh × AVERAGE(cg_27, cg_28) ÷ rm_pg", "分子分母都用賣方共識；PSG 歷史序列為 TTM 口徑，前瞻成長比與之不同口徑，故不進主模型", None),
+    ("rm_pg", "同業中位前瞻營收年增（四家中位）", "%", None, "=MEDIAN(pfg_payx,pfg_payc,pfg_wday,pfg_intu)", None, "Derived", "pfg_* 四列中位", "成長比的分母（v0.2 起進主模型）；分子＝本模型情境 B 的 g_own，另列賣方共識版 rel_fwd", None),
+    ("cg_27", "ADP 賣方共識 FY2027E 營收年增", "%", None, 0.0609, None, "Interested-party", SAF + "：FY2027 revenue 23.28B（+6.09%）", "只供 Sens 賣方共識案的分子；" + VEND, SELL),
+    ("cg_28", "ADP 賣方共識 FY2028E 營收年增", "%", None, 0.0571, None, "Interested-party", SAF + "：摘要 Revenue Next Year 24.61B（+5.71%；年度表 FY2028E 需付費，未顯示）", "只供 Sens 賣方共識案的分子；" + VEND, SELL),
+    ("rm_psgf", "前瞻 PSG 讀數（PSG 歷史中位 × 前瞻成長比：ADP 賣方共識 ÷ 同業中位前瞻；只供 Sens）", "x", None, "=rm_psgh*AVERAGE(cg_27,cg_28)/rm_pg", None, "Derived", "rm_psgh × AVERAGE(cg_27, cg_28) ÷ rm_pg", "分子分母都用賣方共識；分子用賣方共識，與本模型 DCF 的成長率不同，故只作對照", None),
     ("rel_fwd", "相對倍數係數：前瞻 PSG 版（P/S 讀數與前瞻 PSG 讀數的幾何平均；只供 Sens）", "x", None, "=SQRT(rm_ps*rm_psgf)", None, "Derived", "SQRT(rm_ps × rm_psgf)", "Sens 一案以本值取代 rel_mult", None),
-    ("rel_mult", "相對倍數係數（ADP 對同業中位：歷史相對倍數的 P/S 讀數與 PSG 讀數幾何平均，同為 TTM 口徑）", "x", RM["sens"]["low"], "=SQRT(rm_ps*rm_psg)", RM["sens"]["high"], "Derived",
-     RELJ + f"（方法 {RM_METHOD}，生成日 {RM_GEN}）：geo_base＝SQRT(ps_only × psg_only)＝{RM['geo_base']:.4f}；低／高＝sens.low／sens.high",
-     f"同業 {len(RM['peers'])} 家；P/S 讀數 {RM['ps_reading']:.3f}、PSG 讀數 {RM['psg_reading']:.3f}（TTM 成長比 {GR['value']:.3f}）；前瞻成長比版本見 rel_fwd（Sens 一案）；現行相對值 {PP_OWN / PP['peer_median_ps']:.2f} 高於近 {RM['ps_stats']['n']} 季最高 {RM['ps_stats']['max']:.2f}；相對值上升主要因同業 P/S 中位由約 9 倍跌到 4.3 倍，ADP 自身 P/S 多在 5–6 倍（2026 年曾跌到 3.8–4.6 倍，跌幅遠小於同業）", None),
+    ("g_own", "ADP 未來 12 個月營收年增（本模型情境 B：FY2027、FY2028 依日數加權）", "%", None, "=((DATE(2027,6,30)-(tp_date-365))*PL!F{GB}+(tp_date-DATE(2027,6,30))*PL!G{GB})/365", None, "Derived", "PL 頁情境 B 營收年增 × 目標時點前 12 個月落在兩個年度的日數", "與 DCF 用同一條營收路徑；同業分母也是前瞻年度共識，兩邊同期間", None),
+    ("rm_psgn", "PSG 讀數（PSG 歷史中位 × 未來 12 個月成長比）", "x", None, "=rm_psgh*g_own/rm_pg", None, "Derived", "rm_psgh × g_own ÷ rm_pg", "成長比兩邊都用未來 12 個月（v0.2；原為 TTM 成長比）", None),
+    ("rm_min", "歷史相對 P/S：近 20 季最低（係數下限）", "x", None, RM["ps_stats"]["min"], None, "Derived", RELJ + "：ps_stats.min", "係數不得低於 ADP 自己曾出現過的相對倍數", None),
+    ("rm_max", "歷史相對 P/S：近 20 季最高（係數上限）", "x", None, RM["ps_stats"]["max"], None, "Derived", RELJ + "：ps_stats.max", "係數不得高於 ADP 自己曾出現過的相對倍數", None),
+    ("rel_mult", "相對倍數係數（ADP 對同業中位：P/S 歷史讀數與未來 12 個月 PSG 讀數的幾何平均，夾在自身歷史最低～最高）", "x", RM["ps_stats"]["min"], "=MAX(rm_min,MIN(rm_max,SQRT(rm_ps*rm_psgn)))", RM["ps_stats"]["max"], "Derived",
+     RELJ + f"（方法 {RM_METHOD}，生成日 {RM_GEN}）：SQRT(ps_only × PSG 中位 × 未來 12 個月成長比)；低／高＝ps_stats 最低／最高",
+     f"同業 {len(RM['peers'])} 家；TTM 版 geo_base {RM['geo_base']:.3f} 列為 Sens 案（成長比 {GR['value']:.3f}，受 Paychex 併購 Paycor 扭曲）；賣方共識版見 rel_fwd；現行相對值 {PP_OWN / PP['peer_median_ps']:.2f} 高於近 {RM['ps_stats']['n']} 季最高 {RM['ps_stats']['max']:.2f}", None),
+    ("pe_peer", "對照：同業 GAAP 本益比中位（現價 ÷ 近四季稀釋 EPS）", "x", None, 22.45, None, "Derived", "收盤 2026-12-18 ÷ SEC XBRL 近四季 EPS：Paychex 21.7、Paycom 23.2、Workday 33.2、Intuit 15.9", "只作對照，不進目標價；ADP 自身 27.6", None),
+    ("eveb_peer", "對照：同業 GAAP EV／EBIT 中位（近四季）", "x", None, 16.0, None, "Derived", "收盤 2026-12-18 市值＋淨債務 ÷ SEC XBRL 近四季營業利益：Paychex 16.5、Paycom 15.5、Workday 33.7、Intuit 12.2", "只作對照，不進目標價；ADP 自身 21.0", None),
     ("ps_impl", "係數對應的 ADP P/S（同業中位 P/S × 相對倍數係數）", "x", None, "=ps_peer*rel_mult", None, "Derived", "ps_peer × rel_mult", "與 ADP 自身近 18 季 P/S（adp_ps_min／adp_ps_med）對照", None),
     ("adp_ps_min", "ADP 自身 P/S：近 18 季最低", "x", None, ADP_PS["min"], None, "Derived", RELJ + f"：groups.all.ps_series[].company 最低（{ADP_PS['min_q']}）", "只作對照，不進模型", None),
     ("adp_ps_med", "ADP 自身 P/S：近 18 季中位", "x", None, ADP_PS["median"], None, "Derived", RELJ + f"：groups.all.ps_series[].company 中位（最高 {ADP_PS['max']:.2f}）", "只作對照，不進模型", None),

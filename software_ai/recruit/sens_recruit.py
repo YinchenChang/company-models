@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recruit 個股模型 v0.2 敏感度：In 頁每個有低／高區間的鍵一次改一個，整本以 LibreOffice 重算，記錄加權目標價。
+"""Recruit 個股模型 v0.3 敏感度：In 頁每個有低／高區間的鍵一次改一個，整本以 LibreOffice 重算，記錄加權目標價。
 用法：python3 software_ai/recruit/sens_recruit.py <工作目錄> <輸出 sens.json> [JOBS]
 LibreOffice 設定檔根目錄讀 LO_PROFILE（預設 <工作目錄>/lo；各案例在其後加 _<tag><次數>，不與其他代理共用）。
 """

@@ -58,7 +58,7 @@ f("TRI 收盤價", 111.72, "US$", "2026-11-27", "Nasdaq 掛牌；單一來源", 
 f("TRI 5 年 Beta", 0.20, "—", "2026-10-26", "單一來源；Yahoo 無值", "StockAnalysis statistics", "Verified")
 f("賣方目標價平均", 121.79, "US$", "2026-10-22", "18 位分析師；低 100／高 146；財報前", "StockAnalysis（S&P Global 資料）", "Interested-party", "賣方研究")
 f("2026 EPS 共識（調整後）", 4.43, "US$", "2026-10-20", "財報前、重編前口徑", "StockAnalysis", "Interested-party", "賣方研究")
-f("相對倍數 geo_base（僅 PS）", 0.957, "倍", "2026-11-29", "PSG 有效點 11＜12 不可算", "software_ai/data/relmult_hist/out/thomsonreuters.json", "Derived")
+f("相對倍數（僅 PS 讀數）", 0.9246, "倍", "2026-12-24", "PSG 剔除出售事業的季後有效點不足 12，不進基準", "software_ai/data/relmult_hist/out/thomsonreuters.json", "Derived")
 f("同業中位 P/S", 6.845, "倍", "2026-11-27（RELX、WKL 為 2026-10-23；FDS 為 2026-11-20）", "6 家", "software_ai/data/relmult_hist/out/peer_ps_20261127_thomsonreuters.json", "Derived")
 with open(os.path.join(HERE, "data", "facts_thomsonreuters.csv"), "w", encoding="utf-8-sig", newline="") as fh:
     w = csv.writer(fh); w.writerow(["指標", "數值", "單位", "期間", "口徑", "出處", "擷取日", "標記", "來源誘因"]); w.writerows(rows)
