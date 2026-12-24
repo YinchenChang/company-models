@@ -2,7 +2,7 @@
  "folder": "klac",
  "own_symbol": "KLAC",
  "anchor_file": "markets/prices/anchor_20261120.csv",
- "source": "make_manifest.py：比對 20261116_科磊個股模型_v0.4.6.xlsx → 20261121_科磊個股模型_v0.4.7.xlsx（px1120）並以現行成品驗證",
+ "source": "make_manifest.py：比對 20261116_科磊個股模型_v0.4.6.xlsx → 20261121_科磊個股模型_v0.4.7.xlsx（px1120）並以現行成品驗證；v0.5／v0.2（2026-12-25）：同業倍數錨點改 11 月 20 日收盤 ÷ 共用表未來 12 個月共識 EPS",
  "items": [
   {
    "sheet": "In",
@@ -119,7 +119,7 @@
    "cell": "C118",
    "kind": "scale",
    "symbol": "AMAT",
-   "anchor": 17.17,
+   "anchor": 15.00322269594963,
    "anchor_close": 302.630005
   },
   {
@@ -127,7 +127,7 @@
    "cell": "C119",
    "kind": "scale",
    "symbol": "LRCX",
-   "anchor": 17.83,
+   "anchor": 16.782660024541677,
    "anchor_close": 183.270004
   },
   {
@@ -135,7 +135,7 @@
    "cell": "C120",
    "kind": "scale",
    "symbol": "ASML",
-   "anchor": 19.93,
+   "anchor": 21.087990776855868,
    "anchor_close": 1266.219971
   },
   {
@@ -143,7 +143,7 @@
    "cell": "C121",
    "kind": "scale",
    "symbol": "8035.T",
-   "anchor": 22.15,
+   "anchor": 17.329406808294088,
    "anchor_close": 8309.0
   },
   {
