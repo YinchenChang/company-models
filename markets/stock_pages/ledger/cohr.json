@@ -17,14 +17,14 @@
   "page": "Coherent",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 247.436086570505,
+  "value": 249.333833064354,
   "source": "Val!B39"
  },
  {
   "page": "Coherent",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.0546132420003409,
+  "value": -0.0473624628993946,
   "source": "Val!B42"
  },
  {
@@ -38,35 +38,35 @@
   "page": "Coherent",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 115.910593053942,
+  "value": 116.24129115747,
   "source": "Val!B24"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 378.961580087069,
+  "value": 382.426374971239,
   "source": "Val!B146"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 339.407490901761,
+  "value": 355.660060858629,
   "source": "Val!B35"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "市場共識目標價",
-  "value": 394.79,
+  "value": 371.92,
   "source": "Val!B41"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "共識說明",
-  "value": "stockanalysis：25 位分析師平均 394.79（2026-10-24 擷取）",
+  "value": "stockanalysis：27 位分析師平均 371.92（2026-11-17 更新）",
   "source": "Val!E41"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Coherent",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 194.217012692416,
+  "value": 195.765527550826,
   "source": "Val!B21"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 89.2554952354535,
+  "value": 90.997967079423,
   "source": "Val!C21"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 65.0887081424499,
+  "value": 60.0632467625539,
   "source": "Val!D21"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.120741589737747,
+  "value": 0.120866327947605,
   "source": "Val!B10"
  },
  {
@@ -136,42 +136,42 @@
   "page": "Coherent",
   "fig": "估值",
   "label": "相對倍數調整係數",
-  "value": 1.11653864527332,
+  "value": 1.07525813848199,
   "source": "Val!B145"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "同業前瞻本益比中位數",
-  "value": 21.2780592287378,
+  "value": 21.5345256408244,
   "source": "Val!B33"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 15.9510548989996,
+  "value": 16.5158066070599,
   "source": "Val!B34"
  },
  {
   "page": "Coherent",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 226.637460833781,
+  "value": 229.088010423652,
   "source": "Coord!C11"
  },
  {
   "page": "Coherent",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0840565578974176,
+  "value": -0.0811996606793302,
   "source": "Coord!D11"
  },
  {
   "page": "Coherent",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.134079198759591,
+  "value": -0.124716307662356,
   "source": "Coord!C14"
  },
  {
@@ -409,175 +409,175 @@
   "page": "Coherent",
   "fig": "圖1",
   "label": "營運單項：毛利率走低案（相對基準）",
-  "value": -0.279553922258474,
+  "value": -0.286054396443893,
   "source": "Sens!B568"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "營運單項：毛利率走低案 的目標價",
-  "value": 178.26435806143303,
+  "value": 178.01079393408781,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B568）"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "營運單項：光模組份額走低案（相對基準）",
-  "value": -0.191576773963882,
+  "value": -0.19231159510787,
   "source": "Sens!B566"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "營運單項：光模組份額走低案 的目標價",
-  "value": 200.0330793430798,
+  "value": 201.3840459133887,
   "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B566）"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 256.243472858928,
+  "value": 258.024101105637,
   "source": "Sens!C25"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 240.070721590346,
+  "value": 242.064941491872,
   "source": "Sens!E25"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 227.65904197785147,
+  "value": 235.9506760080495,
   "source": "本頁計算：In!E119 × Val!B24 ＋（1 − 權重）× Val!B35"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.05461324200034123,
+  "value": -0.04736246289939594,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.13407919875959118,
+  "value": -0.12471630766235664,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "營運單項：毛利率走低案 上檔",
-  "value": -0.3188998182503686,
+  "value": -0.3198686186045061,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "營運單項：光模組份額走低案 上檔",
-  "value": -0.23572738724608922,
+  "value": -0.23056570721884584,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.02096258705720988,
+  "value": -0.01415928528869781,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.0827543212446279,
+  "value": -0.07513494319200564,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.13017601188328576,
+  "value": -0.09849590764717653,
   "source": "本頁計算：目標價 ÷ In!E112 − 1"
  },
  {
   "page": "Coherent",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 1.595523132748495,
+  "value": 1.4916547643335916,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 38.202707716046,
+  "value": 38.1457470484649,
   "source": "Val!B15"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 19.39367017102,
+  "value": 19.365059155048,
   "source": "Val!C15"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 15.0593106455606,
+  "value": 13.8160915097327,
   "source": "Val!D15"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.853765771708626,
+  "value": 0.853635533083669,
   "source": "Val!B22"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.837561763321752,
+  "value": 0.837420799831735,
   "source": "Val!C22"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.834792051209174,
+  "value": 0.827974629602508,
   "source": "Val!D22"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.2579490141372591,
+  "value": -0.25203255521650514,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.658978751063234,
+  "value": -0.652321234650378,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.7513135467584957,
+  "value": -0.770514483482164,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Coherent",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.557136789124492,
+  "value": -0.5558732805865736,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -591,21 +591,21 @@
   "page": "Coherent",
   "fig": "表3",
   "label": "同業前瞻本益比 28",
-  "value": 19.4212107846256,
+  "value": 16.9095255669611,
   "source": "Val!C28"
  },
  {
   "page": "Coherent",
   "fig": "表3",
   "label": "同業 29",
-  "value": "Applied Optoelectronics",
+  "value": "Applied Optoelectronics（列示，不納入中位數）",
   "source": "Val!A29"
  },
  {
   "page": "Coherent",
   "fig": "表3",
   "label": "同業前瞻本益比 29",
-  "value": 14.0550377721819,
+  "value": 9.40499040307102,
   "source": "Val!C29"
  },
  {
@@ -619,7 +619,7 @@
   "page": "Coherent",
   "fig": "表3",
   "label": "同業前瞻本益比 30",
-  "value": 23.1349076728499,
+  "value": 21.5345256408244,
   "source": "Val!C30"
  },
  {
@@ -654,105 +654,105 @@
   "page": "Coherent",
   "fig": "表3",
   "label": "同業十年中位數的中位數",
-  "value": 16.484875,
+  "value": 17.11775,
   "source": "Val!B141"
  },
  {
   "page": "Coherent",
   "fig": "表3",
   "label": "歷史倍數比值納入的同業家數",
-  "value": 4.0,
+  "value": 3.0,
   "source": "Val!B140"
  },
  {
   "page": "Coherent",
   "fig": "表3",
   "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
-  "value": 1.1165386452733188,
+  "value": 1.075258138481985,
   "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "同業比較法的相對倍數調整係數 夾值下限 0.5／上限 2.0 低案",
-  "value": -0.422852295993942,
+  "value": -0.410285964859644,
   "source": "Sens!B563"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "同業比較法的相對倍數調整係數 夾值下限 0.5／上限 2.0 高案",
-  "value": 0.605920918554078,
+  "value": 0.659544961676199,
   "source": "Sens!C563"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
-  "value": -0.196999556015893,
+  "value": -0.230216094951006,
   "source": "Sens!B564"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
-  "value": 0.304284664471361,
+  "value": 0.328243670744093,
   "source": "Sens!C564"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 0%／100% 低案",
-  "value": 0.531553401686565,
+  "value": 0.533792547409851,
   "source": "Sens!B565"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 0%／100% 高案",
-  "value": -0.531553401686565,
+  "value": -0.533792547409851,
   "source": "Sens!C565"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "光模組份額 低／高 低案",
-  "value": -0.191576773963882,
+  "value": -0.19231159510787,
   "source": "Sens!B566"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "光模組份額 低／高 高案",
-  "value": 0.186613823693763,
+  "value": 0.191132803531603,
   "source": "Sens!C566"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "單價係數 CY2027–CY2029 0.90／0.80／0.72 對 1.05 低案",
-  "value": -0.13929605721817,
+  "value": -0.143246755032799,
   "source": "Sens!B567"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "單價係數 CY2027–CY2029 0.90／0.80／0.72 對 1.05 高案",
-  "value": 0.0322166034954625,
+  "value": 0.0317079427970135,
   "source": "Sens!C567"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "毛利率 低／高 低案",
-  "value": -0.279553922258474,
+  "value": -0.286054396443893,
   "source": "Sens!B568"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "毛利率 低／高 高案",
-  "value": 0.0540702948532397,
+  "value": 0.0512635378516986,
   "source": "Sens!C568"
  },
  {
@@ -773,245 +773,245 @@
   "page": "Coherent",
   "fig": "圖3",
   "label": "PhotonLink 與長約營收 ×0／×1.5 低案",
-  "value": -0.120463741656841,
+  "value": -0.125751547630721,
   "source": "Sens!B570"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "PhotonLink 與長約營收 ×0／×1.5 高案",
-  "value": 0.0862614398603256,
+  "value": 0.0903453621802244,
   "source": "Sens!C570"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.0249993307003922,
+  "value": 0.0246855379877229,
   "source": "Sens!B571"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0198362557633183,
+  "value": -0.0195872701972692,
   "source": "Sens!C571"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "AI 光模組市場 CY2027 起 ×0.8／×1.2 低案",
-  "value": -0.128503550743129,
+  "value": -0.126491831701047,
   "source": "Sens!B572"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "AI 光模組市場 CY2027 起 ×0.8／×1.2 高案",
-  "value": 0.129060595087647,
+  "value": 0.127014298629014,
   "source": "Sens!C572"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "日曆年上半年占會計年度的比重 42%／50% 低案",
-  "value": -0.00696509077459084,
+  "value": -0.00642009748472117,
   "source": "Sens!B573"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "日曆年上半年占會計年度的比重 42%／50% 高案",
-  "value": 0.00683259267162373,
+  "value": 0.00628777915045742,
   "source": "Sens!C573"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "通訊營收年增 FY2027–FY2029 31／0／−5% 對 45／20／15% 低案",
-  "value": -0.0530136531502828,
+  "value": -0.0551715432697487,
   "source": "Sens!B574"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "通訊營收年增 FY2027–FY2029 31／0／−5% 對 45／20／15% 高案",
-  "value": 0.0470728116428039,
+  "value": 0.0485066877641995,
   "source": "Sens!C574"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "工業營收年增 FY2027–FY2029 低／高 低案",
-  "value": -0.0297951421488409,
+  "value": -0.0305855016879398,
   "source": "Sens!B575"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "工業營收年增 FY2027–FY2029 低／高 高案",
-  "value": 0.0204039253601933,
+  "value": 0.0209139886170753,
   "source": "Sens!C575"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "營業費用成長對營收成長的彈性 0.4／0.9 低案",
-  "value": 0.141522187135929,
+  "value": 0.14126428765131,
   "source": "Sens!B576"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "營業費用成長對營收成長的彈性 0.4／0.9 高案",
-  "value": -0.103115570668812,
+  "value": -0.103381061503572,
   "source": "Sens!C576"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "營業費用額外占營收比 −1／＋2 個百分點 低案",
-  "value": 0.04414331201012,
+  "value": 0.0435394449457716,
   "source": "Sens!B577"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "營業費用額外占營收比 −1／＋2 個百分點 高案",
-  "value": -0.0882866240202455,
+  "value": -0.0870788898915432,
   "source": "Sens!C577"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "non-GAAP 稅率 18%／20% 低案",
-  "value": 0.0140568169898687,
+  "value": 0.0140082568435356,
   "source": "Sens!B578"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "non-GAAP 稅率 18%／20% 高案",
-  "value": -0.0140638884027675,
+  "value": -0.01401470901978,
   "source": "Sens!C578"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "non-GAAP 利息與其他淨支出 每年 0.118／0.152 十億美元 低案",
-  "value": 0.00276595427799853,
+  "value": 0.00266887415594708,
   "source": "Sens!B579"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "non-GAAP 利息與其他淨支出 每年 0.118／0.152 十億美元 高案",
-  "value": -0.00399807880575742,
+  "value": -0.00385775328355886,
   "source": "Sens!C579"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "FY2027 第二季資料中心季增 11%／27% 低案",
-  "value": -0.0137515733606445,
+  "value": -0.0135363943610021,
   "source": "Sens!B580"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "FY2027 第二季資料中心季增 11%／27% 高案",
-  "value": 0.0137386805721211,
+  "value": 0.0135234982657744,
   "source": "Sens!C580"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0355945909527362,
+  "value": 0.0348539463516759,
   "source": "Sens!B581"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0297667372703976,
+  "value": -0.0291532500148338,
   "source": "Sens!C581"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0510532088234266,
+  "value": 0.0500196934931101,
   "source": "Sens!B582"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.03959729536122,
+  "value": -0.038783029675156,
   "source": "Sens!C582"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0490735464085177,
+  "value": 0.0480798360485215,
   "source": "Sens!B583"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0383958764168522,
+  "value": -0.0376065229901681,
   "source": "Sens!C583"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00223583445205167,
+  "value": -0.0021902725305043,
   "source": "Sens!B584"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.00223583445205144,
+  "value": 0.0021902725305043,
   "source": "Sens!C584"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0222957673191848,
+  "value": 0.021795517049553,
   "source": "Sens!C585"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00851074688420095,
+  "value": 0.00837458015601045,
   "source": "Sens!B586"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00851074688420095,
+  "value": -0.00837458015601034,
   "source": "Sens!C586"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00731895496924961,
+  "value": 0.00713219195547099,
   "source": "Sens!B587"
  },
  {
   "page": "Coherent",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00596881843881614,
+  "value": -0.00581650782548204,
   "source": "Sens!C587"
  },
  {
@@ -1025,7 +1025,7 @@
   "page": "Coherent",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0357589453196752,
+  "value": 0.0348842043798607,
   "source": "Sens!C589"
  },
  {
@@ -1123,42 +1123,42 @@
   "page": "Coherent",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.0583811915143315,
+  "value": 0.058698058961204,
   "source": "RevDCF!B87"
  },
  {
   "page": "Coherent",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.495564906257386,
+  "value": 0.493315656773983,
   "source": "RevDCF!B32"
  },
  {
   "page": "Coherent",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.235441582906714,
+  "value": 0.235446261875359,
   "source": "RevDCF!B31"
  },
  {
   "page": "Coherent",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 2.74902505356826,
+  "value": 2.73472900910645,
   "source": "RevDCF!B39"
  },
  {
   "page": "Coherent",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 2.59355968458587,
+  "value": 2.58032990358492,
   "source": "RevDCF!B12"
  },
  {
   "page": "Coherent",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -1.00030206340307e-09,
+  "value": 1.0375345027569e-09,
   "source": "RevDCF!B90"
  },
  {
@@ -1263,7 +1263,7 @@
   "page": "Coherent",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 15.6785761929071,
+  "value": 14.8995508967802,
   "source": "PL!G40"
  },
  {
@@ -1361,7 +1361,7 @@
   "page": "Coherent",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 14.6431982947822,
+  "value": 14.029565013942,
   "source": "PL!G31"
  },
  {
@@ -2348,7 +2348,7 @@
   "page": "Coherent",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 14.6431982947822,
+  "value": 14.029565013942,
   "source": "PL!G31"
  },
  {
@@ -2453,7 +2453,7 @@
   "page": "Coherent",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2029",
-  "value": 9.27738964125403,
+  "value": 8.66375636041384,
   "source": "PL!G33"
  },
  {
@@ -2586,7 +2586,7 @@
   "page": "Coherent",
   "fig": "表6",
   "label": "FY2027 每股盈餘對照 共識",
-  "value": 8.67,
+  "value": 10.37,
   "source": "Recon!B6"
  },
  {
@@ -2600,7 +2600,7 @@
   "page": "Coherent",
   "fig": "表6",
   "label": "FY2027 每股盈餘差距（基準）共識",
-  "value": 0.180574195423311,
+  "value": -0.0129625579247726,
   "source": "Recon!F6"
  },
  {
@@ -2628,7 +2628,7 @@
   "page": "Coherent",
   "fig": "表6",
   "label": "FY2028 每股盈餘對照 共識",
-  "value": 13.07,
+  "value": 15.78,
   "source": "Recon!B9"
  },
  {
@@ -2642,8 +2642,50 @@
   "page": "Coherent",
   "fig": "表6",
   "label": "FY2028 每股盈餘差距（基準）共識",
-  "value": 0.0647459096327578,
+  "value": -0.118109693352336,
   "source": "Recon!F9"
+ },
+ {
+  "page": "Coherent",
+  "fig": "第 9 節",
+  "label": "Fabrinet 前瞻本益比",
+  "value": 16.9095255669611,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Coherent",
+  "fig": "第 9 節",
+  "label": "Applied Optoelectronics 前瞻本益比",
+  "value": 9.40499040307102,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Coherent",
+  "fig": "第 9 節",
+  "label": "Ciena 前瞻本益比",
+  "value": 21.5345256408244,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Coherent",
+  "fig": "第 9 節",
+  "label": "Corning 前瞻本益比",
+  "value": 24.113694191495,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Coherent",
+  "fig": "第 9 節",
+  "label": "同業中位數（含 AAOI）",
+  "value": 19.22202560389275,
+  "source": "本頁計算：Val 同業表五格或四格的中位數"
+ },
+ {
+  "page": "Coherent",
+  "fig": "第 9 節",
+  "label": "同業中位數含 AAOI 的加權目標價",
+  "value": 228.80027172673937,
+  "source": "本頁計算：0.5 × 現金流折現 ＋ 0.5 × 同業比較 × 新中位數 ÷ 現行中位數"
  },
  {
   "page": "Coherent",
@@ -2733,21 +2775,35 @@
   "page": "Coherent",
   "fig": "重點觀察",
   "label": "加權目標價（現金流折現權重 70%）",
-  "value": 194.8258891638801,
+  "value": 196.0968163016007,
   "source": "本頁計算：0.7 × 現金流折現 ＋ 0.3 × 同業比較"
  },
  {
   "page": "Coherent",
   "fig": "重點觀察",
+  "label": "PhotonLink 與長約營收 日曆年 2028（基準）",
+  "value": 2.0,
+  "source": "In!E163"
+ },
+ {
+  "page": "Coherent",
+  "fig": "重點觀察",
+  "label": "PhotonLink 與長約營收 日曆年 2029（基準）",
+  "value": 3.0,
+  "source": "In!E164"
+ },
+ {
+  "page": "Coherent",
+  "fig": "重點觀察",
   "label": "加權目標價（同業比較不調整）",
-  "value": 227.65904197785147,
+  "value": 235.9506760080495,
   "source": "本頁計算：0.5 × 現金流折現 ＋ 0.5 × 同業比較（未調整）"
  },
  {
   "page": "Coherent",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.557136789124492,
+  "value": -0.5558732805865736,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

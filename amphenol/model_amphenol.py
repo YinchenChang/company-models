@@ -240,6 +240,12 @@ class Model:
         V["ronic"] = V["wacc"] + I["ronic_sp"]
         V["nc"] = I["cash_v"] - I["debt_v"] - I["lease_v"] - I["nci_v"] - I["acq_pend"]
         O["tau"] = {y: w((y - 2027) + 0.5) for y in YF}
+        # 同業法時點：股價日＋12 個月起算的未來 12 個月（按天數；每週換價自動更新）
+        import datetime as _dt
+        t0 = _dt.date.fromisoformat(next(r["date"] for r in self.rows if r["name"] == "px")) + _dt.timedelta(days=365)
+        k0 = min(1.0, max(0.0, (_dt.date(t0.year, 12, 31) - t0).days / 365))
+        W3 = [(t0.year, k0), (t0.year + 1, 1 - k0)]
+        V["tgt_date"] = t0.isoformat(); V["w27"], V["w28"], V["w29"] = (dict(W3).get(y, 0.0) for y in (2027, 2028, 2029))
         D = V["S"] = {}
         for s in SC:
             R = O["S"][s]; d = D[s] = {}
@@ -253,7 +259,7 @@ class Model:
             d["ps_vd"] = (d["ev"] + d["nc_vd"]) / I["sh_v"]
             d["ps12"] = d["ps_vd"] * (1 + V["ke"]) ** I["t_tgt"] - I["dps_tgt"]
             d["tvsh"] = d["pv_tv"] / d["ev"]
-            d["feps"] = R["eps_adj"][2028]
+            d["feps"] = SUM(*[R["eps_adj"][y] * w(k) for y, k in W3 if k > 0])
             d["ebitda33"] = R["ebit"][2032] * (1 + V["g"]) + R["da"][2032] * (1 + V["g"])
         W = [I["tp_wA"], I["tp_wB"], I["tp_wC"]]
         V["dcf_tp"] = SUM(*[W[i] * D[s]["ps12"] for i, s in enumerate(SC)])

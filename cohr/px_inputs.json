@@ -154,6 +154,12 @@
      "anchor_close": 94.379997
     }
    ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "B36",
+   "kind": "datefn",
+   "anchor": "2026-11-20"
   }
  ]
 }
