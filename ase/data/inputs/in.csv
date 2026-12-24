@@ -9,7 +9,7 @@ fp_g,0.3,%,Assumed,0.1,0.5,台積電 CoWoS 2027 需求接近產能（Siliconomic
 cpo27,0.5,US$B,Interested-party,0.3,0.8,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：CPO 2027 over US$0.5 billion，含在 LEAP；4Q26 量產（3Q26 法說）,,CPO 營收 FY2027（情境 A 滲透率下；含在 LEAP）,https://www.bnext.com.tw/article/91677/ase_leap_revenue_2027_capex：2Q26 時稱 2026 年底小量（媒體）,source;source2
 el,0.5,x,Assumed,0.3,1.0,封裝面積大 → oS、測試時間與良率成本上升；後段金額不與面積等比例（與 Amkor 模型同值）,,每顆 LEAP 內容對封裝面積的彈性,第二來源：未找到,
 g_ms26,=Q!G7/Q!B7-1,%,Derived,,,Q 頁：FY2026 錨點 ÷ FY2025（主流＝ATM − LEAP）,,主流封測年增 FY2026（參考；錨點已由 Q 頁實績決定）,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：公司稱 2026 年 general market 成長逾 20%,source2
-g_ms27,0.15,%,Interested-party,0.05,0.22,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：公司預期 2027 年 general market 成長與 2026 相近（逾 20%；3Q26 法說）,,主流封測年增 FY2027,本模型基準取 15%（漲價與成熟製程滿載不必然延續）；行業變數，待併入 Siliconomics（非 AI 封測需求）,source
+g_ms27,0.2,%,Assumed,0.12,0.25,3Q26 法說逐字稿（Motley Fool）：公司預期 2027 年 general market 成長與 2026 相近（逾 20%；3Q26 法說）,,主流封測年增 FY2027,公司對 2027 年只說預期再發生一次、沒有給數字；20% 是以公司對 2026 年的說法「逾 20%」取下緣（FY2026 實際更高，見上一列）；低 12%＝漲價與成熟製程滿載不延續，高 25%＝接近 FY2026。前版基準 15%,source;source2
 g_msL,0.07,%,Assumed,0.02,0.12,非 AI 半導體封測長期成長；公司 3Q26：運算 +39%、車用工業 +14%、消費 +14%、通訊 +8%（年增）,,主流封測年增 FY2028–29,行業變數，待併入 Siliconomics（非 AI 封測需求）,
 g_ems27,0.1,%,Assumed,0.0,0.15,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：EMS 2027 成長，由 HPC 帶動（約占 EMS mid-teens、快速放量）；通訊、消費較弱（3Q26 法說）,,EMS 年增 FY2027,量化指引：未找到,source
 g_emsL,0.05,%,Assumed,0.0,0.08,FY2024→FY2025 EMS −5%（公司）；2026 年 2H 含 HPC 新案,,EMS 年增 FY2028–29,—,
@@ -28,15 +28,15 @@ capex27,13.0,US$B,Interested-party,11.5,15.0,https://www.fool.com/earnings/call-
 capi,0.3,%,Assumed,0.22,0.38,FY2025 US$5.5B × 31.0 ÷ 645.4＝26%；FY2026 約 42%（Q 頁）,,資本支出 ÷ 合併營收（FY2028–29）,LEAP 成長放緩後回落（Assumed）,
 life,8,年,Assumed,6,12,2026 年資本支出約 35% 為廠房設施（公司）；設備 5–7 年、廠房 20 年以上,,新增資本支出的平均折舊年限（廠房與設備混合）,混合年限：未找到,
 q4_da,27.0,NT$B,Assumed,,,1Q26 20.7、2Q26 24.6、3Q26 24.8（EBITDA − 營業利益；公司簡報推得）；3Q26 資本支出 US$3.9B,,4Q26 折舊攤提,—,
-ft,0.5,%,Assumed,0.4,0.6,FY2025→FY2026 錨點實測見 Q 頁（漲價、LEAP 組合、稼動率滿載）,,封測現金毛利增量 ÷ 封測營收增量（現金流通率）,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：公司稱 30% 毛利率由天花板變成基準、2027 逐季改善；BofA 估 AI／HPC 專案毛利率 35–45%,source2
+ft,0.547,%,Assumed,0.45,0.65,假設公司自己的 FY2025→FY2026 實測（0.547，見 Q 頁）延續到 FY2027–29；實測含漲價、LEAP 組合與滿載，外推不是實證,,封測現金毛利增量 ÷ 封測營收增量（現金流通率）,3Q26 法說逐字稿（Motley Fool）：公司稱 30% 毛利率由天花板變成基準、2027 逐季改善；BofA 估 AI／HPC 專案毛利率 35–45%。前版假設 0.50,source;source2
 phi,0.6,x,Assumed,0.3,1.0,FY2026 實測見 Q 頁,,營業費用成長對營收成長的彈性（FY2027 起）,公司：增加研發、人才與智慧工廠投入（2Q26 簡報）,
 nonop_f,-5.0,NT$B,Assumed,-8.0,-2.0,1Q26 +0.7、2Q26 +4.6（含投資評價利益 4.2、匯兌避險 1.5，淨利息 −1.9；媒體）、3Q26 −0.4（公司）,,營業外淨額（FY2027 起每年）,淨負債 ÷ 權益 3Q26 66%（2Q26 47%），2027 現金流為負（公司）,
 tax,0.17,%,Interested-party,0.15,0.2,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：2026 全年有效稅率 16–17%（3Q26 法說）,,有效稅率（FY2027 起）,FY2025 18.4%（公司損益推得）,source
 nci,3.0,NT$B,Derived,,,FY2025 1.2、1Q–3Q26 0.4／0.5／0.9（公司）,,非控制權益（FY2027 起每年）,—,
 sh_g,0.005,%,Assumed,,,"FY2025 4,339 → 3Q26 4,404 百萬股（淨利 ÷ 基本 EPS 推得）；員工認股與可轉債轉換",,基本股數年變動,—,
-q4_atm,0.12,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：4Q26 ATM 營收季增 11–13%（新台幣）；取中點,,4Q26 封測（ATM）季增,—,source
+q4_atm,0.173,%,Derived,,,"公司月營收（聯合報 2026-12-09，https://udn.com/news/story/7252/9930054；自由時報 2026-11-10，https://ec.ltn.com.tw/article/breakingnews/5635893）：封測 11 月 599.14 億（月增 5.4%）、推得 10 月 568.4 億；12 月假設與 11 月持平 → 全季約 1,766.7 億 ÷ 3Q26 合併口徑 1,506 億",,4Q26 封測（ATM）季增,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：指引 11–13%。前版取中點 12%,source;source2
 q4_atmgm,0.015,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：4Q26 ATM 毛利率季增 100–200 bps；取中點,,4Q26 封測毛利率增幅（百分點）,—,source
-q4_ems,0.0,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：4Q26 EMS 營收約持平；營業利益率約 2%,,4Q26 EMS 季增,—,source
+q4_ems,0.09,%,Derived,,,"公司月營收（聯合報 2026-12-09，https://udn.com/news/story/7252/9930054；自由時報 2026-11-10，https://ec.ltn.com.tw/article/breakingnews/5635893）：合併 10 月 886.15 億、11 月 950.30 億，扣封測後其餘；12 月假設與 11 月持平 → 全季約 1,020 億 ÷ 3Q26 同口徑 935.6 億",,4Q26 EMS 季增,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：指引約持平、營業利益率約 2%。前版 0%,source;source2
 q4_emsgm,0.08,%,Assumed,,,3Q26 8.3%；營業利益率指引由 3.3% 降到約 2%,,4Q26 EMS 毛利率,—,
 q4_opx,0.08,%,Assumed,,,3Q26 營業費用 20.8（毛利 − 營業利益）；以合併營業利益率指引 14.5–15.5% 校準,,4Q26 營業費用季增,—,
 q4_nonop,-0.5,NT$B,Assumed,,,3Q26 −0.4；淨負債上升,,4Q26 營業外淨額,—,
