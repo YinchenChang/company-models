@@ -4956,131 +4956,131 @@
    "price": {
     "value": 395.369995,
     "cell": "Val!B15",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "現價（2026-12-23 收盤）",
     "date": "2026-12-23"
    },
    "dcf": {
-    "value": 2.7104299270277,
+    "value": 15.6402857299686,
     "cell": "Val!B17",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 337.974737597457,
+    "value": 363.118908962568,
     "cell": "Val!B18",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 170.342583762242,
+    "value": 189.379597346268,
     "cell": "Val!B16",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.569156521950427,
+    "value": -0.521006652651352,
     "cell": "Val!B20",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "加權目標價上檔空間"
    },
    "rating": {
     "value": "強力放空",
     "cell": "Val!B24",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "強力放空",
     "cell": "Val!B28",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     177.373063369906,
-     170.056188136468,
-     163.884895406127
+     199.718207798972,
+     190.311023865506,
+     177.178133855089
     ],
     "cells": [
      "Val!B29",
      "Val!C29",
      "Val!D29"
     ],
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 35.0846060204343,
+    "value": 56.9933781083387,
     "cell": "Val!B32",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     47.5123928023859,
-     36.8387074538276,
-     19.148616371696
+     73.1702050574928,
+     58.7322904556273,
+     37.3387264646076
     ],
     "cells": [
      "Val!B33",
      "Val!C33",
      "Val!D33"
     ],
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "情境 DCF（股票薪酬加回）目標價 A／B／C"
    },
    "ai_net": {
     "values": [
-     3279.41466755713,
-     1498.88734614525,
-     -467.709632675182
+     3860.85002880915,
+     1766.38070597505,
+     -545.229923849914
     ],
     "cells": [
-     "PL_A!K49",
-     "PL!K49",
-     "PL_C!K49"
+     "PL_A!K51",
+     "PL!K51",
+     "PL_C!K51"
     ],
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
-    "cell": "In!A83",
-    "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+    "cell": "In!A84",
+    "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_q4（Derived）：FY2026 Q4 股票薪酬（現金流量表口徑）占營收｜%｜Derived｜Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）（網址見模型） 調節項股票薪酬（含雇主稅）174.103÷782.513 減雇主稅占營收 ptax（G14 口徑）；Q3 含重組相關股票薪酬 36.1 於"
    },
-   "version": "v0.3",
-   "date": "2026-12-03",
-   "xlsx": "20261203_Cloudflare個股模型_v0.3.xlsx",
+   "version": "v0.4",
+   "date": "2026-12-24",
+   "xlsx": "20261224_Cloudflare個股模型_v0.4.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
-     "value": 4746.58677631122,
+     "value": 8871.91770719382,
      "cell": "Val!B25",
-     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
      "label": "入不敷出判定用（收支關卡：FY2027–FY2031 自由現金流扣股利合計，情境 B）"
     },
     "abc": {
      "values": [
-      5446.71466150256,
-      4746.58677631122,
-      3329.01089092383
+      9810.06227771785,
+      8871.91770719382,
+      7262.08354329881
      ],
      "cells": [
       "Val!B26",
       "Val!C26",
       "Val!D26"
      ],
-     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
      "label": "收支關卡 A／B／C（FY2027–FY2031 自由現金流扣股利合計，US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.4.xlsx",
      "label": "入不敷出判定"
     },
     "status": "通過",
@@ -5089,10 +5089,10 @@
    "link": "models/cloudflare.html",
    "read": {
     "name": "Cloudflare",
-    "ver": "v2.0",
-    "date": "2026-12-18",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-11",
+    "ver": "v2.1",
+    "date": "2026-12-24",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-23",
     "page": "stocks/cloudflare.html",
     "url": "../stocks/cloudflare.html"
    },
@@ -9886,7 +9886,7 @@
     "ver": "v2.0",
     "date": "2026-12-21",
     "model_ver": "v0.1",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-23",
     "page": "stocks/spgi.html",
     "url": "../stocks/spgi.html"
    },
@@ -17047,7 +17047,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261222_Palantir個股模型_v0.4.xlsx；CrowdStrike 20261222_CrowdStrike個股模型_v0.3.1.xlsx；Palo Alto Networks 20261222_Palo Alto Networks個股模型_v0.5.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261222_HubSpot個股模型_v0.3.1.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.2.1.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261224_Cognizant個股模型_v0.2.1.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.1.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261222_Snowflake個股模型_v0.4.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261222_Palantir個股模型_v0.4.xlsx；CrowdStrike 20261222_CrowdStrike個股模型_v0.3.1.xlsx；Palo Alto Networks 20261222_Palo Alto Networks個股模型_v0.5.xlsx；Trend Micro 趨勢科技 20261222_趨勢科技個股模型_v0.4.xlsx；Salesforce 20261222_Salesforce個股模型_v0.5.xlsx；HubSpot 20261222_HubSpot個股模型_v0.3.1.xlsx；Accenture 20261222_Accenture個股模型_v0.4.1.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261222_野村總研個股模型_v0.4.xlsx；AppLovin 20261222_AppLovin個股模型_v0.3.1.xlsx；Naver 20261222_Naver個股模型_v0.4.xlsx；LY Corp 20261222_LY個股模型_v0.3.1.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261224_Cloudflare個股模型_v0.4.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261224_CyberAgent個股模型_v0.2.1.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261224_Cognizant個股模型_v0.2.1.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261223_Capcom個股模型_v0.2.1.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261223_萬代南夢宮個股模型_v0.1.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261222_騰訊個股模型_v0.1.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261223_阿里巴巴個股模型_v0.1.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261223_ADP個股模型_v0.1.1.xlsx；Publicis 20261221_Publicis個股模型_v0.1.xlsx；Shopify 20261221_Shopify個股模型_v0.1.xlsx；Booking Holdings 20261221_Booking個股模型_v0.1.xlsx；Spotify 20261221_Spotify個股模型_v0.1.xlsx；電通 Dentsu 20261224_電通集團個股模型_v0.1.1.xlsx；美圖 20261221_美圖公司個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
