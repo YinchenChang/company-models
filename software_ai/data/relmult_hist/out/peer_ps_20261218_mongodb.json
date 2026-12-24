@@ -5,7 +5,7 @@
  "companies": {
   "mongodb": {
    "ticker": "MDB",
-   "own_ps": 7.827,
+   "own_ps": 7.4137,
    "groups": {
     "all": {
      "peer_median_ps": 17.1454,
@@ -15,7 +15,7 @@
      "n_stale": 0,
      "stale": [],
      "peers": {
-      "SNOW": 19.1242,
+      "SNOW": 17.6321,
       "DDOG": 17.1454,
       "NET": 49.1531,
       "DT": 6.805,

@@ -8,16 +8,16 @@
    "own_ps": 17.1454,
    "groups": {
     "all": {
-     "peer_median_ps": 7.827,
+     "peer_median_ps": 7.4137,
      "n_peers": 5,
      "n_listed": 5,
      "missing": [],
      "n_stale": 0,
      "stale": [],
      "peers": {
-      "SNOW": 19.1242,
+      "SNOW": 17.6321,
       "NET": 49.1531,
-      "MDB": 7.827,
+      "MDB": 7.4137,
       "DT": 6.805,
       "ESTC": 4.4903
      },
@@ -26,7 +26,7 @@
       "median": 9.75,
       "n_peers": 5
      },
-     "change_vs_db": -0.1972307692307692,
+     "change_vs_db": -0.23962051282051278,
      "note": ""
     }
    }

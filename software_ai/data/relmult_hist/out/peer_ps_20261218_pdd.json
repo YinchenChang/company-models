@@ -5,7 +5,7 @@
  "companies": {
   "pdd": {
    "ticker": "PDD",
-   "own_ps": 1.8526,
+   "own_ps": 1.8489,
    "groups": {
     "all": {
      "peer_median_ps": 1.0947,

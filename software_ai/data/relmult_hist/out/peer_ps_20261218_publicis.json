@@ -8,7 +8,7 @@
    "own_ps": 1.4073,
    "groups": {
     "all": {
-     "peer_median_ps": 0.5914999999999999,
+     "peer_median_ps": 0.5916,
      "n_peers": 4,
      "n_listed": 4,
      "missing": [],
@@ -17,7 +17,7 @@
      "peers": {
       "OMC": 0.951,
       "WPP_L": 0.3303,
-      "DENTSU": 0.587,
+      "DENTSU": 0.5872,
       "HAVAS": 0.596
      },
      "db_last_quarter": {
@@ -25,7 +25,7 @@
       "median": 0.56,
       "n_peers": 4
      },
-     "change_vs_db": 0.05624999999999969,
+     "change_vs_db": 0.05642857142857127,
      "note": ""
     }
    }
