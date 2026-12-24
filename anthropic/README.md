@@ -12,6 +12,10 @@ Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不�
 - 交接：`docs/handoff/Anthropic_handoff.md`；進度：`docs/reports/20261008_anthropic_進度.md`
 - 工作規範：`CLAUDE.md`
 
+## v0.3.1：同業倍數改用一致算法（2026-12-25）
+
+工作單 `docs/workorders/20261225_v0.3.1.md`、報告 `docs/reports/20261225_v0.3.1.md`。`val_comp_method` 0 → 1；加權目標價 123.14 → 91.06（12-23 收盤 152.91），評等放空。設 0 回到 v0.3.0。
+
 ## v0.3.0：營收改以公司自己的數據為起點重估（2026-12-24）
 
 工作單 `docs/workorders/20261224_v0.3.0.md`、報告 `docs/reports/20261224_v0.3.0.md`。新頁 `RevEst`（`builder/revest.py`）；每項改動都有開關，全部關閉即回到 v0.2.6。逐項影響 `data/val_effects.csv`、全部假設逐項改成低、高端的結果 `data/input_scan.csv`（`tools/input_scan.py`）。摘要 HTML 重寫成只呈現現行版（`tools/build_html.py`），不再產生「個股模型」HTML；閱讀版在 `markets/stock_pages/site/anthropic.html`。
