@@ -53,9 +53,15 @@ HI = "Hi 投資證券 2024-07-26 報告（舊，只作歷史對照）：2024 上
 SBS = "SBS Biz 2026-10-01 債市收盤：韓國國庫債 10 年期 4.436% https://biz.sbs.co.kr/amp/article/20000337916"
 CSV = "Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）"
 LINE_I = "physical_ai/lines/industrial_robot/dist/20261116_工業機器人單位經濟_v0.1.xlsx"
-UBT = "physical_ai/ubtech/dist/20261224_優必選個股模型_v0.2.xlsx"
-RBR = "physical_ai/rainbow_robotics/dist/20261224_RainbowRobotics個股模型_v0.2.xlsx"
-TMN = "physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx"
+def _peer_book(folder):
+    """同業個股模型的現行成品（dist 只有一份）；不寫死檔名，同業升版後每週換價才不會因找不到舊檔而失敗。"""
+    d = os.path.join("physical_ai", folder, "dist")
+    x = [f for f in os.listdir(os.path.join(ROOT, d)) if f.endswith(".xlsx") and not f.startswith("~")]
+    assert len(x) == 1, (d, x)
+    return f"{d}/{x[0]}"
+
+
+UBT, RBR, TMN = _peer_book("ubtech"), _peer_book("rainbow_robotics"), _peer_book("techman")
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方，賣方有承銷與交易誘因）"
 MED = "媒體轉述公司說法（立場：公司宣傳）"
