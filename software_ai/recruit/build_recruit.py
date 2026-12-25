@@ -81,8 +81,9 @@ PSROWS_D = {x[1]: x[3] for x in PSROWS}
 PSROWS_N = {k_: [x for x in PSROWS if x[0] == k_] for k_ in SEGS}
 PSDB = {k_: PSJ[GN[k_]]["db_last_quarter"]["median"] for k_ in SEGS}
 # 全公司對「分部加權同業 P/S」的歷史中位（Sens 對照案）：逐季 Recruit 全公司 P/S ÷ Σ（權重 × 分部同業中位 P/S）；
-# 權重＝情境 B 目標時點 TTM 分部營收（十億日圓，Val 頁 C 欄）；sens_recruit.py 會比對基準活頁簿的實際值（相差 > 1% 即失敗）
-CO_W = {"hrt": 2183.9, "stf": 1879.1, "mmt": 604.5}
+# 權重＝情境 B 目標時點 TTM 分部營收（十億日圓，Val 頁 C 欄）；sens_recruit.py 會比對基準活頁簿的實際值，
+# 相差 > 1%（例：每週換價後日圓匯率變動）時更新 data/co_w.json 並重建基準
+CO_W = json.load(open(os.path.join(HERE, "data", "co_w.json"), encoding="utf-8"))["CO_W"]
 _ser = {k_: {r_["q"]: r_ for r_ in RMG[GN[k_]]["ps_series"]} for k_ in SEGS}
 _co = []
 for _q_ in _ser["mmt"]:
