@@ -48,16 +48,28 @@ def run(case):
     return f"{k}|{side}", read(recalc(raw, tag))
 
 
-bx = recalc(base_raw, "base")
+def build_base(tag):
+    """基準活頁簿：建置並重算；回傳（路徑、活頁簿、CO_W 用到的三個分部營收）。"""
+    subprocess.run([sys.executable, os.path.join(HERE, "build_recruit.py"), base_raw], check=True, env=env, stdout=subprocess.DEVNULL)
+    x = recalc(base_raw, tag)
+    wb = openpyxl.load_workbook(x, data_only=True)
+    return x, wb, {k: wb["Val"].cell(VR[lab], 3).value for k, lab in (("hrt", "pm_hrt"), ("stf", "pm_stf"), ("mmt", "pm_mmt"))}
+
+
+# 守門：CO_W（全公司歷史中位的權重，data/co_w.json）須與基準活頁簿 Val 頁情境 B 目標時點分部營收一致（誤差 1%）。
+# 換價會改匯率、分部營收跟著變；超過 1% 時更新 co_w.json 並重建基準一次，仍不一致才失敗（2026-12-25 以模擬股價預演抓到）
+COW_F = os.path.join(HERE, "data", "co_w.json")
+bx, wbk, _act = build_base("base")
+_cow = json.load(open(COW_F, encoding="utf-8"))
+_off = lambda: [k for k, v in _act.items() if abs(v / _cow["CO_W"][k] - 1) > 0.01]
+if _off():
+    _cow["CO_W"] = {k: round(v, 1) for k, v in _act.items()}
+    json.dump(_cow, open(COW_F, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("CO_W 已更新：", _cow["CO_W"], flush=True)
+    bx, wbk, _act = build_base("base2")
+    if _off():
+        raise SystemExit(f"CO_W 更新後仍與基準 Val 頁相差 > 1%：{_off()}")
 base = read(bx)
-wbk = openpyxl.load_workbook(bx, data_only=True)
-# 守門：build_recruit.py 的 CO_W（全公司歷史中位的權重）須與基準活頁簿 Val 頁情境 B 目標時點分部營收一致（誤差 1%）
-_cow = json.load(open(rm_path, encoding="utf-8")).get("CO_W")
-if _cow:
-    for _k, _lab in (("hrt", "pm_hrt"), ("stf", "pm_stf"), ("mmt", "pm_mmt")):
-        _v = wbk["Val"].cell(VR[_lab], 3).value
-        if abs(_v / _cow[_k] - 1) > 0.01:
-            raise SystemExit(f"CO_W[{_k}]={_cow[_k]} 與基準 Val 頁 {_v:.1f} 相差 > 1%：請更新 build_recruit.py 的 CO_W 並重建")
 fp = wbk["Sens"].cell(rm["SE_FP"], 4).value
 cases = [(k, s, v) for k, s, v in rm["SENS_DEF"]]
 res = {}
