@@ -28,9 +28,9 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 @media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
 </style></head><body><div class="wrap">
 <header><h1>Siliconomics｜晶片與硬體供應鏈的錢、成長、瓶頸</h1><p class="sub">第 2 層：每蓋 1 GW 的錢分給誰、哪個環節長得快、哪裡會卡住。每張圖下方可展開看算法與來源。</p><p class="meta">模型版本：Siliconomics <b>v0.26</b>（2026-12-26）<span class="sep">｜</span><span style="white-space:nowrap">本頁最後更新：<b>2026-12-26</b></span></p></header>
-<div class="lead"><h3>先講結論</h3><ol><li><b>錢</b>：每 GW 約 $38B 的 IT 設備，NVIDIA 能確認拿 44%、記憶體約 15%、台積電約 2%；另有 22% 目前說不清歸誰。</li><li><b>成長</b>：快過機房本身的是 HBM、AI 高速 PCB、AI 銅箔基板 CCL、AI 電源、液冷、GPU／ASIC 晶片。HBM 主要靠 2027 年漲價，不是連續成長。</li><li><b>最大的不確定</b>：2027 年晶片這邊算出的部署量比機房那邊高 37%，還沒有解釋。2026 年差 4%，但要先假設約 4 GW 已出貨還沒上線；不假設就差 30%。硬體個股讀的是較高的那一側。</li><li><b>瓶頸</b>：HBM 到 2027 年都賣光；2028 年是否轉鬆取決於出貨量，本模型不下定論。</li></ol></div>
-<div class="tiles"><div class="tile"><div class="k">每 GW IT 設備</div><div class="v">$37.6B <span class="u"></span></div><div class="n">2027 年主力機種</div></div><div class="tile"><div class="k">NVIDIA 能確認的份額</div><div class="v">44% <span class="u"></span></div><div class="n">加上不明加價 59%</div></div><div class="tile"><div class="k">HBM 需求÷供給 2027</div><div class="v">100% <span class="u"></span></div><div class="n">2028 年基準 81%</div></div><div class="tile"><div class="k">2027 年兩邊差距</div><div class="v">37% <span class="u"></span></div><div class="n">2026 年 4%，靠時差假設</div></div></div>
-<nav><a href="#c1">圖1 錢分給誰</a><a href="#c2">圖2 成長</a><a href="#c3">圖3 份額</a><a href="#c4">圖4 兩邊對帳</a><a href="#c5">圖5 瓶頸</a><a href="#c6">圖6 記憶體價格</a><a href="#t2">表2 金額</a><a href="#t3">表3 弱點</a></nav>
+<div class="lead"><h3>先講結論</h3><ol><li><b>錢</b>：每 GW 約 $38B 的 IT 設備，NVIDIA 能確認拿 44%、記憶體約 15%、台積電約 2%；另有 22% 目前說不清歸誰。</li><li><b>成長</b>：快過機房本身的是 HBM、AI 高速 PCB、AI 銅箔基板 CCL、AI 電源、液冷、GPU／ASIC 晶片。HBM 主要靠 2027 年漲價，不是連續成長。</li><li><b>最大的不確定</b>：2027 年部署量，晶片這邊原本算出 30.9 GW、機房那邊 23.2 GW，差距只能解釋一部分。本頁改用介於兩者之間的 27.8 GW，是合理預設、不是已證實。72 檔硬體個股中有 11 檔的評等會隨這個選擇改變。</li><li><b>瓶頸</b>：HBM 到 2027 年都偏緊；2028 年是否轉鬆取決於出貨量，本模型不下定論。</li></ol></div>
+<div class="tiles"><div class="tile"><div class="k">每 GW IT 設備</div><div class="v">$37.6B <span class="u"></span></div><div class="n">2027 年主力機種</div></div><div class="tile"><div class="k">NVIDIA 能確認的份額</div><div class="v">44% <span class="u"></span></div><div class="n">加上不明加價 59%</div></div><div class="tile"><div class="k">HBM 需求÷供給 2027</div><div class="v">95% <span class="u"></span></div><div class="n">2028 年基準 76%</div></div><div class="tile"><div class="k">2027 年部署量</div><div class="v">27.8 GW <span class="u"></span></div><div class="n">機房側 23.2、晶片側 30.9</div></div></div>
+<nav><a href="#c1">圖1 錢分給誰</a><a href="#c2">圖2 成長</a><a href="#c3">圖3 份額</a><a href="#c4">圖4 兩邊對帳</a><a href="#c5">圖5 瓶頸</a><a href="#c6">圖6 記憶體價格</a><a href="#t2">表2 金額</a><a href="#t3">表3 弱點</a><a href="#t5">表5 個股評等</a></nav>
 <section class="card" id="c1">
 <div class="kind">圖 1｜每 GW 的錢分給誰</div><h2>每蓋 1 GW 的 AI 機房，IT 設備的錢最後進了誰的口袋？</h2>
 <p class="take">以 2027 年主力機種 Vera Rubin NVL72 計，每 GW 的 IT 設備約 <b>$37.6B</b>。NVIDIA 能確認拿走 <b>44%</b>（GPU 毛利加上網通、CPU 等產品，不含付給記憶體廠與台積電的錢，所以比圖 3 的營收占比低）；如果分不清歸屬的匣級加價全算它的，是 59%。記憶體拿走 <b>15%</b>，若採用每架 100 萬美元 NAND 的假設則是 22%。台積電只拿 2%，雖然少了它一顆晶片都做不出來。灰色兩項是目前講不清楚的錢，合計 22%，不能拿來推薦任何一家公司。</p>
@@ -91,52 +91,50 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 <details><summary>怎麼算的、資料從哪來</summary><p>每架金額 × 每 GW 機架數。假設 2027 年 HBM 漲價由 NVIDIA 吸收、機架售價不變；若全額轉嫁，每 GW 約多 14 億美元。機架售價 840 萬美元來自券商 2026 年 5 月的物料成本估計，不是成交價。NAND 每架 100 萬美元是媒體轉述券商的說法；用公開規格（每匣 4 顆資料碟加 1 顆開機碟、單碟最大 7.68 TB）乘企業級 SSD 價格只得到約 30–37 萬美元，差額原因未知。GPU 毛利是「模組售價 − HBM − 台積電 − 其他製造」，未扣研發。</p><p class="src">來源：晶片內容橋接表 v0.2.4 r1（markets/chip_bridge）Bridge 頁 D 欄。</p></details>
 </section><section class="card" id="c2">
 <div class="kind">圖 2｜哪個環節長得最快</div><h2>2026 到 2029 年，哪些環節長得比機房本身快？</h2>
-<p class="take">同期每年新增部署量放大 1.47 倍，這是所有環節的共同底盤。<b>HBM、AI 高速 PCB、AI 銅箔基板 CCL、AI 電源、液冷、GPU／ASIC 晶片</b>快過底盤兩成以上，代表每 GW 用得更多或賣得更貴。HBM 的成長集中在 2027 年一年（3.1 倍），其中單價就占 2.0 倍；之後金額大致持平，所以它是<b>漲價故事，不是連續三年的成長故事</b>。底盤本身還沒定案（見圖 4）：底盤若改用需求側讀數，各環節的金額都會變小。</p>
+<p class="take">同期每年新增部署量放大 1.29 倍，這是所有環節的共同底盤。<b>HBM、AI 高速 PCB、AI 銅箔基板 CCL、AI 電源、液冷、GPU／ASIC 晶片</b>快過底盤兩成以上，代表每 GW 用得更多或賣得更貴。HBM 的成長集中在 2027 年一年（2.9 倍），其中單價就占 2.0 倍；之後金額大致持平，所以它是<b>漲價故事，不是連續三年的成長故事</b>。底盤本身還沒定案（見圖 4）：底盤若改用機房側讀數，各環節的金額都會變小。</p>
 <svg viewBox="0 0 860 348" role="img">
 <line x1="190.0" x2="190.0" y1="34" y2="304" class="grid zero"/>
 <text x="190.0" y="320" class="tick" text-anchor="middle">0</text>
-<line x1="340.0" x2="340.0" y1="34" y2="304" class="grid"/>
-<text x="340.0" y="320" class="tick" text-anchor="middle">1</text>
-<line x1="490.0" x2="490.0" y1="34" y2="304" class="grid"/>
-<text x="490.0" y="320" class="tick" text-anchor="middle">2</text>
-<line x1="640.0" x2="640.0" y1="34" y2="304" class="grid"/>
-<text x="640.0" y="320" class="tick" text-anchor="middle">3</text>
+<line x1="390.0" x2="390.0" y1="34" y2="304" class="grid"/>
+<text x="390.0" y="320" class="tick" text-anchor="middle">1</text>
+<line x1="590.0" x2="590.0" y1="34" y2="304" class="grid"/>
+<text x="590.0" y="320" class="tick" text-anchor="middle">2</text>
 <line x1="790.0" x2="790.0" y1="34" y2="304" class="grid"/>
-<text x="790.0" y="320" class="tick" text-anchor="middle">4</text>
+<text x="790.0" y="320" class="tick" text-anchor="middle">3</text>
 <text x="790" y="340" class="unit" text-anchor="end">單位：倍（2029 年 ÷ 2026 年）</text>
 <text x="182" y="53" class="lab" text-anchor="end">HBM</text>
-<rect x="190.0" y="39" width="463.6" height="20" rx="2" fill="#257de0" data-tip="HBM｜3.09 倍（2029 年 ÷ 2026 年）"/>
-<text x="659.6" y="53" class="val">3.09</text>
+<rect x="190.0" y="39" width="567.2" height="20" rx="2" fill="#257de0" data-tip="HBM｜2.84 倍（2029 年 ÷ 2026 年）"/>
+<text x="763.2" y="53" class="val">2.84</text>
 <text x="182" y="83" class="lab" text-anchor="end">AI 高速 PCB</text>
-<rect x="190.0" y="69" width="430.7" height="20" rx="2" fill="#257de0" data-tip="AI 高速 PCB｜2.87 倍（2029 年 ÷ 2026 年）"/>
-<text x="626.7" y="83" class="val">2.87</text>
+<rect x="190.0" y="69" width="501.2" height="20" rx="2" fill="#257de0" data-tip="AI 高速 PCB｜2.51 倍（2029 年 ÷ 2026 年）"/>
+<text x="697.2" y="83" class="val">2.51</text>
 <text x="182" y="113" class="lab" text-anchor="end">AI 銅箔基板 CCL</text>
-<rect x="190.0" y="99" width="418.4" height="20" rx="2" fill="#257de0" data-tip="AI 銅箔基板 CCL｜2.79 倍（2029 年 ÷ 2026 年）"/>
-<text x="614.4" y="113" class="val">2.79</text>
+<rect x="190.0" y="99" width="486.8" height="20" rx="2" fill="#257de0" data-tip="AI 銅箔基板 CCL｜2.43 倍（2029 年 ÷ 2026 年）"/>
+<text x="682.8" y="113" class="val">2.43</text>
 <text x="182" y="143" class="lab" text-anchor="end">AI 電源</text>
-<rect x="190.0" y="129" width="353.6" height="20" rx="2" fill="#257de0" data-tip="AI 電源｜2.36 倍（2029 年 ÷ 2026 年）"/>
-<text x="549.6" y="143" class="val">2.36</text>
+<rect x="190.0" y="129" width="411.5" height="20" rx="2" fill="#257de0" data-tip="AI 電源｜2.06 倍（2029 年 ÷ 2026 年）"/>
+<text x="607.5" y="143" class="val">2.06</text>
 <text x="182" y="173" class="lab" text-anchor="end">液冷</text>
-<rect x="190.0" y="159" width="343.3" height="20" rx="2" fill="#257de0" data-tip="液冷｜2.29 倍（2029 年 ÷ 2026 年）"/>
-<text x="539.3" y="173" class="val">2.29</text>
+<rect x="190.0" y="159" width="399.5" height="20" rx="2" fill="#257de0" data-tip="液冷｜2.00 倍（2029 年 ÷ 2026 年）"/>
+<text x="595.5" y="173" class="val">2.00</text>
 <text x="182" y="203" class="lab" text-anchor="end">GPU／ASIC 晶片</text>
-<rect x="190.0" y="189" width="282.3" height="20" rx="2" fill="#257de0" data-tip="GPU／ASIC 晶片｜1.88 倍（2029 年 ÷ 2026 年）"/>
-<text x="478.3" y="203" class="val">1.88</text>
+<rect x="190.0" y="189" width="334.6" height="20" rx="2" fill="#257de0" data-tip="GPU／ASIC 晶片｜1.67 倍（2029 年 ÷ 2026 年）"/>
+<text x="530.6" y="203" class="val">1.67</text>
 <text x="182" y="233" class="lab" text-anchor="end">AI 伺服器 CPU</text>
-<rect x="190.0" y="219" width="254.1" height="20" rx="2" fill="#257de0" data-tip="AI 伺服器 CPU｜1.69 倍（2029 年 ÷ 2026 年）"/>
-<text x="450.1" y="233" class="val">1.69</text>
+<rect x="190.0" y="219" width="306.9" height="20" rx="2" fill="#257de0" data-tip="AI 伺服器 CPU｜1.53 倍（2029 年 ÷ 2026 年）"/>
+<text x="502.9" y="233" class="val">1.53</text>
 <text x="182" y="263" class="lab" text-anchor="end">AI 伺服器組裝</text>
-<rect x="190.0" y="249" width="223.3" height="20" rx="2" fill="#257de0" data-tip="AI 伺服器組裝｜1.49 倍（2029 年 ÷ 2026 年）"/>
-<text x="419.3" y="263" class="val">1.49</text>
+<rect x="190.0" y="249" width="259.8" height="20" rx="2" fill="#257de0" data-tip="AI 伺服器組裝｜1.30 倍（2029 年 ÷ 2026 年）"/>
+<text x="455.8" y="263" class="val">1.30</text>
 <text x="182" y="293" class="lab" text-anchor="end">（對照）部署 GW</text>
-<rect x="190.0" y="279" width="221.0" height="20" rx="2" fill="#9aa0a6" data-tip="（對照）部署 GW｜1.47 倍（2029 年 ÷ 2026 年）"/>
-<text x="417.0" y="293" class="val">1.47</text>
-<line x1="411.0" x2="411.0" y1="28" y2="304" class="ref"/><text x="416.0" y="24" class="refl">部署量 1.47 倍</text>
+<rect x="190.0" y="279" width="257.2" height="20" rx="2" fill="#9aa0a6" data-tip="（對照）部署 GW｜1.29 倍（2029 年 ÷ 2026 年）"/>
+<text x="453.2" y="293" class="val">1.29</text>
+<line x1="447.2" x2="447.2" y1="28" y2="304" class="ref"/><text x="452.2" y="24" class="refl">部署量 1.29 倍</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>各環節市場＝基準部署 GW × 每 GW 內容金額，或顆數 × 每顆內容。AI 伺服器組裝含晶片的轉手金額，不能和晶片相加。HBM 2026 年用生產顆數（760 萬）、部署量用認列出貨顆數（681 萬），兩個倍數的基期略有不同。液冷滲透率以 GW 計 2027 年 75%；TrendForce 以晶片顆數計接近 60%，口徑不同，若以後者計，液冷成長較慢。2028 年以後每 GW 內容多為假設。CPU 只算 AI 機房內的 CPU，其中 2028、2029 年「另外配的 CPU」是假設，取低值時 CPU 會長得比底盤慢。</p><p class="src">來源：Siliconomics v0.26 快照：各 SIF_*Mkt_Base、SIF_HBM_Mkt_Base、SIF_HBM_Price_Base、SIF_DeployGW_Base。</p></details>
 </section><section class="card" id="c3">
 <div class="kind">圖 3｜晶片金額與份額</div><h2>自研晶片搶走 NVIDIA 多少生意？</h2>
-<p class="take">顆數上已經搶走一大半：自研晶片（TPU、Trainium 與其他）2027 年占 <b>61%</b> 的顆數。金額上還沒有：NVIDIA 仍占 <b>74%</b>（2026 年 80%）。這個占比最弱的一環是自研晶片的單價，它沒有公開售價、全是假設；單價取高值或低值，2027 年 NVIDIA 占比會落在 <b>67%–79%</b>。若 HBM 漲價不轉嫁給自研晶片的客戶，占比是 79%。另外 NVIDIA 的金額包含系統與網通、自研晶片只算晶片，所以 NVIDIA 的占比偏高估。能放心說的是「顆數掉得快、金額掉得慢」，不能說「占比就是 74%」。</p>
+<p class="take">顆數上已經搶走一大半：自研晶片（TPU、Trainium 與其他）2027 年占 <b>64%</b> 的顆數。金額上還沒有：NVIDIA 仍占 <b>71%</b>（2026 年 80%）。這個占比最弱的一環是自研晶片的單價，它沒有公開售價、全是假設；單價取高值或低值，2027 年 NVIDIA 占比會落在 <b>65%–77%</b>。若 HBM 漲價不轉嫁給自研晶片的客戶，占比是 77%。另外 NVIDIA 的金額包含系統與網通、自研晶片只算晶片，所以 NVIDIA 的占比偏高估。能放心說的是「顆數掉得快、金額掉得慢」，不能說「占比就是 71%」。</p>
 <svg viewBox="0 0 860 380" role="img">
 <rect x="224.0" y="34" width="486.0" height="302" class="fc"/>
 <text x="230.0" y="47" class="fcl">預估 →</text>
@@ -163,75 +161,73 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 <rect x="111.0" y="199.6" width="64.0" height="2.8" rx="2" fill="#f2a600" data-tip="AWS Trainium｜2026｜16.0 十億美元／年"/>
 <rect x="111.0" y="197.2" width="64.0" height="1.0" rx="2" fill="#ee7fac" data-tip="其他 ASIC｜2026｜8.00 十億美元／年"/>
 <text x="143.0" y="190.2" class="val" text-anchor="middle">463</text>
-<rect x="273.0" y="144.1" width="64.0" height="190.9" rx="2" fill="#257de0" data-tip="NVIDIA｜2027｜639 十億美元／年"/>
-<rect x="273.0" y="127.6" width="64.0" height="14.4" rx="2" fill="#f47230" data-tip="AMD｜2027｜54.5 十億美元／年"/>
-<rect x="273.0" y="100.2" width="64.0" height="25.4" rx="2" fill="#00b894" data-tip="Google TPU｜2027｜90.7 十億美元／年"/>
-<rect x="273.0" y="92.2" width="64.0" height="6.0" rx="2" fill="#f2a600" data-tip="AWS Trainium｜2027｜26.5 十億美元／年"/>
-<rect x="273.0" y="76.4" width="64.0" height="13.8" rx="2" fill="#ee7fac" data-tip="其他 ASIC｜2027｜52.4 十億美元／年"/>
-<text x="305.0" y="69.4" class="val" text-anchor="middle">863</text>
-<rect x="435.0" y="114.0" width="64.0" height="221.0" rx="2" fill="#257de0" data-tip="NVIDIA｜2028｜738 十億美元／年"/>
-<rect x="435.0" y="97.7" width="64.0" height="14.3" rx="2" fill="#f47230" data-tip="AMD｜2028｜54.0 十億美元／年"/>
-<rect x="435.0" y="71.9" width="64.0" height="23.8" rx="2" fill="#00b894" data-tip="Google TPU｜2028｜85.3 十億美元／年"/>
-<rect x="435.0" y="64.2" width="64.0" height="5.7" rx="2" fill="#f2a600" data-tip="AWS Trainium｜2028｜25.4 十億美元／年"/>
-<rect x="435.0" y="50.6" width="64.0" height="11.6" rx="2" fill="#ee7fac" data-tip="其他 ASIC｜2028｜45.0 十億美元／年"/>
-<text x="467.0" y="43.6" class="val" text-anchor="middle">948</text>
-<rect x="597.0" y="134.1" width="64.0" height="200.9" rx="2" fill="#257de0" data-tip="NVIDIA｜2029｜672 十億美元／年"/>
-<rect x="597.0" y="119.5" width="64.0" height="12.6" rx="2" fill="#f47230" data-tip="AMD｜2029｜48.3 十億美元／年"/>
-<rect x="597.0" y="96.8" width="64.0" height="20.7" rx="2" fill="#00b894" data-tip="Google TPU｜2029｜75.2 十億美元／年"/>
-<rect x="597.0" y="90.0" width="64.0" height="4.8" rx="2" fill="#f2a600" data-tip="AWS Trainium｜2029｜22.4 十億美元／年"/>
-<rect x="597.0" y="78.1" width="64.0" height="9.9" rx="2" fill="#ee7fac" data-tip="其他 ASIC｜2029｜39.3 十億美元／年"/>
-<text x="629.0" y="71.1" class="val" text-anchor="middle">857</text>
+<rect x="273.0" y="167.4" width="64.0" height="167.6" rx="2" fill="#257de0" data-tip="NVIDIA｜2027｜562 十億美元／年"/>
+<rect x="273.0" y="150.9" width="64.0" height="14.4" rx="2" fill="#f47230" data-tip="AMD｜2027｜54.5 十億美元／年"/>
+<rect x="273.0" y="123.5" width="64.0" height="25.4" rx="2" fill="#00b894" data-tip="Google TPU｜2027｜90.7 十億美元／年"/>
+<rect x="273.0" y="115.5" width="64.0" height="6.0" rx="2" fill="#f2a600" data-tip="AWS Trainium｜2027｜26.5 十億美元／年"/>
+<rect x="273.0" y="99.7" width="64.0" height="13.8" rx="2" fill="#ee7fac" data-tip="其他 ASIC｜2027｜52.4 十億美元／年"/>
+<text x="305.0" y="92.7" class="val" text-anchor="middle">786</text>
+<rect x="435.0" y="138.0" width="64.0" height="197.0" rx="2" fill="#257de0" data-tip="NVIDIA｜2028｜659 十億美元／年"/>
+<rect x="435.0" y="122.5" width="64.0" height="13.5" rx="2" fill="#f47230" data-tip="AMD｜2028｜51.5 十億美元／年"/>
+<rect x="435.0" y="97.9" width="64.0" height="22.6" rx="2" fill="#00b894" data-tip="Google TPU｜2028｜81.3 十億美元／年"/>
+<rect x="435.0" y="90.6" width="64.0" height="5.3" rx="2" fill="#f2a600" data-tip="AWS Trainium｜2028｜24.2 十億美元／年"/>
+<rect x="435.0" y="77.6" width="64.0" height="11.0" rx="2" fill="#ee7fac" data-tip="其他 ASIC｜2028｜42.9 十億美元／年"/>
+<text x="467.0" y="70.6" class="val" text-anchor="middle">859</text>
+<rect x="597.0" y="159.3" width="64.0" height="175.7" rx="2" fill="#257de0" data-tip="NVIDIA｜2029｜588 十億美元／年"/>
+<rect x="597.0" y="145.7" width="64.0" height="11.7" rx="2" fill="#f47230" data-tip="AMD｜2029｜45.2 十億美元／年"/>
+<rect x="597.0" y="124.4" width="64.0" height="19.3" rx="2" fill="#00b894" data-tip="Google TPU｜2029｜70.4 十億美元／年"/>
+<rect x="597.0" y="118.1" width="64.0" height="4.3" rx="2" fill="#f2a600" data-tip="AWS Trainium｜2029｜21.0 十億美元／年"/>
+<rect x="597.0" y="107.0" width="64.0" height="9.1" rx="2" fill="#ee7fac" data-tip="其他 ASIC｜2029｜36.8 十億美元／年"/>
+<text x="629.0" y="100.0" class="val" text-anchor="middle">762</text>
 <rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">NVIDIA</text>
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">AMD</text>
 <rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">Google TPU</text>
 <rect x="718" y="99" width="10" height="10" rx="2" fill="#f2a600"/><text x="733" y="108" class="lab">AWS Trainium</text>
 <rect x="718" y="119" width="10" height="10" rx="2" fill="#ee7fac"/><text x="733" y="128" class="lab">其他 ASIC</text>
-</svg><p class="how" style="margin:10px 0 4px"><b>顆數占比／金額占比</b></p><div class="tw"><table><thead><tr><th class="">廠商</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th></tr></thead><tbody><tr><td class="">NVIDIA</td><td class="n">47%／80%</td><td class="n">31%／74%</td><td class="n">30%／78%</td><td class="n">29%／78%</td></tr><tr><td class="">AMD</td><td class="n">5%／5%</td><td class="n">7%／6%</td><td class="n">8%／6%</td><td class="n">8%／6%</td></tr><tr><td class="">Google TPU</td><td class="n">27%／10%</td><td class="n">27%／11%</td><td class="n">29%／9%</td><td class="n">29%／9%</td></tr><tr><td class="">AWS Trainium</td><td class="n">14%／3%</td><td class="n">12%／3%</td><td class="n">12%／3%</td><td class="n">13%／3%</td></tr><tr><td class="">其他 ASIC</td><td class="n">7%／2%</td><td class="n">22%／6%</td><td class="n">21%／5%</td><td class="n">21%／5%</td></tr></tbody></table></div>
+</svg><p class="how" style="margin:10px 0 4px"><b>顆數占比／金額占比</b></p><div class="tw"><table><thead><tr><th class="">廠商</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th></tr></thead><tbody><tr><td class="">NVIDIA</td><td class="n">47%／80%</td><td class="n">29%／71%</td><td class="n">28%／77%</td><td class="n">27%／77%</td></tr><tr><td class="">AMD</td><td class="n">5%／5%</td><td class="n">8%／7%</td><td class="n">8%／6%</td><td class="n">9%／6%</td></tr><tr><td class="">Google TPU</td><td class="n">27%／10%</td><td class="n">28%／12%</td><td class="n">30%／9%</td><td class="n">30%／9%</td></tr><tr><td class="">AWS Trainium</td><td class="n">14%／3%</td><td class="n">13%／3%</td><td class="n">13%／3%</td><td class="n">13%／3%</td></tr><tr><td class="">其他 ASIC</td><td class="n">7%／2%</td><td class="n">23%／7%</td><td class="n">21%／5%</td><td class="n">21%／5%</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>金額＝出貨顆數 × 每顆金額，合計與模型一致（本頁重算後核對）。NVIDIA 2026 年顆數由公司營收推算，每顆金額為模型推導值。AMD 與自研晶片的每顆金額在 2026 年基準上，加上 HBM 成本變動的全額轉嫁（假設）。2028 年起的平台比例是假設。Rubin Ultra 沿用 NVIDIA 展示過的四晶粒規格；多家報導稱量產版改為兩晶粒，NVIDIA 未證實，若成立，2028 年由晶片推得的部署量約少 15%。</p><p class="src">來源：Siliconomics v0.26 快照：SIF_UnitsShip_*、SIF_GpuAsicMkt_Base、SIF_it_*、SIF_nvr_*、SIF_ppr_rb、SIF_pa_*、SIF_HBM_GBperUnit、SIF_HBM_Price_Base。</p></details>
 </section><section class="card" id="c4">
 <div class="kind">圖 4｜兩條路對不對得上</div><h2>從晶片出貨算的部署量，和從機房算的一樣嗎？</h2>
-<p class="take"><b>2026 年是有條件的一致</b>：晶片這邊 20.2 GW；機房那邊上線 15.6 GW，加上 3.9 GW「已出貨、還沒上線」的時差與庫存假設，是 19.4 GW，差 4%。不加這個假設，差 30%；照本模型自訂的 15% 上限只加一部分，差 9%。所以狀態仍是待定。<b>2027 年對不上</b>：晶片這邊 30.9 GW，比機房那邊 22.6 GW 高 <b>37%</b>，目前沒有解釋，可能是更多的庫存或時間差（已經計入 0.7 GW），或其中一邊高估，現有資料分不出來。NVIDIA 占比不是原因：同樣以 GW 計，兩邊都約 55%（機房那邊的占比有一部分取自本層，所以不算互相驗證）。要注意晶片這邊的 2027 年主要靠 NVIDIA 自己的指引與供給上限推得，<b>不是獨立驗證</b>；相對獨立、從買方預算推的讀數是 4.87 百萬顆，比本層採用的 6.38 低 24%。硬體個股目前讀較高的那一側，如果機房這邊才對，它們 2027 年起的營收預期要下修。</p>
+<p class="take"><b>2027 年對不上，所以本頁不再採用較高的晶片那一側。</b>原本晶片這邊算出 30.9 GW，機房那邊只有 22.6 GW。把能量化的原因逐項加總，中值只解釋 2.4 GW，還有 5.9 GW 說不清（表 4）；各項都取高值則幾乎可以全部解釋，所以也不能說晶片那邊一定錯。基準改用 <b>27.8 GW</b>：NVIDIA 顆數取「公司說法」與「買方預算」各半，再更正 AMD 的成本。機房那邊補上漏算的 Anthropic TPU 後是 23.2 GW，基準仍高 20%；把其他原因的中值也加回去（24.2 GW），還高 15%，<b>是合理的預設，不是已證實的數字</b>（標籤 Derived）。另一個檢驗是拿 2026 年的 AI 設備支出（前三季實績加第四季估計），乘上四家機構對 2027 年資本支出的成長預測，得到 22.8–28.0 GW，基準落在上緣（這個方法也來自買方預算，和機房那邊不算兩份獨立證據）。<b>2026 年是有條件的一致</b>：晶片這邊 20.2 GW；機房那邊上線 15.6 GW，要加上 4.3 GW「已出貨、還沒上線」的假設才到 20.0 GW；不加，差 29%。</p>
 <svg viewBox="0 0 860 380" role="img">
 <rect x="224.0" y="34" width="486.0" height="302" class="fc"/>
 <text x="230.0" y="47" class="fcl">預估 →</text>
 <line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
 <text x="54" y="340.0" class="tick" text-anchor="end">0</text>
-<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
-<text x="54" y="264.5" class="tick" text-anchor="end">10</text>
-<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
-<text x="54" y="189.0" class="tick" text-anchor="end">20</text>
-<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
-<text x="54" y="113.5" class="tick" text-anchor="end">30</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">20</text>
 <line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
-<text x="54" y="38.0" class="tick" text-anchor="end">40</text>
+<text x="54" y="38.0" class="tick" text-anchor="end">30</text>
 <text x="12" y="18" class="unit">年新增部署 GW</text>
 <text x="143.0" y="354" class="tick" text-anchor="middle">2026</text>
 <text x="305.0" y="354" class="tick" text-anchor="middle">2027</text>
 <text x="467.0" y="354" class="tick" text-anchor="middle">2028</text>
 <text x="629.0" y="354" class="tick" text-anchor="middle">2029</text>
-<rect x="112.0" y="183.4" width="30.0" height="152.6" rx="2" fill="#257de0" data-tip="本層基準｜2026｜20.2 年新增部署 GW"/>
-<text x="127.0" y="177.4" class="val" text-anchor="middle">20.2</text>
-<rect x="144.0" y="189.2" width="30.0" height="146.8" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2026｜19.4 年新增部署 GW"/>
-<text x="159.0" y="183.2" class="val" text-anchor="middle">19.4</text>
-<rect x="274.0" y="102.5" width="30.0" height="233.5" rx="2" fill="#257de0" data-tip="本層基準｜2027｜30.9 年新增部署 GW"/>
-<text x="289.0" y="96.5" class="val" text-anchor="middle">30.9</text>
-<rect x="306.0" y="165.3" width="30.0" height="170.7" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2027｜22.6 年新增部署 GW"/>
-<text x="321.0" y="159.3" class="val" text-anchor="middle">22.6</text>
-<rect x="436.0" y="89.7" width="30.0" height="246.3" rx="2" fill="#257de0" data-tip="本層基準｜2028｜32.6 年新增部署 GW"/>
-<text x="451.0" y="83.7" class="val" text-anchor="middle">32.6</text>
-<rect x="468.0" y="156.0" width="30.0" height="180.0" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2028｜23.8 年新增部署 GW"/>
-<text x="483.0" y="150.0" class="val" text-anchor="middle">23.8</text>
-<rect x="598.0" y="111.2" width="30.0" height="224.8" rx="2" fill="#257de0" data-tip="本層基準｜2029｜29.8 年新增部署 GW"/>
-<text x="613.0" y="105.2" class="val" text-anchor="middle">29.8</text>
-<rect x="630.0" y="171.7" width="30.0" height="164.3" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2029｜21.8 年新增部署 GW"/>
-<text x="645.0" y="165.7" class="val" text-anchor="middle">21.8</text>
+<rect x="112.0" y="132.6" width="30.0" height="203.4" rx="2" fill="#257de0" data-tip="本層基準｜2026｜20.2 年新增部署 GW"/>
+<text x="127.0" y="126.6" class="val" text-anchor="middle">20.2</text>
+<rect x="144.0" y="135.1" width="30.0" height="200.9" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2026｜20.0 年新增部署 GW"/>
+<text x="159.0" y="129.1" class="val" text-anchor="middle">20.0</text>
+<rect x="274.0" y="56.5" width="30.0" height="279.5" rx="2" fill="#257de0" data-tip="本層基準｜2027｜27.8 年新增部署 GW"/>
+<text x="289.0" y="50.5" class="val" text-anchor="middle">27.8</text>
+<rect x="306.0" y="102.6" width="30.0" height="233.4" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2027｜23.2 年新增部署 GW"/>
+<text x="321.0" y="96.6" class="val" text-anchor="middle">23.2</text>
+<rect x="436.0" y="44.1" width="30.0" height="291.9" rx="2" fill="#257de0" data-tip="本層基準｜2028｜29.0 年新增部署 GW"/>
+<text x="451.0" y="38.1" class="val" text-anchor="middle">29.0</text>
+<rect x="468.0" y="92.3" width="30.0" height="243.7" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2028｜24.2 年新增部署 GW"/>
+<text x="483.0" y="86.3" class="val" text-anchor="middle">24.2</text>
+<rect x="598.0" y="74.5" width="30.0" height="261.5" rx="2" fill="#257de0" data-tip="本層基準｜2029｜26.0 年新增部署 GW"/>
+<text x="613.0" y="68.5" class="val" text-anchor="middle">26.0</text>
+<rect x="630.0" y="117.7" width="30.0" height="218.3" rx="2" fill="#f47230" data-tip="機房推得（不含中國）｜2029｜21.7 年新增部署 GW"/>
+<text x="645.0" y="111.7" class="val" text-anchor="middle">21.7</text>
 <rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">本層基準</text>
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">機房推得（不含中國）</text>
-</svg><p class="how" style="margin:10px 0 4px"><b>表 1｜NVIDIA 顆數的各種讀數（百萬封裝）</b></p><div class="tw"><table><thead><tr><th class="">讀數</th><th class="n">百萬顆</th><th class="">性質</th><th class="">怎麼來</th></tr></thead><tbody><tr><td class="">2026 年｜封裝產出（生產）</td><td class="n">7.60</td><td class="">券商估計</td><td class="">上游（台積電、HBM、測試）用這個</td></tr><tr><td class="">2026 年｜NVIDIA 認列出貨</td><td class="n">6.81</td><td class="">公司營收推算</td><td class="">下游（伺服器、電源、散熱）用這個</td></tr><tr><td class="">2027 年｜買方資本支出推得（需求）</td><td class="n">4.87</td><td class="">相對獨立於 NVIDIA 指引</td><td class="">買方資本支出 × AI 占比 × NVIDIA 份額 ÷ 每封裝營收</td></tr><tr><td class="">2027 年｜NVIDIA 指引推得</td><td class="n">6.34</td><td class="">公司自己的說法</td><td class="">FY2028 營收約 +75% ÷ 每封裝營收</td></tr><tr><td class="">2027 年｜台積電封裝產能推得</td><td class="n">6.42</td><td class="">供給上限</td><td class="">CoWoS 晶圓 × NVIDIA 份額 × 每片顆數</td></tr><tr><td class="">2027 年｜HBM 供給推得</td><td class="n">6.64</td><td class="">供給上限</td><td class="">HBM 位元 × NVIDIA 份額 ÷ 每封裝容量</td></tr><tr><td class="">2027 年｜<b>本層採用（中位）</b></td><td class="n"><b>6.38</b></td><td class="">自建估計</td><td class="">2027 年 2 月 NVIDIA 年報後重估</td></tr></tbody></table></div>
-<details><summary>怎麼算的、資料從哪來</summary><p>兩邊都不含中國本土機房。機房推得＝Wattonomics 不含中國的年新增上線 GW，換成部署時點與成本等值。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，所以這兩年的差距是算法延續 2027 年的差距，不是新證據。若直接用晶片顆數的假設推，2028、2029 年會是 45、51 GW，因為沒有外部預測，不採用。2026 年生產比認列多 0.79 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。</p><p class="src">來源：siliconomics/data/baseline_status.json；siliconomics_nv_readings.csv（由營收、資本支出、CoWoS、HBM 四種方法推得，算法見 Siliconomics v0.26 建置報告）；NVIDIA 10-K、10-Q 存貨。</p></details>
+</svg><p class="how" style="margin:10px 0 4px"><b>表 1｜NVIDIA 顆數的各種讀數（百萬封裝）</b></p><div class="tw"><table><thead><tr><th class="">讀數</th><th class="n">百萬顆</th><th class="">性質</th><th class="">怎麼來</th></tr></thead><tbody><tr><td class="">2026 年｜封裝產出（生產）</td><td class="n">7.60</td><td class="">券商估計</td><td class="">上游（台積電、HBM、測試）用這個</td></tr><tr><td class="">2026 年｜NVIDIA 認列出貨</td><td class="n">6.81</td><td class="">公司營收推算</td><td class="">下游（伺服器、電源、散熱）用這個</td></tr><tr><td class="">2027 年｜買方資本支出推得（需求）</td><td class="n">4.87</td><td class="">相對獨立於 NVIDIA 指引（採用時占一半）</td><td class="">買方資本支出 × AI 占比 × NVIDIA 份額 ÷ 每封裝營收</td></tr><tr><td class="">2027 年｜NVIDIA 指引推得</td><td class="n">6.34</td><td class="">公司自己的說法（採用時占一半）</td><td class="">FY2028 營收約 +75% ÷ 每封裝營收</td></tr><tr><td class="">2027 年｜台積電封裝產能推得</td><td class="n">6.42</td><td class="">供給上限（不列入平均）</td><td class="">CoWoS 晶圓 × NVIDIA 份額 × 每片顆數</td></tr><tr><td class="">2027 年｜HBM 供給推得</td><td class="n">6.64</td><td class="">供給上限（不列入平均）</td><td class="">HBM 位元 × NVIDIA 份額 ÷ 每封裝容量</td></tr><tr><td class="">2027 年｜<b>本層採用</b></td><td class="n"><b>5.61</b></td><td class="">Derived，不是已證實</td><td class="">公司說法與買方預算各半；2027 年 2 月 NVIDIA 年報後重估</td></tr></tbody></table></div><p class="how" style="margin:14px 0 4px"><b>表 4｜2027 年的差距拆成哪些原因（GW，成本等值；正值＝能解釋的差距）</b></p><div class="tw"><table><thead><tr><th class="">原因</th><th class="n">低</th><th class="n">中</th><th class="n">高</th><th class="">哪一側</th><th class="">標籤</th><th class="">依據</th></tr></thead><tbody><tr><td class="">AMD 每顆 IT 資本支出抓太高</td><td class="n">+0.4</td><td class="n"><b>+0.8</b></td><td class="n">+1.2</td><td class="">晶片側偏高（已改）</td><td class="">Analogy</td><td class="">原假設每顆 10 萬美元；Helios 整櫃報價約 500–550 萬美元（二手）推得約 8 萬（7–9 萬）× 150 萬顆</td></tr><tr><td class="">自研晶片顆數重複或高估</td><td class="n">−1.1</td><td class="n"><b>0.0</b></td><td class="n">+0.8</td><td class="">晶片側可能偏高或偏低</td><td class="">Assumed</td><td class="">低＝DIGITIMES 的 2027 年 TPU 伺服器數換算約 710 萬顆（本層 550 萬）；高＝其他自研晶片取區間低端 300 萬顆（本層 450 萬；摩根大通未說明是否含中國晶片）</td></tr><tr><td class="">機房側漏算 Anthropic 直接向 Broadcom 取得的 TPU</td><td class="n">0.0</td><td class="n"><b>+0.6</b></td><td class="n">+1.1</td><td class="">機房側偏低</td><td class="">Derived（Broadcom 說法；Interested-party）</td><td class="">Wattonomics 估 2027 年上線 0–0.96–1.57 GW IT（已扣掉已列站點），再乘 0.67 換成成本等值</td></tr><tr><td class="">買方資本支出低於指引或共識</td><td class="n">0.0</td><td class="n"><b>+0.3</b></td><td class="n">+2.7</td><td class="">機房側偏低</td><td class="">Interested-party（公司指引、券商共識）</td><td class="">中＝Wattonomics 比對共識約 +0.35 GW IT；高＝高盛 1.2 兆美元（本專案五家合計約 1.05 兆）</td></tr><tr><td class="">汰換舊機、資本支出未含的部分</td><td class="n">0.0</td><td class="n"><b>+0.2</b></td><td class="n">+0.8</td><td class="">機房側偏低</td><td class="">Assumed</td><td class="">Wattonomics：0–0.28–0.96 GW IT（壽命 6 年），÷ 1.16</td></tr><tr><td class="">每顆功耗與機房損耗</td><td class="n">−0.8</td><td class="n"><b>+0.3</b></td><td class="n">+1.3</td><td class="">可能雙向</td><td class="">Assumed</td><td class="">只影響由站點或容量推得的三分之一；高＝每機架實際約 190 kW 而非滿載；低＝機房預留一成不用</td></tr><tr><td class="">已出貨未上線（超過已計入的 0.66）</td><td class="n">0.0</td><td class="n"><b>+0.1</b></td><td class="n">+0.4</td><td class="">機房側偏低</td><td class="">Assumed</td><td class="">延遲 4.5 → 6 個月、未上線庫存 10% → 20%</td></tr><tr><td class=""><b>合計</b></td><td class="n">−1.5</td><td class="n"><b>+2.4</b></td><td class="n">+8.3</td><td class=""></td><td class=""></td><td class="">原差距 8.3 GW；中值下還有 5.9 GW 說不清</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p><b>為什麼這裡寫 15.6 和 23.2，Wattonomics 頁寫 16.8 和 26.5？</b>同一份資料、兩種單位：Wattonomics 是機房上線當年的實體電力；這裡先換成晶片出貨的時點（2026 年的 15.6 是還沒換時點、只換算成本的值），再把較便宜的自研晶片折算成 NVIDIA 機房的成本。兩邊都不含中國本土機房。台積電封裝產能（642 萬顆）與 HBM（664 萬顆）只證明做得出來，不證明有人買，所以不列入平均；NVIDIA 3,900 億美元的採購承諾也一樣，它說的是供應商會交貨。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，不是新證據；若直接用晶片顆數的假設推，會是 42、48 GW，因為沒有外部預測，不採用。2026 年生產比認列多 0.79 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。</p><p class="src">來源：siliconomics/data/baseline_status.json；siliconomics_nv_readings.csv、siliconomics_gap27.csv、siliconomics_capex27.csv（算法見 Siliconomics v0.26 建置報告第 3 節）；Wattonomics 2027 年差距表；NVIDIA 10-K、10-Q。</p></details>
 </section><section class="card" id="c5">
 <div class="kind">圖 5｜瓶頸</div><h2>HBM 與先進封裝會缺到什麼時候？</h2>
-<p class="take">HBM 在 2026、2027 年都是賣光的（2027 年需求占供給 100%），這點有三家記憶體廠的說法支持。<b>2028 年會不會鬆，本模型不能下定論</b>：用本層較低的基準部署量，HBM 降到 81%；用未縮放的晶片顆數，則是 112%、仍然缺。先進封裝（CoWoS）在模型裡一直有餘裕（2027 年 78%），但摩根大通估 2027–2028 年缺約兩成；ABF 載板本模型 2028 年轉為過剩 9%，券商則估缺三成以上。三個分歧原因不同：HBM 主要看 2028 年出貨多少顆；CoWoS 就算用未縮放的顆數也不缺（80%），分歧在產能與每顆用量；ABF 看 AI 以外的需求。</p>
+<p class="take">三家記憶體廠都說 2027 年已接近售罄；本模型算出 2027 年需求占供給 95%，偏緊但不到全滿。<b>2028 年會不會鬆，本模型不能下定論</b>：用本層較低的基準部署量，HBM 降到 76%；用未縮放的晶片顆數，則是 110%、仍然缺。先進封裝（CoWoS）在模型裡一直有餘裕（2027 年 74%），但摩根大通估 2027–2028 年缺約兩成；ABF 載板本模型 2028 年轉為過剩 12%，券商則估缺三成以上。三個分歧原因不同：HBM 主要看 2028 年出貨多少顆；CoWoS 就算用未縮放的顆數也不缺（78%），分歧在產能與每顆用量；ABF 看 AI 以外的需求。</p>
 <svg viewBox="0 0 860 380" role="img">
 <rect x="224.0" y="34" width="486.0" height="302" class="fc"/>
 <text x="230.0" y="47" class="fcl">預估 →</text>
@@ -254,37 +250,37 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 <text x="629.0" y="354" class="tick" text-anchor="middle">2029</text>
 <line x1="62" x2="710" y1="94.4" y2="94.4" class="ref"/>
 <text x="68" y="89.4" class="refl">100%＝剛好用完</text>
-<path d="M143.0,94.4 L305.0,95.6 L467.0,65.7 L629.0,75.7" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<path d="M143.0,94.4 L305.0,106.4 L467.0,71.0 L629.0,80.8" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
 <circle cx="143.0" cy="94.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：未縮放顆數｜2026｜100 %"/>
-<circle cx="305.0" cy="95.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：未縮放顆數｜2027｜99.5 %"/>
-<circle cx="467.0" cy="65.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：未縮放顆數｜2028｜112 %"/>
-<circle cx="629.0" cy="75.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：未縮放顆數｜2029｜108 %"/>
-<text x="467.0" y="56.7" class="val" text-anchor="middle">112</text>
-<text x="629.0" y="66.7" class="val" text-anchor="middle">108</text>
-<path d="M143.0,94.4 L305.0,95.6 L467.0,139.4 L629.0,184.1" fill="none" stroke="#f47230" stroke-width="2.2"/>
+<circle cx="305.0" cy="106.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：未縮放顆數｜2027｜95.0 %"/>
+<circle cx="467.0" cy="71.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：未縮放顆數｜2028｜110 %"/>
+<circle cx="629.0" cy="80.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：未縮放顆數｜2029｜106 %"/>
+<text x="467.0" y="62.0" class="val" text-anchor="middle">110</text>
+<text x="629.0" y="71.8" class="val" text-anchor="middle">106</text>
+<path d="M143.0,94.4 L305.0,106.4 L467.0,152.4 L629.0,196.6" fill="none" stroke="#f47230" stroke-width="2.2"/>
 <circle cx="143.0" cy="94.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：基準｜2026｜100 %"/>
-<circle cx="305.0" cy="95.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：基準｜2027｜99.5 %"/>
-<circle cx="467.0" cy="139.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：基準｜2028｜81.4 %"/>
-<circle cx="629.0" cy="184.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：基準｜2029｜62.9 %"/>
-<text x="305.0" y="86.6" class="val" text-anchor="middle">99.5</text>
-<text x="467.0" y="130.4" class="val" text-anchor="middle">81.4</text>
-<text x="629.0" y="175.1" class="val" text-anchor="middle">62.9</text>
-<path d="M143.0,140.6 L305.0,147.5 L467.0,196.0 L629.0,229.6" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="305.0" cy="106.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：基準｜2027｜95.0 %"/>
+<circle cx="467.0" cy="152.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：基準｜2028｜76.0 %"/>
+<circle cx="629.0" cy="196.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="HBM：基準｜2029｜57.7 %"/>
+<text x="305.0" y="97.4" class="val" text-anchor="middle">95.0</text>
+<text x="467.0" y="143.4" class="val" text-anchor="middle">76.0</text>
+<text x="629.0" y="187.6" class="val" text-anchor="middle">57.7</text>
+<path d="M143.0,140.6 L305.0,157.2 L467.0,205.7 L629.0,238.0" fill="none" stroke="#257de0" stroke-width="2.2"/>
 <circle cx="143.0" cy="140.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="CoWoS：基準｜2026｜80.9 %"/>
-<circle cx="305.0" cy="147.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="CoWoS：基準｜2027｜78.0 %"/>
-<circle cx="467.0" cy="196.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="CoWoS：基準｜2028｜57.9 %"/>
-<circle cx="629.0" cy="229.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="CoWoS：基準｜2029｜44.1 %"/>
+<circle cx="305.0" cy="157.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="CoWoS：基準｜2027｜74.0 %"/>
+<circle cx="467.0" cy="205.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="CoWoS：基準｜2028｜53.9 %"/>
+<circle cx="629.0" cy="238.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="CoWoS：基準｜2029｜40.6 %"/>
 <text x="143.0" y="131.6" class="val" text-anchor="middle">80.9</text>
-<text x="305.0" y="138.5" class="val" text-anchor="middle">78.0</text>
-<text x="467.0" y="187.0" class="val" text-anchor="middle">57.9</text>
-<circle cx="720" cy="75.7" r="4" fill="#f47230"/><text x="728" y="79.7" class="lab">HBM：未縮放顆數 108</text>
-<circle cx="720" cy="184.1" r="4" fill="#f47230"/><text x="728" y="188.1" class="lab">HBM：基準 62.9</text>
-<circle cx="720" cy="229.6" r="4" fill="#257de0"/><text x="728" y="233.6" class="lab">CoWoS：基準 44.1</text>
-</svg><div class="tw"><table><thead><tr><th class="">環節</th><th class="">本模型 2028</th><th class="">較緊的外部看法</th><th class="">什麼情況下本模型是錯的</th></tr></thead><tbody><tr><td class="">HBM</td><td class="">81%</td><td class="">高盛：2028 年缺約 2%；摩根大通：2028 年價格再漲約 15%</td><td class="">2028 年部署量接近晶片出貨推得的水準</td></tr><tr><td class="">CoWoS</td><td class="">58%</td><td class="">摩根大通：2027–2028 年缺約 20%</td><td class="">擴產落後，或每顆用的封裝面積更大</td></tr><tr><td class="">ABF 載板</td><td class="">過剩 9%</td><td class="">券商：2027 年缺約 24–25%、2028 年約 37%</td><td class="">AI 以外的需求（CPU、交換器）比模型高</td></tr></tbody></table></div>
-<details><summary>怎麼算的、資料從哪來</summary><p>比值＝需求 ÷ 供給。2026 年 HBM 供給被設成等於需求（三家都稱售罄），所以 100% 是設定，不是算出來的。2027 年供給年增 55%，算法本身就用了 TrendForce 的 HBM 晶圓占比，所以和 TrendForce 出貨年增五到六成接近，不算獨立佐證；若用 53%，需求就略高於供給。供給是本層由擴產計畫推得。Rubin Ultra 若改成兩晶粒、每封裝 192 GB，2028 年未縮放的 HBM 需求約少兩成，會降到 90% 左右、由缺轉為剛好夠。外部看法多為二手轉述。</p><p class="src">來源：Siliconomics v0.26 快照：SIF_HBMUtil_Base、SIF_CoWoSUtil_Base、SIF_ABFGap_Base、SIF_HBM_DemandGrossEB、SIF_HBM_SupplyEB。</p></details>
+<text x="305.0" y="148.2" class="val" text-anchor="middle">74.0</text>
+<text x="467.0" y="196.7" class="val" text-anchor="middle">53.9</text>
+<circle cx="720" cy="80.8" r="4" fill="#f47230"/><text x="728" y="84.8" class="lab">HBM：未縮放顆數 106</text>
+<circle cx="720" cy="196.6" r="4" fill="#f47230"/><text x="728" y="200.6" class="lab">HBM：基準 57.7</text>
+<circle cx="720" cy="238.0" r="4" fill="#257de0"/><text x="728" y="242.0" class="lab">CoWoS：基準 40.6</text>
+</svg><div class="tw"><table><thead><tr><th class="">環節</th><th class="">本模型 2028</th><th class="">較緊的外部看法</th><th class="">什麼情況下本模型是錯的</th></tr></thead><tbody><tr><td class="">HBM</td><td class="">76%</td><td class="">高盛：2028 年缺約 2%；摩根大通：2028 年價格再漲約 15%</td><td class="">2028 年部署量接近晶片出貨推得的水準</td></tr><tr><td class="">CoWoS</td><td class="">54%</td><td class="">摩根大通：2027–2028 年缺約 20%</td><td class="">擴產落後，或每顆用的封裝面積更大</td></tr><tr><td class="">ABF 載板</td><td class="">過剩 12%</td><td class="">券商：2027 年缺約 24–25%、2028 年約 37%</td><td class="">AI 以外的需求（CPU、交換器）比模型高</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>比值＝需求 ÷ 供給。2026 年 HBM 供給被設成等於需求（三家都稱售罄），所以 100% 是設定，不是算出來的。2027 年供給年增 55%，算法本身就用了 TrendForce 的 HBM 晶圓占比，所以和 TrendForce 出貨年增五到六成接近，不算獨立佐證；若用 53%，需求占供給也只升到 96%。供給是本層由擴產計畫推得。Rubin Ultra 若改成兩晶粒、每封裝 192 GB，2028 年未縮放的 HBM 需求約少兩成，會降到約 88%、由缺轉鬆。外部看法多為二手轉述。</p><p class="src">來源：Siliconomics v0.26 快照：SIF_HBMUtil_Base、SIF_CoWoSUtil_Base、SIF_ABFGap_Base、SIF_HBM_DemandGrossEB、SIF_HBM_SupplyEB。</p></details>
 </section><section class="card" id="c6">
 <div class="kind">圖 6｜記憶體價格</div><h2>記憶體價格什麼時候轉弱？</h2>
-<p class="take">以 2025 年第一季為 100，2026 年底一般 DRAM 約 <b>658</b>、NAND 約 561。基準假設 DRAM 在 2027 年高檔持平、2028 年均價跌 20%；NAND 從 2027 年初開始跌、2028 年均價跌 30%。<b>最脆弱的是 NAND</b>：照現在的擴產計畫，2028、2029 年廠商要比計畫<b>少產 16%、27%</b>，供需才會平衡，基準的緩跌才說得通；保守情境（需求再低約 8%）是 2028 年跌約 66%；基準需求下不減產會跌多少，模型沒有算。</p>
+<p class="take">以 2025 年第一季為 100，2026 年底一般 DRAM 約 <b>658</b>、NAND 約 561。基準假設 DRAM 在 2027 年高檔持平、2028 年均價跌 20%；NAND 從 2027 年初開始跌、2028 年均價跌 30%。<b>最脆弱的是 NAND</b>：照現在的擴產計畫，2028、2029 年廠商要比計畫<b>少產 18%、29%</b>，供需才會平衡，基準的緩跌才說得通；保守情境（需求再低約 8%）是 2028 年跌約 66%；基準需求下不減產會跌多少，模型沒有算。</p>
 <svg viewBox="0 0 860 380" role="img">
 <rect x="266.6" y="34" width="443.4" height="302" class="fc"/>
 <text x="272.6" y="47" class="fcl">預估 →</text>
@@ -357,14 +353,19 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 <details><summary>怎麼算的、資料從哪來</summary><p>每季合約價季增率連乘。2026 年第四季：DRAM 是研調預估，NAND 是用研調預估扣掉公司已實現的漲幅。2027 年起是本層假設。DRAM 2028 年跌幅參考高盛（−19%）與 Omdia（−12%），比伯恩斯坦與廣發（約 −50%）樂觀；前者假設的 AI 晶片顆數比本層基準高，所以 DRAM 路徑也偏樂觀。</p><p class="src">來源：Siliconomics v0.26 快照 rows：cq_*、cqB_*、nq_*、nqB_*；markets/nand NAND 市場模型 Ann 頁。</p></details>
 </section><section class="card" id="t2">
 <div class="kind">表 2｜各環節一年多少錢</div><h2>圖 2 背後的金額（十億美元）</h2>
-<p class="take">2027 年晶片 $848B、HBM $170B；電源、液冷、PCB 各約 $8–21B，金額小、對單一公司卻可能很大。AI 電源的口徑分歧最大：瑞銀估 2026、2027 年 $17.7B、$38.2B，約是本模型的兩倍，原因是否為範圍不同尚未釐清。</p>
-<div class="tw"><table><thead><tr><th class="">環節</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2029 ÷ 2026</th></tr></thead><tbody><tr><td class="">GPU／ASIC 晶片</td><td class="n">449.4</td><td class="n">847.8</td><td class="n">935.3</td><td class="n">845.6</td><td class="n">1.88 倍</td></tr><tr><td class="">AI 伺服器 CPU</td><td class="n">27.7</td><td class="n">44.9</td><td class="n">47.2</td><td class="n">47.0</td><td class="n">1.69 倍</td></tr><tr><td class="">AI 伺服器組裝</td><td class="n">547.1</td><td class="n">845.9</td><td class="n">892.2</td><td class="n">814.3</td><td class="n">1.49 倍</td></tr><tr><td class="">AI 電源</td><td class="n">9.1</td><td class="n">18.6</td><td class="n">22.2</td><td class="n">21.4</td><td class="n">2.36 倍</td></tr><tr><td class="">液冷</td><td class="n">4.1</td><td class="n">7.6</td><td class="n">9.8</td><td class="n">9.4</td><td class="n">2.29 倍</td></tr><tr><td class="">AI 高速 PCB</td><td class="n">9.1</td><td class="n">21.1</td><td class="n">25.8</td><td class="n">26.1</td><td class="n">2.87 倍</td></tr><tr><td class="">AI 銅箔基板 CCL</td><td class="n">7.1</td><td class="n">16.3</td><td class="n">19.9</td><td class="n">19.7</td><td class="n">2.79 倍</td></tr><tr><td class="">HBM</td><td class="n">55.2</td><td class="n">170.4</td><td class="n">181.8</td><td class="n">170.7</td><td class="n">3.09 倍</td></tr><tr><td class="">（對照）部署 GW</td><td class="n">20.2</td><td class="n">30.9</td><td class="n">32.6</td><td class="n">29.8</td><td class="n">1.47 倍</td></tr></tbody></table></div>
+<p class="take">2027 年晶片 $772B、HBM $163B；電源、液冷、PCB 各約 $7–19B，金額小、對單一公司卻可能很大。AI 電源的口徑分歧最大：瑞銀估 2026、2027 年 $17.7B、$38.2B，約是本模型的兩倍，原因是否為範圍不同尚未釐清。</p>
+<div class="tw"><table><thead><tr><th class="">環節</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2029 ÷ 2026</th></tr></thead><tbody><tr><td class="">GPU／ASIC 晶片</td><td class="n">449.4</td><td class="n">772.5</td><td class="n">847.5</td><td class="n">751.9</td><td class="n">1.67 倍</td></tr><tr><td class="">AI 伺服器 CPU</td><td class="n">27.7</td><td class="n">45.0</td><td class="n">43.5</td><td class="n">42.6</td><td class="n">1.53 倍</td></tr><tr><td class="">AI 伺服器組裝</td><td class="n">547.1</td><td class="n">759.5</td><td class="n">793.2</td><td class="n">710.6</td><td class="n">1.30 倍</td></tr><tr><td class="">AI 電源</td><td class="n">9.1</td><td class="n">16.7</td><td class="n">19.7</td><td class="n">18.7</td><td class="n">2.06 倍</td></tr><tr><td class="">液冷</td><td class="n">4.1</td><td class="n">6.8</td><td class="n">8.7</td><td class="n">8.2</td><td class="n">2.00 倍</td></tr><tr><td class="">AI 高速 PCB</td><td class="n">9.1</td><td class="n">18.9</td><td class="n">23.0</td><td class="n">22.8</td><td class="n">2.51 倍</td></tr><tr><td class="">AI 銅箔基板 CCL</td><td class="n">7.1</td><td class="n">14.6</td><td class="n">17.7</td><td class="n">17.2</td><td class="n">2.43 倍</td></tr><tr><td class="">HBM</td><td class="n">55.2</td><td class="n">162.7</td><td class="n">169.8</td><td class="n">156.6</td><td class="n">2.84 倍</td></tr><tr><td class="">（對照）部署 GW</td><td class="n">20.2</td><td class="n">27.8</td><td class="n">29.0</td><td class="n">26.0</td><td class="n">1.29 倍</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>都用本層基準部署量。這裡的晶片金額已扣掉 NVIDIA 整櫃內的 CPU，所以比圖 3 的合計低約 2–3%。晶片金額含 NVIDIA 的網通與系統，組裝只算系統廠經手的部分，兩者範圍不同，組裝可能小於晶片。組裝含晶片與 CPU 的轉手金額，HBM 已含在晶片金額內，所以不能把各列相加。</p><p class="src">來源：Siliconomics v0.26 快照：同圖 2。</p></details>
 </section><section class="card" id="t3">
 <div class="kind">表 3｜最容易被推翻的五個地方</div><h2>這一層的哪些說法最不牢靠？錯了會怎樣？</h2>
-<p class="take">引用本頁之前先看這張表。第一項影響多數硬體個股；第二項主要影響 NVIDIA 與 HBM，因為 2028 年的基準部署量由機房那邊的成長率決定；後三項影響單一環節。</p>
-<div class="tw"><table><thead><tr><th class="">說法</th><th class="">靠什麼撐著</th><th class="">最強的反證</th><th class="">如果錯了</th></tr></thead><tbody><tr><td class="">2027 年部署 31 GW</td><td class="">NVIDIA 指引、供給上限的中位數</td><td class="">機房那邊只有 23 GW；買方預算只撐得起 4.9 百萬顆 NVIDIA 晶片</td><td class="">硬體個股 2027 年起營收下修</td></tr><tr><td class="">2028 年後各平台顆數（Rubin 469 萬顆）</td><td class="">假設：沿用 2027 年數量，沒有外部顆數預測</td><td class="">合理範圍 320–700 萬顆；下一代若改兩晶粒，晶片推得的部署量少約 15%</td><td class="">HBM 鬆緊結論翻轉；NVIDIA 目標價會在 265–354 美元之間（採用值 302；2026-12-26 試算），評等不變</td></tr><tr><td class="">NAND 只會緩跌</td><td class="">TrendForce 2027 年季價；2028 年為假設</td><td class="">模型自己的供需：2028 年要比計畫少產 16% 才平衡</td><td class="">NAND 廠 2028 年獲利大幅低於預期</td></tr><tr><td class="">NVIDIA 金額占比 74%</td><td class="">自研晶片單價（假設）</td><td class="">單價取高低值會落在 67%–79%</td><td class="">「金額掉得慢」仍成立，數字不成立</td></tr><tr><td class="">HBM 2027 年單價翻倍</td><td class="">TrendForce 漲 121%、高盛漲逾一倍</td><td class="">瑞銀估漲 79%</td><td class="">HBM 市場金額約少一成，仍是 2026 年的 2.8 倍</td></tr></tbody></table></div>
+<p class="take">引用本頁之前先看這張表。第一項影響多數硬體個股（各檔見表 5）；第二項主要影響 NVIDIA 與 HBM，因為 2028 年的基準部署量由機房那邊的成長率決定；後三項影響單一環節。</p>
+<div class="tw"><table><thead><tr><th class="">說法</th><th class="">靠什麼撐著</th><th class="">最強的反證</th><th class="">如果錯了</th></tr></thead><tbody><tr><td class="">2027 年部署 27.8 GW</td><td class="">NVIDIA 說法與買方預算各半；AMD 成本用二手機架報價</td><td class="">機房那邊是 23.2 GW；公司說法則撐得起約 31 GW</td><td class="">72 檔硬體個股中有 11 檔的評等會跟著改變（表 5）</td></tr><tr><td class="">2028 年後各平台顆數（Rubin 412 萬顆）</td><td class="">假設：沿用 2027 年數量，沒有外部顆數預測</td><td class="">合理範圍 320–700 萬顆；下一代若改兩晶粒，晶片推得的部署量少約 15%</td><td class="">HBM 鬆緊結論翻轉；NVIDIA 目標價會在 246–300 美元之間（採用值 268；2026-12-26 試算 320 與 550 萬顆兩端）。評等看的是本益比：回到同業的 1.77 倍才是強力買進，與同業相同是中立，只看現金流是放空</td></tr><tr><td class="">NAND 只會緩跌</td><td class="">TrendForce 2027 年季價；2028 年為假設</td><td class="">模型自己的供需：2028 年要比計畫少產 18% 才平衡</td><td class="">NAND 廠 2028 年獲利大幅低於預期</td></tr><tr><td class="">NVIDIA 金額占比 71%</td><td class="">自研晶片單價（假設）</td><td class="">單價取高低值會落在 65%–77%</td><td class="">「金額掉得慢」仍成立，數字不成立</td></tr><tr><td class="">HBM 2027 年單價翻倍</td><td class="">TrendForce 漲 121%、高盛漲逾一倍</td><td class="">瑞銀估漲 79%</td><td class="">HBM 市場金額約少一成，仍是 2026 年的 2.6 倍</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>逐條的原句、參數與反證另存於論述檢查表。</p><p class="src">來源：Siliconomics v0.26 快照；baseline_status.json；NAND 市場模型。</p></details>
+</section><section class="card" id="t5">
+<div class="kind">表 5｜哪些個股評等要看部署量</div><h2>如果機房那邊才對，哪些個股的評等會變？</h2>
+<p class="take">72 檔硬體個股中，<b>61 檔的評等不隨部署量改變</b>（其中 8 檔沒有機房側試算，只比了兩種），11 檔要看讀哪一側，下表列出。<b>NVIDIA 在三種部署量下都是強力買進，但前提不是部署量，而是本益比</b>：模型假設它回到同業的 1.77 倍（過去十年中位數），現在只有 0.58 倍。若只和同業一樣，本層基準下是中立；維持現在的倍數是中立。要達到強力買進，倍數至少得回到 1.31 倍。</p>
+<div class="tw"><table><thead><tr><th class="">公司</th><th class="">晶片側（高情境）</th><th class="">本層基準</th><th class="">機房側</th><th class="">判定</th></tr></thead><tbody><tr><td class="">雙鴻</td><td class="">強力買進 +69%</td><td class="">強力買進 +55%</td><td class="">買進 +44%</td><td class="">依讀數而定：晶片側與本層基準是強力買進</td></tr><tr><td class="">SK 海力士</td><td class="">強力買進 +52%</td><td class="">強力買進 +51%</td><td class="">買進 +48%</td><td class="">依讀數而定：晶片側與本層基準是強力買進；離 +50% 門檻 0.6 點</td></tr><tr><td class="">鎧俠</td><td class="">強力買進 +53%</td><td class="">強力買進 +51%</td><td class="">買進 +46%</td><td class="">依讀數而定：晶片側與本層基準是強力買進；離 +50% 門檻 0.5 點</td></tr><tr><td class="">台燿</td><td class="">強力買進 +53%</td><td class="">買進 +43%</td><td class="">買進 +33%</td><td class="">依讀數而定：本層基準與機房側是買進</td></tr><tr><td class="">金像電</td><td class="">買進 +35%</td><td class="">買進 +30%</td><td class="">中立 +22%</td><td class="">依讀數而定：晶片側與本層基準是買進</td></tr><tr><td class="">廣達</td><td class="">買進 +33%</td><td class="">中立 +24%</td><td class="">中立 +16%</td><td class="">依讀數而定：本層基準與機房側是中立；離 +25% 門檻 1.2 點</td></tr><tr><td class="">格芯</td><td class="">中立 −24%</td><td class="">中立 −24%</td><td class="">放空 −26%</td><td class="">依讀數而定：晶片側與本層基準是中立；離 −25% 門檻 0.9 點</td></tr><tr><td class="">戴爾</td><td class="">中立 −25%</td><td class="">放空 −28%</td><td class="">放空 −31%</td><td class="">依讀數而定：本層基準與機房側是放空；離 −25% 門檻 2.7 點</td></tr><tr><td class="">欣興</td><td class="">放空 −42%</td><td class="">放空 −46%</td><td class="">強力放空 −52%</td><td class="">依讀數而定：晶片側與本層基準是放空</td></tr><tr><td class="">日月光投控</td><td class="">放空 −45%</td><td class="">放空 −47%</td><td class="">強力放空 −51%</td><td class="">依讀數而定：晶片側與本層基準是放空；離 −50% 門檻 2.7 點</td></tr><tr><td class="">Marvell</td><td class="">放空 −47%</td><td class="">放空 −49%</td><td class="">強力放空 −53%</td><td class="">依讀數而定：晶片側與本層基準是放空；離 −50% 門檻 1.3 點</td></tr></tbody></table></div><p class="how" style="margin:14px 0 4px"><b>NVIDIA：不同本益比下的目標價與評等</b></p><div class="tw"><table><thead><tr><th class="">部署量</th><th class="">十年溢價</th><th class="">與同業相同</th><th class="">維持目前倍數</th><th class="">只看現金流折現</th></tr></thead><tbody><tr><td class="">晶片側 30.9 GW</td><td class="">302 美元，強力買進</td><td class="">197 美元，買進</td><td class="">139 美元，中立</td><td class="">118 美元，中立</td></tr><tr><td class="">本層基準 27.8 GW</td><td class="">268 美元，強力買進</td><td class="">175 美元，中立</td><td class="">124 美元，中立</td><td class="">106 美元，放空</td></tr><tr><td class="">機房側 23.2 GW</td><td class="">243 美元，強力買進</td><td class="">159 美元，中立</td><td class="">113 美元，中立</td><td class="">98 美元，放空</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>百分比是目標價相對現價的空間。評等門檻是 ±25% 與 ±50%，三欄用同一個收盤價（2026-12-24 或 12-25；格芯 12-18）。機房側只調整基準與保守情境，順利情境不變，所以跌幅偏小。離門檻不到 3 個百分點的，換一週股價就可能變。沒有機房側試算的是Qualcomm、Amphenol、世界先進、Cerebras、Vertiv、大聯大、高力、ABB。評等是模型計算結果，不是投資建議。</p><p class="src">來源：tools/nomics_pages/data/siliconomics_ratings_3way.json（由 72 檔個股模型三次整批重建得到，2026-12-26）。</p></details>
 </section>
 <footer>資料：Siliconomics v0.26 快照（20261226_Siliconomics_v0.26.xlsx）與 baseline_status.json（產生日 2026-12-26）。數字由程式讀出或換算；外部看法為文字引用。只呈現基準值，完整情境在 CSV 與計算程式。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
