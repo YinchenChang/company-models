@@ -2,6 +2,14 @@
 
 每次同步記錄：Excel 版本、工作包、commit 與變動摘要。
 
+## 20261226_OpenAI_v0.6.9.xlsx — v0.6.9（牌價年跌幅改用有依據的估計；營收與現金流不變）
+
+- INP_021–023 牌價年變動率 −30%／−40%／−40%（Assumed，無依據）→ −9%（−20%～+5%，Derived；Tokenomics ci_r226：三家中階牌價 2024-05 至 2026-10 合併估計）。OpenAI 自己的估計 −4.4%，差 4.6 個百分點。情境列（INP_140–154 的牌價）同步。原值保留在備註欄。
+- 營收、自由現金流、外部資金需求逐格不變：價格彈性合計假設為 −1（降價剛好被用量抵銷）。推論占用 GW 2027 年 1.19→0.91、2030 年 6.79→2.14，差額移到研發，總供給不變。彈性若為 −0.5／−1.5，2030 年營收 113.6／141.8（基準 126.4，十億美元）。
+- SRC_OAI 新增 161（2025 上半年營收約 43 億美元）、162（API 每分鐘 token：2026-03 逾 150 億），只登錄。
+- Coord 頁 Wattonomics 版本隨現行快照換成 v0.5.0。TK 快照仍為 Tokenomics a5be5ee。
+- 建置：`python3 builder/build.py --tk-dir <Tokenomics@a5be5ee> --out model/20261226_OpenAI_v0.6.9.xlsx --date 2026-12-26 --tk-date 2026-12-13`。
+
 ## 20261213_OpenAI_v0.6.8.xlsx — v0.6.8（Tokenomics 來源改讀文字資料庫名稱快照；v21.7 → v22.6 → 現行）
 
 - TK_Link 88 名改由 `names_snapshot.json` 供值（`--tk-source snapshot`，預設；`snapshot-baseline`＝v22.6 基線、`xlsx`＝舊做法）。公式邏輯、SRC_OAI、Inputs 不變。

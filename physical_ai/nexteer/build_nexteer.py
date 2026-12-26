@@ -680,7 +680,7 @@ def main():
     specs.append(("線模型中國 SBW 市場 2030、2032 取高值（情境 B）（高）", f"lmk30_B＝{hi30:.4g}、lmk32_B＝{hi32:.4g}", "lmk30_B,lmk32_B", {"lmk30_B": hi30, "lmk32_B": hi32}))
     for s in SC:
         specs.append((f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}", {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}))
-    specs.append(("SBW 全無（中國與海外 SBW 皆為 0）", "sbw26＝0、shr30_B＝0、os26＝0、os30_B＝0", "sbw26,shr30_B,os26,os30_B", {"sbw26": 0.0, "shr30_B": 0.0, "os26": 0.0, "os30_B": 0.0}))
+    specs.append(("SBW 全無（三個情境的中國與海外 SBW 皆為 0）", "sbw26、os26、shr30_A/B/C、os30_A/B/C 皆＝0", "sbw26,shr30_B,shr30_A,shr30_C,os26,os30_A,os30_B,os30_C", {k: 0.0 for k in ("sbw26", "shr30_A", "shr30_B", "shr30_C", "os26", "os30_A", "os30_B", "os30_C")}))
     _p = dict(mobis=8.928, denso=12.613, nsk=15.102, tuopu=29.306, jtekt=11.28, mando=39700 / 4500, sha=9.66 * 5.45 / 5.07, bwa=9.01, aptv=7.25)   # 2026-12-23 收盤口徑；只用於下面兩個案例
     _med = lambda ks: sorted(_p[k] for k in ks)[(len(ks) - 1) // 2]
     for lab, ks in (("同業只留原本 5 家（中位數＝電裝）", ("mobis", "denso", "nsk", "tuopu", "jtekt")), ("同業去掉拓普與 NSK（轉向、底盤 7 家）", ("mobis", "denso", "jtekt", "mando", "sha", "bwa", "aptv"))):
@@ -783,7 +783,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 {RD['A5'].value}
 
-**一句話：** 耐世特 FY2025 營收 {wb['Hist']['D3'].value/1000:,.2f} 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 {inv('pe_self'):.1f} 倍、EV／EBITDA 約 {g(f"B{VR['evx']}"):.1f} 倍、淨現金約占市值 {wb['DCF']['B10'].value/wb['DCF']['B4'].value*100:.0f}%）。把 SBW 全部拿掉，加權目標價 {f2(nosbw['tp'])} 港元（{pc(nosbw['tp']/base_tp-1)}），上檔仍有 {pc(nosbw['tp']/inv('px')-1)}、評等 {rating(nosbw['tp']/inv('px')-1)}：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境貢獻不大，但離買進門檻很近，拿掉它就降到中立；在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
+**一句話：** 耐世特 FY2025 營收 {wb['Hist']['D3'].value/1000:,.2f} 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 {inv('pe_self'):.1f} 倍、EV／EBITDA 約 {g(f"B{VR['evx']}"):.1f} 倍、淨現金約占市值 {wb['DCF']['B10'].value/wb['DCF']['B4'].value*100:.0f}%）。把 SBW 全部拿掉，加權目標價 {f2(nosbw['tp'])} 港元（{pc(nosbw['tp']/base_tp-1)}），上檔仍有 {pc(nosbw['tp']/inv('px')-1)}、評等 {rating(nosbw['tp']/inv('px')-1)}：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境貢獻不大，拿掉它評等也不變；在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；港元）
 | 情境 | DCF（推到 12 個月後） | Comparable（P/E） | 情境目標價 |
