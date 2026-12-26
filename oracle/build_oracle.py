@@ -20,6 +20,11 @@ SENS_F = os.path.join(HERE, "data", "sens_v04.json")
 SENS = json.load(open(SENS_F, encoding="utf-8")) if (os.path.exists(SENS_F) and not OVR) else None
 REV_F = os.path.join(HERE, "data", "reverse_v047.json")   # v0.4.7：反解（scripts/reverse_v047.py）
 REV = json.load(open(REV_F, encoding="utf-8")) if (os.path.exists(REV_F) and not OVR) else None
+_R5F = os.path.join(HERE, "data", "reverse_v05.json")
+if REV and os.path.exists(_R5F):   # v0.7.1：評等分界與現價隱含值統一用 RevDCF 頁同一份反解（兩支程式容差不同，會顯示成 13.17 與 13.16）
+    _r5 = json.load(open(_R5F, encoding="utf-8")); _p5 = next(d for d in _r5["drivers"] if d["id"] == "p_new")
+    if abs(_r5["px"] - REV["px"]) < 1e-6:
+        REV.update({k: _p5[k] for k in ("eq_px", "neutral") if _p5[k] is not None})
 # v0.4.4：環境變數 ORCL_WF_FREEZE＝JSON {情境: {欄: [投資級債, 新股, 高息債]}}：瀑布三列改填常數（只供 scripts/decomp_v044.py 拆解用）；成品不設。
 WF_FREEZE = json.loads(os.environ.get("ORCL_WF_FREEZE", "{}"))
 
@@ -115,7 +120,7 @@ inp("k_long", "舊法：長約定價倍數（＝IREN 長約價 ÷ GB300 持有�
 inp("k_spot", "現貨定價倍數 k_現貨", "x", None, "=p_spot/gh_h100", None, "Derived", "H100 現貨指數 ÷ H100 每 GPU 小時持有成本", "—")
 inp("k_mix", "舊法：定價倍數 k（隨需占比加權；只供 p_src＝0）", "x", None, "=od_share*k_spot+(1-od_share)*k_long", None, "Derived", "k＝隨需占比 × k_現貨 ＋（1 − 隨需占比）× k_長約", "每 MW 年收入＝在役世代加權 IF_HoldEcon × k；不以 Oracle 營收、RPO、指引反推")
 inp("k_adj", "新增產能每 MW 年收入的調整係數（敏感度用；基準 1）", "x", 0.9, 1.0, 1.2, "Assumed", "敏感度 ×0.9／×1.2；只乘評價日之後的收入，不乘已實現的上半年", "—")
-inp("lam", "成長型資本支出提前比例 λ（次期新增產能的設備在本期付款）", "%", 0.20, 0.35, 0.50, "Assumed", "沿用 v0.3.1 defaults.lambda；外部依據：未找到", "v0.7.1 起不影響 FY2028 自己的新增設備，只影響 FY2029 起；Sens 20%／50%（v0.4.7）；可證偽指標：10-Q 在建工程（CIP）÷ 次年新增產能的資本支出")
+inp("lam", "成長型資本支出提前比例 λ（次期新增產能的設備在本期付款）", "%", 0.20, 0.35, 0.50, "Assumed", "沿用 v0.3.1 defaults.lambda；外部依據：未找到", "v0.7.1 起不影響 FY2028 自己的新增設備，只決定 FY2029 起的新增設備有多少提前一年付（含 FY2028 先付的 FY2029 設備）；Sens 20%／50%（v0.4.7）；可證偽指標：10-Q 在建工程（CIP）÷ 次年新增產能的資本支出")
 
 sec("E. 命題：租賃（v0.6.2：Q2 10-Q 未起租 263B、FY27Q3 起租；Q2 已起租部分另列）")
 inp("lease_unc", "未起租租賃承諾（未折現；FY27Q2 末）", "US$B", None, 263.0, None, "Interested-party", Q10B + " 附註 Leases（" + FACTS2 + " lease.uncommenced.fy27q2）", "FY27Q3 至 FY2029 起租、期限 15–19 年（Q1 10-Q 為 288、FY27Q2 起租）")
@@ -305,7 +310,7 @@ inp("p_new", "採用：新增產能每計費 MW 年收入（FY27 Q1 末以後連
 
 sec("K3. 設備總帳：FY2028 資本支出怎麼算（v0.7.1；放在最後一節，既有列號不動）")
 inp("cx_src", "FY2028 AI 資本支出算法（1＝設備總帳；0＝v0.7.0 舊法）", "—", 0, 1, None, "Assumed", "判斷：舊法假設 FY2028 新增設備的 35% 已在 FY2027 付掉，但 FY2027 直接用公司指引，沒有核對指引裝不裝得下", "0 可重現 v0.7.0")
-inp("eq_q2", "電腦、網路與機器設備原值（FY27Q2 末）", "US$B", None, 101.461, None, "Interested-party", "Oracle FY27 Q2 10-Q（2026-12-15；SEC 0001193125-26-497485）附註 3 Property, Plant and Equipment：Computer, network, machinery and equipment 101,461 百萬美元（2026-11-30；2026-05-31 為 59,634）", "期末數；不含建物與租賃改良 30.363")
+inp("eq_q2", "電腦、網路與機器設備原值（FY27Q2 末）", "US$B", None, 101.461, None, "Verified", "Oracle FY27 Q2 10-Q（2026-12-15；SEC 0001193125-26-497485）附註 3 Property, Plant and Equipment：Computer, network, machinery and equipment 101,461 百萬美元（2026-11-30；2026-05-31 為 59,634）", "期末數；不含建物與租賃改良 30.363")
 inp("eq_fy24", "電腦、網路與機器設備原值（FY2024 末；當作非 AI 設備）", "US$B", None, 20.989, None, "Verified", "Oracle FY2024 10-K 附註 Property, Plant and Equipment：20,989 百萬美元（2024-05-31；https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/R50.htm）", "假設 AI 規模化前的設備量之後不變；與非 AI 折舊沿用 FY2024 水準的做法一致")
 inp("pre_open", "FY27Q2 末已入帳、還沒連網的 AI 設備", "US$B", 0, "=MAX(0,eq_q2-eq_fy24+cip_q2-(mw_q1*(om_h100*cx_h100+om_gb200*cx_gb200+om_gb300*cx_gb300)+(mw_q2-mw_q1)*(nm27_gb300*cx_gb300+(1-nm27_gb300)*cx_vr200))/1000)", "=cip_q2", "Derived", "AI 設備原值（101.461 − 20.989）＋在建工程 48.796 − 已連網 MW 的設備成本（世代占比 × IF_CapexIT）", "低＝0；高＝在建工程全部是還沒連網的設備。這是新算法最弱的一項：10-K 說在建工程主要是待部署的伺服器、網路設備與租賃改良，但沒有拆金額或對應的 MW。折舊換算的在役原值 81.3 可互核（差 0.8）。帳上含未付款（FY27Q2 末 6.8），假設金額持平")
 

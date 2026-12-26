@@ -179,7 +179,7 @@ cases = [("模型目標價（三情境加權）", tp), ("只看樂觀情境", tp
 c_up = [calc("圖1b", f"{nm} 上檔", U(v), "目標價 ÷ 現價 − 1") for nm, v in cases]
 c_rate = [rating(u) for u in c_up]
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
-          f"<b>往下比往上容易。</b>放空的門檻是 {fmt(ds_tp, 2)} 美元，只比目標價低 {fmt(ds_gap, 2)}；敏感度表 {len(sens)} 個案例中，{len(ds_cases)} 個的不利一端會變放空，{'沒有一個' if not by_cases else f'{len(by_cases)} 個'}會升到買進（{fmt(by_tp, 2)} 以上）。會變放空的主要是合約價偏低、非 AI 合約扣得多、AI 占比高、已簽容量更多而訂單不變、設備折舊縮短。",
+          f"<b>往下比往上容易。</b>放空的門檻是 {fmt(ds_tp, 2)} 美元，只比目標價低 {fmt(ds_gap, 2)}；敏感度表 {sum('舊法' not in x[0] for x in sens)} 個案例（不計兩個舊法對照）中，{len(ds_cases)} 個的不利一端會變放空，{'沒有一個' if not by_cases else f'{len(by_cases)} 個'}會升到買進（{fmt(by_tp, 2)} 以上）。會變放空的主要是合約價偏低、非 AI 合約扣得多、AI 占比高、已簽容量更多而訂單不變、設備折舊縮短。",
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 2)}"), ml=260)
           + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 2), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等")
           + fold(table(["會變放空的案例", f"不利一端的目標價（{UN}）"], [[esc(nm_(a)), fmt(v, 2)] for a, v in sorted(ds_cases, key=lambda x: x[1])]), "展開會變放空的案例"),
@@ -277,7 +277,7 @@ sec6 = sec("s6", "6　驅動因子（含分部營收推導）") + c6 + c7
 
 # ───────── 7 專屬：報酬、租約、資金 ─────────
 c8 = card("c8", "圖 8", "AI 增量投資的報酬，和資金成本差多少？",
-          f"<b>基準情境 FY2028 是 {pct(roic["基準（B）"][1], 1)}，FY2029 最高也只有 {pct(roic29[1], 1)}，一直略低於資金成本 {pct(wacc, 1)}</b>；樂觀情境 FY2029 是 {pct(roic29[0], 1)}；保守情境幾乎沒有報酬（{pct(roic29[2], 1)}），因為容量少了、租金照付。FY2027–FY2029 的 AI 資本支出合計 {fmt(cx29[1], 0)} {MU}（基準）。",
+          f"<b>基準情境 FY2028 是 {pct(roic["基準（B）"][1], 1)}，FY2029 最高也只有 {pct(roic29[1], 1)}，一直低於資金成本 {pct(wacc, 1)}</b>；樂觀情境 FY2029 是 {pct(roic29[0], 1)}；保守情境幾乎沒有報酬（{pct(roic29[2], 1)}），因為容量少了、租金照付。FY2027–FY2029 的 AI 資本支出合計 {fmt(cx29[1], 0)} {MU}（基準）。",
           line_chart(YL[1:], [{"name": n_, "y": [v * 100 for v in roic[s][1:]], "color": c_, "dash": s != "基準（B）", "label_pts": [1, 4]} for s, n_, c_ in zip(SC, ("樂觀", "基準", "保守"), (C[1], C[0], C[2]))], "%",
                      ref=(wacc * 100, f"資金成本 {pct(wacc, 1)}")),
           f"AI 增量投資報酬＝OCI AI 稅後營業利益 ÷ 期初 AI 累計投入資本（毛額；機房以租賃取得、不計入）。FY2028 起報酬偏高的一部分來自客戶自備硬體：模型假設 FY27 下半年與 FY2028 新增產能有 {pct(byo, 0)} 的設備由客戶出錢，投入資本因此較少。這是模型在所列價格與成本假設下的輸出，不是獨立證據。", "Thesis 三情境「AI 增量 ROIC」列；Val WACC。")
