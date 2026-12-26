@@ -9,7 +9,7 @@ util_k,1.0,倍,Assumed,0.8,1.2,—,,稼動率乘數（對線每車每日付費�
 vcost26,125,千美元,Interested-party,100,160,Morgan Stanley 估計（TNW 轉述，線 1a）：Ojai 約 12.5 萬美元；舊款 I-PACE 約 20 萬,,單車取得成本 2026（Ojai＋第六代套件）,券商估計（有覆蓋 GOOGL 的利益）,
 vcost_dec,0.08,%/年,Assumed,0.04,0.12,—,,單車成本年降幅,,
 vlife,6,年,Assumed,5,8,—,,車輛經濟壽命,,
-fix26,5.0,十億美元,Derived,3.5,6.5,Alphabet 2026 Q3 Other Bets 營業虧損 US$20.5 億、營收 3.72 億（Fortune 2026-10-30）；年化約 82 億為 Other Bets 合計,,固定營運費用 2026（研發、地圖、管銷、擴城）,,
+fix26,6.0,十億美元,Derived,4.0,8.0,Alphabet 2026 Q3 10-Q：Other Bets 前九個月營收 11.65 億、營業虧損 59.46 億美元 https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm；年化總成本約 95 億，假設 70% 屬 Waymo（公司未拆分），扣單位營運成本後約 60 億,,固定營運費用 2026（研發、地圖、管銷、擴城）,,
 fix_g,0.02,%/年,Assumed,0.0,0.05,—,,固定營運費用年成長,,
 tax,0.21,%,Verified,0.21,0.25,美國聯邦法定稅率 21%（州稅另計為敏感度高）,,稅率（獲利時）,,
 nwc,0.0,%,Assumed,-0.05,0.05,—,,營運資金增加 ÷ 營收增量,,

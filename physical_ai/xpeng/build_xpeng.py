@@ -30,7 +30,7 @@ for _r in csv.DictReader(open(os.path.join(ROOT, CLOSE_REL), encoding="utf-8")):
 PX = CL["9868.HK"]
 
 # ---------------- 線模型（下游取數） ----------------
-LINE_REL = "physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx"
+LINE_REL = "physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx"
 _ld = openpyxl.load_workbook(os.path.join(ROOT, LINE_REL), data_only=True)["下游取數"]
 LINE = {}
 for _r in range(3, _ld.max_row + 1):
@@ -168,7 +168,7 @@ inp("w_dcf", "DCF 權重（其餘為 Comparable：EV ÷ 營收）", "x", 0.3, 0.
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("E. Comparable：同業 EV ÷ 近四季營收（比亞迪與對照組的市值以最新收盤與最新匯率重算，吉利、零跑、蔚來與比亞迪模型 v0.2 同值（12 月 21 日、12 月 8 日、12 月 23 日）；股數、淨現金、近四季營收取資料商頁面或本專案模型）")
+sec("E. Comparable：同業 EV ÷ 近四季營收（比亞迪與對照組的市值以最新收盤與最新匯率重算，吉利、零跑、蔚來與比亞迪模型 v0.2 同一算式，股價隨每週換價更新；股數、淨現金、近四季營收取資料商頁面或本專案模型）")
 TSLA_SRC = "physical_ai/tesla/dist/20261224_Tesla個股模型_v0.7.xlsx Hist 頁（SEC XBRL，2026-09-30）：稀釋股數 3,541、現金 17,853＋短期投資 27,594 − 債務 9,284 − 融資租賃 256、近四季營收＝4Q25 24,901.2＋9M26 78,669（百萬美元）"
 PEERS = [("ev_byd", "比亞迪 1211.HK（H 股股價 × 總股數）", f"(9.117198*{CL['1211.HK']}/hkcny+96.637465+8.999736-71.723452)/804.001617", "中國車廠", "17.9%", "physical_ai/byd/dist/20261224_比亞迪個股模型_v0.2.xlsx In 頁（2026-09-30）：總股數 91.17 億、有息借款 966.4 億、租賃 90.0 億、現金與交易性金融資產 717.2 億、近四季營收 8,040.0 億人民幣（2025 年第四季到 2026 年第三季，Hist 頁）；A 股股價較高，以 H 股價乘總股數為近似；與理想模型同一算式"),
          ("ev_li", "理想汽車 2015.HK（只作對照，不進中位數）", f"(2003.5*{CL['2015.HK']}/hkcny-69895.4)/106259.6", "中國車廠", "13.6%", "physical_ai/li_auto 模型（2026-09-30 淨現金扣租賃 69,895、近四季營收 106,260 百萬人民幣、股數約 2,003.5 百萬股）；理想與小鵬同時估值，互不當對方的同業"),
@@ -531,7 +531,7 @@ def build(path, ov=None, sens=None, rev=None):
     cf = lambda s, k: f"PL!G{PR[s][k]}"
     roll = lambda s: f"(PL!G{PR[s]['fcff']}+PL!G{PR[s]['oi']}-MAX(0,PL!G{PR[s]['oi']})*tax_w-PL!G{PR[s]['div']})"
     r_cu = vrow("Comparable（未調整）：同業 EV ÷ 營收中位數 × FY2027 營收 ＋ 淨現金（港元）", [f"=MAX(0,ev_med*{cf(s,'rev')}+dcf_nc-lease_op+DCF!B{DR[s]['stub']}+nc_roll*{roll(s)})/sh_v*hkcny" for s in SC],
-                "取用年度 FY2027（預設）：目標時點（2027-11）的近四季營收約等於 FY2027；同業倍數為近四季營收口徑，股價日：比亞迪 12 月 23 日、吉利 12 月 21 日、零跑 12 月 8 日、蔚來 12 月 23 日")
+                "取用年度 FY2027（預設）：目標時點（2027-11）的近四季營收約等於 FY2027；同業倍數為近四季營收口徑，股價隨每週換價更新（各家收盤日見 In 頁 E 區與 G 區列名）")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"=MAX(0,ev_med*rel_k*{cf(s,'rev')}+dcf_nc-lease_op+DCF!B{DR[s]['stub']}+nc_roll*{roll(s)})/sh_v*hkcny" for s in SC], "相對倍數係數基準 1.00（未調整）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ (1 − DCF 權重) × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -649,7 +649,7 @@ def build(path, ov=None, sens=None, rev=None):
     rec += [(f"全尺寸人形售價 {y}", "4 人形", hv(f"HUM_PRICE_{y}"), "USD/台", "出廠價；低欄＝低出貨情境（售價較高）", href(f"HUM_PRICE_{y}", "C"), "Derived", f"In hum_px_fy{y % 100}* → PL 人形售價（中間年份幾何內插）", "一致（A 讀高欄、C 讀低欄，與出貨同情境）") for y in (2026, 2028, 2030, 2035)]
     rec += [("全尺寸人形每台製造成本 2026", "4 人形", hv("HUM_MFG_2026"), "USD/台", "BOM ÷ 良率＋人工＋固定分攤", href("HUM_MFG_2026"), "Derived", "In hum_gm（＝1 − 製造成本 ÷ 售價）", "一致（由線模型兩個值推導毛利率）"),
             ("小鵬 IRON 占全球人形出貨份額", "4 人形", "0.5%／2%／5%", "%", "本模型自設", "線模型無廠商份額", "Assumed", "In hum_shr → PL 人形出貨", "線模型未提供；自設並標 Assumed（沒有出貨實績）"),
-            ("Robotaxi 滲透率、每英里價格與成本", "1 Robotaxi", "未讀", "—", "線模型為美國叫車市場口徑", "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx 下游取數", "—", "無：小鵬 Robotaxi 只取得廣州 L4 示範營運許可，沒有車隊、里程或營收揭露；線模型無中國市場變數", "不適用（未建模，列風險登錄）"),
+            ("Robotaxi 滲透率、每英里價格與成本", "1 Robotaxi", "未讀", "—", "線模型為美國叫車市場口徑", "physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx 下游取數", "—", "無：小鵬 Robotaxi 只取得廣州 L4 示範營運許可，沒有車隊、里程或營收揭露；線模型無中國市場變數", "不適用（未建模，列風險登錄）"),
             ("實體 AI 分部占營收與估值（第四批補充第 5 點）", "—", "見 Val 頁", "%", "智慧車為公司主體，占營收約 100%；狹義實體 AI（人形、Robotaxi）FY2026 為 0", "Val 頁「實體 AI 狹義分部」兩列", "Derived", "評等由汽車銷售分部（交付量、車輛毛利率、費用彈性）決定", "—")]
     for i, row in enumerate(rec, 3):
         for j, v in enumerate(row): RE.cell(i, 1 + j, v)
@@ -900,6 +900,7 @@ def write_readme(path, VR, PR, DR, sens, revs, scan):
 
 ## 修正紀錄
 - v0.2（2026 年 12 月 25 日）：(1) 同業由比亞迪、理想、小米、Tesla 改為中國車廠四家（比亞迪、吉利、零跑、蔚來），中位數由 0.93 倍（11 月 20 日價格；換成 12 月 23 日價格約 0.84 倍）降為約 0.30 倍（吉利、零跑、蔚來的倍數與比亞迪模型 v0.2 同值，分別是 12 月 21 日、12 月 8 日、12 月 23 日；先前採 10–11 月頁面值時為 0.395 倍）；(2) β 由小鵬股票 β 1.02 改為全球車廠產業 β 重新加槓桿；(3) 研發與銷管彈性納入公司自己 2026 年的數字，0.54／0.42 改為 0.70／0.45；(4) 淨現金排除受限制現金 95.7 億；(5) 2027 年海外交付由 +70% 上調到翻倍（公司說法；第四季年化已 16 萬台），之後衰減加快；(6) Comparable 扣營業租賃、淨現金推到 FY2027 年底；(7) 終端年仍虧損時終值改用收攤算法；(8) 人民幣與港元匯率改成和股價一起每週更新（原本停在 11 月 20 日）；(9) 失效條件的海外交付門檻由 13 萬台改為 16 萬台，與保守情境一致，現金門檻註明是公司口徑。理想模型用同樣的做法。
+- v0.2（補修，12 月 26 日）：改讀智慧車線 v0.3（線控轉向與線控煞車滲透率下修、城市 NOA 授權費上修）。同一收盤價下目標價 30.97 → 30.53 港元、上檔 −19.3% → −20.4%，評等不變（中立）。
 """
     open(os.path.join(HERE, "README.md"), "w", encoding="utf-8").write(txt)
 

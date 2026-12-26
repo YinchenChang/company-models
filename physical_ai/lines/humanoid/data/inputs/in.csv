@@ -32,12 +32,13 @@ maint,0.1,%/年,[Assumed],0.05,0.15,無公開實測,,年維護費（占售價）
 life,5,年,[Assumed],3,7,Tesla 稱壽命與可靠度約 2027 年底解決（[Interested-party]，Tesla 2026Q3 法說回顧：https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know）；無公開 MTBF,,使用壽命,,source
 rate,0.08,%,[Assumed],0.05,0.12,—,,資金成本,,
 util,0.46,%,[Assumed],0.23,0.68,"約 2,000／4,000／6,000 小時 ÷ 8,760；Tesla 目標全天候（[Interested-party]）",,運轉時數占全年（1／2／3 班）,,
-down,0.15,%,[Assumed],0.05,0.3,無公開實測；含充電／換電,,停機率,,
+down,0.25,%,[Assumed],0.1,0.4,無公開實測；電池約供 2 小時運轉、須換電或輪替。v0.4 為 5%／15%／30%,,停機率（含充電／換電）,,
 prod,0.3,倍,[Assumed],0.15,0.5,無公開實測，未取得；承重變數,,相對人工生產力（2026）,,
+sup,10,台/人,[Assumed],4,30,v0.5 新增；沒有公司揭露比例。現行工廠部署都有人員在旁處理卡住與異常，v0.4 未計入這項成本,,一名監看人員可看幾台（2026）,,
 pkw,0.5,kW,[Assumed],0.3,1.0,2.3 kWh 電池可用數小時推估,,平均耗電,,
 elec,0.09,USD/kWh,[Assumed],0.06,0.15,未逐一查證,,電價,,
 soft,3000,USD/年,[Assumed],0,12000,未取得；機器人智能暫緩，只放成本,,年軟體授權,,
-wage_us,46.89,USD/小時,[Verified],46.89,46.89,私部門全體 2026-06（BLS ECEC 私部門全負擔時薪（2026-06，2026-09 發布）：https://www.bls.gov/regions/southwest/news-release/2026/employercostsforemployeecompensation_regions_20260909.htm）,,美國工人全負擔時薪,,source
+wage_us,35.13,USD/小時,[Derived],33.83,46.89,基準與低＝倉儲業（NAICS 493）時薪 × 全負擔係數，與線 3 倉儲同一口徑（WH_W_LOADED_US）；高＝私部門全體平均 46.89（2026-06，BLS ECEC 私部門全負擔時薪（2026-06，2026-09 發布）：https://www.bls.gov/regions/southwest/news-release/2026/employercostsforemployeecompensation_regions_20260909.htm），含白領，不是人形所替代的職位。v0.4 基準誤用全體平均,,美國工人全負擔時薪,,source
 cn_wage,100000,CNY/年,[Assumed],80000,120000,待補國家統計局,,中國工廠工人全負擔年成本,,
 whours,2000,小時,[Assumed],1900,2400,—,,工人年工時,,
 wsel,1,選擇,[Assumed],1,2,選擇值，不是不確定性；敏感度頁另列,,工人所在地（1＝美國，2＝中國）,,

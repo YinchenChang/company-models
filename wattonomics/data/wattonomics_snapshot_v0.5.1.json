@@ -2,7 +2,7 @@
  "source": {
   "file": "20261226_Wattonomics_v0.5.1.xlsx",
   "version": "v0.5.1",
-  "sha256": "6c990999501b9416305d96cc75907662ad278d173d384b34b7b07528e156d97f",
+  "sha256": "1192375dff7fef00c383c65938e66fdfced12a4e767a641cd13c50627a010dd7",
   "unit": "IT GW（＝TK GW，IT 關鍵電力；設施＝× IF_FacilityGW）",
   "years": [
    2024,
@@ -10631,7 +10631,7 @@
    ]
   },
   {
-   "sec": "S19. v0.5.1 Anthropic 直接採購的 TPU（Broadcom 供貨、另設公司買下後出租；不在雲端業者資本支出裡；算式見 CapexGW 頁尾）"
+   "sec": "S19. v0.5.1 Anthropic 直接採購的 TPU（Broadcom 供貨、另設公司買下後出租；基準假設不在雲端業者資本支出裡；算式見 CapexGW 頁尾）"
   },
   {
    "id": "atpu_cum_2026",

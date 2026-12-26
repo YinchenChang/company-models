@@ -1,12 +1,13 @@
 """Wattonomics 閱讀頁：全市場要蓋多少 GW、誰在蓋、錢夠不夠。
-資料：company-models wattonomics/data/wattonomics_snapshot_v0.5.0.json（模型計算後匯出的快照）。"""
+資料：company-models wattonomics/data/wattonomics_snapshot_v0.5.1.json（模型計算後匯出的快照）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
 import csv, json, sys
+import openpyxl
 from lib import *
 
 P = "Wattonomics"
-SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.5.0.json")
+SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.5.1.json")
 D = json.load(open(SRC))
 N = D["names"]
 VER = D["source"]["version"]
@@ -28,8 +29,17 @@ def S(fig, label, pat, years):
 
 PL = [("msft", "Microsoft"), ("googl", "Alphabet"), ("amzn", "Amazon"), ("meta", "Meta"), ("orcl", "Oracle"), ("crwv", "CoreWeave"),
       ("nbis", "Nebius"), ("wyfi", "WhiteFiber"), ("xai", "SpaceX／xAI"), ("oai", "OpenAI"), ("ant", "Anthropic")]
+ORCL_UNAP = ("cp_orcl_pw_p27", "cp_orcl_pw", "cp_orcl_jup_p27", "cp_orcl_jup")   # 威斯康辛 Port Washington、新墨西哥 Doña Ana（未獲最終核准）
 REST = [("cn", "中國業者"), ("neo", "其他新雲"), ("sov", "主權 AI"), ("oth", "其他（企業、學研）")]
 cards = []
+
+# ---------- Oracle 兩種算法的差額（wattonomics/tools/oracle_gap.py 產生）
+with open(os.path.join(ROOT, f"wattonomics/data/oracle_gap_{VER}.csv"), encoding="utf-8", newline="") as _f:
+    OG = {r["key"]: {"label": r["label_zh"]} | {k: float(r[k]) for k in ("base", "low", "high") if r[k]} for r in csv.DictReader(_f)}
+assert abs(OG["own"]["base"] - (N["WIF_PlayerGW_YE_orcl_2028"] - N["WIF_PlayerGW_YE_orcl_2025"])) < 1e-3, "oracle_gap 檔與快照不是同一版，請重跑 oracle_gap.py"
+for _k, _d in OG.items():
+    for _c in ("base", "low", "high"):
+        if _c in _d: reg(P, "表5", f"Oracle 差額拆解：{_d['label']}（{_c}）", _d[_c], f"oracle_gap_{VER}.csv：{_k}／{_c}")
 
 # ---------- 敏感度（wattonomics/tools/gw_sensitivity.py 產生）
 SENS = {}
@@ -57,7 +67,7 @@ YS = [str(y) for y in YA]
 cards.append(card("c1", "圖 1｜市場規模", "全球 AI 資料中心到每年年底會有多少 GW？",
     f"累計上線量從 2025 年底 <b>{fmt(ye[1], 1)} GW</b> 增加到 2028 年底約 <b>{fmt(ye[i28], 0)} GW（{fmt(cost[('cost_hi', 2028)], 0)}–{fmt(cost[('cost_lo', 2028)], 0)}）</b>、2030 年底約 {fmt(ye[i30], 0)} GW（{fmt(cost[('cost_hi', 2030)], 0)}–{fmt(cost[('cost_lo', 2030)], 0)}）。扣掉壽命到期的設備，2030 年底還在運轉的約 {fmt(net[i30], 0)} GW。中國占 2028 年底的 {pct(yecn[i28] / ye[i28])}，2026 年起新增的多為國產晶片，大多不會變成 NVIDIA 等供應鏈的訂單。括號是每 GW 成本取高值或低值的結果，<b>在表 2 測過的假設裡，這一項對累計量影響最大</b>。",
     bar_chart(YS, [{"name": "中國以外", "y": yex}, {"name": "中國（單一來源推估）", "y": yecn, "color": "#c9d3df"}], "年底 IT GW", stacked=True, line={"name": "扣汰換後在役", "y": net, "color": C[1]}, split=2),
-    "GW＝IT 關鍵電力（設施電力約為 1.2 倍）。柱子是歷年上線的累計毛額，未扣汰換；折線扣掉到期設備（設備壽命是模型假設）。2026 年起的算法：Microsoft、Alphabet、Amazon、Meta、Nebius、SpaceX／xAI 用各自個股模型的 AI 資本支出除以每 GW 成本；Oracle、CoreWeave 用個股模型的已連網容量（2026 年底起都是預估；最後的實績是 Oracle 2026 年 8 月、CoreWeave 2026 年 9 月）；中國 2025、2026 年是參考 Rystad 總容量與 AI 占比後由本模型取值（2025 年為假設；2026 年低於直接相乘的結果），2027 年起按 Rystad 的 2030 年下限推估，中間年是內插（假設）；OpenAI 自建用站點清單；其他新雲用站點清單加假設值；主權 AI 幾乎全是假設值；「其他（企業、學研）」假設隨市場成長。2029、2030 年再扣政治與融資折減（見圖 2）。本頁只到 2030 年，因為之後沒有證據。",
+    "GW＝IT 關鍵電力（設施電力約為 1.2 倍）。柱子是歷年上線的累計毛額，未扣汰換；折線扣掉到期設備（設備壽命是模型假設）。2026 年起的算法：Microsoft、Alphabet、Amazon、Meta、Nebius、SpaceX／xAI 用各自個股模型的 AI 資本支出除以每 GW 成本；Oracle、CoreWeave 用個股模型的已連網容量（2026 年底起都是預估；最後的實績是 Oracle 2026 年 8 月、CoreWeave 2026 年 9 月）；中國 2025、2026 年是參考 Rystad 總容量與 AI 占比後由本模型取值（2025 年為假設；2026 年低於直接相乘的結果），2027 年起按 Rystad 的 2030 年下限推估，中間年是內插（假設）；OpenAI 自建用站點清單；Anthropic 直接向 Broadcom 取得的 TPU 用 Broadcom 的說法扣掉已列站點（估計，見表 5）；其他新雲用站點清單加假設值；主權 AI 幾乎全是假設值；「其他（企業、學研）」假設隨市場成長。2029、2030 年再扣政治與融資折減（見圖 2）。本頁只到 2030 年，因為之後沒有證據。",
     f"{SN}：WIF_MktGW_YE_&lt;年&gt;、WIF_MktGW_YEExCN_&lt;年&gt;、WIF_MktGW_YENet_&lt;年&gt;；敏感度 gw_sensitivity_{VER}.csv。"))
 
 # ---------- 圖2 年新增 GW：中國以外有證據／沒有證據／中國
@@ -79,15 +89,18 @@ orc = {y: reg(P, "圖2", f"Oracle 年新增GW {y}", N[f"WIF_PlayerGW_YE_orcl_{y}
 _ROW = {r.get("id"): r for r in D["rows"] if r.get("id")}
 pol = {k: reg(P, "圖2", f"折減比例 {k}", _ROW[k]["values"][1], f"In 列 {k}（基準；Assumed）") for k in ("pol_h_2029", "pol_h_2030", "pol_c_2029", "pol_c_2030")}
 assert _ROW["pol_on"]["values"][1] == 1 and pol["pol_h_2030"] == 0, "圖2：折減的設定變了，說明要改"
+tpu28 = R("圖2", "Anthropic 直接採購 TPU 年新增GW 2028", "WIF_AntDirectTPU_Add_2028")
+_bs = json.load(open(os.path.join(ROOT, "siliconomics/data/baseline_status.json")))["years"]
+conv27 = reg(P, "圖2", "Siliconomics 頁引用的機房側 GW 2027（換算後）", _bs["2027"]["converted"], "siliconomics/data/baseline_status.json years.2027.converted")
 assert a2[2] == max(a2) and a2[3] < a2[2] and nop[2029] < a2[2] and nop[2030] < a2[2], "圖2：2028 年不再是模型路徑的最高年，重點句要改"
 alt29 = reg(P, "圖2", "2029 年新增GW：不扣折減且 Oracle 維持 2028 年步調", nop[2029] + (orc[2028] - orc[2029] / (1 - pol["pol_c_2029"])), "WIF_MktGW_AddNoPol_2029 ＋（Oracle 2028 新增 − Oracle 2029 折減前新增）")
 up29 = reg(P, "圖2", "2029 年新增GW：再加四大雲端資本支出高 10%", SENS[("up_nopol", "WIF_MktGW_Add")][2029] + alt29 - nop[2029], f"gw_sensitivity_{VER}.csv：up_nopol／2029 ＋ Oracle 維持 2028 年步調的差額")
-assert up29 > SENS[("up_nopol", "WIF_MktGW_Add")][2028] + 0.5, "圖2：三個假設一起放寬後不再增加，重點句要改"
+assert 0 < up29 - SENS[("up_nopol", "WIF_MktGW_Add")][2028] < 0.5, "圖2：三個假設一起放寬後不再是略高於 2028 年，重點句要改"
 assert abs(alt29 / a2[2] - 1) < 0.03, "圖2：兩個假設都拿掉後不再與 2028 年相當，重點句要改"
 cards.append(card("c2", "圖 2｜成長速度與可信度", "每年新增多少 GW？其中多少有證據？",
-    f"年新增從 2026 年 {fmt(a2[0], 1)} GW 增加到 2028 年 <b>{fmt(a2[2], 1)} GW</b>，2029、2030 年是 {fmt(a2[3], 1)}、{fmt(a2[4], 1)} GW。<b>2028 年以後是增是減，現在無法確定</b>：2029 年的下降主要來自兩個假設，一是模型扣掉的政治與融資折減（不扣是 {fmt(nop[2029], 1)} GW），二是 Oracle 只算已簽約站點，新增由 {fmt(orc[2028], 1)} 降到 {fmt(orc[2029], 1)} GW。不扣折減、Oracle 又能簽到新站點維持 2028 年的步調，2029 年是 {fmt(alt29, 1)} GW，與 2028 年幾乎一樣；四大雲端再多花 10%，就是 {fmt(up29, 1)} GW，高於 2028 年。中國以外的新增量，有證據的比例 2026 年 {pct(evx[2026])}（只計具名站點是 {pct(evs26)}）、2027 年 {pct(evx[2027])}、2028 年 {pct(evx[2028])}，<b>2029 年以後只剩約 {pct(evx[2029])}</b>。",
+    f"年新增從 2026 年 {fmt(a2[0], 1)} GW 增加到 2028 年 <b>{fmt(a2[2], 1)} GW</b>，2029、2030 年是 {fmt(a2[3], 1)}、{fmt(a2[4], 1)} GW。<b>2028 年以後是增是減，現在無法確定</b>：2029 年的下降主要來自兩個假設，一是模型扣掉的政治與融資折減（不扣是 {fmt(nop[2029], 1)} GW），二是 Oracle 只算已簽約站點，新增由 {fmt(orc[2028], 1)} 降到 {fmt(orc[2029], 1)} GW。不扣折減、Oracle 又能簽到新站點維持 2028 年的步調，2029 年是 {fmt(alt29, 1)} GW，與 2028 年幾乎一樣；四大雲端再多花 10%，就是 {fmt(up29, 1)} GW，略高於 2028 年。中國以外的新增量，有證據的比例 2026 年 {pct(evx[2026])}（只計具名站點是 {pct(evs26)}）、2027 年 {pct(evx[2027])}、2028 年 {pct(evx[2028])}，<b>2029 年以後只剩約 {pct(evx[2029])}</b>。",
     bar_chart(Y2, [{"name": "有證據", "y": evp}, {"name": "推估（無證據）", "y": est, "color": "#a9c4e6"}, {"name": "中國（第三方推估）", "y": acn, "color": "#c9d3df"}], "年新增 IT GW", stacked=True),
-    f"年新增是毛額，未扣汰換。有證據＝有具名站點，或已公布的資本支出實績支撐（模型估計）；媒體報導已發不可抗力通知的 Oracle Project Jupiter（Oracle 稱仍如期）、CoreWeave 沒有具名園區的合約量，以及站點量超出該公司路徑的部分都不算。比例的分母另含模型估計的未涵蓋買方，2027 年起每年約 {fmt(unc, 1)} GW，所以比例比圖上柱子的占比略低。中國沒有逐站點證據，單獨畫。折減是模型假設：方向的依據是美國各州審查趨嚴與新雲融資成本上升，幅度沒有實證。目前四大雲端 2029 年扣 {pct(pol['pol_h_2029'])}、2030 年不扣，靠融資的買方兩年各扣 {pct(pol['pol_c_2029'])}。三種做法的年新增：全部不扣 {fmt(nop[2029], 1)}／{fmt(nop[2030], 1)} GW；目前做法 {fmt(a2[3], 1)}／{fmt(a2[4], 1)} GW；四大雲端 2030 年也扣 5%，是 {fmt(old[2029], 1)}／{fmt(old[2030], 1)} GW。四大雲端 2030 年不扣，是因為由資本支出推得的新增本來就在放緩，再扣等於對同一個放緩扣兩次；這是預設，可以切回。",
+    f"年新增是毛額，未扣汰換。有證據＝有具名站點，或已公布的資本支出實績支撐（模型估計）；媒體報導已發不可抗力通知的 Oracle Project Jupiter（Oracle 稱仍如期）、CoreWeave 沒有具名園區的合約量，以及站點量超出該公司路徑的部分都不算。Siliconomics 頁引用的 2027 年 {fmt(conv27, 1)} GW，就是這裡中國以外的 {fmt(ax[1], 1)} GW 換成部署時點與成本等值後的數字，不是另一套估計（2026 年也是同樣換算）。比例的分母另含模型估計的未涵蓋買方，2027 年起每年約 {fmt(unc, 1)} GW，所以比例比圖上柱子的占比略低。中國沒有逐站點證據，單獨畫。折減是模型假設：方向的依據是美國各州審查趨嚴與新雲融資成本上升，幅度沒有實證。目前四大雲端 2029 年扣 {pct(pol['pol_h_2029'])}、2030 年不扣，靠融資的買方兩年各扣 {pct(pol['pol_c_2029'])}。2029 年另有一小部分下降，是因為 Anthropic 直接採購的 TPU 只算到 2028 年（少 {fmt(tpu28, 1)} GW），之後沒有查到新合約。三種做法的年新增：全部不扣 {fmt(nop[2029], 1)}／{fmt(nop[2030], 1)} GW；目前做法 {fmt(a2[3], 1)}／{fmt(a2[4], 1)} GW；四大雲端 2030 年也扣 5%，是 {fmt(old[2029], 1)}／{fmt(old[2030], 1)} GW。四大雲端 2030 年不扣，是因為由資本支出推得的新增本來就在放緩，再扣等於對同一個放緩扣兩次；這是預設，可以切回。",
     f"{SN}：WIF_MktGW_Add_&lt;年&gt;、WIF_MktGW_AddExCN_&lt;年&gt;、WIF_Evidence_ExCN_&lt;年&gt;、WIF_MktGW_AddNoPol_&lt;年&gt;、WIF_MktGW_AddPolOld_&lt;年&gt;。"))
 
 # ---------- 圖3 錢夠不夠
@@ -98,6 +111,7 @@ ocf = S("圖3", "營業現金流", "WIF_Gap_OCF_Y", YG)
 short = S("圖3", "當年尚需新融資", "WIF_Gap_Short_A_D0_Y", YG)
 for a, b, c in zip(need_ai, need_non, need):
     assert abs(a + b - c) < 0.01
+tpuusd = {y: reg(P, "圖3", f"Anthropic 直接採購 TPU 的建置金額 {y}（十億美元，按市場平均成本）", SENS[("base", "WIF_Spend_total")][y] - SENS[("atpu_off", "WIF_Spend_total")][y], f"gw_sensitivity_{VER}.csv：WIF_Spend_total base − atpu_off／{y}") for y in (2027, 2028)}
 sy = [y for y, s in zip(YG, short) if s > 0]
 gp = {(k, y): N[f"WIF_Gap_Player_{k}_{y}_Gap"] for k, _ in PL for y in y2}
 BIG = ("msft", "googl", "amzn", "meta", "orcl", "xai"); EXT = ("oai", "ant", "crwv", "nbis", "wyfi")
@@ -113,7 +127,7 @@ reg(P, "圖3", "OpenAI 2030 缺口", oai30, "WIF_Gap_Player_oai_2030_Gap")
 cards.append(card("c3", "圖 3｜錢夠不夠（主指標）", "缺錢的公司，每年一共缺多少？",
     f"缺錢的公司加總，2027 年最多，<b>${fmt(pos[1], 0)}B</b>；2029 年起大型雲端、Oracle、SpaceX 的現金流追上支出，<b>但模型商與新雲 2029、2030 年每年仍缺 ${fmt(pext[3], 0)}B、${fmt(pext[4], 0)}B，其中 OpenAI 一家 2030 年就占 ${fmt(oai30, 0)}B</b>。前提是營業現金流照各公司模型成長：就算資本支出停在 2028 年的水準不降，大型雲端等 2029、2030 年也只缺 ${fmt(flat[2029], 0)}B、${fmt(flat[2030], 0)}B（幾乎都是 SpaceX），但現金流成長落空就會重新缺錢。把 11 家當成一間公司會得到「2029 年起錢夠了」，但 Microsoft 多出來的現金不會自動借給 OpenAI。",
     bar_chart(Y2, [{"name": "模型商與新雲", "y": pext, "color": C[1]}, {"name": "大型雲端等", "y": pbig, "color": "#a9c4e6"}], "十億美元／年（只加總缺錢的公司）", stacked=True),
-    f"缺口＝AI 與非 AI 資本支出 − 營業現金流，未扣買回與股利，也未扣融資租賃來源。模型商與新雲＝OpenAI、Anthropic、CoreWeave、Nebius、WhiteFiber；大型雲端等＝Microsoft、Alphabet、Amazon、Meta、Oracle、SpaceX／xAI。2027 年以後是各家個股模型的預估，其中最弱的假設是 OpenAI、Anthropic 的營收成長，以及 SpaceX 營業現金流由 2026 年 ${fmt(xo[0], 0)}B 跳到 2027 年 ${fmt(xo[1], 0)}B。OpenAI 付的算力費也是 Oracle、CoreWeave 等公司的收入，OpenAI 若籌不到錢，其他家的缺口也會變大。11 家合併計算（表 3）是 {sy[0]}–{sy[-1]} 年不夠付。Oracle 只算它自己出的錢，客戶自備的硬體不在內。注意：這裡的資本支出沒有扣圖 2 的折減；折減前的全市場 GW 比折減後 2029 年高 {pct(nop[2029] / a2[3] - 1)}、2030 年高 {pct(nop[2030] / a2[4] - 1)}，資本支出偏高的幅度也大致如此。中國與其他業者不在內。",
+    f"缺口＝AI 與非 AI 資本支出 − 營業現金流，未扣買回與股利，也未扣融資租賃來源。模型商與新雲＝OpenAI、Anthropic、CoreWeave、Nebius、WhiteFiber；大型雲端等＝Microsoft、Alphabet、Amazon、Meta、Oracle、SpaceX／xAI。2027 年以後是各家個股模型的預估，其中最弱的假設是 OpenAI、Anthropic 的營收成長，以及 SpaceX 營業現金流由 2026 年 ${fmt(xo[0], 0)}B 跳到 2027 年 ${fmt(xo[1], 0)}B。OpenAI 付的算力費也是 Oracle、CoreWeave 等公司的收入，OpenAI 若籌不到錢，其他家的缺口也會變大。11 家合併計算（表 3）是 {sy[0]}–{sy[-1]} 年不夠付。Oracle 只算它自己出的錢，客戶自備的硬體不在內；它的 FY2028 資本支出在個股模型裡可能低估，最多約 ${fmt(OG["prepay_usd"]["base"], 1)}B（設備預付款可能沒有入帳，見表 5），若補上，缺口會更大。Anthropic 直接採購的 TPU 由另設公司出資，2027、2028 年約 ${fmt(tpuusd[2027], 0)}B、${fmt(tpuusd[2028], 0)}B（按市場平均成本，TPU 實際較便宜），也不在這裡的缺口內。注意：這裡的資本支出沒有扣圖 2 的折減；折減前的全市場 GW 比折減後 2029 年高 {pct(nop[2029] / a2[3] - 1)}、2030 年高 {pct(nop[2030] / a2[4] - 1)}，資本支出偏高的幅度也大致如此。中國與其他業者不在內。",
     f"{SN}：WIF_Gap_Player_&lt;玩家&gt;_&lt;年&gt;_Gap（只加正值）。"))
 
 # ---------- 圖4 誰缺錢（2027）
@@ -171,7 +185,7 @@ cards.append(card("t1", "表 1｜市場 GW 逐年", "圖 1、圖 2 的數字",
     f"{SN}：WIF_MktGW_YE_*、WIF_MktGW_YEExCN_*、WIF_MktGW_YENet_*、WIF_MktGW_Add_*、WIF_MktGW_AddExCN_*、WIF_Evidence_*（含 _Lo／_Hi）。"))
 
 # ---------- 表2 假設換掉，答案變不變
-CASES = ["base", "cost_lo", "cost_hi", "hyp29_up", "hyp29_dn", "pol_off", "pol_old", "pol_hi", "up_nopol", "ownmw_off", "lag_lo", "lag_hi", "ru2", "capg0"]
+CASES = ["base", "cost_lo", "cost_hi", "hyp29_up", "hyp29_dn", "pol_off", "pol_old", "pol_hi", "up_nopol", "ownmw_off", "atpu_off", "atpu_hi", "lag_lo", "lag_hi", "ru2", "capg0"]
 rows = []; peak = {}
 for c in CASES:
     v = [SN_("表2", c, y) for y in y2]; peak[c] = y2[v.index(max(v))]
@@ -184,12 +198,19 @@ nvg = reg(P, "表2", "NVIDIA FY2028 營收年增（管理層口頭指引）", _R
 nvs = {y: reg(P, "表2", f"NVIDIA 占出貨 GW {y}", N[f"WIF_Recon_NV_NVGW_{y}"] / N[f"WIF_Recon_NV_ShipGW_{y}"], f"WIF_Recon_NV_NVGW_{y} ÷ ShipGW") for y in (2026, 2027)}
 nvk = reg(P, "表2", "NVIDIA 占比維持 2026 年水準時，2027 年推得營收 ÷ 指引換算", nvr[2027] * nvs[2026] / nvs[2027], "WIF_Recon_NV_Ratio_2027 × 2026 占比 ÷ 2027 占比")
 assert 0.9 < nvk < 1, "表2：NVIDIA 占比的說明要改"
+nvup = reg(P, "表2", "單靠 NVIDIA GW（或單靠每 GW 內容）補滿 2027 年差距所需增幅", 1 / nvr[2027] - 1, "1 ÷ WIF_Recon_NV_Ratio_2027 − 1")
+nvc = {k: R("表2", lab, f"WIF_Recon_NV_{k}_2027") for k, lab in (("NVGW", "NVIDIA 出貨 GW 2027"), ("ContentPerGW", "每 GW 的 NVIDIA 內容 2027（十億美元）"), ("ReqContent", "補滿差距所需的每 GW 內容 2027（十億美元）"))}
+nvgr = reg(P, "表2", "照本模型 GW 推得的 NVIDIA 2027 年資料中心營收年增", nvi / R("表2", "NVIDIA 2026 資料中心營收（實績加指引）", "WIF_Recon_NV_ActualRev_2026") - 1, "WIF_Recon_NV_ImpliedRev_2027 ÷ ActualRev_2026 − 1")
+_sm = openpyxl.load_workbook(os.path.join(ROOT, "siliconomics/model", open(os.path.join(ROOT, "siliconomics/model/CURRENT")).read().strip()), data_only=True, read_only=True)
+_sr = [r for r in _sm["Deploy"].iter_rows(values_only=True) if str(r[0]).startswith("實體部署 GW")]
+nvs_s = reg(P, "表2", "晶片側：NVIDIA 占 2027 年實體部署 GW", [r for r in _sr if "：NVIDIA" in r[0]][0][3] / [r for r in _sr if "（IT 電力" in r[0]][0][3], "Siliconomics 現行活頁簿 Deploy 頁：實體部署 GW：NVIDIA ÷ 實體部署 GW（2027）")
+assert abs(nvs_s - nvs[2027]) < 0.05, "表2：兩層的 NVIDIA 占比不再接近，說明要改"
 assert abs(SENS[("pol_hi", "WIF_MktGW_Add")][2029] - SENS[("cost_hi", "WIF_MktGW_Add")][2029]) < 1.5, "表2：折減與成本下檔不再相當"
 assert abs(nvr[2025] - 1) < 0.1 and abs(nvr[2026] - 1) < 0.1 and nvr[2027] < 0.9, "表2：NVIDIA 對帳結果變了，重點句要改"
 cards.append(card("t6", "表 2｜站不站得住", "把每個假設換掉，年新增 GW 會差多少？",
-    f"看 2030 年底累計，影響最大的是每 GW 成本（{fmt(cost[('cost_hi', 2030)], 0)}–{fmt(cost[('cost_lo', 2030)], 0)} GW）；只看 2029、2030 年的下檔，折減取高值與成本取高值差不多。<b>另一個檢查是 NVIDIA</b>：用本模型的 GW 反推 NVIDIA 資料中心營收，2025、2026 年與實績加指引差在一成內，2027 年是 ${fmt(nvi, 0)}B，比公司口頭說的年增約 {pct(nvg)} 換算值 ${fmt(nva, 0)}B 少 {pct(1 - nvr[2027])}。這個差距大半來自模型假設 NVIDIA 占出貨 GW 由 {pct(nvs[2026])} 降到 {pct(nvs[2027])}；占比若不降，只差 {pct(1 - nvk)}。其餘可能是 GW 低估，也可能是公司說法偏樂觀。",
+    f"看 2030 年底累計，影響最大的是每 GW 成本（{fmt(cost[('cost_hi', 2030)], 0)}–{fmt(cost[('cost_lo', 2030)], 0)} GW）；只看 2029、2030 年的下檔，折減取高值與成本取高值差不多。<b>另一個檢查是 NVIDIA</b>：用本模型的 GW 反推 NVIDIA 資料中心營收，2025、2026 年與實績加指引差在一成內，2027 年是 ${fmt(nvi, 0)}B，比公司口頭說的年增約 {pct(nvg)} 換算值 ${fmt(nva, 0)}B 少 {pct(1 - nvr[2027])}。原因還沒有定論，可能有四種：NVIDIA 的占比沒有降那麼多（本模型假設占出貨 GW 由 {pct(nvs[2026])} 降到 {pct(nvs[2027])}，若不降，差距縮到 {pct(1 - nvk)}）、總 GW 偏低、每 GW 裡的 NVIDIA 內容偏低，或公司說法偏樂觀。單靠 GW 或內容補滿，要多 {pct(nvup)}；若本模型是對的，公司年增只有約 {pct(nvgr)}。",
     table(["假設", "2026", "2027", "2028", "2029", "2030", "2030 年底累計"], rows),
-    f"單位：年新增 IT GW（毛額）。除標明兩項同時換的一列外，每次只換一個假設。表中每一列的最高年都是 2028 年，但若兩個以上的假設同時改變就不一定（見圖 2）。Rubin Ultra 改兩顆運算晶粒是媒體與研調說法，NVIDIA 未證實，所以不放進基準。NVIDIA 的 2026 年是前三季實績加第四季指引；2027 年由管理層口頭的年增約 {pct(nvg)} 換算。",
+    f"單位：年新增 IT GW（毛額）。除標明兩項同時換的一列外，每次只換一個假設。表中每一列的最高年都是 2028 年，但若兩個以上的假設同時改變就不一定（見圖 2）。Rubin Ultra 改兩顆運算晶粒是媒體與研調說法，NVIDIA 未證實，所以不放進基準。NVIDIA 的 2026 年是前三季實績加第四季指引；2027 年由管理層口頭的年增約 {pct(nvg)} 換算。晶片那一層（Siliconomics）的 NVIDIA 占比也約 {pct(nvs_s)}，但本模型的占比是用那一層的買方金額份額換算、再以本模型的 GW 加權，兩邊相近不算互相印證，也不能解釋兩層 GW 的差距。",
     f"gw_sensitivity_{VER}.csv（wattonomics/tools/gw_sensitivity.py）；{SN}：WIF_Recon_NV_*。"))
 
 # ---------- 表3 資金缺口逐年
@@ -218,7 +239,7 @@ _ocf = {lab: N[f"WIF_Gap_Player_{k}_2027_OCF"] for k, lab in PL}
 cards.append(card("t3", "表 4｜11 家逐家（2027 年）", "每一家 2027 年要花多少、賺多少、缺多少？",
     f"到 2030 年仍要靠外部融資的有 {len(ext_t)} 家：<b>{'、'.join(ext_t)}</b>。其餘公司依各自模型在 2030 年以前可轉為自足，但 Anthropic 本身能不能轉正，取決於營收成長假設，是這一組裡把握最低的。",
     table(["玩家", "2027 年底 GW", "AI 資本支出", "非 AI 資本支出", "營業現金流（OpenAI、Anthropic 為自由現金流）", "缺口（正＝不夠）", "期初現金（多為 2025 年底；Microsoft 2026/6、Oracle 2026/11）", "模型判讀"], rows),
-    "金額單位：十億美元。OpenAI 與 Anthropic 向雲端業者租用算力，GW 計在擁有者（出租方）身上，所以自有 GW 與 AI 資本支出為 0 或很小。這兩家的現金流欄是各自模型的自由現金流（已扣自有資本支出），其餘九家是營業現金流。",
+    f"金額單位：十億美元。OpenAI 與 Anthropic 向雲端業者租用算力，GW 計在擁有者（出租方）身上，所以自有 GW 與 AI 資本支出為 0 或很小；Anthropic 的 {fmt(N["WIF_PlayerGW_YE_ant_2027"], 1)} GW 是直接向 Broadcom 取得的 TPU，晶片由另設公司買下再出租，不在 Anthropic 的資本支出裡。這兩家的現金流欄是各自模型的自由現金流（已扣自有資本支出），其餘九家是營業現金流。",
     f"{SN}：WIF_PlayerGW_YE_*、WIF_Gap_Player_*_2027_*、WIF_Gap_PlayerCash_*、WIF_Gap_PlayerVerdict_*。"))
 
 # ---------- 表5 各玩家年底 GW
@@ -226,7 +247,7 @@ yy = [2025, 2026, 2027, 2028, 2030]
 rows = []
 for k, lab in PL + REST:
     v = [R("表5", f"{lab} 年底GW {y}", f"WIF_PlayerGW_YE_{k}_{y}") or 0 for y in yy]
-    rows.append([lab] + [fmt(x, 1) for x in v] + [pct(v[2] / ye[3])])
+    rows.append([lab + ("（直接採購的 TPU，估計）" if k == "ant" else "")] + [fmt(x, 1) for x in v] + [pct(v[2] / ye[3])])
 _sum = [sum(N.get(f"WIF_PlayerGW_YE_{k}_{y}") or 0 for k, _ in PL + REST) for y in yy]
 _dif = [ye[YA.index(y)] - x for y, x in zip(yy, _sum)]
 if max(abs(d) for d in _dif) > 0.05:
@@ -236,13 +257,20 @@ if max(abs(d) for d in _dif) > 0.05:
 rows.append(["全市場合計"] + [fmt(ye[YA.index(y)], 1) for y in yy] + ["100%"])
 top4 = sum(N[f"WIF_PlayerGW_YE_{k}_2027"] for k in ("msft", "googl", "amzn", "meta")) / ye[3]
 reg(P, "表5", "四大雲端 2027 占比", top4, "四家 WIF_PlayerGW_YE_*_2027 合計 ÷ WIF_MktGW_YE_2027")
-omw = reg(P, "表5", "Oracle 2026–2028 新增GW（公司容量）", N["WIF_PlayerGW_YE_orcl_2028"] - N["WIF_PlayerGW_YE_orcl_2025"], "WIF_PlayerGW_YE_orcl_2028 − 2025")
+omw = reg(P, "表5", "Oracle 2026–2028 新增GW（個股模型容量路徑）", N["WIF_PlayerGW_YE_orcl_2028"] - N["WIF_PlayerGW_YE_orcl_2025"], "WIF_PlayerGW_YE_orcl_2028 − 2025")
 ocx = reg(P, "表5", "Oracle 2026–2028 新增GW（由資本支出推得，對照）", sum(N[f"WIF_PlayerGW_AddCapex_orcl_{y}"] for y in (2026, 2027, 2028)), "WIF_PlayerGW_AddCapex_orcl_2026–2028 加總")
+ant = {y: R("表5", f"Anthropic 直接採購 TPU 年新增GW {y}", f"WIF_AntDirectTPU_Add_{y}") for y in (2027, 2028)}
+anth = {y: R("表5", f"Anthropic 直接採購 TPU 年新增GW 高值 {y}", f"WIF_AntDirectTPU_AddHi_{y}") for y in (2027, 2028)}
+_cx = {str(r[0]): r for r in openpyxl.load_workbook(os.path.join(ROOT, "wattonomics/model", D["source"]["file"]), data_only=True, read_only=True)["Pipeline"].iter_rows(values_only=True)}
+unap = reg(P, "表5", "Oracle 威斯康辛＋新墨西哥兩站 IT GW（未獲最終核准）", sum(_cx[k][11] for k in ORCL_UNAP), "Pipeline 頁：" + "、".join(ORCL_UNAP))
+assert OG["prepay"]["base"] == max(OG[k]["base"] for k in ("facility", "mix", "byo", "prepay", "timing")), "表5：最大的差額項目變了"
 assert ocx < 0.75 * omw, "表5：Oracle 兩種算法的差距變小，說明要改"
 cards.append(card("t4", "表 5｜誰擁有這些 GW", "各玩家年底有多少 GW（算在機房營運者身上）？",
-    f"2027 年底四大雲端（Microsoft、Alphabet、Amazon、Meta）占全市場 <b>{pct(top4)}</b>，中國占 {pct(N['WIF_PlayerGW_YE_cn_2027'] / ye[3])}。Oracle 2026–2028 年依公司容量新增 {fmt(omw, 1)} GW；只看它自己的資本支出會算成 {fmt(ocx, 1)} GW，差額一部分是客戶自備、不進 Oracle 帳的硬體，其餘來自每 GW 成本與付款時點的假設不同，尚未拆清楚。<b>這條路徑的把握不高</b>：Oracle 的路徑假設站點如期完工，媒體報導其中 Project Jupiter 已發出不可抗力通知，Oracle 則稱仍如期。",
+    f"2027 年底四大雲端（Microsoft、Alphabet、Amazon、Meta）占全市場 <b>{pct(top4)}</b>，中國占 {pct(N['WIF_PlayerGW_YE_cn_2027'] / ye[3])}。Oracle 2026–2028 年新增 {fmt(omw, 1)} GW，<b>其中公司實際揭露的約四分之一，其餘是個股模型依公司交付速度與部署計畫推估</b>；只看它自己的資本支出會算成 {fmt(ocx, 1)} GW，差額最大的一塊是模型可能漏記的設備預付款（拆解見下方說明）。下檔很大：威斯康辛與新墨西哥兩站共 {fmt(unap, 2)} GW 還沒拿齊許可，都延到 2028 年以後，Oracle 就只剩新增約 {fmt(omw - unap, 1)} GW（和上面由資本支出算出的數字接近，只是巧合）。另外，Anthropic 直接向 Broadcom 取得的 TPU 是新補的一列，2027、2028 年各新增 {fmt(ant[2027], 1)}、{fmt(ant[2028], 1)} GW，沒有站點名稱，屬於估計。",
     table(["玩家", "2025", "2026", "2027", "2028", "2030", "2027 占比"], rows),
-    "單位：年底上線 IT GW（毛額）。算在營運機房的一方，不論設備由誰出錢；租給別人用的也算在營運者。Microsoft、Alphabet、Amazon、Meta、Nebius、SpaceX／xAI 由資本支出推得。",
+    "單位：年底上線 IT GW（毛額）。算在營運機房的一方，不論設備由誰出錢；租給別人用的也算在營運者；Anthropic 一列例外，營運者沒有揭露，暫列在使用者名下。Microsoft、Alphabet、Amazon、Meta、Nebius、SpaceX／xAI 由資本支出推得。"
+    + f"<br><b>Oracle {fmt(ocx, 1)} → {fmt(omw, 1)} GW 的差額</b>：<br>" + "<br>".join(f"・{OG[k]['label']}：+{fmt(OG[k]['base'], 2)} GW" + (f"（{fmt(OG[k]['low'], 2).replace('-', '−')} 到 {fmt(OG[k]['high'], 2)}）" if "low" in OG[k] else "") + (f"，約 ${fmt(OG[k + '_usd']['base'], 1)}B" if k + "_usd" in OG else "") for k in ("facility", "mix", "byo", "prepay", "timing")) + "<br>設備預付款是個股模型的可能缺口，正在另案修正，改完這裡會跟著變。公司揭露的部分是到 2026 年 8 月的交付量，加上「上半年多於上一財年」的說法；公司 2026 年 12 月法說稱威斯康辛仍在爭取最後的許可，新墨西哥仍待空污許可與天然氣管線核准；媒體報導新墨西哥站（Project Jupiter）已發出不可抗力通知，Oracle 稱仍如期。"
+    + f"<br><b>Anthropic 直接採購的 TPU</b>：Broadcom 稱 2026、2027 年各供 1 GW、逾 3 GW（賣方說法，取自轉載），另有公告稱 2027 年起約 3.5 GW、以 Anthropic 商業表現為條件。電力口徑沒有說明，讀成設施電力，換成 IT 電力並假設 2028 年底前全部上線，再扣掉已列在其他新雲的站點與假設值。低值是 0（可能都已算在 Alphabet 或其他新雲裡），高值 2027、2028 年是 {fmt(anth[2027], 1)}、{fmt(anth[2028], 1)} GW；2029 年以後沒有查到新合約，基準不再新增。",
     f"{SN}：WIF_PlayerGW_YE_&lt;玩家&gt;_&lt;年&gt;、WIF_MktGW_YE_&lt;年&gt;。"))
 
 # ---------- 表6 資金來源結構（最新一期實績）
