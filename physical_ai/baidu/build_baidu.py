@@ -1,10 +1,10 @@
-# 百度 Baidu（BIDU，Nasdaq ADS；港股 9888.HK）個股模型 v0.2 — AI實體應用 Project（線 1 Robotaxi；大型集團分部估值）
+# 百度 Baidu（BIDU，Nasdaq ADS；港股 9888.HK）個股模型 v0.3 — AI實體應用 Project（線 1 Robotaxi；大型集團分部估值）
 # 用法：python3 physical_ai/baidu/build_baidu.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/baidu/build_baidu.py --raw OUT  → 只寫一本（讀環境變數 BAIDU_OVERRIDE 的 JSON 覆寫 In 頁基準值）
 # 會計年度＝曆年（12 月決算，US GAAP，報表幣別人民幣）。金額：百萬人民幣（RMB m）；股數：百萬股（普通股；1 ADS＝8 股）；目標價：美元／ADS。
 # 結構：README、In、Hist、Q、PL（三情境：Apollo Go 命題模組 → 百度通用業務三條子列 → 兩個官方分部 → 標準損益 → 現金流）、DCF（Apollo Go 分部 DCF）、
 #       Val（分部加總：本業倍數＋愛奇藝倍數＋Apollo Go DCF＋長期投資＋淨現金 − 少數股東權益 − 控股折價）、Recon、Sens、對帳、Risk、Sources。
-# 線層級變數一律讀線 1a 最新版 physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx（「下游取數」頁；車價、壽命里程、付費占比讀「成本輸入」頁，對帳頁註明）。
+# 線層級變數一律讀線 1a 最新版 physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx（「下游取數」頁；車價、壽命里程、付費占比讀「成本輸入」頁，對帳頁註明）。
 import sys, os, json, subprocess, shutil, hashlib, tempfile
 import openpyxl
 from openpyxl.styles import Font, PatternFill
@@ -12,10 +12,10 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261224"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_百度個股模型_{VER}.xlsx"
-LINE_REL = "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx"
+LINE_REL = "physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx"
 LINE = os.path.join(ROOT, LINE_REL)
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -947,6 +947,7 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
+- v0.3（2026-12-26）：線 1a 改讀 v0.3（中國遠端人車比與每英里價格依小馬資料推估，二手轉述）。加權目標價 84.30 → 84.00 美元、上檔 +32.9% → +32.5%（同為 2026-12-24 收盤），評等買進不變。
 - v0.2（2026-12-24）：第四季與 FY2027 起的通用業務利益率改用最近一季與最近兩季實績（9.5% → 6.0%）；本業倍數改用本庫四家同業中位數（7.0 → 4.7 倍），乘的年度由 FY2027 改為 FY2028；補入昆崙芯持股；加整體 DCF 核對。現價 {f2(inv('px'))}（{inv('px_date'):%Y-%m-%d} 收盤）、加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}；前版（v0.1）同一收盤是 86.99 美元、+38.4%、買進。
 - v0.1（2026-12-07）：初版；以 2026-11-20 收盤 61.90 美元建模。
 """

@@ -5,7 +5,7 @@ import os
 import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "dist", "20261206_Robotaxi單位經濟_v0.2.1.xlsx")
+P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "dist", "20261226_Robotaxi單位經濟_v0.3.xlsx")
 wbv = openpyxl.load_workbook(P, data_only=True)
 wbf = openpyxl.load_workbook(P)
 fails = []
@@ -186,6 +186,16 @@ ok(any(wi.cell(r, 1).value == "X_TSLA_SF_KM" and wi.cell(r, 3).value == "US$/公
 # v0.2.1：Obi 原文單位是每公里（v0.2 曾誤改為每英里）
 ok(any(wi.cell(r, 1).value == "X_WAYMO_SF_KM" and wi.cell(r, 3).value == "US$/公里" for r in range(2, wi.max_row + 1)), "缺 X_WAYMO_SF_KM（每公里）")
 ok(not any(wi.cell(r, 1).value in ("X_WAYMO_SF_MI", "X_TSLA_SF_MI") for r in range(2, wi.max_row + 1)), "仍有 X_WAYMO_SF_MI／X_TSLA_SF_MI")
+
+# 9b. v0.3：研發分母的車隊付費英里必須等於情境頁需求（趟數 × 每趟 6 英里），否則每英里研發失真。低成本欄對高滲透、高成本欄對低滲透
+_order = [next(s for s in rows if s.startswith("情境：" + n)) for n in ("高", "基準", "低")]
+for op, lab in (("Waymo", "Waymo 趟數"), ("Tesla Cybercab", "Tesla 趟數")):
+    fr = [v for k, v in blocks[op].items() if str(k).startswith("備忘：車隊年付費英里")][0]
+    for c0, yc in ((9, 7), (12, 9)):  # 2030、2032
+        for j, scn in enumerate(_order):
+            fleet_mi = wk2.cell(fr, c0 + j).value
+            need = wn.cell(rows[scn][lab], yc).value * 1e6 * 6
+            ok(abs(fleet_mi / need - 1) < 0.05, f"{op} {scn} 欄 {c0 + j} 車隊付費英里 {fleet_mi:.3g} 與需求 {need:.3g} 差逾 5%")
 
 # 10. 公開 repo 用語：不得出現工作情境字樣
 for ws in wbv.worksheets:
