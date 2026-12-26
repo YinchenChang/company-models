@@ -23,6 +23,37 @@ HTMLTAG = re.compile(r"(<[^>]+>)")
 TIP_MARK = '<sup class="sm" tabindex="0" data-src="{a}" aria-label="出處">ⓘ</sup>'
 
 
+URL = re.compile(r"(https?://[^\s)）」]+)")
+_FN = r"[A-Za-z0-9_.\-*\u3400-\u9fff]"
+FILEPATH = re.compile(rf"`?((?:{_FN}+/)*)({_FN}+(?: [A-Za-z]{_FN}*)*)\.(xlsx|md|json|csv|py|html)(?![A-Za-z0-9])`?")
+DIRPATH = re.compile(r"`(?:[A-Za-z0-9_.\-]+/)+[A-Za-z0-9_.\-]*`|(?<![A-Za-z0-9/.])(?:physical_ai|software_ai|markets|lines|data|docs)/(?:[A-Za-z0-9_.\-]+/?)+")
+
+
+def _file_name(m):
+    """內部檔名 → 讀者看得懂的名稱：活頁簿留模型名與版號，其餘只說是哪一類資料。"""
+    base, ext = m.group(2), m.group(3)
+    if ext == "xlsx":
+        base = re.sub(r"^\d{8}_", "", base)
+        return re.sub(r"_v([\d._]+)$", lambda k: " v" + k.group(1).replace("_", "."), base) if "*" not in base else "個股模型"
+    if base.upper() == "README":
+        return "模型說明"
+    if base.startswith("research_"):
+        return "研究檔"
+    if base in ("positions", "build_position", "judgement"):
+        return "產業地位資料"
+    if re.search("[\u3400-\u9fff]", base):
+        return re.sub(r"_?\d{8}$", "", re.sub(r"^\d{8}_", "", base))
+    return "模型資料檔"
+
+
+def public_text(s):
+    """公開頁不顯示 repo 內部路徑與檔名（網址不動）。三張地圖共用。"""
+    parts = URL.split(s)
+    for k in range(0, len(parts), 2):
+        parts[k] = DIRPATH.sub("模型資料", FILEPATH.sub(_file_name, parts[k])).replace("README", "模型說明")
+    return "".join(parts)
+
+
 def _src_text(grp):
     """標記群 → 純文字出處（多個以「；」相連）。"""
     return "；".join(m.group(1).strip() for m in ONE.finditer(html.unescape(grp)))
@@ -136,7 +167,7 @@ def _fold_tag_col(rows):
 
 def parse(path):
     with open(path, encoding="utf-8") as fh:
-        text = fh.read()
+        text = public_text(fh.read())
     meta = {}
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if m:

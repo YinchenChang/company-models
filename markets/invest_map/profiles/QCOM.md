@@ -3,11 +3,11 @@ ticker: QCOM
 name: Qualcomm
 name_full: QUALCOMM Incorporated（高通）
 listing: Nasdaq｜QCOM
-hq: 美國加州聖地牙哥 [外部・未經本專案檢核；待核]
-founded: 1985 [外部・未經本專案檢核；待核]
+hq: 美國加州聖地牙哥 [外部・未經本專案檢核]
+founded: 1985 [外部・未經本專案檢核]
 employees: 本專案未建立
 fiscal_year_end: 9 月最後一個星期日 [外部・未經本專案檢核：FY2026 10-K 期末 2026-09-27]
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -35,10 +35,9 @@ FY2026（至 2026-09-27）合併營收 US$43.12B [本專案：data/facts_qualcom
 - 手機客戶 Apple 改用自研數據機是確定的逆風；車用與邊緣 AI 是成長線 [本專案：qualcomm/README.md 命題]。
 
 ## 市場定位與產業位置
-- AI 算力地圖：「運算」次產業，公司重要性 2、市場位置 4（次產業內優先序 10 換算，同 Arm、Cerebras）[本專案：markets/invest_map/data/inputs/judgement.csv，判斷]。
-- 資料中心推論是新進者：本專案模型假設 AI 加速器份額 <1%（Assumed），公司目標遠高於模型基準 [本專案：qualcomm/README.md]。
-- 實體 AI 地圖：運算晶片次產業（車用 SoC、機器人處理器），公司重要性 2、市場位置 2；FY2026 車用營收 US$6.00B [本專案：physical_ai/map/data/positions.csv；facts_qualcomm.csv]。
-- 實體 AI 單位經濟只讀運算晶片的數字：人形主控運算基準 4,000 美元／台（3,000–6,000，Interested-party）、智慧車城市 NOA 運算暫定 200–500 美元／車（Assumed）[本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25]。
+- 資料中心推論是新進者：FY2026 非報導分部營收僅 US$0.48B。模型把 FY2029 起資料中心營收設為產業 AI IT 資本支出的 0.35%／0.7%／1.2%（情境 C／B／A，Assumed），公司目標遠高於模型基準 [本專案：data/facts_qualcomm.csv；qualcomm/README.md；20261225_Qualcomm個股模型_v0.2.xlsx In!E69:E71]。
+- 實體 AI 地圖：運算晶片次產業（車用 SoC、機器人處理器）；FY2026 車用營收 US$6.00B [本專案：physical_ai/map/data/positions.csv；facts_qualcomm.csv]。
+- 實體 AI 單位經濟只讀運算晶片的數字：人形主控運算基準 4,000 美元／台（3,000–6,000，Interested-party）、智慧車城市 NOA 運算暫定 200–500 美元／車（Assumed）[本專案：20261202_人形機器人單位經濟_v0.4.xlsx 輸入!E25:G25；20261202_智慧車單位經濟_v0.2.xlsx 輸入!D25:F25]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -58,7 +57,7 @@ FY2026（至 2026-09-27）合併營收 US$43.12B [本專案：data/facts_qualcom
 | NXP | 車用、IoT | 本專案未建立 | [本專案：qualcomm 模型同業名單] |
 | NVIDIA | 車用與機器人運算平台、資料中心加速器 | 個股模型 nvidia/ | — |
 | Ambarella AMBA | 車用與機器人視覺 SoC | 本專案未建立 | — |
-| 地平線、Mobileye | 輔助駕駛 SoC | 本專案未建立 | [本專案：20261116_智慧車單位經濟_v0.1.xlsx 下游取數!A1] |
+| 地平線、Mobileye | 輔助駕駛 SoC | 本專案未建立 | [本專案：20261202_智慧車單位經濟_v0.2.xlsx 下游取數!A1] |
 
 - 整車廠自研晶片（Tesla 等）會壓縮外購運算空間 [本專案：segments.csv ADAS「依據與標記」；判斷]。
 
@@ -97,10 +96,10 @@ FY2026（至 2026-09-27）合併營收 US$43.12B [本專案：data/facts_qualcom
 - 2026-11-04｜FY2027 Q1 營收指引 104–112 億美元｜手機需求受記憶體成本影響 [外部新聞：Zacks]
 
 ## 需要觀察的事項
-- 資料中心推論份額｜模型假設份額 <1%，是目標價最敏感的營運輸入之一 [本專案：qualcomm/README.md]｜FY2027 Q1 財報（2027-02 前後）。
+- 資料中心推論份額｜是目標價最敏感的營運輸入之一（三情境各年 ×0.6／×1.4 使加權目標價約 ∓10%）[本專案：20261225_Qualcomm個股模型_v0.2.xlsx Sens!D5、D6]｜FY2027 Q1 財報（2027-02 前後）。
 - Apple 數據機流失速度｜手機營收的主要逆風 [本專案：qualcomm/README.md]｜同上。
-- 車用運算每車內容｜本專案智慧車模型的運算為暫定區間，可改讀 qualcomm/ 模型 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 說明!A10]｜AI供應鏈 專案交付時。
-- 人形主控運算單價｜在人形單位經濟敏感度（依回本期擺幅）排第 22，擺幅約 0.23 年，小於滾柱絲杠、諧波等關節件 [本專案：20261116_人形機器人單位經濟_v0.1.xlsx 敏感度!A27:G27、A8:G8、A13:G13]｜各家人形 BOM 拆解。
+- 車用運算每車內容｜本專案智慧車模型的運算為暫定區間，可改讀 qualcomm/ 模型 [本專案：20261202_智慧車單位經濟_v0.2.xlsx 說明!A10]｜AI供應鏈 專案交付時。
+- 人形主控運算單價｜在人形單位經濟敏感度（依回本期擺幅）排第 22，擺幅約 0.23 年，小於滾柱絲杠、諧波等關節件 [本專案：20261202_人形機器人單位經濟_v0.4.xlsx 敏感度!A27:G27、A8:G8、A13:G13]｜各家人形 BOM 拆解。
 - 整車廠自研晶片｜壓縮外購 SoC 空間 [本專案：segments.csv ADAS]｜中國車廠新車發表。
 - 機器人營收是否單獨揭露｜目前併在 IoT [外部新聞：Zacks]｜FY2027 Q1 財報（2027-02 前後）。
 
@@ -109,6 +108,6 @@ FY2026（至 2026-09-27）合併營收 US$43.12B [本專案：data/facts_qualcom
 2. [Qualcomm FY2026 Q4 non-handset gap（xenospectrum）](https://xenospectrum.com/en/qualcomm-fy2026-q4-nonhandset-gap/)（2026-11-05）
 3. [Qualcomm FY2026 10-K analysis（sec-api）](https://sec-api.io/insights/qualcomm-qcom-fy2026-and-q4-fy2026-earnings-sec-filing-analysis-apple-modem-exit-and-data-center-ramp)（2026-11-05）
 4. [Simply Wall St：Qualcomm ownership](https://simplywall.st/stocks/us/semiconductors/nasdaq-qcom/qualcomm/ownership)（頁面 2026-09-08）
-5. 本專案：`qualcomm/README.md`、`qualcomm/data/facts_qualcomm.csv`、`physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx`、`physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`、`physical_ai/map/data/positions.csv`、`segments.csv`
+5. 本專案：`qualcomm/README.md`、`qualcomm/data/facts_qualcomm.csv`、`physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx`、`physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx`、`physical_ai/map/data/positions.csv`、`segments.csv`
 6. [Qualcomm Form 8-K（Value Creation Awards）](https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm)（2026-11-24）
 7. [Qualcomm Form 8-K（優先債發行）](https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/tm2629667d1_8k.htm)（2026-11-13）

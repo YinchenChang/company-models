@@ -3,6 +3,7 @@
 用法：
   python3 markets/invest_map/audit_profile_cites.py            # 只稽核，寫出 data/profile_cites_audit.csv
   python3 markets/invest_map/audit_profile_cites.py --apply    # 另把「SAME」的出處改指現行檔名
+  --map <compute|physical|software>   只查一張地圖（預設三張都查；2026-12-26 起涵蓋三張）
   --old-dir <資料夾>   另外提供已從 repo 刪除的舊檔（例如由 git 歷史取回），檔名須與引用相同
 
 判定（每個出處標記一列）：
@@ -20,6 +21,7 @@ from openpyxl.utils import range_boundaries
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+PROF_DIRS = {"compute": "markets/invest_map/profiles", "physical": "physical_ai/map/profiles", "software": "software_ai/map/profiles"}
 TAG = re.compile(r"\[本專案：([^\]]*?)\]")
 FILE = re.compile(r"(\d{8}_(?:[^\s\]：、，（）]| (?=[A-Za-z]))+?\.xlsx)")  # 2026-12-06：檔名可含「空格＋英文」（如 Astera Labs），舊式樣會漏掉
 CELL = re.compile(r"(?:([^\s!，、；：:（）()\[\]÷×+=]+)!)?\$?([A-Z]{1,3})\$?(\d+)(?:\s*[:–~-]\s*\$?([A-Z]{1,3})\$?(\d+))?")
@@ -101,14 +103,16 @@ def compare(oldp, newp, cells):
             diffs.append(f"{coord} 標籤 {lo}→{ln}")
     return diffs
 
-def main(apply=False, old_dir=None):
+def main(apply=False, old_dir=None, only=None):
     cur, old = index_files()
     if old_dir:
         for p in glob.glob(os.path.join(old_dir, "*.xlsx")):
             old[os.path.basename(p)].append(p)
     curnames = {os.path.basename(p) for ps in cur.values() for p in ps}
     rows, edits = [], defaultdict(list)
-    for prof in sorted(glob.glob(os.path.join(HERE, "profiles", "*.md"))):
+    profs = [(k, p) for k, d in PROF_DIRS.items() if only in (None, k)
+             for p in sorted(glob.glob(os.path.join(ROOT, d, "*.md")))]
+    for mp, prof in profs:
         txt = open(prof, encoding="utf-8").read()
         for m in TAG.finditer(txt):
             inner = m.group(1)
@@ -116,7 +120,7 @@ def main(apply=False, old_dir=None):
             stale = [f for f in fms if f.group(1) not in curnames]
             if not stale:
                 continue
-            row = {"profile": os.path.basename(prof), "tag": m.group(0), "old": "；".join(f.group(1) for f in stale),
+            row = {"map": mp, "profile": os.path.basename(prof), "tag": m.group(0), "old": "；".join(f.group(1) for f in stale),
                    "cur": "", "status": "", "detail": ""}
             st, curs, dets, new_tag = "SAME", [], [], m.group(0)
             for i, f in enumerate(fms):
@@ -144,7 +148,7 @@ def main(apply=False, old_dir=None):
                 edits[prof].append((m.group(0), new_tag))
     out = os.path.join(HERE, "data", "profile_cites_audit.csv")
     with open(out, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["profile"])
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["map", "profile"])
         w.writeheader(); w.writerows(rows)
     from collections import Counter
     print("舊檔出處標記：", len(rows), dict(Counter(r["status"] for r in rows)))
@@ -161,4 +165,5 @@ def main(apply=False, old_dir=None):
 
 if __name__ == "__main__":
     od = sys.argv[sys.argv.index("--old-dir") + 1] if "--old-dir" in sys.argv else None
-    main(apply="--apply" in sys.argv, old_dir=od)
+    mp = sys.argv[sys.argv.index("--map") + 1] if "--map" in sys.argv else None
+    main(only=mp, apply="--apply" in sys.argv, old_dir=od)

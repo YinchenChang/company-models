@@ -23,8 +23,8 @@ MODEL_OVERRIDE = {}   # v0.4.2：models_extract.json 已指向 Oracle v0.7.0，�
 MAG7 = {"C": 2024, "D": 2025, "G": 2026, "H": 2027, "I": 2028, "J": 2029, "K": 2030, "L": 2031, "M": 2032}
 MAG7_FWD = {k: v for k, v in MAG7.items() if v >= 2027}
 NEO = {"C": 2026, "D": 2027, "E": 2028, "F": 2029, "G": 2030}
-NEOTH = {"E": 2026, "F": 2027, "G": 2028, "H": 2029, "I": 2030}   # v0.3.4：新雲 Thesis 頁（C＝9M 實績、D＝Q4 模型、E＝FY2026 … I＝FY2030；FY2031–32 不取，與舊設定同範圍）
-NEOCF = {"D": 2026, "E": 2027, "F": 2028, "G": 2029, "H": 2030}   # v0.3.4：新雲 CF 頁（C＝FY2025A、D＝FY2026 … H＝FY2030）
+NEOTH = {"E": 2026, "F": 2027, "G": 2028, "H": 2029, "I": 2030, "J": 2031, "K": 2032}   # v0.3.4：新雲 Thesis 頁（C＝9M 實績、D＝Q4 模型、E＝FY2026 … I＝FY2030；v0.5.0 起也取 FY2031–32，不再用年增 10% 外推）
+NEOCF = {"D": 2026, "E": 2027, "F": 2028, "G": 2029, "H": 2030, "I": 2031, "J": 2032}   # v0.3.4：新雲 CF 頁（C＝FY2025A、D＝FY2026 … H＝FY2030）
 LAB = {"D": 2025, "E": 2026, "F": 2027, "G": 2028, "H": 2029, "I": 2030}
 LAB_FWD = {k: v for k, v in LAB.items() if v >= 2026}
 
@@ -81,12 +81,16 @@ CONF = {
     "orcl": dict(ticker="ORCL", family="MAG 型（CF 頁）", fye=5, unit="US$B", scale=1, sheet="CF",
                  tag="Derived（個股模型基準情境 B；FY2026A 為財報）",
                  block=("A55", "情境 B（基準"), header=(17, {"C": "FY2026A", "D": "FY2027", "I": "FY2032"}),
+                 extra=[("Thesis", "A39", "情境 B（基準", "in"), ("Thesis", "E3", "FY2027", "eq"), ("Thesis", "J3", "FY2032", "eq")],
                  rows=dict(   # v0.3.5：Oracle v0.5.2 CF 頁上方新增收支關卡區，表頭移到第 17 列、情境 B 移到第 55 列（舊 13、49）
                      ocf=dict(cells=[(62, "營運現金流")], cols={"C": 2026, "D": 2027, "E": 2028, "F": 2029, "G": 2030, "H": 2031, "I": 2032}),
                      capai=dict(cells=[(63, "資本支出：AI（Thesis）")], cols={"D": 2027, "E": 2028, "F": 2029, "G": 2030, "H": 2031, "I": 2032}),
                      nai=dict(cells=[(64, "資本支出：非 AI")], cols={"D": 2027, "E": 2028, "F": 2029, "G": 2030, "H": 2031, "I": 2032}, note="FY2026A 空白 → 無模型值"),
                      cap=dict(cells=[(65, "資本支出合計")], cols={"C": 2026, "D": 2027, "E": 2028, "F": 2029, "G": 2030, "H": 2031, "I": 2032}),
                      bb=dict(cells=[(67, "股利（普通股＋特別股）")], cols={"C": 2026, "D": 2027, "E": 2028, "F": 2029, "G": 2030, "H": 2031, "I": 2032}, note="只有股利；模型無回購列"),
+                     mw26=dict(cells=[("In!12", "已連網 AI MW-IT（FY2026 年底）")], cols={"E": 2026}, merge_into="mw"),
+                     mw=dict(cells=[("Thesis!41", "已連網 AI MW-IT（期末）")], cols={"E": 2027, "F": 2028, "G": 2029, "H": 2030, "I": 2031, "J": 2032},
+                             note="v0.5.0：公司自己的已連網容量（法說逐季交付 MW；含客戶自備硬體）；FY2028–29 依交付速度到已簽上限 9,017 MW"),
                  ),
                  cash=dict(cell="D70", label="期初現金（FY2027＝Q2 末）", asof="2026-11-30（FY2027 Q2 末；模型無 2025-12-31）")),   # v0.4.1：Oracle v0.6.1 錨點季滾到 Q2（舊：Q1 末 2026-08-31）
     "xai": dict(ticker="SPCX", family="MAG 型（CF 頁）", fye=12, unit="US$B", scale=1, sheet="CF",
@@ -106,13 +110,14 @@ CONF = {
     "crwv": dict(ticker="CRWV", family="新雲型（Thesis／CF 頁；v5.0 起）", fye=12, unit="US$B", scale=1, sheet="CF",
                  tag="Derived（個股模型基準情境 B；FY2026＝9M 實績＋Q4 模型）",
                  block=("A40", "情境 B（基準"), header=(4, {"D": "FY2026", "H": "FY2030"}),
-                 extra=[("Thesis", "A39", "情境 B（基準", "in"), ("Thesis", "E3", "FY2026", "eq"), ("Thesis", "I3", "FY2030", "eq")],
+                 extra=[("Thesis", "A40", "情境 B（基準", "in"), ("Thesis", "E3", "FY2026", "eq"), ("Thesis", "I3", "FY2030", "eq")],
                  rows=dict(
                      ocf=dict(cells=[(47, "營運現金流")], cols=NEOCF, note="CF 情境 B 營運現金流（FY2026＝9M 實績 5.638＋Q4 模型；含客戶預付流入、扣預付認列）"),
-                     capai=dict(cells=[("Thesis!66", "資本支出合計（公司口徑；Q4 起模型）")], cols=NEOTH, note="全公司為 AI 雲；公司口徑（9M＝1H 10-Q 16.139＋Q3 法說 14.511，應計；CF 頁現金資本支出 FY2026 30.64 只作對照）"),
-                     cap=dict(cells=[("Thesis!66", "資本支出合計（公司口徑；Q4 起模型）")], cols=NEOTH),
+                     capai=dict(cells=[("Thesis!68", "資本支出合計（公司口徑；Q4 起模型）")], cols=NEOTH, note="全公司為 AI 雲；公司口徑（9M＝1H 10-Q 16.139＋Q3 法說 14.511，應計；CF 頁現金資本支出 FY2026 30.64 只作對照）"),
+                     cap=dict(cells=[("Thesis!68", "資本支出合計（公司口徑；Q4 起模型）")], cols=NEOTH),
+                     mw=dict(cells=[("Thesis!42", "在役 MW（期末）")], cols=NEOTH, note="v0.5.0：公司自己的在役容量（active power；2026 年底＝公司預期超過 1.85 GW，2027 年起為模型依已簽約容量的假設）"),
                  ),
-                 cash=dict(carry=True, ref_cell="D51", ref_label="期初現金（FY2026＝2026-09-30）"),
+                 cash=dict(carry=True, ref_cell="D51", ref_label="期初現金（FY2026＝2026-09-30"),
                  missing=dict(nai="模型未拆非 AI（全公司為 AI 雲）", bb="模型無股利、回購列（CF 頁說明：無股利、無回購）")),
     "nbis": dict(ticker="NBIS", family="新雲型（Thesis／CF 頁；v0.6 起）", fye=12, unit="US$B", scale=1, sheet="CF",
                  tag="Derived（個股模型基準情境 B；FY2026＝9M 實績＋Q4 模型）",
@@ -159,8 +164,8 @@ CONF = {
                 cash=dict(cell="D42", label="年底現金", asof="2025-12-31"),
                 missing=dict(nai="模型無非 AI 資本支出", bb="未上市；模型無股利、回購")),
 }
-ITEMS = ("ocf", "capai", "nai", "cap", "bb")
-ITEM_NAME = {"ocf": "營業現金流", "capai": "AI 資本支出（模型）", "nai": "非 AI 資本支出", "cap": "資本支出合計（模型）", "bb": "買回＋股利"}
+ITEMS = ("ocf", "capai", "nai", "cap", "bb", "mw")
+ITEM_NAME = {"ocf": "營業現金流", "capai": "AI 資本支出（模型）", "nai": "非 AI 資本支出", "cap": "資本支出合計（模型）", "bb": "買回＋股利", "mw": "在役／已連網容量（MW）"}
 
 
 def commit_of(path):

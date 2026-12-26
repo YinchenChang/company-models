@@ -1,4 +1,4 @@
-# 立訊精密 Luxshare Precision（002475.SZ）個股模型 v0.2 — AI實體應用 Project（線 4 人形機器人＋線 2 智慧車：實體 AI 分部＝汽車電子＋人形機器人代工；本業為消費性電子、通訊與資料中心）
+# 立訊精密 Luxshare Precision（002475.SZ）個股模型 v0.3 — AI實體應用 Project（線 4 人形機器人＋線 2 智慧車：實體 AI 分部＝汽車電子＋人形機器人代工；本業為消費性電子、通訊與資料中心）
 # 用法：python3 physical_ai/luxshare/build_luxshare.py   → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json，結尾跑各項核對
 #       python3 physical_ai/luxshare/build_luxshare.py --quick（只建一本、不跑 Sens）；--final（沿用 sens.json、revs.json 重建成品與核對）
 # 會計年度：12 月決算，中國企業會計準則；FY2026＝2026 日曆年。
@@ -15,8 +15,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261224"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_立訊精密個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -46,7 +46,7 @@ CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整（立場：中立彙整，但來源為賣方或公司）"
 SELL = "賣方分析師（立場：券商研究與交易關係）"
 L4 = "physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx"
-L2 = "physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx"
+L2 = "physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx"
 import glob as _glob
 
 
@@ -1060,7 +1060,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 {RD['A2'].value}｜build_id `{bid}`｜成品 `dist/{NAME}`（LibreOffice 重算，錯誤值 0）
 
-深交所主板（2026 年 7 月另於港交所以 02475 掛牌；亞太掛牌）；12 月決算（中國企業會計準則）。所屬線：線 4 人形機器人（`physical_ai/lines/humanoid/`，讀 v0.4）＋線 2 智慧車（`physical_ai/lines/smart_car/`，讀 v0.2）。估值方法：第六批補充第 2 節指定的「大型集團分部估值」（做法依第五批補充第 2 節）。本 README 的數字由 `build_luxshare.py` 從重算後的成品讀出產生，不手寫。本模型適用 `docs/plan/高不確定性預估工作原則.md`。
+深交所主板（2026 年 7 月另於港交所以 02475 掛牌；亞太掛牌）；12 月決算（中國企業會計準則）。所屬線：線 4 人形機器人（`physical_ai/lines/humanoid/`，讀 v0.4）＋線 2 智慧車（`physical_ai/lines/smart_car/`，讀 v0.3）。估值方法：第六批補充第 2 節指定的「大型集團分部估值」（做法依第五批補充第 2 節）。本 README 的數字由 `build_luxshare.py` 從重算後的成品讀出產生，不手寫。本模型適用 `docs/plan/高不確定性預估工作原則.md`。
 
 ## 大型集團說明（先讀）
 {RD['A7'].value}
@@ -1172,7 +1172,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 ## 對帳（線層級變數；xlsx「對帳」頁）
 - 線 4（人形，讀 v0.4）：全球人形出貨 2026–2032 低／基準／高（代號 `SHIP_<年>`）→ In `ship_fy26`–`ship_fy32` 的情境 C／B／A；全尺寸售價 `HUM_PRICE_2026`（單值）、`HUM_PRICE_2028／2030／2035`（低出貨／基準／高出貨）→ In `hpx_fy*`，其餘年度幾何內插。照取。
-- 線 2（智慧車，讀 v0.2）：中國智能內容市場 2026、2030、2032 低／基準／高 → In `icm_fy*`，只取年增率，只作用於汽車智能化子列 FY2027 起。照取。
+- 線 2（智慧車，讀 v0.3）：中國智能內容市場 2026、2030、2032 低／基準／高 → In `icm_fy*`，只取年增率，只作用於汽車智能化子列 FY2027 起。照取。
 - 與線模型不一致或線模型沒有的自設值：(1) 人形代工份額 `hshr` 與代工比例 `hcont`——線 4 不給廠商份額與代工口徑；(2) 汽車智能化占比 `smart_sh` 與份額變化 `ash`——線 2 不給廠商份額；(3) 線束與連接器 `g_aul`——線 2 智能內容口徑不含線束；(4) FY2026 汽車電子以公司前三季 509.70 億元為起點，未讀線模型。
 
 ## 第六批補充第 3 節八項的處理
@@ -1192,6 +1192,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/luxshare`、`python3 tools/company_html/check_company_html.py physical_ai/luxshare`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`bash physical_ai/check_excel_names.sh`。
 
 ## 版本紀錄
+- v0.3（2026-12-26）：上游智慧車線模型（線 1b）升 v0.3，中國智能內容市場 2030 年基準由 116.9 億改為 81.3 億美元，車載分部的市場年增率隨之下修。同一收盤價下目標價 32.48 → 32.18 元、上檔 −31.0% → −31.6%，評等不變（放空）。
 - v0.2（2026-12-24）：(1) 同業企業價值的股價改與前瞻 P/E 同一收盤：前版把 2026-11-20 股價寫死在公式裡，每週換價沒有更新，情境 B 倍數 10.1 → {inv('evm_B'):.1f} 倍。(2) 淨負債加回 2026 年第四季自由現金流 {inv('q4_fcf'):.1f} 十億元：9 月 30 日是備貨高峰，前版用季節性高點的淨負債，又完全不計第四季現金流。(3) 同業稅後營業利益改為直接讀各同業模型（鴻海換到新版）。(4) 補上公司半年報的分業務數字：FY2026 通訊與資料中心年增 35% → {inv('g_fy26_com'):.0%}；實體 AI 以外分部 FY2032 利益率 4.8% → {inv('mtgt_core_B'):.1%}（高毛利業務占比上升推導）。(5) 其他分部的稅後營業利益由 FY2027 改為 FY2028：目標價是 2027 年 12 月的價格，屆時的未來 12 個月約等於 FY2028，與實體 AI 分部 DCF 推到同一時點；用 FY2027 時加權目標價是 {f2(g(f"B{VR['alt3']}"))} 元。加權目標價 {f2(tp)}、上檔 {pc(up)}、{g(f"B{VR['rt']}")}。
 - v0.1（2026-12-07）：初版；換到 2026-12-23 收盤 47.15 元後，加權目標價 24.79、上檔 −47.4%、放空。
 """

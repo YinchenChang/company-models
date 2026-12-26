@@ -38,7 +38,7 @@ asof: 2026-12-07
 - 股票薪酬 FY2026 US$2,056M（9.6%）；公司自 2026-08-01 起 non-GAAP 不再排除股票薪酬 [本專案：data/research_intuit.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 93.8（ERP、財務與供應鏈次產業，與 SAP 並列居首；Oracle 85、OBIC、Xero、用友網絡、金蝶國際 77）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「ERP、財務與供應鏈（記錄系統）」次產業 [本專案：產業地位資料]。
 - QuickBooks Online 年增 FY2026 22.6%、Q1 FY2027 18.9%（Derived）；Online Ecosystem 付費客戶 +3%、每客戶平均營收 +15%（FY2026）[本專案：data/research_intuit.md (4)]。
 - TurboTax：美國聯邦申報件數 FY2026 39.0M，較 FY2025 的 39.9M 下降 2%；營收成長來自 TurboTax Live 組合與價格 [本專案：data/research_intuit.md (4)]。
 - Credit Karma：FY2026 營收 +20.0%，Q1 FY2027 +8.8%（信用卡 −US$16M）；公司 FY2027 指引自 +11–13% 下修為 +3–7% [本專案：data/research_intuit.md (4)]。
@@ -58,8 +58,8 @@ asof: 2026-12-07
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| SAP、Oracle（Fusion／NetSuite）、Xero | 記錄系統與中小企業會計 | 本專案未建立（地位分數 93.8、85、77） | [本專案：map/dist/data.json] |
-| Money Forward、freee | 日本雲端會計 | 本專案未建立（地位分數 62.3） | [本專案：map/dist/data.json] |
+| SAP、Oracle（Fusion／NetSuite）、Xero | 記錄系統與中小企業會計 | 本專案未建立 | [本專案：map/dist/data.json] |
+| Money Forward、freee | 日本雲端會計 | 本專案未建立 | [本專案：map/dist/data.json] |
 | 通用模型與 AI 原生報稅工具 | 直接完成報稅、降低進入障礙 | 本專案未建立；TurboTax 與 Credit Karma 受影響比例為 Assumed | [本專案：data/research_intuit.md (5)(9)] |
 
 - 多方論點：Intuit Assist 以帳務資料為來源，代理可能加深而非繞過記錄系統；空方論點：通用模型直接報稅、代理繞過比價平台 [本專案：data/research_intuit.md (8)]。

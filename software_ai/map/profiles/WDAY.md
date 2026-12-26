@@ -32,7 +32,7 @@ asof: 2026-12-07
 - GAAP 訂閱毛利率 9M 82.4%（上年 82.8%）；訂閱服務成本 9M 年增 16.4%（營收 +13.7%），內嵌 AI 推論成本占比未揭露 [本專案：data/research_workday.md (5)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 79.5（人資、薪酬與招聘平台次產業，與 ADP、Recruit 並列居首；Paychex、看準科技 62.8）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「人資、薪酬與招聘平台」次產業 [本專案：產業地位資料]。
 - 留存與積壓：總營收留存率約 97%；12 個月訂閱 backlog US$9,216M（年增 12.3%，FY2026 年底為 15.8%）；總 backlog 年增 6.1%（FY2026 年底 12.2%）[本專案：data/research_workday.md (4)]。
 - AI 動能（公司說法）：Q3 FY2027 AI 產品新增 ACV 近 US$150M，為去年同期 3 倍以上；逾 2,200 個核心客戶至少購買一項 AI 產品 [本專案：data/research_workday.md (5)]。
 - 客戶員工數、每員工年費與淨營收留存率未找到；AI 使客戶員工數減少的量化證據未找到 [本專案：data/research_workday.md (9)]。
@@ -52,7 +52,7 @@ asof: 2026-12-07
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| ADP、Recruit（Indeed）、Paychex | 人資、薪酬與招聘 | 本專案未建立（地位分數 79.5、62.8） | [本專案：map/dist/data.json] |
+| ADP、Recruit（Indeed）、Paychex | 人資、薪酬與招聘 | 本專案未建立 | [本專案：map/dist/data.json] |
 | SAP、Oracle（Fusion／NetSuite） | 大型企業 HCM 與財務 | 本專案未建立 | [本專案：map/dist/data.json] |
 | HubSpot Customer Agent（類比） | 按解決任務計價的 AI 代理 | 每任務 US$0.50 為模型類比量級（區間 0.25–1.00），非 Workday 實際價格 | [本專案：data/research_workday.md (5)] |
 | 模型商與雲端大廠 | 直接以 AI 代理自動化人資流程 | 本專案未建立 | [本專案：data/research_workday.md (5)] |

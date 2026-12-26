@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Waymo（Alphabet 分部，視同未上市）個股模型 v0.2 建置腳本（v0.2：對帳 2，市場、滲透、份額、價格、營運成本、稼動率改讀線 1a v0.2）。
+"""Waymo（Alphabet 分部，視同未上市）個股模型 v0.3 建置腳本（v0.3：線 1a 改讀 v0.3；v0.2：對帳 2，市場、滲透、份額、價格、營運成本、稼動率改讀線 1a v0.2）。
 
 Robotaxi 分部模型特別規格（專案規格 2026-11-16）：主頁＝「滲透」，最上方為「價格」區塊（每英里實收價格）；
 其次「市場天花板與情境」「每英里經濟」「估值」「資料來源比較」「對帳」。頁面與口徑與 physical_ai/tesla_robotaxi/ 一致。
 
-用法：python3 physical_ai/waymo/build_waymo.py   →  physical_ai/waymo/dist/20261117_Waymo個股模型_v0.2.xlsx
+用法：python3 physical_ai/waymo/build_waymo.py   →  physical_ai/waymo/dist/20261226_Waymo個股模型_v0.3.xlsx
 建置後自動：LibreOffice 重算 → 0 錯誤值檢查 → xlsx 與 Python 鏡像逐情境比對 → in_layout／sens_coverage／governance 核對。
 """
 import datetime as dt
@@ -25,9 +25,9 @@ from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VERSION = "v0.2"
+VERSION = "v0.3"
 AS_OF = "2026-11-17"
-OUT = os.path.join(HERE, "dist", f"20261117_Waymo個股模型_{VERSION}.xlsx")
+OUT = os.path.join(HERE, "dist", f"20261226_Waymo個股模型_{VERSION}.xlsx")
 
 BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
@@ -40,9 +40,9 @@ SCN = ["A", "B", "C"]
 SCN_NAME = {"A": "情境 A（線高滲透：低價、低成本、Tesla 份額較高）", "B": "情境 B（線基準）", "C": "情境 C（線低滲透：高價、高成本）"}
 
 # ---------------------------------------------------------------------------
-# 〇、線 1a v0.2 讀入（線權威；對帳 2 工程結論）。情境 A＝線高滲透（配低成本、低價），B＝基準，C＝低滲透（配高成本、高價）
+# 〇、線 1a v0.3 讀入（線權威；對帳 2 工程結論）。情境 A＝線高滲透（配低成本、低價），B＝基準，C＝低滲透（配高成本、高價）
 # ---------------------------------------------------------------------------
-LINE_GLOB = os.path.join(HERE, "..", "lines", "robotaxi", "dist", "*Robotaxi單位經濟_v0.2.xlsx")
+LINE_GLOB = os.path.join(HERE, "..", "lines", "robotaxi", "dist", "*Robotaxi單位經濟_v0.3.xlsx")
 LINE_ANCH = [2026, 2028, 2030, 2032]
 LINE_BLK = {"A": 85, "B": 44, "C": 3}                    # 情境頁各情境區塊首列
 LINE_BLK_LAB = {"A": "高（高滲透）", "B": "基準（基準）", "C": "低（低滲透）"}
@@ -109,7 +109,7 @@ LINE_KEYS = (("trips", "lt", "線 美國叫車年趟數（不含誘發）", "百
 # 一、輸入（In 頁）：鍵、項目、單位、低、基準、高、標記、出處、來源誘因、說明
 # ---------------------------------------------------------------------------
 IN = [
-    ("§", "A. 市場（美國叫車趟數、滲透率、Waymo 份額皆讀線 1a v0.2，見本頁 E 節；v0.2 起本節只留轉換閘門與錨）"),
+    ("§", "A. 市場（美國叫車趟數、滲透率、Waymo 份額皆讀線 1a v0.3，見本頁 E 節；v0.2 起本節只留轉換閘門與錨）"),
     ("ph", "人類叫車每付費英里乘客實付價格（含小費，全美；顯示錨）", "US$/英里", None, 3.7, None, "Derived",
      "Gridwise 2026 Q3：Uber 司機每英里毛收入 US$2.65、平台抽成中位數 22.44%（線 1a 框架）",
      "", "2.65 ÷（1 − 0.2244）× 1.08 ≈ 3.69。v0.2 起不進誘發公式（誘發改以 Waymo 自身價格相對 2026，對帳 2），只在滲透頁與每英里經濟頁作錨"),
@@ -127,9 +127,9 @@ IN = [
      "Morgan Stanley 估計（TNW 轉述，線 1a）：Ojai 約 12.5 萬美元；舊款 I-PACE 約 20 萬", "券商估計（有覆蓋 GOOGL 的利益）", "線 W_VEH 2026 基準 14 萬；車輛攤提不讀線（與 tesla_robotaxi 同規則：只讀第 3–8 項）"),
     ("vcost_dec", "單車成本年降幅", "%/年", 0.04, 0.08, 0.12, "Assumed", "—", "", "套件成本下降、Zeekr／Hyundai 量產"),
     ("vlife", "車輛經濟壽命", "年", 5, 6, 8, "Assumed", "—", "", "生涯 30–50 萬英里（線 1a）÷ 每車年英里"),
-    ("fix26", "固定營運費用 2026（研發、地圖、管銷、擴城）", "十億美元", 3.5, 5.0, 6.5, "Derived",
-     "Alphabet 2026 Q3 Other Bets 營業虧損 US$20.5 億、營收 3.72 億（Fortune 2026-10-30）；年化約 82 億為 Other Bets 合計", "",
-     "Waymo 未單獨揭露；扣除 Wing、Verily 等其他單位後取 3.5–6.5。不讀線第 9–10 項（線按車隊分攤，口徑不同；與 tesla_robotaxi 同規則）"),
+    ("fix26", "固定營運費用 2026（研發、地圖、管銷、擴城）", "十億美元", 4.0, 6.0, 8.0, "Derived",
+     "Alphabet 2026 Q3 10-Q：Other Bets 前九個月營收 11.65 億、營業虧損 59.46 億美元 https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm；年化總成本約 95 億，假設 70% 屬 Waymo（公司未拆分），扣單位營運成本後約 60 億", "",
+     "Waymo 未單獨揭露，70% 是假設（50–90%）。不讀線第 9–10 項（線按車隊分攤，口徑不同；與 tesla_robotaxi 同規則）。v0.2 為 5.0（3.5–6.5）"),
     ("fix_g", "固定營運費用年成長", "%/年", 0.0, 0.02, 0.05, "Assumed", "—", "", "擴城與國際化 vs 研發成熟"),
     ("§", "C. 估值"),
     ("tax", "稅率（獲利時）", "%", 0.21, 0.21, 0.25, "Verified", "美國聯邦法定稅率 21%（州稅另計為敏感度高）", "", "虧損年不計稅盾（獨立估值口徑）"),
@@ -314,7 +314,7 @@ def build():
         k = f"scn_w{s}"
         put(ws, r, 1, k); put(ws, r, 2, f"情境權重 {s}"); put(ws, r, 3, "%"); put(ws, r, 5, SCN_W[s], BLUE)
         put(ws, r, 7, "Assumed"); put(ws, r, 8, "DCF 標準規格：預設 25／50／25"); name(wb, k, f"In!$E${r}"); inrow[k] = r; r += 1
-    put(ws, r, 1, f"E. 線 1a v0.2 讀入（Derived；建置程式從 {LINE['file']} 讀值，不手打；情境 A＝線高滲透＋低成本＋低價、B＝基準、C＝低滲透＋高成本＋高價）", BOLD, fill=SEC); r += 1
+    put(ws, r, 1, f"E. 線 1a v0.3 讀入（Derived；建置程式從 {LINE['file']} 讀值，不手打；情境 A＝線高滲透＋低成本＋低價、B＝基準、C＝低滲透＋高成本＋高價）", BOLD, fill=SEC); r += 1
     for k, lab, unit, v, src in line_rows():
         put(ws, r, 1, k); put(ws, r, 2, lab); put(ws, r, 3, unit); put(ws, r, 5, v, BLUE)
         put(ws, r, 7, "Derived"); put(ws, r, 8, src); put(ws, r, 10, "線權威（規則第 13 條）；改值請改線")
@@ -345,7 +345,7 @@ def build():
 
     # ---------------- 市場天花板與情境 ----------------
     ws = W["市場天花板與情境"]
-    put(ws, 1, 1, "市場天花板與情境 — 美國叫車總趟數 × Robotaxi 滲透 × 誘發需求 × Waymo 份額 ×（1＋國際）→ Waymo 趟數 × 每趟英里 → 付費里程、車隊。趟數、滲透、份額、價格讀線 1a v0.2（In 頁 E 節）", BOLD)
+    put(ws, 1, 1, "市場天花板與情境 — 美國叫車總趟數 × Robotaxi 滲透 × 誘發需求 × Waymo 份額 ×（1＋國際）→ Waymo 趟數 × 每趟英里 → 付費里程、車隊。趟數、滲透、份額、價格讀線 1a v0.3（In 頁 E 節）", BOLD)
     put(ws, 2, 1, "2026 起點滲透率（線校準值，情境 B）"); put(ws, 2, 3, "=lpen_2026_B", fmt="0.00%")
     name(wb, "pen26", "'市場天花板與情境'!$C$2")
     put(ws, 3, 1, "天花板讀法：叫車市場只是美國出行的一小部分；AAA 2025 自有車每英里 0.77 美元（小轎車 0.56），Robotaxi 價格若逼近此線，可替代的不只叫車而是自有車里程——本版兩條路徑（與 tesla_robotaxi 同式）：(1) 誘發倍數＝(Waymo 2026 價格 ÷ 當年價格)^ε（ε 讀線 P_ELAST）；(2) 價格低於 自有車成本×便利溢價 時，閘門開啟，部分小客車 VMT 轉入 Robotaxi（c35）。單位換算：轉入英里 ÷ 每趟英里＝趟數。v0.2 份額讀線：Waymo＋Tesla＋其他＝100%（對帳 2）。", wrap=True)
@@ -594,6 +594,7 @@ def build():
     put(ws, 1, 1, f"Waymo（Alphabet 分部，視同未上市）個股模型 {VERSION}｜build_id {build_id}｜資料截止日 {AS_OF}｜成品日 {AS_OF}｜股價基準日：不適用（未上市）", BOLD)
     lines = [
         "命題：Waymo 的價值取決於 Robotaxi 在美國（及全球）叫車的滲透速度，以及每英里實收價格能降到哪裡（決定傑文斯效應能否實現）；收支只是估值的一環。",
+        "v0.3（2026-12-26）：線 1a 改讀 v0.3（Waymo 遠端人車比 1 比 30、研發依 Alphabet 10-Q 上調）；固定營運費用 2026 年 50 → 60 億美元。加權股權價值 297 → 220 億美元。",
         "v0.2（對帳 2）：美國叫車趟數、滲透率、Waymo 份額、價格、營運成本（第 3–8 項）、稼動率改讀線 1a v0.2（In 頁 E 節）；與 tesla_robotaxi 共用同一組份額（Waymo＋Tesla＋其他＝100%）；每趟英里由 CPUC 實測 3.73 收斂到全美叫車平均 6.0（2035）；誘發倍數改為相對 2026 價格、ε 讀線；便利溢價 cf 1.0。",
         "主頁＝「滲透」：最上方「價格」區塊（Waymo 每英里實收價格時間序列與人類叫車、自有車兩個錨）、全國里程碑、各城市、加州 CPUC 月度、全國份額。",
         "頁面（與 physical_ai/tesla_robotaxi/ 同一套）：滲透｜市場天花板與情境｜每英里經濟｜估值｜資料來源比較｜對帳｜In｜Sens。",
@@ -796,7 +797,7 @@ def build_sources(ws):
 
 
 def build_recon(ws, P):
-    put(ws, 1, 1, f"對帳 — 本模型使用的線層級變數（線 1a Robotaxi v0.2 為權威：{LINE['file']}）。v0.2 依對帳 2（2026-11-17）改讀線；與 tesla_robotaxi v0.3 同一組市場、滲透、份額。", BOLD)
+    put(ws, 1, 1, f"對帳 — 本模型使用的線層級變數（線 1a Robotaxi v0.3 為權威：{LINE['file']}）。v0.2 依對帳 2（2026-11-17）改讀線；與 tesla_robotaxi v0.3 同一組市場、滲透、份額。", BOLD)
     hd = ["變數", "所屬線", "本模型使用值（或區間）", "單位", "口徑", "出處（讀線儲存格見 In 頁 E 節 H 欄）", "標記", "影響本模型哪些儲存格", "與 v0.1 的差異／對帳 2 結論"]
     for c, h in enumerate(hd, 1): put(ws, 2, c, h, BOLD, fill=HDR)
     f2 = lambda x: f"{x:.2f}"

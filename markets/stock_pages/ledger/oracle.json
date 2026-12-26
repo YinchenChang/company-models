@@ -3,42 +3,42 @@
   "page": "Oracle",
   "fig": "橫幅",
   "label": "現價",
-  "value": 117.82,
+  "value": 120.040001,
   "source": "Val!C4"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "現價日",
-  "value": "2026-12-23T00:00:00",
+  "value": "2026-12-24T00:00:00",
   "source": "In!E6"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "ORCL 最新收盤",
-  "value": 117.82,
+  "value": 120.040001,
   "source": "markets/prices/closes_latest.csv ORCL"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Val!C75"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "現金流折現目標價（情境加權）",
-  "value": 82.1248829418759,
+  "value": 78.5624291862766,
   "source": "Val!C73"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "分部加總目標價（情境加權）",
-  "value": 118.041229414579,
+  "value": 117.059339498354,
   "source": "Val!C74"
  },
  {
@@ -59,7 +59,7 @@
   "page": "Oracle",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.15054272467979124,
+  "value": -0.18518091030076633,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
@@ -73,49 +73,49 @@
   "page": "Oracle",
   "fig": "橫幅",
   "label": "模型上檔空間",
-  "value": -0.150542724679788,
+  "value": -0.185180910300766,
   "source": "Val!C78"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "Oracle（ORCL）個股模型 v0.7.0（命題＋營收分部架構＋收支模組；v0.7.0 每 MW 年收入改用 Oracle 自己的營收與 RPO〔第 13–60 個月兩桶合看；不再借 IREN–Microsoft 合約〕、客戶自備硬體從 FY2028 資本支出扣除、軟體同業未來 12 個月權重隨現價日移動、公司 MW 改視為 IT 口徑、非 AI 資本支出率與現貨占比改用公司自己的數據、現價 2026-12-23 收盤；v0.6.2 Q2 10-Q 租賃、租金與利息收入補入〔未起租 263、FY27Q3 起租；在帳租賃 53.0〕；v0.6.1 Q2 10-Q 補入、現價 2026-12-18 收盤；v0.6.0 FY27 Q2 財報滾入〔結構改版：評價錨點 FY27Q1 → FY27Q2、評價日 2026-11-30；2026-11 增資改由 Q2 資產負債表計入；現價 2026-12-14 收盤〕；v0.5.6 Gemini G-A01 第 19 批〔會改值〕：權益橋加非上市投資 2.4、扣非控制權益 0.424，稀釋股數另一算法並列待 Andy 決定；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；v0.5.1 套用 HTML 版面 v1.0〔README 末尾新增展示層與命題回覆，其餘各頁數值同 v0.5.0〕；v0.5.0 新增收支模組六頁，既有頁數值同 v0.4.7；v0.4.7 採用 v0.4.6 驗收報告：kd／r_new 改用 2026-11 新債定價、非 AI 營運資金、評等邊界統一；v0.4.6 換現價 2026-11-05 收盤 115.16；2026-11-02 股債增資納入〔v0.4.4〕；Tokenomics 快照 v21.10〔v0.4.5，基準數值不變〕、v22.0〔外部稽核優化 W3-5，2026-11-23，基準數值不變〕）　2026-12-25",
+  "value": "Oracle（ORCL）個股模型 v0.7.1（命題＋營收分部架構＋收支模組；v0.7.1 FY2028 AI 資本支出改用設備總帳〔舊法把 FY2028 設備的 35% 當作 FY2027 已付，沒有核對公司指引〕；v0.7.0 每 MW 年收入改用 Oracle 自己的營收與 RPO〔第 13–60 個月兩桶合看；不再借 IREN–Microsoft 合約〕、客戶自備硬體從 FY2028 資本支出扣除、軟體同業未來 12 個月權重隨現價日移動、公司 MW 改視為 IT 口徑、非 AI 資本支出率與現貨占比改用公司自己的數據、現價 2026-12-23 收盤；v0.6.2 Q2 10-Q 租賃、租金與利息收入補入〔未起租 263、FY27Q3 起租；在帳租賃 53.0〕；v0.6.1 Q2 10-Q 補入、現價 2026-12-18 收盤；v0.6.0 FY27 Q2 財報滾入〔結構改版：評價錨點 FY27Q1 → FY27Q2、評價日 2026-11-30；2026-11 增資改由 Q2 資產負債表計入；現價 2026-12-14 收盤〕；v0.5.6 Gemini G-A01 第 19 批〔會改值〕：權益橋加非上市投資 2.4、扣非控制權益 0.424，稀釋股數另一算法並列待 Andy 決定；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；v0.5.1 套用 HTML 版面 v1.0〔README 末尾新增展示層與命題回覆，其餘各頁數值同 v0.5.0〕；v0.5.0 新增收支模組六頁，既有頁數值同 v0.4.7；v0.4.7 採用 v0.4.6 驗收報告：kd／r_new 改用 2026-11 新債定價、非 AI 營運資金、評等邊界統一；v0.4.6 換現價 2026-11-05 收盤 115.16；2026-11-02 股債增資納入〔v0.4.4〕；Tokenomics 快照 v21.10〔v0.4.5，基準數值不變〕、v22.0〔外部稽核優化 W3-5，2026-11-23，基準數值不變〕）　2026-12-25",
   "source": "README!A1"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "放空門檻的目標價（現價 × 0.75）",
-  "value": 88.365,
+  "value": 90.03000075,
   "source": "本頁計算：現價 × 0.75"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "加權目標價高於放空門檻的金額",
-  "value": 11.718056178227002,
+  "value": 7.7808835923151065,
   "source": "本頁計算：加權目標價 − 現價 × 0.75"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "目標價少多少就變放空",
-  "value": -0.11708331685394968,
+  "value": -0.07955028363800332,
   "source": "本頁計算：現價 × 0.75 ÷ 加權目標價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "現價漲到多少就變放空",
-  "value": 133.44407490430265,
+  "value": 130.41451245642014,
   "source": "本頁計算：加權目標價 ÷ 0.75"
  },
  {
   "page": "Oracle",
   "fig": "橫幅",
   "label": "買進門檻的目標價（現價 × 1.25）",
-  "value": 147.27499999999998,
+  "value": 150.05000125,
   "source": "本頁計算：現價 × 1.25"
  },
  {
@@ -185,98 +185,98 @@
   "page": "Oracle",
   "fig": "估值",
   "label": "WACC",
-  "value": 0.108137697339867,
+  "value": 0.108360384709979,
   "source": "Val!C9"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 117.052598926231,
+  "value": 110.723223198095,
   "source": "Val!C71"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 108.771169112208,
+  "value": 103.939581893172,
   "source": "Val!D71"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 65.7372875622613,
+  "value": 72.6411503848204,
   "source": "Val!E71"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "DCF 情境價值（12 個月後） 樂觀（A）",
-  "value": 99.5483436644425,
+  "value": 91.8009138877428,
   "source": "Val!C30"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "DCF 情境價值（12 個月後） 基準（B）",
-  "value": 90.7503498215083,
+  "value": 84.5479338510287,
   "source": "Val!D30"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "DCF 情境價值（12 個月後） 保守（C）",
-  "value": 47.4504884600447,
+  "value": 53.3529351553063,
   "source": "Val!E30"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "分部加總每股（折回目標價時點） 樂觀（A）",
-  "value": 134.55685418802,
+  "value": 129.645532508448,
   "source": "Val!C65"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "分部加總每股（折回目標價時點） 基準（B）",
-  "value": 126.791988402909,
+  "value": 123.331229935316,
   "source": "Val!D65"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "分部加總每股（折回目標價時點） 保守（C）",
-  "value": 84.024086664478,
+  "value": 91.9293656143345,
   "source": "Val!E65"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "DCF 企業價值（評價日） 樂觀（A）",
-  "value": 394.90707665896,
+  "value": 373.021317593504,
   "source": "Val!C26"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "DCF 企業價值（評價日） 基準（B）",
-  "value": 370.132778725365,
+  "value": 352.604205033879,
   "source": "Val!D26"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "DCF 企業價值（評價日） 保守（C）",
-  "value": 248.204565884686,
+  "value": 264.790396579436,
   "source": "Val!E26"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "DCF 永續價值占企業價值（基準）",
-  "value": 0.589433053729771,
+  "value": 0.616781254179054,
   "source": "Val!C86"
  },
  {
@@ -290,28 +290,28 @@
   "page": "Oracle",
   "fig": "表2",
   "label": "OCI AI 占分部加總企業價值 樂觀（A）",
-  "value": 0.448971453091998,
+  "value": 0.440947110788204,
   "source": "Val!C67"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "OCI AI 占分部加總企業價值 基準（B）",
-  "value": 0.438943805408543,
+  "value": 0.431267959202838,
   "source": "Val!D67"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "OCI AI 占分部加總企業價值 保守（C）",
-  "value": 0.224434362188623,
+  "value": 0.222898927080102,
   "source": "Val!E67"
  },
  {
   "page": "Oracle",
   "fig": "表2",
   "label": "對照：分部加總的 OCI AI 改用同業倍數時的加權目標價",
-  "value": 113.357247170548,
+  "value": 111.427898559563,
   "source": "Val!C87"
  },
  {
@@ -374,7 +374,7 @@
   "page": "Oracle",
   "fig": "圖6",
   "label": "OCI 營收（基準） FY2028",
-  "value": 82.1558879684005,
+  "value": 82.1558879684006,
   "source": "Thesis!F68"
  },
  {
@@ -542,77 +542,77 @@
   "page": "Oracle",
   "fig": "圖7",
   "label": "AI 折舊（基準） FY2028",
-  "value": 31.8088601120885,
+  "value": 33.7553930399836,
   "source": "Thesis!F62"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "AI 折舊（基準） FY2029",
-  "value": 37.5514064940491,
+  "value": 41.4444723498394,
   "source": "Thesis!G62"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "AI 折舊（基準） FY2030",
-  "value": 37.9849121565004,
+  "value": 41.8779780122907,
   "source": "Thesis!H62"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "AI 折舊（基準） FY2031",
-  "value": 39.5290066734443,
+  "value": 43.4220725292346,
   "source": "Thesis!I62"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "AI 折舊（基準） FY2032",
-  "value": 40.6100288961555,
+  "value": 44.5030947519458,
   "source": "Thesis!J62"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 分部利潤貢獻（基準） FY2027",
-  "value": 8.14748316339456,
+  "value": 8.14748316339457,
   "source": "Thesis!E64"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 分部利潤貢獻（基準） FY2028",
-  "value": 18.6502856946048,
+  "value": 16.7037527667097,
   "source": "Thesis!F64"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 分部利潤貢獻（基準） FY2029",
-  "value": 35.5579655383552,
+  "value": 31.6648996825649,
   "source": "Thesis!G64"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 分部利潤貢獻（基準） FY2030",
-  "value": 34.9730422620849,
+  "value": 31.0799764062946,
   "source": "Thesis!H64"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 分部利潤貢獻（基準） FY2031",
-  "value": 35.3716207093696,
+  "value": 31.4785548535793,
   "source": "Thesis!I64"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 分部利潤貢獻（基準） FY2032",
-  "value": 39.3584884382608,
+  "value": 35.4654225824705,
   "source": "Thesis!J64"
  },
  {
@@ -626,140 +626,140 @@
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 營業利益率（基準） FY2028",
-  "value": 0.262136443248602,
+  "value": 0.234777225982974,
   "source": "Thesis!F65"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 營業利益率（基準） FY2029",
-  "value": 0.337975059379118,
+  "value": 0.300971841004369,
   "source": "Thesis!G65"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 營業利益率（基準） FY2030",
-  "value": 0.324236799812169,
+  "value": 0.288143994242665,
   "source": "Thesis!H65"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 營業利益率（基準） FY2031",
-  "value": 0.320160148014706,
+  "value": 0.284922731248823,
   "source": "Thesis!I65"
  },
  {
   "page": "Oracle",
   "fig": "圖7",
   "label": "OCI AI 營業利益率（基準） FY2032",
-  "value": 0.336767913579196,
+  "value": 0.303457191605269,
   "source": "Thesis!J65"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（樂觀（A）） FY2028",
-  "value": 0.160740814600383,
+  "value": 0.148100891240065,
   "source": "Thesis!F37"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（樂觀（A）） FY2029",
-  "value": 0.143332451589011,
+  "value": 0.110085520960998,
   "source": "Thesis!G37"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（樂觀（A）） FY2030",
-  "value": 0.137047594511433,
+  "value": 0.104701275481614,
   "source": "Thesis!H37"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（樂觀（A）） FY2031",
-  "value": 0.130330957905088,
+  "value": 0.100620107540027,
   "source": "Thesis!I37"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（樂觀（A）） FY2032",
-  "value": 0.134350866911015,
+  "value": 0.106210129429864,
   "source": "Thesis!J37"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（基準（B）） FY2028",
-  "value": 0.0961715879967648,
+  "value": 0.0861341458991446,
   "source": "Thesis!F72"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（基準（B）） FY2029",
-  "value": 0.131209556584474,
+  "value": 0.105742649359493,
   "source": "Thesis!G72"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（基準（B）） FY2030",
-  "value": 0.12586474772048,
+  "value": 0.101464683536364,
   "source": "Thesis!H72"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（基準（B）） FY2031",
-  "value": 0.119228116690932,
+  "value": 0.0968204617752012,
   "source": "Thesis!I72"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（基準（B）） FY2032",
-  "value": 0.123085558107066,
+  "value": 0.101848790012571,
   "source": "Thesis!J72"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（保守（C）） FY2028",
-  "value": -0.00232247095300133,
+  "value": 0.00797069078887258,
   "source": "Thesis!F107"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（保守（C）） FY2029",
-  "value": 0.00766398089692208,
+  "value": 0.0283045618838049,
   "source": "Thesis!G107"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（保守（C）） FY2030",
-  "value": 0.0354507651608772,
+  "value": 0.0567566763101325,
   "source": "Thesis!H107"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（保守（C）） FY2031",
-  "value": 0.0351846444444349,
+  "value": 0.0550054041947615,
   "source": "Thesis!I107"
  },
  {
   "page": "Oracle",
   "fig": "圖8",
   "label": "AI 增量 ROIC（保守（C）） FY2032",
-  "value": 0.0468009604059805,
+  "value": 0.0663822983995911,
   "source": "Thesis!J107"
  },
  {
@@ -803,6 +803,90 @@
   "label": "已連網 AI MW-IT 期末（基準） FY2032",
   "value": 9567.992802,
   "source": "Thesis!J41"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 FY27 下半年新增產能的設備（基準）",
+  "value": 54.80324,
+  "source": "Thesis!D162"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 FY2028 新增產能的設備（基準）",
+  "value": 118.70012,
+  "source": "Thesis!D163"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 減：客戶自備硬體（基準）",
+  "value": -35.4893236363636,
+  "source": "Thesis!D164"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 加：FY2029 新增設備（基準）",
+  "value": 2.39425368,
+  "source": "Thesis!D165"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 減：FY27Q2 末已入帳（基準）",
+  "value": -24.6357955,
+  "source": "Thesis!D166"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 減：FY27 下半年 AI 資本支出（基準）",
+  "value": -29.1362219361672,
+  "source": "Thesis!D167"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 FY2028 AI 資本支出（總帳（基準）",
+  "value": 86.6362726074692,
+  "source": "Thesis!D168"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 對照：v0.7.0 舊法（基準）",
+  "value": 63.2778774727273,
+  "source": "Thesis!D169"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 FY2028 AI 資本支出（保守）",
+  "value": 8.47556088746914,
+  "source": "Thesis!E168"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "設備總帳 舊法（保守）",
+  "value": 32.4290479227273,
+  "source": "Thesis!E169"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "FY2028 資本支出合計（基準）",
+  "value": 94.9049453801785,
+  "source": "CF!E65"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表1b",
+  "label": "FY2028 資本支出合計（舊法，基準）",
+  "value": 71.5465502454366,
+  "source": "本頁計算：合計 − 總帳 ＋ 舊法"
  },
  {
   "page": "Oracle",
@@ -850,63 +934,63 @@
   "page": "Oracle",
   "fig": "命題",
   "label": "OCI AI 營業利益率 FY2029 樂觀（A）",
-  "value": 0.356437962037513,
+  "value": 0.310620752690287,
   "source": "Thesis!C134"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "OCI AI 營業利益率 FY2029 基準（B）",
-  "value": 0.337975059379118,
+  "value": 0.300971841004369,
   "source": "Thesis!D134"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "OCI AI 營業利益率 FY2029 保守（C）",
-  "value": 0.0291817085666554,
+  "value": 0.0943030565530846,
   "source": "Thesis!E134"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "AI 增量 ROIC FY2029 樂觀（A）",
-  "value": 0.143332451589011,
+  "value": 0.110085520960998,
   "source": "Thesis!C138"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "AI 增量 ROIC FY2029 基準（B）",
-  "value": 0.131209556584474,
+  "value": 0.105742649359493,
   "source": "Thesis!D138"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "AI 增量 ROIC FY2029 保守（C）",
-  "value": 0.00766398089692208,
+  "value": 0.0283045618838049,
   "source": "Thesis!E138"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "AI 資本支出累計 FY2027–FY2029 樂觀（A）",
-  "value": 145.281924503109,
+  "value": 174.696622137397,
   "source": "Thesis!C136"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "AI 資本支出累計 FY2027–FY2029 基準（B）",
-  "value": 153.762932120837,
+  "value": 177.121327255579,
   "source": "Thesis!D136"
  },
  {
   "page": "Oracle",
   "fig": "命題",
   "label": "AI 資本支出累計 FY2027–FY2029 保守（C）",
-  "value": 143.284597053637,
+  "value": 119.331110018379,
   "source": "Thesis!E136"
  },
  {
@@ -983,14 +1067,14 @@
   "page": "Oracle",
   "fig": "表8",
   "label": "GAAP EPS FY2028 vs 共識：模型 B",
-  "value": 8.66602328560762,
+  "value": 8.16020580115483,
   "source": "Recon!E12"
  },
  {
   "page": "Oracle",
   "fig": "表8",
   "label": "GAAP EPS FY2028 vs 共識：差距 B",
-  "value": -0.0522721691155267,
+  "value": -0.107589041868457,
   "source": "Recon!F12"
  },
  {
@@ -1046,14 +1130,14 @@
   "page": "Oracle",
   "fig": "表8",
   "label": "FY2029 自由現金流 vs 公司目標：模型 B",
-  "value": 64.9797983133439,
+  "value": 63.9957758127959,
   "source": "Recon!E38"
  },
  {
   "page": "Oracle",
   "fig": "表8",
   "label": "FY2029 自由現金流 vs 公司目標：差距 B",
-  "value": 34.9797983133439,
+  "value": 33.9957758127959,
   "source": "Recon!F38"
  },
  {
@@ -1067,14 +1151,14 @@
   "page": "Oracle",
   "fig": "表8",
   "label": "FY2029 淨借款 ÷ 調整後 EBITDA vs 公司目標：模型 B",
-  "value": 0.617640713269183,
+  "value": 0.789722180492809,
   "source": "Recon!E41"
  },
  {
   "page": "Oracle",
   "fig": "表8",
   "label": "FY2029 淨借款 ÷ 調整後 EBITDA vs 公司目標：差距 B",
-  "value": -2.88235928673082,
+  "value": -2.71027781950719,
   "source": "Recon!F41"
  },
  {
@@ -1116,7 +1200,7 @@
   "page": "Oracle",
   "fig": "表8",
   "label": "FY2027 下半年自由現金流 vs 公司說法：差距 B",
-  "value": -0.943374330110561,
+  "value": -0.943374330110562,
   "source": "Recon!F22"
  },
  {
@@ -1130,14 +1214,14 @@
   "page": "Oracle",
   "fig": "表8",
   "label": "FY2029 OCI AI 營業利益率 vs 公司說法：模型 B",
-  "value": 0.337975059379118,
+  "value": 0.300971841004369,
   "source": "Recon!E53"
  },
  {
   "page": "Oracle",
   "fig": "表8",
   "label": "FY2029 OCI AI 營業利益率 vs 公司說法：差距 B",
-  "value": -0.0120249406208821,
+  "value": -0.0490281589956309,
   "source": "Recon!F53"
  },
  {
@@ -1165,7 +1249,7 @@
   "page": "Oracle",
   "fig": "圖1",
   "label": "新增產能合約價：現價隱含值",
-  "value": 14.883057,
+  "value": 15.189209,
   "source": "RevDCF!E5"
  },
  {
@@ -1186,28 +1270,28 @@
   "page": "Oracle",
   "fig": "圖1",
   "label": "新增產能合約價：中立與放空的分界（目標價＝現價 × 0.75）",
-  "value": 12.902344,
+  "value": 13.164429,
   "source": "RevDCF!J5"
  },
  {
   "page": "Oracle",
   "fig": "圖1",
   "label": "新增產能合約價：現價隱含 ÷ 基準",
-  "value": 1.08716381810983,
+  "value": 1.10952732698049,
   "source": "RevDCF!F5"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "反向 DCF 快照說明",
-  "value": "快照：現價 117.82、基準加權目標價 100.08、求解日 2026-12-24；容差 ±0.02 美元。",
+  "value": "快照：現價 120.040001、基準加權目標價 97.81、求解日 2026-12-26；容差 ±0.02 美元。",
   "source": "RevDCF!A3"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "反向 DCF 快照說明",
-  "value": "快照：現價 117.82、基準加權目標價 100.08、求解日 2026-12-24；容差 ±0.02 美元。",
+  "value": "快照：現價 120.040001、基準加權目標價 97.81、求解日 2026-12-26；容差 ±0.02 美元。",
   "source": "RevDCF!A3"
  },
  {
@@ -1221,7 +1305,7 @@
   "page": "Oracle",
   "fig": "圖9",
   "label": "FY2027–FY2030 外部融資合計 基準（B）",
-  "value": 20.000000052,
+  "value": 26.1720096235715,
   "source": "CF!D12"
  },
  {
@@ -1249,7 +1333,7 @@
   "page": "Oracle",
   "fig": "圖9",
   "label": "超出公司上限 基準（B）",
-  "value": 5.20000007497856e-08,
+  "value": 6.1720096235715,
   "source": "CF!D14"
  },
  {
@@ -1263,42 +1347,42 @@
   "page": "Oracle",
   "fig": "圖9",
   "label": "超出上限的年份（基準）",
-  "value": "未超出",
+  "value": "FY2028 ",
   "source": "CF!D15"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "收支關卡：FY2027–FY2031 自由現金流扣股利 樂觀（A）",
-  "value": 155.744586268493,
+  "value": 130.546598803609,
   "source": "CF!C4"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "收支關卡：FY2027–FY2031 自由現金流扣股利 基準（B）",
-  "value": 130.322603966081,
+  "value": 109.63006186655,
   "source": "CF!D4"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "收支關卡：FY2027–FY2031 自由現金流扣股利 保守（C）",
-  "value": 48.7531596519351,
+  "value": 69.2728220859671,
   "source": "CF!E4"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前累積現金谷底 樂觀（A）",
-  "value": 29.6293891357729,
+  "value": 15.4950241345022,
   "source": "Fund!C4"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前累積現金谷底 基準（B）",
-  "value": 21.1618661513349,
+  "value": 3.8279904284285,
   "source": "Fund!D4"
  },
  {
@@ -1326,7 +1410,7 @@
   "page": "Oracle",
   "fig": "圖9",
   "label": "瀑布另需外部融资 基準（B）",
-  "value": 0.0,
+  "value": 6.1720095715715,
   "source": "Fund!D8"
  },
  {
@@ -1382,35 +1466,35 @@
   "page": "Oracle",
   "fig": "圖9",
   "label": "自由現金流（基準） FY2028",
-  "value": 2.27358148144543,
+  "value": -15.0602942414609,
   "source": "Fund!E65"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "自由現金流（基準） FY2029",
-  "value": 64.9797983133439,
+  "value": 63.9957758127959,
   "source": "Fund!F65"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "自由現金流（基準） FY2030",
-  "value": 64.6672548686616,
+  "value": 63.4962754953069,
   "source": "Fund!G65"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "自由現金流（基準） FY2031",
-  "value": 66.442318632741,
+  "value": 65.2386541300189,
   "source": "Fund!H65"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "自由現金流（基準） FY2032",
-  "value": 34.9018213797702,
+  "value": 33.6645594193289,
   "source": "Fund!I65"
  },
  {
@@ -1424,35 +1508,35 @@
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前現金流（基準） FY2028",
-  "value": -4.33031251855456,
+  "value": -21.6641882414609,
   "source": "Fund!E66"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前現金流（基準） FY2029",
-  "value": 58.4569043133439,
+  "value": 57.4728818127959,
   "source": "Fund!F66"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前現金流（基準） FY2030",
-  "value": 58.3258848686616,
+  "value": 57.1549054953069,
   "source": "Fund!G66"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前現金流（基準） FY2031",
-  "value": 60.100948632741,
+  "value": 58.8972841300189,
   "source": "Fund!H66"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前現金流（基準） FY2032",
-  "value": 28.5604513797702,
+  "value": 27.3231894193289,
   "source": "Fund!I66"
  },
  {
@@ -1466,35 +1550,35 @@
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前累積現金（基準） FY2028",
-  "value": 21.1618661513349,
+  "value": 3.8279904284285,
   "source": "Fund!E70"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前累積現金（基準） FY2029",
-  "value": 79.6187704646788,
+  "value": 61.3008722412244,
   "source": "Fund!F70"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前累積現金（基準） FY2030",
-  "value": 137.94465533334,
+  "value": 118.455777736531,
   "source": "Fund!G70"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前累積現金（基準） FY2031",
-  "value": 198.045603966081,
+  "value": 177.35306186655,
   "source": "Fund!H70"
  },
  {
   "page": "Oracle",
   "fig": "圖9",
   "label": "融資前累積現金（基準） FY2032",
-  "value": 226.606055345852,
+  "value": 204.676251285879,
   "source": "Fund!I70"
  },
  {
@@ -1592,1597 +1676,1681 @@
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能每 MW 年收入（×係數） 低案加權目標價",
-  "value": 77.9882764683499,
+  "value": 75.7570246718605,
   "source": "Sens!C4"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能每 MW 年收入（×係數） 高案加權目標價",
-  "value": 144.272615597982,
+  "value": 141.918603683224,
   "source": "Sens!E4"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "併網速度（三情境） 低案加權目標價",
-  "value": 102.60481117616,
+  "value": 102.800127711029,
   "source": "Sens!C5"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "併網速度（三情境） 高案加權目標價",
-  "value": 100.997136348099,
+  "value": 97.236536084917,
   "source": "Sens!E5"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "合約容量上限（三情境） 低案加權目標價",
-  "value": 118.037244852559,
+  "value": 117.292958594821,
   "source": "Sens!C6"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "合約容量上限（三情境） 高案加權目標價",
-  "value": 84.9593969906407,
+  "value": 81.9279764913879,
   "source": "Sens!E6"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "建設延誤（三情境） 低案加權目標價",
-  "value": 99.4839500810689,
+  "value": 97.2202546544173,
   "source": "Sens!C7"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "建設延誤（三情境） 高案加權目標價",
-  "value": 100.435276107166,
+  "value": 98.1452691130367,
   "source": "Sens!E7"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "AI 折舊年限 低案加權目標價",
-  "value": 83.7302398649146,
+  "value": 81.5936590871575,
   "source": "Sens!C8"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "AI 折舊年限 高案加權目標價",
-  "value": 111.763639259165,
+  "value": 109.394616667428,
   "source": "Sens!E8"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "AI 每 MW 營運費用 低案加權目標價",
-  "value": 105.36995891561,
+  "value": 103.045261086049,
   "source": "Sens!C9"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "AI 每 MW 營運費用 高案加權目標價",
-  "value": 94.7966482429636,
+  "value": 92.5770240322625,
   "source": "Sens!E9"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未起租租約期限 低案加權目標價",
-  "value": 94.236166015269,
+  "value": 91.9742643828241,
   "source": "Sens!C10"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未起租租約期限 高案加權目標價",
-  "value": 104.699022096352,
+  "value": 102.418742205071,
   "source": "Sens!E10"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "OCI 其他（非 AI）FY2027 年增 低案加權目標價",
-  "value": 91.619922101705,
+  "value": 89.2668848970105,
   "source": "Sens!C11"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "OCI 其他（非 AI）FY2027 年增 高案加權目標價",
-  "value": 111.123304565683,
+  "value": 108.95266313705,
   "source": "Sens!E11"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "SaaS 長期年增 低案加權目標價",
-  "value": 98.4014822208699,
+  "value": 96.1221753008296,
   "source": "Sens!C12"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "SaaS 長期年增 高案加權目標價",
-  "value": 101.249021368886,
+  "value": 98.9815404742221,
   "source": "Sens!E12"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "Software support 長期年增 低案加權目標價",
-  "value": 99.2190040852645,
+  "value": 96.9450101916376,
   "source": "Sens!C13"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "Software support 長期年增 高案加權目標價",
-  "value": 100.977476341828,
+  "value": 98.7070640742661,
   "source": "Sens!E13"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "「OCI AI 以外」利潤率 m_sw 低案加權目標價",
-  "value": 94.5382386966255,
+  "value": 92.2099413656622,
   "source": "Sens!C14"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "「OCI AI 以外」利潤率 m_sw 高案加權目標價",
-  "value": 105.628989227323,
+  "value": 103.412991656399,
   "source": "Sens!E14"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未分攤費用年增 低案加權目標價",
-  "value": 102.738941395171,
+  "value": 100.4780234424,
   "source": "Sens!C15"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未分攤費用年增 高案加權目標價",
-  "value": 97.2712037763042,
+  "value": 94.9878199432637,
   "source": "Sens!E15"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "客戶出資覆蓋比 低案加權目標價",
-  "value": 99.437536790395,
+  "value": 97.1336105117809,
   "source": "Sens!C16"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "客戶出資覆蓋比 高案加權目標價",
-  "value": 103.98691152369,
+  "value": 101.906778460308,
   "source": "Sens!E16"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "Beta（Blume 調整後） 低案加權目標價",
-  "value": 109.032707130228,
+  "value": 106.77442292269,
   "source": "Sens!C17"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "Beta（Blume 調整後） 高案加權目標價",
-  "value": 88.1297671993517,
+  "value": 85.8480013856395,
   "source": "Sens!E17"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "WACC 低案加權目標價",
-  "value": 108.746582799842,
+  "value": 106.420307540057,
   "source": "Sens!C18"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "WACC 高案加權目標價",
-  "value": 92.8769339669724,
+  "value": 90.6498337693985,
   "source": "Sens!E18"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "股權風險溢酬 ERP 低案加權目標價",
-  "value": 109.126780830464,
+  "value": 106.868674278504,
   "source": "Sens!C19"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "股權風險溢酬 ERP 高案加權目標價",
-  "value": 92.5738650573928,
+  "value": 90.2945139299563,
   "source": "Sens!E19"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "稅前債務成本 kd 低案加權目標價",
-  "value": 101.944932750863,
+  "value": 99.6359308912423,
   "source": "Sens!C20"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "稅前債務成本 kd 高案加權目標價",
-  "value": 98.914733094827,
+  "value": 96.665133508576,
   "source": "Sens!E20"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "永續期 RONIC 低案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!C21"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "永續期 RONIC 高案加權目標價",
-  "value": 106.158195621487,
+  "value": 103.843570251209,
   "source": "Sens!E21"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未分攤費用 FY27 Q3–Q4 水準 低案加權目標價",
-  "value": 104.819477812147,
+  "value": 102.58322722829,
   "source": "Sens!C22"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未分攤費用 FY27 Q3–Q4 水準 高案加權目標價",
-  "value": 97.7409358194206,
+  "value": 95.4510012287841,
   "source": "Sens!E22"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "傳統業務倍數 低案加權目標價",
-  "value": 101.816714385606,
+  "value": 99.2844017228848,
   "source": "Sens!C23"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "傳統業務倍數 高案加權目標價",
-  "value": 108.615374022383,
+  "value": 106.085251171668,
   "source": "Sens!E23"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "其餘業務 EBITDA 拆法 低案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!C24"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "其餘業務 EBITDA 拆法 高案加權目標價",
-  "value": 96.6289073710383,
+  "value": 94.2057284300236,
   "source": "Sens!E24"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未分攤費用 FY2027＝FY2026 × 1.04 低案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!C25"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "未分攤費用 FY2027＝FY2026 × 1.04 高案加權目標價",
-  "value": 95.1818345954474,
+  "value": 92.872491656651,
   "source": "Sens!E25"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "OCI AI 企業價值下限 0（情境 C） 低案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!C26"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "OCI AI 企業價值下限 0（情境 C） 高案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!E26"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "永續成長率 g 低案加權目標價",
-  "value": 101.752432119902,
+  "value": 99.4787239412431,
   "source": "Sens!C27"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "永續成長率 g 高案加權目標價",
-  "value": 98.3525138521423,
+  "value": 96.0819949297953,
   "source": "Sens!E27"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "分部倍數（OCI 與其餘業務） 低案加權目標價",
-  "value": 90.9754254802913,
+  "value": 88.4809795070689,
   "source": "Sens!C28"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "分部倍數（OCI 與其餘業務） 高案加權目標價",
-  "value": 109.190686876163,
+  "value": 107.140789177561,
   "source": "Sens!E28"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "DCF 權重 低案加權目標價",
-  "value": 107.266325472768,
+  "value": 105.51026640473,
   "source": "Sens!C29"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "DCF 權重 高案加權目標價",
-  "value": 92.8997868836868,
+  "value": 90.1115022798997,
   "source": "Sens!E29"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "非 AI 資本支出 ÷ 營收 低案加權目標價",
-  "value": 103.029783828723,
+  "value": 101.140862875782,
   "source": "Sens!C30"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "非 AI 資本支出 ÷ 營收 高案加權目標價",
-  "value": 98.904365118029,
+  "value": 96.4788929289282,
   "source": "Sens!E30"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "FY2027 資本支出（指引） 低案加權目標價",
-  "value": 100.749570046318,
+  "value": 97.8602191490719,
   "source": "Sens!C31"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "FY2027 資本支出（指引） 高案加權目標價",
-  "value": 99.4165423101372,
+  "value": 97.7615495355583,
   "source": "Sens!E31"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定） 低案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!C32"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定） 高案加權目標價",
-  "value": 98.2571506806144,
+  "value": 96.0249190864294,
   "source": "Sens!E32"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時（每 MW 年持有成本） 低案加權目標價",
-  "value": 98.7195953092469,
+  "value": 96.4506380516198,
   "source": "Sens!C33"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "IF_HoldEcon 四世代同時（每 MW 年持有成本） 高案加權目標價",
-  "value": 103.302545824516,
+  "value": 101.022783734273,
   "source": "Sens!E33"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能每 MW 年收入（公司 RPO 推得） 低案加權目標價",
-  "value": 73.3584838042645,
+  "value": 71.1493289707521,
   "source": "Sens!C34"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能每 MW 年收入（公司 RPO 推得） 高案加權目標價",
-  "value": 134.438926010564,
+  "value": 132.08577243906,
   "source": "Sens!E34"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能改用媒體報導的 OpenAI 合約 低案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!C35"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能改用媒體報導的 OpenAI 合約 高案加權目標價",
-  "value": 94.7819059317358,
+  "value": 92.5222327064468,
   "source": "Sens!E35"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能只用 37–60 個月的 RPO 推算 低案加權目標價",
-  "value": 88.8467507734448,
+  "value": 86.6010719050701,
   "source": "Sens!C36"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "新增產能只用 37–60 個月的 RPO 推算 高案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!E36"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "RPO 中非 AI 合約的扣除額 低案加權目標價",
-  "value": 104.376604291241,
+  "value": 102.094310071487,
   "source": "Sens!C37"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "RPO 中非 AI 合約的扣除額 高案加權目標價",
-  "value": 95.7895132184977,
+  "value": 93.5274642793225,
   "source": "Sens!E37"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍） 低案加權目標價",
-  "value": 100.083056178227,
+  "value": 97.8108843423151,
   "source": "Sens!C38"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
   "label": "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍） 高案加權目標價",
-  "value": 74.3218739808926,
+  "value": 72.1104471119487,
   "source": "Sens!E38"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能的設備由客戶自備的比例 低案加權目標價",
-  "value": 96.6193840518073,
+  "label": "FY27 下半年與 FY2028 新增產能的設備由客戶自備的比例 低案加權目標價",
+  "value": 90.3946863899853,
   "source": "Sens!C39"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能的設備由客戶自備的比例 高案加權目標價",
-  "value": 103.562122402987,
+  "label": "FY27 下半年與 FY2028 新增產能的設備由客戶自備的比例 高案加權目標價",
+  "value": 99.7852410416243,
   "source": "Sens!E39"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "CPU 與 GPU 營收中 AI 的占比 低案加權目標價",
-  "value": 118.699286416066,
+  "label": "FY27Q2 末已入帳、還沒連網的 AI 設備（v0.7.1） 低案加權目標價",
+  "value": 91.7273012258034,
   "source": "Sens!C40"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "CPU 與 GPU 營收中 AI 的占比 高案加權目標價",
-  "value": 84.1170123701659,
+  "label": "FY27Q2 末已入帳、還沒連網的 AI 設備（v0.7.1） 高案加權目標價",
+  "value": 103.689044794782,
   "source": "Sens!E40"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 低案加權目標價",
-  "value": 58.3582729411588,
+  "label": "FY2028 資本支出改回 v0.7.0 舊法 低案加權目標價",
+  "value": 101.032103697065,
   "source": "Sens!C41"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 高案加權目標價",
-  "value": 100.083056178227,
+  "label": "FY2028 資本支出改回 v0.7.0 舊法 高案加權目標價",
+  "value": 97.8108843423151,
   "source": "Sens!E41"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "隨需（現貨）占計費產能比例 低案加權目標價",
-  "value": 98.1979088306021,
+  "label": "新增產能的設備單價改用公司投資人日的每 GW 370 億美元 低案加權目標價",
+  "value": 97.8108843423151,
   "source": "Sens!C42"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "隨需（現貨）占計費產能比例 高案加權目標價",
-  "value": 102.910779063692,
+  "label": "新增產能的設備單價改用公司投資人日的每 GW 370 億美元 高案加權目標價",
+  "value": 95.077482236814,
   "source": "Sens!E42"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 低案加權目標價",
-  "value": 101.20047279896,
+  "label": "CPU 與 GPU 營收中 AI 的占比 低案加權目標價",
+  "value": 116.566317429722,
   "source": "Sens!C43"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 高案加權目標價",
-  "value": 98.9299452158335,
+  "label": "CPU 與 GPU 營收中 AI 的占比 高案加權目標價",
+  "value": 81.72859999577,
   "source": "Sens!E43"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 低案加權目標價",
-  "value": 101.034920378459,
+  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 低案加權目標價",
+  "value": 56.3257798846026,
   "source": "Sens!C44"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 高案加權目標價",
-  "value": 98.6506551555124,
+  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 高案加權目標價",
+  "value": 97.8108843423151,
   "source": "Sens!E44"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 低案加權目標價",
-  "value": 98.6506551555124,
+  "label": "隨需（現貨）占計費產能比例 低案加權目標價",
+  "value": 95.9301815467353,
   "source": "Sens!C45"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 高案加權目標價",
-  "value": 101.034920378459,
+  "label": "隨需（現貨）占計費產能比例 高案加權目標價",
+  "value": 100.631940585184,
   "source": "Sens!E45"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能中 GB300 占比 低案加權目標價",
-  "value": 98.7332420886236,
+  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 低案加權目標價",
+  "value": 98.5944506938636,
   "source": "Sens!C46"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能中 GB300 占比 高案加權目標價",
-  "value": 101.432870267831,
+  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 高案加權目標價",
+  "value": 96.991700115858,
   "source": "Sens!E46"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2029 起新增產能中 GB300 占比 低案加權目標價",
-  "value": 100.083056178227,
+  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 低案加權目標價",
+  "value": 98.1800315763463,
   "source": "Sens!C47"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2029 起新增產能中 GB300 占比 高案加權目標價",
-  "value": 100.647407928566,
+  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 高案加權目標價",
+  "value": 97.2525699924178,
   "source": "Sens!E47"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI 其他（非 AI）FY2032 年增 低案加權目標價",
-  "value": 98.9329362396742,
+  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 低案加權目標價",
+  "value": 97.2525699924178,
   "source": "Sens!C48"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI 其他（非 AI）FY2032 年增 高案加權目標價",
-  "value": 101.70021029549,
+  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 高案加權目標價",
+  "value": 98.1800315763463,
   "source": "Sens!E48"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Software license 長期年增 低案加權目標價",
-  "value": 99.8390288843386,
+  "label": "FY2028 新增產能中 GB300 占比 低案加權目標價",
+  "value": 95.9429300630193,
   "source": "Sens!C49"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Software license 長期年增 高案加權目標價",
-  "value": 100.253022662821,
+  "label": "FY2028 新增產能中 GB300 占比 高案加權目標價",
+  "value": 99.6788386216109,
   "source": "Sens!E49"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Hardware 長期年增 低案加權目標價",
-  "value": 99.8466517203916,
+  "label": "FY2029 起新增產能中 GB300 占比 低案加權目標價",
+  "value": 97.8108843423151,
   "source": "Sens!C50"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Hardware 長期年增 高案加權目標價",
-  "value": 100.331967596109,
+  "label": "FY2029 起新增產能中 GB300 占比 高案加權目標價",
+  "value": 98.3914484240692,
   "source": "Sens!E50"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Services 長期年增 低案加權目標價",
-  "value": 99.8967476191862,
+  "label": "OCI 其他（非 AI）FY2032 年增 低案加權目標價",
+  "value": 96.6572908338326,
   "source": "Sens!C51"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Services 長期年增 高案加權目標價",
-  "value": 100.212545701924,
+  "label": "OCI 其他（非 AI）FY2032 年增 高案加權目標價",
+  "value": 99.4325159949322,
   "source": "Sens!E51"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "預付認列年數 低案加權目標價",
-  "value": 98.0922700619286,
+  "label": "Software license 長期年增 低案加權目標價",
+  "value": 97.5662496014766,
   "source": "Sens!C52"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "預付認列年數 高案加權目標價",
-  "value": 100.083056178227,
+  "label": "Software license 長期年增 高案加權目標價",
+  "value": 97.9812424378779,
   "source": "Sens!E52"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "有效稅率 低案加權目標價",
-  "value": 105.464739298487,
+  "label": "Hardware 長期年增 低案加權目標價",
+  "value": 97.5740309987465,
   "source": "Sens!C53"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "有效稅率 高案加權目標價",
-  "value": 97.4063636159296,
+  "label": "Hardware 長期年增 高案加權目標價",
+  "value": 98.0602199370052,
   "source": "Sens!E53"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 低案加權目標價",
-  "value": 105.417311250266,
+  "label": "Services 長期年增 低案加權目標價",
+  "value": 97.624124151237,
   "source": "Sens!C54"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 高案加權目標價",
-  "value": 98.4886183073677,
+  "label": "Services 長期年增 高案加權目標價",
+  "value": 97.9406642724776,
   "source": "Sens!E54"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增投資級債利率 r_new（瀑布補缺口的新債） 低案加權目標價",
-  "value": 100.083056178227,
+  "label": "預付認列年數 低案加權目標價",
+  "value": 95.6168632285169,
   "source": "Sens!C55"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增投資級債利率 r_new（瀑布補缺口的新債） 高案加權目標價",
-  "value": 100.083056178227,
+  "label": "預付認列年數 高案加權目標價",
+  "value": 97.8108843423151,
   "source": "Sens!E55"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "成長型資本支出提前比例 λ 低案加權目標價",
-  "value": 97.4257934616425,
+  "label": "有效稅率 低案加權目標價",
+  "value": 103.0711132924,
   "source": "Sens!C56"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "成長型資本支出提前比例 λ 高案加權目標價",
-  "value": 102.740318894812,
+  "label": "有效稅率 高案加權目標價",
+  "value": 95.194521947085,
   "source": "Sens!E56"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "營運資金增加 ÷ 營收增量 nwc_r 低案加權目標價",
-  "value": 102.220258466619,
+  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 低案加權目標價",
+  "value": 106.640417494859,
   "source": "Sens!C57"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "營運資金增加 ÷ 營收增量 nwc_r 高案加權目標價",
-  "value": 95.6212170223025,
+  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 高案加權目標價",
+  "value": 95.1760316342583,
   "source": "Sens!E57"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 低案加權目標價",
-  "value": 59.2010153949455,
+  "label": "新增投資級債利率 r_new（瀑布補缺口的新債） 低案加權目標價",
+  "value": 97.8108843423151,
   "source": "Sens!C58"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 高案加權目標價",
-  "value": 100.083056178227,
+  "label": "新增投資級債利率 r_new（瀑布補缺口的新債） 高案加權目標價",
+  "value": 97.8108843423151,
   "source": "Sens!E58"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "投資級槓桿上限 低案加權目標價",
-  "value": 100.083056178227,
+  "label": "成長型資本支出提前比例 λ 低案加權目標價",
+  "value": 98.1535955128441,
   "source": "Sens!C59"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "投資級槓桿上限 高案加權目標價",
-  "value": 100.083056178227,
+  "label": "成長型資本支出提前比例 λ 高案加權目標價",
+  "value": 97.4681731717861,
   "source": "Sens!E59"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 低案加權目標價",
-  "value": 90.6743012813572,
+  "label": "營運資金增加 ÷ 營收增量 nwc_r 低案加權目標價",
+  "value": 99.939586286657,
   "source": "Sens!C60"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 高案加權目標價",
-  "value": 104.612198936606,
+  "label": "營運資金增加 ÷ 營收增量 nwc_r 高案加權目標價",
+  "value": 93.3667913623718,
   "source": "Sens!E60"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
+  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 低案加權目標價",
+  "value": 57.267821204421,
+  "source": "Sens!C61"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 高案加權目標價",
+  "value": 97.8108843423151,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "投資級槓桿上限 低案加權目標價",
+  "value": 97.8108843423151,
+  "source": "Sens!C62"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "投資級槓桿上限 高案加權目標價",
+  "value": 97.8108843423151,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 低案加權目標價",
+  "value": 87.8597416057841,
+  "source": "Sens!C63"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 高案加權目標價",
+  "value": 101.963935782493,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
   "label": "新增產能每 MW 年收入（×係數） 低（相對基準）",
-  "value": -0.220764438593194,
-  "source": "Sens!B75"
- },
- {
-  "page": "Oracle",
-  "fig": "圖3",
-  "label": "新增產能每 MW 年收入（×係數） 高（相對基準）",
-  "value": 0.441528877186385,
-  "source": "Sens!C75"
- },
- {
-  "page": "Oracle",
-  "fig": "圖3",
-  "label": "併網速度（三情境） 低（相對基準）",
-  "value": 0.0251966226275295,
-  "source": "Sens!B76"
- },
- {
-  "page": "Oracle",
-  "fig": "圖3",
-  "label": "併網速度（三情境） 高（相對基準）",
-  "value": 0.00913321599855865,
-  "source": "Sens!C76"
- },
- {
-  "page": "Oracle",
-  "fig": "圖3",
-  "label": "合約容量上限（三情境） 低（相對基準）",
-  "value": 0.179392889864983,
-  "source": "Sens!B77"
- },
- {
-  "page": "Oracle",
-  "fig": "圖3",
-  "label": "合約容量上限（三情境） 高（相對基準）",
-  "value": -0.151111084783967,
-  "source": "Sens!C77"
- },
- {
-  "page": "Oracle",
-  "fig": "圖3",
-  "label": "建設延誤（三情境） 低（相對基準）",
-  "value": -0.00598608915470755,
+  "value": -0.225474494160295,
   "source": "Sens!B78"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "建設延誤（三情境） 高（相對基準）",
-  "value": 0.00351927631297966,
+  "label": "新增產能每 MW 年收入（×係數） 高（相對基準）",
+  "value": 0.450948988320587,
   "source": "Sens!C78"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 折舊年限 低（相對基準）",
-  "value": -0.163392455603991,
+  "label": "併網速度（三情境） 低（相對基準）",
+  "value": 0.0510090814765842,
   "source": "Sens!B79"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 折舊年限 高（相對基準）",
-  "value": 0.116708896859993,
+  "label": "併網速度（三情境） 高（相對基準）",
+  "value": -0.00587202805965859,
   "source": "Sens!C79"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 每 MW 營運費用 低（相對基準）",
-  "value": 0.0528251528207506,
+  "label": "合約容量上限（三情境） 低（相對基準）",
+  "value": 0.199181045989966,
   "source": "Sens!B80"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 每 MW 營運費用 高（相對基準）",
-  "value": -0.0528202089057889,
+  "label": "合約容量上限（三情境） 高（相對基準）",
+  "value": -0.162383848768208,
   "source": "Sens!C80"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未起租租約期限 低（相對基準）",
-  "value": -0.0584203798947371,
+  "label": "建設延誤（三情境） 低（相對基準）",
+  "value": -0.00603848632868642,
   "source": "Sens!B81"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未起租租約期限 高（相對基準）",
-  "value": 0.0461213525484727,
+  "label": "建設延誤（三情境） 高（相對基準）",
+  "value": 0.003418686713345,
   "source": "Sens!C81"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI 其他（非 AI）FY2027 年增 低（相對基準）",
-  "value": -0.0845611075410333,
+  "label": "AI 折舊年限 低（相對基準）",
+  "value": -0.165801846739276,
   "source": "Sens!B82"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI 其他（非 AI）FY2027 年增 高（相對基準）",
-  "value": 0.110310863886842,
+  "label": "AI 折舊年限 高（相對基準）",
+  "value": 0.118429890528058,
   "source": "Sens!C82"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "SaaS 長期年增 低（相對基準）",
-  "value": -0.0168017846533677,
+  "label": "AI 每 MW 營運費用 低（相對基準）",
+  "value": 0.0535152787844633,
   "source": "Sens!B83"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "SaaS 長期年增 高（相對基準）",
-  "value": 0.0116499758818545,
+  "label": "AI 每 MW 營運費用 高（相對基準）",
+  "value": -0.0535099988640868,
   "source": "Sens!C83"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Software support 長期年增 低（相對基準）",
-  "value": -0.00863335039873447,
+  "label": "未起租租約期限 低（相對基準）",
+  "value": -0.0596724996275896,
   "source": "Sens!B84"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Software support 長期年增 高（相對基準）",
-  "value": 0.00893677908883839,
+  "label": "未起租租約期限 高（相對基準）",
+  "value": 0.0471098681270428,
   "source": "Sens!C84"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "「OCI AI 以外」的分部利潤率 低（相對基準）",
-  "value": -0.0554021598993508,
+  "label": "OCI 其他（非 AI）FY2027 年增 低（相對基準）",
+  "value": -0.0873522359270633,
   "source": "Sens!B85"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "「OCI AI 以外」的分部利潤率 高（相對基準）",
-  "value": 0.0554133063165005,
+  "label": "OCI 其他（非 AI）FY2027 年增 高（相對基準）",
+  "value": 0.113911441141267,
   "source": "Sens!C85"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未分攤費用年增 低（相對基準）",
-  "value": 0.0265368117078084,
+  "label": "SaaS 長期年增 低（相對基準）",
+  "value": -0.0172650421559979,
   "source": "Sens!B86"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未分攤費用年增 高（相對基準）",
-  "value": -0.0280951892287924,
+  "label": "SaaS 長期年增 高（相對基準）",
+  "value": 0.0119685670953549,
   "source": "Sens!C86"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "客戶出資覆蓋比 低（相對基準）",
-  "value": -0.00644983689030065,
+  "label": "Software support 長期年增 低（相對基準）",
+  "value": -0.00885253370828487,
   "source": "Sens!B87"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "客戶出資覆蓋比 高（相對基準）",
-  "value": 0.0390061564318207,
+  "label": "Software support 長期年增 高（相對基準）",
+  "value": 0.00916237224493921,
   "source": "Sens!C87"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Beta（Blume 調整後） 低（相對基準）",
-  "value": 0.0894222388259522,
+  "label": "「OCI AI 以外」的分部利潤率 低（相對基準）",
+  "value": -0.0572629826865783,
   "source": "Sens!B88"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Beta（Blume 調整後） 高（相對基準）",
-  "value": -0.119433692728061,
+  "label": "「OCI AI 以外」的分部利潤率 高（相對基準）",
+  "value": 0.0572748866524695,
   "source": "Sens!C88"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "WACC 低（相對基準）",
-  "value": 0.0865633699892885,
+  "label": "未分攤費用年增 低（相對基準）",
+  "value": 0.0272683261992657,
   "source": "Sens!B89"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "WACC 高（相對基準）",
-  "value": -0.0720014204844258,
+  "label": "未分攤費用年增 高（相對基準）",
+  "value": -0.0288624769935761,
   "source": "Sens!C89"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "股權風險溢酬 ERP 低（相對基準）",
-  "value": 0.0903621951365237,
+  "label": "客戶出資覆蓋比 低（相對基準）",
+  "value": -0.00692431967145812,
   "source": "Sens!B90"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "股權風險溢酬 ERP 高（相對基準）",
-  "value": -0.075029594494619,
+  "label": "客戶出資覆蓋比 高（相對基準）",
+  "value": 0.0418756475369166,
   "source": "Sens!C90"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "稅前債務成本 kd 低（相對基準）",
-  "value": 0.018603314524289,
+  "label": "Beta（Blume 調整後） 低（相對基準）",
+  "value": 0.0916415247714622,
   "source": "Sens!B91"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "稅前債務成本 kd 高（相對基準）",
-  "value": -0.0116735352417678,
+  "label": "Beta（Blume 調整後） 高（相對基準）",
+  "value": -0.122306254944065,
   "source": "Sens!C91"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "永續期 RONIC 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "WACC 低（相對基準）",
+  "value": 0.0880211160100641,
   "source": "Sens!B92"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "永續期 RONIC 高（相對基準）",
-  "value": 0.0607009785196913,
+  "label": "WACC 高（相對基準）",
+  "value": -0.0732132279660678,
   "source": "Sens!C92"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未分攤費用 FY27 Q3–Q4 水準 低（相對基準）",
-  "value": 0.0473249100775364,
+  "label": "股權風險溢酬 ERP 低（相對基準）",
+  "value": 0.0926051328243671,
   "source": "Sens!B93"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未分攤費用 FY27 Q3–Q4 水準 高（相對基準）",
-  "value": -0.0234017669747807,
+  "label": "股權風險溢酬 ERP 高（相對基準）",
+  "value": -0.0768459508662991,
   "source": "Sens!C93"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "傳統業務倍數 低（相對基準）",
-  "value": 0.0173221949207001,
+  "label": "稅前債務成本 kd 低（相對基準）",
+  "value": 0.0186589310709016,
   "source": "Sens!B94"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "傳統業務倍數 高（相對基準）",
-  "value": 0.0852523710802888,
+  "label": "稅前債務成本 kd 高（相對基準）",
+  "value": -0.0117139400327804,
   "source": "Sens!C94"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "其餘業務 EBITDA 拆法 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "永續期 RONIC 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B95"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "其餘業務 EBITDA 拆法 高（相對基準）",
-  "value": -0.0345128230400753,
+  "label": "永續期 RONIC 高（相對基準）",
+  "value": 0.0616770408473244,
   "source": "Sens!C95"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未分攤費用 FY2027＝FY2026 × 1.04 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "未分攤費用 FY27 Q3–Q4 水準 低（相對基準）",
+  "value": 0.0487915319247376,
   "source": "Sens!B96"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "未分攤費用 FY2027＝FY2026 × 1.04 高（相對基準）",
-  "value": -0.0489715419366481,
+  "label": "未分攤費用 FY27 Q3–Q4 水準 高（相對基準）",
+  "value": -0.0241269990492262,
   "source": "Sens!C96"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI AI 企業價值下限 0（情境 C） 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "傳統業務倍數 低（相對基準）",
+  "value": 0.0150649632755873,
   "source": "Sens!B97"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI AI 企業價值下限 0（情境 C） 高（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "傳統業務倍數 高（相對基準）",
+  "value": 0.0845955630090671,
   "source": "Sens!C97"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "永續成長率 g 低（相對基準）",
-  "value": 0.0166799057245195,
+  "label": "其餘業務 EBITDA 拆法 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B98"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "永續成長率 g 高（相對基準）",
-  "value": -0.0172910619656071,
+  "label": "其餘業務 EBITDA 拆法 高（相對基準）",
+  "value": -0.0368584328475583,
   "source": "Sens!C98"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "分部倍數（OCI 與其餘業務） 低（相對基準）",
-  "value": -0.0910007252548047,
+  "label": "未分攤費用 FY2027＝FY2026 × 1.04 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B99"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "分部倍數（OCI 與其餘業務） 高（相對基準）",
-  "value": 0.0910007252548004,
+  "label": "未分攤費用 FY2027＝FY2026 × 1.04 高（相對基準）",
+  "value": -0.0504891937013973,
   "source": "Sens!C99"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "DCF 權重 低（相對基準）",
-  "value": 0.0717730809673589,
+  "label": "OCI AI 企業價值下限 0（情境 C） 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B100"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "DCF 權重 高（相對基準）",
-  "value": -0.0717730809673581,
+  "label": "OCI AI 企業價值下限 0（情境 C） 高（相對基準）",
+  "value": 0.0,
   "source": "Sens!C100"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "非 AI 資本支出 ÷ 營收 低（相對基準）",
-  "value": 0.0294428224218903,
+  "label": "永續成長率 g 低（相對基準）",
+  "value": 0.0170516769186029,
   "source": "Sens!B101"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "非 AI 資本支出 ÷ 營收 高（相對基準）",
-  "value": -0.0117771289687573,
+  "label": "永續成長率 g 高（相對基準）",
+  "value": -0.0176758386773102,
   "source": "Sens!C101"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2027 資本支出（指引） 低（相對基準）",
-  "value": 0.00665960746546057,
+  "label": "分部倍數（OCI 與其餘業務） 低（相對基準）",
+  "value": -0.0953871841358037,
   "source": "Sens!B102"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2027 資本支出（指引） 高（相對基準）",
-  "value": -0.00665960746545591,
+  "label": "分部倍數（OCI 與其餘業務） 高（相對基準）",
+  "value": 0.0953871841358005,
   "source": "Sens!C102"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定） 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "DCF 權重 低（相對基準）",
+  "value": 0.078717027396142,
   "source": "Sens!B103"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定） 高（相對基準）",
-  "value": -0.0182439022881296,
+  "label": "DCF 權重 高（相對基準）",
+  "value": -0.0787170273961473,
   "source": "Sens!C103"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "四個 GPU 世代的每 MW 年持有成本同時取低／高 低（相對基準）",
-  "value": -0.0136232937027065,
+  "label": "非 AI 資本支出 ÷ 營收 低（相對基準）",
+  "value": 0.0340450713216411,
   "source": "Sens!B104"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "四個 GPU 世代的每 MW 年持有成本同時取低／高 高（相對基準）",
-  "value": 0.0321681788029673,
+  "label": "非 AI 資本支出 ÷ 營收 高（相對基準）",
+  "value": -0.0136180285286579,
   "source": "Sens!C104"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增產能每 MW 年收入（公司 RPO 推得） 低（相對基準）",
-  "value": -0.267023943856909,
+  "label": "FY2027 資本支出（指引） 低（相對基準）",
+  "value": 0.000504389742394418,
   "source": "Sens!B105"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增產能每 MW 年收入（公司 RPO 推得） 高（相對基準）",
-  "value": 0.343273588399977,
+  "label": "FY2027 資本支出（指引） 高（相對基準）",
+  "value": -0.000504389742394529,
   "source": "Sens!C105"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增產能改用媒體報導的 OpenAI 合約 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定） 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B106"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增產能改用媒體報導的 OpenAI 合約 高（相對基準）",
-  "value": -0.0529675096756768,
+  "label": "稀釋股數加項改另一算法（FY26 10-K 未歸屬 RSU 推估＋選擇權庫藏股法；待 Andy 決定） 高（相對基準）",
+  "value": -0.0182593713153154,
   "source": "Sens!C106"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增產能只用 37–60 個月的 RPO 推算 低（相對基準）",
-  "value": -0.112269807036798,
+  "label": "四個 GPU 世代的每 MW 年持有成本同時取低／高 低（相對基準）",
+  "value": -0.0139069010554568,
   "source": "Sens!B107"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增產能只用 37–60 個月的 RPO 推算 高（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "四個 GPU 世代的每 MW 年持有成本同時取低／高 高（相對基準）",
+  "value": 0.032837852490087,
   "source": "Sens!C107"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "RPO 中非 AI 合約的扣除額 低（相對基準）",
-  "value": 0.0428998501541329,
+  "label": "新增產能每 MW 年收入（公司 RPO 推得） 低（相對基準）",
+  "value": -0.272582704377294,
   "source": "Sens!B108"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "RPO 中非 AI 合約的扣除額 高（相對基準）",
-  "value": -0.042899798664059,
+  "label": "新增產能每 MW 年收入（公司 RPO 推得） 高（相對基準）",
+  "value": 0.35041997960872,
   "source": "Sens!C108"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍） 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "新增產能改用媒體報導的 OpenAI 合約 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B109"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍） 高（相對基準）",
-  "value": -0.257398037000982,
+  "label": "新增產能改用媒體報導的 OpenAI 合約 高（相對基準）",
+  "value": -0.0540701750263219,
   "source": "Sens!C109"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能的設備由客戶自備的比例 低（相對基準）",
-  "value": -0.0346079772009757,
+  "label": "新增產能只用 37–60 個月的 RPO 推算 低（相對基準）",
+  "value": -0.11460700424723,
   "source": "Sens!B110"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能的設備由客戶自備的比例 高（相對基準）",
-  "value": 0.0347617904329793,
+  "label": "新增產能只用 37–60 個月的 RPO 推算 高（相對基準）",
+  "value": 0.0,
   "source": "Sens!C110"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "CPU 與 GPU 營收中 AI 的占比 低（相對基準）",
-  "value": 0.186007811399034,
+  "label": "RPO 中非 AI 合約的扣除額 低（相對基準）",
+  "value": 0.0437929352952267,
   "source": "Sens!B111"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "CPU 與 GPU 營收中 AI 的占比 高（相對基準）",
-  "value": -0.159527940270221,
+  "label": "RPO 中非 AI 合約的扣除額 高（相對基準）",
+  "value": -0.0437928773652802,
   "source": "Sens!C111"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 低（相對基準）",
-  "value": -0.41690156985979,
+  "label": "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍） 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B112"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 高（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍） 高（相對基準）",
+  "value": -0.262756414106439,
   "source": "Sens!C112"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "隨需（現貨）占計費產能比例 低（相對基準）",
-  "value": -0.0188358291564179,
+  "label": "FY27 下半年與 FY2028 新增產能的設備由客戶自備的比例 低（相對基準）",
+  "value": -0.0758218065627018,
   "source": "Sens!B113"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "隨需（現貨）占計費產能比例 高（相對基準）",
-  "value": 0.0282537623594252,
+  "label": "FY27 下半年與 FY2028 新增產能的設備由客戶自備的比例 高（相對基準）",
+  "value": 0.0201854498360265,
   "source": "Sens!C113"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 低（相對基準）",
-  "value": 0.0111648930738362,
+  "label": "FY27Q2 末已入帳、還沒連網的 AI 設備（v0.7.1） 低（相對基準）",
+  "value": -0.0621974042809039,
   "source": "Sens!B114"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 高（相對基準）",
-  "value": -0.0115215402729151,
+  "label": "FY27Q2 末已入帳、還沒連網的 AI 設備（v0.7.1） 高（相對基準）",
+  "value": 0.0600972017786356,
   "source": "Sens!C114"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 低（相對基準）",
-  "value": 0.00951074274287311,
+  "label": "FY2028 資本支出改回 v0.7.0 舊法 低（相對基準）",
+  "value": 0.0329331380286511,
   "source": "Sens!B115"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 高（相對基準）",
-  "value": -0.0143121231246591,
+  "label": "FY2028 資本支出改回 v0.7.0 舊法 高（相對基準）",
+  "value": 0.0,
   "source": "Sens!C115"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 低（相對基準）",
-  "value": -0.0143121231246591,
+  "label": "新增產能的設備單價改用公司投資人日的每 GW 370 億美元 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B116"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 高（相對基準）",
-  "value": 0.00951074274287311,
+  "label": "新增產能的設備單價改用公司投資人日的每 GW 370 億美元 高（相對基準）",
+  "value": -0.027945786646145,
   "source": "Sens!C116"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能中 GB300 占比 低（相對基準）",
-  "value": -0.0134869391598117,
+  "label": "CPU 與 GPU 營收中 AI 的占比 低（相對基準）",
+  "value": 0.191752004017951,
   "source": "Sens!B117"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2028 新增產能中 GB300 占比 高（相對基準）",
-  "value": 0.0134869391598105,
+  "label": "CPU 與 GPU 營收中 AI 的占比 高（相對基準）",
+  "value": -0.164422236386913,
   "source": "Sens!C117"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2029 起新增產能中 GB300 占比 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 低（相對基準）",
+  "value": -0.42413586930187,
   "source": "Sens!B118"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY2029 起新增產能中 GB300 占比 高（相對基準）",
-  "value": 0.00563883410328359,
+  "label": "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70 高（相對基準）",
+  "value": 0.0,
   "source": "Sens!C118"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI 其他（非 AI）FY2032 年增 低（相對基準）",
-  "value": -0.011491654856193,
+  "label": "隨需（現貨）占計費產能比例 低（相對基準）",
+  "value": -0.0192279500203453,
   "source": "Sens!B119"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "OCI 其他（非 AI）FY2032 年增 高（相對基準）",
-  "value": 0.0161581208549708,
+  "label": "隨需（現貨）占計費產能比例 高（相對基準）",
+  "value": 0.0288419459842102,
   "source": "Sens!C119"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Software license 長期年增 低（相對基準）",
-  "value": -0.00243824782342983,
+  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 低（相對基準）",
+  "value": 0.0080110343221742,
   "source": "Sens!B120"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Software license 長期年增 高（相對基準）",
-  "value": 0.00169825434078419,
+  "label": "Q1 末世代占比：H100（差額由 GB300 吸收，合計 100%） 高（相對基準）",
+  "value": -0.00837518474518806,
   "source": "Sens!C120"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Hardware 長期年增 低（相對基準）",
-  "value": -0.00236208272272154,
+  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 低（相對基準）",
+  "value": 0.00377409156980169,
   "source": "Sens!B121"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Hardware 長期年增 高（相對基準）",
-  "value": 0.00248704853135551,
+  "label": "Q1 末世代占比：GB200（差額由 GB300 吸收，合計 100%） 高（相對基準）",
+  "value": -0.00570810041900172,
   "source": "Sens!C121"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Services 長期年增 低（相對基準）",
-  "value": -0.00186153946687428,
+  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 低（相對基準）",
+  "value": -0.00570810041900172,
   "source": "Sens!B122"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "Services 長期年增 高（相對基準）",
-  "value": 0.00129382063899053,
+  "label": "Q1 末世代占比：GB300（差額由 GB200 吸收，合計 100%） 高（相對基準）",
+  "value": 0.00377409156980169,
   "source": "Sens!C122"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "預付認列年數 低（相對基準）",
-  "value": -0.0198913401760392,
+  "label": "FY2028 新增產能中 GB300 占比 低（相對基準）",
+  "value": -0.0190976115987092,
   "source": "Sens!B123"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "預付認列年數 高（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "FY2028 新增產能中 GB300 占比 高（相對基準）",
+  "value": 0.0190976115987092,
   "source": "Sens!C123"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "有效稅率 低（相對基準）",
-  "value": 0.053772170093167,
+  "label": "FY2029 起新增產能中 GB300 占比 低（相對基準）",
+  "value": 0.0,
   "source": "Sens!B124"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "有效稅率 高（相對基準）",
-  "value": -0.026744712486908,
+  "label": "FY2029 起新增產能中 GB300 占比 高（相對基準）",
+  "value": 0.00593557747338469,
   "source": "Sens!C124"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 低（相對基準）",
-  "value": 0.0532982832032969,
+  "label": "OCI 其他（非 AI）FY2032 年增 低（相對基準）",
+  "value": -0.0117941220574715,
   "source": "Sens!B125"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 高（相對基準）",
-  "value": -0.0159311469068281,
+  "label": "OCI 其他（非 AI）FY2032 年增 高（相對基準）",
+  "value": 0.0165792556065822,
   "source": "Sens!C125"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增投資級債利率（瀑布補缺口的新債） 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "Software license 長期年增 低（相對基準）",
+  "value": -0.00250109936622533,
   "source": "Sens!B126"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "新增投資級債利率（瀑布補缺口的新債） 高（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "Software license 長期年增 高（相對基準）",
+  "value": 0.0017417089796119,
   "source": "Sens!C126"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "成長型資本支出提前比例 λ 低（相對基準）",
-  "value": -0.0265505752727297,
+  "label": "Hardware 長期年增 低（相對基準）",
+  "value": -0.00242154383084481,
   "source": "Sens!B127"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "成長型資本支出提前比例 λ 高（相對基準）",
-  "value": 0.0265505752727275,
+  "label": "Hardware 長期年增 高（相對基準）",
+  "value": 0.0025491600077705,
   "source": "Sens!C127"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "營運資金增加占營收增量的比率 低（相對基準）",
-  "value": 0.0213542868293881,
+  "label": "Services 長期年增 低（相對基準）",
+  "value": -0.0019094009049595,
   "source": "Sens!B128"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "營運資金增加占營收增量的比率 高（相對基準）",
-  "value": -0.0445813639821234,
+  "label": "Services 長期年增 高（相對基準）",
+  "value": 0.00132684548386552,
   "source": "Sens!C128"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 低（相對基準）",
-  "value": -0.408481139009977,
+  "label": "預付認列年數 低（相對基準）",
+  "value": -0.0224312573038359,
   "source": "Sens!B129"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 高（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "預付認列年數 高（相對基準）",
+  "value": 0.0,
   "source": "Sens!C129"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "投資級槓桿上限 低（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "有效稅率 低（相對基準）",
+  "value": 0.053779586857382,
   "source": "Sens!B130"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "投資級槓桿上限 高（相對基準）",
-  "value": -3.66373598126302e-15,
+  "label": "有效稅率 高（相對基準）",
+  "value": -0.0267491947631662,
   "source": "Sens!C130"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 低（相對基準）",
-  "value": -0.0940094682971622,
+  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 低（相對基準）",
+  "value": 0.090271478597848,
   "source": "Sens!B131"
  },
  {
   "page": "Oracle",
   "fig": "圖3",
-  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 高（相對基準）",
-  "value": 0.0452538414725583,
+  "label": "FY27 Q2 交付 MW（Assumed；將就：缺本季交付 MW） 高（相對基準）",
+  "value": -0.0269382362277336,
   "source": "Sens!C131"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "新增投資級債利率（瀑布補缺口的新債） 低（相對基準）",
+  "value": 0.0,
+  "source": "Sens!B132"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "新增投資級債利率（瀑布補缺口的新債） 高（相對基準）",
+  "value": 0.0,
+  "source": "Sens!C132"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "成長型資本支出提前比例 λ 低（相對基準）",
+  "value": 0.00350381425168989,
+  "source": "Sens!B133"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "成長型資本支出提前比例 λ 高（相對基準）",
+  "value": -0.00350381425169,
+  "source": "Sens!C133"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "營運資金增加占營收增量的比率 低（相對基準）",
+  "value": 0.0217634464574714,
+  "source": "Sens!B134"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "營運資金增加占營收增量的比率 高（相對基準）",
+  "value": -0.0454355669087914,
+  "source": "Sens!C134"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 低（相對基準）",
+  "value": -0.414504616848192,
+  "source": "Sens!B135"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄） 高（相對基準）",
+  "value": 0.0,
+  "source": "Sens!C135"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "投資級槓桿上限 低（相對基準）",
+  "value": 0.0,
+  "source": "Sens!B136"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "投資級槓桿上限 高（相對基準）",
+  "value": 0.0,
+  "source": "Sens!C136"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 低（相對基準）",
+  "value": -0.10173860305469,
+  "source": "Sens!B137"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖3",
+  "label": "其餘業務（軟體等）前瞻 EV/EBITDA 高（相對基準）",
+  "value": 0.0424600131989727,
+  "source": "Sens!C137"
  },
  {
   "page": "Oracle",
@@ -3195,7 +3363,7 @@
   "page": "Oracle",
   "fig": "圖1",
   "label": "現價隱含新增產能合約價 ÷ 模型",
-  "value": 1.0871638181098304,
+  "value": 1.109527326980485,
   "source": "本頁計算：RevDCF 現價隱含值 ÷ 基準"
  },
  {
@@ -3216,126 +3384,140 @@
   "page": "Oracle",
   "fig": "圖1b",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.15054272467979124,
+  "value": -0.18518091030076633,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "只看樂觀情境 上檔",
-  "value": -0.006513334525284242,
+  "value": -0.07761394305474056,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "只看保守情境 上檔",
-  "value": -0.4420532374617102,
+  "value": -0.394858798903039,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "只用較晚的一段訂單換算價格 上檔",
-  "value": -0.24591112906599222,
+  "value": -0.2785648851746503,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "改用媒體報導的 OpenAI 合約價 上檔",
-  "value": -0.19553636112938544,
+  "value": -0.22923832109559217,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "新增產能合約價取上限 16.0 上檔",
-  "value": 0.14105352241184854,
+  "value": 0.10034797849643473,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "新增產能合約價取下限 11.9 上檔",
-  "value": -0.37736815647373534,
+  "value": -0.4072865013492286,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "訂單中非 AI 合約扣除加倍 上檔",
-  "value": -0.36919135986341356,
+  "value": -0.39927985245561015,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "不計客戶自備硬體 上檔",
-  "value": -0.1799407226972729,
+  "value": -0.24696196570353834,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖1b",
+  "label": "FY2028 要買的設備沒有一件先入帳 上檔",
+  "value": -0.23586054263858758,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Oracle",
+  "fig": "圖1b",
+  "label": "舊法：FY2028 漏記先付的設備款 上檔",
+  "value": -0.15834636075132158,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "舊法：全部 MW 借 IREN 合約 上檔",
-  "value": -0.5046827962896044,
+  "value": -0.5307749132341093,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "AI 設備折舊 7 年 上檔",
-  "value": -0.051403503147470664,
+  "value": -0.08868197470751438,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "AI 設備折舊 5 年 上檔",
-  "value": -0.28933763482503316,
+  "value": -0.32027942013131516,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "已簽容量少 10%（訂單不變） 上檔",
-  "value": 0.0018438707567391965,
+  "value": -0.02288439172188117,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "已簽容量多 10%（訂單不變） 上檔",
-  "value": -0.2789051350310584,
+  "value": -0.31749437013593584,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "建設延誤各加 6 個月 上檔",
-  "value": -0.14755324981186546,
+  "value": -0.1823952991050316,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "分部倍數 ×1.2 上檔",
-  "value": -0.07324149655268197,
+  "value": -0.10745761175426016,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖1b",
   "label": "分部倍數 ×0.8 上檔",
-  "value": -0.22784395280689773,
+  "value": -0.26290420884727506,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Oracle",
   "fig": "圖2",
   "label": "市場共識 ÷ 模型加權目標價",
-  "value": 2.0419040725143085,
+  "value": 2.0893380258662018,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
@@ -3349,14 +3531,14 @@
   "page": "Oracle",
   "fig": "表4",
   "label": "新增產能合約價 E 欄",
-  "value": 14.883057,
+  "value": 15.189209,
   "source": "RevDCF!E5"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "新增產能合約價 J 欄",
-  "value": 12.902344,
+  "value": 13.164429,
   "source": "RevDCF!J5"
  },
  {
@@ -3370,14 +3552,14 @@
   "page": "Oracle",
   "fig": "表4",
   "label": "每 MW IT 資本支出 E 欄",
-  "value": 0.852832,
+  "value": 0.862793,
   "source": "RevDCF!E6"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "每 MW IT 資本支出 J 欄",
-  "value": 1.097168,
+  "value": 1.047949,
   "source": "RevDCF!J6"
  },
  {
@@ -3391,14 +3573,14 @@
   "page": "Oracle",
   "fig": "表4",
   "label": "分部倍數調整係數 E 欄",
-  "value": 1.389526,
+  "value": 1.476685,
   "source": "RevDCF!E12"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "分部倍數調整係數 J 欄",
-  "value": 0.742676,
+  "value": 0.833252,
   "source": "RevDCF!J12"
  },
  {
@@ -3412,14 +3594,14 @@
   "page": "Oracle",
   "fig": "表4",
   "label": "CPU 與 GPU 營收中 AI 的占比 E 欄",
-  "value": 0.78418,
+  "value": 0.763672,
   "source": "RevDCF!E8"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "CPU 與 GPU 營收中 AI 的占比 J 欄",
-  "value": 0.928467,
+  "value": 0.908203,
   "source": "RevDCF!J8"
  },
  {
@@ -3433,8 +3615,15 @@
   "page": "Oracle",
   "fig": "表4",
   "label": "客戶出資覆蓋比 E 欄",
-  "value": 0.820312,
+  "value": 0.931641,
   "source": "RevDCF!E9"
+ },
+ {
+  "page": "Oracle",
+  "fig": "表4",
+  "label": "客戶出資覆蓋比 J 欄",
+  "value": 0.001953,
+  "source": "RevDCF!J9"
  },
  {
   "page": "Oracle",
@@ -3447,28 +3636,28 @@
   "page": "Oracle",
   "fig": "表4",
   "label": "WACC 調整 E 欄",
-  "value": -0.018669,
+  "value": -0.022537,
   "source": "RevDCF!E11"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "WACC 調整 J 欄",
-  "value": 0.017256,
+  "value": 0.010928,
   "source": "RevDCF!J11"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "每 MW 資本支出倍數：現價隱含",
-  "value": 0.852832,
+  "value": 0.862793,
   "source": "RevDCF!E6"
  },
  {
   "page": "Oracle",
   "fig": "表4",
   "label": "分部倍數：現價隱含",
-  "value": 1.389526,
+  "value": 1.476685,
   "source": "RevDCF!E12"
  },
  {
@@ -3489,35 +3678,35 @@
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（樂觀（A）） FY2028",
-  "value": 11.956415450447,
+  "value": 11.3194509553484,
   "source": "PL!E41"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（樂觀（A）） FY2029",
-  "value": 14.4127998764849,
+  "value": 12.9532419714549,
   "source": "PL!F41"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（樂觀（A）） FY2030",
-  "value": 15.2135945153355,
+  "value": 13.7527791993843,
   "source": "PL!G41"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（樂觀（A）） FY2031",
-  "value": 16.4197145599852,
+  "value": 14.9485054932233,
   "source": "PL!H41"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（樂觀（A）） FY2032",
-  "value": 18.4066561024383,
+  "value": 16.9247631678085,
   "source": "PL!I41"
  },
  {
@@ -3538,35 +3727,35 @@
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（基準（B）） FY2028",
-  "value": 8.66602328560762,
+  "value": 8.16020580115483,
   "source": "PL!E81"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（基準（B）） FY2029",
-  "value": 13.6033447762418,
+  "value": 12.3745953402611,
   "source": "PL!F81"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（基準（B）） FY2030",
-  "value": 14.5772756873656,
+  "value": 13.3459328172307,
   "source": "PL!G81"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（基準（B）） FY2031",
-  "value": 15.7069514209719,
+  "value": 14.465364628492,
   "source": "PL!H81"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（基準（B）） FY2032",
-  "value": 17.6144703878023,
+  "value": 16.3623537380286,
   "source": "PL!I81"
  },
  {
@@ -3587,35 +3776,35 @@
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（保守（C）） FY2028",
-  "value": 3.69174981477078,
+  "value": 4.21045379619397,
   "source": "PL!E121"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（保守（C）） FY2029",
-  "value": 4.93435917353841,
+  "value": 6.12293169568435,
   "source": "PL!F121"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（保守（C）） FY2030",
-  "value": 7.6870780645639,
+  "value": 8.87667454339206,
   "source": "PL!G121"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（保守（C）） FY2031",
-  "value": 8.64394946228868,
+  "value": 9.84200996064842,
   "source": "PL!H121"
  },
  {
   "page": "Oracle",
   "fig": "圖5",
   "label": "EPS（保守（C）） FY2032",
-  "value": 10.4198111279183,
+  "value": 11.6265718989663,
   "source": "PL!I121"
  },
  {
@@ -3713,35 +3902,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業成本（COGS） FY2028",
-  "value": 70.5111617943163,
+  "value": 72.4576947222114,
   "source": "IS!G7"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業成本（COGS） FY2029",
-  "value": 89.0995676227274,
+  "value": 92.9926334785177,
   "source": "IS!H7"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業成本（COGS） FY2030",
-  "value": 93.7549714595877,
+  "value": 97.648037315378,
   "source": "IS!I7"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業成本（COGS） FY2031",
-  "value": 97.2478552293221,
+  "value": 101.140921085112,
   "source": "IS!J7"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業成本（COGS） FY2032",
-  "value": 100.650257372293,
+  "value": 104.543323228083,
   "source": "IS!K7"
  },
  {
@@ -3776,35 +3965,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利 FY2028",
-  "value": 64.2412581643305,
+  "value": 62.2947252364354,
   "source": "IS!G8"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利 FY2029",
-  "value": 84.7793845614114,
+  "value": 80.8863187056211,
   "source": "IS!H8"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利 FY2030",
-  "value": 87.7798183669042,
+  "value": 83.8867525111139,
   "source": "IS!I8"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利 FY2031",
-  "value": 91.4003892482638,
+  "value": 87.5073233924735,
   "source": "IS!J8"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利 FY2032",
-  "value": 97.9156591206436,
+  "value": 94.0225932648533,
   "source": "IS!K8"
  },
  {
@@ -3839,35 +4028,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利率 FY2028",
-  "value": 0.476735469270571,
+  "value": 0.462290215311551,
   "source": "IS!G9"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利率 FY2029",
-  "value": 0.487577038488417,
+  "value": 0.465187520913756,
   "source": "IS!H9"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利率 FY2030",
-  "value": 0.483542677691713,
+  "value": 0.462097389658982,
   "source": "IS!I9"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利率 FY2031",
-  "value": 0.484501668708205,
+  "value": 0.463865028984516,
   "source": "IS!J9"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 毛利率 FY2032",
-  "value": 0.493114129806495,
+  "value": 0.473508217953396,
   "source": "IS!K9"
  },
  {
@@ -3965,35 +4154,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益 FY2028",
-  "value": 39.5579765722577,
+  "value": 37.6114436443626,
   "source": "IS!G11"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益 FY2029",
-  "value": 58.8655851979277,
+  "value": 54.9725193421373,
   "source": "IS!H11"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益 FY2030",
-  "value": 60.6247699510585,
+  "value": 56.7317040952682,
   "source": "IS!I11"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益 FY2031",
-  "value": 63.0320900584714,
+  "value": 59.1390242026811,
   "source": "IS!J11"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益 FY2032",
-  "value": 68.4020240699163,
+  "value": 64.508958214126,
   "source": "IS!K11"
  },
  {
@@ -4028,35 +4217,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益率 FY2028",
-  "value": 0.293560416832569,
+  "value": 0.279115162873549,
   "source": "IS!G12"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益率 FY2029",
-  "value": 0.338543477853425,
+  "value": 0.316153960278764,
   "source": "IS!H12"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益率 FY2030",
-  "value": 0.333956758420811,
+  "value": 0.312511470388081,
   "source": "IS!I12"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益率 FY2031",
-  "value": 0.334124975469679,
+  "value": 0.31348833574599,
   "source": "IS!J12"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 營業利益率 FY2032",
-  "value": 0.344480187123904,
+  "value": 0.324874275270805,
   "source": "IS!K12"
  },
  {
@@ -4098,28 +4287,28 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 其他收入 FY2029",
-  "value": -5.95996097707139,
+  "value": -6.81885682250099,
   "source": "IS!H13"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 其他收入 FY2030",
-  "value": -3.97252284199371,
+  "value": -4.86487382615048,
   "source": "IS!I13"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 其他收入 FY2031",
-  "value": -1.98953915149972,
+  "value": -2.92170149907594,
   "source": "IS!J13"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 其他收入 FY2032",
-  "value": 0.053793773329625,
+  "value": -0.919291178045905,
   "source": "IS!K13"
  },
  {
@@ -4154,35 +4343,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅前利益 FY2028",
-  "value": 33.7452390641208,
+  "value": 31.7987061362256,
   "source": "IS!G14"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅前利益 FY2029",
-  "value": 52.9056242208563,
+  "value": 48.1536625196364,
   "source": "IS!H14"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅前利益 FY2030",
-  "value": 56.6522471090648,
+  "value": 51.8668302691177,
   "source": "IS!I14"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅前利益 FY2031",
-  "value": 61.0425509069717,
+  "value": 56.2173227036052,
   "source": "IS!J14"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅前利益 FY2032",
-  "value": 68.4558178432459,
+  "value": 63.5896670360801,
   "source": "IS!K14"
  },
  {
@@ -4217,35 +4406,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅後淨利 FY2028",
-  "value": 27.7048412716432,
+  "value": 26.1067377378412,
   "source": "IS!G16"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅後淨利 FY2029",
-  "value": 43.435517485323,
+  "value": 39.5341569286215,
   "source": "IS!H16"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅後淨利 FY2030",
-  "value": 46.5114948765422,
+  "value": 42.5826676509457,
   "source": "IS!I16"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅後淨利 FY2031",
-  "value": 50.1159342946238,
+  "value": 46.1544219396599,
   "source": "IS!J16"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 稅後淨利 FY2032",
-  "value": 56.2022264493049,
+  "value": 52.2071166366217,
   "source": "IS!K16"
  },
  {
@@ -4280,35 +4469,35 @@
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 EPS（GAAP 稀釋） FY2028",
-  "value": 8.66602328560762,
+  "value": 8.16020580115483,
   "source": "IS!G20"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 EPS（GAAP 稀釋） FY2029",
-  "value": 13.6033447762418,
+  "value": 12.3745953402611,
   "source": "IS!H20"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 EPS（GAAP 稀釋） FY2030",
-  "value": 14.5772756873656,
+  "value": 13.3459328172307,
   "source": "IS!I20"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 EPS（GAAP 稀釋） FY2031",
-  "value": 15.7069514209719,
+  "value": 14.465364628492,
   "source": "IS!J20"
  },
  {
   "page": "Oracle",
   "fig": "表5",
   "label": "標準損益表 EPS（GAAP 稀釋） FY2032",
-  "value": 17.6144703878023,
+  "value": 16.3623537380286,
   "source": "IS!K20"
  },
  {
@@ -4364,14 +4553,14 @@
   "page": "Oracle",
   "fig": "表7",
   "label": "Sens 快照檢查",
-  "value": -3.69482222595252e-13,
-  "source": "Sens!C62"
+  "value": 0.0,
+  "source": "Sens!C65"
  },
  {
   "page": "Oracle",
   "fig": "表7",
   "label": "RevDCF 快照檢查",
-  "value": -3.69482222595252e-13,
+  "value": 0.0,
   "source": "RevDCF!D14"
  }
 ]

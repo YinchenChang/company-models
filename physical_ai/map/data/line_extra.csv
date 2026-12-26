@@ -1,0 +1,4 @@
+代號,值,說明,標記,出處,日期
+OEM_SELF_DEV,0.709,中國 NOA 車（含高速路段；2026 上半年搭載 321 萬輛、滲透率 37.4%）中，算法由車廠自研的比例；其餘 29.1% 用第三方算法方案。只講算法，不含晶片與感測,Interested-party,佐思汽研報告，21 世紀經濟報道 2026-10-30 轉述 https://www.sfccn.com/2026/10-30/zMMDE1MDhfMjI4ODQzMg.html,2026-10-30
+GXO_PILOT,45,GXO 執行長說 45 個人形機器人試點尚未達到回本（ROI）,Interested-party,倉儲線模型輸入頁「人形相對人工生產力」列備註,2026-08-05
+WAYMO_FLEET_DEC,7000,Waymo 車隊逾 7000 台（公司 2026-12-22）；Robotaxi 線的成本曲線尚未納入,Interested-party,產業地位資料 WAYMO 列；公司揭露,2026-12-22

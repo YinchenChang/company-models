@@ -156,6 +156,10 @@ M.cell(mr[0], 1, "網通 ÷ AI IT 資本支出").font = BOLD; mr[0] += 1
 def it_sum(y):
     return "(" + "+".join(f"{units(k, y)}*it_{TYPE2PLAT[k][y]}" for k, *_ in MEM.UNITS) + ")"
 mput("AI IT 資本支出（加速器 × 每顆 IT capex）", "$B", [f"={it_sum(y)}" for y in YRS], key="it", note="百萬顆 × 千美元 ＝ 十億美元")
+_shipf = {"bw": "SIF_UnitsShip_bw", "rb": "SIF_UnitsShip_rb", "hp": "SIF_UnitsShip_hp"}
+if "SIF_UnitsShip_bw" in SIL.NAMES:   # Siliconomics v0.26（決策 S65）：部署 GW 用 NVIDIA 認列出貨口徑，2026 年低於生產口徑
+    _ds = "+".join(f"({SIL.NAMES[n][1]!r}-u_{k}_26)*it_{TYPE2PLAT[k][26]}" for k, n in _shipf.items())
+    mput("AI IT 資本支出（認列出貨口徑；部署 GW 用）", "$B", [f"={YC[y]}{MR['it']}" + (f"+{_ds}" if y == 26 else "") for y in YRS], key="its", note="2026 年 NVIDIA 顆數改用 Siliconomics SIF_UnitsShip_*；其餘同上列")
 mput("網通 ÷ AI IT capex", "%", [f"={YC[y]}{MR['tot']}/{YC[y]}{MR['it']}" for y in YRS], key="nit", fmt="0.0%", note="先驗 N1：Andy 2026 15%、2027 20%；Bernstein 換算約 17%")
 mput("  NVIDIA 平台 ÷ NVIDIA 平台 IT", "%", ["=(" + "+".join(f"{comp_sum(ck, y, NVP)}" for ck, _ in COMP) + ")/(" + "+".join(f"{units(k, y)}*it_{TYPE2PLAT[k][y]}" for k, *_ in MEM.UNITS if NVP(TYPE2PLAT[k][y])) + ")" for y in YRS], fmt="0.0%")
 mr[0] += 1

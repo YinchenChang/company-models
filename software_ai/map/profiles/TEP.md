@@ -7,7 +7,7 @@ hq: 法國巴黎 [外部・未經本專案檢核]
 founded: 1978 [外部・未經本專案檢核]
 employees: 約 485,500（2025-12-31；Core Services 468,230、Specialized Services 17,266）[本專案：research_teleperformance.md (4)]
 fiscal_year_end: 12 月底
-asof: 2026-12-19
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -34,10 +34,10 @@ FY2025 合併營收 10,209 百萬歐元 [本專案：research_teleperformance.md
 - AI 營收金額未揭露；公司稱約 1,400 個 AI 專案、逾 35% 客戶採用 TP.ai [本專案：research_teleperformance.md (5)]。
 
 ## 市場定位與產業位置
-- 在 AI 軟體地圖「業務流程外包與客服中心」次產業 5 家覆蓋公司中地位分數最高（86）[本專案：map/dist/data.json BPO]。
-- 該次產業按人力時數計價，AI 方向標為「侵蝕」，次產業提問是「客服與後台人力被代理替代的速度」[本專案：map/dist/data.json BPO]。
+- 在本圖歸在「業務流程外包與客服中心」次產業，是全球最大的客服外包公司 [本專案：產業地位資料]。
+- 收入按人力時數計價，關鍵問題是客服與後台人力被 AI 代理替代的速度 [判斷]。
 - 客戶集中度中等：前十大客戶占營收 31%（FY2025）[本專案：research_teleperformance.md (4)]。
-- 上游依賴：AI 平台與模型商；推論成本占營收比例很小（情境 B FY2032 約 0.7%，模型推估），AI 的影響在工時被取代與定價，不在算力成本 [本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A8]。
+- 上游依賴：AI 平台與模型商；推論成本占營收比例很小（情境 B FY2032 約 0.7%，模型推估），AI 的影響在工時被取代與定價，不在算力成本 [本專案：20261224_Teleperformance個股模型_v0.2.xlsx README!A8]。
 - 槓桿偏高：2026-06-30 淨債務含租賃 4,013 百萬歐元 [本專案：research_teleperformance.md (6)]。
 
 ## 管理層與經營風格
@@ -55,13 +55,13 @@ FY2025 合併營收 10,209 百萬歐元 [本專案：research_teleperformance.md
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Concentrix（CNXC） | 客服中心與客戶體驗外包 | 規模本專案未建立；P/S 0.18 倍 | [本專案：peer_ps_20261218_teleperformance.json] |
-| TTEC（TTEC） | 客服中心外包 | 規模本專案未建立；P/S 0.10 倍 | [本專案：peer_ps_20261218_teleperformance.json] |
-| Genpact（G） | 數位營運與後台流程外包 | 規模本專案未建立；P/S 1.34 倍 | [本專案：peer_ps_20261218_teleperformance.json] |
-| ExlService（EXLS） | 數據分析與流程外包 | 規模本專案未建立；P/S 2.87 倍 | [本專案：peer_ps_20261218_teleperformance.json] |
-| Teleperformance 自身 | — | P/S 0.35 倍 | [本專案：peer_ps_20261218_teleperformance.json] |
+| Concentrix（CNXC） | 客服中心與客戶體驗外包 | 規模本專案未建立；P/S 0.18 倍 | [本專案：peer_ps_20261225_teleperformance.json] |
+| TTEC（TTEC） | 客服中心外包 | 規模本專案未建立；P/S 0.09 倍 | [本專案：peer_ps_20261225_teleperformance.json] |
+| Genpact（G） | 數位營運與後台流程外包 | 規模本專案未建立；P/S 1.36 倍 | [本專案：peer_ps_20261225_teleperformance.json] |
+| ExlService（EXLS） | 數據分析與流程外包 | 規模本專案未建立；P/S 2.93 倍 | [本專案：peer_ps_20261225_teleperformance.json] |
+| Teleperformance 自身 | — | P/S 0.37 倍 | [本專案：peer_ps_20261225_teleperformance.json] |
 
-- 地圖上同次產業另有 Firstsource、Transcosmos [本專案：map/dist/data.json BPO]；市占本專案未建立。
+- 同業另有 Concentrix、Firstsource、Transcosmos 等；市占本專案未建立。
 - 同業 P/S 分成兩群：純客服中心（CNXC、TTEC）遠低於數位營運與分析（G、EXLS），市場對「被 AI 直接替代」的業務給了更低的倍數 [本專案：teleperformance/README.md 同業選擇]。
 - 另一股競爭力量是客戶自己導入 AI 客服代理，或由 AI 平台商直接承接，跳過外包商 [本專案：research_teleperformance.md (8)]。
 
@@ -93,15 +93,15 @@ FY2025 合併營收 10,209 百萬歐元 [本專案：research_teleperformance.md
 - 2026-07-30｜2026 上半年業績：營收 4,883 百萬歐元（同口徑 −1.7%）、經常性 EBITA 率 13.6%、淨自由現金流 243 百萬歐元｜營收轉負但利益率守住 [本專案：research_teleperformance.md (3)、(6)]
 
 ## 需要觀察的事項
-- 經常性 EBITA 率｜模型最承重的假設是被替代工時的成本能一起消失（成本彈性基準 0.85，區間 0.65–1.0；2026 年利益率持平含效率計畫節省，與 0.67–0.95 都相容）；跌破 13% 代表成本留在公司，模型需重估 [本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22]｜2027-02-25 年度業績
+- 經常性 EBITA 率｜模型最承重的假設是被替代工時的成本能一起消失（成本彈性基準 0.85，區間 0.65–1.0；2026 年利益率持平含效率計畫節省，與 0.67–0.95 都相容）；跌破 13% 代表成本留在公司，模型需重估 [本專案：teleperformance/README.md 合理性關卡；20261224_Teleperformance個股模型_v0.2.xlsx In 頁 cs、README!A22]｜2027-02-25 年度業績
 - Core 扣除信任與安全的同口徑成長｜轉負代表 AI 侵蝕擴散到一般客服量；2026 第三季 +2.9% [本專案：README!A22]｜同上
 - 2027 指引與 2028 目標｜同口徑是否回正、2028 目標（同口徑 +4%～+6%、EBITA 率約 15.5%）下修幅度 [本專案：research_teleperformance.md (4)]｜2027 上半年
 - Specialized 口譯量｜機器口譯替代 LanguageLine 的速度，前九月同口徑 −3.6% [本專案：research_teleperformance.md；facts_teleperformance.csv]｜每季營收公告
-- AI 淨效果情境｜基準情境 FY2032 淨效果 −2.0 十億歐元（新服務 +0.6、定價侵蝕 −2.5、推論成本 −0.07）；樂觀／保守為 −0.1／−5.7 [本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10]｜每半年更新
+- AI 淨效果情境｜基準情境 FY2032 淨效果 −2.0 十億歐元（新服務 +0.6、定價侵蝕 −2.5、推論成本 −0.07）；樂觀／保守為 −0.1／−5.7 [本專案：20261224_Teleperformance個股模型_v0.2.xlsx README!A3、A10]｜每半年更新
 - 槓桿｜淨債務含租賃約 40 億歐元，高於股權市值 [本專案：research_teleperformance.md (6)]｜2026 年度業績
 
 ## 來源
-1. 本專案：`software_ai/teleperformance/data/research_teleperformance.md`；`software_ai/teleperformance/data/facts_teleperformance.csv`；`software_ai/teleperformance/README.md`；`software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx`（README）；`software_ai/data/relmult_hist/out/peer_ps_20261218_teleperformance.json`；`software_ai/map/dist/data.json`
+1. 本專案：`software_ai/teleperformance/data/research_teleperformance.md`；`software_ai/teleperformance/data/facts_teleperformance.csv`；`software_ai/teleperformance/README.md`；`software_ai/teleperformance/dist/20261224_Teleperformance個股模型_v0.2.xlsx`（README）；`software_ai/data/relmult_hist/out/peer_ps_20261225_teleperformance.json`；`software_ai/map/dist/data.json`
 2. [Teleperformance Replaces CEOs With McKinsey AI Consultant（Bloomberg Law）](https://news.bloomberglaw.com/artificial-intelligence/teleperformance-replaces-ceos-with-mckinsey-ai-consultant-2)（2026-02-27）
 3. [TP : Teleperformance charge Jorge Amar de relancer le groupe grâce à l'IA（ABC Bourse）](https://www.abcbourse.com/marches/tp-teleperformance-charge-jorge-amar-de-relancer-le-groupe-grace-a-l-ia_690374)（2026-02）
 4. [TP Combined Shareholders Meeting of May 21 2026（Business Wire）](https://www.businesswire.com/news/home/20260521438821/en/TP-Combined-Shareholders-Meeting-of-May-21-2026)（2026-05-21）

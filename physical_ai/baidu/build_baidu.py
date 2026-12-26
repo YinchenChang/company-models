@@ -1,10 +1,10 @@
-# 百度 Baidu（BIDU，Nasdaq ADS；港股 9888.HK）個股模型 v0.2 — AI實體應用 Project（線 1 Robotaxi；大型集團分部估值）
+# 百度 Baidu（BIDU，Nasdaq ADS；港股 9888.HK）個股模型 v0.3 — AI實體應用 Project（線 1 Robotaxi；大型集團分部估值）
 # 用法：python3 physical_ai/baidu/build_baidu.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/baidu/build_baidu.py --raw OUT  → 只寫一本（讀環境變數 BAIDU_OVERRIDE 的 JSON 覆寫 In 頁基準值）
 # 會計年度＝曆年（12 月決算，US GAAP，報表幣別人民幣）。金額：百萬人民幣（RMB m）；股數：百萬股（普通股；1 ADS＝8 股）；目標價：美元／ADS。
 # 結構：README、In、Hist、Q、PL（三情境：Apollo Go 命題模組 → 百度通用業務三條子列 → 兩個官方分部 → 標準損益 → 現金流）、DCF（Apollo Go 分部 DCF）、
 #       Val（分部加總：本業倍數＋愛奇藝倍數＋Apollo Go DCF＋長期投資＋淨現金 − 少數股東權益 − 控股折價）、Recon、Sens、對帳、Risk、Sources。
-# 線層級變數一律讀線 1a 最新版 physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx（「下游取數」頁；車價、壽命里程、付費占比讀「成本輸入」頁，對帳頁註明）。
+# 線層級變數一律讀線 1a 最新版 physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx（「下游取數」頁；車價、壽命里程、付費占比讀「成本輸入」頁，對帳頁註明）。
 import sys, os, json, subprocess, shutil, hashlib, tempfile
 import openpyxl
 from openpyxl.styles import Font, PatternFill
@@ -12,10 +12,10 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261224"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_百度個股模型_{VER}.xlsx"
-LINE_REL = "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx"
+LINE_REL = "physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx"
 LINE = os.path.join(ROOT, LINE_REL)
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -718,7 +718,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"百度 Baidu（BIDU；港股 9888.HK）個股模型 {VER}｜build_id {bid}"
     RD["A2"] = '="資料截止日 2026-12-24（Q3 財報 2026-11-16、首次股利公告 2026-12-10）；成品日 2026-12-24；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"0.00")&" 美元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
-    RD["A3"] = "命題：百度的目標價有六成來自淨現金，未上市的昆崙芯與長期投資再占約四分之一，本業只占約四分之一。本業的線上行銷仍在下滑、第三季利益率只有 2.7%，AI 雲還補不上。所以買進的理由是「股價接近淨現金，市場幾乎沒有給本業價值」，不是本業成長；少了昆崙芯，或利益率停在第三季，就是中立。Apollo Go（Robotaxi）營收占比不到 1%，到 2030 年代才可能轉正，對每股價值影響小"
+    RD["A3"] = "命題：百度的股權價值（情境 B）約三分之二來自淨現金，未上市的昆崙芯與長期投資合計約三成，本業約四分之一，另有控股折價等減項。本業的線上行銷仍在下滑、第三季利益率只有 2.7%，AI 雲還補不上。所以買進的理由是「股價接近淨現金，市場幾乎沒有給本業價值」，不是本業成長；少了昆崙芯，或利益率停在第三季，就是中立。Apollo Go（Robotaxi）營收占比不到 1%，三個情境到 FY2035 都還沒有轉正，對每股價值影響小"
     RD["A4"] = (f'="在本業 EV／EBIT "&TEXT(mult_B,"0.0")&" 倍（情境 B）、通用業務利益率 "&TEXT(gbm_run,"0.0%")&"、昆崙芯 100% 價值 "&TEXT(kl_v_B/1000,"0")&" 十億元、Apollo Go 照線 1a 中國基準的假設下：加權目標價 "&TEXT(Val!B{r_tp},"0.00")&" 美元（實體 AI 分部 "&TEXT(Val!B{r_dcft},"0.00")&"、其餘 "&TEXT(Val!B{r_cmpt},"0.00")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 FCFF 扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級，美元）"&Val!B{r_bnd}&"。上檔歸因：實體 AI 分部 "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、本業與其他 "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")'
     RD["A6"] = (f'="實體 AI 占比：Apollo Go 占營收 FY2026 "&TEXT(Val!B{r_aprev},"0.00%")&"、FY2030 "&TEXT(Val!B{r_aprev30},"0.00%")&"；占股權價值（情境 B）"&TEXT(Val!B{r_apval},"0.0%")&"；本業占 "&TEXT(Val!B{r_coreval},"0.0%")&"、淨現金占 "&TEXT(Val!B{r_ncval},"0.0%")&"；Apollo Go 從情境 C 到 A 使每 ADS 變動 "&TEXT(Val!B{r_apsw},"0.00")&" 美元"')
@@ -947,6 +947,7 @@ Nasdaq ADS（1 ADS＝8 股 A 類普通股，美元報價）；港交所 9888.HK�
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
+- v0.3（2026-12-26）：線 1a 改讀 v0.3（中國遠端人車比與每英里價格依小馬資料推估，二手轉述）。加權目標價 84.30 → 84.00 美元、上檔 +32.9% → +32.5%（同為 2026-12-24 收盤），評等買進不變。
 - v0.2（2026-12-24）：第四季與 FY2027 起的通用業務利益率改用最近一季與最近兩季實績（9.5% → 6.0%）；本業倍數改用本庫四家同業中位數（7.0 → 4.7 倍），乘的年度由 FY2027 改為 FY2028；補入昆崙芯持股；加整體 DCF 核對。現價 {f2(inv('px'))}（{inv('px_date'):%Y-%m-%d} 收盤）、加權目標價 {f2(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}；前版（v0.1）同一收盤是 86.99 美元、+38.4%、買進。
 - v0.1（2026-12-07）：初版；以 2026-11-20 收盤 61.90 美元建模。
 """

@@ -6,10 +6,12 @@ import glob, json, os, re, shutil, subprocess, tempfile
 import openpyxl
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from profiles_md import load_all
+import judge
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))   # 公司檔案解析程式三張地圖共用同一份（唯讀引用，不複製）
+from profiles_md import load_all, public_text  # noqa: E402
 CSS = os.path.join(ROOT, "markets", "invest_map", "template.html")   # 版面樣式沿用 AI 算力地圖（同一套 CSS 變數與元件）
 BUILT = "2026-12-26"
 CLOSE_DATE = "2026-12-25"
@@ -66,6 +68,18 @@ def model_files():
     return M
 
 
+def pub(o, key=None):
+    """出處欄的檔案路徑換成讀者看得懂的名稱；站內連結與檔名欄（models）不動。"""
+    if isinstance(o, dict):
+        return {k: pub(v, k) for k, v in o.items()}
+    if isinstance(o, list):
+        return [pub(x, key) for x in o]
+    if not isinstance(o, str):
+        return o
+    o = re.sub(r"(https?://[^\s；）]+)；(?:physical_ai|markets|tools)/[^；）]*", r"\1", o)      # 網址後面接的內部資料檔路徑不公開
+    return re.sub(r"；每週換價 [^，；）]*", "；每週換價", public_text(o))
+
+
 def recalc(path):
     tmp = tempfile.mkdtemp()
     subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", tmp, path], check=True, capture_output=True)
@@ -91,9 +105,10 @@ def main():
     lines = {}
     for r in table(wb["線"]):
         L = lines.setdefault(r["線"], dict(code=r["線"], name=r["線名"], q=r["關鍵問題"], metrics=[]))
-        L["metrics"].append(dict(lab=r["指標"], lo=r["低"], base=r["基準"], hi=r["高"], unit=r["單位"], fmt=r["格式"], src=r["出處"]))
-    segs = [dict(code=r["代碼"], layer=r["層級"], name=r["次產業"], q=r["關鍵問題"], share=r["占比（文字）"], irr=r["不可替代性（1–3）"],
-                 vc=r["價值鏈分量分"], basis=r["依據與標記"], line=r["所屬線"]) for r in table(wb["次產業"])]
+        L["metrics"].append(dict(lab=r["指標"], lo=r["低"], base=r["基準"], hi=r["高"], unit=r["單位"] or "", fmt=r["格式"], src=r["出處"], dirn=r["低高怎麼讀"] or "", note=r["補充"] or ""))
+    sg = table(wb["次產業"])
+    segs = [dict(code=r["代碼"], layer=r["層級"], name=r["次產業"], q=r["關鍵問題"], bom=r["人形 BOM 占比"], bom_src=r["占比出處"], share=r["占比說明"] or "", irr=r["不可替代性（1–3）"],
+                 vc=r["價值鏈分量分"], basis=r["依據與標記"], line=r["所屬線"]) for r in sg]
     vals = {}
     for r in table(wb["估值"]):
         tw = r["台股不公開目標價"] == "是"
@@ -101,9 +116,16 @@ def main():
                               close=r["收盤"], close_date=str(r["收盤日"])[:10], close_src=r["收盤出處"], up=r["上檔空間"],
                               vtier=r["估值評等"], gate=r["收支關卡（情境 B 合計）"], gate_src=r["收支出處"], tier=r["最終分級"],
                               mpx=r["模型現價"], mpd=r["模型現價日"], mfile=r["模型檔"], tw=tw,
-                              up_src=f"資料活頁簿 {os.path.basename(book)}｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：{r['目標價出處']}）")
-    segv = {r["代號"]: dict(lo=r["低（情境 C）"], base=r["基準（加權）"], hi=r["高（情境 A）"], unit=r["單位"], note=r["說明"],
-                           src=f"{r['出處低']}；{r['出處基準']}；{r['出處高']}", mfile=r["模型檔"]) for r in table(wb["分部"])}
+                              dcf_up=r["DCF 上檔"], cmp_up=r["同業法上檔"], dcf_w=r["DCF 權重"], dcf_tier=r["DCF 評等"], cmp_tier=r["同業法評等"], msrc=r["兩法出處"],
+                              susp=r["暫停原因"], susp_date=str(r["暫停日期"] or "")[:10], conf=r["把握"], conf_tier=r["檢查時評等"], conf_why=r["把握原因"], conf_date=str(r["檢查日期"] or "")[:10],
+                              up_src=f"資料活頁簿 {ver}｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：{r['目標價出處']}）")
+        v = vals[r["代號"]]
+        v["mflag"] = judge.method_flag(v); v["near"] = r["最終分級"] != "暫停評等" and judge.near_line(v["up"])
+        v["conf_moved"] = bool(v["conf"]) and v["conf_tier"] != v["tier"]      # 檢查之後換價，評等已經不同：當時的原因句不再適用，不顯示
+        if v["conf_moved"]:
+            v["conf_why"] = ""
+    segv = {r["代號"]: dict(lo=r["低（情境 C）"], mid=r["中間情境（B）"], wacc=r["折現率"], kind=r["價值口徑"], base=r["三情境加權"], hi=r["高（情境 A）"], unit=r["單位"], note=r["說明"],
+                           src=f"{r['出處低']}；{r['出處基準']}；{r['出處高']}；{r['出處中間']}", mfile=r["模型檔"]) for r in table(wb["分部"])}
     pos = []
     for r in table(wb["個股地位"]):
         tk = r["代號"]; k = ALIAS.get(tk, tk)
@@ -134,10 +156,32 @@ def main():
         if key in seen:
             continue
         seen.add(key); tiers[p["tier"]] = tiers.get(p["tier"], 0) + 1
-    data = dict(meta=dict(version=ver, book=os.path.basename(book), built=BUILT, close_date=CLOSE_DATE,
-                          price_note=f"上市公司用各代號最近一個交易日收盤（最新 {CLOSE_DATE}；Yahoo Finance 日線，data/prices.csv，每週換價）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。",
+    TH, MK, HC = table(wb["門檻"]), table(wb["市場2030"]), table(wb["人形試算"])
+    HC = [dict(key=r["key"], name=r["情形"], prod=r["2026 年相對生產力"], wage=r["時薪（美元）"], year=r["達到門檻年份"], vals={int(k): v for k, v in r.items() if str(k).isdigit()}) for r in HC]
+    for t in TH:
+        t["line"] = str(t["line"])
+    allm = [m for l in lines.values() for m in l["metrics"]]
+
+    def ln(frag):
+        hit = [m for m in allm if frag in m["lab"]]
+        if len(hit) != 1:
+            raise SystemExit(f"導讀要用的指標「{frag}」找到 {len(hit)} 項")
+        return hit[0]
+    extra = {r["代號"]: r for r in table(wb["補充數字"])}
+    lead, concl = judge.texts(TH, MK, HC, ln, int(BUILT[:4]), extra)
+    for k, t in concl.items():
+        lines[k]["concl"] = t
+    lead.append(judge.rating_lead(vals))
+    best = {}
+    for p in sorted(pos, key=lambda p: -p["score"]):
+        if p["val_key"]:
+            best.setdefault(p["val_key"], re.sub(r"（.*$", "", p["name"]))
+    prm = {r["名稱"]: r["值"] for r in table(wb["參數"])}
+    data = dict(extra=extra, lead=lead, invest_lead=judge.invest_texts(vals, best), thresholds=TH, market=MK, hum_rough=judge.hum_rough(ln), hum_cases=HC, params=prm, meta=dict(version=ver, book=f"實體 AI 地圖資料活頁簿 {ver}", built=BUILT, close_date=CLOSE_DATE,
+                          price_note=f"上市公司用各代號最近一個交易日收盤（最新 {CLOSE_DATE}；Yahoo Finance 日線，每週換價）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。", near=judge.NEAR,
                           tiers=tiers, n_pos=len(pos), n_cross=sum(p["cross"] for p in pos), n_prof=len(profiles), n_prof_need=len(need)),
                 lines=list(lines.values()), models=model_files(), groups=groups, pkey=PKEY, profiles=profiles, segments=segs, positions=pos, valuation=vals, segvals=segv, watch=watch)
+    data = {k: v if k in ("models", "profiles", "pkey") else pub(v) for k, v in data.items()}
     js = json.dumps(data, ensure_ascii=False, default=str)
     json.dump(data, open(os.path.join(HERE, "dist", "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     raw = open(CSS, encoding="utf-8").read()

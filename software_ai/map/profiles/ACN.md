@@ -7,7 +7,7 @@ hq: 愛爾蘭都柏林（主要執行辦公室；愛爾蘭註冊）[外部・未
 founded: 1989（前身 Andersen Consulting；2001 年改名上市）[外部・未經本專案檢核]
 employees: 約 814,000（FY2026 期末）[本專案：research_accenture.md (4)]
 fiscal_year_end: 8 月底
-asof: 2026-11-23
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -39,11 +39,11 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 - 公司不揭露計費工時、時薪、價量拆分 [本專案：research_accenture.md (4) 揭露邊界]。
 
 ## 市場定位與產業位置
-- 在地圖「IT 服務、顧問與外包」次產業中，22 家覆蓋公司裡地位分數最高（86）[本專案：map/dist/data.json ITS]。
-- 該次產業屬按人力計價（原型 L）；AI 對它的方向在地圖上標為「侵蝕」[本專案：map/dist/data.json ITS]。
+- 在本圖歸在「IT 服務、顧問與外包」次產業，是全球規模最大的 IT 服務公司之一 [本專案：產業地位資料]。
+- 收入按人力投入或專案計價；AI 省下的工時有一部分要降價還給客戶，也會帶來新的導入專案 [判斷]。
 - 黏性來自長期託管合約與規模：Managed Services 約占營收一半；FY2026 年底剩餘履約義務約 US$37B（FY2025 約 US$34B）[本專案：facts_accenture.csv RPO；Managed Services 占營收]。
 - 定價權偏弱：FY2026 全年定價「大致穩定」，第四季許多領域價格較低；固定價格合約 FY2025 占比超過 60% 且上升（口述）[本專案：research_accenture.md (4)]。
-- 客戶集中度：10-K 只說少數客戶在部分市場或產業占比大，未給最大客戶比例（見「主要客戶」）。上游依賴：軟體與雲端夥伴、模型商（推論成本只占營收約 0.06%，模型推估）[本專案：20261117_Accenture個股模型_v0.2.3.xlsx README!A8]。
+- 客戶集中度：10-K 只說少數客戶在部分市場或產業占比大，未給最大客戶比例（見「主要客戶」）。上游依賴：軟體與雲端夥伴、模型商（推論成本只占營收約 0.06%，模型推估）[本專案：20261224_Accenture個股模型_v0.5.xlsx README!A8]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -64,12 +64,12 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Cognizant（CTSH） | 美國 IT 服務、顧問 | 規模本專案未建立；P/S 1.38 倍 | [本專案：peer_ps_20261113.json，2026-10-27 逾期] |
-| Infosys（INFY） | 印度 IT 服務與外包 | 規模本專案未建立；P/S 2.47 倍 | [本專案：peer_ps_20261113.json，2026-10-26 逾期] |
-| CGI（GIB） | 顧問與系統整合 | 規模本專案未建立；P/S 1.45 倍 | [本專案：peer_ps_20261113.json，2026-10-23 逾期] |
-| Accenture 自身 | — | P/S 2.0 倍 | [本專案：peer_ps_20261113.json] |
+| Cognizant（CTSH） | 美國 IT 服務、顧問 | 規模本專案未建立；P/S 1.24 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_accenture.json] |
+| Infosys（INFY） | 印度 IT 服務與外包 | 規模本專案未建立；P/S 2.37 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_accenture.json] |
+| CGI（GIB） | 顧問與系統整合 | 規模本專案未建立；P/S 1.50 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_accenture.json] |
+| Accenture 自身 | — | P/S 1.78 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_accenture.json] |
 
-- 地圖上同次產業另有 TCS、Capgemini、IBM 顧問、富士通、NTT Data 等 [本專案：map/dist/data.json ITS]；市占本專案未建立。
+- 同業另有 TCS、Capgemini、IBM 顧問、富士通、NTT Data 等；市占本專案未建立 [判斷]。
 - 印度廠商自稱每年有 2–3% 的 AI 通縮，是同業共同面對的定價壓力 [本專案：map/dist/data.json ITS basis]。
 - 另一股競爭力量是客戶與軟體廠自己用 AI 完成導入，讓人力時數需求下降；10-K 風險因子也承認 AI 已取代部分任務 [本專案：research_accenture.md (5)]。
 
@@ -107,15 +107,15 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 - 2026-08-25／27｜宣布收購荷蘭 SAP 夥伴 McCoy（380 人以上；公告稱 2026-09-30 完成）與東京的 Comware（180 人以上），併入面向中型企業的 Accenture Edge [外部新聞：Accenture Newsroom；Staffing Industry Analysts]
 
 ## 需要觀察的事項
-- 每員工營收與員工數｜模型命題的可證偽指標：每員工營收年增明顯高於歷史約 2%、或員工數下降而營收持平，代表 AI 淨效果偏離基準；FY2026 為 US$91.1k（+1.9%）、員工 +4.5% [本專案：20261117_Accenture個股模型_v0.2.3.xlsx README!A4；research_accenture.md (4)]｜FY2027 Q1 財報（2026-12，日期未確認）
-- 新訂單與簽約比（book-to-bill）｜跌破 1.0 是模型的失效條件；FY2026 新訂單 US$84.5B，約 1.1 倍 [本專案：README!A22；research_accenture.md (8)]｜同上
-- 定價｜第四季「許多領域價格較低」若持續，代表價格保留率（模型假設值）偏悲觀；公司不揭露價量拆分 [本專案：research_accenture.md (4)]｜同上
-- AI 淨效果情境｜基準情境 FY2032 淨效果 −US$2.9B（新專案 +7.5、定價侵蝕 −10.3、推論成本 −0.05）；樂觀／保守為 +5.6／−17.5 [本專案：20261117_Accenture個股模型_v0.2.3.xlsx README!A3、A10]｜每季更新研究包
+- 每員工營收與員工數｜模型命題的可證偽指標：每員工營收年增明顯高於歷史約 2%、或員工數下降而營收持平，代表 AI 淨效果偏離基準；FY2026 為 US$91.1k（+1.9%）、員工 +4.5%；FY2027 Q1 員工 815 千人、季增約 1 千人 [本專案：20261224_Accenture個股模型_v0.5.xlsx README!A4、A22；research_accenture.md (4)]｜FY2027 Q2 財報
+- 新訂單與簽約比（book-to-bill）｜跌破 1.0 是模型的失效條件；FY2026 新訂單 US$84.5B，約 1.1 倍；FY2027 Q1 亦為 1.1 倍 [本專案：20261224_Accenture個股模型_v0.5.xlsx README!A22；research_accenture.md (8)]｜同上
+- 定價｜FY2026 第四季稱「許多領域價格較低」，FY2027 Q1 10-Q 稱定價相對穩定；若價格再走低，代表模型的價格保留率（假設值）偏樂觀；公司不揭露價量拆分 [本專案：20261224_Accenture個股模型_v0.5.xlsx README!A22；research_accenture.md (4)]｜同上
+- AI 淨效果情境｜基準情境 FY2032 淨效果 −US$2.8B（新專案 +7.4、定價侵蝕 −10.1、推論成本 −0.05）；樂觀／保守為 +5.5／−17.1 [本專案：20261224_Accenture個股模型_v0.5.xlsx README!A3、A10]｜每季更新研究包
 - 併購依賴與槓桿｜FY2027 指引的當地幣成長中併購約貢獻 2.5 個百分點，債務已倍增 [本專案：research_accenture.md (8)]｜FY2027 各季 10-Q
-- 毛利率｜推論成本占比小，毛利率受人力成本與定價影響較大 [本專案：README!A8]｜FY2027 Q1
+- 毛利率｜推論成本占比小，毛利率受人力成本與定價影響較大 [本專案：README!A8]｜FY2027 Q2
 
 ## 來源
-1. 本專案：`software_ai/accenture/data/research_accenture.md`；`software_ai/accenture/data/facts_accenture.csv`；`software_ai/accenture/README.md`；`software_ai/accenture/dist/20261117_Accenture個股模型_v0.2.3.xlsx`（README）；`software_ai/accenture/data/peer_ps_20261113.json`；`software_ai/map/dist/data.json`
+1. 本專案：`software_ai/accenture/data/research_accenture.md`；`software_ai/accenture/data/facts_accenture.csv`；`software_ai/accenture/README.md`；`software_ai/accenture/dist/20261224_Accenture個股模型_v0.5.xlsx`（README）；`software_ai/data/relmult_hist/out/peer_ps_20261225_accenture.json`；`software_ai/map/dist/data.json`
 2. [Accenture 10-K FY2026（SEC）](https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm)（2026-10-16）
 3. [Accenture Reports Fourth Quarter and Full Year Fiscal 2026 Results](https://finviz.com/news/397511/accenture-reports-fourth-quarter-and-full-year-fiscal-2026-results)（2026-10-01）
 4. [Accenture's Q4 results indicate enterprise AI broadening（Constellation Research）](https://www.constellationr.com/insights/news/accentures-q4-results-indicate-enterprise-ai-broadening)（2026-10）

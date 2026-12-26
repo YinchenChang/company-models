@@ -202,6 +202,21 @@ def semis_v2(b):
     return out
 
 
+UNIT_RE = re.compile(r"^(US\$|NT\$|\$|¥|RMB ?|€|₩|CHF ?|SEK ?)(B|M|億|兆)$")
+
+
+def row_unit(ws, row, upto):
+    """金額列的幣別單位：先看同列數值左邊的單位欄，再看頁首標題（「十億美元」「兆韓元」）；找不到回傳空字串（呼叫端不得臆造）。"""
+    for c in ws[row][:upto - 1]:
+        if isinstance(c.value, str) and UNIT_RE.match(c.value.strip()):
+            return c.value.strip()
+    t = " ".join(str(ws.cell(r, 1).value or "") for r in (1, 2))
+    for k, u in (("十億美元", "US$B"), ("US$B", "US$B"), ("兆韓元", "₩兆"), ("十億台幣", "NT$B"), ("十億新台幣", "NT$B")):
+        if k in t:
+            return u
+    return ""
+
+
 def cash_rows(b, sheet, label_pats, hdr_row=None):
     """收支關卡：回傳 {basis, label, values:[(年,值,儲存格)], file, sheet}；依序找第一個存在的列標籤。"""
     ws = b.wb[sheet]
@@ -218,7 +233,7 @@ def cash_rows(b, sheet, label_pats, hdr_row=None):
                             and "2025" not in str(yr) and "H20" not in str(yr) \
                             and not re.search(r"v\d|對照", str(yr)):  # 只取模型期間（2026 起）的年度欄，不含舊版對照欄
                         vals.append((str(yr), c.value, f"{sheet}!{c.coordinate}"))
-                return {"label": v, "values": vals, "file": b.rel}
+                return {"label": v, "values": vals, "file": b.rel, "unit": row_unit(ws, r, row[-1].column)}
     raise KeyError(f"{b.rel} {sheet} 找不到 {label_pats}")
 
 
@@ -235,7 +250,7 @@ def net_income_rows(b):
         if str(row[0].value or "").startswith(("情境／項目", "項目")):
             hdr = {c.column: str(c.value) for c in row if c.value is not None}
             break
-    vals, seen = [], set()
+    vals, seen, unit = [], set(), ""
     in_std = False                                  # 2026-11-15：「標準損益表」區塊（版面 v1.3 D 節；歷史三年實績＋E 年度）自有表頭，
     for row in ws.iter_rows():                      # 不得套第一個表頭（會把 FY2025A、FY2026A 實績當模型年）→ 整段略過，到下一個「情境」區塊為止
         v = row[0].value
@@ -248,6 +263,7 @@ def net_income_rows(b):
             else:
                 continue
         if isinstance(v, str) and v.strip() in NI_LABELS:
+            unit = unit or row_unit(ws, row[0].row, row[-1].column)
             for c in row[1:]:
                 h = hdr.get(c.column, "")
                 if not isinstance(c.value, (int, float)) or not h or re.search(r"\dA$|A（|實績|說明|單位", h):
@@ -257,7 +273,7 @@ def net_income_rows(b):
                     continue
                 seen.add(key)
                 vals.append((h, c.value, f"PL!{c.coordinate}"))
-    return {"label": "PL 頁各情境模型年度淨利（不含實績）", "values": vals, "file": b.rel}
+    return {"label": "PL 頁各情境模型年度淨利（不含實績）", "values": vals, "file": b.rel, "unit": unit}
 
 
 def gap_plus_returns(b):
@@ -349,7 +365,7 @@ def main():
                     sheet_g = ws.title
                     # 關卡依基準情境 B 的五年合計（Andy 10-25：模型期間現金收支合計 < 0 即入不敷出）；A、C 寫進列名供對照
                     (ca, va), (cb, vb), (cc, vc) = nums
-                    out[tk]["cash"] = {"basis": "現金流", "file": b.rel,
+                    out[tk]["cash"] = {"basis": "現金流", "file": b.rel, "unit": row_unit(ws, row[0].row, row[-1].column) or "US$B",
                                        "label": ("自由現金流扣股利五年合計" if "扣股利" in row[0].value else "自由現金流五年合計（收支關卡口徑）") + f"（基準情境 B；A {va:,.1f}、C {vc:,.1f}）",
                                        "values": [("情境 B 五年合計", vb, f"{sheet_g}!{cb}")]}
                     break
@@ -397,7 +413,7 @@ def main():
     bm = Book(dist_xlsx("minimax"))
     f06 = cash_rows(bm, "Funding", [r"^F06$"])
     f07 = {y: (v, c) for y, v, c in cash_rows(bm, "Funding", [r"^F07$"])["values"]}
-    out["00100"]["cash"] = {"basis": "現金流", "file": bm.rel,
+    out["00100"]["cash"] = {"basis": "現金流", "file": bm.rel, "unit": f06["unit"],
                             "label": "F06 營運燒錢（經調整淨利）＋F07 算力預付與自建資本支出",
                             "values": [(y, v + f07.get(y, (0, ""))[0], c + ("＋" + f07[y][1].split("!")[1] if y in f07 else ""))
                                        for y, v, c in f06["values"]]}
@@ -439,6 +455,8 @@ def main():
     pq["cap_fleet_handoff"] = b.num("PxQ", [(0, r"^X46$")], 3)           # 敏感度：交接檔世代組合（4.1 節）
     pq["cap_gb300"] = b.num("PxQ", [(0, r"^X07$")], 1)                   # 敏感度：VR200 產能只等於 GB300
     pq["derate_gb300"] = b.num("PxQ", [(0, r"^X07$")], 4)
+    pq["hold_fleet"] = b.num("PxQ", [(0, r"^X19$")], 3)                  # 機隊每 GW 年持有成本（世代加權）
+    pq["ratio_fleet"] = b.num("PxQ", [(0, r"^X29$")], 3)                 # 機隊口徑：年營收 ÷ 年算力成本（口徑一基準）
     out["OpenAI"]["pxq"] = pq
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     # v0.6.57（2026-11-21）：股票分割換算。模型每股金額仍為分割前口徑、而地圖收盤已是分割後價格時，

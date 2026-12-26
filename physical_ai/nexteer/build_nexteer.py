@@ -1,4 +1,4 @@
-# 耐世特 Nexteer（1316.HK）個股模型 v0.2 — AI實體應用 Project（線 2 智慧車：線控轉向 SBW）
+# 耐世特 Nexteer（1316.HK）個股模型 v0.3 — AI實體應用 Project（線 2 智慧車：線控轉向 SBW）
 # 用法：python3 physical_ai/nexteer/build_nexteer.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json
 #       python3 physical_ai/nexteer/build_nexteer.py --raw OUT  → 只寫一本（讀環境變數 NEX_OVERRIDE 的 JSON 覆寫 In 頁基準值），供重算
 # 會計年度＝曆年（12 月決算，IFRS）。報表美元：金額 US$M（百萬美元）；股數百萬股；EPS 美元；股價、目標價港元（HK$，以 HKD=X 換算）。
@@ -12,14 +12,14 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261224"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_耐世特個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
 SC = ("A", "B", "C"); SCN = {"A": "樂觀", "B": "基準", "C": "保守"}
 YRS = list(range(2023, 2033)); COL = {y: "CDEFGHIJKL"[i] for i, y in enumerate(YRS)}   # PL：C＝FY2023 … L＝FY2032
-LINE_REL = "physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx"
+LINE_REL = "physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx"
 LINE = os.path.join(ROOT, LINE_REL)
 CSV = "physical_ai/data/closes2_20261109_20261120.csv"
 
@@ -72,13 +72,13 @@ for s, col in (("A", "E"), ("B", "D"), ("C", "C")):
             f"{lref(MKT, y, col)}（線 2 智慧車；滲透率 × 每套價值 × 國內零售）",
             ("敏感度低／高＝線模型低／高值（" + lref(MKT, y, 'C') + "、" + lref(MKT, y, 'E') + "）") if lo_ is not None else "情境 A＝線模型高值、B＝基準、C＝低值；中間年以幾何內插（PL 頁）", LM)
 inp("fx_cny", "匯率 USD/CNY（預測期固定）", "RMB/US$", None, 6.6665, None, "Verified", YCL + "：CNY=X 2026-11-20 收盤 6.6665", "")
-inp("sbw26", "耐世特 2026 中國 SBW 有效份額（÷ 線模型 2026 市場）", "%", 0.01, 0.02, 0.06, "Assumed",
-    PR26 + "：2 個 SbW 專案量產（1H26 新增 1 個，首個 ASIL D 全線控）；累計 7 個專案、3 地區、8 家客戶（含 3 個開發中）", "SBW 營收公司未揭露；以 2% × 線模型 2026 市場約 1,098 百萬美元 ≈ 22 百萬美元。線模型 2026 市場 × 媒體所稱份額 35% ≈ 384 百萬美元，與公司 2 個量產專案的規模不符（見對帳頁）。高案 6%：蓋世汽車報導標題稱耐世特今年線控轉向出貨超過 5 萬套（只取得標題，內文未讀到；https://autonews.gasgoo.com/articles/news/nexteer-steer-by-wire-shipments-exceed-50000-units-this-year-emb-essentially-ready-for-mass-production-2123034828609605633），若全在中國約為線模型 2026 市場的 5.5%；基準可能偏低")
+inp("sbw26", "耐世特 2026 中國 SBW 有效份額（÷ 線模型 2026 市場）", "%", 0.10, 0.18, 0.30, "Derived",
+    PR26 + "：2 個 SbW 專案量產（1H26 新增 1 個，首個 ASIL D 全線控）；累計 7 個專案、3 地區、8 家客戶（含 3 個開發中）", "SBW 營收公司未揭露。線模型 v0.3 依上險數把 2026 市場由 73.2 億改為 12.1 億元；蓋世汽車報導標題稱耐世特今年線控轉向出貨超過 5 萬套（https://autonews.gasgoo.com/articles/news/nexteer-steer-by-wire-shipments-exceed-50000-units-this-year-emb-essentially-ready-for-mass-production-2123034828609605633），× 每套約 5,500 元約 41 百萬美元，扣海外約 10 百萬美元後，約為中國市場的 17–18%。舊值 2%（對舊市場，約 22 百萬美元）；媒體所稱份額 35% 為早期定點口徑")
 for s, v in (("A", 0.30), ("B", 0.15), ("C", 0.06)):
     inp(f"shr30_{s}", f"情境 {s}：耐世特中國 SBW 份額 FY2030（FY2027 起線性爬升，FY2031–32 持平）", "%", 0.08 if s == "B" else None, v, 0.25 if s == "B" else None, "Assumed",
-        "產業媒體稱耐世特中國 SBW 份額約 35%（線模型 輸入!I17 引 36氪／車云；Interested-party，口徑為早期定點）", "競爭者：博世華域、採埃孚、捷太格特、浙江世宝、拓普、伯特利（陸廠國產替代）；份額數據未取得")
+        "產業媒體稱耐世特中國 SBW 份額約 35%（36氪／車云；Interested-party，口徑為早期定點）", "競爭者：博世華域、採埃孚、捷太格特、浙江世宝、拓普、伯特利（陸廠國產替代）；份額數據未取得")
 inp("cann", "SBW 替代自家 EPS 的營收抵減率（÷ SBW 營收）", "%", 0.15, 0.30, 0.45, "Assumed",
-    "SBW 整套價值（線模型 2030 每套 5,249 元）高於 EPS；車型若原用耐世特 EPS，改用 SBW 後原 EPS 營收消失", "EPS 單價未取得；以 EPS 約為 SBW 價值的三到四成、且約一半 SBW 車型原為耐世特 EPS 估")
+    "SBW 整套價值（線模型 2030 每套約 3,600 元）高於 EPS；車型若原用耐世特 EPS，改用 SBW 後原 EPS 營收消失", "EPS 單價未取得；以 EPS 約為 SBW 價值的三到四成、且約一半 SBW 車型原為耐世特 EPS 估")
 inp("os26", "海外（北美＋EMEASA）SBW 營收 FY2026", "US$M", 5.0, 10.0, 20.0, "Assumed", PR26 + "：已量產 2 個專案（含北美 Cybertruck 類全線控）", "公司未揭露 SBW 營收")
 for s, v in (("A", 300.0), ("B", 120.0), ("C", 30.0)):
     inp(f"os30_{s}", f"情境 {s}：海外 SBW 營收 FY2030（FY2027 起線性）", "US$M", 50.0 if s == "B" else None, v, 250.0 if s == "B" else None, "Assumed",
@@ -86,7 +86,7 @@ for s, v in (("A", 300.0), ("B", 120.0), ("C", 30.0)):
 inp("os_na", "海外 SBW 中北美占比（其餘歸 EMEASA）", "%", 0.4, 0.6, 0.8, "Assumed", "北美為最大客戶（GM）所在；只改分部歸屬", "SBW 利益率與抵減率不分地區")
 inp("os_g", "海外 SBW 營收年增 FY2031–FY2032", "%/年", 0.05, 0.10, 0.20, "Assumed", "海外 L3 與線控法規晚於中國（線 2 框架）", "")
 inp("m_sbw", "SBW 調整後 EBITDA 率", "%", 0.08, 0.14, 0.20, "Assumed",
-    "類比：亞太分部 EBITDA 率 16.6%（2025；Hist 頁）；國產 SBW 每套由 2 萬元以上降到約 8,000 元（線模型 輸入!I32）", "新品初期折舊與工程費高；降價壓縮利潤")
+    "類比：亞太分部 EBITDA 率 16.6%（2025；Hist 頁）；國產 SBW 每套由 2 萬元以上降到約 8,000 元（新浪汽車 2026-10-05，未點名）；線模型 v0.3 用 5,500 元（4,000–8,000）", "新品初期折舊與工程費高；降價壓縮利潤")
 
 sec("C. 官方地區分部（傳統轉向與傳動軸；成長路徑）與分部調整後 EBITDA 率")
 for fam, lab, vals, rng, note in (
@@ -519,7 +519,7 @@ def build(path, ov=None, sens=None, rev=None):
           ("FY2026 EPS（美元）", f"=PL!F{PR['B']['eps']}", "=cons_eps26", "共識取整到美分"),
           ("1H26 營收（實績） vs 模型 FY2026 營收 × 一半", f"=PL!F{PR['B']['rev']}/2", "=h_rev_1h26", "季節性：2H 營收通常略高於 1H"),
           ("FY2026 中國 SBW 營收（模型） vs 線模型 2026 市場 × 媒體份額 35%（US$M）", f"=PL!F{PR['B']['sbwap']}", "=lmk26_B*0.35*100/fx_cny",
-           "差距約一個數量級：線模型 2026 滲透率 5% 與媒體份額 35% 不能同時對應耐世特 2 個量產專案的規模；本模型改用 sbw26（Assumed）"),
+           "線模型 v0.3 改用上險實績後，兩者差距由約 17 倍縮到約 2 倍；媒體 35% 是早期定點口徑，本模型用出貨推得的 sbw26（Derived）"),
           ("加權目標價 vs 賣方平均目標價（港元）", "=tp", "=cons_tp", "賣方 15 位平均（Interested-party）")]
     for i, (l, a, b_, n) in enumerate(rc, 3):
         RC.cell(i, 1, l); RC.cell(i, 2, a); RC.cell(i, 3, b_); RC.cell(i, 4, f"=B{i}-C{i}"); RC.cell(i, 5, n)
@@ -560,15 +560,15 @@ def build(path, ov=None, sens=None, rev=None):
     for nm, y, use, cons in ((MKT, 2026, "In lmk26_A／B／C（情境 A＝高、B＝基準、C＝低）→ PL 中國 SBW 市場列", "一致（直接讀值）"),
                              (MKT, 2030, "In lmk30_*；B 情境敏感度低／高＝線模型低／高", "一致"),
                              (MKT, 2032, "In lmk32_*", "一致"),
-                             ("中國線控轉向（SBW）滲透率", 2026, "說明用（市場已含）", "不一致疑點：5% 對應約 90 萬套，與耐世特 2 個量產專案、同業定點數不相稱；本模型不改線值，改以份額 sbw26 吸收"),
+                             ("中國線控轉向（SBW）滲透率", 2026, "說明用（市場已含）", "一致：線模型 v0.3 改為約 1.2%（約 22 萬套），與上險數及耐世特出貨 5 萬套以上相容"),
                              ("中國線控轉向（SBW）滲透率", 2030, "說明用（市場已含）", "一致"),
                              ("中國 SBW 每套價值", 2026, "說明用；cann 抵減率依據", "一致"),
                              ("中國 SBW 每套價值", 2030, "說明用；cann 抵減率依據", "一致"),
                              ("中國 L3 滲透率", 2030, "未進公式（L3 帶動冗餘轉向，已含在 SBW 滲透率）", "—")):
         d = ln(nm, y)
         recs.append((f"{nm} {y}", f"下游取數!C{d['row']}:E{d['row']}", d["lo"], d["b"], d["hi"], d["unit"], use, cons))
-    recs.append(("耐世特中國 SBW 份額約 35%", "輸入!I17（說明文字，引 36氪／車云）", None, 0.35, None, "%", "未進公式；本模型 FY2030 份額 15%（情境 B），FY2026 有效份額 2%",
-                 "不一致（自設）：媒體 35% 為早期定點口徑；以 35% 乘線模型 2026 市場得約 3.8 億美元，超過耐世特全部 SBW 量產規模的合理範圍"))
+    recs.append(("耐世特中國 SBW 份額約 35%", "說明文字（引 36氪／車云）", None, 0.35, None, "%", "未進公式；本模型 FY2030 份額 15%（情境 B），FY2026 有效份額 18%",
+                 "不一致（自設）：媒體 35% 為早期定點口徑；本模型 FY2026 用 18%（10–30%），由公司自述出貨 5 萬套以上推得"))
     recs.append(("海外 SBW（北美、EMEASA）", "線模型未建（只建中國）", None, None, None, "US$M", "In os26、os30_*（Assumed）", "線模型無對應值"))
     for i, row in enumerate(recs, 3):
         for j, v in enumerate(row): RE.cell(i, 1 + j, v)
@@ -680,7 +680,7 @@ def main():
     specs.append(("線模型中國 SBW 市場 2030、2032 取高值（情境 B）（高）", f"lmk30_B＝{hi30:.4g}、lmk32_B＝{hi32:.4g}", "lmk30_B,lmk32_B", {"lmk30_B": hi30, "lmk32_B": hi32}))
     for s in SC:
         specs.append((f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}", {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}))
-    specs.append(("SBW 全無（中國與海外 SBW 皆為 0）", "sbw26＝0、shr30_B＝0、os26＝0、os30_B＝0", "sbw26,shr30_B,os26,os30_B", {"sbw26": 0.0, "shr30_B": 0.0, "os26": 0.0, "os30_B": 0.0}))
+    specs.append(("SBW 全無（三個情境的中國與海外 SBW 皆為 0）", "sbw26、os26、shr30_A/B/C、os30_A/B/C 皆＝0", "sbw26,shr30_B,shr30_A,shr30_C,os26,os30_A,os30_B,os30_C", {k: 0.0 for k in ("sbw26", "shr30_A", "shr30_B", "shr30_C", "os26", "os30_A", "os30_B", "os30_C")}))
     _p = dict(mobis=8.928, denso=12.613, nsk=15.102, tuopu=29.306, jtekt=11.28, mando=39700 / 4500, sha=9.66 * 5.45 / 5.07, bwa=9.01, aptv=7.25)   # 2026-12-23 收盤口徑；只用於下面兩個案例
     _med = lambda ks: sorted(_p[k] for k in ks)[(len(ks) - 1) // 2]
     for lab, ks in (("同業只留原本 5 家（中位數＝電裝）", ("mobis", "denso", "nsk", "tuopu", "jtekt")), ("同業去掉拓普與 NSK（轉向、底盤 7 家）", ("mobis", "denso", "jtekt", "mando", "sha", "bwa", "aptv"))):
@@ -783,7 +783,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 
 {RD['A5'].value}
 
-**一句話：** 耐世特 FY2025 營收 {wb['Hist']['D3'].value/1000:,.2f} 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 {inv('pe_self'):.1f} 倍、EV／EBITDA 約 {g(f"B{VR['evx']}"):.1f} 倍、淨現金約占市值 {wb['DCF']['B10'].value/wb['DCF']['B4'].value*100:.0f}%）。把 SBW 全部拿掉，加權目標價 {f2(nosbw['tp'])} 港元（{pc(nosbw['tp']/base_tp-1)}），上檔仍有 {pc(nosbw['tp']/inv('px')-1)}、評等 {rating(nosbw['tp']/inv('px')-1)}：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境貢獻不大，但離買進門檻很近，拿掉它就降到中立；在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
+**一句話：** 耐世特 FY2025 營收 {wb['Hist']['D3'].value/1000:,.2f} 十億美元，幾乎全是傳統電動轉向、轉向柱與傳動軸，最大客戶 GM 占 34%；SBW 在 1H26 只有 2 個量產專案、營收未揭露。股價便宜（現行前瞻 P/E 約 {inv('pe_self'):.1f} 倍、EV／EBITDA 約 {g(f"B{VR['evx']}"):.1f} 倍、淨現金約占市值 {wb['DCF']['B10'].value/wb['DCF']['B4'].value*100:.0f}%）。把 SBW 全部拿掉，加權目標價 {f2(nosbw['tp'])} 港元（{pc(nosbw['tp']/base_tp-1)}），上檔仍有 {pc(nosbw['tp']/inv('px')-1)}、評等 {rating(nosbw['tp']/inv('px')-1)}：上檔主要來自傳統業務現金流、淨現金與同業倍數，SBW 在基準情境貢獻不大，拿掉它評等也不變；在情境 A（線模型高值、份額 30%）貢獻才明顯變大。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；港元）
 | 情境 | DCF（推到 12 個月後） | Comparable（P/E） | 情境目標價 |
@@ -809,7 +809,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 | EPS（美元） | {yr('B','eps','{:.4f}')} |
 
 - FY2023–FY2025 實績（年報、年度業績公告）；FY2026＝1H26 實績＋2H25 ×(1＋1H26 分部年增＋g_anc)；FY2027 起為模型。
-- 命題模組：中國 SBW＝線模型中國 SBW 市場（2026、2030、2032 讀值，中間年幾何內插）× 耐世特有效份額（2026 年 2% → FY2030 情境 B 15%）÷ USD/CNY；海外 SBW 由 FY2026 1,000 萬美元線性到 FY2030（情境 B 1.2 億美元）。SBW 營收的 30% 視為替代自家 EPS 的抵減（cann）。三子列＝各地區分部，核對列為 0。
+- 命題模組：中國 SBW＝線模型中國 SBW 市場（2026、2030、2032 讀值，中間年幾何內插）× 耐世特有效份額（2026 年 18% → FY2030 情境 B 15%）÷ USD/CNY；海外 SBW 由 FY2026 1,000 萬美元線性到 FY2030（情境 B 1.2 億美元）。SBW 營收的 30% 視為替代自家 EPS 的抵減（cann）。三子列＝各地區分部，核對列為 0。
 - 分部調整後 EBITDA：傳統業務用近四季分部 EBITDA 率（北美 {inv('m_na')*100:.1f}%、亞太 {inv('m_ap')*100:.1f}%、EMEASA {inv('m_em')*100:.1f}%），SBW 用 {inv('m_sbw')*100:.0f}%；其他與未分配 −12 百萬美元；營業利益＝EBITDA − 折舊攤銷（營收 × {inv('da_r')*100:.1f}%）＋減損與其他調整（−12）。
 - 標準損益表：營業成本、毛利、營業費用在預測期以「營業費用淨額 ÷ 營收」（FY2025＋1H26 實績 {inv('opex_r')*100:.2f}%）拆出（Derived），不影響營業利益。
 
@@ -844,7 +844,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 {rv}
 
 ## 對帳（線層級變數；xlsx「對帳」頁）
-讀線 2 智慧車模型 `{LINE_REL}`「下游取數」：中國 SBW 市場 2026／2030／2032（D44、C45:E45、C46:E46 等；情境 A＝高、B＝基準、C＝低）→ In `lmk26_*`、`lmk30_*`、`lmk32_*`。SBW 滲透率、每套價值、L3 滲透率只作說明。**與線模型不一致的地方：** (1) 線模型 2026 滲透率 5%（約 90 萬套）× 媒體所稱耐世特份額 35% 會推得 2026 年中國 SBW 營收約 3.8 億美元，與耐世特 1H26 只有 2 個量產專案不符；本模型不改線值，以 2026 有效份額 2%（Assumed）吸收，並建議線模型複核 2026 滲透率口徑（量產裝車 vs 定點）。(2) 線模型未建海外 SBW，本模型自設 `os26`、`os30_*`。
+讀線 2 智慧車模型 `{LINE_REL}`「下游取數」：中國 SBW 市場 2026／2030／2032（D44、C45:E45、C46:E46 等；情境 A＝高、B＝基準、C＝低）→ In `lmk26_*`、`lmk30_*`、`lmk32_*`。SBW 滲透率、每套價值、L3 滲透率只作說明。**與線模型不一致的地方：** (1) 線模型 v0.3 已依上險統計把 2026 年滲透率由 5% 改為約 1.2%（約 22 萬套）；本模型 2026 年有效份額同步由 2% 改為 18%（Derived，公司自述出貨 5 萬套以上，含海外），兩者相乘的營收小幅提高。(2) 線模型未建海外 SBW，本模型自設 `os26`、`os30_*`。
 
 ## 限制與未取得資料
 - SBW 營收、定點車型數、單一專案年營收未取得（公司未揭露；含在 EPS 產品線）。
@@ -878,6 +878,7 @@ python3 tools/company_html/check_layout_v13.py physical_ai/nexteer/dist/{NAME[:-
 ```
 
 ## 版本紀錄
+- v0.3（2026-12-26）：線 1b 改讀 v0.3：中國線控轉向 2026 年滲透率 5% → 約 1.2%（上半年上險 41,609 套）、2030 年 30% → 15%，市場規模大幅下修；耐世特 2026 年有效份額 2% → 18%（由公司自述出貨 5 萬套以上推得）。加權目標價 6.35 → 6.13 港元、上檔 +24.5% → +20.2%，評等中立不變；原本只差半個百分點就到買進線，現在離得更遠。
 - v0.2（2026-12-24）：接上每週換價（v0.1 沒有換價清單，現價與同業倍數一直停在 2026-11-20）；同業由 5 家補到 9 家（加入 HL 萬都、舍弗勒、BorgWarner、Aptiv），中位數由 12.6 降到 {inv('pe_med'):.1f} 倍；營運假設未改。現價 {f2(inv('px'))} 港元（{str(inv("px_date"))[:10]}），加權目標價 {f2(base_tp)}、上檔 {pc(g(f"B{VR['up']}"))}、{g(f"B{VR['rec']}")}。
 - v0.1（2026-11-23）：初版。現價 4.18（2026-11-20 收盤）；加權目標價 6.70、上檔 +60.2%、強力買進。
 """

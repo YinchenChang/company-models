@@ -7,11 +7,11 @@ hq: 美國佛羅里達州邁阿密（2026 年 2 月自丹佛遷出）[外部・�
 founded: 2003 [外部・未經本專案檢核]
 employees: 4,429（2025-12-31；其中 28% 在美國以外）[本專案：facts_palantir.csv 全職員工數]
 fiscal_year_end: 12 月底
-asof: 2026-11-23
+asof: 2026-12-26
 ---
 
 ## 一句話定位
-站在企業與政府資料層之上的「決策平台」：把客戶散在各系統的資料接起來，再讓 AI 代理在上面做事；靠軟體訂閱與按用量、按部署計價賺錢，AI 的爭點是工作量增加帶來的營收，會不會被單價下滑抵銷 [本專案：palantir/README.md 命題；20261117_Palantir個股模型_v0.2.3.xlsx README!A3]。
+站在企業與政府資料層之上的「決策平台」：把客戶散在各系統的資料接起來，再讓 AI 代理在上面做事；靠軟體訂閱與按用量、按部署計價賺錢，AI 的爭點是工作量增加帶來的營收，會不會被單價下滑抵銷 [本專案：palantir/README.md 命題；20261224_Palantir個股模型_v0.5.xlsx README!A3]。
 
 ## 公司在做什麼
 - 資料整合：把客戶各系統的資料串成一個共同的「物件模型」（Ontology，用業務語言標出客戶、零件、訂單等物件與關係），再在上面跑分析與應用 [外部・未經本專案檢核]。
@@ -65,8 +65,8 @@ asof: 2026-11-23
 | Booz Allen Hamilton、Leidos、CACI | 政府資訊服務與國防軟體整合 | 本專案未建立 | [本專案：research_palantir.md 第 8 節同業清單] |
 | Databricks、Anduril | 資料與 AI 平台；國防軟體與系統 | 本專案未建立 | [外部・未經本專案檢核] |
 
-- 本專案挑同業是為了估值對照，彼此業務並不完全相同；政府同業（IT 服務型）的商業模式與 Palantir 差異大，模型只把它們當對照 [本專案：20261117_Palantir個股模型_v0.2.3.xlsx README!A23]。
-- 威脅來自兩邊：模型廠商自己做企業代理；客戶改用開源權重模型自建，單位價格被壓低 [本專案：20261117_Palantir個股模型_v0.2.3.xlsx README!A44]。
+- 本專案挑同業是為了估值對照，彼此業務並不完全相同；政府同業（IT 服務型）的商業模式與 Palantir 差異大，商業、政府分組讀數只列對照、不進加權目標價 [本專案：20261224_Palantir個股模型_v0.5.xlsx README!A24]。
+- 模型列入的威脅是單價侵蝕：客戶改用開源權重模型自建（Sovereign AI），每單位工作負載收費下降 [本專案：20261224_Palantir個股模型_v0.5.xlsx README!A48、A53]。模型廠商自己做企業代理是另一個可能威脅 [外部・未經本專案檢核]。
 - 國防端的新進者與傳統承包商也在爭同一批預算 [外部・未經本專案檢核]。
 
 ## 主要客戶
@@ -108,15 +108,15 @@ asof: 2026-11-23
 - 2026-08-03｜2026Q2 財報：營收 US$1.94B，年增 93%；FY2026 營收指引上修到 US$8.150–8.158B，股價盤後上漲約 13% [外部新聞：Fortune]
 
 ## 需要觀察的事項
-- 美國商業每客戶營收與留存率｜模型最承重的假設是每客戶工作量成長（FY2027 三情境 42%／32%／20%）；公司揭露客戶層級資料即可驗證 [本專案：20261117_Palantir個股模型_v0.2.3.xlsx README!A58]｜2026Q4 財報（日期未公告，預期 2027 年初）
-- 單價下滑｜單價變動假設 FY2027 為 -5%／-8%／-13%；情境 B 下 FY2028 AI 淨效果約 US$1.2B，工作負載成長低於 7.3% 就轉負 [本專案：20261117_Palantir個股模型_v0.2.3.xlsx README!A15、A58、A63]｜新簽合約單位價格與 Commercial 毛利
-- 推論成本｜模型推得約占 Commercial 營收 2.2%，但用量為判斷值，公司未揭露 [本專案：20261117_Palantir個股模型_v0.2.3.xlsx README!A15]｜公司若揭露 AIP 用量或推論成本
-- 政府營收與續約｜政府約占 FY2026 營收一半，模型把美國政府營收一次性減少只放在敏感度 [本專案：20261117_Palantir個股模型_v0.2.3.xlsx README!A43]｜政府分部合約價值與續約
+- 美國商業每客戶營收與留存率｜模型最承重的假設是每客戶工作量成長（FY2027 三情境 68%／64%／50%）；公司揭露客戶層級資料即可驗證 [本專案：20261224_Palantir個股模型_v0.5.xlsx README!A62]｜2026Q4 財報（日期未公告，預期 2027 年初）
+- 單價下滑｜單價變動假設 FY2027 為 -5%／-8%／-13%；情境 B 下 FY2028 AI 淨效果約 US$3.5B，工作負載成長低於 7.4% 就轉負 [本專案：20261224_Palantir個股模型_v0.5.xlsx README!A3、A8、A46、A64]｜新簽合約單位價格與 Commercial 毛利
+- 推論成本｜模型推得約占 Commercial 營收 2.2%，但用量為判斷值，公司未揭露 [本專案：20261224_Palantir個股模型_v0.5.xlsx README!A8]｜公司若揭露 AIP 用量或推論成本
+- 政府營收與續約｜政府約占 FY2026 營收一半，模型把美國政府營收一次性減少只放在敏感度 [本專案：20261224_Palantir個股模型_v0.5.xlsx README!A47]｜政府分部合約價值與續約
 - 訂單領先指標｜總剩餘交易價值較 Q2 僅增 2%、剩餘履約義務與上季持平的說法來自賣方 [本專案：research_palantir.md 第 8 節；Interested-party]｜2026Q4 財報
-- 股票薪酬與稀釋｜季度股票薪酬由 US$172.3M 升到 US$318.9M；模型股數固定於評價日 [本專案：facts_palantir.csv 股票薪酬（合計）；README!A51]｜2026Q4 10-K
+- 股票薪酬與稀釋｜季度股票薪酬由 US$172.3M 升到 US$318.9M；模型股數固定於評價日 [本專案：facts_palantir.csv 股票薪酬（合計）；README!A55]｜2026Q4 10-K
 
 ## 來源
-1. 本專案：`software_ai/palantir/data/research_palantir.md`；`software_ai/palantir/data/facts_palantir.csv`；`software_ai/palantir/README.md`；`software_ai/palantir/dist/20261117_Palantir個股模型_v0.2.3.xlsx`（README 頁）；`software_ai/map/dist/data.json`
+1. 本專案：`software_ai/palantir/data/research_palantir.md`；`software_ai/palantir/data/facts_palantir.csv`；`software_ai/palantir/README.md`；`software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx`（README 頁）；`software_ai/map/dist/data.json`
 2. [Palantir 2026Q3 財報新聞稿（8-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000045/a2026q3ex991pressrelease.htm)（2026-11-03）
 3. [Palantir FY2025 Form 10-K](https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf)（2026-02）
 4. [Palantir 2026 委託書 DEF 14A](https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000019/pltr-20260423.htm)（2026-04）

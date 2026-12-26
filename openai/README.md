@@ -13,6 +13,10 @@ OpenAI 收支模型（v0.6，建置中）。2026-10-07 由 `YinchenChang/openai-
 - 本地建置：`pip install -r requirements-dev.txt`；`python3 builder/build.py --tk-dir <Tokenomics> --out model/<檔名>.xlsx --base model/<現行>.xlsx`；測試 `python3 -m pytest tests/parity`。
 - 需要 LibreOffice Calc（Ubuntu：`apt-get install -y --no-install-recommends libreoffice-calc-nogui`）。
 
+## v0.6.9：牌價年跌幅改用有依據的估計（2026-12-26）
+
+牌價年變動率 −30%／−40% → −9%（−20%～+5%）。營收與自由現金流不變，因為價格彈性合計假設為 −1；詳見 `CHANGELOG.md`。
+
 ## v0.6.8：Tokenomics 來源改讀文字資料庫名稱快照
 
 **依據：** 工作單 `docs/workorders/20261213_openai_v0.6.8_TK切換文字資料庫.md`。建置：`python3 builder/build.py --tk-dir <Tokenomics checkout> --tk-source snapshot --out model/20261213_OpenAI_v0.6.8.xlsx --base model/archive/20261212_OpenAI_v0.6.7.xlsx --date 2026-12-13`。TK_Link 值改取自 `data/results/names_snapshot.json`；公式邏輯與公司財務輸入不變。Checks C166／C167／C178 為 WARN 等級（證據檔待以新 TK 值重做），詳見 `docs/reports/20261213_v0.6.8.md`。

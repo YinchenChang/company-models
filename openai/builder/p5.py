@@ -110,7 +110,7 @@ def build_p5(wb, R, S, I, inp_row, P2, P3, P4):
     keys = [k for k, *_ in P3["contracts_full"]]
     tot = "+".join(t[2] for t in P3["contracts_full"])
     F.add("合約剩餘承諾（2030 年後）＝各合約總額 − 2025–2030 實付合計", "$B",
-          [f"=({tot})-SUM({cost('pay', 'D')}:{cost('pay', 'I')})"] + [None] * 5, [v05.wb["支出"]["J11"].value] + [None] * 5,
+          [f"=({tot})-SUM({cost('pay', 'D')}:{cost('pay', 'I').split('!')[1]})"] + [None] * 5, [v05.wb["支出"]["J11"].value] + [None] * 5,
           "v0.5 支出頁 J 欄（2030 年後剩餘）；只列示", name="FND_CommitAfter2030", name_col="D", key="after")
 
     for c, w in (("A", 7), ("B", 62), ("C", 10)):
@@ -223,7 +223,7 @@ def build_p5(wb, R, S, I, inp_row, P2, P3, P4):
     X.add("本模型反向 Σ 自由現金流 2026–30", "$B", one(f"=SUM(E{X.rows['fcf']}:I{X.rows['fcf']})"), v05.row("資金與檢查", 35), "v0.5 資金第 35 列", key="r_fcf")
     X.add("簡報 Σ 自由現金流 2026–30", "$B", one(f"={S('管理層目標：2026–2030 累計自由現金流')}"), v05.row("資金與檢查", 36), "SRC_OAI（FT 2026-09-18）", key="r_deck")
     X.add("差異（本模型 − 簡報）", "$B", one(f"=D{X.rows['r_fcf']}-D{X.rows['r_deck']}"), v05.row("資金與檢查", 37), "", key="r_diff")
-    X.add("其中：算力（簡報 856 − 本模型 Σ 算力成本 2026–30）", "$B", one(f"={S('計畫算力支出：2026–2030 累計')}-SUM({cost('cc', 'E')}:{cost('cc', 'I')})"),
+    X.add("其中：算力（簡報 856 − 本模型 Σ 算力成本 2026–30）", "$B", one(f"={S('計畫算力支出：2026–2030 累計')}-SUM({cost('cc', 'E')}:{cost('cc', 'I').split('!')[1]})"),
           v05.row("資金與檢查", 38), "SRC_OAI（FT 2026-09-18：$856B 算力與基礎設施）", key="r_cc")
     X.add("其中：其餘（營運費用、分成上限、口徑）", "$B", one(f"=D{X.rows['r_diff']}-D{X.rows['r_cc']}"), v05.row("資金與檢查", 39), "", key="r_oth")
     X.add("對照：本模型正向 Σ 自由現金流 2026–30", "$B", one(f"=SUM(Funding!E{F.rows['fcf']}:I{F.rows['fcf']})"), [v05.wb["資金與檢查"]["I9"].value] + [None] * 5, "v0.5 資金第 9 列 I 欄", key="r_fwd")

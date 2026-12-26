@@ -33,7 +33,7 @@ asof: 2026-11-30
 - non-GAAP 營業利益率 FY2023 27.7%→FY2025 31.2%；FY2026 指引 31.5%、自由現金流率 36%；SBC 占營收 14.7% [本專案：data/research_servicenow.md (6)(8)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 79.5（工作流與流程自動化次產業，居首；UiPath 62.8、monday.com 48）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「工作流、ITSM 與流程自動化（含 RPA）」次產業 [本專案：產業地位資料]。
 - 大客戶：ACV 逾 US$5M 的客戶 680 家（Q4'25 為 603）[本專案：data/research_servicenow.md (4)]。
 - 計價混合：席位加用量；席位數與淨營收留存率未找到，續約率 98% 是唯一間接證據 [本專案：data/research_servicenow.md (5)]。
 - 模型 AI 淨效果：情境 B 下按人頭計價的席位侵蝕大於按任務計價增量（模型 Thesis 頁，Derived）[本專案：data/research_servicenow.md (8)]。
@@ -53,8 +53,8 @@ asof: 2026-11-30
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| UiPath、monday.com、Appian、Asana | 流程自動化與工作管理 | 本專案未建立（地位分數 62.8、48、39.3、39.3） | [本專案：map/dist/data.json] |
-| Salesforce、Workday | 企業工作流與代理平台 | 本專案未建立（地位分數 85.8、79.5） | [本專案：map/dist/data.json] |
+| UiPath、monday.com、Appian、Asana | 流程自動化與工作管理 | 本專案未建立 | [本專案：map/dist/data.json] |
+| Salesforce、Workday | 企業工作流與代理平台 | 本專案未建立 | [本專案：map/dist/data.json] |
 | HubSpot Customer Agent（類比） | 按解決任務計價的 AI 代理 | 每任務 US$0.50 為模型類比量級（區間 0.25–1.00） | [本專案：data/research_servicenow.md (5)] |
 | 模型商與雲端大廠 | 直接以 AI 代理自動化 IT 與員工流程 | 本專案未建立 | [本專案：data/research_servicenow.md (8)] |
 
