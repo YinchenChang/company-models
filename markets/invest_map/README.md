@@ -4,19 +4,21 @@
 
 1. **供應鏈地圖**：每 1 GW 的資金流（Tokenomics 每 GW 資本支出、持有成本、P×Q 營收、回本比值）＋各層次產業與公司。
 2. **產業地位**：研究覆蓋公司的地位分數排序。
-3. **可投資性**：模型隱含價 ÷ 同日收盤價，分「機會／觀察／偏貴」。
+3. **可投資性**：模型隱含價 ÷ 同日收盤價，依固定五級規則給評等，並標明兩種估值方法是否同向。
 
 ## 檔案
 
 | 檔案 | 內容 |
 |---|---|
 | `extract_models.py` | 從各公司 `dist/*.xlsx` 抽估值欄位，每值記錄檔案與儲存格 → `data/models_extract.json` |
+| `upstream.py`、`data/inputs/refs.csv` | 讀上游現行版（每 GW 價值量橋接表、設備總表、NAND 模型、設施與晶片面積快照）並算占比；`refs.csv` 記說明文字用到的份額在哪個模型的哪一列 |
+| `check_map.py` | 建置後的成品檢查（家數、占比加總、低≤基準≤高、兩種方法標籤、評等規則、份額敘述與現值一致、頁面禁詞） |
 | `data/tokenomics_snapshot_v*.json` | Tokenomics 官方取數快照（`tools/tokenomics/import_tokenomics.py`；名稱清單 `data/tokenomics_names.txt`） |
 | `data/universe_ai_semis_v*.csv`、`data/segments_ai_semis_v*.csv` | AI半導體 候選母體與次產業排序的抄錄（權威在 AI半導體 Project Drive） |
 | `data/prices.csv`、`data/prices_*_sources.md` | 同日收盤價與來源 |
 | `data/cross_map.csv` | 跨圖標註（v0.6.52 起）：本圖為主圖、實體 AI 地圖照列的公司（權威在 AI實體應用 Drive「實體 AI 產業地位」個股地位頁「地圖歸屬」欄） |
 | `build_xlsx.py` | 產生資料活頁簿 `dist/<日期>_AI算力地圖_資料_v*.xlsx`（v0.6.49 以前為 `AI投資地圖_資料`，`build_xlsx.py`／`build_html.py` 兩種檔名都認，依日期＋版號排序）（**事實的權威位置**；黃底＝判斷輸入的檢視，2026-12-12 起判斷輸入由 `data/inputs/judgement.csv` 擁有，見下節） |
-| `inputs_csv.py`、`data/inputs/judgement.csv` | 判斷輸入表（黃底格的唯一來源）與其讀寫、匯出、核對工具 |
+| `inputs_csv.py`、`data/inputs/judgement.csv` | 判斷輸入表（黃底格的唯一來源）與其讀取、核對工具 |
 | `counter/Code.gs`、`counter/endpoint.txt` | 造訪計數器（Apps Script 原始碼；部署後網址） |
 | `build_html.py`、`template.html` | LibreOffice 重算活頁簿 → 產生 `dist/index.html`（網站只呈現值，不計算）與 `dist/data.json` |
 
@@ -26,6 +28,7 @@
 python3 markets/invest_map/extract_models.py [--avgo <AVGO 成品 xlsx>]
 python3 markets/invest_map/build_xlsx.py        # 判斷輸入讀 data/inputs/judgement.csv
 python3 markets/invest_map/build_html.py
+python3 markets/invest_map/check_map.py         # 任何一項不成立即結束碼 1
 ```
 
 ## 判斷輸入由 CSV 擁有（2026-12-12 起）
@@ -34,10 +37,18 @@ python3 markets/invest_map/build_html.py
 
 - **權威＝`data/inputs/judgement.csv`**，一個輸入（一格黃底）一列：`sheet, key, field, value, label, note`；（sheet, key, field）唯一定位一格（參數＝名稱；價值鏈＝次產業；地位＝代號）。數值照 Python `repr` 寫出，文字照寫，空白＝沒有值；`note` 是活頁簿同列現成的說明欄，匯出時照錄。
 - **要改判斷，直接改 CSV**，再跑 `build_xlsx.py`。活頁簿黃底只是檢視，**手改不會被讀回**（下次重建被 CSV 覆蓋）。
-- CSV 沒有的鍵（例如新增個股）用 `build_xlsx.py` 內的預設值，建置時列印「提醒：… 不在輸入表」；要由 CSV 擁有，請把該鍵補進 CSV。
-- `python3 markets/invest_map/inputs_csv.py check <活頁簿.xlsx>`：核對 CSV 與活頁簿逐鍵同值同型別（整數、小數、文字、空白），並確認活頁簿每個黃底格都被 CSV 涵蓋。`export` 只在搬家時用過一次。
-- `build_xlsx.py --inputs <CSV>` 指定另一份輸入表；`--inputs-from-xlsx` 是舊行為（由既有活頁簿黃底格讀回），只給歷史腳本用，預設不走。
-- 搬家 PR 不改任何數值：以 CSV 建置與舊路徑（讀回活頁簿）建置的活頁簿逐格相同。每週換價（`tools/weekly_px/`）不寫黃底輸入，流程不變。
+- CSV 沒有的鍵不補預設值，建置即停；新增個股時先把該檔的列補進 CSV。
+- 說明文字裡的數字用 `{名稱:格式}` 佔位，建置時由上游現值帶入（名稱見 `refs.csv` 與 `build_xlsx.py` 的 `text_vars()`）；不要在文字裡直接寫會變的數字。
+- 價值鏈分量分由占比依門檻決定（≥20% 100、10–20% 75、5–10% 50、<5% 25），占比讀上游，不手填。
+- 設備與材料的占比用「直接服務 AI 的部分」：設備模型各段金額 × 該模型自己的 AI 歸屬比例（低／基準／高）；全產線口徑只並列，不進級距。
+- 公司層級例外（地位的可選欄）：`地圖次產業` 覆寫候選母體的次產業；`價值鏈分量例外` 覆寫次產業的分量分（成熟製程代工用 25）。
+- 2027 年每 GW 首年營收是區間：規格上限 ÷ token 帳倍數 × 牌價係數；上緣用 OpenAI 模型的帳，下緣用 Tokenomics `L1_TokLedger_2026Q2`（快照值 ≤ `tok_ledger_max` 時讀快照，否則用參數 `tok_ledger`）。首年倍數 × 壽命期價格係數＝壽命期平均。
+- 壓力測試（產能只等於上一代、持有成本在高端）與單因子區間都從首年上下緣各算一次；回本標題由 `build_html.py` 的 `payback()` 依這些值決定，下緣低於 1 倍時不寫成無條件收得回。
+- 「現在的錢從哪裡來」：AI IT 資本支出與新增 GW 讀 Siliconomics 快照（`refs.csv` 的 `ai_cap26`、`ai_gw26`、`ai_gw27`），兩家模型商年化營收讀各自模型。
+- `l_t1`、`l_rho`、`l_wacc` 是上游壽命期價格係數的條件，只供頁面說明；`check_map.py` 會用它們重算並核對上游值。
+- 兩種方法標籤：「只靠」只用於有買賣評等者；中立寫該法偏多或偏空、另一法近現價。
+- 市場位置分四級（1 第一或近獨占、2 前二或寡占、3 主要參與者、4 追隨者），逐家附子市場、依據、來源、檢查日期；份額敘述與現值不符時 `check_map.py` 會擋下。
+- `python3 markets/invest_map/inputs_csv.py check <活頁簿.xlsx>`：核對 CSV 與活頁簿逐鍵相同。`build_xlsx.py --inputs <CSV>` 可指定另一份輸入表。
 
 ## 個股閱讀頁與 Nomics 風格（2026-12-17 起）
 
@@ -80,8 +91,7 @@ python3 markets/invest_map/build_html.py
 
 **規則**（AI實體應用 專案來訊，Andy 2026-11-16 22:09「同意你的做法」）：同一家公司同時出現在 AI 算力地圖與實體 AI 地圖時，**主圖＝持有該公司個股模型的專案所屬地圖**；另一張圖照列（計入該圖排名）並標「跨圖」；**公司檔案、目標價、評等只讀主圖的模型**。兩圖的地位分數可以不同（價值鏈分母不同：本圖為每 GW AI 資本支出，實體 AI 地圖為人形機器人每台 BOM 等），不互相覆寫。
 
-- **資料來源**：`data/cross_map.csv`（ticker、公司、另見地圖、實體AI列代號、實體AI次產業、地圖歸屬原文、說明、來源）。權威在 Drive `02-Projects/03-AI實體應用/20261116_實體AI產業地位_v0.5.xlsx`「個股地位」頁「地圖歸屬」欄；本檔只抄錄**本圖為主圖**的列（「跨圖（主圖：AI 算力地圖…）」與 Waymo 的「跨圖分部（母公司 Alphabet 主圖：AI 算力地圖）」）。實體 AI 地圖為主圖的公司（例如 Tesla）不在本圖，不列。
-- **目前 7 家**：NVIDIA（實體 AI 列 NVDA-C 運算晶片）、台積電（運算晶片代工）、Alphabet（Waymo 分部，Robotaxi 營運）、Amazon（Zoox／Amazon Robotics）、Teradyne（Universal Robots 協作機器人）、台達電（伺服與驅動）、鴻海（整機代工與組裝）。
+- **資料來源**：`data/cross_map.csv`，一列一個標註（ticker、公司、另見地圖、該圖列代號、該圖次產業、說明、來源、檢查日期）；同一公司可標到多張地圖。家數以該檔為準。
 - **顯示位置**（`template.html`，`xmapTag()`）：公司檔案卡片（視角 04，次產業與地位下方）、公司檔案面板頁首（名稱下方一行說明）、可投資性表格「公司」欄；方法與來源頁「跨圖（v0.6.52）」列寫規則。標籤文字「另見實體 AI 地圖（跨圖）↗」（v0.6.52–v0.6.54 為「· 建置中」、不連結）。
 - **連結（v0.6.55 起）**：`build_html.py` 的 `CROSS[...]` 設 `url`＝`physical/`、`status` 空白；`xmapTag()` 有 url 時輸出 `<span class="xmap xlink" data-xurl>`（卡片本身是 `<button>`，不能內嵌 `<a>`），由擷取階段的 click／Enter 處理換頁並擋下開公司檔案。實體 AI 地圖 v0.1 沒有個股錨點，連到該頁頁首；對方加錨點後可改連 `physical/#<代號>`。實體 AI 地圖若搬到 `physical_ai/`，此處與頁首切換一起改。
 - **只作標籤**：`cross_map` 不進資料活頁簿、不影響估值、地位分數與評等。`build_html.py` 檢查 csv 每個代號都在估值清單內，不在即停。實體 AI 產業地位改版（地圖歸屬變動）時，對照新版「地圖歸屬」欄更新本 csv 並升版。
@@ -126,6 +136,7 @@ python3 markets/invest_map/build_html.py
 
 ## 版本
 
+- v0.6.101（2026-12-26）：三張地圖總檢查。導讀改為回答「錢從哪來、流到哪層、誰守得住、評價注意什麼」；設備占比改 AI 歸屬口徑（4.3%）；回本改為區間（首年 1.3–1.9 倍、壽命期 0.9–1.4 倍）；市場位置逐家依子市場份額重設；新增「兩種方法」欄；上游占比改由 upstream.py 讀現行成品；新增 check_map.py；公司檔案引用換成現行模型。評等、目標價、股價未改。
 - v0.6.100（2026-12-26）：近期重點每週更新（Gemini 草稿、Claude 核對；15 家 20 條；實體 AI 2 家 2 條、軟體 AI 5 家 6 條）。草稿為 2026-12-19 補做份，12-26 沒有新草稿。只改公司檔案「近期重大事件」與「來源」兩節；超過 8 條的 5 家（台積電、聯電、CoreWeave、SK 海力士、Anthropic）刪最舊共 6 條。模型、收盤與估值不變。
 - v0.6.99（2026-12-26）：**每週換價（自動）**：收盤改 2026-12-25（`markets/prices/closes_latest.csv`，79 檔更新）；各模型依 `tools/weekly_px/` 以新收盤重算後重抽。Andy 2026-11-30 常設授權每週自動發布（限價格與近期重點）。
 - v0.6.98（2026-12-25）：算力線其餘 47 檔（光通訊、載板、伺服器、電源、雲端、晶圓代工、設備、記憶體等）依公司數據、同業最新共識與一致年度口徑修正，Siliconomics 換 v0.25、設備市場換 v0.2，以 12-23 收盤重建；15 檔評等改變，另有台光電（中立 → 放空）、滬電（強力買進 → 買進）因上游連動跨線

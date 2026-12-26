@@ -7,7 +7,7 @@ hq: 美國加州聖荷西 [外部・未經本專案檢核：公司公開資料�
 founded: 1982 [外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證]
 employees: 31,360（FY2025）[本專案：adobe/data/research_adobe.md (4)]
 fiscal_year_end: 11 月最後一個週五（FY2026＝2025-11-29 至 2026-11-27）
-asof: 2026-11-30
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -35,10 +35,10 @@ asof: 2026-11-30
 - GAAP 毛利率 Q3 88.7%（上年同期 89.3%）；non-GAAP 營業利益率 Q3 44.0%（上年同期 46.3%），近四季 45.4% [本專案：data/research_adobe.md (5)(6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 79.8（設計、文件與協作生產力次產業，與 Autodesk、Microsoft 365 並列）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「設計、文件與協作生產力」次產業 [本專案：產業地位資料]。
 - 席位數與每席位年費 Adobe 不揭露 [本專案：data/research_adobe.md (4)(9)]。
 - 規模經濟遞減：非 GAAP 增量營業利益率 FY2023→FY2025 約 47%、9M26 對 9M25 約 36%、Q3 對去年同期約 26% [本專案：data/research_adobe.md (6)]。
-- 估值：P/S 3.52 倍，同業中位 4.46 倍 [本專案：data/research_adobe.md (8)]。
+- 估值：P/S 3.06 倍，同業中位 4.35 倍（7 家，2026-12-24）[本專案：20261224_Adobe個股模型_v0.4.xlsx In!E44、Val!B102]。
 - 現金回報：9M26 回購 US$6.82B [本專案：data/research_adobe.md (8)]。
 
 ## 管理層與經營風格
@@ -57,12 +57,11 @@ asof: 2026-11-30
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Autodesk、Microsoft 365 | 設計與生產力套件 | 本專案未建立（地位分數同為 79.8） | [本專案：map/dist/data.json] |
-| Canva、Figma、DocuSign | 設計與文件協作 | 本專案未建立（地位分數同為 63） | [本專案：map/dist/data.json] |
+| Autodesk、Microsoft 365 | 設計與生產力套件 | 本專案未建立 | [本專案：map/dist/data.json] |
+| Canva、Figma、DocuSign | 設計與文件協作 | 本專案未建立 | [本專案：map/dist/data.json] |
 | Intuit、Workday | 軟體同業估值組 | 本專案未建立 | [本專案：data/research_adobe.md (9)] |
 | 生成式 AI 模型商 | 直接生成圖像與影片，繞過創意工具席位 | 本專案未建立 | [本專案：data/research_adobe.md (8)] |
 
-- 同業 TTM 營收在 11 月財報後未更新，P/S 偏高估，不影響方向判讀 [本專案：data/research_adobe.md (9)]。
 - 空方論點：Q3 訂閱成本年增 24%，託管與資料中心貢獻 22 個百分點；生成式工具取代席位的風險公司不量化 [本專案：data/research_adobe.md (8)]。
 
 ## 主要客戶

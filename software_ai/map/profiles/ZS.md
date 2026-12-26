@@ -7,7 +7,7 @@ hq: 美國加州聖荷西 [外部・未經本專案檢核：StockAnalysis 公司
 founded: 2007 [外部・未經本專案檢核：StockAnalysis 公司頁，2026-11-30]
 employees: 8,700（FY2026）[本專案：zscaler/data/research_zscaler.md (1)(6)]
 fiscal_year_end: 7 月底
-asof: 2026-11-30
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -33,10 +33,10 @@ asof: 2026-11-30
 - GAAP 毛利率 76.8%、GAAP 營業利益率 −4.0%、non-GAAP 營業利益率 22.9%；股票薪酬占營收約 25.1% [本專案：data/research_zscaler.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 77（資安次產業，與 Cloudflare、Fortinet、Okta 並列；CrowdStrike、Palo Alto Networks 為 93.8）[本專案：map/dist/data.json 資安次產業 companies]。
+- 在本圖歸在「資安」次產業 [本專案：產業地位資料]。
 - 客戶規模：ARR 逾 100 萬美元的客戶 785 家、逾 10 萬美元的 4,182 家（公司自訂）[本專案：data/research_zscaler.md (4)]。
 - 通路依賴：前五大通路夥伴及其關係企業占營收 31%（FY2025 為 28%），無單一終端客戶占 10% 以上 [本專案：data/facts_zscaler.csv 前五大通路夥伴列]。
-- 同業相對估值：現價 P/S 11.65 倍，同業中位 13.00 倍（7 家；2 家價格日逾期）；歷史相對倍數兩種讀數差 41.6%，原因是 ZS 營收成長高於同業 [本專案：data/research_zscaler.md (10)]。
+- 同業相對估值：現價 P/S 13.5 倍，同業中位 18.84 倍（7 家，2026-12-24）；歷史相對倍數 PS 讀數 1.32、PSG 讀數 0.69，差異超過 30%，原因是 ZS 營收成長高於同業 [本專案：20261224_Zscaler個股模型_v0.4.xlsx README!A15、Val!B57；data/relmult_hist/out/peer_ps_20261225_zscaler.json]。
 - 併購錨定：現價受換股條款牽動，模型評估為獨立經營口徑，不預測交易結果 [本專案：zscaler/README.md 獨立經營口徑]。
 
 ## 管理層與經營風格
@@ -54,9 +54,9 @@ asof: 2026-11-30
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| CrowdStrike | 端點、身分、雲端資安；2026-11-23 宣布併購 ZS | 本專案未建立（P/S 38.93 倍，地位分數 93.8） | [本專案：data/research_zscaler.md (10)；map/dist/data.json] |
-| Palo Alto Networks | 網路與雲端資安平台 | 本專案未建立（P/S 23.28 倍） | [本專案：data/research_zscaler.md (10)] |
-| Fortinet、Check Point、Cloudflare、Okta、SentinelOne | 防火牆、SASE（安全存取服務邊緣）、身分與零信任 | 本專案未建立（P/S 13.00、6.23、38.92、11.48、6.90 倍） | [本專案：data/research_zscaler.md (10)] |
+| CrowdStrike | 端點、身分、雲端資安；2026-11-23 宣布併購 ZS | 本專案未建立（P/S 46.54 倍） | [本專案：data/relmult_hist/out/peer_ps_20261225_zscaler.json；map/dist/data.json] |
+| Palo Alto Networks | 網路與雲端資安平台 | 本專案未建立（P/S 33.03 倍） | [本專案：data/relmult_hist/out/peer_ps_20261225_zscaler.json] |
+| Fortinet、Check Point、Cloudflare、Okta、SentinelOne | 防火牆、SASE（安全存取服務邊緣）、身分與零信任 | 本專案未建立（P/S 18.84、6.86、52.05、12.73、10.42 倍） | [本專案：data/relmult_hist/out/peer_ps_20261225_zscaler.json] |
 | 雲端大廠與模型商 | 內建基礎零信任與存取控制 | 本專案未建立 | [本專案：data/research_zscaler.md (8)] |
 
 - 平台捆綁壓低單價是空方論點；公司的回應是非席位計價與 Z-Flex（彈性授權，總合約價值約 US$770M，媒體轉述）[本專案：data/research_zscaler.md (5)(8)]。
@@ -86,7 +86,7 @@ asof: 2026-11-30
 - CrowdStrike 交易進度｜若失敗，現價失去交易價值支撐；模型以獨立經營口徑評估 [本專案：zscaler/README.md 獨立經營口徑；data/research_zscaler.md (8)]｜反壟斷審查與投票，外部期限 2027-11-23
 - 非席位（計量）產品占比｜決定 AI 代理流量是否成為新計價單位；公司稱約占新增與加購合約價值 30%，絕對金額未揭露 [本專案：data/research_zscaler.md (5)(9)]｜FY2027 Q1 財報（預定 2026-12-02）
 - ARR 與淨新增 ARR｜FY2027 年底 ARR 指引約 US$4.4B（對 FY2026 底 +16.6%–17.4%，是否含併購未拆分）[本專案：data/research_zscaler.md (8)]｜FY2027 Q1 財報
-- 平台化價格壓力｜歷史相對倍數兩讀數差 41.6%，同業中位 P/S 13.00 倍 [本專案：data/research_zscaler.md (10)]｜共用庫與同業價格更新
+- 平台化價格壓力｜歷史相對倍數兩讀數差異超過 30%，同業中位 P/S 18.84 倍 [本專案：20261224_Zscaler個股模型_v0.4.xlsx README!A15、Val!B57]｜共用庫與同業價格更新
 - 股票薪酬與 GAAP 損益｜SBC 約占營收 25%，GAAP 營業利益率仍為 −4.0%，DCF 對 SBC 費用化敏感 [本專案：data/research_zscaler.md (6)(8)]｜FY2027 Q1 財報
 - 通路集中｜前五大通路夥伴占營收 31%，逐年上升（25%、28%、31%）[本專案：data/facts_zscaler.csv]｜FY2027 10-K
 

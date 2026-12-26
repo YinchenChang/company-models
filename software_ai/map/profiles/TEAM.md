@@ -33,7 +33,7 @@ asof: 2026-12-07
 - 股票薪酬占營收 FY2026 24.4%；FY2026 第 3 季重組 US$223.8M（全年 US$279.5M，人力縮編約 10%）[本專案：data/research_atlassian.md (5)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 73.5（開發工具與 DevOps 次產業，與 Microsoft GitHub 並列居首；GitLab 56.8、JFrog 42）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「開發工具與 DevOps」次產業 [本專案：產業地位資料]。
 - 計價：席位分級訂閱為主；淨營收留存率只稱「遠高於 120」，席位數未揭露 [本專案：data/research_atlassian.md (4)]。
 - AI 渠道：agentic 自動化年增 9 倍、MCP 每日 1,500 萬次工具呼叫（公司說法，非計價任務）[本專案：data/research_atlassian.md (4)]。
 - Data Center 營收 FY2026 US$1,830.9M，占 27.9%，需在 2029 年 3 月前遷移或退場；遷移到 Cloud 的比例未揭露 [本專案：data/research_atlassian.md (3)(8)(9)]。
@@ -52,7 +52,7 @@ asof: 2026-12-07
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Microsoft（GitHub）、GitLab、JFrog | 開發協作與 DevOps | 本專案未建立（地位分數 73.5、56.8、42） | [本專案：map/dist/data.json] |
+| Microsoft（GitHub）、GitLab、JFrog | 開發協作與 DevOps | 本專案未建立 | [本專案：map/dist/data.json] |
 | ServiceNow | IT 服務管理 | 本專案未建立 | [本專案：map/dist/data.json] |
 | AI 寫程式工具與模型商 | 直接產出程式與工單 | 本專案未建立；取代率情境 0.5%／1.5%／4.0% 為 Assumed | [本專案：data/research_atlassian.md (4)] |
 

@@ -178,7 +178,8 @@
      "PL!G292"
     ]
    ],
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -331,7 +332,8 @@
      "PL!G39"
     ]
    ],
-   "file": "avgo/dist/20261224_Broadcom個股模型_v0.7.xlsx"
+   "file": "avgo/dist/20261224_Broadcom個股模型_v0.7.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -499,7 +501,8 @@
      "PL!G47"
     ]
    ],
-   "file": "amd/dist/20261225_AMD模型_v0.5.xlsx"
+   "file": "amd/dist/20261225_AMD模型_v0.5.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -707,7 +710,8 @@
      "PL!J41"
     ]
    ],
-   "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx"
+   "file": "mediatek/dist/20261224_聯發科個股模型_v0.4.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -875,7 +879,8 @@
      "PL!G39"
     ]
    ],
-   "file": "mrvl/dist/20261224_邁威爾個股模型_v0.5.xlsx"
+   "file": "mrvl/dist/20261224_邁威爾個股模型_v0.5.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -1066,7 +1071,8 @@
      "PL!J96"
     ]
    ],
-   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx"
+   "file": "cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -1274,7 +1280,8 @@
      "PL!J38"
     ]
    ],
-   "file": "alchip/dist/20261225_世芯-KY個股模型_v0.3.xlsx"
+   "file": "alchip/dist/20261225_世芯-KY個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -1482,7 +1489,8 @@
      "PL!J41"
     ]
    ],
-   "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx"
+   "file": "guc/dist/20261224_創意個股模型_v0.4.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -1633,7 +1641,8 @@
      "Y!L22"
     ]
    ],
-   "file": "skhynix/dist/20261224_SK海力士個股模型_v0.8.xlsx"
+   "file": "skhynix/dist/20261224_SK海力士個股模型_v0.8.xlsx",
+   "unit": "₩兆"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -1784,7 +1793,8 @@
      "Y!L22"
     ]
    ],
-   "file": "samsung/dist/20261224_三星電子個股模型_v0.6.xlsx"
+   "file": "samsung/dist/20261224_三星電子個股模型_v0.6.xlsx",
+   "unit": "₩兆"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -1935,7 +1945,8 @@
      "Y!L22"
     ]
    ],
-   "file": "micron/dist/20261225_美光個股模型_v0.7.0.xlsx"
+   "file": "micron/dist/20261225_美光個股模型_v0.7.0.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -2163,7 +2174,8 @@
      "PL!G167"
     ]
    ],
-   "file": "kioxia/dist/20261225_Kioxia個股模型_v0.6.xlsx"
+   "file": "kioxia/dist/20261225_Kioxia個股模型_v0.6.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -2341,7 +2353,8 @@
      "PL!G73"
     ]
    ],
-   "file": "sndk/dist/20261225_SanDisk個股模型_v0.6.xlsx"
+   "file": "sndk/dist/20261225_SanDisk個股模型_v0.6.xlsx",
+   "unit": "$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -2499,7 +2512,8 @@
      "PL!G36"
     ]
    ],
-   "file": "arista/dist/20261225_Arista個股模型_v0.6.xlsx"
+   "file": "arista/dist/20261225_Arista個股模型_v0.6.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -2712,7 +2726,8 @@
      "PL!J36"
     ]
    ],
-   "file": "innolight/dist/20261225_中際旭創個股模型_v0.5.xlsx"
+   "file": "innolight/dist/20261225_中際旭創個股模型_v0.5.xlsx",
+   "unit": "RMB B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -2920,7 +2935,8 @@
      "PL!J39"
     ]
    ],
-   "file": "cohr/dist/20261225_Coherent個股模型_v0.5.xlsx"
+   "file": "cohr/dist/20261225_Coherent個股模型_v0.5.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -3128,7 +3144,8 @@
      "PL!J39"
     ]
    ],
-   "file": "lite/dist/20261225_Lumentum個股模型_v0.6.xlsx"
+   "file": "lite/dist/20261225_Lumentum個股模型_v0.6.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -3341,7 +3358,8 @@
      "PL!J36"
     ]
    ],
-   "file": "eoptolink/dist/20261225_新易盛個股模型_v0.5.xlsx"
+   "file": "eoptolink/dist/20261225_新易盛個股模型_v0.5.xlsx",
+   "unit": "RMB B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -3499,7 +3517,8 @@
      "PL!G39"
     ]
    ],
-   "file": "accton/dist/20261225_智邦個股模型_v0.5.xlsx"
+   "file": "accton/dist/20261225_智邦個股模型_v0.5.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -3707,7 +3726,8 @@
      "PL!J45"
     ]
    ],
-   "file": "fabrinet/dist/20261225_Fabrinet個股模型_v0.4.xlsx"
+   "file": "fabrinet/dist/20261225_Fabrinet個股模型_v0.4.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -3905,7 +3925,8 @@
      "PL!J39"
     ]
    ],
-   "file": "crdo/dist/20261225_Credo個股模型_v0.5.xlsx"
+   "file": "crdo/dist/20261225_Credo個股模型_v0.5.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -4118,7 +4139,8 @@
      "PL!J36"
     ]
    ],
-   "file": "alab/dist/20261224_Astera Labs個股模型_v0.4.xlsx"
+   "file": "alab/dist/20261224_Astera Labs個股模型_v0.4.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -4314,7 +4336,8 @@
      "PL!T12"
     ]
    ],
-   "file": "tsmc/dist/20261225_台積電個股模型_v0.6.xlsx"
+   "file": "tsmc/dist/20261225_台積電個股模型_v0.6.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -4512,7 +4535,8 @@
      "PL!J42"
     ]
    ],
-   "file": "kyec/dist/20261225_京元電個股模型_v0.5.xlsx"
+   "file": "kyec/dist/20261225_京元電個股模型_v0.5.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -4720,7 +4744,8 @@
      "PL!J44"
     ]
    ],
-   "file": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx"
+   "file": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx",
+   "unit": "US$M"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -4878,7 +4903,8 @@
      "PL!G33"
     ]
    ],
-   "file": "ibiden/dist/20261224_Ibiden個股模型_v0.6.xlsx"
+   "file": "ibiden/dist/20261224_Ibiden個股模型_v0.6.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -5036,7 +5062,8 @@
      "PL!G36"
     ]
    ],
-   "file": "emc/dist/20261224_台光電個股模型_v0.6.xlsx"
+   "file": "emc/dist/20261224_台光電個股模型_v0.6.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -5234,7 +5261,8 @@
      "PL!J41"
     ]
    ],
-   "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx"
+   "file": "unimicron/dist/20261224_欣興個股模型_v0.5.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -5442,7 +5470,8 @@
      "PL!J41"
     ]
    ],
-   "file": "nanya_pcb/dist/20261225_南電個股模型_v0.4.xlsx"
+   "file": "nanya_pcb/dist/20261225_南電個股模型_v0.4.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -5650,7 +5679,8 @@
      "PL!J38"
     ]
    ],
-   "file": "gce/dist/20261224_金像電個股模型_v0.4.xlsx"
+   "file": "gce/dist/20261224_金像電個股模型_v0.4.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -5858,7 +5888,8 @@
      "PL!J41"
     ]
    ],
-   "file": "kinsus/dist/20261225_景碩個股模型_v0.5.xlsx"
+   "file": "kinsus/dist/20261225_景碩個股模型_v0.5.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -6056,7 +6087,8 @@
      "PL!J46"
     ]
    ],
-   "file": "ajinomoto/dist/20261225_味之素個股模型_v0.4.xlsx"
+   "file": "ajinomoto/dist/20261225_味之素個股模型_v0.4.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -6254,7 +6286,8 @@
      "PL!J38"
     ]
    ],
-   "file": "victory_giant/dist/20261225_勝宏科技個股模型_v0.5.xlsx"
+   "file": "victory_giant/dist/20261225_勝宏科技個股模型_v0.5.xlsx",
+   "unit": "RMB B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -6462,7 +6495,8 @@
      "PL!J38"
     ]
    ],
-   "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx"
+   "file": "wus/dist/20261224_滬電股份個股模型_v0.2.xlsx",
+   "unit": "RMB B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -6710,7 +6744,8 @@
      "PL!J162"
     ]
    ],
-   "file": "qualcomm/dist/20261225_Qualcomm個股模型_v0.2.xlsx"
+   "file": "qualcomm/dist/20261225_Qualcomm個股模型_v0.2.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -6868,7 +6903,8 @@
      "PL!J179"
     ]
    ],
-   "file": "amphenol/dist/20261225_Amphenol個股模型_v0.2.xlsx"
+   "file": "amphenol/dist/20261225_Amphenol個股模型_v0.2.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -7049,7 +7085,8 @@
      "PL!J157"
     ]
    ],
-   "file": "celestica/dist/20261225_Celestica個股模型_v0.2.xlsx"
+   "file": "celestica/dist/20261225_Celestica個股模型_v0.2.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -7217,7 +7254,8 @@
      "PL!G34"
     ]
    ],
-   "file": "asml/dist/20261225_ASML個股模型_v0.4.xlsx"
+   "file": "asml/dist/20261225_ASML個股模型_v0.4.xlsx",
+   "unit": "€B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -7380,7 +7418,8 @@
      "PL!G31"
     ]
    ],
-   "file": "amat/dist/20261225_應用材料個股模型_v0.5.xlsx"
+   "file": "amat/dist/20261225_應用材料個股模型_v0.5.xlsx",
+   "unit": "US$M"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -7543,7 +7582,8 @@
      "PL!G31"
     ]
    ],
-   "file": "lrcx/dist/20261225_科林研發模型_v0.4.xlsx"
+   "file": "lrcx/dist/20261225_科林研發模型_v0.4.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -7706,7 +7746,8 @@
      "PL!G34"
     ]
    ],
-   "file": "klac/dist/20261225_科磊個股模型_v0.5.xlsx"
+   "file": "klac/dist/20261225_科磊個股模型_v0.5.xlsx",
+   "unit": "US$M"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -7867,7 +7908,8 @@
      "PL!G34"
     ]
    ],
-   "file": "advantest/dist/20261225_Advantest個股模型_v0.8.xlsx"
+   "file": "advantest/dist/20261225_Advantest個股模型_v0.8.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -8018,7 +8060,8 @@
      "PL!G52"
     ]
    ],
-   "file": "disco/dist/20261225_Disco模型_v0.4.xlsx"
+   "file": "disco/dist/20261225_Disco模型_v0.4.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -8176,7 +8219,8 @@
      "PL!G31"
     ]
    ],
-   "file": "hanmi/dist/20261224_韓美半導體個股模型_v0.5.xlsx"
+   "file": "hanmi/dist/20261224_韓美半導體個股模型_v0.5.xlsx",
+   "unit": "₩億"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -8344,7 +8388,8 @@
      "PL!G34"
     ]
    ],
-   "file": "ter/dist/20261224_泰瑞達個股模型_v0.5.xlsx"
+   "file": "ter/dist/20261224_泰瑞達個股模型_v0.5.xlsx",
+   "unit": "US$M"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -8512,7 +8557,8 @@
      "PL!G31"
     ]
    ],
-   "file": "besi/dist/20261225_BESI模型_v0.2.8.xlsx"
+   "file": "besi/dist/20261225_BESI模型_v0.2.8.xlsx",
+   "unit": "€M"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -8680,7 +8726,8 @@
      "PL!G48"
     ]
    ],
-   "file": "towa/dist/20261225_TOWA個股模型_v0.4.0.xlsx"
+   "file": "towa/dist/20261225_TOWA個股模型_v0.4.0.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -8848,7 +8895,8 @@
      "PL!G34"
     ]
    ],
-   "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx"
+   "file": "accretech/dist/20261225_東京精密個股模型_v0.3.10.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9006,7 +9054,8 @@
      "PL!G51"
     ]
    ],
-   "file": "foxconn/dist/20261224_鴻海個股模型_v0.5.xlsx"
+   "file": "foxconn/dist/20261224_鴻海個股模型_v0.5.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9164,7 +9213,8 @@
      "PL!G48"
     ]
    ],
-   "file": "quanta/dist/20261224_廣達個股模型_v0.5.xlsx"
+   "file": "quanta/dist/20261224_廣達個股模型_v0.5.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9362,7 +9412,8 @@
      "PL!J41"
     ]
    ],
-   "file": "wistron/dist/20261224_緯創個股模型_v0.5.xlsx"
+   "file": "wistron/dist/20261224_緯創個股模型_v0.5.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9560,7 +9611,8 @@
      "PL!J38"
     ]
    ],
-   "file": "wiwynn/dist/20261224_緯穎個股模型_v0.3.xlsx"
+   "file": "wiwynn/dist/20261224_緯穎個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9743,7 +9795,8 @@
      "PL!I41"
     ]
    ],
-   "file": "dell/dist/20261225_戴爾個股模型_v0.4.0.xlsx"
+   "file": "dell/dist/20261225_戴爾個股模型_v0.4.0.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9946,7 +9999,8 @@
      "PL!J38"
     ]
    ],
-   "file": "smci/dist/20261224_美超微個股模型_v0.4.xlsx"
+   "file": "smci/dist/20261224_美超微個股模型_v0.4.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10104,7 +10158,8 @@
      "PL!G51"
     ]
    ],
-   "file": "delta/dist/20261225_台達電個股模型_v0.6.0.xlsx"
+   "file": "delta/dist/20261225_台達電個股模型_v0.6.0.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10272,7 +10327,8 @@
      "PL!G42"
     ]
    ],
-   "file": "avc/dist/20261225_奇鋐個股模型_v0.4.xlsx"
+   "file": "avc/dist/20261225_奇鋐個股模型_v0.4.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10480,7 +10536,8 @@
      "PL!J50"
     ]
    ],
-   "file": "liteon/dist/20261225_光寶個股模型_v0.5.0.xlsx"
+   "file": "liteon/dist/20261225_光寶個股模型_v0.5.0.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10643,7 +10700,8 @@
      "PL!G42"
     ]
    ],
-   "file": "auras/dist/20261224_雙鴻個股模型_v0.3.xlsx"
+   "file": "auras/dist/20261224_雙鴻個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10851,7 +10909,8 @@
      "PL!J41"
     ]
    ],
-   "file": "jentech/dist/20261224_健策個股模型_v0.3.xlsx"
+   "file": "jentech/dist/20261224_健策個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10999,7 +11058,8 @@
      "PL!G39"
     ]
    ],
-   "file": "arm/dist/20261224_Arm個股模型_v0.4.xlsx"
+   "file": "arm/dist/20261224_Arm個股模型_v0.4.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -11207,7 +11267,8 @@
      "PL!J47"
     ]
    ],
-   "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx"
+   "file": "ase/dist/20261224_日月光投控個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -11415,7 +11476,8 @@
      "PL!J44"
     ]
    ],
-   "file": "umc/dist/20261225_聯電個股模型_v0.3.xlsx"
+   "file": "umc/dist/20261225_聯電個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -11600,7 +11662,8 @@
      "PL!J44"
     ]
    ],
-   "file": "vis/dist/20261224_世界先進個股模型_v0.4.xlsx"
+   "file": "vis/dist/20261224_世界先進個股模型_v0.4.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -11753,7 +11816,8 @@
      "PL!G36"
     ]
    ],
-   "file": "tuc/dist/20261224_台燿個股模型_v0.3.xlsx"
+   "file": "tuc/dist/20261224_台燿個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -11961,7 +12025,8 @@
      "PL!J44"
     ]
    ],
-   "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx"
+   "file": "mpi/dist/20261224_旺矽個股模型_v0.3.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12169,7 +12234,8 @@
      "PL!J57"
     ]
    ],
-   "file": "intc/dist/20261224_英特爾個股模型_v0.2.xlsx"
+   "file": "intc/dist/20261224_英特爾個股模型_v0.2.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12377,7 +12443,8 @@
      "PL!J44"
     ]
    ],
-   "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
+   "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12545,7 +12612,8 @@
      "PL!G34"
     ]
    ],
-   "file": "tel/dist/20261225_東京威力科創個股模型_v0.2.xlsx"
+   "file": "tel/dist/20261225_東京威力科創個股模型_v0.2.xlsx",
+   "unit": "¥B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12730,7 +12798,8 @@
      "PL!J33"
     ]
    ],
-   "file": "vrt/dist/20261225_Vertiv個股模型_v0.2.0.xlsx"
+   "file": "vrt/dist/20261225_Vertiv個股模型_v0.2.0.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12910,7 +12979,8 @@
      "PL!L108"
     ]
    ],
-   "file": "abb/dist/20261225_ABB個股模型_v0.2.0.xlsx"
+   "file": "abb/dist/20261225_ABB個股模型_v0.2.0.xlsx",
+   "unit": "US$B"
   },
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
@@ -13090,7 +13160,8 @@
      "PL!J77"
     ]
    ],
-   "file": "wpg/dist/20261224_大聯大個股模型_v0.2.xlsx"
+   "file": "wpg/dist/20261224_大聯大個股模型_v0.2.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
@@ -13275,7 +13346,8 @@
      "PL!J36"
     ]
    ],
-   "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx"
+   "file": "kaori/dist/20261224_高力個股模型_v0.2.xlsx",
+   "unit": "NT$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -13359,6 +13431,7 @@
   "cash": {
    "basis": "現金流",
    "file": "microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx",
+   "unit": "US$B",
    "label": "自由現金流扣股利五年合計（基準情境 B；A 360.0、C 245.4）",
    "values": [
     [
@@ -13433,6 +13506,7 @@
   "cash": {
    "basis": "現金流",
    "file": "amazon/dist/20261225_Amazon個股模型_v0.4.0.xlsx",
+   "unit": "US$B",
    "label": "自由現金流扣股利五年合計（基準情境 B；A 306.6、C 163.7）",
    "values": [
     [
@@ -13507,6 +13581,7 @@
   "cash": {
    "basis": "現金流",
    "file": "alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx",
+   "unit": "US$B",
    "label": "自由現金流扣股利五年合計（基準情境 B；A 32.8、C -176.6）",
    "values": [
     [
@@ -13581,6 +13656,7 @@
   "cash": {
    "basis": "現金流",
    "file": "oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx",
+   "unit": "US$B",
    "label": "自由現金流扣股利五年合計（基準情境 B；A 155.7、C 48.8）",
    "values": [
     [
@@ -13655,6 +13731,7 @@
   "cash": {
    "basis": "現金流",
    "file": "meta/dist/20261225_Meta個股模型_v0.2.5.xlsx",
+   "unit": "US$B",
    "label": "自由現金流扣股利五年合計（基準情境 B；A -46.0、C 22.8）",
    "values": [
     [
@@ -13729,6 +13806,7 @@
   "cash": {
    "basis": "現金流",
    "file": "spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx",
+   "unit": "US$B",
    "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A 70.5、C -190.2）",
    "values": [
     [
@@ -13803,6 +13881,7 @@
   "cash": {
    "basis": "現金流",
    "file": "coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx",
+   "unit": "US$B",
    "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -157.1、C -43.7）",
    "values": [
     [
@@ -13877,6 +13956,7 @@
   "cash": {
    "basis": "現金流",
    "file": "nebius/dist/20261224_Nebius個股模型_v0.6.7.xlsx",
+   "unit": "US$B",
    "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -145.9、C -71.7）",
    "values": [
     [
@@ -13951,6 +14031,7 @@
   "cash": {
    "basis": "現金流",
    "file": "whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx",
+   "unit": "US$M",
    "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -2,103.8、C -757.3）",
    "values": [
     [
@@ -14019,6 +14100,7 @@
   "cash": {
    "basis": "現金流",
    "file": "minimax/dist/20261225_MiniMax收支模型_v0_3_0.xlsx",
+   "unit": "$M",
    "label": "F06 營運燒錢（經調整淨利）＋F07 算力預付與自建資本支出",
    "values": [
     [
@@ -14134,7 +14216,8 @@
      "Funding!I16"
     ]
    ],
-   "file": "zhipu/dist/20261224_智譜個股模型_v0_2.xlsx"
+   "file": "zhipu/dist/20261224_智譜個股模型_v0_2.xlsx",
+   "unit": "RMB 億"
   },
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
@@ -14171,7 +14254,8 @@
      "Funding!I13"
     ]
    ],
-   "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+   "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx",
+   "unit": "$B"
   },
   "pxq": {
    "gw": [
@@ -14240,6 +14324,16 @@
     "value": 0.85,
     "cell": "PxQ!H41",
     "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+   },
+   "hold_fleet": {
+    "value": 9.79562678672823,
+    "cell": "PxQ!G54",
+    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+   },
+   "ratio_fleet": {
+    "value": 1.18799627578296,
+    "cell": "PxQ!G64",
+    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
    }
   }
  },
@@ -14276,7 +14370,8 @@
      "Funding!I14"
     ]
    ],
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx",
+   "unit": "$B"
   },
   "v2": true,
   "ipo": false,

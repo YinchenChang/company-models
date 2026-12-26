@@ -7,7 +7,7 @@ hq: 美國德州奧斯汀 [外部・未經本專案檢核：CrowdStrike 10-K FY2
 founded: 2011 [外部・未經本專案檢核：CrowdStrike 10-K FY2026 Item 1，2026-03]
 employees: 10,698（2026-01-31）；11,706（2026-07-31）[本專案：crowdstrike/data/facts_crowdstrike.csv 全職員工數]
 fiscal_year_end: 1 月底
-asof: 2026-11-23
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -32,7 +32,7 @@ asof: 2026-11-23
 - 地區（FY2026）：美國 66.8%、EMEA 16.3%、亞太 10.3%、其他 6.6% [本專案：data/facts_crowdstrike.csv 營收地區四列；占比換算]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 93.8（資安次產業，與 Palo Alto Networks 並列最高；其餘 Cloudflare、Fortinet、Okta、Zscaler 為 77）[本專案：map/dist/data.json 資安次產業 companies]。
+- 在本圖歸在「資安」次產業 [本專案：產業地位資料]。
 - 平台整併是主軸：採用 6 個以上模組的客戶占 51%，8 個以上占 26%（Q2 FY2027）；Falcon Flex 帳戶 ARR US$2.29B，約占 ARR 39% [本專案：data/research_crowdstrike.md (4)]。
 - 客戶黏性：美元淨留存率 FY2026 為 115%（FY2025 為 112%）；RPO（已簽約未認列營收）US$10.7B [本專案：data/research_crowdstrike.md (4)]。
 - 定價單位：本專案模型用「受保護單位 × 每單位模組數 × 每模組年費」推 ARR，三者都是 Assumed，是承重輸入 [本專案：crowdstrike/README.md 命題與已知限制]。
@@ -54,15 +54,15 @@ asof: 2026-11-23
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Palo Alto Networks | 資安平台（防火牆、雲端、SOC）；同走平台整併，併購 CyberArk | 本專案未建立（地位分數同為 93.8） | [本專案：data/research_crowdstrike.md (8)；map/dist/data.json] |
-| SentinelOne | 端點防護 | 本專案未建立（僅作同業 P/S 比較） | [本專案：crowdstrike/README.md v0.2.1] |
-| Zscaler、Okta、Cloudflare、Fortinet | 零信任網路、身分、網路安全 | 本專案未建立（地位分數 77） | [本專案：map/dist/data.json] |
+| Palo Alto Networks | 資安平台（防火牆、雲端、SOC）；同走平台整併，併購 CyberArk | 本專案未建立 | [本專案：data/research_crowdstrike.md (8)；map/dist/data.json] |
+| SentinelOne | 端點防護 | 本專案未建立（僅作同業 P/S 比較） | [本專案：crowdstrike/README.md] |
+| Zscaler、Okta、Cloudflare、Fortinet | 零信任網路、身分、網路安全 | 本專案未建立 | [本專案：map/dist/data.json] |
 | Microsoft | 端點與身分防護，隨作業系統與辦公套件打包 | 本專案未建立 | [外部・未經本專案檢核] |
 | AI 平台業者（Anthropic 等） | 以模型直接做程式碼與弱點掃描安全功能 | 本專案未建立 | [本專案：data/research_crowdstrike.md (5)(8)] |
 
 - 2026-02-20 Anthropic 發表 Claude Code Security 後，CRWD 兩日跌近 20%，市場擔心 AI 平台能自建防護 [本專案：data/research_crowdstrike.md (8)]。
 - 另一面，公司把 Claude、OpenAI 都當通路與合作夥伴 [外部新聞：CrowdStrike 新聞稿（IR）]；本專案研究包記錄公司稱 AI 擴大攻擊面是需求來源 [本專案：data/research_crowdstrike.md (8)]。
-- 現價 P/S 約為同業中位數的 4.4 倍，代表市場給的是平台溢價 [本專案：crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx Val!B19]。
+- 現價 P/S 約為同業中位數的 3.7 倍，代表市場給的是平台溢價 [本專案：crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx Val!B19]。
 
 ## 主要客戶
 - 財報揭露的客戶集中度：10-K 稱「業務不依賴任何特定終端客戶」，未揭露占營收 10% 以上的客戶；客戶逾 88,000 家（含託管資安服務商〔MSSP〕的終端客戶）[外部・未經本專案檢核：CrowdStrike 10-K FY2026 Customers 節，2026-03]。
@@ -103,13 +103,13 @@ asof: 2026-11-23
 ## 需要觀察的事項
 - 價格保留與 AI 代理單位數｜本專案兩項承重 Assumed（ero、pf 與代理單位比），決定 AI 淨效果是正是負 [本專案：crowdstrike/README.md 承重 Assumed 2；Thesis 頁]｜公司揭露 AIDR 絕對 ARR 時
 - 美元淨留存率與 Flex 轉換增幅｜用來檢驗定價是否受壓；FY2026 為 115%，Flex 轉換平均 ARR 增逾 40% [本專案：data/research_crowdstrike.md (4)(5)]｜Q3 FY2027 財報（預計 2026 年 12 月初）
-- ARR 軌跡｜公司 FY2027 期末 ARR 指引 6,603.0M–6,611.9M，模型為 6,685M [本專案：data/facts_crowdstrike.csv FY2027 期末 ARR 指引；crowdstrike/README.md 承重 Assumed 1]｜Q3 FY2027 財報
-- 推論成本｜模型情境 B 的增量推論成本約占 non-GAAP 營業成本 6.9%，不是主要風險 [本專案：crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx README!A7]｜Tokenomics 快照更新時
+- ARR 軌跡｜公司 FY2027 期末 ARR 指引 6,712.2M–6,716.2M（Q3 FY2027 新聞稿），模型為 6,685M [本專案：20261224_CrowdStrike個股模型_v0.4.xlsx In!E113、README!A28]｜Q4 FY2027 財報
+- 推論成本｜模型情境 B 的增量推論成本約占 non-GAAP 營業成本 7.0%，不是主要風險 [本專案：crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx README!A7]｜Tokenomics 快照更新時
 - SBC 與 GAAP 利益率｜SBC 約占營收 23%，GAAP 營業利益率仍為負，是 DCF 與 non-GAAP 口徑差距主因 [本專案：data/research_crowdstrike.md (6)；README!A8]｜Q3 FY2027 財報
 - 法律與資料品質｜DOJ／SEC 就營收認列與 ARR 報告的資訊請求未有結論；Delta 案在證據開示 [本專案：crowdstrike/README.md 風險登錄]｜10-Q／8-K 披露
 
 ## 來源
-1. 本專案：`software_ai/crowdstrike/data/research_crowdstrike.md`；`data/facts_crowdstrike.csv`；`README.md`；`dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx`（README、Val）；`software_ai/map/dist/data.json`
+1. 本專案：`software_ai/crowdstrike/data/research_crowdstrike.md`；`data/facts_crowdstrike.csv`；`README.md`；`dist/20261224_CrowdStrike個股模型_v0.4.xlsx`（README、Val）；`software_ai/map/dist/data.json`
 2. [CrowdStrike Form 10-K FY2026](https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm)（2026-03）
 3. [CrowdStrike 2026 Proxy Statement（DEF 14A）](https://www.sec.gov/Archives/edgar/data/1535527/000110465926055599/tm2532333-4_def14a.htm)（2026-04）
 4. [Vanguard Group Schedule 13G/A](https://www.sec.gov/Archives/edgar/data/0001535527/000010290926001050/primary_doc.xml)（2026-03-26）

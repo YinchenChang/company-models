@@ -7,7 +7,7 @@ hq: 美國加州帕羅奧圖 [外部・未經本專案檢核]
 founded: 2011（公司設立於 7 月）[外部・未經本專案檢核]
 employees: 898（2025-12-31）[本專案：research_applovin.md 第 6 節]
 fiscal_year_end: 12 月底
-asof: 2026-11-23
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -32,10 +32,10 @@ asof: 2026-11-23
 - 毛利率 2026 年前三季 88.7%，GAAP 營業利益率 78.0%；資料中心成本占營收 9.0% [本專案：research_applovin.md 第 6、5 節]。
 
 ## 市場定位與產業位置
-- 在行動應用廣告科技中，AppLovin 同時握有買方需求與賣方版位，並以模型提高撮合價值；本專案在 AI 軟體地圖把它放在「數位廣告」次產業，產業地位分數 75.3、次產業內排第 5 [本專案：map/dist/data.json position]。
-- 市場對它的定價遠高於同業：現行 P/S 17.81 倍，同業中位 6.48 倍（2026-11-13）[本專案：data/peer_ps_20261113.json]。
+- 在行動應用廣告科技中，AppLovin 同時握有買方需求與賣方版位，並以模型提高撮合價值；在本圖歸在「數位廣告」次產業 [本專案：產業地位資料]。
+- 市場對它的定價遠高於同業：現行 P/S 約 22.0 倍，同業中位 7.42 倍（6 家，2026-12-24）[本專案：20261224_AppLovin個股模型_v0.4.xlsx Val!B98；data/relmult_hist/out/peer_ps_20261225_applovin.json]。
 - 客戶集中：10-K 載明 2023–2025 年沒有任何單一客戶占營收或應收帳款 10% 以上 [外部・未經本專案檢核：AppLovin 10-K FY2025 附註，2026-02-19]。
-- 平台依賴：營收有相當比例流經 Apple App Store、Google Play 與 Meta 上的應用，其中部分平台也是競爭者；本專案模型未將此風險量化 [外部・未經本專案檢核：AppLovin 10-K FY2025 風險因素，2026-02-19；本專案：applovin/dist 20261117_AppLovin個股模型_v0.2.3.xlsx README!A36]。
+- 平台依賴：營收有相當比例流經 Apple App Store、Google Play 與 Meta 上的應用，其中部分平台也是競爭者；本專案模型未將此風險量化 [外部・未經本專案檢核：AppLovin 10-K FY2025 風險因素，2026-02-19；本專案：applovin/dist 20261224_AppLovin個股模型_v0.4.xlsx README!A36]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -53,10 +53,10 @@ asof: 2026-11-23
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Meta、Google（Alphabet） | 廣告網路、行動應用安裝廣告 | 現行 P/S 6.80、7.71 倍 | [本專案：data/peer_ps_20261113.json] |
-| Unity | 應用變現與廣告技術 | 現行 P/S 8.14 倍 | [本專案：data/peer_ps_20261113.json] |
-| The Trade Desk | 程式化廣告需求端 | 現行 P/S 2.05 倍 | [本專案：data/peer_ps_20261113.json] |
-| Pinterest、Reddit | 平台自有廣告 | 現行 P/S 2.32、6.15 倍 | [本專案：data/peer_ps_20261113.json] |
+| Meta、Google（Alphabet） | 廣告網路、行動應用安裝廣告 | 現行 P/S 7.81、7.64 倍（2026-12-24） | [本專案：applovin/dist/20261224_AppLovin個股模型_v0.4.xlsx Val!B96、B97] |
+| Unity | 應用變現與廣告技術 | 現行 P/S 10.79 倍（2026-12-24） | [本專案：applovin/dist/20261224_AppLovin個股模型_v0.4.xlsx Val!B95] |
+| The Trade Desk | 程式化廣告需求端 | 現行 P/S 2.43 倍（2026-12-24） | [本專案：applovin/dist/20261224_AppLovin個股模型_v0.4.xlsx Val!B93] |
+| Pinterest、Reddit | 平台自有廣告 | 現行 P/S 2.53、7.20 倍（2026-12-24） | [本專案：applovin/dist/20261224_AppLovin個股模型_v0.4.xlsx Val!B92、B94] |
 
 - 同業名單取自本專案對 APP 的相對估值比較組；各家市占本專案未建立。
 - 新的分流來源是 AI 聊天介面：ChatGPT 廣告年化營收約 10 億美元，並接安裝歸因，皆為二手報導 [本專案：research_applovin.md 第 5 節]。
@@ -96,14 +96,14 @@ asof: 2026-11-23
 
 ## 需要觀察的事項
 - 安裝量年增｜2026 年前三季 −7%，營收成長靠單價；若單價成長收斂而安裝量未回升，模型的營收增量會落到情境 C [本專案：research_applovin.md 第 4 節；Thesis!A1]｜2026Q4 財報（日期待公司公告）。
-- 新模型（AXON）AI 提升與新垂直增量｜模型基準假設 FY2027 AI 提升 +8%、新垂直增量 +10%，是承重輸入；反解顯示要撐住現價需分別約 28.5%、30.2% [本專案：20261117_AppLovin個股模型_v0.2.3.xlsx Recon!B33:C34]｜2026Q4 財報與 2027Q1 指引。
-- 資料中心成本率｜基準 9.0%，歷史高點 13.6%（FY2023），回升會壓低營業利益率 [本專案：20261117_AppLovin個股模型_v0.2.3.xlsx README!A15]｜每季 10-Q。
-- AI 聊天介面分流｜ChatGPT 廣告與安裝歸因進展決定分流侵蝕幅度 [本專案：20261117_AppLovin個股模型_v0.2.3.xlsx README!A25、A32]｜持續追蹤。
-- 訴訟與監管｜集體訴訟損失未估、模型類債列 0；SEC 結案說法待主要文件確認 [本專案：20261117_AppLovin個股模型_v0.2.3.xlsx README!A26；research_applovin.md 第 9 節]｜內華達改制生效與訴訟裁定。
-- 折現率｜模型 β 2.03，DCF 對折現率極敏感 [本專案：20261117_AppLovin個股模型_v0.2.3.xlsx Val!B17、README!A27]｜隨市場利率與波動更新。
+- 新模型（AXON）AI 提升與新垂直增量｜模型基準假設 FY2027 AI 提升 +15.25%、新垂直增量 +10%，是承重輸入；反解顯示要撐住現價需分別約 35.5%、29.1%（各只改一項） [本專案：20261224_AppLovin個股模型_v0.4.xlsx In!E53、E56、Recon!C35、C36]｜2026Q4 財報與 2027Q1 指引。
+- 資料中心成本率｜基準 9.0%，歷史高點 13.6%（FY2023），回升會壓低營業利益率 [本專案：20261224_AppLovin個股模型_v0.4.xlsx README!A15]｜每季 10-Q。
+- AI 聊天介面分流｜ChatGPT 廣告與安裝歸因進展決定分流侵蝕幅度 [本專案：20261224_AppLovin個股模型_v0.4.xlsx README!A25、A32]｜持續追蹤。
+- 訴訟與監管｜集體訴訟損失未估、模型類債列 0；SEC 結案說法待主要文件確認 [本專案：20261224_AppLovin個股模型_v0.4.xlsx README!A26；research_applovin.md 第 9 節]｜內華達改制生效與訴訟裁定。
+- 折現率｜模型 β 2.03，DCF 對折現率極敏感 [本專案：20261224_AppLovin個股模型_v0.4.xlsx Val!B17、README!A27]｜隨市場利率與波動更新。
 
 ## 來源
-1. software_ai/applovin/data/research_applovin.md、data/facts_applovin.csv、data/peer_ps_20261113.json、README.md、dist/20261117_AppLovin個股模型_v0.2.3.xlsx；software_ai/map/dist/data.json（本專案檔案）
+1. software_ai/applovin/data/research_applovin.md、data/facts_applovin.csv、data/relmult_hist/out/peer_ps_20261225_applovin.json、README.md、dist/20261224_AppLovin個股模型_v0.4.xlsx；software_ai/map/dist/data.json（本專案檔案）
 2. [AppLovin 10-K FY2025](https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm)（2026-02-19）
 3. [AppLovin 2026 PRE 14A](https://www.sec.gov/Archives/edgar/data/1751008/000175100826000019/app-20260410.htm)（2026-04-10）
 4. [AppLovin 8-K 財務長異動](https://www.sec.gov/Archives/edgar/data/1751008/000175100823000070/app-20231103.htm)（2023-11-03）

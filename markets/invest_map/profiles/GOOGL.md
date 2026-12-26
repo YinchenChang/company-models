@@ -7,11 +7,11 @@ hq: 美國加州山景城 [外部・未經本專案檢核]
 founded: 1998（Google）；2015（Alphabet 控股架構） [外部・未經本專案檢核]
 employees: 約 198,933（2026Q2）[本專案：alphabet_facts_20261008.json op.emp.2026q2]
 fiscal_year_end: 12 月底
-asof: 2026-10-27
+asof: 2026-12-26
 ---
 
 ## 一句話定位
-靠搜尋與 YouTube 廣告賺錢的公司，同時經營三大雲之一 Google Cloud，並自研 AI 晶片 TPU；AI 方面既自用（Gemini、搜尋）也對外出租或出售 TPU 算力。[外部・未經本專案檢核] 本專案個股模型 v0.3 的命題是：AI 改變搜尋之後 Search 的變現能否守住，同時 Google Cloud（含 TPU）能否把翻倍的資本支出變成營收 [本專案：alphabet/README.md 命題]。
+靠搜尋與 YouTube 廣告賺錢的公司，同時經營三大雲之一 Google Cloud，並自研 AI 晶片 TPU；AI 方面既自用（Gemini、搜尋）也對外出租或出售 TPU 算力。[外部・未經本專案檢核] 本專案個股模型 v0.3.14 的命題是：AI 改變搜尋之後 Search 的變現能否守住，同時 Google Cloud（含 TPU）能否把翻倍的資本支出變成營收 [本專案：alphabet/README.md 命題]。
 
 ## 公司在做什麼
 - 搜尋與廣告：使用者免費搜尋，廣告主按點擊付費；AI 摘要等新功能也放在搜尋裡 [外部・未經本專案檢核]。
@@ -22,23 +22,23 @@ asof: 2026-10-27
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| **Google Services**（分部） | 廣告與消費端訂閱、裝置 | 85.1%（3,427.2 億美元）；9M26 78.5% | 2025；2026 前三季 | [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K9、Q!L9；Derived＝÷Q!K14、Q!L14] |
-| 　Search & other | 搜尋廣告、地圖等 | 55.7%（2,245.3 億美元）；9M26 52.3% | 2025；9M26 | [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K5、Q!L5；Derived] |
-| 　YouTube ads | 影音廣告 | 10.0%（403.7 億美元）；9M26 9.0% | 2025；9M26 | [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K6、Q!L6；Derived] |
-| 　Google Network | 放在第三方網站與 App 的廣告 | 7.4%（297.9 億美元）；9M26 6.1% | 2025；9M26 | [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K7、Q!L7；Derived] |
-| 　Subscriptions, platforms, and devices | YouTube／Google One 訂閱、Play 商店、Pixel | 11.9%（480.3 億美元）；9M26 11.1% | 2025；9M26 | [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K8、Q!L8；Derived] |
-| **Google Cloud**（分部） | 雲端與 AI 算力（含 TPU）、Workspace | 14.6%（587.1 億美元）；9M26 21.1% | 2025；9M26 | [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K11、Q!L11；Derived] |
-| **Other Bets**（分部） | Waymo 等新事業 | 0.4%（15.4 億美元）；9M26 0.3% | 2025；9M26 | [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K12、Q!L12；Derived] |
+| **Google Services**（分部） | 廣告與消費端訂閱、裝置 | 85.1%（3,427.2 億美元）；9M26 78.5% | 2025；2026 前三季 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K9、Q!L9；Derived＝÷Q!K14、Q!L14] |
+| 　Search & other | 搜尋廣告、地圖等 | 55.7%（2,245.3 億美元）；9M26 52.3% | 2025；9M26 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K5、Q!L5；Derived] |
+| 　YouTube ads | 影音廣告 | 10.0%（403.7 億美元）；9M26 9.0% | 2025；9M26 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K6、Q!L6；Derived] |
+| 　Google Network | 放在第三方網站與 App 的廣告 | 7.4%（297.9 億美元）；9M26 6.1% | 2025；9M26 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K7、Q!L7；Derived] |
+| 　Subscriptions, platforms, and devices | YouTube／Google One 訂閱、Play 商店、Pixel | 11.9%（480.3 億美元）；9M26 11.1% | 2025；9M26 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K8、Q!L8；Derived] |
+| **Google Cloud**（分部） | 雲端與 AI 算力（含 TPU）、Workspace | 14.6%（587.1 億美元）；9M26 21.1% | 2025；9M26 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K11、Q!L11；Derived] |
+| **Other Bets**（分部） | Waymo 等新事業 | 0.4%（15.4 億美元）；9M26 0.3% | 2025；9M26 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K12、Q!L12；Derived] |
 
-- 另有 Alphabet 層級避險損益 2025 年 −1.27 億、9M26 +1.20 億美元；合計 4,028.36 億（2025）、3,572.69 億美元（9M26）＝全公司營收，核對列為 0 [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!K13、Q!L13、Q!K14、Q!L14、Q!K15]。
-- 成長最快的是 Cloud：近四季（2025Q4–2026Q3）931.69 億美元，比前四季 529.96 億增 75.8%；2026Q3 單季 307.09 億美元 [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!M11、Q!N11、Q!I11；Derived]。
-- 分部營業利益 9M26：Google Services 1,192.90 億、Google Cloud 265.33 億、Other Bets −59.46 億美元 [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Q!L18、Q!L19、Q!L20]；Cloud 營業利益率 9M26 為 35.1% [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx PL!E52]。
+- 另有 Alphabet 層級避險損益 2025 年 −1.27 億、9M26 +1.20 億美元；合計 4,028.36 億（2025）、3,572.69 億美元（9M26）＝全公司營收，核對列為 0 [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!K13、Q!L13、Q!K14、Q!L14、Q!K15]。
+- 成長最快的是 Cloud：近四季（2025Q4–2026Q3）931.69 億美元，比前四季 529.96 億增 75.8%；2026Q3 單季 307.09 億美元 [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!M11、Q!N11、Q!I11；Derived]。
+- 分部營業利益 9M26：Google Services 1,192.90 億、Google Cloud 265.33 億、Other Bets −59.46 億美元 [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Q!L18、Q!L19、Q!L20]；Cloud 營業利益率 9M26 為 35.1% [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx PL!E52]。
 - 公司未揭露 AI 營收 [本專案：alphabet company.json callFacts.aiRunRateNote]。
 
 ## 市場定位與產業位置
 - 雲端市占：本專案未建立。
-- 已簽約未認列營收 5,195 億美元，其中 Google Cloud 5,139 億，略多於一半在 24 個月內認列 [本專案：alphabet_facts_20261008.json rpo.2026q2、rpo.cloud.2026q2]。
-- Anthropic 是關鍵客戶兼被投資公司：本專案推估其雲端承諾約占 Cloud backlog 22%（下限）[本專案：alphabet_facts_20261008.json rp.anthropic.rpoShare]；持股推估 11%–14% [本專案：alphabet_facts_20261008.json rp.anthropic.stake.implied]。
+- 2026Q3 剩餘履約義務 5,677 億美元，其中 Google Cloud 5,608 億，略多於 55% 在 24 個月內認列 [本專案：alphabet_facts_2026q3.json rpo.10q.2026q3、rpo.cloud.10q.2026q3、rpo.share24m.10q.2026q3]。
+- Anthropic 是關鍵客戶兼被投資公司：本專案推估其雲端承諾約占 Cloud backlog 22%（下限，2026Q2 口徑）[本專案：alphabet_facts_20261008.json rp.anthropic.rpoShare]；持股推估 11%–14% [本專案：alphabet_facts_20261008.json rp.anthropic.stake.implied]。
 - 公司稱仍供不應求，算力配置優先順序為前沿模型研發、其次 Cloud [本專案：alphabet_facts_20261008.json guid.supply]；2026Q3 起擴大租用第三方算力過渡，包括向 SpaceX 每月約 9.2 億美元 [本專案：alphabet_facts_20261008.json guid.thirdParty、rent.spacex]。
 
 ## 管理層與經營風格
@@ -58,7 +58,7 @@ asof: 2026-10-27
 |---|---|---|---|
 | Amazon（AWS） | 公有雲、自研 AI 晶片 | 市占本專案未建立；AWS 2025 營收 1,287.3 億美元 | [本專案：amazon_facts_20261008.json is.AWS.rev.fy2025] |
 | Microsoft（Azure） | 公有雲、AI 助手 | 市占本專案未建立；Azure FY2026 營收 1,019.4 億美元 | [本專案：microsoft_facts_20261008.json prod27.azure.fy2026] |
-| Meta | 數位廣告 | NTM EV/EBITDA 10.79 倍 | [本專案：alphabet/data/peers_ads_20261009.json META] |
+| Meta | 數位廣告 | NTM EV/EBITDA 11.02 倍 | [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx In!E54] |
 | Oracle（OCI） | AI 機房出租 | 市占本專案未建立；OCI FY2026 營收 181.0 億美元 | [本專案：oracle_facts_20261007.json is.rev.iaas.fy2026] |
 
 - 各家雲端營收期間不同，只能比量級 [判斷]。
@@ -101,25 +101,24 @@ asof: 2026-10-27
 - 2026-12-08｜Waymo 擴大德州（達拉斯、休士頓）與佛州（邁阿密、奧蘭多、坦帕）服務範圍，合計新增逾 230 平方英里｜全自駕商業覆蓋面積擴大 [外部新聞：Waymo 官方部落格]
 - 2026-11-24｜完成發行合計 C$60 億加幣優先票據，分四期（2029、2034、2038、2066 年到期，票面利率 4.100%–6.000%）｜持續舉債支應 AI 資本支出，增加有息負債 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-28｜Q3 財報：營收 1,275.77 億美元、稀釋 EPS 2.12 美元；Google Cloud 營收 307.09 億、營業利益 111.21 億；資本支出 513.55 億，單季自由現金流 −90.65 億；Cloud 積壓 5,610 億｜Cloud 獲利續強，但資本支出已超過營運現金流 [本專案：alphabet_facts_2026q3.json is.rev.total.2026q3、is.epsDil.2026q3、is.rev.cloud.2026q3、is.ebit.cloud.2026q3、cf.capex.2026q3、cf.fcf.2026q3、rpo.cloud.2026q3]
-- 2026-10-28｜2026 資本支出指引維持 1,950–2,050 億美元，2027 年「顯著增加」；Q3 以 ATM 發行普通股淨額 124 億、發行票據 287 億｜開始以發股與舉債支應資本支出；模型 2026-10-29 滾到 v0.3.1，收支關卡基準由 +1,800.5 億轉為負值；現行 v0.3.13 為約 −28 億 [本專案：alphabet_facts_2026q3.json guid.capex.2026.oct、guid.capex.2027.oct、atm.q3.netProceeds、debt.iss.2026q3；20261206_Alphabet個股模型_v0.3.13.xlsx CF!C6]
+- 2026-10-28｜2026 資本支出指引維持 1,950–2,050 億美元，2027 年「顯著增加」；Q3 以 ATM 發行普通股淨額 124 億、發行票據 287 億｜開始以發股與舉債支應資本支出；模型基準情境五年自由現金流扣股利為 −408 億美元 [本專案：alphabet_facts_2026q3.json guid.capex.2026.oct、guid.capex.2027.oct、atm.q3.netProceeds、debt.iss.2026q3；20261225_Alphabet個股模型_v0.3.14.xlsx CF!C6]
 - 2026-10｜SpaceX 算力租約起租，每月約 9.2 億美元至 2029-06｜短期用租的補產能，Cloud 利潤率受壓 [本專案：alphabet_facts_20261008.json rent.spacex]
-- 2026-10-28｜Q3 財報盤後發布（預定）｜下一個驗證點 [外部新聞：days.to（稱公司 IR 已確認）]
 - 2026-08｜發行美元票據 250 億美元（2028–2066 年到期）｜資本支出部分改由舉債支應 [本專案：alphabet company.json callFacts.postQShortDated]
 
 ## 需要觀察的事項
-- Search 變現（命題核心）｜保守情境（AI 助理分流 20%、每次查詢變現 −10%）FY2028 Search & other 2,842 億美元，比基準 3,325 億少 14.5%；Google Services 營業利益率 30.3%（基準 34.2%）[本專案：20261206_Alphabet個股模型_v0.3.13.xlsx PL!I131、PL!I72、PL!I169、PL!I110；alphabet/README.md 重點觀察 2]｜Q4 財報（約 2027-02 初）的 Search 年增
-- Cloud 能否抵銷｜保守情境 FY2028 Google Cloud 營業利益比 2025 年增加 719 億美元，是 Services 營業利益損失 335 億的 214%（v0.3 為 141%）[本專案：alphabet/README.md 重點觀察 2]｜Q4 財報的 Cloud 營收、營業利益率與 backlog
-- 自用 AI 的讀法｜AI 算力約七成自用（對外比例 30% 為模型假設）。Andy 2026-10-27 定讀法 2（自用 AI 價值中性）為主值：加權目標價 234.53 美元；讀法 1（只計成本）166.95 美元，是敏感度最大的一項 [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Val!B20、B21；Sens!D4]｜財報對 AI 算力自用與 Cloud 配置的說法
-- AI 折舊進損益｜基準情境合併營業利益率（財報口徑）由 2025 年 32.0% 降到 FY2028 22.3% [本專案：20261206_Alphabet個股模型_v0.3.13.xlsx PL!D109、PL!I109]｜Q4 財報的 2027 年資本支出指引（公司稱「顯著增加」）
-- 現金與股東回饋｜五年（2026–2030）自由現金流扣股利：基準約 −28 億美元（接近 0）、保守 −1,479.3 億美元，模型判定需要舉債且減少回購[本專案：20261206_Alphabet個股模型_v0.3.13.xlsx CF!C6、D6、C9]；地圖收支關卡以容忍帶（±500 億美元）視為接近 0、維持通過，待 Andy 決定 [本專案：alphabet/README.md 開頭]；現價 265.29 美元（2026-11-20 收盤），加權目標價上檔空間 −11.6%，模型評級「中立」[本專案：20261206_Alphabet個股模型_v0.3.13.xlsx Val!B9、B11、B14]｜Q4 財報給出 2027 年資本支出數字後重判收支關卡
-- Anthropic 集中度與 TPU 對外銷售認列｜[本專案：alphabet_facts_20261008.json rp.anthropic.rpoShare、guid.tpuRev]｜Q3 10-Q
+- Search 變現（命題核心）｜保守情境（AI 助理分流 20%、每次查詢變現 −10%）FY2028 Search & other 2,673 億美元，比基準 3,126 億少 14.5%；Google Services 營業利益率 27.0%（基準 31.2%）[本專案：20261225_Alphabet個股模型_v0.3.14.xlsx PL!I131、PL!I72、PL!I169、PL!I110]｜Q4 財報（約 2027-02 初）的 Search 年增
+- Cloud 能否抵銷｜保守情境 FY2028 Google Cloud 營業利益比 2025 年增加 771 億美元；同年 Services 營業利益比基準少 315 億美元 [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx PL!D153、I153、I150、I91]｜Q4 財報的 Cloud 營收、營業利益率與 backlog
+- 自用 AI 的讀法｜AI 算力約七成自用（對外比例 30% 為模型假設）。模型主值採讀法 2（自用 AI 價值中性）；改用讀法 1（只計成本）加權目標價下降 28%，是敏感度最大的一項 [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx Val!A20、A21；Sens!E4]｜財報對 AI 算力自用與 Cloud 配置的說法
+- AI 折舊進損益｜基準情境合併營業利益率（財報口徑）由 2025 年 32.0% 降到 FY2028 20.9% [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx PL!D109、PL!I109]｜Q4 財報的 2027 年資本支出指引（公司稱「顯著增加」）
+- 現金與股東回饋｜五年（2026–2030）自由現金流扣股利：情境 A 約 +328 億、基準 −408 億、保守 −1,766 億美元，模型判定三情境都需要舉債且減少回購 [本專案：20261225_Alphabet個股模型_v0.3.14.xlsx CF!B6、C6、D6、C9]｜Q4 財報給出 2027 年資本支出數字後重判
+- Anthropic 集中度與 TPU 對外銷售認列｜[本專案：alphabet_facts_20261008.json rp.anthropic.rpoShare、guid.tpuRev]｜2026 年 10-K
+- 目標價與評等見地圖可投資性頁與個股閱讀頁。
 
 ## 來源
-1. 本專案：alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx（Q、PL、CF、Val、Sens）、alphabet/README.md、alphabet/docs/reports/20261027_alphabet_v0.3_分部架構.md（2026-10-27）
-2. 本專案：alphabet/data/alphabet_facts_20261008.json、alphabet/company.json、alphabet/data/peers_ads_20261009.json（2026-10-08／09）
+1. 本專案：alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx（Q、PL、CF、Val、Sens）、alphabet/README.md、alphabet/docs/reports/20261027_alphabet_v0.3_分部架構.md（2026-10-27）
+2. 本專案：alphabet/data/alphabet_facts_20261008.json、alphabet/company.json（2026-10-08／09）
 3. 本專案：amazon/data/amazon_facts_20261008.json、microsoft/data/microsoft_facts_20261008.json、oracle/data/oracle_facts_20261007.json
 4. [Alphabet 2026 委託書 DEF 14A（管理層名單）](https://www.sec.gov/Archives/edgar/data/0001652044/000130817926000342/goog2025_courtesy-pdf.pdf)（2026-04）
-5. [Alphabet earnings date（days.to）](https://days.to/alphabet-earnings)（擷取 2026-10-25）
-6. [Alphabet Form 8-K（加幣票據）](https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm)（2026-11-24）
-7. [Waymo holidays expansion（Waymo 部落格）](https://waymo.com/blog/shorts/holidays-expansion-26/)（2026-12-08）
-8. [Waymo x Swiss Re 220 million mile study（Waymo 部落格）](https://waymo.com/blog/2026/12/swissre220milestudy/)（2026-12-10）
+5. [Alphabet Form 8-K（加幣票據）](https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm)（2026-11-24）
+6. [Waymo holidays expansion（Waymo 部落格）](https://waymo.com/blog/shorts/holidays-expansion-26/)（2026-12-08）
+7. [Waymo x Swiss Re 220 million mile study（Waymo 部落格）](https://waymo.com/blog/2026/12/swissre220milestudy/)（2026-12-10）
