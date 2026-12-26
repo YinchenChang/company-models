@@ -31,11 +31,11 @@ asof: 2026-12-26
 
 - 兩期各自合計約 100%（營收 FY2025 US$63.9B、FY2026 106.5B）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Q!B4、Q!G4]。
 - AI 內 XPU 約 70%、網通約 30%（FY2026 推估）；Q3 FY26 法說稱 XPU 73%（二手）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Q!G10、Q!J10]。
-- non-GAAP 毛利率 FY2025 78.6% → FY2026 75.0% → 模型 FY2027 66.4%（代購 HBM 稀釋）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Q!B13、Q!G13、PL!E11]。
+- non-GAAP 毛利率 FY2025 78.6% → FY2026 75.0% → 模型 FY2027 66.3%（代購 HBM 稀釋）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Q!B13、Q!G13、PL!E11]。
 
 ## 市場定位與產業位置
 - 本專案推算 CY2027 Broadcom 占 ASIC 金額 59.5%、顆數 55% [本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!D61、Units!D62]；外部：Counterpoint 約 60%（口徑未說明）、JPMorgan 高階 ASIC 80–85% [本專案：先驗比對_AVGO_20261023.md 資料表]。
-- ASIC 整體在 CY2027 加速器金額中占 19.9%（Broadcom 模型）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!D59]；NVIDIA 模型對應約 20%，先驗比對推導 14–19%，三者並列 [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D34:D36；先驗比對_AVGO_20261023.md B6a]。
+- ASIC 整體在 CY2027 加速器金額中占 21.3%（Broadcom 模型）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!D59]；NVIDIA 模型對應約 21%，先驗比對推導 14–19%，三者並列 [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D34:D36；先驗比對_AVGO_20261023.md B6a]。
 - 客戶集中：6 家 XPU 客戶合計占 AI 營收 73%；Anthropic 預計 2027 年成為最大 XPU 客戶 [本專案：先驗比對_AVGO_20261023.md 資料表]。
 
 ## 管理層與經營風格
@@ -50,10 +50,10 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI 加速器、網通 | CY2027 加速器金額份額 72.8%（Broadcom 模型與 NVIDIA 模型一致） | [本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!C24；20261224_NVIDIA個股模型_v0.4.xlsx Units!D32] |
+| NVIDIA | AI 加速器、網通 | CY2027 加速器金額份額 70.9%（Broadcom 模型與 NVIDIA 模型一致） | [本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!C24；20261224_NVIDIA個股模型_v0.4.xlsx Units!D32] |
 | Marvell | 客製 ASIC | 2027 約 8%（Counterpoint）／10–12%（JPMorgan） | [本專案：先驗比對_AVGO_20261023.md 資料表] |
 | 聯發科（MediaTek） | Google TPU 部分版本 | 市占本專案未建立；情境 A FY2027 AI ASIC 營收 NT$491.0B | [本專案：20261224_聯發科個股模型_v0.4.xlsx PL!E7] |
-| AWS Trainium（非 Broadcom） | 自研 AI 晶片 | CY2027 加速器金額份額 3.3% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D35] |
+| AWS Trainium（非 Broadcom） | 自研 AI 晶片 | CY2027 加速器金額份額 3.5% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D35] |
 
 - 模型假設 Broadcom 在 Google TPU 的份額由 90%（2026）降到 75%（2028）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!C5:E5]。
 
@@ -87,8 +87,8 @@ asof: 2026-12-26
 - 2026-09-02｜FY2026 Q3 財報：營收 US$29.6B、AI 16.7B；Q4 指引營收 34.8B、AI 21.7B（實績 35.4B、22.3B）；公司展望 FY2027 AI 約 115B（12-09 上修為 125B）、FY2028 約 230B [本專案：20261224_Broadcom個股模型_v0.7.xlsx Q!E4、E7、F4、F7、Recon!B6、B8；avgo/README.md]；Google TPU v8i 開始量產出貨、OpenAI 首代 XPU 出貨 [外部新聞：Constellation Research]
 
 ## 需要觀察的事項
-- FY2028 AI 營收 230B 的可達性｜要對上，Broadcom XPU 顆數需為模型的 1.90 倍（基準情境 B；情境 A 1.63 倍）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!E11、C11]｜1Q FY27 財報與公司展望更新
-- 毛利率下滑幅度｜模型 FY2027 66.4%，低於共識隱含約 71.3% 與公司 1Q FY27 指引約 71%，差在代購 HBM 比例 [本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!C32、B32、B42]｜同上
+- FY2028 AI 營收 230B 的可達性｜要對上，Broadcom XPU 顆數需為模型的 2.15 倍（基準情境 B；情境 A 1.68 倍）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!E11、C11]｜1Q FY27 財報與公司展望更新
+- 毛利率下滑幅度｜模型 FY2027 66.3%，低於共識隱含約 71.3% 與公司 1Q FY27 指引約 71%，差在代購 HBM 比例 [本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!C32、B32、B42]｜同上
 - 客戶融資曝險｜約 92B，若全損約等於模型 FY2027 淨利 1.07 倍 [本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!B34、C36]｜Anthropic 上市進度、OpenAI 融資條款
 - Google TPU 份額（聯發科分食）｜份額假設 90%→75% 是 Assumed [本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!C5:E5]｜Google 下一代 TPU 供應商消息
 - 目標價與評等見地圖可投資性頁與個股閱讀頁。

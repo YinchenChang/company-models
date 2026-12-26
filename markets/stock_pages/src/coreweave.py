@@ -488,7 +488,7 @@ rf_txt = S("表13", "ke 說明", "Val", "F5")
 rf_date = re.search(r"美債 10 年期 (\d{4}-\d{2}-\d{2})", rf_txt).group(1)
 dates = [["股價與同業股價（模型採用）", px_date], ] + ([] if SAMEPX else [[f"最新收盤（模型未採用）：{fmt(px2, 2)} 美元", px2_date]]) + [["財報", "2026 年第三季（新聞稿 2026-11-10、10-Q 2026-11-12）"], ["同業共識擷取日", "2026-11-13"], ["無風險利率", rf_date], ["市場共識目標價", cons_date], ["上游版本", "Tokenomics v22.0、Wattonomics v0.3.5"]]
 t13 = tcard("t13", "表 13", "模型自己的核對列都通過嗎？這份資料多新？",
-           f"模型版本 {ver}，建置代號 {build_id}，狀態 <b>{status}</b>（＝敏感度快照與現行輸入一致）。數字核對列全數為 0；核對列中不通過的是現金流折現有效性：樂觀與基準兩個情境的永續價值超過企業價值，持續換新的走法不成立，所以企業價值改取停止換新的算法（表 2）。" + (f"股價與同業股價都已用每週換價的 {px_date} 收盤（{fmt(px, 2)} 美元）。" if SAMEPX else f"<b>股價停在 {px_date}</b>（{fmt(px, 2)} 美元）；{px2_date} 收盤是 {fmt(px2, 2)} 美元，若只換現價、其他不動，上檔 {spct(up2)}。"),
+           f"模型版本 {ver}，敏感度快照狀態 <b>{status}</b>。數字核對列全數為 0；核對列中不通過的是現金流折現有效性：樂觀與基準兩個情境的永續價值超過企業價值，持續換新的走法不成立，所以企業價值改取停止換新的算法（表 2）。" + (f"股價與同業股價都已用每週換價的 {px_date} 收盤（{fmt(px, 2)} 美元）。" if SAMEPX else f"<b>股價停在 {px_date}</b>（{fmt(px, 2)} 美元）；{px2_date} 收盤是 {fmt(px2, 2)} 美元，若只換現價、其他不動，上檔 {spct(up2)}。"),
            table(["核對列（應為 0）", "值", "結果"], chk_rows) + table(["資料項", "資料日期"], dates, num_from=9),
            "核對列取自模型各頁。" + ("" if SAMEPX else f"「只換現價」是本頁的簡化計算：同業比較目標價用的同業股價也停在 {px_date}，同業股價變動後目標價也會變，所以這個數字只表示方向。"),
            f"PL!J5；Val!C76、C80、F5、A102；Fund!D17；CF!H114；Debt!E26；Sens!C{r_snap}、D{r_status}、D{r_bid}；RevDCF!C9；Coord!D54；markets/prices/closes_latest.csv。")
@@ -545,7 +545,7 @@ tiles = [
 ]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 資金缺口"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
 sub = f"個股閱讀頁 v1.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜讀 Tokenomics v22.0（量是模型自設；資料中心層只作對照）｜金額單位：十億美元；每股：美元"
-foot = (f"資料：{wb.rel}（個股模型計算程式的輸出，建置代號 {build_id}）、{WSNAP}、markets/prices/closes_latest.csv。"
+foot = (f"資料：{wb.rel}（個股模型計算程式的輸出）、{WSNAP}、markets/prices/closes_latest.csv。"
         "本頁數字由程式自上述資料讀出或換算（頁首「這次改了什麼」取自本次修正的紀錄）；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含借券、流通量與時點的判斷。")
 out = page("CoreWeave（CRWV）個股閱讀頁", sub, rate, banner, tiles, obs, navs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot)

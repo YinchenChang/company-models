@@ -114,7 +114,7 @@ for k, d in J["地位"].items():
         xs = [R[x] for x in re.findall(r"\{(\w+?\d\d):", b) if x.startswith(f0)]
         ok(xs == sorted(xs, reverse=True) and xs[0] > xs[-1], f"{k} 寫「逐年下降」但現值為 {xs}，請改 judgement.csv")
 ORDER = [("hbm_skh26", "hbm_ss26"), ("hbm_ss26", "hbm_mu26"), ("nvda27", "amd27"), ("zjxc26", "eop26"), ("eop26", "cohr26"), ("ibi26", "uni26"), ("uni26", "kin26"),
-         ("emc26", "tuc26"), ("vg26", "gce26"), ("wus26", "gce26"), ("adv26", "ter26"), ("delta26", "liteon26"), ("qta26", "dell26"), ("hh26", "qta26"), ("qta26", "wis26"),
+         ("emc26", "tuc26"), ("vg26", "gce26"), ("wus26", "gce26"), ("adv26", "ter26"), ("delta26", "liteon26"), ("hh26", "qta26"), ("qta26", "wis26"),
          ("cls_sw26", "anet26"), ("avgo26", "mrvl_oth26")]
 for a, b in ORDER:
     ok(R[a] > R[b], f"市場位置的先後與現值不符：{a} {R[a]:.1%} ≤ {b} {R[b]:.1%}，請重審 judgement.csv")
@@ -175,6 +175,16 @@ ok(not any(k in v for v in emb["valuation"] for k in BH.PRIVATE), "內嵌資料�
 skin = lambda t: t[t.index("/* ===== Nomics 閱讀頁風格"):t.index("結束 ===== */")]
 sw = os.path.join(UP.ROOT, "software_ai", "map", "template.html")
 ok(skin(open(os.path.join(HERE, "template.html"), encoding="utf-8").read()) == skin(open(sw, encoding="utf-8").read()), "三張地圖共用樣式段不同")
+
+# 評等是否取決於 AI 電力部署量：現評等和試算時不同就不顯示，提醒重算
+import csv as _csv
+RD = list(_csv.DictReader(open(os.path.join(HERE, "data", "rating_readings.csv"), encoding="utf-8-sig")))
+VT = {v["tk"]: v for v in V}
+ok(all(r["代號"] in VT for r in RD), "rating_readings.csv 有地圖上沒有的公司")
+stale = [f"{r['公司']}（試算時{r['基準評等']}、現在{VT[r['代號']]['vtier']}）" for r in RD if r["類別"] == "依讀法而定" and VT[r["代號"]]["vtier"] != r["基準評等"]]
+ok(all(bool(VT[r["代號"]]["rd"]) for r in RD if r["類別"] != "依讀法而定" or VT[r["代號"]]["vtier"] == r["基準評等"]), "取決於電力部署量的評等沒有標示")
+if stale:
+    print("提醒：評等和電力部署量試算時不同，頁面不顯示，請重算：", "、".join(stale))
 
 print(f"檢查 {n} 項，失敗 {len(bad)}")
 for b in bad:

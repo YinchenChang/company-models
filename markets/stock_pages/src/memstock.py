@@ -176,6 +176,7 @@ def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cu
            f"<b>證據：</b>{qn} 記憶體營業利益 {fmt(op1, 1)} {m.munit}（一年前 {fmt(op0, 1)}）{est}；現價是 2027 年基準每股盈餘的 {fmt(pe27, 1)} 倍。",
            f"<b>承重假設是 2028 年回落多深。</b>基準：一般 DRAM 合約價 {spct(fd28 if fyq else d28, 0)}、每股盈餘 {spct(e28, 0)}；沒有實證。量（HBM）換低，目標價只變動 {spct(m.alt_d)}。",
            "<b>最需要觀察：</b>每季合約價報價是否比模型路徑更早、更深回落；HBM 單價與市占；公司法說的位元出貨與售價。"]
+    if HK.get("edge"): banner = banner.replace("<p>", "<p>" + HK["edge"], 1)
     if HK.get("banner"): banner = HK["banner"]
     if HK.get("obs"): obs = [obs[0]] + HK["obs"]
     if HK.get("c0_add"): c0x = HK["c0_add"]; sec1 = sec1.replace("所以現價要成立，需要接近樂觀情境的價格與 HBM 路徑。", c0x, 1) if "所以現價要成立，需要接近樂觀情境的價格與 HBM 路徑。" in sec1 else sec1

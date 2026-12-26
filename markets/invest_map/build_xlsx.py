@@ -143,7 +143,7 @@ def spacex_text(p, chain, fcf):
 
 def published_ledger():
     """已發布的 Tokenomics 名稱快照裡的 token 帳倍數；只用來在方法頁說明與採用值的差別。"""
-    d = json.load(open(UP.newest("tools/nomics_pages/data/tokenomics_names_snapshot_v*.json"), encoding="utf-8"))
+    d = json.load(open(UP.newest("tools/nomics_pages/data/tokenomics_names_snapshot_*.json"), encoding="utf-8"))
     return float(d["items"]["L1_TokLedger_2026Q2"]["values"])
 
 

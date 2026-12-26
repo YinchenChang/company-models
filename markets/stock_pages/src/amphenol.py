@@ -3,7 +3,7 @@
 用法（在 company-models 根目錄或任一 worktree）：python3 markets/stock_pages/src/amphenol.py 輸出.html 清單.json"""
 import sys, os
 import stocklib
-stocklib.REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+stocklib.REPO = os.environ.get("REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from hwfam import *
 
 m = M("Amphenol", "amphenol/dist/*Amphenol個股模型_v*.xlsx", unit="美元", munit="十億美元")
@@ -57,7 +57,7 @@ tp_te = sens_case("同業比較法：只用美股連接器與光纖", "圖1", "�
 tp_aiup = next(N("圖1", "AI 營收 ×1.2 的加權目標價", "Sens", f"C{i}") for i in sorted(m.idx["Sens"]) if str(m.idx["Sens"][i].get("B", "")).startswith("AI 營收（2027–2032）") and U(m.idx["Sens"][i]["C"]) > m.up)
 m.why_noalt = (f"本模型不另做兩讀數並列的目標價；量改讀 Wattonomics 換算值（AI 營收乘讀數比）列為敏感度一案："
                f"加權目標價 {fmt(tp_altw, 2)} {un}（相對模型 {spct(tp_altw / tp - 1)}，{rating(U(tp_altw))}）")
-props = [["AI 營收的量", f"AI IT 資本支出 2026 {fmt(cy[0], 0)} → 2028 {fmt(cy[2], 0)} → 2029 {fmt(cy[3], 0)} 十億美元", "讀 Siliconomics v0.25 基準；2029 年比 2028 年少，AI 營收跟著降"],
+props = [["AI 營收的量", f"AI IT 資本支出 2026 {fmt(cy[0], 0)} → 2028 {fmt(cy[2], 0)} → 2029 {fmt(cy[3], 0)} 十億美元", "讀 Siliconomics v0.26 基準；2029 年比 2028 年少，AI 營收跟著降"],
          ["AI 營收的起點", f"2026 年約 {fmt(ai26, 1)} 十億美元（IT datacom 的七成）", "公司說第三季 AI 約占 IT datacom 四分之三；全年七成是假設"],
          ["銅高速互連的份額", f"2026 年校準為 AI 銅互連市場的 {pct(shcu, 1)}；基準 2027 ×{fmt(cush[0], 2)}、2029 起 ×{fmt(cush[2], 2)}", f"假設。公開資料沒有份額數字；保守情境 2027 ×{fmt(cuC[0], 2)}、2029 起 ×{fmt(cuC[2], 2)}：新機櫃平台增加的部分，三分之一被別家拿走"],
          ["銅轉光", f"網通模型已含 2029 年 scale-up 光學兩成，基準不再另外折減；保守情境 2028 ×{fmt(cpC[1], 2)}、2029 ×{fmt(cpC[2], 2)}，等於轉光比網通模型早一年", "假設。公司第三季法說：互連需求增加同時帶動銅與光；沒有公開證據顯示轉光比網通模型快"],
@@ -92,19 +92,20 @@ limits = ["AI 營收中銅與其他內容的拆分、銅份額與轉光折減都
 pend = m.std_pend()
 pend.insert(0, f"<b>同業名單是否保留 Credo。</b>Credo 的前瞻本益比是四家最低，四家中位數 {fmt(m.pe_peer, 1)} 倍因此偏低。不含 Credo 時加權目標價 {fmt(tp_nocr, 2)} {un}（{spct(U(tp_nocr))}，{rating(U(tp_nocr))}）。預設：維持現行名單（看結果前定好）。")
 pend.insert(1, f"<b>2028 年以後的 AI 資本支出。</b>這是模型與共識的主要差距。2028 年營收若照共識，加權目標價是 {fmt(tp_c28, 2)} {un}（{spct(U(tp_c28))}，{rating(U(tp_c28))}）。預設：照 Siliconomics，等上游更新。")
-sec9 = m.sec_data(inval, pend, limits, upstream="Siliconomics v0.25（部署 GW、每 GW IT 資本支出）與 AI 網通模型 v0.2.3（銅互連強度）")
+sec9 = m.sec_data(inval, pend, limits, upstream="Siliconomics v0.26（部署 GW、每 GW IT 資本支出）與 AI 網通模型 v0.2.3（銅互連強度）")
 r_dcf, r_cmp = rating(U(m.tp_dcf)), rating(U(m.tp_cadj))
 banner = (f"<p>Amphenol 現價 {fmt(px, 2)} 美元（{m.px_date}），加權目標價 <b>{fmt(tp, 2)} 美元（{spct(m.up)}）</b>，{m.rate}。"
-          f"<b>在門檻上，放空、中立都站得住，不宜單獨作為方向依據：</b>目標價只要多 {pct(m.up_b[1] / tp - 1, 0)} 就是中立；2028 年營收照共識是 {fmt(tp_c28, 2)}，{rating(U(tp_c28))}。</p>"
+          f"<b>2028 年營收怎麼看，會翻轉評等：</b>照市場共識，目標價是 {fmt(tp_c28, 2)}（{spct(U(tp_c28))}），{'剛好' if abs(tp_c28 / m.up_b[1] - 1) < .01 else ''}{'變成' if rating(U(tp_c28)) != m.rate else '仍是'}{rating(U(tp_c28))}。中立線是 {fmt(m.up_b[1], 2)}，比模型目標價高 {pct(m.up_b[1] / tp - 1, 0)}。</p>"
           f"<p>現金流折現 {fmt(m.tp_dcf, 2)}（{r_dcf}），同業比較 {fmt(m.tp_cadj, 2)}（{r_cmp}）。</p>")
 obs = m.std_obs([
     f"<b>兩種估值方法{'一致' if r_dcf == r_cmp else '不一致'}。</b>只看現金流折現是{r_dcf}（{spct(U(m.tp_dcf))}），只看同業比較是{r_cmp}（{spct(U(m.tp_cadj))}）；本公司不做相對倍數調整，所以沒有第三個讀法。各占一半後是{m.rate}。",
-    f"<b>什麼會讓評等變成中立？</b>2028 年營收照共識（{fmt(tp_c28, 2)} {un}）、AI 營收 2027 年起多兩成（{fmt(tp_aiup, 2)}），任何一項成立就變中立；同業只用 TE 與 Corning 是 {fmt(tp_te, 2)}，{'仍是放空、只差一點' if tp_te < 0.75 * px else '也會變中立'}。沒有任何一項會變成強力放空。模型 {fmt(tp, 0)} {un}低於分析師目標價最低值 85（平均 {fmt(cons_tp, 2)}，stockanalysis 2026-12-01）。"])
-sec1, banner, obs = m.core(sec1, banner, obs, f"2027 年模型和共識幾乎一樣（每股盈餘 {fmt(eps27, 2)} 對 {fmt(cons27, 2)} {un}），差在 2028 年以後。市場用約 {fmt(pe_own, 0)} 倍本益比，等於假設 AI 成長延續；模型照 Siliconomics 的部署量，AI 資本支出 2028 年只小增（{fmt(cy[1], 0)} → {fmt(cy[2], 0)} 十億美元）、2029 年 {fmt(cy[3], 0)}。",
+    f"<b>什麼會讓評等變成中立？</b>中立線是 {fmt(0.75 * px, 2)} {un}。2028 年營收照共識是 {fmt(tp_c28, 2)}，{rating(U(tp_c28))}；AI 營收 2027 年起多兩成是 {fmt(tp_aiup, 2)}，{'仍是放空、只差一點' if tp_aiup < 0.75 * px else '也會變中立'}；同業只用 TE 與 Corning 是 {fmt(tp_te, 2)}，{'仍是放空、只差一點' if tp_te < 0.75 * px else '也會變中立'}。模型 {fmt(tp, 0)} {un}低於分析師目標價最低值 85（平均 {fmt(cons_tp, 2)}，stockanalysis 2026-12-01）。"])
+sec1, banner, obs = m.core(sec1, banner, obs, f"2027 年模型比共識{'高' if eps27 > cons27 else '低'} {pct(abs(eps27 / cons27 - 1), 0)}（每股盈餘 {fmt(eps27, 2)} 對 {fmt(cons27, 2)} {un}），差在 2028 年以後。市場用約 {fmt(pe_own, 0)} 倍本益比，等於假設 AI 成長延續；模型照 Siliconomics 的部署量，AI 資本支出 2028 年只小增（{fmt(cy[1], 0)} → {fmt(cy[2], 0)} 十億美元）、2029 年 {fmt(cy[3], 0)}。",
                            "每季訂單與訂單出貨比、IT datacom 的 AI 占比，以及 Siliconomics 2028–2029 年部署量修訂。", "情境差在銅份額、轉光速度、其他 AI 內容與非 AI 成長。")
+m.peer_src = lambda: ""   # 同業說明在下面自己換
 m.finish("Amphenol（APH）個股閱讀頁", "金額：美元；曆年制；每股已按 2026-09 一拆二調整", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
 p = sys.argv[1]; t = open(p, encoding="utf-8").read()
-_p = m.std_pend()
+_p = [plain(x) for x in m.std_pend()]
 for a_, b_ in (("（倍數是用較早的前瞻每股盈餘按股價變動換算，假設共識每股盈餘不變）", "（倍數＝這一天的收盤 ÷ 未來 12 個月共識每股盈餘；共識是 11 月底到 12 月中的資料）"),
                ("（用較早的前瞻每股盈餘按股價變動換算）", "（收盤；共識每股盈餘是 11 月底到 12 月中的資料）"),
                (_p[-2], f"<b>同業比較法的期間。</b>目標時點是股價日加 12 個月，用那之後 12 個月的每股盈餘（{fmt(m.eps_ntm, 2)} 美元），乘上同業現在的倍數；等於假設同業倍數一年後不變。全庫個股同一口徑。"),

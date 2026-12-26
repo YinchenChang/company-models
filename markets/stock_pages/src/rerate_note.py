@@ -16,7 +16,7 @@ t = open(page, encoding="utf-8").read(); site = os.path.join(SP, "site", key + "
 mver, pxd = re.search(r"｜模型 (v[\d.]+)｜(?:現價日|最新收盤) (\d{4}-\d\d-\d\d)", t).groups()
 r1 = re.search(r"<b>評等：([^。<]+)。</b>", t)[1]
 rating = lambda u: "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
-f = lambda v: f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.1f}" if abs(v) >= 100 else f"{v:,.2f}"
+f = lambda v: f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.1f}" if abs(v) >= 100 else f"{v + 1e-9:,.2f}"   # 加 1e-9：6.005 印成 6.01，和前次頁面一致
 p = lambda u: f"{u:+.1%}".replace("-", "−")
 u0, um, u1 = d["tp0"] / d["px0"] - 1, d["tp0"] / px - 1, tp / px - 1
 assert rating(u0) == d["r0"] and rating(u1) == r1, (key, u0, u1, r1)

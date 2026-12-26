@@ -1,6 +1,6 @@
 """個股閱讀頁共用元件：讀個股模型（計算程式輸出的活頁簿，經 tools/textdb/export_cells.py 轉成文字）、龍捲風圖、頁面骨架。
 只用標準函式庫與 lib.py（Nomics 閱讀頁 v3 的共用元件）。頁上每個數字都經 reg() 登錄來源格。"""
-import csv, os, subprocess, sys, glob, statistics, tempfile
+import csv, json, os, re, subprocess, sys, glob, statistics, tempfile
 import lib
 from lib import reg, esc, fmt, pct, C, tag, table, card, line_chart, bar_chart, hbar_chart
 
@@ -25,6 +25,21 @@ class WB:
             except ValueError:
                 pass
             self.cells[(r["sheet"], r["cell"])] = v
+        self.overlay()
+
+    def overlay(self):
+        """敏感度快照過期的檔（sens_overlay.json）：Sens 頁換成重跑後的值；只換仍是舊值的格，目標價已變就要求重跑。"""
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sens_overlay.json")
+        o = json.load(open(p, encoding="utf-8")).get(self.rel.split(os.sep)[0]) if os.path.exists(p) else None
+        if not o:
+            return
+        same = lambda a, b: a == b or (isinstance(a, float) and isinstance(b, (int, float)) and abs(a - b) <= 1e-9 * max(1, abs(b)))
+        old = [c for c, (a, b) in o["cells"].items() if same(self.cells.get(("Sens", c)), a) and not same(self.cells.get(("Sens", c)), b)]
+        if not old:   # 模型已用新快照重建
+            return
+        judge(same(self.cells[tuple(o["target_cell"].split("!"))], o["target"]), "敏感度快照過期：sens_overlay.json 是另一個目標價時跑的，要重跑")
+        for c in old:
+            v = o["cells"][c][1]; self.cells[("Sens", c)] = float(v) if isinstance(v, (int, float)) else v
 
     def raw(self, sheet, cell):
         return self.cells.get((sheet, cell))
@@ -48,6 +63,24 @@ def rating(up):
 
 
 RCOL = {"強力買進": "#008a17", "買進": "#00b894", "中立": "#9aa0a6", "放空": "#f47230", "強力放空": "#ec4647"}
+
+
+def judge(cond, msg):
+    """手寫句子的前提。成立就照寫；不成立時預設直接停（不能印出和數字相反的話），
+    STOCK_LENIENT=1（batch_reissue.py 出草稿時）改為記一行「需改寫」，該頁在改好之前不能 --apply。"""
+    if cond:
+        return
+    if os.environ.get("STOCK_LENIENT") != "1":
+        raise AssertionError(msg)
+    print("需改寫：" + str(msg).replace("\n", " "), file=sys.stderr)
+
+
+def len_check(banner, obs):
+    """頁首與重點觀察的篇幅：200／750 字是寫作目標，超過只提醒（換價或換模型時數字多一兩位就會超過）；240／850 字才停。"""
+    a, b = textlen(banner), sum(textlen(x) for x in obs)
+    assert len(obs) <= 5 and a <= 240 and b <= 850, (len(obs), a, b)
+    if a > 200 or b > 750:
+        print(f"篇幅提醒：頁首 {a} 字、重點觀察 {b} 字", file=sys.stderr)
 
 
 def spct(v, d=1):
@@ -141,12 +174,38 @@ def sec(sid, title, note=""):
     return f'<h2 class="sec" id="{sid}">{esc(title)}</h2>' + (f'<p class="secn">{note}</p>' if note else "")
 
 
+_MK = {"nand": "NAND 市場模型", "memory": "記憶體市場模型", "equipment": "設備市場模型", "network": "網通市場模型"}
+PLAIN = [   # 出頁時統一換成白話；活頁簿原文與各產生程式都不必改
+    (r"(\S{0,4}讀數|敏感度與情境|敏感度|情境)快照狀態 ?(<b>)?CURRENT(?:／CURRENT)?(</b>)?(?:（＝與現行輸入一致）)?", r"\1試算\2和現行模型一致\3"),
+    (r"另一側讀數快照狀態 ?(<b>)?不適用(</b>)?", r"\1沒有另一側讀數\2"),
+    (r"狀態 (<b>)?CURRENT(</b>)?", r"試算\1和現行模型一致\2"),
+    (r"CURRENT／CURRENT", "都和現行模型一致"),
+    (r"(?<![A-Za-z_])CURRENT(?![A-Za-z_])", "和現行模型一致"),
+    (r"預設：一併交方法與規格線檢查。", ""),
+    (r"兩種(?:估值)?方法一致([：。])", r"單看任一種估值方法，評等都一樣\1"),
+    (r"閉式公式|閉式換算", "公式計算"),
+    (r"markets/prices/closes_latest\.csv", "每週收盤價檔"),
+    (r"(?:siliconomics/data/)?baseline_status\.json", "上游現行基準檔"),
+    (r"markets/(nand|memory|equipment|network) ?(?![\w/])", lambda m: _MK[m[1]] + (" " if m[0].endswith(" ") else "")),
+    (r"資料：(?:[\w.-]+/)+(?=[^/<>（]+\.xlsx)", "資料："),   # 檔名含空格者
+    (r"取 in\.csv ", "取輸入表的"),
+    (r"對照：FY2027 起每顆＝市場層 pa_amd(?:（k_rec 只解釋 2026 售價）)?", "對照：2027 會計年度起每顆售價直接用市場模型的 AMD 每顆價格"),
+    (r"(?<![\w:/.%=\"'-])(?:[\w.-]+/)+([\w.-]+\.(?:xlsx|json|csv|md))", r"\1"),   # 檔案路徑只留檔名（網址不動）
+]
+
+
+def plain(t):
+    for a, b in PLAIN:
+        t = re.sub(a, b, t)
+    return t
+
+
 def page(title, sub, rate, banner, tiles, obs, navs, body, foot):
     col = RCOL[rate]
     tl = "".join(f'<div class="tile"><div class="k">{esc(k)}</div><div class="v">{v} <span class="u">{esc(u)}</span></div><div class="n">{esc(n)}</div></div>' for k, v, u, n in tiles)
     nv = "".join(f'<a href="#{cid}">{esc(t)}</a>' for cid, t in navs)
     ob = "".join(f"<li>{x}</li>" for x in obs)
-    return f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return plain(f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><style>{lib.CSS}{CSS2.replace("VARCOL", col)}</style></head><body><div class="wrap">
 <header><h1>{esc(title)}</h1><p class="sub">{sub}</p></header>
 <div class="banner"><span class="rt">{esc(rate)}</span>{banner}</div>
@@ -154,7 +213,7 @@ def page(title, sub, rate, banner, tiles, obs, navs, body, foot):
 <div class="lead"><h3>重點觀察</h3><ol>{ob}</ol></div>
 <nav>{nv}</nav>
 {body}
-<footer>{foot}</footer></div><div id="tip"></div><script>{lib.JS}</script></body></html>'''
+<footer>{foot}</footer></div><div id="tip"></div><script>{lib.JS}</script></body></html>''')
 
 
 def textlen(html_s):

@@ -83,6 +83,41 @@ def pct(x, d=0):
     return f"{'+' if x >= 0 else '−'}{abs(x) * 100:.{d}f}%"
 
 
+def _readings():
+    import csv
+    return {r["代號"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "rating_readings.csv"), encoding="utf-8-sig"))}
+
+
+READ = _readings()
+
+
+def rating_note(val):
+    """上游改版造成的評等改變（data/rating_note.csv）；現評等已不是表上「到」的那一級就不列。"""
+    T = {v["tk"]: v["vtier"] for v in val}; G = {}
+    for r in csv.DictReader(open(os.path.join(HERE, "data", "rating_note.csv"), encoding="utf-8-sig")):
+        if T.get(r["代號"]) == r["到"]:
+            G.setdefault((r["日期"], r["原因"]), {}).setdefault((r["由"], r["到"]), []).append(r["公司"])
+    return "".join(f"{d} 因 {w}而改變評等的有 {sum(map(len, g.values()))} 家：" + "；".join(f"{'、'.join(n)}（{a}→{b}）" for (a, b), n in g.items()) + "。" for (d, w), g in G.items())
+
+
+def reading_txt(r, tier):
+    """評等是否取決於 AI 電力部署量（data/rating_readings.csv）：較高＝由晶片出貨回推、較低＝由機房完工回推。
+    地圖現評等和試算時不同（例如換價後）就不顯示，由 check_map.py 提醒重算。"""
+    if r["類別"] == "沒有完整試算":
+        return "AI 電力部署量改變時的評等沒有完整試算"
+    if r["基準評等"] != tier:
+        return ""
+    alt = [f"{n}時是{r[k]}" for n, k in (("較高", "較高讀法評等"), ("較低", "較低讀法評等")) if r[k] != tier]
+    return "評等取決於 AI 電力部署量：估得" + "、".join(alt) if alt else ""
+
+
+def online_txt(px_dt):
+    """回本數字假設的上線時點：校準點 2026 年第二季中點（2026.375）加 px_dt 年。"""
+    t = 2026.375 + px_dt
+    y, f = int(t), t - int(t)
+    return f"{y} 年" + ("年初" if f < 0.2 else "年中" if 0.4 <= f <= 0.6 else "年底" if f > 0.85 else f"第 {int(f * 4) + 1} 季")
+
+
 def make_lead(d):
     """先講結論：四點，依頁首問題的順序（錢從哪來與能否回本 → 流到哪一層 → 哪些環節守得住 → 評價注意）。
     數字與措辭都由資料決定；條件不成立時換另一種說法。每點 130 字以內（check_map.py 檢查）。"""
@@ -95,7 +130,7 @@ def make_lead(d):
     out.append(f"<b>錢最終要靠 AI 服務營收來付{'，但現在還不夠，由雲端大廠現金流與借款先墊' if d['fund']['short'] else ''}</b>。"
                f"2027 年新機器首年營收估為年持有成本的 {fy['lo']:.1f}–{fy['hi']:.1f} 倍、六年平均 {life['lo']:.1f}–{life['hi']:.1f} 倍"
                + (f"；成本偏高時首年下緣只有 {hc['lo']:.1f} 倍" if hc["lo"] < 1 <= fy["lo"] else "")
-               + f"。前提：產能全賣掉、token 每年{'只便宜' if g < 0 else '漲價'}約 {abs(g):.0%}。")
+               + f"。前提：{online_txt(d['params']['px_dt'])}上線、產能全賣掉、token 每年{'只便宜' if g < 0 else '漲價'}約 {abs(g):.0%}。")
     # 2 流到哪一層
     L3 = sorted((s for s in d["segments"] if s["mid"] is not None), key=lambda s: -s["mid"])
     cx, it = G["每 GW 資本支出：合計｜VR200"]["base"], G["每 GW 資本支出：IT 設備｜VR200"]["base"]
@@ -287,6 +322,7 @@ def main():
             "b1src": d["悲觀情境候選 1 來源"] or "", "b2src": d["悲觀情境候選 2 來源"] or "",
             "dcf_tp": num(d["DCF 目標價"]), "cmp_tp": num(d["同業目標價（進加權）"]), "cmp_un": num(d["同業目標價（未調整）"]),
             "dcf_u": num(d["DCF 空間"]), "cmp_u": num(d["同業空間"]), "mult": num(d["同業倍數調整"]), "legs": d["兩種方法"] or "",
+            "rd": reading_txt(READ[tk], d["分級"]) if tk in READ else "", "rdc": READ[tk]["類別"] if tk in READ else "",
             "tier_un": d["不調整時評等"] or "", "edge": num(d["離評等門檻"]), "cap": d["倍數碰上下限"] or "", "coord": d["兩讀數評等"] or "",
             "cons": num(d["共識目標價"]), "dcfsame": d["悲觀 DCF 無資訊"] == "是", "gb": num(d["五年合計（US$B）"]),
             "gminy": num(d["最低一年"]), "gminl": d["最低一年年度"] or "",
@@ -305,13 +341,13 @@ def main():
         "meta": {"version": os.path.basename(src).split("_")[-1].replace(".xlsx", ""),
                  "book": os.path.basename(src), "tk_file": snap["file"], "tk_version": snap["version"],
                  "tk_commit": snap["commit"][:7], "cm_commit": cm, "built": BUILT,
-                 "price_date": price_note(list(sources.values()), OBS, {p["tk"]: p["name"] for p in position}), "last_close_date": LAST_CLOSE,
+                 "price_date": price_note(list(sources.values()), OBS, {p["tk"]: p["name"] for p in position}), "last_close_date": LAST_CLOSE, "rating_note": rating_note(valuation),
                  "sil_version": UP.SIL["source"]["version"], "wat_version": UP.WAT["source"]["version"], "sw_url": MAP_URL["軟體 AI 地圖"],
                  "pages": "https://yinchenchang.github.io/company-models/",
                  "private_models": {k: pick_html(k)
                                     for k in ("openai", "anthropic") if glob.glob(os.path.join(ROOT, k, "dist", "*.html"))}},
         "pergw": pergw, "segments": segments, "position": position, "valuation": valuation,
-        "nodes": nodes, "params": params,
+        "nodes": nodes, "params": params, "online_txt": online_txt(params["px_dt"]),
         "cross_map": CROSS, "observe": OBS, "up": up,
         "profiles": load_all(os.path.join(HERE, "profiles")),
         "models": model_files(valuation),

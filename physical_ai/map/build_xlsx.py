@@ -55,9 +55,12 @@ LINES = [
     ("2", "name", "中國城市 NOA 滲透率", 2026, "CDE", "中國城市 NOA 滲透率 2026", "占中國新車", "pct", "低～高", ""),
     ("2", "name", "中國城市 NOA 滲透率", 2030, "CDE", "中國城市 NOA 滲透率 2030", "占中國新車", "pct", "低～高", ""),
     ("2", "name", "每車智能內容（中國新車平均）", 2026, "CDE", "中國新車每車智能內容 2026", "美元", "f0", "低～高", ""),
-    ("2", "name", "每車智能內容（中國新車平均）", 2030, "CDE", "中國新車每車智能內容 2030", "美元", "f0", "低～高", ""),
+    ("2", "name", "每車智能內容（中國新車平均）", 2030, "CDE", "中國新車每車智能內容 2030", "美元", "f0", "低～高", "SBWNOTE"),
     ("2", "name", "FSD 活躍數（年末，含早期買斷）", 2030, "CDE", "Tesla FSD 活躍數 2030", "百萬", "f1", "低～高", "FSDNOTE_ACT"),
     ("2", "name", "FSD 年末年化營收", 2030, "CDE", "Tesla FSD 年化營收 2030", "十億美元", "f1", "低～高", "FSDNOTE_REV"),
+    ("2", "name", "中國線控轉向（SBW）滲透率", 2026, "CDE", "中國線控轉向裝車率 2026", "占中國新車", "pct", "低～高", "依上半年上險統計"),
+    ("2", "name", "中國線控轉向（SBW）滲透率", 2030, "CDE", "中國線控轉向裝車率 2030", "占中國新車", "pct", "低～高", "由已定點車型推估"),
+    ("2", "name", "中國 SBW 市場", 2030, "CDE", "中國線控轉向市場 2030", "億人民幣", "f0", "低～高", "整套價值"),
     ("3", "idv", "IR.payback.cn6ax", None, "E", "國產六軸回本期（中國工廠）", "年", "f1", "", ""),
     ("3", "idv", "IR.payback.cncobot", None, "E", "國產協作型回本期（中國工廠）", "年", "f1", "", ""),
     ("3", "idv", "IR.payback.for6ax", None, "E", "外資六軸回本期（中國工廠）", "年", "f1", "", ""),
@@ -65,8 +68,8 @@ LINES = [
     ("3", "idv", "IR.inst.global.2030.lo|IR.inst.global.2030.base|IR.inst.global.2030.hi", None, "E", "全球工業機器人裝機 2030", "台", "f0", "低～高", ""),
     ("3", "idv", "IR.share.cobot.2026.lo|IR.share.cobot.2026.base|IR.share.cobot.2026.hi", None, "E", "協作型占比 2026", "占全球裝機台數", "pct", "低～高", ""),
     ("3", "idv", "IR.share.cobot.2030.lo|IR.share.cobot.2030.base|IR.share.cobot.2030.hi", None, "E", "協作型占比 2030", "占全球裝機台數", "pct", "低～高", ""),
-    ("4", "id", "HUM_CROSS_YEAR", None, "CDE", "達到 3 年回本的年份", "年", "year", "高出貨～低出貨", "取代美國工人"),
-    ("4", "sens", "HUM_PAYBACK_2026", None, "CDE", "2026 年回本期", "年", "f1", "產出 0.5～0.15", "假設產出為工人三成、美國平均時薪"),
+    ("4", "id", "HUM_CROSS_YEAR", None, "CDE", "達到 3 年回本的年份", "年", "year", "高出貨～低出貨", "HUMNOTE_X"),
+    ("4", "sens", "HUM_PAYBACK_2026", None, "CDE", "2026 年回本期", "年", "yrs", "產出為工人五成～一成五", "HUMNOTE_PB"),
     ("4", "id", "HUM_PROD_REQ", None, "D", "2026 年要 3 年回本，產出需達工人的", "", "pct", "", ""),
     ("4", "id", "HUM_PRICE_2026", None, "D", "全尺寸人形售價 2026", "美元", "f0", "", ""),
     ("4", "id", "HUM_PRICE_2030", None, "CDE", "全尺寸人形售價 2030", "美元", "f0", "出貨多～出貨少", ""),
@@ -78,13 +81,14 @@ LINES = [
     ("5", "id", "WH_COST_MANUAL", None, "CDE", "人工揀貨每行成本", "美元", "usd2", "低～高", "每行＝訂單上的一個品項"),
     ("5", "id", "WH_COST_AMR", None, "CDE", "AMR 每行成本", "美元", "usd2", "樂觀～悲觀", ""),
     ("5", "id", "WH_COST_ASRS", None, "CDE", "AS/RS 每行成本", "美元", "usd2", "樂觀～悲觀", ""),
+    ("5", "id", "WH_HUMANOID_COST_HR", None, "CDE", "人形每人工小時成本（用租的）2026", "美元", "f0", "樂觀～悲觀", "WHNOTE_H"),
     ("6", "name", "零組件不重複合計 2030", None, "BCD", "五條線零組件合計 2030", "百萬美元", "f0", "低～高", "不含靈巧手、運算、電池"),
     ("6", "name", "人形占 2030 不重複合計比重（基準）", None, "C", "合計中人形占 2030", "", "pct", "", ""),
     ("6", "name", "諧波減速機市場規模 2030", None, "BCD", "諧波減速機市場 2030", "百萬美元", "f0", "低～高", ""),
     ("6", "name", "諧波需求中人形占比 2030（基準）", None, "C", "諧波需求中人形占 2030", "", "pct", "", ""),
     ("6", "name", "行星滾柱絲杠市場規模 2030（基準單價口徑＝覓途）", None, "BCD", "行星滾柱絲杠市場 2030", "百萬美元", "f0", "低～高", ""),
     ("6", "name", "RV 減速機市場規模 2030", None, "BCD", "RV 減速機市場 2030", "百萬美元", "f0", "低～高", "RVNOTE"),
-    ("6", "name", "LiDAR 市場規模 2030", None, "BCD", "LiDAR 市場 2030", "百萬美元", "f0", "低～高", ""),
+    ("6", "name", "LiDAR 市場規模 2030", None, "BCD", "LiDAR 市場 2030", "百萬美元", "f0", "低～高", "中國以外的搭載率沒有來源，可能偏高"),
 ]
 FOLDER = {"1": "lines/robotaxi", "2": "lines/smart_car", "3": "lines/industrial_robot", "4": "lines/humanoid", "5": "lines/warehouse", "6": "lines/components"}
 LINE_META = {"1": ("Robotaxi", "每英里成本何時低於價格與自有車成本？"), "2": ("智慧車（四輪機器人）", "自駕滲透率 × 每車智能內容"),
@@ -103,11 +107,19 @@ def open_lines():
 
 def line_values(LN):
     out = []
-    S, C = LN["2"], LN["6"]
+    S, C, H, W = LN["2"], LN["6"], LN["4"], LN["5"]
     yr_row = lambda X, nm, y: next(r for r in range(1, X.ds.max_row + 1) if X.ds.cell(r, 1).value == nm and str(X.ds.cell(r, 2).value) == str(y))
     dyn = {"FSDNOTE_ACT": f"智慧車線估計；Tesla 個股模型用 {S.ds.cell(yr_row(S, 'FSD_ACT 基準路徑：FSD 活躍數（年末）', 2030), 4).value:.1f}",
            "FSDNOTE_REV": f"智慧車線估計的年末年化；Tesla 個股模型全年營收 {S.ds.cell(yr_row(S, 'FSD_REV_FY 基準路徑：FSD 營收（會計年度）', 2030), 4).value / 1000:.1f}",
            "RVNOTE": f"工業機器人線用另一種單價算是 {C.base('對照：工業 RV 市場 2030（線 2a 均價口徑）', 'C'):,.0f}"}
+    ic = S.wb["計算"]; r0 = S.lab("計算", "情境：基準（讀輸入頁 E 欄）"); c30 = next(c for c in range(3, 10) if str(ic.cell(r0 + 1, c).value) == "2030")
+    chas = ic.cell(S.lab("計算", "每車線控底盤增量（新車平均；相對既有 EPS／EHB）", start=r0), c30).value; tot = ic.cell(S.lab("計算", "每車智能內容（新車平均，式 A）", start=r0), c30).value
+    hx = H.ds; rx = H.row("HUM_CROSS_YEAR"); hv = lambda k: H.wb["輸入"].cell(H.lab("輸入", k), 9).value
+    xt = lambda v: f"{int(v)} 年" if isinstance(v, (int, float)) else str(v).replace(" 後", " 年後")
+    dyn.update(SBWNOTE=f"其中線控底盤 {chas:,.0f} 美元（{chas / tot * 100:.0f}%），只算比傳統系統多出的部分",
+               HUMNOTE_X=f"取代美國倉儲工人；高出貨情境 {xt(hx.cell(rx, 5).value)}，低出貨情境 {xt(hx.cell(rx, 3).value)}",
+               HUMNOTE_PB=f"基準：產出為工人的 {hv('prod') * 100:.0f}%、一人監看 {hv('sup'):g} 台、時薪 {hv('wage_us'):.0f} 美元",
+               WHNOTE_H=f"工人每小時 {W.base('WH_W_LOADED_US'):.0f} 美元；未計監看人力")
     for code, how, key, yr, cols, lab, unit, fmt, dirn, note in LINES:
         X = LN[code]
         if how == "idv":
@@ -133,6 +145,8 @@ def line_values(LN):
                 raise SystemExit(f"{lab} 基準不在低高之間：{vals}")
         else:
             lo = hi = None
+            if len(cols) == 3:      # 低或高不是數值（例如「2035 後」）：出處只指基準格，情境寫在補充
+                src = f"{X.f}｜下游取數!D{r}"
         out.append(dict(code=code, lab=lab, unit=unit, fmt=fmt, lo=lo, base=vals[1], hi=hi, src=src, dirn=dirn if lo is not None else "", note=dyn.get(note, note)))
     return out
 
@@ -332,13 +346,21 @@ def main():
         return X
     # 門檻、2030 市場、人形試算（judge.py 由線模型成品算出；網頁只讀這三頁）
     tk = ["id", "line", "name", "what", "lo", "base", "hi", "thr", "thr_name", "unit", "fmt", "year", "gap", "own_year", "year_lo", "year_hi", "horizon", "robust",
-          "bad_ok", "thr_bad", "pay", "pay_bad", "one", "half", "both", "shifts", "prod26", "prod30", "hold_year", "hold_pay", "low_prod", "low_year", "wh_prod",
+          "bad_ok", "thr_bad", "pay", "pay_bad", "one", "half", "both", "shifts", "prod26", "prod30", "prod_hi", "hold_year", "hold_pay", "low_prod", "low_year", "both_year", "holdsup_year", "holdprice_year", "sup26", "sup30", "sup_lo", "sup_lo_pay", "prod_x", "sup_x", "cut_x", "pay_x", "wage", "wh_prod", "one_year", "down_hi_year", "soft_hi_year", "lr_lo_year", "down_hi_name", "soft_hi_name", "lr_lo_name", "wh_hr30", "wh_wage30", "pay_ramp",
+          "good_year", "opex_year", "opex0", "own0", "y0",
           "bad_year", "cost_h", "own_h", "avg_year", "avg_gap", "avg_price", "avg_bad_year", "avg_top", "hum_price", "hum_year", "hum_cost", "fleet0", "fleet1", "src"]
     dump("門檻", tk, [[x.get(k) for k in tk] for x in TH])
     dump("市場2030", ["name", "lo", "base", "hi", "note", "line", "src"], [[x[k] for k in ("name", "lo", "base", "hi", "note", "line", "src")] for x in MK])
     ys = sorted(HC[0]["vals"])
-    dump("人形試算", ["key", "情形", "2026 年相對生產力", "時薪（美元）", "達到門檻年份"] + [str(y) for y in ys],
-         [[x["key"], x["name"], x["prod"], x["wage"], x["year"]] + [x["vals"][y] for y in ys] for x in HC])
+    dump("人形試算", ["key", "情形", "2026 年相對生產力", "2026 年一人看幾台", "達到門檻年份"] + [str(y) for y in ys],
+         [[x["key"], x["name"], x["prod"], x["sup"], x["year"]] + [x["vals"][y] for y in ys] for x in HC])
+    R1 = LN["1"]
+    dump("Cybercab成本", ["年", "每付費英里全成本（基準）", "src"], [[y, *(lambda v: (v[0][0], v[1]))(R1.get(f"RT_CPM_TSLA_CC_{y}", "D"))] for y in judge.YEARS])
+    # 每車智能內容的最大變數：讀智慧車線敏感度頁第 1 名，換線模型後自動跟著變
+    sw = LN["2"].wb["敏感度"]; r1 = next(r for r in range(1, 40) if str(sw.cell(r, 1).value) == "1")
+    if sw.cell(r1, 2).value not in judge.CAR_VARS or "中國智能內容市場 2030" not in str(sw.cell(r1 - 2, 1).value):
+        raise SystemExit(f"智慧車敏感度第 1 名「{sw.cell(r1, 3).value}」沒有對應的頁面說法，請補 judge.CAR_VARS")
+    extra.append({"代號": "CAR_TOP", "值": sw.cell(r1, 8).value, "說明": judge.CAR_VARS[sw.cell(r1, 2).value], "標記": "Derived", "出處": f"智慧車線模型敏感度頁第 1 名（中國智能內容市場 2030，十億美元擺幅；{sw.cell(r1, 3).value}）", "日期": ""})
     dump("補充數字", list(extra[0]), [[float(r[k]) if k == "值" else r[k] for k in r] for r in extra])
 
     # 地圖分組（判斷：線 6 共用零組件拆為 6A–6D；黃底）
@@ -400,7 +422,7 @@ def main():
     vh = ["代號", "公司", "主圖", "幣別", "目標價", "目標價出處", "收盤", "收盤日", "收盤出處", "上檔空間", "估值評等", "收支關卡（情境 B 合計）", "收支出處",
           "最終分級", "模型現價", "模型現價日", "模型檔", "台股不公開目標價",
           "DCF 目標價", "同業法目標價", "DCF 權重", "DCF 上檔", "同業法上檔", "DCF 評等", "同業法評等", "兩法出處", "暫停原因", "暫停日期",
-          "把握", "檢查時評等", "把握原因", "檢查日期"]
+          "把握", "檢查時評等", "把握原因", "檢查日期", "檢查後變動", "變動日期"]
     for c, h in enumerate(vh, 1):
         V.cell(1, c, h).font = BOLD; V.cell(1, c).fill = HDR
     rate = lambda u: f'IF({u}>t_sb,"強力買進",IF({u}>t_b,"買進",IF({u}>=t_s,"中立",IF({u}>=t_ss,"放空","強力放空"))))'
@@ -408,8 +430,8 @@ def main():
         if tk in susp:
             V.cell(i, 14, "暫停評等"); V.cell(i, 27, susp[tk]["原因"]); V.cell(i, 28, susp[tk]["日期"])
         if tk in conf:
-            for c, h in zip((29, 30, 31, 32), ("把握", "檢查時評等", "原因", "檢查日期")):
-                V.cell(i, c, conf[tk][h])
+            for c, h in zip((29, 30, 31, 32, 33, 34), ("把握", "檢查時評等", "原因", "檢查日期", "檢查後變動", "變動日期")):
+                V.cell(i, c, conf[tk][h] or None)
     for nm, D_ in (("suspended.csv", susp), ("confidence.csv", conf)):
         bad = set(D_) - set(OM) - set(CM)
         if bad:

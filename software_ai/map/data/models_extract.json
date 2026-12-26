@@ -2398,7 +2398,7 @@
     "cell": "In!A114",
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
     "zero": false,
-    "basis": "sbc_pct（Verified）：股票薪酬占營收（只作對照，不進模型）｜%｜Verified｜Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；費用性質附註：股票薪酬 166.879 ÷ 營收 12,0"
+    "basis": "sbc_pct（Verified）：股票薪酬占營收（只作對照，不進模型）｜%｜Verified｜Naver FY2025 合併財務諸表（監查報告，2025-12-31）；費用性質附註：股票薪酬 166.879 ÷ 營收 12,035.007｜只作對照，不進模型；Recon 並列加回讀數（G4 第 2 條）"
    },
    "rel_used": {
     "value": 0.6124454018247999,
@@ -3423,7 +3423,7 @@
     "cell": "In!A17",
     "file": "software_ai/mongodb/dist/20261224_MongoDB個股模型_v0.3.xlsx",
     "zero": false,
-    "basis": "sbc_a（Derived）：股票薪酬及相關費用：固定部分（US$M；＝固定＋變動×營收）｜US$M｜Derived｜Q 頁迴歸：最近三點截距（本版未比照 opx 改六點，見 README 未做項；六點全樣本列 Sens）（非 GAAP 調節項：股票薪酬＋雇主薪資稅＋中國 SAR）；「全期持平」（占營收比固定為 LTM）為 Sens 下緣案例"
+    "basis": "sbc_a（Derived）：股票薪酬及相關費用：固定部分（US$M；＝固定＋變動×營收）｜US$M｜Derived｜Q 頁迴歸：最近三點截距（本版未比照 opx 改六點，；六點全樣本列 Sens）（非 GAAP 調節項：股票薪酬＋雇主薪資稅＋中國 SAR）；「全期持平」（占營收比固定為 LTM）為 Sens 下緣案例"
    },
    "rel_used": {
     "value": 0.801044414910284,
@@ -4364,7 +4364,7 @@
     "cell": "In!A10",
     "file": "software_ai/samsungsds/dist/20261224_SamsungSDS個股模型_v0.4.xlsx",
     "zero": true,
-    "basis": "sbc_r（Assumed）：股票薪酬占營收（DCF 加回對照用）｜%｜Assumed｜Samsung SDS 新聞稿與可取得資料未單列股票薪酬金額（未找到），基準以 0 計；區間 0～1.0%：上限為判斷（無韓國同業揭露可類比；韓國公司股票薪酬普遍小），非觀測值｜只作對照，不進模型；高案（1.0%）的 DCF 加回讀數見 README"
+    "basis": "sbc_r（Assumed）：股票薪酬占營收（DCF 加回對照用）｜%｜Assumed｜Samsung SDS 新聞稿與可取得資料未單列股票薪酬金額（未找到），基準以 0 計；區間 0～1.0%：上限為判斷（無韓國同業揭露可類比；韓國公司股票薪酬普遍小），非觀測值｜只作對照，不進模型；高案（1.0%）的 DCF 加回"
    },
    "rel_used": {
     "value": 0.4549650349650349,
