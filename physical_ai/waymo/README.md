@@ -1,14 +1,25 @@
-# Waymo（Alphabet 分部，視同未上市）個股模型 v0.2
+# Waymo（Alphabet 分部，視同未上市）個股模型 v0.3
 
-- 成品：`dist/20261117_Waymo個股模型_v0.2.xlsx`（build_id `waymo-v0.2-3b882a8b35`）；v0.1 在 `dist/_待刪除/`
+- 成品：`dist/20261226_Waymo個股模型_v0.3.xlsx`；v0.1、v0.2 在 `dist/_待刪除/`
 - 建置：`python3 physical_ai/waymo/build_waymo.py`（建置後自動：LibreOffice 重算、0 錯誤值檢查、xlsx 與 Python 鏡像逐情境比對、`tools/in_layout`、`tools/sens_coverage --require-keycol`、`tools/model_governance` 核對）
-- 上游（權威）：線 1a `physical_ai/lines/robotaxi/dist/20261116_Robotaxi單位經濟_v0.2.xlsx`；建置程式從該檔讀值（In 頁 E 節列出讀入儲存格），不手打
-- 資料截止日 2026-11-17｜成品日 2026-11-17｜股價基準日：不適用（未上市）｜評等：**未上市**
+- 上游（權威）：線 1a `physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx`；建置程式從該檔讀值（In 頁 E 節列出讀入儲存格），不手打
+- 資料截止日 2026-12-26｜成品日 2026-12-26｜股價基準日：不適用（未上市）｜評等：**未上市**
 - 本 README 的數字取自 `dist/summary.json` 與 xlsx；以 xlsx 為準。
 
 ## 命題
 
 Waymo 的價值取決於 Robotaxi 在美國（及全球）叫車市場的**滲透速度**，以及**每英里實收價格**能降到哪裡。價格決定誘發需求（低價帶來的新需求、自有車里程轉入）能否實現。收支只是估值的一環，不是主頁。
+
+## v0.3 改了什麼（2026-12-26）
+
+| 項目 | v0.2 | v0.3 | 理由 |
+|---|---|---|---|
+| 線 1a | v0.2 | v0.3 | 遠端人車比、研發費用、車隊路徑依公司揭露更新（見線 1a README） |
+| 固定營運費用 2026 | 50 億美元（35–65） | 60 億美元（40–80） | Alphabet 10-Q：Other Bets 前九個月虧損 59.46 億；假設 70% 屬 Waymo |
+| 股權價值（十億美元）A／B／C | 115.8／16.1／−29.1 | 108.2／8.6／−37.5 | 固定費用上調 |
+| 加權股權價值 | 29.7 | **22.0** | 同上 |
+
+下方「主要結果」等節是 v0.2 當時的數字，現行值以 xlsx 與 `dist/summary.json` 為準。
 
 ## v0.2 改了什麼（對帳 2，2026-11-17）
 

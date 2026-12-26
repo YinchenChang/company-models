@@ -8,7 +8,7 @@ LEDGER = []
 
 # 各頁「本頁最後更新」日期：頁上的數字或文字有任何改動，就把該頁改成當天日期（check.py 檢查它不早於所讀模型的日期）。
 UPDATED = {"Tokenomics": "2026-12-22", "Wattonomics": "2026-12-26", "Siliconomics": "2026-12-26",
-           "Adoptonomics": "2026-12-26", "Robonomics": "2026-12-22"}
+           "Adoptonomics": "2026-12-26", "Robonomics": "2026-12-26"}
 
 
 def model_ver(filename):
