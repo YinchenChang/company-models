@@ -1,6 +1,6 @@
 """核對：從底層資料重新產生五張 Nomics 閱讀頁，逐位元組比對 repo 內的成品（site/）與數字登錄清單（ledger/）。
 不一致＝底層資料或產生程式改了、成品沒跟著重產；處理方式見 README「資料改了之後」。
-另外提醒（不算失敗）：產生程式固定讀的快照版本落後於各層現行版本時印出警告。
+產生程式讀的 Siliconomics、Wattonomics 快照落後於現行版本時也算未通過。Tokenomics 在另一個 repo，由 data/SOURCE.md 記錄版本。
 用法：python3 tools/nomics_pages/check.py"""
 import filecmp, json, os, re, sys, tempfile
 from pages import HERE, PAGES, ROOT, build
@@ -39,12 +39,13 @@ for p in pub:
             if w in t:
                 bad.append(f"{os.path.relpath(p, HERE)}：公開檔出現「{w}」")
 
-# 固定版本的快照是否落後於現行版本（只提醒）
-for layer, script in (("siliconomics", "siliconomics.py"), ("wattonomics", "wattonomics.py")):
-    pinned = re.search(layer + r"_snapshot_v[0-9.]+\.json", open(os.path.join(HERE, script), encoding="utf-8").read()).group(0)
-    current = open(os.path.join(ROOT, layer, "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().split()[0]
-    if os.path.basename(current) != pinned:
-        print(f"提醒：{layer} 閱讀頁讀的是 {pinned}，現行快照是 {current}；要不要更新閱讀頁見 README。")
+# 頁面讀的快照必須是現行版（曾有兩頁落後模型兩版而只印提醒，所以改成擋下）
+for layer in ("siliconomics", "wattonomics"):
+    src = open(os.path.join(HERE, layer + ".py"), encoding="utf-8").read()
+    current = os.path.basename(open(os.path.join(ROOT, layer, "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().split()[0])
+    old = {m for m in re.findall(layer + r"_snapshot_v[0-9.]+\.json", src) if m != current}
+    if old:
+        bad.append(f"{layer} 閱讀頁讀的是 {'、'.join(sorted(old))}，現行快照是 {current}：改讀現行版並重看每句敘述")
 
 if bad:
     print("未通過：")

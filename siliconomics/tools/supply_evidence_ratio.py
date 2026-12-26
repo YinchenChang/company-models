@@ -75,11 +75,16 @@ sec(f"A. 分母鏡像：Siliconomics {sil_f}（原始顆數＝Units 頁第 4–1
 UROW = {"bw": 4, "rb": 5, "ru": 6, "hp": 7, "amd": 8, "tpu": 9, "trn": 10, "oth": 11}
 ULAB = {"bw": "NVIDIA Blackwell", "rb": "NVIDIA Rubin", "ru": "NVIDIA Rubin Ultra", "hp": "NVIDIA Hopper", "amd": "AMD Instinct",
         "tpu": "Google TPU", "trn": "AWS Trainium", "oth": "其他 ASIC（MTIA、Maia、昇騰、OpenAI 等）"}
+SHIP = {}
+for _r in range(12, S["Units"].max_row + 1):   # v0.26 起 Units 頁另有「認列出貨」區塊：A 欄「…（認列出貨）」、B 欄平台鍵
+    if str(S["Units"].cell(_r, 1).value or "").endswith("（認列出貨）"):
+        SHIP[S["Units"].cell(_r, 2).value] = _r
 for k, row in UROW.items():
     for j, y in enumerate(YRS):
-        v = S["Units"].cell(row, 3 + j).value
+        rr_ = SHIP.get(k, row) if y == 2026 else row   # v0.26：2026 年用認列出貨口徑（與 SIF_DeployGW_Supply 同口徑）
+        v = S["Units"].cell(rr_, 3 + j).value
         tag = "Interested-party／Assumed（沿用 Siliconomics）" if y < 2029 else "Derived（2028 × 平台成長率）"
-        inp(f"u_{k}_{y % 100}", f"{ULAB[k]} 原始顆數 {y}", "百萬顆", None, v, None, tag, f"{sil_f} Units!{'CDEF'[j]}{row}")
+        inp(f"u_{k}_{y % 100}", f"{ULAB[k]} 原始顆數 {y}", "百萬顆", None, v, None, tag, f"{sil_f} Units!{'CDEF'[j]}{rr_}")
 for k in ["it_GB", "it_VR", "it_RU", "it_HP", "it_AMD8", "it_AMDR", "it_TPU", "it_TRN", "it_ASIC"]:
     lo, b, hi, rr = s_in(k)
     inp(k, f"每顆 IT capex：{S['In'].cell(rr, 2).value}", "$K/顆", None, b, None, S["In"].cell(rr, 7).value, f"{sil_f} In!E{rr}（基準值；分母只用基準）")

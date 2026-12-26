@@ -35,6 +35,9 @@ for r in openpyxl.load_workbook(TSMC_F, data_only=True)["In"].iter_rows(min_row=
     k = r[0].value
     if k and (str(k).startswith("um") or str(k).startswith("u_") or str(k).startswith("g29_")):
         TS[k] = (r[4].value, r[0].row)
+# v0.26：伺服器廠賣的是已出貨系統，2026 年 NVIDIA 顆數用「認列出貨口徑」（Siliconomics SIF_UnitsShip_*），不用封裝產出口徑
+for _p in ("bw", "rb", "ru", "hp"):
+    TS[f"u_{_p}_26"] = (SIL.NAMES[f"SIF_UnitsShip_{_p}"][1], TS[f"u_{_p}_26"][1])
 PLATS = ("bw", "rb", "ru", "hp", "amd", "tpu", "trn", "oth")
 assert all(f"um{y}_{s}" in TS for y in (28, 29) for s in SC), TS.keys()
 assert all(f"u_{p}_{y}" in TS for p in PLATS for y in (26, 27, 28)) and all(f"g29_{p}" in TS for p in PLATS), TS.keys()

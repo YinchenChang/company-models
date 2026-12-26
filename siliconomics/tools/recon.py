@@ -114,10 +114,10 @@ def main():
               "implied": bridge_row(r4x, "n3"), "company": bridge_row(r4x, "n4"),
               "ref": os.path.basename(r4x) + " Bridge 第 n3、n4 列（company＝含指引，只列參考）"}
         act = bridge_row(r4x, "n10")
-        nv.update({"actual_cum": act, "actual_label": "FY27 Q1＋Q2", "months": [6, None, None, None],
+        nv.update({"actual_cum": act, "actual_label": "FY27 Q1–Q3", "months": [9, None, None, None],
                    "actual_q_annual": bridge_row(r4x, "n13"),
                    "ratio_main": bridge_row(r4x, "n12"), "ratio_second": bridge_row(r4x, "n14"),
-                   "ref_actual": os.path.basename(r4x) + " Bridge 第 n10–n14 列（NVIDIA 8-K FY27 Q1 75.2、Q2 89.0）"})
+                   "ref_actual": os.path.basename(r4x) + " Bridge 第 n10–n14 列（NVIDIA 8-K FY27 Q1 75.2、Q2 89.0、Q3 107.6）"})
         sy = []
         for m_, s_ in zip(nv["ratio_main"], nv["ratio_second"]):
             if m_ is None:
