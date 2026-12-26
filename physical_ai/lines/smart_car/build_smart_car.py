@@ -1,4 +1,6 @@
-# 線 1b 智慧車（四輪機器人）單位經濟模型 v0.2
+# 線 1b 智慧車（四輪機器人）單位經濟模型 v0.3
+# v0.3（2026-12-26，總檢查）：線控轉向（SBW）與電子機械制動（EMB）滲透率由媒體預估 5% 改為上險與車型實績；每車智能內容改計「相對既有 EPS／EHB 的增量」；
+#   FSD 買斷戶改用公司法說揭露、流失率只套訂閱戶；方案授權費上修。改值依據見 README「v0.3」。
 # v0.2（2026-12-02）：新增「FSD_逐年」頁（2026–2035 逐年；Tesla 模型路徑與線自估並列；會計年度營收）與對應的下游取數列；其餘各頁與 v0.1 相同。
 # 用法：python3 physical_ai/lines/smart_car/build_smart_car.py ；再以 LibreOffice headless 重算
 # 依據：線1b_智慧車_框架_v0.1.md（2026-11-16）第 3 節式 A／式 B；第 5 節追蹤指標
@@ -10,7 +12,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "dist", "20261202_智慧車單位經濟_v0.2.xlsx")
+OUT = os.path.join(HERE, "dist", "20261226_智慧車單位經濟_v0.3.xlsx")
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7"); JUDG = PatternFill("solid", fgColor="FFF2CC")
 YEARS = list(range(2026, 2033))
@@ -36,6 +38,19 @@ S = {
  "momenta": "Gasgoo：Momenta 累計裝機破 100 萬（2026-07）https://autonews.gasgoo.com/articles/market-industry/momenta-officially-announces-installations-surpass-one-million-2074842447635861505",
  "byd": "Gasgoo：比亞迪輔助駕駛累計搭載 >285 萬（至 2026-03-31）https://autonews.gasgoo.com/articles/news/li-yunfei-reveals-byds-driver-assistance-installed-base-exceeds-285-million-units-2044742748492447745",
  "l3": "CnEVPost 2026-10-22：中國第二批 L3 試點推進 https://cnevpost.com/2026/10/22/china-advances-2nd-batch-level-3-approvals/ ；2026-08-04 L3/L4 安全基線（2027-07-01 生效）https://cnevpost.com/2026/08/04/china-sets-safety-baseline-l3-l4-autonomous-driving",
+ "ne_sbw": "NE時代（上險口徑）2026-09-11：2026H1 線控轉向裝機 41,609 套 https://www.ne-time.cn/web/article/39695",
+ "sbw_jun": "ATC 上海汽車技術展：無機械連接全線控轉向 2026 年 6 月滲透率 1.34% https://www.sh-atc.com/news/131.html",
+ "sbw_gas": "Gasgoo：產業估計 2026 年約 42 萬套、2.2% https://autonews.gasgoo.com/articles/news/from-flagship-to-standard-drive-by-wire-chassis-on-a-long-run-2124146351474200576",
+ "sbw_px": "國投證券（香港）2026-02：C-EPS 1,000、R-EPS 2,000、SBW 4,000 元 https://pdf.dfcfw.com/pdf/H3_AP202602131819920528_1.pdf",
+ "emb_bk": "券商 2026-01（發布機構名未核）：EMB 每車 2026 年 4,000 元、2030 年 2,189 元，2030 年滲透率 15% https://pdf.dfcfw.com/pdf/H3_AP202601061816171843_1.pdf",
+ "bethel": "伯特利 2026-03-23：2026 年 3 月首次小批量交付 EMB，尚未形成規模化 https://finance.eastmoney.com/a/202603233680876372.html",
+ "emb_h1": "新浪汽車 2026-09-08：伯特利至 6 月底累計交付 EMB 5 萬套／件（整車套或輪端未說明）https://auto.sina.cn/2026-09-08/detail-iniraita9224550.d.html",
+ "city_9m": "高工智能汽車研究院 2026 年 1–9 月：城市 NOA 302.08 萬輛、滲透率 23.03%（東方財富轉述）https://finance.eastmoney.com/a/202612053948396948.html",
+ "lic": "鈦媒體（引受訪者）：第三方城市 NOA 單車軟體許可費約 1,500–3,000 元 https://www.tmtpost.com/8250677.html；前三季第三方方案占比過半 https://m.21jingji.com/article/20261203/herald/9ff69add28956f7d9f3be4d98ee82696.html",
+ "fsd_split": "Tesla 法說（第三方逐字稿）：買斷占付費客戶 2025Q4 近 70%、2026Q2 55%、2026Q3 50% https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/",
+ "fsd_8k": "Tesla 2026Q3 Update（SEC 8-K 附件）：FSD 活躍訂閱 1.04／1.10／1.28／1.48／1.74 百萬（2025Q3–2026Q3；含買斷、不含免費試用）https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm",
+ "cn_part": "Electrek 2026-12-04：中國部分核准、非完整版 FSD，限 AI4 車型，64,000 元一次買斷 https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/",
+ "eu_vote": "荷蘭 RDW：2026-12-15 歐盟 TCMV 表決贊成，刊登公報並修改認證後全歐盟生效 https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving",
  "frame": "線1b_智慧車_框架_v0.1.md（2026-11-16）",
 }
 
@@ -46,7 +61,7 @@ INP = [
  ("sec", "A. 中國：分母與滲透率（式 A：滲透率）"),
  ("cn_sales26", "中國乘用車國內零售 2026", "萬台", 1800, 1830, 1860, "Derived", "A", S["cpca"], "1–10 月 1,497.8 萬＋11–12 月假設每月 150–180 萬；城市 NOA 滲透率分母"),
  ("cn_g", "中國乘用車國內銷量年增率 2027–2032", "%", -0.03, 0.0, 0.02, "Assumed", "A", "—", "2026 年 1–10 月 −22.3%（購置稅與補貼退坡），之後假設持平附近"),
- ("city26", "中國城市 NOA 滲透率 2026", "%", 0.188, 0.214, 0.240, "Verified", "I", S["sina_noa"] + "；" + S["ggai"], "兩口徑：18.8%（新浪，H1 162/861 萬）；24.0%（高工，含選裝與硬體預埋 204.69/852.8 萬）；基準取中點"),
+ ("city26", "中國城市 NOA 滲透率 2026", "%", 0.215, 0.235, 0.250, "Derived", "I", S["city_9m"] + "；" + S["sina_noa"], "前三季實績 23.03%（含標配與選裝）＋第 4 季通常高於均值，全年取 23.5%；2026H1 另有標配口徑 18.8%；選裝與啟用率未揭露，實際使用會更低"),
  ("city30", "中國城市 NOA 滲透率 2030", "%", 0.40, 0.55, 0.62, "Assumed", "I", S["sina_noa"], "高＝灼識諮詢 62%（Interested-party：常為 IPO 顧問）；低／基準為判斷"),
  ("city32", "中國城市 NOA 滲透率 2032", "%", 0.50, 0.65, 0.75, "Assumed", "I", "—", "2030 後放緩；入門車款（<10 萬元）為天花板"),
  ("dc26", "中國前裝標配智駕域控制器滲透率 2026H1", "%", None, 0.3721, None, "Verified", "A", S["ggai"], "用來推高速 NOA（不含城市）＝域控滲透率−城市 NOA"),
@@ -54,33 +69,35 @@ INP = [
  ("hwy32", "中國高速 NOA（不含城市）滲透率 2032", "%", 0.30, 0.20, 0.15, "Assumed", "I", "—", "同上"),
  ("l3_30", "中國 L3（車廠擔責）滲透率 2030", "%", 0.01, 0.04, 0.10, "Assumed", "I", S["l3"], "2026 僅試點路段（約 0%）；國標 2027-07-01 生效；L3 視為城市 NOA 的子集"),
  ("l3_32", "中國 L3 滲透率 2032", "%", 0.03, 0.08, 0.15, "Assumed", "I", "—", "同上"),
- ("sbw26", "中國線控轉向（SBW）滲透率 2026", "%", None, 0.05, None, "Interested-party", "I", S["sina_sbw"], "產業媒體預估值；GB 17675-2025 2026-07 取消機械連接強制"),
- ("sbw30", "中國 SBW 滲透率 2030", "%", 0.15, 0.30, 0.40, "Assumed", "I", S["sina_sbw"], "基準＝媒體「有望超過 30%」；高＝線控底盤整體 40%"),
- ("sbw32", "中國 SBW 滲透率 2032", "%", 0.25, 0.40, 0.55, "Assumed", "I", "—", "L3 冗餘需求帶動"),
- ("emb26", "中國 EMB 滲透率 2026", "%", None, 0.05, None, "Interested-party", "I", S["kr36"], "產業媒體彙整業界估計"),
- ("emb30", "中國 EMB 滲透率 2030", "%", 0.15, 0.30, 0.40, "Assumed", "I", S["kr36"], "高＝媒體 40%；平價點約 2028 年"),
- ("emb32", "中國 EMB 滲透率 2032", "%", 0.25, 0.40, 0.55, "Assumed", "I", "—", ""),
+ ("sbw26", "中國線控轉向（SBW）滲透率 2026", "%", 0.009, 0.012, 0.022, "Derived", "I", S["ne_sbw"] + "；" + S["sbw_jun"] + "；" + S["sbw_gas"], "上半年上險 4.16 萬套（約 0.48%）＋下半年依標配車型銷量加總約 16–18 萬套，全年約 20–22 萬套、占零售約 1.2%；高＝產業估計 42 萬套。v0.2 的 5% 是未具名的媒體預估，與上險數差約 4 倍"),
+ ("sbw30", "中國 SBW 滲透率 2030", "%", 0.08, 0.15, 0.30, "Assumed", "I", S["sina_sbw"], "基準＝由 2026 年底約 2% 起，每年增加約 3–4 個百分點；高＝媒體、券商與產業路線圖的 30%；低＝降價或法規不如預期。v0.2 基準 30%"),
+ ("sbw32", "中國 SBW 滲透率 2032", "%", 0.12, 0.22, 0.42, "Assumed", "I", "—", "沿 2027–2030 每年增加的速度延伸；L3 冗餘需求帶動。v0.2 基準 40%"),
+ ("emb26", "中國 EMB 滲透率 2026", "%", 0.001, 0.003, 0.006, "Derived", "I", S["bethel"] + "；" + S["emb_h1"], "只有三款量產車型、多為特定版本，沒有找到任何上險統計。伯特利至 6 月底累計交付 5 萬件，按每車 4 個輪端約 1.25 萬車，全年推估連同其他供應商約 5 萬輛。v0.2 的 5% 是媒體彙整"),
+ ("emb30", "中國 EMB 滲透率 2030", "%", 0.03, 0.08, 0.15, "Assumed", "I", S["emb_bk"], "高＝券商 15%；低於 SBW，因為電子液壓制動剛過半且成熟、換裝需要冗餘電源。v0.2 基準 30%"),
+ ("emb32", "中國 EMB 滲透率 2032", "%", 0.05, 0.13, 0.25, "Assumed", "I", "—", "同一增速延伸。v0.2 基準 40%"),
  ("sec", "B. 每車智能內容（式 A：內容單價，2026 年價）"),
  ("sens_city", "城市 NOA：相機＋毫米波雷達（不含 LiDAR）", "USD/車", 150, 220, 300, "Assumed", "P", "—", "約 11 相機＋1–5 雷達；未取得公開拆解"),
  ("lidar_att", "城市 NOA 車搭載 LiDAR 比例", "%", 0.50, 0.65, 0.80, "Assumed", "I", S["robosense"], "速騰 2026 前三季 ADAS LiDAR 88.7 萬台，對照城市 NOA 車數推估；純視覺陣營（Tesla、部分比亞迪）不裝"),
  ("lidar_n", "每車 LiDAR 數", "顆", 1.0, 1.0, 1.2, "Assumed", "P", "—", "主流 1 顆；旗艦 2–3 顆"),
- ("lidar_asp", "ADAS LiDAR 單價", "USD/顆", 150, 200, 300, "Analogy", "P", "—", "類比：速騰 MX、禾賽 ATX 主力款報價約 200 美元級（未取得 2026 公司揭露 ASP）"),
- ("comp_city", "城市 NOA：運算（SoC＋域控）", "USD/車", 200, 350, 500, "Assumed", "P", "只讀 AI供應鏈（待接）", "本線不建模晶片；暫放區間，對帳時以 AI供應鏈 為準"),
- ("lic_city", "城市 NOA：方案／授權費", "USD/車", 40, 80, 150, "Assumed", "I", S["hor"] + "；" + S["mbly"], "地平線授權毛利 66%；Mobileye 全產品 ASP 49.1 美元（含 L2 基本款）"),
+ ("lidar_asp", "ADAS LiDAR 單價", "USD/顆", 150, 200, 260, "Analogy", "P", "—", "速騰 2025 年 ADAS 均價約 1,816 元（約 256 美元；鈦媒體轉年報）為上緣；主力款 200 美元級；2026 年公司未單列"),
+ ("comp_city", "城市 NOA：運算（SoC＋域控）", "USD/車", 250, 350, 700, "Assumed", "P", S["lic"], "未接 AI供應鏈，為暫定值；單顆征程 6M 級方案約等於基準，雙 Orin-X 級方案晶片就超過 600 美元"),
+ ("lic_city", "城市 NOA：方案／授權費", "USD/車", 60, 130, 250, "Assumed", "I", S["lic"] + "；" + S["hor"], "第三方占比略過半 × 單價約 200–280 美元，自研車不付授權，混合約 100–150 美元。v0.2 基準 80"),
  ("sens_hwy", "高速 NOA：感測", "USD/車", 60, 100, 150, "Assumed", "P", "—", ""),
  ("comp_hwy", "高速 NOA：運算（只讀，待接）", "USD/車", 60, 100, 150, "Assumed", "P", "只讀 AI供應鏈（待接）", ""),
  ("lic_hwy", "高速 NOA：方案／授權費", "USD/車", 10, 25, 50, "Assumed", "I", S["mbly"], "Mobileye ASP 49.1 美元為上緣參考"),
  ("l3_add", "L3 冗餘增量（第二套運算、感測、電源）", "USD/車", 400, 800, 1500, "Assumed", "P", "—", "不含線控底盤（另列）"),
  ("e_dec", "電子內容年降價率", "%", 0.12, 0.08, 0.05, "Assumed", "P", "—", "低情境降價快；套用感測、運算、授權、L3 增量"),
- ("sbw_v26", "SBW 每套價值 2026", "RMB/車", None, 8000, None, "Interested-party", "P", S["sina_sbw"], "國產供應商每套成本約 8,000 元（媒體；框架 v0.1 原為 Assumed 2,000–6,000，本版改用此值，對帳時注意）；為整套價值，非相對 EPS 增量"),
+ ("sbw_v26", "SBW 每套價值 2026（整套，用於市場規模）", "RMB/車", 4000, 5500, 8000, "Assumed", "P", S["sbw_px"] + "；" + S["sina_sbw"], "券商 4,000 元與媒體 8,000 元之間；整套價值，非相對 EPS 增量。v0.2 為 8,000"),
+ ("sbw_inc26", "SBW 每套相對既有 EPS 的增量 2026（用於每車智能內容）", "RMB/車", 2000, 3500, 6000, "Assumed", "P", S["sbw_px"], "SBW 取代原本就有的電動助力轉向（1,000–2,000 元以上），只有增量才是新增內容；降價率同整套"),
  ("sbw_dec", "SBW 年降價率", "%", 0.15, 0.10, 0.06, "Assumed", "P", "—", "過去 2 萬元以上降到 8,000 元"),
- ("emb_v25", "EMB 每車價值 2025", "RMB/車", None, 2500, None, "Interested-party", "P", S["kr36"], "業界估計"),
- ("emb_v30", "EMB 每車價值 2030", "RMB/車", None, 1100, None, "Interested-party", "P", S["kr36"], "隱含年降約 15%；EHB 平價點約 1,350 元（約 2028）"),
+ ("emb_v25", "EMB 每車價值 2025（整套，用於市場規模）", "RMB/車", 2500, 3200, 4000, "Assumed", "P", S["kr36"] + "；" + S["emb_bk"], "兩個來源 2,500（2025）與 4,000（2026）之間。v0.2 為 2,500"),
+ ("emb_inc25", "EMB 每車相對既有 EHB 的增量 2025（用於每車智能內容）", "RMB/車", 500, 1000, 1500, "Assumed", "P", S["emb_bk"], "EMB 取代電子液壓制動，券商稱初期零件成本與帶冗餘的 EHB 相當；降價率同整套"),
+ ("emb_v30", "EMB 每車價值 2030（整套）", "RMB/車", 1100, 1600, 2200, "Assumed", "P", S["kr36"] + "；" + S["emb_bk"], "兩個來源 1,100 與 2,189 之間。v0.2 為 1,100"),
  ("fx", "人民幣兌美元", "RMB/USD", 7.3, 7.1, 6.9, "Assumed", "A", "—", "未取當日匯率；給區間"),
  ("sec", "C. Tesla FSD（式 B）"),
- ("act_q3", "FSD 活躍數 2026Q3 末（含早期買斷）", "百萬", None, 1.74, None, "Verified", "A", S["tsla_q3"], "年增 67%；Q2 末 1.48 百萬"),
+ ("act_q3", "FSD 活躍數 2026Q3 末（含早期買斷）", "百萬", None, 1.74, None, "Verified", "A", S["fsd_8k"], "年增 67%；Q2 末 1.48 百萬；不含免費試用"),
  ("q4_add", "FSD 2026Q4 淨增", "百萬", 0.18, 0.24, 0.30, "Assumed", "A", S["tsla_q3"], "Q3 淨增約 0.26 百萬"),
- ("legacy", "活躍數中早期買斷戶（不付月費）2026 末", "百萬", 1.0, 0.8, 0.6, "Assumed", "A", "未取得（Tesla 未揭露拆分）", "低情境＝買斷戶多、付費戶少"),
+ ("legacy", "活躍數中早期買斷戶（不付月費）2026 末", "百萬", 0.92, 0.87, 0.82, "Derived", "A", S["fsd_split"], "2026Q3 1.74 百萬 × 50%；買斷 2026 年初起在美國停售。v0.2 誤寫「Tesla 未揭露拆分」、用 0.8。低情境＝買斷戶多、付費戶少"),
  ("d_ytd", "Tesla 交付 2026 前三季", "百萬", None, 1.324681, None, "Verified", "A", S["tsla_del"], ""),
  ("d_q4", "Tesla 交付 2026Q4", "百萬", 0.42, 0.46, 0.50, "Assumed", "A", S["tsla_del"], "Q3 486,532；應以 Tesla 個股模型為準（對帳）"),
  ("d_g", "Tesla 交付年增率 2027–2032", "%", -0.03, 0.05, 0.12, "Assumed", "A", "—", "Robotaxi 專用車（Cybercab）另計於線 1a；應以 Tesla 個股模型為準（對帳）"),
@@ -88,13 +105,13 @@ INP = [
  ("scrap", "車隊年報廢率", "%", 0.03, 0.025, 0.02, "Assumed", "A", "—", "車齡年輕"),
  ("cov26", "FSD 可售市場占 Tesla 交付比重（2026，北美＋已核准國）", "%", 0.45, 0.50, 0.55, "Assumed", "I", S["eu"], "Tesla 未揭露分區交付"),
  ("eu_sh", "歐洲占 Tesla 交付比重", "%", 0.15, 0.18, 0.22, "Assumed", "A", "—", "可由 ACEA 登記數核對（未取）"),
- ("eu_yr", "EU 全體核准生效年", "年", 2029, 2027, 2027, "Assumed", "I", S["eu"], "表決最快 2026-12；需 15 國以上合格多數"),
+ ("eu_yr", "EU 全體核准生效年", "年", 2028, 2027, 2027, "Assumed", "I", S["eu_vote"], "2026-12-15 表決通過，待公報刊登"),
  ("cn_sh", "中國占 Tesla 交付比重", "%", 0.30, 0.33, 0.36, "Assumed", "A", "—", "可由乘聯會 Tesla 中國零售核對（未取）"),
- ("cn_yr", "中國 FSD 核准生效年", "年", 2040, 2029, 2028, "Assumed", "I", S["cn_ff"], "低情境 2040＝期間內不核准"),
- ("att26", "可售市場新車 FSD 搭配率 2026", "%", None, 0.75, None, "Interested-party", "I", S["tsla_q3"], "Tesla 自揭北美 Q3 >75%（Q2 55%）；含試用轉換，有推升估值誘因"),
+ ("cn_yr", "中國 FSD 訂閱可售生效年（完整版）", "年", 2032, 2028, 2027, "Assumed", "I", S["cn_part"], "2026-12 已部分核准並以買斷販售，完整版與月訂閱何時開放未知；v0.2 基準 2029、低 2040"),
+ ("att26", "可售市場新車 FSD 搭配率 2026（交車時登記付費訂閱）", "%", None, 0.75, None, "Interested-party", "I", S["fsd_split"], "公司口徑是「交車時登記付費訂閱」，每台附一個月免費，不是免費期後仍付費的比例；退訂由流失率承擔。以本值與 20% 流失率回推 2026 年訂閱戶淨增約 0.76 百萬，與公司數字推得的約 0.78 百萬相近"),
  ("att30", "可售市場新車 FSD 搭配率 2030（2031–32 持平）", "%", 0.45, 0.65, 0.80, "Assumed", "I", "—", "新市場搭配率低於北美"),
  ("conv", "存量非 FSD 車每年轉訂閱比例（可售市場）", "%", 0.02, 0.04, 0.07, "Assumed", "I", "—", "HW3 車能否跑新版為限制"),
- ("churn", "FSD 活躍數年流失率", "%", 0.10, 0.06, 0.03, "Assumed", "I", "—", "訂閱可隨時取消"),
+ ("churn", "FSD 訂閱戶年流失率（只套訂閱戶）", "%", 0.40, 0.20, 0.10, "Assumed", "I", "未取得（公司稱日後再揭露）", "公司與第三方都沒有留存數據；買斷戶不會退訂，只隨車輛報廢減少。v0.2 用 6% 且套在全部活躍戶"),
  ("arpu26", "FSD 月費 2026（美國）", "USD/月", None, 99, None, "Verified", "A", S["fsd_price"], "歐洲傳 99 歐元未經官方核實"),
  ("arpu30", "FSD 混合月費 2030（含區域折價；2031–32 持平）", "USD/月", 60, 80, 99, "Assumed", "I", "—", ""),
  ("mc", "FSD 每車年邊際成本（推論、OTA、客服、責任準備）", "USD/車年", 200, 120, 60, "Assumed", "I", "未取得（Tesla 未揭露）", "框架：L3 責任準備 50–300 美元／車年（Analogy 車險）；FSD 仍屬監督式 L2，故取較低"),
@@ -111,16 +128,16 @@ def hdr(ws, row, labels):
 # ---------------- 說明 ----------------
 DOC = wb.active; DOC.title = "說明"
 doc = [
- "線 1b 智慧車（四輪機器人）單位經濟模型 v0.2｜2026-12-02（v0.1：2026-11-16；v0.2 新增「FSD_逐年」頁，其餘各頁數值與 v0.1 相同）",
+ "線 1b 智慧車（四輪機器人）單位經濟模型 v0.3｜2026-12-26（v0.3：線控底盤滲透率改用上險實績、每車內容改計增量、FSD 買斷戶與流失率改寫；v0.2：2026-12-02；v0.1：2026-11-16）",
  "依據：" + S["frame"] + "。範圍：自駕相關每車內容（感測、運算、線控底盤、方案授權）與 Tesla FSD 軟體收入；乘用車銷量只作分母。運算晶片只讀 AI供應鏈（本模型放暫定區間待接）；訓練算力不做；Robotaxi 在線 1a。",
- "式 A（每車智能內容，中國新車平均）＝ 城市NOA滲透率×城市NOA內容 ＋ 高速NOA滲透率×高速NOA內容 ＋ L3滲透率×L3冗餘增量 ＋ (SBW滲透率×SBW價值 ＋ EMB滲透率×EMB價值)÷匯率",
- "式 B（FSD）：活躍數(t) ＝ 活躍數(t−1)×(1−流失) ＋ 交付(t)×可售比重(t)×搭配率(t) ＋ (車隊(t−1)−活躍數(t−1))×可售比重(t)×轉換率；年末年化營收＝(活躍數−買斷戶)×月費×12；每車年毛利＝月費×12−邊際成本",
+ "式 A（每車智能內容，中國新車平均）＝ 城市NOA滲透率×城市NOA內容 ＋ 高速NOA滲透率×高速NOA內容 ＋ L3滲透率×L3冗餘增量 ＋ (SBW滲透率×SBW相對EPS增量 ＋ EMB滲透率×EMB相對EHB增量)÷匯率；市場規模另用整套價值",
+ "式 B（FSD）：訂閱戶(t) ＝ 訂閱戶(t−1)×(1−流失) ＋ 交付(t)×可售比重(t)×搭配率(t) ＋ (車隊(t−1)−活躍數(t−1))×可售比重(t)×轉換率；活躍數＝訂閱戶＋買斷戶（只隨報廢減少）；年末年化營收＝訂閱戶×月費×12；每車年毛利＝月費×12−邊際成本",
  "格式：藍字＝輸入；黃底＝判斷（Assumed／Analogy／Interested-party 的情境值，可改）；黑字＝公式。輸入頁 D／E／F 欄＝低情境／基準／高情境所用的值；「低」指讓本線規模較小的值，不一定是數值較小（例如降價率、流失率、邊際成本，低情境用較大值）。",
  "標記：[Verified] 可公開驗證附出處；[Interested-party] 寫明利害方；[Analogy] 寫明類比；[Assumed] 判斷（一律給三值）；[Derived] 由其他數推算。類別：[P] 物理／[A] 會計恆等式／[I] 誘因資訊。",
  "情境：計算頁三個區塊（低／基準／高）用同一組公式，只換讀輸入頁的欄；情境頁彙整 2026–2032。內插：2026→2030 線性、2030→2032 線性。",
  "敏感度：以 build 腳本的 Python 鏡像（與計算頁同一組等式）逐一把單一輸入換成低情境／高情境值、其餘維持基準，量測 2030 年輸出變動；敏感度頁上方為承重變數排序，下方才是基準結果與一致性核對（Python 基準＝Excel 計算頁，差額應為 0）。",
  "下游取數：給個股模型（Tesla、耐世特、地平線、Mobileye 等）讀的輸出，全部是公式：既有各列連到計算頁，v0.2 新增的 FSD_ 各列連到 FSD_逐年頁。",
- "已知限制：(1) 情境內各變數同向（低＝全部偏保守），未建變數間相關（例如 SBW 降價會提高滲透率）；(2) Tesla 交付與車隊應以 Tesla 個股模型為準，本模型暫放區間並列入對帳；(3) 運算內容為暫定區間，待接 AI供應鏈；(4) FSD 邊際成本與買斷戶拆分 Tesla 未揭露；(5) 中國城市 NOA 兩個口徑差約 5 個百分點；(6) 不含海外（歐美日）非 Tesla ADAS 內容，Mobileye 只列追蹤。",
+ "已知限制：(1) 情境內各變數同向（低＝全部偏保守），未建變數間相關（例如 SBW 降價會提高滲透率）；(2) Tesla 交付與車隊應以 Tesla 個股模型為準，本模型暫放區間並列入對帳；(3) 運算內容為暫定區間，待接 AI供應鏈；(4) FSD 邊際成本與訂閱留存率 Tesla 未揭露；(5) 中國城市 NOA 標配口徑與含選裝口徑差約 5 個百分點；SBW、EMB 2030 年滲透率是判斷，不是資料；(6) 不含海外（歐美日）非 Tesla ADAS 內容，Mobileye 只列追蹤。",
  "建置：python3 physical_ai/lines/smart_car/build_smart_car.py；LibreOffice headless 重算後檢查 0 錯誤值。",
 ]
 for i, t in enumerate(doc, 1):
@@ -173,7 +190,7 @@ LINES = [  # (代號, 名稱, 單位, 格式)
  ("v_sbw", "SBW 每套價值", "RMB/車", "#,##0"),
  ("v_emb", "EMB 每車價值", "RMB/車", "#,##0"),
  ("avg_e", "每車自駕電子內容（新車平均）", "USD/車", "#,##0"),
- ("avg_w", "每車線控底盤內容（新車平均）", "USD/車", "#,##0"),
+ ("avg_w", "每車線控底盤增量（新車平均；相對既有 EPS／EHB）", "USD/車", "#,##0"),
  ("avg", "每車智能內容（新車平均，式 A）", "USD/車", "#,##0"),
  ("tam", "中國智能內容市場", "十億 USD", "0.00"),
  ("sbw_mkt", "中國 SBW 市場", "億 RMB", "#,##0"),
@@ -226,7 +243,7 @@ for sc, col in SC:
              "v_sbw": f"{g('sbw_v26')}*(1-{g('sbw_dec')})^({Y}-2026)",
              "v_emb": f"{g('emb_v25')}*({g('emb_v30')}/{g('emb_v25')})^(({Y}-2025)/5)",
              "avg_e": f"{ref('city')}*{ref('c_city')}+{ref('hwy')}*{ref('c_hwy')}+{ref('l3')}*{ref('c_l3')}",
-             "avg_w": f"({ref('sbw')}*{ref('v_sbw')}+{ref('emb')}*{ref('v_emb')})/{g('fx')}",
+             "avg_w": f"({ref('sbw')}*{ref('v_sbw')}*{g('sbw_inc26')}/{g('sbw_v26')}+{ref('emb')}*{ref('v_emb')}*{g('emb_inc25')}/{g('emb_v25')})/{g('fx')}",
              "avg": f"{ref('avg_e')}+{ref('avg_w')}",
              "tam": f"{ref('sales')}*10000*{ref('avg')}/1E9",
              "sbw_mkt": f"{ref('sales')}*10000*{ref('sbw')}*{ref('v_sbw')}/1E8",
@@ -235,10 +252,10 @@ for sc, col in SC:
              "fleet": g("fleet26") if first else f"{pref('fleet')}*(1-{g('scrap')})+{ref('del')}",
              "cov": f"MIN(0.95,{g('cov26')}+IF({Y}>={g('eu_yr')},{g('eu_sh')},0)+IF({Y}>={g('cn_yr')},{g('cn_sh')},0))",
              "att": interp(Y, g("att26"), g("att30"), g("att30")),
-             "act": f"{g('act_q3')}+{g('q4_add')}" if first else f"{pref('act')}*(1-{g('churn')})+{ref('del')}*{ref('cov')}*{ref('att')}+({pref('fleet')}-{pref('act')})*{ref('cov')}*{g('conv')}",
+             "act": f"{g('act_q3')}+{g('q4_add')}" if first else f"{ref('leg')}+{ref('pay')}",
              "adopt": f"{ref('act')}/{ref('fleet')}",
              "leg": f"{g('legacy')}*(1-{g('scrap')})^({Y}-2026)",
-             "pay": f"MAX(0,{ref('act')}-{ref('leg')})",
+             "pay": f"MAX(0,{ref('act')}-{ref('leg')})" if first else f"{pref('pay')}*(1-{g('churn')})+{ref('del')}*{ref('cov')}*{ref('att')}+({pref('fleet')}-{pref('act')})*{ref('cov')}*{g('conv')}",
              "arpu": interp(Y, g("arpu26"), g("arpu30"), g("arpu30")),
              "rev": f"{ref('pay')}*{ref('arpu')}*12/1000",
              "gp_car": f"{ref('arpu')}*12-{g('mc')}",
@@ -267,18 +284,20 @@ def model(P):
         c_l3 = P["l3_add"] * idx
         v_sbw = P["sbw_v26"] * (1 - P["sbw_dec"]) ** (y - 2026)
         v_emb = P["emb_v25"] * (P["emb_v30"] / P["emb_v25"]) ** ((y - 2025) / 5)
-        avg = city * c_city + hwy * c_hwy + l3 * c_l3 + (sbw * v_sbw + emb * v_emb) / P["fx"]
+        avg = city * c_city + hwy * c_hwy + l3 * c_l3 + (sbw * v_sbw * P["sbw_inc26"] / P["sbw_v26"] + emb * v_emb * P["emb_inc25"] / P["emb_v25"]) / P["fx"]
         tam = sales * 1e4 * avg / 1e9
         d = P["d_ytd"] + P["d_q4"] if y == 2026 else prev["del"] * (1 + P["d_g"])
         fleet = P["fleet26"] if y == 2026 else prev["fleet"] * (1 - P["scrap"]) + d
         cov = min(0.95, P["cov26"] + (P["eu_sh"] if y >= P["eu_yr"] else 0) + (P["cn_sh"] if y >= P["cn_yr"] else 0))
         att = ip(y, P["att26"], P["att30"], P["att30"])
-        act = P["act_q3"] + P["q4_add"] if y == 2026 else prev["act"] * (1 - P["churn"]) + d * cov * att + (prev["fleet"] - prev["act"]) * cov * P["conv"]
         leg = P["legacy"] * (1 - P["scrap"]) ** (y - 2026)
-        pay = max(0, act - leg)
+        if y == 2026:
+            act = P["act_q3"] + P["q4_add"]; pay = max(0, act - leg)
+        else:
+            pay = prev["pay"] * (1 - P["churn"]) + d * cov * att + (prev["fleet"] - prev["act"]) * cov * P["conv"]; act = leg + pay
         arpu = ip(y, P["arpu26"], P["arpu30"], P["arpu30"])
         rev = pay * arpu * 12 / 1000
-        prev = {"del": d, "fleet": fleet, "act": act}
+        prev = {"del": d, "fleet": fleet, "act": act, "pay": pay}
         o[y] = dict(avg=avg, tam=tam, city=city, sbw=sbw, act=act, adopt=act / fleet, rev=rev)
     return o
 
@@ -345,12 +364,12 @@ DSL = [
  ("FSD 可售市場新車搭配率", "att", [2026, 2028, 2030], "%", "流量口徑；2026＝北美 Q3 自揭 >75%", "Tesla"),
  ("FSD 年末年化營收", "rev", [2026, 2027, 2028, 2030], "十億 USD", "（活躍−買斷戶）×混合月費×12；不含買斷一次性收入", "Tesla"),
  ("FSD 年末年化毛利", "gp", [2027, 2030], "十億 USD", "邊際成本 Tesla 未揭露（Assumed）", "Tesla"),
- ("每車智能內容（中國新車平均）", "avg", [2026, 2028, 2030, 2032], "USD/車", "式 A：自駕電子（感測、運算暫定、授權、L3 冗餘）＋線控底盤（SBW、EMB 整套價值）", "地平線、Momenta、禾賽／速騰、耐世特、伯特利"),
+ ("每車智能內容（中國新車平均）", "avg", [2026, 2028, 2030, 2032], "USD/車", "式 A：自駕電子（感測、運算暫定、授權、L3 冗餘）＋線控底盤（SBW、EMB 相對既有 EPS、EHB 的增量；v0.2 為整套價值）", "地平線、Momenta、禾賽／速騰、耐世特、伯特利"),
  ("城市 NOA 每車內容", "c_city", [2026, 2030], "USD/車", "城市 NOA 車；運算為暫定待接 AI供應鏈", "地平線、Momenta、禾賽／速騰"),
- ("中國城市 NOA 滲透率", "city", [2026, 2027, 2028, 2030, 2032], "%", "國內乘用車零售；2026 為兩口徑中點（18.8% 標配口徑／24.0% 含選裝預埋）", "地平線、Momenta、比亞迪、小鵬、理想、小米"),
+ ("中國城市 NOA 滲透率", "city", [2026, 2027, 2028, 2030, 2032], "%", "國內乘用車零售；2026 以前三季實績 23.03%（含選裝）推全年", "地平線、Momenta、比亞迪、小鵬、理想、小米"),
  ("中國城市 NOA 新車數", "city_n", [2026, 2030], "萬台", "滲透率×國內零售", "地平線、Momenta"),
  ("中國 L3 滲透率", "l3", [2028, 2030, 2032], "%", "車廠擔責 L3；城市 NOA 子集", "耐世特、伯特利、Mobis"),
- ("中國線控轉向（SBW）滲透率", "sbw", [2026, 2027, 2028, 2030, 2032], "%", "國內乘用車零售；2026 為產業媒體預估 5%", "耐世特、浙江世宝、Mobis"),
+ ("中國線控轉向（SBW）滲透率", "sbw", [2026, 2027, 2028, 2030, 2032], "%", "國內乘用車零售；2026 以上險數與標配車型銷量推估", "耐世特、浙江世宝、Mobis"),
  ("中國 SBW 每套價值", "v_sbw", [2026, 2030], "RMB/車", "整套價值（非相對 EPS 增量）", "耐世特"),
  ("中國 SBW 市場", "sbw_mkt", [2026, 2030, 2032], "億 RMB", "滲透率×價值×銷量", "耐世特、浙江世宝"),
  ("中國 EMB 滲透率", "emb", [2026, 2030], "%", "國內乘用車零售", "伯特利"),
@@ -382,8 +401,8 @@ TRK = [
  ("中國智駕域控標配滲透率", "半年", "高工智能汽車", "37.21%（317.32 萬套）", "2026H1", S["ggai"], "高速 NOA 推算"),
  ("城區 NOA 晶片份額", "半年", "高工智能汽車", "英偉達 39.43%、地平線 22.82%、華為第三", "2026H1", S["ggai"], "價值歸屬"),
  ("中國乘用車零售", "月", "乘聯會", "10 月 164.3 萬（−27.1%）；1–10 月 1,497.8 萬（−22.3%）", "2026-10", S["cpca"], "分母"),
- ("SBW 滲透率", "年", "產業媒體、耐世特／浙江世宝揭露", "2026 約 5%（預估）；2030 >30%（預估）", "2026-10-05", S["sina_sbw"], "線控底盤放量"),
- ("EMB 價值與滲透率", "年", "產業媒體、伯特利揭露", "2,500 元（2025）→1,100 元（2030）；滲透率 5%→40%", "2026", S["kr36"], "線控底盤放量"),
+ ("SBW 滲透率", "月／半年", "NE時代上險數、標配車型銷量、耐世特／浙江世宝揭露", "2026H1 41,609 套（約 0.48%）；6 月 1.34%", "2026-06", S["ne_sbw"] + "；" + S["sbw_jun"], "線控底盤放量"),
+ ("EMB 價值與滲透率", "年", "產業媒體、伯特利揭露", "三款量產車型；伯特利 3 月起小批量交付；上險數未取得", "2026-03", S["bethel"], "線控底盤放量"),
  ("Mobileye ASP 與出貨", "季", "Mobileye 8-K", "950 萬套；ASP 49.1 美元", "2026Q3", S["mbly"], "海外 ADAS 價格"),
  ("地平線授權收入", "半年", "地平線中報", "11.29 億元；毛利率 66%", "2026H1", S["hor"], "授權模式"),
  ("Momenta 裝機", "半年", "Momenta 港股揭露", ">100 萬", "2026-07", S["momenta"], "第三方方案商"),
@@ -426,7 +445,7 @@ for _y in FY:
 FS = wb.create_sheet("FSD_逐年")
 FS["A1"] = "FSD 逐年（2026–2035）：Tesla 模型路徑與線自估並列。基準路徑由 B3 選擇；Tesla 個股模型讀本頁的「基準路徑」。金額：百萬美元；戶數、車數：百萬。"
 FS["A3"] = "基準路徑選擇（1＝Tesla 模型路徑；2＝線自估）"; FS["B3"] = 1; FS["B3"].font = BLUE; FS["B3"].fill = JUDG
-FS["C3"] = "[Assumed] 預設 1：兩條路徑的輸入都以假設為主，線自估沒有比 Tesla 模型路徑更強的證據；改成 2 時 Tesla 個股模型的 FSD 營收與目標價會跟著變。"
+FS["C3"] = "[Assumed] 預設 1：v0.3 線自估的 2026 起點（買斷與訂閱拆分）已有公司揭露，但 2027 年後兩條路徑仍都以假設為主；改成 2 時 Tesla 個股模型的 FSD 營收與目標價會跟著變。"
 FC = {y: CL(3 + i) for i, y in enumerate(FY)}
 r = 5
 FS.cell(r, 1, f"A. Tesla 模型路徑（{os.path.basename(TS_PATH)} Non-GAAP 頁年度欄；建置時讀值；[Derived]，其滲透率與單價是原檔假設）").font = BOLD; r += 1
@@ -458,9 +477,9 @@ for sc, col in SC:
              "fleet": g("fleet26") if first else f"{pref('fleet')}*(1-{g('scrap')})+{ref('del')}",
              "cov": f"MIN(0.95,{g('cov26')}+IF({Y}>={g('eu_yr')},{g('eu_sh')},0)+IF({Y}>={g('cn_yr')},{g('cn_sh')},0))",
              "att": f"IF({Y}<=2030,{g('att26')}+({g('att30')}-{g('att26')})*({Y}-2026)/4,{g('att30')})",
-             "act": f"{g('act_q3')}+{g('q4_add')}" if first else f"{pref('act')}*(1-{g('churn')})+{ref('del')}*{ref('cov')}*{ref('att')}+({pref('fleet')}-{pref('act')})*{ref('cov')}*{g('conv')}",
+             "act": f"{g('act_q3')}+{g('q4_add')}" if first else f"{ref('leg')}+{ref('pay')}",
              "leg": f"{g('legacy')}*(1-{g('scrap')})^({Y}-2026)",
-             "pay": f"MAX(0,{ref('act')}-{ref('leg')})",
+             "pay": f"MAX(0,{ref('act')}-{ref('leg')})" if first else f"{pref('pay')}*(1-{g('churn')})+{ref('del')}*{ref('cov')}*{ref('att')}+({pref('fleet')}-{pref('act')})*{ref('cov')}*{g('conv')}",
              "arpu": f"IF({Y}<=2030,{g('arpu26')}+({g('arpu30')}-{g('arpu26')})*({Y}-2026)/4,{g('arpu30')})",
              "rev_ye": f"{ref('pay')}*{ref('arpu')}*12",
              "rev_fy": '"—"' if first else f"({pref('pay')}+{ref('pay')})/2*({pref('arpu')}+{ref('arpu')})/2*12",

@@ -1,0 +1,117 @@
+op,param,y2026_low_cost,y2026_base,y2026_high_cost,y2030_low_cost,y2030_base,y2030_high_cost,y2032_low_cost,y2032_base,y2032_high_cost,tag,source,date,note_zh
+W,VEH,120000,140000,170000,60000,80000,110000,50000,70000,100000,[Analogy],TNW（Morgan Stanley 估 Ojai 成本）https://thenextweb.com/news/waymo-ojai-robotaxi-geely-sixth-generation-fleet-cost,2026,Ojai 約 12.5 萬（MS 估）；I-PACE 約 15–20 萬；2030 後假設第六／七代與現代 Ioniq 5 平台降本
+W,LIFE,450000,350000,250000,500000,400000,300000,,,,[Assumed],—,—,未揭露；類比計程車車隊 30–50 萬英里
+W,PMD,115,95,75,180,150,110,200,165,120,[Derived],CPUC 季報（Waymo 加州月資料，Platform Aeronaut 整理）https://avrideshare.platformaeronaut.com/tracker/waymo/california；Electrek 2026-07-08 https://electrek.co/2026/07/08/waymo-driverless-las-vegas-four-new-cities/,2026 Q2,"2026 基準＝年中每車日 25.5 趟 × CPUC 每趟付費英里約 3.7；2026 年底公司數字（7,000+ 台、每週 700 萬+ 英里）換算約 74–80，擴車期稼動下降；2030 後為假設"
+W,PAID,0.57,0.56,0.55,0.66,0.62,0.57,0.68,0.64,0.58,[Assumed],Abdelhalim (2026) Findings，CPUC 未遮蔽月資料 https://findingspress.org/article/161870-millions-of-trips-waymo-empty-miles-california-s-first-thousand-days-of-commercial-robotaxi-service,2025 H2,2026 為 CPUC 實測（空駛 43–45%）；之後為假設
+W,HRS,18,20,22,,,,,,,[Assumed],—,—,24 小時營運扣充電與清潔；低成本欄＝同付費英里下較少人工時數
+W,RATE,0.05,0.07,0.09,,,,,,,[Assumed],—,—,Alphabet 資金成本＋車隊租賃利差
+W,ENERGY,0.05,0.07,0.1,0.04,0.06,0.08,,,,[Assumed],AAA Your Driving Costs 2025（2025-09）https://newsroom.aaa.com/2025/09/aaa-new-vehicle-costs-drop-to-11577/,—,約 0.33–0.40 kWh/英里 × 商用電價 0.15–0.25
+W,MAINT,0.15,0.22,0.3,0.1,0.14,0.2,0.09,0.12,0.18,[Analogy],—,—,類比電動車隊＋感測器校正與每日清潔
+W,CLAIMS,0.3,0.45,1.0,0.25,0.4,0.9,,,,[Interested-party],"Waymo × Swiss Re（2024-12）：2,530 萬英里 財損理賠 9 件（人類預期 78）、體傷 2 件（人類預期 26）https://waymo.com/blog/2024/12/new-swiss-re-study-waymo/；IIHS 2026-07-23（Waymo 警方可報事故率較人類低 68%，傷害事故低 81%；約 5,000 萬英里）https://iihs.org/news/detail/waymos-driverless-cars-crash-less-often-than-people",2024-12／2026-07,"Swiss Re：(9+2)÷2,530 萬英里＝0.43 件/百萬英里（人類預期 4.1）；Waymo 委託研究"
+W,SEV,15000,25000,45000,,,,,,,[Assumed],—,—,人類平均財損約 5–6 千、體傷約 2.5–3 萬美元，加深口袋倍數
+W,LOSSR,0.75,0.65,0.55,,,,,,,[Assumed],—,—,自保或專屬保險；0.65＝商業車險常見損失率
+W,INS_FLOOR,3000,6000,12000,,,,,,,[Assumed],Goldman Sachs Research 2025-07-03 https://goldmansachs.com/insights/articles/autonomous-vehicle-market-forecast-to-grow-ridesharing-presence,—,商業責任險法定與再保下限；GS 估每英里 0.50 為市場報價口徑
+W,PHYS,0.02,0.04,0.08,,,,,,,[Assumed],—,—,非自身責任事故未追回部分、破壞、感測器損壞
+W,R,0.5,1.5,4.0,0.2,0.6,2.0,0.1,0.4,1.5,[Assumed],TechCrunch 2026-03-31（Markey 調查：7 家皆未揭露遠端協助頻率；Waymo 約半數在菲律賓；Tesla 遠端可接手 ≤10 mph）https://techcrunch.com/2026/03/31/robotaxi-companies-refuse-to-say-how-often-their-avs-need-remote-help/,2026-03,"Waymo 拒絕揭露（商業機密），只說每英里求助次數「大幅下降」；CA DMV 測試 19,234 英里/次為有安全員測試的安全性接管，不含遠端協助"
+W,RA_MIN,1.5,3,5,1,2,4,,,,[Assumed],—,—,未揭露
+W,RA_WAGE,20,30,45,,,,,,,[Assumed],TechCrunch 2026-03-31（Markey 調查：7 家皆未揭露遠端協助頻率；Waymo 約半數在菲律賓；Tesla 遠端可接手 ≤10 mph）https://techcrunch.com/2026/03/31/robotaxi-companies-refuse-to-say-how-often-their-avs-need-remote-help/,2026-03,約半數在菲律賓
+W,RA_CONC,45,30,15,80,50,25,100,60,30,[Derived],"Waymo 2026-02 答覆國會（在班遠端協助員約 70 人、車隊 3,000 多台）https://www.markey.senate.gov/imo/media/doc/company_responses_to_rao_letter.pdf",2026-02,"70 人對 3,000+ 台約 1:43（分母是全車隊、不含現場事件人員），基準保守取 1:30；v0.2 基準 1:10 為假設。2030 後為假設"
+W,MON,0,0,0.02,,,,,,,[Assumed],Alphabet Q3 2026 CEO 談話 https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/,—,商轉城市全無人；高欄保留新城市付費前導期
+W,MON_WAGE,25,30,40,,,,,,,[Assumed],—,—,
+W,CHASE,0,0,0,,,,,,,[Assumed],—,—,未觀察到
+W,DEPOT_FIX,2.0,3.0,4.5,,,,,,,[Assumed],—,—,灣區、洛杉磯租金與 24 小時清潔、充電人力
+W,DEPOT_VEH,400,250,150,600,400,250,700,450,280,[Assumed],—,—,
+W,CHG,0.02,0.04,0.06,,,,,,,[Assumed],—,—,
+W,FLEET,5000,4200,3500,33500,23800,10900,60500,42300,15300,[Derived],"Electrek 2026-07-08 https://electrek.co/2026/07/08/waymo-driverless-las-vegas-four-new-cities/；Waymo 2026 年終回顧（7,000+ 台）https://waymo.com/blog/2026/12/2026-year-in-review/ ；2026-02 答覆國會（3,000+ 台）",2026-12,"2026 年平均：年初 3,000、年中 3,500、年底 7,000。2030、2032 ＝情境頁 Waymo 趟數 × 每趟 6 英里 ÷ 每車年付費英里（低成本對高滲透、高成本對低滲透），使研發分母與需求一致"
+W,RND,4000,6000,8500,4000,6000,8500,,,,[Derived],Alphabet 2026Q3 10-Q（Other Bets 前九個月營收 11.65 億、營業虧損 59.46 億美元）https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm,2026 Q3,Other Bets 全年總成本約 95 億美元；假設 70% 屬 Waymo（公司未拆分），扣除本頁算得的營運成本約 3 億後約 63 億，取 60 億。含擴城與管銷。v0.2 為 40 億
+W,PLAT_SH,0.05,0.1,0.15,0.2,0.3,0.4,,,,[Assumed],Uber Q3 2026 新聞稿 https://seekingalpha.com/pr/20712391；Morgan Stanley（Sherwood 2025-12-09 轉述）https://www.sherwood.news/tech/where-morgan-stanley-thinks-autonomous-taxis-will-be-in-2032,—,同輸入頁 R_PLAT_2026／S_PLAT_2030
+W,TAKE,0.2,0.2244,0.25,,,,,,,[Analogy],Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,2026 Q3,類比人類司機抽成；Waymo 與 Uber 實際分潤未揭露
+W,PRICE,3.8,4.3,5.7,2.0,3.0,4.0,1.5,2.6,3.6,[Assumed],Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing ；Obi 報告原文 https://rideobi.com/wp-content/uploads/2026/01/Obi_Tesla_Report_01.26.2026_Web-Final_digital.pdf,2025-11～2026-01,2026 高欄 5.7 原取自 v0.2 誤記為每英里的 Obi 5.72（實為每公里）；數值未改，現在的依據是假設：Obi 每趟 19.69 ÷ CPUC 每趟付費英里約 5.3（車資是灣區 2025-11～2026-01 的報價、里程是加州 2026 Q2 的申報且含假設的付費占比，口徑混合，只看量級；每趟里程若用 3.4 英里則約 5.8），量級相近；Obi 每公里平均換算約 9.2 未採用。2028 年高欄是 2026 與 2030 的平均，也跟著這個值動。是否改值待專案負責人決定。基準＝人類叫車每英里×1.127（計算頁）
+TY,VEH,38000,42000,48000,35000,40000,46000,,,,[Assumed],—,—,Model Y 製造成本＋Robotaxi 改裝；純視覺、無光達
+TY,LIFE,400000,300000,250000,,,,,,,[Assumed],—,—,
+TY,PMD,70,45,30,160,130,90,180,145,100,[Assumed],Tesla Robotaxi 安全報告（2026-01-22～10-18 無監督 310 萬英里；0 受傷）Not a Tesla App 2026-10-21 https://notateslaapp.com/news/4860/tesla-names-next-robotaxi-cities-shares-miles-driven-safety-data；Electrek 2026-03-31（奧斯汀車隊約 37–42 台，無監督 4–8 台；灣區約 130 台有安全員）https://electrek.co/2026/03/31/tesla-expands-unsupervised-robotaxi-service-area-still-only-handful-vehicles/,2026-10,車隊小、服務區小、營運至午夜；2026 推估：310 萬無監督英里÷270 日÷約 100–300 台＝每車日 38–115 車英里
+TY,PAID,0.55,0.5,0.4,0.65,0.6,0.55,0.66,0.62,0.56,[Assumed],—,—,未揭露；服務區小、車少時空駛比高
+TY,HRS,14,16,18,18,20,22,,,,[Assumed],Tesla Q3 2026 法說整理 https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,2026-10,奧斯汀營運至午夜；2026 底目標 24 小時
+TY,RATE,0.05,0.07,0.09,,,,,,,[Assumed],—,—,
+TY,ENERGY,0.04,0.05,0.07,,,,,,,[Assumed],—,—,約 0.27 kWh/英里×0.15–0.25
+TY,MAINT,0.1,0.15,0.22,0.08,0.11,0.16,,,,[Analogy],—,—,類比電動車隊
+TY,SEV,8000,15000,30000,12000,20000,35000,,,,[Assumed],Electrek 2026-02-17（NHTSA SGO：Tesla 14 起事故／約 80 萬英里，約每 5.7 萬英里 1 起，皆有安全員；Tesla 自報人類基準每 22.9 萬英里 1 起輕微碰撞）https://electrek.co/2026/02/17/tesla-robotaxi-adds-5-more-crashes-austin-month-4x-worse-than-humans/,—,2026 多為低速輕微事故
+TY,LOSSR,0.75,0.65,0.55,,,,,,,[Assumed],—,—,
+TY,INS_FLOOR,3000,6000,12000,,,,,,,[Assumed],—,—,
+TY,PHYS,0.02,0.03,0.06,,,,,,,[Assumed],—,—,
+TY,RA_MIN,2,3,5,1,2,4,,,,[Assumed],—,—,未揭露
+TY,RA_WAGE,30,40,50,,,,,,,[Assumed],TechCrunch 2026-03-31（Markey 調查：7 家皆未揭露遠端協助頻率；Waymo 約半數在菲律賓；Tesla 遠端可接手 ≤10 mph）https://techcrunch.com/2026/03/31/robotaxi-companies-refuse-to-say-how-often-their-avs-need-remote-help/,2026-03,美國本地；遠端可直接接手低速駕駛
+TY,MON,0.3,0.5,0.7,0,0.02,0.1,0,0,0.05,[Assumed],Electrek 2026-03-31（奧斯汀車隊約 37–42 台，無監督 4–8 台；灣區約 130 台有安全員）https://electrek.co/2026/03/31/tesla-expands-unsupervised-robotaxi-service-area-still-only-handful-vehicles/；TNW 2026-08-20（Robotaxi Tracker：奧斯汀兩週 170 趟 100% 無安全員、54 台車；達拉斯＋休士頓約 30 台；邁阿密 7 月移除安全員）https://thenextweb.com/news/tesla-robotaxi-austin-fully-driverless-bollards,2026-03／2026-08,2026 年平均：3 月奧斯汀 4–8／約 40 台無監督；8 月奧斯汀追蹤趟次 100% 無安全員；灣區約 130 台全有安全員
+TY,MON_WAGE,25,30,40,,,,,,,[Assumed],—,—,
+TY,CHASE,0,0.02,0.1,0,0,0.02,,,,[Assumed],Electrek 2026-03-31（奧斯汀車隊約 37–42 台，無監督 4–8 台；灣區約 130 台有安全員）https://electrek.co/2026/03/31/tesla-expands-unsupervised-robotaxi-service-area-still-only-handful-vehicles/,2026-03,早期使用追車，2026 看來已改遠端監督
+TY,DEPOT_FIX,1.5,2.5,4.0,,,,,,,[Assumed],—,—,Tesla 自有超充可降低部分成本
+TY,DEPOT_VEH,150,60,25,500,350,200,700,450,250,[Assumed],Automotive World（Robotaxi Tracker：無監督 25 台，奧斯汀 19；Musk：大規模無監督待 FSD v15）https://www.automotiveworld.com/news/tesla-robotaxi-fleet-hits-25-as-musk-defers-scale-to-fsd-v15/,2026-04,2026 單城數十台，場站規模不經濟
+TY,CHG,0.01,0.02,0.04,,,,,,,[Assumed],—,—,
+TY,FLEET,500,350,200,5000,2000,500,3000,1000,300,[Assumed],Tech Insider 彙整德州 AV 登記（TxDMV、EVwire）https://tech-insider.org/tesla-robotaxi-tally-739-trails-waymo-2026/；Electrek 2026-03-31（奧斯汀車隊約 37–42 台，無監督 4–8 台；灣區約 130 台有安全員）https://electrek.co/2026/03/31/tesla-expands-unsupervised-robotaxi-service-area-still-only-handful-vehicles/,2026-11,德州登記 Model Y 729 台（登記≠營運）；之後由 Cybercab 取代
+TY,PLAT_SH,0,0,0.05,0,0.05,0.15,,,,[Assumed],—,—,自有 App
+TY,TAKE,0.2,0.2244,0.25,,,,,,,[Analogy],Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,—,
+TY,PRICE,1.7,2.0,2.6,0.9,1.3,1.8,0.8,1.1,1.6,[Assumed],Tesla 奧斯汀票價調整（2026-03-12 起 起跳 3.00＋每英里 1.40；之前 3.25＋1.00）https://www.tparts.com/blogs/tesla-latest-news/tesla-raises-robotaxi-fares-in-austin-second-price-hike-in-weeks-sees-mileage-fees-jump-40,2026-03,2026 基準＝(3.00＋1.40×5)÷5 英里；低＝10 英里行程；高＝社群推測起跳 7 美元
+TC,VEH,35000,50000,80000,22000,28000,35000,20000,25000,32000,[Assumed],Basenor（Cybercab、奧斯汀牌價）https://www.basenor.com/blogs/news/tesla-cybercab-launches-in-austin-purpose-built-robotaxi-hits-the-road；Tesla Q3 2026 法說整理 https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,2026-10,Musk「低於 3 萬」為量產目標；2026 小量爬坡成本較高
+TC,LIFE,500000,400000,300000,,,,,,,[Assumed],—,—,專用車設計壽命較長（未揭露）
+TC,PMD,60,35,25,180,150,100,200,165,110,[Assumed],Not a Tesla App 2026-09（Cybercab 開放叫車；同路線 Model Y 12.10 vs Cybercab 7.77 美元）https://notateslaapp.com/news/4651/cybercab-joins-teslas-robotaxi-fleet-with-cheaper-fares,2026-09,2026-09 才開放叫車
+TC,PAID,0.55,0.5,0.4,0.68,0.62,0.55,0.7,0.64,0.56,[Assumed],—,—,
+TC,HRS,14,16,18,18,20,22,,,,[Assumed],Tesla Q3 2026 法說整理 https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,—,
+TC,RATE,0.05,0.07,0.09,,,,,,,[Assumed],—,—,
+TC,ENERGY,0.025,0.035,0.05,,,,,,,[Assumed],—,—,約 0.18–0.22 kWh/英里（未驗證）
+TC,MAINT,0.08,0.12,0.18,0.05,0.08,0.12,0.045,0.07,0.11,[Assumed],—,—,
+TC,SEV,8000,15000,30000,12000,20000,35000,,,,[Assumed],—,—,
+TC,LOSSR,0.75,0.65,0.55,,,,,,,[Assumed],—,—,
+TC,INS_FLOOR,3000,6000,12000,,,,,,,[Assumed],—,—,
+TC,PHYS,0.02,0.03,0.06,,,,,,,[Assumed],—,—,
+TC,RA_MIN,2,3,5,1,2,4,,,,[Assumed],—,—,
+TC,RA_WAGE,30,40,50,,,,,,,[Assumed],—,—,
+TC,MON,0,0,0.05,0,0,0.03,0,0,0.02,[Interested-party],Not a Tesla App 2026-09（Cybercab 開放叫車；同路線 Model Y 12.10 vs Cybercab 7.77 美元）https://notateslaapp.com/news/4651/cybercab-joins-teslas-robotaxi-fleet-with-cheaper-fares,2026-09,無方向盤與踏板
+TC,MON_WAGE,25,30,40,,,,,,,[Assumed],—,—,
+TC,CHASE,0,0.02,0.1,0,0,0.02,,,,[Assumed],—,—,
+TC,DEPOT_FIX,1.5,2.5,4.0,,,,,,,[Assumed],—,—,
+TC,DEPOT_VEH,200,80,30,600,350,200,700,450,250,[Assumed],Tesla Q3 2026 法說整理 https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,2026-10,奧斯汀 300+ 台，另有數百台在各城場站待命
+TC,CHG,0.01,0.02,0.04,,,,,,,[Assumed],—,—,
+TC,FLEET,300,150,80,33500,12500,2300,76000,28500,4400,[Assumed],Tesla Q3 2026 法說整理 https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,2026-10,"2026 年平均（9 月起營運）；2030、2032 ＝情境頁 Tesla 趟數 × 每趟 6 英里扣 Model Y 後 ÷ 每車年付費英里。v0.2 用 30,000／80,000 台，研發分母是同模型需求的 2.2–2.7 倍，低估每英里研發"
+TC,PLAT_SH,0,0,0.05,0,0.05,0.15,,,,[Assumed],—,—,
+TC,TAKE,0.2,0.2244,0.25,,,,,,,[Analogy],Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,—,
+TC,PRICE,1.1,1.3,1.6,0.8,1.1,1.5,0.6,0.9,1.3,[Assumed],Not a Tesla App 2026-09（Cybercab 開放叫車；同路線 Model Y 12.10 vs Cybercab 7.77 美元）https://notateslaapp.com/news/4651/cybercab-joins-teslas-robotaxi-fleet-with-cheaper-fares,2026-09,單一路線 Cybercab 較 Model Y 便宜約 35%
+CN,VEH,27000,30000,40000,16000,20000,26000,14000,18000,24000,[Interested-party],"CarNewsChina 2024-07（Apollo Go RT6 單車 204,600 元；武漢約 5 公里 7.5 元、Didi 11–15 元；尖峰每車日約 20 單；價格有補貼）https://carnewschina.com/2024/07/18/robotaxis-make-friends-and-enemies-on-the-streets-of-wuhan/；Gasgoo 2026-05-21（百度六代單車略高於 20 萬元；小馬 2027 車型整車 <23 萬元、七代套件 BOM −70%；文遠 GXR 硬體約 4 萬美元；2026-03 武漢系統故障停運）https://autonews.gasgoo.com/articles/news/robotaxi-in-2026-real-momentum-but-profitability-remains-a-hurdle-2057454858058256385",2024-07／2026-05,"RT6 204,600 元≈2.84 萬美元；小馬 2027 車型 <23 萬元；文遠 GXR 硬體約 4 萬美元"
+CN,LIFE,450000,350000,250000,,,,,,,[Assumed],—,—,
+CN,PMD,130,110,80,170,140,100,190,155,110,[Assumed],"CarNewsChina 2024-07（Apollo Go RT6 單車 204,600 元；武漢約 5 公里 7.5 元、Didi 11–15 元；尖峰每車日約 20 單；價格有補貼）https://carnewschina.com/2024/07/18/robotaxis-make-friends-and-enemies-on-the-streets-of-wuhan/",2024-07,尖峰每車日約 20 單；文遠 21、小馬 23 趟（v0.1 輸入頁）
+CN,PAID,0.65,0.6,0.5,0.7,0.65,0.58,0.72,0.66,0.6,[Assumed],—,—,未揭露
+CN,HRS,18,20,22,,,,,,,[Assumed],—,—,
+CN,RATE,0.03,0.04,0.06,,,,,,,[Assumed],—,—,人民幣融資
+CN,ENERGY,0.015,0.025,0.04,,,,,,,[Assumed],—,—,
+CN,MAINT,0.03,0.05,0.08,0.02,0.04,0.06,,,,[Assumed],—,—,
+CN,CLAIMS,0.5,1.5,4.0,0.3,1.0,3.0,,,,[Assumed],CarNewsChina 2025-11（Apollo Go 每週 25 萬+ 全無人單；李彥宏預估 2030 美國營運成本約 0.25 美元/英里）https://carnewschina.com/2025/11/13/baidus-apollo-go-robotaxi-leads-global-autonomous-driving-with-17m-orders-targets-profit-this-year/,2025-11,"百度只揭露每 1,014 萬公里 1 次氣囊彈出，無理賠率"
+CN,SEV,3000,6000,12000,,,,,,,[Assumed],—,—,
+CN,LOSSR,0.75,0.65,0.55,,,,,,,[Assumed],—,—,
+CN,INS_FLOOR,500,1000,2000,,,,,,,[Assumed],—,—,
+CN,PHYS,0.005,0.01,0.02,,,,,,,[Assumed],—,—,
+CN,R,1.0,3.0,8.0,0.4,1.2,4.0,0.2,0.8,3.0,[Assumed],—,—,未揭露
+CN,RA_MIN,1.5,3,5,1,2,4,,,,[Assumed],—,—,
+CN,RA_WAGE,4,6,9,,,,,,,[Assumed],—,—,
+CN,RA_CONC,30,25,15,60,40,20,80,50,25,[Interested-party],新浪財經 2026-03-31 整理小馬法說：遠端人車比 2025 年底 1:20，目標 1:30 https://finance.sina.com.cn/wm/2026-03-31/doc-inhswavw3338767.shtml,2026-03,v0.2 基準 1:8 為假設；公司自述
+CN,MON,0,0.1,0.3,0,0.02,0.1,0,0,0.05,[Assumed],CarNewsChina 2025-11（Apollo Go 每週 25 萬+ 全無人單；李彥宏預估 2030 美國營運成本約 0.25 美元/英里）https://carnewschina.com/2025/11/13/baidus-apollo-go-robotaxi-leads-global-autonomous-driving-with-17m-orders-targets-profit-this-year/,2025-11,核心區全無人，部分城市仍有安全員
+CN,MON_WAGE,5,7,10,,,,,,,[Assumed],—,—,
+CN,CHASE,0,0,0.05,,,,,,,[Assumed],—,—,
+CN,DEPOT_FIX,0.3,0.5,0.9,,,,,,,[Assumed],—,—,
+CN,DEPOT_VEH,400,250,150,600,400,250,,,,[Assumed],—,—,
+CN,CHG,0.005,0.01,0.02,,,,,,,[Assumed],—,—,
+CN,FLEET,6000,5000,4000,60000,30000,12000,120000,60000,25000,[Assumed],Gasgoo 2026-05-21（百度六代單車略高於 20 萬元；小馬 2027 車型整車 <23 萬元、七代套件 BOM −70%；文遠 GXR 硬體約 4 萬美元；2026-03 武漢系統故障停運）https://autonews.gasgoo.com/articles/news/robotaxi-in-2026-real-momentum-but-profitability-remains-a-hurdle-2057454858058256385,2026,"小馬 2026-06 為 1,975 台（目標 3,500+）；GS 估 2026 中國約 1.4 萬台"
+CN,RND,300,500,800,400,600,900,,,,[Assumed],—,—,百度＋小馬 Robotaxi 分攤
+CN,PLAT_SH,0.1,0.2,0.3,,,,,,,[Assumed],—,—,
+CN,TAKE,0.15,0.2,0.25,,,,,,,[Assumed],—,—,
+CN,PRICE,0.35,0.43,0.55,0.27,0.36,0.47,0.25,0.33,0.43,[Derived],"同上：小馬深圳 2026-02 日均淨收入 338 元、23 單／車；武漢 2024 例 CarNewsChina 2024-07（Apollo Go RT6 單車 204,600 元；武漢約 5 公里 7.5 元、Didi 11–15 元；尖峰每車日約 20 單；價格有補貼）https://carnewschina.com/2024/07/18/robotaxis-make-friends-and-enemies-on-the-streets-of-wuhan/",2026-02,338 元 ÷ 7.1 ÷ 每車日 110 付費英里（每趟里程為假設）≈0.43 美元／英里；2030、2032 沿用 v0.2 的降幅比例。v0.2 為 0.50
+TSLA,MPI0,853,853,853,,,,,,,[Interested-party],FSD Community Tracker（社群自願填報）彙整：Dominik Roth 2026-06 https://blog.dominik-roth.eu/posts/fsd-14.html ；原站 https://sites.google.com/view/fsdbetacommunitytracker,2026-06,"社群自願填報，非隨機樣本；v14.3 城市 853（95% CI 750–955），全部 1,750"
+TSLA,T0,2026.4,2026.4,2026.4,,,,,,,[Derived],FSD Community Tracker（社群自願填報）彙整：Dominik Roth 2026-06 https://blog.dominik-roth.eu/posts/fsd-14.html ；原站 https://sites.google.com/view/fsdbetacommunitytracker,2026-06,彙整截至 2026-05
+TSLA,G,2.6,1.8,1.25,,,,,,,[Assumed],FSD Community Tracker（社群自願填報）彙整：Dominik Roth 2026-06 https://blog.dominik-roth.eu/posts/fsd-14.html ；原站 https://sites.google.com/view/fsdbetacommunitytracker,—,低成本欄＝歷史斜率（接管轉成本頁 v12.3→v14.3 推得約 2.6 倍/年）；v14.1→v14.3 曾退步
+TSLA,K_RA,2,4,8,,,,,,,[Assumed],TechCrunch 2026-03-31（Markey 調查：7 家皆未揭露遠端協助頻率；Waymo 約半數在菲律賓；Tesla 遠端可接手 ≤10 mph）https://techcrunch.com/2026/03/31/robotaxi-companies-refuse-to-say-how-often-their-avs-need-remote-help/,—,未揭露；遠端協助含卡住、上下車點等非安全事件
+TSLA,CONC0,6,3,2,,,,,,,[Assumed],Electrek 2026-03-31（奧斯汀車隊約 37–42 台，無監督 4–8 台；灣區約 130 台有安全員）https://electrek.co/2026/03/31/tesla-expands-unsupervised-robotaxi-service-area-still-only-handful-vehicles/；TechCrunch 2026-03-31（Markey 調查：7 家皆未揭露遠端協助頻率；Waymo 約半數在菲律賓；Tesla 遠端可接手 ≤10 mph）https://techcrunch.com/2026/03/31/robotaxi-companies-refuse-to-say-how-often-their-avs-need-remote-help/,2026-03,2026 每位遠端人員監看車數。Electrek：監督「看來已改為遠端」；Tesla 未揭露比例。最不確定的承重假設
+TSLA,BETA,0.8,0.5,0.3,,,,,,,[Assumed],—,—,監看比對接管里程的彈性：監看車數＝CONC0×(MPI_t÷MPI_2026)^β＝CONC0×G^(β×(年−2026))；把學習曲線接到遠端成本
+TSLA,CONCMAX,80,40,20,,,,,,,[Assumed],Goldman Sachs Research 2025-07-03 https://goldmansachs.com/insights/articles/autonomous-vehicle-market-forecast-to-grow-ridesharing-presence,—,監管或營運上限；GS 估 2030 約 10:1
+TSLA,P_CLAIM,0.004,0.0075,0.015,,,,,,,[Assumed],Electrek 2026-02-17（NHTSA SGO：Tesla 14 起事故／約 80 萬英里，約每 5.7 萬英里 1 起，皆有安全員；Tesla 自報人類基準每 22.9 萬英里 1 起輕微碰撞）https://electrek.co/2026/02/17/tesla-robotaxi-adds-5-more-crashes-austin-month-4x-worse-than-humans/,—,以 2026 SGO 事故率校準（見接管轉成本頁）
+TSLA,ATFAULT,0.3,0.5,0.7,,,,,,,[Assumed],—,—,只用於校準檢核，不進成本
+TSLA,RND,300,600,1200,400,800,1500,,,,[Assumed],—,—,只含 Robotaxi 營運軟體、車隊管理、地圖；FSD 核心模型訓練算力歸算力收支，不重複計入
+ALL,OCC,0.8,0.6,0.4,,,,,,,[Assumed],—,—,事件處理之外需留監看餘裕
+ALL,CHASE_HR,10,15,20,,,,,,,[Assumed],—,—,
