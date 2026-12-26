@@ -1,9 +1,9 @@
-# 地平線 Horizon Robotics（9660.HK）個股模型 v0.2 — AI實體應用 Project（線 2 智慧車：ADAS／自駕晶片與方案）
+# 地平線 Horizon Robotics（9660.HK）個股模型 v0.3 — AI實體應用 Project（線 2 智慧車：ADAS／自駕晶片與方案）
 # 用法：python3 physical_ai/horizon/build_horizon.py          → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/horizon/build_horizon.py --quick  → 沿用既有 sens.json 重建成品（不重跑敏感度）
 # 會計年度＝曆年（12 月決算，IFRS）。金額：十億人民幣（RMB bn）；出貨：百萬套；股數：百萬股；EPS：人民幣；股價、目標價：港元。
 # 結構：README、In、Hist、半年、PL（三情境：命題模組→營收線→標準損益表→現金流）、DCF、Val、Recon、Sens、對帳（線層級變數）、Risk、Sources。
-# 線層級變數一律讀 physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx（下游取數頁；下游取數未列者讀輸入頁並註明）。
+# 線層級變數一律讀 physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx（下游取數頁；下游取數未列者讀輸入頁並註明）。
 import sys, os, json, subprocess, shutil, hashlib, tempfile, statistics
 import openpyxl
 from openpyxl.styles import Font, PatternFill
@@ -11,11 +11,11 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261224"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_地平線個股模型_{VER}.xlsx"
-LINE_X = os.path.join(ROOT, "physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx")
-LINE_R = "physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx"
+LINE_X = os.path.join(ROOT, "physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx")
+LINE_R = "physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx"
 CSV_R = "physical_ai/data/closes2_20261109_20261120.csv"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -65,7 +65,7 @@ for y, r in PEN_ROW.items():
 LINE.append(("cars26", "中國城市 NOA 新車數 2026（基準）", "B", lv(LD, "D32"), "萬台", "下游取數!D32", "Derived", "÷ 滲透率 2026 → 國內零售 2026"))
 for s in SC:
     LINE.append((f"cng_{s}", "中國乘用車國內銷量年增率 2027–2032", s, lv(LI, f"{ICOL[s]}5"), "%/年", f"輸入!{ICOL[s]}5（下游取數未列）", "Assumed", "PL 國內零售"))
-    LINE.append((f"edec_{s}", "電子內容年降價率", s, lv(LI, f"{ICOL[s]}31"), "%/年", f"輸入!{ICOL[s]}31（下游取數未列；下游取數 D25→D26 城市 NOA 每車內容 780→559 隱含同一降幅）", "Assumed", "PL 每套產品方案營收"))
+    LINE.append((f"edec_{s}", "電子內容年降價率", s, lv(LI, f"{ICOL[s]}31"), "%/年", f"輸入!{ICOL[s]}31（下游取數未列；下游取數 D25→D26 城市 NOA 每車內容 830→595 隱含同一降幅）", "Assumed", "PL 每套產品方案營收"))
     LINE.append((f"lic_{s}", "城市 NOA 方案／授權費（每車）", s, lv(LI, f"{ICOL[s]}26"), "USD/車", f"輸入!{ICOL[s]}26（下游取數未列）", "Assumed", "PL 授權－城市 NOA 權利金"))
 LINE.append(("cont26", "城市 NOA 每車內容 2026（基準）", "B", lv(LD, "D25"), "USD/車", "下游取數!D25", "Assumed", "說明用：地平線每套營收占比對照（Recon）"))
 LINE.append(("cont30", "城市 NOA 每車內容 2030（基準）", "B", lv(LD, "D26"), "USD/車", "下游取數!D26", "Assumed", "說明用"))
@@ -314,8 +314,8 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
     RE.cell(i, 1, "本模型自設、與線模型口徑不同或線模型未列的值").font = BOLD; i += 1
     hdr(RE, i, ["項目", "本模型", "線模型", "差異與理由"]); i += 1
     diffs = [("地平線城區 NOA 份額", "In s_city26 22.8%（2026）→ s_city30_A／B／C", "線模型未建份額（追蹤指標!D11 列 22.82%）", "份額屬公司層，非線層級；線模型只給市場"),
-             ("每套產品方案營收", "城區 NOA 每套由產品方案總額校準（PL「城區 NOA 每套產品方案營收」）", "線模型城市 NOA 每車內容 780 美元（下游取數!D25，含感測、運算、授權）", "地平線只拿運算（晶片＋參考設計）一部分；Recon 列占比"),
-             ("城市 NOA 授權費", "權利金＝地平線城區 NOA 套數 × 線模型每車授權費（2026 用基準 80 美元，線性到 2030 情境值）", "輸入!D26:F26 40／80／150", "線模型此列本身以地平線授權毛利率校準（Assumed），非獨立證據"),
+             ("每套產品方案營收", "城區 NOA 每套由產品方案總額校準（PL「城區 NOA 每套產品方案營收」）", "線模型城市 NOA 每車內容 830 美元（下游取數!D25，含感測、運算、授權）", "地平線只拿運算（晶片＋參考設計）一部分；Recon 列占比"),
+             ("城市 NOA 授權費", "權利金＝地平線城區 NOA 套數 × 線模型每車授權費（2026 用基準 130 美元，線性到 2030 情境值）", "輸入!D26:F26 60／130／250", "線模型 v0.3 改以第三方方案單價 × 第三方占比推估（Assumed），非獨立證據"),
              ("2026 年市場量", "三情境 2026 年皆用線模型基準（滲透率 21.4%、零售 1,830 萬）", "線模型 2026 年低／高為 18.8%／24.0%（口徑差，非情境）", "2026 年已過 10 個月；分化從 2027 開始"),
              ("2029、2031 年滲透率", "以 2028／2030、2030／2032 線性內插", "下游取數未列 2029、2031", "線模型下游取數只給 2026、27、28、30、32")]
     for row_ in diffs:
@@ -811,6 +811,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, checks):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
+- v0.3（2026-12-26）：線 1b 改讀 v0.3：城市 NOA 2026 年滲透率、每車授權費（80 → 130 美元，第三方方案單價 × 第三方占比）依裝車與方案商資料更新。加權目標價 1.84 → 1.94 港元、上檔 −49.1% → −46.4%（同為最近收盤），評等放空不變。授權費仍是假設。
 - v0.2（2026-12-24）：(1) FY2026 出貨改用執行長 12 月說法（超過 500 萬顆），下半年產品方案營收比率 1.05→1.20；(2) 產品方案毛利率剔除一次性捆綁影響，情境 A／B／C 由 40%／36%／30% 改為 50%／44%／36%；(3) 同業比較的分母由營收改為毛利。加權目標價 {f2(tp)}、對 {str(inv("px_date"))[:10]} 收盤 {f2(inv('px'))} 上檔 {pc(up)}、{g(f"B{VR['rec']}")}。
 - v0.1（2026-11-23）：初版。換到 2026-12-23 收盤 3.54 時加權目標價 1.30、上檔 -63.2%、強力放空。
 """
