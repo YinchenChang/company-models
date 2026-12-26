@@ -442,10 +442,10 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "安川電機",
-    "ver": "v2.4",
-    "date": "2026-12-25",
+    "ver": "v2.5",
+    "date": "2026-12-26",
     "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-25",
     "page": "stocks/yaskawa.html",
     "url": "../stocks/yaskawa.html",
     "local": "../../../markets/stock_pages/site/yaskawa.html"
@@ -842,8 +842,8 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "AutoStore",
-    "ver": "v2.1",
-    "date": "2026-12-24",
+    "ver": "v2.2",
+    "date": "2026-12-26",
     "model_ver": "v0.2",
     "px_date": "2026-12-23",
     "page": "stocks/autostore.html",
@@ -1367,10 +1367,10 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "不二越",
-    "ver": "v2.3",
-    "date": "2026-12-24",
+    "ver": "v2.4",
+    "date": "2026-12-26",
     "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-25",
     "page": "stocks/nachi.html",
     "url": "../stocks/nachi.html",
     "local": "../../../markets/stock_pages/site/nachi.html"
