@@ -1,9 +1,13 @@
 id,序列,期間,值,單位,標記,來源
-E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q3,5.73,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
-E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q4,5.59,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
-E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q1,5.97,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
-E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q2,6.27,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
-E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q3,5.31,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2024Q4,4.10,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q1,4.68,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q2,4.91,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q3,5.73,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q4,5.59,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q1,5.97,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q2,6.27,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q3,5.31,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q4,4.71,%,Verified,FRED RPSGENAIASSISTWRKHRSALL（FRED 2026-12-22 版）
 E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2024Q4,9.18,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（版本 2026-10-20）
 E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q1,9.63,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（版本 2026-10-20）
 E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q2,11.92,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（版本 2026-10-20）
@@ -11,10 +15,15 @@ E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q3,10.44,%,Ve
 E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q4,9.64,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（版本 2026-10-20）
 E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2026Q1,11.17,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（版本 2026-10-20）
 E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2026Q2,15.14,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（版本 2026-10-20）
-R1_RPS_TS,AI 節省工時占比（全體就業者）,2025Q3,1.76,%,Verified,FRED RPSGENAITSALL（2026-10-20 版）
-R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q1,2.07,%,Verified,FRED RPSGENAITSALL
-R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q2,2.17,%,Verified,FRED RPSGENAITSALL
-R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q3,2.08,%,Verified,FRED RPSGENAITSALL
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2024Q4,1.41,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2025Q1,1.62,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2025Q2,1.82,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2025Q3,1.76,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2025Q4,1.99,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q1,2.07,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q2,2.17,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q3,2.08,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q4,1.54,%,Verified,FRED RPSGENAITSALL（FRED 2026-12-22 版）
 R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2024Q4,2.64,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
 R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2025Q1,3.47,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
 R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2025Q2,3.80,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
@@ -23,22 +32,26 @@ R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2025Q4,4.32,%,Veri
 R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2026Q1,3.81,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
 R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2026Q2,4.83,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
 R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2026Q3,3.64,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2026Q4,3.93,%,Verified,FRED RPSGENAITSOCC3（FRED 2026-12-22 版）
 R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2025Q2,2.61,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2025Q3,3.18,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2025Q4,3.26,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2026Q1,3.52,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2026Q2,3.73,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2026Q3,5.22,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對補入）
+R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2026Q4,2.30,%,Verified,FRED RPSGENAITSOCC1（FRED 2026-12-22 版）
 R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2025Q2,1.78,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2025Q3,2.53,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2025Q4,3.23,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2026Q1,3.20,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2026Q2,2.89,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
 R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2026Q3,2.74,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對補入）
+R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2026Q4,2.13,%,Verified,FRED RPSGENAITSOCC2（FRED 2026-12-22 版）
 E1_EU,歐盟企業 AI 使用率,2021,7.65,%,Verified,歐盟統計局
 E1_EU,歐盟企業 AI 使用率,2023,8.06,%,Verified,歐盟統計局
 E1_EU,歐盟企業 AI 使用率,2024,13.48,%,Verified,歐盟統計局
 E1_EU,歐盟企業 AI 使用率,2025,19.95,%,Verified,歐盟統計局
+E1_EU,歐盟企業 AI 使用率,2026,32.5,%,Verified,歐盟統計局 2026-12-15（行業分類換版）
 C1_PEW,美國成人使用 AI 聊天機器人,2024,33,%,Verified,Pew
 C1_PEW,美國成人使用 AI 聊天機器人,2026,49,%,Verified,Pew
 E4_SEATS,Copilot 付費席位（百萬）,2025-12 季,15,百萬席,Interested-party,微軟法說（二手報導）
@@ -398,3 +411,26 @@ OCC_AS_22,輔助工時占比：運輸與物料搬運,2026Q1,2.5762,%,Verified,FR
 OCC_AS_22,輔助工時占比：運輸與物料搬運,2026Q2,3.0917,%,Verified,FRED RPSGENAIWORKHOURSASSILTUI（版本 2026-10-20）
 OCC_AS_22,輔助工時占比：運輸與物料搬運,2026Q3,3.3721,%,Verified,FRED RPSGENAIWORKHOURSASSILTUI（版本 2026-10-20）
 E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2026Q3,11.57,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（版本 2026-10-20）
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2026Q4,15.07,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2024Q3,33.27,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2024Q4,31.01,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2025Q1,32.75,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2025Q2,35.08,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2025Q3,37.36,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2025Q4,40.65,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2026Q1,42.84,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2026Q2,45.20,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2026Q3,40.55,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_RPS_WORK,為工作使用生成式 AI 的就業者占比（美國）,2026Q4,38.22,%,Verified,FRED RPSGENAIUSAGESHAREWORK（FRED 2026-12-22 版）
+E1_GALLUP,一年至少用幾次 AI 的就業者占比（美國）,2025Q2,40,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP,一年至少用幾次 AI 的就業者占比（美國）,2025Q3,45,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP,一年至少用幾次 AI 的就業者占比（美國）,2025Q4,46,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP,一年至少用幾次 AI 的就業者占比（美國）,2026Q1,50,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP,一年至少用幾次 AI 的就業者占比（美國）,2026Q2,52,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP,一年至少用幾次 AI 的就業者占比（美國）,2026Q3,53,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP_D,每天用 AI 的就業者占比（美國）,2025Q2,8,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP_D,每天用 AI 的就業者占比（美國）,2025Q3,10,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP_D,每天用 AI 的就業者占比（美國）,2025Q4,12,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP_D,每天用 AI 的就業者占比（美國）,2026Q1,13,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP_D,每天用 AI 的就業者占比（美國）,2026Q2,15,%,Verified,Gallup 職場調查（調查月份對應到當季）
+E1_GALLUP_D,每天用 AI 的就業者占比（美國）,2026Q3,16,%,Verified,Gallup 職場調查（調查月份對應到當季）

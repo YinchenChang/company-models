@@ -1,0 +1,5 @@
+公司,期末日,揭露原文大意,標記,出處
+Atlassian,2026-09,淨留存率「遠高於 120%」，沒有精確值,Interested-party,software_ai/atlassian/data/facts_atlassian.csv
+Autodesk,2026-10,淨留存率在 100–110% 區間上緣,Interested-party,software_ai/autodesk/data/facts_autodesk.csv
+ServiceNow,2025-12,只給續約率 98%（不含加購）,Interested-party,software_ai/servicenow/data/facts_servicenow.csv
+Workday,2026-10,只給總留存率約 97%（不含加購）,Interested-party,software_ai/workday/data/facts_workday.csv
