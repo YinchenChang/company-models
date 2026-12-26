@@ -597,7 +597,7 @@ function renderInvest() {
   const fail = okm.filter(m => m.gate && m.gate.status && m.gate.status !== "通過");
   const top = okm.slice().sort((p, q) => (p.rank_all ?? 999) - (q.rank_all ?? 999)).slice(0, 5);
   const kinds = ["方向相同", "只有一種有方向", "都是中立", "一買一空"], kn = k => okm.filter(m => m.methods && m.methods.kind === k);
-  const near = okm.filter(m => m.conf.near);
+  const near = okm.filter(m => m.conf.edge);
   let h = `<div class="head"><span class="label">視角 03</span><h2>可投資性：現價反映了多少</h2><p><b>${esc(D.conf_note)}</b></p><p>先看收支：基準情境的自由現金流合計為負，原本買進以上的改列「收支不足」。再看估值：目標價約是 12 個月後的價值，比現價高 25% 以上是買進、高 50% 以上是強力買進；低 25% 以上是放空、低 50% 以上是強力放空；其餘中立。這是研究模型的輸出，不是投資建議。</p></div>`;
   h += `<div class="callouts">` +
     `<div class="callout"><b>評等分布：${okm.length} 家</b>${TIERS.filter(t => cnt(t)).map(t => `${t} ${cnt(t)}`).join("、")}。收支不足的是${names("收支不足") || "0 家"}。</div>` +

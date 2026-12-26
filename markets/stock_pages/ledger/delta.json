@@ -2403,9 +2403,37 @@
  {
   "page": "台達電",
   "fig": "圖8",
+  "label": "情境 B 設定 um28_B",
+  "value": 0.691313365571806,
+  "source": "In!E16"
+ },
+ {
+  "page": "台達電",
+  "fig": "圖8",
+  "label": "情境 B 設定 um29_B",
+  "value": 0.544115213594494,
+  "source": "In!E17"
+ },
+ {
+  "page": "台達電",
+  "fig": "圖8",
   "label": "情境 C 設定",
   "value": "情境 C：CY2028–29 顆數打折更多（係數見輸入表 um28_C、um29_C）",
   "source": "PL!A172"
+ },
+ {
+  "page": "台達電",
+  "fig": "圖8",
+  "label": "情境 C 設定 um28_C",
+  "value": 0.6,
+  "source": "In!E18"
+ },
+ {
+  "page": "台達電",
+  "fig": "圖8",
+  "label": "情境 C 設定 um29_C",
+  "value": 0.4722447798859841,
+  "source": "In!E19"
  },
  {
   "page": "台達電",

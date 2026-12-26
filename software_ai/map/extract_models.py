@@ -463,7 +463,7 @@ def sbc_status(b, sbc_note=None):
         return {"status": "未判定", "cell": None, "file": b.rel, "basis": "In 頁找不到可判定的股票薪酬輸入列（沒查其他頁）", "zero": False}
     zero = st == "未揭露" and bool(ev["nums"]) and all(abs(v) < 1e-12 for v in ev["nums"][:1])
     return {"status": st, "cell": ev["cell"], "file": b.rel, "zero": zero,
-            "basis": f"{ev['key']}（{ev['tag']}）：" + re.sub(r"https?://\S+", "（網址見模型）", ev["text"])[:160]}     # 地圖網頁不得含外部網址（check_map.py）
+            "basis": f"{ev['key']}（{ev['tag']}）：" + re.sub(r"；?\s*(?:Drive 04-Gemini[^）；]*|(?:讀數)?見 README[^）；，]*)", "", re.sub(r"https?://\S+", "（網址見模型）", ev["text"]))[:160]}     # 地圖網頁不得含外部網址（check_map.py）
 
 
 def read_model(folder, tk, tmp):

@@ -2654,6 +2654,146 @@
  },
  {
   "page": "世界先進",
+  "fig": "限制",
+  "label": "設備折舊年限",
+  "value": 8.0,
+  "source": "In!E62"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "設備年限 5 年 加權目標價",
+  "value": 49.1948267082846,
+  "source": "Sens!I2831"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "設備年限 10 年 加權目標價",
+  "value": 67.9906947645946,
+  "source": "Sens!I2834"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "客戶預付款 489 億元不扣除 加權目標價",
+  "value": 75.2784949912885,
+  "source": "Sens!I2837"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 A） FY2025",
+  "value": 4.22,
+  "source": "PL!C16"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 A） FY2026",
+  "value": 6.26155905291983,
+  "source": "PL!D16"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 A） FY2027",
+  "value": 8.52202193438701,
+  "source": "PL!E16"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 A） FY2028",
+  "value": 8.33515165942465,
+  "source": "PL!F16"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 A） FY2029",
+  "value": 7.83576130431933,
+  "source": "PL!G16"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 B） FY2025",
+  "value": 4.22,
+  "source": "PL!C31"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 B） FY2026",
+  "value": 6.26155905291983,
+  "source": "PL!D31"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 B） FY2027",
+  "value": 6.69164015442644,
+  "source": "PL!E31"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 B） FY2028",
+  "value": 5.21703054477522,
+  "source": "PL!F31"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 B） FY2029",
+  "value": 4.7132709025561,
+  "source": "PL!G31"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 C） FY2025",
+  "value": 4.22,
+  "source": "PL!C46"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 C） FY2026",
+  "value": 6.26155905291983,
+  "source": "PL!D46"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 C） FY2027",
+  "value": 4.13880002980829,
+  "source": "PL!E46"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 C） FY2028",
+  "value": 0.76739657861162,
+  "source": "PL!F46"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "EPS（情境 C） FY2029",
+  "value": -0.265428650147872,
+  "source": "PL!G46"
+ },
+ {
+  "page": "世界先進",
+  "fig": "限制",
+  "label": "加權目標價（同業比較改用 2027 年每股盈餘）",
+  "value": 75.24666490804192,
+  "source": "本頁計算：Val 權重 × 兩法（同業中位數 × 係數 × FY2027 情境加權 EPS）"
+ },
+ {
+  "page": "世界先進",
   "fig": "表7",
   "label": "核對格數",
   "value": 115.0,

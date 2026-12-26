@@ -953,6 +953,27 @@
  },
  {
   "page": "台光電",
+  "fig": "表3",
+  "label": "同業共識來源 109",
+  "value": "最新收盤 ÷ 未來 12 個月共識每股盈餘 86.3301（stockanalysis 預測頁（分析師共識平均；S&P Global），頁面 2026-12-23：本年度 41.18、下年度 87.33；自 2026-12-23 起 12 個月加權（本年度 0.26 個月）；https://stockanalysis.com/quote/tpex/6274/forecast/）；取代前版以舊報價日倍數連乘換算的做法〔每週換價：已換至 2026-12-24 收盤 520（6274.TWO；markets/prices/closes_latest.csv；本格其餘文字為 2026-11-20 錨點說明）〕",
+  "source": "Val!E109"
+ },
+ {
+  "page": "台光電",
+  "fig": "表3",
+  "label": "同業共識來源 110",
+  "value": "最新收盤 ÷ 未來 12 個月共識每股盈餘 57.1837（stockanalysis 預測頁（分析師共識平均；S&P Global），頁面 2026-12-24：本年度 25.29、下年度 57.89；自 2026-12-23 起 12 個月加權（本年度 0.26 個月）；https://stockanalysis.com/quote/tpe/6213/forecast/）；取代前版以舊報價日倍數連乘換算的做法〔每週換價：已換至 2026-12-24 收盤 407.5（6213.TW；markets/prices/closes_latest.csv；本格其餘文字為 2026-11-20 錨點說明）〕",
+  "source": "Val!E110"
+ },
+ {
+  "page": "台光電",
+  "fig": "表3",
+  "label": "同業共識來源 111",
+  "value": "最新收盤 ÷ 未來 12 個月共識每股盈餘 67.133（stockanalysis 預測頁（分析師共識平均；S&P Global），頁面 2026-12-07：本年度 41.53、下年度 67.7；自 2026-12-23 起 12 個月加權（本年度 0.26 個月）；https://stockanalysis.com/quote/tpe/2368/forecast/）；取代前版以舊報價日倍數連乘換算的做法〔每週換價：已換至 2026-12-24 收盤 612（2368.TW；markets/prices/closes_latest.csv；本格其餘文字為 2026-11-20 錨點說明）〕",
+  "source": "Val!E111"
+ },
+ {
+  "page": "台光電",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 低案",
   "value": 0.0574245072590431,
@@ -2711,15 +2732,22 @@
  {
   "page": "台光電",
   "fig": "失效",
-  "label": "買進的目標價門檻",
-  "value": 4062.5,
-  "source": "本頁計算：In!E95 × 1.25"
+  "label": "第四季營收來源",
+  "value": "公司月營收公告：2026 年 10 月 244.73 億、11 月 265.12 億元（經濟日報 https://money.udn.com/money/story/5710/9920601；自由財經 https://ec.ltn.com.tw/article/breakingnews/5663373）；12 月假設與 11 月相同 → 第四季約 775 億元，季增 27.3%",
+  "source": "In!H62"
  },
  {
   "page": "台光電",
   "fig": "失效",
-  "label": "2026-10 月營收",
-  "value": 24.473,
-  "source": "Coord!B78"
+  "label": "2026-11 月營收（十億元）",
+  "value": 26.512,
+  "source": "本頁計算：In!H62 公司月營收公告的 11 月數字 ÷ 10"
+ },
+ {
+  "page": "台光電",
+  "fig": "失效",
+  "label": "買進的目標價門檻",
+  "value": 4062.5,
+  "source": "本頁計算：In!E95 × 1.25"
  }
 ]

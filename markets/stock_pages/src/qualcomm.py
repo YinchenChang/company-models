@@ -95,7 +95,18 @@ obs = m.std_obs([
 sec1, banner, obs = m.core(sec1, banner, obs, f"手機與 Apple 三年流失約 {fmt(abs(loss), 1)} 十億美元。車用、IoT 與資料中心補得回來，但最大的一塊是資料中心，份額還沒有客戶訂單可證。市場已經給 {fmt(pe_own, 0)} 倍本益比，高於自己十年的 {fmt(own10, 0)} 倍；買回也只夠每年讓股數少約 1%。",
                            "資料中心每季營收與客戶數、車用營收、Apple 以外的手機出貨。", "情境差在資料中心份額、車用與 IoT 成長、QCT 毛利率。")
 _unadj = calc("圖1", "不做歷史倍數調整的加權目標價", (m.tp_dcf + m.tp_craw) / 2, "現金流折現與未調整同業比較各半")
-obs[2] = (f"<b>評等在門檻上，換一個合理讀法就會變。</b>回到中立：照公司 FY2027 資料中心與 IoT 說法 {fmt(tp_co, 0)}、每年股數照前版淨減 2.5% 是 {fmt(tp_bb, 0)}、只拿掉 AMD {fmt(tp_noamd, 0)}。更偏空：再拿掉 Broadcom {fmt(tp_two, 0)}、目標倍數用高通自己十年中位數 {fmt(tp_own10, 0)}。"
+def _by_rate():
+    """各種讀法依界線自動分組：會換評等的一組、不會換的一組。"""
+    al = [("照公司 FY2027 資料中心與 IoT 說法", tp_co), ("每年股數淨減 2.5%", tp_bb), ("同業只拿掉 AMD", tp_noamd), ("同業再拿掉 Broadcom", tp_two), ("目標倍數用高通自己十年中位數", tp_own10)]
+    grp = {}
+    for nm, v in al:
+        grp.setdefault(rating(U(v)), []).append(f"{nm} {fmt(v, 0)}")
+    oth = [(k, v) for k, v in grp.items() if k != m.rate]; same_ = grp.get(m.rate, [])
+    head = ("評等在門檻上，換一個讀法就可能變。" if near else "換一個讀法，評等就可能變。") if oth else "換幾種讀法，評等都不變。"
+    return (f"<b>{head}</b>放空與中立的界線是 {fmt(bd, 0)} {un}。" + "".join(f"變成{k}：{'、'.join(v)}。" for k, v in oth) + (f"仍是{m.rate}：{'、'.join(same_)}。" if same_ else ""))
+
+
+obs[2] = (_by_rate() +
           f"<br><b>兩種估值方法也不一致：</b>只看現金流折現 {fmt(m.tp_dcf, 0)}（{rating(U(m.tp_dcf))}），只看同業比較 {fmt(m.tp_cadj, 0)}（{rating(U(m.tp_cadj))}），不做歷史倍數調整 {fmt(_unadj, 0)}（{rating(U(_unadj))}）。")
 m.finish("Qualcomm（QCOM）個股閱讀頁", "金額：美元；會計年度到 9 月底", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
 # 頁首戳記：v2.0（從底層資料重做）

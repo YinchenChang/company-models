@@ -1,7 +1,7 @@
 """硬體個股（同一種模型結構：In／PL／Val／DCF／RevDCF／Coord／Recon／Sens／Hist）的共用產生元件。
 依「工作表 A 欄標籤」找儲存格，所以各檔列號不同也能共用。每個數字仍經 reg() 登錄來源格。
 每檔個股另寫一支小程式：提供命題、專屬圖表、橫幅與重點觀察，其餘（估值、敏感度、反向 DCF、損益、對帳、資料狀態）由這裡產生。"""
-import re, sys
+import datetime, re, sys
 import lib
 from stocklib import *
 
@@ -228,9 +228,10 @@ class M:
         self.tp_wta = self.wta_tp()
         cases = [("模型目標價（三情境加權）", tp), ("量：改用資料中心層讀數（基準、保守下修）", None if self.noalt else self.tp_alt), ("量：三個情境都乘資料中心層錨定係數", self.tp_wta)] + list(extra) + [("折現率低一個百分點", w_lo), ("折現率高一個百分點", w_hi), ("同業比較不加歷史倍數調整", norm), ("改用美元利率折現", usd)]
         cases = [(a, b) for a, b in cases if b is not None and not (self.noadj and a == "同業比較不加歷史倍數調整")]
-        if len(cases) > 8:                # 超過 8 列時，先留會改變評等的讀法，再依原順序補滿
+        mx = getattr(self, "max_cases", 8)
+        if len(cases) > mx:               # 超過 8 列（個股可放寬）時，先留會改變評等的讀法，再依原順序補滿
             fl = [i for i in range(1, len(cases)) if rating(U(cases[i][1])) != rating(U(tp))]
-            keep = set([0] + (fl + [i for i in range(1, len(cases)) if i not in fl])[:7])
+            keep = set([0] + (fl + [i for i in range(1, len(cases)) if i not in fl])[:mx - 1])
             cases = [cs for i, cs in enumerate(cases) if i in keep]
         ups = [self.calc("圖1", f"{nm} 上檔", U(v), f"目標價 ÷ {self.px_cell} − 1") for nm, v in cases]
         rates = [rating(u) for u in ups]
@@ -718,7 +719,7 @@ class M:
         n_chk = self.calc("表7", "核對格數", float(n), "各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數")
         n_bad = self.calc("表7", "不為 0 的核對格數", float(len(bad)), "同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數")
         dates = [["股價", self.px_date], [f"同業前瞻{self.mult}", f"{self.peer_date}（用較早的前瞻{self.per}按股價變動換算）"], [self.cons_nm, self.cons_date or "見模型說明"], ["上游", upstream]]
-        okt = ("全數通過（為 0，或只有 0.01 以內的進位差）" if near_max <= 0.01 else f"全數在容許內（標「應為 0」的為 0；標「應接近 0」的最大 {fmt(near_max, 2)}，容許 5）") if not bad else f"有 {len(bad)} 格未通過（{'、'.join(bad[:5])}）" + ("；RevDCF 那一格是反向 DCF 的折現率落在搜尋邊界（見表 4），不是計算錯誤" if getattr(self, "rev_bound", False) and any(b.startswith("RevDCF") for b in bad) else "")
+        okt = ("全數通過（為 0，或只有 0.01 以內的進位差）" if near_max <= 0.01 else f"全數在容許內（標「應為 0」的為 0；標「應接近 0」的最大 {fmt(near_max, 2)}，容許 5）") if not bad else f"有 {len(bad)} 格未通過" + ("：是反向 DCF 的折現率落在搜尋邊界（見表 4），不是計算錯誤" if len(bad) == 1 and getattr(self, "rev_bound", False) and bad[0].startswith("RevDCF") else f"（{'、'.join(bad[:5])}）" + ("；反向 DCF 那一格是折現率落在搜尋邊界（見表 4），不是計算錯誤" if getattr(self, "rev_bound", False) and any(b.startswith("RevDCF") for b in bad) else ""))
         t8 = tcard("t9", "表 7", "模型自己的核對列都通過嗎？這份資料多新？",
                    f"模型版本 {self.ver}，另一側讀數快照狀態 <b>{self.status}</b>；{fmt(n_chk, 0)} 格核對值{okt}。股價是 {self.px_date} 的；市場共識的日期見下表。",
                    table(["資料項", "資料日期或版本"], dates, num_from=9), "核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。", "各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。")
@@ -888,6 +889,55 @@ class M:
         self.rr = getattr(self, "rr", {}); self.rr[name] = (v, mv, df)
         return [name, f(mv), f(v), f"模型{'高' if df > 0 else '低'} {pct(abs(df), 0)}" if not pctv else f"模型{'高' if df > 0 else '低'} {fmt(abs(df) * 100, 1)} 個百分點"]
 
+    # ── 同業共識的日期 ──
+    def peer_src(self):
+        """同業表「來源」欄 → 一句話：共識每股盈餘是哪一天的、哪幾家較舊。
+        倍數真的是舊前瞻倍數按股價換算、或讀不出日期時回傳空字串（頁上照舊寫「較早的前瞻每股盈餘」）。"""
+        try:
+            p0, p1 = self.r("Val", f"同業與前瞻 {self.PX}"), self.r("Val", f"同業前瞻 {self.PX} 中位數")
+            ref = datetime.date.fromisoformat(self.px_date)
+        except (AssertionError, ValueError):
+            return ""
+        ds, old, guide, nod = [], [], [], []
+        for j in range(p0 + 1, p1):
+            if not isinstance(self.raw("Val", f"C{j}"), float):
+                continue
+            nm = re.sub(r"[（(].*", "", str(self.raw("Val", f"A{j}"))).strip()
+            e = re.sub(r"（[^（）]*v0\.[\d.]+ 為[^（）]*）", "", str(self.raw("Val", f"E{j}")))
+            e = re.split(r"〔每週換價|；取代前版|。?前版沿用|；前一版|；v0\.\d+\.\d+ [為用]", e)[0]
+            for k in re.findall(r"In 頁 (\w+)", e):   # 每股盈餘放在輸入頁的，讀那一列的來源欄
+                if self.has("In", k, exact=True):
+                    e = " ".join(str(self.raw("In", f"{c}{self.r('In', k, exact=True)}") or "") for c in "BGH") + "；" + e
+            if re.search(r"(EPS|每股盈餘)[^；，]{0,6}不變|換算到|Forward P", e):
+                return ""
+            x = re.sub(r"收盤 ?20\d\d-\d\d-\d\d|20\d\d-\d\d-\d\d ?(?:收盤|起|止)|（20\d\d-\d\d-\d\d 止）", "", e)
+            m = (re.search(r"(20\d\d)-(\d\d)-(\d\d)", x) or re.search(r"(20\d\d) 年 (\d{1,2}) 月 (\d{1,2}) 日", x) or re.search(r"/(20\d\d)(\d\d)(\d\d)_", x))
+            d = datetime.date(*map(int, m.groups())) if m else None
+            if not d and (q := re.search(r"(?<!\d)(\d\d)-(\d\d) 財報後", x)):
+                d = datetime.date(ref.year, int(q[1]), int(q[2]))
+            nm = (" " if nm[0].isascii() else "") + nm + (" " if nm[-1].isascii() else "")
+            if re.search(r"指引中|公司指引 \d|公司展望|公司 [\d-]+ 上修[^；]*展望", x):
+                guide.append(nm)
+            if not d:
+                nod.append((nm, "財報後" in x)); continue
+            ds.append(d)
+            if re.search(r"早於[^；。]{0,14}財報|財報前", x) or (ref - d).days > 60:
+                old.append((nm, d)); ds.pop()
+        if not ds:
+            return ""
+        z = lambda d: f"{d.month} 月 {d.day} 日"
+        a, b = min(ds), max(ds)
+        s = ("共識是 " if old or nod else "各家共識是 ") + (z(a) if a == b else f"{z(a)}到 {z(b)}") + "的資料"
+        if old:
+            s += "；較舊的是" + "、".join(f"{n.rstrip()}（{z(d)}）" for n, d in old)
+        if guide:
+            s += "；" + "、".join(guide) + "依公司指引或展望推估"
+        if nod:
+            for k, tx in ((True, "只註明是財報後的共識"), (False, "模型沒有註明日期")):
+                g = [n for n, a_ in nod if a_ == k]
+                s += "；" + "、".join(g) + tx if g else ""
+        return re.sub(r" ?([；、]) ?", r"\1", s)
+
     # ── 收尾 ──
     def finish(self, title, sub_extra, banner, tiles, obs, body, argv):
         len_check(banner, obs)
@@ -897,7 +947,7 @@ class M:
         fsrc = "".join(f"、{x}" for x in getattr(self, "foot_src", ()))   # 本頁另讀的其他活頁簿（預設無）
         fnote = getattr(self, "foot_note", "")   # 個股設定 foot_note：非模型輸出的外部數字說明（預設無，頁尾照舊）
         foot = (f"資料：{self.wb.rel}（個股模型計算程式的輸出）{fsrc}。" + (f"{fnote}；其餘數字由程式自上述資料讀出或換算，沒有手寫" if fnote else "本頁所有數字由程式自上述資料讀出或換算，沒有手寫") + "；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。"
-                "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。") + getattr(self, "foot_extra", "")
+                "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。") + (getattr(self, "foot_extra", "") if "情境定義見頁尾" in banner + body + "".join(obs) else "")
         banner, body = self.yfix(banner), self.yfix(body); obs = [self.yfix(x) for x in obs]
         if getattr(self, "_core", False):
             body = re.sub(r"圖 1(?![\dbｂ｜])", "圖 1b", body)
@@ -906,6 +956,11 @@ class M:
         if self.noadj:
             body = body.replace("目標倍數＝同業中位數 × 歷史倍數調整（本公司十年倍數 ÷ 同業十年倍數）。", "目標倍數＝同業中位數（" + getattr(self, "noadj_why2", "本公司歷史倍數的有效年數不足") + "，不做歷史倍數調整）。")
             body = re.sub(r" × 歷史倍數調整 1\.00 × ", " × ", body); body = re.sub(r"；不調整是 [\d.,]+ (美元|元|韓元|日圓)。權重", "。權重", body)
+        if "較早的前瞻每股盈餘" in body and (ps := self.peer_src()):   # 同業共識已更新的檔：寫出日期並點名較舊的
+            for a_, b_ in (("（倍數是用較早的前瞻每股盈餘按股價變動換算，假設共識每股盈餘不變）", f"（倍數＝這一天的收盤 ÷ 未來 12 個月共識每股盈餘；{ps}）"),
+                           ("（用較早的前瞻每股盈餘按股價變動換算）", f"（收盤；{ps}）"),
+                           ("同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。", f"同業倍數已改用最新收盤，{ps}。預設：下次全面更新時" + ("先補較舊的那幾家。" if "較舊的是" in ps else "重抓共識目標價。"))):
+                body = body.replace(a_, b_)
         for e in lib.LEDGER:
             e["label"] = self.yfix(e["label"])
             if self.yo and str(e.get("source", "")).startswith("本頁計算"):

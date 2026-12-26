@@ -4719,6 +4719,13 @@
  },
  {
   "page": "NVIDIA",
+  "fig": "圖9",
+  "label": "2027 年晶片側原始推算 GW",
+  "value": 30.9,
+  "source": "Siliconomics v0.26 活頁簿 Decisions!D70"
+ },
+ {
+  "page": "NVIDIA",
   "fig": "表11",
   "label": "NVIDIA 認列顆數 FY2028（百萬顆，基準情境） 現行",
   "value": 5.48703331383387,

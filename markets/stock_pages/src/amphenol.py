@@ -102,9 +102,10 @@ obs = m.std_obs([
     f"<b>什麼會讓評等變成中立？</b>中立線是 {fmt(0.75 * px, 2)} {un}。2028 年營收照共識是 {fmt(tp_c28, 2)}，{rating(U(tp_c28))}；AI 營收 2027 年起多兩成是 {fmt(tp_aiup, 2)}，{'仍是放空、只差一點' if tp_aiup < 0.75 * px else '也會變中立'}；同業只用 TE 與 Corning 是 {fmt(tp_te, 2)}，{'仍是放空、只差一點' if tp_te < 0.75 * px else '也會變中立'}。模型 {fmt(tp, 0)} {un}低於分析師目標價最低值 85（平均 {fmt(cons_tp, 2)}，stockanalysis 2026-12-01）。"])
 sec1, banner, obs = m.core(sec1, banner, obs, f"2027 年模型比共識{'高' if eps27 > cons27 else '低'} {pct(abs(eps27 / cons27 - 1), 0)}（每股盈餘 {fmt(eps27, 2)} 對 {fmt(cons27, 2)} {un}），差在 2028 年以後。市場用約 {fmt(pe_own, 0)} 倍本益比，等於假設 AI 成長延續；模型照 Siliconomics 的部署量，AI 資本支出 2028 年只小增（{fmt(cy[1], 0)} → {fmt(cy[2], 0)} 十億美元）、2029 年 {fmt(cy[3], 0)}。",
                            "每季訂單與訂單出貨比、IT datacom 的 AI 占比，以及 Siliconomics 2028–2029 年部署量修訂。", "情境差在銅份額、轉光速度、其他 AI 內容與非 AI 成長。")
+m.peer_src = lambda: ""   # 同業說明在下面自己換
 m.finish("Amphenol（APH）個股閱讀頁", "金額：美元；曆年制；每股已按 2026-09 一拆二調整", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
 p = sys.argv[1]; t = open(p, encoding="utf-8").read()
-_p = m.std_pend()
+_p = [plain(x) for x in m.std_pend()]
 for a_, b_ in (("（倍數是用較早的前瞻每股盈餘按股價變動換算，假設共識每股盈餘不變）", "（倍數＝這一天的收盤 ÷ 未來 12 個月共識每股盈餘；共識是 11 月底到 12 月中的資料）"),
                ("（用較早的前瞻每股盈餘按股價變動換算）", "（收盤；共識每股盈餘是 11 月底到 12 月中的資料）"),
                (_p[-2], f"<b>同業比較法的期間。</b>目標時點是股價日加 12 個月，用那之後 12 個月的每股盈餘（{fmt(m.eps_ntm, 2)} 美元），乘上同業現在的倍數；等於假設同業倍數一年後不變。全庫個股同一口徑。"),

@@ -89,16 +89,16 @@ def near_edge(u):
 
 def confidence(m, row):
     """把握程度：人工檢查結論（data/confidence.csv）＋檢查後評等是否已改變。沒有檢查過的公司明寫未檢查。"""
-    near = near_edge(m["upside"]["value"]) if m.get("upside") else None
+    near = edge = near_edge(m["upside"]["value"]) if m.get("upside") else None   # edge：不論檢查結論有沒有過期都留，給「稍微變動就會換評等」計數
     if row is None:
-        return {"level": "未做此檢查", "why": None, "date": None, "near": near}
+        return {"level": "未做此檢查", "why": None, "date": None, "near": near, "edge": near}
     lv, why = row["把握程度"], row["翻轉點或原因"]
     old = row["檢查時評等"]
     if old != m["tier"]:                       # 換價或改版後評等變了，原檢查結論不能沿用
         g = min((abs(m["upside"]["value"] - e) for e, a, b in EDGES if {a, b} == {old, m["tier"]}), default=None)
-        lv, near = "還不能判斷", None
+        lv, near = "還不能判斷", None               # why 已寫離分界多近，不重複
         why = f"檢查時是{old}，換價後變成{m['tier']}" + (f"，離{old}只差 {g * 100:.1f} 個百分點" if g is not None and g < 0.03 else "") + "；檢查結論要重做"
-    return {"level": lv, "why": why, "date": row["檢查日期"], "near": near}
+    return {"level": lv, "why": why, "date": row["檢查日期"], "near": near, "edge": edge}
 
 
 def recalc(path, tmp):

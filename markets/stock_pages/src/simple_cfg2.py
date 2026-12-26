@@ -220,7 +220,7 @@ def _alchip(m):
     g = m.calc("重點觀察", "2027 年營收年增（基準）", r[2] / r[1] - 1, "PL 摘要 營收 FY2027 ÷ FY2026 − 1")
     return (f"2027 年大幅成長已反映在現價，2028 年獲利會回落。</b>2027 年營收 {spct(g, 0)}（公司說「三位數成長」）：Trainium 量產 {fmt(t[1], 0)} → {fmt(t[2], 0)} 十億元，加上美系新客戶 {fmt(n[2], 0)} 十億元。"
             f"2028 年 Trainium 顆數與份額下修（假設），每股盈餘 {fmt(e[2], 0)} → {fmt(e[3], 0)} 元。" + _pk_two(m)
-            + f"<b>另一種顆數讀法：</b>世芯只做客戶自研晶片，基準卻用含輝達的全體係數（2028 年 {fmt(_in(m, 'um28_B'), 2)}）；改用非輝達係數（0.95）是 {_pk_r(m, '非輝達平台的係數')}，評等不變。"
+            + f"<b>另一種顆數讀法：</b>世芯只做客戶自研晶片，基準卻用含輝達的全體係數（2028 年 {fmt(_in(m, 'um28_B'), 2)}）；改用非輝達係數（0.95）是 {_pk_r(m, '非輝達平台的係數')}。"
             f"<b>新客戶：</b>不採 {_tvc(m, '美系新客戶', 'lo')}，全額採 {_tvc(m, '美系新客戶', 'hi')}。<b>")
 
 
@@ -366,9 +366,11 @@ def _accton_lead(m):
     buy, sel = m.px * 1.25, m.px * 0.75
     cut = m.calc("頁首", "斷料一季後，永久少掉多少份額目標價就跌回現價", 0.1 * (one[0] - m.px) / (one[0] - ten[0]), "Sens 試算兩列線性內插：0.1 ×（斷料一季 − 現價）÷（斷料一季 − 斷料一季且少一成）")
     low, hi = _rd(m, "份額長期走低案"), _rd(m, "Trainium 與非 NVIDIA")
+    full = _rd(m, "三個情境 2028 年起都不打折")
+    judge(m.rate == su[2] == ten[2] == rating(m.up_alt) and full[2] != m.rate, f"智邦頁首「幾種讀法評等都一樣，只有 2028 年起不放慢例外」：{su[2]}、{ten[2]}、{rating(m.up_alt)}、{full[2]}")
     judge(0 < cut < 0.3 and low[0] >= sel and hi[0] < buy, f"智邦頁首：份額門檻 {cut:.1%}、份額長期走低案 {low[0]:.0f}（放空線 {sel:.0f}）、上檔最高讀法 {hi[0]:.0f}（買進線 {buy:.0f}），句子要改寫")
-    return ('<div class="lead"><h3>先看結論</h3><p>' + _edge(m, [su[2], ten[2], rating(m.up_alt)]) +
-            f"目標價 {fmt(m.tp, m.pd)} 元（{spct(m.up)}），要到 {fmt(buy, 0)} 元才是買進，還差 {pct(buy / m.tp - 1, 1)}。對智邦最有利的一種讀法（Trainium 與非 NVIDIA 交換器少打一點折）是 {fmt(hi[0], m.pd)} 元（{spct(hi[1])}），也到不了；把非 NVIDIA 的機櫃內（scale-up）交換器市場改成和一般交換器同步成長，則是 {fmt(su[0], m.pd)} 元（{spct(su[1])}）。</p>"
+    return ('<div class="lead"><h3>先看結論</h3><p>' + f"<b>{m.rate}；下面的讀法只有一種會改變評等：假設 2028 年起 AI 建置完全不放慢。</b>" +
+            f"目標價 {fmt(m.tp, m.pd)} 元（{spct(m.up)}），要到 {fmt(buy, 0)} 元才是買進，還差 {pct(buy / m.tp - 1, 1)}。三個情境 2028 年起都不打折，是 {fmt(full[0], m.pd)} 元（{spct(full[1])}，{full[2]}）；只有 Trainium 與非 NVIDIA 交換器少打一點折，是 {fmt(hi[0], m.pd)} 元（{spct(hi[1])}），還到不了買進；把非 NVIDIA 的機櫃內（scale-up）交換器市場改成和一般交換器同步成長，則是 {fmt(su[0], m.pd)} 元（{spct(su[1])}）。</p>"
             "<p><b>這個目標價有前提：晶片供應不中斷，客戶不轉單。</b>出口管制名單的別名更正之前，目標價沒有扣掉斷料。</p></div>\n"
             '<div class="lead"><h3>出口管制名單：如果晶片斷供，值多少</h3>' + _rdt(m, ACCTON_CUT, "元") +
             f"<p><b>只是晚一兩季出貨，傷害小；傷害來自客戶轉單。</b>斷料一季後，份額永久少掉約 {pct(cut, 0)}，目標價就跌回現價；份額長期走低時是 {fmt(low[0], 0)} 元，離放空線 {fmt(sel, 0)} 元只差 {pct(1 - sel / low[0], 1)}。這件事的機率沒有依據，所以不放進目標價。算法：AI 交換器與 Trainium 加速卡的營收一起少，斷料那段的營業費用照付；不含罰款、存貨損失。同業比較看的是一年後起算的獲利（幾乎都是 2028 年），所以只斷 2027 年的兩列偏樂觀；市場當下願意給的本益比也可能下降，這裡沒有算。</p>"
@@ -571,7 +573,7 @@ def _alab_rev(m):
     """反向 DCF 的搜尋邊界列（A 欄寫法與 lite、ibiden 不同，表 7 的核對格數沒有算進去）：照實寫出。"""
     j = m.r("RevDCF", "核對：隱含 WACC 下的每股價值")
     v = m.N("表7", "反向 DCF 搜尋邊界列（隱含折現率下的每股價值 − 支持現價所需值）", "RevDCF", f"B{j}")
-    return (f"反向 DCF 的 RevDCF!B{j} 是 {"−" if v < 0 else ""}{fmt(abs(v), 1)} 美元：折現率壓到搜尋下界仍不足以支持現價（見表 4），是搜尋邊界，不是計算錯誤；"
+    return (f"反向 DCF 用倒推的折現率算回去，每股價值和現價需要的差 {"−" if v < 0 else ""}{fmt(abs(v), 1)} 美元：折現率壓到搜尋下界仍不足以支持現價（見表 4），是搜尋邊界，不是計算錯誤；"
             "這一列的寫法與一般核對列不同，沒有算進表 7 的核對格數。") if abs(v) > 0.01 else ""
 
 
@@ -621,6 +623,12 @@ def _pa(m, lab, fig="重點觀察"):
     if not hasattr(m, "_pa_"): m._pa_ = {}
     if lab not in m._pa_: m._pa_[lab] = m.N(fig, f"{lab}的加權目標價", "Val", f"E{m.r('Val', lab)}")
     return m._pa_[lab]
+
+
+def _same2(m, *v):
+    """幾個讀法的評等：都和現在一樣寫「仍是…」，否則列出會出現哪些評等。"""
+    rs = list(dict.fromkeys(rating(m.U(x)) for x in v))
+    return f"仍是{m.rate}" if rs == [m.rate] else "評等是" + "或".join(rs)
 
 
 def _pat(m, lab, un="美元"):
@@ -1100,7 +1108,7 @@ def _ajinomoto(m):
     return (f"<b>在門檻上，中立與放空都站得住，不宜單獨作為方向依據。</b>AI 曝險只在 ABF 增層膜：機能材料事業（FM）FY2027 占營收 {pct(fs, 0)}、占事業利益 {pct(s_[2], 0)}。基準情境 AI 用 ABF FY2027 {fmt(a[2], 1)} → FY2028 {fmt(a[3], 1)} 十億日圓；{'沒有成長' if a[3] <= a[2] * 1.02 else '成長不快'}不是因為產能不夠（需求只到出貨上限的 {pct(d[3], 0)}），是顆數只剩原始規劃的 {pct(_in(m, 'um28_B'), 0)}、價格再打 95 折。"
             f"現價是 FY2027 每股盈餘的 {fmt(_pe(m), 1)} 倍，同業中位數 {fmt(m.pe_peer, 1)} 倍。{_two(m)}"
             f"離放空只差 {pct(1 - m.dn_b[1] / m.tp, 1)}。同業用食品 6 家＋電子材料 5 家是中立；兩邊都只用食品 6 家是 {fmt(fo, 0)} 日圓（{spct(m.U(fo))}，{rating(m.U(fo))}）。"
-            f"決定中位數的東京應化用財報前舊值；換成上下相鄰的一家，目標價是 {fmt(lo, 0)}～{fmt(hi, 0)} 日圓，仍是中立。")
+            f"決定中位數的東京應化用財報前舊值；換成上下相鄰的一家，目標價是 {fmt(lo, 0)}～{fmt(hi, 0)} 日圓，{_same2(m, lo, hi)}。")
 
 
 def _ajinomoto_hook(m):

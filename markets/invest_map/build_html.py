@@ -91,6 +91,15 @@ def _readings():
 READ = _readings()
 
 
+def rating_note(val):
+    """上游改版造成的評等改變（data/rating_note.csv）；現評等已不是表上「到」的那一級就不列。"""
+    T = {v["tk"]: v["vtier"] for v in val}; G = {}
+    for r in csv.DictReader(open(os.path.join(HERE, "data", "rating_note.csv"), encoding="utf-8-sig")):
+        if T.get(r["代號"]) == r["到"]:
+            G.setdefault((r["日期"], r["原因"]), {}).setdefault((r["由"], r["到"]), []).append(r["公司"])
+    return "".join(f"{d} 因 {w}而改變評等的有 {sum(map(len, g.values()))} 家：" + "；".join(f"{'、'.join(n)}（{a}→{b}）" for (a, b), n in g.items()) + "。" for (d, w), g in G.items())
+
+
 def reading_txt(r, tier):
     """評等是否取決於 AI 電力部署量（data/rating_readings.csv）：較高＝由晶片出貨回推、較低＝由機房完工回推。
     地圖現評等和試算時不同（例如換價後）就不顯示，由 check_map.py 提醒重算。"""
@@ -332,7 +341,7 @@ def main():
         "meta": {"version": os.path.basename(src).split("_")[-1].replace(".xlsx", ""),
                  "book": os.path.basename(src), "tk_file": snap["file"], "tk_version": snap["version"],
                  "tk_commit": snap["commit"][:7], "cm_commit": cm, "built": BUILT,
-                 "price_date": price_note(list(sources.values()), OBS, {p["tk"]: p["name"] for p in position}), "last_close_date": LAST_CLOSE,
+                 "price_date": price_note(list(sources.values()), OBS, {p["tk"]: p["name"] for p in position}), "last_close_date": LAST_CLOSE, "rating_note": rating_note(valuation),
                  "sil_version": UP.SIL["source"]["version"], "wat_version": UP.WAT["source"]["version"], "sw_url": MAP_URL["軟體 AI 地圖"],
                  "pages": "https://yinchenchang.github.io/company-models/",
                  "private_models": {k: pick_html(k)

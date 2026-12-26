@@ -12,6 +12,7 @@
   id      這一批的代號；同一批重跑會沿用第一次記下的「前次」值與版本，不會重複升版
   upstream_note  取代各頁待決事項裡「Wattonomics v0.4.0 的新 GW 已出來…本頁讀的是重建後的模型」那句（約 57 頁共用）
   date    20261227；note 頁首版本說明（最後要保留「從底層資料重做」）
+  px_only  {資料夾: {px, tp}}：只更新收盤價（含同業）、上游還沒改時的目標價；給了就把上檔變化拆成股價與上游兩段
   common  上游共用原因（一段）；pages.<資料夾> 可寫 why（逐檔補充，評等改變的必填）、weak（最脆弱的地方）、no_common（不放共用段）、
           no_readings（不加「依讀法而定」一句）、obs_sub（觀察名單說明框 [[舊字, 新字]]）、accept（已人工確認的「需改寫」項目，寫關鍵字）
 前次現價、目標價、評等讀目前 site 頁與 ledger；現在的值讀新頁與新 ledger，都不手寫。舊的修正紀錄只留最近一次，收進可展開區。
@@ -102,20 +103,27 @@ def reading_line(r, cur):
     return f"<b>評等依電力讀法而定：</b>2027 年 AI 電力{s}。", ""
 
 
-def change_box(p0, p1, P, d, meta):
-    u0, um, u1 = p0["tp"] / p0["px"] - 1, p0["tp"] / p1["px"] - 1, p1["tp"] / p1["px"] - 1
+def change_box(p0, p1, P, d, meta, xp=None):
+    """xp＝只換收盤價（含同業股價）、上游還沒改時的目標價；給了就把上檔的變化拆成「股價」與「上游」兩段。沒有給時，中間列只換自己的股價。"""
+    um_tp = xp or p0["tp"]
+    u0, um, u1 = p0["tp"] / p0["px"] - 1, um_tp / p1["px"] - 1, p1["tp"] / p1["px"] - 1
     chg, dt = p0["r"] != p1["r"], p1["tp"] / p0["tp"] - 1
     same_px = abs(p1["px"] / p0["px"] - 1) < 1e-9
     rows = [[f"前次內文（{p0['d']}，模型 {p0['mver']}）", num(p0["px"]), num(p0["tp"]), pc(u0), p0["r"]]]
-    if not same_px:
-        rows.append(["只有股價變", num(p1["px"]), num(p0["tp"]), pc(um), rating(um)])
+    if xp and (not same_px or abs(xp / p0["tp"] - 1) > 0.0005) or not xp and not same_px:
+        rows.append(["只更新股價（含同業）" if xp else "只有自己的股價變", num(p1["px"]), num(um_tp), pc(um), rating(um)])
     rows.append([f"現在（{p1['d']}，模型 {p1['mver']}）", num(p1["px"]), num(p1["tp"]), pc(u1), p1["r"]])
     trs = "".join("<tr>" + "".join(f'<td class="{"n" if 0 < i < 4 else ""}">{H.escape(c)}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
     e = lambda s: H.escape(s) if s else ""
     lead = (f"評等由{p0['r']}改為<b>{p1['r']}</b>。" if chg else f"評等維持<b>{p1['r']}</b>。")
     lead += (f"目標價 {num(p1['tp'])}，和前次幾乎相同" if abs(dt) < 0.0005 else f"目標價由 {num(p0['tp'])} 改為 <b>{num(p1['tp'])}</b>（{pc(dt)}）") + f"，上檔空間由 {pc(u0)} 變成 <b>{pc(u1)}</b>。"
-    if chg:
-        lead += ("光是股價變動就會改變評等。" if rating(um) == p1["r"] and not same_px else "股價變動本身不會改變評等，是目標價變了。" if rating(um) == p0["r"] and not same_px else "")
+    who = "股價（含同業股價）" if xp else "自己的股價"
+    if chg and len(rows) == 3:
+        lead += f"只更新{who}就會改變評等。" if rating(um) == p1["r"] else f"只更新{who}時評等還是{rating(um)}，是模型的輸入改了才跨過界線。" if rating(um) == p0["r"] else ""
+    if xp and abs(u1 - u0) >= 0.01:
+        a, b = (um - u0) * 100, (u1 - um) * 100; pt = lambda v: f"{abs(v):.1f} 點"
+        lead += (f"上檔{'少' if u1 < u0 else '多'}了 {pt(a + b)}：" + ("幾乎全部來自股價。" if abs(b) < 0.3 else "幾乎全部來自上游改版。" if abs(a) < 0.3 else
+                 f"股價占 {pt(a)}，上游改版占 {pt(b)}。" if a * b > 0 else f"股價使它{'多' if a > 0 else '少'} {pt(a)}，上游改版使它{'多' if b > 0 else '少'} {pt(b)}。"))
     why = "" if d.get("no_common") else e(P.get("common", ""))
     edge = min(abs(u1 - b) for b in (0.5, 0.25, -0.25, -0.5))
     return (f'<!--RERATE--><div class="lead" data-batch="{H.escape(P["id"])}" data-prev="{H.escape(json.dumps(meta, ensure_ascii=False))}"><h3>{"評等為什麼變了" if chg else "這次改了什麼"}</h3><p>{lead}</p>'
@@ -138,6 +146,9 @@ def finish(f, root, out, P, readings, man, h):
         p0 = facts(old, json.load(open(os.path.join(root, "ledger", f + ".json"), encoding="utf-8")))
         ver0 = man[h.index("version")]; a, b = ver0[1:].split("."); ver = f"v{a}.{int(b) + 1}"
         rec = old_record(old, p0["d"], ver0)
+    x = P.get("px_only", {}).get(f); xp = x["tp"] if x and abs(x["px"] / p1["px"] - 1) < 1e-6 else None
+    if x and not xp:
+        warn.append(f"參數檔 px_only 的現價 {x['px']} 和本頁 {p1['px']} 不同，沒有拆股價與上游")
     if p0["r"] != p1["r"] and not d.get("why"):
         warn.append(f"阻擋：評等由{p0['r']}變成{p1['r']}，參數檔 pages.{f}.why 還沒寫")
     if rating(p1["tp"] / p1["px"] - 1) != p1["r"] and p1["r"] in ORDER:
@@ -155,14 +166,14 @@ def finish(f, root, out, P, readings, man, h):
         if "模型評等中立" in b and p1["r"] != "中立":
             warn.append(f"阻擋：觀察名單說明框寫「模型評等中立」，現在是 {p1['r']}（用 obs_sub 改）")
         u0, u1 = p0["tp"] / p0["px"] - 1, p1["tp"] / p1["px"] - 1; D = P["date"]
-        s = ("模型版本沒變，" if p0["mver"] == p1["mver"] else f"模型 {p0['mver']} → {p1['mver']}，") + f"加權目標價由 {num(p0['tp'])} 變成 {num(p1['tp'])}，上檔由 {pc(u0)} 變成 {pc(u1)}，" + (f"評等仍是{p1['r']}。" if p0["r"] == p1["r"] else f"評等由{p0['r']}改為{p1['r']}。")
+        s = ("模型版本沒變，" if p0["mver"] == p1["mver"] else f"模型 {p0['mver']} → {p1['mver']}，") + (f"加權目標價 {num(p1['tp'])}、上檔 {pc(u1)}，和前次幾乎相同，" if abs(p1["tp"] / p0["tp"] - 1) < 0.001 and abs(u1 - u0) < 0.001 else f"加權目標價由 {num(p0['tp'])} 變成 {num(p1['tp'])}，上檔由 {pc(u0)} 變成 {pc(u1)}，") + (f"評等仍是{p1['r']}。" if p0["r"] == p1["r"] else f"評等由{p0['r']}改為{p1['r']}。")
         s += ("" if d.get("no_common") else P.get("common", "")) + d.get("why", "")
         b = b[:-len("</div>")] + f"<br><b>這次重出（{D[:4]}-{D[4:6]}-{D[6:]}）</b>：{H.escape(s)}</div><!--batch:{P['id']}:{json.dumps(p0, ensure_ascii=False)}-->"
         assert t.count("</header>") == 1
         t = t.replace("</header>", "</header>" + b, 1)
     else:
         assert t.count("<nav>") == 1
-        t = t.replace("<nav>", change_box(p0, p1, P, d, p0) + rec + "<nav>")
+        t = t.replace("<nav>", change_box(p0, p1, P, d, p0, xp) + rec + "<nav>")
     if P.get("upstream_note"):   # 各頁「待決事項」裡那句上游版本說明，一次換掉
         t = UPNOTE.sub(H.escape(P["upstream_note"]), t)
     elif UPNOTE.search(t) and P.get("common"):

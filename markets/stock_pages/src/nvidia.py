@@ -331,10 +331,27 @@ st_base = [reg(P, "圖9", f"層級現行檔基準 {y}", ST["years"][y]["sil_base
 same = all(abs(a - b) < 0.01 for a, b in zip(gw_alt, st_conv)) and all(abs(a - b) < 0.01 for a, b in zip(gw_base, st_base))
 flags = [N("圖9", f"對帳中旗標 {y}", "Coord", f"E{6 + i}") for i, y in enumerate(cy)]
 judge(flags == [1, 1, 1, 1], f"圖 9「2026–2029 四年都標為對帳中」：模型旗標現在是 {flags}")
+def _raw27():
+    """晶片側原始推算（上游決策頁寫明改當高情境、沒有採用）；讀不到就不寫。"""
+    try:
+        w = WB(P, f"siliconomics/model/*_Siliconomics_{SILV.split()[-1]}.xlsx")
+    except (AssertionError, OSError, subprocess.CalledProcessError):
+        return ""
+    for (sh, ce), v in w.cells.items():
+        k = re.search(r"原供給側讀數 ([\d.]+) GW", v) if sh == "Decisions" and isinstance(v, str) else None
+        if k:
+            v_ = reg(P, "圖9", "2027 年晶片側原始推算 GW", float(k[1]), f"{SILV} 活頁簿 Decisions!{ce}")
+            return f"2027 年晶片側原始推算是 {fmt(v_, 1)} GW，{'比基準高' if v_ > gw_base[1] else '比基準低'}，模型沒有採用。"
+    return ""
+
+
+eqy = [y for y, a, b in zip(cy, gw_sup, gw_base) if abs(a - b) < 0.01]
+SUPN = "樂觀情境用的量" + (f"（{eqy[0]}{'–' + eqy[-1][2:] if len(eqy) > 1 else ''} 年同基準）" if eqy else "")
+judge(gw_alt[2] < gw_base[2] < gw_sup[2], f"圖 9「基準是中間那條」：2028 年 {gw_alt[2]:.1f}／{gw_base[2]:.1f}／{gw_sup[2]:.1f}")
 c9 = card("c9", "圖 9", "模型讀的「量」是哪一個？三種讀數差多少？",
-          f"每年新增的資料中心 GW 有三種讀數。模型的基準情境用中間那條（Siliconomics 基準，2028 年 {fmt(gw_base[2], 1)} GW）；由晶片出貨直接推得的是 {fmt(gw_sup[2], 1)} GW；<b>由資料中心層（Wattonomics）換算的最低，只有 {fmt(gw_alt[2], 1)} GW</b>。兩層的讀數還沒有對上，所以 2026–2029 四年都標為「對帳中」。圖例由上到下：晶片出貨推得（即樂觀情境的讀數）、Siliconomics 基準（模型採用）、Wattonomics 換算。",
-          line_chart(cy, [{"name": "晶片出貨推得", "y": gw_sup, "color": C[2], "label_pts": [2, 3]}, {"name": "Siliconomics 基準", "y": gw_base, "color": C[0], "label_pts": [0, 1, 2, 3]}, {"name": "Wattonomics 換算", "y": gw_alt, "color": C[1], "label_pts": [0, 1, 2, 3]}], "GW（每年新增，日曆年）", ymin=0),
-          f"模型讀 {SILV}（2026-12-26；前一版 2026–2029 年基準是 23.4／30.5／34.5／33.5 GW）。與層級現行檔 baseline_status.json（產生日 {ST['generated']}，換算值來自 Wattonomics {ST['wattonomics_version']}）逐年比對：{'四年的基準與換算值都相同' if same else '有差異，模型讀數已過期'}。",
+          f"每年新增的資料中心 GW 有三種讀數。模型的基準情境用中間那條（Siliconomics 基準，2028 年 {fmt(gw_base[2], 1)} GW）；樂觀情境用的量最高，{fmt(gw_sup[2], 1)} GW，按晶片出貨推得；<b>由資料中心層（Wattonomics）換算的最低，只有 {fmt(gw_alt[2], 1)} GW</b>。兩層的讀數還沒有對上，所以 2026–2029 四年都標為「對帳中」。圖例由上到下：{SUPN}、Siliconomics 基準（模型採用）、Wattonomics 換算。",
+          line_chart(cy, [{"name": SUPN, "y": gw_sup, "color": C[2], "label_pts": [2, 3]}, {"name": "Siliconomics 基準", "y": gw_base, "color": C[0], "label_pts": [0, 1, 2, 3]}, {"name": "Wattonomics 換算", "y": gw_alt, "color": C[1], "label_pts": [0, 1, 2, 3]}], "GW（每年新增，日曆年）", ymin=0),
+          _raw27() + f"模型讀 {SILV}（2026-12-26；前一版 2026–2029 年基準是 23.4／30.5／34.5／33.5 GW）。與上游現行基準（產生日 {ST['generated']}，換算值來自 Wattonomics {ST['wattonomics_version']}）逐年比對：{'四年的基準與換算值都相同' if same else '有差異，模型讀數已過期'}。",
           "Coord!B6:C9、I6:I9；siliconomics/data/baseline_status.json。")
 two = []
 for lab, r, d in [("NVIDIA 認列顆數 FY2028（百萬顆，基準情境）", 14, 2), ("NVIDIA 認列顆數 FY2029（百萬顆）", 15, 2), ("營收 FY2028（十億美元，基準情境）", 17, 0), ("營收 FY2029（十億美元）", 18, 0), ("EPS FY2028（美元，基準情境）", 23, 2), ("EPS FY2029（美元）", 24, 2), ("12 個月後前瞻 EPS（美元，情境加權）", 29, 2), ("DCF 目標價（美元）", 30, 2), ("同業比較目標價（美元）", 31, 2), ("加權目標價（美元）", 32, 2)]:
@@ -345,7 +362,7 @@ two.append(["<b>評等</b>", f"<b>{rating(up)}</b>", f"<b>{rating(up_alt)}</b>",
 t11 = tcard("t11", "表 11", "兩種「量」的讀數，一路算到目標價差多少？",
            f"顆數少 {pct(-units_dn)} → 基準情境營收少約 {pct(-wb.raw('Coord', 'D17'))} → 加權目標價 {fmt(tp, 0)} → <b>{fmt(tp_alt, 0)} 美元（{spct(wb.raw('Coord', 'D32'))}）</b>。目標價的降幅比顆數小，是因為樂觀情境不動（權重 30%），只有基準與保守情境跟著調。",
            table(["項目", "現行基準讀數", "資料中心層讀數", "差距"], two),
-           "另一側讀數的做法：把 2027–2029 年產業新增 GW 換成 Wattonomics 換算值，各平台顆數等比例下調，整本重算（模型 Coord 頁，建置快照，狀態 " + S("表11", "快照狀態", "Coord", "B74") + "）。若假設缺口全由 NVIDIA 一家吸收，缺口大於 NVIDIA 全部顆數，模型判定不可行。",
+           "另一側讀數的做法：把 2027–2029 年產業新增 GW 換成 Wattonomics 換算值，各平台顆數等比例下調，整本重算（模型 Coord 頁；試算" + S("表11", "快照狀態", "Coord", "B74") + "）。若假設缺口全由 NVIDIA 一家吸收，缺口大於 NVIDIA 全部顆數，模型判定不可行。",
            "Coord!B14:D33、B74。")
 c0a, c0b = N("表12", "主讀數差距", "Coord", "F163"), N("表12", "第二讀數差距", "Coord", "F164")
 rec = [
@@ -374,7 +391,7 @@ for r in range(76, 82):
     dates.append([esc(S("表14", f"資料項 {r}", "README", f"A{r}").replace(" rf", "").replace(" cons_tp", "")), esc(S("表14", f"資料日 {r}", "README", f"B{r}"))])
 dates = [["股價與同業股價", px_date]] + dates
 t13 = tcard("t13", "表 13", "模型自己的核對列都通過嗎？這份資料多新？",
-           f"模型版本 {ver}，建置代號 {build_id}，狀態 <b>{status}</b>（敏感度快照與輸入一致）。股價是 {px_date} 收盤；但無風險利率、歷史倍數與共識目標價還停在 10 月下旬，同業共識 EPS 最早一家是 11 月中，資產負債表是 2026-07-26 那一季。",
+           f"模型版本 {ver}，敏感度快照狀態 <b>{status}</b>。股價是 {px_date} 收盤；但無風險利率、歷史倍數與共識目標價還停在 10 月下旬，同業共識 EPS 最早一家是 11 月中，資產負債表是 2026-07-26 那一季。",
            table(["核對列（應為 0）", "值", "結果"], chk_rows) + table(["資料項", "資料日期"], dates, num_from=9),
            "核對列取自模型 DCF、Val、Coord 頁。資料日期取自模型 README 頁的資料基準日表（股價一列改列每週換價後的實際收盤日）。",
            "DCF!C63、C95、C96；Val!B51；Coord!B70:B73、E124；README!A76:B81；Sens!D983:D984。")
@@ -425,7 +442,7 @@ tiles = [
 ]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
 sub = f"個股閱讀頁 v2.2（從底層資料重做；12 月 24 日修正營收校準假設後重出）｜模型 {ver}｜現價日 {px_date}｜讀 {SILV}｜金額單位：十億美元；每股：美元"
-foot = (f"資料：{wb.rel}（個股模型計算程式的輸出，建置代號 {build_id}）與 siliconomics/data/baseline_status.json（產生日 {ST['generated']}）。"
+foot = (f"資料：{wb.rel}（個股模型計算程式的輸出）與上游現行基準（產生日 {ST['generated']}）。"
         "本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含借券、流通量與時點的判斷。")
 out = page(f"NVIDIA（NVDA）個股閱讀頁", sub, rate, banner, tiles, obs, navs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot)
