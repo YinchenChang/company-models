@@ -35,9 +35,10 @@ CLOSES = os.path.join(ROOT, "physical_ai/data/closes2_20261109_20261120.csv")
 
 
 def close(sym, day="2026-11-20", nd=2):
-    with open(CLOSES, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["symbol"] == sym and r["date"] == day: return round(float(r["close"]), nd)
+    for p in (CLOSES, os.path.join(os.path.dirname(CLOSES), "closes_peers_20261109_20261120.csv")):     # 後者：只當同業的代號
+        with open(p, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["symbol"] == sym and r["date"] == day: return round(float(r["close"]), nd)
     return None
 
 
@@ -560,33 +561,33 @@ def make(over=None, sens=None):
         ("耐世特", "1316.HK", MODEL + "（physical_ai/nexteer/README.md：0.0576 美元，以 2026-11-20 港元匯率換算）", 0.0576, close("HKD=X", nd=4), None, "—", None, 1.85, "IFRS", "是", "轉向、線控轉向（線控底盤同線）；β 取自耐世特模型"),
         ("現代摩比斯", "012330.KS", "資料商 NTM 共識 EPS（數值取自 physical_ai/nexteer 模型同業表）", None, None, 352500, "2026-10-16", 7.08, 1.36, "K-IFRS", "是", "制動、轉向、線控底盤 Tier 1；本專案已有個股模型，此處仍取資料商共識，兩種取法都不改變中位數"),
         ("貝斯特", "300580.SZ", "資料商 NTM 共識 EPS（數值取自 physical_ai/tuopu 模型同業表）", None, None, 15.81, "2026-11-24", 24.45, 0.63, "中國會計準則", "是", "汽車零件、絲杠；本專案無個股模型"),
-        ("亞太股份", "002284.SZ", "券商 2027 年 EPS（國泰海通 2026-10-27）", 1.04, 1, None, "—", None, None, "中國會計準則", "是", "制動系統（盤式、線控制動、EMB）直接同業；報價不在每週換價清單，更新時需手動重抓"),
+        ("亞太股份", "002284.SZ", "券商 2027 年 EPS（國泰海通 2026-10-27）", 1.04, 1, None, "—", None, None, "中國會計準則", "是", "制動系統（盤式、線控制動、EMB）直接同業"),
         ("舍弗勒", "SHA0.DE", "資料商 NTM 共識 EPS（數值取自 physical_ai/schaeffler 模型所引頁面）", None, None, 5.07, "2026-11-23", 9.66, None, "IFRS", "是", "底盤、線控、滾柱絲杠；全球 Tier 1"),
         ("電裝", "6902.T", "資料商 NTM 共識 EPS（數值取自 physical_ai/nexteer 模型同業表）", None, None, 1872, "2026-10-20", 11.58, None, "IFRS", "是", "汽車電子與熱管理 Tier 1"),
-        ("HL 萬都 HL Mando", "204320.KS", "資料商 2027 年 EPS 共識 4,500 韓元", None, None, 39700, "2026-12-11", 8.82, None, "K-IFRS", "是", "煞車、轉向、線控底盤：業務最接近的海外同業；報價停在 2026-12-11"),
-        ("保隆科技", "603197.SS", "券商 2027 年 EPS 2.15 元（國信 2026-11-12）", None, None, 26.43, "2026-11-10", 12.29, None, "中國會計準則", "是", "空氣懸架、感測、智能底盤；報價停在 2026-11-10"),
-        ("星宇股份", "601799.SS", "券商 2027 年 EPS 5.11 元（國信 2026-11-12）", None, None, 67.73, "2026-11-10", 13.25, None, "中國會計準則", "是", "車燈；同券商列為伯特利所屬類股的可比公司；報價停在 2026-11-10"),
-        ("科博達", "603786.SS", "券商 2027 年 EPS 1.93 元（國信 2026-11-11 伯特利點評）", None, None, 36.31, "2026-11-10", 18.81, None, "中國會計準則", "是", "汽車電子；國信用來和伯特利比價的公司；報價停在 2026-11-10"),
+        ("HL 萬都 HL Mando", "204320.KS", "資料商 2027 年 EPS 共識 4,500 韓元", None, None, 39700, "2026-12-11", 8.82, None, "K-IFRS", "是", "煞車、轉向、線控底盤：業務最接近的海外同業；原倍數取自 2026-12-11 頁面"),
+        ("保隆科技", "603197.SS", "券商 2027 年 EPS 2.15 元（國信 2026-11-12）", None, None, 26.43, "2026-11-10", 12.29, None, "中國會計準則", "是", "空氣懸架、感測、智能底盤；原倍數取自 2026-11-10 報價"),
+        ("星宇股份", "601799.SS", "券商 2027 年 EPS 5.11 元（國信 2026-11-12）", None, None, 67.73, "2026-11-10", 13.25, None, "中國會計準則", "是", "車燈；同券商列為伯特利所屬類股的可比公司；原倍數取自 2026-11-10 報價"),
+        ("科博達", "603786.SS", "券商 2027 年 EPS 1.93 元（國信 2026-11-11 伯特利點評）", None, None, 36.31, "2026-11-10", 18.81, None, "中國會計準則", "是", "汽車電子；國信用來和伯特利比價的公司；原倍數取自 2026-11-10 報價"),
         ("北特科技", "603009.SS", "資料商 NTM 共識 EPS（數值取自 physical_ai/tuopu 模型同業表）", None, None, 47.80, "2026-11-24", 92.27, 0.71, "中國會計準則", "否", "底盤件、行星滾柱絲杠；倍數由機器人預期主導，不進中位數"),
         ("伯特利（本公司，對照）", "603596.SS", "資料商 NTM 共識 EPS（資料商 statistics 頁，頁面日期 2026-11-27）", None, None, 18.61, "2026-11-27", 13.89, 0.75, "中國會計準則", "否", "本公司；只作對照"),
     ]
     for i, (nm, tk, den, eps, fxr, px0, d0, pe0, bt, acc, med, note) in enumerate(PEERS):
         rr = 5 + i
         CP.cell(rr, 1, nm); CP.cell(rr, 2, tk)
-        FIX = {"002284.SZ": (9.34, "2026-12-24"), "204320.KS": (39700, "2026-12-11"), "603197.SS": (26.43, "2026-11-10"), "601799.SS": (67.73, "2026-11-10"), "603786.SS": (36.31, "2026-11-10")}  # 不在每週換價清單，沿用頁面報價
-        pxc = FIX[tk][0] if tk in FIX else close(tk)
+        FIX = ("204320.KS", "603197.SS", "601799.SS", "603786.SS")   # 原倍數取自預估頁或券商報告，出處另寫
+        pxc = close(tk)
         if pxc is not None: CP.cell(rr, 3, pxc).font = BLUE
         else: CP.cell(rr, 3, "未取得")
-        CP.cell(rr, 4, FIX[tk][1] if tk in FIX else "2026-11-20" if pxc is not None else "—"); CP.cell(rr, 5, den)
+        CP.cell(rr, 4, "2026-11-20" if pxc is not None else "—"); CP.cell(rr, 5, den)
         if eps is not None:
             CP.cell(rr, 16, eps).font = BLUE; CP.cell(rr, 17, fxr).font = BLUE
             CP.cell(rr, 7, f"=P{rr}*Q{rr}").number_format = "0.000"; CP.cell(rr, 6, f"=C{rr}/G{rr}")
             CP.cell(rr, 15, "股價 Verified（" + S_CLOSE + "）；前瞻 P/E Derived：＝2026-11-20 收盤 ÷ 該模型情境 B FY2027 EPS")
-            if tk == "002284.SZ": CP.cell(rr, 15, "股價 9.34 元（2026-12-24 收盤，中財網 https://quote.cfi.cn/quote_002284.html；同頁 TTM 本益比 11.66 倍）；EPS Interested-party：國泰海通證券 2026-10-27 亞太股份三季報點評：EPS 2026／2027／2028 年 0.87／1.04／1.29 元，參考可比公司給 2026 年 15 倍、目標價 13.01 元 https://m.gelonghui.com/news/5334678；倍數 Derived")
+            if tk == "002284.SZ": CP.cell(rr, 15, "股價 Verified（" + S_CLOSE + "）；EPS Interested-party：國泰海通證券 2026-10-27 亞太股份三季報點評：EPS 2026／2027／2028 年 0.87／1.04／1.29 元，參考可比公司給 2026 年 15 倍、目標價 13.01 元 https://m.gelonghui.com/news/5334678；倍數 Derived")
         elif pe0 is not None:
             CP.cell(rr, 6, f"=N{rr}*C{rr}/L{rr}")
             CP.cell(rr, 15, "股價 Verified（" + S_CLOSE + "）；前瞻 P/E Derived：＝原值 × 2026-11-20 收盤 ÷ 原報價（分母 EPS 不變）；原值為資料商 statistics 頁")
-            if tk in FIX: CP.cell(rr, 15, "股價與倍數同一頁同一日，未換算到最新收盤（Interested-party：賣方預估）："+("stockanalysis.com 預估頁 2026-12-11 收盤 39,700 韓元、2027 年 EPS 4,500 韓元 https://stockanalysis.com/quote/krx/204320/forecast/" if tk == "204320.KS" else "國信證券 2026-11-12 伯特利點評可比公司表 https://pdf.dfcfw.com/pdf/H3_AP202611121831655458_1.pdf" if tk == "603786.SS" else "國信證券 2026-11-12 保隆科技點評可比公司表（股價 2026-11-10）https://pdf.dfcfw.com/pdf/H3_AP202611141831721790_1.pdf"))
+            if tk in FIX: CP.cell(rr, 15, "股價 Verified；前瞻 P/E Derived：＝原值 × 最新收盤 ÷ 原報價（分母 EPS 不變；原值 Interested-party：賣方預估）："+("stockanalysis.com 預估頁 2026-12-11 收盤 39,700 韓元、2027 年 EPS 4,500 韓元 https://stockanalysis.com/quote/krx/204320/forecast/" if tk == "204320.KS" else "國信證券 2026-11-12 伯特利點評可比公司表 https://pdf.dfcfw.com/pdf/H3_AP202611121831655458_1.pdf" if tk == "603786.SS" else "國信證券 2026-11-12 保隆科技點評可比公司表（股價 2026-11-10）https://pdf.dfcfw.com/pdf/H3_AP202611141831721790_1.pdf"))
         else:
             CP.cell(rr, 6, "未取得")
         CP.cell(rr, 6).number_format = "0.0"
@@ -1003,13 +1004,13 @@ def write_readme(path, meta, sens):
 
 **實體 AI 比重（先看這裡）：** 實體 AI 相關分部＝智能電控產品（電子駐車 EPB、線控制動 WCBS、ADAS、電動助力轉向 EPS、EMB），占 FY2025 營收 {ec25:.1%}（低於一半）、占主營毛利 {ecgp:.1%}（本模型未做分部加總估值，以毛利占比代理占估值比重）；情境 B FY2026 占營收 {tv('ecsh', 'E'):.1%}。其中線控制動（WCBS＋EMB）單項營收公司未揭露。照建整家模型；**評等主要由智能電控的成長與毛利率決定**，EMB 命題子列在情境 B 的 FY2030 只占合併營收 {tv('embsh', 'I'):.1%}。
 
-**未完成項目：** (1) 公司只在年報揭露分產品營收，FY2026 四個分部為假設，機械轉向為餘額（含 2026 年 6 月併入的豫北轉向：公司稱其 2025 年營收約 31.4 億元、持股 50.97%，獲利未找到；依此推算併入 7 個月約 18 億元，大於本模型 FY2026 機械轉向全部 14.5 億元，表示分部之間的切法偏向智能電控，合併營收不受影響）；(2) 線控制動 WCBS 與 EMB 的銷量、營收、市占未揭露，既有智能電控以分部年增假設建模，沒有量 × 價；(3) FY2023 分產品與費用明細未取得，PL 該欄標「未取得」，FY2023 稅前、稅後淨利由利潤率推得；(4) 同業 13 家，其中 4 家分母為本專案模型 FY2027 EPS、4 家為券商 2027 年 EPS、5 家為資料商共識，口徑不一；亞太股份、HL 萬都、保隆、星宇、科博達不在每週換價清單，報價停在 2026-11-10 到 12-24；(5) 資料商共識營收與 EPS 頁面日期為 2026-09-30（財報前，且為轉增前股本），未用；(6) 獨立核對尚未做。
+**未完成項目：** (1) 公司只在年報揭露分產品營收，FY2026 四個分部為假設，機械轉向為餘額（含 2026 年 6 月併入的豫北轉向：公司稱其 2025 年營收約 31.4 億元、持股 50.97%，獲利未找到；依此推算併入 7 個月約 18 億元，大於本模型 FY2026 機械轉向全部 14.5 億元，表示分部之間的切法偏向智能電控，合併營收不受影響）；(2) 線控制動 WCBS 與 EMB 的銷量、營收、市占未揭露，既有智能電控以分部年增假設建模，沒有量 × 價；(3) FY2023 分產品與費用明細未取得，PL 該欄標「未取得」，FY2023 稅前、稅後淨利由利潤率推得；(4) 同業 13 家，其中 4 家分母為本專案模型 FY2027 EPS、4 家為券商 2027 年 EPS、5 家為資料商共識，口徑不一；13 家股價都隨每週收盤更新；(5) 資料商共識營收與 EPS 頁面日期為 2026-09-30（財報前，且為轉增前股本），未用；(6) 獨立核對尚未做。
 
 - 成品：`dist/{NAME}`（build_id `{sens['build_id']}`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/{NAME[:-5]}.html`
 - 建置：`python3 physical_ai/bethel/build_bethel.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/bethel/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/bethel`，再跑 `tools/company_html/check_company_html.py physical_ai/bethel` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-29（三季報 2026-10-30、券商點評 2026-11-11～12、資料商 statistics 頁 2026-11-27）｜成品日 2026-12-24｜股價基準日 {str(I['px_date'])[:10]}（收盤 {I['px']:,.2f} 元，已是 2026-11-10 每 10 股轉增 4.2 股除權後）｜評價日 2026-12-31｜目標時點 {str(I['tp_date'])[:10]}
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。上海主板。股數一律用轉增後總股本 {I['sh_v']:,.2f} 百萬股，歷史 EPS 以同一股本回溯。
-- Comparable 取用年度：FY2028。目標價是 12 個月後的價格，前瞻倍數乘那時的未來 12 個月盈餘，與 DCF 同一時點；若照舊用 FY2027，加權目標價是 {g('tp27'):,.1f} 元（{g('tp27') / I['px'] - 1:+.1%}）。同業前瞻 P/E 分母：拓普、三花、雙環、耐世特用各自模型 README 的情境 B FY2027 EPS（1.84 元、1.17 元、1.77 元、0.0576 美元）；亞太股份用券商 2027 年 EPS 1.04 元；現代摩比斯、貝斯特、舍弗勒、電裝用資料商 NTM 共識（取自 nexteer、tuopu、schaeffler 模型，按最新收盤換算）；HL 萬都用 2026-12-11、保隆、星宇、科博達用 2026-11-10 的頁面報價與倍數（不在每週換價清單）。
+- Comparable 取用年度：FY2028。目標價是 12 個月後的價格，前瞻倍數乘那時的未來 12 個月盈餘，與 DCF 同一時點；若照舊用 FY2027，加權目標價是 {g('tp27'):,.1f} 元（{g('tp27') / I['px'] - 1:+.1%}）。同業前瞻 P/E 分母：拓普、三花、雙環、耐世特用各自模型 README 的情境 B FY2027 EPS（1.84 元、1.17 元、1.77 元、0.0576 美元）；亞太股份用券商 2027 年 EPS 1.04 元；現代摩比斯、貝斯特、舍弗勒、電裝用資料商 NTM 共識（取自 nexteer、tuopu、schaeffler 模型，按最新收盤換算）；HL 萬都、保隆、星宇、科博達的原倍數取自 2026-12-11 與 2026-11-10 的頁面，也按最新收盤換算。
 - 具名儲存格：建置時以 `^[A-Za-z]{{1,3}}[0-9]+$` 與 `^[RrCc][0-9]` 掃描，全部合規（年度一律寫成 `_fy26` 這類字尾）。
 
 ## 結論（條件式）

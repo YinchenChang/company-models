@@ -193,6 +193,46 @@
    "symbol": "6273.T",
    "anchor": 55300.0,
    "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E182",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "7013.T",
+     "anchor_close": 2181.0,
+     "text": "2181"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H182",
+   "kind": "note",
+   "symbol": "7013.T",
+   "anchor": 2181.0,
+   "anchor_close": 2181.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E183",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "7011.T",
+     "anchor_close": 2722.0,
+     "text": "2722"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H183",
+   "kind": "note",
+   "symbol": "7011.T",
+   "anchor": 2722.0,
+   "anchor_close": 2722.0
   }
  ]
 }

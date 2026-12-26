@@ -58,6 +58,141 @@
    "symbol": "CNY=X",
    "anchor": 6.6665,
    "anchor_close": 6.6665
+  },
+  {
+   "sheet": "In",
+   "cell": "E92",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "0175.HK",
+     "anchor_close": 13.27,
+     "text": "13.27"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B92",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0175.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H92",
+   "kind": "note",
+   "symbol": "0175.HK",
+   "anchor": 13.27,
+   "anchor_close": 13.27
+  },
+  {
+   "sheet": "In",
+   "cell": "E93",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9863.HK",
+     "anchor_close": 30.48,
+     "text": "30.48"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B93",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9863.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H93",
+   "kind": "note",
+   "symbol": "9863.HK",
+   "anchor": 30.48,
+   "anchor_close": 30.48
+  },
+  {
+   "sheet": "In",
+   "cell": "E94",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9866.HK",
+     "anchor_close": 21.0,
+     "text": "21"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B94",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9866.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H94",
+   "kind": "note",
+   "symbol": "9866.HK",
+   "anchor": 21.0,
+   "anchor_close": 21.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E87",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2015.HK",
+     "anchor_close": 43.619999,
+     "text": "43.62"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B87",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2015.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H87",
+   "kind": "note",
+   "symbol": "2015.HK",
+   "anchor": 43.619999,
+   "anchor_close": 43.619999
+  },
+  {
+   "sheet": "In",
+   "cell": "E88",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9868.HK",
+     "anchor_close": 36.619999,
+     "text": "36.62"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B88",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9868.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H88",
+   "kind": "note",
+   "symbol": "9868.HK",
+   "anchor": 36.619999,
+   "anchor_close": 36.619999
   }
  ]
 }

@@ -245,9 +245,16 @@ inp("cons_tp", "賣方平均目標價（14 位；資料商 2026-10-09 頁面，�
 
 
 sec("H. 重工同業與分部利益加權倍數（v0.2 新增：航太、能源與船舶、車輛占利益約七成，主要同業是三菱重工與 IHI，不是機器人與軸承）")
-inp('pe_ihi', '前瞻 P/E：IHI 7013（航空引擎、防衛、能源；重工同業）', 'x', None, 17.04, None, 'Derived', '最近收盤 2,375.5（2026-12-17，https://noirinvestor.substack.com/p/japan-set-a-record-66-trillion-defense）÷ 隱含前瞻 EPS 139.4（10 月 15 日頁面前瞻 P/E 17.04 × 股價 2,375.5，https://stockanalysis.com/quote/tyo/7013/statistics/）', '不是 12 月 23 日收盤（本專案收盤檔沒有 7013.T，未取得）；兩個日期的收盤剛好相同；假設 10 月以後共識 EPS 不變。12 月 17 日 IHI 因航空引擎零件檢驗不當、品質管理認證被暫停（https://gazewire.com/economy/capital-markets/ihi-shares-drop-3-8-after-quality-certification-suspension-at-aero-engine-plant），財務影響未公布，EPS 可能下修', '資料商彙整（立場：中立彙整，但來源為賣方或公司）')
-inp('pe_mhi', '前瞻 P/E：三菱重工 7011（防衛、燃氣渦輪、核能；重工同業）', 'x', None, '=29.38*3089/3614', None, 'Derived', '最近收盤 3,089（2026-12-17，https://noirinvestor.substack.com/p/japan-set-a-record-66-trillion-defense）÷ 隱含前瞻 EPS 123.0（10 月 23 日頁面前瞻 P/E 29.38、股價 3,614，https://stockanalysis.com/quote/tyo/7011/statistics/）', '不是 12 月 23 日收盤（本專案收盤檔沒有 7011.T，未取得）；假設共識 EPS 不變；只進高案與 Sens。10 月報價是 29.4 倍', '資料商彙整（立場：中立彙整，但來源為賣方或公司）')
-inp('pe_hvy', '重工同業前瞻 P/E（進 Comparable，套在航太＋能源與船舶＋車輛的利益比重）', 'x', 14.5, '=pe_ihi', 21.1, 'Analogy', '類比對象：IHI。理由：(1) 十月近乎同期的資料商報價，市場給川崎重工 15.4 倍，接近 IHI 17.0 倍，遠低於三菱重工 29.4 倍；用兩家平均等於假設相對估值一年內上調約一半，沒有證據；(2) 川崎重工的利益率與自由現金流也明顯弱於三菱重工', '只有兩家、差距大，不能取中位數；高＝兩家平均（12 月 17 日收盤）；低＝川崎重工自身現行前瞻倍數附近；十月報價平均 23.2 倍與只用三菱重工另列 Sens', '')
+inp('pe_ihi', '前瞻 P/E：IHI 7013（航空引擎、防衛、能源；重工同業）', 'x', None, '=17.04*2181/2375.5', None, 'Derived', '7013.T 2026-11-20 收盤 2181 ÷ 隱含前瞻 EPS；頁面日後的收盤核對：2,375.5（2026-12-17，https://noirinvestor.substack.com/p/japan-set-a-record-66-trillion-defense）÷ 隱含前瞻 EPS 139.4（10 月 15 日頁面前瞻 P/E 17.04 × 股價 2,375.5，https://stockanalysis.com/quote/tyo/7013/statistics/）', '頁面價與 12 月 17 日收盤剛好相同；假設 10 月以後共識 EPS 不變。12 月 17 日 IHI 因航空引擎零件檢驗不當、品質管理認證被暫停（https://gazewire.com/economy/capital-markets/ihi-shares-drop-3-8-after-quality-certification-suspension-at-aero-engine-plant），財務影響未公布，EPS 可能下修', '資料商彙整（立場：中立彙整，但來源為賣方或公司）')
+inp('pe_mhi', '前瞻 P/E：三菱重工 7011（防衛、燃氣渦輪、核能；重工同業）', 'x', None, '=29.38*2722/3614', None, 'Derived', '7011.T 2026-11-20 收盤 2722 ÷ 隱含前瞻 EPS；頁面日後的收盤核對：3,089（2026-12-17，https://noirinvestor.substack.com/p/japan-set-a-record-66-trillion-defense）÷ 隱含前瞻 EPS 123.0（10 月 23 日頁面前瞻 P/E 29.38、股價 3,614，https://stockanalysis.com/quote/tyo/7011/statistics/）', '假設共識 EPS 不變；只進高案與 Sens。10 月報價是 29.4 倍', '資料商彙整（立場：中立彙整，但來源為賣方或公司）')
+def _live(sym, anchor):
+    """敏感度高案用的最新收盤（build_with_px.py 以 WEEKLY_PX_FILE 傳入；沒有就用 2026-11-20 錨點）。"""
+    f = os.environ.get("WEEKLY_PX_FILE")
+    if not f or not os.path.exists(f): return anchor
+    import csv as _c
+    return next((float(r["close"]) for r in _c.DictReader(open(f, encoding="utf-8")) if r["symbol"] == sym), anchor)
+HVY_HI = round((17.04 * _live("7013.T", 2181) / 2375.5 + 29.38 * _live("7011.T", 2722) / 3614) / 2, 1)
+inp('pe_hvy', '重工同業前瞻 P/E（進 Comparable，套在航太＋能源與船舶＋車輛的利益比重）', 'x', 14.5, '=pe_ihi', HVY_HI, 'Analogy', '類比對象：IHI。理由：(1) 十月近乎同期的資料商報價，市場給川崎重工 15.4 倍，接近 IHI 17.0 倍，遠低於三菱重工 29.4 倍；用兩家平均等於假設相對估值一年內上調約一半，沒有證據；(2) 川崎重工的利益率與自由現金流也明顯弱於三菱重工', '只有兩家、差距大，不能取中位數；高＝兩家平均（最新收盤）；低＝川崎重工自身現行前瞻倍數附近；十月報價平均 23.2 倍與只用三菱重工另列 Sens', '')
 inp("w_hvy", "重工類分部（航太系統、能源與船舶、車輛）占利益比重", "x", 0.0, 0.74, 1.0, "Derived", "情境 B FY2027 六分部事業利益：航太 34%＋能源與船舶 36%＋車輛 4%（PL 頁；Val 頁列出）", "低＝0：只用機械與機器人同業（v0.1 做法）；高＝1：只用重工同業")
 inp("pe_mix", "Comparable 採用倍數（分部利益加權）", "x", None, "=w_hvy*pe_hvy+(1-w_hvy)*pe_med", None, "Derived", "重工同業 × 比重＋機械與機器人同業中位數 ×（1 − 比重）", "")
 inp("ntm_w", "目標時點起算 12 個月中屬 FY2027（到 2028-03-31）的比例", "x", None, "=(DATE(2028,3,31)-tp_date)/365", None, "Derived", "個股模型原則第 26 條：目標價是 12 個月後的價格，前瞻倍數乘目標時點起算的 12 個月 EPS", "v0.1 乘 FY2027 EPS，少算約 0.7 年")
@@ -863,7 +870,7 @@ def main():
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
     for tag, drv, st, key, ov in (
             ("avg_oct", "重工同業改用 IHI 與三菱重工平均、用十月報價（與兩家 12 月 17 日後和川崎重工同漲約一成時的平均相近）", "pe_hvy＝23.2", "pe_hvy", {"pe_hvy": 23.2}),
-            ("only_mhi", "重工同業只用三菱重工（12 月 17 日收盤）", "pe_hvy＝pe_mhi", "pe_hvy", {"pe_hvy": "=pe_mhi"}),
+            ("only_mhi", "重工同業只用三菱重工（最新收盤）", "pe_hvy＝pe_mhi", "pe_hvy", {"pe_hvy": "=pe_mhi"}),
             ("ihi_up", "IHI 倍數上調一成（12 月 17 日後與川崎重工同漲）", "pe_hvy＝18.7", "pe_hvy", {"pe_hvy": 18.7}),
             ("ihi_cut", "IHI 倍數打九折（品質事件）", "pe_hvy＝15.3", "pe_hvy", {"pe_hvy": 15.3}),
             ("old_cmp", "v0.1 做法：只用機械與機器人同業", "w_hvy＝0", "w_hvy", {"w_hvy": 0.0}),
@@ -965,7 +972,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 評等主要由航太系統（占情境 B FY2027 六分部事業利益 {g(f"B{VR['sh_ae']}")*100:.0f}%）與能源與船舶（{g(f"B{VR['sh_es']}")*100:.0f}%）決定，其次為動力運動與引擎（{g(f"B{VR['sh_ps']}")*100:.0f}%）；精密機械與機器人合計 {g(f"B{VR['sh_pm']}")*100:.0f}%。機器人營收水準單一驅動的反解見下方「反解」。
 
 ## 未找到與限制（先讀）
-- **重工同業倍數證據面窄**：主業的可比同業只有三菱重工與 IHI 兩家（{inv('pe_mhi'):.1f} 倍、{inv('pe_ihi'):.1f} 倍；12 月 17 日收盤 ÷ 十月資料商頁面隱含的前瞻 EPS；12 月 23 日收盤未取得，與現價不同日），差距大。基準取 IHI（十月近乎同期的報價中川崎重工 15.4 倍，接近 IHI 17.0、遠低於三菱重工 29.4），套在航太、能源與船舶、車輛約 74% 的利益比重；其餘用 8 家機械與機器人同業中位數 {inv('pe_med'):.2f} 倍（{peers}），合併 {inv('pe_mix'):.2f} 倍。改用兩家平均、或退回只用機械與機器人同業的結果都列在 Sens。相對倍數係數 1.00（未調整）。
+- **重工同業倍數證據面窄**：主業的可比同業只有三菱重工與 IHI 兩家（{inv('pe_mhi'):.1f} 倍、{inv('pe_ihi'):.1f} 倍；最新收盤 ÷ 十月資料商頁面隱含的前瞻 EPS），差距大。基準取 IHI（十月近乎同期的報價中川崎重工 15.4 倍，接近 IHI 17.0、遠低於三菱重工 29.4），套在航太、能源與船舶、車輛約 74% 的利益比重；其餘用 8 家機械與機器人同業中位數 {inv('pe_med'):.2f} 倍（{peers}），合併 {inv('pe_mix'):.2f} 倍。改用兩家平均、或退回只用機械與機器人同業的結果都列在 Sens。相對倍數係數 1.00（未調整）。
 - **自由現金流是承重項**：公司 FY2026 上期自由現金流 −1,375 億日圓，全年計畫 +200 億日圓（下期需 +1,575 億日圓，`stub_fcf`）；2026-07 以增資 934 億與轉換社債 1,010 億日圓籌資。模型資本支出 6.2%、營運資金 45% × 營收增量為 Assumed／Derived。{gate_txt}
 - **未找到**：機器人事業利益、出貨台數與地區別；FY2023 機器人營收；和解金金額（以分部計畫上修 100 億日圓推估）；租賃負債餘額（代理 70，區間 0–217）；其他金融資產內容；2026-09-30 的返金負債與退職給付負債；公司 FY2027–30 現金配置數字（説明資料圖表未能判讀）；FY2026 毛利計畫；賣方逐年共識 EPS（未找到）。
 - **公司計畫 EPS 口徑**：決算短信抽取值 133.69 日圓，株探列 135.1 日圓（淨利 1,180 億 ÷ 期末股數）；本模型 FY2026 EPS 以評價日股數計為 {P[f"F{B_['eps']}"].value:,.1f} 日圓。133.69 所隱含的平均股數（約 882.6 百萬股）高於期末流通股數，未能還原，只作對照。

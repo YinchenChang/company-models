@@ -217,14 +217,14 @@ inp("pe_self", "現代摩比斯現行前瞻 P/E（資料商 NTM，換算至 2026
     SAR + "：現行欄（2026-10-12）前瞻 6.81、收盤 348,500 韓元", "只作對照，不進模型；第三季財報（2026-10-30）前的頁面，逾期", DV)
 inp("pe_sha", "前瞻 P/E：舍弗勒 SHA0.DE（軸承、電動化、人形致動器；資料商 NTM）", "x", None, "=9.66*4.83/5.07", None, "Derived",
     "physical_ai/schaeffler 模型 In 頁所引資料商頁面：價格 5.07 歐元時前瞻 P/E 9.66；× Yahoo Finance 日線 2026-11-20 收盤 4.83 ÷ 5.07（EPS 不變）", "IFRS；全球型 Tier 1，也做人形致動器，業務比 A 股同業更接近。不用該模型自己的 FY2027 EPS：內含重組特殊項目，會把倍數墊高", OWN)
-inp("pe_mando", "前瞻 P/E：HL 萬都 204320.KS（煞車、轉向、線控底盤；資料商 2027 年 EPS）", "x", None, "=39700/4500", None, "Interested-party",
-    "stockanalysis.com 預估頁（2026-12-11 收盤 39,700 韓元、2027 年 EPS 共識 4,500 韓元）https://stockanalysis.com/quote/krx/204320/forecast/", "停在 2026-12-11，未換算到最新收盤；K-IFRS", DV)
-inp("pe_bwa", "前瞻 P/E：BorgWarner BWA（傳動與底盤電動化；資料商 NTM）", "x", None, 9.01, None, "Interested-party",
-    "stockanalysis.com 統計頁（2026-12-18 收盤 49.22 美元、Forward PE 9.01）https://stockanalysis.com/stocks/bwa/statistics/", "停在 2026-12-18，未換算到最新收盤；US GAAP 調整後盈餘", DV)
-inp("pe_aptv", "前瞻 P/E：Aptiv APTV（汽車電子、ADAS；資料商 NTM）", "x", None, 7.25, None, "Interested-party",
-    "stockanalysis.com 統計頁（2026-10-27 盤中 43.63 美元、Forward PE 7.25）https://stockanalysis.com/stocks/aptv/statistics/", "停在 2026-10-27（第三季財報前），未換算到最新收盤；US GAAP 調整後盈餘", DV)
-inp("pe_jtk", "前瞻 P/E：捷太格特 6473.T（轉向；資料商 NTM）", "x", None, 11.28, None, "Interested-party",
-    NXB + " In 頁 pe_jtekt 列（資料商頁面 2026-11-13，報價 2,088.5 日圓）", "停在 2026-11-13，未換算到最新收盤", DV)
+inp("pe_mando", "前瞻 P/E：HL 萬都 204320.KS（煞車、轉向、線控底盤；資料商 2027 年 EPS；2026-11-20 收盤）", "x", None, "=31700/4500", None, "Interested-party",
+    "2026-11-20 收盤 31700 韓元 ÷ stockanalysis.com 預估頁（2026-12-11；2027 年 EPS 共識 4,500 韓元）https://stockanalysis.com/quote/krx/204320/forecast/", "K-IFRS", DV)
+inp("pe_bwa", "前瞻 P/E：BorgWarner BWA（傳動與底盤電動化；資料商 NTM；換算至 2026-11-20）", "x", None, "=9.01*46.95/49.22", None, "Derived",
+    "stockanalysis.com 統計頁（2026-12-18 收盤 49.22 美元、Forward PE 9.01）https://stockanalysis.com/stocks/bwa/statistics/ ；× 2026-11-20 收盤 46.95 ÷ 49.22（分母 EPS 不變）", "US GAAP 調整後盈餘", DV)
+inp("pe_aptv", "前瞻 P/E：Aptiv APTV（汽車電子、ADAS；資料商 NTM；換算至 2026-11-20）", "x", None, "=7.25*35.33/43.63", None, "Derived",
+    "stockanalysis.com 統計頁（2026-10-27 盤中 43.63 美元、Forward PE 7.25）https://stockanalysis.com/stocks/aptv/statistics/ ；× 2026-11-20 收盤 35.33 ÷ 43.63（分母 EPS 不變）", "分母是第三季財報前的預估；US GAAP 調整後盈餘", DV)
+inp("pe_jtk", "前瞻 P/E：捷太格特 6473.T（轉向；資料商 NTM；換算至 2026-11-20）", "x", None, "=11.28*1858.5/2088.5", None, "Derived",
+    NXB + " In 頁 pe_jtekt 列（資料商頁面 2026-11-13，報價 2,088.5 日圓、11.28 倍）× 2026-11-20 收盤 1858.5 ÷ 2,088.5（分母 EPS 不變）", "分母停在頁面日", DV)
 inp("app_amt", "反對燈具事業分割的股東請求收購總額（2026-12-14 截止；公司 12-18 決定照常分割並全數收購）", "十億韓元", 1500.0, 1600.0, 1700.0, "Verified", SED, "收購後列庫藏股、次年註銷：淨現金減少、股數同時減少。約為撤回門檻 2,300 億韓元的 7 倍；低／高為媒體四捨五入的誤差（Assumed）")
 inp("app_px", "每股收購價", "韓元", 388000.0, 408394.0, 429000.0, "Verified", "韓國媒體轉述公司公告的每股預定收購價 408,394 韓元、約 392 萬股、占已發行 4.4%，2027-01-13 付款（https://supple.kr/news/cmxsou8c5b6iusz9urux7xaui）；總額與付款日另見 https://biz.heraldcorp.com/article/10973605", "只影響註銷股數；低／高＝±5%（股東若不同意價格可另行協商或聲請裁定；Assumed）")
 inp("app_y", "收購用掉的現金原本的收益率（減少的利息收入）", "%", 0.02, 0.03, 0.04, "Assumed", "韓國短期利率量級", "FY2027 起每年少約 480 億韓元稅前利息")
@@ -703,7 +703,7 @@ NOT_DONE = ("歷史財務來自資料商轉載的法定財報與公司業績公�
             "模組及核心零件之下的三條產品線（電動化、零件製造、模組組裝）分項金額未取得，以單列建模；FY2023 分部營收未取得；2026 年第二季分部營收為推導值（A/S 營業利益 ÷ 公告利益率 27.3%）；"
             "線控轉向與煞車、ADAS 感測的營收與定點未揭露，不另建命題子列（含在既有產品成長區間內）；人形致動器單價與營收目標未揭露，供應占比用 Assumed 區間；"
             "現代汽車以外的持股（Hyundai AutoEver、Hyundai E&C、Boston Dynamics 相關等）未計入；庫藏股買回未建模；主要客戶占比原文未取得；同業 9 家口徑混合、報價日不一，同業歷史倍數未取得；"
-            "HL 萬都、BorgWarner、Aptiv 不在收盤檔，用資料商頁面各自的報價日；現代威亞、Aisin、Magna 沒有可標日期的倍數，未納入")
+            "HL 萬都、BorgWarner、Aptiv、捷太格特以最新收盤換算，分母停在資料商頁面日；現代威亞、Aisin、Magna 沒有可標日期的倍數，未納入")
 HIST_NOTE = "FY2023 分部營收未取得（PL 與 Q 頁標「未取得」）；FY2024 A/S 營收由 FY2025 年增率反推、模組及核心零件為殘差。"
 LIMITS = "\n".join("- " + x for x in (
     "DART 事業報告書（主要客戶占比、分部損益明細、持股明細、潛在稀釋證券）未查：本輪以資料商與媒體轉述的公司公告為主。",
@@ -999,7 +999,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 - 加權目標價 **{f0(tp)} 韓元**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(px)}（{str(inv("px_date"))[:10]} 收盤），上檔 {pc(up)}，估值評等 **{base_rt}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {g(f"B{VR['vg']}"):,.0f} 十億韓元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 方法：DCF 標準版 FCFF 50%＋Comparable 50%。DCF 的股權價值＝本業 EV＋淨現金＋Stub 期現金流＋現代汽車持股（{inv('hmc_sh'):.3f} 百萬股 × {f0(inv('hmc_px'))} 韓元 ×（1 − 折價 {inv('hold_disc')*100:.0f}%））− 非控制權益。其他上市與未上市持股（Hyundai AutoEver、Hyundai E&C、HMG Global／Boston Dynamics 等）未計入：持股數與報價未取得。
 - Comparable＝同業 9 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍（區間 {D_lo:.1f}–{D_hi:.1f} 倍）× 相對倍數係數 {inv('rel_k'):.2f}（本專案統一口徑；實際以 {g(f"B{VR['mul']}"):.2f} 倍計）× 各情境 FY2028 EPS（含權益法損益）。原做法（係數＝自身 FY2021–25 前瞻 P/E 中位數 {inv('pe_hist'):.2f} ÷ 同業現行中位數＝{g(f"B{VR['shk']}"):.2f}）分子分母不同期，改名「自身歷史倍數法」，只作敏感度。**Comparable 取用年度：FY2028**，與 DCF 推到同一時點；照舊用 FY2027 是 {f0(g(f"B{VR['y27']}"))} 韓元（{pc(g(f"B{VR['y27']}")/px-1)}）。去掉兩家 A 股（伯特利、拓普）則是 {f0(g(f"B{VR['nk']}"))} 韓元（{pc(g(f"B{VR['nkr']}"))}），評等變成中立。
-- 同業倍數口徑：耐世特 {inv('pe_nxt'):.1f} 倍（收盤 ÷ 耐世特模型 `physical_ai/nexteer/README.md` 情境 B FY2027 EPS 0.0576 美元）；伯特利 {inv('pe_bth'):.1f} 倍（`physical_ai/bethel/README.md` 所列現價 ÷ 情境 B FY2027 EPS）；拓普 {inv('pe_tuo'):.1f} 倍（收盤 ÷ 拓普模型 `physical_ai/tuopu/README.md` 情境 B FY2027 EPS 1.84 元）；電裝 {inv('pe_den'):.1f} 倍為資料商 NTM（沿用耐世特模型 In 頁所引 2026-10-20 頁面值，換算到 2026-11-20 收盤）。HL 萬都 {inv('pe_mando'):.1f}、BorgWarner {inv('pe_bwa'):.1f}、Aptiv {inv('pe_aptv'):.1f}、捷太格特 {inv('pe_jtk'):.1f} 倍為資料商頁面值，停在 2026-10-27 到 12-18。外部對照：第三方彙整稱四家韓國券商給現代摩比斯的目標倍數是 9.4–12 倍（https://alphadistill.com/report/4329.md，2026-11-27）。
+- 同業倍數口徑：耐世特 {inv('pe_nxt'):.1f} 倍（收盤 ÷ 耐世特模型 `physical_ai/nexteer/README.md` 情境 B FY2027 EPS 0.0576 美元）；伯特利 {inv('pe_bth'):.1f} 倍（`physical_ai/bethel/README.md` 所列現價 ÷ 情境 B FY2027 EPS）；拓普 {inv('pe_tuo'):.1f} 倍（收盤 ÷ 拓普模型 `physical_ai/tuopu/README.md` 情境 B FY2027 EPS 1.84 元）；電裝 {inv('pe_den'):.1f} 倍為資料商 NTM（沿用耐世特模型 In 頁所引 2026-10-20 頁面值，換算到 2026-11-20 收盤）。HL 萬都 {inv('pe_mando'):.1f}、BorgWarner {inv('pe_bwa'):.1f}、Aptiv {inv('pe_aptv'):.1f}、捷太格特 {inv('pe_jtk'):.1f} 倍為資料商頁面值以最新收盤換算（分母停在 2026-10-27 到 12-18）。外部對照：第三方彙整稱四家韓國券商給現代摩比斯的目標倍數是 9.4–12 倍（https://alphadistill.com/report/4329.md，2026-11-27）。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2028 EPS）{g(f"B{VR['pe']}"):.1f} 倍。
 
 ## 營收與標準損益（情境 B，十億韓元；FY2023–25 實績、FY2026＝前三季實績＋第四季假設、FY2027 起模型）
