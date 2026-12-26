@@ -1,0 +1,11 @@
+name,low,base,high,unit,source
+tok_gw_sol_H100,6743.456413071359,33634.91632511799,69299.58362357099,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_GB200,163715.8504759536,163715.8504759536,267005.45839222294,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_GB300,212334.32142188723,212334.32142188723,302245.54150001355,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_VR200,188616.3142777224,318984.89781905327,534391.1665802639,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_TPUv7,15711.132749225719,52053.298409313735,57048.31189303576,兆 token/GW/年,Tokenomics data/results/perf_nonnv_cases.csv tok_gw_year（Sol）
+tok_gw_sol_Trn3,50106.198786061876,67973.52548496766,130284.169118356,兆 token/GW/年,Tokenomics data/results/perf_nonnv_cases.csv tok_gw_year（Sol）
+price_change_g,-0.2,-0.09,0.05,/年,Tokenomics data/inputs/cap_in.csv ci_r226（假設）
+ru2_tok_gw_sol,284900,322200,392900,兆 token/GW/年,Tokenomics docs/evidence/20261226_RubinUltra_雙晶粒查證.md 第 5 節（情境試算）
+ru2_capex_it,33.33,37.59,46.9,十億美元/GW,同上（高＝機架價 1.25 倍）
+ru2_hold,11.16,12.23,14.6,十億美元/GW/年,同上

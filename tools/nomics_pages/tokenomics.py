@@ -1,19 +1,23 @@
-"""Tokenomics 閱讀頁：一 GW 的算力，能產出多少 token、花多少錢、賺多少錢。
-資料：Tokenomics repo data/results/names_snapshot_v22_6.json（文字資料庫計算程式的輸出）。"""
+"""Tokenomics 閱讀頁：一 GW 的算力，能產出多少 token、花多少錢、賺多少錢；靠舉債蓋的算力撐不撐得住。
+資料：Tokenomics repo data/results/names_snapshot.json（文字資料庫計算程式的現行輸出，副本在 data/）、
+data/tokenomics_extras_20261226.csv（快照沒有收的區間）、OpenAI 與 Anthropic 個股模型現行成品。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
-import json, sys
+import csv, json, sys
+import openpyxl
 from lib import *
 
 P = "Tokenomics"
-SRC = os.path.join(ROOT, "tools/nomics_pages/data/tokenomics_names_snapshot_v22_6.json")  # Tokenomics repo data/results/names_snapshot_v22_6.json 的副本，見 data/SOURCE.md
+DATE = "20261226"  # 名稱快照的取得日；升版時連同 data/ 的兩個副本與 data/SOURCE.md 一起改
+SRC = os.path.join(ROOT, f"tools/nomics_pages/data/tokenomics_names_snapshot_{DATE}.json")
 D = json.load(open(SRC))
 IT = D["items"]
 VER = D["source"]["version"]
 GENS = [g["name"] for g in D["source"]["generations"]]
 GS = ["H100", "GB200", "GB300", "VR200", "Rubin Ultra"]
 VR = GENS[3]
-SN = f"Tokenomics {VER} 名稱快照"
+SN = f"Tokenomics 名稱快照（{DATE}，{VER} 起改值）"
+EX = {r["name"]: r for r in csv.DictReader(open(os.path.join(ROOT, f"tools/nomics_pages/data/tokenomics_extras_{DATE}.csv"), encoding="utf-8"))}
 
 
 def T(name, gen=None, cost="基準", i=None):
@@ -30,180 +34,255 @@ def R(fig, label, name, gen=None, cost="基準", i=None, scale=1):
     return reg(P, fig, label, v, f"{name}" + (f"［{gen}｜{cost}］" if gen else "") + (f"［第{i + 1}格］" if i is not None else "") + (f" ×{scale:g}" if scale != 1 else ""))
 
 
+def RNG(fig, label, name):
+    r = IT[name]["range"]
+    return tuple(reg(P, fig, f"{label} {k}", r[k], f"{name} 區間{k}") for k in ("低", "高"))
+
+
+def E(fig, label, name, k="base"):
+    return reg(P, fig, f"{label}（{ {'low': '低', 'base': '基準', 'high': '高'}[k] }）", float(EX[name][k]), f"data/tokenomics_extras_{DATE}.csv {name}.{k}｜{EX[name]['source']}")
+
+
+# ---------- 兩家模型商的個股模型（同名範圍、同一算法）
+class Co:
+    def __init__(self, folder, label):
+        self.label = label
+        self.file = open(os.path.join(ROOT, folder, "model/CURRENT"), encoding="utf-8").read().split()[0]
+        self.wb = openpyxl.load_workbook(os.path.join(ROOT, folder, "model", self.file), data_only=True)
+
+    def name(self, fig, label, n, i):
+        sh, ref = self.wb.defined_names[n].attr_text.replace("'", "").split("!")
+        v = [c.value for row in self.wb[sh][ref.replace("$", "")] for c in row][i]
+        return reg(P, fig, f"{self.label} {2025 + i} {label}", v, f"{self.file} {n}［{2025 + i}］")
+
+    def row(self, fig, label, sheet, text, i):
+        """依 B 欄文字開頭找列（剛好一列），取第 i 個年度（D 欄＝2025）。"""
+        hit = [r for r in self.wb[sheet].iter_rows() if isinstance(r[1].value, str) and r[1].value.startswith(text)]
+        assert len(hit) == 1, (self.file, sheet, text, len(hit))
+        return reg(P, fig, f"{self.label} {2025 + i} {label}", hit[0][3 + i].value, f"{self.file} {sheet}!{hit[0][3 + i].coordinate}")
+
+
+OA, AN = Co("openai", "OpenAI"), Co("anthropic", "Anthropic")
+YR = ["2025", "2026", "2027 預估"]
+
+
+def lab_row(c, i):
+    d = {"rev": c.name("圖4", "營收", "REV_Gross", i), "net": c.name("圖4", "營收（扣平台抽成或分成）", "REV_Net", i),
+         "gw": c.name("圖4", "平均供給 GW", "CMP_SupplyGW", i), "pay": c.name("圖4", "算力實付（合約付款＋自建持有）", "COST_ComputeEcon", i)}
+    own = c.name("圖4", "自建持有成本", "COST_OwnedHold", i) if c is OA else 0
+    base = c.name("圖4", "供應商持有成本", "COST_SupplierHold", i)
+    if c is OA:
+        h, lo, hi = (c.row("圖4", f"世代加權每GW持有成本 {k}", "Cost", f"世代加權持有成本（{t}）", i) for k, t in (("基準", "基準"), ("低", "低成本"), ("高", "高成本")))
+        assert abs(h * c.row("圖4", "合約供給 GW", "Cost", "合約供給 GW（不含自建）", i) / base - 1) < 1e-6
+        d["hold"], k_lo, k_hi = base + own, lo / h, hi / h
+    else:
+        d["hold"] = base
+        k_lo = c.row("圖4", "持有成本 低", "Cost", "供應商持有成本（低成本）", i) / base
+        k_hi = c.row("圖4", "持有成本 高", "Cost", "供應商持有成本（高成本）", i) / base
+    f = lambda k, v, s: reg(P, "圖4", f"{c.label} {2025 + i} {k}", v, s)
+    d["r"] = f("營收 ÷ 持有成本", d["rev"] / d["hold"], "本頁換算")
+    d["r_lo"] = f("營收 ÷ 持有成本（高成本）", d["r"] / k_hi, "本頁換算"); d["r_hi"] = f("營收 ÷ 持有成本（低成本）", d["r"] / k_lo, "本頁換算")
+    d["rp"] = f("營收 ÷ 算力實付（模型）", d["rev"] / d["pay"], "本頁換算")
+    d["rn"] = f("扣抽成後營收 ÷ 持有成本", d["net"] / d["hold"], "本頁換算")
+    inf = c.name("圖4", "推論 GW", "CMP_InfGW", i) if c is AN else c.row("圖4", "推論 GW", "Compute", "有效推論 GW（未截頂）", i)
+    d["inf"] = f("推論占供給 GW", inf / d["gw"], "本頁換算")
+    return d
+
+
+LAB = {(c.label, i): lab_row(c, i) for c in (OA, AN) for i in range(3)}
+o25, o26, o27 = (LAB[("OpenAI", i)] for i in range(3)); a25, a26, a27 = (LAB[("Anthropic", i)] for i in range(3))
+
 cards = []
 TIER = [("Luna", "Luna（最便宜）"), ("Terra", "Terra（中低）"), ("Sol", "Sol（主力）"), ("Astra", "Astra（最高階）")]
 
-# ---------- 圖1：每 GW 一年產出多少 token（Sol），逐世代
+# ---------- 圖1：每 GW 一年產出多少 token（Sol），逐世代，附區間
 tok = [R("圖1", f"{g} 每GW年產出 Sol（兆token）", "IF_TokGW_Sol", G, scale=1e-6) for g, G in zip(GS, GENS)]
-mult = tok[3] / tok[0]
-r1 = R("圖1", "GB200÷H100", "L1_TokMW_Gen_ratio_GB200")
-r2 = R("圖1", "GB300÷GB200", "L1_TokMW_Gen_ratio_GB300")
-r3 = R("圖1", "VR200÷GB300", "L1_TokMW_Gen_ratio_VR200")
+tr = [(E("圖1", g, f"tok_gw_sol_{g}", "low"), E("圖1", g, f"tok_gw_sol_{g}", "high")) for g in GS[:4]]
+for g, v in zip(GS[:4], tok):
+    assert abs(float(EX[f"tok_gw_sol_{g}"]["base"]) / v - 1) < 1e-9, g
+ru2 = [E("圖1", "Rubin Ultra 雙晶粒情境", "ru2_tok_gw_sol", k) for k in ("base", "low", "high")]
+mult = reg(P, "圖1", "VR200÷H100", tok[3] / tok[0], "本頁換算"); mult_min = reg(P, "圖1", "VR200低÷H100高", tr[3][0] / tr[0][1], "本頁換算")
+gbvr = R("圖1", "VR200÷GB300", "L1_TokMW_Gen_ratio_VR200")
+W_ = 1e4  # 兆 → 萬兆
 cards.append(card("c1", "圖 1｜物理產出", "同樣 1 GW 的電，新一代晶片一年能多產出多少 token？",
-    f"以主力層級 Sol 模型計算，VR200 每 GW 一年可產出 <b>{fmt(tok[3] / 1e6, 2)} 百萬兆</b>（{fmt(tok[3])} 兆）token，是 H100 的 <b>{fmt(mult, 1)} 倍</b>。最大的一跳在 H100→GB200（{fmt(r1, 1)} 倍），之後每代約 {fmt(r2, 1)}–{fmt(r3, 1)} 倍：電力不變，產出靠換代成長；第一跳最大，之後每代的倍數明顯小得多。",
-    bar_chart(GS, [{"name": "每 GW 年產出（Sol，滿載）", "y": tok}], "兆 token／GW／年"),
-    "每一代晶片各自由下而上計算：一顆晶片 → 一個機櫃 → 1 GW（IT 關鍵電力）在 Sol 層級模型下滿載（100% 利用率）一年的總產出。固定模型口徑：模型本身變大的效果不在這裡。Rubin Ultra 尚未量產，數值是模型的規格推算。",
-    f"{SN}：IF_TokGW_Sol（各世代，基準欄）；相鄰世代倍數 L1_TokMW_Gen_ratio_*。單位換算：M tok ÷ 10⁶＝兆 token。"))
+    f"用同一個主力模型（Sol）計算，VR200 每 GW 的產出是 H100 的 <b>{fmt(mult, 1)} 倍</b>，是上一代 GB300 的 {fmt(gbvr, 1)} 倍。但 H100 與 VR200 的區間都很寬，最保守的組合只有 <b>{fmt(mult_min, 1)} 倍</b>：「換代帶來大幅進步」站得住，「剛好幾倍」站不住。Rubin Ultra 規格未定：產業報導多指向改用兩顆晶粒，若屬實，每 GW 產出與 VR200 差不多，不會再跳一階。",
+    hbar_chart([(g, v / W_) for g, v in zip(GS[:4], tok)] + [("Rubin Ultra（兩晶粒，較可能）", ru2[0] / W_), ("Rubin Ultra（四晶粒展示版）", tok[4] / W_)], "萬兆 token／GW／年（滿載）",
+               colors=[C[0]] * 4 + [GRAY, GRAY], lohi=[(a / W_, b / W_) for a, b in tr] + [(ru2[1] / W_, ru2[2] / W_), None]),
+    "一顆晶片 → 一個機櫃 → 1 GW（IT 關鍵電力）逐層往上算，在 Sol 層級模型下滿載一年的總產出。細線是區間：GB200、GB300 有公開實測校準；VR200 沒有實測，由上一代類推（Analogy）；H100 的兩組實測方向相反，所以區間最寬。模型本身變大的效果不在這裡。Rubin Ultra：NVIDIA 2026 年 3 月展示四晶粒，之後 SemiAnalysis 與供應鏈報導稱改為兩晶粒，NVIDIA 沒有證實也沒有撤回；兩晶粒數值是情境試算，機架價格是假設。",
+    f"{SN}：IF_TokGW_Sol、L1_TokMW_Gen_ratio_VR200；區間與兩晶粒情境見 data/tokenomics_extras_{DATE}.csv（來源逐列註明）。單位換算：1 萬兆＝10¹⁶。"))
 
-# ---------- 圖2：每百萬 token 全成本逐世代（四層級）→ 用 Sol 與 Astra、Luna 的指數（H100=100）
+# ---------- 圖2：單位成本逐代，與價格降幅對照
 fc = {t: [R("圖2", f"{g} {t} 全成本$/M", f"IF_FullCostDefault_{t}", G) for g, G in zip(GS, GENS)] for t, _ in TIER}
-idx = {t: [v / fc[t][0] * 100 for v in fc[t]] for t in fc}
 drop = 1 - fc["Sol"][3] / fc["Sol"][0]
-assert all(0.87 <= 1 - fc[t][3] / fc[t][0] <= 0.89 for t in fc), [1 - fc[t][3] / fc[t][0] for t in fc]
-cards.append(card("c2", "圖 2｜單位成本", "產出一百萬個 token 的成本，隨晶片換代降了多少？",
-    f"Sol 層級每百萬 token 全成本從 H100 的 <b>${fmt(fc['Sol'][0], 2)}</b> 降到 VR200 的 <b>${fmt(fc['Sol'][3], 3)}</b>，降幅 <b>{pct(drop)}</b>。其他三個層級的降幅幾乎相同（見表 3 的絕對金額）：成本下降來自硬體，不是來自哪一種模型。GB200→GB300 幾乎沒降，要到 VR200 才再降一階。",
-    bar_chart(GS, [{"name": "Sol 每百萬 token 全成本", "y": fc["Sol"]}], "美元／百萬 token（Sol 層級）"),
-    "全成本＝服務成本＋快取儲存＋訓練成本攤提，除以該世代在基準利用率下的 token 產出；持有成本用經濟口徑（含資本回收）。圖上只畫主力層級 Sol；四個層級相對 H100 的降幅都約 87%（程式內檢查）。",
-    f"{SN}：IF_FullCostDefault_Luna／Terra／Sol／Astra（各世代，基準欄）。"))
+d2 = 1 - fc["Sol"][3] / fc["Sol"][2]
+flat = fc["Sol"][2] / fc["Sol"][1] - 1
+assert abs(flat) < 0.05 and d2 > 0.2, (flat, d2)
+thr = R("圖2", "VR200 回本餘裕持平容許的年價格變化", "L1_GenPxThr_Pay_VR200"); thr_lo, thr_hi = RNG("圖2", "VR200 容許年價格變化", "L1_GenPxThr_Pay_VR200")
+g0, g_lo, g_hi = (E("圖2", "模型假設的年價格變化", "price_change_g", k) for k in ("base", "low", "high"))
+assert thr < g0 < 0 < thr_hi and thr < g_lo, "圖2：容許降幅與假設降幅的關係變了，重點句要改"
+cards.append(card("c2", "圖 2｜單位成本", "成本降得比價格快嗎？",
+    f"目前的估計是「快」。Sol 每百萬 token 全成本，GB300 到 VR200 降 <b>{pct(d2)}</b>；換算下來，牌價每年跌 <b>{pct(-thr)}</b> 以內，VR200 的回本餘裕就不會比上一代差，而模型假設的跌幅是每年 {pct(-g0)}（{pct(-g_lo)} 到漲 {pct(g_hi)}）。反過來會推翻它的是 VR200 產出落在低端：那時連漲價 {pct(thr_hi)} 才夠。GB200 到 GB300 成本沒有下降，換代不保證每一代都便宜。",
+    bar_chart(GS[:4], [{"name": "Sol 每百萬 token 全成本", "y": fc["Sol"][:4]}], "美元／百萬 token（Sol 層級，利用率 60%）"),
+    f"全成本＝服務成本＋快取儲存＋訓練成本攤提；持有成本含資本回收。容許降幅只看換代本身：（VR200 持有成本 ÷ GB300 持有成本 ÷ 產出倍數）再換成年率，區間 {pct(thr_lo)} 到 +{pct(thr_hi)}。牌價年變化是三家牌價迴歸後的假設值（Derived），對取樣期間很敏感：近一年多中階牌價其實持平略升。四個層級的降幅相近。",
+    f"{SN}：IF_FullCostDefault_*、L1_GenPxThr_Pay_VR200；牌價年變化 ci_r226（data/tokenomics_extras_{DATE}.csv）。"))
 
-# ---------- 圖3：token 漏斗（VR200，1 GW）
+# ---------- 圖3：token 漏斗（VR200，1 GW；OpenAI 2025 比例）
 cap = R("圖3", "VR200 每GW付費組合產能（兆token）", "L1_TokGW_PaidCap_VR200", scale=1e-6)
-serve = R("圖3", "對外服務占機隊", "IF_ServeShare")
-free = R("圖3", "免費占服務", "IF_FreeShare")
-util = R("圖3", "實際利用率", "IF_UtilActual")
-prod = R("圖3", "VR200 生產折減", "IF_FleetProdRatio_VR200")
-paidq = R("圖3", "VR200 每GW付費token實際產出（兆token）", "L1_TokGW_PaidPQ_VR200", scale=1e-6)
+serve = R("圖3", "對外服務占機隊", "IF_ServeShare"); free = R("圖3", "免費占服務", "IF_FreeShare"); util = R("圖3", "實際利用率", "IF_UtilActual")
+u_lo = R("圖3", "實際利用率 低", "IF_UtilActual_Lo"); u_hi = R("圖3", "實際利用率 高", "IF_UtilActual_Hi")
+prod = R("圖3", "VR200 生產折減", "IF_FleetProdRatio_VR200"); paidq = R("圖3", "VR200 每GW付費token實際產出（兆token）", "L1_TokGW_PaidPQ_VR200", scale=1e-6)
 steps = [("滿載理論產能", cap), ("× 對外服務占比", cap * serve), ("×（1 − 免費占比）", cap * serve * (1 - free)),
-         ("× 實際利用率", cap * serve * (1 - free) * util), ("× 生產環境保留率＝付費 token", cap * serve * (1 - free) * util * prod)]
+         ("× 實際利用率", cap * serve * (1 - free) * util), ("× 生產保留率＝付費 token", cap * serve * (1 - free) * util * prod)]
 for n_, v_ in steps[1:]:
     reg(P, "圖3", n_ + "（兆token，本頁連乘）", v_, "圖3 各項連乘")
 assert abs(steps[-1][1] - paidq) / paidq < 1e-6
+an_serve = reg(P, "圖3", "Anthropic 2025 推論占算力支出", AN.row("圖3", "推論算力成本", "Cost", "(b) 模型：2025 推論算力成本", 0) / a25["pay"], "推論算力成本 ÷ 算力實付")
+an_free = reg(P, "圖3", "Anthropic 2025 免費占推論 GW", 1 - AN.row("圖3", "營收 ÷ 推論 VR 等值 GW", "Cost", "本模型：營收總額 ÷ 推論 VR 等值 GW（付費＋免費）", 0) / AN.row("圖3", "營收 ÷ 付費推論 VR 等值 GW", "Cost", "本模型：營收總額 ÷ 付費推論 VR 等值 GW", 0), "1 −（付費＋免費口徑 ÷ 付費口徑）")
+po = serve * (1 - free); pa = an_serve * (1 - an_free)
+reg(P, "圖3", "付費推論占算力 OpenAI 2025", po, "0.41 ×（1 − 0.46）"); reg(P, "圖3", "付費推論占算力 Anthropic 2025", pa, "本頁換算")
+assert pa > 1.5 * po
 cards.append(card("c3", "圖 3｜從產能到付費", "1 GW 的理論產能，最後有多少變成收得到錢的 token？",
-    f"VR200 1 GW 滿載可產出 {fmt(cap)} 兆 token，但只有 <b>{pct(paidq / cap, 1)}</b>（{fmt(paidq)} 兆）成為付費 token。四道折扣依序是：只有 {pct(serve)} 的算力對外服務（其餘做訓練與研發；這個比例是用支出比估的假設值）、其中 {pct(free)} 的服務算力花在免費用戶上、實際利用率 {pct(util)}、在實際延遲與批次限制下只保留理想產出的 {pct(prod)}（折掉 {pct(1 - prod)}）。<b>營收對這四個比例的敏感度，和對晶片產出一樣大。</b>",
-    hbar_chart(steps, "兆 token／GW／年"),
-    "付費 token Q＝每 GW 付費產能 × 對外服務占比 ×（1 − 免費占比）× 實際利用率 × 生產環境保留率。產能用付費層級組合（Luna 40%、Sol 30%、Astra 15%、Terra 15%）的調和平均。四個比例都是公司層級的參考值（以 OpenAI 2025 為錨），各家不同；區間見表 2。",
-    f"{SN}：L1_TokGW_PaidCap_VR200、IF_ServeShare、IF_FreeShare、IF_UtilActual、IF_FleetProdRatio_VR200；連乘結果與 L1_TokGW_PaidPQ_VR200 相符（程式內斷言）。"))
+    f"以 OpenAI 2025 年的比例計算，只有 <b>{pct(paidq / cap, 1)}</b>：{pct(serve)} 的算力對外服務（其餘做訓練與研發）、其中 {pct(free)} 給了免費用戶、實際利用率 {pct(util)}、延遲與批次限制下再保留 {pct(prod)}。這些比例不能套到別家：Anthropic 免費用戶很少（約占推論 {pct(an_free)}），2025 年約 <b>{pct(pa)}</b> 的算力用在付費服務，OpenAI 是 <b>{pct(po)}</b>。",
+    hbar_chart([(a, b / W_) for a, b in steps], "萬兆 token／GW／年（VR200）"),
+    f"對外服務占比＝推論支出 ÷（推論＋訓練支出）；免費占比＝非付費用戶推論支出 3.9 ÷ 8.4（十億美元，2025 年報導值）。實際利用率 {pct(util)} 是假設值（Assumed，區間 {pct(u_lo)}–{pct(u_hi)}），付費 token 量與它成正比，所以圖上最後一根的不確定性約為 −{pct(1 - u_lo / util)} 到 +{pct(u_hi / util - 1)}。Anthropic 的服務占比是公開說明書算力支出扣掉訓練支出，免費占比是個股模型以用戶數與用量推算，不是揭露值。",
+    f"{SN}：L1_TokGW_PaidCap_VR200、IF_ServeShare、IF_FreeShare、IF_UtilActual（含 _Lo／_Hi）、IF_FleetProdRatio_VR200、L1_TokGW_PaidPQ_VR200；{AN.file} Cost、Compute 頁。"))
 
-# ---------- 圖4：每 GW 營收對成本
-rev1 = R("圖4", "VR200 每GW營收 P×Q 第一年 $B", "L1_RevGW_PQ_VR200")
-revL = R("圖4", "VR200 每GW營收 壽命期年均 $B", "L1_RevGW_PQ_VR200_Life")
-hold = R("圖4", "VR200 每GW年持有成本（經濟）$B", "L1_HoldEconGW_VR200")
-rev25 = R("圖4", "2025 每上線GW實際營收 $B", "L1_RevPerGW25")
-pay25 = R("圖4", "2025 回本比", "L1_PayRatio25")
-cost25 = rev25 / pay25
-reg(P, "圖4", "2025 每GW全部算力持有成本（＝營收÷回本比）$B", cost25, "L1_RevPerGW25 ÷ L1_PayRatio25")
-ledger = R("圖4", "token帳診斷 2026Q2", "L1_TokLedger_2026Q2")
-pay_lo = reg(P, "圖4", "2025 回本比 低", IT["L1_PayRatio25"]["range"]["低"], "L1_PayRatio25 區間低"); pay_hi = reg(P, "圖4", "2025 回本比 高", IT["L1_PayRatio25"]["range"]["高"], "L1_PayRatio25 區間高")
-rev25abs = R("圖4", "OpenAI 2025 營收 $B", "SRC_DEM_007"); inf25 = R("圖4", "OpenAI 2025 推論支出（報導）$B", "SRC_DEM_004"); trn25 = R("圖4", "OpenAI 2025 訓練支出（約值）$B", "SRC_DEM_006")
-payspend = reg(P, "圖4", "2025 營收 ÷ 實際算力支出（推論＋訓練）", rev25abs / (inf25 + trn25), "SRC_DEM_007 ÷（SRC_DEM_004 ＋ SRC_DEM_006）")
-rgw_lo = reg(P, "圖4", "2025 每上線GW營收 低", IT["L1_RevPerGW25"]["range"]["低"], "L1_RevPerGW25 區間低"); rgw_hi = reg(P, "圖4", "2025 每上線GW營收 高", IT["L1_RevPerGW25"]["range"]["高"], "L1_RevPerGW25 區間高")
-sb = R("圖4", "推論支出計價 ÷ 持有成本", "L1_GapSpendBasis")
-assert pay25 > 1 > payspend, "圖4：兩種口徑的回本比不再一個大於 1、一個小於 1，重點句要改"
-cards.append(card("c4", "圖 4｜回本判讀（主指標）", "1 GW 一年賺的錢，夠不夠付 1 GW 一年的成本？",
-    f"2025 年：OpenAI 營收（實績 ${fmt(rev25abs, 1)}B）除以平均上線 GW（估計值），每上線 GW 營收約 ${fmt(rev25, 1)}B，是<b>模型估計的</b>全部算力持有成本的 <b>{fmt(pay25, 2)} 倍</b>（區間 {fmt(pay_lo, 2)}–{fmt(pay_hi, 2)}），以這個口徑勉強回本。但這個分母是「自己擁有機器」的持有成本，不是 OpenAI 實際付給雲端業者的錢：用報導的實際算力支出（推論 ${fmt(inf25, 1)}B＋訓練約 ${fmt(trn25, 0)}B）當分母，營收只有 <b>{fmt(payspend, 2)} 倍</b>，方向相反。模型推算的 VR200 新機第一年可到 ${fmt(rev1, 1)}B、壽命期年均 ${fmt(revL, 1)}B，壽命期年均是年持有成本 ${fmt(hold, 1)}B 的 {fmt(revL / hold, 1)} 倍。<b>兩者差距很大，是本層最需要追蹤的事</b>：以 2026 年第二季整體來看，模型算出的付費 token 是需求面看到的 {fmt(ledger, 1)} 倍，代表模型的營收推算偏樂觀，或實際利用率遠低於假設。",
-    hbar_chart([("2025：每上線 GW 營收（營收實績 ÷ 估計 GW）", rev25), ("2025：每 GW 全部算力持有成本（模型估計）", cost25), ("VR200：每 GW 年持有成本", hold), ("VR200 模型：壽命期年均營收", revL), ("VR200 模型：第一年營收", rev1)],
-               "十億美元／GW／年", colors=[C[0], GRAY, GRAY, C[1], C[1]]),
-    f"主指標＝每 GW 實際營收 ÷ 每 GW 全成本（全部算力：付費、免費、訓練、研發都算）。2025 的營收是 OpenAI 實績，平均上線 GW 是估計值（因此每 GW 營收的區間是 ${fmt(rgw_lo, 1)}–{fmt(rgw_hi, 1)}B），持有成本是模型估的「自有口徑」經濟持有成本（不含雲端業者的利潤加價；模型估推論支出的計價約為持有成本的 {fmt(sb, 1)} 倍）；實際算力支出取報導的推論支出與訓練支出約值，兩者相加，未含其他算力相關支出；VR200 兩根柱是模型以 P × Q 推算（P＝層級組合有效牌價 × 變現率 m；Q＝圖 3 的付費 token），壽命期年均再乘上價格逐年下跌的係數 L。2025 實績與 VR200 模型的機隊世代不同，不能直接當成同一條時間序列。",
-    f"{SN}：L1_RevPerGW25、L1_PayRatio25、L1_HoldEconGW_VR200、L1_RevGW_PQ_VR200、L1_RevGW_PQ_VR200_Life、L1_TokLedger_2026Q2。2025 持有成本＝營收 ÷ 回本比（本頁換算，Derived）。"))
+# ---------- 圖4：主指標，兩家並列
+items4 = [(f"{n}　{YR[i]}", LAB[(n, i)]["r"]) for n in ("OpenAI", "Anthropic") for i in range(3)]
+assert a26["r"] > 1.3 * o26["r"] and o27["r"] < 1 and a27["r"] < a26["r"] and 1 < o26["r"] < 1.4 and a27["r_lo"] < 1 and o26["r_lo"] < 1 < a26["r_lo"], "圖4：兩家關係變了，重點句要改"
+arr = OA.row("圖4", "11 月單月營收（2026 年 11 月，基準）", "Revenue", "2026-11 月營收", 1) * 12
+need_x = reg(P, "圖4", "OpenAI 2027 打平營收 ÷ 2026-11 年化營收", o27["hold"] / arr, "本頁換算")
+rev_x = reg(P, "圖4", "OpenAI 2027 模型營收 ÷ 2026-11 年化營收", o27["rev"] / arr, "本頁換算")
+be = {k: reg(P, "圖4", f"{k} 2027 打平的平均 GW", d["gw"] * d["r"], "供給 GW × 比值") for k, d in (("OpenAI", o27), ("Anthropic", a27))}
+assert rev_x < 1.3, "圖4：OpenAI 2027 營收偏保守的說明要改"
+cards.append(card("c4", "圖 4｜主指標", "1 GW 一年賺的錢，夠不夠付 1 GW 一年的成本？",
+    f"2026 年兩家都過 1：OpenAI <b>{fmt(o26['r'], 2)} 倍</b>（區間仍跨過 1）、Anthropic <b>{fmt(a26['r'], 2)} 倍</b>。但 2027 年新算力大量上線（OpenAI {fmt(o26['gw'], 1)}→{fmt(o27['gw'], 1)} GW、Anthropic {fmt(a26['gw'], 1)}→{fmt(a27['gw'], 1)} GW），模型預估掉到 <b>{fmt(o27['r'], 2)}</b> 與 <b>{fmt(a27['r'], 2)}</b>。所以「舉債蓋算力撐不撐得住」要看 2027 年營收能不能跟上：OpenAI 需要約 ${fmt(o27['hold'], 0)}B 才打平（2026 年 11 月底年化營收的 {fmt(need_x, 1)} 倍），模型只估 ${fmt(o27['rev'], 0)}B。",
+    hbar_chart(items4, "倍（全年營收 ÷ 全部算力的模型持有成本）", colors=[C[0]] * 3 + [C[1]] * 3, lohi=[(LAB[(n, i)]["r_lo"], LAB[(n, i)]["r_hi"]) for n in ("OpenAI", "Anthropic") for i in range(3)], ref=(1, "1 倍＝打平")),
+    f"分子是全年營收，分母是該年平均供給 GW（含推論、免費、訓練、研發、閒置）× 各世代每 GW 年持有成本；細線是持有成本的高低情境。分母是「自己擁有機器」的成本，沒有雲端業者的利潤；改用個股模型的實際付款，2026 年是 {fmt(o26['rp'], 2)} 與 {fmt(a26['rp'], 2)} 倍（表 2）。沒有計入人事、行銷等非算力成本，過 1 不等於賺錢。2026 年 GW 與 2027 年全部數字是模型估計，2027 年的 GW 依已簽合約的爬坡假設。最強的反證有兩個：OpenAI 2027 年營收只比 2026 年 11 月底的年化營收高 {pct(rev_x - 1)}，可能估得太保守；新 GW 若延後上線，比值也會變高（營收不變時，OpenAI 平均 {fmt(be['OpenAI'], 1)} GW、Anthropic {fmt(be['Anthropic'], 1)} GW 就是打平點）。Tokenomics 本身另以較低的平均 GW 估 OpenAI 2025 年為 {fmt(R('圖4', '2025 回本比', 'L1_PayRatio25'), 2)} 倍，差別在 GW 估法。揭露：本頁由 Anthropic 的 Claude 製作，Anthropic 是比較對象之一。",
+    f"{OA.file}、{AN.file}：REV_Gross、CMP_SupplyGW、COST_SupplierHold、COST_OwnedHold、COST_ComputeEcon；{SN}：L1_PayRatio25。"))
 
-# ---------- 圖5：各層級牌價 ÷ 全成本（VR200）
-pr = {t: R("圖5", f"{t} 參考請求有效牌價$/M", f"IF_PriceRef_{t}") for t, _ in TIER}
-fcv = {t: fc[t][3] for t, _ in TIER}
-ratio = [(lab, pr[t] / fcv[t]) for t, lab in TIER]
-for (lab, v) in ratio:
-    reg(P, "圖5", f"{lab} 牌價÷全成本（VR200）", v, "IF_PriceRef_* ÷ IF_FullCostDefault_*［VR200｜基準］")
-best = max(ratio, key=lambda x: x[1]); worst = min(ratio, key=lambda x: x[1])
-cards.append(card("c5", "圖 5｜層級單位經濟", "哪一個價位的模型，賣價相對成本最有餘裕？",
-    f"在 VR200 上，{best[0].split('（')[0]} 的有效牌價是全成本的 <b>{fmt(best[1], 1)} 倍</b>，餘裕最大；{worst[0].split('（')[0]} 只有 <b>{fmt(worst[1], 2)} 倍</b>" + ("，低於 1 代表賣一個賠一個" if worst[1] < 1 else "，餘裕最小") + "。這裡的成本是基準利用率（60%）下的成本；實際利用率較低，換成實際值後成本會更高、餘裕會縮小。",
-    hbar_chart(ratio, "倍（有效牌價 ÷ 全成本）", ref=(1, "1 倍＝損益兩平")),
-    "有效牌價＝表列牌價 ×（1 − 折扣 20%），以參考請求（輸入、快取、輸出的固定組合）加權成每百萬 token 單價；全成本同圖 2（VR200、基準成本、基準利用率）。快照註明 Sol 與 Astra 的牌價已改取新一代模型（GPT-6.2）的價格，成本架構則未同步更新，所以這兩層的倍數含有口徑落差，不完全是毛利判斷。",
-    f"{SN}：IF_PriceRef_*、IF_FullCostDefault_*［VR200｜基準］。"))
+# ---------- 圖5：VR200 每 GW 能賺多少，幾種算法
+up = R("圖5", "VR200 每GW營收 P×Q 第一年（上限）$B", "L1_RevGW_PQ_VR200"); led = R("圖5", "token 帳（支出路線）2026Q2", "L1_TokLedger_2026Q2")
+_x = [r for r in OA.wb["PxQ"].iter_rows() if r[0].value == "X240"]
+assert len(_x) == 1
+led_gw = reg(P, "圖5", "token 帳（GW 路線）2026Q2", _x[0][4].value, f"{OA.file} PxQ!{_x[0][4].coordinate}（X240 基準）")
+hold = R("圖5", "VR200 每GW年持有成本 $B", "L1_HoldEconGW_VR200"); h_lo, h_hi = RNG("圖5", "VR200 每GW年持有成本", "L1_HoldEconGW_VR200")
+L = R("圖5", "壽命期價格係數 L", "L1_LTotalDisc"); L_lo, L_hi = RNG("圖5", "壽命期價格係數 L", "L1_LTotalDisc")
+f1, f2 = reg(P, "圖5", "第一年（支出路線）", up / led, "上限 ÷ token 帳"), reg(P, "圖5", "第一年（GW 路線）", up / led_gw, "上限 ÷ token 帳")
+l1, l2 = reg(P, "圖5", "壽命期年均（支出路線）", f1 * L, "× L"), reg(P, "圖5", "壽命期年均（GW 路線）", f2 * L, "× L")
+assert l1 < hold < l2 and f1 > hold and L_lo * f2 < hold, "圖5：打平結論變了，重點句要改"
+need = reg(P, "圖5", "打平所需售出比例（GW 路線、壽命期）", hold / l2, "持有成本 ÷ 壽命期年均")
+cards.append(card("c5", "圖 5｜新機回本", "現在買一座 VR200，整個壽命期賺得回來嗎？",
+    f"只能說「大約打平，還沒證實」。用 2026 年第二季的實收換算，第一年每 GW 約 <b>${fmt(f1, 1)}–{fmt(f2, 1)}B</b>，計入之後逐年降價，壽命期年均約 <b>${fmt(l1, 1)}–{fmt(l2, 1)}B</b>，對上每年 ${fmt(hold, 1)}B 的持有成本是 <b>{fmt(l1 / hold, 1)}–{fmt(l2 / hold, 1)} 倍</b>。模型滿額推算的 ${fmt(up, 0)}B 只是上限：它需要的付費 token 是市場實際買走的 {fmt(led_gw, 1)}–{fmt(led, 1)} 倍，不能拿來說「回本三倍」。",
+    hbar_chart([("每 GW 年持有成本", hold), ("第一年（保守算法）", f1), ("第一年（樂觀算法）", f2), ("壽命期年均（保守算法）", l1), ("壽命期年均（樂觀算法）", l2), ("模型上限（需求未證實）", up)],
+               "十億美元／GW／年", colors=[GRAY, C[0], C[0], C[2], C[2], "#d5d8dc"], lohi=[(h_lo, h_hi), None, None, (f1 * L_lo, f1 * L_hi), (f2 * L_lo, f2 * L_hi), None], ref=(hold, "持有成本")),
+    f"上限＝付費 token 產能 × 實收單價。產能是供給端算的，實收單價是用需求端 token 算的，兩邊的 token 數沒有對上（2026 年第二季差 {fmt(led_gw, 1)} 倍或 {fmt(led, 1)} 倍，視平均 GW 的估法；保守算法用 {fmt(led, 1)} 倍，樂觀算法用 {fmt(led_gw, 1)} 倍），所以要除掉這個倍數。除完之後，結果不再受利用率假設影響，等於「目前每 GW 實收 × VR200 相對現有機隊的產能倍數」。它仍假設多出來的產能能以相同單價賣掉；以樂觀算法看，至少要賣掉 {pct(need)} 才打平。壽命期係數 {fmt(L, 2)}（{fmt(L_lo, 2)}–{fmt(L_hi, 2)}）含每年降價 {pct(-g0)} 與折現。",
+    f"{SN}：L1_RevGW_PQ_VR200、L1_TokLedger_2026Q2、L1_LTotalDisc、L1_HoldEconGW_VR200；{OA.file} PxQ X240（GW 路線 token 帳）。"))
 
 # ---------- 表1：每 GW 規格與成本（逐世代）
 rows = []
 for g, G in zip(GS, GENS):
-    rows.append([g, fmt(R("表1", f"{g} 機櫃/GW", "IF_RacksPerGW", G), 0), fmt(R("表1", f"{g} GPU/GW（萬顆）", "IF_GPUsPerGW", G, scale=1e-4), 1),
+    rows.append([g + ("（四晶粒，可能過時）" if g == "Rubin Ultra" else ""), fmt(R("表1", f"{g} 機櫃/GW", "IF_RacksPerGW", G), 0), fmt(R("表1", f"{g} GPU/GW（萬顆）", "IF_GPUsPerGW", G, scale=1e-4), 1),
                  fmt(R("表1", f"{g} 機櫃價$M", "IF_RackPrice", G), 1), fmt(R("表1", f"{g} IT資本$B", "IF_CapexIT", G), 1), fmt(R("表1", f"{g} 廠房資本$B", "IF_CapexFacility", G), 1),
                  fmt(R("表1", f"{g} 資本合計$B", "IF_CapexTotal", G), 1),
                  f"{fmt(R('表1', f'{g} 年持有成本$B', 'IF_HoldEcon', G), 1)}（{fmt(R('表1', f'{g} 年持有成本低', 'IF_HoldEcon', G, '低成本'), 1)}–{fmt(R('表1', f'{g} 年持有成本高', 'IF_HoldEcon', G, '高成本'), 1)}）",
                  fmt(R("表1", f"{g} GPU小時成本$", "IF_GPUhrEcon", G), 2)])
 capv = T("IF_CapexTotal", VR); caph = T("IF_CapexTotal", GENS[0])
 cards.append(card("t1", "表 1｜蓋 1 GW 要多少錢", "每一代晶片蓋 1 GW、養 1 GW 各要多少錢？",
-    f"蓋 1 GW VR200 資料中心約 <b>${fmt(capv, 0)}B</b>（H100 約 ${fmt(caph, 0)}B），其中 IT 設備占 {pct(T('IF_CapexIT', VR) / capv)}。每年持有成本（折舊、資金成本、電費、維護）約 ${fmt(T('IF_HoldEcon', VR), 1)}B。成本每代只小幅上升，產出卻大增（圖 1），這是每 token 成本下降的來源。",
+    f"蓋 1 GW VR200 資料中心約 <b>${fmt(capv, 0)}B</b>（H100 約 ${fmt(caph, 0)}B），其中 IT 設備占 {pct(T('IF_CapexIT', VR) / capv)}。每年持有成本（折舊、資金成本、電費、維護）約 ${fmt(T('IF_HoldEcon', VR), 1)}B。VR200 比 GB300 每 GW 的持有成本貴 {pct(T('IF_HoldEcon', VR) / T('IF_HoldEcon', GENS[2]) - 1)}，產出多 {pct(gbvr - 1)}（圖 1），這是每 token 成本下降的來源。Rubin Ultra 一列仍是四晶粒展示版的推算；若改兩晶粒，IT 設備約 ${fmt(E('表1', 'Rubin Ultra 雙晶粒 IT 資本', 'ru2_capex_it'), 0)}B，接近 VR200。",
     table(["世代", "機櫃數／GW", "GPU（萬顆）／GW", "每櫃價格（百萬美元）", "IT 設備（十億美元）", "廠房（十億美元）", "資本支出合計（十億美元）", "年持有成本（十億美元／年；低–高）", "每 GPU 小時成本（美元）"], rows),
     "1 GW＝IT 關鍵電力。年持有成本用經濟口徑：IT 與廠房的資本回收（含資金成本）＋電費＋維護＋人員＋稅與保險。括號為低成本與高成本情境。",
     f"{SN}：IF_RacksPerGW、IF_GPUsPerGW、IF_RackPrice、IF_CapexIT、IF_CapexFacility、IF_CapexTotal、IF_HoldEcon、IF_GPUhrEcon。"))
 
-# ---------- 表2：漏斗各項與區間
-def lohi(name):
-    lo = IT.get(name + "_Lo", {}).get("values"); hi = IT.get(name + "_Hi", {}).get("values")
-    if lo is None or hi is None:
-        return "未給區間"
-    reg(P, "表2", name + " 低", lo, name + "_Lo"); reg(P, "表2", name + " 高", hi, name + "_Hi")
-    return f"{pct(lo)}–{pct(hi)}"
-conf = IT["IFC_Conf"]["values"]; use = IT["IFC_Use"]["values"]
-cu = lambda k: f"{conf.get(k, '—')}｜{use.get(k, '—')}"
-assert {(conf[k], use[k].split("；")[0]) for k in conf if k in use} == {("A", "基準輸入"), ("B", "情境、相對比較、反轉門檻")}, "表2：A／B 與用途不再一一對應，說明要改"
-assert "Assumed" in IT["L1_GapUtil"]["condition"], "表2：實際利用率不再標為 Assumed，說明要改"
-rows = [["對外服務占機隊", pct(serve), lohi("IF_ServeShare"), cu("IF_ServeShare"), "其餘算力做訓練與研發；占比上升＝同樣的 GW 賺更多"],
-        ["免費占服務", pct(free), lohi("IF_FreeShare"), cu("IF_FreeShare"), "免費用戶占服務算力的比例（支出口徑，不是用戶數占比）；下降＝變現改善"],
-        ["實際利用率", pct(util), lohi("IF_UtilActual"), cu("IF_UtilActual"), "實際產出 ÷ 產能（營運口徑，不限付費工作）。這個值是模型假設（Assumed），不是量到的"],
-        ["生產環境保留率（VR200）", pct(prod), "未給區間", cu("IF_FleetProdRatio_VR200"), "實際延遲與批次限制下的產出 ÷ 理想產出；保留 " + pct(prod) + "、折掉 " + pct(1 - prod)],
-        ["四項連乘", pct(paidq / cap, 1), "—", "—", "1 GW 理論產能中成為付費 token 的比例"]]
-cards.append(card("t2", "表 2｜四道折扣", "圖 3 的四個比例各是多少、在模型裡怎麼用、往哪邊動是好事？",
-    f"四項連乘只剩 <b>{pct(paidq / cap, 1)}</b>。這四項在快照中只有實際利用率附了區間：利用率從 {pct(util)} 升到區間上緣，營收等比例增加。<b>但實際利用率 {pct(util)} 本身是模型假設（Assumed）</b>，區間很寬，是四項裡最需要實測數字的一項。",
-    table(["項目", "基準值", "區間（低–高）", "模型標記｜用途（不代表證據強度）", "怎麼讀"], rows),
-    "基準值是 Tokenomics 第 0 層的參考值（以 OpenAI 2025 年的公開與報導數字為錨），個股模型會用各家自己的數字覆寫。「模型標記」欄的 A／B 在快照中對應的是用途（A＝基準輸入，B＝情境、相對比較、反轉門檻），不是來源品質或證據強度：例如實際利用率標 A，但它是假設值（Assumed）。對外服務占比是由 OpenAI 2025 年推論與訓練的支出比推估（快照標為 Assumed）。",
-    f"{SN}：IF_ServeShare、IF_FreeShare、IF_UtilActual（含 _Lo／_Hi）、IF_FleetProdRatio_VR200、IFC_Conf、IFC_Use。"))
+# ---------- 表2：兩家並列
+def yr6(k, f):
+    return [f(LAB[(n, i)][k]) for n in ("OpenAI", "Anthropic") for i in range(3)]
+oa_ext = reg(P, "表2", "OpenAI 2025 營收 ÷ 報導的推論＋訓練支出", R("表2", "OpenAI 2025 營收 $B", "SRC_DEM_007") / (R("表2", "OpenAI 2025 推論支出（報導）$B", "SRC_DEM_004") + R("表2", "OpenAI 2025 訓練支出（約值）$B", "SRC_DEM_006")), "SRC_DEM_007 ÷（SRC_DEM_004 ＋ SRC_DEM_006）")
+oa26x = reg(P, "表2", "OpenAI 2026 算力支出（公司證詞）$B", [c for r in OA.wb["PxQ"].iter_rows() if r[0].value == "X175" for c in r][5].value, f"{OA.file} PxQ X175（2026）")
+oa_ext26 = reg(P, "表2", "OpenAI 2026 營收 ÷ 公司證詞的算力支出", o26["rev"] / oa26x, "本頁換算")
+assert oa_ext < 1 and oa_ext26 < 1 and o26["rn"] < 1 < a26["rn"], "表2：重點句要改"
+rows = [["全年營收（十億美元）"] + yr6("rev", lambda v: fmt(v, 1)), ["平均供給（GW）"] + yr6("gw", lambda v: fmt(v, 1)),
+        ["模型持有成本（十億美元）"] + yr6("hold", lambda v: fmt(v, 1)), ["模型算力實付（十億美元）"] + yr6("pay", lambda v: fmt(v, 1)),
+        ["<b>營收 ÷ 持有成本</b>"] + yr6("r", lambda v: f"<b>{fmt(v, 2)}</b>"), ["營收 ÷ 模型算力實付"] + yr6("rp", lambda v: fmt(v, 2)),
+        ["扣抽成後營收 ÷ 持有成本"] + yr6("rn", lambda v: fmt(v, 2)), ["推論占供給 GW"] + yr6("inf", pct)]
+cards.append(card("t2", "表 2｜兩家並列", "OpenAI 與 Anthropic 的回本差在哪裡？換一個分母結論會不會變？",
+    f"Anthropic 2026 年領先的結論換分母、扣抽成都不變；OpenAI 則站在邊緣：換成報導的實際算力支出，2025 年只有 <b>{fmt(oa_ext, 2)}</b>、2026 年 <b>{fmt(oa_ext26, 2)}</b>，扣掉給 Microsoft 的分成也低於 1。兩家 2027 年的供給都約是前一年的 {fmt(min(o27['gw'] / o26['gw'], a27['gw'] / a26['gw']), 1)} 倍，而大部分算力用在訓練與研發，不直接產生營收。",
+    table(["項目"] + [f"{n} {YR[i]}" for n in ("OpenAI", "Anthropic") for i in range(3)], rows),
+    f"兩家用同一算法、同名欄位。營收口徑不同：Anthropic 經雲端平台的銷售以總額認列，OpenAI 以淨額認列，所以另列「扣抽成後」（Anthropic 扣雲端平台抽成；OpenAI 扣 Microsoft 分成）。OpenAI 2026 年報導口徑的分母是公司證詞的 {fmt(oa26x, 0)}（十億美元），可能含預付與非當年用量。推論占比：OpenAI 個股模型 2025 年是 {pct(o25['inf'])}，圖 3 用的 {pct(serve)} 是支出口徑，兩者不同；個股模型的 OpenAI 免費用戶算力只占推論約 {pct(OA.row('表2', '有效推論 GW 免費', 'Compute', '有效推論 GW：免費', 0) / OA.row('表2', '有效推論 GW', 'Compute', '有效推論 GW（未截頂）', 0))}，遠低於報導的 {pct(free)}，這個差距尚未解決。",
+    f"{OA.file}、{AN.file}（同圖 4，另加 REV_Net、Compute 頁推論 GW）；{SN}：SRC_DEM_004、006、007。"))
 
+pr = {t: R("表3", f"{t} 參考請求有效牌價$/M", f"IF_PriceRef_{t}") for t, _ in TIER}
+fcv = {t: fc[t][3] for t, _ in TIER}
+ub = R("表3", "基準利用率", "IF_Util")
+assert abs(ub - 0.60) < 1e-9 and abs(util - 0.41) < 1e-9, "表頭與圖 2 單位寫死 60%／41%，要改"
+ratio = {t: reg(P, "表3", f"{t} 牌價÷全成本（VR200）", pr[t] / fcv[t], "IF_PriceRef_* ÷ IF_FullCostDefault_*［VR200｜基準］") for t in fcv}
+ratio_a = {t: reg(P, "表3", f"{t} 牌價÷全成本（實際利用率，近似）", ratio[t] * util / ub, "× IF_UtilActual ÷ IF_Util") for t in fcv}
+assert ratio_a["Luna"] < ratio["Luna"] and min(ratio, key=ratio.get) == "Luna" and max(ratio, key=ratio.get) == "Sol" and ratio_a["Astra"] > 1
 # ---------- 表3：四層級
 rows = []
 for t, lab in TIER:
     rows.append([lab, fmt(R("表3", f"{t} 輸入牌價", f"IF_PriceFresh_{t}"), 2), fmt(R("表3", f"{t} 輸出牌價", f"IF_PriceOut_{t}"), 2), fmt(pr[t], 3),
-                 fmt(fcv[t], 3), fmt(pr[t] / fcv[t], 1), pct(R("表3", f"{t} 付費占比", f"IF_MixPaid_{t}")),
+                 fmt(fcv[t], 3), fmt(ratio[t], 1), fmt(ratio_a[t], 1), pct(R("表3", f"{t} 付費占比", f"IF_MixPaid_{t}")),
                  fmt(R("表3", f"{t} VR200每GW產出（兆）", f"IF_TokGW_{t}", VR, scale=1e-6), 0)])
 pxmix = R("表3", "付費組合有效牌價 2026", "IF_PxEffMix"); px25 = R("表3", "付費組合有效牌價 2025", "IF_PxEffMix25")
 cards.append(card("t3", "表 3｜四個價位的模型", "四個層級各賣多少、成本多少、占付費用量多少？",
-    f"付費 token 依層級組合加權的有效牌價是每百萬 token <b>${fmt(pxmix, 2)}</b>（2025 年度為 ${fmt(px25, 2)}）。便宜的 Luna 占付費 token 四成，但每 GW 能產出的 token 也最多，所以各層級的每 GW 營收差距比單價差距小。",
-    table(["層級", "新輸入（折扣後，美元／百萬 token）", "輸出（折扣後，美元／百萬 token）", "參考請求有效牌價（美元／百萬 token）", "VR200 全成本（美元／百萬 token）", "牌價 ÷ 成本（倍）", "占付費 token", "VR200 每 GW 年產出（兆 token，滿載）"], rows),
-    "有效牌價已扣 20% 預設折扣。層級名稱是 OpenAI 現行四個價位的代號；其他模型商只用來比較前緣價格，不另建層級。",
+    f"牌價相對成本，主力 Sol 最厚（<b>{fmt(ratio['Sol'], 1)} 倍</b>），最便宜的 Luna 最薄（<b>{fmt(ratio['Luna'], 1)} 倍</b>）；換成實際利用率，Luna 只剩約 {fmt(ratio_a['Luna'], 1)} 倍。這不是毛利率：成本只算付費請求本身，沒有分攤免費用戶與研發算力，分攤後的結果就是圖 4。付費 token 的平均有效牌價是每百萬 <b>${fmt(pxmix, 2)}</b>（2025 年 ${fmt(px25, 2)}），上升來自組合變貴。",
+    table(["層級", "新輸入（折扣後，美元／百萬 token）", "輸出（折扣後，美元／百萬 token）", "參考請求有效牌價（美元／百萬 token）", "VR200 全成本（美元／百萬 token）", "牌價 ÷ 成本（利用率 60%）", "同左，利用率 41%", "占付費 token", "VR200 每 GW 年產出（兆 token，滿載）"], rows),
+    "有效牌價＝表列牌價扣 20% 預設折扣，再以參考請求（輸入、快取、輸出固定組合）加權。利用率 41% 的欄位把全部成本按利用率放大，是偏保守的近似。Sol 與 Astra 的牌價已換成新一代模型，成本架構還沒同步更新，這兩層的倍數可能偏高。層級名稱是 OpenAI 現行四個價位的代號；其他模型商只用來比較前緣價格，不另建層級。",
     f"{SN}：IF_PriceFresh_*、IF_PriceOut_*、IF_PriceRef_*、IF_FullCostDefault_*［VR200］、IF_MixPaid_*、IF_TokGW_*［VR200］、IF_PxEffMix、IF_PxEffMix25。"))
 
-# ---------- 表4：回本的診斷數字
-m = R("表4", "收入面 m（2026Q2 年化）", "L1_M"); L = R("表4", "L 折現版", "L1_LTotalDisc"); Lf = R("表4", "機隊折現 L", "L1_LTotalFleetVDisc")
-Lreq = R("表4", "回本所需 L（全部算力）", "L1_LReqFleet_Full"); pbe = R("表4", "回本所需實收單價", "L1_PriceReqBE")
-thr = R("表4", "世代回本餘裕持平所需年價格變化", "L1_GenPxThr_Pay_VR200")
-gaps = [("每則提示 token 數", "L1_GapPrompt"), ("推論支出計價含利潤", "L1_GapSpendBasis"), ("請求形狀", "L1_GapISL"), ("利用率", "L1_GapUtil"), ("未解釋", "L1_GapUnexplained")]
-rows = [["2025 回本比（營收 ÷ 全部算力持有成本）", fmt(pay25, 2) + " 倍", "大於 1 才回本；看逐年趨勢，不看單年"],
-        ["變現率 m（2026 Q2 年化）", fmt(m, 2), "實收單價 ÷ 有效牌價；大於 1 代表實收高於牌價；快照的文字註記顯示消費訂閱的 m 遠高於 1、API 低於 1"],
-        ["壽命期價格係數 L（新世代）", fmt(L, 2), "價格逐年下跌下，壽命期年均營收占第一年的比例"],
-        ["回本所需 L（2025 機隊）", fmt(Lreq, 2) + f"（模型估計 {fmt(Lf, 2)}）", "估計的 L 低於所需＝以整個壽命期看，價格跌得比回本容許的快；L 是模型估計不是實績，區間很寬"],
-        ["回本所需實收單價", f"${fmt(pbe, 2)}／百萬 token", "2025 機隊口徑下，每百萬付費 token 實收要高於此才回本。這是 2025 年機隊的單價口徑，不能直接和本頁其他處的 2026 年牌價比"],
-        ["VR200 回本餘裕持平容許的年降價", pct(thr), "GB300→VR200 的產出增幅，能吸收的每年降價幅度"]]
-for nm, k in gaps:
-    rows.append([f"模型對實際的落差分解：{nm}", fmt(R("表4", f"落差分解 {nm}", k), 2) + " 倍", "模型推算的服務量與公司實際支出對不上的原因之一" if "未解釋" not in nm else "扣掉上面各項後仍找不到原因的部分"])
-cards.append(card("t4", "表 4｜回本的診斷數字", "除了主指標，還有哪些數字說明「為什麼回本或不回本」？",
-    f"2025 機隊要回本，壽命期價格係數 L 需達 <b>{fmt(Lreq, 2)}</b>，實際估計為 {fmt(Lf, 2)}，略低於所需。模型與實際的落差分解中，仍有 <b>{fmt(T('L1_GapUnexplained'), 1)} 倍</b>找不到原因，這是模型目前最大的已知缺口。",
-    table(["指標", "數值", "怎麼讀"], rows, num_from=1),
-    "m 與 L 是診斷項：主指標是圖 4 的每 GW 營收 ÷ 每 GW 全成本。落差分解把「公司實際推論支出換算的服務 GW」與「模型由 token 需求推算的服務 GW」之間的倍數差，拆成四個可解釋的口徑差與一個未解釋項。",
-    f"{SN}：L1_PayRatio25、L1_M、L1_LTotalDisc、L1_LTotalFleetVDisc、L1_LReqFleet_Full、L1_PriceReqBE、L1_GenPxThr_Pay_VR200、L1_Gap*。"))
+# ---------- 表4：會推翻結論的缺口
+rd = R("表4", "模型自下而上的研發算力成本 $B/年", "L1_Ans3"); rd_lo, rd_hi = RNG("表4", "研發算力成本", "L1_Ans3")
+trn = R("表4", "OpenAI 2025 訓練支出（約值）$B", "SRC_DEM_006")
+gu = R("表4", "推論落差未解釋倍數", "L1_GapUnexplained"); gu_lo, gu_hi = RNG("表4", "推論落差未解釋倍數", "L1_GapUnexplained")
+m = R("表4", "收入面 m（2026Q2 年化）", "L1_M"); m_lo, m_hi = RNG("表4", "收入面 m", "L1_M")
+Lf = R("表4", "機隊折現 L", "L1_LTotalFleetVDisc"); Lf_lo, Lf_hi = RNG("表4", "機隊折現 L", "L1_LTotalFleetVDisc"); Lreq = R("表4", "回本所需 L", "L1_LReqFleet_Full")
+assert rd_hi < trn and gu_lo < 1 < gu_hi and Lf_lo < Lreq < Lf_hi and Lf < Lreq, "表4：說明要改"
+rows = [["訓練與研發算力", f"${fmt(rd, 1)}B（{fmt(rd_lo, 1)}–{fmt(rd_hi, 1)}）", f"約 ${fmt(trn, 0)}B（OpenAI 2025）", f"模型只算得到正式訓練與改版，解釋了實際的 {pct(reg(P, '表4', '研發解釋比例', rd / trn, 'L1_Ans3 ÷ SRC_DEM_006'))}；其餘是實驗、失敗與未公開的訓練。所以本頁的研發占比一律用實際支出，不用模型推算"],
+        ["付費 token 量（2026 年第二季）", f"市場買走的 {fmt(led_gw, 1)}–{fmt(led, 1)} 倍", "1 倍才對上", "模型產能推算偏高，或實際利用率更低、GW 更多。圖 5 已除掉這個倍數"],
+        ["推論算力（2025 年）", f"未解釋 {fmt(gu, 1)} 倍（{fmt(gu_lo, 1)}–{fmt(gu_hi, 1)}）", "1 倍才對上", "公司實際花的推論算力，扣掉已知口徑差後仍比模型推算多；區間跨過 1，還分不出是模型錯或資料少"],
+        ["實收單價 ÷ 牌價（m）", f"{fmt(m, 2)}（{fmt(m_lo, 2)}–{fmt(m_hi, 2)}）", "—", "大於 1，主要因為訂閱戶付的錢比實際用量的牌價多；用量追上來時會下降"],
+        ["壽命期價格係數（2025 機隊）", f"{fmt(Lf, 2)}（{fmt(Lf_lo, 2)}–{fmt(Lf_hi, 2)}）", f"需要 {fmt(Lreq, 2)} 才回本", "中心值略低於所需，但區間跨過回本線；最敏感的是每年降價幅度"]]
+cards.append(card("t4", "表 4｜還沒對上的帳", "模型和實際差在哪裡？哪一項最可能推翻前面的結論？",
+    f"最大的缺口是訓練與研發：自下而上只算得出 OpenAI 實際支出的 <b>{pct(rd / trn)}</b>，連區間上緣都低於實際值。訓練算力占比因此只能看支出，還不能由模型預測，這也是 2027 年供給大增後最難判斷的部分。",
+    table(["項目", "模型（區間）", "實際或門檻", "怎麼讀"], rows, text_cols=(1, 2, 3)),
+    "這張表只列模型與實際對不上、而且會影響回本判讀的項目。區間是各輸入的低高值，不是統計信賴區間。",
+    f"{SN}：L1_Ans3、SRC_DEM_006、L1_TokLedger_2026Q2、L1_GapUnexplained、L1_M、L1_LTotalFleetVDisc、L1_LReqFleet_Full；{OA.file} PxQ X240。"))
 
-# ---------- 表5：非 NVIDIA 晶片
-NV = [("AMD MI455X", "AMD"), ("Google TPU v7", "TPU"), ("AWS Trainium3", "Trn"), ("OpenAI／Broadcom 客製", "OAI"), ("Microsoft Maia 200", "Maia"), ("Cerebras WSE-3", "CS"), ("華為昇騰 910C", "Ascend")]
-rows = []
-for lab, k in NV:
-    o = [R("表5", f"{lab} 產出比 {x}", f"IF_NonNV_Out_{k}", i=j) for j, x in enumerate(["低", "基準", "高"])]
-    h = [R("表5", f"{lab} 持有成本比 {x}", f"IF_NonNV_Hold_{k}", i=j) for j, x in enumerate(["低", "基準", "高"])]
-    e = o[1] / h[1]
-    reg(P, "表5", f"{lab} 每元產出比（基準）", e, "產出比基準 ÷ 持有成本比基準")
-    rows.append([lab, f"{fmt(o[1], 2)}（{fmt(o[0], 2)}–{fmt(o[2], 2)}）", f"{fmt(h[1], 2)}（{fmt(h[0], 2)}–{fmt(h[2], 2)}）", fmt(e, 2), tag("Assumed")])
-bestn = max(rows, key=lambda r: float(r[3]))
+# ---------- 表5：非 NVIDIA 晶片：假設比例與自下而上
+NV = [("AMD MI455X", "AMD", None), ("Google TPU v7", "TPU", "TPUv7"), ("AWS Trainium3", "Trn", "Trn3"), ("OpenAI／Broadcom 客製", "OAI", None), ("Microsoft Maia 200", "Maia", None), ("Cerebras WSE-3", "CS", None), ("華為昇騰 910C", "Ascend", None)]
+rows, eff, bu = [], {}, {}
+for lab, k, x in NV:
+    o = [R("表5", f"{lab} 產出比 {q}", f"IF_NonNV_Out_{k}", i=j) for j, q in enumerate(["低", "基準", "高"])]
+    h = [R("表5", f"{lab} 持有成本比 {q}", f"IF_NonNV_Hold_{k}", i=j) for j, q in enumerate(["低", "基準", "高"])]
+    eff[lab] = reg(P, "表5", f"{lab} 每元產出比（基準）", o[1] / h[1], "產出比基準 ÷ 持有成本比基準")
+    cell = "無公開實測"
+    if x:
+        b = [reg(P, "表5", f"{lab} 自下而上產出比 {q}", E("表5", f"{lab} 每GW產出", f"tok_gw_sol_{x}", q) / tok[3], "÷ VR200 基準") for q in ("base", "low", "high")]
+        bu[lab] = (b[0], b[0] / h[1])
+        reg(P, "表5", f"{lab} 自下而上每元產出比", b[0] / h[1], "自下而上產出比 ÷ 持有成本比基準")
+        cell = f"{fmt(b[0], 2)}（{fmt(b[1], 2)}–{fmt(b[2], 2)}）"
+    rows.append([lab, f"{fmt(o[1], 2)}（{fmt(o[0], 2)}–{fmt(o[2], 2)}）", cell, f"{fmt(h[1], 2)}（{fmt(h[0], 2)}–{fmt(h[2], 2)}）", fmt(eff[lab], 2) + (f"／{fmt(bu[lab][1], 2)}" if lab in bu else "")])
+TP = "Google TPU v7"
+over = [l for l in eff if eff[l] > 1]
+assert bu[TP][0] < 0.5 * T("IF_NonNV_Out_TPU", i=1) and bu[TP][1] < 0.5 < eff[TP]
 cards.append(card("t5", "表 5｜NVIDIA 以外的晶片", "同樣 1 GW，其他晶片的產出與成本相對 VR200 是多少？",
-    (f"以基準值看，只有 {'、'.join(r[0] for r in rows if float(r[3]) > 1)} 的「每一元成本的產出」高過 VR200（最高 {bestn[0]} <b>{bestn[3]}</b>，VR200＝1），其餘 {sum(float(r[3]) <= 1 for r in rows)} 種都低於 1" if float(bestn[3]) > 1 else f"以基準值看，沒有一種非 NVIDIA 晶片的「每一元成本的產出」高過 VR200（最高是 {bestn[0]} 的 <b>{bestn[3]}</b>，VR200＝1）") + "。但區間都很寬、全部是假設值：這張表目前只能說方向，不能當結論。",
-    table(["晶片", "每 GW 產出 ÷ VR200（低–高）", "每 GW 持有成本 ÷ VR200（低–高）", "每元產出 ÷ VR200（基準）", "來源性質"], rows),
-    "同層級、同延遲要求下，每 GW 產出與每 GW 持有成本相對 VR200 的比例。這些比例目前仍是假設或由每 kW 設備價推導；之後應改為各晶片各自由下而上計算，才能當結論。",
-    f"{SN}：IF_NonNV_Out_*、IF_NonNV_Hold_*（三格依序為低、基準、高）。"))
+    (f"以基準值看，只有 {'、'.join(over)} 的「每一元產出」高過 VR200（{fmt(max(eff.values()), 2)} 倍）" if over else "以基準值看，沒有一種的「每一元產出」高過 VR200") + f"，但這些產出比<b>都是假設</b>。差最多的是 TPU v7：用規格假設是 VR200 的 {fmt(T('IF_NonNV_Out_TPU', i=1), 2)} 倍，用公開實測往上推只有 <b>{fmt(bu[TP][0], 2)}</b> 倍。Google 與 Anthropic 自用軟體的效率沒有公開，真值可能在兩者之間，現在不能下結論。",
+    table(["晶片", "每 GW 產出 ÷ VR200：假設（低–高）", "同左：由公開實測推算（低–高）", "每 GW 持有成本 ÷ VR200（低–高）", "每元產出 ÷ VR200（假設／實測推算）"], rows),
+    "同層級、同延遲要求下的比例。假設值（Assumed）取自規格、供應商說法或相近晶片；實測推算用公開軟體在公開硬體上的吞吐量，逐層算到 1 GW，代表外部使用者目前拿得到的效率，不代表原廠自用。",
+    f"{SN}：IF_NonNV_Out_*、IF_NonNV_Hold_*；實測推算 data/tokenomics_extras_{DATE}.csv（Tokenomics perf_nonnv）。"))
 
-lead = [f"<b>物理面持續進步</b>：同樣 1 GW，VR200 的 token 產出是 H100 的 {fmt(mult, 1)} 倍，每 token 成本降 {pct(drop)}；最大的一跳已經發生在 H100→GB200，之後每代的倍數小得多。",
-        f"<b>錢的面勉強打平</b>：2025 年單年每上線 GW 營收是模型估計的全部算力持有成本（自有口徑，不含雲端業者加價）的 {fmt(pay25, 2)} 倍（區間 {fmt(pay_lo, 2)}–{fmt(pay_hi, 2)}）；若改用報導的實際算力支出當分母只有 {fmt(payspend, 2)} 倍，方向相反。把壽命期內的降價算進去（估計 L {fmt(Lf, 2)}，回本需要 {fmt(Lreq, 2)}），依模型估計整個壽命期略低於回本；但估計 L 的區間是 {fmt(T('L1_LTotalFleetVDisc_Lo'), 2)}–{fmt(T('L1_LTotalFleetVDisc_Hi'), 2)}，橫跨回本線，還不能下定論。理論產能只有 {pct(paidq / cap, 1)} 變成付費 token，利用率與免費占比是關鍵。",
-        f"<b>最該追蹤</b>：模型推算的新機營收遠高於實績（2026 年第二季，模型的付費 token 是需求面看到的 {fmt(ledger, 1)} 倍），之後每季要看實際每 GW 營收有沒有往模型靠近。"]
-tiles = [("VR200 蓋 1 GW", f"${fmt(capv, 0)}B", "", "資本支出合計"), ("VR200 養 1 GW", f"${fmt(hold, 1)}B", "／年", "經濟持有成本"),
-         ("2025 回本比", fmt(pay25, 2), "倍", "營收 ÷ 模型估計的算力持有成本"), ("理論產能變現比例", pct(paidq / cap, 1), "", "VR200，圖 3")]
-navs = [("c1", "圖1 產出"), ("c2", "圖2 單位成本"), ("c3", "圖3 漏斗"), ("c4", "圖4 回本"), ("c5", "圖5 層級"), ("t1", "表1 每GW成本"), ("t2", "表2 四道折扣"), ("t3", "表3 四層級"), ("t4", "表4 診斷"), ("t5", "表5 其他晶片")]
-foot = f"資料：Tokenomics {VER}（名稱快照擷取日 {D['source']['extractedAt']}）。本頁所有數字由程式自快照讀出或換算，未手寫。只呈現模型基準值與輸入區間，不含個股情境。"
+lead = [f"<b>技術進步是真的</b>：同樣 1 GW，VR200 的 token 產出是 H100 的 {fmt(mult, 1)} 倍（最保守也有 {fmt(mult_min, 1)} 倍），以中心估計看，成本也降得比牌價快。",
+        f"<b>2026 年收入蓋得過算力成本，2027 年不一定</b>：每 GW 營收 ÷ 每 GW 成本，OpenAI {fmt(o26['r'], 2)}→{fmt(o27['r'], 2)}、Anthropic {fmt(a26['r'], 2)}→{fmt(a27['r'], 2)}，因為新算力比營收先到。新買一座 VR200，壽命期大約只在打平附近。",
+        f"<b>最弱的一環</b>：2027 年的 GW 是依合約爬坡的假設；訓練與研發算力，模型只解釋得了實際支出的 {pct(rd / trn)}。最該追蹤的是每季營收有沒有跟上新增 GW。"]
+tiles = [("OpenAI 2026", fmt(o26["r"], 2), "倍", f"營收 ÷ 算力持有成本；2027 預估 {fmt(o27['r'], 2)}"), ("Anthropic 2026", fmt(a26["r"], 2), "倍", f"同一算法；2027 預估 {fmt(a27['r'], 2)}"),
+         ("VR200 養 1 GW", f"${fmt(hold, 1)}B", "／年", f"蓋 1 GW 約 ${fmt(capv, 0)}B"), ("VR200 壽命期收入", f"${fmt(l1, 1)}–{fmt(l2, 1)}B", "／GW／年", "依目前實收換算，計入降價")]
+navs = [("c1", "圖1 產出"), ("c2", "圖2 成本對價格"), ("c3", "圖3 漏斗"), ("c4", "圖4 主指標"), ("c5", "圖5 新機回本"), ("t1", "表1 每GW成本"), ("t2", "表2 兩家並列"), ("t3", "表3 四層級"), ("t4", "表4 沒對上的帳"), ("t5", "表5 其他晶片")]
+foot = f"資料：Tokenomics 文字資料庫（{DATE}，以 {VER} 為底、之後的改值都已納入）、{OA.file}、{AN.file}。本頁數字由程式讀出或換算。GW 指 IT 關鍵電力。本頁由 Anthropic 的 Claude 製作，Anthropic 是比較對象之一。"
 order = ["c1", "c2", "c3", "c4", "c5", "t1", "t2", "t3", "t4", "t5"]
 cards.sort(key=lambda s: order.index(s.split('id="')[1].split('"')[0]))
-out = page("Tokenomics｜一 GW 算力的產出、成本與營收", "第 0 層：物理與單位經濟。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。", lead, tiles, cards, foot, navs, meta_line(P, [("Tokenomics", D["source"]["file"])]))
+out = page("Tokenomics｜一 GW 算力的產出、成本與營收", "第 0 層：物理與單位經濟。要回答的問題：靠大量資本與舉債蓋的算力，模型商的收入撐不撐得住？", lead, tiles, cards, foot, navs,
+           meta_line(P, [("Tokenomics", f"{DATE}_Tokenomics文字資料庫_{VER}.xlsx"), ("OpenAI", OA.file), ("Anthropic", AN.file)]))
 open(sys.argv[1], "w").write(out)
 write_ledger(sys.argv[2])
 print("ok", len(LEDGER))
