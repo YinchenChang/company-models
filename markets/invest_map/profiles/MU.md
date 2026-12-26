@@ -81,6 +81,9 @@ asof: 2026-10-25
 - 口徑：13F 機構持股（資料日 2026/6/30；Yahoo Finance，% Out = 占流通在外股數）。Yahoo 摘要：內部人 0.24%、機構 80.08%、機構家數 5,052。對照 2025 proxy（受益所有權，約 2025 年 10 月）：The Vanguard Group 94,984,500 股（8.4%）、BlackRock 85,904,256 股（7.6%）、Capital World Investors 71,003,502 股（6.3%）。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-17｜FQ1 FY27 財報（截至 12-03）：營收 US$636.1 億（上季 US$542.3 億、去年同期 US$136.4 億）、GAAP 毛利率 86.7%、GAAP 稀釋 EPS US$41.19（Non-GAAP US$39.93）、調整後自由現金流 US$365.2 億；FQ2 指引營收 US$680 億 ± 15 億、毛利率約 87%、GAAP 稀釋 EPS US$43.15 ± 1.00；買回授權增加 US$360 億，季息每股 US$0.15｜營收與獲利實績、下一季指引與買回額度 [外部新聞：公司公告（SEC 8-K）]
+- 2026-12-17｜宣布在紐約州 Marcy 投資 US$250 億興建美國首座 HBM 先進封裝據點，預計 2031 年開始生產；向 Wolfspeed 租用部分無塵室設試產線（2028 年前），相關協議合計 US$6 億，含 US$2 億入股 Wolfspeed｜在先前宣布逾 US$2,500 億的美國投資之外，增加在地 HBM 封裝 [外部新聞：公司公告；Reuters]
+- 2026-12-16｜與 Apple 擴大合作，雙方宣布約 US$85 億直接財務承諾，用於採購維吉尼亞州 Manassas 廠以 1α 製程生產、供 Apple 自研 5G 數據機使用的 LPDDR5X，預計 2028 年投產並延續至 2030 年後；美光將投資逾 US$10 億擴充該廠｜長期行動記憶體採購承諾與維吉尼亞廠擴產 [外部新聞：公司公告（Apple Newsroom）]
 - 2026-09-30｜FQ4 營收 US$54.2B、FY2026 營收 US$133.2B；FQ1 FY27 營收指引 US$61.5B ± 1.5B｜指引代表 FY27 低點，模型 FY27 營收 A 情境 265.6B，平均每季約 66.4B [本專案：20261204_美光個股模型_v0.5.8.xlsx Q!I4、J4、Y!D4 ÷ 4，Derived]；[外部新聞：Micron 新聞稿]
 - 2026-09-30｜公司表示 CY2027 大部分 HBM 位元已簽約、價格年增顯著；CY2027–28 供給比 2026 更緊，「看不到供需恢復平衡的時點」｜支撐 2027 年 HBM 單價假設 [外部新聞：Micron 書面說明]
 - 2026-09-30｜宣布 2026-12-09 起提高股東回饋，長期回饋 100% 超額現金；將尋求擴大買回授權｜決定淨值轉成買回的速度 [外部新聞：Investing.com 法說逐字稿]
@@ -100,3 +103,7 @@ asof: 2026-10-25
 4. [Micron FQ4 2026 Prepared Remarks（Micron）](https://investors.micron.com/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf)（2026-09-30）
 5. [Earnings call transcript: Micron tops Q4 2026 estimates（Investing.com）](https://www.investing.com/news/transcripts/earnings-call-transcript-micron-tops-q4-2026-estimates-as-demand-stays-hot-93CH-4925992)（2026-09-30）
 6. [Micron 管理層（MarketScreener）](https://de.marketscreener.com/kurs/aktie/MICRON-TECHNOLOGY-INC-13639/unternehmen-management/)
+7. [Micron 8-K 附件 99.1：FQ1 FY27 財報](https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm)（2026-12-17）
+8. [Micron：紐約 Marcy 先進封裝據點](https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory)（2026-12-17）
+9. [Reuters（KELO 轉載）：Micron 紐約投資](https://kelo.com/2026/12/17/micron-deepens-us-chipmaking-push-with-25-billion-new-york-investment/)（2026-12-17）
+10. [Apple Newsroom：Micron and Apple expand partnership](https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/)（2026-12-16）

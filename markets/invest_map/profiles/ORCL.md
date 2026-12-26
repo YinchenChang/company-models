@@ -89,6 +89,8 @@ asof: 2026-10-27
 - 註：Bank of America 0.79%（23.95M）為第 11。Ellison 之外的個人（如 Safra Catz）依 proxy 另計，未取得。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-14｜FY27Q2 財報（截至 11-30）：營收 US$221 億（年增 38%）、雲端營收 US$143 億（年增 80%，其中 IaaS US$100 億、年增 146%）、GAAP EPS US$1.58（Non-GAAP US$2.04）、單季自由現金流 −US$244 億、RPO US$6,380 億（年增 US$1,150 億；單季與 Google、Meta 等新簽 US$420 億雲端基礎設施合約）；重申 FY27 資本支出 US$900–950 億（淨現金支出約 US$700 億），下半年自由現金流約 −US$50 億｜OCI 成長、RPO 實績與現金流路徑 [外部新聞：公司公告（SEC 8-K）]
+- 2026-12-14｜揭露 FY27Q2 已完成合計 US$200 億公開募資：以每股 US$116.00 發行 8,620 萬股普通股（約 US$100 億），另發行 US$100 億優先票據（senior notes）；公司稱 FY27–FY30 投資週期資金已全數到位（不含既有債務再融資）；宣布普通股季息每股 US$0.50｜股數與負債同步增加 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-09｜FT 報導 OpenAI 對投資人稱 9 月底年化營收接近 500 億美元，低於先前流傳的約 700 億｜市場質疑 Oracle 的 OpenAI 合約，股價走弱 [外部新聞：Benzinga（轉述 FT）]
 - 2026-09-24｜對新墨西哥 Project Jupiter（2.45 GW）發出不可抗力通知，天然氣管線延後｜交付時程風險 [本專案：oracle_facts_20261007.json event.jupiter.fm]
 - 2026-09-10｜FY27Q1 財報：營收 193.5 億美元（年增 29.6%）；全年營收指引至少 900 億、資本支出 900–950 億美元；新增 AI 合約逾 300 億美元 [本專案：oracle company.json latestQuarter；oracle_facts_20261007.json guide.fy27.rev、guide.fy27.capex、contracts.ai.fy27q1]
@@ -109,3 +111,5 @@ asof: 2026-10-27
 3. 本專案：microsoft/data/microsoft_facts_20261008.json、microsoft/data/peers_cloud_20261008.json、amazon/data/amazon_facts_20261008.json
 4. [Oracle 2026 委託書 DEF 14A（管理層名單）](https://www.sec.gov/Archives/edgar/data/0001341439/000119312526402816/orcl-20260925.htm)（2026-09-25）
 5. [Oracle Stock Drops Thursday: What's Happening?（Benzinga）](https://www.benzinga.com/trading-ideas/movers/26/10/62258380/oracle-stock-drops-thursday-whats-happening)（2026-10-09）
+6. [Oracle 8-K 附件 99.1：FY27Q2 財報與募資說明](https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm)（2026-12-14）
+7. [Oracle 8-K：股利](https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm)（2026-12-14）

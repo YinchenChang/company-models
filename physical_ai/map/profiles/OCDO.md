@@ -86,6 +86,7 @@ asof: 2026-11-17
 - 口徑：MarketScreener 彙總，資料日期未標，3 列股東名稱未顯示。另據報導董事 Jörn Rausing 持股約 10.4% [外部・未經本專案檢核：Retail Gazette，2026-06]，可能對應上表未具名列，本輪未核對。
 
 ## 近期重大事件
+- 2026-12-10｜與 Marks & Spencer 重設 Ocado Retail 合資協議與長期成長計畫，規劃於英格蘭北部 Merseyside 新建自動化履約中心（預計 2029 年啟用，滿載年銷售約 £7 億）；Ocado 正式放棄未決的或有對價索賠，已關閉的 Hatfield 中心剩餘費用於新中心啟用時終止｜結束或有對價爭議並新增英國履約中心；索賠與費用金額未揭露 [外部新聞：公司公告]
 - 2026-07-21｜公布丹麥線上雜貨商 nemlig 為新合作夥伴，於哥本哈根附近建 CFC，預計 2028 年轉入訂單量｜Kroger 收縮後的新增合約 [外部新聞：Retail Technology Innovation Hub]
 - 2026-07-16｜上半年財報：扣除 Kroger、Sobeys 終止款後營收約 6.84 億英鎊（+1%）、調整後 EBITDA 8,100 萬英鎊（−12%）；技術解決方案營收下滑；股價跌至 13 年低點｜國際 CFC 擴張不如預期 [外部新聞：ii.co.uk、Retail Gazette]
 - 2026-07-16｜Kroger 與 Sobeys 終止款淨額約 2.6 億英鎊入帳；公司仍預期下半年現金流轉正｜一次性收入撐住現金 [外部新聞：MarketBeat]
@@ -109,3 +110,4 @@ asof: 2026-11-17
 8. [AJ Bell：Ocado strikes agreement with Asda](https://www.ajbell.co.uk/news/articles/ocado-shares-surge-strikes-ecommerce-agreement-retailer-asda)（2026-05-29）
 9. [Retail Technology Innovation Hub：Ocado unveils nemlig](https://retailtechinnovationhub.com/home/2026/8/20/and-the-european-retailer-is-ocado-group-unveils-nemlig-as-the-partner-announced-back-in-july)（2026-08-20）
 10. [MarketScreener：Ocado shareholders](https://uk.marketscreener.com/quote/stock/OCADO-GROUP-PLC-6413974/company-shareholders/)（查閱 2026-11-17）
+11. [Ocado Group：與 M&S 重設合作](https://www.ocadogroup.com/newsroom/news/ocado-group-and-marks-spencer-reset-partnership-with-a-new-ocado-retail-agreement-and-roadmap-for-growth)（2026-12-10）

@@ -92,6 +92,7 @@ asof: 2026-11-24
 - 全體董事與執行官合計 3.7%；Brian Halligan 約 0.9%（466,552 股）[外部・未經本專案檢核：HubSpot 2026 年委託書，資料日期 2026-03-01]。
 
 ## 近期重大事件
+- 2026-12-16｜薪酬委員會核准授予執行長 Brian Halligan 310,000 股績效股票單位（PSU），2027-01-01 授予，說明性公允價值約 US$27.7M；四年內股價年複合成長率達 10%／15%／20%／25%／30% 時各有 62,000 股滿足績效條件，另須按季 6.25% 滿足時間條件。為什麼重要：新任執行長獎酬與長期股價直接連動，並帶來股權獎酬費用 [外部新聞：公司公告（SEC 8-K/A）]
 - 2026-11-12｜執行長由 Yamini Rangan 換回共同創辦人 Brian Halligan；財務長 Kate Bueker 將於 2027-02-11 退休，Adobe 的 Karen Burgess 接任。公司重申 2026 指引。為什麼重要：這是在 AI 逆風下的領導層重置，新方向（產品、定價、費用）尚未揭露 [外部新聞：HubSpot 8-K 新聞稿；CFO Dive]
 - 2026-11-04｜Q3 財報：營收 947.6 百萬美元；Q4 營收指引 945–947 低於 Q3，成長由約 17% 降到約 12%；客戶 311,704、NRR（淨營收留存率）約 101%。為什麼重要：公司說 Q2 的逆風在 Q3 更明顯 [本專案：software_ai/hubspot/data/research_hubspot.md (3)(4)(8)]
 - 2026-10-06｜公告重組：約 7% 員工（約 660 人），產品團隊改為按客戶成果編組，費用 65–75 百萬美元，多數在 Q4。為什麼重要：費用結構與組織同時調整，節省金額公司未量化 [外部新聞：CMSWire]
@@ -117,3 +118,4 @@ asof: 2026-11-24
 8. [CMSWire：HubSpot 與 OpenAI 擴大合作](https://www.cmswire.com/customer-experience/hubspot-openai-deepen-crmchatgpt-integration/)（2026-09-16）
 9. [Finviz：HubSpot 股價因全年指引保守而重挫](https://finviz.com/news/378771/hubspot-shares-plunge-as-cautious-revenue-outlook-overshadows-second-quarter-beat)（2026-08-06）
 10. [Simply Wall St：HubSpot 持股](https://simplywall.st/stocks/us/software/nyse-hubs/hubspot/ownership)（頁面約 2026-04）
+11. [HubSpot 8-K/A：執行長 PSU](https://www.sec.gov/Archives/edgar/data/1404655/000119312526500224/hubs-20261112.htm)（2026-12-17）
