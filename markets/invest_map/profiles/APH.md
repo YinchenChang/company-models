@@ -3,15 +3,15 @@ ticker: APH
 name: Amphenol
 name_full: Amphenol Corporation（安費諾）
 listing: NYSE｜APH
-hq: 美國康乃狄克州沃靈福德 [外部・未經本專案檢核；待核]
-founded: 1932 [外部・未經本專案檢核；待核]
+hq: 美國康乃狄克州沃靈福德 [外部・未經本專案檢核]
+founded: 1932 [外部・未經本專案檢核]
 employees: 本專案未建立
 fiscal_year_end: 12 月 31 日 [本專案：amphenol/README.md（曆年制）]
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
-全球主要的連接器與互連系統廠，AI 機櫃裡的銅背板、線纜匣、高速線、電源與光纖連接都有供貨；在 AI 算力地圖屬「網通」次產業，但 2026 年約六成八營收來自國防、航太、工業、汽車、行動裝置與通訊網路等非 AI 市場 [本專案：amphenol/README.md 命題 1；dist/20261221_Amphenol個股模型_v0.1.xlsx PL 頁]。
+全球主要的連接器與互連系統廠，AI 機櫃裡的銅背板、線纜匣、高速線、電源與光纖連接都有供貨；在 AI 算力地圖屬「網通」次產業，但 2026 年約六成八營收來自國防、航太、工業、汽車、行動裝置與通訊網路等非 AI 市場 [本專案：amphenol/README.md 命題 1；dist/20261225_Amphenol個股模型_v0.2.xlsx PL!D23、PL!D24、PL!D33]。
 
 ## 公司在做什麼
 - 連接器與互連系統：把電訊號、電源或光訊號從一塊板子、一條線接到另一處的零件與組件；用在資料中心、車子、飛機、工廠與手機 [本專案：amphenol/README.md 方法]。
@@ -38,12 +38,11 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 | 行動裝置 | 約 6% | FY2025 | 同上 |
 | 商用航太 | 約 5% | FY2025 | 同上 |
 
-- 公司第三季法說：IT datacom 占第三季營收約 48%，其中 AI 約四分之三 [本專案：amphenol/README.md 命題 2，Interested-party：公司法說]。
+- 公司第三季法說：IT datacom 占第三季營收約 48%，其中 AI 約四分之三 [本專案：markets/invest_map/data/inputs/judgement.csv；amphenol/README.md D6，Interested-party：公司法說]。
 - 模型 2026E AI 營收約 US$11.98B（占營收 32%；假設全年 AI 占 IT datacom 七成）[本專案：amphenol/README.md 方法、D6，Assumed]。
 - 調整後營業利益率約 29%（公司調整後口徑只排除併購費用與一次性稅務）[本專案：amphenol/README.md 命題 1]。
 
 ## 市場定位與產業位置
-- AI 算力地圖：「網通」次產業，公司重要性 1、市場位置 4（次產業內優先序 10 換算，同滬電、Qualcomm 新增時的做法）[本專案：markets/invest_map/data/inputs/judgement.csv，判斷]。
 - AI 機櫃銅互連（背板、線纜匣、高速線）是公司 AI 營收的主要來源之一；公司不揭露客戶與產品拆分 [本專案：amphenol/README.md 方法，Assumed]。
 - 模型校準：2026 年約占 AI 銅互連市場兩成（20.7%），份額是模型推論，公司不揭露 [本專案：amphenol/README.md 方法，Assumed]。
 - 份額風險：新平台供應商增加會稀釋份額，基準情境假設 2029 年份額降到 2026 年的 0.90 倍 [本專案：amphenol/README.md D5，Assumed]。
@@ -71,7 +70,7 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 - 替代技術：共同封裝光學（CPO）與近封裝光學（NPO）；網通模型已含 2029 年 scale-up 光學兩成，基準情境不再另外折減 [本專案：amphenol/data/inputs/in.csv cpo*，Assumed]。
 
 ## 主要客戶
-- 財報客戶集中度：本版未查（本專案模型未收錄）。
+- 財報客戶集中度：未找到（本專案模型未收錄）。
 
 | 客戶 | 關係 | 依據 | 標記 |
 |---|---|---|---|
@@ -103,11 +102,11 @@ FY2025 合併營收 US$23.09B；2026 前三季 US$26.61B [本專案：data/facts
 ## 需要觀察的事項
 - AI 銅互連份額｜新平台多家供應後的份額路徑（假設），公司沒有揭露份額 [本專案：amphenol/data/inputs/in.csv cush*，Assumed]｜NVIDIA 下一代機櫃（Rubin 世代）供應商名單。
 - scale-up 轉光時點｜轉光折減直接乘在銅營收上 [本專案：in.csv cpo*]｜CPO 良率與導入時程。
-- AI IT 資本支出 2028–2029｜Siliconomics v0.24 的 2029 年比 2028 年少，是模型 2029 年 AI 營收下滑的主因 [本專案：amphenol/README.md 命題 2]｜Siliconomics 下一版。
+- AI IT 資本支出 2028–2029｜Siliconomics v0.25 的 2029 年比 2028 年少 3%，是模型 2029 年 AI 營收下滑的主因 [本專案：amphenol/README.md 命題 2]｜Siliconomics 下一版。
 - 2027 年拉貨時點｜訂單延後交貨列為敏感度一案 [本專案：amphenol/README.md D5]｜2027 年第一季財報。
-- 非 AI 市場成長｜約六成八營收，決定 AI 放慢時營收撐不撐得住 [本專案：amphenol/README.md 命題 2]｜每季終端市場成長說法。
+- 非 AI 市場成長｜約六成八營收，決定 AI 放慢時營收撐不撐得住 [本專案：amphenol/README.md 命題 1]｜每季終端市場成長說法。
 
 ## 來源
 1. [Amphenol Reports Record Third Quarter 2026 Results（ariva.de 轉載新聞稿）](https://www.ariva.de/news/amphenol-reports-record-third-quarter-2026-results-and-12184992)（2026-10-28）
 2. [Simply Wall St：Amphenol ownership](https://simplywall.st/stocks/us/tech/nyse-aph/amphenol/ownership)（資料日 2026-11-30）
-3. 本專案：`amphenol/README.md`、`amphenol/data/inputs/in.csv`、`amphenol/data/facts_amphenol.csv`、`amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx`
+3. 本專案：`amphenol/README.md`、`amphenol/data/inputs/in.csv`、`amphenol/data/facts_amphenol.csv`、`amphenol/dist/20261225_Amphenol個股模型_v0.2.xlsx`

@@ -7,7 +7,7 @@ hq: 美國加州舊金山 [外部・未經本專案檢核：公司公開資料�
 founded: 2009 [外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證]
 employees: 5,156（FY2025 年底）[本專案：cloudflare/data/research_cloudflare.md (4)]
 fiscal_year_end: 12 月底
-asof: 2026-11-30
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -18,7 +18,7 @@ asof: 2026-11-30
 - 產品敘事分五塊：Application Services、Zero Trust／SASE（安全存取服務邊緣）、Network Services、Developer Platform（Workers 無伺服器運算、Workers AI、R2 儲存）、AI 代理流量管控（pay-per-crawl 等）；皆無分項營收 [本專案：data/research_cloudflare.md (2)]。
 - 官方只有一個應報導分部，營收拆分只有地區別；訂閱與用量營收的比例公司不揭露，模型以用量占比 8%–30%（基準 15%）作 Assumed [本專案：data/research_cloudflare.md (2)]。
 - 2025-12 收購 Replicate、2026 年收購 VoidZero（商譽 US$142.7M，Q3 2026 10-Q）[本專案：data/research_cloudflare.md (5)]。
-- AI 為什麼影響它：公司稱 2026 年 5 月起非人類流量超過人類流量，AI 代理請求每月數千億；但沒有 AI 營收、token 量或 pay-per-crawl 營收數字 [本專案：data/research_cloudflare.md (5)]。
+- AI 為什麼影響它：公司稱 2026 年 5 月起非人類流量超過人類流量，AI 代理請求每月數千億；公司沒有揭露 token 量或 pay-per-crawl 營收；已簽下的 AI 合約是 2026-12-14 宣布的 7 年期逾 86 億美元協議，尚未開始大量認列 [本專案：data/research_cloudflare.md (5)] [外部 5]。
 
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
@@ -34,11 +34,11 @@ asof: 2026-11-30
 - 股票薪酬（含雇主稅）占營收：FY2025 22.6%、2026 前九個月 20.9% [本專案：data/research_cloudflare.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 77（資安次產業，與 Fortinet、Okta、Zscaler 並列）[本專案：map/dist/data.json 資安次產業 companies]。
+- 在本圖歸在「資安」次產業 [本專案：產業地位資料]。
 - 大客戶（年化營收逾 US$100K）5,006 家（+25%），淨留存率 122%；RPO US$2,876.8M [本專案：data/research_cloudflare.md (4)]。
 - 付費客戶數 332,466（2025），2026 年起公司停止揭露 [本專案：data/research_cloudflare.md (4)]。
 - 開發者人數 7.4 百萬（Q2，二手轉述）；Developer ARR 2025 年增 137%（公司 Investor Day）[本專案：data/research_cloudflare.md (4)]。
-- 估值位置：2026-12-23 收盤 P/S 51.8 倍，為六家同業中位 17.5 倍的 3.0 倍（Zscaler 已宣布被收購，不計入）；模型採用的相對倍數 2.22，歷史中位 1.82 [本專案：cloudflare 模型 v0.5 Val 頁]。
+- 估值位置：2026-12-24 收盤 P/S 52.0 倍，為六家同業中位 17.7 倍的 2.9 倍（Zscaler 已宣布被收購，不計入）；模型採用的相對倍數 2.22（歷史 PS 讀數 1.82、PSG 讀數 2.70 的幾何平均）[本專案：20261224_Cloudflare個股模型_v0.5.xlsx README!A15、Val!B57、B58、B63]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -55,12 +55,12 @@ asof: 2026-11-30
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Zscaler、CrowdStrike、Palo Alto Networks、Fortinet、Okta | 零信任、SASE、網路與身分安全 | CrowdStrike、Palo Alto、Fortinet、Zscaler 已有個股模型；P/S 見 cloudflare 模型 v0.5 Val 頁 | [本專案：data/research_cloudflare.md (10)] |
-| Datadog、SentinelOne | 開發者與資料／安全平台（同業估值組） | 本專案未建立（P/S 13.99、6.90 倍） | [本專案：data/research_cloudflare.md (10)] |
+| Zscaler、CrowdStrike、Palo Alto Networks、Fortinet、Okta | 零信任、SASE、網路與身分安全 | CrowdStrike、Palo Alto、Fortinet、Zscaler 已有個股模型；P/S 見 20261224_Cloudflare個股模型_v0.5.xlsx Val 頁 | [本專案：data/research_cloudflare.md (10)] |
+| Datadog、SentinelOne | 開發者與資料／安全平台（同業估值組） | 本專案未建立（P/S 16.61、10.42 倍） | [本專案：20261224_Cloudflare個股模型_v0.5.xlsx Val!B55、B56] |
 | 超大規模雲端與模型商 | 內建基礎安全與流量管控；開發者平台 | 本專案未建立 | [本專案：data/research_cloudflare.md (8)] |
 
 - 空方論點：模型商與超大規模雲端可能內建基礎安全與流量管控，無量測，屬推論 [本專案：data/research_cloudflare.md (8)]。
-- P/S 為估值參考欄位，不代表市占；多家同業價格日逾期 [本專案：data/research_cloudflare.md (10)]。
+- P/S 為估值參考欄位，不代表市占；模型同業價格日皆為 2026-12-24 [本專案：20261224_Cloudflare個股模型_v0.5.xlsx README!A32]。
 
 ## 主要客戶
 - 財報揭露的客戶集中度：本專案研究包未記錄單一客戶占比；通路夥伴約占營收 31% 為二手轉述（SaaStr 引逐字稿），未經公司申報文件核對 [本專案：data/research_cloudflare.md (9)]。
@@ -85,9 +85,9 @@ asof: 2026-11-30
 - 2026-05-07｜公告約 20% 人力重組（費用上限 US$165M），Q2 認列 US$150.7M [本專案：data/research_cloudflare.md (6)(11)]
 
 ## 需要觀察的事項
-- AI 變現證據｜無 AI 營收、pay-per-crawl 或付費代理流量數字，只有流量與開發者敘事 [本專案：data/research_cloudflare.md (5)(8)]｜公司揭露任一量化數字時
+- AI 變現證據｜已有一筆 7 年期逾 86 億美元的 AI 公司合約（2026-12-14 宣布，預計 2027 年第二季底交付約 45%）；AI 相關營收、pay-per-crawl 與付費代理流量仍沒有數字 [本專案：data/research_cloudflare.md (5)(8)] [外部 5]｜合約按期交付並認列營收，或公司揭露任一量化數字時
 - 毛利率與資本支出｜non-GAAP 毛利率 72.8%（上年同期 76.2%），資本支出占營收 14%–15% [本專案：data/research_cloudflare.md (6)(8)]｜2026 Q4 財報（約 2027-02）
-- 估值倍數｜P/S 38.9 倍對同業中位 13.0 倍，估值對成長與利益率預期敏感 [本專案：data/research_cloudflare.md (10)]｜2026 Q4 財報
+- 估值倍數｜P/S 52.0 倍對同業中位 17.7 倍，估值對成長與利益率預期敏感 [本專案：20261224_Cloudflare個股模型_v0.5.xlsx Val!B57、B63]｜2026 Q4 財報
 - 重組後利益率｜Q3 non-GAAP 營業利益率 17.5%，是重組後唯一完整一季 [本專案：data/research_cloudflare.md (6)(9)]｜2026 Q4 財報
 - 淨留存率與大客戶數｜122% 與 5,006 家是定價與擴張的間接證據 [本專案：data/research_cloudflare.md (4)]｜2026 Q4 財報
 - FY2027 指引｜公司通常於下一季財報給，目前未找到 [本專案：data/research_cloudflare.md (7)]｜2026 Q4 財報
