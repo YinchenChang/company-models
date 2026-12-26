@@ -32,7 +32,7 @@ import p7  # noqa: E402
 import p8  # noqa: E402
 import p9  # noqa: E402
 
-VERSION = "v0.6.8"
+VERSION = "v0.6.9"
 KIND_LABEL = {"SRC": "SRC_OAI", "INP": "Inputs", "FORMULA": "公式（後續工作包）", "DUP": "重複併入", "SKIP": "不遷入", "TK": "不遷入；改取 TK_Link"}
 SRC_COLS = ["SRC_ID", "指標", "數值", "低", "高", "單位", "口徑", "適用對象", "日期", "出處（v0.5 原文）", "來源等級", "立場", "立場說明",
             "一手／二手", "狀態", "取代者", "v0.5 標記", "查核狀態（v0.5 chk）", "v0.5 路徑", "模型使用位置", "備註",
@@ -626,6 +626,8 @@ def sheet_readme(wb, snap, date, summary, tkdate=None):
         ("SRC_OAI", f"{summary['src']} 列；v0.5『已取得的原始訊息』逐筆遷入（Interested-party／Verified）。"),
         ("TK_Link", f"單一快照（v0.6.2 起；TK_PxQ 併入，TKQ_ 前綴退役）：Tokenomics {snap['version']}（{snap['file']}），master 提交 {snap['sha'][:7]}，讀取日 {tkdate or date}；{summary['tk_ok']} 個名稱有值、{summary['tk_pending']} 個待 Tokenomics 提供。"),
         ("PxQ", "v0.6.4（v0.6.3 起）P×Q 與回本比值：實際 m×L ÷ 所需 m×L（＝營收 ÷ 算力成本）；11 欄＝2025 指數／線性 + 2026 三口徑（Q2 年化營收÷Q2 季平均 GW；FY2026 營收÷全年平均 GW；9 月底 run-rate÷年底 GW）× 低／基準／高；頂部主輸出（比值、倍數、持平門檻）、中間量、敏感度 4.1–4.7、外部支出對照、證據對帳（6B）、Fairwater 六情境（J7）、GW 路線 token 帳（具名範圍 PXQ_*）；v0.6.4 新增第 8.4 節 D2 推導式（Codex 份額 × ChatGPT token 量；候選因子，不進基準 token 帳）與第九節 Microsoft 10-Q 對照。"),
+        ("v0.6.9 變動", "牌價年變動率（2027 起）三個層級由 −30%／−40%／−40%（Assumed，無依據）改為 −9%（−20%～+5%；Derived）：Tokenomics 對 OpenAI、Anthropic、Google 三家中階牌價 2024-05 至 2026-10 的合併估計；"
+                       "OpenAI 自己的估計是 −4.4%，差 4.6 個百分點。營收與自由現金流不變，因為價格彈性合計假設為 −1（降價剛好被用量抵銷）；只有 token 量、推論占用的 GW 與推論／研發算力的拆分改變。SRC_OAI 新增 2 列（只登錄）"),
         ("v0.6.8 變動", f"TK_Link 來源由 Tokenomics v21.7 活頁簿（master 8309fdb）改為文字資料庫名稱快照（{snap['file']}，Tokenomics 提交 {snap['sha'][:7]}；版本字串 {snap['version']}）。只換 TK_Link 的值與其連動的公式結果；SRC_OAI、Inputs、公式邏輯不變。逐名變動與輸出變動見 docs/reports/20261213_v0.6.8.md。"),
         ("v0.6.7 變動", "登錄 2026 Q3 實績（營收 10、企業／消費各半）與 11 月底年化營收、11 月營收落後內部目標等報導（SRC_OAI 新增 12 列；Inputs 新增 1 列：12 月月增假設）；Revenue 新增第九節 R53–R61（FY2026 實績推估與模型對照；只對照、不回饋基準）；Checks 新增 2 列。既有計算頁數值與 v0.6.6 逐格相同；TK_Link 當時為 Tokenomics v21.7 快照。"),
         ("v0.6.6 變動", "Wattonomics 改讀 v0.3.5（Coord 頁隨 wattonomics/data/CURRENT_SNAPSHOT）：Coord B 節營業現金流對照改為本模型 Funding F06 vs Wattonomics gocf_oai（v0.3.5 起不再加回自有資本支出），差 0；追溯列 Gap 列位更新。其餘工作表數值與 v0.6.5 逐格相同。"),

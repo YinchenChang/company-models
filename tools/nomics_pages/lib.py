@@ -7,7 +7,7 @@ GRAY = "#9aa0a6"
 LEDGER = []
 
 # 各頁「本頁最後更新」日期：頁上的數字或文字有任何改動，就把該頁改成當天日期（check.py 檢查它不早於所讀模型的日期）。
-UPDATED = {"Tokenomics": "2026-12-22", "Wattonomics": "2026-12-22", "Siliconomics": "2026-12-22",
+UPDATED = {"Tokenomics": "2026-12-26", "Wattonomics": "2026-12-22", "Siliconomics": "2026-12-22",
            "Adoptonomics": "2026-12-26", "Robonomics": "2026-12-26"}
 
 
@@ -253,8 +253,8 @@ def bar_chart(xlabels, series, unit, stacked=False, line=None, labels=True, spli
     return "\n".join(o)
 
 
-def hbar_chart(items, unit, color=None, ref=None, colors=None, lohi=None):
-    """橫條圖。items: [(名稱, 值)]；ref: (值, 文字) 垂直參考線；lohi: [(低, 高)] 區間鬚。"""
+def hbar_chart(items, unit, color=None, ref=None, colors=None, lohi=None, clear_ref=False):
+    """橫條圖。items: [(名稱, 值)]；ref: (值, 文字) 垂直參考線；lohi: [(低, 高)] 區間鬚；clear_ref: 數字避開參考線。"""
     n = len(items)
     rowh = 30
     h = MT + n * rowh + 44
@@ -282,6 +282,8 @@ def hbar_chart(items, unit, color=None, ref=None, colors=None, lohi=None):
             a, b = xmap(lohi[i][0]), xmap(lohi[i][1])
             o.append(f'<line x1="{a:.1f}" x2="{b:.1f}" y1="{y + 10}" y2="{y + 10}" stroke="#191919" stroke-width="1.5"/><line x1="{a:.1f}" x2="{a:.1f}" y1="{y + 5}" y2="{y + 15}" stroke="#191919" stroke-width="1.5"/><line x1="{b:.1f}" x2="{b:.1f}" y1="{y + 5}" y2="{y + 15}" stroke="#191919" stroke-width="1.5"/>')
             tx = max(tx, b + 6)
+        if clear_ref and ref and v >= 0 and tx - 2 < xmap(ref[0]) < tx + 34:
+            tx = xmap(ref[0]) + 5
         if v >= 0:
             o.append(f'<text x="{tx:.1f}" y="{y + 14}" class="val">{fmt(v)}</text>')
         else:

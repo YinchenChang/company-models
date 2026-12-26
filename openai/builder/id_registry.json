@@ -150,7 +150,9 @@
 "消費端營收月增率：2026-11 對 2026-10": "SRC_OAI_157",
 "企業產品（business product）營收落後內部季度目標的比例": "SRC_OAI_158",
 "廣告營收低於季度目標的比例：2026-11": "SRC_OAI_159",
-"三家客戶（GitHub、Jane Street、OpenRouter）在 GPT-6.2 Astra 的支出，較前代同期": "SRC_OAI_160"
+"三家客戶（GitHub、Jane Street、OpenRouter）在 GPT-6.2 Astra 的支出，較前代同期": "SRC_OAI_160",
+"營收：2025 上半年": "SRC_OAI_161",
+"API 每分鐘處理 token：2026-03": "SRC_OAI_162"
 },
 "INP": {
 "基準年|—|tokenRevenue.meta.baseYear": "INP_001",

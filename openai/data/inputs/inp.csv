@@ -19,9 +19,9 @@ INP_017,FY 平均牌價（輸入）：low 層,'2025,$/M tokens,0.2,0.1,0.4,Analo
 INP_018,FY 平均牌價（輸出）：top 層,'2025,$/M tokens,14.0,8.0,20.0,Analogy,—,tokenRevenue/api/listPriceFYAvg/out/top,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
 INP_019,FY 平均牌價（輸出）：mid 層,'2025,$/M tokens,8.0,5.0,10.0,Analogy,—,tokenRevenue/api/listPriceFYAvg/out/mid,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
 INP_020,FY 平均牌價（輸出）：low 層,'2025,$/M tokens,1.0,0.5,2.0,Analogy,—,tokenRevenue/api/listPriceFYAvg/out/low,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
-INP_021,牌價年變動率：top 層,—,比例/年,-0.3,-0.45,-0.15,Assumed,D11,tokenRevenue/api/listPriceAnnualChange/top,2027 起每年；情境軸之一,v0.6 沿用
-INP_022,牌價年變動率：mid 層,—,比例/年,-0.4,-0.6,-0.2,Assumed,D11,tokenRevenue/api/listPriceAnnualChange/mid,2027 起每年；情境軸之一,v0.6 沿用
-INP_023,牌價年變動率：low 層,—,比例/年,-0.4,-0.6,-0.2,Assumed,D11,tokenRevenue/api/listPriceAnnualChange/low,2027 起每年；情境軸之一,v0.6 沿用
+INP_021,牌價年變動率：top 層,—,比例/年,-0.09,-0.2,0.05,Derived,D11,tokenRevenue/api/listPriceAnnualChange/top,2027 起每年；情境軸之一｜v0.6.9：原 -0.3（-0.45～-0.15；Assumed）；改為三家中階牌價合併估計（Tokenomics ci_r226，2024-05 至 2026-10）；OpenAI 自己的估計 −4.4%；起算月份不同會由負轉正，把握低,v0.6.9 改值
+INP_022,牌價年變動率：mid 層,—,比例/年,-0.09,-0.2,0.05,Derived,D11,tokenRevenue/api/listPriceAnnualChange/mid,2027 起每年；情境軸之一｜v0.6.9：原 -0.4（-0.6～-0.2；Assumed）；改為三家中階牌價合併估計（Tokenomics ci_r226，2024-05 至 2026-10）；OpenAI 自己的估計 −4.4%；起算月份不同會由負轉正，把握低,v0.6.9 改值
+INP_023,牌價年變動率：low 層,—,比例/年,-0.09,-0.2,0.05,Derived,D11,tokenRevenue/api/listPriceAnnualChange/low,2027 起每年；情境軸之一｜v0.6.9：原 -0.4（-0.6～-0.2；Assumed）；改為三家中階牌價合併估計（Tokenomics ci_r226，2024-05 至 2026-10）；OpenAI 自己的估計 −4.4%；起算月份不同會由負轉正，把握低,v0.6.9 改值
 INP_024,API token 層級占比：top 層,陣列[0],比例,0.4,0.25,0.5,Assumed,—,tokenRevenue/api/tokenMix/top,v0.5 陣列兩位（年份對應待 P2 確認：占比 top 0.40→0.15 判斷為 2025→2026）,v0.6 沿用
 INP_025,API token 層級占比：top 層,陣列[1],比例,0.15,0.08,0.25,Assumed,—,tokenRevenue/api/tokenMix/top,v0.5 陣列兩位（年份對應待 P2 確認：占比 top 0.40→0.15 判斷為 2025→2026）,v0.6 沿用
 INP_026,API token 層級占比：mid 層,陣列[0],比例,0.4,0.3,0.5,Assumed,—,tokenRevenue/api/tokenMix/mid,v0.5 陣列兩位（年份對應待 P2 確認：占比 top 0.40→0.15 判斷為 2025→2026）,v0.6 沿用
@@ -46,7 +46,7 @@ INP_044,每任務 token 成長率（不含價格）,'2029,比例/年,0.1,',',Ass
 INP_045,每任務 token 成長率（不含價格）,'2030,比例/年,0.08,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,',v0.6 沿用
 INP_046,每任務 token 成長率（不含價格）：低情境倍數,—,倍,0.5,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,區間＝基準 × 倍數,v0.6 沿用
 INP_047,每任務 token 成長率（不含價格）：高情境倍數,—,倍,1.5,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,區間＝基準 × 倍數,v0.6 沿用
-INP_048,價格彈性：任務數,—,彈性,-0.7,-1.05,-0.35,Assumed,D11,tokenRevenue/api/elasticity/tasks,無法由公開資料分離（價格與能力同時變動）,v0.6 沿用
+INP_048,價格彈性：任務數,—,彈性,-0.7,-1.05,-0.35,Assumed,D11,tokenRevenue/api/elasticity/tasks,無法由公開資料分離（價格與能力同時變動）｜v0.6.9 對照：任務數與每任務 token 合計 −1＝降價剛好被用量抵銷；外部估計短期 −1.11（標準誤 0.22；Demirer 等，NBER w34608，OpenRouter 開源模型換供應商），該文指整體市場彈性明顯較小,v0.6 沿用
 INP_049,價格彈性：每任務 token,—,彈性,-0.3,-0.45,-0.15,Assumed,D11,tokenRevenue/api/elasticity/tokensPerTask,',v0.6 沿用
 INP_050,價格基準（開關）,—,文字（tierRole）,tierRole,',',Decision,N3a,tokenRevenue/api/priceBasis,新旗艦上市視為該層價格上升，不另立層級（Decision 標記 → Inputs 開關；補充 1 第 3 點）,v0.6 沿用
 INP_051,方案對應 API 層級：free,free,文字,low,',',Assumed,—,tokenRevenue/subscription/apiEquivalentTier,2026-09 各方案預設模型（定價頁說明）,v0.6 沿用
@@ -128,21 +128,21 @@ INP_136,其他營收（授權、一次性交易）,—,$B,0,',',Assumed,—,toke
 INP_137,情境 low：價格彈性：任務數,—,彈性,-0.35,',',Decision,D11,tokenRevenue/scenarios/low/elasticity.tasks,情境軸（D11）,v0.6 沿用
 INP_138,情境 low：價格彈性：每任務 token,—,彈性,-0.15,',',Decision,D11,tokenRevenue/scenarios/low/elasticity.tokensPerTask,情境軸（D11）,v0.6 沿用
 INP_139,情境 low：每任務 token 年增率,—,比例/年,0.25,',',Decision,D11,tokenRevenue/scenarios/low/tokensPerTaskGrowth,情境軸（D11）,v0.6 沿用
-INP_140,情境 low：牌價年變動率 top 層,—,比例/年,-0.45,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/top,情境軸（D11）,v0.6 沿用
-INP_141,情境 low：牌價年變動率 mid 層,—,比例/年,-0.6,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/mid,情境軸（D11）,v0.6 沿用
-INP_142,情境 low：牌價年變動率 low 層,—,比例/年,-0.6,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/low,情境軸（D11）,v0.6 沿用
+INP_140,情境 low：牌價年變動率 top 層,—,比例/年,-0.2,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/top,情境軸（D11）｜v0.6.9：原 -0.45,v0.6.9 改值
+INP_141,情境 low：牌價年變動率 mid 層,—,比例/年,-0.2,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/mid,情境軸（D11）｜v0.6.9：原 -0.6,v0.6.9 改值
+INP_142,情境 low：牌價年變動率 low 層,—,比例/年,-0.2,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/low,情境軸（D11）｜v0.6.9：原 -0.6,v0.6.9 改值
 INP_143,情境 base：價格彈性：任務數,—,彈性,-0.7,',',Decision,D11,tokenRevenue/scenarios/base/elasticity.tasks,情境軸（D11）,v0.6 沿用
 INP_144,情境 base：價格彈性：每任務 token,—,彈性,-0.3,',',Decision,D11,tokenRevenue/scenarios/base/elasticity.tokensPerTask,情境軸（D11）,v0.6 沿用
 INP_145,情境 base：每任務 token 年增率,—,比例/年,0.15,',',Decision,D11,tokenRevenue/scenarios/base/tokensPerTaskGrowth,情境軸（D11）,v0.6 沿用
-INP_146,情境 base：牌價年變動率 top 層,—,比例/年,-0.3,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/top,情境軸（D11）,v0.6 沿用
-INP_147,情境 base：牌價年變動率 mid 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/mid,情境軸（D11）,v0.6 沿用
-INP_148,情境 base：牌價年變動率 low 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/low,情境軸（D11）,v0.6 沿用
+INP_146,情境 base：牌價年變動率 top 層,—,比例/年,-0.09,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/top,情境軸（D11）｜v0.6.9：原 -0.3,v0.6.9 改值
+INP_147,情境 base：牌價年變動率 mid 層,—,比例/年,-0.09,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/mid,情境軸（D11）｜v0.6.9：原 -0.4,v0.6.9 改值
+INP_148,情境 base：牌價年變動率 low 層,—,比例/年,-0.09,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/low,情境軸（D11）｜v0.6.9：原 -0.4,v0.6.9 改值
 INP_149,情境 high：價格彈性：任務數,—,彈性,-1.05,',',Decision,D11,tokenRevenue/scenarios/high/elasticity.tasks,情境軸（D11）,v0.6 沿用
 INP_150,情境 high：價格彈性：每任務 token,—,彈性,-0.45,',',Decision,D11,tokenRevenue/scenarios/high/elasticity.tokensPerTask,情境軸（D11）,v0.6 沿用
 INP_151,情境 high：每任務 token 年增率,—,比例/年,0.1,',',Decision,D11,tokenRevenue/scenarios/high/tokensPerTaskGrowth,情境軸（D11）,v0.6 沿用
-INP_152,情境 high：牌價年變動率 top 層,—,比例/年,-0.3,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/top,情境軸（D11）,v0.6 沿用
-INP_153,情境 high：牌價年變動率 mid 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/mid,情境軸（D11）,v0.6 沿用
-INP_154,情境 high：牌價年變動率 low 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/low,情境軸（D11）,v0.6 沿用
+INP_152,情境 high：牌價年變動率 top 層,—,比例/年,-0.09,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/top,情境軸（D11）｜v0.6.9：原 -0.3,v0.6.9 改值
+INP_153,情境 high：牌價年變動率 mid 層,—,比例/年,-0.09,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/mid,情境軸（D11）｜v0.6.9：原 -0.4,v0.6.9 改值
+INP_154,情境 high：牌價年變動率 low 層,—,比例/年,-0.09,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/low,情境軸（D11）｜v0.6.9：原 -0.4,v0.6.9 改值
 INP_155,方案模型組合：free,luna 占比,比例,0.9,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
 INP_156,方案模型組合：free,sol 占比,比例,0.1,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
 INP_157,方案模型組合：free,astra 占比,比例,0.0,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
