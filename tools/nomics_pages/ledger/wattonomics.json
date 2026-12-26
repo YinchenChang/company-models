@@ -3,92 +3,148 @@
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：由資本支出推得的年新增合計（base）",
-  "value": 4.8167,
-  "source": "oracle_gap_v0.5.1.csv：capex／base"
+  "value": 5.2698,
+  "source": "oracle_gap_v0.5.2.csv：capex／base"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：由資本支出推得的年新增合計（low）",
+  "value": 4.8012,
+  "source": "oracle_gap_v0.5.2.csv：capex／low"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：由資本支出推得的年新增合計（high）",
+  "value": 5.7476,
+  "source": "oracle_gap_v0.5.2.csv：capex／high"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：租來的廠房成本不由 Oracle 付（base）",
-  "value": 0.4406,
-  "source": "oracle_gap_v0.5.1.csv：facility／base"
+  "value": 0.4992,
+  "source": "oracle_gap_v0.5.2.csv：facility／base"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：Oracle 自己的機種組合較便宜（base）",
-  "value": 0.2832,
-  "source": "oracle_gap_v0.5.1.csv：mix／base"
+  "value": 0.3082,
+  "source": "oracle_gap_v0.5.2.csv：mix／base"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：Oracle 自己的機種組合較便宜（low）",
-  "value": 0.1226,
-  "source": "oracle_gap_v0.5.1.csv：mix／low"
+  "value": 0.1476,
+  "source": "oracle_gap_v0.5.2.csv：mix／low"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：Oracle 自己的機種組合較便宜（high）",
-  "value": 0.4988,
-  "source": "oracle_gap_v0.5.1.csv：mix／high"
+  "value": 0.5238,
+  "source": "oracle_gap_v0.5.2.csv：mix／high"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
-  "label": "Oracle 差額拆解：FY2028 客戶自備硬體（base）",
-  "value": 0.6374,
-  "source": "oracle_gap_v0.5.1.csv：byo／base"
+  "label": "Oracle 差額拆解：FY27 下半年與 FY2028 的客戶自備硬體（base）",
+  "value": 0.9055,
+  "source": "oracle_gap_v0.5.2.csv：byo／base"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
-  "label": "Oracle 差額拆解：FY2028 設備預付款可能沒有入帳（上限）（base）",
-  "value": 1.0251,
-  "source": "oracle_gap_v0.5.1.csv：prepay／base"
+  "label": "Oracle 差額拆解：FY27 下半年與 FY2028 的客戶自備硬體（low）",
+  "value": 0.0,
+  "source": "oracle_gap_v0.5.2.csv：byo／low"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：FY27 下半年與 FY2028 的客戶自備硬體（high）",
+  "value": 1.1482,
+  "source": "oracle_gap_v0.5.2.csv：byo／high"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：其餘（主要是付款到上線的時點）（base）",
-  "value": 0.2031,
-  "source": "oracle_gap_v0.5.1.csv：timing／base"
+  "value": 0.4234,
+  "source": "oracle_gap_v0.5.2.csv：timing／base"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：其餘（主要是付款到上線的時點）（low）",
-  "value": -0.129,
-  "source": "oracle_gap_v0.5.1.csv：timing／low"
+  "value": 0.1756,
+  "source": "oracle_gap_v0.5.2.csv：timing／low"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：其餘（主要是付款到上線的時點）（high）",
-  "value": 0.3989,
-  "source": "oracle_gap_v0.5.1.csv：timing／high"
+  "value": 0.623,
+  "source": "oracle_gap_v0.5.2.csv：timing／high"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：個股模型容量路徑的年新增合計（base）",
   "value": 7.4062,
-  "source": "oracle_gap_v0.5.1.csv：own／base"
+  "source": "oracle_gap_v0.5.2.csv：own／base"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
-  "label": "Oracle 差額拆解：FY2028 客戶自備硬體（十億美元）（base）",
-  "value": 24.7692,
-  "source": "oracle_gap_v0.5.1.csv：byo_usd／base"
+  "label": "Oracle 差額拆解：客戶自備硬體（十億美元）（base）",
+  "value": 35.4893,
+  "source": "oracle_gap_v0.5.2.csv：byo_usd／base"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
-  "label": "Oracle 差額拆解：FY2028 設備預付款（十億美元）（base）",
-  "value": 33.0472,
-  "source": "oracle_gap_v0.5.1.csv：prepay_usd／base"
+  "label": "Oracle 差額拆解：客戶自備硬體（十億美元）（low）",
+  "value": 0.0,
+  "source": "oracle_gap_v0.5.2.csv：byo_usd／low"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：客戶自備硬體（十億美元）（high）",
+  "value": 45.0,
+  "source": "oracle_gap_v0.5.2.csv：byo_usd／high"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：公司說的客戶自備硬體總額（十億美元）（base）",
+  "value": 45.0,
+  "source": "oracle_gap_v0.5.2.csv：byo_total／base"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：Oracle 個股模型補上的 FY2028 設備款（十億美元）（base）",
+  "value": 23.3584,
+  "source": "oracle_gap_v0.5.2.csv：fix_usd／base"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：Oracle 個股模型補上的 FY2028 設備款（十億美元）（low）",
+  "value": -0.8018,
+  "source": "oracle_gap_v0.5.2.csv：fix_usd／low"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：Oracle 個股模型補上的 FY2028 設備款（十億美元）（high）",
+  "value": 47.9942,
+  "source": "oracle_gap_v0.5.2.csv：fix_usd／high"
  },
  {
   "page": "Wattonomics",
@@ -291,28 +347,28 @@
   "fig": "圖1",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_YE 2028",
   "value": 115.098862,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_YE／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_YE／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_YE 2030",
   "value": 175.35223,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_YE 2028",
   "value": 95.768509,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_YE／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_YE／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "圖1",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_YE 2030",
   "value": 140.271567,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
@@ -697,7 +753,7 @@
   "fig": "圖2",
   "label": "2029 年新增GW：再加四大雲端資本支出高 10%",
   "value": 30.441330833333343,
-  "source": "gw_sensitivity_v0.5.1.csv：up_nopol／2029 ＋ Oracle 維持 2028 年步調的差額"
+  "source": "gw_sensitivity_v0.5.2.csv：up_nopol／2029 ＋ Oracle 維持 2028 年步調的差額"
  },
  {
   "page": "Wattonomics",
@@ -724,14 +780,14 @@
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "11家AI資料中心資本支出 2027",
-  "value": 1067.21004885549,
+  "value": 1080.83577985549,
   "source": "WIF_Gap_NeedOwn_A_D0_2027"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "11家AI資料中心資本支出 2028",
-  "value": 1069.959052,
+  "value": 1079.691717,
   "source": "WIF_Gap_NeedOwn_A_D0_2028"
  },
  {
@@ -773,14 +829,14 @@
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "11家非AI資本支出 2027",
-  "value": 206.005135083333,
+  "value": 206.0051345,
   "source": "WIF_Gap_NonAI_2027"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "11家非AI資本支出 2028",
-  "value": 239.859661583333,
+  "value": 239.859661166667,
   "source": "WIF_Gap_NonAI_2028"
  },
  {
@@ -822,14 +878,14 @@
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "需要合計 2027",
-  "value": 1273.21518393882,
+  "value": 1286.84091435549,
   "source": "WIF_Gap_Need_A_D0_2027"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "需要合計 2028",
-  "value": 1309.81871358333,
+  "value": 1319.55137816667,
   "source": "WIF_Gap_Need_A_D0_2028"
  },
  {
@@ -871,28 +927,28 @@
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "營業現金流 2027",
-  "value": 927.979006805478,
+  "value": 931.493309555478,
   "source": "WIF_Gap_OCF_2027"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "營業現金流 2028",
-  "value": 1140.14240919447,
+  "value": 1142.07861261114,
   "source": "WIF_Gap_OCF_2028"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "營業現金流 2029",
-  "value": 1389.64590775651,
+  "value": 1388.55282692318,
   "source": "WIF_Gap_OCF_2029"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "營業現金流 2030",
-  "value": 1588.94816242909,
+  "value": 1587.75811617909,
   "source": "WIF_Gap_OCF_2030"
  },
  {
@@ -913,35 +969,35 @@
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "當年尚需新融資 2026",
-  "value": 190.682697183469,
+  "value": 189.973973060508,
   "source": "WIF_Gap_Short_A_D0_2026"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "當年尚需新融資 2027",
-  "value": 343.726371484423,
+  "value": 353.525568839896,
   "source": "WIF_Gap_Short_A_D0_2027"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "當年尚需新融資 2028",
-  "value": 168.60169506685,
+  "value": 176.367523865824,
   "source": "WIF_Gap_Short_A_D0_2028"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "當年尚需新融資 2029",
-  "value": -173.408318121644,
+  "value": -172.32424680822,
   "source": "WIF_Gap_Short_A_D0_2029"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "當年尚需新融資 2030",
-  "value": -506.36455305321,
+  "value": -505.17450680321,
   "source": "WIF_Gap_Short_A_D0_2030"
  },
  {
@@ -949,14 +1005,14 @@
   "fig": "圖3",
   "label": "Anthropic 直接採購 TPU 的建置金額 2027（十億美元，按市場平均成本）",
   "value": 44.79215199999999,
-  "source": "gw_sensitivity_v0.5.1.csv：WIF_Spend_total base − atpu_off／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：WIF_Spend_total base − atpu_off／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "Anthropic 直接採購 TPU 的建置金額 2028（十億美元，按市場平均成本）",
   "value": 40.29650800000013,
-  "source": "gw_sensitivity_v0.5.1.csv：WIF_Spend_total base − atpu_off／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：WIF_Spend_total base − atpu_off／2028"
  },
  {
   "page": "Wattonomics",
@@ -969,7 +1025,7 @@
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "缺錢的公司加總（大型雲端、Oracle、SpaceX） 2027",
-  "value": 185.7064595561883,
+  "value": 195.817887222855,
   "source": "msft、googl、amzn、meta、orcl、xai 的 WIF_Gap_Player_*_2027_Gap 正值加總"
  },
  {
@@ -1039,7 +1095,7 @@
   "page": "Wattonomics",
   "fig": "圖3",
   "label": "缺錢的公司加總 2027",
-  "value": 366.0387598611883,
+  "value": 376.150187527855,
   "source": "上兩列相加"
  },
  {
@@ -1130,7 +1186,7 @@
   "page": "Wattonomics",
   "fig": "圖4",
   "label": "Oracle 2027缺口",
-  "value": 12.5780705561883,
+  "value": 22.689498222855,
   "source": "WIF_Gap_Player_orcl_2027_Gap"
  },
  {
@@ -1200,7 +1256,7 @@
   "page": "Wattonomics",
   "fig": "圖4",
   "label": "Oracle 2027 缺口÷營業現金流",
-  "value": 0.1857938082080845,
+  "value": 0.3186128252348787,
   "source": "WIF_Gap_Player_orcl_2027_Gap ÷ WIF_Gap_Player_orcl_2027_OCF"
  },
  {
@@ -1228,14 +1284,14 @@
   "page": "Wattonomics",
   "fig": "圖4",
   "label": "2027 正缺口合計",
-  "value": 366.0387598611883,
+  "value": 376.150187527855,
   "source": "11 家 WIF_Gap_Player_*_2027_Gap 中正值加總"
  },
  {
   "page": "Wattonomics",
   "fig": "圖4",
   "label": "融資租賃來源 2027",
-  "value": 1.50980564892365,
+  "value": 1.82203596011752,
   "source": "WIF_Gap_FinLeaseSrc_2027"
  },
  {
@@ -1432,28 +1488,28 @@
   "fig": "圖5",
   "label": "每 GW 成本取高值時，2029 年GW變動",
   "value": -0.13209182381128992,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "圖5",
   "label": "每 GW 成本取低值時，2029 年GW變動",
   "value": 0.1800090175286957,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "圖5",
   "label": "每 GW 成本取高值時，2029 年建置支出變動",
   "value": 0.054715942816522034,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_Spend_total／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_Spend_total／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "圖5",
   "label": "每 GW 成本取低值時，2029 年建置支出變動",
   "value": -0.04979704680707586,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_Spend_total／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_Spend_total／2029"
  },
  {
   "page": "Wattonomics",
@@ -1579,672 +1635,672 @@
   "fig": "表2",
   "label": "敏感度 基準 WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：base／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：base／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 基準 WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：base／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：base／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 基準 WIF_MktGW_Add 2028",
   "value": 30.105996,
-  "source": "gw_sensitivity_v0.5.1.csv：base／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：base／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 基準 WIF_MktGW_Add 2029",
   "value": 25.448214,
-  "source": "gw_sensitivity_v0.5.1.csv：base／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：base／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 基準 WIF_MktGW_Add 2030",
   "value": 25.695785,
-  "source": "gw_sensitivity_v0.5.1.csv：base／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：base／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 基準 WIF_MktGW_YE 2030",
   "value": 155.723692,
-  "source": "gw_sensitivity_v0.5.1.csv：base／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：base／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_Add 2026",
   "value": 22.374765,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_Add 2027",
   "value": 32.000158,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_Add 2028",
   "value": 34.824466,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_Add 2029",
   "value": 30.029122,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_Add 2030",
   "value": 30.224246,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 低值 WIF_MktGW_YE 2030",
   "value": 175.35223,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_lo／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_lo／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_Add 2026",
   "value": 17.882558,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_Add 2027",
   "value": 25.463818,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_Add 2028",
   "value": 26.52266,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_Add 2029",
   "value": 22.086713,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_Add 2030",
   "value": 22.416345,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 每 GW 建置成本取 Tokenomics 高值 WIF_MktGW_YE 2030",
   "value": 140.271567,
-  "source": "gw_sensitivity_v0.5.1.csv：cost_hi／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：cost_hi／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型高 10% WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_up／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_up／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型高 10% WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_up／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_up／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型高 10% WIF_MktGW_Add 2028",
   "value": 30.195971,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_up／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_up／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型高 10% WIF_MktGW_Add 2029",
   "value": 26.193514,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_up／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_up／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型高 10% WIF_MktGW_Add 2030",
   "value": 27.089683,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_up／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_up／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型高 10% WIF_MktGW_YE 2030",
   "value": 157.952866,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_up／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_up／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型低 10% WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_dn／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_dn／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型低 10% WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_dn／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_dn／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型低 10% WIF_MktGW_Add 2028",
   "value": 30.016021,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_dn／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_dn／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型低 10% WIF_MktGW_Add 2029",
   "value": 24.702913,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_dn／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_dn／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型低 10% WIF_MktGW_Add 2030",
   "value": 24.301886,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_dn／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_dn／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出比各公司模型低 10% WIF_MktGW_YE 2030",
   "value": 153.494518,
-  "source": "gw_sensitivity_v0.5.1.csv：hyp29_dn／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：hyp29_dn／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 政治與融資折減全部不扣 WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_off／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_off／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 政治與融資折減全部不扣 WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_off／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_off／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 政治與融資折減全部不扣 WIF_MktGW_Add 2028",
   "value": 30.105996,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_off／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_off／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 政治與融資折減全部不扣 WIF_MktGW_Add 2029",
   "value": 28.222356,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_off／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_off／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 政治與融資折減全部不扣 WIF_MktGW_Add 2030",
   "value": 26.614234,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_off／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_off／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 政治與融資折減全部不扣 WIF_MktGW_YE 2030",
   "value": 159.416283,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_off／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_off／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_old／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_old／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_old／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_old／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2028",
   "value": 30.105996,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_old／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_old／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2029",
   "value": 25.448214,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_old／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_old／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2030",
   "value": 24.87203,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_old／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_old／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_YE 2030",
   "value": 154.899938,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_old／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_old／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 折減比例全取高值 WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_hi／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_hi／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 折減比例全取高值 WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_hi／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_hi／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 折減比例全取高值 WIF_MktGW_Add 2028",
   "value": 30.105996,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_hi／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_hi／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 折減比例全取高值 WIF_MktGW_Add 2029",
   "value": 22.029817,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_hi／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_hi／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 折減比例全取高值 WIF_MktGW_Add 2030",
   "value": 21.693773,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_hi／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_hi／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 折減比例全取高值 WIF_MktGW_YE 2030",
   "value": 148.303284,
-  "source": "gw_sensitivity_v0.5.1.csv：pol_hi／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：pol_hi／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：up_nopol／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：up_nopol／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：up_nopol／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：up_nopol／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2028",
   "value": 30.195971,
-  "source": "gw_sensitivity_v0.5.1.csv：up_nopol／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：up_nopol／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2029",
   "value": 29.04693,
-  "source": "gw_sensitivity_v0.5.1.csv：up_nopol／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：up_nopol／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2030",
   "value": 28.008132,
-  "source": "gw_sensitivity_v0.5.1.csv：up_nopol／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：up_nopol／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_YE 2030",
   "value": 161.724731,
-  "source": "gw_sensitivity_v0.5.1.csv：up_nopol／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：up_nopol／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Oracle、CoreWeave 改回由資本支出推得 WIF_MktGW_Add 2026",
   "value": 18.988346,
-  "source": "gw_sensitivity_v0.5.1.csv：ownmw_off／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：ownmw_off／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Oracle、CoreWeave 改回由資本支出推得 WIF_MktGW_Add 2027",
-  "value": 26.749519,
-  "source": "gw_sensitivity_v0.5.1.csv：ownmw_off／WIF_MktGW_Add／2027"
+  "value": 26.931168,
+  "source": "gw_sensitivity_v0.5.2.csv：ownmw_off／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Oracle、CoreWeave 改回由資本支出推得 WIF_MktGW_Add 2028",
-  "value": 29.87158,
-  "source": "gw_sensitivity_v0.5.1.csv：ownmw_off／WIF_MktGW_Add／2028"
+  "value": 30.161179,
+  "source": "gw_sensitivity_v0.5.2.csv：ownmw_off／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Oracle、CoreWeave 改回由資本支出推得 WIF_MktGW_Add 2029",
-  "value": 25.792192,
-  "source": "gw_sensitivity_v0.5.1.csv：ownmw_off／WIF_MktGW_Add／2029"
+  "value": 25.897151,
+  "source": "gw_sensitivity_v0.5.2.csv：ownmw_off／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Oracle、CoreWeave 改回由資本支出推得 WIF_MktGW_Add 2030",
-  "value": 25.923535,
-  "source": "gw_sensitivity_v0.5.1.csv：ownmw_off／WIF_MktGW_Add／2030"
+  "value": 25.93408,
+  "source": "gw_sensitivity_v0.5.2.csv：ownmw_off／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Oracle、CoreWeave 改回由資本支出推得 WIF_MktGW_YE 2030",
-  "value": 153.224645,
-  "source": "gw_sensitivity_v0.5.1.csv：ownmw_off／WIF_MktGW_YE／2030"
+  "value": 153.811398,
+  "source": "gw_sensitivity_v0.5.2.csv：ownmw_off／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 不另加 Anthropic 直接採購的 TPU（低值） WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_off／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_off／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 不另加 Anthropic 直接採購的 TPU（低值） WIF_MktGW_Add 2027",
   "value": 27.525447,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_off／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_off／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 不另加 Anthropic 直接採購的 TPU（低值） WIF_MktGW_Add 2028",
   "value": 29.301829,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_off／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_off／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 不另加 Anthropic 直接採購的 TPU（低值） WIF_MktGW_Add 2029",
   "value": 25.448214,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_off／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_off／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 不另加 Anthropic 直接採購的 TPU（低值） WIF_MktGW_Add 2030",
   "value": 25.695785,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_off／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_off／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 不另加 Anthropic 直接採購的 TPU（低值） WIF_MktGW_YE 2030",
   "value": 153.954192,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_off／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_off／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Anthropic 直接採購的 TPU 取高值 WIF_MktGW_Add 2026",
   "value": 20.293444,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_hi／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_hi／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Anthropic 直接採購的 TPU 取高值 WIF_MktGW_Add 2027",
   "value": 29.095447,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_hi／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_hi／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Anthropic 直接採購的 TPU 取高值 WIF_MktGW_Add 2028",
   "value": 31.351829,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_hi／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_hi／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Anthropic 直接採購的 TPU 取高值 WIF_MktGW_Add 2029",
   "value": 26.213214,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_hi／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_hi／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Anthropic 直接採購的 TPU 取高值 WIF_MktGW_Add 2030",
   "value": 26.460785,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_hi／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_hi／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Anthropic 直接採購的 TPU 取高值 WIF_MktGW_YE 2030",
   "value": 159.314192,
-  "source": "gw_sensitivity_v0.5.1.csv：atpu_hi／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：atpu_hi／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取低值 WIF_MktGW_Add 2026",
   "value": 20.84752,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_lo／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_lo／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取低值 WIF_MktGW_Add 2027",
   "value": 29.402843,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_lo／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_lo／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取低值 WIF_MktGW_Add 2028",
   "value": 29.972876,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_lo／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_lo／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取低值 WIF_MktGW_Add 2029",
   "value": 25.352889,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_lo／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_lo／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取低值 WIF_MktGW_Add 2030",
   "value": 25.320206,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_lo／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_lo／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取低值 WIF_MktGW_YE 2030",
   "value": 156.795807,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_lo／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_lo／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取高值 WIF_MktGW_Add 2026",
   "value": 19.319368,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_hi／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_hi／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取高值 WIF_MktGW_Add 2027",
   "value": 27.578718,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_hi／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_hi／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取高值 WIF_MktGW_Add 2028",
   "value": 30.239116,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_hi／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_hi／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取高值 WIF_MktGW_Add 2029",
   "value": 25.543539,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_hi／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_hi／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取高值 WIF_MktGW_Add 2030",
   "value": 26.071363,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_hi／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_hi／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 付款到上線延遲取高值 WIF_MktGW_YE 2030",
   "value": 154.651578,
-  "source": "gw_sensitivity_v0.5.1.csv：lag_hi／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：lag_hi／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Rubin Ultra 改兩晶粒：每 GW 的 IT 成本 50.09 → 37.59（十億美元） WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：ru2／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：ru2／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Rubin Ultra 改兩晶粒：每 GW 的 IT 成本 50.09 → 37.59（十億美元） WIF_MktGW_Add 2027",
   "value": 28.535272,
-  "source": "gw_sensitivity_v0.5.1.csv：ru2／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：ru2／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Rubin Ultra 改兩晶粒：每 GW 的 IT 成本 50.09 → 37.59（十億美元） WIF_MktGW_Add 2028",
   "value": 30.804157,
-  "source": "gw_sensitivity_v0.5.1.csv：ru2／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：ru2／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Rubin Ultra 改兩晶粒：每 GW 的 IT 成本 50.09 → 37.59（十億美元） WIF_MktGW_Add 2029",
   "value": 26.582695,
-  "source": "gw_sensitivity_v0.5.1.csv：ru2／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：ru2／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Rubin Ultra 改兩晶粒：每 GW 的 IT 成本 50.09 → 37.59（十億美元） WIF_MktGW_Add 2030",
   "value": 26.873104,
-  "source": "gw_sensitivity_v0.5.1.csv：ru2／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：ru2／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 Rubin Ultra 改兩晶粒：每 GW 的 IT 成本 50.09 → 37.59（十億美元） WIF_MktGW_YE 2030",
   "value": 158.778145,
-  "source": "gw_sensitivity_v0.5.1.csv：ru2／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：ru2／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 資本支出外推年增改 0% WIF_MktGW_Add 2026",
   "value": 20.083444,
-  "source": "gw_sensitivity_v0.5.1.csv：capg0／WIF_MktGW_Add／2026"
+  "source": "gw_sensitivity_v0.5.2.csv：capg0／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 資本支出外推年增改 0% WIF_MktGW_Add 2027",
   "value": 28.490781,
-  "source": "gw_sensitivity_v0.5.1.csv：capg0／WIF_MktGW_Add／2027"
+  "source": "gw_sensitivity_v0.5.2.csv：capg0／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 資本支出外推年增改 0% WIF_MktGW_Add 2028",
   "value": 30.105996,
-  "source": "gw_sensitivity_v0.5.1.csv：capg0／WIF_MktGW_Add／2028"
+  "source": "gw_sensitivity_v0.5.2.csv：capg0／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 資本支出外推年增改 0% WIF_MktGW_Add 2029",
   "value": 25.448214,
-  "source": "gw_sensitivity_v0.5.1.csv：capg0／WIF_MktGW_Add／2029"
+  "source": "gw_sensitivity_v0.5.2.csv：capg0／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 資本支出外推年增改 0% WIF_MktGW_Add 2030",
   "value": 25.695785,
-  "source": "gw_sensitivity_v0.5.1.csv：capg0／WIF_MktGW_Add／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：capg0／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
   "label": "敏感度 資本支出外推年增改 0% WIF_MktGW_YE 2030",
   "value": 155.723692,
-  "source": "gw_sensitivity_v0.5.1.csv：capg0／WIF_MktGW_YE／2030"
+  "source": "gw_sensitivity_v0.5.2.csv：capg0／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
@@ -2362,35 +2418,35 @@
   "page": "Wattonomics",
   "fig": "表3",
   "label": "累計尚未安排 2026",
-  "value": -338.029843816531,
+  "value": -338.738567939492,
   "source": "WIF_Gap_CumUnarranged_A_D0_2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表3",
   "label": "累計尚未安排 2027",
-  "value": 5.69652766789216,
+  "value": 14.7870009004034,
   "source": "WIF_Gap_CumUnarranged_A_D0_2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表3",
   "label": "累計尚未安排 2028",
-  "value": 174.298222734742,
+  "value": 191.154524766228,
   "source": "WIF_Gap_CumUnarranged_A_D0_2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表3",
   "label": "累計尚未安排 2029",
-  "value": 0.889904613097997,
+  "value": 18.8302779580082,
   "source": "WIF_Gap_CumUnarranged_A_D0_2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表3",
   "label": "累計尚未安排 2030",
-  "value": -505.474648440112,
+  "value": -486.344228845202,
   "source": "WIF_Gap_CumUnarranged_A_D0_2030"
  },
  {
@@ -2635,21 +2691,21 @@
   "page": "Wattonomics",
   "fig": "表4",
   "label": "Oracle 2027 AI資本支出",
-  "value": 72.2672515833333,
+  "value": 85.8929825833333,
   "source": "WIF_Gap_Player_orcl_2027_CapexAI"
  },
  {
   "page": "Wattonomics",
   "fig": "表4",
   "label": "Oracle 2027 非AI資本支出",
-  "value": 8.00990258333333,
+  "value": 8.009902,
   "source": "WIF_Gap_Player_orcl_2027_CapexNonAI"
  },
  {
   "page": "Wattonomics",
   "fig": "表4",
   "label": "Oracle 2027 營業現金流",
-  "value": 67.6990836104784,
+  "value": 71.2133863604784,
   "source": "WIF_Gap_Player_orcl_2027_OCF"
  },
  {
@@ -3461,7 +3517,7 @@
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 2026–2028 新增GW（由資本支出推得，對照）",
-  "value": 4.81672700007098,
+  "value": 5.26978064962277,
   "source": "WIF_PlayerGW_AddCapex_orcl_2026–2028 加總"
  },
  {
@@ -4147,8 +4203,8 @@
   "page": "Wattonomics",
   "fig": "頁首",
   "label": "Wattonomics 模型版本與日期",
-  "value": "v0.5.1｜2026-12-26",
-  "source": "20261226_Wattonomics_v0.5.1.xlsx"
+  "value": "v0.5.2｜2026-12-26",
+  "source": "20261226_Wattonomics_v0.5.2.xlsx"
  },
  {
   "page": "Wattonomics",

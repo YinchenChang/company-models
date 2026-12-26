@@ -1,5 +1,5 @@
 """Wattonomics 閱讀頁：全市場要蓋多少 GW、誰在蓋、錢夠不夠。
-資料：company-models wattonomics/data/wattonomics_snapshot_v0.5.1.json（模型計算後匯出的快照）。"""
+資料：company-models wattonomics/data/wattonomics_snapshot_v0.5.2.json（模型計算後匯出的快照）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
 import csv, json, sys
@@ -7,7 +7,7 @@ import openpyxl
 from lib import *
 
 P = "Wattonomics"
-SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.5.1.json")
+SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.5.2.json")
 D = json.load(open(SRC))
 N = D["names"]
 VER = D["source"]["version"]
@@ -127,7 +127,7 @@ reg(P, "圖3", "OpenAI 2030 缺口", oai30, "WIF_Gap_Player_oai_2030_Gap")
 cards.append(card("c3", "圖 3｜錢夠不夠（主指標）", "缺錢的公司，每年一共缺多少？",
     f"缺錢的公司加總，2027 年最多，<b>${fmt(pos[1], 0)}B</b>；2029 年起大型雲端、Oracle、SpaceX 的現金流追上支出，<b>但模型商與新雲 2029、2030 年每年仍缺 ${fmt(pext[3], 0)}B、${fmt(pext[4], 0)}B，其中 OpenAI 一家 2030 年就占 ${fmt(oai30, 0)}B</b>。前提是營業現金流照各公司模型成長：就算資本支出停在 2028 年的水準不降，大型雲端等 2029、2030 年也只缺 ${fmt(flat[2029], 0)}B、${fmt(flat[2030], 0)}B（幾乎都是 SpaceX），但現金流成長落空就會重新缺錢。把 11 家當成一間公司會得到「2029 年起錢夠了」，但 Microsoft 多出來的現金不會自動借給 OpenAI。",
     bar_chart(Y2, [{"name": "模型商與新雲", "y": pext, "color": C[1]}, {"name": "大型雲端等", "y": pbig, "color": "#a9c4e6"}], "十億美元／年（只加總缺錢的公司）", stacked=True),
-    f"缺口＝AI 與非 AI 資本支出 − 營業現金流，未扣買回與股利，也未扣融資租賃來源。模型商與新雲＝OpenAI、Anthropic、CoreWeave、Nebius、WhiteFiber；大型雲端等＝Microsoft、Alphabet、Amazon、Meta、Oracle、SpaceX／xAI。2027 年以後是各家個股模型的預估，其中最弱的假設是 OpenAI、Anthropic 的營收成長，以及 SpaceX 營業現金流由 2026 年 ${fmt(xo[0], 0)}B 跳到 2027 年 ${fmt(xo[1], 0)}B。OpenAI 付的算力費也是 Oracle、CoreWeave 等公司的收入，OpenAI 若籌不到錢，其他家的缺口也會變大。11 家合併計算（表 3）是 {sy[0]}–{sy[-1]} 年不夠付。Oracle 只算它自己出的錢，客戶自備的硬體不在內；它的 FY2028 資本支出在個股模型裡可能低估，最多約 ${fmt(OG["prepay_usd"]["base"], 1)}B（設備預付款可能沒有入帳，見表 5），若補上，缺口會更大。Anthropic 直接採購的 TPU 由另設公司出資，2027、2028 年約 ${fmt(tpuusd[2027], 0)}B、${fmt(tpuusd[2028], 0)}B（按市場平均成本，TPU 實際較便宜），也不在這裡的缺口內。注意：這裡的資本支出沒有扣圖 2 的折減；折減前的全市場 GW 比折減後 2029 年高 {pct(nop[2029] / a2[3] - 1)}、2030 年高 {pct(nop[2030] / a2[4] - 1)}，資本支出偏高的幅度也大致如此。中國與其他業者不在內。",
+    f"缺口＝AI 與非 AI 資本支出 − 營業現金流，未扣買回與股利，也未扣融資租賃來源。模型商與新雲＝OpenAI、Anthropic、CoreWeave、Nebius、WhiteFiber；大型雲端等＝Microsoft、Alphabet、Amazon、Meta、Oracle、SpaceX／xAI。2027 年以後是各家個股模型的預估，其中最弱的假設是 OpenAI、Anthropic 的營收成長，以及 SpaceX 營業現金流由 2026 年 ${fmt(xo[0], 0)}B 跳到 2027 年 ${fmt(xo[1], 0)}B。OpenAI 付的算力費也是 Oracle、CoreWeave 等公司的收入，OpenAI 若籌不到錢，其他家的缺口也會變大。11 家合併計算（表 3）是 {sy[0]}–{sy[-1]} 年不夠付。Oracle 只算它自己出的錢，客戶自備的硬體不在內；它的 FY2028 資本支出已補上個股模型原先漏記的設備款約 ${fmt(OG["fix_usd"]["base"], 0)}B，這是推估，依公司已買、還沒連網的設備有多少，可能在 ${fmt(max(OG["fix_usd"]["low"], 0), 0)}B 到 ${fmt(OG["fix_usd"]["high"], 0)}B 之間。Anthropic 直接採購的 TPU 由另設公司出資，2027、2028 年約 ${fmt(tpuusd[2027], 0)}B、${fmt(tpuusd[2028], 0)}B（按市場平均成本，TPU 實際較便宜），也不在這裡的缺口內。注意：這裡的資本支出沒有扣圖 2 的折減；折減前的全市場 GW 比折減後 2029 年高 {pct(nop[2029] / a2[3] - 1)}、2030 年高 {pct(nop[2030] / a2[4] - 1)}，資本支出偏高的幅度也大致如此。中國與其他業者不在內。",
     f"{SN}：WIF_Gap_Player_&lt;玩家&gt;_&lt;年&gt;_Gap（只加正值）。"))
 
 # ---------- 圖4 誰缺錢（2027）
@@ -263,13 +263,13 @@ ant = {y: R("表5", f"Anthropic 直接採購 TPU 年新增GW {y}", f"WIF_AntDire
 anth = {y: R("表5", f"Anthropic 直接採購 TPU 年新增GW 高值 {y}", f"WIF_AntDirectTPU_AddHi_{y}") for y in (2027, 2028)}
 _cx = {str(r[0]): r for r in openpyxl.load_workbook(os.path.join(ROOT, "wattonomics/model", D["source"]["file"]), data_only=True, read_only=True)["Pipeline"].iter_rows(values_only=True)}
 unap = reg(P, "表5", "Oracle 威斯康辛＋新墨西哥兩站 IT GW（未獲最終核准）", sum(_cx[k][11] for k in ORCL_UNAP), "Pipeline 頁：" + "、".join(ORCL_UNAP))
-assert OG["prepay"]["base"] == max(OG[k]["base"] for k in ("facility", "mix", "byo", "prepay", "timing")), "表5：最大的差額項目變了"
+assert OG["byo"]["base"] == max(OG[k]["base"] for k in ("facility", "mix", "byo", "timing")) and OG["fix_usd"]["low"] > -2, "表5：最大的差額項目變了"
 assert ocx < 0.75 * omw, "表5：Oracle 兩種算法的差距變小，說明要改"
 cards.append(card("t4", "表 5｜誰擁有這些 GW", "各玩家年底有多少 GW（算在機房營運者身上）？",
-    f"2027 年底四大雲端（Microsoft、Alphabet、Amazon、Meta）占全市場 <b>{pct(top4)}</b>，中國占 {pct(N['WIF_PlayerGW_YE_cn_2027'] / ye[3])}。Oracle 2026–2028 年新增 {fmt(omw, 1)} GW，<b>其中公司實際揭露的約四分之一，其餘是個股模型依公司交付速度與部署計畫推估</b>；只看它自己的資本支出會算成 {fmt(ocx, 1)} GW，差額最大的一塊是模型可能漏記的設備預付款（拆解見下方說明）。下檔很大：威斯康辛與新墨西哥兩站共 {fmt(unap, 2)} GW 還沒拿齊許可，都延到 2028 年以後，Oracle 就只剩新增約 {fmt(omw - unap, 1)} GW（和上面由資本支出算出的數字接近，只是巧合）。另外，Anthropic 直接向 Broadcom 取得的 TPU 是新補的一列，2027、2028 年各新增 {fmt(ant[2027], 1)}、{fmt(ant[2028], 1)} GW，沒有站點名稱，屬於估計。",
+    f"2027 年底四大雲端（Microsoft、Alphabet、Amazon、Meta）占全市場 <b>{pct(top4)}</b>，中國占 {pct(N['WIF_PlayerGW_YE_cn_2027'] / ye[3])}。Oracle 2026–2028 年新增 {fmt(omw, 1)} GW，<b>其中公司實際揭露的約四分之一，其餘是個股模型依公司交付速度與部署計畫推估</b>；只看它自己的資本支出會算成 {fmt(ocx, 1)} GW，差額最大的一塊是客戶自己帶來的硬體，不經過 Oracle 的資本支出（拆解見下方說明）。下檔很大：威斯康辛與新墨西哥兩站共 {fmt(unap, 2)} GW 還沒拿齊許可，都延到 2028 年以後，Oracle 就只剩新增約 {fmt(omw - unap, 1)} GW。另外，Anthropic 直接向 Broadcom 取得的 TPU 是新補的一列，2027、2028 年各新增 {fmt(ant[2027], 1)}、{fmt(ant[2028], 1)} GW，沒有站點名稱，屬於估計。",
     table(["玩家", "2025", "2026", "2027", "2028", "2030", "2027 占比"], rows),
     "單位：年底上線 IT GW（毛額）。算在營運機房的一方，不論設備由誰出錢；租給別人用的也算在營運者；Anthropic 一列例外，營運者沒有揭露，暫列在使用者名下。Microsoft、Alphabet、Amazon、Meta、Nebius、SpaceX／xAI 由資本支出推得。"
-    + f"<br><b>Oracle {fmt(ocx, 1)} → {fmt(omw, 1)} GW 的差額</b>：<br>" + "<br>".join(f"・{OG[k]['label']}：+{fmt(OG[k]['base'], 2)} GW" + (f"（{fmt(OG[k]['low'], 2).replace('-', '−')} 到 {fmt(OG[k]['high'], 2)}）" if "low" in OG[k] else "") + (f"，約 ${fmt(OG[k + '_usd']['base'], 1)}B" if k + "_usd" in OG else "") for k in ("facility", "mix", "byo", "prepay", "timing")) + "<br>設備預付款是個股模型的可能缺口，正在另案修正，改完這裡會跟著變。公司揭露的部分是到 2026 年 8 月的交付量，加上「上半年多於上一財年」的說法；公司 2026 年 12 月法說稱威斯康辛仍在爭取最後的許可，新墨西哥仍待空污許可與天然氣管線核准；媒體報導新墨西哥站（Project Jupiter）已發出不可抗力通知，Oracle 稱仍如期。"
+    + f"<br><b>Oracle {fmt(ocx, 1)} → {fmt(omw, 1)} GW 的差額</b>：<br>" + "<br>".join(f"・{OG[k]['label']}：+{fmt(OG[k]['base'], 2)} GW" + (f"（{fmt(OG[k]['low'], 2).replace('-', '−')} 到 {fmt(OG[k]['high'], 2)}）" if "low" in OG[k] else "") + (f"，約 ${fmt(OG[k + '_usd']['base'], 1)}B" if k + "_usd" in OG else "") for k in ("facility", "mix", "byo", "timing")) + f"<br>由資本支出推得的 {fmt(ocx, 1)} GW 本身也有範圍（{fmt(OG['capex']['low'], 1)} 到 {fmt(OG['capex']['high'], 1)}），取決於 Oracle 已買、還沒連網的設備有多少，公司沒有揭露。客戶自備硬體的比例是假設值，公司只說總額約 ${fmt(OG['byo_total']['base'], 0)}B，沒說落在哪一年。公司揭露的部分是到 2026 年 8 月的交付量，加上「上半年多於上一財年」的說法；公司 2026 年 12 月法說稱威斯康辛仍在爭取最後的許可，新墨西哥仍待空污許可與天然氣管線核准；媒體報導新墨西哥站（Project Jupiter）已發出不可抗力通知，Oracle 稱仍如期。"
     + f"<br><b>Anthropic 直接採購的 TPU</b>：Broadcom 稱 2026、2027 年各供 1 GW、逾 3 GW（賣方說法，取自轉載），另有公告稱 2027 年起約 3.5 GW、以 Anthropic 商業表現為條件。電力口徑沒有說明，讀成設施電力，換成 IT 電力並假設 2028 年底前全部上線，再扣掉已列在其他新雲的站點與假設值。低值是 0（可能都已算在 Alphabet 或其他新雲裡），高值 2027、2028 年是 {fmt(anth[2027], 1)}、{fmt(anth[2028], 1)} GW；2029 年以後沒有查到新合約，基準不再新增。",
     f"{SN}：WIF_PlayerGW_YE_&lt;玩家&gt;_&lt;年&gt;、WIF_MktGW_YE_&lt;年&gt;。"))
 
