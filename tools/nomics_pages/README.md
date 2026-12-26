@@ -25,8 +25,8 @@ Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics 各一張給
 | 頁 | 資料 | 跟著資料走的方式 |
 |---|---|---|
 | Tokenomics | `data/tokenomics_names_snapshot_20261226.json`（Tokenomics repo **現行**名稱快照的副本）、`data/tokenomics_extras_20261226.csv`（區間與情境）、`openai/`、`anthropic/` 的 `model/CURRENT` 活頁簿（圖 4、圖 5、表 2） | Tokenomics 改值後照 `data/SOURCE.md` 更新；兩家模型換版後重產 |
-| Wattonomics | `wattonomics/data/wattonomics_snapshot_v0.5.1.json` | 檔名寫在程式裡，必須等於 `CURRENT_SNAPSHOT`，否則 `check.py` 不過 |
-| Siliconomics | `siliconomics/data/siliconomics_snapshot_v0.26.json`、`siliconomics/data/baseline_status.json` | 快照檔名寫在程式裡，必須等於 `CURRENT_SNAPSHOT`；`baseline_status.json` 一改，核對就不過 |
+| Wattonomics | `wattonomics/data/wattonomics_snapshot_v0.5.2.json` | 檔名寫在程式裡，必須等於 `CURRENT_SNAPSHOT`，否則 `check.py` 不過 |
+| Siliconomics | `siliconomics/data/CURRENT_SNAPSHOT` 所指快照（現為 v0.26）、`siliconomics/data/baseline_status.json` | 直接讀現行檔；快照或 `baseline_status.json` 一改，核對就不過 |
 | Adoptonomics | `software_ai/adoptonomics/data/*.csv` | 直接讀現行檔；資料一改，核對就不過 |
 | Robonomics | `physical_ai/lines/*/dist/` 各線最新成品 xlsx 的「下游取數」表 | 直接讀現行檔；各線升版，核對就不過 |
 

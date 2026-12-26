@@ -46,7 +46,29 @@
 .kv dt{background:var(--sunken);font-weight:600}
 .xlink{display:inline-block;border:1px solid var(--rule-strong);padding:6px 12px;color:var(--ink);text-decoration:none;font-size:13px}
 .xlink:hover{border-color:var(--brass)}
+.pill.暫停評等{color:var(--muted);background:transparent;border:1px dashed var(--muted)} .d.暫停評等{background:transparent;border:1px dashed var(--muted)}
+.rs{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.rs.ok{color:var(--pos);background:var(--pos-bg)} .rs.frag,.rs.year{color:var(--watch);background:var(--watch-bg)} .rs.no{color:var(--neg);background:var(--neg-bg)}
+.thr td .s{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.mk{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 88px;gap:9px 12px;align-items:center;font-size:13px}
+.mk .nt{display:block;font-size:11.5px;color:var(--muted)}
+.mk .bar{position:relative;height:16px;background:var(--sunken)}
+.mk .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass);opacity:.85}
+.mk .bar u{position:absolute;top:7px;height:2px;background:var(--ink)}
+.mk .bar u::before,.mk .bar u::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:var(--ink)} .mk .bar u::before{left:0} .mk .bar u::after{right:0}
+.mk .n{font-family:var(--f-mono);text-align:right}
+.concl{padding:12px 16px;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.75}
+.lmet .nt{font-size:11px;color:var(--muted)}
+.tagm{display:inline-block;font-size:11px;padding:0 6px;border-radius:3px;color:var(--watch);background:var(--watch-bg);white-space:nowrap}
+.cf{white-space:nowrap;font-weight:600;font-size:12.5px} .cf.可以依據{color:var(--pos)} .cf.把握低{color:var(--watch)} .cf.還不能判斷,.cf.模型過時,.cf.目標價待重建{color:var(--neg)} .cf.none{color:var(--faint);font-weight:400}
+.wh{font-size:12px;color:var(--muted);display:block;min-width:150px;max-width:230px;white-space:normal}
+.three{margin:0;padding-left:1.3em;display:grid;gap:8px;line-height:1.75}
+@media (max-width:600px){.mk{grid-template-columns:minmax(0,1fr) 78px}.mk .bar{grid-column:1/-1;grid-row:auto}.mk>.nm{grid-column:1}.mk>.n{grid-column:2}}
 .flagnote{color:var(--watch);background:var(--watch-bg);border-radius:8px;padding:6px 10px}
+.pt{table-layout:fixed;min-width:940px}.pt th:nth-child(1){width:56px}.pt th:nth-child(2){width:210px}.pt th:nth-child(3){width:50px}.pt th:nth-child(4){width:170px}.pt th:nth-child(5){width:84px}.pt th:nth-child(6){width:100px}.pt th:nth-child(8){width:96px}
+.swipe{display:none;font-size:12px;color:var(--muted);padding:8px 16px 0}
+.scm{display:none}
+@media (max-width:700px){.swipe{display:block}.scw{display:none}.scm{display:block}.scm svg text{font-size:13px}.scm svg text.lab{font-size:14px}}
 @media (max-width:900px){.layer{grid-template-columns:1fr}.rail{border-right:0;border-bottom:1px solid var(--rule)}}
 </style>
 <header class="mast"><div class="wrap">
@@ -58,7 +80,7 @@
   <div>
     <div class="eyebrow">AI 實體應用 · 單位經濟到產業地圖</div>
     <h1>實體 AI 地圖</h1>
-    <p>追蹤 AI 從軟體走進實體世界的商業化。五條應用線（1 Robotaxi、2 智慧車、3 工業機器人、4 人形機器人、5 倉儲物流自動化）加上第 6 線共用零組件（6A 傳動與致動、6B 感知、6C 末端執行、6D 運算、電池與線束）。每條線先看單位經濟重點，再看次產業與公司的產業地位，以及有個股模型者的估值與評等。數字只出自本專案的線模型與個股模型；與 AI 算力地圖重複的公司標「跨圖」，目標價與評等讀主圖模型。</p>
+    <p>AI 從軟體走進實體世界，哪些已經划算、什麼時候划算、2030 年營收在哪些環節。五條應用線（Robotaxi、智慧車、工業機器人、人形機器人、倉儲自動化）加一條共用零組件線。</p>
   </div>
   <details class="metabox"><summary>版本與資料日</summary><div class="meta"><span>版本</span><b id="m-ver"></b><span>建置</span><b id="m-built"></b><span>收盤</span><b id="m-px"></b></div></details>
 </div></header>
@@ -86,9 +108,10 @@ const D=/*DATA*/;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=s=>document.querySelector(s);
 const fmtv=(v,f)=>{if(v===null||v===undefined||v==="")return "—"; if(typeof v!=="number")return esc(v);
-  if(f==="pct")return (v*100).toFixed(1)+"%"; if(f==="usd2")return v.toFixed(2); if(f==="f1")return v.toLocaleString("en-US",{maximumFractionDigits:1,minimumFractionDigits:1});
+  if(f==="year")return String(v); if(f==="pct")return (v*100).toFixed(1)+"%"; if(f==="usd2")return v.toFixed(2); if(f==="f1")return v.toLocaleString("en-US",{maximumFractionDigits:1,minimumFractionDigits:1});
   return Math.round(v).toLocaleString("en-US");};
 const pct=v=>(typeof v==="number")?((v>=0?"+":"")+(v*100).toFixed(1)+"%"):"—";
+const pct0=v=>(typeof v==="number")?((v>=0?"+":"−")+Math.abs(v*100).toFixed(0)+"%"):"—";
 const num=(v,d=2)=>(typeof v==="number")?v.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d}):"—";
 const f1=v=>num(v,1);
 const V=(txt,src)=>`<span class="v" data-src="${esc(src)}">${txt}</span>`;
@@ -96,34 +119,46 @@ const G=D.groups, GBY=Object.fromEntries(G.map(g=>[g.code,g])), SEG=Object.fromE
 const PF=D.profiles||{}, PKEY=D.pkey||{};
 const pfOf=tk=>PF[PKEY[tk]||tk];
 const short=n=>String(n).replace(/（.*$/,"");
-const TIERS=["強力買進","買進","中立","放空","強力放空","收支不足","未估值","未上市"];
+const TIERS=["強力買進","買進","中立","放空","強力放空","收支不足","暫停評等","未上市"];
 function chip(p){const c=p.val_key||p.seg_key; return `<button class="chip r ${c?"":"nm"}" data-tk="${esc(p.tk)}" title="${esc(p.segname)}｜地位 ${f1(p.score)}"><span class="d ${esc(p.tier)}"></span>${esc(short(p.name))}<span class="t">${esc(p.tk)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}</button>`;}
-function kpis(){const k=[["個股列數",D.meta.n_pos,"含同公司多列"],["有估值",Object.keys(D.valuation).length,`本專案 ${Object.values(D.valuation).filter(v=>v.map==="實體 AI 地圖").length} 家＋跨圖 ${Object.values(D.valuation).filter(v=>v.map!=="實體 AI 地圖").length} 家`],["未上市分部",Object.keys(D.segvals).length,"Waymo、Tesla Robotaxi"],["公司檔案",`${D.meta.n_prof}／${D.meta.n_prof_need}`,"跨圖公司見 AI 算力地圖"]];
+const TH=Object.fromEntries(D.thresholds.map(t=>[t.id,t]));
+const tag=st=>({ok:"已跨過",frag:"已跨過，但有前提",no:"還沒跨過",year:"還沒跨過"}[st]);
+function kpis(){const w=TH.RT_WAYMO,t=TH.RT_TSLA_MY,h=TH.HUM,a=TH.WH_AMR,c=TH.IR_cn6ax,f=TH.IR_for6ax, av=x=>x.avg_year?`${x.avg_year} 年`:`${x.horizon} 年前沒跨過`, rt=["RT_WAYMO","RT_TSLA_MY","RT_TSLA_CC","RT_CN"].map(k=>TH[k]), own=rt.filter(x=>x.own_year);
+  const k=[["Robotaxi 成本低於自家車資",own.length?own.map(x=>`${esc(short(x.name))} ${x.own_year}`).join("／"):`${w.horizon} 年前沒有`,`比模型假設的平均車資：Model Y ${av(t)}、Waymo ${av(w)}`],["人形 3 年回本",h.year?`${h.year} 年`:"未達到",h.hold_year&&h.hold_year===h.year?`前提：產出為工人 ${(h.prod26*10).toFixed(0)} 成且售價逐年下降；未經實測`:`前提：產出為工人 ${(h.prod26*10).toFixed(0)} 成，2030 年升到 ${(h.prod30*10).toFixed(0)} 成；未經實測`],
+   ["倉儲搬運機器人回本",`${f1(a.pay)} 年`,`${tag(a.st)}；悲觀情境 ${f1(a.pay_bad)} 年`],["中國國產六軸回本",`${f1(c.base)} 年`,`${c.st==="frag"?"已跨過，但靠兩班制；只開一班 "+f1(c.one)+" 年":tag(c.st)}；客戶門檻 ${f1(c.thr)} 年`]];
   $("#kpis").innerHTML=k.map(x=>`<div class="kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");}
-/* 先講結論（2026-12-17 Nomics 風格）：由資料即時計算 */
-function mpdTop(rows){const c={};rows.forEach(r=>{if(r.v.mpd)c[r.v.mpd]=(c[r.v.mpd]||0)+1});const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);return e.length?(e.length===1?"都是 "+e[0][0]:"多為 "+e[0][0]+"（"+e[0][1]+" 家）"):"未載明"}
-function lead(){const best={}; D.positions.forEach(p=>{if(p.val_key&&(!best[p.val_key]||p.score>best[p.val_key].score))best[p.val_key]=p;});
-  const vs=Object.entries(D.valuation), n=t=>vs.filter(([k,v])=>v.tier===t).length;
-  const top=t=>{const b=vs.filter(([k,v])=>v.tier===t&&best[k]).sort((a,c)=>best[c[0]].score-best[a[0]].score); const cut=b.length>3?best[b[2][0]].score:-1e9; return b.filter(([k],i)=>i<3||best[k].score===cut).map(([k])=>esc(short(best[k].name))).join("、");};
-  const dates=[...new Set(vs.map(([k,v])=>v.close_date))].sort(), last=dates[dates.length-1], old=vs.filter(([k,v])=>(new Date(last)-new Date(v.close_date))/864e5>7).map(([k,v])=>esc(short(best[k]?best[k].name:k))+" "+esc(v.close_date)), nr=Object.values(MD).filter(m=>m.read).length;
-  $("#lead").innerHTML=`<h3>先講結論</h3><ol>
-  <li><b>評等</b>：有估值的 ${vs.length} 家中強力買進 ${n("強力買進")}、買進 ${n("買進")}、中立 ${n("中立")}、放空 ${n("放空")}、強力放空 ${n("強力放空")}、收支不足 ${n("收支不足")}。強力買進裡產業地位最高的是 ${top("強力買進")}；強力放空裡是 ${top("強力放空")}。</li>
-  <li><b>股價日</b>：上檔空間用各代號最新收盤計算（最近 ${esc(last)}），每週換價${old.length?`；${old.length} 家沿用較早的收盤（${old.join("、")}；缺值、股票分割、單週變動過大或人工來源，待確認後再換）`:""}；目標價是最新一份模型的值${(Date.now()-new Date(last))/864e5>14?"。最新收盤距今已超過兩週，每週換價可能沒跑成，評等可能已跟現價脫節":""}。</li>
-  <li><b>個股閱讀頁</b>：${nr} 家已接上閱讀頁（含跨圖公司）。點公司，在「個股模型」分頁先看結論、目標價與敏感度。</li></ol>`;}
-function metStrip(L,lab){ if(!L)return ""; return `<div class="lmet">${lab?`<div class="lab">${esc(lab)}</div>`:""}${L.metrics.map(m=>`<div><div class="k">${esc(m.lab)}</div><div class="v">${V(fmtv(m.base,m.fmt),m.src)} <span class="u">${esc(m.unit)}</span></div><div class="rg">${(m.lo!==null&&m.lo!==undefined&&m.hi!==null&&m.hi!==undefined)?"低～高 "+fmtv(m.lo,m.fmt)+"～"+fmtv(m.hi,m.fmt):"只有基準值"}</div></div>`).join("")}</div>`;}
+/* 先講結論：句子由 judge.py 依數值組成，隨 data.json 更新 */
+function mpdTop(rows){const c={};rows.forEach(r=>{if(r.v.mpd)c[r.v.mpd]=(c[r.v.mpd]||0)+1});const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(!e.length)return "未載明"; if(e.length===1)return "都是 "+e[0][0]; const p=e.filter(x=>x[1]*2>=e[0][1]).sort((a,b)=>a[0]<b[0]?-1:1); return "多為 "+(p.every(x=>x[1]===p[0][1])&&p.length>1?p.map(x=>x[0]).join(" 與 ")+"，各 "+p[0][1]+" 家":p.map(x=>x[0]+"（"+x[1]+" 家）").join("、"))}
+function lead(){$("#lead").innerHTML=`<h3>先講結論</h3><ol>${D.lead.map(x=>`<li>${x}</li>`).join("")}</ol>`;}
+const rng=(m)=>(typeof m.lo==="number"&&typeof m.hi==="number")?`${fmtv(m.lo,m.fmt)}～${fmtv(m.hi,m.fmt)}${m.dirn&&m.dirn!=="低～高"?`（${esc(m.dirn)}）`:""}`:"只有基準值";
+function metStrip(L,lab){ if(!L)return ""; return `${L.concl?`<div class="concl">${L.concl}</div>`:""}<div class="lmet">${lab?`<div class="lab">${esc(lab)}</div>`:""}${L.metrics.map(m=>`<div><div class="k">${esc(m.lab)}</div><div class="v">${V(fmtv(m.base,m.fmt),m.src)} <span class="u">${m.fmt==="year"?"":esc(m.unit)}</span></div><div class="rg">${rng(m)}</div>${m.note?`<div class="nt">${esc(m.note)}</div>`:""}</div>`).join("")}</div>`;}
+function thrPanel(){
+  const W=TH.RT_WAYMO,H=TH.HUM,n0=x=>Math.round(x).toLocaleString("en-US"),why={RT:`車隊要快速變大，才攤得掉研發與平台費用：Waymo 成本線由 2026 年平均 ${n0(W.fleet0)} 台增到 ${W.horizon} 年 ${n0(W.fleet1)} 台，尚未納入 12 月已逾 ${n0(D.extra.WAYMO_FLEET_DEC["值"])} 台。平均車資是模型假設${W.avg_top?"，高於各家自己的定價，兩組假設還沒對齊，所以門檻比自家車資，平均車資只作對照":"，只作對照"}`,IR:`每天 ${TH.IR_cn6ax.shifts} 班、每班省的人數，都是假設。區間是只改其中一項的結果`,HUM:`產出是工人的 ${(H.prod26*100).toFixed(0)}%，2030 年升到 ${(H.prod30*100).toFixed(0)}%，沒有公開實測`,WH:"只算美國倉庫。AMR：揀貨效率（採供應商說法，類比）、單價、每站台數；立體倉儲：人工與埠的揀貨效率、埠數。班次少也會拉長回本"};
+  const LN=Object.fromEntries(D.lines.map(l=>[l.code,l.name.replace(/（.*$/,"")])); let last="";
+  const row=t=>{const g=t.id.split("_")[0], first=last!==g; last=g; const n=D.thresholds.filter(x=>x.id.split("_")[0]===g).length;
+    const ex=[]; if(g==="RT"){ex.push(`${t.horizon} 年成本 ${t.cost_h.toFixed(2)}，自家車資 ${t.own_h.toFixed(2)}`); if(t.avg_price)ex.push(t.avg_year?`若比平均車資：${t.avg_year} 年（低 ${(t.avg_gap*100).toFixed(1)}%）；悲觀情境${t.avg_bad_year?t.avg_bad_year+" 年":"沒跨過"}`:`若比平均車資：${t.horizon} 年前沒跨過`); if(t.hum_year)ex.push(`若比人類叫車 ${t.hum_price.toFixed(2)} 美元：${t.hum_year} 年（${t.hum_cost.toFixed(2)}）`); if(t.year)ex.push(t.bad_year?`悲觀情境：${t.bad_year} 年`:`悲觀情境：${t.horizon} 年前沒跨過`);} if(g==="IR")ex.push(`只開一班 ${f1(t.one)} 年；每班省的人減半 ${f1(t.half)} 年；兩者同時 ${f1(t.both)} 年`); if(g==="HUM")ex.push(`產出只有工人的 ${(t.low_prod*100).toFixed(0)}%：${t.low_year?t.low_year+" 年":t.horizon+" 年前沒跨過"}`);
+    if(g==="WH")ex.push(`回本 ${f1(t.pay)} 年；悲觀情境 ${f1(t.pay_bad)} 年`,`悲觀情境每行 ${t.hi.toFixed(2)} 美元，同條件下人工 ${t.thr_bad.toFixed(2)}`); if(t.year_lo)ex.push(t.year_lo===t.year_hi?"":`情境 ${t.year_lo}～${t.year_hi} 年`); if(t.robust===false||t.robust===0)ex.push("門檻改一點，結果就會變");
+    return `<tr>${first?`<td rowspan="${n}"><b>${esc(LN[t.line])}</b></td>`:""}<td>${esc(t.name)}</td><td><span class="rs ${t.st}">${esc(t.stx)}</span>${ex.filter(Boolean).map(x=>`<span class="s">${esc(x)}</span>`).join("")}</td><td class="n">${V(fmtv(t.base,t.fmt)+" "+esc(t.unit),t.src)}<span class="s">${esc(t.what)}${typeof t.lo==="number"?`<br>${fmtv(t.lo,t.fmt)}～${fmtv(t.hi,t.fmt)}`:""}</span></td><td class="n">${fmtv(t.thr,t.fmt)} ${esc(t.unit)}<span class="s">${esc(t.thr_name)}</span></td>${first?`<td rowspan="${n}" style="min-width:180px;max-width:260px;white-space:normal">${why[g]}</td>`:""}</tr>`;};
+  return `<div class="panel"><div class="ph"><h3>誰已經跨過成本門檻</h3><span class="note">智慧車與零組件沒有單一成本門檻，看下方各線的滲透率與市場規模。</span></div>${SW}<div class="tbl"><table class="thr"><thead><tr><th>應用</th><th>項目</th><th>結果</th><th class="n">成本或回本期</th><th class="n">要低於</th><th>最關鍵的假設</th></tr></thead><tbody>${D.thresholds.map(row).join("")}</tbody></table></div></div>`;}
+function mkPanel(){const mx=Math.max(...D.market.map(m=>m.hi)), w=x=>(x/mx*100).toFixed(2)+"%", y=x=>Math.round(x*10).toLocaleString("en-US");
+  return `<div class="panel"><div class="ph"><h3>2030 年營收在哪些環節（億美元）</h3><span class="note">色條＝基準，黑線＝低～高。各項有重疊，不能相加；人形整機沒有正式估算，不列；出貨 × 全尺寸售價粗算約 ${y(D.hum_rough)} 億（出貨含小型機，偏高）；Robotaxi 只算美國、智慧車內容只算中國。這些是營收，不是利潤。</span></div><div class="pb"><div class="mk">${D.market.map(m=>`<div class="nm">${esc(m.name)}<span class="nt">${esc(m.note)}</span></div><div class="bar" title="${y(m.lo)}～${y(m.hi)} 億美元"><i style="width:${w(m.base)}"></i><u style="left:${w(m.lo)};width:${w(m.hi-m.lo)}"></u></div><div class="n">${V(y(m.base),m.src)}<span class="nt">${y(m.lo)}～${y(m.hi)}</span></div>`).join("")}</div></div></div>`;}
+const SW='<div class="swipe">← 表格可左右滑動 →</div>';
+const irrT=x=>({1:"高",2:"中",3:"低"}[x]||"—");
+const shareT=s=>typeof s.bom==="number"?`人形每台材料成本的 ${s.bom<0.01?(s.bom*100).toFixed(1):(s.bom*100).toFixed(0)}%`:esc(s.share);
 function segCard(code){const s=SEG[code]; const ps=D.positions.filter(p=>p.seg===code).sort((a,b)=>b.score-a.score);
   return `<div class="seg"><h4><span>${esc(s.name)}</span><span class="irr">${esc(s.code)}</span></h4>
-   <div class="meta2"><span>不可替代性 <b>${esc(s.irr)}／3</b></span><span>價值鏈分量 <b>${esc(s.vc)}</b></span><span>占比 <b>${esc(s.share)}</b></span></div>
+   <div class="meta2"><span>難以替代程度 <b>${irrT(s.irr)}</b></span><span>價值鏈分量 <b>${esc(s.vc)}</b>／100</span>${shareT(s)?`<span>${typeof s.bom==="number"?V(shareT(s),s.bom_src):shareT(s)}</span>`:""}</div>
    <div class="q">${esc(s.q)}</div><div class="chips">${ps.map(chip).join("")}</div></div>`;}
 function grpStats(subs){const ps=D.positions.filter(p=>subs.includes(p.seg)); const co=new Set(ps.map(p=>PKEY[p.tk]||p.tk)); const md=new Set(ps.filter(p=>p.val_key||p.seg_key).map(p=>p.val_key||p.seg_key)); return [co.size,md.size];}
 function vLines(){
   const LM=Object.fromEntries(D.lines.map(l=>[l.code,l]));
-  let h=`<div class="head"><span class="label">視角 01</span><h2>六條線地圖：五條應用線＋共用零組件、${D.segments.length} 個次產業</h2><p>每列一條線：左欄是線別、關鍵問題與覆蓋家數；右側上方是該線單位經濟模型的重點數字（基準值，下列低～高；滑鼠停在數字上看出處），下方每格一個次產業與公司。有個股模型者標評等色；點任何公司看公司檔案與估值。第 6 線共用零組件依功能再分 6A–6D。</p></div>
-  <div class="legend">${TIERS.map(t=>`<span><i class="d ${t} leg-dot"></i>${t}</span>`).join("")}<span><span class="xbadge">跨圖</span>主圖為 AI 算力地圖</span><span><span class="xbadge obsb">觀察</span>觀察名單：停止每週換價與季報滾入</span><span>虛線框：未建個股模型</span></div>`;
+  let h=`<div class="head"><span class="label">視角 01</span><h2>哪條線已經划算、營收在哪裡</h2><p>先看成本有沒有跨過門檻，再看 2030 年的營收規模，最後逐條線看數字與公司。滑鼠停在虛線底的數字上可看出處。</p></div>
+  ${thrPanel()}${mkPanel()}
+  <div class="legend">${TIERS.map(t=>`<span><i class="d ${t} leg-dot"></i>${t}</span>`).join("")}<span><span class="xbadge">跨圖</span>評等看 AI 算力地圖</span><span><span class="xbadge obsb">觀察</span>停止每週換價</span><span>虛線框：沒有個股模型（未上市）</span></div>`;
   let six=false;
   for(const g of G){
     if(g.line==="6"&&!six){six=true; const subs6=G.filter(x=>x.line==="6").flatMap(x=>x.subs); const [nc,nm]=grpStats(subs6);
-      h+=`<div class="layer hd"><div class="rail"><span class="code">線 6</span><h3>${esc(LM["6"].name)}</h3><div class="q">${esc(LM["6"].q)}</div><div class="cap">4 類、${subs6.length} 個次產業｜覆蓋 ${nc} 家｜已建模 ${nm} 家</div></div><div class="rbody">${metStrip(LM["6"],"零組件線重點數字（全部 6A–6D 共用）")}</div></div>`;}
+      h+=`<div class="layer hd"><div class="rail"><span class="code">線 6</span><h3>${esc(LM["6"].name)}</h3><div class="q">${esc(LM["6"].q)}</div><div class="cap">4 類、${subs6.length} 個次產業｜覆蓋 ${nc} 家｜已建模 ${nm} 家</div></div><div class="rbody">${metStrip(LM["6"],"零組件線重點數字")}</div></div>`;}
     const [nc,nm]=grpStats(g.subs);
     h+=`<div class="layer"><div class="rail"><span class="code">${g.line==="6"?"線 6｜":"線 "}${esc(g.code)}</span><h3>${esc(g.name)}</h3><div class="q">${esc(g.q)}</div><div class="cap">${g.subs.length} 個次產業｜覆蓋 ${nc} 家｜已建模 ${nm} 家</div></div>
       <div class="rbody">${g.line!=="6"?metStrip(LM[g.line]):""}<div class="segs">${g.subs.map(segCard).join("")}</div></div></div>`;
@@ -133,13 +168,13 @@ let posFilter="全部";
 function vPosition(){
   const opts=["全部",...G.map(g=>g.code)];
   const rows=D.positions.filter(p=>posFilter==="全部"||p.grp===posFilter).sort((a,b)=>a.rank-b.rank||b.score-a.score);
-  $("#v-position").innerHTML=`<div class="head"><span class="label">視角 02</span><h2>產業地位</h2><p>地位分數＝0.40 × 不可替代性＋0.35 × 市場位置＋0.25 × 價值鏈分量（零組件以人形每台 BOM 占比分級）。同一公司可出現在多個次產業，排名以列計。</p></div>
+  $("#v-position").innerHTML=`<div class="head"><span class="label">視角 02</span><h2>產業地位</h2><p>地位分數＝40% 不可替代性＋35% 市場位置＋25% 價值鏈分量，滿分 100。公司重要性與市場位置都是 1 最高。名次是本專案判斷，市場份額沒有逐家查證。同一家公司在不同地圖的名次可以不同，因為比的是不同市場。</p></div>
   <div class="filters">${opts.map(l=>`<button class="fbtn" data-f="${l}" aria-pressed="${l===posFilter}">${l==="全部"?"全部（"+D.positions.length+"）":"線 "+l}</button>`).join("")}</div>
-  <div class="panel tbl"><table><thead><tr><th class="n">排名</th><th>公司</th><th>線</th><th>次產業</th><th class="n">地位分數</th><th>依據</th><th>分級</th></tr></thead><tbody>${rows.map(p=>`<tr><td class="n mono">${p.rank}</td><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(p.name)}</b></button><span class="t">${esc(p.tk)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}<span class="s">${esc(p.mkt)}${p.asia?"｜亞太掛牌":""}</span></td><td class="mono">${esc(p.grp)}</td><td>${esc(p.segname)}</td><td class="n mono">${f1(p.score)}</td><td style="max-width:420px">${esc(p.basis)}</td><td><span class="pill ${esc(p.tier)}">${esc(p.tier)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  <div class="panel">${SW}<div class="tbl"><table class="pt"><thead><tr><th class="n">排名</th><th style="min-width:150px">公司</th><th>線</th><th>次產業</th><th class="n">地位分數</th><th>重要性／位置</th><th>依據</th><th>分級</th></tr></thead><tbody>${rows.map(p=>`<tr><td class="n mono">${p.rank}</td><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(p.name)}</b></button><span class="t">${esc(p.tk)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}<span class="s">${esc(p.mkt)}${p.asia?"｜亞太掛牌":""}</span></td><td class="mono">${esc(p.grp)}</td><td>${esc(p.segname)}</td><td class="n mono">${f1(p.score)}</td><td class="mono">${p.imp}／${p.posn}</td><td>${esc(p.basis)}</td><td><span class="pill ${esc(p.tier)}">${esc(p.tier)}</span></td></tr>`).join("")}</tbody></table></div></div>`;
   document.querySelectorAll("#v-position .fbtn").forEach(b=>b.onclick=()=>{posFilter=b.dataset.f;vPosition();});}
 /* ---------- 03 可投資性（v0.3：比照 AI 算力地圖：總結 → 地位 × 上檔空間散布圖 → 分級篩選表） ---------- */
 let invFilter="全部";
-const INV_T=["強力買進","買進","中立","放空","強力放空","收支不足","未上市"];
+const INV_T=["強力買進","買進","中立","放空","強力放空","收支不足","暫停評等","未上市"];
 const MD=D.models||{};
 const mUrl=m=>location.protocol==="file:"?m.local:m.url;
 /* 2026-12-17：有個股閱讀頁者連閱讀頁（markets/stock_pages），沒有的維持原模型 HTML */
@@ -148,58 +183,59 @@ function invRows(){const seen=new Set(), rows=[];
   D.positions.slice().sort((a,b)=>b.score-a.score).forEach(p=>{if(p.val_key&&!seen.has(p.val_key)){seen.add(p.val_key);const v=D.valuation[p.val_key];rows.push({p,v,key:p.val_key,tier:v.tier,up:v.up});}});
   Object.entries(D.segvals).forEach(([k,sg])=>{rows.push({p:D.positions.find(x=>x.tk===k),sg,key:k,tier:"未上市",up:null});});
   return rows;}
-function scatter(rows){
-  const W=880,H=420,m={l:56,r:24,t:22,b:44},YMIN=-1,YMAX=1.5;
-  const pts=rows.filter(r=>r.v).map(r=>({r,x:r.p.score,y:r.up}));
+function scatter(rows,sm){   /* sm＝手機版：圖較高、字較大，標籤先給買進以上與強力放空 */
+  const W=sm?390:880,H=sm?560:520,m=sm?{l:50,r:10,t:22,b:46}:{l:56,r:24,t:22,b:44},YMIN=-1,YMAX=1.5;
+  const pts=rows.filter(r=>r.v&&r.tier!=="暫停評等").map(r=>({r,x:r.p.score,y:r.up}));
   const x0=Math.max(0,Math.floor(Math.min(...pts.map(p=>p.x))/10)*10-10), x1=100;
   const X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r), Y=y=>m.t+(1-(Math.max(YMIN,Math.min(YMAX,y))-YMIN)/(YMAX-YMIN))*(H-m.t-m.b);
   let g="";
   for(let y=-1;y<=1.5;y+=0.5){g+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${m.l-8}" y="${Y(y)+4}" text-anchor="end">${(y>=0?"+":"")+(y*100).toFixed(0)}%</text>`;}
   for(let x=x0;x<=x1;x+=10){g+=`<line class="gl" y1="${m.t}" y2="${H-m.b}" x1="${X(x)}" x2="${X(x)}"/><text x="${X(x)}" y="${H-m.b+16}" text-anchor="middle">${x}</text>`;}
   g+=`<line class="zl" x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
-  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">地位分數 →</text><text transform="translate(14 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">上檔空間（模型目標價 ÷ 收盤 − 1）</text>`;
-  g+=`<text class="q" x="${m.l+8}" y="${m.t+14}" text-anchor="start">上方：現價低於模型目標價（右側地位較高）</text><text class="q" x="${m.l+8}" y="${H-m.b-8}" text-anchor="start">下方：現價高於模型目標價</text>`;
+  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">地位分數 →</text><text transform="translate(14 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">${sm?"上檔空間":"上檔空間（模型目標價 ÷ 收盤 − 1）"}</text>`;
+  g+=`<text class="q" x="${m.l+8}" y="${m.t+14}" text-anchor="start">${sm?"上方：現價低於目標價":"上方：現價低於模型目標價（右側地位較高）"}</text><text class="q" x="${m.l+8}" y="${H-m.b-8}" text-anchor="start">${sm?"下方：現價高於目標價":"下方：現價高於模型目標價"}</text>`;
   const col={強力買進:"var(--pos)",買進:"var(--pos)",中立:"var(--watch)",放空:"var(--neg)",強力放空:"var(--neg)",收支不足:"var(--gap)"};
-  const placed=[];
-  pts.sort((a,b)=>b.x-a.x).forEach(p=>{
-    const cx=X(p.x), cy=Y(p.y); let ly=cy-9, tries=0; while(placed.some(q=>Math.abs(q.x-cx)<64&&Math.abs(q.y-ly)<12)&&tries<6){ly+=13;tries++;} placed.push({x:cx,y:ly});
+  /* 文字放得下才標：先標買進以上與地位高的；放不下的只留圓點（滑鼠停留看名稱） */
+  const box=[], tw=t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?(sm?14:11.5):(sm?8:6.4)),0), hit=(a,b)=>a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1;
+  pts.forEach(p=>{p.cx=X(p.x);p.cy=Y(p.y);box.push({x0:p.cx-6,x1:p.cx+6,y0:p.cy-6,y1:p.cy+6});});
+  const pri=p=>(p.y>0.25?200:sm&&p.r.tier==="強力放空"?100:0)+p.x; let gl="";
+  pts.sort((a,b)=>pri(b)-pri(a)).forEach(p=>{
+    const cx=p.cx, cy=p.cy, nm=short(p.r.p.name), w=tw(nm);
     const mark=p.y>YMAX?`<path d="M${cx-5} ${cy+4} L${cx} ${cy-4} L${cx+5} ${cy+4}" fill="${col[p.r.tier]}"/>`:`<circle cx="${cx}" cy="${cy}" r="5.5" fill="${col[p.r.tier]}" stroke="var(--surface)" stroke-width="1.5"/>`;
-    const right=cx>W-m.r-90, nm=short(p.r.p.name);
-    g+=`<g data-tk="${esc(p.r.p.tk)}" style="cursor:pointer"><title>${esc(nm)}：地位 ${f1(p.x)}，上檔空間 ${pct(p.y)}，${esc(p.r.tier)}</title>${mark}<text class="lab" x="${right?cx-8:cx+8}" y="${ly+4}" text-anchor="${right?"end":"start"}">${esc(nm)}</text></g>`;});
+    let lab=""; for(const [dx,dy,an] of [[9,4,"start"],[-9,4,"end"],[0,-10,"middle"],[0,19,"middle"],[6,-10,"end"],[6,19,"end"],[-6,-10,"start"],[-6,19,"start"]]){const x=cx+dx, x0=an==="start"?x:an==="end"?x-w:x-w/2, b={x0,x1:x0+w,y0:cy+dy-11,y1:cy+dy+3}; if(b.x0<m.l||b.x1>W-2||b.y1>H-m.b||box.some(q=>hit(b,q)))continue; box.push(b); lab=`<text class="lab" x="${x}" y="${cy+dy}" text-anchor="${an}">${esc(nm)}</text>`; break;}
+    gl+=`<g data-tk="${esc(p.r.p.tk)}" style="cursor:pointer"><title>${esc(nm)}：地位 ${f1(p.x)}，上檔空間 ${pct(p.y)}，${esc(p.r.tier)}</title>${mark}${lab}</g>`;});
+  g+=gl;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="地位分數與上檔空間散布圖">${g}</svg>`;}
 function vInvest(){
   const all=invRows(), listed=all.filter(r=>r.v), cnt=t=>all.filter(r=>r.tier===t).length;
-  const names=t=>all.filter(r=>r.tier===t).map(r=>esc(short(r.p.name))+(r.v?"（"+pct(r.up)+"）":"")).join("、");
-  const ord=Object.fromEntries(INV_T.map((t,i)=>[t,i]));
+  const ord=Object.fromEntries(INV_T.map((t,i)=>[t,i])), sp=v=>v.tier==="暫停評等";
   const rows=listed.filter(r=>invFilter==="全部"||r.tier===invFilter).sort((a,b)=>(ord[a.tier]-ord[b.tier])||(b.up-a.up));
-  const neg=listed.filter(r=>typeof r.v.gate==="number"&&r.v.gate<0);
-  const own=listed.filter(r=>!r.p.cross), same=own.filter(r=>r.v.mpd===r.v.close_date);
-  const mlink=k=>MD[k]?`<a class="mopen" href="${esc(rUrl(MD[k]))}" target="_blank" rel="noopener">${MD[k].read?"閱讀頁 "+esc(MD[k].read.ver):esc(MD[k].ver)} ↗</a>`:'<span class="stnote">未放上網站</span>';
-  const tr=rows.map(({p,v,key})=>`<tr><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(short(p.name))}</b></button><span class="t">${esc(key)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}<span class="s">線 ${esc(p.grp)}｜地位 ${f1(p.score)}｜主圖：${esc(v.map)}${p.asia?"｜亞太掛牌":""}</span></td>
-   <td><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span></td>
+  const neg=listed.filter(r=>typeof r.v.gate==="number"&&r.v.gate<0), own=listed.filter(r=>!r.p.cross);
+  const dates=listed.map(r=>r.v.close_date).sort(), last=dates[dates.length-1], old=listed.filter(r=>(new Date(last)-new Date(r.v.close_date))/864e5>7);
+  const mlink=k=>MD[k]?`<a class="mopen" href="${esc(rUrl(MD[k]))}" target="_blank" rel="noopener">${MD[k].read?"閱讀頁":esc(MD[k].ver)} ↗</a>`:'<span class="stnote">未放上網站</span>';
+  const two=v=>v.mflag==="跨圖"?'<span class="stnote">看算力地圖</span>':v.dcf_up===null?'<span class="tagm">只有一種方法</span><span class="stnote">分部加總</span>':`<span class="mono" style="white-space:nowrap">${V("現金流 "+pct0(v.dcf_up)+"｜同業 "+pct0(v.cmp_up),v.msrc)}</span>${v.mflag?`<br><span class="tagm">${v.mflag}</span>`:""}`;
+  const conf=v=>v.mflag==="跨圖"?'<span class="stnote">看算力地圖</span>':v.conf_moved?`<span class="cf none">評等已變，待重查</span><span class="wh">${esc(v.conf_date)} 檢查時是${esc(v.conf_tier)}（${esc(v.conf)}），之後變${esc(v.tier)}</span>`:v.conf?`<span class="cf ${esc(v.conf)}">${esc(v.conf)}</span><span class="wh">${esc(v.conf_why)}（${esc(v.conf_date)}）</span>`:'<span class="cf none">未做此檢查</span>';
+  const tr=rows.map(({p,v,key})=>`<tr><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(short(p.name))}</b></button><span class="t">${esc(key)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}<span class="s">線 ${esc(p.grp)}｜地位 ${f1(p.score)}</span></td>
+   <td><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span>${v.tier==="收支不足"?`<span class="stnote">評價${esc(v.vtier)}</span>`:""}${v.near?'<br><span class="tagm">接近評等線</span>':""}</td>
+   <td class="n ${sp(v)?"":v.up>=0?"up":"dn"}">${sp(v)?"—":V(pct(v.up),v.up_src)}</td><td>${sp(v)?`<span class="wh">${esc(v.susp)}（${esc(v.susp_date)}）</span>`:two(v)}</td><td>${conf(v)}</td>
    <td>${typeof v.gate==="number"?V(`<span class="gate ${v.gate>=0?"ok":"no"}">${v.gate>=0?"通過":"入不敷出"}</span>`,v.gate_src):V('<span class="gate ok">依主圖</span>',v.gate_src)}</td>
    <td class="n">${V(num(v.close),v.close_src)}<span class="stnote">${esc(v.ccy)}｜${esc(v.close_date)}</span></td>
-   <td class="n">${v.tp===null?'<span class="stnote">台股不公開</span>':V(num(v.tp),v.tp_src)}</td>
-   <td class="n ${v.up>=0?"up":"dn"}">${V(pct(v.up),v.up_src)}</td><td><span class="pill ${esc(v.vtier)}">${esc(v.vtier)}</span></td><td>${mlink(key)}</td></tr>`).join("");
-  const sg=all.filter(r=>r.sg).map(({p,sg,key})=>`<tr><td class="co"><button class="linkish" data-tk="${esc(key)}"><b>${esc(short(p.name))}</b></button><span class="s">${esc(sg.note)}</span></td><td class="n">${V(num(sg.lo,1),sg.src)}</td><td class="n">${V(num(sg.base,1),sg.src)}</td><td class="n">${V(num(sg.hi,1),sg.src)}</td><td><span class="pill 未上市">未上市</span></td><td>${mlink(key)}</td></tr>`).join("");
+   <td class="n">${v.tp===null?'<span class="stnote">台股不公開</span>':V(num(v.tp),v.tp_src)}</td><td>${mlink(key)}</td></tr>`).join("");
+  const sg=all.filter(r=>r.sg).map(({p,sg,key})=>`<tr><td class="co" style="min-width:220px"><button class="linkish" data-tk="${esc(key)}"><b>${esc(short(p.name))}</b></button><span class="s">${esc(sg.kind)}；折現率 ${(sg.wacc*100).toFixed(1)}%</span></td><td class="n">${V(num(sg.lo,1),sg.src)}</td><td class="n">${V(num(sg.mid,1),sg.src)}</td><td class="n">${V(num(sg.hi,1),sg.src)}</td><td class="n">${V(num(sg.base,1),sg.src)}</td><td><span class="wh" style="max-width:460px">${esc(sg.note)}</span></td><td>${mlink(key)}</td></tr>`).join("");
   const showSeg=invFilter==="全部"||invFilter==="未上市", showTbl=invFilter!=="未上市";
-  $("#v-invest").innerHTML=`<div class="head"><span class="label">視角 03</span><h2>可投資性：現價反映了多少</h2><p>目標價引用最新一份個股模型，上檔空間用 ${esc(D.meta.close_date)} 收盤計算：上檔空間＝模型加權目標價 ÷ 收盤 − 1。五級評等：> +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、< −50% 強力放空。評價為買進以上但模型期間（FY2026–FY2030，情境 B）自由現金流扣股利合計為負者改列「收支不足」。跨圖公司的目標價與評等讀 AI 算力地圖的主圖模型。這是研究模型的輸出，不是投資建議。</p></div>
-  <div class="callouts">
-   <div class="callout"><b>總結：上市 ${listed.length} 家有個股模型，未上市分部 ${all.length-listed.length} 個</b>${INV_T.filter(t=>cnt(t)).map(t=>`${t} ${cnt(t)}：${names(t)}`).join("；")}。其餘公司本專案未建立個股模型（產業地位頁標「未估值」）。</div>
-   <div class="callout"><b>收支關卡：入不敷出 ${neg.length} 家</b>${neg.length?neg.map(r=>esc(short(r.p.name))+"（"+esc(r.tier)+"）").join("、")+"。":"本專案模型的上市公司，FY2026–FY2030 情境 B 自由現金流扣股利合計皆不為負。"}評價買進以上且入不敷出者改列收支不足；中立、放空、強力放空維持原評價。跨圖公司的收支關卡依主圖（AI 算力地圖）的口徑。</div>
-   <div class="callout"><b>模型現價與收盤同日：本專案 ${same.length}／${own.length} 家</b>${same.length*2>own.length?`本專案個股模型的現價已換成 ${esc(D.meta.close_date)} 收盤並重算，目標價為重算後的值${own.length-same.length?`；另有 ${own.length-same.length} 家模型現價日不同（${own.filter(r=>r.v.mpd!==r.v.close_date).map(r=>esc(short(r.p.name))+" "+esc(r.v.mpd)).join("、")}），上檔空間仍以 ${esc(D.meta.close_date)} 收盤計算`:""}`:`本專案個股模型每週只換收盤、不重算：目標價仍是最新一份模型的值（模型現價日${esc(mpdTop(own))}），上檔空間以各代號最新收盤（最近 ${esc(D.meta.close_date)}）計算`}。跨圖 ${listed.length-own.length} 家讀 AI 算力地圖模型（其中硬體供應鏈模型每週以新收盤重算）。</div>
-   <div class="callout"><b>未上市分部只給價值區間</b>Waymo、Tesla Robotaxi 視同未上市公司，以分部 DCF 估值，列低／基準／高三個情境，不給目標價與評等；重點是滲透與每英里經濟。</div>
-  </div>
-  <div class="panel"><div class="ph"><h3>地位 × 可投資性</h3><span class="note">橫軸：地位分數；縱軸：上檔空間。右上：產業位置強、現價仍低於模型目標價。超出 +150% 以三角形標在上緣。點圓點開公司檔案。同一公司有多列時取地位分數最高的一列。</span></div><div class="pb chart">${scatter(all)}</div></div>
-  <div class="panel"><div class="ph"><h3>收支 → 評價 · ${INV_T.filter(t=>cnt(t)).map(t=>`${t} ${cnt(t)}`).join(" · ")}</h3>
+  $("#v-invest").innerHTML=`<div class="head"><span class="label">視角 03</span><h2>可投資性：現價反映了多少</h2><p>上檔空間＝模型目標價 ÷ 最新收盤 − 1。大於 +50% 強力買進、+25% 以上買進、±25% 內中立、低於 −25% 放空、低於 −50% 強力放空。這是研究模型的輸出，不是投資建議。</p></div>
+  <div class="panel"><div class="ph"><h3>先看三件事</h3></div><div class="pb"><ol class="three">${D.invest_lead.map(x=>`<li>${x}</li>`).join("")}</ol></div></div>
+  <div class="panel"><div class="ph"><h3>地位 × 可投資性</h3><span class="note">右上＝產業位置強、現價低於模型目標價。超出 +150% 以三角形標在上緣；暫停評等的公司不畫。文字放不下的公司只留圓點，停留看名稱、點開看檔案。</span></div><div class="pb chart"><div class="scw">${scatter(all)}</div><div class="scm">${scatter(all,true)}</div></div></div>
+  <div class="panel"><div class="ph"><h3>個股一覽</h3>
    <div class="filters">${["全部",...INV_T].map(l=>`<button class="fbtn" data-if="${l}" aria-pressed="${l===invFilter}" ${l!=="全部"&&!cnt(l)?'style="opacity:.55"':""}>${l}${l==="全部"?"（"+all.length+"）":"（"+cnt(l)+"）"}</button>`).join("")}</div></div>
-   ${showTbl?`<div class="tbl"><table><thead><tr><th>公司</th><th>分級</th><th>收支關卡</th><th class="n">收盤</th><th class="n">模型目標價</th><th class="n">上檔空間</th><th>估值評等</th><th>個股模型</th></tr></thead><tbody>${tr||`<tr><td colspan="8" class="note" style="padding:14px">目前沒有「${esc(invFilter)}」的個股。</td></tr>`}</tbody></table></div>`:""}</div>
-  ${showSeg?`<div class="panel"><div class="ph"><h3>未上市分部（視同未上市公司評估）</h3><span class="tagx">十億美元</span></div><div class="tbl"><table><thead><tr><th>分部</th><th class="n">低（情境 C）</th><th class="n">基準（加權）</th><th class="n">高（情境 A）</th><th>分級</th><th>個股模型</th></tr></thead><tbody>${sg}</tbody></table></div></div>`:""}`;
+   ${showTbl?`${SW}<div class="tbl"><table><thead><tr><th>公司</th><th>分級</th><th class="n">上檔空間</th><th>兩種方法</th><th>把握</th><th>收支關卡</th><th class="n">收盤</th><th class="n">模型目標價</th><th>個股模型</th></tr></thead><tbody>${tr||`<tr><td colspan="9" class="note" style="padding:14px">目前沒有「${esc(invFilter)}」的個股。</td></tr>`}</tbody></table></div>
+   <div class="note" style="padding:12px 16px;line-height:1.8">接近評等線：離分級界線 ${(D.meta.near*100).toFixed(0)} 個百分點以內，每週換價就可能跳一級，不代表看法改變。<br>兩法不一致：${listed.filter(r=>r.v.mflag==="兩法不一致"&&r.tier!=="暫停評等").length} 家兩種方法差兩級以上；平均後即使是「中立」，也代表不確定，不代表估值合理。<br>收支關卡：模型期間（FY2026–FY2030，中間情境）自由現金流扣股利合計為負的有 ${neg.length} 家；其中評價買進以上的改列「收支不足」。<br>股價：最近 ${esc(last)} 收盤，每週更新；目標價是最新一份模型的值（模型內現價日${esc(mpdTop(own))}）。${old.length?`沿用較早收盤：${old.map(r=>esc(short(r.p.name))+" "+esc(r.v.close_date)).join("、")}。`:""}${(Date.now()-new Date(last))/864e5>14?"<b>最新收盤距今已超過兩週，評等可能已和現價脫節。</b>":""}</div>`:""}</div>
+  ${showSeg?`<div class="panel"><div class="ph"><h3>未上市分部：只給價值區間，不給評等</h3><span class="tagx">十億美元</span></div>${SW}<div class="tbl"><table><thead><tr><th>分部</th><th class="n">悲觀情境</th><th class="n">中間情境</th><th class="n">樂觀情境</th><th class="n">三情境加權</th><th>怎麼讀</th><th>個股模型</th></tr></thead><tbody>${sg}</tbody></table></div><div class="note" style="padding:12px 16px">兩家的折現率與價值口徑不同，不宜直接比大小。</div></div>`:""}`;
   document.querySelectorAll("#v-invest .fbtn").forEach(b=>b.onclick=()=>{invFilter=b.dataset.if;vInvest();});}
 /* ---------- 04 公司檔案（格式同 AI 算力地圖） ---------- */
 function vProfiles(){
   let h=`<div class="head"><span class="label">視角 04</span><h2>公司檔案：先懂公司，再看數字</h2>
-  <p>每家一份背景資料：在做什麼、主要產品與營收占比、市場位置、管理層、同業競爭、主要客戶與前十大股東、近期重大事件與需要觀察的事項。點卡片開啟。主文不夾出處：滑鼠停在數字（虛線底）或 ⓘ 上可看資料出處，各頁底部也列出全部出處。跨圖公司的檔案在 AI 算力地圖。已完成 ${D.meta.n_prof} / ${D.meta.n_prof_need} 家。</p></div>`;
+  <p>每家一份背景資料：做什麼、營收占比、市場位置、管理層、客戶與股東、近期事件。點卡片開啟；數字的出處停在虛線底或 ⓘ 上可看。跨圖公司的檔案在 AI 算力地圖。</p></div>`;
   for(const g of G){
     const seen=new Set(); const list=D.positions.filter(p=>p.grp===g.code).sort((a,b)=>b.score-a.score).filter(p=>{const k=PKEY[p.tk]||p.tk; if(seen.has(k))return false; seen.add(k); return true;});
     h+=`<div class="grp">線 ${esc(g.code)}｜${esc(g.name)}</div><div class="pgrid">${list.map(p=>{const pf=pfOf(p.tk);
@@ -217,8 +253,8 @@ function valPane(tk){
   const v=p.val_key?D.valuation[p.val_key]:null; const s=rows.map(r=>r.seg_key&&D.segvals[r.seg_key]).find(Boolean);
   let kv=rows.map(r=>`<dt>線 ${esc(r.grp)}｜${esc(r.segname)}</dt><dd>地位 ${f1(r.score)}（第 ${r.rank} 名）｜${esc(r.basis)} <span class="stnote">${esc(r.tag)}</span><br><span class="stnote">實體 AI 營收曝險（判斷，不進分數）：${esc(r.exp)}</span></dd>`).join("");
   kv+=`<dt>地圖歸屬</dt><dd>${esc(p.mapnote)}</dd>`;
-  if(v) kv+=`<dt>模型目標價</dt><dd>${v.tp===null?"台股不公開":V(num(v.tp)+" "+esc(v.ccy),v.tp_src)}</dd><dt>收盤</dt><dd>${V(num(v.close)+"（"+esc(v.close_date)+"）",v.close_src)}</dd><dt>上檔空間／估值評等</dt><dd>${V(pct(v.up),v.up_src)}／${esc(v.vtier)}</dd><dt>收支關卡</dt><dd>${V(num(v.gate,1)+"（"+(v.gate>=0?"通過":"入不敷出")+"）",v.gate_src)}</dd><dt>最終分級</dt><dd><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span></dd><dt>模型檔</dt><dd><code>${esc(v.mfile)}</code></dd>`;
-  if(s) kv+=`<dt>分部價值</dt><dd>${V(num(s.lo,1)+"／"+num(s.base,1)+"／"+num(s.hi,1)+" 十億美元（低／基準／高）",s.src)}</dd><dt>說明</dt><dd>${esc(s.note)}</dd><dt>模型檔</dt><dd><code>${esc(s.mfile)}</code></dd>`;
+  if(v) kv+=`<dt>模型目標價</dt><dd>${v.tp===null?"台股不公開":V(num(v.tp)+" "+esc(v.ccy),v.tp_src)}</dd><dt>收盤</dt><dd>${V(num(v.close)+"（"+esc(v.close_date)+"）",v.close_src)}</dd>${v.tier==="暫停評等"?`<dt>暫停評等</dt><dd>${esc(v.susp)}（${esc(v.susp_date)}）</dd>`:`<dt>上檔空間／估值評等</dt><dd>${V(pct(v.up),v.up_src)}／${esc(v.vtier)}</dd>`}${v.dcf_up!==null&&v.dcf_up!==undefined?`<dt>兩種方法</dt><dd>現金流折現 ${pct0(v.dcf_up)}｜同業 ${pct0(v.cmp_up)}${v.mflag?`　<span class="tagm">${esc(v.mflag)}</span>`:""}</dd>`:v.mflag==="只有一種方法"?"<dt>兩種方法</dt><dd>只有一種方法（分部加總）</dd>":""}${v.conf?`<dt>把握</dt><dd>${v.conf_moved?`評等已變，待重查：${esc(v.conf_date)} 檢查時是${esc(v.conf_tier)}（${esc(v.conf)}），之後變${esc(v.tier)}`:`${esc(v.conf)}：${esc(v.conf_why)}（檢查日期 ${esc(v.conf_date)}）`}</dd>`:""}<dt>收支關卡</dt><dd>${V(num(v.gate,1)+"（"+(v.gate>=0?"通過":"入不敷出")+"）",v.gate_src)}</dd><dt>最終分級</dt><dd><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span></dd><dt>使用的模型</dt><dd>${esc(v.mfile)}</dd>`;
+  if(s) kv+=`<dt>分部價值</dt><dd>${V(num(s.lo,1)+"／"+num(s.mid,1)+"／"+num(s.hi,1)+" 十億美元（悲觀／中間／樂觀情境）；三情境加權 "+num(s.base,1),s.src)}</dd><dt>說明</dt><dd>${esc(s.note)}</dd><dt>使用的模型</dt><dd>${esc(s.mfile)}</dd>`;
   if(!v&&!s) kv+=`<dt>估值</dt><dd>本專案未建立個股模型</dd>`;
   return `<section class="dsec"><h3>產業地位與估值</h3><dl class="kv">${kv}</dl></section>`;}
 function modelPane(tk){
@@ -227,11 +263,11 @@ function modelPane(tk){
   return keys.map(k=>{const m=MD[k], v=D.valuation[k], sg=D.segvals[k];
     if(!m)return `<section class="dsec"><h3>${esc(k)}</h3><div class="pending">這家公司的模型成品尚未放上網站。</div></section>`;
     const u0=mUrl(m), xu=u0.replace(/[^/]*$/,"")+encodeURIComponent(m.xlsx), u=rUrl(m), rd=!!m.read;
-    const card=v?[["成品日期",esc(m.date)],["模型目標價",v.tp===null?"台股不公開":num(v.tp)+" "+esc(v.ccy)],[esc(v.close_date)+" 收盤",num(v.close)],["上檔空間",pct(v.up)],["可投資性",`<span class="pill ${esc(v.tier)}">${esc(v.tier)}</span>`]]
-      :[["成品日期",esc(m.date)],["低（情境 C）",num(sg.lo,1)],["基準（加權）",num(sg.base,1)],["高（情境 A）",num(sg.hi,1)],["可投資性",'<span class="pill 未上市">未上市</span>']];
+    const card=v?[["成品日期",esc(m.date)],["模型目標價",v.tp===null?"台股不公開":num(v.tp)+" "+esc(v.ccy)],[esc(v.close_date)+" 收盤",num(v.close)],["上檔空間",v.tier==="暫停評等"?"—":pct(v.up)],["可投資性",`<span class="pill ${esc(v.tier)}">${esc(v.tier)}</span>`]]
+      :[["成品日期",esc(m.date)],["悲觀情境",num(sg.lo,1)],["中間情境",num(sg.mid,1)],["樂觀情境",num(sg.hi,1)],["三情境加權",num(sg.base,1)],["可投資性",'<span class="pill 未上市">未上市</span>']];
     return `<section class="dsec"><h3>${rd?esc(m.read.name)+" 個股閱讀頁 · "+esc(m.read.ver):esc(m.title)+" · "+esc(m.ver)}${m.home!=="實體 AI 地圖"?' <span class="xbadge">跨圖</span>':""}</h3>
     <div class="mcard">${card.map(([a,b])=>`<div><div class="k">${a}</div><div class="v mono">${b}</div></div>`).join("")}</div>
-    <p class="note">${rd?`以下是${esc(m.home)}個股模型 ${esc(m.read.model_ver||m.ver)} 的閱讀版（${esc(m.read.date)}）：先講結論，再看估值、敏感度與損益；頁上每個數字都讀自該模型的計算結果。`:`以下嵌入${esc(m.home)}的模型成品（HTML 版，與 Excel 版 <code>${esc(m.xlsx)}</code> 同一版次）。數字的權威在 Excel 版。`}${sg?"分部價值單位：十億美元。":""}${v&&v.mpd&&v.mpd!==v.close_date?`模型內現價日為 ${esc(v.mpd)}；本網站上檔空間以 ${esc(v.close_date)} 收盤計算。`:""}</p>
+    <p class="note">${rd?`以下是${esc(m.home)}個股模型 ${esc(m.read.model_ver||m.ver)} 的閱讀版（${esc(m.read.date)}）：先講結論，再看估值、敏感度與損益；頁上每個數字都讀自該模型的計算結果。`:`以下嵌入${esc(m.home)}的模型成品（HTML 版，與 Excel 版同一版次）。數字的權威在 Excel 版。`}${sg?"分部價值單位：十億美元。":""}${v&&v.mpd&&v.mpd!==v.close_date?`模型內現價日為 ${esc(v.mpd)}；本網站上檔空間以 ${esc(v.close_date)} 收盤計算。`:""}</p>
     ${rd&&v&&m.read.px_date&&m.read.px_date!==v.close_date?`<p class="note flagnote">注意：閱讀頁的現價日是 ${esc(m.read.px_date)}；上方卡片的上檔空間與評等是用 ${esc(v.close_date)} 收盤算的，兩者的上檔空間不同，評等也可能不同。以卡片為準。</p>`:""}
     <p><a class="mopen" href="${esc(u)}" target="_blank" rel="noopener">${rd?"在新分頁開啟閱讀頁":"在新分頁開啟完整模型"} ↗</a> <a class="mopen" href="${esc(xu)}" target="_blank" rel="noopener">下載${rd?"模型 ":""}Excel</a></p>
     <iframe class="mframe" src="${esc(u)}" loading="lazy" title="${esc(rd?m.read.name+" 個股閱讀頁":m.title)}"></iframe></section>`;}).join("");}
@@ -242,9 +278,9 @@ function decorateMix(root){root.querySelectorAll(".ptbl").forEach(t=>{const hs=[
 function openDrawer(tk){
   const p=D.positions.find(x=>x.tk===tk); if(!p)return; curTk=tk; lastFocus=document.activeElement;
   const pf=p.cross?null:pfOf(tk); const m=pf?pf.meta:{}; const v=p.val_key?D.valuation[p.val_key]:null;
-  const stats=[["產業位置",`線 ${esc(p.grp)}｜${esc(SEG[p.seg].code)}`],["地位分數",`${f1(p.score)} · 第 ${p.rank} 名`],["分級",`<span class="pill ${esc(p.tier)}">${esc(p.tier)}</span>`],["上檔空間",v?pct(v.up):"—"]];
+  const stats=[["產業位置",`線 ${esc(p.grp)}｜${esc(SEG[p.seg].code)}`],["地位分數",`${f1(p.score)} · 第 ${p.rank} 名`],["分級",`<span class="pill ${esc(p.tier)}">${esc(p.tier)}</span>`],["上檔空間",v&&v.tier!=="暫停評等"?pct(v.up):"—"]];
   const start=pf?0:5;
-  $("#drawer").innerHTML=`<div class="dh"><div class="row1"><div><div class="sub">${esc(p.segname)} · ${m.listing||esc(p.tk+"｜"+p.mkt)}${p.asia?"｜亞太掛牌":""}</div><h2 id="dname">${esc(short(p.name))}</h2>${p.obs?`<div class="xnote"><span class="xbadge obsb">觀察</span> ${esc(p.obs)}。閱讀頁與本列保留，評等不再隨每週收盤與新財報更新。</div>`:""}${p.cross?`<div class="xnote"><span class="xbadge">跨圖</span> 主圖為 AI 算力地圖：公司檔案、目標價與評等以該圖為準。</div>`:""}</div><button class="close" id="dclose">關閉 Esc</button></div>
+  $("#drawer").innerHTML=`<div class="dh"><div class="row1"><div><div class="sub">${esc(p.segname)} · ${m.listing||esc(p.tk+"｜"+p.mkt)}${p.asia?"｜亞太掛牌":""}</div><h2 id="dname">${esc(short(p.name))}</h2>${p.obs?`<div class="xnote"><span class="xbadge obsb">觀察</span> ${esc(p.obs)}。閱讀頁與本列保留，評等不再隨每週收盤與新財報更新。</div>`:""}${p.cross?`<div class="xnote"><span class="xbadge">跨圖</span> ${p.seg_key==="WAYMO"?"分部折現看本圖；Alphabet 目標價與評等看 AI 算力地圖。":"公司檔案、目標價與評等以 AI 算力地圖為準。"}</div>`:""}</div><button class="close" id="dclose">關閉 Esc</button></div>
    <div class="one">${pf?pf.oneliner:(p.cross?`<a class="xlink" href="../#profiles">在 AI 算力地圖看公司檔案 ↗</a>`:"公司檔案撰寫中。")}</div>
    ${pf?`<div class="dmeta" style="color:var(--navy-muted)">${["name_full","hq","founded","employees","fiscal_year_end","asof"].filter(k=>m[k]).map(k=>`<span class="mi"><span>${{name_full:"全名",hq:"總部",founded:"成立",employees:"員工",fiscal_year_end:"會計年度結束",asof:"資料日"}[k]}</span><b style="color:var(--navy-ink)">${m[k]}</b></span>`).join("")}</div>`:""}</div>
    <div class="dstats">${stats.map(([k,x])=>`<div><div class="k">${k}</div><div class="v">${x}</div></div>`).join("")}</div>
@@ -254,16 +290,23 @@ function openDrawer(tk){
   $("#drawer").hidden=false; $("#scrim").hidden=false; document.body.style.overflow="hidden"; $("#dclose").focus();}
 function closeDrawer(){$("#drawer").hidden=true;$("#scrim").hidden=true;document.body.style.overflow="";curTk=null;lastFocus?.focus?.();}
 function vMethod(){
-  $("#v-method").innerHTML=`<div class="head"><span class="label">附錄</span><h2>方法與限制</h2><p>網站只呈現資料活頁簿重算後的值，不做計算。</p></div><dl class="def">
-  <dt>資料來源</dt><dd>線的數字只讀本專案線模型成品；個股估值只讀個股模型成品（Val 頁目標價、收支關卡）；產業地位抄錄自本專案產業地位活頁簿；全部經資料活頁簿 <code>${esc(D.meta.book)}</code>。</dd>
-  <dt>線與分組</dt><dd>線 1–5 為應用端（Robotaxi、智慧車、工業機器人、人形機器人、倉儲物流自動化），線 6 為共用零組件，依功能分 6A 傳動與致動、6B 感知、6C 末端執行、6D 運算、電池與線束（研究判斷，只影響呈現，不影響地位分數與估值；活頁簿「地圖分組」頁）。產業地位活頁簿的「所屬線」原文仍用舊編號（1a／1b／2a／2b／3）。</dd>
-  <dt>收盤</dt><dd>${esc(D.meta.price_note)}</dd>
-  <dt>跨圖</dt><dd>與 AI 算力地圖重複的公司照列、計入排名；主圖＝持有個股模型的專案所屬地圖，公司檔案、目標價與評等只讀主圖。</dd>
-  <dt>個股模型</dt><dd>公司檔案的「個股模型」分頁嵌入模型成品的 HTML 版（共用產生器 <code>tools/company_html</code>，與 Excel 版同一版次）；本專案模型發布在 <code>physical_ai/models/</code>，跨圖公司連 AI 算力地圖的模型頁。</dd>
-  <dt>未上市分部</dt><dd>Waymo、Tesla Robotaxi 視同未上市公司，以分部 DCF 估值，只給價值區間，不給目標價；Tesla 個股模型的分部加總讀 Tesla Robotaxi 分部價值。</dd>
-  <dt>公司檔案</dt><dd>格式同 AI 算力地圖：數字只取自本專案檔案，本專案沒有的寫「本專案未建立」；管理層、主要客戶、前十大股東與近期事件取自公開資料並標出處（外部、未經本專案檢核）。背景知識用途，不是投資結論。</dd>
-  <dt>觀察名單（未計分）</dt><dd>${D.watch.map(w=>esc(w["公司"])+"（"+esc(w["說明"])+"）").join("；")}</dd>
-  <dt>限制</dt><dd>產業地位的市場份額未逐家查證；本專案未建模的公司顯示「未估值」；數字為模型輸出，不是獨立證據；本網站不構成投資建議。</dd></dl>`;}
+  const P=D.params, un=[...new Set(D.positions.filter(p=>p.tier==="未上市"&&!p.seg_key).map(p=>short(p.name)))];
+  $("#v-method").innerHTML=`<div class="head"><span class="label">附錄</span><h2>方法與限制</h2><p>頁面上的數字與句子都由資料活頁簿的值產生，每週換價後自動更新；標明檢查日期的除外。</p></div><dl class="def">
+  <dt>全成本與營運成本</dt><dd>全成本含車輛、營運、研發與平台費用；營運成本不含後兩項。本圖比門檻一律用全成本，否則 Robotaxi 會看起來太早賺錢。</dd>
+  <dt>悲觀情境</dt><dd>各線最關鍵的幾項假設同時取不利的值，不是所有假設都取最壞。倉儲的悲觀情境拿同一組條件下的人工成本來比。工業機器人列的區間只改一項，兩項同時不利的結果寫在小字。</dd>
+  <dt>Robotaxi 的門檻</dt><dd>一律比營運商自己的車資（中國比當地自家車資）。全美平均車資與人類叫車只作對照：平均車資是模型假設，和各家定價還沒對齊。</dd>
+  <dt>低、高怎麼來</dt><dd>各線模型的情境不完全相同：有的是樂觀與悲觀，有的是出貨多與少，有的只換零件單價。頁面一律由小排到大，並在括號註明方向。</dd>
+  <dt>2030 年市場</dt><dd>各項取自不同線模型與口徑，有重疊（例如零組件已含在整機與系統裡），不能相加。Robotaxi 是乘客車資，不是營運商利潤。</dd>
+  <dt>地位分數</dt><dd>不可替代性分＝（次產業分＋公司重要性分）÷ 2，1、2、3 級分別得 ${P.s_irr1}、${P.s_irr2}、${P.s_irr3} 分；市場位置 1 到 4 分別得 ${P.s_pos1}、${P.s_pos2}、${P.s_pos3}、${P.s_pos4} 分。地位分數＝${P.w_irr*100}% 不可替代性分＋${P.w_pos*100}% 市場位置分＋${P.w_vc*100}% 價值鏈分量。</dd>
+  <dt>價值鏈分量</dt><dd>零組件看它占人形每台材料成本的比例（人形線模型）：${P.vc_t1*100}% 以上 ${P.vc_s1} 分、${P.vc_t2*100}–${P.vc_t1*100}% ${P.vc_s2} 分、${P.vc_t3*100}–${P.vc_t2*100}% ${P.vc_s3} 分、更低 ${P.vc_s4} 分。級距是本專案判斷。Robotaxi、整機、倉儲、線控底盤、LiDAR、代工等不在人形材料成本裡的，分量直接由本專案判斷。</dd>
+  <dt>兩種方法</dt><dd>目標價多半由現金流折現與同業倍數加權。各自單獨算出的上檔差兩級以上，標「兩法不一致」；差一級而且一正一負，標「方向相反」。這時平均出來的「中立」代表不確定，不代表估值合理。</dd>
+  <dt>把握</dt><dd>2026-12-25 對部分公司逐一檢查：可以依據＝合理改動大多不會翻評等；把握低＝離界線近，或換一種合理做法就差一級；還不能判斷＝合理做法給出不同方向。這是當天的人工結論，不隨換價更新；檢查後評等若已改變，表上改標「評等已變，待重查」，不再顯示當時的原因。</dd>
+  <dt>收盤與評等</dt><dd>${esc(D.meta.price_note)}模型過時的公司列為「暫停評等」，不計入家數。</dd>
+  <dt>未上市分部</dt><dd>Waymo、Tesla Robotaxi 視同未上市公司，用現金流折現給價值區間，不給目標價。三情境權重為 25%、50%、25%。</dd>
+  <dt>未上市公司</dt><dd>${esc(un.join("、"))} 沒有個股模型，標「未上市」。</dd>
+  <dt>跨圖公司</dt><dd>與 AI 算力地圖重複的公司照列、計入排名；公司檔案、目標價與評等以 AI 算力地圖為準。</dd>
+  <dt>只列名、未計分</dt><dd>${D.watch.map(w=>esc(w["公司"])+"（"+esc(w["說明"])+"）").join("；")}</dd>
+  <dt>限制</dt><dd>產業地位的市場份額沒有逐家查證；數字是模型輸出，不是獨立證據；本網站不構成投資建議。資料版本：${esc(D.meta.book)}。</dd></dl>`;}
 const views=["lines","position","invest","profiles","method"];
 function show(v){if(!views.includes(v))v="lines"; document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v)); document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!=="v-"+v); if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);}
 document.addEventListener("click",e=>{
@@ -280,7 +323,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#drawer").hidde
   document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-src]"); el?showT(el):hide();});
   document.addEventListener("scroll",hide,true);})();
 $("#m-ver").textContent=D.meta.version; $("#m-built").textContent=D.meta.built; $("#m-px").textContent=D.meta.close_date;
-$("#foot").innerHTML=`AI實體應用 · 研究整理，非投資建議。數字來源與版本見「方法與限制」。資料活頁簿 ${esc(D.meta.book)}。`;
+$("#foot").innerHTML=`AI實體應用 · 研究整理，非投資建議。數字來源與版本見「方法與限制」。${esc(D.meta.book)}。`;
 kpis();lead(); vLines(); vPosition(); vInvest(); vProfiles(); vMethod(); show((location.hash||"").slice(1));
 </script>
 </html>

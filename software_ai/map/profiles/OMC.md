@@ -7,7 +7,7 @@ hq: 美國紐約州紐約市 [外部・未經本專案檢核：10-K FY2025]
 founded: 1986（紐約州公司）[外部・未經本專案檢核：10-K FY2025]
 employees: 約 120,000（2025-12-31，含 IPG）[本專案：research_omnicom.md (4)]
 fiscal_year_end: 12 月底
-asof: 2026-12-19
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -37,11 +37,11 @@ asof: 2026-12-19
 - AI 營收、自營媒體毛利率、計費工時都未揭露 [本專案：research_omnicom.md (9)]。
 
 ## 市場定位與產業位置
-- 在地圖「廣告代理與行銷服務」次產業中，5 家覆蓋公司裡地位分數最高（73.5，與 Publicis 並列）[本專案：map/dist/data.json AGY]。
-- 該次產業的計價是佣金加人力；AI 對它的方向在地圖上標為「侵蝕」，依據是平台自動投放（Advantage+、PMax）直接替代代理商的工作 [本專案：map/dist/data.json AGY，Analogy]。
+- 在本圖歸在「廣告代理與行銷服務」次產業；併入 IPG 後是全球最大的廣告集團 [本專案：產業地位資料]。
+- 計價是佣金加人力；AI 帶來的壓力是廣告平台的自動投放（Advantage+、PMax）直接替代代理商的工作 [判斷]。
 - 規模與資料是主要防線：Acxiom 的身分資料、Flywheel 的電商、Omni 平台，讓它在平台 AI 投放時代仍能做跨平台調度 [本專案：research_omnicom.md (8) 多方]。
 - 客戶分散：最大客戶占營收 1.8%，前 100 大客戶約 52.7%（截至 2026-09-30 的 12 個月）[本專案：research_omnicom.md (1)]。
-- 本專案模型的推論成本只占營收約 0.02%。AI 的影響在人力服務定價與媒體份額，不在算力成本 [本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A8]。
+- 本專案模型的推論成本只占營收約 0.02%。AI 的影響在人力服務定價與媒體份額，不在算力成本 [本專案：20261224_Omnicom個股模型_v0.2.xlsx README!A8]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -61,11 +61,11 @@ asof: 2026-12-19
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Publicis（PUB） | 媒體、創意、資料（Epsilon） | TTM 營收約 €18.1B；P/S 1.41 倍 | [本專案：peer_ps_20261218_omnicom.json；research_omnicom.md (10)] |
+| Publicis（PUB） | 媒體、創意、資料（Epsilon） | TTM 營收約 €18.1B；P/S 1.46 倍 | [本專案：peer_ps_20261225_omnicom.json；research_omnicom.md (10)] |
 | WPP（WPP） | 媒體、創意、公關 | TTM 營收約 £13.3B；P/S 0.33 倍 | [本專案：同上] |
-| Dentsu（4324） | 日本與國際廣告 | TTM 營收約 ¥1.49 兆；P/S 0.59 倍 | [本專案：同上] |
-| Havas（HAVAS） | 創意、媒體 | TTM 營收約 €3.0B；P/S 0.60 倍 | [本專案：同上] |
-| Omnicom 自身 | — | P/S 0.95 倍 | [本專案：同上] |
+| Dentsu（4324） | 日本與國際廣告 | TTM 營收約 ¥1.49 兆；P/S 0.61 倍 | [本專案：同上] |
+| Havas（HAVAS） | 創意、媒體 | TTM 營收約 €3.0B；P/S 0.61 倍 | [本專案：同上] |
+| Omnicom 自身 | — | P/S 1.01 倍 | [本專案：同上] |
 
 - 同業分化明顯：
   - Publicis 2026 前三季淨營收有機 +4.8%；
@@ -93,10 +93,10 @@ asof: 2026-12-19
 - **成本結構：** 第三方服務成本占營收與薪資成本占營收。
   - 為什麼重要：自營媒體取代人力服務的速度，對應模型的媒體淨效果 u 與自動化比例 a。2026 前三季分別為 22.9% 與約 46%。
   - 下一個時點：FY2026 財報（2027-02，日期未確認）。
-  - 依據：[本專案：research_omnicom.md (4)；20261219_Omnicom個股模型_v0.1.xlsx In 頁]
+  - 依據：[本專案：research_omnicom.md (4)；20261224_Omnicom個股模型_v0.2.xlsx In 頁]
 - **員工數與核心營收：** 員工數下降而核心營收持平，是命題的可證偽指標。
   - 下一個時點：同上。
-  - 依據：[本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A4]
+  - 依據：[本專案：20261224_Omnicom個股模型_v0.2.xlsx README!A4]
 - **Advertising 業務線成長：** 創意與製作最直接受 AI 生成內容影響。
   - 下一個時點：每季 10-Q 營收分解。
   - 依據：[本專案：README!A4]
@@ -108,10 +108,10 @@ asof: 2026-12-19
   - 依據：[本專案：research_omnicom.md (10)]
 - **AI 淨效果情境：** 情境 B 的 FY2032 淨效果為 −US$1.99B（新服務 1.25、定價侵蝕 −2.03、自製流失 −1.25、媒體淨增量 0.04）。
   - 下一個時點：每季更新研究包。
-  - 依據：[本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A3]
+  - 依據：[本專案：20261224_Omnicom個股模型_v0.2.xlsx README!A3]
 
 ## 來源
-1. 本專案：`software_ai/omnicom/data/research_omnicom.md`；`software_ai/omnicom/data/facts_omnicom.csv`；`software_ai/omnicom/README.md`；`software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx`（README、In）；`software_ai/data/relmult_hist/out/peer_ps_20261218_omnicom.json`；`software_ai/map/dist/data.json`
+1. 本專案：`software_ai/omnicom/data/research_omnicom.md`；`software_ai/omnicom/data/facts_omnicom.csv`；`software_ai/omnicom/README.md`；`software_ai/omnicom/dist/20261224_Omnicom個股模型_v0.2.xlsx`（README、In）；`software_ai/data/relmult_hist/out/peer_ps_20261225_omnicom.json`；`software_ai/map/dist/data.json`
 2. [Omnicom 10-Q 2026 Q3（SEC）](https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm)（2026-10-23）
 3. [Omnicom 10-K FY2025（SEC）](https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm)（2026-02-20）
 4. Omnicom 8-K 2026-10-22（SEC 0000029989-26-000024）：Q3 2026 新聞稿與法說簡報

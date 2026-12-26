@@ -37,8 +37,7 @@ FY2026（2025-04～2026-03）合併營收 RMB 1,023,670M [本專案：data/facts
 - 資本支出：FY27 上半年購置物業及設備 RMB 118,155M（上年同期 70,177M）；公司定義自由現金流 −79,142M [本專案：research_alibaba.md (3)]。
 
 ## 市場定位與產業位置
-- 本圖把阿里巴巴歸在電商與本地服務平台次產業（ECM），重要性 1、市場位置 1，AI 方向「分歧」：電商可能被第三方 AI 代理繞過，雲端則是 AI 的直接受益者 [本專案：software_ai/map/build_position.py BABA-EC 列，判斷]。
-- 整家公司模型在本圖（software_ai/alibaba），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「電商、旅遊與本地服務平台」次產業：電商可能被第三方 AI 代理繞過，雲端則是 AI 的直接受益者 [判斷]。
 - 雲端的限制：出口管制限制先進 GPU 取得，管理層稱 20 GW 算力目標可能因此下修 [本專案：research_alibaba.md (4)，Interested-party]。
 - 電商的壓力：中國電商營收年減，即時零售補貼仍在燒錢；即時零售單獨虧損未揭露 [本專案：research_alibaba.md (5)(8)]。
 
@@ -53,11 +52,11 @@ FY2026（2025-04～2026-03）合併營收 RMB 1,023,670M [本專案：data/facts
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| 拼多多（PDD） | 中國電商 | 本圖另列（PDD 列，個股模型 software_ai/pdd） | [本專案：companies.d/alibaba.json] |
+| 拼多多（PDD） | 中國電商 | 本圖另列 | [本專案：companies.d/alibaba.json] |
 | 京東（JD） | 中國電商、即時零售 | 本專案未建立 | [本專案：companies.d/alibaba.json] |
-| 美團（3690） | 即時零售與本地生活 | 本圖另列（個股模型 software_ai/meituan） | [本專案：companies.d/alibaba.json] |
+| 美團（3690） | 即時零售與本地生活 | 本圖另列 | [本專案：companies.d/alibaba.json] |
 | 騰訊、百度 | 中國雲與 AI 平台 | 騰訊本圖另列；百度在實體 AI 地圖 | [本專案：companies.d/alibaba.json] |
-| Amazon | 電商＋大型雲（唯一同構公司） | 整家公司模型在 AI供應鏈 | [本專案：research_alibaba.md (7)] |
+| Amazon | 電商＋大型雲（唯一同構公司） | 整家公司模型在 AI 算力地圖 | [本專案：research_alibaba.md (7)] |
 
 - 同業名單在看估值結果前定好：只用電商同業會低估雲的倍數，只用雲同業會高估電商的倍數 [本專案：research_alibaba.md (7)]。
 

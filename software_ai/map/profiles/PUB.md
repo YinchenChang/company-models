@@ -7,11 +7,11 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 約 114,000（2025-12-31）[本專案：data/facts_publicis.csv，Interested-party（公司自揭約數）]
 fiscal_year_end: 12 月底（半年報為主，另有季營收公告）
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
-全球前三大廣告集團中資料與科技轉型最深的一家：替品牌做媒體採購、創意製作、第一方資料與科技顧問，收入多按人力與專案計費；AI 方向「分歧」：AI 會壓縮按工時計價的製作與採購人力，但資料平台（Epsilon、2026 年第四季併入的 LiveRamp）有機會把收費轉成資料與平台費 [本專案：software_ai/publicis/README.md 命題 1，判斷]。
+全球前三大廣告集團中資料與科技轉型最深的一家：替品牌做媒體採購、創意製作、第一方資料與科技顧問，收入多按人力與專案計費；AI 的影響兩面都有：AI 會壓縮按工時計價的製作與採購人力，但資料平台（Epsilon、2026 年第四季併入的 LiveRamp）有機會把收費轉成資料與平台費 [本專案：software_ai/publicis/README.md 命題 1，判斷]。
 
 ## 公司在做什麼
 - Connected Media：媒體策劃與採購、Epsilon 第一方資料與身分辨識、零售與電商行銷；占淨營收約 62%（2026 第三季）[本專案：data/facts_publicis.csv，Interested-party]。
@@ -35,8 +35,7 @@ FY2025 營收 17,399 百萬歐元，其中代墊 2,852、淨營收 14,547 [本�
 - 美國占淨營收約 59%（2026 第三季）[本專案：facts_publicis.csv，Interested-party]。
 
 ## 市場定位與產業位置
-- 本圖歸在廣告代理與行銷服務次產業（AGY），重要性 1、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py PUB 列，判斷]。
-- 個股模型在本圖（software_ai/publicis），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「廣告代理與行銷服務」次產業 [本專案：產業地位資料]。
 - 淨營收有機成長 FY2025 +5.6%、2026 前九月 +4.8%，領先多數同業 [本專案：facts_publicis.csv，Interested-party]。
 - 人事成本占淨營收 65.6%（2026 上半年，上年同期 66.7%），AI 省下的工時是承重變數 [本專案：facts_publicis.csv；README 承重輸入 2]。
 
@@ -51,12 +50,12 @@ FY2025 營收 17,399 百萬歐元，其中代墊 2,852、淨營收 14,547 [本�
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Omnicom（OMC） | 全球最大廣告集團（已併 Interpublic）；本圖另列 | P/S 0.95 倍 | [本專案：README 同業節；data/relmult_hist/peer_ps.d/20261218/publicis.csv] |
+| Omnicom（OMC） | 全球最大廣告集團（已併 Interpublic）；本圖另列 | P/S 1.01 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_publicis.json] |
 | WPP | 歐洲最大，業務組成最接近 | P/S 0.33 倍 | [本專案：同上] |
-| 電通 Dentsu | 日本最大，海外業務占比高 | P/S 0.59 倍 | [本專案：同上] |
-| Havas | 歐洲，2024 年自 Vivendi 分拆 | P/S 0.60 倍 | [本專案：同上] |
+| 電通 Dentsu | 日本最大，海外業務占比高 | P/S 0.61 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_publicis.json] |
+| Havas | 歐洲，2024 年自 Vivendi 分拆 | P/S 0.61 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_publicis.json] |
 
-- 同業 P/S 中位 0.59 倍，Publicis 1.41 倍（2026-12-18 現價口徑）；歷史相對倍數在 2023-12 前後斷成兩段（1.01–1.27 對 1.95–2.61）[本專案：README 同業與相對倍數，Derived]。
+- 同業 P/S 中位 0.61 倍，Publicis 1.46 倍（2026-12-24 現價口徑）；歷史相對倍數在 2023-12 前後斷成兩段（1.01–1.27 對 1.95–2.61）[本專案：20261224_Publicis個股模型_v0.2.xlsx Val!B73、B90、README!A17，Derived]。
 - Stagwell、S4 Capital 不在共用收盤檔，Accenture Song 等沒有單獨掛牌，未列為同業 [本專案：README 同業節]。
 
 ## 主要客戶

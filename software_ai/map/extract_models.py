@@ -9,6 +9,7 @@ HTML 同法另取（可能比 xlsx 舊，記 html_matches）。
 
 用法：python3 software_ai/map/extract_models.py
 """
+import csv
 import datetime
 import glob
 import json
@@ -356,6 +357,43 @@ def ai_net(b):
     return ai_net_blocks(b)
 
 
+# ---------- AI 淨效果的同年營收（占營收 % 的分母） ----------
+# 口徑與分母列寫在 data/ai_net_basis.csv（每家一列）。營收列依「情境＋年度表頭＋列標籤」定位，不寫死儲存格；找不到就停止，不留空白。
+REV_LABEL = {"合併營收": r"(合併營收|營收合計|營收)", "淨營收": r"淨營收", "美元營收": r"美元營收"}
+REV_SHEETS = ("PL", "PL_A", "PL_C", "Seg", "Thesis")
+
+
+def basis_table():
+    with open(os.path.join(HERE, "data", "ai_net_basis.csv"), encoding="utf-8-sig") as f:
+        return {r["代號"]: r for r in csv.DictReader(f)}
+
+
+def ai_net_revenue(b, net, kind):
+    """AI 淨效果同一年度、同一情境的營收：{values, cells, label, year}。"""
+    year = max([AI_NET_YEAR] + [int(y) for y in re.findall(r"FY(20\d\d)", net["label"])])     # 標籤可能另寫「相對 FY2026」，取最晚年度
+    got = {}
+    for sheet in REV_SHEETS:
+        if sheet not in b.wb.sheetnames:
+            continue
+        rows = list(b.wb[sheet].iter_rows())
+        for i, row in enumerate(rows):
+            a = row[0].value
+            if not isinstance(a, str):
+                continue
+            t = re.sub(r"^情境 ?[ABC]｜", "", a.strip())
+            t = re.split(r"[（(]|\s*｜", t)[0].strip()
+            if not re.fullmatch(REV_LABEL[kind], t):
+                continue
+            s_ = _scenario_of(rows, i, sheet)
+            k, _ = _year_col(rows, i, year)
+            if s_ is None or s_ in got or k is None or k >= len(row) or not isinstance(row[k].value, (int, float)):
+                continue
+            got[s_] = (row[k].value, f"{sheet}!{row[k].coordinate}", a[:60])
+    if not all(x in got for x in "ABC"):
+        raise SystemExit(f"{b.rel}：找不到 AI 淨效果同年（FY{year}）的「{kind}」列（只找到情境 {sorted(got)}）；補 data/ai_net_basis.csv 或 REV_LABEL")
+    return {"values": [got[x][0] for x in "ABC"], "cells": [got[x][1] for x in "ABC"], "label": got["B"][2], "year": year, "file": b.rel}
+
+
 def gate_block(b):
     g = {"basis": b.one("Val", r"^入不敷出判定用"), "abc": None, "verdict": None}
     h = b.abc("Val", r"^收支關卡.*A／B／C") or b.abc("Val", r"^收支關卡（FY.*合計.*情境 A／B／C")
@@ -455,7 +493,13 @@ def read_model(folder, tk, tmp):
     rec["scen"] = scen_prices(b)
     rec["sbc_dcf"], rec["sbc_abc"], rec["sbc_note"] = sbc_dcf(b)
     rec["ai_net"] = ai_net(b)
+    if rec["ai_net"]:
+        bt = basis_table().get(tk)
+        if not bt:
+            raise SystemExit(f"data/ai_net_basis.csv 沒有 {tk}：新增公司要補 AI 淨效果口徑")
+        rec["ai_net"].update({"basis": bt["口徑"], "unit": bt["單位"], "rev_kind": bt["營收列"], "rev": ai_net_revenue(b, rec["ai_net"], bt["營收列"])})
     rec["sbc_status"] = sbc_status(b, rec["sbc_note"])
+    rec["rel_used"] = rel_used(b)
     rec["missing"] = [k for k in ("price", "dcf", "comp", "tp", "upside", "rating", "rec", "scen", "sbc_dcf", "ai_net")
                       if not rec.get(k)] + (["gate"] if not rec["gate"]["basis"] else [])
     return rec
@@ -474,9 +518,25 @@ def relmult(folder):
             "sens": g.get("sens"), "gaps": d.get("gaps"), "groups": [k for k in d["groups"] if k != "all"]}
 
 
+# 模型同業比較實際採用的「對同業倍數」：單一倍數者讀 In 頁基準欄；分部各用一個倍數者讀 Val 頁按營收加權的合計列。
+REL_VAL = r"^(歷史相對倍數 rel_mult (依分部營收加權|的加權平均)|rel_mult 依分部營收加權)"
+REL_KEYS = ("rel_use", "cm_adj", "rel_adj", "rel_mult", "rm_adj", "pe_rel", "rel_m", "rel_c")     # rel_c：Palantir 兩分部同值
+
+
+def rel_used(b):
+    h = b.one("Val", REL_VAL)
+    if h:
+        return {"value": h["value"], "cell": h["cell"], "weighted": True}
+    rows = {r[0].value: r for r in b.wb["In"].iter_rows() if isinstance(r[0].value, str)}
+    for k in REL_KEYS:
+        if k in rows and isinstance(rows[k][4].value, (int, float)):
+            return {"value": rows[k][4].value, "cell": f"In!{rows[k][4].coordinate}", "weighted": False}
+    raise SystemExit(f"{b.rel}：找不到同業比較採用的相對倍數（補 REL_KEYS 或 REL_VAL）")
+
+
 # ---------- 單位經濟 ----------
 ARCH = [("L", "按人力計價", "IT 服務、BPO"), ("S", "按席位計價", "CRM、設計與生產力、人資、工作流"),
-        ("A", "按廣告計價", "數位廣告"), ("U", "按用量計價", "資料平台"), ("P", "按防護範圍計價", "資安")]
+        ("A", "查詢型廣告", "數位廣告中的搜尋等查詢型廣告"), ("U", "按用量計價", "資料平台"), ("P", "按防護範圍計價", "資安")]
 YEAR_COL = {2026: "D", 2030: "H", 2032: "J"}
 SUBS5 = [("IT", "ITS", "L"), ("CRM", "CRM", "S"), ("AD", "ADS", "A"), ("DATA", "DATA", "U"), ("SEC", "SEC", "P")]
 
@@ -513,12 +573,40 @@ def unit_econ(tmp):
                                 "cell": f"{letter}!{c}{r[0].row}"} for y, c in YEAR_COL.items()}
             o[key + "_label"] = str(r[1].value)
         out["archetypes"].append(o)
+    # 一次只動一個假設（Sens 頁）：每個原型 2030 年淨效果的最低與最高，以及對應的輸入
+    ws = wb["Sens"]
+    rows = list(ws.iter_rows(min_row=4))
+    hdr = {str(c.value): k for k, c in enumerate(rows[0]) if c.value is not None}
+    for o in out["archetypes"]:
+        lo = hi = None
+        for r in rows[1:]:
+            if r[0].value in (None, "基準"):
+                continue
+            for side in ("低案", "高案"):
+                c = r[hdr[f'{o["code"]} {side}']]
+                if isinstance(c.value, (int, float)):
+                    x = {"value": c.value, "cell": f"Sens!{c.coordinate}", "input": r[0].value, "label": str(r[1].value)}
+                    lo = x if lo is None or x["value"] < lo["value"] else lo
+                    hi = x if hi is None or x["value"] > hi["value"] else hi
+        o["sens2030"] = {"lo": lo, "hi": hi}
+    # 只改一個 IT 服務假設時，五個次產業合計淨效果（2030 年，十億美元）的最低與最高
+    if "合計 低案" not in str(rows[0][15].value) or "高案" not in str(rows[0][16].value):
+        raise SystemExit("單位經濟 Sens 頁：P、Q 欄不是次產業合計（版面改了？）")
+    v = [{"value": r[k].value, "cell": f"Sens!{r[k].coordinate}", "input": r[0].value, "label": str(r[1].value)}
+         for r in rows[1:] if str(r[0].value).startswith(("L_", "SI_IT_")) for k in (15, 16) if isinstance(r[k].value, (int, float))]
+    out["it_total2030"] = {"lo": min(v, key=lambda x: x["value"]), "hi": max(v, key=lambda x: x["value"])}
+    # 頁面要引用的假設值（In 頁：名稱、低、基準、高）
+    want = {"L_a26", "S_ad32", "S_cap"} | {f"SI_{c}_pool" for c, _, _ in SUBS5} | {f"SI_{c}_g" for c, _, _ in SUBS5}
+    out["inputs"] = {r[0].value: {"lo": r[3].value, "value": r[4].value, "hi": r[5].value, "tag": r[6].value, "label": r[1].value, "cell": f"In!E{r[0].row}"}
+                     for r in wb["In"].iter_rows() if r[0].value in want}
+    if set(out["inputs"]) != want:
+        raise SystemExit(f"單位經濟 In 頁缺輸入：{sorted(want - set(out['inputs']))}")
     ws = wb["次產業"]
     for code, sub, letter in SUBS5:
         o = {"code": sub, "ue_code": code, "archetype": letter}
         head = rowcode(ws, code)
         o["label"] = str(head[1].value) if head else ""
-        for key in ("base", "net", "xfer", "netsh"):
+        for key in ("base", "pen", "incr", "eros", "inf", "net", "xfer", "netsh"):
             r = rowcode(ws, f"SI_{code}_{key}")
             if r is None:
                 continue
@@ -526,6 +614,57 @@ def unit_econ(tmp):
                                 "cell": f"次產業!{c}{r[0].row}"} for y, c in YEAR_COL.items()}
             o[key + "_unit"] = str(r[2].value)
         out["subs"].append(o)
+    return out
+
+
+# ---------- Adoptonomics（AI 營收占比、省工時、淨留存率；一律讀它的最新成品，不手抄） ----------
+def adoptonomics(tmp):
+    base = os.path.join(SW, "adoptonomics")
+    fs = [f for f in glob.glob(os.path.join(base, "dist", "*.xlsx")) if art_key(os.path.basename(f))]
+    if not fs:
+        raise SystemExit("找不到 adoptonomics/dist 成品")
+    path = max(fs, key=lambda f: art_key(os.path.basename(f)))
+    wb = openpyxl.load_workbook(path, data_only=True)
+    if not any(isinstance(c.value, (int, float)) for r in wb["Basket"].iter_rows(min_row=6, max_row=20, min_col=11, max_col=11) for c in r):
+        wb = openpyxl.load_workbook(recalc(path, tmp), data_only=True)      # 無快取值才重算
+    out = {"file": rel(path), "version": "v" + NAME_RE.match(os.path.basename(path)).group(3)}
+    ws, med, n, share, on = wb["Basket"], None, None, {}, False
+    for r in ws.iter_rows():
+        a = r[0].value
+        if not isinstance(a, str):
+            on = False
+            continue
+        if a.startswith("最新占比中位數（非同源）"):
+            med = {"value": r[1].value, "cell": f"Basket!{r[1].coordinate}"}
+        elif a.startswith("有占比的公司數"):
+            n = r[1].value
+        elif a == "序列 ID" and r[3].value == "占比 %":
+            on = True
+        elif on and isinstance(r[3].value, (int, float)):
+            share[r[1].value] = {"value": r[3].value, "period": str(r[2].value), "label": r[7].value, "cell": f"Basket!{r[3].coordinate}"}
+    if not (med and isinstance(med["value"], (int, float)) and n and share):
+        raise SystemExit(f"{out['file']}：Basket 頁找不到 AI 營收占比中位數或逐家占比（版面改了？）")
+    out.update({"median": med, "n": int(n), "share": share})
+    ts = {}
+    for r in wb["TS"].iter_rows():
+        if r[0].value in ("R1_RPS_TS", "R1_RPS_TS_CM") and isinstance(r[3].value, (int, float)):
+            cur = ts.get(r[0].value)
+            if cur is None or str(r[2].value) > cur["period"]:
+                ts[r[0].value] = {"value": r[3].value, "period": str(r[2].value), "cell": f"TS!{r[3].coordinate}"}
+    if len(ts) != 2:
+        raise SystemExit(f"{out['file']}：TS 頁找不到省工時實測（R1_RPS_TS、R1_RPS_TS_CM）")
+    out["hours_saved"] = {"all": ts["R1_RPS_TS"], "cm": ts["R1_RPS_TS_CM"]}
+    nrr = {}
+    with open(os.path.join(base, "data", "subst_nrr.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r["公司"] not in nrr or r["期末日"] > nrr[r["公司"]]["period"]:
+                nrr[r["公司"]] = {"value": float(r["淨留存率"]), "period": r["期末日"]}
+    out["nrr"] = nrr
+    risk = {}
+    with open(os.path.join(base, "data", "subst_risk.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            risk[r["代號"]] = r["等級"]
+    out["subst_risk"] = risk
     return out
 
 
@@ -546,7 +685,7 @@ def main():
             rec = read_model(folder, tk, tmp)
             rec["relmult"] = relmult(folder)
             models[tk] = rec
-        out = {"generated": datetime.date.today().isoformat(), "models": models, "unit_econ": unit_econ(tmp)}
+        out = {"generated": datetime.date.today().isoformat(), "models": models, "unit_econ": unit_econ(tmp), "adoptonomics": adoptonomics(tmp)}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
