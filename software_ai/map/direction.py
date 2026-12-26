@@ -6,6 +6,9 @@
       負＝該業務營收已在減少，而且有證據指向 AI）。
   其他有模型的公司標分歧，另註明模型偏哪一邊；模型不在本圖的公司標未評。
 次產業：過半數公司標同一邊、且至少兩家有模型，才標受益或侵蝕。
+
+頁面顯示（company_show、subsector_show）把「分歧」拆成讀者看得懂的分類；判定規則不變，只是顯示。
+兩邊門檻不同：受益只要 AI 相關收入在成長、不要求金額；侵蝕要整項業務已經縮小。頁面必須講明。
 """
 import csv
 import os
@@ -49,3 +52,34 @@ def subsector(rows):
         if sum(1 for _, v in rows if v * s > 0) * 2 > n and sum(1 for _, v in rows if sign(v) == s) * 2 >= n:
             return {"label": "分歧", "lean": t}
     return {"label": "分歧", "lean": None}
+
+
+# 頁面顯示的分類與順序（圖例、篩選、統計都照這個順序）
+SHOW_CO = ["受益", "可能受益，尚未證實", "估算流失，但 AI 收入在成長", "可能流失，尚未證實", "侵蝕", "估算受益，但業務在縮小", "影響接近零", "未評"]
+SHOW_SUB = ["受益", "可能受益，尚未證實", "可能流失，尚未證實", "侵蝕", "各家不一", "只有一家，無法判斷", "未評"]
+CLS = {"受益": "g1", "可能受益，尚未證實": "g2", "估算流失，但 AI 收入在成長": "g3", "可能流失，尚未證實": "g4", "侵蝕": "g5", "估算受益，但業務在縮小": "g3",
+       "各家不一": "g3", "影響接近零": "g0", "只有一家，無法判斷": "g0", "未評": "g0"}
+
+
+def company_show(base, ev):
+    """公司的顯示標籤：模型讀數（±1% 為界）× 實績方向。"""
+    r = company(base, ev)
+    if r["label"] != "分歧":
+        return r["label"]
+    m, seen = sign(base), ev["實績方向"] != "看不出"
+    if not m:
+        return "影響接近零"
+    if m > 0:
+        return "估算受益，但業務在縮小" if seen else "可能受益，尚未證實"
+    return "估算流失，但 AI 收入在成長" if seen else "可能流失，尚未證實"
+
+
+def subsector_show(rows):
+    """次產業的顯示標籤與註記；rows 同 subsector。只有一家：實績已證實或看不出方向者無法代表整個次產業，其餘照模型方向並註明。"""
+    r = subsector(rows)
+    if r["label"] != "分歧":
+        return r["label"], None
+    one = len(rows) == 1
+    if not r["lean"] or (one and rows[0][0] != "分歧"):
+        return ("只有一家，無法判斷" if one else "各家不一"), None
+    return ("可能受益，尚未證實" if r["lean"] == "模型偏受益" else "可能流失，尚未證實"), ("只有一家" if one else None)

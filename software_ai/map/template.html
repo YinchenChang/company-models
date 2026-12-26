@@ -268,7 +268,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;color:var(--fain
 .site-switch a:hover{color:var(--navy-ink)}
 .site-switch [aria-current="page"]{background:var(--navy-ink);color:var(--navy);font-weight:600}
 .aid{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:2px;white-space:nowrap}
-.aid.受益{color:var(--pos);background:var(--pos-bg)} .aid.分歧{color:var(--watch);background:var(--watch-bg)} .aid.侵蝕{color:var(--neg);background:var(--neg-bg)} .aid.未評{color:var(--none);background:var(--none-bg)}
+.aid{border:1px solid transparent} .aid.g1{color:var(--pos);background:var(--pos-bg);border-color:currentColor} .aid.g2{color:var(--pos);border:1px dashed currentColor} .aid.g3{color:var(--watch);background:var(--watch-bg)} .aid.g4{color:var(--neg);border:1px dashed currentColor} .aid.g5{color:var(--neg);background:var(--neg-bg);border-color:currentColor} .aid.g0{color:var(--none);background:var(--none-bg)}
 .aid{white-space:normal;text-align:center} .aidw{min-width:230px} .aidw small{font-size:12px;font-family:var(--f-body)}
 .swipe::before{content:"← 可左右滑動 →";display:block;position:sticky;left:0;width:max-content;padding:6px 12px;font-size:12px;color:var(--muted)}
 .seg .meta2{display:grid;gap:2px;font-size:12px;color:var(--muted)}
@@ -460,7 +460,11 @@ function renderHead() {
   $("#foot").innerHTML = `資料日期：現價 ${esc(m.price_dates)}；單位經濟 ${esc(m.ue_date)}；相對倍數庫 ${esc(m.relmult_date)}；整理日 ${esc(m.extract_date)}。數字都取自個股模型與活頁簿；游標停在虛線數字上可看來源。`;
 }
 
-const aid = x => `<span class="aid ${esc(x.ai)}">${esc(x.ai)}${x.ai_lean ? `（${esc(x.ai_lean)}）` : ""}</span>`;
+const AL = D.ai_labels, aidOf = (l, note) => `<span class="aid ${AL.cls[l] || "g0"}">${esc(l)}${note ? `（${esc(note)}）` : ""}</span>`;
+const aid = x => aidOf(x.ai_show, x.ai_note);
+const cnt3 = o => [[o.b_pos, "正"], [o.b_neg, "負"], [o.b_flat, "接近零"]].filter(x => x[0]).map(x => `${x[0]} 家${x[1]}`).join("、") || "本圖沒有模型";
+const FL = pct0(D.ai_labels.flat, 0);
+const crmRead = () => SUBS.CRM.companies.map(c => D.models[c.tk]).filter(m => m && m.ai_pct).map(m => `${esc(m.name)} ${pct(m.ai_pct[1])}`).join("、");
 /* ---------- 01 map ---------- */
 function chip(c) {
   const at = c.model_at, m = at.k === "own" ? D.models[c.tk] : at.k === "same" ? D.models[at.tk] : null;
@@ -474,16 +478,17 @@ function chip(c) {
 }
 function renderMap() {
   const U = D.ue, [y0, y1, y2] = U.years, arch = Object.fromEntries(U.archetypes.map(a => [a.code, a]));
-  let h = `<div class="head"><h2>價值鏈地圖：五層、${D.subs.length} 個次產業</h2><p>每格先寫這個次產業的關鍵問題，再給一句目前的答案。頁首問的三層在這裡是：平台層＝S1、S4，應用層＝S2、S3、S5；模型層（OpenAI、Anthropic 等）不在這張圖，只看得到軟體商付給它的推論成本，所以算不出它總共拿走多少。</p><p>標籤說的是 AI 對營收的方向：個股模型和公司實績指向同一邊，才標「受益」或「侵蝕」；其他標「分歧」，括號寫模型偏哪一邊。目前${(() => { const g = t => D.subs.filter(s => s.ai === t); return ["受益", "侵蝕", "分歧", "未評"].filter(t => g(t).length).map(t => `${t} ${g(t).length} 個`).join("、"); })()}。</p></div>`;
+  let h = `<div class="head"><h2>價值鏈地圖：五層、${D.subs.length} 個次產業</h2><p>每格先寫這個次產業的關鍵問題，再給一句目前的答案。頁首問的三層在這裡是：平台層＝S1、S4，應用層＝S2、S3、S5；模型層（OpenAI、Anthropic 等）不在這張圖，只看得到軟體商付給它的推論成本，所以算不出它總共拿走多少。</p><p>標籤說的是 AI 對這門生意的影響。個股模型的估算和公司實績指向同一邊，才標「受益」或「侵蝕」；只有模型這樣估、實績還看不到，標「尚未證實」。目前${(() => { const g = l => D.subs.filter(s => s.ai_show === l).length; return AL.sub.filter(g).map(l => `${l.replace("，尚未", "但尚未").replace("一家，無法", "一家無法")} ${g(l)} 個`).join("、"); })()}。</p><p>兩邊門檻不同：受益只要看到 AI 收入在成長，不要求金額大；侵蝕要等業務真的縮小。所以「侵蝕 ${D.subs.filter(s => s.ai_show === "侵蝕").length} 個」不等於沒有風險。</p></div>`;
   h += `<div class="legend"><span><i class="d 買進 leg-dot"></i>買進以上</span><span><i class="d 中立 leg-dot"></i>中立</span><span><i class="d 放空 leg-dot"></i>放空以下</span><span><i class="d 收支不足 leg-dot"></i>收支不足</span><span>實心＝檢查後可以依據，空心＝還不能判斷或未檢查</span></div>` +
-    `<div class="legend"><span><span class="chip m">公司</span>模型在本圖，點開公司檔案</span><span><span class="chip o">公司 ↗</span>模型在其他地圖，點擊前往</span><span><span class="chip n">公司</span>沒有個股模型</span></div>`;
+    `<div class="legend"><span><span class="chip m">公司</span>模型在本圖，點開公司檔案</span><span><span class="chip o">公司 ↗</span>模型在其他地圖，點擊前往</span><span><span class="chip n">公司</span>沒有個股模型</span></div>` +
+    `<div class="legend"><span>AI 影響：</span>${AL.sub.filter(l => D.subs.some(s => s.ai_show === l)).map(l => `<span>${aidOf(l)}${D.subs.filter(s => s.ai_show === l).length} 個</span>`).join("")}<span>家數的正負以營收 ±${FL} 為界，以內算接近零</span></div>`;
   for (const L of LAYERS) {
-    h += `<div class="layer"><div class="rail"><span class="code">${esc(L.code)}</span><h3>${esc(L.title)}</h3><div class="cap">對應頁首的「${esc(L.tier3)}」</div><div class="cap">${L.subs.length} 個次產業｜${L.n_cov} 列公司，本圖有模型 ${L.n_model} 列</div><div class="cap">模型基準情境：${L.b_pos} 家正、${L.b_neg} 家負</div></div><div class="segs">`;
+    h += `<div class="layer"><div class="rail"><span class="code">${esc(L.code)}</span><h3>${esc(L.title)}</h3><div class="cap">對應頁首的「${esc(L.tier3)}」</div><div class="cap">${L.subs.length} 個次產業｜${L.n_cov} 列公司，本圖有模型 ${L.n_model} 列</div><div class="cap">個股模型估算：${cnt3(L)}</div></div><div class="segs">`;
     for (const code of L.subs) {
-      const s = SUBS[code], n = s.b_pos + s.b_neg;
+      const s = SUBS[code];
       h += `<div class="seg"><h4><span>${esc(s.name)}</span>${aid(s)}</h4>` +
         `<div class="qa"><div class="q">${esc(s.question)}</div><div class="a">${esc(s.answer)}</div><div class="e">${esc(s.evidence)}</div></div>` +
-        `<div class="meta2"><span>個股模型基準情境：<b>${n ? `${s.b_pos} 家正、${s.b_neg} 家負` : "本圖沒有模型"}</b></span><span>計價：<b>${esc(s.pricing)}</b></span><span>營收池：<b>${esc(s.pooltext)}</b></span></div>` +
+        `<div class="meta2"><span>個股模型估算：<b>${cnt3(s)}</b>${s.scope_notes.map(x => `；${esc(x.name)}的${x.sign > 0 ? "正值" : x.sign < 0 ? "負值" : "讀數"}是${esc(x.scope)}`).join("")}</span>${s.ai_share.map(x => `<span>已揭露的 AI 收入占比：<b>${esc(x.name)} 約 ${x.value.toFixed(1)}%</b>（${esc(x.period)}）</span>`).join("")}<span>計價：<b>${esc(s.pricing)}</b></span><span>營收池：<b>${esc(s.pooltext)}</b></span></div>` +
         `<div class="chips">${s.companies.map(chip).join("")}</div></div>`;
     }
     h += `</div></div>`;
@@ -498,11 +503,11 @@ function renderMap() {
   }
   h += `<tr><td><b>合計</b></td><td class="n">${nf(U.subs.reduce((a, s) => a + s.base[y1].value, 0), 0)}</td>${["incr", "eros", "inf", "net"].map(k => `<td class="n${k === "net" ? " neg" : ""}"><b>${nf(T[k][y1], 1)}</b></td>`).join("")}<td class="n">${DASH}</td></tr></tbody></table></div>` +
     `<div class="tnote"><p>合計的淨效果：${y0} 年 ${bn(T.net[y0])} 億美元、${y1} 年 ${bn(T.net[y1])} 億美元、${y2} 年 ${bn(T.net[y2])} 億美元。推論成本只算軟體商替客戶付的部分；企業和消費者直接付給模型商的錢不在這張表。只改一個 IT 服務的假設，${y1} 年的合計就會落在 ${sv(U.it_total2030.lo, bn(U.it_total2030.lo.value))} 億到 ${sv(U.it_total2030.hi, (U.it_total2030.hi.value > 0 ? "+" : "") + bn(U.it_total2030.hi.value))} 億美元之間，所以連正負都還不能當成定論。</p>` +
-    `<p>a　前台軟體在這裡是正值，但 Salesforce 與 HubSpot 的個股模型都是負值。上方卡片因此標「${esc(SUBS.CRM.ai)}${SUBS.CRM.ai_lean ? `（${esc(SUBS.CRM.ai_lean)}）` : ""}」；這張表的正值取決於兩個假設，見下一張表。</p>` +
+    `<p>a　前台軟體在這裡是正值，但個股模型的估算是 ${crmRead()}。上方卡片因此標${aid(SUBS.CRM)}；這張表的正值取決於兩個假設，見下一張表。</p>` +
     `<p>b　數位廣告只算查詢型廣告${(() => { const p = U.subs.find(s => s.code === "ADS").pen[y1]; return `（約占整體 ${sv(p, pct0(p.value, 0))}）`; })()}的 AI 影響，其餘部分沒有計入。</p></div></div>`;
-  h += `<div class="head"><h2>五種收費方式，誰比較撐得住</h2><p>把 AI 前的營收當成 100%，看 AI 帶來的新營收扣掉被侵蝕的營收和推論成本後，淨增減多少。負值指營收移走，不等於毛利受損；人力省下的成本沒有算在內。</p></div>`;
+  h += `<div class="head"><h2>五種收費方式，誰比較撐得住</h2><p>把 AI 前的營收當成 100%，看 AI 帶來的新營收扣掉被侵蝕的營收和推論成本後，淨增減多少。負值指營收移走，不等於毛利受損；人力省下的成本沒有算在內。</p><p>這裡只看受影響的那部分營收，所以比上表的比率大；例如 IT 服務假設 ${y1} 年約 ${(() => { const p = U.subs.find(s => s.code === "ITS").pen[y1]; return sv(p, pct0(p.value, 0)); })()} 的營收受影響。</p></div>`;
   const RD = {L: () => `假設 2026 年有 ${pct0(U.auto.assume.value, 0)} 的工時被自動化，高於目前實測（電腦與數學職業自估省下 ${U.auto.cm.value.toFixed(1)}%、全體 ${U.auto.all.value.toFixed(1)}%，${esc(U.auto.cm.period)}）。兩者不是同一個量，不能直接相除比較。`,
-    S: () => `要轉正，AI 營收在 ${y1} 年要超過原席位營收的約 ${pct0(U.seat.need[y1], 0)}、${y2} 年約 ${pct0(U.seat.need[y2], 0)}。代理採用率（2032 年 ${pct0(U.seat.ad32.value, 0)}）和取價率（${pct0(U.seat.cap.value, 0)}）都是假設，而且結果和 Salesforce、HubSpot 的個股模型方向相反。`,
+    S: () => `要轉正，AI 營收在 ${y1} 年要超過原席位營收的約 ${pct0(U.seat.need[y1], 0)}、${y2} 年約 ${pct0(U.seat.need[y2], 0)}。代理採用率（2032 年 ${pct0(U.seat.ad32.value, 0)}）和取價率（${pct0(U.seat.cap.value, 0)}）都是假設，而且結果比個股模型樂觀（${crmRead()}）。`,
     A: () => "只適用搜尋等查詢型廣告；社群與影音廣告不在這個估算裡。", U: () => "用量跟著 AI 工作量增加；推論成本會壓低毛利。", P: () => "要保護的對象變多，代理身分是主要增量。"};
   h += `<div class="panel"><div class="ph"><h3>淨增減占 AI 前營收的比率</h3><span class="tagx">區間＝一次只改一個假設的最低與最高</span></div><div class="tbl"><table class="u arch"><thead><tr><th>收費方式</th><th class="n">${y0}</th><th class="n">${y1}（區間）</th><th class="n">${y2}</th><th class="n">毛利率<br>${y0} → ${y2}</th><th>怎麼讀</th></tr></thead><tbody>`;
   for (const a of U.archetypes) {
@@ -518,18 +523,23 @@ function renderMap() {
 
 /* ---------- 02 position ---------- */
 const POSN = {1: "龍頭", 2: "前二／寡占", 3: "主要參與者", 4: "追隨者"};
-let posFilter = "ALL";
+let posFilter = "ALL", aiFilter = "ALL";
 function renderPosition() {
   let h = `<div class="head"><h2>產業地位</h2><p>地位分數衡量今天的市場地位，不衡量 AI 會讓它變好或變壞，也不代表股價便宜。重要性 1 最重要、3 最低。亞太掛牌指在日、韓、台、港、澳洲或中國 A 股掛牌。</p></div>`;
   h += `<div class="filters" id="pf"><button class="fbtn" data-f="ALL" aria-pressed="${posFilter === "ALL"}">全部（${D.position.length}）</button>` +
     D.subs.map(s => `<button class="fbtn" data-f="${esc(s.code)}" aria-pressed="${posFilter === s.code}">${esc(s.name.split(/[：、（]/)[0])}（${s.n}）</button>`).join("") + `</div>`;
-  const rows = D.position.filter(p => posFilter === "ALL" || p.sub === posFilter);
-  h += `<div class="panel"><div class="tbl"><table style="min-width:1200px"><thead><tr><th class="n">排名</th><th>公司</th><th>市場</th><th>亞太掛牌</th><th>次產業</th><th class="n">重要性</th><th>市場位置</th><th style="width:150px">地位分數</th><th>AI 方向</th><th>模型在哪裡</th></tr></thead><tbody>`;
+  const inSub = D.position.filter(p => posFilter === "ALL" || p.sub === posFilter), nAi = l => inSub.filter(p => p.ai_show === l).length;
+  if (aiFilter !== "ALL" && !nAi(aiFilter)) aiFilter = "ALL";
+  h += `<div class="filters" id="af"><span class="note" style="align-self:center">AI 影響：</span><button class="fbtn" data-a="ALL" aria-pressed="${aiFilter === "ALL"}">全部（${inSub.length}）</button>` +
+    AL.co.filter(l => D.position.some(p => p.ai_show === l)).map(l => `<button class="fbtn" data-a="${esc(l)}" aria-pressed="${aiFilter === l}"${nAi(l) ? "" : " disabled"}>${esc(l)}（${nAi(l)}）</button>`).join("") + `</div>`;
+  h += `<p class="note" style="margin:0">「影響接近零」指模型估算在營收 ±${FL} 以內；「未評」指模型不在本圖。</p>`;
+  const rows = inSub.filter(p => aiFilter === "ALL" || p.ai_show === aiFilter);
+  h += `<div class="panel"><div class="tbl"><table style="min-width:1200px"><thead><tr><th class="n">排名</th><th>公司</th><th>市場</th><th>亞太掛牌</th><th>次產業</th><th class="n">重要性</th><th>市場位置</th><th style="width:150px">地位分數</th><th>AI 影響</th><th>模型在哪裡</th></tr></thead><tbody>`;
   for (const p of rows) {
     const at = p.model_at, m = at.k === "own" ? D.models[p.tk] : at.k === "same" ? D.models[at.tk] : null;
     const mp = m && m.status === "ok" && m.rec ? ` <span class="pill ${esc(m.rec.value)}">${esc(m.rec.value)}</span>` : "";
     const where = m ? (at.k === "same" ? "本圖（同公司另一列）" : "本圖") : at.k === "other" ? `<a href="${esc(at.href)}">${esc(at.map)} ↗</a>` : "沒有個股模型";
-    h += `<tr><td class="n">${p.rank_all == null ? DASH : nf(p.rank_all)}</td><td class="co">${m && m.status === "ok" ? `<button class="linkish" data-open="${esc(m.tk)}"><b>${esc(p.name)}</b></button>` : `<b>${esc(p.name)}</b>`}<span class="t">${esc(p.tk)}</span>${mp}<span class="s">${esc(p.basis)}</span></td><td>${esc(p.market)}</td><td>${esc(p.apac)}</td><td>${esc(p.sub_name)}<span class="tagx"> ${esc(p.sub)}</span></td><td class="n">${esc(p.imp)}</td><td>${esc(POSN[p.posn] || p.posn)}</td><td><div class="score"><span class="num">${nf(p.score, 1)}</span><span class="b"><i style="width:${Math.max(0, Math.min(100, p.score))}%"></i></span></div></td><td class="aidw">${aid(p)}${p.ai_ev ? `<small>模型基準 ${pct(p.ai_base)}；實績：${esc(p.ai_ev)}</small>` : `<small>模型不在本圖，沒有可對照的讀數</small>`}</td><td>${where}</td></tr>`;
+    h += `<tr><td class="n">${p.rank_all == null ? DASH : nf(p.rank_all)}</td><td class="co">${m && m.status === "ok" ? `<button class="linkish" data-open="${esc(m.tk)}"><b>${esc(p.name)}</b></button>` : `<b>${esc(p.name)}</b>`}<span class="t">${esc(p.tk)}</span>${mp}<span class="s">${esc(p.basis)}</span></td><td>${esc(p.market)}</td><td>${esc(p.apac)}</td><td>${esc(p.sub_name)}<span class="tagx"> ${esc(p.sub)}</span></td><td class="n">${esc(p.imp)}</td><td>${esc(POSN[p.posn] || p.posn)}</td><td><div class="score"><span class="num">${nf(p.score, 1)}</span><span class="b"><i style="width:${Math.max(0, Math.min(100, p.score))}%"></i></span></div></td><td class="aidw">${aid(p)}${p.ai_ev ? `<small>模型估算 ${pct(p.ai_base)}${p.ai_scope ? `（${esc(p.ai_scope)}）` : ""}；實績：${esc(p.ai_ev)}</small>` : `<small>模型不在本圖，沒有可對照的讀數</small>`}</td><td>${where}</td></tr>`;
   }
   h += `</tbody></table></div></div>`;
   $("#v-position").innerHTML = h;
@@ -743,7 +753,7 @@ function renderMethod() {
   let h = `<div class="head"><span class="label">附錄</span><h2>方法與來源</h2><p>地圖怎麼排、數字從哪來、哪些地方不能當真。</p></div>`;
   h += sec("地位分數", `<p>地位分數 ＝ ${P.w_irr} × 不可替代性分 ＋ ${P.w_pos} × 市場位置分 ＋ ${P.w_vc} × 價值鏈分量分。不可替代性分＝（次產業不可替代性換分＋公司重要性換分）÷ 2（1→${P.s_irr1}、2→${P.s_irr2}、3→${P.s_irr3}）。市場位置：龍頭→${P.s_pos1}、前二或寡占→${P.s_pos2}、主要參與者→${P.s_pos3}、追隨者→${P.s_pos4}。價值鏈分量用次產業的全球營收大小分級。同一公司可出現在多個次產業，排名以列計。</p>`);
   h += sec("營收池分級", `<p>營收池中值（十億美元）≥ ${P.pool_t1} 給 100 分、≥ ${P.pool_t2} 給 75 分、≥ ${P.pool_t3} 給 50 分，以下 25 分。營收池是手填的外部估計，口徑與單位經濟模型不同，只用於分量分級。</p>`);
-  h += sec("AI 方向怎麼判定", `<p>標籤說的是 AI 對營收的方向，不進地位分數。兩個條件都成立，公司才標「受益」或「侵蝕」：</p><ul class="lim"><li>個股模型的基準情境裡，AI 淨效果超過營收的 ±1%。</li><li>公司已揭露的實績指向同一邊。受益：和 AI 直接相關的營收、訂單或客戶數已揭露且在成長，或公司明說成長來自 AI，而且這項業務的營收也在成長。侵蝕：這項業務的營收已在減少，而且有證據指向 AI。</li></ul><p>其他有模型的公司標「分歧」，括號寫模型偏哪一邊；模型不在本圖的公司標「未評」。次產業要過半數公司同向、而且至少兩家有模型，才標受益或侵蝕；所以只有一家有模型的次產業一律標分歧。實績正負是人工判斷（檢查日 ${esc([...new Set(D.position.map(p => p.ai_date).filter(Boolean))].join("、"))}），逐家依據列在「產業地位」頁。</p>${D.ue.adopt.hubs_risk ? `<p>這個標籤和 Adoptonomics 的「替代風險」不是同一件事：替代風險問的是客戶會不會換掉這家公司。例如 HubSpot 替代風險是「${esc(D.ue.adopt.hubs_risk)}」，因為它握有客戶紀錄；模型仍偏侵蝕，是因為按席位收的營收可能變少。</p>` : ""}`);
+  h += sec("AI 影響的標籤怎麼判定", `<p>標籤說的是 AI 對這門生意的影響，不進地位分數。模型讀數是基準情境的 AI 淨效果占營收的比率；多數公司的淨效果用營收算，部分公司用毛利或利益。兩個條件都成立，公司才標「受益」或「侵蝕」：</p><ul class="lim"><li>模型讀數超過營收的 ±${FL}。</li><li>公司已揭露的實績指向同一邊。受益：和 AI 直接相關的營收、訂單或客戶數已揭露且在成長，或公司明說成長來自 AI，而且這項業務的營收也在成長。侵蝕：這項業務的營收已在減少，而且有證據指向 AI。</li></ul><p>兩邊門檻不同：受益不要求金額大，侵蝕要整項業務已經縮小，所以侵蝕比較晚才看得出來。</p><p>其他有模型的公司：實績看不出方向的標「可能受益，尚未證實」或「可能流失，尚未證實」；模型估算流失、但已揭露的 AI 收入在成長的，標「估算流失，但 AI 收入在成長」；讀數在 ±${FL} 以內的標「影響接近零」。模型不在本圖的公司標「未評」。</p><p>次產業要過半數公司都標同一邊、而且至少兩家有模型，才標「受益」或「侵蝕」。過半數公司的模型讀數同號、而且至少一半超過 ±${FL}，標「可能受益」或「可能流失」，尚未證實；否則標「各家不一」。只有一家有模型時會註明，那一家若已受益，仍不足以代表整個次產業，標「只有一家，無法判斷」。實績正負是人工判斷（檢查日 ${esc([...new Set(D.position.map(p => p.ai_date).filter(Boolean))].join("、"))}），逐家依據列在「產業地位」頁。</p>${D.ue.adopt.hubs_risk ? `<p>這個標籤和 Adoptonomics 的「替代風險」不是同一件事：替代風險問的是客戶會不會換掉這家公司。例如 HubSpot 替代風險是「${esc(D.ue.adopt.hubs_risk)}」，因為它握有客戶紀錄；模型仍估算流失，是因為按席位收的營收可能變少。</p>` : ""}`);
   h += sec("把握程度與兩種方法", `<p>「可以依據」的意思是：關鍵假設要動到近五年範圍以外，評等才會改變。「還不能判斷」是合理範圍內的小變動就會改變評等。檢查是人工做的，表中附檢查日；之後評等若因換價改變，會自動改列「還不能判斷」。「兩種方法」則每次換價重算：現金流折現與同業比較各自單獨看，用同樣的 25% 門檻判斷方向。</p>`);
   h += sec("五種收費方式", `<p>把 AI 前的營收當成 1，逐年估算 AI 帶來的新營收、被侵蝕的營收、推論成本；淨增減＝新營收 − 侵蝕 − 推論成本。推論成本只讀 ${esc(D.ue.tokenomics)} 的價格。未來價格走勢還沒有定論，以區間表示。</p><p>AI 營收占比（${esc(D.ue.adopt.n)} 家中位數 ${D.ue.adopt.median.toFixed(1)}%）採各公司自己的定義，定義寬窄不同，只能看份量；資料期間 ${esc(D.ue.adopt.period.join(" ～ "))}${D.ue.adopt.excluded ? `，不含 ${esc(D.ue.adopt.excluded)}（${D.ue.adopt.excluded_value.toFixed(1)}%，它自己也賣模型與雲端，口徑不同）` : ""}。席位軟體的現況：${Object.entries(D.ue.seat.share).map(([k, v]) => `${esc(k)} ${v.value.toFixed(1)}%（${esc(v.period)}）`).join("、")}；其中 HubSpot 是用 AI 客服解決件數乘單價自行換算，只含這一項產品，會偏低。</p>`);
   h += sec("同業比較採用的倍數", `<p>同業比較會調整一件事：這家公司過去相對同業是貴還是便宜。先算歷史讀數，用兩把尺：股價營收比，以及股價營收比除以營收成長率；各取最近 ${D.relmult_window} 季相對同業的中位數，再取幾何平均。有效資料少於 ${D.relmult_min} 季的只作參考。</p><p>各模型會改用未來成長率，並限制在近五年範圍內，所以採用值可能不同。表中大字是模型實際採用的值，小字是歷史讀數；各事業分開估值的公司，大字是按營收加權的平均。</p>`);
@@ -782,6 +792,8 @@ document.addEventListener("click", e => {
   if (iff) { if (!iff.disabled) { invFilter = iff.dataset.if; renderInvest(); } return; }
   const f = c.closest("#pf .fbtn");
   if (f) { posFilter = f.dataset.f; renderPosition(); }
+  const af = c.closest("#af .fbtn");
+  if (af && !af.disabled) { aiFilter = af.dataset.a; renderPosition(); }
 });
 /* 表格比畫面寬時才顯示「可左右滑動」 */
 function markSwipe() { document.querySelectorAll(".tbl,.ptbl").forEach(t => { if (t.clientWidth) t.classList.toggle("swipe", t.scrollWidth > t.clientWidth + 4); }); }

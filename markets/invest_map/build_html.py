@@ -90,12 +90,12 @@ def make_lead(d):
     G, U = d["pergw"], d["up"]
     out = []
     # 1 錢從哪裡來、能否回本
-    rev = G["VR200 每 GW 年營收：2027 首年區間｜VR200"]
     fy, life = G["首年營收 ÷ 年持有成本：區間｜VR200"], G["壽命期平均營收 ÷ 年持有成本：區間｜VR200"]
-    px = 1 - G["牌價係數：2026 Q2 → 2027（(1+g)^年數）｜—"]["base"]
-    out.append(f"<b>錢最終來自模型商營收；新機器{payback(fy, life)}</b>。2027 年每 GW 營收約 ${rev['lo']:.1f}–{rev['hi']:.1f}B，"
-               f"首年為持有成本 {fy['lo']:.1f}–{fy['hi']:.1f} 倍，六年均 {life['lo']:.1f}–{life['hi']:.1f} 倍（"
-               f"前提：產能全賣掉、每 token 只便宜{'一成' if 0.075 <= px <= 0.125 else f' {px:.0%}'}）。")
+    hc, g = G["首年營收 ÷ 年持有成本：持有成本在高端｜VR200"], d["params"]["px_g"]
+    out.append(f"<b>錢最終要靠 AI 服務營收來付{'，但現在還不夠，由雲端大廠現金流與借款先墊' if d['fund']['short'] else ''}</b>。"
+               f"2027 年新機器首年營收估為年持有成本的 {fy['lo']:.1f}–{fy['hi']:.1f} 倍、六年平均 {life['lo']:.1f}–{life['hi']:.1f} 倍"
+               + (f"；成本偏高時首年下緣只有 {hc['lo']:.1f} 倍" if hc["lo"] < 1 <= fy["lo"] else "")
+               + f"。前提：產能全賣掉、token 每年{'只便宜' if g < 0 else '漲價'}約 {abs(g):.0%}。")
     # 2 流到哪一層
     L3 = sorted((s for s in d["segments"] if s["mid"] is not None), key=lambda s: -s["mid"])
     cx, it = G["每 GW 資本支出：合計｜VR200"]["base"], G["每 GW 資本支出：IT 設備｜VR200"]["base"]
@@ -115,24 +115,45 @@ def make_lead(d):
     out.append(t)
     # 4 評價注意
     n = V["NVDA"]
-    good = [p for p in pos if p["rank"] <= 10]
-    buy = [p for p in good if V[p["tk"]]["tier"] in ("強力買進", "買進")]
-    t = f"<b>地位強不等於便宜</b>：前十名（含並列）{len(good)} 家中，買進以上{'只有' if len(buy) * 2 < len(good) else '有'} {len(buy)} 家。"
+    good = [p for p in pos if p["rank"] <= 10 and V[p["tk"]]["tier"] != "未上市"]
+    k = lambda *ts: sum(V[p["tk"]]["tier"] in ts for p in good)
+    b, sh, neu, gap = k("強力買進", "買進"), k("放空", "強力放空"), k("中立"), k("收支不足")
+    c = d["score_corr"]
+    t = (f"<b>地位強不等於便宜</b>：前十名（含並列）可評等的 {len(good)} 家中，{b} 家買進以上、{sh} 家放空以下、{neu} 家中立{f'、{gap} 家收支不足' if gap else ''}；"
+         f"全部 {c['n']} 家的地位分數與空間{'幾乎無關' if abs(c['rho']) < 0.2 else '略有關聯' if abs(c['rho']) < 0.4 else '有關聯'}（等級相關 {'−' if c['rho'] < 0 else ''}{abs(c['rho']):.2f}）。")
     lean = {"只靠同業": "主要來自同業倍數", "只靠現金流折現": "主要來自現金流折現"}.get(n["legs"], f"兩法{n['legs']}")
-    t += f"NVIDIA 的「{n['tier']}」{lean}：同業法空間 {pct(n['cmp_u'])}，現金流折現只有 {pct(n['dcf_u'])}。" if n["cmp_u"] > n["dcf_u"] else \
-         f"NVIDIA 的「{n['tier']}」{lean}：現金流折現空間 {pct(n['dcf_u'])}，同業法 {pct(n['cmp_u'])}。"
-    nt = [v for v in d["valuation"] if v["legs"] == "方向相反" and v["tier"] == "中立"]
-    if nt:
-        t += f"另有 {len(nt)} 家的「中立」是兩法方向相反後平均，不代表現價合理。"
+    x, y = (("同業法", n["cmp_u"]), ("現金流折現", n["dcf_u"]))[::1 if n["cmp_u"] > n["dcf_u"] else -1]
+    t += f"NVIDIA 的「{n['tier']}」{lean}：{x[0]} {pct(x[1])}，{y[0]}{'只有 ' if n['legs'].startswith('只靠') else ' '}{pct(y[1])}。"
     out.append(t)
     return out
 
 
-def payback(fy, life):
-    """回本結論的措辭（導讀與地圖頁共用）：由首年與壽命期平均的區間決定。"""
-    a = "首年收得回當年成本" if fy["lo"] >= 1 else "首年收不回當年成本" if fy["hi"] < 1 else "首年能否收回當年成本還不一定"
-    b = "整個壽命期剛好在回本線上下，還不能說已回本" if life["lo"] < 1 < life["hi"] else "整個壽命期平均也收得回" if life["lo"] >= 1 else "整個壽命期平均收不回"
-    return a + ("，但" if a.startswith("首年收得回") and life["lo"] < 1 else "，") + b
+def payback(G):
+    """回本結論的措辭（地圖頁標題）：由首年、壽命期平均，以及兩個不利條件下的首年倍數決定。"""
+    fy, life, hc, gb = (G[f"{k}｜VR200"] for k in ("首年營收 ÷ 年持有成本：區間", "壽命期平均營收 ÷ 年持有成本：區間", "首年營收 ÷ 年持有成本：持有成本在高端", "首年營收 ÷ 年持有成本：產能只等於 GB300"))
+    risk = [w for w, r in (("成本偏高", hc), ("新機產能沒兌現", gb)) if r["lo"] < 1]
+    if fy["lo"] >= 1:
+        a = "基準成本下首年收得回；" + "或".join(risk) + "就不一定" if risk else "首年收得回，成本偏高或新機產能沒兌現時也收得回"
+    else:
+        a = "首年收不回當年成本" if fy["hi"] < 1 else "首年能否收回當年成本還不一定"
+    return a + "，六年平均" + ("在回本線上下" if life["lo"] < 1 < life["hi"] else "也收得回" if life["lo"] >= 1 else "收不回")
+
+
+def funding(G, U):
+    """錢從哪裡來：把兩家模型商的年化營收放在建置規模旁邊（輸入全部是上游快照與模型成品的值）。"""
+    rng, have = G["VR200 每 GW 年營收：2027 首年區間｜VR200"], U["oa_rr"] + U["ant_rr"]
+    need = U["ai_gw26"] * G["每 GW 年經濟持有成本｜GB300"]["base"]
+    return {"cap26": U["ai_cap26"], "need26": need, "have": have, "short": have < need, "gw26": U["ai_gw26"], "gw27": U["ai_gw27"],
+            "sell_lo": U["ai_gw27"] * rng["lo"], "sell_hi": U["ai_gw27"] * rng["hi"]}
+
+
+def spearman(xs, ys):
+    """等級相關（同分取平均名次）。"""
+    def rk(v):
+        return [(sum(b < a for b in v) + sum(b <= a for b in v) + 1) / 2 for a in v]
+    a, b = rk(xs), rk(ys)
+    m = (len(a) + 1) / 2
+    return sum((p - m) * (q - m) for p, q in zip(a, b)) / (sum((p - m) ** 2 for p in a) * sum((q - m) ** 2 for q in b)) ** 0.5
 
 
 BOOKREF = re.compile(r"(?:[A-Za-z0-9_]+/)*(?:dist/)?\d{8}_([^/\s]+?)_v([\d._]+)\.xlsx(?:\s+(\w+)!)?")
@@ -295,8 +316,12 @@ def main():
         "profiles": load_all(os.path.join(HERE, "profiles")),
         "models": model_files(valuation),
     }
+    sc = {p["tk"]: p["score"] for p in position}
+    pr = [(sc[v["tk"]], v["cu"]) for v in valuation if v["cu"] is not None]
+    data["score_corr"] = {"n": len(pr), "rho": spearman(*zip(*pr))}
+    data["fund"] = funding(pergw, up)
     data["lead"] = make_lead(data)
-    data["payback"] = payback(pergw["首年營收 ÷ 年持有成本：區間｜VR200"], pergw["壽命期平均營收 ÷ 年持有成本：區間｜VR200"])
+    data["payback"] = payback(pergw)
     miss = {k: v["missing"] for k, v in data["profiles"].items() if v["missing"]}
     if miss:
         print("警告：公司檔案缺少段落", miss)

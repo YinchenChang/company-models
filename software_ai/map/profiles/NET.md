@@ -18,7 +18,7 @@ asof: 2026-12-26
 - 產品敘事分五塊：Application Services、Zero Trust／SASE（安全存取服務邊緣）、Network Services、Developer Platform（Workers 無伺服器運算、Workers AI、R2 儲存）、AI 代理流量管控（pay-per-crawl 等）；皆無分項營收 [本專案：data/research_cloudflare.md (2)]。
 - 官方只有一個應報導分部，營收拆分只有地區別；訂閱與用量營收的比例公司不揭露，模型以用量占比 8%–30%（基準 15%）作 Assumed [本專案：data/research_cloudflare.md (2)]。
 - 2025-12 收購 Replicate、2026 年收購 VoidZero（商譽 US$142.7M，Q3 2026 10-Q）[本專案：data/research_cloudflare.md (5)]。
-- AI 為什麼影響它：公司稱 2026 年 5 月起非人類流量超過人類流量，AI 代理請求每月數千億；但沒有 AI 營收、token 量或 pay-per-crawl 營收數字 [本專案：data/research_cloudflare.md (5)]。
+- AI 為什麼影響它：公司稱 2026 年 5 月起非人類流量超過人類流量，AI 代理請求每月數千億；公司沒有揭露 token 量或 pay-per-crawl 營收；已簽下的 AI 合約是 2026-12-14 宣布的 7 年期逾 86 億美元協議，尚未開始大量認列 [本專案：data/research_cloudflare.md (5)] [外部 5]。
 
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
@@ -85,7 +85,7 @@ asof: 2026-12-26
 - 2026-05-07｜公告約 20% 人力重組（費用上限 US$165M），Q2 認列 US$150.7M [本專案：data/research_cloudflare.md (6)(11)]
 
 ## 需要觀察的事項
-- AI 變現證據｜無 AI 營收、pay-per-crawl 或付費代理流量數字，只有流量與開發者敘事 [本專案：data/research_cloudflare.md (5)(8)]｜公司揭露任一量化數字時
+- AI 變現證據｜已有一筆 7 年期逾 86 億美元的 AI 公司合約（2026-12-14 宣布，預計 2027 年第二季底交付約 45%）；AI 相關營收、pay-per-crawl 與付費代理流量仍沒有數字 [本專案：data/research_cloudflare.md (5)(8)] [外部 5]｜合約按期交付並認列營收，或公司揭露任一量化數字時
 - 毛利率與資本支出｜non-GAAP 毛利率 72.8%（上年同期 76.2%），資本支出占營收 14%–15% [本專案：data/research_cloudflare.md (6)(8)]｜2026 Q4 財報（約 2027-02）
 - 估值倍數｜P/S 52.0 倍對同業中位 17.7 倍，估值對成長與利益率預期敏感 [本專案：20261224_Cloudflare個股模型_v0.5.xlsx Val!B57、B63]｜2026 Q4 財報
 - 重組後利益率｜Q3 non-GAAP 營業利益率 17.5%，是重組後唯一完整一季 [本專案：data/research_cloudflare.md (6)(9)]｜2026 Q4 財報

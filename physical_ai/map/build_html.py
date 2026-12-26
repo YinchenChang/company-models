@@ -74,7 +74,10 @@ def pub(o, key=None):
         return {k: pub(v, k) for k, v in o.items()}
     if isinstance(o, list):
         return [pub(x, key) for x in o]
-    return re.sub(r"；每週換價 [^，；）]*", "；每週換價", public_text(o)) if isinstance(o, str) else o
+    if not isinstance(o, str):
+        return o
+    o = re.sub(r"(https?://[^\s；）]+)；(?:physical_ai|markets|tools)/[^；）]*", r"\1", o)      # 網址後面接的內部資料檔路徑不公開
+    return re.sub(r"；每週換價 [^，；）]*", "；每週換價", public_text(o))
 
 
 def recalc(path):
@@ -168,12 +171,13 @@ def main():
     lead, concl = judge.texts(TH, MK, HC, ln, int(BUILT[:4]), extra)
     for k, t in concl.items():
         lines[k]["concl"] = t
+    lead.append(judge.rating_lead(vals))
     best = {}
     for p in sorted(pos, key=lambda p: -p["score"]):
         if p["val_key"]:
             best.setdefault(p["val_key"], re.sub(r"（.*$", "", p["name"]))
     prm = {r["名稱"]: r["值"] for r in table(wb["參數"])}
-    data = dict(extra=extra, lead=lead, invest_lead=judge.invest_texts(vals, best), thresholds=TH, market=MK, hum_cases=HC, params=prm, meta=dict(version=ver, book=f"實體 AI 地圖資料活頁簿 {ver}", built=BUILT, close_date=CLOSE_DATE,
+    data = dict(extra=extra, lead=lead, invest_lead=judge.invest_texts(vals, best), thresholds=TH, market=MK, hum_rough=judge.hum_rough(ln), hum_cases=HC, params=prm, meta=dict(version=ver, book=f"實體 AI 地圖資料活頁簿 {ver}", built=BUILT, close_date=CLOSE_DATE,
                           price_note=f"上市公司用各代號最近一個交易日收盤（最新 {CLOSE_DATE}；Yahoo Finance 日線，每週換價）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。", near=judge.NEAR,
                           tiers=tiers, n_pos=len(pos), n_cross=sum(p["cross"] for p in pos), n_prof=len(profiles), n_prof_need=len(need)),
                 lines=list(lines.values()), models=model_files(), groups=groups, pkey=PKEY, profiles=profiles, segments=segs, positions=pos, valuation=vals, segvals=segv, watch=watch)

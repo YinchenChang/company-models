@@ -126,8 +126,25 @@ def text_vars(p, sh, x, eq, fac, refs):
                pcb=v["pcb"], pwliq=pwliq, eq_ai=eq["ai_usd"]["基準"], eq_it=eq["it"], eq_sh=eq["ai"]["基準"], eq_lo=eq["ai"]["低"], eq_hi=eq["ai"]["高"],
                eq_all=eq["share"]["B"], eq_all_lo=e[0], eq_all_hi=e[-1], ant_q3x=refs["ant_q3"] * 10, oa_rrx=MX["OpenAI"]["pxq"]["rev_c3"]["value"] * 10,
                **{"f_" + k: fac[k] for k in ("dist", "ups", "cool", "gen", "pc")}, f_share=fac["pc"] / fac["tot"], f_it=fac["pc"] / v["it"],
+               oa_rr=MX["OpenAI"]["pxq"]["rev_c3"]["value"], ant_rr=refs["ant_q3"] * 4, spcx_fcf=MX["SPCX"]["cash"]["values"][0][1],
                hbm_tie="與三星相近" if abs(d28) <= 0.03 else (f"仍領先三星 {d28:.0%}" if d28 > 0 else f"落後三星 {-d28:.0%}"))
     return out
+
+
+def spacex_text(p, chain, fcf):
+    """SpaceX 歸類說明：資金來源依五年自由現金流正負換句；「改歸 GPU 租賃會差幾分」由權重與兩個環節的分數算出。"""
+    irr = {i: p[f"s_irr{i}"] for i in (1, 2, 3)}
+    a, b = (chain[k] for k in ("AI 雲端平台", "Neocloud（GPU 租賃）"))
+    d = p["w_irr"] * (irr[int(a["不可替代性（1–3）"])] - irr[int(b["不可替代性（1–3）"])]) / 2 + p["w_vc"] * (int(a["分量分規則"]) - int(b["分量分規則"]))
+    fund = (f"擴產靠上市募資與舉債，衛星網路現金流不足以支應（五年自由現金流估 −${-fcf:.0f}B）。" if fcf < 0
+            else f"五年自由現金流估 +${fcf:.0f}B，擴產可由自有現金流支應。")
+    return {"spcx_fund": fund, "spcx_alt": f"若歸為 GPU 租賃，地位分數會{'低' if d > 0 else '高'} {abs(d):.1f} 分。"}
+
+
+def published_ledger():
+    """已發布的 Tokenomics 名稱快照裡的 token 帳倍數；只用來在方法頁說明與採用值的差別。"""
+    d = json.load(open(UP.newest("tools/nomics_pages/data/tokenomics_names_snapshot_v*.json"), encoding="utf-8"))
+    return float(d["items"]["L1_TokLedger_2026Q2"]["values"])
 
 
 def hdr(ws, cols, widths):
@@ -164,6 +181,7 @@ def main():
     SH, SX = UP.shares((PV["abf_lo"], PV["abf_base"], PV["abf_hi"]))
     EQ, FAC, REFS = UP.equipment(), UP.facility(), UP.refs()
     TV = text_vars(PV, SH, SX, EQ, FAC, REFS)
+    TV.update(spacex_text(PV, J["價值鏈"], TV["spcx_fcf"]))
     wb = openpyxl.Workbook()
 
     # ============ README
@@ -239,7 +257,7 @@ def main():
         put.r += 1
         return nonlocal_r
     put.r = r
-    TOK, TOK_SRC = PV["tok_ledger"], "參數 tok_ledger（待上游新版合併後改讀快照）"
+    TOK, TOK_SRC = PV["tok_ledger"], "參數 tok_ledger（修正後的值，上游更新待發布）"
     if "L1_TokLedger_2026Q2" in TK["items"] and tkv("L1_TokLedger_2026Q2")[0] <= PV["tok_ledger_max"]:
         TOK, TOK_SRC = tkv("L1_TokLedger_2026Q2")[0], "Tokenomics 快照 L1_TokLedger_2026Q2"
     v, cell = tkv("L1_RevGW_PQ_VR200")
@@ -267,7 +285,7 @@ def main():
               "[Derived]", "模型 token 量約為實收對應量的倍數")
     r_px = put("牌價係數：2026 Q2 → 2027（(1+g)^年數）", "—",
                ("=(1+px_g_lo)^px_dt", "=(1+px_g)^px_dt", "=(1+px_g_hi)^px_dt"), "倍",
-               "參數 px_g／px_g_lo／px_g_hi／px_dt", "g 抄錄 Tokenomics v22.0 Cap_In!C226:E226（−9%／−20%／+5%；v22.6 快照未存此格，以 L1_LTotalDisc 兩版同值間接核對）")
+               "參數 px_g／px_g_lo／px_g_hi／px_dt", "g 抄錄 Tokenomics v22.0 Cap_In!C226:E226（−9%／−20%／+5%；以壽命期價格係數回算核對）")
     r_rev27 = put("VR200 每 GW 年營收：2027 預估（校準後）", "VR200",
                   (f"=$D${r_cal26}*C{r_px}", f"=$D${r_cal26}*D{r_px}", f"=$D${r_cal26}*E{r_px}"), "$B/GW/年",
                   "[Derived]", "＝2026 Q2 校準值 × 牌價係數（低／高只動 g）")
@@ -290,6 +308,10 @@ def main():
     put("VR200 ÷ GB300 每 GW 有效產能倍數", "VR200",
         (None, f"=D{r_cv}*D{r_dv}/({OX['cap_gb300']['value']}*{OX['derate_gb300']['value']})", None), "倍", "[Derived]",
         f"{OX['cap_gb300']['file']} {OX['cap_gb300']['cell']}、{OX['derate_gb300']['cell']}")
+    r_mgb = put.r - 1
+    # 壓力測試：首年營收上下緣都算，不只算上緣
+    put("首年營收 ÷ 年持有成本：產能只等於 GB300", "VR200", (f"=C{r_fy}/$D${r_mgb}", None, f"=E{r_fy}/$D${r_mgb}"), "倍", "[Derived]", "＝首年倍數 ÷ VR200 對 GB300 的產能倍數")
+    put("首年營收 ÷ 年持有成本：持有成本在高端", "VR200", (f"=C{r_rng}/$E${r_hold}", None, f"=E{r_rng}/$E${r_hold}"), "倍", "[Derived]", "＝首年營收 ÷ 高成本情境的年持有成本")
     # 單因子敏感度（敏感度先於基準）
     rs = put.r + 1
     wt.cell(rs, 1, "單因子敏感度：2027 VR200 每 GW 年營收 ÷ 年持有成本（一次只動一個輸入）").font = openpyxl.styles.Font(bold=True)
@@ -321,7 +343,9 @@ def main():
                     "OpenAI 模型 4.1 節", f"{ch['file']} {ch['cell']}"))
     r_sens_min = put("敏感度區間（上列各情境的最小／最大）", "敏感度",
                      (f"=MIN(C{sens[0]}:E{sens[-1]})", f"=D{r_ratio}", f"=MAX(C{sens[0]}:E{sens[-1]})"), "倍",
-                     "[Derived]", "頁面顯示的區間")
+                     "[Derived]", "由首年上緣起算")
+    put("敏感度區間：由首年下緣起算", "敏感度", (f"=MIN(C{sens[1]}:E{sens[-1]})*C{r_fy}/D{r_ratio}", None, f"=MAX(C{sens[1]}:E{sens[-1]})*C{r_fy}/D{r_ratio}"), "倍",
+        "[Derived]", "上列各情境（token 帳除外）的比例套到首年下緣")
     r = put.r
     TK_ROWS = r
 
@@ -361,7 +385,9 @@ def main():
           ("pcb", TV["pcb"], "VR200 高速 PCB 占 IT"), ("pwliq", TV["pwliq"], "AI 電源＋液冷 ÷ AI IT 資本支出（2027）"),
           ("eq_lo", TV["eq_lo"], "設備占比（直接服務 AI 的部分）AI 歸屬比例取低值"), ("eq_base", TV["eq_sh"], "同上 基準"), ("eq_hi", TV["eq_hi"], "同上 高值"),
           ("eq_all", TV["eq_all"], "設備占比（先進邏輯、DRAM、先進封裝產線全部算入）情境 B"), ("eq_all_lo", TV["eq_all_lo"], "同上 三情境最低"), ("eq_all_hi", TV["eq_all_hi"], "同上 三情境最高"),
-          ("tok_src", TOK_SRC, "Tokenomics token 帳的來源（快照或參數）"), ("oa_gw_rev", OX["rev"]["value"] / OX["gw"][1]["value"], "OpenAI 2026 Q2 每上線 GW 年化實收（US$B）"),
+          ("tok_src", TOK_SRC, "Tokenomics token 帳的來源（快照或參數）"), ("tok_pub", published_ledger(), "已發布的 Tokenomics 快照所列 token 帳倍數（只供說明）"),
+          ("oa_rr", TV["oa_rr"], "OpenAI 2026 年 9 月底年化營收（US$B）"), ("ant_rr", TV["ant_rr"], "Anthropic 2026 年第三季營收 × 4（US$B；總額認列）"),
+          ("oa_gw_rev", OX["rev"]["value"] / OX["gw"][1]["value"], "OpenAI 2026 Q2 每上線 GW 年化實收（US$B）"),
           ("fac_share", TV["f_share"], "機房電力與冷卻占廠房"), ("gb_mult", OX["cap_gb300"]["value"] * OX["derate_gb300"]["value"] / OX["cap_fleet"]["value"], "GB300 每 GW 有效產能 ÷ OpenAI 機隊平均"),
           ("fleet_ratio", OX["ratio_fleet"]["value"], f'OpenAI 機隊口徑：每 GW 年營收 ÷ 年持有成本（{OX["ratio_fleet"]["cell"]}）'),
           ("fleet_hold", OX["hold_fleet"]["value"], f'OpenAI 機隊每 GW 年持有成本（US$B；{OX["hold_fleet"]["cell"]}）'),

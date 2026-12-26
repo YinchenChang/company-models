@@ -1,3 +1,5 @@
 ﻿名稱,公司,數值,單位,期間,說明,來源,檢查日期
 snow_product_growth,Snowflake,45,%,FY2027 Q3,產品營收年增,Snowflake 8-K 附件 99.1，2026-12-02,2026-12-26
 crwd_nnarr_growth,CrowdStrike,58,%,FY2027 Q3,淨新增年化營收年增,CrowdStrike 8-K 附件 99.1，2026-11-23,2026-12-26
+crwd_ai_arr,CrowdStrike,1,億美元,2026-10,AI 代理防護年化營收（剛過 1 億美元；下限）,CrowdStrike 2027 財年第三季法說,2026-12-26
+crwd_total_arr,CrowdStrike,62.6,億美元,2026-10,全公司年化營收,CrowdStrike 8-K 附件 99.1，2026-11-23,2026-12-26

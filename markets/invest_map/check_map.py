@@ -6,6 +6,7 @@
 地位級距與依據、份額敘述與現值一致、導讀措辭與數值一致、頁面禁詞。
 """
 import json
+import math
 import os
 import re
 import sys
@@ -80,6 +81,18 @@ ok(0 < RNG["lo"] < RNG["hi"] < PQ and KT <= P["tok_ledger_max"], "首年營收�
 ok(near(RNG["lo"], PQ / KT * PX, 1e-6) and near(RNG["hi"], PQ / KO * PX, 1e-6), "首年營收區間 ≠ 規格上限 ÷ token 帳倍數 × 牌價係數")
 ok(near(RNG["hi"], g_("VR200 每 GW 年營收：2027 預估（校準後）")["base"], 1e-6), "區間上緣 ≠ OpenAI 實收推得的值")
 ok(all(near(FY[c], RNG[c] / HOLD, 1e-6) and near(LIFE[c], FY[c] * LD, 1e-6) for c in ("lo", "hi")), "首年或壽命期倍數算錯")
+RGB, RHC, RSL, RSU, HR = g_("首年營收 ÷ 年持有成本：產能只等於 GB300"), g_("首年營收 ÷ 年持有成本：持有成本在高端"), G["敏感度區間：由首年下緣起算｜敏感度"], G["敏感度區間（上列各情境的最小／最大）｜敏感度"], g_("每 GW 年經濟持有成本")
+ok(all(near(RGB[c], FY[c] / g_("VR200 ÷ GB300 每 GW 有效產能倍數")["base"], 1e-6) and near(RHC[c], RNG[c] / HR["hi"], 1e-6) for c in ("lo", "hi")), "壓力測試兩列算錯")
+ok(RSL["lo"] <= min(RGB["lo"], RHC["lo"]) + 1e-9 and RSL["hi"] <= RSU["hi"] and near(RSL["hi"], RNG["lo"] / HR["lo"], 1e-6), "由下緣起算的區間沒有包住壓力測試")
+# 壽命期價格係數：用頁面寫出的條件（每年降價、第幾年後產值剩多少、折現率）重算必須等於上游值
+a_, d_ = math.log(1 + P["px_g"]) - math.log(1 + P["l_wacc"]), -math.log(1 + P["l_wacc"])
+ld = ((math.exp(a_ * P["l_t1"]) - 1 + P["l_rho"] * (math.exp(a_ * 6) - math.exp(a_ * P["l_t1"]))) / a_) / ((math.exp(d_ * 6) - 1) / d_)
+ok(near(ld, LD, 1e-6), f"頁面寫的條件重算得 {ld:.4f}，不等於上游的壽命期價格係數 {LD:.4f}")
+# 錢從哪裡來：全部是上游現值
+F, SN = D["fund"], UP.S
+ok(near(F["cap26"], SN["SIF_AIITCapex_Base"][0]) and near(F["gw26"], SN["SIF_DeployGW_Base"][0]) and near(F["gw27"], SN["SIF_DeployGW_Base"][1]), "資本支出或新增 GW 不是上游現值（需重建）")
+ok(near(F["have"], U["oa_rr"] + 4 * U["ant_q3"]) and near(F["need26"], F["gw26"] * G["每 GW 年經濟持有成本｜GB300"]["base"]) and near(F["sell_lo"], F["gw27"] * RNG["lo"]) and near(F["sell_hi"], F["gw27"] * RNG["hi"]) and F["short"] == (F["have"] < F["need26"]), "錢從哪裡來的對照算錯")
+ok(U["tok_src"].startswith("參數") == (KT == P["tok_ledger"]), "token 帳來源與採用值不符")
 
 # 地位
 seg = {s["name"]: s for s in D["segments"]}
@@ -127,8 +140,15 @@ ok(sum(1 for v in V if v["legs"]) + sum(1 for v in V if not v["legs"]) == len(V)
 # 導讀
 L = [re.sub(r"<[^>]+>", "", x) for x in D["lead"]]
 ok(L == [re.sub(r"<[^>]+>", "", x) for x in BH.make_lead(D)] and 3 <= len(L) <= 4, "導讀不是由現行資料產生")
-ok(("首年收得回" in L[0]) == (FY["lo"] >= 1) and ("回本線上下" in L[0]) == (LIFE["lo"] < 1 < LIFE["hi"]) and D["payback"] in L[0], "導讀的回本措辭與比值不符")
-ok(max(map(len, L)) <= 130, f"導讀超過 130 字：{[len(x) for x in L]}")
+ok(("現在還不夠" in L[0]) == F["short"] and ("成本偏高時" in L[0]) == (RHC["lo"] < 1 <= FY["lo"]), "導讀的資金來源或高成本說法與數值不符")
+ok(D["payback"] == BH.payback(G) and ("就不一定" in D["payback"]) == (FY["lo"] >= 1 and min(RGB["lo"], RHC["lo"]) < 1) and ("回本線上下" in D["payback"]) == (LIFE["lo"] < 1 < LIFE["hi"]), "回本標題與比值不符")
+sp = next(p for p in POS if p["tk"] == "SPCX")
+spv = next(v for v in V if v["tk"] == "SPCX")
+ok(("不足以支應" in sp["basis"]) == (spv["gb"] < 0) and (spv["gb"] >= 0 or f"−${-spv['gb']:.0f}B" in sp["basis"]), "SpaceX 的資金來源說法與收支關卡不符")
+i_ = HTML.index("const D=")
+raw = re.sub(r"https?://\S+", "", HTML[:i_] + HTML[HTML.index("\n", i_):])
+ok(not re.search(r"markets/|counter/|\w+\.csv", raw) and "待上游新版合併" not in HTML and "快照未存" not in HTML, "網頁原始碼註解或資料含內部路徑、內部說明")
+ok(max(map(len, L)) <= 150, f"導讀超過 150 字：{[len(x) for x in L]}")
 nv = next(v for v in V if v["tk"] == "NVDA")
 ok(("主要來自同業倍數" in L[3]) == (nv["legs"] == "只靠同業"), "導讀的 NVIDIA 說法與資料不符")
 

@@ -159,7 +159,7 @@ def main():
     L3 = data["lead"][2]["t"]
     ok(len(data["lead"]) == 3 and f"買進以上 {buy} 家、放空以下 {sell} 家" in L3, "導讀第三點家數 = 重算")
     too = [len(x["h"] + x["t"]) for x in data["lead"]]
-    ok(max(too) <= 130, f"導讀每點不超過 130 字 {too}")
+    ok(max(too) <= 150, f"導讀每點不超過 150 字 {too}")
     with open(os.path.join(HERE, "data", "confidence.csv"), encoding="utf-8-sig") as f:
         cf = {r["代號"]: r for r in csv.DictReader(f)}
     ok(all(k in M for k in cf), f"把握程度名單 {len(cf)} 家都在模型內")
@@ -186,7 +186,7 @@ def main():
     ok(all(m["ai_pct"][0] >= m["ai_pct"][1] >= m["ai_pct"][2] for m in M.values()), "AI 淨效果 順利 ≥ 基準 ≥ 不如預期")
     for s in data["subs"]:
         v = [M[c["tk"]]["ai_pct"][1] for c in s["companies"] if c["tk"] in M]
-        ok(s["b_pos"] == sum(x > 0 for x in v) and s["b_pos"] + s["b_neg"] == len(v) and s["question"] and s["answer"] and s["evidence"], f"{s['code']} 有關鍵問題、答案、依據，正負家數相符")
+        ok((s["b_pos"], s["b_neg"], s["b_flat"]) == (sum(x > 0.01 for x in v), sum(x < -0.01 for x in v), sum(abs(x) <= 0.01 for x in v)) and s["b_pos"] + s["b_neg"] + s["b_flat"] == len(v) and s["question"] and s["answer"] and s["evidence"], f"{s['code']} 有關鍵問題、答案、依據，正、負、接近零家數（±1% 為界）相符")
     # AI 方向標籤：依 direction.py 的規則，由模型讀數與 ai_direction.csv 重算
     import direction as DR
     EV = DR.evidence()
@@ -202,20 +202,37 @@ def main():
         r = DR.subsector([(P1[c["tk"]]["ai"], M[c["tk"]]["ai_pct"][1]) for c in s["companies"] if c["tk"] in M])
         if (s["ai"], s["ai_lean"]) != (r["label"], r["lean"]):
             bad.append(s["code"])
-        if "模型的基準都" in s["answer"] and s["b_pos"] and s["b_neg"]:
+        if "模型的基準都" in s["answer"] and s["b_pos"] and s["b_neg"] + s["b_flat"]:
             bad.append(s["code"] + "（答案寫「都」但正負不一致）")
     ok(not bad and set(EV) <= set(P1), f"AI 方向：只有模型與實績同向才標受益或侵蝕（公司 {dict(Counter(p['ai'] for p in data['position']))}）{bad if bad else ''}")
-    # 導讀第一、二點的家數由模型重算
-    grp = lambda codes, k: [M[c["tk"]]["ai_pct"][k] > 0 for s in data["subs"] if s["code"] in codes for c in s["companies"] if c["tk"] in M]
+    # 頁面顯示的標籤：不得再出現沒說明的「分歧」；與判定、模型讀數、實績方向一致；每列只屬一類
+    L = data["ai_labels"]
+    want = {("+", "看不出"): "可能受益，尚未證實", ("-", "看不出"): "可能流失，尚未證實", ("+", "正"): "受益", ("-", "負"): "侵蝕", ("-", "正"): "估算流失，但 AI 收入在成長", ("+", "負"): "估算受益，但業務在縮小"}
+    bad = []
+    for p in data["position"]:
+        b = p["ai_base"]
+        w = "未評" if b is None else "影響接近零" if abs(b) <= 0.01 else want[("+" if b > 0 else "-", p["ai_ev_dir"])]
+        if p["ai_show"] != w or w not in L["co"]:
+            bad.append(p["tk"])
+    for s in data["subs"]:
+        r = [(P1[c["tk"]]["ai"], P1[c["tk"]]["ai_base"]) for c in s["companies"] if c["tk"] in M]
+        if (s["ai_show"], s["ai_note"]) != DR.subsector_show(r) or s["ai_show"] not in L["sub"] or (len(r) == 1) != (s["ai_note"] == "只有一家" or s["ai_show"] == "只有一家，無法判斷"):
+            bad.append(s["code"])
+        if s["ai_show"] == "可能流失，尚未證實" and s["b_neg"] * 2 < len(r):
+            bad.append(s["code"] + "（標可能流失但估算為負的不到一半）")
+    ok(not bad and all(x in L["cls"] for x in L["co"] + L["sub"]) and "${esc(x.ai)}" not in html, f"顯示標籤 = 模型讀數（±1%）× 實績方向（次產業 {dict(Counter(s['ai_show'] for s in data['subs']))}）{bad if bad else ''}")
+    # 導讀第一、二點的家數由模型重算（與標籤同一把尺：±1%）
+    sg = lambda x: 1 if x > 0.01 else -1 if x < -0.01 else 0
+    grp = lambda codes, k: [sg(M[c["tk"]]["ai_pct"][k]) for s in data["subs"] if s["code"] in codes for c in s["companies"] if c["tk"] in M]
     win = [s["code"] for s in data["subs"] if s["ai"] == "受益"]
     g1, g2 = grp(win, 1), grp(win, 2)
-    ok(not win or f"模型基準 {len(g1)} 家有 {sum(g1)} 家" in data["lead"][0]["t"] and f"只剩 {sum(g2)} 家" in data["lead"][0]["t"], "導讀第一點家數 = 重算")
+    ok(not win or f"{len(g1)} 家有 {g1.count(1)} 家為正" in data["lead"][0]["t"] and f"情境轉差剩 {g2.count(1)} 家" in data["lead"][0]["t"], "導讀第一點家數 = 重算")
     s1, s2 = grp(("DEV", "CRM", "ERP", "HCM", "WFL", "PRD"), 1), grp(("ITS", "BPO", "AGY"), 1)
-    ok(f"席位軟體 {len(s1)} 家有 {len(s1) - sum(s1)} 家、人力服務 {len(s2)} 家有 {len(s2) - sum(s2)} 家" in data["lead"][1]["t"], "導讀第二點家數 = 重算")
+    ok(f"前者 {s1.count(-1)}／{len(s1)} 家、後者 {s2.count(-1)}／{len(s2)} 家" in data["lead"][1]["t"], "導讀第二點家數 = 重算")
     with open(os.path.join(HERE, "data", "lead_facts.csv"), encoding="utf-8-sig") as f:
         lf = list(csv.DictReader(f))
     ans = json.dumps([(s["answer"], s["evidence"]) for s in data["subs"]], ensure_ascii=False)
-    ok(all(f"{r['說明']} {r['數值']}%" in ans or f"{r['說明']}{r['數值']}%" in ans.replace(" ", "") for r in lf), "導讀引用的實績與次產業卡片的依據一致")
+    ok(all(f"{r['說明']} {r['數值']}%" in ans or f"{r['說明']}{r['數值']}%" in ans.replace(" ", "") for r in lf if r["單位"] == "%"), "導讀引用的實績與次產業卡片的依據一致")
     bad = [tk for tk, m in M.items() if abs(cellval(os.path.join(ROOT, ext["models"][tk]["xlsx"]), m["rel_used"]["cell"]) - m["rel_used"]["value"]) > 1e-9]
     ok(not bad, f"同業比較採用的倍數 = 模型儲存格（{len(M)} 家）{bad if bad else ''}")
     U = data["ue"]

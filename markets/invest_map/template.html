@@ -83,13 +83,13 @@ main{padding-block:26px 56px}
 .panel>.pb{padding:16px}
 .note{font-size:12px;color:var(--muted)}
 .tagx{font-family:var(--f-mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
-/* v0.6.52 跨圖標籤（data/cross_map.csv）；v0.6.55 起連到實體 AI 地圖 */
+/* v0.6.52 跨圖標籤；v0.6.55 起連到實體 AI 地圖 */
 .xmap{display:inline-block;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 6px;border:1px solid var(--brass);color:var(--ink);border-radius:2px;white-space:nowrap;vertical-align:1px}
 .xmap i{font-style:normal;font-weight:400;color:var(--muted)}
 .xmap.xlink{cursor:pointer;text-decoration:none} .xmap.xlink:hover,.xmap.xlink:focus-visible{background:var(--brass);color:var(--surface)}
 .dh .xmap{border-color:var(--brass);color:var(--navy-ink)} .dh .xmap i{color:var(--navy-muted)}
 .dh .xnote{font-size:12px;color:var(--navy-muted)}
-/* 觀察名單標記（markets/prices/observe_list.csv；2026-12-19） */
+/* 觀察名單標記 */
 .obs{display:inline-block;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 6px;border:1px dashed var(--muted);color:var(--muted);border-radius:2px;white-space:nowrap;vertical-align:1px;margin-left:4px}
 
 /* flow ribbon */
@@ -433,8 +433,10 @@ const tiers=t=>D.valuation.filter(v=>v.tier===t);
 const VR=k=>G(k+"｜VR200"), RS=G("敏感度區間（上列各情境的最小／最大）｜敏感度"),
   HOLD=VR("每 GW 年經濟持有成本"), RNG=VR("VR200 每 GW 年營收：2027 首年區間"), FY=VR("首年營收 ÷ 年持有成本：區間"), LIFE=VR("壽命期平均營收 ÷ 年持有成本：區間"),
   PQ=VR("VR200 每 GW 營收 P×Q：模型值（校準前；m＝2026 Q2、2026 牌價）").base, TOKO=VR("校準係數：模型值 ÷ 實收校準值").base, TOKT=VR("規格推得的 token 量 ÷ 實收對應量：Tokenomics 帳").base,
-  LDISC=G("壽命期價格係數（折現；6 年）｜—").base, MULT=VR("VR200 ÷ 機隊 每 GW 有效產能倍數").base, MGB=VR("VR200 ÷ GB300 每 GW 有效產能倍數").base, RGB=G("VR200 每 GW 產能（只等於 GB300／TK 規格）｜敏感度").lo, U=D.up;
-const rg=(x,d)=>`${x.lo.toFixed(d)}–${x.hi.toFixed(d)}`;
+  LDISC=G("壽命期價格係數（折現；6 年）｜—").base, MULT=VR("VR200 ÷ 機隊 每 GW 有效產能倍數").base, MGB=VR("VR200 ÷ GB300 每 GW 有效產能倍數").base, RGB=VR("首年營收 ÷ 年持有成本：產能只等於 GB300"), RHC=VR("首年營收 ÷ 年持有成本：持有成本在高端"), RSL=G("敏感度區間：由首年下緣起算｜敏感度"), U=D.up, FD=D.fund;
+const T1=D.params.l_t1, HALF=D.params.l_rho===0.5?"減半":`只剩 ${Math.round(D.params.l_rho*100)}%`, DP=`每年${D.params.px_g<0?"便宜":"漲價"}約 ${Math.abs(D.params.px_g*100).toFixed(0)}%`;
+const NEGF=D.valuation.filter(v=>v.gb<0).sort((a,b)=>a.gb-b.gb);
+const r5=x=>Math.round(x/5)*5, rg=(x,d)=>`${x.lo.toFixed(d)}–${x.hi.toFixed(d)}`;
 const listed=D.valuation.filter(v=>v.tier!=="未上市"), opp=D.valuation.filter(v=>v.legs==="方向相反");
 const PX=G("牌價係數：2026 Q2 → 2027（(1+g)^年數）｜—").base, p1=x=>(x*100).toFixed(1)+"%", p0=x=>Math.round(x*100)+"%";
 $("#kpis").innerHTML=[
@@ -474,20 +476,28 @@ function renderMap(){
   const extraModel=`<div class="note" style="padding:0 16px 14px">${unl.length?`${esc(unl.join("、"))} 未上市，可投資性標「未上市」。`:""}${ant&&ant.tier!=="未上市"?"Anthropic 已掛牌（2026-11-19），與其他上市公司同樣評等。":""}</div>`;
   $("#v-map").innerHTML=`
   <div class="head"><span class="label">視角 01</span><h2>供應鏈地圖：每 1 GW 的錢怎麼流</h2>
-  <p>由上往下看：模型商向使用者收費，付租金給算力平台；算力平台買設備、蓋機房；設備裡的晶片再往上游是半導體設備與材料。金額都以 2027 年出貨的新一代機器（NVIDIA VR200）計，1 GW 指 IT 設備用電。</p></div>
+  <p>由上往下看：模型商向使用者收費，付租金給算力平台；算力平台先墊錢買設備、蓋機房；設備裡的晶片再往上游是半導體設備與材料。金額都以 2027 年出貨的新一代機器（NVIDIA VR200）計，1 GW 指 IT 設備用電。</p></div>
   <div class="flow">
     <div class="st"><div class="t">建一座 1 GW</div><div class="v">$${cx.base.toFixed(1)}B <small>2027 VR200</small></div><div class="r">IT 設備 ${it.base.toFixed(1)}＋廠房 ${fac.base.toFixed(1)}。2026 上一代（GB300）：$${gx.base.toFixed(1)}B（${gi.base.toFixed(1)}＋${gf.base.toFixed(1)}）</div></div>
     <div class="st"><div class="t">每年持有成本</div><div class="v">$${hold.base.toFixed(1)}B <small>2027 VR200</small></div><div class="r">區間 ${hold.lo.toFixed(1)}–${hold.hi.toFixed(1)}；把建置成本攤成年金（資金成本 10%）加上營運支出</div></div>
     <div class="st"><div class="t">首年營收</div><div class="v">$${rg(RNG,1)}B <small>2027 VR200</small></div><div class="r">由 OpenAI 實收推到新機器；上下緣來自兩種對「產能實際賣掉多少」的估計</div></div>
     <div class="st"><div class="t">營收 ÷ 持有成本</div><div class="v">${rg(FY,1)} <small>首年</small></div><div class="r">六年壽命期平均 ${rg(LIFE,1)}；OpenAI 現有機器 ${U.fleet_ratio.toFixed(2)}</div></div>
   </div>
-  <div class="panel"><div class="ph"><h3>能不能回本：${esc(D.payback)}</h3><span class="note">前提：多出的產能全部賣掉、每 token 只便宜${Math.abs(1-PX-0.1)<=0.025?"一成":" "+p0(1-PX)}</span></div>
+  <div class="panel"><div class="ph"><h3>現在的錢從哪裡來：${FD.short?"模型商營收還不夠，雲端大廠現金流與借款先墊":"兩家模型商營收已蓋過 2026 年新增機器的年成本"}</h3><span class="note">每年，US$B</span></div>
+  <div class="tbl"><table><thead><tr><th>規模對照</th><th class="n">金額</th><th>怎麼算</th></tr></thead><tbody>
+   <tr><td>OpenAI＋Anthropic 目前年化營收</td><td class="n"><b>$${FD.have.toFixed(0)}B</b></td><td>OpenAI 2026 年 9 月底年化約 $${U.oa_rr.toFixed(0)}B＋Anthropic 第三季 × 4 約 $${U.ant_rr.toFixed(0)}B。</td></tr>
+   <tr><td>2026 年新增機器的年持有成本</td><td class="n"><b>$${FD.need26.toFixed(0)}B</b></td><td>約 ${FD.gw26.toFixed(0)} GW × 上一代 GB300 每年 $${G("每 GW 年經濟持有成本｜GB300").base.toFixed(1)}B，約為上列營收的 ${(FD.need26/FD.have).toFixed(1)} 倍。</td></tr>
+   <tr><td>2026 年 AI IT 資本支出</td><td class="n"><b>$${FD.cap26.toFixed(0)}B</b></td><td>當年一次付出的設備款，不含廠房。</td></tr>
+   <tr><td>2027 年新增產能全部賣掉需要的營收</td><td class="n"><b>$${r5(FD.sell_lo)}–${r5(FD.sell_hi)}B</b></td><td>約 ${FD.gw27.toFixed(0)} GW × 每 GW 首年營收，約為兩家目前營收的 ${(FD.sell_lo/FD.have).toFixed(0)}–${(FD.sell_hi/FD.have).toFixed(0)} 倍。</td></tr>
+  </tbody></table></div><div class="pb note">不全由模型商付錢：部分產能由雲端大廠自用在廣告、搜尋等業務。${NEGF.length?`個股模型估五年自由現金流合計為負、需靠既有現金、借款或募資的有：${NEGF.map(v=>`${esc(v.name)} −$${Math.abs(v.gb).toFixed(0)}B`).join("、")}。`:""}GW 是以當年主力機型成本折算的量級，不是實際機房數。</div></div>
+  <div class="panel"><div class="ph"><h3>能不能回本：${esc(D.payback)}</h3><span class="note">前提：多出的產能全部賣掉、token ${DP}、第 ${T1} 年後機器產值${HALF}</span></div>
   <div class="tbl"><table><thead><tr><th>試算</th><th class="n">營收 ÷ 持有成本</th><th>成立條件</th></tr></thead><tbody>
    <tr><td>OpenAI 現有機器</td><td class="n"><b>${U.fleet_ratio.toFixed(2)}</b></td><td>2026 年第二季實收營收 ÷ 平均上線電力，與現有各代機器的持有成本相比。</td></tr>
    <tr><td>新機器，首年</td><td class="n"><b>${rg(FY,1)}</b></td><td>每 GW 年營收 $${rg(RNG,1)}B ÷ 年持有成本 $${hold.base.toFixed(1)}B。多出來的產能都要賣得掉。</td></tr>
-   <tr><td>新機器，六年壽命期平均</td><td class="n"><b>${rg(LIFE,1)}</b></td><td>首年倍數 × ${LDISC.toFixed(2)}：token 價格逐年下降，後面幾年的營收比首年少。</td></tr>
-   <tr><td>壓力測試：產能只等於上一代</td><td class="n"><b>${RGB.toFixed(2)}</b></td><td>以首年上緣的算法，但每 GW 產能與 GB300 相同（原假設約為 GB300 的 ${MGB.toFixed(1)} 倍），產能優勢沒有兌現。</td></tr>
-  </tbody></table></div><div class="pb note">以首年上緣為準，一次只動一個假設，倍數落在 ${rg(RS,1)}。另一家對照：Anthropic 2026 年每 GW 淨營收約 $${U.ant_gw26.toFixed(1)}B，高於 OpenAI 的 $${U.oa_gw_rev.toFixed(1)}B；兩者口徑不同，前者是模型估的全年值、已扣雲端通路抽成、以合約加自建的供給電力為分母，後者是第二季實收年化 ÷ 平均上線電力。Anthropic ${U.ant_gw27<U.ant_gw26?`2027 年估降到 $${U.ant_gw27.toFixed(1)}B，因為電力增加得比營收快`:`2027 年估為 $${U.ant_gw27.toFixed(1)}B`}。</div></div>
+   <tr><td>新機器，六年壽命期平均</td><td class="n"><b>${rg(LIFE,1)}</b></td><td>首年倍數 × ${LDISC.toFixed(2)}：token ${DP}，且第 ${T1} 年後機器改做低價工作、產值${HALF}（假設）；已折現。</td></tr>
+   <tr><td>壓力測試：產能只等於上一代</td><td class="n"><b>${rg(RGB,1)}</b></td><td>首年營收上下緣都除以 ${MGB.toFixed(1)}：新機器的產能優勢沒有兌現。</td></tr>
+   <tr><td>壓力測試：持有成本在高端</td><td class="n"><b>${rg(RHC,1)}</b></td><td>每年 $${hold.hi.toFixed(1)}B，營收不變。</td></tr>
+  </tbody></table></div><div class="pb note">一次只動一個假設，從首年下緣起算是 ${rg(RSL,1)} 倍，從上緣起算是 ${rg(RS,1)} 倍。另一家對照：Anthropic 2027 年營收淨額是算力成本（含研發用）的 ${(U.ant_vr27/U.ant_vrc27).toFixed(1)} 倍${U.ant_net27<U.ant_full27?`，還不夠付其他開支（營收淨額只有全部成本的 ${(U.ant_net27/U.ant_full27).toFixed(1)} 倍）`:""}。Anthropic 2026 年每 GW 淨營收約 $${U.ant_gw26.toFixed(1)}B，高於 OpenAI 的 $${U.oa_gw_rev.toFixed(1)}B；兩者口徑不同，前者是模型估的全年值、已扣雲端通路抽成、以合約加自建的供給電力為分母，後者是第二季實收年化 ÷ 平均上線電力。Anthropic ${U.ant_gw27<U.ant_gw26?`2027 年估降到 $${U.ant_gw27.toFixed(1)}B，因為電力增加得比營收快`:`2027 年估為 $${U.ant_gw27.toFixed(1)}B`}。</div></div>
   <div class="legend"><span><span class="chip r" style="pointer-events:none">公司名</span>點選開公司檔案</span><span><span class="obs">觀察</span>觀察名單：停止每週換價</span>
    <span style="color:var(--muted)">圓點顏色＝可投資性：</span>
    <span><span class="d 買進" style="width:8px;height:8px;border-radius:50%;display:inline-block"></span>強力買進／買進</span>
@@ -497,7 +507,7 @@ function renderMap(){
    <span><span class="d 未上市" style="width:8px;height:8px;border-radius:50%;display:inline-block"></span>未上市</span>
    <span>環節難取代 ●●● 高 → ●○○ 低</span></div>
   <div>
-  ${layer("L5","AI 模型商",`$${rg(RNG,1)}B <small>每 GW 首年營收</small>`,"收入的源頭：向使用者與企業收費。由 OpenAI 的實收推到 2027 年新機器。",grid(segs("L5 模型商")),extraModel)}
+  ${layer("L5","AI 模型商",`$${rg(RNG,1)}B <small>每 GW 首年營收</small>`,`收入的源頭：向使用者與企業收費${FD.short?"；目前規模還付不起新增的算力，見上方「現在的錢從哪裡來」":""}。每 GW 金額由 OpenAI 的實收推到 2027 年新機器。`,grid(segs("L5 模型商")),extraModel)}
   ${layer("L4","算力平台",`$${hold.base.toFixed(1)}B <small>每 GW 年持有成本</small>`,"持有並出租算力，是上游資本支出的付款方，也是回本風險的承擔者。",grid(segs("L4 算力平台")))}
   ${layer("L3","AI 資料中心建置",`$${cx.base.toFixed(1)}B <small>每 GW</small>`,`IT 設備 $${it.base.toFixed(1)}B＋廠房 $${fac.base.toFixed(1)}B。右側各塊的比例都以 IT 設備為 100%，互不重疊，括號內為上一代 GB300（2026）。金額只含 NVIDIA 平台。記憶體占比上升主要來自機架內 NAND 用量：假設每架 ${(U.nand_base*100).toFixed(0)} 萬美元（區間 ${(U.nand_lo*100).toFixed(0)}–${(U.nand_hi*100).toFixed(0)} 萬），取低值時記憶體占 ${p0(U.sh_mem_lo)}${U.mem_vc_lo<mem.vc?`，記憶體各家的地位分數各少 ${((mem.vc-U.mem_vc_lo)*D.params.w_vc).toFixed(1)} 分`:""}。`,grid(segs("L3 IT 設備"))+l3sum(),
     `<div class="facility"><b>廠房：電力、機房、冷卻</b> · <span class="num">$${fac.base.toFixed(1)}B</span>（${fac.lo.toFixed(1)}–${fac.hi.toFixed(1)}）。下列是機櫃外的電力與冷卻設備，不與上面的 IT 設備相加。</div>`+grid(segs("L3 機房設施")))}
@@ -545,8 +555,8 @@ function renderPosition(){
 }
 
 /* ---------- 03 invest ---------- */
-const BEAR=(()=>{const up=D.valuation.filter(v=>v.bu>0),z=D.valuation.filter(v=>v.bu!=null&&v.bu<=-0.99),same=D.valuation.filter(v=>v.dcfsame);
-  return `悲觀＝最差情境的現金流折現價值 ÷ 現價 − 1，只用這一種方法；中心價是兩種方法各半，所以長條兩端口徑不同。`+(z.length?`−100% 表示最差情境下企業價值不足以償還淨負債，股權以 0 計，不是預測股價歸零（${z.map(v=>esc(v.name)).join("、")}）。`:"")+(up.length?`悲觀為正，表示最差情境的價值仍高於現價（${up.map(v=>esc(v.name)).join("、")}）。`:"")+(same.length?`${same.map(v=>esc(v.name)).join("、")}三種情境的現金流折現都碰到淨現金下限，悲觀沒有額外資訊。`:"");})();
+const BEAR=(()=>{const up=D.valuation.filter(v=>v.bu>0),z=D.valuation.filter(v=>v.bu!=null&&v.bear===0),nz=D.valuation.filter(v=>v.bear>0&&v.bu<=-0.95),same=D.valuation.filter(v=>v.dcfsame);
+  return `悲觀＝最差情境的現金流折現價值 ÷ 現價 − 1，只用這一種方法；中心價是兩種方法各半，所以長條兩端口徑不同。`+(z.length?`−100% 表示最差情境下企業價值不足以償還淨負債，股權以 0 計，不是預測股價歸零（${z.map(v=>esc(v.name)).join("、")}）。`:"")+(nz.length?`${nz.map(v=>`${esc(v.name)}（${pct(v.bu,1)}）`).join("、")}的最差價值接近 0，但仍為正。`:"")+(up.length?`悲觀為正，表示最差情境的價值仍高於現價（${up.map(v=>esc(v.name)).join("、")}）。`:"")+(same.length?`${same.map(v=>esc(v.name)).join("、")}三種情境的現金流折現都碰到淨現金下限，悲觀沒有額外資訊。`:"");})();
 const GATE=()=>`算力買賣方看五年自由現金流合計是否為負；其他公司看三種情境各年淨利（記憶體三家看自由現金流）是否有任一年為負。不通過表示有虧損年或現金缺口，不等於整段期間入不敷出；原評等若是買進以上，改列「收支不足」。Microsoft、Alphabet、Amazon、Oracle、Meta 的五年合計在 −$${D.params.gate_tol}B 以內視為接近 0，算通過（預設值）${(()=>{const n=D.valuation.filter(v=>/容忍/.test(v.gate)).map(v=>`${esc(v.name)} ${money(v.gb,"US$B")}`);return n.length?`：${n.join("、")}`:"";})()}。`;
 const XMIN=-1, XMAX=1.5;
 function rangeBar(v){
@@ -648,7 +658,7 @@ function renderProfiles(){
 const DT=[["概要",["公司在做什麼","主要產品與營收占比"]],["產業與競爭",["市場定位與產業位置","同業與競爭態勢"]],["客戶與股東",["主要客戶","前十大股東"]],["管理層",["管理層與經營風格"]],["動態與觀察",["近期重大事件","需要觀察的事項"]],["個股模型",null],["來源",["來源"]]];
 const MD=D.models||{};
 const modelUrl=m=>location.protocol==="file:"?`../../../${m.folder}/dist/${m.file}`:`models/${m.folder}/${encodeURIComponent(m.file)}`;
-/* 2026-12-17：有個股閱讀頁者（markets/stock_pages/manifest.csv）改嵌閱讀頁；沒有的維持原模型 HTML */
+/* 2026-12-17：有個股閱讀頁者改嵌閱讀頁；沒有的維持原模型 HTML */
 const readUrl=r=>location.protocol==="file:"?`../../stock_pages/site/${r.page.split("/").pop()}`:r.page;
 function readPane(m,v){const r=m.read, u=readUrl(r), x=modelUrl(m).replace(/[^/]*$/,"")+encodeURIComponent(m.xlsx);
   const mv=r.model_ver||m.ver, pd=r.px_date, cd=v&&v.price_date, diff=v&&pd&&cd&&pd!==cd&&v.tier!=="未上市";
@@ -726,9 +736,9 @@ function renderMethod(){
   $("#v-method").innerHTML=`
   <div class="head"><span class="label">附錄</span><h2>方法與來源</h2><p>網站只呈現資料活頁簿算好的值。每次重建都重新讀取上游研究與個股模型的現行版。</p></div>
   <dl class="def">
-   ${row("每 GW 的收入與成本",`建置成本與持有成本取自 Tokenomics ${esc(D.meta.tk_version)}。每 GW 指 IT 設備用電。首年營收：先用規格與 2026 年牌價算出每 GW 上限 $${PQ.toFixed(1)}B，再除以「規格推得的 token 量是實收對應量的幾倍」，最後乘牌價係數 ${PX.toFixed(3)}（每年 ${pct(D.params.px_g,0)}，推到 2027 年）。這個倍數有兩種估計：OpenAI 模型 ${TOKO.toFixed(2)} 倍，得上緣 $${RNG.hi.toFixed(1)}B；Tokenomics ${TOKT.toFixed(2)} 倍，得下緣 $${RNG.lo.toFixed(1)}B。上緣等同於 OpenAI 2026 年第二季每 GW 實收乘上新機器的產能倍數 ${MULT.toFixed(2)}。壽命期平均＝首年倍數 × ${LDISC.toFixed(3)}（六年價格下降並折現）。`)}
+   ${row("每 GW 的收入與成本",`建置成本與持有成本取自 Tokenomics ${esc(D.meta.tk_version)}。每 GW 指 IT 設備用電。首年營收：先用規格與 2026 年牌價算出每 GW 上限 $${PQ.toFixed(1)}B，再除以「規格推得的 token 量是實收對應量的幾倍」，最後乘牌價係數 ${PX.toFixed(3)}（每年 ${pct(D.params.px_g,0)}，推到 2027 年）。這個倍數有兩種估計：OpenAI 模型 ${TOKO.toFixed(2)} 倍，得上緣 $${RNG.hi.toFixed(1)}B；Tokenomics ${TOKT.toFixed(2)} 倍，得下緣 $${RNG.lo.toFixed(1)}B${/^參數/.test(U.tok_src)?`（${TOKT.toFixed(2)} 是修正後的值，上游更新待發布${U.tok_pub>D.params.tok_ledger_max?`；目前發布版寫 ${U.tok_pub.toFixed(2)}，若用它，下緣是 $${(PQ/U.tok_pub*PX).toFixed(1)}B、首年 ${(PQ/U.tok_pub*PX/HOLD.base).toFixed(1)} 倍`:""}）`:""}。上緣等同於 OpenAI 2026 年第二季每 GW 實收乘上新機器的產能倍數 ${MULT.toFixed(2)}。壽命期平均＝首年倍數 × ${LDISC.toFixed(3)}（token ${DP}、第 ${T1} 年後產值${HALF}，並折現）。`)}
    ${row("設備如何拆成各塊",`以 2027 年 VR200 整櫃為主、2026 年 GB300 對照，取自晶片內容拆分表。高速 PCB 用 Siliconomics ${esc(D.meta.sil_version)} 的每 GW 用量，從伺服器組裝與網通扣出，避免重複；該用量是各代機器混合口徑。ABF 載板占 ${p1(U.abf_lo)}–${p1(U.abf_hi)} 是假設值。廠房拆分取自 Wattonomics ${esc(D.meta.wat_version)}。`)}
-   ${row("設備與材料的占比",`2027 年各段設備支出乘上「服務 AI 的比例」後 ÷ AI IT 資本支出＝${p1(U.eq_base)}（${p1(U.eq_lo)}–${p1(U.eq_hi)}）；歸屬比例多為假設。分數依基準值給${U.eq_hi>=0.05&&U.eq_base<0.05?"，若取高值會升一級（50 分）":""}。把先進邏輯、DRAM 與先進封裝產線全部算入則是 ${p1(U.eq_all)}（三情境 ${p1(U.eq_all_lo)}–${p1(U.eq_all_hi)}）。`)}
+   ${row("設備與材料的占比",`2027 年各段設備支出乘上「服務 AI 的比例」後 ÷ AI IT 資本支出＝${p1(U.eq_base)}（${p1(U.eq_lo)}–${p1(U.eq_hi)}）；歸屬比例多為假設。只算台積電、HBM、先進封裝與測試設備；不含材料、一般 DRAM 與 NAND 設備，也不含三星與 Intel 代工。分數依基準值給${U.eq_hi>=0.05&&U.eq_base<0.05?"，若取高值會升一級（50 分）":""}。把先進邏輯、DRAM 與先進封裝產線全部算入則是 ${p1(U.eq_all)}（三情境 ${p1(U.eq_all_lo)}–${p1(U.eq_all_hi)}）。`)}
    ${row("涵蓋範圍",`AI 半導體候選名單 ${U.uni_n} 家、${U.uni_seg} 個次產業，另加算力買賣方 ${D.valuation.length-U.uni_n} 家，共 ${D.valuation.length} 家，全部有個股模型。`)}
    ${row("地位分數",`難取代 ${p0(D.params.w_irr)}＋市場位置 ${p0(D.params.w_pos)}＋價值鏈分量 ${p0(D.params.w_vc)}。市場位置依各公司子市場的份額判定，每家附依據、來源與檢查日期。價值鏈分量看該環節金額相當於 IT 設備支出的多少（不含廠房）；成熟製程廠不適用先進製程的例外分。`)}
    ${row("中心價與評等",`中心價＝個股模型目標價（約 12 個月後），現金流折現與同業比較各半。同業比較會依公司與同業的成長、獲利差異調整倍數，調整幅度限制在 0.5–2 倍；碰到上下限會標示。${D.valuation.filter(v=>/分部加總/.test(v.method)).map(v=>esc(v.name)).join("、")} 以分部加總代替同業比較。`)}
@@ -742,7 +752,7 @@ function renderMethod(){
   </dl>`;
 }
 
-/* ---------- 造訪計數（只送到自有試算表，網站上不顯示；網址見 counter/endpoint.txt） ---------- */
+/* ---------- 造訪計數（只送到自有試算表，網站上不顯示） ---------- */
 const CNT=/*__COUNTER__*/"";
 const track=(()=>{
   let off=false, vid="na";

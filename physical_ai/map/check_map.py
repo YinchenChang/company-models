@@ -3,7 +3,7 @@
 2. 評等只用五級（另收支不足、暫停評等、未上市）；兩種方法加權還原上檔空間、標記依級距重算；把握與暫停評等＝CSV；上檔空間＝目標價 ÷ 收盤 − 1、評等依門檻重算一致。
 3. 地位分數、價值鏈分量由 CSV 與線模型獨立重算一致；門檻跨過年份獨立重算一致；低 ≤ 基準 ≤ 高；各級家數加總＝公司總數。
 4. 跨圖列都有主圖模型目標價（AI 算力地圖 data.json）或為分部估值。
-5. 頁面與 data.json 沒有內部路徑；公司檔案沒有寫死地位分數、名次；導讀每點不超過 130 字；悲觀情境用同一組輸入比較。
+5. 頁面與 data.json 沒有內部路徑；公司檔案沒有寫死地位分數、名次；導讀每點不超過 150 字；悲觀情境用同一組輸入比較。
 6. 公開 repo 無個人或工作情境字樣（data、dist、README、程式）。
 """
 import csv, glob, json, os, re, sys
@@ -64,7 +64,7 @@ for key in ("WAYMO", "TSLA_MY", "TSLA_CC", "CN"):
     first = lambda pk: next((y for y in range(2026, 2033) if f"{pk}_{y}" in RT and RT[f"RT_CPM_{key}_{y}"][3] <= RT[f"{pk}_{y}"][3]), None)
     own, avg = first(f"RT_OPPRICE_{key}"), first("RT_PRICE")
     t = T[f"RT_{key}"]
-    if t["own_year"] != own or t["year"] != (own if key == "CN" else avg):
+    if t["own_year"] != own or t["year"] != own or t["avg_year"] != (None if key == "CN" else avg) or not close(t["thr"], RT[f"RT_OPPRICE_{key}_2030"][3]):
         fail.append(f"門檻 {key} 跨過年份與線模型重算不符")
 if T["HUM"]["year"] != ds("4")["HUM_CROSS_YEAR"][3] or T["HUM"]["year"] != next((h["year"] for h in D["hum_cases"] if h["key"] == "base"), None):
     fail.append("人形跨過年份與線模型不符")
@@ -78,7 +78,11 @@ sens = {str(r[1]): r for r in wsx("3", "敏感度").iter_rows(values_only=True) 
 if not (close(T["IR_cn6ax"]["half"], sens["FTE"][5]) and close(T["IR_cn6ax"]["one"], sens["SHIFTS"][5])):
     fail.append("國產六軸的單班或減半人數回本期與線模型敏感度頁不符")
 for k in ("IR_cn6ax", "IR_cncobot", "IR_for6ax"):
-    if bool(T[k]["bad_ok"]) != (max(T[k]["one"], T[k]["half"]) <= T[k]["thr"]):
+    f = "FTE_C" if "cobot" in k else "FTE"; kw = "KW_C" if "cobot" in k else "KW"; body = {"IR_cn6ax": "BODY_6AX", "IR_cncobot": "BODY_COBOT", "IR_for6ax": "BODY_6AX_F"}[k]
+    ii = {str(r[0]): r for r in wsx("3", "輸入").iter_rows(values_only=True) if r[0]}
+    inv0 = ii[body][4] * (1 + ii["INTEG_C" if "cobot" in k else "INTEG"][4])
+    net = (ii["WAGE"][4] * ii["LOAD"][4] * ii[f][3] - ii[kw][4] * ii["HRS"][4] * ii["ELEC"][4]) * ii["SHIFTS"][3] - inv0 * ii["MAINT"][4]
+    if not close(T[k]["both"], inv0 / net if net > 0 else 99) or bool(T[k]["bad_ok"]) != (T[k]["both"] <= T[k]["thr"]) or T[k]["both"] < max(T[k]["one"], T[k]["half"]):
         fail.append(f"{k} 前提判斷不符")
 wi = {str(r[0]): r for r in wsx("5", "輸入").iter_rows(values_only=True) if r[0]}
 for k, m_col in (("WH_AMR", 4), ("WH_ASRS", 3)):      # AMR 悲觀情境沒有動人工效率；立體倉儲把人工效率取低值
@@ -90,13 +94,15 @@ for t in D["thresholds"]:
         fail.append(f"{t['id']} 狀態與前提不符")
 for i, x in enumerate(D["lead"], 1):
     k = len(re.sub(r"<[^>]+>", "", x))
-    if k > 130:
-        fail.append(f"導讀第 {i} 點 {k} 字，超過 130 字")
+    if k > 150:
+        fail.append(f"導讀第 {i} 點 {k} 字，超過 150 字")
 for m in D["market"]:
     if not m["lo"] <= m["base"] <= m["hi"] or m["base"] > 1000:
         fail.append(f"2030 市場 {m['name']} 低高順序或單位不對")
-if len(D["lead"]) != 3 or len(D["invest_lead"]) != 3:
-    fail.append("導讀不是三點")
+if len(D["lead"]) != 4 or len(D["invest_lead"]) != 3:
+    fail.append("導讀不是四點，或可投資性開頭不是三點")
+if not close(D["hum_rough"], ds("4")["SHIP_2030"][3] * ds("4")["HUM_PRICE_2030"][3] / 1e9):
+    fail.append("人形整機粗算與線模型出貨 × 售價不符")
 bad = re.search(r"None|nan|undefined|線 ?[123][ab]|線框架|待核", json.dumps([D["lead"], D["invest_lead"], [l["concl"] for l in D["lines"]], [p["basis"] for p in D["positions"]], [s["basis"] for s in D["segments"]]], ensure_ascii=False))
 if bad:
     fail.append(f"頁面文字有「{bad.group(0)}」")
@@ -219,7 +225,7 @@ def walk(o, p):
         for v in o:
             yield from walk(v, p)
     elif isinstance(o, str):
-        yield "/".join(p), re.sub(r"https?://[^\s\"<）]+", "", o)
+        yield "/".join(p), re.sub(r"https?://[^\s\"<）；]+", "", o)
 for p, x in walk({k: v for k, v in D.items() if k != "models"}, []):
     m = LEAK.search(x)
     if m:

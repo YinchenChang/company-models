@@ -24,7 +24,7 @@ SW = os.path.join(ROOT, "software_ai")
 sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))   # 公司檔案解析程式沿用 AI 算力地圖的 profiles_md.py（唯讀引用，不複製）
 from profiles_md import load_all  # noqa: E402
 sys.path.insert(0, HERE)
-import direction  # noqa: E402  AI 方向標籤的判定規則
+import direction  # noqa: E402  AI 影響標籤的判定規則
 BUILT = "2026-12-26"          # 頁首日期集中在此維護
 VERSION = "v0.2.5"
 
@@ -184,25 +184,28 @@ def make_lead(subs, models, ue):
     SHORT = {"DATA": "資料平台", "SEC": "資安"}
     facts = {r["名稱"]: r for r in read_csv("lead_facts.csv")}
 
-    def cnt(codes, k):                     # 情境 k（0 順利、1 基準、2 不如預期）為正的家數、總家數
-        v = [models[c["tk"]]["ai_pct"][k] for x in codes for c in by[x]["companies"] if models.get(c["tk"], {}).get("ai_pct")]
-        return sum(1 for x in v if x > 0), len(v)
+    def cnt(codes, k):                     # 情境 k（0 順利、1 基準、2 不如預期）估算為正、為負、接近零的家數（以營收 ±1% 為界）與總家數
+        v = [direction.sign(models[c["tk"]]["ai_pct"][k]) for x in codes for c in by[x]["companies"] if models.get(c["tk"], {}).get("ai_pct")]
+        return v.count(1), v.count(-1), v.count(0), len(v)
     win = [c for c in by if by[c]["ai"] == "受益"]
     lose = [c for c in by if by[c]["ai"] == "侵蝕"]
     nm = lambda cs: "與".join(SHORT.get(c, re.split("[：、（]", by[c]["name"])[0]) for c in cs)
     if win:
         tiers = sorted({TIER3[by[c]["layer"].split()[0]] for c in win})
-        h1 = f"目前最像留住錢的是{'、'.join(tiers)}的{nm(win)}；模型層拿走多少，這張圖算不出來。"
-        (gp, gn), (cp, _) = cnt(win, 1), cnt(win, 2)
-        t1 = "、".join(f"{facts[k]['公司']} {facts[k]['說明']} {facts[k]['數值']}%" for k, c in (("snow_product_growth", "DATA"), ("crwd_nnarr_growth", "SEC")) if c in win) + \
-             f"。模型基準 {gn} 家有 {gp} 家淨效果為正，情境轉差只剩 {cp} 家。"
+        h1 = f"最可能受益的是{'、'.join(tiers)}的{nm(win)}，但主要靠模型估算；模型層拿走多少，這張圖算不出來。"
+        (gp, _, _, gn), (cp, _, _, _) = cnt(win, 1), cnt(win, 2)
+        small = [x["value"] for c in win for x in by[c]["ai_share"]]
+        lo, hi = (round(f(small)) for f in (min, max)) if small else (None, None)
+        t1 = f"{gn} 家有 {gp} 家為正，情境轉差剩 {cp} 家。" + "、".join(f"{facts[k]['公司']} {facts[k]['說明']} {facts[k]['數值']}%" for k, c in (("snow_product_growth", "DATA"), ("crwd_nnarr_growth", "SEC")) if c in win) + \
+             (f"，但揭露的 AI 收入{'各' if len(small) > 1 else '只'}占約 {lo if lo == hi else f'{lo}%～{hi}'}%。" if small and hi <= 10 else "。")
     else:
         h1, t1 = "還沒有一個次產業證明留得住錢；模型層拿走多少，這張圖算不出來。", "個股模型與實績指向同一邊的公司，還沒有在任何次產業過半。"
-    (sp, sn), (lp, ln) = cnt(SEAT_SUBS, 1), cnt(["ITS", "BPO", "AGY"], 1)
+    (sp, sg, s0, sn), (lp, lg, l0, ln) = cnt(SEAT_SUBS, 1), cnt(["ITS", "BPO", "AGY"], 1)
     sh = [v["value"] for v in ue["seat"]["share"].values()]
-    h2 = "席位軟體和人力服務，" + ("模型偏向流失，實績還沒看到 AI 造成的明顯流失。" if not lose and (sn - sp) * 2 > sn and (ln - lp) * 2 > ln
+    h2 = "席位軟體和人力服務，" + ("模型估算會流失，但實績還沒看到 AI 造成的明顯流失。" if not lose and sg * 2 > sn and lg * 2 > ln
                           else f"{nm(lose)}的流失已見於實績。" if lose else "模型還分不出是賺是賠。")
-    t2 = (f"模型為負的：席位軟體 {sn} 家有 {sn - sp} 家、人力服務 {ln} 家有 {ln - lp} 家。席位軟體 AI 營收到 2032 年要達原營收 {ue['seat']['need']['2032'] * 100:.0f}% 才補得回（假設），"
+    rest = "，其餘多數接近零" if (s0 + l0) * 2 > s0 + l0 + sp + lp else ""
+    t2 = (f"流失超過營收 {direction.FLAT * 100:.0f}% 的：前者 {sg}／{sn} 家、後者 {lg}／{ln} 家{rest}。前者 AI 營收 2032 年要達原營收 {ue['seat']['need']['2032'] * 100:.0f}% 才補得回（假設），"
           f"目前 {len(sh)} 家只有 {min(sh):.1f}%～{max(sh):.1f}%。")
     c = call_stats(models)
     h3 = "買進與放空目前都還不能單獨依據。" if not c["dir_good"] else f"買進與放空裡，只有 {c['dir_good']} 家可以依據。"
@@ -363,9 +366,9 @@ def main():
                 a = rec["ai_net"]
                 rec["ai_pct"] = [v / r for v, r in zip(a["values"], a["rev"]["values"])]      # AI 淨效果 ÷ 同情境、同年營收
         models[tk] = rec
-    for s in subs:                                       # 每個次產業：個股模型基準情境的正負家數
-        v = [(models[c["tk"]]["name"], models[c["tk"]]["ai_pct"][1]) for c in s["companies"] if models.get(c["tk"], {}).get("ai_pct")]
-        s["b_pos"], s["b_neg"] = sum(1 for _, x in v if x > 0), sum(1 for _, x in v if x <= 0)
+    for s in subs:                                       # 每個次產業：個股模型基準情境為正、為負、接近零的家數（與標籤同一把尺：營收 ±1%）
+        v = [direction.sign(models[c["tk"]]["ai_pct"][1]) for c in s["companies"] if models.get(c["tk"], {}).get("ai_pct")]
+        s["b_pos"], s["b_neg"], s["b_flat"] = v.count(1), v.count(-1), v.count(0)
 
     # ---- AI 方向：模型基準情境 × 實績（direction.py） ----
     EV = direction.evidence()
@@ -377,11 +380,20 @@ def main():
         base = m["ai_pct"][1] if m and m.get("ai_pct") else None
         r = direction.company(base, EV.get(p["tk"]))
         ev = EV.get(p["tk"]) if base is not None else None
-        p.update({"ai": r["label"], "ai_lean": r["lean"], "ai_base": base, "ai_ev": ev["實績"] if ev else None, "ai_ev_dir": ev["實績方向"] if ev else None, "ai_date": ev["檢查日期"] if ev else None})
+        p.update({"ai": r["label"], "ai_lean": r["lean"], "ai_show": direction.company_show(base, EV.get(p["tk"])), "ai_note": None, "ai_scope": (ev or {}).get("讀數範圍") or None, "ai_base": base, "ai_ev": ev["實績"] if ev else None, "ai_ev_dir": ev["實績方向"] if ev else None, "ai_date": ev["檢查日期"] if ev else None})
     for s in subs:
         own = [(p["ai"], p["ai_base"]) for p in position if p["sub"] == s["code"] and p["tk"] in models]
         r = direction.subsector(own)
-        s.update({"ai": r["label"], "ai_lean": r["lean"]})
+        show, note = direction.subsector_show(own)
+        s.update({"ai": r["label"], "ai_lean": r["lean"], "ai_show": show, "ai_note": note, "ai_share": []})
+        # 這個次產業裡，讀數不是該次產業本身的公司（例如電商裡的阿里巴巴雲端）
+        s["scope_notes"] = [{"name": p["short"], "scope": p["ai_scope"], "sign": direction.sign(p["ai_base"])} for p in position if p["sub"] == s["code"] and p["tk"] in models and p["ai_scope"]]
+    # 受益次產業的代表公司：已揭露的 AI 收入占全公司多少（卡片與導讀共用）
+    LF = {r["名稱"]: r for r in read_csv("lead_facts.csv")}
+    sn = ext["adoptonomics"]["share"]["Snowflake"]
+    by_code = {s["code"]: s for s in subs}
+    by_code["DATA"]["ai_share"] = [{"name": "Snowflake", "value": sn["value"], "period": sn["period"]}]
+    by_code["SEC"]["ai_share"] = [{"name": "CrowdStrike", "value": float(LF["crwd_ai_arr"]["數值"]) / float(LF["crwd_total_arr"]["數值"]) * 100, "period": LF["crwd_ai_arr"]["期間"]}]
 
     # ---- 單位經濟 ----
     years = ["2026", "2030", "2032"]
@@ -407,7 +419,7 @@ def main():
         "單位經濟的參數多數是假設，區間很寬；基礎成長率取自外部預測，其中 IT 服務、CRM、廣告的預測本身可能已含 AI，所以加上 AI 增量後的金額可能重複計算。淨效果占營收池的比率是同年相除，受影響較小。",
         "代理採用率、取價率是假設，沒有對應的外部實證；席位原型的方向因此標為「正負未定」。",
         "推論成本使用 Tokenomics v22.0 的價格。2026-12-26 與 v22.6 逐項比對，變動只在最高階模型的價格，五個原型的基準都沒有用到，所以不影響本頁的基準數字。",
-        "公司名單、重要性、市場位置，以及 AI 方向用的實績正負，都是判斷；市場份額沒有逐家查證。",
+        "公司名單、重要性、市場位置，以及 AI 影響標籤用的實績正負，都是判斷；市場份額沒有逐家查證。",
         "各家「AI 淨效果」的口徑不同（營收、毛利、營業利益等），可以看正負與大概的份量，不適合跨公司排名。",
     ]
     gaps = []
@@ -472,8 +484,9 @@ def main():
         "conf_note": conf_note, "conf_levels": lv,
         "layers": [dict(l, n_cov=sum(next(s for s in subs if s["code"] == c)["n"] for c in l["subs"]),
                         n_model=sum(1 for c in l["subs"] for x in next(s for s in subs if s["code"] == c)["companies"] if x["tk"] in models),
-                        b_pos=sum(1 for x in ld(l["subs"]) if models[x["tk"]]["ai_pct"][1] > 0), b_neg=sum(1 for x in ld(l["subs"]) if models[x["tk"]]["ai_pct"][1] <= 0))
+                        **{k: sum(1 for x in ld(l["subs"]) if direction.sign(models[x["tk"]]["ai_pct"][1]) == v) for k, v in (("b_pos", 1), ("b_neg", -1), ("b_flat", 0))})
                    for l in layers],
+        "ai_labels": {"co": direction.SHOW_CO, "sub": direction.SHOW_SUB, "cls": direction.CLS, "flat": direction.FLAT},
         "subs": subs, "position": position, "models": models, "profiles": profiles, "model_order": order, "ue": ue_out, "params": params,
         "rating_bands": RATING_BANDS, "dcf_notes": DCF_NOTES, "dcf_spec": DCF_SPEC, "limits": limits, "sources": sources,
         "relmult_window": vp.get("window_quarters"), "relmult_min": vp.get("min_required"),
