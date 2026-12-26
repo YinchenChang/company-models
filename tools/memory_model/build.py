@@ -888,7 +888,7 @@ if COORD.enabled(os.path.basename(_cdir)):   # 版號與說明由各公司 compa
     COORD.add_sheet(wb, _cdir, SIL)
 # 版面 v1.3 與 C0 對帳（SK 海力士 v0.7.6 起；CONFIG["v13"] 為真時才做，美光、三星不變）：tools/memory_model/v13_post.py
 if C.get("v13"):
-    if "Coord" not in wb.sheetnames:
+    if "Coord" not in wb.sheetnames and os.environ.get("COORD_RUN") != "1":   # alt_run.py 試算建置（COORD_RUN＝1）本來就不加 Coord 頁
         raise SystemExit("CONFIG[\"v13\"] 為真但沒有 Coord 頁（coord_meta 的 hardware_companies 沒有這家）：停止，避免默默少掉 PL、RevDCF、Coord、Hist 四頁")
     import v13_post as V13
     V13.apply(wb, C, SIL, _cdir)
