@@ -1171,6 +1171,13 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
+  "label": "OpenAI 2025 年底 GW（報導）（基準）",
+  "value": 1.9,
+  "source": "data/tokenomics_extras_20261226.csv lab_ye_oai_2025.base｜wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
   "label": "OpenAI 2026 年底 GW（報導）（基準）",
   "value": 5.0,
   "source": "data/tokenomics_extras_20261226.csv lab_ye_oai_2026.base｜wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）"
@@ -1181,6 +1188,13 @@
   "label": "OpenAI 2027 年底 GW（報導）（基準）",
   "value": 11.0,
   "source": "data/tokenomics_extras_20261226.csv lab_ye_oai_2027.base｜wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2025 年底 GW（報導）（基準）",
+  "value": 1.4,
+  "source": "data/tokenomics_extras_20261226.csv lab_ye_ant_2025.base｜wattonomics/data/inputs/in.csv usr_ant（報導的年底值；2027 年 約 10，媒體轉述）"
  },
  {
   "page": "Tokenomics",
@@ -1251,6 +1265,34 @@
   "label": "Anthropic 2027 營收 ÷ 持有成本（報導 GW）高",
   "value": 2.1075763544385735,
   "source": "營收不變，持有成本按 GW 等比縮小"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2026 平均 GW（報導年底值平均）",
+  "value": 3.45,
+  "source": "前後年底平均"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2026 營收 ÷ 持有成本（報導 GW）",
+  "value": 1.0120985375171978,
+  "source": "營收不變，持有成本按 GW 等比縮放"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2026 平均 GW（報導年底值平均）",
+  "value": 3.2,
+  "source": "前後年底平均"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2026 營收 ÷ 持有成本（報導 GW）",
+  "value": 1.9462300871761702,
+  "source": "營收不變，持有成本按 GW 等比縮放"
  },
  {
   "page": "Tokenomics",
@@ -1398,6 +1440,27 @@
   "label": "壽命期價格係數 L（年降價 30%）（基準）",
   "value": 0.4283963683032504,
   "source": "data/tokenomics_extras_20261226.csv life_L_g30.base｜Tokenomics cap_in 模組重算：ci_r226＝-0.3，其他輸入不變，讀 ci_r314（L1_LTotalDisc）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "壽命期價格係數 L（年降價 40%）（基準）",
+  "value": 0.3403063418049138,
+  "source": "data/tokenomics_extras_20261226.csv life_L_g40.base｜Tokenomics cap_in 模組重算：ci_r226＝-0.4，其他輸入不變，讀 ci_r314（L1_LTotalDisc）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "壽命期回本倍數（支出路線，年降價 40%）",
+  "value": 0.47707901769205274,
+  "source": "× L40 ÷ 持有成本"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "壽命期回本倍數（GW 路線，年降價 40%）",
+  "value": 0.7371136810726816,
+  "source": "× L40 ÷ 持有成本"
  },
  {
   "page": "Tokenomics",
