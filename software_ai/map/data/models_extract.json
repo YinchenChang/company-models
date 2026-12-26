@@ -11823,67 +11823,79 @@
   }
  },
  "adoptonomics": {
-  "file": "software_ai/adoptonomics/dist/20261206_Adoptonomics_v0.4.xlsx",
-  "version": "v0.4",
+  "file": "software_ai/adoptonomics/dist/20261226_Adoptonomics_v0.5.xlsx",
+  "version": "v0.5",
   "median": {
    "value": 4.67407850385995,
-   "cell": "Basket!B93"
+   "cell": "Basket!B106"
   },
-  "n": 6,
+  "n": 8,
   "share": {
    "Accenture": {
     "value": 5.88235294117647,
     "period": "2025-11",
     "label": "advanced AI 當季營收",
-    "cell": "Basket!D81"
+    "cell": "Basket!D92"
    },
    "Adobe": {
     "value": 2.36363636363636,
     "period": "2026-08",
     "label": "AI-first ARR",
-    "cell": "Basket!D82"
+    "cell": "Basket!D93"
    },
    "Salesforce": {
     "value": 3.46580406654344,
     "period": "2026-07",
     "label": "Agentforce ARR（FY27Q2 起擴大口徑）",
-    "cell": "Basket!D83"
+    "cell": "Basket!D94"
+   },
+   "快手 Kuaishou": {
+    "value": 2.39200787955537,
+    "period": "2026-06",
+    "label": "可靈 AI 當季營收",
+    "cell": "Basket!D95"
    },
    "Microsoft": {
     "value": 11.1580217129071,
     "period": "2026-03",
     "label": "AI 業務年化營收",
-    "cell": "Basket!D84"
+    "cell": "Basket!D96"
    },
    "ServiceNow": {
     "value": 6.44828475625484,
     "period": "2026-06",
     "label": "AI ACV（由 Now Assist ACV 改稱）",
-    "cell": "Basket!D85"
+    "cell": "Basket!D97"
    },
    "Snowflake": {
     "value": 2.15796288303841,
     "period": "2025-10",
     "label": "AI 營收年化",
-    "cell": "Basket!D86"
+    "cell": "Basket!D98"
+   },
+   "塔塔顧問 TCS": {
+    "value": 10.1413242606647,
+    "period": "2026-09",
+    "label": "年化 AI 營收",
+    "cell": "Basket!D99"
    },
    "Workday": {
     "value": 7.40521327014218,
     "period": "2026-10",
     "label": "AI ARR",
-    "cell": "Basket!D87"
+    "cell": "Basket!D100"
    }
   },
   "hours_saved": {
    "all": {
-    "value": 2.08,
-    "period": "2026Q3",
-    "cell": "TS!D21"
+    "value": 1.54,
+    "period": "2026Q4",
+    "cell": "TS!D30"
    },
    "cm": {
-    "value": 3.64,
-    "period": "2026Q3",
-    "cell": "TS!D29"
+    "value": 3.93,
+    "period": "2026Q4",
+    "cell": "TS!D39"
    }
   },
   "nrr": {

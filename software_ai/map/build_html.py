@@ -26,7 +26,7 @@ from profiles_md import load_all  # noqa: E402
 sys.path.insert(0, HERE)
 import direction  # noqa: E402  AI 方向標籤的判定規則
 BUILT = "2026-12-26"          # 頁首日期集中在此維護
-VERSION = "v0.2.4"
+VERSION = "v0.2.5"
 
 RATING_BANDS = [   # 個股模型原則第 24 條（各模型 Val 頁同文）；這是規則常數，不是模型輸出
     {"name": "強力買進", "rule": "上檔空間 > +50%"},
@@ -328,6 +328,7 @@ def main():
                 rec[k] = m.get(k)
             rec.update({"version": m["version"], "date": m["date"], "sbc_note": m.get("sbc_note"), "missing": m.get("missing", [])})
             rec["model_name"] = pretty(m["xlsx"])
+            rec["xlsx"] = os.path.basename(m["xlsx"])   # 只給檢查程式用（tools/rating_gate），頁面顯示 model_name
             rec["rel_used"] = m["rel_used"]
             g = dict(m["gate"])
             v = (g.get("verdict") or {}).get("value")

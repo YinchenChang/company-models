@@ -614,8 +614,8 @@
   "vc_s4": 25
  },
  "meta": {
-  "version": "v0.8.28",
-  "book": "實體 AI 地圖資料活頁簿 v0.8.28",
+  "version": "v0.8.29",
+  "book": "實體 AI 地圖資料活頁簿 v0.8.29",
   "built": "2026-12-26",
   "close_date": "2026-12-25",
   "price_note": "上市公司用各代號最近一個交易日收盤（最新 2026-12-25；Yahoo Finance 日線，每週換價）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。",
@@ -12738,7 +12738,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Tesla個股模型 v0.7｜Val!C11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Tesla個股模型 v0.7｜Val!C11）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -12772,7 +12772,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：哈默納科個股模型 v0.2｜Val!B29）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：哈默納科個股模型 v0.2｜Val!B29）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -12806,7 +12806,7 @@
    "conf_tier": "中立",
    "conf_why": "運輸設備利益率 17.2%（2025 年 13.5%）；單項改動都不翻評等",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Nabtesco個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Nabtesco個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -12840,7 +12840,7 @@
    "conf_tier": "放空",
    "conf_why": "線性傳動同業只有六家；倍數約 24.7 倍變中立",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：上銀個股模型 v0.2｜Val!C53）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：上銀個股模型 v0.2｜Val!C53）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -12874,7 +12874,7 @@
    "conf_tier": "中立",
    "conf_why": "工廠自動化訂單成長；三部門訂單年增各低 9.6 個百分點變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：發那科個股模型 v0.2｜Val!B24）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：發那科個股模型 v0.2｜Val!B24）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -12908,7 +12908,7 @@
    "conf_tier": "中立",
    "conf_why": "運動控制的同業倍數；離放空線只差約 1 個百分點",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：安川電機個股模型 v0.2｜Val!B10）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：安川電機個股模型 v0.2｜Val!B10）",
    "mflag": "",
    "near": true,
    "conf_moved": false
@@ -12942,7 +12942,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Mobileye個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Mobileye個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -12976,7 +12976,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：地平線個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：地平線個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": true,
    "conf_moved": false
@@ -13010,7 +13010,7 @@
    "conf_tier": "收支不足",
    "conf_why": "",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：小馬智行個股模型 v0.2｜Val!B10）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：小馬智行個股模型 v0.2｜Val!B10）",
    "mflag": "",
    "near": true,
    "conf_moved": true
@@ -13044,7 +13044,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：優必選個股模型 v0.2｜Val!B11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：優必選個股模型 v0.2｜Val!B11）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13078,7 +13078,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：宇樹個股模型 v0.1｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：宇樹個股模型 v0.1｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13112,7 +13112,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：極智嘉個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：極智嘉個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": true,
    "conf_moved": false
@@ -13146,7 +13146,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Symbotic個股模型 v0.3｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Symbotic個股模型 v0.3｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13180,7 +13180,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：耐世特個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：耐世特個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": true,
    "conf_moved": false
@@ -13214,7 +13214,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：THK個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：THK個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13248,7 +13248,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：綠的諧波個股模型 v0.2｜Val!B31）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：綠的諧波個股模型 v0.2｜Val!B31）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13282,7 +13282,7 @@
    "conf_tier": "中立",
    "conf_why": "同業組的選擇；同業倍數 21.2 倍（現用 18.06 倍）變買進",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：SMC個股模型 v0.2｜Val!B12）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：SMC個股模型 v0.2｜Val!B12）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13316,7 +13316,7 @@
    "conf_tier": "中立",
    "conf_why": "同業倍數由兩家決定；只用現金流折現就是放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Keyence個股模型 v0.2｜Val!B12）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Keyence個股模型 v0.2｜Val!B12）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13350,7 +13350,7 @@
    "conf_tier": "中立",
    "conf_why": "同業本益比沒有半導體搬運同業；26.5 倍以上變買進",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Daifuku大福個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Daifuku大福個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13384,7 +13384,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：兆威機電個股模型 v0.3｜Val!B31）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：兆威機電個股模型 v0.3｜Val!B31）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13418,7 +13418,7 @@
    "conf_tier": "收支不足",
    "conf_why": "",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：文遠知行個股模型 v0.2｜Val!B10）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：文遠知行個股模型 v0.2｜Val!B10）",
    "mflag": "兩法不一致",
    "near": true,
    "conf_moved": true
@@ -13452,7 +13452,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：NSK個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：NSK個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": true,
    "conf_moved": false
@@ -13486,7 +13486,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Novanta個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Novanta個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13520,7 +13520,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AutoStore個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AutoStore個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": true,
    "conf_moved": false
@@ -13554,7 +13554,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：KION個股模型 v0.2｜Val!B11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：KION個股模型 v0.2｜Val!B11）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13588,7 +13588,7 @@
    "conf_tier": "中立",
    "conf_why": "2030 年毛利率 28.0%；只有整組樂觀或保守情境才翻評等",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：匯川技術個股模型 v0.2｜Val!B30）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：匯川技術個股模型 v0.2｜Val!B30）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13622,7 +13622,7 @@
    "conf_tier": "放空",
    "conf_why": "市場願意給公司的倍數；同業中位數 28.7 倍以上變中立",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：恒立液壓個股模型 v0.2｜Val!B30）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：恒立液壓個股模型 v0.2｜Val!B30）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13656,7 +13656,7 @@
    "conf_tier": "中立",
    "conf_why": "同業倍數的折價會不會收斂；同業中位數到 21.1 倍以上會變買進",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：RegalRexnord個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：RegalRexnord個股模型 v0.2｜Val!B9）",
    "mflag": "方向相反",
    "near": false,
    "conf_moved": false
@@ -13690,7 +13690,7 @@
    "conf_tier": "中立",
    "conf_why": "設計業務毛利率與折現率；折現率加 1 個百分點就變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：豪威集團個股模型 v0.2｜Val!B30）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：豪威集團個股模型 v0.2｜Val!B30）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13724,7 +13724,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：舜宇光學個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：舜宇光學個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": false,
    "conf_moved": false
@@ -13758,7 +13758,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：五洲新春個股模型 v0.2｜Val!B30）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：五洲新春個股模型 v0.2｜Val!B30）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13792,7 +13792,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：鳴志電器個股模型 v0.2｜Val!B29）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：鳴志電器個股模型 v0.2｜Val!B29）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13826,7 +13826,7 @@
    "conf_tier": "中立",
    "conf_why": "同業本益比與折現率；同業本益比取最低一家會變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：三花智控個股模型 v0.2｜Val!B28）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：三花智控個股模型 v0.2｜Val!B28）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13860,7 +13860,7 @@
    "conf_tier": "中立",
    "conf_why": "毛利率能否止跌；同業本益比取最低一家會變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：拓普集團個股模型 v0.2｜Val!B28）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：拓普集團個股模型 v0.2｜Val!B28）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13894,7 +13894,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：埃斯頓個股模型 v0.3｜Val!B29）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：埃斯頓個股模型 v0.3｜Val!B29）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -13928,7 +13928,7 @@
    "conf_tier": "中立",
    "conf_why": "目標價約八成靠同業倍數；去掉一家同業就變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：速騰聚創個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：速騰聚創個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": false,
    "conf_moved": false
@@ -13962,7 +13962,7 @@
    "conf_tier": "中立",
    "conf_why": "同業只有四家、倍數差五倍以上；去掉其中一家就變買進",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：禾賽個股模型 v0.2｜Val!B10）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：禾賽個股模型 v0.2｜Val!B10）",
    "mflag": "兩法不一致",
    "near": false,
    "conf_moved": false
@@ -13996,7 +13996,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：舍弗勒個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：舍弗勒個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": true,
    "conf_moved": false
@@ -14030,7 +14030,7 @@
    "conf_tier": "中立",
    "conf_why": "2027 年度營業費用率 14.7%；16.1% 以上變放空，12.6% 以下變買進",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Nidec個股模型 v0.3｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Nidec個股模型 v0.3｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14064,7 +14064,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：奧比中光個股模型 v0.2｜Val!B31）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：奧比中光個股模型 v0.2｜Val!B31）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14098,7 +14098,7 @@
    "conf_tier": "中立",
    "conf_why": "同業該用汽車零件還是減速機，答案不同，往上往下都可能翻",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：雙環傳動個股模型 v0.2｜Val!B28）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：雙環傳動個股模型 v0.2｜Val!B28）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14132,7 +14132,7 @@
    "conf_tier": "中立",
    "conf_why": "研發費用隨營收增加的速度；同業加入理想汽車就變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：小鵬汽車個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：小鵬汽車個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14166,7 +14166,7 @@
    "conf_tier": "收支不足",
    "conf_why": "淨現金是否全屬股東；車輛毛利率低 0.7 個百分點就變中立",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：理想汽車個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：理想汽車個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14200,7 +14200,7 @@
    "conf_tier": "中立",
    "conf_why": "相機端營業利益率 3.0%；升到 4.5% 變買進，降到 0.2% 變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：LG Innotek個股模型 v0.2｜Val!B11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：LG Innotek個股模型 v0.2｜Val!B11）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14234,7 +14234,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：RainbowRobotics個股模型 v0.2｜Val!B11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：RainbowRobotics個股模型 v0.2｜Val!B11）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14268,7 +14268,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：貿聯個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：貿聯個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14302,7 +14302,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：伯特利個股模型 v0.2｜Val!B28）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：伯特利個股模型 v0.2｜Val!B28）",
    "mflag": "方向相反",
    "near": false,
    "conf_moved": false
@@ -14336,7 +14336,7 @@
    "conf_tier": "放空",
    "conf_why": "A 股感測題材股的本益比；約 48 倍以上變中立",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：柯力傳感個股模型 v0.2｜Val!B29）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：柯力傳感個股模型 v0.2｜Val!B29）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14370,7 +14370,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：不二越個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：不二越個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": true,
    "conf_moved": false
@@ -14404,7 +14404,7 @@
    "conf_tier": "放空",
    "conf_why": "協作機器人的營收倍數只有越疆一家同業；約 9.5 倍（現用 5.0 倍）變中立",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：達明機器人個股模型 v0.2｜Val!C52）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：達明機器人個股模型 v0.2｜Val!C52）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14438,7 +14438,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：DoosanRobotics個股模型 v0.2｜Val!B11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：DoosanRobotics個股模型 v0.2｜Val!B11）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14472,7 +14472,7 @@
    "conf_tier": "中立",
    "conf_why": "同業股價過期，模型未更新",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：越疆個股模型 v0.1｜Val!B11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：越疆個股模型 v0.1｜Val!B11）",
    "mflag": "兩法不一致",
    "near": true,
    "conf_moved": false
@@ -14506,7 +14506,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：盟立個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：盟立個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14540,7 +14540,7 @@
    "conf_tier": "暫停評等",
    "conf_why": "股價與第三季財報都沒放進模型",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：大銀微系統個股模型 v0.1｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：大銀微系統個股模型 v0.1｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14574,7 +14574,7 @@
    "conf_tier": "中立",
    "conf_why": "修正後粗估離買進線約 1 個百分點",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：東元電機個股模型 v0.1｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：東元電機個股模型 v0.1｜Val!B9）",
    "mflag": "方向相反",
    "near": false,
    "conf_moved": false
@@ -14608,7 +14608,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Hyundai Mobis個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Hyundai Mobis個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": true,
    "conf_moved": false
@@ -14642,7 +14642,7 @@
    "conf_tier": "中立",
    "conf_why": "各分部利益率；高 0.7 個百分點變買進，低 1.6 個百分點變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：川崎重工個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：川崎重工個股模型 v0.2｜Val!B9）",
    "mflag": "方向相反",
    "near": false,
    "conf_moved": false
@@ -14676,7 +14676,7 @@
    "conf_tier": "放空",
    "conf_why": "同業倍數由一家公司決定；略高就變中立，換一家同業就變買進",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Samsung SDI個股模型 v0.2｜Val!B13）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Samsung SDI個股模型 v0.2｜Val!B13）",
    "mflag": "",
    "near": true,
    "conf_moved": false
@@ -14710,7 +14710,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：LG Energy Solution個股模型 v0.1.1｜Val!B10）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：LG Energy Solution個股模型 v0.1.1｜Val!B10）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14744,7 +14744,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Ocado個股模型 v0.2｜Val!B13）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Ocado個股模型 v0.2｜Val!B13）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14778,7 +14778,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Ouster個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Ouster個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14812,7 +14812,7 @@
    "conf_tier": "中立",
    "conf_why": "現金在折現率裡怎麼處理；折現率加 1 個百分點就變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：大立光個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：大立光個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": true,
    "conf_moved": false
@@ -14846,7 +14846,7 @@
    "conf_tier": "中立",
    "conf_why": "要修的地方不影響評等",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：玉晶光個股模型 v0.1｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：玉晶光個股模型 v0.1｜Val!B9）",
    "mflag": "方向相反",
    "near": false,
    "conf_moved": false
@@ -14880,7 +14880,7 @@
    "conf_tier": "強力放空",
    "conf_why": "虧損公司該給幾倍淨值；偏空的方向可信，「強力」這一級不可信",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：和大個股模型 v0.2｜Val!B11）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：和大個股模型 v0.2｜Val!B11）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14914,7 +14914,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：直得個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：直得個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14948,7 +14948,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：中大力德個股模型 v0.2｜Val!B29）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：中大力德個股模型 v0.2｜Val!B29）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -14982,7 +14982,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：北特科技個股模型 v0.3｜Val!B29）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：北特科技個股模型 v0.3｜Val!B29）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -15016,7 +15016,7 @@
    "conf_tier": "中立",
    "conf_why": "中立可以依據；目標價重建前不要引用",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：貝斯特個股模型 v0.1｜Val!B28）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：貝斯特個股模型 v0.1｜Val!B28）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -15050,7 +15050,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：漢威科技個股模型 v0.2｜Val!B29）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：漢威科技個股模型 v0.2｜Val!B29）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -15084,7 +15084,7 @@
    "conf_tier": "中立",
    "conf_why": "遊戲同業倍數 24.7 倍；只有單看保守情境才到放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Sony個股模型 v0.2｜Val!B31）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Sony個股模型 v0.2｜Val!B31）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -15118,7 +15118,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：百度個股模型 v0.2｜Val!B19）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：百度個股模型 v0.2｜Val!B19）",
    "mflag": "只有一種方法",
    "near": false,
    "conf_moved": false
@@ -15152,7 +15152,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：比亞迪個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：比亞迪個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": false,
    "conf_moved": false
@@ -15186,7 +15186,7 @@
    "conf_tier": "中立",
    "conf_why": "本業該用整車廠還是零件廠倍數；全用起亞倍數就是放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：現代汽車個股模型 v0.2｜Val!B16）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：現代汽車個股模型 v0.2｜Val!B16）",
    "mflag": "只有一種方法",
    "near": false,
    "conf_moved": false
@@ -15220,7 +15220,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：寧德時代個股模型 v0.2｜Val!B10）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：寧德時代個股模型 v0.2｜Val!B10）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -15254,7 +15254,7 @@
    "conf_tier": "中立",
    "conf_why": "兩種方法方向相反；只用同業倍數就是放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：美的集團個股模型 v0.2｜Val!B28）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：美的集團個股模型 v0.2｜Val!B28）",
    "mflag": "方向相反",
    "near": false,
    "conf_moved": false
@@ -15288,7 +15288,7 @@
    "conf_tier": "買進",
    "conf_why": "買進全靠現金流折現；利益率低 1 個百分點就變中立",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：電裝個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：電裝個股模型 v0.2｜Val!B9）",
    "mflag": "兩法不一致",
    "near": false,
    "conf_moved": false
@@ -15322,7 +15322,7 @@
    "conf_tier": "中立",
    "conf_why": "手機與 AIoT 用 16.5 倍，沒有同類同業；29.5 倍變買進",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：小米集團個股模型 v0.2｜Val!B18）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：小米集團個股模型 v0.2｜Val!B18）",
    "mflag": "只有一種方法",
    "near": false,
    "conf_moved": false
@@ -15356,7 +15356,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：立訊精密個股模型 v0.2｜Val!B22）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：立訊精密個股模型 v0.2｜Val!B22）",
    "mflag": "只有一種方法",
    "near": false,
    "conf_moved": false
@@ -15390,7 +15390,7 @@
    "conf_tier": "買進",
    "conf_why": "控股折價 10% 沒有統計依據；折價超過 17% 就變中立",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Panasonic個股模型 v0.2｜Val!B34）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Panasonic個股模型 v0.2｜Val!B34）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -15424,7 +15424,7 @@
    "conf_tier": "中立",
    "conf_why": "同業倍數 10.2 倍、只有三家；13.9 倍變買進，4.6 倍變放空",
    "conf_date": "2026-12-25",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Uber個股模型 v0.2｜Val!B9）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：Uber個股模型 v0.2｜Val!B9）",
    "mflag": "",
    "near": false,
    "conf_moved": false
@@ -15433,14 +15433,14 @@
    "map": "AI 算力地圖（跨圖）",
    "ccy": "USD",
    "tp": 362.939350634785,
-   "tp_src": "AI 算力地圖 v0.6.100 data → NVIDIA個股模型 v0.4「Val」頁 B40",
+   "tp_src": "AI 算力地圖 v0.6.101 data → NVIDIA個股模型 v0.4「Val」頁 B40",
    "close": 141.830002,
    "close_date": "2026-12-24",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/NVDA/history/；每週換價，2026-12-25 抓取）",
    "up": 1.55897444487651,
    "vtier": "強力買進",
    "gate": 5694.32550208537,
-   "gate_src": "AI 算力地圖 v0.6.100 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
+   "gate_src": "AI 算力地圖 v0.6.101 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "強力買進",
    "mpx": null,
    "mpd": null,
@@ -15458,7 +15458,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.100 data → NVIDIA個股模型 v0.4「Val」頁 B40）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.101 data → NVIDIA個股模型 v0.4「Val」頁 B40）",
    "mflag": "跨圖",
    "near": false,
    "conf_moved": false
@@ -15474,7 +15474,7 @@
    "up": 0.024031742377967,
    "vtier": "中立",
    "gate": 2394.27256592607,
-   "gate_src": "AI 算力地圖 v0.6.100 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
+   "gate_src": "AI 算力地圖 v0.6.101 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "中立",
    "mpx": null,
    "mpd": null,
@@ -15492,7 +15492,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.100 data → 台積電個股模型 v0.6「Val」頁 B94）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.101 data → 台積電個股模型 v0.6「Val」頁 B94）",
    "mflag": "跨圖",
    "near": false,
    "conf_moved": false
@@ -15501,14 +15501,14 @@
    "map": "AI 算力地圖（跨圖）",
    "ccy": "USD",
    "tp": 270.456330599846,
-   "tp_src": "AI 算力地圖 v0.6.100 data → Amazon個股模型 v0.4.0「Val」頁 B19",
+   "tp_src": "AI 算力地圖 v0.6.101 data → Amazon個股模型 v0.4.0「Val」頁 B19",
    "close": 274.209991,
    "close_date": "2026-12-24",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/AMZN/history/；每週換價，2026-12-25 抓取）",
    "up": -0.0136889993922723,
    "vtier": "中立",
    "gate": 142.604901767177,
-   "gate_src": "AI 算力地圖 v0.6.100 data：通過（現金流）；自由現金流扣股利五年合計（基準情境 B；A 306.6、C 163.7）",
+   "gate_src": "AI 算力地圖 v0.6.101 data：通過（現金流）；自由現金流扣股利五年合計（基準情境 B；A 306.6、C 163.7）",
    "tier": "中立",
    "mpx": null,
    "mpd": null,
@@ -15526,7 +15526,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.100 data → Amazon個股模型 v0.4.0「Val」頁 B19）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.101 data → Amazon個股模型 v0.4.0「Val」頁 B19）",
    "mflag": "跨圖",
    "near": false,
    "conf_moved": false
@@ -15535,14 +15535,14 @@
    "map": "AI 算力地圖（跨圖）",
    "ccy": "USD",
    "tp": 244.096202429922,
-   "tp_src": "AI 算力地圖 v0.6.100 data → 泰瑞達個股模型 v0.5「Val」頁 B126",
+   "tp_src": "AI 算力地圖 v0.6.101 data → 泰瑞達個股模型 v0.5「Val」頁 B126",
    "close": 220.350006,
    "close_date": "2026-12-24",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/TER/history/；每週換價，2026-12-25 抓取）",
    "up": 0.10776580795701,
    "vtier": "中立",
    "gate": 20227.2029136724,
-   "gate_src": "AI 算力地圖 v0.6.100 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
+   "gate_src": "AI 算力地圖 v0.6.101 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "中立",
    "mpx": null,
    "mpd": null,
@@ -15560,7 +15560,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.100 data → 泰瑞達個股模型 v0.5「Val」頁 B126）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.101 data → 泰瑞達個股模型 v0.5「Val」頁 B126）",
    "mflag": "跨圖",
    "near": false,
    "conf_moved": false
@@ -15576,7 +15576,7 @@
    "up": -0.0565062246231923,
    "vtier": "中立",
    "gate": 1220.25750282029,
-   "gate_src": "AI 算力地圖 v0.6.100 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
+   "gate_src": "AI 算力地圖 v0.6.101 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "中立",
    "mpx": null,
    "mpd": null,
@@ -15594,7 +15594,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.100 data → 台達電個股模型 v0.6.0「Val」頁 B119）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.101 data → 台達電個股模型 v0.6.0「Val」頁 B119）",
    "mflag": "跨圖",
    "near": false,
    "conf_moved": false
@@ -15610,7 +15610,7 @@
    "up": 0.751766337665213,
    "vtier": "強力買進",
    "gate": 3176.25243652199,
-   "gate_src": "AI 算力地圖 v0.6.100 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
+   "gate_src": "AI 算力地圖 v0.6.101 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "強力買進",
    "mpx": null,
    "mpd": null,
@@ -15628,7 +15628,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.100 data → 鴻海個股模型 v0.5「Val」頁 B120）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.101 data → 鴻海個股模型 v0.5「Val」頁 B120）",
    "mflag": "跨圖",
    "near": false,
    "conf_moved": false
@@ -15637,14 +15637,14 @@
    "map": "AI 算力地圖（跨圖）",
    "ccy": "USD",
    "tp": 121.827002138561,
-   "tp_src": "AI 算力地圖 v0.6.100 data → Qualcomm個股模型 v0.2「Val」頁 B56",
+   "tp_src": "AI 算力地圖 v0.6.101 data → Qualcomm個股模型 v0.2「Val」頁 B56",
    "close": 164.860001,
    "close_date": "2026-12-24",
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/QCOM/history/；每週換價，2026-12-25 抓取）",
    "up": -0.261027530027972,
    "vtier": "放空",
    "gate": 369.741516442077,
-   "gate_src": "AI 算力地圖 v0.6.100 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
+   "gate_src": "AI 算力地圖 v0.6.101 data：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "放空",
    "mpx": null,
    "mpd": null,
@@ -15662,7 +15662,7 @@
    "conf_tier": null,
    "conf_why": null,
    "conf_date": "",
-   "up_src": "資料活頁簿 v0.8.28｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.100 data → Qualcomm個股模型 v0.2「Val」頁 B56）",
+   "up_src": "資料活頁簿 v0.8.29｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：AI 算力地圖 v0.6.101 data → Qualcomm個股模型 v0.2「Val」頁 B56）",
    "mflag": "跨圖",
    "near": true,
    "conf_moved": false

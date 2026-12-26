@@ -1,11 +1,11 @@
 {
  "meta": {
-  "version": "v0.6.100",
-  "book": "20261226_AI算力地圖_資料_v0.6.100.xlsx",
+  "version": "v0.6.101",
+  "book": "20261226_AI算力地圖_資料_v0.6.101.xlsx",
   "tk_file": "20261212_Tokenomics_v22.6.xlsx",
   "tk_version": "v22.6",
   "tk_commit": "fc36329",
-  "cm_commit": "534bef5d",
+  "cm_commit": "d133b9466",
   "built": "2026-12-26",
   "price_date": "各市場最近一個交易日收盤：日本、中國 2026-12-25；美國、香港、台灣、荷蘭、韓國 2026-12-24；瑞士 2026-12-23。觀察名單停止每週換價，收盤停在：WhiteFiber 2026-12-18、BESI 2026-12-17、東京精密 2026-12-18、GlobalFoundries 2026-12-18。",
   "last_close_date": "2026-12-25",

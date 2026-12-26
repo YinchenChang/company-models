@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 import inputs_csv      # noqa: E402
 import upstream as UP  # noqa: E402
 
-VERSION = "v0.6.100"
+VERSION = "v0.6.101"
 DATE = "20261226"
 OUT = os.path.join(HERE, "dist", f"{DATE}_AI算力地圖_資料_{VERSION}.xlsx")
 YELLOW = PatternFill("solid", fgColor="FFF2CC")

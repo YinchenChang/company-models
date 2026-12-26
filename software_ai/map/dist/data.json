@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v0.2.4",
+  "version": "v0.2.5",
   "built": "2026-12-26",
   "position_book": "AI軟體地圖_產業地位_v0.2.xlsx",
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
@@ -3341,6 +3341,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Snowflake個股模型 v0.5",
+   "xlsx": "20261224_Snowflake個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 1.31500607245132,
     "cell": "In!E26",
@@ -3550,6 +3551,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Datadog個股模型 v0.4",
+   "xlsx": "20261224_Datadog個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 1.317480935409474,
     "cell": "In!E94",
@@ -3744,6 +3746,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Palantir個股模型 v0.5",
+   "xlsx": "20261224_Palantir個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 3.293101772962511,
     "cell": "In!E85",
@@ -3936,6 +3939,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "CrowdStrike個股模型 v0.4",
+   "xlsx": "20261224_CrowdStrike個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 2.238213650429257,
     "cell": "In!E58",
@@ -4144,6 +4148,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Palo Alto Networks個股模型 v0.6",
+   "xlsx": "20261224_Palo Alto Networks個股模型_v0.6.xlsx",
    "rel_used": {
     "value": 1.70690043417037,
     "cell": "In!E99",
@@ -4349,6 +4354,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "趨勢科技個股模型 v0.5",
+   "xlsx": "20261224_趨勢科技個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 0.404145077720207,
     "cell": "In!E106",
@@ -4542,6 +4548,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Salesforce個股模型 v0.6",
+   "xlsx": "20261224_Salesforce個股模型_v0.6.xlsx",
    "rel_used": {
     "value": 0.642480139267317,
     "cell": "In!E48",
@@ -4745,6 +4752,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "HubSpot個股模型 v0.4",
+   "xlsx": "20261224_HubSpot個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 0.9777799004645827,
     "cell": "In!E58",
@@ -4966,6 +4974,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Accenture個股模型 v0.5",
+   "xlsx": "20261224_Accenture個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 1.420461733080329,
     "cell": "In!E25",
@@ -5150,6 +5159,7 @@
     "sbc_dcf"
    ],
    "model_name": "Fujitsu個股模型 v0.4",
+   "xlsx": "20261224_Fujitsu個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 1.007277063862928,
     "cell": "In!E28",
@@ -5353,6 +5363,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "野村總研個股模型 v0.5",
+   "xlsx": "20261224_野村總研個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 2.175706340352663,
     "cell": "In!E96",
@@ -5550,6 +5561,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "AppLovin個股模型 v0.4",
+   "xlsx": "20261224_AppLovin個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 1.64241666392656,
     "cell": "In!E105",
@@ -5740,6 +5752,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Naver個股模型 v0.5",
+   "xlsx": "20261224_Naver個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 0.6124454018247999,
     "cell": "In!E113",
@@ -5929,6 +5942,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "LY個股模型 v0.4",
+   "xlsx": "20261224_LY個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 0.747046664461347,
     "cell": "Val!B110",
@@ -6141,6 +6155,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Zscaler個股模型 v0.4",
+   "xlsx": "20261224_Zscaler個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 0.953374825575263,
     "cell": "In!E109",
@@ -6363,6 +6378,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Fortinet個股模型 v0.3",
+   "xlsx": "20261224_Fortinet個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.760126120062124,
     "cell": "In!E100",
@@ -6581,6 +6597,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Cloudflare個股模型 v0.5",
+   "xlsx": "20261224_Cloudflare個股模型_v0.5.xlsx",
    "rel_used": {
     "value": 2.21756510815323,
     "cell": "In!E123",
@@ -6803,6 +6820,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "MongoDB個股模型 v0.3",
+   "xlsx": "20261224_MongoDB個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.801044414910284,
     "cell": "In!E14",
@@ -7010,6 +7028,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Kakao個股模型 v0.3",
+   "xlsx": "20261224_Kakao個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.7693589044326843,
     "cell": "In!E118",
@@ -7207,6 +7226,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "CyberAgent個股模型 v0.3",
+   "xlsx": "20261224_CyberAgent個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.187489595685468,
     "cell": "Val!B112",
@@ -7402,6 +7422,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "快手個股模型 v0.3",
+   "xlsx": "20261224_快手個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.3497307174807684,
     "cell": "In!E116",
@@ -7610,6 +7631,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "NEC個股模型 v0.3",
+   "xlsx": "20261224_NEC個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.6941714687758919,
     "cell": "In!E97",
@@ -7818,6 +7840,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "SamsungSDS個股模型 v0.4",
+   "xlsx": "20261224_SamsungSDS個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 0.4549650349650349,
     "cell": "In!E103",
@@ -8030,6 +8053,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Cognizant個股模型 v0.3",
+   "xlsx": "20261224_Cognizant個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.601973233085133,
     "cell": "In!E28",
@@ -8227,6 +8251,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Adobe個股模型 v0.4",
+   "xlsx": "20261224_Adobe個股模型_v0.4.xlsx",
    "rel_used": {
     "value": 0.678843226788432,
     "cell": "In!E63",
@@ -8436,6 +8461,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "ServiceNow個股模型 v0.3",
+   "xlsx": "20261224_ServiceNow個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 1.75236031664763,
     "cell": "In!E71",
@@ -8645,6 +8671,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "SAP個股模型 v0.3",
+   "xlsx": "20261224_SAP個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 1.05107270361227,
     "cell": "In!E40",
@@ -8852,6 +8879,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Recruit個股模型 v0.3",
+   "xlsx": "20261224_Recruit個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 1,
     "cell": "Val!B94",
@@ -9058,6 +9086,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Capcom個股模型 v0.3",
+   "xlsx": "20261224_Capcom個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 1.24007936507936,
     "cell": "In!E93",
@@ -9257,6 +9286,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "ThomsonReuters個股模型 v0.3",
+   "xlsx": "20261224_ThomsonReuters個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.9246231155778893,
     "cell": "In!E30",
@@ -9465,6 +9495,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "任天堂個股模型 v0.2",
+   "xlsx": "20261224_任天堂個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.9930520584162155,
     "cell": "In!E115",
@@ -9665,6 +9696,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Nexon個股模型 v0.2",
+   "xlsx": "20261224_Nexon個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.005279646342687,
     "cell": "In!E95",
@@ -9864,6 +9896,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "萬代南夢宮個股模型 v0.2",
+   "xlsx": "20261224_萬代南夢宮個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.326370757180157,
     "cell": "In!E116",
@@ -10063,6 +10096,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Workday個股模型 v0.2",
+   "xlsx": "20261224_Workday個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.725609290448023,
     "cell": "In!E72",
@@ -10272,6 +10306,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Atlassian個股模型 v0.2",
+   "xlsx": "20261224_Atlassian個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.08687269004718,
     "cell": "In!E74",
@@ -10481,6 +10516,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Intuit個股模型 v0.3",
+   "xlsx": "20261224_Intuit個股模型_v0.3.xlsx",
    "rel_used": {
     "value": 0.9757869249394674,
     "cell": "In!E42",
@@ -10689,6 +10725,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "RELX個股模型 v0.2",
+   "xlsx": "20261224_RELX個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.6413962310734651,
     "cell": "In!E45",
@@ -10905,6 +10942,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "騰訊個股模型 v0.2",
+   "xlsx": "20261224_騰訊個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.20898927784163,
     "cell": "In!E142",
@@ -11116,6 +11154,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Teleperformance個股模型 v0.2",
+   "xlsx": "20261224_Teleperformance個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.7775954766893001,
     "cell": "In!E33",
@@ -11325,6 +11364,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "TCS個股模型 v0.2",
+   "xlsx": "20261224_TCS個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.861988895465449,
     "cell": "In!E29",
@@ -11533,6 +11573,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Omnicom個股模型 v0.2",
+   "xlsx": "20261224_Omnicom個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.4509,
     "cell": "In!E33",
@@ -11724,6 +11765,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "美團個股模型 v0.2",
+   "xlsx": "20261224_美團個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.081505542331195,
     "cell": "In!E113",
@@ -11922,6 +11964,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "阿里巴巴個股模型 v0.2",
+   "xlsx": "20261224_阿里巴巴個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.05993690851735,
     "cell": "In!E115",
@@ -12117,6 +12160,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "拼多多個股模型 v0.2",
+   "xlsx": "20261224_拼多多個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.9355742296918768,
     "cell": "In!E114",
@@ -12312,6 +12356,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Netflix個股模型 v0.2",
+   "xlsx": "20261224_Netflix個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.21590278711754,
     "cell": "In!E110",
@@ -12506,6 +12551,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "SPGlobal個股模型 v0.2",
+   "xlsx": "20261224_SPGlobal個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.019055332547959,
     "cell": "In!E29",
@@ -12714,6 +12760,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Veeva個股模型 v0.2",
+   "xlsx": "20261224_Veeva個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 2.3158987037121,
     "cell": "In!E77",
@@ -12924,6 +12971,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Autodesk個股模型 v0.2",
+   "xlsx": "20261224_Autodesk個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.05522997783184,
     "cell": "In!E72",
@@ -13131,6 +13179,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "ADP個股模型 v0.2",
+   "xlsx": "20261224_ADP個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.795414060998119,
     "cell": "In!E74",
@@ -13350,6 +13399,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Publicis個股模型 v0.2",
+   "xlsx": "20261224_Publicis個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 2.024550791674079,
     "cell": "In!E25",
@@ -13546,6 +13596,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Shopify個股模型 v0.2",
+   "xlsx": "20261224_Shopify個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 4.472734226041475,
     "cell": "In!E81",
@@ -13740,6 +13791,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Booking個股模型 v0.2",
+   "xlsx": "20261224_Booking個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 1.32574207541015,
     "cell": "In!E86",
@@ -13935,6 +13987,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "Spotify個股模型 v0.2",
+   "xlsx": "20261224_Spotify個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.505071382840451,
     "cell": "In!E96",
@@ -14141,6 +14194,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "電通集團個股模型 v0.2",
+   "xlsx": "20261224_電通集團個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.8118,
     "cell": "In!E25",
@@ -14332,6 +14386,7 @@
    "sbc_note": null,
    "missing": [],
    "model_name": "美圖公司個股模型 v0.2",
+   "xlsx": "20261224_美圖公司個股模型_v0.2.xlsx",
    "rel_used": {
     "value": 0.8061246629293215,
     "cell": "In!E100",
@@ -20293,19 +20348,19 @@
     "cell": "In!E15"
    },
    "all": {
-    "value": 2.08,
-    "period": "2026Q3",
-    "cell": "TS!D21"
+    "value": 1.54,
+    "period": "2026Q4",
+    "cell": "TS!D30"
    },
    "cm": {
-    "value": 3.64,
-    "period": "2026Q3",
-    "cell": "TS!D29"
+    "value": 3.93,
+    "period": "2026Q4",
+    "cell": "TS!D39"
    }
   },
   "adopt": {
    "median": 4.67407850385995,
-   "n": 6,
+   "n": 8,
    "hubs_risk": "低",
    "excluded": "Microsoft",
    "excluded_value": 11.1580217129071,
@@ -20413,7 +20468,7 @@
   },
   {
    "k": "AI 營收占比、省工時、淨留存率",
-   "v": "Adoptonomics v0.4 與其資料檔"
+   "v": "Adoptonomics v0.5 與其資料檔"
   },
   {
    "k": "個股模型",
