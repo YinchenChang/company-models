@@ -982,27 +982,6 @@
  {
   "page": "Tokenomics",
   "fig": "圖2",
-  "label": "OpenAI 牌價年變動 高階（2027 起，假設）",
-  "value": -0.3,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!E25（INP_021）"
- },
- {
-  "page": "Tokenomics",
-  "fig": "圖2",
-  "label": "OpenAI 牌價年變動 中階（2027 起，假設）",
-  "value": -0.4,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!E26（INP_022）"
- },
- {
-  "page": "Tokenomics",
-  "fig": "圖2",
-  "label": "OpenAI 牌價年變動 低階（2027 起，假設）",
-  "value": -0.4,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!E27（INP_023）"
- },
- {
-  "page": "Tokenomics",
-  "fig": "圖2",
   "label": "Anthropic 牌價年變動（2027 起，假設）",
   "value": -0.15,
   "source": "20261225_Anthropic_v0.3.1.xlsx Inputs!E109（INP_098）"
@@ -1010,44 +989,37 @@
  {
   "page": "Tokenomics",
   "fig": "圖2",
-  "label": "OpenAI 牌價年變動 高階 低",
-  "value": -0.45,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!F25（INP_021）"
+  "label": "牌價年變化迴歸（OpenAI）（基準）",
+  "value": -0.044,
+  "source": "data/tokenomics_extras_20261226.csv px_g_oai.base｜Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：OpenAI 分開迴歸，2024-05 至 2026-10"
  },
  {
   "page": "Tokenomics",
   "fig": "圖2",
-  "label": "OpenAI 牌價年變動 高階 高",
-  "value": -0.15,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!G25（INP_021）"
+  "label": "牌價年變化迴歸（Anthropic）（基準）",
+  "value": -0.194,
+  "source": "data/tokenomics_extras_20261226.csv px_g_ant.base｜Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：Anthropic 分開迴歸，2024-05 至 2026-10"
  },
  {
   "page": "Tokenomics",
   "fig": "圖2",
-  "label": "OpenAI 牌價年變動 中階 低",
-  "value": -0.6,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!F26（INP_022）"
+  "label": "牌價年變化迴歸（Google）（基準）",
+  "value": -0.026,
+  "source": "data/tokenomics_extras_20261226.csv px_g_goog.base｜Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：Google 分開迴歸，2024-05 至 2026-10"
  },
  {
   "page": "Tokenomics",
   "fig": "圖2",
-  "label": "OpenAI 牌價年變動 中階 高",
-  "value": -0.2,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!G26（INP_022）"
+  "label": "牌價年變化迴歸（2024-10 起算）（基準）",
+  "value": 0.168,
+  "source": "data/tokenomics_extras_20261226.csv px_g_2410.base｜Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：三家合併，改由 2024-10 起算"
  },
  {
   "page": "Tokenomics",
   "fig": "圖2",
-  "label": "OpenAI 牌價年變動 低階 低",
-  "value": -0.6,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!F27（INP_023）"
- },
- {
-  "page": "Tokenomics",
-  "fig": "圖2",
-  "label": "OpenAI 牌價年變動 低階 高",
-  "value": -0.2,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!G27（INP_023）"
+  "label": "牌價年變化迴歸（去掉快取折扣）（基準）",
+  "value": 0.0,
+  "source": "data/tokenomics_extras_20261226.csv px_g_nocache.base｜Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：三家合併，快取一律以原價計（原文「約 0%」）"
  },
  {
   "page": "Tokenomics",
@@ -1577,44 +1549,23 @@
  {
   "page": "Tokenomics",
   "fig": "圖5",
-  "label": "壽命期價格係數 L（年降價 30%）（基準）",
-  "value": 0.4283963683032504,
-  "source": "data/tokenomics_extras_20261226.csv life_L_g30.base｜Tokenomics cap_in 模組重算：ci_r226＝-0.3，其他輸入不變，讀 ci_r314（L1_LTotalDisc）"
+  "label": "壽命期價格係數 L（年降價 20%）（基準）",
+  "value": 0.5402245676753942,
+  "source": "data/tokenomics_extras_20261226.csv life_L_g20.base｜Tokenomics cap_in 的 ci_r314（L1_LTotalDisc）算式：ci_r226＝-0.2，其他輸入不變；同一算式重現 -0.09、-0.15 的模組值"
  },
  {
   "page": "Tokenomics",
   "fig": "圖5",
-  "label": "壽命期價格係數 L（年降價 40%）（基準）",
-  "value": 0.3403063418049138,
-  "source": "data/tokenomics_extras_20261226.csv life_L_g40.base｜Tokenomics cap_in 模組重算：ci_r226＝-0.4，其他輸入不變，讀 ci_r314（L1_LTotalDisc）"
+  "label": "壽命期年均（支出路線，年降價 20%）",
+  "value": 9.25891728767909,
+  "source": "× L20"
  },
  {
   "page": "Tokenomics",
   "fig": "圖5",
-  "label": "壽命期回本倍數（支出路線，年降價 40%）",
-  "value": 0.47707901769205274,
-  "source": "× L40 ÷ 持有成本"
- },
- {
-  "page": "Tokenomics",
-  "fig": "圖5",
-  "label": "壽命期回本倍數（GW 路線，年降價 40%）",
-  "value": 0.7371136810726816,
-  "source": "× L40 ÷ 持有成本"
- },
- {
-  "page": "Tokenomics",
-  "fig": "圖5",
-  "label": "壽命期年均（支出路線，年降價 30%）",
-  "value": 7.342292035199062,
-  "source": "× L30"
- },
- {
-  "page": "Tokenomics",
-  "fig": "圖5",
-  "label": "壽命期年均（GW 路線，年降價 30%）",
-  "value": 11.344250551529479,
-  "source": "× L30"
+  "label": "壽命期年均（GW 路線，年降價 20%）",
+  "value": 14.305543424829416,
+  "source": "× L20"
  },
  {
   "page": "Tokenomics",
