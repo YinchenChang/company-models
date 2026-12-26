@@ -23,7 +23,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "OpenAI 2025 算力實付（合約付款＋自建持有）",
+  "label": "OpenAI 2025 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 14.7552380952381,
   "source": "20261213_OpenAI_v0.6.8.xlsx COST_ComputeEcon［2025］"
  },
@@ -93,7 +93,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "OpenAI 2025 營收 ÷ 算力實付（模型）",
+  "label": "OpenAI 2025 營收 ÷ 合約付款＋自建持有（模型）",
   "value": 0.8857871296714642,
   "source": "本頁換算"
  },
@@ -142,7 +142,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "OpenAI 2026 算力實付（合約付款＋自建持有）",
+  "label": "OpenAI 2026 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 33.2406349206349,
   "source": "20261213_OpenAI_v0.6.8.xlsx COST_ComputeEcon［2026］"
  },
@@ -212,7 +212,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "OpenAI 2026 營收 ÷ 算力實付（模型）",
+  "label": "OpenAI 2026 營收 ÷ 合約付款＋自建持有（模型）",
   "value": 1.0289749733003235,
   "source": "本頁換算"
  },
@@ -261,7 +261,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "OpenAI 2027 算力實付（合約付款＋自建持有）",
+  "label": "OpenAI 2027 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 115.821996523732,
   "source": "20261213_OpenAI_v0.6.8.xlsx COST_ComputeEcon［2027］"
  },
@@ -331,7 +331,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "OpenAI 2027 營收 ÷ 算力實付（模型）",
+  "label": "OpenAI 2027 營收 ÷ 合約付款＋自建持有（模型）",
   "value": 0.47310230252419744,
   "source": "本頁換算"
  },
@@ -380,7 +380,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "Anthropic 2025 算力實付（合約付款＋自建持有）",
+  "label": "Anthropic 2025 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 7.326,
   "source": "20261225_Anthropic_v0.3.1.xlsx COST_ComputeEcon［2025］"
  },
@@ -429,7 +429,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "Anthropic 2025 營收 ÷ 算力實付（模型）",
+  "label": "Anthropic 2025 營收 ÷ 合約付款＋自建持有（模型）",
   "value": 0.6258531258531259,
   "source": "本頁換算"
  },
@@ -478,7 +478,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "Anthropic 2026 算力實付（合約付款＋自建持有）",
+  "label": "Anthropic 2026 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 28.1889445536547,
   "source": "20261225_Anthropic_v0.3.1.xlsx COST_ComputeEcon［2026］"
  },
@@ -527,7 +527,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "Anthropic 2026 營收 ÷ 算力實付（模型）",
+  "label": "Anthropic 2026 營收 ÷ 合約付款＋自建持有（模型）",
   "value": 1.8976233713959594,
   "source": "本頁換算"
  },
@@ -576,7 +576,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "Anthropic 2027 算力實付（合約付款＋自建持有）",
+  "label": "Anthropic 2027 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 104.890945923779,
   "source": "20261225_Anthropic_v0.3.1.xlsx COST_ComputeEcon［2027］"
  },
@@ -625,7 +625,7 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
-  "label": "Anthropic 2027 營收 ÷ 算力實付（模型）",
+  "label": "Anthropic 2027 營收 ÷ 合約付款＋自建持有（模型）",
   "value": 1.0888826870258823,
   "source": "本頁換算"
  },
@@ -1009,6 +1009,62 @@
  },
  {
   "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 高階 低",
+  "value": -0.45,
+  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!F25（INP_021）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 高階 高",
+  "value": -0.15,
+  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!G25（INP_021）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 中階 低",
+  "value": -0.6,
+  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!F26（INP_022）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 中階 高",
+  "value": -0.2,
+  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!G26（INP_022）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 低階 低",
+  "value": -0.6,
+  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!F27（INP_023）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 低階 高",
+  "value": -0.2,
+  "source": "20261213_OpenAI_v0.6.8.xlsx Inputs!G27（INP_023）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "Anthropic 牌價年變動 低",
+  "value": -0.35,
+  "source": "20261225_Anthropic_v0.3.1.xlsx Inputs!F109（INP_098）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "Anthropic 牌價年變動 高",
+  "value": 0,
+  "source": "20261225_Anthropic_v0.3.1.xlsx Inputs!G109（INP_098）"
+ },
+ {
+  "page": "Tokenomics",
   "fig": "圖3",
   "label": "VR200 每GW付費組合產能（兆token）",
   "value": 269258.1864360542,
@@ -1103,7 +1159,7 @@
   "fig": "圖3",
   "label": "Anthropic 2025 推論占算力支出",
   "value": 0.44034944034944035,
-  "source": "推論算力成本 ÷ 算力實付"
+  "source": "推論算力成本 ÷ 合約付款＋自建持有"
  },
  {
   "page": "Tokenomics",
@@ -1297,6 +1353,41 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
+  "label": "OpenAI 2026 算力現金支出（合約付款＋自有資本支出）",
+  "value": 53.2406349206349,
+  "source": "20261213_OpenAI_v0.6.8.xlsx COST_Compute［2026］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2026 營收 ÷ 算力現金支出（含自有資本支出）",
+  "value": 0.6424375194047406,
+  "source": "本頁換算"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2026 算力現金支出（合約付款＋自有資本支出）",
+  "value": 28.1889445536547,
+  "source": "20261225_Anthropic_v0.3.1.xlsx COST_Compute［2026］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2026 營收 ÷ 算力現金支出（含自有資本支出）",
+  "value": 1.8976233713959594,
+  "source": "本頁換算"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2026 自有資本支出",
+  "value": 20,
+  "source": "20261213_OpenAI_v0.6.8.xlsx COST_OwnedCapex［2026］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
   "label": "OpenAI 2026 全年營收（依實績推估，2026）",
   "value": 34.903640776699,
   "source": "20261213_OpenAI_v0.6.8.xlsx Revenue!E87"
@@ -1335,6 +1426,55 @@
   "label": "OpenAI 2027 模型營收 ÷ 2026-11 年化營收",
   "value": 1.0959130647665432,
   "source": "本頁換算"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2027 營收總額估計 低情境（2027）",
+  "value": 83.2880713458012,
+  "source": "20261225_Anthropic_v0.3.1.xlsx RevEst!F20"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2026 Q4 年化營收",
+  "value": 83.6,
+  "source": "20261225_Anthropic_v0.3.1.xlsx RevEst!D8（V01）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2027 低營收情境 ÷ 持有成本（模型 GW）",
+  "value": 0.8417981379309798,
+  "source": "低營收 ÷ 持有成本"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2027 低營收情境 ÷ 持有成本（報導 GW）",
+  "value": 1.1503617960855395,
+  "source": "低營收 ÷ 持有成本"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "Anthropic 2027 模型營收 ÷ 2026 Q4 年化",
+  "value": 1.36619539524128,
+  "source": "本頁換算"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2027 營收改用 Anthropic 倍數 ÷ 持有成本（模型 GW）",
+  "value": 0.7108353561405315,
+  "source": "年化營收 × 同一倍數 ÷ 持有成本"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2027 營收改用 Anthropic 倍數 ÷ 持有成本（報導 GW）",
+  "value": 0.8296132046624642,
+  "source": "年化營收 × 同一倍數 ÷ 持有成本"
  },
  {
   "page": "Tokenomics",
@@ -2245,6 +2385,34 @@
   "label": "研發解釋比例（同為持有成本）",
   "value": 0.14060106524872665,
   "source": "L1_Ans3 ÷（SRC_DEM_006 ÷ L1_GapSpendBasis）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "研發解釋比例 低",
+  "value": 0.03905585145797962,
+  "source": "L1_Ans3 區間 ÷ SRC_DEM_006"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "研發解釋比例 高",
+  "value": 0.5467819204117147,
+  "source": "L1_Ans3 區間 ÷ SRC_DEM_006"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "研發解釋比例（同為持有成本）低",
+  "value": 0.07030053262436332,
+  "source": "L1_Ans3 區間 ÷（SRC_DEM_006 ÷ L1_GapSpendBasis）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "研發解釋比例（同為持有成本）高",
+  "value": 0.9842074567410865,
+  "source": "L1_Ans3 區間 ÷（SRC_DEM_006 ÷ L1_GapSpendBasis）"
  },
  {
   "page": "Tokenomics",
