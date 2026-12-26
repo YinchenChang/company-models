@@ -85,7 +85,7 @@ def der(fig, label, v, how):
 qv = ["25Q1", "25Q2", "25Q3", "25Q4", "26Q1", "26Q2", "26Q3"]
 ant = [vr(f"VR_ANT_{x}", "圖1") for x in qv]
 oai = [None] * 4 + [vr(f"VR_OAI_{x}", "圖1") for x in qv[4:]]
-oai25, oaih1 = vr("VR_OAI_FY25", "圖1"), br("BR_OaiH1_2025", "圖1")
+oai25, oaih1 = vr("VR_OAI_FY25", "圖1"), vr("VR_OAI_25H1", "圖1")
 oaih2q = der("圖1", "OpenAI 2025 下半年平均單季營收", (oai25 - oaih1) / 2, "（FY2025 − 上半年）÷ 2")
 ant_x = der("圖1", "Anthropic 2026Q3 ÷ 2025Q3", ant[-1] / ant[2], "季營收相除")
 oai_x = der("圖1", "OpenAI 2026Q3 ÷ 2025 下半年平均單季", oai[-1] / oaih2q, "季營收 ÷ 下半年平均單季")
@@ -101,7 +101,7 @@ cards.append(card("c1", "圖 1｜金額", "企業和消費者付給模型商的�
     f"兩家最大的獨立模型商 2026 年第三季合計營收約 <b>{yi(tot)}美元</b>，是第一季（{yi(tot1)}）的 {fmt(der('圖1', '合計 26Q3 ÷ 26Q1', tot / tot1, '相除'), 1)} 倍。Anthropic 是一年前的 <b>{fmt(ant_x, 0)} 倍</b>；OpenAI 是 2025 年下半年平均單季的 {fmt(oai_x, 1)} 倍。第三季兩家都比第二季多近五成，<b>第四季初步分化</b>：Anthropic 年化營收 10 月一個月由 {yi(ant_rr0)}升到 {yi(ant_rr)}美元；OpenAI 11 月底約 {yi(oai_rr)}美元（約值），和兩個月前大致相同，比內部目標低近 {pct(oai_miss)}，11 月企業端只比 10 月多 {pct(oai_me)}。",
     line_chart(["20" + x for x in qv], [{"name": "Anthropic", "y": [x * 10 for x in ant], "label_pts": [2]}, {"name": "OpenAI", "y": [x and x * 10 for x in oai], "label_pts": [4]}], "億美元／季"),
     f"Anthropic 為公開說明書的季營收（雲端通路以總額認列）；OpenAI 為財務長受訪與媒體取得的公司數字（淨額認列），兩者不完全同口徑，合計只看量級。Anthropic 上半年有 {pct(ant_mkt)} 營收經雲端市集賣出；營收證明有人付錢，但看不出這些客戶自己賺不賺錢。OpenAI 2025 年沒有公布分季，所以圖上空白；倍數的分母是（2025 全年 − 上半年）÷ 2，上半年是媒體報導的約值。兩家「年化營收」的定義也不同，只比各自的方向；Anthropic 只有 10 月一個月，還沒有 11 月讀數。OpenAI「與兩個月前大致相同」和「11 月比 10 月多」來自兩則不同報導，前者是約值，不能相減。OpenAI 財務長稱第三季企業端是第二季的 {fmt(oai_eq, 0)} 倍，所以第四季的放慢只有兩個月資料。11 月數字來自媒體取得的內部文件：全公司比 10 月多 {pct(oai_m)}、消費端多 {pct(oai_mc)}；同一文件稱企業產品營收落後內部季度目標 {pct(oai_biz)}（季度尚未結束，產品範圍沒有定義）。Google 沒有單獨揭露 AI 營收，不在圖上。",
-    "vendor_refs.csv 指向的 anthropic/data/inputs/src.csv、openai/data/inputs/src.csv；bridge_inputs.csv：BR_OaiH1_2025。"))
+    "vendor_refs.csv 指向的 anthropic/data/inputs/src.csv、openai/data/inputs/src.csv。"))
 
 # ---------- 圖2 廣度
 q = ["2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3", "2026Q4"]

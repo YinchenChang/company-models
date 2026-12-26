@@ -105,7 +105,7 @@ close(name("OUT_VendorEntRR"), _er, "兩家企業端年化營收（年化值）"
 close(name("OUT_MenloVsVendorQ"), B["BR_MenloLabs"] / _eq, "Menlo ÷ 兩家（季）")
 close(name("OUT_MenloVsVendorRR"), B["BR_MenloLabs"] / _er, "Menlo ÷ 兩家（年化值）")
 close(name("OUT_AntYoY"), VS["VR_ANT_26Q3"] / VS["VR_ANT_25Q3"], "Anthropic 一年倍數")
-close(name("OUT_OaiYoY"), VS["VR_OAI_26Q3"] / ((VS["VR_OAI_FY25"] - B["BR_OaiH1_2025"]) / 2), "OpenAI 一年倍數")
+close(name("OUT_OaiYoY"), VS["VR_OAI_26Q3"] / ((VS["VR_OAI_FY25"] - VS["VR_OAI_25H1"]) / 2), "OpenAI 一年倍數")
 ws = wv["In"]
 got = {}
 for row in ws.iter_rows(min_row=1, values_only=True):
