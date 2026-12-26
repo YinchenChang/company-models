@@ -54,7 +54,7 @@ WPU = {y: (CW["需求合計"][0][j] - CW["其他 CoWoS 用途"][0][j]) / UNITS[y
 AREA = {y: WPU[y] / WPU[26] for y in WPU}
 ITC = None
 for r in openpyxl.load_workbook(NET_F, data_only=True)["Mkt"].iter_rows(min_row=4):
-    if r[0].value == "AI IT 資本支出（加速器 × 每顆 IT capex）":
+    if r[0].value == "AI IT 資本支出（認列出貨口徑；部署 GW 用）":
         ITC = ([r[2 + j].value for j in range(4)], f"{rel(NET_F)}｜Mkt!C{r[0].row}:F{r[0].row}")
 assert ITC and all(v is not None for v in ITC[0]), ITC
 CAPIT = None

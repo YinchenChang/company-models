@@ -37,7 +37,7 @@ EMC_F = only("emc/dist/*.xlsx"); VG_F = only("victory_giant/dist/*.xlsx")
 rel = lambda f: os.path.relpath(f, ROOT)
 ITC = None
 for r in openpyxl.load_workbook(NET_F, data_only=True)["Mkt"].iter_rows(min_row=4):
-    if r[0].value == "AI IT 資本支出（加速器 × 每顆 IT capex）":
+    if r[0].value == "AI IT 資本支出（認列出貨口徑；部署 GW 用）":
         ITC = ([r[2 + j].value for j in range(4)], f"{rel(NET_F)}｜Mkt!C{r[0].row}:F{r[0].row}")
 assert ITC and all(v is not None for v in ITC[0]), ITC
 TS = {}
