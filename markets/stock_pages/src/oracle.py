@@ -64,6 +64,15 @@ opxB = th("AI 營運費用（基準）", "AI 營運費用", TB, "圖7"); rentB =
 aopB = th("OCI AI 分部利潤貢獻（基準）", "OCI AI 分部利潤貢獻", TB, "圖7"); amB = th("OCI AI 營業利益率（基準）", "OCI AI 營業利益率", TB, "圖7")
 roic = {s: th(f"AI 增量 ROIC（{s}）", "AI 增量 ROIC", t, "圖8") for s, t in zip(SC, (TA, TB, TC))}
 mwB = th("已連網 AI MW-IT 期末（基準）", "已連網 AI MW-IT", TB, "命題")
+# 設備總帳（v0.7.1）
+LG = r("Thesis", "設備總帳：FY2028")
+lg = lambda lab: N("表1b", f"設備總帳 {lab}（基準）", "Thesis", f"D{r('Thesis', lab, after=LG)}")
+L_ = [lg(x) for x in ("FY27 下半年新增產能的設備", "FY2028 新增產能的設備", "減：客戶自備硬體", "加：FY2029 新增設備", "減：FY27Q2 末已入帳", "減：FY27 下半年 AI 資本支出", "FY2028 AI 資本支出（總帳")]
+lg_old = lg("對照：v0.7.0 舊法"); lgC = N("表1b", "設備總帳 FY2028 AI 資本支出（保守）", "Thesis", f"E{r('Thesis', 'FY2028 AI 資本支出（總帳', after=LG)}"); lgC_old = N("表1b", "設備總帳 舊法（保守）", "Thesis", f"E{r('Thesis', '對照：v0.7.0 舊法', after=LG)}")
+assert abs(sum(L_[:6]) - L_[6]) < 1e-9
+cx28 = N("表1b", "FY2028 資本支出合計（基準）", "CF", f"E{r('CF', '資本支出合計', nth=1)}")
+assert cx28 > L_[6]
+cx28_old = calc("表1b", "FY2028 資本支出合計（舊法，基準）", cx28 - L_[6] + lg_old, "合計 − 總帳 ＋ 舊法")
 i29 = YL.index("FY2029")
 TS = r("Thesis", "命題答案摘要")
 ts = lambda nm, lab: row("命題", nm, "Thesis", r("Thesis", lab, after=TS), "CDE", SC)
@@ -128,9 +137,9 @@ for j in sorted(k.idx["Sens"]):
     d = k.idx["Sens"][j]
     if 3 < j < SE and isinstance(d.get("A"), str) and isinstance(d.get("C"), float) and isinstance(d.get("E"), float) and isinstance(d.get("L"), str):
         sens.append((d["A"].strip(), str(d.get("B", "")), N("圖3", f"{d['A'].strip()} 低案加權目標價", "Sens", f"C{j}"), N("圖3", f"{d['A'].strip()} 高案加權目標價", "Sens", f"E{j}"), j))
-ds_cases = [(a, min(lo, hi)) for a, b, lo, hi, j in sens if min(lo, hi) < ds_tp and not a.startswith("舊法")]
+ds_cases = [(a, min(lo, hi)) for a, b, lo, hi, j in sens if min(lo, hi) < ds_tp and not a.startswith("舊法") and "舊法" not in a]
 by_cases = [(a, max(lo, hi)) for a, b, lo, hi, j in sens if max(lo, hi) > by_tp]
-SENS_NM = {"新增產能只用 37–60 個月的 RPO 推算": "只用較晚的一段訂單換算價格", "RPO 中非 AI 合約的扣除額": "訂單中非 AI 合約的扣除額", "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍）": "訂單中非 AI 合約扣除加倍", "FY2028 新增產能的設備由客戶自備的比例": "設備由客戶自備的比例（0／41%）", "新增產能每 MW 年收入（公司 RPO 推得）": "新增產能合約價（11.9／16.0）", "新增產能改用媒體報導的 OpenAI 合約": "新增產能改用媒體報導的 OpenAI 合約", "新增產能每 MW 年收入（×係數）": "新增產能合約價 ×0.9／×1.2", "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70": "舊法：全部 MW 借 IREN 合約", "CPU 與 GPU 營收中 AI 的占比": "AI 占 CPU 與 GPU 營收的比例",
+SENS_NM = {"新增產能只用 37–60 個月的 RPO 推算": "只用較晚的一段訂單換算價格", "RPO 中非 AI 合約的扣除額": "訂單中非 AI 合約的扣除額", "RPO 中非 AI 合約的扣除額加倍（兩桶都加倍）": "訂單中非 AI 合約扣除加倍", "FY27 下半年與 FY2028 新增產能的設備由客戶自備的比例": "設備由客戶自備的比例（0／41%）", "FY27Q2 末已入帳、還沒連網的 AI 設備（v0.7.1）": "已入帳、還沒連網的設備（0／488 億美元）", "新增產能的設備單價改用公司投資人日的每 GW 370 億美元": "設備單價改用公司投資人日的每 GW 370 億美元", "新增產能每 MW 年收入（公司 RPO 推得）": "新增產能合約價（11.9／16.0）", "新增產能改用媒體報導的 OpenAI 合約": "新增產能改用媒體報導的 OpenAI 合約", "新增產能每 MW 年收入（×係數）": "新增產能合約價 ×0.9／×1.2", "舊法對照：全部 MW 借 IREN–Microsoft 合約 9.70": "舊法：全部 MW 借 IREN 合約", "CPU 與 GPU 營收中 AI 的占比": "AI 占 CPU 與 GPU 營收的比例",
            "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄）": "AI 設備經濟壽命 4 年",
            "IF_HoldEcon 四世代同時（每 MW 年持有成本）": "每 MW 年持有成本（只影響現貨部分）",
            "「OCI AI 以外」利潤率 m_sw": "OCI AI 以外的分部利潤率", "其餘業務（軟體等）前瞻 EV/EBITDA": "軟體同業倍數", "分部倍數（OCI 與其餘業務）": "分部倍數 ×0.8／×1.2",
@@ -142,45 +151,45 @@ for j in sorted(k.idx["Sens"]):
     d = k.idx["Sens"][j]
     if j > SR + 1 and isinstance(d.get("A"), str) and isinstance(d.get("B"), float) and isinstance(d.get("C"), float):
         lo = N("圖3", f"{d['A'].strip()} 低（相對基準）", "Sens", f"B{j}"); hi = N("圖3", f"{d['A'].strip()} 高（相對基準）", "Sens", f"C{j}")
-        if max(abs(lo), abs(hi)) > 0 and not d["A"].startswith("舊法"):   # 舊法對照不是敏感度，另列圖 1b
+        if max(abs(lo), abs(hi)) > 0 and "舊法" not in d["A"]:   # 舊法對照不是敏感度，另列圖 1b
             tv.append((d["A"].strip(), lo, hi))
 tv.sort(key=lambda x: -max(abs(x[1]), abs(x[2])))
 big = [x for x in tv if max(abs(x[1]), abs(x[2])) > 0.4]
 tv_show = [x for x in tv if x not in big][:10]
 sget = lambda key: next(t for t in sens if t[0].startswith(key))
-s_life = sget("AI 折舊年限"); s_pl = sget("新增產能每 MW 年收入（公司"); s_oai = sget("新增產能改用媒體"); s_old = sget("舊法對照"); s_ai = sget("CPU 與 GPU"); s_cap = sget("合約容量上限"); s_gna = sget("OCI 其他（非 AI）FY2027"); s_od = sget("隨需"); s_dl = sget("建設延誤"); s_q2 = sget("FY27 Q2 交付"); s_mult = sget("分部倍數"); s_econ = sget("AI 設備經濟汰換壓力"); s_w = sget("DCF 權重"); s_one = sget("新增產能只用"); s_na = next(x for x in sens if x[0] == "RPO 中非 AI 合約的扣除額"); s_na2 = sget("RPO 中非 AI 合約的扣除額加倍"); s_byo = sget("FY2028 新增產能的設備")
+s_life = sget("AI 折舊年限"); s_pl = sget("新增產能每 MW 年收入（公司"); s_oai = sget("新增產能改用媒體"); s_old = sget("舊法對照"); s_ai = sget("CPU 與 GPU"); s_cap = sget("合約容量上限"); s_gna = sget("OCI 其他（非 AI）FY2027"); s_od = sget("隨需"); s_dl = sget("建設延誤"); s_q2 = sget("FY27 Q2 交付"); s_mult = sget("分部倍數"); s_econ = sget("AI 設備經濟汰換壓力"); s_w = sget("DCF 權重"); s_one = sget("新增產能只用"); s_na = next(x for x in sens if x[0] == "RPO 中非 AI 合約的扣除額"); s_na2 = sget("RPO 中非 AI 合約的扣除額加倍"); s_byo = sget("FY27 下半年與 FY2028 新增產能的設備"); s_open = sget("FY27Q2 末已入帳"); s_cx0 = sget("FY2028 資本支出改回"); s_u37 = sget("新增產能的設備單價")
 
 # ───────── 1 命題與核心問題 ─────────
 intro = ("模型的命題：Oracle 已簽約的雲端合約（剩餘履約義務 RPO " + fmt(IN("rpo", fig="命題"), 0) + " 十億美元，FY27 Q2 末，約一半來自 OpenAI／Stargate，二手報導）能不能以高於資金成本的報酬轉成營收與現金，同時不把資產負債表撐破。"
          "AI 算力營收＝已連網 MW × 計費比例 × 每 MW 年收入：既有機隊用 Oracle 自己上一季的營收換算，新增產能用公司訂單（RPO）換算；SaaS、授權、支援、硬體、服務各自依成長率推。"
          "會計年度 FY(t)＝t−1 年 6 月到 t 年 5 月；金額為美元。")
 need_x = calc("圖1", "現價隱含新增產能合約價 ÷ 模型", pl_need / pl_base, "RevDCF 現價隱含值 ÷ 基準")
-ways0 = [("既有機隊（自己上一季的營收換算）", p_old), ("保守讀法：新舊容量同一個價格", p_new_lo), ("中立與放空的分界線", pl_nt), ("只用較晚的一段訂單（第 37–60 個月）", p_one), ("媒體報導的 OpenAI 合約", p_oai), ("模型採用：公司兩段訂單合看", pl_base), ("現價成立所需", pl_need), ("敏感度上限", pl_hi), ("對照：IREN 的合約（舊版借用）", p_iren)]
-_side = {rating(U(v)) for v in (s_one[2], s_oai[3], tp)}
-assert _side == {"中立"} and rating(U(s_pl[2])) == "放空" and p_new_lo < pl_nt < p_one
+ways0 = [("既有機隊（自己上一季的營收換算）", p_old), ("保守讀法：新舊容量同一個價格", p_new_lo), ("只用較晚的一段訂單（第 37–60 個月）", p_one), ("中立與放空的分界線", pl_nt), ("媒體報導的 OpenAI 合約", p_oai), ("模型採用：公司兩段訂單合看", pl_base), ("現價成立所需", pl_need), ("敏感度上限", pl_hi), ("對照：IREN 的合約（舊版借用）", p_iren)]
+_side = {rating(U(v)) for v in (s_oai[3], tp)}
+assert _side == {"中立"} and rating(U(s_pl[2])) == rating(U(s_one[2])) == "放空" and p_new_lo < p_one < pl_nt < p_oai
 c0 = card("c0", "圖 1｜本頁最重要的一張", "新增的 AI 算力，每 MW 一年要收多少錢？",
           f"<b>公司訂單換算是 {fmt(pl_base, 2)} 百萬美元，低於 {fmt(pl_nt, 2)} 就是放空，只差 {pct(1 - pl_nt / pl_base, 0)}。</b>"
-          f"只用較晚的一段訂單是 {fmt(p_one, 2)}（目標價 {fmt(s_one[2], 2)} 美元），用媒體報導的 OpenAI 合約是 {fmt(p_oai, 2)}（{fmt(s_oai[3], 2)} 美元），都還是中立；新舊容量算同一個價格則是 {fmt(p_new_lo, 2)}，評等變{rating(U(s_pl[2]))}（{fmt(s_pl[2], 2)} 美元）。現價要成立得收 {fmt(pl_need, 2)}。",
-          hbar_chart(ways0, "百萬美元／計費 MW·年", colors=["#9aa0a6", C[2], RCOL["放空"], C[1], C[1], C[0], "#191919", C[2], "#d0d0d0"], ml=290),
+          f"只用較晚的一段訂單是 {fmt(p_one, 2)}（目標價 {fmt(s_one[2], 2)} 美元），新舊容量算同一個價格是 {fmt(p_new_lo, 2)}（{fmt(s_pl[2], 2)} 美元），兩種都是放空；用媒體報導的 OpenAI 合約是 {fmt(p_oai, 2)}（{fmt(s_oai[3], 2)} 美元），仍是中立。現價要成立得收 {fmt(pl_need, 2)}。",
+          hbar_chart(ways0, "百萬美元／計費 MW·年", colors=["#9aa0a6", C[2], C[1], RCOL["放空"], C[1], C[0], "#191919", C[2], "#d0d0d0"], ml=290),
           f"模型採用的算法：公司 10-Q 的訂單餘額（RPO）638 十億美元，有 39% 在第 13–36 個月、33% 在第 37–60 個月認列。兩段合計四年，扣掉非 AI 雲端合約（估 {fmt(IN('rpo_na2') + IN('rpo_na'), 1)} 十億美元，假設）與既有機隊的營收，除以同四年新增的計費 MW。訂單是公司數字，MW 是推估，非 AI 扣除額沒有揭露：扣除加倍時目標價 {fmt(s_na2[3], 2)} 美元、{rating(U(s_na2[3]))}。較早那一段的訂單偏高，也可能是上線比模型快，不一定是價格高。媒體報導：OpenAI 五年約 3,000 億美元、4.5 GW，兩家公司都沒有證實；若 4.5 GW 含冷卻等設施用電，換算是 {fmt(p_oai_hi, 0)}（敏感度上限）。既有機隊 {fmt(p_old, 2)}＝公司揭露的 CPU 與 GPU 營收 65 億美元（FY27 第一季）× AI 占比 {pct(ai_shr, 0)}（假設）÷ 計費 MW，剛好接近 IREN 的 {fmt(p_iren, 2)}，但這是 Oracle 自己的營收。「現價成立所需」與「分界線」＝其他輸入不變，只動這個價格，整本重算反解（現價 {fmt(rev_px, 2)} 美元，求解日 {rev_date}）。口徑都是 IT 電力的 MW。",
           f"In 頁 K2 節 p_old、p_rpo2、p_rpo、p_oai、p_new；RevDCF!D{jr}:J{jr}；Sens。")
 cases = [("模型目標價（三情境加權）", tp), ("只看樂觀情境", tpS[0]), ("只看保守情境", tpS[2]),
-         ("只用較晚的一段訂單換算價格", s_one[2]), ("改用媒體報導的 OpenAI 合約價", s_oai[3]), ("新增產能合約價取上限 16.0", s_pl[3]), ("新增產能合約價取下限 11.9", s_pl[2]), ("訂單中非 AI 合約扣除加倍", s_na2[3]), ("不計客戶自備硬體", s_byo[2]), ("舊法：全部 MW 借 IREN 合約", s_old[2]), ("AI 設備折舊 7 年", s_life[3]), ("AI 設備折舊 5 年", s_life[2]),
+         ("只用較晚的一段訂單換算價格", s_one[2]), ("改用媒體報導的 OpenAI 合約價", s_oai[3]), ("新增產能合約價取上限 16.0", s_pl[3]), ("新增產能合約價取下限 11.9", s_pl[2]), ("訂單中非 AI 合約扣除加倍", s_na2[3]), ("不計客戶自備硬體", s_byo[2]), ("FY2028 要買的設備沒有一件先入帳", s_open[2]), ("舊法：FY2028 漏記先付的設備款", s_cx0[2]), ("舊法：全部 MW 借 IREN 合約", s_old[2]), ("AI 設備折舊 7 年", s_life[3]), ("AI 設備折舊 5 年", s_life[2]),
          ("已簽容量少 10%（訂單不變）", s_cap[2]), ("已簽容量多 10%（訂單不變）", s_cap[3]), ("建設延誤各加 6 個月", s_dl[3]), ("分部倍數 ×1.2", s_mult[3]), ("分部倍數 ×0.8", s_mult[2])]
 c_up = [calc("圖1b", f"{nm} 上檔", U(v), "目標價 ÷ 現價 − 1") for nm, v in cases]
 c_rate = [rating(u) for u in c_up]
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
-          f"<b>往下比往上容易。</b>放空的門檻是 {fmt(ds_tp, 2)} 美元，只比目標價低 {fmt(ds_gap, 2)}；敏感度表 {len(sens)} 個案例中，{len(ds_cases)} 個的不利一端會變放空，{'沒有一個' if not by_cases else f'{len(by_cases)} 個'}會升到買進（{fmt(by_tp, 2)} 以上）。會變放空的主要是合約價偏低、非 AI 合約扣得多、AI 占比高、已簽容量更多而訂單不變、設備折舊縮短。",
+          f"<b>往下比往上容易。</b>放空的門檻是 {fmt(ds_tp, 2)} 美元，只比目標價低 {fmt(ds_gap, 2)}；敏感度表 {sum('舊法' not in x[0] for x in sens)} 個案例（不計兩個舊法對照）中，{len(ds_cases)} 個的不利一端會變放空，{'沒有一個' if not by_cases else f'{len(by_cases)} 個'}會升到買進（{fmt(by_tp, 2)} 以上）。會變放空的主要是合約價偏低、非 AI 合約扣得多、AI 占比高、已簽容量更多而訂單不變、設備折舊縮短。",
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 2)}"), ml=260)
           + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 2), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等")
           + fold(table(["會變放空的案例", f"不利一端的目標價（{UN}）"], [[esc(nm_(a)), fmt(v, 2)] for a, v in sorted(ds_cases, key=lambda x: x[1])]), "展開會變放空的案例"),
           f"相對 {px_date} 收盤 {fmt(px, 2)} {UN}。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。每一列是模型一次改一項輸入後整本重算的三情境加權目標價；「只看某情境」是該情境單獨的目標價。長條顏色＝該讀法的評等。",
           "Val 情境目標價、Sens 主表 C、E 欄。")
 props = [["交付：已簽站點的 AI 容量能否如期上線、計費", f"基準情境 FY2029 OCI 營收 {fmt(oci29[1], 1)} 十億美元（其中 AI 算力 {fmt(ai29[1], 1)}），與公司路徑 {fmt(path29[0], 0)} 相當（{pct(ratio29, 0)}）", "公司路徑是公司說法（Interested-party）；合約排程能否交付，公開資料無法判定（第 7 章）"],
-         ["報酬：扣掉營運費用、機房租金與設備折舊後，AI 投入資本的報酬能否高於資金成本", f"可以，但差距不大：基準情境 FY2029 OCI AI 營業利益率 {pct(am29[1], 1)}、AI 增量投資報酬 {pct(roic29[1], 1)}，資金成本 {pct(wacc, 1)}", f"報酬取決於新增產能合約價（由公司訂單換算）；保守情境只有 {pct(roic29[2], 1)}。公司說 AI 合約毛利率 30–40%（公司說法，口徑不同）"],
-         ["資金：缺口能否在不失去投資級、不大量發新股下補上", f"基準情境可以：FY2027–FY2030 外部融資合計 {fmt(ext[1], 1)} 十億美元，{'高於' if ext[1] > cap + 0.05 else '在'}公司說的上限 {fmt(cap, 0)}{'' if ext[1] > cap + 0.05 else ' 以內'}；租賃調整後槓桿峰值 {fmt(levpk[1], 2)} 倍（上限 {fmt(lev_max, 1)}）", f"{fmt(ext[1], 1)} 含 2026 年 11 月已完成的股債增資 20（毛額）" + (f"；超出的 {fmt(over[1], 1)} 落在 {over_y}" if over[1] > 0.05 else "") + "。前提是只建已簽站點；公司若繼續擴張，缺口會更大"]]
+         ["報酬：扣掉營運費用、機房租金與設備折舊後，AI 投入資本的報酬能否高於資金成本", f"還差一點：基準情境 FY2029 OCI AI 營業利益率 {pct(am29[1], 1)}、AI 增量投資報酬 {pct(roic29[1], 1)}，資金成本 {pct(wacc, 1)}", f"報酬取決於新增產能合約價（由公司訂單換算）；保守情境只有 {pct(roic29[2], 1)}。公司說 AI 合約毛利率 30–40%（公司說法，口徑不同）"],
+         ["資金：缺口能否在不失去投資級、不大量發新股下補上", f"槓桿守得住：FY2027–FY2030 外部融資合計 {fmt(ext[1], 1)} 十億美元，{'高於' if ext[1] > cap + 0.05 else '在'}公司說的上限 {fmt(cap, 0)}{'' if ext[1] > cap + 0.05 else ' 以內'}；租賃調整後槓桿峰值 {fmt(levpk[1], 2)} 倍（上限 {fmt(lev_max, 1)}）", f"{fmt(ext[1], 1)} 含 2026 年 11 月已完成的股債增資 20（毛額）" + (f"；超出的 {fmt(over[1], 1)} 落在 {over_y}" if over[1] > 0.05 else "") + "。前提是只建已簽站點；公司若繼續擴張，缺口會更大"]]
 t1 = tcard("t1", "表 1", "模型的三個命題，現在各自的答案是什麼？",
-           f"<b>基準情境三題都過關，但報酬贏得不多</b>：AI 增量投資報酬 {pct(roic29[1], 1)}，資金成本 {pct(wacc, 1)}；容量若照保守情境打折，報酬只剩 {pct(roic29[2], 1)}。",
+           f"<b>基準情境交付過關；資金撐得住，但會超過公司說的融資上限；報酬沒過</b>：AI 增量投資報酬 {pct(roic29[1], 1)}，略低於資金成本 {pct(wacc, 1)}；容量若照保守情境打折，報酬只剩 {pct(roic29[2], 1)}。",
            table(["命題", "模型現在的答案（FY2029 指會計年度）", "依據與疑點"], props, num_from=9),
            "「公司路徑」「公司上限」「AI 合約毛利率」都是公司說法（有利害關係）；模型只拿來對照，不校準。", "Thesis 命題答案摘要；Recon；CF 外部融資列；Fund 槓桿峰值；Val WACC。")
 sec1 = sec("s1", "1　命題與核心問題", intro) + c0 + c1 + t1
@@ -268,10 +277,10 @@ sec6 = sec("s6", "6　驅動因子（含分部營收推導）") + c6 + c7
 
 # ───────── 7 專屬：報酬、租約、資金 ─────────
 c8 = card("c8", "圖 8", "AI 增量投資的報酬，和資金成本差多少？",
-          f"<b>基準情境 FY2028 是 {pct(roic["基準（B）"][1], 1)}，低於資金成本 {pct(wacc, 1)}，FY2029 起略高</b>（{pct(roic29[1], 1)}）；樂觀情境 {pct(roic29[0], 1)}；保守情境幾乎沒有報酬（{pct(roic29[2], 1)}），因為容量少了、租金照付。FY2027–FY2029 的 AI 資本支出合計 {fmt(cx29[1], 0)} {MU}（基準）。",
+          f"<b>基準情境 FY2028 是 {pct(roic["基準（B）"][1], 1)}，FY2029 最高也只有 {pct(roic29[1], 1)}，一直低於資金成本 {pct(wacc, 1)}</b>；樂觀情境 FY2029 是 {pct(roic29[0], 1)}；保守情境幾乎沒有報酬（{pct(roic29[2], 1)}），因為容量少了、租金照付。FY2027–FY2029 的 AI 資本支出合計 {fmt(cx29[1], 0)} {MU}（基準）。",
           line_chart(YL[1:], [{"name": n_, "y": [v * 100 for v in roic[s][1:]], "color": c_, "dash": s != "基準（B）", "label_pts": [1, 4]} for s, n_, c_ in zip(SC, ("樂觀", "基準", "保守"), (C[1], C[0], C[2]))], "%",
                      ref=(wacc * 100, f"資金成本 {pct(wacc, 1)}")),
-          f"AI 增量投資報酬＝OCI AI 稅後營業利益 ÷ 期初 AI 累計投入資本（毛額；機房以租賃取得、不計入）。FY2028 起報酬偏高的一部分來自客戶自備硬體：模型假設 FY2028 新增產能有 {pct(byo, 0)} 的設備由客戶出錢，投入資本因此較少。這是模型在所列價格與成本假設下的輸出，不是獨立證據。", "Thesis 三情境「AI 增量 ROIC」列；Val WACC。")
+          f"AI 增量投資報酬＝OCI AI 稅後營業利益 ÷ 期初 AI 累計投入資本（毛額；機房以租賃取得、不計入）。FY2028 起報酬偏高的一部分來自客戶自備硬體：模型假設 FY27 下半年與 FY2028 新增產能有 {pct(byo, 0)} 的設備由客戶出錢，投入資本因此較少。這是模型在所列價格與成本假設下的輸出，不是獨立證據。", "Thesis 三情境「AI 增量 ROIC」列；Val WACC。")
 rent_y = [rentB[i] for i in range(6)]
 c9 = card("c9", "圖 9", "機房租約：帳上有多少、還有多少沒起租？",
           f"FY27 Q2 末帳上租賃負債 {fmt(lease_on, 1)} {MU}，<b>另有 {fmt(lease_unc, 0)} {MU}未起租承諾</b>（FY27 Q3 到 FY2029 起租、期限 15–19 年，10-Q）；全部起租後每年租金約 {fmt(unc_ann, 1)}（本頁計算，以 {fmt(lease_term, 0)} 年直線）。"
@@ -279,14 +288,22 @@ c9 = card("c9", "圖 9", "機房租約：帳上有多少、還有多少沒起租
           bar_chart(YL, [{"name": "AI 機房租金（三情境相同）", "y": rent_y, "color": C[3]}], MU, line={"name": "租賃負債（期末）", "y": llB}),
           f"未起租承諾是 10-Q 揭露的未折現金額（公司未揭露可否撤銷）。承諾在 Q2 的淨減少 {fmt(lease_c2, 0)} 視為 Q2 已起租（淨額推論，模型的判斷）。租賃負債＝帳上＋已起租部分的現值；營業租賃的租金已在營業成本裡，負債只用於槓桿。", "Lease 頁；Thesis AI 機房租金列；In 頁 lease_term。")
 c10 = card("c10", "圖 10", "錢從哪裡來？會超過公司說的上限嗎？",
-          f"基準情境 {tr_y} 最缺錢：不再融資時現金谷底 {fmt(trough[1], 1)} {MU}，{f"低於最低現金 {fmt(min_cash, 0)}，要再借 {fmt(need_ext[1], 1)}" if need_ext[1] > 0.05 else f"仍高於最低現金 {fmt(min_cash, 0)}，不需要再籌資"}。這個算法只建已簽站點，FY2029 起幾乎不再擴張。<b>FY2027–FY2030 外部融資合計 {fmt(ext[1], 1)}（含 11 月已完成的 20），{"略高於" if ext[1] > cap + 0.05 else "沒有超過"}公司說的上限 {fmt(cap, 0)}</b>；FY2027–FY2031 自由現金流扣股利合計 {fmt(gate[1], 0)}，收支關卡通過；租賃調整後槓桿峰值 {fmt(levpk[1], 2)} 倍、保守情境 {fmt(levpk[2], 2)} 倍（投資級上限 {fmt(lev_max, 1)}）。",
+          f"基準情境 {tr_y} 最缺錢：不再融資時現金谷底 {fmt(trough[1], 1)} {MU}，{f"低於最低現金 {fmt(min_cash, 0)}，要再借 {fmt(need_ext[1], 1)}" if need_ext[1] > 0.05 else f"仍高於最低現金 {fmt(min_cash, 0)}，不需要再籌資"}。這個算法只建已簽站點，FY2029 起幾乎不再擴張。<b>FY2027–FY2030 外部融資合計 {fmt(ext[1], 1)}（含 11 月已完成的 20），{"高於" if ext[1] > cap + 0.05 else "沒有超過"}公司說的上限 {fmt(cap, 0)}</b>；FY2027–FY2031 自由現金流扣股利合計 {fmt(gate[1], 0)}，收支關卡通過；租賃調整後槓桿峰值 {fmt(levpk[1], 2)} 倍、保守情境 {fmt(levpk[2], 2)} 倍（投資級上限 {fmt(lev_max, 1)}）。",
           bar_chart(FYL, [{"name": "自由現金流（營運現金流 − 資本支出）", "y": fcfB, "color": C[0]}], MU, line={"name": "融資前累積現金（不再融資）", "y": cumB}),
           f"FY27 Q3–Q4 只計下半年（上半年營運現金流 {fmt(cfo_h1, 1)}、資本支出已是實績）。缺口依序由現金（保留最低 {fmt(min_cash, 0)}）、投資級債（槓桿上限內）、新股、高息債補；公司上限（投資人日 2026-10-28，FY2027–FY2030 新增融資不超過 20）是公司說法，不含既有債到期再融資，模型只拿來對照。",
           "Fund 情境 B；CF 外部融資與公司上限列；In 頁 min_cash、lev_max。")
-sec7 = sec("s7", "7　Oracle 專屬：報酬、租約、資金") + c8 + c9 + c10
+t7 = tcard("t10", "表 5", "FY2028 的設備款怎麼算？（基準情境）",
+           f"<b>FY2028 的 AI 資本支出是 {fmt(L_[6], 1)} {MU}，舊版只有 {fmt(lg_old, 1)}。</b>舊版假設 FY2028 設備有 35% 在 FY2027 先付清，卻沒有檢查 FY2027 的預算裝不裝得下。現在改成把該買的設備全部列出，再扣掉已經買的。",
+           table(["項目", MU, "依據"], [
+               ["FY27 下半年新增產能的設備", fmt(L_[0], 1), "新增 MW × Tokenomics 每 MW 設備成本"], ["＋ FY2028 新增產能的設備", fmt(L_[1], 1), "同上"],
+               ["− 客戶自備硬體", fmt(-L_[2], 1), f"上兩列的 {pct(byo, 0)}（公司說共 450 億美元；落在哪一年是假設）"], ["＋ FY2029 設備先付的部分", fmt(L_[3], 1), "35%，假設"],
+               ["− FY27 Q2 末已入帳、還沒連網的設備", fmt(-L_[4], 1), "財報的設備原值與在建工程，扣掉已連網機隊的成本；推估"], ["− FY27 下半年 AI 資本支出", fmt(-L_[5], 1), "公司全年指引中點扣上半年實績與非 AI"],
+               ["<b>＝ FY2028 AI 資本支出</b>", f"<b>{fmt(L_[6], 1)}</b>", f"舊法 {fmt(lg_old, 1)}"]], num_from=1),
+           f"最弱的一列是「已入帳、還沒連網的設備」，公司沒有揭露：完全沒有時目標價 {fmt(s_open[2], 2)} 美元，取高值 {fmt(s_open[3], 2)}，都仍是{rating(U(s_open[2]))}。保守情境 FY2028 反而由 {fmt(lgC_old, 1)} 降為 {fmt(lgC, 1)}，因為容量少、FY2027 的預算照花，先買的設備留到之後用。供應商融資沒有從資本支出扣除：設備與欠款都是真的，只是晚付；公司若不把它列入資本支出，日後報的數字會比本表低。每 MW 設備成本若改用公司投資人日的每 GW 370 億美元，目標價 {fmt(s_u37[3], 2)}。", f"Thesis!D{LG + 2}:D{LG + 9}；In 頁 K3 節。")
+sec7 = sec("s7", "7　Oracle 專屬：報酬、租約、資金") + t7 + c8 + c9 + c10
 
 # ───────── 8 對帳 ─────────
-t8 = tcard("t8", "表 5", "模型和公司說法、市場共識對得起來嗎？",
+t8 = tcard("t8", "表 6", "模型和公司說法、市場共識對得起來嗎？",
            f"<b>營收與公司、共識相近；自由現金流不能直接比。</b>FY2029 合併營收 {fmt(cr29[1], 1)} 對共識 {fmt(cr29[0], 1)}（{spct(cr29[2], 0)}），OCI 是公司路徑的 {pct(ratio29, 0)}。FY2029 自由現金流 {fmt(f29[1], 1)} 是「停止擴張」之後的現金流；公司目標 {fmt(f29[0], 0)} 以上，是同時還在擴產、要把 FY2030 營收做到 {fmt(t30[0], 0)} 的數字，模型只有 {fmt(t30[1], 1)}（{spct(t30[2], 0)}）。",
            table(["對照項目", "本模型（基準）", "對照值", "差距", "對照來源"], [
                [f"FY2027 合併營收（{MU}）", fmt(g27[1], 1), fmt(g27[0], 0), spct(g27[2], 1), "公司指引下限（Q2 重申）"],
@@ -308,7 +325,7 @@ nchk, bad = k.checks()
 bad_txt = "全部為 0" if not bad else f"{len(bad)} 格不為 0：" + "；".join(f"{sh}!{c}＝{fmt(v, 3)}" for sh, c, a, v in bad[:3])
 sens_chk = N("表7", "Sens 快照檢查", "Sens", f"C{SE}")
 rev_chk = N("表7", "RevDCF 快照檢查", "RevDCF", f"D{r('RevDCF', '快照檢查')}")
-t9 = tcard("t9", "表 6", "模型自己的核對列都通過嗎？這份資料多新？",
+t9 = tcard("t9", "表 7", "模型自己的核對列都通過嗎？這份資料多新？",
            f"模型版本 {ver}；{fmt(nchk, 0)} 格核對值{bad_txt}；敏感度與反向 DCF 快照與現行目標價的差 {fmt(abs(sens_chk) + abs(rev_chk), 2)}。" + (f"股價是 {px_date} 收盤，與價格檔最新一筆相同。" if SAMEPX else f"<b>股價不同步：</b>價格檔最新 {px2_date} {fmt(px2, 2)} {UN}。"),
            table(["項目", "狀態"], [["模型版本", ver], ["核對格", f"{fmt(nchk, 0)} 格；{bad_txt}"], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}"], ["評價日", "2026-11-30（FY27 Q2 資產負債表）"],
                                    ["市場共識目標價", f"{cons_date}（Q2 財報後）"], ["共識每股盈餘、營收", f"{eps_cons_date}（Q2 財報前）"]]),
@@ -320,7 +337,7 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>每季可觀察</b>：OCI 營收與 AI 利用率、新簽長約的每 MW 價格、未起租租約的起租進度、資本支出與新融資規模、RPO 的變化。"])
 pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；這次沒有動）", [
     f"<b>新增產能合約價還是推估。</b>訂單金額與認列時程是公司數字，MW 不是；公司若揭露 AI 合約的價格、或每年的在役 MW，應直接改用。預設：維持 {fmt(p_new, 2)}，各種讀法並列（圖 1）。",
-    f"<b>客戶自備硬體的會計處理沒有揭露。</b>公司說有 450 億美元的硬體由客戶自備；模型假設落在 FY2028 新增產能的 {pct(byo, 0)}。完全不計時目標價 {fmt(s_byo[2], 2)} 美元。硬體到期後，模型仍假設由 Oracle 出錢汰換（偏保守）。",
+    f"<b>客戶自備硬體的會計處理沒有揭露。</b>公司說有 450 億美元的硬體由客戶自備；模型假設是 FY27 下半年與 FY2028 新增產能的 {pct(byo, 0)}。完全不計時目標價 {fmt(s_byo[2], 2)} 美元。硬體到期後，模型仍假設由 Oracle 出錢汰換（偏保守）。",
     f"<b>CPU 與 GPU 營收中 AI 的占比（{pct(ai_shr, 0)}）沒有揭露。</b>改 78% 時目標價 {fmt(s_ai[2], 2)} 美元（{rating(U(s_ai[2]))}），改 95% 時 {fmt(s_ai[3], 2)} 美元（{rating(U(s_ai[3]))}）。預設：維持。",
     f"<b>第二季交付 MW 沒有揭露。</b>模型比照第一季的 850 MW；改用公司說法能保證的下限 350，目標價 {fmt(s_q2[2], 2)} 美元，仍是{rating(U(s_q2[2]))}。",
     f"<b>Q2 已起租的租約。</b>模型把未起租承諾在 Q2 的淨減少 {fmt(lease_c2, 0)} {MU}視為 Q2 起租（下限）；若 Q2 另有新簽，實際起租更多、租金更高。",
@@ -336,11 +353,12 @@ sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend + limits
 banner = (f"<p><b>在門檻上：中立和放空都站得住，不宜單獨作為方向依據。</b>目標價 <b>{fmt(tp, 2)} {UN}（{spct(up)}）</b>，對 {px_date} 收盤 {fmt(px, 2)}，依規則是{rate}；低於 {fmt(ds_tp, 2)} 就是放空。關鍵是新增 AI 算力一年收多少錢，公司沒有揭露，只能從訂單推估。</p>")
 assert textlen(banner) <= 200, textlen(banner)
 obs = [f"<b>中立，但偏空、把握低。</b>目標價 {fmt(tp, 2)} {UN}，比現價低 {pct(-up, 1)}；再少 {fmt(ds_gap, 2)} 美元就是放空。",
-       f"<b>評等看一個數字：新增產能每 MW 一年收多少錢。</b>公司兩段訂單合看是 {fmt(pl_base, 2)} 百萬美元；低於 {fmt(pl_nt, 2)} 就是放空。只看較晚一段訂單（{fmt(p_one, 2)}）或媒體報導的 OpenAI 合約（{fmt(p_oai, 2)}），仍是中立；新舊容量算同一個價格（{fmt(p_new_lo, 2)}），或非 AI 合約多扣一倍，就是放空。",
-       f"<b>AI 算力賺得回資金成本，但不多。</b>基準 FY2029 OCI AI 營收 {fmt(ai29[1] * 10, 0)} 億美元、營業利益率 {pct(am29[1], 1)}，AI 增量投資報酬 {pct(roic29[1], 1)}，資金成本 {pct(wacc, 1)}。另有 {fmt(lease_unc * 10, 0)} 億美元未起租承諾，容量縮了租金照付：保守情境的報酬只有 {pct(roic29[2], 1)}。",
+       f"<b>評等看一個數字：新增產能每 MW 一年收多少錢。</b>公司兩段訂單合看是 {fmt(pl_base, 2)} 百萬美元；低於 {fmt(pl_nt, 2)} 就是放空。媒體報導的 OpenAI 合約（{fmt(p_oai, 2)}）仍是中立；只看較晚一段訂單（{fmt(p_one, 2)}）、新舊容量算同一個價格（{fmt(p_new_lo, 2)}），或非 AI 合約多扣一倍，就是放空。",
+       f"<b>AI 算力的報酬略低於資金成本。</b>基準 FY2029 OCI AI 營收 {fmt(ai29[1] * 10, 0)} 億美元、營業利益率 {pct(am29[1], 1)}，AI 增量投資報酬 {pct(roic29[1], 1)}，資金成本 {pct(wacc, 1)}。這次補上漏記的設備款，FY2028 資本支出由 {fmt(cx28_old * 10, 0)} 億增為 {fmt(cx28 * 10, 0)} 億美元。另有 {fmt(lease_unc * 10, 0)} 億美元未起租承諾，容量縮了租金照付：保守情境的報酬只有 {pct(roic29[2], 1)}。",
        f"<b>兩種估值方法差很多。</b>只看現金流折現 {fmt(tp_dcf, 1)} 美元是{rating(U(tp_dcf))}，只看分部加總 {fmt(tp_cmp, 1)} 美元是{rating(U(tp_cmp))}。",
        "<b>最需要觀察：</b>季報的 OCI 營收與 AI 利用率；公司是否揭露 AI 合約價格或在役 MW；未起租租約的起租進度與 FY2028 的融資規模。"]
-assert roic["基準（B）"][1] < wacc < min(roic["基準（B）"][2:]) and ociB[2] > path29[0]
+assert ext[1] > cap and levpk[1] < lev_max   # 表 1 結論句照「超過上限、槓桿守得住」寫
+assert max(roic["基準（B）"][1:]) == roic29[1] < wacc and ociB[2] > path29[0]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
 tiles = [("現價", fmt(px, 2), UN, f"{px_date} 收盤"), ("加權目標價", fmt(tp, 2), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 2), UN, f"資金成本 {pct(wacc, 1)}"),
          ("分部加總", fmt(tp_cmp, 2), UN, "OCI AI 以模組現金流折現"), ("AI 增量投資報酬", pct(roic29[1], 1), "", "基準 FY2029"), ("變成放空的目標價", fmt(ds_tp, 2), UN, f"只差 {fmt(ds_gap, 2)}")]
