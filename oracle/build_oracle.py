@@ -1,4 +1,4 @@
-# Oracle（ORCL）個股模型 v0.6.2（v0.6.2＝Q2 10-Q 租賃、租金、利息收入補入；v0.6.1＝Q2 10-Q 其他欄位與現價 12-18；v0.6.0＝FY27 Q2 財報滾入：評價錨點 FY27Q1 → FY27Q2〔評價日 2026-11-30〕，Thesis／CF 的 FY2027 拆成上半年實績＋下半年模型，2026-11 增資改由 11-30 資產負債表計入〔不再 pro forma〕；工作單 oracle/docs/workorders/20261215_oracle_v0.6.0_FY27Q2滾入.md）。以下為 v0.4.7 時的說明（v0.4.7＝Oracle v0.4.6 驗收報告採用項（Andy 2026-11-09 確認採用規劃書，J1–J4 預設）：kd／r_new 改用 2026-11 新債定價、非 AI 營運資金、λ 與經濟汰換壓力 Sens、評等邊界統一、tp_date 公式化；v0.4.5＝v0.4.1＝v0.4＋In 頁情境驅動對照；v0.4.2＝Sens 敏感度覆蓋（原則第 9 節）；v0.4.3＝Tokenomics 快照 v21.9；三者基準數值不變；v0.4.4＝2026-11-02 股債增資納入（In 頁 I2 節）；命題＋營收分部架構；docs/plan/個股模型原則_命題加營收分部.md）
+# Oracle（ORCL）個股模型 v0.7.1（v0.7.1＝FY2028 AI 資本支出改用設備總帳；v0.6.2＝Q2 10-Q 租賃、租金、利息收入補入；v0.6.1＝Q2 10-Q 其他欄位與現價 12-18；v0.6.0＝FY27 Q2 財報滾入：評價錨點 FY27Q1 → FY27Q2〔評價日 2026-11-30〕，Thesis／CF 的 FY2027 拆成上半年實績＋下半年模型，2026-11 增資改由 11-30 資產負債表計入〔不再 pro forma〕；工作單 oracle/docs/workorders/20261215_oracle_v0.6.0_FY27Q2滾入.md）。以下為 v0.4.7 時的說明（v0.4.7＝Oracle v0.4.6 驗收報告採用項（Andy 2026-11-09 確認採用規劃書，J1–J4 預設）：kd／r_new 改用 2026-11 新債定價、非 AI 營運資金、λ 與經濟汰換壓力 Sens、評等邊界統一、tp_date 公式化；v0.4.5＝v0.4.1＝v0.4＋In 頁情境驅動對照；v0.4.2＝Sens 敏感度覆蓋（原則第 9 節）；v0.4.3＝Tokenomics 快照 v21.9；三者基準數值不變；v0.4.4＝2026-11-02 股債增資納入（In 頁 I2 節）；命題＋營收分部架構；docs/plan/個股模型原則_命題加營收分部.md）
 # 用法：python3 oracle/build_oracle.py raw.xlsx ；再以 LibreOffice headless 重算：
 #   soffice --headless --calc --convert-to xlsx --outdir oracle/dist raw.xlsx
 # 會計年度 FY(t)＝t−1 年 6 月～t 年 5 月（FY2027＝2026-06～2027-05）。金額：十億美元（US$B），MW 為 IT 口徑（MW-IT）。
@@ -115,7 +115,7 @@ inp("k_long", "舊法：長約定價倍數（＝IREN 長約價 ÷ GB300 持有�
 inp("k_spot", "現貨定價倍數 k_現貨", "x", None, "=p_spot/gh_h100", None, "Derived", "H100 現貨指數 ÷ H100 每 GPU 小時持有成本", "—")
 inp("k_mix", "舊法：定價倍數 k（隨需占比加權；只供 p_src＝0）", "x", None, "=od_share*k_spot+(1-od_share)*k_long", None, "Derived", "k＝隨需占比 × k_現貨 ＋（1 − 隨需占比）× k_長約", "每 MW 年收入＝在役世代加權 IF_HoldEcon × k；不以 Oracle 營收、RPO、指引反推")
 inp("k_adj", "新增產能每 MW 年收入的調整係數（敏感度用；基準 1）", "x", 0.9, 1.0, 1.2, "Assumed", "敏感度 ×0.9／×1.2；只乘評價日之後的收入，不乘已實現的上半年", "—")
-inp("lam", "成長型資本支出提前比例 λ（次期新增產能的設備在本期付款）", "%", 0.20, 0.35, 0.50, "Assumed", "沿用 v0.3.1 defaults.lambda；外部依據：未找到", "Sens 20%／50%（v0.4.7）；可證偽指標：10-Q 在建工程（CIP）÷ 次年新增產能的資本支出")
+inp("lam", "成長型資本支出提前比例 λ（次期新增產能的設備在本期付款）", "%", 0.20, 0.35, 0.50, "Assumed", "沿用 v0.3.1 defaults.lambda；外部依據：未找到", "v0.7.1 起不影響 FY2028 自己的新增設備，只影響 FY2029 起；Sens 20%／50%（v0.4.7）；可證偽指標：10-Q 在建工程（CIP）÷ 次年新增產能的資本支出")
 
 sec("E. 命題：租賃（v0.6.2：Q2 10-Q 未起租 263B、FY27Q3 起租；Q2 已起租部分另列）")
 inp("lease_unc", "未起租租賃承諾（未折現；FY27Q2 末）", "US$B", None, 263.0, None, "Interested-party", Q10B + " 附註 Leases（" + FACTS2 + " lease.uncommenced.fy27q2）", "FY27Q3 至 FY2029 起租、期限 15–19 年（Q1 10-Q 為 288、FY27Q2 起租）")
@@ -278,7 +278,7 @@ inp("rpo", "剩餘履約義務 RPO（FY27Q2 末）", "US$B", None, 638, None, "I
 inp("rpo_q1", "RPO（FY27Q1 末，對照）", "US$B", None, 664, None, "Interested-party", Q10 + "：12 個月內 13%、13–36 個月 37%、37–60 個月 34%、其後 16%", "只供 Recon RPO 橋")
 inp("rpo_new", "本季新簽 AI 雲端基礎設施合約（Q2 FY27）", "US$B", None, 42, None, "Interested-party", "Reuters 2026-12-14（AOL 轉載）；" + PR_Q2, "Google、Meta 等；只供 Recon RPO 橋")
 inp("fd_pp", "公司預計遞延的前期現金支出：客戶預付", "US$B", None, 40, None, "Interested-party", PR_Q2 + "（fund.deferred）", "合計約 110＝客戶預付 40＋客戶自備硬體 45＋供應商融資 25；只作 Recon 驗證列（判斷題 J4），不改基準瀑布")
-inp("fd_hw", "公司預計遞延的前期現金支出：客戶自備硬體", "US$B", None, 45, None, "Interested-party", PR_Q2 + "（fund.deferred）", "客戶自備硬體＝Oracle 不必出資的設備；v0.7.0 起依 byo_r 從 FY2028 新增產能的設備支出扣除")
+inp("fd_hw", "公司預計遞延的前期現金支出：客戶自備硬體", "US$B", None, 45, None, "Interested-party", PR_Q2 + "（fund.deferred）", "客戶自備硬體＝Oracle 不必出資的設備；v0.7.1 起依 byo_r 從 FY27 下半年與 FY2028 新增產能的設備支出扣除")
 inp("fd_vf", "公司預計遞延的前期現金支出：供應商融資", "US$B", None, 25, None, "Interested-party", PR_Q2 + "（fund.deferred）", "類負債：只列 Debt 頁備忘，不進淨借款與瀑布")
 inp("oai_annual", "Oracle–OpenAI 合約年額（約 $300bn ÷ 5 年）", "US$B／年", None, 60, None, "Interested-party", "WSJ 轉述（The Register 2025-09-11），未經當事方證實", "只作對照")
 IDAY = "Oracle 投資人日新聞稿（2026-10-28，investor.oracle.com；二手轉載 StockTitan 同文）"
@@ -300,8 +300,14 @@ inp("p_oai", "來源二：媒體報導的 OpenAI 合約每 MW 年收入", "US$M�
 inp("p_oai_hi", "來源二若 4.5 GW 為設施口徑（÷ PUE 1.2）", "US$M／MW·年", None, "=p_oai*1.2", None, "Derived", "同上 × 1.2", "當作高值")
 inp("rpo_na2", "RPO 13–36 個月桶中非 AI 雲端合約的金額（兩年合計）", "US$B", "=67.9*0.4", "=67.9*0.4*1.25", "=67.9*0.4*1.5", "Assumed", "AI 大約之前的 RPO 為 67.9（2023-05-31 10-K，SEC XBRL），假設四成落在 13–36 個月，再加計三年來的成長（低 1.0 倍、基準 1.25 倍、高 1.5 倍）", "公司沒有揭露 RPO 的 AI 占比；扣得越多，新增產能價越低")
 inp("p_rpo2", "來源一（兩桶合看，採用）：公司 RPO 第 13–60 個月推得的新增產能每計費 MW 年收入", "US$M／MW·年", None, "=(rpo*(rpo_1336+rpo_3760)-rpo_na2-rpo_na-my_old*u_bill*p_old/1000)/(my_new*u_bill)*1000", None, "Derived", "（四年 RPO − 非 AI − 既有機隊營收）÷ 同四年（2027-12～2031-11）情境 B 新增產能的計費 MW·年（Thesis 頁尾）", "用四年 72% 的 RPO，不只用一桶。弱點：第一桶偏高也可能是上線比模型快，而不是價格較高；所以單桶結果 p_rpo 並列")
-inp("byo_r", "FY2028 新增產能的設備由客戶自備的比例", "%", 0, "=fd_hw*0.5/(fd_pp+fd_hw+fd_vf)", 0.41, "Assumed", "Q2 FY27 新聞稿與法說：FY27–FY28 部署 7 GW，前期資金約減半，其中預付 40、客戶自備硬體 45、供應商融資 25 → 自備占全部需求 45 × 50% ÷ 110＝20%", "只減 FY2028：FY2027 用公司資本支出指引，已不含客戶自己買的設備。自備合約的收入較低（法說中分析師稱約少三成），已含在 RPO 平均價裡。低＝不計；高＝45 全部發生在模型的 FY27 下半年與 FY2028")
+inp("byo_r", "FY27 下半年與 FY2028 新增產能的設備由客戶自備的比例", "%", 0, "=fd_hw*0.5/(fd_pp+fd_hw+fd_vf)", 0.41, "Assumed", "Q2 FY27 新聞稿與法說：FY27–FY28 部署 7 GW，前期資金約減半，其中預付 40、客戶自備硬體 45、供應商融資 25 → 自備占全部需求 45 × 50% ÷ 110＝20%", "v0.7.1：改套在 FY27 下半年與 FY2028 的全部新增產能（設備總帳；舊版只減 FY2028 的 65%）。自備合約的收入較低（法說中分析師稱約少三成），已含在 RPO 平均價裡。低＝不計；高＝45 全部發生在模型的 FY27 下半年與 FY2028")
 inp("p_new", "採用：新增產能每計費 MW 年收入（FY27 Q1 末以後連網的 MW 與汰換後的設備）", "US$M／MW·年", "=p_rpo_lo", "=p_rpo2", "=p_oai_hi", "Derived", "基準＝來源一兩桶合看（公司自己的 RPO）；低＝來源一的保守讀法；高＝來源二的設施口徑讀法", "與媒體報導的 OpenAI 合約換算值接近。全期持平，不因換成 VR200 而調高；合約五年後能否維持這個價格沒有證據")
+
+sec("K3. 設備總帳：FY2028 資本支出怎麼算（v0.7.1；放在最後一節，既有列號不動）")
+inp("cx_src", "FY2028 AI 資本支出算法（1＝設備總帳；0＝v0.7.0 舊法）", "—", 0, 1, None, "Assumed", "判斷：舊法假設 FY2028 新增設備的 35% 已在 FY2027 付掉，但 FY2027 直接用公司指引，沒有核對指引裝不裝得下", "0 可重現 v0.7.0")
+inp("eq_q2", "電腦、網路與機器設備原值（FY27Q2 末）", "US$B", None, 101.461, None, "Interested-party", "Oracle FY27 Q2 10-Q（2026-12-15；SEC 0001193125-26-497485）附註 3 Property, Plant and Equipment：Computer, network, machinery and equipment 101,461 百萬美元（2026-11-30；2026-05-31 為 59,634）", "期末數；不含建物與租賃改良 30.363")
+inp("eq_fy24", "電腦、網路與機器設備原值（FY2024 末；當作非 AI 設備）", "US$B", None, 20.989, None, "Verified", "Oracle FY2024 10-K 附註 Property, Plant and Equipment：20,989 百萬美元（2024-05-31；https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/R50.htm）", "假設 AI 規模化前的設備量之後不變；與非 AI 折舊沿用 FY2024 水準的做法一致")
+inp("pre_open", "FY27Q2 末已入帳、還沒連網的 AI 設備", "US$B", 0, "=MAX(0,eq_q2-eq_fy24+cip_q2-(mw_q1*(om_h100*cx_h100+om_gb200*cx_gb200+om_gb300*cx_gb300)+(mw_q2-mw_q1)*(nm27_gb300*cx_gb300+(1-nm27_gb300)*cx_vr200))/1000)", "=cip_q2", "Derived", "AI 設備原值（101.461 − 20.989）＋在建工程 48.796 − 已連網 MW 的設備成本（世代占比 × IF_CapexIT）", "低＝0；高＝在建工程全部是還沒連網的設備。這是新算法最弱的一項：10-K 說在建工程主要是待部署的伺服器、網路設備與租賃改良，但沒有拆金額或對應的 MW。折舊換算的在役原值 81.3 可互核（差 0.8）。帳上含未付款（FY27Q2 末 6.8），假設金額持平")
 
 base_vals = {}
 IR_O = {}
@@ -672,6 +678,34 @@ TH.cell(rr_ + 3, 1, "新增產能"); TH.cell(rr_ + 3, 2, "MW·年"); TH.cell(rr_
 TH.cell(rr_ + 3, 11, "FY2028 下半年平均＝全年平均＋全年新增 ÷ 4；FY2032 上半年平均≈FY2031 與 FY2032 全年平均的中點")
 for _k in (2, 3): TH.cell(rr_ + _k, 3).number_format = "#,##0"
 dn("my_old", f"Thesis!$C${rr_ + 2}"); dn("my_new", f"Thesis!$C${rr_ + 3}")
+# v0.7.1：設備總帳（FY27 下半年＋FY2028）。FY2027 用公司指引為錨，所以 FY2028 要補足「總需求 − 已入帳 − FY27 下半年會付」的差額，不能直接假設 35% 已先付
+LG0 = rr_ + 5
+TH.cell(LG0, 1, "設備總帳：FY2028 AI 資本支出（v0.7.1；US$B）＝新增設備總額 − 客戶自備 ＋ FY2029 設備先付 − 已入帳未連網 − FY27 下半年資本支出").font = BOLD
+hdr(TH, LG0 + 1, ["項目", "單位", "情境 A", "情境 B", "情境 C", "說明"])
+LG = {k: LG0 + 2 + i for i, k in enumerate(("h2", "f28", "byo", "nxt", "pre", "cxh2", "raw", "old", "dif", "prev"))}
+_c27 = "(nm27_gb300*cx_gb300+(1-nm27_gb300)*cx_vr200)"
+for k, lab, note in (("h2", "FY27 下半年新增產能的設備", "新增 MW × IF_CapexIT"),
+                     ("f28", "FY2028 新增產能的設備", "新增 MW × IF_CapexIT"),
+                     ("byo", "減：客戶自備硬體", "byo_r × 上兩列；不經過 Oracle 的資本支出"),
+                     ("nxt", "加：FY2029 新增設備在 FY2028 先付（λ）", "lam × FY2029 新增"),
+                     ("pre", "減：FY27Q2 末已入帳、未連網的設備", "In 頁 pre_open"),
+                     ("cxh2", "減：FY27 下半年 AI 資本支出", "公司全年指引中點 − 上半年實績 − 非 AI"),
+                     ("raw", "FY2028 AI 資本支出（總帳；負值結轉到 FY2029）", "供應商融資不扣：設備和債務都是真的，只是晚付。上半年 4.0 的短期融資已含在公司資本支出內；其餘約 25（含未動用的 15.7 貸款）動用後怎麼入帳，公司沒有說明，所以公司日後報的數字可能比本列低"),
+                     ("old", "對照：v0.7.0 舊法", "新增 × (1 − λ) × (1 − byo_r) ＋ λ × 次年"),
+                     ("dif", "差額（新 − 舊）", ""),
+                     ("prev", "舊法隱含：FY2027 要先付的 FY2028 設備（λ）", "舊法從 FY2028 扣掉、但 FY2027 沒有核對的金額")):
+    TH.cell(LG[k], 1, lab); TH.cell(LG[k], 2, "US$B"); TH.cell(LG[k], 6, note)
+for j, s in enumerate(SC):
+    c = "CDE"[j]; R = TR[s]; aR = R["add"]; cg = R["cxg"]
+    f_old, g_old = TH[f"F{cg}"].value[1:], TH[f"G{cg}"].value[1:]
+    for k, f_ in (("h2", f"=D{aR}*{_c27}/1000"), ("f28", f"=F{aR}*{cxn['F']}/1000"), ("byo", f"=-byo_r*({c}{LG['h2']}+{c}{LG['f28']})"),
+                  ("nxt", f"=G{aR}*lam*{cxn['G']}/1000"), ("pre", "=-pre_open"), ("cxh2", f"=-D{cg}"),
+                  ("raw", f"=SUM({c}{LG['h2']}:{c}{LG['cxh2']})"), ("old", "=" + f_old), ("dif", f"=F{cg}-{c}{LG['old']}"), ("prev", f"=F{aR}*lam*{cxn['F']}/1000")):
+        TH[f"{c}{LG[k]}"] = f_; TH[f"{c}{LG[k]}"].number_format = "#,##0.0"
+    TH[f"F{cg}"] = f"=IF(cx_src=1,MAX(0,{c}{LG['raw']}),{c}{LG['old']})"
+    TH[f"G{cg}"] = f"=IF(cx_src=1,MAX(0,{g_old}+MIN(0,{c}{LG['raw']})),{g_old})"
+    TH.cell(cg, 1).value = "AI 成長型資本支出（H1＝實績 − 非 AI；FY27＝指引中點 − 非 AI；FY2028＝頁尾設備總帳；其後＝新增 MW × IF_CapexIT，λ 提前付款）"
+    TH.cell(cg, 11).value = "FY2027：In 頁 capex_g27（三情境相同）；FY2028：頁尾設備總帳（v0.7.1），已扣客戶自備硬體"
 TH.column_dimensions["A"].width = 66; TH.column_dimensions["B"].width = 14
 for c in "CDEFGHIJ": TH.column_dimensions[c].width = 12
 TH.column_dimensions["K"].width = 70
@@ -1359,7 +1393,7 @@ lines += [
 # v0.5.2：README 第 1 列版本文字（只改版號與日期；其餘文字不動）
 _t0 = lines[0][0]
 assert "個股模型 v0.5.1（命題＋營收分部架構＋收支模組；" in _t0 and _t0.endswith("　2026-11-10"), _t0[-40:]
-lines[0] = (_t0.replace("個股模型 v0.5.1（命題＋營收分部架構＋收支模組；", "個股模型 v0.7.0（命題＋營收分部架構＋收支模組；v0.7.0 每 MW 年收入改用 Oracle 自己的營收與 RPO〔第 13–60 個月兩桶合看；不再借 IREN–Microsoft 合約〕、客戶自備硬體從 FY2028 資本支出扣除、軟體同業未來 12 個月權重隨現價日移動、公司 MW 改視為 IT 口徑、非 AI 資本支出率與現貨占比改用公司自己的數據、現價 2026-12-23 收盤；v0.6.2 Q2 10-Q 租賃、租金與利息收入補入〔未起租 263、FY27Q3 起租；在帳租賃 53.0〕；v0.6.1 Q2 10-Q 補入、現價 2026-12-18 收盤；v0.6.0 FY27 Q2 財報滾入〔結構改版：評價錨點 FY27Q1 → FY27Q2、評價日 2026-11-30；2026-11 增資改由 Q2 資產負債表計入；現價 2026-12-14 收盤〕；v0.5.6 Gemini G-A01 第 19 批〔會改值〕：權益橋加非上市投資 2.4、扣非控制權益 0.424，稀釋股數另一算法並列待 Andy 決定；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；", 1)[:-len("2026-11-10")] + "2026-12-25", lines[0][1])
+lines[0] = (_t0.replace("個股模型 v0.5.1（命題＋營收分部架構＋收支模組；", "個股模型 v0.7.1（命題＋營收分部架構＋收支模組；v0.7.1 FY2028 AI 資本支出改用設備總帳〔舊法把 FY2028 設備的 35% 當作 FY2027 已付，沒有核對公司指引〕；v0.7.0 每 MW 年收入改用 Oracle 自己的營收與 RPO〔第 13–60 個月兩桶合看；不再借 IREN–Microsoft 合約〕、客戶自備硬體從 FY2028 資本支出扣除、軟體同業未來 12 個月權重隨現價日移動、公司 MW 改視為 IT 口徑、非 AI 資本支出率與現貨占比改用公司自己的數據、現價 2026-12-23 收盤；v0.6.2 Q2 10-Q 租賃、租金與利息收入補入〔未起租 263、FY27Q3 起租；在帳租賃 53.0〕；v0.6.1 Q2 10-Q 補入、現價 2026-12-18 收盤；v0.6.0 FY27 Q2 財報滾入〔結構改版：評價錨點 FY27Q1 → FY27Q2、評價日 2026-11-30；2026-11 增資改由 Q2 資產負債表計入；現價 2026-12-14 收盤〕；v0.5.6 Gemini G-A01 第 19 批〔會改值〕：權益橋加非上市投資 2.4、扣非控制權益 0.424，稀釋股數另一算法並列待 Andy 決定；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；", 1)[:-len("2026-11-10")] + "2026-12-25", lines[0][1])
 for i, (t, b) in enumerate(lines, 1):
     RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
