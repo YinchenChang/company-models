@@ -122,7 +122,7 @@
 | `tools/model_governance/check_zero_rows.py` | 通過（結束碼 0） | 掃描 1 檔；有問題 0 檔；項目 0（新增 0、已知 0）；基準清單可刪 0 |
 | `tools/model_governance/check_cached_values.py` | 通過（結束碼 0） | [通過] physical_ai/ouster/dist/20261224_Ouster個股模型_v0.2.xlsx：公式格 1343，全部有快取值（其中刻意回傳空字串 0） 掃描 1 檔；公式格 1343；無快取值的檔 0；刻意回傳空字串的格 0 |
 | `tools/segment_check/check_segments.py` | 通過（結束碼 0） | [符合] physical_ai/ouster - 2 個官方分部、2 條子列、2 個核對列皆通過（20261224_Ouster個股模型_v0.2.xlsx） |
-| `tools/company_html/check_company_html.py` | 未通過（結束碼 1） | .6215987266986 - ouster：Val!B11 顯示「14.96」與 xlsx 15.6215987266986 的差超過顯示精度 - ouster：Val!B11 顯示「14.96」≠ 格式化結果「15.62」 - ouster：In!E64 data-v 28.790001 ≠ xlsx 28.91 |
+| `tools/company_html/check_company_html.py` | 未通過（結束碼 1） | er：重新產生的 HTML 與已提交的 20261224_Ouster個股模型_v0.2.html 不同（請重建並提交） - ouster：meta sha「172926d72dfa」≠ 預期「fbb1daf6cbe9」 - ouster：meta sha「172926d72dfa」≠ 預期「fbb1daf6cbe9」 |
 | `tools/company_html/check_layout_v13.py --xlsx` | 通過（結束碼 0） | ok physical_ai/ouster/dist/20261224_Ouster個股模型_v0.2.html（章節 ['thesis', 'valuation', 'sens', 'revdcf', 'pl', 'drivers', 'recon', 'status']；個別模組 []） |
 
 ## 限制、未取得資料與待查
