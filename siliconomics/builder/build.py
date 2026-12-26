@@ -239,6 +239,7 @@ def main():
 
     # ---------------- Units：平台別顆數（2026–2029；2029＝2028 ×（1＋平台別成長率）） ----------------
     UN = None; UROW = {}
+    SROW = lambda k: UROW.get('s_' + k, UROW[k])   # v0.26：認列出貨口徑列（沒有時退回生產口徑）
     if "g29_bw" in INROW:
         UN = wb.create_sheet("Units", index=wb.sheetnames.index("Path"))
         UN["A1"] = "Units — 加速器平台別顆數（百萬顆；原始顆數＝舊情境 A，未乘係數；v0.12 起本庫基準＝合計（情境 B）列）。2026–2028＝In 頁 M2；2029＝2028 ×（1＋In 頁 M5 平台別成長率）。情境 B、C 再乘 Scen 頁係數（2028–29）。單位：封裝（package），非晶粒（v0.20 r1 加註；兩層顆數皆為封裝數，依據 docs/reports/20261118_三層對帳/unit-basis/20261118_顆數來源口徑查核.md）"
@@ -267,6 +268,23 @@ def main():
                 UN.cell(r, 5, f"=E{UROW['tot']}*um28_{s_}"); UN.cell(r, 6, f"=F{UROW['tot']}*um29_{s_}")
             for j in range(3, 7): UN.cell(r, j).number_format = "0.00"
             UROW["tot" + s_] = r; r += 1
+        # v0.26（決策 S65）：NVIDIA 認列出貨口徑（2026 年 NVIDIA 讀 us_*_26，其餘同生產口徑）。部署 GW、伺服器、CPU、晶片金額讀本區塊
+        if "us_bw_26" in INROW:
+            r += 1
+            UN.cell(r, 1, "認列出貨口徑（2026 年 NVIDIA 讀 us_*_26；其餘平台與年份同上方生產口徑）").font = BOLD; r += 1
+            q0 = r
+            for g in seed["unit_groups"]:
+                k = g["key"]
+                UN.cell(r, 1, g["name"] + "（認列出貨）"); UN.cell(r, 2, k)
+                for j, col in enumerate("CDEF"):
+                    c = UN.cell(r, 3 + j, f"=us_{k}_26" if j == 0 and f"us_{k}_26" in INROW else f"={col}{UROW[k]}"); c.number_format = "0.00"; c.font = GREEN
+                UROW["s_" + k] = r; r += 1
+            UN.cell(r, 1, "合計（認列出貨；原始顆數）").font = BOLD
+            for col in "CDEF": UN[f"{col}{r}"] = f"=SUM({col}{q0}:{col}{r-1})"; UN[f"{col}{r}"].number_format = "0.00"
+            UROW["s_tot"] = r; r += 1
+            UN.cell(r, 1, "合計（認列出貨；情境 B＝本庫基準）").font = BOLD
+            for col, yy in zip("CDEF", (26, 27, 28, 29)): UN[f"{col}{r}"] = f"={col}{UROW['s_tot']}*crd_k_{yy}"; UN[f"{col}{r}"].number_format = "0.00"
+            UROW["s_totB"] = r; r += 1
         UN.column_dimensions["A"].width = 40
         for col in "BCDEFG": UN.column_dimensions[col].width = 10
 
@@ -520,7 +538,7 @@ def main():
         r = 4
         DP.cell(r, 1, "AI IT 資本支出（基準，未乘係數）").font = BOLD
         for y, col in COLS.items():
-            c = DP.cell(r, list(COLS).index(y) + 3, "=" + "+".join(f"Units!{col}{UROW[g['key']]}*it_{plat(g['key'], y)}" for g in seed["unit_groups"]))
+            c = DP.cell(r, list(COLS).index(y) + 3, "=" + "+".join(f"Units!{col}{SROW(g['key'])}*it_{plat(g['key'], y)}" for g in seed["unit_groups"]))
             c.number_format = "0.0"
         DROW["itc"] = r; r += 1
         for s_ in SCL:
@@ -549,12 +567,12 @@ def main():
             return kc(y, "B")
         DP.cell(r, 1, "實體部署 GW：NVIDIA（Σ 顆數 ÷ 該世代每 GW 顆數）"); DP.cell(r, 2, "B")
         for y, col in COLS.items():
-            f = "=(" + "+".join(f"Units!{col}{UROW[k]}/TK_GPUsPerGW_{gname}" for k, gname in NVG.items() if k in UROW) + f")*1E6{ucoef(y)}"
+            f = "=(" + "+".join(f"Units!{col}{SROW(k)}/TK_GPUsPerGW_{gname}" for k, gname in NVG.items() if k in UROW) + f")*1E6{ucoef(y)}"
             DP.cell(r, list(COLS).index(y) + 3, f).number_format = "0.0"
         DROW["phnv"] = r; r += 1
         DP.cell(r, 1, "實體部署 GW：非 NVIDIA（IT 資本支出 ÷（VR200 每 GW × 持有成本比））"); DP.cell(r, 2, "B")
         for y, col in COLS.items():
-            f = "=(" + "+".join(f"Units!{col}{UROW[k]}*it_{plat(k, y)}/(TK_CapexIT_VR200*{h})" for k, h in HOLD.items() if k in UROW) + f"){ucoef(y)}"
+            f = "=(" + "+".join(f"Units!{col}{SROW(k)}*it_{plat(k, y)}/(TK_CapexIT_VR200*{h})" for k, h in HOLD.items() if k in UROW) + f"){ucoef(y)}"
             DP.cell(r, list(COLS).index(y) + 3, f).number_format = "0.0"
         DROW["phno"] = r; r += 1
         DP.cell(r, 1, "實體部署 GW（IT 電力；電源、散熱、組裝用）").font = BOLD; DP.cell(r, 2, "B")
@@ -845,7 +863,7 @@ def main():
         RK.cell(r, 1, "每顆系統價值：Rubin 世代（US$K／顆）")
         for y in COLS: rc(r, y, "=TK_RackPrice_VR200/(TK_GPUsPerGW_VR200/TK_RacksPerGW_VR200)*1000")
         RK.cell(r, 7, "Rubin Ultra 與 AMD MI450 整櫃以 VR200 同值近似（Analogy）"); RKROW["vvr"] = r; r += 1
-        def ucell(k, col): return f"Units!{col}{UROW[k]}"
+        def ucell(k, col): return f"Units!{col}{SROW(k)}"
         RK.cell(r, 1, "GB300 世代商用 GPU 顆數（Blackwell＋Hopper；2026 另含 AMD MI355；百萬顆，情境 A）")
         for y, col in COLS.items():
             rc(r, y, "=" + "+".join(ucell(k, col) for k in ("bw", "hp")) + (f"+{ucell('amd', col)}" if y == 2026 else ""), "0.000")
@@ -1068,7 +1086,7 @@ def main():
             A_ = {a["key"]: a for a in d1seed["actuals"]}
             P_ = {p_["key"]: p_ for p_ in d1seed["params"]}
             yy8 = lambda y: min(y, 2028) % 100                  # 2029 份額、HBM 容量沿用 2028（同 Units 頁與個股做法）
-            units = lambda k, y: f"Units!{UC[y]}{UROW[k]}*crd_k_{y % 100}"
+            units = lambda k, y: f"Units!{UC[y]}{SROW(k)}*crd_k_{y % 100}"
             hbmp = lambda y: f"Mkt!{MC[y]}{MK['pB']}"
             spec = lambda k, y: f"(core_{k}+f_hbm*g_{k}_{yy8(y)}*{hbmp(y)}/1000)"
             perunit = {"bw": lambda y: "it_GB*nvr_GB300", "rb": lambda y: "it_VR*nvr_VR26" if y == 2026 else "it_VR*nvr_VR27",
@@ -1079,6 +1097,10 @@ def main():
                 # 與 SIF_NVContentGW_RU 的 RU ÷ VR200 結構比一致）。Blackwell、Hopper 不動（GB300 現值落在 Blackwell 每封裝證據區間內）
                 perunit["rb"] = lambda y: "ppr_rb"
                 perunit["ru"] = lambda y: "ppr_rb*it_RU/it_VR"
+            if "pa_hbm_pass" in INROW:
+                # v0.26（決策 S65）：AMD 與自研晶片每顆金額＝M6 基準＋HBM 成本相對 2026 年的變動 × 轉嫁比例
+                for _k in ("amd", "tpu", "trn", "oth"):
+                    perunit[_k] = lambda y, _k=_k: f"(pa_{_k}+pa_hbm_pass*(g_{_k}_{yy8(y)}*{hbmp(y)}-g_{_k}_26*{hbmp(2026)})/1000)"
             pname = {"bw": "NVIDIA Blackwell", "rb": "NVIDIA Rubin", "ru": "NVIDIA Rubin Ultra", "hp": "NVIDIA Hopper", "amd": "AMD Instinct",
                      "tpu": "Google TPU", "trn": "AWS Trainium", "oth": "其他 ASIC"}
             alsh = lambda y: {2026: "al_trn_26", 2027: "al27_B"}.get(y, "al28_B")
@@ -1118,9 +1140,9 @@ def main():
                                   f"+(1-({shn('msh_trn','trn',y)}+{alsh(y)}))*{col}{RCROW['d1_v_trn']}"
                                   f"+(1-({shn('sh_oth','oth',y)}+{shn('msh_oth','oth',y)}+{shn('mtk_oth','oth',y)}))*{col}{RCROW['d1_v_oth']}"), y25="層級未建")
             d1row("res2", "　殘差②：建模夥伴份額內夥伴未收的金額（負值＝夥伴規格高於每顆金額，見 Checks K11-gpu-spec）",
-                  lambda y, col: (f"=({shn('sh_tpu','tpu',y)}+{shn('msh_tpu','tpu',y)}+{shn('mtk_tpu','tpu',y)})*{units('tpu', y)}*(pa_tpu-{spec('tpu', y)})"
-                                  f"+({shn('msh_trn','trn',y)}+{alsh(y)})*{units('trn', y)}*(pa_trn-{spec('trn', y)})"
-                                  f"+({shn('sh_oth','oth',y)}+{shn('msh_oth','oth',y)}+{shn('mtk_oth','oth',y)})*{units('oth', y)}*(pa_oth-{spec('oth', y)})"), y25="層級未建")
+                  lambda y, col: (f"=({shn('sh_tpu','tpu',y)}+{shn('msh_tpu','tpu',y)}+{shn('mtk_tpu','tpu',y)})*{units('tpu', y)}*({perunit['tpu'](y)}-{spec('tpu', y)})"
+                                  f"+({shn('msh_trn','trn',y)}+{alsh(y)})*{units('trn', y)}*({perunit['trn'](y)}-{spec('trn', y)})"
+                                  f"+({shn('sh_oth','oth',y)}+{shn('msh_oth','oth',y)}+{shn('mtk_oth','oth',y)})*{units('oth', y)}*({perunit['oth'](y)}-{spec('oth', y)})"), y25="層級未建")
             d1row("idchk", "檢查：已建模加總＋殘差 − 市場值（應為 0）", lambda y, col: f"={col}{RCROW['d1_sum']}+{col}{RCROW['d1_res']}-{col}{RCROW['d1_mkt']}", "0.000")
             d1row("idchk2", "檢查：殘差①＋殘差② − 殘差（應為 0）", lambda y, col: f"={col}{RCROW['d1_res1']}+{col}{RCROW['d1_res2']}-{col}{RCROW['d1_res']}", "0.000")
             d1row("nv_f", "對照：F 節隱含 NVIDIA 資料中心營收（R4 橋接 GW 混合法）", lambda y, col: None, note="方法差（逐平台相乘 vs GW 混合）約 ±1.5%")
@@ -1385,7 +1407,7 @@ def main():
             c = CPUWS.cell(r, list(CC).index(y) + 3, f); c.number_format = fmt
             if fill: c.fill = fill
             return c
-        def ub(k, y): return f"Units!{CC[y]}{UROW[k]}*crd_k_{y % 100}"
+        def ub(k, y): return f"Units!{CC[y]}{SROW(k)}*crd_k_{y % 100}"
         r = 4
         CPUWS.cell(r, 1, "A. 顆數（百萬顆）").font = BOLD; r += 1
         for key, lab, f_, note in (
@@ -1400,13 +1422,13 @@ def main():
         for y, col in CC.items(): cpc(r, y, "=" + "+".join(f"{col}{CUROW['u_' + k]}" for k in ("nvgr", "nvve", "x86", "asic")), "0.000", KEY)
         CUROW["u_rack"] = r; r += 1
         CPUWS.cell(r, 1, "AI 叢集另配的 CPU（Agent 編排、沙箱、獨立 CPU 機櫃）"); CPUWS.cell(r, 2, "百萬顆")
-        for y in CC: cpc(r, y, f"=cpx_{y % 100}*Units!{CC[y]}{UROW['totB']}")
+        for y in CC: cpc(r, y, f"=cpx_{y % 100}*Units!{CC[y]}{SROW('totB')}")
         CPUWS.cell(r, 7, "基準加速器顆數合計 × cpx_<年>"); CUROW["u_x"] = r; r += 1
         CPUWS.cell(r, 1, "AI 相關 CPU 合計").font = BOLD; CPUWS.cell(r, 2, "百萬顆")
         for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['u_rack']}+{col}{CUROW['u_x']}", "0.000", KEY)
         CUROW["u_tot"] = r; r += 1
         CPUWS.cell(r, 1, "每顆加速器配的 CPU（合計 ÷ 基準加速器顆數）"); CPUWS.cell(r, 2, "顆／顆")
-        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['u_tot']}/Units!{col}{UROW['totB']}")
+        for y, col in CC.items(): cpc(r, y, f"={col}{CUROW['u_tot']}/Units!{col}{SROW('totB')}")
         CUROW["ratio"] = r; r += 1
         CPUWS.cell(r, 1, "對照：DIGITIMES AI 伺服器 CPU（7 月版）"); CPUWS.cell(r, 2, "百萬顆")
         cpc(r, 2026, "=scpu_ai_26"); cpc(r, 2027, "=scpu_ai_27"); CPUWS.cell(r, 7, "2027 年合計依 cpx_27 的定義對齊本列"); CUROW["dg_ai"] = r; r += 1
@@ -1513,7 +1535,9 @@ def main():
         IF.cell(r, 1, "B2. 平台別顆數（Units 頁；欄 D–H＝2025–2029，2025 空白）").font = BOLD; r += 1
         items = ([(f"SIF_UnitsPlat_{g['key']}", g["key"], f"{g['name']} 顆數（情境 A）") for g in seed["unit_groups"]]
                  + [("SIF_UnitsPlat_Total", "tot", "加速器顆數合計（情境 A；含 2029）")]
-                 + [(f"SIF_UnitsPlat_Total_{s_}", "tot" + s_, f"加速器顆數合計（{s_}）") for s_ in SCL])
+                 + [(f"SIF_UnitsPlat_Total_{s_}", "tot" + s_, f"加速器顆數合計（{s_}）") for s_ in SCL]
+                 + ([(f"SIF_UnitsShip_{g['key']}", "s_" + g["key"], f"{g['name']} 認列出貨顆數（情境 A）") for g in seed["unit_groups"]]
+                    + [("SIF_UnitsShip_Total", "s_tot", "加速器認列出貨顆數合計（情境 A）"), ("SIF_UnitsShip_Total_Base", "s_totB", "加速器認列出貨顆數合計（基準）")] if "s_tot" in UROW else []))
         for nm_, key, lab in items:
             ur = UROW[key]
             IF.cell(r, 1, nm_); IF.cell(r, 2, lab); IF.cell(r, 3, "百萬顆（封裝）")   # v0.20 r1：顆數單位＝封裝（package），非晶粒
@@ -2065,6 +2089,7 @@ def main():
         ("v0.1 範圍：(1) Tokenomics v21.7 鏡像（22 個名稱）與下游舊快照差異；(2) 加速器顆數層、記憶體價格路徑、HBM 市場（由 markets/memory/market.py 逐字搬入，數值不變）；(3) 跨模型衝突登錄；(4) Interface、Checks、Decisions。網通、CoWoS、載板、組裝電源散熱、設備依規劃書分段併入。", False),
         ("v0.2：In 頁 Assumed 列全部補上區間、缺來源列補來源；新增 M5 節 2029 平台別顆數成長（單一來源，取代台積電、網通模型的寫死值與 NAND 模型的合計年增）與 Units 頁；Interface 新增 SIF_UnitsPlat_*、SIF_UnitsGrowth29。", False),
         ("v0.3：新增 M6 節（加速器每顆售價、ASIC 核心價、HBM 代購比例；原在 nvidia、avgo 模型）與 M7 節（ASIC 設計服務份額；原在 avgo、mrvl、mediatek、alchip 模型）、ShareTbl 頁（同一平台份額加總 ≤ 100%）；In 頁新增 J 欄第二來源。", False),
+        ("v0.26（2026-12-26；會改值；決策 S65–S67）：2026 年 NVIDIA 顆數拆成生產與認列出貨兩個口徑（部署 GW 23.4 → 20.2）；2027 年 NVIDIA 顆數 638 萬；換算值改讀 Wattonomics v0.5.0 不含中國；HBM 2027 供給年增 55%、份額更新；自研晶片單價加 HBM 成本轉嫁。報告 docs/reports/20261226_v0.26_build.md。", False),
         ("v0.25（2026-12-24；會改值；決策 S64）：情境 B（基準）NAND 季價 2027Q1–2029Q4 改依 TrendForce（2026-11-19）、JPMorgan（2026-12-12）、Goldman Sachs（2026-11）：2027 年四季 −2.5%、−2.5%、−7.5%、−12.5%（原 +5%、+2%、−10%、−20%），2028 年四季 −10%、−8%、−6%、−5%（原 −30%、−25%、−20%、−10%），2029 年四季 −4%、−3%、−2%、−2%（原 +5%、+5%、+3%、+3%）；年均 2028 −60% → −30%。一般 DRAM、HBM、顆數、部署 GW 不變。市場層情境 A、C 同步改為 markets/scen v0.2。報告 docs/reports/20261224_v0.25_build.md。", False),
         ("v0.24 r1（2026-12-22；原地修補、不升版、不改任何既有數值；決策 S63）：新增伺服器 CPU 環節——In 頁 M34（每顆加速器配的 CPU、AI 叢集另配的 CPU、每顆金額、對照用的 DIGITIMES 10 月更新與 AMD／Intel／NVIDIA／BofA 金額）、CPU 頁、Interface G 節（SIF_CpuMkt_Base 等 10 個向量名稱；SIF_GpuAsicMktExCpu_Base＝晶片金額扣除 NVIDIA 整櫃 Grace／Vera，與 CPU 市場相加不重複）。目前沒有任何基準或個股計算讀取。", False),
         ("v0.24（2026-12-18；會改值；決策 S62；對帳單 02-AI供應鏈/對帳/20261218_對帳單_HBM2027市場與DRAM2028價格.md）：HBM 2027 單價年增 +80% → +100%（TrendForce、Goldman Sachs 較新來源）；情境 B 一般 DRAM 季價 2027Q1–2029Q4 改依 Omdia、Goldman Sachs（年均 2028 −47% → 約 −19.5%、2029 −3% → 約 −19%）；HBM 單價 2028 −25% → −10%、2029 0 → −10%。HBM 市場 2027／2028／2029 由 153.3／132.3／146.7 變 170.3／176.4／176.0（十億美元）；顆數、供給、份額不變。報告 docs/reports/20261218_v0.24_build.md。", False),
