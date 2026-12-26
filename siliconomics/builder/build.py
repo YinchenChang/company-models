@@ -614,7 +614,7 @@ def main():
         co("s33", "現行係數（S33：2026–27＝1，2028–29＝um28_B／um29_B）", lambda y, col, yy: "=1" if y <= 2027 else f"=um{yy}_B", note="決策 S33；只作『維持現行』年份的係數與情境參照")
         co("cur", "舊取法（原始 × 情境 B 顆數係數；非基準）", lambda y, col, yy: f"={R_('sup', col)}*{R_('s33', col)}",
            note="v0.18 的基準取法（原始顆數 × S33 係數）；只供對照、中間估計 (ii)。現行基準只有 C 節 base（SIF_DeployGW_Base）。Interface：SIF_DeployGW_LegacyS33_<年>（語義明確的新名；v0.21 起相容別名 SIF_DeployGW_Current_<年> 已刪除，決策 S58）")
-        co("dem", "需求側讀數：Wattonomics 換算值（平滑法 x2）", lambda y, col, yy: f"=crd_x2_{yy}", bold=True, note="In 頁 M30 crd_x2（Wattonomics v0.4.0；siliconomics/tools/baseline_bridge.py → docs/reports/20261216_協調橋接_v0.4.0.xlsx）")
+        co("dem", "需求側讀數：Wattonomics 換算值（平滑法；v0.26 起不含中國）", lambda y, col, yy: f"=crd_x2_{yy}", bold=True, note="In 頁 M30 crd_x2（Wattonomics v0.4.0；siliconomics/tools/baseline_bridge.py → docs/reports/20261216_協調橋接_v0.4.0.xlsx；v0.26 起讀 x2c〔不含中國〕，20261226_協調橋接_v0.5.0.xlsx）")
         COROW["_r"] += 1
         CO.cell(COROW["_r"], 1, "B. 證據狀態（C3；只看狀態、不看數值高低）").font = BOLD; COROW["_r"] += 1
         co("ew", "Wattonomics 證據比例（WIF_Evidence 口徑）", lambda y, col, yy: f"=crd_ew_{yy}", "0.0%")

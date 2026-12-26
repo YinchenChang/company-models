@@ -230,7 +230,7 @@ row("x2a", "換算值（不補覆蓋）", "s2a ÷ rt", lambda y: None if y == 20
 row("x0", "對照：上線 GW 直接換成本等值（不做時差反推）", "w4a ÷ rt", lambda y: None if y == 2025 else f"={C(y)}{R['w4a']}/{C(y)}{R['rt']}")
 row("s2c", "平滑法實體出貨（不含中國）", "同 s2，上線量先扣中國合計（v0.26）",
     lambda y: None if y == 2025 else f"=({C(y)}{R['w4']}-cn_{y})+{C(y)}{R['k']}*(({C(y)}{R['w4n']}-cn_{y + 1})-({C(y)}{R['w4']}-cn_{y}))")
-row("x2c", "換算值（不含中國；與本庫涵蓋範圍較接近）", "s2c ÷ rt；只作對照，基準仍讀 x2", lambda y: None if y == 2025 else f"={C(y)}{R['s2c']}/{C(y)}{R['rt']}", True)
+row("x2c", "換算值（不含中國；與本庫涵蓋範圍較接近）", "s2c ÷ rt；v0.26 起 In 頁 crd_x2 讀本列", lambda y: None if y == 2025 else f"={C(y)}{R['s2c']}/{C(y)}{R['rt']}", True)
 row("x2r", "　本庫基準 ÷ 換算值（含中國）", "sil ÷ x2", lambda y: None if y == 2025 else f"=sil_{y}/{C(y)}{R['x2']}")
 row("x2cr", "　本庫基準 ÷ 換算值（不含中國）", "sil ÷ x2c", lambda y: None if y == 2025 else f"=sil_{y}/{C(y)}{R['x2c']}")
 br += 1
@@ -258,12 +258,13 @@ assert R["s0"] == _q0 + 5 and R["s0r"] == _q0 + 6, "q3／q4 的前向參照列�
 assert R["q1"] == _q0 and R["p1"] == _p0 and R["s0"] == _p0 + 11, "p3／p4 前向參照列位置不符"
 br += 1
 B.cell(br, 1, "C2 差距拆解（現行基準 − 上線直接換算 ＝ ① ＋ ② ＋ ③）").font = BOLD; br += 1
-row("g", "總差距", "s0 − x0", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x0']}", True)
-row("g2", "② 時差與庫存（單年可、累計不可）", "x2a − x0", lambda y: None if y == 2025 else f"={C(y)}{R['x2a']}-{C(y)}{R['x0']}")
+row("x0c", "對照：上線 GW 直接換成本等值（不含中國；C2 拆解用，v0.26 起與 crd_x2 同範圍）", "（w4 − 中國）÷ rt", lambda y: None if y == 2025 else f"=({C(y)}{R['w4']}-cn_{y})/{C(y)}{R['rt']}")
+row("g", "總差距", "s0 − x0c（v0.26 起不含中國）", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x0c']}", True)
+row("g2", "② 時差與庫存（單年可、累計不可）", "x2c − x0c", lambda y: None if y == 2025 else f"={C(y)}{R['x2c']}-{C(y)}{R['x0c']}")
 row("g2c", "　② 累計（2026 起）", "累計不得長期偏離 0", lambda y: None if y == 2025 else (f"={C(y)}{R['g2']}" if y == 2026 else f"={CL(COL[y]-1)}{br}+{C(y)}{R['g2']}"))
 row("g2p", "　② 累計 ÷ 當年基準（檢查第 7 項，≤ 15%）", "", lambda y: None if y == 2025 else f"={C(y)}{R['g2c']}/{C(y)}{R['s0']}", fmt="0.0%")
-row("g1", "① 口徑與覆蓋（Assumed；非分歧）", "x2 − x2a", lambda y: None if y == 2025 else f"={C(y)}{R['x2']}-{C(y)}{R['x2a']}")
-row("g3", "③ 殘差（分歧）", "s0 − x2", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x2']}", True, fill=KEY)
+row("g1", "① 口徑與覆蓋（Assumed；非分歧）", "x2 − x2a", lambda y: None if y == 2025 else f"=({C(y)}{R['x2']}-{C(y)}{R['x2a']})")
+row("g3", "③ 殘差（分歧）", "s0 − x2c", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x2c']}", True, fill=KEY)
 row("g3p", "　③ ÷ 現行基準", "容差 ±15%", lambda y: None if y == 2025 else f"={C(y)}{R['g3']}/{C(y)}{R['s0']}", fmt="0.0%")
 row("g3t", "　容差內？", "", lambda y: None if y == 2025 else f'=IF(ABS({C(y)}{R["g3p"]})<=0.15,"一致","超出")', fmt="@")
 row("chk", "　檢查：① ＋ ② ＋ ③ − 總差距（應為 0）", "", lambda y: None if y == 2025 else f"={C(y)}{R['g1']}+{C(y)}{R['g2']}+{C(y)}{R['g3']}-{C(y)}{R['g']}", fmt="0.000")
