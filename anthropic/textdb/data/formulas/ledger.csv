@@ -44,7 +44,7 @@ gap_9m,"year,case,ecase",revenue_9m - revenue_list_basis_9m,USD M,診斷 (a)：�
 gw_l1_missing,"year,case,ecase","sum_over(gw * where(chip == ""Trn2"", 1, where(chip == ""Trn23"", 1 - amzn_trn3_share, 0)), chip) * use_share[use=serve_paid]",GW,診斷 (a)：付費服務 GW 中不服務一級的部分＝Trainium2 的 GW，加上 Amazon 擴大協議（Trainium2／3 未分）中算作 Trainium2 的部分（× (1 − Trainium3 占比)）；Trainium2 的一級在引擎裡 TTFT 不可達
 revenue_per_gw_year,"year,case",revenue_9m / (gw_total * period_months / 12),USD M/GW/年,診斷 (b)：每 GW 年營收＝前九個月招股書實績營收（Verified）÷（全年平均 GW × 9/12）。口徑：Anthropic＝實績對全年平均機隊；OpenAI 同名＝年化營收說法（Interested-party）÷ 全年平均 GW，兩家不可直接比
 compute_exp_per_gw_year,"year,case",compute_infra_exp_9m / (gw_total * period_months / 12),USD M/GW/年,診斷 (b)：每 GW 年算力與基礎設施費用＝前九個月招股書實際費用 ÷（全年平均 GW × 9/12）。口徑：Anthropic＝實際費用；OpenAI 同名＝2026 計畫全部算力 500 億（計畫數）
-list_rev_per_gw_year,"year,case,ecase","where(gw_modeled > 0, revenue_list_basis / gw_modeled, 0)",USD M/GW/年,診斷 (b)：有產出模型的機隊，每 GW 一年的牌價口徑供給面營收
+list_rev_per_gw_year,"year,case,ecase","where(gw_modeled > 0, revenue_list_basis / gw_modeled, 0)",USD M/GW/年,診斷 (b)：牌價口徑供給面營收 ÷ 有產出模型的 GW（本帳有產出模型的 GW＝全機隊，占 100%）。口徑：OpenAI 同名＝分母只占其全機隊 84%（2.165 GW），兩家分母涵蓋範圍不同，不可直接比
 paid_rev_per_paid_gw_list,"year,case,ecase","where(gw_modeled > 0, revenue_list_basis / (gw_modeled * use_share[use=serve_paid]), 0)",USD M/GW/年,診斷 (b)：付費服務 GW，每 GW 一年的牌價口徑營收
 need_mult,"year,case,ecase","where(revenue_list_basis_9m > 0, revenue_9m / revenue_list_basis_9m, 0)",倍,診斷 (d)：供給面須放大的倍數＝前九個月招股書實績營收 ÷（全年供給面 × 9/12）。口徑：Anthropic＝實績對全年平均機隊（近似高估供給面）；OpenAI 同名＝時點年化說法 ÷ 全年平均機隊供給面（近似低估供給面），方向相反
 need_paid_share,"year,case,ecase",use_share[use=serve_paid] * need_mult,比例,診斷 (d)：只改付費占比時須為多少（現值是招股書費用占比上限；須為的值是 GW 占比，費用占比的上限不約束它）

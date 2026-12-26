@@ -1,0 +1,29 @@
+name,說明,公司,檔案,來源id,單位,期間
+VR_ANT_25Q1,Anthropic 季營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_415,十億美元／季,2025Q1
+VR_ANT_25Q2,Anthropic 季營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_416,十億美元／季,2025Q2
+VR_ANT_25Q3,Anthropic 季營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_417,十億美元／季,2025Q3
+VR_ANT_25Q4,Anthropic 季營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_418,十億美元／季,2025Q4
+VR_ANT_26Q1,Anthropic 季營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_419,十億美元／季,2026Q1
+VR_ANT_26Q2,Anthropic 季營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_420,十億美元／季,2026Q2
+VR_ANT_26Q3,Anthropic 季營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_488,十億美元／季,2026Q3
+VR_ANT_RR,Anthropic 年化營收（公司定義）,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_557,十億美元／年,2026-10-31
+VR_ANT_SUB9M,Anthropic 訂閱營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_650,十億美元,2026 前九月
+VR_ANT_ENT,Anthropic 企業與商業客戶占營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_036,比例,2025-10
+VR_OAI_FY25,OpenAI 全年營收,OpenAI,openai/data/inputs/src.csv,SRC_OAI_002,十億美元／年,FY2025
+VR_OAI_26Q1,OpenAI 季營收,OpenAI,openai/data/inputs/src.csv,SRC_OAI_004,十億美元／季,2026Q1
+VR_OAI_26Q2,OpenAI 季營收,OpenAI,openai/data/inputs/src.csv,SRC_OAI_005,十億美元／季,2026Q2
+VR_OAI_26Q3,OpenAI 季營收,OpenAI,openai/data/inputs/src.csv,SRC_OAI_149,十億美元／季,2026Q3
+VR_OAI_ENT,OpenAI 企業端占營收,OpenAI,openai/data/inputs/src.csv,SRC_OAI_150,比例,2026Q3
+VR_OAI_RR,OpenAI 年化營收,OpenAI,openai/data/inputs/src.csv,SRC_OAI_153,十億美元／年,2026-11 底
+VR_OAI_MOM,OpenAI 月營收月增率,OpenAI,openai/data/inputs/src.csv,SRC_OAI_155,比例,2026-11 對 2026-10
+VR_OAI_MOM_ENT,OpenAI 企業端月營收月增率,OpenAI,openai/data/inputs/src.csv,SRC_OAI_156,比例,2026-11 對 2026-10
+VR_OAI_MISS,OpenAI 年化營收低於內部第四季目標的比例（上限）,OpenAI,openai/data/inputs/src.csv,SRC_OAI_154,比例,2026-11 底
+VR_ANT_NRR,Anthropic 淨營收留存率,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_463,倍,2026-09-30
+VR_ANT_TOP5,Anthropic 前五大客戶占營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_459,比例,2026 前九月
+VR_ANT_TOP2_25,Anthropic 前兩大客戶占營收,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_038,比例,2025
+VR_ANT_100K,Anthropic 近 12 個月付費 10 萬美元以上的客戶數（下限）,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_464,家,2026-09-30
+VR_ANT_MKT,Anthropic 經雲端市集的營收占比,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_462,比例,2026 上半年
+VR_OAI_MOM_CON,OpenAI 消費端月營收月增率,OpenAI,openai/data/inputs/src.csv,SRC_OAI_157,比例,2026-11 對 2026-10
+VR_OAI_BIZMISS,OpenAI 企業產品營收落後內部季度目標的比例,OpenAI,openai/data/inputs/src.csv,SRC_OAI_158,比例,2026Q4 進行中
+VR_ANT_RR0930,Anthropic 年化營收（公司定義）,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_559,十億美元／年,2026-09-30
+VR_OAI_ENTQOQ,OpenAI 企業端營收季增倍數,OpenAI,openai/data/inputs/src.csv,SRC_OAI_151,倍,2026Q3 對 2026Q2
