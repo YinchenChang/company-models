@@ -1,9 +1,9 @@
-# 小馬智行 Pony.ai（PONY，Nasdaq ADS；港股 2026.HK）個股模型 v0.2 — AI實體應用 Project（線 1 Robotaxi）
+# 小馬智行 Pony.ai（PONY，Nasdaq ADS；港股 2026.HK）個股模型 v0.3 — AI實體應用 Project（線 1 Robotaxi）
 # 用法：python3 physical_ai/pony/build_pony.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/pony/build_pony.py --raw OUT  → 只寫一本（讀環境變數 PONY_OVERRIDE 的 JSON 覆寫 In 頁基準值）
 # 會計年度＝曆年（12 月決算，US GAAP，報表幣別美元）。金額：百萬美元（US$M）；股數：百萬股；EPS、股價：美元。1 ADS＝1 股 A 類普通股。
 # 結構：README、In、Hist、Q、PL（三情境：車隊 × 每英里經濟 → Robotaxi 分部 → 三個官方分部 → 標準損益 → 現金流與資金缺口）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
-# 線層級變數一律讀線 1a 成品 physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx（「下游取數」頁；車價例外讀「成本輸入」頁，對帳頁註明）。
+# 線層級變數一律讀線 1a 成品 physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx（「下游取數」頁；車價例外讀「成本輸入」頁，對帳頁註明）。
 # 不讀 Siliconomics／Tokenomics／Wattonomics（實體 AI 線）。DCF 為本檔自寫，公式同 docs/plan/個股DCF標準規格.md（明確期延長到 FY2035，見 README）。
 import sys, os, json, subprocess, shutil, hashlib, tempfile, glob
 import openpyxl
@@ -12,10 +12,10 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261225"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_小馬智行個股模型_{VER}.xlsx"
-LINE_REL = "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx"
+LINE_REL = "physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx"
 LINE = os.path.join(ROOT, LINE_REL)
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -877,6 +877,7 @@ Nasdaq ADS（1 ADS＝1 股 A 類普通股，美元）；港交所 2026.HK（2025
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
+- v0.3（2026-12-26）：線 1a 改讀 v0.3：依文遠、小馬自述的遠端人車比與公開車資，中國遠端人車比 2026 年 1 比 25、每英里價格 0.43 美元（舊 0.50）；FY2026 校準倍數跟著重算（k_rt 1.374、cr_k 0.855）。加權目標價 3.74 → 3.39 美元、上檔 +23.1% → +11.4%（同為 2026-12-25 收盤），評等中立不變；下降主要來自現金流折現（4.03 → 3.33）。
 - v0.2（12 月 25 日）修正紀錄：(1) 研發費用 FY2027–30 由 0%／3%／6% 改 5%／5%／0%，FY2031–35 改為營收增速的一半；(2) 樂觀、保守情境的營運成本乘數由 0.75／1.40 改為由稼動率推得（約 0.91／1.20）；(3) 同業倍數六家市值全部接上每週換價（Uber、Tesla、禾賽原停在 11 月 20 日）；(4) 文遠倍數的淨現金由第二季的 700.9 百萬美元改用第三季的 605.4，分母由第三季財報前的共識營收 215.2 改用文遠模型的 FY2027 營收 242.2，兩者都與文遠模型相同；(5) 同業倍數乘出的企業價值改除以基本股數（與同業市值同口徑），淨現金仍除以稀釋股數；(6) 現金流折現不再重複扣租賃負債（租金已在營業費用內）；(7) 敏感度更正「衰減一半」的名稱（實際是 FY2032 全部消失），新增永久縮小一半、情境權重、清算中點與文遠倍數分母、車隊成長同文遠等案例。以 12 月 23 日收盤計，估值評等由強力買進改為買進，投資建議仍為收支不足。
 - v0.1（11 月 23 日）：初版，估值評等強力買進、投資建議收支不足。
 """

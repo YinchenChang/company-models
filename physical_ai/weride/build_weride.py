@@ -1,9 +1,9 @@
-# 文遠知行 WeRide（WRD，Nasdaq ADS；港股 0800.HK）個股模型 v0.2 — AI實體應用 Project（線 1 Robotaxi）
+# 文遠知行 WeRide（WRD，Nasdaq ADS；港股 0800.HK）個股模型 v0.3 — AI實體應用 Project（線 1 Robotaxi）
 # 用法：python3 physical_ai/weride/build_weride.py            → 建置、整本重算 Sens 與反解、輸出 dist/ 成品、README.md、segments.json、sens.json，並跑核對
 #       python3 physical_ai/weride/build_weride.py --raw OUT  → 只寫一本（讀環境變數 WRD_OVERRIDE 的 JSON 覆寫 In 頁基準值）
 # 會計年度＝曆年（12 月決算，IFRS，報表幣別人民幣）。金額：以 6.7045 換算為百萬美元（US$M）；股數：百萬 ADS 等值；EPS、股價：美元。1 ADS＝3 股普通股。
 # 結構：README、In、Hist、Q、PL（三情境：車隊 × 每英里經濟 → Robotaxi 分部 → Robotaxi 與其餘營收（公司只揭露 Robotaxi，其餘為殘差）→ 標準損益 → 現金流與資金缺口）、DCF、Val、Recon、Sens、對帳、Risk、Sources。
-# 線層級變數一律讀線 1a 成品 physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx（「下游取數」頁；車價例外讀「成本輸入」頁，對帳頁註明）。
+# 線層級變數一律讀線 1a 成品 physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx（「下游取數」頁；車價例外讀「成本輸入」頁，對帳頁註明）。
 # 不讀 Siliconomics／Tokenomics／Wattonomics（實體 AI 線）。DCF 為本檔自寫，公式同 docs/plan/個股DCF標準規格.md（明確期延長到 FY2035，見 README）。
 import sys, os, json, subprocess, shutil, hashlib, tempfile, glob
 import openpyxl
@@ -12,10 +12,10 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261225"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_文遠知行個股模型_{VER}.xlsx"
-LINE_REL = "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx"
+LINE_REL = "physical_ai/lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx"
 LINE = os.path.join(ROOT, LINE_REL)
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -205,8 +205,8 @@ inp("lease_op", "其中租賃負債（DCF 加回：租金已在 FCFF 扣除）",
 inp("lease_on", "租賃負債是否在 DCF 加回（1＝加回；0＝不加回，租金與負債各扣一次）", "x", 0, 1, None, "Assumed", "只影響 DCF；同業比較仍扣租賃負債（資料商 EV 同口徑）", "")
 inp("ppe25", "2025 年底不動產及設備（既有設備分五年攤提，FY2026–FY2030）", "US$M", None, "=378.8/fx", None, "Verified", Q326 + "：2025-12-31 不動產及設備人民幣 378.8 百萬", "FY2024、FY2025 資本支出未取得，原本等於既有設備沒有折舊；五年為 Assumed")
 inp("fx_val", "估值匯率：人民幣兌美元（CNY=X，2026-11-20 收盤；每週換價）", "RMB/US$", 6.4, 6.6665, 7.0, "Verified", "Yahoo Finance：CNY=X 2026-11-20 收盤 6.6665（markets/prices/anchor_20261120.csv）", "財報以人民幣編製、ADS 以美元報價：每股價值 × fx ÷ fx_val；營運數字仍用 fx（財報換算匯率）")
-inp("pony_krt", "對照：小馬每英里營收校準倍數（只用於 Sens 案例）", "x", None, 1.182, None, "Derived", "本專案小馬智行個股模型 v0.2 In 頁 k_rt", "不進目標價")
-inp("pony_crk", "對照：小馬每英里成本校準倍數（只用於 Sens 案例）", "x", None, 0.734, None, "Derived", "本專案小馬智行個股模型 v0.2 In 頁 cr_k", "不進目標價")
+inp("pony_krt", "對照：小馬每英里營收校準倍數（只用於 Sens 案例）", "x", None, 1.374, None, "Derived", "本專案小馬智行個股模型 v0.3 In 頁 k_rt", "不進目標價")
+inp("pony_crk", "對照：小馬每英里成本校準倍數（只用於 Sens 案例）", "x", None, 0.855, None, "Derived", "本專案小馬智行個股模型 v0.3 In 頁 cr_k", "不進目標價")
 
 
 def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
@@ -874,6 +874,7 @@ Nasdaq ADS（1 ADS＝3 股普通股，美元）；港交所 0800.HK（2025-11 �
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
+- v0.3（2026-12-26）：線 1a 改讀 v0.3（中國遠端人車比與每英里價格依公司揭露更新），對照用的小馬校準倍數同步。加權目標價 3.85 → 3.61 美元、上檔 +23.8% → +16.0%（同為 2026-12-25 收盤），評等中立不變。
 - v0.2（12 月 25 日）修正紀錄：(1) 研發費用 FY2027–30 由 0%／3%／6% 改 5%／5%／0%，FY2031–35 改為營收增速的一半；(2) 樂觀、保守情境的營運成本乘數由 0.75／1.40 改為由稼動率推得（約 0.91／1.20）；(3) FY2026 第四季營收依公司「全年至少人民幣 11 億」由 330 提高到約 433 百萬人民幣；(4) 同業倍數六家市值全部接上每週換價（Uber、Tesla、禾賽原停在 11 月 20 日）；(5) 同業倍數乘出的企業價值改除以基本股數（與同業市值同口徑），淨現金仍除以稀釋股數；(6) 現金流折現不再重複扣租賃負債（租金已在營業費用內）；(7) 補上 2025 年底既有設備的折舊（人民幣 378.8 百萬分五年）；(8) 每股價值由人民幣換美元改用每週換價的匯率；(9) 補計非流動金融資產 58.4 百萬美元的一半（原標未取得、以 0 計），同時扣同一張資產負債表的賣權負債 4.7 百萬美元（人民幣 31.681 百萬）；(10) 敏感度更正「衰減一半」的名稱（實際是 FY2032 全部消失），新增永久縮小一半、情境權重、清算中點與改用小馬單車經濟、車隊成長、只用小馬倍數等案例。以 12 月 23 日收盤計，估值評等維持買進，投資建議維持收支不足。
 - v0.1（11 月 24 日）：初版，估值評等買進、投資建議收支不足。
 """
@@ -905,7 +906,7 @@ def main():
     for tag, ov, drv, st, k in (("wacc_p2", {"wacc_adj": 0.02}, "WACC 加 2 個百分點", "wacc_adj＝0.02", "wacc_adj"), ("kdec_half", {"kdec": 0.5}, "校準優勢線性衰減，FY2032 全部消失", "kdec＝0.5", "kdec"),
                                 ("k_half", {k: "=(1+(" + in_val(k, "base")[1:] + "))/2" for k in ("k_rt", "cr_k")}, "校準優勢永久縮小一半", "k_rt、cr_k 各取與 1 的中點", "k_rt,cr_k"),
                                 ("w_cons", {"w_A": 0.20, "w_C": 0.30}, "情境權重改 20／50／30", "w_A＝0.20、w_C＝0.30", "w_A,w_C"),
-                                ("unit_pony", {"k_rt": "=pony_krt", "cr_k": "=pony_crk"}, "改用小馬的單車經濟", "k_rt＝1.182、cr_k＝0.734", "k_rt,cr_k"),
+                                ("unit_pony", {"k_rt": "=pony_krt", "cr_k": "=pony_crk"}, "改用小馬的單車經濟", "k_rt＝1.374、cr_k＝0.855", "k_rt,cr_k"),
                                 ("grow_pony", GP, "車隊成長改用小馬的假設", "FY2027 倍數與之後年增同小馬模型", "f27,fg,fglt"),
                                 ("both_pony", dict(GP, k_rt="=pony_krt", cr_k="=pony_crk"), "單車經濟與車隊成長都改用小馬的", "k_rt、cr_k、f27、fg、fglt 同小馬模型", "k_rt,cr_k,f27,fg,fglt"),
                                 ("peer_pony", {"ev_med": "=ev_pony"}, "同業倍數只用小馬", "ev_med＝ev_pony", "ev_med")):

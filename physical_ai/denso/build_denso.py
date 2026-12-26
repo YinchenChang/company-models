@@ -1,4 +1,4 @@
-# 電裝 Denso（6902.T）個股模型 v0.2 — AI實體應用 Project（線 2 智慧車：ADAS Tier 1；另有熱管理、動力、電動化、先進元件與非車載）
+# 電裝 Denso（6902.T）個股模型 v0.3 — AI實體應用 Project（線 2 智慧車：ADAS Tier 1；另有熱管理、動力、電動化、先進元件與非車載）
 # 用法：python3 physical_ai/denso/build_denso.py   → 建置、整本重算 Sens 與反解（LibreOffice 批次）、輸出 dist/ 成品、README.md、sens.json、segments.json，結尾跑各項核對
 # 會計年度：3 月決算，IFRS；FY2026＝2026-04-01～2027-03-31（公司稱 2026年度／2027年3月期）；FY2025＝2026年3月期（最新實績）。
 # 金額：十億日圓（¥B）；股數：百萬股；EPS、股價：日圓。
@@ -13,8 +13,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.2"
-DATE = "20261225"
+VER = "v0.3"
+DATE = "20261226"
 NAME = f"{DATE}_電裝個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -39,7 +39,7 @@ DV = "資料商彙整（立場：中立彙整，但來源為賣方或公司）"
 SELL = "賣方分析師（立場：券商研究與交易關係）"
 OWN = "本專案其他個股模型（立場：內部估計，不是市場共識）"
 MEDIA = "媒體轉述公司說明會（立場：轉述公司說法）"
-L2 = "physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx"
+L2 = "physical_ai/lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx"
 
 
 # ---------------- 線 2 智慧車：下游取數（以名稱與年份取數） ----------------
@@ -196,9 +196,9 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 sec("G. 同業前瞻 P/E（收盤 ÷ 往後約 12 個月 EPS：前五家用本專案模型情境 B FY2027，另四家用資料商共識；Comparable 乘電裝目標時點之後 12 個月的 EPS）")
 HKD = 7.8426
 PEERS = [("pe_mobis", "現代摩比斯 012330.KS（韓國 Tier 1）", "323000", "42629", 323000.0 / 42629.0, "physical_ai/hyundai_mobis/README.md（v0.2）情境 B EPS FY2027 42,629 韓元（12 月期；股份收購後股數）", "K-IFRS"),
-         ("pe_nexteer", "耐世特 1316.HK（轉向 Tier 1）", "4.18", "(0.0576*7.8426)", 4.18 / (0.0576 * HKD), "physical_ai/nexteer/README.md（v0.2）EPS FY2027 0.0576 美元 × 收盤檔 HKD=X 7.8426（12 月期）", "IFRS"),
+         ("pe_nexteer", "耐世特 1316.HK（轉向 Tier 1）", "4.18", "(0.0571*7.8426)", 4.18 / (0.0571 * HKD), "physical_ai/nexteer/README.md（v0.3）EPS FY2027 0.0571 美元 × 收盤檔 HKD=X 7.8426（12 月期）", "IFRS"),
          ("pe_schaeffler", "舍弗勒 SHA0.DE（軸承與動力 Tier 1）", "4.83", "0.3826", 4.83 / 0.3826, "physical_ai/schaeffler/README.md（v0.2）情境 B EPS FY2027 0.383 歐元（12 月期；已扣每年 1.5 億歐元特殊項目，屬重組期低基期，倍數偏高）", "IFRS"),
-         ("pe_bethel", "伯特利 603596.SS（線控制動與 ADAS）", "17.66", "1.3321", 17.66 / 1.3321, "physical_ai/bethel/README.md（v0.2）情境 B EPS FY2027 1.33 元（模型值 1.3321，轉增後股本；收盤檔 2026-11-10 轉增後價格）", "中國會計準則"),
+         ("pe_bethel", "伯特利 603596.SS（線控制動與 ADAS）", "17.66", "1.3437", 17.66 / 1.3437, "physical_ai/bethel/README.md（v0.3）情境 B EPS FY2027 1.34 元（模型值 1.3437，轉增後股本；收盤檔 2026-11-10 轉增後價格）", "中國會計準則"),
          ("pe_tuopu", "拓普 601689.SS（底盤與熱管理）", "48.11", "1.71", 48.11 / 1.71, "physical_ai/tuopu 個股模型 v0.2 情境 B EPS FY2027 1.71 元", "中國會計準則"),
          ("pe_mbly", "Mobileye MBLY（視覺 ADAS）", "4.57", "0.45", 4.57 / 0.45, "physical_ai/mobileye/README.md（v0.2）調整後 EPS FY2027 0.45 美元（Non-GAAP，不扣股票報酬；該模型自己的同業比較已改為扣股票報酬）", "US GAAP 調整後")]
 for k, lab, p, e, _v, src, acc in PEERS:
@@ -657,7 +657,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- 對帳（線層級變數） ----------------
     RE = wb.create_sheet("對帳")
-    RE["A1"] = "對帳 — 本模型使用的線層級變數（讀線 2 智慧車 v0.2 成品「下游取數」頁；與線模型不一致的自設值標明理由，不靜默改口徑）；末段為整家公司模型的實體 AI 比重說明"
+    RE["A1"] = "對帳 — 本模型使用的線層級變數（讀線 2 智慧車 v0.3 成品「下游取數」頁；與線模型不一致的自設值標明理由，不靜默改口徑）；末段為整家公司模型的實體 AI 比重說明"
     hdr(RE, 2, ["變數", "所屬線", "本模型使用值（或區間）", "單位", "口徑", "出處（檔案與儲存格）", "標記", "影響本模型哪些儲存格", "與線模型一致？"])
     rec = []
     for y in (2026, 2030, 2032):
@@ -1034,7 +1034,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 {rv}
 
 ## 對帳（線層級變數；xlsx「對帳」頁）
-- 線 2 智慧車 v0.2：中國智能內容市場 2026／2030／2032 低／基準／高（下游取數，名稱「中國智能內容市場」）→ In `mkt_fy26`、`mkt_fy30`、`mkt_fy32` 的情境 C／B／A，照取，只用年複合成長率，乘以傳導係數後驅動 ADAS 子列；以月數加權對 3 月期會計年度。
+- 線 2 智慧車 v0.3：中國智能內容市場 2026／2030／2032 低／基準／高（下游取數，名稱「中國智能內容市場」）→ In `mkt_fy26`、`mkt_fy30`、`mkt_fy32` 的情境 C／B／A，照取，只用年複合成長率，乘以傳導係數後驅動 ADAS 子列；以月數加權對 3 月期會計年度。
 - 與線模型不一致或線模型沒有的自設值：(1) 傳導係數 `adk`（0.7／0.5／0.3）——線 2 只建中國市場，海外非 Tesla ADAS 每車內容未建；(2) ADAS 與 FA 起點為公司說明值；(3) FA 成長未讀線 2a（口徑不同）。
 - 只作依據、未進公式：中國 L3 滲透率、每車智能內容、城市 NOA 滲透率（2030）。
 - 實體 AI 比重（占營收與占估值、評等由哪部分決定）列在「對帳」頁末段。
@@ -1046,6 +1046,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/denso`、`python3 tools/company_html/check_company_html.py physical_ai/denso`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`python3 tools/model_governance/excel_names.py --check <xlsx>`。
 
 ## 版本紀錄
+- v0.3（2026-12-26）：上游智慧車線模型（線 1b）升 v0.3，下修線控轉向、線控煞車滲透率並改算增量價值，中國智能內容市場 2030 年基準由 116.9 億改為 81.3 億美元，本模型的 ADAS 年增率隨之下修；同業每股盈餘改讀耐世特、伯特利 v0.3。同一收盤價下目標價 2,672 → 2,666 日圓，評等不變（買進）。買進仍只靠 DCF 一種方法，同業比較法低於現價。
 - v0.2（2026-12-25）：修正紀錄——(1) β 由只用電裝自身，改為自身與同業倍數同一組五家的中位數；(2) 同業倍數改乘目標時點之後 12 個月的盈餘（原為 FY2027）；(3) 刪去已於 2026 年 4 月取下的羅姆收購提案風險；(4) 同業倍數清單改讀現行收盤，拓普每股盈餘改用其 v0.2 模型的 1.71 元；(5) 敏感度的終值替代法改以現行收盤計上檔（原誤用 11 月 20 日收盤），並新增四案：只用同業 β、只用自身 β、利益率 7.5% 加 β 1.12、終值維持現價隱含倍數。11 月 20 日收盤 1,900 日圓時，舊版目標價 2,732、買進。
 - v0.2（補修，12 月 25 日）：同業每股盈餘改讀摩比斯、舍弗勒、伯特利 v0.2（41,131→42,629 韓元、0.56→0.383 歐元、1.22→1.33 元；耐世特、Mobileye 數值不變）。五家中位數由耐世特的 11.0 倍移到舍弗勒的 14.2 倍，加權目標價由 2,649 日圓上升，評等同為買進；舍弗勒的倍數是重組期低基期撐高的，另加「同業擴到九家」一案（中位數回到約 11 倍）。
 - v0.2（同業改為九家，12 月 25 日）：基準同業由五家改為九家（另加 HL 萬都、BorgWarner、Aptiv、捷太格特），因為五家的中位數落在重組期盈餘被壓低的舍弗勒，不代表產業。四家的股價更新到 12 月 23 日、盈餘統一為往後 12 個月。中位數由 14.2 倍回到 11.0 倍（耐世特），加權目標價由 2,931 降到約 2,649 日圓，評等同為買進；原五家口徑改列敏感度。
