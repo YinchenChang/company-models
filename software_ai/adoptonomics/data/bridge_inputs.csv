@@ -22,9 +22,9 @@ BR_GptWAU,ChatGPT 週活躍用戶,9,億人,2026-02,Interested-party,,https://tec
 BR_GptWAUPrev,同上，前值,8,億人,2025-10,Interested-party,,https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users
 BR_GeminiMAU,Gemini 應用程式月活躍用戶,10,億人,2026Q3,Interested-party,原文「10 億以上」,https://ppc.land/gemini-app-gains-350m-users-in-a-year-to-pass-1bn-alphabet-says/
 BR_GeminiMAUPrev,同上，一年前,6.5,億人,2025Q3,Interested-party,,https://ppc.land/gemini-app-gains-350m-users-in-a-year-to-pass-1bn-alphabet-says/
-BR_Menlo,企業 AI 部署支出（年化）,176.8,十億美元,2026-09,Interested-party,近 400 位美國決策者問卷加由下而上模型；只含部署支出（開發端 102.5 另計）；市場規模是美國或全球，原文未寫,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+BR_Menlo,企業 AI 部署支出（年化）,176.8,十億美元,2026-09,Interested-party,近 400 位美國決策者問卷加由下而上模型；只含部署支出（開發端 102.5 另計）；市場規模是美國或全球，原文未寫；Menlo 是 Anthropic 的股東,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
 BR_MenloPrev,同上，前一年,33,十億美元,2025（2026 年版回溯值）,Interested-party,,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
-BR_MenloApp,同上，其中應用層,77,十億美元,2026-09,Interested-party,約值,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+BR_MenloApp,同上，其中應用層,77.3,十億美元,2026-09,Interested-party,原文 77.3；Menlo 是 Anthropic 的股東,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
 BR_Wage,美國薪資總額（年率）,13504.412,十億美元,2026Q2,Verified,"BEA，經 FRED A4102C1Q027SBEA（2026-09-30 年度修訂後版本；修訂前為 13,386.754）",https://fred.stlouisfed.org/series/A4102C1Q027SBEA
 BR_GoogleTok,Google 全產品每月處理 token（未校準、未分層級）,3200,兆 token／月,2026-05,Interested-party,權威在 AI供應鏈；本檔只作試算輸入，待 AI供應鏈 登錄,https://www.theregister.com/ai-ml/2026/05/19/google-touts-tokenmaxxing-huge-capex-and-ai-agents-at-i/o/5242983
 BR_GoogleTokPrev,同上，一年前,480,兆 token／月,2025-05,Interested-party,同上,https://www.theregister.com/ai-ml/2026/05/19/google-touts-tokenmaxxing-huge-capex-and-ai-agents-at-i/o/5242983
@@ -32,3 +32,23 @@ BR_KWHours,知識工作總工時（全球，每月）,160,十億小時／月,假
 BR_KWHoursLo,同上，低端,96,十億小時／月,6 億人,Assumed,,
 BR_KWHoursHi,同上，高端,192,十億小時／月,12 億人,Assumed,,
 BR_IndirectK,間接投入倍數（整合、驗證、人工複核等 ÷ 直接 AI 支出）,2,倍,假設,Assumed,無實證依據；只作敏感度,
+BR_MenloAppPrev,同上，應用層前一年,19,十億美元,2025（2026 年版回溯值）,Interested-party,Menlo 是 Anthropic 的股東,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+BR_MenloCoding,同上，應用層中的寫程式,34.0,十億美元,2026-09,Interested-party,一年 7.7 倍；Menlo 是 Anthropic 的股東,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+BR_MenloLabs,同上，付給 Anthropic、OpenAI、Google 三家的部分,122.7,十億美元,2026-09,Interested-party,含三家自家應用 40.0；占部署支出 69%；Menlo 是 Anthropic 的股東,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+BR_MenloNative,同上，應用層由 AI 原生業者（含模型商）拿到的比例,77,%,2026-09,Interested-party,前一年 63%；其餘 23% 為既有軟體公司（由本數反推）；Menlo 是創投，持有 AI 原生公司,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+BR_MenloNativePrev,同上，前一年,63,%,2025,Interested-party,,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
+BR_RampMed,Ramp 每名員工每月 AI 支出，中位數企業,16.10,美元／月,2026-11,Interested-party,上月 16.22；樣本為 Ramp 客戶中有付費買 AI 的企業,https://ramp.com/data/ai-index
+BR_RampTop10,同上，前 10% 企業,739.87,美元／月,2026-11,Interested-party,上月 788.38,https://ramp.com/data/ai-index
+BR_RampTop1,同上，前 1% 企業,9656.30,美元／月,2026-11,Interested-party,"上月 10,146.11；原頁定義：該組內的中位數，只含有付費買 AI 的企業",https://ramp.com/data/ai-index
+BR_OaiH1_2025,OpenAI 2025 上半年營收,4.3,十億美元,2025H1,Interested-party,The Information 2025-09-30 報導、Reuters 轉述（約值）；上游 openai 模型尚未登錄，只用來推算下半年每季平均,https://www.thestar.com.my/tech/tech-news/2025/09/30/openai039s-first-half-revenue-rises-16-to-about-43-billion-the-information-reports
+BR_RampTop1Prev,Ramp 每名員工每月 AI 支出：前 1% 企業（上月）,10146.11,美元／月,2026-10,Interested-party,,https://ramp.com/data/ai-index
+BR_RampShare,Ramp 客戶的 AI 支出占企業支出（不含薪資）,5.68,%,2026-11,Interested-party,樣本為 Ramp 客戶,https://ramp.com/data/ai-index
+BR_RampSharePrev,同上，上月,5.36,%,2026-10,Interested-party,,https://ramp.com/data/ai-index
+BR_Canary,美國 22–25 歲 AI 高暴露職業就業：低於「與低暴露同齡者同步」水準的幅度,19,%,2026-06,Interested-party,史丹佛數位經濟實驗室依 ADP 薪資資料；作者聲明是描述性結果、不是因果估計，也未見全經濟範圍的替代,https://digitaleconomy.stanford.edu/news/canariesaug26/
+BR_CanaryPrev,同上，前一年資料版本,15,%,2025-07,Interested-party,,https://digitaleconomy.stanford.edu/news/canariesaug26/
+BR_TP_LFL9M,Teleperformance（客服外包）營收同口徑年增,-1.5,%,2026 前九月,Verified,取自 repo 個股事實檔 software_ai/teleperformance/data/facts_teleperformance.csv,https://www.finanznachrichten.de/nachrichten-2026-11/70049409-teleperformance-tp-q3-2026-revenue-004.htm
+BR_TP_LFLQ3X,Teleperformance 營收同口徑年增，不含內容審核業務,2.0,%,2026Q3,Verified,同上；公司稱內容審核下滑來自「加速自動化」與轉往低成本地區交付（2026-11-05 公告 Americas 段）,https://www.finanznachrichten.de/nachrichten-2026-11/70049409-teleperformance-tp-q3-2026-revenue-004.htm
+BR_TP_GuideLo,Teleperformance 2026 全年營收同口徑指引下緣（2026-11-05 下修；原 0% 至 +2%）,-2.5,%,FY2026,Interested-party,同上,https://www.finanznachrichten.de/nachrichten-2026-11/70049409-teleperformance-tp-q3-2026-revenue-004.htm
+BR_TP_GuideHi,同上，上緣,-1.5,%,FY2026,Interested-party,同上,https://www.finanznachrichten.de/nachrichten-2026-11/70049409-teleperformance-tp-q3-2026-revenue-004.htm
+BR_TP_LFLQ3,Teleperformance 營收同口徑年增（全部業務）,-1.2,%,2026Q3,Verified,同上,https://www.finanznachrichten.de/nachrichten-2026-11/70049409-teleperformance-tp-q3-2026-revenue-004.htm
+BR_MenloDev,Menlo 另列的開發端 AI 支出（不在部署支出內）,102.5,十億美元,2026-09,Interested-party,與 BR_Menlo 不重疊；Menlo 是 Anthropic 的股東,https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/
