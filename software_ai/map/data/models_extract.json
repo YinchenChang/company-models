@@ -11823,8 +11823,8 @@
   }
  },
  "adoptonomics": {
-  "file": "software_ai/adoptonomics/dist/20261226_Adoptonomics_v0.5.xlsx",
-  "version": "v0.5",
+  "file": "software_ai/adoptonomics/dist/20261226_Adoptonomics_v0.5.1.xlsx",
+  "version": "v0.5.1",
   "median": {
    "value": 4.67407850385995,
    "cell": "Basket!B106"

@@ -40,7 +40,6 @@ BR_MenloNativePrev,同上，前一年,63,%,2025,Interested-party,,https://menlov
 BR_RampMed,Ramp 每名員工每月 AI 支出，中位數企業,16.10,美元／月,2026-11,Interested-party,上月 16.22；樣本為 Ramp 客戶中有付費買 AI 的企業,https://ramp.com/data/ai-index
 BR_RampTop10,同上，前 10% 企業,739.87,美元／月,2026-11,Interested-party,上月 788.38,https://ramp.com/data/ai-index
 BR_RampTop1,同上，前 1% 企業,9656.30,美元／月,2026-11,Interested-party,"上月 10,146.11；原頁定義：該組內的中位數，只含有付費買 AI 的企業",https://ramp.com/data/ai-index
-BR_OaiH1_2025,OpenAI 2025 上半年營收,4.3,十億美元,2025H1,Interested-party,The Information 2025-09-30 報導、Reuters 轉述（約值）；上游 openai 模型尚未登錄，只用來推算下半年每季平均,https://www.thestar.com.my/tech/tech-news/2025/09/30/openai039s-first-half-revenue-rises-16-to-about-43-billion-the-information-reports
 BR_RampTop1Prev,Ramp 每名員工每月 AI 支出：前 1% 企業（上月）,10146.11,美元／月,2026-10,Interested-party,,https://ramp.com/data/ai-index
 BR_RampShare,Ramp 客戶的 AI 支出占企業支出（不含薪資）,5.68,%,2026-11,Interested-party,樣本為 Ramp 客戶,https://ramp.com/data/ai-index
 BR_RampSharePrev,同上，上月,5.36,%,2026-10,Interested-party,,https://ramp.com/data/ai-index

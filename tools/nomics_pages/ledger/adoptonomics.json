@@ -79,9 +79,9 @@
  {
   "page": "Adoptonomics",
   "fig": "圖1",
-  "label": "OpenAI 2025 上半年營收",
+  "label": "OpenAI 上半年營收（媒體約值）（2025 上半年，十億美元）",
   "value": 4.3,
-  "source": "bridge_inputs.csv BR_OaiH1_2025"
+  "source": "openai/data/inputs/src.csv SRC_OAI_161"
  },
  {
   "page": "Adoptonomics",
@@ -1942,8 +1942,8 @@
   "page": "Adoptonomics",
   "fig": "頁首",
   "label": "Adoptonomics 模型版本與日期",
-  "value": "v0.5｜2026-12-26",
-  "source": "20261226_Adoptonomics_v0.5.xlsx"
+  "value": "v0.5.1｜2026-12-26",
+  "source": "20261226_Adoptonomics_v0.5.1.xlsx"
  },
  {
   "page": "Adoptonomics",
