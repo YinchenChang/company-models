@@ -3168,32 +3168,32 @@
    "status": "ok",
    "ccy": "JPY",
    "price": {
-    "value": 8018,
+    "value": 8309,
     "cell": "Val!B29",
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
-    "label": "現價（2026-12-23 收盤）",
-    "date": "2026-12-23"
+    "label": "現價（2026-12-25 收盤）",
+    "date": "2026-12-25"
    },
    "dcf": {
-    "value": 7634.17500341118,
+    "value": 7636.87411436022,
     "cell": "Val!B25",
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 9053.81482539519,
+    "value": 9114.23886719711,
     "cell": "Val!B26",
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 8343.99491440319,
+    "value": 8375.55649077866,
     "cell": "Val!B27",
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；目標時點 12 個月）"
    },
    "upside": {
-    "value": 0.0406578840612606,
+    "value": 0.00801016858570991,
     "cell": "Val!B30",
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
     "label": "加權目標價上檔空間（持有期間 12 個月，非年化）"
@@ -3212,9 +3212,9 @@
    },
    "scen": {
     "values": [
-     10376.3479792954,
-     8534.87102162654,
-     5929.88963506429
+     10409.3616767694,
+     8566.61114252849,
+     5959.64200128829
     ],
     "cells": [
      "Val!B23",
@@ -3225,7 +3225,7 @@
     "label": "各情境加權目標價（w_dcf×DCF＋(1−w_dcf)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 7810.19353908024,
+    "value": 7812.95341009113,
     "cell": "Val!B41",
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
     "label": "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）"
