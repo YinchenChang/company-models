@@ -16,7 +16,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
 
 # 估值面另加的鍵（swp.VAL 沒列、但屬估值方法、同業倍數口徑或資產負債表設定的鍵；2026-12-19 核對 J 的 B-11、B-17）
-VAL2 = {"ps_db", "ps_ex_crwd", "peer_ps", "ps_med_in", "ps_nci_flag", "ps_only", "psg_only", "ps_ovr", "ps_use_db", "rm_adj", "ev_med", "cmp_sbc",
+VAL2 = {"ps_db", "ps_ex_crwd", "peer_ps", "ps_med_in", "ps_nci_flag", "ps_only", "psg_only", "ps_ovr", "ps_use_db", "cmp_gp", "rm_adj", "ev_med", "cmp_sbc",
         "ext_on", "ext_cx", "ext_only_cx0", "sbc_conv", "sh_out", "cash_hc", "cash_x", "cash_v", "nci_v", "nci_mode", "lease_on", "lease_x", "lease_v", "lease_op"}
 
 
@@ -29,7 +29,7 @@ def is_val2(key):
 # 「倍數」單獨出現時多半是營運量（token 倍數、相對線模型的倍數、成長倍數），只有和估值字樣同時出現才算估值面。
 VAL_KW = re.compile(r"相對倍數|倍數調整|同業|P ?[/／] ?[ESB](?![A-Za-z])|PSG|本益比|EV ?[/／]|企業價值|權重|折現率|WACC|β|風險溢酬|終值|永續|RONIC|新投資報酬率"
                     r"|股數|稀釋|RSU|PSU|選擇權|沒收|庫藏股|買回|回購|增資|發行價|股利|配息|派息|股本|計入比例|控股折價|有息負債|淨負債|債務|淨現金|現金折減|交割現金|金融資產|金融商品|有價證券|長期投資|策略(性)?投資|投資計入|非營業|非營運"
-                    r"|持股|非控制權益|少數股權|匯率口徑|稅率|可轉債|converted|加回股票薪酬|股票薪酬加回|是否加回")
+                    r"|持股|非控制權益|少數股權|股權價值|匯率口徑|稅率|可轉債|converted|加回股票薪酬|股票薪酬加回|是否加回")
 VAL_KW2 = re.compile(r"(現金|金融資產|理財|投資).{0,12}收益率|權益法投資(?!.*(收益|損益))|倍數(相對|的分母)|群組倍數")
 
 
@@ -593,15 +593,16 @@ def make(key, out_html, out_json):
         if isinstance(v, float):
             cand.append((j, a, v))
     tot = raw("PL", f"{cc_chk}{j_rev['B']}")
+    # 2026-12-26 起（重出的頁才生效）：單車營收、每台營收是單價不是分部；預測期全為 0 的空分部不列；
+    # 先找加總與合併營收完全相等的組合，找不到才放寬到 0.3%（否則子列會和母分部重複堆疊，或單價混進營收）
+    cand = [x for x in cand if not re.match(r"(單車|每車|每台)", x[1]) and any(isinstance(raw("PL", f"{cc}{x[0]}"), float) and raw("PL", f"{cc}{x[0]}") for cc in COLS)]
     segs = None
-    for k in range(len(cand), 0, -1):
-        for comb in itertools.combinations(cand, k):
-            if abs(sum(x[2] for x in comb) - tot) <= max(abs(tot) * 0.003, 1e-6) and (k > 1):
-                segs = comb
+    for tol in (max(abs(tot) * 1e-7, 1e-6), max(abs(tot) * 0.003, 1e-6)):
+        for k in range(len(cand), 1, -1):
+            segs = next((comb for comb in itertools.combinations(cand, k) if abs(sum(x[2] for x in comb) - tot) <= tol), None)
+            if segs or len(cand) > 14:
                 break
         if segs:
-            break
-        if len(cand) > 14:
             break
     if segs and any(x[1].startswith("用途：") for x in segs) and not all(x[1].startswith("用途：") for x in segs):
         segs = [x for x in segs if x[1].startswith("用途：")] or segs

@@ -1,0 +1,30 @@
+name,low,base,high,unit,source
+tok_gw_sol_H100,6743.456413071359,33634.91632511799,69299.58362357099,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_GB200,163715.8504759536,163715.8504759536,267005.45839222294,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_GB300,212334.32142188723,212334.32142188723,302245.54150001355,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_VR200,188616.3142777224,318984.89781905327,534391.1665802639,兆 token/GW/年,Tokenomics data/results/perf_cases.csv tok_gw_year（Sol）
+tok_gw_sol_TPUv7,15711.132749225719,52053.298409313735,57048.31189303576,兆 token/GW/年,Tokenomics data/results/perf_nonnv_cases.csv tok_gw_year（Sol）
+tok_gw_sol_Trn3,50106.198786061876,67973.52548496766,130284.169118356,兆 token/GW/年,Tokenomics data/results/perf_nonnv_cases.csv tok_gw_year（Sol）
+price_change_g,-0.2,-0.09,0.05,/年,Tokenomics data/inputs/cap_in.csv ci_r226（Derived：三家中階牌價合併迴歸）
+ru2_tok_gw_sol,284900,322200,392900,兆 token/GW/年,Tokenomics docs/evidence/20261226_RubinUltra_雙晶粒查證.md 第 5 節（情境試算）
+ru2_capex_it,33.33,37.59,46.9,十億美元/GW,同上（高＝機架價 1.25 倍）
+ru2_hold,11.16,12.23,14.6,十億美元/GW/年,同上
+life_L_g15,,0.6071175667410144,,倍,Tokenomics cap_in 模組重算：ci_r226＝-0.15，其他輸入不變，讀 ci_r314（L1_LTotalDisc）
+life_L_g20,,0.5402245676753942,,倍,"Tokenomics cap_in 的 ci_r314（L1_LTotalDisc）算式：ci_r226＝-0.2，其他輸入不變；同一算式重現 -0.09、-0.15 的模組值"
+lab_ye_oai_2025,,1.9,,GW,wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）
+lab_ye_oai_2026,,5,,GW,wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）
+lab_ye_oai_2027,,11,,GW,wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）
+lab_ye_ant_2025,,1.4,,GW,wattonomics/data/inputs/in.csv usr_ant（報導的年底值；2027 年 約 10，媒體轉述）
+lab_ye_ant_2026,,5,,GW,wattonomics/data/inputs/in.csv usr_ant（報導的年底值；2027 年 約 10，媒體轉述）
+lab_ye_ant_2027,,10,,GW,wattonomics/data/inputs/in.csv usr_ant（報導的年底值；2027 年 約 10，媒體轉述）
+px_g_oai,,-0.044,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：OpenAI 分開迴歸，2024-05 至 2026-10
+px_g_ant,,-0.194,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：Anthropic 分開迴歸，2024-05 至 2026-10
+px_g_goog,,-0.026,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：Google 分開迴歸，2024-05 至 2026-10
+px_g_2410,,0.168,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：三家合併，改由 2024-10 起算
+px_g_nocache,,0,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：三家合併，快取一律以原價計（原文「約 0%」）
+px_lag_years,,1.125,,年,company-models markets/invest_map/README.md v0.6.22：2026 年第二季中點到 VR200 第一年（2027 年）中點，兩頁共用同一口徑
+oai_rev30_e05,,113.6,,十億美元,company-models openai/CHANGELOG.md v0.6.9：價格彈性合計 -0.5 時的 2030 年營收
+oai_rev30_e15,,141.8,,十億美元,company-models openai/CHANGELOG.md v0.6.9：價格彈性合計 -1.5 時的 2030 年營收
+elas_nber,,-1.11,,彈性,openai/data/inputs/inp.csv INP_048 備註：Demirer 等，NBER w34608（OpenRouter 開源模型換供應商的短期估計）
+elas_nber_se,,0.22,,彈性,同上（標準誤）
+px_g_event,,-0.308,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（全期事件法，三家合併；Derived）
