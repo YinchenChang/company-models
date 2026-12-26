@@ -7,7 +7,7 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 本專案未查
 fiscal_year_end: 6 月底（FY2027＝2026-07-01 至 2027-06-30）
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -53,12 +53,12 @@ FY2026 營收 21,947.4 百萬美元 [本專案：facts_adp.csv，Verified]。
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Paychex（PAYX） | 中小企業薪資、人資外包與 PEO；含 Paycor | P/S 5.92 倍 | [本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/adp.csv] |
-| Paycom（PAYC） | 單一資料庫的薪資與人資 SaaS（中型企業） | P/S 4.91 倍 | [本專案：同上] |
-| Workday（WDAY） | 大型企業人資雲，按員工數訂閱；本圖另列 | P/S 3.74 倍 | [本專案：同上] |
-| Intuit（INTU） | QuickBooks Payroll，與 ADP 中小企業薪資直接競爭；本圖另列 | P/S 3.34 倍 | [本專案：同上] |
+| Paychex（PAYX） | 中小企業薪資、人資外包與 PEO；含 Paycor | P/S 6.09 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_adp.json] |
+| Paycom（PAYC） | 單一資料庫的薪資與人資 SaaS（中型企業） | P/S 4.96 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_adp.json] |
+| Workday（WDAY） | 大型企業人資雲，按員工數訂閱；本圖另列 | P/S 3.81 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_adp.json] |
+| Intuit（INTU） | QuickBooks Payroll，與 ADP 中小企業薪資直接競爭；本圖另列 | P/S 3.42 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_adp.json] |
 
-- 同業 P/S 中位 4.33 倍，ADP 5.51 倍（2026-12-18 現價口徑；ADP 營收含 PEO 福利代收付，扣除後為 6.99 倍）[本專案：README 同業節，Derived]。
+- 同業 P/S 中位 4.39 倍，ADP 5.63 倍（2026-12-24 現價口徑；ADP 營收含 PEO 福利代收付，扣除後倍數更高）[本專案：20261224_ADP個股模型_v0.2.xlsx In!E53、E57；README 同業節，Derived]。
 - 同業 P/S 中位由 2022–2025 年約 8–10 倍跌到 2025 年底以來 4.0–5.8 倍，ADP 自身跌幅較小 [本專案：README「相對倍數怎麼讀」，Derived]。
 - Paylocity、TriNet、Insperity、Dayforce 不在共用收盤檔，未列為同業 [本專案：README 同業節]。
 

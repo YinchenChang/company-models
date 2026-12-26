@@ -7,7 +7,7 @@ hq: 美國加州聖塔克拉拉 [外部・未經本專案檢核]
 founded: 2004 [外部・未經本專案檢核]
 employees: 本專案未建立
 fiscal_year_end: 12 月底（會計年度＝日曆年）[本專案：arista/README.md]
-asof: 2026-10-25
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -22,19 +22,19 @@ asof: 2026-10-25
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| AI | AI 後端、前端與 scale-across | 18.1%（US$1.63B） | FY2025 | [本專案：20261121_Arista個股模型_v0.5.7.xlsx Q!B17、Q!B19] |
-| 非 AI | 雲端前端、企業、園區 | 81.9%（US$7.38B） | FY2025 | [本專案：20261121_Arista個股模型_v0.5.7.xlsx Q!B18；換算] |
-| AI | 同上（公司目標「至少 3.5B」） | 26.2%（US$3.5B） | FY2026 錨點 | [本專案：20261121_Arista個股模型_v0.5.7.xlsx Q!G17、Q!G19] |
-| 非 AI | 同上 | 73.8%（US$9.9B） | FY2026 錨點 | [本專案：20261121_Arista個股模型_v0.5.7.xlsx Q!G18；換算] |
+| AI | AI 後端、前端與 scale-across | 18.1%（US$1.63B） | FY2025 | [本專案：20261225_Arista個股模型_v0.6.xlsx Q!B17、Q!B19] |
+| 非 AI | 雲端前端、企業、園區 | 81.9%（US$7.38B） | FY2025 | [本專案：20261225_Arista個股模型_v0.6.xlsx Q!B18；換算] |
+| AI | 同上（公司目標「至少 3.5B」） | 26.2%（US$3.5B） | FY2026 錨點 | [本專案：20261225_Arista個股模型_v0.6.xlsx Q!G17、Q!G19] |
+| 非 AI | 同上 | 73.8%（US$9.9B） | FY2026 錨點 | [本專案：20261225_Arista個股模型_v0.6.xlsx Q!G18；換算] |
 
-- 營收 FY2025 US$9.01B → FY2026 錨點 13.4B（1Q26–3Q26 實績＋4Q26 公司指引；公司 8 月曾由 11.5B 上修）[本專案：20261121_Arista個股模型_v0.5.7.xlsx Q!A2、Q!B4、Q!G4；先驗比對_Arista_20261024.md 資料表]。
+- 營收 FY2025 US$9.01B → FY2026 錨點 13.4B（1Q26–3Q26 實績＋4Q26 公司指引；公司 8 月曾由 11.5B 上修）[本專案：20261225_Arista個股模型_v0.6.xlsx Q!A2、Q!B4、Q!G4；先驗比對_Arista_20261024.md 資料表]。
 - 2026 年 AI 3.5B 內含 scale-across 約 1.2B；園區網路目標至少 1.25B（公司展望）[本專案：先驗比對_Arista_20261024.md 資料表]。產品／服務拆分：本專案未建立。
-- non-GAAP 毛利率 FY2025 64.6%、FY2026 錨點 63.2%；營業利益率 48.8% [本專案：20261121_Arista個股模型_v0.5.7.xlsx Q!B6、Q!G6、Q!G9]。
+- non-GAAP 毛利率 FY2025 64.6%、FY2026 錨點 63.2%；營業利益率 48.8% [本專案：20261225_Arista個股模型_v0.6.xlsx Q!B6、Q!G6、Q!G9]。
 
 ## 市場定位與產業位置
 - IDC 2Q26 資料中心乙太網路交換器（全部速率）：NVIDIA 20.4% 第 1、Arista 18.7% 第 2、Cisco 18.2% [本專案：先驗比對_Arista_20261024.md 資料表]。
 - Dell'Oro 2025 AI 後端乙太網路：Celestica（白牌）與 NVIDIA 並列第一、合計約 50%，Arista 第 3 [本專案：先驗比對_Arista_20261024.md 資料表]。
-- 本專案推算 Arista 在 AI 乙太網路的有效份額：FY2026 14.6% → FY2028 13.1%（情境 A）[本專案：20261121_Arista個股模型_v0.5.7.xlsx Recon!C11、Recon!C15]。
+- 本專案推算 Arista 在 AI 乙太網路的有效份額：FY2026 14.6% → FY2027 19.7% → FY2028 18.6%（情境 A；2027 年依公司 AI 營收目標約 US$7B 倒算）[本專案：20261225_Arista個股模型_v0.6.xlsx Units!C8:E8、In!H24]。
 - 客戶集中：2025 年兩家客戶 26%、16%，合計 42%（Next Platform 指為微軟、Meta）[本專案：先驗比對_Arista_20261024.md 資料表]。
 
 ## 管理層與經營風格
@@ -54,7 +54,7 @@ asof: 2026-10-25
 | Cisco | 資料中心交換器 | 18.2%（IDC 2Q26） | [本專案：先驗比對_Arista_20261024.md 資料表] |
 | Celestica（白牌，用 Broadcom 晶片） | AI 後端交換器 | 與 NVIDIA 合計約 50%（Dell'Oro 2025） | [本專案：先驗比對_Arista_20261024.md 資料表] |
 
-- 本專案網通模型：AI scale-out 交換器市場 2026 US$32.1B → 2027 61.1B [本專案：先驗比對_Arista_20261024.md 資料表（markets/network v0.2.2）]。
+- 本專案網通模型：AI scale-out 交換器市場 2026 US$32.1B → 2027 44.5B [本專案：20261225_Arista個股模型_v0.6.xlsx In!E5、E6]。
 - 乙太網路占 AI 後端比例假設 2026 75% → 2029 85%，InfiniBand 縮小 [本專案：arista/README.md 驅動因子]。
 
 ## 主要客戶
@@ -82,21 +82,19 @@ asof: 2026-10-25
 ## 近期重大事件
 - 2026-11-03｜3Q26 財報：營收約 US$36.6 億（年增 58.5%、季增 20.5%，高於原指引 US$33 億）、non-GAAP 營益率 49.1%、non-GAAP EPS US$1.20；4Q26 指引營收 US$39–40 億、non-GAAP 營益率 48–49%、non-GAAP EPS US$1.26–1.30｜AI 乙太網交換器需求與高營益率 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-22｜股價單日大跌；媒體歸因於前波漲多獲利了結、執行長與財務長依預定計畫賣股、多家目標價下修 [外部新聞：TradingKey]
-- 2026-10-21｜TD Cowen 目標價由 250 下修到 205 美元 [本專案：先驗比對_Arista_20261024.md 資料表]
 - 2026-10-09～16｜股價自歷史高點連跌一週；Reuters 指市場擔心舉債建 AI 基礎設施的業者能否回本，非公司本身利空 [外部新聞：TIKR 引 Reuters]
 - 2026-10-07｜發表 Etherlink SU-144 機架級（scale-up）乙太網路設計，合作夥伴含 Meta、微軟，未揭露訂單｜往 NVLink 主導的 scale-up 延伸 [外部新聞：TIKR]
 - 2026-09-11｜IDC 2Q26 報告：NVIDIA 超越 Arista 成為資料中心乙太網路交換器第一 [本專案：先驗比對_Arista_20261024.md 資料表]
 - 2026-08-04｜2Q26 財報：營收約 US$3.0B（年增 37.7%）；全年營收指引上修到 12.6B、AI 至少 3.5B [本專案：先驗比對_Arista_20261024.md 資料表]
 
 ## 需要觀察的事項
-- AI 乙太網路份額｜份額相對值 0.80／0.70 使 FY2028 EPS −8.8%，是最大變數 [本專案：arista/README.md 結果]｜3Q26 財報 2026-11-03
-- 市場規模與供給｜模型 FY2027 EPS 5.47 高於市場一截，來自網通模型 2027 年 scale-out 交換器 +90%；市場 ×0.8 使 FY2027 EPS −7.8% [本專案：arista/README.md 結果]｜同上，及公司 2027 展望
-- 顆數情境｜情境 C（顆數 ×0.6）使 FY2028 EPS −17.1% [本專案：arista/README.md 結果]｜NVIDIA、雲端業者資本支出
-- 估值｜現價 US$172.37（2026-10-23 收盤，與網站同日）÷ FY2027 EPS＝31.5x；十年 GAAP P/E 中位數 35.8x [本專案：arista/README.md 估值]｜同上
-- AI 毛利率｜假設 AI 毛利率比非 AI 低 6 個百分點，雲端占比上升使毛利率下滑 [本專案：arista/README.md 驅動因子（In 頁 D 節）]｜同上
+- AI 乙太網路份額｜2027 年 AI 營收只到 US$6B、之後份額回落，使 FY2028 EPS −12.1%，是最大變數之一 [本專案：20261225_Arista個股模型_v0.6.xlsx Sens!L5]｜4Q26 財報、公司 2027 年 AI 營收約 US$7B 的進度
+- 市場規模與供給｜模型 FY2027 EPS 5.99 美元（情境 A）；AI scale-out 交換器市場 ×0.8 使 FY2027 EPS −7.0% [本專案：20261225_Arista個股模型_v0.6.xlsx Sens!F4、G9]｜同上
+- 顆數情境｜情境 C（CY2028 顆數 ×0.6、CY2029 ×0.512）使 FY2028 EPS −18.5% [本專案：20261225_Arista個股模型_v0.6.xlsx Sens!L17]｜NVIDIA、雲端業者資本支出
+- AI 毛利率｜假設 AI 毛利率比非 AI 低 6 個百分點，雲端占比上升使毛利率下滑 [本專案：20261225_Arista個股模型_v0.6.xlsx In!E38、H38]｜同上
 
 ## 來源
-1. 本專案：`arista/README.md`；`arista/dist/20261121_Arista個股模型_v0.5.7.xlsx`（Q、Recon）；AI半導體 `先驗比對_Arista_20261024.md`
+1. 本專案：`arista/README.md`；`arista/dist/20261225_Arista個股模型_v0.6.xlsx`（Q、In、Units、Sens）；AI半導體 `先驗比對_Arista_20261024.md`
 2. [Arista Networks Inc Stock (ANET) Moved Down by 7.22% on Oct 22](https://www.tradingkey.com/news/market-movers/262232985-market-movers-anet-20261022)（2026-10-22）
 3. [Arista Networks Stock Fell 18% From Its Record in One Week](https://www.tikr.com/blog/arista-networks-stock-fell-18-from-its-record-in-one-week-heres-what-the-selloff-missed-and-where-the-stock-could-go-by-2030)（2026-10）
 4. [Arista Networks management (Simply Wall St)](https://simplywall.st/stocks/de/tech/etr-1170/arista-networks-shares/management)（2026-10）

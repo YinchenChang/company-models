@@ -7,7 +7,7 @@ hq: 本專案未建立
 founded: 本專案未建立
 employees: 本專案未建立
 fiscal_year_end: 12 月 31 日 [本專案：celestica/README.md（曆年制）]
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -34,7 +34,7 @@ FY2025 營收 US$12.39B；2026 前三季 US$14.58B [本專案：celestica/data/f
 ## 市場定位與產業位置
 - AI 算力地圖：「伺服器組裝」次產業，公司重要性 2、市場位置 4（次產業內優先序 7 換算）[本專案：markets/invest_map/data/inputs/judgement.csv，判斷]。
 - 模型校準：2026 年約占 AI 資料中心交換器市場 19.9%、AI 客製 ASIC 系統市場 3.85%；份額是模型推論，公司不揭露 [本專案：celestica/README.md 方法，Assumed]。
-- 量跟著上游走：AI 交換器讀 Siliconomics 的 AI IT 資本支出與網通模型的交換器強度，ASIC 平台讀 Siliconomics 的 ASIC 出貨顆數 [本專案：celestica/README.md 方法；Siliconomics v0.24；markets/network v0.2.3]。
+- 量跟著上游走：AI 交換器讀 Siliconomics 的 AI IT 資本支出與網通模型的交換器強度，ASIC 平台讀 Siliconomics 的 ASIC 出貨顆數 [本專案：celestica/README.md 方法；Siliconomics v0.25；markets/network v0.2.3]。
 - 客戶集中：2026 前三季前三大客戶占營收 34%、16%、15% [本專案：celestica/build_celestica.py 命題文字，Verified：10-Q]。
 
 ## 管理層與經營風格
@@ -53,9 +53,11 @@ FY2025 營收 US$12.39B；2026 前三季 US$14.58B [本專案：celestica/data/f
 | 鴻海（2317） | 整櫃組裝最大廠，也做交換器；本圖另列 | 本專案未建立 | [本專案：同上] |
 | 廣達（2382） | 雲端 ODM，含 ASIC 機櫃；本圖另列 | 本專案未建立 | [本專案：同上] |
 | 緯穎（6669） | 雲端白牌伺服器 ODM（直接對手）；本圖另列 | 本專案未建立 | [本專案：同上] |
+| 智邦（2345） | 資料中心交換器；本圖另列 | 本專案未建立 | [本專案：celestica/README.md v0.2] |
 
-- 同業前瞻 P/E 中位 10.63 倍；Celestica 現價約為 2027 年共識調整後 EPS 的 10.96 倍 [本專案：celestica/README.md 命題 2，Derived]。
-- Sanmina、智邦不在收盤檔，未列為同業 [本專案：celestica/README.md 同業]。
+- 同業名單共 6 家（含智邦 2345），前瞻本益比中位數約 10.9 倍 [本專案：20261225_Celestica個股模型_v0.2.xlsx README!A4]。
+- 智邦的倍數用 2026-10-14 的財報前共識 [本專案：celestica/README.md v0.2]。
+- Sanmina 不在收盤檔，未列為同業 [本專案：celestica/README.md 同業]。
 
 ## 主要客戶
 - 財報揭露的客戶集中度：2026 前三季前三大客戶分別占營收 34%、16%、15%（未具名）[本專案：celestica/build_celestica.py 命題文字，Verified：10-Q]。
@@ -76,10 +78,10 @@ FY2025 營收 US$12.39B；2026 前三季 US$14.58B [本專案：celestica/data/f
 - 2026-08｜增資，淨額約 33.9 億美元 [本專案：celestica/data/inputs/in.csv cash_v，Verified]
 
 ## 需要觀察的事項
-- 2027–2029 年份額路徑｜份額倍數是最大的承重假設，全取區間低值時模型結果下修約四分之一 [本專案：celestica/README.md 敏感度承重輸入 1]｜2027 年第一季財報
-- ASIC 出貨顆數係數｜Siliconomics 2028 年基準顆數係數 0.653 是最大單點來源差 [本專案：celestica/README.md 待判斷]｜Siliconomics 下一版
-- CCS 分部利益率｜±1 個百分點影響目標價約 ∓11% [本專案：celestica/README.md 敏感度承重輸入 3]｜每季財報
+- 2027–2029 年份額路徑｜份額倍數是最大的承重假設，全取區間低值時目標價下修約 28% [本專案：20261225_Celestica個股模型_v0.2.xlsx Sens!D9]｜2027 年第一季財報
+- ASIC 出貨顆數係數｜Siliconomics 2028 年基準顆數係數 0.653 是最大單點來源差 [本專案：celestica/README.md 資料缺口與待確認]｜Siliconomics 下一版
+- CCS 分部利益率｜−1／+1 個百分點使目標價約 −11%／+11% [本專案：20261225_Celestica個股模型_v0.2.xlsx Sens!D30:D31]｜每季財報
 - 三層對帳中的年份｜Siliconomics 把 CY2027–CY2029 標為對帳中，模型並列兩讀數 [本專案：celestica/README.md 兩讀數]｜三層對帳結案
 
 ## 來源
-1. 本專案：`celestica/README.md`；`celestica/data/facts_celestica.csv`；`celestica/data/inputs/in.csv`；`celestica/dist/20261221_Celestica個股模型_v0.1.xlsx`；`markets/invest_map/data/inputs/judgement.csv`
+1. 本專案：`celestica/README.md`；`celestica/data/facts_celestica.csv`；`celestica/data/inputs/in.csv`；`celestica/dist/20261225_Celestica個股模型_v0.2.xlsx`；`markets/invest_map/data/inputs/judgement.csv`

@@ -7,7 +7,7 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 本專案未查
 fiscal_year_end: 12 月底
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -49,12 +49,12 @@ FY2025 合併營收 RMB 431,846M [本專案：data/facts_pdd.csv，Verified]。
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| 阿里巴巴 | 中國綜合電商 | 本圖另列（BABA-EC 列，個股模型 software_ai/alibaba）；P/S 1.31 倍 | [本專案：research_pdd.md (8)] |
-| 京東 | 中國綜合電商 | P/S 0.18 倍 | [本專案：research_pdd.md (8)] |
-| 美團、快手 | 即時零售與直播電商 | 本圖另列；P/S 0.88／0.56 倍 | [本專案：research_pdd.md (8)] |
-| Sea、MercadoLibre | 東南亞與拉美電商（Temu 的海外競爭者） | P/S 1.51／1.92 倍 | [本專案：research_pdd.md (8)] |
+| 阿里巴巴 | 中國綜合電商 | 本圖另列（BABA-EC 列，個股模型 software_ai/alibaba）；P/S 1.33 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
+| 京東 | 中國綜合電商 | P/S 0.19 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
+| 美團、快手 | 即時零售與直播電商 | 本圖另列；P/S 0.94／0.61 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
+| Sea、MercadoLibre | 東南亞與拉美電商（Temu 的海外競爭者） | P/S 1.55／2.02 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
 
-- 同業 P/S 中位 1.09 倍（2026-12-18 現價口徑）[本專案：research_pdd.md (8)，Derived]。
+- 同業 P/S 中位 1.13 倍（2026-12-24 現價口徑）[本專案：20261224_拼多多個股模型_v0.2.xlsx Val!B57，Derived]。
 
 ## 主要客戶
 - 財報揭露的客戶集中度：未找到；客戶為大量商家與消費者。

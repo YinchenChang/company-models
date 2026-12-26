@@ -7,11 +7,11 @@ hq: 美國加州舊金山 [外部・未經本專案檢核]
 founded: 1999 [外部・未經本專案檢核]
 employees: 83,334（FY2026 期末）[本專案：salesforce/data/research_salesforce.md (6)]
 fiscal_year_end: 1 月底（FY2027＝2026-02-01～2027-01-31）
-asof: 2026-11-23
+asof: 2026-12-26
 ---
 
 ## 一句話定位
-位在企業軟體的前台應用層（業務、客服、行銷），主要靠按席位收的訂閱費賺錢；AI 的爭點是代理（Agentforce）按任務收的新營收，能不能補回「AI 代理減少人工席位」造成的侵蝕，同時付得起推論成本 [本專案：salesforce/README.md 命題；20261117_Salesforce個股模型_v0.2.3.xlsx README!A3]。
+位在企業軟體的前台應用層（業務、客服、行銷），主要靠按席位收的訂閱費賺錢；AI 的爭點是代理（Agentforce）按任務收的新營收，能不能補回「AI 代理減少人工席位」造成的侵蝕，同時付得起推論成本 [本專案：salesforce/README.md 命題；20261224_Salesforce個股模型_v0.6.xlsx README!A3]。
 
 ## 公司在做什麼
 - 賣訂閱制雲端軟體：業務管理（CRM，記錄客戶與銷售過程）、客服、行銷與電商、Slack 協作、資料與整合。公司在 10-K 稱自己只有一個營運分部 [本專案：salesforce/data/research_salesforce.md (1)(2)]。
@@ -99,15 +99,15 @@ asof: 2026-11-23
 - 2026-08-05｜8-K 公布高階主管調整：Milano 升營運長，Vignone 接營收長，Kumar 掌工程，Tallapragada 退居顧問。重要性：產品與銷售兩條線同時換人 [外部・未經本專案檢核：Salesforce Dictionary 轉述，二手；SalesforceBen 證實 Milano 升任]。
 
 ## 需要觀察的事項
-- 席位是否壓縮｜模型以席位替代率分三情境；基準情境下 AI 淨效果（代理營收增量減席位侵蝕減推論成本）到 FY2032 為負 0.2 十億美元 [本專案：20261117_Salesforce個股模型_v0.2.3.xlsx README!A3]｜公司口述席位仍成長，但無數字；下一個時點 2026-12-02 的 Q3 財報 [外部・未經本專案檢核：Salesforce 投資人關係，Q3 FY27 日期公告]。
-- cRPO 年增｜模型失效條件之一是 Q3 FY27 固定匯率 cRPO 年增低於指引的 14% [本專案：20261117_Salesforce個股模型_v0.2.3.xlsx README!A22]｜2026-12-02。
-- Agentforce ARR 單季增量｜增量若轉負，代表 AI 變現動能逆轉；Q2 起口徑變寬，與前期不能直接比 [本專案：20261117_Salesforce個股模型_v0.2.3.xlsx README!A22；salesforce/data/research_salesforce.md (5)]｜2026-12-02。
-- 每任務推論成本占單價｜基準為 13%，超過就會侵蝕毛利 [本專案：20261117_Salesforce個股模型_v0.2.3.xlsx README!A8、A22]｜隨 Tokenomics 版本更新。
-- 定價模式轉變｜高階版採用率僅約 5%，Agentforce 訂單約一半來自點數續購；不限量合約（AELA）費率未公開 [本專案：salesforce/data/research_salesforce.md (5)]｜2026-12-02 法說。
-- 併購整合與槓桿｜Informatica 已併入；Contentful 預計 Q3 FY27 交割；$25B 加速回購預計 2026-10 結算 [本專案：salesforce/data/research_salesforce.md (4)(6)]｜2026-12-02，看股數與非流動債務。
+- 席位是否壓縮｜模型以席位替代率分三情境；基準情境下 AI 淨效果（代理營收增量減席位侵蝕減推論成本）到 FY2032 為負 0.3 十億美元（代理營收 5.1 − 席位侵蝕 4.3 − 推論成本 1.0）[本專案：20261224_Salesforce個股模型_v0.6.xlsx README!A3]｜公司口述席位仍成長，但無數字；下一個時點 Q4 FY27 財報（約 2027-02）。
+- cRPO 年增｜Q3 FY27 實績固定匯率年增 15%（高於 Q2 指引 14%，未觸發）；現行失效條件是 Q4 FY27 實績低於 Q3 新聞稿指引約 10% [本專案：20261224_Salesforce個股模型_v0.6.xlsx README!A22]｜Q4 FY27 財報（約 2027-02）。
+- AI 使用量指標｜Agentforce ARR（Q2 FY27 逾 1.5 十億美元）新聞稿已不再揭露，改看 Agentic Work Units（新口徑 Q3 72 億次，與舊口徑不可比）與 cRPO [本專案：20261224_Salesforce個股模型_v0.6.xlsx README!A22]｜Q4 FY27 財報。
+- 每任務推論成本占單價｜基準為 13%，超過就會侵蝕毛利 [本專案：20261224_Salesforce個股模型_v0.6.xlsx README!A8、A22]｜隨 Tokenomics 版本更新。
+- 定價模式轉變｜高階版採用率僅約 5%，Agentforce 訂單約一半來自點數續購；不限量合約（AELA）費率未公開 [本專案：salesforce/data/research_salesforce.md (5)]｜下一次法說。
+- 併購整合與槓桿｜Informatica 已併入；Contentful 預計 Q3 FY27 交割；$25B 加速回購已於 Q3 FY27 最終結算（見近期重大事件）[本專案：salesforce/data/research_salesforce.md (4)(6)]｜下一季財報，看股數與非流動債務。
 
 ## 來源
-1. 本專案：`software_ai/salesforce/data/research_salesforce.md`；`software_ai/salesforce/README.md`；`software_ai/salesforce/dist/20261117_Salesforce個股模型_v0.2.3.xlsx`（README 頁）；`software_ai/map/dist/data.json`；`software_ai/data/relmult_hist/out/salesforce.json`
+1. 本專案：`software_ai/salesforce/data/research_salesforce.md`；`software_ai/salesforce/README.md`；`software_ai/salesforce/dist/20261224_Salesforce個股模型_v0.6.xlsx`（README 頁）；`software_ai/map/dist/data.json`；`software_ai/data/relmult_hist/out/salesforce.json`
 2. [Salesforce Leadership](https://www.salesforce.com/company/leadership/)（2026-11-23 讀取）
 3. [Salesforce Completes Acquisition of Fin](https://investor.salesforce.com/news/news-details/2026/Salesforce-Completes-Acquisition-of-Fin/default.aspx)（2026-09-10）
 4. [Dreamforce 2026 announcements](https://www.salesforce.com/blog/dreamforce-2026-announcements/)（2026-09-28）

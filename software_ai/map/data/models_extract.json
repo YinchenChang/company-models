@@ -137,7 +137,25 @@
      "Seg!K94"
     ],
     "file": "software_ai/snowflake/dist/20261224_Snowflake個股模型_v0.5.xlsx",
-    "label": "AI 淨效果（AI 營收增量−核心侵蝕−推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（AI 營收增量−核心侵蝕−推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      21271.8260859269,
+      18437.4138067523,
+      15162.3383263008
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K122"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/snowflake/dist/20261224_Snowflake個股模型_v0.5.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -298,7 +316,25 @@
      "Val!D78"
     ],
     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（FY2032E，Thesis 頁；US$M）A／B／C"
+    "label": "AI 淨效果（FY2032E，Thesis 頁；US$M）A／B／C",
+    "basis": "毛利",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      12537.7185924036,
+      10594.9139444055,
+      8279.34626467133
+     ],
+     "cells": [
+      "PL!N11",
+      "PL!N51",
+      "PL!N91"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/datadog/dist/20261224_Datadog個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -452,7 +488,25 @@
      "Seg!L86"
     ],
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
-    "label": "AI 淨效果＝增量＋侵蝕－增量推論成本｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果＝增量＋侵蝕－增量推論成本｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      67101.2062977807,
+      52288.7241701307,
+      32780.2706784222
+     ],
+     "cells": [
+      "PL!L48",
+      "PL!L25",
+      "PL!L71"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -617,7 +671,25 @@
      "Thesis!K94"
     ],
     "file": "software_ai/crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（US$M）＝AI 增量營收 + 定價侵蝕 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝AI 增量營收 + 定價侵蝕 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      17522.2851456566,
+      13589.4202732839,
+      11111.7667331287
+     ],
+     "cells": [
+      "PL!K8",
+      "PL!K42",
+      "PL!K76"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -803,7 +875,25 @@
      "PL_C!K40"
     ],
     "file": "software_ai/paloalto/dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      31018.8920126237,
+      27835.9914028139,
+      24299.4351696919
+     ],
+     "cells": [
+      "PL_A!K16",
+      "PL!K16",
+      "PL_C!K16"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/paloalto/dist/20261224_Palo Alto Networks個股模型_v0.6.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -960,7 +1050,25 @@
      "PL!L118"
     ],
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（¥B）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（¥B）",
+    "basis": "營收減推論成本",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      424.652165967388,
+      385.811408090177,
+      330.293503794865
+     ],
+     "cells": [
+      "PL!L34",
+      "PL!L83",
+      "PL!L132"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -1126,7 +1234,25 @@
      "Seg!K64"
     ],
     "file": "software_ai/salesforce/dist/20261224_Salesforce個股模型_v0.6.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      72377.9306043451,
+      63010.2054587734,
+      55653.250568128
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K126"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/salesforce/dist/20261224_Salesforce個股模型_v0.6.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -1294,7 +1420,25 @@
      "Thesis!L105"
     ],
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（US$M）＝按任務營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝按任務營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      5941.80029686349,
+      5497.13574967463,
+      4981.38784114087
+     ],
+     "cells": [
+      "PL!L9",
+      "PL!L46",
+      "PL!L83"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -1467,7 +1611,25 @@
      "Seg!K70"
     ],
     "file": "software_ai/accenture/dist/20261224_Accenture個股模型_v0.5.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      97718.8583433209,
+      89421.9741443596,
+      75132.8958017042
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K138"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/accenture/dist/20261224_Accenture個股模型_v0.5.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -1614,7 +1776,25 @@
      "Seg!K66"
     ],
     "file": "software_ai/fujitsu/dist/20261224_Fujitsu個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（¥百萬）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（¥百萬）",
+    "basis": "營收減推論成本",
+    "unit": "百萬日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      4395319.23471598,
+      4115803.51082704,
+      3632316.8532894
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K136"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/fujitsu/dist/20261224_Fujitsu個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "未揭露",
@@ -1785,7 +1965,25 @@
      "Thesis!M89"
     ],
     "file": "software_ai/nri/dist/20261224_野村總研個股模型_v0.5.xlsx",
-    "label": "AI 淨效果（營收口徑）＝AI 新專案增量 − 價格侵蝕 − 推論成本｜FY2032E，情境 A／B／C（¥B）"
+    "label": "AI 淨效果（營收口徑）＝AI 新專案增量 − 價格侵蝕 − 推論成本｜FY2032E，情境 A／B／C（¥B）",
+    "basis": "營收減推論成本",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      1138.19904273035,
+      1087.91175263329,
+      1022.53827550711
+     ],
+     "cells": [
+      "PL!M16",
+      "PL!M52",
+      "PL!M88"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/nri/dist/20261224_野村總研個股模型_v0.5.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -1942,7 +2140,25 @@
      "Thesis!L45"
     ],
     "file": "software_ai/applovin/dist/20261224_AppLovin個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（營業利益口徑）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（營業利益口徑）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營業利益",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      34649.2620698417,
+      25846.5891560827,
+      16685.2535665019
+     ],
+     "cells": [
+      "PL!L51",
+      "PL!L8",
+      "PL!L94"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/applovin/dist/20261224_AppLovin個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -2097,7 +2313,25 @@
      "Val!D118"
     ],
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
-    "label": "AI 淨效果（營業利益，相對 FY2026）FY2032E：A／B／C（十億韓元）"
+    "label": "AI 淨效果（營業利益，相對 FY2026）FY2032E：A／B／C（十億韓元）",
+    "basis": "營業利益",
+    "unit": "十億韓元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      25967.1618007007,
+      25508.131381435,
+      24884.3916430338
+     ],
+     "cells": [
+      "PL!L35",
+      "PL!L85",
+      "PL!L135"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -2256,7 +2490,25 @@
      "Val!D87"
     ],
     "file": "software_ai/lycorp/dist/20261224_LY個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（營業利益）FY2032E：A／B／C（十億日圓）"
+    "label": "AI 淨效果（營業利益）FY2032E：A／B／C（十億日圓）",
+    "basis": "營業利益",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      3568.17586298164,
+      3514.38094254227,
+      3459.0214791148
+     ],
+     "cells": [
+      "PL!L26",
+      "PL!L71",
+      "PL!L116"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/lycorp/dist/20261224_LY個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "未揭露",
@@ -2450,7 +2702,25 @@
      "PL_C!K34"
     ],
     "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      9132.17088892413,
+      7956.70352762196,
+      6650.62868173065
+     ],
+     "cells": [
+      "PL_A!K10",
+      "PL!K10",
+      "PL_C!K10"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/zscaler/dist/20261224_Zscaler個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -2637,7 +2907,25 @@
      "PL_C!K51"
     ],
     "file": "software_ai/fortinet/dist/20261224_Fortinet個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本；營收口徑，未計入目標價影響）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本；營收口徑，未計入目標價影響）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      15659.132081957,
+      14101.088665252,
+      12369.9293133577
+     ],
+     "cells": [
+      "PL_A!K14",
+      "PL!K14",
+      "PL_C!K14"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/fortinet/dist/20261224_Fortinet個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -2820,7 +3108,25 @@
      "PL_C!K51"
     ],
     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      15285.8944115331,
+      13021.6238831823,
+      10639.2627510588
+     ],
+     "cells": [
+      "PL_A!K10",
+      "PL!K10",
+      "PL_C!K10"
+     ],
+     "label": "合併營收（單一應報導分部）",
+     "year": 2032,
+     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -3007,7 +3313,25 @@
      "Seg!K104"
     ],
     "file": "software_ai/mongodb/dist/20261224_MongoDB個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（AI 營收增量−核心侵蝕−推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（AI 營收增量−核心侵蝕−推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      7487.48331858475,
+      6569.04780120939,
+      5648.81729452455
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K120"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/mongodb/dist/20261224_MongoDB個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -3166,7 +3490,25 @@
      "Val!D105"
     ],
     "file": "software_ai/kakao/dist/20261224_Kakao個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（營業利益，相對 FY2026；不含既有 AI 分部虧損）FY2032E：A／B／C（十億韓元）"
+    "label": "AI 淨效果（營業利益，相對 FY2026；不含既有 AI 分部虧損）FY2032E：A／B／C（十億韓元）",
+    "basis": "營業利益",
+    "unit": "十億韓元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      12219.779327501,
+      11990.2982700196,
+      11697.7626370327
+     ],
+     "cells": [
+      "PL!L33",
+      "PL!L77",
+      "PL!L121"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/kakao/dist/20261224_Kakao個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -3324,7 +3666,25 @@
      "Val!D94"
     ],
     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（營業利益）FY2033E：A／B／C（十億日圓）"
+    "label": "AI 淨效果（營業利益）FY2033E：A／B／C（十億日圓）",
+    "basis": "營業利益",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      1300.04754171196,
+      1274.28355653165,
+      1232.25605570628
+     ],
+     "cells": [
+      "PL!L19",
+      "PL!L52",
+      "PL!L85"
+     ],
+     "label": "合併營收",
+     "year": 2033,
+     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -3487,7 +3847,25 @@
      "Val!D107"
     ],
     "file": "software_ai/kuaishou/dist/20261224_快手個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（EBITDA 層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+    "label": "AI 淨效果（EBITDA 層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）",
+    "basis": "EBITDA",
+    "unit": "百萬人民幣",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      169103.396128258,
+      149503.348128209,
+      134028.424660121
+     ],
+     "cells": [
+      "PL!L28",
+      "PL!L73",
+      "PL!L118"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/kuaishou/dist/20261224_快手個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -3660,7 +4038,25 @@
      "Thesis!M100"
     ],
     "file": "software_ai/nec/dist/20261224_NEC個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（營收口徑）＝AI 新專案增量 − 價格侵蝕 − 推論成本｜FY2032E，情境 A／B／C（¥B）"
+    "label": "AI 淨效果（營收口徑）＝AI 新專案增量 − 價格侵蝕 − 推論成本｜FY2032E，情境 A／B／C（¥B）",
+    "basis": "營收減推論成本",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      4585.07497130973,
+      4417.80074960162,
+      4200.34426138107
+     ],
+     "cells": [
+      "PL!M14",
+      "PL!M59",
+      "PL!M104"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/nec/dist/20261224_NEC個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -3833,7 +4229,25 @@
      "Thesis!N109"
     ],
     "file": "software_ai/samsungsds/dist/20261224_SamsungSDS個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（營收口徑）＝AI 新專案增量 ＋ AI 資料中心營收增量 − 價格侵蝕 − 推論成｜FY2032E，情境 A／B／C（₩B）"
+    "label": "AI 淨效果（營收口徑）＝AI 新專案增量 ＋ AI 資料中心營收增量 − 價格侵蝕 − 推論成｜FY2032E，情境 A／B／C（₩B）",
+    "basis": "營收減推論成本",
+    "unit": "十億韓元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      19231.5127098607,
+      18315.162150366,
+      17665.7575684916
+     ],
+     "cells": [
+      "PL!N9",
+      "PL!N33",
+      "PL!N57"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/samsungsds/dist/20261224_SamsungSDS個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "未揭露",
@@ -4006,7 +4420,25 @@
      "Seg!L74"
     ],
     "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      27183.0328442774,
+      24875.0394895746,
+      20900.1620453642
+     ],
+     "cells": [
+      "PL!L72",
+      "PL!L6",
+      "PL!L148"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/cognizant/dist/20261224_Cognizant個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -4177,7 +4609,25 @@
      "Thesis!L128"
     ],
     "file": "software_ai/adobe/dist/20261224_Adobe個股模型_v0.4.xlsx",
-    "label": "AI 淨效果（US$M）＝AI-first 營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝AI-first 營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      36030.1329362484,
+      31203.9060210346,
+      26450.1650556817
+     ],
+     "cells": [
+      "PL!L13",
+      "PL!L50",
+      "PL!L87"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/adobe/dist/20261224_Adobe個股模型_v0.4.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -4351,7 +4801,25 @@
      "Thesis!L100"
     ],
     "file": "software_ai/servicenow/dist/20261224_ServiceNow個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（US$M）＝按任務營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝按任務營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      39630.7312999974,
+      35093.5980701508,
+      31833.1539526707
+     ],
+     "cells": [
+      "PL!L9",
+      "PL!L46",
+      "PL!L83"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/servicenow/dist/20261224_ServiceNow個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -4525,7 +4993,25 @@
      "Seg!L88"
     ],
     "file": "software_ai/sap/dist/20261224_SAP個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬歐元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      72597.4810498371,
+      66872.1407923354,
+      60347.4101146071
+     ],
+     "cells": [
+      "PL!L72",
+      "PL!L6",
+      "PL!L134"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/sap/dist/20261224_SAP個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -4684,7 +5170,25 @@
      "Val!D73"
     ],
     "file": "software_ai/recruit/dist/20261224_Recruit個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（營業利益）FY2032E：A／B／C（十億日圓）"
+    "label": "AI 淨效果（營業利益）FY2032E：A／B／C（十億日圓）",
+    "basis": "營業利益",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      5869.62033630908,
+      5362.47269953529,
+      4609.10846519436
+     ],
+     "cells": [
+      "PL!L28",
+      "PL!L84",
+      "PL!L140"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/recruit/dist/20261224_Recruit個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -4855,7 +5359,25 @@
      "PL!L169"
     ],
     "file": "software_ai/capcom/dist/20261224_Capcom個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（營業利益；節省 − 侵蝕×(1−變動成本率) − 推論成本）｜FY2032E，情境 A／B／C（¥B）"
+    "label": "AI 淨效果（營業利益；節省 − 侵蝕×(1−變動成本率) − 推論成本）｜FY2032E，情境 A／B／C（¥B）",
+    "basis": "營業利益",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      301.474870255248,
+      291.0783921249,
+      267.372301718665
+     ],
+     "cells": [
+      "PL!L28",
+      "PL!L91",
+      "PL!L154"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/capcom/dist/20261224_Capcom個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "未揭露",
@@ -5032,7 +5554,25 @@
      "Seg!K81"
     ],
     "file": "software_ai/thomsonreuters/dist/20261224_ThomsonReuters個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      12185.7151837372,
+      11369.0054724973,
+      9844.6842131154
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K130"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/thomsonreuters/dist/20261224_ThomsonReuters個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -5192,7 +5732,25 @@
      "PL!L174"
     ],
     "file": "software_ai/nintendo/dist/20261224_任天堂個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（營業利益；節省 − 侵蝕×(1−軟體成本率−廣告費率) − 推論成本）｜FY2032E，情境 A／B／C（¥B）"
+    "label": "AI 淨效果（營業利益；節省 − 侵蝕×(1−軟體成本率−廣告費率) − 推論成本）｜FY2032E，情境 A／B／C（¥B）",
+    "basis": "營業利益",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      1466.95188294806,
+      1438.48672335459,
+      1372.70643971539
+     ],
+     "cells": [
+      "PL!L31",
+      "PL!L96",
+      "PL!L161"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/nintendo/dist/20261224_任天堂個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "未揭露",
@@ -5353,7 +5911,25 @@
      "PL!L183"
     ],
     "file": "software_ai/nexon/dist/20261224_Nexon個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（營業利益；節省＋增量×(1−變動成本率)−侵蝕×(1−變動成本率)−推論成本）｜FY2032E，情境 A／B／C（¥B）"
+    "label": "AI 淨效果（營業利益；節省＋增量×(1−變動成本率)−侵蝕×(1−變動成本率)−推論成本）｜FY2032E，情境 A／B／C（¥B）",
+    "basis": "營業利益",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      664.31585247393,
+      600.332986758268,
+      507.563237215843
+     ],
+     "cells": [
+      "PL!L29",
+      "PL!L96",
+      "PL!L163"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/nexon/dist/20261224_Nexon個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -5517,7 +6093,25 @@
      "PL!L151"
     ],
     "file": "software_ai/bandainamco/dist/20261224_萬代南夢宮個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（Digital 分部利益；節省 − 侵蝕×(1−變動成本率) − 推論成本）｜FY2032E，情境 A／B／C（¥B）"
+    "label": "AI 淨效果（Digital 分部利益；節省 − 侵蝕×(1−變動成本率) − 推論成本）｜FY2032E，情境 A／B／C（¥B）",
+    "basis": "數位分部利益",
+    "unit": "十億日圓",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      1641.32487845696,
+      1621.71235487983,
+      1576.38967332074
+     ],
+     "cells": [
+      "PL!L24",
+      "PL!L83",
+      "PL!L142"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/bandainamco/dist/20261224_萬代南夢宮個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "未揭露",
@@ -5694,7 +6288,25 @@
      "Thesis!K100"
     ],
     "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（US$M）＝按任務營收 − 員工數減少損失 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝按任務營收 − 員工數減少損失 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      17681.8638666383,
+      16037.810371006,
+      14801.601403182
+     ],
+     "cells": [
+      "PL!K9",
+      "PL!K46",
+      "PL!K83"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/workday/dist/20261224_Workday個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -5868,7 +6480,25 @@
      "Thesis!K94"
     ],
     "file": "software_ai/atlassian/dist/20261224_Atlassian個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（US$M）＝按任務營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝按任務營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      14090.6296531228,
+      11986.948387472,
+      10798.1252124658
+     ],
+     "cells": [
+      "PL!K10",
+      "PL!K48",
+      "PL!K86"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/atlassian/dist/20261224_Atlassian個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -6042,7 +6672,25 @@
      "Seg!K100"
     ],
     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      33912.2264400413,
+      31332.8638842995,
+      28258.436216321
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K132"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/intuit/dist/20261224_Intuit個股模型_v0.3.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -6215,7 +6863,25 @@
      "Seg!K87"
     ],
     "file": "software_ai/relx/dist/20261224_RELX個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（£M）"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（£M）",
+    "basis": "營收減推論成本",
+    "unit": "百萬英鎊",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      14937.7489051991,
+      14333.288972242,
+      13121.0513224076
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K134"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/relx/dist/20261224_RELX個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -6379,7 +7045,25 @@
      "Val!D112"
     ],
     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（EBITDA 層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+    "label": "AI 淨效果（EBITDA 層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）",
+    "basis": "EBITDA",
+    "unit": "百萬人民幣",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      1092737.30156685,
+      1069514.82481137,
+      1040875.65493946
+     ],
+     "cells": [
+      "PL!L32",
+      "PL!L81",
+      "PL!L130"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -6550,7 +7234,25 @@
      "Seg!L79"
     ],
     "file": "software_ai/teleperformance/dist/20261224_Teleperformance個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬歐元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      12287.0407960812,
+      10393.6834263059,
+      6751.05403327417
+     ],
+     "cells": [
+      "PL!L72",
+      "PL!L6",
+      "PL!L152"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/teleperformance/dist/20261224_Teleperformance個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -6725,7 +7427,25 @@
      "Seg!K88"
     ],
     "file": "software_ai/tcs/dist/20261224_TCS個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本；US$M）｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本；US$M）｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "美元營收",
+    "rev": {
+     "values": [
+      35939.0392997207,
+      32252.2334444083,
+      27094.087637664
+     ],
+     "cells": [
+      "Seg!K21",
+      "Seg!K56",
+      "Seg!K91"
+     ],
+     "label": "美元營收（R0 − 侵蝕 + 增量 + MHP；US$M）",
+     "year": 2032,
+     "file": "software_ai/tcs/dist/20261224_TCS個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -6893,7 +7613,25 @@
      "Seg!K98"
     ],
     "file": "software_ai/omnicom/dist/20261224_Omnicom個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 媒體淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C（US$M）"
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 媒體淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C（US$M）",
+    "basis": "淨營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      32200.4175970493,
+      28773.0456726822,
+      23278.0758090325
+     ],
+     "cells": [
+      "PL!K74",
+      "PL!K6",
+      "PL!K144"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/omnicom/dist/20261224_Omnicom個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -7050,7 +7788,25 @@
      "Val!D107"
     ],
     "file": "software_ai/meituan/dist/20261224_美團個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）",
+    "basis": "營業利益",
+    "unit": "百萬人民幣",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      752264.865502503,
+      744203.478868293,
+      730785.865657738
+     ],
+     "cells": [
+      "PL!L22",
+      "PL!L65",
+      "PL!L108"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/meituan/dist/20261224_美團個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -7213,7 +7969,25 @@
      "Val!D107"
     ],
     "file": "software_ai/alibaba/dist/20261224_阿里巴巴個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（EBITA 層：AI 雲 EBITA＋AI 實驗室與應用 EBITA）FY2033E：A／B／C（百萬人民幣）"
+    "label": "AI 淨效果（EBITA 層：AI 雲 EBITA＋AI 實驗室與應用 EBITA）FY2033E：A／B／C（百萬人民幣）",
+    "basis": "EBITA",
+    "unit": "百萬人民幣",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      2420207.52677152,
+      2115703.17692826,
+      1837144.52880838
+     ],
+     "cells": [
+      "PL!L20",
+      "PL!L68",
+      "PL!L116"
+     ],
+     "label": "合併營收",
+     "year": 2033,
+     "file": "software_ai/alibaba/dist/20261224_阿里巴巴個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -7373,7 +8147,25 @@
      "Val!D107"
     ],
     "file": "software_ai/pdd/dist/20261224_拼多多個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）",
+    "basis": "營業利益",
+    "unit": "百萬人民幣",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      589894.406765949,
+      575791.369092773,
+      557631.448535352
+     ],
+     "cells": [
+      "PL!L22",
+      "PL!L65",
+      "PL!L108"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/pdd/dist/20261224_拼多多個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -7533,7 +8325,25 @@
      "Val!D104"
     ],
     "file": "software_ai/netflix/dist/20261224_Netflix個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（營業利益層：留存的 AI 內容成本節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬美元）"
+    "label": "AI 淨效果（營業利益層：留存的 AI 內容成本節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬美元）",
+    "basis": "營業利益",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      90537.4352060607,
+      83242.125143112,
+      72392.3943733382
+     ],
+     "cells": [
+      "PL!L33",
+      "PL!L87",
+      "PL!L141"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/netflix/dist/20261224_Netflix個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -7705,7 +8515,25 @@
      "Val!E108"
     ],
     "file": "software_ai/spgi/dist/20261224_SPGlobal個股模型_v0.2.xlsx",
-    "label": "AI 淨效果 FY2032E（US$M；增量 − 侵蝕 − 推論成本；情境 A／B／C）"
+    "label": "AI 淨效果 FY2032E（US$M；增量 − 侵蝕 − 推論成本；情境 A／B／C）",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      21225.7426385654,
+      20579.8271781067,
+      19352.2729727767
+     ],
+     "cells": [
+      "PL!K72",
+      "PL!K6",
+      "PL!K138"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/spgi/dist/20261224_SPGlobal個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -7878,7 +8706,25 @@
      "Thesis!K120"
     ],
     "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（US$M）＝AI 加價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝AI 加價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      6879.10566610793,
+      6453.55648220206,
+      5928.78460432889
+     ],
+     "cells": [
+      "PL!K9",
+      "PL!K46",
+      "PL!K83"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -8053,7 +8899,25 @@
      "Thesis!K128"
     ],
     "file": "software_ai/autodesk/dist/20261224_Autodesk個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      13215.1766147528,
+      12654.3233152234,
+      12018.9263837203
+     ],
+     "cells": [
+      "PL!K9",
+      "PL!K49",
+      "PL!K89"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/autodesk/dist/20261224_Autodesk個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -8225,7 +9089,25 @@
      "Thesis!K134"
     ],
     "file": "software_ai/adp/dist/20261224_ADP個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C",
+    "basis": "營收減推論成本",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      29905.2557231421,
+      29239.989459756,
+      28340.2281524868
+     ],
+     "cells": [
+      "PL!K10",
+      "PL!K53",
+      "PL!K96"
+     ],
+     "label": "營收",
+     "year": 2032,
+     "file": "software_ai/adp/dist/20261224_ADP個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -8391,7 +9273,25 @@
      "Seg!K96"
     ],
     "file": "software_ai/publicis/dist/20261224_Publicis個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ Connected Media 淨增量 − 推論成｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ Connected Media 淨增量 − 推論成｜FY2032E，情境 A／B／C",
+    "basis": "淨營收減推論成本",
+    "unit": "百萬歐元",
+    "rev_kind": "淨營收",
+    "rev": {
+     "values": [
+      21773.6174451076,
+      20030.9034077967,
+      17170.1544859834
+     ],
+     "cells": [
+      "PL!K74",
+      "PL!K110",
+      "PL!K146"
+     ],
+     "label": "情境 B｜淨營收（net revenue）",
+     "year": 2032,
+     "file": "software_ai/publicis/dist/20261224_Publicis個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -8553,7 +9453,25 @@
      "Val!D106"
     ],
     "file": "software_ai/shopify/dist/20261224_Shopify個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（毛利層：代理帶來的新增抽成 − 代理式 GMV 上流失的抽成，x (1 − 商家營收成本率)）FY2032E：A／B／C（百萬"
+    "label": "AI 淨效果（毛利層：代理帶來的新增抽成 − 代理式 GMV 上流失的抽成，x (1 − 商家營收成本率)）FY2032E：A／B／C（百萬",
+    "basis": "毛利",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      44353.6494497073,
+      43042.1111055349,
+      40776.4582775202
+     ],
+     "cells": [
+      "PL!L20",
+      "PL!L61",
+      "PL!L102"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/shopify/dist/20261224_Shopify個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -8712,7 +9630,25 @@
      "Val!D105"
     ],
     "file": "software_ai/booking/dist/20261224_Booking個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（營業利益層：代理帶來的新增抽成 − 代理總預訂額上流失的抽成 − 新增總預訂額的行銷與交易成本）FY2032E：A／B／C（百"
+    "label": "AI 淨效果（營業利益層：代理帶來的新增抽成 − 代理總預訂額上流失的抽成 − 新增總預訂額的行銷與交易成本）FY2032E：A／B／C（百",
+    "basis": "營業利益",
+    "unit": "百萬美元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      43904.7779698781,
+      42500.5321440113,
+      39030.4582847949
+     ],
+     "cells": [
+      "PL!L26",
+      "PL!L71",
+      "PL!L116"
+     ],
+     "label": "營收合計",
+     "year": 2032,
+     "file": "software_ai/booking/dist/20261224_Booking個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -8872,7 +9808,25 @@
      "Val!D104"
     ],
     "file": "software_ai/spotify/dist/20261224_Spotify個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（營業利益層：版稅節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬歐元）"
+    "label": "AI 淨效果（營業利益層：版稅節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬歐元）",
+    "basis": "營業利益",
+    "unit": "百萬歐元",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      38881.0703815191,
+      36415.9372370303,
+      32437.5966361166
+     ],
+     "cells": [
+      "PL!L16",
+      "PL!L50",
+      "PL!L84"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/spotify/dist/20261224_Spotify個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -9038,7 +9992,25 @@
      "Seg!K121"
     ],
     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C"
+    "label": "AI 淨效果（新服務 − 侵蝕 − 流失 ＋ 日本淨增量 − 推論成本；淨營收口徑）｜FY2032E，情境 A／B／C",
+    "basis": "淨營收減推論成本",
+    "unit": "百萬日圓",
+    "rev_kind": "淨營收",
+    "rev": {
+     "values": [
+      1318628.79494443,
+      1208540.88232476,
+      1008663.47014356
+     ],
+     "cells": [
+      "PL!K74",
+      "PL!K109",
+      "PL!K144"
+     ],
+     "label": "情境 B｜淨營收（net revenue）",
+     "year": 2032,
+     "file": "software_ai/dentsu/dist/20261224_電通集團個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -9195,7 +10167,25 @@
      "Val!D109"
     ],
     "file": "software_ai/meitu/dist/20261224_美圖公司個股模型_v0.2.xlsx",
-    "label": "AI 淨效果（毛利層，AI 帶動收入 x (1 − 非算力成本率) − 算力成本）FY2032E：A／B／C（百萬人民幣）"
+    "label": "AI 淨效果（毛利層，AI 帶動收入 x (1 − 非算力成本率) − 算力成本）FY2032E：A／B／C（百萬人民幣）",
+    "basis": "毛利",
+    "unit": "百萬人民幣",
+    "rev_kind": "合併營收",
+    "rev": {
+     "values": [
+      10470.241247616,
+      7302.08515070442,
+      3762.85658210144
+     ],
+     "cells": [
+      "PL!K30",
+      "PL!K77",
+      "PL!K124"
+     ],
+     "label": "合併營收",
+     "year": 2032,
+     "file": "software_ai/meitu/dist/20261224_美圖公司個股模型_v0.2.xlsx"
+    }
    },
    "sbc_status": {
     "status": "完整",
@@ -9347,7 +10337,21 @@
       "cell": "L!J31"
      }
     },
-    "infr_label": "　推論成本（市場價）÷ R0"
+    "infr_label": "　推論成本（市場價）÷ R0",
+    "sens2030": {
+     "lo": {
+      "value": -0.20677862234112,
+      "cell": "Sens!G15",
+      "input": "L_a32",
+      "label": "任務自動化比例（占計費工時）— 2032"
+     },
+     "hi": {
+      "value": 0.00264011034421338,
+      "cell": "Sens!G18",
+      "input": "L_n32",
+      "label": "AI 導入新專案營收（占 AI 前單位營收）— 2032"
+     }
+    }
    },
    {
     "code": "S",
@@ -9443,12 +10447,26 @@
       "cell": "S!J31"
      }
     },
-    "infr_label": "　推論成本（市場價）÷ R0"
+    "infr_label": "　推論成本（市場價）÷ R0",
+    "sens2030": {
+     "lo": {
+      "value": -0.00992969585777651,
+      "cell": "Sens!H29",
+      "input": "S_cap",
+      "label": "廠商取價率（每任務價格 ÷ 該任務人力成本）"
+     },
+     "hi": {
+      "value": 0.577061104142223,
+      "cell": "Sens!I29",
+      "input": "S_cap",
+      "label": "廠商取價率（每任務價格 ÷ 該任務人力成本）"
+     }
+    }
    },
    {
     "code": "A",
-    "name": "按廣告計價",
-    "scope": "數位廣告",
+    "name": "查詢型廣告",
+    "scope": "數位廣告中的搜尋等查詢型廣告",
     "title": "A 按廣告計價（數位廣告）— 每 1,000 次 AI 前查詢",
     "netr": {
      "2026": {
@@ -9539,7 +10557,21 @@
       "cell": "A!J31"
      }
     },
-    "infr_label": "　推論成本（市場價）÷ R0"
+    "infr_label": "　推論成本（市場價）÷ R0",
+    "sens2030": {
+     "lo": {
+      "value": -0.255166941136625,
+      "cell": "Sens!K37",
+      "input": "A_d32",
+      "label": "聊天介面分流比例 — 2032"
+     },
+     "hi": {
+      "value": -0.0324131291401012,
+      "cell": "Sens!J37",
+      "input": "A_d32",
+      "label": "聊天介面分流比例 — 2032"
+     }
+    }
    },
    {
     "code": "U",
@@ -9635,7 +10667,21 @@
       "cell": "U!J32"
      }
     },
-    "infr_label": "　推論成本（市場價）÷ R0"
+    "infr_label": "　推論成本（市場價）÷ R0",
+    "sens2030": {
+     "lo": {
+      "value": 0.0514139400181926,
+      "cell": "Sens!L46",
+      "input": "U_w32",
+      "label": "代理工作負載乘數 — 2032"
+     },
+     "hi": {
+      "value": 0.584747273351526,
+      "cell": "Sens!M46",
+      "input": "U_w32",
+      "label": "代理工作負載乘數 — 2032"
+     }
+    }
    },
    {
     "code": "P",
@@ -9731,7 +10777,21 @@
       "cell": "P!J32"
      }
     },
-    "infr_label": "　推論成本（市場價）÷ R0"
+    "infr_label": "　推論成本（市場價）÷ R0",
+    "sens2030": {
+     "lo": {
+      "value": 0.0124219825398929,
+      "cell": "Sens!O62",
+      "input": "P_e32",
+      "label": "AI 原生競爭造成的價格侵蝕 — 2032"
+     },
+     "hi": {
+      "value": 0.225755315873226,
+      "cell": "Sens!O57",
+      "input": "P_n32",
+      "label": "受保護代理身分數 — 2032"
+     }
+    }
    }
   ],
   "subs": [
@@ -9755,6 +10815,66 @@
      }
     },
     "base_unit": "$B",
+    "pen": {
+     "2026": {
+      "value": 0.6,
+      "cell": "次產業!D6"
+     },
+     "2030": {
+      "value": 0.666666666666667,
+      "cell": "次產業!H6"
+     },
+     "2032": {
+      "value": 0.7,
+      "cell": "次產業!J6"
+     }
+    },
+    "pen_unit": "%",
+    "incr": {
+     "2026": {
+      "value": 21.04128,
+      "cell": "次產業!D8"
+     },
+     "2030": {
+      "value": 100.284643235157,
+      "cell": "次產業!H8"
+     },
+     "2032": {
+      "value": 155.306268585414,
+      "cell": "次產業!J8"
+     }
+    },
+    "incr_unit": "$B",
+    "eros": {
+     "2026": {
+      "value": 54.707328,
+      "cell": "次產業!D9"
+     },
+     "2030": {
+      "value": 231.110518728294,
+      "cell": "次產業!H9"
+     },
+     "2032": {
+      "value": 353.321761031817,
+      "cell": "次產業!J9"
+     }
+    },
+    "eros_unit": "$B",
+    "inf": {
+     "2026": {
+      "value": 0.8354162479104,
+      "cell": "次產業!D10"
+     },
+     "2030": {
+      "value": 2.31551268247453,
+      "cell": "次產業!H10"
+     },
+     "2032": {
+      "value": 2.86736418906333,
+      "cell": "次產業!J10"
+     }
+    },
+    "inf_unit": "$B",
     "net": {
      "2026": {
       "value": -34.5014642479104,
@@ -9821,6 +10941,66 @@
      }
     },
     "base_unit": "$B",
+    "pen": {
+     "2026": {
+      "value": 0.75,
+      "cell": "次產業!D18"
+     },
+     "2030": {
+      "value": 0.783333333333333,
+      "cell": "次產業!H18"
+     },
+     "2032": {
+      "value": 0.8,
+      "cell": "次產業!J18"
+     }
+    },
+    "pen_unit": "%",
+    "incr": {
+     "2026": {
+      "value": 1.3515,
+      "cell": "次產業!D20"
+     },
+     "2030": {
+      "value": 23.7740665075126,
+      "cell": "次產業!H20"
+     },
+     "2032": {
+      "value": 32.60290335352,
+      "cell": "次產業!J20"
+     }
+    },
+    "incr_unit": "$B",
+    "eros": {
+     "2026": {
+      "value": 0.5406,
+      "cell": "次產業!D21"
+     },
+     "2030": {
+      "value": 7.36589096257209,
+      "cell": "次產業!H21"
+     },
+     "2032": {
+      "value": 12.2696229133695,
+      "cell": "次產業!J21"
+     }
+    },
+    "eros_unit": "$B",
+    "inf": {
+     "2026": {
+      "value": 0.0370135009848994,
+      "cell": "次產業!D22"
+     },
+     "2030": {
+      "value": 0.651099840244827,
+      "cell": "次產業!H22"
+     },
+     "2032": {
+      "value": 0.892895002135475,
+      "cell": "次產業!J22"
+     }
+    },
+    "inf_unit": "$B",
     "net": {
      "2026": {
       "value": 0.773886499015101,
@@ -9887,6 +11067,66 @@
      }
     },
     "base_unit": "$B",
+    "pen": {
+     "2026": {
+      "value": 0.35,
+      "cell": "次產業!D30"
+     },
+     "2030": {
+      "value": 0.416666666666667,
+      "cell": "次產業!H30"
+     },
+     "2032": {
+      "value": 0.45,
+      "cell": "次產業!J30"
+     }
+    },
+    "pen_unit": "%",
+    "incr": {
+     "2026": {
+      "value": 5.5691146,
+      "cell": "次產業!D32"
+     },
+     "2030": {
+      "value": 23.4826898684883,
+      "cell": "次產業!H32"
+     },
+     "2032": {
+      "value": 36.5809866593598,
+      "cell": "次產業!J32"
+     }
+    },
+    "incr_unit": "$B",
+    "eros": {
+     "2026": {
+      "value": 17.77377,
+      "cell": "次產業!D33"
+     },
+     "2030": {
+      "value": 70.8795101017364,
+      "cell": "次產業!H33"
+     },
+     "2032": {
+      "value": 114.3155833105,
+      "cell": "次產業!J33"
+     }
+    },
+    "eros_unit": "$B",
+    "inf": {
+     "2026": {
+      "value": 3.55939497432509,
+      "cell": "次產業!D34"
+     },
+     "2030": {
+      "value": 6.20001964501913,
+      "cell": "次產業!H34"
+     },
+     "2032": {
+      "value": 7.24798513158103,
+      "cell": "次產業!J34"
+     }
+    },
+    "inf_unit": "$B",
     "net": {
      "2026": {
       "value": -15.7640503743251,
@@ -9953,6 +11193,66 @@
      }
     },
     "base_unit": "$B",
+    "pen": {
+     "2026": {
+      "value": 0.55,
+      "cell": "次產業!D42"
+     },
+     "2030": {
+      "value": 0.65,
+      "cell": "次產業!H42"
+     },
+     "2032": {
+      "value": 0.7,
+      "cell": "次產業!J42"
+     }
+    },
+    "pen_unit": "%",
+    "incr": {
+     "2026": {
+      "value": 5.77932613902772,
+      "cell": "次產業!D44"
+     },
+     "2030": {
+      "value": 59.3575860914959,
+      "cell": "次產業!H44"
+     },
+     "2032": {
+      "value": 107.627099838271,
+      "cell": "次產業!J44"
+     }
+    },
+    "incr_unit": "$B",
+    "eros": {
+     "2026": {
+      "value": 0.79464,
+      "cell": "次產業!D45"
+     },
+     "2030": {
+      "value": 8.3737665077248,
+      "cell": "次產業!H45"
+     },
+     "2032": {
+      "value": 15.9699624871015,
+      "cell": "次產業!J45"
+     }
+    },
+    "eros_unit": "$B",
+    "inf": {
+     "2026": {
+      "value": 2.00058933771363,
+      "cell": "次產業!D46"
+     },
+     "2030": {
+      "value": 13.831790810251,
+      "cell": "次產業!H46"
+     },
+     "2032": {
+      "value": 21.3671441559721,
+      "cell": "次產業!J46"
+     }
+    },
+    "inf_unit": "$B",
     "net": {
      "2026": {
       "value": 2.98409680131409,
@@ -10019,6 +11319,66 @@
      }
     },
     "base_unit": "$B",
+    "pen": {
+     "2026": {
+      "value": 0.6,
+      "cell": "次產業!D54"
+     },
+     "2030": {
+      "value": 0.666666666666667,
+      "cell": "次產業!H54"
+     },
+     "2032": {
+      "value": 0.7,
+      "cell": "次產業!J54"
+     }
+    },
+    "pen_unit": "%",
+    "incr": {
+     "2026": {
+      "value": 1.749,
+      "cell": "次產業!D56"
+     },
+     "2030": {
+      "value": 14.6055362444445,
+      "cell": "次產業!H56"
+     },
+     "2032": {
+      "value": 26.0270655876,
+      "cell": "次產業!J56"
+     }
+    },
+    "incr_unit": "$B",
+    "eros": {
+     "2026": {
+      "value": 0.6996,
+      "cell": "次產業!D57"
+     },
+     "2030": {
+      "value": 4.17301035555556,
+      "cell": "次產業!H57"
+     },
+     "2032": {
+      "value": 7.229740441,
+      "cell": "次產業!J57"
+     }
+    },
+    "eros_unit": "$B",
+    "inf": {
+     "2026": {
+      "value": 0.19159929921595,
+      "cell": "次產業!D58"
+     },
+     "2030": {
+      "value": 1.43149628491052,
+      "cell": "次產業!H58"
+     },
+     "2032": {
+      "value": 2.1045142632612,
+      "cell": "次產業!J58"
+     }
+    },
+    "inf_unit": "$B",
     "net": {
      "2026": {
       "value": 0.85780070078405,
@@ -10065,6 +11425,239 @@
     },
     "netsh_unit": "%"
    }
-  ]
+  ],
+  "inputs": {
+   "L_a26": {
+    "lo": 0.03,
+    "value": 0.08,
+    "hi": 0.15,
+    "tag": "Assumed",
+    "label": "任務自動化比例（占計費工時）— 2026",
+    "cell": "In!E15"
+   },
+   "S_ad32": {
+    "lo": 0.1,
+    "value": 0.3,
+    "hi": 0.6,
+    "tag": "Assumed",
+    "label": "代理採用率 — 2032",
+    "cell": "In!E29"
+   },
+   "S_cap": {
+    "lo": 0.03,
+    "value": 0.1,
+    "hi": 0.25,
+    "tag": "Assumed",
+    "label": "廠商取價率（每任務價格 ÷ 該任務人力成本）",
+    "cell": "In!E31"
+   },
+   "SI_IT_pool": {
+    "lo": 1550,
+    "value": 1686,
+    "hi": 1750,
+    "tag": "Interested-party",
+    "label": "IT 服務 2025 全球營收池",
+    "cell": "In!E72"
+   },
+   "SI_IT_g": {
+    "lo": 0.02,
+    "value": 0.04,
+    "hi": 0.06,
+    "tag": "Assumed",
+    "label": "IT 服務 基礎成長（不含 AI）",
+    "cell": "In!E73"
+   },
+   "SI_CRM_pool": {
+    "lo": 80,
+    "value": 85,
+    "hi": 110,
+    "tag": "Derived",
+    "label": "CRM 2025 全球營收池",
+    "cell": "In!E76"
+   },
+   "SI_CRM_g": {
+    "lo": 0.04,
+    "value": 0.06,
+    "hi": 0.09,
+    "tag": "Assumed",
+    "label": "CRM 基礎成長（不含 AI）",
+    "cell": "In!E77"
+   },
+   "SI_AD_pool": {
+    "lo": 700,
+    "value": 791,
+    "hi": 880,
+    "tag": "Derived",
+    "label": "數位廣告 2025 全球營收池",
+    "cell": "In!E80"
+   },
+   "SI_AD_g": {
+    "lo": 0.04,
+    "value": 0.07,
+    "hi": 0.09,
+    "tag": "Assumed",
+    "label": "數位廣告 基礎成長（不含 AI）",
+    "cell": "In!E81"
+   },
+   "SI_DATA_pool": {
+    "lo": 120,
+    "value": 129,
+    "hi": 150,
+    "tag": "Derived",
+    "label": "資料平台 2025 全球營收池",
+    "cell": "In!E84"
+   },
+   "SI_DATA_g": {
+    "lo": 0.08,
+    "value": 0.12,
+    "hi": 0.16,
+    "tag": "Assumed",
+    "label": "資料平台 基礎成長（不含 AI）",
+    "cell": "In!E85"
+   },
+   "SI_SEC_pool": {
+    "lo": 100,
+    "value": 106,
+    "hi": 115,
+    "tag": "Interested-party",
+    "label": "資安 2025 全球營收池",
+    "cell": "In!E88"
+   },
+   "SI_SEC_g": {
+    "lo": 0.07,
+    "value": 0.1,
+    "hi": 0.13,
+    "tag": "Assumed",
+    "label": "資安 基礎成長（不含 AI）",
+    "cell": "In!E89"
+   }
+  }
+ },
+ "adoptonomics": {
+  "file": "software_ai/adoptonomics/dist/20261206_Adoptonomics_v0.4.xlsx",
+  "version": "v0.4",
+  "median": {
+   "value": 4.67407850385995,
+   "cell": "Basket!B93"
+  },
+  "n": 6,
+  "share": {
+   "Accenture": {
+    "value": 5.88235294117647,
+    "period": "2025-11",
+    "label": "advanced AI 當季營收",
+    "cell": "Basket!D81"
+   },
+   "Adobe": {
+    "value": 2.36363636363636,
+    "period": "2026-08",
+    "label": "AI-first ARR",
+    "cell": "Basket!D82"
+   },
+   "Salesforce": {
+    "value": 3.46580406654344,
+    "period": "2026-07",
+    "label": "Agentforce ARR（FY27Q2 起擴大口徑）",
+    "cell": "Basket!D83"
+   },
+   "Microsoft": {
+    "value": 11.1580217129071,
+    "period": "2026-03",
+    "label": "AI 業務年化營收",
+    "cell": "Basket!D84"
+   },
+   "ServiceNow": {
+    "value": 6.44828475625484,
+    "period": "2026-06",
+    "label": "AI ACV（由 Now Assist ACV 改稱）",
+    "cell": "Basket!D85"
+   },
+   "Snowflake": {
+    "value": 2.15796288303841,
+    "period": "2025-10",
+    "label": "AI 營收年化",
+    "cell": "Basket!D86"
+   },
+   "Workday": {
+    "value": 7.40521327014218,
+    "period": "2026-10",
+    "label": "AI ARR",
+    "cell": "Basket!D87"
+   }
+  },
+  "hours_saved": {
+   "all": {
+    "value": 2.08,
+    "period": "2026Q3",
+    "cell": "TS!D21"
+   },
+   "cm": {
+    "value": 3.64,
+    "period": "2026Q3",
+    "cell": "TS!D29"
+   }
+  },
+  "nrr": {
+   "Cloudflare": {
+    "value": 122.0,
+    "period": "2026-09"
+   },
+   "CrowdStrike": {
+    "value": 115.0,
+    "period": "2026-01"
+   },
+   "Datadog": {
+    "value": 121.0,
+    "period": "2026-09"
+   },
+   "HubSpot": {
+    "value": 101.0,
+    "period": "2026-09"
+   },
+   "Palantir": {
+    "value": 165.0,
+    "period": "2026-09"
+   },
+   "Snowflake": {
+    "value": 129.0,
+    "period": "2026-10"
+   },
+   "Trend Micro": {
+    "value": 119.0,
+    "period": "2026-09"
+   }
+  },
+  "subst_risk": {
+   "SNOW": "低",
+   "DDOG": "低",
+   "PLTR": "低",
+   "CRWD": "低",
+   "PANW": "低",
+   "4704": "低",
+   "CRM": "中",
+   "HUBS": "低",
+   "ACN": "高",
+   "6702": "高",
+   "4307": "高",
+   "APP": "低",
+   "035420": "中",
+   "4689": "低",
+   "ZS": "中",
+   "FTNT": "低",
+   "NET": "低",
+   "MDB": "低",
+   "035720": "低",
+   "4751": "低",
+   "1024.HK": "低",
+   "6701": "高",
+   "018260": "低",
+   "CTSH": "高",
+   "ADBE": "高",
+   "NOW": "中",
+   "SAP": "低",
+   "6098": "低",
+   "9697": "低",
+   "TRI": "低"
+  }
  }
 }

@@ -1,7 +1,7 @@
 """實體 AI 地圖核對：用法 python3 physical_ai/map/check_map.py ；失敗＝結束碼 1。
 1. data.json 線指標、個股目標價、收支關卡、分部價值都能回溯到出處儲存格（重新開檔讀值比對）；收盤＝data/prices.csv。
-2. 評等只用五級（另收支不足、未估值、未上市）；上檔空間＝目標價 ÷ 收盤 − 1、評等依門檻重算一致。
-3. 地位分數與抄錄 csv 一致。
+2. 評等只用五級（另收支不足、暫停評等、未上市）；兩種方法加權還原上檔空間、標記依級距重算；把握與暫停評等＝CSV；上檔空間＝目標價 ÷ 收盤 − 1、評等依門檻重算一致。
+3. 地位分數、價值鏈分量由 CSV 與線模型獨立重算一致；門檻跨過年份獨立重算一致；低 ≤ 基準 ≤ 高；各級家數加總＝公司總數。
 4. 跨圖列都有主圖模型目標價（AI 算力地圖 data.json）或為分部估值。
 5. 公開 repo 無個人或工作情境字樣（data、dist、README、程式）。
 """
@@ -20,25 +20,56 @@ def cell(path, ref):
 def close(a, b, tol=1e-6):
     return isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(a - b) <= tol * max(1, abs(b))
 
-# 1a 線指標
+def refs(src):
+    """「檔案｜頁!C3:E3；頁!A1、A2」→ 儲存格值清單"""
+    f, _, rest = src.partition("｜")
+    out = []
+    for part in rest.split("；"):
+        sh, _, cs = part.partition("!")
+        for a in cs.split("、"):
+            m = re.fullmatch(r"([A-Z]+)(\d+)(?::([A-Z]+)\2)?", a)
+            c0 = openpyxl.utils.column_index_from_string(m[1]); c1 = openpyxl.utils.column_index_from_string(m[3]) if m[3] else c0
+            out += [cell(f, f"{sh}!{openpyxl.utils.get_column_letter(c)}{m[2]}") for c in range(c0, c1 + 1)]
+    return out
+
+# 1a 線指標：值都在出處儲存格裡、低 ≤ 基準 ≤ 高、單位不重複百分號
 n = 0
 for L in D["lines"]:
+    if not L.get("concl"):
+        fail.append(f"線 {L['code']} 沒有結論句")
     for m in L["metrics"]:
-        f, ref = m["src"].split("｜")
-        sh, rng = ref.split("!")
-        cols = re.findall(r"([A-Z]+)(\d+)", rng)
-        r = cols[0][1]
-        want = [cell(f, f"{sh}!{c}{r}") for c, _ in cols]
-        if len(cols) == 1:
-            ok = close(m["base"], want[0])
-        else:
-            letters = [c for c, _ in cols]
-            full = [openpyxl.utils.get_column_letter(i) for i in range(openpyxl.utils.column_index_from_string(letters[0]), openpyxl.utils.column_index_from_string(letters[-1]) + 1)]
-            vals = [cell(f, f"{sh}!{c}{r}") for c in full]
-            ok = all((x is None and y in (None, "")) or close(x, y) for x, y in zip((m["lo"], m["base"], m["hi"]), vals))
+        want = [x for x in refs(m["src"]) if isinstance(x, (int, float))]
+        have = [x for x in (m["lo"], m["base"], m["hi"]) if x is not None]
         n += 1
-        if not ok:
-            fail.append(f"線指標 {m['lab']} 與 {m['src']} 不符")
+        if sorted(have) != have or not all(any(close(h, w) for w in want) for h in have) or len(want) != len(have):
+            fail.append(f"線指標 {m['lab']} 與 {m['src']} 不符，或低高順序不對")
+        if m["fmt"] == "pct" and "%" in m["unit"]:
+            fail.append(f"線指標 {m['lab']} 單位重複百分號")
+# 1a-2 門檻：獨立重讀線模型，重算跨過年份與狀態
+LF = {k: next(m["src"].split("｜")[0] for m in l["metrics"]) for k, l in ((l["code"], l) for l in D["lines"])}
+def ds(k):
+    wb = cache.setdefault(LF[k], openpyxl.load_workbook(os.path.join(ROOT, LF[k]), data_only=True))
+    return {str(r[0]): r for r in wb["下游取數"].iter_rows(values_only=True) if r[0] is not None}
+RT, T = ds("1"), {t["id"]: t for t in D["thresholds"]}
+for key in ("WAYMO", "TSLA_MY", "TSLA_CC", "CN"):
+    first = lambda pk: next((y for y in range(2026, 2033) if f"{pk}_{y}" in RT and RT[f"RT_CPM_{key}_{y}"][3] <= RT[f"{pk}_{y}"][3]), None)
+    own, avg = first(f"RT_OPPRICE_{key}"), first("RT_PRICE")
+    t = T[f"RT_{key}"]
+    if t["own_year"] != own or t["year"] != (own if key == "CN" else avg):
+        fail.append(f"門檻 {key} 跨過年份與線模型重算不符")
+if T["HUM"]["year"] != ds("4")["HUM_CROSS_YEAR"][3] or T["HUM"]["year"] != next((h["year"] for h in D["hum_cases"] if h["key"] == "base"), None):
+    fail.append("人形跨過年份與線模型不符")
+for t in D["thresholds"]:
+    if t["id"][:2] in ("IR", "WH") and (t["st"] in ("ok", "frag")) != (t["base"] <= t["thr"]):
+        fail.append(f"門檻 {t['id']} 狀態與數值不符")
+for m in D["market"]:
+    if not m["lo"] <= m["base"] <= m["hi"] or m["base"] > 1000:
+        fail.append(f"2030 市場 {m['name']} 低高順序或單位不對")
+if len(D["lead"]) != 3 or len(D["invest_lead"]) != 3:
+    fail.append("導讀不是三點")
+bad = re.search(r"None|nan|undefined|線 ?[123][ab]|線框架|待核", json.dumps([D["lead"], D["invest_lead"], [l["concl"] for l in D["lines"]], [p["basis"] for p in D["positions"]], [s["basis"] for s in D["segments"]]], ensure_ascii=False))
+if bad:
+    fail.append(f"頁面文字有「{bad.group(0)}」")
 # 1b 個股
 prices = {r["tk"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "prices.csv"), encoding="utf-8"))}
 inv = json.load(open(os.path.join(ROOT, "markets/invest_map/dist/data.json"), encoding="utf-8"))
@@ -48,6 +79,18 @@ TIERS = {"強力買進", "買進", "中立", "放空", "強力放空"}
 rec5 = lambda u: "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
 book = openpyxl.load_workbook(sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")), key=lambda p: [int(x) for x in re.search(r"_v([\d.]+)\.xlsx$", p).group(1).split(".")])[-1], data_only=False)
 Vb = {r[0].value: [c.value for c in r] for r in book["估值"].iter_rows(min_row=2) if r[0].value}
+SUSP = {r["代號"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "suspended.csv"), encoding="utf-8"))}
+CONF = {r["代號"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "confidence.csv"), encoding="utf-8"))}
+LVL = ["強力放空", "放空", "中立", "買進", "強力買進"]
+for tk, v in D["valuation"].items():
+    if (v["conf"] or None) != (CONF[tk]["把握"] if tk in CONF else None) or bool(v["susp"]) != (tk in SUSP) or (v["conf"] and not v["conf_date"]):
+        fail.append(f"{tk} 把握或暫停評等與 CSV 不符")
+    if v["dcf_up"] is not None:      # 兩種方法加權後要還原上檔空間；標記依評等級距重算
+        if not close(v["dcf_w"] * (1 + v["dcf_up"]) + (1 - v["dcf_w"]) * (1 + v["cmp_up"]), 1 + v["up"], 1e-6):
+            fail.append(f"{tk} 兩種方法加權還原不了上檔空間")
+        g = abs(LVL.index(rec5(v["dcf_up"])) - LVL.index(rec5(v["cmp_up"])))
+        if v["mflag"] != ("兩法不一致" if g >= 2 else "方向相反" if g == 1 and v["dcf_up"] * v["cmp_up"] < 0 else ""):
+            fail.append(f"{tk} 兩種方法標記不符")
 for tk, v in D["valuation"].items():
     tp = Vb[tk][4]
     if tk in CROSS:
@@ -65,24 +108,35 @@ for tk, v in D["valuation"].items():
         fail.append(f"{tk} 上檔空間不等於目標價 ÷ 收盤 − 1")
     if v["vtier"] not in TIERS or v["vtier"] != rec5(v["up"]):
         fail.append(f"{tk} 估值評等 {v['vtier']} 與五級規則不符")
-    exp = "收支不足" if (v["gate"] is not None and v["gate"] < 0 and v["vtier"] in ("強力買進", "買進")) else v["vtier"]
+    exp = "暫停評等" if tk in SUSP else "收支不足" if (v["gate"] is not None and v["gate"] < 0 and v["vtier"] in ("強力買進", "買進")) else v["vtier"]
     if v["tier"] != exp:
         fail.append(f"{tk} 最終分級 {v['tier']} ≠ {exp}")
     if v["tw"] and v["tp"] is not None:
         fail.append(f"{tk} 台股不得顯示目標價")
 for tk, s in D["segvals"].items():
-    for val, src in zip((s["lo"], s["base"], s["hi"]), s["src"].split("；")):
+    for val, src in zip((s["lo"], s["base"], s["hi"], s["mid"]), s["src"].split("；")):
         f, ref = src.split("｜")
         if not close(val, cell(f, ref)):
             fail.append(f"{tk} 分部價值不符 {src}")
 # 2/3 地位與評等集合
 pos_csv = {r["代號"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "positions.csv"), encoding="utf-8"))}
-ALLOWED = TIERS | {"收支不足", "未估值", "未上市"}
+ALLOWED = TIERS | {"收支不足", "暫停評等", "未上市"}
+seg_csv = {r["代碼"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "segments.csv"), encoding="utf-8"))}
+S2 = {s["code"]: s for s in D["segments"]}
+for c, r in seg_csv.items():
+    x = S2[c]["bom"]
+    want = float(r["價值鏈分量（判斷）"]) if x is None else 100 if x >= .2 else 75 if x >= .1 else 50 if x >= .03 else 25
+    if (x is None) == bool(r["人形 BOM 對應列"]) or S2[c]["vc"] != want:
+        fail.append(f"次產業 {c} 價值鏈分量不符級距")
+if sum(D["meta"]["tiers"].values()) != len({p["val_key"] or p["seg_key"] or p["tk"] for p in D["positions"]}):
+    fail.append("各級家數加總不等於公司總數")
 for p in D["positions"]:
     if p["tier"] not in ALLOWED:
         fail.append(f"{p['tk']} 分級 {p['tier']} 不在允許集合")
-    if not close(p["score"], float(pos_csv[p["tk"]]["地位分數"]), 1e-9):
-        fail.append(f"{p['tk']} 地位分數與抄錄不符")
+    r = pos_csv[p["tk"]]; ir = {"1": 100, "2": 60, "3": 30}
+    sc = .4 * (ir[seg_csv[p["seg"]]["不可替代性（1–3）"]] + ir[r["公司重要性（1–3）"]]) / 2 + .35 * (125 - 25 * int(r["市場位置（1–4）"])) + .25 * S2[p["seg"]]["vc"]
+    if not close(p["score"], sc, 1e-9):
+        fail.append(f"{p['tk']} 地位分數與 CSV 重算不符")
     if p["cross"] and not (p["val_key"] or p["seg_key"]):
         fail.append(f"跨圖列 {p['tk']} 沒有主圖模型")
     if p["cross"] and p["val_key"] and "算力" not in D["valuation"][p["val_key"]]["map"]:

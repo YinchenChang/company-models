@@ -142,6 +142,57 @@ def main():
         if mm["status"] == "ok":
             ok(mm["tier"] == mm["rec"]["value"], f"{tk} 分級 = 模型投資建議")
             ok(tk in pf and not pf[tk]["missing"], f"{tk} 有公司檔案且章節齊全")
+    # ---- (2c) 2026-12-26：導讀、把握、兩種方法、占營收比、單位經濟閉合 ----
+    M = {tk: m for tk, m in data["models"].items() if m["status"] == "ok"}
+    from collections import Counter
+    tier = Counter(m["tier"] for m in M.values())
+    buy, sell = tier["強力買進"] + tier["買進"], tier["放空"] + tier["強力放空"]
+    ok(buy + sell + tier["中立"] + tier["收支不足"] == len(M), f"評等家數加總 = 有模型家數 {len(M)}")
+    dr = lambda u: 1 if u > 0.25 else -1 if u < -0.25 else 0
+    kinds, bad = {}, []
+    for tk, m in M.items():
+        x, y = dr(m["dcf"]["value"] / m["price"]["value"] - 1), dr(m["comp"]["value"] / m["price"]["value"] - 1)
+        kinds[tk] = "都是中立" if x == 0 and y == 0 else "方向相同" if x == y else "一買一空" if x == -y else "只有一種有方向"
+        if m["methods"]["kind"] != kinds[tk]:
+            bad.append(tk)
+    ok(not bad, f"兩種方法分類重算相符 {dict(Counter(kinds.values()))}{bad if bad else ''}")
+    same = sum(1 for tk, m in M.items() if m["tier"] in ("強力買進", "買進", "放空", "強力放空") and kinds[tk] == "方向相同")
+    L3 = data["lead"][2]["t"]
+    ok(len(data["lead"]) == 3 and f"買進以上 {buy} 家、放空以下 {sell} 家，只有 {same} 家" in L3, "導讀第三點家數 = 重算")
+    with open(os.path.join(HERE, "data", "confidence.csv"), encoding="utf-8-sig") as f:
+        cf = {r["代號"]: r for r in csv.DictReader(f)}
+    ok(all(k in M for k in cf), f"把握程度名單 {len(cf)} 家都在模型內")
+    ok(all(re.fullmatch(r"\d{4}-\d\d-\d\d", r["檢查日期"]) and r["把握程度"] in ("可以依據", "還不能判斷") for r in cf.values()), "把握程度皆附檢查日期且分級有效")
+    good = [tk for tk, m in M.items() if m["conf"]["level"] == "可以依據"]
+    ok(all(cf[tk]["把握程度"] == "可以依據" and cf[tk]["檢查時評等"] == M[tk]["tier"] for tk in good), "「可以依據」只用在檢查後評等沒有改變的公司")
+    ok(sum(data["conf_levels"].values()) == len(M) and data["conf_levels"]["可以依據"] == len(good) and f"可以依據的有 {len(good)} 家" in L3, "把握三類加總 = 有模型家數，且與導讀一致")
+    bad = []
+    for tk, m in M.items():
+        a = m.get("ai_net")
+        if not a:
+            bad.append(tk)
+            continue
+        w = openpyxl.load_workbook(os.path.join(ROOT, ext["models"][tk]["xlsx"]), data_only=True)
+        rd = lambda ref: w[ref.split("!")[0]][ref.split("!")[1]].value
+        if any(abs(rd(c) - v) > 1e-9 for c, v in zip(a["cells"], a["values"])) or any(abs(rd(c) - v) > 1e-6 for c, v in zip(a["rev"]["cells"], a["rev"]["values"])) \
+                or any(abs(p - v / r) > 1e-12 for p, v, r in zip(m["ai_pct"], a["values"], a["rev"]["values"])) or not a.get("basis"):
+            bad.append(tk)
+    ok(not bad, f"AI 淨效果占營收：金額與營收 = 模型儲存格、皆有口徑{bad if bad else ''}")
+    ok(all(m["ai_pct"][0] >= m["ai_pct"][1] >= m["ai_pct"][2] for m in M.values()), "AI 淨效果 順利 ≥ 基準 ≥ 不如預期")
+    for s in data["subs"]:
+        v = [M[c["tk"]]["ai_pct"][1] for c in s["companies"] if c["tk"] in M]
+        ok(s["b_pos"] == sum(x > 0 for x in v) and s["b_pos"] + s["b_neg"] == len(v) and s["question"] and s["answer"] and s["evidence"], f"{s['code']} 有關鍵問題、答案、依據，正負家數相符")
+    U = data["ue"]
+    ok(all(abs(s["incr"][y]["value"] - s["eros"][y]["value"] - s["inf"][y]["value"] - s["net"][y]["value"]) < 1e-6 for s in U["subs"] for y in U["years"]), "單位經濟：新營收 − 侵蝕 − 推論成本 = 淨效果")
+    ok(all(a["sens2030"]["lo"]["value"] <= a["netr"]["2030"]["value"] <= a["sens2030"]["hi"]["value"] for a in U["archetypes"]), "單位經濟區間：低 ≤ 基準 ≤ 高")
+    at = Counter(p["model_at"]["k"] for p in data["position"])
+    ok(sum(at.values()) == len(data["position"]) and at["own"] == len(M) and f"{len(data['position']) - at['none']}／{len(data['position'])}" in data["kpis"][1]["v"], f"模型位置分類加總 = 列數 {dict(at)}")
+    ad = ext["adoptonomics"]
+    w = openpyxl.load_workbook(os.path.join(ROOT, ad["file"]), data_only=True)
+    ref = ad["median"]["cell"]
+    ok(abs(w[ref.split("!")[0]][ref.split("!")[1]].value - U["adopt"]["median"]) < 1e-9, "AI 營收占比中位數 = Adoptonomics 成品")
+    vis = json.dumps({k: data[k] for k in ("lead", "kpis", "conf_note", "limits", "dcf_notes", "dcf_spec", "rating_bands")} | {"s": [(s["answer"], s["evidence"], s["question"]) for s in data["subs"]], "c": [m["conf"]["why"] for m in M.values()], "p": [p["basis"] for p in data["position"]]}, ensure_ascii=False)
+    ok(not re.search(r"工作單|software_ai/|physical_ai/|AI供應鏈|\.py|\.md", vis), "可見文字不含工作單、檔案路徑與內部專案名")
     TAG = re.compile(r"\[(本專案|外部|Verified|Interested-party|Derived|判斷|Analogy|Assumed|同上)[^\]]*\]")
     left, badlink, badtag = [], [], []
     for tk, d in pf.items():

@@ -7,7 +7,7 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 14,300（2026-01-31）[本專案：software_ai/autodesk/data/research_autodesk.md (4)，Verified]
 fiscal_year_end: 1 月底（FY2027＝2026-02-01 至 2027-01-31）
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -55,13 +55,13 @@ asof: 2026-12-21
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Adobe（ADBE） | 同設計群組（創意與文件），按席位＋AI 點數；本圖另列 | P/S 3.00 倍 | [本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/autodesk.csv] |
-| PTC | CAD／PLM 直接競爭者（Creo、Windchill、Onshape） | P/S 7.81 倍 | [本專案：同上] |
-| Bentley Systems（BSY） | 基礎建設工程軟體，AEC 直接競爭者 | P/S 7.30 倍 | [本專案：同上] |
-| Trimble（TRMB） | 營建與測量軟體 | P/S 3.36 倍 | [本專案：同上] |
-| Figma（FIG） | 雲端協作設計平台 | P/S 5.64 倍 | [本專案：同上] |
+| Adobe（ADBE） | 同設計群組（創意與文件），按席位＋AI 點數；本圖另列 | P/S 3.06 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_autodesk.json] |
+| PTC | CAD／PLM 直接競爭者（Creo、Windchill、Onshape） | P/S 7.85 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_autodesk.json] |
+| Bentley Systems（BSY） | 基礎建設工程軟體，AEC 直接競爭者 | P/S 6.98 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_autodesk.json] |
+| Trimble（TRMB） | 營建與測量軟體 | P/S 3.47 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_autodesk.json] |
+| Figma（FIG） | 雲端協作設計平台 | P/S 5.41 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_autodesk.json] |
 
-- 同業 P/S 中位 5.64 倍，Autodesk 5.72 倍（2026-12-18 現價口徑）[本專案：peer_ps.d/20261218/autodesk.csv，Derived]。
+- 同業 P/S 中位 5.41 倍（5 家），Autodesk 5.62 倍（2026-12-24 現價口徑）[本專案：20261224_Autodesk個股模型_v0.2.xlsx In!E53、E56，Derived]。
 - Dassault Systèmes、Synopsys、Cadence 不在共用收盤檔，未列為同業 [本專案：research_autodesk.md (10)]。
 - 以 2D 製圖與文件為主的 AutoCAD 席位最容易被 AI 自動化取代；席位數與單價公司未揭露 [本專案：research_autodesk.md (9)(10)，Assumed]。
 

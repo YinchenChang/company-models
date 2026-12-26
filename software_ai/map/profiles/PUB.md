@@ -7,7 +7,7 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 約 114,000（2025-12-31）[本專案：data/facts_publicis.csv，Interested-party（公司自揭約數）]
 fiscal_year_end: 12 月底（半年報為主，另有季營收公告）
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -51,12 +51,12 @@ FY2025 營收 17,399 百萬歐元，其中代墊 2,852、淨營收 14,547 [本�
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Omnicom（OMC） | 全球最大廣告集團（已併 Interpublic）；本圖另列 | P/S 0.95 倍 | [本專案：README 同業節；data/relmult_hist/peer_ps.d/20261218/publicis.csv] |
+| Omnicom（OMC） | 全球最大廣告集團（已併 Interpublic）；本圖另列 | P/S 1.01 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_publicis.json] |
 | WPP | 歐洲最大，業務組成最接近 | P/S 0.33 倍 | [本專案：同上] |
-| 電通 Dentsu | 日本最大，海外業務占比高 | P/S 0.59 倍 | [本專案：同上] |
-| Havas | 歐洲，2024 年自 Vivendi 分拆 | P/S 0.60 倍 | [本專案：同上] |
+| 電通 Dentsu | 日本最大，海外業務占比高 | P/S 0.61 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_publicis.json] |
+| Havas | 歐洲，2024 年自 Vivendi 分拆 | P/S 0.61 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_publicis.json] |
 
-- 同業 P/S 中位 0.59 倍，Publicis 1.41 倍（2026-12-18 現價口徑）；歷史相對倍數在 2023-12 前後斷成兩段（1.01–1.27 對 1.95–2.61）[本專案：README 同業與相對倍數，Derived]。
+- 同業 P/S 中位 0.61 倍，Publicis 1.46 倍（2026-12-24 現價口徑）；歷史相對倍數在 2023-12 前後斷成兩段（1.01–1.27 對 1.95–2.61）[本專案：20261224_Publicis個股模型_v0.2.xlsx Val!B73、B90、README!A17，Derived]。
 - Stagwell、S4 Capital 不在共用收盤檔，Accenture Song 等沒有單獨掛牌，未列為同業 [本專案：README 同業節]。
 
 ## 主要客戶

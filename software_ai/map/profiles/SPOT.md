@@ -7,7 +7,7 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 本專案未查
 fiscal_year_end: 12 月底（曆年；報表歐元，IFRS）
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -34,7 +34,7 @@ FY2025 合併營收 17,186 百萬歐元（重編後分部口徑）[本專案：s
 ## 市場定位與產業位置
 - 本圖歸在內容、串流與 IP 次產業（CNT），重要性 2、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py SPOT 列，判斷]。
 - 個股模型在本圖（software_ai/spotify），掛在本列 [本專案：software_ai/map/extract_models.py]。
-- 現行 P/S 6.10 倍（基本流通股口徑），為同業中位 6.22 倍的 0.98 倍；過去 20 季相對同業的 P/S 中位只有 0.54 倍（窗口含 2021–2024 虧損期）[本專案：README 結果、命題 2，Derived]。
+- 現行 P/S 6.36 倍（基本流通股口徑），為同業中位 6.53 倍的 0.97 倍；模型相對倍數取 0.51 倍；過去 20 季相對同業的 P/S 中位只有 0.54 倍（窗口含 2021–2024 虧損期）[本專案：20261224_Spotify個股模型_v0.2.xlsx Val!B54、B57、B71、B76，Derived]。
 - 市值由 2025-06 季末約 1,573 億美元降到 2026-09 季末約 1,002 億美元 [本專案：README 命題 2，Verified]。
 
 ## 管理層與經營風格
@@ -48,10 +48,10 @@ FY2025 合併營收 17,186 百萬歐元（重編後分部口徑）[本專案：s
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Netflix（NFLX） | 訂閱制串流＋廣告層 | P/S 5.08 倍 | [本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/spotify.csv] |
-| Disney（DIS） | 串流與內容 IP | P/S 2.16 倍 | [本專案：同上] |
-| Alphabet（GOOGL） | YouTube Music 直接競爭，也爭奪影音廣告 | P/S 7.37 倍 | [本專案：同上] |
-| Meta（META） | 注意力、短影音與 AI 內容 | P/S 7.55 倍 | [本專案：同上] |
+| Netflix（NFLX） | 訂閱制串流＋廣告層 | P/S 5.42 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spotify.json] |
+| Disney（DIS） | 串流與內容 IP | P/S 2.28 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spotify.json] |
+| Alphabet（GOOGL） | YouTube Music 直接競爭，也爭奪影音廣告 | P/S 7.64 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spotify.json] |
+| Meta（META） | 注意力、短影音與 AI 內容 | P/S 7.81 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spotify.json] |
 
 - 同業取訂閱串流與爭奪使用時間的平台 [本專案：README 同業節，判斷]。
 - 騰訊音樂、環球音樂、華納音樂、Sirius XM、Apple 不在共用收盤檔，未列為同業 [本專案：README 同業節]。
@@ -78,7 +78,7 @@ FY2025 合併營收 17,186 百萬歐元（重編後分部口徑）[本專案：s
 - 2026 第一季｜可交換票據 1,304 百萬歐元償還 [本專案：README 股權橋，Verified]
 
 ## 需要觀察的事項
-- Premium 訂閱數與 ARPU 年增｜模型情境 B FY2027 訂閱數 +7.5%、ARPU +5% [本專案：README 營收一節]｜2027-02 第四季財報
+- Premium 訂閱數與 ARPU 年增｜模型情境 B FY2027 訂閱數約 +8.0%、ARPU 約 +5.5% [本專案：20261224_Spotify個股模型_v0.2.xlsx PL!F44、G44、F45、G45]｜2027-02 第四季財報
 - 毛利率與版稅占比｜AI 音樂若能導向低費率內容會先反映在這裡；公司未揭露版稅占比 [本專案：README 命題 1、未找到]｜各季財報
 - AI 生成曲目的播放占比與費率｜模型的版稅下降路徑是假設 [本專案：README 未找到]｜公司或唱片公司揭露時
 - 相對同業的 P/S 倍數與折現率｜評等主要由相對倍數與折現率決定 [本專案：README 命題 3]｜每週換價

@@ -5,6 +5,8 @@ import csv, os, re, sys
 import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1]
+if "--force" not in sys.argv:      # 2026-12-26 起 data/*.csv 有本 repo 自己的修訂（名次、依據、BOM 對應列、級距），欄位也已不同
+    sys.exit("data/positions.csv、segments.csv、params.csv 已在本 repo 修訂；直接覆寫會蓋掉修訂。確定要重抄請加 --force，並重新套用修訂。")
 ASIA = re.compile(r"台|日|韓|港|中|A 股|陸|深|滬")
 def clean(v):
     if v is None:

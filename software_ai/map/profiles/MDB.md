@@ -7,7 +7,7 @@ hq: 美國紐約 [外部・未經本專案檢核：公司公開資料，未於 2
 founded: 2007 [外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證]
 employees: 5,636（FY2026 期末）[本專案：mongodb/data/research_mongodb.md (4)]
 fiscal_year_end: 1 月底
-asof: 2026-11-30
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -35,7 +35,7 @@ asof: 2026-11-30
 - 本專案產業地位分數 69（資料平台、資料庫與可觀測性次產業；Databricks、Oracle 為 85.8，Datadog 77.8，Palantir 與 Snowflake 77）[本專案：map/dist/data.json 該次產業 companies]。
 - 客戶 70,600 家以上（Atlas 69,300 家以上），年化營收逾 US$100K 的客戶 2,999 家 [本專案：data/research_mongodb.md (4)]。
 - 公司目標（Investor Day 2026-09-29，約三年）：營收年增 20% 以上、Atlas 年增 20% 以上，先前為高十位數與中二十位數（公司目標，Interested-party）[本專案：data/research_mongodb.md (4)(8)]。
-- 估值：現價 P/S 9.27 倍，同業中位 14.0 倍（區間 4.8–38.9 倍極寬）[本專案：data/research_mongodb.md (8)]。
+- 估值：現價 P/S 7.74 倍，同業中位 16.6 倍（5 家，區間 4.4–52.0 倍極寬，2026-12-24）[本專案：20261224_MongoDB個股模型_v0.3.xlsx Val!B72、B73、B75、B76、B77]。
 - 淨營收留存率（NRR）公司未揭露 [本專案：data/research_mongodb.md (4)]。
 
 ## 管理層與經營風格
@@ -56,7 +56,7 @@ asof: 2026-11-30
 | Databricks、Oracle | 資料與資料庫平台 | 本專案未建立（地位分數 85.8） | [本專案：map/dist/data.json] |
 | 超大規模雲端的託管資料庫 | 雲端內建資料庫 | 本專案未建立 | [外部・未經本專案檢核：一般產業背景] |
 
-- 同業 P/S 中位 14.0 倍遠高於 MDB 的 9.3 倍，但區間寬，僅作參考 [本專案：data/research_mongodb.md (8)]。
+- 同業 P/S 中位 16.6 倍遠高於 MDB 的 7.7 倍，但區間寬，僅作參考 [本專案：20261224_MongoDB個股模型_v0.3.xlsx Val!B76、B77]。
 - 賣方評論稱「GenAI 用例仍未起飛」並認為新中期目標「有點令人失望」（媒體摘要，日期未確認；Interested-party）[本專案：data/research_mongodb.md (8)]。
 
 ## 主要客戶

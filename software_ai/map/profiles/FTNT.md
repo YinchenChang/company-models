@@ -7,7 +7,7 @@ hq: 美國加州森尼韋爾 [外部・未經本專案檢核：公司公開資�
 founded: 2000 [外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證]
 employees: 15,109（FY2025 年底）[本專案：fortinet/data/research_fortinet.md (4)]
 fiscal_year_end: 12 月底
-asof: 2026-11-30
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -36,7 +36,7 @@ asof: 2026-11-30
 - 遞延收入 US$7,934.4M（2026-09-30），RPO（已簽約未認列營收）US$7.98B，未來 12 個月部分 US$3.98B [本專案：data/research_fortinet.md (2)(4)]。
 - 通路高度集中：前九個月 Distributor A／B／C 占營收 27%／15%／12%，合計 54% [本專案：data/research_fortinet.md (4)]。
 - 硬體循環是特色：Product 年增歷史 FY2022 +41.9%、FY2023 +8.2%、FY2024 −1.0%、FY2025 +16.2% [本專案：data/research_fortinet.md (3)]。
-- 現價 P/S 13.0 倍，同業（PANW、CHKP、ZS、CRWD）中位 16.0 倍，四家同業價格日逾期；歷史相對倍數兩讀數差 17% [本專案：data/research_fortinet.md (7)]。
+- 現價 P/S 18.84 倍，模型同業（PANW、CHKP、CRWD；Zscaler 因被收購剔除）中位 33.03 倍（2026-12-24），只有 3 家；歷史相對倍數兩讀數差 22% [本專案：20261224_Fortinet個股模型_v0.3.xlsx README!A5、A15、Val!B47、B51]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -52,13 +52,13 @@ asof: 2026-11-30
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Palo Alto Networks | 防火牆、SASE、資安平台 | 本專案未建立（P/S 22.64 倍） | [本專案：data/research_fortinet.md (7)] |
-| Check Point | 防火牆與資安平台 | 本專案未建立（P/S 5.47 倍） | [本專案：data/research_fortinet.md (7)] |
-| Zscaler | 雲端零信任與 SASE | 本專案未建立（P/S 9.36 倍） | [本專案：data/research_fortinet.md (7)] |
-| CrowdStrike | 端點與雲端資安；2026-11-23 併購 Zscaler | 本專案未建立（P/S 37.51 倍） | [本專案：data/research_fortinet.md (7)；data/research_zscaler.md (10)] |
+| Palo Alto Networks | 防火牆、SASE、資安平台 | 本專案未建立（P/S 33.03 倍） | [本專案：20261224_Fortinet個股模型_v0.3.xlsx Val!B48] |
+| Check Point | 防火牆與資安平台 | 本專案未建立（P/S 6.86 倍） | [本專案：20261224_Fortinet個股模型_v0.3.xlsx Val!B49] |
+| Zscaler | 雲端零信任與 SASE | 本專案未建立（P/S 13.52 倍） | [本專案：20261224_Fortinet個股模型_v0.3.xlsx Val!B52] |
+| CrowdStrike | 端點與雲端資安；2026-11-23 併購 Zscaler | 本專案未建立（P/S 46.54 倍） | [本專案：20261224_Fortinet個股模型_v0.3.xlsx Val!B50；data/research_zscaler.md (10)] |
 
 - 公司在 Gartner 2026 Hybrid Mesh Firewall 魔力象限列領導者（公司新聞稿自述）[本專案：data/research_fortinet.md (5)]。
-- P/S 為估值參考欄位，不代表市占；同業價格日逾期 [本專案：data/research_fortinet.md (7)]。
+- P/S 為估值參考欄位，不代表市占；價格日 2026-12-24 [本專案：data/relmult_hist/out/peer_ps_20261225_fortinet.json]。
 - CrowdStrike 併購 Zscaler 後，平台整併的同業格局改變；對 FTNT 的影響本專案未建立 [判斷]。
 
 ## 主要客戶

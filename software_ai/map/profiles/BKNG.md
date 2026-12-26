@@ -7,7 +7,7 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 本專案未查
 fiscal_year_end: 12 月底（曆年）
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -35,7 +35,7 @@ FY2025 合併營收 26,917 百萬美元 [本專案：software_ai/booking/segment
 - 本圖歸在電商、旅遊與本地服務平台次產業（ECM），重要性 2、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py BKNG 列，判斷]。
 - 個股模型在本圖（software_ai/booking），掛在本列 [本專案：software_ai/map/extract_models.py]。
 - 本專案把它當作「被 AI 代理侵蝕」的代表命題：比價權與通路費若被代理拿走，最先反映在行銷費用占總預訂額與抽成率 [本專案：README 命題 1，判斷]。
-- 現行 P/S 4.05 倍（基本流通股口徑），為同業中位 2.69 倍的 1.51 倍 [本專案：README 結果，Derived]。
+- 現行 P/S 4.05 倍（基本流通股口徑），為同業中位 2.74 倍的 1.48 倍 [本專案：data/relmult_hist/out/peer_ps_20261225_booking.json，Derived]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -48,9 +48,9 @@ FY2025 合併營收 26,917 百萬美元 [本專案：software_ai/booking/segment
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Expedia（EXPE） | 線上旅行社與 B2B；Google AI Mode 夥伴 | P/S 1.72 倍 | [本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/booking.csv] |
-| Airbnb（ABNB） | 另類住宿，Booking.com 另類住宿的主要對手 | P/S 7.77 倍 | [本專案：同上] |
-| Trip.com（TCOM） | 亞洲線上旅行社 | P/S 2.69 倍 | [本專案：同上] |
+| Expedia（EXPE） | 線上旅行社與 B2B；Google AI Mode 夥伴 | P/S 1.73 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_booking.json] |
+| Airbnb（ABNB） | 另類住宿，Booking.com 另類住宿的主要對手 | P/S 7.78 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_booking.json] |
+| Trip.com（TCOM） | 亞洲線上旅行社 | P/S 2.74 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_booking.json] |
 
 - 同業取同樣靠訂房抽成的平台，因為 Booking 營收九成以上是住宿訂房抽成 [本專案：README 同業節，判斷]。
 - 只有 3 家同業，中位數實際由 Trip.com 一家決定；MakeMyTrip、TripAdvisor、trivago、Despegar 不在共用收盤檔，未列入 [本專案：README 同業節]。

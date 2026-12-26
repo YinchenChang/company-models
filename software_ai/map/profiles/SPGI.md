@@ -7,7 +7,7 @@ hq: 本專案未查
 founded: 本專案未查
 employees: 本專案未查
 fiscal_year_end: 12 月底
-asof: 2026-12-21
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -39,7 +39,7 @@ FY2025 持續經營合併營收 13,589 百萬美元（2026-07-06 重編口徑，
 - 本圖歸在垂直軟體與專業資訊次產業（VRT），重要性 1、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py SPGI 列，判斷]。
 - 個股模型在本圖（software_ai/spgi），掛在本列 [本專案：software_ai/map/extract_models.py]。
 - 本專案模型的承重結構假設：Ratings、Indices 的營收由發行量與資產規模驅動，不受通用代理替代 [本專案：README 決策紀錄 5，Assumed]；MI 與 Energy 則以替代率三情境建模 [本專案：README 結構]。
-- 市場仍按資料與基準業務的倍數定價：現價 P/S 約為 6 家同業中位的 1.06 倍，歷史相對倍數讀數 1.09 [本專案：README 命題 2，Derived；推論]。
+- 市場仍按資料與基準業務的倍數定價：現價 P/S 約為 6 家同業中位的 1.04 倍，歷史相對倍數讀數 1.02 [本專案：20261224_SPGlobal個股模型_v0.2.xlsx Val!B72、In!E29，Derived；推論]。
 - 非控制權益：CME 持有 S&P DJI 27%（可贖回非控制權益 5,348 百萬美元）[本專案：research_spgi.md 1，Verified]。
 
 ## 管理層與經營風格
@@ -53,14 +53,14 @@ FY2025 持續經營合併營收 13,589 百萬美元（2026-07-06 重編口徑，
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Moody's（MCO） | 信用評等雙寡占的另一家 | P/S 9.93 倍 | [本專案：README 同業選擇；data/relmult_hist/peer_ps.d/20261218/spgi.csv] |
-| MSCI | 指數與分析 | P/S 13.24 倍 | [本專案：同上] |
-| ICE | 交易所、固定收益資料與指數 | P/S 9.03 倍（總營收口徑，偏低） | [本專案：同上] |
-| LSEG | Workspace 終端與資料（與 Capital IQ 直接競爭） | P/S 5.26 倍（英鎊、半年報） | [本專案：同上] |
-| FactSet（FDS） | 終端與研究工具（AI 替代最直接的對照） | P/S 4.31 倍 | [本專案：同上] |
-| Verisk（VRSK） | 垂直資料分析 | P/S 8.35 倍 | [本專案：同上] |
+| Moody's（MCO） | 信用評等雙寡占的另一家 | P/S 10.23 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spgi.json] |
+| MSCI | 指數與分析 | P/S 13.62 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spgi.json] |
+| ICE | 交易所、固定收益資料與指數 | P/S 9.32 倍（總營收口徑，偏低） | [本專案：data/relmult_hist/out/peer_ps_20261225_spgi.json] |
+| LSEG | Workspace 終端與資料（與 Capital IQ 直接競爭） | P/S 5.42 倍（英鎊、半年報） | [本專案：data/relmult_hist/out/peer_ps_20261225_spgi.json] |
+| FactSet（FDS） | 終端與研究工具（AI 替代最直接的對照） | P/S 4.41 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spgi.json] |
+| Verisk（VRSK） | 垂直資料分析 | P/S 8.69 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_spgi.json] |
 
-- 同業 P/S 中位 8.69 倍（2026-12-18 現價口徑）[本專案：README 命題 2，Derived]。
+- 同業 P/S 中位 9.00 倍（2026-12-24 現價口徑）[本專案：20261224_SPGlobal個股模型_v0.2.xlsx In!E32，Derived]。
 - 通用代理繞過終端與研究工具時，FactSet 與 LSEG 同受壓 [本專案：README 風險表]。
 - Morningstar、Nasdaq、CME 不在收盤檔，未列入同業 [本專案：research_spgi.md 4]。
 

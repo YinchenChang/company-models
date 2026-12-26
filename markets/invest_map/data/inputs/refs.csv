@@ -1,0 +1,103 @@
+key,kind,where,label,header,nth,說明
+hbm_skh26,sif,SIF_hbmsh_skh_26,,,,SK 海力士 HBM 營收份額 2026
+hbm_skh27,sif,SIF_hbmsh_skh_27,,,,SK 海力士 HBM 營收份額 2027
+hbm_skh28,sif,SIF_hbmsh_skh_28,,,,SK 海力士 HBM 營收份額 2028
+hbm_skh29,sif,SIF_hbmsh_skh_29,,,,SK 海力士 HBM 營收份額 2029
+hbm_ss26,sif,SIF_hbmsh_ss_26,,,,三星 HBM 營收份額 2026
+hbm_ss27,sif,SIF_hbmsh_ss_27,,,,三星 HBM 營收份額 2027
+hbm_ss28,sif,SIF_hbmsh_ss_28,,,,三星 HBM 營收份額 2028
+hbm_ss29,sif,SIF_hbmsh_ss_29,,,,三星 HBM 營收份額 2029
+hbm_mu26,sif,SIF_hbmsh_mu_26,,,,美光 HBM 營收份額 2026
+hbm_mu27,sif,SIF_hbmsh_mu_27,,,,美光 HBM 營收份額 2027
+hbm_mu28,sif,SIF_hbmsh_mu_28,,,,美光 HBM 營收份額 2028
+hbm_mu29,sif,SIF_hbmsh_mu_29,,,,美光 HBM 營收份額 2029
+nvda26,model,nvidia/Units,^金額份額$>>NVIDIA,^CY2026,1,NVIDIA 加速器金額份額（晶片模組口徑，情境 A）2026
+nvda27,model,nvidia/Units,^金額份額$>>NVIDIA,^CY2027,1,NVIDIA 加速器金額份額（晶片模組口徑，情境 A） 2027
+nvda28,model,nvidia/Units,^金額份額$>>NVIDIA,^CY2028,1,NVIDIA 加速器金額份額（晶片模組口徑，情境 A） 2028
+amd26,model,amd/Units,^金額份額$>>AMD,^CY2026,1,AMD 加速器金額份額（情境 A） 2026
+amd27,model,amd/Units,^金額份額$>>AMD,^CY2027,1,AMD 加速器金額份額（情境 A） 2027
+avgo26,model,avgo/Units,Broadcom ÷ ASIC 金額,^CY2026,1,Broadcom 占客製 ASIC 金額 2026
+avgo27,model,avgo/Units,Broadcom ÷ ASIC 金額,^CY2027,1,Broadcom 占客製 ASIC 金額 2027
+avgo28,model,avgo/Units,Broadcom ÷ ASIC 金額,^CY2028,1,Broadcom 占客製 ASIC 金額 2028
+anet26,model,arista/Units,^Arista 有效份額,^CY2026,1,Arista 占 AI 後端乙太網路（自家估） 2026
+anet27,model,arista/Units,^Arista 有效份額,^CY2027,1,Arista 占 AI 後端乙太網路（自家估） 2027
+mtk26,model,mediatek/Units,^聯發科份額：Google TPU,^CY2026,1,聯發科占 Google TPU 顆數 2026
+mtk27,model,mediatek/Units,^聯發科份額：Google TPU,^CY2027,1,聯發科占 Google TPU 顆數 2027
+mtk28,model,mediatek/Units,^聯發科份額：Google TPU,^CY2028,1,聯發科占 Google TPU 顆數 2028
+alchip26,model,alchip/Units,^世芯份額：AWS Trainium,^CY2026,1,世芯占 AWS Trainium 顆數 2026
+alchip27,model,alchip/Units,^世芯份額：AWS Trainium,^CY2027,1,世芯占 AWS Trainium 顆數 2027
+mrvl_trn26,model,mrvl/Units,^Marvell 份額：AWS Trainium,^CY2026,1,Marvell 占 AWS Trainium 顆數 2026
+mrvl_trn27,model,mrvl/Units,^Marvell 份額：AWS Trainium,^CY2027,1,Marvell 占 AWS Trainium 顆數 2027
+mrvl_oth26,model,mrvl/Units,^Marvell 份額：其他 ASIC,^CY2026,1,Marvell 占其他 ASIC 顆數 2026
+mrvl_oth27,model,mrvl/Units,^Marvell 份額：其他 ASIC,^CY2027,1,Marvell 占其他 ASIC 顆數 2027
+guc26,model,guc/Units,^創意份額：其他 ASIC,^CY2026,1,創意占其他 ASIC 顆數 2026
+guc27,model,guc/Units,^創意份額：其他 ASIC,^CY2027,1,創意占其他 ASIC 顆數 2027
+zjxc26,model,innolight/Units,^中際旭創可插拔有效份額,^CY2026,1,中際旭創占可插拔光模組 2026
+zjxc27,model,innolight/Units,^中際旭創可插拔有效份額,^CY2027,1,中際旭創占可插拔光模組 2027
+eop26,model,eoptolink/Units,^新易盛可插拔有效份額,^CY2026,1,新易盛占可插拔光模組 2026
+eop27,model,eoptolink/Units,^新易盛可插拔有效份額,^CY2027,1,新易盛占可插拔光模組 2027
+cohr26,model,cohr/Units,^Coherent 可插拔有效份額,^CY2026,1,Coherent 占可插拔光模組 2026
+cohr27,model,cohr/Units,^Coherent 可插拔有效份額,^CY2027,1,Coherent 占可插拔光模組 2027
+lite26,model,lite/Units,^Lumentum 雷射有效份額,^CY2026,1,Lumentum 占高速雷射晶片 2026
+lite27,model,lite/Units,^Lumentum 雷射有效份額,^CY2027,1,Lumentum 占高速雷射晶片 2027
+accton26,model,accton/Units,^智邦白牌有效份額,^CY2026,1,智邦占白牌 AI 乙太網路交換器 2026
+accton27,model,accton/Units,^智邦白牌有效份額,^CY2027,1,智邦占白牌 AI 乙太網路交換器 2027
+fn26,model,fabrinet/Units,^Fabrinet 光模組有效份額,^CY2026,1,Fabrinet 占光模組 2026
+fn27,model,fabrinet/Units,^Fabrinet 光模組有效份額,^CY2027,1,Fabrinet 占光模組 2027
+alab,model,alab/Units,^PCIe 等有效份額,^FY2026（錨點）,1,Astera 占 PCIe retimer 等（自家估）
+ter26,model,ter/Units,泰瑞達 SoC 市占,^CY2026,1,Teradyne 占 SoC 測試機 2026
+ter25,model,ter/Units,泰瑞達 SoC 市占,^CY2025,1,Teradyne 占 SoC 測試機 2025
+adv26,model,ter/Units,Advantest SoC 市占,^CY2026,1,Advantest 占 SoC 測試機 2026
+hanmi26,model,hanmi/Units,韓美加權份額,^2026,1,韓美占 HBM 鍵合機採購（加權）2026
+hanmi27,model,hanmi/Units,韓美加權份額,^2027,1,韓美占 HBM 鍵合機採購（加權）2027
+ibi26,model,unimicron/Units,^Ibiden 份額：NVIDIA,^CY2026,1,Ibiden 占 NVIDIA GPU 載板 2026
+ibi27,model,unimicron/Units,^Ibiden 份額：NVIDIA,^CY2027,1,Ibiden 占 NVIDIA GPU 載板 2027
+ibi28,model,unimicron/Units,^Ibiden 份額：NVIDIA,^CY2028,1,Ibiden 占 NVIDIA GPU 載板 2028
+uni26,model,unimicron/Units,^欣興份額：NVIDIA,^CY2026,1,欣興占 NVIDIA GPU 載板 2026
+uni27,model,unimicron/Units,^欣興份額：NVIDIA,^CY2027,1,欣興占 NVIDIA GPU 載板 2027
+uni28,model,unimicron/Units,^欣興份額：NVIDIA,^CY2028,1,欣興占 NVIDIA GPU 載板 2028
+npc26,model,nanya_pcb/Units,^南電份額：NVIDIA,^CY2026,1,南電占 NVIDIA GPU 載板 2026
+npc_o26,model,nanya_pcb/Units,^南電份額：非 NVIDIA,^CY2026,1,南電占非 NVIDIA 加速器載板 2026
+kin26,model,kinsus/Units,^景碩份額：NVIDIA（GPU）,^CY2026,1,景碩占 NVIDIA GPU 載板 2026
+kin28,model,kinsus/Units,^景碩份額：NVIDIA（GPU）,^CY2028,1,景碩占 NVIDIA GPU 載板 2028
+kin_c26,model,kinsus/Units,^景碩份額：NVIDIA CPU,^CY2026,1,景碩占 NVIDIA CPU 載板 2026
+kin_c27,model,kinsus/Units,^景碩份額：NVIDIA CPU,^CY2027,1,景碩占 NVIDIA CPU 載板 2027
+emc26,model,emc/Units,^台光電有效份額,^CY2026,1,台光電占 AI 高速 CCL 2026
+emc27,model,emc/Units,^台光電有效份額,^CY2027,1,台光電占 AI 高速 CCL 2027
+tuc26,model,tuc/Units,^台燿有效份額,^CY2026,1,台燿占 AI 高速 CCL 2026
+tuc27,model,tuc/Units,^台燿有效份額,^CY2027,1,台燿占 AI 高速 CCL 2027
+vg26,model,victory_giant/Units,^勝宏有效份額,^CY2026,1,勝宏占 AI 高速 PCB 2026
+wus26,model,wus/Units,^滬電有效份額,^CY2026,1,滬電占 AI 高速 PCB 2026
+gce26,model,gce/Units,^金像電有效份額,^CY2026,1,金像電占 AI 高速 PCB 2026
+dell26,model,dell/Units,^Dell 有效份額,^CY2026,1,Dell 占 AI 伺服器金額 2026
+smci26,model,smci/Units,^FY：美超微有效份額,^2026,1,Supermicro 占 AI 伺服器金額 FY2026
+smci27,model,smci/Units,^FY：美超微有效份額,^2027,1,Supermicro 占 AI 伺服器金額 FY2027
+hh26,model,foxconn/Units,^鴻海有效份額,^CY2026,1,鴻海占 AI 伺服器金額 2026
+hh27,model,foxconn/Units,^鴻海有效份額,^CY2027,1,鴻海占 AI 伺服器金額 2027
+qta26,model,quanta/Units,^廣達有效份額,^CY2026,1,廣達占 AI 伺服器金額 2026
+qta27,model,quanta/Units,^廣達有效份額,^CY2027,1,廣達占 AI 伺服器金額 2027
+wis26,model,wistron/Units,^緯創本體 AI 系統有效份額,^CY2026,1,緯創本體占 AI 伺服器金額 2026
+wiw26,model,wiwynn/Units,^緯穎有效份額,^CY2026,1,緯穎占 AI 伺服器金額 2026
+wiw27,model,wiwynn/Units,^緯穎有效份額,^CY2027,1,緯穎占 AI 伺服器金額 2027
+cls_sw26,model,celestica/PL,^Celestica 占 AI 交換器市場,D,1,Celestica 占 AI 交換器市場 2026
+cls_ai26,model,celestica/PL,^情境 B>>^AI 占營收,^FY2026,1,Celestica AI 占營收 2026
+cls_ai27,model,celestica/PL,^情境 B>>^AI 占營收,^FY2027,1,Celestica AI 占營收 2027（情境 B）
+delta26,model,delta/Units,^台達電有效份額,C,1,台達電占 AI 伺服器電源 2026
+delta27,model,delta/Units,^台達電有效份額,D,1,台達電占 AI 伺服器電源 2027
+liteon26,model,liteon/Units,^光寶有效份額,C,1,光寶占 AI 伺服器電源 2026
+avc26,model,avc/Units,^奇鋐有效份額,^CY2026,1,奇鋐占 AI 液冷 2026
+avc27,model,avc/Units,^奇鋐有效份額,^CY2027,1,奇鋐占 AI 液冷 2027
+auras26,model,auras/Units,^雙鴻有效份額,^CY2026,1,雙鴻占 AI 液冷 2026
+auras27,model,auras/Units,^雙鴻有效份額,^CY2027,1,雙鴻占 AI 液冷 2027
+jen26,model,jentech/Units,^健策 NVIDIA 份額,C,1,健策占 NVIDIA 均熱片 2026
+vrt26,model,vrt/Units,^Vertiv 份額,^2026,1,Vertiv 占資料中心設施可及市場 2026
+kaori26,model,kaori/Units,^高力液冷份額,^2026,1,高力占機櫃外冷卻 2026
+nand_ss,nand,nand/Ann,^份額：三星,^CY2026,1,三星 NAND 份額 2026
+nand_kx,nand,nand/Ann,^份額：Kioxia,^CY2026,1,Kioxia NAND 份額 2026
+nand_sd,nand,nand/Ann,^份額：SanDisk,^CY2026,1,SanDisk NAND 份額 2026
+tv_alphabet_A,model,alphabet/Val,^DCF 終值占 EV,B,1,Alphabet DCF 終值占企業價值（情境 A）
+tv_alphabet_B,model,alphabet/Val,^DCF 終值占 EV,C,1,Alphabet DCF 終值占企業價值（情境 B）
+tv_alphabet_C,model,alphabet/Val,^DCF 終值占 EV,D,1,Alphabet DCF 終值占企業價值（情境 C）
+tv_meta_A,model,meta/Val,^DCF 終值占 EV,B,1,Meta DCF 終值占企業價值（情境 A）
+tv_meta_B,model,meta/Val,^DCF 終值占 EV,C,1,Meta DCF 終值占企業價值（情境 B）
+tv_meta_C,model,meta/Val,^DCF 終值占 EV,D,1,Meta DCF 終值占企業價值（情境 C）

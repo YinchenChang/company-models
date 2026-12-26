@@ -7,7 +7,7 @@ hq: 美國紐澤西州蒂內克 [外部・未經本專案檢核：公司公開�
 founded: 1994 [外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證]
 employees: 351,600（FY2025 年底）；359.9 千人（2026-09-30）[本專案：cognizant/data/research_cognizant.md (1)(4)]
 fiscal_year_end: 12 月底
-asof: 2026-11-30
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -59,7 +59,7 @@ asof: 2026-11-30
 | 客戶自建與 AI 工具 | 內部以 AI 取代外包工時 | 本專案未建立 | [本專案：data/research_cognizant.md (8)] |
 
 - 本專案產業內地位分數僅作排序參考，不代表營收規模 [本專案：map/dist/data.json]。
-- 同業 P/S 組與歷史相對倍數見模型，本專案研究包列有同業 P/S 檔 [本專案：cognizant/data/peer_ps_20261127.json]。
+- 同業 P/S 組與歷史相對倍數見模型，本專案研究包列有同業 P/S 檔 [本專案：data/relmult_hist/out/peer_ps_20261225_cognizant.json]。
 
 ## 主要客戶
 - 財報揭露的客戶集中度：未找到；本專案研究包未記錄單一客戶占比，10-K 風險因子與訴訟全文未查 [本專案：data/research_cognizant.md (9)]。

@@ -7,7 +7,7 @@ hq: 以色列耶路撒冷 [外部・未經本專案檢核]
 founded: 1999 [外部・未經本專案檢核]
 employees: 本專案未建立
 fiscal_year_end: 12 月底（季度以週六結算）[外部・未經本專案檢核]
-asof: 2026-11-17
+asof: 2026-12-26
 ---
 
 ## 一句話定位
@@ -15,24 +15,24 @@ asof: 2026-11-17
 
 ## 公司在做什麼
 - 主力產品是 EyeQ 系列：車用視覺晶片加上 Mobileye 自己的影像辨識軟體，裝在前擋風玻璃後方的相機模組，負責自動緊急煞車、車道維持等 L2 功能 [外部・未經本專案檢核]。
-- 2026 Q3 EyeQ 出貨 950 萬套，平均售價 49.1 美元（前年同期 51.7）[本專案：20261116_智慧車單位經濟_v0.1.xlsx 輸入!I29、追蹤指標!D15；Verified：Mobileye 8-K]。
+- 2026 Q3 EyeQ 出貨 950 萬套，平均售價 49.1 美元（前年同期 51.7）[本專案：20261202_智慧車單位經濟_v0.2.xlsx 輸入!I29、追蹤指標!D15；Verified：Mobileye 8-K]。
 - 高階產品：Surround ADAS、SuperVision／Chauffeur（L2+ 到 L3）與 Drive（L4 Robotaxi 系統）；另有 REM 眾包地圖 [外部・未經本專案檢核]。
 - 晶片規格、產量屬 AI供應鏈 權威，本專案只讀 [本專案：產業地位 v0.5「地位依據」]。
 
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| EyeQ 基礎 ADAS | 前視相機晶片＋軟體（L2） | 本專案未建立 | — | — |
-| SuperVision／Surround ADAS／Chauffeur | 多相機、高階輔助駕駛到 L3 | 本專案未建立 | — | — |
-| Drive | L4 Robotaxi 系統 | 本專案未建立 | — | — |
+| EyeQ 基礎 ADAS | 前視相機晶片＋軟體（L2） | 營收未按產品拆分；EyeQ 系統出貨 3,570 萬套 | FY2025 | [本專案：20261224_Mobileye個股模型_v0.2.xlsx PL!E6] |
+| SuperVision／Surround ADAS／Chauffeur | 多相機、高階輔助駕駛到 L3 | 營收未按產品拆分 | — | — |
+| Drive | L4 Robotaxi 系統 | 營收未按產品拆分 | — | — |
 
-- 平均售價 49.1 美元已含 L2 基本款，本專案把它當高速 NOA 方案授權費的上緣參考 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 輸入!J29]。
-- 本專案未建 Mobileye 個股模型；不含海外（歐美日）非 Tesla ADAS 每車內容 [本專案：lines/smart_car/README.md 限制與未取得]。
+- 平均售價 49.1 美元已含 L2 基本款，本專案把它當高速 NOA 方案授權費的上緣參考 [本專案：20261202_智慧車單位經濟_v0.2.xlsx 輸入!J29]。
+- 本專案 Mobileye 模型：營收 FY2025 實績 18.94 億美元、情境 B FY2027 21.13 億美元，主要由 EyeQ 出貨量與單價決定 [本專案：20261224_Mobileye個股模型_v0.2.xlsx PL!E20、G77；模型假設]。線 1b 不含海外（歐美日）非 Tesla ADAS 每車內容 [本專案：lines/smart_car/README.md 限制與未取得]。
 
 ## 市場定位與產業位置
 - 地位分數 85.75，全圖排名第 7，與 Tesla（車與 FSD）並列 ADAS／智慧車最高；依據「全球 ADAS 視覺方案出貨龍頭」[本專案：產業地位 v0.5「地位依據」，原標記 [Interested-party：公司揭露]]。
 - 次產業關鍵問題：L2+ 到 L4 的系統由誰供應？整車廠自研會不會吃掉外購空間？Tesla、小鵬等自研壓縮外購空間 [本專案：segments.csv ADAS 列]。
-- 出貨單價下滑（51.7 → 49.1 美元）：媒體稱與中國車出口量增加、低價基本款占比上升有關 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 追蹤指標!D15]；[外部新聞：Seeking Alpha 2026-07-23]。
+- 出貨單價下滑（51.7 → 49.1 美元）：媒體稱與中國車出口量增加、低價基本款占比上升有關 [本專案：20261202_智慧車單位經濟_v0.2.xlsx 追蹤指標!D15]；[外部新聞：Seeking Alpha 2026-07-23]。
 - 控股結構：Intel 持有全部 B 類股，掌握絕大多數投票權 [外部・未經本專案檢核]。
 
 ## 管理層與經營風格
@@ -48,10 +48,10 @@ asof: 2026-11-17
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| 地平線 | 中國 ADAS 晶片與方案 | 中國城區 NOA 晶片份額 22.82%（2026H1） | [本專案：20261116_智慧車單位經濟_v0.1.xlsx 追蹤指標!D11；Interested-party：高工智能汽車] |
+| 地平線 | 中國 ADAS 晶片與方案 | 中國城區 NOA 晶片份額 22.82%（2026H1） | [本專案：20261202_智慧車單位經濟_v0.2.xlsx 追蹤指標!D11；Interested-party：高工智能汽車] |
 | NVIDIA | 高階自駕晶片 | 中國城區 NOA 晶片份額 39.43%（2026H1） | [本專案：同上] |
 | 華為乾崑 | 中國高階 ADAS | 城區 NOA 晶片份額第三 | [本專案：同上] |
-| Qualcomm、Momenta | ADAS 晶片、方案 | 本專案未建立 | — |
+| Qualcomm、Momenta | ADAS 晶片、方案 | 份額未取得 | — |
 
 - 中國市場高階 ADAS 已由本土方案與 NVIDIA 主導，Mobileye 主力在歐美日車廠的 L2 基本款 [外部・未經本專案檢核]。
 - 車廠自研（Tesla、小鵬）與晶片商直接供軟體（NVIDIA、地平線）是兩條替代路線 [本專案：segments.csv ADAS 依據欄；判斷]。
@@ -86,14 +86,13 @@ asof: 2026-11-17
 - 2026-07-23｜Q2 財報優於預期、上調全年指引，但 Q3 指引因單價下滑偏弱，股價當日跌近一成 [外部新聞：Seeking Alpha]
 
 ## 需要觀察的事項
-- EyeQ 平均售價｜49.1 美元且年減；單價是每車內容的直接指標 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 追蹤指標!D15]｜Q4 財報（約 2027-01 下旬）
+- EyeQ 平均售價｜49.1 美元且年減；單價是每車內容的直接指標 [本專案：20261202_智慧車單位經濟_v0.2.xlsx 追蹤指標!D15]｜Q4 財報（約 2027-01 下旬）
 - 中國以外 ADAS 每車內容｜本專案線 1b 尚未建海外非 Tesla ADAS，Mobileye 只列追蹤 [本專案：lines/smart_car/README.md 限制與未取得]｜線 1b 下一版
-- 高速 NOA 方案授權費區間｜基準 25 美元、高 50 美元，以 Mobileye ASP 為上緣 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 輸入!D29:F29]
+- 高速 NOA 方案授權費區間｜基準 25 美元、高 50 美元，以 Mobileye ASP 為上緣 [本專案：20261202_智慧車單位經濟_v0.2.xlsx 輸入!D29:F29]
 - 新執行長人選與人形機器人布局｜影響研發資源配置｜公司公告
-- 本專案未建 Mobileye 個股模型。
 
 ## 來源
-1. 本專案：`lines/smart_car/README.md`、`dist/20261116_智慧車單位經濟_v0.1.xlsx`（輸入、追蹤指標）；產業地位 v0.5（`map/data/positions.csv`、`segments.csv`）
+1. 本專案：`mobileye/dist/20261224_Mobileye個股模型_v0.2.xlsx`（PL 頁）；`lines/smart_car/README.md`、`dist/20261202_智慧車單位經濟_v0.2.xlsx`（輸入、追蹤指標）；產業地位 v0.5（`map/data/positions.csv`、`segments.csv`）
 2. [Mobileye Q3 FY2026 Revenue Edges Down 2% YoY（Gasgoo）](https://autonews.gasgoo.com/articles/news/mobileye-q3-fy2026-revenue-edges-down-2-yoy-to-492-million-2117455559707742209)（2026-11-03）
 3. [Mobileye Announces Planned Leadership Transition](https://mobileye.com/news/mobileye-announces-planned-leadership-transition/)（2026-07-23）
 4. [Mobileye tumbles as Q3 guidance overshadows strong results（Seeking Alpha）](https://seekingalpha.com/news/4617283-mobileye-slips-despite-strong-results-guidance-founder-steps-down)（2026-07-23）
