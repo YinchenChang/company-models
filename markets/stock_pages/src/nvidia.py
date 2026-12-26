@@ -317,7 +317,7 @@ st_conv = [reg(P, "圖9", f"層級現行檔換算值 {y}", ST["years"][y]["conve
 st_base = [reg(P, "圖9", f"層級現行檔基準 {y}", ST["years"][y]["sil_base"], f"siliconomics/data/baseline_status.json years.{y}.sil_base") for y in cy]
 same = all(abs(a - b) < 0.01 for a, b in zip(gw_alt, st_conv)) and all(abs(a - b) < 0.01 for a, b in zip(gw_base, st_base))
 flags = [N("圖9", f"對帳中旗標 {y}", "Coord", f"E{6 + i}") for i, y in enumerate(cy)]
-assert flags == [0, 1, 1, 1]
+judge(flags == [0, 1, 1, 1], f"圖 9「2027–2029 三年都標為對帳中」：模型旗標現在是 {flags}")
 c9 = card("c9", "圖 9", "模型讀的「量」是哪一個？三種讀數差多少？",
           f"每年新增的資料中心 GW 有三種讀數。模型的基準情境用中間那條（Siliconomics 基準，2028 年 {fmt(gw_base[2], 1)} GW）；由晶片出貨直接推得的是 {fmt(gw_sup[2], 1)} GW；<b>由資料中心層（Wattonomics）換算的最低，只有 {fmt(gw_alt[2], 1)} GW</b>。2027–2029 三年都標為「對帳中」。圖例由上到下：晶片出貨推得（即樂觀情境的讀數）、Siliconomics 基準（模型採用）、Wattonomics 換算。",
           line_chart(cy, [{"name": "晶片出貨推得", "y": gw_sup, "color": C[2], "label_pts": [2, 3]}, {"name": "Siliconomics 基準", "y": gw_base, "color": C[0], "label_pts": [0, 1, 2, 3]}, {"name": "Wattonomics 換算", "y": gw_alt, "color": C[1], "label_pts": [0, 1, 2, 3]}], "GW（每年新增，日曆年）", ymin=0),
@@ -391,7 +391,7 @@ sec9 = sec("s9", "9　資料狀態") + t13 + inval + pend + risk
 
 # ───────── 橫幅、重點觀察 ─────────
 banner = f"<p>加權目標價 <b>{fmt(tp, 0)} 美元</b>，比 {px_date} 收盤 {fmt(px, 2)} 美元高 {pct(up)}。上檔幾乎都來自同業比較法：不加歷史溢價，加權目標價是 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}），加了溢價才到這個數；只看現金流折現是 {fmt(tp_dcf, 0)} 美元（{spct(U(tp_dcf), 0)}，{rating(U(tp_dcf))}）。把出貨量換成資料中心層較低的讀數，目標價 {fmt(tp_alt, 0)} 美元，評等不變。</p>"
-assert textlen(banner) <= 200, textlen(banner)
+len_check(banner, [])
 obs = [
     f"<b>評等：{rate}（{spct(up, 0)}）；量不是關鍵。</b>出貨量少一成，目標價 {spct(wb.raw('Sens', 'D996'))}；改用資料中心層讀數，{spct(wb.raw('Coord', 'D32'))}。" + (f"兩者都還是{rate}" if rating(U(tp * (1 + wb.raw('Sens', 'D996')))) == rating(up_alt) == rate else f"評等分別是{rating(U(tp * (1 + wb.raw('Sens', 'D996'))))}、{rating(up_alt)}") + f"；要降級，目標價得跌破 {fmt(flip, 0)} 美元。",
     f"<b>為什麼看多：關鍵是倍數，不是量。</b>現價是同業本益比的 {fmt(rm_now, 2)} 倍（用模型自己的 EPS），模型假設回到 {fmt(rm, 2)} 倍（市場共識口徑的十年中位數；同口徑最近一年是 {fmt(ratio[9], 2)}，兩種口徑不能直接相除）。與同業同價時加權目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}）；停在現況則是 {fmt(cases[6][1], 0)} 美元、{c1_rates[6]}。",
@@ -399,7 +399,7 @@ obs = [
     f"<b>量影響的是 FY2029 以後的獲利。</b>基準情境 FY2029 EPS {fmt(epsB[3], 2)} 美元，樂觀 {fmt(epsA[3], 2)}；FY2028 兩者只差 {pct(epsA[2] / epsB[2] - 1)}；FY2028 營收年增 {pct(wb.raw('Recon', 'E6'))}，低於公司說的約 {pct(wb.raw('Hist', 'C107'))}。基準情境 FY2028 EPS 比共識低 {pct(-wb.raw('Recon', 'F10'))}。",
     f"<b>最需要觀察：</b>NVIDIA 對同業的本益比倍數比有沒有回升；2027 年 2 月第四季財報的營收（指引 {fmt(wb.raw('Hist', 'C105'), 0)} 十億美元）與年底存貨；已簽的 FY2028 到期採購承諾是基準情境銷貨成本的 {fmt(wb.raw('Recon', 'C91'), 2)} 倍。",
 ]
-assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
+len_check("", obs)
 
 tiles = [
     ("現價", fmt(px, 2), "美元", f"{px_date} 收盤"),

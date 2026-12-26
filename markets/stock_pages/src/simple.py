@@ -52,6 +52,7 @@ def scen_txt(m, key):
         d_ = json.load(open(p_, encoding="utf-8"))
         b_, c_ = d_["base"]["tp"], d_["scen"]["tp"]
         ex = abs(b_ / m.tp - 1) < 1e-6
+        judge(abs(b_ / m.tp - 1) < 0.15, f"{nm}：重算當時的基準目標價 {b_:.1f} 和現在 {m.tp:.1f} 差超過 15%，要重跑 tools/coord/scen_run.py（或設 SCEN_DIR）再引用")
         u = m.calc("重點觀察", f"{nm}上檔", (c_ if ex else c_ / b_ * m.tp) / m.px - 1,
                    f"{nm}重算的加權目標價" + ("" if ex else "（按情境相對重算當時基準的變動率換到現行目標價）") + f" ÷ {m.px_cell} − 1")
         out.append((nm, u, rating(u), ex))
@@ -335,8 +336,9 @@ def _inno_watch(m):
     o = _opt09(m); e = _B(m, "EPS"); r = m.r("Recon", "FY2027 EPS vs 共識")
     c = m.N("重點觀察", "2027 年共識每股盈餘", "In", f"E{m.r('In', 'cons_eps27', exact=True)}")
     g = m.calc("重點觀察", "2027 年每股盈餘相對共識", e[2] / c - 1, "基準每股盈餘 ÷ 共識 − 1")
+    judge((m.pe_peer >= o["pmin"]) == (m.rate == "買進"), f"最需要觀察的「同業中位數…倍，評等就到…」：買進線 {o['pmin']:.1f} 倍、現在 {m.pe_peer:.1f} 倍，和評等{m.rate}對不起來")
     return (f"2027 年訂單能不能兌現。公司說主要客戶訂單已基本覆蓋 2027 年（公司說法），模型 2027 年每股盈餘比共識低 {pct(-g, 0)}；若兌現，現金流價值會上調。"
-            f"同業中位數低於 {fmt(o['pmin'], 1)} 倍（現在 {fmt(m.pe_peer, 1)} 倍），評等就到中立。")
+            + (f"同業中位數低於 {fmt(o['pmin'], 1)} 倍（現在 {fmt(m.pe_peer, 1)} 倍），評等就到中立。" if m.rate == "買進" else f"同業中位數高於 {fmt(o['pmin'], 1)} 倍（現在 {fmt(m.pe_peer, 1)} 倍），評等才到買進。"))
 
 
 @_w("kioxia")
@@ -472,6 +474,7 @@ def _wus_edge(m):
     lo, hi, d = 77.98, 103.14, m.px * 1.5 / m.tp - 1
     if abs(d) >= 0.05:
         return ""
+    judge(abs(m.tp / 101.66 - 1) < 0.03, f"頁首的費用比例、電路板價格兩個反向數字（{hi}、{lo} 元）是目標價 101.66 元時整本重算的，現在是 {m.tp:.2f}，要重跑")
     return (f"<b>在門檻上，買進與強力買進都站得住。</b>目標價{'再高' if d > 0 else '再低'} {pct(abs(d), 1)} 就換級；費用比例 0.8 是{rating(m.U(hi))}，電路板價格每年低 10% 是{rating(m.U(lo))}。")
 
 
@@ -509,7 +512,7 @@ def _(m):
     r30 = m.N("重點觀察", "2030 年營收（基準）", "PL", f"H{m.r('PL', '營收', exact=True, nth=1)}")
     j = m.r("Units", "可及市場年增", exact=True); g31, g32 = (m.N("重點觀察", f"上游原路徑設施市場年增 {y}", "Units", f"{c}{j}") for y, c in ((2031, "I"), (2032, "J")))
     flat = m.N("重點觀察", "2031–2032 年走法開關（1＝持平）", "In", f"E{m.r('In', 'mk_lt', exact=True)}")
-    assert flat == 1
+    judge(flat == 1, "「2031–2032 年改成持平」：模型的走法開關已不是持平")
     rd, rc = rating(m.U(m.tp_dcf)), rating(m.U(m.tp_cadj))
     return (f"現價要靠更高的長期營收撐著。基準營收 2028 年 {fmt(rv[3] * 10, 0)} 億美元、2030 年 {fmt(r30 * 10, 0)} 億；公司的目標是 2030 年約 260 億，這是最大的分歧。</b>"
             f"<br><b>終值建在哪一年（假設）：</b>上游資料中心層的設施市場 2031 年 {spct(g31)}、2032 年 {spct(g32)}，但上游註明 2032 年偏低是假設造成、不是證據，所以這裡改成持平。三種走法："

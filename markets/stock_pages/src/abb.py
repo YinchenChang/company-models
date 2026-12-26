@@ -213,14 +213,14 @@ alt_r = next((x for x in (rating(U(c_robw)), rating(U(c_pel))) if x != rate), No
 head = f"<b>在門檻上，{rate}與{alt_r}都站得住，不宜單獨作為方向依據。</b>" if alt_r else f"<b>評等是{rate}。</b>"
 banner = (f"<p>{head}ABB 目標價 <b>{fmt(tp, 2)} {UN}（{spct(up)}）</b>，{rate}；現價 {fmt(px, 2)}（{px_date}），離放空界線{'只差' if abs(gap2) < 0.1 else '還差'} {pct(abs(gap2), 1)}。</p>"
           f"<p><b>這個評等靠還沒成交的 Robotics 出售撐著</b>（計入 50 億美元，假設）：算零是 {fmt(c_rob0, 1)}（{spct(U(c_rob0))}，{rating(U(c_rob0))}）；再照上游原本下降的設施支出，是 {fmt(c_robw, 1)}（{spct(U(c_robw))}，{rating(U(c_robw))}）。</p>")
-assert textlen(banner) <= 200, textlen(banner)
+len_check(banner, [])
 obs = [f"<b>評等：{rate}{'（剛越過放空界線）' if SHORT else '（貼近放空，把握低）'}。</b>加權目標價 {fmt(tp, 2)} {UN}，比現價低 {pct(-up, 1)}；" + (f"高於 {fmt(dn, 2)} {UN}就回到中立。" if SHORT else f"低於 {fmt(dn, 2)} {UN}（再少 {pct(1 - dn / tp, 1)}）就是放空。"),
        f"<b>{'為什麼放空' if SHORT else '為什麼中立偏空'}：成長個位數、估值卻高於同業，現價已高於模型每一種估值。</b>現價對 2027 年每股盈餘 {fmt(pe27[1], 1)} 倍（用共識算 {fmt(pe27c, 1)} 倍），同業 {fmt(pe_med, 1)} 倍。",
        f"<b>兩種估值方法不完全一致。</b>只看現金流折現 {fmt(tp_dcf, 1)} {UN}（{spct(U(tp_dcf), 0)}，{r_dcf}）；只看同業 {fmt(tp_cmp, 1)}（{spct(U(tp_cmp), 0)}，{r_cmp}）。同業法本來就沒有做歷史倍數調整。" if r_dcf != r_cmp else
        f"<b>兩種估值方法一致。</b>現金流折現與同業比較單獨看都是{r_dcf}。",
        f"<b>AI 暴露有限。</b>資料中心營收 2026 年占 {pct(p_dcg[i26], 0)}、{dc_pk} 年最高 {pct(max(p_dcg[2:]), 0)}；設施支出打八折只讓目標價變 {spct(c_wlo / tp - 1)}。2031、2032 年的設施支出改成持平（假設，和 Vertiv 同一做法）；照上游原路徑是 {fmt(c_wp, 1)}（{rating(U(c_wp))}）。",
        f"<b>最需要觀察：</b>Robotics 出售能否完成；美元兌瑞士法郎（低 5%，目標價是 {fmt(c_fx, 1)}、{rating(U(c_fx))}）、電氣化的資料中心訂單與利潤率、2027 年 1 月的公司指引。"]
-assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
+len_check("", obs)
 tiles = [("現價", fmt(px, 2), UN, f"{px_date} 收盤"), ("加權目標價", fmt(tp, 2), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 2), UN, f"WACC {pct(wacc, 1)}"),
          ("同業比較", fmt(tp_cmp, 2), UN, f"本益比 {fmt(pe_med, 1)} 倍"), ("資料中心占營收（最高）", pct(max(p_dcg[2:]), 0), "", f"{PL_[2 + p_dcg[2:].index(max(p_dcg[2:]))]} 年"), (("中立界線", fmt(dn, 2), UN, f"高 {pct(to_n, 1)} 即回中立") if SHORT else ("放空界線", fmt(dn, 2), UN, f"只差 {pct(gap2, 1)}"))]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s9", "9 資料狀態")]

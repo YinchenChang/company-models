@@ -3,7 +3,7 @@
 用法（在 company-models 根目錄或任一 worktree）：python3 markets/stock_pages/src/qualcomm.py 輸出.html 清單.json"""
 import sys, os
 import stocklib
-stocklib.REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # 本檔所在的 repo（worktree 亦可）
+stocklib.REPO = os.environ.get("REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # 本檔所在的 repo（worktree 亦可）
 from hwfam import *
 
 m = M("Qualcomm", "qualcomm/dist/*Qualcomm個股模型_v*.xlsx", unit="美元", munit="十億美元")

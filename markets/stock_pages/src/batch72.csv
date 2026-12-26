@@ -1,0 +1,73 @@
+folder,company,code,name,cmd
+auras,雙鴻,3324,雙鴻,simple.py auras
+skhynix,SK 海力士,000660,SK海力士,skhynix.py
+kioxia,鎧俠,285A,Kioxia,simple.py kioxia
+tuc,台燿,6274,台燿,tuc.py
+gce,金像電,2368,金像電,simple.py gce
+quanta,廣達,2382,廣達,odm.py quanta
+gfs,格芯,GFS,GlobalFoundries,simple.py gfs
+dell,戴爾,DELL,Dell,simple.py dell
+unimicron,欣興,3037,欣興,simple.py unimicron
+ase,日月光投控,3711,日月光,ase.py
+mrvl,Marvell,MRVL,Marvell,simple.py mrvl
+smci,美超微,SMCI,Supermicro,simple.py smci
+wistron,緯創,3231,緯創,odm.py wistron
+nvidia,NVIDIA,NVDA,NVIDIA,nvidia.py
+samsung,三星電子,005930,三星電子,samsung.py
+wiwynn,緯穎,6669,緯穎,odm.py wiwynn
+foxconn,鴻海,2317,鴻海,odm.py foxconn
+wus,滬電股份,002463,滬電股份,simple.py wus
+wpg,大聯大,3702,大聯大,simple.py wpg
+innolight,中際旭創,300308,中際旭創,simple.py innolight
+accton,智邦,2345,智邦科技,simple.py accton
+liteon,光寶科,2301,光寶科技,simple.py liteon
+amkr,Amkor,AMKR,Amkor Technology,simple.py amkr
+sndk,SanDisk,SNDK,SanDisk,simple.py sndk
+alchip,世芯-KY,3661,世芯-KY,simple.py alchip
+ter,泰瑞達,TER,Teradyne,simple.py ter
+besi,BESI,BESI,BE Semiconductor Industries,simple.py besi
+crdo,Credo,CRDO,Credo,simple.py crdo
+celestica,Celestica,CLS,Celestica,celestica.py
+eoptolink,新易盛,300502,新易盛,simple.py eoptolink
+tsmc,台積電,2330,台積電,tsmc.py
+kinsus,景碩,3189,景碩科技,simple.py kinsus
+asml,ASML,ASML,ASML,simple.py asml
+nanya_pcb,南電,8046,南亞電路板,simple.py nanya_pcb
+delta,台達電,2308,台達電子,simple.py delta
+tel,東京威力科創,8035,東京威力科創,simple.py tel
+victory_giant,勝宏科技,300476,勝宏科技,simple.py victory_giant
+cohr,Coherent,COHR,Coherent,simple.py cohr
+fabrinet,Fabrinet,FN,Fabrinet,simple.py fabrinet
+mediatek,聯發科,2454,聯發科,mediatek.py
+avc,奇鋐,3017,奇鋐,avc.py
+amat,應用材料,AMAT,應用材料,simple.py amat
+accretech,東京精密,7729,東京精密,simple.py accretech
+lrcx,科林研發,LRCX,Lam Research,simple.py lrcx
+amd,AMD,AMD,AMD,simple.py amd
+lite,Lumentum,LITE,Lumentum,simple.py lite
+abb,ABB,ABBN,ABB,abb.py
+umc,聯電,2303,聯電,simple.py umc
+ajinomoto,味之素,2802,味之素,simple.py ajinomoto
+cbrs,Cerebras,CBRS,Cerebras Systems,simple.py cbrs
+micron,美光,MU,美光,micron.py
+guc,創意,3443,創意,guc.py
+qualcomm,Qualcomm,QCOM,Qualcomm,qualcomm.py
+amphenol,Amphenol,APH,Amphenol,amphenol.py
+advantest,Advantest,6857,Advantest,simple.py advantest
+vrt,Vertiv,VRT,Vertiv,simple.py vrt
+kyec,京元電,2449,京元電子,simple.py kyec
+towa,TOWA,6315,TOWA,simple.py towa
+klac,科磊,KLAC,KLA,simple.py klac
+arista,Arista,ANET,Arista,simple.py anet
+emc,台光電,2383,台光電,emc.py
+mpi,旺矽,6223,旺矽,simple.py mpi
+disco,Disco,6146,Disco,simple.py disco
+vis,世界先進,5347,世界先進,simple.py vis
+jentech,健策,3653,健策精密,simple.py jentech
+kaori,高力,8996,高力,simple.py kaori
+alab,Astera Labs,ALAB,Astera Labs,simple.py alab
+avgo,Broadcom,AVGO,Broadcom,simple.py avgo
+ibiden,Ibiden,4062,Ibiden,simple.py ibiden
+intc,英特爾,INTC,Intel,simple.py intc
+arm,Arm,ARM,Arm,simple.py arm
+hanmi,韓美半導體,042700,韓美半導體,simple.py hanmi

@@ -30,6 +30,7 @@ tp = N("橫幅", "加權目標價", "Val", "B144")
 up = N("橫幅", "上檔空間", "Val", "B97")
 rate = S("橫幅", "投資建議", "Val", "B116")
 assert rate == rating(up)
+judge(abs(tp / 2184.9 - 1) < 0.03, f"第 9 節「毛利率改 62%」「改用即期匯率」等另行試算的目標價（2,260、2,257、2,637、2,728 元）是目標價 2,185 元時算的，現在是 {tp:,.0f}，要重跑")
 tp_dcf = N("估值", "DCF 目標價", "Val", "B141")
 tp_cadj = N("估值", "同業比較目標價（加歷史溢價）", "Val", "B142")
 tp_craw = N("估值", "同業比較目標價（不加溢價）", "Val", "B143")
@@ -89,7 +90,7 @@ c1 = card("c1", "圖 1b", "把「量」換低，評等會變嗎？",
 
 cw27 = N("命題", "CoWoS 需求 ÷ 可用產能 2027", "CoWoS", "C17"); hbm27 = N("命題", "HBM 需求缺口 ÷ 供給 2027", "CoWoS", "C18")
 hbm_txt = S("命題", "HBM 缺口說明", "In", "H75")
-assert "需求 5.83 EB vs 供給 6.67 EB" in hbm_txt and hbm27 < 0      # 負值＝需求小於供給
+judge("需求 5.83 EB vs 供給 6.67 EB" in hbm_txt and hbm27 < 0, f"表 1 的 HBM 說法（2027 年需求 5.83 EB 對供給 6.67 EB、需求小於供給）：模型現在寫「{hbm_txt[:80]}」，缺口 {hbm27:.3f}")      # 負值＝需求小於供給
 hbm_util = reg(P, "命題", "HBM 需求 ÷ 供給 2027", 1 + hbm27, "本頁計算：1 ＋ CoWoS!C18")
 ai26 = N("命題", "AI 相關營收 2026", "PL", "B5"); rev26 = N("命題", "營收 2026", "PL", "B7")
 props = table(["模型的三個命題", "模型現在的答案", "判讀"], num_from=9, rows=[
@@ -100,7 +101,7 @@ props = table(["模型的三個命題", "模型現在的答案", "判讀"], num_
 ways0 = [("現金流折現：樂觀情境", dcfS[0]), ("現金流折現：基準情境", dcfS[1]), ("現金流折現：保守情境", dcfS[2]), ("同業比較（加歷史溢價）", tp_cadj), ("同業比較（不加溢價）", tp_craw), ("模型目標價（兩法各半）", tp)]
 gapA = reg(P, "圖1", "現價 ÷ 樂觀情境現金流價值 − 1", px / dcfS[0] - 1, "本頁計算：In!E166 ÷ Val!B76 − 1")
 POSA = "約等於" if abs(gapA) < 0.05 else "略高於" if 0 < gapA < 0.15 else "高於" if gapA > 0 else "略低於" if gapA > -0.15 else "低於"   # 依現價決定（2026-12-19）
-assert dcfS[2] < dcfS[1] < px < tp_craw < tp_cadj and px < dcfS[0]   # 版面文字假設：只有樂觀情境的現金流價值高於現價
+judge(dcfS[2] < dcfS[1] < px < tp_craw < tp_cadj and px < dcfS[0], f"圖 1「夾在中間，所以是中立」：現價 {px:.0f}，現金流折現 {[round(x) for x in dcfS]}，同業比較 {tp_craw:.0f}／{tp_cadj:.0f}")   # 版面文字假設：只有樂觀情境的現金流價值高於現價
 c0 = card("c0", "圖 1｜本頁最重要的一張", "現在的股價，站在哪一邊：現金流折現，還是同業本益比？",
           f"<b>夾在中間，所以是中立。</b>現金流折現的基準 {fmt(dcfS[1], 0)}、保守 {fmt(dcfS[2], 0)} 元都比現價低，只有樂觀情境（{fmt(dcfS[0], 0)} 元）高於現價；三情境加權後 {fmt(tp_dcf, 0)} 元，{HL(U(tp_dcf))}。同業本益比不加溢價是 {fmt(tp_craw, 0)} 元、加歷史溢價是 {fmt(tp_cadj, 0)} 元，都比現價高。兩法各半得 {fmt(tp, 0)} 元（{spct(up)}）。要看多，得相信本益比那一邊；要看空，得相信現金流那一邊。",
           hbar_chart(ways0, "元", colors=[RCOL[rating(U(v))] for _, v in ways0], ref=(px, f"現價 {fmt(px, 0)}"), ml=260),
@@ -315,7 +316,7 @@ sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend + risk
 
 # ───────── 橫幅、重點觀察 ─────────
 banner = f"<p>加權目標價 <b>{fmt(tp, 0)} 元</b>，{px_date} 收盤 {fmt(px, 0)} 元，上漲空間 {spct(up)}，{rate}。兩個方法訊號相反：現金流折現 {fmt(tp_dcf, 0)} 元（{rating(U(tp_dcf))}），同業比較 {fmt(tp_cadj, 0)} 元（{rating(U(tp_cadj))}），各占一半。把 AI 晶片的量換成較低的讀數是 {fmt(tp_alt, 0)} 元，評等不變。</p>"
-assert textlen(banner) <= 200, textlen(banner)
+len_check(banner, [])
 obs = [
     f"<b>評等：中立。</b>加權目標價 {fmt(tp, 0)} 元，比現價高 {pct(up, 1)}；中立區間是 {fmt(bnd_dn, 0)}～{fmt(bnd_up, 0)} 元。AI 占營收由 2026 年的 {pct(ai_share26)} 升到 2028 年基準情境的 {pct(ai_share28[1])}；量的各種讀法（顆數少兩成 {fmt(u_lo, 0)} 元、改用資料中心層讀數 {fmt(tp_alt, 0)} 元）都在區間裡。",
     f"<b>為什麼中立：兩個方法訊號相反，互相抵消。</b>現金流折現 {spct(U(tp_dcf))}，因為模型假設 2028 年起毛利率由 {pct(wb.raw('PL', 'F9'))} 降到 {pct(gmB28)}、資本支出仍在高檔；同業比較 {spct(U(tp_cadj))}，因為假設台積電會回到比同業高 {pct(rm - 1)} 的歷史溢價。不給溢價，同業法只有 {fmt(tp_craw, 0)} 元。",
@@ -323,7 +324,7 @@ obs = [
     f"<b>基準情境 2028 年獲利下滑、之後持平。</b>每股盈餘 2027 年 {fmt(epsB[1], 1)}、2028 年 {fmt(epsB[2], 1)}、2029 年 {fmt(epsB[3], 1)} 元；樂觀情境 2028 年 {fmt(epsA[2], 1)} 元。",
     "<b>最需要觀察：</b>2027 年 1 月中旬第四季法說的 2027 年資本支出與毛利率指引（決定現金流那一邊）；非 AI 業務的成長率；同業本益比（尤其格芯）的變動。",
 ]
-assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
+len_check("", obs)
 tiles = [
     ("現價", fmt(px, 0), "元", f"{px_date} 收盤"),
     ("加權目標價", fmt(tp, 0), "元", f"上檔 {spct(up)}"),

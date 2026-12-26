@@ -1,7 +1,7 @@
 """2026-12-19 起新增的個股設定（simple.py 會 CFG.update(CFG2)）。
 why 裡會隨股價或模型改版而變的數字不寫死：用 _T(代號, 函式) 包起來，到 simple.py 產生重點觀察時才由模型讀出（m.N／m.summ 會登錄來源格）。
 relabel=_hook(代號) 只用來在 simple.py 建好讀取器時把它記下來（回傳空的改名表，不改任何標籤）。"""
-from stocklib import fmt, pct, spct, rating, reg, WB
+from stocklib import fmt, pct, spct, rating, reg, WB, judge
 import re
 import v01
 from hwfam import M, tcard, table, card, sec
@@ -173,7 +173,7 @@ def _pk_rd(m):
         r = m.r("Sens", "合理讀法並列") + 2; o = []
         while m.raw("Sens", f"A{r}"):
             o.append((m.raw("Sens", f"A{r}"), m.N("表2b", f"讀法 {len(o)} 的目標價", "Sens", f"B{r}"))); r += 1
-        assert abs(o[0][1] / m.tp - 1) < 5e-4, ("合理讀法快照過期，重跑 kyec/readings.py", o[0][1], m.tp)
+        judge(abs(o[0][1] / m.tp - 1) < 5e-4, f"表 2b 合理讀法快照過期，重跑 kyec/readings.py：第一列 {o[0][1]:.2f}、現行目標價 {m.tp:.2f}")
         m._pkrd = o
     return m._pkrd
 
@@ -248,11 +248,11 @@ def _opt_co(m):
 def _optwhy(m, un):
     o = _opt09(m)
     d = m.calc("重點觀察", "現金流折現相對現價", m.tp_dcf / m.px - 1, "現金流折現目標價 ÷ 現價 − 1")
-    e = _B(m, "EPS"); assert e[3] < e[2], "獲利見頂年改變，句子要改"
+    e = _B(m, "EPS"); judge(e[3] < e[2], f"「基準情境的獲利在 2027 年見頂」：2027 年 {e[2]:.2f}、2028 年 {e[3]:.2f}")
     dt = f"現金流折現是 {fmt(m.tp_dcf, 0)} {un}，比現價{'高' if d >= 0 else '低'} {pct(abs(d), 0)}；基準情境的獲利在 2027 年見頂。"
     pe = f"目標價假設本益比由 {fmt(o['own'], 1)} 倍（本模型獲利；用共識獲利是 {fmt(o['cur'], 1)} 倍）回到 {fmt(o['tm'], 1)} 倍（同業中位數 × 十年係數，假設）；"
     head = ("上檔來自本益比回升的假設，不是光模組的量。</b>" + dt + pe + f"低於 {fmt(o['dn'], 1)} 倍就是中立。" if m.rate == "買進" else
-            "獲利見頂，本益比回升也只夠補到中立。</b>" + dt + pe + f"要到 {fmt(o['dn'], 1)} 倍才是買進。最近三季的營收看不出它在搶份額，所以份額和中際旭創設成一樣。")
+            "獲利見頂，本益比回升也只夠補到中立。</b>" + dt + pe + f"要到 {fmt(o['dn'], 1)} 倍才是買進。" + ("最近三季的營收看不出它在搶份額，所以份額和中際旭創設成一樣。" if m.P != "中際旭創" else ""))
     v, u, r = o["co"]
     return (head + f"<br><b>兩種估值方法不一致：</b>只看現金流是{o['rd']}，只看同業是{o['rc']}；各半但不做歷史倍數調整是 {fmt(o['tx'], 0)} {un}、{o['rx']}；係數改用近兩年平均是 {fmt(o['t2'], 0)} {un}、{o['r2']}。"
             f"<br><b>同業怎麼選也會動：</b>華工、劍橋的光通訊占比不到一半，不納入；五家都納入是 {fmt(o['t5'], 0)} {un}、{o['r5']}，只加回劍橋是 {fmt(o['tc'], 0)} {un}、{o['rcg']}。<b></b>")
@@ -351,9 +351,11 @@ ACCTON_CUT = (("斷料一季，之後完全恢復", "斷料一季，之後完全
 
 
 def _accton_lead(m):
+    judge(m.rate == "買進", f"頁首「離中立線只差…」「換掉一個合理的假設就跨線」「買進有前提」只適用買進，現在是{m.rate}")
     su, one, ten = _rd(m, "非 NVIDIA scale-up 市場改和"), _rd(m, "斷料一季，之後完全恢復"), _rd(m, "斷料一季，之後永久少一成份額")
     neu = m.px * 1.25
     cut = m.calc("頁首", "斷料一季後，永久少掉多少份額就變中立", 0.1 * (one[0] - neu) / (one[0] - ten[0]), "Sens 試算兩列線性內插：0.1 ×（斷料一季 − 中立線）÷（斷料一季 − 斷料一季且少一成）")
+    judge(cut > 0, f"「斷料一季後，份額永久少掉約 {pct(cut, 0)} 就變中立」：斷料一季本身（{one[0]:.0f} 元）已低於中立線 {neu:.0f} 元，這句要改寫")
     low = _rd(m, "份額長期走低案")
     pr = m.calc("頁首", "份額長期大減的機率門檻", (m.tp - neu) / (m.tp - low[0]), f"（{m.tp_cell} − 1.25 × 現價）÷（{m.tp_cell} − 份額長期走低案的目標價）")
     return ('<div class="lead"><h3>先看結論</h3><p>' + _edge(m, [su[2], ten[2], rating(m.up_alt)]) +
@@ -623,12 +625,18 @@ def _amat_gate(m):
     """應用材料頁首第一段：在門檻上，中立與放空都站得住；列放空也站得住的條件。"""
     X = lambda v: f"{fmt(v, m.pd)}（{spct(m.U(v))}）"
     t = lambda k, sd: m.calc("重點觀察", f"{k}的目標價", m.tp * (1 + next((lo if sd == "lo" else hi) for n, lo, hi in m.tv if k in n)), f"{m.tp_cell} ×（1＋Sens 該列）")
+    if m.rate != "中立":   # 已經不在中立：用共用的頁首
+        return type(m).std_banner(m, "應用材料")
     a, b, c, d = t("三情境都執行", "hi"), t("晶圓廠設備市場", "lo"), _pa(m, "拿掉科磊"), _pa(m, "拿掉ASML")
     dn = m.dn_b[1]
-    assert m.rate == "中立" and max(a, b, c, d, m.tp_alt) < dn, (m.rate, a, b, c, d, m.tp_alt, dn)
     wf = m.calc("重點觀察", "設備市場少多少就變放空", 0.15 * (m.tp - dn) / (m.tp - b), "15% ×（目標價 − 放空界線）÷（目標價 − 少 15% 時的目標價）；直線內插")
+    peer = [(n, v) for n, v in (("科磊", c), ("ASML", d)) if v < dn]   # 只列現在真的會變放空的條件
+    hit = ([f"出口管制法案三個情境都執行，{X(a)}"] if a < dn else []) + ([f"設備市場少 {pct(wf, 0)} 以上"] if b < dn else []) + ([f"改用資料中心層讀數，{X(m.tp_alt)}"] if m.tp_alt < dn else []) \
+        + ([f"同業拿掉{'或 '.join(n for n, _ in peer)}，{'、'.join(fmt(v, m.pd) for _, v in peer)}"] if peer else [])
+    if not hit or m.tp / dn > 1.10:   # 離放空界線超過一成：不再寫成在門檻上
+        return type(m).std_banner(m, "應用材料")
     return (f"<p><b>在門檻上，中立與放空都站得住，不宜單獨作為方向依據。</b>現價 {fmt(m.px, m.pd)} 美元（{m.px_date}），目標價 <b>{fmt(m.tp, m.pd)}（{spct(m.up)}）</b>，規則上是中立；低於 {fmt(dn, m.pd)} 就是放空。</p>"
-            f"<p><b>任一項成立，放空就站得住：</b>①出口管制法案三個情境都執行，{X(a)}；②設備市場少 {pct(wf, 0)} 以上；③改用資料中心層讀數，{X(m.tp_alt)}；④同業拿掉科磊或 ASML，{fmt(c, m.pd)}、{fmt(d, m.pd)}。</p>")
+            f"<p><b>{'任一項成立，' if len(hit) > 1 else '這一項成立，'}放空就站得住：</b>" + "；".join(("①②③④"[i] if len(hit) > 1 else "") + x for i, x in enumerate(hit)) + "。</p>")
 
 
 def _evhook(k):
@@ -673,7 +681,7 @@ def _klac(m):
     r = m.r("Val", "歷史係數改用現在的水準"); k = m.N("重點觀察", "KLA 本益比 ÷ 同業中位數（現在）", "Val", f"C{r}")
     own = m.calc("重點觀察", "KLA 自己的未來 12 個月本益比（共識）", k * m.pe_peer, "Val 0.8 節的倍數比 × 同業中位數")
     v = _pa(m, "歷史係數改用現在的水準"); up = m.calc("重點觀察", "中立界線目標價", 0.75 * m.px, f"{m.px_cell} × 0.75"); R, s_ = _pa_range(m, "美元")
-    assert s_ == {"放空"} and rating(m.U(v)) == "放空" and v / up > 0.97, (s_, v, up)
+    judge(s_ == {"放空"} and rating(m.U(v)) == "放空" and v / up > 0.97, f"「其他讀法都是放空」「貼在中立的界線旁邊」：同業名單讀法 {sorted(s_)}；係數維持現在水準 {v:.1f}（{rating(m.U(v))}）、中立界線 {up:.1f}")
     return (f"看空的理由是價格，不是營運變差。FY2027 每股盈餘 {fmt(e[2], 2)} 美元，已和共識 {fmt(c7, 2)} 差不多。但 KLA 的未來 12 個月本益比是 {fmt(own, 1)} 倍，同業中位數只有 {fmt(m.pe_peer, 1)} 倍；"
             f"過去十年 KLA 平均是同業的 {fmt(m.rm, 2)} 倍，現在是 {fmt(k, 2)} 倍。</b>{_two(m)}"
             f"<b>最重要的判斷是這個溢價會不會留下來：</b>模型假設回到十年平均；若一直維持現在的 {fmt(k, 2)} 倍，目標價是 {fmt(v, 1)} 美元（{spct(m.U(v))}），貼在中立的界線（{fmt(up, 1)} 美元）旁邊。"
@@ -1173,7 +1181,7 @@ def _accretech(m):
     op = [(n, x) for n, lo, hi in m.tv for x in (lo, hi) if x is not None and re.match(r"FY2026 實績|SPE 相對|中國|計測|探針台|加工裝置|淨利 ÷|情境 C 的 SPE|CY2030", n)]
     n_, x_ = min(op, key=lambda q: q[1]); v_ = m.calc("重點觀察", f"營運單項最低案（{n_}）的目標價", m.tp * (1 + x_), f"{m.tp_cell} ×（1＋Sens 該列）"); r_ = rating(m.U(v_))
     ops = f"營運單項裡最不利的是 FY2026 實績比公司指引低 3%，{fmt(v_, m.pd)} 日圓（{spct(m.U(v_))}，{'仍是' if r_ == m.rate else '變成'}{r_}）"
-    assert n_.startswith("FY2026 實績"), n_
+    judge(n_.startswith("FY2026 實績"), f"「營運單項裡最不利的是 FY2026 實績比公司指引低 3%」：現在最不利的是「{n_}」")
     return (f"獲利還在高檔，但兩種估值方法都低於現價，差距還在中立範圍內。</b>約八成營收是半導體設備（探針台為主），量跟設備市場循環走：基準情境探針台營收 FY2026 {fmt(p[1], 1)} → FY2027 {fmt(p[2], 1)} → FY2028 {fmt(p[3], 1)} 十億日圓，"
             f"每股盈餘 FY2027 {fmt(e[2], 0)} → FY2028 {fmt(e[3], 0)} 日圓。現價是 FY2027 每股盈餘的 {fmt(_pe(m), 1)} 倍，低於同業中位數 {fmt(m.pe_peer, 1)} 倍{_ntm(m, '\u20622027 年 4 月至 \u20622028 年 3 月')}，但公司十年倍數只有同業的 {fmt(m.rm, 2)} 倍，模型因此打折；"
             f"市場在定價 AI 測試與先進封裝讓倍數重估（推論）。往下到{m.dn_b[0]}，目標價還要少 {pct(1 - m.dn_b[1] / m.tp, 1)}；{ops}。<b></b>")
@@ -1183,7 +1191,7 @@ def _tel(m):
     e = _B(m, "EPS"); ce = _in(m, "cons_eps27"); R, s_ = _pa_range(m, "日圓"); us = _pat(m, "只用四家美歐同業", "日圓")
     lo = m.calc("重點觀察", "設備市場少 15% 的目標價", m.tp * (1 + next(l for n, l, h in m.tv if "晶圓廠設備市場" in n)), f"{m.tp_cell} ×（1＋Sens 該列）")
     x = m.calc("重點觀察", "設備市場少多少就變放空", 0.15 * (m.tp - m.dn_b[1]) / (m.tp - lo), "15% ×（目標價 − 放空界線）÷（目標價 − 少 15% 時的目標價）；直線內插")
-    assert s_ == {"中立"}, s_
+    judge(m.rate == "中立" and s_ == {"中立"}, f"「平均起來是中立」「同業名單影響大，但都是中立」：評等 {m.rate}，同業名單讀法 {sorted(s_)}")
     return (f"獲利會成長，但兩種估值方法答案相反，平均起來是中立。基準情境讀新的設備市場（\u20602027 年 +30%，之後兩年大致持平），"
             f"FY2027 每股盈餘 {fmt(e[2], 0)} 日圓，比共識 {fmt(ce, 0)} 低 {pct(m.calc('重點觀察', 'FY2027 每股盈餘低於共識', 1 - e[2] / ce, '1 − 基準 EPS ÷ 共識'), 0)}。"
             f"現金流折現只有 {fmt(m.tp_dcf, 0)} 日圓，因為 FY2028 起成長放慢；同業比較是 {fmt(m.tp_cadj, 0)} 日圓，已照十年平均打 {fmt(m.rm, 2)} 折。</b>{_two(m)}"

@@ -890,9 +890,8 @@ class M:
 
     # ── 收尾 ──
     def finish(self, title, sub_extra, banner, tiles, obs, body, argv):
-        assert textlen(banner) <= 200, textlen(banner)
+        len_check(banner, obs)
         assert not re.search(r"[a-z]+_[a-z]", re.sub(r"<[^>]+>", "", banner))
-        assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
         navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
         sub = f"個股閱讀頁 v1.0（從底層資料重做）｜模型 {self.ver}｜現價日 {self.px_date}｜{sub_extra}"
         fsrc = "".join(f"、{x}" for x in getattr(self, "foot_src", ()))   # 本頁另讀的其他活頁簿（預設無）

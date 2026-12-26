@@ -18,7 +18,7 @@ def _why_quanta(m):
         vol = any(a.startswith("量：") and r_ == m.dn_b[0] for a, v, r_ in m.flips)
         if x < 0.05:
             t += f"但評等離{m.dn_b[0]}邊界只差目標價 {pct(x, 1)}" + ("，量換低就變" + m.dn_b[0] if vol else "") + "。"
-    t += "⁠2027 年 AI 伺服器成長與利潤率對齊公司 11 月法說，不是獨立推導；2028 年起份額能留住多少是假設，留不住就變中立。"
+    t += "⁠2027 年 AI 伺服器成長與利潤率對齊公司 11 月法說，不是獨立推導；2028 年起份額能留住多少是假設，" + ("留不住就變中立。" if m.rate == "買進" else "留不住，目標價會再低。")
     return t
 
 
@@ -45,7 +45,7 @@ def _why_foxconn(m):
     a, b = _dcf_cmp(m)
     pe = m.calc("重點觀察", "現價 ÷ 2027 年每股盈餘", m.px / m.summ("重點觀察", "B", "EPS")[2], "現價 ÷ PL 摘要 EPS FY2027")
     return (f"看多靠的是獲利成長，不是本益比回升：現價是 2027 年每股盈餘的 {fmt(pe, 1)} 倍，和鴻海自己十年的中位數 {fmt(_own10(m), 1)} 倍差不多。2027 年的成長來自 AI 機櫃出貨，對齊公司指引後打折。"
-            f"現金流折現比現價{'高' if a >= 0 else '低'} {pct(abs(a), 0)}，同業比較{'高' if b >= 0 else '低'} {pct(abs(b), 0)}；前者大得多，因為折現率只有 {pct(m.wacc, 1)}；只看同業比較，評等是買進，不是強力買進。")
+            f"現金流折現比現價{'高' if a >= 0 else '低'} {pct(abs(a), 0)}，同業比較{'高' if b >= 0 else '低'} {pct(abs(b), 0)}；前者大得多，因為折現率只有 {pct(m.wacc, 1)}；" + (f"只看同業比較，評等是{rating(b)}，不是{m.rate}。" if rating(b) != m.rate else f"只看同業比較，評等也是{m.rate}。"))
 
 
 def _why_wiwynn(m):

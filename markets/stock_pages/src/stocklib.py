@@ -50,6 +50,24 @@ def rating(up):
 RCOL = {"強力買進": "#008a17", "買進": "#00b894", "中立": "#9aa0a6", "放空": "#f47230", "強力放空": "#ec4647"}
 
 
+def judge(cond, msg):
+    """手寫句子的前提。成立就照寫；不成立時預設直接停（不能印出和數字相反的話），
+    STOCK_LENIENT=1（batch_reissue.py 出草稿時）改為記一行「需改寫」，該頁在改好之前不能 --apply。"""
+    if cond:
+        return
+    if os.environ.get("STOCK_LENIENT") != "1":
+        raise AssertionError(msg)
+    print("需改寫：" + str(msg).replace("\n", " "), file=sys.stderr)
+
+
+def len_check(banner, obs):
+    """頁首與重點觀察的篇幅：200／750 字是寫作目標，超過只提醒（換價或換模型時數字多一兩位就會超過）；240／850 字才停。"""
+    a, b = textlen(banner), sum(textlen(x) for x in obs)
+    assert len(obs) <= 5 and a <= 240 and b <= 850, (len(obs), a, b)
+    if a > 200 or b > 750:
+        print(f"篇幅提醒：頁首 {a} 字、重點觀察 {b} 字", file=sys.stderr)
+
+
 def spct(v, d=1):
     """帶正負號的百分比。"""
     s = pct(abs(v), d)

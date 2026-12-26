@@ -3,7 +3,7 @@
 用法（在 company-models 根目錄或任一 worktree）：python3 markets/stock_pages/src/celestica.py 輸出.html 清單.json"""
 import sys, os
 import stocklib
-stocklib.REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+stocklib.REPO = os.environ.get("REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from hwfam import *
 
 m = M("Celestica", "celestica/dist/*Celestica個股模型_v*.xlsx", unit="美元", munit="十億美元")

@@ -53,7 +53,7 @@ status = S("資料狀態", "另一側讀數快照狀態", "Coord", "B16")
 bnd_up = calc("橫幅", "升一級（到中立）的目標價邊界", px * 0.75, "In!E95 × 0.75")
 bnd_dn = calc("橫幅", "降一級（到強力放空）的目標價邊界", px * 0.5, "In!E95 × 0.5")
 gap_pt = calc("橫幅", "離放空界線（百分點）", up + 0.25, "Val!B121 ＋ 25%")
-assert rate in ("中立", "放空") and up < 0
+judge(rate in ("中立", "放空") and up < 0, f"「離界線多遠」與「為什麼不看多」只寫了中立、放空兩種：現在是 {rate}（{up:+.1%}）")
 U = lambda v: v / px - 1
 # 頁首與各處的「離界線多遠」：依評等是中立或放空換說法
 DN = rate == "放空"
@@ -84,6 +84,7 @@ c_rate = [rating(u) for u in c_up]
 c_rows = [[esc(nm), fmt(v, 0), spct(u), rspan(r)] for (nm, v), u, r in zip(cases, c_up, c_rate)]
 X_DN = [f"{nm}（{fmt(v, 0)} 元，{spct(u)}）" for (nm, v), u, r in zip(cases, c_up, c_rate) if r == OTHER]
 x_w = f"圖上會變成{OTHER}的單項有：" + "、".join(X_DN) if X_DN else f"圖上沒有任何單項會變成{OTHER}"
+judge(abs(tp / 2286.97 - 1) < 0.03, f"2028–2029 年價格三個案例的目標價（SINGLES）是目標價 2,287 元時整本重算的，現在是 {tp:,.0f}，要重跑")
 PX = {k: reg(P, "價格", f"2028–2029 年價格{n} 的加權目標價", v, "整本重算：只換 2028、2029 年價格指數") for k, n, v in SINGLES}
 _A, _B, _C = dcfS
 _d = lambda v, lab: f"比{lab}情境" + ("低 " + pct(calc("圖1", f"現價相對{lab}情境現金流價值", 1 - px / v, "1 − In!E95 ÷ Val!第 102 列"), 0) if px < v else "高 " + pct(calc("圖1", f"現價相對{lab}情境現金流價值", px / v - 1, "In!E95 ÷ Val!第 102 列 − 1"), 0))
@@ -306,8 +307,8 @@ sec9 = sec("s9", "9　資料狀態") + t8 + inval + pend + risk
 # ───────── 橫幅、重點觀察 ─────────
 banner = ("<p>" + (f"<b>在門檻上，{rate}與{OTHER}都站得住，不宜單獨作為方向依據。</b>" if NEAR else "") + f"加權目標價 <b>{fmt(tp, 0)} 元</b>，比 {px_date} 收盤 {fmt(px, 0)} 元低 {pct(-up, 1)}，{rate}；{EDGE}（界線 {fmt(bnd_up, 0)} 元）。"
           f"關鍵是 2028–2029 年銅箔基板價格：不回落是 {fmt(PX['flat'], 0)} 元、{rating(U(PX['flat']))}，降到低值是 {fmt(PX['lo'], 0)} 元、{rating(U(PX['lo']))}。現金流折現 {fmt(tp_dcf, 0)} 元、同業比較 {fmt(tp_cadj, 0)} 元，都低於現價。</p>")
-assert max(tp_dcf, tp_cadj) < px
-assert textlen(banner) <= 200, textlen(banner)
+judge(max(tp_dcf, tp_cadj) < px, f"頁首「兩個方法都低於現價」：現價 {px:.0f}，現金流折現 {tp_dcf:.0f}、同業比較 {tp_cadj:.0f}")
+len_check(banner, [])
 obs = [
     f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} 元，比現價低 {pct(-up, 1)}；{EDGE}（界線 {fmt(bnd_up, 0)} 元）。2028–2029 年價格降到低值，目標價 {fmt(PX['lo'], 0)} 元、{rating(U(PX['lo']))}。",
     f"<b>為什麼不看多：現價{POS.split('（')[0]}。</b>現金流折現樂觀／基準／保守 {fmt(_A, 0)}／{fmt(_B, 0)}／{fmt(_C, 0)} 元，同業比較 {fmt(tp_cadj, 0)} 元，{BOTH}。現價是 2027 年每股盈餘的 {fmt(pe27, 1)} 倍，歷年年底中位數 {fmt(pe_mid, 1)} 倍。",
@@ -315,7 +316,7 @@ obs = [
     f"<b>股價要成立</b>（以基準情境現金流折現倒推），折現率得由 {pct(wacc, 1)} 降到 {pct(iw, 1)}，或每年營收是模型的 {fmt(ir, 1)} 倍。量換成資料中心層較低的讀數，目標價 {fmt(tp_alt, 0)} 元，{rate_alt}。",
     "<b>最需要觀察：</b>每月營收與季報毛利率（價格有沒有回落）；高階基板的份額（同業認證進度）；雲端大廠 2027–2028 年資本支出指引。共識目標價 " + f"{fmt(tp_cons, 0)} 元是 {cons_date} 的舊資料。",
 ]
-assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
+len_check("", obs)
 tiles = [
     ("現價", fmt(px, 0), "元", f"{px_date} 收盤"),
     ("加權目標價", fmt(tp, 0), "元", f"上檔 {spct(up)}"),
