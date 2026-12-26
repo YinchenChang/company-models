@@ -485,6 +485,13 @@
  {
   "page": "Wattonomics",
   "fig": "圖2",
+  "label": "只計具名站點的證據比例（不含中國） 2026",
+  "value": 0.4680895270391256,
+  "source": "WIF_Evidence_Lo_2026 × WIF_Evidence_ExCN_2026 ÷ WIF_Evidence_2026（換成不含中國的分母）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
   "label": "未涵蓋買方（分母另加） 2027",
   "value": 1.58,
   "source": "WIF_Evidence_Uncov_2027"
@@ -506,14 +513,14 @@
  {
   "page": "Wattonomics",
   "fig": "圖2",
-  "label": "舊版四個折減全扣的年新增GW 2029",
+  "label": "四大雲端 2030 年也扣 5% 的年新增GW 2029",
   "value": 25.5441273025955,
   "source": "WIF_MktGW_AddPolOld_2029"
  },
  {
   "page": "Wattonomics",
   "fig": "圖2",
-  "label": "舊版四個折減全扣的年新增GW 2030",
+  "label": "四大雲端 2030 年也扣 5% 的年新增GW 2030",
   "value": 24.9695099402704,
   "source": "WIF_MktGW_AddPolOld_2030"
  },
@@ -579,6 +586,13 @@
   "label": "2029 年新增GW：不扣折減且 Oracle 維持 2028 年步調",
   "value": 29.726258788781735,
   "source": "WIF_MktGW_AddNoPol_2029 ＋（Oracle 2028 新增 − Oracle 2029 折減前新增）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "2029 年新增GW：再加四大雲端資本支出高 10%",
+  "value": 30.548767833333336,
+  "source": "gw_sensitivity_v0.5.0.csv：up_nopol／2029 ＋ Oracle 維持 2028 年步調的差額"
  },
  {
   "page": "Wattonomics",
@@ -1121,6 +1135,13 @@
  },
  {
   "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "SpaceX 2027 缺口：營業現金流停在 2026 年水準",
+  "value": 121.783949,
+  "source": "WIF_Gap_Player_xai_2027_Gap ＋ 2027 OCF − 2026 OCF"
+ },
+ {
+  "page": "Wattonomics",
   "fig": "圖5",
   "label": "IT設備支出 2024",
   "value": 51.7499963470721,
@@ -1286,6 +1307,34 @@
   "label": "每新增 1 GW 建置支出 2030",
   "value": 50.06765656337787,
   "source": "三項支出合計 ÷ WIF_MktGW_Add_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "每 GW 成本取高值時，2029 年GW變動",
+  "value": -0.12841210036263917,
+  "source": "gw_sensitivity_v0.5.0.csv：cost_hi／WIF_MktGW_Add／2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "每 GW 成本取低值時，2029 年GW變動",
+  "value": 0.17331850879068988,
+  "source": "gw_sensitivity_v0.5.0.csv：cost_lo／WIF_MktGW_Add／2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "每 GW 成本取高值時，2029 年建置支出變動",
+  "value": 0.05211159848578739,
+  "source": "gw_sensitivity_v0.5.0.csv：cost_hi／WIF_Spend_total／2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "每 GW 成本取低值時，2029 年建置支出變動",
+  "value": -0.04772554619609071,
+  "source": "gw_sensitivity_v0.5.0.csv：cost_lo／WIF_Spend_total／2029"
  },
  {
   "page": "Wattonomics",
@@ -1661,42 +1710,42 @@
  {
   "page": "Wattonomics",
   "fig": "表2",
-  "label": "敏感度 v0.4.0 的四個折減比例全扣 WIF_MktGW_Add 2026",
+  "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2026",
   "value": 19.993508,
   "source": "gw_sensitivity_v0.5.0.csv：pol_old／WIF_MktGW_Add／2026"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
-  "label": "敏感度 v0.4.0 的四個折減比例全扣 WIF_MktGW_Add 2027",
+  "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2027",
   "value": 27.421471,
   "source": "gw_sensitivity_v0.5.0.csv：pol_old／WIF_MktGW_Add／2027"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
-  "label": "敏感度 v0.4.0 的四個折減比例全扣 WIF_MktGW_Add 2028",
+  "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2028",
   "value": 29.325516,
   "source": "gw_sensitivity_v0.5.0.csv：pol_old／WIF_MktGW_Add／2028"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
-  "label": "敏感度 v0.4.0 的四個折減比例全扣 WIF_MktGW_Add 2029",
+  "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2029",
   "value": 25.544127,
   "source": "gw_sensitivity_v0.5.0.csv：pol_old／WIF_MktGW_Add／2029"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
-  "label": "敏感度 v0.4.0 的四個折減比例全扣 WIF_MktGW_Add 2030",
+  "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_Add 2030",
   "value": 24.96951,
   "source": "gw_sensitivity_v0.5.0.csv：pol_old／WIF_MktGW_Add／2030"
  },
  {
   "page": "Wattonomics",
   "fig": "表2",
-  "label": "敏感度 v0.4.0 的四個折減比例全扣 WIF_MktGW_YE 2030",
+  "label": "敏感度 四大雲端 2030 年也扣 5% WIF_MktGW_YE 2030",
   "value": 153.153605,
   "source": "gw_sensitivity_v0.5.0.csv：pol_old／WIF_MktGW_YE／2030"
  },
@@ -1741,6 +1790,48 @@
   "label": "敏感度 折減比例全取高值 WIF_MktGW_YE 2030",
   "value": 146.518151,
   "source": "gw_sensitivity_v0.5.0.csv：pol_hi／WIF_MktGW_YE／2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2026",
+  "value": 19.993508,
+  "source": "gw_sensitivity_v0.5.0.csv：up_nopol／WIF_MktGW_Add／2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2027",
+  "value": 27.421471,
+  "source": "gw_sensitivity_v0.5.0.csv：up_nopol／WIF_MktGW_Add／2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2028",
+  "value": 29.413908,
+  "source": "gw_sensitivity_v0.5.0.csv：up_nopol／WIF_MktGW_Add／2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2029",
+  "value": 29.154367,
+  "source": "gw_sensitivity_v0.5.0.csv：up_nopol／WIF_MktGW_Add／2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_Add 2030",
+  "value": 28.116965,
+  "source": "gw_sensitivity_v0.5.0.csv：up_nopol／WIF_MktGW_Add／2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "敏感度 四大雲端 2029 年起資本支出高 10%，且折減全部不扣 WIF_MktGW_YE 2030",
+  "value": 159.999694,
+  "source": "gw_sensitivity_v0.5.0.csv：up_nopol／WIF_MktGW_YE／2030"
  },
  {
   "page": "Wattonomics",
@@ -1986,6 +2077,13 @@
   "label": "本模型推得的 NVIDIA 2027 資料中心營收",
   "value": 556.123750423088,
   "source": "WIF_Recon_NV_ImpliedRev_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "NVIDIA FY2028 營收年增（管理層口頭指引）",
+  "value": 0.75,
+  "source": "In 列 nv_fy28_g"
  },
  {
   "page": "Wattonomics",

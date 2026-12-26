@@ -9,19 +9,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BUILD = os.path.join(ROOT, "wattonomics", "builder", "build.py")
 INCSV = os.path.join(ROOT, "wattonomics", "data", "inputs", "in.csv")
 YEARS = range(2025, 2033)
-OUT = ["WIF_MktGW_Add", "WIF_MktGW_AddExCN", "WIF_MktGW_YE", "WIF_MktGW_YENet"]
+OUT = ["WIF_MktGW_Add", "WIF_MktGW_AddExCN", "WIF_MktGW_YE", "WIF_MktGW_YENet", "WIF_Spend_total"]   # 前四個 GW、最後一個十億美元
 POL = ("pol_h_2029", "pol_h_2030", "pol_c_2029", "pol_c_2030")
 CAP4 = [f"g{it}_{p}" for it in ("cap", "capai", "nai") for p in ("msft", "googl", "amzn", "meta")]   # N–Q 欄＝FY2029–FY2032
 # (代號, 說明, {輸入鍵: 改用哪一欄或數值}, Tokenomics 每 GW 成本欄（或 Rubin Ultra 每 IT GW 的 IT 資本支出數值，十億美元）, WO_OFF)
 VARIANTS = [
     ("base", "基準", {}, None, ""),
     ("pol_off", "政治與融資折減全部不扣", {"pol_on": 0}, None, ""),
-    ("pol_old", "v0.4.0 的四個折減比例全扣", {"pol_h_2030": 0.05}, None, ""),
+    ("pol_old", "四大雲端 2030 年也扣 5%", {"pol_h_2030": 0.05}, None, ""),
     ("pol_hi", "折減比例全取高值", {k: "J" for k in POL}, None, ""),
     ("cost_lo", "每 GW 建置成本取 Tokenomics 低值", {}, "D", ""),
     ("cost_hi", "每 GW 建置成本取 Tokenomics 高值", {}, "F", ""),
     ("hyp29_up", "四大雲端 2029 年起資本支出比各公司模型高 10%", {k: ("NOPQ", 1.10) for k in CAP4}, None, ""),
     ("hyp29_dn", "四大雲端 2029 年起資本支出比各公司模型低 10%", {k: ("NOPQ", 0.90) for k in CAP4}, None, ""),
+    ("up_nopol", "四大雲端 2029 年起資本支出高 10%，且折減全部不扣", {**{k: ("NOPQ", 1.10) for k in CAP4}, "pol_on": 0}, None, ""),
     ("capg0", "資本支出外推年增改 0%", {"cap_g_ext": 0}, None, ""),
     ("ownmw_off", "Oracle、CoreWeave 改回由資本支出推得", {}, None, "OWNMW"),
     ("life_lo", "設備壽命取低值（影響淨額）", {"life_ret": "H"}, None, ""),
