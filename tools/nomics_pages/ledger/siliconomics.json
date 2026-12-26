@@ -1780,6 +1780,20 @@
  {
   "page": "Siliconomics",
   "fig": "圖4",
+  "label": "Wattonomics 不含中國年新增上線 IT GW 2028",
+  "value": 27.7903313753578,
+  "source": "Wattonomics 快照 WIF_MktGW_AddExCN_2028"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "Wattonomics 不含中國年新增上線 IT GW 2029",
+  "value": 22.743010109928,
+  "source": "Wattonomics 快照 WIF_MktGW_AddExCN_2029"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
   "label": "未計時差與庫存的差距 2026",
   "value": 0.2923442749509795,
   "source": "sil_base ÷ x0c − 1"

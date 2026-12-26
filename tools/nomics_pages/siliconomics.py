@@ -156,7 +156,7 @@ cards.append(card("c3", "圖 3｜晶片金額與份額", "自研晶片搶走 NVI
     f"顆數上已經搶走一大半：自研晶片（TPU、Trainium 與其他）2027 年占 <b>{pct(asic_u[1])}</b> 的顆數。金額上還沒有：NVIDIA 仍占 <b>{pct(nvvs[1])}</b>（2026 年 {pct(nvvs[0])}）。這個占比最弱的一環是自研晶片的單價，它沒有公開售價、全是假設；單價取高值或低值，2027 年 NVIDIA 占比會落在 <b>{pct(nv_lo)}–{pct(nv_hi)}</b>。若 HBM 漲價不轉嫁給自研晶片的客戶，占比是 {pct(nv_np)}。另外 NVIDIA 的金額包含系統與網通、自研晶片只算晶片，所以 NVIDIA 的占比偏高估。能放心說的是「顆數掉得快、金額掉得慢」，不能說「占比就是 {pct(nvvs[1])}」。",
     bar_chart([str(y) for y in Y4], [{"name": g_, "y": arr} for g_, arr in vgrp.items()], "十億美元／年", stacked=True, split=1)
     + '<p class="how" style="margin:10px 0 4px"><b>顆數占比／金額占比</b></p>' + table(["廠商", "2026", "2027", "2028", "2029"], rows),
-    "金額＝出貨顆數 × 每顆金額，合計與模型一致（本頁重算後核對）。NVIDIA 2026 年顆數由公司營收推算，每顆金額為模型推導值。AMD 與自研晶片的每顆金額在 2026 年基準上，加上 HBM 成本變動的全額轉嫁（假設）。2028 年起的平台比例是假設。Rubin Ultra 沿用 NVIDIA 展示過的四晶粒規格；多家報導稱量產版改為兩晶粒，NVIDIA 未證實，若成立，2028 年由晶片推得的部署量約少 15%。",
+    "金額＝出貨顆數 × 每顆金額，合計與模型一致（本頁重算後核對）。NVIDIA 2026 年顆數由公司營收推算，每顆金額為模型推導值。AMD 與自研晶片的每顆金額在 2026 年基準上，加上 HBM 成本變動的全額轉嫁（假設）。2028 年起的平台比例是假設。Rubin Ultra 沿用 NVIDIA 展示過的四晶粒規格；多家報導稱量產版改為兩晶粒，NVIDIA 未證實，若成立，2028 年由晶片推得的部署量約少 15%（這裡固定顆數，每顆耗電變少）。Wattonomics 頁說同一件事會讓 2028 年新增變多，是因為那邊固定資本支出、每 GW 變便宜；兩個方向相反，但不衝突。",
     f"{SN}：SIF_UnitsShip_*、SIF_GpuAsicMkt_Base、SIF_it_*、SIF_nvr_*、SIF_ppr_rb、SIF_pa_*、SIF_HBM_GBperUnit、SIF_HBM_Price_Base。"))
 
 _s1 = lambda v: v[0] if isinstance(v, list) else v
@@ -187,7 +187,7 @@ for _r in RT["change"]:
         if _u is not None:
             reg(P, "表5", f"{_r['n']} 上檔（{_l}）", _u, "siliconomics_ratings_3way.json")
 _ws = json.load(open(os.path.join(ROOT, "wattonomics/data", open(os.path.join(ROOT, "wattonomics/data/CURRENT_SNAPSHOT")).read().split()[0])))["names"]
-wadd = [reg(P, "圖4", f"Wattonomics 不含中國年新增上線 IT GW {y}", _ws[f"WIF_MktGW_AddExCN_{y}"], f"Wattonomics 快照 WIF_MktGW_AddExCN_{y}") for i, y in enumerate((2026, 2027))]
+wadd = [reg(P, "圖4", f"Wattonomics 不含中國年新增上線 IT GW {y}", _ws[f"WIF_MktGW_AddExCN_{y}"], f"Wattonomics 快照 WIF_MktGW_AddExCN_{y}") for i, y in enumerate((2026, 2027, 2028, 2029))]
 raw26 = reg(P, "圖4", "未計時差與庫存的差距 2026", sil[0] / on26 - 1, "sil_base ÷ x0c − 1")
 cap26 = reg(P, "圖4", "時差與庫存只計到 15% 時的差距 2026", sil[0] / (on26 + 0.15 * sil[0]) - 1, "sil_base ÷（x0c ＋ 15% × sil_base）− 1")
 r_c = float([r for r in RD if r["key"] == "a27"][0]["value"])
@@ -229,7 +229,7 @@ cards.append(card("c4", "圖 4｜兩條路對不對得上", "從晶片出貨算�
     bar_chart([str(y) for y in Y4], [{"name": "本層基準", "y": sil, "color": C[0]}, {"name": "機房推得（不含中國）", "y": conv, "color": C[1]}], "年新增部署 GW", split=1)
     + '<p class="how" style="margin:10px 0 4px"><b>表 1｜NVIDIA 顆數的各種讀數（百萬封裝）</b></p>' + table(["讀數", "百萬顆", "性質", "怎麼來"], t1rows, text_cols=(2, 3))
     + '<p class="how" style="margin:14px 0 4px"><b>表 4｜2027 年的差距拆成哪些原因（GW，成本等值；正值＝能解釋的差距）</b></p>' + table(["原因", "低", "中", "高", "哪一側", "標籤", "依據"], t4rows, text_cols=(4, 5, 6)),
-    f"<b>為什麼這裡寫 {fmt(on26, 1)} 和 {fmt(conv[1], 1)}，Wattonomics 頁寫 {fmt(wadd[0], 1)} 和 {fmt(wadd[1], 1)}？</b>同一份資料、兩種單位：Wattonomics 是機房上線當年的實體電力；這裡先換成晶片出貨的時點（2026 年的 {fmt(on26, 1)} 是還沒換時點、只換算成本的值），再把較便宜的自研晶片折算成 NVIDIA 機房的成本。兩邊都不含中國本土機房。台積電封裝產能（642 萬顆）與 HBM（664 萬顆）只證明做得出來，不證明有人買，所以不列入平均；NVIDIA 3,900 億美元的採購承諾也一樣，它說的是供應商會交貨。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，不是新證據；若直接用晶片顆數的假設推，會是 " + fmt(sup_[2], 0) + "、" + fmt(sup_[3], 0) + " GW，因為沒有外部預測，不採用。2026 年生產比認列多 " + fmt(prod26 - ship26, 2) + " 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。",
+    f"<b>為什麼這裡寫 {fmt(on26, 1)} 和 {fmt(conv[1], 1)}，Wattonomics 頁寫 {fmt(wadd[0], 1)} 和 {fmt(wadd[1], 1)}？</b>同一份資料、兩種單位：Wattonomics 是機房上線當年的實體電力；這裡先換成晶片出貨的時點（2026 年的 {fmt(on26, 1)} 是還沒換時點、只換算成本的值），再把較便宜的自研晶片折算成 NVIDIA 機房的成本。兩邊都不含中國本土機房。2028、2029 年也是同樣的換算，再加上基準本來就比機房側高約兩成，所以這裡是 " + fmt(gw[2], 1) + "、" + fmt(gw[3], 1) + f" GW，Wattonomics 頁不含中國是 {fmt(wadd[2], 1)}、{fmt(wadd[3], 1)} GW。台積電封裝產能（642 萬顆）與 HBM（664 萬顆）只證明做得出來，不證明有人買，所以不列入平均；NVIDIA 3,900 億美元的採購承諾也一樣，它說的是供應商會交貨。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，不是新證據；若直接用晶片顆數的假設推，會是 " + fmt(sup_[2], 0) + "、" + fmt(sup_[3], 0) + " GW，因為沒有外部預測，不採用。2026 年生產比認列多 " + fmt(prod26 - ship26, 2) + " 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。",
     "siliconomics/data/baseline_status.json；siliconomics_nv_readings.csv、siliconomics_gap27.csv、siliconomics_capex27.csv（算法見 Siliconomics v0.26 建置報告第 3 節）；Wattonomics 2027 年差距表；NVIDIA 10-K、10-Q。"))
 
 # ---------- 圖5 瓶頸

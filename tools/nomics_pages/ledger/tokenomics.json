@@ -1430,6 +1430,13 @@
  {
   "page": "Tokenomics",
   "fig": "圖4",
+  "label": "Oracle 2026 年底已上線GW（全部客戶）",
+  "value": 4.01833333333333,
+  "source": "wattonomics_snapshot_v0.5.2.json：WIF_PlayerGW_YE_orcl_2026"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
   "label": "OpenAI 2027 Oracle 供給 GW",
   "value": 4.5,
   "source": "20261226_OpenAI_v0.6.9.xlsx CMP_Supply_Oracle［2027］"
