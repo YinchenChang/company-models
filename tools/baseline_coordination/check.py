@@ -5,7 +5,7 @@
 
 用法：python3 tools/baseline_coordination/check.py [--status 路徑] [--today YYYY-MM-DD]
 """
-import argparse, ast, datetime, hashlib, json, pathlib, re, sys
+import argparse, ast, csv, datetime, hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEFAULT_STATUS = ROOT / "siliconomics/data/baseline_status.json"
@@ -174,7 +174,28 @@ def check_version_drift(st):
              + ("：兩者不同，下次匯出狀態檔時補 wattonomics_version 並重算" if m and nv != cur else ""))
     elif _ver(str(rec)) != cur:
         errs.append(f"[11] 狀態檔 wattonomics_version＝{rec}，wattonomics/model/CURRENT＝{cur}：版本漂移")
+    errs += check_transcribed_version(ROOT / "siliconomics/data/inputs/in.csv", cur)
     return errs
+
+
+def check_transcribed_version(path, cur):
+    """11b. Siliconomics 手抄的 Wattonomics 值（crd_x2_*、crd_ew_*）取自哪一版，由該列的來源欄讀出，須等於現行版。
+    狀態檔的 wattonomics_version 是匯出當下的 CURRENT，不代表這些手抄值真的跟著換過，所以另外檢查。"""
+    if not path.exists():
+        return [f"[11] 找不到 {path}，無法檢查手抄值的版本"]
+    stale, seen = {}, 0
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.reader(f):
+            if not row or not re.fullmatch(r"crd_(x2|ew)_\d{2}", row[0]):
+                continue
+            seen += 1
+            m = next((m for c in row[1:] if (m := re.search(r"Wattonomics\s*(v\d+(?:\.\d+)+)", c))), None)
+            v = m.group(1) if m else "來源欄沒有版本"
+            if v != cur:
+                stale.setdefault(v, []).append(row[0])
+    if not seen:
+        return ["[11] in.csv 找不到 crd_x2_*、crd_ew_*，無法檢查手抄值的版本"]
+    return [f"[11] {'、'.join(ks)} 取自 Wattonomics {v}，現行是 {cur}：重跑 baseline_bridge.py 後更新" for v, ks in stale.items()]
 
 
 def check_recon_residual():
