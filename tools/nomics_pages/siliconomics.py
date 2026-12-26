@@ -173,24 +173,50 @@ nv27 = reg(P, "表1", "NVIDIA 2027 年基準顆數", grp["NVIDIA"][1], "SIF_Unit
 prod26 = reg(P, "表1", "NVIDIA 2026 年生產顆數", sum(N[f"SIF_UnitsPlat_{k}"][1] for k in ("bw", "rb", "hp")), "SIF_UnitsPlat_bw＋rb＋hp（2026）")
 ship26 = reg(P, "表1", "NVIDIA 2026 年認列出貨顆數", grp["NVIDIA"][0], "SIF_UnitsShip_bw＋rb＋hp（2026）")
 r_d = float([r for r in RD if r["key"] == "d27"][0]["value"])
+_dq = {str(r[0]): r for r in openpyxl.load_workbook(os.path.join(ROOT, "siliconomics/model", open(os.path.join(ROOT, "siliconomics/model/CURRENT")).read().strip()), data_only=True, read_only=True)["Deploy"].iter_rows(values_only=True) if r[0]}
 _dp = [r for r in openpyxl.load_workbook(os.path.join(ROOT, "siliconomics/model", open(os.path.join(ROOT, "siliconomics/model/CURRENT")).read().strip()), data_only=True, read_only=True)["Deploy"].iter_rows(values_only=True) if str(r[0]).startswith("實體部署 GW：NVIDIA")][0]
 nvg27 = reg(P, "圖4", "NVIDIA 占 2027 年實體部署 GW（本層）", _dp[3] / N["SIF_DeployGWPhys_Base"][1], "Deploy 頁「實體部署 GW：NVIDIA」2027 ÷ SIF_DeployGWPhys_Base（2027）")
 _br = {str(r[0]): r for r in openpyxl.load_workbook(os.path.join(ROOT, "siliconomics/docs/reports", ST["bridge"]["file"]), data_only=True)["Bridge"].iter_rows(values_only=True) if r[0]}
 on26 = reg(P, "圖4", "機房推得 GW 2026：未計時差與庫存", _br["x0c"][4], "協調橋接 Bridge 頁 x0c")
 tm26 = reg(P, "圖4", "時差與庫存 GW 2026", _br["g2c"][4], "協調橋接 Bridge 頁 g2c")
 tm27 = reg(P, "圖4", "時差與庫存 GW 2027（單年）", _br["g2"][5], "協調橋接 Bridge 頁 g2")
+_ws = json.load(open(os.path.join(ROOT, "wattonomics/data", open(os.path.join(ROOT, "wattonomics/data/CURRENT_SNAPSHOT")).read().split()[0])))["names"]
+wadd = [reg(P, "圖4", f"Wattonomics 不含中國年新增上線 IT GW {y}", _br["w4"][4 + i] - _br["w4c"][4 + i] if "w4c" in _br else None, "協調橋接") for i, y in enumerate((2026, 2027))]
 raw26 = reg(P, "圖4", "未計時差與庫存的差距 2026", sil[0] / on26 - 1, "sil_base ÷ x0c − 1")
 cap26 = reg(P, "圖4", "時差與庫存只計到 15% 時的差距 2026", sil[0] / (on26 + 0.15 * sil[0]) - 1, "sil_base ÷（x0c ＋ 15% × sil_base）− 1")
-assert abs(dif[0]) < 0.15 and dif[1] > 0.25 and r_d < nv27
+r_c = float([r for r in RD if r["key"] == "a27"][0]["value"])
+assert abs(nv27 / ((r_d + r_c) / 2) - 1) < 0.005                      # 採用值＝公司說法與買方預算各半
+_rd = lambda f: list(csv.DictReader(open(os.path.join(ROOT, "tools/nomics_pages/data", f), encoding="utf-8")))
+GAP, CPX = _rd("siliconomics_gap27.csv"), _rd("siliconomics_capex27.csv")
+for r in GAP:
+    for c_ in ("low", "mid", "high"):
+        reg(P, "表4", f"{r['item']}（{c_}）", float(r[c_]), "tools/nomics_pages/data/siliconomics_gap27.csv " + r["key"])
+chip0 = reg(P, "表4", "晶片側原讀數 GW 2027（NVIDIA 638 萬、AMD 每顆 10 萬美元）", 30.93, "Siliconomics v0.26 決策 S68 前的 SIF_DeployGW_Supply_2027；見建置報告第 3 節")
+gap0 = reg(P, "表4", "原差距 GW", chip0 - conv[1], "晶片側原讀數 − 機房推得")
+g_mid = reg(P, "表4", "可量化項目中值合計", sum(float(r["mid"]) for r in GAP), "各項 mid 加總")
+g_hi = reg(P, "表4", "可量化項目高值合計", sum(float(r["high"]) for r in GAP), "各項 high 加總")
+g_lo = reg(P, "表4", "可量化項目低值合計", sum(float(r["low"]) for r in GAP), "各項 low 加總")
+g_res = reg(P, "表4", "中值下仍無法解釋", gap0 - g_mid, "原差距 − 中值合計")
+room = reg(P, "表4", "機房側加回中值更正後 GW", conv[1] + sum(float(r["mid"]) for r in GAP if r["key"] in ("buyer", "capex", "retire", "power", "timing")), "機房推得 ＋ 機房側五項中值")
+over_room = reg(P, "表4", "基準高於更正後的機房側", sil[1] / room - 1, "sil_base ÷ 更正後機房側 − 1")
+it26, pg27 = _dq["AI IT 資本支出 × 情境顆數係數"][2], _dq["每 GW IT 資本支出（$B／GW）"][3]
+cpx = [reg(P, "表4", f"資本支出成長法 GW 2027：{r['label']}", it26 * (1 + float(r["growth"])) / pg27, "2026 年 AI IT 資本支出（Deploy 頁）×（1＋成長率）÷ 2027 年每 GW IT 資本支出；成長率見 siliconomics_capex27.csv " + r["key"]) for r in CPX]
+assert conv[1] < sil[1] < chip0 and 0 < dif[1] < 0.3
 t1rows = [["2026 年｜封裝產出（生產）", fmt(prod26, 2), "券商估計", "上游（台積電、HBM、測試）用這個"], ["2026 年｜NVIDIA 認列出貨", fmt(ship26, 2), "公司營收推算", "下游（伺服器、電源、散熱）用這個"]]
 t1rows += [[f"2027 年｜{esc(r['label'])}", fmt(float(r["value"]), 2), esc(r["kind"]), esc(r["method"])] for r in RD]
-t1rows += [["2027 年｜<b>本層採用（中位）</b>", f"<b>{fmt(nv27, 2)}</b>", "自建估計", "2027 年 2 月 NVIDIA 年報後重估"]]
+t1rows += [["2027 年｜<b>本層採用</b>", f"<b>{fmt(nv27, 2)}</b>", "Derived，不是已證實", "公司說法與買方預算各半；2027 年 2 月 NVIDIA 年報後重估"]]
+sg = lambda v: ("+" if v > 0 else "−" if v < 0 else "") + fmt(abs(v), 1)
+t4rows = [[esc(r["item"]), sg(float(r["low"])), f"<b>{sg(float(r['mid']))}</b>", sg(float(r["high"])), esc(r["side"]), esc(r["tag"]), esc(r["basis"])] for r in GAP]
+t4rows += [["<b>合計</b>", sg(g_lo), f"<b>{sg(g_mid)}</b>", sg(g_hi), "", "", f"原差距 {fmt(gap0, 1)} GW；中值下還有 {fmt(g_res, 1)} GW 說不清"]]
 cards.append(card("c4", "圖 4｜兩條路對不對得上", "從晶片出貨算的部署量，和從機房算的一樣嗎？",
-    f"<b>2026 年是有條件的一致</b>：晶片這邊 {fmt(sil[0], 1)} GW；機房那邊上線 {fmt(on26, 1)} GW，加上 {fmt(tm26, 1)} GW「已出貨、還沒上線」的時差與庫存假設，是 {fmt(conv[0], 1)} GW，差 {pct(dif[0])}。不加這個假設，差 {pct(raw26)}；照本模型自訂的 15% 上限只加一部分，差 {pct(cap26)}。所以狀態仍是待定。<b>2027 年對不上</b>：晶片這邊 {fmt(sil[1], 1)} GW，比機房那邊 {fmt(conv[1], 1)} GW 高 <b>{pct(dif[1])}</b>，目前沒有解釋，可能是更多的庫存或時間差（已經計入 {fmt(tm27, 1)} GW），或其中一邊高估，現有資料分不出來。NVIDIA 占比不是原因：同樣以 GW 計，兩邊都約 {pct(nvg27)}（機房那邊的占比有一部分取自本層，所以不算互相驗證）。要注意晶片這邊的 2027 年主要靠 NVIDIA 自己的指引與供給上限推得，<b>不是獨立驗證</b>；相對獨立、從買方預算推的讀數是 {fmt(r_d, 2)} 百萬顆，比本層採用的 {fmt(nv27, 2)} 低 {pct(1 - r_d / nv27)}。硬體個股目前讀較高的那一側，如果機房這邊才對，它們 2027 年起的營收預期要下修。",
+    f"<b>2027 年對不上，所以本頁不再採用較高的晶片那一側。</b>原本晶片這邊算出 {fmt(chip0, 1)} GW，機房那邊只有 {fmt(conv[1], 1)} GW。把能量化的原因逐項加總，中值只解釋 {fmt(g_mid, 1)} GW，還有 {fmt(g_res, 1)} GW 說不清（表 4）；各項都取高值則可以全部解釋，所以也不能說晶片那邊一定錯。基準改用 <b>{fmt(sil[1], 1)} GW</b>：NVIDIA 顆數取「公司說法」與「買方預算」各半，再更正 AMD 的成本。它比更正後的機房那邊（{fmt(room, 1)} GW）高 {pct(over_room)}，<b>是合理的預設，不是已證實的數字</b>。"
+    f"另一個檢驗是拿 2026 年的實際支出，乘上四家機構對 2027 年資本支出的成長預測，得到 {fmt(min(cpx), 1)}–{fmt(max(cpx), 1)} GW，基準落在上緣（這個方法也來自買方預算，和機房那邊不算兩份獨立證據）。"
+    f"<b>2026 年是有條件的一致</b>：晶片這邊 {fmt(sil[0], 1)} GW；機房那邊上線 {fmt(on26, 1)} GW，要加上 {fmt(tm26, 1)} GW「已出貨、還沒上線」的假設才到 {fmt(conv[0], 1)} GW；不加，差 {pct(raw26)}。",
     bar_chart([str(y) for y in Y4], [{"name": "本層基準", "y": sil, "color": C[0]}, {"name": "機房推得（不含中國）", "y": conv, "color": C[1]}], "年新增部署 GW", split=1)
-    + '<p class="how" style="margin:10px 0 4px"><b>表 1｜NVIDIA 顆數的各種讀數（百萬封裝）</b></p>' + table(["讀數", "百萬顆", "性質", "怎麼來"], t1rows, text_cols=(2, 3)),
-    "兩邊都不含中國本土機房。機房推得＝Wattonomics 不含中國的年新增上線 GW，換成部署時點與成本等值。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，所以這兩年的差距是算法延續 2027 年的差距，不是新證據。若直接用晶片顆數的假設推，2028、2029 年會是 " + fmt(sup_[2], 0) + "、" + fmt(sup_[3], 0) + " GW，因為沒有外部預測，不採用。2026 年生產比認列多 " + fmt(prod26 - ship26, 2) + " 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。",
-    "siliconomics/data/baseline_status.json；siliconomics_nv_readings.csv（由營收、資本支出、CoWoS、HBM 四種方法推得，算法見 Siliconomics v0.26 建置報告）；NVIDIA 10-K、10-Q 存貨。"))
+    + '<p class="how" style="margin:10px 0 4px"><b>表 1｜NVIDIA 顆數的各種讀數（百萬封裝）</b></p>' + table(["讀數", "百萬顆", "性質", "怎麼來"], t1rows, text_cols=(2, 3))
+    + '<p class="how" style="margin:14px 0 4px"><b>表 4｜2027 年的差距拆成哪些原因（GW，成本等值；正值＝能解釋的差距）</b></p>' + table(["原因", "低", "中", "高", "哪一側", "標籤", "依據"], t4rows, text_cols=(4, 5, 6)),
+    f"<b>為什麼這裡寫 {fmt(on26, 1)} 和 {fmt(conv[1], 1)}，Wattonomics 頁寫 {fmt(wadd[0], 1)} 和 {fmt(wadd[1], 1)}？</b>同一份資料、兩種單位：Wattonomics 是機房上線當年的實體電力；這裡先換成晶片出貨的時點（2026 年的 {fmt(on26, 1)} 是還沒換時點的值），再把較便宜的自研晶片折算成 NVIDIA 機房的成本。兩邊都不含中國本土機房。台積電封裝產能（642 萬顆）與 HBM（664 萬顆）只證明做得出來，不證明有人買，所以不列入平均；NVIDIA 3,900 億美元的採購承諾也一樣，它說的是供應商會交貨。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，不是新證據；若直接用晶片顆數的假設推，會是 " + fmt(sup_[2], 0) + "、" + fmt(sup_[3], 0) + " GW，因為沒有外部預測，不採用。2026 年生產比認列多 " + fmt(prod26 - ship26, 2) + " 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。",
+    "siliconomics/data/baseline_status.json；siliconomics_nv_readings.csv、siliconomics_gap27.csv、siliconomics_capex27.csv（算法見 Siliconomics v0.26 建置報告第 3 節）；Wattonomics 2027 年差距表；NVIDIA 10-K、10-Q。"))
 
 # ---------- 圖5 瓶頸
 hb = V4("圖5", "HBM 需求÷供給（基準）", "SIF_HBMUtil_Base"); cw = V4("圖5", "CoWoS 需求÷產能（基準）", "SIF_CoWoSUtil_Base"); abf = V4("圖5", "ABF 供需缺口（基準）", "SIF_ABFGap_Base")

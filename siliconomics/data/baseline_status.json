@@ -1,7 +1,7 @@
 {
  "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261226_Siliconomics_v0.26.xlsx 匯出；換算值與 Wattonomics 證據比例（含低／高區間）是 Siliconomics In 頁 crd_x2、crd_ew 的值，依哪一版 Wattonomics 算出見該兩組輸入的來源欄；現行 Wattonomics 為 v0.5.0（20261226_Wattonomics_v0.5.0.xlsx），兩者版本不同時，新版的換算值要等 Siliconomics 跟進後才會更新；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
  "source": "20261226_Siliconomics_v0.26.xlsx",
- "source_sha256": "474c97d472b1dbf5464caa180dee4e0d7a37edda9ea48af2443dd701a1c8a2dd",
+ "source_sha256": "8b0d1ec5d6eaf1aedbc001581dd8f711bc594ded6663d1c210733298c366bec8",
  "method": "export_baseline_status.py：只讀 Siliconomics Interface 的 SIF_ 名稱（Coord 頁推導）、Wattonomics 快照 WIF_Recon_NV_*、協調橋接檔 Bridge 頁 g2c／g2p；判斷類欄位讀 builder/seed/coord_meta_v*.json；本程式不做判定或計算（規則 v1.4.3 C3）",
  "generated": "2026-12-26",
  "wattonomics_version": "v0.5.0",
@@ -87,11 +87,11 @@
    },
    "status": "待定",
    "lead": null,
-   "label": "待定（對帳中）；2027 年 NVIDIA 顆數為自建估計（區間 428–885 萬封裝），2027 年 2 月重估",
+   "label": "待定（對帳中）；2027 年 NVIDIA 顆數為自建估計（區間 428–664 萬封裝），2027 年 2 月重估",
    "converted": 22.611,
-   "supply_side": 30.9290405612004,
-   "legacy_s33": 30.9290405612004,
-   "note": "2027 年 NVIDIA 顆數為自建估計（區間 428–885 萬封裝），2027 年 2 月重估",
+   "supply_side": 27.7688191477351,
+   "legacy_s33": 27.7688191477351,
+   "note": "2027 年 NVIDIA 顆數為自建估計（區間 428–664 萬封裝），2027 年 2 月重估",
    "use_converted": false,
    "continuity": false,
    "reconciling": true,
@@ -100,16 +100,16 @@
    "deadline": "2027-02-28",
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
-   "sil_base": 30.9290405612004,
+   "sil_base": 27.7688191477351,
    "timing_cum": 4.55014808956633,
    "timing_cum_ratio": 0.147115720598018,
    "observations": {
     "mid": {
-     "i": 27.9887981735469,
-     "ii": 27.9887981735469,
-     "iii": 26.7700202806002,
-     "lo": 26.4180650482729,
-     "hi": 28.4951444484376
+     "i": 25.9456447625608,
+     "ii": 25.9456447625608,
+     "iii": 25.1899095738675,
+     "lo": 24.9716705038502,
+     "hi": 26.2596180466293
     },
     "decay": {
      "0": null,
@@ -142,8 +142,8 @@
    "lead": null,
    "label": "待定（水準＝連續法，對帳中）",
    "converted": 23.847,
-   "supply_side": 44.860526915609,
-   "legacy_s33": 35.8884215324872,
+   "supply_side": 41.8562538042769,
+   "legacy_s33": 33.4850030434215,
    "note": null,
    "use_converted": false,
    "continuity": false,
@@ -153,16 +153,16 @@
    "deadline": "2027-02-28",
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
-   "sil_base": 32.6197350963224,
+   "sil_base": 29.2867644162593,
    "timing_cum": 2.69346483873817,
    "timing_cum_ratio": 0.0825716343429728,
    "observations": {
     "mid": {
-     "i": 33.2353015413286,
-     "ii": 29.2267963943532,
-     "iii": 34.3537634578045,
-     "lo": 27.9924074128235,
-     "hi": 38.132610080302
+     "i": 31.893069844814,
+     "ii": 28.1530110371415,
+     "iii": 32.8516269021384,
+     "lo": 27.1650010477353,
+     "hi": 36.0902173674753
     },
     "decay": {
      "0": null,
@@ -195,8 +195,8 @@
    "lead": null,
    "label": "連續法（前一年待定，對帳中）",
    "converted": 21.765,
-   "supply_side": 51.0172387691267,
-   "legacy_s33": 43.3646529537577,
+   "supply_side": 47.5623246910947,
+   "legacy_s33": 40.4279759874305,
    "note": null,
    "use_converted": true,
    "continuity": true,
@@ -206,7 +206,7 @@
    "deadline": "2027-02-28",
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
-   "sil_base": 29.7718176026946,
+   "sil_base": 26.7298371920947,
    "timing_cum": 2.63715927589362,
    "timing_cum_ratio": 0.0885790485178485,
    "observations": {
@@ -219,8 +219,8 @@
     },
     "decay": {
      "0": 21.765,
-     "0.5": 26.1513675481612,
-     "1": 30.5377350963224
+     "0.5": 24.4848822081296,
+     "1": 27.2047644162593
     },
     "display_only": true,
     "rule": "v1.5",
