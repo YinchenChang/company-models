@@ -6,7 +6,8 @@
 # 一般發布：需要 專案負責人 在對話中明確說「發布」；本檔只是腳本，建置者不得自行執行。
 # 每週近期重點（專案負責人 2026-12-02 同意 AI供應鏈 每週寫入「## 近期重大事件」並自動發布，常設授權限「價格與近期重點」）：
 #   SOFTWARE_MAP_SCOPE=events bash software_ai/map/publish_software_map.sh
-#   先跑 publish_scope_gate.py 與站上比對（內嵌資料、index.html 外殼、models/*.html）：除各公司檔案「近期重大事件」外有任何差異就不發布（結束碼 3），
+#   先跑 publish_scope_gate.py 與站上比對（內嵌資料、index.html 外殼、models/*.html）：除各公司檔案「近期重大事件」、「來源」末尾新增的出處與小數末位差異外，
+#   有任何差異就不發布（結束碼 3；後兩項 2026-12-26 增訂），
 #   該週略過、不算失敗；實質改版仍需專案負責人點名。
 set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel)
