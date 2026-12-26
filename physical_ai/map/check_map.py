@@ -3,7 +3,7 @@
 2. 評等只用五級（另收支不足、暫停評等、未上市）；兩種方法加權還原上檔空間、標記依級距重算；把握與暫停評等＝CSV；上檔空間＝目標價 ÷ 收盤 − 1、評等依門檻重算一致。
 3. 地位分數、價值鏈分量由 CSV 與線模型獨立重算一致；門檻跨過年份獨立重算一致；低 ≤ 基準 ≤ 高；各級家數加總＝公司總數。
 4. 跨圖列都有主圖模型目標價（AI 算力地圖 data.json）或為分部估值。
-5. 頁面與 data.json 沒有內部路徑；公司檔案沒有寫死地位分數、名次；導讀每點不超過 130 字；人形回本期各情形獨立重算；公司檔案只引用最新版線模型與個股模型；悲觀情境用同一組輸入比較。
+5. 頁面與 data.json 沒有內部路徑；公司檔案沒有寫死地位分數、名次；導讀每點不超過 150 字；人形回本期各情形獨立重算；公司檔案只引用最新版線模型與個股模型；悲觀情境用同一組輸入比較。
 6. 公開 repo 無個人或工作情境字樣（data、dist、README、程式）。
 """
 import csv, glob, json, os, re, sys
@@ -24,9 +24,11 @@ def close(a, b, tol=1e-6):
 # 頁面與 data.json 的出處只寫模型名稱與版號；核對時由名稱找回檔案（同名同版只能有一份內容）
 sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))
 from profiles_md import public_text  # noqa: E402
-IDX = {}
+IDX, NEW_LINE = {}, {}
 for _p in sorted(glob.glob(os.path.join(ROOT, "**", "dist", "*.xlsx"), recursive=True)):
     IDX[public_text(os.path.basename(_p))] = os.path.relpath(_p, ROOT)
+    if os.path.join("physical_ai", "lines") in _p:
+        NEW_LINE[os.path.basename(_p)] = os.path.relpath(_p, ROOT)
 real = lambda f: f if os.path.exists(os.path.join(ROOT, f)) else IDX.get(f) or sys.exit(f"出處「{f}」找不到對應的模型檔")
 
 def refs(src):
@@ -66,6 +68,14 @@ for key in ("WAYMO", "TSLA_MY", "TSLA_CC", "CN"):
     t = T[f"RT_{key}"]
     if t["own_year"] != own or t["year"] != own or t["avg_year"] != (None if key == "CN" else avg) or not close(t["thr"], RT[f"RT_OPPRICE_{key}_2030"][3]):
         fail.append(f"門檻 {key} 跨過年份與線模型重算不符")
+    # 反證：樂觀成本（低欄）對基準車資、不計研發與平台的營運成本對自家車資；只在線模型有自家車資的年份比
+    ys_ = [y for y in range(2026, 2033) if f"RT_OPPRICE_{key}_{y}" in RT]
+    low_ = lambda pk, col: next((y for y in ys_ if RT[f"{pk}_{key}_{y}"][col] <= RT[f"RT_OPPRICE_{key}_{y}"][3]), None)
+    if t["good_year"] != low_("RT_CPM", 2) or t["opex_year"] != low_("RT_OPEX", 3) or not close(t["opex0"], RT[f"RT_OPEX_{key}_{ys_[0]}"][3]) or not close(t["own0"], RT[f"RT_OPPRICE_{key}_{ys_[0]}"][3]):
+        fail.append(f"門檻 {key} 樂觀成本或營運成本的跨過年份與線模型重算不符")
+c1_ = next(l["concl"] for l in D["lines"] if l["code"] == "1")
+if "基準情境" not in c1_ or "基準情境" not in D["lead"][1] or "樂觀情境" not in c1_:
+    fail.append("Robotaxi 結論沒有標明基準情境，或線 1 沒有寫樂觀情境的反證")
 if T["HUM"]["year"] != ds("4")["HUM_CROSS_YEAR"][3] or T["HUM"]["year"] != next((h["year"] for h in D["hum_cases"] if h["key"] == "base"), None):
     fail.append("人形跨過年份與線模型不符")
 # 人形回本期：用線模型的輸入頁與情境頁獨立重算每年、每種情形（不引用 judge.py）
@@ -75,30 +85,44 @@ def hum_block(name):
     for r in hw["情境"].iter_rows(values_only=True):
         if str(r[0]).startswith("情境："):
             on = str(r[0]) == f"情境：{name}"
-        elif on and r[0] and str(r[0]).split("（")[0] in ("售價", "相對人工生產力", "一名監看人員可看幾台", "回本期"):
+        elif on and r[0] and str(r[0]).split("（")[0] in ("售價", "相對人工生產力", "一名監看人員可看幾台", "回本期", "累積中點"):
             out[str(r[0]).split("（")[0]] = r[1:11]
     return out
-def hum_pay(price, prod, sup):
-    hrs = 8760 * hv("util"); live = hrs * (1 - hv("down"))
-    net = live * prod * hv("wage_us") - hv("maint") * price - hv("pkw") * hrs * hv("elec") - hv("soft") - live / sup * hv("wage_us")
+def hum_pay(price, prod, sup, util=None, down=None, soft=None):
+    hrs = 8760 * (util or hv("util")); live = hrs * (1 - (down or hv("down")))
+    net = live * prod * hv("wage_us") - hv("maint") * price - hv("pkw") * hrs * hv("elec") - (soft or hv("soft")) - live / sup * hv("wage_us")
     return price * (1 + hv("deploy")) / net if net > 0 else 99
 HB = hum_block("基準"); CS = {h["key"]: h for h in D["hum_cases"]}
 P_, G_, U_ = HB["售價"], HB["相對人工生產力"], HB["一名監看人員可看幾台"]
 for name in ("低", "基準", "高"):      # 公式先對線模型三個情境逐年驗證
     b = hum_block(name)
-    if len(b) != 4 or any(not close(hum_pay(b["售價"][i], b["相對人工生產力"][i], b["一名監看人員可看幾台"][i]), b["回本期"][i]) for i in range(10)):
+    if len(b) != 5 or any(not close(hum_pay(b["售價"][i], b["相對人工生產力"][i], b["一名監看人員可看幾台"][i]), b["回本期"][i]) for i in range(10)):
         fail.append(f"人形回本公式與線模型{name}情境不符")
 for key, f in dict(base=lambda i: (P_[i], G_[i], U_[i]), hold=lambda i: (P_[i], G_[0], U_[i]), holdsup=lambda i: (P_[i], G_[i], U_[0]), holdprice=lambda i: (P_[0], G_[i], U_[i]),
                    holdboth=lambda i: (P_[i], G_[0], U_[0]), low=lambda i: (P_[i], hv("prod", 4), U_[i]), high=lambda i: (P_[i], max(G_[i], hv("prod", 6)), U_[i])).items():
     want = [hum_pay(*f(i)) for i in range(10)]
     if any(not close(w, CS[key]["vals"][str(2026 + i)]) for i, w in enumerate(want)) or CS[key]["year"] != next((2026 + i for i, w in enumerate(want) if w <= hv("thr")), None):
         fail.append(f"人形情形「{CS[key]['name']}」與獨立重算不符")
+# 只改一項的情形：一班、停機率與軟體費取輸入頁高值、學習率取情境頁低值（售價依累積出貨中點每倍增降幅重算）
+LR = next(r for r in hw["情境"].iter_rows(values_only=True) if str(r[0]).startswith("學習率")); MP = HB["累積中點"]
+import math
+slow = [P_[0] * (1 - LR[1]) ** math.log2(MP[i] / MP[0]) for i in range(10)]
+for key, f in dict(oneshift=lambda i: hum_pay(P_[i], G_[i], U_[i], util=hv("util", 4)), down_hi=lambda i: hum_pay(P_[i], G_[i], U_[i], down=hv("down", 6)),
+                   soft_hi=lambda i: hum_pay(P_[i], G_[i], U_[i], soft=hv("soft", 6)), lr_lo=lambda i: hum_pay(slow[i], G_[i], U_[i])).items():
+    want = [f(i) for i in range(10)]; yr_ = next((2026 + i for i, w in enumerate(want) if w <= hv("thr")), None)
+    if any(not close(w, CS[key]["vals"][str(2026 + i)]) for i, w in enumerate(want)) or CS[key]["year"] != yr_ or T["HUM"]["one_year" if key == "oneshift" else f"{key}_year"] != yr_:
+        fail.append(f"人形情形「{CS[key]['name']}」與獨立重算不符")
+if T["HUM"]["shifts"] != round(hv("util") / hv("util", 4)) or (T["HUM"]["year"] and "每天開" not in next(l["concl"] for l in D["lines"] if l["code"] == "4")):
+    fail.append("人形前提沒有寫每天幾班，或班數與線模型不符")
 h = T["HUM"]
 if not (close(h["base"], hum_pay(P_[0], G_[0], U_[0])) and close(h["lo"], hum_pay(P_[0], hv("prod", 6), U_[0])) and close(h["hi"], hum_pay(P_[0], hv("prod", 4), U_[0]))
         and close(h["sup_lo_pay"], hum_pay(P_[0], G_[0], hv("sup", 4))) and h["hold_year"] == CS["hold"]["year"] and h["both_year"] == CS["holdboth"]["year"]):
     fail.append("人形門檻列與獨立重算不符")
 if abs(hv("wage_us") / ds("5")["WH_W_LOADED_US"][3] - 1) > 1e-3:
     fail.append("人形線與倉儲線的工人時薪不同")
+_w5 = [r for r in cache[LF["5"]]["情境"].iter_rows(values_only=True)]; _i5 = next(i for i, r in enumerate(_w5) if str(r[0]).startswith("全負擔時薪"))
+if not (close(h["wh_hr30"], ds("5")["WH_HUMANOID_COST_HR_2030"][3]) and close(h["wh_wage30"], next(r for r in _w5[_i5:] if r[0] == "基準")[[str(x) for x in _w5[_i5 + 1]].index("2030")]) and close(T["WH_AMR"]["pay_ramp"], ds("5")["WH_AMR_PAYBACK_RAMP"][3])):
+    fail.append("倉儲線 2030 年人形時成本、時薪或首年爬坡回本期與線模型不符")
 q_ = D["extra"]["CC_FARE_1204"]["值"]; qy = next((y for y in range(2026, 2033) if RT[f"RT_CPM_TSLA_CC_{y}"][3] <= q_), None)
 if qy and f"{qy} 年成本就會低於它" not in next(l["concl"] for l in D["lines"] if l["code"] == "1"):
     fail.append("Cybercab 抽樣車資反證的年份與線模型不符")
@@ -128,8 +152,8 @@ for t in D["thresholds"]:
         fail.append(f"{t['id']} 狀態與前提不符")
 for i, x in enumerate(D["lead"], 1):
     k = len(re.sub(r"<[^>]+>", "", x))
-    if k > 130:
-        fail.append(f"導讀第 {i} 點 {k} 字，超過 130 字")
+    if k > 150:
+        fail.append(f"導讀第 {i} 點 {k} 字，超過 150 字")
 for m in D["market"]:
     if not m["lo"] <= m["base"] <= m["hi"] or m["base"] > 1000:
         fail.append(f"2030 市場 {m['name']} 低高順序或單位不對")
@@ -236,6 +260,8 @@ for k in ("TSLA", "6324", "6268", "2049", "6954", "6506", "WAYMO", "TSLA-RT", "M
             fail.append(f"{k} 模型檔不存在：{m['folder']}/dist/{fn}")
     if m["file"][:-5] != m["xlsx"][:-5] or not m["url"].startswith("models/"):
         fail.append(f"{k} 模型 HTML 與 xlsx 不同版或連結不在 models/")
+if "const staleRead=" not in html_txt or "閱讀頁用的是舊版模型" not in html_txt:
+    fail.append("閱讀頁版本舊於地圖時沒有提示")
 for k, itk in CROSS.items():
     m = MD.get(k)
     if not m or not m["url"].startswith("../models/") or inv["models"][itk]["file"] != m["file"]:
@@ -253,6 +279,32 @@ for k, v in D["profiles"].items():
         fail.append(f"公司檔案 {k} 缺章節 {v['missing']}")
 # 7 公開頁不含 repo 內部路徑、檔名與內部用語（models 的連結欄位除外）；公司檔案不寫死本圖的地位分數、名次與舊占比
 LEAK = re.compile(r"(?<![\w/.])(?:physical_ai|software_ai|markets|lines|tools|docs)/[\w.\-]|\d{8}_[^\s｜]*\.xlsx|[\w\-]+\.(?:csv|py|json)\b|Project 規則|工作單|下次地圖|下次模型")
+# 公司檔案寫「第 N 名／第 N 大／排第 N」並引用線模型敏感度頁儲存格時，名次必須等於該列的排名；回本期擺幅也要對得上
+CNN = {c: i for i, c in enumerate("一二三四五六七八九十", 1)}
+nrank = 0
+for p in sorted(glob.glob(os.path.join(HERE, "profiles", "*.md"))):
+    last = None
+    for ln_ in open(p, encoding="utf-8").read().split("\n"):
+        for c_ in re.findall(r"\[本專案[^\]]*\]", ln_):
+            m = re.search(r"\d{8}_[^\s`/!｜、；\[\]]+?單位經濟_v[\d.]+\.xlsx", c_)
+            last = m.group(0) if m else last if "同檔" in c_ or "同上" in c_ else None
+            r_ = re.search(r"敏感度!A(\d+)", c_)
+            if not (last and r_ and last in NEW_LINE):
+                continue
+            k_ = re.search(r"(?:排第 ?|第 ?)(\d+|[一二三四五六七八九十])(?= ?(?:[大名），。；、的]|$))", ln_.split("[本專案")[0])
+            row_ = [c.value for c in cache.setdefault(NEW_LINE[last], openpyxl.load_workbook(os.path.join(ROOT, NEW_LINE[last]), data_only=True))["敏感度"][int(r_[1])]]
+            nm_ = str(row_[2] if row_[1] and re.fullmatch(r"[A-Za-z]\w*", str(row_[1])) else row_[1]); body_ = ln_.split("[本專案")[0]
+            if not any(nm_[i:i + 2] in body_ for i in range(len(nm_) - 1) if nm_[i:i + 2] not in ("單價", "2026", "20", "02", "26", "30")):
+                fail.append(f"公司檔案 {os.path.basename(p)} 引用敏感度頁 A{r_[1]}，該列是「{nm_}」，句子沒有提到")
+            if k_:
+                nrank += 1
+                if row_[0] != (CNN.get(k_[1]) or int(k_[1])):
+                    fail.append(f"公司檔案 {os.path.basename(p)} 寫第 {k_[1]}，敏感度頁 A{r_[1]} 是第 {row_[0]}（{row_[1]}）")
+            s_ = re.search(r"回本期擺幅約 ([\d.]+) 年", ln_)
+            if s_ and round(row_[6], len(s_[1].partition(".")[2])) != float(s_[1]):
+                fail.append(f"公司檔案 {os.path.basename(p)} 回本期擺幅 {s_[1]} 年與敏感度頁 {row_[6]:.3f} 不符")
+if nrank < 5:
+    fail.append(f"公司檔案的敏感度名次只核到 {nrank} 處，規則可能失效")
 # 公司檔案引用的本專案模型檔名必須是 dist 內同名最新版
 NEW = {}
 for _p in IDX.values():

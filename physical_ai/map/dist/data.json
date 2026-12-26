@@ -50,9 +50,9 @@
   }
  },
  "lead": [
-  "<b>已經划算的是美國倉儲機器人與中國工廠的國產工業機器人，但都有前提</b>：國產六軸基準 1.4 年回本（門檻 2.5 年），只開一班或每班只省半個人就要 2.9～3.0 年。倉儲搬運機器人 1.4 年，悲觀情境要 6.6 年，比人工還貴。外資六軸還沒過。",
-  "<b>Robotaxi 與人形還沒跨過</b>：算全成本，各家到 2032 年都高於自家車資；改比偏高的假設平均車資，最早是 Cybercab 2029 年。人形 2026 年約 18 年回本，基準 2028 年才到 3 年；產出若停在工人的三成，要到 2031 年。",
-  "<b>2030 年哪塊最大，還分不出來</b>：已估算的七塊裡，工業機器人本體約 250 億美元，共用零組件 143 億（61～308 億），倉儲拆成兩塊（148、140 億）。人形整機未正式估算，出貨乘全尺寸售價約 266 億（偏高）。這些是營收、有重疊，還沒估利潤歸誰。",
+  "<b>已經划算的是美國倉儲機器人與中國工廠的國產工業機器人，但都有前提</b>：國產六軸基準 1.4 年回本（門檻 2.5 年），只開一班或每班只省半個人就要 2.9～3.0 年。倉儲搬運機器人 1.4 年（含首年爬坡 1.9 年），悲觀情境要 6.6 年，比人工還貴。外資六軸還沒過。",
+  "<b>Robotaxi 與人形還沒跨過</b>：算全成本，基準情境下各家到 2032 年都高於自家車資；改比偏高的假設平均車資，最早是 Cybercab 2029 年。人形 2026 年約 18 年回本，基準要到 2028 年、每天開兩班才降到 3 年內；產出若停在工人的三成，要到 2031 年。",
+  "<b>2030 年哪塊最大，還分不出來</b>：已估算的七塊裡，工業機器人本體約 250 億美元；倉儲兩塊（148、140 億）口徑不同、不能直接相加，加起來會比它大；共用零組件 143 億（61～308 億）。人形整機粗算約 266 億（偏高）。這些是營收、有重疊，還沒估利潤歸誰。",
   "<b>個股評等只能當線索</b>：買進以上 13 家，沒有一家查過而且可以依據，其中 7 家用同業倍數算都不到買進。"
  ],
  "invest_lead": [
@@ -108,6 +108,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": 2030,
+   "opex_year": 2026,
+   "opex0": 2.24594448449892,
+   "own0": 4.3,
+   "y0": 2026,
    "bad_year": null,
    "cost_h": 3.52156280922162,
    "own_h": 2.6,
@@ -123,7 +138,7 @@
    "fleet1": 42300,
    "src": "Robotaxi單位經濟 v0.3｜下游取數!C70:E70",
    "st": "no",
-   "stx": "2032 年前沒跨過"
+   "stx": "到 2032 年都沒跨過"
   },
   {
    "id": "RT_TSLA_MY",
@@ -172,6 +187,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": 2030,
+   "opex_year": null,
+   "opex0": 14.3137235494923,
+   "own0": 2,
+   "y0": 2026,
    "bad_year": null,
    "cost_h": 1.57838593861608,
    "own_h": 1.1,
@@ -187,7 +217,7 @@
    "fleet1": null,
    "src": "Robotaxi單位經濟 v0.3｜下游取數!C84:E84",
    "st": "no",
-   "stx": "2032 年前沒跨過"
+   "stx": "到 2032 年都沒跨過"
   },
   {
    "id": "RT_TSLA_CC",
@@ -236,6 +266,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": 2028,
+   "opex_year": 2032,
+   "opex0": 10.2632053208919,
+   "own0": 1.3,
+   "y0": 2026,
    "bad_year": null,
    "cost_h": 1.28560992422024,
    "own_h": 0.9,
@@ -251,7 +296,7 @@
    "fleet1": null,
    "src": "Robotaxi單位經濟 v0.3｜下游取數!C98:E98",
    "st": "no",
-   "stx": "2032 年前沒跨過"
+   "stx": "到 2032 年都沒跨過"
   },
   {
    "id": "RT_CN",
@@ -300,6 +345,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": 2028,
+   "opex_year": 2030,
+   "opex0": 0.561763327996205,
+   "own0": 0.43,
+   "y0": 2026,
    "bad_year": null,
    "cost_h": 0.458283796745308,
    "own_h": 0.33,
@@ -315,7 +375,7 @@
    "fleet1": null,
    "src": "Robotaxi單位經濟 v0.3｜下游取數!C112:E112",
    "st": "no",
-   "stx": "2032 年前沒跨過"
+   "stx": "到 2032 年都沒跨過"
   },
   {
    "id": "IR_cn6ax",
@@ -364,6 +424,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": null,
+   "opex_year": null,
+   "opex0": null,
+   "own0": null,
+   "y0": null,
    "bad_year": null,
    "cost_h": null,
    "own_h": null,
@@ -428,6 +503,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": null,
+   "opex_year": null,
+   "opex0": null,
+   "own0": null,
+   "y0": null,
    "bad_year": null,
    "cost_h": null,
    "own_h": null,
@@ -492,6 +582,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": null,
+   "opex_year": null,
+   "opex0": null,
+   "own0": null,
+   "y0": null,
    "bad_year": null,
    "cost_h": null,
    "own_h": null,
@@ -535,7 +640,7 @@
    "one": null,
    "half": null,
    "both": null,
-   "shifts": null,
+   "shifts": 2,
    "prod26": 0.3,
    "prod30": 0.6,
    "prod_hi": 0.5,
@@ -556,6 +661,21 @@
    "pay_x": 2.87110378119766,
    "wage": 35.13,
    "wh_prod": 0.3,
+   "one_year": 2031,
+   "down_hi_year": 2029,
+   "soft_hi_year": 2029,
+   "lr_lo_year": 2029,
+   "down_hi_name": "停機率 40%",
+   "soft_hi_name": "軟體費每年 12,000 美元",
+   "lr_lo_name": "學習率 10%",
+   "wh_hr30": 72.3692918596956,
+   "wh_wage30": 40.3090404429544,
+   "pay_ramp": null,
+   "good_year": null,
+   "opex_year": null,
+   "opex0": null,
+   "own0": null,
+   "y0": null,
    "bad_year": null,
    "cost_h": null,
    "own_h": null,
@@ -620,6 +740,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": 1.90053072979495,
+   "good_year": null,
+   "opex_year": null,
+   "opex0": null,
+   "own0": null,
+   "y0": null,
    "bad_year": null,
    "cost_h": null,
    "own_h": null,
@@ -684,6 +819,21 @@
    "pay_x": null,
    "wage": null,
    "wh_prod": null,
+   "one_year": null,
+   "down_hi_year": null,
+   "soft_hi_year": null,
+   "lr_lo_year": null,
+   "down_hi_name": null,
+   "soft_hi_name": null,
+   "lr_lo_name": null,
+   "wh_hr30": null,
+   "wh_wage30": null,
+   "pay_ramp": null,
+   "good_year": null,
+   "opex_year": null,
+   "opex0": null,
+   "own0": null,
+   "y0": null,
    "bad_year": null,
    "cost_h": null,
    "own_h": null,
@@ -717,7 +867,7 @@
    "lo": 13.2,
    "base": 14.8,
    "hi": 16.5,
-   "note": "全球系統營收",
+   "note": "全球系統營收；含製造業與汽車廠",
    "line": "5",
    "src": "倉儲物流單位經濟 v0.2｜下游取數!C10:E10"
   },
@@ -735,7 +885,7 @@
    "lo": 11.2,
    "base": 14,
    "hi": 15.6,
-   "note": "全球營收",
+   "note": "全球營收；含製造業搬運與自主堆高機",
    "line": "5",
    "src": "倉儲物流單位經濟 v0.2｜下游取數!C6:E6"
   },
@@ -744,7 +894,7 @@
    "lo": 2.58956004146809,
    "base": 8.50550726412661,
    "hi": 13.7982061927684,
-   "note": "乘客付的錢，不是利潤",
+   "note": "乘客付的錢，不是利潤；用模型假設的平均車資、只算取代人類叫車的趟數（含新增需求是 113 億）",
    "line": "1",
    "src": "Robotaxi單位經濟 v0.3｜下游取數!C42:E42"
   },
@@ -901,6 +1051,82 @@
     "2034": 0.843600146568477,
     "2035": 0.765935011367651
    }
+  },
+  {
+   "key": "oneshift",
+   "name": "每天只開一班",
+   "prod": 0.3,
+   "sup": 10,
+   "year": 2031,
+   "vals": {
+    "2026": 99,
+    "2027": 22.5621753146711,
+    "2028": 8.37155152627155,
+    "2029": 4.80884674341782,
+    "2030": 3.18842584717442,
+    "2031": 2.73912673235184,
+    "2032": 2.40606545033413,
+    "2033": 2.14045289360923,
+    "2034": 1.91936119007154,
+    "2035": 1.73027865656257
+   }
+  },
+  {
+   "key": "down_hi",
+   "name": "停機率 40%",
+   "prod": 0.3,
+   "sup": 10,
+   "year": 2029,
+   "vals": {
+    "2026": 41.6856926906569,
+    "2027": 7.50891074510203,
+    "2028": 3.90065502438692,
+    "2029": 2.49344639488334,
+    "2030": 1.74370915838702,
+    "2031": 1.5170717057832,
+    "2032": 1.34530609715313,
+    "2033": 1.20596025812686,
+    "2034": 1.08833268466364,
+    "2035": 0.986530892841423
+   }
+  },
+  {
+   "key": "soft_hi",
+   "name": "軟體費每年 12,000 美元",
+   "prod": 0.3,
+   "sup": 10,
+   "year": 2029,
+   "vals": {
+    "2026": 99,
+    "2027": 9.02722312984022,
+    "2028": 3.98587330081606,
+    "2029": 2.3959065464464,
+    "2030": 1.61976965545926,
+    "2031": 1.41078257736734,
+    "2032": 1.25208916355021,
+    "2033": 1.12315462513559,
+    "2034": 1.0141803981677,
+    "2035": 0.919767585156753
+   }
+  },
+  {
+   "key": "lr_lo",
+   "name": "學習率 10%",
+   "prod": 0.3,
+   "sup": 10,
+   "year": 2029,
+   "vals": {
+    "2026": 18.1717532416221,
+    "2027": 5.79244785332764,
+    "2028": 3.40760071815501,
+    "2029": 2.35277185440134,
+    "2030": 1.74962538862306,
+    "2031": 1.5981696528336,
+    "2032": 1.47753926472118,
+    "2033": 1.37538976169153,
+    "2034": 1.28574420497545,
+    "2035": 1.20529493416401
+   }
   }
  ],
  "params": {
@@ -1032,7 +1258,7 @@
      "note": ""
     }
    ],
-   "concl": "含研發與平台費用，各家到 2032 年都還高於自己的車資。若改比平均車資，Cybercab 2029 年、Model Y 2030 年低於它，Waymo 到 2032 年還沒，前提是車隊快速變大；悲觀情境到 2032 年都過不了。平均車資是模型假設，逐年下降，而且高於各家自己的定價，兩組假設還沒對齊。Waymo 車隊要由 2026 年平均 4,200 台增到 2032 年 42,300 台。若比人類叫車每英里 3.84 美元，Cybercab 2029 年（3.46）、Model Y 2030 年（2.65）、Waymo 2032 年（3.52）就低於它。Cybercab 的自家車資還不確定：模型用單一路線比價，2026 年 11、12 月奧斯汀的抽樣報價是每英里 3.42、2.35 美元（約 20 筆、波動大）；若能維持 2.35 美元，2030 年成本就會低於它。"
+   "concl": "基準情境下，含研發與平台費用，各家到 2032 年都還高於自己的車資。成本若走樂觀情境、車資仍用基準，Cybercab、中國業者 2028 年，Waymo、Model Y 2030 年就會跨過。不計研發與平台費用，Waymo 2026 年每英里營運成本 2.25 美元，已低於自家車資 4.30：它缺的是夠大的車隊來攤研發（2026 年平均 4,200 台，2032 年 42,300 台），不是每趟虧錢。其他業者 2026 年連營運成本都還高於車資，中國業者 2030 年，Cybercab 2032 年才低於，Model Y 到 2032 年還沒。若改比平均車資，Cybercab 2029 年、Model Y 2030 年低於它，Waymo 到 2032 年還沒；悲觀情境到 2032 年都過不了。平均車資是模型假設，逐年下降，而且高於各家自己的定價，兩組假設還沒對齊。Cybercab 的自家車資還不確定：模型用單一路線比價，2026 年 11、12 月奧斯汀的抽樣報價是每英里 3.42、2.35 美元（約 20 筆、波動大）；若能維持 2.35 美元，2030 年成本就會低於它。"
   },
   {
    "code": "2",
@@ -1320,7 +1546,7 @@
      "note": "含小型機"
     }
    ],
-   "concl": "基準 2028 年達到 3 年回本，2026 年約 18 年回本。2026 年的數字很不穩，因為每年淨省不多：產出若已有工人的五成是 4.8 年；只有一成五，或一名監看人員只能看 4 台，就不回本。2028 年要成立，得同時做到三件沒有公開實測的事：產出由工人的三成升到四成五、售價比 2026 年低三成、一人可監看 20 台（2026 年 10 台）。產出停在三成要到 2031 年（2.99 年，很勉強）；監看人力也沒進步，要到 2035 年；產出只有工人的一成五，到 2035 年也過不了。現場也還早：GXO 執行長 2026 年 8 月說，做過 45 個人形試點，還沒達到投資報酬。"
+   "concl": "基準 2028 年達到 3 年回本，2026 年約 18 年回本。2026 年的數字很不穩，因為每年淨省不多：產出若已有工人的五成是 4.8 年；只有一成五，或一名監看人員只能看 4 台，就不回本。2028 年要成立，除了每天開兩班，還得同時做到三件沒有公開實測的事：產出由工人的三成升到四成五、售價比 2026 年低三成、一人可監看 20 台（2026 年 10 台）。產出停在三成要到 2031 年（2.99 年，很勉強）；監看人力也沒進步，要到 2035 年；產出只有工人的一成五，到 2035 年也過不了。只開一班要到 2031 年。2028 年算出 2.87 年，離 3 年很近：停機率 40%、軟體費每年 12,000 美元或學習率 10%，任何一項都會延到 2029 年。現場也還早：GXO 執行長 2026 年 8 月說，做過 45 個人形試點，還沒達到投資報酬。"
   },
   {
    "code": "5",
@@ -1394,7 +1620,7 @@
      "note": "工人每小時 35 美元；未計監看人力"
     }
    ],
-   "concl": "美國倉庫的基準下，兩種系統的每行成本都低於人工（0.20、0.20 對 0.35 美元），AMR 1.4 年、立體倉儲 2.2 年回本。悲觀情境（各自最關鍵的三項假設同時不利）兩者都比人工貴，回本拉長到 6.6 年與 20.1 年。人形在倉庫還比不過人：用租的，換算每人工小時約 110 美元（22～772），工人約 35 美元，還沒算監看人力。"
+   "concl": "美國倉庫的基準下，兩種系統的每行成本都低於人工（0.20、0.20 對 0.35 美元），AMR 1.4 年（含第一年爬坡 1.9 年）、立體倉儲 2.2 年回本。悲觀情境（各自最關鍵的三項假設同時不利）兩者都比人工貴，回本拉長到 6.6 年與 20.1 年。人形在倉庫 2026 年還比不過人：用租的，換算每人工小時約 110 美元（22～772），工人約 35 美元，還沒算監看人力。到 2030 年仍不划算（約 72 對 40 美元），而人形線 2028 年就能回本，差在假設不同：這裡的產出固定在工人的三成、機器用租的；人形線的產出升到四成五（2028 年）、機器用買的。"
   },
   {
    "code": "6",
@@ -3532,7 +3758,7 @@
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過：同花順三季報報導、中財網股東頁）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>Tesla</td><td>媒體報導的重要供應鏈企業（熱管理；人形致動器為報導）</td><td>媒體報導<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同花順，2026-10-29\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>北美與中國雲端服務商</td><td>資料中心液冷零組件批量交付</td><td>媒體報導<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同花順，2026-09-10\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>三花控股集團有限公司</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">22.54%</span></td></tr><tr><td>2</td><td>浙江三花綠能實業集團有限公司</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">15.79%</span></td></tr><tr><td>3</td><td>HKSCC NOMINEES LIMITED（H 股代持）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">11.32%</span></td></tr><tr><td>4</td><td>香港中央結算有限公司（滬深港通）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">1.93%</span></td></tr><tr><td>5</td><td>興業銀行－華夏中證機器人 ETF</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">0.95%</span></td></tr><tr><td>6</td><td>全國社保基金一零四組合</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">0.50%</span></td></tr><tr><td>7</td><td>國泰海通證券－天弘中證機器人 ETF</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">0.33%</span></td></tr><tr><td>8</td><td>中國人壽－傳統－普通保險產品</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">0.31%</span></td></tr><tr><td>9</td><td>建設銀行－易方達國證機器人產業 ETF</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">0.30%</span></td></tr><tr><td>10</td><td>工商銀行－廣發國證新能源車電池 ETF</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：中財網，2026-09-30\">0.26%</span></td></tr></tbody></table></div><ul><li>口徑：季報前十大流通股東，2026-09-30；HKSCC NOMINEES 為 H 股集中代持，非單一股東<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "近期重大事件": "<ul><li>2026-10-29｜第三季營收年增、淨利年減，主因匯兌損失與投資公允價值變動；三季報未提機器人業務進度<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：同花順\" aria-label=\"出處\">ⓘ</sup>｜機器人營收尚未揭露。</li><li>2026-09-10｜外資研報認為市場對新業務（液冷、機器人）過度悲觀；管理層稱美國客戶推動加快交付、已啟動產能建設<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：同花順\" aria-label=\"出處\">ⓘ</sup>｜人形致動器量產準備。</li><li>2026｜以基石投資人身分參與賽力斯港股 IPO<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：同花順\" aria-label=\"出處\">ⓘ</sup>｜資本配置。</li></ul>",
-    "需要觀察的事項": "<ul><li>機電執行器是否單獨揭露營收｜決定能否驗證「Optimus 致動器供應商」報導<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料「標記」Interested-party：媒體\" aria-label=\"出處\">ⓘ</sup>｜2026 年報（2027-03 至 04）。</li><li>全球人形出貨｜本專案基準 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!D34、D38、D43\">5.5 萬</span>台、2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!D34、D38、D43\">50 萬</span>台、2035 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!D34、D38、D43\">300 萬</span>台｜Tesla Optimus 量產節奏。</li><li>Optimus 量產節奏｜本專案追蹤：Fremont 設計年產 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 追蹤指標!D9\">100 萬</span>台，達每週 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 追蹤指標!D9\">2 萬</span>台至少需一年｜Tesla 2026Q4 法說（2027-01）。</li><li>模組附加價值｜Tier <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）\">1</span> 不可替代性最低一級｜整機廠自製或外購決策。</li><li>絲杠單價｜本專案第三大承重變數，絲杠情形 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A8、下游取數!C7:E7\">1</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A8、下游取數!C7:E7\">3</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A8、下游取數!C7:E7\">5</span> 時每台 BOM <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A8、下游取數!C7:E7\">5.19</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A8、下游取數!C7:E7\">6.08</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A8、下游取數!C7:E7\">8.87 萬</span>美元｜絲杠報價。</li></ul>",
+    "需要觀察的事項": "<ul><li>機電執行器是否單獨揭露營收｜決定能否驗證「Optimus 致動器供應商」報導<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料「標記」Interested-party：媒體\" aria-label=\"出處\">ⓘ</sup>｜2026 年報（2027-03 至 04）。</li><li>全球人形出貨｜本專案基準 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!D34、D38、D43\">5.5 萬</span>台、2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!D34、D38、D43\">50 萬</span>台、2035 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!D34、D38、D43\">300 萬</span>台｜Tesla Optimus 量產節奏。</li><li>Optimus 量產節奏｜本專案追蹤：Fremont 設計年產 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 追蹤指標!D9\">100 萬</span>台，達每週 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 追蹤指標!D9\">2 萬</span>台至少需一年｜Tesla 2026Q4 法說（2027-01）。</li><li>模組附加價值｜Tier <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）\">1</span> 不可替代性最低一級｜整機廠自製或外購決策。</li><li>絲杠單價｜零件裡影響回本期最大的一項（全部變數排第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7\">6</span>）；絲杠情形 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7\">1</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7\">3</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7\">5</span> 時每台 BOM <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7\">5.19</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7\">6.08</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7\">8.87 萬</span>美元｜絲杠報價。</li></ul>",
     "來源": "<ol><li>本專案：人形機器人單位經濟 v0.5（計算、下游取數、追蹤指標頁）</li><li>本專案：三花智控個股模型 v0.2（PL 頁）；產業地位資料、模型資料檔</li><li>本專案：模型說明、模型說明</li><li><a href=\"https://quote.cfi.cn/gdtj/2155/002050.html\" target=\"_blank\" rel=\"noopener\">中財網：三花智控股東</a>（2026-09-30 資料）</li><li><a href=\"https://news.10jqka.com.cn/20261029/c681256306.shtml\" target=\"_blank\" rel=\"noopener\">同花順：三花智控三季報</a>（2026-10-29）</li><li><a href=\"https://stock.10jqka.com.cn/20260910/c679774893.shtml\" target=\"_blank\" rel=\"noopener\">同花順：外資認為市場過度悲觀</a>（2026-09-10）</li></ol>"
    },
    "notes": {
@@ -3583,7 +3809,7 @@
      "本專案：人形機器人單位經濟 v0.5 下游取數!D34、D38、D43",
      "本專案：人形機器人單位經濟 v0.5 追蹤指標!D9",
      "本專案：產業地位資料（次產業判斷）",
-     "本專案：人形機器人單位經濟 v0.5 敏感度!A8、下游取數!C7:E7"
+     "本專案：人形機器人單位經濟 v0.5 敏感度!A11:H11、下游取數!C7:E7"
     ]
    },
    "missing": []
@@ -4294,7 +4520,7 @@
     "主要客戶": "<ul><li>汽車業務客戶以個人消費者為主；手機代工客戶集中度未找到（查過：本專案檔案；未查年報）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未找到</td><td>—</td><td>—</td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>—</td><td>未找到</td><td>—</td></tr></tbody></table></div><ul><li>口徑：未取得。</li></ul>",
     "近期重大事件": "<ul><li>2026-12-01｜11 月新能源車銷量 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">500,170</span> 輛（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">4.2%</span>、月增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">2%</span>，2026 年單月新高），<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">1</span>–11 月累計 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">4,121,914</span> 輛（年減 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">1.44%</span>）；11 月海外銷量 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">172,834</span> 輛（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：CnEVPost、Finimize\">31%</span>）｜海外高成長抵銷插混下滑</li><li>2026-10-22｜中國第二批 L3 試點推進｜L3 車廠擔責，標配策略的責任風險上升<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D7；外部新聞：CnEVPost\" aria-label=\"出處\">ⓘ</sup></li><li>2026-10｜乘聯會：10 月零售 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!F12；外部新聞：MarkLines 轉述乘聯會\">164.3 萬</span>台（−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!F12；外部新聞：MarkLines 轉述乘聯會\">27.1%</span>），新能源零售滲透率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!F12；外部新聞：MarkLines 轉述乘聯會\">67.5%</span>｜總量下滑、電動化續升</li><li>2026-12-05｜高工智能汽車：2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!I6；外部新聞：高工智能汽車、新浪汽車\">1</span>–9 月中國城市 NOA 滲透率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!I6；外部新聞：高工智能汽車、新浪汽車\">23.0%</span>，上半年標配口徑 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!I6；外部新聞：高工智能汽車、新浪汽車\">18.8%</span>（新浪汽車）｜標配推動滲透</li><li>2026-08-04｜中國公布 L3／L4 安全基線，2027-07-01 生效<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!F7；外部新聞：CnEVPost\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "需要觀察的事項": "<ul><li>輔助駕駛累計搭載數｜&gt;<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D18\">285 萬</span>（2026-03-31）｜半年更新</li><li>中國銷量年增率｜2027–2032 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D5:F5；模型說明 敏感度\">0%</span>（−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D5:F5；模型說明 敏感度\">3%</span>～+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D5:F5；模型說明 敏感度\">2%</span>），中國智能內容市場的第二大敏感變數｜乘聯會月報</li><li>城市 NOA 滲透率｜2030 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D30\">55%</span></li><li>純視覺 vs LiDAR｜城市 NOA 車 LiDAR 搭載比例基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!E22；Assumed\">65%</span>｜比亞迪車款配置</li><li>汽車分部毛利率能否維持兩成｜比亞迪個股模型的主要驅動之一<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明「命題」\" aria-label=\"出處\">ⓘ</sup>｜季報</li></ul>",
+    "需要觀察的事項": "<ul><li>輔助駕駛累計搭載數｜&gt;<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D18\">285 萬</span>（2026-03-31）｜半年更新</li><li>中國銷量年增率｜2027–2032 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D5:F5、敏感度!A9:H9\">0%</span>（−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D5:F5、敏感度!A9:H9\">3%</span>～+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D5:F5、敏感度!A9:H9\">2%</span>），對中國智能內容市場的影響排第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D5:F5、敏感度!A9:H9\">4</span>｜乘聯會月報</li><li>城市 NOA 滲透率｜2030 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D30\">55%</span></li><li>純視覺 vs LiDAR｜城市 NOA 車 LiDAR 搭載比例基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!E22；Assumed\">65%</span>｜比亞迪車款配置</li><li>汽車分部毛利率能否維持兩成｜比亞迪個股模型的主要驅動之一<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明「命題」\" aria-label=\"出處\">ⓘ</sup>｜季報</li></ul>",
     "來源": "<ol><li>本專案：智慧車單位經濟 v0.3（輸入、下游取數、追蹤指標）；產業地位 v0.5（產業地位資料、模型資料檔）</li><li><a href=\"https://autonews.gasgoo.com/articles/news/li-yunfei-reveals-byds-driver-assistance-installed-base-exceeds-285-million-units-2044742748492447745\" target=\"_blank\" rel=\"noopener\">Li Yunfei reveals BYD's driver assistance installed base exceeds 2.85 million units（Gasgoo）</a>（經本專案追蹤指標）</li><li><a href=\"https://cnevpost.com/2026/10/22/china-advances-2nd-batch-level-3-approvals/\" target=\"_blank\" rel=\"noopener\">China advances 2nd batch Level 3 approvals（CnEVPost）</a>（2026-10-22）</li><li><a href=\"https://cnevpost.com/2026/08/04/china-sets-safety-baseline-l3-l4-autonomous-driving\" target=\"_blank\" rel=\"noopener\">China sets safety baseline for L3/L4（CnEVPost）</a>（2026-08-04）</li><li><a href=\"https://auto.sina.cn/2026-08-26/detail-iniprytn5653084.d.html\" target=\"_blank\" rel=\"noopener\">新浪汽車 2026H1 城市 NOA</a>（2026-08-26）</li><li><a href=\"https://www.marklines.com/cn/report/cpca085_202611\" target=\"_blank\" rel=\"noopener\">乘聯會 2026-10（MarkLines）</a></li><li><a href=\"https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/\" target=\"_blank\" rel=\"noopener\">BYD NEV sales Nov 2026（CnEVPost）</a>（2026-12-01）</li><li><a href=\"https://finimize.com/content/byds-overseas-ev-push-hit-a-speed-bump-in-november\" target=\"_blank\" rel=\"noopener\">BYD's overseas EV push hit a speed bump in November（Finimize）</a>（2026-12-01）</li></ol>"
    },
    "notes": {
@@ -4337,7 +4563,7 @@
     ],
     "需要觀察的事項": [
      "本專案：智慧車單位經濟 v0.3 追蹤指標!D18",
-     "本專案：智慧車單位經濟 v0.3 輸入!D5:F5；模型說明 敏感度",
+     "本專案：智慧車單位經濟 v0.3 輸入!D5:F5、敏感度!A9:H9",
      "本專案：智慧車單位經濟 v0.3 下游取數!D30",
      "本專案：智慧車單位經濟 v0.3 輸入!E22；Assumed",
      "本專案：模型說明「命題」"
@@ -4361,7 +4587,7 @@
    "sections": {
     "公司在做什麼": "<ul><li>生產電動輔助轉向（EPS）、轉向柱與傳動軸，客戶是全球車廠<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>線控轉向（SBW，方向盤與車輪之間沒有機械連接，改用電訊號與馬達控制）：L3 以上自駕需要冗餘轉向執行機構，SBW 是必要元件<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）\" aria-label=\"出處\">ⓘ</sup>。</li><li>耐世特中國 SBW 份額約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!I35；Interested-party：36氪／車云\">35%</span>，是媒體彙整數字，沒有上險統計佐證。</li><li>控股股東為中國航空工業集團旗下企業<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>電動轉向（EPS）</td><td>轉向馬達與控制</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 Hist!D33、D3；Derived\">68.3%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 Hist!D33、D3；Derived\">3,129</span> 百萬美元，含 SBW）</td><td>FY2025</td></tr><tr><td>轉向柱與中間軸</td><td>機械轉向零件</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 Hist!D34、D3；Derived\">10.1%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 Hist!D34、D3；Derived\">464</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>傳動軸</td><td>驅動軸</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 Hist!D36、D3；Derived\">17.7%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 Hist!D36、D3；Derived\">810</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>線控轉向（SBW）</td><td>自駕冗餘轉向</td><td>公司未單獨揭露（含在 EPS）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 Hist!H33\" aria-label=\"出處\">ⓘ</sup></td><td>FY2025</td></tr></tbody></table></div><ul><li>其餘約 4% 為液壓轉向。本專案耐世特模型：營收 FY2025 實績 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 PL!E77、G77、G81、G82、J81；模型假設\">4,584</span> 百萬美元、情境 B FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 PL!E77、G77、G81、G82、J81；模型假設\">4,964</span> 百萬美元，其中 SBW 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 PL!E77、G77、G81、G82、J81；模型假設\">90</span> 百萬美元（占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 PL!E77、G77、G81、G82、J81；模型假設\">1.8%</span>）、FY2030 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：耐世特個股模型 v0.3 PL!E77、G77、G81、G82、J81；模型假設\">343</span> 百萬美元。SBW 定點車型數未取得<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D20\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>中國 SBW 市場：2026 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">12 億</span>元；2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">99 億</span>元（低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">27 億</span>、高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">377 億</span>）；2032 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">118 億</span>元。</li><li>驅動：SBW 滲透率 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">1.2%</span>（上半年上險 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">41,609</span> 輛）、2030 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">15%</span>；每套價值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">5,500 元</span> → 2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">3,609 元</span>。</li><li>中國智能內容市場最大的敏感變數是城市 NOA 的運算單價；線控轉向滲透率的影響較小<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 敏感度\" aria-label=\"出處\">ⓘ</sup>。</li><li>次產業格局：歐日 Tier <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）\">1</span> 寡占、中國國產替代。</li></ul>",
+    "市場定位與產業位置": "<ul><li>中國 SBW 市場：2026 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">12 億</span>元；2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">99 億</span>元（低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">27 億</span>、高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">377 億</span>）；2032 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived\">118 億</span>元。</li><li>驅動：SBW 滲透率 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">1.2%</span>（上半年上險 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">41,609</span> 輛）、2030 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">15%</span>；每套價值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">5,500 元</span> → 2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13\">3,609 元</span>。</li><li>中國智能內容市場最大的敏感變數是城市 NOA 的運算單價；線控轉向滲透率的影響較小<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 敏感度!A6:H6、A11:H11\" aria-label=\"出處\">ⓘ</sup>。</li><li>次產業格局：歐日 Tier <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）\">1</span> 寡占、中國國產替代。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長、董事長</td><td>未取得</td><td>—</td><td>未查</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Bosch</td><td>轉向與煞車</td><td>本專案未建立（線控份額未取得）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 限制與未取得\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Hyundai Mobis</td><td>線控轉向與煞車</td><td>本專案未建立（線控份額未取得）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>浙江世宝</td><td>中國 SBW</td><td>本專案未建立</td></tr><tr><td>JTEKT、ZF</td><td>轉向系統</td><td>本專案未建立</td></tr></tbody></table></div><ul><li>法規：GB <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：產業媒體\">1</span>7675-20<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：產業媒體\">25</span> 於 2026-07 取消轉向機械連接強制，SBW 在中國量產的法規障礙解除，但裝車率仍低。</li><li>國產 SBW 每套成本由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!I32；Interested-party：國投證券、新浪汽車\">2 萬</span>元以上降到約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!I32；Interested-party：國投證券、新浪汽車\">4,000</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!I32；Interested-party：國投證券、新浪汽車\">8,000 元</span>，降價會擴大滲透但壓縮單價。</li></ul>",
     "主要客戶": "<ul><li>未找到（查過：本專案檔案無客戶資料；未查年報客戶集中度）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未找到</td><td>—</td><td>—</td></tr></tbody></table></div>",
@@ -4391,7 +4617,7 @@
     "市場定位與產業位置": [
      "本專案：智慧車單位經濟 v0.3 下游取數!D44、C45:E45、D46；Derived",
      "本專案：智慧車單位經濟 v0.3 下游取數!D37、D40、D42、D43、追蹤指標!D13",
-     "本專案：模型說明 敏感度",
+     "本專案：智慧車單位經濟 v0.3 敏感度!A6:H6、A11:H11",
      "本專案：產業地位資料（次產業判斷）"
     ],
     "同業與競爭態勢": [
@@ -4796,7 +5022,7 @@
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過：上銀季報部門資訊〔經本專案模型擷取〕、網路搜尋股東會年報）。</li><li>公開提及的客戶：法說稱獲「美國人形機器人大廠」小型滑軌訂單，未具名<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 In!H46；Interested-party：中時新聞網 2026-11-11\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "前十大股東": "<ul><li>未找到（查過：網路搜尋「上銀 股東會年報 持股比例占前十名之股東」、Yahoo 股市公司資料頁〔只列董監持股比例〕）。</li></ul>",
     "近期重大事件": "<ul><li>2026-12-07｜11 月營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">29.0 億</span>（月增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">1.82%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">33.0%</span>），<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">1</span>–11 月累計 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">277.5 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司月營收公告；Win投資、nStock\">25.89%</span>）｜工業機器人與滾珠螺桿需求回升讀數</li><li>2026-11-11｜法說：公司稱 2027 年營運成長「可能維持雙位數」、機器人比重續升；獲美國人形大廠小型滑軌訂單，2027 年初出貨｜人形從題材轉為具體訂單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 In!H16、H46；Interested-party：中時新聞網\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-10｜第 3 季財報：3Q26 營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題、限制\">17.8%</span>，含美國子公司關稅退款與人民幣升值等一次性因素｜利潤率能否維持是估值核心</li><li>2026-12-07｜11 月營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 In!H13；外部新聞：科技新報\">2,902M</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 In!H13；外部新聞：科技新報\">33%</span>（累計 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 In!H13；外部新聞：科技新報\">277.50 億</span>元、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 In!H13；外部新聞：科技新報\">25.89%</span>）｜工業循環仍在上行</li><li>2026-08-19｜台灣機器人展專訪：行星滾柱絲杠「可進入量產階段」｜PRS 進度的公司說法<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 In!H44；Interested-party：中央社\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "需要觀察的事項": "<ul><li>分部利益率｜模型最大承重變數，基準維持 2026 年前三季水準；單季營業利益率跌回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 反解、上銀個股模型 v0.2 模型說明!A10\">10%</span> 以下為失效條件｜2027-03 年報、各季季報</li><li>工業循環｜FY2027 核心成長基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、上銀個股模型 v0.2 模型說明!A10\">15%</span>；月營收年增連兩月轉負或接單能見度縮回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、上銀個股模型 v0.2 模型說明!A10\">3</span> 個月內為失效條件｜公開資訊觀測站月營收</li><li>上銀 PRS 份額｜基準穩態 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">5%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">2</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">10%</span>）｜法說人形營收或訂單揭露</li><li>非中國整機的腿部線性關節是否改用滾珠螺桿或旋轉關節｜會直接取消 PRS 需求<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 模型說明!A10\" aria-label=\"出處\">ⓘ</sup>｜Tesla、Figure 拆解與供應鏈揭露</li></ul>",
+    "需要觀察的事項": "<ul><li>分部利益率｜營運假設裡影響最大：高低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 反解、上銀個股模型 v0.2 模型說明!A10、Sens!E29、E30、E50、E51\">2</span> 個百分點，目標價約 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 反解、上銀個股模型 v0.2 模型說明!A10、Sens!E29、E30、E50、E51\">12%</span>（全部變數裡最大的是線性傳動同業本益比）；基準維持 2026 年前三季水準；單季營業利益率跌回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 反解、上銀個股模型 v0.2 模型說明!A10、Sens!E29、E30、E50、E51\">10%</span> 以下為失效條件｜2027-03 年報、各季季報</li><li>工業循環｜FY2027 核心成長基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、上銀個股模型 v0.2 模型說明!A10\">15%</span>；月營收年增連兩月轉負或接單能見度縮回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、上銀個股模型 v0.2 模型說明!A10\">3</span> 個月內為失效條件｜公開資訊觀測站月營收</li><li>上銀 PRS 份額｜基準穩態 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">5%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">2</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">10%</span>）｜法說人形營收或訂單揭露</li><li>非中國整機的腿部線性關節是否改用滾珠螺桿或旋轉關節｜會直接取消 PRS 需求<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 模型說明!A10\" aria-label=\"出處\">ⓘ</sup>｜Tesla、Figure 拆解與供應鏈揭露</li></ul>",
     "來源": "<ol><li>本專案：模型說明；上銀個股模型 v0.2（模型說明、PL、In、Hist、Comps 頁）</li><li>本專案：共用零組件單位經濟 v0.3（份額、下游取數頁）</li><li>本專案：產業地位資料</li><li><a href=\"https://www.ctee.com.tw/news/20260527700706-430503\" target=\"_blank\" rel=\"noopener\">工商時報：上銀股東會</a>（2026-05-27）；<a href=\"https://www.ctee.com.tw/news/20260112701523-431203\" target=\"_blank\" rel=\"noopener\">工商時報：卓文恒董事長入榜 MVP 經理人</a>（2026-01-13）；<a href=\"https://www.ctee.com.tw/news/20250528700663-430503\" target=\"_blank\" rel=\"noopener\">工商時報：上銀 2025 股東會</a>（2025-05-28）</li><li><a href=\"https://tw.stock.yahoo.com/quote/2049.TW/profile\" target=\"_blank\" rel=\"noopener\">Yahoo 股市：上銀公司資料</a>（查閱 2026-11-17）</li><li><a href=\"https://winvest.tw/News/Detail/99571\" target=\"_blank\" rel=\"noopener\">上銀 11 月營收（Win投資）</a>（2026-12-07）</li><li><a href=\"https://www.nstock.tw/news/article_m?id=576235\" target=\"_blank\" rel=\"noopener\">上銀 11 月營收申報（nStock）</a>（2026-12-07）</li></ol>"
    },
    "notes": {
@@ -4851,7 +5077,7 @@
      "本專案：上銀個股模型 v0.2 In!H44；Interested-party：中央社"
     ],
     "需要觀察的事項": [
-     "本專案：模型說明 反解、上銀個股模型 v0.2 模型說明!A10",
+     "本專案：模型說明 反解、上銀個股模型 v0.2 模型說明!A10、Sens!E29、E30、E50、E51",
      "本專案：模型說明 主要假設、上銀個股模型 v0.2 模型說明!A10",
      "本專案：模型說明 主要假設",
      "本專案：上銀個股模型 v0.2 模型說明!A10"
@@ -5789,7 +6015,7 @@
    "sections": {
     "公司在做什麼": "<ul><li>線束與連接器：把電源與訊號線依客戶設計組裝成整束，用在車、工業設備、醫療、家電<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>資料中心（HPC）：機櫃、匯流排（Busbar）、液冷板、主動式電纜（AEC）、光通訊產品<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：經濟日報 2026-10-12\" aria-label=\"出處\">ⓘ</sup>。</li><li>半導體設備（SPE）與工廠自動化線材<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上；優分析 2025-11-07\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-09 下旬起併入 Interplex Datacom，擴大機構件與 Busbar 產品<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：經濟日報 2026-10-12\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>資料中心（HPC；模型分部「資訊與數據通訊」）</td><td>AI 伺服器電源、機櫃、高速線</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F47、F53\">50.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F47、F53\">531.8 億</span>元）</td><td>FY2026（模型估計）</td></tr><tr><td>車用</td><td>電動車線束、充電線</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F52\">8.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F52\">85.1 億</span>元）</td><td>FY2026（模型估計）</td></tr><tr><td>工業、半導體設備、工廠自動化</td><td>設備線材與連接器</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F50\">31.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F50\">329.7 億</span>元）</td><td>FY2026（模型估計）</td></tr><tr><td>電器</td><td>家電線等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F51\">11.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 PL!F51\">117.0 億</span>元）</td><td>FY2026（模型估計）</td></tr></tbody></table></div><ul><li>本專案已建貿聯個股模型：FY2025 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：貿聯個股模型 v0.2 Hist!D3；本專案：模型說明「命題」\">712.5 億</span>元，主要驅動是資料中心連接成長能走多久、併入 Interplex Datacom 後的獲利與負債，實體 AI（汽車與人形線束）不是承重項。零組件線不把結構件計入合計<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：共用零組件單位經濟 v0.3 說明!A14\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>線束供應商，在 Tesla 供應鏈內<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料；Interested-party：媒體\" aria-label=\"出處\">ⓘ</sup>。</li><li>次產業判斷「可替代」；人形 BOM 中線束與結構件約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）；本專案：人形機器人單位經濟 v0.5 計算!B35、B36、B37；Derived\">6.3%</span>。</li><li>人形單位經濟中「線束與其他電子」基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">800 美元</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">400</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">1,500</span>，假設），約占人形 BOM <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">60,798 美元</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">1.3%</span>；結構件另計 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">3,000 美元</span>。</li><li>線束單價在人形單位經濟敏感度排第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 敏感度!A34:H34\">29</span>，回本期擺幅約 0.8 年（基準約 18 年），影響很小。</li><li>實體 AI 營收曝險判斷為「低」<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料「實體 AI 營收曝險」\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>線束供應商，在 Tesla 供應鏈內<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料；Interested-party：媒體\" aria-label=\"出處\">ⓘ</sup>。</li><li>次產業判斷「可替代」；人形 BOM 中線束與結構件約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）；本專案：人形機器人單位經濟 v0.5 計算!B35、B36、B37；Derived\">6.3%</span>。</li><li>人形單位經濟中「線束與其他電子」基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">800 美元</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">400</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">1,500</span>，假設），約占人形 BOM <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">60,798 美元</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">1.3%</span>；結構件另計 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 計算!B35:D36、B37；Derived\">3,000 美元</span>。</li><li>線束單價在人形單位經濟敏感度排第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 敏感度!A34:H34\">29</span>，回本期擺幅約 0.72 年（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 敏感度!A34:H34\">17.91</span>～18.63 年），影響很小。</li><li>實體 AI 營收曝險判斷為「低」<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料「實體 AI 營收曝險」\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長</td><td>Felix Teng</td><td>1996</td><td>共同創辦人<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 管理層頁\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、董事長</td><td>未取得姓名（梁姓家族信託為大股東）</td><td>—</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。近年以併購擴大產品線（例如 Interplex Datacom）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：經濟日報 2026-10-12\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>本專案 HAR 次產業只覆蓋 1 家</td><td>—</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>本專案未建立線束同業比較；線束次產業判斷為可替代，議價力有限<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料（次產業判斷）；判斷\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過：經濟日報 2026-10-12、優分析 2025-11-07、科技新報 2026-11-05）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>美國大型雲端業者（未具名）</td><td>新一代 ASIC 平台電源產品量產</td><td>法人報導<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：經濟日報，2026-10-12\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Neocloud 業者（未具名）</td><td>GPU、ASIC 電源平台</td><td>法人報導<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Tesla</td><td>車用線束（媒體）</td><td>產業地位依據<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料；Interested-party：媒體\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
@@ -6784,7 +7010,7 @@
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過：EDINET DB 主要販売先頁，該站尚未擷取 Nabtesco 此欄）。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB，查閱 2026-11-17\" aria-label=\"出處\">ⓘ</sup></li><li>公開具名客戶：本次未找到可引用來源。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>日本マスタートラスト信託銀行</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：the-shashi（有報），資料日 2025-12-31\">16.88%</span></td></tr><tr><td>2</td><td>日本カストディ銀行</td><td>9.53%</td></tr><tr><td>3</td><td>東海旅客鉄道（JR 東海）</td><td>4.40%</td></tr><tr><td>4</td><td>ファナック</td><td>3.20%</td></tr><tr><td>5</td><td>BBH (LUX) FOR FIDELITY FUNDS-GLOBAL TECHNOLOGY POOL</td><td>3.02%</td></tr><tr><td>6</td><td>BNYM AS AGT/CLTS NON TREATY JASDEC</td><td>2.98%</td></tr><tr><td>7</td><td>BNYM AS AGT/CLTS 10 PERCENT</td><td>2.39%</td></tr><tr><td>8</td><td>BNYMSANV AS AGENT/CLIENTS LUX UCITS NON TREATY 1</td><td>2.19%</td></tr><tr><td>9</td><td>GOLDMAN SACHS INTERNATIONAL</td><td>1.74%</td></tr><tr><td>10</td><td>STATE STREET BANK AND TRUST COMPANY 505103</td><td>1.42%</td></tr></tbody></table></div><ul><li>口徑：有價證券報告書「大株主の状況」，2025-12-31；前兩名為信託銀行名義，實質持有人未揭露。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-16｜第 3 季決算後盤中股價 3,651 日圓、跌約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 估值\">12%</span>｜市場對循環高點的疑慮</li><li>2026-11-13｜第 3 季決算，維持 FY2026 指引；精密減速機受注 26Q3 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 一句話、可證偽指標\">18%</span>、9M 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 一句話、可證偽指標\">24%</span>｜訂單仍成長但增速放緩</li><li>2026-09-30｜向關東財務局提出 2021–2025 年度有報等訂正，原因是持分法投資 TMT マシナリー 的損益處理｜營收與營業利益不受影響，但歷史淨利需重看<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：業界ダイジェスト；本專案：模型說明 限制\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-31｜上修 FY2026 指引｜工業機器人循環回升（JARA 受注 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 營收分部、一句話\">46.6%</span>）</li></ul>",
-    "需要觀察的事項": "<ul><li>全球工業機器人需求｜模型最大承重變數：情境 B FY2027 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">7.2%</span>｜JARA 季度受注、IFR 年報</li><li>RV 份額＋價格｜基準每年 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 承重驅動\">1%</span>；中國 RV 廠營收是對照｜雙環傳動、中大力德季報</li><li>CMP 邊際利益率｜基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、失效條件\">29%</span>；單季營業利益率跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、失效條件\">8%</span> 為失效條件｜2027-02 全年決算</li><li>精密減速機受注｜連兩季年減為失效條件<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 失效條件\" aria-label=\"出處\">ⓘ</sup>｜每季決算</li><li>RV mini／實體 AI 新品｜情境 A FY2032 營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">10B</span>、B ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">3B</span>｜新品發表與採用案例</li></ul>",
+    "需要觀察的事項": "<ul><li>全球工業機器人需求｜情境 B FY2027 年增 7.2%；取 3%～12% 時目標價只變動約 −0.9%～+1.0%。營運假設裡影響最大的是運輸設備營業利益率（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、Nabtesco個股模型 v0.2 Sens!E9、E10、E32、E33\">15%</span>～<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、Nabtesco個股模型 v0.2 Sens!E9、E10、E32、E33\">19%</span> 時約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、Nabtesco個股模型 v0.2 Sens!E9、E10、E32、E33\">6.6%</span>～+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、Nabtesco個股模型 v0.2 Sens!E9、E10、E32、E33\">5.3%</span>）｜JARA 季度受注、IFR 年報</li><li>RV 份額＋價格｜基準每年 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 承重驅動\">1%</span>；中國 RV 廠營收是對照｜雙環傳動、中大力德季報</li><li>CMP 邊際利益率｜基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、失效條件\">29%</span>；單季營業利益率跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、失效條件\">8%</span> 為失效條件｜2027-02 全年決算</li><li>精密減速機受注｜連兩季年減為失效條件<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 失效條件\" aria-label=\"出處\">ⓘ</sup>｜每季決算</li><li>RV mini／實體 AI 新品｜情境 A FY2032 營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">10B</span>、B ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">3B</span>｜新品發表與採用案例</li></ul>",
     "來源": "<ol><li>本專案：模型說明；Nabtesco個股模型 v0.2（PL、In 頁）</li><li>本專案：共用零組件單位經濟 v0.3（份額、下游取數頁）；工業機器人單位經濟 v0.1（輸入頁）</li><li>本專案：產業地位資料</li><li><a href=\"https://the-shashi.com/tse/6268/shareholders/\" target=\"_blank\" rel=\"noopener\">the-shashi：ナブテスコ 大株主</a>、<a href=\"https://the-shashi.com/tse/6268/executives/\" target=\"_blank\" rel=\"noopener\">役員</a>（查閱 2026-11-17）</li><li><a href=\"https://edinetdb.jp/company/E01726/main-customers\" target=\"_blank\" rel=\"noopener\">EDINET DB：ナブテスコ 主要販売先</a>（查閱 2026-11-17）</li><li><a href=\"https://www.gyokaidigest.com/companies/nabtesco/report/2026-Q3\" target=\"_blank\" rel=\"noopener\">業界ダイジェスト：Nabtesco 2026 Q3</a>（2026-10-23）</li></ol>"
    },
    "notes": {
@@ -6839,10 +7065,11 @@
      "本專案：模型說明 營收分部、一句話"
     ],
     "需要觀察的事項": [
-     "本專案：模型說明 主要假設",
+     "本專案：模型說明 主要假設、Nabtesco個股模型 v0.2 Sens!E9、E10、E32、E33",
      "本專案：模型說明 承重驅動",
      "本專案：模型說明 主要假設、失效條件",
-     "本專案：模型說明 失效條件"
+     "本專案：模型說明 失效條件",
+     "本專案：模型說明 主要假設"
     ]
    },
    "missing": []
@@ -6943,7 +7170,7 @@
     "主要客戶": "<ul><li>有價證券報告書揭露 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB 主要販売先，查閱 2026-11-17\">10%</span> 以上客戶：日産自動車，¥<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB 主要販売先，查閱 2026-11-17\">57.3 億</span>、約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB 主要販売先，查閱 2026-11-17\">10.3%</span>（2025 年 3 月期；比例為 EDINET DB 以營收換算）。2026 年 3 月期未擷取。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>日産自動車</td><td>日本分部銷售對象</td><td>有報「主要な顧客」<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB，2025 年 3 月期\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>KODEN ホールディングス</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：the-shashi（有報），資料日 2026-03-31\">35.37%</span></td></tr><tr><td>2</td><td>日本カストディ銀行</td><td>6.08%</td></tr><tr><td>3</td><td>Norimitsu Ito（個人；來源只列英文拼音）</td><td>3.21%</td></tr><tr><td>4</td><td>JPモルガン証券</td><td>2.40%</td></tr><tr><td>5</td><td>SMBC 信託銀行（管理信託 A030）</td><td>2.29%</td></tr><tr><td>6</td><td>BNY GCM CLIENT ACCOUNT JPRD AC ISG (FE-AC)</td><td>2.19%</td></tr><tr><td>7</td><td>日本マスタートラスト信託銀行</td><td>2.10%</td></tr><tr><td>8</td><td>HSBC HONG KONG TREASURY SERVICES A/C ASIAN EQUITIES DERIVATIVES</td><td>1.62%</td></tr><tr><td>9</td><td>ノルウェー政府</td><td>1.30%</td></tr><tr><td>10</td><td>BNYM AS AGT/CLTS NON TREATY JASDEC</td><td>1.23%</td></tr></tbody></table></div><ul><li>口徑：有價證券報告書「大株主の状況」，2026-03-31；the-shashi 轉載，EDINET DB 同表持股比例一致但個人名稱匿名。另有大量保有報告：トライヴィスタ・キャピタル <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB，2026-10-22\">5.29%</span>（2026-10-22）。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-11｜第 2 季決算並上修 FY2026 指引（營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：工業機器人單位經濟 v0.1 輸入!I56、追蹤指標!H23\">74.5B</span> → ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：工業機器人單位經濟 v0.1 輸入!I56、追蹤指標!H23\">78.0B</span>）；上半年營收 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：工業機器人單位經濟 v0.1 輸入!I56、追蹤指標!H23\">36.124B</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：工業機器人單位經濟 v0.1 輸入!I56、追蹤指標!H23\">29.8%</span>｜指引上修顯示工業循環仍在上行</li><li>2026-11-11｜媒體轉述第 2 季受注約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2；Interested-party：Investing.com\">263</span> 億日圓，含少量「AI ロボット」用途｜人形訂單首次可見</li><li>2026-10-22｜トライヴィスタ・キャピタル提出大量保有報告，持股 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB\">5.29%</span>｜新的大股東出現</li><li>2026-08-07｜第 1 季決算並修正上半年與全年指引；受注 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：工業機器人單位經濟 v0.1 追蹤指標!H22；模型說明 命題 2；外部新聞：MarketScreener\">241</span> 億日圓、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：工業機器人單位經濟 v0.1 追蹤指標!H22；模型說明 命題 2；外部新聞：MarketScreener\">55.7%</span>｜訂單 ÷ 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：工業機器人單位經濟 v0.1 追蹤指標!H22；模型說明 命題 2；外部新聞：MarketScreener\">1.45</span>，循環轉強</li></ul>",
-    "需要觀察的事項": "<ul><li>全球人形出貨｜模型最大承重變數：情境 B 的 CY2032 出貨基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">102.4 萬</span>台（情境 A <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">197.2 萬</span>、C <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">38.1 萬</span>）｜IDC、TrendForce 季出貨；Tesla Optimus 量產節奏</li><li>HDS 在人形諧波用量的份額｜基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">4%</span>（A <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">10%</span>／C <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">1.5%</span>）｜「AI ロボット」用途受注、Tesla／Figure 供應鏈揭露</li><li>受注 ÷ 營收｜FY2026Q1 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2\">1.45</span>、Q2 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2\">1.35</span>；連兩季 &lt; <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2\">1.0</span> 為失效條件｜2027-02 第 3 季決算</li><li>中國份額漂移｜情境 B 每年 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 3\">2%</span>｜中國分部營收、綠的諧波季營收</li><li>增量營業利益率｜基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">35%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">25</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">45%</span>）｜各季營業利益增量 ÷ 營收增量</li></ul>",
+    "需要觀察的事項": "<ul><li>全球人形出貨｜情境 B 的 CY2032 出貨基準 102.4 萬台（情境 A 197.2 萬、C 38.1 萬）；情境 B 換成 A 或 C 的出貨，目標價約 +7.9% 或 −5.5%。單一營運假設影響最大的是增量營業利益率（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、哈默納科個股模型 v0.2 Sens!F20、F21、F43、F44\">25%</span>～<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、哈默納科個股模型 v0.2 Sens!F20、F21、F43、F44\">45%</span> 時約 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設、哈默納科個股模型 v0.2 Sens!F20、F21、F43、F44\">17%</span>）｜IDC、TrendForce 季出貨；Tesla Optimus 量產節奏</li><li>HDS 在人形諧波用量的份額｜基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">4%</span>（A <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">10%</span>／C <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">1.5%</span>）｜「AI ロボット」用途受注、Tesla／Figure 供應鏈揭露</li><li>受注 ÷ 營收｜FY2026Q1 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2\">1.45</span>、Q2 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2\">1.35</span>；連兩季 &lt; <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 2\">1.0</span> 為失效條件｜2027-02 第 3 季決算</li><li>中國份額漂移｜情境 B 每年 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 命題 3\">2%</span>｜中國分部營收、綠的諧波季營收</li><li>增量營業利益率｜基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">35%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">25</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 主要假設\">45%</span>）｜各季營業利益增量 ÷ 營收增量</li></ul>",
     "來源": "<ol><li>本專案：模型說明；哈默納科個股模型 v0.2（In、Hist、Comp、Recon、Risk 頁）</li><li>本專案：共用零組件單位經濟 v0.3（份額、下游取數頁）；工業機器人單位經濟 v0.1（輸入、追蹤指標頁）</li><li>本專案：產業地位資料、模型資料檔</li><li><a href=\"https://the-shashi.com/tse/6324/shareholders/\" target=\"_blank\" rel=\"noopener\">the-shashi：ハーモニック・ドライブ 大株主</a>、<a href=\"https://the-shashi.com/tse/6324/executives/\" target=\"_blank\" rel=\"noopener\">役員</a>（查閱 2026-11-17）</li><li><a href=\"https://edinetdb.jp/company/E01712\" target=\"_blank\" rel=\"noopener\">EDINET DB：ハーモニック・ドライブ・システムズ</a>、<a href=\"https://edinetdb.jp/company/E01712/main-customers\" target=\"_blank\" rel=\"noopener\">主要販売先</a>（查閱 2026-11-17）</li><li><a href=\"https://www.marketscreener.com/quote/stock/HARMONIC-DRIVE-SYSTEMS-IN-13655246/news-key-events/\" target=\"_blank\" rel=\"noopener\">MarketScreener：Harmonic Drive Systems key events</a>（查閱 2026-11-17）</li></ol>"
    },
    "notes": {
@@ -7006,6 +7233,7 @@
      "本專案：工業機器人單位經濟 v0.1 追蹤指標!H22；模型說明 命題 2；外部新聞：MarketScreener"
     ],
     "需要觀察的事項": [
+     "本專案：模型說明 主要假設、哈默納科個股模型 v0.2 Sens!F20、F21、F43、F44",
      "本專案：模型說明 主要假設",
      "本專案：模型說明 命題 2",
      "本專案：模型說明 命題 3"
@@ -7960,7 +8188,7 @@
     "主要客戶": "<ul><li>有價證券報告書揭露的單一大客戶（銷售≥<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB 主要販売先，FY2023–FY2024\">10%</span>）：SHANGHAI-FANUC Robotics（中國合資，持分法對象）FY2024 銷售額約占連結營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB 主要販売先，FY2023–FY2024\">11.0%</span>、FY2023 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB 主要販売先，FY2023–FY2024\">13.1%</span>（構成比為 EDINET DB 以金額÷連結營收算出）</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>SHANGHAI-FANUC Robotics Co., Ltd.</td><td>中國合資（持分法）與銷售通路</td><td>有報「主要な販売先」<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：EDINET DB，FY2024\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>日本マスタートラスト信託銀行（信託口）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：the-shashi.com 大株主，2026-03-31\">23.41%</span></td></tr><tr><td>2</td><td>日本カストディ銀行（信託口）</td><td>10.32%</td></tr><tr><td>3</td><td>Citibank N.A.-NY as Depositary Bank for Depositary Shareholders</td><td>2.97%</td></tr><tr><td>4</td><td>State Street Bank and Trust Company</td><td>2.25%</td></tr><tr><td>5</td><td>JPMorgan Chase Bank</td><td>2.05%</td></tr><tr><td>6</td><td>JPMorgan Chase Bank（另一帳戶）</td><td>1.69%</td></tr><tr><td>7</td><td>BNYM as AGT Clients Non Treaty JASDEC</td><td>1.54%</td></tr><tr><td>8</td><td>BNYM as AGT Clients 10 Percent</td><td>1.39%</td></tr><tr><td>9</td><td>The Bank of New York Mellon</td><td>1.31%</td></tr><tr><td>10</td><td>HSBC Hong Kong-Treasury Services A/C Asian Equities Derivatives</td><td>1.26%</td></tr></tbody></table></div><ul><li>口徑：有價證券報告書「大株主の状況」（名義股東，多為信託與保管帳戶）；資料日期 2026-03-31。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-05｜公告自社株買い執行狀況｜新一輪買回進行中<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Fanuc 公告\" aria-label=\"出處\">ⓘ</sup></li><li>2026-10-23｜上半年決算、上修全年指引、宣布上限 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要結果」；外部新聞：ビジネス+IT\">500</span> 億日圓買回｜FY2026 指引營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要結果」；外部新聞：ビジネス+IT\">1,013.7</span>、營業利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要結果」；外部新聞：ビジネス+IT\">240.7</span> 十億日圓；訂單÷營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要結果」；外部新聞：ビジネス+IT\">1.24</span></li><li>2026-07-31｜第一季決算並上修全年指引｜單季訂單 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：發那科個股模型 v0.2 Q!H17；外部新聞：科技新報\">281.9</span> 十億日圓創新高，主因 AI 相關設備投資帶動 CNC；隔交易日股價大跌</li><li>2026-07-16｜與安川、川崎重工採用富士通平台（大量使用 NVIDIA 技術）推進物理 AI｜日系三大機器人廠共通基盤<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：@IT\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "需要觀察的事項": "<ul><li>FA 訂單路徑｜最承重變數：AI、資料中心、中國的一次性拉貨或新循環；情境 B 假設 FY2027、FY2028 各 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「未決假設」\">10%</span>｜每季決算（下次 2027-01 下旬）</li><li>Robot 訂單相對 JARA｜Robot 訂單轉負即為失效條件<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要失效條件」\" aria-label=\"出處\">ⓘ</sup>｜JARA 季報、Fanuc 季報</li><li>下半營收對指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要失效條件」\">540</span> 十億日圓（零件短缺風險）與營業利益率是否跌回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要失效條件」\">20%</span> 以下｜2027-04 決算</li><li>中國價格戰與中國合資持分法利益（FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：發那科個股模型 v0.2 Hist!D19\">30.5</span> 十億日圓）｜中國地區訂單（季）</li></ul>",
+    "需要觀察的事項": "<ul><li>訂單路徑｜營運假設裡影響最大：三個部門 FY2027–FY2029 訂單年增各高低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「未決假設」、發那科個股模型 v0.2 Sens!F32、F33\">5</span> 個百分點，目標價約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「未決假設」、發那科個股模型 v0.2 Sens!F32、F33\">7.7%</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「未決假設」、發那科個股模型 v0.2 Sens!F32、F33\">7.2%</span>；變數是 AI、資料中心、中國的一次性拉貨或新循環；情境 B 假設 FY2027、FY2028 各 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「未決假設」、發那科個股模型 v0.2 Sens!F32、F33\">10%</span>｜每季決算（下次 2027-01 下旬）</li><li>Robot 訂單相對 JARA｜Robot 訂單轉負即為失效條件<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要失效條件」\" aria-label=\"出處\">ⓘ</sup>｜JARA 季報、Fanuc 季報</li><li>下半營收對指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要失效條件」\">540</span> 十億日圓（零件短缺風險）與營業利益率是否跌回 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：模型說明 「主要失效條件」\">20%</span> 以下｜2027-04 決算</li><li>中國價格戰與中國合資持分法利益（FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：發那科個股模型 v0.2 Hist!D19\">30.5</span> 十億日圓）｜中國地區訂單（季）</li></ul>",
     "來源": "<ol><li><a href=\"https://www.fanuc.co.jp/en/ir/announce/pdf/2026/reference202609_e.pdf\" target=\"_blank\" rel=\"noopener\">Fanuc 2027年3月期 上半期決算補足資料</a>（2026-10）</li><li><a href=\"https://www.fanuc.co.jp/en/ir/announce_other/\" target=\"_blank\" rel=\"noopener\">Fanuc 其他公告（自社株買い）</a>（2026-11-05 查）</li><li><a href=\"https://www.sbbit.jp/article/st/187727\" target=\"_blank\" rel=\"noopener\">ビジネス+IT：ファナック上期決算</a>（2026-10-23）</li><li><a href=\"https://cdnfinance.technews.tw/2026/08/03/fanuc-raises-full-year-forecast\" target=\"_blank\" rel=\"noopener\">科技新報：Fanuc 上修財測</a>（2026-08-03）</li><li><a href=\"https://atmarkit.itmedia.co.jp/ait/articles/2607/21/news071.html\" target=\"_blank\" rel=\"noopener\">@IT：フィジカルAIで3大産業ロボットメーカーが集結</a>（2026-07-21）</li><li><a href=\"https://the-shashi.com/tse/6954/shareholders/\" target=\"_blank\" rel=\"noopener\">the-shashi.com 6954 大株主</a>、<a href=\"https://the-shashi.com/tse/6954/executives/\" target=\"_blank\" rel=\"noopener\">役員</a>（2026-11 查）</li><li><a href=\"https://edinetdb.jp/company/E01946/main-customers\" target=\"_blank\" rel=\"noopener\">EDINET DB ファナック 主要販売先</a>（2026-11 查）</li><li>本專案：模型資料（v0.2）、模型資料（v0.1）、產業地位資料</li></ol>"
    },
    "notes": {
@@ -8015,7 +8243,7 @@
      "外部新聞：@IT"
     ],
     "需要觀察的事項": [
-     "本專案：模型說明 「未決假設」",
+     "本專案：模型說明 「未決假設」、發那科個股模型 v0.2 Sens!F32、F33",
      "本專案：模型說明 「主要失效條件」",
      "本專案：發那科個股模型 v0.2 Hist!D19"
     ]
@@ -8122,7 +8350,7 @@
     "主要客戶": "<ul><li>未找到（查過：本專案檔案無客戶資料；年報、中報客戶集中度未查）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未找到</td><td>—</td><td>—</td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>—</td><td>未找到完整名單</td><td>—</td></tr></tbody></table></div><ul><li>口徑：Yahoo Finance 列內部人持股 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 9660.HK Holders，擷取 2026-11-17\">19.25%</span>、機構持股 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 9660.HK Holders，擷取 2026-11-17\">29.46%</span>（機構 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 9660.HK Holders，擷取 2026-11-17\">206</span> 家）；所列前十為共同基金（最大為 Vanguard 全球股票指數基金 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Yahoo Finance 9660.HK Holders，擷取 2026-11-17\">0.98%</span>，2026-07-31），不是公司層級前十大股東。</li></ul>",
     "近期重大事件": "<ul><li>2026-10-22｜中國第二批 L3 試點推進（首批長安、北汽，2025-12）｜L3 需要冗餘運算，提高每車晶片內容<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D7；外部新聞：CnEVPost\" aria-label=\"出處\">ⓘ</sup></li><li>2026-10｜乘聯會：<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D12、輸入!J5；外部新聞：MarkLines 轉述乘聯會\">1</span>–10 月乘用車零售 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D12、輸入!J5；外部新聞：MarkLines 轉述乘聯會\">1,497.8 萬</span>台、年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D12、輸入!J5；外部新聞：MarkLines 轉述乘聯會\">22.3%</span>（購置稅與補貼退坡）｜新車量下滑壓縮出貨分母</li><li>2026-08-04｜中國公布 L3／L4 安全基線，2027-07-01 生效<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!F7；外部新聞：CnEVPost\" aria-label=\"出處\">ⓘ</sup></li><li>2026 下半年（中報；公布日未查）｜2026 上半年授權收入 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D16；外部新聞：Gasgoo\">11.29 億</span>元、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D16；外部新聞：Gasgoo\">66%</span>｜高毛利授權模式能否隨晶片出貨放大</li></ul>",
-    "需要觀察的事項": "<ul><li>中國城市 NOA 滲透率｜2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!C30:E30；模型說明 敏感度\">55%</span>（低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!C30:E30；模型說明 敏感度\">40%</span>、高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!C30:E30；模型說明 敏感度\">62%</span>）是中國智能內容市場第三大敏感變數｜高工、新浪半年資料</li><li>城市 NOA 每車內容下降速度｜電子內容年降價率基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D31:F31；Assumed\">8%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D31:F31；Assumed\">5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D31:F31；Assumed\">12%</span>）｜方案報價</li><li>運算內容待接 AI供應鏈｜本專案暫放區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D25:F25、敏感度!A6:H6\">250</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D25:F25、敏感度!A6:H6\">350</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D25:F25、敏感度!A6:H6\">700 美元</span>，是中國智能內容市場影響最大的變數｜AI供應鏈 對帳</li><li>城區 NOA 晶片份額變化｜2026H1 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D11\">22.82%</span>｜2026 全年資料（約 2027-02）</li></ul>",
+    "需要觀察的事項": "<ul><li>中國城市 NOA 滲透率｜2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!C30:E30、敏感度!A7:H7\">55%</span>（低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!C30:E30、敏感度!A7:H7\">40%</span>、高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!C30:E30、敏感度!A7:H7\">62%</span>）是中國智能內容市場第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 下游取數!C30:E30、敏感度!A7:H7\">2</span> 大敏感變數，僅次於城市 NOA 的運算單價｜高工、新浪半年資料</li><li>城市 NOA 每車內容下降速度｜電子內容年降價率基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D31:F31；Assumed\">8%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D31:F31；Assumed\">5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D31:F31；Assumed\">12%</span>）｜方案報價</li><li>運算內容待接 AI供應鏈｜本專案暫放區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D25:F25、敏感度!A6:H6\">250</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D25:F25、敏感度!A6:H6\">350</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 輸入!D25:F25、敏感度!A6:H6\">700 美元</span>，是中國智能內容市場影響最大的變數｜AI供應鏈 對帳</li><li>城區 NOA 晶片份額變化｜2026H1 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：智慧車單位經濟 v0.3 追蹤指標!D11\">22.82%</span>｜2026 全年資料（約 2027-02）</li></ul>",
     "來源": "<ol><li>本專案：模型說明、智慧車單位經濟 v0.3（輸入、下游取數、追蹤指標）；模型資料（個股模型）；產業地位 v0.5（產業地位資料、模型資料檔）</li><li><a href=\"https://autonews.gasgoo.com/articles/ICV/horizon-robotics-2026-interim-report-gross-margin-maintains-high-of-66-2095039844043800577\" target=\"_blank\" rel=\"noopener\">Horizon Robotics 2026 interim report: gross margin maintains high of 66%（Gasgoo）</a>（經本專案追蹤指標）</li><li><a href=\"https://c.m.163.com/news/a/L33K11L005279745.html\" target=\"_blank\" rel=\"noopener\">高工智能汽車研究院 2026H1（網易轉述）</a>（經本專案追蹤指標）</li><li><a href=\"https://cnevpost.com/2026/10/22/china-advances-2nd-batch-level-3-approvals/\" target=\"_blank\" rel=\"noopener\">China advances 2nd batch Level 3 approvals（CnEVPost）</a>（2026-10-22）</li><li><a href=\"https://cnevpost.com/2026/08/04/china-sets-safety-baseline-l3-l4-autonomous-driving\" target=\"_blank\" rel=\"noopener\">China sets safety baseline for L3/L4（CnEVPost）</a>（2026-08-04）</li><li><a href=\"https://www.marklines.com/cn/report/cpca085_202611\" target=\"_blank\" rel=\"noopener\">乘聯會 2026-10（MarkLines）</a></li><li><a href=\"https://finance.yahoo.com/quote/9660.HK/holders\" target=\"_blank\" rel=\"noopener\">9660.HK Holders（Yahoo Finance）</a>（擷取 2026-11-17）</li></ol>"
    },
    "notes": {
@@ -8168,7 +8396,7 @@
      "本專案：智慧車單位經濟 v0.3 追蹤指標!D16；外部新聞：Gasgoo"
     ],
     "需要觀察的事項": [
-     "本專案：智慧車單位經濟 v0.3 下游取數!C30:E30；模型說明 敏感度",
+     "本專案：智慧車單位經濟 v0.3 下游取數!C30:E30、敏感度!A7:H7",
      "本專案：智慧車單位經濟 v0.3 輸入!D31:F31；Assumed",
      "本專案：智慧車單位經濟 v0.3 輸入!D25:F25、敏感度!A6:H6",
      "本專案：智慧車單位經濟 v0.3 追蹤指標!D11"
@@ -8269,7 +8497,7 @@
     "主要客戶": "<ul><li>財報揭露的客戶集中度：2026 上半年單一客戶貢獻 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：港交所 2026 中期業績公告，2026-08-28\">3.085 億</span>、約占總營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：港交所 2026 中期業績公告，2026-08-28\">24%</span>；2025 年同期無單一客戶超過 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：港交所 2026 中期業績公告，2026-08-28\">10%</span>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未具名大客戶</td><td>2026H1 約占營收 24%</td><td>中期公告<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：港交所，2026-08-28\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>四川樂山市專案</td><td>商用服務人形機器人產業專案中標</td><td>媒體報導<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：界面新聞，2026\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>韓國 Galaxy 樂園</td><td>U1 仿生人形落地</td><td>媒體報導<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：界面新聞，2026\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>周劍</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：港交所 2026 中期業績公告，2026-06-30\">23.5%</span></td></tr></tbody></table></div><ul><li>口徑：港股權益披露；只找到最大股東，其餘主要股東未找到（查過：港交所中期公告、理杏仁〔無法讀取〕、搜尋引擎）。</li></ul>",
     "近期重大事件": "<ul><li>2026｜中標四川樂山商用服務人形機器人產業專案<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：界面新聞\" aria-label=\"出處\">ⓘ</sup>｜政府與產業專案是主要訂單來源。</li><li>2026-08-28｜中期業績：營收倍增，全尺寸人形交付 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：蓋世汽車\">921</span> 台，虧損收窄｜全尺寸人形首次成為主要營收來源。</li><li>2026-08-28｜揭露 2026 上半年單一客戶占營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：港交所公告\">24%</span>｜客戶集中度上升。</li></ul>",
-    "需要觀察的事項": "<ul><li>全尺寸人形台數與毛利率｜本專案以 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">44.7%</span> 作整機毛利率區間高值；毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">15%</span> 與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">45%</span> 時 2026 年回本期約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">14</span> 至 50 年｜2026 年報（2027-03）。</li><li>工廠部署的生產力與停機率｜回本期最大承重變數；相對人工生產力 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11\">0.5</span> 時 2026 年回本期 4.8 年，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11\">0.15</span> 時不回本（基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11\">0.3</span> 約 18 年）｜客戶揭露。</li><li>年產能 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K33\">5,000</span> 台目標是否達成｜決定固定成本分攤｜2026 年報。</li><li>客戶集中度｜單一客戶占比升高，訂單續約與付款是風險｜下一次中報。</li><li>全球出貨情境｜2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C34:E34\">4</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C34:E34\">7.5 萬</span>台區間｜機構季度出貨。</li></ul>",
+    "需要觀察的事項": "<ul><li>全尺寸人形台數與毛利率｜本專案以 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">44.7%</span> 作整機毛利率區間高值；毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">15%</span> 與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">45%</span> 時 2026 年回本期約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12\">14</span> 至 50 年｜2026 年報（2027-03）。</li><li>工廠部署的生產力與停機率｜相對人工生產力是回本期最大承重變數，停機率的影響較小；生產力 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11\">0.5</span> 時 2026 年回本期 4.8 年，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11\">0.15</span> 時不回本（基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11\">0.3</span> 約 18 年）｜客戶揭露。</li><li>年產能 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K33\">5,000</span> 台目標是否達成｜決定固定成本分攤｜2026 年報。</li><li>客戶集中度｜單一客戶占比升高，訂單續約與付款是風險｜下一次中報。</li><li>全球出貨情境｜2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C34:E34\">4</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C34:E34\">7.5 萬</span>台區間｜機構季度出貨。</li></ul>",
     "來源": "<ol><li>本專案：人形機器人單位經濟 v0.5（輸入、計算、敏感度、下游取數、追蹤指標頁）</li><li>本專案：模型資料（個股模型）、產業地位資料、模型資料檔</li><li><a href=\"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf\" target=\"_blank\" rel=\"noopener\">港交所：優必選 2026 中期業績公告</a>（2026-08-28）</li><li><a href=\"https://autonews.gasgoo.com/articles/market-industry/ubtech-reports-127-billion-yuan-in-first-half-revenue-sells-921-full-size-humanoid-robots-2094660109459607553\" target=\"_blank\" rel=\"noopener\">蓋世汽車：UBTech H1 營收與 921 台全尺寸人形</a>（2026-08）</li><li><a href=\"https://m.jiemian.com/article/15073101.html\" target=\"_blank\" rel=\"noopener\">界面新聞：優必選中標樂山專案</a>（2026）</li></ol>"
    },
    "notes": {
@@ -8321,7 +8549,7 @@
     ],
     "需要觀察的事項": [
      "本專案：人形機器人單位經濟 v0.5 輸入!K35、敏感度!A12:F12",
-     "本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11",
+     "本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11",
      "本專案：人形機器人單位經濟 v0.5 輸入!K33",
      "本專案：人形機器人單位經濟 v0.5 下游取數!C34:E34"
     ]
@@ -8656,7 +8884,7 @@
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過：komo.ai 公司檔案、BMW 新聞稿報導；公司未上市）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>BMW</td><td>Spartanburg 廠先試點 Figure 02，2026 年改用 Figure 03 做物流排序</td><td>BMW 公告<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Repairer Driven News，2026-07-13\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>UPS</td><td>2025 年起洽談物流應用，未確認部署</td><td>媒體報導<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：komo.ai，2026\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>—</td><td>未找到持股比例</td><td>—</td></tr></tbody></table></div><ul><li>已知主要投資人（未揭露比例）：Parkway Venture Capital、NVIDIA、Brookfield、Macquarie Capital、Salesforce、Qualcomm Ventures、Microsoft、Bezos Expeditions、Amazon、OpenAI Startup Fund、Intel Capital、ARK Invest、LG Technology Ventures 等<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：komo.ai，2026\" aria-label=\"出處\">ⓘ</sup>。</li><li>查過：komo.ai、RuntimeWire、媒體報導；未上市公司無持股申報。</li></ul>",
     "近期重大事件": "<ul><li>2026-10-05｜媒體評論估值仍遠高於實際部署規模<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：RuntimeWire\" aria-label=\"出處\">ⓘ</sup>｜估值與部署落差。</li><li>2026-10-03｜CEO 公開 F.04 機器人的手部設計，主張靈巧操作需要接受更高機構複雜度<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：RuntimeWire\" aria-label=\"出處\">ⓘ</sup>｜靈巧手規格影響 BOM。</li><li>2026-07-13｜BMW 宣布 Figure <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Repairer Driven News\">03</span> 進入 Spartanburg 廠物流排序工作｜從試點走向特定工序部署。</li></ul>",
-    "需要觀察的事項": "<ul><li>工廠部署的生產力與停機率｜回本期最大承重變數；相對人工生產力 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11\">0.5</span> 時 2026 年回本期 4.8 年，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11\">0.15</span> 時不回本（基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11\">0.3</span> 約 18 年）｜BMW 部署結果揭露。</li><li>BotQ 產能爬坡｜決定固定成本分攤；本專案記 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K33\">1.2 萬</span>台｜公司說法更新。</li><li>傳動方案（諧波、行星滾柱絲杠）｜影響上銀、哈默納科模型失效條件<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 模型說明!A10\" aria-label=\"出處\">ⓘ</sup>｜F.04 拆解或揭露。</li><li>靈巧手單價｜本專案基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C21:E21\">4,750 美元</span>／隻（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C21:E21\">2,100</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C21:E21\">6,500</span>）｜F.04 規格。</li><li>跨過回本門檻年份｜本專案基準 2028 年（低出貨情境 2035 年後），前提是生產力升到工人的四成五、一人可監看 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C143:D143、情境頁基準\">20</span> 台｜2028 年。</li></ul>",
+    "需要觀察的事項": "<ul><li>工廠部署的生產力與停機率｜相對人工生產力是回本期最大承重變數，停機率的影響較小；生產力 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11\">0.5</span> 時 2026 年回本期 4.8 年，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11\">0.15</span> 時不回本（基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11\">0.3</span> 約 18 年）｜BMW 部署結果揭露。</li><li>BotQ 產能爬坡｜決定固定成本分攤；本專案記 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 輸入!K33\">1.2 萬</span>台｜公司說法更新。</li><li>傳動方案（諧波、行星滾柱絲杠）｜影響上銀、哈默納科模型失效條件<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：上銀個股模型 v0.2 模型說明!A10\" aria-label=\"出處\">ⓘ</sup>｜F.04 拆解或揭露。</li><li>靈巧手單價｜本專案基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C21:E21\">4,750 美元</span>／隻（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C21:E21\">2,100</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C21:E21\">6,500</span>）｜F.04 規格。</li><li>跨過回本門檻年份｜本專案基準 2028 年（低出貨情境 2035 年後），前提是生產力升到工人的四成五、一人可監看 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 下游取數!C143:D143、情境頁基準\">20</span> 台｜2028 年。</li></ul>",
     "來源": "<ol><li>本專案：人形機器人單位經濟 v0.5（輸入、敏感度、情境、下游取數、追蹤指標頁）</li><li>本專案：上銀個股模型 v0.2（模型說明、In 頁）；哈默納科個股模型 v0.2（模型說明 頁）</li><li>本專案：產業地位資料</li><li><a href=\"https://www.repairerdrivennews.com/2026/07/13/bmw-group-advances-physical-ai-use-in-production-with-figure-03-humanoid-robots/\" target=\"_blank\" rel=\"noopener\">Repairer Driven News：BMW 導入 Figure 03</a>（2026-07-13）</li><li><a href=\"https://runtimewire.com/article/figure-f04-hands-mechanical-complexity\" target=\"_blank\" rel=\"noopener\">RuntimeWire：F.04 手部</a>（2026-10-03）</li><li><a href=\"https://runtimewire.com/article/figure-brett-adcock-humanoid-valuation-factory-pilots\" target=\"_blank\" rel=\"noopener\">RuntimeWire：估值與部署落差</a>（2026-10-05）</li><li><a href=\"https://komo.ai/directory/figure-ai\" target=\"_blank\" rel=\"noopener\">komo.ai：Figure AI 公司檔案</a>（2026）</li></ol>"
    },
    "notes": {
@@ -8696,7 +8924,7 @@
      "外部新聞：Repairer Driven News"
     ],
     "需要觀察的事項": [
-     "本專案：人形機器人單位經濟 v0.5 敏感度!C6:F6、下游取數!D11",
+     "本專案：人形機器人單位經濟 v0.5 敏感度!A6:F6、A13:F13、下游取數!D11",
      "本專案：人形機器人單位經濟 v0.5 輸入!K33",
      "本專案：上銀個股模型 v0.2 模型說明!A10",
      "本專案：人形機器人單位經濟 v0.5 下游取數!C21:E21",
@@ -9184,7 +9412,7 @@
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過：Q3 2026 財報評論〔Earnings Whispers 經 Finviz〕）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>一家未具名人形機器人開發商</td><td>伺服驅動供應合作</td><td>Q3 財報評論<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Earnings Whispers 經 Finviz，2026-11-10\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>一家未具名大型外科 OEM</td><td>關節鏡流體管理系統</td><td>Q3 財報評論<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>BlackRock</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面更新 2026-09-16\">12.7%</span></td></tr><tr><td>2</td><td>T. Rowe Price Group</td><td>7.23%</td></tr><tr><td>3</td><td>Vanguard Portfolio Management</td><td>6.33%</td></tr><tr><td>4</td><td>Vanguard Capital Management</td><td>4.93%</td></tr><tr><td>5</td><td>Allspring Global Investments</td><td>4.81%</td></tr><tr><td>6</td><td>State Street Investment Management</td><td>3.8%</td></tr><tr><td>7</td><td>Conestoga Capital Advisors</td><td>3.22%</td></tr><tr><td>8</td><td>Geode Capital Management</td><td>2.61%</td></tr><tr><td>9</td><td>Congress Asset Management</td><td>2.57%</td></tr><tr><td>10</td><td>William Blair Investment Management</td><td>2.53%</td></tr></tbody></table></div><ul><li>口徑：13F 機構持股彙總（二手）；頁面未標個別資料日。</li></ul>",
     "近期重大事件": "<ul><li>2026-11-10｜Q3 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\">305.0</span> 百萬美元，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\">23.1%</span>，有機成長 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\">9.9%</span>；ATI 所在部門營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\">16%</span>｜機器人相關業務成長高於公司平均</li><li>2026-11-10｜英國 Stockport 廠微影產品出貨暫停至 2027Q1，Q4 毛利率預期降約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\">2</span> 個百分點；全年調整後 EPS 指引下修｜短期獲利受非機器人業務拖累</li><li>2026-11-10｜與一家人形機器人開發商簽伺服驅動供應合作｜由感測延伸到人形關節驅動<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-27｜完成併購 Riverpoint Medical（媒體報導金額 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\">12 億</span>或 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\">14.5 億</span>美元，口徑不一）｜醫療比重上升，淨負債增加</li></ul>",
-    "需要觀察的事項": "<ul><li>人形出貨量｜六維力市場 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：共用零組件單位經濟 v0.3 計算!M242、敏感度!A5:E5\">93%</span> 來自人形；人形 2030 出貨是零組件敏感度第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：共用零組件單位經濟 v0.3 計算!M242、敏感度!A5:E5\">1</span> 名｜Tesla Optimus 量產節奏（每季法說）。</li><li>六維力單價｜敏感度第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 敏感度!A11:E11、輸入!M144\">7</span> 名，擺幅 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 敏感度!A11:E11、輸入!M144\">1,115</span> 百萬美元；中國國產價遠低於本專案基準｜賽迪年度數據。</li><li>本專案兩個模型的六維力單價不一致：零組件線基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 輸入!E144；人形機器人單位經濟 v0.5 輸入!F23\">1,500 美元</span>、人形線基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 輸入!E144；人形機器人單位經濟 v0.5 輸入!F23\">1,000 美元</span>｜待對帳。</li><li>人形每台六維力顆數｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A31\">2</span> 顆或 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A31\">4</span> 顆的差異｜各家人形拆解。</li><li>Stockport 復工與 2027 框架｜2027Q1<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "需要觀察的事項": "<ul><li>人形出貨量｜六維力市場 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：共用零組件單位經濟 v0.3 計算!M242、敏感度!A5:E5\">93%</span> 來自人形；人形 2030 出貨是零組件敏感度第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：共用零組件單位經濟 v0.3 計算!M242、敏感度!A5:E5\">1</span> 名｜Tesla Optimus 量產節奏（每季法說）。</li><li>六維力單價｜敏感度第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 敏感度!A11:E11、輸入!M144\">7</span> 名，擺幅 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 敏感度!A11:E11、輸入!M144\">1,115</span> 百萬美元；中國國產價遠低於本專案基準｜賽迪年度數據。</li><li>本專案兩個模型的六維力單價不一致：零組件線基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 輸入!E144；人形機器人單位經濟 v0.5 輸入!F23\">1,500 美元</span>、人形線基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同檔 輸入!E144；人形機器人單位經濟 v0.5 輸入!F23\">1,000 美元</span>｜待對帳。</li><li>人形每台六維力顆數｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A32:F32\">2</span> 顆或 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：人形機器人單位經濟 v0.5 敏感度!A32:F32\">4</span> 顆的差異｜各家人形拆解。</li><li>Stockport 復工與 2027 框架｜2027Q1<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Earnings Whispers 經 Finviz\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "來源": "<ol><li><a href=\"https://finviz.com/news/420263/novanta-beats-on-q3-and-bookings-but-a-stockport-halt-cuts-margins-and-q4-earnings-growth-to-0-5\" target=\"_blank\" rel=\"noopener\">Novanta beats on Q3 and bookings but a Stockport halt cuts margins（Earnings Whispers 經 Finviz）</a>（2026-11-10）</li><li><a href=\"https://simplywall.st/stocks/us/tech/nasdaq-novt/novanta/ownership\" target=\"_blank\" rel=\"noopener\">Simply Wall St：Novanta ownership</a>（頁面 2026-09-16）</li><li><a href=\"https://simplywall.st/stocks/us/tech/nasdaq-novt/novanta/management\" target=\"_blank\" rel=\"noopener\">Simply Wall St：Novanta management</a></li><li>本專案：共用零組件單位經濟 v0.3、人形機器人單位經濟 v0.5、模型資料（個股模型 v0.2）、產業地位資料</li></ol>"
    },
    "notes": {
@@ -9231,7 +9459,7 @@
      "本專案：共用零組件單位經濟 v0.3 計算!M242、敏感度!A5:E5",
      "本專案：同檔 敏感度!A11:E11、輸入!M144",
      "本專案：同檔 輸入!E144；人形機器人單位經濟 v0.5 輸入!F23",
-     "本專案：人形機器人單位經濟 v0.5 敏感度!A31",
+     "本專案：人形機器人單位經濟 v0.5 敏感度!A32:F32",
      "外部新聞：Earnings Whispers 經 Finviz"
     ]
    },
@@ -9413,7 +9641,7 @@
    "sections": {
     "公司在做什麼": "<ul><li>開發 L4 自駕系統（特定區域內完全不需人類駕駛），裝在合作車廠的車上營運無人計程車，向乘客收費<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>車隊 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 追蹤指標!B22；Interested-party\">1,975</span> 台（2026-06-30），目標年底 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 追蹤指標!B22；Interested-party\">3,500</span> 台以上；公司稱廣州、深圳全城單位經濟（UE，單車營收扣營運成本）已打平。</li><li>第七代車型：公司稱自駕套件 BOM 降 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!R106；Interested-party：Gasgoo 2026-05-21\">70%</span>，2027 年車型整車低於 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!R106；Interested-party：Gasgoo 2026-05-21\">23 萬</span>元。</li><li>每車每日付費趟數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 輸入!K25\">23</span> 趟（公司揭露）。</li><li>另有自駕卡車與「智慧方案」（對車廠與企業的技術服務）兩條業務<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Robotaxi 服務</td><td>無人計程車車資與相關服務</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E15、E18；Derived\">18.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E15、E18；Derived\">1,661 萬</span>美元）</td><td>FY2025</td></tr><tr><td>Robotruck</td><td>自駕卡車貨運</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E16、E18；Derived\">45.1%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E16、E18；Derived\">4,060 萬</span>美元）</td><td>FY2025</td></tr><tr><td>智慧方案（授權與應用）</td><td>對車廠、企業的自駕技術服務</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E17、E18；Derived\">36.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E17、E18；Derived\">3,279 萬</span>美元）</td><td>FY2025</td></tr></tbody></table></div><ul><li>本專案小馬模型：營收 FY2025 實績 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E18、G75；模型假設\">9,000 萬</span>美元、情境 B FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：小馬智行個股模型 v0.3 PL!E18、G75；模型假設\">2.47 億</span>美元，Robotaxi 車隊擴張是主要驅動。</li></ul>",
-    "市場定位與產業位置": "<ul><li>車隊台數居中國前段；里程與城市數低於百度<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料（判斷）\" aria-label=\"出處\">ⓘ</sup>。</li><li>線 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">1</span> 用「百度／小馬平均」代表中國營運商：全成本 2026 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">3.07 美元</span>／英里、2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">0.72</span>；跨 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">1 美元</span>基準年份 2029，但到 2032 年仍高於自家車資。</li><li>單位營運成本（不含研發、平台）2026 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D115、D193；判斷\">0.56 美元</span>／英里，仍略高於同年車資 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D115、D193；判斷\">0.43</span>，與「廣州、深圳全城 UE 打平」不矛盾，因為線 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D115、D193；判斷\">1</span> 是全國平均、公司講的是單一城市；和全成本的差額主要是研發攤提。</li><li>公司稱一名遠端人員可看 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">20</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">30</span> 台；本專案 2026 年基準取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">25</span> 台（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">15</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">30</span>）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>車隊台數居中國前段；里程與城市數低於百度<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：產業地位資料（判斷）\" aria-label=\"出處\">ⓘ</sup>。</li><li>線 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">1</span> 用「百度／小馬平均」代表中國營運商：全成本 2026 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">3.07 美元</span>／英里、2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">0.72</span>；跨 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D108、D112、D213、D114、D199\">1 美元</span>基準年份 2029，但到 2032 年仍高於自家車資。</li><li>單位營運成本（不含研發、平台）2026 基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D115、D193；判斷\">0.56 美元</span>／英里，仍比同年車資 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D115、D193；判斷\">0.43</span> 高約三成，與「廣州、深圳全城 UE 打平」不矛盾，因為線 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 下游取數!D115、D193；判斷\">1</span> 是全國平均、公司講的是單一城市；和全成本的差額主要是研發攤提。</li><li>公司稱一名遠端人員可看 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">20</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">30</span> 台；本專案 2026 年基準取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">25</span> 台（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">15</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 成本輸入!E99:G99、T99；公司自述\">30</span>）。</li></ul>",
     "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>共同創辦人、執行長</td><td>彭軍（James Peng）</td><td>2016</td><td>前百度自駕部門<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、技術長</td><td>樓天城（Tiancheng Lou）</td><td>2016</td><td>程式競賽背景<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、財務長</td><td>Leo Wang</td><td>未取得</td><td>Q2 財報署名財務長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>百度 Apollo Go</td><td>中國 Robotaxi</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 追蹤指標!B21；Interested-party\">28</span> 城；全無人累計 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Robotaxi單位經濟 v0.3 追蹤指標!B21；Interested-party\">2.4 億</span>公里+</td></tr><tr><td>文遠知行</td><td>中國與中東 Robotaxi</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：共用零組件單位經濟 v0.3 對帳!C26；Robotaxi單位經濟 v0.3 輸入!K25\">1,800</span>+ 台；每車每日 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：共用零組件單位經濟 v0.3 對帳!C26；Robotaxi單位經濟 v0.3 輸入!K25\">21</span> 趟</td></tr><tr><td>Waymo</td><td>美國 Robotaxi</td><td>逾 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Waymo 公司揭露，2026-12-22\">7,000</span> 台、<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Waymo 公司揭露，2026-12-22\">15</span> 城市、單週逾 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Waymo 公司揭露，2026-12-22\">92.5 萬</span>趟</td></tr></tbody></table></div><ul><li>海外擴張多採「平台＋當地車隊業者」分工：小馬出技術，車輛持有與營運交給合作方，資本需求較輕，但每趟分潤也較少<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報未揭露客戶集中度數字（查過：2026 Q2 財報新聞稿）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Pony.ai Q2 2026 新聞稿，2026-08-18\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>Uber</td><td>歐洲部署 2,000 台以上 Robotaxi 的平台合作</td><td>公司新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Pony.ai Q2 2026 新聞稿，2026-08-18\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>ComfortDelGro</td><td>新加坡榜鵝區叫車（Zig App）</td><td>公司新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Bolt、Stellantis</td><td>盧森堡自駕出行試點</td><td>公司新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Toyota</td><td>共同開發第七代 Robotaxi 車型；亦為股東</td><td>公司新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>招商港口</td><td>深圳第四代自駕卡車部署</td><td>公司新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",

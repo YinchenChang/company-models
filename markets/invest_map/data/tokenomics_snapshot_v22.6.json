@@ -3,8 +3,8 @@
   "file": "20261212_Tokenomics_v22.6.xlsx",
   "current": "20261212_Tokenomics_v22.6.xlsx",
   "version": "v22.6",
-  "commit": "fc36329af14023332234d6f17e2a4d44b5d54a30",
-  "extractedAt": "2026-12-15",
+  "commit": "9f012817fb833800446f090cc5233f32a7a53e23",
+  "extractedAt": "2026-12-26",
   "repo": "YinchenChang/Tokenomics",
   "recalculated": false,
   "optional": [],
@@ -30,8 +30,7 @@
     "code": "RU"
    }
   ],
-  "note": "主值取「基準」成本情境；低成本／高成本只作敏感度。每 GW＝IT 關鍵電力（Tokenomics Interface 第 1 列）。",
-  "note2": "由 tools/nomics_pages/data/tokenomics_names_snapshot_v22_6.json（Tokenomics data/results/names_snapshot_v22_6.json 的副本，master ac5b0ee）取本地圖 data/tokenomics_names.txt 的名稱子集（2026-12-17）"
+  "note": "主值取「基準」成本情境；低成本／高成本只作敏感度。每 GW＝IT 關鍵電力（Tokenomics Interface 第 1 列）。"
  },
  "items": {
   "IF_CapexIT": {
@@ -714,7 +713,7 @@
    "ref": "L1!D129",
    "label": "VR200 每 GW 營收 P × Q — 第一年（主口徑 m＝L1_M，2026 Q2）",
    "unit": "$B/GW/年",
-   "condition": "＝Q × L1_PxEff_2026 × L1_M ÷ 1E9；P＝有效單價 × m",
+   "condition": "＝Q × L1_PxEff_2026 × L1_M ÷ 1E9；P＝有效單價 × m｜2026-12-26 讀法：Q 是供給面（模型產能推算）、m 由需求面 token 算出，兩邊 token 帳沒有閉合，本列只能當上限；引用時應先除以 token 帳倍數（支出路線見 L1_TokLedger_2026Q2；GW 路線見 OpenAI 模型 PxQ 頁 token 帳）",
    "kind": "single",
    "values": 51.75078729192413,
    "cell": "L1!D129",
@@ -804,7 +803,7 @@
    "ref": "L1!D131",
    "label": "VR200 每 GW 營收 P × Q — 壽命期年均（第一年 × L1_LTotalDisc；假設 m 不變）",
    "unit": "$B/GW/年",
-   "condition": "＝L1_RevGW_PQ_VR200 × L1_LTotalDisc；低／高各乘 L1_LTotalDisc_Lo／_Hi",
+   "condition": "＝L1_RevGW_PQ_VR200 × L1_LTotalDisc；低／高各乘 L1_LTotalDisc_Lo／_Hi｜2026-12-26 讀法：Q 是供給面（模型產能推算）、m 由需求面 token 算出，兩邊 token 帳沒有閉合，本列只能當上限；引用時應先除以 token 帳倍數（支出路線見 L1_TokLedger_2026Q2；GW 路線見 OpenAI 模型 PxQ 頁 token 帳）",
    "kind": "single",
    "values": 36.165754446746654,
    "cell": "L1!D131",
@@ -1368,6 +1367,37 @@
     "G": "x"
    },
    "valueSource": "textdb:cap_in.ci_r314_hi;cap_in_px.px_l_total_disc_lo;cap_in_px.l1_ext_none"
+  },
+  "L1_TokLedger_2026Q2": {
+   "sheet": "L1",
+   "ref": "L1!D133",
+   "label": "token 帳診斷 — 2026 Q2：模型付費 token ÷ 需求面付費 token（支出路線）",
+   "unit": "x",
+   "condition": "＝機隊付費 token（Cap_In!$E$222）÷ 需求面付費 token（Cap_In!$E$196＋$E$198），直接相除（2026-12-26 改算式；原以 m ÷ m_fleet 代替，兩邊單價自 v22.0 起不同，會高估）",
+   "kind": "single",
+   "values": 3.0194725606679356,
+   "cell": "L1!D133",
+   "range": {
+    "低": "無區間（兩者區間來源不同，不組合）",
+    "高": "無區間（兩者區間來源不同，不組合）",
+    "def": "無區間（兩者區間來源不同，不組合）",
+    "cells": {
+     "低": "L1!E133",
+     "高": "L1!F133"
+    }
+   },
+   "external": {
+    "srcId": "無外部對照",
+    "外部低": "—",
+    "外部高": "—"
+   },
+   "rowText": {
+    "A": "L1_TokLedger_2026Q2",
+    "B": "token 帳診斷 — 2026 Q2：模型付費 token ÷ 需求面付費 token（＝Cap_In E209 ÷ E223）",
+    "F": "無區間（兩者區間來源不同，不組合）",
+    "G": "x"
+   },
+   "valueSource": "textdb:cap_in_b.l1_tok_ledger_2026q2;cap_in_b.l1_tok_ledger_2026q2_lo;cap_in_b.l1_tok_ledger_2026q2_hi;cap_in_b.l1_ext_none"
   }
  }
 }

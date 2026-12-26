@@ -346,7 +346,8 @@ def main():
         return X
     # 門檻、2030 市場、人形試算（judge.py 由線模型成品算出；網頁只讀這三頁）
     tk = ["id", "line", "name", "what", "lo", "base", "hi", "thr", "thr_name", "unit", "fmt", "year", "gap", "own_year", "year_lo", "year_hi", "horizon", "robust",
-          "bad_ok", "thr_bad", "pay", "pay_bad", "one", "half", "both", "shifts", "prod26", "prod30", "prod_hi", "hold_year", "hold_pay", "low_prod", "low_year", "both_year", "holdsup_year", "holdprice_year", "sup26", "sup30", "sup_lo", "sup_lo_pay", "prod_x", "sup_x", "cut_x", "pay_x", "wage", "wh_prod",
+          "bad_ok", "thr_bad", "pay", "pay_bad", "one", "half", "both", "shifts", "prod26", "prod30", "prod_hi", "hold_year", "hold_pay", "low_prod", "low_year", "both_year", "holdsup_year", "holdprice_year", "sup26", "sup30", "sup_lo", "sup_lo_pay", "prod_x", "sup_x", "cut_x", "pay_x", "wage", "wh_prod", "one_year", "down_hi_year", "soft_hi_year", "lr_lo_year", "down_hi_name", "soft_hi_name", "lr_lo_name", "wh_hr30", "wh_wage30", "pay_ramp",
+          "good_year", "opex_year", "opex0", "own0", "y0",
           "bad_year", "cost_h", "own_h", "avg_year", "avg_gap", "avg_price", "avg_bad_year", "avg_top", "hum_price", "hum_year", "hum_cost", "fleet0", "fleet1", "src"]
     dump("門檻", tk, [[x.get(k) for k in tk] for x in TH])
     dump("市場2030", ["name", "lo", "base", "hi", "note", "line", "src"], [[x[k] for k in ("name", "lo", "base", "hi", "note", "line", "src")] for x in MK])
