@@ -14222,7 +14222,7 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "OpenAI": {
-  "model": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx",
+  "model": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx",
   "unlisted": true,
   "cash": {
    "basis": "現金流",
@@ -14254,7 +14254,7 @@
      "Funding!I13"
     ]
    ],
-   "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx",
+   "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx",
    "unit": "$B"
   },
   "pxq": {
@@ -14262,78 +14262,78 @@
     {
      "value": 2.17,
      "cell": "PxQ!F46",
-     "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+     "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
     },
     {
      "value": 2.26,
      "cell": "PxQ!G46",
-     "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+     "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
     },
     {
      "value": 2.35,
      "cell": "PxQ!H46",
-     "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+     "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
     }
    ],
    "rev": {
     "value": 26.3,
     "cell": "PxQ!G61",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "cap_fleet": {
     "value": 95131857545.8288,
     "cell": "PxQ!G56",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "cap_vr200": {
     "value": 269258186436.054,
     "cell": "PxQ!E42",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "derate_vr200": {
     "value": 0.803969883689501,
     "cell": "PxQ!H42",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "year": {
     "value": 2026,
     "cell": "PxQ!G32",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "rev_c3": {
     "value": 50,
     "cell": "PxQ!M61",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "gw_c3": {
     "value": 4.6,
     "cell": "PxQ!M46",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "cap_fleet_handoff": {
     "value": 103044403772.538,
     "cell": "PxQ!G83",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "cap_gb300": {
     "value": 162787275874.48,
     "cell": "PxQ!E41",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "derate_gb300": {
     "value": 0.85,
     "cell": "PxQ!H41",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "hold_fleet": {
     "value": 9.79562678672823,
     "cell": "PxQ!G54",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    },
    "ratio_fleet": {
     "value": 1.18799627578296,
     "cell": "PxQ!G64",
-    "file": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
+    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
    }
   }
  },

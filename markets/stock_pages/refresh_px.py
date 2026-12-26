@@ -64,7 +64,11 @@ def num(x):
     return f"{x:,.0f}" if abs(x) >= 1000 else f"{x:,.1f}" if abs(x) >= 200 else f"{x:,.2f}"
 
 
-def box(q, body_date):
+def stale_txt(old, new):
+    return f"下方內文寫的評等是「{old}」，換價後已改為「{new}」；內文還沒重寫，其中的評等理由請以本框為準"
+
+
+def box(q, body_date, body_rating=None):
     ccy, px, day, tp, mday, ver, short = q
     u = tp / px - 1
     r = rating(u)
@@ -75,6 +79,9 @@ def box(q, body_date):
         note.append(f"評等是投資建議：估值面為{r}，但收支關卡不通過，列為收支不足")
     if mday and mday < day:
         note.append(f"目標價是模型用 {mday} 的股價算的（每週重算者下次換價時更新），之後同業股價的變動還沒反映")
+    now = "收支不足" if short else r
+    if body_rating and body_rating != now:
+        note.append(f'<b style="color:#c62f30">{stale_txt(body_rating, now)}</b>')
     if body_date[:10] != day:
         note.append(f"下方內文寫於現價日 {body_date[:10] or '不明'}；現價、上檔空間與評等以本框為準")
     n = f'<div style="font-size:13.5px;color:#5f6368;margin-top:4px">{"；".join(note)}。</div>' if note else ""
@@ -83,14 +90,21 @@ def box(q, body_date):
             f'上檔空間 <b>{up}</b>｜評等 <b style="color:{RCOL['放空' if short else r]}">{'收支不足' if short else r}</b>{n}</div>{B}')
 
 
+def box_tw(old, new):
+    """地圖不列目標價（台股）或暫停評等的公司平常不放框；只有內文評等過時才放提示。"""
+    return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid #c62f30;border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
+            f'<b>評等（自動更新）：{new}</b><div style="font-size:13.5px;color:#c62f30;margin-top:4px">{stale_txt(old, new)}。</div></div>{B}')
+
+
 def main():
+    from body_facts import body, map_ratings
     args = sys.argv[1:]
     check = "--check" in args
     d = args[args.index("--dir") + 1] if "--dir" in args else os.path.join(HERE, "site")
     default = "--dir" not in args
     Q = with_daily(quotes()) if "--daily" in args else quotes()
     obs = {r["folder"] for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/observe_list.csv"), encoding="utf-8"))}
-    rows, bad, n = [], [], 0
+    rows, bad, n, M = [], [], 0, map_ratings()
     for m in csv.DictReader(open(os.path.join(HERE, "manifest.csv"), encoding="utf-8")):
         f, fp = m["folder"], os.path.join(d, m["folder"] + ".html")
         q = Q[m["home"]].get(f)
@@ -109,8 +123,12 @@ def main():
         if q and f not in obs:
             if t.count("</header>") != 1:
                 bad.append(f"{f}：找不到唯一的 </header>"); continue
-            t = t.replace("</header>", "</header>" + box(q, m["price_date"]), 1)
+            t = t.replace("</header>", "</header>" + box(q, m["price_date"], body(t)["rating"]), 1)
             n += 1
+        elif not q and f in M and body(t)["rating"] and body(t)["rating"] != M[f][0][0]:
+            if t.count("</header>") != 1:
+                bad.append(f"{f}：找不到唯一的 </header>"); continue
+            t = t.replace("</header>", "</header>" + box_tw(body(t)["rating"], M[f][0][0]), 1)
         if t != old:
             if check:
                 bad.append(f"{f}：最新價格框和地圖現值不同（請重跑 refresh_px.py）")

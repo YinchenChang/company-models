@@ -6,6 +6,7 @@
 import sys, re, csv, os, itertools
 from swp import *
 RCOL["收支不足"] = "#8e6bbf"
+RCOL["暫停評等"] = "#5f6368"
 import glob as _g, importlib.util as _iu
 CFG = {}
 for _f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pai_cfg", "*.py"))):
@@ -14,6 +15,8 @@ for _f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__))
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
+_sp_csv = os.path.join(REPO, "physical_ai/map/data/suspended.csv")
+SUSP = {r["代號"] for r in csv.DictReader(open(_sp_csv, encoding="utf-8"))} if os.path.exists(_sp_csv) else set()   # 地圖暫停評等的公司：頁首列「暫停評等」，規則算出的評等只供參考
 
 # 估值面另加的鍵（swp.VAL 沒列、但屬估值方法、同業倍數口徑或資產負債表設定的鍵；2026-12-19 核對 J 的 B-11、B-17）
 VAL2 = {"ps_db", "ps_ex_crwd", "peer_ps", "ps_med_in", "ps_nci_flag", "ps_only", "psg_only", "ps_ovr", "ps_use_db", "cmp_gp", "rm_adj", "ev_med", "cmp_sbc",
@@ -515,6 +518,9 @@ def make(key, out_html, out_json):
         if gv_ is not None:
             gate_why = f"情境 B {per} {fmt(gv_, 0).replace('-', '−')} {MU}"
     rate_lbl = f"估值面{vrate}，收支關卡不通過，評等為收支不足" if GF else rate   # 括號裡「（上檔，評等）」用
+    su = c["tk"] in SUSP and DIR == "physical_ai"
+    if su:
+        rate, rate_lbl = "暫停評等", f"規則算出的結果是{vrate}，只供參考；評等暫停"
     if rate_m in ("強力買進", "買進", "中立", "放空", "強力放空"):
         assert rate_m == rating(tp / px - 1), (rate_m, tp / px - 1)
     mv = calc("命題", "模型現價日以來股價變動", s.px2 / px - 1, "最新收盤 ÷ 模型現價 − 1")
@@ -670,7 +676,7 @@ def make(key, out_html, out_json):
     bw_sd = lambda x: ({"組合": "（組合案）", "診斷": "（診斷案）"}.get(x.get("kind")) or SIDE.get(x["side"])) or ("（輸入調低）" if re.search(r"sens\.low|低案|取低", x["label"]) else "（輸入調高）" if re.search(r"sens\.high|高案|取高", x["label"]) else "")
     bw_nm = lambda x: short(x["name"], 22) + (bw_sd(x) if same_bw else "")
     c1 = card("c1", "圖 1b", ttl,
-              f"<b>模型一共試了 {len(rows_)} 個換法，{n_same} 個{'估值面' if GF else ''}維持{vrate}。</b>目標價最高的換法是「{esc(bw_nm(best))}」{F(best['tp'])} {UN}（{rating(U(best['tp']))}），最低的是「{esc(bw_nm(worst))}」{F(worst['tp'])}（{rating(U(worst['tp']))}）；改變{'估值' if GF else ''}評等的有 {len(flips)} 個（往上 {up_fl} 個）。" + (f"收支關卡不通過（{esc(gate_why)}），估值面買進以上的換法，頁面評等都列收支不足。" if GF else ""),
+              f"<b>模型一共試了 {len(rows_)} 個換法，{n_same} 個{'估值面' if GF else ''}維持{vrate}。</b>{'評等已暫停，這裡的評等都是規則算出的結果，只供參考。' if su else ''}目標價最高的換法是「{esc(bw_nm(best))}」{F(best['tp'])} {UN}（{rating(U(best['tp']))}），最低的是「{esc(bw_nm(worst))}」{F(worst['tp'])}（{rating(U(worst['tp']))}）；改變{'估值' if GF else ''}評等的有 {len(flips)} 個（往上 {up_fl} 個）。" + (f"收支關卡不通過（{esc(gate_why)}），估值面買進以上的換法，頁面評等都列收支不足。" if GF else ""),
               ch1, f"每一列是模型改一項輸入後整本重算的加權目標價；長條顏色＝用最新收盤 {F(s.px2)} {UN}（{px2d}）照評等規則算的{'估值' if GF else ''}評等{'（未套收支關卡）' if GF else ''}。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。本公司不讀算力層，沒有「量換低」的讀法。",
               "Val；Sens 頁各案。")
 
@@ -961,7 +967,7 @@ def make(key, out_html, out_json):
     t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"{pxd} 收盤 {F(px)}（模型評等 {rate_m}，投資建議 {rec_m}）"], ["本頁用的現價", f"{px2d} 收盤 {F(s.px2)}（{spct(up)}，{rate_lbl}）"],
                                           ["收支關卡", esc(gate)], ["模型資料截止", f"{pxd}；之後股價 {spct(mv, 0)}，目標價仍是模型當時的計算"]],
                           "本頁的上檔與評等用最新收盤；目標價是模型用當時資料（含同業倍數）算的。", "", "Val；README。")
-    inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [esc(inval_model.replace("失效條件（可觀察）：", "模型列的失效條件：")), T(c["watch"])])
+    inval = box("什麼情況會恢復評等或改變模型的結論（可觀察）" if su else f"什麼情況會推翻「{rate}」（可觀察）", [esc(inval_model.replace("失效條件（可觀察）：", "模型列的失效條件：")), T(c["watch"])])
     pend = box("之後要滾進模型的事項（本頁沒有改模型）", [f"<b>股價與同業倍數</b>：模型現價是 {pxd} 的 {F(px)}，之後股價 {spct(mv, 0)}；同業倍數也是當時的報價，要重建模型才會更新。"] + [T(x) for x in c.get("pend", [])], cls="pend")
     sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
 
@@ -975,18 +981,31 @@ def make(key, out_html, out_json):
     banner = (f"<p>{P} 最新收盤 {fmt(px_real, 2)} {c['un']}，模型上檔空間 <b>{spct(up)}</b>（台股不公開目標價；本頁價格以最新收盤＝100 的指數表示），{rate_lbl}。" if notp else f"<p>{P} 最新收盤 {F(s.px2)} {UN}，模型加權目標價 <b>{F(tp)} {UN}（{spct(up)}）</b>，{rate_lbl}。") + f"{T(c['lede'])}</p>"
     gate_auto = f"依上檔 {spct(up)} 是{vrate}，但收支關卡不通過（{gate_why}），評等為收支不足。" if GF else ""
     obs = [f"<b>評等：{rate}。</b>{gate_auto}{T(c['rate_note'])}",
-           f"<b>為什麼{ {'強力買進': '看多', '買進': '看多', '中立': '中立', '放空': '看空', '強力放空': '看空', '收支不足': '不列買進'}[rate] }：</b>{T(c['why'])}",
+           f"<b>為什麼{ {'強力買進': '看多', '買進': '看多', '中立': '中立', '放空': '看空', '強力放空': '看空', '收支不足': '不列買進', '暫停評等': '暫停評等'}[rate] }：</b>{T(c['why'])}",
            f"<b>證據：</b>{T(c['evid'])}",
            f"<b>風險：</b>{T(c['risk'])}",
            f"<b>最需要觀察：</b>{T(c['watch'])}"]
     tiles = [("最新收盤", fmt(px_real, 2) if notp else F(s.px2), c["un"] if notp else UN, px2d), ("加權目標價", F(tp), UN, f"上檔 {spct(up)}"), ] + ([("估值方法", "分部加總", "", "無單獨的兩法")] if (tp_dcf is None and tp_cmp is None) else [("現金流折現", F(tp_dcf), UN, sp(U(tp_dcf), 0)),
              (CMPN, F(tp_cmp), UN, sp(U(tp_cmp), 0))]) + [ ("三情境（樂觀／保守）", f"{F(tpS[0])}／{F(tpS[2])}", UN, "25%／50%／25% 加權"), (f"{pxd[5:]} 以來股價", spct(mv, 0), "", "模型現價日起")]
-    foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance（{c.get('px_foot') or ('實體 AI 地圖每週換價檔' if DIR == 'physical_ai' else 'AI 軟體地圖每週換價，已寫入模型')}）。估值與模型數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。重點觀察與命題中的公司公告、新聞數字已標來源。"
+    foot = (f"資料：{os.path.basename(s.wb.rel)}（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance（{c.get('px_foot') or ('實體 AI 地圖每週換價檔' if DIR == 'physical_ai' else 'AI 軟體地圖每週換價，已寫入模型')}）。估值與模型數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。重點觀察與命題中的公司公告、新聞數字已標來源。"
             "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果；「我們怎麼看」與重點觀察是研究判讀，市場怎麼想屬推論。")
+    if su:   # 暫停評等的頁面沒有換價：不寫「最新收盤」與「之後股價 0%」
+        banner = banner.replace("最新收盤 ", f"模型現價（{pxd}，不是最新股價）", 1)
+        tiles = [(("模型加權值（只供參考）",) + x[1:] if x[0] == "加權目標價" else x) for x in tiles[:-1]] + [("目前評等", "暫停", "", "重建前不評等")]
     if bad:
         print("WARN checks not zero:", bad[:3])
     build(s, f"{c['title']}（{c['code']}）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec8 + sec9, foot, out_html, out_json, ver=page_ver(key), rec=False,
           navs=[("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s8", "8 對帳"), ("s9", "9 資料狀態")])
+    if su:
+        h = open(out_html, encoding="utf-8").read()
+        h = h.replace(f"｜最新收盤 {px2d}｜", f"｜現價日 {pxd}｜").replace("最新收盤與模型現價相同，所需變動不變。", "")
+        h = h.replace("<b>現價落在模型的算法之間。</b>", f"<b>{pxd} 的股價落在模型的算法之間。</b>").replace("現價相當於模型的哪一種算法？", f"{pxd} 的股價相當於模型的哪一種算法？")
+        h = re.sub(r"；之後股價 [^，；]*?，目標價仍是模型當時的計算", "；之後股價大幅變動，還沒重算", h)
+        h = re.sub(r"，之後股價 [^；]*?；同業倍數也是當時的報價", "，之後股價大幅變動；同業倍數也是當時的報價", h)
+        h = h.replace("最新收盤取自 Yahoo Finance（實體 AI 地圖每週換價檔）", f"模型現價是 {pxd} 的收盤，沒有換價").replace("用的是模型現價，不是最新收盤。", "用的是模型現價，不是現在的股價。").replace("最新收盤", "模型現價")
+        open(out_html, "w", encoding="utf-8").write(h)
+        l_ = open(out_json, encoding="utf-8").read()
+        open(out_json, "w", encoding="utf-8").write(l_.replace("最新收盤", "模型現價"))
     return dict(rate=rate, up=up, tp=tp, px=s.px2, segs=[x[1] for x in segs] if segs else None)
 
 

@@ -3,7 +3,7 @@
   "page": "OpenAI",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "OpenAI 收支模型 v0.6.8（2026-12-13）",
+  "value": "OpenAI 收支模型 v0.6.9（2026-12-26）",
   "source": "README!A1"
  },
  {
@@ -395,7 +395,7 @@
   "page": "OpenAI",
   "fig": "圖2",
   "label": "每 VR 等值 GW 全成本 2026",
-  "value": 60.8547174272982,
+  "value": 60.8547174272981,
   "source": "Cost!E94"
  },
  {
@@ -528,7 +528,7 @@
   "page": "OpenAI",
   "fig": "圖6",
   "label": "營收總額 2027",
-  "value": 54.7956532383272,
+  "value": 54.7956532383271,
   "source": "Revenue!F38"
  },
  {
@@ -906,28 +906,28 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發 GW 2027",
-  "value": 7.209114619117,
+  "value": 7.49009337603174,
   "source": "Compute!F72"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發 GW 2028",
-  "value": 8.29311255884611,
+  "value": 9.1843093002548,
   "source": "Compute!G72"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發 GW 2029",
-  "value": 8.83946698622803,
+  "value": 11.0165637113706,
   "source": "Compute!H72"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發 GW 2030",
-  "value": 7.68651517269429,
+  "value": 12.337147287085,
   "source": "Compute!I72"
  },
  {
@@ -948,28 +948,28 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論 GW（截頂後） 2027",
-  "value": 1.19397763279519,
+  "value": 0.912998875880451,
   "source": "Compute!F92"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論 GW（截頂後） 2028",
-  "value": 2.09136807093435,
+  "value": 1.20017132952566,
   "source": "Compute!G92"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論 GW（截頂後） 2029",
-  "value": 3.79502478178342,
+  "value": 1.6179280566409,
   "source": "Compute!H92"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論 GW（截頂後） 2030",
-  "value": 6.79461049391086,
+  "value": 2.14397837952017,
   "source": "Compute!I92"
  },
  {
@@ -1158,28 +1158,28 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發算力成本 2027",
-  "value": 109.42963126741,
+  "value": 113.694704495906,
   "source": "Cost!F73"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發算力成本 2028",
-  "value": 125.93246937308,
+  "value": 139.465459013155,
   "source": "Cost!G73"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發算力成本 2029",
-  "value": 131.409466948789,
+  "value": 163.77466731581,
   "source": "Cost!H73"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發算力成本 2030",
-  "value": 109.025379160426,
+  "value": 174.989853075512,
   "source": "Cost!I73"
  },
  {
@@ -1200,28 +1200,28 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論算力成本 2027",
-  "value": 18.1237973040185,
+  "value": 13.8587240755225,
   "source": "Cost!F74"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論算力成本 2028",
-  "value": 31.7578163412054,
+  "value": 18.2248267011305,
   "source": "Cost!G74"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論算力成本 2029",
-  "value": 56.4176759083537,
+  "value": 24.052475541333,
   "source": "Cost!H74"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論算力成本 2030",
-  "value": 96.3746208395737,
+  "value": 30.4101469244884,
   "source": "Cost!I74"
  },
  {
@@ -1235,35 +1235,35 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占全部營運成本 2026",
-  "value": 0.532509214829168,
+  "value": 0.532509214829167,
   "source": "Cost!E79"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占全部營運成本 2027",
-  "value": 0.688704054402516,
+  "value": 0.71350909058921,
   "source": "Cost!F79"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占全部營運成本 2028",
-  "value": 0.646045274706254,
+  "value": 0.709842394201445,
   "source": "Cost!G79"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占全部營運成本 2029",
-  "value": 0.573868354282152,
+  "value": 0.702342014859858,
   "source": "Cost!H79"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占全部營運成本 2030",
-  "value": 0.447995933608034,
+  "value": 0.686440828618539,
   "source": "Cost!I79"
  },
  {
@@ -1718,7 +1718,7 @@
   "page": "OpenAI",
   "fig": "表4",
   "label": "只靠訂閱所需付費用戶（百萬）",
-  "value": 1645.87045580621,
+  "value": 1645.8704558062,
   "source": "Reverse!I28"
  },
  {
@@ -1837,28 +1837,28 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占總需求 GW 2027",
-  "value": 0.8579121117558253,
+  "value": 0.8913496545664259,
   "source": "本頁計算：研發 GW ÷ 總需求 GW"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占總需求 GW 2028",
-  "value": 0.7986063872143218,
+  "value": 0.8844264463179928,
   "source": "本頁計算：研發 GW ÷ 總需求 GW"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占總需求 GW 2029",
-  "value": 0.6996298029658944,
+  "value": 0.8719435584471116,
   "source": "本頁計算：研發 GW ÷ 總需求 GW"
  },
  {
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占總需求 GW 2030",
-  "value": 0.5307954194762738,
+  "value": 0.8519467043598464,
   "source": "本頁計算：研發 GW ÷ 總需求 GW"
  },
  {
@@ -1879,7 +1879,7 @@
   "page": "OpenAI",
   "fig": "表6",
   "label": "FY2026 實績推估（低）",
-  "value": 34.4310679611651,
+  "value": 34.431067961165,
   "source": "Revenue!F87"
  },
  {
@@ -1921,7 +1921,7 @@
   "page": "OpenAI",
   "fig": "表6",
   "label": "Wattonomics 快照版本",
-  "value": "v0.3.9｜20261119_Wattonomics_v0.3.9.xlsx",
+  "value": "v0.5.0｜20261226_Wattonomics_v0.5.0.xlsx",
   "source": "Coord!C18"
  },
  {
@@ -1956,7 +1956,7 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "營收 2027",
-  "value": 54.7956532383272,
+  "value": 54.7956532383271,
   "source": "PL!G6"
  },
  {
@@ -1998,28 +1998,28 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業成本 2027",
-  "value": 18.1237973040185,
+  "value": 13.8587240755225,
   "source": "PL!G8"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業成本 2028",
-  "value": 31.7578163412054,
+  "value": 18.2248267011305,
   "source": "PL!H8"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業成本 2029",
-  "value": 56.4176759083537,
+  "value": 24.052475541333,
   "source": "PL!I8"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業成本 2030",
-  "value": 96.3746208395737,
+  "value": 30.4101469244884,
   "source": "PL!J8"
  },
  {
@@ -2040,28 +2040,28 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利 2027",
-  "value": 36.6718559343087,
+  "value": 40.9369291628047,
   "source": "PL!G9"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利 2028",
-  "value": 46.6662726614005,
+  "value": 60.1992623014754,
   "source": "PL!H9"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利 2029",
-  "value": 45.7096984723332,
+  "value": 78.0748988393538,
   "source": "PL!I9"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利 2030",
-  "value": 30.0084718634066,
+  "value": 95.9729457784919,
   "source": "PL!J9"
  },
  {
@@ -2082,28 +2082,28 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利率 2027",
-  "value": 0.669247536384115,
+  "value": 0.747083513810017,
   "source": "PL!G10"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利率 2028",
-  "value": 0.595050235902006,
+  "value": 0.767611878787334,
   "source": "PL!H10"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利率 2029",
-  "value": 0.447575380739224,
+  "value": 0.764485519311641,
   "source": "PL!I10"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利率 2030",
-  "value": 0.237440556498575,
+  "value": 0.759381209352449,
   "source": "PL!J10"
  },
  {
@@ -2124,28 +2124,28 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業費用 2027",
-  "value": 164.779175569679,
+  "value": 169.044248798175,
   "source": "PL!G11"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業費用 2028",
-  "value": 196.052403784024,
+  "value": 209.585393424099,
   "source": "PL!H11"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業費用 2029",
-  "value": 200.018520665056,
+  "value": 232.383721032077,
   "source": "PL!I11"
  },
  {
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業費用 2030",
-  "value": 180.26990078954,
+  "value": 246.234374704625,
   "source": "PL!J11"
  },
  {
@@ -2250,7 +2250,7 @@
   "page": "OpenAI",
   "fig": "圖6",
   "label": "API 占營收總額 2027",
-  "value": 0.5028551102092123,
+  "value": 0.5028551102092131,
   "source": "本頁計算：API 營收 ÷ 營收總額"
  },
  {

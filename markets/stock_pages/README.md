@@ -12,7 +12,8 @@
 | `src/` | 產生程式快照（2026-12-17）：`stocklib.py`、`lib.py` 為共用元件，`hwfam.py`、`simple.py`、`odm.py`、`memstock.py`、`hyper.py` 等為各類個股的版面，其餘為單檔程式 |
 | `pages.py` | 三張地圖的 `build_html.py` 讀 manifest 用 |
 | `refresh_px.py` | 每週換價：更新每頁頁首的「最新價格」框與 `px_status.csv`（`--check` 只核對） |
-| `check.py` | 核對 manifest／成品／登錄清單一對一、三張地圖都接上、Nomics 風格覆寫段三張一致（CI：`invest-map-check`） |
+| `check.py` | 核對 manifest／成品／登錄清單一對一、三張地圖都接上、Nomics 風格覆寫段三張一致（CI：`invest-map-check`）；加 `--body` 另核對內文評等、目標價（差 10% 以內）、模型版本和地圖一致，發布內文前必過 |
+| `body_facts.py` | 讀出每頁內文的評等與目標價，和地圖逐檔比對；評等已變時 `refresh_px.py` 會在價格框標明內文過時 |
 | `publish_stock_pages.sh` | 發布到 gh-pages `stocks/`（只換這個目錄） |
 
 ## 和地圖的接法（2026-12-17 起）

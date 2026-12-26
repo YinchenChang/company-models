@@ -3,7 +3,9 @@
 1. manifest.csv、site/*.html、ledger/*.json 一對一。
 2. 三張地圖的 dist/data.json：資料夾在 manifest 裡的個股都已接上閱讀頁（read），且閱讀頁檔存在；manifest 每一頁至少被一張地圖接上。
 3. Nomics 風格覆寫段：AI 算力地圖與 AI 軟體地圖的 template.html 逐字相同；實體 AI 地圖的 index.html 含同一段（去註解後）。
-用法：python3 markets/stock_pages/check.py"""
+4. 每頁內文的評等、目標價、模型版本和地圖現值一致（body_facts.py，2026-12-26）。加 --body（發布內文前必跑，publish_stock_pages.sh 已接）
+   不一致即失敗；不加時只提醒，因為每週自動換價只換價格框，擋下會讓所有頁面都停在舊價（框內另有「內文評等已過時」的提示）。
+用法：python3 markets/stock_pages/check.py [--body]"""
 import csv, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,12 +42,6 @@ for name, ms in maps():
             if rd["page"] != f"stocks/{folder}.html" or folder not in site:
                 err.append(f"{name}：{folder} 接到不存在的閱讀頁 {rd['page']}")
 notes = []
-d = json.load(open(os.path.join(ROOT, "markets/invest_map/dist/data.json"), encoding="utf-8"))
-RM = {r["folder"]: r for r in rows}
-for m in d["models"].values():
-    r = RM.get(m["folder"])
-    if r and r["model_version"] and r["model_version"] != m["ver"]:
-        notes.append(f"{r['name']}：閱讀頁讀模型 {r['model_version']}，地圖已讀 {m['ver']}（分頁會註明；宜重出閱讀頁）")
 if mf - linked:
     err.append(f"這些閱讀頁沒有任何地圖接上：{sorted(mf - linked)}")
 
@@ -59,6 +55,11 @@ if skin(c) != skin(s):
 p = open(os.path.join(ROOT, "physical_ai/map/dist/index.html"), encoding="utf-8").read()
 if re.sub(r"/\*.*?\*/", "", skin(c), flags=re.S) not in p:
     err.append("實體 AI 地圖 index.html 沒有最新的 Nomics 風格覆寫段（請重跑 physical_ai/map/build_html.py）")
+
+sys.path.insert(0, HERE)
+from body_facts import mismatches
+for f, nm, _, _, why in mismatches():
+    (err if "--body" in sys.argv else notes).append(f"{nm}（{f}）內文過時：{why}；請重出內文")
 
 if err:
     print("核對未通過：", *err, sep="\n  ")

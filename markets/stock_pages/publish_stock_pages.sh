@@ -5,7 +5,7 @@
 set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel)
 SHA=$(git -C "$ROOT" rev-parse --short HEAD)
-python3 "$ROOT/markets/stock_pages/check.py" >/dev/null || { echo "停止：check.py 未通過" >&2; exit 1; }
+python3 "$ROOT/markets/stock_pages/check.py" --body || { echo "停止：check.py 未通過（內文與地圖不一致時要先重出內文）" >&2; exit 1; }
 N=$(ls "$ROOT/markets/stock_pages/site/"*.html | wc -l)
 WT=$(mktemp -d)
 git -C "$ROOT" fetch -q origin gh-pages
