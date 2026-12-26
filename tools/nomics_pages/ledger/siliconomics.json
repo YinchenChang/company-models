@@ -1,1192 +1,1038 @@
 [
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Blackwell 顆數（原始，百萬） 2026",
-  "value": 5.4,
-  "source": "SIF_UnitsPlat_bw［第2格］"
+  "value": 6.18,
+  "source": "SIF_UnitsShip_bw［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Blackwell 顆數（原始，百萬） 2027",
-  "value": 1.565748,
-  "source": "SIF_UnitsPlat_bw［第3格］"
+  "value": 1.595,
+  "source": "SIF_UnitsShip_bw［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Blackwell 顆數（原始，百萬） 2028",
   "value": 0.5,
-  "source": "SIF_UnitsPlat_bw［第4格］"
+  "source": "SIF_UnitsShip_bw［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Blackwell 顆數（原始，百萬） 2029",
   "value": 0.25,
-  "source": "SIF_UnitsPlat_bw［第5格］"
+  "source": "SIF_UnitsShip_bw［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin 顆數（原始，百萬） 2026",
-  "value": 1.7,
-  "source": "SIF_UnitsPlat_rb［第2格］"
+  "value": 0.43,
+  "source": "SIF_UnitsShip_rb［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin 顆數（原始，百萬） 2027",
-  "value": 4.371045,
-  "source": "SIF_UnitsPlat_rb［第3格］"
+  "value": 4.686,
+  "source": "SIF_UnitsShip_rb［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin 顆數（原始，百萬） 2028",
-  "value": 7,
-  "source": "SIF_UnitsPlat_rb［第4格］"
+  "value": 4.686,
+  "source": "SIF_UnitsShip_rb［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin 顆數（原始，百萬） 2029",
-  "value": 8.05,
-  "source": "SIF_UnitsPlat_rb［第5格］"
+  "value": 5.3889,
+  "source": "SIF_UnitsShip_rb［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin Ultra 顆數（原始，百萬） 2026",
   "value": 0,
-  "source": "SIF_UnitsPlat_ru［第2格］"
+  "source": "SIF_UnitsShip_ru［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin Ultra 顆數（原始，百萬） 2027",
-  "value": 0.195718,
-  "source": "SIF_UnitsPlat_ru［第3格］"
+  "value": 0.1,
+  "source": "SIF_UnitsShip_ru［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin Ultra 顆數（原始，百萬） 2028",
   "value": 2,
-  "source": "SIF_UnitsPlat_ru［第4格］"
+  "source": "SIF_UnitsShip_ru［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Rubin Ultra 顆數（原始，百萬） 2029",
   "value": 2.3,
-  "source": "SIF_UnitsPlat_ru［第5格］"
+  "source": "SIF_UnitsShip_ru［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Hopper 顆數（原始，百萬） 2026",
-  "value": 0.5,
-  "source": "SIF_UnitsPlat_hp［第2格］"
+  "value": 0.2,
+  "source": "SIF_UnitsShip_hp［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Hopper 顆數（原始，百萬） 2027",
   "value": 0,
-  "source": "SIF_UnitsPlat_hp［第3格］"
+  "source": "SIF_UnitsShip_hp［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Hopper 顆數（原始，百萬） 2028",
   "value": 0,
-  "source": "SIF_UnitsPlat_hp［第4格］"
+  "source": "SIF_UnitsShip_hp［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA Hopper 顆數（原始，百萬） 2029",
   "value": 0,
-  "source": "SIF_UnitsPlat_hp［第5格］"
+  "source": "SIF_UnitsShip_hp［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 顆數（原始，百萬） 2026",
   "value": 0.75,
-  "source": "SIF_UnitsPlat_amd［第2格］"
+  "source": "SIF_UnitsShip_amd［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 顆數（原始，百萬） 2027",
   "value": 1.5,
-  "source": "SIF_UnitsPlat_amd［第3格］"
+  "source": "SIF_UnitsShip_amd［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 顆數（原始，百萬） 2028",
   "value": 2,
-  "source": "SIF_UnitsPlat_amd［第4格］"
+  "source": "SIF_UnitsShip_amd［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 顆數（原始，百萬） 2029",
   "value": 2.3,
-  "source": "SIF_UnitsPlat_amd［第5格］"
+  "source": "SIF_UnitsShip_amd［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 顆數（原始，百萬） 2026",
   "value": 3.85,
-  "source": "SIF_UnitsPlat_tpu［第2格］"
+  "source": "SIF_UnitsShip_tpu［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 顆數（原始，百萬） 2027",
   "value": 5.5,
-  "source": "SIF_UnitsPlat_tpu［第3格］"
+  "source": "SIF_UnitsShip_tpu［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 顆數（原始，百萬） 2028",
   "value": 7,
-  "source": "SIF_UnitsPlat_tpu［第4格］"
+  "source": "SIF_UnitsShip_tpu［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 顆數（原始，百萬） 2029",
   "value": 8.05,
-  "source": "SIF_UnitsPlat_tpu［第5格］"
+  "source": "SIF_UnitsShip_tpu［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 顆數（原始，百萬） 2026",
   "value": 2,
-  "source": "SIF_UnitsPlat_trn［第2格］"
+  "source": "SIF_UnitsShip_trn［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 顆數（原始，百萬） 2027",
   "value": 2.5,
-  "source": "SIF_UnitsPlat_trn［第3格］"
+  "source": "SIF_UnitsShip_trn［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 顆數（原始，百萬） 2028",
   "value": 3,
-  "source": "SIF_UnitsPlat_trn［第4格］"
+  "source": "SIF_UnitsShip_trn［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 顆數（原始，百萬） 2029",
   "value": 3.45,
-  "source": "SIF_UnitsPlat_trn［第5格］"
+  "source": "SIF_UnitsShip_trn［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 顆數（原始，百萬） 2026",
   "value": 1,
-  "source": "SIF_UnitsPlat_oth［第2格］"
+  "source": "SIF_UnitsShip_oth［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 顆數（原始，百萬） 2027",
   "value": 4.5,
-  "source": "SIF_UnitsPlat_oth［第3格］"
+  "source": "SIF_UnitsShip_oth［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 顆數（原始，百萬） 2028",
   "value": 5,
-  "source": "SIF_UnitsPlat_oth［第4格］"
+  "source": "SIF_UnitsShip_oth［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 顆數（原始，百萬） 2029",
   "value": 5.75,
-  "source": "SIF_UnitsPlat_oth［第5格］"
+  "source": "SIF_UnitsShip_oth［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（原始） 2026",
-  "value": 15.2,
-  "source": "SIF_UnitsPlat_Total［第2格］"
+  "value": 14.41,
+  "source": "SIF_UnitsShip_Total［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（原始） 2027",
-  "value": 20.132511,
-  "source": "SIF_UnitsPlat_Total［第3格］"
+  "value": 20.381,
+  "source": "SIF_UnitsShip_Total［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（原始） 2028",
-  "value": 26.5,
-  "source": "SIF_UnitsPlat_Total［第4格］"
+  "value": 24.186,
+  "source": "SIF_UnitsShip_Total［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（原始） 2029",
-  "value": 30.15,
-  "source": "SIF_UnitsPlat_Total［第5格］"
+  "value": 27.4889,
+  "source": "SIF_UnitsShip_Total［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（基準） 2026",
-  "value": 15.2,
-  "source": "SIF_UnitsPlat_Total_Base［第2格］"
+  "value": 14.41,
+  "source": "SIF_UnitsShip_Total_Base［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（基準） 2027",
-  "value": 20.132511,
-  "source": "SIF_UnitsPlat_Total_Base［第3格］"
+  "value": 20.381,
+  "source": "SIF_UnitsShip_Total_Base［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（基準） 2028",
-  "value": 17.3098306064792,
-  "source": "SIF_UnitsPlat_Total_Base［第4格］"
+  "value": 17.586528007658,
+  "source": "SIF_UnitsShip_Total_Base［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "顆數合計（基準） 2029",
-  "value": 16.7932612027074,
-  "source": "SIF_UnitsPlat_Total_Base［第5格］"
+  "value": 16.0415290330053,
+  "source": "SIF_UnitsShip_Total_Base［第5格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 基準顆數（百萬）2026",
-  "value": 7.6000000000000005,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 6.81,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 基準顆數（百萬）2027",
-  "value": 6.132510999999999,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 6.381,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 基準顆數（百萬）2028",
-  "value": 6.205410972134053,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 5.2252042612681056,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 基準顆數（百萬）2029",
-  "value": 5.904098465960147,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 4.632855255762355,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 基準顆數（百萬）2026",
   "value": 0.75,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 基準顆數（百萬）2027",
   "value": 1.5,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 基準顆數（百萬）2028",
-  "value": 1.3064023099229585,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 1.454273381928223,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AMD 基準顆數（百萬）2029",
-  "value": 1.2810779690290885,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 1.3421969149697583,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 基準顆數（百萬）2026",
   "value": 3.85,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 基準顆數（百萬）2027",
   "value": 5.5,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 基準顆數（百萬）2028",
-  "value": 4.5724080847303545,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 5.08995683674878,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "Google TPU 基準顆數（百萬）2029",
-  "value": 4.48377289160181,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 4.697689202394155,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 基準顆數（百萬）2026",
   "value": 2.0,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 基準顆數（百萬）2027",
   "value": 2.5,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 基準顆數（百萬）2028",
-  "value": 1.9596034648844376,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 2.1814100728923345,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "AWS Trainium 基準顆數（百萬）2029",
-  "value": 1.921616953543633,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 2.0132953724546376,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 基準顆數（百萬）2026",
   "value": 1.0,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 基準顆數（百萬）2027",
   "value": 4.5,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 基準顆數（百萬）2028",
-  "value": 3.2660057748073963,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 3.6356834548205574,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "其他 ASIC 基準顆數（百萬）2029",
-  "value": 3.2026949225727215,
-  "source": "平台原始顆數 ×（SIF_UnitsPlat_Total_Base ÷ SIF_UnitsPlat_Total）"
+  "value": 3.355492287424396,
+  "source": "平台原始顆數 ×（SIF_UnitsShip_Total_Base ÷ SIF_UnitsShip_Total）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 顆數占比 2026",
-  "value": 0.5000000000000001,
-  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsPlat_Total_Base"
+  "value": 0.47258848022206795,
+  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsShip_Total_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 顆數占比 2027",
-  "value": 0.3046073587144693,
-  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsPlat_Total_Base"
+  "value": 0.31308571708944605,
+  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsShip_Total_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 顆數占比 2028",
-  "value": 0.3584905660377359,
-  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsPlat_Total_Base"
+  "value": 0.29711403291160177,
+  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsShip_Total_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
+  "fig": "圖3",
   "label": "NVIDIA 顆數占比 2029",
-  "value": 0.351575456053068,
-  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsPlat_Total_Base"
+  "value": 0.2888038444608551,
+  "source": "NVIDIA 基準顆數 ÷ SIF_UnitsShip_Total_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1",
-  "label": "基準部署GW 2028÷2027−1",
-  "value": 0.13236901858548245,
-  "source": "SIF_DeployGW_Base［第3格÷第2格−1］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "每顆 IT 資本支出 GB（千美元）",
   "value": 66.1944444444444,
   "source": "SIF_it_GB"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "每顆 IT 資本支出 VR（千美元）",
   "value": 128.833333333333,
   "source": "SIF_it_VR"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "每顆 IT 資本支出 RU（千美元）",
   "value": 257.166666666667,
   "source": "SIF_it_RU"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "每顆 IT 資本支出 Hopper（千美元）",
   "value": 38.3125,
   "source": "SIF_it_HP"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "Rubin 每封裝 NVIDIA 營收（千美元）",
   "value": 114.08,
   "source": "SIF_ppr_rb"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 營收 ÷ IT 資本支出（GB300）",
   "value": 0.7717,
   "source": "SIF_nvr_GB300"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 營收 ÷ IT 資本支出（Hopper）",
   "value": 0.7027,
   "source": "SIF_nvr_H100"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AMD 每顆金額（千美元）",
   "value": 30,
   "source": "SIF_pa_amd"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "TPU 每顆金額（千美元）",
   "value": 12,
   "source": "SIF_pa_tpu"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "Trainium 每顆金額（千美元）",
   "value": 8,
   "source": "SIF_pa_trn"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "其他 ASIC 每顆金額（千美元）",
   "value": 8,
   "source": "SIF_pa_oth"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA Blackwell 每顆金額（千美元）",
   "value": 51.08225277777775,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA Rubin 每顆金額（千美元）",
   "value": 114.08,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA Rubin Ultra 每顆金額（千美元）",
   "value": 227.717257438552,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA Hopper 每顆金額（千美元）",
   "value": 26.922193749999998,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AMD 每顆金額（千美元）",
   "value": 30,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "Google TPU 每顆金額（千美元）",
   "value": 12,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AWS Trainium 每顆金額（千美元）",
   "value": 8,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "其他 ASIC 每顆金額（千美元）",
   "value": 8,
   "source": "見圖 1b 說明的每顆金額算式"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
+  "label": "HBM 成本轉嫁比例",
+  "value": 1,
+  "source": "SIF_pa_hbm_pass"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖3",
   "label": "GPU／ASIC 晶片金額（十億美元） 2026",
-  "value": 575.941261875,
+  "value": 462.827160916667,
   "source": "SIF_GpuAsicMkt_Base［第1格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "GPU／ASIC 晶片金額（十億美元） 2027",
-  "value": 790.199114913658,
+  "value": 862.941998924411,
   "source": "SIF_GpuAsicMkt_Base［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "GPU／ASIC 晶片金額（十億美元） 2028",
-  "value": 971.659998921311,
+  "value": 948.229088831581,
   "source": "SIF_GpuAsicMkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "GPU／ASIC 晶片金額（十億美元） 2029",
-  "value": 943.57756329934,
+  "value": 857.12171025653,
   "source": "SIF_GpuAsicMkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 晶片金額（十億美元）2026",
-  "value": 483.24126187499985,
+  "value": 370.12716091666647,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 晶片金額（十億美元）2027",
-  "value": 623.1991149136584,
+  "value": 638.8267989244107,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 晶片金額（十億美元）2028",
-  "value": 835.7941586893235,
+  "value": 738.4469540869965,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 晶片金額（十億美元）2029",
-  "value": 810.3454545203177,
+  "value": 671.8489015487885,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AMD 晶片金額（十億美元）2026",
   "value": 22.5,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AMD 晶片金額（十億美元）2027",
-  "value": 45.0,
+  "value": 54.460800000000006,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AMD 晶片金額（十億美元）2028",
-  "value": 39.192069297688754,
+  "value": 54.02358027561074,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AMD 晶片金額（十億美元）2029",
-  "value": 38.43233907087266,
+  "value": 48.336354960025474,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "Google TPU 晶片金額（十億美元）2026",
   "value": 46.2,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "Google TPU 晶片金額（十億美元）2027",
-  "value": 66.0,
+  "value": 90.7324,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "Google TPU 晶片金額（十億美元）2028",
-  "value": 54.86889701676425,
+  "value": 85.33536594910149,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "Google TPU 晶片金額（十億美元）2029",
-  "value": 53.80527469922173,
+  "value": 75.20331462090621,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AWS Trainium 晶片金額（十億美元）2026",
   "value": 16.0,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AWS Trainium 晶片金額（十億美元）2027",
-  "value": 20.0,
+  "value": 26.497,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AWS Trainium 晶片金額（十億美元）2028",
-  "value": 15.6768277190755,
+  "value": 25.413427349195697,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "AWS Trainium 晶片金額（十億美元）2029",
-  "value": 15.372935628349063,
+  "value": 22.396703041334373,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "其他 ASIC 晶片金額（十億美元）2026",
   "value": 8.0,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "其他 ASIC 晶片金額（十億美元）2027",
-  "value": 36.0,
+  "value": 52.425000000000004,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "其他 ASIC 晶片金額（十億美元）2028",
-  "value": 26.12804619845917,
+  "value": 45.009761170678495,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "其他 ASIC 晶片金額（十億美元）2029",
-  "value": 25.621559380581772,
+  "value": 39.336436085476194,
   "source": "平台基準顆數 × 每顆金額，同廠商加總"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 金額占比 2026",
-  "value": 0.8390460865779759,
+  "value": 0.7997092482290794,
   "source": "NVIDIA 晶片金額 ÷ SIF_GpuAsicMkt_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 金額占比 2027",
-  "value": 0.7886608617395789,
+  "value": 0.7402893818132134,
   "source": "NVIDIA 晶片金額 ÷ SIF_GpuAsicMkt_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 金額占比 2028",
-  "value": 0.8601714175917304,
+  "value": 0.7787642910184479,
   "source": "NVIDIA 晶片金額 ÷ SIF_GpuAsicMkt_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "NVIDIA 金額占比 2029",
-  "value": 0.8588011055358696,
+  "value": 0.7838430569536134,
   "source": "NVIDIA 晶片金額 ÷ SIF_GpuAsicMkt_Base"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片顆數占比 2026",
-  "value": 0.4506578947368421,
+  "value": 0.4753643303261624,
   "source": "（TPU＋Trainium＋其他 ASIC）基準顆數 ÷ 合計"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片金額占比 2026",
-  "value": 0.12188742958172694,
+  "value": 0.1516764916323477,
   "source": "（TPU＋Trainium＋其他 ASIC）金額 ÷ 合計"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片顆數占比 2027",
-  "value": 0.6208862868620809,
+  "value": 0.6133163240272803,
   "source": "（TPU＋Trainium＋其他 ASIC）基準顆數 ÷ 合計"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片金額占比 2027",
-  "value": 0.15439146627408007,
+  "value": 0.19660000348976045,
   "source": "（TPU＋Trainium＋其他 ASIC）金額 ÷ 合計"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片顆數占比 2028",
-  "value": 0.5660377358490566,
+  "value": 0.6201935003721161,
   "source": "（TPU＋Trainium＋其他 ASIC）基準顆數 ÷ 合計"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片金額占比 2028",
-  "value": 0.09949341440588412,
+  "value": 0.1642625777921482,
   "source": "（TPU＋Trainium＋其他 ASIC）金額 ÷ 合計"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片顆數占比 2029",
-  "value": 0.5721393034825871,
+  "value": 0.6275260195933632,
   "source": "（TPU＋Trainium＋其他 ASIC）基準顆數 ÷ 合計"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖1b",
+  "fig": "圖3",
   "label": "自研晶片金額占比 2029",
-  "value": 0.10046844413793893,
+  "value": 0.15976313761406485,
   "source": "（TPU＋Trainium＋其他 ASIC）金額 ÷ 合計"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 平均每顆金額（千美元）2026",
-  "value": 63.584376562499976,
-  "source": "NVIDIA 晶片金額 ÷ NVIDIA 基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "自研晶片平均每顆金額（千美元）2026",
-  "value": 10.248175182481752,
-  "source": "自研晶片金額 ÷ 自研晶片基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 平均每顆金額（千美元）2027",
-  "value": 101.62217644838444,
-  "source": "NVIDIA 晶片金額 ÷ NVIDIA 基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "自研晶片平均每顆金額（千美元）2027",
-  "value": 9.76,
-  "source": "自研晶片金額 ÷ 自研晶片基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 平均每顆金額（千美元）2028",
-  "value": 134.68796223852556,
-  "source": "NVIDIA 晶片金額 ÷ NVIDIA 基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "自研晶片平均每顆金額（千美元）2028",
-  "value": 9.866666666666667,
-  "source": "自研晶片金額 ÷ 自研晶片基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 平均每顆金額（千美元）2029",
-  "value": 137.2513448399164,
-  "source": "NVIDIA 晶片金額 ÷ NVIDIA 基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "自研晶片平均每顆金額（千美元）2029",
-  "value": 9.866666666666667,
-  "source": "自研晶片金額 ÷ 自研晶片基準顆數"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2026",
-  "value": 15.05,
-  "source": "SIF_CpuMktNV_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2027",
-  "value": 14.5484035,
-  "source": "SIF_CpuMktNV_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2028",
-  "value": 15.3502271415948,
-  "source": "SIF_CpuMktNV_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 整櫃 Grace／Vera 金額（十億美元） 2029",
-  "value": 14.6906223622357,
-  "source": "SIF_CpuMktNV_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2026",
-  "value": 0.8347273236346848,
-  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2027",
-  "value": 0.7846969034610501,
-  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2028",
-  "value": 0.857926956054064,
-  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 金額占比（扣除整櫃 CPU）2029",
-  "value": 0.8565680031580442,
-  "source": "（NVIDIA 晶片金額 − SIF_CpuMktNV_Base）÷（SIF_GpuAsicMkt_Base − SIF_CpuMktNV_Base）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "整櫃 CPU 占 NVIDIA 金額 2026",
-  "value": 0.031143863712310618,
-  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "整櫃 CPU 占 NVIDIA 金額 2027",
-  "value": 0.02334471142824973,
-  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "整櫃 CPU 占 NVIDIA 金額 2028",
-  "value": 0.01836603783599868,
-  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "整櫃 CPU 占 NVIDIA 金額 2029",
-  "value": 0.018128839102246563,
-  "source": "SIF_CpuMktNV_Base ÷ NVIDIA 晶片金額"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 金額占比 2027（其他廠商每顆金額全取高值）",
-  "value": 0.7132880236181135,
-  "source": "NVIDIA 金額 ÷（NVIDIA 金額＋其他四類基準顆數 × SIF_pa_*_hi）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖1b",
-  "label": "NVIDIA 金額占比 2027（其他廠商每顆金額全取低值）",
-  "value": 0.8511333901122601,
-  "source": "同上，取 SIF_pa_*_lo"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2026",
-  "value": 560.891261875,
+  "value": 449.392160916667,
   "source": "SIF_GpuAsicMktExCpu_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2027",
-  "value": 775.650711413658,
+  "value": 847.786998924411,
   "source": "SIF_GpuAsicMktExCpu_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2028",
-  "value": 956.309771779716,
+  "value": 935.347862351152,
   "source": "SIF_GpuAsicMktExCpu_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 市場（十億美元） 2029",
-  "value": 928.886940937105,
+  "value": 845.612517601633,
   "source": "SIF_GpuAsicMktExCpu_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器 CPU 市場（十億美元） 2026",
-  "value": 29.65,
+  "value": 27.735,
   "source": "SIF_CpuMkt_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器 CPU 市場（十億美元） 2027",
-  "value": 44.942126,
+  "value": 44.9275,
   "source": "SIF_CpuMkt_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器 CPU 市場（十億美元） 2028",
-  "value": 48.091935034039,
+  "value": 47.2257102363916,
   "source": "SIF_CpuMkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器 CPU 市場（十億美元） 2029",
-  "value": 50.769676903044,
+  "value": 46.9801599816476,
   "source": "SIF_CpuMkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器組裝 市場（十億美元） 2026",
-  "value": 634.616531285011,
+  "value": 547.065747662529,
   "source": "SIF_AsmMkt_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器組裝 市場（十億美元） 2027",
-  "value": 832.916426220893,
+  "value": 845.940188389392,
   "source": "SIF_AsmMkt_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器組裝 市場（十億美元） 2028",
-  "value": 943.168756123481,
+  "value": 892.182374619514,
   "source": "SIF_AsmMkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器組裝 市場（十億美元） 2029",
-  "value": 916.166041271227,
+  "value": 814.288983251299,
   "source": "SIF_AsmMkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 電源 市場（十億美元） 2026",
-  "value": 10.5297921189288,
+  "value": 9.09244673203915,
   "source": "SIF_PwrMkt_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 電源 市場（十億美元） 2027",
-  "value": 18.2717215360512,
+  "value": 18.5574243367202,
   "source": "SIF_PwrMkt_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 電源 市場（十億美元） 2028",
-  "value": 23.4490422347983,
+  "value": 22.1814198654992,
   "source": "SIF_PwrMkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 電源 市場（十億美元） 2029",
-  "value": 24.1175660749254,
+  "value": 21.4357086739401,
   "source": "SIF_PwrMkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "液冷 市場（十億美元） 2026",
-  "value": 4.5136875859587,
+  "value": 4.11728072569573,
   "source": "SIF_LiqMkt_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "液冷 市場（十億美元） 2027",
-  "value": 7.45922932815599,
+  "value": 7.57586435379833,
   "source": "SIF_LiqMkt_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "液冷 市場（十億美元） 2028",
-  "value": 10.3091838261912,
+  "value": 9.75188379250782,
   "source": "SIF_LiqMkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "液冷 市場（十億美元） 2029",
-  "value": 10.6030949843123,
+  "value": 9.42403783282837,
   "source": "SIF_LiqMkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 高速 PCB 市場（十億美元） 2026",
-  "value": 10.5297921189288,
+  "value": 9.09244673203915,
   "source": "SIF_PCBMkt_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 高速 PCB 市場（十億美元） 2027",
-  "value": 20.7688568126448,
+  "value": 21.0936056627387,
   "source": "SIF_PCBMkt_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 高速 PCB 市場（十億美元） 2028",
-  "value": 27.3112374264121,
+  "value": 25.8348301962873,
   "source": "SIF_PCBMkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 高速 PCB 市場（十億美元） 2029",
-  "value": 29.376535344041,
+  "value": 26.1098840375631,
   "source": "SIF_PCBMkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 銅箔基板 CCL 市場（十億美元） 2026",
-  "value": 8.18983831472237,
+  "value": 7.07190301380823,
   "source": "SIF_CCLMkt_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 銅箔基板 CCL 市場（十億美元） 2027",
-  "value": 16.0638885171117,
+  "value": 16.3150688960332,
   "source": "SIF_CCLMkt_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 銅箔基板 CCL 市場（十億美元） 2028",
-  "value": 21.0006863544002,
+  "value": 19.8654186736603,
   "source": "SIF_CCLMkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 銅箔基板 CCL 市場（十億美元） 2029",
-  "value": 22.1915104508862,
+  "value": 19.7238291617851,
   "source": "SIF_CCLMkt_Base［第4格］"
  },
  {
@@ -1207,582 +1053,568 @@
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "HBM 市場（十億美元） 2027",
-  "value": 170.34078352256,
+  "value": 170.37041344,
   "source": "SIF_HBM_Mkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "HBM 市場（十億美元） 2028",
-  "value": 176.445462938287,
+  "value": 181.772049987921,
   "source": "SIF_HBM_Mkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "HBM 市場（十億美元） 2029",
-  "value": 176.034236060558,
+  "value": 170.681050680113,
   "source": "SIF_HBM_Mkt_Base［第5格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "基準部署GW 2026",
-  "value": 23.3995380420639,
+  "value": 20.2054371823092,
   "source": "SIF_DeployGW_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "基準部署GW 2027",
-  "value": 30.452869226752,
+  "value": 30.9290405612004,
   "source": "SIF_DeployGW_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "基準部署GW 2028",
-  "value": 34.4838856394092,
+  "value": 32.6197350963224,
   "source": "SIF_DeployGW_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "基準部署GW 2029",
-  "value": 33.4966195485075,
+  "value": 29.7718176026946,
   "source": "SIF_DeployGW_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "HBM 2029÷2026",
-  "value": 3.187446901270814,
+  "value": 3.090516925973522,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 高速 PCB 2029÷2026",
-  "value": 2.7898495062625686,
+  "value": 2.8716015399418757,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 銅箔基板 CCL 2029÷2026",
-  "value": 2.709639628781667,
-  "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "液冷 2029÷2026",
-  "value": 2.349098111552224,
+  "value": 2.7890412415545547,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 電源 2029÷2026",
-  "value": 2.290412365460724,
+  "value": 2.357529200408386,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
-  "label": "AI 伺服器 CPU 2029÷2026",
-  "value": 1.7122993896473526,
+  "label": "液冷 2029÷2026",
+  "value": 2.288898537817315,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "GPU／ASIC 晶片 2029÷2026",
-  "value": 1.6560909468119265,
+  "value": 1.8816806147146814,
+  "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
+  "label": "AI 伺服器 CPU 2029÷2026",
+  "value": 1.6938943566485525,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "AI 伺服器組裝 2029÷2026",
-  "value": 1.4436529716868816,
+  "value": 1.4884663986560043,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "（對照）部署 GW 2029÷2026",
-  "value": 1.4315077284129587,
+  "value": 1.4734557502552437,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 相關 CPU 顆數（百萬） 2026",
-  "value": 6.875,
-  "source": "SIF_CpuUnits_Base［第1格］"
+  "fig": "圖1",
+  "label": "每 GW IT 設備（十億美元／GW）",
+  "value": 37.586352,
+  "source": "橋接表 Bridge「IT 設備」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "機架內 NAND（假設值）（十億美元／GW）",
+  "value": 4.052,
+  "source": "橋接表 Bridge「NAND／SSD（機架內）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "機架內 NAND：用規格核對得到的部分",
+  "value": 1.49924,
+  "source": "每 GW 機架數 × 每架 0.37 百萬美元（587.5 TB × $0.503/GB × 1.25；NVIDIA 參考架構、Lenovo 規格、企業級 SSD 現價）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "機架內 NAND：對不上的部分",
+  "value": 2.5527599999999997,
+  "source": "假設值 − 核對得到的部分"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "NVIDIA GPU 毛利（十億美元／GW）",
+  "value": 11.9850769152,
+  "source": "橋接表 Bridge「GPU 晶片：NVIDIA 毛利（設計）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "匣級加價殘差（十億美元／GW）",
+  "value": 5.607968,
+  "source": "橋接表 Bridge「殘差：匣級電路板、供電、NVIDIA／ODM 匣級加價」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "scale-out（十億美元／GW）",
+  "value": 3.40368,
+  "source": "橋接表 Bridge「scale-out：機架外（交換器、光模組、線纜；步驟 3 拆分）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "HBM（十億美元／GW）",
+  "value": 2.8063438848,
+  "source": "橋接表 Bridge「HBM」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "非 NVIDIA 機架內容（十億美元／GW）",
+  "value": 2.382576,
+  "source": "橋接表 Bridge「非 NVIDIA 機架內容（電源、冷卻、機構、整合）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "SuperNIC＋DPU（十億美元／GW）",
+  "value": 2.042208,
+  "source": "橋接表 Bridge「SuperNIC＋DPU（scale-out 端點，機架內）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "NVLink 交換晶片（十億美元／GW）",
+  "value": 0.85092,
+  "source": "橋接表 Bridge「scale-up：NVLink 交換晶片」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "NVLink 背板（十億美元／GW）",
+  "value": 0.85092,
+  "source": "橋接表 Bridge「scale-up：交換匣其他（含銅纜背板）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "LPDDR5X（十億美元／GW）",
+  "value": 1.474928,
+  "source": "橋接表 Bridge「非 HBM DRAM（LPDDR5X）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "台積電（十億美元／GW）",
+  "value": 0.8168832,
+  "source": "橋接表 Bridge「GPU 晶片＋CoWoS：台積電」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "CPU（十億美元／GW）",
+  "value": 0.72936,
+  "source": "橋接表 Bridge「CPU（Grace／Vera）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "其他製造（十億美元／GW）",
+  "value": 0.437616,
+  "source": "橋接表 Bridge「其他製造（基板、測試、良率損失）」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "儲存與管理（十億美元／GW）",
+  "value": 0.145872,
+  "source": "橋接表 Bridge「儲存與管理」D 欄（VR200、2027 年 HBM 價、NVIDIA 吸收）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "NVIDIA 能確認的份額",
+  "value": 0.43788460543337654,
+  "source": "（GPU 毛利＋網卡與 DPU＋NVLink＋CPU）÷ 每 GW IT 設備"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "NVIDIA 份額（殘差全歸 NVIDIA）",
+  "value": 0.5870868477792153,
+  "source": "上列＋匣級加價殘差 ÷ 每 GW IT 設備"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "記憶體份額（只算核對得到的）",
+  "value": 0.1537928417421302,
+  "source": "（HBM＋LPDDR＋核對得到的 NAND）÷ 每 GW IT 設備"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖1",
+  "label": "記憶體份額（NAND 用假設值）",
+  "value": 0.22171004743423886,
+  "source": "上列＋對不上規格的 NAND ÷ 每 GW IT 設備"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
-  "label": "AI 相關 CPU 顆數（百萬） 2027",
-  "value": 9.845,
-  "source": "SIF_CpuUnits_Base［第2格］"
+  "label": "HBM 2027÷2026",
+  "value": 3.084892226309549,
+  "source": "SIF_HBM_Mkt_Base 第3格÷第2格"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
-  "label": "AI 相關 CPU 顆數（百萬） 2028",
-  "value": 10.2062680462731,
-  "source": "SIF_CpuUnits_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 相關 CPU 顆數（百萬） 2029",
-  "value": 10.7123182779791,
-  "source": "SIF_CpuUnits_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "每顆加速器配的 CPU 2026",
-  "value": 0.452302631578947,
-  "source": "SIF_CpuPerAccel_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "每顆加速器配的 CPU 2027",
-  "value": 0.489010039532575,
-  "source": "SIF_CpuPerAccel_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "每顆加速器配的 CPU 2028",
-  "value": 0.589622641509434,
-  "source": "SIF_CpuPerAccel_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "每顆加速器配的 CPU 2029",
-  "value": 0.637893864013267,
-  "source": "SIF_CpuPerAccel_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 叢集另配的 CPU 金額（十億美元） 2026",
-  "value": 6.5,
-  "source": "SIF_CpuMktX_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 叢集另配的 CPU 金額（十億美元） 2027",
-  "value": 16.3937225,
-  "source": "SIF_CpuMktX_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 叢集另配的 CPU 金額（十億美元） 2028",
-  "value": 21.637288258099,
-  "source": "SIF_CpuMktX_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 叢集另配的 CPU 金額（十億美元） 2029",
-  "value": 25.1898918040611,
-  "source": "SIF_CpuMktX_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 伺服器 CPU 2029÷2026（cpx_29 取低值）",
-  "value": 1.2875120067795423,
-  "source": "（SIF_CpuMkt_Base 2029 − SIF_CpuMktX_Base 2029 ＋ 另配顆數 ÷ cpx_29 × cpx_29 低／高 × cpp_x）÷ SIF_CpuMkt_Base 2026"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AI 伺服器 CPU 2029÷2026（cpx_29 取高值）",
-  "value": 2.5618741553829683,
-  "source": "（SIF_CpuMkt_Base 2029 − SIF_CpuMktX_Base 2029 ＋ 另配顆數 ÷ cpx_29 × cpx_29 低／高 × cpp_x）÷ SIF_CpuMkt_Base 2026"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AMD＋Intel＋NVIDIA 伺服器 CPU 營收 2027（低：NVIDIA 用本庫上限）",
-  "value": 90.842126,
-  "source": "SIF_scpu_rev_amd27 ＋ SIF_scpu_rev_intc27 ＋ SIF_CpuMktNV_Base 2027 ＋ SIF_CpuMktX_Base 2027（另配全算 Vera）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "AMD＋Intel＋NVIDIA 伺服器 CPU 營收 2027（高：NVIDIA 用公司說法）",
-  "value": 99.9,
-  "source": "SIF_scpu_rev_amd27 ＋ SIF_scpu_rev_intc27 ＋ 2 × SIF_scpu_rev_nv27（FY2028 至少倍增）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "DIGITIMES 2027 全部伺服器 CPU（百萬顆）",
-  "value": 52.6,
-  "source": "SIF_scpu_tot_27b"
+  "label": "HBM 單價 2027÷2026",
+  "value": 2.0,
+  "source": "SIF_HBM_Price_Base 第3格÷第2格"
  },
  {
   "page": "Siliconomics",
   "fig": "圖3",
-  "label": "CoWoS 需求÷產能 2026",
-  "value": 0.808950438706787,
-  "source": "SIF_CoWoSUtil_Base［第1格］"
+  "label": "NVIDIA 金額占比 2027（其他廠商每顆金額取高值）",
+  "value": 0.6749772301423743,
+  "source": "NVIDIA 金額 ÷（NVIDIA＋其他四類顆數 × 高值單價）"
  },
  {
   "page": "Siliconomics",
   "fig": "圖3",
-  "label": "CoWoS 需求÷產能 2027",
-  "value": 0.77233667027417,
-  "source": "SIF_CoWoSUtil_Base［第2格］"
+  "label": "NVIDIA 金額占比 2027（其他廠商每顆金額取低值）",
+  "value": 0.7936308451764619,
+  "source": "同上，取低值"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "CoWoS 需求÷產能 2028",
-  "value": 0.59048956746926,
-  "source": "SIF_CoWoSUtil_Base［第3格］"
+  "fig": "圖4",
+  "label": "由晶片出貨推得的部署 GW 2026",
+  "value": 20.2054371823092,
+  "source": "baseline_status.json years.2026.supply_side"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "CoWoS 需求÷產能 2029",
-  "value": 0.47235674533247,
-  "source": "SIF_CoWoSUtil_Base［第4格］"
+  "fig": "圖4",
+  "label": "由晶片出貨推得的部署 GW 2027",
+  "value": 30.9290405612004,
+  "source": "baseline_status.json years.2027.supply_side"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 需求÷供給 2026",
+  "fig": "圖4",
+  "label": "由晶片出貨推得的部署 GW 2028",
+  "value": 44.860526915609,
+  "source": "baseline_status.json years.2028.supply_side"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "由晶片出貨推得的部署 GW 2029",
+  "value": 51.0172387691267,
+  "source": "baseline_status.json years.2029.supply_side"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "本層基準 GW 2026",
+  "value": 20.2054371823092,
+  "source": "baseline_status.json years.2026.sil_base"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "本層基準 GW 2027",
+  "value": 30.9290405612004,
+  "source": "baseline_status.json years.2027.sil_base"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "本層基準 GW 2028",
+  "value": 32.6197350963224,
+  "source": "baseline_status.json years.2028.sil_base"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "本層基準 GW 2029",
+  "value": 29.7718176026946,
+  "source": "baseline_status.json years.2029.sil_base"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "由機房推得（不含中國）GW 2026",
+  "value": 19.44,
+  "source": "baseline_status.json years.2026.converted"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "由機房推得（不含中國）GW 2027",
+  "value": 22.611,
+  "source": "baseline_status.json years.2027.converted"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "由機房推得（不含中國）GW 2028",
+  "value": 23.847,
+  "source": "baseline_status.json years.2028.converted"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "由機房推得（不含中國）GW 2029",
+  "value": 21.765,
+  "source": "baseline_status.json years.2029.converted"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "基準對機房差距 2026",
+  "value": 0.03937434065376544,
+  "source": "sil_base ÷ converted − 1"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "基準對機房差距 2027",
+  "value": 0.36787583747735164,
+  "source": "sil_base ÷ converted − 1"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "基準對機房差距 2028",
+  "value": 0.3678758374773514,
+  "source": "sil_base ÷ converted − 1"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "基準對機房差距 2029",
+  "value": 0.36787583747735364,
+  "source": "sil_base ÷ converted − 1"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表1",
+  "label": "買方資本支出推得（需求）",
+  "value": 4.87,
+  "source": "tools/nomics_pages/data/siliconomics_nv_readings.csv d27"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表1",
+  "label": "NVIDIA 指引推得",
+  "value": 6.34,
+  "source": "tools/nomics_pages/data/siliconomics_nv_readings.csv a27"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表1",
+  "label": "台積電封裝產能推得",
+  "value": 6.42,
+  "source": "tools/nomics_pages/data/siliconomics_nv_readings.csv p27"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表1",
+  "label": "HBM 供給推得",
+  "value": 6.64,
+  "source": "tools/nomics_pages/data/siliconomics_nv_readings.csv m27"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表1",
+  "label": "NVIDIA 2027 年基準顆數",
+  "value": 6.381,
+  "source": "SIF_UnitsShip_bw＋rb＋ru＋hp（2027）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表1",
+  "label": "NVIDIA 2026 年生產顆數",
+  "value": 7.6000000000000005,
+  "source": "SIF_UnitsPlat_bw＋rb＋hp（2026）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表1",
+  "label": "NVIDIA 2026 年認列出貨顆數",
+  "value": 6.81,
+  "source": "SIF_UnitsShip_bw＋rb＋hp（2026）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "NVIDIA 占 2027 年部署金額",
+  "value": 0.6322611663514485,
+  "source": "Σ（SIF_UnitsShip_* × SIF_it_*）÷ SIF_AIITCapex_Base（2027）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖5",
+  "label": "HBM 需求÷供給（基準） 2026",
   "value": 1,
   "source": "SIF_HBMUtil_Base［第1格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 需求÷供給 2027",
-  "value": 0.87425048702889,
+  "fig": "圖5",
+  "label": "HBM 需求÷供給（基準） 2027",
+  "value": 0.995126524615983,
   "source": "SIF_HBMUtil_Base［第2格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 需求÷供給 2028",
-  "value": 0.69393249725017,
+  "fig": "圖5",
+  "label": "HBM 需求÷供給（基準） 2028",
+  "value": 0.81358085149379,
   "source": "SIF_HBMUtil_Base［第3格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 需求÷供給 2029",
-  "value": 0.569806753952115,
+  "fig": "圖5",
+  "label": "HBM 需求÷供給（基準） 2029",
+  "value": 0.628756724760686,
   "source": "SIF_HBMUtil_Base［第4格］"
  },
  {
   "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 基準出貨年增 2028",
-  "value": 0.15093115296085124,
-  "source": "SIF_HBM_ShipEB_Base［第4格÷第3格−1］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 基準出貨年增 2029",
-  "value": 0.10852153614883431,
-  "source": "SIF_HBM_ShipEB_Base［第5格÷第4格−1］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 供給年增 2028",
-  "value": 0.4500000000000002,
-  "source": "SIF_HBM_SupplyEB［第4格÷第3格−1］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖3",
-  "label": "HBM 供給年增 2029",
-  "value": 0.3500000000000001,
-  "source": "SIF_HBM_SupplyEB［第5格÷第4格−1］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 供給 EB 2025",
-  "value": 2.22511470588235,
-  "source": "SIF_HBM_SupplyEB［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 供給 EB 2026",
-  "value": 3.782695,
-  "source": "SIF_HBM_SupplyEB［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 供給 EB 2027",
-  "value": 6.67267398,
-  "source": "SIF_HBM_SupplyEB［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 供給 EB 2028",
-  "value": 9.675377271,
-  "source": "SIF_HBM_SupplyEB［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 供給 EB 2029",
-  "value": 13.06175931585,
-  "source": "SIF_HBM_SupplyEB［第5格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 基準出貨 EB 2025",
-  "value": 2.22511470588235,
-  "source": "SIF_HBM_ShipEB_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 基準出貨 EB 2026",
-  "value": 3.782695,
-  "source": "SIF_HBM_ShipEB_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 基準出貨 EB 2027",
-  "value": 5.8335884768,
-  "source": "SIF_HBM_ShipEB_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 基準出貨 EB 2028",
-  "value": 6.71405871150256,
-  "source": "SIF_HBM_ShipEB_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 基準出貨 EB 2029",
-  "value": 7.44267867666828,
-  "source": "SIF_HBM_ShipEB_Base［第5格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 價格 $/GB 2025",
-  "value": 15.7295261711557,
-  "source": "SIF_HBM_Price_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 價格 $/GB 2026",
-  "value": 14.6,
-  "source": "SIF_HBM_Price_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 價格 $/GB 2027",
-  "value": 29.2,
-  "source": "SIF_HBM_Price_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 價格 $/GB 2028",
-  "value": 26.28,
-  "source": "SIF_HBM_Price_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖4",
-  "label": "HBM 價格 $/GB 2029",
-  "value": 23.652,
-  "source": "SIF_HBM_Price_Base［第5格］"
+  "fig": "圖5",
+  "label": "CoWoS 需求÷產能（基準） 2026",
+  "value": 0.808950438706787,
+  "source": "SIF_CoWoSUtil_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Siliconomics 基準新增GW 2026",
-  "value": 23.3995380420639,
-  "source": "baseline_status.json years.2026.sil_base"
+  "label": "CoWoS 需求÷產能（基準） 2027",
+  "value": 0.780385019021383,
+  "source": "SIF_CoWoSUtil_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Siliconomics 基準新增GW 2027",
-  "value": 30.452869226752,
-  "source": "baseline_status.json years.2027.sil_base"
+  "label": "CoWoS 需求÷產能（基準） 2028",
+  "value": 0.579311957654389,
+  "source": "SIF_CoWoSUtil_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Siliconomics 基準新增GW 2028",
-  "value": 34.4838856394092,
-  "source": "baseline_status.json years.2028.sil_base"
+  "label": "CoWoS 需求÷產能（基準） 2029",
+  "value": 0.440531786772017,
+  "source": "SIF_CoWoSUtil_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Siliconomics 基準新增GW 2029",
-  "value": 33.4966195485075,
-  "source": "baseline_status.json years.2029.sil_base"
+  "label": "ABF 供需缺口（基準） 2026",
+  "value": 0.0900000000000001,
+  "source": "SIF_ABFGap_Base［第1格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Wattonomics 換算值 2026",
-  "value": 21.052,
-  "source": "baseline_status.json years.2026.converted"
+  "label": "ABF 供需缺口（基準） 2027",
+  "value": 0.0715475905610321,
+  "source": "SIF_ABFGap_Base［第2格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Wattonomics 換算值 2027",
-  "value": 23.782,
-  "source": "baseline_status.json years.2027.converted"
+  "label": "ABF 供需缺口（基準） 2028",
+  "value": -0.089998879663076,
+  "source": "SIF_ABFGap_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Wattonomics 換算值 2028",
-  "value": 26.93,
-  "source": "baseline_status.json years.2028.converted"
+  "label": "ABF 供需缺口（基準） 2029",
+  "value": -0.19297646562211,
+  "source": "SIF_ABFGap_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "Wattonomics 換算值 2029",
-  "value": 26.159,
-  "source": "baseline_status.json years.2029.converted"
+  "label": "HBM 需求÷供給（用未縮放的晶片顆數）2026",
+  "value": 1.0,
+  "source": "SIF_HBM_DemandGrossEB ÷ SIF_HBM_SupplyEB"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "兩層差距 2026",
-  "value": 0.11151140234010537,
-  "source": "sil_base ÷ converted − 1"
+  "label": "HBM 需求÷供給（用未縮放的晶片顆數）2027",
+  "value": 0.9951265246159837,
+  "source": "SIF_HBM_DemandGrossEB ÷ SIF_HBM_SupplyEB"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "兩層差距 2027",
-  "value": 0.28050076640955335,
-  "source": "sil_base ÷ converted − 1"
+  "label": "HBM 需求÷供給（用未縮放的晶片顆數）2028",
+  "value": 1.1188829577765667,
+  "source": "SIF_HBM_DemandGrossEB ÷ SIF_HBM_SupplyEB"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
-  "label": "兩層差距 2028",
-  "value": 0.2805007664095507,
-  "source": "sil_base ÷ converted − 1"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "兩層差距 2029",
-  "value": 0.28050076640955335,
-  "source": "sil_base ÷ converted − 1"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "由晶片出貨直接推得的新增GW 2026",
-  "value": 23.3995380420639,
-  "source": "baseline_status.json years.2026.supply_side"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "由晶片出貨直接推得的新增GW 2027",
-  "value": 30.452869226752,
-  "source": "baseline_status.json years.2027.supply_side"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "由晶片出貨直接推得的新增GW 2028",
-  "value": 52.792138191248,
-  "source": "baseline_status.json years.2028.supply_side"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "由晶片出貨直接推得的新增GW 2029",
-  "value": 60.1385917361115,
-  "source": "baseline_status.json years.2029.supply_side"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "晶片直接推得對換算值差距 2026",
-  "value": 0.11151140234010537,
-  "source": "supply_side ÷ converted − 1"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "晶片直接推得對換算值差距 2027",
-  "value": 0.28050076640955335,
-  "source": "supply_side ÷ converted − 1"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "晶片直接推得對換算值差距 2028",
-  "value": 0.9603467579371705,
-  "source": "supply_side ÷ converted − 1"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "晶片直接推得對換算值差距 2029",
-  "value": 1.2989637117669446,
-  "source": "supply_side ÷ converted − 1"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "晶片層證據比例 2028",
-  "value": 0.236,
-  "source": "baseline_status.json years.2028.siliconomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "晶片層證據比例 2029",
-  "value": 0.079,
-  "source": "baseline_status.json years.2029.siliconomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖5",
-  "label": "由晶片出貨推得GW 2028÷2027−1",
-  "value": 0.7335686105029333,
-  "source": "supply_side 2028 ÷ 2027 − 1"
+  "label": "HBM 需求÷供給（用未縮放的晶片顆數）2029",
+  "value": 1.0774428482292862,
+  "source": "SIF_HBM_DemandGrossEB ÷ SIF_HBM_SupplyEB"
  },
  {
   "page": "Siliconomics",
@@ -1963,567 +1795,140 @@
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2026Q4",
-  "value": 0.081,
+  "value": 0.0165999999999999,
   "source": "快照 rows nq_7.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2027Q1（B）",
-  "value": 0.05,
+  "value": -0.025,
   "source": "快照 rows nqB_8.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2027Q2（B）",
-  "value": 0.02,
+  "value": -0.025,
   "source": "快照 rows nqB_9.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2027Q3（B）",
-  "value": -0.1,
+  "value": -0.075,
   "source": "快照 rows nqB_10.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2027Q4（B）",
-  "value": -0.2,
+  "value": -0.125,
   "source": "快照 rows nqB_11.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2028Q1（B）",
-  "value": -0.3,
+  "value": -0.1,
   "source": "快照 rows nqB_12.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2028Q2（B）",
-  "value": -0.25,
+  "value": -0.08,
   "source": "快照 rows nqB_13.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2028Q3（B）",
-  "value": -0.2,
+  "value": -0.06,
   "source": "快照 rows nqB_14.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2028Q4（B）",
-  "value": -0.1,
+  "value": -0.05,
   "source": "快照 rows nqB_15.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2029Q1（B）",
-  "value": 0.05,
+  "value": -0.04,
   "source": "快照 rows nqB_16.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2029Q2（B）",
-  "value": 0.05,
+  "value": -0.03,
   "source": "快照 rows nqB_17.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2029Q3（B）",
-  "value": 0.03,
+  "value": -0.02,
   "source": "快照 rows nqB_18.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "NAND 合約價季增 2029Q4（B）",
-  "value": 0.03,
+  "value": -0.02,
   "source": "快照 rows nqB_19.base"
  },
  {
   "page": "Siliconomics",
-  "fig": "表1",
-  "label": "每顆HBM GB 2026",
-  "value": 216.401315789474,
-  "source": "SIF_HBM_GBperUnit［第2格］"
+  "fig": "圖6",
+  "label": "NAND 供需平衡所需減產幅度 2027",
+  "value": -0.006891900826446307,
+  "source": "NAND 市場模型 Ann 頁情境 B：1 − 位元需求 ÷ 位元供給"
  },
  {
   "page": "Siliconomics",
-  "fig": "表1",
-  "label": "每顆HBM GB 2027",
-  "value": 251.964875717689,
-  "source": "SIF_HBM_GBperUnit［第3格］"
+  "fig": "圖6",
+  "label": "NAND 供需平衡所需減產幅度 2028",
+  "value": 0.15653515620161584,
+  "source": "NAND 市場模型 Ann 頁情境 B：1 − 位元需求 ÷ 位元供給"
  },
  {
   "page": "Siliconomics",
-  "fig": "表1",
-  "label": "每顆HBM GB 2028",
-  "value": 337.283018867925,
-  "source": "SIF_HBM_GBperUnit［第4格］"
+  "fig": "圖6",
+  "label": "NAND 供需平衡所需減產幅度 2029",
+  "value": 0.26508338554960464,
+  "source": "NAND 市場模型 Ann 頁情境 B：1 − 位元需求 ÷ 位元供給"
  },
  {
   "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW IT 資本支出（十億美元） 2026",
-  "value": 33.41403216,
-  "source": "SIF_ITCapexPerGW［第1格］"
+  "fig": "圖6",
+  "label": "DRAM 2028 年均價年增",
+  "value": -0.1953224931664378,
+  "source": "四季平均比"
  },
  {
   "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW IT 資本支出（十億美元） 2027",
-  "value": 37.586352,
-  "source": "SIF_ITCapexPerGW［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW IT 資本支出（十億美元） 2028",
-  "value": 37.586352,
-  "source": "SIF_ITCapexPerGW［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW IT 資本支出（十億美元） 2029",
-  "value": 37.586352,
-  "source": "SIF_ITCapexPerGW［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW AI 伺服器 CPU（百萬美元） 2026",
-  "value": 1267.11903229457,
-  "source": "SIF_CpuPerGW［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW AI 伺服器 CPU（百萬美元） 2027",
-  "value": 1475.79282810303,
-  "source": "SIF_CpuPerGW［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW AI 伺服器 CPU（百萬美元） 2028",
-  "value": 1394.6205348471,
-  "source": "SIF_CpuPerGW［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW AI 伺服器 CPU（百萬美元） 2029",
-  "value": 1515.66568768299,
-  "source": "SIF_CpuPerGW［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 伺服器組裝價值（十億美元） 2026",
-  "value": 27.1209,
-  "source": "SIF_ODMValPerGW［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 伺服器組裝價值（十億美元） 2027",
-  "value": 27.351,
-  "source": "SIF_ODMValPerGW［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 伺服器組裝價值（十億美元） 2028",
-  "value": 27.351,
-  "source": "SIF_ODMValPerGW［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 伺服器組裝價值（十億美元） 2029",
-  "value": 27.351,
-  "source": "SIF_ODMValPerGW［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 高速 PCB（百萬美元） 2026",
-  "value": 450,
-  "source": "SIF_PCBperGW［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 高速 PCB（百萬美元） 2027",
-  "value": 682,
-  "source": "SIF_PCBperGW［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 高速 PCB（百萬美元） 2028",
-  "value": 792,
-  "source": "SIF_PCBperGW［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 高速 PCB（百萬美元） 2029",
-  "value": 877,
-  "source": "SIF_PCBperGW［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 液冷（百萬美元，已導入者） 2026",
-  "value": 350.7208,
-  "source": "SIF_LiqPerGW［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 液冷（百萬美元，已導入者） 2027",
-  "value": 326.5912,
-  "source": "SIF_LiqPerGW［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 液冷（百萬美元，已導入者） 2028",
-  "value": 351.7136,
-  "source": "SIF_LiqPerGW［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "每 GW 液冷（百萬美元，已導入者） 2029",
-  "value": 351.7136,
-  "source": "SIF_LiqPerGW［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "液冷滲透率 2026",
-  "value": 0.55,
-  "source": "SIF_LiqPen_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "液冷滲透率 2027",
-  "value": 0.75,
-  "source": "SIF_LiqPen_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "液冷滲透率 2028",
-  "value": 0.85,
-  "source": "SIF_LiqPen_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表2",
-  "label": "液冷滲透率 2029",
-  "value": 0.9,
-  "source": "SIF_LiqPen_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "供給上限留餘 2026",
-  "value": 0,
-  "source": "SIF_CapHead_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "供給上限留餘 2027",
-  "value": 0.143836937853436,
-  "source": "SIF_CapHead_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "供給上限留餘 2028",
-  "value": 0.441062356875743,
-  "source": "SIF_CapHead_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "供給上限留餘 2029",
-  "value": 0.75498095286536,
-  "source": "SIF_CapHead_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "ABF 供需缺口 2026",
-  "value": 0.0900000000000001,
-  "source": "SIF_ABFGap_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "ABF 供需缺口 2027",
-  "value": 0.0491867487090416,
-  "source": "SIF_ABFGap_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "ABF 供需缺口 2028",
-  "value": -0.0975763800986846,
-  "source": "SIF_ABFGap_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "ABF 供需缺口 2029",
-  "value": -0.173718566363424,
-  "source": "SIF_ABFGap_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受CoWoS限制的可支撐GW 2026",
-  "value": 28.9257993103646,
-  "source": "SIF_CapGW_CoWoS_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受CoWoS限制的可支撐GW 2027",
-  "value": 39.4295265249306,
-  "source": "SIF_CapGW_CoWoS_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受CoWoS限制的可支撐GW 2028",
-  "value": 58.3988059047367,
-  "source": "SIF_CapGW_CoWoS_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受CoWoS限制的可支撐GW 2029",
-  "value": 70.9138164734596,
-  "source": "SIF_CapGW_CoWoS_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受HBM限制的可支撐GW 2026",
-  "value": 23.3995380420639,
-  "source": "SIF_CapGW_HBM_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受HBM限制的可支撐GW 2027",
-  "value": 34.8331166851791,
-  "source": "SIF_CapGW_HBM_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受HBM限制的可支撐GW 2028",
-  "value": 49.6934295137606,
-  "source": "SIF_CapGW_HBM_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "只受HBM限制的可支撐GW 2029",
-  "value": 58.785929293008,
-  "source": "SIF_CapGW_HBM_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "混合鍵合占HBM工序 2025",
-  "value": 0,
-  "source": "SIF_HBMHybrid_Base［第1格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "混合鍵合占HBM工序 2026",
-  "value": 0,
-  "source": "SIF_HBMHybrid_Base［第2格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "混合鍵合占HBM工序 2027",
-  "value": 0,
-  "source": "SIF_HBMHybrid_Base［第3格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "混合鍵合占HBM工序 2028",
-  "value": 0.05,
-  "source": "SIF_HBMHybrid_Base［第4格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "混合鍵合占HBM工序 2029",
-  "value": 0.15,
-  "source": "SIF_HBMHybrid_Base［第5格］"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "CPO 滲透率 2026",
-  "value": 0.01,
-  "source": "SIF_cpo_Base_26"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "CPO 滲透率 2027",
-  "value": 0.03,
-  "source": "SIF_cpo_Base_27"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "CPO 滲透率 2028",
-  "value": 0.05,
-  "source": "SIF_cpo_Base_28"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表3",
-  "label": "CPO 滲透率 2029",
-  "value": 0.08,
-  "source": "SIF_cpo_Base_29"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "W 證據比例 2026",
-  "value": 0.857,
-  "source": "baseline_status.json years.2026.wattonomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "S 證據比例 2026",
-  "value": 0.789,
-  "source": "baseline_status.json years.2026.siliconomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "狀態 2026",
-  "value": "有條件一致",
-  "source": "baseline_status.json years.2026.label"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "W 證據比例 2027",
-  "value": 0.469,
-  "source": "baseline_status.json years.2027.wattonomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "S 證據比例 2027",
-  "value": 0.448,
-  "source": "baseline_status.json years.2027.siliconomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "狀態 2027",
-  "value": "待定（對帳中）；2027 年 NVIDIA 顆數為自建估計（區間 400–839 萬封裝），2027 年 2 月重估",
-  "source": "baseline_status.json years.2027.label"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "W 證據比例 2028",
-  "value": 0.515,
-  "source": "baseline_status.json years.2028.wattonomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "S 證據比例 2028",
-  "value": 0.236,
-  "source": "baseline_status.json years.2028.siliconomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "狀態 2028",
-  "value": "待定（水準＝連續法，對帳中）",
-  "source": "baseline_status.json years.2028.label"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "W 證據比例 2029",
-  "value": 0.229,
-  "source": "baseline_status.json years.2029.wattonomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "S 證據比例 2029",
-  "value": 0.079,
-  "source": "baseline_status.json years.2029.siliconomics.evidence_share.base"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "狀態 2029",
-  "value": "連續法（前一年待定，對帳中）",
-  "source": "baseline_status.json years.2029.label"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "2025 NVIDIA 對帳比值",
-  "value": 1.07963230004684,
-  "source": "baseline_status.json c0_actuals.2025.ratio"
- },
- {
-  "page": "Siliconomics",
-  "fig": "表5",
-  "label": "2026 NVIDIA 上半年實績 ÷ 層級同期間 − 1",
-  "value": -0.26755285930948347,
-  "source": "baseline_status.json years.2026.c0_point 文字中的兩個數字相除"
+  "fig": "圖6",
+  "label": "NAND 2028 年均價年增",
+  "value": -0.3013306739690996,
+  "source": "四季平均比"
  },
  {
   "page": "Siliconomics",
   "fig": "頁首",
   "label": "Siliconomics 模型版本與日期",
-  "value": "v0.24｜2026-12-18",
-  "source": "20261218_Siliconomics_v0.24.xlsx"
+  "value": "v0.26｜2026-12-26",
+  "source": "20261226_Siliconomics_v0.26.xlsx"
  },
  {
   "page": "Siliconomics",
   "fig": "頁首",
   "label": "本頁最後更新",
-  "value": "2026-12-22",
+  "value": "2026-12-26",
   "source": "lib.UPDATED"
  }
 ]

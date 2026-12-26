@@ -1,5 +1,5 @@
 """Siliconomics 閱讀頁：每蓋 1 GW 錢分給誰、哪個環節成長快、缺不缺、兩層需求對不對得上。
-資料：company-models siliconomics/data/siliconomics_snapshot_v0.26.json 與 baseline_status.json（模型計算後匯出）。"""
+資料：company-models siliconomics/data/CURRENT_SNAPSHOT 所指快照與 baseline_status.json（模型計算後匯出）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
 import json, re, sys
@@ -7,7 +7,7 @@ from lib import *
 
 P = "Siliconomics"
 B = os.path.join(ROOT, "siliconomics/data/")
-D = json.load(open(B + "siliconomics_snapshot_v0.26.json"))
+D = json.load(open(B + open(B + "CURRENT_SNAPSHOT").read().split()[0]))
 ST = json.load(open(B + "baseline_status.json"))
 N = D["names"]
 ROWS = {r["id"]: r for r in D["rows"] if "id" in r}
@@ -157,6 +157,7 @@ cards.append(card("c3", "圖 3｜晶片金額與份額", "自研晶片搶走 NVI
     "金額＝出貨顆數 × 每顆金額，合計與模型一致（本頁重算後核對）。NVIDIA 2026 年顆數由公司營收推算，每顆金額為模型推導值。AMD 與自研晶片的每顆金額在 2026 年基準上，加上 HBM 成本變動的全額轉嫁（假設）。2028 年起的平台比例是假設。Rubin Ultra 沿用 NVIDIA 展示過的四晶粒規格；多家報導稱量產版改為兩晶粒，NVIDIA 未證實，若成立，2028 年由晶片推得的部署量約少 15%。",
     f"{SN}：SIF_UnitsShip_*、SIF_GpuAsicMkt_Base、SIF_it_*、SIF_nvr_*、SIF_ppr_rb、SIF_pa_*、SIF_HBM_GBperUnit、SIF_HBM_Price_Base。"))
 
+_s1 = lambda v: v[0] if isinstance(v, list) else v
 # ---------- 圖4 供給側與需求側
 yrs = ST["years"]
 sup_ = [reg(P, "圖4", f"由晶片出貨推得的部署 GW {y}", yrs[str(y)]["supply_side"], f"baseline_status.json years.{y}.supply_side") for y in Y4]
@@ -170,12 +171,13 @@ nv27 = reg(P, "表1", "NVIDIA 2027 年基準顆數", grp["NVIDIA"][1], "SIF_Unit
 prod26 = reg(P, "表1", "NVIDIA 2026 年生產顆數", sum(N[f"SIF_UnitsPlat_{k}"][1] for k in ("bw", "rb", "hp")), "SIF_UnitsPlat_bw＋rb＋hp（2026）")
 ship26 = reg(P, "表1", "NVIDIA 2026 年認列出貨顆數", grp["NVIDIA"][0], "SIF_UnitsShip_bw＋rb＋hp（2026）")
 r_d = float([r for r in RD if r["key"] == "d27"][0]["value"])
+nvs27 = reg(P, "圖4", "NVIDIA 占 2027 年部署金額", sum(N[f"SIF_UnitsShip_{k}"][2 if len(N[f"SIF_UnitsShip_{k}"]) == 5 else 1] * _s1(N[f"SIF_it_{m}"]) for k, m in (("bw", "GB"), ("rb", "VR"), ("ru", "RU"))) / N["SIF_AIITCapex_Base"][1] / 1.0, "Σ（SIF_UnitsShip_* × SIF_it_*）÷ SIF_AIITCapex_Base（2027）")
 assert abs(dif[0]) < 0.15 and dif[1] > 0.25 and r_d < nv27
 t1rows = [["2026 年｜封裝產出（生產）", fmt(prod26, 2), "券商估計", "上游（台積電、HBM、測試）用這個"], ["2026 年｜NVIDIA 認列出貨", fmt(ship26, 2), "公司營收推算", "下游（伺服器、電源、散熱）用這個"]]
 t1rows += [[f"2027 年｜{esc(r['label'])}", fmt(float(r["value"]), 2), esc(r["kind"]), esc(r["method"])] for r in RD]
 t1rows += [["2027 年｜<b>本層採用（中位）</b>", f"<b>{fmt(nv27, 2)}</b>", "自建估計", "2027 年 2 月 NVIDIA 年報後重估"]]
 cards.append(card("c4", "圖 4｜兩條路對不對得上", "從晶片出貨算的部署量，和從機房算的一樣嗎？",
-    f"<b>2026 年對得上</b>：晶片這邊 {fmt(sil[0], 1)} GW、機房那邊 {fmt(conv[0], 1)} GW，差 {pct(dif[0])}，而且兩邊各自用公司實績校準。<b>2027 年對不上</b>：晶片這邊 {fmt(sil[1], 1)} GW，比機房那邊 {fmt(conv[1], 1)} GW 高 <b>{pct(dif[1])}</b>，目前沒有解釋，可能是庫存、時間差或其中一邊高估，現有資料分不出來。要注意晶片這邊的 2027 年主要靠 NVIDIA 自己的指引與供給上限推得，<b>不是獨立驗證</b>；唯一從買方預算推的讀數是 {fmt(r_d, 2)} 百萬顆，比本層採用的 {fmt(nv27, 2)} 低 {pct(1 - r_d / nv27)}。硬體個股目前讀較高的那一側，如果機房這邊才對，它們 2027 年起的營收預期要下修。",
+    f"<b>2026 年對得上</b>：晶片這邊 {fmt(sil[0], 1)} GW、機房那邊 {fmt(conv[0], 1)} GW，差 {pct(dif[0])}，而且兩邊各自用公司實績校準。<b>2027 年對不上</b>：晶片這邊 {fmt(sil[1], 1)} GW，比機房那邊 {fmt(conv[1], 1)} GW 高 <b>{pct(dif[1])}</b>，目前沒有解釋，可能是庫存、時間差或其中一邊高估，現有資料分不出來。一條線索是兩邊假設的 NVIDIA 占比不同：晶片這邊占部署金額約 {pct(nvs27)}，機房那邊約 55%。要注意晶片這邊的 2027 年主要靠 NVIDIA 自己的指引與供給上限推得，<b>不是獨立驗證</b>；唯一從買方預算推的讀數是 {fmt(r_d, 2)} 百萬顆，比本層採用的 {fmt(nv27, 2)} 低 {pct(1 - r_d / nv27)}。硬體個股目前讀較高的那一側，如果機房這邊才對，它們 2027 年起的營收預期要下修。",
     bar_chart([str(y) for y in Y4], [{"name": "本層基準", "y": sil, "color": C[0]}, {"name": "機房推得（不含中國）", "y": conv, "color": C[1]}], "年新增部署 GW", split=1)
     + '<p class="how" style="margin:10px 0 4px"><b>表 1｜NVIDIA 顆數的各種讀數（百萬封裝）</b></p>' + table(["讀數", "百萬顆", "性質", "怎麼來"], t1rows, text_cols=(2, 3)),
     "兩邊都不含中國本土機房。機房推得＝Wattonomics 不含中國的年新增上線 GW，換成部署時點與成本等值。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，所以這兩年的差距是算法延續 2027 年的差距，不是新證據。若直接用晶片顆數的假設推，2028、2029 年會是 " + fmt(sup_[2], 0) + "、" + fmt(sup_[3], 0) + " GW，因為沒有外部預測，不採用。2026 年生產比認列多 " + fmt(prod26 - ship26, 2) + " 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。",
@@ -237,7 +239,7 @@ cards.append(card("t3", "表 3｜最容易被推翻的五個地方", "這一層�
     "引用本頁之前先看這張表。前兩項會改變所有硬體個股的營收，後三項影響單一環節。",
     table(["說法", "靠什麼撐著", "最強的反證", "如果錯了"], [
         [f"2027 年部署 {fmt(sil[1], 0)} GW", "NVIDIA 指引、供給上限的中位數", f"機房那邊只有 {fmt(conv[1], 0)} GW；買方預算只撐得起 {fmt(r_d, 1)} 百萬顆 NVIDIA 晶片", "硬體個股 2027 年起營收下修"],
-        ["2028 年後各平台顆數", "假設（沒有外部顆數預測）", "NVIDIA 下一代規格未定，兩晶粒版會讓晶片推得的部署量少約 15%", "HBM、CoWoS 鬆緊結論翻轉"],
+        ["2028 年後各平台顆數（Rubin 469 萬顆）", "假設：沿用 2027 年數量，沒有外部顆數預測", "合理範圍 320–700 萬顆；下一代若改兩晶粒，晶片推得的部署量少約 15%", "HBM、CoWoS 鬆緊結論翻轉；NVIDIA 目標價會在 265–354 美元之間（採用值 302；2026-12-26 試算），評等不變"],
         ["NAND 只會緩跌", "TrendForce 2027 年季價；2028 年為假設", f"模型自己的供需：2028 年要比計畫少產 {pct(over[2028])} 才平衡", "NAND 廠 2028 年獲利大幅低於預期"],
         [f"NVIDIA 金額占比 {pct(nvvs[1])}", "自研晶片單價（假設）", f"單價取高低值會落在 {pct(nv_lo)}–{pct(nv_hi)}", "「金額掉得慢」仍成立，數字不成立"],
         ["HBM 2027 年單價翻倍", "TrendForce 漲 121%、高盛漲逾一倍", "瑞銀估漲 79%", f"HBM 市場金額約少一成，仍是 2026 年的 {fmt(hbm27 * 1.79 / 2, 1)} 倍"]], text_cols=(1, 2, 3)),
