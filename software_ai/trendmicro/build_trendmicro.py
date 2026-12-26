@@ -13,7 +13,7 @@ _pxp = os.path.join(HERE, "..", "data", "tools", "px.py")
 _pxs = importlib.util.spec_from_file_location("swai_px", _pxp); PX = importlib.util.module_from_spec(_pxs); _pxs.loader.exec_module(PX)
 PXC = PX.close("TRENDMICRO"); PXF = PX.fx("USDJPY"); PXR = PX.rf("JP")          # 全批統一市場輸入（G14）；不寫死
 PXD = datetime.date.fromisoformat(PXC["date"]); PXDS = PXC["date"]
-assert PXC["currency"] == "JPY" and PXF["date"] == PXDS
+assert PXC["currency"] == "JPY" and abs((datetime.date.fromisoformat(PXF["date"]) - PXD).days) <= 5   # 匯率只作對照；日股與外匯的最後交易日可能差幾天（2026-12-25 聖誕節）
 RFD = PXR["date"]; FXD = PXF["date"]; RFN = PXR["note"]
 PXSRC = f"software_ai/data/px/closes_{PX.DATE}.csv 列 TRENDMICRO（{PXDS}；Yahoo Finance 日線收盤，經 data/tools/px.py）"
 OLD_PSMED = 8.26      # v0.2.1 的同業 P/S 中位（2026-11-13 價，Val 頁 pm 2.8894 ÷ rel_mult 0.3498；歷史對照，不入模型計算）
