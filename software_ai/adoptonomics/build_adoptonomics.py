@@ -774,16 +774,15 @@ base = s.r + 2
 for i, d in enumerate(SR):
     r = base + i
     rows.append([d["代號"], d["公司"], d["主要原型"], num(d["R1"]), num(d["R2"]), num(d["R3"]), f"=D{r}+E{r}-F{r}",
-                 f'=IF(G{r}>=2,"高",IF(G{r}=1,"中","低"))', d["地位表AI方向"], d["期間"], d["查證"], d["翻轉條件"], d["R1依據"], d["R2依據"], d["R3依據"], d["備註"]])
-r1, r2 = s.table("附一：被模型直接替代的暴露（逐家；規則經專案負責人 2026-12-02 確認）", ["代號", "公司", "主要原型", "R1 產品或交付被模型繞過", "R2 計價綁人頭", "R3 掌握記錄或流程（減項）", "分數", "等級", "地位表 AI 方向（判斷）", "期間", "查證", "翻轉條件", "R1 依據", "R2 依據", "R3 依據", "備註"], rows,
-                 fonts=[None, None, None, f_in, f_in, f_in] + [None] * 10, fmts=[None, None, None, "0", "0", "0", "0"] + [None] * 9)
+                 f'=IF(G{r}>=2,"高",IF(G{r}=1,"中","低"))', d["期間"], d["查證"], d["翻轉條件"], d["R1依據"], d["R2依據"], d["R3依據"], d["備註"]])
+r1, r2 = s.table("附一：被模型直接替代的暴露（逐家；規則經專案負責人 2026-12-02 確認）", ["代號", "公司", "主要原型", "R1 產品或交付被模型繞過", "R2 計價綁人頭", "R3 掌握記錄或流程（減項）", "分數", "等級", "期間", "查證", "翻轉條件", "R1 依據", "R2 依據", "R3 依據", "備註"], rows,
+                 fonts=[None, None, None, f_in, f_in, f_in] + [None] * 9, fmts=[None, None, None, "0", "0", "0", "0"] + [None] * 8)
 SRR = (r1, r2)
 s.note("規則（專案負責人 2026-12-02 確認）：分數＝R1＋R2－R3；2 以上為高、1 為中、0 以下為低。R1＝主要營收的產品或交付被模型繞過：軟體與平台公司要有 repo 明文指出某模型或 AI 產品直接交出同樣產出（席位使用者的工作被代理完成不算，那屬 R2 的暴露）；按人力交付的服務公司看交付的工作本身能否由模型完成。R2＝主要營收按人、席位、受保護使用者或人力工時計價（看實際計價，不看原型標籤）。R3＝repo 明文寫出記錄系統、交易或合規流程引擎、專有資料，且屬最大分部或過半營收；由用戶規模推論的網路效果不算。R1 不要求量化。依據只限 repo：地圖公司檔案的句子須在其標示的出處裡找得到才算，找不到或未標出處者不算，標〔外部・未經本專案檢核〕者不算；服務公司的 R1 以交付工作類別判定（同型公司一致套用）。期間取最新可得的完整分部拆分。沒有依據給 0，查證欄標「未找到」並寫翻轉條件。等級是替代暴露（含按人頭計價），不是 AI 淨效果，也不進任何計算。")
 r1, _ = s.table("附一摘要", ["等級", "家數", "", "", "", "說明"], [
     ["高", f'=COUNTIF(H{SRR[0]}:H{SRR[1]},"高")', None, None, None, ""],
     ["中", f'=COUNTIF(H{SRR[0]}:H{SRR[1]},"中")', None, None, None, ""],
     ["低", f'=COUNTIF(H{SRR[0]}:H{SRR[1]},"低")', None, None, None, ""],
-    ["等級高但地位表方向為受益", f'=COUNTIFS(H{SRR[0]}:H{SRR[1]},"高",I{SRR[0]}:I{SRR[1]},"受益")', None, None, None, "兩個判斷不一致的家數，逐家見上表"],
 ], fmts=[None, "0", None, None, None, None])
 SRS = r1
 
@@ -953,7 +952,6 @@ ws.sheet_state = "hidden"
 define("OUT_RiskHigh", f"Axis!$B${SRS}")
 define("OUT_RiskMid", f"Axis!$B${SRS + 1}")
 define("OUT_RiskLow", f"Axis!$B${SRS + 2}")
-define("OUT_RiskConflict", f"Axis!$B${SRS + 3}")
 define("OUT_BasketN", f"Basket!$B${BE_}")
 define("OUT_BasketShareMed", f"Basket!$B${BE_ + 1}")
 define("OUT_BasketShareMedSame", f"Basket!$B${BE_ + 2}")
