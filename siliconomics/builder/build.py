@@ -614,7 +614,7 @@ def main():
         co("s33", "現行係數（S33：2026–27＝1，2028–29＝um28_B／um29_B）", lambda y, col, yy: "=1" if y <= 2027 else f"=um{yy}_B", note="決策 S33；只作『維持現行』年份的係數與情境參照")
         co("cur", "舊取法（原始 × 情境 B 顆數係數；非基準）", lambda y, col, yy: f"={R_('sup', col)}*{R_('s33', col)}",
            note="v0.18 的基準取法（原始顆數 × S33 係數）；只供對照、中間估計 (ii)。現行基準只有 C 節 base（SIF_DeployGW_Base）。Interface：SIF_DeployGW_LegacyS33_<年>（語義明確的新名；v0.21 起相容別名 SIF_DeployGW_Current_<年> 已刪除，決策 S58）")
-        co("dem", "需求側讀數：Wattonomics 換算值（平滑法；v0.26 起不含中國）", lambda y, col, yy: f"=crd_x2_{yy}", bold=True, note="In 頁 M30 crd_x2（Wattonomics v0.5.1；siliconomics/tools/baseline_bridge.py → docs/reports/20261216_協調橋接_v0.4.0.xlsx；v0.26 起讀 x2c〔不含中國〕，20261226_協調橋接_v0.5.1.xlsx）")
+        co("dem", "需求側讀數：Wattonomics 換算值（平滑法；v0.26 起不含中國）", lambda y, col, yy: f"=crd_x2_{yy}", bold=True, note="In 頁 M30 crd_x2（Wattonomics v0.5.2；siliconomics/tools/baseline_bridge.py → docs/reports/20261216_協調橋接_v0.4.0.xlsx；v0.26 起讀 x2c〔不含中國〕，20261226_協調橋接_v0.5.2.xlsx）")
         COROW["_r"] += 1
         CO.cell(COROW["_r"], 1, "B. 證據狀態（C3；只看狀態、不看數值高低）").font = BOLD; COROW["_r"] += 1
         co("ew", "Wattonomics 證據比例（WIF_Evidence 口徑）", lambda y, col, yy: f"=crd_ew_{yy}", "0.0%")
@@ -2089,7 +2089,7 @@ def main():
         ("v0.1 範圍：(1) Tokenomics v21.7 鏡像（22 個名稱）與下游舊快照差異；(2) 加速器顆數層、記憶體價格路徑、HBM 市場（由 markets/memory/market.py 逐字搬入，數值不變）；(3) 跨模型衝突登錄；(4) Interface、Checks、Decisions。網通、CoWoS、載板、組裝電源散熱、設備依規劃書分段併入。", False),
         ("v0.2：In 頁 Assumed 列全部補上區間、缺來源列補來源；新增 M5 節 2029 平台別顆數成長（單一來源，取代台積電、網通模型的寫死值與 NAND 模型的合計年增）與 Units 頁；Interface 新增 SIF_UnitsPlat_*、SIF_UnitsGrowth29。", False),
         ("v0.3：新增 M6 節（加速器每顆售價、ASIC 核心價、HBM 代購比例；原在 nvidia、avgo 模型）與 M7 節（ASIC 設計服務份額；原在 avgo、mrvl、mediatek、alchip 模型）、ShareTbl 頁（同一平台份額加總 ≤ 100%）；In 頁新增 J 欄第二來源。", False),
-        ("v0.26（2026-12-26；會改值；決策 S65–S68）：2026 年 NVIDIA 顆數拆成生產與認列出貨兩個口徑（部署 GW 23.4 → 20.2）；2027 年 NVIDIA 顆數 561 萬（公司說法與買方預算各半；區間 428–664）；AMD Helios 每顆 IT 資本支出 10 → 8 萬美元；換算值改讀 Wattonomics v0.5.1 不含中國；HBM 2027 供給年增 55%、份額更新；自研晶片單價加 HBM 成本轉嫁。報告 docs/reports/20261226_v0.26_build.md。", False),
+        ("v0.26（2026-12-26；會改值；決策 S65–S68）：2026 年 NVIDIA 顆數拆成生產與認列出貨兩個口徑（部署 GW 23.4 → 20.2）；2027 年 NVIDIA 顆數 561 萬（公司說法與買方預算各半；區間 428–664）；AMD Helios 每顆 IT 資本支出 10 → 8 萬美元；換算值改讀 Wattonomics v0.5.2 不含中國；HBM 2027 供給年增 55%、份額更新；自研晶片單價加 HBM 成本轉嫁。報告 docs/reports/20261226_v0.26_build.md。", False),
         ("v0.25（2026-12-24；會改值；決策 S64）：情境 B（基準）NAND 季價 2027Q1–2029Q4 改依 TrendForce（2026-11-19）、JPMorgan（2026-12-12）、Goldman Sachs（2026-11）：2027 年四季 −2.5%、−2.5%、−7.5%、−12.5%（原 +5%、+2%、−10%、−20%），2028 年四季 −10%、−8%、−6%、−5%（原 −30%、−25%、−20%、−10%），2029 年四季 −4%、−3%、−2%、−2%（原 +5%、+5%、+3%、+3%）；年均 2028 −60% → −30%。一般 DRAM、HBM、顆數、部署 GW 不變。市場層情境 A、C 同步改為 markets/scen v0.2。報告 docs/reports/20261224_v0.25_build.md。", False),
         ("v0.24 r1（2026-12-22；原地修補、不升版、不改任何既有數值；決策 S63）：新增伺服器 CPU 環節——In 頁 M34（每顆加速器配的 CPU、AI 叢集另配的 CPU、每顆金額、對照用的 DIGITIMES 10 月更新與 AMD／Intel／NVIDIA／BofA 金額）、CPU 頁、Interface G 節（SIF_CpuMkt_Base 等 10 個向量名稱；SIF_GpuAsicMktExCpu_Base＝晶片金額扣除 NVIDIA 整櫃 Grace／Vera，與 CPU 市場相加不重複）。目前沒有任何基準或個股計算讀取。", False),
         ("v0.24（2026-12-18；會改值；決策 S62；對帳單 02-AI供應鏈/對帳/20261218_對帳單_HBM2027市場與DRAM2028價格.md）：HBM 2027 單價年增 +80% → +100%（TrendForce、Goldman Sachs 較新來源）；情境 B 一般 DRAM 季價 2027Q1–2029Q4 改依 Omdia、Goldman Sachs（年均 2028 −47% → 約 −19.5%、2029 −3% → 約 −19%）；HBM 單價 2028 −25% → −10%、2029 0 → −10%。HBM 市場 2027／2028／2029 由 153.3／132.3／146.7 變 170.3／176.4／176.0（十億美元）；顆數、供給、份額不變。報告 docs/reports/20261218_v0.24_build.md。", False),

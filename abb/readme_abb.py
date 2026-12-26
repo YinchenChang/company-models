@@ -35,7 +35,7 @@ def build(wb, c):
     put(f"ABB（ABBN）個股模型 {c['VER']}　成品日 {c['BUILD_DATE']}；股價基準日 {c['PX_DATE']}（收盤）；build_id {c['BID']}。AI 供應鏈 Project：電源與散熱；v0.2.0（2026-12-25）匯率改與股價同一天並每週一起更新、同業法加回 Robotics、每股盈餘統一為調整後口徑；v0.1.5（2026-12-21）12 個月內股利改扣最近一次已發放的年度股利每股 0.94 瑞士法郎（規格 §3a）；v0.1.4（2026-12-19）改讀 Wattonomics v0.4.1（Oracle 寫回值換新；配電＋UPS 設施支出變動 0.05% 以內）；v0.1.3（2026-12-16）改讀 Wattonomics v0.4.0（2029、2030 年新增 GW 扣政治與融資折減）；v0.1.2（2026-12-04）改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表。", True)
     put(F("用途：以 Excel 為事實基礎，檢驗 ABB 的 AI 資料中心暴露度與估值。金額：十億美元（報表幣別）；股價與目標價：瑞士法郎（SIX：ABBN）；匯率 CHF=X ", ("fx", "0.0000"), "（每美元；與股價同一天，每週一起更新）；會計年度＝日曆年。"))
     put("分部：Electrification（電氣化）、Motion（馬達驅動）、Automation（自動化；2026 年起 ABB 新聞稿使用此名，原 Process Automation）。Robotics 已簽約出售給 SoftBank（企業價值約 54 億美元），原文為停業單位；2026-11-05 報導中國外資安全審查禁止 SoftBank 收購其中國業務，交易未完成、雙方仍在協商，未提供新交割時程 [Interested-party：Robotics247、Supply Chain Digital 轉述 FT]。本模型 FCFF 不含 Robotics，其價值（交割為出售淨款，不交割為保留事業價值）在 In 頁以非營業投資加入淨現金，基準仍以 50 億美元計 [Assumed]。")
-    put("三層基準：ABB 的 AI 資料中心變數讀 Wattonomics（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT），不讀 Siliconomics（設施供應商例外；見 Coord 頁）。快照 v0.5.1（檔名與 sha256 前 8 碼 " + c["WSHA"] + " 見 Wat 頁）。")
+    put("三層基準：ABB 的 AI 資料中心變數讀 Wattonomics（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT），不讀 Siliconomics（設施供應商例外；見 Coord 頁）。快照 v0.5.2（檔名與 sha256 前 8 碼 " + c["WSHA"] + " 見 Wat 頁）。")
     put(F("估值：目標價＝DCF（標準版 FCFF、WACC ", (f"wacc", "0.0%"), "、永續成長 ", (f"g_tv", "0.0%"), "）與 Comparable（同業前瞻 P/E 中位數 ", (v("pmed"), "0.0"), " 倍 × 12 個月後的前瞻調整後 EPS ＋ 每股 Robotics 價值）各半；DCF 情境價值以股權成本推到 12 個月後；評等依上檔空間固定規則（五級）。"))
     put("展示層", True)
     put(F("ABB 的 AI 資料中心只占營收約 ", (b("dcg", 2026), "0%"), "（FY2026E；FY2025 約 ", (b("dcg", 2025), "0%"), "），其餘靠電網、工業電氣化、馬達與自動化；股價已以 AI 電力主題定價，本模型加權目標價 ",

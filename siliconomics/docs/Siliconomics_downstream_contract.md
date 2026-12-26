@@ -88,7 +88,7 @@
 
 | 版本 | 日期 | 名稱變動 | 下游影響 |
 |---|---|---|---|
-| v0.26 | 2026-12-26 | 刪除 0 個。新增 `SIF_UnitsShip_<平台>`、`SIF_UnitsShip_Total`、`SIF_UnitsShip_Total_Base`（認列出貨口徑；五格＝2025–2029）、`SIF_us_*_26`、`SIF_pa_hbm_pass`。**口徑改變**：`SIF_UnitsPlat_*` 的 2026 年是「生產（封裝產出）」；部署 GW、組裝、電源、液冷、PCB／CCL、CPU、晶片金額改由認列出貨推得 | 上游（晶圓代工、HBM、載板、測試）讀 `SIF_UnitsPlat_*`；下游（伺服器、電源、散熱）讀 `SIF_UnitsShip_*` 或部署 GW。2026 年份額校準的分母變小，2027 年起營收對 2027 年部署 GW 更敏感。`SIF_DeployGW_Base` 2026–2029＝20.2／27.8／29.0／26.0；`SIF_DeployGW_AltRatio_2027–2029`＝0.835（需求側 ÷ 基準） |
+| v0.26 | 2026-12-26 | 刪除 0 個。新增 `SIF_UnitsShip_<平台>`、`SIF_UnitsShip_Total`、`SIF_UnitsShip_Total_Base`（認列出貨口徑；五格＝2025–2029）、`SIF_us_*_26`、`SIF_pa_hbm_pass`。**口徑改變**：`SIF_UnitsPlat_*` 的 2026 年是「生產（封裝產出）」；部署 GW、組裝、電源、液冷、PCB／CCL、CPU、晶片金額改由認列出貨推得 | 上游（晶圓代工、HBM、載板、測試）讀 `SIF_UnitsPlat_*`；下游（伺服器、電源、散熱）讀 `SIF_UnitsShip_*` 或部署 GW。2026 年份額校準的分母變小，2027 年起營收對 2027 年部署 GW 更敏感。`SIF_DeployGW_Base` 2026–2029＝20.2／27.8／28.9／25.9；`SIF_DeployGW_AltRatio_2027–2029`＝0.835（需求側 ÷ 基準） |
 
 ## v0.25（2026-12-24；會改值；決策 S64）
 

@@ -1,15 +1,15 @@
 {
- "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261226_Siliconomics_v0.26.xlsx 匯出；換算值與 Wattonomics 證據比例（含低／高區間）是 Siliconomics In 頁 crd_x2、crd_ew 的值，依哪一版 Wattonomics 算出見該兩組輸入的來源欄；現行 Wattonomics 為 v0.5.1（20261226_Wattonomics_v0.5.1.xlsx），兩者版本不同時，新版的換算值要等 Siliconomics 跟進後才會更新；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
+ "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261226_Siliconomics_v0.26.xlsx 匯出；換算值與 Wattonomics 證據比例（含低／高區間）是 Siliconomics In 頁 crd_x2、crd_ew 的值，依哪一版 Wattonomics 算出見該兩組輸入的來源欄；現行 Wattonomics 為 v0.5.2（20261226_Wattonomics_v0.5.2.xlsx），兩者版本不同時，新版的換算值要等 Siliconomics 跟進後才會更新；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
  "source": "20261226_Siliconomics_v0.26.xlsx",
- "source_sha256": "1f67530635b64cb266c39b130ac8aab5491c2c831603b734e7004e86ac2cabdf",
+ "source_sha256": "8162a59aa416273956c80f8a4f05e72a5e0a2a8e68dda5e527293882c6315a0b",
  "method": "export_baseline_status.py：只讀 Siliconomics Interface 的 SIF_ 名稱（Coord 頁推導）、Wattonomics 快照 WIF_Recon_NV_*、協調橋接檔 Bridge 頁 g2c／g2p；判斷類欄位讀 builder/seed/coord_meta_v*.json；本程式不做判定或計算（規則 v1.4.3 C3）",
  "generated": "2026-12-26",
- "wattonomics_version": "v0.5.1",
- "wattonomics_source_sha256": "1192375dff7fef00c383c65938e66fdfced12a4e767a641cd13c50627a010dd7",
+ "wattonomics_version": "v0.5.2",
+ "wattonomics_source_sha256": "cd8a355d5837ed93c9bd36d924f398b7daf445cb5e0cd1128c867553e3646189",
  "bridge": {
-  "file": "20261226_協調橋接_v0.5.1.xlsx",
-  "sha256": "795123de2353e7aa24c141019e59478ba6188e7276c73dabcd47a2271745b13b",
-  "in_title": "In — 輸入（藍字）。來源：20261226_Siliconomics_v0.26.xlsx、20261226_Wattonomics_v0.5.1.xlsx、R4 橋接（siliconomics/tools/r4_bridge.py）。產生日 2026-12-26。注意：本檔讀的 Siliconomics 是執行當時 model/CURRENT 指向的版本（20261226_Siliconomics_v0.26.xlsx，通常是「前一版」）；本檔換算值 x2 再被下一版的 In 頁 crd_x2 讀入，所以來源版本落後一版是設計，不是標錯（三層對帳工作單 A8）",
+  "file": "20261226_協調橋接_v0.5.2.xlsx",
+  "sha256": "61451b11ce364631405e41ed7a32b79eaed7562e792d79ecf89174187610581c",
+  "in_title": "In — 輸入（藍字）。來源：20261226_Siliconomics_v0.26.xlsx、20261226_Wattonomics_v0.5.2.xlsx、R4 橋接（siliconomics/tools/r4_bridge.py）。產生日 2026-12-26。注意：本檔讀的 Siliconomics 是執行當時 model/CURRENT 指向的版本（20261226_Siliconomics_v0.26.xlsx，通常是「前一版」）；本檔換算值 x2 再被下一版的 In 頁 crd_x2 讀入，所以來源版本落後一版是設計，不是標錯（三層對帳工作單 A8）",
   "note": "timing_cum（GW）＝Bridge g2c、timing_cum_ratio＝g2p；橋接檔於建置當時讀「前一版」Siliconomics 基準（見 in_title），其輸出再餵進本版 In 頁 crd_x2，故來源標示版本落後一版屬設計"
  },
  "threshold": 0.5,
@@ -35,7 +35,7 @@
    "status": "待定",
    "lead": null,
    "label": "待定（對帳中）",
-   "converted": 19.958,
+   "converted": 19.968,
    "supply_side": 20.2054371823092,
    "legacy_s33": 20.2054371823092,
    "note": null,
@@ -48,15 +48,15 @@
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
    "sil_base": 20.2054371823092,
-   "timing_cum": 4.32337112524222,
-   "timing_cum_ratio": 0.213970679586559,
+   "timing_cum": 4.33301566416795,
+   "timing_cum_ratio": 0.21444800352856,
    "observations": {
     "mid": {
-     "i": 20.0989736247885,
-     "ii": 20.0989736247885,
-     "iii": 20.0817185911546,
-     "lo": 20.0667106162377,
-     "hi": 20.1292422404553
+     "i": 20.1032762747187,
+     "ii": 20.1032762747187,
+     "iii": 20.0867185911546,
+     "lo": 20.072317153007,
+     "hi": 20.1323216055346
     },
     "decay": {
      "0": null,
@@ -73,7 +73,7 @@
     "evidence_share": {
      "lo": 0.263,
      "base": 0.3,
-     "hi": 0.441
+     "hi": 0.44
     },
     "prev_has_evidence": false
    },
@@ -88,7 +88,7 @@
    "status": "待定",
    "lead": null,
    "label": "待定（對帳中）；2027 年 NVIDIA 顆數為自建估計（區間 428–664 萬封裝），2027 年 2 月重估",
-   "converted": 23.182,
+   "converted": 23.177,
    "supply_side": 27.7688191477351,
    "legacy_s33": 27.7688191477351,
    "note": "2027 年 NVIDIA 顆數為自建估計（區間 428–664 萬封裝），2027 年 2 月重估",
@@ -101,15 +101,15 @@
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
    "sil_base": 27.7688191477351,
-   "timing_cum": 4.86054417871008,
-   "timing_cum_ratio": 0.175036041426577,
+   "timing_cum": 4.84737731621755,
+   "timing_cum_ratio": 0.17456188145519,
    "observations": {
     "mid": {
-     "i": 26.2923752160607,
-     "ii": 26.2923752160607,
-     "iii": 25.4754095738675,
-     "lo": 25.4411008000352,
-     "hi": 26.4475338948826
+     "i": 26.2907657740006,
+     "ii": 26.2907657740006,
+     "iii": 25.4729095738675,
+     "lo": 25.4411688885145,
+     "hi": 26.4460935882013
     },
     "decay": {
      "0": null,
@@ -125,7 +125,7 @@
    "wattonomics": {
     "evidence_share": {
      "lo": 0.294,
-     "base": 0.334,
+     "base": 0.335,
      "hi": 0.351
     },
     "prev_has_evidence": true
@@ -141,7 +141,7 @@
    "status": "待定",
    "lead": null,
    "label": "待定（水準＝連續法，對帳中）",
-   "converted": 24.21,
+   "converted": 24.151,
    "supply_side": 41.8562538042769,
    "legacy_s33": 33.4850030434215,
    "note": null,
@@ -153,16 +153,16 @@
    "deadline": "2027-02-28",
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
-   "sil_base": 29.0002204972249,
-   "timing_cum": 2.60661983624395,
-   "timing_cum_ratio": 0.0898827592187921,
+   "sil_base": 28.9357876876624,
+   "timing_cum": 2.56714564424354,
+   "timing_cum_ratio": 0.088718706121075,
    "observations": {
     "mid": {
-     "i": 32.515764468891,
-     "ii": 28.5755719554615,
-     "iii": 33.0331269021384,
-     "lo": 27.6086021982212,
-     "hi": 36.546122157954
+     "i": 32.4713487023263,
+     "ii": 28.5373906707218,
+     "iii": 33.0036269021384,
+     "lo": 27.5712213317952,
+     "hi": 36.5283678079029
     },
     "decay": {
      "0": null,
@@ -179,7 +179,7 @@
     "evidence_share": {
      "lo": 0.069,
      "base": 0.08,
-     "hi": 0.084
+     "hi": 0.085
     },
     "prev_has_evidence": false
    },
@@ -194,7 +194,7 @@
    "status": "丙",
    "lead": null,
    "label": "連續法（前一年待定，對帳中）",
-   "converted": 21.689,
+   "converted": 21.6,
    "supply_side": 47.5623246910947,
    "legacy_s33": 40.4279759874305,
    "note": null,
@@ -206,9 +206,9 @@
    "deadline": "2027-02-28",
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
-   "sil_base": 25.9804123240111,
-   "timing_cum": 2.54850791231569,
-   "timing_cum_ratio": 0.0980934359521444,
+   "sil_base": 25.8793844583457,
+   "timing_cum": 2.50779487050604,
+   "timing_cum_ratio": 0.0969031885028978,
    "observations": {
     "mid": {
      "i": null,
@@ -218,9 +218,9 @@
      "hi": null
     },
     "decay": {
-     "0": 21.689,
-     "0.5": 24.0841102486124,
-     "1": 26.4792204972249
+     "0": 21.6,
+     "0.5": 23.9923938438312,
+     "1": 26.3847876876623
     },
     "display_only": true,
     "rule": "v1.5",
