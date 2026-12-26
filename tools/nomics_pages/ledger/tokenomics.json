@@ -4,70 +4,70 @@
   "fig": "圖4",
   "label": "OpenAI 2025 營收",
   "value": 13.07,
-  "source": "20261213_OpenAI_v0.6.8.xlsx REV_Gross［2025］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx REV_Gross［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 營收（扣平台抽成或分成）",
   "value": 10.456,
-  "source": "20261213_OpenAI_v0.6.8.xlsx REV_Net［2025］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx REV_Net［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 平均供給 GW",
   "value": 1.22960317460317,
-  "source": "20261213_OpenAI_v0.6.8.xlsx CMP_SupplyGW［2025］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx CMP_SupplyGW［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 14.7552380952381,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_ComputeEcon［2025］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_ComputeEcon［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 自建持有成本",
   "value": 0,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_OwnedHold［2025］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_OwnedHold［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 供應商持有成本",
   "value": 11.5006243206095,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_SupplierHold［2025］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_SupplierHold［2025］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 世代加權每GW持有成本 基準",
   "value": 9.35311859805586,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!D32"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!D32"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 世代加權每GW持有成本 低",
   "value": 6.71937130244442,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!D33"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!D33"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 世代加權每GW持有成本 高",
   "value": 14.2442992148326,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!D34"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!D34"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2025 合約供給 GW",
   "value": 1.22960317460317,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!D35"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!D35"
  },
  {
   "page": "Tokenomics",
@@ -109,7 +109,7 @@
   "fig": "圖4",
   "label": "OpenAI 2025 推論 GW",
   "value": 0.7,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Compute!D61"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Compute!D61"
  },
  {
   "page": "Tokenomics",
@@ -123,70 +123,70 @@
   "fig": "圖4",
   "label": "OpenAI 2026 營收",
   "value": 34.2037814299461,
-  "source": "20261213_OpenAI_v0.6.8.xlsx REV_Gross［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx REV_Gross［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 營收（扣平台抽成或分成）",
   "value": 27.3630251439569,
-  "source": "20261213_OpenAI_v0.6.8.xlsx REV_Net［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx REV_Net［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 平均供給 GW",
   "value": 2.83420634920635,
-  "source": "20261213_OpenAI_v0.6.8.xlsx CMP_SupplyGW［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx CMP_SupplyGW［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 33.2406349206349,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_ComputeEcon［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_ComputeEcon［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 自建持有成本",
   "value": 0,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_OwnedHold［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_OwnedHold［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 供應商持有成本",
   "value": 27.7628276334009,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_SupplierHold［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_SupplierHold［2026］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 世代加權每GW持有成本 基準",
   "value": 9.79562678672823,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!E32"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!E32"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 世代加權每GW持有成本 低",
   "value": 7.2505985798619,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!E33"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!E33"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 世代加權每GW持有成本 高",
   "value": 14.8609762515353,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!E34"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!E34"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 合約供給 GW",
   "value": 2.83420634920635,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!E35"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!E35"
  },
  {
   "page": "Tokenomics",
@@ -228,7 +228,7 @@
   "fig": "圖4",
   "label": "OpenAI 2026 推論 GW",
   "value": 0.751496974435954,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Compute!E61"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Compute!E61"
  },
  {
   "page": "Tokenomics",
@@ -241,98 +241,98 @@
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收",
-  "value": 54.7956532383272,
-  "source": "20261213_OpenAI_v0.6.8.xlsx REV_Gross［2027］"
+  "value": 54.7956532383271,
+  "source": "20261226_OpenAI_v0.6.9.xlsx REV_Gross［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收（扣平台抽成或分成）",
   "value": 43.8365225906617,
-  "source": "20261213_OpenAI_v0.6.8.xlsx REV_Net［2027］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx REV_Net［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 平均供給 GW",
   "value": 9.33676916879132,
-  "source": "20261213_OpenAI_v0.6.8.xlsx CMP_SupplyGW［2027］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx CMP_SupplyGW［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 合約付款＋自建持有成本（不含當年自有資本支出）",
   "value": 115.821996523732,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_ComputeEcon［2027］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_ComputeEcon［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 自建持有成本",
   "value": 4.09596477770012,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_OwnedHold［2027］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_OwnedHold［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 供應商持有成本",
   "value": 92.0019138266377,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_SupplierHold［2027］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_SupplierHold［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 世代加權每GW持有成本 基準",
   "value": 10.292412382385,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!F32"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!F32"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 世代加權每GW持有成本 低",
-  "value": 7.72168788894402,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!F33"
+  "value": 7.72168788894401,
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!F33"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 世代加權每GW持有成本 高",
   "value": 15.332689115031,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!F34"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!F34"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 合約供給 GW",
-  "value": 8.93880952380953,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Cost!F35"
+  "value": 8.93880952380952,
+  "source": "20261226_OpenAI_v0.6.9.xlsx Cost!F35"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收 ÷ 持有成本",
-  "value": 0.5702066896183673,
+  "value": 0.5702066896183663,
   "source": "本頁換算"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收 ÷ 持有成本（高成本）",
-  "value": 0.3827640636757917,
+  "value": 0.382764063675791,
   "source": "本頁換算"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收 ÷ 持有成本（低成本）",
-  "value": 0.7600413895451339,
+  "value": 0.7600413895451335,
   "source": "本頁換算"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收 ÷ 合約付款＋自建持有（模型）",
-  "value": 0.47310230252419744,
+  "value": 0.47310230252419655,
   "source": "本頁換算"
  },
  {
@@ -346,14 +346,14 @@
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 推論 GW",
-  "value": 1.19397763279519,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Compute!F61"
+  "value": 0.912998875880451,
+  "source": "20261226_OpenAI_v0.6.9.xlsx Compute!F61"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 推論占供給 GW",
-  "value": 0.1278790994197573,
+  "value": 0.09778531089021687,
   "source": "本頁換算"
  },
  {
@@ -1024,6 +1024,27 @@
  {
   "page": "Tokenomics",
   "fig": "圖2",
+  "label": "OpenAI 牌價年變動 高階（2027 起）",
+  "value": -0.09,
+  "source": "20261226_OpenAI_v0.6.9.xlsx Inputs!E25（INP_021）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 中階（2027 起）",
+  "value": -0.09,
+  "source": "20261226_OpenAI_v0.6.9.xlsx Inputs!E26（INP_022）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "OpenAI 牌價年變動 低階（2027 起）",
+  "value": -0.09,
+  "source": "20261226_OpenAI_v0.6.9.xlsx Inputs!E27（INP_023）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
   "label": "Anthropic 牌價年變動 低",
   "value": -0.35,
   "source": "20261225_Anthropic_v0.3.1.xlsx Inputs!F109（INP_098）"
@@ -1172,21 +1193,21 @@
   "page": "Tokenomics",
   "fig": "圖3",
   "label": "OpenAI 2025 有效推論 GW 免費",
-  "value": 0.0282549914826563,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Compute!D60"
+  "value": 0.0282549914826562,
+  "source": "20261226_OpenAI_v0.6.9.xlsx Compute!D60"
  },
  {
   "page": "Tokenomics",
   "fig": "圖3",
   "label": "OpenAI 2025 有效推論 GW",
   "value": 0.7,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Compute!D61"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Compute!D61"
  },
  {
   "page": "Tokenomics",
   "fig": "圖3",
   "label": "OpenAI 2025 免費占推論 GW（個股模型推算）",
-  "value": 0.04036427354665186,
+  "value": 0.040364273546651716,
   "source": "免費 ÷ 合計"
  },
  {
@@ -1249,21 +1270,21 @@
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收 ÷ 持有成本（報導 GW）基準",
-  "value": 0.6654860299334168,
+  "value": 0.6654860299334155,
   "source": "營收不變，持有成本按 GW 等比縮小"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收 ÷ 持有成本（報導 GW）低",
-  "value": 0.44672246358117623,
+  "value": 0.44672246358117546,
   "source": "營收不變，持有成本按 GW 等比縮小"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收 ÷ 持有成本（報導 GW）高",
-  "value": 0.88704137661379,
+  "value": 0.8870413766137896,
   "source": "營收不變，持有成本按 GW 等比縮小"
  },
  {
@@ -1327,7 +1348,7 @@
   "fig": "圖4",
   "label": "OpenAI 2026 算力現金支出（合約付款＋自有資本支出）",
   "value": 53.2406349206349,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_Compute［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_Compute［2026］"
  },
  {
   "page": "Tokenomics",
@@ -1355,27 +1376,62 @@
   "fig": "圖4",
   "label": "OpenAI 2026 自有資本支出",
   "value": 20,
-  "source": "20261213_OpenAI_v0.6.8.xlsx COST_OwnedCapex［2026］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx COST_OwnedCapex［2026］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "價格彈性（學術估計）（基準）",
+  "value": -1.11,
+  "source": "data/tokenomics_extras_20261226.csv elas_nber.base｜openai/data/inputs/inp.csv INP_048 備註：Demirer 等，NBER w34608（OpenRouter 開源模型換供應商的短期估計）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "價格彈性標準誤（基準）",
+  "value": 0.22,
+  "source": "data/tokenomics_extras_20261226.csv elas_nber_se.base｜同上（標準誤）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2030 營收（彈性 −0.5）（基準）",
+  "value": 113.6,
+  "source": "data/tokenomics_extras_20261226.csv oai_rev30_e05.base｜company-models openai/CHANGELOG.md v0.6.9：價格彈性合計 -0.5 時的 2030 年營收"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2030 營收（彈性 −1.5）（基準）",
+  "value": 141.8,
+  "source": "data/tokenomics_extras_20261226.csv oai_rev30_e15.base｜company-models openai/CHANGELOG.md v0.6.9：價格彈性合計 -1.5 時的 2030 年營收"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "OpenAI 2030 營收",
+  "value": 126.38309270298,
+  "source": "20261226_OpenAI_v0.6.9.xlsx REV_Gross［2030］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2026 全年營收（依實績推估，2026）",
   "value": 34.903640776699,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Revenue!E87"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Revenue!E87"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 Oracle 供給 GW",
   "value": 4.5,
-  "source": "20261213_OpenAI_v0.6.8.xlsx CMP_Supply_Oracle［2027］"
+  "source": "20261226_OpenAI_v0.6.9.xlsx CMP_Supply_Oracle［2027］"
  },
  {
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 比值：Oracle 供給只算半年",
-  "value": 0.7512433540113945,
+  "value": 0.7512433540113931,
   "source": "持有成本按 GW 等比縮小"
  },
  {
@@ -1383,7 +1439,7 @@
   "fig": "圖4",
   "label": "OpenAI 2026 11 月單月營收（2026 年 11 月，基準）",
   "value": 4.16666666666667,
-  "source": "20261213_OpenAI_v0.6.8.xlsx Revenue!E83"
+  "source": "20261226_OpenAI_v0.6.9.xlsx Revenue!E83"
  },
  {
   "page": "Tokenomics",
@@ -1396,7 +1452,7 @@
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 模型營收 ÷ 2026-11 年化營收",
-  "value": 1.0959130647665432,
+  "value": 1.0959130647665412,
   "source": "本頁換算"
  },
  {
@@ -1438,7 +1494,7 @@
   "page": "Tokenomics",
   "fig": "圖4",
   "label": "OpenAI 2027 營收改用 Anthropic 倍數 ÷ 持有成本（模型 GW）",
-  "value": 0.7108353561405315,
+  "value": 0.7108353561405316,
   "source": "年化營收 × 同一倍數 ÷ 持有成本"
  },
  {
@@ -1474,7 +1530,7 @@
   "fig": "圖5",
   "label": "token 帳（GW 路線）2026Q2",
   "value": 1.95428064921444,
-  "source": "20261213_OpenAI_v0.6.8.xlsx PxQ!E297（X240 基準）"
+  "source": "20261226_OpenAI_v0.6.9.xlsx PxQ!E297（X240 基準）"
  },
  {
   "page": "Tokenomics",
@@ -1521,29 +1577,71 @@
  {
   "page": "Tokenomics",
   "fig": "圖5",
-  "label": "第一年（支出路線）",
+  "label": "2026 年第二季中點到 2027 年中點的年數（基準）",
+  "value": 1.125,
+  "source": "data/tokenomics_extras_20261226.csv px_lag_years.base｜company-models markets/invest_map/README.md v0.6.22：2026 年第二季中點到 VR200 第一年（2027 年）中點，兩頁共用同一口徑"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "牌價調整 年跌 9%",
+  "value": 0.8993351468205026,
+  "source": "(1＋牌價年變化)^年數"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "牌價調整 年跌 20%",
+  "value": 0.7779939779728585,
+  "source": "(1＋牌價年變化)^年數"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "牌價調整 年漲 5%",
+  "value": 1.056423276181482,
+  "source": "(1＋牌價年變化)^年數"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "第一年，未調整牌價（支出路線）",
   "value": 17.139015590350777,
   "source": "上限 ÷ token 帳"
  },
  {
   "page": "Tokenomics",
   "fig": "圖5",
-  "label": "第一年（GW 路線）",
+  "label": "第一年，未調整牌價（GW 路線）",
   "value": 26.480734644088265,
   "source": "上限 ÷ token 帳"
  },
  {
   "page": "Tokenomics",
   "fig": "圖5",
+  "label": "第一年（支出路線）",
+  "value": 15.413719102306999,
+  "source": "× 牌價調整"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "第一年（GW 路線）",
+  "value": 23.81505537905589,
+  "source": "× 牌價調整"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
   "label": "壽命期年均（支出路線）",
-  "value": 11.977507236809085,
+  "value": 10.77179322935933,
   "source": "× L"
  },
  {
   "page": "Tokenomics",
   "fig": "圖5",
   "label": "壽命期年均（GW 路線）",
-  "value": 18.505916466646774,
+  "value": 16.643021102579734,
   "source": "× L"
  },
  {
@@ -1557,15 +1655,15 @@
   "page": "Tokenomics",
   "fig": "圖5",
   "label": "壽命期年均（支出路線，年降價 20%）",
-  "value": 9.25891728767909,
-  "source": "× L20"
+  "value": 7.203381892363124,
+  "source": "未調整第一年 × 牌價調整（年跌 20%）× L20"
  },
  {
   "page": "Tokenomics",
   "fig": "圖5",
   "label": "壽命期年均（GW 路線，年降價 20%）",
-  "value": 14.305543424829416,
-  "source": "× L20"
+  "value": 11.129626636146508,
+  "source": "未調整第一年 × 牌價調整（年跌 20%）× L20"
  },
  {
   "page": "Tokenomics",
@@ -1578,7 +1676,7 @@
   "page": "Tokenomics",
   "fig": "圖5",
   "label": "打平所需售出比例（GW 路線、壽命期）",
-  "value": 0.660624996693251,
+  "value": 0.734570420191867,
   "source": "持有成本 ÷ 壽命期年均"
  },
  {
@@ -1971,7 +2069,7 @@
   "fig": "表2",
   "label": "OpenAI 2026 算力支出（公司證詞）$B",
   "value": 50,
-  "source": "20261213_OpenAI_v0.6.8.xlsx PxQ X175（2026）"
+  "source": "20261226_OpenAI_v0.6.9.xlsx PxQ X175（2026）"
  },
  {
   "page": "Tokenomics",
@@ -2817,8 +2915,8 @@
   "page": "Tokenomics",
   "fig": "頁首",
   "label": "OpenAI 模型版本與日期",
-  "value": "v0.6.8｜2026-12-13",
-  "source": "20261213_OpenAI_v0.6.8.xlsx"
+  "value": "v0.6.9｜2026-12-26",
+  "source": "20261226_OpenAI_v0.6.9.xlsx"
  },
  {
   "page": "Tokenomics",

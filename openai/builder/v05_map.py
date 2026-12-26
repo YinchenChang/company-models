@@ -800,6 +800,7 @@ def build_map(data=None, write_registry=False) -> Recorder:
                 R.assign(p, sib[0], sib[1], "隨附資訊")
     # ══ v0.6.7（工作單 20261212）：2026 Q3 實績與 11 月落後內部目標（只登錄與對照，不回饋基準）══
     _v067(R)
+    _v069(R)
 
     R.traced = source_rules.trace_sources(R.src_rows)      # H2：「同上」追溯為實際出處
     finalize_ids(R, write_registry)
@@ -1210,6 +1211,12 @@ def _v067(R: Recorder):
       note="基準沿用 11 月實際月增（SRC_OAI『總營收月增率：2026-11 對 2026-10』0.03）；低＝持平（0）；高＝回到消費端 11 月的月增（0.06）。GPT-6.3 Astra 2026-12-11 上市，成效未知。"
            "只供 Revenue 第九節對照列使用，不進任何計算頁基準")
     R.inp_rows[-1]["lo"], R.inp_rows[-1]["hi"] = 0, 0.06
+
+
+def _v069(R: Recorder):
+    """v0.6.9：SRC_OAI 2 列（2025 上半年營收；2026-03 API 每分鐘 token）。只登錄與對照，不被任何計算頁引用；內容由 data/inputs/src.csv 擁有。"""
+    for key, metric, val, unit in (("a", "營收：2025 上半年", 4.3, "$B"), ("b", "API 每分鐘處理 token：2026-03", 15.0, "B tok/min")):
+        R.src(f"v0.6.9/{key}", metric, vlit=val, unit=unit, tag="Interested-party", source="見 data/inputs/src.csv")
 
 
 def coverage_report(R: Recorder):

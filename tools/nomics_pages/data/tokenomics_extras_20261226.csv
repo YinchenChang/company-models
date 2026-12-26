@@ -22,3 +22,8 @@ px_g_ant,,-0.194,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 �
 px_g_goog,,-0.026,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：Google 分開迴歸，2024-05 至 2026-10
 px_g_2410,,0.168,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：三家合併，改由 2024-10 起算
 px_g_nocache,,0,,/年,Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：三家合併，快取一律以原價計（原文「約 0%」）
+px_lag_years,,1.125,,年,company-models markets/invest_map/README.md v0.6.22：2026 年第二季中點到 VR200 第一年（2027 年）中點，兩頁共用同一口徑
+oai_rev30_e05,,113.6,,十億美元,company-models openai/CHANGELOG.md v0.6.9：價格彈性合計 -0.5 時的 2030 年營收
+oai_rev30_e15,,141.8,,十億美元,company-models openai/CHANGELOG.md v0.6.9：價格彈性合計 -1.5 時的 2030 年營收
+elas_nber,,-1.11,,彈性,openai/data/inputs/inp.csv INP_048 備註：Demirer 等，NBER w34608（OpenRouter 開源模型換供應商的短期估計）
+elas_nber_se,,0.22,,彈性,同上（標準誤）
