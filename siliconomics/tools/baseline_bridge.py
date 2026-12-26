@@ -90,6 +90,11 @@ for i, y in enumerate(YRS):
     inp(f"cap_{y}", "供給上限：可支撐新增上線 GW", "GW", y, None, capon[i], None, "Derived",
         f"{sil_f} SIF_CapOnlineGW_Base（注意：2026–29 等於本庫自身推得上線 GW，非獨立上限；R 線未解衝突第 13 項）")
 inp("wt_2030", "Wattonomics 年新增上線 IT GW（主路徑，毛額）", "GW", 2030, None, cells(W, "WIF_MktGW_Add_2030")[0], None, "Derived", f"{wt_f} WIF_MktGW_Add_2030（2030 起為收斂假設 g_lt；只供平滑法 2029 用）")
+# v0.26（決策 S65）：同範圍比較。Wattonomics 含中國自建算力，本庫的「其他 ASIC」只含少量昇騰，2027 年起基本不含中國本土晶片
+_cn = {y: cells(W, f"WIF_PlayerGW_YE_cn_{y}")[0] for y in range(2025, 2031)}
+for y in YRS + [2030]:
+    inp(f"cn_{y}", "Wattonomics 年新增上線 IT GW：中國合計", "GW", y, None, _cn[y] - _cn[y - 1], None, "Analogy",
+        f"{wt_f} WIF_PlayerGW_YE_cn_{y} − 前一年（Rystad 容量 × AI 占比；全部扣除，含中國買 NVIDIA 的少量，故不含中國的換算值略偏低）")
 inp("ship_2025", "實體出貨 GW 2025（反推的起點）", "GW", 2025, None, 16.137, None, "Derived",
     "R4 橋接 b3 2025（NVIDIA FY2026 資料中心營收 ÷ FY2027 錨點 × 世代每 GW 成本＋非 NVIDIA 約六成）；r4_bridge.py 以 v0.18／v0.3 重算")
 # C2 ① 覆蓋缺口：Wattonomics 七家以外買方未入（④；W-2 實績下限讀法為主）＋ W2
@@ -223,6 +228,11 @@ row("s2a", "平滑法實體出貨（不補覆蓋）", "", lambda y: None if y ==
 row("x2", "換算值（補覆蓋）＝上游定基準時的基準", "s2 ÷ rt", lambda y: None if y == 2025 else f"={C(y)}{R['s2']}/{C(y)}{R['rt']}", True, fill=KEY)
 row("x2a", "換算值（不補覆蓋）", "s2a ÷ rt", lambda y: None if y == 2025 else f"={C(y)}{R['s2a']}/{C(y)}{R['rt']}")
 row("x0", "對照：上線 GW 直接換成本等值（不做時差反推）", "w4a ÷ rt", lambda y: None if y == 2025 else f"={C(y)}{R['w4a']}/{C(y)}{R['rt']}")
+row("s2c", "平滑法實體出貨（不含中國）", "同 s2，上線量先扣中國合計（v0.26）",
+    lambda y: None if y == 2025 else f"=({C(y)}{R['w4']}-cn_{y})+{C(y)}{R['k']}*(({C(y)}{R['w4n']}-cn_{y + 1})-({C(y)}{R['w4']}-cn_{y}))")
+row("x2c", "換算值（不含中國；與本庫涵蓋範圍較接近）", "s2c ÷ rt；v0.26 起 In 頁 crd_x2 讀本列", lambda y: None if y == 2025 else f"={C(y)}{R['s2c']}/{C(y)}{R['rt']}", True)
+row("x2r", "　本庫基準 ÷ 換算值（含中國）", "sil ÷ x2", lambda y: None if y == 2025 else f"=sil_{y}/{C(y)}{R['x2']}")
+row("x2cr", "　本庫基準 ÷ 換算值（不含中國）", "sil ÷ x2c", lambda y: None if y == 2025 else f"=sil_{y}/{C(y)}{R['x2c']}")
 br += 1
 B.cell(br, 1, "上線年 GW 交叉檢核（成本等值；原工作單稱付款年，查核確認為上線年口徑）（只檢核，不進 C2 拆解；r2 A5。WIF_Spend_it_sum ÷ Siliconomics 每 GW IT 資本支出＝上線年成本等值 GW）").font = BOLD; br += 1
 _p0 = br
@@ -248,12 +258,13 @@ assert R["s0"] == _q0 + 5 and R["s0r"] == _q0 + 6, "q3／q4 的前向參照列�
 assert R["q1"] == _q0 and R["p1"] == _p0 and R["s0"] == _p0 + 11, "p3／p4 前向參照列位置不符"
 br += 1
 B.cell(br, 1, "C2 差距拆解（現行基準 − 上線直接換算 ＝ ① ＋ ② ＋ ③）").font = BOLD; br += 1
-row("g", "總差距", "s0 − x0", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x0']}", True)
-row("g2", "② 時差與庫存（單年可、累計不可）", "x2a − x0", lambda y: None if y == 2025 else f"={C(y)}{R['x2a']}-{C(y)}{R['x0']}")
+row("x0c", "對照：上線 GW 直接換成本等值（不含中國；C2 拆解用，v0.26 起與 crd_x2 同範圍）", "（w4 − 中國）÷ rt", lambda y: None if y == 2025 else f"=({C(y)}{R['w4']}-cn_{y})/{C(y)}{R['rt']}")
+row("g", "總差距", "s0 − x0c（v0.26 起不含中國）", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x0c']}", True)
+row("g2", "② 時差與庫存（單年可、累計不可）", "x2c − x0c", lambda y: None if y == 2025 else f"={C(y)}{R['x2c']}-{C(y)}{R['x0c']}")
 row("g2c", "　② 累計（2026 起）", "累計不得長期偏離 0", lambda y: None if y == 2025 else (f"={C(y)}{R['g2']}" if y == 2026 else f"={CL(COL[y]-1)}{br}+{C(y)}{R['g2']}"))
 row("g2p", "　② 累計 ÷ 當年基準（檢查第 7 項，≤ 15%）", "", lambda y: None if y == 2025 else f"={C(y)}{R['g2c']}/{C(y)}{R['s0']}", fmt="0.0%")
-row("g1", "① 口徑與覆蓋（Assumed；非分歧）", "x2 − x2a", lambda y: None if y == 2025 else f"={C(y)}{R['x2']}-{C(y)}{R['x2a']}")
-row("g3", "③ 殘差（分歧）", "s0 − x2", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x2']}", True, fill=KEY)
+row("g1", "① 口徑與覆蓋（Assumed；非分歧）", "x2 − x2a", lambda y: None if y == 2025 else f"=({C(y)}{R['x2']}-{C(y)}{R['x2a']})")
+row("g3", "③ 殘差（分歧）", "s0 − x2c", lambda y: None if y == 2025 else f"={C(y)}{R['s0']}-{C(y)}{R['x2c']}", True, fill=KEY)
 row("g3p", "　③ ÷ 現行基準", "容差 ±15%", lambda y: None if y == 2025 else f"={C(y)}{R['g3']}/{C(y)}{R['s0']}", fmt="0.0%")
 row("g3t", "　容差內？", "", lambda y: None if y == 2025 else f'=IF(ABS({C(y)}{R["g3p"]})<=0.15,"一致","超出")', fmt="@")
 row("chk", "　檢查：① ＋ ② ＋ ③ − 總差距（應為 0）", "", lambda y: None if y == 2025 else f"={C(y)}{R['g1']}+{C(y)}{R['g2']}+{C(y)}{R['g3']}-{C(y)}{R['g']}", fmt="0.000")

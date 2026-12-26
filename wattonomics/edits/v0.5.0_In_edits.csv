@@ -1,0 +1,318 @@
+﻿key,col,old,new,source,reason
+obs_orcl,I,2543,2885,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx In 頁,Oracle 交付量是 IT 電力，不該再除以 1.2
+obs_orcl,G,"oracle/company.json fleet.openMw（FY26 末 1,835＋Q1 交付 850 ÷ 1.2）；A#64、A#65（屬實）","FY26 末 2,035＋FY27 Q1 交付 850＝2,885 MW-IT（Oracle 個股模型 v0.7.0）。〔v0.5.0 更正：舊值 2,543 把交付量當設施電力除以 1.2；公司揭露的是 IT 電力〕",oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx In 頁,說明隨值更正
+mw_orcl,J,,1535,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx In 頁,原用 Epoch 晶片數換算 1.203 GW，低於公司揭露的交付進度
+mw_orcl,G,無直接年底輸入：由 Y0 晶片 × 倍數、S3 觀測與 T2 園區延伸推得（Players）,"無直接年底輸入：由 Y0 晶片 × 倍數、S3 觀測與 T2 園區延伸推得（Players）〔v0.5.0：2025 年底＝FY25 末 835 MW＋FY26 全年交付 1,200 MW × 7/12＝1,535 MW（Derived；假設年內平均交付）；取代晶片換算 1,203〕",oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx In 頁,說明隨值更正
+mw_crwv,O,8000,4600,coreweave/dist CoreWeave 個股模型 v5.1.0,8 GW 是公司目標，不是已簽約容量，不得算進站點證據
+mw_crwv,G,A#77–79、A#82、A#86（屬實；2026 年底 >1.85 GW、2030 最多 8 GW 為公司目標）；mwBasis＝IT [Assumed],"A#77–79、A#82、A#86（屬實；2026 年底 >1.85 GW、2030 最多 8 GW 為公司目標）；mwBasis＝IT [Assumed]〔v0.5.0：2030 年改用已簽約電力 4,600 MW；8,000 MW 為公司目標，不再計入站點線。2027–2029 為線性內插（Assumed）〕",coreweave/dist CoreWeave 個股模型 v5.1.0,說明隨值更正
+mw_nbis,K,900,550,nebius/dist Nebius 個股模型 v0.6.7,900 MW 是「已連接電力」目標，不是啟用中的 IT 容量
+mw_nbis,E,Interested-party,Interested-party（2025）／Assumed（2026）,nebius/dist Nebius 個股模型 v0.6.7,標記
+mw_nbis,G,2025 active 170 MW＝IT（A#95 屬實）；2026 年底 connected 目標 0.8–1.0 GW 中點（A#97 未抽查；repo nebius）；A.md 以 active 落後折 0.65 IT（未核）,2025 active 170 MW＝IT（A#95 屬實）；2026 年底 connected 目標 0.8–1.0 GW 中點（A#97 未抽查；repo nebius）；A.md 以 active 落後折 0.65 IT（未核）〔v0.5.0：2026 年底改用個股模型的啟用中容量 550 MW（Assumed；公司沒有揭露）；原 900 為已連接電力目標中點〕,nebius/dist Nebius 個股模型 v0.6.7,說明隨值更正
+mw_cn,G,2025：C 段 6.2 基準 10（8–12）GW 設施；2026：B_summary 12–16 取 14（chat 端指示）；2027–30 由 S1c Rystad 路徑、2031–32 用 g_lt（Players 公式，[Assumed]）,2025：C 段 6.2 基準 10（8–12）GW 設施；2026：B_summary 12–16 取 14（chat 端指示）；2027–30 由 S1c Rystad 路徑、2031–32 用 g_lt（Players 公式，[Assumed]）〔v0.5.0：2027 年起沒有逐站點證據，為 Rystad 單一來源路徑內插再外推（Assumed）；不再計入 WIF_Evidence 的分子〕,—,上下游串裁定
+nv_dc_cy26,H,363.4,389.5,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,滾入第三季實績
+nv_dc_cy26,I,375.46,393.144,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,滾入第三季實績
+nv_dc_cy26,J,387.5,396.8,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,滾入第三季實績
+nv_dc_cy26,G,Q1、Q2 實績 75.2／89.0（8-K，Verified）＋Q3 指引中點（公司指引，Interested-party）＋Q4 假設（季增 10%，Assumed；NVIDIA 個股模型 v0.2.3 錨點，Siliconomics R4 橋接 r1 nv_dc_26）。低／高＝Q3 中點 ±2%（指引區間）且 Q4＝Q3 中點 ×（1＋0%／20%）（Derived：Q3＋Q4＝211.26 → Q3≈100.6、Q4≈110.7；低＝164.2＋98.6＋100.6、高＝164.2＋102.6＋120.7）,Q1–Q3 實績 75.2／89.0／107.6＝271.8（8-K，Verified）＋Q4 121.344（公司營收指引 130.0 扣 Edge 8.656，Interested-party／Derived）；低／高＝Q4 指引 ±3%。〔v0.5.0：舊值 375.46 為第三季前估計〕,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,說明隨值更正
+nv_fy27_tot,H,396,419.8,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,滾入第三季實績與第四季指引
+nv_fy27_tot,I,403,423.68,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,滾入第三季實績與第四季指引
+nv_fy27_tot,J,410,427.6,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,滾入第三季實績與第四季指引
+nv_fy27_tot,G,"AI半導體 11-02 送件（Siliconomics R4 橋接 r2 md『2027 年新證據』）：FY2027 共識約 3,960–4,100 億美元；基準取中點 403（NVIDIA 個股模型 v0.2.3 錨點 404.6、共識約 411.7 只作對照）",NVIDIA 個股模型 v0.4 PL 頁 FY2027 營收 423.68＝Q1–Q3 實績＋Q4 指引中點 130；低／高＝Q4 指引 ±3%。〔v0.5.0：舊值 403 為 11 月初共識〕,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,說明隨值更正
+nv_fy28_g,I,0.7,0.75,NVIDIA 第三季法說（2026-11-17）逐字稿；個股模型 In g28_gr,公司由約 70% 上調到約 75%
+nv_fy28_g,G,NVIDIA FY27 Q2 法說（2026-08-26）CFO：FY2028 營收預期年增約 70%，供給受限下的預估（公司指引；二手摘要，原文待人工複核，見 nvidia/README.md）。DB_Evidence N#1：只作對帳點，不入基準,NVIDIA FY27 Q3 法說（2026-11-17）Kress：FY2028 營收年增約 75%，高於先前的 70%（公司口頭指引，偏樂觀誘因）。只作對帳點，不入基準,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,說明隨值更正
+nv_dc_sh,I,0.925,0.928,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,改用 FY2027 全年
+nv_dc_sh,E,Verified,Derived,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,標記
+nv_dc_sh,G,FY27 Q2 資料中心 89.0 ÷ 總營收（AI半導體 11-02 送件，資料中心占比 92.5%）；CY2027 資料中心營收＝nv_fy27_tot ×（1＋nv_fy28_g）× 本值（Derived；低／基準／高 ≈ 622.7／633.7／644.7）,393.144 ÷ 423.68＝0.928（FY2027，前三季實績＋第四季指引）；CY2027 資料中心營收＝nv_fy27_tot ×（1＋nv_fy28_g）× 本值,nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx Q 頁,說明隨值更正
+ai_sh,G,chat 端第 3 階段指示 1；依證據逐家覆寫見 ai_<玩家>,v0.5.0 起只作備援：七家都讀各自個股模型的 AI 占比（In Y9），沒有拆分的年份沿用該公司下一個有拆分的年份。本列低／高相對基準的比例仍用來算 AI 占比敏感度,—,角色改變
+ai_amzn,G,amazon/company.json mag.capex.netAddBySegFY FY2025：AWS 96.5 ÷ 全公司 142.4＝0.68（零售物流非 AI）；AWS 內 AI 占比未知，以 AWS 占比代（偏高）,amazon/company.json mag.capex.netAddBySegFY FY2025：AWS 96.5 ÷ 全公司 142.4＝0.68（零售物流非 AI）；AWS 內 AI 占比未知，以 AWS 占比代（偏高）〔v0.5.0：只作備援，基準改讀 Amazon 個股模型的 AI 占比〕,—,角色改變
+g_lt,G,工作單 Deploy：2029 年增率線性收斂到長期成長率（chat 端第 2 階段指示）,2031–2032 年市場年底 GW 年增率由 2030 年值線性收斂到本值（Assumed，沒有證據）。v0.5.0 起 2030 年改由各玩家加總，不再用本值,—,適用年份改變
+cap_g_ext,G,共識只到 FY28–FY29（Meta 只有 2026 指引）；之後以本值外推，基準＝g_lt〔v0.2 V8：刪去『最早一年之前取最早值』半句，實際規則見 GL01-19〕,個股模型最後一年之後的資本支出年增（Assumed）。v0.5.0 查明：七家的資本支出模型都涵蓋到 2032 年，本值對 2026–2030 年新增 GW 沒有影響（設 0 時結果相同）,—,舊說明把 2029、2030 年說成靠本值外推，與實際計算不符
+pol_h_2029,G,2029 年四大雲端年新增有站點證據的不到一成，其餘由資本支出路徑推得（個股模型資本支出，已知年之後以年增 10% 外推，cap_g_ext）；折減理由：2026-11 期中選舉後各州資料中心暫停與併網審查趨嚴、德州議會會期（2027-01-12 至 05-31）結果未定。負值＝比現行外推更高（高情境）,四大雲端 2029 年新增由個股模型資本支出推得（不是年增 10% 外推；舊說明有誤）。折減理由：2026-11 選舉後各州資料中心審查趨嚴，德州議會會期（2027-01-12 至 05-31）結果未定。方向有依據，幅度為 Assumed。負值＝比資本支出推得的更高,—,更正錯誤前提
+pol_h_2030,I,0.05,0,—,個股模型 2030 年四大雲端新增已比 2029 年低，再扣等於重複；協調端 2026-12-26 選定的可還原預設，待 Andy 確認
+pol_h_2030,G,同上；2030 年離政治事件較遠、且被延後的案子可能在 2030 年補上，故基準折減小於 2029 年,v0.5.0 由 5% 改 0%：個股模型 2030 年的資本支出推得的四大雲端新增已低於 2029 年，再扣會重複計算。低／高保留 −10%／15%（Assumed）,—,更正
+gocf_msft,G,microsoft/dist/20261115_Microsoft個股模型_v0.3.8.xlsx（commit 5449756）；FY2026 CF!E55、FY2027 CF!F55、FY2028 CF!G55、FY2029 CF!H55、FY2030 CF!I55、FY2031 CF!J55、FY2032 CF!K55；標籤 CF!A–C55「營業現金流」；財年結束月 6；工作單寫『MSFT 已確認 CF!A23』，但 A23 是情境 A（樂觀）區塊；基準情境 B 為第 55 列，本表採 B,microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2026 CF!E55、FY2027 CF!F55、FY2028 CF!G55、FY2029 CF!H55、FY2030 CF!I55、FY2031 CF!J55、FY2032 CF!K55；標籤 CF!A–C55「營業現金流」；財年結束月 6；工作單寫『MSFT 已確認 CF!A23』，但 A23 是情境 A（樂觀）區塊；基準情境 B 為第 55 列，本表採 B,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_msft,L,219.596057,218.753624,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_msft,M,260.705052,260.172961,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_msft,N,310.137015,309.908274,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_msft,O,355.724839,355.808103,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_msft,P,392.810261,393.203925,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_msft,Q,422.415737,423.092422,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_msft,G,microsoft/dist/20261115_Microsoft個股模型_v0.3.8.xlsx（commit 5449756）；FY2027 CF!F56、FY2028 CF!G56、FY2029 CF!H56、FY2030 CF!I56、FY2031 CF!J56、FY2032 CF!K56；標籤 CF!A–C56「AI 資本支出（Thesis）」；財年結束月 6,microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2027 CF!F56、FY2028 CF!G56、FY2029 CF!H56、FY2030 CF!I56、FY2031 CF!J56、FY2032 CF!K56；標籤 CF!A–C56「AI 資本支出（Thesis）」；財年結束月 6,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_msft,L,168.453904,167.839746,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_msft,M,191.944476,191.297547,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_msft,N,196.806004,196.14269,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_msft,O,168.614834,168.152725,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_msft,P,128.929931,128.659786,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_msft,Q,118.962853,118.881187,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_msft,G,microsoft/dist/20261115_Microsoft個股模型_v0.3.8.xlsx（commit 5449756）；FY2026 CF!E57、FY2027 CF!F57＋CF!F58、FY2028 CF!G57、FY2029 CF!H57、FY2030 CF!I57、FY2031 CF!J57、FY2032 CF!K57；標籤 CF!A–C57「非 AI 資本支出（各線營收 × 比例）」；CF!A–C58「FY2027 補足到公司指引下限的其他資本支出（不增 AI MW；非 AI 遞減法每年 1／年限折舊，折舊由 Agents and Infra 營業利益扣除）」；財年結束月 6；第 57 列；FY2027 另加第 58 列（補足指引下限的其他資本支出，不增 AI MW，模型以非 AI 折舊；只有 FY2027 有值）,microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2026 CF!E57、FY2027 CF!F57＋CF!F58、FY2028 CF!G57、FY2029 CF!H57、FY2030 CF!I57、FY2031 CF!J57、FY2032 CF!K57；標籤 CF!A–C57「非 AI 資本支出（各線營收 × 比例）」；CF!A–C58「FY2027 補足到公司指引下限的其他資本支出（不增 AI MW；非 AI 遞減法每年 1／年限折舊，折舊由 Agents and Infra 營業利益扣除）」；財年結束月 6；第 57 列；FY2027 另加第 58 列（補足指引下限的其他資本支出，不增 AI MW，模型以非 AI 折舊；只有 FY2027 有值）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_msft,L,35.746096,36.360257,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_msft,M,41.360407,42.12448,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_msft,N,47.060545,47.976726,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_msft,O,52.487394,53.550046,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_msft,P,57.405715,58.600275,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_msft,Q,61.722477,63.025147,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_msft,G,microsoft/dist/20261115_Microsoft個股模型_v0.3.8.xlsx（commit 5449756）；FY2026 CF!E59、FY2027 CF!F59、FY2028 CF!G59、FY2029 CF!H59、FY2030 CF!I59、FY2031 CF!J59、FY2032 CF!K59；標籤 CF!A–C59「資本支出合計（公司口徑，含融資租賃）」；財年結束月 6,microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2026 CF!E59、FY2027 CF!F59、FY2028 CF!G59、FY2029 CF!H59、FY2030 CF!I59、FY2031 CF!J59、FY2032 CF!K59；標籤 CF!A–C59「資本支出合計（公司口徑，含融資租賃）」；財年結束月 6,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_msft,L,204.2,204.200003,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_msft,M,233.304883,233.422027,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_msft,N,243.866549,244.119416,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_msft,O,221.102227,221.702771,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_msft,P,186.335646,187.260061,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_msft,Q,180.68533,181.906334,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_msft,G,microsoft/dist/20261115_Microsoft個股模型_v0.3.8.xlsx（commit 5449756）；FY2026 CF!E64＋CF!E67、FY2027 CF!F64＋CF!F67、FY2028 CF!G64＋CF!G67、FY2029 CF!H64＋CF!H67、FY2030 CF!I64＋CF!I67、FY2031 CF!J64＋CF!J67、FY2032 CF!K64＋CF!K67；標籤 CF!A–C64「股利」；CF!A–C67「回購（現金不足時先減）」；財年結束月 6,microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2026 CF!E64＋CF!E67、FY2027 CF!F64＋CF!F67、FY2028 CF!G64＋CF!G67、FY2029 CF!H64＋CF!H67、FY2030 CF!I64＋CF!I67、FY2031 CF!J64＋CF!J67、FY2032 CF!K64＋CF!K67；標籤 CF!A–C64「股利」；CF!A–C67「回購（現金不足時先減）」；財年結束月 6,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_msft,L,28.864787,28.59395,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_msft,M,31.066554,31.068576,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_msft,N,56.024957,56.027141,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_msft,O,58.777253,58.754918,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_msft,P,61.767191,61.718378,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_msft,Q,65.015181,64.93777,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_msft,G,microsoft/dist/20261115_Microsoft個股模型_v0.3.8.xlsx（commit 5449756） CF!E69「現金與短期投資（年底）」；2026-06-30（FY2026A 年底；模型無 2025-12-31）,microsoft/dist/20261225_Microsoft個股模型_v0.4.0.xlsx（commit 53e874c5） CF!E69「現金與短期投資（年底）」；2026-06-30（FY2026A 年底；模型無 2025-12-31）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,G,alphabet/dist/20261114_Alphabet個股模型_v0.3.9.xlsx（commit 337d43d）；FY2024 CF!C50、FY2025 CF!D50、FY2026 CF!G50、FY2027 CF!H50、FY2028 CF!I50、FY2029 CF!J50、FY2030 CF!K50、FY2031 CF!L50、FY2032 CF!M50；標籤 CF!A–C50「營運現金流」；財年結束月 12,alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx（commit 53e874c5）；FY2024 CF!C50、FY2025 CF!D50、FY2026 CF!G50、FY2027 CF!H50、FY2028 CF!I50、FY2029 CF!J50、FY2030 CF!K50、FY2031 CF!L50、FY2032 CF!M50；標籤 CF!A–C50「營運現金流」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,K,188.491511,185.326468,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,L,243.337305,235.151262,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,M,290.411636,280.382885,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,N,339.068272,326.930823,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,O,377.015637,363.978599,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,P,412.030593,397.702639,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_googl,Q,449.535835,433.655148,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_googl,G,alphabet/dist/20261114_Alphabet個股模型_v0.3.9.xlsx（commit 337d43d）；FY2027 CF!H51、FY2028 CF!I51、FY2029 CF!J51、FY2030 CF!K51、FY2031 CF!L51、FY2032 CF!M51；標籤 CF!A–C51「資本支出：AI（Thesis；首期含指引下限補足）」；財年結束月 12；FY2026E 欄只有 Q4（9M 未拆 AI／非 AI）→ 2026 無模型值,alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx（commit 53e874c5）；FY2027 CF!H51、FY2028 CF!I51、FY2029 CF!J51、FY2030 CF!K51、FY2031 CF!L51、FY2032 CF!M51；標籤 CF!A–C51「資本支出：AI（Thesis；首期含指引下限補足）」；財年結束月 12；FY2026E 欄只有 Q4（9M 未拆 AI／非 AI）→ 2026 無模型值,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_googl,G,alphabet/dist/20261114_Alphabet個股模型_v0.3.9.xlsx（commit 337d43d）；FY2027 CF!H52、FY2028 CF!I52、FY2029 CF!J52、FY2030 CF!K52、FY2031 CF!L52、FY2032 CF!M52；標籤 CF!A–C52「資本支出：非 AI（Seg）」；財年結束月 12；FY2026E 欄只有 Q4 → 2026 無模型值,alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx（commit 53e874c5）；FY2027 CF!H52、FY2028 CF!I52、FY2029 CF!J52、FY2030 CF!K52、FY2031 CF!L52、FY2032 CF!M52；標籤 CF!A–C52「資本支出：非 AI（Seg）」；財年結束月 12；FY2026E 欄只有 Q4 → 2026 無模型值,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_googl,L,54.772619,53.523729,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_googl,M,68.896375,66.930651,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_googl,N,81.081606,78.573028,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_googl,O,87.526495,84.804469,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_googl,P,94.495499,91.54232,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_googl,Q,102.031496,98.827978,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_googl,G,alphabet/dist/20261114_Alphabet個股模型_v0.3.9.xlsx（commit 337d43d）；FY2024 CF!C53、FY2025 CF!D53、FY2026 CF!G53、FY2027 CF!H53、FY2028 CF!I53、FY2029 CF!J53、FY2030 CF!K53、FY2031 CF!L53、FY2032 CF!M53；標籤 CF!A–C53「資本支出合計」；財年結束月 12,alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx（commit 53e874c5）；FY2024 CF!C53、FY2025 CF!D53、FY2026 CF!G53、FY2027 CF!H53、FY2028 CF!I53、FY2029 CF!J53、FY2030 CF!K53、FY2031 CF!L53、FY2032 CF!M53；標籤 CF!A–C53「資本支出合計」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_googl,L,290.36514,289.11625,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_googl,M,317.398835,315.433112,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_googl,N,292.560872,290.052295,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_googl,O,271.669537,268.947511,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_googl,P,263.299609,260.346429,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_googl,Q,274.287594,271.084076,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_googl,G,alphabet/dist/20261114_Alphabet個股模型_v0.3.9.xlsx（commit 337d43d）；FY2026 CF!G56＋CF!G57＋CF!G66、FY2027 CF!H56＋CF!H57＋CF!H66、FY2028 CF!I56＋CF!I57＋CF!I66、FY2029 CF!J56＋CF!J57＋CF!J66、FY2030 CF!K56＋CF!K57＋CF!K66、FY2031 CF!L56＋CF!L57＋CF!L66、FY2032 CF!M56＋CF!M57＋CF!M66；標籤 CF!A–C56「普通股股利」；CF!A–C57「特別股股利」；CF!A–C66「回購」；財年結束月 12；無模型值：FY2024、FY2025；FY2024A–2025A 回購欄空白 → 該年無模型值,alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx（commit 53e874c5）；FY2026 CF!G56＋CF!G57＋CF!G66、FY2027 CF!H56＋CF!H57＋CF!H66、FY2028 CF!I56＋CF!I57＋CF!I66、FY2029 CF!J56＋CF!J57＋CF!J66、FY2030 CF!K56＋CF!K57＋CF!K66、FY2031 CF!L56＋CF!L57＋CF!L66、FY2032 CF!M56＋CF!M57＋CF!M66；標籤 CF!A–C56「普通股股利」；CF!A–C57「特別股股利」；CF!A–C66「回購」；財年結束月 12；無模型值：FY2024、FY2025；FY2024A–2025A 回購欄空白 → 該年無模型值,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_googl,M,13.345709,13.341083,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_googl,N,30.482343,30.477437,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_googl,O,30.678111,30.65863,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_googl,P,31.467874,31.428103,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_googl,Q,32.307435,32.241295,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_googl,G,alphabet/dist/20261114_Alphabet個股模型_v0.3.9.xlsx（commit 337d43d） CF!E63「期初現金（現金＋債權類有價證券）」；2025-12-31（9M26 期初）,alphabet/dist/20261225_Alphabet個股模型_v0.3.14.xlsx（commit 53e874c5） CF!E63「期初現金（現金＋債權類有價證券）」；2025-12-31（9M26 期初）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,G,amazon/dist/20261115_Amazon個股模型_v0.3.7.xlsx（commit b9bb52b）；FY2024 CF!C50、FY2025 CF!D50、FY2026 CF!G50、FY2027 CF!H50、FY2028 CF!I50、FY2029 CF!J50、FY2030 CF!K50、FY2031 CF!L50、FY2032 CF!M50；標籤 CF!A–C50「營運現金流」；財年結束月 12,amazon/dist/20261225_Amazon個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2024 CF!C50、FY2025 CF!D50、FY2026 CF!G50、FY2027 CF!H50、FY2028 CF!I50、FY2029 CF!J50、FY2030 CF!K50、FY2031 CF!L50、FY2032 CF!M50；標籤 CF!A–C50「營運現金流」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,K,184.680851,184.188174,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,L,221.634182,228.587719,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,M,269.224475,283.76982,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,N,316.269058,337.097856,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,O,359.771396,384.185501,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,P,398.783744,426.258547,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_amzn,Q,433.481692,463.469497,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,G,amazon/dist/20261115_Amazon個股模型_v0.3.7.xlsx（commit b9bb52b）；FY2024 CF!C51、FY2025 CF!D51、FY2026 CF!G51、FY2027 CF!H51、FY2028 CF!I51、FY2029 CF!J51、FY2030 CF!K51、FY2031 CF!L51、FY2032 CF!M51；標籤 CF!A–C51「資本支出：AI（Thesis）」；財年結束月 12,amazon/dist/20261225_Amazon個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2024 CF!C51、FY2025 CF!D51、FY2026 CF!G51、FY2027 CF!H51、FY2028 CF!I51、FY2029 CF!J51、FY2030 CF!K51、FY2031 CF!L51、FY2032 CF!M51；標籤 CF!A–C51「資本支出：AI（Thesis）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,I,25.278105,25.318577,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,J,69.568632,69.7204,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,K,151.891668,151.790581,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,L,177.245913,175.683451,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,M,183.579448,181.961154,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,N,187.873277,186.254984,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,O,138.407038,137.271535,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,P,114.703775,114.051063,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_amzn,Q,112.986707,112.219229,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,G,amazon/dist/20261115_Amazon個股模型_v0.3.7.xlsx（commit b9bb52b）；FY2024 CF!C52＋CF!C53、FY2025 CF!D52＋CF!D53、FY2026 CF!G52＋CF!G53、FY2027 CF!H52＋CF!H53、FY2028 CF!I52＋CF!I53、FY2029 CF!J52＋CF!J53、FY2030 CF!K52＋CF!K53、FY2031 CF!L52＋CF!L53、FY2032 CF!M52＋CF!M53；標籤 CF!A–C52「資本支出：AWS 其他（cx_awso × AWS 其他營收）」；CF!A–C53「資本支出：零售（cx_rt × 零售營收）」；財年結束月 12；AWS 其他＋零售,amazon/dist/20261225_Amazon個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2024 CF!C52＋CF!C53、FY2025 CF!D52＋CF!D53、FY2026 CF!G52＋CF!G53、FY2027 CF!H52＋CF!H53、FY2028 CF!I52＋CF!I53、FY2029 CF!J52＋CF!J53、FY2030 CF!K52＋CF!K53、FY2031 CF!L52＋CF!L53、FY2032 CF!M52＋CF!M53；標籤 CF!A–C52「資本支出：AWS 其他（cx_awso × AWS 其他營收）」；CF!A–C53「資本支出：零售（cx_rt × 零售營收）」；財年結束月 12；AWS 其他＋零售,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,I,52.379895,52.339423,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,J,58.751368,58.5996,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,K,68.108332,68.209419,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,L,75.834173,78.215049,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,M,83.39212,87.852647,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,N,90.532612,96.474246,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,O,96.993847,103.415103,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,P,103.937857,110.877292,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_amzn,Q,111.402067,118.901327,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_amzn,G,amazon/dist/20261115_Amazon個股模型_v0.3.7.xlsx（commit b9bb52b）；FY2024 CF!C54、FY2025 CF!D54、FY2026 CF!G54、FY2027 CF!H54、FY2028 CF!I54、FY2029 CF!J54、FY2030 CF!K54、FY2031 CF!L54、FY2032 CF!M54；標籤 CF!A–C54「資本支出（現金，淨額）」；財年結束月 12,amazon/dist/20261225_Amazon個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2024 CF!C54、FY2025 CF!D54、FY2026 CF!G54、FY2027 CF!H54、FY2028 CF!I54、FY2029 CF!J54、FY2030 CF!K54、FY2031 CF!L54、FY2032 CF!M54；標籤 CF!A–C54「資本支出（現金，淨額）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_amzn,L,253.080086,253.8985,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_amzn,M,266.971568,269.813801,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_amzn,N,278.40589,282.72923,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_amzn,O,235.400884,240.686638,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_amzn,P,218.641632,224.928355,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_amzn,Q,224.388774,231.120556,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_amzn,G,amazon/dist/20261115_Amazon個股模型_v0.3.7.xlsx（commit b9bb52b）；FY2024 CF!C57＋CF!C58、FY2025 CF!D57＋CF!D58、FY2026 CF!G57＋CF!G58、FY2027 CF!H57＋CF!H58、FY2028 CF!I57＋CF!I58、FY2029 CF!J57＋CF!J58、FY2030 CF!K57＋CF!K58、FY2031 CF!L57＋CF!L58、FY2032 CF!M57＋CF!M58；標籤 CF!A–C57「股利」；CF!A–C58「回購」；財年結束月 12,amazon/dist/20261225_Amazon個股模型_v0.4.0.xlsx（commit 53e874c5）；FY2024 CF!C57＋CF!C58、FY2025 CF!D57＋CF!D58、FY2026 CF!G57＋CF!G58、FY2027 CF!H57＋CF!H58、FY2028 CF!I57＋CF!I58、FY2029 CF!J57＋CF!J58、FY2030 CF!K57＋CF!K58、FY2031 CF!L57＋CF!L58、FY2032 CF!M57＋CF!M58；標籤 CF!A–C57「股利」；CF!A–C58「回購」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_amzn,G,amazon/dist/20261115_Amazon個股模型_v0.3.7.xlsx（commit b9bb52b） CF!D64「期末現金與有價證券」；2025-12-31（FY2025A 期末）,amazon/dist/20261225_Amazon個股模型_v0.4.0.xlsx（commit 53e874c5） CF!D64「期末現金與有價證券」；2025-12-31（FY2025A 期末）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,G,meta/dist/20261115_Meta個股模型_v0.2.1.xlsx（commit f3be77c）；FY2024 CF!C61、FY2025 CF!D61、FY2026 CF!G61、FY2027 CF!H61、FY2028 CF!I61、FY2029 CF!J61、FY2030 CF!K61、FY2031 CF!L61、FY2032 CF!M61；標籤 CF!A–C61「營運現金流」；財年結束月 12,meta/dist/20261225_Meta個股模型_v0.2.5.xlsx（commit 53e874c5）；FY2024 CF!C61、FY2025 CF!D61、FY2026 CF!G61、FY2027 CF!H61、FY2028 CF!I61、FY2029 CF!J61、FY2030 CF!K61、FY2031 CF!L61、FY2032 CF!M61；標籤 CF!A–C61「營運現金流」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,K,136.74732,134.694789,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,L,171.076689,162.806554,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,M,205.252954,193.437055,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,N,233.016717,218.368945,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,O,253.829161,237.513935,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,P,277.500599,259.359802,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_meta,Q,304.541616,284.402533,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_meta,G,meta/dist/20261115_Meta個股模型_v0.2.1.xlsx（commit f3be77c）；FY2027 CF!H62、FY2028 CF!I62、FY2029 CF!J62、FY2030 CF!K62、FY2031 CF!L62、FY2032 CF!M62；標籤 CF!A–C62「資本支出：AI（Thesis）」；財年結束月 12；FY2026E 欄只有 Q4 → 2026 無模型值,meta/dist/20261225_Meta個股模型_v0.2.5.xlsx（commit 53e874c5）；FY2027 CF!H62、FY2028 CF!I62、FY2029 CF!J62、FY2030 CF!K62、FY2031 CF!L62、FY2032 CF!M62；標籤 CF!A–C62「資本支出：AI（Thesis）」；財年結束月 12；FY2026E 欄只有 Q4 → 2026 無模型值,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_meta,L,193.032551,193.200887,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_meta,M,204.334288,204.51248,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_meta,N,177.887752,178.024393,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_meta,O,147.246055,147.343193,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_meta,P,142.558622,142.617419,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_meta,Q,145.036649,145.090964,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_meta,G,meta/dist/20261115_Meta個股模型_v0.2.1.xlsx（commit f3be77c）；FY2027 CF!H63、FY2028 CF!I63、FY2029 CF!J63、FY2030 CF!K63、FY2031 CF!L63、FY2032 CF!M63；標籤 CF!A–C63「資本支出：非 AI（Seg）」；財年結束月 12；FY2026E 欄只有 Q4 → 2026 無模型值,meta/dist/20261225_Meta個股模型_v0.2.5.xlsx（commit 53e874c5）；FY2027 CF!H63、FY2028 CF!I63、FY2029 CF!J63、FY2030 CF!K63、FY2031 CF!L63、FY2032 CF!M63；標籤 CF!A–C63「資本支出：非 AI（Seg）」；財年結束月 12；FY2026E 欄只有 Q4 → 2026 無模型值,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_meta,L,12.673327,12.504992,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_meta,M,14.948975,14.653167,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_meta,N,16.91211,16.520605,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_meta,O,18.319678,17.894158,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_meta,P,19.846625,19.383995,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_meta,Q,21.503393,21.000258,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_meta,G,meta/dist/20261115_Meta個股模型_v0.2.1.xlsx（commit f3be77c）；FY2024 CF!C64、FY2025 CF!D64、FY2026 CF!G64、FY2027 CF!H64、FY2028 CF!I64、FY2029 CF!J64、FY2030 CF!K64、FY2031 CF!L64、FY2032 CF!M64；標籤 CF!A–C64「資本支出合計（含融資租賃本金）」；財年結束月 12,meta/dist/20261225_Meta個股模型_v0.2.5.xlsx（commit 53e874c5）；FY2024 CF!C64、FY2025 CF!D64、FY2026 CF!G64、FY2027 CF!H64、FY2028 CF!I64、FY2029 CF!J64、FY2030 CF!K64、FY2031 CF!L64、FY2032 CF!M64；標籤 CF!A–C64「資本支出合計（含融資租賃本金）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_meta,M,219.283263,219.165647,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_meta,N,194.799863,194.544998,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_meta,O,165.565732,165.237351,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_meta,P,162.405246,162.001414,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_meta,Q,166.540042,166.091222,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_meta,G,meta/dist/20261115_Meta個股模型_v0.2.1.xlsx（commit f3be77c）；FY2026 CF!G67＋CF!G68＋CF!G76、FY2027 CF!H67＋CF!H68＋CF!H76、FY2028 CF!I67＋CF!I68＋CF!I76、FY2029 CF!J67＋CF!J68＋CF!J76、FY2030 CF!K67＋CF!K68＋CF!K76、FY2031 CF!L67＋CF!L68＋CF!L76、FY2032 CF!M67＋CF!M68＋CF!M76；標籤 CF!A–C67「普通股股利」；CF!A–C68「特別股股利」；CF!A–C76「回購」；財年結束月 12；無模型值：FY2024、FY2025；FY2024A–2025A 回購、特別股股利欄空白 → 該年無模型值,meta/dist/20261225_Meta個股模型_v0.2.5.xlsx（commit 53e874c5）；FY2026 CF!G67＋CF!G68＋CF!G76、FY2027 CF!H67＋CF!H68＋CF!H76、FY2028 CF!I67＋CF!I68＋CF!I76、FY2029 CF!J67＋CF!J68＋CF!J76、FY2030 CF!K67＋CF!K68＋CF!K76、FY2031 CF!L67＋CF!L68＋CF!L76、FY2032 CF!M67＋CF!M68＋CF!M76；標籤 CF!A–C67「普通股股利」；CF!A–C68「特別股股利」；CF!A–C76「回購」；財年結束月 12；無模型值：FY2024、FY2025；FY2024A–2025A 回購、特別股股利欄空白 → 該年無模型值,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_meta,M,7.074236,7.088347,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_meta,N,7.27587,7.290894,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_meta,O,7.150075,7.166071,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_meta,P,7.612685,7.629716,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_meta,Q,8.105225,8.123358,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_meta,G,meta/dist/20261115_Meta個股模型_v0.2.1.xlsx（commit f3be77c） CF!E73「期初現金（現金＋有價證券）」；2025-12-31（9M26 期初）,meta/dist/20261225_Meta個股模型_v0.2.5.xlsx（commit 53e874c5） CF!E73「期初現金（現金＋有價證券）」；2025-12-31（9M26 期初）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_orcl,G,Oracle v0.7.0 寫回（Wattonomics v0.4.2，2026-12-25；原 v0.6.1 寫回）；oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 68c7baa8a）；FY2026 CF!C62、FY2027 CF!D62、FY2028 CF!E62、FY2029 CF!F62、FY2030 CF!G62、FY2031 CF!H62、FY2032 CF!I62；標籤 CF!A–C62「營運現金流」；財年結束月 5,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 53e874c5）；FY2026 CF!C62、FY2027 CF!D62、FY2028 CF!E62、FY2029 CF!F62、FY2030 CF!G62、FY2031 CF!H62、FY2032 CF!I62；標籤 CF!A–C62「營運現金流」；財年結束月 5,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_orcl,G,Oracle v0.7.0 寫回（Wattonomics v0.4.2，2026-12-25；原 v0.6.1 寫回）；oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 68c7baa8a）；FY2027 CF!D63、FY2028 CF!E63、FY2029 CF!F63、FY2030 CF!G63、FY2031 CF!H63、FY2032 CF!I63；標籤 CF!A–C63「資本支出：AI（Thesis）」；財年結束月 5,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 53e874c5）；FY2027 CF!D63、FY2028 CF!E63、FY2029 CF!F63、FY2030 CF!G63、FY2031 CF!H63、FY2032 CF!I63；標籤 CF!A–C63「資本支出：AI（Thesis）」；財年結束月 5,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_orcl,G,Oracle v0.7.0 寫回（Wattonomics v0.4.2，2026-12-25；原 v0.6.1 寫回）；oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 68c7baa8a）；FY2027 CF!D64、FY2028 CF!E64、FY2029 CF!F64、FY2030 CF!G64、FY2031 CF!H64、FY2032 CF!I64；標籤 CF!A–C64「資本支出：非 AI」；財年結束月 5；FY2026A 空白 → 無模型值,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 53e874c5）；FY2027 CF!D64、FY2028 CF!E64、FY2029 CF!F64、FY2030 CF!G64、FY2031 CF!H64、FY2032 CF!I64；標籤 CF!A–C64「資本支出：非 AI」；財年結束月 5；FY2026A 空白 → 無模型值,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_orcl,G,Oracle v0.7.0 寫回（Wattonomics v0.4.2，2026-12-25；原 v0.6.1 寫回）；oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 68c7baa8a）；FY2026 CF!C65、FY2027 CF!D65、FY2028 CF!E65、FY2029 CF!F65、FY2030 CF!G65、FY2031 CF!H65、FY2032 CF!I65；標籤 CF!A–C65「資本支出合計」；財年結束月 5,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 53e874c5）；FY2026 CF!C65、FY2027 CF!D65、FY2028 CF!E65、FY2029 CF!F65、FY2030 CF!G65、FY2031 CF!H65、FY2032 CF!I65；標籤 CF!A–C65「資本支出合計」；財年結束月 5,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_orcl,G,Oracle v0.7.0 寫回（Wattonomics v0.4.2，2026-12-25；原 v0.6.1 寫回）；oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 68c7baa8a）；FY2026 CF!C67、FY2027 CF!D67、FY2028 CF!E67、FY2029 CF!F67、FY2030 CF!G67、FY2031 CF!H67、FY2032 CF!I67；標籤 CF!A–C67「股利（普通股＋特別股）」；財年結束月 5；只有股利；模型無回購列,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 53e874c5）；FY2026 CF!C67、FY2027 CF!D67、FY2028 CF!E67、FY2029 CF!F67、FY2030 CF!G67、FY2031 CF!H67、FY2032 CF!I67；標籤 CF!A–C67「股利（普通股＋特別股）」；財年結束月 5；只有股利；模型無回購列,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gmw_orcl,C,,IT,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,E,,Derived（個股模型基準情境 B；FY2026A 為財報）,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,F,,SRC_GL_314,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,G,,"oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 53e874c5）；FY2026 In!E12、FY2027 Thesis!E41、FY2028 Thesis!F41、FY2029 Thesis!G41、FY2030 Thesis!H41、FY2031 Thesis!I41、FY2032 Thesis!J41；標籤 In!A–C12「已連網 AI MW-IT（FY2026 年底）」；Thesis!A–C41「已連網 AI MW-IT（期末）」；財年結束月 5；v0.5.0：公司自己的已連網容量（法說逐季交付 MW；含客戶自備硬體）；FY2028–29 依交付速度到已簽上限 9,017 MW",v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,K,,2035,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,L,,5435,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,M,,8835,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,N,,9017,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,O,,9107.17,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,P,,9289.3134,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_orcl,Q,,9567.992802,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gcash_orcl,G,Oracle v0.7.0 寫回（Wattonomics v0.4.2，2026-12-25；原 v0.6.1 寫回）；oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 68c7baa8a） CF!D70「期初現金（FY2027＝Q2 末）」；2026-11-30（FY2027 Q2 末；模型無 2025-12-31）,oracle/dist/20261225_Oracle個股模型_v0.7.0.xlsx（commit 53e874c5） CF!D70「期初現金（FY2027＝Q2 末）」；2026-11-30（FY2027 Q2 末；模型無 2025-12-31）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,G,coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx（commit 7df371c）；FY2026 CF!D47、FY2027 CF!E47、FY2028 CF!F47、FY2029 CF!G47、FY2030 CF!H47；標籤 CF!A–C47「營運現金流」；財年結束月 12；CF 情境 B 營運現金流（FY2026＝9M 實績 5.638＋Q4 模型；含客戶預付流入、扣預付認列）,coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx（commit 53e874c5）；FY2026 CF!D47、FY2027 CF!E47、FY2028 CF!F47、FY2029 CF!G47、FY2030 CF!H47、FY2031 CF!I47、FY2032 CF!J47；標籤 CF!A–C47「營運現金流」；財年結束月 12；CF 情境 B 營運現金流（FY2026＝9M 實績 5.638＋Q4 模型；含客戶預付流入、扣預付認列）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,K,7.454451,8.128436,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,L,12.766616,14.838656,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,M,16.928236,19.670386,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,N,21.218452,25.036976,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,O,26.138313,31.114173,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,P,,36.184644,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_crwv,Q,,42.571996,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_crwv,G,coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx（commit 7df371c）；FY2026 Thesis!E66、FY2027 Thesis!F66、FY2028 Thesis!G66、FY2029 Thesis!H66、FY2030 Thesis!I66；標籤 Thesis!A–C66「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12；全公司為 AI 雲；公司口徑（9M＝1H 10-Q 16.139＋Q3 法說 14.511，應計；CF 頁現金資本支出 FY2026 30.64 只作對照）,coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx（commit 53e874c5）；FY2026 Thesis!E68、FY2027 Thesis!F68、FY2028 Thesis!G68、FY2029 Thesis!H68、FY2030 Thesis!I68、FY2031 Thesis!J68、FY2032 Thesis!K68；標籤 Thesis!A–C68「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12；全公司為 AI 雲；公司口徑（9M＝1H 10-Q 16.139＋Q3 法說 14.511，應計；CF 頁現金資本支出 FY2026 30.64 只作對照）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_crwv,P,,38.160786,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_crwv,Q,,57.32985,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_crwv,G,無模型值（coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx（commit 7df371c））：無模型值：模型未拆非 AI（全公司為 AI 雲）,無模型值（coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx（commit 53e874c5））：無模型值：模型未拆非 AI（全公司為 AI 雲）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_crwv,G,coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx（commit 7df371c）；FY2026 Thesis!E66、FY2027 Thesis!F66、FY2028 Thesis!G66、FY2029 Thesis!H66、FY2030 Thesis!I66；標籤 Thesis!A–C66「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12,coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx（commit 53e874c5）；FY2026 Thesis!E68、FY2027 Thesis!F68、FY2028 Thesis!G68、FY2029 Thesis!H68、FY2030 Thesis!I68、FY2031 Thesis!J68、FY2032 Thesis!K68；標籤 Thesis!A–C68「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_crwv,P,,38.160786,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_crwv,Q,,57.32985,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_crwv,G,無模型值（coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx（commit 7df371c））：無模型值：模型無股利、回購列（CF 頁說明：無股利、無回購）,無模型值（coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx（commit 53e874c5））：無模型值：模型無股利、回購列（CF 頁說明：無股利、無回購）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gmw_crwv,C,,IT,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,E,,Derived（個股模型基準情境 B；FY2026＝9M 實績＋Q4 模型）,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,F,,SRC_GL_315,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,G,,coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx（commit 53e874c5）；FY2026 Thesis!E42、FY2027 Thesis!F42、FY2028 Thesis!G42、FY2029 Thesis!H42、FY2030 Thesis!I42、FY2031 Thesis!J42、FY2032 Thesis!K42；標籤 Thesis!A–C42「在役 MW（期末）」；財年結束月 12；v0.5.0：公司自己的在役容量（active power；2026 年底＝公司預期超過 1.85 GW，2027 年起為模型依已簽約容量的假設）,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,K,,1850,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,L,,3100,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,M,,4000,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,N,,4800,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,O,,5600,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,P,,6100,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gmw_crwv,Q,,6600,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+gcash_crwv,B,CoreWeave 期初現金（2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同））,CoreWeave 期初現金（2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30」7.7324（不採用：asof 與他家不同））,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_crwv,G,coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx（commit 7df371c） 模型無此列（新版無 2025-12-31 期初現金）；沿用 coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 coreweave/dist/20261021_CoreWeave收支模型_v4_12.xlsx 各期收支!C74「期初現金（2025-12-31）」；2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同）,coreweave/dist/20261225_CoreWeave個股模型_v5.1.0.xlsx（commit 53e874c5） 模型無此列（新版無 2025-12-31 期初現金）；沿用 coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 coreweave/dist/20261114_CoreWeave個股模型_v5.0.3.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 coreweave/dist/20261021_CoreWeave收支模型_v4_12.xlsx 各期收支!C74「期初現金（2025-12-31）」；2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」4.122（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30」7.7324（不採用：asof 與他家不同）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_nbis,G,nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx（commit fafd4ea）；FY2026 CF!D47、FY2027 CF!E47、FY2028 CF!F47、FY2029 CF!G47、FY2030 CF!H47；標籤 CF!A–C47「營運現金流」；財年結束月 12；CF 情境 B 營運現金流（FY2026＝9M 實績 4.231＋Q4 模型；含客戶預付流入、扣預付認列）,nebius/dist/20261224_Nebius個股模型_v0.6.7.xlsx（commit 53e874c5）；FY2026 CF!D47、FY2027 CF!E47、FY2028 CF!F47、FY2029 CF!G47、FY2030 CF!H47、FY2031 CF!I47、FY2032 CF!J47；標籤 CF!A–C47「營運現金流」；財年結束月 12；CF 情境 B 營運現金流（FY2026＝9M 實績 4.231＋Q4 模型；含客戶預付流入、扣預付認列）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_nbis,L,12.955498,12.892447,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_nbis,M,11.886019,11.5184,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_nbis,N,10.704772,10.015277,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_nbis,O,8.66507,8.252131,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_nbis,P,,9.351282,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_nbis,Q,,15.649703,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_nbis,G,nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx（commit fafd4ea）；FY2026 Thesis!E66、FY2027 Thesis!F66、FY2028 Thesis!G66、FY2029 Thesis!H66、FY2030 Thesis!I66；標籤 Thesis!A–C66「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12；全公司為 AI 雲；9M＝現金購置實績 15.431（6-K；公司未另定應計口徑）；公司 2026 指引約 27 不入（模型原則 59）,nebius/dist/20261224_Nebius個股模型_v0.6.7.xlsx（commit 53e874c5）；FY2026 Thesis!E66、FY2027 Thesis!F66、FY2028 Thesis!G66、FY2029 Thesis!H66、FY2030 Thesis!I66、FY2031 Thesis!J66、FY2032 Thesis!K66；標籤 Thesis!A–C66「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12；全公司為 AI 雲；9M＝現金購置實績 15.431（6-K；公司未另定應計口徑）；公司 2026 指引約 27 不入（模型原則 59）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_nbis,P,,28.430682,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_nbis,Q,,37.827282,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_nbis,G,無模型值（nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx（commit fafd4ea））：無模型值：模型未拆非 AI（全公司為 AI 雲）,無模型值（nebius/dist/20261224_Nebius個股模型_v0.6.7.xlsx（commit 53e874c5））：無模型值：模型未拆非 AI（全公司為 AI 雲）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_nbis,G,nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx（commit fafd4ea）；FY2026 Thesis!E66、FY2027 Thesis!F66、FY2028 Thesis!G66、FY2029 Thesis!H66、FY2030 Thesis!I66；標籤 Thesis!A–C66「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12,nebius/dist/20261224_Nebius個股模型_v0.6.7.xlsx（commit 53e874c5）；FY2026 Thesis!E66、FY2027 Thesis!F66、FY2028 Thesis!G66、FY2029 Thesis!H66、FY2030 Thesis!I66、FY2031 Thesis!J66、FY2032 Thesis!K66；標籤 Thesis!A–C66「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_nbis,P,,28.430682,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_nbis,Q,,37.827282,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_nbis,G,無模型值（nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx（commit fafd4ea））：無模型值：模型無股利、回購列（CF 頁說明：無股利、無回購）,無模型值（nebius/dist/20261224_Nebius個股模型_v0.6.7.xlsx（commit 53e874c5））：無模型值：模型無股利、回購列（CF 頁說明：無股利、無回購）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_nbis,B,Nebius 期初現金（2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同））,Nebius 期初現金（2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同））,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_nbis,G,nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx（commit fafd4ea） 模型無此列（新版無 2025-12-31 期初現金）；沿用 nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 nebius/dist/20261030_Nebius個股模型_v0_5_2.xlsx 各期收支!C86「期初現金（2025-12-31）」；2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）,nebius/dist/20261224_Nebius個股模型_v0.6.7.xlsx（commit 53e874c5） 模型無此列（新版無 2025-12-31 期初現金）；沿用 nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 nebius/dist/20261115_Nebius個股模型_v0.6.1.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 nebius/dist/20261030_Nebius個股模型_v0_5_2.xlsx 各期收支!C86「期初現金（2025-12-31）」；2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」7.4256（不採用：asof 與他家不同）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_wyfi,G,whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.2.xlsx（commit a0e82b5）；FY2026 CF!D47、FY2027 CF!E47、FY2028 CF!F47、FY2029 CF!G47、FY2030 CF!H47；標籤 CF!A–C47「營運現金流」；財年結束月 12；CF 情境 B 營運現金流（FY2026＝9M 實績 211.3＋Q4 模型；含客戶預付流入、扣預付認列）；原值 US$m,whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx（commit 28e3a603）；FY2026 CF!D47、FY2027 CF!E47、FY2028 CF!F47、FY2029 CF!G47、FY2030 CF!H47、FY2031 CF!I47、FY2032 CF!J47；標籤 CF!A–C47「營運現金流」；財年結束月 12；CF 情境 B 營運現金流（FY2026＝9M 實績 211.3＋Q4 模型；含客戶預付流入、扣預付認列）；原值 US$m,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_wyfi,L,0.224822,0.225265,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_wyfi,M,0.113759,0.115894,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_wyfi,N,0.10515,0.10706,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_wyfi,O,0.138465,0.139954,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_wyfi,P,,0.137616,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_wyfi,Q,,0.240607,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_wyfi,G,whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.2.xlsx（commit a0e82b5）；FY2026 Thesis!E70、FY2027 Thesis!F70、FY2028 Thesis!G70、FY2029 Thesis!H70、FY2030 Thesis!I70；標籤 Thesis!A–C70「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12；雲端＋託管，全為 AI 資料中心；9M＝現金購置與設備訂金實績 549.8（10-Q）,whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx（commit 28e3a603）；FY2026 Thesis!E70、FY2027 Thesis!F70、FY2028 Thesis!G70、FY2029 Thesis!H70、FY2030 Thesis!I70、FY2031 Thesis!J70、FY2032 Thesis!K70；標籤 Thesis!A–C70「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12；雲端＋託管，全為 AI 資料中心；9M＝現金購置與設備訂金實績 549.8（10-Q）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_wyfi,P,,0.41845,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_wyfi,Q,,0.643969,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_wyfi,G,無模型值（whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.2.xlsx（commit a0e82b5））：無模型值：模型未拆非 AI,無模型值（whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx（commit 28e3a603））：無模型值：模型未拆非 AI,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_wyfi,G,whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.2.xlsx（commit a0e82b5）；FY2026 Thesis!E70、FY2027 Thesis!F70、FY2028 Thesis!G70、FY2029 Thesis!H70、FY2030 Thesis!I70；標籤 Thesis!A–C70「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12,whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx（commit 28e3a603）；FY2026 Thesis!E70、FY2027 Thesis!F70、FY2028 Thesis!G70、FY2029 Thesis!H70、FY2030 Thesis!I70、FY2031 Thesis!J70、FY2032 Thesis!K70；標籤 Thesis!A–C70「資本支出合計（公司口徑；Q4 起模型）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_wyfi,P,,0.41845,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_wyfi,Q,,0.643969,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_wyfi,G,無模型值（whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.2.xlsx（commit a0e82b5））：無模型值：模型無股利、回購列（CF 頁說明：無股利、無回購）,無模型值（whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx（commit 28e3a603））：無模型值：模型無股利、回購列（CF 頁說明：無股利、無回購）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_wyfi,B,WhiteFiber 期初現金（2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同））,WhiteFiber 期初現金（2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同））,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_wyfi,G,whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.2.xlsx（commit a0e82b5） 模型無此列（新版無 2025-12-31 期初現金）；沿用 whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.1.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.1.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 whitefiber/dist/20261022_WhiteFiber收支模型_v0_2.xlsx 各期收支!C100「期初現金（2025-12-31）」；2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）,whitefiber/dist/20261222_WhiteFiber個股模型_v0.4.7.xlsx（commit 28e3a603） 模型無此列（新版無 2025-12-31 期初現金）；沿用 whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.2.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.1.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 whitefiber/dist/20261115_WhiteFiber個股模型_v0.4.1.xlsx 模型無此列（新版無 2025-12-31 期初現金）；沿用 whitefiber/dist/20261022_WhiteFiber收支模型_v0_2.xlsx 各期收支!C100「期初現金（2025-12-31）」；2025-12-31；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）；對照：新版 CF!D51「期初現金（FY2026＝2026-09-30）」0.138544（不採用：asof 與他家不同）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,G,spacex/dist/20261115_SpaceX個股模型_v0.2.9.xlsx（commit 76b01d0）；FY2026 CF!G52、FY2027 CF!H52、FY2028 CF!I52、FY2029 CF!J52、FY2030 CF!K52、FY2031 CF!L52、FY2032 CF!M52；標籤 CF!A–C52「營運現金流」；財年結束月 12,spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx（commit 53e874c5）；FY2026 CF!G52、FY2027 CF!H52、FY2028 CF!I52、FY2029 CF!J52、FY2030 CF!K52、FY2031 CF!L52、FY2032 CF!M52；標籤 CF!A–C52「營運現金流」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,K,24.056468,28.977623,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,L,68.835673,99.808276,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,M,99.959296,138.917324,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,N,120.470028,150.577384,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,O,129.653278,134.878138,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,P,146.935362,153.137334,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_xai,Q,159.095572,165.498389,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_xai,G,spacex/dist/20261115_SpaceX個股模型_v0.2.9.xlsx（commit 76b01d0）；FY2026 CF!G55、FY2027 CF!H55、FY2028 CF!I55、FY2029 CF!J55、FY2030 CF!K55、FY2031 CF!L55、FY2032 CF!M55；標籤 CF!A–C55「資本支出：SI（現金）」；財年結束月 12；SI（xAI 算力）＝AI,spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx（commit 53e874c5）；FY2026 CF!G55、FY2027 CF!H55、FY2028 CF!I55、FY2029 CF!J55、FY2030 CF!K55、FY2031 CF!L55、FY2032 CF!M55；標籤 CF!A–C55「資本支出：SI（現金）」；財年結束月 12；SI（xAI 算力）＝AI,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_xai,G,spacex/dist/20261115_SpaceX個股模型_v0.2.9.xlsx（commit 76b01d0）；FY2026 CF!G53＋CF!G54、FY2027 CF!H53＋CF!H54、FY2028 CF!I53＋CF!I54、FY2029 CF!J53＋CF!J54、FY2030 CF!K53＋CF!K54、FY2031 CF!L53＋CF!L54、FY2032 CF!M53＋CF!M54；標籤 CF!A–C53「資本支出：Space」；CF!A–C54「資本支出：Connectivity」；財年結束月 12；Space＋Connectivity（Starlink）,spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx（commit 53e874c5）；FY2026 CF!G53＋CF!G54、FY2027 CF!H53＋CF!H54、FY2028 CF!I53＋CF!I54、FY2029 CF!J53＋CF!J54、FY2030 CF!K53＋CF!K54、FY2031 CF!L53＋CF!L54、FY2032 CF!M53＋CF!M54；標籤 CF!A–C53「資本支出：Space」；CF!A–C54「資本支出：Connectivity」；財年結束月 12；Space＋Connectivity（Starlink）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_xai,G,spacex/dist/20261115_SpaceX個股模型_v0.2.9.xlsx（commit 76b01d0）；FY2026 CF!G56、FY2027 CF!H56、FY2028 CF!I56、FY2029 CF!J56、FY2030 CF!K56、FY2031 CF!L56、FY2032 CF!M56；標籤 CF!A–C56「資本支出合計（現金）」；財年結束月 12,spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx（commit 53e874c5）；FY2026 CF!G56、FY2027 CF!H56、FY2028 CF!I56、FY2029 CF!J56、FY2030 CF!K56、FY2031 CF!L56、FY2032 CF!M56；標籤 CF!A–C56「資本支出合計（現金）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_xai,G,無模型值（spacex/dist/20261115_SpaceX個股模型_v0.2.9.xlsx（commit 76b01d0））：無模型值：模型無股利、回購列,無模型值（spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx（commit 53e874c5））：無模型值：模型無股利、回購列,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_xai,G,spacex/dist/20261115_SpaceX個股模型_v0.2.9.xlsx（commit 76b01d0） CF!E67「期初現金（現金＋有價證券）」；2025-12-31（9M26 期初）,spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx（commit 53e874c5） CF!E67「期初現金（現金＋有價證券）」；2025-12-31（9M26 期初）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_oai,G,openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx（commit a0e82b5）；FY2026 Funding!E13、FY2027 Funding!F13、FY2028 Funding!G13、FY2029 Funding!H13、FY2030 Funding!I13；標籤 Funding!A–C13「F06」；財年結束月 12；v0.3.5（Andy 2026-11-15 19:15 照預設）：營業現金流＝自由現金流 F06，不再加回 Cost 頁自有資本支出——Gap 對 OpenAI 的 AI 資本支出為 0（容量由 SPV 擁有，GFB_EXCL），加回會使缺口少算自有資本支出；缺口＝−F06。2025 為校準年（模型註明只對照）→ 不取,openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx（commit fa41b31b）；FY2026 Funding!E13、FY2027 Funding!F13、FY2028 Funding!G13、FY2029 Funding!H13、FY2030 Funding!I13；標籤 Funding!A–C13「F06」；財年結束月 12；v0.3.5（Andy 2026-11-15 19:15 照預設）：營業現金流＝自由現金流 F06，不再加回 Cost 頁自有資本支出——Gap 對 OpenAI 的 AI 資本支出為 0（容量由 SPV 擁有，GFB_EXCL），加回會使缺口少算自有資本支出；缺口＝−F06。2025 為校準年（模型註明只對照）→ 不取,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_oai,G,openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx（commit a0e82b5）；FY2026 Cost!E26、FY2027 Cost!F26、FY2028 Cost!G26、FY2029 Cost!H26、FY2030 Cost!I26；標籤 Cost!A–C26「自有資本支出（扣合作方出資）」；財年結束月 12；模型自有資本支出（Inputs 第 180–185 列，模型標 Assumed）,openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx（commit fa41b31b）；FY2026 Cost!E26、FY2027 Cost!F26、FY2028 Cost!G26、FY2029 Cost!H26、FY2030 Cost!I26；標籤 Cost!A–C26「自有資本支出（扣合作方出資）」；財年結束月 12；模型自有資本支出（Inputs 第 180–185 列，模型標 Assumed）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_oai,G,無模型值（openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx（commit a0e82b5））：無模型值：模型無非 AI 資本支出,無模型值（openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx（commit fa41b31b））：無模型值：模型無非 AI 資本支出,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_oai,G,openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx（commit a0e82b5）；FY2026 Cost!E26、FY2027 Cost!F26、FY2028 Cost!G26、FY2029 Cost!H26、FY2030 Cost!I26；標籤 Cost!A–C26「自有資本支出（扣合作方出資）」；財年結束月 12,openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx（commit fa41b31b）；FY2026 Cost!E26、FY2027 Cost!F26、FY2028 Cost!G26、FY2029 Cost!H26、FY2030 Cost!I26；標籤 Cost!A–C26「自有資本支出（扣合作方出資）」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_oai,G,無模型值（openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx（commit a0e82b5））：無模型值：未上市；模型無股利、回購,無模型值（openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx（commit fa41b31b））：無模型值：未上市；模型無股利、回購,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_oai,G,openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx（commit a0e82b5） Funding!D30「年底現金」；2025-12-31,openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx（commit fa41b31b） Funding!D30「年底現金」；2025-12-31,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_ant,G,anthropic/dist/20261115_Anthropic收支模型_v0_2_3.xlsx（commit a0e82b5）；FY2026 Funding!E14、FY2027 Funding!F14、FY2028 Funding!G14、FY2029 Funding!H14、FY2030 Funding!I14；標籤 Funding!A–C14「F07」；財年結束月 12；v0.3.5（與 OpenAI 一致）：營業現金流＝自由現金流 F07，不再加回自建資本支出 F03（Gap 對 Anthropic 的 AI 資本支出為 0，容量由出租方擁有；F03 現行 2026–2030 皆 0，數值不變）；2025 欄模型註明只對照 → 不取,anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx（commit 53e874c5）；FY2026 Funding!E14、FY2027 Funding!F14、FY2028 Funding!G14、FY2029 Funding!H14、FY2030 Funding!I14；標籤 Funding!A–C14「F07」；財年結束月 12；v0.3.5（與 OpenAI 一致）：營業現金流＝自由現金流 F07，不再加回自建資本支出 F03（Gap 對 Anthropic 的 AI 資本支出為 0，容量由出租方擁有；F03 現行 2026–2030 皆 0，數值不變）；2025 欄模型註明只對照 → 不取,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_ant,L,-37.386953,-17.497875,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_ant,M,-42.209641,-16.270473,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_ant,N,4.640275,39.511747,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gocf_ant,O,56.259051,91.838916,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcapai_ant,G,anthropic/dist/20261115_Anthropic收支模型_v0_2_3.xlsx（commit a0e82b5）；FY2026 Funding!E10、FY2027 Funding!F10、FY2028 Funding!G10、FY2029 Funding!H10、FY2030 Funding!I10；標籤 Funding!A–C10「F03」；財年結束月 12；自建資本支出（Fluidstack $50B 均攤 2026–2028）,anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx（commit 53e874c5）；FY2026 Funding!E10、FY2027 Funding!F10、FY2028 Funding!G10、FY2029 Funding!H10、FY2030 Funding!I10；標籤 Funding!A–C10「F03」；財年結束月 12；自建資本支出（Fluidstack $50B 均攤 2026–2028）,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gnai_ant,G,無模型值（anthropic/dist/20261115_Anthropic收支模型_v0_2_3.xlsx（commit a0e82b5））：無模型值：模型無非 AI 資本支出,無模型值（anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx（commit 53e874c5））：無模型值：模型無非 AI 資本支出,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcap_ant,G,anthropic/dist/20261115_Anthropic收支模型_v0_2_3.xlsx（commit a0e82b5）；FY2026 Funding!E10、FY2027 Funding!F10、FY2028 Funding!G10、FY2029 Funding!H10、FY2030 Funding!I10；標籤 Funding!A–C10「F03」；財年結束月 12,anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx（commit 53e874c5）；FY2026 Funding!E10、FY2027 Funding!F10、FY2028 Funding!G10、FY2029 Funding!H10、FY2030 Funding!I10；標籤 Funding!A–C10「F03」；財年結束月 12,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gbb_ant,G,無模型值（anthropic/dist/20261115_Anthropic收支模型_v0_2_3.xlsx（commit a0e82b5））：無模型值：未上市；模型無股利、回購,無模型值（anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx（commit 53e874c5））：無模型值：未上市；模型無股利、回購,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+gcash_ant,G,anthropic/dist/20261115_Anthropic收支模型_v0_2_3.xlsx（commit a0e82b5） Funding!D42「年底現金」；2025-12-31,anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx（commit 53e874c5） Funding!D42「年底現金」；2025-12-31,builder/seed/gap_models_v0.5.0.json,個股模型現行版重取（import_gap_models.py）
+pol_on,C,,—,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_on,E,,Assumed,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_on,F,,SRC_GL_353,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_on,G,,v0.5.0：讓折減可以一次關掉。三種做法的年新增 GW 見 Interface WIF_MktGW_AddNoPol_<年>（全部不扣）、WIF_MktGW_AddPolOld_<年>（v0.4.0 的四個比例全扣）與 WIF_MktGW_Add_<年>（基準）,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_on,H,,0,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_on,I,,1,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_on,J,,1,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_h_2030_old,C,,—,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_h_2030_old,E,,Assumed,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_h_2030_old,F,,SRC_GL_353,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_h_2030_old,G,,只用來算對照列 WIF_MktGW_AddPolOld_2030；不進基準,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_h_2030_old,H,,-0.1,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_h_2030_old,I,,0.05,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+pol_h_2030_old,J,,0.15,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,C,,IT,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,E,,Derived（個股模型）,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,F,,SRC_GL_315,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,G,,openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx Compute!E87:J87；含尚未揭露站點的合約量，與本頁年底報導值口徑不同（年平均對年底），不可相減,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,J,,1.22960317460317,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,K,,2.83420634920635,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,L,,9.33676916879132,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,M,,11.5383118108672,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,N,,14.0383241866794,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_oai_m,O,,16.0901396295613,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,C,,IT,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,E,,Derived（個股模型）,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,F,,SRC_GL_315,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,G,,anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx Compute!E91:J91；含尚未揭露站點的合約量，與本頁年底報導值口徑不同（年平均對年底），不可相減,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,J,,0.879682997118156,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,K,,3.03517419080544,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,L,,10.2491477254241,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,M,,13.9983813047659,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,N,,13.4900618190931,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+usr_ant_m,O,,13.4512592450615,v0.5.0 builder,新增輸入（Y9 容量列、折減開關、模型商供給 GW）
+fund9_ocf_crwv,I,,5.638,v0.5.0 builder,新增輸入（三家 2026 年前三季實績；閱讀頁用）
+fund9_cap_crwv,I,,23.558,v0.5.0 builder,新增輸入（三家 2026 年前三季實績；閱讀頁用）
+fund9_ocf_nbis,I,,4.231,v0.5.0 builder,新增輸入（三家 2026 年前三季實績；閱讀頁用）
+fund9_cap_nbis,I,,15.431,v0.5.0 builder,新增輸入（三家 2026 年前三季實績；閱讀頁用）
+fund9_ocf_xai,I,,13.097,v0.5.0 builder,新增輸入（三家 2026 年前三季實績；閱讀頁用）
+fund9_cap_xai,I,,48.069,v0.5.0 builder,新增輸入（三家 2026 年前三季實績；閱讀頁用）

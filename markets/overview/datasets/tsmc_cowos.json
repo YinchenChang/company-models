@@ -10,28 +10,28 @@
 },
 {
 "year": 2027,
-"demand": 1682,
-"nvidia": 707,
+"demand": 1612,
+"nvidia": 637,
 "capacity": 2178,
-"util": 0.772,
+"util": 0.74,
 "ms_demand": 2509,
-"hbm_gap": -0.12574951297111
+"hbm_gap": -0.0498552981661948
 },
 {
 "year": 2028,
-"demand": 2620,
-"nvidia": 1411,
+"demand": 2260,
+"nvidia": 1051,
 "capacity": 3036,
-"util": 0.863,
+"util": 0.744,
 "ms_demand": null,
 "hbm_gap": null
 },
 {
 "year": 2029,
-"demand": 3013,
-"nvidia": 1599,
+"demand": 2599,
+"nvidia": 1185,
 "capacity": 3828,
-"util": 0.787,
+"util": 0.679,
 "ms_demand": null,
 "hbm_gap": null
 }
