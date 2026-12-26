@@ -82,8 +82,9 @@ def _rate(K):
 
 def _lede(K):
     r = K.rating(K.U(K.tp))
-    ps = _v(K, "Val", "並列：相對倍數只用 PS 讀數")
-    return (f"公司熱度正高，但模型不外推到之後幾年。這個{r}靠的是相對倍數的取法：取 20 季最低是 {K.V['tp']} 日圓、{r}；只用股價營收比讀數是 {K.F(ps)} 日圓、{K.rating(K.U(ps))}。"
+    alt = [_v(K, "Val", "並列：相對倍數只用 PS 讀數"), _v(K, "Val", "並列：相對倍數不夾住")]
+    nm, ps = next(((n, v) for n, v in zip(("只用股價營收比讀數", "不設歷史下限"), alt) if K.rating(K.U(v)) != r), ("只用股價營收比讀數", alt[0]))   # 對照取評等不同的那個讀法
+    return (f"公司熱度正高，但模型不外推到之後幾年。這個{r}靠的是相對倍數的取法：取 20 季最低是 {K.V['tp']} 日圓、{r}；{nm}是 {K.F(ps)} 日圓、{K.rating(K.U(ps))}。"
             f"收盤只要{'回到' if _short(K) else '高於'} {K.F(K.tp / 0.75)} 日圓{'以下就回到中立' if _short(K) else '就變放空'}，所以還不能當成確定的判斷。")
 
 
