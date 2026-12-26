@@ -118,8 +118,8 @@
 資本開支,49.867,百萬人民幣,FY2025,IFRS 合併；FY2024 為重列（持續經營）,美圖公司 2025 年度業績公告（https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf）,2026-12-21,Verified,
 算力、頻寬、儲存與 API 成本（銷售成本內）,336.6,百萬人民幣,FY2024,IFRS 合併；FY2024 為重列（持續經營）,美圖公司 2025 年度業績公告（https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf）,2026-12-21,Verified,
 算力、頻寬、儲存與 API 成本（銷售成本內）,414.9,百萬人民幣,FY2025,IFRS 合併；FY2024 為重列（持續經營）,美圖公司 2025 年度業績公告（https://corp-static.meitu.com/corp-new/20260327/2026032700842.pdf）,2026-12-21,Verified,
-股價（收盤，港元）,3.59,港元,2026-12-23,收盤（Yahoo Finance 日線，未還原股利）,software_ai/data/px/closes_20261223.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51621342642））,2026-12-21,Verified,
-港元兌人民幣（1 人民幣折合港元）,1.1683230925252044,港元/人民幣,2026-12-23,美元兌港元 7.83384 ÷ 美元兌人民幣 6.7052（兩者同日 Yahoo Finance 收盤交叉）,software_ai/data/px/closes_20261223.csv（FX_USDHKD、FX_USDCNY）,2026-12-21,Derived,
+股價（收盤，港元）,3.625,港元,2026-12-24,收盤（Yahoo Finance 日線，未還原股利）,software_ai/data/px/closes_20261225.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51882181322））,2026-12-21,Verified,
+港元兌人民幣（1 人民幣折合港元）,1.168660144365567,港元/人民幣,2026-12-24,美元兌港元 7.83610 ÷ 美元兌人民幣 6.7052（兩者同日 Yahoo Finance 收盤交叉）,software_ai/data/px/closes_20261225.csv（FX_USDHKD、FX_USDCNY）,2026-12-21,Derived,
 已發行股份（含庫存股，2026-06-30）,4586.17928,百萬股,2026-06-30,"4,586,179,280 股，其中庫存股 63,002,500 股",https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,2026-12-21,Verified,
 庫存股（2026-06-30）,63.0025,百萬股,2026-06-30,回購後以庫存股持有、未註銷,https://corp-static.meitu.com/corp-new/20260826/2026 Interim Results Announcement (C).pdf,2026-12-21,Verified,
 流通股（不含庫存股，2026-10-31）,4508.588728,百萬股,2026-10-31,"庫存股 78,942,500；9 月回購 7.7 百萬股、10 月 8.24 百萬股；9 月期權行使發行 1.35 百萬股（月報表轉載）",https://www.caiwennews.com/article/1682835.shtml,2026-12-21,Verified,
@@ -163,13 +163,13 @@ VIP 訂閱收入占總收入,0.799,比例,1H26,1H25 74.5%,https://finance.eastmo
 快手 β（StockAnalysis；快手模型 In 頁沿用值）,1.27,倍,2026-10-15,software_ai/kuaishou/data/inputs/in.csv 的 beta 列,https://stockanalysis.com/quote/hkg/1024/statistics/,2026-12-21,Verified,
 騰訊 β（StockAnalysis；騰訊模型 In 頁沿用值）,0.75,倍,2026-11-14,software_ai/tencent/data/inputs/in.csv 的 beta 列,https://stockanalysis.com/quote/hkg/0700/statistics/,2026-12-21,Verified,
 無風險利率（香港 10 年期政府債）,0.0394,比例,2026-12-18,"Trading Economics 頁面：rose to 3.94% on December 18, 2026；2026-12-24 起只作對照（v0.1 的基準）",https://tradingeconomics.com/hong-kong/government-bond-yield,2026-12-21,Interested-party,非官方收盤；單一來源
-無風險利率（中國 10 年期公債）,0.0156,比例,2026-12-02,共用利率檔；現金流為人民幣，2026-12-24 起為基準,software_ai/data/market_params_20261223.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-21,Interested-party,非官方收盤；單一來源。
+無風險利率（中國 10 年期公債）,0.0156,比例,2026-12-02,共用利率檔；現金流為人民幣，2026-12-24 起為基準,software_ai/data/market_params_20261225.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-21,Interested-party,非官方收盤；單一來源。
 共識平均目標價（13 位分析師）,7.72,港元,2026-10-02,StockAnalysis 預測頁，分析師資料更新 2026-10-02；中位 7.01、低 4.50、高 13.34,https://stockanalysis.com/quote/hkg/1357/forecast/,2026-12-21,Interested-party,賣方預估
 共識營收 FY2026E,4780,百萬人民幣,FY2026,StockAnalysis 預測頁（2026-10-02 資料）；區間 4.7–5.0 十億,https://stockanalysis.com/quote/hkg/1357/forecast/,2026-12-21,Interested-party,賣方預估
 共識營收 FY2027E,5850,百萬人民幣,FY2027,同上（摘要卡）,https://stockanalysis.com/quote/hkg/1357/forecast/,2026-12-21,Interested-party,賣方預估
-同業 P/S（TTM 營收口徑）：KUAISHOU,0.5968,倍,2026-12-23,2026-12-23 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meitu.json（data/relmult_hist/peer_ps.d/20261223/meitu.csv（Derived））,2026-12-21,Derived,
-同業 P/S（TTM 營收口徑）：TENCENT,3.4549,倍,2026-12-23,2026-12-23 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meitu.json（data/relmult_hist/peer_ps.d/20261223/meitu.csv（Derived））,2026-12-21,Derived,
-同業 P/S（TTM 營收口徑）：ADBE,2.9956,倍,2026-12-23,2026-12-23 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meitu.json（data/relmult_hist/peer_ps.d/20261223/meitu.csv（Derived））,2026-12-21,Derived,
+同業 P/S（TTM 營收口徑）：KUAISHOU,0.6083,倍,2026-12-24,2026-12-24 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meitu.json（data/relmult_hist/peer_ps.d/20261225/meitu.csv（Derived））,2026-12-21,Derived,
+同業 P/S（TTM 營收口徑）：TENCENT,3.4377,倍,2026-12-24,2026-12-24 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meitu.json（data/relmult_hist/peer_ps.d/20261225/meitu.csv（Derived））,2026-12-21,Derived,
+同業 P/S（TTM 營收口徑）：ADBE,3.0576,倍,2026-12-24,2026-12-24 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meitu.json（data/relmult_hist/peer_ps.d/20261225/meitu.csv（Derived））,2026-12-21,Derived,
 2026-11 月底流通股數（只取得 2026-10 月報表轉載；11 月起回購未計）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 美圖自身對恒生指數迴歸的 β（StockAnalysis 與 Yahoo Finance 同為 1.39，視為同一路徑）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 影像與設計產品收入中訂閱與非訂閱（單次購買、企業版）的拆分；本模型 ARPPU 以全部影像與設計收入計,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,

@@ -1,0 +1,35 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/datadog.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "datadog": {
+   "ticker": "DDOG",
+   "own_ps": 16.6145,
+   "groups": {
+    "all": {
+     "peer_median_ps": 7.7353,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SNOW": 17.8456,
+      "NET": 52.0498,
+      "MDB": 7.7353,
+      "DT": 6.9524,
+      "ESTC": 4.4179
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 9.75,
+      "n_peers": 5
+     },
+     "change_vs_db": -0.2066358974358975,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/alibaba.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "alibaba": {
+   "ticker": "BABA",
+   "own_ps": 1.333,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.5051,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "PDD": 1.9042,
+      "JD": 0.1869,
+      "MEITUAN": 0.9352,
+      "TENCENT": 3.4377,
+      "BIDU": 1.106,
+      "AMZN": 3.7131
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.585,
+      "n_peers": 6
+     },
+     "change_vs_db": -0.0504100946372239,
+     "note": ""
+    }
+   }
+  }
+ }
+}

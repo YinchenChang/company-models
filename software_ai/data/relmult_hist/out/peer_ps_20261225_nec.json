@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-25",
+ "source": "data/relmult_hist/peer_ps.d/20261225/nec.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "nec": {
+   "ticker": "NEC",
+   "own_ps": 2.0494,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.0133,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "FUJITSU": 2.0404,
+      "HITACHI": 2.3208,
+      "NRI": 5.0018,
+      "BIPROGY": 1.2645,
+      "NSSOL": 1.9862,
+      "TIS": 1.5277
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.93,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.043160621761658025,
+     "note": ""
+    }
+   }
+  }
+ }
+}
