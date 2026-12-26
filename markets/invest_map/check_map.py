@@ -114,7 +114,7 @@ for k, d in J["地位"].items():
         xs = [R[x] for x in re.findall(r"\{(\w+?\d\d):", b) if x.startswith(f0)]
         ok(xs == sorted(xs, reverse=True) and xs[0] > xs[-1], f"{k} 寫「逐年下降」但現值為 {xs}，請改 judgement.csv")
 ORDER = [("hbm_skh26", "hbm_ss26"), ("hbm_ss26", "hbm_mu26"), ("nvda27", "amd27"), ("zjxc26", "eop26"), ("eop26", "cohr26"), ("ibi26", "uni26"), ("uni26", "kin26"),
-         ("emc26", "tuc26"), ("vg26", "gce26"), ("wus26", "gce26"), ("adv26", "ter26"), ("delta26", "liteon26"), ("qta26", "dell26"), ("hh26", "qta26"), ("qta26", "wis26"),
+         ("emc26", "tuc26"), ("vg26", "gce26"), ("wus26", "gce26"), ("adv26", "ter26"), ("delta26", "liteon26"), ("hh26", "qta26"), ("qta26", "wis26"),
          ("cls_sw26", "anet26"), ("avgo26", "mrvl_oth26")]
 for a, b in ORDER:
     ok(R[a] > R[b], f"市場位置的先後與現值不符：{a} {R[a]:.1%} ≤ {b} {R[b]:.1%}，請重審 judgement.csv")

@@ -6,6 +6,8 @@
   --map <compute|physical|software>   只查一張地圖（預設三張都查；2026-12-26 起涵蓋三張）
   --old-dir <資料夾>   另外提供已從 repo 刪除的舊檔（例如由 git 歷史取回），檔名須與引用相同
 
+  --inplace <提交>    改查「檔名沒變、內容重建過」的現行檔：引用的格和該提交時的同名檔比，值不同者列為 DIFF（模型原檔名重建後必跑）
+
 判定（每個出處標記一列）：
   SAME      引用的每一格：舊檔值非空且＝現行檔值，且該列 A、B 欄標籤相同 → 可只換檔名（--apply 會換）
   DIFF      至少一格值或標籤不同 → 需逐項對新版數值改寫文字（人工）
@@ -163,7 +165,40 @@ def main(apply=False, old_dir=None, only=None):
             open(prof, "w", encoding="utf-8").write(s)
         print("已改指現行檔名（SAME）：", n, "處標記")
 
+def inplace(commit, only=None):
+    """引用現行檔、但該檔在 commit 之後以同檔名重建過：列出引用格的值或標籤有變的標記。"""
+    import subprocess, tempfile
+    git = lambda *a: subprocess.run(["git", "-C", ROOT, "-c", "core.quotepath=off", *a], capture_output=True, check=True).stdout
+    names = [x for x in git("diff", "--name-only", "--diff-filter=M", commit, "--", "*.xlsx").decode().split("\n") if "/dist/" in x and "待刪除" not in x]
+    tmp, pair = tempfile.mkdtemp(), {}
+    for x in names:
+        q = os.path.join(tmp, os.path.basename(x))
+        open(q, "wb").write(git("show", f"{commit}:{x}"))
+        pair[os.path.basename(x)] = (q, os.path.join(ROOT, x))
+    rows = []
+    for mp, d in PROF_DIRS.items():
+        if only not in (None, mp):
+            continue
+        for prof in sorted(glob.glob(os.path.join(ROOT, d, "*.md"))):
+            for no, line in enumerate(open(prof, encoding="utf-8").read().split("\n"), 1):
+                for m in TAG.finditer(line):
+                    fms = list(FILE.finditer(m.group(1)))
+                    for i, f in enumerate(fms):
+                        if f.group(1) in pair:
+                            seg = m.group(1)[f.end(): fms[i + 1].start() if i + 1 < len(fms) else len(m.group(1))]
+                            for x in compare(*pair[f.group(1)], cells_of(seg)):
+                                if "舊值空白" not in x:
+                                    rows.append({"map": mp, "profile": os.path.basename(prof), "line": no, "file": f.group(1), "detail": x, "text": line[:400]})
+    out = os.path.join(HERE, "data", "profile_cites_inplace.csv")
+    with open(out, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["map", "profile", "line", "file", "detail", "text"]); w.writeheader(); w.writerows(rows)
+    print(f"重建過的現行檔 {len(pair)} 個；引用格已變 {len(rows)} 格、{len({(r['map'], r['profile'], r['line']) for r in rows})} 行；寫出 {os.path.relpath(out, ROOT)}")
+
+
 if __name__ == "__main__":
+    if "--inplace" in sys.argv:
+        inplace(sys.argv[sys.argv.index("--inplace") + 1], sys.argv[sys.argv.index("--map") + 1] if "--map" in sys.argv else None)
+        sys.exit()
     od = sys.argv[sys.argv.index("--old-dir") + 1] if "--old-dir" in sys.argv else None
     mp = sys.argv[sys.argv.index("--map") + 1] if "--map" in sys.argv else None
     main(only=mp, apply="--apply" in sys.argv, old_dir=od)

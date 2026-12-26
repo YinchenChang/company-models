@@ -517,7 +517,7 @@ sheet,key,field,value,label,note
 地位,DELL,公司重要性（1–3）,2,Dell,
 地位,DELL,市場位置（1–4）,1,Dell,
 地位,DELL,子市場,品牌伺服器,Dell,
-地位,DELL,地位依據,品牌伺服器第一：2026 年第二季全球伺服器營收份額 13.4%（IDC）；占 AI 伺服器 {dell26:.0%}，低於廣達的 {qta26:.0%}。,Dell,
+地位,DELL,地位依據,品牌伺服器第一：2026 年第二季全球伺服器營收份額 13.4%（IDC）；占 AI 伺服器金額 {dell26:.0%}，和代工的廣達（{qta26:.0%}）相近；品牌與代工的金額有重疊，兩者不排先後。,Dell,
 地位,DELL,標記,[IP],Dell,
 地位,DELL,來源,IDC 2026 第二季伺服器營收（2026-09-15）https://iconnect007.com/article/151595/worldwide-server-market-revenue-hits-record-1663-billion-in-q2-2026/151592/design,Dell,
 地位,DELL,檢查日期,2026-12-26,Dell,
