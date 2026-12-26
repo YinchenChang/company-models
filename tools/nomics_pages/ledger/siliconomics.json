@@ -1983,6 +1983,34 @@
  {
   "page": "Siliconomics",
   "fig": "表4",
+  "label": "每百萬顆 NVIDIA 封裝對應 GW（2027）",
+  "value": 3.066468639305064,
+  "source": "（原晶片側 − AMD 更正 0.8 − 基準）÷（638 萬 − 採用顆數）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表4",
+  "label": "NVIDIA 顆數：公司說法對買方預算 GW",
+  "value": 4.507708899778443,
+  "source": "（公司說法 − 買方預算）× 每百萬顆 GW"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表4",
+  "label": "晶片側若用買方預算顆數 GW",
+  "value": 25.499632354649354,
+  "source": "基準 −（採用 − 買方預算）× 每百萬顆 GW"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表4",
+  "label": "晶片側若用公司說法顆數 GW",
+  "value": 30.007341254427796,
+  "source": "基準 ＋（公司說法 − 採用）× 每百萬顆 GW"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表4",
   "label": "中值下仍無法解釋",
   "value": 5.938999999999999,
   "source": "原差距 − 中值合計"

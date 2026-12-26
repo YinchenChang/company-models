@@ -12,7 +12,7 @@
 - **工具**：協調橋接 v0.5.1（差距拆解改同範圍）、供給側證據比例、R4 橋接 r18、recon 快照 v0.26。
 - **下游**：76 個目標重建到整輪全部相同；需求側讀數（`coord_alt.json`）全部重跑。
 - **檢查**：`tools/baseline_coordination/check.py` 第 7 項，時差與庫存 2026 年占當年基準 21%、2027 年累計 18%，超過 15% 上限；專案負責人核可 2026、2027 年只提醒，2028 年起照舊擋下。
-- **個股評等**：72 檔在三種部署量（晶片側、基準、需求側）下，61 檔不變（8 檔缺需求側試算，只比兩種），11 檔依讀數而定；見 `tools/nomics_pages/data/siliconomics_ratings_3way.json`。
+- **個股評等**：72 檔在三種部署量（晶片側、基準、需求側）下，53 檔不變，11 檔依讀數而定，8 檔沒有完整試算；見 `tools/nomics_pages/data/siliconomics_ratings_3way.json`。
 
 ## v0.25（2026-12-24；**會改值、正式升版**；`model/20261224_Siliconomics_v0.25.xlsx`；Tokenomics v22.0；Wattonomics v0.4.0 換算值；規則 v1.5.3；決策 S64）
 
