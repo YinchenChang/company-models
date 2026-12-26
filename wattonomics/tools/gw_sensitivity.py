@@ -1,7 +1,7 @@
 # 市場 GW 敏感度：一次只改一個假設，重建、重算後讀年新增、年底（毛額、淨額）與不含中國的 GW。
 # 用法：python3 wattonomics/tools/gw_sensitivity.py <版本，例 v0.5.0> [<輸出 csv>]
 # 只在暫存目錄產生變體，不改輸入表與現行活頁簿；四個變體同時算，全部約半分鐘。
-import csv, os, shutil, subprocess, sys, tempfile
+import csv, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import openpyxl
 
@@ -25,6 +25,8 @@ VARIANTS = [
     ("up_nopol", "四大雲端 2029 年起資本支出高 10%，且折減全部不扣", {**{k: ("NOPQ", 1.10) for k in CAP4}, "pol_on": 0}, None, ""),
     ("capg0", "資本支出外推年增改 0%", {"cap_g_ext": 0}, None, ""),
     ("ownmw_off", "Oracle、CoreWeave 改回由資本支出推得", {}, None, "OWNMW"),
+    ("atpu_off", "不另加 Anthropic 直接採購的 TPU（低值）", {"atpu_mode": "H"}, None, ""),
+    ("atpu_hi", "Anthropic 直接採購的 TPU 取高值", {"atpu_mode": "J"}, None, ""),
     ("life_lo", "設備壽命取低值（影響淨額）", {"life_ret": "H"}, None, ""),
     ("life_hi", "設備壽命取高值（影響淨額）", {"life_ret": "J"}, None, ""),
     ("lag_lo", "付款到上線延遲取低值", {"lag_on": "H"}, None, ""),
@@ -34,6 +36,14 @@ VARIANTS = [
     ("ru2_lo", "Rubin Ultra 改兩晶粒，成本取低值 33", {}, 33.0, ""),
     ("ru2_hi", "Rubin Ultra 改兩晶粒，成本取高值 47", {}, 47.0, ""),
 ]
+
+
+def sil_snapshot():
+    """變體必須與現行活頁簿讀同一版 Siliconomics 快照（單層改值時會固定在舊版）：由活頁簿 SIL_In!A1 取版本。"""
+    base = os.path.join(ROOT, "wattonomics", "model", open(os.path.join(ROOT, "wattonomics", "model", "CURRENT")).read().strip())
+    m = re.search(r"Siliconomics_(v[0-9.]+[0-9])\.xlsx", str(openpyxl.load_workbook(base, read_only=True)["SIL_In"]["A1"].value))
+    if not m: sys.exit("停止：SIL_In!A1 找不到 Siliconomics 版本")
+    return f"siliconomics_snapshot_{m.group(1)}.json"
 
 
 def run(v, ver, tmp):
@@ -57,7 +67,7 @@ def run(v, ver, tmp):
         csv.writer(f, lineterminator="\n").writerows(rows)
     env = dict(os.environ, WO_OFF=off)
     base = os.path.join(ROOT, "wattonomics", "model", open(os.path.join(ROOT, "wattonomics", "model", "CURRENT")).read().strip())
-    subprocess.run([sys.executable, BUILD, "--base", base, "--version", ver, "--inputs", ic, "--out", raw], check=True, capture_output=True, env=env, cwd=ROOT)
+    subprocess.run([sys.executable, BUILD, "--base", base, "--version", ver, "--inputs", ic, "--out", raw, "--sil-snapshot", sil_snapshot()], check=True, capture_output=True, env=env, cwd=ROOT)
     if isinstance(cost, float):
         wb = openpyxl.load_workbook(raw); ws = wb["TK_In"]
         at = {str(ws.cell(r, 3).value): r for r in range(5, ws.max_row + 1)}
