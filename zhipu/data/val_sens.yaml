@@ -1,13 +1,13 @@
 note: tools/val_snapshots.py sens 產生；值＝改寫 Inputs 後整本 LibreOffice 重算的加權目標價（港元）；勿手改
 model: 1_20261224_Zhipu_v0.2.xlsx
-date: '2026-12-24'
-base_tp: 296.796966879311
+date: '2026-12-26'
+base_tp: 315.16386947668
 cases:
 - key: wacc
   name: WACC ±1pt（val_wacc_adj）
   plain: 折現率（WACC）
-  tp_lo: 296.796966879311
-  tp_hi: 296.796966879311
+  tp_lo: 315.16386947668
+  tp_hi: 315.16386947668
   lo_label: WACC −1pt
   hi_label: WACC +1pt
   lo_plain: 折現率低 1 個百分點
@@ -19,8 +19,8 @@ cases:
 - key: g
   name: 永續成長率 2%／4%（val_g）
   plain: 永續成長率
-  tp_lo: 296.796966879311
-  tp_hi: 296.796966879311
+  tp_lo: 315.16386947668
+  tp_hi: 315.16386947668
   lo_label: g＝2%
   hi_label: g＝4%
   lo_plain: 永續成長 2%
@@ -32,8 +32,8 @@ cases:
 - key: beta
   name: β 1.0／1.6（val_beta）
   plain: 股價波動係數（β）
-  tp_lo: 295.83524845944
-  tp_hi: 298.170886565482
+  tp_lo: 314.202151056809
+  tp_hi: 316.537789162851
   lo_label: β＝1.0
   hi_label: β＝1.6
   lo_plain: 波動係數 1.0
@@ -45,8 +45,8 @@ cases:
 - key: erp
   name: ERP 4%／6%（val_erp）
   plain: 股權風險溢酬
-  tp_lo: 295.829060732489
-  tp_hi: 297.770127920725
+  tp_lo: 314.195963329858
+  tp_hi: 316.137030518093
   lo_label: ERP＝4%
   hi_label: ERP＝6%
   lo_plain: 風險溢酬 4%
@@ -58,8 +58,8 @@ cases:
 - key: extg
   name: 延伸期終點營收年增 5%／15%（val_ext_g33）
   plain: 2031–2033 營收成長終點
-  tp_lo: 296.796966879311
-  tp_hi: 296.796966879311
+  tp_lo: 315.16386947668
+  tp_hi: 315.16386947668
   lo_label: 5%
   hi_label: 15%
   lo_plain: 2033 年營收年增 5%
@@ -71,8 +71,8 @@ cases:
 - key: extm
   name: 延伸期營業利益率加碼 0／+50pt（val_ext_m_add）
   plain: 2031–2033 營業利益率改善
-  tp_lo: 296.796966879311
-  tp_hi: 436.103206301138
+  tp_lo: 315.16386947668
+  tp_hi: 453.974173874949
   lo_label: 維持 FY2030
   hi_label: +50pt（2033 年約 +14%）
   lo_plain: 利益率維持 2030 年水準
@@ -84,8 +84,8 @@ cases:
 - key: wdcf
   name: DCF 權重 25%／75%（val_w_dcf）
   plain: DCF 與同業法的權重
-  tp_lo: 386.896045225563
-  tp_hi: 206.69788853306
+  tp_lo: 414.446399121616
+  tp_hi: 215.881339831744
   lo_label: DCF 25%
   hi_label: DCF 75%
   lo_plain: DCF 占 25%
@@ -97,8 +97,8 @@ cases:
 - key: tax
   name: 稅率 15%／25%（val_tax）
   plain: 所得稅率
-  tp_lo: 296.797386211703
-  tp_hi: 296.796966879311
+  tp_lo: 315.164288809072
+  tp_hi: 315.16386947668
   lo_label: 15%
   hi_label: 25%
   lo_plain: 稅率 15%
@@ -110,8 +110,8 @@ cases:
 - key: wc
   name: 營運資金率 −5%／+5%（val_wc_rate）
   plain: 營運資金占營收增量
-  tp_lo: 297.377668960207
-  tp_hi: 296.216264798415
+  tp_lo: 315.744571557576
+  tp_hi: 314.583167395784
   lo_label: −5%
   hi_label: +5%
   lo_plain: 預收款增加（−5%）
@@ -123,8 +123,8 @@ cases:
 - key: adj
   name: 相對倍數調整：不調整／依 FY2030 利益率調整（val_comp_adj_sw）
   plain: 同業倍數是否依獲利差異打折
-  tp_lo: 296.796966879311
-  tp_hi: 263.805280845209
+  tp_lo: 315.16386947668
+  tp_hi: 279.015887665582
   lo_label: 不調整
   hi_label: 調整
   lo_plain: 不打折
@@ -136,8 +136,8 @@ cases:
 - key: task
   name: 2H26 API 任務數成長率低端／高端（INP_038；情境 A／C 的驅動）
   plain: API 任務數成長
-  tp_lo: 270.637967220655
-  tp_hi: 318.534312856054
+  tp_lo: 286.637635813986
+  tp_hi: 338.868505812943
   lo_label: 低端
   hi_label: 高端
   lo_plain: 任務數成長慢
@@ -149,8 +149,8 @@ cases:
 - key: task27
   name: 2027 API 任務數成長率 40%／160%（g_task_2027）
   plain: 2027 年任務數成長（借用 OpenAI）
-  tp_lo: 275.953435778084
-  tp_hi: 338.454600837871
+  tp_lo: 292.397675902224
+  tp_hi: 360.666828381698
   lo_label: 40%
   hi_label: 160%
   lo_plain: 2027 年任務數成長 40%
@@ -162,8 +162,8 @@ cases:
 - key: inffee
   name: 推論算力費占 API 銷售成本 22%／100%（inf_fee_share）
   plain: 推論算力費占 API 銷售成本
-  tp_lo: 313.877421282694
-  tp_hi: 296.796966879311
+  tp_lo: 332.204722671069
+  tp_hi: 315.16386947668
   lo_label: 22%
   hi_label: 100%（＝基準）
   lo_plain: 推論算力費只占 22%
@@ -175,8 +175,8 @@ cases:
 - key: peer27
   name: 同業 MiniMax FY2027 共識營收 1,030／1,497 百萬美元（val_peer_c27）
   plain: 同業營收估計（決定同業倍數）
-  tp_lo: 327.252029895233
-  tp_hi: 258.327224999705
+  tp_lo: 348.53255099291
+  tp_hi: 273.013749343254
   lo_label: 1,030
   hi_label: 1,497
   lo_plain: 同業 2027 年營收估 10.3 億美元（倍數較高）
@@ -188,8 +188,8 @@ cases:
 - key: pxgw
   name: 每 GW 算力價格每年 −25%／不變（px_gw_chg）
   plain: 算力採購價格年變動
-  tp_lo: 297.574409559859
-  tp_hi: 295.558181566877
+  tp_lo: 315.941312157228
+  tp_hi: 313.925084164246
   lo_label: −25%／年
   hi_label: 不變
   lo_plain: 算力每年降價 25%
@@ -201,8 +201,8 @@ cases:
 - key: rdfee
   name: 研發項下算力費占研發開支 60%／80%（rd_fee_share）
   plain: 研發中的算力費占比
-  tp_lo: 297.561889849793
-  tp_hi: 296.265410238807
+  tp_lo: 315.928792447162
+  tp_hi: 314.632312836176
   lo_label: 60%
   hi_label: 80%
   lo_plain: 研發算力占比低
