@@ -11,8 +11,11 @@ V_WAU,ChatGPT 週活躍用戶,消費,觸及,人數,水準,BR:BR_GptWAU,2026-02,B
 V_GEMINI,Gemini 應用程式月活躍用戶,消費,觸及,人數,水準,BR:BR_GeminiMAU,2026-09,BR:BR_GeminiMAUPrev,2025-09,,,Interested-party,
 V_NW,美國工作以外使用率,消費,觸及,人數,比率,IN:C1_RPS_NW,2026-09,INP:C1_RPS_NW,2025-09,,,Verified,
 V_PEW,美國成人使用 AI 聊天機器人（Pew）,消費,觸及,人數,比率,IN:C1_PEW,2026-02,INP:C1_PEW,2024-08,,,Verified,前後問法不同；調查期間 2024-08 與 2026-02（獨立核對更正：間隔 18 個月）；起點早於 2024 年底，供給基期不確定，不計錯配比
-V_EU,歐盟企業 AI 使用率,企業,觸及,企業家數,比率,IN:E1_EU,2025-06,INP:E1_EU,2024-06,TS:E1_EU:2023,2023-06,Verified,年度調查，月份以年中計（假設）；起點早於 2024 年底，供給基期不確定，不計錯配比
-V_RAMP,Ramp 企業付費率,企業,觸及,企業家數,比率,IN:E2_RAMP,2026-10,INP:E2_RAMP,2025-10,,,Interested-party,2026-06 改版
-V_HRS,美國 AI 輔助工時占比,企業,強度,工時,比率,IN:E3_RPS_HRS,2026-09,TS:E3_RPS_HRS:2025Q3,2025-09,,,Verified,抽樣誤差未取得
-V_TS,美國 AI 節省工時占比,企業,回報,工時,比率,IN:R1_RPS_TS,2026-09,TS:R1_RPS_TS:2025Q3,2025-09,,,Verified,自陳
+V_EU,歐盟企業 AI 使用率,企業,觸及,企業家數,比率,IN:E1_EU,2026-06,INP:E1_EU,2025-06,TS:E1_EU:2024,2024-06,Verified,年度調查，月份以年中計（假設）；2026 年行業分類換版，前期為歐盟統計局的可比估計值；AI 定義不限生成式
+V_RAMP,Ramp 企業付費率,企業,觸及,企業家數,比率,IN:E2_RAMP,2026-11,INP:E2_RAMP,2025-11,,,Interested-party,2026-06 改版
+V_HRS,美國 AI 輔助工時占比,企業,強度,工時,比率,IN:E3_RPS_HRS,2026-12,TS:E3_RPS_HRS:2025Q4,2025-12,,,Verified,抽樣誤差未取得
+V_TS,美國 AI 節省工時占比,企業,回報,工時,比率,IN:R1_RPS_TS,2026-12,TS:R1_RPS_TS:2025Q4,2025-12,,,Verified,自陳
 V_AGENT,OpenRouter 代理人 token 占比,企業,強度,占比,比率,IN:E8_OR_AGENT,2026-10,INP:E8_OR_AGENT,2025-10,,,Interested-party,占比的倍數不等於 token 量的倍數，且離上限只剩約 1.3 倍，不計錯配比；單一平台
+V_RPSW,美國為工作使用 AI 的就業者占比,企業,觸及,人數,比率,IN:E1_RPS_WORK,2026-12,TS:E1_RPS_WORK:2025Q4,2025-12,,,Verified,同期 Gallup 同類題目方向相反（45→53），不能單獨讀成使用者減少
+V_GALLUP,美國就業者一年至少用幾次 AI（Gallup）,企業,觸及,人數,比率,IN:E1_GALLUP,2026-08,INP:E1_GALLUP,2025-08,,,Verified,門檻低
+V_BTOS,美國企業 AI 使用率（BTOS）,企業,觸及,企業家數,比率,IN:E1_BTOS,2026-11,INP:E1_BTOS,2025-11,,,Verified,前期為 2025-11-17 至 11-30，與本期同一問法

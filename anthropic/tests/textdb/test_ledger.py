@@ -1,4 +1,4 @@
-"""每 GW 產出帳 v0.2 的檢查（anthropic/textdb）。
+"""每 GW 產出帳的檢查（anthropic/textdb；v0.4）。
 
 - 用途占比相加為 1；Analogy／Assumed 都有區間。
 - 計算器可用時：以 Tokenomics `calc/` 重算，結果表逐格相同、--strict 無警告。
@@ -111,7 +111,7 @@ def test_each_site_one_chip():
 
 
 def test_no_reverse_terms_in_html():
-    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.3.html")
+    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.4.html")
     if not os.path.exists(path):
         pytest.skip("HTML 尚未產生")
     text = open(path, encoding="utf-8").read()
@@ -309,7 +309,7 @@ def test_shared_names_exist_in_other_company():
 def test_html_numbers_equal_results():
     """HTML 總表每個數字（data-name／data-key／data-v）等於結果表。"""
     import re
-    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.3.html")
+    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.4.html")
     if not os.path.exists(path):
         pytest.skip("HTML 尚未產生")
     text = open(path, encoding="utf-8").read()
@@ -331,11 +331,11 @@ def _plain(text, md=False):
     return re.sub(r"<[^>]+>", "", t)
 
 
-def test_v03_wording_html_and_md():
-    """v0.3：等級寫「一級到四級」（L1–L4 只留在名稱與算式裡）；不出現「京」「換算係數」「反推係數」。"""
+def test_wording_html_and_md():
+    """v0.3 起：等級寫「一級到四級」（L1–L4 只留在名稱與算式裡）；不出現「京」「換算係數」「反推係數」。"""
     import re
     rep = os.path.join(ROOT, "..", "docs", "reports")
-    for fn, md in (("20261212_每GW產出帳_v0.3.html", False), ("20261212_每GW產出帳_v0.3.md", True)):
+    for fn, md in (("20261212_每GW產出帳_v0.4.html", False), ("20261212_每GW產出帳_v0.4.md", True)):
         p = os.path.join(rep, fn)
         if not os.path.exists(p):
             pytest.skip(f"{fn} 尚未產生")
@@ -343,3 +343,43 @@ def test_v03_wording_html_and_md():
         assert not re.findall(r"L[1-4]", t), (fn, re.findall(r".{0,20}L[1-4].{0,10}", t)[:5])
         for w in ("京", "換算係數", "反推係數"):
             assert w not in t, (fn, w)
+
+
+# ------------------------------------------------------------------ v0.4：改前改後
+ARCH = os.path.join(ROOT, "archive", "v0.3")
+
+
+def test_before_after_numbers_equal_archive():
+    """HTML「改前、改後」的改前值（data-oname／data-okey／data-ov）等於 v0.3 原樣存檔；引擎輸入的改前、改後值等於存檔與現行輸入表。"""
+    import re
+    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.4.html")
+    if not os.path.exists(path):
+        pytest.skip("HTML 尚未產生")
+    text = open(path, encoding="utf-8").read()
+    old = {}
+    for r in read(os.path.join(ARCH, "results_ledger.csv")):
+        key = frozenset((c, r[c]) for c in r if c not in ("name", "value", "unit") and r[c])
+        old.setdefault(r["name"], {})[key] = r["value"]
+    cells = re.findall(r'data-oname="([a-z0-9_]+)" data-okey="([^"]*)" data-ov="([^"]*)"', text)
+    assert len(cells) >= 30
+    for name, key, v in cells:
+        sel = frozenset(tuple(x.split("=")) for x in key.split(";") if x)
+        assert old[name][sel] == v, (name, key)
+    oeng = {(r["chip"], r["level"], r["ecase"]): r["value"] for r in read(os.path.join(ARCH, "inputs_tokenomics_engine.csv"))}
+    neng = {(r["chip"], r["level"], r["ecase"]): r["value"] for r in read(os.path.join(DATA, "inputs", "tokenomics_engine.csv"))}
+    oc = re.findall(r'data-oeng="([^"]*)" data-ov="([^"]*)"', text)
+    nc = re.findall(r'data-eng="([^"]*)" data-v="([^"]*)"', text)
+    assert len(oc) >= 20 and len(nc) == len(oc)
+    for k_, v in oc:
+        assert oeng[tuple(k_.split(";"))] == v, k_
+    for k_, v in nc:
+        assert neng[tuple(k_.split(";"))] == v, k_
+
+
+def test_only_trainium_engine_rows_changed_vs_v03():
+    """v0.4 只改引擎值：與 v0.3 存檔相比，數值有變的引擎列只有 Trainium2、Trainium3。"""
+    oeng = {(r["chip"], r["level"], r["ecase"]): r for r in read(os.path.join(ARCH, "inputs_tokenomics_engine.csv"))}
+    for r in read(os.path.join(DATA, "inputs", "tokenomics_engine.csv")):
+        o = oeng[(r["chip"], r["level"], r["ecase"])]
+        if r["chip"] not in ("Trn2", "Trn3"):
+            assert (o["value"], o["low"], o["high"]) == (r["value"], r["low"], r["high"]), r["chip"]
