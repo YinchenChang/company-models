@@ -1060,7 +1060,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 
 {RD['A2'].value}｜build_id `{bid}`｜成品 `dist/{NAME}`（LibreOffice 重算，錯誤值 0）
 
-深交所主板（2026 年 7 月另於港交所以 02475 掛牌；亞太掛牌）；12 月決算（中國企業會計準則）。所屬線：線 4 人形機器人（`physical_ai/lines/humanoid/`，讀 v0.4）＋線 2 智慧車（`physical_ai/lines/smart_car/`，讀 v0.2）。估值方法：第六批補充第 2 節指定的「大型集團分部估值」（做法依第五批補充第 2 節）。本 README 的數字由 `build_luxshare.py` 從重算後的成品讀出產生，不手寫。本模型適用 `docs/plan/高不確定性預估工作原則.md`。
+深交所主板（2026 年 7 月另於港交所以 02475 掛牌；亞太掛牌）；12 月決算（中國企業會計準則）。所屬線：線 4 人形機器人（`physical_ai/lines/humanoid/`，讀 v0.4）＋線 2 智慧車（`physical_ai/lines/smart_car/`，讀 v0.3）。估值方法：第六批補充第 2 節指定的「大型集團分部估值」（做法依第五批補充第 2 節）。本 README 的數字由 `build_luxshare.py` 從重算後的成品讀出產生，不手寫。本模型適用 `docs/plan/高不確定性預估工作原則.md`。
 
 ## 大型集團說明（先讀）
 {RD['A7'].value}
@@ -1192,7 +1192,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/luxshare`、`python3 tools/company_html/check_company_html.py physical_ai/luxshare`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`bash physical_ai/check_excel_names.sh`。
 
 ## 版本紀錄
-- v0.3（2026-12-26）：上游智慧車線模型（線 1b）升 v0.3，中國智能內容市場 2030 年基準由 116.9 億改為 81.3 億美元，車載分部的市場年增率隨之下修。同一收盤價下目標價 32.48 → 32.18 元，評等不變（放空）。
+- v0.3（2026-12-26）：上游智慧車線模型（線 1b）升 v0.3，中國智能內容市場 2030 年基準由 116.9 億改為 81.3 億美元，車載分部的市場年增率隨之下修。同一收盤價下目標價 32.48 → 32.18 元、上檔 −31.0% → −31.6%，評等不變（放空）。
 - v0.2（2026-12-24）：(1) 同業企業價值的股價改與前瞻 P/E 同一收盤：前版把 2026-11-20 股價寫死在公式裡，每週換價沒有更新，情境 B 倍數 10.1 → {inv('evm_B'):.1f} 倍。(2) 淨負債加回 2026 年第四季自由現金流 {inv('q4_fcf'):.1f} 十億元：9 月 30 日是備貨高峰，前版用季節性高點的淨負債，又完全不計第四季現金流。(3) 同業稅後營業利益改為直接讀各同業模型（鴻海換到新版）。(4) 補上公司半年報的分業務數字：FY2026 通訊與資料中心年增 35% → {inv('g_fy26_com'):.0%}；實體 AI 以外分部 FY2032 利益率 4.8% → {inv('mtgt_core_B'):.1%}（高毛利業務占比上升推導）。(5) 其他分部的稅後營業利益由 FY2027 改為 FY2028：目標價是 2027 年 12 月的價格，屆時的未來 12 個月約等於 FY2028，與實體 AI 分部 DCF 推到同一時點；用 FY2027 時加權目標價是 {f2(g(f"B{VR['alt3']}"))} 元。加權目標價 {f2(tp)}、上檔 {pc(up)}、{g(f"B{VR['rt']}")}。
 - v0.1（2026-12-07）：初版；換到 2026-12-23 收盤 47.15 元後，加權目標價 24.79、上檔 −47.4%、放空。
 """
