@@ -14,20 +14,31 @@
   (2) 模型頁：即將發布的 models/<公司>.html（檔名清單與內容）須與站上 software_ai/models/ 逐位元相同。
 每週授權只涵蓋公司檔案的「近期重大事件」，不含版面與模型頁；模型改版或版面調整一律需專案負責人點名。
 
+2026-12-26 增訂：每週寫入事件時必然帶出的兩種差異也放行，其餘照擋。
+  (1) 公司檔案「來源」一節在末尾新增出處：站上原有各列須逐字不變，新增列須是「<https 連結標題>（日期）」的格式；
+      改動、刪除、插入或重排舊出處仍擋下；
+  (2) 小數末位差異：新舊兩值都是小數，且相對誤差不超過 1e-12（重建時的浮點誤差）；整數、文字、布林值仍須完全相同。
+公司檔案 notes（出處標記）裡的「近期重大事件」是該節的一部分，與 sections 同樣不比。
+
 用法：
   python3 software_ai/map/publish_scope_gate.py <站上 index.html> [<dist/data.json>] [--site <站上 software_ai 目錄> [--root <repo 根目錄>]]
   不加 --site 只比對內嵌資料（舊行為，僅供單獨檢查資料用）；publish_software_map.sh 一律加 --site。
-結束碼：0＝只差近期重大事件，可發布；3＝有其他差異，不得以每週授權發布；1＝讀不到資料。
+結束碼：0＝只差近期重大事件（與上述兩種差異），可發布；3＝有其他差異，不得以每週授權發布；1＝讀不到資料。
 只用 Python 標準函式庫。
 """
 import copy
 import json
+import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EVENTS = "近期重大事件"
+SOURCES = "來源"
 IGNORE_META = ("built", "extract_date")
+FLOAT_REL_TOL = 1e-12   # 只容許重建時的浮點末位誤差
+NEW_SOURCE_ROWS = re.compile(r'(?:<li><a href="https://[^"<>\s]+" target="_blank" rel="noopener">[^<>]+</a>（[^<>]+）</li>)+')
 
 
 def normalize(d):
@@ -35,9 +46,37 @@ def normalize(d):
     for k in IGNORE_META:
         d.get("meta", {}).pop(k, None)
     for p in (d.get("profiles") or {}).values():
-        if isinstance(p, dict) and isinstance(p.get("sections"), dict):
-            p["sections"].pop(EVENTS, None)
+        for part in ("sections", "notes"):
+            if isinstance(p, dict) and isinstance(p.get(part), dict):
+                p[part].pop(EVENTS, None)
     return d
+
+
+def only_new_sources(old, new):
+    """「來源」一節是否只在末尾新增出處列（舊內容逐字不變）。"""
+    end = "</ol>"
+    if not (isinstance(old, str) and isinstance(new, str) and old.endswith("</li>" + end) and new.endswith(end)):
+        return False
+    keep = old[:-len(end)]
+    return new.startswith(keep) and NEW_SOURCE_ROWS.fullmatch(new[len(keep):-len(end)]) is not None
+
+
+def accept_new_sources(old, new):
+    """把只新增出處的「來源」一節改回站上內容（就地修改 new，兩者皆為 normalize 後的副本）；回傳有新增的公司代號。"""
+    out = []
+    for k, p in (new.get("profiles") or {}).items():
+        q = (old.get("profiles") or {}).get(k)
+        a = q.get("sections") if isinstance(q, dict) else None
+        b = p.get("sections") if isinstance(p, dict) else None
+        if isinstance(a, dict) and isinstance(b, dict) and only_new_sources(a.get(SOURCES), b.get(SOURCES)):
+            b[SOURCES] = a[SOURCES]
+            out.append(k)
+    return out
+
+
+def same_value(a, b):
+    """相同，或兩者都是小數且只差浮點末位。"""
+    return a == b or (type(a) is float and type(b) is float and math.isclose(a, b, rel_tol=FLOAT_REL_TOL, abs_tol=0.0))
 
 
 def diff_paths(a, b, path="", out=None, limit=20):
@@ -55,7 +94,7 @@ def diff_paths(a, b, path="", out=None, limit=20):
     elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
         for i, (x, y) in enumerate(zip(a, b)):
             diff_paths(x, y, f"{path}[{i}]", out, limit)
-    elif a != b:
+    elif not same_value(a, b):
         out.append(path or "/")
     return out
 
@@ -139,14 +178,16 @@ def main(argv):
         print(f"停止：{e}", file=sys.stderr)
         return 1
     a, b = normalize(old), normalize(new)
+    srcs = accept_new_sources(a, b)
     d = ([] if a == b else diff_paths(a, b))
     if not d and not extra:
         n = sum(1 for k, p in (new.get("profiles") or {}).items()
                 if (p.get("sections") or {}).get(EVENTS) != ((old.get("profiles") or {}).get(k, {}).get("sections") or {}).get(EVENTS))
         scope = "內嵌資料、index.html 外殼、模型頁" if site is not None else "內嵌資料（未加 --site，沒有比對外殼與模型頁）"
-        print(f"範圍檢查通過（{scope}）：與站上只差「{EVENTS}」（{n} 家有變動），可依每週授權發布。")
+        print(f"範圍檢查通過（{scope}）：與站上只差「{EVENTS}」（{n} 家有變動）"
+              f"、新增出處（{len(srcs)} 家）與小數末位差異，可依每週授權發布。")
         return 0
-    print(f"範圍檢查未過：除「{EVENTS}」外與站上不同。這是實質改版，需專案負責人點名「發布」：", file=sys.stderr)
+    print(f"範圍檢查未過：除「{EVENTS}」、新增出處與小數末位差異外，與站上不同。這是實質改版，需專案負責人點名「發布」：", file=sys.stderr)
     if d:
         print(f"  內嵌資料（列前 {len(d)} 處）：", file=sys.stderr)
         for x in d:

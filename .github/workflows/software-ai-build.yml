@@ -58,6 +58,9 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
+      - name: 軟體地圖每週發布範圍關卡的測試
+        run: python3 software_ai/map/test_publish_scope_gate.py
+
       - name: 每個公司資料夾有 dist/ 與 xlsx
         run: |
           failed=0

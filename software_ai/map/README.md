@@ -58,5 +58,5 @@ python3 software_ai/map/check_map.py          # 全部通過結束碼 0
 ## 每週近期重點（固定規格，專案負責人 2026-12-02）
 - AI供應鏈 每週六依 Gemini 草稿查證出處後，寫入 `profiles/<代號>.md` 的「## 近期重大事件」一節（只新增條目、保留舊條目，格式照 `markets/invest_map/profiles/00_格式規格.md`，每條附出處標記），其他節與檔頭不動；PR 標題加「[跨專案]」。
 - 同週本專案也改同一份公司檔案時，以本專案版本為底合併。
-- 發布一律 `SOFTWARE_MAP_SCOPE=events bash software_ai/map/publish_software_map.sh`。站上與 main 除近期重大事件外有差異（例如尚未點名的改版）時自動略過該週發布；改由專案負責人點名後以一般方式發布。
+- 發布一律 `SOFTWARE_MAP_SCOPE=events bash software_ai/map/publish_software_map.sh`。站上與 main 除近期重大事件、「來源」末尾新增的出處、小數末位差異（後兩項 2026-12-26 增訂，由 `publish_scope_gate.py` 判斷；評等、目標價、股價與其他內容的變動照擋）外有差異（例如尚未點名的改版）時自動略過該週發布；改由專案負責人點名後以一般方式發布。
 - 本專案地圖收盤與個股模型現價尚未接入 `tools/weekly_px/`，維持本專案流程；預定 12 月全批更新後接入。
