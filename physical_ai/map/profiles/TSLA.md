@@ -16,7 +16,7 @@ asof: 2026-12-26
 ## 公司在做什麼
 - 本業是電動車與儲能。車賣給個人與車隊，另向車主收 FSD（Full Self-Driving，監督式輔助駕駛軟體）月費或買斷費 [外部・未經本專案檢核]。
 - FSD 活躍數 3Q26 為 174 萬戶（含早期買斷），北美新車搭配率 >75% [本專案：20261224_Tesla個股模型_v0.7.xlsx 對帳!C4（Verified）、對帳!C8（Interested-party）]。
-- Robotaxi：純視覺路線（只用相機，不用光達）的無人叫車服務；公司說 3Q26 已在 6 城無人營運 [本專案：產業地位資料；Interested-party：公司揭露]。德州登記 1,302 台（Model Y 729、Cybercab 573），登記不等於營運 [本專案：20261206_Robotaxi單位經濟_v0.2.1.xlsx 追蹤指標!B12；Verified]。
+- Robotaxi：純視覺路線（只用相機，不用光達）的無人叫車服務；公司說 3Q26 已在 6 城無人營運 [本專案：產業地位資料；Interested-party：公司揭露]。德州登記 1,302 台（Model Y 729、Cybercab 573），登記不等於營運 [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 追蹤指標!B12；Verified]。
 - Optimus：全尺寸人形機器人；公司稱 2027 年底起對外交付，Fremont 設計產能 100 萬台／年 [本專案：20261224_Tesla個股模型_v0.7.xlsx 對帳!C17；Interested-party]。
 - 3Q26 營業利益率 2.6%，市值主要押在 FSD、Robotaxi、Optimus 這三個尚無分部揭露的業務 [本專案：tesla/README.md 命題]。
 
@@ -28,7 +28,7 @@ asof: 2026-12-26
 | Optimus | 人形機器人，尚未列報 | 0% | FY2025 | [本專案：tesla/README.md 分部] |
 
 - 3Q26 單季營收 28,046 百萬美元，其中汽車分部 25,165、能源分部 2,881 [本專案：20261224_Tesla個股模型_v0.7.xlsx Hist!F47、D47、E47；Verified]。
-- FSD 年末年化營收（不含買斷一次性收入）基準 2026 年 14.0 億美元、2030 年 59.0 億美元 [本專案：20261202_智慧車單位經濟_v0.2.xlsx 下游取數!D15、D18；Derived]。
+- FSD 年末年化營收（不含買斷一次性收入）基準 2026 年 13.2 億美元、2030 年 49.9 億美元；這是智慧車線自己的估計，低於 Tesla 個股模型採用的路徑 [本專案：20261226_智慧車單位經濟_v0.3.xlsx 下游取數!D15、D18；Derived]。
 - 本專案 Tesla 模型：合併營收 FY2025 實績 948 億美元、情境 B FY2027 1,153 億美元、Optimus FY2030 約 69 億美元 [本專案：20261224_Tesla個股模型_v0.7.xlsx PL!C14、E43、H42；模型假設]。
 - Robotaxi 分部營收（情境 B）FY2030 22.76 億、FY2035 297.78 億美元 [本專案：20261224_Tesla個股模型_v0.7.xlsx 對帳!C14；Derived]。
 
@@ -53,12 +53,12 @@ asof: 2026-12-26
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
 | Waymo（Alphabet） | Robotaxi | 逾 7,000 台、15 城市、單週逾 92.5 萬趟 | [外部・未經本專案檢核：Waymo 公司揭露，2026-12-22] |
-| 百度 Apollo Go、小馬智行 | Robotaxi（中國） | 小馬 1,975 台（2026-06-30） | [本專案：20261206_Robotaxi單位經濟_v0.2.1.xlsx 追蹤指標!B22；Interested-party] |
+| 百度 Apollo Go、小馬智行 | Robotaxi（中國） | 小馬 1,975 台（2026-06-30） | [本專案：20261226_Robotaxi單位經濟_v0.3.xlsx 追蹤指標!B22；Interested-party] |
 | 宇樹、智元、Figure | 人形整機 | 份額未取得 | — |
 | 比亞迪、小鵬、華為乾崑 | 智慧車自駕 | 份額未取得 | — |
 
 - Robotaxi 每英里成本：線 1 的 Tesla 成本錨點目前高於 Waymo，成本落差拆成安全員、稼動率、車型、遠端監看比等八個假說 [本專案：lines/robotaxi/README.md 頁面]。
-- 人形：中國廠以小型機與低價搶出貨量，Tesla 走全尺寸、混合關節（旋轉＋線性）路線；人形模型假設混合架構龍頭旋轉關節全用諧波、線性關節全用滾柱絲杠 [本專案：20261202_人形機器人單位經濟_v0.4.xlsx 情境!B10:D11、F10]。
+- 人形：中國廠以小型機與低價搶出貨量，Tesla 走全尺寸、混合關節（旋轉＋線性）路線；人形模型假設混合架構龍頭旋轉關節全用諧波、線性關節全用滾柱絲杠 [本專案：20261226_人形機器人單位經濟_v0.5.xlsx 情境!B12:D12、F11]。
 
 ## 主要客戶
 - 公司以個人消費者與車隊為主要客戶；未找到 10-K 揭露單一客戶占營收 10% 以上（查過：網路搜尋 Tesla 10-K 客戶集中度）[外部・未經本專案檢核：網路搜尋，2026-11-17]。
@@ -98,12 +98,12 @@ asof: 2026-12-26
 - Optimus 對外交付量與售價｜`opt_u_*`、`opt_asp` 全為 Assumed，是 SOTP 腿非 Robotaxi 部分的主要承重｜2027 年底首批對外交付；下一次法說約 2027-01 [本專案：tesla/README.md 主要假設]
 - Robotaxi 每英里價格能否壓到自有車成本附近｜決定情境 A（163.2）或 B（−0.5）｜Austin 牌價、2027 年底無人城市是否 ≥10 個 [本專案：tesla_robotaxi/README.md 失效條件 1、3]
 - 資本支出比率 `cx_r27`（25% → 8%）｜9M26 資本支出 13,014 百萬美元，已高於 FY2025 全年 8,527 [本專案：20261224_Tesla個股模型_v0.7.xlsx Hist!C11、C6]｜2026Q4 法說的 2027 指引
-- FSD 歐盟核准｜`fsd_k` 區間 0.6–1.4｜EU 表決最快 2026-12 [本專案：tesla/README.md 主要假設；20261202_智慧車單位經濟_v0.2.xlsx 追蹤指標!D6]
+- FSD 歐盟核准｜`fsd_k` 區間 0.6–1.4｜EU 表決最快 2026-12 [本專案：tesla/README.md 主要假設；20261226_智慧車單位經濟_v0.3.xlsx 追蹤指標!D6]
 - 方法權重 `w_dcf`｜DCF 與分部加總兩法對 2035 年後成長的隱含假設相反，權重是最大的方法判斷 [本專案：tesla/README.md 判斷題]
 - 收支關卡｜FY2026–FY2030 情境 B 自由現金流合計 −50,280 百萬美元＝不通過 [本專案：20261224_Tesla個股模型_v0.7.xlsx Val!D15]
 
 ## 來源
-1. 本專案：`physical_ai/tesla/README.md`、`dist/20261224_Tesla個股模型_v0.7.xlsx`（Hist、PL、Val、對帳）；`physical_ai/tesla_robotaxi/README.md`；`lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx`（追蹤指標）；`lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx`；`lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx`；產業地位 v0.5（`map/data/positions.csv`）
+1. 本專案：`physical_ai/tesla/README.md`、`dist/20261224_Tesla個股模型_v0.7.xlsx`（Hist、PL、Val、對帳）；`physical_ai/tesla_robotaxi/README.md`；`lines/robotaxi/dist/20261226_Robotaxi單位經濟_v0.3.xlsx`（追蹤指標）；`lines/smart_car/dist/20261226_智慧車單位經濟_v0.3.xlsx`；`lines/humanoid/dist/20261226_人形機器人單位經濟_v0.5.xlsx`；產業地位 v0.5（`map/data/positions.csv`）
 2. [Tesla Robotaxi geofence 新聞（Tesla Oracle）](https://www.teslaoracle.com/tag/robotaxi-geofence/)（2026-10-27～11-14）
 3. [Drive Tesla Download: Top Stories for November 2-8](https://driveteslacanada.ca/news/drive-tesla-download-november-2-8/)（2026-11-08）
 4. [Tesla Q3 2026 Earnings（Drive Tesla Canada）](https://driveteslacanada.ca/news/tesla-q3-2026-earnings-results/)（2026-10-21）

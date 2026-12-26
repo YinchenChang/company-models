@@ -28,7 +28,7 @@ asof: 2026-12-26
 - 本專案已建 Ouster 個股模型：股價取決於 LiDAR 出貨成長能否快過單價下滑、營收增速能否高於費用增速使虧損收斂；FY2025 LiDAR 出貨約 2.5 萬顆 [本專案：20261224_Ouster個股模型_v0.2.xlsx PL!E7、Hist!D5][本專案：physical_ai/ouster/README.md「命題」]。
 
 ## 市場定位與產業位置
-- 本專案 2030 LiDAR 五線歸因市場中，AMR（運輸物流機器人）只有 33 百萬美元、人形 18 百萬美元，主體是輕型車 1,977 百萬美元 [本專案：20261202_共用零組件單位經濟_v0.2.xlsx 計算!E247:H247]；Ouster 偏工業與機器人，落在本專案市場口徑較小的部分 [判斷]。
+- 本專案 2030 LiDAR 五線歸因市場中，AMR（運輸物流機器人）只有 33 百萬美元、人形 18 百萬美元，主體是輕型車 1,977 百萬美元 [本專案：20261226_共用零組件單位經濟_v0.3.xlsx 計算!E247:H247]；Ouster 偏工業與機器人，落在本專案市場口徑較小的部分 [判斷]。
 - AMR 每台 LiDAR 基準 1 顆（0.5–2）[本專案：同檔 輸入!G75、G97、G119]。
 - 本專案模型不含割草機、測繪、國防等需求，所以數字低於 Ouster 的實際可服務市場 [本專案：同檔 說明!A12]。
 - 實體 AI 營收曝險判斷為「高」[本專案：產業地位資料「實體 AI 營收曝險」]。
@@ -46,7 +46,7 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| 禾賽 HSAI | 機器人與車用 LiDAR | 2025 出貨 162.0 萬顆 | [本專案：20261202_共用零組件單位經濟_v0.2.xlsx 份額!C23] |
+| 禾賽 HSAI | 機器人與車用 LiDAR | 2025 出貨 162.0 萬顆 | [本專案：20261226_共用零組件單位經濟_v0.3.xlsx 份額!C23] |
 | 速騰聚創 2498 | 機器人與車用 LiDAR | 2025 出貨 91.2 萬顆 | [本專案：同檔 份額!E23] |
 
 - 中國兩家同業的機器人 LiDAR 出貨快速成長，2026Q2 禾賽機器人 LiDAR 14.2 萬顆 [本專案：同檔 追蹤指標!D8]。
@@ -81,7 +81,7 @@ asof: 2026-12-26
 - 2026｜併入 Stereolabs，相機單季出貨創新高｜由單一 LiDAR 轉向多感測器 [外部新聞：公司新聞稿（SEC 8-K）]
 
 ## 需要觀察的事項
-- AMR 與倉儲機器人出貨｜本專案運輸物流機器人 2030 基準 28 萬台（20–38）[本專案：20261202_共用零組件單位經濟_v0.2.xlsx 輸入!H49:J49]｜每季公司財報。
+- AMR 與倉儲機器人出貨｜本專案運輸物流機器人 2030 基準 28 萬台（20–38）[本專案：20261226_共用零組件單位經濟_v0.3.xlsx 輸入!H49:J49]｜每季公司財報。
 - LiDAR 單價年降幅｜中國同業 ASP 年減 35% [本專案：同檔 追蹤指標!D8]｜每季。
 - 相機與 LiDAR 組合｜Q3 出貨中 LiDAR 只占約 27% [外部新聞：公司新聞稿]｜Q4 財報（2027 年初）。
 
@@ -89,4 +89,4 @@ asof: 2026-12-26
 1. [Ouster Q3 2026 results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/0001816581/000162828026069487/exhibit991-9302026.htm)（2026-11-03）
 2. [Simply Wall St：Ouster ownership](https://simplywall.st/stocks/us/tech/nasdaq-oust/ouster/ownership)（頁面 2026-05-11）
 3. [Simply Wall St：Ouster management](https://simplywall.st/de/stocks/us/tech/nasdaq-oust/ouster/management)
-4. 本專案：`physical_ai/lines/components/dist/20261202_共用零組件單位經濟_v0.2.xlsx`、`physical_ai/ouster/`（個股模型 v0.2）、`physical_ai/map/data/positions.csv`
+4. 本專案：`physical_ai/lines/components/dist/20261226_共用零組件單位經濟_v0.3.xlsx`、`physical_ai/ouster/`（個股模型 v0.2）、`physical_ai/map/data/positions.csv`

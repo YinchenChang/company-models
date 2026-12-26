@@ -117,7 +117,7 @@ def main():
                               vtier=r["估值評等"], gate=r["收支關卡（情境 B 合計）"], gate_src=r["收支出處"], tier=r["最終分級"],
                               mpx=r["模型現價"], mpd=r["模型現價日"], mfile=r["模型檔"], tw=tw,
                               dcf_up=r["DCF 上檔"], cmp_up=r["同業法上檔"], dcf_w=r["DCF 權重"], dcf_tier=r["DCF 評等"], cmp_tier=r["同業法評等"], msrc=r["兩法出處"],
-                              susp=r["暫停原因"], susp_date=str(r["暫停日期"] or "")[:10], conf=r["把握"], conf_tier=r["檢查時評等"], conf_why=r["把握原因"], conf_date=str(r["檢查日期"] or "")[:10],
+                              susp=r["暫停原因"], susp_date=str(r["暫停日期"] or "")[:10], conf=r["把握"], conf_tier=r["檢查時評等"], conf_why=r["把握原因"], conf_date=str(r["檢查日期"] or "")[:10], conf_new=r["檢查後變動"] or "", conf_new_date=str(r["變動日期"] or "")[:10],
                               up_src=f"資料活頁簿 {ver}｜估值頁：目標價 ÷ 收盤 − 1（目標價出處：{r['目標價出處']}）")
         v = vals[r["代號"]]
         v["mflag"] = judge.method_flag(v); v["near"] = r["最終分級"] != "暫停評等" and judge.near_line(v["up"])
@@ -157,7 +157,7 @@ def main():
             continue
         seen.add(key); tiers[p["tier"]] = tiers.get(p["tier"], 0) + 1
     TH, MK, HC = table(wb["門檻"]), table(wb["市場2030"]), table(wb["人形試算"])
-    HC = [dict(key=r["key"], name=r["情形"], prod=r["2026 年相對生產力"], wage=r["時薪（美元）"], year=r["達到門檻年份"], vals={int(k): v for k, v in r.items() if str(k).isdigit()}) for r in HC]
+    HC = [dict(key=r["key"], name=r["情形"], prod=r["2026 年相對生產力"], sup=r["2026 年一人看幾台"], year=r["達到門檻年份"], vals={int(k): v for k, v in r.items() if str(k).isdigit()}) for r in HC]
     for t in TH:
         t["line"] = str(t["line"])
     allm = [m for l in lines.values() for m in l["metrics"]]
@@ -168,7 +168,7 @@ def main():
             raise SystemExit(f"導讀要用的指標「{frag}」找到 {len(hit)} 項")
         return hit[0]
     extra = {r["代號"]: r for r in table(wb["補充數字"])}
-    lead, concl = judge.texts(TH, MK, HC, ln, int(BUILT[:4]), extra)
+    lead, concl = judge.texts(TH, MK, HC, ln, int(BUILT[:4]), extra, {r["年"]: r["每付費英里全成本（基準）"] for r in table(wb["Cybercab成本"])})
     for k, t in concl.items():
         lines[k]["concl"] = t
     lead.append(judge.rating_lead(vals))

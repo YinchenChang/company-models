@@ -83,6 +83,13 @@ def pct(x, d=0):
     return f"{'+' if x >= 0 else '−'}{abs(x) * 100:.{d}f}%"
 
 
+def online_txt(px_dt):
+    """回本數字假設的上線時點：校準點 2026 年第二季中點（2026.375）加 px_dt 年。"""
+    t = 2026.375 + px_dt
+    y, f = int(t), t - int(t)
+    return f"{y} 年" + ("年初" if f < 0.2 else "年中" if 0.4 <= f <= 0.6 else "年底" if f > 0.85 else f"第 {int(f * 4) + 1} 季")
+
+
 def make_lead(d):
     """先講結論：四點，依頁首問題的順序（錢從哪來與能否回本 → 流到哪一層 → 哪些環節守得住 → 評價注意）。
     數字與措辭都由資料決定；條件不成立時換另一種說法。每點 130 字以內（check_map.py 檢查）。"""
@@ -95,7 +102,7 @@ def make_lead(d):
     out.append(f"<b>錢最終要靠 AI 服務營收來付{'，但現在還不夠，由雲端大廠現金流與借款先墊' if d['fund']['short'] else ''}</b>。"
                f"2027 年新機器首年營收估為年持有成本的 {fy['lo']:.1f}–{fy['hi']:.1f} 倍、六年平均 {life['lo']:.1f}–{life['hi']:.1f} 倍"
                + (f"；成本偏高時首年下緣只有 {hc['lo']:.1f} 倍" if hc["lo"] < 1 <= fy["lo"] else "")
-               + f"。前提：產能全賣掉、token 每年{'只便宜' if g < 0 else '漲價'}約 {abs(g):.0%}。")
+               + f"。前提：{online_txt(d['params']['px_dt'])}上線、產能全賣掉、token 每年{'只便宜' if g < 0 else '漲價'}約 {abs(g):.0%}。")
     # 2 流到哪一層
     L3 = sorted((s for s in d["segments"] if s["mid"] is not None), key=lambda s: -s["mid"])
     cx, it = G["每 GW 資本支出：合計｜VR200"]["base"], G["每 GW 資本支出：IT 設備｜VR200"]["base"]
@@ -311,7 +318,7 @@ def main():
                  "private_models": {k: pick_html(k)
                                     for k in ("openai", "anthropic") if glob.glob(os.path.join(ROOT, k, "dist", "*.html"))}},
         "pergw": pergw, "segments": segments, "position": position, "valuation": valuation,
-        "nodes": nodes, "params": params,
+        "nodes": nodes, "params": params, "online_txt": online_txt(params["px_dt"]),
         "cross_map": CROSS, "observe": OBS, "up": up,
         "profiles": load_all(os.path.join(HERE, "profiles")),
         "models": model_files(valuation),
