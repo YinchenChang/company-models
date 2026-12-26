@@ -49,7 +49,7 @@ inp("s_nv","Siliconomics NVIDIA 出貨 GW（成本等值；R4 n1）","GW",[30.27
 inp("w_nv","Wattonomics NVIDIA 出貨 GW","GW",[16.03],tag="Derived",src="WIF_Recon_NV_NVGW_2027（逐買方 NVIDIA GW 份額 55%）")
 inp("w_ship","Wattonomics 全市場出貨 GW","GW",[29.12],tag="Derived",src="WIF_Recon_NV_ShipGW_2027")
 inp("nv27","NVIDIA 資料中心營收 FY2028（約 CY2027）","$B",[633.7],623,645,"Interested-party（NVIDIA 指引推得）","NVIDIA FY27 Q2 法說 FY2028 營收約 +70% × 資料中心 92.5%（R4 In nv_dc_27）")
-inp("nv26","NVIDIA 資料中心營收 FY2027 錨點（約 CY2026）","$B",[375.46],tag="Verified／Assumed",src="Q1、Q2 實績 75.2／89.0＋Q3 指引中點＋Q4 假設")
+inp("nv26","NVIDIA 資料中心營收 FY2027 錨點（約 CY2026）","$B",[393.1],tag="Verified／Interested-party",src="Q1–Q3 實績 75.2／89.0／107.6＋Q4 指引折算")
 inp("cvr","每 IT GW NVIDIA 營收（VR200，營收口徑）","$B/GW",[26.13],19.67,29.30,"Derived","chip_bridge v0.2.3 Bridge D48／D49／D50（低＝殘差與交換匣其他不算 NVIDIA）")
 inp("cw","Wattonomics 用的每 IT GW NVIDIA 內容（2027 世代加權，混合口徑）","$B/GW",[22.29],tag="Derived",src="WIF_Recon_NV_ContentPerGW_2027（R7 改營收口徑前）")
 for col,w in zip("ABCDEFGHIJ",[10,70,8,10,10,10,9,9,22,110]): IN.column_dimensions[col].width=w

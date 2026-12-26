@@ -44,7 +44,7 @@ rows = [
  ("gpu_p","GPU 模組售價（NVIDIA 對買方）","$K/顆",37.6,40.4,47,50,55,60,"Interested-party／Derived","GB300（v0.2 改）：Data Gravity 採購單 72 模組約 $3.4M、整架約 $5.0M（Wing VC 2026-08；＝Tokenomics v5.31 起的機架高值）→ 模組占整架 67.7%；依 Tokenomics 低／基準 4.0／4.3 等比例換算為 37.6／40.4，高 47 為採購單原值。v0.1 用 47 配 $5.0M 機架；Tokenomics 基準改 4.3 後若不換算，機架殘差為 −5.9%（構件超過售價）；Epoch B200 $30–40K。VR200：Morgan Stanley $55K（內文；標題 $50K，Tom's Hardware 2026-05-21）"),
  ("hbm_gb","HBM 容量","GB/顆",288,288,288,288,288,288,"Verified","NVIDIA：GB300 20 TB、VR200 20.7 TB ÷ 72"),
  ("hbm_p","HBM 單價（2026 合約）","$/GB",12,15.5,17,15.6,16.7,17.2,"Derived","GB300 HBM3E：Epoch $14–17/GB；Silicon Analysts B300 約 $4,900/顆（=$17/GB）。VR200 HBM4：首爾經濟日報 12 層 36GB 約 $600（=$16.7/GB，2026-10-01）；UBS 每顆 $4,943（=$17.2/GB，2026-08-10）"),
- ("hbm_p27","HBM4 單價（2027 合約情境）","$/GB",None,None,None,30,36,37,"Interested-party","首爾經濟日報 約 $1,300/36GB（2027）；TrendForce 2027 ASP +121%（2026-09-29）；UBS +79%（低）"),
+ ("hbm_p27","HBM4 單價（2027 合約情境）","$/GB",None,None,None,30,33.4,37,"Derived","v0.2.4 r1：換算為與 Siliconomics v0.26 相同的漲幅：VR200 2026 合約 16.7 × 2027 混合均價 29.2 ÷ 2026 混合均價 14.6 ＝ 33.4（混合均價與單一產品合約價口徑不同，不直接互換）；區間 30（UBS +79%）～37（TrendForce +121%）。原 36＝首爾經濟日報 約 $1,300/36GB（2027）"),
  ("tsmc","台積電：邏輯晶圓＋CoWoS","$K/顆",1.9,2.3,2.7,2.3,2.8,3.5,"Derived","B200：Silicon Analysts 邏輯 $850＋封裝 $1,100；Epoch 約 $1.9K；B300 封裝溢價 25–40%（Epoch）。Rubin：UBS『GPU 相關扣 HBM』約 $4.3K（含周邊）為上限參考；N3 晶圓較 4NP 貴"),
  ("oth","其他製造：基板、測試、輔助、封裝良率損失","$K/顆",1.0,1.5,2.0,1.0,1.5,2.0,"Derived","Epoch B200：封裝良率損失 $1,000（$430–1,700）＋輔助 $480；Rubin 為類比"),
  ("cpu_n","每架 CPU 數","顆",36,36,36,36,36,36,"Verified","NVIDIA：36 Grace／36 Vera"),
@@ -242,7 +242,7 @@ base = [f"={V('hbm_p')}", f"={V('lp_tb')}", f"={V('lp_p')}", f"={V('gpu_p')}", f
 scen = [("基準（2026 HBM 價）", {}),
         ("HBM 低（$15.6）", {0: f"=In!G{R['hbm_p']}"}),
         ("HBM 2027 低（$30，UBS +79%）", {0: f"=In!G{R['hbm_p27']}"}),
-        ("HBM 2027（$36，TrendForce +121%）", {0: f"=In!H{R['hbm_p27']}"}),
+        ("HBM 2027（$33.4，與 Siliconomics 同漲幅）", {0: f"=In!H{R['hbm_p27']}"}),
         ("LPDDR 54 TB（NVIDIA 初步規格）", {1: f"=In!I{R['lp_tb']}"}),
         ("LPDDR $8／GB", {2: f"=In!G{R['lp_p']}"}),
         ("LPDDR $21／GB", {2: f"=In!I{R['lp_p']}"}),
@@ -279,6 +279,7 @@ for col in "BCDEFGHIJKLM": se.column_dimensions[col].width = 13
 rd = wb.create_sheet("README", 0)
 lines = [
  ("每 GW 晶片內容橋接表（AI 半導體專案 步驟 0）v0.2.4　2026-11-18", True),
+ ("v0.2.4 r1（2026-12-26）：2027 年 HBM4 單價 36 → 33.4 美元／GB，漲幅與 Siliconomics v0.26 一致（只影響本表 2027 年價情境欄；下游沒有計算讀取這個值）。VR200 機架內 NAND 100 萬美元用容量 × 單價核對只得到約 30–37 萬美元，其餘約 63 萬對不上，仍標 Assumed，讀 NAND 占比時要用區間 20–120 萬。", False),
  ("v0.2.4：Tokenomics 快照改讀 v22.0（siliconomics/data/tokenomics_snapshot_v22.0.json；Tokenomics model/20261105_Tokenomics_v22.0.xlsx，commit 79f6b30）。本表讀的八個 IF_ 名稱（IF_RackPrice、IF_RacksPerGW、IF_GPUsPerGW、IF_ScaleOutShare、IF_StoragePerGPU、IF_CapexIT、IF_CapexFacility、IF_CapexTotal）在 v21.7 與 v22.0 快照逐值相同（程式比對，差異 0），所以所有輸入、公式與數值不變；只有來源與版本文字更新。v21.7→v22.0 只有 IF_NonNV_Out_TPU、IF_NonNV_Out_Trn 不同，本表不讀。", False),
  ("v0.2.3：Bridge 第 44 列（NVIDIA 合計 ÷ IT capex）是混合口徑——GPU 部分為 NVIDIA 晶片毛利（Rack 第 19 列＝模組售價 − HBM − 台積電 − 其他製造），CPU、NIC、NVLink、殘差為售價，scale-out 中 NVIDIA 份額未計（算力收支 11-03 診斷、11-05 請確認，AI半導體 11-05 回執確認）。新增第 45–50 列 NVIDIA 營收口徑：低（模組售價＋CPU＋NIC/DPU＋NVLink 交換晶片）、基準（＋交換匣其他＋殘差）、高（＋LPDDR＋scale-out × NVIDIA 份額）。第 44 列保留供對照；所有既有列與數值不變。In 頁新增 so_nv（Assumed 30／50／70%）。", False),
  ("v0.2.2：Tokenomics 快照改讀 Siliconomics 的 v21.7（siliconomics/data/tokenomics_snapshot_v21.7.json，本專案單一份）；機架價、scale-out 比率、每 GPU 儲存改讀 v21.0 起的契約名稱 IF_RackPrice、IF_ScaleOutShare、IF_StoragePerGPU（R1 已上線，不再抄錄）。基準值全部不變；只有 VR200 低成本欄變動：機架價 7.8 → 7.5（Tokenomics v21.3）、IT 與總資本支出 33.27 → 32.00、43.49 → 42.21 $B／GW。", False),

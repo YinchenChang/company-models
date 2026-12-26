@@ -84,6 +84,12 @@
 |---|---|---|---|
 | v0.21 | 2026-11-18 | **刪除** `SIF_DeployGW_Current_<年>`（4 個；改讀 `SIF_DeployGW_LegacyS33_<年>`，同值）。**新增** `SIF_RecoNote_<年>`（產業基準註記；2027＝上句，其餘年份空白）、`SIF_ppr_bw`、`SIF_ppr_rb`（每封裝 NVIDIA 資料中心營收，千美元，含 _lo／_hi）、`SIF_crd_pc_28`（含 _lo／_hi）、`SIF_u_bw_27_lo／_hi`、`SIF_u_rb_27_lo／_hi`。**改值** 84 個名稱：2027 平台顆數（`SIF_u_*_27`、`SIF_UnitsPlat_*`）、2027–2029 基準鏈（`SIF_DeployGW_Base` 30.45／35.05／35.42、`SIF_UnitsCoef_Base` 2028／2029 0.664／0.589、HBM、ABF、組裝、電源、液冷、PCB、CCL、測試、GPU 系統等市場）、`SIF_DeployGW_AltRatio_2027–2029`（0.804）、`SIF_RecoLabel_2027／2028`、`SIF_RecoLead_2028`、`SIF_NVContentGW_GB200／VR200_26／VR200／RU`（改 NVIDIA 認列口徑）、`SIF_GpuAsicMkt_Base`（含 2026） | 硬體個股 2027–2029 量隨之改變（目標價、評等見 `docs/reports/20261118_v0.21_build.md`）。**2026 年基準不變**；2026 年只有 `SIF_NVContentGW_VR200_26` 與 `SIF_GpuAsicMkt_Base` 2026 欄改值（對帳用）。`SIF_NVContentGW_*` 的口徑由「機架內 NVIDIA 內容」改為「NVIDIA 認列的資料中心營收」（GB200、VR200、RU；GB300、H100 不變），機架內口徑仍在 `SIF_nvr_*`。Wattonomics `SIL_In` 鏡像下次升版時跟著變 |
 
+## v0.26（2026-12-26；會改值；決策 S65–S68）
+
+| 版本 | 日期 | 名稱變動 | 下游影響 |
+|---|---|---|---|
+| v0.26 | 2026-12-26 | 刪除 0 個。新增 `SIF_UnitsShip_<平台>`、`SIF_UnitsShip_Total`、`SIF_UnitsShip_Total_Base`（認列出貨口徑；五格＝2025–2029）、`SIF_us_*_26`、`SIF_pa_hbm_pass`。**口徑改變**：`SIF_UnitsPlat_*` 的 2026 年是「生產（封裝產出）」；部署 GW、組裝、電源、液冷、PCB／CCL、CPU、晶片金額改由認列出貨推得 | 上游（晶圓代工、HBM、載板、測試）讀 `SIF_UnitsPlat_*`；下游（伺服器、電源、散熱）讀 `SIF_UnitsShip_*` 或部署 GW。2026 年份額校準的分母變小，2027 年起營收對 2027 年部署 GW 更敏感。`SIF_DeployGW_Base` 2026–2029＝20.2／27.8／28.9／25.9；`SIF_DeployGW_AltRatio_2027–2029`＝0.835（需求側 ÷ 基準） |
+
 ## v0.25（2026-12-24；會改值；決策 S64）
 
 | 版本 | 日期 | 名稱變動 | 下游影響 |

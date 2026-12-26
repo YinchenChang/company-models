@@ -14,7 +14,7 @@ put("head", f"個股模型 v{VER}（{BUILT}）　Vertiv（VRT）　AI 供應鏈�
 put("scope", "範圍：Vertiv 的機房電力（UPS、配電）、熱管理（含液冷 CDU）與服務。命題＝Vertiv 的資料中心設施營收是 Wattonomics 機房設施市場（機櫃外）乘以 Vertiv 份額；份額由訂單與出貨校準。")
 put("basis", "會計年度＝日曆年（FY(t)＝CY(t)）；金額十億美元（US$B）；EPS 美元（GAAP 稀釋）；歸屬普通股淨利。FY2026＝1Q–3Q 實績＋4Q 假設（公司 4Q 指引中位）。FY2027–FY2030 營收讀 Wattonomics 設施市場；FY2031–FY2032 設施市場持平（Assumed）；FY2030 起利益率收斂。")
 put("tags", "標記：Verified（公司原文）、Interested-party（賣方、管理層指引、資料商；另寫來源誘因）、Analogy、Assumed、Derived。公司原文＝Vertiv 新聞稿與 10-Q；Yahoo 只作交叉核對（差異見 Recon）。")
-put("mkt", "產業變數：機房設施市場讀 Wattonomics v0.4.2（WIF 配電、UPS、冷卻；機櫃內屬 IT 端，由台達電模型負責，不計入）。不讀 Siliconomics 的電源與散熱。Vertiv 份額為 Derived，區間進 Sens。")
+put("mkt", "產業變數：機房設施市場讀 Wattonomics v0.5.2（WIF 配電、UPS、冷卻；機櫃內屬 IT 端，由台達電模型負責，不計入）。不讀 Siliconomics 的電源與散熱。Vertiv 份額為 Derived，區間進 Sens。")
 put("sp1", "")
 put("h_thesis", "命題", True)
 put("p1", "命題一：Vertiv 的資料中心設施營收等於機櫃外設施市場（配電、UPS、冷卻）乘以 Vertiv 份額；市場來自 Wattonomics，份額由 2026 年出貨校準；在手訂單與預收款只作對照，沒有公式讀它。")

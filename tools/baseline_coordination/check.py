@@ -5,7 +5,7 @@
 
 用法：python3 tools/baseline_coordination/check.py [--status 路徑] [--today YYYY-MM-DD]
 """
-import argparse, ast, datetime, hashlib, json, pathlib, re, sys
+import argparse, ast, csv, datetime, hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEFAULT_STATUS = ROOT / "siliconomics/data/baseline_status.json"
@@ -94,6 +94,10 @@ def check_status(st, today):
         # 7. ② 累計 ÷ 當年基準 ≤ 15%（v1.1）；缺欄位＝未量測，列提醒（v1.4.3）
         if "timing_cum" not in y:
             note(f"提醒 [7] {yr} 未量測（狀態檔缺 timing_cum，C2 ② 累計上限未檢查）")
+        elif abs(y["timing_cum"]) > 0.15 * abs(y["sil_base"]) and str(yr) in ("2026", "2027") and y.get("reconciling") and y.get("recon_doc"):
+            # 專案負責人 2026-12-26 兩次核可：先放行 2026 年（累計第一年），再放行 2027 年（超出部分幾乎都是 2026 年那筆），2028 年起照擋；
+            # 且須標對帳中並登錄對帳單
+            note(f"提醒 [7] {yr} ② 時差與庫存 {y['timing_cum']:.2f} GW ＝當年基準的 {abs(y['timing_cum'] / y['sil_base']):.0%}，超過 15%（經核可只提醒；對帳單 {y['recon_doc']}）")
         elif abs(y["timing_cum"]) > 0.15 * abs(y["sil_base"]):
             errs.append(f"[7] {yr} ② 時差與庫存累計 {y['timing_cum']} 超過當年基準 15%")
         # 12. C0 實績對帳不過時（c0_fail）：甲年標示須含「有條件」；所有年份須登錄對帳單與期限（v1.4.3）
@@ -174,7 +178,28 @@ def check_version_drift(st):
              + ("：兩者不同，下次匯出狀態檔時補 wattonomics_version 並重算" if m and nv != cur else ""))
     elif _ver(str(rec)) != cur:
         errs.append(f"[11] 狀態檔 wattonomics_version＝{rec}，wattonomics/model/CURRENT＝{cur}：版本漂移")
+    errs += check_transcribed_version(ROOT / "siliconomics/data/inputs/in.csv", cur)
     return errs
+
+
+def check_transcribed_version(path, cur):
+    """11b. Siliconomics 手抄的 Wattonomics 值（crd_x2_*、crd_ew_*）取自哪一版，由該列的來源欄讀出，須等於現行版。
+    狀態檔的 wattonomics_version 是匯出當下的 CURRENT，不代表這些手抄值真的跟著換過，所以另外檢查。"""
+    if not path.exists():
+        return [f"[11] 找不到 {path}，無法檢查手抄值的版本"]
+    stale, seen = {}, 0
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.reader(f):
+            if not row or not re.fullmatch(r"crd_(x2|ew)_\d{2}", row[0]):
+                continue
+            seen += 1
+            m = next((m for c in row[1:] if (m := re.search(r"Wattonomics\s*(v\d+(?:\.\d+)+)", c))), None)
+            v = m.group(1) if m else "來源欄沒有版本"
+            if v != cur:
+                stale.setdefault(v, []).append(row[0])
+    if not seen:
+        return ["[11] in.csv 找不到 crd_x2_*、crd_ew_*，無法檢查手抄值的版本"]
+    return [f"[11] {'、'.join(ks)} 取自 Wattonomics {v}，現行是 {cur}：重跑 baseline_bridge.py 後更新" for v, ks in stale.items()]
 
 
 def check_recon_residual():

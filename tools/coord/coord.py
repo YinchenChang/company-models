@@ -199,4 +199,7 @@ def enabled(folder):
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     fs = sorted(glob.glob(os.path.join(root, "siliconomics", "builder", "seed", "coord_meta_v*.json")),
                 key=lambda f: tuple(int(x) for x in re.findall(r"\d+", os.path.basename(f).split("_v")[-1])))
-    return bool(fs) and folder in json.load(open(fs[-1], encoding="utf-8")).get("hardware_companies", [])
+    meta = {}
+    for f in fs:   # 逐版合併，與 siliconomics/builder/build.py、export_baseline_status.py 同一讀法；新版檔只寫有變的欄位
+        meta.update(json.load(open(f, encoding="utf-8")))
+    return folder in meta.get("hardware_companies", [])
