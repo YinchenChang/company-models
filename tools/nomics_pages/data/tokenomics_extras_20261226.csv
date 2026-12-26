@@ -9,3 +9,12 @@ price_change_g,-0.2,-0.09,0.05,/年,Tokenomics data/inputs/cap_in.csv ci_r226（
 ru2_tok_gw_sol,284900,322200,392900,兆 token/GW/年,Tokenomics docs/evidence/20261226_RubinUltra_雙晶粒查證.md 第 5 節（情境試算）
 ru2_capex_it,33.33,37.59,46.9,十億美元/GW,同上（高＝機架價 1.25 倍）
 ru2_hold,11.16,12.23,14.6,十億美元/GW/年,同上
+life_L_g15,,0.6071175667410144,,倍,Tokenomics cap_in 模組重算：ci_r226＝-0.15，其他輸入不變，讀 ci_r314（L1_LTotalDisc）
+life_L_g30,,0.4283963683032504,,倍,Tokenomics cap_in 模組重算：ci_r226＝-0.3，其他輸入不變，讀 ci_r314（L1_LTotalDisc）
+life_L_g40,,0.3403063418049138,,倍,Tokenomics cap_in 模組重算：ci_r226＝-0.4，其他輸入不變，讀 ci_r314（L1_LTotalDisc）
+lab_ye_oai_2025,,1.9,,GW,wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）
+lab_ye_oai_2026,,5,,GW,wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）
+lab_ye_oai_2027,,11,,GW,wattonomics/data/inputs/in.csv usr_oai（報導的年底值；2027 年 11 是「低兩位數」的假設中點）
+lab_ye_ant_2025,,1.4,,GW,wattonomics/data/inputs/in.csv usr_ant（報導的年底值；2027 年 約 10，媒體轉述）
+lab_ye_ant_2026,,5,,GW,wattonomics/data/inputs/in.csv usr_ant（報導的年底值；2027 年 約 10，媒體轉述）
+lab_ye_ant_2027,,10,,GW,wattonomics/data/inputs/in.csv usr_ant（報導的年底值；2027 年 約 10，媒體轉述）

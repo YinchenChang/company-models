@@ -3,7 +3,7 @@
 | 檔 | 來源 | 取得 |
 |---|---|---|
 | `tokenomics_names_snapshot_20261226.json` | `YinchenChang/Tokenomics` 的 `data/results/names_snapshot.json`（文字資料庫計算程式的**現行**輸出，v22.6 之後的改值都已納入），逐位元組複製 | Tokenomics commit `822b03d`（PR #271）；SHA-256 `148370e933488b6c1c1a1fb4d4d675190744087a16b0077f0af0a9f1453fac8e` |
-| `tokenomics_extras_20261226.csv` | 名稱快照沒有收的區間：每 GW 產出的低高值（`data/results/perf_cases.csv`、`perf_nonnv_cases.csv`，單位換成兆 token）、牌價年變化假設（`data/inputs/cap_in.csv` `ci_r226`）、Rubin Ultra 兩晶粒情境（`docs/evidence/20261226_RubinUltra_雙晶粒查證.md` 第 5 節）；每列註明出處 | 同上 |
+| `tokenomics_extras_20261226.csv` | 名稱快照沒有收的區間：每 GW 產出的低高值（`data/results/perf_cases.csv`、`perf_nonnv_cases.csv`，單位換成兆 token）、牌價年變化假設（`data/inputs/cap_in.csv` `ci_r226`）、Rubin Ultra 兩晶粒情境（`docs/evidence/20261226_RubinUltra_雙晶粒查證.md` 第 5 節）、壽命期價格係數在年降價 15%／30%／40% 的重算值、兩家模型商年底 GW 的報導值（`wattonomics/data/inputs/in.csv` `usr_oai`、`usr_ant`）；每列註明出處 | 同上 |
 
 - 只有 Tokenomics 閱讀頁（`../tokenomics.py`）讀它們。副本的用意：本 repo 的核對與發布不必另外取得 Tokenomics repo，而且頁上的文字是對著這一份資料核對過的。
 - 2026-12-26 起改讀**現行**快照；先前讀的是 `names_snapshot_v22_6.json`（v22.6 基線，改值不會進去），頁面因此落後。
