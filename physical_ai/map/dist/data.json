@@ -3423,10 +3423,10 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "NVIDIA",
-    "ver": "v2.2",
-    "date": "2026-12-24",
+    "ver": "v2.3",
+    "date": "2026-12-27",
     "model_ver": "v0.4",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/nvidia.html",
     "url": "../stocks/nvidia.html",
     "local": "../../../markets/stock_pages/site/nvidia.html"
@@ -3444,10 +3444,10 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "台積電",
-    "ver": "v2.2",
-    "date": "2026-12-25",
+    "ver": "v2.3",
+    "date": "2026-12-27",
     "model_ver": "v0.6",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/tsmc.html",
     "url": "../stocks/tsmc.html",
     "local": "../../../markets/stock_pages/site/tsmc.html"
@@ -3486,10 +3486,10 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "Teradyne",
-    "ver": "v2.2",
-    "date": "2026-12-25",
+    "ver": "v2.3",
+    "date": "2026-12-27",
     "model_ver": "v0.5",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/ter.html",
     "url": "../stocks/ter.html",
     "local": "../../../markets/stock_pages/site/ter.html"
@@ -3507,10 +3507,10 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "台達電子",
-    "ver": "v2.1",
-    "date": "2026-12-25",
+    "ver": "v2.2",
+    "date": "2026-12-27",
     "model_ver": "v0.6.0",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/delta.html",
     "url": "../stocks/delta.html",
     "local": "../../../markets/stock_pages/site/delta.html"
@@ -3528,10 +3528,10 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "鴻海",
-    "ver": "v2.2",
-    "date": "2026-12-24",
+    "ver": "v2.3",
+    "date": "2026-12-27",
     "model_ver": "v0.5",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/foxconn.html",
     "url": "../stocks/foxconn.html",
     "local": "../../../markets/stock_pages/site/foxconn.html"
@@ -3549,10 +3549,10 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "Qualcomm",
-    "ver": "v2.2",
-    "date": "2026-12-25",
+    "ver": "v2.3",
+    "date": "2026-12-27",
     "model_ver": "v0.2",
-    "px_date": "2026-12-23",
+    "px_date": "2026-12-24",
     "page": "stocks/qualcomm.html",
     "url": "../stocks/qualcomm.html",
     "local": "../../../markets/stock_pages/site/qualcomm.html"

@@ -1619,22 +1619,22 @@
  {
   "page": "Siliconomics",
   "fig": "表5",
-  "label": "金像電 上檔（晶片側）",
-  "value": 0.3533328692567712,
+  "label": "滬電股份 上檔（晶片側）",
+  "value": 0.51870861166637,
   "source": "siliconomics_ratings_3way.json"
  },
  {
   "page": "Siliconomics",
   "fig": "表5",
-  "label": "金像電 上檔（基準）",
-  "value": 0.2943283101128822,
+  "label": "滬電股份 上檔（基準）",
+  "value": 0.458186564078793,
   "source": "siliconomics_ratings_3way.json"
  },
  {
   "page": "Siliconomics",
   "fig": "表5",
-  "label": "金像電 上檔（機房側）",
-  "value": 0.21654872468003594,
+  "label": "滬電股份 上檔（機房側）",
+  "value": 0.366819117585473,
   "source": "siliconomics_ratings_3way.json"
  },
  {

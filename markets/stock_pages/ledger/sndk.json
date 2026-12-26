@@ -3,28 +3,28 @@
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "現價",
-  "value": 87.315002,
+  "value": 87.459999,
   "source": "In!E76"
  },
  {
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "現價標籤",
-  "value": "股價（2026-12-23 收盤）",
+  "value": "股價（2026-12-24 收盤）",
   "source": "In!B76"
  },
  {
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 95.022970660473,
+  "value": 91.7660875518571,
   "source": "Val!B49"
  },
  {
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 0.0882777126944689,
+  "value": 0.0492349485603938,
   "source": "Val!B52"
  },
  {
@@ -38,21 +38,21 @@
   "page": "SanDisk",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 99.3291359205,
+  "value": 96.319172517717,
   "source": "Val!B24"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 90.7168054004459,
+  "value": 87.2130025859972,
   "source": "Val!B180"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 90.7168054004459,
+  "value": 87.2130025859972,
   "source": "Val!B34"
  },
  {
@@ -101,28 +101,28 @@
   "page": "SanDisk",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 136.707076015095,
+  "value": 131.540630461125,
   "source": "Val!B21"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 91.7913190058389,
+  "value": 89.2278950029365,
   "source": "Val!C21"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 62.1067680652606,
+  "value": 61.2151793895563,
   "source": "Val!D21"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.143324269363908,
+  "value": 0.143324310286147,
   "source": "Val!B10"
  },
  {
@@ -143,35 +143,35 @@
   "page": "SanDisk",
   "fig": "估值",
   "label": "同業前瞻股價淨值比中位數",
-  "value": 1.29653815732378,
+  "value": 1.27189612278218,
   "source": "Val!B32"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "12 個月後前瞻每股淨值（情境加權）",
-  "value": 69.9684809799171,
+  "value": 68.5692809529331,
   "source": "Val!B33"
  },
  {
   "page": "SanDisk",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 90.5961064658737,
+  "value": 88.6387223710538,
   "source": "Coord!C11"
  },
  {
   "page": "SanDisk",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.046587305825419,
+  "value": -0.0340797484586668,
   "source": "Coord!D11"
  },
  {
   "page": "SanDisk",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": 0.0375777860701845,
+  "value": 0.0134772854394136,
   "source": "Coord!C14"
  },
  {
@@ -185,7 +185,7 @@
   "page": "SanDisk",
   "fig": "對帳",
   "label": "另一側讀數 ÷ 現行基準 CY2028",
-  "value": 0.780944475967743,
+  "value": 0.834641180696025,
   "source": "Coord!D6"
  },
  {
@@ -199,14 +199,14 @@
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "升一級（到買進）的目標價邊界",
-  "value": 109.1437525,
+  "value": 109.32499874999999,
   "source": "本頁計算：In!E76 × 1.25"
  },
  {
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "降一級（到放空）的目標價邊界",
-  "value": 65.48625150000001,
+  "value": 65.59499925,
   "source": "本頁計算：In!E76 × 0.75"
  },
  {
@@ -220,21 +220,21 @@
   "page": "SanDisk",
   "fig": "表1",
   "label": "資料中心：AI（情境 B） FY2027",
-  "value": 14.3625352980451,
+  "value": 14.2671129258667,
   "source": "PL!E21"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "資料中心：AI（情境 B） FY2028",
-  "value": 14.4918307402816,
+  "value": 14.1303423495322,
   "source": "PL!F21"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "資料中心：AI（情境 B） FY2029",
-  "value": 11.9337753474474,
+  "value": 11.2303533304999,
   "source": "PL!G21"
  },
  {
@@ -255,21 +255,21 @@
   "page": "SanDisk",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 48.4044733873471,
+  "value": 48.2101715415353,
   "source": "PL!E19"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 43.0955647095886,
+  "value": 42.3866944982978,
   "source": "PL!F19"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 33.3532193282801,
+  "value": 32.0589672876618,
   "source": "PL!G19"
  },
  {
@@ -290,21 +290,21 @@
   "page": "SanDisk",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 31.5071369034339,
+  "value": 31.3479230003135,
   "source": "PL!E28"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 31.3665299387085,
+  "value": 30.7171236316835,
   "source": "PL!F28"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 26.1970612327973,
+  "value": 24.8970380393033,
   "source": "PL!G28"
  },
  {
@@ -318,21 +318,21 @@
   "page": "SanDisk",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.856505548761865,
+  "value": 0.856495997224629,
   "source": "PL!E24"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.834053201313134,
+  "value": 0.834114806051959,
   "source": "PL!F24"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.806050108294107,
+  "value": 0.806071014046118,
   "source": "PL!G24"
  },
  {
@@ -346,224 +346,224 @@
   "page": "SanDisk",
   "fig": "表1",
   "label": "AI 相關資料中心 ÷ 營收 FY2027（基準）",
-  "value": 0.2967191726911641,
+  "value": 0.2959357428042943,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "AI 相關資料中心 ÷ 營收 FY2028（基準）",
-  "value": 0.3362719768945787,
+  "value": 0.33336740495533707,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "AI 相關資料中心 ÷ 營收 FY2029（基準）",
-  "value": 0.35779980427043173,
+  "value": 0.3503030284703528,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "AI 相關資料中心營收 FY2028 ÷ FY2026 − 1（基準）",
-  "value": 3.3122257001637756,
+  "value": 3.2046603030212664,
   "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "現價 ÷ FY2027 每股盈餘（基準）",
-  "value": 2.771276941716774,
+  "value": 2.7899774731207976,
   "source": "本頁計算：In!E76 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "SanDisk",
   "fig": "表1",
   "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
-  "value": 2.402009754740618,
+  "value": 2.3315752312021147,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案）（相對基準）",
-  "value": 0.249525988744993,
+  "value": 0.245501766382694,
   "source": "Sens!C788"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案） 的目標價",
-  "value": 118.73367136801399,
+  "value": 114.29482413986696,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C788）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：SanDisk 份額 ×1.1（相對基準）",
-  "value": 0.110965081457552,
+  "value": 0.109677413507832,
   "source": "Sens!C789"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：SanDisk 份額 ×1.1 的目標價",
-  "value": 105.56720234015097,
+  "value": 101.83075468227804,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C789）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價（相對基準）",
-  "value": 0.0188876958018123,
+  "value": 0.0184107291563684,
   "source": "Sens!B800"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 96.81773562449256,
+  "value": 93.45556813551393,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!B800）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價（相對基準）",
-  "value": -0.0167371867919665,
+  "value": -0.0163312616687648,
   "source": "Sens!C800"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 93.43255345100113,
+  "value": 90.26743156372895,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C800）"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 95.02297066047295,
+  "value": 91.76608755185711,
   "source": "本頁計算：In!E94 × Val!B24 ＋（1 − 權重）× Val!B34"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": 0.08827771269446916,
+  "value": 0.04923494856039379,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": 0.03757778607018403,
+  "value": 0.0134772854394134,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案） 上檔",
-  "value": 0.359831284983696,
+  "value": 0.30682398178242565,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "營運單項：SanDisk 份額 ×1.1 上檔",
-  "value": 0.2090385377320494,
+  "value": 0.16431232388052108,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": 0.10883277107973433,
+  "value": 0.06855212901973551,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": 0.07006300533556797,
+  "value": 0.03209961806344119,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 2.820370676029399,
+  "value": 2.920468848021367,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 131.70566075665,
+  "value": 126.265402440292,
   "source": "Val!B15"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 84.4078899999567,
+  "value": 81.716267944876,
   "source": "Val!C15"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 53.1955470210997,
+  "value": 52.2688952516585,
   "source": "Val!D15"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.277291434002435,
+  "value": 0.26846147194915,
   "source": "Val!B22"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.20100829442689,
+  "value": 0.194703716499671,
   "source": "Val!C22"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.0981883466260301,
+  "value": 0.0917988028948141,
   "source": "Val!D22"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": 0.5656768354090513,
+  "value": 0.5040090551696097,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": 0.051266299070105825,
+  "value": 0.020213766557858115,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.2887044993108905,
+  "value": -0.3000779774813821,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": 0.13759530029558942,
+  "value": 0.10129400433353553,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -577,7 +577,7 @@
   "page": "SanDisk",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 28",
-  "value": 2.94336573089852,
+  "value": 2.90198450994245,
   "source": "Val!C28"
  },
  {
@@ -591,7 +591,7 @@
   "page": "SanDisk",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 29",
-  "value": 1.24428347689898,
+  "value": 1.24534064212999,
   "source": "Val!C29"
  },
  {
@@ -605,7 +605,7 @@
   "page": "SanDisk",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 30",
-  "value": 1.05711368909513,
+  "value": 1.07406960556845,
   "source": "Val!C30"
  },
  {
@@ -619,14 +619,14 @@
   "page": "SanDisk",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 31",
-  "value": 1.34879283774859,
+  "value": 1.29845160343436,
   "source": "Val!C31"
  },
  {
   "page": "SanDisk",
   "fig": "表3",
   "label": "同業資料日",
-  "value": "2026-12-23",
+  "value": "2026-12-24",
   "source": "Val!D28"
  },
  {
@@ -647,420 +647,420 @@
   "page": "SanDisk",
   "fig": "圖3",
   "label": "NAND 價格 低案",
-  "value": -0.207217187139682,
+  "value": -0.204670226684488,
   "source": "Sens!B788"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "NAND 價格 高案",
-  "value": 0.249525988744993,
+  "value": 0.245501766382694,
   "source": "Sens!C788"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "SanDisk 份額 ×0.9／×1.1 低案",
-  "value": -0.104658902512684,
+  "value": -0.103708039980204,
   "source": "Sens!B789"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "SanDisk 份額 ×0.9／×1.1 高案",
-  "value": 0.110965081457552,
+  "value": 0.109677413507832,
   "source": "Sens!C789"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "每位元成本年降 −4／+4 個百分點 低案",
-  "value": -0.00645527913151922,
+  "value": -0.00600161598348603,
   "source": "Sens!B790"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "每位元成本年降 −4／+4 個百分點 高案",
-  "value": 0.0109104386713605,
+  "value": 0.0105959416931198,
   "source": "Sens!C790"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "FQ1 FY27 毛利率±0.5 個百分點 低案",
-  "value": -0.00646964012516227,
+  "value": -0.00637591822628547,
   "source": "Sens!B791"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "FQ1 FY27 毛利率±0.5 個百分點 高案",
-  "value": 0.00595675249594607,
+  "value": 0.00587489364869276,
   "source": "Sens!C791"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "營業費用變動率 0.5%／2% 低案",
-  "value": -0.000997466113690337,
+  "value": -0.00113182158726344,
   "source": "Sens!B792"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "營業費用變動率 0.5%／2% 高案",
-  "value": 0.00199703410536411,
+  "value": 0.00226592393715697,
   "source": "Sens!C792"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "有效稅率 12%／20% 低案",
-  "value": 0.0353683800147453,
+  "value": 0.0350337202707685,
   "source": "Sens!B793"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "有效稅率 12%／20% 高案",
-  "value": -0.0571377894764133,
+  "value": -0.0566767856726059,
   "source": "Sens!C793"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "折舊攤銷 1.2／2.5 億美元／年 低案",
-  "value": -0.000509673296303914,
+  "value": -0.000519028352467199,
   "source": "Sens!B794"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "折舊攤銷 1.2／2.5 億美元／年 高案",
-  "value": 0.00114639360857716,
+  "value": 0.00116739641697983,
   "source": "Sens!C794"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.0221436057269115,
+  "value": 0.0218116213475683,
   "source": "Sens!B795"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0222325884161911,
+  "value": -0.0219142864954135,
   "source": "Sens!C795"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "買回 30%／80% 自由現金流 低案",
-  "value": 0.0283715485760196,
+  "value": 0.0301974567346586,
   "source": "Sens!B796"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "買回 30%／80% 自由現金流 高案",
-  "value": -0.0586963249540471,
+  "value": -0.0633815682878123,
   "source": "Sens!C796"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "已簽保底長約：完全不計／全額履約 低案",
-  "value": -0.0162435364215809,
+  "value": -0.0166704615934924,
   "source": "Sens!B797"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "已簽保底長約：完全不計／全額履約 高案",
-  "value": 0.0110430808995945,
+  "value": 0.0113281197588451,
   "source": "Sens!C797"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "長約底價固定在簽約時、不隨成本下降 高案",
-  "value": 0.0241225625040535,
+  "value": 0.0247355460301071,
   "source": "Sens!C798"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "情境權重 低案",
-  "value": -0.320882132402643,
+  "value": -0.312503300831062,
   "source": "Sens!B799"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "情境權重 高案",
-  "value": 0.31773833045785,
+  "value": 0.308577580279032,
   "source": "Sens!C799"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0188876958018123,
+  "value": 0.0184107291563684,
   "source": "Sens!B800"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0167371867919665,
+  "value": -0.0163312616687648,
   "source": "Sens!C800"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0220298206005747,
+  "value": 0.0212642410547075,
   "source": "Sens!B801"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0178706444441178,
+  "value": -0.0172483045039069,
   "source": "Sens!C801"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0282223797597327,
+  "value": 0.0272417258133728,
   "source": "Sens!B802"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0217400649290478,
+  "value": -0.0209826902968047,
   "source": "Sens!C802"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.000990588402564385,
+  "value": -0.000955633401701017,
   "source": "Sens!B803"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.000990588402564496,
+  "value": 0.000955633401701128,
   "source": "Sens!C803"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.00698573999875096,
+  "value": 0.00673922957035478,
   "source": "Sens!C804"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00833812222348862,
+  "value": 0.00831840341312629,
   "source": "Sens!B805"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00833812222348851,
+  "value": -0.00831840341312617,
   "source": "Sens!C805"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00688305509451537,
+  "value": 0.00597421446126867,
   "source": "Sens!B806"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00747990132641541,
+  "value": -0.0064922529399396,
   "source": "Sens!C806"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.0114013559995733,
+  "value": -0.0118060005393914,
   "source": "Sens!B807"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": -0.00844331275450638,
+  "value": -0.00757205132534977,
   "source": "Sens!C808"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": -0.0181268391425624,
+  "value": -0.0198464817987882,
   "source": "Sens!B809"
  },
  {
   "page": "SanDisk",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": 0.0181268391425626,
+  "value": 0.0198464817987885,
   "source": "Sens!C809"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "市場層營收 −20%（價格；FQ2 FY27 起） FY2028 每股盈餘相對基準",
-  "value": -0.300750221125488,
+  "value": -0.299903955646176,
   "source": "Sens!H5"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "市場層營收 +20%（價格） FY2028 每股盈餘相對基準",
-  "value": 0.35420690638202,
+  "value": 0.352087984052723,
   "source": "Sens!H6"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "份額 ×0.9（營收與位元） FY2028 每股盈餘相對基準",
-  "value": -0.138138066166333,
+  "value": -0.137647486128411,
   "source": "Sens!H7"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "份額 ×1.1 FY2028 每股盈餘相對基準",
-  "value": 0.149280498421719,
+  "value": 0.148542831162429,
   "source": "Sens!H8"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "每位元成本年降 10%（C 的值） FY2028 每股盈餘相對基準",
-  "value": -0.0141295851749822,
+  "value": -0.0140531173548909,
   "source": "Sens!H9"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "每位元成本年降 18% FY2028 每股盈餘相對基準",
-  "value": 0.0139519258762082,
+  "value": 0.0138753569372507,
   "source": "Sens!H10"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "校準毛利率 84.5%／85.5% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0086540232513207,
+  "value": -0.00861397834087729,
   "source": "Sens!H11"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "校準毛利率 84.5%／85.5% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.00771026505129457,
+  "value": 0.00767393969120733,
   "source": "Sens!H12"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "營業費用變動率 2% FY2028 每股盈餘相對基準",
-  "value": -0.000975984361649251,
+  "value": -0.000701546311403844,
   "source": "Sens!H13"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "稅率 20%／12% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0816776000748676,
+  "value": -0.0812940332681662,
   "source": "Sens!H14"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "稅率 20%／12% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0509756069825154,
+  "value": 0.0507016964718405,
   "source": "Sens!H15"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "買回 ÷ FCF 80%／30% 前者 FY2028 每股盈餘相對基準",
-  "value": 0.270203559773287,
+  "value": 0.263428318584921,
   "source": "Sens!H16"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "買回 ÷ FCF 80%／30% 後者 FY2028 每股盈餘相對基準",
-  "value": -0.123562380893067,
+  "value": -0.121393115405036,
   "source": "Sens!H17"
  },
  {
   "page": "SanDisk",
   "fig": "圖4",
   "label": "Wattonomics 錨定（情境 B 為底） FY2028 每股盈餘相對基準",
-  "value": -0.101020272322898,
+  "value": -0.000991737650369195,
   "source": "Sens!H20"
  },
  {
   "page": "SanDisk",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.160505629656666,
+  "value": 0.150101354813448,
   "source": "RevDCF!B87"
  },
  {
   "page": "SanDisk",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.355676271071883,
+  "value": 0.372691416340875,
   "source": "RevDCF!B32"
  },
  {
   "page": "SanDisk",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.379163661475503,
+  "value": 0.382482113945749,
   "source": "RevDCF!B31"
  },
  {
   "page": "SanDisk",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 0.936165660826775,
+  "value": 0.973850182510405,
   "source": "RevDCF!B39"
  },
  {
   "page": "SanDisk",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 0.943976726944233,
+  "value": 0.977145118574272,
   "source": "RevDCF!B12"
  },
  {
   "page": "SanDisk",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -1.60582658281783e-12,
+  "value": 2.95301560981898e-11,
   "source": "RevDCF!B90"
  },
  {
@@ -1081,21 +1081,21 @@
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 32.713149371189,
+  "value": 32.5422384027833,
   "source": "PL!E14"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 42.0868863006546,
+  "value": 41.0813922176518,
   "source": "PL!F14"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 52.938386932053,
+  "value": 50.0077400156975,
   "source": "PL!G14"
  },
  {
@@ -1116,21 +1116,21 @@
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 31.5071369034339,
+  "value": 31.3479230003135,
   "source": "PL!E28"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 31.3665299387085,
+  "value": 30.7171236316835,
   "source": "PL!F28"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 26.1970612327973,
+  "value": 24.8970380393033,
   "source": "PL!G28"
  },
  {
@@ -1151,21 +1151,21 @@
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 30.3504056151915,
+  "value": 30.2022797260425,
   "source": "PL!E42"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 21.9224270664243,
+  "value": 21.4552695878461,
   "source": "PL!F42"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 8.77813781776668,
+  "value": 8.51768409304714,
   "source": "PL!G42"
  },
  {
@@ -1179,21 +1179,21 @@
   "page": "SanDisk",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2027 增",
-  "value": 2.4172599678344793,
+  "value": 2.399991648624024,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2028 增",
-  "value": -0.004462702058785739,
+  "value": -0.020122525139024128,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2029 增",
-  "value": -0.16480843485117913,
+  "value": -0.1894736519658049,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1214,21 +1214,21 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 A） FY2027",
-  "value": 49.6989975031526,
+  "value": 49.4943133530982,
   "source": "PL!E5"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 A） FY2028",
-  "value": 53.0901767530969,
+  "value": 52.115362983388,
   "source": "PL!F5"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 A） FY2029",
-  "value": 53.6806118427345,
+  "value": 51.5985283269089,
   "source": "PL!G5"
  },
  {
@@ -1249,21 +1249,21 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 C） FY2027",
-  "value": 47.1497745056014,
+  "value": 46.9655174862444,
   "source": "PL!E33"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 C） FY2028",
-  "value": 33.821440205261,
+  "value": 33.1849894850502,
   "source": "PL!F33"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 17.3986002308856,
+  "value": 16.7671429705026,
   "source": "PL!G33"
  },
  {
@@ -1284,35 +1284,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 48.4044733873471,
+  "value": 48.2101715415353,
   "source": "PL!F226"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 43.0955647095886,
+  "value": 42.3866944982978,
   "source": "PL!G226"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 33.3532193282801,
+  "value": 32.0589672876618,
   "source": "PL!H226"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 32.5802108324899,
+  "value": 30.5129457552161,
   "source": "PL!I226"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收 FY2031",
-  "value": 32.3414303236066,
+  "value": 30.3280980204038,
   "source": "PL!J226"
  },
  {
@@ -1326,35 +1326,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 6.94577334618827,
+  "value": 6.91835259069758,
   "source": "PL!F228"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 7.15157100115892,
+  "value": 7.0313250376665,
   "source": "PL!G228"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 6.46885327676284,
+  "value": 6.21716301682494,
   "source": "PL!H228"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 6.31892836271658,
+  "value": 5.91734462877487,
   "source": "PL!I228"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業成本 FY2031",
-  "value": 6.27261690887719,
+  "value": 5.88149729500686,
   "source": "PL!J228"
  },
  {
@@ -1368,35 +1368,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 41.4587000411588,
+  "value": 41.2918189508377,
   "source": "PL!F229"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 35.9439937084297,
+  "value": 35.3553694606313,
   "source": "PL!G229"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 26.8843660515173,
+  "value": 25.8418042708369,
   "source": "PL!H229"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 26.2612824697733,
+  "value": 24.5956011264412,
   "source": "PL!I229"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利 FY2031",
-  "value": 26.0688134147294,
+  "value": 24.446600725397,
   "source": "PL!J229"
  },
  {
@@ -1410,35 +1410,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.856505548761865,
+  "value": 0.856495997224629,
   "source": "PL!F230"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.834053201313134,
+  "value": 0.834114806051959,
   "source": "PL!G230"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.806050108294107,
+  "value": 0.806071014046118,
   "source": "PL!H230"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.806050108294107,
+  "value": 0.806071014046118,
   "source": "PL!I230"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.806050108294107,
+  "value": 0.806071014046118,
   "source": "PL!J230"
  },
  {
@@ -1452,35 +1452,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 2.50650591056083,
+  "value": 2.50456289210271,
   "source": "PL!F231"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 2.65566294145198,
+  "value": 2.64857423933907,
   "source": "PL!G231"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 2.78071021707451,
+  "value": 2.76776769666832,
   "source": "PL!H231"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 7.82375922549548,
+  "value": 7.36239163538873,
   "source": "PL!I231"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業費用 FY2031",
-  "value": 14.1280985956245,
+  "value": 13.2663321347792,
   "source": "PL!J231"
  },
  {
@@ -1494,35 +1494,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 38.952194130598,
+  "value": 38.787256058735,
   "source": "PL!F232"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 33.2883307669778,
+  "value": 32.7067952212922,
   "source": "PL!G232"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 24.1036558344428,
+  "value": 23.0740365741686,
   "source": "PL!H232"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 18.4375232442778,
+  "value": 17.2332094910525,
   "source": "PL!I232"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 11.9407148191049,
+  "value": 11.1802685906178,
   "source": "PL!J232"
  },
  {
@@ -1536,56 +1536,56 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.804723022578737,
+  "value": 0.804545074586967,
   "source": "PL!F233"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.772430550366386,
+  "value": 0.771628823818892,
   "source": "PL!G233"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.722678539579697,
+  "value": 0.719737362938974,
   "source": "PL!H233"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.565911722888282,
+  "value": 0.564783539069037,
   "source": "PL!I233"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.369208000376815,
+  "value": 0.368643908467192,
   "source": "PL!J233"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "業外 FY2027",
-  "value": 0.190479999999994,
+  "value": 0.190480000000001,
   "source": "PL!F234"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "業外 FY2028",
-  "value": 0.801020092155341,
+  "value": 0.798449307148651,
   "source": "PL!G234"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "業外 FY2029",
-  "value": 1.33202437910911,
+  "value": 1.32037443073419,
   "source": "PL!H234"
  },
  {
@@ -1606,70 +1606,70 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 39.142674130598,
+  "value": 38.977736058735,
   "source": "PL!F235"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 34.0893508591331,
+  "value": 33.5052445284409,
   "source": "PL!G235"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 25.4356802135519,
+  "value": 24.3944110049028,
   "source": "PL!H235"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 18.4375232442778,
+  "value": 17.2332094910525,
   "source": "PL!I235"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅前利益 FY2031",
-  "value": 11.9407148191049,
+  "value": 11.1802685906178,
   "source": "PL!J235"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 5.87140111958969,
+  "value": 5.84666040881024,
   "source": "PL!F236"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 5.11340262886996,
+  "value": 5.02578667926614,
   "source": "PL!G236"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 3.81535203203279,
+  "value": 3.65916165073541,
   "source": "PL!H236"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 2.76562848664167,
+  "value": 2.58498142365787,
   "source": "PL!I236"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "所得稅 FY2031",
-  "value": 1.79110722286573,
+  "value": 1.67704028859267,
   "source": "PL!J236"
  },
  {
@@ -1690,35 +1690,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 33.2712730110083,
+  "value": 33.1310756499247,
   "source": "PL!F237"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 28.9759482302631,
+  "value": 28.4794578491748,
   "source": "PL!G237"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 21.6203281815191,
+  "value": 20.7352493541673,
   "source": "PL!H237"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 15.6718947576362,
+  "value": 14.6482280673946,
   "source": "PL!I237"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 10.1496075962391,
+  "value": 9.50322830202511,
   "source": "PL!J237"
  },
  {
@@ -1739,35 +1739,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "股數（百萬股） FY2027",
-  "value": 1055.99163494231,
+  "value": 1056.88264098369,
   "source": "PL!F239"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "股數（百萬股） FY2028",
-  "value": 923.785585682679,
+  "value": 927.15249613409,
   "source": "PL!G239"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "股數（百萬股） FY2029",
-  "value": 825.295936417923,
+  "value": 832.840007772571,
   "source": "PL!H239"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "股數（百萬股） FY2030",
-  "value": 825.295936417923,
+  "value": 832.840007772571,
   "source": "PL!I239"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "股數（百萬股） FY2031",
-  "value": 825.295936417923,
+  "value": 832.840007772571,
   "source": "PL!J239"
  },
  {
@@ -1788,35 +1788,35 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2027",
-  "value": 31.5071369034339,
+  "value": 31.3479230003135,
   "source": "PL!F240"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2028",
-  "value": 31.3665299387085,
+  "value": 30.7171236316835,
   "source": "PL!G240"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2029",
-  "value": 26.1970612327973,
+  "value": 24.8970380393033,
   "source": "PL!H240"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2030",
-  "value": 18.9894243580766,
+  "value": 17.588285782009,
   "source": "PL!I240"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2031",
-  "value": 12.2981431852095,
+  "value": 11.4106289483396,
   "source": "PL!J240"
  },
  {
@@ -1830,21 +1830,21 @@
   "page": "SanDisk",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 48.4044733873471,
+  "value": 48.2101715415353,
   "source": "PL!E19"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 43.0955647095886,
+  "value": 42.3866944982978,
   "source": "PL!F19"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 33.3532193282801,
+  "value": 32.0589672876618,
   "source": "PL!G19"
  },
  {
@@ -1858,21 +1858,21 @@
   "page": "SanDisk",
   "fig": "圖6",
   "label": "資料中心（情境 B） FY2027",
-  "value": 18.3936998871919,
+  "value": 18.3198651857834,
   "source": "PL!E20"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "資料中心（情境 B） FY2028",
-  "value": 18.1001371780272,
+  "value": 17.8024116892851,
   "source": "PL!F20"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "資料中心（情境 B） FY2029",
-  "value": 15.0089486977261,
+  "value": 14.4265352794478,
   "source": "PL!G20"
  },
  {
@@ -1886,21 +1886,21 @@
   "page": "SanDisk",
   "fig": "圖6",
   "label": "邊緣（情境 B） FY2027",
-  "value": 27.1065050969144,
+  "value": 26.9976960632597,
   "source": "PL!E22"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "邊緣（情境 B） FY2028",
-  "value": 22.4096936489861,
+  "value": 22.0410811391149,
   "source": "PL!F22"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "邊緣（情境 B） FY2029",
-  "value": 16.3430774708573,
+  "value": 15.7088939709543,
   "source": "PL!G22"
  },
  {
@@ -1914,70 +1914,70 @@
   "page": "SanDisk",
   "fig": "圖6",
   "label": "消費（情境 B） FY2027",
-  "value": 2.90426840324082,
+  "value": 2.89261029249212,
   "source": "PL!E23"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "消費（情境 B） FY2028",
-  "value": 2.58573388257532,
+  "value": 2.54320166989787,
   "source": "PL!F23"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "消費（情境 B） FY2029",
-  "value": 2.00119315969681,
+  "value": 1.92353803725971,
   "source": "PL!G23"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "資料中心 營收變動 FY2026→FY2028（基準）",
-  "value": 12.947137178027202,
+  "value": 12.649411689285103,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "邊緣 營收變動 FY2026→FY2028（基準）",
-  "value": 10.2496936489861,
+  "value": 9.881081139114901,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "消費 營收變動 FY2026→FY2028（基準）",
-  "value": -0.34926611742467983,
+  "value": -0.39179833010213017,
   "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "營收變動 FY2026→FY2028（基準）",
-  "value": 22.8475647095886,
+  "value": 22.1386944982978,
   "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "資料中心 占營收（2028，基準）",
-  "value": 0.4199999999999997,
+  "value": 0.4200000000000006,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "邊緣 占營收（2028，基準）",
-  "value": 0.5200000000000006,
+  "value": 0.520000000000001,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
   "page": "SanDisk",
   "fig": "圖6",
   "label": "消費 占營收（2028，基準）",
-  "value": 0.060000000000000095,
+  "value": 0.060000000000000046,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
  },
  {
@@ -1998,21 +1998,21 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 A） FY2027",
-  "value": 49.6989975031526,
+  "value": 49.4943133530982,
   "source": "PL!E5"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 A） FY2028",
-  "value": 53.0901767530969,
+  "value": 52.115362983388,
   "source": "PL!F5"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 A） FY2029",
-  "value": 53.6806118427345,
+  "value": 51.5985283269089,
   "source": "PL!G5"
  },
  {
@@ -2033,21 +2033,21 @@
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 C） FY2027",
-  "value": 47.1497745056014,
+  "value": 46.9655174862444,
   "source": "PL!E33"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 C） FY2028",
-  "value": 33.821440205261,
+  "value": 33.1849894850502,
   "source": "PL!F33"
  },
  {
   "page": "SanDisk",
   "fig": "表5",
   "label": "營收（情境 C） FY2029",
-  "value": 17.3986002308856,
+  "value": 16.7671429705026,
   "source": "PL!G33"
  },
  {
@@ -2061,21 +2061,21 @@
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 A） FY2027",
-  "value": 18.885619051198,
+  "value": 18.8078390741773,
   "source": "PL!E6"
  },
  {
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 A） FY2028",
-  "value": 22.2978742363007,
+  "value": 21.8884524530229,
   "source": "PL!F6"
  },
  {
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 A） FY2029",
-  "value": 24.1562753292305,
+  "value": 23.219337747109,
   "source": "PL!G6"
  },
  {
@@ -2089,21 +2089,21 @@
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 B） FY2027",
-  "value": 18.3936998871919,
+  "value": 18.3198651857834,
   "source": "PL!E20"
  },
  {
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 B） FY2028",
-  "value": 18.1001371780272,
+  "value": 17.8024116892851,
   "source": "PL!F20"
  },
  {
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 B） FY2029",
-  "value": 15.0089486977261,
+  "value": 14.4265352794478,
   "source": "PL!G20"
  },
  {
@@ -2117,21 +2117,21 @@
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2027",
-  "value": 17.9169143121285,
+  "value": 17.8468966447729,
   "source": "PL!E34"
  },
  {
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2028",
-  "value": 14.2050048862096,
+  "value": 13.9376955837211,
   "source": "PL!F34"
  },
  {
   "page": "SanDisk",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2029",
-  "value": 7.82937010389853,
+  "value": 7.54521433672615,
   "source": "PL!G34"
  },
  {
@@ -2145,21 +2145,21 @@
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2027",
-  "value": 0.860638132843196,
+  "value": 0.860614036712228,
   "source": "PL!E10"
  },
  {
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2028",
-  "value": 0.858318852891989,
+  "value": 0.858345089000055,
   "source": "PL!F10"
  },
  {
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 A） FY2029",
-  "value": 0.850723966278978,
+  "value": 0.850722621929385,
   "source": "PL!G10"
  },
  {
@@ -2173,21 +2173,21 @@
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.856505548761865,
+  "value": 0.856495997224629,
   "source": "PL!E24"
  },
  {
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.834053201313134,
+  "value": 0.834114806051959,
   "source": "PL!F24"
  },
  {
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.806050108294107,
+  "value": 0.806071014046118,
   "source": "PL!G24"
  },
  {
@@ -2201,21 +2201,21 @@
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2027",
-  "value": 0.852308126880089,
+  "value": 0.852314157115893,
   "source": "PL!E38"
  },
  {
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2028",
-  "value": 0.788502100584966,
+  "value": 0.789623743851931,
   "source": "PL!F38"
  },
  {
   "page": "SanDisk",
   "fig": "圖 9",
   "label": "毛利率（情境 C） FY2029",
-  "value": 0.634854704410463,
+  "value": 0.64417803007468,
   "source": "PL!G38"
  },
  {
@@ -2250,14 +2250,14 @@
   "page": "SanDisk",
   "fig": "表6",
   "label": "FY2027 每股盈餘 模型基準 共識",
-  "value": 31.5071369034339,
+  "value": 31.3479230003135,
   "source": "Recon!E12"
  },
  {
   "page": "SanDisk",
   "fig": "表6",
   "label": "FY2027 每股盈餘差距（基準）共識",
-  "value": 0.159416261395913,
+  "value": 0.153557424114572,
   "source": "Recon!F12"
  },
  {
@@ -2271,14 +2271,14 @@
   "page": "SanDisk",
   "fig": "表6",
   "label": "FY2028 每股盈餘 模型基準 共識",
-  "value": 31.3665299387085,
+  "value": 30.7171236316835,
   "source": "Recon!E13"
  },
  {
   "page": "SanDisk",
   "fig": "表6",
   "label": "FY2028 每股盈餘差距（基準）共識",
-  "value": -0.0622861004870395,
+  "value": -0.0817003398599863,
   "source": "Recon!F13"
  },
  {
@@ -2313,21 +2313,21 @@
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2027",
-  "value": 31.5071369034339,
+  "value": 31.3479230003135,
   "source": "PL!E28"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2028",
-  "value": 31.3665299387085,
+  "value": 30.7171236316835,
   "source": "PL!F28"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2029",
-  "value": 26.1970612327973,
+  "value": 24.8970380393033,
   "source": "PL!G28"
  },
  {
@@ -2348,21 +2348,21 @@
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "營收（情境 B） FY2027",
-  "value": 48.4044733873471,
+  "value": 48.2101715415353,
   "source": "PL!E19"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "營收（情境 B） FY2028",
-  "value": 43.0955647095886,
+  "value": 42.3866944982978,
   "source": "PL!F19"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "營收（情境 B） FY2029",
-  "value": 33.3532193282801,
+  "value": 32.0589672876618,
   "source": "PL!G19"
  },
  {
@@ -2383,70 +2383,70 @@
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "淨利（情境 B） FY2027",
-  "value": 33.2712730110083,
+  "value": 33.1310756499247,
   "source": "PL!E27"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "淨利（情境 B） FY2028",
-  "value": 28.9759482302631,
+  "value": 28.4794578491748,
   "source": "PL!F27"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "淨利（情境 B） FY2029",
-  "value": 21.6203281815191,
+  "value": 20.7352493541673,
   "source": "PL!G27"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "情境 A 現金流價值",
-  "value": 136.707076015095,
+  "value": 131.540630461125,
   "source": "Val!B21"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "情境 B 現金流價值",
-  "value": 91.7913190058389,
+  "value": 89.2278950029365,
   "source": "Val!C21"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "情境 C 現金流價值",
-  "value": 62.1067680652606,
+  "value": 61.2151793895563,
   "source": "Val!D21"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "三情境權重全給保守的加權目標價（整本重算）",
-  "value": 64.5317972077066,
+  "value": 63.0888822875495,
   "source": "Sens!E799"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "完全不計長約的目標價",
-  "value": 93.4794615756628,
+  "value": 90.2363045137388,
   "source": "Sens!E797"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "長約全額履約的目標價",
-  "value": 96.0723170127964,
+  "value": 92.8056247814452,
   "source": "Sens!F797"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "長約對目標價的貢獻",
-  "value": 0.01651174556200119,
+  "value": 0.016953077216115275,
   "source": "本頁計算：加權目標價 ÷ 不計長約 − 1"
  },
  {
@@ -2460,77 +2460,77 @@
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "基準淨利 FY2028 ÷ FY2027 − 1",
-  "value": -0.12910010324293952,
+  "value": -0.14040044609177893,
   "source": "本頁計算：PL 摘要 淨利"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "基準營收 FY2029 ÷ FY2027 − 1",
-  "value": -0.3109475840925354,
+  "value": -0.3350165273724133,
   "source": "本頁計算：PL 摘要 營收"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "底價不隨成本下降的目標價",
-  "value": 97.3151682095511,
+  "value": 94.0359718344989,
   "source": "Sens!F798"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "不做歷史倍數調整的加權目標價",
-  "value": 95.02297066047295,
+  "value": 91.76608755185711,
   "source": "本頁計算：權重 × 現金流折現 ＋（1 − 權重）× 未調整同業比較"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "模型：兩法各半：對現價",
-  "value": 0.08827771269446916,
+  "value": 0.04923494856039379,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "只看現金流折現：對現價",
-  "value": 0.13759530029558942,
+  "value": 0.10129400433353553,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "只看同業比較：對現價",
-  "value": 0.038960125093347564,
+  "value": -0.0028241072127475064,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "價格落在保守情境（三情境權重全給保守）：對現價",
-  "value": -0.26093116040120345,
+  "value": -0.278654436212039,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "已簽保底長約完全不計：對現價",
-  "value": 0.07060023403152171,
+  "value": 0.031743717647867875,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "已簽保底長約全額履約：對現價",
-  "value": 0.10029565151697972,
+  "value": 0.06112080771285178,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
   "page": "SanDisk",
   "fig": "表2b",
   "label": "長約底價固定在簽約時、不隨成本下降：對現價",
-  "value": 0.11452975984070979,
+  "value": 0.07518834792690665,
   "source": "本頁計算：目標價 ÷ In!E76 − 1"
  },
  {
@@ -2551,35 +2551,35 @@
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2027",
-  "value": 31.5071369034339,
+  "value": 31.3479230003135,
   "source": "PL!E28"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2028",
-  "value": 31.3665299387085,
+  "value": 30.7171236316835,
   "source": "PL!F28"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "EPS（情境 B） FY2029",
-  "value": 26.1970612327973,
+  "value": 24.8970380393033,
   "source": "PL!G28"
  },
  {
   "page": "SanDisk",
   "fig": "重點觀察",
   "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
-  "value": 2.771276941716774,
+  "value": 2.7899774731207976,
   "source": "本頁計算：In!E76 ÷ PL 摘要 EPS"
  },
  {
   "page": "SanDisk",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": 0.13759530029558942,
+  "value": 0.10129400433353553,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]
