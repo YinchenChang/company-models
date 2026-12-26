@@ -68,7 +68,7 @@ close(name("OUT_BreakevenS2"), B["BR_Menlo"] / V, "打平實現率 S2")
 close(name("OUT_BreakevenS3"), B["BR_Menlo"] * B["BR_IndirectK"] / V, "打平實現率 S3")
 gt = B["BR_GoogleTok"] / B["BR_GoogleTokPrev"]
 close(name("OUT_GapTokVsUsers"), gt / (B["BR_GeminiMAU"] / B["BR_GeminiMAUPrev"]), "token 成長 ÷ 人頭成長")
-close(name("OUT_GapTokVsHours"), gt / (float(I["E3_RPS_HRS"]["值"]) / 5.73), "token 成長 ÷ 工時占比成長", 1e-9)
+close(name("OUT_GapTokVsHours"), gt / (float(I["E3_RPS_HRS"]["值"]) / next(float(r["值"]) for r in rd("timeseries.csv") if r["id"] == "E3_RPS_HRS" and r["期間"] == "2025Q4")), "token 成長 ÷ 工時占比成長", 1e-9)
 tiers = ["Luna", "Terra", "Sol", "Astra"]
 pr = {t: tk[f"IF_PriceRef_{t}"]["values"] / tk["IF_PriceRef_Sol"]["values"] for t in tiers}
 paid = sum(tk[f"IF_MixPaid_{t}"]["values"] * pr[t] for t in tiers)
@@ -88,9 +88,24 @@ close(name("OUT_TokSpread"), hi / lo, "token 橋試算區間寬度")
 close(name("OUT_BreakevenK"), V / B["BR_Menlo"], "間接投入倍數打平門檻")
 T = rd("timeseries.csv")
 tv = lambda i, p: next(float(r["值"]) for r in T if r["id"] == i and r["期間"] == p)
-close(name("OUT_CMvsAllQ3"), tv("R1_RPS_TS_CM", "2026Q3") / tv("R1_RPS_TS", "2026Q3"), "電腦與數學 ÷ 全體（2026Q3）")
-close(name("OUT_MGvsAllQ3"), tv("R1_RPS_TS_MG", "2026Q3") / tv("R1_RPS_TS", "2026Q3"), "管理 ÷ 全體（2026Q3）")
-ok(tv("R1_RPS_TS", "2026Q3") == float(I["R1_RPS_TS"]["值"]) and tv("E3_RPS_HRS", "2026Q3") == float(I["E3_RPS_HRS"]["值"]), "TS 最新一季與 In 最新值一致")
+close(name("OUT_CMvsAllLast"), tv("R1_RPS_TS_CM", "2026Q4") / tv("R1_RPS_TS", "2026Q4"), "電腦與數學 ÷ 全體（2026Q4）")
+close(name("OUT_MGvsAllLast"), tv("R1_RPS_TS_MG", "2026Q4") / tv("R1_RPS_TS", "2026Q4"), "管理 ÷ 全體（2026Q4）")
+ok(tv("R1_RPS_TS", "2026Q4") == float(I["R1_RPS_TS"]["值"]) and tv("E3_RPS_HRS", "2026Q4") == float(I["E3_RPS_HRS"]["值"]), "TS 最新一季與 In 最新值一致")
+# (4a) Vendors：由兩家個股模型的來源表獨立重算
+VS = {}
+for r in rd("vendor_refs.csv"):
+    src = {x["id"]: x for x in csv.DictReader(open(HERE.parent.parent / r["檔案"], encoding="utf-8-sig"))}
+    VS[r["name"]] = float(src[r["來源id"]]["value"])
+    close(name(r["name"]), VS[r["name"]], f"Vendors {r['name']}")
+_eq = 4 * (VS["VR_ANT_26Q3"] * VS["VR_ANT_ENT"] + VS["VR_OAI_26Q3"] * VS["VR_OAI_ENT"])
+_er = VS["VR_ANT_RR"] * VS["VR_ANT_ENT"] + VS["VR_OAI_RR"] * VS["VR_OAI_ENT"]
+close(name("OUT_VendorQ"), VS["VR_ANT_26Q3"] + VS["VR_OAI_26Q3"], "兩家合計單季營收")
+close(name("OUT_VendorEntQ"), _eq, "兩家企業端年化營收（季）")
+close(name("OUT_VendorEntRR"), _er, "兩家企業端年化營收（年化值）")
+close(name("OUT_MenloVsVendorQ"), B["BR_MenloLabs"] / _eq, "Menlo ÷ 兩家（季）")
+close(name("OUT_MenloVsVendorRR"), B["BR_MenloLabs"] / _er, "Menlo ÷ 兩家（年化值）")
+close(name("OUT_AntYoY"), VS["VR_ANT_26Q3"] / VS["VR_ANT_25Q3"], "Anthropic 一年倍數")
+close(name("OUT_OaiYoY"), VS["VR_OAI_26Q3"] / ((VS["VR_OAI_FY25"] - B["BR_OaiH1_2025"]) / 2), "OpenAI 一年倍數")
 ws = wv["In"]
 got = {}
 for row in ws.iter_rows(min_row=1, values_only=True):
