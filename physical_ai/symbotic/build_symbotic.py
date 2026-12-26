@@ -158,7 +158,7 @@ inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "US$B
 inp("cons_eps26", "共識 FY2026 EPS（non-GAAP，A 類；只作對照，不進模型）", "US$", None, 0.57, None, "Interested-party", SAF + "：16 位平均 0.57（0.50–0.68）", "", DV)
 inp("sb_a", "軟銀持有 A 類比例（只作對照，不進模型）", "%", None, 0.368, None, "Derived", PROF, "比例以委託書當時 A 類股數為分母", DV)
 inp("wmt_a", "Walmart 持有 A 類比例（只作對照，不進模型）", "%", None, 0.122, None, "Derived", PROF, "同上", DV)
-inp("pe_kdx", "前瞻 P/E：Kardex KARN（自動倉儲設備與整合；頁面值，未隨收盤換價）", "x", None, "=240.5/12.67", None, "Interested-party", "finanzen.net Kardex 預估頁（2 位分析師，2026-12-22 讀取）https://www.finanzen.net/schaetzungen/kardex ：240.50 歐元 ÷ 2027 年每股盈餘共識 12.67 歐元＝19.0 倍（頁面自列 18.75 倍；2028 年 14.90 歐元）", "自動倉儲設備與整合商，也是 AutoStore 的整合夥伴；只有 2 位分析師，收盤檔沒有這一檔，不隨收盤換價", DV)
+inp("pe_kdx", "前瞻 P/E：Kardex KARN.SW（自動倉儲設備與整合；換算至 2026-11-20）", "x", None, "=240.5/12.67*216.5/221.5", None, "Derived", "finanzen.net Kardex 預估頁（2 位分析師，2026-12-22 讀取）https://www.finanzen.net/schaetzungen/kardex ：240.50 歐元 ÷ 2027 年每股盈餘共識 12.67 歐元＝19.0 倍（頁面自列 18.75 倍；2028 年 14.90 歐元）；× KARN.SW 2026-11-20 收盤 216.5 ÷ 2026-12-22 收盤 221.5 瑞郎（分母 EPS 不變；瑞郎兌歐元的變動略去）", "自動倉儲設備與整合商，也是 AutoStore 的整合夥伴；只有 2 位分析師", DV)
 
 # ---------------- Hist（年度＋9M＋季度） ----------------
 # (鍵, 項目, FY2023, FY2024, FY2025, 9M FY2026, FY2026)

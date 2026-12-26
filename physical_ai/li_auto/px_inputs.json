@@ -147,6 +147,87 @@
      "text": "7.8426"
     }
    ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E79",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "0175.HK",
+     "anchor_close": 13.27,
+     "text": "13.27"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B79",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0175.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H79",
+   "kind": "note",
+   "symbol": "0175.HK",
+   "anchor": 13.27,
+   "anchor_close": 13.27
+  },
+  {
+   "sheet": "In",
+   "cell": "E80",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9863.HK",
+     "anchor_close": 30.48,
+     "text": "30.48"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B80",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9863.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H80",
+   "kind": "note",
+   "symbol": "9863.HK",
+   "anchor": 30.48,
+   "anchor_close": 30.48
+  },
+  {
+   "sheet": "In",
+   "cell": "E81",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9866.HK",
+     "anchor_close": 21.0,
+     "text": "21"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B81",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9866.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H81",
+   "kind": "note",
+   "symbol": "9866.HK",
+   "anchor": 21.0,
+   "anchor_close": 21.0
   }
  ]
 }

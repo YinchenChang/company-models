@@ -1,0 +1,11 @@
+folder,key,reason
+baidu,pe_tcehy,只作對照，不進模型
+bizlink,pe_sinbon,只列不計，不進中位數
+byd,evs_tsla,只作對照，不進模型
+byd,evs_xm,只作對照，不進模型
+novanta,pe_itgr,2026 年 11 月由 KKR 以每股 127 美元收購下市，倍數停在收購價
+ocado,evs_sym,建置時讀極智嘉模型現行成品，該模型每週換價
+ocado,evs_auto,建置時讀極智嘉模型現行成品，該模型每週換價
+ocado,evs_kgx,建置時讀極智嘉模型現行成品，該模型每週換價
+ocado,evs_dfk,建置時讀極智嘉模型現行成品，該模型每週換價
+ocado,evs_geek,建置時讀極智嘉模型現行成品，該模型每週換價

@@ -141,6 +141,60 @@
    "symbol": "KGX.DE",
    "anchor": 29.200001,
    "anchor_close": 29.200001
+  },
+  {
+   "sheet": "In",
+   "cell": "E75",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "KARN.SW",
+     "anchor_close": 216.5,
+     "text": "216.5"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B75",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KARN.SW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H75",
+   "kind": "note",
+   "symbol": "KARN.SW",
+   "anchor": 216.5,
+   "anchor_close": 216.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E73",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "JUN3.DE",
+     "anchor_close": 20.16,
+     "text": "20.16"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B73",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "JUN3.DE"
+  },
+  {
+   "sheet": "In",
+   "cell": "H73",
+   "kind": "note",
+   "symbol": "JUN3.DE",
+   "anchor": 20.16,
+   "anchor_close": 20.16
   }
  ]
 }

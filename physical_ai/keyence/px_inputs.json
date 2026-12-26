@@ -153,6 +153,87 @@
    "symbol": "6954.T",
    "anchor": 5047.0,
    "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E85",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "CGNX",
+     "anchor_close": 44.360001,
+     "text": "44.36"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B85",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CGNX"
+  },
+  {
+   "sheet": "In",
+   "cell": "H85",
+   "kind": "note",
+   "symbol": "CGNX",
+   "anchor": 44.360001,
+   "anchor_close": 44.360001
+  },
+  {
+   "sheet": "In",
+   "cell": "E86",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6645.T",
+     "anchor_close": 4363.0,
+     "text": "4363"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B86",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6645.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H86",
+   "kind": "note",
+   "symbol": "6645.T",
+   "anchor": 4363.0,
+   "anchor_close": 4363.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E87",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HEXA-B.ST",
+     "anchor_close": 99.519997,
+     "text": "99.52"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B87",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "HEXA-B.ST"
+  },
+  {
+   "sheet": "In",
+   "cell": "H87",
+   "kind": "note",
+   "symbol": "HEXA-B.ST",
+   "anchor": 99.519997,
+   "anchor_close": 99.519997
   }
  ]
 }

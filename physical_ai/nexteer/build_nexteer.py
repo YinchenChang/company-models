@@ -159,20 +159,20 @@ PEERS = [("pe_mobis", "現代摩比斯 012330.KS（轉向、線控底盤）", 7.
 for k, lab, pe, p0, p1, d, cur in PEERS:
     inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, f"={pe}*{p1}/{p0}", None, "Derived",
         f"{SA}：{d} 頁面 forward P/E {pe}、報價 {p0:,g} {cur}；2026-11-20 收盤 {p1:,g}（{CSV}）", "會計口徑：韓國 K-IFRS、日本 IFRS、中國企業會計準則；P/E 為股權口徑，不受租賃處理影響", DV)
-inp("pe_jtekt", "前瞻 P/E：捷太格特 6473.T（轉向；報價日未取得 2026-11-20）", "x", None, 11.28, None, "Interested-party",
-    SA + "：2026-11-13 頁面值 11.28（報價 2,088.5 日圓）", "報價日未更新：6473.T 不在收盤 csv，未換算到 2026-11-20", DV)
+inp("pe_jtekt", "前瞻 P/E：捷太格特 6473.T（轉向；換算至 2026-11-20）", "x", None, "=11.28*1858.5/2088.5", None, "Derived",
+    SA + "：2026-11-13 頁面值 11.28（報價 2,088.5 日圓）× 2026-11-20 收盤 1858.5 ÷ 2,088.5（分母 EPS 不變）", "", DV)
 inp("pe_med", "同業前瞻 P/E 中位數（9 家）", "x", None, "=MEDIAN(pe_mobis,pe_denso,pe_nsk,pe_tuopu,pe_jtekt,pe_mando,pe_sha,pe_bwa,pe_aptv)", None, "Derived",
     "v0.2 由 5 家補到 9 家：原名單缺業務最接近的 HL 萬都與舍弗勒，中位數剛好落在電裝（12.6 倍）；不做迴歸；伯特利 603596.SS 資料商頁面日期不明，不列", "")
 inp("pe_self", "耐世特現行前瞻 P/E（換算至 2026-11-20；只作對照，不進模型）", "x", None, "=9.22*px/px_prev", None, "Derived",
     SA + "：2026-11-13 forward P/E 9.22 × 2026-11-20 收盤 ÷ 11-13 收盤", "", DV)
-inp("pe_mando", "前瞻 P/E：HL 萬都 204320.KS（煞車、轉向、線控底盤；資料商 2027 年 EPS）", "x", None, "=39700/4500", None, "Interested-party",
-    "stockanalysis.com 預估頁（2026-12-11 收盤 39,700 韓元、2027 年 EPS 共識 4,500 韓元）https://stockanalysis.com/quote/krx/204320/forecast/", "停在 2026-12-11，未換算到最新收盤；K-IFRS", DV)
-inp("pe_bwa", "前瞻 P/E：BorgWarner BWA（傳動與底盤電動化；資料商 NTM）", "x", None, 9.01, None, "Interested-party",
-    "stockanalysis.com 統計頁（2026-12-18 收盤 49.22 美元、Forward PE 9.01）https://stockanalysis.com/stocks/bwa/statistics/", "停在 2026-12-18，未換算到最新收盤；US GAAP 調整後盈餘", DV)
-inp("pe_aptv", "前瞻 P/E：Aptiv APTV（汽車電子、ADAS；資料商 NTM）", "x", None, 7.25, None, "Interested-party",
-    "stockanalysis.com 統計頁（2026-10-27 盤中 43.63 美元、Forward PE 7.25）https://stockanalysis.com/stocks/aptv/statistics/", "停在 2026-10-27（第三季財報前），未換算到最新收盤；US GAAP 調整後盈餘", DV)
-inp("pe_sha", "前瞻 P/E：舍弗勒 SHA0.DE（底盤、線控轉向；資料商 NTM）", "x", None, "=9.66*5.45/5.07", None, "Derived",
-    "physical_ai/schaeffler 模型所引資料商頁面：價格 5.07 歐元時前瞻 P/E 9.66；× 2026-12-23 收盤 5.45 ÷ 5.07（EPS 不變）", "不在本檔換價清單，下次換價需手動更新；IFRS", DV)
+inp("pe_mando", "前瞻 P/E：HL 萬都 204320.KS（煞車、轉向、線控底盤；資料商 2027 年 EPS；2026-11-20 收盤）", "x", None, "=31700/4500", None, "Interested-party",
+    "2026-11-20 收盤 31700 韓元 ÷ stockanalysis.com 預估頁（2026-12-11；2027 年 EPS 共識 4,500 韓元）https://stockanalysis.com/quote/krx/204320/forecast/", "K-IFRS", DV)
+inp("pe_bwa", "前瞻 P/E：BorgWarner BWA（傳動與底盤電動化；資料商 NTM；換算至 2026-11-20）", "x", None, "=9.01*46.95/49.22", None, "Derived",
+    "stockanalysis.com 統計頁（2026-12-18 收盤 49.22 美元、Forward PE 9.01）https://stockanalysis.com/stocks/bwa/statistics/ ；× 2026-11-20 收盤 46.95 ÷ 49.22（分母 EPS 不變）", "US GAAP 調整後盈餘", DV)
+inp("pe_aptv", "前瞻 P/E：Aptiv APTV（汽車電子、ADAS；資料商 NTM；換算至 2026-11-20）", "x", None, "=7.25*35.33/43.63", None, "Derived",
+    "stockanalysis.com 統計頁（2026-10-27 盤中 43.63 美元、Forward PE 7.25）https://stockanalysis.com/stocks/aptv/statistics/ ；× 2026-11-20 收盤 35.33 ÷ 43.63（分母 EPS 不變）", "分母是第三季財報前的預估；US GAAP 調整後盈餘", DV)
+inp("pe_sha", "前瞻 P/E：舍弗勒 SHA0.DE（底盤、線控轉向；資料商 NTM；換算至 2026-11-20）", "x", None, "=9.66*4.83/5.07", None, "Derived",
+    "physical_ai/schaeffler 模型所引資料商頁面：價格 5.07 歐元時前瞻 P/E 9.66；× 2026-11-20 收盤 4.83 ÷ 5.07（EPS 不變）", "IFRS", DV)
 inp("cons_tp", "賣方平均目標價（只作對照，不進模型）", "HK$", None, 7.19, None, "Interested-party", SA + " forecast 頁（2026-11-18）：15 位分析師平均 7.19（5.00–11.40）", "", DV)
 inp("cons_rev26", "共識 FY2026 營收（只作對照，不進模型）", "US$M", None, 4800.0, None, "Interested-party", SA + " forecast 頁（2026-11-18）：4.8B（4.7–5.2B）", "取整到億美元", DV)
 inp("cons_eps26", "共識 FY2026 EPS（美元；只作對照，不進模型）", "US$", None, 0.06, None, "Interested-party", SA + " forecast 頁（2026-11-18）：0.06（0.06–0.07）", "取整到美分", DV)
@@ -851,7 +851,7 @@ def write_readme(path, VR, PR, bid, sens, revs):
 - FY2023 地區分部 EBITDA、折舊攤銷、資本支出未取得（本版只取 2024 年度公告的比較期損益）；FY2025 工程研發、銷管費為年報管理層討論取整值。
 - 1H 分部 EBITDA 取自中期簡報（百萬美元取整）；1H 其他與未分配 EBITDA 由合計減分部推得。
 - 合資權益帳面值未取得，DCF 未計合資價值（年應佔利益約 5 百萬美元，估計影響低於 1%）；國家風險溢酬未查 Damodaran 當期值（Assumed 0.8%）。
-- 同業前瞻 P/E 頁面日期 2026-09-18 到 11-13 不一，已用頁面報價與最新收盤等比例換算（Derived）；捷太格特不在收盤檔，停在 2026-11-13 頁面值；HL 萬都停在 2026-12-11、BorgWarner 2026-12-18、Aptiv 2026-10-27；伯特利頁面日期不明，不列；同業 9 家，不做迴歸。
+- 同業前瞻 P/E 頁面日期 2026-09-18 到 11-13 不一，已用頁面報價與最新收盤等比例換算（Derived）；捷太格特、HL 萬都、BorgWarner、Aptiv 自 12 月 26 日起也按最新收盤換算（分母停在頁面日）；伯特利頁面日期不明，不列；同業 9 家，不做迴歸。
 - β 兩來源差距大（耐世特 5 年 β 1.85 vs 同業 0.67）；Sens 已列 ±0.3。
 - 共識 FY2027 起逐年值未取得（資料商付費牆）。
 - 未做：未參與製作的代理獨立核對（Project 規則第 10 條，待主代理安排）。

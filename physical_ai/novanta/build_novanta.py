@@ -147,18 +147,18 @@ PEERS = [("pe_fanuc", "Fanuc 6954（機器人、FA）", "5047/238.63", "Derived"
          ("pe_rrx", "Regal Rexnord RRX（工業動力傳動、馬達）", "152.35/12.39", "Interested-party", f"2026-11-20 收盤 152.35（{YCL}）÷ 未來 12 個月 EPS 預期 12.39（{RRXS}；非曆年 2027 共識，資料商代理）")]
 for k, lab, f, tag, src in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, "=" + f, None, tag, src, "股權口徑 P/E；Novanta 的分母用調整後 EPS（排除攤銷與股票報酬），日本同業用 IFRS／日本基準 EPS，口徑不同", DV)
-for k, lab, v, src in (("pe_cgnx", "Cognex CGNX（機器視覺）", 31.30, KYB.split("；")[0] + "；Cognex 2026-10-30 頁面值 31.30，見 physical_ai/keyence In 頁"),
-                       ("pe_omron", "Omron 6645（感測、控制）", 26.57, "physical_ai/keyence In 頁：2026-09-18 頁面值 26.57"),
-                       ("pe_hexa", "Hexagon HEXA-B（量測）", 27.28, "physical_ai/keyence In 頁：2026-11-13 頁面值 27.28")):
-    inp(k, f"前瞻 P/E：{lab}（頁面值，未隨收盤換價）", "x", None, v, None, "Interested-party", src + "；收盤檔沒有這一檔，不能換價", "v0.2 起進中位數：這三家在本模型的 β 已當同業，前版只因沒有收盤價就排除；頁面日期不同是限制", DV)
+for k, lab, v, src in (("pe_cgnx", "Cognex CGNX（機器視覺）", "=31.3*44.36/56.15", KYB.split("；")[0] + "；Cognex 2026-10-30 頁面值 31.30 × 2026-11-20 收盤 44.36 ÷ 頁面日收盤 56.15（分母 EPS 不變）"),
+                       ("pe_omron", "Omron 6645（感測、控制）", "=19.36*4363/5011", "physical_ai/keyence In 頁：2026-12-17 頁面值 19.36 × 2026-11-20 收盤 4363 ÷ 頁面價 5,011（分母 EPS 不變；原用 2026-09-18 的 26.57 倍，已過期）"),
+                       ("pe_hexa", "Hexagon HEXA-B（量測）", "=27.28*99.52/107.85", "physical_ai/keyence In 頁：2026-11-13 頁面值 27.28 × 2026-11-20 收盤 99.52 ÷ 頁面日收盤 107.85（分母 EPS 不變）")):
+    inp(k, f"前瞻 P/E：{lab}（換算至 2026-11-20）", "x", None, v, None, "Derived", src, "v0.2 起進中位數：這三家在本模型的 β 已當同業；分母（共識 EPS）停在頁面日，是限制", DV)
 inp("pe_med", "同業前瞻 P/E 中位數（11 家：自動化與傳動 6、視覺與量測 3、醫療器材 2；進 Comparable）", "x", "=MEDIAN(pe_itgr,pe_mmsi)", "=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_smc,pe_kyn,pe_rrx,pe_cgnx,pe_omron,pe_hexa,pe_itgr,pe_mmsi)", "=MEDIAN(pe_kyn,pe_cgnx,pe_hexa)", "Derived",
     "11 家中位數。v0.1 只有 6 家自動化與傳動股，沒有醫療同業，也沒有視覺與量測同業；其中 4 家停在 2026-11-20 收盤、公司自己的股價卻每週換", "低＝醫療器材兩家（Integer、Merit Medical；Novanta 醫療部門占營收約一半）中位數；高＝感測與量測三家（Keyence、Cognex、Hexagon）中位數")
 inp("pe_self", "Novanta 現行前瞻 P/E（換算至 2026-11-20）", "x", None, "=29.67*101.99/118.88", None, "Derived", KYB + "：2026-11-13 頁面值 29.67 × 11-20 收盤 101.99 ÷ 11-13 收盤 118.88（分母 EPS 不變）", "只作對照，不進模型", DV)
 inp("cons_eps", "隱含共識前瞻 EPS（現價 ÷ 現行前瞻 P/E）", "US$", None, "=px/pe_self", None, "Derived", "同上", "只作對照，不進模型（口徑：資料商前瞻，非曆年 FY2027）", DV)
-inp("pe_itgr", "前瞻 P/E：Integer Holdings ITGR（醫療器材代工；頁面值，未隨收盤換價）", "x", None, 18.89, None, "Interested-party",
-    "stockanalysis.com Integer 統計頁（2026-10-26，價 126.54 美元）https://stockanalysis.com/stocks/itgr/statistics/：前瞻 18.89", "v0.2 新增：Novanta 醫療部門占 FY2026 營收約 51%，前版沒有任何醫療同業", DV)
-inp("pe_mmsi", "前瞻 P/E：Merit Medical MMSI（醫療器材；頁面值，未隨收盤換價）", "x", None, 20.45, None, "Interested-party",
-    "stockanalysis.com Merit Medical 統計頁（2026-10-18，2026-10-16 收盤 89.20 美元）https://stockanalysis.com/stocks/mmsi/statistics/：前瞻 20.45", "v0.2 新增：介入治療耗材與代工，對應 Novanta 醫療部門", DV)
+inp("pe_itgr", "前瞻 P/E：Integer Holdings ITGR（醫療器材代工；2026 年 11 月由 KKR 以每股 127 美元收購下市，倍數停在收購價）", "x", None, 18.89, None, "Interested-party",
+    "stockanalysis.com Integer 統計頁（2026-10-26，價 126.54 美元）https://stockanalysis.com/stocks/itgr/statistics/：前瞻 18.89；KKR 收購完成、已下市 https://www.stocktitan.net/news/ITGR/integer-announces-completion-of-acquisition-by-s6p3grn10c6u.html", "v0.2 新增：Novanta 醫療部門占 FY2026 營收約 51%，前版沒有任何醫療同業", DV)
+inp("pe_mmsi", "前瞻 P/E：Merit Medical MMSI（醫療器材；換算至 2026-11-20）", "x", None, "=20.45*84.34/89.2", None, "Derived",
+    "stockanalysis.com Merit Medical 統計頁（2026-10-18，2026-10-16 收盤 89.20 美元）https://stockanalysis.com/stocks/mmsi/statistics/：前瞻 20.45；× 2026-11-20 收盤 84.34 ÷ 89.20（分母 EPS 不變）", "v0.2 新增：介入治療耗材與代工，對應 Novanta 醫療部門", DV)
 inp("tv_am", "終值是否把併購無形資產攤銷加回（1＝加回；0＝前版）", "x", 0.0, 1.0, None, "Derived",
     "併購無形資產攤銷不是現金支出，攤完也不必再花錢買回；AMD、Marvell 模型同樣不把這項攤銷算進營業利益", "只影響終值；預估期間的自由現金流原本就把折舊攤銷加回，不變。加回金額＝折舊攤銷 ×（1 − dep_sh）×（1 − 稅率）")
 inp("sbc_cmp", "同業比較的每股盈餘是否扣掉股票報酬（1＝扣；0＝用公司的調整後 EPS）", "x", 0.0, 1.0, None, "Derived", "日本五家同業的本益比分母是 IFRS 或日本基準盈餘，股票報酬已列為費用；公司的調整後 EPS 卻把它加回，直接相乘會高估。本模型的現金流折現也把股票報酬當成本", "攤銷仍不扣（非現金、不必重置）。美歐同業的調整後 EPS 定義未逐家查核")
@@ -728,7 +728,7 @@ NASDAQ 上市。本 README 的數字由 `build_novanta.py` 從重算後的成品
 
 ## 未完成與限制（先看）
 - 未取得：FY2026 前三季分部營收與 GAAP 損益（只有 Q3 與全年指引）、期末股數、營業租賃負債、Riverpoint 或有對價金額、Riverpoint 單獨營收與利潤、FY2023 毛利以下細項、賣方共識目標價與逐年 EPS。FY2026 分部拆分與 GAAP 營業利益是由指引反推（Assumed／Derived，見 In 頁）。
-- 同業前瞻 P/E 共 11 家：自動化與傳動 6 家（Fanuc、安川、Nabtesco、SMC、Keyence、Regal Rexnord）隨收盤換價；視覺與量測 3 家（Cognex 2026-10-30、Omron 2026-09-18、Hexagon 2026-11-13）與醫療器材 2 家（Integer 2026-10-26、Merit Medical 2026-10-18）是資料商頁面值，沒有收盤檔可換價，日期不同步是限制。
+- 同業前瞻 P/E 共 11 家：自動化與傳動 6 家（Fanuc、安川、Nabtesco、SMC、Keyence、Regal Rexnord）隨收盤換價；視覺與量測 3 家（Cognex 2026-10-30、Omron 2026-09-18、Hexagon 2026-11-13）與醫療器材 2 家（Integer 2026-10-26、Merit Medical 2026-10-18）的分母取自資料商頁面；自 12 月 26 日起股價隨每週收盤換算，Integer 除外（11 月由 KKR 以每股 127 美元收購下市，倍數停在收購價）。
 - Comparable 的每股盈餘＝公司調整後 EPS 再扣稅後股票報酬（攤銷仍加回）；多數同業的盈餘已把股票報酬列為費用，DCF 也把它當成本，三者口徑一致。現價對 GAAP EPS 的本益比見 Val 頁。
 - v0.2 起終值把併購無形資產攤銷加回（非現金、不必重置；`tv_am`＝0 即前版算法），預估期間不變。DCF 仍低於同業法，主因是折現率 10% 以上、股票報酬當成本、淨債務每股約 16 美元。毛利率輸入（gm_aet、gm_med、gmadj、gap26）只影響營業費用拆分，不影響目標價（營業利益由 EBITDA 率推得），所以敏感度為零。
 - 人形六維力份額、營收爬坡、FY2028 起 EBITDA 率改善為 Assumed；無公司中期目標可引。

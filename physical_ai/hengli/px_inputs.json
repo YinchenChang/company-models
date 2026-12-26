@@ -168,6 +168,21 @@
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "601100.SS"
+  },
+  {
+   "sheet": "Comp",
+   "cell": "C12",
+   "kind": "value",
+   "symbol": "603638.SS",
+   "anchor": 16.05,
+   "anchor_close": 16.049999
+  },
+  {
+   "sheet": "Comp",
+   "cell": "D12",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "603638.SS"
   }
  ]
 }

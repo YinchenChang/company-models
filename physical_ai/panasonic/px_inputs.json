@@ -218,6 +218,60 @@
    "symbol": "ABBN.SW",
    "anchor": 65.339996,
    "anchor_close": 65.339996
+  },
+  {
+   "sheet": "In",
+   "cell": "E214",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6702.T",
+     "anchor_close": 3332.0,
+     "text": "3332"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B214",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6702.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H214",
+   "kind": "note",
+   "symbol": "6702.T",
+   "anchor": 3332.0,
+   "anchor_close": 3332.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E215",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6701.T",
+     "anchor_close": 4225.0,
+     "text": "4225"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B215",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6701.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H215",
+   "kind": "note",
+   "symbol": "6701.T",
+   "anchor": 4225.0,
+   "anchor_close": 4225.0
   }
  ]
 }
