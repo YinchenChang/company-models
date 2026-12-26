@@ -125,7 +125,7 @@ nv_max = reg(P, "圖1", "NVIDIA 份額（殘差全歸 NVIDIA）", nv_known + _s[
 mem_ok = reg(P, "圖1", "記憶體份額（只算核對得到的）", (_s["HBM"] + _s["LPDDR 記憶體"] + nand_ok) / it, "（HBM＋LPDDR＋核對得到的 NAND）÷ 每 GW IT 設備")
 mem_all = reg(P, "圖1", "記憶體份額（NAND 用假設值）", mem_ok + nand_gap / it, "上列＋對不上規格的 NAND ÷ 每 GW IT 設備")
 cards.append(card("c1", "圖 1｜每 GW 的錢分給誰", "每蓋 1 GW 的 AI 機房，IT 設備的錢最後進了誰的口袋？",
-    f"以 2027 年主力機種 Vera Rubin NVL72 計，每 GW 的 IT 設備約 <b>${fmt(it, 1)}B</b>。NVIDIA 能確認拿走 <b>{pct(nv_known)}</b>；如果分不清歸屬的匣級加價全算它的，是 {pct(nv_max)}。記憶體拿走 <b>{pct(mem_ok)}</b>，若採用每架 100 萬美元 NAND 的假設則是 {pct(mem_all)}。台積電只拿 {pct(_s['台積電（晶片＋封裝）'] / it)}，雖然少了它一顆晶片都做不出來。灰色兩項是目前講不清楚的錢，合計 {pct((_s['匣級加價（分不清是誰）'] + nand_gap) / it)}，不能拿來推薦任何一家公司。",
+    f"以 2027 年主力機種 Vera Rubin NVL72 計，每 GW 的 IT 設備約 <b>${fmt(it, 1)}B</b>。NVIDIA 能確認拿走 <b>{pct(nv_known)}</b>（GPU 毛利加上網通、CPU 等產品，不含付給記憶體廠與台積電的錢，所以比圖 3 的營收占比低）；如果分不清歸屬的匣級加價全算它的，是 {pct(nv_max)}。記憶體拿走 <b>{pct(mem_ok)}</b>，若採用每架 100 萬美元 NAND 的假設則是 {pct(mem_all)}。台積電只拿 {pct(_s['台積電（晶片＋封裝）'] / it)}，雖然少了它一顆晶片都做不出來。灰色兩項是目前講不清楚的錢，合計 {pct((_s['匣級加價（分不清是誰）'] + nand_gap) / it)}，不能拿來推薦任何一家公司。",
     hbar_chart([(k, v) for k, v, _ in SPLIT], "十億美元／GW IT", colors=[c for _, _, c in SPLIT]),
     "每架金額 × 每 GW 機架數。假設 2027 年 HBM 漲價由 NVIDIA 吸收、機架售價不變；若全額轉嫁，每 GW 約多 14 億美元。機架售價 840 萬美元來自券商 2026 年 5 月的物料成本估計，不是成交價。NAND 每架 100 萬美元是媒體轉述券商的說法；用公開規格（每匣 4 顆資料碟加 1 顆開機碟、單碟最大 7.68 TB）乘企業級 SSD 價格只得到約 30–37 萬美元，差額原因未知。GPU 毛利是「模組售價 − HBM − 台積電 − 其他製造」，未扣研發。",
     "晶片內容橋接表 v0.2.4 r1（markets/chip_bridge）Bridge 頁 D 欄。"))
@@ -140,7 +140,7 @@ hbm_px = reg(P, "圖2", "HBM 單價 2027÷2026", N["SIF_HBM_Price_Base"][2] / N[
 cards.append(card("c2", "圖 2｜哪個環節長得最快", "2026 到 2029 年，哪些環節長得比機房本身快？",
     f"同期每年新增部署量放大 {fmt(gwm, 2)} 倍，這是所有環節的共同底盤。<b>{'、'.join(fast)}</b>快過底盤兩成以上，代表每 GW 用得更多或賣得更貴。HBM 的成長集中在 2027 年一年（{fmt(hbm27, 1)} 倍），其中單價就占 {fmt(hbm_px, 1)} 倍；之後金額大致持平，所以它是<b>漲價故事，不是連續三年的成長故事</b>。底盤本身還沒定案（見圖 4）：底盤若改用需求側讀數，各環節的金額都會變小。",
     hbar_chart(mult, "倍（2029 年 ÷ 2026 年）", colors=[GRAY if "對照" in l else C[0] for l, _ in mult], ref=(gwm, f"部署量 {fmt(gwm, 2)} 倍")),
-    "各環節市場＝基準部署 GW × 每 GW 內容金額，或顆數 × 每顆內容。AI 伺服器組裝含晶片的轉手金額，不能和晶片相加。液冷滲透率以 GW 計 2027 年 75%；TrendForce 以晶片顆數計接近 60%，口徑不同，若以後者計，液冷成長較慢。2028 年以後每 GW 內容多為假設。CPU 只算 AI 機房內的 CPU，其中 2028、2029 年「另外配的 CPU」是假設，取低值時 CPU 會長得比底盤慢。",
+    "各環節市場＝基準部署 GW × 每 GW 內容金額，或顆數 × 每顆內容。AI 伺服器組裝含晶片的轉手金額，不能和晶片相加。HBM 2026 年用生產顆數（760 萬）、部署量用認列出貨顆數（681 萬），兩個倍數的基期略有不同。液冷滲透率以 GW 計 2027 年 75%；TrendForce 以晶片顆數計接近 60%，口徑不同，若以後者計，液冷成長較慢。2028 年以後每 GW 內容多為假設。CPU 只算 AI 機房內的 CPU，其中 2028、2029 年「另外配的 CPU」是假設，取低值時 CPU 會長得比底盤慢。",
     f"{SN}：各 SIF_*Mkt_Base、SIF_HBM_Mkt_Base、SIF_HBM_Price_Base、SIF_DeployGW_Base。"))
 
 # ---------- 圖3 金額與顆數份額
@@ -148,10 +148,12 @@ rows = [[g_] + [f"{pct(grp[g_][i] / tot_base[i])}／{pct(vgrp[g_][i] / vtot[i])}
 def _nvshare(sfx):
     alt = sum(base[k][1] * (N[f"SIF_pa_{k}{sfx}"] + PRICE_Y[k][1] - N[f"SIF_pa_{k}"]) for k in ("amd", "tpu", "trn", "oth"))
     return vgrp["NVIDIA"][1] / (vgrp["NVIDIA"][1] + alt)
+_np = sum(base[k][1] * PRICE[k] for k in ("amd", "tpu", "trn", "oth"))
+nv_np = reg(P, "圖3", "NVIDIA 金額占比 2027（HBM 漲價不轉嫁給自研晶片客戶）", vgrp["NVIDIA"][1] / (vgrp["NVIDIA"][1] + _np), "同上，其他四類用未加 HBM 成本變動的單價")
 nv_lo = reg(P, "圖3", "NVIDIA 金額占比 2027（其他廠商每顆金額取高值）", _nvshare("_hi"), "NVIDIA 金額 ÷（NVIDIA＋其他四類顆數 × 高值單價）")
 nv_hi = reg(P, "圖3", "NVIDIA 金額占比 2027（其他廠商每顆金額取低值）", _nvshare("_lo"), "同上，取低值")
 cards.append(card("c3", "圖 3｜晶片金額與份額", "自研晶片搶走 NVIDIA 多少生意？",
-    f"顆數上已經搶走一大半：自研晶片（TPU、Trainium 與其他）2027 年占 <b>{pct(asic_u[1])}</b> 的顆數。金額上還沒有：NVIDIA 仍占 <b>{pct(nvvs[1])}</b>（2026 年 {pct(nvvs[0])}）。這個占比最弱的一環是自研晶片的單價，它沒有公開售價、全是假設；單價取高值或低值，2027 年 NVIDIA 占比會落在 <b>{pct(nv_lo)}–{pct(nv_hi)}</b>。另外 NVIDIA 的金額包含系統與網通、自研晶片只算晶片，所以 NVIDIA 的占比偏高估。能放心說的是「顆數掉得快、金額掉得慢」，不能說「占比就是 {pct(nvvs[1])}」。",
+    f"顆數上已經搶走一大半：自研晶片（TPU、Trainium 與其他）2027 年占 <b>{pct(asic_u[1])}</b> 的顆數。金額上還沒有：NVIDIA 仍占 <b>{pct(nvvs[1])}</b>（2026 年 {pct(nvvs[0])}）。這個占比最弱的一環是自研晶片的單價，它沒有公開售價、全是假設；單價取高值或低值，2027 年 NVIDIA 占比會落在 <b>{pct(nv_lo)}–{pct(nv_hi)}</b>。若 HBM 漲價不轉嫁給自研晶片的客戶，占比是 {pct(nv_np)}。另外 NVIDIA 的金額包含系統與網通、自研晶片只算晶片，所以 NVIDIA 的占比偏高估。能放心說的是「顆數掉得快、金額掉得慢」，不能說「占比就是 {pct(nvvs[1])}」。",
     bar_chart([str(y) for y in Y4], [{"name": g_, "y": arr} for g_, arr in vgrp.items()], "十億美元／年", stacked=True, split=1)
     + '<p class="how" style="margin:10px 0 4px"><b>顆數占比／金額占比</b></p>' + table(["廠商", "2026", "2027", "2028", "2029"], rows),
     "金額＝出貨顆數 × 每顆金額，合計與模型一致（本頁重算後核對）。NVIDIA 2026 年顆數由公司營收推算，每顆金額為模型推導值。AMD 與自研晶片的每顆金額在 2026 年基準上，加上 HBM 成本變動的全額轉嫁（假設）。2028 年起的平台比例是假設。Rubin Ultra 沿用 NVIDIA 展示過的四晶粒規格；多家報導稱量產版改為兩晶粒，NVIDIA 未證實，若成立，2028 年由晶片推得的部署量約少 15%。",
@@ -171,13 +173,20 @@ nv27 = reg(P, "表1", "NVIDIA 2027 年基準顆數", grp["NVIDIA"][1], "SIF_Unit
 prod26 = reg(P, "表1", "NVIDIA 2026 年生產顆數", sum(N[f"SIF_UnitsPlat_{k}"][1] for k in ("bw", "rb", "hp")), "SIF_UnitsPlat_bw＋rb＋hp（2026）")
 ship26 = reg(P, "表1", "NVIDIA 2026 年認列出貨顆數", grp["NVIDIA"][0], "SIF_UnitsShip_bw＋rb＋hp（2026）")
 r_d = float([r for r in RD if r["key"] == "d27"][0]["value"])
-nvs27 = reg(P, "圖4", "NVIDIA 占 2027 年部署金額", sum(N[f"SIF_UnitsShip_{k}"][2 if len(N[f"SIF_UnitsShip_{k}"]) == 5 else 1] * _s1(N[f"SIF_it_{m}"]) for k, m in (("bw", "GB"), ("rb", "VR"), ("ru", "RU"))) / N["SIF_AIITCapex_Base"][1] / 1.0, "Σ（SIF_UnitsShip_* × SIF_it_*）÷ SIF_AIITCapex_Base（2027）")
+_dp = [r for r in openpyxl.load_workbook(os.path.join(ROOT, "siliconomics/model", open(os.path.join(ROOT, "siliconomics/model/CURRENT")).read().strip()), data_only=True, read_only=True)["Deploy"].iter_rows(values_only=True) if str(r[0]).startswith("實體部署 GW：NVIDIA")][0]
+nvg27 = reg(P, "圖4", "NVIDIA 占 2027 年實體部署 GW（本層）", _dp[3] / N["SIF_DeployGWPhys_Base"][1], "Deploy 頁「實體部署 GW：NVIDIA」2027 ÷ SIF_DeployGWPhys_Base（2027）")
+_br = {str(r[0]): r for r in openpyxl.load_workbook(os.path.join(ROOT, "siliconomics/docs/reports", ST["bridge"]["file"]), data_only=True)["Bridge"].iter_rows(values_only=True) if r[0]}
+on26 = reg(P, "圖4", "機房推得 GW 2026：未計時差與庫存", _br["x0c"][4], "協調橋接 Bridge 頁 x0c")
+tm26 = reg(P, "圖4", "時差與庫存 GW 2026", _br["g2c"][4], "協調橋接 Bridge 頁 g2c")
+tm27 = reg(P, "圖4", "時差與庫存 GW 2027（單年）", _br["g2"][5], "協調橋接 Bridge 頁 g2")
+raw26 = reg(P, "圖4", "未計時差與庫存的差距 2026", sil[0] / on26 - 1, "sil_base ÷ x0c − 1")
+cap26 = reg(P, "圖4", "時差與庫存只計到 15% 時的差距 2026", sil[0] / (on26 + 0.15 * sil[0]) - 1, "sil_base ÷（x0c ＋ 15% × sil_base）− 1")
 assert abs(dif[0]) < 0.15 and dif[1] > 0.25 and r_d < nv27
 t1rows = [["2026 年｜封裝產出（生產）", fmt(prod26, 2), "券商估計", "上游（台積電、HBM、測試）用這個"], ["2026 年｜NVIDIA 認列出貨", fmt(ship26, 2), "公司營收推算", "下游（伺服器、電源、散熱）用這個"]]
 t1rows += [[f"2027 年｜{esc(r['label'])}", fmt(float(r["value"]), 2), esc(r["kind"]), esc(r["method"])] for r in RD]
 t1rows += [["2027 年｜<b>本層採用（中位）</b>", f"<b>{fmt(nv27, 2)}</b>", "自建估計", "2027 年 2 月 NVIDIA 年報後重估"]]
 cards.append(card("c4", "圖 4｜兩條路對不對得上", "從晶片出貨算的部署量，和從機房算的一樣嗎？",
-    f"<b>2026 年對得上</b>：晶片這邊 {fmt(sil[0], 1)} GW、機房那邊 {fmt(conv[0], 1)} GW，差 {pct(dif[0])}，而且兩邊各自用公司實績校準。<b>2027 年對不上</b>：晶片這邊 {fmt(sil[1], 1)} GW，比機房那邊 {fmt(conv[1], 1)} GW 高 <b>{pct(dif[1])}</b>，目前沒有解釋，可能是庫存、時間差或其中一邊高估，現有資料分不出來。一條線索是兩邊假設的 NVIDIA 占比不同：晶片這邊占部署金額約 {pct(nvs27)}，機房那邊約 55%。要注意晶片這邊的 2027 年主要靠 NVIDIA 自己的指引與供給上限推得，<b>不是獨立驗證</b>；唯一從買方預算推的讀數是 {fmt(r_d, 2)} 百萬顆，比本層採用的 {fmt(nv27, 2)} 低 {pct(1 - r_d / nv27)}。硬體個股目前讀較高的那一側，如果機房這邊才對，它們 2027 年起的營收預期要下修。",
+    f"<b>2026 年是有條件的一致</b>：晶片這邊 {fmt(sil[0], 1)} GW；機房那邊上線 {fmt(on26, 1)} GW，加上 {fmt(tm26, 1)} GW「已出貨、還沒上線」的時差與庫存假設，是 {fmt(conv[0], 1)} GW，差 {pct(dif[0])}。不加這個假設，差 {pct(raw26)}；照本模型自訂的 15% 上限只加一部分，差 {pct(cap26)}。所以狀態仍是待定。<b>2027 年對不上</b>：晶片這邊 {fmt(sil[1], 1)} GW，比機房那邊 {fmt(conv[1], 1)} GW 高 <b>{pct(dif[1])}</b>，目前沒有解釋，可能是更多的庫存或時間差（已經計入 {fmt(tm27, 1)} GW），或其中一邊高估，現有資料分不出來。NVIDIA 占比不是原因：同樣以 GW 計，兩邊都約 {pct(nvg27)}（機房那邊的占比有一部分取自本層，所以不算互相驗證）。要注意晶片這邊的 2027 年主要靠 NVIDIA 自己的指引與供給上限推得，<b>不是獨立驗證</b>；相對獨立、從買方預算推的讀數是 {fmt(r_d, 2)} 百萬顆，比本層採用的 {fmt(nv27, 2)} 低 {pct(1 - r_d / nv27)}。硬體個股目前讀較高的那一側，如果機房這邊才對，它們 2027 年起的營收預期要下修。",
     bar_chart([str(y) for y in Y4], [{"name": "本層基準", "y": sil, "color": C[0]}, {"name": "機房推得（不含中國）", "y": conv, "color": C[1]}], "年新增部署 GW", split=1)
     + '<p class="how" style="margin:10px 0 4px"><b>表 1｜NVIDIA 顆數的各種讀數（百萬封裝）</b></p>' + table(["讀數", "百萬顆", "性質", "怎麼來"], t1rows, text_cols=(2, 3)),
     "兩邊都不含中國本土機房。機房推得＝Wattonomics 不含中國的年新增上線 GW，換成部署時點與成本等值。本層 2028、2029 年基準＝前一年基準 × 機房那邊的成長率，所以這兩年的差距是算法延續 2027 年的差距，不是新證據。若直接用晶片顆數的假設推，2028、2029 年會是 " + fmt(sup_[2], 0) + "、" + fmt(sup_[3], 0) + " GW，因為沒有外部預測，不採用。2026 年生產比認列多 " + fmt(prod26 - ship26, 2) + " 百萬顆：NVIDIA 2026 年前三季在製品存貨增加約 90 億美元，換算約 0.4–1.45 百萬顆，足以解釋這個差距，但不能證明。",
@@ -189,13 +198,13 @@ _g, _s5 = N["SIF_HBM_DemandGrossEB"][1:], N["SIF_HBM_SupplyEB"][1:]
 hbr = [reg(P, "圖5", f"HBM 需求÷供給（用未縮放的晶片顆數）{y}", a / b, "SIF_HBM_DemandGrossEB ÷ SIF_HBM_SupplyEB") for y, a, b in zip(Y4, _g, _s5)]
 assert hb[1] > 0.95 and hb[2] < 0.9 and hbr[2] > 1
 cards.append(card("c5", "圖 5｜瓶頸", "HBM 與先進封裝會缺到什麼時候？",
-    f"HBM 在 2026、2027 年都是賣光的（2027 年需求占供給 {pct(hb[1])}），這點有三家記憶體廠的說法支持。<b>2028 年會不會鬆，本模型不能下定論</b>：用本層較低的基準部署量，HBM 降到 {pct(hb[2])}；用未縮放的晶片顆數，則是 {pct(hbr[2])}、仍然缺。先進封裝（CoWoS）在模型裡一直有餘裕（2027 年 {pct(cw[1])}），但摩根大通估 2027–2028 年缺約兩成；ABF 載板本模型 2028 年轉為過剩 {pct(-abf[2])}，券商則估缺三成以上。這些分歧幾乎都來自同一個問題：2028 年到底出貨多少顆。",
+    f"HBM 在 2026、2027 年都是賣光的（2027 年需求占供給 {pct(hb[1])}），這點有三家記憶體廠的說法支持。<b>2028 年會不會鬆，本模型不能下定論</b>：用本層較低的基準部署量，HBM 降到 {pct(hb[2])}；用未縮放的晶片顆數，則是 {pct(hbr[2])}、仍然缺。先進封裝（CoWoS）在模型裡一直有餘裕（2027 年 {pct(cw[1])}），但摩根大通估 2027–2028 年缺約兩成；ABF 載板本模型 2028 年轉為過剩 {pct(-abf[2])}，券商則估缺三成以上。三個分歧原因不同：HBM 主要看 2028 年出貨多少顆；CoWoS 就算用未縮放的顆數也不缺（{pct(cw[2] / coef[2])}），分歧在產能與每顆用量；ABF 看 AI 以外的需求。",
     line_chart([str(y) for y in Y4], [{"name": "HBM：未縮放顆數", "y": [x * 100 for x in hbr], "dash": True, "color": C[1], "label_pts": [2, 3]}, {"name": "HBM：基準", "y": [x * 100 for x in hb], "color": C[1], "label_pts": [1, 2, 3]}, {"name": "CoWoS：基準", "y": [x * 100 for x in cw], "color": C[0], "label_pts": [0, 1, 2]}], "%", ref=(100, "100%＝剛好用完"), ymin=0, split=1)
     + table(["環節", "本模型 2028", "較緊的外部看法", "什麼情況下本模型是錯的"], [
         ["HBM", pct(hb[2]), "高盛：2028 年缺約 2%；摩根大通：2028 年價格再漲約 15%", "2028 年部署量接近晶片出貨推得的水準"],
         ["CoWoS", pct(cw[2]), "摩根大通：2027–2028 年缺約 20%", "擴產落後，或每顆用的封裝面積更大"],
         ["ABF 載板", "過剩 " + pct(-abf[2]), "券商：2027 年缺約 24–25%、2028 年約 37%", "AI 以外的需求（CPU、交換器）比模型高"]], text_cols=(1, 2, 3)),
-    "比值＝需求 ÷ 供給。2026 年 HBM 供給被設成等於需求（三家都稱售罄），所以 100% 是設定，不是算出來的。2027 年供給年增 55%，與 TrendForce 出貨年增五到六成一致。供給是本層由擴產計畫推得。Rubin Ultra 若改成兩晶粒、每封裝 192 GB，2028 年未縮放的 HBM 需求約少兩成，會降到 90% 左右、由缺轉為剛好夠。外部看法多為二手轉述。",
+    "比值＝需求 ÷ 供給。2026 年 HBM 供給被設成等於需求（三家都稱售罄），所以 100% 是設定，不是算出來的。2027 年供給年增 55%，算法本身就用了 TrendForce 的 HBM 晶圓占比，所以和 TrendForce 出貨年增五到六成接近，不算獨立佐證；若用 53%，需求就略高於供給。供給是本層由擴產計畫推得。Rubin Ultra 若改成兩晶粒、每封裝 192 GB，2028 年未縮放的 HBM 需求約少兩成，會降到 90% 左右、由缺轉為剛好夠。外部看法多為二手轉述。",
     f"{SN}：SIF_HBMUtil_Base、SIF_CoWoSUtil_Base、SIF_ABFGap_Base、SIF_HBM_DemandGrossEB、SIF_HBM_SupplyEB。"))
 
 # ---------- 圖6 記憶體價格
@@ -222,9 +231,9 @@ dy = lambda xs, a, b: _ya(xs, b) / _ya(xs, a) - 1
 d28, n28 = reg(P, "圖6", "DRAM 2028 年均價年增", dy(dram, "27", "28"), "四季平均比"), reg(P, "圖6", "NAND 2028 年均價年增", dy(nand, "27", "28"), "四季平均比")
 assert over[2028] > 0.1 and n28 < -0.2
 cards.append(card("c6", "圖 6｜記憶體價格", "記憶體價格什麼時候轉弱？",
-    f"以 2025 年第一季為 100，2026 年底一般 DRAM 約 <b>{fmt(dram[last_act], 0)}</b>、NAND 約 {fmt(nand[last_act], 0)}。基準假設 DRAM 在 2027 年高檔持平、2028 年均價跌 {pct(-d28)}；NAND 從 2027 年初開始跌、2028 年均價跌 {pct(-n28)}。<b>最脆弱的是 NAND</b>：照現在的擴產計畫，2028、2029 年廠商要比計畫<b>少產 {pct(over[2028])}、{pct(over[2029])}</b>，供需才會平衡，基準的緩跌才說得通；若不減產，保守情境是 2028 年跌約 66%。",
+    f"以 2025 年第一季為 100，2026 年底一般 DRAM 約 <b>{fmt(dram[last_act], 0)}</b>、NAND 約 {fmt(nand[last_act], 0)}。基準假設 DRAM 在 2027 年高檔持平、2028 年均價跌 {pct(-d28)}；NAND 從 2027 年初開始跌、2028 年均價跌 {pct(-n28)}。<b>最脆弱的是 NAND</b>：照現在的擴產計畫，2028、2029 年廠商要比計畫<b>少產 {pct(over[2028])}、{pct(over[2029])}</b>，供需才會平衡，基準的緩跌才說得通；保守情境（需求再低約 8%）是 2028 年跌約 66%；基準需求下不減產會跌多少，模型沒有算。",
     line_chart(ql, [{"name": "一般 DRAM", "y": dram, "label_pts": [last_act]}, {"name": "NAND", "y": nand, "label_pts": [last_act]}], "指數（2025Q1＝100）", split=last_act),
-    "每季合約價季增率連乘。2026 年第四季是研調預估，2027 年起是本層假設。DRAM 2028 年跌幅參考高盛（−19%）與 Omdia（−12%），比伯恩斯坦與廣發（約 −50%）樂觀；前者假設的 AI 晶片顆數比本層基準高，所以 DRAM 路徑也偏樂觀。",
+    "每季合約價季增率連乘。2026 年第四季：DRAM 是研調預估，NAND 是用研調預估扣掉公司已實現的漲幅。2027 年起是本層假設。DRAM 2028 年跌幅參考高盛（−19%）與 Omdia（−12%），比伯恩斯坦與廣發（約 −50%）樂觀；前者假設的 AI 晶片顆數比本層基準高，所以 DRAM 路徑也偏樂觀。",
     f"{SN} rows：cq_*、cqB_*、nq_*、nqB_*；markets/nand NAND 市場模型 Ann 頁。"))
 
 # ---------- 表2 各環節金額
@@ -232,14 +241,14 @@ rows = [[lab] + [fmt(v, 1) for v in arr] + [fmt(arr[3] / arr[0], 2) + " 倍"] fo
 cards.append(card("t2", "表 2｜各環節一年多少錢", "圖 2 背後的金額（十億美元）",
     f"2027 年晶片 ${fmt(mk['GPU／ASIC 晶片'][1], 0)}B、HBM ${fmt(mk['HBM'][1], 0)}B；電源、液冷、PCB 各約 ${fmt(min(mk['AI 電源'][1], mk['液冷'][1], mk['AI 高速 PCB'][1]), 0)}–{fmt(max(mk['AI 電源'][1], mk['液冷'][1], mk['AI 高速 PCB'][1]), 0)}B，金額小、對單一公司卻可能很大。AI 電源的口徑分歧最大：瑞銀估 2026、2027 年 $17.7B、$38.2B，約是本模型的兩倍，原因是否為範圍不同尚未釐清。",
     table(["環節", "2026", "2027", "2028", "2029", "2029 ÷ 2026"], rows),
-    "都用本層基準部署量。組裝含晶片與 CPU 的轉手金額，HBM 已含在晶片金額內，所以不能把各列相加。", f"{SN}：同圖 2。"))
+    "都用本層基準部署量。這裡的晶片金額已扣掉 NVIDIA 整櫃內的 CPU，所以比圖 3 的合計低約 2–3%。晶片金額含 NVIDIA 的網通與系統，組裝只算系統廠經手的部分，兩者範圍不同，組裝可能小於晶片。組裝含晶片與 CPU 的轉手金額，HBM 已含在晶片金額內，所以不能把各列相加。", f"{SN}：同圖 2。"))
 
 # ---------- 表3 最容易被推翻的地方
 cards.append(card("t3", "表 3｜最容易被推翻的五個地方", "這一層的哪些說法最不牢靠？錯了會怎樣？",
-    "引用本頁之前先看這張表。前兩項會改變所有硬體個股的營收，後三項影響單一環節。",
+    "引用本頁之前先看這張表。第一項影響多數硬體個股；第二項主要影響 NVIDIA 與 HBM，因為 2028 年的基準部署量由機房那邊的成長率決定；後三項影響單一環節。",
     table(["說法", "靠什麼撐著", "最強的反證", "如果錯了"], [
         [f"2027 年部署 {fmt(sil[1], 0)} GW", "NVIDIA 指引、供給上限的中位數", f"機房那邊只有 {fmt(conv[1], 0)} GW；買方預算只撐得起 {fmt(r_d, 1)} 百萬顆 NVIDIA 晶片", "硬體個股 2027 年起營收下修"],
-        ["2028 年後各平台顆數（Rubin 469 萬顆）", "假設：沿用 2027 年數量，沒有外部顆數預測", "合理範圍 320–700 萬顆；下一代若改兩晶粒，晶片推得的部署量少約 15%", "HBM、CoWoS 鬆緊結論翻轉；NVIDIA 目標價會在 265–354 美元之間（採用值 302；2026-12-26 試算），評等不變"],
+        ["2028 年後各平台顆數（Rubin 469 萬顆）", "假設：沿用 2027 年數量，沒有外部顆數預測", "合理範圍 320–700 萬顆；下一代若改兩晶粒，晶片推得的部署量少約 15%", "HBM 鬆緊結論翻轉；NVIDIA 目標價會在 265–354 美元之間（採用值 302；2026-12-26 試算），評等不變"],
         ["NAND 只會緩跌", "TrendForce 2027 年季價；2028 年為假設", f"模型自己的供需：2028 年要比計畫少產 {pct(over[2028])} 才平衡", "NAND 廠 2028 年獲利大幅低於預期"],
         [f"NVIDIA 金額占比 {pct(nvvs[1])}", "自研晶片單價（假設）", f"單價取高低值會落在 {pct(nv_lo)}–{pct(nv_hi)}", "「金額掉得慢」仍成立，數字不成立"],
         ["HBM 2027 年單價翻倍", "TrendForce 漲 121%、高盛漲逾一倍", "瑞銀估漲 79%", f"HBM 市場金額約少一成，仍是 2026 年的 {fmt(hbm27 * 1.79 / 2, 1)} 倍"]], text_cols=(1, 2, 3)),
@@ -247,9 +256,9 @@ cards.append(card("t3", "表 3｜最容易被推翻的五個地方", "這一層�
 
 lead = [f"<b>錢</b>：每 GW 約 ${fmt(it, 0)}B 的 IT 設備，NVIDIA 能確認拿 {pct(nv_known)}、記憶體約 {pct(mem_ok)}、台積電約 {pct(_s['台積電（晶片＋封裝）'] / it)}；另有 {pct((_s['匣級加價（分不清是誰）'] + nand_gap) / it)} 目前說不清歸誰。",
         f"<b>成長</b>：快過機房本身的是 {'、'.join(fast)}。HBM 主要靠 2027 年漲價，不是連續成長。",
-        f"<b>最大的不確定</b>：2026 年兩邊對得上（差 {pct(dif[0])}），2027 年晶片這邊比機房那邊高 {pct(dif[1])}，還沒有解釋。硬體個股讀的是較高的那一側。",
+        f"<b>最大的不確定</b>：2027 年晶片這邊算出的部署量比機房那邊高 {pct(dif[1])}，還沒有解釋。2026 年差 {pct(dif[0])}，但要先假設約 {fmt(tm26, 0)} GW 已出貨還沒上線；不假設就差 {pct(raw26)}。硬體個股讀的是較高的那一側。",
         f"<b>瓶頸</b>：HBM 到 2027 年都賣光；2028 年是否轉鬆取決於出貨量，本模型不下定論。"]
-tiles = [("每 GW IT 設備", f"${fmt(it, 1)}B", "", "2027 年主力機種"), ("NVIDIA 能確認的份額", pct(nv_known), "", f"加上不明加價 {pct(nv_max)}"), ("HBM 需求÷供給 2027", pct(hb[1]), "", f"2028 年基準 {pct(hb[2])}"), ("2027 年兩邊差距", pct(dif[1]), "", f"2026 年 {pct(dif[0])}")]
+tiles = [("每 GW IT 設備", f"${fmt(it, 1)}B", "", "2027 年主力機種"), ("NVIDIA 能確認的份額", pct(nv_known), "", f"加上不明加價 {pct(nv_max)}"), ("HBM 需求÷供給 2027", pct(hb[1]), "", f"2028 年基準 {pct(hb[2])}"), ("2027 年兩邊差距", pct(dif[1]), "", f"2026 年 {pct(dif[0])}，靠時差假設")]
 navs = [("c1", "圖1 錢分給誰"), ("c2", "圖2 成長"), ("c3", "圖3 份額"), ("c4", "圖4 兩邊對帳"), ("c5", "圖5 瓶頸"), ("c6", "圖6 記憶體價格"), ("t2", "表2 金額"), ("t3", "表3 弱點")]
 foot = f"資料：Siliconomics {VER} 快照（{D['source']['file']}）與 baseline_status.json（產生日 {ST['generated']}）。數字由程式讀出或換算；外部看法為文字引用。只呈現基準值，完整情境在 CSV 與計算程式。"
 out = page("Siliconomics｜晶片與硬體供應鏈的錢、成長、瓶頸", "第 2 層：每蓋 1 GW 的錢分給誰、哪個環節長得快、哪裡會卡住。每張圖下方可展開看算法與來源。", lead, tiles, cards, foot, navs, meta_line(P, [("Siliconomics", D["source"]["file"])]))

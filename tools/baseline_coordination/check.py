@@ -94,6 +94,10 @@ def check_status(st, today):
         # 7. ② 累計 ÷ 當年基準 ≤ 15%（v1.1）；缺欄位＝未量測，列提醒（v1.4.3）
         if "timing_cum" not in y:
             note(f"提醒 [7] {yr} 未量測（狀態檔缺 timing_cum，C2 ② 累計上限未檢查）")
+        elif abs(y["timing_cum"]) > 0.15 * abs(y["sil_base"]) and str(yr) == "2026" and y.get("reconciling") and y.get("recon_doc"):
+            # 專案負責人 2026-12-26 核可：只放行 2026 年（累計第一年，累計＝單年值；C2「單年可以、累計不行」），
+            # 且須標對帳中並登錄對帳單；2027 年起照舊擋下
+            note(f"提醒 [7] {yr} ② 時差與庫存 {y['timing_cum']:.2f} GW ＝當年基準的 {abs(y['timing_cum'] / y['sil_base']):.0%}，超過 15%（累計第一年，經核可只提醒；對帳單 {y['recon_doc']}）")
         elif abs(y["timing_cum"]) > 0.15 * abs(y["sil_base"]):
             errs.append(f"[7] {yr} ② 時差與庫存累計 {y['timing_cum']} 超過當年基準 15%")
         # 12. C0 實績對帳不過時（c0_fail）：甲年標示須含「有條件」；所有年份須登錄對帳單與期限（v1.4.3）

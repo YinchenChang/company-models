@@ -11,7 +11,7 @@
 - **Interface**：新增 `SIF_UnitsShip_*` 等；刪除 0 個。見 `docs/Siliconomics_downstream_contract.md` v0.26 節。
 - **工具**：協調橋接 v0.5.0（差距拆解改同範圍）、供給側證據比例、R4 橋接 r18、recon 快照 v0.26。
 - **下游**：76 個目標重建到整輪全部相同；需求側讀數（`coord_alt.json`）全部重跑。
-- **未過的檢查**：`tools/baseline_coordination/check.py` 第 7 項（2026 年時差與庫存 3.9 GW 超過當年基準 15%）。原因見報告第 6 節，未改檢查門檻。
+- **檢查**：`tools/baseline_coordination/check.py` 第 7 項，2026 年時差與庫存 3.9 GW 超過當年基準 15%；專案負責人核可只放行 2026 年（只提醒），2027 年起照舊擋下。
 
 ## v0.25（2026-12-24；**會改值、正式升版**；`model/20261224_Siliconomics_v0.25.xlsx`；Tokenomics v22.0；Wattonomics v0.4.0 換算值；規則 v1.5.3；決策 S64）
 

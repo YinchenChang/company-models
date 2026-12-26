@@ -1325,6 +1325,13 @@
  {
   "page": "Siliconomics",
   "fig": "圖3",
+  "label": "NVIDIA 金額占比 2027（HBM 漲價不轉嫁給自研晶片客戶）",
+  "value": 0.7927594363665917,
+  "source": "同上，其他四類用未加 HBM 成本變動的單價"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖3",
   "label": "NVIDIA 金額占比 2027（其他廠商每顆金額取高值）",
   "value": 0.6749772301423743,
   "source": "NVIDIA 金額 ÷（NVIDIA＋其他四類顆數 × 高值單價）"
@@ -1500,9 +1507,44 @@
  {
   "page": "Siliconomics",
   "fig": "圖4",
-  "label": "NVIDIA 占 2027 年部署金額",
-  "value": 0.6322611663514485,
-  "source": "Σ（SIF_UnitsShip_* × SIF_it_*）÷ SIF_AIITCapex_Base（2027）"
+  "label": "NVIDIA 占 2027 年實體部署 GW（本層）",
+  "value": 0.5539372088395988,
+  "source": "Deploy 頁「實體部署 GW：NVIDIA」2027 ÷ SIF_DeployGWPhys_Base（2027）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "機房推得 GW 2026：未計時差與庫存",
+  "value": 15.5507705248971,
+  "source": "協調橋接 Bridge 頁 x0c"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "時差與庫存 GW 2026",
+  "value": 3.88914619721686,
+  "source": "協調橋接 Bridge 頁 g2c"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "時差與庫存 GW 2027（單年）",
+  "value": 0.661001892349468,
+  "source": "協調橋接 Bridge 頁 g2"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "未計時差與庫存的差距 2026",
+  "value": 0.29932064459184726,
+  "source": "sil_base ÷ x0c − 1"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖4",
+  "label": "時差與庫存只計到 15% 時的差距 2026",
+  "value": 0.08739033746261637,
+  "source": "sil_base ÷（x0c ＋ 15% × sil_base）− 1"
  },
  {
   "page": "Siliconomics",
