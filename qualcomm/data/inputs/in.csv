@@ -8,11 +8,11 @@ tp_wB,0.5,%,Assumed,0,1,同上,,情境權重 B（基準）,低／高＝0／1（S
 tp_wC,0.25,%,Assumed,0,1,同上,,情境權重 C（保守）,低／高＝0／1（Sens：情境權重全押 C／全押 A）
 gw_2026,20.2054371823092,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
 cgw_2026,32.58491732,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與現行快照逐值核對
-gw_2027,30.9290405612004,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
+gw_2027,27.7688191477351,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
 cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與現行快照逐值核對
-gw_2028,32.6197350963224,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
+gw_2028,29.0002204972249,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
 cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與現行快照逐值核對
-gw_2029,29.7718176026946,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
+gw_2029,25.9804123240111,GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_DeployGW_Base）,2026-12-18,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與現行快照逐值核對
 cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data 現行快照（CURRENT_SNAPSHOT；SIF_ITCapexPerGW）,2026-12-18,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與現行快照逐值核對
 mkt_g30,0.05,%,Assumed,-0.1,0.15,無（Siliconomics 只到 CY2029）,,CY2030–CY2032 AI IT 資本支出年增,延伸期假設；Sens：−10%／＋15%
 ap_fy26,6.5,US$B,Assumed,5.5,7.5,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 附註 2 Concentrations：兩大客戶各占營收 22%、20%（約 95、86 億美元），Apple 與 Samsung 各 10% 以上,2026-11-04,FY2026 Apple 數據機（晶片）營收,推論：Apple 為兩大客戶之一（約 86–95 億美元）扣 QTL 權利金約 20–25 億美元（Assumed）；公司未揭露 Apple 晶片營收

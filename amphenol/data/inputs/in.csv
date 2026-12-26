@@ -6,16 +6,16 @@ tp_wB,0.5,%,Assumed,0,1,同上,,情境權重 B（基準）,低／高＝0／1
 tp_wC,0.25,%,Assumed,0,1,同上,,情境權重 C（保守）,低／高＝0／1
 gw_2026,20.2054371823092,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_DeployGW_Base,2026-12-26,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
 cgw_2026,32.58491732,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_ITCapexPerGW,2026-12-26,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與快照核對
-gw_2027,30.9290405612004,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_DeployGW_Base,2026-12-26,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+gw_2027,27.7688191477351,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_DeployGW_Base,2026-12-26,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
 cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_ITCapexPerGW,2026-12-26,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與快照核對
-gw_2028,32.6197350963224,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_DeployGW_Base,2026-12-26,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+gw_2028,29.0002204972249,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_DeployGW_Base,2026-12-26,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
 cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_ITCapexPerGW,2026-12-26,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與快照核對
-gw_2029,29.7718176026946,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_DeployGW_Base,2026-12-26,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
+gw_2029,25.9804123240111,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_DeployGW_Base,2026-12-26,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 基準）,只讀，不改；建置時與快照核對
 cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.26.json（Siliconomics v0.26） SIF_ITCapexPerGW,2026-12-26,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與快照核對
 cuint_2026,0.033222099712495935,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2026＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 25.975 ÷ IT 資本支出 781.873 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
-cuint_2027,0.033496824726902706,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2027＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 38.068 ÷ IT 資本支出 1144.612 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
-cuint_2028,0.02966340620002577,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2028＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 59.468 ÷ IT 資本支出 1984.264 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
-cuint_2029,0.026604005331902696,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2029＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 60.952 ÷ IT 資本支出 2260.390 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
+cuint_2027,0.03465048022540985,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2027＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 38.068 ÷ IT 資本支出 1144.612 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
+cuint_2028,0.03032315002138211,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2028＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 59.468 ÷ IT 資本支出 1984.264 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
+cuint_2029,0.027176904174237813,x,Derived,,,markets/network/dist/20261026_AI網通市場模型_v0.2.3.xlsx Mkt 頁（銅列 21 ÷ AI IT 資本支出列 27）,2026-10-26,AI 銅互連強度 CY2029＝AI 銅互連市場 ÷ AI IT 資本支出（網通模型）,銅 60.952 ÷ IT 資本支出 2260.390 十億美元；網通模型含 2029 年 scale-up 光學 20%；建置時核對
 mkt_g30,0.05,%,Assumed,-0.1,0.15,無（Siliconomics 只到 CY2029）,,CY2030–CY2032 AI IT 資本支出年增,延伸期假設
 q4_rev,10.4,US$B,Interested-party,10.3,10.5,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：2026 第四季營收指引 103–105 億美元（不含尚未完成的併購）,2026-10-28,2026 第四季營收指引中點,
 q4_opm,0.297,%,Assumed,0.29,0.3,Amphenol 2026 第三季財報新聞稿（8-K Ex-99.1，2026-10-28）：第三季調整後營業利益率 29.7%,,2026 第四季調整後營業利益率,第四季 EPS 指引 0.81–0.83 隱含約 29–30%
