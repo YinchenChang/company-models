@@ -888,6 +888,8 @@ if COORD.enabled(os.path.basename(_cdir)):   # 版號與說明由各公司 compa
     COORD.add_sheet(wb, _cdir, SIL)
 # 版面 v1.3 與 C0 對帳（SK 海力士 v0.7.6 起；CONFIG["v13"] 為真時才做，美光、三星不變）：tools/memory_model/v13_post.py
 if C.get("v13"):
+    if "Coord" not in wb.sheetnames:
+        raise SystemExit("CONFIG[\"v13\"] 為真但沒有 Coord 頁（coord_meta 的 hardware_companies 沒有這家）：停止，避免默默少掉 PL、RevDCF、Coord、Hist 四頁")
     import v13_post as V13
     V13.apply(wb, C, SIL, _cdir)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "..", "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, _o.path.basename(_o.path.dirname(_o.path.abspath(sys.argv[1]))))  # 每週換價（tools/weekly_px/README.md）
