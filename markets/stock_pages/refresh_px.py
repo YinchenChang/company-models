@@ -93,7 +93,6 @@ def box(q, body_date, body_rating=None):
 
 def box_tw(old, new):
     """地圖不列目標價（台股）或暫停評等的公司平常不放框；只有內文評等過時才放提示。"""
-    col, show = RCOL["放空" if short else r], "收支不足" if short else r   # 先取出：Python 3.11 的 f-string 不能巢狀同一種引號
     return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid #c62f30;border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
             f'<b>評等（自動更新）：{new}</b><div style="font-size:13.5px;color:#c62f30;margin-top:4px">{stale_txt(old, new)}。</div></div>{B}')
 

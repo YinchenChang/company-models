@@ -58,6 +58,10 @@ if re.sub(r"/\*.*?\*/", "", skin(c), flags=re.S) not in p:
 
 sys.path.insert(0, HERE)
 from body_facts import mismatches
+from refresh_px import box, box_tw
+# 換價框兩種樣式都實際產生一次：平常內文與地圖一致時不會走到「評等過時」的提示，程式錯了也不會被發現
+assert "收支不足" in box(("USD", 10, "2026-01-02", 12, "2026-01-01", "v0", True), "2026-01-01", "買進")
+assert "中立" in box_tw("買進", "中立")
 for f, nm, _, _, why in mismatches():
     (err if "--body" in sys.argv else notes).append(f"{nm}（{f}）內文過時：{why}；請重出內文")
 
