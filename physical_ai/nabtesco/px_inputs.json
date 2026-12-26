@@ -222,6 +222,87 @@
    "symbol": "7012.T",
    "anchor": 1529.0,
    "anchor_close": 1529.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E116",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "KBX.DE",
+     "anchor_close": 90.300003,
+     "text": "90.3"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B116",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KBX.DE"
+  },
+  {
+   "sheet": "In",
+   "cell": "H116",
+   "kind": "note",
+   "symbol": "KBX.DE",
+   "anchor": 90.300003,
+   "anchor_close": 90.300003
+  },
+  {
+   "sheet": "In",
+   "cell": "E118",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ASSA-B.ST",
+     "anchor_close": 380.200012,
+     "text": "380.2"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B118",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ASSA-B.ST"
+  },
+  {
+   "sheet": "In",
+   "cell": "H118",
+   "kind": "note",
+   "symbol": "ASSA-B.ST",
+   "anchor": 380.200012,
+   "anchor_close": 380.200012
+  },
+  {
+   "sheet": "In",
+   "cell": "E119",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "DOKA.SW",
+     "anchor_close": 68.0,
+     "text": "68"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B119",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DOKA.SW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H119",
+   "kind": "note",
+   "symbol": "DOKA.SW",
+   "anchor": 68.0,
+   "anchor_close": 68.0
   }
  ]
 }

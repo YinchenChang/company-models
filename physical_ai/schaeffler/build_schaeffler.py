@@ -143,7 +143,7 @@ inp("rel_k", "相對倍數調整係數", "x", 0.7, 1.0, None, "Assumed", "1.00�
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("G. 同業前瞻 P/E（頁面值 × 2026-11-20 收盤 ÷ 頁面報價；取自耐世特模型 In 頁同業列；分母 EPS 不變）；SKF 與 Valeo 不在收盤檔，用頁面日的值")
+sec("G. 同業前瞻 P/E（頁面值 × 2026-11-20 收盤 ÷ 頁面報價；取自耐世特模型 In 頁同業列；分母 EPS 不變）")
 PEERS = [("pe_mobis", "現代摩比斯 012330.KS（汽車零件）", 7.08, 352500, 323000, "2026-10-16"),
          ("pe_denso", "電裝 6902.T（汽車電子與熱管理）", 11.58, 1872.0, 1900.0, "2026-10-20"),
          ("pe_nsk", "NSK 6471.T（軸承、汽車零件）", 12.66, 1024.5, 892.5, "2026-12-18"),
@@ -156,8 +156,8 @@ inp("pe_med", "同業前瞻 P/E 中位數（7 家；進 Comparable）", "x", 10.
     "7 家中位數；未納入：Continental（分拆後以輪胎為主）、Forvia 117.6 倍與 Aumovio 34.6 倍（獲利接近零，倍數失真）、JTEKT（未取得）", "低＝Schaeffler 自身現行 P/E 10.4（2026-12-23 收盤；市場已定價的折價，Analogy）；高 14.0（Assumed）；少於約 8 家不做迴歸。SKF 與 Valeo 一高一低，納入前後中位數都是電裝；若把 Continental（11.3 倍，9 月）也放進來，中位數約 12.0，上檔會落到中立")
 inp("pe_self", "Schaeffler 現行前瞻 P/E（換算至 2026-11-20）", "x", None, "=9.66*4.83/5.07", None, "Derived", SAS + "：價格 5.07 時 forward P/E 9.66；分母 EPS 不變 → 約 0.525 歐元（Derived）", "只作對照，不進模型", DV)
 inp("cons_tp", "賣方平均目標價（11 位；資料商頁面 2026-11-23）", "€", None, 8.33, None, "Interested-party", SAS + "：平均 8.33、共識 Buy（11 位）", "只作對照，不進模型", DV)
-inp("pe_skf", "前瞻 P/E：SKF（軸承；2026-12-16 收盤）", "x", None, "=257/16.15", None, "Derived", "257.00 瑞典克朗（2026-12-16 收盤）÷ 2027 年共識每股盈餘 16.15（MarketScreener 估值頁）https://uk.marketscreener.com/quote/stock/SKF-AB-6493347/valuation/", "不在收盤檔，未換到股價基準日；軸承業務最直接的同業", DV)
-inp("pe_valeo", "前瞻 P/E：Valeo（汽車零件；2026-10-22）", "x", None, 7.78, None, "Derived", "stockanalysis 頁面 2026-10-22（12.87 歐元）前瞻本益比 7.78 https://stockanalysis.com/quote/epa/FR/statistics/", "不在收盤檔，未換到股價基準日；之後股價下跌，現在的倍數更低，不影響中位數", DV)
+inp("pe_skf", "前瞻 P/E：SKF SKF-B.ST（軸承；2026-11-20 收盤）", "x", None, "=261.2/16.15", None, "Derived", "2026-11-20 收盤 261.2 瑞典克朗 ÷ 2027 年共識每股盈餘 16.15（MarketScreener 估值頁）https://uk.marketscreener.com/quote/stock/SKF-AB-6493347/valuation/", "軸承業務最直接的同業", DV)
+inp("pe_valeo", "前瞻 P/E：Valeo FR.PA（汽車零件；換算至 2026-11-20）", "x", None, "=7.78*10.4/12.87", None, "Derived", "stockanalysis 頁面 2026-10-22（12.87 歐元）前瞻本益比 7.78 https://stockanalysis.com/quote/epa/FR/statistics/ ；× 2026-11-20 收盤 10.4 ÷ 頁面價 12.87（分母 EPS 不變）", "分母停在第三季財報前", DV)
 
 
 def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
@@ -515,7 +515,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
              ("高槓桿（淨財務負債 5,296；2.3x）與退休金", "部分（pens_v、kd、WACC 權重）", "退休金準備 1,958 已全額扣除（未計稅盾）", "槓桿、自由現金流（9M −40）"),
              ("人形致動器份額為零或被旋轉關節、滾珠絲杠取代", "是（shr_C、Sens）", "人形子列占營收比小（見 Val）", "Tesla、Figure 供應鏈揭露；公司人形訂單"),
              ("關稅與匯率（EURUSD、人民幣）", "否", "僅人形子列用 EURUSD；其餘未逐年建模", "關稅公告、匯率"),
-             ("同業倍數：歐洲同業報價日不同步", "否", "SKF 為 2026-12-16、Valeo 為 2026-10-22，未換到股價基準日", "SKF、Continental、Valeo 前瞻 P/E")]
+             ("同業倍數：分母日期不同步", "否", "股價都隨每週收盤更新；Valeo 的盈餘預估停在 2026-10-22（第三季財報前）", "SKF、Continental、Valeo 前瞻 P/E")]
     for i, row in enumerate(risks, 3):
         for j, v in enumerate(row): RK.cell(i, 1 + j, v)
     RK.column_dimensions["A"].width = 50; RK.column_dimensions["C"].width = 50
@@ -703,7 +703,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs):
 ## 未完成項目與限制（先看這裡）
 - **評等落在級距邊緣**：上檔距「買進／中立」分界（+25%）只差約 1 個百分點，FY2027 起的特殊項目（每年 −150，Assumed）或同業倍數稍差就變中立；退休金準備以帳面 1,958 全額扣除，未計稅盾（稅後約 1,371）。
 - 新重組案約 480 百萬歐元，公司只說「多數」在 2026 年內提列準備，逐年金額未揭露；模型以七成計（Assumed）。
-- 同業 7 家（現代摩比斯、電裝、NSK、拓普、耐世特、SKF、Valeo）；SKF 為 2026-12-16、Valeo 為 2026-10-22 的頁面值，未換到股價基準日。Forvia（117.6 倍）與 Aumovio（34.6 倍）獲利接近零、倍數失真，不納入；Continental 分拆後以輪胎為主，不納入，但若納入（11.3 倍，9 月），中位數約 12.0 倍，上檔約 +23.5%，評等變中立。
+- 同業 7 家（現代摩比斯、電裝、NSK、拓普、耐世特、SKF、Valeo）；股價都隨每週收盤更新，Valeo 的盈餘預估停在 2026-10-22。Forvia（117.6 倍）與 Aumovio（34.6 倍）獲利接近零、倍數失真，不納入；Continental 分拆後以輪胎為主，不納入，但若納入（11.3 倍，9 月），中位數約 12.0 倍，上檔約 +23.5%，評等變中立。
 - β 只有單一資料商值 1.66；德國 10 年期公債殖利率用 2026-11-09 的約 3.26%（11-20 值未取得）。
 - 人形致動器份額與營收無公開揭露，只有公司訂單說法（2026-11 累計約 4 億歐元，https://quartr.com/events/schaeffler-ag-sha0-q3-2026-tu_3Y5EpV4z ）；已標 Assumed，且人形子列占營收比重低，不是承重項。
 - 事業部門成長率四列同一（無證據分化）；沒有建事業部門利益率與電動化虧損的逐項模型。

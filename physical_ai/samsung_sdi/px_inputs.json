@@ -107,6 +107,53 @@
    "symbol": "373220.KS",
    "anchor": 299500.0,
    "anchor_close": 299500.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E148",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "300014.SZ",
+     "anchor_close": 44.400002,
+     "text": "44.4"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B148",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300014.SZ"
+  },
+  {
+   "sheet": "In",
+   "cell": "H148",
+   "kind": "note",
+   "symbol": "300014.SZ",
+   "anchor": 44.400002,
+   "anchor_close": 44.400002
+  },
+  {
+   "sheet": "In",
+   "cell": "E150",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "300014.SZ",
+     "anchor_close": 44.400002,
+     "text": "44.4"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H150",
+   "kind": "note",
+   "symbol": "300014.SZ",
+   "anchor": 44.400002,
+   "anchor_close": 44.400002
   }
  ]
 }

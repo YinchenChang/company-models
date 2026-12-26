@@ -310,11 +310,11 @@ inp("w_dcf", "整家 DCF 在目標價中的權重（其餘為分部加總）", "
 # 電機與資訊服務同業（Electric Works、Connect 用；倍數分母＝2028 年 3 月期或 2027 年 NOPAT）
 EP = [("evw_abb", "ABB ABBN.SW（電氣化與自動化）", "=(65.339996/0.8441*1.814-2.335)/6.417", "ABBN.SW 2026-11-20 收盤 65.34 瑞郎 ÷ 同日匯率 0.8441（CHF=X）× 18.14 億股 − 淨現金與投資 2.3，÷ 情境 B 2027 年 NOPAT 6.417（十億美元；abb/dist/20261221_ABB個股模型_v0.1.5.xlsx）", "股價與瑞郎匯率都接每週換價"),
       ("evw_mel", "三菱電機 6503.T（電機）", "=px_melco*529/646", "上方對照列（2027 年 3 月期公司預測口徑）× 賣方共識淨利 529 ÷ 646（2027、2028 年 3 月期，十億日圓），換成 2028 年 3 月期；MarketScreener 2026-11-27 頁面 https://uk.marketscreener.com/quote/stock/MITSUBISHI-ELECTRIC-CORPO-6491287/", "假設稅後營業利益與淨利同幅成長；4 家最低"),
-      ("evw_fuj", "富士通（資訊服務）", "=(4049*1726.618/1000-413.389+126.537-0.8*(87.949+164.88)+19.84)/277.52", "6702.T 2026-12-23 收盤 4,049 × 17.27 億股 − 現金 413.4 ＋ 債務與租賃 126.5 − 非營運投資八成 202.3 ＋ 非控制權益 19.8，÷ 情境 B 2028 年 3 月期 NOPAT 277.5（十億日圓；software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx、software_ai/data/px/closes_20261223.csv）", "價格日 2026-12-23，手動更新；每週換價的收盤檔沒有這個代號"),
-      ("evw_nec", "NEC（資訊服務）", "=(5711*1326.344/1000+229.7)/349.145", "6701.T 2026-12-23 收盤 5,711 × 13.26 億股＋淨負債 229.7，÷ 情境 B 2028 年 3 月期 NOPAT 349.1（十億日圓；software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx）", "同上")]
+      ("evw_fuj", "富士通（資訊服務）", "=(3332*1726.618/1000-413.389+126.537-0.8*(87.949+164.88)+19.84)/277.52", "6702.T 2026-11-20 收盤 3332 × 17.27 億股 − 現金 413.4 ＋ 債務與租賃 126.5 − 非營運投資八成 202.3 ＋ 非控制權益 19.8，÷ 情境 B 2028 年 3 月期 NOPAT 277.5（十億日圓；software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx、software_ai/data/px/closes_20261223.csv）", "股價自 2026-12-26 起接每週換價"),
+      ("evw_nec", "NEC（資訊服務）", "=(4225*1326.344/1000+229.7)/349.145", "6701.T 2026-11-20 收盤 4225 × 13.26 億股＋淨負債 229.7，÷ 情境 B 2028 年 3 月期 NOPAT 349.1（十億日圓；software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx）", "同上")]
 for k, lab, f, s1, s2 in EP: inp(k, f"電機與資訊服務同業 EV/NOPAT：{lab}", "x", None, f, None, "Derived", s1, s2, OWN)
 MEL0 = (NOW['6503.T']*(2113.201551-66.321482)/1000-956.448+338.802+136.378)/(710*(1-0.28))
-EPV = sorted(eval(f[1:].replace("px_melco", "MEL0").replace("65.339996/0.8441", f"{NOW.get('ABBN.SW', 65.339996)}/{NOW.get('CHF=X', 0.8441)}")) for _k, _l, f, *_ in EP); EP_MED = statistics.median(EPV)
+EPV = sorted(eval(f[1:].replace("3332*1726.618", f"{NOW.get('6702.T', 3332)}*1726.618").replace("4225*1326.344", f"{NOW.get('6701.T', 4225)}*1326.344").replace("px_melco", "MEL0").replace("65.339996/0.8441", f"{NOW.get('ABBN.SW', 65.339996)}/{NOW.get('CHF=X', 0.8441)}")) for _k, _l, f, *_ in EP); EP_MED = statistics.median(EPV)
 inp("evw_med", "電機與資訊服務同業 EV/NOPAT 中位數（4 家；Electric Works 與 Connect 情境 B 用）", "x", round(min(EPV), 4), "=MEDIAN(evw_abb,evw_mel,evw_fuj,evw_nec)", round(max(EPV), 4), "Derived", "4 家中位數；Electric Works 對 ABB、三菱電機，Connect 對富士通、NEC；兩邊各只有兩家，合併取中位數", "日立沒有取得同口徑利益，未納入；低＝最低、高＝最高")
 inp("evw_q1", "電機與資訊服務同業 EV/NOPAT 第一四分位（情境 C 用）", "x", None, "=QUARTILE({EP_RNG},1)", None, "Derived", "4 家第一四分位", "")
 inp("evw_q3", "電機與資訊服務同業 EV/NOPAT 第三四分位（情境 A 用）", "x", None, "=QUARTILE({EP_RNG},3)", None, "Derived", "4 家第三四分位", "")
@@ -1166,7 +1166,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 現價隱含控股折價改在同一天比較（現價加計一年股東要求報酬、扣股利）。
 
 ## 未找到與限制（先讀）
-- **Electric Works 與 Connect**：ABB、三菱電機、富士通、NEC 四家 EV/NOPAT，中位數 {inv('evw_med'):.1f} 倍；富士通與 NEC 的價格日為 12 月 23 日（手動更新，沒有接每週換價），三菱電機以賣方共識淨利換成同一年度。日立沒有取得同口徑利益。
+- **Electric Works 與 Connect**：ABB、三菱電機、富士通、NEC 四家 EV/NOPAT，中位數 {inv('evw_med'):.1f} 倍；四家股價都隨每週收盤更新，三菱電機以賣方共識淨利換成同一年度。日立沒有取得同口徑利益。
 - **仍用永續法的分部**：Smart Life、HVAC & CC。永續法 EV/NOPAT＝(1 − g ÷ RONIC) ÷ (WACC＋加碼 − g)（g、RONIC、加碼為 Assumed）；兩個永續法分部與兩個同業倍數分部的採用倍數（情境 B）：{mults} 倍。無加碼時零成長倍數＝1 ÷ WACC 約 14 倍，對 FY2025 虧損的 Smart Life 偏高，故 Smart Life 加碼 2pt、HVAC & CC 加碼 1pt（新增的 Assumed；Sens 頁各有加碼 0 的低案）。**兩者都不加碼時加權目標價 {f0(npc['tp'])} 日圓（{pc(npc['tp'] / inv('px') - 1)}），估值評等 {npc['rt']}。**同業對照：三菱電機 6503.T（{_d(inv('px_date'))} 收盤 {NOW['6503.T']:,.0f}）EV/NOPAT {inv('px_melco'):.1f} 倍（公司 2027年3月期預測調整後營業利益 710 × (1 − 28%)；同口徑 P/E {NOW['6503.T']/227.20:.1f} 倍，EPS 227.20 為公司預測）（已納入上面四家）；美的集團 P/E {inv('px_midea'):.1f} 倍。
 - **估值口徑（v0.1 核對後更正）**：分部價值一律為企業價值（NOPAT × EV/NOPAT 或 DCF），淨負債在集團層級扣一次。初稿 Industry 與產業與民生電池用股權口徑 P/E 再扣淨負債，口徑不一致，已改為同業 EV/NOPAT。
 - **Industry 同業**（EV/NOPAT，FY2027 情境 B；企業價值以 {_d(inv('px_date'))} 收盤計，扣現金與非營業投資、加有息負債與非控制權益，數字取自各同業模型成品）：FA 類 3 家（{pi}），中位數 {inv('evx_med_ind'):.2f} 倍；電子零組件同業 Murata、TDK、Omron 收盤檔無報價（報價日未取得），Yaskawa 有報價但本專案模型無同口徑利益，皆不納入。Panasonic Industry 以電容、電子材料為主，同業代表性有限。

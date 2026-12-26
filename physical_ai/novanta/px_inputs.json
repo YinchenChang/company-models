@@ -180,6 +180,114 @@
    "symbol": "6861.T",
    "anchor": 14025.0,
    "anchor_close": 14025.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E107",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "CGNX",
+     "anchor_close": 44.360001,
+     "text": "44.36"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B107",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CGNX"
+  },
+  {
+   "sheet": "In",
+   "cell": "H107",
+   "kind": "note",
+   "symbol": "CGNX",
+   "anchor": 44.360001,
+   "anchor_close": 44.360001
+  },
+  {
+   "sheet": "In",
+   "cell": "E108",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6645.T",
+     "anchor_close": 4363.0,
+     "text": "4363"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B108",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6645.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H108",
+   "kind": "note",
+   "symbol": "6645.T",
+   "anchor": 4363.0,
+   "anchor_close": 4363.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E109",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HEXA-B.ST",
+     "anchor_close": 99.519997,
+     "text": "99.52"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B109",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "HEXA-B.ST"
+  },
+  {
+   "sheet": "In",
+   "cell": "H109",
+   "kind": "note",
+   "symbol": "HEXA-B.ST",
+   "anchor": 99.519997,
+   "anchor_close": 99.519997
+  },
+  {
+   "sheet": "In",
+   "cell": "E114",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MMSI",
+     "anchor_close": 84.339996,
+     "text": "84.34"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B114",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MMSI"
+  },
+  {
+   "sheet": "In",
+   "cell": "H114",
+   "kind": "note",
+   "symbol": "MMSI",
+   "anchor": 84.339996,
+   "anchor_close": 84.339996
   }
  ]
 }
