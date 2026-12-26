@@ -83,6 +83,25 @@ def pct(x, d=0):
     return f"{'+' if x >= 0 else '−'}{abs(x) * 100:.{d}f}%"
 
 
+def _readings():
+    import csv
+    return {r["代號"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "rating_readings.csv"), encoding="utf-8-sig"))}
+
+
+READ = _readings()
+
+
+def reading_txt(r, tier):
+    """評等是否取決於 AI 電力部署量（data/rating_readings.csv）：較高＝由晶片出貨回推、較低＝由機房完工回推。
+    地圖現評等和試算時不同（例如換價後）就不顯示，由 check_map.py 提醒重算。"""
+    if r["類別"] == "沒有完整試算":
+        return "AI 電力部署量改變時的評等沒有完整試算"
+    if r["基準評等"] != tier:
+        return ""
+    alt = [f"{n}時是{r[k]}" for n, k in (("較高", "較高讀法評等"), ("較低", "較低讀法評等")) if r[k] != tier]
+    return "評等取決於 AI 電力部署量：估得" + "、".join(alt) if alt else ""
+
+
 def online_txt(px_dt):
     """回本數字假設的上線時點：校準點 2026 年第二季中點（2026.375）加 px_dt 年。"""
     t = 2026.375 + px_dt
@@ -294,6 +313,7 @@ def main():
             "b1src": d["悲觀情境候選 1 來源"] or "", "b2src": d["悲觀情境候選 2 來源"] or "",
             "dcf_tp": num(d["DCF 目標價"]), "cmp_tp": num(d["同業目標價（進加權）"]), "cmp_un": num(d["同業目標價（未調整）"]),
             "dcf_u": num(d["DCF 空間"]), "cmp_u": num(d["同業空間"]), "mult": num(d["同業倍數調整"]), "legs": d["兩種方法"] or "",
+            "rd": reading_txt(READ[tk], d["分級"]) if tk in READ else "", "rdc": READ[tk]["類別"] if tk in READ else "",
             "tier_un": d["不調整時評等"] or "", "edge": num(d["離評等門檻"]), "cap": d["倍數碰上下限"] or "", "coord": d["兩讀數評等"] or "",
             "cons": num(d["共識目標價"]), "dcfsame": d["悲觀 DCF 無資訊"] == "是", "gb": num(d["五年合計（US$B）"]),
             "gminy": num(d["最低一年"]), "gminl": d["最低一年年度"] or "",
