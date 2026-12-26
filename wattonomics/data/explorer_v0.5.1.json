@@ -1,7 +1,7 @@
 {
 "source": {
 "file": "20261226_Wattonomics_v0.5.1.xlsx",
-"sha256": "6c990999501b9416305d96cc75907662ad278d173d384b34b7b07528e156d97f",
+"sha256": "1192375dff7fef00c383c65938e66fdfced12a4e767a641cd13c50627a010dd7",
 "note": "Wattonomics（瓦帳）互動頁取數；扁平紀錄，kind 欄區分種類；單位 IT GW（＝TK GW）；下游取用 2027 年後數值前看 coverage",
 "wgov_errors": 0
 },
