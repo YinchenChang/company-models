@@ -29,13 +29,13 @@ asof: 2026-12-26
 
 - FY2026 營收 US$20.248B，四季為 2.308、3.025、5.950、8.965B，逐季加速 [本專案：20261225_SanDisk個股模型_v0.6.xlsx Q!B4:F4]。
 - GAAP 毛利率：FY2026 71.5%、FQ4 84.6%；FQ1 FY27 實績 85.0%，FQ2 FY27 指引 84.4–85.4% [本專案：20261225_SanDisk個股模型_v0.6.xlsx Q!F5、Q!E5、Q!G5、In!I49]。
-- 模型 FY2027（A）營收 US$49.7B、毛利率 86.1% [本專案：20261225_SanDisk個股模型_v0.6.xlsx PL!E5、PL!E10]。
+- 模型 FY2027（A）營收 US$49.5B、毛利率 86.1% [本專案：20261225_SanDisk個股模型_v0.6.xlsx PL!E5、PL!E10]。
 
 ## 市場定位與產業位置
 - NAND 營收份額：CY2025 12.6%、CY2026 11.3%（本專案市場層）[本專案：20261031_NAND市場模型_v0.3.xlsx Ann!D25、Ann!E25]；2Q26 營收 US$8.97B 與 TrendForce 前五大排名一致 [本專案：20261031_NAND市場模型_v0.3.xlsx Recon!B4]。
 - Kioxia＋SanDisk 合資群份額 CY2027 25.3%／25.0%／24.7%（A／B／C）[本專案：20261225_SanDisk個股模型_v0.6.xlsx Recon!C17、Recon!E17、Recon!G17]。
 - 位元成長相對保守（TrendForce 2Q26）[本專案：20261031_NAND市場模型_v0.3.xlsx Sup!D7]。
-- 市場層 CY2026 NAND 需求高於供給 4.3%；2028 年 B、C 情境需求低於供給 16%／19% [本專案：20261031_NAND市場模型_v0.3.xlsx Ann!E14、Ann!G41、Ann!G68]。
+- 市場層 CY2026 NAND 需求高於供給 4.3%；2028 年 B、C 情境需求低於供給 18%／23% [本專案：20261031_NAND市場模型_v0.3.xlsx Ann!E14、Ann!G41、Ann!G68]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -92,9 +92,9 @@ asof: 2026-12-26
 ## 需要觀察的事項
 - FQ2 FY27 實績 vs 指引｜FQ1 FY27 已滾入實績（模型營收 11.03B 等於實績，恆等式）；模型 FQ2 FY27 營收 12.08B，比公司指引 12.2–12.6B 的下緣低約 1% [本專案：20261225_SanDisk個股模型_v0.6.xlsx Recon!C6、Recon!J6、README!A5]｜FQ2 FY27 財報
 - 2027 起 NAND 合約價｜季價 ±20% 使 FY2028 EPS（A）−30%／+35%；成本年降 ±4pt 只有 −1%／+1% [本專案：20261225_SanDisk個股模型_v0.6.xlsx README!A6]｜TrendForce 每季初合約價
-- 情境分歧時點｜B、C 到 FY2028 才分歧；情境 C 的 FY2029 毛利率降到 63% [本專案：20261225_SanDisk個股模型_v0.6.xlsx README!A5、README!A6]｜同上
+- 情境分歧時點｜B、C 到 FY2028 才分歧；情境 C 的 FY2029 毛利率降到 64% [本專案：20261225_SanDisk個股模型_v0.6.xlsx README!A5、README!A6]｜同上
 - 份額｜±10% 使 FY2028 EPS（A）約 −14%／+15% [本專案：20261225_SanDisk個股模型_v0.6.xlsx Sens!H7、H8]｜Kioxia 下一季財報（約 2027-02；合資群位元與價格）
-- 模型與共識｜FY2027 EPS（A）模型 32.7 對共識 27.2（MarketScreener），高約 20% [本專案：20261225_SanDisk個股模型_v0.6.xlsx Recon!C12、Recon!B12、Recon!D12]｜同上
+- 模型與共識｜FY2027 EPS（A）模型 32.5 對共識 27.2（MarketScreener），高約 20% [本專案：20261225_SanDisk個股模型_v0.6.xlsx Recon!C12、Recon!B12、Recon!D12]｜同上
 
 ## 來源
 1. 本專案：`sndk/README.md`；`sndk/dist/20261225_SanDisk個股模型_v0.6.xlsx`（README、In、Q、PL、Recon、Sens、Sources）；`markets/nand/README.md`；`markets/nand/dist/20261031_NAND市場模型_v0.3.xlsx`（Ann、Sup、Recon）

@@ -27,13 +27,13 @@ FY2025 營收 US$12.39B；2026 前三季 US$14.58B [本專案：celestica/data/f
 | CCS：Compute & Storage | 伺服器、AI 客製 ASIC 整機櫃、儲存 | 24.7%（US$3.60B） | 2026 前三季 | [本專案：同上，換算] |
 | ATS | 航太國防、工業、醫療、資本設備 | 18.2%（US$2.65B） | 2026 前三季 | [本專案：同上，換算] |
 
-- 模型 2026E AI 營收約 US$14.5B、占營收 69%，2027 年基準 82%（公司只說「大部分」，AI 比例為假設）[本專案：celestica/README.md 命題 1、方法，Assumed]。
+- 模型 2026E AI 營收約 US$14.5B、占營收 69%，2027 年基準 84%（公司只說「大部分」，AI 比例為假設）[本專案：20261225_Celestica個股模型_v0.2.xlsx PL!D19、D23、E23；celestica/README.md 方法，Assumed]。
 - 2026 前三季 CCS 分部利益 US$1.04B、ATS US$0.17B；調整後營業利益 US$1.21B [本專案：facts_celestica.csv，Verified]。
 - 公司 2026 年說法：Networking 約 US$11.8B（年增 66%）[本專案：celestica/data/inputs/in.csv co_net26，Interested-party：公司法說]。
 
 ## 市場定位與產業位置
-- 模型校準：2026 年約占 AI 資料中心交換器市場 19.9%、AI 客製 ASIC 系統市場 3.85%；份額是模型推論，公司不揭露 [本專案：celestica/README.md 方法，Assumed]。
-- 量跟著上游走：AI 交換器讀 Siliconomics 的 AI IT 資本支出與網通模型的交換器強度，ASIC 平台讀 Siliconomics 的 ASIC 出貨顆數 [本專案：celestica/README.md 方法；Siliconomics v0.25；markets/network v0.2.3]。
+- 模型校準：2026 年約占 AI 資料中心交換器市場 23.7%、AI 客製 ASIC 系統市場 3.85%；份額是模型推論，公司不揭露 [本專案：20261225_Celestica個股模型_v0.2.xlsx PL!D90、D94；celestica/README.md 方法，Assumed]。
+- 量跟著上游走：AI 交換器讀 Siliconomics 的 AI IT 資本支出與網通模型的交換器強度，ASIC 平台讀 Siliconomics 的 ASIC 出貨顆數 [本專案：celestica/README.md 方法；Siliconomics v0.26；markets/network v0.2.3]。
 - 客戶集中：2026 前三季前三大客戶占營收 34%、16%、15% [本專案：celestica/build_celestica.py 命題文字，Verified：10-Q]。
 
 ## 管理層與經營風格
@@ -78,7 +78,7 @@ FY2025 營收 US$12.39B；2026 前三季 US$14.58B [本專案：celestica/data/f
 
 ## 需要觀察的事項
 - 2027–2029 年份額路徑｜份額倍數是最大的承重假設，全取區間低值時目標價下修約 28% [本專案：20261225_Celestica個股模型_v0.2.xlsx Sens!D9]｜2027 年第一季財報
-- ASIC 出貨顆數係數｜Siliconomics 2028 年基準顆數係數 0.653 是最大單點來源差 [本專案：celestica/README.md 資料缺口與待確認]｜Siliconomics 下一版
+- ASIC 出貨顆數係數｜Siliconomics 2028 年基準顆數係數 0.691 是最大單點來源差 [本專案：20261225_Celestica個股模型_v0.2.xlsx README!A4；celestica/README.md 資料缺口與待確認]｜Siliconomics 下一版
 - CCS 分部利益率｜−1／+1 個百分點使目標價約 −11%／+11% [本專案：20261225_Celestica個股模型_v0.2.xlsx Sens!D30:D31]｜每季財報
 - 三層對帳中的年份｜Siliconomics 把 CY2027–CY2029 標為對帳中，模型並列兩讀數 [本專案：celestica/README.md 兩讀數]｜三層對帳結案
 

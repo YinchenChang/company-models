@@ -72,7 +72,12 @@ obs = m.std_obs([
     f"<b>其他單項假設換掉，評等大致不變{'，但很貼邊' if gap_w is not None and gap_w < 0.1 * worst else ''}。</b>{fmt(n_cases, 0)} 個單項案例（含匯率與估值設定）裡目標價最低約 {fmt(worst, 0)} {un}（{spct(U(worst))}），{worst_rate}" + (f"，離邊界只差約 {fmt(gap_w, 0)} {un}" if gap_w is not None else "") + "。" if worst_rate == m.rate else f"<b>單項假設換掉，評等會變。</b>營運單項案例裡目標價最低是 {fmt(worst, 0)} {un}（{spct(U(worst))}），{worst_rate}。",
     f"<b>產能愈來愈有餘。</b>基準情境需求 ÷ 產能上限 2027 年 {pct(B8[1], 0)} → 2028 年 {pct(B8[2], 0)} → 2029 年 {pct(B8[3], 0)}；月產能 2029 年是 2026 年的 {fmt(capB[3] / capB[0], 2)} 倍。",
     f"<b>現價對獲利的倍數低。</b>現價是基準情境 2027 年每股盈餘的 {fmt(pe27, 1)} 倍；同業前瞻本益比中位數 {fmt(m.pe_peer, 1)} 倍（兩者期間不同，粗略對照）。"])
-sec1, banner, obs = m.core(sec1, banner, obs, "現價對模型獲利的本益比很低（市場看起來在擔心產能過剩，這是推論）；模型已把產能有餘放進去，獲利仍高。前提是 2026 年的漲價大致留得住：售價指數三年同時走低案時，評等會降到中立。", "高速材料的售價與稼動率（需求 ÷ 產能）、台燿在新平台的份額、同業擴產進度。", "情境差在部署量、每 GW 金額、份額與售價。")
+import rerun
+from stocklib import judge as _judge
+_pl = calc("重點觀察", "售價指數三年都走低值的加權目標價", rerun.load("tuc", m.tp, _judge)["pp_lo"]["tp"], "整本重算：2027–2029 年售價指數 0.97／0.90／0.85")
+_judge(rating(U(_pl)) == "中立" and m.rate == "買進", f"台燿「漲價留不住就降到中立」：{_pl:.0f} 元，現在 {m.rate}")
+PP = f"<b>前提是 2026 年的漲價大致留得住</b>：售價三年都走低值時，目標價是 {fmt(_pl, 0)} 元（{spct(U(_pl))}），降到中立；{m.dn_b[0]}的界線是 {fmt(m.dn_b[1], 0)} 元，目標價再少 {pct(1 - m.dn_b[1] / m.tp, 0)} 就會碰到。"
+sec1, banner, obs = m.core(sec1, banner, obs, "現價對模型獲利的本益比很低（市場看起來在擔心產能過剩，這是推論）；模型已把產能有餘放進去，獲利仍高。" + PP, "高速材料的售價與稼動率（需求 ÷ 產能）、台燿在新平台的份額、同業擴產進度。", "情境差在部署量、每 GW 金額、份額與售價。")
 from simple_cfg2 import R2_REPL
 body = sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9
 for _x, _y in R2_REPL:

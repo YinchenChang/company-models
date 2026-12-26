@@ -33,8 +33,8 @@ AI 加速器（GPU）市場中 NVIDIA 以外的第二大 GPU 供應商，同時�
 - non-GAAP 毛利率：FY2025 52.4%、FY2026 錨點 55.6%、模型基準情境 FY2027 52.0%（由「HBM 2027 年漲一倍、AMD 吸收一半」推得值與公司參考點約 55% 取中間，假設）[本專案：20261225_AMD模型_v0.5.xlsx Q!F13、Q!K13、Recon!E11、Recon!J18]。
 
 ## 市場定位與產業位置
-- 本專案推算 CY2027 AI 加速器**金額份額** AMD 7.3%、**顆數份額** 7.5%；NVIDIA 金額份額 72.8% [本專案：20261225_AMD模型_v0.5.xlsx Recon!C30、C31、C32]。
-- 同一題 AI半導體 先驗比對的推導值為 3–6%，比模型的 7.3% 低，兩者並列 [本專案：先驗比對_NVDA_20261023.md N5c；universe_ai_semis_v0.2.2.csv AMD 列]。
+- 本專案推算 CY2027 AI 加速器**金額份額** AMD 7.8%、**顆數份額** 7.6%；NVIDIA 金額份額 70.9% [本專案：20261225_AMD模型_v0.5.xlsx Recon!C30、C31、C32]。
+- 同一題 AI半導體 先驗比對的推導值為 3–6%，比模型的 7.8% 低，兩者並列 [本專案：先驗比對_NVDA_20261023.md N5c；universe_ai_semis_v0.2.2.csv AMD 列]。
 - 每顆售價水準：FY2026 隱含每顆認列售價約 US$21.3K，低於 HSBC 估 MI355X 約 23K [本專案：20261225_AMD模型_v0.5.xlsx Recon!C21、Recon!B21]。
 - 大單附帶認股權證：OpenAI、Meta 合計上限 3.2 億股，約為 FY2026 股數的 19%，依出貨 GW 分批歸屬 [本專案：20261225_AMD模型_v0.5.xlsx In!E111、Recon!J28]。
 - 上游依賴 HBM（高頻寬記憶體）：HBM 是 AMD 的成本，漲價時 AMD 吸收多少由模型假設決定 [本專案：amd/README.md 驅動因子]。
@@ -51,10 +51,10 @@ AI 加速器（GPU）市場中 NVIDIA 以外的第二大 GPU 供應商，同時�
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 72.8% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D32] |
-| Google TPU（Broadcom、聯發科設計） | 自研 AI 晶片 | CY2027 金額份額 10.8% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D34] |
-| AWS Trainium（世芯、Marvell 設計） | 自研 AI 晶片 | CY2027 金額份額 3.3% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D35] |
-| 其他 ASIC（MTIA、Maia、昇騰等） | 自研 AI 晶片 | CY2027 金額份額 5.9% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D36] |
+| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 70.9% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D32] |
+| Google TPU（Broadcom、聯發科設計） | 自研 AI 晶片 | CY2027 金額份額 11.5% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D34] |
+| AWS Trainium（世芯、Marvell 設計） | 自研 AI 晶片 | CY2027 金額份額 3.5% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D35] |
+| 其他 ASIC（MTIA、Maia、昇騰等） | 自研 AI 晶片 | CY2027 金額份額 6.3% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D36] |
 
 - AMD 與 NVIDIA 模型用同一份顆數與每顆價，所以份額可互相加總 [本專案：20261225_AMD模型_v0.5.xlsx Recon!J32]。
 - 伺服器 CPU（與 Intel、Arm 架構自研 CPU 競爭）的份額：本專案未建立。

@@ -16,27 +16,27 @@ asof: 2026-12-26
 ## 公司在做什麼
 - 資料庫與企業軟體：一次性授權加上每年的維護支援費，是傳統現金牛 [外部・未經本專案檢核]。
 - SaaS：雲端版 ERP、人資、醫療軟體（Cerner）等，按訂閱收費 [外部・未經本專案檢核]。
-- OCI（Oracle Cloud Infrastructure，雲端基礎設施）：出租 GPU 機房給 AI 實驗室，FY27Q2（2026-09～11）OCI 營收 100.4 億美元、年化約 401 億（含非 AI 的 OCI）[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!I4；Derived＝×4]。
+- OCI（Oracle Cloud Infrastructure，雲端基礎設施）：出租 GPU 機房給 AI 實驗室，FY27Q2（2026-09～11）OCI 營收 100.4 億美元、年化約 401 億（含非 AI 的 OCI）[本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!I4；Derived＝×4]。
 - 機房多半向開發商租用、由 Oracle 採購 GPU；部分客戶預付或自帶硬體 [本專案：oracle_facts_20261007.json prepay.byoh.cum.fy26q4]。
 
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| **Cloud and software**（分部） | 下列四條營收線合計 | 86.9%（585.3 億美元）；FY27Q2 90.4% | FY2026（至 2026-05）；FY27Q2（2026-09～11） | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L11、Q!I11；Derived＝÷Q!L10、Q!I10] |
-| 　Cloud Infrastructure（OCI） | AI 與一般運算機房出租 | 26.9%（181.0 億美元）；FY27Q2 45.4% | FY2026；FY27Q2 | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L4、Q!I4；Derived] |
-| 　Cloud Applications（SaaS） | 雲端 ERP、人資、醫療等應用軟體訂閱 | 23.6%（158.9 億美元）；FY27Q2 19.4% | FY2026；FY27Q2 | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L5、Q!I5；Derived] |
-| 　Software license | 一次性軟體授權 | 7.0%（47.4 億美元）；FY27Q2 3.6% | FY2026；FY27Q2 | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L6、Q!I6；Derived] |
-| 　Software support | 既有授權的年度維護 | 29.4%（198.0 億美元）；FY27Q2 21.9% | FY2026；FY27Q2 | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L7、Q!I7；Derived] |
-| **Hardware**（分部） | Exadata 等伺服器與儲存 | 4.6%（30.8 億美元）；FY27Q2 3.3% | FY2026；FY27Q2 | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L8、Q!I8；Derived] |
-| **Services**（分部） | 顧問與導入 | 8.5%（57.4 億美元）；FY27Q2 6.3% | FY2026；FY27Q2 | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L9、Q!I9；Derived] |
+| **Cloud and software**（分部） | 下列四條營收線合計 | 86.9%（585.3 億美元）；FY27Q2 90.4% | FY2026（至 2026-05）；FY27Q2（2026-09～11） | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L11、Q!I11；Derived＝÷Q!L10、Q!I10] |
+| 　Cloud Infrastructure（OCI） | AI 與一般運算機房出租 | 26.9%（181.0 億美元）；FY27Q2 45.4% | FY2026；FY27Q2 | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L4、Q!I4；Derived] |
+| 　Cloud Applications（SaaS） | 雲端 ERP、人資、醫療等應用軟體訂閱 | 23.6%（158.9 億美元）；FY27Q2 19.4% | FY2026；FY27Q2 | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L5、Q!I5；Derived] |
+| 　Software license | 一次性軟體授權 | 7.0%（47.4 億美元）；FY27Q2 3.6% | FY2026；FY27Q2 | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L6、Q!I6；Derived] |
+| 　Software support | 既有授權的年度維護 | 29.4%（198.0 億美元）；FY27Q2 21.9% | FY2026；FY27Q2 | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L7、Q!I7；Derived] |
+| **Hardware**（分部） | Exadata 等伺服器與儲存 | 4.6%（30.8 億美元）；FY27Q2 3.3% | FY2026；FY27Q2 | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L8、Q!I8；Derived] |
+| **Services**（分部） | 顧問與導入 | 8.5%（57.4 億美元）；FY27Q2 6.3% | FY2026；FY27Q2 | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L9、Q!I9；Derived] |
 
-- 口徑：10-K 的三個報導分部，雲端與軟體再拆四條營收線（新聞稿口徑）；合計 673.57 億（FY2026）、220.89 億美元（FY27Q2）＝全公司營收，核對列為 0 [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L10、Q!I10、Q!L14、Q!L15]。
-- 成長最快的是 OCI：FY2026 年增 77%（102.34 → 181.01 億美元），近四季年增 114.9% [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!K4、Q!L4、Q!B36；Derived]。
-- 分部利潤 FY2026：雲端與軟體 344.68 億美元（只含直接成本），未分攤費用 174.12 億；OCI 未單獨揭露利潤 [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L16、Q!L20]。
+- 口徑：10-K 的三個報導分部，雲端與軟體再拆四條營收線（新聞稿口徑）；合計 673.57 億（FY2026）、220.89 億美元（FY27Q2）＝全公司營收，核對列為 0 [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L10、Q!I10、Q!L14、Q!L15]。
+- 成長最快的是 OCI：FY2026 年增 77%（102.34 → 181.01 億美元），近四季年增 114.9% [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!K4、Q!L4、Q!B36；Derived]。
+- 分部利潤 FY2026：雲端與軟體 344.68 億美元（只含直接成本），未分攤費用 174.12 億；OCI 未單獨揭露利潤 [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Q!L16、Q!L20]。
 
 ## 市場定位與產業位置
 - 雲端市占：本專案未建立。
-- RPO 約 6,380 億美元（FY27Q2 末），約一半來自 OpenAI（媒體與信評轉述，公司未證實）[本專案：20261225_Oracle個股模型_v0.7.0.xlsx README!A2][本專案：oracle_facts_20261007.json cust.openai.rpoShare.a]；FY27Q1 揭露約 50% 在 36 個月內認列 [本專案：oracle_facts_20261007.json rpo.split.fy27q1]。
+- RPO 約 6,380 億美元（FY27Q2 末），約一半來自 OpenAI（媒體與信評轉述，公司未證實）[本專案：20261226_Oracle個股模型_v0.7.1.xlsx README!A2][本專案：oracle_facts_20261007.json cust.openai.rpoShare.a]；FY27Q1 揭露約 50% 在 36 個月內認列 [本專案：oracle_facts_20261007.json rpo.split.fy27q1]。
 - OpenAI 合約：WSJ 報導約 5 年 3,000 億美元、約 4.5 GW，兩家公司未證實 [本專案：oracle_facts_20261007.json cust.openai.contract]。
 - 10-K 稱無單一客戶占營收 ≥10%，但 RPO 高度集中 [本專案：oracle_facts_20261007.json cust.concentration.10k]。
 - 信評貼近非投資級邊緣：S&P BBB−（降評門檻：調整後槓桿持續 >4.5×）、Moody's Baa2 負向 [本專案：oracle_facts_20261007.json rating.sp、rating.moodys]。
@@ -59,7 +59,7 @@ asof: 2026-12-26
 |---|---|---|---|
 | Microsoft（Azure） | AI 算力出租、OpenAI 供應商 | 市占本專案未建立；Azure FY2026 營收 1,019.4 億美元 | [本專案：microsoft_facts_20261008.json prod27.azure.fy2026] |
 | Amazon（AWS） | 公有雲、OpenAI 也是其客戶 | 市占本專案未建立；AWS 2025 營收 1,287.3 億美元 | [本專案：amazon_facts_20261008.json is.AWS.rev.fy2025] |
-| CoreWeave | GPU 雲（同樣以租賃機房為主） | 企業價值 774.9 億美元、2027 前瞻 EV/EBITDA 4.65 倍（2026-12-24） | [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Val!C35、D35] |
+| CoreWeave | GPU 雲（同樣以租賃機房為主） | 企業價值 774.9 億美元、2027 前瞻 EV/EBITDA 4.65 倍（2026-12-24） | [本專案：20261226_Oracle個股模型_v0.7.1.xlsx Val!C35、D35] |
 | SAP | 企業應用軟體 | NTM EV/EBITDA 15.13 倍 | [本專案：microsoft/data/peers_cloud_20261008.json SAP] |
 
 - OpenAI 同時向 Microsoft、Amazon 等多家採購算力，Oracle 不是唯一供應商 [本專案：amazon_facts_20261008.json contract.openai.nv]。
@@ -100,8 +100,8 @@ asof: 2026-12-26
 ## 需要觀察的事項
 - OCI AI 的報酬（命題核心）｜基準情境 FY2029 OCI 營收 1,193 億美元，為公司路徑 1,140 億的 105%；扣 AI 折舊與機房租金後 OCI AI 營業利益率 33.8%，AI 增量 ROIC 13.1%，高於 WACC 10.8%（保守情境分別為 754 億、2.9%、0.8%）[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Thesis!C132、C128、C134、C138、D132、D134、D138；Val!C9]｜FY27Q3 財報（日期未公告）
 - 每 MW 年收入｜新增產能每 MW 年收入 ×0.9／×1.2 時加權目標價 −22%／+44%，是敏感度最大的一項 [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Sens!D4、F4]｜OCI 新簽合約定價
-- 槓桿與資金缺口｜調整後槓桿峰值基準 4.05 倍、保守 4.24 倍，低於 S&P 降評門檻 4.5 倍 [本專案：20261225_Oracle個股模型_v0.7.0.xlsx CF!D8、E8][本專案：oracle_facts_20261007.json rating.sp]；FY2027–FY2031 自由現金流扣股利合計基準 +1,303 億、保守 +488 億美元；模型納入 2026-11 的股債增資後，五年內不需再發新債、新股或高息債 [本專案：20261225_Oracle個股模型_v0.7.0.xlsx CF!D4、E4、D5、E5、D12、D13、D15、D9、E9]｜信評動作與債券、股權發行
-- 營收與交付時程｜基準 FY2027 營收 913.5 億美元，高於公司指引下限 900 億（保守情境 893.8 億，略低）[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Recon!E20、G20、B20]；各站點延誤再加 6 個月對加權目標價影響不到 1% [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Sens!D7、F7]｜Jupiter 天然氣管線與 Abilene 交付、FY27Q3 財報
+- 槓桿與資金缺口｜調整後槓桿峰值基準 4.05 倍、保守 4.24 倍，低於 S&P 降評門檻 4.5 倍 [本專案：20261226_Oracle個股模型_v0.7.1.xlsx CF!D8、E8][本專案：oracle_facts_20261007.json rating.sp]；FY2027–FY2031 自由現金流扣股利合計基準 +1,303 億、保守 +488 億美元；模型納入 2026-11 的股債增資後，五年內不需再發新債、新股或高息債 [本專案：20261225_Oracle個股模型_v0.7.0.xlsx CF!D4、E4、D5、E5、D12、D13、D15、D9、E9]｜信評動作與債券、股權發行
+- 營收與交付時程｜基準 FY2027 營收 913.5 億美元，高於公司指引下限 900 億（保守情境 893.8 億，略低）[本專案：20261226_Oracle個股模型_v0.7.1.xlsx Recon!E20、G20、B20]；各站點延誤再加 6 個月對加權目標價影響不到 1% [本專案：20261225_Oracle個股模型_v0.7.0.xlsx Sens!D7、F7]｜Jupiter 天然氣管線與 Abilene 交付、FY27Q3 財報
 - 估值｜目標價與評等見地圖可投資性頁與個股閱讀頁｜—
 - 自用 AI 讀法不適用｜Oracle 的 AI 產能幾乎全數對外出租，模型不設自用 AI 讀法 [本專案：oracle/docs/reports/20261027_oracle_v0.4_分部架構.md 修正一]｜—
 

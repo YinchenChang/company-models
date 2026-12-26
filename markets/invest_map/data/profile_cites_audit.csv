@@ -1,1 +1,22 @@
-﻿map,profile
+﻿map,profile,tag,old,cur,status,detail
+compute,AMZN.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Val!C35、Val!D35],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,MSFT.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Val!C35、Val!D35],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!I4；Derived＝×4],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L11、Q!I11；Derived＝÷Q!L10、Q!I10],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L4、Q!I4；Derived],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L5、Q!I5；Derived],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L6、Q!I6；Derived],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L7、Q!I7；Derived],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L8、Q!I8；Derived],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L9、Q!I9；Derived],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L10、Q!I10、Q!L14、Q!L15],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!K4、Q!L4、Q!B36；Derived],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Q!L16、Q!L20],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx README!A2],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Val!C35、D35],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Thesis!C132、C128、C134、C138、D132、D134、D138；Val!C9],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,DIFF,Thesis!C134 值 0.356437962037513→0.310620752690287；Thesis!C138 值 0.143332451589011→0.110085520960998；Thesis!D134 值 0.337975059379118→0.300971841004369；Thesis!D138 值 0.131209556584474→0.105742649359493
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Sens!D4、F4],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,DIFF,Sens!D4 值 -0.218285662313644→-0.225474494160295；Sens!F4 值 0.43657132462729→0.450948988320587
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx CF!D8、E8],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx CF!D4、E4、D5、E5、D12、D13、D15、D9、E9],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,DIFF,CF!D4 值 130.322603966081→109.63006186655；CF!E4 值 48.7531596519351→69.2728220859671；CF!D5 值 0→6.1720095715715；CF!D12 值 20.000000052→26.1720096235715；CF!D15 值 '未超出'→'FY2028 '
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Recon!E20、G20、B20],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,SAME,
+compute,ORCL.md,[本專案：20261225_Oracle個股模型_v0.7.0.xlsx Sens!D7、F7],20261225_Oracle個股模型_v0.7.0.xlsx,20261226_Oracle個股模型_v0.7.1.xlsx,DIFF,Sens!D7 值 -0.0058345037007268→-0.00603848632868642；Sens!F7 值 0.00328512353359911→0.003418686713345

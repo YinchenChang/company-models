@@ -56,8 +56,8 @@ asof: 2026-12-26
 | 新易盛 | 光模組 | 2025 光模組營收 US$3.5B，排名高於 Coherent（LightCounting） | [本專案：20261225_Coherent個股模型_v0.5.xlsx In!E110] |
 | Lumentum | 雷射元件、OCS | 本專案未建立對比份額 | — |
 
-- 本專案網通模型：AI 可插拔光模組市場 CY2026 US$29.8B → CY2027 41.3B → CY2028 58.0B [本專案：20261225_Coherent個股模型_v0.5.xlsx Units!C4:E4]。
-- CPO 光學市場 CY2026 US$0.3B → CY2029 11.7B，模型假設 Coherent 拿 10%／15%／20% [本專案：20261225_Coherent個股模型_v0.5.xlsx Units!C5、Units!F5；In!E31:E33]。
+- 本專案網通模型：AI 可插拔光模組市場 CY2026 US$29.8B → CY2027 39.6B → CY2028 47.4B [本專案：20261225_Coherent個股模型_v0.5.xlsx Units!C4:E4]。
+- CPO 光學市場 CY2026 US$0.3B → CY2029 9.6B，模型假設 Coherent 拿 10%／15%／20% [本專案：20261225_Coherent個股模型_v0.5.xlsx Units!C5、Units!F5；In!E31:E33]。
 - PhotonLink（CPO／NPO）與公司五年長約營收：CY2027 US$0.6B、CY2028 2.0B、CY2029 3.0B（低／高 0.4–0.8、1.2–3.0、1.5–5.0）；長約只認一部分 [本專案：20261225_Coherent個股模型_v0.5.xlsx In!D162:F164、H163]。
 - 份額相對值假設 CY2027–29 為 1.16／1.20／1.20（磷化銦產能倍增、1.6T 提前）；新易盛、中際旭創搶 1.6T 是下行路徑 [本專案：20261225_Coherent個股模型_v0.5.xlsx In!E28:E30、Sens!B5]。
 
@@ -94,9 +94,9 @@ asof: 2026-12-26
 - 2026-08-12｜FY2026 財報：第四季營收 US$2.05B、全年 7.12B、non-GAAP EPS 5.61；第一季指引營收 2.2–2.4B、non-GAAP EPS 1.85–2.05 [本專案：20261225_Coherent個股模型_v0.5.xlsx In!E41、Q!C4、Q!C19、In!I53、In!I56]
 
 ## 需要觀察的事項
-- 毛利率路徑｜光模組占比上升使毛利率走低案時 FY2028 EPS −19.0%，是最大的單一變數之一 [本專案：20261225_Coherent個股模型_v0.5.xlsx Sens!L8]｜FY2027 Q2 財報
-- 份額｜份額流失（新易盛、中際旭創搶 1.6T）使 FY2028 EPS −17.2% [本專案：20261225_Coherent個股模型_v0.5.xlsx Sens!L5]｜同上，看資料中心季增
-- 加速器顆數情境 C｜FY2028 EPS −19.6%；AI 市場 ×0.8 −13.1% [本專案：20261225_Coherent個股模型_v0.5.xlsx Sens!L19、L12]｜NVIDIA、雲端業者資本支出
+- 毛利率路徑｜光模組占比上升使毛利率走低案時 FY2028 EPS −19.2%，是最大的單一變數之一 [本專案：20261225_Coherent個股模型_v0.5.xlsx Sens!L8]｜FY2027 Q2 財報
+- 份額｜份額流失（新易盛、中際旭創搶 1.6T）使 FY2028 EPS −16.2% [本專案：20261225_Coherent個股模型_v0.5.xlsx Sens!L5]｜同上，看資料中心季增
+- 加速器顆數情境 C｜FY2028 EPS −18.8%；AI 市場 ×0.8 −12.5% [本專案：20261225_Coherent個股模型_v0.5.xlsx Sens!L19、L12]｜NVIDIA、雲端業者資本支出
 - 資料中心／通訊拆分｜兩者金額是推導值，季報後要更新 [本專案：cohr/README.md 最大限制]｜同上
 - CPO／PhotonLink｜CPO 份額歸零不改變 FY2028 EPS（營收改由 PhotonLink 與長約估計撐住），要追蹤的是 PhotonLink 放量 [本專案：20261225_Coherent個股模型_v0.5.xlsx Sens!L10、In!E163]｜PhotonLink 營收自 12 月季開始（公司說法）[本專案：20261225_Coherent個股模型_v0.5.xlsx In!I38]
 

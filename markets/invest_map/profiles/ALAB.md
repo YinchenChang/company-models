@@ -54,7 +54,7 @@ AI 伺服器內部連接晶片商：PCIe 重定時器起家，成長重心正轉
 | Broadcom 等乙太網路 scale-up | scale-up 交換 | 本專案未建立 | — |
 
 - NVLink Fusion 若開放第三方交換晶片，會改變 Scorpio X 的分母；乙太網路 scale-up 可能搶 UALink／PCIe 架構 [本專案：alab/README.md 最大限制；20261224_Astera Labs個股模型_v0.4.xlsx In!I103]。
-- 公司稱採用其平台的設計案，每顆加速器內容逾 1,000 美元；本專案以全部非 NVIDIA、非 TPU 加速器為分母，FY2028 平均只約 208 美元（基準情境 B）至 334 美元（情境 A），即隱含採用率上限約 21%–33% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Recon!B15、C15、D15、E15、F15]。
+- 公司稱採用其平台的設計案，每顆加速器內容逾 1,000 美元；本專案以全部非 NVIDIA、非 TPU 加速器為分母，FY2028 平均只約 191 美元（基準情境 B）至 334 美元（情境 A），即隱含採用率上限約 19%–33% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Recon!B15、C15、D15、E15、F15]。
 
 ## 主要客戶
 - 財報集中度原文口徑（占營收 ≥10% 的客戶；10-Q Q2 2026）：Customer A 29%（Q2 2026）、27%（Q2 2025）、29%（上半年 2026）、20%（上半年 2025）；Customer B 25%（Q2 2026）、<10%（Q2 2025）、21%（上半年 2026）；Customer C 15%、13%、17%（上半年 2026）、19%（上半年 2025）；Customer D 13%、24%、13%（上半年 2026）、23%（上半年 2025）；Customer E <10%（Q2 2026）、11%（Q2 2025）；Customer F <10%（Q2 2026）、12%（Q2 2025）、<10%（上半年 2026）、15%（上半年 2025）。公司註明：列示客戶中有些是為其終端客戶代購的製造夥伴，終端客戶可能在製造夥伴間調整出貨量，故個別直接客戶的集中度可能波動。 [外部・未經本專案檢核：Astera Labs Form 10-Q，期間至 2026-06-30，2026-08-05]
@@ -86,10 +86,10 @@ AI 伺服器內部連接晶片商：PCIe 重定時器起家，成長重心正轉
 - 2026-08-04｜2Q26 財報：營收 US$392M、non-GAAP EPS 0.80；3Q26 指引營收 540–560M、EPS 1.16–1.21；Scorpio 將提前一季成為最大產品線 [本專案：20261224_Astera Labs個股模型_v0.4.xlsx In!E54、In!E60、Sources!A6；alab/README.md v0.2 模型原估 vs 實績表]
 
 ## 需要觀察的事項
-- 情境 C（CY2028–29 顆數 ×0.6＋份額低路徑）｜FY2028 EPS 較情境 B 基準 −71%，最大變數；營業費用彈性高，情境 C 營收下滑時淨利率由 FY2027 的 38% 降到 FY2028 的 25% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L19、PL!E35、F35]｜4Q26 財報（2027-02）
-- Scorpio X 份額｜份額低／高使 FY2028 EPS −33%／+35% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L5、L6]｜同上，看 Scorpio X 放量是否符合公司說法
-- PCIe 等份額｜低／高 −16%／+8%；最大客戶部分轉單 −10% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L7、L8、L9]｜同上
-- 非 NVIDIA scale-up 市場｜×0.8 使 FY2028 EPS −12%；NVLink Fusion 是主要不確定性 [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L14；alab/README.md 最大限制]｜AMD、AWS Trainium 機架出貨
+- 情境 C（CY2028–29 顆數 ×0.6＋份額低路徑）｜FY2028 EPS 較情境 B 基準 −73%，最大變數；營業費用彈性高，情境 C 營收下滑時淨利率由 FY2027 的 38% 降到 FY2028 的 23% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L19、PL!E35、F35]｜4Q26 財報（2027-02）
+- Scorpio X 份額｜份額低／高使 FY2028 EPS −34%／+36% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L5、L6]｜同上，看 Scorpio X 放量是否符合公司說法
+- PCIe 等份額｜低／高 −17%／+9%；最大客戶部分轉單 −9% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L7、L8、L9]｜同上
+- 非 NVIDIA scale-up 市場｜×0.8 使 FY2028 EPS −13%；NVLink Fusion 是主要不確定性 [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Sens!L14；alab/README.md 最大限制]｜AMD、AWS Trainium 機架出貨
 - 毛利率｜模型假設由 FY2026 73.1% 降到 70.0%／69.5%／69.0%（公司長期目標 70%）；毛利率低使 FY2028 EPS −10% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx PL!E9:G9、Sens!L10；20261224_Astera Labs個股模型_v0.4.xlsx Q!H6]｜3Q26 實績 72.4%、4Q26 指引約 72% [本專案：20261224_Astera Labs個股模型_v0.4.xlsx Q!F6、In!H69]
 
 ## 來源

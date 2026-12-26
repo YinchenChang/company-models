@@ -16,9 +16,16 @@ def _why_quanta(m):
     if m.dn_b:
         x = _gapdn(m)
         vol = any(a.startswith("量：") and r_ == m.dn_b[0] for a, v, r_ in m.flips)
-        if x < 0.05:
+        if x < 0.05 and m.rate == "買進":
             t += f"但評等離{m.dn_b[0]}邊界只差目標價 {pct(x, 1)}" + ("，量換低就變" + m.dn_b[0] if vol else "") + "。"
-    t += "⁠2027 年 AI 伺服器成長與利潤率對齊公司 11 月法說，不是獨立推導；2028 年起份額能留住多少是假設，" + ("留不住就變中立。" if m.rate == "買進" else "留不住，目標價會再低。")
+    if m.rate == "中立" and m.up_b and m.up_b[1] / m.tp - 1 < 0.05:
+        ups = [a.split("：")[-1].replace("（高案）", "") for a, v, r_ in m.flips if r_ == m.up_b[0] and a.endswith("（高案）")]
+        t = (f"把握低：離{m.up_b[0]}線只差目標價 {pct(m.calc('重點觀察', f'到{m.up_b[0]}邊界的目標價變動', m.up_b[1] / m.tp - 1, f'{m.up_b[0]}邊界目標價 ÷ {m.tp_cell} − 1'), 1)}"
+             + ("，" + "、".join(ups[:2]) + f"{'任一項' if len(ups) > 1 else ''}照較高的假設就會變{m.up_b[0]}" if ups else "") + "，所以「中立」和「" + m.up_b[0] + "」都站得住。" + t)
+        e = m.summ("重點觀察", "B", "EPS", "EFG")
+        if e[0] > e[1] > e[2]:
+            t += f"擋住買進的是 2027 年以後：基準每股盈餘 2027 年 {fmt(e[0], 1)}、2028 年 {fmt(e[1], 1)}、2029 年 {fmt(e[2], 1)} 元，一路往下。"
+    t += "⁠2027 年 AI 伺服器成長與利潤率參照公司 11 月法說（營收高雙位數成長），不是獨立推導；2028 年起份額能留住多少是假設，" + ("留不住就變中立。" if m.rate == "買進" else "留不住，目標價會再低。")
     return t
 
 
@@ -50,8 +57,9 @@ def _why_foxconn(m):
 
 def _why_wiwynn(m):
     a, b = _dcf_cmp(m)
-    s = m.blk("重點觀察", "B", "緯穎有效份額", nth=1)
-    return (f"模型假設 2027 年客戶自研晶片（ASIC）的出貨成長快過 GPU，讓緯穎的份額由 {pct(s[0], 1)} 升到 {pct(s[1], 1)}，每股盈餘因此大增；2028 年之後持平。這個份額假設是看多的主因：拿掉它，上檔剩一半左右，剛好在強力買進與買進的分界上。"
+    s = m.blk("重點觀察", "B", "緯穎有效份額", nth=1); import rerun, stocklib
+    nt = m.calc("重點觀察", "份額不隨 ASIC 放大的加權目標價", rerun.load("wiwynn", m.tp, stocklib.judge)["notilt"]["tp"], "整本重算：ASIC 傾斜係數設為 1")
+    return (f"模型假設 2027 年客戶自研晶片（ASIC）的出貨成長快過 GPU，讓緯穎的份額由 {pct(s[0], 1)} 升到 {pct(s[1], 1)}，每股盈餘因此大增；2028 年之後持平。這個份額假設是看多的主因：份額不跟著自研晶片放大時，目標價是 {fmt(nt, 0)} 元（{spct(m.U(nt))}，{rating(m.U(nt))}，另行試算）。"
             f"現金流折現比現價{'高' if a >= 0 else '低'} {pct(abs(a), 0)}，同業比較{'高' if b >= 0 else '低'} {pct(abs(b), 0)}。")
 
 

@@ -1,6 +1,6 @@
 """個股閱讀頁共用元件：讀個股模型（計算程式輸出的活頁簿，經 tools/textdb/export_cells.py 轉成文字）、龍捲風圖、頁面骨架。
 只用標準函式庫與 lib.py（Nomics 閱讀頁 v3 的共用元件）。頁上每個數字都經 reg() 登錄來源格。"""
-import csv, os, subprocess, sys, glob, statistics, tempfile
+import csv, json, os, subprocess, sys, glob, statistics, tempfile
 import lib
 from lib import reg, esc, fmt, pct, C, tag, table, card, line_chart, bar_chart, hbar_chart
 
@@ -25,6 +25,21 @@ class WB:
             except ValueError:
                 pass
             self.cells[(r["sheet"], r["cell"])] = v
+        self.overlay()
+
+    def overlay(self):
+        """敏感度快照過期的檔（sens_overlay.json）：Sens 頁換成重跑後的值；只換仍是舊值的格，目標價已變就要求重跑。"""
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sens_overlay.json")
+        o = json.load(open(p, encoding="utf-8")).get(self.rel.split(os.sep)[0]) if os.path.exists(p) else None
+        if not o:
+            return
+        same = lambda a, b: a == b or (isinstance(a, float) and isinstance(b, (int, float)) and abs(a - b) <= 1e-9 * max(1, abs(b)))
+        old = [c for c, (a, b) in o["cells"].items() if same(self.cells.get(("Sens", c)), a) and not same(self.cells.get(("Sens", c)), b)]
+        if not old:   # 模型已用新快照重建
+            return
+        judge(same(self.cells[tuple(o["target_cell"].split("!"))], o["target"]), "敏感度快照過期：sens_overlay.json 是另一個目標價時跑的，要重跑")
+        for c in old:
+            v = o["cells"][c][1]; self.cells[("Sens", c)] = float(v) if isinstance(v, (int, float)) else v
 
     def raw(self, sheet, cell):
         return self.cells.get((sheet, cell))

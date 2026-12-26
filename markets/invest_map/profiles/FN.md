@@ -55,7 +55,7 @@ asof: 2026-12-26
 | Coherent、新易盛、Lumentum | 光模組 | 與中際旭創、Fabrinet 以外的市場合計 CY2026 US$14.6B | [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Units!C10] |
 
 - 網通比對檔提醒：Fabrinet 代工 NVIDIA 光學，與 NVIDIA 網通營收有重複計算風險 [本專案：先驗比對_網通_20261008.md 資料限制]。
-- 本專案網通模型：AI 可插拔光模組市場 CY2026 US$29.8B → CY2028 58.0B [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Units!C4、Units!E4]。
+- 本專案網通模型：AI 可插拔光模組市場 CY2026 US$29.8B → CY2028 47.4B [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Units!C4、Units!E4]。
 
 ## 主要客戶
 - 10-K 口徑：FY2026 有四家客戶各占營收 10% 以上、合計 57.4%（FY2025 兩家合計 45.8%；FY2024 兩家合計 48.5%）。 [外部・未經本專案檢核]
@@ -91,10 +91,10 @@ asof: 2026-12-26
 
 ## 需要觀察的事項
 - Pillar Two 補充稅｜non-GAAP 每股盈餘不含這筆稅；計入時基準情境 FY2028 EPS −11.5% [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Sens!L19]（目標價兩種方法都已扣 [本專案：fabrinet/README.md v0.4]）｜FY2027 Q2 財報（約 2027-02）
-- 光模組份額｜NVIDIA 占比下滑；份額流失使 FY2028 EPS −7.1% [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Sens!L5]｜同上，看光模組與其他是否續降
+- 光模組份額｜NVIDIA 占比下滑；份額流失使 FY2028 EPS −6.6% [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Sens!L5]｜同上，看光模組與其他是否續降
 - 新廠爬坡毛利率｜毛利率低使 FY2028 EPS −6.9% [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Sens!L8]｜Building 10 2027 年初完工
 - DCI、HPC 成長｜假設 FY2028 DCI +20%、HPC +15%，起算金額來自法說轉述 [本專案：20261225_Fabrinet個股模型_v0.4.xlsx In!E71、In!E74、In!E50、In!E54]｜同上
-- 顆數情境｜情境 C 全部使 FY2028 EPS 比基準低 16.3% [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Sens!L21]｜NVIDIA、雲端業者資本支出
+- 顆數情境｜情境 C 全部使 FY2028 EPS 比基準低 16.6% [本專案：20261225_Fabrinet個股模型_v0.4.xlsx Sens!L21]｜NVIDIA、雲端業者資本支出
 
 ## 來源
 1. 本專案：`fabrinet/README.md`；`fabrinet/dist/20261225_Fabrinet個股模型_v0.4.xlsx`（Q、Units、In、Sens）；AI半導體 `先驗比對_網通_20261008.md`；`markets/invest_map/data/universe_ai_semis_v0.2.2.csv`
