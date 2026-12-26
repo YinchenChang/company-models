@@ -25,8 +25,8 @@ Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics 各一張給
 | 頁 | 資料 | 跟著資料走的方式 |
 |---|---|---|
 | Tokenomics | `data/tokenomics_names_snapshot_v22_6.json`（Tokenomics repo 的名稱快照副本） | 固定版本；Tokenomics 升版後照 `data/SOURCE.md` 更新 |
-| Wattonomics | `wattonomics/data/wattonomics_snapshot_v0.4.0.json` | 固定版本（檔名寫在程式裡）；現行快照換版時 `check.py` 印提醒 |
-| Siliconomics | `siliconomics/data/siliconomics_snapshot_v0.24.json`、`siliconomics/data/baseline_status.json` | 快照固定版本，換版時 `check.py` 印提醒；`baseline_status.json` 一改，核對就不過 |
+| Wattonomics | `wattonomics/data/wattonomics_snapshot_v0.5.0.json` | 檔名寫在程式裡，必須等於 `CURRENT_SNAPSHOT`，否則 `check.py` 不過 |
+| Siliconomics | `siliconomics/data/siliconomics_snapshot_v0.24.json`、`siliconomics/data/baseline_status.json` | 快照檔名寫在程式裡，必須等於 `CURRENT_SNAPSHOT`；`baseline_status.json` 一改，核對就不過 |
 | Adoptonomics | `software_ai/adoptonomics/data/*.csv` | 直接讀現行檔；資料一改，核對就不過 |
 | Robonomics | `physical_ai/lines/*/dist/` 各線最新成品 xlsx 的「下游取數」表 | 直接讀現行檔；各線升版，核對就不過 |
 
@@ -54,7 +54,7 @@ bash tools/nomics_pages/publish_nomics_pages.sh          # dry run，看會變�
 bash tools/nomics_pages/publish_nomics_pages.sh --push   # 發布（對外發布需專案負責人明確指示）
 ```
 
-- Wattonomics、Siliconomics 換讀新版快照：改產生程式裡的快照檔名，再照上面做。`check.py` 的「提醒」只是告知現行快照比閱讀頁讀的新，不算失敗；什麼時候更新閱讀頁由負責的工作線決定（原則：有新訊息或季報更新時更新即可）。
+- Wattonomics、Siliconomics 換版時，同一個 PR 要把閱讀頁改讀新版快照，再照上面做，並重看靠這些數字的每句敘述。沒有換讀，`check.py` 就不過。理由：2026-12-26 發現兩頁落後模型一到兩版，而舊做法只印提醒、沒人處理。
 - 只因資料改動而核對不過、來不及重寫文字時：先重產並提交（頁上的數字會是新的），在 PR 說明寫明「文字待核對」，發布前補完獨立核對。
 
 ## 與其他發布腳本的關係
