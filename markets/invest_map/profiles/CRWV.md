@@ -92,6 +92,7 @@ AI 算力雲（neocloud）：向 NVIDIA 買 GPU、向房東租機房，把整櫃
 - 註：Class B 約占股數 16.8%、占投票權約 66.9%（2026-07-31，10-Q 封面）。13G 基準不同：Magnetar 14.9% of Class A（2026-04-30）、NVIDIA 11.5%（2026-01-23）、Intrator 10.1%（2026-08-14）。Yahoo 與 proxy 的百分比不可直接互比。 [外部・未經本專案檢核：sec-api：CoreWeave ownership and votes（彙整 2026 DEF 14A），日期未載]
 
 ## 近期重大事件
+- 2026-12-11｜間接子公司 CoreWeave Financing DDTL IV-V, LLC 簽署 US$43.47 億延遲提款定期貸款（DDTL 4.5，12-14 公告）：2032-12-11 到期、SOFR + 3.00%，評等 A-（Fitch）／Baa1（Moody's）／A (low)（DBRS）；公司稱為無追索權，母公司僅就特定不當行為提供有限擔保｜主要支應履行客戶合約所需的 GPU 伺服器與基礎設施資本支出 [外部新聞：公司公告（SEC 8-K）]
 - 2026-12-09｜完成承銷股權增資交割（12-07 定價）：發行 700 萬股 Class A 普通股、4,300 萬份預付認股權證及 5,000 萬份認股權證（履約價 US$95），每單位 US$60｜擴充現金，同時帶來即時與潛在稀釋 [外部新聞：公司公告（定價新聞稿）]
 - 2026-11-10｜3Q26 財報：營收 US$36.61 億（去年同期 US$13.65 億，季增逾 US$10 億）；調整後營益率提前一季達雙位數（10%）；預期未來三個月收到約 US$90 億客戶預付款與押金｜算力租賃變現與資金來源 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-22｜股價單日跌逾 10%、收 $55.60，創 52 週新低；當週 Bernstein 下調評等的報導與融資疑慮並陳 [外部新聞：GuruFocus；Motley Fool]
@@ -99,7 +100,6 @@ AI 算力雲（neocloud）：向 NVIDIA 買 GPU、向房東租機房，把整櫃
 - 2026-10-14～10-21｜債券殖利率升至約 15–16%、5 年 CDS 報 1,115bps；美國 9 月 CPI 高於預期、10 年期公債約 5.28%，市場擔心 10/27–28 升息；股價單週跌約 25%，10 月至 10-22 累計約 −35% [外部新聞：CNBC；Forbes；Kalkine]
 - 2026-10-14｜Gartner 預測 2030 年前八成以上 neocloud 將無法獨立經營，同業（Nebius、IREN）同步重挫 [外部新聞：Foreign Policy Journal；Invezz]
 - 2026-09｜發行 2033 年可轉債本金 4.2bn（含超額配售；10-Q 附註 10 有效利率約 3%），並設最多 35 百萬股的股權分銷計畫（前三季尚未出售）[本專案：20261207_CoreWeave個股模型_v5.0.8.xlsx Debt!A18、D18、E18；In!I9]
-- 2026-08-11｜Q2 財報：營收 2.575bn（+112%）、backlog 約 104bn，另有 Q3 初逾 25bn 新承諾；新增 Jane Street 1bn 策略投資 [外部新聞：01net 轉載公司新聞稿]
 
 ## 需要觀察的事項
 - 每 MW 年收入｜本專案反向 DCF（以現價 US$39.51〔2026-11-20 收盤〕計）：現價需 FY2030 情境 B 每 MW 年收入 11.83，比模型基準 11.22 高 5.4%；公司稱新約 20–25 [本專案：20261207_CoreWeave個股模型_v5.0.8.xlsx RevDCF!G5、H5、I5；In!E176、E177]；公司宣稱的新約價格是否反映在合約與營收是關鍵｜下一次財報（Q4 2026）
@@ -121,3 +121,5 @@ AI 算力雲（neocloud）：向 NVIDIA 買 GPU、向房東租機房，把整櫃
 10. [CoreWeave 管理層](https://de.marketscreener.com/kurs/aktie/COREWEAVE-INC-185380761/unternehmen-management/)（MarketScreener，擷取 2026-10-25）
 11. [CoreWeave Q3 2026 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm)（2026-11-10）
 12. [CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering](https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-the-Pricing-of-a-3-0-Billion-Equity-Offering/default.aspx)（2026-12-07）
+13. [CoreWeave 8-K：DDTL 4.5 信貸協議](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm)（2026-12-14）
+14. [CoreWeave 8-K 附件 99.1：DDTL 4.5 新聞稿](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/ex991ddtl45.htm)（2026-12-14）

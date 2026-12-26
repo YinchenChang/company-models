@@ -77,6 +77,7 @@ asof: 2026-11-30
 - 口徑：無資料，不推估。
 
 ## 近期重大事件
+- 2026-12-14｜宣布與一家美國領先 AI 公司達成 7 年期逾 US$86 億協議：含 12-10 簽署的約 US$79 億 CPU 運算基礎設施合約（每批交付起 84 個月承諾期，預計 2027 年第二季底交付約 45%、2027 年底全數部署）與逾 US$7.5 億雲端服務額度擴充；新增資本支出約 US$23 億（約半數 4Q26、約 40% 1H27、餘額 3Q27）｜公司稱平均年合約值逾 US$12 億；逾期交付客戶可獲折扣，超過特定期限可終止未交付部分 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-05｜2026 Q3 財報：營收 US$782.5M（+39%，高於指引上緣 6.2%）；全年營收指引上調至 US$2,963–2,964M；Q4 營收指引 US$845–846M [本專案：data/research_cloudflare.md (7)(11)]
 - 2026-10｜新簽運算與機房承諾 US$461.1M（3–10 年，未折現）[本專案：data/research_cloudflare.md (8)]
 - 2026｜Investor Day（月日研究包未載）：管理層長期目標營業利益率 30%、自由現金流率 30%–35%，並提出 2028 年底前年化營收 US$5,000M、2028 年達 GAAP 獲利（投影片配對為推定）[本專案：data/research_cloudflare.md (7)]
@@ -96,3 +97,5 @@ asof: 2026-11-30
 2. [Cloudflare Form 10-Q（2026-09-30）](https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm)（2026-11）
 3. [Cloudflare 2026 Q3 財報新聞稿（8-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000060/q326exhibit991.htm)（2026-11-05）
 4. [Cloudflare 2025 Q4 財報新聞稿](https://cloudflare.net/files/doc_financials/2025/q4/Q4-25-Exhibit-99-1_FINAL.pdf)（2026-02）
+5. [Cloudflare 8-K 附件 99.1：7 年期 AI 協議](https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/net8k12142026exhibit991.htm)（2026-12-14）
+6. [Cloudflare 8-K：CPU 運算基礎設施合約](https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm)（2026-12-14）

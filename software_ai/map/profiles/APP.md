@@ -86,6 +86,8 @@ asof: 2026-11-23
 - 年度股東大會資料（2026-03-31）：Vanguard Group 持 A 股 8.2%、BlackRock 7.0%、Angel Pride Holdings Limited 5.6%；Foroughi 持 B 股 92.5%、占總表決權 61.6% [外部・未經本專案檢核：AppLovin 2026 PRE 14A，2026-03-31]。
 
 ## 近期重大事件
+- 2026-12-18｜註冊地由德拉瓦遷至內華達，太平洋時間 11:11 a.m. 生效；業務與管理層不變，Class A／B 股各以 1:1 自動轉換｜8-K 載明部分股東權利因遷冊而改變 [外部新聞：公司公告（SEC 8-K）]
+- 2026-12-16｜與 Criteo S.A.（CRTO）簽賣權協議，提出具約束力收購要約：每股 US$27.50 全現金，股權價值約 US$15 億（扣除 Criteo 2026-09-30 現金與有價證券後約 US$12 億），以自有現金支應；須先完成法國員工代表會諮詢，再經監管審查與股東核准，預計 2027 年中完成｜可取得 Criteo 約 17,000 家成效型廣告主並拓展歐盟消費廣告 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-04｜公布 2026Q3 財報：營收 2,184.815（US$M），年增 55%；2026Q4 指引營收 2,365–2,395；管理層稱新模型進度不按固定節奏 [本專案：research_applovin.md 第 3、5 節；Recon!C12:D12]。同日董事會把買回授權增加 32 億美元，總額 36 億美元 [外部新聞：MarketScreener、PPC Land]。
 - 2026-10-29｜多數表決權股東書面同意，將公司註冊地由德拉瓦改為內華達，股票仍以 APP 在 Nasdaq 交易；資訊聲明為預備稿，生效日未定 [外部新聞：SEC PRE 14C 資訊聲明]。
 - 2026-10-07｜股東衍生訴訟提出，接續 2026-09-16 的證券集體訴訟；指控稱管理層對模型改善速度與生成式廣告工具時程陳述不實，公司稱無理由並將抗辯；集體訴訟期間為 2026-02-12 至 2026-08-05 [本專案：research_applovin.md 第 8 節；外部新聞：PPC Land、PR Newswire]。
@@ -113,3 +115,5 @@ asof: 2026-11-23
 10. [Nasdaq／Zacks：APP Stock Falls 17% Since Q2 Earnings](https://www.nasdaq.com/articles/app-stock-falls-17-q2-earnings-it-buy-after-pullback)（2026-08-10）
 11. [Stocktwits：APP Stock Plunges After-Hours（財務長談 SEC 調查）](https://stocktwits.com/news-articles/markets/equity/app-stock-plunges-28-after-hours-on-revenue-miss-and-soft-guidance-but-cfo-says-sec-probe-on-firm-now-closed/cZoI49mRJeZ)（2026-08-05）
 12. [Simply Wall St：AppLovin 管理層](https://simplywall.st/stocks/us/software/nasdaq-app/applovin/management)（查閱日 2026-11-23）
+13. [AppLovin 8-K：遷冊內華達](https://www.sec.gov/Archives/edgar/data/1751008/000175100826000082/app-20261218.htm)（2026-12-18）
+14. [AppLovin 8-K 附件 99.1：收購 Criteo 要約](https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026dex991.htm)（2026-12-16）

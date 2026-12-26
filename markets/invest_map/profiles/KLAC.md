@@ -86,6 +86,7 @@ asof: 2026-10-25
 - 來源 4 的排序依申報價值；若第 8 名實際股數約 3,640 萬股，則排序按股數應介於第 8–9 名之間。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-17｜董事會任命前 Broadcom 財務長暨會計長 Kirsten M. Spears 為董事及審計委員會成員，即日生效（12-18 申報）｜董事會人事異動 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-28｜FY2027 第一季財報：營收 US$4,136M、GAAP EPS US$1.18；第二季指引營收 US$4.7B±0.2B、GAAP EPS US$1.41 [本專案：20261206_科磊個股模型_v0.4.8.xlsx Q!A2、I4、I26、B32、B34]
 - 2026-07-28｜FY2026 第四季：營收 US$3,658M、GAAP EPS US$1.04；全年營收 US$13,579M、EPS US$3.66 [本專案：20261206_科磊個股模型_v0.4.8.xlsx Q!F4、F26、H4、H26]
 - 2026-07-28｜法說：CY2026 WFE 上調到 low $150B；下半年營收約比上半年高 20%；先進封裝 CY2026 約 US$1.1B [本專案：20261206_科磊個股模型_v0.4.8.xlsx Recon!B13、In!I5、H8]｜在手訂單約 US$12.5B [外部新聞：TIKR]
@@ -101,3 +102,4 @@ asof: 2026-10-25
 1. 本專案：`klac/README.md`（v0.3，2026-10-31）；`klac/dist/20261206_科磊個股模型_v0.4.8.xlsx`（In、Q、Units、Recon 頁）
 2. 本專案：`先驗與比對/先驗比對_設備材料_20261022.md`、`先驗比對_TEL_20261023.md`；`markets/invest_map/data/universe_ai_semis_v0.2.2.csv`
 3. [TIKR：KLA Q4 earnings hit a record $3.66 billion](https://www.tikr.com/blog/kla-corporations-q4-earnings-hit-a-record-3-66-billion-the-guide-points-higher-still)（2026-07-29）
+4. [KLA 8-K：董事任命](https://www.sec.gov/Archives/edgar/data/319201/000119312526501779/d192295d8k.htm)（2026-12-18）

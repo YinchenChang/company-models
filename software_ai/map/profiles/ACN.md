@@ -97,6 +97,7 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 - 口徑：機構持股彙整（來源為持股資料庫，非公司年報）；表格本身未標資料基準日，頁面更新日 2026-10-08。Vanguard 分列兩個管理實體，合併約 10.7%。內部人持股約 0.04%。未取得 10-K 或委託書的 5% 以上股東表，未找到官方口徑 [外部・未經本專案檢核：Simply Wall St，2026-10-08]。
 
 ## 近期重大事件
+- 2026-12-17｜FY2027 第一季財報（截至 11-30）：營收 US$194.4 億（美元年增 4%、當地幣 5%）、新訂單 US$214.5 億（年增 2%）、GAAP 營益率 17.2%（較去年 GAAP 增 190 bps，較去年調整後增 20 bps）、稀釋 EPS US$4.06（較去年 GAAP 增 15%，較去年調整後增 3%）、自由現金流 US$0.8B；維持 FY27 當地幣營收 +3%～6% 與自由現金流 US$11.0–11.8B｜FY27 稀釋 EPS 指引由 US$14.39–14.81 下調至 US$14.11–14.53，公司稱完全來自匯率假設 [外部新聞：公司公告（SEC 8-K）]
 - 2026-12-07｜策略暨重塑服務長 Manish Sharma 兼任美洲區執行長；原美洲區執行長 John Walsh 經外部律師獨立調查發現未揭露之違反公司政策私人關係遭解職（公司稱與營運、客戶及財務無關）｜最大營收區域領導層突發異動 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-20｜宣布收購美國營建顧問公司 Avicado（190 人以上，財務條件未揭露），併入 Accenture Construct。併購持續是成長來源 [外部新聞：Accenture Newsroom]
 - 2026-10-01｜FY2026 第四季與全年財報：Q4 營收 US$18.7B，新訂單 US$22.2B；全年營收 US$74.2B、新訂單 US$84.5B；FY2027 指引當地幣營收 +3%～6%、稀釋 EPS US$14.39～14.81 [外部新聞：Constellation Research；本專案：research_accenture.md (3)、facts_accenture.csv 指引]。盤中股價大漲 [外部新聞：Motley Fool]
@@ -127,3 +128,4 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 11. [Accenture 持股（Simply Wall St）](https://simplywall.st/stocks/us/software/nyse-acn/accenture/ownership)（2026-10-08）
 12. [Accenture 公司事實頁](https://newsroom.accenture.com/fact-sheet)（2026-11）
 13. [Accenture Form 8-K 附件 99](https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn12-06x20268xkexhibit.htm)（2026-12-07）
+14. [Accenture 8-K 附件 99：FY27 第一季財報](https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/q1fy27earnings8-kexhibit.htm)（2026-12-17）

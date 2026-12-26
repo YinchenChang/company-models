@@ -87,6 +87,7 @@ asof: 2026-11-17
 - 口徑：資料商彙整的機構與大股東持股，資料日期未明載；美國政府約 7% 持股尚待交割，未計入 [外部・未經本專案檢核：Simply Wall St；本專案：gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx In!H70]。
 
 ## 近期重大事件
+- 2026-12-10｜子公司 GF U.S. 與美日投資倡議（最高提供 US$210 億資金）下的 ProjectCo 簽 20 年期管理、建置與營運協議，負責紐約 Malta 新廠 Fab 8.2；建置與營運成本由 ProjectCo 承擔並原則上持有資產，首期已注資 US$3.04 億（涵蓋至 2027 年第一季）（12-14 申報）｜格芯無出資義務，收取服務費（部分與績效連動，金額未揭露） [外部新聞：公司公告（SEC 6-K）]
 - 2026-12-08｜與美國商務部簽證券發行協議，以每股 US$31.6965 發行 9,464,767 股普通股予商務部，附轉讓與表決權限制（12-10 申報）｜向美國政府發行新股，股本稀釋 [外部新聞：公司公告（SEC 6-K）]
 - 2026-11-04｜3Q26 財報：營收 US$1.899B、營業利益 US$0.230B、IFRS 淨損 US$0.270B（含 US$0.441B 非現金股份發行費用）；4Q26 指引營收約 US$2.0B、IFRS 毛利率 30.7% [本專案：gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx Q!E4、Q!E12、Q!E17、Q!F4、Q!F10]
 - 2026-11-04｜3Q26 法說：2027 年淨資本支出約 US$4B、稼動率高 80%、2027 年混合 ASP 與產品組合約 +10%、矽光子 2027 年底年化約 US$1B [本專案：gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx In!H135、In!H41、Sources!A6；Interested-party：Webull 轉載逐字稿]
@@ -110,3 +111,4 @@ asof: 2026-11-17
 5. [Simply Wall St：格芯持股](https://simplywall.st/stocks/us/semiconductors/nasdaq-gfs/globalfoundries/ownership)（頁面更新 2026-09-29）
 6. [Webull：3Q26 法說逐字稿轉載](https://www.webull.com/news/15866071678360576)
 7. [GlobalFoundries Form 6-K](https://www.sec.gov/Archives/edgar/data/1709048/000170904826000270/a6-ksiaxdec2026.htm)（2026-12-08）
+8. [GlobalFoundries 6-K：Fab 8.2 協議](https://www.sec.gov/Archives/edgar/data/1709048/000170904826000275/a6-kfilingxfab82signing.htm)（2026-12-14）
