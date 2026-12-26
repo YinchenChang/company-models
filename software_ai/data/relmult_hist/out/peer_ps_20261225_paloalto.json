@@ -1,0 +1,33 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/paloalto.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "paloalto": {
+   "ticker": "PANW",
+   "own_ps": 33.0319,
+   "groups": {
+    "all": {
+     "peer_median_ps": 13.5191,
+     "n_peers": 3,
+     "n_listed": 3,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "FTNT": 18.8448,
+      "ZS": 13.5191,
+      "CHKP": 6.8594
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 7.29,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.8544718792866941,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/veeva.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "veeva": {
+   "ticker": "VEEV",
+   "own_ps": 12.4809,
+   "groups": {
+    "all": {
+     "peer_median_ps": 4.6053,
+     "n_peers": 8,
+     "n_listed": 8,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CRM": 2.7524,
+      "IQV": 2.6339,
+      "WDAY": 3.8117,
+      "NOW": 5.3989,
+      "TRI": 5.8872,
+      "RELX": 5.8171,
+      "WKL": 3.5708,
+      "VRSK": 8.6918
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 5.7700000000000005,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.20185441941074533,
+     "note": ""
+    }
+   }
+  }
+ }
+}

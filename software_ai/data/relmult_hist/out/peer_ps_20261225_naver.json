@@ -1,0 +1,35 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/naver.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "naver": {
+   "ticker": "NAVER",
+   "own_ps": 1.8644,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.5256,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "GOOGL": 7.6386,
+      "META": 7.8117,
+      "PINS": 2.5256,
+      "KAKAO": 1.6736,
+      "LYCORP": 1.696
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 2.31,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.09333333333333327,
+     "note": ""
+    }
+   }
+  }
+ }
+}

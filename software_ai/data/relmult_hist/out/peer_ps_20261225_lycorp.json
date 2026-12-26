@@ -1,0 +1,113 @@
+{
+ "as_of": "2026-12-25",
+ "source": "data/relmult_hist/peer_ps.d/20261225/lycorp.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "lycorp": {
+   "ticker": "LYCORP",
+   "own_ps": 1.696,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.24715,
+     "n_peers": 10,
+     "n_listed": 10,
+     "missing": [],
+     "n_stale": 4,
+     "stale": [
+      "NAVER(2026-12-24)",
+      "META(2026-12-24)",
+      "PYPL(2026-12-24)",
+      "XYZ(2026-12-24)"
+     ],
+     "peers": {
+      "CYBERAGENT": 0.6531,
+      "RECRUIT": 5.6098,
+      "NAVER": 1.8644,
+      "META": 7.8117,
+      "RAKUTEN": 0.499,
+      "ZOZO": 4.1938,
+      "MERCARI": 2.6299,
+      "MONOTARO": 3.1533,
+      "PYPL": 1.3844,
+      "XYZ": 1.7493
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 2.18,
+      "n_peers": 7
+     },
+     "change_vs_db": 0.030802752293577873,
+     "note": ""
+    },
+    "Media": {
+     "peer_median_ps": 3.7371,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 2,
+     "stale": [
+      "NAVER(2026-12-24)",
+      "META(2026-12-24)"
+     ],
+     "peers": {
+      "CYBERAGENT": 0.6531,
+      "RECRUIT": 5.6098,
+      "NAVER": 1.8644,
+      "META": 7.8117
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 2.18,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.7142660550458713,
+     "note": ""
+    },
+    "Commerce": {
+     "peer_median_ps": 2.8916000000000004,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "RAKUTEN": 0.499,
+      "ZOZO": 4.1938,
+      "MERCARI": 2.6299,
+      "MONOTARO": 3.1533
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 3.255,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.1116436251920121,
+     "note": ""
+    },
+    "Strategic": {
+     "peer_median_ps": 1.3844,
+     "n_peers": 3,
+     "n_listed": 3,
+     "missing": [],
+     "n_stale": 2,
+     "stale": [
+      "PYPL(2026-12-24)",
+      "XYZ(2026-12-24)"
+     ],
+     "peers": {
+      "RAKUTEN": 0.499,
+      "PYPL": 1.3844,
+      "XYZ": 1.7493
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.52,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.0892105263157894,
+     "note": ""
+    }
+   }
+  }
+ }
+}

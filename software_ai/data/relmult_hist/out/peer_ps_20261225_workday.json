@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/workday.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "workday": {
+   "ticker": "WDAY",
+   "own_ps": 3.8117,
+   "groups": {
+    "all": {
+     "peer_median_ps": 3.4185,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CRM": 2.7524,
+      "NOW": 5.3989,
+      "ADBE": 3.0576,
+      "INTU": 3.4185,
+      "SAP": 5.3634,
+      "TEAM": 4.6914,
+      "HUBS": 2.1918
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.03,
+      "n_peers": 7
+     },
+     "change_vs_db": -0.15173697270471476,
+     "note": ""
+    }
+   }
+  }
+ }
+}

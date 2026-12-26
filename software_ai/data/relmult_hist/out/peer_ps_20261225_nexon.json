@@ -1,0 +1,39 @@
+{
+ "as_of": "2026-12-25",
+ "source": "data/relmult_hist/peer_ps.d/20261225/nexon.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "nexon": {
+   "ticker": "NEXON",
+   "own_ps": 5.0434,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.1659,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 1,
+     "stale": [
+      "TTWO(2026-12-24)"
+     ],
+     "peers": {
+      "CAPCOM": 8.2934,
+      "NINTENDO": 4.9872,
+      "KONAMI": 7.5534,
+      "SQUAREENIX": 4.1304,
+      "BANDAINAMCO": 3.3497,
+      "KOEITECMO": 7.8087,
+      "TTWO": 6.1659
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 6.05,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.019157024793388322,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "as_of": "2026-12-25",
+ "source": "data/relmult_hist/peer_ps.d/20261225/trendmicro.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "trendmicro": {
+   "ticker": "TRENDMICRO",
+   "own_ps": 3.7093,
+   "groups": {
+    "all": {
+     "peer_median_ps": 9.1873,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 4,
+     "stale": [
+      "CHKP(2026-12-24)",
+      "GEN(2026-12-24)",
+      "QLYS(2026-12-24)",
+      "FTNT(2026-12-24)"
+     ],
+     "peers": {
+      "CHKP": 6.8594,
+      "GEN": 3.7244,
+      "QLYS": 11.5152,
+      "FTNT": 18.8448
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 5.92,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.5519087837837839,
+     "note": ""
+    }
+   }
+  }
+ }
+}
