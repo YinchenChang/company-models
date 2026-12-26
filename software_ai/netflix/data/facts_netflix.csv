@@ -269,7 +269,7 @@
 購置物業及設備,348.552,百萬美元,FY2023,US GAAP 合併,Netflix 股東信（https://www.sec.gov/Archives/edgar/data/1065280/000106528025000033/ex991_q424.htm）,2026-12-21,Verified,
 購置物業及設備,439.538,百萬美元,FY2024,US GAAP 合併,Netflix 股東信（https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm）,2026-12-21,Verified,
 購置物業及設備,688.22,百萬美元,FY2025,US GAAP 合併,Netflix 股東信（https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm）,2026-12-21,Verified,
-股價（NFLX 收盤，美元）,64.75,美元,2026-12-23,收盤（Yahoo Finance 日線，未還原股利）；一拆十後,software_ai/data/px/closes_20261223.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51621342642））,2026-12-21,Verified,
+股價（NFLX 收盤，美元）,65.589996,美元,2026-12-24,收盤（Yahoo Finance 日線，未還原股利）；一拆十後,software_ai/data/px/closes_20261225.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51882181322））,2026-12-21,Verified,
 流通股數（2026-09-30）,4106.325903,百萬股,2026-09-30,"10-Q 封面：4,106,325,903 股",https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm,2026-12-21,Verified,
 流通在外選擇權（2026-09-30）,120.175117,百萬股,2026-09-30,加權平均履約價 41.24 美元；2025-12-31 為 127.68 百萬、36.07 美元,https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm,2026-12-21,Verified,
 選擇權加權平均履約價,41.24,美元,2026-09-30,10-Q 股東權益附註,https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm,2026-12-21,Verified,
@@ -297,7 +297,7 @@ GenAI 製作工作流程已用於約 300 部作品（2026）,300,部,2026,Q2'26 
 觀看時數年增（2026 上半年）,0.02,比例,H1'26,Q2'26 股東信：+2%（2025 年 +1.5%）；之後改為每年第一季公布一次,https://www.sec.gov/Archives/edgar/data/1065280/000106528026000211/ex991_q226.htm,2026-12-21,Interested-party,公司自述
 剩餘買回授權,22300,百萬美元,2026-09-30,Q3'26 股東信；Q3 買回 63.9 百萬股、4.8B,https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/ex991_q326.htm,2026-12-21,Verified,
 β（StockAnalysis，5 年）,1.59,倍,2026-12-18,統計頁 Beta (5Y)；第二來源未取得,https://stockanalysis.com/stocks/nflx/statistics/,2026-12-21,Verified,
-無風險利率（美國 10 年期公債）,0.0508,比例,2026-12-02,殖利率；11-30 至 12-02 上升約 15bp（^TNX 12-01 5.054、12-02 5.076）。FRED 公布 12-02 值後應複核。,software_ai/data/market_params_20261223.json（CBOE 10 年期殖利率指數 ^TNX 收盤 5.076（Yahoo Finance，GitHub Actions run 47047016225））,2026-12-21,Verified,
+無風險利率（美國 10 年期公債）,0.0508,比例,2026-12-02,殖利率；11-30 至 12-02 上升約 15bp（^TNX 12-01 5.054、12-02 5.076）。FRED 公布 12-02 值後應複核。,software_ai/data/market_params_20261225.json（CBOE 10 年期殖利率指數 ^TNX 收盤 5.076（Yahoo Finance，GitHub Actions run 47047016225））,2026-12-21,Verified,
 共識目標價（美元）,83.81,美元,2026-12-11,StockAnalysis：平均 83.81（中位 81.50、低 57、高 126），共識評等 Buy,https://stockanalysis.com/stocks/nflx/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2026 營收,51130,百萬美元,2026-12-11,StockAnalysis,https://stockanalysis.com/stocks/nflx/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2027 營收,56540,百萬美元,2026-12-11,StockAnalysis 摘要框,https://stockanalysis.com/stocks/nflx/forecast/,2026-12-21,Interested-party,賣方預估

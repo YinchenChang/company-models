@@ -241,9 +241,9 @@
 按權益法入賬之投資損益,78.892,百萬人民幣,FY2025,IFRS 合併,美團 2025 年度業績公告（https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf）,2026-12-19,Verified,
 所得稅費用（負＝抵免）,2177.107,百萬人民幣,FY2024,IFRS 合併,美團 2025 年度業績公告（https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf）,2026-12-19,Verified,
 所得稅費用（負＝抵免）,-1483.318,百萬人民幣,FY2025,IFRS 合併,美團 2025 年度業績公告（https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf）,2026-12-19,Verified,
-股價（收盤，港元）,70.949997,港元,2026-12-23,收盤（Yahoo Finance 日線，未還原股利）,Yahoo Finance（GitHub Actions）,2026-12-19,Verified,
-港元兌人民幣（1 人民幣折合港元）,1.1683230925252044,港元/人民幣,2026-12-23,美元兌港元 7.83384 ÷ 美元兌人民幣 6.7052（兩者同日 Yahoo Finance 收盤交叉）,Yahoo Finance（GitHub Actions）（FX_USDHKD、FX_USDCNY）,2026-12-19,Derived,
-人民幣兌美元（1 美元折合人民幣）,6.7052,人民幣/US$,2026-12-23,收盤（Yahoo Finance 日線）,Yahoo Finance（GitHub Actions）,2026-12-19,Verified,
+股價（收盤，港元）,71.400002,港元,2026-12-24,收盤（Yahoo Finance 日線，未還原股利）,Yahoo Finance（GitHub Actions）,2026-12-19,Verified,
+港元兌人民幣（1 人民幣折合港元）,1.168660144365567,港元/人民幣,2026-12-24,美元兌港元 7.83610 ÷ 美元兌人民幣 6.7052（兩者同日 Yahoo Finance 收盤交叉）,Yahoo Finance（GitHub Actions）（FX_USDHKD、FX_USDCNY）,2026-12-19,Derived,
+人民幣兌美元（1 美元折合人民幣）,6.7052,人民幣/US$,2026-12-24,收盤（Yahoo Finance 日線）,Yahoo Finance（GitHub Actions）,2026-12-19,Verified,
 已發行 B 類股份（2026-11 月底，不含庫藏股）,5596.360975,百萬股,2026-11-30,"HKEX 證券變動月報表（2026-12-04 申報）：月內期權行使發行 2,200 股；回購待註銷 2,924,800 股（2026-06-29、06-30）",https://pdf.dfcfw.com/pdf/H2_AN202612041832387742_1.pdf,2026-12-19,Verified,
 A 類股份（最後實際可行日期）,579.152986,百萬股,2026-03-26,"2025 年報：A 類（不同投票權）股份合計；A 類只會轉為 B 類，總股數不變（2025-12-31 為 579,439,171）",https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf,2026-12-19,Verified,
 回購待註銷 B 類股份,2.9248,百萬股,2026-06-30,"2026-06 回購 2,924,800 股（總價約 199.76 百萬港元），截至 2026-11 月底仍待註銷",https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800435.pdf,2026-12-19,Verified,
@@ -270,8 +270,8 @@ A 類股份（最後實際可行日期）,579.152986,百萬股,2026-03-26,"2025 
 全職員工,111298,人,2025-12-31,2025 年報,https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf,2026-12-19,Verified,
 β（StockAnalysis，5 年）,0.24,倍,2026-10-24,頁面快取日 2026-10-24；與 Yahoo Finance「Beta (5Y Monthly) 0.24」相同（同一類資料商口徑，對美國大盤；有效獨立路徑 1）,https://stockanalysis.com/quote/hkg/3690/statistics/,2026-12-19,Verified,
 β（Yahoo Finance，5 年月）,0.24,倍,2026-10-27,頁面快取日 2026-10-27,https://finance.yahoo.com/quote/3690.HK/,2026-12-19,Verified,
-無風險利率（中國 10 年期國債）,0.0156,比例,2026-12-02,殖利率；非官方收盤；單一來源。,software_ai/data/market_params_20261223.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-19,Interested-party,非官方收盤；單一來源。
-無風險利率（香港 10 年期政府債，對照）,0.04,比例,2026-12-02,殖利率；只作敏感度對照,software_ai/data/market_params_20261223.json（Trading Economics 香港 10 年期公債頁（3.9960；前值 3.92）https://tradingeconomics.com/hong-kong/government-bond-yield）,2026-12-19,Interested-party,非官方收盤；單一來源。本批沒有模型取用。
+無風險利率（中國 10 年期國債）,0.0156,比例,2026-12-02,殖利率；非官方收盤；單一來源。,software_ai/data/market_params_20261225.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-19,Interested-party,非官方收盤；單一來源。
+無風險利率（香港 10 年期政府債，對照）,0.04,比例,2026-12-02,殖利率；只作敏感度對照,software_ai/data/market_params_20261225.json（Trading Economics 香港 10 年期公債頁（3.9960；前值 3.92）https://tradingeconomics.com/hong-kong/government-bond-yield）,2026-12-19,Interested-party,非官方收盤；單一來源。本批沒有模型取用。
 共識平均目標價（38 位分析師）,110.45,港元,2026-09-07,StockAnalysis 預測頁，分析師資料更新 2026-09-07（3Q26 財報前；頁面幣別標示 $，股票以港元交易）；中位 110.86、低 63.49、高 153.57,https://stockanalysis.com/quote/hkg/3690/forecast/,2026-12-19,Interested-party,賣方預估
 共識營收 FY2026E,417000,百萬人民幣,FY2026,StockAnalysis 預測頁（2026-09-07 資料）；區間 408.2–423.7 十億,https://stockanalysis.com/quote/hkg/3690/forecast/,2026-12-19,Interested-party,賣方預估
 共識營收 FY2027E,472450,百萬人民幣,FY2027,同上（摘要卡）,https://stockanalysis.com/quote/hkg/3690/forecast/,2026-12-19,Interested-party,賣方預估
@@ -285,12 +285,12 @@ A 類股份（最後實際可行日期）,579.152986,百萬股,2026-03-26,"2025 
 AI 商家經營工作台（妙手／CatPaw）服務商家數,2.0,百萬家,3Q26,3Q26 業績電話會議；小團（消費者 AI 助手）十一假期使用者較五一增逾 60%（無基數）,https://stockanalysis.com/quote/hkg/3690/transcripts/740598-q3-2026/,2026-12-19,Interested-party,管理層自揭 KPI
 管理層：AI 相關資本開支（定性）,0,—,2027,電話會議：預期明年 AI 相關資本開支低於今年（無金額）,https://stockanalysis.com/quote/hkg/3690/transcripts/740598-q3-2026/,2026-12-19,Interested-party,管理層說法
 公司展望（4Q26，定性）,0,—,4Q26,配送成本冬季與年底仍有季節性壓力；外賣單位經濟 9、10 月改善、4Q 較 2Q、3Q 明顯改善；無數值指引,https://stockanalysis.com/quote/hkg/3690/transcripts/740598-q3-2026/,2026-12-19,Interested-party,管理層說法
-同業 P/S（TTM 營收口徑）：BABA,1.3303,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meituan.json（data/relmult_hist/peer_ps.d/20261223/meituan.csv（Derived））,2026-12-19,Derived,
-同業 P/S（TTM 營收口徑）：PDD,1.899,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meituan.json（data/relmult_hist/peer_ps.d/20261223/meituan.csv（Derived））,2026-12-19,Derived,
-同業 P/S（TTM 營收口徑）：JD,0.1844,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meituan.json（data/relmult_hist/peer_ps.d/20261223/meituan.csv（Derived））,2026-12-19,Derived,
-同業 P/S（TTM 營收口徑）：TCOM,2.7238,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meituan.json（data/relmult_hist/peer_ps.d/20261223/meituan.csv（Derived））,2026-12-19,Derived,
-同業 P/S（TTM 營收口徑）：TENCENT,3.4549,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meituan.json（data/relmult_hist/peer_ps.d/20261223/meituan.csv（Derived））,2026-12-19,Derived,
-同業 P/S（TTM 營收口徑）：KUAISHOU,0.5968,倍,2026-12-23,2026-12-23 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261223_meituan.json（data/relmult_hist/peer_ps.d/20261223/meituan.csv（Derived））,2026-12-19,Derived,
+同業 P/S（TTM 營收口徑）：BABA,1.333,倍,2026-12-24,2026-12-24 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meituan.json（data/relmult_hist/peer_ps.d/20261225/meituan.csv（Derived））,2026-12-19,Derived,
+同業 P/S（TTM 營收口徑）：PDD,1.9042,倍,2026-12-24,2026-12-24 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meituan.json（data/relmult_hist/peer_ps.d/20261225/meituan.csv（Derived））,2026-12-19,Derived,
+同業 P/S（TTM 營收口徑）：JD,0.1869,倍,2026-12-24,2026-12-24 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meituan.json（data/relmult_hist/peer_ps.d/20261225/meituan.csv（Derived））,2026-12-19,Derived,
+同業 P/S（TTM 營收口徑）：TCOM,2.739,倍,2026-12-24,2026-12-24 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meituan.json（data/relmult_hist/peer_ps.d/20261225/meituan.csv（Derived））,2026-12-19,Derived,
+同業 P/S（TTM 營收口徑）：TENCENT,3.4377,倍,2026-12-24,2026-12-24 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meituan.json（data/relmult_hist/peer_ps.d/20261225/meituan.csv（Derived））,2026-12-19,Derived,
+同業 P/S（TTM 營收口徑）：KUAISHOU,0.6083,倍,2026-12-24,2026-12-24 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meituan.json（data/relmult_hist/peer_ps.d/20261225/meituan.csv（Derived））,2026-12-19,Derived,
 交易用戶數、活躍商家數、外賣與即時零售訂單量、GTV（公司年報與季報只稱創新高、不給數字；賣方估計日均約 67 百萬單）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-19,Assumed,
 外賣每單經營利潤（公司未揭露；只有賣方估計，Interested-party）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-19,Assumed,
 季度資本開支金額（季報未列購買物業、廠房及設備；9M26 以帳面變動＋折舊推估，Derived）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-19,Assumed,

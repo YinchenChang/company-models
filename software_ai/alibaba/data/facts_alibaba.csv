@@ -322,10 +322,10 @@ AI 實驗室與應用（通義千問模型、千問 App、QwenWork）,4435,百�
 自由現金流,156210,百萬人民幣,FY2024,US GAAP 合併,阿里巴巴年度業績公告（https://www.sec.gov/Archives/edgar/data/1577552/000110465925049400/tm2515233d1_ex99-1.htm）,2026-12-21,Verified,
 自由現金流,73870,百萬人民幣,FY2025,US GAAP 合併,阿里巴巴年度業績公告（https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm）,2026-12-21,Verified,
 自由現金流,-46609,百萬人民幣,FY2026,US GAAP 合併,阿里巴巴年度業績公告（https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm）,2026-12-21,Verified,
-股價（9988.HK 收盤，港元）,83.849998,港元,2026-12-23,收盤（Yahoo Finance 日線，未還原股利）,software_ai/data/px/closes_20261223.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51621342642））,2026-12-21,Verified,
-ADS 收盤（BABA，美元；1 ADS＝8 股）,85.120003,美元,2026-12-23,收盤；對照港股（ADS ÷ 8 x 美元兌港元）,software_ai/data/px/closes_20261223.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51621342642））,2026-12-21,Verified,
-港元兌人民幣（1 人民幣折合港元）,1.1683230925252044,港元/人民幣,2026-12-23,美元兌港元 7.83384 ÷ 美元兌人民幣 6.7052（同日 Yahoo 收盤交叉）,software_ai/data/px/closes_20261223.csv,2026-12-21,Derived,
-人民幣兌美元（1 美元折合人民幣）,6.7052,人民幣/US$,2026-12-23,收盤（Yahoo Finance 日線）,software_ai/data/px/closes_20261223.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51621342642））,2026-12-21,Verified,
+股價（9988.HK 收盤，港元）,83.650002,港元,2026-12-24,收盤（Yahoo Finance 日線，未還原股利）,software_ai/data/px/closes_20261225.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51882181322））,2026-12-21,Verified,
+ADS 收盤（BABA，美元；1 ADS＝8 股）,85.290001,美元,2026-12-24,收盤；對照港股（ADS ÷ 8 x 美元兌港元）,software_ai/data/px/closes_20261225.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51882181322））,2026-12-21,Verified,
+港元兌人民幣（1 人民幣折合港元）,1.168660144365567,港元/人民幣,2026-12-24,美元兌港元 7.83610 ÷ 美元兌人民幣 6.7052（同日 Yahoo 收盤交叉）,software_ai/data/px/closes_20261225.csv,2026-12-21,Derived,
+人民幣兌美元（1 美元折合人民幣）,6.7052,人民幣/US$,2026-12-24,收盤（Yahoo Finance 日線）,software_ai/data/px/closes_20261225.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 51882181322））,2026-12-21,Verified,
 已發行股份（2026-11-30，港交所股份發行人月報表）,19916.161114,百萬股,2026-11-30,"19,916,161,114 股（庫存股 0）；10 月底 19,901,959,514；含為股份獎勵計劃預先發行、尚未歸屬的股份",https://www.sec.gov/Archives/edgar/data/1577552/000110465926134524/tm2631280d1_ex99-1.htm,2026-12-21,Verified,
 FY27Q2 加權平均基本股數,19127,百萬股,FY27Q2,含 2026 年 8 月配售 710 百萬股的部分期間,https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm,2026-12-21,Verified,
 FY27Q2 加權平均攤薄股數,19777,百萬股,FY27Q2,含股份獎勵與可轉債攤薄,https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm,2026-12-21,Verified,
@@ -370,7 +370,7 @@ FY27Q2 AI 雲對內（集團內）收入,14000,百萬人民幣,FY27Q2,公司以�
 三年 AI 與雲基礎設施投資計畫（2025 年 2 月公布）,380000,百萬人民幣,2025–2027,2026-05-13：公司稱將超過 380 十億；2026-08 媒體報導可能提高到 480 十億（未經公司證實）,https://www.thestandard.com.hk/innovation/article/331959/Alibaba-to-exceed-planned-AI-spending-and-says-margin-is-secondary,2026-12-21,Interested-party,公司說法與媒體轉述
 歐盟數位服務法罰款準備,550,百萬歐元,FY27Q1,計入一般及行政費用（一次性）,https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm,2026-12-21,Verified,
 β（StockAnalysis，5 年，ADS）,0.43,倍,2026-12-09,頁面更新日 2026-12-09；第二來源未取得,https://stockanalysis.com/stocks/baba/statistics/,2026-12-21,Verified,
-無風險利率（中國 10 年期國債）,0.0156,比例,2026-12-02,殖利率；非官方收盤；單一來源。,software_ai/data/market_params_20261223.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-21,Interested-party,非官方收盤；單一來源。
+無風險利率（中國 10 年期國債）,0.0156,比例,2026-12-02,殖利率；非官方收盤；單一來源。,software_ai/data/market_params_20261225.json（Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield）,2026-12-21,Interested-party,非官方收盤；單一來源。
 共識目標價（每 ADS，美元）,157.63,美元,2026-11-24,StockAnalysis：40 位分析師平均（中位 160.29、低 78.04、高 205.37）；換算每股港元＝÷8 x 美元兌港元,https://stockanalysis.com/stocks/baba/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2027 營收,1110000,百萬人民幣,2026-11-24,StockAnalysis：平均 1.11 兆（頁面捨入）,https://stockanalysis.com/stocks/baba/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2027 EPS（每 ADS，人民幣，非 GAAP）,42.48,人民幣,2026-11-24,StockAnalysis：平均 42.48（低 37.54、高 46.56）,https://stockanalysis.com/stocks/baba/forecast/,2026-12-21,Interested-party,賣方預估；非 GAAP

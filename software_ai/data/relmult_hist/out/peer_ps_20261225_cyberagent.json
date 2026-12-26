@@ -1,0 +1,95 @@
+{
+ "as_of": "2026-12-25",
+ "source": "data/relmult_hist/peer_ps.d/20261225/cyberagent.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "cyberagent": {
+   "ticker": "CYBERAGENT",
+   "own_ps": 0.6531,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.148,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 5,
+     "stale": [
+      "NAVER(2026-12-24)",
+      "KAKAO(2026-12-24)",
+      "META(2026-12-24)",
+      "PINS(2026-12-24)",
+      "TTD(2026-12-24)"
+     ],
+     "peers": {
+      "LYCORP": 1.696,
+      "NAVER": 1.8644,
+      "KAKAO": 1.6736,
+      "META": 7.8117,
+      "PINS": 2.5256,
+      "TTD": 2.4316
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 2.055,
+      "n_peers": 6
+     },
+     "change_vs_db": 0.04525547445255462,
+     "note": ""
+    },
+    "Media": {
+     "peer_median_ps": 2.148,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 5,
+     "stale": [
+      "NAVER(2026-12-24)",
+      "KAKAO(2026-12-24)",
+      "META(2026-12-24)",
+      "PINS(2026-12-24)",
+      "TTD(2026-12-24)"
+     ],
+     "peers": {
+      "LYCORP": 1.696,
+      "NAVER": 1.8644,
+      "KAKAO": 1.6736,
+      "META": 7.8117,
+      "PINS": 2.5256,
+      "TTD": 2.4316
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 2.055,
+      "n_peers": 6
+     },
+     "change_vs_db": 0.04525547445255462,
+     "note": ""
+    },
+    "Game": {
+     "peer_median_ps": 5.0434,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CAPCOM": 8.2934,
+      "KONAMI": 7.5534,
+      "NEXON": 5.0434,
+      "SQUAREENIX": 4.1304,
+      "BANDAINAMCO": 3.3497,
+      "KOEITECMO": 7.8087,
+      "NINTENDO": 4.9872
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 5.03,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.0026640159045725476,
+     "note": ""
+    }
+   }
+  }
+ }
+}

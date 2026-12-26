@@ -1,0 +1,34 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/teleperformance.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "teleperformance": {
+   "ticker": "TEP",
+   "own_ps": 0.3671,
+   "groups": {
+    "all": {
+     "peer_median_ps": 0.77025,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CNXC": 0.1829,
+      "G": 1.3576,
+      "EXLS": 2.9288,
+      "TTEC": 0.0943
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.53,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.45330188679245276,
+     "note": ""
+    }
+   }
+  }
+ }
+}

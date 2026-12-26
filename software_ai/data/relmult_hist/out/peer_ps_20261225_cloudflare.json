@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-12-24",
+ "source": "data/relmult_hist/peer_ps.d/20261225/cloudflare.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "cloudflare": {
+   "ticker": "NET",
+   "own_ps": 52.0498,
+   "groups": {
+    "all": {
+     "peer_median_ps": 16.6145,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "ZS": 13.5191,
+      "CRWD": 46.5365,
+      "PANW": 33.0319,
+      "FTNT": 18.8448,
+      "OKTA": 12.7301,
+      "DDOG": 16.6145,
+      "S": 10.4219
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 19.814999999999998,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.16151905122382026,
+     "note": ""
+    }
+   }
+  }
+ }
+}

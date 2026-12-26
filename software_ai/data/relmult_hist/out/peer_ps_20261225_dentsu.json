@@ -1,0 +1,39 @@
+{
+ "as_of": "2026-12-25",
+ "source": "data/relmult_hist/peer_ps.d/20261225/dentsu.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "dentsu": {
+   "ticker": "DENTSU",
+   "own_ps": 0.6097,
+   "groups": {
+    "all": {
+     "peer_median_ps": 0.80825,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 4,
+     "stale": [
+      "OMC(2026-12-24)",
+      "PUB(2026-12-24)",
+      "WPP_L(2026-12-24)",
+      "HAVAS(2026-12-24)"
+     ],
+     "peers": {
+      "OMC": 1.0057,
+      "PUB": 1.4634,
+      "WPP_L": 0.3333,
+      "HAVAS": 0.6108
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.75,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.07766666666666677,
+     "note": ""
+    }
+   }
+  }
+ }
+}
