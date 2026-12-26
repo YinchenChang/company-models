@@ -407,6 +407,20 @@
  },
  {
   "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "C1_RPS_ALL 值（%）",
+  "value": 61.04,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "C1_RPS_ALL 前值（%）",
+  "value": 60.81,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
   "fig": "圖3",
   "label": "E3_RPS_HRS 2024Q4",
   "value": 4.1,
@@ -891,23 +905,37 @@
  {
   "page": "Adoptonomics",
   "fig": "圖5",
-  "label": "打平門檻 %：全部企業 AI 支出（用 Q3 省時）",
+  "label": "打平門檻 %：企業部署支出（Q3 省時）",
   "value": 62.94239245662826,
   "source": "Menlo ÷ 2026Q3 價值"
  },
  {
   "page": "Adoptonomics",
   "fig": "圖5",
-  "label": "打平門檻 %：全部企業 AI 支出（用 Q4 省時）",
+  "label": "打平門檻 %：企業部署支出（Q4 省時）",
   "value": 85.01310149986153,
   "source": "Menlo ÷ 2026Q4 價值"
  },
  {
   "page": "Adoptonomics",
   "fig": "圖5",
-  "label": "打平門檻 %：Q3 省時，再加一倍導入成本（假設）",
+  "label": "打平門檻 %：加一倍導入成本（Q3，假設）",
   "value": 125.88478491325652,
   "source": "Menlo × 間接投入倍數 ÷ 2026Q3 價值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Menlo 另列的開發端 AI 支出（不在部署支出內）",
+  "value": 102.5,
+  "source": "bridge_inputs.csv BR_MenloDev"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "打平門檻 %：加一倍導入成本（Q4，假設）",
+  "value": 170.02620299972307,
+  "source": "Menlo × 間接投入倍數 ÷ 2026Q4 價值"
  },
  {
   "page": "Adoptonomics",
@@ -922,13 +950,6 @@
   "label": "一年前門檻，改用 2025Q3 省時 %",
   "value": 13.884351277197407,
   "source": "Menlo 2025 ÷ 2025Q3 占比的價值"
- },
- {
-  "page": "Adoptonomics",
-  "fig": "圖5",
-  "label": "Menlo 另列的開發端 AI 支出（不在部署支出內）",
-  "value": 102.5,
-  "source": "bridge_inputs.csv BR_MenloDev"
  },
  {
   "page": "Adoptonomics",
