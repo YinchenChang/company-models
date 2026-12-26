@@ -1758,7 +1758,7 @@ def main():
                 f = f"={c}{SB}"
             else:
                 zs = [z for z in range(2026, BU_LAST + 1) if z <= y]
-                f = f"={c}{SB}+" + "+".join(f"(CapexGW!{YC[z]}{XT[k]}-CapexGW!{YC[z]}{XT['gw']})" for z in zs)
+                f = f"={c}{SB}+" + "+".join(f"(CapexGW!{YC[z]}{XT[k]}-CapexGW!{YC[z]}{XT['gw']}" + "".join(f"-(N(CapexGW!{YC[z]}{XR[p_][k]})-N(CapexGW!{YC[z]}{XR[p_]['gw']}))" for p_ in OWNMW) + ")" for z in zs)   # v0.5.2：Oracle、CoreWeave 主路徑用容量，不隨 AI 占比或廠房提前月數變
             CP.cell(r, YEARS.index(y) + 4, f).number_format = "0.00"
         CP.cell(r, 14, "2026–2030 甲2 年新增（付款年）差額累加（近似：未經上線年平移；2031 起不再傳遞到收斂規則）"); CPR[k] = r; r += 1
     r += 1
@@ -3735,7 +3735,7 @@ def main():
     # ---- v0.5.2（Oracle 個股模型 v0.7.1 寫回值換新；機械同步）----
     decisions += [
         {"id": "GL01-142", "cat": "工程", "item": "In Y9 Oracle 改讀 Oracle 個股模型 v0.7.1（原 v0.7.0）",
-         "decision": "tools/import_gap_models.py --only orcl → builder/seed/gap_models_v0.5.2.json。FY2028 資本支出合計 71.55 → 94.90、AI 63.28 → 86.64（十億美元），營業現金流 FY2028 73.82 → 79.84、FY2029–32 各少 1.0–1.2；FY2027 與 FY2029 以後的資本支出、已連網容量不變。原因：舊版假設 FY2028 有 35% 設備款已在 FY2027 付掉，但 FY2027 的資本支出裝不下；新版用設備總帳，漏記約 23（推估，區間 0–48，隨已入帳未連網設備的取值而定）。只影響 Oracle 的資金缺口與由資本支出推得的對照 GW；主路徑用已連網容量，市場 GW 不變。GL01-140 的拆解隨之改為四項，「設備預付款漏記」一項消失。",
+         "decision": "tools/import_gap_models.py --only orcl → builder/seed/gap_models_v0.5.2.json。FY2028 資本支出合計 71.55 → 94.90、AI 63.28 → 86.64（十億美元），營業現金流 FY2028 73.82 → 79.84、FY2029–32 各少 1.0–1.2；FY2027 與 FY2029 以後的資本支出、已連網容量不變。原因：舊版假設 FY2028 有 35% 設備款已在 FY2027 付掉，但 FY2027 的資本支出裝不下；新版用設備總帳，漏記約 23（推估，區間 0–48，隨已入帳未連網設備的取值而定）。只影響 Oracle 的資金缺口與由資本支出推得的對照 GW；主路徑用已連網容量，市場 GW 不變。GL01-140 的拆解隨之改為四項，「設備預付款漏記」一項消失。另修 Compare 頁「AI 占比低／高、lag_bldg 低／高」四列：原本把 Oracle、CoreWeave 的資本支出推算也算進差額，但這兩家主路徑用容量，現在排除（只供對照，不影響基準與閱讀頁）。",
          "date": "2026-12-26", "quote": "上下游串 2026-12-26 23:33：Oracle v0.7.1 已併入整合分支，請升 v0.5.2 換寫回值", "status": "執行（上游值換新，不是判斷類）"},
     ]
     QB39 = "工作單 20261118 三層對帳 watt PR 乙 C4b（原草稿 PR #658，版號原為 v0.3.8）；Andy 2026-11-19 18:11「把这些依序做完」（#658 以新版為底重做成 v0.3.9；Gap 頁修法 Andy 19:16 選定改讀實績、19:29 決定合併）"
@@ -3927,7 +3927,7 @@ def main():
         ("v0.4.0（2026-12-16；Andy 決定卡選「改基準點值」）：2029、2030 年主路徑年新增 IT GW 扣「政治與融資折減」（In S16 四個比例，Assumed，附低／高）；2028 年以前與 2031–32 年不動；SiteOnly、中國、「其他」不折減；Gap 頁資本支出金額不隨 GW 折減（已知限制）。基準只改 Wattonomics 一層（協調橋接、狀態檔與直接讀本快照的個股同輪重建）。Decisions GL01-127；Sources SRC_GL_353。", False),
         ("v0.5.0（2026-12-26；五個 Nomics 總檢查）：11 家公司輸入全部換現行個股模型；AI 占比用各公司自己的數字；Oracle、CoreWeave 改用個股模型容量；2030 年由玩家加總；2030 年四大雲端折減改 0% 並加總開關；中國、有不可抗力報導的站點、內插的合約量與超出主路徑的站點量移出證據比例分子，並另出不含中國的 GW；新增年底在役淨額；NVIDIA 對帳點滾入第三季；OpenAI 2026 融資剔除尚未簽約的 NVIDIA 擔保 105；Siliconomics 對照改 v0.25。Decisions GL01-130 至 GL01-138。敏感度 data/gw_sensitivity_v0.5.0.csv。", False),
         ("v0.5.1（2026-12-26）：新增買方「Anthropic 直接採購 TPU」（Broadcom 供貨、另設公司持有；2027 年 +0.97、2028 年 +0.80 GW，區間見 In S19），取代恆為 0 的「Anthropic 自建」列；證據比例分母隨之變大、分子不變；NVIDIA 對帳點的 NVIDIA GW 不因此改變。同時換讀 Siliconomics v0.26（只動 NVIDIA 占比與每 GW 內容；市場年新增 2026–2030 年各 +0.09／+0.10／−0.02／−0.10／−0.10 GW）。Oracle 7.4 對 4.8 GW 拆解寫入 GL01-140；更正 NVIDIA 占比的說明（GL01-141）。其他輸入未動。Decisions GL01-139 至 GL01-141。敏感度 data/gw_sensitivity_v0.5.1.csv。", False),
-        ("v0.5.2（2026-12-26）：Oracle 個股模型 v0.7.0 → v0.7.1 寫回值換新：FY2028 資本支出合計 71.55 → 94.90、AI 63.28 → 86.64（十億美元），營業現金流 FY2028 起跟著變。只動 Oracle 的資金缺口與 11 家合計；市場 GW、證據比例、各玩家主路徑 GW 不變。Oracle 7.4 對資本支出推得值的拆解重算。Decisions GL01-142。", True),
+        ("v0.5.2（2026-12-26）：Oracle 個股模型 v0.7.0 → v0.7.1 寫回值換新：FY2028 資本支出合計 71.55 → 94.90、AI 63.28 → 86.64（十億美元），營業現金流 FY2028 起跟著變。只動 Oracle 的資金缺口與 11 家合計；市場 GW、證據比例、各玩家主路徑 GW 不變。Oracle 7.4 對資本支出推得值的拆解重算。Compare 頁四列敏感度排除 Oracle、CoreWeave。Decisions GL01-142。", True),
         ("v0.3.1（2026-11-14）：三層基準協調規則 v1.1 落地（工作單 20261114_Wattonomics_v0.3.1.md）——Z2 Compare H1 ④ 覆蓋缺口兩讀法（原值 4.81、實績下限 3.03；扣 Oracle 重疊另列；不入基準）；Z3 SIL_In 讀 Siliconomics v0.18、H3 逐年協調狀態（門檻 50%、對帳中）、H4 ④＋W2 調整後比值、F 節 NVIDIA 每 GW 營收區間與指引只作參照（W-3）、H5 五家資本支出與 Siliconomics 顆數並排（W-4）；Z4 新名稱 WIF_Evidence_2026–2030（規則 v1.1 全市場分母；舊 WIF_Coverage 保留）；Checks E-K1。Z1 財報季證據經未參與代理核對：IREN Childress H2–4 延至 2027-01 入基準（T2 擴為 150 MW、M＝1；mw_neo 2026 扣 150、總量不增），Nebius 延遲只追蹤；CoreWeave、Nebius Q1–Q3 實績入證據比例。Decisions GL01-84 至 GL01-92。報告 docs/verify/20261114_v0.3.1_build.md。", True),
         ("顏色：藍字＝輸入；黑字＝公式；綠字＝跨頁或外部鏡像；淡黃底＝關鍵輸出；亮黃底＝待證據或預設待決。", False),
         ("Excel 優先：要改輸入，直接改 In 頁藍字；builder 重建時讀回（--base）。公式頁不要手改。下游只讀 Interface 的 WIF_ 名稱（經快照）。", False),

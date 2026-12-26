@@ -61,14 +61,17 @@ def main():
     if abs(s[0] - capex) > 0.03: sys.exit(f"停止：重算 {s[0]:.3f} 與 CapexGW {capex:.3f} 不符")
     mix = [c[2] - c[1] for c in (chain(gb3, lag, inv), chain(gb2, lag, inv))]
     byo = [c[3] - c[2] for c in (chain(mid, lag, inv, k=byo_r[0]), chain(mid, lag, inv, k=byo_r[2]))]
-    cxr = [chain(mid, lag, inv, onhand=pre[i])[0] for i in (2, 0)]   # 個股模型漏記金額的不確定範圍
-    tim = [own - chain(u, In["lag_on"][c].value / 12, In["inv_on"][c].value)[3] for c in (7, 8, 9) for u in (gb2, gb3)]   # 合計固定，機種組合變動由本項吸收
-    rows = [("capex", "由資本支出推得的年新增合計", s[0], cxr[0], cxr[1]), ("facility", "租來的廠房成本不由 Oracle 付", s[1] - s[0], "", ""),
+    cxr = [chain(mid, lag, inv, k=byo_r[i], onhand=pre[j])[0] for i in (0, 2) for j in (0, 2)]   # 自備比例與已買未連網設備同時取高或低
+    tim = [own - chain(u, In["lag_on"][c].value / 12, In["inv_on"][c].value, onhand=h)[3] for c in (7, 8, 9) for u in (gb2, gb3) for h in pre]   # 合計固定，機種組合與已買未連網設備的變動由本項吸收
+    snap = [json.load(open(os.path.join(ROOT, f"wattonomics/data/wattonomics_snapshot_{v}.json"), encoding="utf-8"))["names"]["WIF_Gap_Player_orcl_2027_Gap"] for v in ("v0.5.1", ver)]
+    k27 = (snap[1] - snap[0]) / fix   # 每多記 1 元 FY2028 設備款，Oracle 2027 年缺口增加多少（v0.5.1 → v0.5.2 實際變動；按比例粗估區間）
+    rows = [("capex", "由資本支出推得的年新增合計", s[0], min(cxr), max(cxr)), ("facility", "租來的廠房成本不由 Oracle 付", s[1] - s[0], "", ""),
             ("mix", "Oracle 自己的機種組合較便宜", s[2] - s[1], min(mix), max(mix)), ("byo", "FY27 下半年與 FY2028 的客戶自備硬體", s[3] - s[2], byo[0], byo[1]),
-            ("timing", "其餘（主要是付款到上線的時點）", own - s[3], min(tim), max(tim)),
+            ("timing", "其餘（拆不開）", own - s[3], min(tim), max(tim)),
             ("own", "個股模型容量路徑的年新增合計", own, "", ""), ("byo_usd", "客戶自備硬體（十億美元）", byo_r[1] * (h2 + f28), byo_r[0] * (h2 + f28), byo_r[2] * (h2 + f28)),
             ("byo_total", "公司說的客戶自備硬體總額（十億美元）", byo_r[2] * (h2 + f28), "", ""),
-            ("fix_usd", "Oracle 個股模型補上的 FY2028 設備款（十億美元）", fix, fix + pre[1] - pre[2], fix + pre[1] - pre[0])]
+            ("fix_usd", "Oracle 個股模型補上的 FY2028 設備款（十億美元）", fix, fix + pre[1] - pre[2], fix + pre[1] - pre[0]),
+            ("gap27", "Oracle 2027 年資金缺口（十億美元；區間按比例粗估）", snap[1], snap[1] - k27 * (pre[2] - pre[1]), snap[1] + k27 * (pre[1] - pre[0]))]
     out = os.path.join(ROOT, "wattonomics", "data", f"oracle_gap_{ver}.csv")
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(["key", "label_zh", "base", "low", "high"])

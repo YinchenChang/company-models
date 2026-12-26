@@ -10,14 +10,14 @@
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：由資本支出推得的年新增合計（low）",
-  "value": 4.8012,
+  "value": 4.6167,
   "source": "oracle_gap_v0.5.2.csv：capex／low"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
   "label": "Oracle 差額拆解：由資本支出推得的年新增合計（high）",
-  "value": 5.7476,
+  "value": 6.436,
   "source": "oracle_gap_v0.5.2.csv：capex／high"
  },
  {
@@ -72,22 +72,22 @@
  {
   "page": "Wattonomics",
   "fig": "表5",
-  "label": "Oracle 差額拆解：其餘（主要是付款到上線的時點）（base）",
+  "label": "Oracle 差額拆解：其餘（拆不開）（base）",
   "value": 0.4234,
   "source": "oracle_gap_v0.5.2.csv：timing／base"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
-  "label": "Oracle 差額拆解：其餘（主要是付款到上線的時點）（low）",
-  "value": 0.1756,
+  "label": "Oracle 差額拆解：其餘（拆不開）（low）",
+  "value": -0.3845,
   "source": "oracle_gap_v0.5.2.csv：timing／low"
  },
  {
   "page": "Wattonomics",
   "fig": "表5",
-  "label": "Oracle 差額拆解：其餘（主要是付款到上線的時點）（high）",
-  "value": 0.623,
+  "label": "Oracle 差額拆解：其餘（拆不開）（high）",
+  "value": 1.1593,
   "source": "oracle_gap_v0.5.2.csv：timing／high"
  },
  {
@@ -145,6 +145,27 @@
   "label": "Oracle 差額拆解：Oracle 個股模型補上的 FY2028 設備款（十億美元）（high）",
   "value": 47.9942,
   "source": "oracle_gap_v0.5.2.csv：fix_usd／high"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：Oracle 2027 年資金缺口（十億美元；區間按比例粗估）（base）",
+  "value": 22.6895,
+  "source": "oracle_gap_v0.5.2.csv：gap27／base"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：Oracle 2027 年資金缺口（十億美元；區間按比例粗估）（low）",
+  "value": 12.231,
+  "source": "oracle_gap_v0.5.2.csv：gap27／low"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 差額拆解：Oracle 2027 年資金缺口（十億美元；區間按比例粗估）（high）",
+  "value": 33.3539,
+  "source": "oracle_gap_v0.5.2.csv：gap27／high"
  },
  {
   "page": "Wattonomics",
