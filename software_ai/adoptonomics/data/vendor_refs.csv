@@ -27,3 +27,4 @@ VR_OAI_MOM_CON,OpenAI 消費端月營收月增率,OpenAI,openai/data/inputs/src.
 VR_OAI_BIZMISS,OpenAI 企業產品營收落後內部季度目標的比例,OpenAI,openai/data/inputs/src.csv,SRC_OAI_158,比例,2026Q4 進行中
 VR_ANT_RR0930,Anthropic 年化營收（公司定義）,Anthropic,anthropic/data/inputs/src.csv,SRC_ANT_559,十億美元／年,2026-09-30
 VR_OAI_ENTQOQ,OpenAI 企業端營收季增倍數,OpenAI,openai/data/inputs/src.csv,SRC_OAI_151,倍,2026Q3 對 2026Q2
+VR_OAI_25H1,OpenAI 上半年營收（媒體約值）,OpenAI,openai/data/inputs/src.csv,SRC_OAI_161,十億美元,2025 上半年
