@@ -963,21 +963,21 @@
   "fig": "圖2",
   "label": "模型假設的年價格變化（基準）",
   "value": -0.09,
-  "source": "data/tokenomics_extras_20261226.csv price_change_g.base｜Tokenomics data/inputs/cap_in.csv ci_r226（假設）"
+  "source": "data/tokenomics_extras_20261226.csv price_change_g.base｜Tokenomics data/inputs/cap_in.csv ci_r226（Derived：三家中階牌價合併迴歸）"
  },
  {
   "page": "Tokenomics",
   "fig": "圖2",
   "label": "模型假設的年價格變化（低）",
   "value": -0.2,
-  "source": "data/tokenomics_extras_20261226.csv price_change_g.low｜Tokenomics data/inputs/cap_in.csv ci_r226（假設）"
+  "source": "data/tokenomics_extras_20261226.csv price_change_g.low｜Tokenomics data/inputs/cap_in.csv ci_r226（Derived：三家中階牌價合併迴歸）"
  },
  {
   "page": "Tokenomics",
   "fig": "圖2",
   "label": "模型假設的年價格變化（高）",
   "value": 0.05,
-  "source": "data/tokenomics_extras_20261226.csv price_change_g.high｜Tokenomics data/inputs/cap_in.csv ci_r226（假設）"
+  "source": "data/tokenomics_extras_20261226.csv price_change_g.high｜Tokenomics data/inputs/cap_in.csv ci_r226（Derived：三家中階牌價合併迴歸）"
  },
  {
   "page": "Tokenomics",
@@ -1020,6 +1020,13 @@
   "label": "牌價年變化迴歸（去掉快取折扣）（基準）",
   "value": 0.0,
   "source": "data/tokenomics_extras_20261226.csv px_g_nocache.base｜Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（中階參考請求混合價，月階梯法；Derived）：三家合併，快取一律以原價計（原文「約 0%」）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "牌價年變化迴歸（全期事件法）（基準）",
+  "value": -0.308,
+  "source": "data/tokenomics_extras_20261226.csv px_g_event.base｜Tokenomics docs/reports/20261018_L證據A段.md 第 1.2 節（全期事件法，三家合併；Derived）"
  },
  {
   "page": "Tokenomics",
@@ -1633,6 +1640,34 @@
  {
   "page": "Tokenomics",
   "fig": "圖5",
+  "label": "牌價調整 年跌 9%（2027 年初上線）",
+  "value": 0.9427593975430131,
+  "source": "(1＋牌價年變化)^（年數 − 0.5）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "牌價調整 年跌 20%（2027 年初上線）",
+  "value": 0.8698237104163927,
+  "source": "(1＋牌價年變化)^（年數 − 0.5）"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "第一年，年跌 20%（支出路線）",
+  "value": 13.33405091767584,
+  "source": "未調整第一年 × 牌價調整"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "第一年，年跌 20%（GW 路線）",
+  "value": 20.60185208539792,
+  "source": "未調整第一年 × 牌價調整"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
   "label": "壽命期年均（支出路線）",
   "value": 10.77179322935933,
   "source": "× L"
@@ -1650,6 +1685,34 @@
   "label": "壽命期價格係數 L（年降價 20%）（基準）",
   "value": 0.5402245676753942,
   "source": "data/tokenomics_extras_20261226.csv life_L_g20.base｜Tokenomics cap_in 的 ci_r314（L1_LTotalDisc）算式：ci_r226＝-0.2，其他輸入不變；同一算式重現 -0.09、-0.15 的模組值"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "壽命期回本倍數（2027 年初上線，年跌 9%，支出路線）",
+  "value": 0.9236378297741789,
+  "source": "未調整第一年 × 牌價調整（年初）× L ÷ 持有成本"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "壽命期回本倍數（2027 年初上線，年跌 9%，GW 路線）",
+  "value": 1.42707194287528,
+  "source": "未調整第一年 × 牌價調整（年初）× L ÷ 持有成本"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "壽命期回本倍數（2027 年初上線，年跌 20%，支出路線）",
+  "value": 0.6587579150600982,
+  "source": "未調整第一年 × 牌價調整（年初）× L ÷ 持有成本"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "壽命期回本倍數（2027 年初上線，年跌 20%，GW 路線）",
+  "value": 1.0178177067077556,
+  "source": "未調整第一年 × 牌價調整（年初）× L ÷ 持有成本"
  },
  {
   "page": "Tokenomics",
