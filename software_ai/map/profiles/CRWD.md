@@ -32,7 +32,7 @@ asof: 2026-12-26
 - 地區（FY2026）：美國 66.8%、EMEA 16.3%、亞太 10.3%、其他 6.6% [本專案：data/facts_crowdstrike.csv 營收地區四列；占比換算]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 93.8（資安次產業，與 Palo Alto Networks 並列最高；其餘 Cloudflare、Fortinet、Okta、Zscaler 為 77）[本專案：map/dist/data.json 資安次產業 companies]。
+- 在本圖歸在「資安」次產業 [本專案：產業地位資料]。
 - 平台整併是主軸：採用 6 個以上模組的客戶占 51%，8 個以上占 26%（Q2 FY2027）；Falcon Flex 帳戶 ARR US$2.29B，約占 ARR 39% [本專案：data/research_crowdstrike.md (4)]。
 - 客戶黏性：美元淨留存率 FY2026 為 115%（FY2025 為 112%）；RPO（已簽約未認列營收）US$10.7B [本專案：data/research_crowdstrike.md (4)]。
 - 定價單位：本專案模型用「受保護單位 × 每單位模組數 × 每模組年費」推 ARR，三者都是 Assumed，是承重輸入 [本專案：crowdstrike/README.md 命題與已知限制]。
@@ -54,9 +54,9 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Palo Alto Networks | 資安平台（防火牆、雲端、SOC）；同走平台整併，併購 CyberArk | 本專案未建立（地位分數同為 93.8） | [本專案：data/research_crowdstrike.md (8)；map/dist/data.json] |
+| Palo Alto Networks | 資安平台（防火牆、雲端、SOC）；同走平台整併，併購 CyberArk | 本專案未建立 | [本專案：data/research_crowdstrike.md (8)；map/dist/data.json] |
 | SentinelOne | 端點防護 | 本專案未建立（僅作同業 P/S 比較） | [本專案：crowdstrike/README.md] |
-| Zscaler、Okta、Cloudflare、Fortinet | 零信任網路、身分、網路安全 | 本專案未建立（地位分數 77） | [本專案：map/dist/data.json] |
+| Zscaler、Okta、Cloudflare、Fortinet | 零信任網路、身分、網路安全 | 本專案未建立 | [本專案：map/dist/data.json] |
 | Microsoft | 端點與身分防護，隨作業系統與辦公套件打包 | 本專案未建立 | [外部・未經本專案檢核] |
 | AI 平台業者（Anthropic 等） | 以模型直接做程式碼與弱點掃描安全功能 | 本專案未建立 | [本專案：data/research_crowdstrike.md (5)(8)] |
 

@@ -39,8 +39,8 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 - 公司不揭露計費工時、時薪、價量拆分 [本專案：research_accenture.md (4) 揭露邊界]。
 
 ## 市場定位與產業位置
-- 在地圖「IT 服務、顧問與外包」次產業中，22 家覆蓋公司裡地位分數最高（86）[本專案：map/dist/data.json ITS]。
-- 該次產業屬按人力計價（原型 L）；AI 對它的方向在地圖上標為「侵蝕」[本專案：map/dist/data.json ITS]。
+- 在本圖歸在「IT 服務、顧問與外包」次產業，是全球規模最大的 IT 服務公司之一 [本專案：產業地位資料]。
+- 收入按人力投入或專案計價；AI 省下的工時有一部分要降價還給客戶，也會帶來新的導入專案 [判斷]。
 - 黏性來自長期託管合約與規模：Managed Services 約占營收一半；FY2026 年底剩餘履約義務約 US$37B（FY2025 約 US$34B）[本專案：facts_accenture.csv RPO；Managed Services 占營收]。
 - 定價權偏弱：FY2026 全年定價「大致穩定」，第四季許多領域價格較低；固定價格合約 FY2025 占比超過 60% 且上升（口述）[本專案：research_accenture.md (4)]。
 - 客戶集中度：10-K 只說少數客戶在部分市場或產業占比大，未給最大客戶比例（見「主要客戶」）。上游依賴：軟體與雲端夥伴、模型商（推論成本只占營收約 0.06%，模型推估）[本專案：20261224_Accenture個股模型_v0.5.xlsx README!A8]。
@@ -69,7 +69,7 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 | CGI（GIB） | 顧問與系統整合 | 規模本專案未建立；P/S 1.50 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_accenture.json] |
 | Accenture 自身 | — | P/S 1.78 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_accenture.json] |
 
-- 地圖上同次產業另有 TCS、Capgemini、IBM 顧問、富士通、NTT Data 等 [本專案：map/dist/data.json ITS]；市占本專案未建立。
+- 同業另有 TCS、Capgemini、IBM 顧問、富士通、NTT Data 等；市占本專案未建立 [判斷]。
 - 印度廠商自稱每年有 2–3% 的 AI 通縮，是同業共同面對的定價壓力 [本專案：map/dist/data.json ITS basis]。
 - 另一股競爭力量是客戶與軟體廠自己用 AI 完成導入，讓人力時數需求下降；10-K 風險因子也承認 AI 已取代部分任務 [本專案：research_accenture.md (5)]。
 

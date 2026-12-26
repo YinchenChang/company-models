@@ -32,7 +32,7 @@ asof: 2026-12-26
 - 2026 Q3 毛利率：Product 64.4%（上年同季 67.7%）、Service 87.4% [本專案：data/research_fortinet.md (4)]。FY2025 GAAP 營業利益 US$2,084.7M，non-GAAP 營業利益 US$2,412.7M [本專案：data/research_fortinet.md (4)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 77（資安次產業，與 Cloudflare、Okta、Zscaler 並列）[本專案：map/dist/data.json 資安次產業 companies]。
+- 在本圖歸在「資安」次產業 [本專案：產業地位資料]。
 - 遞延收入 US$7,934.4M（2026-09-30），RPO（已簽約未認列營收）US$7.98B，未來 12 個月部分 US$3.98B [本專案：data/research_fortinet.md (2)(4)]。
 - 通路高度集中：前九個月 Distributor A／B／C 占營收 27%／15%／12%，合計 54% [本專案：data/research_fortinet.md (4)]。
 - 硬體循環是特色：Product 年增歷史 FY2022 +41.9%、FY2023 +8.2%、FY2024 −1.0%、FY2025 +16.2% [本專案：data/research_fortinet.md (3)]。

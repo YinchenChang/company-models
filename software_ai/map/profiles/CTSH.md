@@ -33,7 +33,7 @@ asof: 2026-12-26
 - GAAP 營業利益率 FY2025 16.06%；調整後營業利益率 15.8%（9M 2026 為 16.0%）；毛利率 33.72%（9M 2026 33.32%）[本專案：data/research_cognizant.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 60.5（IT 服務次產業，與 Capgemini、HCLTech、IBM、Samsung SDS 並列；Accenture 86）[本專案：map/dist/data.json IT 服務次產業 companies]。
+- 在本圖歸在「IT 服務、顧問與外包」次產業 [本專案：產業地位資料]。
 - 人力基礎：期末員工 FY2022 355.3 千、FY2023 347.7 千、FY2024 336.8 千、FY2025 351.6 千、2026-09-30 359.9 千；自願離職率 12.6% [本專案：data/research_cognizant.md (4)]。
 - 訂單：TTM bookings US$28.7B（+4%，book-to-bill 約 1.3），但 Q3 單季 bookings −7%、Q2 −6% [本專案：data/research_cognizant.md (4)(8)]。
 - 不揭露利用率、計費工時、時薪、價量拆分，模型利用率為 Assumed（區間 72%–88%）[本專案：data/research_cognizant.md (4)]。
@@ -53,12 +53,11 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Accenture | 全球顧問與系統整合 | 本專案未建立（地位分數 86） | [本專案：map/dist/data.json] |
-| Infosys、TCS、HCLTech、Wipro、Tech Mahindra、LTIMindtree | 印度系外包同業 | 本專案未建立（地位分數 69.3、77.3、60.5、54.5、54.5、54.5） | [本專案：map/dist/data.json] |
-| Capgemini、IBM | 歐美系統整合 | 本專案未建立（地位分數 60.5） | [本專案：map/dist/data.json] |
+| Accenture | 全球顧問與系統整合 | 本專案未建立 | [本專案：map/dist/data.json] |
+| Infosys、TCS、HCLTech、Wipro、Tech Mahindra、LTIMindtree | 印度系外包同業 | 本專案未建立 | [本專案：map/dist/data.json] |
+| Capgemini、IBM | 歐美系統整合 | 本專案未建立 | [本專案：map/dist/data.json] |
 | 客戶自建與 AI 工具 | 內部以 AI 取代外包工時 | 本專案未建立 | [本專案：data/research_cognizant.md (8)] |
 
-- 本專案產業內地位分數僅作排序參考，不代表營收規模 [本專案：map/dist/data.json]。
 - 同業 P/S 組與歷史相對倍數見模型，本專案研究包列有同業 P/S 檔 [本專案：data/relmult_hist/out/peer_ps_20261225_cognizant.json]。
 
 ## 主要客戶

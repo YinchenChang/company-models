@@ -11,7 +11,7 @@ asof: 2026-12-26
 ---
 
 ## 一句話定位
-建築、工程、營建（AEC）、製造（MFG）與媒體娛樂的設計與製作軟體：AutoCAD／LT 是按席位計價的 2D／3D 製圖工具，Revit、ACC、Forma、Fusion 是承載 BIM 與 CAD／CAM 工程資料的平台，經常性營收約 97%；AI 方向「分歧」：以 2D 製圖為主的席位最容易被 AI 取代，工程資料平台則可以用點數或用量加價 [本專案：software_ai/autodesk/README.md 命題；data/research_autodesk.md (1)(6)]。
+建築、工程、營建（AEC）、製造（MFG）與媒體娛樂的設計與製作軟體：AutoCAD／LT 是按席位計價的 2D／3D 製圖工具，Revit、ACC、Forma、Fusion 是承載 BIM 與 CAD／CAM 工程資料的平台，經常性營收約 97%；AI 的影響兩面都有：以 2D 製圖為主的席位最容易被 AI 取代，工程資料平台則可以用點數或用量加價 [本專案：software_ai/autodesk/README.md 命題；data/research_autodesk.md (1)(6)]。
 
 ## 公司在做什麼
 - AutoCAD 與 AutoCAD LT：通用的 2D／3D 製圖軟體，按具名使用者席位訂閱 [本專案：research_autodesk.md (1)(4)，Verified]。
@@ -37,8 +37,7 @@ asof: 2026-12-26
 - 現金與有價證券 1,901、債務本金 4,500 百萬美元（2026-10-31）；MaintainX 淨現金支出 3,538 百萬美元 [本專案：research_autodesk.md (7)，Verified]。
 
 ## 市場定位與產業位置
-- 本圖歸在設計、文件與協作生產力次產業（PRD），重要性 1、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py ADSK 列，判斷]。
-- 個股模型在本圖（software_ai/autodesk），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「設計、文件與協作生產力」次產業 [本專案：產業地位資料]。
 - 護城河：設計檔（DWG、RVT、Fusion 資料模型）承載跨團隊、可稽核的工程紀錄，AI 要生成或修改設計也得讀寫這些資料 [本專案：README 命題 1，判斷]。
 - 剩餘履約義務 RPO 7,592、一年內 cRPO 5,302 百萬美元（2026-10-31；cRPO 年增 10%）；NR3（淨留存率）在公司 100–110% 區間上緣 [本專案：research_autodesk.md (4)，Verified／Interested-party]。
 - 通路：TD Synnex 占營收由 39% 降到 14%（FY2024–FY2026），反映 NTM 改由公司直接開票 [本專案：research_autodesk.md (4)，Verified]。

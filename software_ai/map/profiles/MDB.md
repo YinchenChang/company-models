@@ -32,7 +32,7 @@ asof: 2026-12-26
 - 非 GAAP 毛利率 FY2026 74.4%（FY2024 77.1%）；GAAP 營業利益率 −5.6%；SBC 及相關費用約占營收 23.3% [本專案：data/research_mongodb.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 69（資料平台、資料庫與可觀測性次產業；Databricks、Oracle 為 85.8，Datadog 77.8，Palantir 與 Snowflake 77）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「資料平台、資料庫與可觀測性」次產業 [本專案：產業地位資料]。
 - 客戶 70,600 家以上（Atlas 69,300 家以上），年化營收逾 US$100K 的客戶 2,999 家 [本專案：data/research_mongodb.md (4)]。
 - 公司目標（Investor Day 2026-09-29，約三年）：營收年增 20% 以上、Atlas 年增 20% 以上，先前為高十位數與中二十位數（公司目標，Interested-party）[本專案：data/research_mongodb.md (4)(8)]。
 - 估值：現價 P/S 7.74 倍，同業中位 16.6 倍（5 家，區間 4.4–52.0 倍極寬，2026-12-24）[本專案：20261224_MongoDB個股模型_v0.3.xlsx Val!B72、B73、B75、B76、B77]。
@@ -52,8 +52,8 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Snowflake、Datadog、Palantir | 資料平台與可觀測性（同次產業） | 本專案未建立（地位分數 77、77.8、77） | [本專案：map/dist/data.json] |
-| Databricks、Oracle | 資料與資料庫平台 | 本專案未建立（地位分數 85.8） | [本專案：map/dist/data.json] |
+| Snowflake、Datadog、Palantir | 資料平台與可觀測性（同次產業） | 本專案未建立 | [本專案：map/dist/data.json] |
+| Databricks、Oracle | 資料與資料庫平台 | 本專案未建立 | [本專案：map/dist/data.json] |
 | 超大規模雲端的託管資料庫 | 雲端內建資料庫 | 本專案未建立 | [外部・未經本專案檢核：一般產業背景] |
 
 - 同業 P/S 中位 16.6 倍遠高於 MDB 的 7.7 倍，但區間寬，僅作參考 [本專案：20261224_MongoDB個股模型_v0.3.xlsx Val!B76、B77]。

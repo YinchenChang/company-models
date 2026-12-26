@@ -32,7 +32,6 @@ FY2025 營收 US$12.39B；2026 前三季 US$14.58B [本專案：celestica/data/f
 - 公司 2026 年說法：Networking 約 US$11.8B（年增 66%）[本專案：celestica/data/inputs/in.csv co_net26，Interested-party：公司法說]。
 
 ## 市場定位與產業位置
-- AI 算力地圖：「伺服器組裝」次產業，公司重要性 2、市場位置 4（次產業內優先序 7 換算）[本專案：markets/invest_map/data/inputs/judgement.csv，判斷]。
 - 模型校準：2026 年約占 AI 資料中心交換器市場 19.9%、AI 客製 ASIC 系統市場 3.85%；份額是模型推論，公司不揭露 [本專案：celestica/README.md 方法，Assumed]。
 - 量跟著上游走：AI 交換器讀 Siliconomics 的 AI IT 資本支出與網通模型的交換器強度，ASIC 平台讀 Siliconomics 的 ASIC 出貨顆數 [本專案：celestica/README.md 方法；Siliconomics v0.25；markets/network v0.2.3]。
 - 客戶集中：2026 前三季前三大客戶占營收 34%、16%、15% [本專案：celestica/build_celestica.py 命題文字，Verified：10-Q]。

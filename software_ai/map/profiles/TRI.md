@@ -2,7 +2,7 @@
 ticker: TRI
 name: Thomson Reuters
 name_full: Thomson Reuters Corporation
-listing: Nasdaq 與多倫多證交所（TSX）｜TRI（資料商顯示；工作單寫 NYSE，本專案以資料商為準）[本專案：thomsonreuters/data/research_thomsonreuters.md (1)]
+listing: Nasdaq 與多倫多證交所（TSX）｜TRI（依資料商顯示）[本專案：thomsonreuters/data/research_thomsonreuters.md (1)]
 hq: 加拿大多倫多 [外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證]
 founded: 2008（Thomson 與 Reuters 合併）[外部・未經本專案檢核：公司公開資料，未於 2026-11 重新查證]
 employees: 27,100（2025-12-31）[本專案：thomsonreuters/data/research_thomsonreuters.md (6)]
@@ -36,7 +36,7 @@ asof: 2026-11-30
 - 自由現金流 FY2025 US$1,950M、9M2026 US$1,467M [本專案：data/research_thomsonreuters.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 85.8（垂直軟體與專業資訊次產業，與 RELX、S&P Global、Veeva 並列居首）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「垂直軟體與專業資訊（法律、醫療、金融、政府）」次產業 [本專案：產業地位資料]。
 - 護城河論點：專有內容與工作流整合（Westlaw、CLEAR、GoSystem）使通用模型難直接替代；有機成長由 2022 的 6% 加速到 2026 前三季 9%（Verified）[本專案：data/research_thomsonreuters.md (8)]。
 - 定價：IR 稱為企業授權而非席位計價；CoCounsel Legal 活躍用戶 9 月較 8 月增逾 60%（CEO 口述）[本專案：data/research_thomsonreuters.md (5)]。
 - 財務結構：淨債務約 1.0 倍 EBITDA，2026 年已買回 US$600M、發新債 US$2,000M [本專案：data/research_thomsonreuters.md (8)]。
@@ -56,8 +56,8 @@ asof: 2026-11-30
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| RELX（LexisNexis）、Wolters Kluwer | 法律、稅務與合規專業資訊 | 本專案未建立（地位分數 85.8、69） | [本專案：map/dist/data.json；data/research_thomsonreuters.md (9)] |
-| S&P Global、LSEG | 金融與專業資訊 | 本專案未建立（地位分數 85.8、69） | [本專案：map/dist/data.json] |
+| RELX（LexisNexis）、Wolters Kluwer | 法律、稅務與合規專業資訊 | 本專案未建立 | [本專案：map/dist/data.json；data/research_thomsonreuters.md (9)] |
+| S&P Global、LSEG | 金融與專業資訊 | 本專案未建立 | [本專案：map/dist/data.json] |
 | Harvey | AI 法律新創 | ARR 逾 US$400M（2026-09），估值 US$15.6B | [本專案：data/research_thomsonreuters.md (5)；Interested-party：Morningstar／Dow Jones] |
 | Anthropic（法律外掛） | 通用模型直接做檢索與起草 | 本專案未建立 | [本專案：data/research_thomsonreuters.md (5)] |
 

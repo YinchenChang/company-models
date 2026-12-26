@@ -357,6 +357,16 @@ table{font-size:14px}
 .flagnote{color:var(--watch);background:var(--watch-bg);border-radius:8px;padding:6px 10px}
 @media(max-width:640px){.mast h1{font-size:24px}.kpi .v{font-size:21px}}
 /* ===== Nomics 閱讀頁風格 結束 ===== */
+.swipe{display:block;padding:6px 14px 0;font-size:12px;color:var(--muted)}
+.sub3{display:none}
+@media(max-width:640px){
+  #v-position table{min-width:0;display:block}#v-position thead,#v-position colgroup,#v-position td.mini{display:none}#v-position tbody{display:block}
+  #v-position tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px 8px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+  #v-position td{display:block;padding:0;border:0;text-align:left;min-width:0!important}
+  #v-position td:nth-child(3),#v-position td:nth-child(7){grid-column:1/-1}#v-position td:nth-child(8){order:-1;grid-column:3;grid-row:1}
+  #v-position td:nth-child(1){grid-row:1;grid-column:1}#v-position td:nth-child(2){grid-row:1;grid-column:2}
+  .sub3{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+}
 </style>
 
 <header class="mast">
@@ -420,11 +430,13 @@ const G=k=>D.pergw[k];
 $("#meta").innerHTML=[["資料建置",D.meta.built],["股價日",D.meta.price_date],["Tokenomics",D.meta.tk_version+" · "+D.meta.tk_commit],
  ["資料活頁簿",D.meta.version],["company-models",D.meta.cm_commit]].map(([k,v])=>`<span>${k}</span><b>${esc(v)}</b>`).join("");
 const tiers=t=>D.valuation.filter(v=>v.tier===t);
-const VR=k=>G(k+"｜VR200"), R27=VR("每 GW 年營收 ÷ 年持有成本：2027 VR200"), RS=G("敏感度區間（上列各情境的最小／最大）｜敏感度"), REV=VR("VR200 每 GW 年營收：2027 預估（校準後）"),
-  HOLD=VR("每 GW 年經濟持有成本"), DISC=VR("VR200 每 GW 年營收：牌價口徑折算後"), DISR=VR("折算後年營收 ÷ 年持有成本"), PQ=VR("VR200 每 GW 營收 P×Q：模型值（校準前；m＝2026 Q2、2026 牌價）").base,
-  MULT=VR("VR200 ÷ 機隊 每 GW 有效產能倍數").base, MGB=VR("VR200 ÷ GB300 每 GW 有效產能倍數").base, RGB=G("VR200 每 GW 產能（只等於 GB300／TK 規格）｜敏感度").lo, U=D.up;
+const VR=k=>G(k+"｜VR200"), RS=G("敏感度區間（上列各情境的最小／最大）｜敏感度"),
+  HOLD=VR("每 GW 年經濟持有成本"), RNG=VR("VR200 每 GW 年營收：2027 首年區間"), FY=VR("首年營收 ÷ 年持有成本：區間"), LIFE=VR("壽命期平均營收 ÷ 年持有成本：區間"),
+  PQ=VR("VR200 每 GW 營收 P×Q：模型值（校準前；m＝2026 Q2、2026 牌價）").base, TOKO=VR("校準係數：模型值 ÷ 實收校準值").base, TOKT=VR("規格推得的 token 量 ÷ 實收對應量：Tokenomics 帳").base,
+  LDISC=G("壽命期價格係數（折現；6 年）｜—").base, MULT=VR("VR200 ÷ 機隊 每 GW 有效產能倍數").base, MGB=VR("VR200 ÷ GB300 每 GW 有效產能倍數").base, RGB=G("VR200 每 GW 產能（只等於 GB300／TK 規格）｜敏感度").lo, U=D.up;
+const rg=(x,d)=>`${x.lo.toFixed(d)}–${x.hi.toFixed(d)}`;
 const listed=D.valuation.filter(v=>v.tier!=="未上市"), opp=D.valuation.filter(v=>v.legs==="方向相反");
-const p1=x=>(x*100).toFixed(1)+"%", p0=x=>Math.round(x*100)+"%";
+const PX=G("牌價係數：2026 Q2 → 2027（(1+g)^年數）｜—").base, p1=x=>(x*100).toFixed(1)+"%", p0=x=>Math.round(x*100)+"%";
 $("#kpis").innerHTML=[
  ["覆蓋公司",D.valuation.length,`上市 ${listed.length} 家；未上市 ${D.valuation.filter(v=>v.tier==="未上市").map(v=>v.name).join("、")||"無"}`],
  ["買進以上",tiers("強力買進").length+tiers("買進").length,`強力買進 ${tiers("強力買進").length}、買進 ${tiers("買進").length}`],
@@ -448,7 +460,7 @@ function segCard(s){
   return `<div class="seg"><h4><span>${esc(s.name)}</span><span class="irr" title="這個環節有多難被取代（三顆最高）">環節難取代 ${dots}</span></h4>${share}<div class="cardnote">${esc(s.card)}</div><div class="chips">${nodes.map(chip).join("")}</div></div>`;
 }
 function renderMap(){
-  const cx=VR("每 GW 資本支出：合計"), it=VR("每 GW 資本支出：IT 設備"), fac=VR("每 GW 資本支出：設施（電力、機房、冷卻）"), hold=HOLD, rev=REV,
+  const cx=VR("每 GW 資本支出：合計"), it=VR("每 GW 資本支出：IT 設備"), fac=VR("每 GW 資本支出：設施（電力、機房、冷卻）"), hold=HOLD,
         gx=G("每 GW 資本支出：合計｜GB300"), gi=G("每 GW 資本支出：IT 設備｜GB300"), gf=G("每 GW 資本支出：設施（電力、機房、冷卻）｜GB300");
   const segs=n=>D.segments.filter(s=>s.layer===n);
   const layer=(code,title,fig,cap,inner,extra="")=>`<div class="layer"><div class="rail"><span class="code">${code}</span><h3>${title}</h3><div class="fig">${fig}</div><div class="cap">${cap}</div></div><div>${inner}${extra}</div></div>`;
@@ -460,23 +472,22 @@ function renderMap(){
   const ns=n=>D.segments.find(s=>s.name===n), mem=ns("記憶體");
   const ant=V["Anthropic"], unl=D.valuation.filter(v=>v.tier==="未上市").map(v=>v.name);
   const extraModel=`<div class="note" style="padding:0 16px 14px">${unl.length?`${esc(unl.join("、"))} 未上市，可投資性標「未上市」。`:""}${ant&&ant.tier!=="未上市"?"Anthropic 已掛牌（2026-11-19），與其他上市公司同樣評等。":""}</div>`;
-  const roi=U.fleet_ratio<1?"目前營收還付不出持有成本":U.fleet_ratio<1.3?"目前營收只勉強蓋過持有成本":"目前營收已高於持有成本";
   $("#v-map").innerHTML=`
   <div class="head"><span class="label">視角 01</span><h2>供應鏈地圖：每 1 GW 的錢怎麼流</h2>
   <p>由上往下看：模型商向使用者收費，付租金給算力平台；算力平台買設備、蓋機房；設備裡的晶片再往上游是半導體設備與材料。金額都以 2027 年出貨的新一代機器（NVIDIA VR200）計，1 GW 指 IT 設備用電。</p></div>
   <div class="flow">
     <div class="st"><div class="t">建一座 1 GW</div><div class="v">$${cx.base.toFixed(1)}B <small>2027 VR200</small></div><div class="r">IT 設備 ${it.base.toFixed(1)}＋廠房 ${fac.base.toFixed(1)}。2026 上一代（GB300）：$${gx.base.toFixed(1)}B（${gi.base.toFixed(1)}＋${gf.base.toFixed(1)}）</div></div>
     <div class="st"><div class="t">每年持有成本</div><div class="v">$${hold.base.toFixed(1)}B <small>2027 VR200</small></div><div class="r">區間 ${hold.lo.toFixed(1)}–${hold.hi.toFixed(1)}；把建置成本攤成年金（資金成本 10%）加上營運支出</div></div>
-    <div class="st"><div class="t">每年營收</div><div class="v">$${rev.base.toFixed(1)}B <small>單一公司推估</small></div><div class="r">由 OpenAI 實收推到新機器（${rev.lo.toFixed(1)}–${rev.hi.toFixed(1)}）。另一算法：牌價口徑上限 ${PQ.toFixed(1)}，折算後約 ${DISC.lo.toFixed(0)}–${DISC.hi.toFixed(0)}</div></div>
-    <div class="st"><div class="t">營收 ÷ 持有成本</div><div class="v">${U.fleet_ratio.toFixed(2)} <small>OpenAI 現有機器</small></div><div class="r">新機器條件試算 ${R27.base.toFixed(2)}；產能只等於上一代則 ${RGB.toFixed(2)}</div></div>
+    <div class="st"><div class="t">首年營收</div><div class="v">$${rg(RNG,1)}B <small>2027 VR200</small></div><div class="r">由 OpenAI 實收推到新機器；上下緣來自兩種對「產能實際賣掉多少」的估計</div></div>
+    <div class="st"><div class="t">營收 ÷ 持有成本</div><div class="v">${rg(FY,1)} <small>首年</small></div><div class="r">六年壽命期平均 ${rg(LIFE,1)}；OpenAI 現有機器 ${U.fleet_ratio.toFixed(2)}</div></div>
   </div>
-  <div class="panel"><div class="ph"><h3>能不能回本：${roi}</h3><span class="note">能否回本，取決於新機器的產能優勢有多少變成營收</span></div>
+  <div class="panel"><div class="ph"><h3>能不能回本：${esc(D.payback)}</h3><span class="note">前提：多出的產能全部賣掉、每 token 只便宜${Math.abs(1-PX-0.1)<=0.025?"一成":" "+p0(1-PX)}</span></div>
   <div class="tbl"><table><thead><tr><th>試算</th><th class="n">營收 ÷ 持有成本</th><th>成立條件</th></tr></thead><tbody>
    <tr><td>OpenAI 現有機器</td><td class="n"><b>${U.fleet_ratio.toFixed(2)}</b></td><td>2026 年第二季實收營收 ÷ 平均上線電力，與現有各代機器的持有成本相比。</td></tr>
-   <tr><td>新機器，產能只等於上一代</td><td class="n"><b>${RGB.toFixed(2)}</b></td><td>新機器每 GW 產能與 GB300 相同，產能優勢沒有兌現。</td></tr>
-   <tr><td>新機器，產能優勢全部變成營收</td><td class="n"><b>${R27.base.toFixed(2)}</b></td><td>每 GW 產能達現有機器平均的 ${MULT.toFixed(2)} 倍（約為 GB300 的 ${MGB.toFixed(2)} 倍）、多出來的產能都賣得掉、各代機器單位售價相同；已計入牌價每年下降 ${p0(-D.params.px_g)}。</td></tr>
-   <tr><td>牌價口徑折算後</td><td class="n"><b>${DISR.lo.toFixed(2)}–${DISR.hi.toFixed(2)}</b></td><td>以公開牌價算出的上限扣除折扣、免費用量與閒置，約 $${DISC.lo.toFixed(0)}–${DISC.hi.toFixed(0)}B；折算幅度是假設值。</td></tr>
-  </tbody></table></div><div class="pb note">一次只動一個假設，比值落在 ${RS.lo.toFixed(2)}–${RS.hi.toFixed(2)}。營收只有 OpenAI 一家的資料，不代表整個產業。</div></div>
+   <tr><td>新機器，首年</td><td class="n"><b>${rg(FY,1)}</b></td><td>每 GW 年營收 $${rg(RNG,1)}B ÷ 年持有成本 $${hold.base.toFixed(1)}B。多出來的產能都要賣得掉。</td></tr>
+   <tr><td>新機器，六年壽命期平均</td><td class="n"><b>${rg(LIFE,1)}</b></td><td>首年倍數 × ${LDISC.toFixed(2)}：token 價格逐年下降，後面幾年的營收比首年少。</td></tr>
+   <tr><td>壓力測試：產能只等於上一代</td><td class="n"><b>${RGB.toFixed(2)}</b></td><td>以首年上緣的算法，但每 GW 產能與 GB300 相同（原假設約為 GB300 的 ${MGB.toFixed(1)} 倍），產能優勢沒有兌現。</td></tr>
+  </tbody></table></div><div class="pb note">以首年上緣為準，一次只動一個假設，倍數落在 ${rg(RS,1)}。另一家對照：Anthropic 2026 年每 GW 淨營收約 $${U.ant_gw26.toFixed(1)}B，高於 OpenAI 的 $${U.oa_gw_rev.toFixed(1)}B；兩者口徑不同，前者是模型估的全年值、已扣雲端通路抽成、以合約加自建的供給電力為分母，後者是第二季實收年化 ÷ 平均上線電力。Anthropic ${U.ant_gw27<U.ant_gw26?`2027 年估降到 $${U.ant_gw27.toFixed(1)}B，因為電力增加得比營收快`:`2027 年估為 $${U.ant_gw27.toFixed(1)}B`}。</div></div>
   <div class="legend"><span><span class="chip r" style="pointer-events:none">公司名</span>點選開公司檔案</span><span><span class="obs">觀察</span>觀察名單：停止每週換價</span>
    <span style="color:var(--muted)">圓點顏色＝可投資性：</span>
    <span><span class="d 買進" style="width:8px;height:8px;border-radius:50%;display:inline-block"></span>強力買進／買進</span>
@@ -486,11 +497,11 @@ function renderMap(){
    <span><span class="d 未上市" style="width:8px;height:8px;border-radius:50%;display:inline-block"></span>未上市</span>
    <span>環節難取代 ●●● 高 → ●○○ 低</span></div>
   <div>
-  ${layer("L5","AI 模型商",`$${rev.base.toFixed(1)}B <small>每 GW 年營收</small>`,"收入的源頭：向使用者與企業收費。數字由 OpenAI 一家的實收推到新機器。",grid(segs("L5 模型商")),extraModel)}
+  ${layer("L5","AI 模型商",`$${rg(RNG,1)}B <small>每 GW 首年營收</small>`,"收入的源頭：向使用者與企業收費。由 OpenAI 的實收推到 2027 年新機器。",grid(segs("L5 模型商")),extraModel)}
   ${layer("L4","算力平台",`$${hold.base.toFixed(1)}B <small>每 GW 年持有成本</small>`,"持有並出租算力，是上游資本支出的付款方，也是回本風險的承擔者。",grid(segs("L4 算力平台")))}
   ${layer("L3","AI 資料中心建置",`$${cx.base.toFixed(1)}B <small>每 GW</small>`,`IT 設備 $${it.base.toFixed(1)}B＋廠房 $${fac.base.toFixed(1)}B。右側各塊的比例都以 IT 設備為 100%，互不重疊，括號內為上一代 GB300（2026）。金額只含 NVIDIA 平台。記憶體占比上升主要來自機架內 NAND 用量：假設每架 ${(U.nand_base*100).toFixed(0)} 萬美元（區間 ${(U.nand_lo*100).toFixed(0)}–${(U.nand_hi*100).toFixed(0)} 萬），取低值時記憶體占 ${p0(U.sh_mem_lo)}${U.mem_vc_lo<mem.vc?`，記憶體各家的地位分數各少 ${((mem.vc-U.mem_vc_lo)*D.params.w_vc).toFixed(1)} 分`:""}。`,grid(segs("L3 IT 設備"))+l3sum(),
     `<div class="facility"><b>廠房：電力、機房、冷卻</b> · <span class="num">$${fac.base.toFixed(1)}B</span>（${fac.lo.toFixed(1)}–${fac.hi.toFixed(1)}）。下列是機櫃外的電力與冷卻設備，不與上面的 IT 設備相加。</div>`+grid(segs("L3 機房設施")))}
-  ${layer("L2","半導體製造與設備",`${p1(U.eq_base)} <small>相當於 AI IT 資本支出</small>`,"設備的營收來自晶圓代工與記憶體廠的資本支出，和上面各塊是同一筆錢的上游，不能相加。",grid(segs("L2 半導體製造與設備")))}
+  ${layer("L2","半導體製造與設備",`約 ${p0(U.eq_base)} <small>相當於 AI IT 資本支出</small>`,"設備的營收來自晶圓代工與記憶體廠的資本支出，和上面各塊是同一筆錢的上游，不能相加。",grid(segs("L2 半導體製造與設備")))}
   ${segs("跨層 電子通路").length?layer("跨層","電子零組件通路",`轉手量 <small>不計入每 GW 金額</small>`,"記憶體與各種元件經通路商賣給組裝廠與品牌；經手的元件已計入上面各塊。",grid(segs("跨層 電子通路"))):""}
   </div>`;
 }
@@ -507,7 +518,7 @@ function renderPosition(){
   const row=p=>{const v=V[p.tk];return `<tr>
    <td class="n">${p.rank}</td>
    <td class="co"><button class="linkish" data-open="${esc(p.tk)}"><b>${esc(p.name)}</b></button><span class="t">${esc(p.tk)}</span></td>
-   <td><div class="score"><span class="num">${f1(p.score)}</span><span class="b"><i style="width:${p.score}%"></i></span></div></td>
+   <td><div class="score"><span class="num">${f1(p.score)}</span><span class="b"><i style="width:${p.score}%"></i></span></div><span class="sub3">難取代 ${p.irr_s} · 市場位置 ${p.pos_s} · 價值鏈 ${p.vc_s}</span></td>
    <td class="n mini">${p.irr_s}</td><td class="n mini">${p.pos_s}</td><td class="n mini">${p.vc_s}</td>
    <td style="min-width:260px"><b>${esc(p.sub)} · ${PN[p.posn]}</b>　${esc(p.basis)} <span class="tagx">${esc(p.tag)}</span><div class="srcl">${srcHtml(p.src)}${/^\d/.test(p.asof)?`（檢查日期 ${esc(p.asof)}）`:""}</div></td>
    <td><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span></td></tr>`};
@@ -527,7 +538,7 @@ function renderPosition(){
   $("#v-position").innerHTML=`
   <div class="head"><span class="label">視角 02</span><h2>產業地位：誰守得住自己的位置</h2>
   <p>「總排名」是全部 ${D.position.length} 家的排名。地位分數由三項加權：難取代 ${p0(w.w_irr)}、市場位置 ${p0(w.w_pos)}、價值鏈分量 ${p0(w.w_vc)}，各 0–100 分。</p>
-  <p><b>難取代</b>是環節本身（換掉整個環節有多難）與公司在供應鏈的重要性兩項平均；組裝廠可以是「公司很重要、環節容易取代」。<b>市場位置</b>看公司在自己的子市場排第幾，依份額判定。<b>價值鏈分量</b>看該環節占 AI 資本支出多少：20% 以上 100 分、10–20% 75 分、5–10% 50 分、不到 5% 25 分；例外寫在供應鏈地圖各格。</p></div>
+  <p><b>難取代</b>是環節本身（換掉整個環節有多難）與公司在供應鏈的重要性兩項平均；組裝廠可以是「公司很重要、環節容易取代」。<b>市場位置</b>看公司在自己的子市場排第幾，依份額判定。<b>價值鏈分量</b>看該環節金額相當於 IT 設備支出的多少（不含廠房）：20% 以上 100 分、10–20% 75 分、5–10% 50 分、不到 5% 25 分；例外寫在供應鏈地圖各格。</p></div>
   <div class="filters">${layers.map(l=>`<button class="fbtn" data-pf="${esc(l)}" aria-pressed="${l===posFilter}">${esc(l)}</button>`).join("")}</div>
   ${body}
   <p class="note">市場位置：1 子市場第一或近獨占／2 前二，或三家以內近乎全包的寡占成員／3 主要參與者（約第三至第五，或份額約一成以上）／4 追隨者或份額極小。標記：[D] 本研究推導；[IP] 有利害關係的來源（公司、賣方、媒體）；[A] 假設；[V] 已查證；[判斷] 沒有份額數字的研究判斷。</p>`;
@@ -545,15 +556,16 @@ function rangeBar(v){
   const over=v.cu>XMAX?`<span class="o" style="right:0">${pct(v.cu)}→</span>`:"";
   return `<div class="rng" title="悲觀情境 ${pct(v.bu)} ～ 中心 ${pct(v.cu)}"><span class="ax"></span><span class="rs" style="left:${sx(a)}%;width:${Math.max(1,sx(b)-sx(a))}%"></span><span class="z" style="left:${sx(0)}%"></span><span class="c ${esc(v.tier)}" style="left:${sx(v.cu)}%"></span>${over}</div>`;
 }
+const SMALL=matchMedia("(max-width:640px)"); SMALL.addEventListener("change",()=>{renderInvest();swipeHint();});
 function scatter(){
-  const W=880,H=480,m={l:56,r:24,t:22,b:44};
+  const sm=SMALL.matches, W=sm?350:880, H=sm?560:480, m=sm?{l:62,r:10,t:22,b:44}:{l:70,r:24,t:22,b:44};   // 手機版：畫布接近螢幕寬，字不縮小
   const pts=D.valuation.filter(v=>v.cu!=null).map(v=>({v,x:P[v.tk].score,y:v.cu}));
   const X=x=>m.l+(x-30)/(100-30)*(W-m.l-m.r), Y=y=>m.t+(1-(Math.max(XMIN,Math.min(XMAX,y))-XMIN)/(XMAX-XMIN))*(H-m.t-m.b);
   let g="";
   for(let y=-1;y<=1.5;y+=0.5){g+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${m.l-8}" y="${Y(y)+4}" text-anchor="end">${y===0?"0%":pct(y,0)}</text>`;}
-  for(let x=30;x<=100;x+=10){g+=`<line class="gl" y1="${m.t}" y2="${H-m.b}" x1="${X(x)}" x2="${X(x)}"/><text x="${X(x)}" y="${H-m.b+16}" text-anchor="middle">${x}</text>`;}
+  for(let x=sm?40:30;x<=100;x+=sm?20:10){g+=`<line class="gl" y1="${m.t}" y2="${H-m.b}" x1="${X(x)}" x2="${X(x)}"/><text x="${X(x)}" y="${H-m.b+16}" text-anchor="middle">${x}</text>`;}
   g+=`<line class="zl" x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
-  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">地位分數 →</text><text transform="translate(14 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">中心空間（中心價 ÷ 現價 − 1）</text>`;
+  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">地位分數 →</text><text transform="translate(12 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">中心空間（中心價 ÷ 現價 − 1）</text>`;
   g+=`<text class="q" x="${W-m.r-6}" y="${m.t+34}" text-anchor="end">高地位 · 現價未反映</text><text class="q" x="${W-m.r-6}" y="${H-m.b-8}" text-anchor="end">高地位 · 現價已超前</text>`;
   const col={強力買進:"var(--pos)",買進:"var(--pos)",中立:"var(--watch)",放空:"var(--neg)",強力放空:"var(--neg)",收支不足:"var(--gap)",機會:"var(--pos)",觀察:"var(--watch)",偏貴:"var(--neg)"};
   // 標名：先放高地位與空間極端者；四個方向都會壓到別人的就不標（滑鼠停在圓點可看）
@@ -565,13 +577,15 @@ function scatter(){
   P2.forEach(p=>{
     const n=p.v.name, w=[...n].reduce((a,c)=>a+(c.charCodeAt(0)>255?11.5:6.6),0), {cx,cy}=p;
     dotsS+=`<g><title>${esc(n)}：地位 ${f1(p.x)}，中心空間 ${pct(p.y)}</title>`+(p.y>XMAX?`<path d="M${cx-5} ${cy+4} L${cx} ${cy-4} L${cx+5} ${cy+4}" fill="${col[p.v.tier]}"/>`:`<circle cx="${cx}" cy="${cy}" r="5.5" fill="${col[p.v.tier]}" stroke="var(--surface)" stroke-width="1.5"/>`)+`</g>`;
-    for(const [x,y] of [[cx+8,cy-6],[cx-8-w,cy-6],[cx-w/2,cy-20],[cx-w/2,cy+8]]){const b=[x,y,x+w,y+12]; if(b[0]<m.l||b[2]>W||b[1]<4||b[3]>H-m.b||hit(b))continue;
+    for(const [x,y] of [[cx+10,cy-6],[cx-10-w,cy-6],[cx-w/2,cy-20],[cx-w/2,cy+8]]){const b=[x-3,y-1,x+w+3,y+13]; if(b[0]<m.l||b[2]>W+3||b[1]<4||b[3]>H-m.b||hit(b))continue;
       box.push(b); labS+=`<text class="lab" x="${x}" y="${y+10}">${esc(n)}</text>`; break;}
   });
   g+=dotsS+labS;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="地位分數與中心空間散布圖">${g}</svg>`;
 }
 let invFilter="全部";
+const RATED=D.valuation.filter(v=>v.legs&&v.vtier!=="中立"), NEUT=D.valuation.filter(v=>v.legs&&v.vtier==="中立");
+const cntL=(L,ks)=>ks.map(([k,f])=>[k,L.filter(f).length]).filter(x=>x[1]).map(([k,n])=>`${k} ${n}`).join("、");
 const SGN={USD:"US$",HKD:"HK$",CNY:"¥",TWD:"NT$",KRW:"₩",JPY:"¥",EUR:"€",CHF:"CHF "};
 function legCell(v){ if(!v.legs)return "—";
   const h=[]; if(v.tier_un&&v.tier_un!==v.vtier)h.push(`同業倍數不調整時評等為${v.tier_un}`); if(v.edge!=null&&v.edge<D.params.near_t)h.push(`離評等門檻不到 ${Math.round(D.params.near_t*100)} 個百分點`);
@@ -588,9 +602,9 @@ function renderInvest(){
   $("#v-invest").innerHTML=`
   <div class="head"><span class="label">視角 03</span><h2>可投資性：現價反映了多少</h2>
   <p>中心價是個股模型的目標價，由現金流折現與同業倍數兩種方法各半；<b>中心空間</b>＝中心價 ÷ 最新收盤 − 1，每週隨股價重算。評等：超過 +50% 強力買進、+25～+50% 買進、±25% 內中立、−25～−50% 放空、低於 −50% 強力放空。</p>
-  <p><b>兩種方法</b>欄看評等站不站得住。「方向相反」的中立，是兩個方法打架後的平均，不代表現價合理；「只靠」其中一種的評等，只要該方法的關鍵假設改變就會換。這是研究模型的輸出，不是投資建議。</p></div>
+  <p><b>兩種方法</b>欄看評等站不站得住。「方向相反」的中立，是兩個方法互相抵銷後的平均，不代表現價合理。買賣評等若標「只靠」其中一種方法，該方法的關鍵假設改變，評等就會換。這是研究模型的輸出，不是投資建議。</p></div>
   <div class="callouts">
-   <div class="callout"><b>兩種方法是否支持評等</b>${[["同向",v=>v.legs.startsWith("同向")],["只靠一種",v=>v.legs.startsWith("只靠")],["方向相反",v=>v.legs==="方向相反"]].map(([k,f])=>`${k} ${D.valuation.filter(f).length} 家`).join("、")}。方向相反：${opp.map(v=>esc(v.name)).join("、")||"無"}。</div>
+   <div class="callout"><b>兩種方法是否支持評等</b>有買賣評等的 ${RATED.length} 家：${cntL(RATED,[["兩法同向",v=>v.legs==="同向"],["只靠一種方法",v=>v.legs.startsWith("只靠")],["兩法方向相反",v=>v.legs==="方向相反"]])}${(()=>{const n=RATED.filter(v=>v.legs==="只靠現金流折現"&&/放空/.test(v.vtier)).length;return n?`；只靠現金流折現的放空有 ${n} 家`:"";})()}。中立的 ${NEUT.length} 家：${cntL(NEUT,[["兩法方向相反",v=>v.legs==="方向相反"],["一種偏多或偏空、另一種近現價",v=>/近現價$/.test(v.legs)],["兩種都近現價",v=>v.legs==="同向（皆近現價）"],["兩法同向",v=>v.legs==="同向"]])}。方向相反的是：${opp.map(v=>esc(v.name)).join("、")||"無"}。</div>
    <div class="callout"><b>悲觀情境怎麼讀</b>${BEAR}</div>
    <div class="callout"><b>收支關卡：不通過 ${D.valuation.filter(v=>v.gate==="不通過"&&v.tier!=="未上市").length} 家</b>${GATE()}不通過：${D.valuation.filter(v=>v.gate==="不通過"&&v.tier!=="未上市").map(v=>esc(v.name)).join("、")||"無"}。${tiers("收支不足").length?`其中 ${tiers("收支不足").map(v=>esc(v.name)).join("、")} 因此改列收支不足。`:"目前沒有公司因此由買進改列收支不足。"}</div>
    ${(()=>{const fl=D.valuation.filter(v=>v.flag),ch=D.valuation.filter(v=>v.mtier&&v.vtier&&v.mtier!==v.vtier);
@@ -650,7 +664,7 @@ function modelPane(tk){const m=MD[tk], v=V[tk];
   const u=modelUrl(m);
   return `<section class="dsec"><h3>${esc(m.title)} · ${esc(m.ver)}</h3>
   <div class="mcard"><div><div class="k">成品日期</div><div class="v mono">${esc(m.date)}</div></div><div><div class="k">模型隱含中心價</div><div class="v mono">${v&&v.center!=null?v.center.toFixed(2):"—"}</div></div><div><div class="k">同日收盤</div><div class="v mono">${v&&v.price!=null?v.price.toFixed(2):"—"}</div></div><div><div class="k">可投資性</div><div class="v"><span class="pill ${esc(v?v.tier:"")}">${esc(v?v.tier:"")}</span></div></div><div><div class="k">估值方法</div><div class="v">${esc(v?v.method:"")}</div></div></div>
-  <p class="note">以下嵌入本專案模型成品（HTML 版，與 Excel 版 <code>${esc(m.xlsx)}</code> 同一版次；可在嵌入框內切換分頁、調整情境）。數字的權威在 Excel 版。</p>
+  <p class="note">以下嵌入本專案模型成品（HTML 版，與 Excel 版同一版次；可在嵌入框內切換分頁、調整情境）。數字的權威在 Excel 版。</p>
   <p><a class="mopen" href="${u}" target="_blank" rel="noopener">在新分頁開啟完整模型 ↗</a> <a class="mopen" href="${u.replace(/[^/]*$/,"")+encodeURIComponent(m.xlsx)}" target="_blank" rel="noopener">下載 Excel</a></p>
   ${v?`<ul style="margin:0 0 6px;padding-left:1.2em;font-size:12.5px;color:var(--muted)"><li>收支關卡：<b style="color:var(--ink)">${gateTxt(v)}</b>（${gateSub(v)}）</li>${v.tier!=="未上市"?`<li>模型內現價為建模日 ${esc(v.model_date)}；本網站空間以 ${esc(v.price_date)} 收盤重算。</li>`:""}</ul>`:""}
   <iframe class="mframe" src="${u}" loading="lazy" title="${esc(m.title)}"></iframe></section>`;}
@@ -712,16 +726,16 @@ function renderMethod(){
   $("#v-method").innerHTML=`
   <div class="head"><span class="label">附錄</span><h2>方法與來源</h2><p>網站只呈現資料活頁簿算好的值。每次重建都重新讀取上游研究與個股模型的現行版。</p></div>
   <dl class="def">
-   ${row("每 GW 的收入與成本",`建置成本與持有成本取自 Tokenomics ${esc(D.meta.tk_version)}。每 GW 指 IT 設備用電。營收由 OpenAI 2026 年第二季實收 ÷ 平均上線電力，乘上新機器相對現有機器的產能倍數（${MULT.toFixed(2)}），再依牌價年變化率 ${pct(D.params.px_g,0)} 推到 2027 年。牌價口徑 ${PQ.toFixed(1)} 是上限；折算後 ${DISC.lo.toFixed(0)}–${DISC.hi.toFixed(0)} 是假設區間。`)}
+   ${row("每 GW 的收入與成本",`建置成本與持有成本取自 Tokenomics ${esc(D.meta.tk_version)}。每 GW 指 IT 設備用電。首年營收：先用規格與 2026 年牌價算出每 GW 上限 $${PQ.toFixed(1)}B，再除以「規格推得的 token 量是實收對應量的幾倍」，最後乘牌價係數 ${PX.toFixed(3)}（每年 ${pct(D.params.px_g,0)}，推到 2027 年）。這個倍數有兩種估計：OpenAI 模型 ${TOKO.toFixed(2)} 倍，得上緣 $${RNG.hi.toFixed(1)}B；Tokenomics ${TOKT.toFixed(2)} 倍，得下緣 $${RNG.lo.toFixed(1)}B。上緣等同於 OpenAI 2026 年第二季每 GW 實收乘上新機器的產能倍數 ${MULT.toFixed(2)}。壽命期平均＝首年倍數 × ${LDISC.toFixed(3)}（六年價格下降並折現）。`)}
    ${row("設備如何拆成各塊",`以 2027 年 VR200 整櫃為主、2026 年 GB300 對照，取自晶片內容拆分表。高速 PCB 用 Siliconomics ${esc(D.meta.sil_version)} 的每 GW 用量，從伺服器組裝與網通扣出，避免重複；該用量是各代機器混合口徑。ABF 載板占 ${p1(U.abf_lo)}–${p1(U.abf_hi)} 是假設值。廠房拆分取自 Wattonomics ${esc(D.meta.wat_version)}。`)}
-   ${row("設備與材料的占比",`2027 年 AI 相關半導體設備支出 ÷ AI IT 資本支出＝${p1(U.eq_base)}（三情境 ${p1(U.eq_lo)}–${p1(U.eq_hi)}）。`)}
+   ${row("設備與材料的占比",`2027 年各段設備支出乘上「服務 AI 的比例」後 ÷ AI IT 資本支出＝${p1(U.eq_base)}（${p1(U.eq_lo)}–${p1(U.eq_hi)}）；歸屬比例多為假設。分數依基準值給${U.eq_hi>=0.05&&U.eq_base<0.05?"，若取高值會升一級（50 分）":""}。把先進邏輯、DRAM 與先進封裝產線全部算入則是 ${p1(U.eq_all)}（三情境 ${p1(U.eq_all_lo)}–${p1(U.eq_all_hi)}）。`)}
    ${row("涵蓋範圍",`AI 半導體候選名單 ${U.uni_n} 家、${U.uni_seg} 個次產業，另加算力買賣方 ${D.valuation.length-U.uni_n} 家，共 ${D.valuation.length} 家，全部有個股模型。`)}
-   ${row("地位分數",`難取代 ${p0(D.params.w_irr)}＋市場位置 ${p0(D.params.w_pos)}＋價值鏈分量 ${p0(D.params.w_vc)}。市場位置依各公司子市場的份額判定，每家附依據、來源與檢查日期。要改判斷，改 <code>data/inputs/judgement.csv</code> 後重建。`)}
+   ${row("地位分數",`難取代 ${p0(D.params.w_irr)}＋市場位置 ${p0(D.params.w_pos)}＋價值鏈分量 ${p0(D.params.w_vc)}。市場位置依各公司子市場的份額判定，每家附依據、來源與檢查日期。價值鏈分量看該環節金額相當於 IT 設備支出的多少（不含廠房）；成熟製程廠不適用先進製程的例外分。`)}
    ${row("中心價與評等",`中心價＝個股模型目標價（約 12 個月後），現金流折現與同業比較各半。同業比較會依公司與同業的成長、獲利差異調整倍數，調整幅度限制在 0.5–2 倍；碰到上下限會標示。${D.valuation.filter(v=>/分部加總/.test(v.method)).map(v=>esc(v.name)).join("、")} 以分部加總代替同業比較。`)}
-   ${row("兩種方法",`某一方法的空間超過 ±${p0(D.params.leg_t)} 才算支持買進或放空。兩法都過且同方向＝同向；一法過、另一法在範圍內＝只靠該法；一正一負都過＝方向相反。`)}
+   ${row("兩種方法",`某一方法的空間超過 ±${p0(D.params.leg_t)} 才算支持買進或放空。兩法都過且同方向＝同向；一正一負都過＝方向相反；只有一法過時，有買賣評等者標「只靠」該法，中立者標該法偏多或偏空、另一法近現價。`)}
    ${row("悲觀情境",BEAR)}
    ${row("收支關卡",GATE())}
-   ${row("現價",`${esc(D.meta.price_date)}來源為 Yahoo Finance 日線收盤（<code>markets/prices/closes_latest.csv</code>），每週更新。`)}
+   ${row("現價",`${esc(D.meta.price_date)}來源為 Yahoo Finance 日線收盤，每週更新。`)}
    ${row("跨圖",`同一家公司也列在其他地圖時會標示：${Object.keys(XM).map(t=>`${esc((P[t]||{}).name||t)}（${XM[t].map(x=>esc(x.map)).join("、")}）`).join("、")}。目標價與評等以本地圖為準。各圖的地位分數口徑不同，不能互比。`)}
    ${row("公司檔案","每家一份背景資料，附來源；是背景知識，不是投資結論。")}
    ${row("限制",`各公司模型的方法不同，空間只能粗略比較。大型雲端公司的價值高度依賴遠期：Alphabet 的終值占企業價值 ${p0(Math.min(U.tv_alphabet_A,U.tv_alphabet_B,U.tv_alphabet_C))}–${p0(Math.max(U.tv_alphabet_A,U.tv_alphabet_B,U.tv_alphabet_C))}、Meta 約 ${p0(U.tv_meta_B)}；Microsoft、Amazon 的模型未列此比例。部分份額是公司或券商說法，未經第三方證實。`)}
@@ -765,8 +779,12 @@ document.addEventListener("click",e=>{
   const pf=e.target.closest("[data-pf]"); if(pf){posFilter=pf.dataset.pf;renderPosition();return;}
   const iff=e.target.closest("[data-if]"); if(iff){invFilter=iff.dataset.if;renderInvest();return;}
 });
+/* 表格比畫面寬時，上方提示可左右滑動 */
+function swipeHint(){document.querySelectorAll(".tbl,.ptbl").forEach(t=>{if(!t.clientWidth)return; const w=t.scrollWidth>t.clientWidth+4, h=t.previousElementSibling, has=h&&h.classList.contains("swipe");
+  if(w&&!has)t.insertAdjacentHTML("beforebegin",'<span class="swipe">← 表格可左右滑動 →</span>'); else if(!w&&has)h.remove();});}
+document.addEventListener("click",()=>setTimeout(swipeHint,0)); window.addEventListener("resize",swipeHint);
 renderMap();renderPosition();renderInvest();renderProfiles();renderMethod();
-show((location.hash||"").slice(1));
+show((location.hash||"").slice(1)); swipeHint();
 track("view",views.find(x=>!$("#v-"+x).hidden)||"map");
-$("#foot").innerHTML=`算力收支 · 研究整理，非投資建議。數字來源與版本見「方法與來源」。資料活頁簿 ${esc(D.meta.book)}。`;
+$("#foot").innerHTML=`算力收支 · 研究整理，非投資建議。數字來源與版本見「方法與來源」。資料版次 ${esc(D.meta.version)}。`;
 </script>

@@ -251,7 +251,7 @@ def seg_models():
     yi = lambda x: f"{x * 10:,.0f} 億".replace("-", "−")      # 十億美元 → 億美元
     ask = d["val_round"][0]
     md = re.match(r"(\d{4})(\d{2})(\d{2})", os.path.basename(f))
-    over = "，連最好情境也低於它" if d["eq_A"][0] < ask else ""
+    over = "，連樂觀情境也低於它" if d["eq_A"][0] < ask else ""
     out["WAYMO"] = dict(file=rel(f), lo=d["eq_C"], mid=d["eq_B"], base=d["eq_w"], hi=d["eq_A"], wacc=d["wacc"][0], kind="股權價值，含淨現金",
                         note=f"加權 {yi(d['eq_w'][0])}美元，只有 2026 年 2 月融資估值 {yi(ask)}的 {d['eq_w'][0] / ask * 100:.0f}%{over}。差距主要來自每年約 {yi(d['_fix26'][0])}美元固定費用要靠多大車隊攤提。"
                              + (f"模型停在 {md[1]}-{md[2]}-{md[3]}，還沒納入 12 月車隊突破 7,000 台，" if md[0] < "20261222" else "") + "不能當成 Waymo 值多少的結論。"
@@ -261,8 +261,8 @@ def seg_models():
     for k in ("RT_VAL_LO", "RT_VAL_B", "RT_VAL_BASE", "RT_VAL_HI", "wacc", "w_A"):
         v, c = named(wb, k); d[k] = (v, f"{rel(f)}｜{c}")
     share = d["w_A"][0] * d["RT_VAL_HI"][0] / d["RT_VAL_BASE"][0]
-    lean = (f"加權值幾乎全靠最好情境撐起來（{d['w_A'][0] * 100:.0f}% 機率、{yi(d['RT_VAL_HI'][0])}美元）；中間情境是 {yi(d['RT_VAL_B'][0])}美元。" if share > 0.8
-            else f"最好情境占加權值 {share * 100:.0f}%；中間情境是 {yi(d['RT_VAL_B'][0])}美元。")
+    lean = (f"加權值幾乎全靠樂觀情境撐起來（{d['w_A'][0] * 100:.0f}% 機率、{yi(d['RT_VAL_HI'][0])}美元）；中間情境是 {yi(d['RT_VAL_B'][0])}美元。" if share > 0.8
+            else f"樂觀情境占加權值 {share * 100:.0f}%；中間情境是 {yi(d['RT_VAL_B'][0])}美元。")
     out["TSLA-RT"] = dict(file=rel(f), lo=d["RT_VAL_LO"], mid=d["RT_VAL_B"], base=d["RT_VAL_BASE"], hi=d["RT_VAL_HI"], wacc=d["wacc"][0], kind="企業價值",
                           note=lean + "Tesla 個股模型讀的是三個情境值。")
     return out
@@ -332,7 +332,8 @@ def main():
         return X
     # 門檻、2030 市場、人形試算（judge.py 由線模型成品算出；網頁只讀這三頁）
     tk = ["id", "line", "name", "what", "lo", "base", "hi", "thr", "thr_name", "unit", "fmt", "year", "gap", "own_year", "year_lo", "year_hi", "horizon", "robust",
-          "bad_ok", "thr_bad", "pay", "pay_bad", "prod26", "prod30", "src"]
+          "bad_ok", "thr_bad", "pay", "pay_bad", "one", "half", "shifts", "prod26", "prod30", "low_prod", "low_year", "wh_prod",
+          "bad_year", "hum_price", "hum_year", "hum_cost", "fleet0", "fleet1", "src"]
     dump("門檻", tk, [[x.get(k) for k in tk] for x in TH])
     dump("市場2030", ["name", "lo", "base", "hi", "note", "line", "src"], [[x[k] for k in ("name", "lo", "base", "hi", "note", "line", "src")] for x in MK])
     ys = sorted(HC[0]["vals"])

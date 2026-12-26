@@ -34,7 +34,7 @@ asof: 2026-12-26
 - 毛利率 FY2026 為 77.7%，Q2 FY27 為 76.7%；GAAP 營業利益率 FY2026 為 20.1% [本專案：salesforce/data/research_salesforce.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案地圖把它放在「前台：CRM、客服與行銷自動化」次產業的第 1 名，地位分數 85.8，判斷為 CRM 全球龍頭，也是 Agentforce 與定價轉型的產業指標 [本專案：software_ai/map/dist/data.json position]。
+- 在本圖歸在「前台：CRM、客服與行銷自動化」次產業；它是 CRM 全球龍頭，也是 Agentforce 與定價轉型的產業指標 [本專案：產業地位資料]。
 - 市場規模與市占：本專案未建立精確數字，只有次產業營收池的類比區間 [本專案：software_ai/map/dist/data.json subs]。
 - 訂閱基礎深：cRPO（未來 12 個月預計認列的合約收入）2026-07-31 為 US$33.5B，固定匯率年增 14% [本專案：salesforce/data/research_salesforce.md (4)]。
 - 客戶不集中：10-K 說 FY2026、FY2025、FY2024 都沒有客戶占營收超過 10% [外部・未經本專案檢核：Salesforce FY2026 年報，2026-03]。
@@ -58,9 +58,9 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| HubSpot | 中小企業 CRM 與行銷自動化 | 本專案未建立；地位分數 69 | [本專案：software_ai/map/dist/data.json position] |
-| NICE | 客服中心軟體 | 本專案未建立；地位分數 69 | [本專案：software_ai/map/dist/data.json position] |
-| Freshworks、Sansan | 中小企業 CRM、日本名片與客戶資料 | 本專案未建立；地位分數各 54.3 | [本專案：software_ai/map/dist/data.json position] |
+| HubSpot | 中小企業 CRM 與行銷自動化 | 本專案未建立 | [本專案：software_ai/map/dist/data.json position] |
+| NICE | 客服中心軟體 | 本專案未建立 | [本專案：software_ai/map/dist/data.json position] |
+| Freshworks、Sansan | 中小企業 CRM、日本名片與客戶資料 | 本專案未建立 | [本專案：software_ai/map/dist/data.json position] |
 | Zendesk（未上市） | 客服工單；已改按成果計價 | 本專案未建立 | [本專案：software_ai/map/dist/data.json position] |
 | Sierra（未上市） | AI 原生客服代理，按成果計價，是 CRM 的潛在替代方 | 本專案未建立 | [本專案：software_ai/map/dist/data.json position] |
 | SAP、ServiceNow、Google、Microsoft | 同時推出企業代理平台 | 本專案未建立 | [Interested-party：本專案 research_salesforce.md (8) 引 The Next Web] |

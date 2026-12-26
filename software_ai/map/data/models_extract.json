@@ -164,6 +164,11 @@
     "zero": false,
     "basis": "sbc_a（Derived）：股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）｜US$M｜Derived｜Q 頁：最近兩點（FY2026 與最近四季）推得，使最近四季等於實績 1,669；v0.5 由三點迴歸截距改來，理由見 sbc_v；「全期持平」（占營收比固定為最近四季）為 Sens 下緣案例"
    },
+   "rel_used": {
+    "value": 1.31500607245132,
+    "cell": "In!E26",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/snowflake.json",
@@ -343,6 +348,11 @@
     "zero": false,
     "basis": "sbc_0（Derived）：股票薪酬占營收（近四季）｜%｜Derived｜近四季 SBC ÷ 營收｜全期持平；DCF 不加回（預設）"
    },
+   "rel_used": {
+    "value": 1.317480935409474,
+    "cell": "In!E94",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/datadog.json",
@@ -514,6 +524,11 @@
     "file": "software_ai/palantir/dist/20261224_Palantir個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_r（Derived）：股票薪酬占營收（只用於現金流加回；損益表已含）｜%｜Derived｜10-Q 現金流量表：前三季 785.690 ÷ 5,881.458（FY2025：15.3%）｜現金流加回非現金股票薪酬；DCF 不加回（NOPAT 已扣）"
+   },
+   "rel_used": {
+    "value": 3.293101772962511,
+    "cell": "In!E85",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -697,6 +712,11 @@
     "file": "software_ai/crowdstrike/dist/20261224_CrowdStrike個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_27（Derived）：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027｜%｜Derived｜最近四季 SBC（現金流量表口徑：FY2026 全年 − 前九個月 FY2026 ＋ 前九個月 FY2027）÷ 營收（Q 頁 M22）｜G14 口徑統一：上一版為含雇主薪資稅的調節表口徑（當時近四季約 23.9%；Q 頁 M18 仍列作"
+   },
+   "rel_used": {
+    "value": 2.238213650429257,
+    "cell": "In!E58",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -902,6 +922,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬（SBC-related charges）占營收｜%｜Derived｜FY2027 Q1 10-Q 與 8-K（2026-11-18）；近四季股票薪酬 ÷ 近四季營收｜DCF 以 NOPAT 扣股票薪酬、不加回；起點由 FY2026 全年 14.9% 改用近四季，與核心營業利益率同一段期間；敏感度上緣 19%，"
    },
+   "rel_used": {
+    "value": 1.70690043417037,
+    "cell": "In!E99",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/paloalto.json",
@@ -1076,6 +1101,11 @@
     "file": "software_ai/trendmicro/dist/20261224_趨勢科技個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_dir（Verified）：董事股票選擇權報酬（FY2025；僅董事；對照）｜¥B｜Verified｜（網址見模型） p.11（事實總帳 sbc.dir.fy25）｜v0.3 用此值當加回下限；v0.4 改用合併數，此列只留對照"
+   },
+   "rel_used": {
+    "value": 0.404145077720207,
+    "cell": "In!E106",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -1260,6 +1290,11 @@
     "file": "software_ai/salesforce/dist/20261224_Salesforce個股模型_v0.6.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）｜比例｜Derived｜現金流量表口徑：前三季 2,753÷34,108＝8.07%（Q3 單季 990÷11,630＝8.5%）；FY2026 8.4%（Derived）。費用別附註口徑另有數字：non-GAAP 調節（不含重組）Q3"
+   },
+   "rel_used": {
+    "value": 0.642480139267317,
+    "cell": "In!E48",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -1446,6 +1481,11 @@
     "file": "software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 2026 單季；FY2027 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
+   },
+   "rel_used": {
+    "value": 0.9777799004645827,
+    "cell": "In!E58",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -1638,6 +1678,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜FY2026 股票薪酬 2,100.433÷營收 74,183.445＝2.83%（10-K FY2026 現金流量表；Derived）；預測期持平；對照讀數不進加權目標價"
    },
+   "rel_used": {
+    "value": 1.420461733080329,
+    "cell": "In!E25",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/accenture.json",
@@ -1802,6 +1847,11 @@
     "file": "software_ai/fujitsu/dist/20261224_Fujitsu個股模型_v0.4.xlsx",
     "basis": "模型沒有股票薪酬輸入列；加回 DCF 列標「未找到」",
     "zero": false
+   },
+   "rel_used": {
+    "value": 1.007277063862928,
+    "cell": "In!E28",
+    "weighted": false
    },
    "missing": [
     "sbc_dcf"
@@ -1992,6 +2042,11 @@
     "zero": false,
     "basis": "sbc_r（Verified）：股票薪酬占營收（DCF 加回對照用）｜%｜Verified｜決算短信 FY3/26 權益變動表「Share-based payment transactions」2.878 ÷ 營收 814.708｜只作對照，不進模型"
    },
+   "rel_used": {
+    "value": 2.175706340352663,
+    "cell": "In!E96",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/nri.json",
@@ -2167,6 +2222,11 @@
     "zero": false,
     "basis": "sbc_r（Derived）：股票薪酬率（含於各費用內；只影響非 GAAP 與現金流加回）｜%｜Derived｜2026 年前三季 253.417 ÷ 5,950.950（Adjusted EBITDA 調節表）｜DCF 不加回（sbc_add＝0）"
    },
+   "rel_used": {
+    "value": 1.64241666392656,
+    "cell": "In!E105",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/applovin.json",
@@ -2339,6 +2399,11 @@
     "file": "software_ai/naver/dist/20261224_Naver個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_pct（Verified）：股票薪酬占營收（只作對照，不進模型）｜%｜Verified｜Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）；費用性質附註：股票薪酬 166.879 ÷ 營收 12,0"
+   },
+   "rel_used": {
+    "value": 0.6124454018247999,
+    "cell": "In!E113",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -2516,6 +2581,11 @@
     "file": "software_ai/lycorp/dist/20261224_LY個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_pct（Assumed）：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）｜%｜Assumed｜LY 不揭露股票薪酬費用；以權益變動表「股份基礎給付交易」代理：9M FY2025 1.683、H1 FY2026 0.590 十億日圓，年化約 1.2 十億日圓 ÷ FY2026E 營收約 0.05%｜代理值，非費用；金額極小，加回對"
+   },
+   "rel_used": {
+    "value": 0.747046664461347,
+    "cell": "Val!B110",
+    "weighted": true
    },
    "missing": [],
    "relmult": {
@@ -2729,6 +2799,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬（SBC；現金流量表口徑，不含雇主薪資稅）占營收｜%｜Derived｜ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）（網址見模型） SBC 費用 821.9÷3,352.5｜G14 口徑統一（工作單第 2 節"
    },
+   "rel_used": {
+    "value": 0.953374825575263,
+    "cell": "In!E109",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/zscaler.json",
@@ -2934,6 +3009,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬（SBC，non-GAAP 調節項）占營收｜%｜Derived｜Fortinet 8-K 附件 99.1 2026 Q3 新聞稿（2026-10-28）轉載 （網址見模型） 與 （網址見模型） 2026-10-28，SEC 檔案號 0001262039-26-000024）；調節表（TTM＝FY2025 282"
    },
+   "rel_used": {
+    "value": 0.760126120062124,
+    "cell": "In!E100",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/fortinet.json",
@@ -3134,6 +3214,11 @@
     "file": "software_ai/cloudflare/dist/20261224_Cloudflare個股模型_v0.5.xlsx",
     "zero": false,
     "basis": "sbc_q4（Derived）：FY2026 Q4 股票薪酬（現金流量表口徑）占營收｜%｜Derived｜Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）（網址見模型） 調節項股票薪酬（含雇主稅）174.103÷782.513 減雇主稅占營收 ptax（G14 口徑）；Q3 含重組相關股票薪酬 36.1 於"
+   },
+   "rel_used": {
+    "value": 2.21756510815323,
+    "cell": "In!E123",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -3340,6 +3425,11 @@
     "zero": false,
     "basis": "sbc_a（Derived）：股票薪酬及相關費用：固定部分（US$M；＝固定＋變動×營收）｜US$M｜Derived｜Q 頁迴歸：最近三點截距（本版未比照 opx 改六點，見 README 未做項；六點全樣本列 Sens）（非 GAAP 調節項：股票薪酬＋雇主薪資稅＋中國 SAR）；「全期持平」（占營收比固定為 LTM）為 Sens 下緣案例"
    },
+   "rel_used": {
+    "value": 0.801044414910284,
+    "cell": "In!E14",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/mongodb.json",
@@ -3517,6 +3607,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只作對照，不進模型）｜%｜Derived｜（網址見模型） x 4；Recon 並列 DCF（股票薪酬加回）讀數（G4 第 2 條）"
    },
+   "rel_used": {
+    "value": 0.7693589044326843,
+    "cell": "In!E118",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/kakao.json",
@@ -3692,6 +3787,11 @@
     "file": "software_ai/cyberagent/dist/20261224_CyberAgent個股模型_v0.3.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 SBC 加回對照 DCF；不進目標價）｜%｜Derived｜FY2026 股票選擇權費用 0.451（營業成本 0.006＋販管費 0.445）＋限制股票報酬 0.022＝0.473 十億日圓 ÷ 營收 970.618（有價證券報告書 FY2026 p.86、p.93）｜FY2025 為 0.5"
+   },
+   "rel_used": {
+    "value": 0.187489595685468,
+    "cell": "Val!B112",
+    "weighted": true
    },
    "missing": [],
    "relmult": {
@@ -3873,6 +3973,11 @@
     "file": "software_ai/kuaishou/dist/20261224_快手個股模型_v0.3.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數（G4 第 2 條）"
+   },
+   "rel_used": {
+    "value": 0.3497307174807684,
+    "cell": "In!E116",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -4065,6 +4170,11 @@
     "zero": false,
     "basis": "sbc_r（Derived）：股票薪酬占營收（非 GAAP 調節表 1H27 股票薪酬 ÷ 1H27 營收；DCF 加回對照用）｜%｜Derived｜決算說明資料 p.25；FAR 附註 30（FY2026 PSU＋RSU 費用 3.127 十億日圓）｜只作對照，不進模型；EBIT（IFRS）已扣股票薪酬"
    },
+   "rel_used": {
+    "value": 0.6941714687758919,
+    "cell": "In!E97",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/nec.json",
@@ -4255,6 +4365,11 @@
     "file": "software_ai/samsungsds/dist/20261224_SamsungSDS個股模型_v0.4.xlsx",
     "zero": true,
     "basis": "sbc_r（Assumed）：股票薪酬占營收（DCF 加回對照用）｜%｜Assumed｜Samsung SDS 新聞稿與可取得資料未單列股票薪酬金額（未找到），基準以 0 計；區間 0～1.0%：上限為判斷（無韓國同業揭露可類比；韓國公司股票薪酬普遍小），非觀測值｜只作對照，不進模型；高案（1.0%）的 DCF 加回讀數見 README"
+   },
+   "rel_used": {
+    "value": 0.4549650349650349,
+    "cell": "In!E103",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -4447,6 +4562,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜9M 2026 股票薪酬 149 ÷ 營收 16,558＝0.90%（10-Q 現金流量表；FY2025 0.86%；Derived）；預測期持平；對照讀數不進加權目標價"
    },
+   "rel_used": {
+    "value": 0.601973233085133,
+    "cell": "In!E28",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/cognizant.json",
@@ -4635,6 +4755,11 @@
     "file": "software_ai/adobe/dist/20261224_Adobe個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（FY2026 實績；只作對照；FY2027 起依增量 sbc_inc）｜%｜Derived｜FY2026 現金流量表 SBC ÷ 營收（Hist 頁）｜v0.3 起 Q4 為實績，本列不再進 Q4E"
+   },
+   "rel_used": {
+    "value": 0.678843226788432,
+    "cell": "In!E63",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -4828,6 +4953,11 @@
     "zero": false,
     "basis": "sbc_inc_old（Derived）：對照：FY2023–FY2025 增量股票薪酬率（v0.2 基準）｜%｜Derived｜Hist 頁｜只作對照"
    },
+   "rel_used": {
+    "value": 1.75236031664763,
+    "cell": "In!E71",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/servicenow.json",
@@ -5020,6 +5150,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）｜比例｜Derived｜FY2025 1,695÷36,800＝4.6%、9M26 1,227÷29,703＝4.1%（SAP Quarterly Statement Q3 2026（6-K 附件 99.1，2026-10-21；SEC 000110465"
    },
+   "rel_used": {
+    "value": 1.05107270361227,
+    "cell": "In!E40",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/sap.json",
@@ -5196,6 +5331,11 @@
     "file": "software_ai/recruit/dist/20261224_Recruit個股模型_v0.3.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（費用化；公司 FY2026 預期 US$490m 為 Interested-party，不作基準）｜%｜Derived｜FY2025 63.8／3,697.4（現金流量表；FY2023 2.3%、FY2024 2.3%、FY2025 1.7%）｜DCF 標準口徑：股票薪酬費用化、不加回；加回對照見 Re"
+   },
+   "rel_used": {
+    "value": 1,
+    "cell": "Val!B94",
+    "weighted": true
    },
    "missing": [],
    "relmult": {
@@ -5385,6 +5525,11 @@
     "file": "software_ai/capcom/dist/20261224_Capcom個股模型_v0.3.xlsx",
     "zero": true,
     "basis": "sbc_r（Assumed）：未計入營業利益的股票薪酬占營收（Sens 用）｜比率｜Assumed｜股票薪酬未單獨揭露（未找到）；員工股份給付權利 0.39 十億日圓｜基準 0"
+   },
+   "rel_used": {
+    "value": 1.24007936507936,
+    "cell": "In!E93",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -5581,6 +5726,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）｜比例｜Derived｜9M2026 106÷5,651＝1.9%；FY2025 111÷7,476＝1.5%（2025 年報 Note 26；Derived）"
    },
+   "rel_used": {
+    "value": 0.9246231155778893,
+    "cell": "In!E30",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/thomsonreuters.json",
@@ -5758,6 +5908,11 @@
     "file": "software_ai/nintendo/dist/20261224_任天堂個股模型_v0.2.xlsx",
     "zero": true,
     "basis": "sbc_r（Assumed）：股票薪酬占營收（明確期最後一年；公司未揭露股票薪酬，G13：超過 15% 才適用，本模型不適用）｜比率｜Assumed｜未找到：決算短信與 Annual Report 無股票薪酬科目（日本企業多以現金薪酬與員工股票信託，未見費用化揭露；有價證券報告書未讀）｜G13 量測：未揭露，無法量測占比；以 0 計，並以 sbc_"
+   },
+   "rel_used": {
+    "value": 0.9930520584162155,
+    "cell": "In!E115",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -5937,6 +6092,11 @@
     "file": "software_ai/nexon/dist/20261224_Nexon個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_r（Verified）：未計入營業利益的股票薪酬占營收（Sens 用；IFRS 營業利益已含股票薪酬費用）｜比率｜Verified｜（網址見模型） sbc.fy2025）｜股票薪酬已於營業成本與銷管費認列，無需另扣"
+   },
+   "rel_used": {
+    "value": 1.005279646342687,
+    "cell": "In!E95",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -6119,6 +6279,11 @@
     "file": "software_ai/bandainamco/dist/20261224_萬代南夢宮個股模型_v0.2.xlsx",
     "zero": true,
     "basis": "sbc_r（Assumed）：未計入營業利益的股票薪酬占營收（Sens 用）｜比率｜Assumed｜股票薪酬未單獨揭露（未找到）；股票報酬準備金增減 FY2025 +0.96、FY2026 −0.05（十億日圓），占營收 ≤0.08%｜基準 0"
+   },
+   "rel_used": {
+    "value": 0.326370757180157,
+    "cell": "In!E116",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -6315,6 +6480,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁；Q4 FY2026 SBC 為 FY 減 9M 推得）｜Q4 為單季預測"
    },
+   "rel_used": {
+    "value": 0.725609290448023,
+    "cell": "In!E72",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/workday.json",
@@ -6506,6 +6676,11 @@
     "file": "software_ai/atlassian/dist/20261224_Atlassian個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_ltm_r（Derived）：對照：近四季股票薪酬占營收｜%｜Derived｜Hist 頁｜v0.1 的 sbc_p 基準；只作對照"
+   },
+   "rel_used": {
+    "value": 1.08687269004718,
+    "cell": "In!E74",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -6699,6 +6874,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（FY2028 起；DCF 不加回，只用於加回對照與收支關卡）｜比例｜Derived｜實績（Derived）：FY2024 11.9%（1,940÷16,285）、FY2025 10.5%、FY2026 9.6%、Q1 FY2027 11.4%；FY2027E 約 8.5%；基準 8.5%，高端 9.6%"
    },
+   "rel_used": {
+    "value": 0.9757869249394674,
+    "cell": "In!E42",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/intuit.json",
@@ -6890,6 +7070,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（現金流量表口徑；只用於 DCF 加回對照與落差分解；不進目標價）｜比例｜Derived｜FY2025 63÷9,590＝0.66%、FY2024 66÷9,434＝0.70%（年報附注 5）；H1 2026 35÷4,871＝0.72%（H1 新聞稿）；遠低於 G13 門檻 15%，G13 不適用"
    },
+   "rel_used": {
+    "value": 0.6413962310734651,
+    "cell": "In!E45",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/relx.json",
@@ -7071,6 +7256,11 @@
     "file": "software_ai/tencent/dist/20261224_騰訊個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季以股份為基礎的薪酬（非 IFRS 調節項）÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數（G4 第 2 條）；低於 15%，G13 延伸期收斂不適用"
+   },
+   "rel_used": {
+    "value": 1.20898927784163,
+    "cell": "In!E142",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -7260,6 +7450,11 @@
     "file": "software_ai/teleperformance/dist/20261224_Teleperformance個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（EBITA 不含、營業利益內扣除）｜比例｜Derived｜FY2025 77÷10,209＝0.75%；FY2024 91÷10,280＝0.89%；2026 上半年 15÷4,883＝0.31%（Derived）"
+   },
+   "rel_used": {
+    "value": 0.7775954766893001,
+    "cell": "In!E33",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -7454,6 +7649,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜TCS 財報未列股份基礎給付費用（TCS FY26 Ind AS 合併財報（2026-04-09）tcs.com 投資人關係（Investor Relations → Financial Statements） 2025-26/q4/IND"
    },
+   "rel_used": {
+    "value": 1.861988895465449,
+    "cell": "In!E29",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/tcs.json",
@@ -7640,6 +7840,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜2026 前三季股票薪酬 83.3 ÷ 營收 19,228.2＝0.43%（10-Q 現金流量表；FY2025 100.8÷17,271.9＝0.58%）；低於 15%，G13 延伸期收斂不適用"
    },
+   "rel_used": {
+    "value": 1.4509,
+    "cell": "In!E33",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/omnicom.json",
@@ -7814,6 +8019,11 @@
     "file": "software_ai/meituan/dist/20261224_美團個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用（在未分配項目內）；Recon 並列加回讀數（G4 第 2 條）"
+   },
+   "rel_used": {
+    "value": 1.081505542331195,
+    "cell": "In!E113",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -7996,6 +8206,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：非現金股份薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜近四季非現金股份薪酬 ÷ 營收（Q 頁）｜EBIT（DCF）＝經調整 EBITA − 非現金股份薪酬；低於 15%，G13 延伸期收斂不適用"
    },
+   "rel_used": {
+    "value": 1.05993690851735,
+    "cell": "In!E115",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/alibaba.json",
@@ -8174,6 +8389,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用（未分配項目）；Recon 並列加回讀數（G4 第 2 條）"
    },
+   "rel_used": {
+    "value": 0.9355742296918768,
+    "cell": "In!E114",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/pdd.json",
@@ -8351,6 +8571,11 @@
     "file": "software_ai/netflix/dist/20261224_Netflix個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "rel_used": {
+    "value": 1.21590278711754,
+    "cell": "In!E110",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -8542,6 +8767,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）｜比例｜Derived｜9M 2026 127÷11,074＝1.15%（Q3 2026 10-Q Note 7）；FY2025 含 Mobility 236÷15,336＝1.54%（10-K）；遠低於 G13 門檻 15%"
    },
+   "rel_used": {
+    "value": 1.019055332547959,
+    "cell": "In!E29",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/spgi.json",
@@ -8732,6 +8962,11 @@
     "file": "software_ai/veeva/dist/20261224_Veeva個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
+   },
+   "rel_used": {
+    "value": 2.3158987037121,
+    "cell": "In!E77",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -8926,6 +9161,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
    },
+   "rel_used": {
+    "value": 1.05522997783184,
+    "cell": "In!E72",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/autodesk.json",
@@ -9116,6 +9356,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（現金流量表；已含在調整後 EBIT 內，只用於現金流加回）｜%｜Derived｜近四季（Hist 頁）｜ADP 調整後 EBIT 不排除股票薪酬"
    },
+   "rel_used": {
+    "value": 0.795414060998119,
+    "cell": "In!E74",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/adp.json",
@@ -9300,6 +9545,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜Publicis 2026 上半年業績新聞稿（2026-07）（網址見模型） 現金流量表 Share-based payments 44 ÷ 營收 8,734＝0.50%；低於 15%，G13 延伸期收斂不適用"
    },
+   "rel_used": {
+    "value": 2.024550791674079,
+    "cell": "In!E25",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/publicis.json",
@@ -9480,6 +9730,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
    },
+   "rel_used": {
+    "value": 4.472734226041475,
+    "cell": "In!E81",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/shopify.json",
@@ -9656,6 +9911,11 @@
     "file": "software_ai/booking/dist/20261224_Booking個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季（營收剔除 FTC 減項）｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "rel_used": {
+    "value": 1.32574207541015,
+    "cell": "In!E86",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -9834,6 +10094,11 @@
     "file": "software_ai/spotify/dist/20261224_Spotify個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；營業利益已含）｜%｜Derived｜Q 頁近四季｜低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "rel_used": {
+    "value": 0.505071382840451,
+    "cell": "In!E96",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -10019,6 +10284,11 @@
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜FY2025 有價證券報告書：股份基礎給付費用 1,532 ÷ 營收 1,435,245＝0.11%（FY2024 1,370，0.10%）；低於 15%，G13 延伸期收斂不適用"
    },
+   "rel_used": {
+    "value": 0.8118,
+    "cell": "In!E25",
+    "weighted": false
+   },
    "missing": [],
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/dentsu.json",
@@ -10193,6 +10463,11 @@
     "file": "software_ai/meitu/dist/20261224_美圖公司個股模型_v0.2.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（近十二個月；DCF 加回對照用，不進主模型）｜%｜Derived｜近十二個月股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數"
+   },
+   "rel_used": {
+    "value": 0.8061246629293215,
+    "cell": "In!E100",
+    "weighted": false
    },
    "missing": [],
    "relmult": {
@@ -11426,6 +11701,20 @@
     "netsh_unit": "%"
    }
   ],
+  "it_total2030": {
+   "lo": {
+    "value": -274.460165388844,
+    "cell": "Sens!Q15",
+    "input": "L_a32",
+    "label": "任務自動化比例（占計費工時）— 2032"
+   },
+   "hi": {
+    "value": 11.9236922580755,
+    "cell": "Sens!Q18",
+    "input": "L_n32",
+    "label": "AI 導入新專案營收（占 AI 前單位營收）— 2032"
+   }
+  },
   "inputs": {
    "L_a26": {
     "lo": 0.03,

@@ -34,7 +34,7 @@ asof: 2026-12-26
 - 股票薪酬（含雇主稅）占營收：FY2025 22.6%、2026 前九個月 20.9% [本專案：data/research_cloudflare.md (6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 77（資安次產業，與 Fortinet、Okta、Zscaler 並列）[本專案：map/dist/data.json 資安次產業 companies]。
+- 在本圖歸在「資安」次產業 [本專案：產業地位資料]。
 - 大客戶（年化營收逾 US$100K）5,006 家（+25%），淨留存率 122%；RPO US$2,876.8M [本專案：data/research_cloudflare.md (4)]。
 - 付費客戶數 332,466（2025），2026 年起公司停止揭露 [本專案：data/research_cloudflare.md (4)]。
 - 開發者人數 7.4 百萬（Q2，二手轉述）；Developer ARR 2025 年增 137%（公司 Investor Day）[本專案：data/research_cloudflare.md (4)]。

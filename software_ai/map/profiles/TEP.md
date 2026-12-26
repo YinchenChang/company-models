@@ -34,8 +34,8 @@ FY2025 合併營收 10,209 百萬歐元 [本專案：research_teleperformance.md
 - AI 營收金額未揭露；公司稱約 1,400 個 AI 專案、逾 35% 客戶採用 TP.ai [本專案：research_teleperformance.md (5)]。
 
 ## 市場定位與產業位置
-- 在 AI 軟體地圖「業務流程外包與客服中心」次產業 5 家覆蓋公司中地位分數最高（86）[本專案：map/dist/data.json BPO]。
-- 該次產業按人力時數計價，AI 方向標為「侵蝕」，次產業提問是「客服與後台人力被代理替代的速度」[本專案：map/dist/data.json BPO]。
+- 在本圖歸在「業務流程外包與客服中心」次產業，是全球最大的客服外包公司 [本專案：產業地位資料]。
+- 收入按人力時數計價，關鍵問題是客服與後台人力被 AI 代理替代的速度 [判斷]。
 - 客戶集中度中等：前十大客戶占營收 31%（FY2025）[本專案：research_teleperformance.md (4)]。
 - 上游依賴：AI 平台與模型商；推論成本占營收比例很小（情境 B FY2032 約 0.7%，模型推估），AI 的影響在工時被取代與定價，不在算力成本 [本專案：20261224_Teleperformance個股模型_v0.2.xlsx README!A8]。
 - 槓桿偏高：2026-06-30 淨債務含租賃 4,013 百萬歐元 [本專案：research_teleperformance.md (6)]。
@@ -61,7 +61,7 @@ FY2025 合併營收 10,209 百萬歐元 [本專案：research_teleperformance.md
 | ExlService（EXLS） | 數據分析與流程外包 | 規模本專案未建立；P/S 2.93 倍 | [本專案：peer_ps_20261225_teleperformance.json] |
 | Teleperformance 自身 | — | P/S 0.37 倍 | [本專案：peer_ps_20261225_teleperformance.json] |
 
-- 地圖上同次產業另有 Firstsource、Transcosmos [本專案：map/dist/data.json BPO]；市占本專案未建立。
+- 同業另有 Concentrix、Firstsource、Transcosmos 等；市占本專案未建立。
 - 同業 P/S 分成兩群：純客服中心（CNXC、TTEC）遠低於數位營運與分析（G、EXLS），市場對「被 AI 直接替代」的業務給了更低的倍數 [本專案：teleperformance/README.md 同業選擇]。
 - 另一股競爭力量是客戶自己導入 AI 客服代理，或由 AI 平台商直接承接，跳過外包商 [本專案：research_teleperformance.md (8)]。
 

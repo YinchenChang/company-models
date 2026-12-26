@@ -36,7 +36,7 @@ asof: 2026-12-07
 - 自由現金流 FY2025 £2,313M；2026 年買回計畫 £500M [本專案：data/research_relx.md (4)(6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 85.8（垂直軟體與專業資訊次產業，與 S&P Global、Thomson Reuters、Veeva 並列居首）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「垂直軟體與專業資訊（法律、醫療、金融、政府）」次產業 [本專案：產業地位資料]。
 - Legal 的 AI 採用（公司口述）：美國市場採用逾 50%（營收加權）；新銷售價值約 90%、續約價值約 3/4 來自新平台，定義未揭露 [本專案：data/research_relx.md (5)]。
 - 成本：CFO 稱 token 成本上升但不到整體成本基礎的 1%；整體成本基礎約 £6.3B，上限約 £63M（Derived）[本專案：data/research_relx.md (5)]。
 - 財務結構：2026-06-30 公司淨債務 £8,733M（淨債務／EBITDA 2.3 倍）[本專案：data/research_relx.md (4)]。
@@ -56,8 +56,8 @@ asof: 2026-12-07
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Thomson Reuters、Wolters Kluwer | 法律、稅務與合規專業資訊 | 本專案未建立（地位分數 85.8、69） | [本專案：map/dist/data.json] |
-| S&P Global、LSEG、Veeva | 金融與專業資訊 | 本專案未建立（地位分數 85.8、69） | [本專案：map/dist/data.json] |
+| Thomson Reuters、Wolters Kluwer | 法律、稅務與合規專業資訊 | 本專案未建立 | [本專案：map/dist/data.json] |
+| S&P Global、LSEG、Veeva | 金融與專業資訊 | 本專案未建立 | [本專案：map/dist/data.json] |
 | Harvey、Legora 類 AI 原生法律工具 | 檢索與起草 | 本專案未建立；暴露係數為 Assumed | [本專案：data/research_relx.md (5)] |
 | 通用模型 | 直接做檢索與起草 | 本專案未建立 | [本專案：data/research_relx.md (5)] |
 

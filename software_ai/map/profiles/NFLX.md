@@ -11,7 +11,7 @@ asof: 2026-12-26
 ---
 
 ## 一句話定位
-全球串流影音龍頭，靠付費會員的月費（訂閱）與廣告方案賺錢；AI 方向「分歧」：AI 讓內容製作變便宜，但同一股力量讓內容供給暴增、使用者時間被短影音與 AI 內容分走 [本專案：software_ai/netflix/README.md 命題]。
+全球串流影音龍頭，靠付費會員的月費（訂閱）與廣告方案賺錢；AI 的影響兩面都有：AI 讓內容製作變便宜，但同一股力量讓內容供給暴增、使用者時間被短影音與 AI 內容分走 [本專案：software_ai/netflix/README.md 命題]。
 
 ## 公司在做什麼
 - 串流影音訂閱：會員每月付費觀看影集、電影與節目；營收＝平均付費會員 × 每會員月收入（ARM）× 12，再加廣告營收 [本專案：software_ai/netflix/README.md 命題]。
@@ -36,8 +36,7 @@ FY2025 合併營收 45,183 百萬美元、營業利益 13,327 百萬美元 [本�
 - 2025 年底付費會員「超過 325M」（公司說法）；模型推得 FY2025 會員合計 326.3 百萬 [本專案：README 命題；facts_netflix.csv]。
 
 ## 市場定位與產業位置
-- 本圖歸在內容、串流與 IP 次產業（CNT），重要性 1、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py NFLX 列，判斷]。
-- 個股模型在本圖（software_ai/netflix），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「內容、串流與 IP」次產業 [本專案：產業地位資料]。
 - 受益面：內容攤銷是最大成本，GenAI 節省一點就有感；侵蝕面：觀看時數 2025 年只增 1.5%、2026 上半年增 2%，YouTube、Reels、TikTok 同時爭奪時間與廣告預算 [本專案：README 命題，Interested-party]。
 - 市場在 2026 年把 Netflix 的 P/S 從同業的約 1.5 倍降到目前的 0.86 倍；新聞歸因成長放緩、觀看資料揭露減少、廣告層進度慢 [本專案：README 命題；research_netflix.md 3，Interested-party]。
 - 2026-02 華納兄弟探索合併協議終止，公司收到終止費 28 億美元（列營業外）[本專案：research_netflix.md 1，Verified]。

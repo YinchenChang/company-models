@@ -3,7 +3,8 @@
 2. 評等只用五級（另收支不足、暫停評等、未上市）；兩種方法加權還原上檔空間、標記依級距重算；把握與暫停評等＝CSV；上檔空間＝目標價 ÷ 收盤 − 1、評等依門檻重算一致。
 3. 地位分數、價值鏈分量由 CSV 與線模型獨立重算一致；門檻跨過年份獨立重算一致；低 ≤ 基準 ≤ 高；各級家數加總＝公司總數。
 4. 跨圖列都有主圖模型目標價（AI 算力地圖 data.json）或為分部估值。
-5. 公開 repo 無個人或工作情境字樣（data、dist、README、程式）。
+5. 頁面與 data.json 沒有內部路徑；公司檔案沒有寫死地位分數、名次；導讀每點不超過 130 字；悲觀情境用同一組輸入比較。
+6. 公開 repo 無個人或工作情境字樣（data、dist、README、程式）。
 """
 import csv, glob, json, os, re, sys
 import openpyxl
@@ -20,9 +21,17 @@ def cell(path, ref):
 def close(a, b, tol=1e-6):
     return isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(a - b) <= tol * max(1, abs(b))
 
+# 頁面與 data.json 的出處只寫模型名稱與版號；核對時由名稱找回檔案（同名同版只能有一份內容）
+sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))
+from profiles_md import public_text  # noqa: E402
+IDX = {}
+for _p in sorted(glob.glob(os.path.join(ROOT, "**", "dist", "*.xlsx"), recursive=True)):
+    IDX[public_text(os.path.basename(_p))] = os.path.relpath(_p, ROOT)
+real = lambda f: f if os.path.exists(os.path.join(ROOT, f)) else IDX.get(f) or sys.exit(f"出處「{f}」找不到對應的模型檔")
+
 def refs(src):
     """「檔案｜頁!C3:E3；頁!A1、A2」→ 儲存格值清單"""
-    f, _, rest = src.partition("｜")
+    f, _, rest = src.partition("｜"); f = real(f)
     out = []
     for part in rest.split("；"):
         sh, _, cs = part.partition("!")
@@ -46,7 +55,7 @@ for L in D["lines"]:
         if m["fmt"] == "pct" and "%" in m["unit"]:
             fail.append(f"線指標 {m['lab']} 單位重複百分號")
 # 1a-2 門檻：獨立重讀線模型，重算跨過年份與狀態
-LF = {k: next(m["src"].split("｜")[0] for m in l["metrics"]) for k, l in ((l["code"], l) for l in D["lines"])}
+LF = {k: next(real(m["src"].split("｜")[0]) for m in l["metrics"]) for k, l in ((l["code"], l) for l in D["lines"])}
 def ds(k):
     wb = cache.setdefault(LF[k], openpyxl.load_workbook(os.path.join(ROOT, LF[k]), data_only=True))
     return {str(r[0]): r for r in wb["下游取數"].iter_rows(values_only=True) if r[0] is not None}
@@ -62,6 +71,27 @@ if T["HUM"]["year"] != ds("4")["HUM_CROSS_YEAR"][3] or T["HUM"]["year"] != next(
 for t in D["thresholds"]:
     if t["id"][:2] in ("IR", "WH") and (t["st"] in ("ok", "frag")) != (t["base"] <= t["thr"]):
         fail.append(f"門檻 {t['id']} 狀態與數值不符")
+# 1a-3 前提是否過門檻：獨立重算（六軸兩項敏感度對線模型敏感度頁；倉儲悲觀情境用同一組輸入的人工成本）
+wsx = lambda k, sh: cache[LF[k]][sh]
+ds("3"); ds("5")
+sens = {str(r[1]): r for r in wsx("3", "敏感度").iter_rows(values_only=True) if len(r) > 6 and str(r[1]) in ("FTE", "SHIFTS") and isinstance(r[5], (int, float))}
+if not (close(T["IR_cn6ax"]["half"], sens["FTE"][5]) and close(T["IR_cn6ax"]["one"], sens["SHIFTS"][5])):
+    fail.append("國產六軸的單班或減半人數回本期與線模型敏感度頁不符")
+for k in ("IR_cn6ax", "IR_cncobot", "IR_for6ax"):
+    if bool(T[k]["bad_ok"]) != (max(T[k]["one"], T[k]["half"]) <= T[k]["thr"]):
+        fail.append(f"{k} 前提判斷不符")
+wi = {str(r[0]): r for r in wsx("5", "輸入").iter_rows(values_only=True) if r[0]}
+for k, m_col in (("WH_AMR", 4), ("WH_ASRS", 3)):      # AMR 悲觀情境沒有動人工效率；立體倉儲把人工效率取低值
+    man = wi["W0"][4] * wi["LF"][4] / wi["M"][m_col]
+    if not close(T[k]["thr_bad"], man, 1e-9) or bool(T[k]["bad_ok"]) != (T[k]["hi"] <= man):
+        fail.append(f"{k} 悲觀情境沒有和同一組輸入的人工成本比")
+for t in D["thresholds"]:
+    if t["st"] == "ok" and t.get("bad_ok") in (False, 0) or t["st"] == "frag" and t.get("bad_ok") in (True, 1):
+        fail.append(f"{t['id']} 狀態與前提不符")
+for i, x in enumerate(D["lead"], 1):
+    k = len(re.sub(r"<[^>]+>", "", x))
+    if k > 130:
+        fail.append(f"導讀第 {i} 點 {k} 字，超過 130 字")
 for m in D["market"]:
     if not m["lo"] <= m["base"] <= m["hi"] or m["base"] > 1000:
         fail.append(f"2030 市場 {m['name']} 低高順序或單位不對")
@@ -98,7 +128,7 @@ for tk, v in D["valuation"].items():
     else:
         f, ref = Vb[tk][5].split("｜"); ok = close(tp, cell(f, ref)); pk = tk
         f, ref = v["gate_src"].split("｜")
-        if not close(v["gate"], cell(f, ref)):
+        if not close(v["gate"], cell(real(f), ref)):
             fail.append(f"{tk} 收支關卡與 {v['gate_src']} 不符")
     if not ok:
         fail.append(f"{tk} 目標價不符出處")
@@ -116,7 +146,7 @@ for tk, v in D["valuation"].items():
 for tk, s in D["segvals"].items():
     for val, src in zip((s["lo"], s["base"], s["hi"], s["mid"]), s["src"].split("；")):
         f, ref = src.split("｜")
-        if not close(val, cell(f, ref)):
+        if not close(val, cell(real(f), ref)):
             fail.append(f"{tk} 分部價值不符 {src}")
 # 2/3 地位與評等集合
 pos_csv = {r["代號"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "positions.csv"), encoding="utf-8"))}
@@ -179,6 +209,36 @@ for need in ('function scatter(', 'data-if=', '["個股模型","MODEL"]', 'class
 for k, v in D["profiles"].items():
     if v["missing"]:
         fail.append(f"公司檔案 {k} 缺章節 {v['missing']}")
+# 7 公開頁不含 repo 內部路徑、檔名與內部用語（models 的連結欄位除外）；公司檔案不寫死本圖的地位分數、名次與舊占比
+LEAK = re.compile(r"(?<![\w/.])(?:physical_ai|software_ai|markets|lines|tools|docs)/[\w.\-]|\d{8}_[^\s｜]*\.xlsx|[\w\-]+\.(?:csv|py|json)\b|Project 規則|工作單|下次地圖|下次模型")
+def walk(o, p):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from walk(v, p + [str(k)])
+    elif isinstance(o, list):
+        for v in o:
+            yield from walk(v, p)
+    elif isinstance(o, str):
+        yield "/".join(p), re.sub(r"https?://[^\s\"<）]+", "", o)
+for p, x in walk({k: v for k, v in D.items() if k != "models"}, []):
+    m = LEAK.search(x)
+    if m:
+        fail.append(f"內部路徑或用語「{m.group(0)}」：{p}")
+page = re.sub(r"const D=.*?;\nconst esc", "", html_txt, flags=re.S)
+page = re.sub(r"<style>.*?</style>|/\*.*?\*/", "", page, flags=re.S)
+if re.search(r"Project 規則|工作單|dist/|\.csv|最差情境|最好情境", page) or "最差情境" in json.dumps(D["lines"], ensure_ascii=False):
+    fail.append("頁面程式的可見文字有內部路徑、內部用語或舊稱「最差情境」")
+HARD = re.compile(r"地位分數|公司重要性 ?\d|市場位置 ?\d|價值鏈分量分|全圖排名|全體[^。；]{0,14}排(?:名)?第|(?:強力買進|強力放空|收支不足)|線 ?[12][ab](?!_)|BOM[^。；]{0,12}(?:10–20|3–7|15–25)%|約 4,000 台")
+for f in glob.glob(os.path.join(HERE, "profiles", "*.md")):
+    if not os.path.basename(f).startswith("00_"):
+        body = open(f, encoding="utf-8").read().split("\n## 來源")[0]
+        for m in HARD.finditer(body):
+            fail.append(f"公司檔案 {os.path.basename(f)} 寫死「{m.group(0)}」（頁面上方已有現值）")
+if D["positions"] and any(p["asia"] for p in D["positions"] if p["mkt"].startswith("歐") or p["mkt"] == "美"):
+    fail.append("歐美掛牌的公司標成亞太掛牌")
+for k, v in D["valuation"].items():
+    if v["conf_moved"] and v["conf_why"]:
+        fail.append(f"{k} 評等已變，仍顯示檢查時的原因")
 # 4 無個人字樣
 # 通用字樣寫在這裡；人名、雇主等私人字樣不寫進公開程式碼，改由環境變數 PRIVATE_TERMS（逗號分隔）提供
 _terms = ["部位", "下注"] + [t for t in os.environ.get("PRIVATE_TERMS", "").split(",") if t]

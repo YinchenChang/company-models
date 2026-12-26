@@ -34,7 +34,7 @@ asof: 2026-12-26
 - Current cloud backlog EUR 24,144M（2026-09，年增 28% 帳面、26% 固定匯率）；Cloud 毛利率 74.3%（9M26）；IFRS 營業利益率 FY2025 26.1%、9M26 28.0% [本專案：data/research_sap.md (4)(6)]。
 
 ## 市場定位與產業位置
-- 本專案產業地位分數 93.8（ERP、財務與供應鏈次產業，與 Intuit 並列居首）[本專案：map/dist/data.json 該次產業 companies]。
+- 在本圖歸在「ERP、財務與供應鏈（記錄系統）」次產業 [本專案：產業地位資料]。
 - 轉雲端能見度：次年 Cloud 營收對年底 backlog 約 1.16–1.32 倍（Derived）[本專案：data/research_sap.md (4)]。
 - 員工 FTE 由 110,650（2025-12）增至 113,076（2026-09）[本專案：data/research_sap.md (4)]。
 - 估值：現行 P/S 約 5.5 倍，同業中位 3.4 倍，現行相對值 1.61 倍，高於模型採用的相對倍數 1.05（Derived）[本專案：20261224_SAP個股模型_v0.3.xlsx Val!B66、B69、In!E40]。
@@ -55,10 +55,10 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Intuit | 中小企業財務（同次產業） | 本專案未建立（地位分數 93.8） | [本專案：map/dist/data.json] |
-| Oracle ERP | 大型企業 ERP | 本專案未建立（地位分數 85） | [本專案：map/dist/data.json] |
+| Intuit | 中小企業財務（同次產業） | 本專案未建立 | [本專案：map/dist/data.json] |
+| Oracle ERP | 大型企業 ERP | 本專案未建立 | [本專案：map/dist/data.json] |
 | Workday、Salesforce、Adobe、Intuit | 軟體同業估值組 | 本專案未建立（同業 P/S 中位 3.4 倍） | [本專案：20261224_SAP個股模型_v0.3.xlsx Val!B66] |
-| 用友、金蝶、Xero 等 | 區域與中小企業 ERP | 本專案未建立（地位分數 77） | [本專案：map/dist/data.json] |
+| 用友、金蝶、Xero 等 | 區域與中小企業 ERP | 本專案未建立 | [本專案：map/dist/data.json] |
 
 - 空方論點：以使用者與模組計價的 ERP 若被代理替代人工操作，計價基礎縮減（模型評估見 Thesis 頁）[本專案：data/research_sap.md (8)]。
 

@@ -499,6 +499,7 @@ def read_model(folder, tk, tmp):
             raise SystemExit(f"data/ai_net_basis.csv 沒有 {tk}：新增公司要補 AI 淨效果口徑")
         rec["ai_net"].update({"basis": bt["口徑"], "unit": bt["單位"], "rev_kind": bt["營收列"], "rev": ai_net_revenue(b, rec["ai_net"], bt["營收列"])})
     rec["sbc_status"] = sbc_status(b, rec["sbc_note"])
+    rec["rel_used"] = rel_used(b)
     rec["missing"] = [k for k in ("price", "dcf", "comp", "tp", "upside", "rating", "rec", "scen", "sbc_dcf", "ai_net")
                       if not rec.get(k)] + (["gate"] if not rec["gate"]["basis"] else [])
     return rec
@@ -515,6 +516,22 @@ def relmult(folder):
             "geo_base": g.get("geo_base"), "base_source": g.get("base_source"), "divergence": g.get("divergence"),
             "divergence_gt_30pct": g.get("divergence_gt_30pct"), "valid_points": g.get("valid_points"),
             "sens": g.get("sens"), "gaps": d.get("gaps"), "groups": [k for k in d["groups"] if k != "all"]}
+
+
+# 模型同業比較實際採用的「對同業倍數」：單一倍數者讀 In 頁基準欄；分部各用一個倍數者讀 Val 頁按營收加權的合計列。
+REL_VAL = r"^(歷史相對倍數 rel_mult (依分部營收加權|的加權平均)|rel_mult 依分部營收加權)"
+REL_KEYS = ("rel_use", "cm_adj", "rel_adj", "rel_mult", "rm_adj", "pe_rel", "rel_m", "rel_c")     # rel_c：Palantir 兩分部同值
+
+
+def rel_used(b):
+    h = b.one("Val", REL_VAL)
+    if h:
+        return {"value": h["value"], "cell": h["cell"], "weighted": True}
+    rows = {r[0].value: r for r in b.wb["In"].iter_rows() if isinstance(r[0].value, str)}
+    for k in REL_KEYS:
+        if k in rows and isinstance(rows[k][4].value, (int, float)):
+            return {"value": rows[k][4].value, "cell": f"In!{rows[k][4].coordinate}", "weighted": False}
+    raise SystemExit(f"{b.rel}：找不到同業比較採用的相對倍數（補 REL_KEYS 或 REL_VAL）")
 
 
 # ---------- 單位經濟 ----------
@@ -572,6 +589,12 @@ def unit_econ(tmp):
                     lo = x if lo is None or x["value"] < lo["value"] else lo
                     hi = x if hi is None or x["value"] > hi["value"] else hi
         o["sens2030"] = {"lo": lo, "hi": hi}
+    # 只改一個 IT 服務假設時，五個次產業合計淨效果（2030 年，十億美元）的最低與最高
+    if "合計 低案" not in str(rows[0][15].value) or "高案" not in str(rows[0][16].value):
+        raise SystemExit("單位經濟 Sens 頁：P、Q 欄不是次產業合計（版面改了？）")
+    v = [{"value": r[k].value, "cell": f"Sens!{r[k].coordinate}", "input": r[0].value, "label": str(r[1].value)}
+         for r in rows[1:] if str(r[0].value).startswith(("L_", "SI_IT_")) for k in (15, 16) if isinstance(r[k].value, (int, float))]
+    out["it_total2030"] = {"lo": min(v, key=lambda x: x["value"]), "hi": max(v, key=lambda x: x["value"])}
     # 頁面要引用的假設值（In 頁：名稱、低、基準、高）
     want = {"L_a26", "S_ad32", "S_cap"} | {f"SI_{c}_pool" for c, _, _ in SUBS5} | {f"SI_{c}_g" for c, _, _ in SUBS5}
     out["inputs"] = {r[0].value: {"lo": r[3].value, "value": r[4].value, "hi": r[5].value, "tag": r[6].value, "label": r[1].value, "cell": f"In!E{r[0].row}"}

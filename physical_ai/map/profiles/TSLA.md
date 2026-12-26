@@ -16,7 +16,7 @@ asof: 2026-12-26
 ## 公司在做什麼
 - 本業是電動車與儲能。車賣給個人與車隊，另向車主收 FSD（Full Self-Driving，監督式輔助駕駛軟體）月費或買斷費 [外部・未經本專案檢核]。
 - FSD 活躍數 3Q26 為 174 萬戶（含早期買斷），北美新車搭配率 >75% [本專案：20261224_Tesla個股模型_v0.7.xlsx 對帳!C4（Verified）、對帳!C8（Interested-party）]。
-- Robotaxi：純視覺路線（只用相機，不用光達）的無人叫車服務；公司說 3Q26 已在 6 城無人營運 [本專案：產業地位 v0.5「地位依據」；Interested-party：公司揭露]。德州登記 1,302 台（Model Y 729、Cybercab 573），登記不等於營運 [本專案：20261206_Robotaxi單位經濟_v0.2.1.xlsx 追蹤指標!B12；Verified]。
+- Robotaxi：純視覺路線（只用相機，不用光達）的無人叫車服務；公司說 3Q26 已在 6 城無人營運 [本專案：產業地位資料；Interested-party：公司揭露]。德州登記 1,302 台（Model Y 729、Cybercab 573），登記不等於營運 [本專案：20261206_Robotaxi單位經濟_v0.2.1.xlsx 追蹤指標!B12；Verified]。
 - Optimus：全尺寸人形機器人；公司稱 2027 年底起對外交付，Fremont 設計產能 100 萬台／年 [本專案：20261224_Tesla個股模型_v0.7.xlsx 對帳!C17；Interested-party]。
 - 3Q26 營業利益率 2.6%，市值主要押在 FSD、Robotaxi、Optimus 這三個尚無分部揭露的業務 [本專案：tesla/README.md 命題]。
 
@@ -33,9 +33,9 @@ asof: 2026-12-26
 - Robotaxi 分部營收（情境 B）FY2030 22.76 億、FY2035 297.78 億美元 [本專案：20261224_Tesla個股模型_v0.7.xlsx 對帳!C14；Derived]。
 
 ## 市場定位與產業位置
-- 智慧車：本專案地位分數 85.75、排名第 7；依據是純視覺端到端自駕、車隊資料規模最大 [本專案：產業地位 v0.5「地位依據」]。
-- 人形：地位分數 83.25、排名第 14；量產規模目標最大、垂直整合，但 2025–26 實際出貨量落後中國廠 [本專案：產業地位 v0.5「地位依據」]。
-- Robotaxi 分部：地位分數 74.5、排名第 25；車隊規模遠小於 Waymo、小馬 [本專案：產業地位 v0.5「地位依據」]。
+- 智慧車：純視覺端到端自駕，車隊資料規模最大 [本專案：產業地位資料（判斷）]。
+- 人形：量產規模目標最大、垂直整合；但 2026 年上半年與第三季全球出貨都不在前五名 [本專案：產業地位資料；Interested-party：Counterpoint]。
+- Robotaxi：8 個城市無安全員營運，車隊規模遠小於 Waymo [本專案：產業地位資料（判斷）]。
 - Robotaxi 分部價值情境 A／B／C＝163.2／−0.5／−6.5 十億美元，加權 38.93；情境 B 近零，因 2032 年價格 0.90 對全成本約 0.92 美元／英里，沒有毛利 [本專案：tesla_robotaxi/README.md 結果]。
 - 目標價與評等見地圖可投資性頁與個股閱讀頁。
 
@@ -52,12 +52,12 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Waymo（Alphabet） | Robotaxi | 約 4,000 台、15 城市 | [本專案：產業地位 v0.5「地位依據」；Interested-party：公司揭露] |
+| Waymo（Alphabet） | Robotaxi | 逾 7,000 台、15 城市、單週逾 92.5 萬趟 | [外部・未經本專案檢核：Waymo 公司揭露，2026-12-22] |
 | 百度 Apollo Go、小馬智行 | Robotaxi（中國） | 小馬 1,975 台（2026-06-30） | [本專案：20261206_Robotaxi單位經濟_v0.2.1.xlsx 追蹤指標!B22；Interested-party] |
 | 宇樹、智元、Figure | 人形整機 | 份額未取得 | — |
 | 比亞迪、小鵬、華為乾崑 | 智慧車自駕 | 份額未取得 | — |
 
-- Robotaxi 每英里成本：線 1a 的 Tesla 成本錨點目前高於 Waymo，成本落差拆成安全員、稼動率、車型、遠端監看比等八個假說 [本專案：lines/robotaxi/README.md 頁面]。
+- Robotaxi 每英里成本：線 1 的 Tesla 成本錨點目前高於 Waymo，成本落差拆成安全員、稼動率、車型、遠端監看比等八個假說 [本專案：lines/robotaxi/README.md 頁面]。
 - 人形：中國廠以小型機與低價搶出貨量，Tesla 走全尺寸、混合關節（旋轉＋線性）路線；人形模型假設混合架構龍頭旋轉關節全用諧波、線性關節全用滾柱絲杠 [本專案：20261202_人形機器人單位經濟_v0.4.xlsx 情境!B10:D11、F10]。
 
 ## 主要客戶
@@ -89,7 +89,7 @@ asof: 2026-12-26
 - 2026-11-14｜媒體報導 Tesla 與 SpaceX 合併談判進展，目標 12 月｜若成真，公司範圍與估值口徑大改；SpaceX（含 xAI）整家公司模型屬算力收支權威 [外部新聞：MarkLines]
 - 2026-11-14｜開賣無方向盤的 Cybercab，標價 29,990 美元｜Robotaxi 專用車從自營走向對外銷售 [外部新聞：Tesla Oracle]
 - 2026-11-13｜芬蘭核准 FSD（歐洲稱 Tesla Assisted Driving），等待歐盟表決｜連到 `fsd_k` 承重變數 [外部新聞：MarkLines]
-- 2026-11-09｜San Antonio 開通 Robotaxi，媒體稱已達 8 城｜城市數是線 1a 失效條件的觀察項 [外部新聞：Tesla Oracle]
+- 2026-11-09｜San Antonio 開通 Robotaxi，媒體稱已達 8 城｜城市數是線 1 失效條件的觀察項 [外部新聞：Tesla Oracle]
 - 2026-11 上旬｜Musk 稱 Cybertruck 約 2027 年中停產，讓出 Giga Texas 產能給 Cybercab；另稱 Optimus「可能用租的」｜個股模型已把 Cybertruck 停產滾入預估 [外部新聞：Drive Tesla Canada]；[本專案：tesla/README.md 相對原檔改了什麼第 3 點]
 - 2026-10-27｜Houston 服務區擴大；德州 Cybercab 加 Model Y 超過 1,000 台 [外部新聞：Tesla Oracle]
 - 2026-10-21｜3Q26 財報：營收 28,046 百萬美元 [本專案：20261224_Tesla個股模型_v0.7.xlsx Hist!F47]；營業利益約 7.2 億美元、資本支出單季約 47 億；Fremont 高量產線開始生產 Optimus [外部新聞：Drive Tesla Canada]

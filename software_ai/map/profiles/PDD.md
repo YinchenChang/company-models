@@ -33,8 +33,7 @@ FY2025 合併營收 RMB 431,846M [本專案：data/facts_pdd.csv，Verified]。
 - 本專案推估國內主站經營利潤率 FY2025 約 35%、9M26 約 37%（合併數 Verified，拆分 Assumed）[本專案：software_ai/pdd/README.md 命題]。
 
 ## 市場定位與產業位置
-- 本圖歸在電商與本地服務平台次產業（ECM），重要性 1、市場位置 2，AI 方向「分歧」：第三方 AI 代理比價下單可能繞過推薦流量與廣告位，AI 投放工具也可能讓廣告更有效 [本專案：software_ai/map/build_position.py PDD 列，判斷；pdd/README.md 命題]。
-- 個股模型在本圖（software_ai/pdd），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「電商、旅遊與本地服務平台」次產業：第三方 AI 代理比價下單可能繞過推薦流量與廣告位，AI 投放工具也可能讓廣告更有效 [判斷；本專案：pdd/README.md 命題]。
 - 非 AI 的承重項：國內商家扶持與競爭，以及 Temu 面對美國取消小額豁免、歐盟每件 3 歐元（2026-07-01 起）與 DSA 調查 [本專案：research_pdd.md (1)]。
 - 資產負債（2026-09-30）：現金及約當現金 RMB 125,518M、短期投資 329,862M，無有息負債 [本專案：research_pdd.md (6)，Verified]。
 
@@ -49,7 +48,7 @@ FY2025 合併營收 RMB 431,846M [本專案：data/facts_pdd.csv，Verified]。
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| 阿里巴巴 | 中國綜合電商 | 本圖另列（BABA-EC 列，個股模型 software_ai/alibaba）；P/S 1.33 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
+| 阿里巴巴 | 中國綜合電商 | 本圖另列；P/S 1.33 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
 | 京東 | 中國綜合電商 | P/S 0.19 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
 | 美團、快手 | 即時零售與直播電商 | 本圖另列；P/S 0.94／0.61 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |
 | Sea、MercadoLibre | 東南亞與拉美電商（Temu 的海外競爭者） | P/S 1.55／2.02 倍 | [本專案：data/relmult_hist/out/peer_ps_20261225_pdd.json] |

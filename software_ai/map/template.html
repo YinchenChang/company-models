@@ -268,7 +268,9 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;color:var(--fain
 .site-switch a:hover{color:var(--navy-ink)}
 .site-switch [aria-current="page"]{background:var(--navy-ink);color:var(--navy);font-weight:600}
 .aid{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:2px;white-space:nowrap}
-.aid.受益{color:var(--pos);background:var(--pos-bg)} .aid.分歧{color:var(--watch);background:var(--watch-bg)} .aid.侵蝕{color:var(--neg);background:var(--neg-bg)}
+.aid.受益{color:var(--pos);background:var(--pos-bg)} .aid.分歧{color:var(--watch);background:var(--watch-bg)} .aid.侵蝕{color:var(--neg);background:var(--neg-bg)} .aid.未評{color:var(--none);background:var(--none-bg)}
+.aid{white-space:normal;text-align:center} .aidw{min-width:230px} .aidw small{font-size:12px;font-family:var(--f-body)}
+.swipe::before{content:"← 可左右滑動 →";display:block;position:sticky;left:0;width:max-content;padding:6px 12px;font-size:12px;color:var(--muted)}
 .seg .meta2{display:grid;gap:2px;font-size:12px;color:var(--muted)}
 .seg .meta2 b{color:var(--ink);font-weight:500}
 .chip.m{border-color:var(--rule-strong);color:var(--ink);font-weight:500}
@@ -301,7 +303,7 @@ ul.lim{margin:0;padding-left:1.2em;display:grid;gap:5px;color:var(--muted)}
 .chip.o{color:var(--navy);border-style:dashed;border-color:var(--rule-strong)} .chip.n{color:var(--faint);background:var(--sunken)}
 .d.hol{background:transparent!important;border:2px solid var(--none)} .d.hol.買進,.d.hol.強力買進{border-color:var(--pos)} .d.hol.中立{border-color:var(--watch)} .d.hol.放空,.d.hol.強力放空{border-color:var(--neg)} .d.hol.收支不足{border-color:var(--gap)}
 .seg .qa{display:grid;gap:3px;font-size:13px} .seg .qa .q{color:var(--muted);fill:none} .seg .qa .a{font-weight:600} .seg .qa .e{font-size:12px;color:var(--muted)}
-.callout{align-content:start} .chart{overflow-x:auto} .chart svg{min-width:680px} .seg h4 .aid{align-self:start} .cfw+td{min-width:130px}
+.callout{align-content:start} .chart{overflow-x:auto} .chart text,.chart .lab,.chart .q{font-size:12px} .chart.sm text,.chart.sm .lab,.chart.sm .q{font-size:13px} .seg h4 .aid{align-self:start} .cfw+td{min-width:130px}
 .tnote{padding:8px 16px 12px;font-size:12.5px;color:var(--muted);display:grid;gap:4px} .tnote p{margin:0}
 .arch .rd{min-width:300px;font-size:12.5px;color:var(--muted)} .und{color:var(--watch)}
 .cfw{min-width:210px} .cf{font-weight:600;white-space:nowrap} .cf.y{color:var(--pos)} .cf.n{color:var(--watch)} .cf.x{color:var(--muted)} .why{display:block;font-size:12px;color:var(--muted)} .tw{white-space:nowrap;font-weight:600}
@@ -435,7 +437,8 @@ const nf = (v, d = 0) => v == null ? DASH : Number(v).toLocaleString("en-US", {m
 const pct = (v, d = 1) => v == null ? DASH : (v > 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
 const pct0 = (v, d = 1) => v == null ? DASH : (v * 100).toFixed(d) + "%";
 const SYM = {USD: "US$", JPY: "¥", KRW: "₩", TWD: "NT$", HKD: "HK$", CNY: "RMB ", EUR: "€", INR: "₹"};
-const srcOf = o => (o && o.cell) ? ((o.file ? o.file.split("/").pop() + " " : D.ue.file_name + " ") + o.cell + (o.label ? "｜" + o.label : "")) : "";
+const nice = f => String(f || "").replace(/\.xlsx$/, "").replace(/^\d{8}_/, "").replace(/_v([\d.]+)$/, " v$1");      // 活頁簿檔名 → 顯示名稱
+const srcOf = o => (o && o.cell) ? ((o.file ? o.file + " " : nice(D.ue.file_name) + " ") + o.cell + (o.label ? "｜" + o.label : "")) : "";
 const sv = (o, txt) => (o && o.value != null) ? `<span class="sv" title="${esc(srcOf(o))}">${txt}</span>` : DASH;
 const LAYERS = D.layers, SUBS = Object.fromEntries(D.subs.map(s => [s.code, s]));
 const RCLS = r => r || "未估值";
@@ -448,8 +451,8 @@ function renderHead() {
   const m = D.meta;
   $("#meta").innerHTML =
     `<span>版本</span><b>${esc(m.version)}（建置 ${esc(m.built)}）</b>` +
-    `<span>地位活頁簿</span><b>${esc(m.position_book)}</b>` +
-    `<span>單位經濟</span><b>${esc(m.ue_file)}（${esc(m.ue_version)}，${esc(m.ue_date)}）</b>` +
+    `<span>地位活頁簿</span><b>${esc(nice(m.position_book))}</b>` +
+    `<span>單位經濟</span><b>${esc(nice(m.ue_file))}（${esc(m.ue_date)}）</b>` +
     `<span>個股模型</span><b>${esc(m.models_note)}</b>`;
   $("#kpis").innerHTML = D.kpis.map(k => `<div class="kpi"><div class="k">${esc(k.k)}</div><div class="v">${esc(k.v)}</div><div class="s">${esc(k.s)}</div></div>`).join("");
 
@@ -457,6 +460,7 @@ function renderHead() {
   $("#foot").innerHTML = `資料日期：現價 ${esc(m.price_dates)}；單位經濟 ${esc(m.ue_date)}；相對倍數庫 ${esc(m.relmult_date)}；整理日 ${esc(m.extract_date)}。數字都取自個股模型與活頁簿；游標停在虛線數字上可看來源。`;
 }
 
+const aid = x => `<span class="aid ${esc(x.ai)}">${esc(x.ai)}${x.ai_lean ? `（${esc(x.ai_lean)}）` : ""}</span>`;
 /* ---------- 01 map ---------- */
 function chip(c) {
   const at = c.model_at, m = at.k === "own" ? D.models[c.tk] : at.k === "same" ? D.models[at.tk] : null;
@@ -470,14 +474,14 @@ function chip(c) {
 }
 function renderMap() {
   const U = D.ue, [y0, y1, y2] = U.years, arch = Object.fromEntries(U.archetypes.map(a => [a.code, a]));
-  let h = `<div class="head"><h2>價值鏈地圖：五層、${D.subs.length} 個次產業</h2><p>每格先寫這個次產業的關鍵問題，再給一句目前的答案。「受益、分歧、侵蝕」說的是 AI 對營收的方向，是判斷，不進地位分數。</p></div>`;
+  let h = `<div class="head"><h2>價值鏈地圖：五層、${D.subs.length} 個次產業</h2><p>每格先寫這個次產業的關鍵問題，再給一句目前的答案。頁首問的三層在這裡是：平台層＝S1、S4，應用層＝S2、S3、S5；模型層（OpenAI、Anthropic 等）不在這張圖，只看得到軟體商付給它的推論成本，所以算不出它總共拿走多少。</p><p>標籤說的是 AI 對營收的方向：個股模型和公司實績指向同一邊，才標「受益」或「侵蝕」；其他標「分歧」，括號寫模型偏哪一邊。目前${(() => { const g = t => D.subs.filter(s => s.ai === t); return ["受益", "侵蝕", "分歧", "未評"].filter(t => g(t).length).map(t => `${t} ${g(t).length} 個`).join("、"); })()}。</p></div>`;
   h += `<div class="legend"><span><i class="d 買進 leg-dot"></i>買進以上</span><span><i class="d 中立 leg-dot"></i>中立</span><span><i class="d 放空 leg-dot"></i>放空以下</span><span><i class="d 收支不足 leg-dot"></i>收支不足</span><span>實心＝檢查後可以依據，空心＝還不能判斷或未檢查</span></div>` +
     `<div class="legend"><span><span class="chip m">公司</span>模型在本圖，點開公司檔案</span><span><span class="chip o">公司 ↗</span>模型在其他地圖，點擊前往</span><span><span class="chip n">公司</span>沒有個股模型</span></div>`;
   for (const L of LAYERS) {
-    h += `<div class="layer"><div class="rail"><span class="code">${esc(L.code)}</span><h3>${esc(L.title)}</h3><div class="cap">${L.subs.length} 個次產業｜${L.n_cov} 列公司，本圖有模型 ${L.n_model} 列</div></div><div class="segs">`;
+    h += `<div class="layer"><div class="rail"><span class="code">${esc(L.code)}</span><h3>${esc(L.title)}</h3><div class="cap">對應頁首的「${esc(L.tier3)}」</div><div class="cap">${L.subs.length} 個次產業｜${L.n_cov} 列公司，本圖有模型 ${L.n_model} 列</div><div class="cap">模型基準情境：${L.b_pos} 家正、${L.b_neg} 家負</div></div><div class="segs">`;
     for (const code of L.subs) {
       const s = SUBS[code], n = s.b_pos + s.b_neg;
-      h += `<div class="seg"><h4><span>${esc(s.name)}</span><span class="aid ${esc(s.ai)}">${esc(s.ai)}</span></h4>` +
+      h += `<div class="seg"><h4><span>${esc(s.name)}</span>${aid(s)}</h4>` +
         `<div class="qa"><div class="q">${esc(s.question)}</div><div class="a">${esc(s.answer)}</div><div class="e">${esc(s.evidence)}</div></div>` +
         `<div class="meta2"><span>個股模型基準情境：<b>${n ? `${s.b_pos} 家正、${s.b_neg} 家負` : "本圖沒有模型"}</b></span><span>計價：<b>${esc(s.pricing)}</b></span><span>營收池：<b>${esc(s.pooltext)}</b></span></div>` +
         `<div class="chips">${s.companies.map(chip).join("")}</div></div>`;
@@ -493,8 +497,8 @@ function renderMap() {
     h += `<tr><td><b>${esc(s.name)}</b>${mark}</td><td class="n">${o("base", 0)}</td><td class="n">${o("incr")}</td><td class="n">${o("eros")}</td><td class="n">${o("inf")}</td><td class="n ${cls}">${o("net")}</td><td class="n ${cls}">${sv(c("netsh"), pct(c("netsh").value))}</td></tr>`;
   }
   h += `<tr><td><b>合計</b></td><td class="n">${nf(U.subs.reduce((a, s) => a + s.base[y1].value, 0), 0)}</td>${["incr", "eros", "inf", "net"].map(k => `<td class="n${k === "net" ? " neg" : ""}"><b>${nf(T[k][y1], 1)}</b></td>`).join("")}<td class="n">${DASH}</td></tr></tbody></table></div>` +
-    `<div class="tnote"><p>合計的淨效果：${y0} 年 ${bn(T.net[y0])} 億美元、${y1} 年 ${bn(T.net[y1])} 億美元、${y2} 年 ${bn(T.net[y2])} 億美元。推論成本只算軟體商替客戶付的部分；企業和消費者直接付給模型商的錢不在這張表。</p>` +
-    `<p>a　前台軟體在這裡是正值，但 Salesforce 與 HubSpot 的個股模型都是負值。上方卡片依個股模型與實績標「侵蝕」；這張表的正值取決於兩個假設，見下一張表。</p>` +
+    `<div class="tnote"><p>合計的淨效果：${y0} 年 ${bn(T.net[y0])} 億美元、${y1} 年 ${bn(T.net[y1])} 億美元、${y2} 年 ${bn(T.net[y2])} 億美元。推論成本只算軟體商替客戶付的部分；企業和消費者直接付給模型商的錢不在這張表。只改一個 IT 服務的假設，${y1} 年的合計就會落在 ${sv(U.it_total2030.lo, bn(U.it_total2030.lo.value))} 億到 ${sv(U.it_total2030.hi, (U.it_total2030.hi.value > 0 ? "+" : "") + bn(U.it_total2030.hi.value))} 億美元之間，所以連正負都還不能當成定論。</p>` +
+    `<p>a　前台軟體在這裡是正值，但 Salesforce 與 HubSpot 的個股模型都是負值。上方卡片因此標「${esc(SUBS.CRM.ai)}${SUBS.CRM.ai_lean ? `（${esc(SUBS.CRM.ai_lean)}）` : ""}」；這張表的正值取決於兩個假設，見下一張表。</p>` +
     `<p>b　數位廣告只算查詢型廣告${(() => { const p = U.subs.find(s => s.code === "ADS").pen[y1]; return `（約占整體 ${sv(p, pct0(p.value, 0))}）`; })()}的 AI 影響，其餘部分沒有計入。</p></div></div>`;
   h += `<div class="head"><h2>五種收費方式，誰比較撐得住</h2><p>把 AI 前的營收當成 100%，看 AI 帶來的新營收扣掉被侵蝕的營收和推論成本後，淨增減多少。負值指營收移走，不等於毛利受損；人力省下的成本沒有算在內。</p></div>`;
   const RD = {L: () => `假設 2026 年有 ${pct0(U.auto.assume.value, 0)} 的工時被自動化，高於目前實測（電腦與數學職業自估省下 ${U.auto.cm.value.toFixed(1)}%、全體 ${U.auto.all.value.toFixed(1)}%，${esc(U.auto.cm.period)}）。兩者不是同一個量，不能直接相除比較。`,
@@ -520,12 +524,12 @@ function renderPosition() {
   h += `<div class="filters" id="pf"><button class="fbtn" data-f="ALL" aria-pressed="${posFilter === "ALL"}">全部（${D.position.length}）</button>` +
     D.subs.map(s => `<button class="fbtn" data-f="${esc(s.code)}" aria-pressed="${posFilter === s.code}">${esc(s.name.split(/[：、（]/)[0])}（${s.n}）</button>`).join("") + `</div>`;
   const rows = D.position.filter(p => posFilter === "ALL" || p.sub === posFilter);
-  h += `<div class="panel"><div class="tbl"><table style="min-width:980px"><thead><tr><th class="n">排名</th><th>公司</th><th>市場</th><th>亞太掛牌</th><th>次產業</th><th class="n">重要性</th><th>市場位置</th><th style="width:150px">地位分數</th><th>AI 方向</th><th>模型在哪裡</th></tr></thead><tbody>`;
+  h += `<div class="panel"><div class="tbl"><table style="min-width:1200px"><thead><tr><th class="n">排名</th><th>公司</th><th>市場</th><th>亞太掛牌</th><th>次產業</th><th class="n">重要性</th><th>市場位置</th><th style="width:150px">地位分數</th><th>AI 方向</th><th>模型在哪裡</th></tr></thead><tbody>`;
   for (const p of rows) {
     const at = p.model_at, m = at.k === "own" ? D.models[p.tk] : at.k === "same" ? D.models[at.tk] : null;
     const mp = m && m.status === "ok" && m.rec ? ` <span class="pill ${esc(m.rec.value)}">${esc(m.rec.value)}</span>` : "";
     const where = m ? (at.k === "same" ? "本圖（同公司另一列）" : "本圖") : at.k === "other" ? `<a href="${esc(at.href)}">${esc(at.map)} ↗</a>` : "沒有個股模型";
-    h += `<tr><td class="n">${p.rank_all == null ? DASH : nf(p.rank_all)}</td><td class="co">${m && m.status === "ok" ? `<button class="linkish" data-open="${esc(m.tk)}"><b>${esc(p.name)}</b></button>` : `<b>${esc(p.name)}</b>`}<span class="t">${esc(p.tk)}</span>${mp}<span class="s">${esc(p.basis)}</span></td><td>${esc(p.market)}</td><td>${esc(p.apac)}</td><td>${esc(p.sub_name)}<span class="tagx"> ${esc(p.sub)}</span></td><td class="n">${esc(p.imp)}</td><td>${esc(POSN[p.posn] || p.posn)}</td><td><div class="score"><span class="num">${nf(p.score, 1)}</span><span class="b"><i style="width:${Math.max(0, Math.min(100, p.score))}%"></i></span></div></td><td><span class="aid ${esc(p.ai)}">${esc(p.ai)}</span></td><td>${where}</td></tr>`;
+    h += `<tr><td class="n">${p.rank_all == null ? DASH : nf(p.rank_all)}</td><td class="co">${m && m.status === "ok" ? `<button class="linkish" data-open="${esc(m.tk)}"><b>${esc(p.name)}</b></button>` : `<b>${esc(p.name)}</b>`}<span class="t">${esc(p.tk)}</span>${mp}<span class="s">${esc(p.basis)}</span></td><td>${esc(p.market)}</td><td>${esc(p.apac)}</td><td>${esc(p.sub_name)}<span class="tagx"> ${esc(p.sub)}</span></td><td class="n">${esc(p.imp)}</td><td>${esc(POSN[p.posn] || p.posn)}</td><td><div class="score"><span class="num">${nf(p.score, 1)}</span><span class="b"><i style="width:${Math.max(0, Math.min(100, p.score))}%"></i></span></div></td><td class="aidw">${aid(p)}${p.ai_ev ? `<small>模型基準 ${pct(p.ai_base)}；實績：${esc(p.ai_ev)}</small>` : `<small>模型不在本圖，沒有可對照的讀數</small>`}</td><td>${where}</td></tr>`;
   }
   h += `</tbody></table></div></div>`;
   $("#v-position").innerHTML = h;
@@ -534,17 +538,16 @@ function renderPosition() {
 /* ---------- 03 valuation ---------- */
 function money(m, v, d) { return v == null ? DASH : (SYM[m.ccy] || m.ccy || "") + nf(v, d); }
 function relCell(m) {
-  const r = m.relmult;
-  if (!r || r.geo_base == null) return DASH;
-  const tip = `PS 讀數 ${r.ps_reading == null ? DASH : r.ps_reading.toFixed(2)}；PSG 讀數 ${r.psg_reading == null ? DASH : r.psg_reading.toFixed(2)}｜${r.file.split("/").pop()}`;
-  return `<span class="sv" title="${esc(tip)}">${r.geo_base.toFixed(2)}x</span><small>PS ${r.ps_reading == null ? DASH : r.ps_reading.toFixed(2)}／PSG ${r.psg_reading == null ? DASH : r.psg_reading.toFixed(2)}</small>` +
-    (r.divergence_gt_30pct ? `<small class="neg">兩讀數差異大</small>` : "");
+  const u = m.rel_used, r = m.relmult || {}, f = v => v == null ? DASH : v.toFixed(2);
+  const tip = `${m.model_name} ${u.cell}${u.weighted ? "｜各事業分開算，這裡是按營收加權的平均" : ""}`;
+  return `<span class="sv" title="${esc(tip)}">${f(u.value)} 倍</span><small title="${esc(`近五年讀數：股價營收比 ${f(r.ps_reading)}、除以成長率 ${f(r.psg_reading)}，兩者平均 ${f(r.geo_base)}`)}">歷史讀數 ${f(r.geo_base)}</small>` +
+    (r.divergence_gt_30pct ? `<small class="neg">兩種讀數差異大</small>` : "");
 }
 const YMIN = -1, YMAX = 1, XLO = Math.floor(Math.min(60, ...D.model_order.map(t => D.models[t].score ?? 60)) / 10) * 10, XHI = 100;
 const TIERS = ["強力買進", "買進", "中立", "放空", "強力放空", "收支不足", "未上市"];
 const TCOL = {強力買進: "var(--pos)", 買進: "var(--pos)", 中立: "var(--watch)", 放空: "var(--neg)", 強力放空: "var(--neg)", 收支不足: "var(--gap)", 未估值: "var(--none)"};
 function scatter() {
-  const W = 880, H = 560, mg = {l: 56, r: 24, t: 22, b: 44};
+  const sm = innerWidth <= 640, W = sm ? 400 : 880, H = sm ? 640 : 560, FS = sm ? 13 : 12, mg = {l: 72, r: sm ? 12 : 24, t: 24, b: 48};
   const pts = D.model_order.map(tk => D.models[tk]).filter(m => m.status === "ok" && m.upside && m.score != null).map(m => ({m, x: m.score, y: m.upside.value}));
   const X = x => mg.l + (Math.max(XLO, Math.min(XHI, x)) - XLO) / (XHI - XLO) * (W - mg.l - mg.r);
   const Y = y => mg.t + (1 - (Math.max(YMIN, Math.min(YMAX, y)) - YMIN) / (YMAX - YMIN)) * (H - mg.t - mg.b);
@@ -552,17 +555,17 @@ function scatter() {
   for (let i = 0; i <= 8; i++) { const y = YMIN + i * 0.25; g += `<line class="gl" x1="${mg.l}" x2="${W - mg.r}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${mg.l - 8}" y="${Y(y) + 4}" text-anchor="end">${pct(y, 0)}</text>`; }
   for (let x = XLO; x <= XHI; x += 10) g += `<line class="gl" y1="${mg.t}" y2="${H - mg.b}" x1="${X(x)}" x2="${X(x)}"/><text x="${X(x)}" y="${H - mg.b + 16}" text-anchor="middle">${x}</text>`;
   g += `<line class="zl" x1="${mg.l}" x2="${W - mg.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
-  g += `<text x="${(mg.l + W - mg.r) / 2}" y="${H - 6}" text-anchor="middle">地位分數 →</text><text transform="translate(14 ${(mg.t + H - mg.b) / 2}) rotate(-90)" text-anchor="middle">上檔空間（目標價 ÷ 現價 − 1）</text>`;
+  g += `<text x="${(mg.l + W - mg.r) / 2}" y="${H - 6}" text-anchor="middle">地位分數 →</text><text transform="translate(13 ${(mg.t + H - mg.b) / 2}) rotate(-90)" text-anchor="middle">上檔空間（目標價 ÷ 現價 − 1）</text>`;
   g += `<text class="q" x="${W - mg.r - 6}" y="${mg.t - 8}" text-anchor="end">地位高 · 現價低於目標價</text><text class="q" x="${W - mg.r - 6}" y="${H - mg.b - 8}" text-anchor="end">地位高 · 現價高於目標價</text>`;
   /* 名稱只放在點旁邊放得下的位置；放不下就省略，游標停在點上仍看得到 */
-  const wid = t => [...t].reduce((a, c) => a + (c.charCodeAt(0) > 255 ? 11.5 : 6.3), 0);
+  const wid = t => [...t].reduce((a, c) => a + (c.charCodeAt(0) > 255 ? FS + .5 : FS * .58), 0);
   const dots = pts.map(p => ({x: X(p.x), y: Y(p.y)})), boxes = [];
   const free = b => b.x0 > mg.l && b.x1 < W && b.y0 > 2 && b.y1 < H - mg.b && !boxes.some(q => q.x0 < b.x1 && q.x1 > b.x0 && q.y0 < b.y1 && q.y1 > b.y0) && !dots.some(d => d.x > b.x0 - 5 && d.x < b.x1 + 5 && d.y > b.y0 - 4 && d.y < b.y1 + 4);
   pts.sort((p, q) => q.x - p.x || q.y - p.y).forEach(p => {
     const cx = X(p.x), cy = Y(p.y), w = wid(p.m.name);
     let lab = "";
     for (const [dx, dy] of [[10, 0], [-10, 0], [10, -9], [10, 9], [-10, -9], [-10, 9], [10, 15], [-10, 15], [10, -15], [-10, -15]]) {
-      const x0 = dx > 0 ? cx + dx : cx + dx - w, b = {x0, x1: x0 + w, y0: cy + dy - 6, y1: cy + dy + 6};
+      const x0 = dx > 0 ? cx + dx : cx + dx - w, b = {x0, x1: x0 + w, y0: cy + dy - FS / 2 - .5, y1: cy + dy + FS / 2 + .5};
       if (!free(b)) continue;
       boxes.push(b); lab = `<text class="lab" x="${cx + dx}" y="${cy + dy + 4}" text-anchor="${dx > 0 ? "start" : "end"}">${esc(p.m.name)}</text>`; break;
     }
@@ -591,10 +594,10 @@ function renderInvest() {
     `<div class="callout"><b>兩種估值方法有沒有指向同一邊</b>${kinds.map(k => `${k} ${kn(k).length} 家`).join("、")}。一種喊買、一種喊賣的是：${kn("一買一空").map(m => esc(m.name)).join("、") || "無"}。</div>` +
     `<div class="callout"><b>稍微變動就會換評等：${near.length} 家</b>${near.length ? near.map(m => `${esc(m.name)}（${esc(m.tier)}，上檔 ${pct(m.upside.value)}）`).join("、") + "，離分界都不到 3 個百分點。" : "目前沒有公司貼近分界。"}</div>` +
     `<div class="callout"><b>現金流折現常比同業比較低</b>現金流折現把股票薪酬當成費用，同業比較用的倍數大多沒有扣，所以股票薪酬高的公司兩者差很多。表中另列「加回股票薪酬」的結果供對照，不影響評等。</div></div>`;
-  h += `<div class="panel"><div class="ph"><h3>地位 × 可投資性</h3><span class="note">右上：地位強、現價低於目標價。實心是檢查後可以依據，空心是還不能判斷或未檢查；上檔超過 100% 以三角形標在上緣。點任一點開公司檔案；太擠的地方省略名稱。</span></div><div class="pb chart">${scatter()}</div></div>`;
+  h += `<div class="panel"><div class="ph"><h3>地位 × 可投資性</h3><span class="note">右上：地位強、現價低於目標價。實心是檢查後可以依據，空心是還不能判斷或未檢查；上檔超過 100% 以三角形標在上緣。點任一點開公司檔案；太擠的地方省略名稱。</span></div><div class="pb chart${innerWidth <= 640 ? " sm" : ""}" id="scat">${scatter()}</div></div>`;
   h += `<div class="panel"><div class="ph"><h3>逐家估值</h3><div class="filters" id="if">` +
     ["全部", ...TIERS].map(l => { const n = l === "全部" ? all.length : cnt(l); return `<button class="fbtn" data-if="${l}" aria-pressed="${l === invFilter}"${n ? "" : " disabled"}>${l}（${n}）</button>`; }).join("") + `</div></div>`;
-  h += `<div class="tbl"><table class="v"><thead><tr><th>公司</th><th>評等</th><th>把握</th><th>兩種方法</th><th class="n">現價</th><th class="n">目標價</th><th class="n">上檔空間</th><th class="n">現金流折現</th><th class="n">同業比較</th><th class="n">對同業的<br>歷史倍數</th><th>收支</th><th class="n">加回股票薪酬<br>的現金流折現</th><th>個股模型</th></tr></thead><tbody>`;
+  h += `<div class="tbl"><table class="v"><thead><tr><th>公司</th><th>評等</th><th>把握</th><th>兩種方法</th><th class="n">現價</th><th class="n">目標價</th><th class="n">上檔空間</th><th class="n">現金流折現</th><th class="n">同業比較</th><th class="n">同業比較採用的<br>倍數（對同業）</th><th>收支</th><th class="n">加回股票薪酬<br>的現金流折現</th><th>個股模型</th></tr></thead><tbody>`;
   if (!list.length) h += `<tr><td colspan="13" class="dim">這個分級目前沒有公司。</td></tr>`;
   for (const m of list) {
     const tk = m.tk;
@@ -664,8 +667,8 @@ function modelPane(tk) {
       `<p><a class="mopen" href="${esc(ru)}" target="_blank" rel="noopener">在新分頁開啟閱讀頁 ↗</a></p>` +
       `<iframe class="mframe" src="${esc(ru)}" loading="lazy" title="${esc(m.name)} 個股閱讀頁"></iframe></section>`;
   }
-  if (!m.link) return h + `<p class="note">尚無 HTML 成品；數字的權威在 Excel 版 <code>${esc(m.xlsx)}</code>。</p></section>`;
-  h += `<p class="note">以下嵌入本專案模型成品（HTML 版，與 Excel 版 <code>${esc(m.xlsx)}</code> 同一版次；可在嵌入框內切換分頁）。數字的權威在 Excel 版。${m.html_note ? esc(m.html_note) + "。" : ""}</p>` +
+  if (!m.link) return h + `<p class="note">尚無 HTML 成品；數字的權威在 Excel 版 ${esc(m.model_name)}。</p></section>`;
+  h += `<p class="note">以下嵌入本專案模型成品（HTML 版，與 Excel 版 ${esc(m.model_name)} 同一版次；可在嵌入框內切換分頁）。數字的權威在 Excel 版。${m.html_note ? esc(m.html_note) + "。" : ""}</p>` +
     `<p><a class="mopen" href="${esc(m.link)}" target="_blank" rel="noopener">在新分頁開啟完整模型 ↗</a></p>` +
     `<iframe class="mframe" src="${esc(m.link)}" loading="lazy" title="${esc(m.name)} 個股模型"></iframe></section>`;
   return h;
@@ -740,10 +743,10 @@ function renderMethod() {
   let h = `<div class="head"><span class="label">附錄</span><h2>方法與來源</h2><p>地圖怎麼排、數字從哪來、哪些地方不能當真。</p></div>`;
   h += sec("地位分數", `<p>地位分數 ＝ ${P.w_irr} × 不可替代性分 ＋ ${P.w_pos} × 市場位置分 ＋ ${P.w_vc} × 價值鏈分量分。不可替代性分＝（次產業不可替代性換分＋公司重要性換分）÷ 2（1→${P.s_irr1}、2→${P.s_irr2}、3→${P.s_irr3}）。市場位置：龍頭→${P.s_pos1}、前二或寡占→${P.s_pos2}、主要參與者→${P.s_pos3}、追隨者→${P.s_pos4}。價值鏈分量用次產業的全球營收大小分級。同一公司可出現在多個次產業，排名以列計。</p>`);
   h += sec("營收池分級", `<p>營收池中值（十億美元）≥ ${P.pool_t1} 給 100 分、≥ ${P.pool_t2} 給 75 分、≥ ${P.pool_t3} 給 50 分，以下 25 分。營收池是手填的外部估計，口徑與單位經濟模型不同，只用於分量分級。</p>`);
-  h += sec("AI 方向怎麼讀", `<p>「受益、分歧、侵蝕」是對 AI 之後營收方向的判斷，不進地位分數。個股模型與實績指向同一邊才標受益或侵蝕，看不出來就標分歧。${D.ue.adopt.hubs_risk ? `它和 Adoptonomics 的「替代風險」不是同一件事：替代風險問的是客戶會不會換掉這家公司。例如 HubSpot 替代風險是「${esc(D.ue.adopt.hubs_risk)}」，因為它握有客戶紀錄；這裡標侵蝕，是因為按席位收的營收可能變少。` : ""}</p>`);
+  h += sec("AI 方向怎麼判定", `<p>標籤說的是 AI 對營收的方向，不進地位分數。兩個條件都成立，公司才標「受益」或「侵蝕」：</p><ul class="lim"><li>個股模型的基準情境裡，AI 淨效果超過營收的 ±1%。</li><li>公司已揭露的實績指向同一邊。受益：和 AI 直接相關的營收、訂單或客戶數已揭露且在成長，或公司明說成長來自 AI，而且這項業務的營收也在成長。侵蝕：這項業務的營收已在減少，而且有證據指向 AI。</li></ul><p>其他有模型的公司標「分歧」，括號寫模型偏哪一邊；模型不在本圖的公司標「未評」。次產業要過半數公司同向、而且至少兩家有模型，才標受益或侵蝕；所以只有一家有模型的次產業一律標分歧。實績正負是人工判斷（檢查日 ${esc([...new Set(D.position.map(p => p.ai_date).filter(Boolean))].join("、"))}），逐家依據列在「產業地位」頁。</p>${D.ue.adopt.hubs_risk ? `<p>這個標籤和 Adoptonomics 的「替代風險」不是同一件事：替代風險問的是客戶會不會換掉這家公司。例如 HubSpot 替代風險是「${esc(D.ue.adopt.hubs_risk)}」，因為它握有客戶紀錄；模型仍偏侵蝕，是因為按席位收的營收可能變少。</p>` : ""}`);
   h += sec("把握程度與兩種方法", `<p>「可以依據」的意思是：關鍵假設要動到近五年範圍以外，評等才會改變。「還不能判斷」是合理範圍內的小變動就會改變評等。檢查是人工做的，表中附檢查日；之後評等若因換價改變，會自動改列「還不能判斷」。「兩種方法」則每次換價重算：現金流折現與同業比較各自單獨看，用同樣的 25% 門檻判斷方向。</p>`);
-  h += sec("五種收費方式", `<p>把 AI 前的營收當成 1，逐年估算 AI 帶來的新營收、被侵蝕的營收、推論成本；淨增減＝新營收 − 侵蝕 − 推論成本。推論成本只讀 ${esc(D.ue.tokenomics)} 的價格。未來價格走勢還沒有定論，以區間表示。</p><p>AI 營收占比（${esc(D.ue.adopt.n)} 家中位數 ${D.ue.adopt.median.toFixed(1)}%）採各公司自己的定義，定義寬窄不同，只能看份量。席位軟體的現況：${Object.entries(D.ue.seat.share).map(([k, v]) => `${esc(k)} ${v.value.toFixed(1)}%（${esc(v.period)}）`).join("、")}；其中 HubSpot 是用 AI 客服解決件數乘單價自行換算。</p>`);
-  h += sec("對同業的歷史倍數", `<p>同業比較會參考這家公司過去相對同業是貴還是便宜。用兩把尺：股價營收比（表中 PS），以及股價營收比除以營收成長率（表中 PSG）；各取最近 ${D.relmult_window} 季相對同業的中位數，再取幾何平均。有效資料少於 ${D.relmult_min} 季的只作參考。</p>`);
+  h += sec("五種收費方式", `<p>把 AI 前的營收當成 1，逐年估算 AI 帶來的新營收、被侵蝕的營收、推論成本；淨增減＝新營收 − 侵蝕 − 推論成本。推論成本只讀 ${esc(D.ue.tokenomics)} 的價格。未來價格走勢還沒有定論，以區間表示。</p><p>AI 營收占比（${esc(D.ue.adopt.n)} 家中位數 ${D.ue.adopt.median.toFixed(1)}%）採各公司自己的定義，定義寬窄不同，只能看份量；資料期間 ${esc(D.ue.adopt.period.join(" ～ "))}${D.ue.adopt.excluded ? `，不含 ${esc(D.ue.adopt.excluded)}（${D.ue.adopt.excluded_value.toFixed(1)}%，它自己也賣模型與雲端，口徑不同）` : ""}。席位軟體的現況：${Object.entries(D.ue.seat.share).map(([k, v]) => `${esc(k)} ${v.value.toFixed(1)}%（${esc(v.period)}）`).join("、")}；其中 HubSpot 是用 AI 客服解決件數乘單價自行換算，只含這一項產品，會偏低。</p>`);
+  h += sec("同業比較採用的倍數", `<p>同業比較會調整一件事：這家公司過去相對同業是貴還是便宜。先算歷史讀數，用兩把尺：股價營收比，以及股價營收比除以營收成長率；各取最近 ${D.relmult_window} 季相對同業的中位數，再取幾何平均。有效資料少於 ${D.relmult_min} 季的只作參考。</p><p>各模型會改用未來成長率，並限制在近五年範圍內，所以採用值可能不同。表中大字是模型實際採用的值，小字是歷史讀數；各事業分開估值的公司，大字是按營收加權的平均。</p>`);
   h += sec("目標價怎麼算", `<ul class="lim">${D.dcf_spec.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`);
   h += sec("評等規則", `<div class="defs"><dl class="def" style="margin:0">${D.rating_bands.map(b => `<dt>${esc(b.name)}</dt><dd>${esc(b.rule)}</dd>`).join("")}</dl></div>`);
   h += sec("公司檔案", `<p>每家有模型的公司一份，共 ${Object.keys(PF).length} 家。數字取自本專案研究檔案；管理層、主要客戶、前十大股東取自公司申報；近期事件取自新聞。檔案只提供背景，不含目標價與評等。</p>`);
@@ -780,7 +783,12 @@ document.addEventListener("click", e => {
   const f = c.closest("#pf .fbtn");
   if (f) { posFilter = f.dataset.f; renderPosition(); }
 });
-renderHead(); renderMap(); renderPosition(); renderInvest(); renderProfiles(); renderMethod();
+/* 表格比畫面寬時才顯示「可左右滑動」 */
+function markSwipe() { document.querySelectorAll(".tbl,.ptbl").forEach(t => { if (t.clientWidth) t.classList.toggle("swipe", t.scrollWidth > t.clientWidth + 4); }); }
+new MutationObserver(() => requestAnimationFrame(markSwipe)).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+let wasSm = innerWidth <= 640;
+addEventListener("resize", () => { markSwipe(); const n = innerWidth <= 640; if (n !== wasSm) { wasSm = n; const c = $("#scat"); if (c) { c.classList.toggle("sm", n); c.innerHTML = scatter(); } } });
+renderHead(); renderMap(); renderPosition(); renderInvest(); renderProfiles(); renderMethod(); markSwipe();
 show((location.hash || "").slice(1));
 </script>
 </body>

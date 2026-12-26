@@ -4,7 +4,7 @@
   晶片內容橋接表 markets/chip_bridge/dist   每 GW 的 IT 設備拆分（VR200 2027、GB300 2026）
   Siliconomics 快照                         AI IT 資本支出、每 GW 高速 PCB、電源與液冷市場
   Wattonomics 快照                          廠房拆分
-  設備模型 markets/equipment/dist           2027 AI 相關設備（情境 A／B／C）
+  設備模型 markets/equipment/dist           2027 設備：直接服務 AI 的部分（AI 歸屬比例低／基準／高）與全產線口徑（情境 A／B／C）
   data/inputs/refs.csv                      說明文字要用到的其他數字（份額等）→ 個股模型或快照的位置
 列與欄一律用標籤找，不用儲存格位址；找不到就停止，不沿用舊值。
 """
@@ -143,7 +143,9 @@ def shares(abf):
 
 
 def equipment():
-    """設備：2027 AI 相關設備（A／B／C）÷ AI IT 資本支出（Siliconomics SIF_AIITCapex_Base 2027）。"""
+    """設備 ÷ AI IT 資本支出（Siliconomics SIF_AIITCapex_Base 2027），兩種口徑：
+    ai   ＝情境 B 各段設備 × 該模型自己的 AI 歸屬比例（In 頁 ai_*，低／基準／高）→ 價值鏈級距用這個
+    share＝先進邏輯＋DRAM＋先進封裝產線全部算入（模型的「AI 相關設備」，情境 A／B／C）→ 只並列"""
     it = yr4("SIF_AIITCapex_Base")
     ws = book(EQUIP)["Mkt"]
     out, scen = {}, None
@@ -156,7 +158,15 @@ def equipment():
             out[scen] = float(ws.cell(row[0].row, find_col(ws, row[0].row, r"2027")).value)
     if set(out) != {"A", "B", "C"}:
         raise SystemExit(f"設備模型 Mkt 摘要找不到三情境 AI 相關設備：{out}")
-    return {"it": it, "usd": out, "share": {k: v / it for k, v in out.items()}}
+    c27 = find_col(ws, 5, r"^2027$")            # 欄名只認頁首那一列：下方「見頂年度」列的值也會是 2027
+    M = lambda lab: float(ws.cell(find_row(ws, lab), c27).value)
+    if abs(M(r"^5B\.>>^先進邏輯") + M(r"^5B\.>>^DRAM（含 HBM）") + M(r"^5B\.>>^先進封裝") - out["B"]) > 1e-6:
+        raise SystemExit("設備模型情境 B 各段合計 ≠ AI 相關設備")
+    seg = {"ai_lg": M(r"^台積電設備（B；"), "ai_hb": M(r"^5B\.>>^DRAM（含 HBM）"), "ai_pk": M(r"^5B\.>>^先進封裝"), "ai_ts": M(r"^5B\.>>^測試與其他封裝")}
+    ai = {h: sum(v * look(EQUIP, "In", f"^{k}$", f"^{h}$") for k, v in seg.items()) for h in ("低", "基準", "高")}
+    if not 0 < ai["低"] <= ai["基準"] <= ai["高"] <= out["C"]:
+        raise SystemExit(f"設備 AI 歸屬金額不合理：{ai}，全產線 {out}")
+    return {"it": it, "usd": out, "share": {k: v / it for k, v in out.items()}, "ai_usd": ai, "ai": {k: v / it for k, v in ai.items()}}
 
 
 def facility():
@@ -193,5 +203,5 @@ def render(text, vals):
 
 
 def grade(x):
-    """價值鏈分數級距：占 AI IT 資本支出 ≥20% 100、10–20% 75、5–10% 50、<5% 25（與活頁簿公式相同）。"""
+    """價值鏈分數級距：相當於 IT 設備支出的 ≥20% 100、10–20% 75、5–10% 50、<5% 25（與活頁簿公式相同）。"""
     return 100 if x >= 0.2 else 75 if x >= 0.1 else 50 if x >= 0.05 else 25

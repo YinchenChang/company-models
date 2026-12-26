@@ -11,7 +11,7 @@ asof: 2026-12-26
 ---
 
 ## 一句話定位
-全球最大線上旅遊平台（Booking.com、Priceline 等），靠住宿與旅遊訂房的抽成賺錢；AI 方向「分歧」：AI 代理（ChatGPT、Gemini、Google AI Mode）可能繞過它最大的獲客入口並壓低抽成，但代理完成訂房仍需要它的庫存、價格、評論與支付 [本專案：software_ai/booking/README.md 命題 1，判斷]。
+全球最大線上旅遊平台（Booking.com、Priceline 等），靠住宿與旅遊訂房的抽成賺錢；AI 的影響兩面都有：AI 代理（ChatGPT、Gemini、Google AI Mode）可能繞過它最大的獲客入口並壓低抽成，但代理完成訂房仍需要它的庫存、價格、評論與支付 [本專案：software_ai/booking/README.md 命題 1，判斷]。
 
 ## 公司在做什麼
 - 線上訂房：旅客透過 Booking.com 等網站訂住宿、機票、租車；公司按成交金額抽成。FY2025 間夜（訂出的房間晚數）12.35 億、總預訂額 1,861 億美元 [本專案：README 整合待辦第 3 項，Verified]。
@@ -32,8 +32,7 @@ FY2025 合併營收 26,917 百萬美元 [本專案：software_ai/booking/segment
 - 每間夜總預訂額（總預訂額 ÷ 間夜，含機票、租車）FY2025 約 150.7 美元；公司不揭露平均房價金額 [本專案：README 命題 2，Derived]。
 
 ## 市場定位與產業位置
-- 本圖歸在電商、旅遊與本地服務平台次產業（ECM），重要性 2、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py BKNG 列，判斷]。
-- 個股模型在本圖（software_ai/booking），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「電商、旅遊與本地服務平台」次產業 [本專案：產業地位資料]。
 - 本專案把它當作「被 AI 代理侵蝕」的代表命題：比價權與通路費若被代理拿走，最先反映在行銷費用占總預訂額與抽成率 [本專案：README 命題 1，判斷]。
 - 現行 P/S 4.05 倍（基本流通股口徑），為同業中位 2.74 倍的 1.48 倍 [本專案：data/relmult_hist/out/peer_ps_20261225_booking.json，Derived]。
 

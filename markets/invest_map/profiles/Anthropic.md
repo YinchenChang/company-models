@@ -64,7 +64,7 @@ AI 模型公司（位於 AI 金流的最上游）：自研 Claude 系列大模�
 | MiniMax（00100.HK） | API、消費型 App | 1H26 營收 116.6m 美元 | [本專案：20261225_MiniMax收支模型_v0_3_0.xlsx SRC_MM!E8] |
 | 智譜（02513.HK） | API、Coding 方案 | 1H26 營收 RMB 954m | [本專案：20261225_MiniMax收支模型_v0_3_0.xlsx SRC_MM!E75] |
 
-- 份額（第三方）：企業 LLM API 使用份額 32%（Menlo，2025-07）；OpenRouter 文字請求份額 2.5%（2026-09 底）[本專案：20261225_Anthropic收支模型_v0_3_1.xlsx SRC_ANT!E186、E185]（[Analogy]）。兩者差距大，反映 Anthropic 偏企業、OpenRouter 偏開發者長尾 [判斷]。
+- 份額（第三方）：企業模型 API 支出份額約 55%，第一（Menlo Ventures，2026-11；調查方為其投資人，數字可能偏高）[外部・未經本專案檢核：Menlo Ventures 企業 AI 報告，2026-11-03]；同一調查 2025-07 為 32%；OpenRouter 文字請求份額 2.5%（2026-09 底）[本專案：20261225_Anthropic收支模型_v0_3_1.xlsx SRC_ANT!E186、E185]（[Analogy]）。兩者差距大，反映 Anthropic 偏企業、OpenRouter 偏開發者長尾 [判斷]。
 - 營收口徑：Anthropic 雲端市集營收以總額認列 [本專案：20261225_Anthropic收支模型_v0_3_1.xlsx Revenue!B67]，與 OpenAI 淨額口徑不能直接比大小。
 - 價格競爭：Opus 5.5 降價 20%、Haiku 5.5 較前代降 90% [本專案：20261225_Anthropic收支模型_v0_3_1.xlsx SRC_ANT!E162–E163]。
 

@@ -17,7 +17,7 @@
 | `data/prices.csv` | 同一日收盤（Yahoo Finance 日線）與來源網址；原始擷取檔在 `physical_ai/data/closes_*.csv`（GitHub Actions `px-closes-fetch` 以 yfinance 擷取，雲端工作環境連不到 Yahoo） |
 | `build_xlsx.py` | 產生資料活頁簿 `dist/<日期>_實體AI地圖_資料_v*.xlsx`（**事實與判斷的權威位置**；黃底＝判斷輸入：評等門檻、地位權重） |
 | `build_html.py`、`template.html` | LibreOffice 重算活頁簿 → `dist/index.html`（資料內嵌、可單檔開啟）與 `dist/data.json`；版面 CSS 讀 `markets/invest_map/template.html` |
-| `profiles/*.md`、`profiles_md.py` | 公司檔案與解析程式（`profiles_md.py` 複製自 `markets/invest_map/`，同一解析規則） |
+| `profiles/*.md` | 公司檔案（解析程式沿用 `markets/invest_map/profiles_md.py`，三張地圖共用；檔案內不寫死地位分數、名次、評等） |
 | `data/map_groups.csv` | 地圖分組：線 1–5、6A–6D 與次產業代碼 |
 | `publish_physical_map.sh` | 發布到 gh-pages `physical_ai/`（追加 commit、不 force；`physical/` 改轉址）；v0.3 起一併把本專案個股模型的 HTML 與同版 xlsx 複製到 `physical_ai/models/<資料夾>/` |
 | `judge.py` | 由線模型成品算「有沒有跨過門檻」「2030 年市場」「人形回本試算」，並把數字填進導讀句子；結論不寫死，線模型重校後重跑即更新 |

@@ -11,7 +11,7 @@ asof: 2026-12-26
 ---
 
 ## 一句話定位
-信用評等雙寡占之一（另一家為 Moody's）兼 S&P 道瓊指數的擁有者，另有能源與商品資料（Energy）及金融資料終端（Market Intelligence，含 Capital IQ）；AI 方向「分歧」：專有資料可能是授權給模型商的護城河，也可能被通用代理繞過，最受威脅的是 Market Intelligence [本專案：software_ai/spgi/README.md 命題]。
+信用評等雙寡占之一（另一家為 Moody's）兼 S&P 道瓊指數的擁有者，另有能源與商品資料（Energy）及金融資料終端（Market Intelligence，含 Capital IQ）；AI 的爭點是專有資料可能是授權給模型商的護城河，也可能被通用代理繞過，最受威脅的是 Market Intelligence [本專案：software_ai/spgi/README.md 命題]。
 
 ## 公司在做什麼
 - Ratings（信用評等）：替企業與政府發行的債券評等，收入隨發債量變動 [本專案：software_ai/spgi/README.md 命題]。
@@ -36,8 +36,7 @@ FY2025 持續經營合併營收 13,589 百萬美元（2026-07-06 重編口徑，
 - 管理層稱 AI 產品對 MI 成長貢獻約 0.5 個百分點、MI ACV 成長約 6.5% [本專案：research_spgi.md 2，Interested-party]。
 
 ## 市場定位與產業位置
-- 本圖歸在垂直軟體與專業資訊次產業（VRT），重要性 1、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py SPGI 列，判斷]。
-- 個股模型在本圖（software_ai/spgi），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「垂直軟體與專業資訊（法律、醫療、金融、政府）」次產業 [本專案：產業地位資料]。
 - 本專案模型的承重結構假設：Ratings、Indices 的營收由發行量與資產規模驅動，不受通用代理替代 [本專案：README 決策紀錄 5，Assumed]；MI 與 Energy 則以替代率三情境建模 [本專案：README 結構]。
 - 市場仍按資料與基準業務的倍數定價：現價 P/S 約為 6 家同業中位的 1.04 倍，歷史相對倍數讀數 1.02 [本專案：20261224_SPGlobal個股模型_v0.2.xlsx Val!B72、In!E29，Derived；推論]。
 - 非控制權益：CME 持有 S&P DJI 27%（可贖回非控制權益 5,348 百萬美元）[本專案：research_spgi.md 1，Verified]。

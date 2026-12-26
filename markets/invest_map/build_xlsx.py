@@ -123,7 +123,8 @@ def text_vars(p, sh, x, eq, fac, refs):
     e = sorted(eq["share"].values())
     out = dict(refs)
     out.update(m_hbm=v["hbm"], m_lp=v["lpddr"], m_nand=v["nand"], mem_lo=x["mem_lo"], abf=p["abf_base"], abf_lo=p["abf_lo"], abf_hi=p["abf_hi"],
-               pcb=v["pcb"], pwliq=pwliq, eq_b=eq["usd"]["B"], eq_it=eq["it"], eq_sh=eq["share"]["B"], eq_lo=e[0], eq_hi=e[-1],
+               pcb=v["pcb"], pwliq=pwliq, eq_ai=eq["ai_usd"]["基準"], eq_it=eq["it"], eq_sh=eq["ai"]["基準"], eq_lo=eq["ai"]["低"], eq_hi=eq["ai"]["高"],
+               eq_all=eq["share"]["B"], eq_all_lo=e[0], eq_all_hi=e[-1], ant_q3x=refs["ant_q3"] * 10, oa_rrx=MX["OpenAI"]["pxq"]["rev_c3"]["value"] * 10,
                **{"f_" + k: fac[k] for k in ("dist", "ups", "cool", "gen", "pc")}, f_share=fac["pc"] / fac["tot"], f_it=fac["pc"] / v["it"],
                hbm_tie="與三星相近" if abs(d28) <= 0.03 else (f"仍領先三星 {d28:.0%}" if d28 > 0 else f"落後三星 {-d28:.0%}"))
     return out
@@ -153,6 +154,9 @@ def main():
     a = ap.parse_args()
     J = inputs_csv.load(a.inputs)
     PV = {k: d["值"] for k, d in J["參數"].items()}
+    for tk, d in J["地位"].items():      # 公司層級覆寫次產業（候選母體檔不動）
+        if "地圖次產業" in d:
+            SEG_OF[tk] = d["地圖次產業"]
     miss = sorted(set(COMPANY_META) ^ set(J["地位"]))
     if miss:
         raise SystemExit(f"公司清單與輸入表「地位」不一致：{miss}")
@@ -235,6 +239,9 @@ def main():
         put.r += 1
         return nonlocal_r
     put.r = r
+    TOK, TOK_SRC = PV["tok_ledger"], "參數 tok_ledger（待上游新版合併後改讀快照）"
+    if "L1_TokLedger_2026Q2" in TK["items"] and tkv("L1_TokLedger_2026Q2")[0] <= PV["tok_ledger_max"]:
+        TOK, TOK_SRC = tkv("L1_TokLedger_2026Q2")[0], "Tokenomics 快照 L1_TokLedger_2026Q2"
     v, cell = tkv("L1_RevGW_PQ_VR200")
     r_pq = put("VR200 每 GW 營收 P×Q：模型值（校準前；m＝2026 Q2、2026 牌價）", "VR200",
                (tkr("L1_RevGW_PQ_VR200", "低")[0], v, tkr("L1_RevGW_PQ_VR200", "高")[0]), "$B/GW/年",
@@ -273,10 +280,13 @@ def main():
     r_life = put("每 GW 年營收 ÷ 年持有成本：VR200 6 年壽命期平均", "VR200",
                  (None, f"=D{r_rev27}*D{r_l}/D{r_hold}", None), "倍",
                  "[Derived]", "＝2027 預估 × 壽命期價格係數 ÷ 持有成本（以 2027 為第一年，與頁首口徑一致；TK L1_RevGW_PQ_VR200_Life 同算法、起點為 2026 牌價）")
-    # 牌價口徑（上限）折算後的區間與比值；VR200 對 GB300 的產能倍數（回本是否成立的關鍵條件）
-    r_dis = put("VR200 每 GW 年營收：牌價口徑折算後", "VR200", ("=rev_disc_lo", None, "=rev_disc_hi"), "$B/GW/年",
-                "參數 rev_disc_lo／rev_disc_hi", "Assumed：牌價口徑只是上限，扣除折扣、免費用量與閒置後的區間")
-    put("折算後年營收 ÷ 年持有成本", "VR200", (f"=C{r_dis}/$D${r_hold}", None, f"=E{r_dis}/$D${r_hold}"), "倍", "[Derived]", "")
+    # 首年營收區間：同一個規格上限 r_pq，除以兩本 token 帳（OpenAI 模型 r_k＝上緣；Tokenomics＝下緣），再乘牌價係數
+    r_tok = put("規格推得的 token 量 ÷ 實收對應量：Tokenomics 帳", "VR200", (None, TOK, None), "倍", "L1_TokLedger_2026Q2", TOK_SRC)
+    r_rng = put("VR200 每 GW 年營收：2027 首年區間", "VR200", (f"=D{r_pq}/D{r_tok}*D{r_px}", None, f"=D{r_pq}/D{r_k}*D{r_px}"), "$B/GW/年",
+                "[Derived]", "＝規格上限 ÷ token 帳倍數 × 牌價係數；低＝Tokenomics 帳、高＝OpenAI 模型帳")
+    r_fy = put("首年營收 ÷ 年持有成本：區間", "VR200", (f"=C{r_rng}/$D${r_hold}", None, f"=E{r_rng}/$D${r_hold}"), "倍", "[Derived]", "")
+    put("壽命期平均營收 ÷ 年持有成本：區間", "VR200", (f"=C{r_fy}*$D${r_l}", None, f"=E{r_fy}*$D${r_l}"), "倍", "[Derived]", "＝首年倍數 × 壽命期價格係數（L1_LTotalDisc）")
+    # VR200 對 GB300 的產能倍數（回本是否成立的關鍵條件）
     put("VR200 ÷ GB300 每 GW 有效產能倍數", "VR200",
         (None, f"=D{r_cv}*D{r_dv}/({OX['cap_gb300']['value']}*{OX['derate_gb300']['value']})", None), "倍", "[Derived]",
         f"{OX['cap_gb300']['file']} {OX['cap_gb300']['cell']}、{OX['derate_gb300']['cell']}")
@@ -288,6 +298,7 @@ def main():
     wt.cell(rs, 5, "高端")
     put.r = rs + 1
     sens = []
+    sens.append(put("token 帳改用 Tokenomics", "敏感度", (f"=C{r_fy}", f"=D{r_ratio}", None), "倍", "L1_TokLedger_2026Q2", TOK_SRC))
     sens.append(put("牌價年變化率 g（−20%／−9%／+5%）", "敏感度", (f"=C{r_ratio}", f"=D{r_ratio}", f"=E{r_ratio}"), "倍", "[Derived]", "Tokenomics Cap_In!C226:E226"))
     lo_h = TK["items"]["IF_HoldEcon"]["values"]["VR200 NVL72"]["高成本"]
     hi_h = TK["items"]["IF_HoldEcon"]["values"]["VR200 NVL72"]["低成本"]
@@ -318,7 +329,7 @@ def main():
     wv = wb.create_sheet("價值鏈")
     hdr(wv, ["層級", "次產業", "卡片說明", "占 IT 比例（VR200）", "每 GW 金額（VR200，$B）", "占 IT 比例（GB300）", "每 GW 金額（GB300，$B）",
              "級距用比例", "不可替代性（1–3）", "分量分規則", "價值鏈分量分", "依據"], [14, 22, 40, 10, 12, 10, 12, 10, 12, 10, 12, 70])
-    GRADE = {**SH["VR200"], "電源與散熱": TV["pwliq"], "設備與材料": EQ["share"]["B"], "機房電力與冷卻": TV["f_it"]}
+    GRADE = {**SH["VR200"], "電源與散熱": TV["pwliq"], "設備與材料": EQ["ai"]["基準"], "機房電力與冷卻": TV["f_it"]}
     SEGROW = {}
     for i, (name, d) in enumerate(J["價值鏈"].items(), 2):
         SEGROW[name] = i
@@ -348,7 +359,9 @@ def main():
           ("mem_vc_lo", UP.grade(TV["mem_lo"]), "NAND 取低值時記憶體的價值鏈分量分"),
           ("abf_lo", PV["abf_lo"], "ABF 占 IT 低"), ("abf_base", PV["abf_base"], "基準"), ("abf_hi", PV["abf_hi"], "高"),
           ("pcb", TV["pcb"], "VR200 高速 PCB 占 IT"), ("pwliq", TV["pwliq"], "AI 電源＋液冷 ÷ AI IT 資本支出（2027）"),
-          ("eq_lo", TV["eq_lo"], "設備占比 三情境最低"), ("eq_base", TV["eq_sh"], "情境 B"), ("eq_hi", TV["eq_hi"], "三情境最高"),
+          ("eq_lo", TV["eq_lo"], "設備占比（直接服務 AI 的部分）AI 歸屬比例取低值"), ("eq_base", TV["eq_sh"], "同上 基準"), ("eq_hi", TV["eq_hi"], "同上 高值"),
+          ("eq_all", TV["eq_all"], "設備占比（先進邏輯、DRAM、先進封裝產線全部算入）情境 B"), ("eq_all_lo", TV["eq_all_lo"], "同上 三情境最低"), ("eq_all_hi", TV["eq_all_hi"], "同上 三情境最高"),
+          ("tok_src", TOK_SRC, "Tokenomics token 帳的來源（快照或參數）"), ("oa_gw_rev", OX["rev"]["value"] / OX["gw"][1]["value"], "OpenAI 2026 Q2 每上線 GW 年化實收（US$B）"),
           ("fac_share", TV["f_share"], "機房電力與冷卻占廠房"), ("gb_mult", OX["cap_gb300"]["value"] * OX["derate_gb300"]["value"] / OX["cap_fleet"]["value"], "GB300 每 GW 有效產能 ÷ OpenAI 機隊平均"),
           ("fleet_ratio", OX["ratio_fleet"]["value"], f'OpenAI 機隊口徑：每 GW 年營收 ÷ 年持有成本（{OX["ratio_fleet"]["cell"]}）'),
           ("fleet_hold", OX["hold_fleet"]["value"], f'OpenAI 機隊每 GW 年持有成本（US$B；{OX["hold_fleet"]["cell"]}）'),
@@ -373,7 +386,7 @@ def main():
         BASIS[tk] = UP.render(d["地位依據"], TV)
         for j, v in ((1, tk), (2, COMPANY_META[tk][0]), (3, f"=價值鏈!A{segrow}"), (4, SEG_OF[tk]), (5, d["公司重要性（1–3）"]), (6, d["市場位置（1–4）"]),
                      (7, d["子市場"]), (8, BASIS[tk]), (9, d["標記"]), (10, d["來源"]), (11, d["檢查日期"]),
-                     (12, f"=價值鏈!I{segrow}"), (13, f"=價值鏈!K{segrow}"),
+                     (12, f"=價值鏈!I{segrow}"), (13, d.get("價值鏈分量例外", f"=價值鏈!K{segrow}")),
                      (14, f"=(CHOOSE(L{i},s_irr1,s_irr2,s_irr3)+CHOOSE(E{i},s_irr1,s_irr2,s_irr3))/2"),
                      (15, f"=CHOOSE(F{i},s_pos1,s_pos2,s_pos3,s_pos4)"), (16, f"=w_irr*N{i}+w_pos*O{i}+w_vc*M{i}"),
                      (17, f"=RANK(P{i},$P$2:$P${n + 1},0)")):
@@ -556,7 +569,8 @@ def main():
             we.cell(i, 43, f'=IF(AN{i}>0,AM{i}/AN{i},"")')
             we.cell(i, 44, f'=IF(OR(AND(AO{i}>leg_t,AP{i}>leg_t),AND(AO{i}<-leg_t,AP{i}<-leg_t)),"同向",'
                            f'IF(OR(AND(AO{i}>leg_t,AP{i}<-leg_t),AND(AO{i}<-leg_t,AP{i}>leg_t)),"方向相反",'
-                           f'IF(AND(ABS(AO{i})<=leg_t,ABS(AP{i})<=leg_t),"同向（皆近現價）",IF(ABS(AO{i})>leg_t,"只靠 DCF","只靠同業"))))')
+                           f'IF(AND(ABS(AO{i})<=leg_t,ABS(AP{i})<=leg_t),"同向（皆近現價）",IF(S{i}="中立",IF(ABS(AO{i})>leg_t,"現金流折現"&IF(AO{i}>0,"偏多","偏空")&"、同業近現價","同業"&IF(AP{i}>0,"偏多","偏空")&"、現金流折現近現價"),'
+                           f'IF(ABS(AO{i})>leg_t,"只靠現金流折現","只靠同業")))))')
             u_ = f"((AL{i}+AN{i})/2/N{i}-1)"
             we.cell(i, 45, "=" + REC.format(i=i).replace(f"Q{i}", u_))
             we.cell(i, 46, f"=MIN(ABS(Q{i}-0.5),ABS(Q{i}-0.25),ABS(Q{i}+0.25),ABS(Q{i}+0.5))")
@@ -604,7 +618,7 @@ def main():
         for row in csv.DictReader(f):
             tk = row["代號"]
             status = "有模型" if tk in COMPANY_META else row["本專案狀態"]
-            vals = [row["次產業"], row["次產業內優先序"], row["公司"], tk, row["掛牌"], row["在 AI 供應鏈的角色"],
+            vals = [SEG_OF.get(tk, row["次產業"]), row["次產業內優先序"], row["公司"], tk, row["掛牌"], row["在 AI 供應鏈的角色"],
                     row["供應鏈重要性（1 高–3 低）"], BASIS.get(tk, row["市場地位"]), J["地位"][tk]["標記"] if tk in BASIS else row["標記"], status]
             for j, v in enumerate(vals, 1):
                 wm.cell(r, j, v)

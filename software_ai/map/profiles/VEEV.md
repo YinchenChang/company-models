@@ -11,7 +11,7 @@ asof: 2026-12-26
 ---
 
 ## 一句話定位
-生技醫藥產業的垂直雲：商業端（CRM、資料雲等，按業務代表等使用者席位計價）與研發與品質端（臨床、安全、品質、法規文件 Vault），靠訂閱費賺錢；AI 方向「分歧」：AI 代理可加價，但若藥廠以 AI 減少業務代表，按席位計價的基礎會縮小 [本專案：software_ai/veeva/README.md 命題；data/research_veeva.md (1)]。
+生技醫藥產業的垂直雲：商業端（CRM、資料雲等，按業務代表等使用者席位計價）與研發與品質端（臨床、安全、品質、法規文件 Vault），靠訂閱費賺錢；AI 的影響兩面都有：AI 代理可加價，但若藥廠以 AI 減少業務代表，按席位計價的基礎會縮小 [本專案：software_ai/veeva/README.md 命題；data/research_veeva.md (1)]。
 
 ## 公司在做什麼
 - 商業解決方案：藥廠業務代表用的 CRM（客戶關係管理軟體）、資料雲、Crossix、PromoMats 等，按使用者席位計價 [本專案：research_veeva.md (1)(4)，Verified]。
@@ -35,8 +35,7 @@ FY2026 營收 3,195.3 百萬美元 [本專案：research_veeva.md (3)，Verified
 - 無債務，現金與短期投資 7,727 百萬美元（2026-10-31）[本專案：research_veeva.md (6)，Verified]。
 
 ## 市場定位與產業位置
-- 本圖歸在垂直軟體與專業資訊次產業（VRT），重要性 1、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py VEEV 列，判斷]。
-- 個股模型在本圖（software_ai/veeva），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「垂直軟體與專業資訊（法律、醫療、金融、政府）」次產業 [本專案：產業地位資料]。
 - 客戶 1,552 家（商業 767、研發與品質 1,196，2026-01-31）；前 10 大客戶占總營收 28%，無單一客戶逾 10% [本專案：research_veeva.md (4)，Verified]。
 - 前 20 大藥廠的 CRM 決定已全部完成，14 家承諾 Vault CRM，逾 200 家上線 [本專案：research_veeva.md (4)，Interested-party]。
 - 現價日 P/S 為同業中位的 2.71 倍，高於近 20 季相對值的最高 2.63 [本專案：20261224_Veeva個股模型_v0.2.xlsx In!E59、E76，Derived]。

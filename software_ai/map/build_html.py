@@ -23,6 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SW = os.path.join(ROOT, "software_ai")
 sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))   # 公司檔案解析程式沿用 AI 算力地圖的 profiles_md.py（唯讀引用，不複製）
 from profiles_md import load_all  # noqa: E402
+sys.path.insert(0, HERE)
+import direction  # noqa: E402  AI 方向標籤的判定規則
 BUILT = "2026-12-26"          # 頁首日期集中在此維護
 VERSION = "v0.2.4"
 
@@ -51,6 +53,8 @@ BUY, SELL = 0.25, -0.25          # 有方向的門檻，同 RATING_BANDS
 EDGES = [(0.50, "強力買進", "買進"), (0.25, "買進", "中立"), (-0.25, "中立", "放空"), (-0.50, "放空", "強力放空")]
 EXTRA_ARCH = {"HCM": "S", "WFL": "S", "PRD": "S", "BPO": "L"}      # 計價方式相同、但單位經濟沒有單獨試算營收池的次產業
 SAME_CO = {"0700-ADS": "0700-GAM"}                                # 同一家公司、模型掛在本圖另一列
+TIER3 = {"S1": "平台層", "S2": "應用層", "S3": "應用層", "S4": "平台層", "S5": "應用層"}      # 本圖五層 ↔ 頁首的三層；模型層不在本圖
+SEAT_SUBS = ["DEV", "CRM", "ERP", "HCM", "WFL", "PRD"]             # 按席位（或員工、模組）收訂閱費的應用軟體
 OTHER_MAPS = [("算力", "../", "AI 算力地圖"), ("實體 AI", "../physical_ai/", "實體 AI 地圖")]
 
 
@@ -89,8 +93,11 @@ def confidence(m, row):
     if row is None:
         return {"level": "未做此檢查", "why": None, "date": None, "near": near}
     lv, why = row["把握程度"], row["翻轉點或原因"]
-    if row["檢查時評等"] != m["tier"]:        # 換價或改版後評等變了，原檢查結論不能沿用
-        lv, why = "還不能判斷", f"檢查時是{row['檢查時評等']}，現在是{m['tier']}；{why}"
+    old = row["檢查時評等"]
+    if old != m["tier"]:                       # 換價或改版後評等變了，原檢查結論不能沿用
+        g = min((abs(m["upside"]["value"] - e) for e, a, b in EDGES if {a, b} == {old, m["tier"]}), default=None)
+        lv, near = "還不能判斷", None
+        why = f"檢查時是{old}，換價後變成{m['tier']}" + (f"，離{old}只差 {g * 100:.1f} 個百分點" if g is not None and g < 0.03 else "") + "；檢查結論要重做"
     return {"level": lv, "why": why, "date": row["檢查日期"], "near": near}
 
 
@@ -120,6 +127,33 @@ def short(name):
     return re.split(r"[（(]", name)[0].strip()
 
 
+def pretty(path):
+    """活頁簿檔名 → 頁面顯示的名稱（去掉日期、路徑與副檔名）。"""
+    b = re.sub(r"\.(xlsx|json)$", "", os.path.basename(path))
+    return re.sub(r"_v([\d.]+)$", r" v\1", re.sub(r"^\d{8}_", "", b))
+
+
+def public(o):
+    """頁面資料不帶 repo 路徑與內部工作用語：file 欄只留活頁簿名稱，文字欄去掉工作單與規則編號。"""
+    if isinstance(o, dict):
+        return {k: pretty(v) if k == "file" and isinstance(v, str) else public(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [public(v) for v in o]
+    if isinstance(o, str):
+        o = re.sub(r"[（(]工作單[^（）()]*([）)]|$)", "", o)
+        return re.sub(r"G\d+ (?=口徑)", "", o)
+    return o
+
+
+def adopt_scope(ad):
+    """中位數排除了哪一家：逐家拿掉後中位數相符者。"""
+    import statistics
+    sh, med = ad["share"], ad["median"]["value"]
+    out = next((k for k in sh if abs(statistics.median([v["value"] for q, v in sh.items() if q != k]) - med) < 1e-9), None) if len(sh) == ad["n"] + 1 else None
+    per = sorted(v["period"] for k, v in sh.items() if k != out)
+    return {"excluded": out, "excluded_value": sh[out]["value"] if out else None, "period": [per[0], per[-1]]}
+
+
 def ue_extra(ue, out, subs, ad):
     """錢流向哪裡的三年合計、席位原型的轉正條件、營收池口徑對照、省工時對照。"""
     tot = {k: {y: sum(s[k][y]["value"] for s in out["subs"]) for y in out["years"]} for k in ("incr", "eros", "inf", "net")}
@@ -141,38 +175,54 @@ def ue_extra(ue, out, subs, ad):
                       "ue": k["value"], "ue_cell": k["cell"], "ue_scope": re.search(r"口徑：(.*)）$", s["label"]).group(1)})
     return {"totals": tot, "seat": {"need": need, "share": share, "ad32": I["S_ad32"], "cap": I["S_cap"]}, "pools": pools,
             "auto": {"assume": I["L_a26"], "all": ad["hours_saved"]["all"], "cm": ad["hours_saved"]["cm"]},
-            "adopt": {"median": ad["median"]["value"], "n": ad["n"], "file": os.path.basename(ad["file"]), "hubs_risk": ad["subst_risk"].get("HUBS")}}
+            "adopt": {"median": ad["median"]["value"], "n": ad["n"], "hubs_risk": ad["subst_risk"].get("HUBS"), **adopt_scope(ad)}}
 
 
-def make_lead(subs, models, ue, ad):
-    """導讀三點：家數、名單與比例全部由資料算出。"""
+def make_lead(subs, models, ue):
+    """導讀三點：家數、名單與比例全部由資料算出；條件改變時句子跟著變。每點（標題＋內文）不超過 130 字，check_map.py 會擋。"""
     by = {s["code"]: s for s in subs}
-    cnt = lambda codes: (sum(by[c]["b_pos"] for c in codes), sum(by[c]["b_pos"] + by[c]["b_neg"] for c in codes))
-    gp, gn = cnt(["DATA", "SEC"])
-    lp, ln = cnt(["ITS", "BPO", "AGY"])
+    SHORT = {"DATA": "資料平台", "SEC": "資安"}
+    facts = {r["名稱"]: r for r in read_csv("lead_facts.csv")}
+
+    def cnt(codes, k):                     # 情境 k（0 順利、1 基準、2 不如預期）為正的家數、總家數
+        v = [models[c["tk"]]["ai_pct"][k] for x in codes for c in by[x]["companies"] if models.get(c["tk"], {}).get("ai_pct")]
+        return sum(1 for x in v if x > 0), len(v)
+    win = [c for c in by if by[c]["ai"] == "受益"]
+    lose = [c for c in by if by[c]["ai"] == "侵蝕"]
+    nm = lambda cs: "與".join(SHORT.get(c, re.split("[：、（]", by[c]["name"])[0]) for c in cs)
+    if win:
+        tiers = sorted({TIER3[by[c]["layer"].split()[0]] for c in win})
+        h1 = f"目前最像留住錢的是{'、'.join(tiers)}的{nm(win)}；模型層拿走多少，這張圖算不出來。"
+        (gp, gn), (cp, _) = cnt(win, 1), cnt(win, 2)
+        t1 = "、".join(f"{facts[k]['公司']} {facts[k]['說明']} {facts[k]['數值']}%" for k, c in (("snow_product_growth", "DATA"), ("crwd_nnarr_growth", "SEC")) if c in win) + \
+             f"。模型基準 {gn} 家有 {gp} 家淨效果為正，情境轉差只剩 {cp} 家。"
+    else:
+        h1, t1 = "還沒有一個次產業證明留得住錢；模型層拿走多少，這張圖算不出來。", "個股模型與實績指向同一邊的公司，還沒有在任何次產業過半。"
+    (sp, sn), (lp, ln) = cnt(SEAT_SUBS, 1), cnt(["ITS", "BPO", "AGY"], 1)
     sh = [v["value"] for v in ue["seat"]["share"].values()]
-    k, low = min(ad["nrr"].items(), key=lambda x: x[1]["value"])
-    nrr = (f"查得到老客戶淨留存率的 {len(ad['nrr'])} 家都還在 100% 以上（最低是 {k} 的 {low['value']:.0f}%）。" if low["value"] >= 100
-           else f"但老客戶淨留存率已有公司跌破 100%：{k} 是 {low['value']:.0f}%。")
+    h2 = "席位軟體和人力服務，" + ("模型偏向流失，實績還沒看到 AI 造成的明顯流失。" if not lose and (sn - sp) * 2 > sn and (ln - lp) * 2 > ln
+                          else f"{nm(lose)}的流失已見於實績。" if lose else "模型還分不出是賺是賠。")
+    t2 = (f"模型為負的：席位軟體 {sn} 家有 {sn - sp} 家、人力服務 {ln} 家有 {ln - lp} 家。席位軟體 AI 營收到 2032 年要達原營收 {ue['seat']['need']['2032'] * 100:.0f}% 才補得回（假設），"
+          f"目前 {len(sh)} 家只有 {min(sh):.1f}%～{max(sh):.1f}%。")
+    c = call_stats(models)
+    h3 = "買進與放空目前都還不能單獨依據。" if not c["dir_good"] else f"買進與放空裡，只有 {c['dir_good']} 家可以依據。"
+    t3 = f"{c['n']} 家裡買進以上 {c['buy']} 家、放空以下 {c['sell']} 家。{c['text']}可以依據的 {c['good']} 家" + ("全部是中立。" if c["good_all_neutral"] else "見可投資性頁。")
+    return [{"h": h1, "t": t1}, {"h": h2, "t": t2}, {"h": h3, "t": t3}]
+
+
+def call_stats(models):
+    """有方向的評等（買進以上、放空以下）查過幾家、可以依據幾家。"""
     ok = [m for m in models.values() if m["status"] == "ok"]
-    n = lambda *t: sum(1 for m in ok if m["tier"] in t)
+    n = lambda *t: [m for m in ok if m["tier"] in t]
     buy, sell = n("強力買進", "買進"), n("放空", "強力放空")
-    dirn = [m for m in ok if m["tier"] in ("強力買進", "買進", "放空", "強力放空")]
-    both = sum(1 for m in dirn if m["methods"] and m["methods"]["kind"] == "方向相同")
-    clash = [m["name"] for m in dirn if m["methods"] and m["methods"]["kind"] == "一買一空"]
-    chk = [m for m in ok if m["conf"]["level"] != "未做此檢查"]
-    good = [m for m in chk if m["conf"]["level"] == "可以依據"]
-    gt = sorted({m["tier"] for m in good})
-    t3 = "買進與放空目前都還不能單獨依據。" if not any(t != "中立" for t in gt) else "多數評等的把握還不高。"
-    return [
-        {"h": "AI 的好處先落在資料平台與資安，中間的應用軟體還沒證明留得住。",
-         "t": f"用個股模型的基準情境看，資料平台與資安 {gn} 家有 {gp} 家是正的；IT 服務、外包與廣告代理 {ln} 家有 {ln - lp} 家是負的。軟體與服務業的 AI 收入也還小：有揭露的 {ad['n']} 家公司，AI 營收占比的中位數只有 {ad['median']['value']:.1f}%。"},
-        {"h": "按席位收費的軟體、數位廣告和遊戲，還分不出是賺是賠。",
-         "t": f"席位軟體的 AI 營收大約要達到原席位營收的 {ue['seat']['need']['2032'] * 100:.0f}%（2032 年），才補得回流失；有資料的 {len(sh)} 家現在約 {min(sh):.1f}%～{max(sh):.1f}%。廣告是大型平台受益、單一國家的搜尋入口承壓。未來的流失多半是假設推算的；{nrr}"},
-        {"h": t3,
-         "t": f"{len(ok)} 家裡買進以上 {buy} 家、放空以下 {sell} 家，只有 {both} 家是兩種估值方法都指向同一邊" + (f"；{'、'.join(clash)}更是一種方法喊買、一種喊賣" if clash else "") +
-              f"。做過檢查的 {len(chk)} 家中，可以依據的有 {len(good)} 家" + (f"，全部是{gt[0]}" if len(gt) == 1 else "") + "。"},
-    ]
+    d = buy + sell
+    chk = [m for m in d if m["conf"]["level"] != "未做此檢查"]
+    dg = [m for m in chk if m["conf"]["level"] == "可以依據"]
+    good = [m for m in ok if m["conf"]["level"] == "可以依據"]
+    un = len(d) - len(chk)
+    text = f"這 {len(d)} 家查過 {len(chk)} 家，" + ("都還不能依據" if not dg else f"{len(dg)} 家可以依據") + (f"；另外 {un} 家還沒查。" if un else "。")
+    return {"n": len(ok), "buy": len(buy), "sell": len(sell), "dir": len(d), "dir_checked": len(chk), "dir_good": len(dg), "dir_unchecked": un,
+            "good": len(good), "good_all_neutral": bool(good) and all(m["tier"] == "中立" for m in good), "text": text}
 
 
 def main():
@@ -201,13 +251,13 @@ def main():
     for d in pos_rows:
         position.append({"tk": str(d["代號"]), "name": d["公司"], "short": short(d["公司"]), "market": d["市場"], "apac": d["亞太掛牌"],
                          "layer": d["層級"], "sub": d["次產業代碼"], "sub_name": d["次產業"], "imp": d["公司重要性（1–3）"],
-                         "posn": d["市場位置（1–4）"], "basis": d["地位依據"], "tag": d["標記"], "ai": d["AI 方向（公司，判斷，不進分數）"],
+                         "posn": d["市場位置（1–4）"], "basis": d["地位依據"], "tag": d["標記"],
                          "score": num(d["地位分數"]), "rank_all": num(d["全表排名"]), "rank_sub": num(d["次產業內排名"]),
-                         "map_owner": d["地圖歸屬"]})
+                         "map_owner": d["地圖歸屬"]})      # map_owner 只供下面判斷模型位置，不進頁面資料
     position.sort(key=lambda p: (p["rank_all"] if p["rank_all"] is not None else 9999, p["name"]))
 
     for p in position:                                   # 模型在哪裡：本圖／同公司另一列／其他地圖／沒有
-        own = p["map_owner"] or ""
+        own = p.pop("map_owner") or ""
         if p["tk"] in ext["models"]:
             p["model_at"] = {"k": "own"}
         elif p["tk"] in SAME_CO:
@@ -236,18 +286,18 @@ def main():
         code = r["代碼"]
         comps = sorted((p for p in position if p["sub"] == code), key=lambda p: (p["rank_sub"] if p["rank_sub"] is not None else 99, p["name"]))
         subs.append({"code": code, "layer": r["層級"], "name": r["次產業"], "question": r["關鍵問題"], "pooltext": r["營收池（文字）"],
-                     "pool": num(r["營收池中值（十億美元）"]), "irr": r["不可替代性（1–3）"], "vc": r["價值鏈分量分"], "ai": r["AI 方向（判斷，不進分數）"],
+                     "pool": num(r["營收池中值（十億美元）"]), "irr": r["不可替代性（1–3）"], "vc": r["價值鏈分量分"],
                      "pricing": r["主要定價模式"], "basis": r["依據與標記"], "n": len(comps), "n_apac": sum(1 for p in comps if str(p["apac"]).startswith("是")),
                      "n_sheet": num(r["覆蓋公司數"]), "n_apac_sheet": num(r["亞太標的數（是）"]),
                      "archetype": arch_name.get(ue_map[code]["archetype"]) if code in ue_map else arch_name.get(EXTRA_ARCH.get(code)),
                      "arch_only": code not in ue_map and code in EXTRA_ARCH,
                      "answer": answers[code]["目前答案"], "evidence": answers[code]["依據"], "answer_date": answers[code]["檢查日期"], "pool_scope": answers[code]["營收池口徑"],
-                     "companies": [{"tk": p["tk"], "name": p["name"], "short": p["short"], "map_owner": p["map_owner"], "model_at": p["model_at"], "score": p["score"]} for p in comps]})
+                     "companies": [{"tk": p["tk"], "name": p["name"], "short": p["short"], "model_at": p["model_at"], "score": p["score"]} for p in comps]})
     layers = []
     for s in subs:
         code = s["layer"].split()[0]
         if not layers or layers[-1]["code"] != code:
-            layers.append({"code": code, "title": s["layer"][len(code):].strip(), "subs": []})
+            layers.append({"code": code, "title": s["layer"][len(code):].strip(), "tier3": TIER3[code], "subs": []})
         layers[-1]["subs"].append(s["code"])
 
     # ---- 個股模型 ----
@@ -276,7 +326,9 @@ def main():
         if m["status"] == "ok":
             for k in ("price", "dcf", "comp", "tp", "upside", "rating", "rec", "scen", "sbc_dcf", "sbc_abc", "ai_net", "sbc_status"):   # sbc_status：外部稽核優化 W3-8(d)（2026-11-23）
                 rec[k] = m.get(k)
-            rec.update({"version": m["version"], "date": m["date"], "xlsx": os.path.basename(m["xlsx"]), "sbc_note": m.get("sbc_note"), "missing": m.get("missing", [])})
+            rec.update({"version": m["version"], "date": m["date"], "sbc_note": m.get("sbc_note"), "missing": m.get("missing", [])})
+            rec["model_name"] = pretty(m["xlsx"])
+            rec["rel_used"] = m["rel_used"]
             g = dict(m["gate"])
             v = (g.get("verdict") or {}).get("value")
             b = (g.get("basis") or {}).get("value")
@@ -302,7 +354,7 @@ def main():
             rec["read"] = dict(RP[m["folder"]], url="../" + RP[m["folder"]]["page"])
         if m["status"] == "ok":
             rec["tier"] = (rec.get("rec") or {}).get("value") or "未估值"      # 分級＝模型的投資建議（已含收支關卡）
-        rec["relmult"] = ({k: rm[k] for k in ("file", "generated", "ps_reading", "psg_reading", "geo_base", "divergence", "divergence_gt_30pct", "valid_points", "gaps", "peers")} if rm else None)
+        rec["relmult"] = ({k: rm[k] for k in ("generated", "ps_reading", "psg_reading", "geo_base", "divergence", "divergence_gt_30pct", "valid_points", "gaps", "peers")} if rm else None)
         if m["status"] == "ok":
             rec["methods"] = two_methods(rec)
             rec["conf"] = confidence(rec, conf_rows.get(tk))
@@ -314,19 +366,36 @@ def main():
         v = [(models[c["tk"]]["name"], models[c["tk"]]["ai_pct"][1]) for c in s["companies"] if models.get(c["tk"], {}).get("ai_pct")]
         s["b_pos"], s["b_neg"] = sum(1 for _, x in v if x > 0), sum(1 for _, x in v if x <= 0)
 
+    # ---- AI 方向：模型基準情境 × 實績（direction.py） ----
+    EV = direction.evidence()
+    miss = sorted(set(models) - set(EV))
+    if miss:
+        raise SystemExit(f"data/ai_direction.csv 缺 {miss}")
+    for p in position:
+        m = models.get(p["tk"] if p["tk"] in models else SAME_CO.get(p["tk"]))
+        base = m["ai_pct"][1] if m and m.get("ai_pct") else None
+        r = direction.company(base, EV.get(p["tk"]))
+        ev = EV.get(p["tk"]) if base is not None else None
+        p.update({"ai": r["label"], "ai_lean": r["lean"], "ai_base": base, "ai_ev": ev["實績"] if ev else None, "ai_ev_dir": ev["實績方向"] if ev else None, "ai_date": ev["檢查日期"] if ev else None})
+    for s in subs:
+        own = [(p["ai"], p["ai_base"]) for p in position if p["sub"] == s["code"] and p["tk"] in models]
+        r = direction.subsector(own)
+        s.update({"ai": r["label"], "ai_lean": r["lean"]})
+
     # ---- 單位經濟 ----
     years = ["2026", "2030", "2032"]
     ue_out = None
     if ue:
         tk_src = json.load(open(os.path.join(SW, "unit_economics", "data", "tk_snapshot.json"), encoding="utf-8"))["source"]
         ue_out = {"file_name": os.path.basename(ue["file"]), "version": ue["version"], "date": ue["date"], "years": years,
-                  "tokenomics": f'{tk_src["file"]}（{tk_src["version"]}）', "recalc_errors": ue["recalc_errors"],
+                  "tokenomics": pretty(tk_src["file"]), "recalc_errors": ue["recalc_errors"],
                   "archetypes": [{"code": a["code"], "name": a["name"], "scope": a["scope"], "title": a["title"],
                                   **{k: a[k] for k in ("netr", "gm", "incrr", "erosr", "infr", "sens2030") if k in a}} for a in ue["archetypes"]],
                   "subs": [{"code": s["code"], "name": next((x["name"] for x in subs if x["code"] == s["code"]), s["label"]),
                             "archetype": arch_name.get(s["archetype"]), "label": s["label"],
                             **{k: s[k] for k in ("base", "pen", "incr", "eros", "inf", "net", "netsh") if k in s}} for s in ue["subs"]]}
         ue_out.update(ue_extra(ue, ue_out, subs, ext["adoptonomics"]))
+        ue_out["it_total2030"] = ue["it_total2030"]
     rel0 = next((m["relmult"] for m in ext["models"].values() if m.get("relmult")), None)
     vp = (rel0 or {}).get("valid_points") or {}
 
@@ -337,7 +406,7 @@ def main():
         "單位經濟的參數多數是假設，區間很寬；基礎成長率取自外部預測，其中 IT 服務、CRM、廣告的預測本身可能已含 AI，所以加上 AI 增量後的金額可能重複計算。淨效果占營收池的比率是同年相除，受影響較小。",
         "代理採用率、取價率是假設，沒有對應的外部實證；席位原型的方向因此標為「正負未定」。",
         "推論成本使用 Tokenomics v22.0 的價格。2026-12-26 與 v22.6 逐項比對，變動只在最高階模型的價格，五個原型的基準都沒有用到，所以不影響本頁的基準數字。",
-        "公司名單、重要性、市場位置與 AI 方向是判斷；市場份額沒有逐家查證。",
+        "公司名單、重要性、市場位置，以及 AI 方向用的實績正負，都是判斷；市場份額沒有逐家查證。",
         "各家「AI 淨效果」的口徑不同（營收、毛利、營業利益等），可以看正負與大概的份量，不適合跨公司排名。",
     ]
     gaps = []
@@ -364,10 +433,10 @@ def main():
     pdates = sorted({m["price"]["date"] for m in ok if m.get("price") and m["price"].get("date")})
     mdates = sorted({m["date"] for m in ok})
     sources = [
-        {"k": "地位活頁簿", "v": os.path.basename(src) + "（重算後讀值）"},
-        {"k": "單位經濟", "v": f'{os.path.basename(ue["file"])}（重算後讀值）' if ue else "未找到"},
+        {"k": "地位活頁簿", "v": pretty(src) + "（重算後讀值）"},
+        {"k": "單位經濟", "v": f'{pretty(ue["file"])}（重算後讀值）' if ue else "未找到"},
         {"k": "推論成本", "v": "只讀 Tokenomics 快照，不自行估價：" + (ue_out["tokenomics"] if ue_out else "—")},
-        {"k": "AI 營收占比、省工時、淨留存率", "v": os.path.basename(ext["adoptonomics"]["file"]) + " 與其資料檔"},
+        {"k": "AI 營收占比、省工時、淨留存率", "v": pretty(ext["adoptonomics"]["file"]) + " 與其資料檔"},
         {"k": "個股模型", "v": f"{len(ok)} 家，各家最新版；版本與日期見可投資性表，游標停在數字上可看來源儲存格"},
         {"k": "把握程度", "v": f"{len(conf_rows)} 家的目標價檢查結論（{'、'.join(sorted({r['檢查日期'] for r in conf_rows.values()}))}）；兩種方法的方向每次換價後重算"},
         {"k": "相對倍數", "v": "歷史相對倍數（" + (rel0["generated"] if rel0 else "—") + " 產生）"},
@@ -384,9 +453,11 @@ def main():
     sources.append({"k": "公司檔案", "v": f"{len(profiles)} 家，出處列在各檔案的「來源」分頁"})
     at = {k: sum(1 for p in position if p["model_at"]["k"] == k) for k in ("own", "same", "other", "none")}
     lv = {k: sum(1 for m in ok if m["conf"]["level"] == k) for k in ("可以依據", "還不能判斷", "未做此檢查")}
-    good_t = sorted({m["tier"] for m in ok if m["conf"]["level"] == "可以依據"})
-    conf_note = (f"{len(ok)} 家裡，檢查後可以依據的只有 {lv['可以依據']} 家" + ("，全部是中立；買進與放空目前沒有一家可以單獨依據" if good_t == ["中立"] else "") +
-                 f"。檢查日 {'、'.join(sorted({r['檢查日期'] for r in conf_rows.values()}))}，做了 {len(ok) - lv['未做此檢查']} 家，另 {lv['未做此檢查']} 家還沒做。")
+    cs = call_stats(models)
+    conf_note = (f"{len(ok)} 家裡，檢查後可以依據的只有 {cs['good']} 家" + ("，全部是中立" if cs["good_all_neutral"] else "") +
+                 f"。買進與放空共 {cs['dir']} 家：{cs['dir_checked']} 家查過" + ("、都還不能依據" if not cs["dir_good"] else f"、{cs['dir_good']} 家可以依據") +
+                 (f"；{cs['dir_unchecked']} 家還沒查" if cs["dir_unchecked"] else "") + f"。檢查日 {'、'.join(sorted({r['檢查日期'] for r in conf_rows.values()}))}。")
+    ld = lambda c: [x for k in c for x in next(s for s in subs if s["code"] == k)["companies"] if models.get(x["tk"], {}).get("ai_pct")]
     data = {
         "meta": {"version": VERSION, "built": BUILT, "position_book": os.path.basename(src),
                  "ue_file": os.path.basename(ue["file"]) if ue else "—", "ue_version": ue["version"] if ue else "—", "ue_date": ue["date"] if ue else "—",
@@ -396,15 +467,17 @@ def main():
                  {"k": "有模型", "v": f"{len(position) - at['none']}／{len(position)} 列", "s": f"本圖 {at['own']}、其他地圖 {at['other']}、同公司 {at['same']}；其餘 {at['none']} 家未上市"},
                  {"k": "檢查後可以依據", "v": f"{lv['可以依據']} 家", "s": f"還不能判斷 {lv['還不能判斷']} 家、未做此檢查 {lv['未做此檢查']} 家"},
                  {"k": "現價日", "v": (pdates[0] if pdates[0] == pdates[-1] else f"{pdates[0][5:]} ～ {pdates[-1][5:]}") if pdates else "—", "s": (pdates[0][:4] + " 年；各公司日期不同，逐家見表") if pdates and pdates[0] != pdates[-1] else "各模型股價基準日"}],
-        "lead": make_lead(subs, models, ue_out, ext["adoptonomics"]),
+        "lead": make_lead(subs, models, ue_out),
         "conf_note": conf_note, "conf_levels": lv,
         "layers": [dict(l, n_cov=sum(next(s for s in subs if s["code"] == c)["n"] for c in l["subs"]),
-                        n_model=sum(1 for c in l["subs"] for x in next(s for s in subs if s["code"] == c)["companies"] if x["tk"] in models))
+                        n_model=sum(1 for c in l["subs"] for x in next(s for s in subs if s["code"] == c)["companies"] if x["tk"] in models),
+                        b_pos=sum(1 for x in ld(l["subs"]) if models[x["tk"]]["ai_pct"][1] > 0), b_neg=sum(1 for x in ld(l["subs"]) if models[x["tk"]]["ai_pct"][1] <= 0))
                    for l in layers],
         "subs": subs, "position": position, "models": models, "profiles": profiles, "model_order": order, "ue": ue_out, "params": params,
         "rating_bands": RATING_BANDS, "dcf_notes": DCF_NOTES, "dcf_spec": DCF_SPEC, "limits": limits, "sources": sources,
         "relmult_window": vp.get("window_quarters"), "relmult_min": vp.get("min_required"),
     }
+    data = {k: v if k == "profiles" else public(v) for k, v in data.items()}
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     html = tpl.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False))
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)

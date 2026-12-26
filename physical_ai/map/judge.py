@@ -2,6 +2,8 @@
 build_xlsx.py 呼叫 compute()（結果寫進資料活頁簿「門檻」「市場2030」「人形試算」頁）；build_html.py 呼叫 texts()（只讀活頁簿的值組句）。
 線模型重校後只要重跑兩支建置程式，跨過／未跨過、年份與句子都會跟著變；本檔不寫死任何結論。
 """
+import re
+
 YEARS = range(2026, 2033)
 
 
@@ -87,6 +89,36 @@ def hum_cases(H, W):
     return out, I["thr"], prod
 
 
+def ir_payback(IR):
+    """中國工廠回本期試算：照線模型公式重算，只改「每班省的人數」或「班次」一項；先驗證基準與線模型相同。"""
+    ws = IR.wb["輸入"]
+    I = {str(ws.cell(r, 1).value).strip(): [ws.cell(r, c).value for c in (4, 5, 6)] for r in range(1, ws.max_row + 1)
+         if ws.cell(r, 1).value and isinstance(ws.cell(r, 5).value, (int, float))}
+    b = lambda k: I[k][1]
+    out = {}
+    for key, body, integ, fte, kw in (("cn6ax", "BODY_6AX", "INTEG", "FTE", "KW"), ("cncobot", "BODY_COBOT", "INTEG_C", "FTE_C", "KW_C"), ("for6ax", "BODY_6AX_F", "INTEG", "FTE", "KW")):
+        def pay(f, sh):
+            inv = b(body) * (1 + b(integ))
+            net = b("WAGE") * b("LOAD") * f * sh - b(kw) * b("HRS") * sh * b("ELEC") - inv * b("MAINT")
+            return inv / net if net > 0 else 99
+        base = IR.ds[f"E{IR.row(f'IR.payback.{key}')}"].value
+        if abs(pay(b(fte), b("SHIFTS")) - base) > 1e-6 * base:
+            raise SystemExit(f"工業機器人回本試算與線模型 {key} 不符（線模型公式改了，judge.py 要跟著改）")
+        out[key] = dict(half=pay(I[fte][0], b("SHIFTS")), one=pay(b(fte), I["SHIFTS"][0]), best=min(pay(I[fte][2], b("SHIFTS")), pay(b(fte), I["SHIFTS"][2])), sh=b("SHIFTS"), fte=b(fte), fte_lo=I[fte][0])
+    return out
+
+
+def manual_same_case(W, label):
+    """倉儲：某項輸出的悲觀情境動了哪些輸入，就用同一組輸入算人工每行成本（情境頁寫明動了哪些代號）。"""
+    sc, inp = W.wb["情境"], W.wb["輸入"]
+    moved = set(re.findall(r"([A-Za-z]\w*)（", str(sc.cell(W.lab("情境", label), 2).value)))
+    get = lambda k, c: inp.cell(W.lab("輸入", k), c).value
+    cost = lambda low: get("W0", 5) * get("LF", 4 if "LF" in low else 5) / get("M", 4 if "M" in low else 5)
+    if abs(cost(set()) - W.base("WH_COST_MANUAL")) > 1e-9:
+        raise SystemExit("倉儲人工成本公式與線模型不符（judge.py 要跟著改）")
+    return cost(moved)
+
+
 def compute(L):
     """L＝{線代號: Line}。回傳 門檻列、市場列、人形試算列。"""
     R, S, IR, H, W, C = (L[k] for k in "123456")
@@ -95,23 +127,32 @@ def compute(L):
     def add(**k):
         T.append(k)
     us = {y: R.base(f"RT_PRICE_{y}") for y in YEARS}
+    human = R.base("RT_PRICE_HUMAN")
+    ci = R.wb["成本輸入"]; fr = R.lab("成本輸入", "W_FLEET")
+    fl = {int(str(ci.cell(1, c).value)[:4]): ci.cell(fr, c).value for c in range(5, 17) if str(ci.cell(1, c).value).endswith("基準")}
     for key, nm in (("WAYMO", "Waymo"), ("TSLA_MY", "Tesla（Model Y）"), ("TSLA_CC", "Tesla（Cybercab）"), ("CN", "中國（百度、小馬平均）")):
         cost = {y: R.base(f"RT_CPM_{key}_{y}") for y in YEARS}
         own = {y: R.base(f"RT_OPPRICE_{key}_{y}") for y in YEARS if f"RT_OPPRICE_{key}_{y}" in R.ix}
         (lo, b, hi), src = R.get(f"RT_CPM_{key}_2030")
         oy, _ = cross(cost, own)
+        bad = {y: R.base(f"RT_CPM_{key}_{y}", "E") for y in YEARS}
+        hy, _ = cross(cost, {y: human for y in YEARS})
         if key == "CN":
             y, gap, thr, tn = oy, cross(cost, own)[1], own[2030], "當地自家車資"
         else:
             (y, gap), thr, tn = cross(cost, us), us[2030], "Robotaxi 全美平均車資"
         add(id=f"RT_{key}", line="1", name=nm, what="每付費英里全成本 2030", lo=lo, base=b, hi=hi, thr=thr, thr_name=tn, unit="美元", fmt="usd2",
-            year=y, gap=gap, own_year=oy, horizon=max(YEARS), src=src)
+            year=y, gap=gap, own_year=oy, horizon=max(YEARS), src=src,
+            bad_year=cross(bad, own if key == "CN" else us)[0], hum_price=None if key == "CN" else human, hum_year=None if key == "CN" else hy, hum_cost=cost[hy] if hy and key != "CN" else None,
+            fleet0=fl[min(fl)] if key == "WAYMO" else None, fleet1=fl[max(YEARS)] if key == "WAYMO" else None)
     pbr = IR.wb["輸入"]; pr = IR.lab("輸入", "PB_TH")
     tl, tb, th = (pbr.cell(pr, c).value for c in (4, 5, 6))
+    pbx = ir_payback(IR)
     for key, nm in (("cn6ax", "中國工廠用國產六軸"), ("cncobot", "中國工廠用國產協作型"), ("for6ax", "中國工廠用外資六軸")):
         r = IR.row(f"IR.payback.{key}"); v = IR.ds[f"E{r}"].value
-        add(id=f"IR_{key}", line="3", name=nm, what="每台回本期", lo=None, base=v, hi=None, thr=tb, thr_name="客戶可接受的回本期", unit="年", fmt="f1",
-            year=0 if v <= tb else None, robust=(v <= tl) == (v <= th), horizon=2026, src=f"{IR.f}｜下游取數!E{r}")
+        x = pbx[key]; worst = max(x["half"], x["one"])
+        add(id=f"IR_{key}", line="3", name=nm, what="每台回本期", lo=x["best"], base=v, hi=worst, thr=tb, thr_name="客戶可接受的回本期", unit="年", fmt="f1",
+            year=0 if v <= tb else None, robust=(v <= tl) == (v <= th), bad_ok=worst <= tb, one=x["one"], half=x["half"], shifts=x["sh"], horizon=2026, src=f"{IR.f}｜下游取數!E{r}")
     hc, hthr, prod = hum_cases(H, W)
     (_, b, _), src = H.get("HUM_PAYBACK_2026")
     s6 = H.lab("敏感度", "相對人工生產力", key_col=2); sen = H.wb["敏感度"]
@@ -119,9 +160,10 @@ def compute(L):
     yy, _ = H.get("HUM_CROSS_YEAR")
     num = lambda x: int(x) if isinstance(x, (int, float)) else None
     add(id="HUM", line="4", name="全尺寸人形（取代美國工人）", what="2026 年回本期", lo=pv[0], base=b, hi=pv[1], thr=hthr, thr_name="客戶可接受的回本期", unit="年", fmt="f1",
-        year=num(yy[1]), year_lo=num(yy[2]), year_hi=num(yy[0]), horizon=2035, prod26=prod[2026], prod30=prod[2030], src=src + f"；{H.f}｜敏感度!E{s6}:F{s6}")
-    (mb, m, mg), _ = W.get("WH_COST_MANUAL")
-    for key, pk, nm in (("AMR", "WH_AMR_PAYBACK", "搬運機器人（AMR）"), ("ASRS", "WH_ASRS_PAYBACK", "立體倉儲（AS/RS）")):
+        year=num(yy[1]), year_lo=num(yy[2]), year_hi=num(yy[0]), horizon=2035, prod26=prod[2026], prod30=prod[2030], low_prod=hc[2]["prod"], low_year=hc[2]["year"], wh_prod=W.wb["輸入"].cell(W.lab("輸入", "th"), 5).value, src=src + f"；{H.f}｜敏感度!E{s6}:F{s6}")
+    m = W.base("WH_COST_MANUAL")
+    for key, pk, nm, lab in (("AMR", "WH_AMR_PAYBACK", "搬運機器人（AMR）", "AMR 貨到人每行成本（USD/行）"), ("ASRS", "WH_ASRS_PAYBACK", "立體倉儲（AS/RS）", "AS/RS 每行成本（USD/行）")):
+        mb = manual_same_case(W, lab)      # 悲觀情境的機器人成本，要和同一組輸入下的人工成本比
         (bad, v, good), src = W.get(f"WH_COST_{key}"); (pbad, p, pgood), _ = W.get(pk)
         add(id=f"WH_{key}", line="5", name=nm, what="每訂單行成本", lo=good, base=v, hi=bad, thr=m, thr_name="人工揀貨成本", unit="美元", fmt="usd2",
             year=0 if v <= m else None, bad_ok=bad <= mb, thr_bad=mb, pay=p, pay_bad=pbad, horizon=2026, src=src)
@@ -152,8 +194,16 @@ def status(t, now):
     if y is None:
         return "no", ("還沒跨過" if t["horizon"] <= now else f"{t['horizon']} 年前沒跨過")
     if y <= now:
-        return ("frag", "已跨過，最差情境沒過") if t.get("bad_ok") in (False, 0) else ("ok", "已跨過")
+        return ("frag", (f"已跨過，但靠{cn_n(t['shifts'])}班制" if t.get("shifts") else "已跨過，但悲觀情境沒過")) if t.get("bad_ok") in (False, 0) else ("ok", "已跨過")
     return "year", f"預計 {y} 年跨過"
+
+
+def cn_n(x):
+    return {1: "一", 2: "兩", 3: "三", 4: "四", 5: "五", 6: "六", 7: "七", 8: "八", 9: "九"}.get(int(x), f"{x:g}")
+
+
+def plain(s):
+    return re.sub(r"<[^>]+>", "", s)
 
 
 def pc(x, d=0):
@@ -167,7 +217,7 @@ def tenth(x):
 
 
 def texts(T, M, HC, ln, now, extra):
-    """T 門檻列（活頁簿值）、M 市場列、HC 人形試算、ln(標籤片段)→線指標、extra＝line_extra.csv。回傳 導讀三點與各線結論。"""
+    """T 門檻列（活頁簿值）、M 市場列、HC 人形試算、ln(標籤片段)→線指標、extra＝{代號: line_extra.csv 列}。回傳 導讀三點與各線結論。"""
     t = {x["id"]: x for x in T}
     for x in T:
         x["st"], x["stx"] = status(x, now)
@@ -175,46 +225,60 @@ def texts(T, M, HC, ln, now, extra):
     amr, asrs, hum = t["WH_AMR"], t["WH_ASRS"], t["HUM"]
     cn6, cob, for6 = t["IR_cn6ax"], t["IR_cncobot"], t["IR_for6ax"]
     way, tsl, cc = t["RT_WAYMO"], t["RT_TSLA_MY"], t["RT_TSLA_CC"]
-    # 1 已跨過
-    heads = (["倉儲機器人"] if ok(amr) else []) + (["中國工廠裡的國產工業機器人"] if ok(cn6) or ok(cob) else [])
-    p1 = f"<b>{'現在就划算的是' + '與'.join(heads) if heads else '目前沒有一條線跨過成本門檻'}</b>："
-    p1 += f"每台搬運機器人（AMR）{amr['pay']:.1f} 年回本；中國國產六軸 {cn6['base']:.1f} 年、協作型 {cob['base']:.1f} 年（客戶門檻 {cn6['thr']:g} 年），外資六軸 {for6['base']:.1f} 年{'也過了' if ok(for6) else '還沒過'}。"
-    p1 += (f"但倉儲有前提：最差情境要 {amr['pay_bad']:.1f} 年回本，每行成本 {amr['hi']:.2f} 美元，比人工的 {amr['thr_bad']:.2f} 還貴。" if amr["st"] == "frag"
-           else f"倉儲即使在最差情境（{amr['pay_bad']:.1f} 年回本），每行成本也低於人工。" if ok(amr) else "")
+    hz = way["horizon"]
+    # 1 已經划算的
+    heads = (["美國倉儲機器人"] if ok(amr) else []) + (["中國工廠的國產工業機器人"] if ok(cn6) or ok(cob) else [])
+    fr_ = [x for x in (amr, cn6) if x["st"] == "frag"]
+    lohi = sorted({f"{cn6['one']:.1f}", f"{cn6['half']:.1f}"}, key=float)
+    p1 = f"<b>{'已經划算的是' + '與'.join(heads) + ('，但都有前提' if len(fr_) == 2 else '') if heads else '目前沒有一條線跨過成本門檻'}</b>："
+    p1 += f"國產六軸基準 {cn6['base']:.1f} 年回本（門檻 {cn6['thr']:g} 年）" + (f"，只開一班或每班只省半個人就要 {'～'.join(lohi)} 年。" if cn6["st"] == "frag" else "。")
+    p1 += f"倉儲搬運機器人 {amr['pay']:.1f} 年，" + (f"悲觀情境要 {amr['pay_bad']:.1f} 年，比人工還貴。" if amr["st"] == "frag" else f"悲觀情境也低於人工成本。" if ok(amr) else "成本仍高於人工。")
+    p1 += f"外資六軸{'也過了' if ok(for6) else '還沒過'}。"
 
     # 2 Robotaxi 與人形
-    def yr(x, nm):
-        return f"{nm}{x['year']} 年{'已經' if x['year'] <= now else '才'}低於平均車資（{'只' if x['gap'] < 0.05 else ''}低 {pc(x['gap'], 1)}）" if x["year"] else f"{nm}到 {x['horizon']} 年都高於平均車資"
-    own_no = [n for x, n in ((way, "Waymo"), (tsl, "Tesla Model Y"), (cc, "Cybercab")) if not x.get("own_year")]
-    own_yes = [f"{n} {x['own_year']} 年" for x, n in ((way, "Waymo"), (tsl, "Tesla Model Y"), (cc, "Cybercab")) if x.get("own_year")]
-    own = (f"若比各自的定價，到 {way['horizon']} 年都還沒跨過" if len(own_no) == 3 else "若比各自的定價，" + "、".join(own_yes) + " 跨過" + (f"，{'、'.join(own_no)} 沒有" if own_no else ""))
-    if tsl["year"] and way["year"] and min(tsl["year"], way["year"]) > now and max(tsl["gap"], way["gap"]) < 0.05:
-        rt = f"把研發與平台費用算進來，Tesla（Model Y）{tsl['year']} 年、Waymo {way['year']} 年才低於模型假設的全美平均車資，而且只低 {pc(tsl['gap'], 1)} 與 {pc(way['gap'], 1)}；{own}。"
-    else:
-        rt = f"把研發與平台費用算進來，{yr(tsl, 'Tesla（Model Y）')}，{yr(way, 'Waymo ')}；{own}。"
     c = {x["key"]: x for x in HC}
     low, lowwh = c["low"], c["lowwh"]
-    hz = max(low["vals"])
+    hh = max(low["vals"])
+    allno = not way["bad_year"] and not tsl["bad_year"]
+    cr = lambda x, nm: f"{nm}約 {x['year']} 年" if x["year"] else f"{nm}{hz} 年前都不會"
+    rt_s = f"含研發與平台費用，{cr(tsl, 'Tesla（Model Y）')}、{cr(way, 'Waymo ')}{'才' if way['year'] and way['year'] > now else ''}低於平均車資，前提是車隊快速變大" + (f"；悲觀情境到 {hz} 年都過不了。" if allno else "。")
+    lowt = f"只有工人的{tenth(low['prod'])}，要到 {low['year']} 年" if low["year"] else f"只有工人的{tenth(low['prod'])}，到 {hh} 年也過不了"
     hy = f"基準 {hum['year']} 年達到 {hum['thr']:g} 年回本" if hum["year"] else f"基準到 {hum['horizon']} 年都達不到 {hum['thr']:g} 年回本"
-    ass = f"但靠一個沒有公開實測的假設：機器人產出是工人的{tenth(hum['prod26'])}，2030 年升到{tenth(hum['prod30'])}"
-    lowt = f"若一直只有{tenth(low['prod'])}，" + (f"要到 {low['year']} 年" if low["year"] else f"到 {hz} 年也過不了")
     done = [n for x, n in ((tsl, "Robotaxi"), (hum, "人形")) if ok(x)]
     head = "Robotaxi 與人形還沒跨過" if not done else "Robotaxi 與人形都已跨過" if len(done) == 2 else f"{done[0]}已跨過，{'人形' if done[0] == 'Robotaxi' else 'Robotaxi'}還沒"
-    p2 = f"<b>{head}</b>：Robotaxi {rt}人形{hy}，{ass}；{lowt}。"
+    cs = lambda x, nm: f"{nm}{x['year']} 年" if x["year"] else f"{nm}{hz} 年前都不會"
+    rt_p = f"算全成本，{cs(tsl, 'Tesla Model Y ')}、{cs(way, 'Waymo ')}{'才' if way['year'] and way['year'] > now else ''}低於平均車資，前提是車隊快速變大{'，悲觀情境都過不了' if allno else ''}。"
+    p2 = f"<b>{head}</b>：{rt_p}人形{hy}，但產出未經實測，若{lowt}。"
     # 3 錢
     comp = next(x for x in M if x["name"] == "共用零組件"); hs = ln("合計中人形")["base"]
-    bn = lambda x: f"{x['base'] * 10:,.0f} 億美元"
-    p3 = (f"<b>2030 年最大的一塊市場是{M[0]['name']}，約 {bn(M[0])}</b>：其次是" + "、".join(f"{x['name']}{'' if x['name'].endswith('）') else ' '}{bn(x)}" for x in M[1:4]) + "，其餘見下圖。各項有重疊，不能相加。"
-          + f"零組件有 {pc(hs)} 來自人形，人形延後，這一塊就跟著延後。")
+    bn = lambda x: f"{x['base'] * 10:,.0f} 億"
+    sn = lambda x: re.sub(r"（.*$", "", x["name"])
+    p3 = (f"<b>2030 年已估算的{cn_n(len(M))}塊市場，最大的是{sn(M[0])}，約 {bn(M[0])}美元</b>：其次是" + "、".join(f"{sn(x)} {bn(x)}" for x in M[1:4])
+          + "。人形整機沒有估，不能說它比較小；各項有重疊，不能相加。這些是營收，本圖還沒估利潤落在誰手上。")
+    # 各線結論（導讀放不下的前提寫在這裡與門檻表）
+    own_no = [n for x, n in ((way, "Waymo"), (tsl, "Tesla Model Y"), (cc, "Cybercab")) if not x.get("own_year")]
+    own_yes = [f"{n} {x['own_year']} 年" for x, n in ((way, "Waymo"), (tsl, "Tesla Model Y"), (cc, "Cybercab")) if x.get("own_year")]
+    own = (f"若比各自的定價，基準到 {hz} 年也還沒跨過" if len(own_no) == 3 else "若比各自的定價，" + "、".join(own_yes) + " 跨過" + (f"，{'、'.join(own_no)}沒有" if own_no else ""))
+    hu = [f"{n} {x['hum_year']} 年（{x['hum_cost']:.2f}）" for x, n in ((tsl, "Model Y"), (way, "Waymo")) if x["hum_year"]]
+    c1 = (rt_s + f"平均車資是模型假設，逐年下降。Waymo 車隊要由 2026 年平均 {way['fleet0']:,.0f} 台增到 {hz} 年 {way['fleet1']:,.0f} 台。" + own + "。"
+          + (f"若比人類叫車每英里 {way['hum_price']:.2f} 美元，" + "、".join(hu) + "就低於它。" if hu else ""))
     noa26, noa, val26, val = ln("NOA 滲透率 2026"), ln("NOA 滲透率 2030"), ln("每車智能內容 2026"), ln("每車智能內容 2030")
     co26, co = ln("協作型占比 2026"), ln("協作型占比 2030")
+    irs = lambda x, nm: f"{nm} {x['base']:.1f} 年" + ("" if ok(x) else "，還沒過")
+    ex = lambda k: float(extra[k]["值"])
+    gd = str(extra["GXO_PILOT"]["日期"])
+    worse = [x for x in (amr, asrs) if x["st"] == "frag"]
     concl = {
-        "1": rt[0:],
-        "2": f"中國新車裝城市輔助駕駛（NOA）的比例，基準由 2026 年 {pc(noa26['base'])} 升到 2030 年 {pc(noa['base'])}，每車智能內容由 {val26['base']:,.0f} 升到 {val['base']:,.0f} 美元。但 NOA 車有 {pc(extra['OEM_SELF_DEV'])} 是車廠自研，錢不會全落到外部供應商。",
-        "3": f"在中國工廠，國產六軸{'已' if ok(cn6) else '未'}低於客戶的 {cn6['thr']:g} 年門檻，協作型{'也已跨過' if ok(cob) and ok(cn6) else '已跨過' if ok(cob) else '還沒'}，外資六軸{'已跨過' if ok(for6) else '還沒'}。協作型占比 2026 到 2030 年只由 {pc(co26['base'], 1)} 變為 {pc(co['base'], 1)}；模型目前沒有 AI 帶動需求的證據。",
-        "4": f"{hy}，{ass}。{lowt}；再改用倉儲工人的時薪，" + (f"要到 {lowwh['year']} 年" if lowwh["year"] else f"{hz} 年也過不了") + "。",
-        "5": f"基準下兩種系統的每行成本都{'低於' if ok(amr) and ok(asrs) else '未全部低於'}人工，AMR {amr['pay']:.1f} 年、立體倉儲 {asrs['pay']:.1f} 年回本。" + ("最差情境（揀貨效率、設備單價與配置同時不利）反而比人工貴。" if "frag" in (amr["st"], asrs["st"]) else ""),
-        "6": f"2030 年五條線合計 {bn(comp)}（{comp['lo'] * 10:,.0f}～{comp['hi'] * 10:,.0f}），其中 {pc(hs)} 來自人形；諧波減速機更高，{pc(ln('諧波需求中')['base'])}。人形出貨量是這條線最大的變數。",
+        "1": c1,
+        "2": f"中國新車裝城市輔助駕駛（城市 NOA）的比例，基準由 2026 年 {pc(noa26['base'])} 升到 2030 年 {pc(noa['base'])}；全部新車平均每車智能內容由 {val26['base']:,.0f} 升到 {val['base']:,.0f} 美元。車廠自研主要吃掉算法這一塊：2026 上半年含高速路段的 NOA 車，{pc(ex('OEM_SELF_DEV'))} 用車廠自己的算法；晶片與感測仍多向外買。",
+        "3": f"中國工廠的回本期：{irs(cn6, '國產六軸')}，{irs(cob, '國產協作型')}，{irs(for6, '外資六軸')}（客戶門檻 {cn6['thr']:g} 年）。"
+             + (f"國產六軸的前提是每天{cn_n(cn6['shifts'])}班、每班省一個人；" if cn6["st"] == "frag" else "")
+             + f"只開一班或省的人減半時，國產六軸要 {'～'.join(lohi)} 年，協作型約 {max(cob['one'], cob['half']):.1f} 年{'，仍勉強過' if cob['bad_ok'] and ok(cob) else '，過不了'}。協作型占比 2026 到 2030 年由 {pc(co26['base'], 1)} 到 {pc(co['base'], 1)}；模型目前沒有 AI 帶動需求的證據。",
+        "4": f"{hy}，但靠一個沒有公開實測的假設：產出是工人的{tenth(hum['prod26'])}，2030 年升到{tenth(hum['prod30'])}。若一直{lowt}；再改用倉儲工人的時薪，" + (f"要到 {lowwh['year']} 年" if lowwh["year"] else f"{hh} 年也過不了")
+             + f"。現場也還早：GXO 執行長 {gd[:4]} 年 {int(gd[5:7])} 月說，{ex('GXO_PILOT'):.0f} 個人形試點尚未達到回本。倉儲線另外假設人形產出是人工的{tenth(hum['wh_prod'])}，和本線不同。",
+        "5": f"美國倉庫的基準下，兩種系統的每行成本{'都低於' if ok(amr) and ok(asrs) else '未全部低於'}人工（{amr['base']:.2f}、{asrs['base']:.2f} 對 {amr['thr']:.2f} 美元），AMR {amr['pay']:.1f} 年、立體倉儲 {asrs['pay']:.1f} 年回本。"
+             + (f"悲觀情境（各自最關鍵的三項假設同時不利）{'兩者都' if len(worse) == 2 else worse[0]['name']}比人工貴，回本拉長到 " + "與 ".join(f"{x['pay_bad']:.1f} 年" for x in worse) + "。" if worse else "悲觀情境也低於人工。"),
+        "6": f"2030 年五條線合計 {bn(comp)}美元（{comp['lo'] * 10:,.0f}～{comp['hi'] * 10:,.0f} 億），其中 {pc(hs)} 來自人形；諧波減速機更高，{pc(ln('諧波需求中')['base'])}。人形延後，這一塊就跟著延後。",
     }
     return [p1, p2, p3], concl
 
@@ -247,12 +311,12 @@ def invest_texts(vals, name):
     order = ("強力買進", "買進", "中立", "放空", "強力放空", "收支不足")
     buy = [k for k, v in act.items() if v["tier"] in ("強力買進", "買進")]
     dcf_only = [k for k in buy if act[k]["dcf_up"] is not None and LV[act[k]["cmp_tier"]] < 4 <= LV[act[k]["dcf_tier"]]]
-    split = [k for k, v in act.items() if v["mflag"] == "兩法不一致"]
+    xs = [k for k in buy if act[k]["mflag"] == "跨圖"]
     J = lambda ks: "、".join(name[k] for k in ks)
     p1 = (f"<b>{len(act)} 家有評等，偏空的比偏多的{'多' if n('放空') + n('強力放空') > len(buy) else '少'}</b>：" + "、".join(f"{t} {n(t)}" for t in order if n(t)) + "。"
           + (f"另有 {len(sus)} 家暫停評等：{J(sus)}（模型過時，待重建），不計入家數。" if sus else ""))
-    p2 = (f"<b>買進以上的 {len(buy)} 家，{len(dcf_only)} 家只有現金流折現支持</b>：{J(dcf_only)}，用同業倍數算都不到買進。" if dcf_only else f"<b>買進以上的 {len(buy)} 家，兩種方法都支持。</b>")
-    p2 += f"另外，{len(split)} 家兩種方法差兩級以上；平均後即使落在「中立」，意思是不知道，不是估值合理。" if split else ""
+    p2 = (f"<b>買進以上的 {len(buy)} 家，{len(dcf_only)} 家只有現金流折現支持</b>：{J(dcf_only)}，用同業倍數算都不到買進。" if dcf_only else f"<b>買進以上的 {len(buy)} 家，沒有一家只靠現金流折現支持。</b>")
+    p2 += f"{J(xs)}是跨圖公司，本圖沒有比兩種方法。" if xs else ""
     chk = {k: v for k, v in act.items() if v["conf"]}
     c = lambda t: sum(v["conf"] == t for v in chk.values())
     days = sorted({v["conf_date"] for v in chk.values()})

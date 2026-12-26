@@ -101,3 +101,6 @@ tv_alphabet_C,model,alphabet/Val,^DCF 終值占 EV,D,1,Alphabet DCF 終值占企
 tv_meta_A,model,meta/Val,^DCF 終值占 EV,B,1,Meta DCF 終值占企業價值（情境 A）
 tv_meta_B,model,meta/Val,^DCF 終值占 EV,C,1,Meta DCF 終值占企業價值（情境 B）
 tv_meta_C,model,meta/Val,^DCF 終值占 EV,D,1,Meta DCF 終值占企業價值（情境 C）
+ant_q3,model,anthropic/Cost,^K382$,E,1,Anthropic 2026 年第三季營收（US$B；總額認列）
+ant_gw26,model,anthropic/Cost,^K106$,^2026$,1,Anthropic 每實體 GW 營收淨額 2026（US$B）
+ant_gw27,model,anthropic/Cost,^K106$,^2027$,1,Anthropic 每實體 GW 營收淨額 2027（US$B）

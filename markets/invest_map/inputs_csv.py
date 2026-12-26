@@ -6,6 +6,7 @@
 檔案：data/inputs/judgement.csv，一個輸入一列（sheet, key, field, value, label, note）；（sheet, key, field）唯一。
   參數      key＝名稱；field＝值
   價值鏈    key＝次產業；欄位見 FIELDS（分量分規則：「依占比」＝由程式依占比給分，數字＝例外）
+  地位      可選例外欄：地圖次產業（覆寫候選母體）、價值鏈分量例外（覆寫次產業的分量分）
   地位      key＝代號；市場位置依「子市場」判定：1 第一或近獨占／2 前二或寡占／3 主要參與者／4 追隨者
 說明文字裡的 {名稱:格式} 在建置時換成上游現值（名稱見 data/inputs/refs.csv 與 build_xlsx.py 的 text_vars）。
 缺鍵、重複、級距不在範圍、沒有依據或來源，都直接停止，不用預設值。
@@ -22,7 +23,8 @@ FIELDS = {
     "價值鏈": ["不可替代性（1–3）", "分量分規則", "依據", "卡片說明"],
     "地位": ["公司重要性（1–3）", "市場位置（1–4）", "子市場", "地位依據", "標記", "來源", "檢查日期"],
 }
-NUMERIC = {"值", "不可替代性（1–3）", "公司重要性（1–3）", "市場位置（1–4）"}
+OPTIONAL = {"地位": ["地圖次產業", "價值鏈分量例外"]}      # 公司層級的例外；沒寫就依候選母體的次產業與該次產業的分量分
+NUMERIC = {"價值鏈分量例外", "值", "不可替代性（1–3）", "公司重要性（1–3）", "市場位置（1–4）"}
 
 
 def _num(s, where):
@@ -44,7 +46,7 @@ def load(path=DEFAULT):
             sys.exit(f"{path}：欄位應為 {COLS}，實際 {rd.fieldnames}")
         for r in rd:
             sh, k, f = r["sheet"], r["key"], r["field"]
-            if sh not in FIELDS or f not in FIELDS[sh]:
+            if sh not in FIELDS or f not in FIELDS[sh] + OPTIONAL.get(sh, []):
                 sys.exit(f"{path}:{rd.line_num}：未知的工作表或欄位 {sh}／{f}")
             d = out[sh].setdefault(k, {"label": r["label"], "note": r["note"]})
             if f in d:
@@ -63,6 +65,8 @@ def load(path=DEFAULT):
     for k, d in out["地位"].items():
         if d["公司重要性（1–3）"] not in (1, 2, 3) or d["市場位置（1–4）"] not in (1, 2, 3, 4):
             sys.exit(f"{path}：地位／{k} 級距不在範圍")
+        if d.get("地圖次產業", "運算") not in out["價值鏈"] or d.get("價值鏈分量例外", 25) not in (25, 50, 75, 100):
+            sys.exit(f"{path}：地位／{k} 例外欄不在範圍")
     return out
 
 

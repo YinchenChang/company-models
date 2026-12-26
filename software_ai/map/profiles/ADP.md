@@ -11,7 +11,7 @@ asof: 2026-12-26
 ---
 
 ## 一句話定位
-美國最大的薪酬外包商：替雇主處理薪資、扣繳稅務、人資與勞動法遵，多數服務按受薪人數（每名員工每月）收費，另賺客戶薪資資金在付出前的利息；AI 方向「分歧」：薪資與稅務是受法規約束的必要流程，AI 不易取代處理本身，但若 AI 減少白領人數，按人數計價的基礎會成長變慢 [本專案：software_ai/adp/README.md 命題 1]。
+美國最大的薪酬外包商：替雇主處理薪資、扣繳稅務、人資與勞動法遵，多數服務按受薪人數（每名員工每月）收費，另賺客戶薪資資金在付出前的利息；AI 的影響兩面都有：薪資與稅務是受法規約束的必要流程，AI 不易取代處理本身，但若 AI 減少白領人數，按人數計價的基礎會成長變慢 [本專案：software_ai/adp/README.md 命題 1]。
 
 ## 公司在做什麼
 - 雇主服務（Employer Services）：薪資處理、扣繳稅務、人資、福利、時間與出勤、退休計畫等，客戶從小企業到跨國企業 [本專案：README 命題 1；data/facts_adp.csv 分部營收，Verified]。
@@ -35,8 +35,7 @@ FY2026 營收 21,947.4 百萬美元 [本專案：facts_adp.csv，Verified]。
 - 客戶資金利息約占調整後 EBIT 四分之一；平均收益率 FY2024 2.9% → FY2026 3.4% → Q1 FY2027 3.6% [本專案：README 命題 1；facts_adp.csv，Interested-party]。
 
 ## 市場定位與產業位置
-- 本圖歸在人資、薪酬與招聘平台次產業（HCM），重要性 1、市場位置 1，AI 方向「分歧」[本專案：software_ai/map/build_position.py ADP 列，判斷]。
-- 個股模型在本圖（software_ai/adp），掛在本列 [本專案：software_ai/map/extract_models.py]。
+- 在本圖歸在「人資、薪酬與招聘平台」次產業 [本專案：產業地位資料]。
 - 美國每客戶受薪人數（pays per control）年增 FY2024 2% → FY2025、FY2026 1%，Q1 FY2027 2%；這是 AI 減少白領人數時最直接受影響的 KPI [本專案：facts_adp.csv，Interested-party]。
 - PEO 平均共同雇用員工（WSE）FY2024 72.9 萬 → FY2026 76.2 萬 → Q1 FY2027 77.1 萬 [本專案：facts_adp.csv，Interested-party]。
 - 股利連續調升 52 年 [本專案：README 命題 2，Interested-party]。

@@ -84,58 +84,66 @@ def pct(x, d=0):
 
 
 def make_lead(d):
-    """先講結論：四點。數字與措辭都由資料決定；條件不成立時換另一種說法。"""
+    """先講結論：四點，依頁首問題的順序（錢從哪來與能否回本 → 流到哪一層 → 哪些環節守得住 → 評價注意）。
+    數字與措辭都由資料決定；條件不成立時換另一種說法。每點 130 字以內（check_map.py 檢查）。"""
     V = {v["tk"]: v for v in d["valuation"]}
     G, U = d["pergw"], d["up"]
     out = []
-    # 1 評價
-    n = V["NVDA"]
-    opp = [v for v in d["valuation"] if v["legs"] == "方向相反"]
-    if n["legs"] == "只靠同業":
-        t = f"<b>NVIDIA 的「{n['tier']}」主要來自同業倍數</b>：現金流折現法的空間只有 {pct(n['dcf_u'])}，同業比較法是 {pct(n['cmp_u'])}。"
-    elif n["legs"] == "只靠 DCF":
-        t = f"<b>NVIDIA 的「{n['tier']}」主要來自現金流折現法</b>：空間 {pct(n['dcf_u'])}，同業比較法只有 {pct(n['cmp_u'])}。"
-    else:
-        t = f"<b>NVIDIA 評等「{n['tier']}」</b>：現金流折現法空間 {pct(n['dcf_u'])}，同業比較法 {pct(n['cmp_u'])}（兩法{n['legs']}）。"
-    if opp:
-        nt = [v for v in opp if v["tier"] == "中立"]
-        t += f"另有 {len(opp)} 家兩種方法方向相反" + (f"、平均後落在「中立」，這不代表現價合理" if len(nt) == len(opp) else f"，其中 {len(nt)} 家平均後落在「中立」，不代表現價合理") + "。"
-    out.append(t)
-    # 2 錢從哪裡來、能否回本
-    r = G["每 GW 年營收 ÷ 年持有成本：2027 VR200｜VR200"]["base"]
-    lo = G["VR200 每 GW 產能（只等於 GB300／TK 規格）｜敏感度"]["lo"]
-    mult = G["VR200 ÷ 機隊 每 GW 有效產能倍數｜VR200"]["base"]
-    f = U["fleet_ratio"]
-    state = "還付不出持有成本" if f < 1 else "只勉強蓋過持有成本" if f < 1.3 else "已高於持有成本"
-    t = f"<b>錢最終來自模型商的營收，目前{state}</b>：OpenAI 現有機器每 GW 年營收是年持有成本的 {f:.2f} 倍。"
-    if r > lo:
-        t += (f"換成 2027 年新機器試算為 {r:.2f} 倍，但前提是每 GW 產能達現有機器平均的 {mult:.2f} 倍、每單位售價不因機型改變；產能若只和上一代相同，就只有 {lo:.2f} 倍。"
-              "能否回本，取決於新機器的產能優勢有多少變成營收。")
-    else:
-        t += f"換成 2027 年新機器試算為 {r:.2f} 倍。"
-    out.append(t)
-    # 3 流到哪一層
+    # 1 錢從哪裡來、能否回本
+    rev = G["VR200 每 GW 年營收：2027 首年區間｜VR200"]
+    fy, life = G["首年營收 ÷ 年持有成本：區間｜VR200"], G["壽命期平均營收 ÷ 年持有成本：區間｜VR200"]
+    px = 1 - G["牌價係數：2026 Q2 → 2027（(1+g)^年數）｜—"]["base"]
+    out.append(f"<b>錢最終來自模型商營收；新機器{payback(fy, life)}</b>。2027 年每 GW 營收約 ${rev['lo']:.1f}–{rev['hi']:.1f}B，"
+               f"首年為持有成本 {fy['lo']:.1f}–{fy['hi']:.1f} 倍，六年均 {life['lo']:.1f}–{life['hi']:.1f} 倍（"
+               f"前提：產能全賣掉、每 token 只便宜{'一成' if 0.075 <= px <= 0.125 else f' {px:.0%}'}）。")
+    # 2 流到哪一層
     L3 = sorted((s for s in d["segments"] if s["mid"] is not None), key=lambda s: -s["mid"])
     cx, it = G["每 GW 資本支出：合計｜VR200"]["base"], G["每 GW 資本支出：IT 設備｜VR200"]["base"]
     top = [s for s in L3 if s["name"] != "伺服器組裝"][:3]
     mem = next(s for s in L3 if s["name"] == "記憶體")
-    t = (f"<b>建 1 GW 約 ${cx:.0f}B，其中 IT 設備占 {it / cx:.0%}</b>。IT 設備裡最大的三個環節是"
-         + "、".join(f"{s['name']} {s['mid']:.0%}" for s in top) + "。"
-         + f"記憶體的占比有近{'半' if 0.4 <= U['sh_nand'] / mem['mid'] < 0.55 else f"{U['sh_nand'] / mem['mid'] * 10:.0f} 成"}來自機架內 NAND，而這是假設值；取低值時記憶體只占 {U['sh_mem_lo']:.0%}。")
-    out.append(t)
-    # 4 守得住的環節
+    q = U["sh_nand"] / mem["mid"]
+    out.append(f"<b>建 1 GW 約 ${cx:.0f}B，IT 設備占 {it / cx:.0%}</b>，其中最大的三個環節是" + "、".join(f"{s['name']} {s['mid']:.0%}" for s in top) + "。"
+               + f"記憶體有近{'半' if 0.4 <= q < 0.55 else f'{q * 10:.0f} 成'}來自機架內 NAND，用量是假設值；取低值時記憶體只占 {U['sh_mem_lo']:.0%}。")
+    # 3 哪些環節守得住
     pos = sorted(d["position"], key=lambda p: p["rank"])
     best = [p for p in pos if p["rank"] == 1]
-    t = f"<b>最守得住的是由一家主導的環節</b>：地位分數並列最高的是 {'、'.join(p['name'] + '（' + p['sub'] + '）' for p in best)}。" if len(best) > 1 else \
-        f"<b>最守得住的是由一家主導的環節</b>：地位分數最高的是{best[0]['name']}（{best[0]['sub']}）。"
     a, b, c = U["hbm_skh26"], U["hbm_skh28"], U["hbm_ss28"]
+    t = ("<b>地位分數最高的，份額領先又在大金額環節</b>：" + "、".join(f"{p['name']}（{p['sub']}）" for p in best)
+         + "。近獨占的是 ASML EUV 與台積電先進製程。")
     if b < a - 0.03:
-        t += f"但地位會變：SK 海力士的 HBM 份額估由 2026 年 {a:.0%} 降到 2028 年 {b:.0%}" + ("，與三星相近。" if abs(b - c) <= 0.03 else f"，三星為 {c:.0%}。")
+        t += f"但領先會縮小：海力士 HBM 份額估由 {a:.0%} 降到 2028 年 {b:.0%}。"
+    out.append(t)
+    # 4 評價注意
+    n = V["NVDA"]
     good = [p for p in pos if p["rank"] <= 10]
     buy = [p for p in good if V[p["tk"]]["tier"] in ("強力買進", "買進")]
-    t += f"地位強不等於便宜：前十名（含並列）{len(good)} 家中，評等買進以上的只有 {len(buy)} 家。" if len(buy) * 2 < len(good) else f"地位前十名（含並列）{len(good)} 家中，{len(buy)} 家評等買進以上。"
+    t = f"<b>地位強不等於便宜</b>：前十名（含並列）{len(good)} 家中，買進以上{'只有' if len(buy) * 2 < len(good) else '有'} {len(buy)} 家。"
+    lean = {"只靠同業": "主要來自同業倍數", "只靠現金流折現": "主要來自現金流折現"}.get(n["legs"], f"兩法{n['legs']}")
+    t += f"NVIDIA 的「{n['tier']}」{lean}：同業法空間 {pct(n['cmp_u'])}，現金流折現只有 {pct(n['dcf_u'])}。" if n["cmp_u"] > n["dcf_u"] else \
+         f"NVIDIA 的「{n['tier']}」{lean}：現金流折現空間 {pct(n['dcf_u'])}，同業法 {pct(n['cmp_u'])}。"
+    nt = [v for v in d["valuation"] if v["legs"] == "方向相反" and v["tier"] == "中立"]
+    if nt:
+        t += f"另有 {len(nt)} 家的「中立」是兩法方向相反後平均，不代表現價合理。"
     out.append(t)
     return out
+
+
+def payback(fy, life):
+    """回本結論的措辭（導讀與地圖頁共用）：由首年與壽命期平均的區間決定。"""
+    a = "首年收得回當年成本" if fy["lo"] >= 1 else "首年收不回當年成本" if fy["hi"] < 1 else "首年能否收回當年成本還不一定"
+    b = "整個壽命期剛好在回本線上下，還不能說已回本" if life["lo"] < 1 < life["hi"] else "整個壽命期平均也收得回" if life["lo"] >= 1 else "整個壽命期平均收不回"
+    return a + ("，但" if a.startswith("首年收得回") and life["lo"] < 1 else "，") + b
+
+
+BOOKREF = re.compile(r"(?:[A-Za-z0-9_]+/)*(?:dist/)?\d{8}_([^/\s]+?)_v([\d._]+)\.xlsx(?:\s+(\w+)!)?")
+
+
+def public_ref(s):
+    """出處改成讀者看得懂的名稱：活頁簿寫「模型名 版號「頁名」頁 儲存格」，不寫資料夾與檔名。"""
+    if not isinstance(s, str):
+        return s
+    s = BOOKREF.sub(lambda m: f"{m.group(1)} v{m.group(2).replace('_', '.')}" + (f"「{m.group(3)}」頁 " if m.group(3) else ""), s)
+    return s.replace("，markets/prices/closes_latest.csv", "")
 
 
 def pick_html(folder):
@@ -203,7 +211,7 @@ def main():
     for r in wb["每GW"].iter_rows(min_row=2, values_only=True):
         if r[0]:
             pergw[f"{r[0]}｜{r[1]}"] = {"lo": num(r[2]), "base": num(r[3]), "hi": num(r[4]), "unit": r[5],
-                                         "name": r[6], "cell": r[7]}
+                                         "name": r[6], "cell": public_ref(r[7])}
 
     segments = [{"layer": d["層級"], "name": d["次產業"], "card": d["卡片說明"],
                  "mid": num(d["占 IT 比例（VR200）"]), "usd": num(d["每 GW 金額（VR200，$B）"]),
@@ -264,6 +272,7 @@ def main():
             "tier6": d.get("上檔空間級距") or "", "recsrc": d.get("投資建議與上檔空間依據") or "",
         })
 
+    valuation = [{k: public_ref(x) if k not in ("mfile", "mfolder") else x for k, x in v.items()} for v in valuation]
     nodes = [{"seg": d["次產業"], "order": d["次產業內優先序"], "name": d["公司"], "tk": str(d["代號"] or ""),
               "listing": d["掛牌"], "role": d["角色"] or "", "imp": d["供應鏈重要性（1–3）"],
               "pos": d["市場地位"] or "", "tag": d["標記"] or "", "status": d["研究狀態"] or ""}
@@ -287,6 +296,7 @@ def main():
         "models": model_files(valuation),
     }
     data["lead"] = make_lead(data)
+    data["payback"] = payback(pergw["首年營收 ÷ 年持有成本：區間｜VR200"], pergw["壽命期平均營收 ÷ 年持有成本：區間｜VR200"])
     miss = {k: v["missing"] for k, v in data["profiles"].items() if v["missing"]}
     if miss:
         print("警告：公司檔案缺少段落", miss)

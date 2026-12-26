@@ -156,16 +156,21 @@ def main():
         if m["methods"]["kind"] != kinds[tk]:
             bad.append(tk)
     ok(not bad, f"兩種方法分類重算相符 {dict(Counter(kinds.values()))}{bad if bad else ''}")
-    same = sum(1 for tk, m in M.items() if m["tier"] in ("強力買進", "買進", "放空", "強力放空") and kinds[tk] == "方向相同")
     L3 = data["lead"][2]["t"]
-    ok(len(data["lead"]) == 3 and f"買進以上 {buy} 家、放空以下 {sell} 家，只有 {same} 家" in L3, "導讀第三點家數 = 重算")
+    ok(len(data["lead"]) == 3 and f"買進以上 {buy} 家、放空以下 {sell} 家" in L3, "導讀第三點家數 = 重算")
+    too = [len(x["h"] + x["t"]) for x in data["lead"]]
+    ok(max(too) <= 130, f"導讀每點不超過 130 字 {too}")
     with open(os.path.join(HERE, "data", "confidence.csv"), encoding="utf-8-sig") as f:
         cf = {r["代號"]: r for r in csv.DictReader(f)}
     ok(all(k in M for k in cf), f"把握程度名單 {len(cf)} 家都在模型內")
     ok(all(re.fullmatch(r"\d{4}-\d\d-\d\d", r["檢查日期"]) and r["把握程度"] in ("可以依據", "還不能判斷") for r in cf.values()), "把握程度皆附檢查日期且分級有效")
     good = [tk for tk, m in M.items() if m["conf"]["level"] == "可以依據"]
     ok(all(cf[tk]["把握程度"] == "可以依據" and cf[tk]["檢查時評等"] == M[tk]["tier"] for tk in good), "「可以依據」只用在檢查後評等沒有改變的公司")
-    ok(sum(data["conf_levels"].values()) == len(M) and data["conf_levels"]["可以依據"] == len(good) and f"可以依據的有 {len(good)} 家" in L3, "把握三類加總 = 有模型家數，且與導讀一致")
+    ok(sum(data["conf_levels"].values()) == len(M) and data["conf_levels"]["可以依據"] == len(good) and f"可以依據的 {len(good)} 家" in L3, "把握三類加總 = 有模型家數，且與導讀一致")
+    dirn = [tk for tk, m in M.items() if m["tier"] in ("強力買進", "買進", "放空", "強力放空")]
+    seen_n = sum(1 for tk in dirn if tk in cf)
+    ok(f"查過 {seen_n} 家" in L3 and (f"另外 {len(dirn) - seen_n} 家還沒查" in L3 or len(dirn) == seen_n) and f"買進與放空共 {len(dirn)} 家：{seen_n} 家查過" in data["conf_note"], f"有方向的 {len(dirn)} 家：已查 {seen_n} 家，導讀與可投資性頁首一致")
+    ok(not any(tk in good for tk in dirn) or "都還不能依據" not in L3 + data["conf_note"], "「都還不能依據」只在沒有任何買進或放空可依據時出現")
     bad = []
     for tk, m in M.items():
         a = m.get("ai_net")
@@ -182,7 +187,39 @@ def main():
     for s in data["subs"]:
         v = [M[c["tk"]]["ai_pct"][1] for c in s["companies"] if c["tk"] in M]
         ok(s["b_pos"] == sum(x > 0 for x in v) and s["b_pos"] + s["b_neg"] == len(v) and s["question"] and s["answer"] and s["evidence"], f"{s['code']} 有關鍵問題、答案、依據，正負家數相符")
+    # AI 方向標籤：依 direction.py 的規則，由模型讀數與 ai_direction.csv 重算
+    import direction as DR
+    EV = DR.evidence()
+    P1 = {p["tk"]: p for p in data["position"]}
+    alias = {"0700-ADS": "0700-GAM"}
+    bad = []
+    for p in data["position"]:
+        base = M[p["tk"]]["ai_pct"][1] if p["tk"] in M else M[alias[p["tk"]]]["ai_pct"][1] if p["tk"] in alias else None
+        r = DR.company(base, EV.get(p["tk"]))
+        if (p["ai"], p["ai_lean"]) != (r["label"], r["lean"]) or (p["ai"] in ("受益", "侵蝕")) != (base is not None and abs(base) > 0.01 and {"正": 1, "負": -1}.get(EV[p["tk"]]["實績方向"], 0) * base > 0):
+            bad.append(p["tk"])
+    for s in data["subs"]:
+        r = DR.subsector([(P1[c["tk"]]["ai"], M[c["tk"]]["ai_pct"][1]) for c in s["companies"] if c["tk"] in M])
+        if (s["ai"], s["ai_lean"]) != (r["label"], r["lean"]):
+            bad.append(s["code"])
+        if "模型的基準都" in s["answer"] and s["b_pos"] and s["b_neg"]:
+            bad.append(s["code"] + "（答案寫「都」但正負不一致）")
+    ok(not bad and set(EV) <= set(P1), f"AI 方向：只有模型與實績同向才標受益或侵蝕（公司 {dict(Counter(p['ai'] for p in data['position']))}）{bad if bad else ''}")
+    # 導讀第一、二點的家數由模型重算
+    grp = lambda codes, k: [M[c["tk"]]["ai_pct"][k] > 0 for s in data["subs"] if s["code"] in codes for c in s["companies"] if c["tk"] in M]
+    win = [s["code"] for s in data["subs"] if s["ai"] == "受益"]
+    g1, g2 = grp(win, 1), grp(win, 2)
+    ok(not win or f"模型基準 {len(g1)} 家有 {sum(g1)} 家" in data["lead"][0]["t"] and f"只剩 {sum(g2)} 家" in data["lead"][0]["t"], "導讀第一點家數 = 重算")
+    s1, s2 = grp(("DEV", "CRM", "ERP", "HCM", "WFL", "PRD"), 1), grp(("ITS", "BPO", "AGY"), 1)
+    ok(f"席位軟體 {len(s1)} 家有 {len(s1) - sum(s1)} 家、人力服務 {len(s2)} 家有 {len(s2) - sum(s2)} 家" in data["lead"][1]["t"], "導讀第二點家數 = 重算")
+    with open(os.path.join(HERE, "data", "lead_facts.csv"), encoding="utf-8-sig") as f:
+        lf = list(csv.DictReader(f))
+    ans = json.dumps([(s["answer"], s["evidence"]) for s in data["subs"]], ensure_ascii=False)
+    ok(all(f"{r['說明']} {r['數值']}%" in ans or f"{r['說明']}{r['數值']}%" in ans.replace(" ", "") for r in lf), "導讀引用的實績與次產業卡片的依據一致")
+    bad = [tk for tk, m in M.items() if abs(cellval(os.path.join(ROOT, ext["models"][tk]["xlsx"]), m["rel_used"]["cell"]) - m["rel_used"]["value"]) > 1e-9]
+    ok(not bad, f"同業比較採用的倍數 = 模型儲存格（{len(M)} 家）{bad if bad else ''}")
     U = data["ue"]
+    ok(U["it_total2030"]["lo"]["value"] <= U["totals"]["net"]["2030"] <= U["it_total2030"]["hi"]["value"], "只改一個 IT 服務假設的合計區間包含基準")
     ok(all(abs(s["incr"][y]["value"] - s["eros"][y]["value"] - s["inf"][y]["value"] - s["net"][y]["value"]) < 1e-6 for s in U["subs"] for y in U["years"]), "單位經濟：新營收 − 侵蝕 − 推論成本 = 淨效果")
     ok(all(a["sens2030"]["lo"]["value"] <= a["netr"]["2030"]["value"] <= a["sens2030"]["hi"]["value"] for a in U["archetypes"]), "單位經濟區間：低 ≤ 基準 ≤ 高")
     at = Counter(p["model_at"]["k"] for p in data["position"])
@@ -193,6 +230,28 @@ def main():
     ok(abs(w[ref.split("!")[0]][ref.split("!")[1]].value - U["adopt"]["median"]) < 1e-9, "AI 營收占比中位數 = Adoptonomics 成品")
     vis = json.dumps({k: data[k] for k in ("lead", "kpis", "conf_note", "limits", "dcf_notes", "dcf_spec", "rating_bands")} | {"s": [(s["answer"], s["evidence"], s["question"]) for s in data["subs"]], "c": [m["conf"]["why"] for m in M.values()], "p": [p["basis"] for p in data["position"]]}, ensure_ascii=False)
     ok(not re.search(r"工作單|software_ai/|physical_ai/|AI供應鏈|\.py|\.md", vis), "可見文字不含工作單、檔案路徑與內部專案名")
+    # 頁面資料不帶 repo 路徑與內部工作用語（站內連結欄位與外部網址除外）
+    def strs(o, key=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                yield from strs(v, k)
+        elif isinstance(o, list):
+            for v in o:
+                yield from strs(v, key)
+        elif isinstance(o, str) and key not in ("href", "link", "url", "page"):
+            yield o
+    PATH = re.compile(r"(?<![\w.])(?:software_ai|physical_ai|markets|lines|dist|data|docs|tools|profiles)/[\w.\-]*|\b[\w\-]+\.(?:py|md|csv|json)\b|工作單(?!位)|G\d+ ?口徑|Project ?規則|專案負責人|AI供應鏈")
+    page = re.sub(r"<script>.*?</script>|<style>.*?</style>|<!--.*?-->", "", html, flags=re.S)
+    leak = [m.group(0) + "｜" + t[max(0, m.start() - 20):m.end() + 20] for t in list(strs(data)) + [page] for m in [PATH.search(re.sub(r"https?://[^\s\"'<>)）]+|href=\"[^\"]*\"", "", t))] if m]
+    ok(not leak, f"可見文字與 data.json 不含 repo 路徑、工作單號與內部用語{leak[:6] if leak else ''}")
+    # 公司檔案不寫死本圖的地位分數、名次、評等與 AI 方向標籤（頁面上方由資料帶入現值）
+    HARD = re.compile(r"地位分數|地圖分數|產業地位[^。]{0,12}\d|次產業[^。|]{0,8}(?:排名?第|第 ?\d+ ?名)|檔中排|AI 方向[^。]{0,6}「|重要性 ?[123]、市場位置|強力買進|強力放空")
+    hard = []
+    for fn in sorted(glob.glob(os.path.join(HERE, "profiles", "*.md"))):
+        for k, line in enumerate(open(fn, encoding="utf-8"), 1):
+            if HARD.search(line):
+                hard.append(f"{os.path.basename(fn)}:{k}")
+    ok(not hard, f"公司檔案不含寫死的地位分數、名次、評等或方向標籤{hard[:8] if hard else ''}")
     TAG = re.compile(r"\[(本專案|外部|Verified|Interested-party|Derived|判斷|Analogy|Assumed|同上)[^\]]*\]")
     left, badlink, badtag = [], [], []
     for tk, d in pf.items():

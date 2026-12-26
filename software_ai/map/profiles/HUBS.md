@@ -33,7 +33,7 @@ asof: 2026-12-26
 - 客戶數 311,704（Q3'26）、每客戶平均訂閱營收 12,038 美元（Q3'26）；兩者是公司自訂指標，定義曾變更 [本專案：software_ai/hubspot/data/research_hubspot.md (4)]。
 
 ## 市場定位與產業位置
-- 在本專案的地圖上屬「S2 企業應用層」的 CRM 次產業，地位分數 69，次產業內排第 2 [本專案：software_ai/map/dist/data.json HUBS]。同次產業另一家已建模公司是 Salesforce。
+- 在本圖歸在「前台：CRM、客服與行銷自動化」次產業；同一格另一家已建模的公司是 Salesforce [本專案：產業地位資料]。
 - 護城河來自整合與中型市場：一套平台涵蓋行銷、銷售、客服，並靠合作夥伴（協助客戶導入的服務商）觸及大量中小客戶。合作夥伴與其轉介客戶約占 2025 年底客戶數的 25%、2025 年營收的 49% [外部・未經本專案檢核：HubSpot 10-K FY2025（SEC），2026-02-11]。
 - 定價方式正在轉換：席位式訂閱仍是主體，AI 代理按結果收費；新的「seats and credits」方案先在北歐、荷比盧、EMEA 新客戶試行，初始單價較低、點數用量約 2–3 倍，結果預計 2027-02 公布 [本專案：software_ai/hubspot/data/research_hubspot.md (5)；software_ai/hubspot/dist/20261224_HubSpot個股模型_v0.4.xlsx README!A30]。
 - 管理層說，AI 改變了客戶找到、評估與購買軟體的方式，進站詢問型需求承壓，預期延續到 2027 [本專案：software_ai/hubspot/data/research_hubspot.md (5)]。

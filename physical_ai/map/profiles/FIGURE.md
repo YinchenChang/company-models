@@ -11,7 +11,7 @@ asof: 2026-12-26
 ---
 
 ## 一句話定位
-實體 AI 產業鏈第 4 線（人形機器人）的美國全尺寸整機新創：自研人形本體與 Helix 機器人模型，先在車廠做試點，未來靠賣或租機器人賺錢；本專案依據是 Helix 模型與工廠試點 [本專案：產業地位 v0.5「地位依據」]。
+實體 AI 產業鏈第 4 線（人形機器人）的美國全尺寸整機新創：自研人形本體與 Helix 機器人模型，先在車廠做試點，未來靠賣或租機器人賺錢；本專案依據是 Helix 模型與工廠試點 [本專案：產業地位資料]。
 
 ## 公司在做什麼
 - 設計全尺寸雙足人形（Figure 02、Figure 03，第四代 F.04 開發中），目標是工廠與倉儲的搬運、分揀工作，長期再進家庭 [外部・未經本專案檢核]。
@@ -28,8 +28,7 @@ asof: 2026-12-26
 - 公司未上市、未揭露營收；財務數字本專案未建立。
 
 ## 市場定位與產業位置
-- 地位分數 66.5、全體 98 家排第 41；市場位置 3 [本專案：產業地位 v0.5 positions.csv「地位分數」「排名」「市場位置」]。
-- 實體 AI 營收曝險判斷為「高」[本專案：產業地位 v0.5「實體 AI 營收曝險」]。
+- 實體 AI 營收曝險判斷為「高」[本專案：產業地位資料「實體 AI 營收曝險」]。
 - 本專案上銀與哈默納科個股模型都把「Tesla、Figure 等非中國整機改用其他傳動方案」列為失效條件，Figure 的設計選擇會影響上游減速機與絲杠需求 [本專案：20261225_上銀個股模型_v0.2.xlsx README!A10；20261224_哈默納科個股模型_v0.2.xlsx README!A7]。
 - 全尺寸人形 2026 年每台 BOM 基準約 6.08 萬美元（2.8–14.7 萬）、出廠售價約 10.5 萬美元 [本專案：20261202_人形機器人單位經濟_v0.4.xlsx 下游取數!C6:E6、D10]。
 - 本專案判斷首批工廠部署的生產力、MTBF 尚無公開數據，Figure 是預期揭露來源之一 [本專案：20261202_人形機器人單位經濟_v0.4.xlsx 追蹤指標!A14:D14]。
@@ -83,7 +82,7 @@ asof: 2026-12-26
 ## 來源
 1. 本專案：`physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx`（輸入、敏感度、情境、下游取數、追蹤指標頁）
 2. 本專案：`physical_ai/hiwin/dist/20261225_上銀個股模型_v0.2.xlsx`（README、In 頁）；`physical_ai/harmonic_drive/dist/20261224_哈默納科個股模型_v0.2.xlsx`（README 頁）
-3. 本專案：`physical_ai/map/data/positions.csv`（產業地位 v0.5 抄錄）
+3. 本專案：`physical_ai/map/data/positions.csv`
 4. [Repairer Driven News：BMW 導入 Figure 03](https://www.repairerdrivennews.com/2026/07/13/bmw-group-advances-physical-ai-use-in-production-with-figure-03-humanoid-robots/)（2026-07-13）
 5. [RuntimeWire：F.04 手部](https://runtimewire.com/article/figure-f04-hands-mechanical-complexity)（2026-10-03）
 6. [RuntimeWire：估值與部署落差](https://runtimewire.com/article/figure-brett-adcock-humanoid-valuation-factory-pilots)（2026-10-05）
