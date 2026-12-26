@@ -85,13 +85,15 @@ def box(q, body_date, body_rating=None):
     if body_date[:10] != day:
         note.append(f"下方內文寫於現價日 {body_date[:10] or '不明'}；現價、上檔空間與評等以本框為準")
     n = f'<div style="font-size:13.5px;color:#5f6368;margin-top:4px">{"；".join(note)}。</div>' if note else ""
-    return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid {RCOL['放空' if short else r]};border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
+    col, show = RCOL["放空" if short else r], "收支不足" if short else r   # 先取出：Python 3.11 的 f-string 不能巢狀同一種引號
+    return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid {col};border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
             f'<b>最新價格（自動更新）</b>　收盤 <b>{num(px)}</b> {un}（{day}）｜目標價 <b>{num(tp)}</b> {un}（模型 {ver}）｜'
-            f'上檔空間 <b>{up}</b>｜評等 <b style="color:{RCOL['放空' if short else r]}">{'收支不足' if short else r}</b>{n}</div>{B}')
+            f'上檔空間 <b>{up}</b>｜評等 <b style="color:{col}">{show}</b>{n}</div>{B}')
 
 
 def box_tw(old, new):
     """地圖不列目標價（台股）或暫停評等的公司平常不放框；只有內文評等過時才放提示。"""
+    col, show = RCOL["放空" if short else r], "收支不足" if short else r   # 先取出：Python 3.11 的 f-string 不能巢狀同一種引號
     return (f'{A}<div class="pxnow" style="background:#fff;border:1px solid #e6e8eb;border-left:6px solid #c62f30;border-radius:10px;padding:10px 16px;margin:12px 0;line-height:1.6">'
             f'<b>評等（自動更新）：{new}</b><div style="font-size:13.5px;color:#c62f30;margin-top:4px">{stale_txt(old, new)}。</div></div>{B}')
 

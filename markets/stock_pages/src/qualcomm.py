@@ -97,7 +97,7 @@ sec1, banner, obs = m.core(sec1, banner, obs, f"手機與 Apple 三年流失約 
 _unadj = calc("圖1", "不做歷史倍數調整的加權目標價", (m.tp_dcf + m.tp_craw) / 2, "現金流折現與未調整同業比較各半")
 def _by_rate():
     """各種讀法依界線自動分組：會換評等的一組、不會換的一組。"""
-    al = [("照公司 FY2027 資料中心與 IoT 說法", tp_co), ("每年股數淨減 2.5%", tp_bb), ("同業只拿掉 AMD", tp_noamd), ("同業再拿掉 Broadcom", tp_two), ("目標倍數用高通自己十年中位數", tp_own10)]
+    al = [("照公司 FY2027 資料中心與 IoT 說法", tp_co), ("每年股數淨減 2.5%", tp_bb), ("同業加回 Arm（等於前版五家只拿掉 AMD）", tp_noamd), ("同業再拿掉 Broadcom", tp_two), ("目標倍數用高通自己十年中位數", tp_own10)]
     grp = {}
     for nm, v in al:
         grp.setdefault(rating(U(v)), []).append(f"{nm} {fmt(v, 0)}")

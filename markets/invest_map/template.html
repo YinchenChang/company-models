@@ -620,7 +620,7 @@ function renderInvest(){
    <div class="callout"><b>悲觀情境怎麼讀</b>${BEAR}</div>
    <div class="callout"><b>收支關卡：不通過 ${D.valuation.filter(v=>v.gate==="不通過"&&v.tier!=="未上市").length} 家</b>${GATE()}不通過：${D.valuation.filter(v=>v.gate==="不通過"&&v.tier!=="未上市").map(v=>esc(v.name)).join("、")||"無"}。${D.valuation.some(v=>v.gate==="不通過"&&v.tier==="未上市")?`未上市公司不計家數，另有 ${D.valuation.filter(v=>v.gate==="不通過"&&v.tier==="未上市").map(v=>esc(v.name)).join("、")}。`:""}${tiers("收支不足").length?`其中 ${tiers("收支不足").map(v=>esc(v.name)).join("、")} 因此改列收支不足。`:"目前沒有公司因此由買進改列收支不足。"}</div>
    ${(()=>{const fl=D.valuation.filter(v=>v.flag),ch=D.valuation.filter(v=>v.mtier&&v.vtier&&v.mtier!==v.vtier);
-     return `<div class="callout"><b>現價日期</b>${esc(D.meta.price_date)}${ch.length?`與模型建立當日相比，評等改變 ${ch.length} 家：${ch.map(v=>`${esc(v.name)} ${esc(v.mtier)}→${esc(v.vtier)}`).join("、")}。`:"換價後沒有公司評等改變。"}${esc(D.meta.rating_note||"")}${fl.length?`股價已偏離模型建立日超過 20%：${fl.map(v=>`${esc(v.name)} ${pct(v.move)}`).join("、")}，目標價尚未反映其後的財報與消息。`:""}</div>`})()}
+     return `<div class="callout"><b>現價日期</b>${esc(D.meta.price_date)}${ch.length?`與模型建立當日相比，評等改變 ${ch.length} 家：${ch.map(v=>`${esc(v.name)} ${esc(v.mtier)}→${esc(v.vtier)}`).join("、")}。`:D.meta.rating_note?"只換股價沒有讓任何公司評等改變；上游改版則有。":"換價後沒有公司評等改變。"}${esc(D.meta.rating_note||"")}${fl.length?`股價已偏離模型建立日超過 20%：${fl.map(v=>`${esc(v.name)} ${pct(v.move)}`).join("、")}，目標價尚未反映其後的財報與消息。`:""}</div>`})()}
   </div>
   <div class="panel"><div class="ph"><h3>地位 × 可投資性</h3><span class="note">右上：產業位置強、現價仍低於中心價。超出 +150% 以三角形標在上緣；太擠的不標名，停在圓點上可看。</span></div><div class="pb chart">${scatter()}</div></div>
   <div class="panel"><div class="ph"><h3>各公司評等 · ${Object.keys(order).filter(t=>cnt(t)).map(t=>`${t} ${cnt(t)}`).join(" · ")}</h3>

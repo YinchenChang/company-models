@@ -898,7 +898,7 @@ class M:
             ref = datetime.date.fromisoformat(self.px_date)
         except (AssertionError, ValueError):
             return ""
-        ds, old, guide, nod = [], [], [], []
+        ds, gd, old, guide, nod = [], [], [], [], []
         for j in range(p0 + 1, p1):
             if not isinstance(self.raw("Val", f"C{j}"), float):
                 continue
@@ -916,13 +916,17 @@ class M:
             if not d and (q := re.search(r"(?<!\d)(\d\d)-(\d\d) 財報後", x)):
                 d = datetime.date(ref.year, int(q[1]), int(q[2]))
             nm = (" " if nm[0].isascii() else "") + nm + (" " if nm[-1].isascii() else "")
-            if re.search(r"指引中|公司指引 \d|公司展望|公司 [\d-]+ 上修[^；]*展望", x):
+            by_guide = bool(re.search(r"指引中|公司指引 \d|公司展望|公司 [\d-]+ 上修[^；]*展望", x))
+            if by_guide:
                 guide.append(nm)
             if not d:
                 nod.append((nm, "財報後" in x)); continue
             ds.append(d)
             if re.search(r"早於[^；。]{0,14}財報|財報前", x) or (ref - d).days > 60:
                 old.append((nm, d)); ds.pop()
+            elif by_guide:   # 依公司指引推估的另列，不算進共識日期區間
+                gd.append(ds.pop())
+        ds = ds or gd
         if not ds:
             return ""
         z = lambda d: f"{d.month} 月 {d.day} 日"
