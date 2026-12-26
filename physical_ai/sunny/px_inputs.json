@@ -165,6 +165,33 @@
    "symbol": "603501.SS",
    "anchor": 83.910004,
    "anchor_close": 83.910004
+  },
+  {
+   "sheet": "In",
+   "cell": "E120",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "1478.HK",
+     "anchor_close": 3.58,
+     "text": "3.58"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B120",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "1478.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H120",
+   "kind": "note",
+   "symbol": "1478.HK",
+   "anchor": 3.58,
+   "anchor_close": 3.58
   }
  ]
 }

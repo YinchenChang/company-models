@@ -218,6 +218,11 @@ def _peer(folder):
     assert len(fs) == 1, fs
     wb_ = openpyxl.load_workbook(fs[0], data_only=True)
     inv_ = {r[0]: r[4] for r in wb_["In"].iter_rows(values_only=True) if isinstance(r[0], str)}
+    # 對方模型的成品可能還停在上週收盤（三檔互讀，每週只建一輪）：現價改讀這一輪的收盤檔（2026-12-26）
+    if os.environ.get("WEEKLY_PX_FILE"):
+        import csv as _c
+        _px = {r["symbol"]: float(r["close"]) for r in _c.DictReader(open(os.environ["WEEKLY_PX_FILE"], encoding="utf-8"))}
+        inv_["px"] = _px.get({"lges": "373220.KS", "samsung_sdi": "006400.KS"}[folder], inv_["px"])
     sh_, ref = list(wb_.defined_names["ebitda27_b"].destinations)[0]
     eb = wb_[sh_][ref.replace("$", "")].value
     return dict(file=os.path.relpath(fs[0], ROOT), ebitda=float(eb), **inv_)

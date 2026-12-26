@@ -161,6 +161,33 @@
    "symbol": "6594.T",
    "anchor": 1644.0,
    "anchor_close": 1644.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E113",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SKF-B.ST",
+     "anchor_close": 261.200012,
+     "text": "261.2"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B113",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SKF-B.ST"
+  },
+  {
+   "sheet": "In",
+   "cell": "H113",
+   "kind": "note",
+   "symbol": "SKF-B.ST",
+   "anchor": 261.200012,
+   "anchor_close": 261.200012
   }
  ]
 }

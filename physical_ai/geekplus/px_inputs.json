@@ -113,6 +113,47 @@
    "symbol": "2432.HK",
    "anchor": 14.4,
    "anchor_close": 14.4
+  },
+  {
+   "sheet": "In",
+   "cell": "E80",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "KGX.DE",
+     "anchor_close": 29.200001,
+     "text": "29.200001"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H80",
+   "kind": "note",
+   "symbol": "KGX.DE",
+   "anchor": 29.200001,
+   "anchor_close": 29.200001
+  },
+  {
+   "sheet": "In",
+   "cell": "E82",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "OCDO.L",
+     "anchor_close": 310.200012,
+     "text": "3.102",
+     "unit": 0.01
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H82",
+   "kind": "note",
+   "symbol": "OCDO.L",
+   "anchor": 310.200012,
+   "anchor_close": 310.200012
   }
  ]
 }

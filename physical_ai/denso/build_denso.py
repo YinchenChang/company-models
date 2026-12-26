@@ -204,24 +204,30 @@ PEERS = [("pe_mobis", "現代摩比斯 012330.KS（韓國 Tier 1）", "323000", 
 for k, lab, p, e, _v, src, acc in PEERS:
     inp(k, f"前瞻 P/E：{lab}", "x", None, f"={p}/{e}", None, "Derived", f"2026-11-20 收盤 {p}（{YCL}）÷ 模型情境 B EPS（{src}）",
         f"分母口徑：本專案模型情境 B FY2027 EPS（不是賣方共識）；會計口徑：{acc}；同業 12 月期 FY2027＝現價之後 12 個月；電裝用目標時點之後 12 個月", OWN)
-# 另四家（12 月 25 日納入中位數）：三份收盤檔沒有這四個代號，不隨每週換價；股價與盈餘的日期寫在每列。
+# 另四家（12 月 25 日納入中位數；12 月 26 日起接每週換價，代號列在 tools/physical_px/peer_prices.csv）。
 # 口徑：12 月期取 FY2027；3 月期的捷太格特依目標價邏輯換成 2026-12-23 起往後 12 個月（FY2026 98 天、FY2027 267 天）。
 MKS = "MarketScreener 估值頁（資料商共識，2026-12-24 讀取）"
 JTK_E = "(98/365*162.9+267/365*194.5)"
-PEERS4 = [("pe_mando", "HL 萬都 204320.KS（煞車、轉向、線控底盤）", "=45450/4500", 45450 / 4500,
-           "2026-12-23 收盤 45,450 韓元（韓經行情頁 12 月 24 日收盤 46,200、上漲 750 倒推）https://markets.hankyung.com/stock/204320/financial-summary ；2027 年 EPS 共識 4,500 韓元（stockanalysis.com 預估頁，2026-12-11）https://stockanalysis.com/quote/krx/204320/forecast/",
+def live4(sym, anchor):
+    """敏感度低／高用的最新收盤（build_with_px.py 以 WEEKLY_PX_FILE 傳入；沒有就用 2026-11-20 錨點）。基準值由換價掛鉤更新。"""
+    f = os.environ.get("WEEKLY_PX_FILE")
+    if not f or not os.path.exists(f): return anchor
+    import csv
+    return next((float(r["close"]) for r in csv.DictReader(open(f, encoding="utf-8")) if r["symbol"] == sym), anchor)
+PEERS4 = [("pe_mando", "HL 萬都 204320.KS（煞車、轉向、線控底盤）", "=31700/4500", live4("204320.KS", 31700) / 4500,
+           "2026-11-20 收盤 31700 韓元 ÷ 2027 年 EPS 共識 4,500 韓元（stockanalysis.com 預估頁，2026-12-11）https://stockanalysis.com/quote/krx/204320/forecast/",
            "口徑：12 月期 FY2027；K-IFRS，頁面標為調整後。其他取法約 8.5 倍（同一收盤 ÷ 11 月 6 日頁面隱含的 5,371 韓元），都低於中位數"),
-          ("pe_bwa", "BorgWarner BWA（傳動與底盤電動化）", "=8.84", 8.84,
-           MKS + "：FY2027 本益比 8.84 倍（淨利 11.1 億美元、市值 100.3 億美元；頁面沒有標股價日）https://ca.marketscreener.com/quote/stock/BORGWARNER-11950/valuation/ ；2026-12-23 收盤 49.94 美元 https://ng.investing.com/equities/borgwarner-historical-data",
+          ("pe_bwa", "BorgWarner BWA（傳動與底盤電動化）", "=8.84*46.95/49.94", 8.84 * live4("BWA", 46.95) / 49.94,
+           MKS + "：FY2027 本益比 8.84 倍（淨利 11.1 億美元、市值 100.3 億美元；頁面沒有標股價日）https://ca.marketscreener.com/quote/stock/BORGWARNER-11950/valuation/ ；× 2026-11-20 收盤 46.95 ÷ 12 月 23 日收盤 49.94 美元（分母 EPS 不變）https://ng.investing.com/equities/borgwarner-historical-data",
            "口徑：12 月期 FY2027，報告淨利。若用調整後 EPS 5.90 美元（stockanalysis.com，2026-10-30 頁面）是 8.46 倍，都低於中位數"),
-          ("pe_aptv", "Aptiv APTV（汽車電子、ADAS）", "=8.06", 8.06,
-           MKS + "：FY2027 本益比 8.06 倍（淨利 9.19 億美元、市值 75.5 億美元；頁面沒有標股價日，最近新聞 12 月 22 日）https://ca.marketscreener.com/quote/stock/APTIV-PLC-108225221/valuation/ ；2026-12-23 收盤 37.31 美元 https://www.tipranks.com/stocks/APTV/forecast",
+          ("pe_aptv", "Aptiv APTV（汽車電子、ADAS）", "=8.06*35.33/37.31", 8.06 * live4("APTV", 35.33) / 37.31,
+           MKS + "：FY2027 本益比 8.06 倍（淨利 9.19 億美元、市值 75.5 億美元；頁面沒有標股價日，最近新聞 12 月 22 日）https://ca.marketscreener.com/quote/stock/APTIV-PLC-108225221/valuation/ ；× 2026-11-20 收盤 35.33 ÷ 12 月 23 日收盤 37.31 美元（分母 EPS 不變）https://www.tipranks.com/stocks/APTV/forecast",
            "口徑：12 月期 FY2027，報告淨利。原敏感度案例用的 7.25 倍是 10 月 27 日頁面、第三季財報前、調整後盈餘；同一盈餘配 12 月 23 日收盤是 6.2 倍，都低於中位數"),
-          ("pe_jtk", "捷太格特 6473.T（轉向；日系）", "=2269/" + JTK_E, 2269 / (98 / 365 * 162.9 + 267 / 365 * 194.5),
-           "2026-12-23 收盤 2,269 日圓 https://www.tipranks.com/stocks/jp:6473/statistics ；EPS 共識 2027 年 3 月期 162.9、2028 年 3 月期 194.5 日圓（MarketScreener，2026-12-04 頁面）https://ca.marketscreener.com/quote/stock/JTEKT-CORPORATION-6491305/valuation/",
+          ("pe_jtk", "捷太格特 6473.T（轉向；日系）", "=1858.5/" + JTK_E, live4("6473.T", 1858.5) / (98 / 365 * 162.9 + 267 / 365 * 194.5),
+           "2026-11-20 收盤 1858.5 日圓；EPS 共識 2027 年 3 月期 162.9、2028 年 3 月期 194.5 日圓（MarketScreener，2026-12-04 頁面）https://ca.marketscreener.com/quote/stock/JTEKT-CORPORATION-6491305/valuation/",
            "口徑：3 月期，換算為 2026-12-23 起往後 12 個月 EPS 186.0 日圓；IFRS。另一資料商隱含 178.7 日圓，是 12.7 倍，都高於中位數")]
 for k, lab, f, _v, src, inc in PEERS4:
-    inp(k, f"前瞻 P/E：{lab}", "x", None, f, None, "Interested-party", src, inc + "。不隨每週換價", SELL)
+    inp(k, f"前瞻 P/E：{lab}（2026-11-20 收盤）", "x", None, f, None, "Interested-party", src, inc, SELL)
 def _closes():
     """收盤檔（build_with_px.py 以 WEEKLY_PX_FILE 傳入）；沒有時用 2026-11-20 錨點。敏感度範圍與反解基準用同一份收盤。"""
     import csv
@@ -236,7 +242,7 @@ PE_5 = statistics.median(PEV)            # v0.2 初次重建的口徑：只用�
 PEV += [v for _k, _l, _f, v, _s, _i in PEERS4]
 PE_MED = statistics.median(PEV)
 inp("pe_med", "同業前瞻 P/E 中位數（9 家；進 Comparable；Mobileye 口徑不同不進）", "x", round(min(PEV), 2), "=MEDIAN(" + ",".join([k for k, *_ in PEERS if k != "pe_mbly"] + [k for k, *_ in PEERS4]) + ")", round(max(PEV), 2), "Derived",
-    "9 家中位數：現代摩比斯、耐世特、舍弗勒、伯特利、拓普（本專案模型 FY2027 EPS、收盤檔最新收盤）＋ HL 萬都、BorgWarner、Aptiv、捷太格特（資料商共識，日期見各列）。未取得同日報價與預估、未納入：愛信 7259、豐田自動織機 6201、小糸 7276、Continental／Aumovio、Magna、Valeo；Bosch 未上市。Nidec 6594 以馬達為主，不列",
+    "9 家中位數：現代摩比斯、耐世特、舍弗勒、伯特利、拓普（本專案模型 FY2027 EPS、收盤檔最新收盤）＋ HL 萬都、BorgWarner、Aptiv、捷太格特（最新收盤 ÷ 資料商共識，共識日期見各列）。未取得同日報價與預估、未納入：愛信 7259、豐田自動織機 6201、小糸 7276、Continental／Aumovio、Magna、Valeo；Bosch 未上市。Nidec 6594 以馬達為主，不列",
     "12 月 25 日由五家改為九家：五家的中位數落在舍弗勒，它的 FY2027 盈餘被重組費用壓低、倍數偏高，不代表產業。五家口徑列為敏感度。低＝同業最低；高＝同業最高；不做迴歸；Mobileye 用 Non-GAAP 調整後 EPS（不扣股票報酬），與其他同業口徑不同，只列對照、不進中位數")
 inp("pe_self", "電裝現行前瞻 P/E（現價 ÷ FY2026 公司見通し EPS）", "x", None, "=px/guid_eps", None, "Derived", "現價 ÷ 149.74；資料商 2026-10-20 頁面前瞻 P/E 11.58（價 1,872，賣方 NTM）", "只作對照，不進模型", DV)
 inp("cons_tp", "賣方平均目標價（18 位；資料商 2026-10-20 頁面，第 2 季決算前）", "¥", None, 2092.78, None, "Interested-party", SAS + "：2,092.78、共識 Hold（18 位分析師）；" + INV + "（2026-09-30）：2,118.9（18 位）", "只作對照，不進模型；財報前，只作歷史對照", SELL)
@@ -948,7 +954,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - **官方報告分部是地區別**（日本、北米、欧州、アジア、その他）；預測改用公司固定揭露的七個製品別營收（有報「製品別売上収益」），地區分部只作 FY2025 實績對帳，沒有逐年預測。製品別與子列都沒有揭露利益，利益率在全公司層級建模。
 - **未找到**：FY2023 的製品別營收與無形資產取得（FY2023 FCFF 不計）；FY2024 的地區別營收；ADAS 與 FA 的實績營收（只有公司說明值）、利益與客戶別；營運資金逐年明細；受限現金餘額（未單列）；上市持股的取得成本（出售稅負以三成計）；賣方逐年共識 EPS。
 - **持有股權是承重項**：其他金融資產（以股權為主）＝非流動 1,750.5 扣衍生性資產與組成不明約 50（十億日圓，2026-09-30；2026-03-31 上市 1,515.2、其中豐田汽車 1,431.2，非上市約 254 按帳面計入）以 {inv('inv_k'):.0%} 計入，每股 {g(f"B{VR['invps']}"):,.0f} 日圓，只在 DCF 腿；評價日之後的股價變動未追蹤。
-- **同業倍數**：{peers}（中位數 {inv('pe_med'):.2f} 倍；Mobileye 為 Non-GAAP 調整後 EPS，口徑不同，只列對照、不進中位數）。口徑都是往後約 12 個月：前五家分子是 {PXD} 收盤、分母是本專案個股模型情境 B FY2027 EPS（不是賣方共識）；HL 萬都、BorgWarner、Aptiv 是資料商 FY2027 共識；捷太格特為 3 月期，已換算成 12 月 23 日起往後 12 個月。電裝乘目標時點之後 12 個月的 EPS（FY2027 約四分之一、FY2028 約四分之三）。**另四家不在每週收盤檔**：股價是 12 月 23 日收盤（BorgWarner、Aptiv 直接用資料商頁面的 FY2027 倍數，頁面沒有標股價日），盈餘共識日期為 12 月 4 日到 24 日，不隨每週換價，更新時要手動重抓。**12 月 25 日由五家改為九家**：五家的中位數落在舍弗勒，它的 FY2027 盈餘被重組費用壓低、倍數偏高，不代表產業。九家的中位數落在耐世特；另四家換用其他資料商的盈餘，中位數都不變。若仍用原五家：中位數 {c5['set'].split('＝')[1]} 倍，加權目標價 {f0(c5['tp'])} 日圓（{pc(c5['up'])}）、{c5['rt']}。未取得同日報價與預估、未納入：愛信 7259、豐田自動織機 6201、小糸 7276、Continental／Aumovio、Magna、Valeo；Bosch 未上市。日系只有捷太格特一家。相對倍數係數 1.00（未調整）。
+- **同業倍數**：{peers}（中位數 {inv('pe_med'):.2f} 倍；Mobileye 為 Non-GAAP 調整後 EPS，口徑不同，只列對照、不進中位數）。口徑都是往後約 12 個月：前五家分子是 {PXD} 收盤、分母是本專案個股模型情境 B FY2027 EPS（不是賣方共識）；HL 萬都、BorgWarner、Aptiv 是資料商 FY2027 共識；捷太格特為 3 月期，已換算成 12 月 23 日起往後 12 個月。電裝乘目標時點之後 12 個月的 EPS（FY2027 約四分之一、FY2028 約四分之三）。**另四家自 12 月 26 日起也隨每週收盤更新**，盈餘共識日期為 12 月 4 日到 24 日。**12 月 25 日由五家改為九家**：五家的中位數落在舍弗勒，它的 FY2027 盈餘被重組費用壓低、倍數偏高，不代表產業。九家的中位數落在耐世特；另四家換用其他資料商的盈餘，中位數都不變。若仍用原五家：中位數 {c5['set'].split('＝')[1]} 倍，加權目標價 {f0(c5['tp'])} 日圓（{pc(c5['up'])}）、{c5['rt']}。未取得同日報價與預估、未納入：愛信 7259、豐田自動織機 6201、小糸 7276、Continental／Aumovio、Magna、Valeo；Bosch 未上市。日系只有捷太格特一家。相對倍數係數 1.00（未調整）。
 - **公司見通し EPS 口徑**：短信 149.74 日圓以期中平均股數計；本模型 FY2026 EPS 以 2026-09-30 股數計為 {P[f"F{B_['eps']}"].value:,.1f} 日圓。2026-10-30 起的買回（上限 2,000 億日圓）不扣股數也不扣現金。
 - DCF：WACC {D['B7'].value*100:.2f}%、永續成長率 {D['B8'].value*100:.2f}%；情境 B 終值占企業價值 {g(f"B{VR['tvb']}")*100:.0f}%。β {inv('beta'):.3f}＝電裝自身（0.742）與同業五家（九家中有本專案模型的五家）中位數（1.241）的中位數；只用自身時為 v0.1 的 0.742。β 的同業也改用九家時為 0.928，加權目標價 {f0(cb9['tp'])} 日圓（{pc(cb9['up'])}）、{cb9['rt']}。**WACC 9% 時**（Sens `wacc_ovr`）：加權目標價 {f0(w9['tp'])} 日圓，估值評等 {w9['rt']}。
 - **終值倍數**：模型終值是 FY2032 年底次年稅後營業利益的 {D[f"B{DR['B']['mtv']}"].value:.1f} 倍（DCF 標準公式、RONIC＝WACC 的結果），現價隱含的同口徑倍數只有 {D[f"B{DR['B']['mnow']}"].value:.1f} 倍。終值若維持現在的倍數，加權目標價 {f0(cM['tp'])} 日圓（{pc(cM['up'])}）、{cM['rt']}。
@@ -1008,7 +1014,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 |---|---|
 | FY2030 營業利益率（opmt）與調整（madj） | 季度營業利益增減分析（材料費、合理化、價格轉嫁）；FY2027 公司見通し |
 | 持有股權計入比例（inv_k） | 豐田汽車股價、政策保有株出售金額與出售益 |
-| 同業 P/E（pe_med） | 同業股價與各模型 EPS 改版；另四家的股價與共識（手動更新）；愛信、小糸同日報價（取得後納入） |
+| 同業 P/E（pe_med） | 同業股價與各模型 EPS 改版；另四家的盈餘共識（手動更新）；愛信、小糸同日報價（取得後納入） |
 | 折現率（beta、wacc_adj） | 股價 β、日本國債利率、公司債利率 |
 | 製品別成長（gel、gpt、gth） | 製品別売上収益（每年有報）、豐田集團產量 |
 | ADAS（adk、adas_fy25） | 公司 ADAS 營收說明、日系車廠 ADAS 搭載率、線 2 中國智能內容市場 |

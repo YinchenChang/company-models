@@ -195,6 +195,60 @@
    "symbol": "SHA0.DE",
    "anchor": 4.83,
    "anchor_close": 4.83
+  },
+  {
+   "sheet": "In",
+   "cell": "E111",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SKF-B.ST",
+     "anchor_close": 261.200012,
+     "text": "261.2"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B111",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SKF-B.ST"
+  },
+  {
+   "sheet": "In",
+   "cell": "H111",
+   "kind": "note",
+   "symbol": "SKF-B.ST",
+   "anchor": 261.200012,
+   "anchor_close": 261.200012
+  },
+  {
+   "sheet": "In",
+   "cell": "E112",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "FR.PA",
+     "anchor_close": 10.4,
+     "text": "10.4"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B112",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "FR.PA"
+  },
+  {
+   "sheet": "In",
+   "cell": "H112",
+   "kind": "note",
+   "symbol": "FR.PA",
+   "anchor": 10.4,
+   "anchor_close": 10.4
   }
  ]
 }

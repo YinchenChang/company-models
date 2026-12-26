@@ -141,6 +141,33 @@
    "symbol": "2590.HK",
    "anchor": 5.405,
    "anchor_close": 5.405
+  },
+  {
+   "sheet": "In",
+   "cell": "E99",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "KARN.SW",
+     "anchor_close": 216.5,
+     "text": "216.5"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B99",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KARN.SW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H99",
+   "kind": "note",
+   "symbol": "KARN.SW",
+   "anchor": 216.5,
+   "anchor_close": 216.5
   }
  ]
 }
