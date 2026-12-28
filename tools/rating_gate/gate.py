@@ -224,7 +224,7 @@ def main():
         sys.exit(1 if check_list(a[a.index("--list") + 1]) else 0)
     keys = [x for x in a[a.index("--only") + 1:] if not x.startswith("--")] if "--only" in a else None
     if "--base" in a:
-        ch = subprocess.run(["git", "diff", "--name-only", a[a.index("--base") + 1] + "...HEAD"], cwd=X.ROOT, capture_output=True, text=True, check=True).stdout.split()
+        ch = subprocess.run(["git", "-c", "core.quotepath=off", "diff", "--name-only", a[a.index("--base") + 1] + "...HEAD"], cwd=X.ROOT, capture_output=True, text=True, check=True).stdout.split()
         keys = [k for k in (X.PREFIX[u[0]] + u[1] for u in X.universe()) if any(c.startswith((k + "/dist/", k + "/data/")) for c in ch)]
         if not keys:
             print("這個 PR 沒有改到任何評等的模型。"); return
