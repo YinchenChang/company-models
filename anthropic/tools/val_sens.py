@@ -71,6 +71,8 @@ FULL = [
      ({f"nc_ratio_{y}": "lo" for y in (2027, 2028, 2029, 2030)}, None), "費用率高端", "費用率低端", None),
     ("price", "API 牌價每年降 35%／25%（基準 15%）", ({"price_chg": "lo"}, None), ({"price_chg": -0.25}, None), "每年降 35%", "每年降 25%", None),
     ("fee", "雲端平台抽成率 30%（基準 16%）", ({"partner_fee_rate": "hi"}, None), None, "30%", "基準（16%）", None),
+    ("spx", "SpaceX 合約改回每月 12.5 億美元（v0.3.1 讀法）", None, ({"s1f_spacex_fee_switch": 0}, None), "基準（S-1/A：每月 31 億）", "每月 12.5 億", None),
+    ("spxgw", "SpaceX 合約每 GW 年付款 50／18.1（十億美元；只影響換算電力）", ({"spacex_gw_price": "hi"}, None), ({"spacex_gw_price": "lo"}, None), "50", "18.1", None),
 ]
 
 

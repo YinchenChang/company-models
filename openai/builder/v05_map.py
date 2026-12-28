@@ -801,6 +801,7 @@ def build_map(data=None, write_registry=False) -> Recorder:
     # ══ v0.6.7（工作單 20261212）：2026 Q3 實績與 11 月落後內部目標（只登錄與對照，不回饋基準）══
     _v067(R)
     _v069(R)
+    _v0610(R)
 
     R.traced = source_rules.trace_sources(R.src_rows)      # H2：「同上」追溯為實際出處
     finalize_ids(R, write_registry)
@@ -1217,6 +1218,14 @@ def _v069(R: Recorder):
     """v0.6.9：SRC_OAI 2 列（2025 上半年營收；2026-03 API 每分鐘 token）。只登錄與對照，不被任何計算頁引用；內容由 data/inputs/src.csv 擁有。"""
     for key, metric, val, unit in (("a", "營收：2025 上半年", 4.3, "$B"), ("b", "API 每分鐘處理 token：2026-03", 15.0, "B tok/min")):
         R.src(f"v0.6.9/{key}", metric, vlit=val, unit=unit, tag="Interested-party", source="見 data/inputs/src.csv")
+
+
+def _v0610(R: Recorder):
+    """v0.6.10：Oracle 合約逐年計費容量比例（Andy 2026-12-28）；付款與供給 GW 同乘。內容由 data/inputs/inp.csv 擁有。"""
+    for y, v, lo in ((2025, 0, 0), (2026, 0, 0), (2027, 0.44, 0.19), (2028, 1, 0.76), (2029, 1, 1), (2030, 1, 1)):
+        R.inp("v0.6.10/oracleRamp", "Oracle 合約：當年平均計費容量占合約容量", index=str(y), unit="比例", vlit=v, tag="Derived", decision="Andy 2026-12-28", status="v0.6.10 新增", meta=False,
+              note="見 data/inputs/inp.csv")
+        R.inp_rows[-1]["lo"], R.inp_rows[-1]["hi"] = lo, {2027: 0.52}.get(y, v)
 
 
 def coverage_report(R: Recorder):
