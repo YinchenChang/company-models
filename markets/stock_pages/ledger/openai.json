@@ -3,7 +3,7 @@
   "page": "OpenAI",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "OpenAI 收支模型 v0.6.9（2026-12-26）",
+  "value": "OpenAI 收支模型 v0.6.10（2026-12-28）",
   "source": "README!A1"
  },
  {
@@ -66,7 +66,7 @@
   "page": "OpenAI",
   "fig": "圖1",
   "label": "算力成本（現金口徑） 2027",
-  "value": 141.726031746032,
+  "value": 108.126031746032,
   "source": "Funding!F9"
  },
  {
@@ -192,7 +192,7 @@
   "page": "OpenAI",
   "fig": "圖1",
   "label": "差額（營收 − 全成本） 2027",
-  "value": -128.10731963537,
+  "value": -94.50731963537,
   "source": "Funding!F12"
  },
  {
@@ -234,7 +234,7 @@
   "page": "OpenAI",
   "fig": "圖8",
   "label": "自由現金流 2027",
-  "value": -116.01731963537,
+  "value": -82.41731963537,
   "source": "Funding!F13"
  },
  {
@@ -276,7 +276,7 @@
   "page": "OpenAI",
   "fig": "圖1",
   "label": "全成本（含股權報酬） 2027",
-  "value": 171.943842226032,
+  "value": 138.343842226032,
   "source": "Cost!F87"
  },
  {
@@ -318,7 +318,7 @@
   "page": "OpenAI",
   "fig": "圖2",
   "label": "覆蓋率（營收 ÷ 全成本） 2027",
-  "value": 0.254946743210703,
+  "value": 0.31686645307306,
   "source": "Cost!F98"
  },
  {
@@ -360,7 +360,7 @@
   "page": "OpenAI",
   "fig": "圖2",
   "label": "每 VR 等值 GW 營收 2027",
-  "value": 7.32377860612628,
+  "value": 10.0312081274211,
   "source": "Cost!F90"
  },
  {
@@ -402,7 +402,7 @@
   "page": "OpenAI",
   "fig": "圖2",
   "label": "每 VR 等值 GW 全成本 2027",
-  "value": 28.7266999919018,
+  "value": 31.6575264756987,
   "source": "Cost!F94"
  },
  {
@@ -444,7 +444,7 @@
   "page": "OpenAI",
   "fig": "圖2",
   "label": "每 VR 等值 GW 算力成本 2027",
-  "value": 23.6782029661695,
+  "value": 24.7427182708978,
   "source": "Cost!F91"
  },
  {
@@ -486,7 +486,7 @@
   "page": "OpenAI",
   "fig": "圖3",
   "label": "經濟口徑差額 2027",
-  "value": -102.20328441307,
+  "value": -68.6032844130701,
   "source": "Cost!F103"
  },
  {
@@ -864,7 +864,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "總需求 GW 2027",
-  "value": 8.40309225191219,
+  "value": 6.13509225191218,
   "source": "Compute!F73"
  },
  {
@@ -906,7 +906,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發 GW 2027",
-  "value": 7.49009337603174,
+  "value": 5.22209337603173,
   "source": "Compute!F72"
  },
  {
@@ -990,7 +990,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "供給 GW 合計 2027",
-  "value": 9.33676916879132,
+  "value": 6.81676916879132,
   "source": "Compute!F87"
  },
  {
@@ -1032,7 +1032,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "閒置 GW 2027",
-  "value": 0.933676916879132,
+  "value": 0.681676916879132,
   "source": "Compute!F90"
  },
  {
@@ -1116,7 +1116,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "供給：Oracle 2027",
-  "value": 4.5,
+  "value": 1.98,
   "source": "Compute!F80"
  },
  {
@@ -1158,7 +1158,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發算力成本 2027",
-  "value": 113.694704495906,
+  "value": 82.8316494480429,
   "source": "Cost!F73"
  },
  {
@@ -1200,7 +1200,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "推論算力成本 2027",
-  "value": 13.8587240755225,
+  "value": 14.4817791233856,
   "source": "Cost!F74"
  },
  {
@@ -1242,7 +1242,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占全部營運成本 2027",
-  "value": 0.71350909058921,
+  "value": 0.663711792110179,
   "source": "Cost!F79"
  },
  {
@@ -1284,7 +1284,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "合約實付合計 2027",
-  "value": 111.726031746032,
+  "value": 78.1260317460317,
   "source": "Cost!F23"
  },
  {
@@ -1368,7 +1368,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "合約實付：Oracle 2027",
-  "value": 60.0,
+  "value": 26.4,
   "source": "Cost!F18"
  },
  {
@@ -1445,7 +1445,7 @@
   "page": "OpenAI",
   "fig": "圖8",
   "label": "當年外部資金需求 2027",
-  "value": 38.4332494120481,
+  "value": 4.83324941204805,
   "source": "Funding!F29"
  },
  {
@@ -1480,28 +1480,28 @@
   "page": "OpenAI",
   "fig": "圖8",
   "label": "累計外部資金需求 2027",
-  "value": 38.4332494120481,
+  "value": 4.83324941204805,
   "source": "Funding!F31"
  },
  {
   "page": "OpenAI",
   "fig": "圖8",
   "label": "累計外部資金需求 2028",
-  "value": 173.311380534672,
+  "value": 139.711380534672,
   "source": "Funding!G31"
  },
  {
   "page": "OpenAI",
   "fig": "圖8",
   "label": "累計外部資金需求 2029",
-  "value": 310.936002727395,
+  "value": 277.336002727395,
   "source": "Funding!H31"
  },
  {
   "page": "OpenAI",
   "fig": "圖8",
   "label": "累計外部資金需求 2030",
-  "value": 442.844811653528,
+  "value": 409.244811653528,
   "source": "Funding!I31"
  },
  {
@@ -1515,28 +1515,28 @@
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（計入 Amazon 條件式） 2027",
-  "value": 3.43324941204808,
+  "value": 0.0,
   "source": "Funding!F43"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（計入 Amazon 條件式） 2028",
-  "value": 138.311380534672,
+  "value": 104.711380534672,
   "source": "Funding!G43"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（計入 Amazon 條件式） 2029",
-  "value": 275.936002727395,
+  "value": 242.336002727395,
   "source": "Funding!H43"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（計入 Amazon 條件式） 2030",
-  "value": 407.844811653528,
+  "value": 374.244811653528,
   "source": "Funding!I43"
  },
  {
@@ -1550,28 +1550,28 @@
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（管理層目標達成） 2027",
-  "value": 20.7527971466667,
+  "value": 0.0,
   "source": "Reverse!F53"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（管理層目標達成） 2028",
-  "value": 92.6501994713753,
+  "value": 59.0501994713752,
   "source": "Reverse!G53"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（管理層目標達成） 2029",
-  "value": 92.6501994713753,
+  "value": 59.0501994713752,
   "source": "Reverse!H53"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "累計外部資金需求（管理層目標達成） 2030",
-  "value": 92.6501994713753,
+  "value": 59.0501994713752,
   "source": "Reverse!I53"
  },
  {
@@ -1592,7 +1592,7 @@
   "page": "OpenAI",
   "fig": "圖3",
   "label": "自由現金流（管理層目標達成） 2027",
-  "value": -99.7738422260318,
+  "value": -66.1738422260318,
   "source": "Reverse!F47"
  },
  {
@@ -1760,7 +1760,7 @@
   "page": "OpenAI",
   "fig": "圖3",
   "label": "五年自由現金流合計（管理層目標達成）",
-  "value": -115.778802408074,
+  "value": -82.1788024080743,
   "source": "Reverse!D57"
  },
  {
@@ -1774,21 +1774,21 @@
   "page": "OpenAI",
   "fig": "圖3",
   "label": "五年自由現金流合計（模型基準）",
-  "value": -559.844811653528,
+  "value": -526.244811653528,
   "source": "Reverse!D62"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "反向讀法 − 簡報（五年自由現金流）",
-  "value": 162.221197591926,
+  "value": 195.821197591926,
   "source": "Reverse!D59"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "差異其中：算力",
-  "value": 48.9028571428571,
+  "value": 82.5028571428571,
   "source": "Reverse!D60"
  },
  {
@@ -1802,14 +1802,14 @@
   "page": "OpenAI",
   "fig": "圖1",
   "label": "2026–2030 差額合計",
-  "value": -630.779631653528,
+  "value": -597.179631653528,
   "source": "本頁計算：Funding 差額 2026–2030 相加"
  },
  {
   "page": "OpenAI",
   "fig": "圖3",
   "label": "2026–2030 經濟口徑差額合計",
-  "value": -476.724320493542,
+  "value": -443.1243204935421,
   "source": "本頁計算：Cost 經濟口徑差額 2026–2030 相加"
  },
  {
@@ -1837,7 +1837,7 @@
   "page": "OpenAI",
   "fig": "圖7",
   "label": "研發占總需求 GW 2027",
-  "value": 0.8913496545664259,
+  "value": 0.851184165063551,
   "source": "本頁計算：研發 GW ÷ 總需求 GW"
  },
  {
@@ -1921,7 +1921,7 @@
   "page": "OpenAI",
   "fig": "表6",
   "label": "Wattonomics 快照版本",
-  "value": "v0.5.0｜20261226_Wattonomics_v0.5.0.xlsx",
+  "value": "v0.5.3｜20261228_Wattonomics_v0.5.3.xlsx",
   "source": "Coord!C18"
  },
  {
@@ -1998,7 +1998,7 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業成本 2027",
-  "value": 13.8587240755225,
+  "value": 14.4817791233856,
   "source": "PL!G8"
  },
  {
@@ -2040,7 +2040,7 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利 2027",
-  "value": 40.9369291628047,
+  "value": 40.3138741149415,
   "source": "PL!G9"
  },
  {
@@ -2082,7 +2082,7 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "毛利率 2027",
-  "value": 0.747083513810017,
+  "value": 0.735712994233341,
   "source": "PL!G10"
  },
  {
@@ -2124,7 +2124,7 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業費用 2027",
-  "value": 169.044248798175,
+  "value": 134.821193750312,
   "source": "PL!G11"
  },
  {
@@ -2166,7 +2166,7 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業利益 2027",
-  "value": -128.10731963537,
+  "value": -94.50731963537,
   "source": "PL!G12"
  },
  {
@@ -2208,7 +2208,7 @@
   "page": "OpenAI",
   "fig": "表5",
   "label": "營業利益率 2027",
-  "value": -2.33791025500111,
+  "value": -1.72472293056389,
   "source": "PL!G13"
  },
  {

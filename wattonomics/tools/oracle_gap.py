@@ -5,7 +5,7 @@ import csv, json, os, sys
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SEED = os.path.join(ROOT, "wattonomics/builder/seed/gap_models_v0.5.2.json")   # 與活頁簿 In Y9 同一次取數
+SEED = os.path.join(ROOT, "wattonomics/builder/seed/gap_models_v0.5.3.json")   # 與活頁簿 In Y9 同一次取數
 IT25 = 25.8        # FY2025 每 IT GW 設備成本（十億美元；H100 與 GB200 之間，只影響 2026 年的時差項）
 FYM = 5 / 12       # 財年 5 月底結束：曆年＝本財年 5/12 ＋ 下一財年 7/12
 

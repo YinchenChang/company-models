@@ -191,7 +191,7 @@ FUND = os.path.join(HERE, "seed", "funding_v0.1.4.json")        # tools/import_f
 CAMPUS_ADD = sorted(__import__("glob").glob(os.path.join(HERE, "seed", "campus_v*_add.json")))   # v0.1.2 起新增的 T2 園區列（各版一檔；園區候選回查＋獨立抽查後合併；值之後由 Excel 讀回）
 SEG = os.path.join(ROOT, "markets", "invest_map", "data", "segments_ai_semis_v0.2.3.csv")   # AI半導體 次產業比例（最新版）
 SEG_COMMIT = "5dea5c8"
-GAPSEED = os.path.join(HERE, "seed", "gap_models_v0.5.2.json")   # v0.5.2：Oracle v0.7.1 重取（--only orcl；其餘 10 家與 v0.5.0 種子逐值相同）； v0.5.0：11 家全部重取現行個股模型，並加 Oracle、CoreWeave 自己的容量（mw）； v0.4.2：Oracle v0.7.0 重取（--only orcl；其餘 10 家與 v0.4.1 種子逐值相同）； v0.4.1：Oracle v0.6.1 重取（--only orcl；其餘 10 家與 v0.3.6 種子逐值相同）； v0.3.6：OpenAI v0_6_6、Anthropic v0_2_3、WhiteFiber v0.4.2 重取（--only oai,ant,wyfi；Y9 值與 v0.3.5 種子逐值相同，只換檔名與 commit）； v0.3.5 ⑥：11 家全部重取（Meta、Oracle 列位修正、Anthropic v0_2_2、OpenAI／Anthropic 營業現金流不加回自有資本支出）；v0.3.4：   # v0.3.4：CoreWeave v5.0.3、Nebius v0.6.1、WhiteFiber v0.4.1 改讀 Thesis／CF 頁（--only crwv,nbis,wyfi；其餘同 v0.2.1 種子）   # v0.2.1 W4：Anthropic 改 v0.1.8（其餘同 v0.1.8 種子）   # tools/import_gap_models.py：Gap 頁個股模型基準值（In Y9 首建；--refresh-y9 時改以本檔覆寫 Y9）
+GAPSEED = os.path.join(HERE, "seed", "gap_models_v0.5.3.json")   # v0.5.3：OpenAI v0.6.10、Anthropic v0.3.2 重取（--only oai,ant；其餘 9 家與 v0.5.2 種子逐值相同）；v0.5.2：Oracle v0.7.1 重取（--only orcl；其餘 10 家與 v0.5.0 種子逐值相同）； v0.5.0：11 家全部重取現行個股模型，並加 Oracle、CoreWeave 自己的容量（mw）； v0.4.2：Oracle v0.7.0 重取（--only orcl；其餘 10 家與 v0.4.1 種子逐值相同）； v0.4.1：Oracle v0.6.1 重取（--only orcl；其餘 10 家與 v0.3.6 種子逐值相同）； v0.3.6：OpenAI v0_6_6、Anthropic v0_2_3、WhiteFiber v0.4.2 重取（--only oai,ant,wyfi；Y9 值與 v0.3.5 種子逐值相同，只換檔名與 commit）； v0.3.5 ⑥：11 家全部重取（Meta、Oracle 列位修正、Anthropic v0_2_2、OpenAI／Anthropic 營業現金流不加回自有資本支出）；v0.3.4：   # v0.3.4：CoreWeave v5.0.3、Nebius v0.6.1、WhiteFiber v0.4.1 改讀 Thesis／CF 頁（--only crwv,nbis,wyfi；其餘同 v0.2.1 種子）   # v0.2.1 W4：Anthropic 改 v0.1.8（其餘同 v0.1.8 種子）   # tools/import_gap_models.py：Gap 頁個股模型基準值（In Y9 首建；--refresh-y9 時改以本檔覆寫 Y9）
 GP = ["msft", "googl", "amzn", "meta", "orcl", "crwv", "nbis", "wyfi", "xai", "oai", "ant"]   # Gap 頁：11 家代表玩家（本專案覆蓋，不含中國；Andy 2026-10-31 12:58）
 GPN = {"msft": "Microsoft", "googl": "Alphabet", "amzn": "Amazon", "meta": "Meta", "orcl": "Oracle", "crwv": "CoreWeave", "nbis": "Nebius",
        "wyfi": "WhiteFiber", "xai": "SpaceX／xAI", "oai": "OpenAI", "ant": "Anthropic"}
@@ -649,8 +649,8 @@ def main():
     r += 1
     sec("S17. v0.5.0 模型商使用的算力：個股模型供給 GW（合約＋自建，年平均；只作對照，不進市場 GW）")
     hdr(IN, r, ["鍵", "項目", "口徑", "單位", "標記", "來源 ID", "說明"] + [str(y) for y in YEARS]); r += 1
-    for k_, lab_, f_, cell_, v_ in (("usr_oai_m", "OpenAI 供給 GW 合計（合約＋自建；年平均）", "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx", "Compute!E87:J87", (1.22960317460317, 2.83420634920635, 9.33676916879132, 11.5383118108672, 14.0383241866794, 16.0901396295613)),
-                                    ("usr_ant_m", "Anthropic 供給 GW 合計（合約＋自建；年平均）", "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx", "Compute!E91:J91", (0.879682997118156, 3.03517419080544, 10.2491477254241, 13.9983813047659, 13.4900618190931, 13.4512592450615))):
+    for k_, lab_, f_, cell_, v_ in (("usr_oai_m", "OpenAI 供給 GW 合計（合約＋自建；年平均）", "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx", "Compute!D87:I87", (1.22960317460317, 2.83420634920635, 6.81676916879132, 11.5383118108672, 14.0383241866794, 16.0901396295613)),
+                                    ("usr_ant_m", "Anthropic 供給 GW 合計（合約＋自建；年平均）", "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx", "Compute!D91:I91", (0.879682997118156, 2.61286172937862, 9.58645850910255, 13.2266901919758, 13.3649656506347, 13.4512592450615))):
         yrow(k_, lab_, "IT", "GW", "Derived（個股模型）", "SRC_GL_315", f"{f_} {cell_}；含尚未揭露站點的合約量，與本頁年底報導值口徑不同（年平均對年底），不可相減", dict(zip((str(y) for y in range(2025, 2031)), v_)), fmt="0.000")
     # ---- S19（v0.5.1）：Anthropic 直接向 Broadcom 取得的 TPU。放在頁尾，既有列位不動 ----
     r += 1
@@ -3738,6 +3738,12 @@ def main():
          "decision": "tools/import_gap_models.py --only orcl → builder/seed/gap_models_v0.5.2.json。FY2028 資本支出合計 71.55 → 94.90、AI 63.28 → 86.64（十億美元），營業現金流 FY2028 73.82 → 79.84、FY2029–32 各少 1.0–1.2；FY2027 與 FY2029 以後的資本支出、已連網容量不變。原因：舊版假設 FY2028 有 35% 設備款已在 FY2027 付掉，但 FY2027 的資本支出裝不下；新版用設備總帳，漏記約 23（推估，區間 0–48，隨已入帳未連網設備的取值而定）。只影響 Oracle 的資金缺口與由資本支出推得的對照 GW；主路徑用已連網容量，市場 GW 不變。GL01-140 的拆解隨之改為四項，「設備預付款漏記」一項消失。另修 Compare 頁「AI 占比低／高、lag_bldg 低／高」四列：原本把 Oracle、CoreWeave 的資本支出推算也算進差額，但這兩家主路徑用容量，現在排除（只供對照，不影響基準與閱讀頁）。",
          "date": "2026-12-26", "quote": "上下游串 2026-12-26 23:33：Oracle v0.7.1 已併入整合分支，請升 v0.5.2 換寫回值", "status": "執行（上游值換新，不是判斷類）"},
     ]
+    # ---- v0.5.3（OpenAI、Anthropic 兩份大合約改基準）----
+    decisions += [
+        {"id": "GL01-143", "cat": "判斷", "item": "In Y9 OpenAI、Anthropic 改讀新版個股模型（SpaceX 月費、Oracle 交付速度）",
+         "decision": "tools/import_gap_models.py --only oai,ant → builder/seed/gap_models_v0.5.3.json。OpenAI v0.6.10：付給 Oracle 的錢與電力照交付速度，2027 年營業現金流 −116.0 → −82.4。Anthropic v0.3.2：付給 SpaceX 的月費 12.5 → 31 億美元，營業現金流 2026–2029 年 10.3／−17.5／−16.3／39.5 → 6.8／−32.4／−29.9／21.3（十億美元）。只影響資金缺口與模型商使用算力對照；市場 GW 不變。",
+         "date": "2026-12-28", "quote": "Andy 2026-12-28 決定卡「要不要改兩份大合約的基準，並重建 Nomics？」選「兩份都改」", "status": "執行"},
+    ]
     QB39 = "工作單 20261118 三層對帳 watt PR 乙 C4b（原草稿 PR #658，版號原為 v0.3.8）；Andy 2026-11-19 18:11「把这些依序做完」（#658 以新版為底重做成 v0.3.9；Gap 頁修法 Andy 19:16 選定改讀實績、19:29 決定合併）"
     decisions += [
         {"id": "GL01-126", "cat": "判斷", "item": "Gap 頁歷史年（2024–2025）AI 資本支出改讀實績（H1）",
@@ -3928,6 +3934,7 @@ def main():
         ("v0.5.0（2026-12-26；五個 Nomics 總檢查）：11 家公司輸入全部換現行個股模型；AI 占比用各公司自己的數字；Oracle、CoreWeave 改用個股模型容量；2030 年由玩家加總；2030 年四大雲端折減改 0% 並加總開關；中國、有不可抗力報導的站點、內插的合約量與超出主路徑的站點量移出證據比例分子，並另出不含中國的 GW；新增年底在役淨額；NVIDIA 對帳點滾入第三季；OpenAI 2026 融資剔除尚未簽約的 NVIDIA 擔保 105；Siliconomics 對照改 v0.25。Decisions GL01-130 至 GL01-138。敏感度 data/gw_sensitivity_v0.5.0.csv。", False),
         ("v0.5.1（2026-12-26）：新增買方「Anthropic 直接採購 TPU」（Broadcom 供貨、另設公司持有；2027 年 +0.97、2028 年 +0.80 GW，區間見 In S19），取代恆為 0 的「Anthropic 自建」列；證據比例分母隨之變大、分子不變；NVIDIA 對帳點的 NVIDIA GW 不因此改變。同時換讀 Siliconomics v0.26（只動 NVIDIA 占比與每 GW 內容；市場年新增 2026–2030 年各 +0.09／+0.10／−0.02／−0.10／−0.10 GW）。Oracle 7.4 對 4.8 GW 拆解寫入 GL01-140；更正 NVIDIA 占比的說明（GL01-141）。其他輸入未動。Decisions GL01-139 至 GL01-141。敏感度 data/gw_sensitivity_v0.5.1.csv。", False),
         ("v0.5.2（2026-12-26）：Oracle 個股模型 v0.7.0 → v0.7.1 寫回值換新：FY2028 資本支出合計 71.55 → 94.90、AI 63.28 → 86.64（十億美元），營業現金流 FY2028 起跟著變。這一項只動 Oracle 的資金缺口與 11 家合計，不動市場 GW。同時換讀 Siliconomics v0.26 定案值（2027 年基準 27.8 GW）：晶片世代組合改變每 GW 成本，市場年新增 2026–2030 年各 0／+0.02／−0.03／−0.09／−0.10 GW。Oracle 7.4 對資本支出推得值的拆解重算。Compare 頁四列敏感度排除 Oracle、CoreWeave。Decisions GL01-142。", True),
+        ("v0.5.3（2026-12-28；Andy 選「兩份都改」）：換讀 OpenAI v0.6.10（付 Oracle 照交付速度）與 Anthropic v0.3.2（付 SpaceX 每月 31 億美元）。只動兩家的資金缺口、11 家合計與使用算力對照；市場 GW 不變。Decisions GL01-143。", True),
         ("v0.3.1（2026-11-14）：三層基準協調規則 v1.1 落地（工作單 20261114_Wattonomics_v0.3.1.md）——Z2 Compare H1 ④ 覆蓋缺口兩讀法（原值 4.81、實績下限 3.03；扣 Oracle 重疊另列；不入基準）；Z3 SIL_In 讀 Siliconomics v0.18、H3 逐年協調狀態（門檻 50%、對帳中）、H4 ④＋W2 調整後比值、F 節 NVIDIA 每 GW 營收區間與指引只作參照（W-3）、H5 五家資本支出與 Siliconomics 顆數並排（W-4）；Z4 新名稱 WIF_Evidence_2026–2030（規則 v1.1 全市場分母；舊 WIF_Coverage 保留）；Checks E-K1。Z1 財報季證據經未參與代理核對：IREN Childress H2–4 延至 2027-01 入基準（T2 擴為 150 MW、M＝1；mw_neo 2026 扣 150、總量不增），Nebius 延遲只追蹤；CoreWeave、Nebius Q1–Q3 實績入證據比例。Decisions GL01-84 至 GL01-92。報告 docs/verify/20261114_v0.3.1_build.md。", True),
         ("顏色：藍字＝輸入；黑字＝公式；綠字＝跨頁或外部鏡像；淡黃底＝關鍵輸出；亮黃底＝待證據或預設待決。", False),
         ("Excel 優先：要改輸入，直接改 In 頁藍字；builder 重建時讀回（--base）。公式頁不要手改。下游只讀 Interface 的 WIF_ 名稱（經快照）。", False),

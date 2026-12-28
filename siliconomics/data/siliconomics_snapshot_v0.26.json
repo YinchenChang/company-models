@@ -2,7 +2,7 @@
  "source": {
   "file": "20261226_Siliconomics_v0.26.xlsx",
   "version": "v0.26",
-  "sha256": "91b4075dd6cca43e6358c8f7703cb8c7a15d45817d2f93b7553f4c049b2a97a3",
+  "sha256": "3ce534790fd00c423944caf5a2ee11b6c2b568279177a1cfc4961099888bb357",
   "note": "Siliconomics 快照；下游只讀本檔。SGOV_Errors 須為 0"
  },
  "scen": [
@@ -6954,7 +6954,7 @@
    "base": 19.968,
    "hi": null,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝22.483，只作對照",
+   "src": "Wattonomics v0.5.3（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝22.483，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 換算方法（平滑法）"
   },
   {
@@ -6965,7 +6965,7 @@
    "base": 23.177,
    "hi": null,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝24.996，只作對照",
+   "src": "Wattonomics v0.5.3（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝24.996，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 換算方法（平滑法）"
   },
   {
@@ -6976,7 +6976,7 @@
    "base": 24.151,
    "hi": null,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝26.470，只作對照",
+   "src": "Wattonomics v0.5.3（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝26.470，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 換算方法（平滑法）"
   },
   {
@@ -6987,7 +6987,7 @@
    "base": 21.6,
    "hi": null,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝24.258，只作對照",
+   "src": "Wattonomics v0.5.3（v0.26 起取不含中國）WIF_MktGW_AddExCN（不含中國；與本層顆數同範圍）經 siliconomics/tools/baseline_bridge.py x2c 列換算（年底上線→當年部署，再換成本等值）；含中國 x2 列＝24.258，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 換算方法（平滑法）"
   },
   {
@@ -6998,7 +6998,7 @@
    "base": 0.617,
    "hi": 0.892,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（20261226_Wattonomics_v0.5.2.xlsx）：WIF_Evidence_2026（基準）、WIF_Evidence_Lo_2026／Hi_2026；不含中國同範圍值 0.740，只作對照",
+   "src": "Wattonomics v0.5.3（20261228_Wattonomics_v0.5.3.xlsx）：WIF_Evidence_2026（基準）、WIF_Evidence_Lo_2026／Hi_2026；不含中國同範圍值 0.740，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 證據種類與分母"
   },
   {
@@ -7009,7 +7009,7 @@
    "base": 0.3,
    "hi": 0.44,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（20261226_Wattonomics_v0.5.2.xlsx）：WIF_Evidence_2027（基準）、WIF_Evidence_Lo_2027／Hi_2027；不含中國同範圍值 0.321，只作對照",
+   "src": "Wattonomics v0.5.3（20261228_Wattonomics_v0.5.3.xlsx）：WIF_Evidence_2027（基準）、WIF_Evidence_Lo_2027／Hi_2027；不含中國同範圍值 0.321，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 證據種類與分母"
   },
   {
@@ -7020,7 +7020,7 @@
    "base": 0.335,
    "hi": 0.351,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（20261226_Wattonomics_v0.5.2.xlsx）：WIF_Evidence_2028（基準）、WIF_Evidence_Lo_2028／Hi_2028；不含中國同範圍值 0.360，只作對照",
+   "src": "Wattonomics v0.5.3（20261228_Wattonomics_v0.5.3.xlsx）：WIF_Evidence_2028（基準）、WIF_Evidence_Lo_2028／Hi_2028；不含中國同範圍值 0.360，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 證據種類與分母"
   },
   {
@@ -7031,7 +7031,7 @@
    "base": 0.08,
    "hi": 0.085,
    "tag": "Derived",
-   "src": "Wattonomics v0.5.2（20261226_Wattonomics_v0.5.2.xlsx）：WIF_Evidence_2029（基準）、WIF_Evidence_Lo_2029／Hi_2029；不含中國同範圍值 0.088，只作對照",
+   "src": "Wattonomics v0.5.3（20261228_Wattonomics_v0.5.3.xlsx）：WIF_Evidence_2029（基準）、WIF_Evidence_Lo_2029／Hi_2029；不含中國同範圍值 0.088，只作對照",
    "src2": "docs/plan/三層基準協調規則.md v1.1 C3 證據種類與分母"
   },
   {

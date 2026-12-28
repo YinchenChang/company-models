@@ -530,12 +530,12 @@ def coord(wb, C):
     ws.cell(r, 7, "參考（同源），不判定"); ws.cell(r, 8, SRC_G); ws.cell(r, 9, GR_G); ws.cell(r, 10, "Wattonomics In obs_xai＝公司同一揭露（B#46）：不是獨立證據，差距恆為 0"); ws.cell(r, 11, "Interested-party（同源）"); rn2 = r; r += 1
     ws.cell(r, 1, "對外出租 GW／營收的客戶別實績（例：出租給 Google 0.19 GW）"); ws.cell(r, 2, "無可比實績"); ws.cell(r, 7, "無可比實績")
     ws.cell(r, 8, "公司只揭露 SI 對外雲端服務營收（合計）與 Backlog，不揭露客戶別 GW 或 MW；Wattonomics 的 0.19 GW 取自新聞與調查證據（Derived），無公司揭露可比"); ws.cell(r, 9, "—"); ws.cell(r, 10, "Wattonomics al_xai_googl（連 F1）"); ws.cell(r, 11, "Derived"); rn3 = r; r += 1
-    ws.cell(r, 1, "並列（不判定）：SpaceXAI 對 Anthropic 的付款讀法——Anthropic 模型基準每月 1.25 × 36 個月"); ws.cell(r, 2, "既定決定（Andy 11-04「依建議」）"); ws.cell(r, 3, "US$B")
-    ws.cell(r, 4, "=1.25*36").number_format = "#,##0.0"; ws.cell(r, 7, "並列（既定基準；不判定）")
-    ws.cell(r, 8, "基準＝每月 1.25 十億美元 × 36 個月＝45（Anthropic 收支模型 Cost!D143；Andy 2026-11-04「依建議」，維持）；本表只並列、不改。此為客戶側（Anthropic）付款假設，SpaceX 公司未揭露客戶別合約金額"); ws.cell(r, 9, "Assumed（既定決定）"); ws.cell(r, 10, "—"); ws.cell(r, 11, "—"); rn4 = r; r += 1
-    ws.cell(r, 1, "並列（不判定）：S-1 月費路徑——滿載每月約 3.1、上限 120.5（2027Q1 後可 90 天通知取消）"); ws.cell(r, 2, "S-1／A 付款表（並列）"); ws.cell(r, 3, "US$B")
-    ws.cell(r, 4, 120.5).number_format = "#,##0.0"; ws.cell(r, 4).font = BLUE; ws.cell(r, 7, "並列（S-1 路徑；不判定）")
-    ws.cell(r, 8, "S-1／A 寫滿載每月約 3.1、上限 120.5、2027Q1 後可 90 天通知取消（Anthropic 收支模型 SRC_ANT!E519、E457；本專案 Anthropic 交接）。若照此路徑付滿，Anthropic 側結論會翻轉；本表只並列、基準不改。公司揭露的合併 Backlog 為 62.959（10-Q，67% 一年內；含全部客戶與分部）："); ws.cell(r, 9, "Interested-party（S-1 條款；非本公司實績）"); ws.cell(r, 10, "—"); ws.cell(r, 11, "—"); rn5 = r; r += 1
+    ws.cell(r, 1, "並列（不判定）：Anthropic 模型 v0.3.1 以前的付款讀法——每月 1.25 × 36 個月（已不用）"); ws.cell(r, 2, "舊基準（2026-11-04 至 12-27）"); ws.cell(r, 3, "US$B")
+    ws.cell(r, 4, "=1.25*36").number_format = "#,##0.0"; ws.cell(r, 7, "並列（舊基準；不判定）")
+    ws.cell(r, 8, "舊讀法＝每月 1.25 十億美元 × 36 個月＝45（Andy 2026-11-04「依建議」）；2026-12-28 Andy 決定改用下一列，兩邊模型從此同一口徑。保留本列供追溯"); ws.cell(r, 9, "Assumed（已由下一列取代）"); ws.cell(r, 10, "—"); ws.cell(r, 11, "—"); rn4 = r; r += 1
+    ws.cell(r, 1, "並列（不判定）：S-1 月費路徑——滿載每月約 3.1、上限 120.5（2027Q1 後可 90 天通知取消）；Anthropic 模型 v0.3.2 起採此基準"); ws.cell(r, 2, "S-1／A 付款表（並列）"); ws.cell(r, 3, "US$B")
+    ws.cell(r, 4, 120.5).number_format = "#,##0.0"; ws.cell(r, 4).font = BLUE; ws.cell(r, 7, "並列（現行基準；不判定）")
+    ws.cell(r, 8, "S-1／A 寫滿載每月約 3.1、上限 120.5、2027Q1 後可 90 天通知取消（Anthropic 收支模型 SRC_ANT!E519、E457；本專案 Anthropic 交接）。Anthropic 模型 v0.3.2（2026-12-28）改採此路徑，2026–2029 年付款 13.95／37.2／37.2／32.15＝120.5，與本公司模型的合約月費 3.1 一致；Anthropic 目標價 91.15 → 90.45，評等不變。公司揭露的合併 Backlog 為 62.959（10-Q，67% 一年內；含全部客戶與分部）："); ws.cell(r, 9, "Interested-party（S-1 條款；非本公司實績）"); ws.cell(r, 10, "—"); ws.cell(r, 11, "—"); rn5 = r; r += 1
     ws.cell(r, 1, "　　對照：公司 Backlog（10-Q，2026-09-30）"); ws.cell(r, 2, "2026-09-30"); ws.cell(r, 3, "US$B"); ws.cell(r, 4, 62.959).number_format = "#,##0.0"; ws.cell(r, 4).font = BLUE
     ws.cell(r, 7, "參考（總額含全部客戶，無客戶別，不判定）"); ws.cell(r, 8, "SpaceX 2026Q3 10-Q Backlog 62,959 百萬美元（其中遞延收入 17,520；約 67% 一年內認列）；Recon 頁 G7 另有與模型的對照"); ws.cell(r, 9, GR_Q); ws.cell(r, 10, "—"); ws.cell(r, 11, "—"); rn6 = r; r += 1
     F2b = r - 1
