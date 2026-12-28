@@ -56,9 +56,9 @@ CONTRACTS = [
     ("amd", "AMD MI455X（2026-07；最多 2 GW；招股書 >$20B）", "mi455", "gw",
      dict(G="{SRC:cmp_amd_gw}_Hi*{INP:upto_share}", s="{INP:amd_start}", term="{INP:amd_term}"), "AMD",
      "GW 型：金額只有下限（>$20B）且期間未揭露 → 付款＝GW × 合約價 × AMD 持有比；「最多 2 GW」× 計入比例（工作單預設 0.8）"),
-    ("spacex", "SpaceX／xAI Colossus（2026-05；$1.25B／月至 2029-05，SpaceX S-1）", "hopper", "monthly",
+    ("spacex", "SpaceX／xAI Colossus（2026-05；S-1／S-1/A 上限 $120.5B 至 2029、滿載約 $3.1B／月；舊讀法 $1.25B／月）", "hopper", "monthly",
      dict(F="{SRC:cmp_spacex_monthly_fee}", s="{INP:spacex_start}", e="{INP:spacex_end}", m1="{INP:spacex_m1}", m2="{INP:spacex_m2}"), "xAI／SpaceX",
-     "金額型（月費，Verified）：GW＝付款 ÷ 合約價；Colossus 1「>300 MW、>22 萬顆 GPU」只作對照（月費應涵蓋擴大後容量）；招股書上限 $84.5B 為區間。晶片以 H100／H200 為主 → Hopper（Decision）"),
+     "金額型（月費，Verified）：GW＝付款 ÷ 合約價；Colossus 1「>300 MW、>22 萬顆 GPU」只作對照（月費應涵蓋擴大後容量）；舊草稿上限 $84.5B 只作紀錄。晶片以 H100／H200 為主 → Hopper（Decision）"),
     ("nscale", "Nscale Monarch（2026-08；$45B／六年；460 MW；Vera Rubin）", "vr200", "both",
      dict(T="{SRC:cmp_nscale_usd}", s="{INP:nscale_start}", e="{INP:nscale_end}", G="{SRC:cmp_nscale_mw}/{INP:mw_to_gw}"), None,
      "雙揭露型：供給＝460 MW；付款＝$45B 時程"),
@@ -153,6 +153,10 @@ def build(ctx):
         P = {k: fill(v) for k, v in p.items()}
         if kind in ("amt", "monthly"):
             fs = lambda i, c, key=key, fam=fam: f"=«K:pay_{key}»/«price_{fam}»"  # noqa: E731
+            if key == "spacex":     # v0.3.2：S-1 路徑（開關 1）改用這份合約自己的每 GW 年付款，月費調高才不會被讀成電力變大
+                sxw, sxp = I("s1f_spacex_fee_switch"), I("spacex_gw_price")
+                fs = lambda i, c, fam=fam: f"=«K:pay_spacex»/((1-{sxw})*«price_{fam}»+{sxw}*{sxp})"  # noqa: E731
+                note += "；v0.3.2：S-1 路徑時 GW＝付款 ÷ 本合約每 GW 年付款（Inputs spacex_gw_price）"
         elif kind == "both":
             fs = lambda i, c, P=P: f"={P['G']}*«itconv»*{ramp(c, P['s'])}*{act(c, P['s'], P['e'])}"  # noqa: E731
         else:   # gw
@@ -283,7 +287,7 @@ def build(ctx):
     C.add("ref_aws", "對照：Amazon「2026 年底前新增近 1 GW」／「最多 5 GW」vs 模型 Amazon GW", "GW",
           [f"={S('cmp_aws_2026_gw_ye2026')}", "=«sup_aws»", "=«sup_aws»", f"={S('cmp_aws_2026_gw_cap')}_Hi", None, None], "D＝近 1 GW；E、F＝模型；G＝上限 5 GW")
     C.add("ref_azure", "對照：Azure＋NVIDIA「最多 1 GW」vs 模型 Azure GW（2028 滿載）", "GW", [f"={S('cmp_msft_nvda_1gw')}_Hi", None, None, "=«sup_azure»", None, None], "")
-    C.add("ref_spacex", "對照：SpaceX Colossus 1「>300 MW」vs 模型 SpaceX GW（月費 ÷ Hopper 合約價）", "GW",
+    C.add("ref_spacex", "對照：SpaceX Colossus 1「>300 MW」vs 模型 SpaceX GW（付款 ÷ 每 GW 年付款）", "GW",
           [f"={S('cmp_spacex_colossus1_mw')}_Lo/{mw}", "=«sup_spacex»", "=«sup_spacex»", None, None, None], "若以 0.3 GW 計，SpaceX 隱含每 GW 年付款約 $50B（見報告）")
     C.add("ref_rainier", "對照：Project Rainier IT 電力（Epoch 衛星估計 910 MW）vs 模型 2025 既有雲端 Trainium2 GW", "GW",
           [f"={S('cmp_aws_rainier_epoch_it_mw')}/{mw}", "=«sup_legacy@D»*«lsh_trn2@D»"] + [None] * 4, "D＝Epoch（2026-10 現況）；E＝模型 2025 年均")
@@ -370,8 +374,8 @@ def build(ctx):
             sxw = I("s1f_spacex_fee_switch")     # v0.1.8 R4：1＝S-1 路徑（Cost 第二十六節 s1a_spx_pay）；0＝既有月費路徑
             fs = lambda i, c, P=P, sxw=sxw: (f"=(1-{sxw})*{P['F']}*(({c}$6={P['s']})*{P['m1']}+({c}$6={P['e']})*{P['m2']}"  # noqa: E731
                                              f"+({c}$6>{P['s']})*({c}$6<{P['e']})*{I('months_per_year')})*«s1_spx_fac@$»+{sxw}*«s1a_spx_pay»")
-            nt = ("月費 × 當年計費月數 × v0.1.7 上限讀法係數（Cost 第二十五節；基準 1＝沿用月費，SpaceXAI ≤120.5 只作區間）；"
-                  "v0.1.8 R4 開關 s1f_spacex_fee_switch＝1 時改 S-1 路徑（Cost 第二十六節：爬升後每月 3.1、上限 120.5）")
+            nt = ("月費 × 當年計費月數 × v0.1.7 上限讀法係數（Cost 第二十五節；只用於舊讀法）；"
+                  "v0.3.2 起開關 s1f_spacex_fee_switch＝1 為基準：S-1 路徑（Cost 第二十六節：爬升後每月 3.1、上限 120.5）")
         else:
             fs = lambda i, c, key=key, fam=fam: f"=«C:sup_{key}»*«C:price_{fam}»"  # noqa: E731
             nt = "GW × 合約價 × 持有比"
@@ -493,8 +497,14 @@ def build(ctx):
 
     K.section("十、檢查列（各年應為 0；Checks 取最大絕對值）")
     K.add("ck_pay", "逐合約實付加總 − 合約實付合計", "$B", lambda i, c: "=«pay_legacy»+" + "+".join(f"«pay_{k}»" for k in ckeys) + "+«pay_s1u»+«pay_gadd»-«pay»", "")
+    sxw, sxp = I("s1f_spacex_fee_switch"), I("spacex_gw_price")
+
+    def cprice(k):      # v0.3.2：SpaceX 走 S-1 路徑時用本合約每 GW 年付款（與 Compute 供給列同一算法）
+        p = f"«C:price_{CT[k][2]}»"
+        return f"((1-{sxw})*{p}+{sxw}*{sxp})" if k == "spacex" else p
+
     K.add("ck_amt", "金額型合約：|GW × 合約價 − 實付| 合計", "$B",
-          lambda i, c: "=" + "+".join(f"ABS(«C:sup_{k}»*«C:price_{CT[k][2]}»-«pay_{k}»)" for k in var) + "+ABS(«C:sup_legacy»*«C:lprice»-«pay_legacy»)"
+          lambda i, c: "=" + "+".join(f"ABS(«C:sup_{k}»*{cprice(k)}-«pay_{k}»)" for k in var) + "+ABS(«C:sup_legacy»*«C:lprice»-«pay_legacy»)"
           + f"+{u2}*(1-{u2m})*(" + "+".join(f"ABS(«C:sup_{k}»*«C:price_{CT[k][2]}»-«pay_{k}»)" for k in U2) + ")"
           + "+ABS(«C:sup_s1u»*«C:price_vr200»-«pay_s1u»)+ABS(«C:sup_gadd»*«C:price_tpu7»-«pay_gadd»)",
           "D10：GW＝金額 ÷ 合約價（Nscale、Lambda 僅在 v0.1.1 口徑計入；新法 GW＝揭露容量，由 ck_u2 檢查）；v0.1.7 起含 S-1 未歸屬餘額與 Google 額外 TPU")

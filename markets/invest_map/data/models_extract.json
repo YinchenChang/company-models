@@ -4544,7 +4544,7 @@
   "model": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx",
   "v2": true,
   "tp": {
-   "value": 32.3080512950058,
+   "value": 32.3080512950057,
    "cell": "Val!B39",
    "file": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx"
   },
@@ -4564,7 +4564,7 @@
    "file": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx"
   },
   "up": {
-   "value": 0.0565091986594426,
+   "value": 0.0565091986594424,
    "cell": "Val!B42",
    "file": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx"
   },
@@ -4616,7 +4616,7 @@
     "file": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx"
    },
    "tp_cur": {
-    "value": 32.3080512950058,
+    "value": 32.3080512950057,
     "cell": "Coord!B11",
     "file": "amkr/dist/20261225_艾克爾個股模型_v0.5.xlsx"
    },
@@ -4655,7 +4655,7 @@
     ],
     [
      "FY2027",
-     660.964055358662,
+     660.964055358661,
      "PL!E14"
     ],
     [
@@ -4730,7 +4730,7 @@
     ],
     [
      "FY2030（收斂）",
-     552.157890085583,
+     552.157890085582,
      "PL!H44"
     ],
     [
@@ -14222,7 +14222,7 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "OpenAI": {
-  "model": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx",
+  "model": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx",
   "unlisted": true,
   "cash": {
    "basis": "現金流",
@@ -14235,7 +14235,7 @@
     ],
     [
      "2027",
-     -116.01731963537,
+     -82.41731963537,
      "Funding!F13"
     ],
     [
@@ -14254,7 +14254,7 @@
      "Funding!I13"
     ]
    ],
-   "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx",
+   "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx",
    "unit": "$B"
   },
   "pxq": {
@@ -14262,83 +14262,83 @@
     {
      "value": 2.17,
      "cell": "PxQ!F46",
-     "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+     "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
     },
     {
      "value": 2.26,
      "cell": "PxQ!G46",
-     "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+     "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
     },
     {
      "value": 2.35,
      "cell": "PxQ!H46",
-     "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+     "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
     }
    ],
    "rev": {
     "value": 26.3,
     "cell": "PxQ!G61",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "cap_fleet": {
     "value": 95131857545.8288,
     "cell": "PxQ!G56",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "cap_vr200": {
     "value": 269258186436.054,
     "cell": "PxQ!E42",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "derate_vr200": {
     "value": 0.803969883689501,
     "cell": "PxQ!H42",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "year": {
     "value": 2026,
     "cell": "PxQ!G32",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "rev_c3": {
     "value": 50,
     "cell": "PxQ!M61",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "gw_c3": {
     "value": 4.6,
     "cell": "PxQ!M46",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "cap_fleet_handoff": {
     "value": 103044403772.538,
     "cell": "PxQ!G83",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "cap_gb300": {
     "value": 162787275874.48,
     "cell": "PxQ!E41",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "derate_gb300": {
     "value": 0.85,
     "cell": "PxQ!H41",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "hold_fleet": {
     "value": 9.79562678672823,
     "cell": "PxQ!G54",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    },
    "ratio_fleet": {
     "value": 1.18799627578296,
     "cell": "PxQ!G64",
-    "file": "openai/dist/20261226_OpenAI收支模型_v0_6_9.xlsx"
+    "file": "openai/dist/20261228_OpenAI收支模型_v0_6_10.xlsx"
    }
   }
  },
  "Anthropic": {
-  "model": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx",
+  "model": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx",
   "unlisted": false,
   "cash": {
    "basis": "現金流",
@@ -14346,22 +14346,22 @@
    "values": [
     [
      "2026",
-     10.3200554463453,
+     6.82044163941564,
      "Funding!E14"
     ],
     [
      "2027",
-     -17.4978746849032,
+     -32.3919063398485,
      "Funding!F14"
     ],
     [
      "2028",
-     -16.2704727097969,
+     -29.8564816071196,
      "Funding!G14"
     ],
     [
      "2029",
-     39.5117473890585,
+     21.2680461050934,
      "Funding!H14"
     ],
     [
@@ -14370,65 +14370,65 @@
      "Funding!I14"
     ]
    ],
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx",
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx",
    "unit": "$B"
   },
   "v2": true,
   "ipo": false,
   "tp": {
-   "value": 91.1509109147364,
+   "value": 90.4493018441944,
    "cell": "Val!C10",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "tp_dcf": {
-   "value": 52.1706148433273,
+   "value": 50.7673967022431,
    "cell": "Val!C7",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "tp_comp": {
    "value": 130.131206986146,
    "cell": "Val!C9",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "tp_comp_adj": {
    "value": 130.131206986146,
    "cell": "Val!C9",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "tp_comp_main": {
    "value": 238.782768363056,
    "cell": "Val!C8",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "dcf_A": {
-   "value": 91.8812527695456,
+   "value": 90.5022589794135,
    "cell": "Val!C158",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "dcf_C": {
    "value": 14.7575786482115,
    "cell": "Val!E158",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "up": {
-   "value": -0.419605799595327,
+   "value": -0.424073224346297,
    "cell": "Val!C12",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "up_comp": {
    "value": 0.520425111759191,
    "cell": "Val!C13",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "rec": {
    "value": "放空",
    "cell": "Val!C15",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx"
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx"
   },
   "model_px": {
    "value": 157.050003,
    "cell": "Val!C46",
-   "file": "anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx",
+   "file": "anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx",
    "date": "2026-12-24"
   },
   "tp_comp_role": "相對倍數調整後，進加權（未調整值見 tp_comp_main，不進加權）"

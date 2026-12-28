@@ -154,7 +154,7 @@ def build_p3(wb, R, S, I, inp_row, P2, snap):
         ("azure", "Microsoft Azure", S("合約總額：Microsoft Azure（OpenAI 增購）"), I("合約期間起：Microsoft Azure"), I("合約期間迄：Microsoft Azure"), None, "und",
          "未揭露 GW：付款 ÷ 合約價；期間 Inputs（V13、V16）"),
         ("oracle", "Oracle", S("合約總額：Oracle"), S("合約期間起：Oracle"), S("合約期間迄：Oracle"), S("合約容量：Oracle"), "flat",
-         "揭露年額（300÷5＝60，E8f）與 4.5 GW：期間內固定（v0.5 揭露年額欄）"),
+         "4.5 GW × 當年平均計費容量比例（Inputs；v0.6.10 起照 Oracle 交付速度，2027 年 0.44、2028 年起 1；付款同比例）"),
         ("aws", "AWS（Nvidia 晶片）", S("合約總額：AWS（Nvidia 晶片）"), S("合約期間起：AWS（Nvidia 晶片）"), S("合約期間迄：AWS（Nvidia 晶片）"), None, "und",
          "未揭露 GW：付款 ÷ 合約價"),
         ("trn", "AWS（Trainium）", S("合約總額：AWS（Trainium）"), S("合約期間起：AWS（Trainium）"), S("合約期間迄：AWS（Trainium）"),
@@ -164,17 +164,19 @@ def build_p3(wb, R, S, I, inp_row, P2, snap):
          "揭露 0.75 GW：期間內線性爬升至揭露值；總額與終點 Inputs（V13）"),
     ]
 
-    def supply_f(c, T, s, e, gw, kind):
+    oramp = [yidx("Oracle 合約：當年平均計費容量占合約容量", y) for y in YEARS]      # v0.6.10：供給與付款（p4）共用
+
+    def supply_f(i, c, T, s, e, gw, kind):
         inn = f"({c}$6>={s})*({c}$6<={e})"
         n = f"({e}-{s}+1)"
         if kind == "flat":
-            return f"={inn}*{gw}"
+            return f"={inn}*{gw}*{oramp[i]}"
         if kind == "ramp":
             return f'={inn}*IF({prof}="even",{gw},{gw}*({c}$6-{s}+1)/{n})'
         return f'={inn}*IF({prof}="even",{T}/{n},{T}*({c}$6-{s}+1)/({n}*({n}+1)/{k2}))/{price}'
 
     for key, zh, T, s, e, gw, kind, note in contracts:
-        C.add(f"供給 GW：{zh}", "GW", lambda i, c, T=T, s=s, e=e, gw=gw, kind=kind: supply_f(c, T, s, e, gw, kind), None,
+        C.add(f"供給 GW：{zh}", "GW", lambda i, c, T=T, s=s, e=e, gw=gw, kind=kind: supply_f(i, c, T, s, e, gw, kind), None,
               note + "；攤提方式 Inputs（N4(b) ramp）", name=f"CMP_Supply_{SUP_NAME[key]}", key=f"sup_{key}")
     disc = [k for k, *_r in contracts if _r[5] != "und"]
     und = [k for k, *_r in contracts if _r[5] == "und"]
@@ -312,4 +314,4 @@ def build_p3(wb, R, S, I, inp_row, P2, snap):
     V.add("截頂後淨額", "$B", lambda i, c: f"={c}{gr}-{c}{msr}", None, "估值與命題用（容量受限時）", name="REV_NetCapped", key="net_c")
     V.add("截頂減少的總額（未截頂 − 截頂後）", "$B", lambda i, c: f"={c}{V.rows['gross']}-{c}{gr}", None, "", key="cut")
     V.add("容量截頂旗標（Compute）", "旗標", lambda i, c: f"=Compute!{c}{C.rows['flag']}", None, "1＝需求超過可用 GW", key="flag")
-    return dict(C=C, V=V, contracts=[k for k, *_ in contracts], contracts_full=contracts, prof=prof, k2=k2, tk_gens=tk_gens, base_cost=base_cost)
+    return dict(C=C, V=V, contracts=[k for k, *_ in contracts], contracts_full=contracts, oramp=oramp, prof=prof, k2=k2, tk_gens=tk_gens, base_cost=base_cost)

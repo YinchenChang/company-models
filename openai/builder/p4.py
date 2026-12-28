@@ -2,7 +2,7 @@
 
 機制：r6 第 P4 節 1–5 點、V3、V4、V6、V16；S4 工作單預設表（自建 GW 計入供給、現金口徑為基準、經濟口徑並列、
 TK 單位成本參考以 IF_FullCostDefault_* 為基準、自研持有成本＝VR200 × genFactor.custom）。
-合約實付沿用 v0.5「支出」頁（S1c：揭露年額者期間內固定；其餘依 N4(b) 攤提方式），與 Compute 第九節供給同一時程。
+合約實付沿用 v0.5「支出」頁（S1c：揭露年額者＝年額 × 交付比例（v0.6.10）；其餘依 N4(b) 攤提方式），與 Compute 第九節供給同一時程。
 數值一律引用 SRC_OAI／Inputs／TK_／CMP_／REV_ 具名範圍或同簿儲存格（E6：公式不內含常數；恆等式 1−x、1＋成長率、年數 +1 除外）。
 Python 只產生結構；計算由 Excel（LibreOffice）與 engine 執行。
 """
@@ -46,14 +46,14 @@ def build_p4(wb, R, S, I, inp_row, P2, P3, snap):
           "TK IF_CapexTotal；自建 GW 用 VR200 欄（Compute 第十三節）", key="capex_gw")
 
     # ═════ 二、算力成本（V3，現金口徑） ═════
-    K.section("二、算力成本（V3；現金口徑）＝合約實付（v0.5 S1c：揭露年額者期間內固定；其餘依攤提方式 N4(b)）＋自有資本支出")
+    K.section("二、算力成本（V3；現金口徑）＝合約實付（v0.5 S1c：揭露年額者＝年額 × 交付比例；其餘依攤提方式 N4(b)）＋自有資本支出")
     v05_pay = {"azure": 5, "oracle": 6, "aws": 7, "trn": 8, "cw": 9, "cer": 10}
     for key, zh, T, s, e, gw, kind, note in P3["contracts_full"]:
         inn = lambda c, s=s, e=e: f"({c}$6>={s})*({c}$6<={e})"  # noqa: E731
         n = f"({e}-{s}+1)"
         if kind == "flat":
-            f = lambda i, c, T=T, n=n, inn=inn: f"=IF({inn(c)},{T}/{n},{inn(c)})"  # noqa: E731  期間外（或期間無效）＝0，避免除以 0
-            nt = "揭露年額＝總額 ÷ 年數（E8f；v0.5 揭露年額欄 60），期間內固定"
+            f = lambda i, c, T=T, n=n, inn=inn: f"=IF({inn(c)},{T}/{n}*{P3['oramp'][i]},{inn(c)})"  # noqa: E731  期間外（或期間無效）＝0，避免除以 0
+            nt = "滿載年額＝總額 ÷ 年數（E8f；60）× 當年平均計費容量比例（Inputs；v0.6.10 起照 Oracle 交付速度）；總額不變，未付部分留到 2030 年後"
         else:
             f = lambda i, c, T=T, s=s, n=n, inn=inn: f'=IF({inn(c)},IF({prof}="even",{T}/{n},{T}*({c}$6-{s}+1)/({n}*({n}+1)/{k2})),{inn(c)})'  # noqa: E731
             nt = "總額依攤提方式（Inputs：ramp＝期間內線性爬升，權重＝年序 ÷ n(n+1)/2；even＝平均）"

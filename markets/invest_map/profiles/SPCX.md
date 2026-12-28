@@ -79,7 +79,7 @@ asof: 2026-12-26
 | 客戶 | 關係 | 依據 | 標記 |
 |---|---|---|---|
 | Anthropic | 據報即 Customer B；租用 SpaceX 算力 | Bloomberg 引知情人士；Anthropic 拒絕評論 | [外部・未經本專案檢核：The Next Web 轉述 Bloomberg，2026-10-29] |
-| Anthropic（合約條件） | 月費 12.5 億美元至 2029-05；正式 S-1 列 SpaceXAI 合約上限 1,205 億美元 | 本專案 Anthropic 模型來源頁 | [本專案：20261225_Anthropic收支模型_v0_3_1.xlsx SRC_ANT!E231、SRC_ANT!E457] |
+| Anthropic（合約條件） | 滿載每月約 31 億美元、上限 1,205 億美元，至 2029 年（Anthropic 正式 S-1／S-1/A）；SpaceX 自己的上市文件較早寫每月 12.5 億、至 2029-05 | 本專案 Anthropic 模型來源頁 | [本專案：20261228_Anthropic收支模型_v0_3_2.xlsx SRC_ANT!E519、SRC_ANT!E457] |
 | Google（Alphabet） | 租用約 11 萬顆 NVIDIA GPU，每月約 9.2 億美元，2026-10 至 2029-06 | SpaceX FWP〈Cloud Service Agreement with Google LLC〉 | [本專案：alphabet_facts_20261008.json rent.spacex] |
 | Reflection AI | 租用 Colossus 2 的 GB300 算力，合約至 2029 | 媒體報導 | [外部・未經本專案檢核：Drive Tesla Canada，2026-06-22] |
 | 未具名客戶 | CFO 稱新簽算力託管合約，2026-12-01 起 | 高盛研討會發言 | [外部・未經本專案檢核：Drive Tesla Canada，2026-09-10] |
@@ -123,7 +123,7 @@ asof: 2026-12-26
 ## 來源
 1. 本專案：spacex/dist/20261224_SpaceX個股模型_v0.3.xlsx（README、In、Q、Thesis、CF、Val、Recon、Sens、Coord）、spacex/README.md
 2. 本專案：spacex/data/spacex_facts_2026q3.json、spacex_facts_v02.json（2026-10-30）
-3. 本專案：anthropic/dist/20261225_Anthropic收支模型_v0_3_1.xlsx（SRC_ANT）；alphabet/data/alphabet_facts_20261008.json、alphabet_facts_2026q3.json
+3. 本專案：anthropic/dist/20261228_Anthropic收支模型_v0_3_2.xlsx（SRC_ANT）；alphabet/data/alphabet_facts_20261008.json、alphabet_facts_2026q3.json
 4. [Anthropic is SpaceX's biggest customer, bringing in a third of revenue（The Next Web，轉述 Bloomberg）](https://thenextweb.com/news/anthropic-spacex-largest-customer-customer-b)（2026-10-29）
 5. [SpaceX and Tesla boards form special committees to review merger（TechCrunch）](https://techcrunch.com/2026/10/20/spacex-and-tesla-boards-form-special-committees-to-review-merger/)（2026-10-20）
 6. [SpaceX AI compute deal（Drive Tesla Canada）](https://driveteslacanada.ca/news/spacex-ai-compute-deal-13-billion-revenue/)（2026-09-10）

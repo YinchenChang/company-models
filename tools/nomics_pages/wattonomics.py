@@ -1,5 +1,5 @@
 """Wattonomics 閱讀頁：全市場要蓋多少 GW、誰在蓋、錢夠不夠。
-資料：company-models wattonomics/data/wattonomics_snapshot_v0.5.2.json（模型計算後匯出的快照）。"""
+資料：company-models wattonomics/data/wattonomics_snapshot_v0.5.3.json（模型計算後匯出的快照）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
 import csv, json, sys
@@ -7,7 +7,7 @@ import openpyxl
 from lib import *
 
 P = "Wattonomics"
-SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.5.2.json")
+SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.5.3.json")
 D = json.load(open(SRC))
 N = D["names"]
 VER = D["source"]["version"]

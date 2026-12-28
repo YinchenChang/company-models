@@ -159,7 +159,7 @@ def checks(ctx):
         ("i1_adj", "v0.1.8 R5a：Q3 調整後營業損益 −（營業損益＋股權報酬＋非現金捐贈）（$B）", d(K, "s1a_adjc", "E"), 0, "tol", "原文調節"),
         ("i1_q3nc", "v0.1.8 R5a：2026 Q3 非算力費用（不含股權報酬與非現金捐贈；$B）", "=COST_S1aQ3NonComp", None, "info", "取代 Q3 隱含 5.07"),
         ("i1_q3ci", "v0.1.8 R5a：Q3 算力 S-1/A − 模型 Q3 隱含（$B）", "=COST_S1aQ3ComputeGap", None, "info", "只對照"),
-        ("i1_spx", "v0.1.8 R4：SpaceXAI S-1 路徑合計（$B；＝上限）", "=COST_S1aSpaceXTot", None, "info", "基準開關 0：不進基準"),
+        ("i1_spx", "v0.1.8 R4：SpaceXAI S-1 路徑合計（$B；＝上限）", "=COST_S1aSpaceXTot", None, "info", "v0.3.2 起進基準（開關 1）"),
         ("i1_seg", "v0.1.8 R5b：S-1/A 三段合計（$B）", "=COST_S1aCommit3", None, "info", "320.0＋451.2＋100.2"),
         ("i1_tot", "v0.1.8 R5b：三段＋短期 − 承諾總額 895.4（$B）", d(K, "s1a_totc"), None, "info", "原文捨入"),
         ("i1_unal", "v0.1.8 R5b：未歸屬餘額（$B）", "=COST_S1Unalloc", None, "info", "871.4 − 模型逐家（不含 AMD）"),

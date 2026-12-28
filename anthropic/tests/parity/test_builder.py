@@ -281,7 +281,7 @@ V020_SWITCHES = ("p_ipo_base_switch", "p_cond_pp_switch", "p_cmt_post_switch", "
 def _v030_off():
     """v0.3.0 全部改動關閉（營收做法、成本下限、最終招股說明書、訂閱成長）→ v0.2.6 口徑。"""
     _s, i = _ids()
-    return {i["rev_est_switch"]: 0, i["cost_scale_switch"]: 0, i["ipo_final_switch"]: 0, i["p_overallot_switch"]: 0, i["ipo_px"]: 74, i["g_cons_2026"]: 3, i["g_seats_2026"]: 3, i["val_comp_method"]: 0}
+    return {i["rev_est_switch"]: 0, i["cost_scale_switch"]: 0, i["ipo_final_switch"]: 0, i["p_overallot_switch"]: 0, i["ipo_px"]: 74, i["g_cons_2026"]: 3, i["g_seats_2026"]: 3, i["val_comp_method"]: 0, i["s1f_spacex_fee_switch"]: 0}   # v0.3.1 倍數、v0.3.2 SpaceX 合約一併關閉
 
 
 def _v020_off():
@@ -309,7 +309,7 @@ def test_v017_w1_unallocated_balance(eng):
     assert all(abs(v - bal * w) < 1e-9 for v, w in zip(pay, sh))
     price = eng.get_name("CMP_Price_VR200")
     assert all(abs(g - p / pp) < 1e-9 for g, p, pp in zip(eng.get_name("CMP_Supply_S1Unalloc"), pay, price))
-    assert eng.get_name("COST_GoogleAddl") == 0 and eng.get_name("COST_S1fSpaceXFactor") == 1     # 工作單預設：Google 額外 TPU 不進基準；SpaceXAI 沿用月費
+    assert eng.get_name("COST_GoogleAddl") == 0 and eng.get_name("COST_S1fSpaceXFactor") == 1     # 工作單預設：Google 額外 TPU 不進基準；SpaceXAI 上限讀法係數不作用（v0.3.2 起走 S-1 路徑）
 
 
 def test_v017_w2_own_capex_gw_method(eng):
@@ -349,7 +349,7 @@ def test_v017_switches_off_reproduce_v016(eng):
     _s, i = _ids()
     ov = {i[k]: 0 for k in ("s1f_commit_switch", "own_capex_method", "s1f_cal25_switch", "s1f_d22_switch", "s1f_d22_q3_switch", "s1f_sbc_proxy_switch",
                             "googl_upfront_switch", "s1f_round_switch", "s1f_cond_switch",          # v0.1.7.1：V2、V3 開關一併關閉
-                            "s1a_q3_switch", "s1a_commit_switch", "s1a_unalloc_switch")}             # v0.1.8：R5a–R5c 開關一併關閉（R4、R5d 基準已為 0）
+                            "s1a_q3_switch", "s1a_commit_switch", "s1a_unalloc_switch")}             # v0.1.8：R5a–R5c 開關一併關閉（R5d 基準已為 0；R4 自 v0.3.2 起基準為 1，由 _v030_off 一併關閉）
     ov.update(_v020_off())                                                                           # v0.2.0：B1–E2 開關一併關閉
     for n, d in wo.defined_names.items():
         if not n.startswith("TK_") or n in ("TK_File", "TK_Version", "TK_Commit", "TK_ReadDate", "TK_HdrGen", "TK_HdrCost") or n not in eng.names:
@@ -483,9 +483,9 @@ def _reproduce(eng, old, ov, prefixes=("DEM_", "REV_", "CMP_", "COST_", "FND_", 
 
 
 def test_v018_switches_off_reproduce_v0171(eng):
-    """v0.1.8 的 R5a、R5b、R5c 開關設 0（R4、R5d 基準已為 0）時，v0.1.7.1 的全部計算具名範圍（DEM_／REV_／CMP_／COST_／FND_／RVS_）逐位相同（範圍外變動 0 的回歸）。"""
+    """v0.1.8 的 R5a、R5b、R5c 開關設 0（R5d 基準已為 0；R4 自 v0.3.2 起基準為 1，由 _v030_off 一併關閉）時，v0.1.7.1 的全部計算具名範圍（DEM_／REV_／CMP_／COST_／FND_／RVS_）逐位相同（範圍外變動 0 的回歸）。"""
     _s, i = _ids()
-    assert eng.get_name(i["s1f_spacex_fee_switch"]) == 0 and eng.get_name(i["s1a_cond_deduct_switch"]) == 0
+    assert eng.get_name(i["s1f_spacex_fee_switch"]) == 1 and eng.get_name(i["s1a_cond_deduct_switch"]) == 0
     ov = {i[k]: 0 for k in ("s1a_q3_switch", "s1a_commit_switch", "s1a_unalloc_switch")}
     ov.update(_tk_ov(eng, V018_XLSX))   # v0.1.9：TK 快照回到 v21.7（v0.1.7.1 當時）
     ov.update(_v020_off())              # v0.2.0
@@ -512,6 +512,9 @@ def test_v018_r5c_shares_and_r4_path(eng):
     try:
         eng.set_key(k, 1)
         assert all(abs(a - b) < 1e-9 for a, b in zip(eng.get_name("COST_Pay_Spacex"), path))
+        px = eng.get_name(i["spacex_gw_price"])          # v0.3.2：GW 用本合約每 GW 年付款換算，不隨月費放大
+        assert all(abs(a - b / px) < 1e-9 for a, b in zip(eng.get_name("CMP_Supply_Spacex"), path))
+        assert max(eng.get_name("CMP_Supply_Spacex")) < 1.3
     finally:
         eng.set_key(k, orig)
 

@@ -385,7 +385,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 <p class="lead">加權目標價 <b>${n("VAL_TP_W", None, "f2")}</b>，現價 ${n("VAL_Px", None, "f2")}（{px_day()} 收盤），上檔空間 <b>{n("VAL_Up_W", None, "pct1")}</b>，評等 <b>{n("VAL_Rating", None, "text")}</b>。
 現金流折現 ${n("VAL_TP_DCF", None, "f2")}，同業比較（調整後）${n("VAL_TP_CompAdj", None, "f2")}，各半。</p>
 <p class="note">{n("VAL_RatingNote", None, "text")}</p>
-<h3>v0.3.0、v0.3.1 改了什麼（舊算法對現行）</h3>
+<h3>v0.3.0 到 v0.3.2 改了什麼（舊算法對現行）</h3>
 {compare(V, [("營收總額 2026", "REV_GrossCapped", 2026, "f1"), ("營收總額 2027", "REV_GrossCapped", 2027, "f1"), ("營收總額 2028", "REV_GrossCapped", 2028, "f1"), ("營收總額 2030", "REV_GrossCapped", 2030, "f1"),
              ("算力成本 2030", "COST_Compute", 2030, "f1"), ("自由現金流 2030", "FND_FCF", 2030, "f1"), ("上市與私募淨額", "FND_IPONet", None, "f1")])}
 <p class="note">目標價的逐項影響見 data/val_effects.csv 與 docs/reports/{stamp}_v{ver}.md。</p></section>""",

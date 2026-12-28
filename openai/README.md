@@ -13,6 +13,10 @@ OpenAI 收支模型（v0.6，建置中）。2026-10-07 由 `YinchenChang/openai-
 - 本地建置：`pip install -r requirements-dev.txt`；`python3 builder/build.py --tk-dir <Tokenomics> --out model/<檔名>.xlsx --base model/<現行>.xlsx`；測試 `python3 -m pytest tests/parity`。
 - 需要 LibreOffice Calc（Ubuntu：`apt-get install -y --no-install-recommends libreoffice-calc-nogui`）。
 
+## v0.6.10：付給 Oracle 的錢照交付速度（2026-12-28）
+
+2027 年付款 60 → 26.4、供給 4.5 → 1.98 GW（INP_322–327）；2027 年自由現金流 −116.0 → −82.4（十億美元）。報告 `docs/reports/20261228_v0.6.10.md`。
+
 ## v0.6.9：牌價年跌幅改用有依據的估計（2026-12-26）
 
 牌價年變動率 −30%／−40% → −9%（−20%～+5%）。營收與自由現金流不變，因為價格彈性合計假設為 −1；詳見 `CHANGELOG.md`。
