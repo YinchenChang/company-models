@@ -194,5 +194,5 @@ scenarios:
     description: v0.6.7：11 月底年化營收 50→55（超出高端 51）：Revenue 第九節 R53–R61 基準欄連動，R57 基準 > 高（C185 應轉 ERR）、R58 ÷ R57 超過 5%（C186 轉 WARN）；SRC 區間順序異常（C04）同時轉 ERR
     inputs: {"SRC_OAI_153": 55}
   - id: bh_oracle_ramp_high
-    description: v0.6.10：Oracle 合約 2027 年計費容量比例 0.44→0.52（INP_324；區間上緣）：Oracle 付款與供給 GW 同比例增加，2030 年後剩餘承諾減少
-    inputs: {"INP_324": 0.52}
+    description: v0.6.10：Oracle 合約 2027 年計費容量比例 0.44→0.67（INP_324；區間上緣）：Oracle 付款與供給 GW 同比例增加，2030 年後剩餘承諾減少
+    inputs: {"INP_324": 0.67}

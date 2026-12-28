@@ -539,7 +539,7 @@ def checks(ctx):
         ("a4_cum", "累計外部資金需求 2030 − Σ 當年需求", f"={d(F, 'cum', 'I')}-SUM({yr(F, 'ext', 'E')})", 0, "tol", ""),
         ("a4_rvs_iso", "Reverse 被基準頁引用的公式格數（builder 掃描）", ctx.scan["rvs_refs"], 0, "eq", "D19：只作對照、不回饋；tests 每次重驗（test_reverse_not_fed_back）"),
         ("a4_partner", "逐家合約總額：模型 ÷ 招股書 − 1 的最大 |差距|（WARN）", "=COST_PartnerGapMax", I("partner_warn_threshold"), "warn",
-         "U3：逐家改對照草擬 S-1（WSJ 轉述）；AMD 模型 77.8 vs 20、SpaceX 45 vs 84.5（沿用 v0.1 招股書列）、Broadcom 125.2 vs 160；基準不改（D10），見 Cost 第十三節錨定敏感度"),
+         "U3：逐家改對照草擬 S-1（WSJ 轉述）；AMD 模型 77.8 vs 20、SpaceX 120.5 vs 84.5（v0.3.2 起模型採正式 S-1 上限；84.5 是舊草稿）、Broadcom 125.2 vs 160；基準不改（D10），見 Cost 第十三節錨定敏感度"),
         ("a4_committed", "結果：2026 已到位融資（$B）", f"={d(F, 'committed', 'E')}", None, "info", "v0.1.7.1：Series G 30.2＋G-2（Amazon 5.0＋Google 10.0）＋Series H 65.2＝110.4（v0.1.7：100）"),
         ("a4_first", "結果：首次缺口年", "=FND_FirstGapYear", None, "info", "命題 2"),
         ("a4_peak", "結果：單年外部資金需求峰值（$B）", "=FND_ExtNeedPeak", None, "info", ""),

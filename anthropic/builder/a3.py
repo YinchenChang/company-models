@@ -56,9 +56,9 @@ CONTRACTS = [
     ("amd", "AMD MI455X（2026-07；最多 2 GW；招股書 >$20B）", "mi455", "gw",
      dict(G="{SRC:cmp_amd_gw}_Hi*{INP:upto_share}", s="{INP:amd_start}", term="{INP:amd_term}"), "AMD",
      "GW 型：金額只有下限（>$20B）且期間未揭露 → 付款＝GW × 合約價 × AMD 持有比；「最多 2 GW」× 計入比例（工作單預設 0.8）"),
-    ("spacex", "SpaceX／xAI Colossus（2026-05；$1.25B／月至 2029-05，SpaceX S-1）", "hopper", "monthly",
+    ("spacex", "SpaceX／xAI Colossus（2026-05；S-1／S-1/A 上限 $120.5B 至 2029、滿載約 $3.1B／月；舊讀法 $1.25B／月）", "hopper", "monthly",
      dict(F="{SRC:cmp_spacex_monthly_fee}", s="{INP:spacex_start}", e="{INP:spacex_end}", m1="{INP:spacex_m1}", m2="{INP:spacex_m2}"), "xAI／SpaceX",
-     "金額型（月費，Verified）：GW＝付款 ÷ 合約價；Colossus 1「>300 MW、>22 萬顆 GPU」只作對照（月費應涵蓋擴大後容量）；招股書上限 $84.5B 為區間。晶片以 H100／H200 為主 → Hopper（Decision）"),
+     "金額型（月費，Verified）：GW＝付款 ÷ 合約價；Colossus 1「>300 MW、>22 萬顆 GPU」只作對照（月費應涵蓋擴大後容量）；舊草稿上限 $84.5B 只作紀錄。晶片以 H100／H200 為主 → Hopper（Decision）"),
     ("nscale", "Nscale Monarch（2026-08；$45B／六年；460 MW；Vera Rubin）", "vr200", "both",
      dict(T="{SRC:cmp_nscale_usd}", s="{INP:nscale_start}", e="{INP:nscale_end}", G="{SRC:cmp_nscale_mw}/{INP:mw_to_gw}"), None,
      "雙揭露型：供給＝460 MW；付款＝$45B 時程"),
@@ -374,8 +374,8 @@ def build(ctx):
             sxw = I("s1f_spacex_fee_switch")     # v0.1.8 R4：1＝S-1 路徑（Cost 第二十六節 s1a_spx_pay）；0＝既有月費路徑
             fs = lambda i, c, P=P, sxw=sxw: (f"=(1-{sxw})*{P['F']}*(({c}$6={P['s']})*{P['m1']}+({c}$6={P['e']})*{P['m2']}"  # noqa: E731
                                              f"+({c}$6>{P['s']})*({c}$6<{P['e']})*{I('months_per_year')})*«s1_spx_fac@$»+{sxw}*«s1a_spx_pay»")
-            nt = ("月費 × 當年計費月數 × v0.1.7 上限讀法係數（Cost 第二十五節；基準 1＝沿用月費，SpaceXAI ≤120.5 只作區間）；"
-                  "v0.1.8 R4 開關 s1f_spacex_fee_switch＝1 時改 S-1 路徑（Cost 第二十六節：爬升後每月 3.1、上限 120.5）")
+            nt = ("月費 × 當年計費月數 × v0.1.7 上限讀法係數（Cost 第二十五節；只用於舊讀法）；"
+                  "v0.3.2 起開關 s1f_spacex_fee_switch＝1 為基準：S-1 路徑（Cost 第二十六節：爬升後每月 3.1、上限 120.5）")
         else:
             fs = lambda i, c, key=key, fam=fam: f"=«C:sup_{key}»*«C:price_{fam}»"  # noqa: E731
             nt = "GW × 合約價 × 持有比"

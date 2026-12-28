@@ -1225,7 +1225,7 @@ def _v0610(R: Recorder):
     for y, v, lo in ((2025, 0, 0), (2026, 0, 0), (2027, 0.44, 0.19), (2028, 1, 0.76), (2029, 1, 1), (2030, 1, 1)):
         R.inp("v0.6.10/oracleRamp", "Oracle 合約：當年平均計費容量占合約容量", index=str(y), unit="比例", vlit=v, tag="Derived", decision="Andy 2026-12-28", status="v0.6.10 新增", meta=False,
               note="見 data/inputs/inp.csv")
-        R.inp_rows[-1]["lo"], R.inp_rows[-1]["hi"] = lo, {2027: 0.52}.get(y, v)
+        R.inp_rows[-1]["lo"], R.inp_rows[-1]["hi"] = lo, {2027: 0.67}.get(y, v)
 
 
 def coverage_report(R: Recorder):

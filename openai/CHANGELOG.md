@@ -4,7 +4,7 @@
 
 ## 20261228_OpenAI_v0.6.10.xlsx — v0.6.10（Oracle 合約照交付速度；Andy 2026-12-28）
 
-- Inputs 新增 INP_322–327（Oracle 當年平均計費容量占合約容量；2027 年 0.44〔0.19–0.52〕，2028 年起 1）。Cost Oracle 付款與 Compute Oracle 供給 GW 同乘。合約總額不變。
+- Inputs 新增 INP_322–327（Oracle 當年平均計費容量占合約容量；2027 年 0.44〔0.19–0.67〕，2028 年起 1）。Cost Oracle 付款與 Compute Oracle 供給 GW 同乘。合約總額不變。
 - 2027 年自由現金流 −116.0 → −82.4；2026–2030 累計外部資金 442.8 → 409.2（十億美元）。營收不變。
 - 建置：`python3 builder/build.py --tk-dir <Tokenomics@a5be5ee> --out model/20261228_OpenAI_v0.6.10.xlsx --date 2026-12-28 --tk-date 2026-12-13`。
 
