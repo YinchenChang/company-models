@@ -1640,6 +1640,27 @@
  {
   "page": "Siliconomics",
   "fig": "表5",
+  "label": "NVIDIA 上檔（晶片側）",
+  "value": 0.38634321443870845,
+  "source": "siliconomics_ratings_3way.json"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表5",
+  "label": "NVIDIA 上檔（基準）",
+  "value": 0.23050669639588905,
+  "source": "siliconomics_ratings_3way.json"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表5",
+  "label": "NVIDIA 上檔（機房側）",
+  "value": 0.11696175704226941,
+  "source": "siliconomics_ratings_3way.json"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "表5",
   "label": "廣達 上檔（晶片側）",
   "value": 0.3258881843045709,
   "source": "siliconomics_ratings_3way.json"
