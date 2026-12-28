@@ -10,6 +10,7 @@ on:
       - "siliconomics/**"
       - "tools/baseline_coordination/**"
       - "tools/coord/**"
+      - "tools/closure/**"
       - "docs/plan/三層基準協調規則.md"
       - ".github/workflows/coord-check.yml"
       - "*/dist/*.html"
@@ -20,6 +21,7 @@ on:
       - "siliconomics/**"
       - "tools/baseline_coordination/**"
       - "tools/coord/**"
+      - "tools/closure/**"
       - "docs/plan/三層基準協調規則.md"
       - ".github/workflows/coord-check.yml"
       - "*/dist/*.html"
@@ -36,3 +38,5 @@ jobs:
         run: python3 tools/baseline_coordination/check.py
       - name: Wattonomics 核對（CURRENT 活頁簿＋快照）
         run: python3 wattonomics/tools/check.py wattonomics/model/$(cat wattonomics/model/CURRENT) wattonomics/data/$(cat wattonomics/data/CURRENT_SNAPSHOT)
+      - name: 合約兩邊對帳與雲端需求閉合（只報告）
+        run: python3 tools/closure/check.py
