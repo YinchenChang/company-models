@@ -1,0 +1,5 @@
+key,buyer,seller,buyer_ref,seller_ref,rule,limit,note
+ant_spacex,anthropic,spacex,Cost|K37|F,In|ct_ant|E|12,same,0.10,同一份合約：Anthropic 模型 2027 年付款 對 SpaceX 模型滿載月費×12
+oai_oracle,openai,oracle,Cost|K10|F,Thesis|OCI AI 算力營收|cy2027_oracle,share,0.60,單一客戶付款占賣方當年全部 AI 營收的比例上限（Oracle 財年換成日曆年）
+ant_google,anthropic,alphabet,Cost|K32|F,Thesis|Cloud AI 營收＝|I,share,0.60,只計 Google Cloud TPU；次世代 TPU 付款對象可能是 Broadcom，不計入
+oai_msft,openai,microsoft,Cost|K09|F,Thesis|Azure AI 營收|cy2027_msft,share,0.60,Microsoft 財年（6 月底）換成日曆年
