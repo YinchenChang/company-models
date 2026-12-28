@@ -18,6 +18,7 @@ env0["NV_STAGE"] = STAGE
 sys.path.insert(0, HERE)
 from v035_post import BIZ, BIZ36  # noqa: E402
 from w3_post import CEO_CASES  # noqa: E402
+from v05_post import SHARE_CASES  # noqa: E402
 ONLY = os.environ.get("NV_SENS_ONLY", "")
 
 
@@ -117,4 +118,7 @@ if STAGE >= "0.3.6":
                    f"距最近級距邊界 {edge:+.0%} 為 {abs(u1 - edge) * 100:.1f} 個百分點（加權目標價 {px * (1 + edge):.2f} 美元時翻轉）。")
     print(out["attr"])
 out["ceo"] = ceo_block(b)
+rcs = run({f"share_{k}": O(ov) for k, _, ov in SHARE_CASES}, "share")   # v0.5：占比下降的試算（只作風險，不進基準）
+out["share"] = {k: {kk: read(rcs, f"share_{k}")[kk] for kk in CEO_KEYS} for k, _, _ in SHARE_CASES}
+print("占比下降", {k: (round(v["tp"], 2), round(v["dcf"], 2), v["rec"]) for k, v in out["share"].items()})
 json.dump(out, open(os.path.join(HERE, "sens.json"), "w"), ensure_ascii=False, indent=2)   # indent=2：與 repo 內既有 sens.json 排版一致（外部稽核優化 W3-4）

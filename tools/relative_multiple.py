@@ -12,6 +12,8 @@
 # 資料：tools/data/fwd_mult_hist.csv——Bloomberg BDH 月底前瞻倍數（P/E：BEST_PE_RATIO；記憶體 P/B：BEST_PX_BPS_RATIO；BF＝未來 12 個月），
 #   每個年度窗口（前一年 11 月～當年 10 月）取有效月值中位數（有效月數 ≥ 6），只存這 10 個年度值，不存月資料。
 #   月資料原檔在 Drive 03-AI半導體/選股與資料/。舊落後代理 tools/data/rel_mult_hist.csv 保留供對照。
+# 單檔指定係數（2026-12-28）：tools/data/rel_mult_override.csv 列出的資料夾，係數改用該表的值（藍字輸入），十年比值照算、照列，
+#   只作對照，並定義名稱 rm_hist＝十年比值（夾值後）。沒有列在表上的公司完全不受影響。
 # 用法（各公司建檔程式，在 Val 頁所有內容寫完之後、存檔之前）：
 #   import relative_multiple as RM
 #   RM.add_block(wb, V, own="2382.TW", peers=[...], metric="PE", comp_ref=f"Val!$B${T['comptp']}", pxfmt="#,##0")
@@ -24,6 +26,7 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "fwd_mult_hist.csv")   # 2026-10-29 起：Bloomberg 前瞻倍數；舊落後代理 rel_mult_hist.csv 保留供對照
+OVERRIDE = os.path.join(HERE, "data", "rel_mult_override.csv")   # 單檔指定係數（folder,factor,date,label,reason）
 YEARS = list(range(2017, 2027))   # 年度窗口：前一年 11 月～當年 10 月（2026＝2025-11～2026-10）
 RM_LO, RM_HI = 0.5, 2.0          # [Assumed] 夾值上下限；Andy 可改（改這裡即全部模型一致）
 MIN_YEARS, MIN_PEERS = 7, 2       # [Assumed] 資料門檻（7 年：排除只有 2021–2025 的序列，避免 AI 高峰期偏誤）
@@ -242,6 +245,24 @@ def _peers(folder):
         return [(r["name"], r["ticker"]) for r in csv.DictReader(f) if r["folder"] == folder]
 
 
+def _override(folder):
+    """單檔指定係數；沒有列在 rel_mult_override.csv 上就回傳 None（照十年比值）。"""
+    with open(OVERRIDE, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["folder"] == folder:
+                return r
+    return None
+
+
+def _apply_override(wb, V, R, o):
+    """係數格改成指定值；原本的夾值公式移到同列 D 欄（名稱 rm_hist），列號不變。"""
+    c, d = V.cell(R["fac"], 2), V.cell(R["fac"], 4)
+    d.value, d.number_format = c.value, "0.00"
+    c.value, c.font = float(o["factor"]), BLUE
+    V.cell(R["fac"], 5).value = f"{o['label']}（{o['date']}）。{o['reason']}。D 欄＝原規則的十年比值（夾值後），只作對照"
+    wb.defined_names["rm_hist"] = DefinedName("rm_hist", attr_text=f"{V.title}!$D${R['fac']}")
+
+
 def apply(wb, folder):
     """把相對倍數調整接入一個公司模型：
     (1) Val 頁最後加「0.5 相對倍數調整」區塊（同業取 tools/target_summary/peers.csv，本公司代號取 universe.csv）；
@@ -265,6 +286,9 @@ def apply(wb, folder):
     fmt = V.cell(tpw, 2).number_format or "#,##0"
     R = add_block(wb, V, own=u["own_ticker"], peers=peers, metric="PB" if folder in MEMORY_PB else "PE",
                   comp_ref=f"Val!$B${comp}", pxfmt=fmt, own_name=u["公司"])
+    o = _override(folder)
+    if o:
+        _apply_override(wb, V, R, o)
     V.cell(tpw, 2).value = re.sub(r"\(1-tp_w_dcf\)\*\$?B\$?\d+", "(1-tp_w_dcf)*tp_comp_adj", V.cell(tpw, 2).value)
     rx = re.compile(rf"^=Val!\$?B\$?{comp}$")                                   # 「Comparable 目標價」欄直接引用
     rx_w = re.compile(rf"(\(1-[^()]*\)\*)Val!\$?B\$?{comp}(?!\d)")                  # 公式內的（1 − 權重）× Comparable

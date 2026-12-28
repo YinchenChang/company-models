@@ -51,7 +51,7 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 70.9% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D32] |
+| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 70.9% | [本專案：20261228_NVIDIA個股模型_v0.5.xlsx Units!D32] |
 | AMD | AI GPU | CY2027 加速器金額份額 7.8% | [本專案：20261225_AMD模型_v0.5.xlsx Recon!C30] |
 | Broadcom、Marvell | 客製 ASIC | 本專案 Comparable 同業 | [本專案：20261225_Cerebras個股模型_v0.2.xlsx Val!A28:A31] |
 | CoreWeave、Nebius | 推論／訓練算力出租 | 本專案另有模型 | [本專案：coreweave、nebius 模型] |
@@ -95,7 +95,7 @@ asof: 2026-12-26
 - 與 Tokenomics 的持有成本差距｜合約隱含單價 7.6 低於 Tokenomics 隱含持有成本 12.2（US$M／MW／年）[本專案：20261225_Cerebras個股模型_v0.2.xlsx Recon!B16、E16]｜合約條款與下一次跨層對帳
 
 ## 來源
-1. 本專案：`cbrs/README.md`；`cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx`（README、In、Q、PL、Val、Recon、Sens）；`nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx`（Units）；`amd/dist/20261225_AMD模型_v0.5.xlsx`（Recon）
+1. 本專案：`cbrs/README.md`；`cbrs/dist/20261225_Cerebras個股模型_v0.2.xlsx`（README、In、Q、PL、Val、Recon、Sens）；`nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx`（Units）；`amd/dist/20261225_AMD模型_v0.5.xlsx`（Recon）
 2. [Cerebras 2Q26 財報新聞稿（8-K）](https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm)（2026-08-12）
 3. [Cerebras S-1/A（管理層）](https://www.sec.gov/Archives/edgar/data/0002021728/000162828026029503/cerebras-sx1amay2026.htm)（2026-05）
 4. [sec-api.io：Cerebras 上市後首兩季 10-Q 摘錄](https://sec-api.io/insights/cerebras-cbrs-first-public-quarters)（2026-08）
