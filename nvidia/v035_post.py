@@ -194,12 +194,15 @@ def overrides(wb, OVR):
             IN.cell(r, 5).value = IN.cell(r, 4 if v == "@lo" else 6).value
         else:
             IN.cell(r, 5).value = v if v.startswith("=") else float(v)
-    if "_rmkeep" in OVR:
-        # 外部稽核優化 W3-4（2026-11-23）：執行長異動 Sens 案例「相對倍數溢價保留比例」——只在敏感度快照建置時生效（正式建置不設 NV_OVERRIDE）。
-        # 調整係數＝1＋保留比例 ×（原係數 − 1）；保留 1＝基準、0＝不調整。原因：Andy 2026-11-20 決定 J1（只進 Sens，基準不動）。
-        V = wb["Val"]; rr = lab(V, "相對倍數調整係數"); f0 = V.cell(rr, 2).value
-        assert isinstance(f0, str) and f0.startswith("="), f0
-        V.cell(rr, 2).value = f"=1+{float(OVR['_rmkeep'])}*(({f0[1:]})-1)"
+    if "_nvshare" in OVR:
+        # 占比下降的試算（v0.5；v05_post.SHARE_CASES）：三情境的認列顆數乘數在 FY2029、FY2030（≈日曆 2028、2029 年）再乘一個比例；網通隨顆數同比例
+        PL = wb["PL"]; n = 0
+        for r in range(1, PL.max_row + 1):
+            if str(PL.cell(r, 1).value or "").startswith("NVIDIA 認列顆數乘數"):
+                for c, k in zip((6, 7), OVR["_nvshare"].split("/")):
+                    PL.cell(r, c).value = f"=({str(PL.cell(r, c).value).lstrip('=')})*{float(k)}"
+                n += 1
+        assert n >= 3, n
     for flag, pre in (("_hbmflat", "hbm"), ("_cdxflat", "cdx")):
         if flag in OVR:
             for s in "ABC":
@@ -333,17 +336,29 @@ def sens_tp(wb, SJ, ctx):
     tpc = f"Val!$B${lab(V, '目標價（DCF 與 Comparable 加權）')}"; dcf = f"Val!$B${lab(V, 'DCF 目標價（情境加權）')}"; cu = f"Val!$B${lab(V, 'Comparable 目標價（市場主流同業法）')}"
     r = SE.max_row + 3
     SE.cell(r, 1, "目標價敏感度：業務主因（整本重算快照；v0.3.5 起，原則 22、32、39、47、48）").font = BOLD; G["biz_h"] = r; r += 1
-    SE.cell(r, 1, "每案把輸入換掉後整本重建、LibreOffice 重算（nvidia/sens_nvidia.py → nvidia/sens.json），讀加權目標價與 DCF 目標價；不是活頁簿公式，In 頁改過須重跑（模型狀態見本頁底部）。第一列「相對倍數係數＝1」為活頁簿公式（原則 47）"); r += 1
+    SE.cell(r, 1, "每案把輸入換掉後整本重建、LibreOffice 重算（nvidia/sens_nvidia.py → nvidia/sens.json），讀加權目標價與 DCF 目標價；不是活頁簿公式，In 頁改過須重跑（模型狀態見本頁底部）。前三列「相對倍數係數」與執行長異動各列為活頁簿公式（原則 47）"); r += 1
     for j, h in enumerate(["案例", "設定", "低：加權目標價", "低：相對基準", "高：加權目標價", "高：相對基準", "基準加權目標價", "鍵", "低：DCF 變化（美元）", "高：DCF 變化（美元）"], 1):
         c = SE.cell(r, j, h); c.font = BOLD; c.fill = HDR
     r += 1; G["biz0"] = r; G["bizrow"] = {}
-    # 原則 47：相對倍數係數＝1（活頁簿公式）
-    SE.cell(r, 1, "相對倍數係數＝1（Comparable 不調整；原則 47）"); SE.cell(r, 2, "Comparable 改用市場主流同業法（同業前瞻 P/E 中位數 × 12 個月後前瞻 EPS），DCF 不變；只有低")
-    SE.cell(r, 3, f"=tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}").number_format = "#,##0.00"; SE.cell(r, 4, f"=C{r}/G{r}-1").number_format = "+0.0%;-0.0%"
-    SE.cell(r, 5, "—"); SE.cell(r, 7, f"={tpc}").number_format = "#,##0.00"; SE.cell(r, 8, "rm_factor"); SE.cell(r, 9, 0).number_format = "+#,##0.00;-#,##0.00"
-    G["rm1"] = r; r += 1
-    # 外部稽核 G-T05（2026-11-23；Andy 同意加入）：執行長異動的三個治理參數只進 Sens，基準不動（不需驗收清單 X4、X16、X30；
-    # docs/plan/高不確定性預估工作原則.md：沒有實證的數字不當點值入基準）。三案皆活頁簿公式；設定值皆 Assumed（無跨公司實證），取自 Gemini 試算提案。
+    # 原則 47（2026-12-28 改）：基準係數已是 1（與同業相同，Andy 2026-12-28），案例改為「倍數比不同時」；皆活頁簿公式，DCF 不變
+    r0h = lab(V, "0.5 相對倍數調整") + 3   # 本公司逐年倍數所在列；同業五列緊接在後
+    last = f"Val!$M${r0h}/MEDIAN(Val!$M${r0h + 1}:$M${r0h + 5})"
+    for name, setting, klo, khi, key in (
+            ("相對倍數係數：最近一年的比值／過去十年的比值", "Comparable 的倍數比（NVIDIA ÷ 同業中位數，兩邊都用市場共識 EPS）改用最近一個年度窗口（低）、過去十年中位數之比（高；2026-12-28 前的基準）", last, "rm_hist", "rm_factor"),
+            ("相對倍數係數：歷史溢價回來 25%／75%", "倍數比＝1＋（十年比值 − 1）× 25%（低）／75%（高）；Assumed", "(1+(rm_hist-1)*0.25)", "(1+(rm_hist-1)*0.75)", None),
+            ("相對倍數係數：歷史溢價回來 50%", "同上，50%；只有高；Assumed", None, "(1+(rm_hist-1)*0.5)", None)):
+        SE.cell(r, 1, name); SE.cell(r, 2, setting + "；DCF 不變")
+        for k, ct, cr, cdl in ((klo, 3, 4, 9), (khi, 5, 6, 10)):
+            if k is None:
+                SE.cell(r, ct, "—"); continue
+            SE.cell(r, ct, f"=tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}*{k}").number_format = "#,##0.00"
+            SE.cell(r, cr, f"={chr(64 + ct)}{r}/G{r}-1").number_format = "+0.0%;-0.0%"
+            SE.cell(r, cdl, 0).number_format = "+#,##0.00;-#,##0.00"
+        SE.cell(r, 7, f"={tpc}").number_format = "#,##0.00"
+        if key: SE.cell(r, 8, key); G["rm1"] = r
+        r += 1
+    # 外部稽核 G-T05（2026-11-23；Andy 同意加入）：執行長異動的治理參數只進 Sens，基準不動（不需驗收清單 X4、X16、X30；
+    # docs/plan/高不確定性預估工作原則.md：沒有實證的數字不當點值入基準）。皆活頁簿公式（溢價保留比例一案於 2026-12-28 移除：基準已不加溢價）；設定值皆 Assumed（無跨公司實證），取自 Gemini 試算提案。
     r = ceo_cases(SE, V, r, dcf, cu, tpc)
     b = (SJ or {}).get("_base", {})
     for name, key, setting in BIZ + (BIZ36 if ctx["V36"] else []):
@@ -363,7 +378,7 @@ def sens_tp(wb, SJ, ctx):
 
 
 def ceo_cases(SE, V, r, dcf, cu, tpc):
-    """執行長異動三個治理參數的 Sens 案例（只新增列；全部為活頁簿公式，不回饋計算）。回傳下一列。"""
+    """執行長異動兩個治理參數的 Sens 案例（只新增列；全部為活頁簿公式，不回饋計算）。回傳下一列。"""
     SRC = "設定值屬 Assumed（無跨公司實證），取自 Gemini 試算提案 G-T05（2026-11-23）；基準不動"
     d20 = lab(V, "DCF 情境價值推到 12 個月後"); pm = lab(V, "同業前瞻 P/E 中位數"); e34 = lab(V, "各情境 12 個月後的前瞻 EPS")
     wr = lab(SE, "WACC ±1pt"); wf = SE.cell(wr, 5).value
@@ -381,11 +396,7 @@ def ceo_cases(SE, V, r, dcf, cu, tpc):
         SE.cell(r, 7, f"={tpc}").number_format = "#,##0.00"
         r += 1
 
-    # ① 相對倍數溢價保留比例：係數＝1＋（歷史相對倍數係數 − 1）× 保留比例；DCF 不變。保留 0%＝上一列、保留 100%＝基準
-    keep = lambda k: f"tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}*(1+(rm_factor-1)*{k})"
-    put("執行長異動：相對倍數溢價保留 25%／75%", "Comparable 的相對倍數係數只保留超過 1 的部分的 25%（低）／75%（高），DCF 不變", keep("0.25"), keep("0.75"), "0", "0")
-    put("執行長異動：相對倍數溢價保留 50%", "同上，保留 50%；只有低", keep("0.5"), None, "0", None)
-    # ② 情境權重偏保守：DCF 與前瞻 EPS 都改用該組權重加權（三情境的值不變）
+    # ① 情境權重偏保守：DCF 與前瞻 EPS 都改用該組權重加權（三情境的值不變）
     def wts(a, b, c):
         mix = lambda row: f"({a}*Val!$B${row}+{b}*Val!$C${row}+{c}*Val!$D${row})"
         return f"tp_w_dcf*{mix(d20)}+(1-tp_w_dcf)*Val!$B${pm}*{mix(e34)}*rm_factor", f"{mix(d20)}-{dcf}"
@@ -393,7 +404,7 @@ def ceo_cases(SE, V, r, dcf, cu, tpc):
     put("執行長交接期情境權重偏保守 10／45／45、20／55／25", "樂觀／基準／保守的權重改為 10%／45%／45%（低）、20%／55%／25%（高）；基準 30%／50%／20% 不動", lo, hi, lo_d, hi_d)
     (lo, lo_d) = wts("0.15", "0.55", "0.3")
     put("執行長交接期情境權重偏保守 15／55／30", "同上，15%／55%／30%；只有低", lo, None, lo_d, None)
-    # ③ 治理風險溢酬：沿用上方「WACC ±1pt」高案的閉式，把加點換成 0.5pt、2pt（＋1pt 即該列高案）
+    # ② 治理風險溢酬：沿用上方「WACC ±1pt」高案的閉式，把加點換成 0.5pt、2pt（＋1pt 即該列高案）
     wadd = lambda x: wf.lstrip("=").replace("wacc_adj_hi", x)
     put("執行長異動：治理風險溢酬 WACC ＋0.5pt／＋2pt", "折現率單向加 0.5pt（低）／2pt（高），RONIC 隨 WACC、Comparable 不變；＋1pt 見目標價參數表的 WACC 高案",
         wadd("0.005"), wadd("0.02"), f"(C{r}-G{r})/tp_w_dcf", f"(E{r}-G{r})/tp_w_dcf")
@@ -514,7 +525,7 @@ def val(wb, ctx):
     V.cell(r, 1, "現價 ÷ 12 個月前瞻 EPS（情境加權；統一分母，原則 43）"); V.cell(r, 2, f"=px/B{fe}").number_format = "0.0"
     V.cell(r, 5, '="現價日 "&TEXT(h_asof,"yyyy-mm-dd")&"；前瞻 EPS＝1/12 × FY2028＋11/12 × FY2029（情境加權），與同業前瞻 P/E 同口徑"'); G["pe12"] = r; r += 1
     V.cell(r, 1, "現行相對倍數（現價 ÷ 12 個月前瞻 EPS ÷ 同業前瞻 P/E 中位數；原則 47）"); V.cell(r, 2, f"=px/B{fe}/B{pm}").number_format = "0.00"
-    V.cell(r, 5, '="10 年相對倍數比（調整係數）"&TEXT(rm_factor,"0.00")&"；調整後 Comparable 需要的相對重估 "&TEXT(rm_factor/B' + str(r) + ',"0.0")&" 倍"'); G["rel"] = r; r += 1
+    V.cell(r, 5, '="模型採用的係數 "&TEXT(rm_factor,"0.00")&"（與同業相同；10 年比值 "&TEXT(rm_hist,"0.00")&" 只作對照）；Comparable 需要的相對重估 "&TEXT(rm_factor/B' + str(r) + ',"0.0")&" 倍"'); G["rel"] = r; r += 1
     V.cell(r, 1, "DCF 在加權目標價中的占比（金額）"); V.cell(r, 2, f"=tp_w_dcf*B{dcf}/B{tp}").number_format = "0.0%"
     V.cell(r, 5, '="權重 "&TEXT(tp_w_dcf,"0%")&"；Comparable（相對倍數調整後）占 "&TEXT(1-tp_w_dcf*B' + str(dcf) + '/B' + str(tp) + ',"0.0%")&"（原則 25：進加權的 Comparable 是同業中位數 × 相對倍數調整的混合法）"'); G["share"] = r; r += 1
     pe = [lab(V, n) for n in ("AMD", "Broadcom", "Marvell", "台積電 ADR", "Qualcomm")]
@@ -573,7 +584,7 @@ def readme(wb, ctx, bid, G, SJ):
     eps = lambda s, c: f"PL!{c}{SUMR[(s, 'eps')]}"; gmr = lambda s, c: f"PL!{c}{SUMR[(s, 'gm')]}"
     SG = '"+0.0%;-0.0%"'
     rmrel = f"Val!B{lab(V, '現行相對倍數')}"           # 現行相對倍數（Val 0.6 節）
-    noadj = f"(tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu})"
+    histp = f"(tp_w_dcf*{dcf}+(1-tp_w_dcf)*{cu}*rm_hist)"   # 對照：加回十年歷史溢價（2026-12-28 前的基準）
     FW = f'''"現價約為 12 個月前瞻 EPS（情境加權 "&TEXT({feps},"0.00")&"，"&TEXT(h_asof,"yyyy-mm-dd")&" 起 12 個月）的 "&TEXT(px/{feps},"0.0")&" 倍（分母統一用 12 個月前瞻情境加權 EPS，與同業前瞻 P/E 同口徑；以 FY2028 情境 B EPS 為分母為 "&TEXT(px/{eps("B", "E")},"0.0")&" 倍；擁有者原命題寫 "&TEXT(th_mult,"0.0")&" 倍，原文分母為「2027 年 EPS」）"'''
     REC5 = lambda x: f'IF({x}>0.5,"強力買進",IF({x}>0.25,"買進",IF({x}>=-0.25,"中立",IF({x}>=-0.5,"放空","強力放空"))))'
     # 原則 41：首列三個日期＋build_id（公式）
@@ -649,8 +660,8 @@ def readme(wb, ctx, bid, G, SJ):
     rr = lab(RD, '="投資建議：')
     s_w3 = lab(SE, "DCF 權重 0.3")
     RD.cell(rr, 1).value = (f'="投資建議："&{rec}&"（依上檔空間的估值評等；加權目標價上檔空間 "&TEXT({up},{SG})&"；未評估借券、流通量與時點）。'
-                            f'條件式（原則 3）：在 DCF 權重 "&TEXT(tp_w_dcf,"0%")&"、Comparable 採相對倍數調整（係數 "&TEXT(rm_factor,"0.00")&"）、FY2027 校準缺口在 FY2028 消失（情境 A 自 FY2029 起保留一半）、HBM 漲價吸收比例 "&TEXT(abs_mem,"0.0")&" 的基準假設下成立；'
-                            f'移除相對倍數調整時評等為"&{REC5(noadj + "/px-1")}&"（"&TEXT({noadj}/px-1,{SG})&"），DCF 權重 0.3 時為"&{REC5(f"Sens!C{s_w3}/px-1")}&"。主要失效條件見本頁末。"')
+                            f'條件式（原則 3）：在 DCF 權重 "&TEXT(tp_w_dcf,"0%")&"、Comparable 用和同業相同的倍數（係數 "&TEXT(rm_factor,"0.00")&"，Andy 2026-12-28 決定）、FY2027 校準缺口在 FY2028 消失（情境 A 自 FY2029 起保留一半）、HBM 漲價吸收比例 "&TEXT(abs_mem,"0.0")&" 的基準假設下成立；'
+                            f'若加回過去十年的溢價（"&TEXT(rm_hist,"0.00")&" 倍）評等為"&{REC5(histp + "/px-1")}&"（"&TEXT({histp}/px-1,{SG})&"），DCF 權重 0.3 時為"&{REC5(f"Sens!C{s_w3}/px-1")}&"。主要失效條件見本頁末。"')
     # 版本沿革列（插在 v0.3.4 列前）
     h = lab(RD, "v0.3.4：")
     RD.insert_rows(h)
@@ -677,10 +688,10 @@ def readme(wb, ctx, bid, G, SJ):
                     f'"評等邊界（原則 36）：上檔空間距最近級距邊界 "&TEXT({d}*100,"0.0")&" 個百分點（5 個百分點以上，評等不貼近邊界）；加權目標價達 "&TEXT(px*(1+{e}),"0.00")&" 美元時翻轉。")')
     # 原則 47：上檔空間三段歸因與現行相對倍數
     G["attr47"] = put(f'="上檔空間三段歸因（原則 47）：加權上檔空間 "&TEXT({up},{SG})&"＝DCF 貢獻 "&TEXT(tp_w_dcf*({dcf}-px)/px,{SG})&"＋未調整 Comparable 貢獻 "&TEXT((1-tp_w_dcf)*({cu}-px)/px,{SG})&"＋相對倍數調整貢獻 "&TEXT((1-tp_w_dcf)*(tp_comp_adj-{cu})/px,{SG})&"。'
-                      f'移除相對倍數調整時加權目標價 "&TEXT({noadj},"0.00")&"（"&TEXT({noadj}/px-1,{SG})&"），評等由"&{rec}&IF({REC5(noadj + "/px-1")}={rec},"維持不變","翻轉為"&{REC5(noadj + "/px-1")})&"。"')
-    G["rel47"] = put(f'="現行相對倍數與 10 年比值（原則 47）：現價 ÷ 12 個月前瞻 EPS（情境加權 "&TEXT({feps},"0.00")&"）÷ 同業前瞻 P/E 中位數 "&TEXT({pmed},"0.00")&"＝"&TEXT({rmrel},"0.00")&"；10 年相對倍數比 "&TEXT(rm_factor,"0.00")&"（Bloomberg 前瞻倍數，Val 第 0.5 節）。'
+                      f'係數為 1（與同業相同，Andy 2026-12-28），所以調整貢獻為 0；若加回過去十年的溢價（"&TEXT(rm_hist,"0.00")&" 倍），加權目標價是 "&TEXT({histp},"0.00")&"（"&TEXT({histp}/px-1,{SG})&"），評等"&IF({REC5(histp + "/px-1")}={rec},"維持不變","變為"&{REC5(histp + "/px-1")})&"。"')
+    G["rel47"] = put(f'="現行相對倍數與 10 年比值（原則 47）：現價 ÷ 12 個月前瞻 EPS（情境加權 "&TEXT({feps},"0.00")&"）÷ 同業前瞻 P/E 中位數 "&TEXT({pmed},"0.00")&"＝"&TEXT({rmrel},"0.00")&"；模型採用 "&TEXT(rm_factor,"0.00")&"（與同業相同），10 年相對倍數比是 "&TEXT(rm_hist,"0.00")&"（Bloomberg 前瞻倍數，Val 第 0.5 節；只作對照）。'
                      f'調整後 Comparable 需要 NVIDIA 相對同業的倍數從 "&TEXT({rmrel},"0.00")&" 重估到 "&TEXT(rm_factor,"0.00")&"，即相對重估 "&TEXT(rm_factor/{rmrel},"0.0")&" 倍。'
-                     f'兩法對競爭優勢的隱含假設相反：DCF 用 RONIC＝WACC（終值期無超額報酬），調整後 Comparable 用歷史溢價（假設超額報酬延續）；相對倍數調整仍在主估值（Andy J1 決定；X30）。Sens 業務主因表第一列為「相對倍數係數＝1」。"')
+                     f'不加溢價等於假設 NVIDIA 相對同業沒有額外的成長或護城河，與 DCF 的 RONIC＝WACC（終值期無超額報酬）方向一致。依據：Andy 2026-12-28 決定 NVIDIA 改用與同業相同的倍數；其他個股仍照十年比值（X30）。Sens 業務主因表前三列列出倍數比不同時的目標價。"')
     # 原則 50：基準與公司指引的差距
     gB, g27 = gmr("B", "E"), f"PL!E{SUMR[('B', 'g')]}"
     G["guide50"] = put(f'="基準與公司指引（原則 50）：FY2028 毛利率（情境 B）"&TEXT({gB},"0.0%")&IF({gB}<g28_gm_lo,"，低於指引區間 "&TEXT(g28_gm_lo,"0%")&"～"&TEXT(g28_gm_hi,"0%")&" 下緣 "&TEXT((g28_gm_lo-{gB})*100,"0.0")&" 個百分點",IF({gB}>g28_gm_hi,"，高於指引上緣 "&TEXT(({gB}-g28_gm_hi)*100,"0.0")&" 個百分點","，落在指引區間內"))'
@@ -702,7 +713,7 @@ def readme(wb, ctx, bid, G, SJ):
     inv = G["recon"]["inv"]
     G["fail_h"] = put("主要失效條件（可觀察；原則 3、20）", True)
     E_up, E_dn = f"Recon!B{G['recon']['e_up']}", f"Recon!B{G['recon']['e_dn']}"
-    fails = [f'="(1) 相對倍數：NVIDIA 對同業的前瞻倍數比（現價 ÷ 12 個月前瞻 EPS ÷ 同業中位數；目前 "&TEXT({rmrel},"0.00")&"）是否回到 1.5 倍以上；調整後 Comparable 假設回到 10 年比值 "&TEXT(rm_factor,"0.00")&"。評等降一級（上檔 "&TEXT({E_dn},"+0%;-0%")&"）所需的相對倍數係數約 "&TEXT(Recon!B{inv["rm_dn"]},"0.00")&"，支持現價需約 "&TEXT(Recon!B{inv["rm_px"]},"0.00")&"。"',
+    fails = [f'="(1) 相對倍數：NVIDIA 對同業的前瞻倍數比（現價 ÷ 12 個月前瞻 EPS ÷ 同業中位數；目前 "&TEXT({rmrel},"0.00")&"）是否回到 1（與同業相同；模型採用值 "&TEXT(rm_factor,"0.00")&"）。評等"&IF(ISNUMBER({E_up}),"升一級（上檔 "&TEXT({E_up},"+0%;-0%")&"）所需的相對倍數係數約 "&TEXT(Recon!B{inv["rm_up"]},"0.00")&"，","")&"降一級（上檔 "&TEXT({E_dn},"+0%;-0%")&"）約 "&TEXT(Recon!B{inv["rm_dn"]},"0.00")&"，支持現價需約 "&TEXT(Recon!B{inv["rm_px"]},"0.00")&"。"',
              f'="(2) 毛利率：FY2028 實際毛利率是否 ≥ "&TEXT(g28_gm_lo,"0%")&"（公司指引下緣）；模型情境 B 為 "&TEXT({gB},"0.0%")&"。高於指引下緣表示吸收比例 abs_mem 或非記憶體成本假設偏保守。"',
              f'="(3) DCF：DCF 目標價（目前 "&TEXT(Recon!C{inv["dcf_up"]},"0.00")&"）"&IF(ISNUMBER({E_up}),"升到約 "&TEXT(Recon!B{inv["dcf_up"]},"0.00")&" 評等升一級（上檔 "&TEXT({E_up},"+0%;-0%")&"；Comparable 不變）","；已是最高評等級（強力買進），沒有升一級邊界")&IF(Recon!B{inv["dcf_dn"]}>0,"，降到約 "&TEXT(Recon!B{inv["dcf_dn"]},"0.00")&" 降一級","；即使 DCF 為 0 也不會降一級（Comparable 不變時）")&"。可觀察：WACC 組成（rf、自算產業 β）與 FY2028–FY2030 營收、營業利益率。"',
              f'="(4) 倍數：Comparable 採用倍數（同業中位數 × 相對倍數係數；目前 "&TEXT({pmed}*rm_factor,"0.0")&" 倍）降到約 "&TEXT(Recon!B{inv["pe_dn"]},"0.0")&" 倍評等降一級；支持現價需約 "&TEXT(Recon!B{inv["pe_px"]},"0.0")&" 倍。可觀察：同業前瞻本益比中位數。"',

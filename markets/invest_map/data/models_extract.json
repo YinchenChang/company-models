@@ -1,93 +1,93 @@
 {
  "NVDA": {
-  "model": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx",
+  "model": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx",
   "v2": true,
   "tp": {
-   "value": 267.7293337485,
+   "value": 174.522767210842,
    "cell": "Val!B40",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "tp_dcf": {
    "value": 105.408274325755,
    "cell": "Val!B23",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "tp_comp": {
    "value": 243.637260095929,
    "cell": "Val!B41",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "tp_cons": {
    "value": 328.95,
    "cell": "Val!B42",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "up": {
-   "value": 0.887677712565359,
+   "value": 0.230506696395889,
    "cell": "Val!B43",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "up_comp": {
    "value": 0.71781186392375,
    "cell": "Val!B44",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "tp_comp_adj": {
-   "value": 430.050393171245,
+   "value": 243.637260095929,
    "cell": "Val!B199",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "old_rule": {
    "value": 490.393284232978,
    "cell": "Val!B170",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "tier6": {
-   "value": "大於 50%",
+   "value": "0%–25%",
    "cell": "Val!B178",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "rec": {
-   "value": "強力買進",
+   "value": "中立",
    "cell": "Val!B179",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "dcf_A": {
    "value": 163.790937206407,
    "cell": "Val!B20",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "dcf_C": {
    "value": 68.0147504509638,
    "cell": "Val!D20",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
   },
   "model_px": {
    "value": 141.830002,
    "cell": "Val!B57",
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx",
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx",
    "date": "2026-12-24"
   },
   "coord": {
    "rec_cur": {
-    "value": "強力買進",
+    "value": "中立",
     "cell": "Coord!B34",
-    "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+    "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
    },
    "rec_alt": {
-    "value": "強力買進",
+    "value": "中立",
     "cell": "Coord!C34",
-    "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+    "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
    },
    "tp_cur": {
-    "value": 267.7293337485,
+    "value": 174.522767210842,
     "cell": "Coord!B32",
-    "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+    "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
    },
    "tp_alt": {
-    "value": 242.275253779112,
+    "value": 158.418688235228,
     "cell": "Coord!C32",
-    "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+    "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
    },
    "differ": false
   },
@@ -95,17 +95,17 @@
    {
     "value": 10.2080592217606,
     "cell": "Val!B58",
-    "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+    "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
    },
    {
     "value": 10.6269592656211,
     "cell": "Val!C58",
-    "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+    "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
    },
    {
     "value": 10.6796094759789,
     "cell": "Val!D58",
-    "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx"
+    "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx"
    }
   ],
   "cash": {
@@ -178,7 +178,7 @@
      "PL!G292"
     ]
    ],
-   "file": "nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx",
+   "file": "nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx",
    "unit": "US$B"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
@@ -237,7 +237,7 @@
    "file": "avgo/dist/20261224_Broadcom個股模型_v0.7.xlsx"
   },
   "dcf_A": {
-   "value": 170.749969941811,
+   "value": 170.749969941812,
    "cell": "Val!B20",
    "file": "avgo/dist/20261224_Broadcom個股模型_v0.7.xlsx"
   },
@@ -313,7 +313,7 @@
     ],
     [
      "FY2028",
-     90.55101104272,
+     90.5510110427201,
      "PL!F26"
     ],
     [
@@ -341,7 +341,7 @@
   "model": "amd/dist/20261225_AMD模型_v0.5.xlsx",
   "v2": true,
   "tp": {
-   "value": 382.100119903237,
+   "value": 382.100119903238,
    "cell": "Val!B40",
    "file": "amd/dist/20261225_AMD模型_v0.5.xlsx"
   },
@@ -418,7 +418,7 @@
     "file": "amd/dist/20261225_AMD模型_v0.5.xlsx"
    },
    "tp_cur": {
-    "value": 382.100119903237,
+    "value": 382.100119903238,
     "cell": "Coord!B11",
     "file": "amd/dist/20261225_AMD模型_v0.5.xlsx"
    },

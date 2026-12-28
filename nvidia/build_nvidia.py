@@ -1239,6 +1239,9 @@ if V36 and not OVR:   # v0.4（2026-12-24）：FY2028 起不再全額延續 FY20
     print(px1120_post.apply(wb, "v0.4", "v0.4（2026-12-24）：營收校準係數改用公司自己的數據判斷。原本把 FY2027 的校準缺口（係數 0.805）全額延續到 FY2028 之後，FY2028 營收只比第四季指引年化多約 6%（公司過去三年這個比率是 1.37～1.56 倍）。"
                                            "改為 FY2028 係數 1.0（區間 0.805～1.10）；FY2029 起情境 A 0.9、情境 B 與 C 1.0，標籤 Assumed。同時把情境 B、C 的 NVIDIA 顆數係數由全產業平均（2028 年 0.65、2029 年 0.56）降為 0.56、0.48：Broadcom 等三檔已假設自研晶片維持 2027 年電力比重，總量不變時 NVIDIA 要用同一假設。同業倍數改用 12 月的前瞻盈餘；同業法的盈餘年度與 DCF 對齊到 2027 年 12 月。依據：上游 2027 年顆數與每封裝售價已改自建估計與 NVIDIA 認列口徑，再乘 0.805 是重複下修；採購承諾可支撐的 FY2028 營收也在這個範圍。"
                                            "公司 FY2028 成長說法由約 70% 更新為約 75%（第三季法說逐字稿；只作對照，不拿來反推基準）。目標價前後值見 README.md 與 Val 頁。"))
+if V36 and not OVR:   # v0.5（2026-12-28）：同業比較倍數改為與同業相同（係數 1）；說明文字與沿革
+    import v05_post  # noqa: E402
+    print(v05_post.apply(wb, os.path.dirname(os.path.abspath(__file__))))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import peer_eps as _pe; _pe.apply(wb)   # 同業前瞻 P/E 改用未來 12 個月共識每股盈餘（data/peer_eps.csv）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "nvidia")  # 每週換價（tools/weekly_px/README.md）

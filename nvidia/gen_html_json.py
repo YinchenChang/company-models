@@ -367,7 +367,7 @@ def _v13():
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
     assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.7"), RD[f"A{RM['ver']}"].value
-    assert str(RD[f"A{RD.max_row}"].value).startswith("v0.4"), RD[f"A{RD.max_row}"].value   # v0.3.16（2026-11-25）起最後一列為 v0.3.16 沿革
+    assert str(RD[f"A{RD.max_row}"].value).startswith("v0.5"), RD[f"A{RD.max_row}"].value   # v0.3.16（2026-11-25）起最後一列為 v0.3.16 沿革
     cfg["layout"] = "v1.3"
     # ---- 橫幅：只留 ≤200 字白話（規則與歸因移到估值章）----
     old_note = cfg["hero"]["note"]
@@ -631,7 +631,7 @@ def _sens_bars(th=0.02, top=10):
             r += 1
     cand.sort(key=lambda t: (-t[0], t[1]))
     items = []
-    SHORT = {"相對倍數係數＝1": ("同業比較法不加歷史溢價", None), "DCF 權重": ("DCF 權重調低", "DCF 權重調高"),
+    SHORT = {"相對倍數係數：最近一年": ("倍數比用最近一年的比值", "倍數比用過去十年的比值"), "相對倍數係數：歷史溢價回來 25%": ("歷史溢價回來四分之一", "歷史溢價回來四分之三"), "相對倍數係數：歷史溢價回來 50%": (None, "歷史溢價回來一半"), "DCF 權重": ("DCF 權重調低", "DCF 權重調高"),
              "k_rec 自 FY2028 起": ("FY2027 校準缺口全額延續", "FY2027 校準缺口補回較多"), "NVIDIA 顆數係數": ("NVIDIA 顆數少一成", "NVIDIA 顆數多一成"),
              "中國恢復": ("中國恢復（低）", "中國恢復（高）"), "GPU 模組售價：Blackwell": ("Blackwell 售價低", "Blackwell 售價高"),
              "GPU 模組售價：Rubin Ultra": ("Rubin Ultra 售價低", "Rubin Ultra 售價高"), "GPU 模組售價：Rubin 低": ("Rubin 售價低", "Rubin 售價高"),

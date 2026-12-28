@@ -35,7 +35,7 @@ asof: 2026-12-26
 
 ## 市場定位與產業位置
 - 本專案推算 CY2027 Broadcom 占 ASIC 金額 59.5%、顆數 55% [本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!D61、Units!D62]；外部：Counterpoint 約 60%（口徑未說明）、JPMorgan 高階 ASIC 80–85% [本專案：先驗比對_AVGO_20261023.md 資料表]。
-- ASIC 整體在 CY2027 加速器金額中占 21.3%（Broadcom 模型）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!D59]；NVIDIA 模型對應約 21%，先驗比對推導 14–19%，三者並列 [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D34:D36；先驗比對_AVGO_20261023.md B6a]。
+- ASIC 整體在 CY2027 加速器金額中占 21.3%（Broadcom 模型）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!D59]；NVIDIA 模型對應約 21%，先驗比對推導 14–19%，三者並列 [本專案：20261228_NVIDIA個股模型_v0.5.xlsx Units!D34:D36；先驗比對_AVGO_20261023.md B6a]。
 - 客戶集中：6 家 XPU 客戶合計占 AI 營收 73%；Anthropic 預計 2027 年成為最大 XPU 客戶 [本專案：先驗比對_AVGO_20261023.md 資料表]。
 
 ## 管理層與經營風格
@@ -50,10 +50,10 @@ asof: 2026-12-26
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI 加速器、網通 | CY2027 加速器金額份額 70.9%（Broadcom 模型與 NVIDIA 模型一致） | [本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!C24；20261224_NVIDIA個股模型_v0.4.xlsx Units!D32] |
+| NVIDIA | AI 加速器、網通 | CY2027 加速器金額份額 70.9%（Broadcom 模型與 NVIDIA 模型一致） | [本專案：20261224_Broadcom個股模型_v0.7.xlsx Recon!C24；20261228_NVIDIA個股模型_v0.5.xlsx Units!D32] |
 | Marvell | 客製 ASIC | 2027 約 8%（Counterpoint）／10–12%（JPMorgan） | [本專案：先驗比對_AVGO_20261023.md 資料表] |
 | 聯發科（MediaTek） | Google TPU 部分版本 | 市占本專案未建立；情境 A FY2027 AI ASIC 營收 NT$491.0B | [本專案：20261224_聯發科個股模型_v0.4.xlsx PL!E7] |
-| AWS Trainium（非 Broadcom） | 自研 AI 晶片 | CY2027 加速器金額份額 3.5% | [本專案：20261224_NVIDIA個股模型_v0.4.xlsx Units!D35] |
+| AWS Trainium（非 Broadcom） | 自研 AI 晶片 | CY2027 加速器金額份額 3.5% | [本專案：20261228_NVIDIA個股模型_v0.5.xlsx Units!D35] |
 
 - 模型假設 Broadcom 在 Google TPU 的份額由 90%（2026）降到 75%（2028）[本專案：20261224_Broadcom個股模型_v0.7.xlsx Units!C5:E5]。
 
@@ -94,7 +94,7 @@ asof: 2026-12-26
 - 目標價與評等見地圖可投資性頁與個股閱讀頁。
 
 ## 來源
-1. 本專案：`avgo/dist/20261224_Broadcom個股模型_v0.7.xlsx`（README、Q、Units、PL、Recon）；`nvidia/dist/20261224_NVIDIA個股模型_v0.4.xlsx`（Units）；AI半導體 `先驗比對_AVGO_20261023.md`、`先驗比對_Arista_20261024.md`；`markets/invest_map/data/models_extract.json`
+1. 本專案：`avgo/dist/20261224_Broadcom個股模型_v0.7.xlsx`（README、Q、Units、PL、Recon）；`nvidia/dist/20261228_NVIDIA個股模型_v0.5.xlsx`（Units）；AI半導體 `先驗比對_AVGO_20261023.md`、`先驗比對_Arista_20261024.md`；`markets/invest_map/data/models_extract.json`
 2. [Broadcom in Early Financing Talks for OpenAI Chips](https://www.bloomberg.com/news/videos/2026-10-08/broadcom-in-early-financing-talks-for-openai-chips-video)（2026-10-08）
 3. [Broadcom Starts Amassing Funds for Anthropic Chips](https://www.bloomberg.com/news/articles/2026-10-02/broadcom-starts-amassing-60-billion-to-fund-chips-for-anthropic)（2026-10-02，僅標題）
 4. [Broadcom to lend Anthropic up to $42 billion to lease chips](https://finance.yahoo.com/technology/article/broadcom-to-lend-anthropic-up-to-42-billion-to-lease-chips-in-latest-circular-investing-deal-121617505.html)（2026-10-01）
