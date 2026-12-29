@@ -34,7 +34,7 @@ proj_A,0.05,比例,Assumed,,,判斷；BluStellar 營收 1H27 388.8 十億日圓�
 proj_B,0.03,比例,Assumed,,,判斷,,情境 B：AI 新專案營收比例,,
 proj_C,0.015,比例,Assumed,,,判斷,,情境 C：AI 新專案營收比例,,
 inf_mult,5,倍,Assumed,1,50,判斷；Tokenomics 為單次任務嘗試的 token,,代理額外推論倍數（重試、工具呼叫、審查）,,
-tk_tier,2,層級,Analogy,1,3,Tokenomics v22.0 IF_Price*／IF_TaskSucc*（Thesis 頁）；市場價，非全成本,,模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）,,
+tk_tier,2,層級,Analogy,1,3,Tokenomics v22.6 IF_Price*／IF_TaskSucc*（Thesis 頁）；市場價，非全成本,,模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）,,
 mpers,0.5,比例,Assumed,0.0,1.0,判斷；公司 2H 指引隱含值只作 Recon 對照（Interested-party）,,利益率改善的 2H 延續比例（1H27 相對 1H26 的利益率變化在 2H27 延續多少）,,
 mna_2h,0.0,¥B,Assumed,0.0,8.0,1H27 7.7（CSG）；2H 無已知交割,,M&A 相關費用（2H27；一次性）,,
 str_2h,0.0,¥B,Assumed,0.0,15.0,1H27 23.0；公司稱 2H 無大額追加風險（Interested-party，Q&A）,,結構改革與減損（2H27；一次性）,,

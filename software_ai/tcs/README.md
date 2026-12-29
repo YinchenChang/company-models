@@ -1,16 +1,16 @@
-# software_ai/tcs/ — TCS（Tata Consultancy Services）個股模型 v0.2（原型 L：按人力計價）
+# software_ai/tcs/ — TCS（Tata Consultancy Services）個股模型 v0.3（原型 L：按人力計價）
 
 **本版未做事前驗證。** 2026-12-19 依獨立核對修正（見「決策紀錄」）。 工作單：`software_ai/docs/workorders/` 第一批（C 節 IT 服務、G–G10）、第二批（G11、G12）、G14、G16 節。樣板：`software_ai/accenture/` v0.4（原型 L），Val 與 RevDCF 的 P/S 主腿版面取 `software_ai/cognizant/`。
 
-**建置：** `bash software_ai/tcs/make_v01.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數；`VDATE` 為成品檔名日期，預設 20261224）。成品 `dist/20261224_TCS個股模型_v0.2.xlsx`／`.html`（舊版移至 `dist/_待刪除/`）。輸入由 `data/inputs/in.csv` 擁有（xlsx 只是成品）；市場輸入（股價、USDINR、兩地無風險利率）只經 `software_ai/data/tools/px.py` 讀共用資料檔。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
+**建置：** `bash software_ai/tcs/make_v01.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數；`VDATE` 為成品檔名日期，預設 20261224）。成品 `dist/20261229_TCS個股模型_v0.3.xlsx`／`.html`（舊版移至 `dist/_待刪除/`）。輸入由 `data/inputs/in.csv` 擁有（xlsx 只是成品）；市場輸入（股價、USDINR、兩地無風險利率）只經 `software_ai/data/tools/px.py` 讀共用資料檔。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
-**現行結果：** 以 2026-12-23 收盤 2,500 盧比計：**加權目標價 2,184 盧比，上檔 −12.6%，評等中立**。DCF 1,525，Comparable 2,843。本輪修正前同一收盤價是 2,184（−12.6%，中立）。
+**前一版（v0.2）結果：** 以 2026-12-23 收盤 2,500 盧比計：**加權目標價 2,184 盧比，上檔 −12.6%，評等中立**。DCF 1,525，Comparable 2,843。本輪修正前同一收盤價是 2,184（−12.6%，中立）。
 
 **獨立挑戰後的補充（目標價影響 0）：** 新增組合敏感度 `combo:med8q+cs_lo`（溢價用近 8 季中位 1.62 倍，且自動化省下的人力成本只留三成）1,865 盧比（−25.4%，放空），是 84 案中唯一改變評等的一案。MHP 收購補上背景：屬於與 Porsche 五年 14 億美元合作的一部分，公告預期三到四個月內交割，是否為新增營收未揭露，沒有計入。
 
 **版本表（由建置成品產生，不手寫）：**
 
-<!-- version-table: dist/_待刪除/20261219_TCS個股模型_v0.1.xlsx｜dist/20261224_TCS個股模型_v0.2.xlsx -->
+<!-- version-table: dist/_待刪除/20261219_TCS個股模型_v0.1.xlsx｜dist/_待刪除/20261229_TCS個股模型_v0.3.xlsx｜dist/20261229_TCS個股模型_v0.3.xlsx -->
 | 項目 | v0.1 | v0.2 |
 |---|---|---|
 | 現價 | 2,540.00 | 2,474.90 |
@@ -68,6 +68,11 @@
 - 同業 P/S 的準則與幣別不一（Ind AS、IFRS、US GAAP；盧比與美元），P/S 本身分子分母同幣別，不受匯率影響。
 - 人力成長含併購併入，對應 FCFF 內併購現金；分部比重以 FY2026 為基期線性漂移（`d_bfsi`、`d_cmt`），Others 為殘差。
 - 展示層與治理檢查見 make 腳本末段。
+
+## v0.3 版本要點（2026-12-29；Gemini 稽核成立項目修正）
+- 目標價、評等不變（@TP@）。
+- Tokenomics 快照更新到 v22.6：只有 Astra 層級價格下降，基準目標價不變。
+- 更正文字：相對倍數只用股價營收比讀數；Beta 出處改為實際採用的 TopStockResearch。
 
 ## v0.2（2026-12-24，全部個股檢查後修正）
 

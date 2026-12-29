@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recruit Holdings（6098）個股模型 v0.3：命題（人力替代率 × 招聘量）＋官方營收分部 → 損益 → DCF／分部 P/S 加總 → 目標價。
+"""Recruit Holdings（6098）個股模型 v0.4：命題（人力替代率 × 招聘量）＋官方營收分部 → 損益 → DCF／分部 P/S 加總 → 目標價。
 
 用法：
   python3 software_ai/recruit/build_recruit.py <raw.xlsx> [--sens sens.json] [--set key=value ...]
@@ -16,8 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_recruit as FR
 
-VER = "0.3"
-BUILDDATE = datetime.date(2026, 12, 24)
+VER = "0.4"
+BUILDDATE = datetime.date(2026, 12, 29)
 FYE = datetime.date(2027, 3, 31)
 
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）。
@@ -49,7 +49,7 @@ BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
 YEL = PatternFill("solid", fgColor="FFF2CC")
 HDR = PatternFill("solid", fgColor="D9EAD3")
-SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKV = SNAP["source"]["version"]
 tk_luna = SNAP["items"]["IF_PriceRef_Luna"]["values"]
 tk_sol = SNAP["items"]["IF_PriceRef_Sol"]["values"]
@@ -166,7 +166,7 @@ E26 = "決算說明 FY2026 Q2（Recruit_202703Q2_earnings_en.pdf，2026-11-11）
 E25 = "決算說明 FY2025 Q4（Recruit_202603Q4_earnings_en.html，2026-05-15）"
 C26 = "FY2026 Q2 法說會逐字稿（Recruit_202703Q2_call-transcript_en，2026-11-11）"
 C25 = "FY2025 Q4 法說會逐字稿（Recruit_202603Q4_call-transcript_en，2026-05-15）"
-SNAPSRC = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0，import_tokenomics.py --check 通過）"
+SNAPSRC = "data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6，import_tokenomics.py --check 通過）"
 UE = "待 unit_economics 擴充（該模型 v0.1 完成前於此自建）"
 H1USD = {"us": fv("usd_us_H1FY2026"), "eu": fv("usd_eu_H1FY2026"), "jp": fv("usd_jp_H1FY2026")}
 H1YOY = {"us": fv("usdyoy_us_H1FY2026"), "eu": fv("usdyoy_eu_H1FY2026"), "jp": fv("usdyoy_jp_H1FY2026")}
@@ -199,17 +199,21 @@ inp("sh_out", "發行股數（含庫藏，2026-09-30）", "百萬股", None, SH_
 inp("sh_tsy", "庫藏股合計（2026-09-30；含信託持股）", "百萬股", None, SH_TS, None, "Verified", E26 + " p.2：直接持有 44,468,480 ＋ 信託 41,857,551", "")
 inp("sh_trust", "其中：BIP／ESOP 股票交付信託持股（視同待交付的 RSU 類）", "百萬股", None, SH_TR, None, "Verified", E26 + " p.2", "")
 inp("rsu_forf", "信託股不稀釋比例（1 − 預期交付比例）", "%", 0.0, 0.666, 1.0, "Assumed", "公司稀釋 EPS 加權股數 1,404.6 百萬 − 基本 1,390.6 百萬＝14.0 百萬（H1 FY2026，Derived），僅為信託股 41.9 百萬的 33%；基準取此比例（0.666），低案＝信託股全數稀釋（保守）、高案＝全不稀釋", "加權平均口徑與期末口徑不同，且稀釋量可能含信託以外項目；高低案涵蓋", "0.0%")
-inp("opt_n", "選擇權、可轉債、ASR 稀釋股數（庫藏股法）", "百萬股", 0.0, 0.0, 15.0, "Assumed", "未取得：決算說明未逐檔列選擇權數量，有價證券報告書未逐頁查；0 不代表確認為零；高案 15 百萬股略大於公司稀釋 EPS 量", "")
-inp("sh_dil", "評價日稀釋股數＝發行 − 庫藏 ＋ 信託股 ×（1 − 不稀釋比例）＋ 選擇權庫藏股法", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@+@@sh_trust@@*(1-@@rsu_forf@@)+@@opt_n@@", None, "Derived", "DCF 與 Comparable 規格第 3 節；庫藏股已自股數扣除（含已買回），尚未買回的授權餘額不入股數（見 bb_rem）", "", "#,##0.000")
-inp("sh_basic", "基本流通股數＝發行 − 庫藏（含信託）；Comparable 每股用", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@", None, "Derived", "同業與歷史 P/S 的市值都用基本流通股數，故同業法除基本股數、DCF 除稀釋股數（規格 歷史相對倍數_PS與PSG.md 第 5 節）", "", "#,##0.000")
+inp("opt_n", "選擇權、可轉債、ASR 稀釋股數（庫藏股法）", "百萬股", 0.0, 0.0, 15.0, "Derived", "有價證券報告書附註 26：流通選擇權 3,253,800 股、加權履約價 4,500 日圓；其稀釋（上半年 1.783 百萬股）已含在公司稀釋股差 14.0 百萬股內，隱含在 rsu_forf，這裡不重複加；高案 15 百萬股", "")
+inp("bb_sh", "9 月 30 日後已買回股數（10–11 月）", "百萬股", None, 1.1666, None, "Verified", "Recruit 2026-12-01 自己株式取得狀況公告（11 月買回 1,138,400 股、19.489 十億日圓）；10 月下旬約 28,200 股、0.465 十億日圓", "")
+inp("bb_paid", "9 月 30 日後已支付買回款（10–11 月）", "十億日圓", None, 19.954, None, "Verified", "Recruit 2026-12-01 自己株式取得狀況公告（11 月買回 1,138,400 股、19.489 十億日圓）；10 月下旬約 28,200 股、0.465 十億日圓", "股數與現金同時調整", "#,##0.000")
+inp("eqinv", "非營業股權投資（2026-09-30）：公允價值股票 110.299＋權益法投資 2.047", "十億日圓", None, 112.346, None, "Verified", "半期報告書附註 11（第 30 頁）與財務狀況表", "上市 39.779、非上市 70.520；收益不在 FCFF 內", "#,##0.000")
+inp("pens", "退休給付負債（2026-09-30）", "十億日圓", None, 58.818, None, "Verified", "半期報告書財務狀況表（第 16 頁）", "以稅後金額計入類債務", "#,##0.000")
+inp("sh_dil", "評價日稀釋股數＝發行 − 庫藏 ＋ 信託股 ×（1 − 不稀釋比例）＋ 選擇權庫藏股法", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@-@@bb_sh@@+@@sh_trust@@*(1-@@rsu_forf@@)+@@opt_n@@", None, "Derived", "DCF 與 Comparable 規格第 3 節；庫藏股已自股數扣除（含已買回），尚未買回的授權餘額不入股數（見 bb_rem）", "", "#,##0.000")
+inp("sh_basic", "基本流通股數＝發行 − 庫藏（含信託）；Comparable 每股用", "百萬股", None, "=@@sh_out@@-@@sh_tsy@@-@@bb_sh@@", None, "Derived", "同業與歷史 P/S 的市值都用基本流通股數，故同業法除基本股數、DCF 除稀釋股數（規格 歷史相對倍數_PS與PSG.md 第 5 節）", "", "#,##0.000")
 inp("cash0", "現金與短期金融資產（公司定義 Gross cash，2026-09-30）", "十億日圓", CASH0, fv("gcash_0930") / 1000, None, "Interested-party", "FY2026 Q2 簡報（2026-11-11）：Gross cash 9,882 億日圓；低端＝財務狀況表現金及約當現金 8,728 億日圓（Verified）", "規格第 3 節要求現金加有價證券；兩者差額約 1,150 億日圓為短期金融資產，組成未逐項取得（v0.2 只計 8,728 億日圓）")
 inp("borrow0", "借款（2026-09-30；無公司債與 CP）", "十億日圓", None, BORR0, None, "Verified", E26 + " 財務狀況表", "")
 inp("lease0", "租賃負債（流動＋非流動；IFRS 16，2026-09-30）", "十億日圓", None, LEASE0, None, "Verified", E26 + " 財務狀況表", "全數計入淨債務（營業與融資租賃不分），與 FCFF 的資本支出含使用權資產取得一致；租賃負債 2026-03-31 為 185.63")
 inp("debt0", "有息負債（借款＋租賃負債）", "十億日圓", None, "=@@borrow0@@+@@lease0@@", None, "Derived", "上列兩項加總", "", "#,##0.000")
-inp("nd0", "淨有息負債（負值＝淨現金；2026-09-30）", "十億日圓", None, "=@@debt0@@-@@cash0@@", None, "Derived", "有息負債 − 現金與短期金融資產", "淨現金只進 DCF 的股權價值（P/S 主腿為股權口徑，不另加）", "#,##0.000")
+inp("nd0", "淨有息負債（負值＝淨現金；含期後買回款、稅後退休給付負債與非營業股權投資）", "十億日圓", None, "=@@debt0@@-@@cash0@@+@@bb_paid@@+@@pens@@*(1-@@tax@@)-@@eqinv@@", None, "Derived", "有息負債 − 現金與短期金融資產＋10–11 月買回款＋退休給付負債（稅後）− 非營業股權投資", "淨現金只進 DCF 的股權價值（P/S 主腿為股權口徑，不另加）", "#,##0.000")
 inp("nci0", "非控制權益（帳面，2026-09-30）", "十億日圓", None, NCI0, None, "Derived", E26 + "：權益合計 1,841,713 − 歸屬母公司權益 1,828,771（百萬日圓）", "")
 inp("nci_mult", "非控制權益估值倍數（帳面＝1）", "倍", 1.0, 1.0, 2.0, "Assumed", "金額小（約占權益 0.7%）；無獨立估值", "", "0.0")
-inp("bb_rem", "庫藏股授權餘額（上限 3,500 億日圓 − 累計買回 1,781.35 億；期限至 2027-03-31）", "十億日圓", None, (fv("bb_prog") - fv("bb_cum_1031")) / 1000, None, "Derived", E26 + "：2026-10-14 變更計畫；累計至 2026-10-31", "資訊列，不進公式：DCF 視買回為價值中性（以公平價買回不改每股價值）；已買回部分已反映在庫藏股（上列）與現金（2026-09-30）；10 月買回 4.65 億日圓（28,200 股）未調整", "#,##0.000")
+inp("bb_rem", "庫藏股授權餘額（上限 3,500 億日圓 − 累計買回 1,976.25 億；期限至 2027-03-31）", "十億日圓", None, (fv("bb_prog") - fv("bb_cum_1031")) / 1000, None, "Derived", E26 + "：2026-10-14 變更計畫；累計至 2026-11-30", "資訊列，不進公式：DCF 視買回為價值中性（以公平價買回不改每股價值）；已買回部分已反映在庫藏股（上列）與現金（2026-09-30）；10 月買回 4.65 億日圓（28,200 股）未調整", "#,##0.000")
 
 sec("B. 營收：HR Technology（命題模組：職缺 × 每職缺營收 ARPJ）")
 inp("fx", "日圓兌美元：FY2026（公司揭露的上半年平均）", "日圓/US$", None, fv("fx_h1_26"), None, "Verified", "H1 FY2026 平均 159.2（Q1 159.38、Q2 159.19；公司簡報與決算短信）；全年沿用上半年平均", "只用於 FY2026；FY2027 起見 fx_fwd", "0.0")
@@ -322,7 +326,7 @@ inp("g_mmt26", "公司指引：FY2026 MMT 營收（十億日圓）", "十億日�
 NAMES_SCN = {"rep_hrt_A", "rep_hrt_B", "rep_hrt_C", "lift_A", "lift_B", "lift_C", "rep_stf_A", "rep_stf_B", "rep_stf_C", "rep_mmt_A", "rep_mmt_B", "rep_mmt_C", "tpw_A", "tpw_B", "tpw_C"}
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未做先驗。", BOLD)
-put(IN, "A2", "事實來源：data/facts_recruit.csv、data/research_recruit.md；推論成本只讀 data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0）。金額十億日圓（HR Technology 美元計價部分為百萬美元），EPS 與股價日圓。FY 以起始年命名，FY2026＝2026-04～2027-03。", None)
+put(IN, "A2", "事實來源：data/facts_recruit.csv、data/research_recruit.md；推論成本只讀 data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6）。金額十億日圓（HR Technology 美元計價部分為百萬美元），EPS 與股價日圓。FY 以起始年命名，FY2026＝2026-04～2027-03。", None)
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因／說明"]):
     put(IN, f"{L(j+1)}3", h, BOLD, HDR)
 r = 4
@@ -1216,7 +1220,7 @@ put(RD, "A13", FM("情境分化依據：A／B／C 只在四個 AI 驅動分化�
 put(RD, "A14", FM("與標準規格的偏離：(1) 永續成長率用 ", E(T(I("g_tv"), "0.0%")), "（標準預設 3%），因日本名目成長與 JGB 10 年期 ", E(T(I("rf"), "0.00%")), " 下 3% 偏高；(2) β ", E(T(I("beta"), "0.000")), " 為資料商單一來源（原始 0.99）經 Blume 調整（0.67 × 原始 ＋ 0.33），未取得第二來源；(3) 資產負債表取 2026-09-30，現價取 ",
                   E(T(I("px_date"), "yyyy-mm-dd")), "；(4) 非控制權益占權益不到 1%，DCF 腿以帳面 × ", E(T(I("nci_mult"), "0.0")), " 倍估值（P/S 腿不扣）；(5) 三分部 rel_mult 皆取 1.00（偏離 G5 讀 JSON geo_base：JSON 為 Recruit 全公司序列，全公司被低利潤 Staffing 稀釋，套到高利潤 HR Technology 重複扣一次、套到 Staffing 重複計入 HR Technology 溢價；G3 第 4 條退路；見 In 頁與 Peers 頁），三分部工具讀數與全公司歷史中位只在 Sens 對照；",
                   "(6) 股數：封面發行股數 − 庫藏 ＋ 信託股 ×（1 − 不稀釋比例 ", E(T(I("rsu_forf"), "0.0%")), "，Assumed）＋ 選擇權庫藏股法（未取得，記 0）；庫藏股授權餘額不入股數；(7) 淨債務含全部 IFRS 16 租賃負債（與 FCFF 資本支出含使用權資產取得一致），現金取公司定義 Gross cash 9,882 億日圓（含短期金融資產，組成未取得；低端只計現金及約當現金 8,728 億日圓）；",
-                  "(8) HR Technology 利益以美元計價成本結構（固定＋變動）延伸（G3 第 1 條，證據：H1 成本年增僅 +2.6%），Sens 保留成本隨營收成長的下緣；(9) FY2026 起匯率凍結於 H1 平均 159.2。"))
+                  "(8) HR Technology 利益以美元計價成本結構（固定＋變動）延伸（G3 第 1 條，證據：H1 成本年增僅 +2.6%），Sens 保留成本隨營收成長的下緣；(9) FY2026 匯率用上半年平均 159.2，FY2027 起用現價日即期。"))
 put(RD, "A15", "不適用：Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照（Recruit 不自建算力，只向模型商購買推論，推論成本讀 Tokenomics 快照的市場價名稱）；三層協調（Coord 頁、C0、兩讀數）：非 Siliconomics 覆蓋；EV／EBITDA 同業對照列：未取得同業 EBITDA，未做。")
 put(RD, "A16", "已知限制（未找到／未查）：美國職缺數與 ARPJ 的絕對水準（只有年增）；Career Scout、Talent Scout 絕對使用數、AI 營收與 AI 推論成本金額、token 量；Staffing 時數、安置人數與分部毛利率；使用權資產取得金額；選擇權、可轉債數量；β 第二來源；FY2026、FY2027 營收與 EPS 共識；同業會計準則與租賃處理（多數）；歐洲及其他、日本的職缺與 ARPJ；FY2023 以前重編口徑（FY2023 舊口徑不可與 FY2024 起比較 HR Technology 與 MMT）。")
 put(RD, "A17", "共通必修 G2 十條落實：(1) 每任務 token 無公司揭露可校準，維持 Assumed 並標明；token 價格層級標 Analogy。(2) ptok 高案標上界，另列價格與成本聯動、模型組合兩個案例。(3) 營業成本率、分部 EBITDA+S 率（Staffing、MMT）基準持平於最近四季；HR Technology 依成本結構延伸（G3 第 1 條，有證據）並列成本隨營收成長下緣。(4) 股數以決算說明封面為主來源，含信託股與選擇權庫藏股法欄位。(5) 淨債務口徑明寫（含租賃負債，現金淨額為負債）。(6) Comparable 主腿為 P/S（G6）。(7) Val 頁有估值評等、入不敷出判定用、投資建議三列。(8) 日期、指引、落差歸因由公式組字。(9) 反解寫在 Recon。(10) 逾期標示在 Peers 與 Val。")
@@ -1247,7 +1251,7 @@ RISKS = [("求職者 AI 代理大量自動投遞、雇主 AI 篩選繞過付費�
          ("白領派遣與安置被 AI 取代", "是（Staffing 替代率）", "歐美澳 H1 +18%（含匯率）尚無替代跡象", "歐美澳年增對 Randstad、Manpower"),
          ("推論成本上升", "是", "讀 Tokenomics 市場價；高案 Sol 級", "代理使用者數與互動次數"),
          ("匯率（日圓兌美元；約四成營收與近六成 EBITDA+S 為美元計價）", "否（FY2026 用上半年平均、FY2027 起用現價日即期；Sens fx_fwd 140／170）", "證據邊界內不預測匯率", "USD／JPY"),
-         ("庫藏股與資本回報", "否（價值中性）", "授權餘額 1,718.65 億日圓至 2027-03-31；以公平價買回不改每股價值，已買回部分已反映在庫藏股與現金", "股數、現金與買回進度"),
+         ("庫藏股與資本回報", "否（價值中性）", "授權餘額 1,523.75 億日圓至 2027-03-31；以公平價買回不改每股價值，已買回部分已反映在庫藏股與現金", "股數、現金與買回進度"),
          ("MMT 的送客流量被 AI 代理分流", "是（MMT 分流，小幅）", "公司未揭露流量", "Lifestyle、Housing 年增")]
 for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):
@@ -1260,9 +1264,9 @@ put(RD, "A44", FM("Comparable 口徑（G6）：主腿 P/S 以市值為分子，�
                   " 列（共 ", str(len(PSROWS)), " 列）。分部營收只含 HR Technology、Staffing、MMT，Adjustments 淨額（分部間消除，約 −29 十億日圓）未計。"))
 put(RD, "A41", FM("DCF 與 Comparable 落差歸因（情境 B）：Comparable（P/S 主腿）", E(T(Vb("pm_ps", "C"), "#,##0")), " − DCF ", E(T(Vb("dcf12", "C"), "#,##0")), " ＝ ", E(T(Vb("g_tot"), "+#,##0;-#,##0")), " 日圓／股：倍數 ", E(T(Vb("g_mult"), "+#,##0;-#,##0")), "、槓桿（淨現金 DCF 加回而 P/S 不加）", E(T(Vb("g_lev"), "+#,##0;-#,##0")), "、時點 ", E(T(Vb("g_time"), "+#,##0;-#,##0")),
                   "、股票薪酬 ", E(T(Vb("g_sbc"), "+#,##0;-#,##0")), "。P/S 主腿使用加權 P/S ", E(T(Vb("g_sum"), "0.00")), " 倍（含 rel_mult），DCF 隱含 ", E(T(Vb("g_imp"), "0.00")), " 倍；本公司現行 P/S ", E(T(Vb("c_ps"), "0.00")), " 倍；主腿採用 P/S 對現行的隱含重估 ", E(T(Vb("c_rr"), "+0%;-0%")), "。"))
-put(RD, "A40", f"工作表：README／In／Q／PL／DCF／Val／Peers／RevDCF／Recon／Sens／Sources。成品 dist/{BUILDDATE.strftime('%Y%m%d')}_Recruit個股模型_v{VER}.xlsx 與 .html。")
-put(RD, "A45", "股數與庫藏股處理：發行 1,472.504 百萬股、庫藏 86.326 百萬股（含 BIP／ESOP 信託 41.858 百萬股），流通股 1,386.178 百萬股；稀釋股數＝流通股 ＋ 信託股 ×（1 − 不稀釋比例）（公司 H1 FY2026 稀釋與基本加權平均股數差 14.0 百萬，作為不稀釋比例的證據）。累計買回 1,781.35 億日圓（至 2026-10-31，16.38 百萬股），授權上限 3,500 億日圓、期限至 2027-03-31：已買回部分已在庫藏股與 2026-09-30 現金中反映；未買回餘額 1,718.65 億日圓視為價值中性（以公平價買回，每股價值不變），不調整股數也不計入 FCFF；10 月買回 4.65 億日圓（28,200 股）未調整。EPS 以評價日股數計，未模擬未來買回（公司 EPS 指引含買回，故模型 EPS 對指引偏低）。")
-for rr_ in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 30, 32, 41, 42, 43, 44, 45):
+put(RD, "A46", f"工作表：README／In／Q／PL／DCF／Val／Peers／RevDCF／Recon／Sens／Sources。成品 dist/{BUILDDATE.strftime('%Y%m%d')}_Recruit個股模型_v{VER}.xlsx 與 .html。")
+put(RD, "A45", "股數與庫藏股處理：發行 1,472.504 百萬股、庫藏 86.326 百萬股（含 BIP／ESOP 信託 41.858 百萬股；另扣 10–11 月買回 1.167 百萬股），流通股 1,385.011 百萬股；稀釋股數＝流通股 ＋ 信託股 ×（1 − 不稀釋比例）（公司 H1 FY2026 稀釋與基本加權平均股數差 14.0 百萬，作為不稀釋比例的證據）。累計買回 1,976.25 億日圓（至 2026-11-30，17.52 百萬股），授權上限 3,500 億日圓、期限至 2027-03-31：已買回部分已在庫藏股與現金中反映；未買回餘額 1,523.75 億日圓視為價值中性（以公平價買回，每股價值不變），不調整股數也不計入 FCFF。EPS 以評價日股數計，未模擬未來買回（公司 EPS 指引含買回，故模型 EPS 對指引偏低）。")
+for rr_ in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 30, 32, 41, 42, 43, 44, 45, 46):
     RD[f"A{rr_}"].alignment = Alignment(wrap_text=True, vertical="top")
 rr_ = 47
 put(RD, f"A{rr_}", PROTO_TITLE, BOLD); rr_ += 1
@@ -1274,7 +1278,7 @@ RD.column_dimensions["B"].width = 36; RD.column_dimensions["C"].width = 36; RD.c
 
 SO = S["Sources"]
 put(SO, "A1", "Sources — 來源與版本", BOLD)
-for i_, (a, b_) in enumerate([("事實總帳", "data/facts_recruit.csv、data/research_recruit.md（facts_recruit.py 為單一來源）"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.0.json（{TKV}；import_tokenomics.py --check 通過）"),
+for i_, (a, b_) in enumerate([("事實總帳", "data/facts_recruit.csv、data/research_recruit.md（facts_recruit.py 為單一來源）"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.6.json（{TKV}；import_tokenomics.py --check 通過）"),
                               ("官方報告", "Recruit Holdings 決算說明、決算短信、簡報、法說會逐字稿（FY2025 Q4 至 FY2026 Q2）；URL 見 facts_recruit.csv 出處欄"), ("現價與利率", f"software_ai/data/px/{PXF}（Yahoo Finance 日線收盤）；software_ai/data/market_params_{PX.DATE}.json（財務省 jgbcme.csv）"),
                               ("同業 P/S", f"software_ai/data/relmult_hist/out/{PPF}（由 peer_ps.d/{PX.DATE}/recruit.csv 產生；Peers 頁逐列價格日）；歷史相對倍數 software_ai/data/relmult_hist/out/recruit.json（方法 {RM_METHOD}）"), ("共識與 β", "stockanalysis.com 統計頁（2026-10-23，過期）")]):
     put(SO, f"A{3+i_}", a); put(SO, f"B{3+i_}", b_)

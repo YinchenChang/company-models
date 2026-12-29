@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Omnicom 個股模型 v0.2（原型 L＋A：按人力計價的服務費＋按媒體量計價的自營媒體與商務；命題＋五大業務線營收 → 損益表 → FCFF DCF＋P/S Comparable）。
-用法：python3 build_omnicom.py <raw.xlsx> [--sens data/sens_v02_20261224.json] [--rowmap rowmap.json] [--rev data/rev_solve_v02.json] [--set key=value ...]
+"""Omnicom 個股模型 v0.3（原型 L＋A：按人力計價的服務費＋按媒體量計價的自營媒體與商務；命題＋五大業務線營收 → 損益表 → FCFF DCF＋P/S Comparable）。
+用法：python3 build_omnicom.py <raw.xlsx> [--sens data/sens_v03_20261229.json] [--rowmap rowmap.json] [--rev data/rev_solve_v03.json] [--set key=value ...]
 所有計算為活公式；輸入在 In 頁（藍字），寫死的輸入值由 data/inputs/in.csv 擁有。LibreOffice 重算後才有快取值。本版未做事前驗證。
 樣板：software_ai/accenture（原型 L）；媒體量一腿參照 software_ai/cyberagent 與 software_ai/unit_economics 的 A 原型。
 """
@@ -17,7 +17,7 @@ SETS = {}
 for i, a in enumerate(sys.argv):
     if a == "--set":
         k, v = sys.argv[i + 1].split("=", 1); SETS[k] = float(v)
-VER, VDATE = "0.2", os.environ.get("VDATE", "20261224")
+VER, VDATE = "0.3", os.environ.get("VDATE", "20261229")
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）
 DATA = os.path.join(HERE, "..", "data")
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
@@ -65,7 +65,7 @@ RM_METHOD = (RM.get("method_version") or "v2").split("（")[0]
 OWN_REL = PP["companies"]["omnicom"]["own_ps"] / PPC["peer_median_ps"]
 # 備考 TTM：報告 TTM（2026 前三季 19,228.2＋2025 Q4 報告 5,528.8，後者只含 IPG 一個月）換成 2025 Q4 合併報告 7,228.5；OWN_REL_PF 在 In 頁 r4c_25 讀入後計算
 PXS = PXD.isoformat()
-TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
 
 
@@ -108,7 +108,8 @@ add("prsu", "未分配績效限制股單位 PRSU（2025-12-31）", "M股", None,
 add("opt_n", "流通在外員工認股權（2025-12-31；含 IPG 轉換 86,000）", "M股", None, 8.828, None, D0, K25 + " 股份獎酬附註：Options outstanding 8,828,208，加權履約價 75.82 美元")
 add("opt_k", "認股權加權平均履約價", "US$/股", None, 75.82, None, D0, K25 + " 股份獎酬附註")
 add("cash", "現金及約當現金（2026-09-30；季節性低點）", "US$M", None, 3796.4, None, D0, Q10Q + " 資產負債表（2025-12-31 為 6,881.1；營運資金在第四季回流）")
-add("debt", "債務本金（2026-09-30；優先票據面額 10,182.6＋短期借款 60.5；不含營業租賃）", "US$M", None, 10243.1, None, D0, Q10Q + " Note 6 Long-Term Debt, Gross 10,182.6（帳面 9,957.8，未攤銷折價 185.3 與發行成本 39.5）＋Short-term debt 60.5；依 DCF 標準規格 3a 用本金；Q3 簡報 Total Debt, Gross 10,243.1 相符")
+add("debt", "債務本金（2026-09-30；優先票據面額 10,182.6＋短期借款 60.5＋融資租賃 104.5；不含營業租賃）", "US$M", None, 10347.6, None, D0, Q10Q + " Note 6 Long-Term Debt, Gross 10,182.6（帳面 9,957.8，未攤銷折價 185.3 與發行成本 39.5）＋Short-term debt 60.5；依 DCF 標準規格 3a 用本金；Q3 簡報 Total Debt, Gross 10,243.1 相符；融資租賃 104.5：10-K 2025 Note 17（2025-12-31，最近一次揭露）")
+add("eqinv", "權益法投資（56.7）與有價股權證券（0.9）（2026-09-30）", "US$M", None, 57.6, None, D0, Q10Q + " 資產負債表與 Note 15；損益不在 FCFF 內，以帳面值計入")
 add("nci", "非控制權益（375.1）＋可贖回非控制權益（266.9）（2026-09-30）", "US$M", None, 642.0, None, D0, Q10Q + " 資產負債表；帳面值，只作對照：DCF 改按獲利占比扣（見 nci_mode）；Comparable 不扣（市值型 P/S 已只屬母公司股東）")
 add("nci_mode", "DCF 非控制權益扣法（1＝占合併淨利的比例 nci_pct × 整個股權價值；0＝扣帳面 nci）", "開關", None, 1, None, DE, "少數股東拿走的獲利是永續的；帳面 642 只約其年化淨利 70 的 9 倍，低於同一個 DCF 給全公司的倍數；software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 8 條")
 add("pens", "確定給付退休金短絀（2025-12-31）", "US$M", None, 263.2, None, D0, K25 + " Note 12：Funded status (263.2)；最近一次揭露為年底")
@@ -158,9 +159,9 @@ add("a27", "AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；�
 add("n27", "AI 新服務營收占 AI 前人力服務營收 FY2027（Omni、資料、AI 製作；情境共同）", "比例", 0.0, 0.01, 0.03, AS, "公司未揭露 AI 營收；Omni 新一代 2026-01 推出（10-Q）、Acxiom 併入；起點為假設")
 add("d27", "客戶自製或改用平台 AI 工具流失的人力服務營收占比 FY2027（情境共同）", "比例", 0.0, 0.01, 0.03, AS, "WPP 2026 前三季 revenue less pass-through costs LFL −3.9%、Q3 WPP Creative −5.1%（6-K 2026-10-29，Verified）為同業侵蝕訊號；OMC 未揭露流失客戶金額")
 add("u27", "AI 對自營媒體與商務毛額的淨效果 FY2027（資料與身分帶來的增量 − 平台自助投放的分流；情境共同）", "比例", -0.02, 0.01, 0.03, AS, "Integrated Media 為 2026 有機成長主力（10-Q MD&A）；Meta Advantage+、Google PMax 等平台 AI 投放工具的分流未揭露；起點為假設")
-add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, None, D0, "Tokenomics v22.0 IF_TaskLen 第 5 項（8 小時；長程代理任務）；快照 data/tokenomics_snapshot_v22.0.json")
+add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, None, D0, "Tokenomics v22.6 IF_TaskLen 第 5 項（8 小時；長程代理任務）；快照 data/tokenomics_snapshot_v22.6.json")
 add("cps", "每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）", "US$/件", CPS["Terra"], CPS["Sol"], CPS["Astra"], AN,
-    "Tokenomics v22.0：任務 5 每次嘗試 token × 層級有效牌價 ÷ 成功率（IF_TaskTok*、IF_Price*、IF_TaskSucc）；公司未揭露 token 量與代理任務量；廣告創意與媒體規劃任務以長程代理任務類比。高端＝只動成本一邊的上界")
+    "Tokenomics v22.6：任務 5 每次嘗試 token × 層級有效牌價 ÷ 成功率（IF_TaskTok*、IF_Price*、IF_TaskSucc）；公司未揭露 token 量與代理任務量；廣告創意與媒體規劃任務以長程代理任務類比。高端＝只動成本一邊的上界")
 add("px_dec", "每件推論成本逐年變動（FY2028 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%")
 add("cs", "自動化工時省下的人力成本比例（相對人力成本全額）", "比例", 0.3, 0.6, 1.0, AS, "無揭露；2026 起合併綜效以人力為主（2026／2027／2028 人力相關 645／920／1,000，Q4 2025 簡報 p.5，Interested-party）；0.6＝省下的人力一部分被再培訓、工具與資料成本吃掉")
 # ---------------- 成本結構（2026 前三季比率；FY2026 起）
@@ -368,7 +369,7 @@ def Q9(key, col="C"): return f"Q!${col}${Q9R[key]}"
 # ---------------- Seg 頁（命題模組；原型 L＋A）
 S = SH["Seg"]
 S["A1"] = ("命題模組（原型 L＋A）：核心營收＝人力服務營收（人力 × 工時 × 時薪；AI 後扣自動化定價侵蝕與客戶自製流失、加 AI 新服務）＋自營媒體與商務毛額（第三方服務成本 ×（1＋加成）；AI 後乘淨效果 u）＋代墊費用（隨人力服務營收）。"
-           "AI 淨效果（淨營收口徑）＝新服務增量 − 定價侵蝕 − 自製流失 ＋ 媒體毛額增量 × 加成÷(1＋加成) − 推論成本（Tokenomics v22.0 快照）。")
+           "AI 淨效果（淨營收口徑）＝新服務增量 − 定價侵蝕 − 自製流失 ＋ 媒體毛額增量 × 加成÷(1＋加成) − 推論成本（Tokenomics v22.6 快照）。")
 S["A2"] = ("FY2026 為基期（前三季核心實績＋第四季估計；扣已處分與待售業務）；a、n、d、u 皆為相對基期的增量，三情境自 FY2027 起以 a32、r、n32、d32、u32 分化。變數沿用 software_ai/unit_economics 的 L_a、L_r、L_n 與 A 原型的分流 d；"
            "FY2025 欄為合併可比基期（OMC＋IPG 算術加總、扣處分；第四季為推估），FY2024 欄空白（合併前口徑不可比）。")
 SEGLAB = ["t", "core", "rm0", "u", "m_incr", "m_net", "rm", "hc0", "rate", "rl0", "a", "n", "d", "hauto", "tasks", "cps", "eros", "dis", "incr", "inf", "net", "hc_ai", "rl", "rinc", "rev",
@@ -626,7 +627,7 @@ RCR_REV27, RCR_OM27 = 5, 6
 V = SH["Val"]
 VR = {}
 vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "valr", "gate", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
-         "sp2", "ndh", "cashx", "ndebt", "dlike", "netcash", "sh_opt", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "ncid", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
+         "sp2", "ndh", "cashx", "eqinvv", "ndebt", "dlike", "netcash", "sh_opt", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "ncid", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
          "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "ownh", "nciv", "own_ev", "own_mult", "own_ps", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "stale_rf",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps_med", "ps_n", "ps_note",
@@ -668,10 +669,11 @@ vrow("ronic", "RONIC（＝WACC＋利差）", f"=B{VR['wacc']}+{I('ronic_sp')}")
 vrow("g", "永續成長率", f"={I('g_tv')}")
 V.cell(VR["ndh"], 1, "淨現金（2026-09-30 資產負債表；US$M；債務為本金，營業租賃不計；現金為季節性低點，DCF 的 FY2026 第四季含營運資金回流）").font = BOLD
 vrow("cashx", "現金及約當現金", f"={I('cash')}")
+vrow("eqinvv", "＋權益法投資與有價股權證券", f"={I('eqinv')}")
 vrow("ndebt", "債務本金", f"={I('debt')}")
 vrow("nciv", "非控制權益帳面（含可贖回；只用於本列以下的現行倍數）", f"={I('nci')}")
 vrow("dlike", "類債務項目（退休金短絀＋離職後給付＋未付遣散，稅後；加第三季未付股利、現價日已除息的第四季股利、或有對價）× 計入比例", f"=(({I('pens')}+{I('pemp')}+{I('sevl')})*(1-{I('tax')})+{I('dvp')}+IF({I('px_date')}>={I('dv4x')},{I('dv4')}*{I('sh_basic')},0)+{I('earno')})*{I('dlk')}")
-vrow("netcash", "淨現金減類債務項目（負值＝淨債務；未扣非控制權益）", f"=B{VR['cashx']}-B{VR['ndebt']}-B{VR['dlike']}")
+vrow("netcash", "淨現金減類債務項目（負值＝淨債務；未扣非控制權益）", f"=B{VR['cashx']}+B{VR['eqinvv']}-B{VR['ndebt']}-B{VR['dlike']}")
 vrow("sh_opt", "認股權庫藏股法增加股數（M；現價高於履約價時）", f"=MAX(0,{I('opt_n')}*(1-{I('opt_k')}/{I('px')}))")
 vrow("sh", "評價股數（M；流通＋PRSU＋認股權庫藏股法）", f"={I('sh_basic')}+{I('prsu')}+B{VR['sh_opt']}")
 vrow("dps", "期間股利（US$/股；持有期間）", f"={I('dps')}")
@@ -902,7 +904,7 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"; So.cell(2, 1, "項目"); So.cell(2, 2, "內容")
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskLen、IF_TaskTokFresh／Cached／Dec、IF_PriceFresh／Cached／Out_Terra／Sol／Astra、IF_TaskSucc_Terra／Sol／Astra（data/tokenomics_snapshot_v22.0.json）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskLen、IF_TaskTokFresh／Cached／Dec、IF_PriceFresh／Cached／Out_Terra／Sol／Astra、IF_TaskSucc_Terra／Sol／Astra（data/tokenomics_snapshot_v22.6.json）"),
             ("研究包", RES), ("公司申報", "10-Q 2026 Q3（SEC 0000029989-26-000026，2026-10-23）；8-K 2026-10-22 Q3 2026 新聞稿與法說簡報（0000029989-26-000024）；10-K FY2025（0000029989-26-000006，2026-02-20）；8-K 2026-02-18 Q4 2025 新聞稿與簡報（0000029989-26-000002）"),
             ("同業", "WPP：SEC 6-K（2026-10-29 Q3 Trading Update、2026-12-01 Total Voting Rights）與 20-F FY2025 XBRL；Publicis：FY2025 新聞稿（publicisgroupe.com）、Q3 2026 新聞稿（menafn 轉載）；Dentsu：決算短信 2026-02-13（group.dentsu.com）、Q3 FY2026（medianews4u 轉載）、股數取 Edison 2026-05-20；Havas：FY2025 與 H1 2026 新聞稿（havas.com）、Q3 2026（medianews4u 轉載）"),
             ("同業倍數", "同業 P/S：software_ai/data/relmult_hist/out/%s（價格日 %s）" % (PPF, PP["as_of"])), ("歷史相對倍數", "software_ai/data/relmult_hist/out/omnicom.json：%s" % ("採用 %.4f：%s" % (RM_BASE, RM_TXT))),

@@ -1,17 +1,17 @@
 #!/bin/bash
-# SAP 個股模型 v0.3：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# SAP 個股模型 v0.4：建置 → 敏感度與反解 → 重算 → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/sap/make_v02.sh            # 沿用已提交的敏感度與反解
 #   SENS=1 bash software_ai/sap/make_v02.sh     # 改了輸入或公式後重跑敏感度與反解（整本重算）
 #   WD=/tmp/g14/sap/wd JOBS=1 SENS=1 bash ...    # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）、敏感度並行數
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" software_ai/sap/dist
-S=software_ai/sap/data/sens_v03_20261224.json; K=software_ai/sap/data/kreq_v03.json
-OUT=software_ai/sap/dist/20261224_SAP個股模型_v0.3.xlsx
+S=software_ai/sap/data/sens_v04_20261229.json; K=software_ai/sap/data/kreq_v04.json
+OUT=software_ai/sap/dist/20261229_SAP個股模型_v0.4.xlsx
 # Tokenomics 重現檢查：找不到 clone 就失敗，不得靜默略過
 TKD="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
 if [ ! -d "$TKD" ]; then echo "失敗：找不到 Tokenomics clone：$TKD（設 TOKENOMICS_DIR）；--check 不得略過" >&2; exit 1; fi
-python3 tools/tokenomics/import_tokenomics.py --check software_ai/sap/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKD"
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/sap/data/tokenomics_snapshot_v22.6.json --tokenomics "$TKD"
 python3 software_ai/sap/build_sap.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then
   python3 software_ai/sap/sens_sap.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "${JOBS:-2}"

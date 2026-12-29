@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""MongoDB 個股模型 v0.3（原型 U：按用量計價（Atlas）＋授權訂閱（Enterprise Advanced）；命題＋營收分部 → 非 GAAP 損益表 → FCFF DCF＋Comparable）。
-用法：python3 build_mongodb.py <raw.xlsx> [--sens data/sens_v03_20261224.json] [--rowmap rowmap.json]
+"""MongoDB 個股模型 v0.4（原型 U：按用量計價（Atlas）＋授權訂閱（Enterprise Advanced）；命題＋營收分部 → 非 GAAP 損益表 → FCFF DCF＋Comparable）。
+用法：python3 build_mongodb.py <raw.xlsx> [--sens data/sens_v04_20261229.json] [--rowmap rowmap.json]
 所有計算為活公式；輸入在 In 頁（藍字）。LibreOffice 重算後才有快取值。樣板：software_ai/snowflake/（v0.2.3）。
 """
 import datetime, hashlib, json, os, shutil, sys
@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 SENS = sys.argv[sys.argv.index("--sens") + 1] if "--sens" in sys.argv else None
 ROWMAP = sys.argv[sys.argv.index("--rowmap") + 1] if "--rowmap" in sys.argv else None
-VER, VDATE = "0.3", "20261224"
+VER, VDATE = "0.4", "20261229"
 # 市場輸入（現價、rf、同業現價 P/S、相對倍數）一律讀 software_ai/data 的共用檔，建置時讀取、不寫死、不在本資料夾另存副本（工作單 G14 第 1 節）
 import importlib.util
 _px_s = importlib.util.spec_from_file_location("swai_px", os.path.join(HERE, "..", "data", "tools", "px.py")); PX = importlib.util.module_from_spec(_px_s); _px_s.loader.exec_module(PX)
@@ -27,7 +27,7 @@ PPS = PPJ["companies"]["mongodb"]; PPG = PPS["groups"]["all"]
 RMF = os.path.join(HERE, "../data/relmult_hist/out/mongodb.json")
 RMJ = json.load(open(RMF, encoding="utf-8"))
 RMG = RMJ["groups"]["all"]
-TK = json.load(open(os.path.join(HERE, "data/tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(HERE, "data/tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
 wb = openpyxl.Workbook()
@@ -62,7 +62,7 @@ BS_DATE = "2026-10-31"   # 資產負債表日（Q3 FY27 10-Q／新聞稿；與 I
 PXSRC = "software_ai/data/px/closes_" + PX.DATE + ".csv（MDB；" + PXC["source"] + "）"
 SAS = "StockAnalysis MDB statistics 頁（頁面日 2026-11-06 快取；非交易所資料）https://stockanalysis.com/stocks/mdb/statistics/"
 YHB = "Yahoo Finance MDB 報價頁（5Y Monthly beta 1.75；頁面約 2026-10-29；非交易所資料）https://finance.yahoo.com/quote/MDB/key-statistics/"
-TKS = "Tokenomics v22.0（commit 79f6b30；data/tokenomics_snapshot_v22.0.json）"
+TKS = "Tokenomics v22.6（commit 79f6b30；data/tokenomics_snapshot_v22.6.json）"
 
 # ---- 市場與資本結構
 add("px_date", "股價基準日（收盤）", "日期", None, PX_DATE, None, D0, "讀 " + PXSRC)
@@ -120,7 +120,7 @@ add("yld", "現金與投資的利息收益率（用於非 GAAP 其他收入）",
 add("sh_ng", "FY2027 非 GAAP 完全稀釋加權股數（僅用於 EPS 顯示）", "M股", 84.0, 85.6, 88.0, IP, "公司前九個月（9M FY27）非 GAAP 完全稀釋加權股數 85.6M；Q3 為 85.5M（" + Q3PR + "，公司定義）；FY2027 全年以前九個月值延伸", "公司定義之非 GAAP 數字")
 add("sh_g", "FY2028 起每年稀釋股數增加（僅 EPS 顯示）", "比例/年", -0.015, 0.0, 0.02, AS, "非 GAAP 完全稀釋股數 FY2024–FY2026＝82.4／84.1／86.7（Verified），Q3 FY27 85.5、Q3 FY26 86.9（庫藏股買回使年減 1.6%，Derived）；買回授權餘額 1,274.7M 美元（10-Q 2026-10-31，授權總額 2.0B）；基準持平為假設")
 add("gaap_adj", "GAAP 與非 GAAP 營業利益差異中 SBC 以外的調整占營收（僅參考列）", "比例", 0.004, 0.0075, 0.01, DE, "FY2026：無形資產攤銷 12.121＋重組 4.713＋收購相關 1.934＝18.768，占營收 0.76%（Derived，" + PR4 + "）；僅用於參考列的 GAAP 營業利益近似，不進估值")
-# ---- Tokenomics v22.0 快照（只讀，不自行估 token 價格）
+# ---- Tokenomics v22.6 快照（只讀，不自行估 token 價格）
 TIERS = ["Luna", "Terra", "Sol", "Astra"]
 for t in TIERS:
     v = lambda n: TKI[n]["values"]
@@ -169,7 +169,7 @@ PFD = dict(
     debt=(0, "Verified", "Q3 FY27 資產負債表（2026-10-31）沒有借款或可轉債列；2026 年可轉換票據已於 FY2025 贖回與轉換、capped call 於 2026-01 結算（10-K FY2026）", Q3PR),
     lease=(25.330, "Verified", "融資租賃負債：流動 7.518＋非流動 17.812（10-Q Q3 FY27 Note 6，2026-10-31）；營業租賃 25.447（8.594＋16.853）依規格不計入淨債務", Q3Q),
     cash=("=2384.268-164", "Derived", Q3PR + " 資產負債表（2026-10-31）：現金及約當現金 899.845＋短期投資 1,484.423＝2,384.268（Verified）；v0.3 扣除 2026-11-16 交割的 Firebolt 淨付現約 164（總對價扣除取得現金約 85；10-Q Q3 FY27 期後事項，Verified）", "—"),
-    inv=(0, "Assumed", "非流通權益投資（FY2026 現金流投資 9.188、FY2025 11.250）帳面值未取得，不計入", "—"),
+    inv=(56.0, "Verified", "非流通權益證券帳面值 56.0（2026-10-31；10-Q Q3 FY27 附註 3，第 8–9 頁）；2026-01-31 為 32.3", "—"),
     mi=(0, "Verified", "10-Q 無非控制權益", Q3Q),
     sh=("=" + _I("sh_out") + "+" + _I("rsu") + "+" + _I("psu") + "+" + _I("opt_n") + "*MAX(0," + "1-" + _I("opt_k") + "/" + _I("px") + ")",
         "Derived", "評價日股數＝流通股 80.509＋未歸屬 RSU（全額）＋PSU（基準 0）＋選擇權庫藏股法（DCF 規格第 3 節）", "RSU 沒收率未揭露（未找到），全額計入；無可轉債、無 ASR"),
@@ -198,7 +198,7 @@ for _k, _lo, _hi, _t in (("fc_da_ss", 0.004, 0.008, "區間（Assumed）：0.4%�
     _r = IR[_k]
     for _col, _v in ((4, _lo), (6, _hi)): wb["In"].cell(_r, _col, _v).font = BLUE
     wb["In"].cell(_r, 8).value = (wb["In"].cell(_r, 8).value or "") + "；" + _t
-wb["In"].cell(IR["inv_v"], 8).value = (wb["In"].cell(IR["inv_v"], 8).value or "") + "；豁免區間：帳面值未取得，現金流量表投資流出 FY2026 9.188M（約 0.11 美元/股，不到現價 0.04%），區間對目標價影響低於 0.1 美元，不設區間；inv_k＝0 的 Sens 案例已涵蓋不計入"
+wb["In"].cell(IR["inv_v"], 8).value = (wb["In"].cell(IR["inv_v"], 8).value or "") + "；不設區間：約 0.7 美元/股；inv_k＝0 的 Sens 案例涵蓋不計入"
 SCK = {}
 for _s in "ABC": pass
 for pre, (label, unit, a, b, c_, tag, src, inc) in SC.items():
@@ -389,9 +389,9 @@ def QH(key, y):
 
 # ---------------------------------------------------------------- Seg 頁
 S = SH["Seg"]
-S["A1"] = "命題模組（原型 U：按用量計價（Atlas）＋授權訂閱（EA））：Atlas-related 營收＝核心 Atlas 消耗＋AI 工作負載。AI 工作負載＝基準消耗 B×代理工作負載乘數 w＋AI 功能轉售（呼叫數 j×每次推論成本×(1＋轉售加成 U_mk)）；侵蝕＝B×被替代比例 e；推論成本＝B×j×每次成功呼叫市場價（Tokenomics v22.0 任務 2「推理聊天」，作為嵌入／重排序呼叫成本的上界代理）。AI 淨效果＝AI 營收增量−核心侵蝕−推論成本。EA and other（授權訂閱）與 Services 為獨立營收線，不受 AI 命題變數驅動。"
+S["A1"] = "命題模組（原型 U：按用量計價（Atlas）＋授權訂閱（EA））：Atlas-related 營收＝核心 Atlas 消耗＋AI 工作負載。AI 工作負載＝基準消耗 B×代理工作負載乘數 w＋AI 功能轉售（呼叫數 j×每次推論成本×(1＋轉售加成 U_mk)）；侵蝕＝B×被替代比例 e；推論成本＝B×j×每次成功呼叫市場價（Tokenomics v22.6 任務 2「推理聊天」，作為嵌入／重排序呼叫成本的上界代理）。AI 淨效果＝AI 營收增量−核心侵蝕−推論成本。EA and other（授權訂閱）與 Services 為獨立營收線，不受 AI 命題變數驅動。"
 S["A2"] = "FY2027 為前九個月實績（Q1–Q3）加 Q4 假設，三情境共用營收錨點；情境分化自 FY2028 起（w、e、轉售加成、SBC 占比）。變數名稱與 software_ai/unit_economics 一致；後續版本改讀 unit_economics。基準消耗 B 是「沒有 AI 工作負載與替代時」的 Atlas 消耗路徑，FY2027 由錨點反解。"
-S["A4"] = "Tokenomics v22.0 任務 2「推理聊天」每次成功呼叫的成本（US$/次；2026 快照；市場價＝逐類 token×OpenAI 有效單價÷成功率；全成本＝總 token÷成功率×IF_FullCost（VR200 基準），只作量級對照）"
+S["A4"] = "Tokenomics v22.6 任務 2「推理聊天」每次成功呼叫的成本（US$/次；2026 快照；市場價＝逐類 token×OpenAI 有效單價÷成功率；全成本＝總 token÷成功率×IF_FullCost（VR200 基準），只作量級對照）"
 S["A5"] = "層級"; S["B5"] = "市場價（US$/次）"; S["C5"] = "全成本對照（US$/次）"
 for i, t in enumerate(TIERS):
     rw = 6 + i
@@ -473,7 +473,7 @@ for si, s in enumerate("ABC"):
         S[R("chk1")] = f"={R('core')}+{R('air')}-{R('atlas')}"
         S[R("chk2")] = f"={R('sub')}+{R('ps')}-{R('rev')}"
 SEG_END = BLK0 + 3 * (len(SEGLAB) + 4)
-S.cell(SEG_END, 1, "註：推論成本只讀 Tokenomics v22.0 快照（市場價）；未來單價路徑 g_px 待 AI供應鏈 登錄（Assumed 區間）；Tokenomics 無嵌入／重排序任務價格（待 AI供應鏈 登錄）。全成本為「模型商自己做這件事的成本下限」對照，不進損益。EA 毛利率高於 Atlas，但兩者毛利未分開揭露（未找到），本模型以合併訂閱毛利率處理，Atlas 占比變化只在 Sens（gm_dr）。").font = BOLD
+S.cell(SEG_END, 1, "註：推論成本只讀 Tokenomics v22.6 快照（市場價）；未來單價路徑 g_px 待 AI供應鏈 登錄（Assumed 區間）；Tokenomics 無嵌入／重排序任務價格（待 AI供應鏈 登錄）。全成本為「模型商自己做這件事的成本下限」對照，不進損益。EA 毛利率高於 Atlas，但兩者毛利未分開揭露（未找到），本模型以合併訂閱毛利率處理，Atlas 占比變化只在 Sens（gm_dr）。").font = BOLD
 
 # ---------------------------------------------------------------- PL 頁
 P = SH["PL"]
@@ -833,7 +833,7 @@ Rc[f"B{RCR['oigap']}"] = f"=B{RCR['oi27']}/AVERAGE(C{RCR['oi27']}:D{RCR['oi27']}
 Rc[f"B{RCR['omgap']}"] = f"=B{RCR['om27']}/AVERAGE(C{RCR['om27']}:D{RCR['om27']})-1"; Rc[f"B{RCR['prodgap']}"] = f"=B{RCR['prod27']}/AVERAGE(C{RCR['prod27']}:D{RCR['prod27']})-1"
 for _k in ("omgap", "prodgap", "oigap"): Rc[f"B{RCR[_k]}"].number_format = "0.0%"
 for _c in "BCD": Rc[f"{_c}{RCR['h2opxg']}"].number_format = "0.0%"; Rc[f"{_c}{RCR['h2opx']}"].number_format = "#,##0.0"
-KREQ = os.path.join(HERE, "data/kreq_v03.json")
+KREQ = os.path.join(HERE, "data/kreq_v04.json")
 if os.path.exists(KREQ):
     for n_, kq in enumerate(json.load(open(KREQ, encoding="utf-8"))):
         RCR["kreq" if n_ == 0 else "kreq2"] = r
@@ -900,7 +900,7 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------------------------------------------------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out／TaskSucc／FullCost（Luna、Terra、Sol、Astra）、IF_TaskTokFresh／Cached／Dec（data/tokenomics_snapshot_v22.0.json）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out／TaskSucc／FullCost（Luna、Terra、Sol、Astra）、IF_TaskTokFresh／Cached／Dec（data/tokenomics_snapshot_v22.6.json）"),
             ("研究包", "software_ai/mongodb/data/research_mongodb.md、facts_mongodb.csv、segments.json"),
             ("公司申報", "MongoDB 10-K FY2026（截至 2026-01-31）；10-Q Q3 FY27（截至 2026-10-31，2026-12-01 申報）與 Q3 FY27 新聞稿（8-K 附件 99.1，2026-12-01）；10-Q Q2 FY27（2026-09-01 申報）；Q2 FY27、Q1 FY27、Q4 FY26、Q4 FY24、Q4 FY23 新聞稿；Investor Day 8-K（2026-09-29）；Firebolt 8-K（2026-11-17）"),
             ("同業倍數與股價", "software_ai/data/px/closes_" + PX.DATE + ".csv（現價；Yahoo Finance 日線收盤）、software_ai/data/relmult_hist/out/" + PPN + "（同業現價 P/S）、software_ai/data/relmult_hist/out/mongodb.json（rel_mult）；對照用共識取 StockAnalysis forecast 頁（財報前，已逾期）"),
@@ -930,7 +930,7 @@ Rm["A13"] = (f'="MongoDB："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"
 Rm["A14"] = "本版要點"
 Rm["A15"] = "單一營運分部；營收列取公司固定揭露的 Subscription revenue（Atlas-related 與 Enterprise Advanced and other）與 Services revenue；AI 營收不單列（未找到），核心與 AI 為本模型拆分（Assumed）。"
 Rm["A16"] = "損益表為非 GAAP 口徑（公司與賣方共識口徑）；DCF 的 EBIT 扣除股票薪酬，GAAP 營業利益與 EPS 為參考列。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照，不自行估 token 價格；未來價格路徑待 AI供應鏈 登錄，以 Assumed 區間作敏感度。Tokenomics 無嵌入與重排序任務價格，以任務 2 推理聊天作上界代理。"
+Rm["A17"] = "推論成本只讀 Tokenomics v22.6 快照，不自行估 token 價格；未來價格路徑待 AI供應鏈 登錄，以 Assumed 區間作敏感度。Tokenomics 無嵌入與重排序任務價格，以任務 2 推理聊天作上界代理。"
 Rm["A18"] = "未做事項：事前驗證。不適用：三層基準協調（Coord、C0、兩讀數）：非 Siliconomics 覆蓋；Wattonomics 對照：MongoDB 不自建算力，推論成本為向模型商購買。"
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤（讀 software_ai/data/px/closes_{PX.DATE}.csv；Q3 FY27 財報於 2026-12-01 收盤後公布）；無風險利率 "&TEXT(rf,"0.00%")&"（讀 market_params_{PX.DATE}.json：{PXRF["source"].split("（")[0]}，日期 {PXRF["date"]}，{PXRF["tag"]}）；同業現價 P/S 價格日 {PPJ["as_of"]}（五家，逾期 {PPG["n_stale"]} 家；讀 {PPN}）；賣方共識與目標價為 2026-11 財報前讀數，已逾期、本版未更新。"')

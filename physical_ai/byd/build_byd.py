@@ -91,7 +91,7 @@ for s, v in (("A", "hi"), ("B", "b"), ("C", "lo")):
         col = {"hi": "E", "b": "D", "lo": "C"}[v]
         inp(f"{k}_{s}", f"情境 {s}：中國乘用車國內零售 {y}（線模型{'高' if s == 'A' else '基準' if s == 'B' else '低'}值；城市 NOA 新車數 ÷ 滲透率）", "萬台",
             round(mkt(y, "lo"), 4) if withrng else None, f"={ln(CNT, y)[v]}/{ln(PEN, y)[v]}", round(mkt(y, "hi"), 4) if withrng else None, "Derived",
-            f"{LINE_REL} {lref(CNT, y, col)} ÷ {lref(PEN, y, col)}（線 2 智慧車 v0.2）",
+            f"{LINE_REL} {lref(CNT, y, col)} ÷ {lref(PEN, y, col)}（線 2 智慧車 v0.3）",
             "情境 A＝線模型高值、B＝基準、C＝低值；2027–2029 幾何內插，2031–2032 依同一年複合成長率外推（線模型下游取數無 2031–2032 年車數）" if not withrng
             else "敏感度低／高＝線模型低／高值", LM)
 for s, v in (("A", 0.165), ("B", 0.145), ("C", 0.115)):
@@ -870,14 +870,14 @@ def write_readme(path, VR, PR, bid, sens, revs):
 | 自由現金流扣股利 | {yr('B','fcfad')} |
 
 - FY2023–FY2025 實績（年報、審計報表、資料商季表）；FY2026＝前三季實績＋第四季模型（10、11 月實績銷量＋12 月假設 {inv('vol_dec'):,.0f} 台；每台營收同第三季）；FY2027 起為模型。歷史年國內／海外未拆（「—」）。
-- 命題模組：國內銷量＝中國乘用車國內零售（線模型 v0.2：城市 NOA 新車數 ÷ 滲透率，2026 與 2030 年讀值，其餘年內插外推）× 國內份額（FY2026 {P[f"F{PR['B']['dshr']}"].value*100:.1f}% → FY2030 情境 B {inv('dshr_fy30_B')*100:.1f}%）；海外 FY2026 {P[f"F{PR['B']['ovs']}"].value/10000:,.0f} 萬台 → FY2030 情境 B {inv('ovs_fy30_B')/10000:,.0f} 萬台；每台汽車分部營收 FY2026 {P[f"F{PR['B']['rpv']}"].value:.2f} 萬人民幣起每年 {inv('rpv_g_B')*100:+.0f}%。
+- 命題模組：國內銷量＝中國乘用車國內零售（線模型 v0.3：城市 NOA 新車數 ÷ 滲透率，2026 與 2030 年讀值，其餘年內插外推）× 國內份額（FY2026 {P[f"F{PR['B']['dshr']}"].value*100:.1f}% → FY2030 情境 B {inv('dshr_fy30_B')*100:.1f}%）；海外 FY2026 {P[f"F{PR['B']['ovs']}"].value/10000:,.0f} 萬台 → FY2030 情境 B {inv('ovs_fy30_B')/10000:,.0f} 萬台；每台汽車分部營收 FY2026 {P[f"F{PR['B']['rpv']}"].value:.2f} 萬人民幣起每年 {inv('rpv_g_B')*100:+.0f}%。
 - 費用：銷管 {inv('sga_r')*100:.1f}%、研發 {inv('rd_r')*100:.1f}%、其他 {inv('oox_r')*100:.1f}% × 營收；業外 {inv('nonop_r')*100:.1f}% × 營收；稅率 {inv('tax_w')*100:.1f}%；少數股東 {inv('nci_r')*100:.1f}%。
 - 現金流：折舊攤銷 {inv('da_r')*100:.1f}% × 營收；資本支出 ÷ 營收由 FY2026 實際比率線性收斂到 FY2030 {inv('cx_fy30')*100:.0f}%；營運資金增加＝{inv('fc_wc')*100:.0f}% × 營收增量；現金股利＝{inv('po_r')*100:.0f}% × 前一年歸母淨利。
 
 ## 主要假設（In 頁；Assumed／Analogy 皆給區間）
 - 汽車分部毛利率 FY2027 起：情境 A／B／C {inv('agm_A')*100:.1f}%／{inv('agm_B')*100:.1f}%／{inv('agm_C')*100:.1f}%（Assumed；FY2024 22.3%、FY2025 20.5%）。
 - 國內份額 FY2030：{inv('dshr_fy30_A')*100:.1f}%／{inv('dshr_fy30_B')*100:.1f}%／{inv('dshr_fy30_C')*100:.1f}%；海外銷量 FY2027：{inv('ovs_fy27_A')/10000:,.0f}／{inv('ovs_fy27_B')/10000:,.0f}／{inv('ovs_fy27_C')/10000:,.0f} 萬台、FY2030：{inv('ovs_fy30_A')/10000:,.0f}／{inv('ovs_fy30_B')/10000:,.0f}／{inv('ovs_fy30_C')/10000:,.0f} 萬台；每台營收年變動 {inv('rpv_g_A')*100:+.0f}%／{inv('rpv_g_B')*100:+.0f}%／{inv('rpv_g_C')*100:+.0f}%（Assumed）。
-- 中國乘用車國內零售 2026／2030（萬台，線模型 v0.2）：情境 A {inv('mkt_fy26_A'):,.0f}／{inv('mkt_fy30_A'):,.0f}、B {inv('mkt_fy26_B'):,.0f}／{inv('mkt_fy30_B'):,.0f}、C {inv('mkt_fy26_C'):,.0f}／{inv('mkt_fy30_C'):,.0f}（Derived）。
+- 中國乘用車國內零售 2026／2030（萬台，線模型 v0.3）：情境 A {inv('mkt_fy26_A'):,.0f}／{inv('mkt_fy30_A'):,.0f}、B {inv('mkt_fy26_B'):,.0f}／{inv('mkt_fy30_B'):,.0f}、C {inv('mkt_fy26_C'):,.0f}／{inv('mkt_fy30_C'):,.0f}（Derived）。
 - 折現：rf {inv('rf')*100:.2f}%（人民幣 10 年期，逾期、跨模型一致）、β {inv('beta'):.3f}（自身 0.39 與 5 家中國車廠中位數 0.56，Blume 調整後中位數）、ERP 5%、中國國家風險 0.91%、kd＝rf＋1pt、g＝MIN(3%, rf)、RONIC＝WACC。
 - 評價日股數 {inv('sh_v'):,.1f} 百萬股（總股本；庫存股未扣，股數未取得）；12 個月股利 {inv('dps_tgt'):.3f} 人民幣（FY2025 每 10 股 3.58 元）。
 

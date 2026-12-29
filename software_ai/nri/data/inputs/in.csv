@@ -1,8 +1,8 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 sbc_r,0.003532553994805501,%,Verified,,,決算短信 FY3/26 權益變動表「Share-based payment transactions」2.878 ÷ 營收 814.708,,股票薪酬占營收（DCF 加回對照用）,,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
-ofa_k,1,比例,Assumed,0,1,決算短信 p.7；比例為判斷,,其他流動金融資產計入淨現金的比例（14.040；性質為定存與有價證券，未逐項核對）,,
-ofanc_k,1,比例,Assumed,0,,決算短信 2Q FY3/27：上半年權益工具評價利益 8.791，顯示以股票為主；比例為判斷,,其他非流動金融資產計入股權橋的比例,,
+ofa_k,0,比例,Assumed,0,1,半期報告書：流動部分 14.040 中只有資金運用投資 1.608 屬非營業，已列入非營業投資；其餘不計，高案全數計入,,其他流動金融資產（14.040）另外計入的比例,,
+ofanc_k,1,比例,Assumed,0,,各項為公允價值或帳面值，基準全額計入,,非營業投資計入股權橋的比例,,
 nov_sh,3.7461,百萬股,Verified,0,,自己株券買付狀況報告書（2026-12-07 申報）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZM95.pdf：3746100 股,,2026-11-20 買回的自家股票（ToSTNeT-3）,,
 nov_yen,22.5702525,¥B,Verified,,,同上：22570252500 日圓,,2026-11-20 買回總額,,
 nci_cmp,0,旗標,Derived,,1,docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 2 條：市值型 P/S × 合併營收已是母公司股東市值；舊法留作 Sens 對照,,同業比較是否再扣非控制權益（0＝不扣；1＝v0.4 舊法，扣一次）,,

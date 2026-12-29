@@ -1,6 +1,6 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
-sh_dil,"=sh_now+opt_n*MAX(0,1-opt_k/px)",百萬股,Derived,,,DCF 規格第 3 節；RSU 未見揭露；H1 2026 稀釋 EPS 109.67 對基本 109.96（−0.26%）作互核,,評價日稀釋股數＝流通股＋選擇權庫藏股法（現價）,,
+sh_dil,"=sh_now+rsu_n+opt_n*MAX(0,1-opt_k/px)",百萬股,Derived,,,DCF 規格第 3 節；H1 2026 稀釋 EPS 109.67 對基本 109.96（−0.26%）作互核,,評價日稀釋股數＝流通股＋無償新股預約權＋選擇權庫藏股法（現價）,,
 debt_0,0.0,¥B,Verified,,,https://pdf.irpocket.com/C3659/xoA3/DnNg/UwmY/Ypoh.pdf（事實總帳 bs.debt.q326）,,借款（2026-09-30；無）,,source
 dps_tgt,60.0,日圓,Interested-party,45.0,75.0,公司已公告 FY2026 普通股利全年 60 日圓（中間 30 已付、期末 30 預告）；FY2027 中間假設同為 30,,評價日到目標時點之間除息的普通股利（FY2026 期末 30＋FY2027 中間 30）,,
 fx,=fx_spot,日圓/US$,Assumed,144.6,175.0,低＝2025Q2 公司適用匯率 144.59；高＝175（假設日圓續貶）,,USD/JPY：FY2027 起全期持平（基準＝現價日即期）,,

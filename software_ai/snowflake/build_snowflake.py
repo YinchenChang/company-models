@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Snowflake 個股模型 v0.5（原型 U：按用量計價；命題＋營收分部 → 非 GAAP 損益表 → FCFF DCF＋Comparable）。
+"""Snowflake 個股模型 v0.6（原型 U：按用量計價；命題＋營收分部 → 非 GAAP 損益表 → FCFF DCF＋Comparable）。
 用法：python3 build_snowflake.py <raw.xlsx> [--sens data/sens_v01.json] [--rowmap rowmap.json]
 所有計算為活公式；輸入在 In 頁（藍字）。LibreOffice 重算後才有快取值。
 """
@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 SENS = sys.argv[sys.argv.index("--sens") + 1] if "--sens" in sys.argv else None
 ROWMAP = sys.argv[sys.argv.index("--rowmap") + 1] if "--rowmap" in sys.argv else None
-VER, VDATE = "0.5", "20261224"
+VER, VDATE = "0.6", "20261229"
 # ---- 建置步驟（拆解表用；成品一律 "new"）：market＝現價、rf、同業 P/S 讀 2026-12-02 檔；pl＝Q3 FY27 實績滾入（營收錨點、LTM 迴歸、指引股數）；gm＝U_gm0 依最近四季重新校準；bs＝2026-10-31 資產負債表（現金、可轉債、股數）；ptx＝雇主薪資稅現金費用（股票薪酬口徑統一）
 STEP = os.environ.get("SNOW_STEP", "new")
 _STEPS = {"old": (0, 0, 0, 0, 0), "m": (0, 0, 0, 0, 1), "x": (1, 0, 0, 0, 1), "xq": (1, 1, 0, 0, 1), "xr": (1, 1, 1, 0, 1), "new": (1, 1, 1, 1, 1)}
@@ -30,7 +30,7 @@ PPJ = json.load(open(os.path.join(HERE, "../data/relmult_hist/out", _pp), encodi
 PPS = PPJ["companies"]["snowflake"]; PPG = PPS["groups"]["all"]
 RMJ = json.load(open(os.path.join(HERE, "../data/relmult_hist/out/snowflake.json"), encoding="utf-8"))
 RMG = RMJ["groups"]["all"]
-TK = json.load(open(os.path.join(HERE, "data/tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(HERE, "data/tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
 wb = openpyxl.Workbook()
@@ -63,7 +63,7 @@ else:
     PX_DATE = datetime.date(2026, 11, 13); PX_VAL = 291.00
     PX_SRC = SA + "；收盤 291.00，盤後 290.00"
 PX_DAYS_TO_FY27 = (datetime.date(2027, 1, 31) - PX_DATE).days
-TKS = "Tokenomics v22.0（commit 79f6b30；data/tokenomics_snapshot_v22.0.json）"
+TKS = "Tokenomics v22.6（commit 79f6b30；data/tokenomics_snapshot_v22.6.json）"
 
 # ---- 市場與資本結構
 add("px_date", "股價基準日（收盤）", "日期", None, PX_DATE, None, D0, PX_SRC if F_MKT else SA)
@@ -76,7 +76,7 @@ else:
 add("sh_net", "目標時點基本流通股數相對現在的淨增率（12 個月；同業法分母）", "比例", 0.0, 0.0407, None, DE, "Q3 FY27 基本加權平均股數 353.467 百萬股 ÷ Q3 FY26 339.648 百萬股 − 1＝4.07%（公司 Q3 FY27 新聞稿 https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm 損益表，已含買回與員工認股的淨效果）；假設未來 12 個月步調相同；敏感度低＝0（不計淨增）")
 add("tax", "稅率（非 GAAP 稅與 NOPAT 稅）", "比例", 0.2, 0.25, 0.28, DE, "FY2024–FY2026 非 GAAP 淨利相對（非 GAAP 營業利益＋利息與其他收支）的隱含稅率約 26.0%、25.5%、24.0%（Derived；公司未揭露非 GAAP 稅前與稅額）")
 add("kd_sp", "稅前負債信用利差（相對 rf）", "比例", 0.008, 0.012, 0.02, AS, "可轉債票息 0；10-Q 揭露的有效利率 0.26%–0.50% 只是發行成本攤銷（2027 票據 0.50%、2029 票據 0.27%、2029-B 票據 0.43%、2031 票據 0.26%），不是無轉換權的借款成本，故仍以利差假設")
-add("rsu", "在外 RSU／PSU（2026-10-31；沒收率未揭露，全額計入）", "M股", 21.035, 22.470, 22.470, D0, Q3Q + " 股權獎酬附註：未歸屬 RSU（含領導層 PRSU）22,470 千股；低案扣掉 1,435 千股負債分類 PRSU（該數為 2026-07-31 揭露，[Assumed] 仍在外）；沒收率未揭露；v0.3 為 2026-07-31 的 24.964")
+add("rsu", "在外 RSU／PSU（2026-10-31；沒收率未揭露，全額計入）", "M股", 21.738, 23.173, 23.173, D0, Q3Q + " 股權獎酬附註：未歸屬 RSU（含領導層 PRSU）22,470 千股；低案扣掉 1,435 千股負債分類 PRSU（2026-10-31，10-Q 附註 12）；另含併購計畫外未歸屬限制型股票 703 千股；沒收率未揭露；v0.3 為 2026-07-31 的 24.964")
 add("opt_n", "在外選擇權（2026-10-31）", "M股", None, 7.684, None, D0, Q3Q + " 股權獎酬附註：7,684 千股；v0.3 為 2026-07-31 的 9.277")
 add("opt_k", "選擇權加權平均履約價", "US$/股", None, 35.54, None, D0, Q3Q + " 股權獎酬附註：US$35.54（庫藏股法，價格用現價）")
 CVT = ("Old", "N29", "N31")
@@ -174,7 +174,7 @@ else:
     add("sh_ng", "FY2027 非 GAAP 稀釋加權股數（僅用於 EPS 顯示）", "M股", 376, 380, 384, IP, "公司 FY2027 非 GAAP 稀釋加權股數指引 380M（含可轉債 if-converted 約 10M 股；Q2 FY27 新聞稿）", "公司指引")
 add("sh_g", "FY2028 起每年稀釋股數增加（僅 EPS 顯示）", "比例/年", 0.0, 0.01, 0.03, AS, "FY2024–FY2026 非 GAAP 稀釋股數 362.1／363.4／372.3（Verified）；年增約 0.4–2.5%")
 add("gaap_adj", "GAAP 與非 GAAP 營業利益差異中 SBC 以外的調整占營收（僅參考列）", "比例", 0.04, 0.06, 0.07, DE, "FY2026：非 GAAP 營業利益 489.7 減 SBC 1,599.5 減 GAAP 營業損失（−1,435.2）＝325.3，占營收 6.9%（Derived）；僅用於參考列的 GAAP 營業利益近似，不進估值")
-# ---- Tokenomics v22.0 快照（只讀，不自行估 token 價格）
+# ---- Tokenomics v22.6 快照（只讀，不自行估 token 價格）
 TIERS = ["Luna", "Terra", "Sol", "Astra"]
 for t in TIERS:
     v = lambda n: TKI[n]["values"]
@@ -297,7 +297,7 @@ PR4 = "Q4 FY26 財報新聞稿（8-K 附件 99.1）" + U + "000162828026011631/f
 PR24 = "Q4 FY24 財報新聞稿 " + U + "000164014724000031/fy2024q4earnings.htm"
 Q = SH["Q"]
 Q["A1"] = "Q 頁：公司法定申報與新聞稿的歷史數字（US$M；EPS 為美元）；FY2024–FY2026 為會計年度（2 月制）。每列單一標記；Interested-party 列有來源誘因。"
-Q["A2"] = "非 GAAP 口徑為公司定義（排除股票薪酬與相關薪資稅、無形資產攤銷等）；公司未揭露非 GAAP 稅前與稅額，下方「其他收入」與「稅額」為推算（Derived）。FY2024 折舊攤銷與資本支出本次未讀到，標「未找到」。"
+Q["A2"] = "非 GAAP 口徑為公司定義（排除股票薪酬與相關薪資稅、無形資產攤銷等）；公司未揭露非 GAAP 稅前與稅額，下方「其他收入」與「稅額」為推算（Derived）。FY2024 資本支出本次未讀到，標「未找到」。"
 for j, h in enumerate(["指標", "FY2024", "FY2025", "FY2026", "單位", "來源", "標記", "來源誘因"], 1):
     Q.cell(3, j, h).font = BOLD
 QR = {}
@@ -318,7 +318,7 @@ qdata = [
  ("eps_n", "非 GAAP 稀釋每股盈餘（US$）", 0.98, 0.83, 1.25, "US$", PR4 + " Reconciliations", IP, "公司定義之非 GAAP 數字"),
  ("sh_n", "非 GAAP 稀釋加權股數（M）", 362.064, 363.374, 372.323, "M股", PR4 + " Reconciliations", IP, "公司定義之非 GAAP 數字"),
  ("sbc", "股票薪酬（現金流量表）", 1168.015, 1479.314, 1599.547, "US$M", K26 + " 現金流量表", D0, ""),
- ("da", "折舊與攤銷", NF, 182.508, 220.443, "US$M", K26 + " 現金流量表", D0, ""),
+ ("da", "折舊與攤銷", 119.903, 182.508, 220.443, "US$M", K26 + " 現金流量表", D0, ""),
  ("capex", "資本支出（含資本化軟體；營業現金流減公司自由現金流）", 69.219, 75.712, 101.628, "US$M", K26 + " 現金流量表；FY2025 959.764−884.052、FY2026 1,221.942−1,120.314（Derived）", DE, ""),
  ("fcf", "公司口徑自由現金流", 778.903, 884.052, 1120.314, "US$M", PR4, IP, "公司定義之非 GAAP 數字"),
  ("inti", "利息收入", 200.663, 209.009, 190.556, "US$M", K26 + " 損益表", D0, ""),
@@ -459,9 +459,9 @@ def QH(key, y):
 
 # ---------------------------------------------------------------- Seg 頁
 S = SH["Seg"]
-S["A1"] = "命題模組（原型 U：按用量計價）：產品營收＝核心平台消耗＋AI 工作負載。AI 工作負載＝基準消耗 B×代理工作負載乘數 w＋AI 功能轉售（呼叫數 j×每次推論成本×(1＋轉售加成 U_mk)）；侵蝕＝B×被替代比例 e；推論成本＝B×j×每次成功呼叫市場價（Tokenomics v22.0 任務 2「推理聊天」）。AI 淨效果＝AI 營收增量−核心侵蝕−推論成本。"
+S["A1"] = "命題模組（原型 U：按用量計價）：產品營收＝核心平台消耗＋AI 工作負載。AI 工作負載＝基準消耗 B×代理工作負載乘數 w＋AI 功能轉售（呼叫數 j×每次推論成本×(1＋轉售加成 U_mk)）；侵蝕＝B×被替代比例 e；推論成本＝B×j×每次成功呼叫市場價（Tokenomics v22.6 任務 2「推理聊天」）。AI 淨效果＝AI 營收增量−核心侵蝕−推論成本。"
 S["A2"] = "FY2027 為 Q1–Q3 實績加 Q4 假設（Q4 自 Q3 實績起算），三情境共用產品營收錨點；情境分化自 FY2028 起（w、e、轉售加成、SBC 占比）。變數名稱與 software_ai/unit_economics 一致；v0.2 改讀 unit_economics。基準消耗 B 是「沒有 AI 工作負載與替代時」的消耗路徑，FY2027 由錨點反解。"
-S["A4"] = "Tokenomics v22.0 任務 2「推理聊天」每次成功呼叫的成本（US$/次；2026 快照；市場價＝逐類 token×OpenAI 有效單價÷成功率；全成本＝總 token÷成功率×IF_FullCost（VR200 基準），只作量級對照）"
+S["A4"] = "Tokenomics v22.6 任務 2「推理聊天」每次成功呼叫的成本（US$/次；2026 快照；市場價＝逐類 token×OpenAI 有效單價÷成功率；全成本＝總 token÷成功率×IF_FullCost（VR200 基準），只作量級對照）"
 S["A5"] = "層級"; S["B5"] = "市場價（US$/次）"; S["C5"] = "全成本對照（US$/次）"
 for i, t in enumerate(TIERS):
     rw = 6 + i
@@ -533,7 +533,7 @@ for si, s in enumerate("ABC"):
         S[R("chk1")] = f"={R('core')}+{R('air')}-{R('prod')}"
         S[R("chk2")] = f"={R('prod')}+{R('ps')}-{R('rev')}"
 SEG_END = BLK0 + 3 * (len(SEGLAB) + 4)
-S.cell(SEG_END, 1, "註：推論成本只讀 Tokenomics v22.0 快照（市場價）；未來單價路徑 g_px 待 AI供應鏈 登錄（Assumed 區間）。全成本為「模型商自己做這件事的成本下限」對照，不進損益。").font = BOLD
+S.cell(SEG_END, 1, "註：推論成本只讀 Tokenomics v22.6 快照（市場價）；未來單價路徑 g_px 待 AI供應鏈 登錄（Assumed 區間）。全成本為「模型商自己做這件事的成本下限」對照，不進損益。").font = BOLD
 
 # ---------------------------------------------------------------- PL 頁
 P = SH["PL"]
@@ -1028,7 +1028,7 @@ for k, lab, spec in rec_rows:
             if v is not None: Rc.cell(r, j, v)
     r += 1
 Rc[f"B{RCR['omgap']}"] = f"=B{RCR['om27']}/C{RCR['om27']}-1"; Rc[f"B{RCR['prodgap']}"] = f"=B{RCR['prod27']}/C{RCR['prod27']}-1"
-KREQ = os.path.join(HERE, "data/kreq_v05.json")
+KREQ = os.path.join(HERE, "data/kreq_v06.json")
 if os.path.exists(KREQ):
     for n_, kq in enumerate(json.load(open(KREQ, encoding="utf-8"))):
         RCR["kreq" if n_ == 0 else "kreq2"] = r
@@ -1099,7 +1099,7 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------------------------------------------------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out／TaskSucc／FullCost（Luna、Terra、Sol、Astra）、IF_TaskTokFresh／Cached／Dec（data/tokenomics_snapshot_v22.0.json）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out／TaskSucc／FullCost（Luna、Terra、Sol、Astra）、IF_TaskTokFresh／Cached／Dec（data/tokenomics_snapshot_v22.6.json）"),
             ("研究包", "software_ai/snowflake/data/research_snowflake.md、facts_snowflake.csv"),
             ("公司申報", "Snowflake 8-K 附件 99.1（Q3 FY27 2026-12-02；Q2 FY27 2026-09-02；Q1 FY27 2026-05-27；Q4 FY26 2026-02-25；Q3 FY26 2025-12）；8-K 附件 99.2 可轉債定價（2026-09-28）；10-K FY2026；10-Q Q2 FY27、Q3 FY27"),
             ("同業倍數與股價", "主腿：software_ai/data/relmult_hist/out/" + _pp + "（價格日 " + PPJ["as_of"] + "）；現價、rf：software_ai/data/px/closes_" + PX.DATE + ".csv、market_params_" + PX.DATE + ".json；對照用前瞻 P/S 與共識：StockAnalysis（2026-11-06／11-13／11-12，逾期，未更新）"),
@@ -1128,7 +1128,7 @@ Rm["A13"] = (f'="Snowflake："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")}
 Rm["A14"] = "本版要點"
 Rm["A15"] = "單一營運分部（10-K）；營收列取公司固定揭露的 Product revenue 與 Professional services and other revenue；AI 營收不單列（未找到），核心與 AI 為本模型拆分（Assumed）。"
 Rm["A16"] = "損益表為非 GAAP 口徑（公司與賣方共識口徑）；DCF 的 EBIT 扣除股票薪酬，GAAP 營業利益與 EPS 為參考列。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照，不自行估 token 價格；未來價格路徑待 AI供應鏈 登錄，以 Assumed 區間作敏感度。"
+Rm["A17"] = "推論成本只讀 Tokenomics v22.6 快照，不自行估 token 價格；未來價格路徑待 AI供應鏈 登錄，以 Assumed 區間作敏感度。"
 Rm["A18"] = "未做事項：事前驗證（專案負責人 指示本版跳過）。不適用：三層基準協調（Coord、C0、兩讀數）：非 Siliconomics 覆蓋；Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照：Snowflake 不自建算力，推論成本為向模型商購買。"
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤（讀 software_ai/data/px/closes_{PX.DATE}.csv；Q3 FY27 財報 2026-12-02 盤後公布，2026-12-03 起的收盤價已反映）；無風險利率 "&TEXT(rf,"0.00%")&"（讀 market_params_{PX.DATE}.json：CBOE 10 年期殖利率指數 ^TNX 收盤，日期 {PXRF["date"]}，{PXRF["tag"]}）；同業現價 P/S 價格日 {PPJ["as_of"]}（{_NP} 家，逾期 {PPG["n_stale"]} 家；讀 {_pp}）；對照用前瞻 P/S 與賣方共識為 2026-11-06 至 11-13，已逾期、本版未更新。"')
@@ -1180,7 +1180,7 @@ Rm["A19"] = tf("G13b 延伸期與股票薪酬收斂（v0.2.4 起，本版沿用�
                "基準下股票薪酬金額在延伸期絕對下降：情境 C 由 FY2032 ", (DXs("C", "sbc", 2032), "#,##0"), " 降到 FY2037 ", (DXs("C", "sbc", 2037), "#,##0"), " 百萬美元（同期營收增 ", (f'DCF!{EXC[2037]}{XC_["rev"]}/DCF!{EXC[2032]}{XC_["rev"]}-1', "0%"), "），情境 B 峰值 ", (f'MAX(DCF!{EXC[2032]}{XB_["sbc"]}:{EXC[2037]}{XB_["sbc"]})', "#,##0"), " 後降到 ", (DX("sbc", 2037), "#,##0"),
                "；前提是 sbc_cash＝0（員工人數增加卻少發股票、也沒改發現金，沒有證據）。撤回方法：In 頁 ext_on＝0（回到 v0.2.3）、sbc_conv＝0（只加延伸期）、ext_cx＝0（資本支出維持 FY2032 比率）。")
 Rm["A43"] = tf("已知限制與揭露（G13b 核對後）：(1) 延伸期稅率沿用模型原有的線性稅規則（NOPAT＝EBIT×(1−稅率)，EBIT 為負也計稅盾），不是工作單括號寫的「EBIT 為負不計稅盾」；情境 C 的 FY2033、FY2034 EBIT 為 ", (DXs("C", "ebit", 2033), "#,##0"), "、", (DXs("C", "ebit", 2034), "#,##0"),
-               " 百萬美元（負），稅盾現值 ", (f"DCF!$C${XC_['shield']}", "0.0"), " 百萬美元，約使情境 C DCF 目標價多 ", (f'DCF!$C${XC_["shield"]}/sh_v*(1+ke)^t_tgt', "0.00"), " 美元（加權 DCF 目標價多其四分之一）；若改為不計稅盾，需經共用規格。(2) ", ("raw", f'IF({I("ext_on")}=1,"終值前一年（FY2037）資本支出 ≥ 折舊×(1+g)：情境 A／B／C "&DCF!$C${XA_["s_ssck"]}&"／"&DCF!$C${XB_["s_ssck"]}&"／"&DCF!$C${XC_["s_ssck"]}&"；FY2037 FCFF÷NOPAT 與 1−g÷RONIC 的差（終值一致性）："&TEXT(DCF!$C${XB_["tvck"]},"0.000000")&"。","ext_on＝0：終值前一年為 FY2032，資本支出 ≥ 折舊×(1+g)：情境 A／B／C "&DCF!$C${XA_["s_ssck"]}&"／"&DCF!$C${XB_["s_ssck"]}&"／"&DCF!$C${XC_["s_ssck"]}&"（延伸期一致性檢查不適用）。")'),
+               " 百萬美元，稅盾現值 ", (f"DCF!$C${XC_['shield']}", "0.0"), " 百萬美元，約使情境 C DCF 目標價多 ", (f'DCF!$C${XC_["shield"]}/sh_v*(1+ke)^t_tgt', "0.00"), " 美元（加權 DCF 目標價多其四分之一）；若改為不計稅盾，需經共用規格。(2) ", ("raw", f'IF({I("ext_on")}=1,"終值前一年（FY2037）資本支出 ≥ 折舊×(1+g)：情境 A／B／C "&DCF!$C${XA_["s_ssck"]}&"／"&DCF!$C${XB_["s_ssck"]}&"／"&DCF!$C${XC_["s_ssck"]}&"；FY2037 FCFF÷NOPAT 與 1−g÷RONIC 的差（終值一致性）："&TEXT(DCF!$C${XB_["tvck"]},"0.000000")&"。","ext_on＝0：終值前一年為 FY2032，資本支出 ≥ 折舊×(1+g)：情境 A／B／C "&DCF!$C${XA_["s_ssck"]}&"／"&DCF!$C${XB_["s_ssck"]}&"／"&DCF!$C${XC_["s_ssck"]}&"（延伸期一致性檢查不適用）。")'),
                " 永續價值占 EV 是否超過 80%（規格第 4 節）：情境 A／B／C ", ("raw", f'DCF!$C${XA_["s_tvck"]}&"／"&DCF!$C${XB_["s_tvck"]}&"／"&DCF!$C${XC_["s_tvck"]}'), "（採用口徑；占比 ", (f'DCF!$C${XA_["s_tvsh"]}', "0.0%"), "／", (f'DCF!$C${XB_["s_tvsh"]}', "0.0%"), "／", (f'DCF!$C${XC_["s_tvsh"]}', "0.0%"), "；超過者照實標示，不改參數）。",
                " (3) 股票薪酬口徑（G14，本版處理）：歷史列、迴歸輸入 sbc_a／sbc_v、明確期預測列與 sbc_term 的類比讀數皆為現金流量表口徑（不含雇主薪資稅），三處口徑一致、差 0 個百分點；v0.2.4 文字把 sbc_term 寫成含雇主薪資稅，已更正。真正的缺口在別處：公司非 GAAP 營業利益排除含雇主薪資稅的「股票薪酬相關費用」，EBIT＝非 GAAP 營業利益−現金流量表 SBC 因此漏掉這筆現金稅（Q 頁量測占營收 1.2%–2.4%，基準 1.4%），本版以 ptx 單列從 EBIT 扣除；ptx_on＝0 回到前一版口徑（Sens 並列）。(4) 市場輸入（現價、rf、同業中位 P/S）讀 " + PX.DATE + " 資料檔；相對倍數 rel_mult 數值與前一版相同。")
 Rm["A39"] = Rm["A39"].value + "；v0.2.4（2026-12-02）依工作單 G13、G13b：DCF 在 FY2032 後加延伸期 FY2033–FY2037（新增 In 頁 ext_on、sbc_term、sbc_conv、sbc_cash、ext_cx、sbc_reg、sbc_sp；DCF 頁新增延伸期區塊；Val 頁新增「延伸期 FCFF 現值」列；股票薪酬加回對照與落差分解、反向 DCF 同步切換）；股價基準日、同業 P/S、相對倍數與所有既有輸入的基準值未更新，ext_on＝0 時各讀數與 v0.2.3 逐格相同"

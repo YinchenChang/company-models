@@ -1,17 +1,17 @@
 #!/bin/bash
-# Nexon個股模型 v0.2：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → LibreOffice 重算 → 核對 → HTML → 治理。
+# Nexon個股模型 v0.3：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → LibreOffice 重算 → 核對 → HTML → 治理。
 #   bash software_ai/nexon/make_v01.sh          # 沿用 data/sens_v01.json
 #   SENS=1 bash software_ai/nexon/make_v01.sh   # 重跑敏感度與反解
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"; T=software_ai/nexon
 WD="${WD:-${TMPDIR:-/tmp}/scratch/nexon}"; mkdir -p "$WD" $T/dist
-VDATE="${VDATE:-20261224}"; OUT="${VDATE}_Nexon個股模型_v0.2.xlsx"
+VDATE="${VDATE:-20261229}"; OUT="${VDATE}_Nexon個股模型_v0.3.xlsx"
 LO="${LO_PROFILE:-$WD/lo}"          # LibreOffice 設定檔；多代理同機時由環境變數指定專屬路徑
 python3 $T/facts_nexon.py
 # Tokenomics 重現檢查：預設 /home/claude/tokenomics；找不到 clone 就失敗，不得靜默略過（import_tokenomics.py 找不到 clone 時只警告並略過，故先自行檢查）
 TKD="${TOKENOMICS_DIR:-/home/claude/yinchenchang/tokenomics}"
 if [ ! -d "$TKD" ]; then echo "失敗：找不到 Tokenomics clone：$TKD（設 TOKENOMICS_DIR）；--check 不得略過" >&2; exit 1; fi
-python3 tools/tokenomics/import_tokenomics.py --check $T/data/tokenomics_snapshot_v22.5.json --tokenomics "$TKD"
+python3 tools/tokenomics/import_tokenomics.py --check $T/data/tokenomics_snapshot_v22.6.json --tokenomics "$TKD"
 python3 $T/build_nexon.py "$WD/probe.xlsx" >/dev/null
 if [ "${SENS:-0}" = "1" ]; then JOBS="${JOBS:-4}" LO_PROFILE="${LO_PROFILE:-}" python3 $T/sens_nexon.py "$WD/sens" $T/data/sens_v01.json; fi
 ROWMAP="$WD/rowmap.json" python3 $T/build_nexon.py "$WD/raw.xlsx" --sens $T/data/sens_v01.json

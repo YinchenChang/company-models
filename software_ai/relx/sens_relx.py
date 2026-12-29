@@ -31,7 +31,7 @@ COMBO = [("ptok,pu", "高", {"ptok": "F", "pu_risk": "F", "pu_stm": "F", "pu_leg
          ("sh_out", "稀釋", {"sh_out": ("in", "sh_dil")}, "評價股數改用 H1 2026 加權稀釋股數 1,794.1M（DCF 規格 3a 並列；差距來自買回）"),
          ("beta_raw", "LSE", {"beta_raw": ("in", "beta_lse")}, "β 改用倫敦普通股 5 年 β 0.28（基準未載明；ADR 與倫敦 β 同量級，不能代表幣別錯配的影響）"),
          ("sh_out,bb_h2", "舊口徑", {"sh_out": ("in", "sh_0630"), "bb_h2": ("val", 0.0)}, "股數與買回同取 2026-06-30 口徑：1,749.8M 且不扣下半年買回（v0.1 的股數）"),
-         ("usd_rev,usd_debt", "舊口徑", {"usd_rev": ("val", 0.0), "usd_debt": ("val", 0.0)}, "營收與淨債務同時不做匯率換算（v0.1 的口徑：營收用約 1.345、目標價用現匯）"),
+         ("usd_rev,usd_debt", "舊口徑", {"usd_rev": ("val", 0.0), "usd_debt": ("val", 0.0), "eur_debt": ("val", 0.0)}, "營收與淨債務同時不做匯率換算（v0.1 的口徑：營收用約 1.345、目標價用現匯）"),
          ("ronic_sp", "ROIC", {"ronic_sp": ("in", "ronic_alt")}, "RONIC 改用公司揭露的投入資本報酬率 15.4%（對照；基準為 RONIC＝WACC）")]
 WD = tempfile.mkdtemp(prefix="relxsens_")  # 外部稽核優化 W3-9（2026-11-23）：寫死的容器路徑改為系統暫存資料夾（換機器也能跑）
 

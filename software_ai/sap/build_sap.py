@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SAP 個股模型（原型 S：記錄系統 × 代理取用費；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
-用法：python3 build_sap.py <raw.xlsx> [--sens data/sens_v03_20261224.json] [--kreq data/kreq_v03.json] [--rowmap rowmap.json] [--set key=value ...]
+用法：python3 build_sap.py <raw.xlsx> [--sens data/sens_v04_20261229.json] [--kreq data/kreq_v04.json] [--rowmap rowmap.json] [--set key=value ...]
 所有計算為活公式；輸入在 In 頁（藍字）。LibreOffice 重算後才有快取值。報表幣別 EUR（百萬歐元，除另註）。
 公開 repo：只含公司與市場事實，不含任何個人情境。本版未做事前驗證。
 """
@@ -18,7 +18,7 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--set":
         _k, _v = sys.argv[_i + 1].split("=", 1)
         SETS[_k] = _v if "-" in _v[1:] else float(_v)   # 日期（YYYY-MM-DD）或數值；只供影響拆解與回復用
-VER, VDATE = "0.3", "20261224"
+VER, VDATE = "0.4", "20261229"
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價與匯率、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）
@@ -34,7 +34,7 @@ PPD = PPJ["as_of"]
 _RMJ = json.load(open(os.path.join(RHD, "out", "sap.json"), encoding="utf-8"))
 RM = _RMJ["groups"]["all"]; RM_METHOD = _RMJ["method_version"].split("（")[0]
 PPCSV = list(csv.DictReader(open(os.path.join(RHD, "peer_ps.d", PX.DATE, "sap.csv"), encoding="utf-8-sig")))
-TK = json.load(open(os.path.join(_HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(_HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
 wb = openpyxl.Workbook()
@@ -51,7 +51,7 @@ def tkv(name, i=None):
 D0 = "Verified"; IP = "Interested-party"; AN = "Analogy"; AS = "Assumed"; DE = "Derived"
 Q3S = "SAP Quarterly Statement Q3 2026（6-K 附件 99.1，2026-10-21；SEC 0001104659-26-118617）"
 F20 = "Form 20-F FY2025（SEC 0001104659-26-020058，2026-02）"
-TKS = f"Tokenomics {TK['source']['version']} 快照（data/tokenomics_snapshot_v22.0.json）"
+TKS = f"Tokenomics {TK['source']['version']} 快照（data/tokenomics_snapshot_v22.6.json）"
 SAPAI = "SAP 官網 AI plans and pricing／AI Units 頁（2026-11-29 讀取）"
 INP = []
 
@@ -71,7 +71,8 @@ add("fin_cur", "其他流動金融資產（2026-09-30；構成未查，只依比
 add("fin_cur_hc", "其他流動金融資產計入淨現金的比例", "比例", 0.5, 0.84, 1.0, DE, "Form 20-F FY2025 附註 E.3（F-63、F-64）：流動金融資產 1,552 中定期存款與債券 1,311 屬公司自己定義的集團流動性＝84%；用同一比例套 2026-09-30 的 1,633（季報無明細）；低端＝v0.2 的一半")
 add("fin_nc", "其他非流動金融資產（2026-09-30；含股權投資、債權、衍生等，構成未查）", "EUR M", None, 8300, None, D0, f"{Q3S} p.10；2025-12-31 為 7,269（{F20} F-7）")
 add("fin_nc_hc", "其他非流動金融資產計入股權價值的比例（股權投資，以帳面值）", "比例", 0.4, 0.81, 0.92, DE, "Form 20-F FY2025 附註 D.6／E.3（股權投資表）：2025-12-31 股權證券 6,574＋聯營 142＝6,716，占非流動金融資產 7,269 的 92%。基準只計 6,716 ÷ 2026-09-30 餘額 8,300＝81%（不計今年新增部分，季報無明細）；高端＝92% 全比例；低端 40% 反映多為第三層公允價值的非上市股權、變現折價與稅")
-add("debt", "財務負債合計（流動 2,053＋非流動 8,535；含 IFRS 16 租賃負債與衍生等，2026-09-30）", "EUR M", None, 10588, None, D0, f"{Q3S} p.10；本模型把全部財務負債視為債務（含租賃，IFRS 16 無營業租賃）；2025-12-31 為 8,071（流動 2,050＋非流動 6,021，Integrated Report 財務狀況表），2026 年增加約 2.5bn（原因與債券、私募、租賃明細未取得，未找到）")
+add("debt", "財務負債合計（流動 2,053＋非流動 8,535；含 IFRS 16 租賃負債與衍生等，2026-09-30）", "EUR M", None, 10588, None, D0, f"{Q3S} p.10；本模型把全部財務負債視為債務（含租賃，IFRS 16 無營業租賃）；2025-12-31 為 8,071（流動 2,050＋非流動 6,021，Integrated Report 財務狀況表），2026 年增加約 2.5bn：上半年新發歐元債 3,500、償還 1,100（半年報第 15 頁與附註 E.2）")
+add("pens", "確定給付退休金淨負債（2025-12-31）", "EUR M", None, 230, None, D0, f"{F20} 附註 B.4；以稅後金額自股權價值扣除")
 add("nci_bs", "非控制權益（2026-09-30）", "EUR M", None, 513, None, D0, f"{Q3S} p.10 財務狀況表（Non-controlling interests 513；2025-12-31 為 488，{F20} F-7）。v0.1 初版誤記為「未找到」並用 488；2026-11-30 獨立核對後更正")
 add("dps", "每股股利（年；持有期間內將配發者）", "EUR/股", 2.50, 2.50, 2.90, DE, "FY2025 股利 2.50 歐元（Integrated Report 2025 五年摘要；2026 年配發）；FY2026 股利尚未公布，基準沿用 2.50（假設不變），高端 2.90 為假設")
 add("rf", "無風險利率（10 年期德國公債）", "比例", MP["value"] - 0.004, MP["value"], MP["value"] + 0.004, MP["tag"], "software_ai/data/market_params_%s.json（px.rf(\"DE\")；全批統一，G14）：%s；%s；低／高 ±0.4 點為本模型區間（Sens 另有 rf ±0.4 點案）" % (PX.DATE, MP["source"], MP["note"]), "非官方收盤；單一來源")
@@ -81,7 +82,7 @@ add("build_date", "成品日", "日期", None, datetime.date(int(VDATE[:4]), int
 add("crpo_g", "2026 年 current cloud backlog 年增指引（固定匯率；公司：略為減速，2025＝25%）", "比例", None, 0.25, None, IP, f"{Q3S} p.4（只作對照；實際值 Q3：+26% cc）", "公司指引")
 add("beta_raw", "Beta（5 年；兩個讀數 0.76 與 0.70 平均）", "—", 0.6, 0.73, 1.0, DE, "StockAnalysis SAP（XETRA）統計頁 beta 0.76（頁面檢查日 2026-10-26）與 SAP ADR 統計頁 0.70（2026-11-20 收盤頁）；兩者同一資料商，非獨立來源（Blume 規格要求兩來源取中位，第二獨立來源未找到）")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）；德國市場未另估")
-add("kd_sp", "稅前負債信用利差（相對 rf）", "比例", 0.003, 0.008, 0.015, AS, "公司債有效利率與信用評等未取得（未找到）；SAP 為投資級，利差為假設；負債權重約 5%，影響小")
+add("kd_sp", "稅前負債信用利差（相對 rf）", "比例", 0.003, 0.008, 0.015, AS, "公司債有效利率 3.23%（20-F 附註 E.3，F-64）；SAP 為投資級，利差為假設；負債權重約 5%，影響小")
 add("g_tv", "永續成長率", "比例", 0.02, 0.03, 0.04, AS, "DCF 標準規格預設 3%（2–4%）；基準與 rf 接近，判斷題")
 add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF 標準規格預設 RONIC＝WACC")
 add("tax", "稅率（用於 NOPAT 與稅前利益）", "比例", 0.25, 0.28, 0.30, DE, f"IFRS 有效稅率 FY2025 28.7%（2,944÷10,270，{F20} F-5）、2026 前 9 月 26.6%（{Q3S} p.13）；公司 non-IFRS 稅率指引約 29%（Interested-party，只作對照）")
@@ -623,7 +624,7 @@ for si, s in enumerate("ABC"):
 V = SH["Val"]
 VR = {}
 vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_b", "gate_chk", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
-         "sp2", "ndh", "cashx", "ndebt", "netcash", "nci", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "rv", "psm", "ps_eq", "ps_nci", "psc12", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
+         "sp2", "ndh", "cashx", "cash_roll", "ndebt", "pensv", "netcash", "nci", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "rv", "psm", "ps_eq", "ps_nci", "psc12", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "peerh", "pp1", "pp2", "pp3", "pp4", "pp5", "pp_med", "pp_n", "pp_own", "pp_ratio", "pp_own_hist", "pp_rev", "sp7", "dh", "d_sbc", "d_lev", "d_rel", "d_mult", "d_tot", "uh", "u_dcf", "u_comp", "u_adj", "u_tot",
          "sp8", "sbh", "sb_pvx", "sb_tvpv", "sb_ev", "sb_eq", "sb_vps0", "sb_dcf12", "sb_tp", "sb_up", "sb_tpw"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
@@ -665,8 +666,10 @@ vrow("ronic", "RONIC（＝WACC＋利差）", f"=B{VR['wacc']}+{I('ronic_sp')}")
 vrow("g", "永續成長率", f"={I('g_tv')}")
 V.cell(VR["ndh"], 1, "淨現金（2026-09-30 資產負債表；EUR M）").font = BOLD
 vrow("cashx", "現金＋其他流動金融資產×計入比例＋其他非流動金融資產×計入比例", f"={I('cash')}+{I('fin_cur')}*{I('fin_cur_hc')}+{I('fin_nc')}*{I('fin_nc_hc')}")
+vrow("cash_roll", "＋資產負債表日（2026-09-30）到評價日的自由現金流（FY2026E FCFF 按日數；同期買回未揭露，股數與現金都未動）", f"=PL!F{PR['B']['fcff']}*({I('px_date')}-DATE(2026,9,30))/365")
 vrow("ndebt", "財務負債（流動＋非流動；含 IFRS 16 租賃負債）", f"={I('debt')}")
-vrow("netcash", "淨現金（負值＝淨債務）", f"=B{VR['cashx']}-B{VR['ndebt']}")
+vrow("pensv", "退休金淨負債（稅後）", f"={I('pens')}*(1-{I('tax')})")
+vrow("netcash", "淨現金（評價日；負值＝淨債務）", f"=B{VR['cashx']}+B{VR['cash_roll']}-B{VR['ndebt']}-B{VR['pensv']}")
 vrow("nci", "非控制權益（2026-09-30 帳面；EUR M）", f"={I('nci_bs')}")
 vrow("sh", "評價股數（M）＝推算流通股數＋預計歸屬 Move／LTI 單位", f"={I('sh_out')}+{I('rsu_vest')}")
 vrow("dps", "期間股利（EUR/股；持有期間）", f"={I('dps')}")
@@ -874,7 +877,7 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------------------------------------------------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskTok*、IF_Price*_Luna／Terra／Sol、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.0.json）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskTok*、IF_Price*_Luna／Terra／Sol、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.6.json）"),
             ("研究包", "software_ai/sap/data/research_sap.md、facts_sap.csv"),
             ("公司申報", "SAP Quarterly Statement Q1／Q2／Q3 2026（6-K 附件 99.1；Q3＝2026-10-21，SEC 0001104659-26-118617）；Form 20-F FY2025（SEC 0001104659-26-020058）；FY2023 20-F；Integrated Report 2025 五年摘要；SAP AI plans and pricing 頁"),
             ("同業倍數", "software_ai/data/relmult_hist/out/%s（來源檔 peer_ps.d/%s/sap.csv；價格＝%s 收盤，股數與 TTM 營收見 data/px/peer_fundamentals_%s.csv）；歷史相對倍數 software_ai/data/relmult_hist/out/sap.json（方法 %s）" % (PPF, PX.DATE, PXF, PX.DATE, RM_METHOD)),
@@ -907,7 +910,7 @@ Rm["A13"] = (f'="SAP："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方營運分部為 Applications, Technology & Support 與 Core Services 兩個；營收列取公司揭露的營收類別（Cloud 及其三條產品線、授權、支援、服務），不另造分部。"
 Rm["A16"] = "命題子列（代理取用費增量、ERP 侵蝕）為本模型拆分（Assumed／Analogy），不是公司揭露；公司未揭露 AI 營收、AI Units 歐元單價與代理動作量。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照，不自行估 token 價格；每動作 token 與模型組合為 Analogy，待 AI供應鏈 登錄。"
+Rm["A17"] = "推論成本只讀 Tokenomics v22.6 快照，不自行估 token 價格；每動作 token 與模型組合為 Analogy，待 AI供應鏈 登錄。"
 Rm["A19"] = (f'="DCF（股票薪酬加回）每股價值（情境 B，評價日）"&TEXT({VB("sb_vps0","D")},"0.00")&" 歐元、目標價（情境加權）"&TEXT({VB("sb_tp")},"0.00")&" 歐元（相對現價 "&TEXT({VB("sb_up")},"0.0%")&"），不加回的 DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&" 歐元；僅作對照，不進加權目標價。"')
 Rm["A18"] = "未做事項：事前驗證（本版跳過）；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：SAP 不自建算力於本模型範圍；SAP 官方 non-IFRS 絕對數預測：未找到（FY2027 賣方共識已取自 SAP 官網彙整，見 Recon）。"
 Rm["A20"] = "市場資料日期"

@@ -87,7 +87,7 @@ q("ocf", "營運現金流", [4884, 6207, 8838, 637, 1062], src=SRC_CF)
 q("cash_pd", "現金股利支付", [1034, 1189, 1347, 341, 378], src=SRC_CF)
 q("buyb", "現金回購庫藏股", [1988, 2772, 5412, 854, 1472], src=SRC_CF)
 # 分部營業利益（附註 14／12；供對照）
-q("seg_gbs_oi", "Global Business Solutions 分部營業利益（FY2024–FY2026 為含 Mailchimp 口徑；FY2025／FY2026 不含 Mailchimp 取自 Fact Sheet：7,553／8,928）", [7173, 8476, 9887, NF, 2353], basis="口徑不同請讀標籤；Q1 FY2027 為不含 Mailchimp", src=[K10 + " p.93", K10 + " p.93", K10 + " p.93", NF, Q1F27 + " p.28"])
+q("seg_gbs_oi", "Global Business Solutions 分部營業利益（FY2024–FY2026 為含 Mailchimp 口徑；FY2025／FY2026 不含 Mailchimp 取自 Fact Sheet：7,553／8,928）", [7173, 8476, 9887, 2105, 2353], basis="口徑不同請讀標籤；Q1 FY2026（重編）與 Q1 FY2027 為不含 Mailchimp", src=[K10 + " p.93", K10 + " p.93", K10 + " p.93", Q1F27 + " p.28", Q1F27 + " p.28"])
 q("seg_cons_oi", "Consumer 分部營業利益", [5012, 5760, 6308, 584, 628], src=[K10 + " p.93", K10 + " p.93", K10 + " p.93", Q1F27 + " p.28", Q1F27 + " p.28"])
 q("seg_mc_oi", "Mailchimp 分部營業利益", [NF, 548, 604, 139, 202], basis="分部費用只含直接銷售行銷、產品開發、客戶成功與直接成本（平台層成本在 unallocated corporate items）", src=[NF, FS, FS, Q1F27 + " p.28", Q1F27 + " p.28"], tags=[NF, IP, IP, V, V])
 

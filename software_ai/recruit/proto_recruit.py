@@ -11,7 +11,7 @@ PROTO = [
      "增量：AI 配對與排序提高每筆成交的價值，反映為 ARPJ 上升（lift，三情境 FY2032 為 15%／7%／0%）。證據邊界：公司只揭露 AI 推薦的應徵占比約 70%、Career Scout 使用者季增 65%、Talent Scout 使用企業季增 40%（皆 Interested-party，無絕對數、無營收歸因）；ARPJ 年增 H1 FY2026 +37% 的驅動公司歸於 Premium Sponsored Jobs 升級銷售與新客戶，不是 AI，因此 lift 為 Assumed。"),
     ("", "侵蝕：人力替代率＝企業因 AI 少招人（招聘量↓）、以 AI 代理直接篩選而繞過付費職缺曝光，以及求職者 AI 代理大量自動投遞使雇主改向 AI 篩選；在 HR Technology 表現為職缺數與付費曝光流失，在 Staffing 表現為派遣與安置時數被取代，在 MMT 表現為送客流量被 AI 代理分流（三情境 FY2032 HR Technology 4%／10%／22%、Staffing 2%／6%／15%、MMT 1%／4%／10%，皆 Assumed）。"
      "淨效果取決於「ARPJ 價格留存」與「招聘量流失」誰大：職缺數與 ARPJ 同時被觀察（美國：FY2025 職缺 −7%、ARPJ +17%；H1 FY2026 職缺 −3%、ARPJ +37%），表示過去兩年是價格增量大於量的流失，本模型把此關係外推為情境差異。"),
-    ("", "推論成本：求職者 AI 代理（Career Scout）與雇主 AI 代理（Talent Scout）的互動次數 × 每次 token 數 × Tokenomics 市場價（讀 Tokenomics v22.0 的 IF_PriceRef 名稱，不自行估價）；公司未揭露 token 量，使用者數與互動次數為 Assumed，成本占營收比極低（見 Sens）。"),
+    ("", "推論成本：求職者 AI 代理（Career Scout）與雇主 AI 代理（Talent Scout）的互動次數 × 每次 token 數 × Tokenomics 市場價（讀 Tokenomics v22.6 的 IF_PriceRef 名稱，不自行估價）；公司未揭露 token 量，使用者數與互動次數為 Assumed，成本占營收比極低（見 Sens）。"),
     ("3. 可證偽指標",
      "(1) 美國日均職缺數與 ARPJ 的年增符號：若職缺年增低於 −10% 且 ARPJ 年增同時掉到 +10% 以下，人力替代率高於情境 B；若職缺回升而 ARPJ 維持兩位數，替代率低於情境 A。"
      " (2) 求職者 AI 代理的絕對使用人數與每人投遞份數公布後，與 In 頁 js_u0 區間（0.5–15 百萬人）比對。"

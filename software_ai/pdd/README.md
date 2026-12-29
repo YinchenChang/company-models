@@ -67,7 +67,7 @@
 - Analogy：β、Tokenomics token 與單價級距。
 
 ## 未找到
-見 `data/research_pdd.md` 第 9 節：國內主站與 Temu 拆分、Temu GMV 與抽成率、季度折舊與資本支出、RSU 明細、財報後共識與 FY2027 共識、可用的自身 β、AI 代理下單占比與 AI 工具消耗、中國 10 年期官方收盤。
+見 `data/research_pdd.md` 第 9 節：國內主站與 Temu 拆分、Temu GMV 與抽成率、季度折舊與資本支出、2026 年 RSU 與選擇權變動、財報後共識與 FY2027 共識、可用的自身 β、AI 代理下單占比與 AI 工具消耗、中國 10 年期官方收盤。
 
 ## 決策紀錄
 - 2026-12-29（v0.3，Gemini 稽核第 31 批成立項目）：

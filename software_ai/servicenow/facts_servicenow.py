@@ -22,7 +22,7 @@ SRC = {
     "SAS": ("https://stockanalysis.com/stocks/now/statistics/", "StockAnalysis NOW statistics（檢查日 2026-11-28；β、賣方目標價）"),
     "RELJ": (HI.RELJ, "相對倍數歷史工具輸出（software_ai/data/tools/relmult_hist.py）"),
     "PSJ": (HI.PSJ, "同業 P/S 工具輸出（software_ai/data/tools/peer_ps_current.py）"),
-    "TKS": ("software_ai/servicenow/data/tokenomics_snapshot_v22.0.json", "Tokenomics v22.0 快照（AI供應鏈）"),
+    "TKS": ("software_ai/servicenow/data/tokenomics_snapshot_v22.6.json", "Tokenomics v22.6 快照（AI供應鏈）"),
 }
 V, I, A, AS, D = "Verified", "Interested-party", "Analogy", "Assumed", "Derived"
 INC_CO = "公司自訂指標／非 GAAP 口徑或管理層說法，傾向呈現成長與獲利改善；定義可變更"
@@ -90,7 +90,6 @@ f("相對倍數 geo_base／ps_only／psg_only", f"{HI.RM['geo_base']:.4f}／{HI.
 f("賣方平均目標價（對照）", 154.88, "US$", "2026-11-28 查閱", "49 位；只作對照", f"{SRC['SAS'][0]}｜analyst price targets", I, INC_SELL)
 
 NOT_FOUND = [
-    "10-Q 封面日期股數（以 2026-09-30 資產負債表股數 1,037.917 百萬代）",
     "績效型 PRSU（2.5 百萬）的達標機率與支付率（10-Q 只載 0–250% 範圍；基準不計入，Sens 高案以 100% 計入）",
     "RSU 預期沒收率（10-Q 未載；基準 0，高案 15%）",
     "席位（seats）數、每席位年費、淨營收留存率、客戶席位被 AI 取代的量化證據（公司只揭露續約率 98%）",

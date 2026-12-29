@@ -1,6 +1,6 @@
 #!/bin/bash
-# 美團個股模型 v0.2：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → 重算 → 具名範圍修正 → 核對 → HTML → 治理。
-#   bash software_ai/meituan/make_v01.sh                # 沿用 data/sens_v02_<VDATE>.json
+# 美團個股模型 v0.3：事實總帳 → Tokenomics --check → （敏感度與反解）→ 建置 → 重算 → 具名範圍修正 → 核對 → HTML → 治理。
+#   bash software_ai/meituan/make_v01.sh                # 沿用 data/sens_v03_<VDATE>.json
 #   SENS=1 JOBS=1 bash software_ai/meituan/make_v01.sh   # 重跑敏感度與反解（JOBS＝並行數，預設 1）
 # 市場輸入（現價、匯率、rf、同業 P/S、相對倍數）建置時讀 software_ai/data 下的檔案，不寫死（G14）。
 # 重算：tools/textdb/bin 放在 PATH 最前面，soffice 由 tools/textdb/recalc.py 代替（規則第 28 條「計算由程式執行」）；要改回 LibreOffice，設 USE_LO=1。
@@ -11,16 +11,16 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 T=software_ai/meituan
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD" $T/dist
 LO="${LO_PROFILE:-$WD/lo}"
-VDATE="${VDATE:-20261224}"; VER="${VER:-0.2}"; export VDATE
+VDATE="${VDATE:-20261229}"; VER="${VER:-0.3}"; export VDATE
 OUT="${VDATE}_美團個股模型_v${VER}.xlsx"
 SJ="$T/data/sens_v${VER//./}_${VDATE}.json"
 python3 $T/facts_meituan.py
 # Tokenomics 重現檢查：clone 在才跑 --check；clone 不在時明確警告並略過這一步（其餘步驟照跑），README「建置」一節有說明。
 TKD="${TOKENOMICS_DIR:-${TOKENOMICS:-}}"
 if [ -n "$TKD" ] && [ -d "$TKD" ]; then
-  python3 tools/tokenomics/import_tokenomics.py --check $T/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKD"
+  python3 tools/tokenomics/import_tokenomics.py --check $T/data/tokenomics_snapshot_v22.6.json --tokenomics "$TKD"
 else
-  echo "警告：找不到 Tokenomics clone（未設 TOKENOMICS_DIR／TOKENOMICS，或路徑不存在：${TKD:-未設}）——略過 import_tokenomics.py --check。快照 $T/data/tokenomics_snapshot_v22.0.json 未在本次建置重現核對。" >&2
+  echo "警告：找不到 Tokenomics clone（未設 TOKENOMICS_DIR／TOKENOMICS，或路徑不存在：${TKD:-未設}）——略過 import_tokenomics.py --check。快照 $T/data/tokenomics_snapshot_v22.6.json 未在本次建置重現核對。" >&2
 fi
 python3 $T/build_meituan.py "$WD/probe.xlsx" >/dev/null
 if [ "${SENS:-0}" = "1" ]; then python3 $T/sens_meituan.py "$WD/sens" "$SJ" "${JOBS:-1}"; fi

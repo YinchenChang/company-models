@@ -15,12 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_naver as FN  # noqa: E402
 
-VER = "0.5"
+VER = "0.6"
 PXDATE = FN.PXDATE            # 現價日＝data/px/closes_<日期>.csv 的價格日（G14：不寫死）
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
 DATADATE = datetime.date(2026, 12, 2)   # 財報實績資料截止：截至 2026-12-02 無 3Q26 之後的新季度實績
-BUILDDATE = datetime.date(2026, 12, 24)
+BUILDDATE = datetime.date(2026, 12, 29)
 FSA = "Naver FY2025 合併財務諸表（監查報告，2025-12-31；Drive 04-Gemini 第 22 批原文留存 NAVER_FY2025_Audited_Consolidated_FS）"
 FYE26 = datetime.date(2026, 12, 31)
 
@@ -40,7 +40,7 @@ BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
 YEL = PatternFill("solid", fgColor="FFF2CC")
 HDR = PatternFill("solid", fgColor="D9EAD3")
-SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKV = SNAP["source"]["version"]
 TKI = SNAP["items"]
 RMG = FN.RMG     # software_ai/data/relmult_hist/out/naver.json（方法 v2）groups.all，建置時直接讀
@@ -97,7 +97,7 @@ def sg(key):  # 單點事實（facts_naver.SINGLE）
     return FN.SINGLE[key]
 
 
-SNAPSRC = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0，import_tokenomics.py --check 通過）"
+SNAPSRC = "data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6，import_tokenomics.py --check 通過）"
 D3 = FN.DECK["3Q26"]
 sec("A. 日期、現價、股數與資產負債")
 inp("data_date", "資料截止日（最新財報＝3Q26，2026-11-12 發布；截至 2026-12-02 無新季度實績）", "日期", None, DATADATE, None, "Derived", "最新季度實績 3Q26 擷取日 2026-11-16；12-02 前查無新季度實績（G14 第 5 點）")
@@ -106,24 +106,24 @@ inp("val_date", "評價日（資產負債表日；DCF 價值日）", "日期", N
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(E5,12)", None, "Derived", "原則第 10 節第 26 條")
 inp("fye26", "FY2026 會計年度結束日", "日期", None, FYE26, None, "Verified", "曆年制")
 inp("px", f"現價（{PXD} 收盤）", "韓元", None, sg("px")[1], None, "Verified", sg("px")[5], "Yahoo Finance 日線收盤（未還原股利）；單一來源，建置時讀資料檔、不寫死", "#,##0")
-inp("sh_out", "流通股數（扣庫藏，不含 NVIDIA 新股）", "百萬股", None, sg("sh")[1], None, "Derived", sg("sh")[5], "G2 第 4 條：法定申報封面股數未取得（未找到），暫用第二來源；2026-08-03 已註銷 4.9 百萬股（已反映於此數需另核）", "0.000")
+inp("sh_out", "流通股數（扣庫藏，不含 NVIDIA 新股）", "百萬股", None, sg("sh")[1], None, "Derived", sg("sh")[5], "附註 14：2026-09-30 扣庫藏後 149,870,077 股", "0.000")
 inp("nv_sh", "NVIDIA 新發行股數（定案）", "百萬股", None, sg("nv_sh")[1], None, "Verified", sg("nv_sh")[5], "2026-11-06 全額繳款、11-27 上市；2026-12-24 由原公告 7,241,564 股改為定案股數", "0.000000")
 inp("nv_px", "NVIDIA 認購價（事件價）", "韓元", None, sg("nv_px")[1], None, "Verified", sg("nv_px")[5], "原則第 21 條：事件價不隨現價變動", "#,##0")
-inp("dil", "稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）", "%", 0.0, 0.005, 0.02, "Assumed", "FY2025 合併財務諸表：現行 RSU 三次授予合計 0.796 百萬股（占約 0.5%）；選擇權 2.886 百萬股、加權履約價 276,797 韓元，高於現價，庫藏股法稀釋為 0", "RSU 未逐批扣預期沒收，以比例近似", "0.0%")
+inp("dil", "稀釋係數（公司合併財報每股盈餘的稀釋率）", "%", 0.005, 0.00951, 0.02, "Derived", "Naver 3Q26 合併檢討報告書（DART 2026-11-13，rcpNo 20261113001140）損益表：前三季基本每股盈餘 9,238、稀釋 9,151 韓元，稀釋率 0.951%（3Q26 單季 0.985%）；選擇權加權履約價 276,797 韓元，高於現價", "低＝只計現行 RSU 0.796 百萬股（v0.5 舊值）；高＝Assumed", "0.00%")
 inp("sh_val", "評價日完全稀釋股數", "百萬股", None, "=(E7+E8)*(1+E10)", None, "Derived", "（流通股＋NVIDIA 新股）×（1＋稀釋係數）", "", "0.000")
 inp("netcash0", "淨現金（公司定義，不含 NAVER Financial；2026-09-30）", "十億韓元", None, sg("netcash")[1], None, "Verified", D3, "G2 第 5 條：只計債務本金；租賃負債另列 lease_v", "#,##0.0")
 inp("debt0", "借款（有息負債，2026-09-30）", "十億韓元", None, sg("debt")[1], None, "Verified", D3, "只用於資本結構權重與利息；淨現金已含其扣減", "#,##0.0")
-inp("nci_v", "非控制權益（帳面值，2026-06-30）", "十億韓元", 1371.056, sg("nci")[1], 1566.831, "Verified", sg("nci")[5], "最近可得季末 2Q26（3Q26 合併財務狀況表未取得）；只在 DCF 股權橋扣一次；P/S 主腿不扣（市值型倍數，v0.5）；Sens 區間＝近六季（1Q25–2Q26）最低 1,371.1（4Q25）與最高 1,566.8（1Q25）", "#,##0.0")
+inp("nci_v", "非控制權益（帳面值，2026-09-30）", "十億韓元", 1371.056, sg("nci")[1], 1566.831, "Verified", sg("nci")[5], "只在 DCF 股權橋扣一次；P/S 主腿不扣（市值型倍數，v0.5）；Sens 區間＝近六季（1Q25–2Q26）最低 1,371.1（4Q25）與最高 1,566.8（1Q25）", "#,##0.0")
 inp("ps_nci_on", "同業 P/S 法是否仍扣非控制權益（0＝不扣；1＝前版扣法，只作對照）", "旗標", None, 0, 1, "Derived", "software_ai/docs/plan/歷史相對倍數_PS與PSG.md 第 5 節第 2 條：市值型 P/S 乘合併營收得到的已是母公司股東的市值", "兩種扣法的目標價與評等並列於 Val 頁末", "0")
 inp("eqm_inc", "權益法投資年化收益（採計 NAVER 以外的投資組合）", "十億韓元", 50, 150, 300, "Assumed", "權益法損益 1Q25–3Q26 各季 −131.5 至 +276.2，無穩定基準（facts_naver.csv）", "只作為預測期營業外收益（不入 EBIT）；v0.4 起非營運資產改用帳面值，不再以此收益乘本益比", "#,##0")
 inp("ah_sh", "A Holdings 持有的 LY Corporation 股數中屬於 Naver 的一半（2026-03-31）", "百萬股", None, 2145.8, None, "Verified", "LY Corporation 東證公司治理報告（2026-05-31）https://www2.jpx.co.jp/disc/46890/100920260531556304.html ：A Holdings 持有 4,291.6 百萬股（62.39%），Naver 與 SoftBank 各持 A Holdings 50%", "與 software_ai/lycorp 模型採同一股數；間接持股約 31.2%", "#,##0.0")
 inp("ly_px", f"LY Corporation 收盤價（{LYP['date']}）", "日圓", None, LYP["close"], None, "Verified", f"software_ai/data/px/closes_{FN.PX.DATE}.csv 代號 LYCORP（建置時讀，隨每週換價更新）", "只讀市價，不讀 LY 模型的目標價，避免重複計入漲幅", "#,##0.0")
 inp("krwjpy", "韓元兌日圓（每 1 日圓的韓元）", "韓元/日圓", None, FXQ["rate"] / FXJ["rate"], None, "Derived", f"software_ai/data/px/closes_{FN.PX.DATE}.csv：FX_USDKRW ÷ FX_USDJPY", "", "0.000")
 inp("ly_disc", "LY 持股相對市價的折價（控股公司折價、出售稅負）", "%", None, 0.0, 0.3, "Assumed", "未找到折價率與 A Holdings 稅負、負債的揭露；基準不打折，高案打 7 折", "A Holdings 自身負債與出售稅負未查，基準可能偏高", "0%")
-inp("eqm_oth", "LY 以外的權益法投資帳面值（2025-12-31）", "十億韓元", None, 2326.59, None, "Verified", "Naver FY2025 合併財務諸表附註 15：合計 16,648.89 減 A Holdings 14,322.3", "無市價，沿用帳面", "#,##0.0")
-inp("eqm_bv", "權益法投資價值（LY 持股按市價，其餘按帳面）", "十億韓元", None, "=@ah_sh@*@ly_px@*@krwjpy@/1000*(1-@ly_disc@)+@eqm_oth@", 16648.89, "Derived", "上列各項相乘相加；高案＝全部按 2025-12-31 帳面值 16,648.89（其中 A Holdings 14,322.3）", "v0.5：有市價的持股改用市價。v0.4 用帳面值，比市價高約五成", "#,##0.0")
-inp("fvoci_v", "透過其他綜合損益按公允價值衡量之權益工具（2025-12-31）", "十億韓元", 0, 2242.764, None, "Verified", FSA + "；附註 7：上市 1,934.734＋非上市 308.030", "全部為股票，標準規格 3a 計入；低案 0＝不計。另有非流動 FVTPL 2,273.2（可轉換工具與基金混合），組成不全為權益，不計入", "#,##0.0")
-inp("lease_v", "租賃負債（流動 233.036＋非流動 954.765；2025-12-31）", "十億韓元", None, 1187.801, None, "Verified", FSA + "；財務狀況表與租賃附註", "標準規格 3a：IFRS 16 租賃負債全額列為類債務，自股權橋扣除並進 WACC 負債權重；3Q26 期末值未揭露", "#,##0.0")
+inp("eqm_oth", "LY 以外的權益法投資帳面值（2026-09-30）", "十億韓元", None, 2255.574, None, "Verified", "Naver 3Q26 合併檢討報告書（DART 2026-11-13，rcpNo 20261113001140）附註 10：合計 15,881.717 減 A Holdings 13,626.144", "無市價，沿用帳面", "#,##0.0")
+inp("eqm_bv", "權益法投資價值（LY 持股按市價，其餘按帳面）", "十億韓元", None, "=@ah_sh@*@ly_px@*@krwjpy@/1000*(1-@ly_disc@)+@eqm_oth@", 15881.717, "Derived", "上列各項相乘相加；高案＝全部按 2026-09-30 帳面值 15,881.717（其中 A Holdings 13,626.144）", "v0.5：有市價的持股改用市價。v0.4 用帳面值，比市價高約五成", "#,##0.0")
+inp("fvoci_v", "透過其他綜合損益按公允價值衡量之權益工具（2026-09-30）", "十億韓元", 0, 2383.561, None, "Verified", "Naver 3Q26 合併檢討報告書（DART 2026-11-13，rcpNo 20261113001140）附註 7", "全部為股票，標準規格 3a 計入；低案 0＝不計。另有非流動損益按公允價值資產 2,164.1（可轉換工具與集合投資工具混合）與子公司可轉換特別股等金融負債 435.4，組成不全為權益，兩者都不計入", "#,##0.0")
+inp("lease_v", "租賃負債（流動 298.782＋非流動 1,284.939；2026-09-30）", "十億韓元", None, 1583.721, None, "Verified", "Naver 3Q26 合併檢討報告書（DART 2026-11-13，rcpNo 20261113001140）財務狀況表", "標準規格 3a：IFRS 16 租賃負債全額列為類債務，自股權橋扣除並進 WACC 負債權重", "#,##0.0")
 
 sec("B. 營收：Naver Platform 廣告（命題模組：查詢 x 廣告負載 x CTR x CPC）")
 inp("q0", "搜尋查詢量 FY2026（十億次／年）", "十億次", 50, 120, 300, "Assumed", "公司未揭露查詢量（未找到）；只影響每查詢營收與推論成本的拆分，不影響校準年營收；推論成本與 q0 成正比", "", "0")
@@ -230,7 +230,7 @@ SENS_SKIP = {"r_link", "route_pen"}
 SENS_NOMODEL = {"sbc_pct"}   # 只在組合案中有效果，由組合案列涵蓋
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未預設投資觀點。", BOLD)
-put(IN, "A2", "事實來源：facts_naver.py（寫出 data/facts_naver.csv）、data/research_naver.md；推論成本只讀 data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0）。金額十億韓元，EPS 與股價韓元。曆年制，FY2026＝2026-01～2026-12。", None)
+put(IN, "A2", "事實來源：facts_naver.py（寫出 data/facts_naver.csv）、data/research_naver.md；推論成本只讀 data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6）。金額十億韓元，EPS 與股價韓元。曆年制，FY2026＝2026-01～2026-12。", None)
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因／說明"]):
     put(IN, f"{L(j+1)}3", h, BOLD, HDR)
 # 先定列號，再寫入（公式內有 Q 頁列號與 In 列號佔位）
@@ -754,7 +754,7 @@ for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
     put(V, f"{L(j+1)}{r}", h, BOLD, HDR)
 r += 1
 for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝FY2032 NOPAT x (1 + g)"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
-               ("tvsh", "永續價值占 EV"), ("ncash", "＋淨現金（公司定義，不含 NAVER Financial；2026-09-30）"), ("nvp", "＋NVIDIA 增資款（事件價 x 新股數）"), ("eqm", "＋權益法投資（LY 按市價）與 FVOCI 權益工具（2025-12-31）"), ("lease", "− 租賃負債（2025-12-31）"),
+               ("tvsh", "永續價值占 EV"), ("ncash", "＋淨現金（公司定義，不含 NAVER Financial；2026-09-30）"), ("nvp", "＋NVIDIA 增資款（事件價 x 新股數）"), ("eqm", "＋權益法投資（LY 按市價）與 FVOCI 權益工具（2026-09-30）"), ("lease", "− 租賃負債（2026-09-30）"),
                ("nci", "− 非控制權益"), ("eqv", "股權價值"), ("shv", "每股價值（韓元，評價日）"), ("nonop_ps", "其中非營運資產每股（淨現金、增資款、權益法投資 − 非控制權益）"), ("dcf12", "DCF 情境價值推到 12 個月後（x (1+ke) − 股利）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
@@ -1047,7 +1047,7 @@ RCR["sbc_tp"] = r
 put(RC, f"A{r}", "DCF 目標價（股票薪酬加回，情境加權）"); put(RC, f"B{r}", f"={I('tpw_A')}*B{SB['d12']}+{I('tpw_B')}*C{SB['d12']}+{I('tpw_C')}*D{SB['d12']}", None, None, "#,##0"); put(RC, f"E{r}", "對照：標準 DCF 目標價見 Val 頁；不進加權目標價"); r += 1
 RCR["sbc_tp2"] = r
 put(RC, f"A{r}", "加權目標價（以加回後 DCF 代入，診斷對照）"); put(RC, f"B{r}", f"={I('w_dcf')}*B{RCR['sbc_tp']}+(1-{I('w_dcf')})*Val!B{VR['tpcomp']}", None, None, "#,##0"); put(RC, f"E{r}", "只作對照"); r += 2
-put(RC, f"A{r}", "未找到：公司年度指引、第二個共識來源、3Q26 法定申報封面股數、3Q26 季末非控制權益與租賃負債、查詢量與 AI token 量（見研究包第 9 節）。")
+put(RC, f"A{r}", "未找到：公司年度指引、第二個共識來源、查詢量與 AI token 量（見研究包第 9 節）。")
 RC.column_dimensions["A"].width = 70; RC.column_dimensions["F"].width = 70
 
 # =====================================================================================
@@ -1135,7 +1135,7 @@ SE.column_dimensions["A"].width = 70
 RD = S["README"]
 Vv = lambda k, col="B": f"Val!{col}{VR[k]}"
 put(RD, "A1", f'="Naver（035420）個股模型 v{VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 "&TEXT({I("data_date")},"yyyy-mm-dd")&"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&"｜評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&"｜目標時點 "&TEXT({I("tp_date")},"yyyy-mm-dd")&"（本版未預設投資觀點；Tokenomics 快照 {TKV}）"')
-put(RD, "A2", f"v0.5 要點（{BUILDDATE.isoformat()}）：(1) LY 持股由帳面改按市價計（A Holdings 持有 4,291.6 百萬股，Naver 半數），權益法投資由 16,649 降為約 11,700 十億韓元；(2) Naver Platform 利益率由近四季 28.6% 改採財務長 2026-11-12 說的約 25%；(3) 折舊加回剔除使用權資產折舊 189.6，避免預測期漏扣租賃支出；(4) 同業 P/S 法不再扣非控制權益，每股改除基本股數，兩種扣法的評等並列於 Val 頁末；(5) C2C 併入對象更正為 Wallapop。前版 v0.4：權益投資由收益 × 本益比改為帳面值並計入租賃負債。市場輸入：現價與匯率 {PXD} 收盤、韓國 10 年期國債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業 P/S 同日現價口徑、歷史相對倍數方法 v2。各版沿革見資料夾 README。")
+put(RD, "A2", f"v0.6 要點（{BUILDDATE.isoformat()}）：依 DART 3Q26 合併檢討報告書更新股權價值的四個科目（租賃負債 1,583.7、公允價值權益工具 2,383.6、LY 以外權益法投資 2,255.6、非控制權益 1,460.9 十億韓元）、股數 149.870 百萬股與稀釋率 0.951%；預測輸入不改。前版 v0.5：(1) LY 持股由帳面改按市價計（A Holdings 持有 4,291.6 百萬股，Naver 半數），權益法投資由 16,649 降為約 11,700 十億韓元；(2) Naver Platform 利益率由近四季 28.6% 改採財務長 2026-11-12 說的約 25%；(3) 折舊加回剔除使用權資產折舊 189.6，避免預測期漏扣租賃支出；(4) 同業 P/S 法不再扣非控制權益，每股改除基本股數，兩種扣法的評等並列於 Val 頁末；(5) C2C 併入對象更正為 Wallapop。前版 v0.4：權益投資由收益 × 本益比改為帳面值並計入租賃負債。市場輸入：現價與匯率 {PXD} 收盤、韓國 10 年期國債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業 P/S 同日現價口徑、歷史相對倍數方法 v2。各版沿革見資料夾 README。")
 put(RD, "A3", "命題：AI 進入 Naver 搜尋後，每單位廣告營收的變化＝AI 簡報帶來的營收增量（AI 回答查詢的廣告負載、點擊率與價格相對值，扣除版面擠壓）減去外部 AI 分流造成的侵蝕，再減去自建 HyperCLOVA X 的推論成本；三情境檢驗淨效果的正負與大小。")
 put(RD, "A4", f'="核心問題：FY2032E 的 AI 淨效果（營收層）三情境為 "&TEXT({Vv("ai_net")},"#,##0")&"／"&TEXT({Vv("ai_net","C")},"#,##0")&"／"&TEXT({Vv("ai_net","D")},"#,##0")&" 十億韓元（A／B／C），損益平衡 R* 在基準為 "&TEXT(PL!{CL[9]}{PR["B"]["rstar"]},"0.00")&"。"')
 put(RD, "A5", f'="投資建議："&{Vv("rec")}&"（估值評等 "&{Vv("val_rating")}&"）；加權目標價 "&TEXT({Vv("tp")},"#,##0")&" 韓元，上檔空間 "&TEXT({Vv("up")},"+0.0%;-0.0%")&"，現價 "&TEXT({I("px")},"#,##0")&"（"&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤）；收支合計 "&TEXT({Vv("gate_B")},"#,##0")&" 十億韓元。"')
@@ -1147,9 +1147,9 @@ put(RD, "A10", f'="觀察五：FY2026E 營收 "&TEXT(Recon!C{RCR["rev26"]},"#,##
 put(RD, "A11", f'="橫幅："&{Vv("rec")}&"；加權目標價 "&TEXT({Vv("tp")},"#,##0")&" 韓元（上檔空間 "&TEXT({Vv("up")},"+0.0%;-0.0%")&"，現價 "&TEXT({I("px")},"#,##0")&"）。AI 淨效果三情境分化；查詢量與利益率路徑為 Assumed。"')
 put(RD, "A12", f'="落差歸因（情境 B，每股）：Comparable 比 DCF 高 "&TEXT({Vv("gp_gap")},"#,##0")&" 韓元＝倍數與口徑 "&TEXT({Vv("gp_mult")},"#,##0")&"＋時點 "&TEXT({Vv("gp_time")},"#,##0")&"＋股票薪酬 "&TEXT({Vv("gp_sbc")},"0")&"＋槓桿 "&TEXT({Vv("gp_lev")},"0")&"；DCF 隱含 P/S "&TEXT({Vv("gp_dcfmult")},"0.00")&" 倍，Comparable 主腿 P/S "&TEXT({Vv("ps_x")},"0.00")&" 倍（同業中位 "&TEXT({Vv("ps_med")},"0.00")&" x 相對倍數 "&TEXT({Vv("rel")},"0.00")&"）；對照列現行本益比 "&TEXT({Vv("own_pe")},"0.0")&" 倍，為同業中位數的 "&TEXT({Vv("own_ratio")},"0.00")&" 倍。"')
 put(RD, "A13", "情境分化依據：A／B／C 只在三個 AI 驅動分化——FY2032 AI 回答占查詢比例（A 60%／B 50%／C 50%）、AI 回答查詢的每查詢營收相對值 R（1.15／1.04／0.85）、外部 AI 分流占比（0%／3%／8%）。依據：公司只揭露 AI 貢獻 1Q26 廣告成長逾 50%、2Q26 逾 60%，與 AI 簡報廣告點擊率 +30%（均為 Interested-party，非隨機對照），無查詢量與營收拆分；分化幅度為判斷，不是觀測值。其他分部成長三情境相同。權重 25／50／25（Assumed）。")
-put(RD, "A14", "與標準規格的偏離：(1) 股數取第二來源，未取法定申報封面；RSU 以占比 0.5% 近似、選擇權價外不稀釋；(2) 非控制權益取 2026-06-30 帳面值 1,490.2 十億韓元（3Q26 合併財務狀況表未取得，Verified 但日期落後一季；v0.3 再查：Naver IR 財務報表頁最新為 3Q25、決算資料頁 2026 無貼文、揭露頁前十筆無 3Q26 分기보고서，缺該份文件故不改），只在 DCF 股權橋扣一次，P/S 主腿不扣；EPS 以合計淨利計（FY2025 歸屬母公司淨利 1,953.2，高於合計 1,818.7）；(3) Naver Platform 利益率取財務長說的約 25%，其餘比率（Financial Platform、Global 利益率、營業成本率）基準持平於近四季，收斂與回升只放敏感度（G2 第 3 條；G3 第 1 條：FY2021–FY2025 營業利益率 19.4%、15.9%、15.4%、18.4%、18.3%，無規模經濟趨勢可延伸，故不加改善路徑，Sens 低案為單季 24.0%）；營運資金歷史比率未找到，非訂閱制，取 Assumed 3%（G3 第 2 條）；(4) 折舊攤銷、資本支出、租賃負債與權益投資取 FY2025 合併財務諸表（2025-12-31），早於評價日三季；LY 持股按市價，其餘權益法投資按帳面值；(5) 評價日取資產負債表日 2026-09-30，NVIDIA 增資款依事件價另加；(6) Comparable 的同業只有 5 家，不足 8 家不做迴歸，Global Opportunities 若為負盈餘不計價；相對倍數用 PS／PSG 歷史相對值近似套用於前瞻本益比（A41）；(7) AI Factory 資產由 Asset Co 持有，其資本支出與負債未入模型。")
+put(RD, "A14", "與標準規格的偏離：(1) 稀釋以公司合併財報的稀釋每股盈餘反推（0.951%），未逐批計算；(2) 非控制權益取 2026-09-30 帳面值 1,460.9 十億韓元（3Q26 合併檢討報告書），只在 DCF 股權橋扣一次，P/S 主腿不扣；EPS 以合計淨利計（FY2025 歸屬母公司淨利 1,953.2，高於合計 1,818.7）；(3) Naver Platform 利益率取財務長說的約 25%，其餘比率（Financial Platform、Global 利益率、營業成本率）基準持平於近四季，收斂與回升只放敏感度（G2 第 3 條；G3 第 1 條：FY2021–FY2025 營業利益率 19.4%、15.9%、15.4%、18.4%、18.3%，無規模經濟趨勢可延伸，故不加改善路徑，Sens 低案為單季 24.0%）；營運資金歷史比率未找到，非訂閱制，取 Assumed 3%（G3 第 2 條）；(4) 折舊攤銷與資本支出取 FY2025 合併財務諸表；租賃負債與權益投資取 2026-09-30；LY 持股按市價，其餘權益法投資按帳面值；(5) 評價日取資產負債表日 2026-09-30，NVIDIA 增資款依事件價另加；(6) Comparable 的同業只有 5 家，不足 8 家不做迴歸，Global Opportunities 若為負盈餘不計價；相對倍數用 PS／PSG 歷史相對值近似套用於前瞻本益比（A41）；(7) AI Factory 資產由 Asset Co 持有，其資本支出與負債未入模型。")
 put(RD, "A15", "不適用：算力與 Wattonomics、Tokenomics 自用 AI 讀法 2（Naver 自建 HyperCLOVA X，其自用推論成本在命題模組，只讀 Tokenomics 全成本，標類比）；三層協調（Coord 頁、C0、兩個讀數）：非 Siliconomics 覆蓋；對帳中兩讀數目標價不適用。")
-put(RD, "A16", "已知限制：搜尋查詢量、AI 簡報 token 量、HyperCLOVA X 自用成本、3Q26 季末非控制權益與租賃負債、公司年度指引均未找到（見 data/research_naver.md 第 9 節）；2026 年起分部與費用分類重編，FY2023A–FY2024A 無新口徑分部，歷史為舊口徑（Hist 頁）。NAVER Financial 與 Dunamu 合併未入模型。")
+put(RD, "A16", "已知限制：搜尋查詢量、AI 簡報 token 量、HyperCLOVA X 自用成本、公司年度指引均未找到（見 data/research_naver.md 第 9 節）；2026 年起分部與費用分類重編，FY2023A–FY2024A 無新口徑分部，歷史為舊口徑（Hist 頁）。NAVER Financial 與 Dunamu 合併未入模型。")
 put(RD, "A17", f'="逾期標示（G2 第 10 條，與現價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 相差超過 2 個交易日者）：無風險利率 "&{Vv("rf_flag")}&"；同業前瞻本益比（對照列，不進目標價；P/S 主腿 0 家逾期）PINS "&IF({Vv("pe_pins","E").replace("B","E",1) if False else "Val!E"+str(VR["peers"]["pe_pins"])}="","未逾期","逾期")&"、Kakao "&IF(Val!E{VR["peers"]["pe_kakao"]}="","未逾期","逾期")&"、LY "&IF(Val!E{VR["peers"]["pe_ly"]}="","未逾期","逾期")&"、GOOGL "&IF(Val!E{VR["peers"]["pe_goog"]}="","未逾期","逾期")&"、META "&IF(Val!E{VR["peers"]["pe_meta"]}="","未逾期","逾期")&"。逾期的前瞻本益比仍列入對照列的群組中位數，下次改版更新。"')
 put(RD, "A18", "驅動 → 推導對照表（每頁輸入、推導量、因果方向）", BOLD)
 for j, h in enumerate(["頁", "輸入", "推導量", "因果方向"]):
@@ -1193,7 +1193,7 @@ RD.column_dimensions["B"].width = 36; RD.column_dimensions["C"].width = 36; RD.c
 
 SO = S["Sources"]
 put(SO, "A1", "Sources — 來源與版本", BOLD)
-for i_, (a, b_) in enumerate([("事實總帳", "facts_naver.py → data/facts_naver.csv、data/research_naver.md"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.0.json（{TKV}；import_tokenomics.py --check 通過）"),
+for i_, (a, b_) in enumerate([("事實總帳", "facts_naver.py → data/facts_naver.csv、data/research_naver.md"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.6.json（{TKV}；import_tokenomics.py --check 通過）"),
                               ("官方資料", "Naver 財報簡報（4Q22–3Q26）、新聞稿、整合報告 2025；URL 見 facts_naver.csv 出處欄"), ("現價與利率", f"software_ai/data/px/closes_{FN.PX.DATE}.csv（Yahoo Finance 日線）、software_ai/data/market_params_{FN.PX.DATE}.json（韓國 10 年期國債：Trading Economics）"),
                               ("共識與同業", "MarketScreener（2026-11-11）、StockAnalysis（同業前瞻本益比，日期逐家）；同業 P/S：software_ai/data/relmult_hist/out/peer_ps_" + FN.PX.DATE + "_naver.json；相對倍數：out/naver.json（方法 v2）")]):
     put(SO, f"A{3+i_}", a); put(SO, f"B{3+i_}", b_)

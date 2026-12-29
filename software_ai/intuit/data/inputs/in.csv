@@ -3,7 +3,7 @@ sh_out,264.015,M股,Verified,,,"Form 10-Q Q1 FY2027（SEC 0000896878-26-000045�
 rsu_vest,12.136,M股,Verified,11.0,12.136,"Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19） p.25 附註 10：12,136 千單位，為 RSU 與限制性股票未分列的總數；Form 10-K FY2026（SEC 0000896878-26-000037，2026-09-09） 只說高階主管有市場條件 RSU、未分列股數。公司未分列，基準全計（可能含市場條件 RSU，G12 第 1 條無法完全落實）；Sens 低端 11.0 為假設約 1.1M 屬市場條件而不計（Assumed）",,未歸屬 RSU 與限制性股票（2026-10-31）,,tag;source
 opt_n,1.134,M股,Verified,,,"Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19） p.25 附註 10：1,134 千股",,選擇權流通股數（2026-10-31）,,tag;source
 opt_k,558.75,US$/股,Verified,,,Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19） p.25 附註 10：558.75 美元；現價下為價外，庫藏股法無稀釋,,選擇權加權平均履約價,,tag;source
-cash,4042,US$ M,Verified,,,Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19） p.5 資產負債表；不含 Funds receivable and amounts held for customers（客戶資金，DCF 規格第 3a 節不計）,,現金及約當現金（2026-10-31）,,tag;source
+cash,3692,US$ M,Verified,,,Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19） p.5 資產負債表；不含 Funds receivable and amounts held for customers（客戶資金，DCF 規格第 3a 節不計）；已扣除特殊目的公司質押現金 350（附註 6：只能用來清償這些公司的債務；對應的 970 擔保循環信貸也不列債務）,,"現金及約當現金（2026-10-31；4,042 扣除質押 350）",,tag;source
 inv_st,1279,US$ M,Verified,,,Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19） p.5 資產負債表（Investments）,,短期投資（公司自有；2026-10-31）,,tag;source
 inv_lt,371,US$ M,Verified,,,Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19） p.5 資產負債表（Long-term investments；含非營業權益與債權投資）,,長期投資（2026-10-31）,,tag;source
 inv_lt_hc,1.0,比例,Assumed,0.0,1.0,DCF 規格第 3a 節：非營業權益投資計入；Intuit 未分列長期投資的構成（權益 vs 債權，未找到），基準全計，低端不計,,長期投資計入淨現金的比例,,tag

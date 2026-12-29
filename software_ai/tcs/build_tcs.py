@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tata Consultancy Services（TCS）個股模型 v0.2（原型 L：按人力計價；命題＋官方分部營收 → 損益表 → FCFF DCF＋P/S Comparable）。
+"""Tata Consultancy Services（TCS）個股模型 v0.3（原型 L：按人力計價；命題＋官方分部營收 → 損益表 → FCFF DCF＋P/S Comparable）。
 樣板：software_ai/accenture/（v0.4），Val 與 RevDCF 的 P/S 口徑參照 software_ai/cognizant/（v0.2）。
 用法：python3 build_tcs.py <raw.xlsx> [--sens data/sens_v01_20261219.json] [--rowmap rowmap.json] [--rev data/rev_solve_v01.json] [--set key=value ...]
 所有計算為活公式；輸入在 In 頁（藍字；寫死的輸入由 data/inputs/in.csv 擁有）。LibreOffice 重算後才有快取值。本版未做事前驗證。
@@ -18,7 +18,7 @@ SETS = {}
 for i, a in enumerate(sys.argv):
     if a == "--set":
         k, v = sys.argv[i + 1].split("=", 1); SETS[k] = float(v)
-VER, VDATE = "0.2", os.environ.get("VDATE", "20261224")
+VER, VDATE = "0.3", os.environ.get("VDATE", "20261229")
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價與匯率、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）
 DATA = os.path.join(HERE, "..", "data")
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
@@ -31,7 +31,7 @@ RM = json.load(open(os.path.join(DATA, "relmult_hist", "out", "tcs.json"), encod
 RM_METHOD = RM["method_version"].split("（")[0]
 PXS = PXD.isoformat()
 FXG = (1 + RFC["value"]) / (1 + RFU["value"]) - 1     # 利率平價：盧比對美元的年貶值率（Derived；建置時由兩地 rf 算出）
-TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
 
 
@@ -118,9 +118,9 @@ add("fx_h1", "FY2027 H1 平均匯率（盧比營收 ÷ 美元營收）", "INR/US
 add("fx_g", "盧比對美元年貶值率（FY2028 起；利率平價）", "比例/年", 0.0, FXG, 0.04, DE, "(1＋印度 10 年期 %.2f%%，%s)÷(1＋美國 10 年期 %.2f%%，%s)−1＝%.2f%%（software_ai/data/market_params_%s.json；Derived；美國 rf 資料日早於現價日者照共用檔原值）；FY2016–FY2026 平均匯率年貶約 3%%（FY2016 約 65.5、FY2026 88.96，未逐年核對，只作參照）" % (RFC["value"] * 100, RFC["date"], RFU["value"] * 100, RFU["date"], FXG * 100, PX.DATE))
 add("a27", "AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）", "比例", 0.0, 0.02, 0.05, AS, "基期營收已含 FY2026 以前的 AI 影響；FY2026 員工 −3.9%、美元營收 −0.5%（固定匯率 −2.4%），人力減少與營收持平並存（Derived），但重組與需求疲弱分不開；起點取 unit_economics L_a26 區間下緣的一部分")
 add("n27", "AI 新專案營收占 AI 前營收 FY2027（情境共同）", "比例", 0.0, 0.015, 0.04, AS, "公司揭露年化 AI 營收：Q4 FY26 逾 23 億、Q1 FY27 26 億、Q2 FY27 31 億美元（逾營收 10%；Interested-party）；但 AI 營收含舊工作轉型，不得直接當增量；起點為假設")
-add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, None, D0, "Tokenomics v22.0 IF_TaskLen 第 5 項（8 小時；長程 Coding agent）；快照 data/tokenomics_snapshot_v22.0.json")
+add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, None, D0, "Tokenomics v22.6 IF_TaskLen 第 5 項（8 小時；長程 Coding agent）；快照 data/tokenomics_snapshot_v22.6.json")
 add("cps", "每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高）", "US$/件", CPS["Terra"], CPS["Sol"], CPS["Astra"], AN,
-    "Tokenomics v22.0：任務 5 每次嘗試 token（IF_TaskTok*）× 層級有效牌價（IF_PriceFresh／Cached／Out）÷ 成功率（IF_TaskSucc）；公司未揭露 token 量與代理任務量；選哪一層屬類比。高端＝只動成本一邊的上界")
+    "Tokenomics v22.6：任務 5 每次嘗試 token（IF_TaskTok*）× 層級有效牌價（IF_PriceFresh／Cached／Out）÷ 成功率（IF_TaskSucc）；公司未揭露 token 量與代理任務量；選哪一層屬類比。高端＝只動成本一邊的上界")
 add("px_dec", "每件推論成本逐年變動（FY2028 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%")
 add("cs", "自動化工時省下的交付成本比例（相對交付成本全額）", "比例", 0.3, 0.6, 1.0, AS, "無揭露；員工成本占營收 FY2025 57.1%→FY2026 58.0%（員工數減少但加薪與重組使比率上升；Derived）；0.6＝省下的人力一部分被再培訓、閒置與工具成本吃掉")
 add("c0_dr", "交付成本率（員工＋設備與軟體授權，不含推論）逐年變動（FY2027 起）", "百分點/年", -0.003, 0.0, 0.003, AS, "規則：比率無證據時持平於 FY2026 實績（59.70%）；FY2024 59.71%、FY2025 61.66%（含 BSNL 設備）；改善或惡化只放敏感度")
@@ -307,7 +307,7 @@ def QV(key, col): return f"Q!${col}${Q1R[key]}"
 
 # ---------------- Seg 頁（命題模組；原型 L；美元 → 盧比）
 S = SH["Seg"]
-S["A1"] = ("命題模組（原型 L：按人力計價）：美元營收＝AI 前營收 R0（人力 × 利用率 × 可用工時 × 美元時薪）−（被自動化工時 × 時薪 ×（1−價格保留率））＋ AI 新專案營收；推論成本＝被自動化工時 ÷ 任務長度 × 每成功任務成本（Tokenomics v22.0 快照，不自行估價）。"
+S["A1"] = ("命題模組（原型 L：按人力計價）：美元營收＝AI 前營收 R0（人力 × 利用率 × 可用工時 × 美元時薪）−（被自動化工時 × 時薪 ×（1−價格保留率））＋ AI 新專案營收；推論成本＝被自動化工時 ÷ 任務長度 × 每成功任務成本（Tokenomics v22.6 快照，不自行估價）。"
            "AI 淨效果＝新專案增量 − 定價侵蝕 − 推論成本。盧比營收＝美元營收 × USDINR ÷ 10（INR crore）。")
 S["A2"] = ("變數沿用 software_ai/unit_economics：L_util、L_hrs、L_rate、a（自動化比例）、r（價格保留率）、n（新專案占比）、tier；該模型 v0.1 完成前在本模型 In 頁自建。"
            "FY2026 基期營收已含既有 AI 影響，a 與 n 皆為相對基期的增量；三情境自 FY2027 起以 a32、r、n32 分化。匯率：FY2027＝H1 實績平均與即期的平均，FY2028 起即期 ×（1＋fx_g）^(年序−1)。")
@@ -646,7 +646,7 @@ vrow("ps_n", "家數", f"=COUNT(B{VR['ps1']}:B{VR['ps6']})")
 V.cell(VR["stale_rf"], 1, "rf 基準日與現價日相差（交易日；超過 2 個交易日標逾期）")
 V[f"B{VR['stale_rf']}"] = f"=NETWORKDAYS(MIN({I('rf_date')},{I('px_date')}),MAX({I('rf_date')},{I('px_date')}))-1"
 V[f"C{VR['stale_rf']}"] = f'=IF(B{VR["stale_rf"]}>2,"逾期","未逾期")'
-V.cell(VR["ps_note"], 1, "G14：同業 P/S 取 %s 現價日（市值÷最新 TTM 營收；逾期家數 %d／%d）；資料庫最近一季中位（%.2f，%s，%d 家）列為 Sens 對照案。TCS 自身 P/S %.4f（%s）。rel_mult 取 geo_base（方法 %s，Derived；PS 讀數 %.3f、PSG 讀數 %.3f，差 %.0f%%）。" % (PP["as_of"], PPC["n_stale"], PPC["n_listed"], PPC["db_last_quarter"]["median"], PPC["db_last_quarter"]["q"], PPC["db_last_quarter"]["n_peers"], PP["companies"]["tcs"]["own_ps"], PPF, RM_METHOD, RM["ps_reading"], RM["psg_reading"], RM["divergence"] * 100))
+V.cell(VR["ps_note"], 1, "G14：同業 P/S 取 %s 現價日（市值÷最新 TTM 營收；逾期家數 %d／%d）；資料庫最近一季中位（%.2f，%s，%d 家）列為 Sens 對照案。TCS 自身 P/S %.4f（%s）。rel_mult 只取 PS 讀數（方法 %s，Derived；PS 讀數 %.3f；PSG 讀數 %.3f 不採用，差 %.0f%%）。" % (PP["as_of"], PPC["n_stale"], PPC["n_listed"], PPC["db_last_quarter"]["median"], PPC["db_last_quarter"]["q"], PPC["db_last_quarter"]["n_peers"], PP["companies"]["tcs"]["own_ps"], PPF, RM_METHOD, RM["ps_reading"], RM["psg_reading"], RM["divergence"] * 100))
 V.cell(VR["sbch"], 1, "股票薪酬加回 DCF 對照讀數（G5 第 3 條；只作對照，不進加權目標價；TCS 股票薪酬占營收為 0，加回讀數＝標準讀數）").font = BOLD
 for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['sbch']}"] = lab
 for si, s_ in enumerate("ABC"):
@@ -778,10 +778,10 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"; So.cell(2, 1, "項目"); So.cell(2, 2, "內容")
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskLen、IF_TaskTokFresh／Cached／Dec、IF_PriceFresh／Cached／Out_Terra／Sol／Astra、IF_TaskSucc_Terra／Sol／Astra（data/tokenomics_snapshot_v22.0.json）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskLen、IF_TaskTokFresh／Cached／Dec、IF_PriceFresh／Cached／Out_Terra／Sol／Astra、IF_TaskSucc_Terra／Sol／Astra（data/tokenomics_snapshot_v22.6.json）"),
             ("研究包", RES), ("公司公告", "Q2 FY27 Ind AS 合併財報與新聞稿（INR、USD；2026-10-08）；Q1 FY27 財務結果與新聞稿（2026-07-09）；FY26 經查核財務結果、合併財報與 Q4 新聞稿（2026-04-09）；FY25 經查核財務結果（BSE 2025-04-10）與 Q4 新聞稿；Q4 FY24 美元新聞稿；HyperVault 新聞稿（2025-11-20）。皆自 tcs.com 投資人關係頁取得"),
             ("同業倍數", "同業 P/S：software_ai/data/relmult_hist/out/%s（價格日 %s）；無 EV／EBIT 對照列" % (PPF, PP["as_of"])), ("歷史相對倍數", "software_ai/data/relmult_hist/out/tcs.json（產生日 %s；方法 %s；PS %d 點、PSG %d 點）" % (RM["generated"], RM_METHOD, RM["valid_points"]["ps"], RM["valid_points"]["psg"])),
-            ("市場資料", "Yahoo Finance（GitHub Actions）收盤（TCS %s；USDINR %s）；software_ai/data/market_params_%s.json（印度 10 年期 rf %s；美國 10 年期 rf 只用於利率平價的盧比貶值率）；Beta：StockAnalysis NSE:TCS statistics（2026-11-03 版）、Yahoo TCS.NS（2026-12-02 版）" % (PXS, FXD.isoformat(), PX.DATE, RFD.isoformat())),
+            ("市場資料", "Yahoo Finance（GitHub Actions）收盤（TCS %s；USDINR %s）；software_ai/data/market_params_%s.json（印度 10 年期 rf %s；美國 10 年期 rf 只用於利率平價的盧比貶值率）；Beta：TopStockResearch NSE:TCS（對 NIFTY50，4 年月報酬，2026-12-19 讀取）；對照 GuruFocus 1.06" % (PXS, FXD.isoformat(), PX.DATE, RFD.isoformat())),
             ("本版事前驗證", "未做")]
 for i, (a, b2) in enumerate(src_rows, 3): So.cell(i, 1, a); So.cell(i, 2, b2)
 
@@ -805,7 +805,7 @@ Rm["A13"] = (f'="TCS："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方報告分部六個（Ind AS 108：BFSI、Manufacturing、Consumer Business、Communication, Media and Technology、Life Sciences and Healthcare、Others）；分部營收與分部業績取公司法定公告，六分部合計與合併值差 0；分部業績未扣折舊攤銷與財務成本。"
 Rm["A16"] = "命題模組為原型 L；公司不揭露利用率、計費工時、時薪、價量拆分，時薪由 FY2026 美元營收與員工數反推（Derived），自動化比例、價格保留率、新專案占比為 Assumed。與 Accenture 樣板的差異：離岸人力比重高、成本為盧比而營收以美元計（匯率為獨立輸入，交付成本率持平、其他費用率持平於 FY2027 H1 實績）、員工數 FY2026 減少 3.9%（重組 1,388 crore）。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照任務 5（類比）。Comparable 主腿為 P/S：同業中位 P/S（現價日 " + PXS + "，" + PPF + "，逾期 " + str(PPC["n_stale"]) + " 家）× 相對倍數（只用 PS 讀數，" + "%.2f" % CM_BASE + "，Derived）× 目標時點 TTM 營收 ÷ 基本流通股數。未來 12 個月美元成長低於 2%，歷史盧比年增又含貶值，PSG 讀數記 N/M；前一版兩讀數平均 " + "%.2f" % RM["geo_base"] + " 高於近 20 季最高 " + "%.2f" % _PMAX + "，未採用，列 Sens 對照。"
+Rm["A17"] = "推論成本只讀 Tokenomics v22.6 快照任務 5（類比）。Comparable 主腿為 P/S：同業中位 P/S（現價日 " + PXS + "，" + PPF + "，逾期 " + str(PPC["n_stale"]) + " 家）× 相對倍數（只用 PS 讀數，" + "%.2f" % CM_BASE + "，Derived）× 目標時點 TTM 營收 ÷ 基本流通股數。未來 12 個月美元成長低於 2%，歷史盧比年增又含貶值，PSG 讀數記 N/M；前一版兩讀數平均 " + "%.2f" % RM["geo_base"] + " 高於近 20 季最高 " + "%.2f" % _PMAX + "，未採用，列 Sens 對照。"
 Rm["A18"] = "未做事項：事前驗證；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；HyperVault 資料中心基準視為價值中性（只出不回列 Sens）；MHP 收購查無交割公告：FY2027 只計併購現金，FY2028 起計營收，利益率以買價等於價值反推（Assumed），同業法不計其營收。"
 Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")},"#,##0")&" crore、FY2027 營收對參照中點差 "&TEXT({VB("g3_rev")},"0.0%")&"、營業利益率相對 H1 實績差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"。兩法落差主要在倍數項：DCF 以 WACC "&TEXT({VB("wacc")},"0.0%")&" 與 RONIC＝WACC 折現，Comparable 套用 TCS 近 20 季對同業溢價的中位數（rel_mult "&TEXT({I("cm_adj")},"0.00")&"，現行 "&TEXT({VB("own_ratio")},"0.00")&"）；屬經濟判斷而非建模錯誤；恆等式核對皆為 0。"')
 Rm["A20"] = "市場資料日期"

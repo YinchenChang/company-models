@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S&P Global 個股模型 v0.2 專屬核對：
+"""S&P Global 個股模型 v0.3 專屬核對：
 無 #錯誤；各頁「檢查：」「核對：」列為零；情境權重合計 1；落差分解與上檔歸因合計相符；
 加權目標價、上檔空間、評等與收支關卡以程式重算後與成品相同（輸出值＝程式值）；
 In 頁基準值＝輸入表（data/inputs/in.csv）；三情境 AI 淨效果分化（A＞B＞C）；Tokenomics 快照版本與診斷段存在；
@@ -90,7 +90,7 @@ for row in rows:
     ok(num(e) and abs(e - cv) <= 1e-9 * max(1, abs(cv)), f"In 頁 {k}＝{e} ≠ 輸入表 {cv}")
 ok(nin >= 40, f"輸入表可比對列太少（{nin}）")
 # 7. 快照版本與診斷
-snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.5.json"), encoding="utf-8"))["source"]["version"]
+snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))["source"]["version"]
 ok(snap in str(wb["README"]["A1"].value), "README 未記 Tokenomics 快照版本")
 ok("合理性關卡診斷" in str(wb["README"]["A30"].value), "README 缺合理性關卡診斷")
 md = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()

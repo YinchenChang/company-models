@@ -19,9 +19,12 @@
 
 資料與 AI 決策平台；原型 U（按用量計價）。官方分部：Government、Commercial（Commercial 之下子列：美國商業、國際商業）。命題：AI 對美國商業營收的淨效果＝AI 增量（客戶數 × 工作負載成長）減單價侵蝕減推論成本；推論成本只讀 Tokenomics 快照 v22.0。
 
+## v0.6 版本要點（2026-12-29；Gemini 稽核成立項目修正）
+- 目標價、評等不變（@TP@）。更正文字：Snowflake、MongoDB 的近四季營收已到 2026-10-31，刪除「停在 7 月底」的舊說明；成品日、資料截止日與現價日統一。
+
 ## 版本
 
-<!-- version-table: dist/_待刪除/20261117_Palantir個股模型_v0.2.1.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.2.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.3.xlsx｜dist/_待刪除/20261203_Palantir個股模型_v0.3.xlsx｜dist/_待刪除/20261222_Palantir個股模型_v0.4.xlsx｜dist/20261224_Palantir個股模型_v0.5.xlsx -->
+<!-- version-table: dist/_待刪除/20261117_Palantir個股模型_v0.2.1.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.2.xlsx｜dist/_待刪除/20261117_Palantir個股模型_v0.2.3.xlsx｜dist/_待刪除/20261203_Palantir個股模型_v0.3.xlsx｜dist/_待刪除/20261222_Palantir個股模型_v0.4.xlsx｜dist/_待刪除/20261224_Palantir個股模型_v0.5.xlsx｜dist/20261229_Palantir個股模型_v0.6.xlsx -->
 | 項目 | v0.2.1 | v0.2.2 | v0.2.3 | v0.3 | v0.4 | v0.5 |
 |---|---|---|---|---|---|---|
 | 現價 | 167.99 | 167.99 | 167.99 | 204.26 | 204.26 | 208.16 |

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Palantir 個股模型 v0.5：一次跑完
+# Palantir 個股模型 v0.6：一次跑完
 #   事實總帳 → Tokenomics 快照 --check → （反解）→ （敏感度）→ 建置 → LibreOffice 重算 → 核對 → In 頁版面 → 敏感度覆蓋 → 分部檢查 → HTML → 治理、展示層、評等關卡。
 #   bash software_ai/palantir/make_v05.sh                  # 沿用已提交的敏感度 data/sens_v<版號>_<VDATE>.json 與反解 data/reverse_solve.json
 #   SENS=1 REV=1 bash software_ai/palantir/make_v05.sh     # 重跑敏感度（約 75 次整本重算；JOBS＝平行數，預設 1）與反解（約 36 次）
@@ -12,11 +12,11 @@ cd "$ROOT"
 P=software_ai/palantir
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
 export LO_PROFILE="${LO_PROFILE:-$WD/lo}"
-VER="${VER:-0.5}"; VDATE="${VDATE:-20261224}"
+VER="${VER:-0.6}"; VDATE="${VDATE:-20261229}"
 OUTNAME="${VDATE}_Palantir個股模型_v${VER}.xlsx"
 SJ="$P/data/sens_v${VER//./}_${VDATE}.json"
 python3 $P/data/facts_palantir.py
-if [ -n "${TOKENOMICS_DIR:-}" ]; then python3 tools/tokenomics/import_tokenomics.py --check $P/data/tokenomics_snapshot_v22.0.json --tokenomics "$TOKENOMICS_DIR"; fi
+if [ -n "${TOKENOMICS_DIR:-}" ]; then python3 tools/tokenomics/import_tokenomics.py --check $P/data/tokenomics_snapshot_v22.6.json --tokenomics "$TOKENOMICS_DIR"; fi
 if [ "${REV:-0}" = "1" ]; then python3 $P/reverse_pltr.py "$WD/rev" $P/data/reverse_solve.json; fi
 if [ "${SENS:-0}" = "1" ]; then JOBS="${JOBS:-1}" python3 $P/sens_pltr.py "$WD/sens" "$SJ"; fi
 ROWMAP="$WD/rowmap.json" python3 $P/build_palantir.py "$WD/raw.xlsx" --sens "$SJ"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""RELX 個股模型 v0.2（垂直資訊樣板：專有資料訂閱 × 模型替代；以 thomsonreuters 為樣板；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
+"""RELX 個股模型 v0.3（垂直資訊樣板：專有資料訂閱 × 模型替代；以 thomsonreuters 為樣板；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
 報表幣別英鎊（IFRS，12 月制，半年報＋季度營運更新）；現價為 NYSE ADR（1 ADR＝1 股）美元，以 FX_GBPUSD 換算，目標價以美元表示。
-用法：python3 build_relx.py <raw.xlsx> [--sens data/sens_v02_20261224.json] [--kreq data/kreq_v02.json] [--rowmap rowmap.json] [--set 鍵=值 ...]
+用法：python3 build_relx.py <raw.xlsx> [--sens data/sens_v03_20261229.json] [--kreq data/kreq_v03.json] [--rowmap rowmap.json] [--set 鍵=值 ...]
 所有計算為活公式；輸入在 In 頁（藍字）。LibreOffice 重算後才有快取值。
 """
 import csv, datetime, hashlib, importlib.util, json, os, sys
@@ -18,13 +18,13 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--set":
         _k, _v = sys.argv[_i + 1].split("=", 1)
         SETS[_k] = _v if "-" in _v[1:] else float(_v)   # 日期（YYYY-MM-DD）或數值；只供影響拆解與回復用
-VER, VDATE = "0.2", "20261224"
+VER, VDATE = "0.3", "20261229"
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
 # G14／G16：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價與匯率與 rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）
 _PXP = os.path.join(_SA, "data", "tools", "px.py")
 _sp = importlib.util.spec_from_file_location("swai_px", _PXP); PX = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(PX)
-PXC, FXC = PX.close("RELX"), PX.fx("GBPUSD")
+PXC, FXC, FXE = PX.close("RELX"), PX.fx("GBPUSD"), PX.fx("EURUSD")
 PXD = datetime.date.fromisoformat(PXC["date"]); FXD = datetime.date.fromisoformat(FXC["date"])
 PXS = PXD.isoformat(); PXF = "closes_%s.csv" % PX.DATE
 MP_US = PX.rf("US")
@@ -41,11 +41,11 @@ PPD = _PPJ["as_of"]
 _RMJ = json.load(open(os.path.join(RHD, "out", "relx.json"), encoding="utf-8"))
 RM = _RMJ["groups"]["all"]; RM_METHOD = _RMJ["method_version"].split("（")[0]
 PPCSV = list(csv.DictReader(open(os.path.join(RHD, "peer_ps.d", PPDATE, "relx.csv"), encoding="utf-8-sig")))
-TK = json.load(open(os.path.join(_HERE, "data", "tokenomics_snapshot_v22.5.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(_HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
 
 
-def blend(tier, i):  # Tokenomics v22.5：每次嘗試新鮮／快取／decode token 的混合價（US$/M token），workload 欄 C–G 的第 i 欄
+def blend(tier, i):  # Tokenomics v22.6：每次嘗試新鮮／快取／decode token 的混合價（US$/M token），workload 欄 C–G 的第 i 欄
     f, c, o = (TKI[f"IF_Price{x}_{tier}"]["values"] for x in ("Fresh", "Cached", "Out"))
     tf, tc, td = (TKI[k]["values"][i] for k in ("IF_TaskTokFresh", "IF_TaskTokCached", "IF_TaskTokDec"))
     return (tf * f + tc * c + td * o) / (tf + tc + td)
@@ -108,17 +108,21 @@ add("sh_0630", "對照：2026-06-30 基本流通股數（舊口徑；Sens 用）
 add("sh_dil", "對照：H1 2026 加權稀釋股數（Sens 用；DCF 規格 3a 並列）", "M股", None, 1794.1, None, D0, H126 + "：2026 上半年加權平均稀釋股數 1,794.1M。與評價股數（2026-06-30 淨流通 1,749.8M 加 RSP 與選擇權淨稀釋）差約 2.4%，差距主要來自上半年買回使期末股數低於期間加權平均；採用哪一個待專案負責人裁示，基準維持期末口徑（現價日前已買回的股數不應再計入）")
 add("rsp", "RSP（限制性股票計畫，時間型；全額計入）", "M股", None, 0.926, None, D0, "RELX 2025 年度 Form 20-F Item 6（counts at February 11, 2026）：RSP 926,392；扣沒收率未揭露（未扣）")
 add("ltip", "LTIP（績效型；基準不計入；只放 Sens＝全數達標）", "M股", None, 0.0, 4.373, AS, "20-F Item 6（2026-02-11）：LTIP 4,372,922 條件式獎勵（TSR 20%／EPS 40%／ROIC 40%）；沒有達標機率證據，基準 0（工作單 G12 第 1 條）；高端＝全數達標（Assumed）")
-add("opt_n", "選擇權與員工購股流通數（ESOS 6.664M＋SAYE 1.414M＋ESPP 0.314M）", "M股", None, 8.392, None, D0, "20-F Item 6（2026-02-11）：ESOS 6,663,639（£12.55–40.73）；UK SAYE 1,413,660（£13.568–32.776）；ESPP 314,201（US$34.944）")
+add("opt_n", "選擇權與員工購股流通數（ESOS 7.153M＋SAYE 1.414M＋ESPP 0.314M＋荷蘭計畫 0.140M）", "M股", None, 9.021, None, D0, "20-F Item 6（2026-02-11）：ESOS 6,663,639（£12.55–40.73）；UK SAYE 1,413,660（£13.568–32.776）；ESPP 314,201（US$34.944）；歐元計畫 ESOS 489,648（€15.285–17.785）與荷蘭選擇權 139,855（€15.625–19.39）")
 add("opt_k", "選擇權加權履約價（庫藏股法）", "£/股", 12.55, 26.0, 40.73, AS, "加權履約價未揭露（未找到；年報購股權附注未取得）；取 ESOS 區間 £12.55–40.73 中段約 26（Assumed）；整組淨稀釋約 0.1% 以下，區間見 Sens")
 add("cash", "現金及約當現金（2026-06-30）", "£M", None, 220, None, D0, H126 + " 資產負債表：現金 220（2025-12-31 為 131）")
 add("debt", "債務（銀行與債券借款帳面值；不含租賃；2026-06-30）", "£M", None, 8787, None, D0, H126 + "：負債合計 8,906（流動 2,343＋非流動 6,563）含租賃 119，故借款 8,787（8,906−119）。帳面值含避險公允價值調整；2025 年報附注 21：公允價值避險債務帳面 1,519＋相關交換 60＝1,579，本金 1,584，故帳面加衍生淨額約等於本金（2026-06-30 本金未取得）")
 # v0.2：資產負債表日（6-30）到評價日之間的現金流補進淨現金（舊版兩邊都沒算）；股數已反映買回，買回支出必須同步扣
+add("oth_inv", "其他投資（創投與其他；2026-06-30）", "£M", None, 159, None, D0, H126 + "：資產負債表 Other investments 159；收益不在調整後營業利益與自由現金流內，另計")
 add("fcf_h2", "2026 下半年自由現金流（股利前、利息與稅後；取 2025 下半年實績）", "£M", 1050, 1167, 1280, DE, "2025 全年 2,313（2025 年度業績）減 2025 上半年 1,146（2026 上半年新聞稿比較欄 Free cash flow before dividends）＝1,167；2026 上半年 1,163 對去年同期 1,146，年增 1.5%，故不加成長（Derived）；區間約 ±10%。依評價日距 2026-06-30 的天數按比例計入")
 add("bb_h2", "2026-07-01 至 12-04 已支付的庫藏股買回", "£M", None, 500, None, DE, "全年 £2.25bn（2026-12-04 公告）減上半年 £1,750M（2026 上半年新聞稿 Share repurchases）＝500（兩端皆 Verified，相減 Derived）；2027-01-04 起另有 £250M 計畫，未入模型（股數與現金都未動）")
 # v0.2：匯率口徑一致。模型營收是 1 英鎊兌約 1.345 美元時期的英鎊金額，換回美元卻用現匯；美元升值使美元營收換成的英鎊變多，兩邊必須用同一匯率
 add("usd_rev", "美元計價營收占比（以北美營收占比代替）", "比例", 0.50, 0.59, 0.70, DE, "2026 上半年北美營收 2,878÷4,871＝59%（2026 上半年新聞稿 Geographical market；Verified 相除）；公司沒有直接揭露美元營收占比，STM 在其他地區也有美元計價（可能偏低）、北美含加拿大（可能偏高）；區間為 Assumed")
 add("fx_rev", "模型英鎊營收所含的平均匯率（US$ 每 £1）", "US$/£", 1.33, 1.345, 1.35, DE, "2026 上半年損益平均 1.35（2026 上半年新聞稿附註 10，Verified）；下半年營收以 2025 下半年為基期、匯率中性外推，該期平均約 1.34（2025 全年 1.32 與上半年 1.30 反推）；兩半年平均 1.345")
-add("usd_debt", "淨債務中隨美元升值而變大的占比", "比例", 0.5, 1.0, 1.0, AS, "公司只說「majority of our borrowings are denominated in US dollars and euros」，拆分未揭露；取 100% 美元，為對股東最不利的假設")
+add("usd_debt", "淨債務中隨美元升值而變大的占比", "比例", 0.30, 0.38, 0.50, DE, "RELX 2025 年報附注 21（第 177 頁）與財務長報告（第 68 頁）：含公允價值避險的借款中美元 3,507、歐元 3,680、英鎊 50、其他 30；其中兩筆各約 372 的美元債已換成歐元與日圓，實際美元約 2,763÷7,267＝38%；2026-06 又發行 15 億歐元，占比會再低")
+add("eur_debt", "淨債務中隨歐元升貶而變動的占比", "比例", 0.50, 0.56, 0.65, DE, "RELX 2025 年報附注 21（第 177 頁）與財務長報告（第 68 頁）：歐元 3,680＋換入 372＝4,052÷7,267＝56%；2026-06 又發行 15 億歐元，占比會再高")
+add("fx_eur", "匯率 EURUSD（US$ 每 €1；與現價同日）", "US$/€", None, FXE["rate"], None, D0, "software_ai/data/px/%s 代號 FX_EURUSD" % PXF)
+add("fx_eur_bs", "2026-06-30 資產負債表匯率（€ 每 £1）", "€/£", None, 1.16, None, D0, "2026 上半年新聞稿附註 10")
 add("fx_bs", "2026-06-30 資產負債表匯率（US$ 每 £1）", "US$/£", None, 1.33, None, D0, "2026 上半年新聞稿附註 10（Statement of financial position）；同文揭露淨債務 £8,733M＝US$11,615M，相除 1.330")
 add("lease", "租賃負債（IFRS 16；流動 32＋非流動 87）", "£M", None, 119, None, D0, H126 + "；IFRS 16 不分融資／營業租賃，全額計入（公司 EBITDA 已排除租賃成本，口徑一致）")
 add("deriv", "避險衍生工具淨額（公允價值避險負債 73 − 未指定避險之交叉貨幣利率交換資產 26）", "£M", None, 47, None, D0, H126 + " 淨債務組成；公司淨債務 8,733＝現金 220 − 債務 8,787 − 租賃 119 − 衍生淨額 47 的絕對值（模型內核對，見 Val 頁）")
@@ -204,7 +208,7 @@ add("e_risk", "Risk 對替代的暴露係數", "倍", 0.1, 0.3, 0.5, AS, "專有
 add("g_exh", "Exhibitions 營收成長（FY2027 起；不受 AI 模型替代；與 AI 命題分開）", "比例/年", 0.0, 0.05, 0.08, AS, "基礎成長 FY2025 +8%、H1 2026 +6%、前九個月 +4%（中東影響約 3 點）；reported FY2025 −4%（活動日程與處分）；Assumed")
 add("g_prt", "Print & print-related 營收成長（FY2027 起）", "比例/年", -0.25, -0.15, -0.08, AS, "FY2024 −12%、FY2025 −23%、H1 2026 −17%（reported，Derived）；剩餘衰退區間 Assumed")
 add("tok_k", "每 1,000 美元 GenAI 產品營收對應的年 token 量", "M token／US$1k", 10, 30, 100, AS, "公司未揭露 token 量或推論成本金額（未找到）；CFO 2026-07-23：「token 成本在上升，但仍不到我們整體成本基礎的 1%」「使用上較不耗 token」（Interested-party，涵蓋全公司）：整體成本基礎約 £6.3B（營收 9,720−調整後營業利益 3,417）→ 上限約 £63M；以基準 30 與 Sol 混合價計約 £36M（0.4%），符合上限；高端 100 超過該上限（約 £120M，等於假設該說法不成立）；基準 30 為判斷題（承重 Assumed）")
-add("ptok", "向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合；類比）", "US$/M token", PT_LO, PT_BASE, PT_HI, AN, "Tokenomics v22.5：IF_PriceFresh／Cached／Out_Sol 依 IF_TaskTokFresh／Cached／Dec 的 workload E（6,840／18,360／2,400 token）加權＝%.4f；低端＝Luna 層級同組合 %.4f（路由到便宜模型）；高端＝Sol workload D 輸出佔比高的組合 %.4f（上界：只動成本一邊）。RELX 實際向誰、以何價購買未揭露（CFO：客戶「希望我們幫助管理整體 token 消耗」），故標類比" % (PT_BASE, PT_LO, PT_HI))
+add("ptok", "向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合；類比）", "US$/M token", PT_LO, PT_BASE, PT_HI, AN, "Tokenomics v22.6：IF_PriceFresh／Cached／Out_Sol 依 IF_TaskTokFresh／Cached／Dec 的 workload E（6,840／18,360／2,400 token）加權＝%.4f；低端＝Luna 層級同組合 %.4f（路由到便宜模型）；高端＝Sol workload D 輸出佔比高的組合 %.4f（上界：只動成本一邊）。RELX 實際向誰、以何價購買未揭露（CFO：客戶「希望我們幫助管理整體 token 消耗」），故標類比" % (PT_BASE, PT_LO, PT_HI))
 add("px_dec", "每百萬 token 市場價逐年變動（FY2027 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準 0（不降價，保守）；低端每年降 25%")
 SC = {
     "rho": ("客戶人力與席位被替代的年縮減率（以 Legal 暴露＝1.00 計；FY2027 起）", "比例/年", 0.005, 0.015, 0.04, AS, "無揭露；到目前為止基礎成長未見放緩（Legal FY2025 +9%→H1 2026 +10%→前九個月 +10%，Verified）；三情境以替代率分化", ""),
@@ -222,7 +226,7 @@ for _k, _v in SETS.items():
             INP[_i] = _row[:4] + ((datetime.date.fromisoformat(_v) if isinstance(_v, str) else _v),) + _row[5:]
 
 ws = SH["In"]
-ws["A1"] = "RELX 個股模型 v0.2 輸入頁（藍字＝輸入；黑字＝公式）。金額 £M（英鎊報表，IFRS），會計年度＝曆年（FY2026＝2026-01-01～2026-12-31）；現價為美元 ADR（1 ADR＝1 普通股），經 FX_GBPUSD 換算。"
+ws["A1"] = "RELX 個股模型 v0.3 輸入頁（藍字＝輸入；黑字＝公式）。金額 £M（英鎊報表，IFRS），會計年度＝曆年（FY2026＝2026-01-01～2026-12-31）；現價為美元 ADR（1 ADR＝1 普通股），經 FX_GBPUSD 換算。"
 ws["A2"] = "基準欄 E 進主模型；D／F（敏感度低／高）只用於 Sens 頁一次動一個參數，不進目標價。情境專屬列（鍵尾 _A／_B／_C）由「情境驅動對照」節並列。本版未做事前驗證。"
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因"], 1):
     c = ws.cell(3, j, h); c.font = BOLD; c.fill = HDR
@@ -607,7 +611,7 @@ for si, s in enumerate("ABC"):
 V = SH["Val"]
 VR = {}
 vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "fx", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "val_rec", "gate", "gate_b", "gate_chk", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
-         "sp2", "ndh", "cashx", "cashr", "ndebt", "debtfx", "netcash", "nd_chk", "sh", "shb", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "rv", "psm", "ps_eq", "psc12", "mult_note", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
+         "sp2", "ndh", "cashx", "othinv", "cashr", "ndebt", "debtfx", "netcash", "nd_chk", "sh", "shb", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "rv", "psm", "ps_eq", "psc12", "mult_note", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "peerh", "pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "pe_med", "pe_n", "pe_own", "pe_ratio", "pe_reval", "sp7", "dh", "d_sbc", "d_lev", "d_mult", "d_tot", "uh", "u_dcf", "u_comp", "u_adj", "u_tot", "sp8", "sbh", "sb_pvx", "sb_tvpv", "sb_ev", "sb_eq", "sb_vps0", "sb_dcf12", "sb_tp", "sb_up", "sb_tpw",
          "sp9", "tvh", "tv_ebit", "tv_rank", "tv_ratio", "tv_flag"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
@@ -650,10 +654,11 @@ vrow("ronic", "RONIC（＝WACC＋利差）", f"=B{VR['wacc']}+{I('ronic_sp')}")
 vrow("g", "永續成長率", f"={I('g_tv')}")
 V.cell(VR["ndh"], 1, "淨現金（2026-06-30 資產負債表滾到評價日；£M）").font = BOLD
 vrow("cashx", "現金及約當現金（2026-06-30）", f"={I('cash')}")
+vrow("othinv", "＋其他投資（創投等；2026-06-30 帳面值）", f"={I('oth_inv')}")
 vrow("cashr", "＋2026-07-01 至評價日的自由現金流（按天數比例）− 已支付買回", f"={I('fcf_h2')}*MIN(1,({I('px_date')}-DATE(2026,6,30))/184)-{I('bb_h2')}")
-vrow("debtfx", "淨債務的匯率重估（美元升值使英鎊計的美元債變大；公司淨債務×美元占比×（6-30 匯率÷現匯−1））", f"={I('nd_co')}*{I('usd_debt')}*({I('fx_bs')}/{FXI}-1)")
+vrow("debtfx", "淨債務的匯率重估（公司淨債務×〔美元占比×（6-30 匯率÷現匯−1）＋歐元占比×（6-30 匯率÷現匯−1）〕；美元與歐元各用對英鎊匯率）", f"={I('nd_co')}*({I('usd_debt')}*({I('fx_bs')}/{FXI}-1)+{I('eur_debt')}*({I('fx_eur_bs')}/({FXI}/{I('fx_eur')})-1))")
 vrow("ndebt", "債務＋租賃負債＋衍生淨額＋已宣告中期股利（流通股×每股；已除息、現金仍在 6-30 餘額內）＋非控制權益", f"={I('debt')}+{I('lease')}+{I('deriv')}+{I('div_int')}*{I('sh_out')}+{I('nci')}")
-vrow("netcash", "淨現金（負值＝淨債務）", f"=B{VR['cashx']}+B{VR['cashr']}-B{VR['ndebt']}-B{VR['debtfx']}")
+vrow("netcash", "淨現金（負值＝淨債務）", f"=B{VR['cashx']}+B{VR['othinv']}+B{VR['cashr']}-B{VR['ndebt']}-B{VR['debtfx']}")
 vrow("nd_chk", "核對：（債務＋租賃＋衍生淨額−現金）減公司揭露淨債務 8,733（應為 0）", f"={I('debt')}+{I('lease')}+{I('deriv')}-{I('cash')}-{I('nd_co')}")
 vrow("shb", "基本流通股數（M；Comparable 每股用，與同業及歷史 P／S 的市值口徑一致）", f"={I('sh_out')}")
 vrow("sh", "評價股數（M；DCF 每股用）＝流通股＋RSP＋LTIP（基準 0）＋選擇權庫藏股法淨股數", f"={I('sh_out')}+{I('rsp')}+{I('ltip')}+MAX(0,{I('opt_n')}*(1-{I('opt_k')}/({I('px')}/{FXI})))")
@@ -864,7 +869,7 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------------------------------------------------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out_Luna／Terra／Sol、IF_TaskTokFresh／Cached／Dec、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.5.json；tk_names.txt）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out_Luna／Terra／Sol、IF_TaskTokFresh／Cached／Dec、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.6.json；tk_names.txt）"),
             ("研究包", "software_ai/relx/data/research_relx.md、facts_relx.csv"),
             ("公司申報", "RELX 2026 上半年業績新聞稿與簡報（2026-07-23）；2026-10-22 交易更新與逐字稿；2025 年度業績新聞稿與簡報（2026-02-12）；2025 年報財務報表（2026-02-19）；2025 Form 20-F；官網 Key financial data 頁（2026-12-06 快取）"),
             ("同業倍數", "software_ai/data/relmult_hist/out/" + PPF + "（來源檔 peer_ps.d/" + PPDATE + "/relx.csv；價格＝" + PXF + "，股數與 TTM 營收見 data/px/peer_fundamentals_" + PPDATE + ".csv）；歷史相對倍數 out/relx.json（方法 " + RM_METHOD + "）"),
@@ -900,7 +905,7 @@ Rm["A13"] = (f'="RELX："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.0
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方報告分部四個（Risk、Scientific, Technical & Medical、Legal、Exhibitions）加 2025 年報起單列的 Print & print-related（衰退中）；Exhibitions 不受 AI 模型替代，預測與 AI 命題分開；調整後營業利益與未分配成本在 Print 列合併揭露。"
 Rm["A16"] = "命題變數（客戶指數、年費溢價 prem、GenAI 占 ACV 比例 s（Legal、STM、Risk 各自）、暴露係數 e、tok_k）為本模型自建，標「待 unit_economics 擴充」；公司不揭露客戶或席位數，營收只能以指數表示；GenAI 占 ACV 比例未揭露（只有 Legal 美國採用逾 50% 的口述）。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.5 快照（價格為 IF_Price*_Sol 依 workload 混合，標類比），不自行估 token 價格；公司未揭露推論成本金額（CFO：不到成本基礎的 1%），tok_k 為承重 Assumed。"
+Rm["A17"] = "推論成本只讀 Tokenomics v22.6 快照（價格為 IF_Price*_Sol 依 workload 混合，標類比），不自行估 token 價格；公司未揭露推論成本金額（CFO：不到成本基礎的 1%），tok_k 為承重 Assumed。"
 Rm["A18"] = "未做事項：事前驗證（本版跳過）；三層基準協調不適用：非 Siliconomics 覆蓋；Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照不適用：RELX 不自建算力；併購與處分不入預測。"
 Rm["A19"] = (f'="DCF（股票薪酬加回）每股價值（情境 B，評價日）"&TEXT({VB("sb_vps0","D")},"0.00")&" 美元、目標價（情境加權）"&TEXT({VB("sb_tp")},"0.00")&" 美元（相對現價 "&TEXT({VB("sb_up")},"0.0%")&"），不加回的 DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&" 美元；僅作對照，不進加權目標價。"')
 Rm["A20"] = "市場資料日期"
@@ -920,7 +925,7 @@ mp = [("Seg", "gh2_*、gs_*、pu_*、e_*、rho_A／B／C、ds0_A／B／C、prem_
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.2（2026-12-24）：營收與換算匯率改同一口徑（美元營收依現匯換英鎊、美元債重估）；股數與淨現金滾到評價日；同業法改除基本股數、不再扣非控制權益；同業中位改用持續經營口徑的 SPGI、TRI；逐項影響見 README.md。v0.1（2026-12-07，G16）首版；垂直資訊樣板複製（Thomson Reuters）；報表幣別英鎊、現價為 NYSE ADR 美元；市場輸入讀資料檔（2026-12-04）；英國 10 年期公債殖利率因 market_params 無 UK 列而自取；未做事前驗證。"
+Rm["A39"] = "版本沿革：v0.3（2026-12-29）：淨債務匯率重估改依年報的債務幣別（美元約 38%、歐元約 56%），不再假設全為美元；加計其他投資 159 百萬英鎊；補入兩項歐元選擇權計畫。v0.2（2026-12-24）：營收與換算匯率改同一口徑（美元營收依現匯換英鎊、美元債重估）；股數與淨現金滾到評價日；同業法改除基本股數、不再扣非控制權益；同業中位改用持續經營口徑的 SPGI、TRI；逐項影響見 README.md。v0.1（2026-12-07，G16）首版；垂直資訊樣板複製（Thomson Reuters）；報表幣別英鎊、現價為 NYSE ADR 美元；市場輸入讀資料檔（2026-12-04）；英國 10 年期公債殖利率因 market_params 無 UK 列而自取；未做事前驗證。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14

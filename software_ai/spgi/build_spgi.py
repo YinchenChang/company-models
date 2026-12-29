@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""S&P Global 個股模型 v0.2（垂直軟體與專業資訊：專有資料與基準 × 模型替代；以 RELX／Thomson Reuters 樣板為底；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
+"""S&P Global 個股模型 v0.3（垂直軟體與專業資訊：專有資料與基準 × 模型替代；以 RELX／Thomson Reuters 樣板為底；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
 報表幣別美元（US GAAP，曆年制，季報）；持續經營口徑（Mobility 於 2026-07-01 分拆為 Mobility Global，已列終止營業）。
-用法：python3 build_spgi.py <raw.xlsx> [--sens data/sens_v02_20261224.json] [--kreq data/kreq_v02.json] [--rowmap rowmap.json] [--set 鍵=值 ...]
+用法：python3 build_spgi.py <raw.xlsx> [--sens data/sens_v03_20261229.json] [--kreq data/kreq_v03.json] [--rowmap rowmap.json] [--set 鍵=值 ...]
 所有計算為活公式；輸入在 In 頁（藍字）；寫死的輸入值由 data/inputs/in.csv 擁有（tools/textdb/textdb_inputs.py）。LibreOffice 重算後才有快取值。
 """
 import csv, datetime, hashlib, importlib.util, json, os, sys
@@ -19,7 +19,7 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--set":
         _k, _v = sys.argv[_i + 1].split("=", 1)
         SETS[_k] = _v if "-" in _v[1:] else float(_v)   # 日期（YYYY-MM-DD）或數值；只供影響拆解與回復用
-VER, VDATE = "0.2", "20261224"
+VER, VDATE = "0.3", "20261229"
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
 # 市場輸入在建置時讀共用資料檔（不寫死）：現價（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）。
@@ -40,11 +40,11 @@ assert PPD == PXS, "同業 P/S 價格日與現價日不一致"
 _RMJ = json.load(open(os.path.join(RHD, "out", "spgi.json"), encoding="utf-8"))
 RM = _RMJ["groups"]["all"]; RM_METHOD = _RMJ["method_version"].split("（")[0]
 PPCSV = list(csv.DictReader(open(os.path.join(RHD, "peer_ps.d", PPDATE, "spgi.csv"), encoding="utf-8-sig")))
-TK = json.load(open(os.path.join(_HERE, "data", "tokenomics_snapshot_v22.5.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(_HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKI = TK["items"]
 
 
-def blend(tier, i):  # Tokenomics v22.5：每次嘗試新鮮／快取／decode token 的混合價（US$/M token），workload 欄 C–G 的第 i 欄
+def blend(tier, i):  # Tokenomics v22.6：每次嘗試新鮮／快取／decode token 的混合價（US$/M token），workload 欄 C–G 的第 i 欄
     f, c, o = (TKI[f"IF_Price{x}_{tier}"]["values"] for x in ("Fresh", "Cached", "Out"))
     tf, tc, td = (TKI[k]["values"][i] for k in ("IF_TaskTokFresh", "IF_TaskTokCached", "IF_TaskTokDec"))
     return (tf * f + tc * c + td * o) / (tf + tc + td)
@@ -120,13 +120,13 @@ add("asr_add", "2026-07-29 加速買回（ASR）於 2026-10-26 完成時追加�
 add("rsu", "未歸屬限制性股票與其他股票獎勵（時間型與績效型合計 0.9M；拆分未揭露，基準計入一半）", "M股", 0.0, 0.45, 0.9, AS, K25 + " Note 8：2025-12-31 未歸屬 0.9M（含績效型與非績效型，未拆分）；績效型沒有達標機率證據不進基準（工作單 G12 第 1 條），拆分未揭露，基準取一半 0.45M（Assumed）；低端 0、高端全數 0.9M；Q3 2026 10-Q：前九個月授予 0.5M。選擇權流通不到 0.1M（10-K），不計")
 add("cash", "現金、約當現金與受限制現金（2026-09-30）", "US$M", None, 2441, None, D0, ER3 + " Exhibit 2")
 add("eq_inv", "權益法投資（未合併子公司；2026-09-30；帳面）", "US$M", 0, 624, 624, D0, ER3 + " Exhibit 2：Equity investments in unconsolidated subsidiaries 624；以帳面計入股權價值（低端 0＝不計入）")
-add("debt", "債務合計（短期 2,448＋長期 10,614；含商業本票 700；2026-09-30）", "US$M", None, 13062, None, D0, Q3K + " Note 5 債務表：Total debt 13,062（帳面）；2026-11-18 另發行 20 億美元票據（" + NTS + "），屬評價日前新增借款、現金同步增加，淨額不變，未計入；營業租賃負債（US GAAP，流動 118＋非流動 403）不計入債務：營業租賃費用已在營業利益內扣除，口徑一致")
+add("debt", "債務合計（短期 2,448＋長期 10,614；含商業本票 700；2026-09-30）", "US$M", None, 13062, None, D0, Q3K + " Note 4 債務表：Total debt 13,062（帳面）；2026-11-18 另發行 20 億美元票據（" + NTS + "），屬評價日前新增借款、現金同步增加，淨額不變，未計入；營業租賃負債（US GAAP，流動 118＋非流動 403）不計入債務：營業租賃費用已在營業利益內扣除，口徑一致")
 add("div_acc", "已宣告未付股利（Q4 每股 0.97；登記日 2026-11-25、發放 2026-12-10，早於現價日；現金仍在 9-30 餘額內）", "US$M", None, round(0.97 * (289.9 - 1.3), 1), None, DE, "S&P Global 2026-09-29 新聞稿（Declares Fourth Quarter Dividend）：每股 0.97、2026-12-10 發放、登記日 2026-11-25；× 流通股（289.9−1.3）＝280（Derived 乘法）")
 add("nci", "非控制權益價值（可贖回 5,348＋不可贖回 120；2026-09-30）", "US$M", 5000, 5468, 8000, DE, Q3K + " 資產負債表與 Note 8：可贖回非控制權益 5,348（其中 5,346 為 CME 集團持有 S&P Dow Jones Indices 27% 的權益；公司每期調整到估計贖回價值，即公允價值，Level 3）＋權益內非控制權益 120；只在 DCF 扣一次（v0.2：市值型 P/S 得到的已是母公司股東市值，Comparable 不再扣；規格第 5 節第 2 條）。高端 8,000＝27% × 指數分部稅後營業利益 TTM 約 1,160 × 約 25 倍（Assumed；若市場給 S&P DJI 的價值高於公司估計）")
 # v0.2：資產負債表日（9-30）到評價日之間的現金流補進淨現金（舊版兩邊都沒算）
 add("nci_dist", "支付給非控制權益（主要為 CME）的分配，全年", "US$M", None, 321, None, D0, K25 + " 現金流量表 FY2025：321；用於把 9-30 之後的自由現金流滾進淨現金時，先扣掉不屬於母公司股東的部分")
 add("dps", "每股股利（年化；2026 季配 0.97 × 4）", "US$/股", None, 3.88, None, D0, Q3K + " Note 8：董事會 2026-01-14 核准 2026 年季配每股 0.97（2025 年 0.96）；年化 3.88")
-add("rf", "無風險利率（美國 10 年期公債殖利率；與現價同日）", "比例", 0.0448, 0.0498, 0.0548, D0, "美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，2026 年 CSV，10 Yr 欄）：2026-12-18 為 4.98%%（12-17 為 4.99%%）；共用檔 software_ai/data/market_params_%s.json 的 US 列為 %.2f%%（%s），本模型改取與現價同日的財政部讀數、不改共用檔；區間 ±0.5 個百分點" % (PX.DATE, MP_SH["value"] * 100, MP_SH["date"]))
+add("rf", "無風險利率（美國 10 年期公債殖利率；2026-12-18，是否逾期見 Sens 頁首）", "比例", 0.0448, 0.0498, 0.0548, D0, "美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，2026 年 CSV，10 Yr 欄）：2026-12-18 為 4.98%%（12-17 為 4.99%%）；共用檔 software_ai/data/market_params_%s.json 的 US 列為 %.2f%%（%s），本模型改取與現價同日的財政部讀數、不改共用檔；區間 ±0.5 個百分點" % (PX.DATE, MP_SH["value"] * 100, MP_SH["date"]))
 add("rf_date", "無風險利率資料日期", "日期", None, datetime.date(2026, 12, 18), None, D0, "美國財政部殖利率曲線 2026-12-18")
 add("data_date", "資料截止日（市場輸入）", "日期", None, PXD, None, D0, "市場輸入截止日（現價、rf、同業 P/S）；財報最新季為 Q3 2026（截至 2026-09-30，2026-10-27 公布）；2026-12-21 查 SEC EDGAR 申報清單（data.sec.gov submissions），10-Q 之後只有 8-K（2026-11-16／17 發債、2026-11-17 董事任命、2026-11-18 發債完成），沒有新季度實績")
 add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 24), None, D0, "本版建置日")
@@ -219,7 +219,7 @@ add("g_rat", "Ratings 營收成長（FY2027 起；不受通用代理替代，與
 add("g_idx", "Indices 營收成長（FY2027 起；資產連動費、交易所衍生品與授權；不受通用代理替代）", "比例/年", 0.04, 0.08, 0.11, AS, "FY2023→FY2025 年增 16%→14%（1,403→1,628→1,850）、9M 2026 +19%；資產連動費隨市場與資金流（ETF 規模 6.5 兆美元、淨流入逾 6,000 億，CFO 與 CEO，Interested-party）；基準 8% 不假設市場持續大漲；費率壓縮為非 AI 風險")
 add("g_idx27", "Indices FY2027 額外成長：Cboe 新授權合約", "比例", 0.0, 0.02, 0.02, IP, "公司 2026-12-08 於 Goldman Sachs 金融服務會議稱 Cboe 新合約 2027 年多貢獻約 2 個百分點（第三方會議摘要：https://quartr.com/events/s-p-global-inc-spgi-goldman-sachs-2026-u-s-financial-services-conference_3eENuvLC；未取得逐字稿）；只加在 FY2027 一年，之後留在營收基期內；低端 0＝不採", "公司管理層說法")
 add("tok_k", "每 1,000 美元 AI 產品營收對應的年 token 量", "M token／US$1k", 10, 30, 100, AS, "公司未揭露 token 量或推論成本（未找到）；沿用專業資訊樣板（RELX、Thomson Reuters）基準 30；SPGI 的 AI 通路有相當部分是把資料交給客戶自己的模型（MCP、LLM-ready API），推論由客戶付費，故實際可能偏低；承重 Assumed")
-add("ptok", "向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合；類比）", "US$/M token", PT_LO, PT_BASE, PT_HI, AN, "Tokenomics v22.5：IF_PriceFresh／Cached／Out_Sol 依 IF_TaskTokFresh／Cached／Dec 的 workload E 加權＝%.4f；低端＝Luna 層級同組合 %.4f；高端＝Sol workload D 輸出佔比高的組合 %.4f（上界：只動成本一邊）。SPGI 向誰、以何價購買未揭露，故標類比" % (PT_BASE, PT_LO, PT_HI))
+add("ptok", "向模型商購買的每百萬 token 混合價（Sol 層級、workload E 的新鮮／快取／輸出組合；類比）", "US$/M token", PT_LO, PT_BASE, PT_HI, AN, "Tokenomics v22.6：IF_PriceFresh／Cached／Out_Sol 依 IF_TaskTokFresh／Cached／Dec 的 workload E 加權＝%.4f；低端＝Luna 層級同組合 %.4f；高端＝Sol workload D 輸出佔比高的組合 %.4f（上界：只動成本一邊）。SPGI 向誰、以何價購買未揭露，故標類比" % (PT_BASE, PT_LO, PT_HI))
 add("px_dec", "每百萬 token 市場價逐年變動（FY2027 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準 0（不降價，保守）；低端每年降 25%")
 SC = {
     "rho": ("客戶使用量被通用代理替代的年縮減率（以 Market Intelligence 暴露＝1.00 計；FY2027 起）", "比例/年", 0.005, 0.015, 0.04, AS, "無揭露；到目前為止 MI 有機成長未見放緩（9M 2026 +7%、ACV 約 6.5% 且由 6% 上升，Verified／Interested-party）；同業 FactSet P/S 4.3 倍、市場對終端被替代的擔憂見於倍數，但不是營運證據；三情境以替代率分化", ""),
@@ -236,7 +236,7 @@ for _k, _v in SETS.items():
             INP[_i] = _row[:4] + ((datetime.date.fromisoformat(_v) if isinstance(_v, str) else _v),) + _row[5:]
 
 ws = SH["In"]
-ws["A1"] = "S&P Global 個股模型 v0.2 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M（US GAAP），會計年度＝曆年（FY2026＝2026-01-01～2026-12-31）；持續經營口徑（Mobility 2026-07-01 分拆，列終止營業）。"
+ws["A1"] = "S&P Global 個股模型 v0.3 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M（US GAAP），會計年度＝曆年（FY2026＝2026-01-01～2026-12-31）；持續經營口徑（Mobility 2026-07-01 分拆，列終止營業）。"
 ws["A2"] = "基準欄 E 進主模型；D／F（敏感度低／高）只用於 Sens 頁一次動一個參數，不進目標價。情境專屬列（鍵尾 _A／_B／_C）由「情境驅動對照」節並列。本版未做事前驗證。"
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因"], 1):
     c = ws.cell(3, j, h); c.font = BOLD; c.fill = HDR
@@ -748,7 +748,7 @@ for i, (nm, tk, acc, ls) in enumerate(PEERS):
 vrow("pe_med", "同業中位數 P／S（TTM）", f"=MEDIAN(B{VR['pe1']}:B{VR['pe6']})")
 vrow("pe_n", "家數", f"=COUNT(B{VR['pe1']}:B{VR['pe6']})"); V[f"B{VR['pe_n']}"].number_format = "0"
 r_ = VR["pe_own"]; V.cell(r_, 1, "S&P Global 自身（%s）P／S（市值＝現價×評價股數；TTM 營收取持續經營口徑 14,546，見 Q 頁；資料商統計頁 TTM 16.29B 含已分拆的 Mobility，不採）" % PXS)
-V.cell(r_, 3, f"={I('px')}*B{VR['sh']}"); V.cell(r_, 4, f"=Q!B{QQ['ttm']}"); V.cell(r_, 2, f"=C{r_}/D{r_}")
+V.cell(r_, 3, f"={I('px')}*B{VR['shb']}"); V.cell(r_, 4, f"=Q!B{QQ['ttm']}"); V.cell(r_, 2, f"=C{r_}/D{r_}")
 V.cell(r_, 5, PXD).number_format = "yyyy-mm-dd"; V.cell(r_, 6, "US GAAP"); V.cell(r_, 7, "營業租賃不計入債務")
 vrow("pe_ratio", "本公司現行 P／S ÷ 同業中位數", f"=B{VR['pe_own']}/B{VR['pe_med']}")
 vrow("pe_reval", "調整後 Comparable 需要的相對重估（rel_mult ÷ 本公司現行相對值 − 1；僅供對照）", f"={I('cm_adj')}/B{VR['pe_ratio']}-1")
@@ -927,7 +927,7 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------------------------------------------------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out_Luna／Terra／Sol、IF_TaskTokFresh／Cached／Dec、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.5.json；tk_names.txt）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out_Luna／Terra／Sol、IF_TaskTokFresh／Cached／Dec、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.6.json；tk_names.txt）"),
             ("研究包", "software_ai/spgi/data/research_spgi.md、facts_spgi.csv"),
             ("公司申報", "S&P Global Q3 2026 業績新聞稿（2026-10-27）與 10-Q（2026-10-28）；2026-07-06 重編新聞稿與備考財務報表（8-K/A）；2026-07-01 分拆完成新聞稿；FY2025 Form 10-K（2026-02-11）；2026-11-16 發債新聞稿；2026-09-29 股利新聞稿"),
             ("同業倍數", "software_ai/data/relmult_hist/out/" + PPF + "（來源檔 peer_ps.d/" + PPDATE + "/spgi.csv；價格＝" + PXF + PP_XTRA.replace("markets/invest_map/data/", "") + "）；歷史相對倍數 out/spgi.json（方法 " + RM_METHOD + "；本版新建 raw/MSCI.txt、ICE.txt、LSEG.txt）"),
@@ -964,7 +964,7 @@ Rm["A13"] = (f'="S&P Global："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方報告分部四個（Ratings、Indices、Energy、Market Intelligence）；Mobility 2026-07-01 分拆為 Mobility Global，所有期間列終止營業；2026-07-06 重編把 451 Research 與 Maritime & Trade 由 MI 移到 Energy。Ratings 與 Indices 不受通用代理替代，預測與 AI 命題分開。"
 Rm["A16"] = "命題變數（客戶指數、年費溢價 prem、AI 占 ACV 比例 s（MI、Energy 各自）、暴露係數 e、tok_k）為本模型自建，標「待 unit_economics 擴充」；公司不揭露 MI 席位或客戶數，營收只能以指數表示；AI 產品占比未揭露（只有對成長貢獻約 0.5 個百分點的口述）。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.5 快照（價格為 IF_Price*_Sol 依 workload 混合，標類比），不自行估 token 價格；公司未揭露推論成本，tok_k 為承重 Assumed。"
+Rm["A17"] = "推論成本只讀 Tokenomics v22.6 快照（價格為 IF_Price*_Sol 依 workload 混合，標類比），不自行估 token 價格；公司未揭露推論成本，tok_k 為承重 Assumed。"
 Rm["A18"] = "未做事項：事前驗證（本版跳過）；三層基準協調不適用：非 Siliconomics 覆蓋；Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照不適用：S&P Global 不自建算力；併購、處分與 Capital IQ 策略檢討不入預測。"
 Rm["A19"] = (f'="DCF（股票薪酬加回）每股價值（情境 B，評價日）"&TEXT({VB("sb_vps0","D")},"0.00")&" 美元、目標價（情境加權）"&TEXT({VB("sb_tp")},"0.00")&" 美元（相對現價 "&TEXT({VB("sb_up")},"0.0%")&"），不加回的 DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&" 美元；僅作對照，不進加權目標價。"')
 Rm["A20"] = "市場資料日期"

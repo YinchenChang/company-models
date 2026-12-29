@@ -17,8 +17,8 @@ PXC = PX.close("NINTENDO"); PXR = PX.rf("JP")          # 全批統一市場輸�
 PXDS = PXC["date"]; PXDD = datetime.date.fromisoformat(PXDS)
 OVR = {k: float(v) for k, v in (s.split("=", 1) for s in A.set)}   # px_date 以 YYYYMMDD 指定（拆解表的舊日期案）
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
-VER = "v0.2"; VDATE = "2026-12-24"
-TKF = "data/tokenomics_snapshot_v22.5.json"
+VER = "v0.3"; VDATE = "2026-12-29"
+TKF = "data/tokenomics_snapshot_v22.6.json"
 def _bid():
     h = hashlib.sha256()
     for fn in ["build_nintendo.py", "data/facts_nintendo.json", TKF, "../data/relmult_hist/out/nintendo.json", f"../data/relmult_hist/out/peer_ps_{PX.DATE}_nintendo.json", "../data/tools/px.py", os.path.relpath(PX.CLOSES_FILE, HERE), os.path.relpath(PX.PARAMS_FILE, HERE)]:
@@ -127,11 +127,11 @@ inp("sh_now", "流通股數（2026-09-30＝評價日；發行 1,287.260 減庫�
 inp("cash_0", "現金及存款（2026-09-30；決算短信）", "¥B", None, fv("cash.h127"), None, "Verified", fsrc("cash.h127"), "受限現金未揭露；存款含原始到期日超過 90 天者（屬短期投資，計入）")
 inp("sec_0", "有價證券（短期；2026-09-30）", "¥B", None, fv("sec.h127"), None, "Verified", fsrc("sec.h127"), "資產負債表流動資產「Securities」；計入")
 inp("inv_bk", "投資有價證券帳面值（非流動；含關聯公司；2026-09-30）", "¥B", None, fv("invsec.h127"), None, "Verified", fsrc("invsec.h127"))
-inp("aff_bk", "其中非連結子公司及關聯公司帳面值（含 The Pokémon Company；2026-03-31）", "¥B", None, fv("aff.fy26"), None, "Verified", fsrc("aff.fy26"), "2026-09-30 的拆分未揭露，沿用 3 月底值")
+inp("aff_bk", "其中非連結子公司及關聯公司帳面值（含 The Pokémon Company；2026-09-30 推算）", "¥B", None, fv("aff.h127"), None, "Derived", fsrc("aff.h127"), "拆分只在年報揭露；由 3 月底 278.251 滾到 9 月底，與投資有價證券總額同日，避免上半年的增加同時算進帳面與權益法倍數")
 inp("eq_inc", "權益法投資收益五年平均（FY2022–FY2026）", "¥B", None, round(sum(fv(f"eqinc.fy{y}") for y in range(2022, 2027)) / 5000, 3), None, "Derived", fsrc("eqinc.fy2026"), "五年為 26.7、26.6、30.1、35.1、82.8；最近一年由 Pokémon 新作推高，取五年平均")
 inp("eq_mult", "權益法投資收益的估值倍數（本益比）", "倍", 10.0, 15.0, 25.0, "Assumed", "自設；The Pokémon Company 未上市，沒有市場價格", "約 6.9 倍即等於帳面值；上市遊戲同業本益比多在 20 倍以上")
 inp("inv_v", "投資有價證券估值（關聯公司帳面值換成權益法收益五年平均 × 倍數，其餘照帳面）", "¥B", 510.0, "=inv_bk-aff_bk+eq_inc*eq_mult", 1510.0, "Assumed", "權益法投資收益不在 FCFF 內，只計帳面值會漏掉這塊價值", "低＝全部按帳面值（v0.1 的做法）；高＝帳面值加 10 倍近期年收益 100 十億日圓")
-inp("fin_lease", "租賃負債（2026-03-31：流動 1.895＋非流動 5.617；有價證券報告書借入金等明細表；半期報告書未讀，2026-09-30 數字未取）", "¥B", None, fv("lease.fy26"), None, "Verified", fsrc("lease.fy26"), "無短期借入金、無社債；決算短信簡明資產負債表未單列；2026-03-31 數字當評價日近似")
+inp("fin_lease", "租賃負債（2026-03-31：流動 1.895＋非流動 5.617；有價證券報告書借入金等明細表；半期報告書沒有單列）", "¥B", None, fv("lease.fy26"), None, "Verified", fsrc("lease.fy26"), "無短期借入金、無社債；決算短信簡明資產負債表未單列；2026-03-31 數字當評價日近似")
 inp("debt_0", "借款（資產負債表無借款科目；資料商稱無負債）", "¥B", None, fv("debt.h127"), None, "Derived", fsrc("debt.h127"))
 inp("mi_0", "非控制權益（2026-09-30）", "¥B", None, fv("mi.h127"), None, "Verified", fsrc("mi.h127"), "G8：只在 DCF 股權橋扣一次；Comparable 用市值口徑的 P/S，不再扣（v0.2 更正）")
 inp("div_int", "FY3/2027 中間股利（每股；已公告，基準日 2026-09-30，2026-12 支付）", "日圓", None, fv("dps.int27"), None, "Verified", fsrc("dps.int27"))
@@ -211,8 +211,8 @@ inp("tpd", "每名員工每年 AI 工具任務數", "任務/人年", 200.0, 1500
 sec("F. 稅、股東回饋與現金流")
 inp("te", "有效稅率（所得稅 ÷ 稅前；FY3/2026 25.4%、FY3/2025 25.1%、FY3/2024 27.9%、FY3/2023 28.0%；FY2027 上半期 26.5%）", "比率", 0.24, 0.26, 0.29, "Derived", "決算短信：FY3/2026 144,101 ÷ 568,194", "")
 inp("payout", "配息率（占歸屬淨利）", "比率", 0.50, 0.60, 0.70, "Interested-party", fsrc("div.policy"), "FY3/2026 實際 59.6%、FY3/2025 50.1%、FY3/2024 50.1%；公司 FY3/2027 預告 162 日圓＝指引 EPS 268.90 的 60.2%")
-inp("sbc_r", "股票薪酬占營收（明確期最後一年；公司未揭露股票薪酬，G13：超過 15% 才適用，本模型不適用）", "比率", None, 0.0, None, "Assumed", "未找到：決算短信與 Annual Report 無股票薪酬科目（日本企業多以現金薪酬與員工股票信託，未見費用化揭露；有價證券報告書未讀）", "G13 量測：未揭露，無法量測占比；以 0 計，並以 sbc_ab 對照")
-inp("sbc_ab", "股票薪酬加回對照（占營收；只作對照，不進加權目標價）", "比率", 0.0, 0.001, 0.003, "Assumed", "未找到股票薪酬；對照值沿用 Capcom 樣板（0.1%）以便並列", "")
+inp("sbc_r", "股票薪酬占營收（明確期最後一年；金額極小，G13：超過 15% 才適用，本模型不適用）", "比率", None, 0.0, None, "Assumed", "有價證券報告書第 40–42 頁：董事限制型股票 FY2026 費用 85 百萬日圓，占營收 0.004%", "G13 量測：占比 0.004%，以 0 計")
+inp("sbc_ab", "股票薪酬加回對照（占營收；只作對照，不進加權目標價）", "比率", 0.0, 0.0000367, 0.003, "Verified", "有價證券報告書：FY2026 費用 85 百萬日圓 ÷ 營收 2,313 十億日圓", "")
 inp("bb", "庫藏股買回（每年）", "¥B", 0.0, 0.0, 100.0, "Assumed", "FY3/2026 買回 99.9（2026-03）；FY3/2025、FY3/2024 為 0；FY2027 上半期無買回公告", "")
 inp("dan_r", "折舊攤銷占營收（現金流量表口徑）", "比率", 0.006, 0.008, 0.012, "Derived", "FY3/2022–26：0.6%／0.7%／1.1%／1.3%／0.7%", "")
 inp("capex_r", "資本支出占營收（現金流量表口徑）", "比率", 0.008, 0.013, 0.030, "Derived", "FY3/2022–26：0.4%／1.4%／1.0%／1.6%／1.2%；決算說明資料口徑 FY3/2026 2.1%、公司 FY2027 計畫 3.7%（Interested-party）為高案依據", "")
@@ -460,7 +460,7 @@ def v3(f, fmt="#,##0.00"): return [f(s) for s in "ABC"]
 CC = lambda s: "BCD"["ABC".index(s)]
 vr("rf", "無風險利率 rf", "=rf", fmt="0.00%", note=f"日本 10 年期公債 {PXR['date']}（財務省；逾期與否見 README 市場資料日期）；讀 market_params_{PX.DATE}.json")
 vr("ke", "股權成本 ke＝rf＋β×ERP", "=rf+beta*erp", fmt="0.00%")
-vr("wacc", "WACC（無借款，權重全為股權；含 wacc_adj）", "=B%d+wacc_adj" % VR["ke"], fmt="0.00%", note="kd 不適用：無借款、無社債；租賃 7.512 十億日圓（2026-03-31，有價證券報告書），半期報告書未讀（見 In）")
+vr("wacc", "WACC（無借款，權重全為股權；含 wacc_adj）", "=B%d+wacc_adj" % VR["ke"], fmt="0.00%", note="kd 不適用：無借款、無社債；租賃 7.512 十億日圓（2026-03-31，有價證券報告書；見 In）")
 vr("ronic", "RONIC（＝WACC，新投資價值中性）", "=B%d" % VR["wacc"], fmt="0.00%")
 vr("stub", "評價日到 FY2027 年底（2027-03-31）的年數", "=(DATE(2027,3,31)-val_date)/365", fmt="0.000")
 vr("ytp", "評價日到目標時點的年數", "=(tp_date-val_date)/365", fmt="0.000")
@@ -773,7 +773,7 @@ rd("sp4", '""')
 rd("h_na", '"不適用說明"', formula=True)
 rd("na1", '"不適用：Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照：任天堂不自建 AI 算力，AI 成本以向模型商購買的 token 計（員工工具）。"')
 rd("na2", '"不適用：三層協調（Coord 頁、對帳中旗標、兩讀數）：非 Siliconomics 覆蓋。"')
-rd("na3", '"股數：流通股 1,152.919 百萬股（發行減庫藏）；稀釋證券未見揭露（稀釋 EPS 列「—」）；ASR、可轉債：無。淨債務：租賃 7.512 十億日圓（2026-03-31，有價證券報告書），無借款、無社債；半期報告書未讀。"')
+rd("na3", '"股數：流通股 1,152.919 百萬股（發行減庫藏）；稀釋證券未見揭露（稀釋 EPS 列「—」）；ASR、可轉債：無。淨債務：租賃 7.512 十億日圓（2026-03-31，有價證券報告書），無借款、無社債；半期報告書沒有單列租賃負債。"')
 rd("na4", '"本版未做先驗。"')
 rd("unit", '"本次產業的單位經濟原型（遊戲，硬體＋軟體平台）：硬體營收＝各機型台數 × 單價（世代循環）；軟體營收＝平均安裝基數 × 每台年購買本數 × 每本營收（第一方全額、第三方權利金、數位）；IP 相關收入（電影、權利金）另列；AI 增量＝研發費節省，AI 侵蝕＝AI 供給造成每本營收與注意力下降，推論成本＝員工工具用量；變數待 unit_economics 擴充；詳見 repo README。"')
 rd("nf", '"未找到／未查：各機型硬體營收與單價（公司不揭露，分不出來）；第一方與第三方軟體營收各自金額；AI 營收、AI 專案成本與推論成本；股票薪酬；半期報告書的租賃負債（2026-09-30；以 2026-03-31 的 7.512 近似）；第二個 Beta 來源（investing.com 抓取失敗）；關稅退款日圓金額原檔（公司說明約 300 百萬美元）；The Pokémon Company 帳面值明細；FY2028 營收共識；盈餘型同業倍數；各說明資料 PDF 為 WebFetch 摘要模型轉錄，未逐字人工核對（curl 被拒）。"')

@@ -145,9 +145,9 @@ SINGLE = {
 }
 NOTFOUND = ["年度 Platform／Content 分部營收 FY2021–FY2024（DART 事業報告書未查；4Q24 原報 Platform 1,049.1、Content 910.1 見研究包）", "FY2021 營業利益", "1Q25–2Q25 與 4Q24 的 Talk Biz 廣告／商務拆分（只有 3Q25 起的簡報圖表讀值）",
             "廣告曝光量、每次曝光營收、Talk DA 與 Business Message 各自金額（只有成長率）", "Mobility、Pay 各自營收（Platform Others 合計以外）", "AI 服務月活實績與每次互動 token 量（公司只給 2026 年底 1,000 萬目標）",
-            "法定申報封面股數與庫藏股股數（DART 未查）；RSU、選擇權明細", "非控制權益組成（Kakao Pay、Kakao Mobility、SM Entertainment 各自帳面）", "權益法投資帳面價值（Kakao Bank 等）",
+            "非控制權益組成（Kakao Pay、Kakao Mobility、SM Entertainment 各自帳面）",
             "分部（Platform、Content）營業利益", "第二來源 β（Yahoo）", "FY2026／FY2027 營業利益與 EPS（GAAP）共識", "營運資金歷史比率（只有 StockAnalysis 6 季，含金融子公司）", "3Q26 財報後共識與目標價（只取得財報前）",
-            "FY2026 指引的基準年口徑", "現金組成（待查）：Kakao Pay 證券客戶資金、受限現金與可上繳比例，缺哪個數字：合併現金 8,187 中客戶資金與受限金額"]
+            "FY2026 指引的基準年口徑", "子公司現金可上繳母公司的比例"]
 
 
 def facts_rows():
