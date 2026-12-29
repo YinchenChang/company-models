@@ -60,10 +60,10 @@ if has("tv_alt", "高"):
 A("")
 A("無須阻擋發布。")
 txt = "\n".join(lines)
-kq = json.load(open(os.path.join(HERE, "data", "kreq_v02.json"), encoding="utf-8"))
+kq = json.load(open(os.path.join(HERE, "data", "kreq_v03.json"), encoding="utf-8"))
 def fmt(x): return ("%.3g" % x) if isinstance(x, (int, float)) else str(x)
 rr = [r for r in kq["rows"] if r["label"].startswith("相對倍數")]
-if rr: txt += "\n\n- 反解（`kreq_v02.json`）：加權目標價＝現價需 `rel_mult`＝%s（基準 %s）。" % (fmt(rr[0]["solved"]), fmt(rr[0]["base"]))
+if rr: txt += "\n\n- 反解（`kreq_v03.json`）：加權目標價＝現價需 `rel_mult`＝%s（基準 %s）。" % (fmt(rr[0]["solved"]), fmt(rr[0]["base"]))
 rng = {"每 1,000": ("tok_k", "%.0f"), "每百萬 token": ("ptok", "%.2f"), "Ratings": ("g_rat", "%.3f"), "永續成長": ("g_tv", "%.3f")}
 parts = []
 for r in kq["rows"]:

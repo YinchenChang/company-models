@@ -60,12 +60,12 @@ if has("tv_alt", "高"):
 A("")
 A("無須阻擋發布。")
 txt = "\n".join(lines)
-kq = json.load(open(os.path.join(HERE, "data", "kreq_v02.json"), encoding="utf-8"))
+kq = json.load(open(os.path.join(HERE, "data", "kreq_v03.json"), encoding="utf-8"))
 def kr(prefix):
     rr = [r for r in kq["rows"] if r["label"].startswith(prefix)]
     return rr[0] if rr else None
 rr = kr("相對倍數")
-if rr: txt += "\n\n- 反解（`kreq_v02.json`）：加權目標價＝現價需 `rel_mult`＝%s（基準 %s）。" % (("%.2f" % rr["solved"]) if isinstance(rr["solved"], (int, float)) else rr["solved"], ("%.2f" % rr["base"]) if isinstance(rr["base"], (int, float)) else rr["base"])
+if rr: txt += "\n\n- 反解（`kreq_v03.json`）：加權目標價＝現價需 `rel_mult`＝%s（基準 %s）。" % (("%.2f" % rr["solved"]) if isinstance(rr["solved"], (int, float)) else rr["solved"], ("%.2f" % rr["base"]) if isinstance(rr["base"], (int, float)) else rr["base"])
 others = [r for r in kq["rows"] if not r["label"].startswith("相對倍數")]
 rng = {"每 1,000": ("tok_k", "%.0f"), "每百萬 token": ("ptok", "%.2f")}
 parts = []

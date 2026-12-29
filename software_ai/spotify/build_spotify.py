@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spotify Technology（NYSE SPOT）個股模型 v0.2：命題（Premium 訂閱數與提價能否持續、毛利率能否擴張；AI 生成音樂壓低版稅占比或稀釋平台內容）
+"""Spotify Technology（NYSE SPOT）個股模型 v0.3：命題（Premium 訂閱數與提價能否持續、毛利率能否擴張；AI 生成音樂壓低版稅占比或稀釋平台內容）
 ＋營收分部（Premium＝訂閱數 × ARPU；Ad-Supported＝廣告 MAU × 廣告 ARPU）＋版稅結構（音樂版稅＋其他營收成本）→ 損益 → DCF／P/S 主腿 → 目標價（美元，每股）。
 
 用法：
@@ -18,14 +18,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_spotify as FN  # noqa: E402
 
-VER = "0.2"
+VER = "0.3"
 PXDATE = FN.PXDATE
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
 DATADATE = datetime.date(2026, 12, 21)
-BUILDDATE = datetime.date(2026, 12, 24)
+BUILDDATE = datetime.date(2026, 12, 29)
 FYE26 = datetime.date(2026, 12, 31)
-VDATE = os.environ.get("VDATE", "20261224")
+VDATE = os.environ.get("VDATE", "20261229")
 
 args = sys.argv[1:]
 OUT = args[0]
@@ -113,6 +113,7 @@ inp("sh_val", "評價日股數（流通股＋選擇權庫藏股法增量＋RSU�
 inp("cash_c", "現金及約當現金（2026-09-30）", "百萬歐元", None, sg("cash")[1], None, "Verified", sg("cash")[5], "", "#,##0")
 inp("sti", "短期投資（2026-09-30）", "百萬歐元", None, sg("sti")[1], None, "Verified", sg("sti")[5], "", "#,##0")
 inp("lti", "長期投資（騰訊音樂約 9% 股權 990＋其他 76；公允價值）", "百萬歐元", None, sg("lti_tme")[1] + sg("lti_oth")[1], None, "Verified", sg("lti_tme")[5], "非營運資產，股權橋加回；出售時的稅負未扣（未找到稅基）", "#,##0")
+inp("lease_r", "應收融資租賃款（轉租辦公室；流動 11＋非流動 69；2026-09-30）", "百萬歐元", None, 80, None, "Verified", "2026 年第 3 季期中報告（6-K，2026-10-22）附註 7", "轉租的本金與利息不在營業利益與 FCFF 內，既然扣了全部租賃負債，這一筆要加回", "#,##0")
 inp("lease_l", "租賃負債（2026-09-30；IFRS 16）", "百萬歐元", None, sg("lease_l")[1], None, "Verified", sg("lease_l")[5], "租賃本金付款列籌資活動、不在 FCFF 內，所以股權橋扣除", "#,##0")
 inp("exch", "可交換票據（2026-09-30；Q1'26 已償還）", "百萬歐元", None, sg("exch")[1], None, "Verified", sg("exch")[5], "", "#,##0")
 inp("debt0", "有息負債合計（租賃負債＋可交換票據）", "百萬歐元", None, "=@lease_l@+@exch@", None, "Derived", "上列兩項；無銀行借款與公司債", "期後無已宣告未付股利（公司不發股利）；企業併購的遞延對價列在應計費用、金額小（2025 年付 9），不另扣", "#,##0")
@@ -754,7 +755,7 @@ for s in "ABC":
         put(DC, f"{c}{rows['wc']}", f"=(PL!{c}{R['rev']}-PL!{p}{R['rev']})*{I('wc_k')}", None, None, "#,##0.0")
         put(DC, f"{c}{rows['fcff']}", f"={c}{rows['nopat']}+{c}{rows['da']}-{c}{rows['cx']}-{c}{rows['wc']}", None, None, "#,##0.0")
         if j == 3:
-            put(DC, f"{c}{rows['stub']}", f"=Q!O{QROW['oi']}-MAX(0,Q!O{QROW['oi']})*{I('tax')}+Q!O{QROW['da']}-Q!O{QROW['capex']}-{I('lease_pct')}*Q!O{QROW['rev']}", None, None, "#,##0.0")
+            put(DC, f"{c}{rows['stub']}", f"=Q!O{QROW['oi']}-MAX(0,Q!O{QROW['oi']})*{I('tax')}+Q!O{QROW['da']}-Q!O{QROW['capex']}-{I('lease_pct')}*Q!O{QROW['rev']}-{c}{rows['wc']}*{c}5", None, None, "#,##0.0")
             put(DC, f"{c}{rows['pv']}", f"={c}{rows['stub']}*{c}$7", None, None, "#,##0.0")
         else:
             put(DC, f"{c}{rows['pv']}", f"={c}{rows['fcff']}*{c}$7", None, None, "#,##0.0")
@@ -815,7 +816,7 @@ for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"]):
 r += 1
 for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝MAX(0, FY2032 NOPAT x (1 + g))（持續虧損不外推到永續）"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − 再投資旗標 x g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
                ("tvsh", "永續價值占 EV（EV ≤ 0 時顯示 N/M）"), ("evf", "加權用企業價值 EV（下限 0＝MAX(0, EV)；G9 第 1 條，預設、可撤回：In 頁 ev_floor 改 0；原始讀數見 EV 列）"), ("ncash", "＋現金及短期投資（2026-09-30）"),
-               ("lti", "＋長期投資（騰訊音樂股權等，公允價值）"), ("debt", "− 租賃負債（有息負債）"), ("eqv", "股權價值（百萬歐元）"), ("shv", "每股價值（美元，評價日；歐元每股 x EURUSD）"), ("shvf", "加權用每股價值（美元，評價日；以加權用 EV 計）"),
+               ("lti", "＋長期投資（騰訊音樂股權等，公允價值）與應收融資租賃款"), ("debt", "− 租賃負債（有息負債）"), ("eqv", "股權價值（百萬歐元）"), ("shv", "每股價值（美元，評價日；歐元每股 x EURUSD）"), ("shvf", "加權用每股價值（美元，評價日；以加權用 EV 計）"),
                ("nonop_ps", "其中非營運資產每股（美元；現金＋長期投資 − 租賃負債）"), ("dcf12", "DCF 情境價值推到 12 個月後（美元；加權用每股價值 x (1+ke) − 股利）"),
                ("tvck", "終值假設是否自洽（DCF 規格 v1.1 檢查列）：終端年（FY2032）EBIT 為正且情境企業價值排序 A≥B≥C")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
@@ -912,7 +913,7 @@ for s in "ABC":
     put(V, f"{c}{VR['tvsh']}", f'=IF({c}{VR["ev"]}<=0,"N/M",{c}{VR["pvtv"]}/{c}{VR["ev"]})', None, None, "0.0%")
     put(V, f"{c}{VR['evf']}", f"=IF({I('ev_floor')}=1,MAX(0,{c}{VR['ev']}),{c}{VR['ev']})", None, None, "#,##0.0")
     put(V, f"{c}{VR['ncash']}", f"={I('cash_c')}+{I('sti')}", None, None, "#,##0.0")
-    put(V, f"{c}{VR['lti']}", f"={I('lti')}", None, None, "#,##0.0")
+    put(V, f"{c}{VR['lti']}", f"={I('lti')}+{I('lease_r')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['debt']}", f"=-{I('debt0')}", None, None, "#,##0.0")
     put(V, f"{c}{VR['eqv']}", f"={c}{VR['ev']}+{nsum}", None, None, "#,##0.0")
     put(V, f"{c}{VR['shv']}", f"={c}{VR['eqv']}/{I('sh_val')}*{FXI}", None, None, "0.00")
@@ -983,7 +984,7 @@ RBd, DB = PR["B"], DR["B"]
 yrs_c = [CL[5], CL[6], CL[7], CL[8], CL[9]]
 put(RV, f"B{RVR['px']}", f"={I('px')}", None, None, "0.00")
 put(RV, f"B{RVR['eqt']}", f"=Val!B{VR['emkt']}", None, None, "#,##0")
-put(RV, f"B{RVR['evr']}", f"=B{RVR['eqt']}/{FXI}-{I('cash_c')}-{I('sti')}-{I('lti')}+{I('debt0')}", None, None, "#,##0")
+put(RV, f"B{RVR['evr']}", f"=B{RVR['eqt']}/{FXI}-{I('cash_c')}-{I('sti')}-{I('lti')}-{I('lease_r')}+{I('debt0')}", None, None, "#,##0")
 
 
 def ev_expr(m):
@@ -1247,7 +1248,7 @@ DIR_BANNER = ("方向未定（兩讀數評等落在不同級距）：" + DIR_TXT
 PB_ = PR["B"]
 put(RD, "A1", FX("Spotify（SPOT）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), "（本版未預設投資觀點；Tokenomics：不適用）"))
-put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.2（{BUILDDATE.isoformat()}）：納入公司 2030 目標（成長與營業費用率基準往目標移動約一半）；相對倍數成長比改用前瞻、與 DCF 同一個成長率；同業比較改除以流通股數；現金流補扣新增租賃。v0.1（2026-12-21）：樣板＝Netflix v0.1（訂閱＋廣告的串流樣板；版面、檢查與流程）；依 G16 規則與 DCF 標準規格 v1.1.4。會計年度＝曆年：FY2026E＝前三季實績（Q1'26–Q3'26）＋第四季預測。報表歐元，每股價值以現價日 EURUSD 換成美元。"
+put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.3（{BUILDDATE.isoformat()}）：股權價值加回轉租辦公室的應收融資租賃款 80 百萬歐元；評價日後的 2026 年第 4 季現金流補上營運資金流入。v0.2（2026-12-21）：納入公司 2030 目標（成長與營業費用率基準往目標移動約一半）；相對倍數成長比改用前瞻、與 DCF 同一個成長率；同業比較改除以流通股數；現金流補扣新增租賃。v0.1（2026-12-21）：樣板＝Netflix v0.1（訂閱＋廣告的串流樣板；版面、檢查與流程）；依 G16 規則與 DCF 標準規格 v1.1.4。會計年度＝曆年：FY2026E＝前三季實績（Q1'26–Q3'26）＋第四季預測。報表歐元，每股價值以現價日 EURUSD 換成美元。"
               f"市場輸入建置時讀資料檔：SPOT 與 EURUSD {PXD} 收盤（Yahoo Finance）、德國 10 年期公債 {RF['value']:.2%}（{RF['date']}，Trading Economics；Bundesbank 前一日 3.19%；歐元現金流用歐元 rf）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（成長比用模型 FY2027E 年增 ÷ 同業共識 FY2027 年增；資料庫近四季版 geo_base {RMG['geo_base']:.3f} 與獲利期窗口列敏感度）。"
               "營收拆兩個報告分部：Premium＝訂閱數 x ARPU、Ad-Supported＝廣告 MAU x 廣告 ARPU；營收成本拆成音樂版稅與其他營收成本。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%。")
 put(RD, "A3", FX("命題（營運因果）：(1) 對上投資主軸——軟體地圖「內容、串流與 IP」次產業，AI 方向「分歧」。受益面：AI 生成音樂讓曲目供給暴增，若播放能導向低費率或自有內容（市集計畫、AI 音樂政策），音樂版稅占營收可下降；毛利率 FY2023 25.6% → FY2025 32.0% → 2026 前三季 33.1%（Verified）持續改善，原因可能是版稅結構（推論：公司只說營收成長超過音樂成本，未揭露版稅占比）。"

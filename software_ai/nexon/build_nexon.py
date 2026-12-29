@@ -15,8 +15,8 @@ PXC = PX.close("NEXON"); PXR = PX.rf("JP"); PXF = PX.fx("USDJPY"); PXK = PX.fx("
 PXDS = PXC["date"]; PXDD = datetime.date.fromisoformat(PXDS)
 OVR = {k: float(v) for k, v in (s.split("=", 1) for s in A.set)}
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
-VER = "v0.2"; VDATE = "2026-12-24"
-TKFILE = "data/tokenomics_snapshot_v22.5.json"
+VER = "v0.3"; VDATE = "2026-12-29"
+TKFILE = "data/tokenomics_snapshot_v22.6.json"
 def _bid():
     h = hashlib.sha256()
     for fn in ["build_nexon.py", "data/facts_nexon.json", TKFILE, "../data/relmult_hist/out/nexon.json", f"../data/relmult_hist/out/peer_ps_{PX.DATE}_nexon.json", "../data/tools/px.py", os.path.relpath(PX.CLOSES_FILE, HERE), os.path.relpath(PX.PARAMS_FILE, HERE)]:
@@ -127,13 +127,14 @@ inp("px_date", "股價基準日（現價日）", "日期", None, PXDD, None, "Ve
 inp("val_date", "評價日（最近可得資產負債表日：2026 年第 3 季末）", "日期", None, D(2026, 9, 30), None, "Verified", fsrc("bs.cash.q326"))
 inp("tp_date", "目標時點＝EDATE(股價基準日,12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條")
 inp("px", f"現價（{PXDS} 收盤）", "日圓", None, PXC["close"], None, "Verified", f"software_ai/data/px/closes_{PX.DATE}.csv 列 NEXON（{PXDS}；Yahoo Finance 日線收盤，未還原股利，經 data/tools/px.py）；2026-09-30 基準日已除特別股利 415 日圓，現價為除息後價格")
-inp("sh_now", "評價日流通股數（特別股利總額 324.2 十億日圓 ÷ 每股 415；基準日 2026-09-30）", "百萬股", None, fv("sh.out.div"), None, "Derived", fsrc("sh.out.div"), "待查：第 3 季決算短信封面股數未取得；由特別股利總額反推，與加權平均、資料商差 ≤0.15%。二路徑互核：Q3 加權平均 780.8（本期利益 ÷ EPS）、資料商 780.1；差 0.1%。Q3 決算短信封面股數原檔未取得。共用同業檔沿用 784.38（2026-06-30 舊值，註銷與買回前）")
+inp("sh_now", "流通股數（2026-09-30；已發行扣自己株式）", "百萬股", None, fv("sh.out.div"), None, "Verified", fsrc("sh.out.div"), "決算短信封面；互核：Q3 加權平均 780.8（本期利益 ÷ EPS）、資料商 780.1。共用同業檔沿用 784.38（2026-06-30 舊值，註銷與買回前）")
 inp("opt_n", "股票選擇權未行使數量（2025-12-31；特別股利調整前）", "百萬股", 0.0, fv("opt.n") / 1e6, None, "Verified", fsrc("opt.n"), "低＝不計稀釋；2026 年第 3 季因特別股利調整履約價，調整後數量與價格原檔未取得（調整使履約價下降，稀釋略增）")
 inp("opt_k", "股票選擇權加權平均履約價（2025-12-31；調整前）", "日圓", None, fv("opt.k"), None, "Verified", fsrc("opt.k"))
-inp("sh_dil", "評價日稀釋股數＝流通股＋選擇權庫藏股法（現價）", "百萬股", None, "=sh_now+opt_n*MAX(0,1-opt_k/px)", None, "Derived", "DCF 規格第 3 節；RSU 未見揭露；H1 2026 稀釋 EPS 109.67 對基本 109.96（−0.26%）作互核", "選擇權淨增股數約 0.5%；與 H1 稀釋 EPS 隱含的 0.26% 同向（H1 加權期間較早，價格較低）")
-inp("cash_0", "現金及約當現金＋其他存款（2026-09-30；其他存款為流動、原始到期日超過 90 天，依規格第 3a 節計入）", "¥B", None, (fv("bs.cash.q326") + fv("bs.dep.q326")) / 1000, None, "Verified", fsrc("bs.cash.q326") + "；" + fsrc("bs.dep.q326"), "受限現金、存出保證金：未找到（說明資料資產負債表未列）；計入 836.8 的上界性質，Sens 未設")
-inp("inv_v", "非營業權益投資：權益法投資（帳面；2026-09-30）", "¥B", 0.0, fv("bs.eqm.q326") / 1000, (fv("bs.eqm.q326") + fv("bs.ofa.q326")) / 1000, "Verified", fsrc("bs.eqm.q326"), "規格第 3a 節：非上市者帳面不等於可變現價值，低案設 0；高案加計其他金融資產（非流動）125.3（組成不明，基準不計，註明金額與理由）")
-inp("fin_lease", "租賃負債（2026-06-30；2026-09-30 未列，沿用最近一次）", "¥B", None, fv("bs.lease.h1") / 1000, None, "Verified", fsrc("bs.lease.h1"), "規格第 3a 節租賃全額計入（流動 20.1＋非流動 29.2）；Q3 末數字原檔未取得")
+inp("rsu_n", "無償新股預約權（零履約價；2026-04-10 授與）", "百萬股", None, fv("rsu.n") / 1e6, None, "Verified", fsrc("rsu.n"), "全額計入")
+inp("sh_dil", "評價日稀釋股數＝流通股＋無償新股預約權＋選擇權庫藏股法（現價）", "百萬股", None, "=sh_now+rsu_n+opt_n*MAX(0,1-opt_k/px)", None, "Derived", "DCF 規格第 3 節；H1 2026 稀釋 EPS 109.67 對基本 109.96（−0.26%）作互核", "選擇權淨增股數約 0.5%、無償新股預約權 0.35%；與 H1 稀釋 EPS 隱含的 0.26% 同向（H1 加權期間較早，價格較低）")
+inp("cash_0", "現金及約當現金＋其他存款（2026-09-30；其他存款為流動、原始到期日超過 90 天，依規格第 3a 節計入）", "¥B", None, (fv("bs.cash.q326") + fv("bs.dep.q326")) / 1000, None, "Verified", fsrc("bs.cash.q326") + "；" + fsrc("bs.dep.q326"), "受限預金 17.2 與存出保證金 9.9 列在其他金融資產，沒有混入這一項（2025 年有價證券報告書附註 12）")
+inp("inv_v", "非營業投資：權益法投資（帳面；2026-09-30）＋其他公允價值投資（2026-06-30）", "¥B", 0.0, (fv("bs.eqm.q326") + fv("bs.fvinv.h1")) / 1000, (fv("bs.eqm.q326") + fv("bs.fvinv.h1") + 16.4) / 1000 if False else 199.9, "Verified", fsrc("bs.eqm.q326") + "；" + fsrc("bs.fvinv.h1"), "規格第 3a 節：非上市者帳面不等於可變現價值，低案設 0；高案另加無形資產內的比特幣 16.4（附註 7）；公允價值投資中約 92 十億日圓為第三層級（非上市）")
+inp("fin_lease", "租賃負債（2026-09-30）", "¥B", None, fv("bs.lease.q326") / 1000, None, "Verified", fsrc("bs.lease.q326"), "規格第 3a 節租賃全額計入（流動 7.6＋非流動 24.0）")
 inp("debt_0", "借款（2026-09-30；無）", "¥B", None, 0.0, None, "Verified", fsrc("bs.debt.q326"))
 inp("mi_0", "非控制權益（2026-09-30）", "¥B", None, fv("bs.nci.q326") / 1000, None, "Verified", fsrc("bs.nci.q326"), "G8：只在 DCF 股權橋扣一次；Comparable 用市值口徑的 P/S，不再扣（v0.2 更正）")
 inp("div_pay", "已宣告未支付特別股利（415 日圓 × 流通股；基準日 2026-09-30、2026-11-25 支付；評價日現金內含，現價為除息後）", "¥B", None, fv("div.special") / 1000, None, "Verified", fsrc("div.special"), "對評價日後的股東不屬於估值，自股權價值扣除（Sens 不設）")
@@ -151,7 +152,7 @@ _kj = f"Hist!G{QR['kr']}:I{QR['kr']}"; _kr = f"Hist!G{QR['fxkrw']}:I{QR['fxkrw']
 inp("krw_26", "日圓／100 韓元：FY2026 韓國營收隱含的有效匯率（營收基期）＝日圓營收合計 ÷ 韓元營收合計；前三季用各季公司適用匯率，第四季營收＝Q3 日圓營收×季節比、匯率沿用 Q3 適用匯率", "日圓/100韓元", None,
     f"=(SUM({_kj})+q3_kr*q43_kr)/(SUMPRODUCT({_kj}/{_kr})+q3_kr*q43_kr/Hist!I{QR['fxkrw']})", None, "Derived", "Hist 頁季度表：韓國地區營收（百萬日圓）與公司決算說明資料適用匯率（2026Q1–Q3）", "與營收端一致：FY2026 韓國營收的第四季是以 Q3 日圓營收乘季節比推得，隱含沿用 Q3 匯率；不是現價日即期")
 inp("krw_c", "日圓／100 韓元：TTM 成本期間平均（2025Q4–2026Q3 公司適用匯率簡單平均；人事＋研發成本基期）", "日圓/100韓元", None, f"=AVERAGE(Hist!F{QR['fxkrw']}:I{QR['fxkrw']})", None, "Derived", "公司決算說明資料適用匯率（2025Q4–2026Q3）", "成本基期 cph_26 取 TTM 人事＋研發除以現員工數，故匯率基期用同一 TTM 期間")
-inp("fcs", "外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者", "比率", 0.6, 0.85, 0.95, "Assumed", "各地區員工數未取得（有價證券報告書員工分地區表原檔未取得），故不以 Derived；員工以韓國為主、日本為控股與發行端，區間涵蓋 60–95%", "公司自揭匯率敏感度（Interested-party）只作 Recon 對照，不反推本參數")
+inp("fcs", "外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者", "比率", 0.6, 0.85, 0.95, "Assumed", "2025 年底員工 9,834 人，韓國 8,342 人（84.8%）、日本 233、中國 184、北美 187、其他 888（有價證券報告書第 17 頁）；以人數占比代替成本占比，區間涵蓋 60–95%", "公司自揭匯率敏感度（Interested-party）只作 Recon 對照，不反推本參數")
 inp("os", "非日圓營收占比（對照用，已不進公式：匯率改按地區（韓國用韓元，其他外幣地區用 USD/JPY，日本不乘））", "比率", None, "=1-h_rjp25/h_rev25", None, "Derived", "有價證券報告書依客戶所在地營收", "互核：公司 Q4 敏感度（美元兌日圓每 1 日圓，營收 0.71 十億日圓，約占 Q4 營收中點 0.63%＝彈性約 0.99，Interested-party）")
 REGSRC = "Q3 2026 決算說明資料季度表（公司揭露）；FY2025 與 9M 2026 y/y 見 Hist 頁"
 inp("gq4_kr", "公司 2026 年第四季營收指引中點：韓國", "¥B", 69.3, 72.3, 75.3, "Interested-party", "https://www.morningstar.com/news/business-wire/20261110389934/nexon-releases-earnings-for-third-quarter-2026", "指引區間 69.3–75.3；v0.1 用去年第四季對第三季的比值，第四季營收高於指引上緣")
@@ -195,7 +196,7 @@ sec("D. 稅、資本支出與其他現金流")
 inp("te", "有效稅率（營業利益稅）", "比率", 0.261, 0.306, 0.361, "Verified", fsrc("tax.stat"), "基準＝法定有效稅率 30.6%（FY2024、FY2025）；低＝9M 2026 實際 26.1%（43.6÷166.8）；高＝FY2025 平均實際負擔 36.1%")
 inp("dan_r", "折舊攤銷占營收（含使用權資產）", "比率", 0.020, "=h_da25/h_rev25", 0.030, "Derived", "現金流量表 FY2025 11.409 ÷ 475.102", "FY2024 2.3%、FY2025 2.4%")
 inp("capex_r", "資本支出占營收（基準＝折舊攤銷率，含租賃資產更新）", "比率", 0.017, "=dan_r", 0.035, "Assumed", "現金資本支出 FY2024 1.7%、FY2025 2.0%（低於折舊，差額為使用權資產折舊，租賃負債已列債務）", "基準取等於折舊的維持性水準（再投資由終值 g÷RONIC 另計）；低＝現金資本支出 FY2024 比率")
-inp("nwc_k", "營運資金增加 ÷ 營收增量", "倍", 0.0, 0.05, 0.15, "Assumed", "營運資金變動：FY2025 資料商 +64.8（含 ARC Raiders 遞延收入流入）、FY2024 −62.3、FY2023 +5.8；現金流量表明細原檔未取得", "無可靠比率（單年波動大於營收增量）；基準取小值")
+inp("nwc_k", "營運資金增加 ÷ 營收增量", "倍", 0.0, 0.05, 0.15, "Assumed", "營運資金變動：FY2025 資料商 +64.8（含 ARC Raiders 遞延收入流入）、FY2024 −62.3、FY2023 +5.8（2026 年第 3 季決算短信有現金流量表，單季波動大）", "無可靠比率（單年波動大於營收增量）；基準取小值")
 inp("sbc_r", "未計入營業利益的股票薪酬占營收（Sens 用；IFRS 營業利益已含股票薪酬費用）", "比率", 0.0, 0.0, 0.0, "Verified", fsrc("sbc.fy2025"), "股票薪酬已於營業成本與銷管費認列，無需另扣")
 inp("sbc_ab", "SBC 加回對照：股票薪酬占營收（FY2025 權益交割型 4.417÷475.102）", "比率", fv("sbc.fy2024") / fv("rev.fy2024"), "=h_sbc25/h_rev25", 5767 / fv("rev.fy2025"), "Derived", fsrc("sbc.fy2025"), "低＝FY2024（3.220÷446.211）；高＝FY2025 合計「株式報酬費用」5.767（含非權益交割）；明確期最後一年占營收假設維持基準，遠低於 G13 門檻 15%（適用 G13：否）")
 inp("dps_reg", "普通股利（日圓／股／年；FY2026 公司公告 30＋30）", "日圓", 45.0, 60.0, 75.0, "Interested-party", "FY2026 普通股利 60（中間 30 已付、期末 30 預告）；低＝FY2025 的 45", "股東回饋政策：前一年度營業利益 33% 以上；ROE 目標 15%", IV)
@@ -239,7 +240,7 @@ for key, nm, tk in PEERS:
     inp("ps_" + key, f"同業 P/S（TTM）：{nm}（{PXDS}；{gaap}" + ("；逾期" if stale else "") + "）", "倍", None, PPP[tk], None, "Derived", PPSRC, f"價格日 {PXDS}，" + ("逾期" if stale else "未逾期") + f"；{TTMQ[tk]}")
 inp("ps_med", "同業 P/S 中位數（七家；Comparable 主腿）", "倍", None, "=MEDIAN(" + ",".join("ps_" + k for k, _, _ in PEERS) + ")", None, "Derived", PPSRC, "資料庫 2026-09-30 季末中位（僅 %d 家有點）為 %.2f（對照案 ps_db）；G7；逾期家數 %d" % (PPG["db_last_quarter"]["n_peers"], PPG["db_last_quarter"]["median"], PPG["n_stale"]))
 inp("ps_db", "對照：同業 P/S 資料庫最近一季（2026-09-30）中位數（Sens 案用）", "倍", None, PPG["db_last_quarter"]["median"], None, "Derived", PPSRC, "季末列，僅 %d 家同業有該季資料點，相對現價日逾期" % PPG["db_last_quarter"]["n_peers"])
-inp("ps_cp", f"本公司 P/S（TTM；{PXDS}；共用同業檔口徑）", "倍", None, PP["own_ps"], None, "Derived", PPSRC, "共用檔：股數 784.38（2026-06-30 舊值）× 收盤 ÷ TTM 營收 534.85；本模型以 781.2 百萬股與 TTM 535.29 重算約 %.2f（差約 0.4%%，共用檔不得改，照實標示）" % (PXC["close"] * fv("sh.out.div") / fv("ttm.rev")))
+inp("ps_cp", f"本公司 P/S（TTM；{PXDS}；共用同業檔口徑）", "倍", None, PP["own_ps"], None, "Derived", PPSRC, "共用檔：股數 784.38（2026-06-30 舊值）× 收盤 ÷ TTM 營收 534.85；本模型以 780.1 百萬股與 TTM 535.29 重算約 %.2f（差約 0.4%%，共用檔不得改，照實標示）" % (PXC["close"] * fv("sh.out.div") / fv("ttm.rev")))
 inp("tp_wA", "情境權重 A", "比率", None, 0.25, None, "Assumed", "DCF 規格第 3 節預設 25／50／25")
 inp("tp_wB", "情境權重 B", "比率", None, 0.50, None, "Assumed", "同上")
 inp("tp_wC", "情境權重 C", "比率", None, 0.25, None, "Assumed", "同上")
@@ -440,7 +441,7 @@ def v3(f, fmt="#,##0.00"): return [f(s) for s in "ABC"]
 CC = lambda s: "BCD"["ABC".index(s)]
 vr("rf", "無風險利率 rf", "=rf", fmt="0.00%", note=f"日本 10 年期公債 {PXR['date']}（財務省）；讀 market_params_{PX.DATE}.json")
 vr("ke", "股權成本 ke＝rf＋β×ERP", "=rf+beta*erp", fmt="0.00%")
-vr("wacc", "WACC（無借款，權重全為股權；含 wacc_adj）", "=B%d+wacc_adj" % VR["ke"], fmt="0.00%", note="kd 不適用：無借款；租賃負債 49.3 十億日圓占股權市值 2%，略")
+vr("wacc", "WACC（無借款，權重全為股權；含 wacc_adj）", "=B%d+wacc_adj" % VR["ke"], fmt="0.00%", note="kd 不適用：無借款；租賃負債 31.6 十億日圓占股權市值約 1%，略")
 vr("ronic", "RONIC（＝WACC，新投資價值中性）", "=B%d" % VR["wacc"], fmt="0.00%")
 vr("stub", "評價日到 FY2026 年底（2026-12-31）的年數", "=(DATE(2026,12,31)-val_date)/365", fmt="0.000")
 vr("ytp", "評價日到目標時點的年數", "=(tp_date-val_date)/365", fmt="0.000")
@@ -750,10 +751,10 @@ rd("sp4", '""')
 rd("h_na", '"不適用說明"', formula=True)
 rd("na1", '"不適用：Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照：Nexon 不自建 AI 算力，AI 成本以向模型商購買的 token 計（員工使用的 AI 工具）。"')
 rd("na2", '"不適用：三層協調（Coord 頁、對帳中旗標、兩讀數）：非 Siliconomics 覆蓋。"')
-rd("na3", '"股數：選擇權庫藏股法（12.14 百萬股、履約價 2,227，特別股利調整後原檔未取得）；RSU 未見揭露；ASR、可轉債：無。淨債務：借款為零、租賃負債全額 49.3 十億日圓（2026-06-30）、其他存款計入現金、權益法投資帳面計入非營業投資、其他金融資產（非流動）125.3 不計；已宣告未付特別股利自股權價值扣除。"')
+rd("na3", '"股數：選擇權庫藏股法（12.14 百萬股、履約價 2,227，特別股利調整後原檔未取得）；無償新股預約權 2.754 百萬股全額計入；ASR、可轉債：無。淨債務：借款為零、租賃負債全額 31.6 十億日圓（2026-09-30）、其他存款計入現金、權益法投資與其他公允價值投資計入非營業投資（183.5）、保證金與受限預金不計；已宣告未付特別股利自股權價值扣除。"')
 rd("na4", '"本版未做先驗。股票薪酬占營收實測 0.93%（FY2025 權益交割型），G13 延伸期收斂不適用。"')
 rd("unit", '"本次產業的單位經濟原型（遊戲，免費遊玩加道具內購）：營收恆等式＝Σ 標題（MAU × 付費率 × ARPPU）；公司只揭露主要 PC 與主機基本免費遊戲的 MAU、付費人數、付費率與 ARPPU（標題範圍與期間單位未定義、水準與營收分項對不起來），故模型採地區營收的量的路徑與價格因子；AI 增量＝人事與研發成本節省與營運加速的營收增量；AI 侵蝕＝AI 生成內容增加供給造成 ARPPU 與注意力下降；推論成本＝員工使用的 AI 工具。變數待 unit_economics 擴充；詳見 repo README。"')
-rd("nf", '"未找到／未查：開發人員數（只揭露全體員工數）、資本化開發成本；AI 營收、AI 專案成本與推論成本、因 AI 減少之人數；單一 IP 絕對營收（只有年增率與三大 IP 合計）；FY2021–FY2023 地區營收與平台營收（只有 FY2024、FY2025 與季度）；FY2021–FY2022 營業利益；FY2024 以前人事費；2026 年第 3 季決算短信（含封面股數、IFRS 8 分部、資產負債表附註）原檔——股數以特別股利總額與 Q3 EPS 二路徑推定；2026-09-30 租賃負債（沿用 2026-06-30）；選擇權特別股利調整後的履約價；受限現金與存出保證金；現金流量表營運資金明細；EPS 與營收的 Q3 決算後共識；盈餘型同業倍數。"')
+rd("nf", '"未找到／未查：開發人員數（只揭露全體員工數）、資本化開發成本；AI 營收、AI 專案成本與推論成本、因 AI 減少之人數；單一 IP 絕對營收（只有年增率與三大 IP 合計）；FY2021–FY2023 地區營收與平台營收（只有 FY2024、FY2025 與季度）；FY2021–FY2022 營業利益；FY2024 以前人事費；選擇權特別股利調整後的履約價；EPS 與營收的 Q3 決算後共識；盈餘型同業倍數。"')
 rd("sp5", '""')
 rd("h_ws", '"工作表：README、In、Hist、PL、CF、Val、Recon、RevDCF、Sens、Sources"', formula=True)
 RD.column_dimensions["A"].width = 160; RD.column_dimensions["B"].width = 16; RD.column_dimensions["C"].width = 50; RD.column_dimensions["D"].width = 40
@@ -761,7 +762,7 @@ RD.column_dimensions["A"].width = 160; RD.column_dimensions["B"].width = 16; RD.
 SO["A1"] = "Sources — 來源與版本"
 SO["A2"] = "Tokenomics 快照"; SO["B2"] = f"{TKV}（{TK['source']['file']}；commit {TK['source']['commit'][:8]}；擷取 {TK['source']['extractedAt']}；names：data/tk_names.txt；重現檢查 import_tokenomics.py --check）"
 SO["A3"] = "事實總帳"; SO["B3"] = f"data/facts_nexon.csv／json（{len(FJ)} 列）；研究包 data/research_nexon.md"
-SO["A4"] = "公開資料局限"; SO["B4"] = "決算說明資料、連結業績文件、有價證券報告書、H1 決算短信經 WebFetch 摘要模型轉錄，PDF 原文未逐字人工核對；2026 年第 3 季決算短信原檔未取得，股數為推定；資料商只作第二來源。"
+SO["A4"] = "公開資料局限"; SO["B4"] = "決算說明資料、連結業績文件、有價證券報告書、H1 決算短信經 WebFetch 摘要模型轉錄，PDF 原文未逐字人工核對；2026 年第 3 季決算短信已於 v0.3 補核；資料商只作第二來源。"
 dn("tk_version_note", "Sources!$B$2")
 # ================= 輸出 =================
 def split_lits(f, mx=240):

@@ -19,17 +19,17 @@ A = ap.parse_args()
 OVR = {k: float(v) for k, v in (s.split("=", 1) for s in A.set)}
 SENS = json.load(open(A.sens, encoding="utf-8")) if A.sens and os.path.exists(A.sens) else {}
 
-VER = "v0.5"; VDATE = "2026-12-24"
+VER = "v0.6"; VDATE = "2026-12-29"
 _PXI = f"{PX.DATE[:4]}-{PX.DATE[4:6]}-{PX.DATE[6:]}"
 RF_REL = "與現價日同日" if PX.rf("US")["date"] == _PXI else f"現價日 {_PXI}"
 PXD = datetime.datetime.strptime(PX_DATE, "%Y-%m-%d")      # 現價日＝closes 檔價格日（G14：讀 software_ai/data/px/）
 def _build_id():
     h = hashlib.sha256()
-    for fn in ["build_palantir.py", "data/facts_palantir.py", f"../data/relmult_hist/out/{PSF}", f"../data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv", f"../data/px/{PX_FILE}", f"../data/{RF_FILE}", "../data/tools/px.py", "data/tokenomics_snapshot_v22.0.json", "../data/relmult_hist/out/palantir.json"] + [f"../data/relmult_hist/{_t}.csv" for _t in PSL]:
+    for fn in ["build_palantir.py", "data/facts_palantir.py", f"../data/relmult_hist/out/{PSF}", f"../data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv", f"../data/px/{PX_FILE}", f"../data/{RF_FILE}", "../data/tools/px.py", "data/tokenomics_snapshot_v22.6.json", "../data/relmult_hist/out/palantir.json"] + [f"../data/relmult_hist/{_t}.csv" for _t in PSL]:
         h.update(fn.encode()); h.update(open(os.path.join(HERE, fn), "rb").read())
     return f"palantir-{VER}-{h.hexdigest()[:10]}"
 BUILD_ID = _build_id()
-TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 RELM = json.load(open(os.path.join(HERE, "..", "data", "relmult_hist", "out", "palantir.json"), encoding="utf-8"))["groups"]
 import importlib.util as _iu
 _rts = _iu.spec_from_file_location("rel_target", os.path.join(HERE, "..", "data", "tools", "rel_target.py")); _RT = _iu.module_from_spec(_rts); _rts.loader.exec_module(_RT)
@@ -94,8 +94,8 @@ def inp(key, label, unit, lo, base, hi, tag, src, note="", inc="", fmt=None):
 def qv(i): return V(i)
 pct = "0.0%"
 sec(f"A. 日期、現價、股數與資產負債（評價日 2026-09-30；現價日 {PX_DATE}）")
-inp("data_date", "資料截止日（本版最晚一筆輸入：同業現價 P/S 與收盤檔的擷取日）", "日期", None, datetime.datetime(2026, 12, 22), None, "Derived", f"software_ai/data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv（v0.3 建置時為 20261202，擷取日 2026-12-03）；palantir.json（方法 v2）generated 2026-11-30；財報原文截至 2026-11-03 的 10-Q（截至 2026-12-02 無更新的季度實績）", "原則第 41 條：README 首列分列資料截止日、成品日、股價基準日", fmt="yyyy-mm-dd")
-inp("px_date", "股價基準日（現價日）", "日期", None, PXD, None, "Verified", f"同 px 列來源（{PX_DATE} 收盤；讀 {PX_FILE}）", "原則第 26 條：目標時點＝本值＋12 個月；成品日 2026-12-22", fmt="yyyy-mm-dd")
+inp("data_date", "資料截止日（本版最晚一筆輸入：同業現價 P/S 與收盤檔的擷取日）", "日期", None, PXD, None, "Derived", f"software_ai/data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv（v0.3 建置時為 20261202，擷取日 2026-12-03）；palantir.json（方法 v2）generated 2026-11-30；財報原文截至 2026-11-03 的 10-Q（截至 2026-12-02 無更新的季度實績）", "原則第 41 條：README 首列分列資料截止日、成品日、股價基準日", fmt="yyyy-mm-dd")
+inp("px_date", "股價基準日（現價日）", "日期", None, PXD, None, "Verified", f"同 px 列來源（{PX_DATE} 收盤；讀 {PX_FILE}）", "原則第 26 條：目標時點＝本值＋12 個月", fmt="yyyy-mm-dd")
 inp("val_date", "評價日（最近一季資產負債表日）", "日期", None, datetime.datetime(2026, 9, 30), None, "Verified", "Palantir 2026Q3 10-Q 資產負債表日", "評價日早於現價日本身不改；DCF 折現期間自評價日起、持有期間自現價日起（Val 頁並列）", fmt="yyyy-mm-dd")
 INS.append(("tpdate",))
 inp("px", f"現價（{PX_DATE} 收盤）", "US$", None, V("mkt.px"), None, "Verified", f"software_ai/data/px/{PX_FILE}（讀 tools/px.py；Yahoo Finance 日線收盤，未還原股利；{PX.close('PLTR')['source']}）", "單一來源（共用收盤檔）；只影響上檔空間、評等與選擇權庫藏股股數", fmt="0.00")
@@ -148,8 +148,8 @@ inp("pe_L", "FY2032 單價變動（收斂終點）", "%", -0.04, -0.02, 0.0, "As
 inp("gg_L", "FY2032 政府營收年增（收斂終點）", "%", 0.04, 0.08, 0.12, "Assumed", "判斷：長期接近美國國防與民用 IT 預算成長加滲透", fmt=pct)
 inp("ic_L", "FY2032 國際商業營收年增（收斂終點）", "%", 0.04, 0.08, 0.12, "Assumed", "判斷", fmt=pct)
 inp("gov_shock", "尾端事件：FY2028 政府營收一次性減少比例（基準 0）", "%", -0.30, 0, None, "Assumed", "原則第 10 節第 19 條：單一客戶群占營收一成以上的事件型尾端風險進 Sens；美國政府約占營收 41%（2026Q3：953÷2,313）", "預算或政策重大變動情境；不進基準", fmt=pct)
-sec("E. 推論成本（只讀 Tokenomics 快照 v22.0；不自行估 token 價格）")
-inp("tk_p", "軟體公司向模型商購買的市場價（每百萬 token，混合）", "US$/M", TKI["IF_PriceRef_Luna"]["values"], TKI["IF_PriceRef_Terra"]["values"], TKI["IF_PriceRef_Sol"]["values"], "Analogy", f"Tokenomics {TKV} IF_PriceRef_Terra（Interface!C409）；低＝IF_PriceRef_Luna（C90）、高＝IF_PriceRef_Sol（C108）；快照 data/tokenomics_snapshot_v22.0.json", "中層模型市場價；Palantir 使用的模型組合未揭露（AIP 連接第三方 LLM）。全成本 IF_FullCost_Terra（GB200 基準 0.0809）只作模型商成本下限對照，見 Recon", fmt="0.0000")
+sec("E. 推論成本（只讀 Tokenomics 快照 v22.6；不自行估 token 價格）")
+inp("tk_p", "軟體公司向模型商購買的市場價（每百萬 token，混合）", "US$/M", TKI["IF_PriceRef_Luna"]["values"], TKI["IF_PriceRef_Terra"]["values"], TKI["IF_PriceRef_Sol"]["values"], "Analogy", f"Tokenomics {TKV} IF_PriceRef_Terra（Interface!C409）；低＝IF_PriceRef_Luna（C90）、高＝IF_PriceRef_Sol（C108）；快照 data/tokenomics_snapshot_v22.6.json", "中層模型市場價；Palantir 使用的模型組合未揭露（AIP 連接第三方 LLM）。全成本 IF_FullCost_Terra（GB200 基準 0.0809）只作模型商成本下限對照，見 Recon", fmt="0.0000")
 inp("tk_chat", "一般聊天每次任務總 token（新鮮輸入＋快取輸入＋decode）", "token", None, float(TKI["IF_TaskTokFresh"]["values"][0] + TKI["IF_TaskTokCached"]["values"][0] + TKI["IF_TaskTokDec"]["values"][0]), None, "Derived", f"Tokenomics {TKV} IF_TaskTokFresh＋IF_TaskTokCached＋IF_TaskTokDec 第一欄（一般聊天）：1,500＋1,000＋500", fmt="#,##0")
 inp("tk_mult", "代理任務 token ÷ 一般聊天 token（單代理工具迴圈）", "x", TKI["IF_TaskTokMult"]["values"][1], TKI["IF_TaskTokMult"]["values"][2], TKI["IF_TaskTokMult"]["values"][3], "Analogy", f"Tokenomics {TKV} IF_TaskTokMult（Interface!C331:G331）：基準＝單代理（工具迴圈）9.2；低＝推理聊天 2.07；高＝多代理研究 36.8", "公司未揭露 token 量或代理任務量（未找到，G2-1 無從校準），改以快照單代理為類比（Analogy）；一旦揭露即以揭露推得的每任務 token 取代", fmt="0.00")
 inp("tk_n", "FY2026 每位美國商業客戶每年 AIP 任務數（百萬件）", "百萬件", 1, 5, 20, "Assumed", "未找到：公司未揭露 AIP 任務數、token 用量或推論成本；判斷值使推論成本約占 Commercial 營收 2%，Sens 1–20 百萬件", "承重 Assumed 之一；可證偽指標：Palantir 揭露 AIP 用量或 Commercial 分部毛利率變化", fmt="0.0")
@@ -203,7 +203,7 @@ inp("g_usc", "公司 FY2026 美國商業營收指引（超過）", "US$M", None,
 # 寫入 In
 IN["A1"] = ("In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁、不進目標價；情境 A／B／C 的驅動見本頁最後一節「情境驅動對照」）。金額 US$M；股數百萬股；每股 US$。"
             "標記：Verified／Interested-party／Analogy／Assumed／Derived（Analogy、Assumed 一律給低／高區間；情境專屬輸入以情境 A／C 值為區間，D／F 欄留空）")
-IN["A2"] = (f"事實總帳：data/facts_palantir.csv（本頁與 Q 頁同源）；Tokenomics {TKV} 快照 data/tokenomics_snapshot_v22.0.json。評價日 2026-09-30，股價基準日 {PX_DATE}，目標時點＝股價基準日＋12 個月。黃底＝判斷題。"
+IN["A2"] = (f"事實總帳：data/facts_palantir.csv（本頁與 Q 頁同源）；Tokenomics {TKV} 快照 data/tokenomics_snapshot_v22.6.json。評價日 2026-09-30，股價基準日 {PX_DATE}，目標時點＝股價基準日＋12 個月。黃底＝判斷題。"
             "本版未做事前檢驗（工作單 G 節：先建模型）。")
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "說明", "來源誘因（Interested-party 列；混合來源列寫其他欄位）"], 1):
     c = IN.cell(3, j, h); c.font = HDR; c.fill = HFILL
@@ -306,7 +306,7 @@ def fade(k27, kL, c):
 # =====================================================================================================
 # Seg
 S = SH["Seg"]
-S["A1"] = "Seg — 命題模組（原型 U 按用量計價）與官方分部營收：美國商業營收＝期末美國商業客戶數 × 每客戶年營收；每客戶年營收成長＝代理工作負載乘數成長＋單價侵蝕（AI 增量與侵蝕）；推論成本只讀 Tokenomics 快照 v22.0。金額 US$M"
+S["A1"] = "Seg — 命題模組（原型 U 按用量計價）與官方分部營收：美國商業營收＝期末美國商業客戶數 × 每客戶年營收；每客戶年營收成長＝代理工作負載乘數成長＋單價侵蝕（AI 增量與侵蝕）；推論成本只讀 Tokenomics 快照 v22.6。金額 US$M"
 S["A2"] = ("官方分部＝Government 與 Commercial（10-K 分部）。Commercial 之下子列＝美國商業與國際商業（新聞稿固定揭露，合計＝Commercial）。FY2026E＝前三季實績＋Q4E（S0 橋接，三情境共用）；FY2027 起三情境分化（客戶數、工作負載、單價、政府成長）。"
            "AI 淨效果＝AI 增量（客戶數 × 前一年每客戶營收 × 工作負載成長）＋單價侵蝕（同底數 × 單價變動，為負）－增量推論成本（相對 FY2026 隱含占比）。變數名稱與 software_ai/unit_economics 原型 U 對應；該模型完成前於本模型 In 頁自建（v0.2 改讀 unit_economics）。")
 def year_header(ws, with_m=None):
@@ -339,7 +339,7 @@ put(S, R_["rev"], 8, f"=D{R_['rev']}/G{R_['rev']}-1", pct)
 put(S, R_["cust"], 1, "美國商業客戶數（期末；公司定義）"); put(S, R_["cust"], 2, f"={q('kpi.usc.q3')}", "#,##0"); put(S, R_["cust"], 3, f"={I('q4_cust')}", pct)
 put(S, R_["cust"], 4, f"=B{R_['cust']}*(1+C{R_['cust']})", "#,##0"); put(S, R_["cust"], 6, f"=D{R_['cust']}", "#,##0")
 put(S, R_["arpc"], 1, "每客戶年營收（US$M；＝FY2026E 美國商業營收 ÷ 期末客戶數；Derived）"); put(S, R_["arpc"], 6, f"=F{R_['usc']}/F{R_['cust']}", "0.000")
-c = S.cell(SCM["hdr"], 1, "S1. 命題模組共用（Tokenomics 快照 v22.0；不自行估 token 價格）"); c.font = HDR; c.fill = HFILL
+c = S.cell(SCM["hdr"], 1, "S1. 命題模組共用（Tokenomics 快照 v22.6；不自行估 token 價格）"); c.font = HDR; c.fill = HFILL
 put(S, SCM["price"], 1, "每百萬 token 市場價（US$/M；IF_PriceRef_Terra 路徑）"); put(S, SCM["price"], 2, "US$/M")
 put(S, SCM["tokens"], 1, "每任務 token 數（一般聊天總 token × IF_TaskTokMult）"); put(S, SCM["tokens"], 2, "token")
 put(S, SCM["icg"], 1, "國際商業營收年增路徑（三情境共用）"); put(S, SCM["icg"], 2, "%")
@@ -809,7 +809,7 @@ for i, (lab, d, note) in enumerate(dts):
     r = RCK["dt0"] + i; put(RCs, r, 1, lab); put(RCs, r, 2, d, "yyyy-mm-dd", blue=True)
     put(RCs, r, 3, f"=NETWORKDAYS(B{r},{I('px_date')})-1", "0"); put(RCs, r, 4, f'=IF(ABS(C{r})>2,"逾期","")'); put(RCs, r, 5, note)
 assert RCK["dt0"] + len(dts) <= RCK["s6"], len(dts)
-rc_hdr(RCK["s6"], "6. Tokenomics 成本下限對照與聯動（只讀快照 v22.0；不自行估推論成本）", ["項目", "值", "單位", "說明"])
+rc_hdr(RCK["s6"], "6. Tokenomics 成本下限對照與聯動（只讀快照 v22.6；不自行估推論成本）", ["項目", "值", "單位", "說明"])
 put(RCs, RCK["fc"], 1, "模型商全成本下限（Tokenomics 全成本，Terra 層，GB200 基準）"); put(RCs, RCK["fc"], 2, TKI["IF_FullCost_Terra"]["values"]["GB200 NVL72"]["基準"], "0.0000", blue=True); put(RCs, RCK["fc"], 3, "US$/M token")
 put(RCs, RCK["fc"], 4, "模型商的成本下限；軟體公司付的是市場價（Analogy：選 Terra 層），兩者價差是模型商毛利，不是 Palantir 成本")
 put(RCs, RCK["mkt"], 1, "本模型採用市場價（Tokenomics 市場價，Terra 層，基準）"); put(RCs, RCK["mkt"], 2, f"={I('tk_p')}", "0.0000"); put(RCs, RCK["mkt"], 3, "US$/M token"); put(RCs, RCK["mkt"], 4, "選哪一層價格屬 Analogy，不標 Verified")
@@ -979,7 +979,7 @@ rput("gate4", f'="診斷：現價隱含 EV 約 US$"&TEXT(RevDCF!B{RVR["mkt_ev"]}
 rr += 1
 rput("dates", "市場資料日期", True)
 rput("dt1", f'="現價 "&TEXT({I("px")},"0.00")&" 為 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&"；目標時點 "&TEXT({I("tp_date")},"yyyy-mm-dd")&"（股價基準日起 12 個月）。"')
-rput("dt2", f'="rf "&TEXT({I("rf")},"0.00%")&"（{PX.rf("US")["date"]}，^TNX 收盤，{RF_REL}；逾期與否見 Recon 第 5 節）；8 家同業 P/S 價格日皆為 {PX_DATE}（未逾期；其中 SNOW、MDB 的 TTM 營收季末為 2026-07-31，早於其最近一次財報，P/S 可能略偏高，見 Recon 第 5 節與 {PSF}）"&"；賣方共識（2026-08-31 與 2026-10-23，Q3 財報前）與 β 資料商值（2026-11-14，本批次不更新）與現價日相差超過 2 個交易日者標「逾期」（Recon 第 5 節逐筆列示）。"')
+rput("dt2", f'="rf "&TEXT({I("rf")},"0.00%")&"（{PX.rf("US")["date"]}，^TNX 收盤，{RF_REL}；逾期與否見 Recon 第 5 節）；8 家同業 P/S 價格日皆為 {PX_DATE}（未逾期；各家 TTM 營收季末見 Recon 第 5 節與 {PSF}）"&"；賣方共識（2026-08-31 與 2026-10-23，Q3 財報前）與 β 資料商值（2026-11-14，本批次不更新）與現價日相差超過 2 個交易日者標「逾期」（Recon 第 5 節逐筆列示）。"')
 rr += 1
 rput("tvh", "終值折現慣例（G14 第 2 節第 3 點；量測）", True)
 rput("tv1", f'="終值折現年數 "&TEXT(DCF!C{DR["B"]["tvt"]},"0.00")&" 年＝評價日 "&TEXT({I("val_date")},"yyyy-mm-dd")&" 到 FY2032 年底（最後一個預測年度年底）；FY2032 現金流期中折現年數 "&TEXT(DCF!L{DR["B"]["t"]},"0.00")&"，終值比它多半年＝年底。與 tools/fcff_dcf.py 的做法相同（永續價值在最後預測年度年底，不是期中），故不修改，也不另加 Sens「終值期中」對照案。以實際日數算（評價日到 2032-12-31 共 "&TEXT(DATE(2032,12,31)-{I("val_date")},"0")&" 天÷365＝"&TEXT((DATE(2032,12,31)-{I("val_date")})/365,"0.000")&" 年）與季度慣例差 "&TEXT((DATE(2032,12,31)-{I("val_date")})/365-DCF!C{DR["B"]["tvt"]},"0.000")&" 年，影響終值現值約 "&TEXT(((1+{val("wacc")})^((DATE(2032,12,31)-{I("val_date")})/365-DCF!C{DR["B"]["tvt"]})-1),"0.00%")&"，不改。"')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recruit 個股模型 v0.3 專屬核對：無 # 錯誤、分部對帳為零、EBITDA+S 橋接為零、三情境 AI 淨效果分化、權重合計 1、Tokenomics 快照版本一致、
+"""Recruit 個股模型 v0.4 專屬核對：無 # 錯誤、分部對帳為零、EBITDA+S 橋接為零、三情境 AI 淨效果分化、權重合計 1、Tokenomics 快照版本一致、
 Excel 相容（具名範圍不像儲存格位址；公式內字串常值 ≤ 255 字元）、股數與淨現金口徑自洽。"""
 import json, os, re, sys
 import openpyxl
@@ -42,8 +42,8 @@ def inval(key):
         if IN_.cell(r, 1).value == key: return IN_.cell(r, 5).value
 sh_out, sh_ts, sh_tr, sh_dil, nd0 = (inval(k) for k in ("sh_out", "sh_tsy", "sh_trust", "sh_dil", "nd0"))
 if not (sh_out - sh_ts - 1e-6 <= sh_dil <= sh_out - sh_ts + sh_tr + 15.0 + 1e-6): fail.append(f"稀釋股數 {sh_dil} 超出合理區間")
-if abs(nd0 - (inval("borrow0") + inval("lease0") - inval("cash0"))) > 1e-6: fail.append("淨債務不等於借款＋租賃−現金")
-snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))["source"]["version"]
+if abs(nd0 - (inval("borrow0") + inval("lease0") - inval("cash0") + inval("bb_paid") + inval("pens") * (1 - inval("tax")) - inval("eqinv"))) > 1e-6: fail.append("淨債務不等於借款＋租賃−現金＋期後買回＋稅後退休給付−非營業股權投資")
+snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))["source"]["version"]
 if snap not in str(wb["README"]["A1"].value): fail.append("README 未記 Tokenomics 快照版本")
 # Excel 相容掃描
 bad_names = []

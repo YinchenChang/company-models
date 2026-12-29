@@ -30,7 +30,7 @@ a, b, c = (V.cell(r, k).value for k in (2, 3, 4))
 if not (a > b > c): fail.append(f"核心本地商業利潤率三情境未分化 {a} {b} {c}")
 if abs(V.cell(find(V, "情境權重合計"), 2).value - 1) > 1e-9: fail.append("情境權重合計不為 1")
 if abs(V.cell(find(V, "檢查：分項合計 − 落差"), 2).value) > 1e-6: fail.append("DCF 與 Comparable 落差分解不為零")
-snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))["source"]["version"]
+snap = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))["source"]["version"]
 if snap not in str(wb["README"]["A1"].value): fail.append("README 未記 Tokenomics 快照版本")
 if "合理性關卡診斷" not in str(wb["README"]["A30"].value): fail.append("README 缺合理性關卡診斷")
 if "終值自洽" not in str(wb["README"]["A30"].value): fail.append("README 診斷缺終值自洽")

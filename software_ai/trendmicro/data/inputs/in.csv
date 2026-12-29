@@ -1,7 +1,7 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
 sh_fy25,130.680236,百萬股,Verified,,,https://www.trendmicro.com/content/dam/trendmicro/global/en/about/investor-relations/shareholder-meetings/annual-report-fiscal-year-2025.pdf p.6（事實總帳 sh.out.fy25）,,流通股數（2025-12-31）,,source
-fin_lease,0.0,¥B,Assumed,0.0,8.0,資料商資產負債表與第3四半期決算短信（2026-09-30）皆無借款與租賃列（未找到）,,有利息負債與租賃負債（類債；皆未找到）,,
+fin_lease,0.0,¥B,Verified,0.0,8.0,FY2025 有價證券報告書（EDINET S100XUHN）第 94 頁借款明細表為「無」、第 70 頁租賃因不重要省略；2026-09-30 決算短信也沒有借款列,,有利息負債與租賃負債（類債；查證為無借款）,,
 fx,156.0,日圓/US$,Interested-party,140.0,165.0,公司 FY2026 指引假設 156（https://newsroom.trendmicro.com/2026-02-18-Trend-Micro-Reports-Earnings-Results-for-Q4-2025-and-FY-2025（事實總帳 guide.rev26））,,日圓兌美元（ARR 換算營收；全期持平）,,source
 s_b26,0.19,比率,Assumed,0.14,0.24,Vision One 年增約 46%＝範圍×模組×單價三項乘積的拆解，公司未揭露（未找到）,,受保護範圍成長（非 AI；FY2026；之後逐年乘 fade_b）,,
 m_b26,0.12,比率,Assumed,0.08,0.16,同上；擴張客戶平均 4.2 個方案（https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html（事實總帳 arr.v1.q3））,,每範圍模組數成長（非 AI；FY2026）,,source
@@ -23,8 +23,8 @@ nonop,2.0,¥B,Assumed,-3.0,5.0,FY2024 +7.5、FY2025 −5.4（稅前減營業利�
 te,0.335,比率,Derived,0.3,0.37,"FY2025 (52,329−34,523)÷52,329＝34.0%；FY2026 指引 1−30.7÷46.0＝33.3%",,稅與少數股權有效稅率（稅前到歸屬淨利）,,
 payout,0.7,比率,Assumed,0.5,0.9,"FY2025 185 日圓×130.68M÷34,523＝70.0%（https://www.trendmicro.com/content/dam/trendmicro/global/en/about/investor-relations/shareholder-meetings/annual-report-fiscal-year-2025.pdf p.35（事實總帳 div.fy25））",,配息率（占歸屬淨利）,,source
 bb,10.0,¥B,Assumed,0.0,25.0,FY2024 40、FY2025 約 5（2026H1 為 5.0；https://www.gyokaidigest.com/en/companies/trend-micro/report/2026-Q2（事實總帳 bb.h1fy2026））,,庫藏股買回（每年）,,source
-dan,0.025,比率,Assumed,0.01,0.05,FY2024 營業現金流 46.8 減淨利 34.4＝12.4（營收 4.6%），含遞延收入變動；FY2021–2024 同差 8.9%／12.1%／18.7%／4.6%（高波動）,,折舊攤銷淨額（扣資本化合約成本）占營收,,
-cx_r,0.006,比率,Derived,0.004,0.01,FY2021–2024 資本支出占營收 1.1%、0.6%、0.9%、0.4%（https://stockanalysis.com/quote/tyo/4704/financials/cash-flow-statement/（事實總帳 capex.fy2024））,,資本支出占營收,,source
+dan,0.098,比率,Derived,0.0878,0.1061,FY2025 有價證券報告書（EDINET S100XUHN）現金流量表：折舊攤銷 26.390＋商譽攤銷 0.667，占營收 9.80%（FY2024 10.61%）；2026 年前三季不含商譽 8.78%,,折舊攤銷（含商譽攤銷）占營收,,
+cx_r,0.0828,比率,Derived,0.0774,0.0915,FY2025 有價證券報告書（EDINET S100XUHN） p.58：有形資產支出 1.158＋無形資產支出（資本化軟體等）21.699，占營收 8.28%（FY2024 9.15%、2026 年前三季 7.74%）；v0.5 只計有形資產 0.6%,,資本支出占營收（有形＋無形資產）,,source
 nwc_k,-0.25,倍,Assumed,-0.5,0.0,FY2025 合約負債 236.1、應收 76.1，淨營運資金約負 160（營收 58%）；保守取 −0.25,,營運資金增加 ÷ 營收增量（負＝遞延收入融資）,,
 sbc_r,0.0,比率,Assumed,0.0,0.01,合併株式報酬費用（前三季 620 百萬日圓）已列入 J-GAAP 營業費用，營業利益已扣，基準 0,,未計入營業利益的股票薪酬占營收（Sens 用）,,
 beta_peer,0.84,—,Derived,,,七家 5 年 Beta：0.42／1.26／0.60／1.04／0.84／0.72／0.97 中位數（事實總帳 peer.*）,,同業 Beta 中位數（七家）,,

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ServiceNow（NOW）個股模型 v0.3 建置腳本（AI 軟體應用 Project；原型 S：席位＋用量混合；「工作流／ITSM」次產業樣板）。
+"""ServiceNow（NOW）個股模型 v0.4 建置腳本（AI 軟體應用 Project；原型 S：席位＋用量混合；「工作流／ITSM」次產業樣板）。
 
 用法（由 make_v02.sh 呼叫；敏感度與反解由 sens_servicenow.py 呼叫本檔）：
-  python3 build_servicenow.py <輸出 raw.xlsx> [--sens data/sens_v03_20261224.json] [--kreq data/kreq_v03.json] [--set 鍵=值 ...]
+  python3 build_servicenow.py <輸出 raw.xlsx> [--sens data/sens_v04_20261229.json] [--kreq data/kreq_v04.json] [--set 鍵=值 ...]
 公開 repo：只含公司與市場事實，不含任何個人情境。本版未做先驗。
 """
 import datetime as dt
@@ -21,9 +21,9 @@ from now_inputs import D, HCOLS, HIST, HLAB, HSUF, INP, SCN_ROWS, SEC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-VERSION = "v0.3"
-BUILD_DATE = "2026-12-24"
-FILE_DATE = "20261224"
+VERSION = "v0.4"
+BUILD_DATE = "2026-12-29"
+FILE_DATE = "20261229"
 YEARS = list(range(2023, 2033))
 YC = {y: L_(3 + i) for i, y in enumerate(YEARS)}          # C..L；FY2026E＝F
 FC = list(range(2027, 2033))
@@ -155,7 +155,7 @@ def build(out, ov=None, sens=None, kreq=None):
     # ───────── In ─────────
     In = W["In"]
     f_(In, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁、不進目標價；情境 A／B／C 的驅動見本頁最後一節「情境驅動對照」）。金額 US$M；每股 US$；股數百萬股。標記：Verified／Interested-party／Analogy／Assumed／Derived；Interested-party 列須有來源誘因。")
-    f_(In, "A2", "事實總帳：data/facts_servicenow.csv（逐列出處）與 data/research_servicenow.md；Tokenomics v22.0 快照 data/tokenomics_snapshot_v22.0.json。本版未做先驗。")
+    f_(In, "A2", "事實總帳：data/facts_servicenow.csv（逐列出處）與 data/research_servicenow.md；Tokenomics v22.6 快照 data/tokenomics_snapshot_v22.6.json。本版未做先驗。")
     for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "說明", "來源誘因（Interested-party 列）"], 1):
         f_(In, f"{L_(j)}3", h, bold=True, fill=HDR)
     r = 4
@@ -670,7 +670,7 @@ def build(out, ov=None, sens=None, kreq=None):
               ("mc", "股權市值（現價 × 評價股數，US$M）", f"=px*B{vw['sh_val']}", "#,##0"), ("wd", "債務權重 D÷(D＋E)", f"=debt_0/(debt_0+B{vw['mc']})", "0.00%"),
               ("wacc", "WACC（含敏感度調整）", f"=(1-B{vw['wd']})*B{vw['ke']}+B{vw['wd']}*B{vw['kd']}+wacc_adj", "0.00%"), ("g", "永續成長率 g", "=g_tv", "0.0%"),
               ("ronic", "永續期 RONIC＝WACC＋差", f"=B{vw['wacc']}+ronic_sp", "0.00%"),
-              ("sh_basic", "評價股數：流通股（2026-09-30 資產負債表股數，百萬股；10-Q 封面日期股數未找到）", "=sh_basic", "0.000"),
+              ("sh_basic", "評價股數：流通股（2026-09-30 資產負債表股數，百萬股；與 10-Q 封面 1,038 一致）", "=sh_basic", "0.000"),
               ("rsu", "評價股數：時間型 RSU（不含績效型 PRSU；扣預期沒收）", "=(rsu_dil+prsu)*(1-forfeit)", "0.000"),
               ("opt", "評價股數：選擇權庫藏股法淨增股數", "=opt_dil", "0.000"),
               ("sh_val", "評價股數合計（百萬股）", f"=B{vw['sh_basic']}+B{vw['rsu']}+B{vw['opt']}", "0.000")]
@@ -927,7 +927,7 @@ def recon(wb, RC, VR, kreq, keyrow):
     q = Q4
     sec("1. 公司指引對帳（2026-10-28 指引；Interested-party，只作對照）", ["項目", "模型（情境 B）", "指引或共識", "差距（模型相對對照）", "說明"])
     for key, lab, fm, ref, nf, note in [
-        ("q4rev", "Q4 2026 訂閱營收（US$M）：模型 vs 指引中點", f"=Q4E!B{q['sub']}", "=g_sub_q4", "#,##0.0", "指引 4,245–4,255；模型為 Q4E（年增 Assumed，基準取 Q3 實績年增）"),
+        ("q4rev", "Q4 2026 訂閱營收（US$M）：模型 vs 指引中點", f"=Q4E!B{q['sub']}", "=g_sub_q4", "#,##0.0", "指引 4,245–4,255；模型為 Q4E，取指引中點"),
         ("q4ngoi", "Q4 2026 非 GAAP 營業利益率", f"=Q4E!B{q['ngop']}/Q4E!B{q['rev']}", "=g_ngm_q4", "0.0%", "指引 32%；Q4 單季成本率持平於近四季（Hist 頁），不含任何節省"),
         ("fy26rev", "FY2026 訂閱營收（US$M）", f"=PL!F{PBB['sub']}", "=g_sub26", "#,##0.0", "指引 15,780–15,790（9M 實績＋Q4E）"),
         ("fy26ngoi", "FY2026 非 GAAP 營業利益率", f"=PL!F{PBB['ngopm']}", "=g_ngm26", "0.0%", "指引 31.5%"),
@@ -967,7 +967,7 @@ def recon(wb, RC, VR, kreq, keyrow):
         f_(RC, f"D{r}", f'=IF(C{r}>2,"逾期","未逾期")')
         A[key] = r
         r += 1
-    f_(RC, f"A{r}", "β 兩來源（StockAnalysis 2026-11-27 頁、Yahoo 無日期）日期未對齊，標未核（本版未換，只作承重區間）；賣方目標價頁面檢查日 2026-11-28，本版未換價（只作對照；距現價日 2 個交易日，未逾期），各家更新日不一。")
+    f_(RC, f"A{r}", "β 兩來源（StockAnalysis 2026-11-27 頁、Yahoo 無日期）日期未對齊，標未核（本版未換，只作承重區間）；賣方目標價頁面檢查日 2026-11-28，本版未換價（只作對照；是否逾期見右欄），各家更新日不一。")
     r += 2
     sec("5. 同業可比性（工作單 G2.6；倍數分母期間、會計準則、租賃處理）", ["同業", "P/S（倍）", "會計準則／租賃處理", "備註"])
     _pd = f"價格日 {HI.PPD}"
@@ -1028,7 +1028,7 @@ def recon(wb, RC, VR, kreq, keyrow):
 def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     TBB, PBB = TB["B"], PB["B"]
     f_(RD, "A1", tf(f"ServiceNow（NOW）個股模型 {VERSION}｜build_id {build_id}｜資料截止日 ", ("data_date", "yyyy-mm-dd"), f"｜成品日 {BUILD_DATE}｜股價基準日 ", ("px_date", "yyyy-mm-dd"), "｜評價日 ", ("val_date", "yyyy-mm-dd"), "｜本版未做先驗"))
-    f_(RD, "A2", tf(f"{VERSION} 要點（2026-12-24 目標價與論述檢查後修正）：（1）第四季訂閱營收年增改用公司指引中點 ", ("q4_yoy", "0.0%"), "（v0.2 用第三季實績 20.9%，低於指引下緣）。（2）增量非 GAAP 營業利益率 ", ("inc_m", "0.0%"), "（v0.2 為 ", ("inc_m_old", "0.0%"), "），增量股票薪酬率 ", ("sbc_inc", "0.0%"), "（v0.2 為 ", ("sbc_inc_old", "0.0%"), "）：兩項都改用 FY2024 到最近四季的斜率。（3）相對倍數係數 ", ("rel_mult", "0.00"), "，成長比兩邊都用未來 12 個月（NOW ", ("g_cy_co", "0.0%"), "、同業中位 ", ("g_cy_peer", "0.0%"), f"），舊法為 {HI.RM['geo_base']:.2f}。（4）同業法改除以流通股 ", ("sh_basic", "#,##0"), " 百萬股。（5）市場輸入：現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "）、rf ", ("rf", "0.00%"), "、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）。（6）加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "、DCF ", (f"Val!B{VR['tpdcf']}", "0.00"), "、Comparable ", (f"Val!B{VR['tpcomp']}", "0.00"), "；逐項影響見資料夾 README.md。"))
+    f_(RD, "A2", tf("v0.4（2026-12-29）：併購滾轉選擇權改分批計算，稀釋股數多約 2.25 百萬股。v0.3 要點（2026-12-24 目標價與論述檢查後修正）：（1）第四季訂閱營收年增改用公司指引中點 ", ("q4_yoy", "0.0%"), "（v0.2 用第三季實績 20.9%，低於指引下緣）。（2）增量非 GAAP 營業利益率 ", ("inc_m", "0.0%"), "（v0.2 為 ", ("inc_m_old", "0.0%"), "），增量股票薪酬率 ", ("sbc_inc", "0.0%"), "（v0.2 為 ", ("sbc_inc_old", "0.0%"), "）：兩項都改用 FY2024 到最近四季的斜率。（3）相對倍數係數 ", ("rel_mult", "0.00"), "，成長比兩邊都用未來 12 個月（NOW ", ("g_cy_co", "0.0%"), "、同業中位 ", ("g_cy_peer", "0.0%"), f"），舊法為 {HI.RM['geo_base']:.2f}。（4）同業法改除以流通股 ", ("sh_basic", "#,##0"), " 百萬股。（5）市場輸入：現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "）、rf ", ("rf", "0.00%"), "、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）。（6）加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "、DCF ", (f"Val!B{VR['tpdcf']}", "0.00"), "、Comparable ", (f"Val!B{VR['tpcomp']}", "0.00"), "；逐項影響見資料夾 README.md。"))
     f_(RD, "A3", tf("命題：企業把更多流程放上同一個平台，訂閱營收仍是成長主力；股東拿得到多少，取決於股票薪酬占營收能否在併購消化後下降，以及每多 1 元營收能帶來多少利潤。按任務計價的 AI 用量是增量，席位被 AI 代理取代是侵蝕，兩者對目標價的影響小於相對倍數、股票薪酬與增量利益率。情境 B 下 FY2032 AI 淨效果 US$M ", (f"Thesis!L{TB['B']['net']}", "#,##0"),
                     "（按任務營收 ", (f"Thesis!L{TB['B']['aiRev']}", "#,##0"), " − 席位取代損失 ", (f"Thesis!L{TB['B']['loss']}", "#,##0"), " − 增量推論成本 ", (f"Thesis!L{TB['B']['inc']}", "#,##0"), "）。"))
     f_(RD, "A4", tf("核心問題：FY2032 的 AI 淨效果在情境 A／B／C 各為 US$M ", (f"Thesis!L{TB['A']['net']}", "#,##0"), "／", (f"Thesis!L{TB['B']['net']}", "#,##0"), "／", (f"Thesis!L{TB['C']['net']}", "#,##0"),
@@ -1058,12 +1058,12 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A20", "版本要點", bold=True)
     f_(RD, "A21", "版本沿革：v0.1（2026-11-29）：新建（工作單 G11）。v0.2（2026-12-03，工作單 G14）：市場輸入換到 " + "資料檔" + "（現價、rf、同業 P/S 改讀資料檔）、終值折現年數量測（不改）、無新季度實績。v0.3（2026-12-24）：第四季訂閱營收改用指引中點；增量利益率與增量股票薪酬改用 FY2024 到最近四季的斜率；同業未來成長改用與 Workday 模型同一組賣方共識；相對倍數的成長比兩邊改用未來 12 個月並夾在歷史範圍內；同業法改除以流通股。")
     f_(RD, "A22", "官方分部：單一應報導分部；營收線訂閱、專業服務與其他；對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
-    f_(RD, "A23", "推論成本讀 Tokenomics v22.0 快照（data/tokenomics_snapshot_v22.0.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
+    f_(RD, "A23", "推論成本讀 Tokenomics v22.6 快照（data/tokenomics_snapshot_v22.6.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/research_servicenow.md、facts_servicenow.csv、segments.json。")
     f_(RD, "A25", "模型狀態（README、Sens、HTML 三處 build_id 相同；Sens 頁比對輸入指紋）", bold=True)
     f_(RD, "A26", f'="build_id "&Sens!D{SENS["bid"]}&"；模型狀態 "&Sens!D{SENS["status"]}&"（Sens 與 Recon 反解為建置快照：只在 Excel 改 In 頁而未重跑 make_v02.sh 時顯示 STALE）"')
     f_(RD, "A28", "市場資料日期、失效條件與可證偽指標", bold=True)
-    f_(RD, "A29", tf("市場資料日期：現價 ", ("px_date", "yyyy-mm-dd"), "（共用現價檔，Yahoo Finance 日線收盤）；rf ", ("rf_date", "yyyy-mm-dd"), "（CBOE ^TNX 收盤，與現價日同日；FRED 公布 12-02 值後應複核）；同業 P/S 價格日 ", ("ps_peer_date", "yyyy-mm-dd"), "；賣方目標價 ", ("c_date", "yyyy-mm-dd"), "（本版未換價，只作對照；距現價日 2 個交易日，未逾期）；公司指引 2026-10-28（Q3 2026）；逾期核對見 Recon 第 4 節。"))
+    f_(RD, "A29", tf("市場資料日期：現價 ", ("px_date", "yyyy-mm-dd"), "（共用現價檔，Yahoo Finance 日線收盤）；rf ", ("rf_date", "yyyy-mm-dd"), "（CBOE ^TNX 收盤；與現價日的差距見 Recon 逾期欄）；同業 P/S 價格日 ", ("ps_peer_date", "yyyy-mm-dd"), "；賣方目標價 ", ("c_date", "yyyy-mm-dd"), "（本版未換價，只作對照；距現價日 2 個交易日，未逾期）；公司指引 2026-10-28（Q3 2026）；逾期核對見 Recon 第 4 節。"))
     f_(RD, "A30", "下一個事件：Q4 2026 財報預計 2027 年 1 月下旬（含 FY2027 指引）；指引與 AI 淨新增 ACV 實績屆時更新。")
     f_(RD, "A31", tf("承重 Assumed 1（席位占比與取代率：seat_sh、repl_*）。可證偽指標：續約率（FY2025 為 98%）與淨營收留存率（未揭露）；模型 FY2027 核心訂閱年增（情境 B）", (f"Thesis!G{TBB['core']}/Thesis!F{TBB['core']}-1", "0.0%"), "。"))
     f_(RD, "A32", tf("承重 Assumed 2（增量非 GAAP 營業利益率 inc_m，取 FY2024 到最近四季；9M26 實績 30.7% 為 Sens 下緣，反解值見 Recon 第 3 節）。可證偽指標：FY2027 各季非 GAAP 營業利益率；模型 FY2027 ", (f"PL!G{PBB['ngopm']}", "0.0%"), "，FY2032 ", (f"PL!L{PBB['ngopm']}", "0.0%"), "。"))

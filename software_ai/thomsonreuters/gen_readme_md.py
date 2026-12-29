@@ -42,7 +42,7 @@ A("Sens 實測（先寫 DCF 變動，再寫加權目標價變動，兩者不是�
 A("- " + two("beta_raw", "高", "β 拉高至 0.9"))
 A("- " + two("beta_raw", "Fool", "β＝0.51（Motley Fool，區間參照）"))
 A("- β 低端 0.19、0.51、0.9 三案評等%s基準（%s）；整個 β 區間評等不變。" % ("皆同" if beta_all_same else "不全同", "、".join(sorted(beta_recs))))
-A("- " + two("prsu", "高", "PRSU 0.532M 全數達標計入股數"))
+A("- " + two("prsu", "高", "PRSU 0.783M 全數達標計入股數"))
 A("- " + two("kd_sp", "低", "稅前債務成本改用 2028 年券 5.10%（利差 0.25%）"))
 A("- " + two("ps_peer", "只用 RELX、WKL、FDS", "同業 P/S 只用 RELX、WKL、FDS 三家中位 %.2f（換組後 rel_mult 未重算，只作方向）" % inn("ps_peer_sub")))
 A("- 同業組成對評等有影響：只用 RELX、WKL、FDS 時評等為%s（基準%s），表示結論取決於同業組成，不只取決於 β 等折現率輸入（方向參考）。" % (sub["rec"], rec))
@@ -51,9 +51,9 @@ A("- 時點：2026-10-01 至 %s（%d 天）的自由現金流 %.0fM（模型 FY2
 A("")
 A("無須阻擋發布。")
 txt = "\n".join(lines)
-kq = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "kreq_v03.json"), encoding="utf-8"))
+kq = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "kreq_v04.json"), encoding="utf-8"))
 rm_row = [r for r in kq["rows"] if r["label"].startswith("相對倍數")][0]
-txt += "\n\n- 反解（`kreq_v03.json`）：加權目標價＝現價需 `rel_mult`＝%.2f（基準 %.3f）；`tok_k`、`ptok`、`rho` 在區間內無解（替代率降到 0 仍低於現價）。" % (rm_row["solved"], rm_row["base"])
+txt += "\n\n- 反解（`kreq_v04.json`）：加權目標價＝現價需 `rel_mult`＝%.2f（基準 %.3f）；`tok_k`、`ptok`、`rho` 在區間內無解（替代率降到 0 仍低於現價）。" % (rm_row["solved"], rm_row["base"])
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "README.md")
 s = open(p, encoding="utf-8").read()
 a, b = "<!-- g3-diag:start -->", "<!-- g3-diag:end -->"

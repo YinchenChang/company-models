@@ -1,7 +1,7 @@
-# software_ai/fortinet/ — Fortinet（FTNT）個股模型 v0.3（原型 P：按防護範圍計價）
+# software_ai/fortinet/ — Fortinet（FTNT）個股模型 v0.4（原型 P：按防護範圍計價）
 
 <!-- fix2 -->
-**現行結果（2026-12-24 建置；股價與同業價格 2026-12-23）：** 加權目標價 186.32 美元，現價 199.41 美元，上檔 −6.6%，評等中立（現金流折現 62.96、同業比較 309.67）。
+**前一版（v0.3）結果（2026-12-24 建置；股價與同業價格 2026-12-23）：** 加權目標價 186.32 美元，現價 199.41 美元，上檔 −6.6%，評等中立（現金流折現 62.96、同業比較 309.67）。
 
 **同版第二輪修正（獨立挑戰後；版本號不變）：**
 
@@ -35,6 +35,11 @@
 - Recon 差距欄單位依 G12 第 4 條：相對差距寫「%」，比率之差寫「個百分點」；Recon 6b 為 DCF 與 Comparable 落差分解（G12 第 3 條）。
 
 **檔案：** `build_fortinet.py`（Excel 產生器，全部活公式；含敏感度整本重算）、`gen_html_json.py`（依列標籤產生 `html.json`）、`segments.json`、`make_fortinet.sh`、`data/`（`research_fortinet.md`、`facts_fortinet.csv`、`make_research.py`、`check_clause8.py`、`sens_v03_20261224.json`（前一版在 `data/_待刪除/`）、`tk_names.txt`、`tokenomics_snapshot_v22.0.json`）、`dist/`。共用位置：`software_ai/data/relmult_hist/companies.d/fortinet.json`、`peer_ps.d/20261202/fortinet.csv`；`raw/FTNT.txt` 已存在，未修改。共用庫產物 `out/fortinet.json`、`out/peer_ps_20261202_fortinet.json` 由 `data/tools/relmult_hist.py`、`peer_ps_current.py` 產生（工作單 G11 第 7 條 c、d）。
+
+## v0.4 版本要點（2026-12-29；Gemini 稽核成立項目修正）
+- 目標價、評等不變（187.71 美元，以 2026-12-24 收盤 202.14 計上檔 −7.1%，評等中立不變）。
+- Tokenomics 快照更新到 v22.6：只有 Astra 層級價格下降，基準目標價不變。
+- 績效型股票改用 10-K 的 0.4 百萬股（只作敏感度）。
 
 ## v0.3 版本要點（2026-12-24；逐檔查核後修正）
 **（第一輪、12-18 口徑的紀錄；同業組合已由檔首第二輪取代）** 本模型的 4 家（PANW、CHKP、ZS、CRWD）是加權目標價 138.56 美元、−27.0%、放空；Zscaler 模型的 7 家（另加 NET、OKTA、S）是 101.69 美元、−46.4%、放空。4 家逐一拿掉一家：拿掉 PANW 93.71（強力放空）、CHKP 177.39（中立）、ZS 183.27（中立）、CRWD 99.97（放空）。每一種組合都以同一支共用程式、同一批歷史資料重算自己的相對倍數（Val 頁「評等對同業組合的敏感度」、RelHist 頁）。價格基準 2026-12-18 的 189.82 美元。

@@ -170,7 +170,6 @@ VIP 訂閱收入占總收入,0.799,比例,1H26,1H25 74.5%,https://finance.eastmo
 同業 P/S（TTM 營收口徑）：KUAISHOU,0.6083,倍,2026-12-24,2026-12-24 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meitu.json（data/relmult_hist/peer_ps.d/20261225/meitu.csv（Derived））,2026-12-21,Derived,
 同業 P/S（TTM 營收口徑）：TENCENT,3.4377,倍,2026-12-24,2026-12-24 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meitu.json（data/relmult_hist/peer_ps.d/20261225/meitu.csv（Derived））,2026-12-21,Derived,
 同業 P/S（TTM 營收口徑）：ADBE,3.0576,倍,2026-12-24,2026-12-24 現價口徑；Comparable 主腿,software_ai/data/relmult_hist/out/peer_ps_20261225_meitu.json（data/relmult_hist/peer_ps.d/20261225/meitu.csv（Derived））,2026-12-21,Derived,
-2026-11 月底流通股數（只取得 2026-10 月報表轉載；11 月起回購未計）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 美圖自身對恒生指數迴歸的 β（StockAnalysis 與 Yahoo Finance 同為 1.39，視為同一路徑）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 影像與設計產品收入中訂閱與非訂閱（單次購買、企業版）的拆分；本模型 ARPPU 以全部影像與設計收入計,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,
 生活場景與生產力應用各自的收入（只有 ARPPU 相對倍數與 AI 生產力應用 ARR）,未找到,—,—,不估計；模型以 Assumed 輸入並標明，或不入模型,—,2026-12-21,Assumed,

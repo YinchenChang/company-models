@@ -2,36 +2,36 @@
  {
   "page": "MongoDB",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-23）",
-  "value": 282.170013,
+  "label": "最新收盤（2026-12-24）",
+  "value": 282.109985,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "MongoDB",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Val!B10"
  },
  {
   "page": "MongoDB",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 71.7015420685076,
+  "value": 72.4579605907096,
   "source": "Val!B8"
  },
  {
   "page": "MongoDB",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 603.832906555045,
+  "value": 609.174518681008,
   "source": "Val!B9"
  },
  {
   "page": "MongoDB",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 282.170013,
+  "value": 282.109985,
   "source": "In!E5"
  },
  {
@@ -59,70 +59,70 @@
   "page": "MongoDB",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 357.267733666777,
+  "value": 360.411476554733,
   "source": "Val!C59"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 337.99577740961,
+  "value": 341.044910060085,
   "source": "Val!D59"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 317.809608761107,
+  "value": 320.763661868533,
   "source": "Val!E59"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 94.8025122855964,
+  "value": 95.5664228081071,
   "source": "Val!C48"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 72.1508832990543,
+  "value": 72.9074476103275,
   "source": "Val!D48"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 47.7018893903254,
+  "value": 48.4505243340761,
   "source": "Val!E48"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "同業比較 樂觀（A）",
-  "value": 619.732955047958,
+  "value": 625.256530301359,
   "source": "Val!C55"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "同業比較 基準（B）",
-  "value": 603.840671520167,
+  "value": 609.182372509842,
   "source": "Val!D55"
  },
  {
   "page": "MongoDB",
   "fig": "表2",
   "label": "同業比較 保守（C）",
-  "value": 587.917328131889,
+  "value": 593.07679940299,
   "source": "Val!E55"
  },
  {
   "page": "MongoDB",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.19703444289020178,
+  "value": 0.2080970463908216,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -521,791 +521,791 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": 339.341566141595,
+  "value": 342.391058377667,
   "source": "Sens!D10"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": 0.00466102604545648,
+  "value": 0.00462072682771986,
   "source": "Sens!E10"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": 336.192785002785,
+  "value": 339.241323387932,
   "source": "Sens!D11"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率（非 GAAP 稅與 NOPAT 稅）",
-  "value": -0.00466131464412911,
+  "value": -0.00462101292359085,
   "source": "Sens!E11"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 337.767991938074,
+  "value": 340.817007499317,
   "source": "Sens!D12"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": 2.27264886110135e-06,
+  "value": 2.2530131160714e-06,
   "source": "Sens!E12"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：稅前負債信用利差（相對 rf）",
-  "value": 337.765689191905,
+  "value": 340.814704041727,
   "source": "Sens!D13"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
-  "value": -4.5449047770818e-06,
+  "value": -4.50563662579562e-06,
   "source": "Sens!E13"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：未歸屬 PSU（績效條件；基準不計入，Sens 計入）",
-  "value": 337.71635377392,
+  "value": 340.764832699302,
   "source": "Sens!D14"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：未歸屬 PSU（績效條件；基準不計入，Sens 計入）",
-  "value": -0.000150608271598851,
+  "value": -0.000150834762486229,
   "source": "Sens!E14"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": 212.829740517659,
+  "value": 213.258227285179,
   "source": "Sens!D15"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": -0.36989226544608,
+  "value": -0.374272107711087,
   "source": "Sens!E15"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": 515.150189995394,
+  "value": 519.768366241561,
   "source": "Sens!D16"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PS",
-  "value": 0.525163345984939,
+  "value": 0.525069247864777,
   "source": "Sens!E16"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：固定部分（US$M；年度營業費用＝固定＋變動×營收；FY2027 只套用於 ",
-  "value": 339.161042904961,
+  "value": 342.210394432086,
   "source": "Sens!D17"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：固定部分（US$M；年度營業費用＝固定＋變動×營收；FY2027 只套用於 ",
-  "value": 0.00412656555420576,
+  "value": 0.00409063487619199,
   "source": "Sens!E17"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：固定部分（US$M；年度營業費用＝固定＋變動×營收；FY2027 只套用於 ",
-  "value": 319.531066215671,
+  "value": 322.575682795287,
   "source": "Sens!D18"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：固定部分（US$M；年度營業費用＝固定＋變動×營收；FY2027 只套用於 ",
-  "value": -0.0539903128056984,
+  "value": -0.0535202103633937,
   "source": "Sens!E18"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": 380.628342128695,
+  "value": 383.689185878479,
   "source": "Sens!D19"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": 0.12689543191839,
+  "value": 0.125794904281636,
   "source": "Sens!E19"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": 324.445140783812,
+  "value": 327.490479599132,
   "source": "Sens!D20"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）",
-  "value": -0.03944161117204,
+  "value": -0.0390995454059486,
   "source": "Sens!E20"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股票薪酬及相關費用：固定部分（US$M；＝固定＋變動×營收）",
-  "value": 346.080759658738,
+  "value": 349.129730872491,
   "source": "Sens!D21"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬及相關費用：固定部分（US$M；＝固定＋變動×營收）",
-  "value": 0.0246132091824511,
+  "value": 0.0243928846979666,
   "source": "Sens!E21"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股票薪酬及相關費用：固定部分（US$M；＝固定＋變動×營收）",
-  "value": 332.867451808908,
+  "value": 335.916493130424,
   "source": "Sens!D22"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬及相關費用：固定部分（US$M；＝固定＋變動×營收）",
-  "value": -0.0145063586700928,
+  "value": -0.014376505387977,
   "source": "Sens!E22"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：最近四季股票薪酬的一次性沖回（加回後才進迴歸）",
-  "value": 339.990727505963,
+  "value": 343.040166785884,
   "source": "Sens!D23"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：最近四季股票薪酬的一次性沖回（加回後才進迴歸）",
-  "value": 0.00658294539595183,
+  "value": 0.00652529689430636,
   "source": "Sens!E23"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 444.193497209084,
+  "value": 448.159551253919,
   "source": "Sens!D24"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.315087626143,
+  "value": 0.314959497624731,
   "source": "Sens!E24"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 231.340951414469,
+  "value": 233.472928017799,
   "source": "Sens!D25"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.315087626142999,
+  "value": -0.314959497624731,
   "source": "Sens!E25"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Atlas-related 營收 Q4 FY27 季增率（自 Q3 FY27 實績起算）",
-  "value": 335.949401947255,
+  "value": 338.984698704714,
   "source": "Sens!D26"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Atlas-related 營收 Q4 FY27 季增率（自 Q3 FY27 實績起算）",
-  "value": -0.00538187909802446,
+  "value": -0.00537398374297493,
   "source": "Sens!E26"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Atlas-related 營收 Q4 FY27 季增率（自 Q3 FY27 實績起算）",
-  "value": 339.585048768722,
+  "value": 342.647782606121,
   "source": "Sens!D27"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Atlas-related 營收 Q4 FY27 季增率（自 Q3 FY27 實績起算）",
-  "value": 0.00538188529289552,
+  "value": 0.00537398972601455,
   "source": "Sens!E27"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：EA and other：Q4 FY27 營收年增率（相對 FY2026 Q4）",
-  "value": 335.5289228664,
+  "value": 338.561172558236,
   "source": "Sens!D28"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：EA and other：Q4 FY27 營收年增率（相對 FY2026 Q4）",
-  "value": -0.0066267573768799,
+  "value": -0.00661666556743989,
   "source": "Sens!E28"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：EA and other：Q4 FY27 營收年增率（相對 FY2026 Q4）",
-  "value": 339.833353112438,
+  "value": 342.89784429292,
   "source": "Sens!D29"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：EA and other：Q4 FY27 營收年增率（相對 FY2026 Q4）",
-  "value": 0.00611701980519741,
+  "value": 0.00610770384440928,
   "source": "Sens!E29"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Services：下半年營收÷上半年營收（Q4＝下半年合計−Q3 實績）",
-  "value": 337.623021652411,
+  "value": 340.668557938376,
   "source": "Sens!D30"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Services：下半年營收÷上半年營收（Q4＝下半年合計−Q3 實績）",
-  "value": -0.00042692910675135,
+  "value": -0.00043331766596777,
   "source": "Sens!E30"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Services：下半年營收÷上半年營收（Q4＝下半年合計−Q3 實績）",
-  "value": 337.911420824984,
+  "value": 340.963915343766,
   "source": "Sens!D31"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Services：下半年營收÷上半年營收（Q4＝下半年合計−Q3 實績）",
-  "value": 0.000426910910321432,
+  "value": 0.000433300091758682,
   "source": "Sens!E31"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜只動成本端價",
-  "value": 341.80769143723,
+  "value": 344.858017811055,
   "source": "Sens!D32"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜只動成本端價",
-  "value": 0.0119622830003308,
+  "value": 0.0118591126394518,
   "source": "Sens!E32"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜上界：只動成",
-  "value": 324.065207320731,
+  "value": 327.109776454304,
   "source": "Sens!D33"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化（同一層級、同一 token 類型）｜待 AI供應鏈 登錄｜上界：只動成",
-  "value": -0.0405664493319744,
+  "value": -0.0402165788701837,
   "source": "Sens!E33"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": 334.411177684942,
+  "value": 337.446793434787,
   "source": "Sens!D34"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": -0.00993597479350605,
+  "value": -0.00988640155372866,
   "source": "Sens!E34"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": 346.50534310881,
+  "value": 349.569504518181,
   "source": "Sens!D35"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能轉售的價格路徑（售價隨成本的年變化；基準＝成本路徑，成本加成定價）",
-  "value": 0.0258702389340415,
+  "value": 0.0256832388376633,
   "source": "Sens!E35"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": 338.417461521756,
+  "value": 341.460532532734,
   "source": "Sens!D36"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": 0.00192510451925765,
+  "value": 0.001890440718328,
   "source": "Sens!E36"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": 334.687815855009,
+  "value": 337.745064913221,
   "source": "Sens!D37"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（代理迴圈加長、思考加深）",
-  "value": -0.00911695462175721,
+  "value": -0.00901123351962141,
   "source": "Sens!E37"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": 338.107633018804,
+  "value": 341.142145353621,
   "source": "Sens!D38"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": 0.00100782042343295,
+  "value": 0.000956250553407534,
   "source": "Sens!E38"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": 336.927157879592,
+  "value": 340.011893891924,
   "source": "Sens!D39"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載",
-  "value": -0.00248711648649746,
+  "value": -0.00236005697614161,
   "source": "Sens!E39"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較便宜模",
-  "value": 338.223072817079,
+  "value": 341.252663150384,
   "source": "Sens!D40"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較便宜模",
-  "value": 0.00134959366241505,
+  "value": 0.00128052441101789,
   "source": "Sens!E40"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較貴模型",
-  "value": 337.269980997622,
+  "value": 340.340151746089,
   "source": "Sens!D41"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）｜路由到較貴模型",
-  "value": -0.00147214791241956,
+  "value": -0.0013969049429059,
   "source": "Sens!E41"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 前核心消耗的訂閱毛利率（非 GAAP；基期 FY2027）",
-  "value": 334.126554683384,
+  "value": 337.174567803159,
   "source": "Sens!D42"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前核心消耗的訂閱毛利率（非 GAAP；基期 FY2027）",
-  "value": -0.0107786350076164,
+  "value": -0.0106851476226334,
   "source": "Sens!E42"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 前核心消耗的訂閱毛利率（非 GAAP；基期 FY2027）",
-  "value": 340.194337397371,
+  "value": 343.244020857659,
   "source": "Sens!D43"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前核心消耗的訂閱毛利率（非 GAAP；基期 FY2027）",
-  "value": 0.0071857566717437,
+  "value": 0.00712343174842256,
   "source": "Sens!E43"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：核心訂閱毛利率逐年變化（FY2028 起；基準持平，改善與惡化只放 Sens）",
-  "value": 327.507101316649,
+  "value": 330.552787431224,
   "source": "Sens!D44"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：核心訂閱毛利率逐年變化（FY2028 起；基準持平，改善與惡化只放 Sens）",
-  "value": -0.0303763132021853,
+  "value": -0.0301143285179158,
   "source": "Sens!E44"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：核心訂閱毛利率逐年變化（FY2028 起；基準持平，改善與惡化只放 Sens）",
-  "value": 342.89728580934,
+  "value": 345.947965738176,
   "source": "Sens!D45"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：核心訂閱毛利率逐年變化（FY2028 起；基準持平，改善與惡化只放 Sens）",
-  "value": 0.0151881566010927,
+  "value": 0.0150571642589565,
   "source": "Sens!E45"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數（占 AI 前 Atlas 用量）— 基期 FY2027（對應 unit_econo",
-  "value": 339.410081234238,
+  "value": 342.470132161177,
   "source": "Sens!D46"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數（占 AI 前 Atlas 用量）— 基期 FY2027（對應 unit_econo",
-  "value": 0.00486387311797087,
+  "value": 0.0048527397845981,
   "source": "Sens!E46"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數（占 AI 前 Atlas 用量）— 基期 FY2027（對應 unit_econo",
-  "value": 335.41899473221,
+  "value": 338.452236273247,
   "source": "Sens!D47"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數（占 AI 前 Atlas 用量）— 基期 FY2027（對應 unit_econo",
-  "value": -0.00695221267945989,
+  "value": -0.00693629905997939,
   "source": "Sens!E47"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代（模型直接讀資料、開放格式或其他資料庫外移）— 基期 FY2027",
-  "value": 337.366414626117,
+  "value": 340.41273758474,
   "source": "Sens!D48"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代（模型直接讀資料、開放格式或其他資料庫外移）— 基期 FY2027",
-  "value": -0.00118664469732377,
+  "value": -0.00118392847579696,
   "source": "Sens!E48"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代（模型直接讀資料、開放格式或其他資料庫外移）— 基期 FY2027",
-  "value": 338.993307372164,
+  "value": 342.050558691874,
   "source": "Sens!D49"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代（模型直接讀資料、開放格式或其他資料庫外移）— 基期 FY2027",
-  "value": 0.003629964579559,
+  "value": 0.00362165563863348,
   "source": "Sens!E49"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數（每 1 美元 AI 前 Atlas 用量）— 基期 FY2027",
-  "value": 338.35888446711,
+  "value": 341.411753411938,
   "source": "Sens!D50"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數（每 1 美元 AI 前 Atlas 用量）— 基期 FY2027",
-  "value": 0.00175168018903915,
+  "value": 0.00174731631542935,
   "source": "Sens!E50"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數（每 1 美元 AI 前 Atlas 用量）— 基期 FY2027",
-  "value": 335.602252975632,
+  "value": 338.63716623715,
   "source": "Sens!D51"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數（每 1 美元 AI 前 Atlas 用量）— 基期 FY2027",
-  "value": -0.00640965487564882,
+  "value": -0.00639369004551305,
   "source": "Sens!E51"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數 — FY2032",
-  "value": 337.585615517462,
+  "value": 340.613468024426,
   "source": "Sens!D52"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數 — FY2032",
-  "value": -0.000537674413745637,
+  "value": -0.00059495877206317,
   "source": "Sens!E52"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 功能呼叫數 — FY2032",
-  "value": 338.221246297563,
+  "value": 341.323168664441,
   "source": "Sens!D53"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 功能呼叫數 — FY2032",
-  "value": 0.00134418603436681,
+  "value": 0.0014873969301572,
   "source": "Sens!E53"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": 325.105765921608,
+  "value": 328.053173795195,
   "source": "Sens!D54"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": -0.0374857519582218,
+  "value": -0.0374485260863757,
   "source": "Sens!E54"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": 348.095512655847,
+  "value": 351.225878555252,
   "source": "Sens!D55"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2028（扣除 AI 工作負載與替代）",
-  "value": 0.0305781248169217,
+  "value": 0.0305432597065067,
   "source": "Sens!E55"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2032",
-  "value": 335.00508278637,
+  "value": 338.053201758694,
   "source": "Sens!D56"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2032",
-  "value": -0.00817764817481736,
+  "value": -0.00810711919161211,
   "source": "Sens!E56"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：AI 前基準消耗年增 FY2032",
-  "value": 340.693399869824,
+  "value": 343.743364778439,
   "source": "Sens!D57"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 前基準消耗年增 FY2032",
-  "value": 0.00866329041845315,
+  "value": 0.00858857296737825,
   "source": "Sens!E57"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：EA and other 年增 FY2028",
-  "value": 332.591910834751,
+  "value": 335.595525015049,
   "source": "Sens!D58"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：EA and other 年增 FY2028",
-  "value": -0.0153221304629849,
+  "value": -0.0153182683618244,
   "source": "Sens!E58"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：EA and other 年增 FY2028",
-  "value": 340.413133660389,
+  "value": 343.484868459027,
   "source": "Sens!D59"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：EA and other 年增 FY2028",
-  "value": 0.00783352900508305,
+  "value": 0.00783011051943805,
   "source": "Sens!E59"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：EA and other 年增 FY2032",
-  "value": 336.989891320401,
+  "value": 340.03865439232,
   "source": "Sens!D60"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：EA and other 年增 FY2032",
-  "value": -0.00230138668119495,
+  "value": -0.00228153812262522,
   "source": "Sens!E60"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：EA and other 年增 FY2032",
-  "value": 338.327079830784,
+  "value": 341.376276833917,
   "source": "Sens!D61"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：EA and other 年增 FY2032",
-  "value": 0.00165751878427045,
+  "value": 0.00164322333541511,
   "source": "Sens!E61"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Services 逐年成長（FY2028 起）",
-  "value": 339.267410597398,
+  "value": 342.305089748687,
   "source": "Sens!D62"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 逐年成長（FY2028 起）",
-  "value": 0.00444147974593578,
+  "value": 0.00436848348077201,
   "source": "Sens!E62"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Services 逐年成長（FY2028 起）",
-  "value": 335.906002187161,
+  "value": 338.962295542629,
   "source": "Sens!D63"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 逐年成長（FY2028 起）",
-  "value": -0.00551036924440407,
+  "value": -0.00543971758860651,
   "source": "Sens!E63"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Services 非 GAAP 毛利率（服務成本扣 SBC 後）",
-  "value": 336.833222147056,
+  "value": 339.8819925576,
   "source": "Sens!D64"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 非 GAAP 毛利率（服務成本扣 SBC 後）",
-  "value": -0.00276522438381466,
+  "value": -0.00274120470097661,
   "source": "Sens!E64"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：Services 非 GAAP 毛利率（服務成本扣 SBC 後）",
-  "value": 338.701226476496,
+  "value": 341.750486714118,
   "source": "Sens!D65"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：Services 非 GAAP 毛利率（服務成本扣 SBC 後）",
-  "value": 0.00276522438381277,
+  "value": 0.00274120470097672,
   "source": "Sens!E65"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：現金與投資的利息收益率（用於非 GAAP 其他收入）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D66"
  },
  {
@@ -1319,7 +1319,7 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：現金與投資的利息收益率（用於非 GAAP 其他收入）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D67"
  },
  {
@@ -1333,7 +1333,7 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：FY2027 非 GAAP 完全稀釋加權股數（僅用於 EPS 顯示）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D68"
  },
  {
@@ -1347,7 +1347,7 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：FY2027 非 GAAP 完全稀釋加權股數（僅用於 EPS 顯示）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D69"
  },
  {
@@ -1361,7 +1361,7 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年稀釋股數增加（僅 EPS 顯示）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D70"
  },
  {
@@ -1375,7 +1375,7 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：FY2028 起每年稀釋股數增加（僅 EPS 顯示）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D71"
  },
  {
@@ -1389,7 +1389,7 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：GAAP 與非 GAAP 營業利益差異中 SBC 以外的調整占營收（僅參考列）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D72"
  },
  {
@@ -1403,7 +1403,7 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：GAAP 與非 GAAP 營業利益差異中 SBC 以外的調整占營收（僅參考列）",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Sens!D73"
  },
  {
@@ -1417,658 +1417,658 @@
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：β（各來源 Blume 調整後的中位數）",
-  "value": 341.126015084321,
+  "value": 344.170339247804,
   "source": "Sens!D74"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：β（各來源 Blume 調整後的中位數）",
-  "value": 0.00994409916293226,
+  "value": 0.00984137262804352,
   "source": "Sens!E74"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：β（各來源 Blume 調整後的中位數）",
-  "value": 334.45596774727,
+  "value": 337.511291988487,
   "source": "Sens!D75"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：β（各來源 Blume 調整後的中位數）",
-  "value": -0.00980336849217156,
+  "value": -0.00969715425210682,
   "source": "Sens!E75"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬 ERP（成熟市場）",
-  "value": 341.13479034854,
+  "value": 344.179103866264,
   "source": "Sens!D76"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬 ERP（成熟市場）",
-  "value": 0.00997007937530148,
+  "value": 0.00986708917978207,
   "source": "Sens!E76"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬 ERP（成熟市場）",
-  "value": 335.189649740761,
+  "value": 338.243381700619,
   "source": "Sens!D77"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬 ERP（成熟市場）",
-  "value": -0.00763121577668557,
+  "value": -0.00754910604608772,
   "source": "Sens!E77"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（Sens 用；基準 0）",
-  "value": 340.250039342114,
+  "value": 343.29927906377,
   "source": "Sens!D78"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（Sens 用；基準 0）",
-  "value": 0.00735066889748293,
+  "value": 0.00728556664601432,
   "source": "Sens!E78"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：WACC 調整（Sens 用；基準 0）",
-  "value": 335.674522042676,
+  "value": 338.723323642594,
   "source": "Sens!D79"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整（Sens 用；基準 0）",
-  "value": -0.00619569371588469,
+  "value": -0.00614089280340957,
   "source": "Sens!E79"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": 337.601398472428,
+  "value": 340.650359981751,
   "source": "Sens!D80"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": -0.000490947100288408,
+  "value": -0.000486712881654805,
   "source": "Sens!E80"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": 337.933050151124,
+  "value": 340.982119289966,
   "source": "Sens!D81"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率 g（最後一年後；＝MIN(g_cap, rf)）",
-  "value": 0.000490947100286521,
+  "value": 0.000486712881652362,
   "source": "Sens!E81"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：永續期新投資報酬率 RONIC 相對 WACC 的差（RONIC＝WACC＋本值）",
-  "value": 339.29146252231,
+  "value": 342.340972918159,
   "source": "Sens!D82"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期新投資報酬率 RONIC 相對 WACC 的差（RONIC＝WACC＋本值）",
-  "value": 0.0045126883274107,
+  "value": 0.00447376945397071,
   "source": "Sens!E82"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：非營業投資計入評價的比例（1＝全部；Sens 低＝0）",
-  "value": 337.767224311776,
+  "value": 340.445114722773,
   "source": "Sens!D83"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：非營業投資計入評價的比例（1＝全部；Sens 低＝0）",
-  "value": 0.0,
+  "value": -0.00108892966333551,
   "source": "Sens!E83"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": 337.540611172443,
+  "value": 340.589654089669,
   "source": "Sens!D84"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": -0.000670915124447169,
+  "value": -0.000664832011620153,
   "source": "Sens!E84"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": 338.044195926517,
+  "value": 341.093177525647,
   "source": "Sens!D85"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（明確期近期）",
-  "value": 0.000820007374324083,
+  "value": 0.000812572458647853,
   "source": "Sens!E85"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（長期穩態（最後一年））",
-  "value": 337.675941629846,
+  "value": 340.724927344265,
   "source": "Sens!D86"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（長期穩態（最後一年））",
-  "value": -0.000270253225771899,
+  "value": -0.000267922361010475,
   "source": "Sens!E86"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：折舊攤銷 ÷ 營收（長期穩態（最後一年））",
-  "value": 337.878792034136,
+  "value": 340.927843547807,
   "source": "Sens!D87"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊攤銷 ÷ 營收（長期穩態（最後一年））",
-  "value": 0.000330309498167036,
+  "value": 0.000327460663456902,
   "source": "Sens!E87"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（明確期近期）",
-  "value": 338.135623890262,
+  "value": 341.184483495594,
   "source": "Sens!D88"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（明確期近期）",
-  "value": 0.00109069072417056,
+  "value": 0.00108047627110874,
   "source": "Sens!E88"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（明確期近期）",
-  "value": 337.158237253464,
+  "value": 340.207509990175,
   "source": "Sens!D89"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（明確期近期）",
-  "value": -0.00180297854403477,
+  "value": -0.0017860934277496,
   "source": "Sens!E89"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（長期穩態（最後一年））",
-  "value": 337.894005814458,
+  "value": 340.943062263072,
   "source": "Sens!D90"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（長期穩態（最後一年））",
-  "value": 0.000375351702463167,
+  "value": 0.000372114390290168,
   "source": "Sens!E90"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（長期穩態（最後一年））",
-  "value": 337.513661306413,
+  "value": 340.562594381432,
   "source": "Sens!D91"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（長期穩態（最後一年））",
-  "value": -0.000750703404926223,
+  "value": -0.000744228780582556,
   "source": "Sens!E91"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": 341.246814201247,
+  "value": 344.296381524603,
   "source": "Sens!D92"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": 0.0103017393015576,
+  "value": 0.0102111973668344,
   "source": "Sens!E92"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": 333.508719981154,
+  "value": 336.557059739619,
   "source": "Sens!D93"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）",
-  "value": -0.0126078080527183,
+  "value": -0.0124969980913781,
   "source": "Sens!E93"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": 339.026186196962,
+  "value": 342.075048225803,
   "source": "Sens!D94"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": 0.00372730624693052,
+  "value": 0.00369351117566774,
   "source": "Sens!E94"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": 336.508262426591,
+  "value": 339.557431045915,
   "source": "Sens!D95"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收的額外加減（Sens 用；基準 0）",
-  "value": -0.00372730624692952,
+  "value": -0.0036935111756673,
   "source": "Sens!E95"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（成本端與轉售售價同步不降價）",
-  "value": 332.803326117764,
+  "value": 335.863041336625,
   "source": "Sens!D96"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（成本端與轉售售價同步不降價）",
-  "value": -0.0146962103979348,
+  "value": -0.0145333400325236,
   "source": "Sens!E96"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（成本端與轉售售價同步每年降一半）",
-  "value": 338.451644810396,
+  "value": 341.488571609984,
   "source": "Sens!D97"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（成本端與轉售售價同步每年降一半）",
-  "value": 0.0020263082068257,
+  "value": 0.00197271108572572,
   "source": "Sens!E97"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：不計 RSU 與選擇權稀釋",
-  "value": 339.73885805753,
+  "value": 342.808662316372,
   "source": "Sens!D98"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：不計 RSU 與選擇權稀釋",
-  "value": 0.00583725596754103,
+  "value": 0.00584603210997758,
   "source": "Sens!E98"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股票薪酬變動部分（三情境同步）（低＝數值減）",
-  "value": 345.466416515506,
+  "value": 348.516581959939,
   "source": "Sens!D99"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬變動部分（三情境同步）（低＝數值減）",
-  "value": 0.0227943733126188,
+  "value": 0.0225938245557413,
   "source": "Sens!E99"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股票薪酬變動部分（三情境同步）（高＝數值加）",
-  "value": 330.068032108047,
+  "value": 333.115897311779,
   "source": "Sens!D100"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬變動部分（三情境同步）（高＝數值加）",
-  "value": -0.0227943733126177,
+  "value": -0.0225938245557409,
   "source": "Sens!E100"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數 FY2032（三情境同步）（低＝數值減）",
-  "value": 330.47396206361,
+  "value": 333.475829052128,
   "source": "Sens!D101"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數 FY2032（三情境同步）（低＝數值減）",
-  "value": -0.0215925694478701,
+  "value": -0.0215377371441388,
   "source": "Sens!E101"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：代理工作負載乘數 FY2032（三情境同步）（高＝數值加）",
-  "value": 345.060486559943,
+  "value": 348.15665021959,
   "source": "Sens!D102"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作負載乘數 FY2032（三情境同步）（高＝數值加）",
-  "value": 0.0215925694478711,
+  "value": 0.0215377371441392,
   "source": "Sens!E102"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代 FY2032（三情境同步）（低＝數值減）",
-  "value": 340.684529211043,
+  "value": 343.752403869351,
   "source": "Sens!D103"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代 FY2032（三情境同步）（低＝數值減）",
-  "value": 0.00863702777914854,
+  "value": 0.00861509485765444,
   "source": "Sens!E103"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：工作負載被替代 FY2032（三情境同步）（高＝數值加）",
-  "value": 334.84991941251,
+  "value": 337.880075402367,
   "source": "Sens!D104"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：工作負載被替代 FY2032（三情境同步）（高＝數值加）",
-  "value": -0.00863702777914732,
+  "value": -0.00861509485765422,
   "source": "Sens!E104"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：轉售加成 FY2032（三情境同步）（低＝數值減）",
-  "value": 337.425878719214,
+  "value": 340.47310355054,
   "source": "Sens!D105"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：轉售加成 FY2032（三情境同步）（低＝數值減）",
-  "value": -0.0010105941843761,
+  "value": -0.00100680673457809,
   "source": "Sens!E105"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：轉售加成 FY2032（三情境同步）（高＝數值加）",
-  "value": 338.108236834605,
+  "value": 341.159040904316,
   "source": "Sens!D106"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：轉售加成 FY2032（三情境同步）（高＝數值加）",
-  "value": 0.00100960809185535,
+  "value": 0.00100582433754703,
   "source": "Sens!E106"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：營業費用占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": 327.292076139689,
+  "value": 330.337773088998,
   "source": "Sens!D107"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": -0.0310129207871815,
+  "value": -0.0307452090840992,
   "source": "Sens!E107"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股票薪酬占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": 323.89962226438,
+  "value": 326.944296799047,
   "source": "Sens!D108"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬占營收全期持平於 LTM（Sens 下緣；無規模經濟）",
-  "value": -0.0410566835655901,
+  "value": -0.0407021181022162,
   "source": "Sens!E108"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：兩者同時全期持平（工作單原 G2 第 3 條口徑；Sens 下緣）",
-  "value": 313.424474092293,
+  "value": 316.465830252186,
   "source": "Sens!D109"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：兩者同時全期持平（工作單原 G2 第 3 條口徑；Sens 下緣）",
-  "value": -0.0720696043527709,
+  "value": -0.0714473271863156,
   "source": "Sens!E109"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：營業費用用最近三點迴歸（FY2025、FY2026、LTM；LTM 與 FY2026 重疊下半年，截",
-  "value": 346.566364527083,
+  "value": 349.618038617787,
   "source": "Sens!D110"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用用最近三點迴歸（FY2025、FY2026、LTM；LTM 與 FY2026 重疊下半年，截",
-  "value": 0.0260509000932092,
+  "value": 0.0258256443159288,
   "source": "Sens!E110"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：股票薪酬用六點全樣本迴歸（較弱的規模經濟；情境 A、C 變動部分不變）",
-  "value": 332.726734480744,
+  "value": 335.77466707496,
   "source": "Sens!D111"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬用六點全樣本迴歸（較弱的規模經濟；情境 A、C 變動部分不變）",
-  "value": -0.0149229690397067,
+  "value": -0.0147926418244786,
   "source": "Sens!E111"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：營運資金比率剔除 FY2025 離群值（基準含 FY2025；剔除使營運資金流出減少、DCF 上升）",
-  "value": 339.102812409096,
+  "value": 342.152039609774,
   "source": "Sens!D112"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金比率剔除 FY2025 離群值（基準含 FY2025；剔除使營運資金流出減少、DCF 上升）",
-  "value": 0.00395416725243547,
+  "value": 0.0039194140964125,
   "source": "Sens!E112"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：營運資金比率不滾入 FY2027 前九個月（前值）",
-  "value": 336.667055842641,
+  "value": 339.715896636904,
   "source": "Sens!D113"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金比率不滾入 FY2027 前九個月（前值）",
-  "value": -0.00325717947138593,
+  "value": -0.00322855213745266,
   "source": "Sens!E113"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：相對倍數 ps_only：只用 PS 讀數（共用庫 relmult_hist）",
-  "value": 348.276467698338,
+  "value": 351.418449638348,
   "source": "Sens!D114"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 ps_only：只用 PS 讀數（共用庫 relmult_hist）",
-  "value": 0.0311138637207178,
+  "value": 0.0311082887770162,
   "source": "Sens!E114"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：相對倍數 psg_only：只用 PSG 讀數（共用庫 relmult_hist）",
-  "value": 327.611486407438,
+  "value": 330.570662287282,
   "source": "Sens!D115"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數 psg_only：只用 PSG 讀數（共用庫 relmult_hist）",
-  "value": -0.0300672687382008,
+  "value": -0.0300618813220981,
   "source": "Sens!E115"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照；同業組不變，故 rel_mult 不變；若同業組成改變須與 ",
-  "value": 378.502463785297,
+  "value": 379.048911660574,
   "source": "Sens!D116"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照；同業組不變，故 rel_mult 不變；若同業組成改變須與 ",
-  "value": 0.120601516492672,
+  "value": 0.112179724961358,
   "source": "Sens!E116"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：現金不扣 Firebolt 併購款",
-  "value": 338.854090124264,
+  "value": 341.903105452753,
   "source": "Sens!D117"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：現金不扣 Firebolt 併購款",
-  "value": 0.00321779537580147,
+  "value": 0.00318900829976676,
   "source": "Sens!E117"
  },
  {
   "page": "MongoDB",
   "fig": "圖1",
   "label": "敏感度：同業剔除 NET（SNOW、DDOG、DT、ESTC 四家）：中位數（讀現價 P/S 檔）與 rel",
-  "value": 310.925567504548,
+  "value": 313.725500369538,
   "source": "Sens!D118"
  },
  {
   "page": "MongoDB",
   "fig": "圖3",
   "label": "敏感度相對基準：同業剔除 NET（SNOW、DDOG、DT、ESTC 四家）：中位數（讀現價 P/S 檔）與 rel",
-  "value": -0.0794679142179057,
+  "value": -0.0794878181135551,
   "source": "Sens!E118"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 41.90982950929761,
+  "value": 41.9009137382026,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "MongoDB 自身 P/S（Val!B77）",
-  "value": 7.7369,
+  "value": 7.7353,
   "source": "Val!B77"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "套用 P/S（Val!C53）",
-  "value": 13.1987287200353,
+  "value": 13.3089524315269,
   "source": "Val!C53"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "同業中位 P/S（現價；主腿）（Val!B76）",
-  "value": 16.4769,
+  "value": 16.6145,
   "source": "Val!B76"
  },
  {
@@ -2103,7 +2103,7 @@
   "page": "MongoDB",
   "fig": "命題",
   "label": "現價隱含的 FY2032 EBIT 率（RevDCF!B11）",
-  "value": 0.588655576507874,
+  "value": 0.586978830429788,
   "source": "RevDCF!B11"
  },
  {
@@ -2117,35 +2117,35 @@
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；US$）",
-  "value": 64.0909639056851,
+  "value": 64.7630130026471,
   "source": "RevDCF!B5"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：現價（US$）",
-  "value": 282.170013,
+  "value": 282.109985,
   "source": "RevDCF!B6"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
-  "value": 18522.3769372211,
+  "value": 18460.1984550874,
   "source": "RevDCF!B7"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：EBIT 率全期平移 1 個百分點對股權價值的影響（US$M）",
-  "value": 387.272726533562,
+  "value": 387.330580435547,
   "source": "RevDCF!B8"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 EBIT 率平移（百分點）",
-  "value": 47.8277339667397,
+  "value": 47.6600593589312,
   "source": "RevDCF!B9"
  },
  {
@@ -2159,42 +2159,42 @@
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 EBIT 率",
-  "value": 0.588655576507874,
+  "value": 0.586978830429788,
   "source": "RevDCF!B11"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：情境 B 企業價值（US$M）",
-  "value": 3248.57891123493,
+  "value": 3249.6588640448,
   "source": "RevDCF!B12"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：現價隱含的企業價值（US$M）",
-  "value": 21770.9558484561,
+  "value": 21709.8573191322,
   "source": "RevDCF!B13"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B；FCFF 與營收同比例）",
-  "value": 6.70168601204765,
+  "value": 6.68065733278547,
   "source": "RevDCF!B14"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 EV／目標時點 TTM 營收倍數（情境 B）",
-  "value": 5.91075630427593,
+  "value": 5.89127546336965,
   "source": "RevDCF!B15"
  },
  {
   "page": "MongoDB",
   "fig": "表4",
   "label": "RevDCF：同業現價中位 P/S",
-  "value": 16.4769,
+  "value": 16.6145,
   "source": "RevDCF!B16"
  },
  {
@@ -3041,7 +3041,7 @@
   "page": "MongoDB",
   "fig": "表8",
   "label": "賣方平均目標價與本模型加權目標價（US$） 模型",
-  "value": 337.767224311776,
+  "value": 340.816239635859,
   "source": "Recon!B19"
  },
  {
@@ -3111,98 +3111,98 @@
   "page": "MongoDB",
   "fig": "命題",
   "label": "MongoDB 自身 P/S（Val!B77）",
-  "value": 7.7369,
+  "value": 7.7353,
   "source": "Val!B77"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "套用 P/S（Val!C53）",
-  "value": 13.1987287200353,
+  "value": 13.3089524315269,
   "source": "Val!C53"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "同業中位 P/S（現價；主腿）（Val!B76）",
-  "value": 16.4769,
+  "value": 16.6145,
   "source": "Val!B76"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "MongoDB 自身 P/S（Val!B77）",
-  "value": 7.7369,
+  "value": 7.7353,
   "source": "Val!B77"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "套用 P/S（Val!C53）",
-  "value": 13.1987287200353,
+  "value": 13.3089524315269,
   "source": "Val!C53"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "同業中位 P/S（現價；主腿）（Val!B76）",
-  "value": 16.4769,
+  "value": 16.6145,
   "source": "Val!B76"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "MongoDB 自身 P/S（Val!B77）",
-  "value": 7.7369,
+  "value": 7.7353,
   "source": "Val!B77"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "套用 P/S（Val!C53）",
-  "value": 13.1987287200353,
+  "value": 13.3089524315269,
   "source": "Val!C53"
  },
  {
   "page": "MongoDB",
   "fig": "命題",
   "label": "同業中位 P/S（現價；主腿）（Val!B76）",
-  "value": 16.4769,
+  "value": 16.6145,
   "source": "Val!B76"
  },
  {
   "page": "MongoDB",
   "fig": "重點觀察",
   "label": "相對倍數維持現況",
-  "value": 212.829740517659,
+  "value": 213.258227285179,
   "source": "Val!B19"
  },
  {
   "page": "MongoDB",
   "fig": "重點觀察",
   "label": "對照：相對倍數維持現況（Val!B19）",
-  "value": 212.829740517659,
+  "value": 213.258227285179,
   "source": "Val!B19"
  },
  {
   "page": "MongoDB",
   "fig": "重點觀察",
   "label": "對照：同業法除以稀釋股數（Val!B22）",
-  "value": 322.036644131496,
+  "value": 324.946505146246,
   "source": "Val!B22"
  },
  {
   "page": "MongoDB",
   "fig": "重點觀察",
   "label": "對照：五家同業拿掉一家，結果最低（Val!B20）",
-  "value": 287.726840969157,
+  "value": 290.3225441478,
   "source": "Val!B20"
  },
  {
   "page": "MongoDB",
   "fig": "重點觀察",
   "label": "對照：五家同業拿掉一家，結果最高（Val!B21）",
-  "value": 314.025217156988,
+  "value": 318.359317270055,
   "source": "Val!B21"
  },
  {

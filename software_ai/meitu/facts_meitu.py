@@ -178,8 +178,7 @@ SINGLE_BASE = {
   **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], f"{PSP['as_of']} 現價口徑；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS.get("peers", {}).items()},
 }
 SINGLE = SINGLE_BASE
-NOTFOUND = ["2026-11 月底流通股數（只取得 2026-10 月報表轉載；11 月起回購未計）",
-            "美圖自身對恒生指數迴歸的 β（StockAnalysis 與 Yahoo Finance 同為 1.39，視為同一路徑）",
+NOTFOUND = [            "美圖自身對恒生指數迴歸的 β（StockAnalysis 與 Yahoo Finance 同為 1.39，視為同一路徑）",
             "影像與設計產品收入中訂閱與非訂閱（單次購買、企業版）的拆分；本模型 ARPPU 以全部影像與設計收入計",
             "生活場景與生產力應用各自的收入（只有 ARPPU 相對倍數與 AI 生產力應用 ARR）",
             "海外收入金額與占比（只有用戶與付費用戶增速）",

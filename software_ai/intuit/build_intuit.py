@@ -18,8 +18,8 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--set":
         _k, _v = sys.argv[_i + 1].split("=", 1)
         SETS[_k] = _v if "-" in _v[1:] else float(_v)
-VER = "0.3"
-VDATE = os.environ.get("VDATE", "20261224")
+VER = "0.4"
+VDATE = os.environ.get("VDATE", "20261229")
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）
@@ -37,7 +37,7 @@ _rts = importlib.util.spec_from_file_location("rel_target", os.path.join(_SA, "d
 RM = _RT.get("intuit", PX.DATE)      # 成長比兩邊都用目標日往前四季；係數夾在自身近 20 季範圍（規格第 5 節；2026-12-24，v0.3）
 RM_METHOD = _RMJ["method_version"].split("（")[0]
 PPCSV = list(csv.DictReader(open(os.path.join(RHD, "peer_ps.d", PX.DATE, "intuit.csv"), encoding="utf-8-sig")))
-TKF = os.path.join(_HERE, "data", "tokenomics_snapshot_v22.5.json")
+TKF = os.path.join(_HERE, "data", "tokenomics_snapshot_v22.6.json")
 TK = json.load(open(TKF, encoding="utf-8"))
 TKI = TK["items"]
 _spf = importlib.util.spec_from_file_location("facts_intuit", os.path.join(_HERE, "facts_intuit.py")); FI = importlib.util.module_from_spec(_spf); _spf.loader.exec_module(FI)
@@ -65,7 +65,7 @@ D0 = "Verified"; IP = "Interested-party"; AN = "Analogy"; AS = "Assumed"; DE = "
 K10 = "Form 10-K FY2026（SEC 0000896878-26-000037，2026-09-09）"
 Q1S = "Form 10-Q Q1 FY2027（SEC 0000896878-26-000045，2026-11-19）"
 PR1 = "Q1 FY2027 新聞稿（8-K 附件 99.01，SEC 0000896878-26-000043，2026-11-19）"
-TKS = f"Tokenomics {TK['source']['version']} 快照（data/tokenomics_snapshot_v22.5.json）"
+TKS = f"Tokenomics {TK['source']['version']} 快照（data/tokenomics_snapshot_v22.6.json）"
 INP = []
 
 
@@ -82,13 +82,13 @@ add("sh_out", "流通股數（2026-11-12）", "M股", None, 264.015, None, D0, f
 add("rsu_vest", "未歸屬 RSU 與限制性股票（2026-10-31）", "M股", 11.0, 12.136, 12.136, D0, f"{Q1S} p.25 附註 10：12,136 千單位，為 RSU 與限制性股票未分列的總數；{K10} 只說高階主管有市場條件 RSU、未分列股數。公司未分列，基準全計（可能含市場條件 RSU，G12 第 1 條無法完全落實）；Sens 低端 11.0 為假設約 1.1M 屬市場條件而不計（Assumed）")
 add("opt_n", "選擇權流通股數（2026-10-31）", "M股", None, 1.134, None, D0, f"{Q1S} p.25 附註 10：1,134 千股")
 add("opt_k", "選擇權加權平均履約價", "US$/股", None, 558.75, None, D0, f"{Q1S} p.25 附註 10：558.75 美元；現價下為價外，庫藏股法無稀釋")
-add("cash", "現金及約當現金（2026-10-31）", "US$ M", None, 4042, None, D0, f"{Q1S} p.5 資產負債表；不含 Funds receivable and amounts held for customers（客戶資金，DCF 規格第 3a 節不計）")
+add("cash", "現金及約當現金（2026-10-31；4,042 扣除質押 350）", "US$ M", None, 3692, None, D0, f"{Q1S} p.5 資產負債表；不含 Funds receivable and amounts held for customers（客戶資金，DCF 規格第 3a 節不計）；已扣除特殊目的公司質押現金 350（附註 6：只能用來清償這些公司的債務；對應的 970 擔保循環信貸也不列債務）")
 add("inv_st", "短期投資（公司自有；2026-10-31）", "US$ M", None, 1279, None, D0, f"{Q1S} p.5 資產負債表（Investments）")
 add("inv_lt", "長期投資（2026-10-31）", "US$ M", None, 371, None, D0, f"{Q1S} p.5 資產負債表（Long-term investments；含非營業權益與債權投資）")
-add("inv_lt_hc", "長期投資計入淨現金的比例", "比例", 0.0, 1.0, 1.0, AS, "DCF 規格第 3a 節：非營業權益投資計入；Intuit 未分列長期投資的構成（權益 vs 債權，未找到），基準全計，低端不計")
+add("inv_lt_hc", "長期投資計入淨現金的比例", "比例", 0.0, 1.0, 1.0, AS, "DCF 規格第 3a 節：非營業權益投資計入；371 全為非上市權益投資：私募合夥權益 306（淨資產價值）與其他 65（10-Q 附註 2）；基準全計，低端不計")
 add("debt_n", "優先無擔保票據本金（2026-10-31）", "US$ M", None, 6000, None, D0, f"{Q1S} p.20 附註 6（7 檔票據本金合計 6,000；帳面淨值扣未攤銷折價與發行成本後約 5,952）")
 add("debt_s", "擔保循環信貸本金（非追索；資助小企業貸款；2026-10-31）", "US$ M", None, 970, None, D0, f"{Q1S} p.20–21 附註 6：SPV 的負債，只能以 SPV 資產清償；對應 Notes receivable held for investment 1,566＋held for sale 92（資產負債表 p.5）")
-add("sec_in", "擔保循環信貸是否計入債務（0＝不計；1＝計入）", "0／1", None, 0, 1, AS, "基準不計：此負債非追索、由貸款本金資產 1,658 對應，兩者互抵（本模型也不計該貸款資產）；Sens 另列計入案")
+add("sec_in", "擔保循環信貸是否計入債務（0＝不計；1＝計入）", "0／1", None, 0, 1, AS, "基準不計：此負債非追索、由特殊目的公司持有的應收票據 780 與質押現金 350 對應（本模型兩項都不計入資產）；計入案沒有加回這 350，是下界；Sens 另列計入案")
 add("lease", "營業租賃負債合計（2026-10-31）", "US$ M", None, 789, None, D0, f"{Q1S} p.22 附註 8：流動 103＋非流動 686")
 add("lease_in", "營業租賃負債是否計入債務（1＝計入全額；0＝不計）", "0／1", 0, 1, 1, AS, "DCF 規格第 3a 節預設：全額計入。注意（規格第 3a 節未決事項）：營業租賃費用已在 EBIT 內扣除，又列為債務，同一義務扣兩次；Sens 低端為不計")
 add("nci_bs", "非控制權益（2026-10-31）", "US$ M", None, 0, None, D0, f"{Q1S} p.5 資產負債表無非控制權益科目")
@@ -97,7 +97,7 @@ add("dps_sw", "目標價扣除的股利口徑（0＝最近一次已發放年度�
 add("rf", "無風險利率（美國 10 年期公債）", "比例", MP["value"] - 0.004, MP["value"], MP["value"] + 0.004, MP["tag"], "software_ai/data/market_params_%s.json（px.rf(\"US\")；全批統一，G14）：%s；%s；低／高 ±0.4 點為本模型區間" % (PX.DATE, short(MP["source"]), short(MP["note"])))
 add("rf_date", "無風險利率資料日期", "日期", None, RFD, None, MP["tag"], "software_ai/data/market_params_%s.json US.date" % PX.DATE)
 add("data_date", "資料截止日（市場輸入）", "日期", None, PXD, None, D0, "市場輸入截止日（現價、rf、同業 P／S）；財報最新季為 Q1 FY2027（截至 2026-10-31，2026-11-19 公布；研究包 2026-12-07 擷取，查 SEC 申報清單至 2026-11-25 無更新申報）")
-add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 24), None, D0, "本版建置日")
+add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 29), None, D0, "本版建置日")
 add("beta_raw", "Beta（5 年；兩個讀數 0.98 與 1.01 平均）", "—", 0.85, 0.995, 1.15, DE, "StockAnalysis INTU 統計頁 0.98（頁面更新 2026-12-06）與 Yahoo Finance 統計頁 1.01（WebFetch 快取 2026-10-21，較舊）；兩者為不同資料商，但 Yahoo 讀數偏舊；Blume 規格要求兩來源取中位（兩值取平均）")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）")
 add("kd_sp", "稅前負債信用利差（相對 rf）", "比例", 0.003, 0.008, 0.015, AS, "優先票據信用評等與有效利率未取得（未找到；票面利率 1.35%–5.5%，p.20 附註 6，與市場利率無直接關係）；負債權重約 8%，影響小")
@@ -857,7 +857,7 @@ Rc.cell(r + 1, 1, "3. 同業日期與口徑").font = BOLD
 Rc.cell(r + 2, 1, "同業 P／S 為 SAP、CRM、NOW、ADBE、WDAY、ADSK（%s 收盤，%s；逾期 %d 家）；P／S＝市值÷最新 TTM 營收，部分同業 TTM 為上一個已公布季；SAP 為 IFRS、其餘美國 GAAP，P／S 為比值。未取得 NTM 口徑倍數（原則第 10 節第 7 條），以 TTM 倍數代理。" % (PPD, PPF, PP["n_stale"]))
 Rc.cell(r + 3, 1, "4. 最新已公布季為 Q1 FY2027（截至 2026-10-31，2026-11-19 公布）；Q2 FY2027 預計 2027-02 下旬公布。本版 FY2027 為 Q1 實績加 Q2–Q4 預估（Q2Q4E 頁）。")
 Rc.cell(r + 4, 1, "5. 公司未揭露：AI 營收、代理任務數、每任務價格、每任務 token 數、TurboTax 與 Credit Karma 受通用模型影響的比例：未找到，皆為 Assumed／Analogy。")
-Rc.cell(r + 5, 1, "6. 未找到清單：見 research_intuit.md 第 9 節；另 FY2024 Mailchimp 分列、FY2028 以後賣方共識（付費牆）、長期投資構成、績效型 RSU 分列、優先票據信用評等。")
+Rc.cell(r + 5, 1, "6. 未找到清單：見 research_intuit.md 第 9 節；另 FY2024 Mailchimp 分列、FY2028 以後賣方共識（付費牆）、績效型 RSU 分列、優先票據信用評等。")
 Rc.cell(r + 7, 1, "7. 其他對照與註記").font = BOLD
 Rc.cell(r + 8, 1, "FY2026 以前分部口徑：Global Business Solutions 含 Mailchimp（FY2026 12,864）、Consumer（8,584）兩個；自 2026-08-01 起 Mailchimp 為第三個營運分部，Q1 FY2026 已重編；FY2025／FY2026 全年 Mailchimp 分列取自公司 Fact Sheet（Interested-party 文件），與 10-K 合計一致。")
 Rc.cell(r + 9, 1, "非 GAAP 口徑自 FY2027 起不再排除股票薪酬（以前年度已重編）；本模型為 GAAP，不預測 non-GAAP，EPS 對照口徑不同者不判定。")
@@ -902,7 +902,7 @@ SE_END = hdr_r + len(SE_ROWS)
 # ---------------------------------------------------------------- Sources 頁
 So = SH["Sources"]
 So["A1"] = "來源與版本"
-src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskTok*、IF_Price*_Luna／Terra／Sol、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.5.json）"),
+src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskTok*、IF_Price*_Luna／Terra／Sol、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.6.json）"),
             ("研究包", "software_ai/intuit/data/research_intuit.md、facts_intuit.csv"),
             ("公司申報", "Form 10-K FY2026（SEC 0000896878-26-000037，2026-09-09）；Form 10-Q Q1 FY2027（0000896878-26-000045，2026-11-19）；Q1 FY2027 新聞稿（8-K 附件 99.01，0000896878-26-000043）；Q4 FY2026 新聞稿（0000896878-26-000029，2026-08-25）；Form 10-Q Q1／Q2／Q3 FY2026；8-K Mailchimp 出售（0001193125-26-468834）；公司 IR Q1 FY2027 Fact Sheet"),
             ("同業倍數", "software_ai/data/relmult_hist/out/%s（來源檔 peer_ps.d/%s/intuit.csv；價格＝%s 收盤）；歷史相對倍數 software_ai/data/relmult_hist/out/intuit.json（方法 %s）" % (PPF, PX.DATE, PXF, RM_METHOD)),
@@ -931,7 +931,7 @@ Rm["A13"] = (f'="Intuit："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方營運分部自 2026-08-01 起為 Global Business Solutions、Consumer、Mailchimp 三個（FY2026 10-K 為前兩個，Mailchimp 含在 GBS）；TurboTax、Credit Karma、ProTax 是 Consumer 內的營收線，不是分部。工作單所稱「四個分部」與申報文件不符，以申報文件為準。"
 Rm["A16"] = "命題子列（代理取用費增量、對照路徑侵蝕）為本模型拆分（Assumed／Analogy），不是公司揭露；公司未揭露 AI 營收、代理任務數、每任務價格與每任務 token。Mailchimp 出售（2026-11-19 簽約，未交割）基準不建模，Sens 有量化案。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.5 快照，不自行估 token 價格；每任務 token 與模型組合為 Analogy，待 AI供應鏈 登錄。"
+Rm["A17"] = "推論成本只讀 Tokenomics v22.6 快照，不自行估 token 價格；每任務 token 與模型組合為 Analogy，待 AI供應鏈 登錄。"
 Rm["A19"] = (f'="DCF（股票薪酬加回）每股價值（情境 B，評價日）"&TEXT({VB("sb_vps0","D")},"0.00")&" 美元、目標價（情境加權）"&TEXT({VB("sb_tp")},"0.00")&" 美元（相對現價 "&TEXT({VB("sb_up")},"0.0%")&"），不加回的 DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&" 美元；僅作對照，不進加權目標價。"')
 Rm["A18"] = "未做事項：事前驗證（本版跳過）；Siliconomics／Wattonomics 三層基準協調不適用（非覆蓋範圍）；Mailchimp 出售交割後的重估、FY2028 以後賣方共識（付費牆，未找到）、優先票據信用評等（未找到）。"
 Rm["A20"] = "市場資料日期"

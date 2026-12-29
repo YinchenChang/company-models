@@ -15,12 +15,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_kuaishou as FN  # noqa: E402
 
-VER = "0.3"
+VER = "0.4"
 PXDATE = FN.PXDATE            # 現價日＝data/px/closes_<日期>.csv 的價格日（G14：不寫死）
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
 DATADATE = datetime.date(2026, 12, 2)   # 財報實績：最新季度為 3Q26（2026-11-19 發布，v0.1 已含）；截至 2026-12-02 無新季度實績
-BUILDDATE = datetime.date(2026, 12, 24)
+BUILDDATE = datetime.date(2026, 12, 29)
 FYE26 = datetime.date(2026, 12, 31)
 
 args = sys.argv[1:]
@@ -39,7 +39,7 @@ BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
 YEL = PatternFill("solid", fgColor="FFF2CC")
 HDR = PatternFill("solid", fgColor="D9EAD3")
-SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKV = SNAP["source"]["version"]
 TKI = SNAP["items"]
 RMG = FN.RMG     # software_ai/data/relmult_hist/out/kuaishou.json（方法 v2）groups.all，建置時直接讀
@@ -125,7 +125,7 @@ def sg(key):  # 單點事實（facts_kuaishou.SINGLE）
     return FN.SINGLE[key]
 
 
-SNAPSRC = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0，import_tokenomics.py --check 通過）"
+SNAPSRC = "data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6，import_tokenomics.py --check 通過）"
 D3, D2, D1 = FN.DECK["3Q26"], FN.DECK["2Q26"], FN.DECK["1Q26"]
 # Q 頁列號（先於 In 頁決定，In 公式引用）
 QKEYS_ORDER = ["rev", "oms", "ls", "os", "kling", "os_core", "cogs", "oi", "ogain", "ebit_x", "dep", "amort", "da", "ebitda_x", "fin", "eqm", "pbt", "tax", "ni", "sbc", "dau"]
@@ -143,8 +143,8 @@ inp("fxh", f"港元兌人民幣（1 人民幣折合港元；{FN.PXUSDHKD['date']
 inp("fxu", f"人民幣兌美元（1 美元折合人民幣；{FN.PXUSDCNY['date']} 收盤）", "人民幣/US$", 6.4, sg("fxu")[1], 7.0, "Verified", sg("fxu")[5], "只換算 Tokenomics 美元計價的推論成本；低／高案 6.4／7.0 維持前版區間", "0.0000")
 inp("sh_iss", "已發行股份總數（2026-06-30，A 類＋B 類）", "百萬股", None, sg("sh_issued")[1], None, "Verified", sg("sh_issued")[5], "2026 中期報告（法定申報）；3Q26 季報未列期末股數", "#,##0.000")
 inp("bb_q3", "2026Q3 回購股數（B 類）", "百萬股", None, sg("bb_q3")[1], None, "Verified", sg("bb_q3")[5], "3Q26 業績公告原文：公司已註銷全部回購股份、未持有庫藏股（cancelled all the Shares Repurchased and did not hold any treasury shares），故全數扣除", "#,##0.000")
-inp("dil", "稀釋係數（H1 稀釋調整股數 ÷ H1 加權基本股數；公司庫藏股法結果）", "%", 0.014, 0.0207, 0.038, "Derived", "2026H1 稀釋調整 89 百萬股 ÷ 加權基本 4,308 百萬股（" + sg("dil_h1")[5] + "）；低＝2Q26 單季 61 ÷ 約 4,300；高＝RSU 流通在外 165.16 百萬股 ÷ 4,327 百萬股", "G2 第 4 條：以公司已用庫藏股法算出的稀釋調整比例套用到期末股數，RSU 與選擇權明細見 Q 頁單點事實", "0.00%")
-inp("sh_out", "流通股數（已發行 − Q3 回購）", "百萬股", None, "=@sh_iss@-@bb_q3@", None, "Derived", "已發行股份 2026-06-30 減 3Q26 回購", "", "#,##0.000")
+inp("dil", "稀釋係數（未歸屬 RSU ÷ 流通股；購股權全數價外）", "%", 0.0188, 0.03165, 0.038, "Derived", "快手 2026-09-30 證券變動月報表（第 2、7、8 頁）：未歸屬 RSU 136.101 百萬股 ÷ 流通股 4,300.230；購股權加權履約價 25.13、45.94、69.82 港元，都高於現價，不稀釋；低＝前九個月會計攤薄 1.88%、高＝11 月底 143.317 加緩衝", "會計攤薄會扣掉還沒認列的服務成本，低估期末實際股數，所以改用未歸屬 RSU 全數", "0.00%")
+inp("sh_out", "流通股數（2026-09-30）", "百萬股", None, 4300.229598, None, "Verified", "快手 2026-09-30 證券變動月報表（第 2、7、8 頁）：已發行 4,304,151,598 − 待註銷回購 3,922,000；與 9 月 30 日資產負債表同日", "前版以 6 月底減第 3 季回購推算，漏計第 3 季增發；12 月 18 日為 4,258.183，期間回購用的現金同樣沒有扣，兩邊口徑一致", "#,##0.000")
 inp("sh_val", "評價日完全稀釋股數", "百萬股", None, "=@sh_out@*(1+@dil@)", None, "Derived", "流通股 x（1＋稀釋係數）", "", "#,##0.000")
 inp("cash_c", "現金及約當現金（2026-09-30）", "百萬人民幣", None, sg("cash")[1], None, "Verified", sg("cash")[5], "", "#,##0")
 inp("dep_st", "短期定期存款", "百萬人民幣", None, sg("dep_s")[1], None, "Verified", sg("dep_s")[5], "", "#,##0")
@@ -153,7 +153,7 @@ inp("fv_cur", "以公允價值衡量之金融資產（流動，理財與結構�
 inp("cash_like", "類現金合計（現金＋定存＋流動金融資產）", "百萬人民幣", None, "=@cash_c@+@dep_st@+@dep_lt@+@fv_cur@", None, "Derived", "上列四項相加", "公司定義之可用資金 127.2 十億人民幣（Interested-party）另含非流動金融資產，見下列", "#,##0")
 inp("fv_nc", "以公允價值衡量之金融資產（非流動，含非上市股權投資）", "百萬人民幣", None, sg("fv_nc")[1], None, "Verified", sg("fv_nc")[5], "第三層公允價值為管理層估計", "#,##0")
 inp("fv_hc", "非流動金融資產估值係數（相對帳面）", "倍", 0.6, 0.8, 1.0, "Assumed", "帳面為管理層估計之公允價值；非上市投資變現折價無揭露", "低案 0.6、高案＝帳面", "0.00")
-inp("debt0", "借款（有息負債：流動 12,638＋非流動 14,673）", "百萬人民幣", None, sg("debt_nc")[1] + sg("debt_c")[1], None, "Verified", sg("debt_nc")[5], "含 2026-01 發行高級票據：US$600M 4.125% 2031、US$900M 4.750% 2036、RMB3.5B 2.450% 2031", "#,##0")
+inp("debt0", "借款（有息負債；本金）", "百萬人民幣", None, 27341.8, None, "Derived", "2026 年第 3 季財報附註 7：銀行借款與票據改按本金，不含應計利息 104；美元票據 15 億美元 × 現價日匯率、人民幣票據 3,500", "含 2026-01 發行高級票據：US$600M 4.125% 2031、US$900M 4.750% 2036、RMB3.5B 2.450% 2031", "#,##0")
 inp("kl_liab", "贖回金融負債（北京可靈外部投資人持分；視為債務類求償權）", "百萬人民幣", None, sg("kl_liab")[1], None, "Verified", sg("kl_liab")[5], "只在 DCF 股權橋扣一次（P/S 主腿為市值口徑，v0.3 起不扣）；2026-10-30 增資 19,802 百萬人民幣的現金與負債同額進出，評價日後不另計；投資人若行使 8% 單利贖回權其求償隨時間增加", "#,##0")
 inp("kl_r", "北京可靈贖回權單利年報酬", "%", None, 0.08, None, "Interested-party", sg("kl_val")[5], "來源誘因：交易文件條款經媒體轉述，未回原公告核對", "0%")
 inp("nci_v", "非控制權益（帳面，2026-09-30）", "百萬人民幣", None, sg("nci")[1], None, "Verified", sg("nci")[5], "只在 DCF 股權橋扣一次；P/S 主腿為市值口徑，v0.3 起不扣", "#,##0")
@@ -201,9 +201,9 @@ inp("kg27_C", "情境 C：同上", "%", None, 0.20, None, "Assumed", "同上；C
 inp("kg32_A", "情境 A：可靈 FY2032 營收年增（FY2027 至 FY2032 線性）", "%", None, 0.12, None, "Assumed", "無證據", "", "0%")
 inp("kg32_B", "情境 B：同上", "%", None, 0.08, None, "Assumed", "同上", "", "0%")
 inp("kg32_C", "情境 C：同上", "%", None, 0.0, None, "Assumed", "同上", "", "0%")
-inp("kinf_A", "情境 A：可靈推論成本占其營收比", "%", None, 0.40, None, "Assumed", "影片生成每秒算力成本 Tokenomics v22.0 無名稱（待 AI供應鏈 登錄），無法由 Tokenomics 計算；公司未揭露 GPU 成本與毛利", "上緣參照見情境 C 列", "0%")
+inp("kinf_A", "情境 A：可靈推論成本占其營收比", "%", None, 0.40, None, "Assumed", "影片生成每秒算力成本 Tokenomics v22.6 無名稱（待 AI供應鏈 登錄），無法由 Tokenomics 計算；公司未揭露 GPU 成本與毛利", "上緣參照見情境 C 列", "0%")
 inp("kinf_B", "情境 B：同上", "%", None, 0.70, None, "Assumed", "同上；基準", "", "0%")
-inp("kinf_C", "情境 C：同上", "%", None, 1.00, None, "Assumed", "同上；C＝推論成本吃掉全部營收", "上緣參照（不由此反推比率）：研究包記北京可靈 FY2025 備考營收約 1,100、淨損失約 1,900 百萬人民幣（Interested-party，北京可靈增資公告經媒體轉述，未回原公告核對）；淨損失約為備考營收 1.7 倍，含研發與營運等全部費用，非單純推論成本，故只當 40%–100% 區間上緣（100%）的旁證，不是該比率的量測值", "0%")
+inp("kinf_C", "情境 C：同上", "%", None, 1.00, None, "Assumed", "同上；C＝推論成本吃掉全部營收", "上緣參照（不由此反推比率）：研究包記北京可靈 FY2025 備考營收約 1,100、淨損失約 1,900 百萬人民幣（Interested-party；港交所 2026-07-02 須予披露交易公告）；淨損失約為備考營收 1.7 倍，含研發與營運等全部費用，非單純推論成本，故只當 40%–100% 區間上緣（100%）的旁證，不是該比率的量測值", "0%")
 inp("kinf_k", "可靈推論成本比乘數（三情境同乘）", "倍", 0.6, 0.7, 1.0, "Analogy", "類比騰訊個股模型：推論成本約三成是自有 GPU 折舊（software_ai/tencent）", "v0.3 由 1.0 改為 0.7：自有 GPU 已在資本支出與折舊扣過，推論成本再全額扣會重複。可靈算力自有與租用比例未揭露，高案 1.0＝全部租用、沒有重複", "0.00")
 inp("kvar", "可靈其他變動成本占其營收比（分成、頻寬、客服）", "%", 0.05, 0.15, 0.30, "Assumed", "無揭露", "", "0%")
 
@@ -268,7 +268,7 @@ SENS_SKIP = {"r_link", "route_pen"}
 SENS_NOMODEL = {"sbc_pct", "kl_hc", "cons_tp"}
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未預設投資觀點。", BOLD)
-put(IN, "A2", "事實來源：facts_kuaishou.py（寫出 data/facts_kuaishou.csv）、research_kuaishou.md；推論成本只讀 data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0）。金額百萬人民幣，每股值先以人民幣算、再轉港元；曆年制，FY2026＝2026-01～2026-12。", None)
+put(IN, "A2", "事實來源：facts_kuaishou.py（寫出 data/facts_kuaishou.csv）、research_kuaishou.md；推論成本只讀 data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6）。金額百萬人民幣，每股值先以人民幣算、再轉港元；曆年制，FY2026＝2026-01～2026-12。", None)
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因／說明"]):
     put(IN, f"{L(j+1)}3", h, BOLD, HDR)
 r = 4
@@ -1183,7 +1183,7 @@ ALT_TXT = ("方法選擇會改變評等，兩種結果並列。基準：成長�
            + "停用的理由：成長比用 3% 除以 27.5% 算出，而模型 FY2027 營收年減約 5%，成長為負時讀數沒有意義；停用後加權目標價高於現價，但收支關卡不通過，所以不能列買進。")
 put(RD, "A1", FX("快手（1024）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), f"（本版未預設投資觀點；Tokenomics 快照 {TKV}）"))
-put(RD, "A2", f"v{VER}（{BUILDDATE.isoformat()}）改八處：(1) EBITDA 利益率由近四季 11.8% 改為 2026 年前三季 9.8%，第四季改為 3Q26 單季 3.3%，和公司『第四季可能持續承壓』一致；(2) 相對倍數停用成長調整後讀數，只用歷史 PS 讀數；(3) 同業比較不再扣非控制權益與可靈贖回負債，並除以流通股數；(4) 可靈推論成本乘 0.7，避免自有 GPU 重複計算；(5) NOPAT 扣租賃利息；(6) 折舊改直線法；(7) 共識目標價更新為 2026-12-04 的 32.09 港元，並補可靈增資估值對照；(8) 企業價值不再以 0 為下限，營運事業燒掉的現金從股權扣，股權價值本身仍不低於 0。逐項影響見 README.md。命題與結構：命題＝原型 A（按廣告計價）的單位經濟：用戶日、廣告負載、點擊率、每次點擊價格；營收分類＝線上營銷服務、直播、其他服務（IFRS 8 營運分部為國內／海外，營收按服務類型分列；詳見 segments.json）；可靈 AI 為其他服務中獨立的 AI 增量項（營收與推論成本分列）。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%，三情境只在 AI 驅動分化。貨幣：模型以人民幣計算，目標價以 In 頁港元兌人民幣轉為港元。無風險利率讀 CN（現金流人民幣，G11 第 5 條，Interested-party）。不適用項目：算力與 Wattonomics、三層協調（非 Siliconomics 覆蓋）；廣告端推論成本只讀 Tokenomics v22.0（類比），可靈影片生成成本不在 Tokenomics，為 Assumed，待 AI供應鏈 登錄。")
+put(RD, "A2", f"v{VER}（{BUILDDATE.isoformat()}）改八處：(1) EBITDA 利益率由近四季 11.8% 改為 2026 年前三季 9.8%，第四季改為 3Q26 單季 3.3%，和公司『第四季可能持續承壓』一致；(2) 相對倍數停用成長調整後讀數，只用歷史 PS 讀數；(3) 同業比較不再扣非控制權益與可靈贖回負債，並除以流通股數；(4) 可靈推論成本乘 0.7，避免自有 GPU 重複計算；(5) NOPAT 扣租賃利息；(6) 折舊改直線法；(7) 共識目標價更新為 2026-12-04 的 32.09 港元，並補可靈增資估值對照；(8) 企業價值不再以 0 為下限，營運事業燒掉的現金從股權扣，股權價值本身仍不低於 0。逐項影響見 README.md。命題與結構：命題＝原型 A（按廣告計價）的單位經濟：用戶日、廣告負載、點擊率、每次點擊價格；營收分類＝線上營銷服務、直播、其他服務（IFRS 8 營運分部為國內／海外，營收按服務類型分列；詳見 segments.json）；可靈 AI 為其他服務中獨立的 AI 增量項（營收與推論成本分列）。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%，三情境只在 AI 驅動分化。貨幣：模型以人民幣計算，目標價以 In 頁港元兌人民幣轉為港元。無風險利率讀 CN（現金流人民幣，G11 第 5 條，Interested-party）。不適用項目：算力與 Wattonomics、三層協調（非 Siliconomics 覆蓋）；廣告端推論成本只讀 Tokenomics v22.6（類比），可靈影片生成成本不在 Tokenomics，為 Assumed，待 AI供應鏈 登錄。")
 put(RD, "A3", FX("命題：快手的核心廣告與直播正在縮小，可靈 AI 是主要成長線，但還補不上缺口。3Q26 營收年減 11.1%（線上營銷 −11.1%、直播 −19.0%），EBITDA 利益率前三季合計 9.8%，第三季單季只剩 3.3%，公司說第四季可能持續承壓；同時 2026 年資本支出約 ", T0(f"PL!{CL[3]}{PR['B']['capex']}/1000", "0.0"), " 十億人民幣，折舊隨後上升。",
                  "模型情境 B 因此假設 FY2027 營收再減 ", T0(f"1-PL!{CL[4]}{PR['B']['rev']}/PL!{CL[3]}{PR['B']['rev']}", "0.0%"), "，FY2028–FY2032 平均 EBIT 利益率 ", T0(f"RevDCF!B{RVR['m0']}", "0.0%"), "（Assumed），所以營運事業在基準情境的價值是負的（企業價值 ", T0(f"{Vv('ev', 'C')}/1000", "#,##0.0"), " 十億人民幣），燒掉的現金從股權扣。",
                  "市場的看法：現價隱含企業價值約 ", T0(f"RevDCF!B{RVR['evr']}/1000", "0.0"), " 十億人民幣，也就是只付了淨金融資產的錢，營運事業與可靈幾乎沒有價格；我們的基準情境比市場", e(f'IF({Vv("ev", "C")}<RevDCF!B{RVR["evr"]},"更悲觀","樂觀")'), "（", T0(f"{Vv('ev', 'C')}/1000", "+0.0;-0.0"), " 對 ", T0(f"RevDCF!B{RVR['evr']}/1000", "+0.0;-0.0"), " 十億人民幣）。",
@@ -1249,7 +1249,7 @@ RISKS = [("營銷預算被 AI 原生入口與競爭者分流", "是（情境分�
 for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{34+i_}", v)
-put(RD, "A40", f"工作表：README／In／Q／Hist／PL／DCF／CF／Val／RevDCF／Recon／Sens／Sources。成品 dist/20261224_快手個股模型_v{VER}.xlsx 與同名 .html。")
+put(RD, "A40", f"工作表：README／In／Q／Hist／PL／DCF／CF／Val／RevDCF／Recon／Sens／Sources。成品 dist/20261229_快手個股模型_v{VER}.xlsx 與同名 .html。")
 put(RD, "A41", FX("歷史相對倍數（PS 與 PSG，方法 v2；2026-12-24 補充規則）：基準取 PS 讀數 ", T0(Vv("rm_ps"), "0.000"), "（近 20 季相對 P/S 中位）。PSG 讀數 ", T0(Vv("rm_psg"), "0.000"), " 停用：",
                   f"成長比 {_GR['value']:.3f}＝本公司 TTM 營收年增 {_GR['company_g']:.1%} ÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家：{'、'.join(_GR['peers_used'])}），但 DCF 用的 FY2027 營收年增是 ", T0(f"PL!{CL[4]}{PR['B']['rev']}/PL!{CL[3]}{PR['B']['rev']}-1", "0.0%"),
                   "；成長低於 2% 或為負時，成長調整後的倍數沒有意義。舊做法的兩讀數幾何平均 ", T0(Vv("rm_geo"), "0.000"), " 低於近 20 季最低值 ", f"{RMG['sens']['ps_low']:.3f}", "，列在 Sens 對照。"))
@@ -1259,8 +1259,8 @@ put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差�
 put(RD, "A45", FX("G7 同業 P/S：中位數取 "+PXD+" 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者於 Val 同業表標逾期（",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。敏感度加一案：同業 P/S＝資料庫最近一季中位。"))
 put(RD, "A46", "無風險利率（G11 第 5 條）：快手現金流為人民幣，讀 software_ai/data/market_params_"+FN.PX.DATE+".json 的 CN＝"+f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}：Trading Economics 讀數，單一來源，非中債官方收盤）；ERP 5%，β＝0.67 x 1.27 ＋ 0.33（Blume）；稅後負債成本以借款票面與 8% 贖回報酬依規模加權。")
-put(RD, "A47", "給 AI供應鏈 的待登錄事項：(1) 影片生成每秒算力成本與可靈單位推論成本（Tokenomics v22.0 無此名稱；本模型以營收比 Assumed）；(2) 快手公開的 AI 需求端證據：4Q25 AIGC 帶動營銷支出約 40 億人民幣、可靈 AI 營收 3Q25 逾 3 億、4Q25 3.4 億、1Q26 逾 6.5 億、2Q26 逾 8.5 億（均為 Interested-party 下限或單季值），待依共用規則第 13 條經交流送出；送出前只作敏感度並標『待 AI供應鏈 登錄』。")
-put(RD, "A48", "未找到／未查（缺哪個數字）：可靈 3Q26 單季營收（公司未揭露）；影片生成單位成本與 GPU 數量；FY2021–FY2023 分類營收與營業利益（缺 AR2022／AR2023 內頁）；折舊年限；財報後營收與 FY2027 共識、第二個 β 來源；第二個股價來源；NTM 營收共識（本公司與同業，未取得）；中債官方 10 年期收盤；北京可靈增資公告原文；選擇權加權履約價。其餘事實與來源逐列見 facts_kuaishou.csv。")
+put(RD, "A47", "給 AI供應鏈 的待登錄事項：(1) 影片生成每秒算力成本與可靈單位推論成本（Tokenomics v22.6 無此名稱；本模型以營收比 Assumed）；(2) 快手公開的 AI 需求端證據：4Q25 AIGC 帶動營銷支出約 40 億人民幣、可靈 AI 營收 3Q25 逾 3 億、4Q25 3.4 億、1Q26 逾 6.5 億、2Q26 逾 8.5 億（均為 Interested-party 下限或單季值），待依共用規則第 13 條經交流送出；送出前只作敏感度並標『待 AI供應鏈 登錄』。")
+put(RD, "A48", "未找到／未查（缺哪個數字）：可靈 3Q26 單季營收（公司未揭露）；影片生成單位成本與 GPU 數量；FY2021–FY2023 分類營收與營業利益（缺 AR2022／AR2023 內頁）；折舊年限；財報後營收與 FY2027 共識、第二個 β 來源；第二個股價來源；NTM 營收共識（本公司與同業，未取得）；中債官方 10 年期收盤。其餘事實與來源逐列見 facts_kuaishou.csv。")
 put(RD, "A49", "量測到的事實（Verified，來源逐列見 Q 頁與 facts_kuaishou.csv）：季度與年度財報、資產負債表、股數、回購、借款、資本支出（FY2025、1Q26–3Q26）、DAU；自訂假設（Assumed，區間見 In 頁）：用戶日成長、廣告分解因子、情境 R／占比／分流、可靈 3Q26 與成長與成本比、呼叫數、各項成長與利益率區間、資本支出與折舊年限、營運資金、ERP、永續成長率、情境權重；Analogy：Tokenomics token 與單價級距；Derived：由事實計算的近四季比率與反推值；Interested-party：公司揭露之 AI／可靈 KPI、指引、共識、無風險利率。")
 put(RD, "A51", ALT_TXT)
 put(RD, "A50", "（v0.1 紀錄）2026-11-30 同版重建（獨立核對必修項，版號與檔名不變）：(G9) 情境 B、C 的 DCF 企業價值為負，加權用每股價值以 MAX(0, EV) 計、原始 EV 與每股價值照列（Val 頁加權用企業價值與加權用每股價值兩列；In 頁 ev_floor 預設 1、可撤回，Sens 有『ev_floor 低』案），永續價值占 EV 在 EV ≤ 0 時顯示 N/M；"
@@ -1273,7 +1273,7 @@ RD.column_dimensions["B"].width = 36; RD.column_dimensions["C"].width = 36; RD.c
 
 SO = S["Sources"]
 put(SO, "A1", "Sources — 來源與版本", BOLD)
-for i_, (a, b_) in enumerate([("事實總帳", "facts_kuaishou.py → data/facts_kuaishou.csv、research_kuaishou.md"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.0.json（{TKV}；import_tokenomics.py --check 通過）"),
+for i_, (a, b_) in enumerate([("事實總帳", "facts_kuaishou.py → data/facts_kuaishou.csv、research_kuaishou.md"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.6.json（{TKV}；import_tokenomics.py --check 通過）"),
                               ("官方資料", "快手業績公告與簡報（4Q24–3Q26）、2025 年報、2026 中期報告、HKEX 公告；URL 見 facts_kuaishou.csv 出處欄"), ("現價與匯率", "software_ai/data/px/closes_20261202.csv（Yahoo Finance 日線，2026-12-02）"),
                               ("利率與 β", "software_ai/data/market_params_20261202.json（CN）、StockAnalysis 統計頁"), ("同業與歷史倍數", "StockAnalysis ratios 頁（data/relmult_hist/raw、peer_ps.d/20261202/kuaishou.csv、out/kuaishou.json）")]):
     put(SO, f"A{3+i_}", a); put(SO, f"B{3+i_}", b_)

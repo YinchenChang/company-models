@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""快手個股模型 v0.3 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本以 LibreOffice 重算；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
+"""快手個股模型 v0.4 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本以 LibreOffice 重算；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
 用法：python3 software_ai/kuaishou/sens_kuaishou.py <工作目錄> <輸出 sens.json> [JOBS]
 """
 import json, os, subprocess, sys, concurrent.futures as cf

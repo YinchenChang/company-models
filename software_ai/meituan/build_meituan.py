@@ -17,8 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_meituan as FN  # noqa: E402
 
-VER = "0.2"
-VDATE = os.environ.get("VDATE", "20261224")
+VER = "0.3"
+VDATE = os.environ.get("VDATE", "20261229")
 PXDATE = FN.PXDATE            # 現價日＝data/px/closes_<日期>.csv 的價格日（G14：不寫死）
 PXD = PXDATE.isoformat()
 VALDATE = datetime.date(2026, 9, 30)
@@ -43,7 +43,7 @@ BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
 YEL = PatternFill("solid", fgColor="FFF2CC")
 HDR = PatternFill("solid", fgColor="D9EAD3")
-SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+SNAP = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
 TKV = SNAP["source"]["version"]
 TKI = SNAP["items"]
 RMG = FN.RMG     # software_ai/data/relmult_hist/out/meituan.json（方法 v2）groups.all，建置時直接讀
@@ -109,7 +109,7 @@ def sg(key):  # 單點事實（facts_meituan.SINGLE）
     return FN.SINGLE[key]
 
 
-SNAPSRC = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0，import_tokenomics.py --check 通過）"
+SNAPSRC = "data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6，import_tokenomics.py --check 通過）"
 D3, D2, DFY = FN.DOC["3Q26"], FN.DOC["2Q26"], FN.DOC["FY25"]
 # Q 頁列號（先於 In 頁決定，In 公式引用）
 QKEYS_ORDER = ["rev", "clc_rev", "ni_rev", "clc_oi", "ni_oi", "una_oi", "ogain", "una_x", "ebit_x", "oi", "clc_m", "ni_m", "cogs", "sm", "rd", "ga",
@@ -133,9 +133,7 @@ inp("fxu", f"人民幣兌美元（1 美元折合人民幣；{FN.PXUSDCNY['date']
 inp("sh_b", "已發行 B 類股份（2026-11 月底，HKEX 月報表）", "百萬股", None, 5596.360975, None, "Verified", sg("sh_b")[5] + "；" + sg("sh_b")[4], "", "#,##0.000")
 inp("sh_a", "A 類股份（2025 年報最後實際可行日期；只會轉為 B 類，總數不變）", "百萬股", None, 579.152986, None, "Verified", sg("sh_a")[5] + "；" + sg("sh_a")[4], "", "#,##0.000")
 inp("bb_pend", "回購待註銷 B 類股份（2026-06 回購）", "百萬股", None, 2.9248, None, "Verified", sg("bb_pend")[5] + "；" + sg("bb_pend")[4], "月報表列為已發行；待註銷，故扣除", "#,##0.000")
-inp("dil", "稀釋係數（最近一個獲利期攤薄調整股數 ÷ 加權基本股數；公司庫藏股法結果）", "%", 0.010, 0.016, 0.025, "Derived",
-    "FY2024 攤薄 6,225.689 − 基本 6,125.058＝100.6（1.64%，" + DFY + "）；1H25 93.6 ÷ 6,061.0＝1.54%（" + D2 + "）；1H26 與 FY2025 為虧損期、攤薄＝基本，不可用。低＝1.0%、高＝2.5%",
-    "DCF 規格 3a：RSU 與購股權明細未取得（未找到）→ 以最近獲利期稀釋比例套用到期末股數（Derived）；可轉債轉換價 431.24 港元遠高於現價，不計股數", "0.00%")
+inp("dil", "稀釋係數（未歸屬 RSU 與價內購股權；庫藏股法）", "%", 0.016, 0.0198, 0.0246, "Derived", "未歸屬 RSU 116.888＋首次公開發售前購股權庫藏股法淨 5.290＋其後價內購股權 0.012＝122.190，÷ 流通股 6,172.589（2026-08-28 中期報告第 43 頁、2026-11-30 月報表）；低＝前版以攤薄股數推算的 1.60%、高＝2026-06-30 口徑 2.46%", "可轉債只剩本金 38.9 百萬美元、轉換價 431.24 港元遠高於現價，不計股數", "0.00%")
 inp("sh_out", "流通股數（B 類＋A 類 − 回購待註銷）", "百萬股", None, "=@sh_b@+@sh_a@-@bb_pend@", None, "Derived", "上列三項；StockAnalysis 統計頁 6.17B 一致", "", "#,##0.000")
 inp("sh_ps", "同業比較用股數（基本流通股）", "百萬股", None, "=@sh_out@", None, "Derived", "同業 P/S 與歷史相對倍數的市值都用基本流通股，反推本公司每股也要除以同一種股數（2026-12-24 改；原本除以稀釋股數，低估約 1.6%）", "", "#,##0.000")
 inp("sh_val", "評價日完全稀釋股數", "百萬股", None, "=@sh_out@*(1+@dil@)", None, "Derived", "流通股 x（1＋稀釋係數）", "", "#,##0.000")
@@ -222,12 +220,11 @@ inp("og_f", "其他利得淨額（年，FY2027 起；只進損益表、不進 DC
 inp("fin_net", "財務收支淨額與權益法損益（年，近四季）", "百萬人民幣", FIN_NET * 1.5, FIN_NET, 0.0, "Derived", "財務收入、財務成本與權益法損益近四季合計（Q 頁）", "只影響 EPS 與損益表", "#,##0")
 inp("tax", "稅率（NOPAT 與預測期損益）", "%", 0.06, 0.15, 0.25, "Assumed", "中國法定 25%、高新技術企業 15%；FY2024 有效稅率 5.7%（2,177 ÷ 37,985）；近四季為虧損與抵免，不可用", "低＝FY2024 有效稅率約 6%、高＝法定 25%", "0.0%")
 inp("da_g_q4", "Q4 26E 折舊攤銷相對 3Q26 季增", "%", 0.0, 0.03, 0.08, "Assumed", "1Q26 2,856、2Q26 3,011、3Q26 3,188（Q 頁）", "", "0%")
-inp("capex_9m", "資本開支 9M26（推估＝物業廠房設備帳面增加＋9M26 折舊）", "百萬人民幣", None, f"={sg('ppe')[1]}-{sg('ppe25')[1]}+Q!L{Qr['dep']}", None, "Derived",
-    "物業、廠房及設備 45,040（2026-09-30）− 38,705（2025-12-31）＋ 9M26 折舊（Q 頁）；季報未列購買物業、廠房及設備（未找到），含使用權資產新增時偏高", "", "#,##0")
-inp("capex_q4", "資本開支 Q4 26E（DCF stub 用）", "百萬人民幣", 4000, 5500, 7500, "Assumed", "9M26 推估約 15.2 十億（季均約 5.1）；管理層稱明年 AI 相關資本開支低於今年（Interested-party，無金額）", "", "#,##0")
+inp("capex_9m", "資本開支 9M26（上半年實績含新增租賃 × 1.5）", "百萬人民幣", None, "=(6584.447+2723.949)*1.5", None, "Derived", "美團 2026 中期報告合併現金流量表（第 64 頁）購置 6,584.447＋附註 13 新增使用權資產 2,723.949（第 87–88 頁）；第 3 季未單列，按上半年平均推算", "前版以帳面增加加折舊推估 15,166，含未付設備款", "#,##0")
+inp("capex_q4", "資本開支 Q4 26E（含新增租賃；DCF stub 用）", "百萬人民幣", 4000, 4700, 6500, "Assumed", "2026 上半年季均約 4.65 十億（含新增租賃）；管理層稱明年 AI 相關資本開支低於今年（Interested-party，無金額）", "", "#,##0")
 inp("capex26", "資本開支 FY2026E（＝9M26 推估＋Q4 26E）", "百萬人民幣", None, "=@capex_9m@+@capex_q4@", None, "Derived", "公式；區間由 capex_q4 帶動", "", "#,##0")
-inp("capex_pct", "資本開支占營收（FY2027 起，持平）", "%", 0.035, 0.05, 0.065, "Assumed", "FY2025 19.19 十億（占營收 5.3%；賣方轉引現金流量表，Interested-party）；FY2026E 約 4.9%", "", "0.0%")
-inp("capex25", "資本開支 FY2025", "百萬人民幣", None, 19190.0, None, "Interested-party", sg("capex25")[5] + "；" + sg("capex25")[4], "賣方研究轉引；年報現金流量表本次未讀到", "#,##0")
+inp("capex_pct", "資本開支占營收（含新增租賃；FY2027 起，持平）", "%", 0.035, 0.05, 0.065, "Assumed", "2025 年 4.8%、2026 上半年 4.7%（購置 6,584.447＋新增租賃 2,723.949，占營收）；其中購置本身約 3.4–3.6%。新增租賃要計入，因為加回的折舊含使用權資產折舊", "", "0.0%")
+inp("capex25", "資本開支 FY2025（含新增租賃）", "百萬人民幣", None, 17642.908, None, "Verified", "美團 2025 年報合併現金流量表（第 219 頁）購買物業、廠房、設備及無形資產 13,270.708＋附註 15 新增使用權資產 4,372.200", "前版 19,190 為賣方轉引", "#,##0")
 inp("life", "折舊年限（伺服器、騎手設備、無人配送與門店）", "年", 3, 4, 6, "Assumed", "公司未揭露加權年限（未找到）；FY2025 折舊 9.9 十億 ÷ 期初物業廠房設備帳面約 4 年", "", "0")
 inp("wc_k", "營運資金增加占營收增量", "%", -0.05, 0.0, 0.03, "Assumed", "平台代收代付為負營運資金（應付商家款項 28,927、交易用戶預付款 12,647）；歷史比率未計算", "", "0%")
 inp("dps0", "每股股利（港元；未派息）", "港元", None, 0.0, None, "Verified", DFY + "：2024、2025 年度均未派付或宣派股息", "", "0.00")
@@ -260,7 +257,7 @@ SENS_SKIP = set()
 SENS_NOMODEL = {"sbc_pct"}
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未預設投資觀點。", BOLD)
-put(IN, "A2", "事實來源：facts_meituan.py（寫出 data/facts_meituan.csv）、research_meituan.md；寫死的輸入由 data/inputs/in.csv 擁有；推論成本只讀 data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0）。金額百萬人民幣，每股值先以人民幣算、再轉港元；曆年制。", None)
+put(IN, "A2", "事實來源：facts_meituan.py（寫出 data/facts_meituan.csv）、research_meituan.md；寫死的輸入由 data/inputs/in.csv 擁有；推論成本只讀 data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6）。金額百萬人民幣，每股值先以人民幣算、再轉港元；曆年制。", None)
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因／說明"]):
     put(IN, f"{L(j+1)}3", h, BOLD, HDR)
 r = 4
@@ -1075,7 +1072,7 @@ for _k in ("gp_sbc", "gp_lev", "gp_rerate", "gp_mult", "gp_time"):
     put(V, f"E{VR[_k]}", {"gp_sbc": "＝Recon 頁加回版每股價值（情境 B，評價日）− 標準 DCF 加權用每股價值（G12 第 3 條）", "gp_lev": "＝−情境 B 非營運資產每股（DCF 含、P/S 主腿不加）",
                           "gp_rerate": "＝同業中位 P/S x (rel_mult − 現行本公司÷同業中位) x 目標時點 TTM 營收 ÷ 股數；rel_mult＝In 頁相對倍數", "gp_mult": "＝現行 P/S（本公司÷同業中位 x 同業中位）x 目標時點 TTM 營收 ÷ 股數 − 加回版 DCF 企業價值每股（含下限）",
                           "gp_time": "＝加權用每股價值（評價日）− DCF 推到目標時點並扣股利"}[_k])
-put(RC, f"A{r}", "未找到：交易用戶與訂單量、外賣每單利潤（只有賣方估計）、季度資本開支、RSU 與購股權明細、可轉債期末餘額、騎手社保成本、競爭者即時零售單獨虧損、AI 推論成本與呼叫量、對恒生指數迴歸的美團 β、財報後共識目標價、官方中國 10 年期國債收盤（見研究包第 9 節）。")
+put(RC, f"A{r}", "未找到：交易用戶與訂單量、外賣每單利潤（只有賣方估計）、季度資本開支、騎手社保成本、競爭者即時零售單獨虧損、AI 推論成本與呼叫量、對恒生指數迴歸的美團 β、財報後共識目標價、官方中國 10 年期國債收盤（見研究包第 9 節）。")
 RC.column_dimensions["A"].width = 70; RC.column_dimensions["F"].width = 70
 
 # =====================================================================================
@@ -1232,7 +1229,7 @@ put(RD, "A14", "與標準規格的偏離：(1) 營收按官方分部（核心本
     "(3) 經營利潤由分部利潤率路徑推得（不經 EBITDA 利益率），折舊攤銷只用於 FCFF；(4) 稅率 15% 為 Assumed（法定 25%、高新 15%、FY2024 有效 5.7%；近四季虧損不可用）；(5) 資本開支 9M26 以帳面變動加折舊推估（季報未列，Derived），若含使用權資產新增則偏高、與租賃負債重複一部分；"
     "(6) 應付商家款項與交易用戶預付款扣掉受限制現金後的 14,418 百萬自類現金扣除（v0.2 起；規格第 3a 節）；(7) 同業只有 6 家，不足 8 家不做迴歸；(8) 股價與港元兌人民幣皆為單一來源；(9) β 取港股同業（快手、騰訊）Blume β 中位（Analogy）：美團自身資料商 β 0.24 對美國大盤，口徑不符；(10) 永續成長 2.0%（人民幣名目，低於規格預設 3%）。")
 put(RD, "A15", "不適用：算力與 Wattonomics、Tokenomics 自用 AI 讀法 2（美團自研 LongCat 模型，推論成本在命題模組，只讀 Tokenomics 全成本，標類比）；三層協調（Coord 頁、C0、兩個讀數）：非 Siliconomics 覆蓋；新次產業樣板節（G11 第 10 條）：ECM 樣板未指定，本模型為 ECM 首家，原型寫在 README.md「本次產業的單位經濟原型」；G13（股票薪酬占營收 1.6%，低於 15%）不適用。")
-put(RD, "A16", "已知限制：交易用戶、訂單量與 GTV 公司不揭露（只有賣方估計）；外賣每單利潤只有賣方估計；季度資本開支未揭露；RSU／購股權明細、可轉債期末餘額、騎手社保成本、競爭者即時零售單獨虧損、AI 推論成本與呼叫量均未找到（見 research_meituan.md 第 9 節）；中國 10 年期國債為共用利率檔 2026-12-02 讀數（逾期）。")
+put(RD, "A16", "已知限制：交易用戶、訂單量與 GTV 公司不揭露（只有賣方估計）；外賣每單利潤只有賣方估計；季度資本開支未揭露；騎手社保成本、競爭者即時零售單獨虧損、AI 推論成本與呼叫量均未找到（見 research_meituan.md 第 9 節）；中國 10 年期國債為共用利率檔 2026-12-02 讀數（逾期）。")
 put(RD, "A17", FX("逾期標示（G2 第 10 條，與現價基準日 ", T0(I("px_date"), "yyyy-mm-dd"), " 相差超過 2 個交易日者）：無風險利率 ", e(Vv("rf_flag")), "；同業 P/S 資料日早於現價日者 ",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家（Val 同業表逐家標示）。"))
 put(RD, "A18", "驅動 → 推導對照表（每頁輸入、推導量、因果方向）", BOLD)
@@ -1280,10 +1277,10 @@ put(RD, "A42", FX("DCF（股票薪酬加回）對照：每股價值 ", T0(f"Reco
                   " 港元；股票薪酬近四季占營收 ", T0(I("sbc_pct"), "0.00%"), "（Derived），主模型已計為費用，加回讀數只作對照，不進加權目標價。"))
 put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以基本流通股數（同業與歷史倍數的市值都用基本股數；不扣非控制性權益），再以港元兌人民幣換算。敏感度：只用 PS、只用 PSG、低案、高案、相對倍數＝1.00、相對倍數＝本公司現行相對值，另加「同業 P/S＝資料庫最近一季中位」案（G7，即 ps_med_in 高案）。")
 put(RD, "A45", FX("G7 同業 P/S：中位數取 " + PXD + " 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者於 Val 同業表標逾期（",
-                  e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。同業 6 家 P/S 由 0.18（京東）到 3.27（騰訊），離散大；中位落在阿里 1.31 與拼多多 1.85 之間。"))
+                  e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。同業 6 家 P/S 離散大（京東最低、騰訊最高），逐家數字見 Val 頁；中位落在阿里與拼多多之間。"))
 put(RD, "A46", "無風險利率（G11 第 5 條）：美團現金流為人民幣，照樣板快手讀 software_ai/data/market_params_" + FN.PX.DATE + ".json 的 CN＝" + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}：Trading Economics 讀數，單一來源，非中債官方收盤）；理由：折現率幣別與現金流一致（人民幣），港元掛牌只影響換算。香港 10 年期 {RFHK['value']:.2%} 列 Sens。ERP 5%（DCF 標準規格；樣板快手、騰訊對中國同用 5%）；β＝港股同業快手（Blume 1.18）、騰訊（Blume 0.83）的中位數 1.01（Analogy，區間 0.80–1.30）；美團自身資料商 β 0.24 為對美國大盤的口徑，不用；永續成長 2.0%（人民幣名目，區間 1.5%–2.5%）。以上 2026-12-19 依獨立核對，專案預設。")
 put(RD, "A47", "給 AI供應鏈 的待登錄事項：美團公開的 AI 需求端證據——AI 商家經營工作台服務逾 200 萬商家、小團假期使用者季增逾 60%、無人機累計訂單逾 100 萬單、管理層稱明年 AI 相關資本開支低於今年（均為 Interested-party，無金額）；待依共用規則經交流送出。")
-put(RD, "A48", "未找到／未查（缺哪個數字）：交易用戶數、活躍商家數、訂單量與 GTV；外賣每單利潤（公司未揭露）；季度資本開支；RSU 與購股權明細；可轉債期末餘額；騎手社保成本；阿里即時零售與京東外賣單獨虧損；AI 推論成本與呼叫量；對恒生指數迴歸的美團 β；財報後共識；中債官方 10 年期收盤。其餘事實與來源逐列見 facts_meituan.csv。")
+put(RD, "A48", "未找到／未查（缺哪個數字）：交易用戶數、活躍商家數、訂單量與 GTV；外賣每單利潤（公司未揭露）；季度資本開支；騎手社保成本；阿里即時零售與京東外賣單獨虧損；AI 推論成本與呼叫量；對恒生指數迴歸的美團 β；財報後共識；中債官方 10 年期收盤。其餘事實與來源逐列見 facts_meituan.csv。")
 put(RD, "A49", "量測到的事實（Verified，來源逐列見 Q 頁與 facts_meituan.csv）：季度與年度分部營收與經營利潤、損益、資產負債表、股數（月報表）、借款與票據；Derived：近四季比率、9M26 資本開支推估、稀釋係數；Interested-party：FY2025 資本開支（賣方轉引）、共識、華興證券每單利潤與單量、競爭者管理層說法、美團 AI KPI；"
     "自訂假設（Assumed，區間見 In 頁）：三情境核心本地商業與新業務利潤率路徑、Q4 26E 利潤率、營收成長、AI 代理分流占比與流失比、AI 工具占比與 R、自用 AI 降本、自有代理對話次數、稅率、資本開支占營收、折舊年限、營運資金、ERP、永續成長率、情境權重；Analogy：Tokenomics token 與單價級距。")
 put(RD, "A50", "（v0.1 紀錄）首版：3Q26 實績已滾入（2026-11-27 公告）；同業與歷史倍數為本版新建（raw：MEITUAN、BABA、PDD、JD、TCOM，StockAnalysis 季度比率頁）。")
@@ -1296,7 +1293,7 @@ RD.column_dimensions["B"].width = 36; RD.column_dimensions["C"].width = 36; RD.c
 
 SO = S["Sources"]
 put(SO, "A1", "Sources — 來源與版本", BOLD)
-for i_, (a, b_) in enumerate([("事實總帳", "facts_meituan.py → data/facts_meituan.csv、research_meituan.md"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.0.json（{TKV}；import_tokenomics.py --check 通過）"),
+for i_, (a, b_) in enumerate([("事實總帳", "facts_meituan.py → data/facts_meituan.csv、research_meituan.md"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.6.json（{TKV}；import_tokenomics.py --check 通過）"),
                               ("官方資料", "美團業績公告（3Q26、2026 中期、2025 年度、2024 年度）、2025 年報、HKEX 證券變動月報表；網址見 facts_meituan.csv 出處欄"), ("現價與匯率", f"Yahoo Finance（GitHub Actions）日線，{PXD}"),
                               ("利率與 β", f"software_ai/data/market_params_{FN.PX.DATE}.json（CN、HK）、StockAnalysis 統計頁、Yahoo Finance"), ("同業與歷史倍數", f"StockAnalysis ratios 頁（data/relmult_hist/raw、peer_ps.d/{FN.PX.DATE}/meituan.csv、out/meituan.json）")]):
     put(SO, f"A{3+i_}", a); put(SO, f"B{3+i_}", b_)

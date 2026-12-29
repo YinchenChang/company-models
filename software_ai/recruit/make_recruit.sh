@@ -1,19 +1,19 @@
 #!/bin/bash
-# Recruit 個股模型 v0.3：建置 → LibreOffice 重算 → 核對 → HTML。市場輸入（現價、rf、同業 P/S、相對倍數）由建置程式讀 software_ai/data/ 的共用檔。
-#   bash software_ai/recruit/make_recruit.sh              # 沿用 data/sens_v03_20261224.json
+# Recruit 個股模型 v0.4：建置 → LibreOffice 重算 → 核對 → HTML。市場輸入（現價、rf、同業 P/S、相對倍數）由建置程式讀 software_ai/data/ 的共用檔。
+#   bash software_ai/recruit/make_recruit.sh              # 沿用 data/sens_v04_20261229.json
 #   SENS=1 bash software_ai/recruit/make_recruit.sh       # 重跑敏感度（整本重算；JOBS 預設 1）
 #   WD=/tmp/g14/recruit/wd bash ...                       # 指定暫存與 LibreOffice 設定檔位置（$WD/lo）
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-VDATE="${VDATE:-20261224}"; VER="${VER:-0.3}"
+VDATE="${VDATE:-20261229}"; VER="${VER:-0.4}"
 OUTNAME="${VDATE}_Recruit個股模型_v${VER}.xlsx"
 SJ="software_ai/recruit/data/sens_v${VER//./}_${VDATE}.json"
 TKD="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
 export LO_PROFILE="$WD/lo"
 [ -d "$TKD/model" ] || { echo "找不到 Tokenomics clone：$TKD（Tokenomics 快照核對不得略過）" >&2; exit 1; }
 python3 software_ai/recruit/facts_recruit.py > /dev/null
-python3 tools/tokenomics/import_tokenomics.py --check software_ai/recruit/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKD"
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/recruit/data/tokenomics_snapshot_v22.6.json --tokenomics "$TKD"
 if [ "${SENS:-0}" = "1" ]; then python3 software_ai/recruit/sens_recruit.py "$WD/sens" "$SJ" "${JOBS:-1}"; fi
 ROWMAP="$WD/rowmap.json" python3 software_ai/recruit/build_recruit.py "$WD/raw.xlsx" --sens "$SJ"
 mkdir -p "$WD/out" software_ai/recruit/dist

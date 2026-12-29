@@ -3,7 +3,11 @@ tp_date,"=EDATE(@px_date@,12)",日期,Derived,,,原則第 10 節第 26 條,,"目
 fxh,=1/@fxu@,美元/人民幣,Derived,0.142,0.152,上一列的倒數；人民幣估值換成美元目標價,,1 人民幣折合美元（＝1 ÷ 美元兌人民幣）,,
 ads_r,4,股,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：one American depositary share representing four Class A ordinary shares,,每 ADS 代表的普通股數,,source
 sh_b,5631,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；公告損益表下方 Weighted-average number of ordinary shares（basic 5,631、diluted 5,897）",,加權平均普通股（基本，3Q26）,,source
-dil,=5897/5631-1,%,Derived,0.03,0.065,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm：稀釋 5,897 ÷ 基本 5,631；FY2025 為 5,929.6 ÷ 5,590.9＝6.1%",,稀釋係數（3Q26 稀釋 ÷ 基本加權股數 − 1；公司庫藏股法結果）,,source
+rsu_n,55.599296,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：附註 14，55,599,296 股",,未歸屬 RSU（2025-12-31）,,source
+opt_k,0.0065,美元,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：附註 14，US$0.0065,,選擇權加權平均履約價（每普通股）,,source
+opt_n,355.1891,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：附註 14，355,189,100 股，其中 291,003,700 股已可行使",,未行使選擇權（2025-12-31）,,source
+sh_tr,78.477696,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：附註 17，78,477,696 股發給存託銀行、供日後員工行權用，不算流通在外",,存託銀行保管、未流通的普通股（2025-12-31）,,source
+dil,"=(@sh_iss@-@sh_tr@+@rsu_n@+@opt_n@*MAX(0,1-@opt_k@*@ads_r@/@px@))/@sh_b@-1",%,Derived,0.0472,0.075,（已發行 − 存託銀行保管未流通 ＋ RSU ＋ 選擇權庫藏股法）÷ 基本股數,,稀釋係數（全部未行使選擇權與未歸屬 RSU 計入後的股數 ÷ 3Q26 基本加權股數 − 1）,,
 sh_out,=@sh_b@/@ads_r@,百萬 ADS,Derived,,,上列兩項,,流通 ADS 等值（基本股數 ÷ 每 ADS 股數）,,
 sh_val,=@sh_out@*(1+@dil@),百萬 ADS,Derived,,,流通 ADS x（1＋稀釋係數）,,評價日完全稀釋 ADS 等值,,
 cash_c,125518,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；簡明合併資產負債表,,現金及約當現金（2026-09-30）,,source
@@ -15,7 +19,7 @@ m_dep,18895,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1
 flt_in,1,旗標,Assumed,0,,"DCF 標準規格第 3a 節（客戶預付款與保證金屬類債務，自現金扣除）；現金與短期投資裡有 48,664 百萬是商家的錢（應付商家款 111,966＋商家保證金 18,895 − 已另列、未計入的受限制現金 82,197）。v0.1 為 0；低案＝視為營運負債、不扣",,商家浮存扣減旗標（1＝應付商家款＋商家保證金 − 受限制現金 視為類債，自類現金扣除；0＝視為營運負債）,,
 cash_hc,1.0,%,Assumed,0.5,1.0,DCF 規格 3a 預設全額（高案＝全額 100%，為上限、與基準同，不另列敏感度案）；公司 2023–2025 年未派息、未回購（20-F），市場可能不給全額價值；無折價實證,,類現金計入比例（現金不分配折價：公司未派息、未回購，資金留在集團）,,
 inv_v,115747,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；同上；公告文字：mainly included time deposits, held-to-maturity debt securities, and available-for-sale debt securities",,其他非流動資產（主要為長期定存、持有至到期與可供出售債券、權益法投資）,,source
-fv_hc,0.95,倍,Assumed,0.85,1.0,多為定存與債券，帳面接近可變現價值；權益法投資金額未拆出,,其他非流動資產估值係數（相對帳面）,,
+fv_hc,0.95,倍,Assumed,0.85,1.0,"2025-12-31 其他非流動資產 104,723 百萬：定存與持有至到期債券 70,296、可供出售公債 32,150、權益法投資 1,870（20-F 附註 8）；98% 是定存與債券，帳面接近可變現價值",,其他非流動資產估值係數（相對帳面）,,
 debt0,0,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；資產負債表已無可轉債列（2025 年償還 5,228.7 百萬，20-F 現金流量表）；無其他有息負債",,有息負債（可轉債已於 2025 年償還，無借款）,,source
 lease,4780,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,"租賃負債（流動 2,365＋非流動 2,415）",,source
 lease_in,1,旗標,Assumed,0,,DCF 規格 3a 預設全額計入；低案＝不計,,租賃負債是否列入淨債務（0＝否；1＝是）,,

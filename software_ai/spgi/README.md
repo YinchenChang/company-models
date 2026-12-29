@@ -1,10 +1,13 @@
-# software_ai/spgi/ — S&P Global（NYSE：SPGI）個股模型 v0.2（垂直軟體與專業資訊；RELX／Thomson Reuters 樣板）
+# software_ai/spgi/ — S&P Global（NYSE：SPGI）個股模型 v0.3（垂直軟體與專業資訊；RELX／Thomson Reuters 樣板）
 
-**現行結果（2026-12-23 收盤 468.76 美元）：加權目標價 370.77 美元（DCF 252.46、Comparable 489.09），上檔 −20.9%，評等中立。**
+**前一版（v0.2）結果（2026-12-23 收盤 468.76 美元）：加權目標價 370.77 美元（DCF 252.46、Comparable 489.09），上檔 −20.9%，評等中立。**
 
 **本版未做事前驗證。** 樣板：`software_ai/relx/`、`software_ai/thomsonreuters/`。持續經營口徑：Mobility 已於 2026-07-01 分拆（Mobility Global，MBGL），所有期間都不含 Mobility。
 
-**建置：** `bash software_ai/spgi/make_v01.sh`（`SENS=1` 重跑敏感度與反解；`VDATE` 預設 20261224；`WD`＝暫存與 LibreOffice 設定檔 `$WD/lo`；`JOBS`；`TOKENOMICS_DIR`，預設 `/tmp/tk_spgi`；`BANNED_WORDS_FILE`＝非公開情境字樣清單，一行一詞，清單不放進 repo）。成品 `dist/20261224_SPGlobal個股模型_v0.2.xlsx`／`.html`。投資建議、目標價與各數字以成品 README 頁、Val 頁與 HTML 為準（由公式組字）；本檔「命題」一節的數字是 2026-12-24 建置（2026-12-23 市場輸入）的讀數。
+**建置：** `bash software_ai/spgi/make_v01.sh`（`SENS=1` 重跑敏感度與反解；`VDATE` 預設 20261224；`WD`＝暫存與 LibreOffice 設定檔 `$WD/lo`；`JOBS`；`TOKENOMICS_DIR`，預設 `/tmp/tk_spgi`；`BANNED_WORDS_FILE`＝非公開情境字樣清單，一行一詞，清單不放進 repo）。成品 `dist/20261229_SPGlobal個股模型_v0.3.xlsx`／`.html`。投資建議、目標價與各數字以成品 README 頁、Val 頁與 HTML 為準（由公式組字）；本檔「命題」一節的數字是 2026-12-24 建置（2026-12-23 市場輸入）的讀數。
+
+## v0.3 版本要點（2026-12-29；Gemini 稽核成立項目修正）
+- 目標價、評等不變（373.61 美元，以 2026-12-24 收盤 470.15 計上檔 −20.5%，評等中立不變）。更正文字與診斷列：債務出處是附註 4；無風險利率日期為 2026-12-18，不再寫「與現價同日」；S&P Global 自身的股價營收比改用基本股數，與同業口徑一致。
 
 ## 版本紀錄
 | 版本 | 日期 | 改了什麼 | 目標價 |
@@ -111,7 +114,7 @@ Sens 實測（先寫 DCF 變動，再寫加權目標價變動，兩者不是同�
 
 無須阻擋發布。
 
-- 反解（`kreq_v02.json`）：加權目標價＝現價需 `rel_mult`＝1.42（基準 1.02）。
+- 反解（`kreq_v03.json`）：加權目標價＝現價需 `rel_mult`＝1.42（基準 1.02）。
 - 其餘反解：每 1,000 美元 AI 產品營收的年 token 量（M token） 基準 30 → 反解 區間內無解（0.10 時目標價差 -96.25）；每百萬 token 市場價（US$/M） 基準 1.15 → 反解 區間內無解（0.01 時目標價差 -96.25）；客戶替代年縮減率（三情境同時平移；基準為情境 B） 基準 0.015 → 反解 區間內無解（0.01 時目標價差 -95.02）；Ratings 分部 FY2027 起營收年成長率 基準 0.055 → 反解 0.229（In 頁區間 0.030–0.080；超出區間）；永續成長率 基準 0.03 → 反解 區間內無解（0.06 時目標價差 -93.86）。
 <!-- g3-diag:end -->
 

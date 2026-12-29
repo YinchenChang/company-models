@@ -7,7 +7,7 @@ asr_sh,0,M股,Verified,,,Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-00
 strat_hc,1.0,比例,Assumed,0.5,1.0,預設全額計入（帳面）；低端打五折反映流動性與評價風險；判斷題,,策略投資計入淨現金的比例,,tag
 debt,39500,US$M,Verified,,,"Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）債務附註本金合計 39,500（帳面值 39,295，差額為折價與發行成本）；標準規格 3a 用本金",,債務本金（2026-10-31；流動為 0）,,tag
 lease,560,US$M,Verified,,,"Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）租賃附註；營業租賃 2,408 不計入淨債務（美國準則口徑）",,融資租賃負債（營業租賃不計）,,tag
-dps,1.76,US$/股,Derived,,,Q3 FY27 10-Q 股利表：FY2027 前三季每季宣告 0.44 美元（Verified）× 4；後續是否調升未公布，持平為假設。v0.6 由 FY2026 的 1.664 改：每股價值滾到目標日時，該扣的是這 12 個月會發的股利,,每股股利：評價日到目標日之間發放的四季（每季 0.44）,,tag
+dps,1.76,US$/股,Derived,,,Q3 FY27 10-Q 股利表：FY2027 前三季每季宣告 0.44 美元（Verified）× 4；後續是否調升未公布，持平為假設。v0.6 由 FY2026 的 1.664 改：每股價值滾到目標日時，該扣的是這 12 個月會發的股利,,每股股利：評價日到目標日之間除息的四季（每季 0.44）,,tag
 crpo_g,0.1,比例,Interested-party,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）。Q3 FY27 實績 cRPO 33.6B，年增 14%（固定匯率 15%），高於 Q2 新聞稿的 Q3 指引 14%：失效條件未觸發；本列改記 Q4 指引,,Q4 FY27 cRPO 年增指引（固定匯率約 10%；名目約 9%，匯率影響 −300M）,,tag;source
 beta_raw,1.23,—,Verified,1.0,1.4,StockAnalysis CRM statistics 2026-11-15；規格要兩來源取 Blume 中位數，本次只取得一個（未找到第二來源）,,Beta（5 年，單一來源）,,tag
 erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）,,股權風險溢酬,,tag
@@ -22,11 +22,11 @@ pg_wday,0.1044,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/W
 pg_intu,0.0796,比例,Derived,,,賣方共識：https://stockanalysis.com/stocks/intu/forecast/（頁面 2026-12-13）,,同業未來 12 個月營收年增：Intuit FY2027E（2027-07 止；次年 7.97%）,,tag
 pg_hubs,0.1098,比例,Derived,,,賣方共識：https://finance.yahoo.com/quote/HUBS/analysis（頁面 2026-12-20）：4.09B 對 3.69B，32 位,,同業未來 12 個月營收年增：HubSpot 2027E（曆年）,,tag
 pg_sap,0.118,比例,Derived,,,"賣方共識：SAP 官網彙整共識 https://www.sap.com/investors/en/financial-documents-and-events/consensus.html（2026-11-10，20 位，中位）：45,226 ÷ 40,454 − 1",,同業未來 12 個月營收年增：SAP 2027E（曆年；歐元）,,tag
-peer_g,"=MEDIAN($E$32,$E$33,$E$34,$E$35,$E$36,$E$37)",比例,Derived,0.0796,0.118,上列 6 家的中位數；低、高＝第二低（Intuit）與第二高（SAP）,,同業中位營收年增（未來一年；6 家，與 P/S 同業相同）,,value;tag
-rel_gr,=$E$31/$E$38,比例,Derived,,,In 頁 g_own、peer_g；任一邊低於 2% 時 PSG 讀數不適用，只用 PS 讀數（檢查見 Val 頁方法對照表）,,相對倍數：成長比（本公司 ÷ 同業中位；兩邊都是未來一年）,,value;tag
-rel_psg,=$E$42*$E$40,倍,Derived,,,In 頁 psg_med、rel_gr,,相對倍數：僅 PSG 讀數（PSG 歷史中位 × 成長比；psg_only；Sens 用）,,value;tag
-rel_div,"=MAX($E$41,$E$43)/MIN($E$41,$E$43)-1",比例,Derived,,,In 頁 rel_ps、rel_psg,,相對倍數：PS 與 PSG 兩讀數分歧度（大者 ÷ 小者 − 1）,,value;tag
-rel_raw,=SQRT($E$41*$E$43),倍,Derived,,,In 頁 rel_ps、rel_psg；並列用,,相對倍數係數（未夾在歷史範圍內）＝√（PS 讀數 × PSG 讀數）,,value;tag
+peer_g,"=MEDIAN($E$34,$E$35,$E$36,$E$37,$E$38,$E$39)",比例,Derived,0.0796,0.118,上列 6 家的中位數；低、高＝第二低（Intuit）與第二高（SAP）,,同業中位營收年增（未來一年；6 家，與 P/S 同業相同）,,value;tag
+rel_gr,=$E$33/$E$40,比例,Derived,,,In 頁 g_own、peer_g；任一邊低於 2% 時 PSG 讀數不適用，只用 PS 讀數（檢查見 Val 頁方法對照表）,,相對倍數：成長比（本公司 ÷ 同業中位；兩邊都是未來一年）,,value;tag
+rel_psg,=$E$44*$E$42,倍,Derived,,,In 頁 psg_med、rel_gr,,相對倍數：僅 PSG 讀數（PSG 歷史中位 × 成長比；psg_only；Sens 用）,,value;tag
+rel_div,"=MAX($E$43,$E$45)/MIN($E$43,$E$45)-1",比例,Derived,,,In 頁 rel_ps、rel_psg,,相對倍數：PS 與 PSG 兩讀數分歧度（大者 ÷ 小者 − 1）,,value;tag
+rel_raw,=SQRT($E$43*$E$45),倍,Derived,,,In 頁 rel_ps、rel_psg；並列用,,相對倍數係數（未夾在歷史範圍內）＝√（PS 讀數 × PSG 讀數）,,value;tag
 ttm_rev,45309,US$M,Derived,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）；Q4 FY26 11,201 見 Q4 FY26 財報新聞稿。只用於現行相對 P/S 對照",,"近四季營收（Q4 FY26 11,201＋FY27 前三季 34,108）",,tag;source
 apps_9m,21499,US$M,Verified,,,"Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文） Revenue by Service Offering 九個月欄（＝上半年 14,102＋Q3 7,397）",,Agentforce Apps 營收：FY2027 前三季,,tag;source
 apps_q3,7397,US$M,Verified,,,Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）,,Agentforce Apps 營收：Q3 FY27,,tag;source
@@ -45,20 +45,20 @@ am29,1456,US$M,Verified,,,Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產
 am30,1020,US$M,Verified,,,Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,,收購無形資產攤銷 FY2030,,tag;source
 am31,707,US$M,Verified,,,Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,,收購無形資產攤銷 FY2031,,tag;source
 am32,585,US$M,Assumed,439,877,"Q3 FY27 10-Q（SEC 0001108524-26-000260）無形資產附註的未來攤銷表：https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm：FY2031 之後合計 1,754，未分年；基準分 3 年、低分 4 年、高分 2 年。Braze 等尚未交割的併購不計",,收購無形資產攤銷 FY2032,,tag;source
-acq_q4,0,US$M,Assumed,0,100,"Q3 現金流量表併購支出 4,719（前三季 6,223），表示有交易已於 Q3 交割、部分營收已在 Q3 實績內；新聞稿只提 Informatica 貢獻（Q3 訂閱與支援 454），Fin、Qualified 只在 AWU 口徑說明中出現，Contentful、Braze 完全沒有出現，各交易交割日與營收貢獻不可分（要等 10-Q 企業合併附註，截至 2026-12-03 未找到）。故原 acq27（FY2027 全年 200M）不再整筆加入；基準 0、低 0、高 100M（原 200M 的一半，表示 Q3 只認列很少、Q4 才是第一個完整季；Assumed）。缺的數字：Q3 交割交易於 Q3 已認列的營收與其年化營收。Braze（2026-10-20 簽約）未見交割，不計入",,Q4 併購增量（Contentful、Fin 等 Q3 後完整一季相對 Q3 部分季的增量；歸 Data 360 等）,,tag
+acq_q4,0,US$M,Assumed,0,100,"Q3 現金流量表併購支出 4,719（前三季 6,223），表示有交易已於 Q3 交割、部分營收已在 Q3 實績內；新聞稿只提 Informatica 貢獻（Q3 訂閱與支援 454），Fin、Qualified 只在 AWU 口徑說明中出現，Contentful、Braze 完全沒有出現，各交易交割日與營收貢獻不可分（10-Q 附註 6 只給合計）。故原 acq27（FY2027 全年 200M）不再整筆加入；基準 0、低 0、高 100M（原 200M 的一半，表示 Q3 只認列很少、Q4 才是第一個完整季；Assumed）。缺的數字：Q3 交割交易於 Q3 已認列的營收與其年化營收。Braze（2026-10-20 簽約）未見交割，不計入",,Q4 併購增量（Contentful、Fin 等 Q3 後完整一季相對 Q3 部分季的增量；歸 Data 360 等）,,tag
 agent27,1500,US$M,Interested-party,1200,1800,Futurum Q2 FY27 摘要：on track for roughly $1.5B revenue this year；Q2 Agentforce ARR 逾 1.5B（公司自揭，且自 Q2 起納入 Slackbot 與 Headless 360）；歸入 Apps 為假設,,Agentforce 代理營收：FY2027（歸 Agentforce Apps）,,tag
 p0,0.1,US$/任務,Assumed,0.05,0.15,list price 為每動作 $0.10（20 Flex Credits；2025-05-15 新聞稿）；實際混合 Flex Credits、每席位無限量與 AELA，實現單價未揭露,,每任務實現單價（FY2027）,,tag
 gs,0.03,比例/年,Assumed,0.01,0.05,公司未揭露席位數；Q2 FY27 法說稱銷售、服務、Slack 席位年增（口述）；數值為假設,,席位毛成長（客戶人員成長與新客，未扣替代）,,tag
 pu,0.03,比例/年,Assumed,0.01,0.05,2025-08-01 list price 平均 +6%（官方）；高階版溢價 60–80% 但採用約 5%（口述）；折為每年 3% 為假設,,每席位淨價格／版本組合提升,,tag
 gt_dec,0.75,倍,Assumed,0.5,0.9,無證據；判斷題,,任務量成長逐年衰減係數,,tag
 tok_task,7526,token/任務,Derived,7000,8333,"公司累計 token ÷ 累計 AWU：Q1 FY27 28.6 兆 ÷ 3.8B＝7,526；Q4 FY26 約 20 兆 ÷ 2.4B＝8,333（Q4 FY26／Q1 FY27 新聞稿與 Futurum 轉述；累計值對累計值，AWU 2.4→3.8→7.0B 與 Q2 單季 3.2B 一致）。公司自揭分子分母，另標 Interested-party 性質",,每個代理任務（AWU）的總 token 數,,tag
-ptok,1.568,US$/M token,Analogy,0.0804,6.272,Tokenomics v22.6 IF_PriceRef_Sol 1.568（OpenAI 有效價、參考請求混合）；低端 Luna 0.0804（模型組合路由到便宜模型）；高端 Astra 6.272（v22.5 起下調，v22.0 為 8.0356；上界：只動成本一邊，不含售價同步）。Salesforce 實際向誰以何價購買未揭露，故標類比,,向模型商購買的每百萬 token 價格（IF_PriceRef_Sol 層級；類比）,,tag
+ptok,1.568,US$/M token,Analogy,0.0804,6.272,Tokenomics v22.6 IF_PriceRef_Sol 1.568（OpenAI 有效價、參考請求混合）；低端 Luna 0.0804（模型組合路由到便宜模型）；高端 Astra 6.272（v22.5 起下調，v22.6 為 8.0356；上界：只動成本一邊，不含售價同步）。Salesforce 實際向誰以何價購買未揭露，故標類比,,向模型商購買的每百萬 token 價格（IF_PriceRef_Sol 層級；類比）,,tag
 px_dec,0.0,比例/年,Assumed,-0.25,0.0,價格路徑待 AI供應鏈 登錄；基準 0（不降價，保守）；低端每年降 25%,,每百萬 token 市場價逐年變動（FY2028 起）,,tag
 gd0,0.12,比例,Assumed,0.08,0.16,Q2 FY27 年增 +20.3%（含 Informatica 併入，Derived）；有機成長低於此；假設 FY2028 為 12%,,Data 360 等 FY2028 年增,,tag
 gd_term,0.06,比例,Assumed,0.04,0.08,線性收斂；判斷題,,Data 360 等 FY2032 年增,,tag
 ps_g,-0.03,比例/年,Assumed,-0.06,0.0,"FY2023–FY2026 專業服務由 2,331 降到 2,137（Derived）",,專業服務與其他逐年成長（FY2028 起）,,tag
 cogs_dr,0.0,百分點/年,Assumed,-0.005,0.005,基準＝前三季營業成本率 22.87%（Q3 單季 22.19%）扣 FY2027 推論成本後全期持平（原則第 35 條）；FY2024–FY2026 毛利率 75.5%→77.7%（Derived）,,營業成本率（不含代理推論）逐年下降（基準持平）,,tag;source
-opx_dr,0.0,百分點/年,Assumed,-0.005,0.013,基準＝FY2027 全年營業費用率（由 om27 倒算）扣除收購攤銷後全期持平（原則第 35 條）；前三季 55.6%（Q3 單季 55.0%）；FY2026 57.6%、上半年 56.0%、前三季 55.6%（Derived）；高端 1.3 點/年為假設收斂，低端 −0.5 點為惡化。已知限制：公司 Q4 費用率歷來高於前三季（FY2025：前三季營業費用率 57.7%、Q4 59.6%），本模型依原則第 35 條讓 Q4 持平於前三季，故 FY2027 營業利益率高於公司指引（見 Recon），不調整,,營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）,,tag;source
+opx_dr,0.0,百分點/年,Assumed,-0.005,0.013,基準＝FY2027 全年營業費用率（由 om27 倒算）扣除收購攤銷後全期持平（原則第 35 條）；前三季 55.6%（Q3 單季 55.0%）；FY2026 57.6%、上半年 56.0%、前三季 55.6%（Derived）；高端 1.3 點/年為假設收斂，低端 −0.5 點為惡化。FY2027 營業利益率用 om27（20.0%，與公司指引一致）,,營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）,,tag;source
 da_pct,0.085,比例,Assumed,0.075,0.095,"FY2026 3,631÷41,525＝8.7%、FY2025 9.2%（Derived）；Informatica 無形資產攤銷使其上升或持平",,折舊與攤銷占營收,,tag
 capex_pct,0.015,比例,Interested-party,0.012,0.02,"公司 FY2027 指引約 1.5%（Q3 FY27 新聞稿，未變）；前三季實際 484÷34,108＝1.4%；FY2026 594÷41,525＝1.4%",,資本支出占營收,,tag;source
 wc_k,0.1,比例,Assumed,0.05,0.15,獨立核對者由 10-K 現金流量表推得歷史比率：FY2025 約 8%、FY2026 約 11%（本代理未重算）；取約 10%,,營運資金流入（負營運資金）占營收增量比例,,tag

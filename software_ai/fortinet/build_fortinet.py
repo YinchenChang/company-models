@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Fortinet（FTNT）個股模型 v0.3：命題（原型 P 按防護範圍計價）＋營收線 → 損益表 → FCFF DCF／同業 P/S。
+"""Fortinet（FTNT）個股模型 v0.4：命題（原型 P 按防護範圍計價）＋營收線 → 損益表 → FCFF DCF／同業 P/S。
 用法：python3 software_ai/fortinet/build_fortinet.py [--no-sens]
-  1. 建基準檔並以 LibreOffice 重算；2. 逐案整本重算（Sens）；3. 寫成品 dist/<日期>_Fortinet個股模型_v0.3.xlsx 並重算。
+  1. 建基準檔並以 LibreOffice 重算；2. 逐案整本重算（Sens）；3. 寫成品 dist/<日期>_Fortinet個股模型_v0.4.xlsx 並重算。
 需要：python3＋openpyxl、LibreOffice（soffice）。暫存檔在 /home/claude/scratch/fortinet/wd（環境變數 WD 可覆寫）。
 會計年度＝曆年（12 月 31 日止）；FY2025 為最近一個完整年度，FY2026 為 9 個月實績加第四季預測；評價日 2026-09-30（最近一期法定資產負債表）。"""
 import copy, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
@@ -13,7 +13,7 @@ from openpyxl.workbook.defined_name import DefinedName
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SCR = os.environ.get("WD", "/tmp/g14/fortinet/wd")
-VER, VDATE = "0.3", "20261224"
+VER, VDATE = "0.4", "20261229"
 # 市場輸入（現價、rf、同業 P/S）一律讀共用資料檔（工作單 G14 第 1 節）；不寫死
 import csv, importlib.util
 _px_spec = importlib.util.spec_from_file_location("swai_px", os.path.join(ROOT, "software_ai", "data", "tools", "px.py"))
@@ -65,7 +65,7 @@ def _alt_peers():
     return out, ps
 ALT, ALTPS = _alt_peers()
 OUTNAME = f"{VDATE}_Fortinet個股模型_v{VER}.xlsx"
-TKJ = os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json")
+TKJ = os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json")
 TK = json.load(open(TKJ, encoding="utf-8"))
 D = datetime.datetime
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); GREY = Font(color="666666")
@@ -116,7 +116,7 @@ inp("sh_out", "流通股數（2026-10-27，10-Q 封面）", "百萬股", None, 7
 inp("rsu", "未歸屬 RSU（全額計入 DCF 股數）", "百萬股", None, 7.7, None, "Verified", SRC["Q26Q3"] + "；股權獎酬附註（2026-09-30 未歸屬 7.7）", "DCF 標準規格第 3 節：RSU 全額；沒收率未揭露", "", N2)
 inp("opt_n", "流通員工選擇權（2026-09-30）", "百萬股", None, 5.5, None, "Verified", SRC["Q26Q3"] + "；股權獎酬附註", "以庫藏股法計入（現價高於履約價）", "", N2)
 inp("opt_k", "選擇權加權平均履約價", "US$", None, 59.15, None, "Verified", SRC["Q26Q3"] + "；股權獎酬附註", "已可行使 4.0 百萬股、履約價 48.60；以全部流通者的加權值計", "", N2)
-inp("psu", "未歸屬 PSU（績效型，達標機率無證據）", "百萬股", None, 0.2, None, "Analogy", SRC["Q25Q3"] + "（2025-09-30 為 0.2）", "2026-09-30 流通 PSU 數未找到（10-Q 只載 9 個月授予約 0.1、歸屬約 0.1）；以上年同日數類比，量級小於股數的 0.03%", "", N2)
+inp("psu", "未歸屬 PSU（績效型，達標機率無證據）", "百萬股", 0.3, 0.4, 0.5, "Derived", "Fortinet 2025 年 10-K 附註 11：2025-12-31 未歸屬 0.4；2026 年前九個月授予約 0.1、歸屬約 0.1", "只作敏感度（psu_in）", "", N2)
 inp("psu_in", "PSU 計入比例", "比例", 0, 0, 1, "Assumed", "DCF 標準規格第 3 節（績效型獎酬只作敏感度）", "基準 0，高案全數計入", "", "0.00")
 inp("cash_0", "現金、短期與長期投資（2026-09-30）", "US$M", None, "=h_n26_cash+h_n26_sti+h_n26_lti", None, "Derived", SRC["Q26Q3"] + "；資產負債表 3,750.6＋1,048.4＋519.4", "", "", N0)
 inp("debt", "債務本金（2031 年到期 2.2% 優先無擔保票據；2026 年票據已於 2026-03-15 償還）", "US$M", None, 500.0, None, "Verified", SRC["Q26Q3"] + "；債務附註（本金 500.0、帳面 497.1、公允價值約 432.0）", "只計債務本金；營業租賃不計（規格 G2 第 5 條）；無融資租賃揭露", "", N0)
@@ -486,7 +486,7 @@ def build(ov=None, sens=None, fp=None, rec_tp=None, build_id="BUILD"):
     # ---------------- TK（Tokenomics 快照）
     wt = S["TK"]
     src = TK["source"]
-    wt["A1"] = f"TK — Tokenomics 快照 {src['version']}（commit {src['commit'][:10]}；擷取 {src['extractedAt']}；檔案 {src['file']}；讀自 software_ai/fortinet/data/tokenomics_snapshot_v22.0.json，不自行估 token 價格）"
+    wt["A1"] = f"TK — Tokenomics 快照 {src['version']}（commit {src['commit'][:10]}；擷取 {src['extractedAt']}；檔案 {src['file']}；讀自 software_ai/fortinet/data/tokenomics_snapshot_v22.6.json，不自行估 token 價格）"
     wt["A2"] = "推論成本只讀契約名稱 IF_PriceRef_<層級>（市場價）、IF_TaskSucc_<層級>、IF_TaskTok*；全成本 IF_FullCost_<層級>（GB300 基準）只作「模型商自己做這件事的成本下限」對照。"
     for j, h in enumerate(["項目", "契約名稱", "Luna（1）", "Terra（2）", "Sol（3）", "Astra（4）", "單位"]): wt.cell(3, j + 1, h).font = BOLD
     wt.cell(4, 1, "參考請求混合 $/M（市場價）"); wt.cell(4, 2, "IF_PriceRef_<層級>"); wt.cell(4, 7, "US$/百萬 token")
@@ -1078,7 +1078,7 @@ def recon(wb, ws, R, V):
     row("pemod", ["FTNT 現價 ÷ 模型 FY2027 Non-GAAP EPS（情境 B）", "=Val!B%d" % V["pemod"], None, None, None, "分母：模型情境 B、FY2027（曆年）", "倍數分母標示（第 43 條）"], [None, "0.00"])
     r += 1
     head("5. Tokenomics 讀值（只讀快照，不自行估價）", ["項目", "值", None, None, None, "說明", "出處"])
-    row("tkv", ["快照版本", TK["source"]["version"], None, None, None, "commit " + TK["source"]["commit"][:10], "software_ai/fortinet/data/tokenomics_snapshot_v22.0.json"])
+    row("tkv", ["快照版本", TK["source"]["version"], None, None, None, "commit " + TK["source"]["commit"][:10], "software_ai/fortinet/data/tokenomics_snapshot_v22.6.json"])
     row("tk1", ["取用層級每成功任務推論成本（市場價，US$/次）", "=TK!C11", None, None, None, "", "TK 頁"], [None, "0.0000"])
     row("tk2", ["對照：全成本（模型商自做成本下限，US$/次）", "=TK!C12", None, None, None, "", "TK 頁；只作對照"], [None, "0.0000"])
     row("tk3", ["FY2032 推論成本增量 ÷ 營業成本（情境 B）", "=" + P("infsh", "K"), None, None, None, "", "PL 頁"], [None, "0.000%"])
@@ -1278,7 +1278,7 @@ def sources(ws):
     r = 3
     for k, v in SRC.items():
         ws.cell(r, 1, k); ws.cell(r, 2, v); r += 1
-    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29（RelHist 與同業 P/S 為共用庫產物）；v0.2 起：現價、rf、同業 P/S 讀 software_ai/data/（closes_" + PX.DATE + ".csv、market_params_" + PX.DATE + ".json、" + PSFILE + "）；財報實績查核：SEC EDGAR submissions API（data.sec.gov/submissions/CIK0001262039.json）擷取日 2026-12-03，2026-10-28 的 8-K（Item 2.02）與 2026-10-30 的 10-Q（季度截至 2026-09-30）之後無 10-Q、10-K 或 Item 2.02 8-K；2026-12-24 再查同一清單，仍無新申報", "software_ai/fortinet/data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0，唯讀快照）"]:
+    for t in ["WebSearch／WebFetch 擷取日 2026-11-27 至 2026-11-29（RelHist 與同業 P/S 為共用庫產物）；v0.2 起：現價、rf、同業 P/S 讀 software_ai/data/（closes_" + PX.DATE + ".csv、market_params_" + PX.DATE + ".json、" + PSFILE + "）；財報實績查核：SEC EDGAR submissions API（data.sec.gov/submissions/CIK0001262039.json）擷取日 2026-12-03，2026-10-28 的 8-K（Item 2.02）與 2026-10-30 的 10-Q（季度截至 2026-09-30）之後無 10-Q、10-K 或 Item 2.02 8-K；2026-12-24 再查同一清單，仍無新申報", "software_ai/fortinet/data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6，唯讀快照）"]:
         ws.cell(r, 2, t); r += 1
     ws.column_dimensions["B"].width = 160
 

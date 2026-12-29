@@ -8,8 +8,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = dt.datetime
 SEC = "#"
-TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
-TKS = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0 快照，commit 79f6b30；工作單 G2.1：無 token 揭露時以快照為 Analogy）"
+TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
+TKS = "data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6 快照；工作單 G2.1：無 token 揭露時以快照為 Analogy）"
 
 
 # ───────── 市場輸入（工作單 G14）：一律讀資料檔，不寫死；換價時只換資料檔 ─────────
@@ -75,13 +75,15 @@ INP = [
     ("val_date", "評價日（最近一季資產負債表日）", "日期", None, D(2026, 9, 30), None, "Verified", Q3Q + " 資產負債表日", "Q4 2026 財報預計 2027-01 下旬", None),
     ("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條", "持有期間＝現價日起 12 個月；折現期間＝評價日起", None),
     ("px", "現價（" + PXC["date"] + " 收盤）", "US$", None, PXC["close"], None, "Verified", f"software_ai/data/px/closes_{PXD}.csv（代號 NOW），經 software_ai/data/tools/px.py 讀取；{PXC['source']}", "v0.1 現價 92.80（2026-11-27）；2026-10-28 財報後盤後約 −17%（124.45，媒體）", None),
-    ("sh_basic", "流通股數（10-Q 資產負債表，2026-09-30）", "百萬股", None, 1037.917, None, "Verified", Q3Q + " 資產負債表（1,037,917 千股）", "10-Q 封面日期股數未取得（未找到）；以資產負債表日股數代，與封面差異預期小（2026 Q3 無回購）", None),
+    ("sh_basic", "流通股數（10-Q 資產負債表，2026-09-30）", "百萬股", None, 1037.917, None, "Verified", Q3Q + " 資產負債表（1,037,917 千股）", "10-Q 封面列 2026-09-30 約 1,038 百萬股，與本列一致", None),
     ("rsu_dil", "未歸屬 RSU（2026-09-30；不含績效型 PRSU 2.5 百萬）", "百萬股", None, 39.308, None, "Verified", Q3Q + " 股票薪酬附註：RSU 41.808 百萬，其中績效條件 PRSU 2.5 百萬（支付 0–250%），41.808 − 2.5 ＝ 39.308（Derived）", "時間型 RSU 全數計入評價股數（DCF 標準規格第 3 節；扣預期沒收見 forfeit）；含 Armis 承接之 RSU 5.9 百萬；PRSU 見 prsu（工作單 G12 第 1 條）", None),
     ("prsu", "績效型 PRSU（2026-09-30 目標數 2.5 百萬）：不進基準股數，只放 Sens 一案", "百萬股", None, 0.0, 2.5, "Assumed", Q3Q + " 股票薪酬附註：PRSU 2.5 百萬，支付 0–250%；達標機率與支付率無證據（未找到）", "基準 0（工作單 G12 第 1 條：無達標機率證據不進基準股數）；高案＝目標數 100% 全數計入 2.5；支付上限 250%（6.25 百萬）未另列", None),
     ("forfeit", "RSU 預期沒收率", "%", 0.0, 0.0, 0.15, "Assumed", "10-Q 附註未載沒收率；工作單 G2.4 要求扣除預期沒收", "基準 0 為保守（未找到）；高案 15% 為敏感度", None),
     ("opt_n", "選擇權流通數（2026-09-30）", "百萬股", None, 6.9, None, "Verified", Q3Q + " 股票薪酬附註：6.9 百萬股，加權履約價 82.79 美元（可行使 2.981 百萬，97.84 美元）", "庫藏股法：淨增股數＝數量 ×(1 − 履約價 ÷ 現價)", None),
     ("opt_k", "選擇權加權平均履約價", "US$", None, 82.79, None, "Verified", Q3Q + " 同上", "整批加權履約價，未分價內／價外批次", None),
-    ("opt_dil", "選擇權庫藏股法淨增股數", "百萬股", None, "=MAX(0,opt_n*(1-opt_k/px))", 6.9, "Derived", "庫藏股法（opt_n、opt_k、現價）；高案＝全數視為價內（上界）", "履約價取整批加權值（工作單 G2.4）", None),
+    ("opt_n2", "其中：併購滾轉選擇權（2026 年前九個月新授）", "百萬股", None, 2.695, None, "Verified", Q3Q + " 附註 14（第 22 頁）", "含 Armis 滾轉 2.3 百萬股", None),
+    ("opt_k2", "併購滾轉選擇權加權履約價", "US$", None, 13.15, None, "Verified", Q3Q + " 附註 14（第 22 頁）", "", None),
+    ("opt_dil", "選擇權庫藏股法淨增股數", "百萬股", None, "=MAX(0,opt_n2*(1-opt_k2/px))+MAX(0,(opt_n-opt_n2)*(1-(opt_n*opt_k-opt_n2*opt_k2)/(opt_n-opt_n2)/px))", 6.9, "Derived", "分兩批庫藏股法：併購滾轉選擇權 2.695 百萬股、履約價 13.15 美元；其餘 4.205 百萬股、履約價 127.4 美元（由整批 82.79 倒推），高於現價。前版用整批平均，算成 0", "高案＝全數視為價內（上界）", None),
     ("cash_0", "現金、短期與長期有價證券（2026-09-30）", "US$M", None, 6961.0, None, "Verified", Q3PR + " 資產負債表：現金 2,393＋短期有價證券 2,214＋長期有價證券 2,354", "不含策略性投資（另列 strat_inv）", None),
     ("strat_inv", "策略性投資帳面值（2026-09-30；非營業資產）", "US$M", 1025.0, 2050.0, None, "Verified", Q3PR + " 資產負債表 Strategic investments 2,050（含未實現評價損益，9M26 公允價值利益 367）", "DCF 標準規格第 3 節：持股與非營業資產計入股權價值；低案＝折價 50%（Assumed）；P/S 主腿為股權口徑，不另加", None),
     ("debt_0", "債務本金（優先債券＋商業本票；2026-09-30）", "US$M", None, 7600.0, None, "Verified", Q3Q + " 債務附註：優先債券 5,500（1.40% 2030 1,500；4.25% 2028 750；4.70% 2031 600；5.05% 2033 650；5.40% 2036 1,250；6.30% 2056 750）＋商業本票 2,100（加權 4.05%）；循環信貸 30 億美元未動用", "營業租賃負債 891 不計（工作單 G2.5）；融資租賃餘額未找到，視為 0；定期貸款 40 億已於 2026-05 償還", None),
@@ -125,7 +127,7 @@ INP = [
     ("rm_psg_med", "relmult_hist：PSG 相對值歷史中位數（未乘成長比）", "x", None, RM["psg_stats"]["median"], None, "Derived", RELJ + "：psg_stats.median", "只供前瞻 PSG 讀數使用", None),
     ("rm_min", "近 20 季相對 P/S 最低（係數下限）", "x", None, RM["ps_stats"]["min"], None, "Derived", RELJ + "：ps_stats.min", "規格第 5 節第 3 條：係數不得超出自身歷史範圍", None),
     ("rm_max", "近 20 季相對 P/S 最高（係數上限）", "x", None, RM["ps_stats"]["max"], None, "Derived", RELJ + "：ps_stats.max", "同上", None),
-    ("g_cy_co", "NOW 未來 12 個月營收年增（FY2027 對 FY2026；模型情境 B）", "%", None, "=PL!G46/PL!F46-1", None, "Derived", "PL 頁情境 B 營收", "與 DCF 用同一條營收路徑；股價基準日 2026-12-18 起 12 個月約為曆年 2027。仍含 Armis 在 2027 年 1 至 4 月的未滿年效應，貢獻未揭露；Sens 有扣 1 個百分點的案例", None),
+    ("g_cy_co", "NOW 未來 12 個月營收年增（FY2027 對 FY2026；模型情境 B）", "%", None, "=PL!G46/PL!F46-1", None, "Derived", "PL 頁情境 B 營收", "與 DCF 用同一條營收路徑；股價基準日起 12 個月約為曆年 2027。仍含 Armis 在 2027 年 1 至 4 月的未滿年效應，貢獻未揭露；Sens 有扣 1 個百分點的案例", None),
     ("gp_crm", "同業未來 12 個月營收年增：Salesforce FY2028E（2028-01 止）", "%", None, 0.0910, None, "Derived", "賣方共識：https://stockanalysis.com/stocks/crm/forecast/（頁面 2026-12-15）：50.56B", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
     ("gp_wday", "同業未來 12 個月營收年增：Workday FY2028E（2028-01 止）", "%", None, 0.1044, None, "Derived", "賣方共識：https://finance.yahoo.com/quote/WDAY/analysis/（頁面 2026-11-01）：11.78B 對 10.67B，40 位；StockAnalysis 2026-12-21 擷取相同", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
     ("gp_adbe", "同業未來 12 個月營收年增：Adobe FY2027E（2027-11 止）", "%", None, 0.0524, None, "Derived", "賣方共識：https://stockanalysis.com/stocks/adbe/forecast/（頁面 2026-12-14）", "賣方預估整理值，賣方有評等與投行業務關係；workday、servicenow、sap 三檔用同一組數字（2026-12-24 統一）", None),
@@ -163,7 +165,7 @@ INP = [
     ("tok_cache", "Tokenomics IF_TaskTokCached（向量第 2 欄）", "tok", None, tkv("IF_TaskTokCached", 1), None, "Analogy", TKS, "區間豁免：同 tok_fresh（每任務成本乘數，由 ctx_m 與 tk_pscale 涵蓋）", None),
     ("tok_dec", "Tokenomics IF_TaskTokDec（向量第 2 欄）", "tok", None, tkv("IF_TaskTokDec", 1), None, "Analogy", TKS, "區間豁免：同 tok_fresh（每任務成本乘數，由 ctx_m 與 tk_pscale 涵蓋）", None),
     ("ctx_m", "代理工作流任務相對 0.1 小時任務的 token 倍數", "x", 2, 6, 20, "Assumed", "多步驟工作流與資料庫檢索使每計價任務 token 高於基礎任務；無揭露", "承重 Assumed 之一", None),
-    ("succ", "任務成功率（IF_TaskSucc_Terra 任務 1）", "x", None, tkv("IF_TaskSucc_Terra", 1), None, "Analogy", TKS, "每解決任務成本＝每次嘗試成本 ÷ 成功率。區間豁免：成功率是每任務成本的除數，與 tok_*、tk_pscale 同為乘數，由 ctx_m 與 tk_pscale 涵蓋", None),
+    ("succ", "任務成功率（IF_TaskSucc_Terra 任務 2）", "x", None, tkv("IF_TaskSucc_Terra", 1), None, "Analogy", TKS, "每解決任務成本＝每次嘗試成本 ÷ 成功率。區間豁免：成功率是每任務成本的除數，與 tok_*、tk_pscale 同為乘數，由 ctx_m 與 tk_pscale 涵蓋", None),
     ("tkp_fL", "Luna 新鮮輸入價（US$／百萬 token）", "US$", None, tkv("IF_PriceFresh_Luna"), None, "Derived", TKS, "市場價，不自行重估", None),
     ("tkp_cL", "Luna 快取輸入價", "US$", None, tkv("IF_PriceCached_Luna"), None, "Derived", TKS, None, None),
     ("tkp_oL", "Luna 輸出價", "US$", None, tkv("IF_PriceOut_Luna"), None, "Derived", TKS, None, None),

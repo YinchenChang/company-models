@@ -4,7 +4,7 @@ sh_out,734.709741,百萬股,Verified,,,"Fortinet 10-Q（季度截至 2026-09-30�
 rsu,7.7,百萬股,Verified,,,Fortinet 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm；股權獎酬附註（2026-09-30 未歸屬 7.7）,,未歸屬 RSU（全額計入 DCF 股數）,,source
 opt_n,5.5,百萬股,Verified,,,Fortinet 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm；股權獎酬附註,,流通員工選擇權（2026-09-30）,,source
 opt_k,59.15,US$,Verified,,,Fortinet 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm；股權獎酬附註,,選擇權加權平均履約價,,source
-psu,0.2,百萬股,Analogy,,,Fortinet 10-Q（季度截至 2025-09-30）https://fortinet.gcs-web.com/static-files/554facb5-10b4-4c4c-a539-730e2a03e500（2025-09-30 為 0.2）,,未歸屬 PSU（績效型，達標機率無證據）,,source
+psu,0.4,百萬股,Derived,0.3,0.5,Fortinet 2025 年 10-K 附註 11：2025-12-31 未歸屬 0.4；2026 年前九個月授予約 0.1、歸屬約 0.1,,未歸屬 PSU（績效型，達標機率無證據）,,
 psu_in,0,比例,Assumed,0,1,DCF 標準規格第 3 節（績效型獎酬只作敏感度）,,PSU 計入比例,,
 cash_0,=h_n26_cash+h_n26_sti+h_n26_lti,US$M,Derived,,,"Fortinet 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm；資產負債表 3,750.6＋1,048.4＋519.4",,現金、短期與長期投資（2026-09-30）,,source
 debt,500.0,US$M,Verified,,,Fortinet 10-Q（季度截至 2026-09-30）https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm；債務附註（本金 500.0、帳面 497.1、公允價值約 432.0）,,債務本金（2031 年到期 2.2% 優先無擔保票據；2026 年票據已於 2026-03-15 償還）,,source

@@ -2,36 +2,36 @@
  {
   "page": "Palo Alto Networks",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-23）",
-  "value": 496.600006,
+  "label": "最新收盤（2026-12-24）",
+  "value": 500.950012,
   "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 Val 頁現價）"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "橫幅",
-  "label": "模型現價（2026-12-23）",
-  "value": 496.600006,
+  "label": "模型現價（2026-12-24）",
+  "value": 500.950012,
   "source": "Val!B15"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Val!B16"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 52.4772021122923,
+  "value": 52.602334835968,
   "source": "Val!B17"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "估值",
   "label": "同業比較目標價",
-  "value": 420.383816564759,
+  "value": 419.477403130682,
   "source": "Val!B18"
  },
  {
@@ -59,112 +59,112 @@
   "page": "Palo Alto Networks",
   "fig": "橫幅",
   "label": "上檔空間（收盤）",
-  "value": -0.5239015173541379,
+  "value": -0.5288155238464691,
   "source": "本頁計算：加權目標價 ÷ 收盤 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 243.514240365215,
+  "value": 243.127495009424,
   "source": "Val!B29"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 237.672259610305,
+  "value": 237.281980745447,
   "source": "Val!C29"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 226.863277768278,
+  "value": 226.468019432982,
   "source": "Val!D29"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境現金流折現 樂觀（A）",
-  "value": 58.4447584433964,
+  "value": 58.5713500387449,
   "source": "Val!B30"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境現金流折現 基準（B）",
-  "value": 54.7390835822755,
+  "value": 54.8647681750925,
   "source": "Val!C30"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境現金流折現 保守（C）",
-  "value": 41.9858828412215,
+  "value": 42.1084529549423,
   "source": "Val!D30"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境同業比較 樂觀（A）",
-  "value": 428.583722287034,
+  "value": 427.683639980103,
   "source": "Val!B31"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境同業比較 基準（B）",
-  "value": 420.605435638334,
+  "value": 419.699193315802,
   "source": "Val!C31"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "情境同業比較 保守（C）",
-  "value": 411.740672695334,
+  "value": 410.827585911023,
   "source": "Val!D31"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "現金流折現（股票薪酬加回）",
-  "value": 91.5748454142923,
+  "value": 91.7096249763457,
   "source": "Val!B32"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "永續價值占企業價值 樂觀（A）",
-  "value": 0.604178031190523,
+  "value": 0.602405536351555,
   "source": "Val!B45"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "永續價值占企業價值 基準（B）",
-  "value": 0.599164410595385,
+  "value": 0.597260740589524,
   "source": "Val!C45"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表2",
   "label": "永續價值占企業價值 保守（C）",
-  "value": 0.556310437564502,
+  "value": 0.553835540560015,
   "source": "Val!D45"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.0989804912324805,
+  "value": 0.0989817428017837,
   "source": "Val!B11"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "同業中位股價營收比（5 家）",
-  "value": 12.7632412713238,
+  "value": 12.730099707684,
   "source": "Val!B52"
  },
  {
@@ -185,7 +185,7 @@
   "page": "Palo Alto Networks",
   "fig": "命題",
   "label": "模型現價 ÷ 模型 FY2027 公司口徑每股盈餘",
-  "value": 113.584346586978,
+  "value": 114.580384288718,
   "source": "Val!B66"
  },
  {
@@ -199,14 +199,14 @@
   "page": "Palo Alto Networks",
   "fig": "表4",
   "label": "現價隱含企業價值",
-  "value": 402247.727997205,
+  "value": 405753.975798742,
   "source": "RevDCF!B7"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表4",
   "label": "模型企業價值（基準）",
-  "value": 33375.4520646039,
+  "value": 33481.1882795098,
   "source": "RevDCF!B8"
  },
  {
@@ -220,924 +220,924 @@
   "page": "Palo Alto Networks",
   "fig": "表4",
   "label": "現價隱含核心公司口徑營業利益率",
-  "value": 2.0305888113882,
+  "value": 2.04661513535906,
   "source": "RevDCF!B12"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表4",
   "label": "現價隱含 EV ÷ FY2027 營收",
-  "value": 27.1200161841494,
+  "value": 27.3564115457758,
   "source": "RevDCF!B19"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表4",
   "label": "模型 EV ÷ FY2027 營收",
-  "value": 2.25021233718851,
+  "value": 2.25734119749004,
   "source": "RevDCF!B20"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "表4",
   "label": "現價所需企業價值 ÷ 模型",
-  "value": 12.052203134764605,
+  "value": 12.118864253305487,
   "source": "本頁計算：RevDCF 現價隱含 EV ÷ 模型 EV"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度基準加權目標價",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Sens!D7"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：PSU 計入比例（高案）",
-  "value": 236.120726563365,
+  "value": 235.729347526206,
   "source": "Sens!E12"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：PSU 計入比例（高案）",
-  "value": -0.001310248732397934,
+  "value": -0.00131554664242306,
   "source": "本頁計算：Sens!E12 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Capped call 公允價值計入額（非營業資產）（高案）",
-  "value": 236.543005731829,
+  "value": 236.15239451062,
   "source": "Sens!E13"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Capped call 公允價值計入額（非營業資產）（高案）",
-  "value": 0.0004758116607612717,
+  "value": 0.00047672254598207786,
   "source": "本頁計算：Sens!E13 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
-  "label": "敏感度：併購或有對價負債（2026-10-31）（低案）",
-  "value": 236.52636425353,
+  "label": "敏感度：併購或有對價與未付併購款（2026-10-31）（低案）",
+  "value": 236.150397016053,
   "source": "Sens!D14"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
-  "label": "敏感度相對基準：併購或有對價負債（2026-10-31）（低案）",
-  "value": 0.00040542532041309975,
+  "label": "敏感度相對基準：併購或有對價與未付併購款（2026-10-31）（低案）",
+  "value": 0.0004682600155816452,
   "source": "本頁計算：Sens!D14 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：已提列訴訟準備（2026-10-31）（低案）",
-  "value": 236.532355185718,
+  "value": 236.141741206261,
   "source": "Sens!D15"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：已提列訴訟準備（2026-10-31）（低案）",
-  "value": 0.0004307644029399871,
+  "value": 0.00043158905050577623,
   "source": "本頁計算：Sens!D15 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整後兩來源中位數）（低案）",
-  "value": 236.556685519302,
+  "value": 236.166010462357,
   "source": "Sens!D16"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整後兩來源中位數）（低案）",
-  "value": 0.0005336713147934269,
+  "value": 0.0005344075116433533,
   "source": "本頁計算：Sens!D16 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整後兩來源中位數）（高案）",
-  "value": 236.30608763386,
+  "value": 235.915481999512,
   "source": "Sens!E16"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整後兩來源中位數）（高案）",
-  "value": -0.0005262506307418535,
+  "value": -0.0005269744655796993,
   "source": "本頁計算：Sens!E16 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低案）",
-  "value": 238.44017278845,
+  "value": 238.049034098407,
   "source": "Sens!D17"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低案）",
-  "value": 0.008500017428150652,
+  "value": 0.008511973522676186,
   "source": "本頁計算：Sens!D17 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高案）",
-  "value": 234.789423366679,
+  "value": 234.399285425257,
   "source": "Sens!E17"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高案）",
-  "value": -0.0069410922322942215,
+  "value": -0.006950451062078367,
   "source": "本頁計算：Sens!E17 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：永續成長率（低案）",
-  "value": 236.309205576032,
+  "value": 235.918536134399,
   "source": "Sens!D18"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（低案）",
-  "value": -0.0005130630680167947,
+  "value": -0.000514035401936952,
   "source": "本頁計算：Sens!D18 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：永續成長率（高案）",
-  "value": 236.55181310102,
+  "value": 236.161201832252,
   "source": "Sens!E18"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（高案）",
-  "value": 0.0005130630680167947,
+  "value": 0.0005140354019412818,
   "source": "本頁計算：Sens!E18 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（Sens 用）（低案）",
-  "value": 238.822949350896,
+  "value": 238.433106283318,
   "source": "Sens!D19"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（Sens 用）（低案）",
-  "value": 0.010118998681952984,
+  "value": 0.010139123150259444,
   "source": "本頁計算：Sens!D19 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：WACC 加減（Sens 用）（高案）",
-  "value": 234.48001911676,
+  "value": 234.088682013162,
   "source": "Sens!E19"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 加減（Sens 用）（高案）",
-  "value": -0.008249739964706793,
+  "value": -0.008266344912692736,
   "source": "本頁計算：Sens!E19 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：RONIC 高於 WACC 的幅度（高案）",
-  "value": 238.254182768412,
+  "value": 237.863931277397,
   "source": "Sens!E20"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC 高於 WACC 的幅度（高案）",
-  "value": 0.0077133591387514855,
+  "value": 0.007727772015501566,
   "source": "本頁計算：Sens!E20 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）（高案）",
-  "value": 245.410276152645,
+  "value": 245.021670865446,
   "source": "Sens!E21"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）（高案）",
-  "value": 0.037980575515580206,
+  "value": 0.038052054175455874,
   "source": "本頁計算：Sens!E21 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：每受保護單位模組數（低案）",
-  "value": 234.445556508105,
+  "value": 234.054431230737,
   "source": "Sens!D22"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：每受保護單位模組數（低案）",
-  "value": -0.00839550206940054,
+  "value": -0.008411450833029632,
   "source": "本頁計算：Sens!D22 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：每受保護單位模組數（高案）",
-  "value": 237.281203408706,
+  "value": 236.890770877292,
   "source": "Sens!E22"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：每受保護單位模組數（高案）",
-  "value": 0.003598072315455614,
+  "value": 0.003604907499872967,
   "source": "本頁計算：Sens!E22 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：每模組每受保護單位年價（低案）",
-  "value": 233.453080092895,
+  "value": 233.061712354442,
   "source": "Sens!D23"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組每受保護單位年價（低案）",
-  "value": -0.012593253104098645,
+  "value": -0.012617176249548723,
   "source": "本頁計算：Sens!D23 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：每模組每受保護單位年價（高案）",
-  "value": 237.422985753736,
+  "value": 237.03258785962,
   "source": "Sens!E23"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：每模組每受保護單位年價（高案）",
-  "value": 0.004197751034697994,
+  "value": 0.0042057254165190905,
   "source": "本頁計算：Sens!E23 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：代理身分單價 ÷ AI 前單位單價（低案）",
-  "value": 234.065191100937,
+  "value": 233.673249242656,
   "source": "Sens!D24"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：代理身分單價 ÷ AI 前單位單價（低案）",
-  "value": -0.010004285166946403,
+  "value": -0.010026355932421627,
   "source": "本頁計算：Sens!D24 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：代理身分單價 ÷ AI 前單位單價（高案）",
-  "value": 242.263037968289,
+  "value": 241.87560692922,
   "source": "Sens!E24"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：代理身分單價 ÷ AI 前單位單價（高案）",
-  "value": 0.024669103179961738,
+  "value": 0.024723526457758105,
   "source": "本頁計算：Sens!E24 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：受保護代理身分數（每 1 個 AI 前單位）FY2026（低案）",
-  "value": 236.541784619123,
+  "value": 236.151210499818,
   "source": "Sens!D25"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護代理身分數（每 1 個 AI 前單位）FY2026（低案）",
-  "value": 0.00047064687593967314,
+  "value": 0.0004717063984680525,
   "source": "本頁計算：Sens!D25 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：受保護代理身分數（每 1 個 AI 前單位）FY2026（高案）",
-  "value": 236.06429605734,
+  "value": 235.673437716037,
   "source": "Sens!E25"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護代理身分數（每 1 個 AI 前單位）FY2026（高案）",
-  "value": -0.0015489256535063944,
+  "value": -0.0015524126024399898,
   "source": "本頁計算：Sens!E25 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（低案）",
-  "value": 237.185019113834,
+  "value": 236.794827875728,
   "source": "Sens!D26"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（低案）",
-  "value": 0.003191253858983334,
+  "value": 0.0031984380251302014,
   "source": "本頁計算：Sens!D26 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（高案）",
-  "value": 235.352896094844,
+  "value": 234.961614297285,
   "source": "Sens!E26"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（高案）",
-  "value": -0.0045578434301770665,
+  "value": -0.004568104069385681,
   "source": "本頁計算：Sens!E26 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
-  "value": 235.438713274243,
+  "value": 235.047702495103,
   "source": "Sens!D27"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
-  "value": -0.004194873441070723,
+  "value": -0.0042033851844412995,
   "source": "本頁計算：Sens!D27 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
-  "value": 238.473908264938,
+  "value": 238.084031094738,
   "source": "Sens!E27"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
-  "value": 0.008642704074566687,
+  "value": 0.008660240832269794,
   "source": "本頁計算：Sens!E27 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（低案）",
-  "value": 236.162916901669,
+  "value": 235.772211225072,
   "source": "Sens!D28"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（低案）",
-  "value": -0.0011318016342546366,
+  "value": -0.0011339514777984894,
   "source": "本頁計算：Sens!D28 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（高案）",
-  "value": 236.96569421224,
+  "value": 236.575184499832,
   "source": "Sens!E28"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（高案）",
-  "value": 0.0022636032685092733,
+  "value": 0.0022679029556011976,
   "source": "本頁計算：Sens!E28 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（低案）",
-  "value": 238.162067323304,
+  "value": 237.771849986142,
   "source": "Sens!D29"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（低案）",
-  "value": 0.007323750177684163,
+  "value": 0.007337662956165003,
   "source": "本頁計算：Sens!D29 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（高案）",
-  "value": 234.549008409794,
+  "value": 234.15790840563,
   "source": "Sens!E29"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（高案）",
-  "value": -0.007957944742393752,
+  "value": -0.00797306228732042,
   "source": "本頁計算：Sens!E29 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
-  "value": 238.497570509791,
+  "value": 238.107434199739,
   "source": "Sens!D30"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
-  "value": 0.008742785256641072,
+  "value": 0.008759389781562987,
   "source": "本頁計算：Sens!D30 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
-  "value": 226.942899891645,
+  "value": 226.549957935674,
   "source": "Sens!E30"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
-  "value": -0.04012853279141082,
+  "value": -0.04020469545473859,
   "source": "本頁計算：Sens!E30 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（低案）",
-  "value": 237.898429211943,
+  "value": 237.508146315658,
   "source": "Sens!D31"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（低案）",
-  "value": 0.006208673650130336,
+  "value": 0.006220463257572417,
   "source": "本頁計算：Sens!D31 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：每任務 token 數年變化（高案）",
-  "value": 230.591288689034,
+  "value": 230.199231044128,
   "source": "Sens!E31"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：每任務 token 數年變化（高案）",
-  "value": -0.024697407563130103,
+  "value": -0.02474428563426123,
   "source": "本頁計算：Sens!E31 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
-  "value": 237.753811225473,
+  "value": 237.363494151718,
   "source": "Sens!D32"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
-  "value": 0.005597001379598732,
+  "value": 0.005607633888690566,
   "source": "本頁計算：Sens!D32 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
-  "value": 233.122254621159,
+  "value": 232.730806062344,
   "source": "Sens!E32"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
-  "value": -0.013992503448995164,
+  "value": -0.01401908472172031,
   "source": "本頁計算：Sens!E32 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2027（低案）",
-  "value": 230.731194165372,
+  "value": 230.337579333821,
   "source": "Sens!D33"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2027（低案）",
-  "value": -0.024105667196248404,
+  "value": -0.02415816308518126,
   "source": "本頁計算：Sens!D33 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2027（高案）",
-  "value": 242.296510204291,
+  "value": 241.909121462662,
   "source": "Sens!E33"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2027（高案）",
-  "value": 0.024810676431635592,
+  "value": 0.02486551320595609,
   "source": "本頁計算：Sens!E33 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2032（低案）",
-  "value": 235.445818517505,
+  "value": 235.054250439898,
   "source": "Sens!D34"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2032（低案）",
-  "value": -0.004164821298976773,
+  "value": -0.004175644342086171,
   "source": "本頁計算：Sens!D34 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：受保護單位數年增 FY2032（高案）",
-  "value": 237.452859473369,
+  "value": 237.063156042948,
   "source": "Sens!E34"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：受保護單位數年增 FY2032（高案）",
-  "value": 0.004324104100199566,
+  "value": 0.0043352297390713,
   "source": "本頁計算：Sens!E34 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：NGS ARR 相關營收列入 Subscription and support （低案）",
-  "value": 230.754960052405,
+  "value": 230.36848944824,
   "source": "Sens!D35"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：NGS ARR 相關營收列入 Subscription and support （低案）",
-  "value": -0.024005147652051195,
+  "value": -0.024027210146797873,
   "source": "本頁計算：Sens!D35 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：NGS ARR 相關營收列入 Subscription and support （高案）",
-  "value": 242.916851379807,
+  "value": 242.521445594851,
   "source": "Sens!E35"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：NGS ARR 相關營收列入 Subscription and support （高案）",
-  "value": 0.027434454459486668,
+  "value": 0.027459668739198806,
   "source": "本頁計算：Sens!E35 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：其他 Subscription and support 年增（硬體支援、lega（低案）",
-  "value": 233.019547515592,
+  "value": 232.631118585409,
   "source": "Sens!D36"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：其他 Subscription and support 年增（硬體支援、lega（低案）",
-  "value": -0.014426910606744614,
+  "value": -0.014441417937563705,
   "source": "本頁計算：Sens!D36 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：其他 Subscription and support 年增（硬體支援、lega（高案）",
-  "value": 241.535986046492,
+  "value": 241.14303052966,
   "source": "Sens!E36"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：其他 Subscription and support 年增（硬體支援、lega（高案）",
-  "value": 0.021593984305366742,
+  "value": 0.021619913484596687,
   "source": "本頁計算：Sens!E36 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2027（低案）",
-  "value": 232.243168541716,
+  "value": 231.854489192372,
   "source": "Sens!D37"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2027（低案）",
-  "value": -0.01771066182839587,
+  "value": -0.01773166460810338,
   "source": "本頁計算：Sens!D37 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2027（高案）",
-  "value": 242.024305720356,
+  "value": 241.632000892651,
   "source": "Sens!E37"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2027（高案）",
-  "value": 0.023659367809510057,
+  "value": 0.02369147184080611,
   "source": "本頁計算：Sens!E37 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2032（低案）",
-  "value": 236.063736095102,
+  "value": 235.672668431072,
   "source": "Sens!D38"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2032（低案）",
-  "value": -0.001551294054435437,
+  "value": -0.0015556717339092474,
   "source": "本頁計算：Sens!D38 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Product 營收年增 FY2032（高案）",
-  "value": 236.814518003473,
+  "value": 236.424309153031,
   "source": "Sens!E38"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Product 營收年增 FY2032（高案）",
-  "value": 0.0016241925207596264,
+  "value": 0.0016287086218182978,
   "source": "本頁計算：Sens!E38 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：經銷商流失（FY2028 一次性損失受保護單位比例）（高案）",
-  "value": 231.464497755191,
+  "value": 231.0588144738,
   "source": "Sens!E39"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：經銷商流失（FY2028 一次性損失受保護單位比例）（高案）",
-  "value": -0.021004106437991776,
+  "value": -0.021102598179618903,
   "source": "本頁計算：Sens!E39 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（低案）",
-  "value": 232.926655155523,
+  "value": 232.535154436734,
   "source": "Sens!D40"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（低案）",
-  "value": -0.014819805586030022,
+  "value": -0.014847977003573876,
   "source": "本頁計算：Sens!D40 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（高案）",
-  "value": 241.446621649531,
+  "value": 241.057212989532,
   "source": "Sens!E40"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（高案）",
-  "value": 0.021216011102115573,
+  "value": 0.021256341260558198,
   "source": "本頁計算：Sens!E40 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率每年改善（低案）",
-  "value": 234.242896715653,
+  "value": 233.851723427545,
   "source": "Sens!D41"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率每年改善（低案）",
-  "value": -0.009252666371160845,
+  "value": -0.009270237122248837,
   "source": "本頁計算：Sens!D41 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：Non-GAAP 營業利益率每年改善（高案）",
-  "value": 241.534938791895,
+  "value": 241.145541946812,
   "source": "Sens!E41"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：Non-GAAP 營業利益率每年改善（高案）",
-  "value": 0.02158955486603631,
+  "value": 0.021630553285248988,
   "source": "本頁計算：Sens!E41 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：股票薪酬（SBC-related charges）占營收（低案）",
-  "value": 241.428594315102,
+  "value": 241.039181545095,
   "source": "Sens!D42"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬（SBC-related charges）占營收（低案）",
-  "value": 0.021139763182676408,
+  "value": 0.02117994974028381,
   "source": "本頁計算：Sens!D42 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：股票薪酬（SBC-related charges）占營收（高案）",
-  "value": 231.809752849296,
+  "value": 231.41797758497,
   "source": "Sens!E42"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：股票薪酬（SBC-related charges）占營收（高案）",
-  "value": -0.019543824957945377,
+  "value": -0.01958097764696476,
   "source": "本頁計算：Sens!E42 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：SBC 占營收每年下降（低案）",
-  "value": 232.912640086905,
+  "value": 232.521142614651,
   "source": "Sens!D43"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC 占營收每年下降（低案）",
-  "value": -0.014879083336000742,
+  "value": -0.014907339102626649,
   "source": "本頁計算：Sens!D43 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：SBC 占營收每年下降（高案）",
-  "value": 241.355526290795,
+  "value": 240.966085899469,
   "source": "Sens!E43"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：SBC 占營收每年下降（高案）",
-  "value": 0.020830716670399152,
+  "value": 0.020870274743679085,
   "source": "本頁計算：Sens!E43 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：收購無形資產年攤銷（年化最近一季）（低案）",
-  "value": 236.271570115686,
+  "value": 235.880889052524,
   "source": "Sens!D44"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（低案）",
-  "value": -0.0006722449792316842,
+  "value": -0.000673529990868782,
   "source": "本頁計算：Sens!D44 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：收購無形資產年攤銷（年化最近一季）（高案）",
-  "value": 236.475728044297,
+  "value": 236.085099488917,
   "source": "Sens!E44"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（高案）",
-  "value": 0.0001912557981518237,
+  "value": 0.00019162231273384123,
   "source": "本頁計算：Sens!E44 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：併購整合與交易費用 FY2027（低案）",
-  "value": 236.50569042982,
+  "value": 236.115069512774,
   "source": "Sens!D45"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：併購整合與交易費用 FY2027（低案）",
-  "value": 0.0003179838824707293,
+  "value": 0.00031859248936583207,
   "source": "本頁計算：Sens!D45 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：併購整合與交易費用 FY2027（高案）",
-  "value": 236.355328247232,
+  "value": 235.964668453877,
   "source": "Sens!E45"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：併購整合與交易費用 FY2027（高案）",
-  "value": -0.0003179838824708403,
+  "value": -0.0003185924893616132,
   "source": "本頁計算：Sens!E45 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：併購整合與交易費用 FY2028（低案）",
-  "value": 236.476661627396,
+  "value": 236.086033158972,
   "source": "Sens!D46"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：併購整合與交易費用 FY2028（低案）",
-  "value": 0.00019520445563103728,
+  "value": 0.00019557787354251843,
   "source": "本頁計算：Sens!D46 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：併購整合與交易費用 FY2028（高案）",
-  "value": 236.384357049656,
+  "value": 235.993704807678,
   "source": "Sens!E46"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：併購整合與交易費用 FY2028（高案）",
-  "value": -0.0001952044556311483,
+  "value": -0.0001955778735424074,
   "source": "本頁計算：Sens!E46 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率（占期初餘額）（低案）",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Sens!D47"
  },
  {
@@ -1151,7 +1151,7 @@
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率（占期初餘額）（高案）",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Sens!E47"
  },
  {
@@ -1165,147 +1165,147 @@
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：有效稅率（GAAP 與 non-GAAP 預測用）（低案）",
-  "value": 236.429226415197,
+  "value": 236.038596731212,
   "source": "Sens!D48"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（GAAP 與 non-GAAP 預測用）（低案）",
-  "value": -5.426217338011519e-06,
+  "value": -5.389988218751363e-06,
   "source": "本頁計算：Sens!D48 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：有效稅率（GAAP 與 non-GAAP 預測用）（高案）",
-  "value": 236.431792417756,
+  "value": 236.041141388686,
   "source": "Sens!E48"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（GAAP 與 non-GAAP 預測用）（高案）",
-  "value": 5.426876732439467e-06,
+  "value": 5.390637465074732e-06,
   "source": "本頁計算：Sens!E48 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率（NOPAT 用）（低案）",
-  "value": 238.550085697892,
+  "value": 238.16902422011,
   "source": "Sens!D49"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率（NOPAT 用）（低案）",
-  "value": 0.008964902056405766,
+  "value": 0.009020320363486656,
   "source": "本頁計算：Sens!D49 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：DCF 現金稅率（NOPAT 用）（高案）",
-  "value": 235.794636430716,
+  "value": 235.40112241229,
   "source": "Sens!E49"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 現金稅率（NOPAT 用）（高案）",
-  "value": -0.0026894706169225957,
+  "value": -0.0027060961090438207,
   "source": "本頁計算：Sens!E49 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：折舊（不含無形資產攤銷）占營收（低案）",
-  "value": 236.179025623961,
+  "value": 235.788320959945,
   "source": "Sens!D50"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊（不含無形資產攤銷）占營收（低案）",
-  "value": -0.0010636686241068949,
+  "value": -0.0010657014192706482,
   "source": "本頁計算：Sens!D50 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：折舊（不含無形資產攤銷）占營收（高案）",
-  "value": 236.823452642534,
+  "value": 236.432912769858,
   "source": "Sens!E50"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊（不含無形資產攤銷）占營收（高案）",
-  "value": 0.0016619822251677796,
+  "value": 0.0016651584676179443,
   "source": "本頁計算：Sens!E50 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（不含總部購地）（低案）",
-  "value": 236.778544836362,
+  "value": 236.387993479968,
   "source": "Sens!D51"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（不含總部購地）（低案）",
-  "value": 0.0014720413994357973,
+  "value": 0.0014748546427452158,
   "source": "本頁計算：Sens!D51 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（不含總部購地）（高案）",
-  "value": 235.811904308501,
+  "value": 235.421105765099,
   "source": "Sens!E51"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（不含總部購地）（高案）",
-  "value": -0.0026164348744825983,
+  "value": -0.002621435187585619,
   "source": "本頁計算：Sens!E51 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入）（低案）",
-  "value": 235.145708985012,
+  "value": 234.754739341248,
   "source": "Sens!D52"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入）（低案）",
-  "value": -0.005434156349400809,
+  "value": -0.00544454480343648,
   "source": "本頁計算：Sens!D52 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入）（高案）",
-  "value": 237.715309692039,
+  "value": 237.324998625403,
   "source": "Sens!E52"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入）（高案）",
-  "value": 0.0054341563493964795,
+  "value": 0.0054445448034408095,
   "source": "本頁計算：Sens!E52 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：年度買回（占用現金，不計入 DCF）（低案）",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Sens!D53"
  },
  {
@@ -1319,7 +1319,7 @@
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：年度買回（占用現金，不計入 DCF）（高案）",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Sens!E53"
  },
  {
@@ -1333,7 +1333,7 @@
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：年度淨發行（股票薪酬）占股數（低案）",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Sens!D54"
  },
  {
@@ -1347,7 +1347,7 @@
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：年度淨發行（股票薪酬）占股數（高案）",
-  "value": 236.430509338526,
+  "value": 236.039868983325,
   "source": "Sens!E54"
  },
  {
@@ -1361,238 +1361,238 @@
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
-  "value": 310.011832229019,
+  "value": 309.414882642268,
   "source": "Sens!D55"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
-  "value": 0.31121754589268225,
+  "value": 0.3108585595093962,
   "source": "本頁計算：Sens!D55 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
-  "value": 162.849186448032,
+  "value": 162.664855324382,
   "source": "Sens!E55"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
-  "value": -0.3112175458926868,
+  "value": -0.3108585595093961,
   "source": "本頁計算：Sens!E55 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（低案）",
-  "value": 106.846265643866,
+  "value": 106.735029239772,
   "source": "Sens!D56"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（低案）",
-  "value": -0.548085964274258,
+  "value": -0.5478093184024251,
   "source": "本頁計算：Sens!D56 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（高案）",
-  "value": 376.378486765693,
+  "value": 375.686096624194,
   "source": "Sens!E56"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿（高案）",
-  "value": 0.5919201283231457,
+  "value": 0.5916213571984923,
   "source": "本頁計算：Sens!E56 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
-  "value": 237.672259610305,
+  "value": 237.281980745447,
   "source": "Sens!D57"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
-  "value": 0.005252072904013527,
+  "value": 0.005262296439461744,
   "source": "本頁計算：Sens!D57 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：最樂觀疊加（費用率改善、折現率下調、終值替代法同時取）（高案）",
-  "value": 266.498498339484,
+  "value": 266.115010161471,
   "source": "Sens!E58"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：最樂觀疊加（費用率改善、折現率下調、終值替代法同時取）（高案）",
-  "value": 0.1271747418938478,
+  "value": 0.12741551377606752,
   "source": "本頁計算：Sens!E58 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：終值以最後一年期中折現（前一版 v0.2.2 慣例；對照）（低案）",
-  "value": 237.034267347967,
+  "value": 236.643779223054,
   "source": "Sens!D59"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：終值以最後一年期中折現（前一版 v0.2.2 慣例；對照）（低案）",
-  "value": 0.002553638323286478,
+  "value": 0.002558509468464587,
   "source": "本頁計算：Sens!D59 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照；即 v0.2 的值）（低案）",
-  "value": 158.480951382917,
+  "value": 158.601920141318,
   "source": "Sens!D60"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照；即 v0.2 的值）（低案）",
-  "value": -0.3296933131586637,
+  "value": -0.3280714786681973,
   "source": "本頁計算：Sens!D60 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：PS 單獨（共用庫 ps_only）（高案）",
-  "value": 190.623573596696,
+  "value": 190.331700178505,
   "source": "Sens!E61"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：PS 單獨（共用庫 ps_only）（高案）",
-  "value": -0.19374375950881495,
+  "value": -0.19364596752953223,
   "source": "本頁計算：Sens!E61 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：成長比兩邊都用今日往前四季（低案）",
-  "value": 215.120009433201,
+  "value": 214.775317857758,
   "source": "Sens!D62"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：成長比兩邊都用今日往前四季（低案）",
-  "value": -0.0901343061221096,
+  "value": -0.09008881091638465,
   "source": "本頁計算：Sens!D62 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：停在現況（高案）",
-  "value": 342.169766534393,
+  "value": 345.14050363041,
   "source": "Sens!E63"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：停在現況（高案）",
-  "value": 0.44723186314532426,
+  "value": 0.4622127402332714,
   "source": "本頁計算：Sens!E63 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：歷史相對倍數：PSG 單獨（共用庫 psg_only）（高案）",
-  "value": 295.001843976602,
+  "value": 294.484914638629,
   "source": "Sens!E64"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：歷史相對倍數：PSG 單獨（共用庫 psg_only）（高案）",
-  "value": 0.24773171111437375,
+  "value": 0.24760666876760906,
   "source": "本頁計算：Sens!E64 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（路由到便宜模型）（低案）",
-  "value": 238.425943944652,
+  "value": 238.035790952818,
   "source": "Sens!D65"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（低案）",
-  "value": 0.008439835500539727,
+  "value": 0.008455867977261056,
   "source": "本頁計算：Sens!D65 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "敏感度：價格與成本聯動（路由到便宜模型）（高案）",
-  "value": 219.269199985605,
+  "value": 218.860343016203,
   "source": "Sens!E65"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖3",
   "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（高案）",
-  "value": -0.07258500352147479,
+  "value": -0.07278230597702817,
   "source": "本頁計算：Sens!E65 ÷ 基準 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "相對倍數取高時的同業比較",
-  "value": 700.279771419094,
+  "value": 698.769858412419,
   "source": "Sens!I56"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "最樂觀疊加 相對收盤",
-  "value": -0.4633538157075979,
+  "value": -0.46877931173405984,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "相對倍數取高 相對收盤",
-  "value": -0.2420892424119443,
+  "value": -0.2500527245736567,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "只看同業比較、相對倍數取高 相對收盤",
-  "value": 0.41014853596094003,
+  "value": 0.39488939349984276,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "股票薪酬加回 相對收盤",
-  "value": -0.8155963666776671,
+  "value": -0.8169285901197949,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "圖1",
   "label": "只看同業比較 相對收盤",
-  "value": -0.15347601392344934,
+  "value": -0.16263620504578014,
   "source": "本頁計算：該值 ÷ 收盤 − 1"
  },
  {
@@ -2223,7 +2223,7 @@
   "fig": "證據",
   "label": "股票薪酬占營收 敏感度高",
   "value": 0.19,
-  "source": "In!F69"
+  "source": "In!F70"
  },
  {
   "page": "Palo Alto Networks",
@@ -2243,14 +2243,14 @@
   "page": "Palo Alto Networks",
   "fig": "命題",
   "label": "市值（收盤 × 評價日股數）",
-  "value": 415654.205022,
+  "value": 419295.160044,
   "source": "本頁計算：收盤 × Val 評價日股數"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "命題",
   "label": "市值 ÷ 近四季自由現金流",
-  "value": 97.38852038940956,
+  "value": 98.24160263448923,
   "source": "本頁計算：市值 ÷ Hist 近四季自由現金流"
  },
  {
@@ -2320,21 +2320,21 @@
   "page": "Palo Alto Networks",
   "fig": "命題",
   "label": "現況相對倍數",
-  "value": 2.6155737269530164,
+  "value": 2.64535408300448,
   "source": "本頁計算：市值 ÷ 近四季營收 ÷ 同業中位股價營收比"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "命題",
   "label": "放空與強力放空分界的相對倍數",
-  "value": 1.803288749256862,
+  "value": 1.8243768057564473,
   "source": "本頁計算：使兩法各半＝收盤的一半"
  },
  {
   "page": "Palo Alto Networks",
   "fig": "命題",
   "label": "相對倍數停在現況的目標價",
-  "value": 348.3267685412777,
+  "value": 351.35418131542707,
   "source": "本頁計算：同業比較按現況相對倍數換算後與現金流折現各半"
  },
  {
@@ -2425,7 +2425,7 @@
   "page": "Palo Alto Networks",
   "fig": "表8",
   "label": "FY2027 公司口徑每股盈餘 模型",
-  "value": 4.37208137319982,
+  "value": 4.37203990115543,
   "source": "Recon!B8"
  },
  {
