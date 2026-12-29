@@ -114,7 +114,7 @@ add("dps", "每股股利（年化）", "US$/股", None, 2.62, None, D0, Q3PR + "
 add("rf", "無風險利率（10 年美債）", "比例", 0.045, MP["value"], 0.055, MP["tag"], "software_ai/data/market_params_%s.json（px.rf(\"US\")；全批統一，G14）：%s；%s；區間 4.5%%–5.5%% 為本模型沿用區間（Sens 另有 rf 低／高案）" % (PX.DATE, MP["source"], MP["note"]))
 add("rf_date", "無風險利率資料日期", "日期", None, RFD, None, MP["tag"], "software_ai/data/market_params_%s.json US.date" % PX.DATE)
 add("data_date", "資料截止日（市場輸入）", "日期", None, PXD, None, D0, "市場輸入截止日（現價、rf、同業 P/S）；財報最新季仍為 Q3 2026（研究包 2026-11-29 擷取；2026-12-02 查 SEC EDGAR 申報清單，Q3 6-K 之後無新季度實績申報）")
-add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 24), None, D0, "本版建置日")
+add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 29), None, D0, "本版建置日")
 add("beta_raw", "Beta（5 年；兩來源中位數）", "—", 0.19, 0.195, 0.9, D0, "兩來源（頁面約 2026-11-03）：StockAnalysis 5 年 β 0.20、Yahoo 5 年月 β 0.19，取中位數 0.195（原版只有 StockAnalysis 0.20）；區間參照另有 Motley Fool 0.51（方法不明，不入中位數，見 beta_fool）；高端 0.9 為假設（資訊服務同業的典型水準，未查核）。經濟面保留意見：β 約 0.2 對應 ke 約 7.2%，對含 AI 替代風險的資訊服務公司偏低，列為承重輸入；β 0.51 與 0.9 兩案評等不變（見 Sens）")
 add("beta_fool", "Beta 區間參照：Motley Fool 0.51（方法不明；只作 Sens 一案）", "—", None, 0.51, None, D0, "Motley Fool TRI 報價頁 β 0.51（方法與期間未揭露）；不入基準中位數，Sens 以 beta_raw＝0.51 重算")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）")

@@ -68,7 +68,7 @@ inp("sh_fy25", "流通股數（2025-12-31）", "百萬股", None, 130.680236, No
 inp("cash_0", "現金及存款＋有價證券（2026-09-30）", "¥B", None, fv("cashsec.q3") / 1000, None, "Derived", fsrc("cashsec.q3"), "現金及預金 204.301＋有價證券 15.492；v0.2.1（06-30）為 231.363")
 inp("nci", "非控制權益（2026-09-30；只在 DCF 股權橋扣）", "¥B", None, fv("nci.q3") / 1000, None, "Verified", fsrc("nci.q3"), "v0.2.1 寫「無非控制權益，未找到」；決算短信列 1,191 百萬日圓（FY2025 年底 498）；帳面值")
 inp("pens", "退職給付負債（2026-09-30）", "¥B", None, 5.999, None, "Verified", "2026 年第 3 季決算短信 p.8：退職給付に係る負債 5,999 百萬日圓", "類債，自股權價值扣除")
-inp("fin_lease", "有利息負債與租賃負債（類債）", "¥B", 0.0, 0.0, 8.0, "Assumed", "FY2025 有價證券報告書（EDINET S100XUHN） p.94 借款明細表為「無」、p.70 租賃因不重要省略；2026-09-30 決算短信也沒有借款列", "基準 0；高＝假設 8 十億日圓租賃負債")
+inp("fin_lease", "有利息負債與租賃負債（類債）", "¥B", 0.0, 0.0, 8.0, "Verified", "FY2025 有價證券報告書（EDINET S100XUHN） p.94 借款明細表為「無」、p.70 租賃因不重要省略；2026-09-30 決算短信也沒有借款列", "基準 0；高＝假設 8 十億日圓租賃負債")
 sec("B. 命題模組：Vision One（原型 P：受保護範圍 × 每範圍模組數 × 每模組單價；單位＝每 US$1M ARR）")
 inp("v1_arr_q3", "Vision One SaaS ARR（2026Q3）", "US$M", None, fv("arr.v1.q3"), None, "Interested-party", fsrc("arr.v1.q3"), "法說稱近 800（口徑不同）；本模型用新聞稿口徑")
 inp("v1_g_q3", "Vision One ARR 年增率（2026Q3）", "比率", None, fv("arr.v1.g.q3"), None, "Interested-party", fsrc("arr.v1.g.q3"), "用於回推 2025 年底 ARR")

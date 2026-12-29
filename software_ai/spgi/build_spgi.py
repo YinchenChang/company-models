@@ -23,7 +23,7 @@ VER, VDATE = "0.3", "20261229"
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)
 RHD = os.path.join(_SA, "data", "relmult_hist")
 # 市場輸入在建置時讀共用資料檔（不寫死）：現價（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）。
-# 無風險利率：共用檔 market_params 的 US 列為 2026-12-02 讀數；本模型取與現價同日（2026-12-18）的美國財政部讀數，放在 in.csv 的 rf 列（不改共用檔）。
+# 無風險利率：共用檔 market_params 的 US 列為 2026-12-02 讀數；本模型取 2026-12-18的美國財政部讀數，放在 in.csv 的 rf 列（不改共用檔）。
 _PXP = os.path.join(_SA, "data", "tools", "px.py")
 _sp = importlib.util.spec_from_file_location("swai_px", _PXP); PX = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(PX)
 PXC = PX.close("SPGI"); MP_SH = PX.rf("US")
@@ -126,10 +126,10 @@ add("nci", "非控制權益價值（可贖回 5,348＋不可贖回 120；2026-09
 # v0.2：資產負債表日（9-30）到評價日之間的現金流補進淨現金（舊版兩邊都沒算）
 add("nci_dist", "支付給非控制權益（主要為 CME）的分配，全年", "US$M", None, 321, None, D0, K25 + " 現金流量表 FY2025：321；用於把 9-30 之後的自由現金流滾進淨現金時，先扣掉不屬於母公司股東的部分")
 add("dps", "每股股利（年化；2026 季配 0.97 × 4）", "US$/股", None, 3.88, None, D0, Q3K + " Note 8：董事會 2026-01-14 核准 2026 年季配每股 0.97（2025 年 0.96）；年化 3.88")
-add("rf", "無風險利率（美國 10 年期公債殖利率；2026-12-18，是否逾期見 Sens 頁首）", "比例", 0.0448, 0.0498, 0.0548, D0, "美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，2026 年 CSV，10 Yr 欄）：2026-12-18 為 4.98%%（12-17 為 4.99%%）；共用檔 software_ai/data/market_params_%s.json 的 US 列為 %.2f%%（%s），本模型改取與現價同日的財政部讀數、不改共用檔；區間 ±0.5 個百分點" % (PX.DATE, MP_SH["value"] * 100, MP_SH["date"]))
+add("rf", "無風險利率（美國 10 年期公債殖利率；2026-12-18，是否逾期見 Sens 頁首）", "比例", 0.0448, 0.0498, 0.0548, D0, "美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，2026 年 CSV，10 Yr 欄）：2026-12-18 為 4.98%%（12-17 為 4.99%%）；共用檔 software_ai/data/market_params_%s.json 的 US 列為 %.2f%%（%s），本模型改取 12-18 的財政部讀數、不改共用檔；區間 ±0.5 個百分點" % (PX.DATE, MP_SH["value"] * 100, MP_SH["date"]))
 add("rf_date", "無風險利率資料日期", "日期", None, datetime.date(2026, 12, 18), None, D0, "美國財政部殖利率曲線 2026-12-18")
 add("data_date", "資料截止日（市場輸入）", "日期", None, PXD, None, D0, "市場輸入截止日（現價、rf、同業 P/S）；財報最新季為 Q3 2026（截至 2026-09-30，2026-10-27 公布）；2026-12-21 查 SEC EDGAR 申報清單（data.sec.gov submissions），10-Q 之後只有 8-K（2026-11-16／17 發債、2026-11-17 董事任命、2026-11-18 發債完成），沒有新季度實績")
-add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 24), None, D0, "本版建置日")
+add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 29), None, D0, "本版建置日")
 add("beta_raw", "Beta（5 年；兩來源中位數）", "—", 0.85, 1.02, 1.2, D0, "兩來源：StockAnalysis 5 年 β 1.02（統計頁，價格日 2026-12-11）、Yahoo Finance 5 年月 β 1.02（頁面快取 2026-12-04）；兩者相同；Blume 後 1.013。低 0.85／高 1.20 為區間假設（同業 ICE 0.82、MSCI 1.24，StockAnalysis）")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）")
 add("kd_sp", "稅前負債信用利差（相對 rf）", "比例", 0.0070, 0.0088, 0.0120, DE, NTS + "：2036 年票據殖利率 6.001%、2031 年票據 5.635%（發行日 2026-11-16）；同日財政部 10 年期 5.12%、5 年期 4.93%（財政部殖利率曲線）→ 10 年期利差 0.88%（基準）、5 年期利差 0.70%（低端）；高端 1.20% 為假設")

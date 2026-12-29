@@ -62,7 +62,7 @@ BS_DATE = "2026-10-31"   # 資產負債表日（Q3 FY27 10-Q／新聞稿；與 I
 PXSRC = "software_ai/data/px/closes_" + PX.DATE + ".csv（MDB；" + PXC["source"] + "）"
 SAS = "StockAnalysis MDB statistics 頁（頁面日 2026-11-06 快取；非交易所資料）https://stockanalysis.com/stocks/mdb/statistics/"
 YHB = "Yahoo Finance MDB 報價頁（5Y Monthly beta 1.75；頁面約 2026-10-29；非交易所資料）https://finance.yahoo.com/quote/MDB/key-statistics/"
-TKS = "Tokenomics v22.6（commit 79f6b30；data/tokenomics_snapshot_v22.6.json）"
+TKS = "Tokenomics v22.6（data/tokenomics_snapshot_v22.6.json）"
 
 # ---- 市場與資本結構
 add("px_date", "股價基準日（收盤）", "日期", None, PX_DATE, None, D0, "讀 " + PXSRC)

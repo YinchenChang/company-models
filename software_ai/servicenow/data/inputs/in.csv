@@ -6,7 +6,7 @@ prsu,0.0,百萬股,Assumed,,2.5,https://www.sec.gov/Archives/edgar/data/1373715/
 forfeit,0.0,%,Assumed,0.0,0.15,10-Q 附註未載沒收率；工作單 G2.4 要求扣除預期沒收,,RSU 預期沒收率,,
 opt_n,6.9,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 股票薪酬附註：6.9 百萬股，加權履約價 82.79 美元（可行使 2.981 百萬，97.84 美元）,,選擇權流通數（2026-09-30）,,source
 opt_k,82.79,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,選擇權加權平均履約價,,source
-opt_dil,"=MAX(0,opt_n*(1-opt_k/px))",百萬股,Derived,,6.9,庫藏股法（opt_n、opt_k、現價）；高案＝全數視為價內（上界）,,選擇權庫藏股法淨增股數,,
+opt_dil,"=MAX(0,opt_n2*(1-opt_k2/px))+MAX(0,(opt_n-opt_n2)*(1-(opt_n*opt_k-opt_n2*opt_k2)/(opt_n-opt_n2)/px))",百萬股,Derived,,6.9,分兩批庫藏股法：併購滾轉選擇權 2.695 百萬股、履約價 13.15 美元；其餘 4.205 百萬股、履約價 127.4 美元（由整批 82.79 倒推），高於現價。前版用整批平均，算成 0,,選擇權庫藏股法淨增股數,,
 cash_0,6961.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28） 資產負債表：現金 2,393＋短期有價證券 2,214＋長期有價證券 2,354",,現金、短期與長期有價證券（2026-09-30）,,source
 strat_inv,2050.0,US$M,Verified,1025.0,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28） 資產負債表 Strategic investments 2,050（含未實現評價損益，9M26 公允價值利益 367）",,策略性投資帳面值（2026-09-30；非營業資產）,,source
 debt_0,7600.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 債務附註：優先債券 5,500（1.40% 2030 1,500；4.25% 2028 750；4.70% 2031 600；5.05% 2033 650；5.40% 2036 1,250；6.30% 2056 750）＋商業本票 2,100（加權 4.05%）；循環信貸 30 億美元未動用",,債務本金（優先債券＋商業本票；2026-09-30）,,source

@@ -1,6 +1,6 @@
 # 美團（港交所 3690）個股模型 v0.3
 
-資料截止 2026-12-19（最新財報 3Q26，2026-11-27 發布；之後到 2026-12-19 沒有新的季度實績）。成品日 2026-12-24。現價 2026-12-23 收盤 70.95 港元（Yahoo Finance（GitHub Actions），單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬人民幣，IFRS，曆年制。目標價先以人民幣算出，再用 In 頁的港元兌人民幣匯率（美元兌港元 ÷ 美元兌人民幣，同日收盤交叉）換成港元。公開 repo，不含個人情境。
+資料截止 2026-12-19（最新財報 3Q26，2026-11-27 發布；之後到 2026-12-19 沒有新的季度實績）。成品日 2026-12-29。現價 2026-12-24 收盤 71.40 港元（Yahoo Finance（GitHub Actions），單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬人民幣，IFRS，曆年制。目標價先以人民幣算出，再用 In 頁的港元兌人民幣匯率（美元兌港元 ÷ 美元兌人民幣，同日收盤交叉）換成港元。公開 repo，不含個人情境。
 
 - 成品：`dist/20261229_美團個股模型_v0.3.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/meituan.html`。
 - 建置：`SENS=1 JOBS=1 bash software_ai/meituan/make_v01.sh`（WD 未設時以 `mktemp -d` 新建暫存目錄；Tokenomics clone 路徑由環境變數 `TOKENOMICS_DIR` 或 `TOKENOMICS` 指定，未設或不存在時警告並略過 `--check`）。資料是 CSV：`data/inputs/in.csv` 一個輸入一列，`data/facts_meituan.csv` 是事實總帳；xlsx 只是成品。

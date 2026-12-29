@@ -81,11 +81,11 @@ add("debt", "債務本金（2026-10-31；流動為 0）", "US$M", None, 39500, N
 add("lease", "融資租賃負債（營業租賃不計）", "US$M", None, 560, None, D0, "Q3 FY27 10-Q（2026-12-03 申報，SEC 0001108524-26-000260）租賃附註；營業租賃 2,408 不計入淨債務（美國準則口徑）")
 add("bs_date", "資產負債表日", "日期", None, datetime.date(2026, 10, 31), None, D0, "Q3 FY27 10-Q（SEC 0001108524-26-000260）；用於把現金滾到評價日（Val 頁 cash_roll）")
 _O = "oth" in STEPS
-add("dps", "每股股利：評價日到目標日之間發放的四季（每季 0.44）", "US$/股", None, 1.76, None, DE, "Q3 FY27 10-Q 股利表：FY2027 前三季每季宣告 0.44 美元（Verified）× 4；後續是否調升未公布，持平為假設。v0.6 由 FY2026 的 1.664 改：每股價值滾到目標日時，該扣的是這 12 個月會發的股利")
+add("dps", "每股股利：評價日到目標日之間除息的四季（每季 0.44）", "US$/股", None, 1.76, None, DE, "Q3 FY27 10-Q 股利表：FY2027 前三季每季宣告 0.44 美元（Verified）× 4；後續是否調升未公布，持平為假設。v0.6 由 FY2026 的 1.664 改：每股價值滾到目標日時，該扣的是這 12 個月會發的股利")
 add("rf", "無風險利率（10 年美債）", "比例", 0.045, PXR["value"], 0.055, PXR["tag"], f"software_ai/data/market_params_{PXD}.json rf.US（經 px.py 讀取）：{PXR['source']}；敏感度低／高為固定區間 4.5%／5.5%")
 add("rf_date", "無風險利率資料日期", "日期", None, RFDATE, None, D0, f"market_params_{PXD}.json rf.US.date")
-add("data_date", "資料截止日", "日期", None, datetime.date(2026, 12, 22), None, D0, "現價為財報公布後收盤；財報實績滾入 Q3 FY27（截至 2026-10-31，2026-12-02 公布）")
-add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 24), None, D0, "本版建置日")
+add("data_date", "資料截止日", "日期", None, datetime.date(2026, 12, 24), None, D0, "現價為財報公布後收盤；財報實績滾入 Q3 FY27（截至 2026-10-31，2026-12-02 公布）")
+add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 29), None, D0, "本版建置日")
 if _O:
     add("crpo_g", "Q4 FY27 cRPO 年增指引（固定匯率約 10%；名目約 9%，匯率影響 −300M）", "比例", None, 0.10, None, IP, Q3PR + "。Q3 FY27 實績 cRPO 33.6B，年增 14%（固定匯率 15%），高於 Q2 新聞稿的 Q3 指引 14%：失效條件未觸發；本列改記 Q4 指引", "公司指引")
 else:

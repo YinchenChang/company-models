@@ -1,6 +1,6 @@
 # Spotify（SPOT）個股模型 v0.3
 
-資料截止 2026-12-21（最新財報 Q3'26，2026-10-22 發布；Q4'26 預計 2027-02 公布）。成品日 2026-12-24。現價 2026-12-23 收盤 612.74 美元（SPOT，Yahoo Finance，`software_ai/data/px/closes_20261223.csv`，單一來源）。報表歐元（IFRS），每股價值以 2026-12-23 EURUSD 1.0703 換成美元。本版沒有預設投資觀點，結論全由五級規則與收支關卡決定。
+資料截止 2026-12-21（最新財報 Q3'26，2026-10-22 發布；Q4'26 預計 2027-02 公布）。成品日 2026-12-29。現價 2026-12-24 收盤 621.60 美元（SPOT，Yahoo Finance，`software_ai/data/px/closes_20261225.csv`，單一來源）。報表歐元（IFRS），每股價值以 2026-12-23 EURUSD 1.0703 換成美元。本版沒有預設投資觀點，結論全由五級規則與收支關卡決定。
 
 - 成品：`dist/20261229_Spotify個股模型_v0.3.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/spotify.html`（登錄清單 `markets/stock_pages/ledger/spotify.json`，頁首 v2.1）。
 - 建置：`SENS=1 JOBS=4 bash software_ai/spotify/make_v01.sh`（不加 `SENS=1` 沿用 `data/sens_v02_20261224.json`；`WD` 指定工作目錄，預設 `/tmp/spotify_wd`）。資料是 CSV：`data/inputs/in.csv` 一個輸入一列，`data/facts_spotify.csv` 是事實總帳；xlsx 只是成品。

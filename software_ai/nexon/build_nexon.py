@@ -240,7 +240,7 @@ for key, nm, tk in PEERS:
     inp("ps_" + key, f"同業 P/S（TTM）：{nm}（{PXDS}；{gaap}" + ("；逾期" if stale else "") + "）", "倍", None, PPP[tk], None, "Derived", PPSRC, f"價格日 {PXDS}，" + ("逾期" if stale else "未逾期") + f"；{TTMQ[tk]}")
 inp("ps_med", "同業 P/S 中位數（七家；Comparable 主腿）", "倍", None, "=MEDIAN(" + ",".join("ps_" + k for k, _, _ in PEERS) + ")", None, "Derived", PPSRC, "資料庫 2026-09-30 季末中位（僅 %d 家有點）為 %.2f（對照案 ps_db）；G7；逾期家數 %d" % (PPG["db_last_quarter"]["n_peers"], PPG["db_last_quarter"]["median"], PPG["n_stale"]))
 inp("ps_db", "對照：同業 P/S 資料庫最近一季（2026-09-30）中位數（Sens 案用）", "倍", None, PPG["db_last_quarter"]["median"], None, "Derived", PPSRC, "季末列，僅 %d 家同業有該季資料點，相對現價日逾期" % PPG["db_last_quarter"]["n_peers"])
-inp("ps_cp", f"本公司 P/S（TTM；{PXDS}；共用同業檔口徑）", "倍", None, PP["own_ps"], None, "Derived", PPSRC, "共用檔：股數 784.38（2026-06-30 舊值）× 收盤 ÷ TTM 營收 534.85；本模型以 781.2 百萬股與 TTM 535.29 重算約 %.2f（差約 0.4%%，共用檔不得改，照實標示）" % (PXC["close"] * fv("sh.out.div") / fv("ttm.rev")))
+inp("ps_cp", f"本公司 P/S（TTM；{PXDS}；共用同業檔口徑）", "倍", None, PP["own_ps"], None, "Derived", PPSRC, "共用檔：股數 784.38（2026-06-30 舊值）× 收盤 ÷ TTM 營收 534.85；本模型以 780.1 百萬股與 TTM 535.29 重算約 %.2f（差約 0.4%%，共用檔不得改，照實標示）" % (PXC["close"] * fv("sh.out.div") / fv("ttm.rev")))
 inp("tp_wA", "情境權重 A", "比率", None, 0.25, None, "Assumed", "DCF 規格第 3 節預設 25／50／25")
 inp("tp_wB", "情境權重 B", "比率", None, 0.50, None, "Assumed", "同上")
 inp("tp_wC", "情境權重 C", "比率", None, 0.25, None, "Assumed", "同上")
@@ -441,7 +441,7 @@ def v3(f, fmt="#,##0.00"): return [f(s) for s in "ABC"]
 CC = lambda s: "BCD"["ABC".index(s)]
 vr("rf", "無風險利率 rf", "=rf", fmt="0.00%", note=f"日本 10 年期公債 {PXR['date']}（財務省）；讀 market_params_{PX.DATE}.json")
 vr("ke", "股權成本 ke＝rf＋β×ERP", "=rf+beta*erp", fmt="0.00%")
-vr("wacc", "WACC（無借款，權重全為股權；含 wacc_adj）", "=B%d+wacc_adj" % VR["ke"], fmt="0.00%", note="kd 不適用：無借款；租賃負債 49.3 十億日圓占股權市值 2%，略")
+vr("wacc", "WACC（無借款，權重全為股權；含 wacc_adj）", "=B%d+wacc_adj" % VR["ke"], fmt="0.00%", note="kd 不適用：無借款；租賃負債 31.6 十億日圓占股權市值約 1%，略")
 vr("ronic", "RONIC（＝WACC，新投資價值中性）", "=B%d" % VR["wacc"], fmt="0.00%")
 vr("stub", "評價日到 FY2026 年底（2026-12-31）的年數", "=(DATE(2026,12,31)-val_date)/365", fmt="0.000")
 vr("ytp", "評價日到目標時點的年數", "=(tp_date-val_date)/365", fmt="0.000")

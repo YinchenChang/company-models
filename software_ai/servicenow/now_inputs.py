@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D = dt.datetime
 SEC = "#"
 TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.6.json"), encoding="utf-8"))
-TKS = "data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6 快照，commit 79f6b30；工作單 G2.1：無 token 揭露時以快照為 Analogy）"
+TKS = "data/tokenomics_snapshot_v22.6.json（Tokenomics v22.6 快照；工作單 G2.1：無 token 揭露時以快照為 Analogy）"
 
 
 # ───────── 市場輸入（工作單 G14）：一律讀資料檔，不寫死；換價時只換資料檔 ─────────

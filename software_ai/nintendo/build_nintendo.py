@@ -517,7 +517,7 @@ def pvab(sc):
     for y in range(2028, 2033): t.append(f"sbc_ab*PL!{ref(sc, 'rev', y)}/(1+{W_})^({ST}+{y - 2028}+0.5)")
     t.append(f"sbc_ab*PL!{ref(sc, 'rev', 2032)}*(1+{G})/({W_}-{G})/(1+{W_})^({ST}+5)")
     return "=" + "+".join(t)
-vr("pvab", "SBC 加回對照：股票薪酬加回的現值（FY2027 下半年到終值；sbc_ab×營收；終值為永續年金，不乘稅盾）", *v3(pvab), fmt="#,##0.00", note="只作對照，不進加權目標價；股票薪酬未找到，sbc_ab 為 Assumed 近似")
+vr("pvab", "SBC 加回對照：股票薪酬加回的現值（FY2027 下半年到終值；sbc_ab×營收；終值為永續年金，不乘稅盾）", *v3(pvab), fmt="#,##0.00", note="只作對照，不進加權目標價；sbc_ab 取有價證券報告書（FY2026 85 百萬日圓）")
 vr("dcfs", "DCF 每股目標價（股票薪酬加回；對照）", *v3(lambda s: f"=MAX(0,(({CC(s)}{VR['eq']}+{CC(s)}{VR['pvab']})*1000/sh_now)*(1+{KE})^{YT}-(PL!{ref(s, 'dps', 2027)}-div_int)-PL!{ref(s, 'dps', 2028)}/2)"), fmt="#,##0", note="同 DCF 目標價的推算方式，EV 加上加回現值")
 vr("ps0s", "DCF 每股價值（股票薪酬加回；評價日；對照）", *v3(lambda s: f"=({CC(s)}{VR['eq']}+{CC(s)}{VR['pvab']})*1000/sh_now"), fmt="#,##0")
 vr("tpdcfs", "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）", SP("dcfs"), fmt="#,##0")
@@ -529,7 +529,7 @@ VR["gap_m"] = vcur[0]; VR["gap_s"] = vcur[0] + 1; VR["gap_nc"] = vcur[0] + 2; VR
 KP = "C%d*1000/sh_now" % VR["ttm"]
 vr("gap_m", "  倍數（EV 口徑、以本公司現行 P/S 計）：(DCF 企業價值 − 現行 P/S×TTM 營收)÷股數，已加回股票薪酬；＝(EV−Comparable P/S×TTM)÷股數＋股票薪酬項＋相對倍數重估", "=(C%d-B%d*C%d)*1000/sh_now+B%d" % (VR["evu"], VR["pm"], VR["ttm"], VR["gap_s"]) + "+B%d" % VR["gap_rr"], fmt="#,##0",
    note="口徑：P/S 主腿是股權口徑，不扣股票薪酬、不加淨現金、不扣非控制權益；DCF 腿的 EV 另加淨現金（見下列）")
-vr("gap_s", "  股票薪酬項：加回版 DCF 目標價 − 標準 DCF 目標價（情境 B；標準 DCF 的 NOPAT 已扣股票薪酬，P/S 主腿的同業倍數不扣；在落差中以負號計入）", "=C%d-C%d" % (VR["dcfs"], VR["dcf"]), fmt="#,##0.0", note="sbc_ab 為 Assumed 近似（區間見 In、Recon 第 5 節）；不進加權目標價")
+vr("gap_s", "  股票薪酬項：加回版 DCF 目標價 − 標準 DCF 目標價（情境 B；標準 DCF 的 NOPAT 已扣股票薪酬，P/S 主腿的同業倍數不扣；在落差中以負號計入）", "=C%d-C%d" % (VR["dcfs"], VR["dcf"]), fmt="#,##0.0", note="sbc_ab 取有價證券報告書（區間見 In、Recon 第 5 節）；不進加權目標價")
 vr("gap_nc", "  淨現金項：DCF 股權價值加淨現金（現金＋投資有價證券−租賃−借款−非控制權益−未付中間股利），P/S 主腿不加；＝淨現金÷評價日股數", "=(cash_0+sec_0+inv_v-fin_lease-debt_0-mi_0-div_pay)*1000/sh_now", fmt="#,##0", note="評價日值，未乘 (1+ke)；非控制權益只在 DCF 腿扣")
 vr("gap_rr", "  相對倍數重估：Comparable 由現行相對倍數（現行 P/S ÷ 同業中位）回到 rel_mult 所致的 Comparable 目標價變動（情境 B；在落差中以負號計入，即 Comparable 變低、落差變大）", "=(B%d-ps_cp)*%s" % (VR["pm"], KP), fmt="#,##0", note="＝(同業 P/S 中位×rel_mult − 本公司現行 P/S)×目標時點 TTM 營收÷股數")
 vr("gap_c", "  分解核對（時點＋倍數＋淨現金−股票薪酬−相對倍數重估−落差，應為 0）", "=B%d+B%d+B%d-B%d-B%d-B%d" % (VR["gap_t"], VR["gap_m"], VR["gap_nc"], VR["gap_s"], VR["gap_rr"], VR["gap"]), fmt="0.000", note="恆等式：落差＝時點＋(EV−Comparable P/S×TTM)÷股數＋淨現金÷股數，其餘項互相抵銷")
@@ -628,11 +628,11 @@ RC.cell(rcur[0], 1, "4. 反解（整本重算）：見 Sens 頁下方「反解�
 rcur[0] += 2
 rch("5. DCF（股票薪酬加回）對照：只作對照，不進加權目標價", ["項目", "情境 A", "情境 B", "情境 C", "情境加權", "說明"])
 rc("sb0", "DCF 每股價值（評價日；現行）", *[f"=Val!{c}{VR['ps0']}" for c in "BCD"], None, "現行 DCF，sbc_r＝0", fmts=[None, "#,##0", "#,##0", "#,##0"])
-rc("sb1", "DCF 每股價值（評價日；股票薪酬加回）", *[f"=Val!{c}{VR['ps0s']}" for c in "BCD"], None, "加回現值見 Val 頁；sbc_ab 為 Assumed 近似", fmts=[None, "#,##0", "#,##0", "#,##0"])
+rc("sb1", "DCF 每股價值（評價日；股票薪酬加回）", *[f"=Val!{c}{VR['ps0s']}" for c in "BCD"], None, "加回現值見 Val 頁；sbc_ab 取有價證券報告書", fmts=[None, "#,##0", "#,##0", "#,##0"])
 rc("sb2", "DCF 目標價（現行）", *[f"=Val!{c}{VR['dcf']}" for c in "BCD"], f"=Val!B{VR['tpdcf']}", "", fmts=[None, "#,##0", "#,##0", "#,##0", "#,##0"])
 rc("sb3", "DCF 目標價（股票薪酬加回）", *[f"=Val!{c}{VR['dcfs']}" for c in "BCD"], f"=Val!B{VR['tpdcfs']}", "對照；不進加權目標價", fmts=[None, "#,##0", "#,##0", "#,##0", "#,##0"])
 rc("sb4", "加回幅度區間（sbc_ab 低／基準／高：DCF 目標價加回的增加額，線性按 sbc_ab 比例；日圓）", f"=(Val!C{VR['dcfs']}-Val!C{VR['dcf']})*In!D{INR['sbc_ab']}/sbc_ab", f"=Val!C{VR['dcfs']}-Val!C{VR['dcf']}", f"=(Val!C{VR['dcfs']}-Val!C{VR['dcf']})*In!F{INR['sbc_ab']}/sbc_ab", None, "欄 B／C／D＝sbc_ab 低（0）／基準（0.1%）／高（0.3%）；情境 B；DCF 目標價 MAX(0,…) 未觸發時為線性", fmts=[None, "#,##0.0", "#,##0.0", "#,##0.0"])
-rc("sbs", "摘要（公式組字）", f'="DCF 目標價（股票薪酬加回）"&TEXT(Val!B{VR["tpdcfs"]},"#,##0")&" 日圓，較現行 DCF "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&" 日圓多 "&TEXT(Val!B{VR["sbcd"]},"#,##0.0")&" 日圓；股票薪酬未找到，加回以占營收 "&TEXT(sbc_ab,"0.0%")&" 的 Assumed 近似計；只作對照，不進加權目標價。"')
+rc("sbs", "摘要（公式組字）", f'="DCF 目標價（股票薪酬加回）"&TEXT(Val!B{VR["tpdcfs"]},"#,##0")&" 日圓，較現行 DCF "&TEXT(Val!B{VR["tpdcf"]},"#,##0")&" 日圓多 "&TEXT(Val!B{VR["sbcd"]},"#,##0.0")&" 日圓；股票薪酬以有價證券報告書的 85 百萬日圓計，加回以占營收 "&TEXT(sbc_ab,"0.0%")&" 計；只作對照，不進加權目標價。"')
 RC.column_dimensions["A"].width = 70
 for c in "BCDEFGH": RC.column_dimensions[c].width = 16
 # ================= Sens =================
@@ -776,7 +776,7 @@ rd("na2", '"不適用：三層協調（Coord 頁、對帳中旗標、兩讀數�
 rd("na3", '"股數：流通股 1,152.919 百萬股（發行減庫藏）；稀釋證券未見揭露（稀釋 EPS 列「—」）；ASR、可轉債：無。淨債務：租賃 7.512 十億日圓（2026-03-31，有價證券報告書），無借款、無社債；半期報告書沒有單列租賃負債。"')
 rd("na4", '"本版未做先驗。"')
 rd("unit", '"本次產業的單位經濟原型（遊戲，硬體＋軟體平台）：硬體營收＝各機型台數 × 單價（世代循環）；軟體營收＝平均安裝基數 × 每台年購買本數 × 每本營收（第一方全額、第三方權利金、數位）；IP 相關收入（電影、權利金）另列；AI 增量＝研發費節省，AI 侵蝕＝AI 供給造成每本營收與注意力下降，推論成本＝員工工具用量；變數待 unit_economics 擴充；詳見 repo README。"')
-rd("nf", '"未找到／未查：各機型硬體營收與單價（公司不揭露，分不出來）；第一方與第三方軟體營收各自金額；AI 營收、AI 專案成本與推論成本；股票薪酬；半期報告書的租賃負債（2026-09-30；以 2026-03-31 的 7.512 近似）；第二個 Beta 來源（investing.com 抓取失敗）；關稅退款日圓金額原檔（公司說明約 300 百萬美元）；The Pokémon Company 帳面值明細；FY2028 營收共識；盈餘型同業倍數；各說明資料 PDF 為 WebFetch 摘要模型轉錄，未逐字人工核對（curl 被拒）。"')
+rd("nf", '"未找到／未查：各機型硬體營收與單價（公司不揭露，分不出來）；第一方與第三方軟體營收各自金額；AI 營收、AI 專案成本與推論成本；半期報告書的租賃負債（2026-09-30；以 2026-03-31 的 7.512 近似）；第二個 Beta 來源（investing.com 抓取失敗）；關稅退款日圓金額原檔（公司說明約 300 百萬美元）；The Pokémon Company 帳面值明細；FY2028 營收共識；盈餘型同業倍數；各說明資料 PDF 為 WebFetch 摘要模型轉錄，未逐字人工核對（curl 被拒）。"')
 rd("sp5", '""')
 rd("h_ws", '"工作表：README、In、Hist、PL、CF、Val、Recon、RevDCF、Sens、Sources"', formula=True)
 RD.column_dimensions["A"].width = 160; RD.column_dimensions["B"].width = 16; RD.column_dimensions["C"].width = 50; RD.column_dimensions["D"].width = 40

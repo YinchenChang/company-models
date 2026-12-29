@@ -26,7 +26,7 @@ from profiles_md import load_all  # noqa: E402
 sys.path.insert(0, HERE)
 import direction  # noqa: E402  AI 影響標籤的判定規則
 BUILT = "2026-12-26"          # 頁首日期集中在此維護
-VERSION = "v0.2.5"
+VERSION = "v0.2.6"
 
 RATING_BANDS = [   # 個股模型原則第 24 條（各模型 Val 頁同文）；這是規則常數，不是模型輸出
     {"name": "強力買進", "rule": "上檔空間 > +50%"},

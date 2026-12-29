@@ -63,7 +63,7 @@ else:
     PX_DATE = datetime.date(2026, 11, 13); PX_VAL = 291.00
     PX_SRC = SA + "；收盤 291.00，盤後 290.00"
 PX_DAYS_TO_FY27 = (datetime.date(2027, 1, 31) - PX_DATE).days
-TKS = "Tokenomics v22.6（commit 79f6b30；data/tokenomics_snapshot_v22.6.json）"
+TKS = "Tokenomics v22.6（data/tokenomics_snapshot_v22.6.json）"
 
 # ---- 市場與資本結構
 add("px_date", "股價基準日（收盤）", "日期", None, PX_DATE, None, D0, PX_SRC if F_MKT else SA)

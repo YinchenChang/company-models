@@ -1,7 +1,7 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
 sh_fy25,130.680236,百萬股,Verified,,,https://www.trendmicro.com/content/dam/trendmicro/global/en/about/investor-relations/shareholder-meetings/annual-report-fiscal-year-2025.pdf p.6（事實總帳 sh.out.fy25）,,流通股數（2025-12-31）,,source
-fin_lease,0.0,¥B,Assumed,0.0,8.0,資料商資產負債表與第3四半期決算短信（2026-09-30）皆無借款與租賃列（未找到）,,有利息負債與租賃負債（類債；皆未找到）,,
+fin_lease,0.0,¥B,Verified,0.0,8.0,FY2025 有價證券報告書（EDINET S100XUHN）第 94 頁借款明細表為「無」、第 70 頁租賃因不重要省略；2026-09-30 決算短信也沒有借款列,,有利息負債與租賃負債（類債；查證為無借款）,,
 fx,156.0,日圓/US$,Interested-party,140.0,165.0,公司 FY2026 指引假設 156（https://newsroom.trendmicro.com/2026-02-18-Trend-Micro-Reports-Earnings-Results-for-Q4-2025-and-FY-2025（事實總帳 guide.rev26））,,日圓兌美元（ARR 換算營收；全期持平）,,source
 s_b26,0.19,比率,Assumed,0.14,0.24,Vision One 年增約 46%＝範圍×模組×單價三項乘積的拆解，公司未揭露（未找到）,,受保護範圍成長（非 AI；FY2026；之後逐年乘 fade_b）,,
 m_b26,0.12,比率,Assumed,0.08,0.16,同上；擴張客戶平均 4.2 個方案（https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html（事實總帳 arr.v1.q3））,,每範圍模組數成長（非 AI；FY2026）,,source

@@ -1,6 +1,6 @@
 # Shopify（SHOP）個股模型 v0.3
 
-資料截止 2026-12-21（最新財報 Q3'26，2026-11-03 發布；Q4'26 預計 2027-02 公布）。成品日 2026-12-24。現價 2026-12-23 收盤 178.48 美元（SHOP，Yahoo Finance，AI 軟體地圖每週收盤檔 `software_ai/data/px/closes_20261223.csv`，單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬美元，US GAAP；**會計年度＝曆年**，FY2026E＝前三季實績＋第四季預測。公開 repo，不含私人情境。
+資料截止 2026-12-21（最新財報 Q3'26，2026-11-03 發布；Q4'26 預計 2027-02 公布）。成品日 2026-12-29。現價 2026-12-24 收盤 179.99 美元（SHOP，Yahoo Finance，AI 軟體地圖每週收盤檔 `software_ai/data/px/closes_20261225.csv`，單一來源）。本版沒有預設投資觀點，結論全由資料與 Assumed 輸入推出。金額單位百萬美元，US GAAP；**會計年度＝曆年**，FY2026E＝前三季實績＋第四季預測。公開 repo，不含私人情境。
 
 - 成品：`dist/20261229_Shopify個股模型_v0.3.xlsx` 與同名 `.html`；閱讀頁 `markets/stock_pages/site/shopify.html`（登錄清單 `markets/stock_pages/ledger/shopify.json`）。
 - 建置：`SENS=1 JOBS=4 bash software_ai/shopify/make_v01.sh`（不加 `SENS=1` 沿用 `data/sens_v02_20261224.json`；`WD` 指定工作目錄，預設 `/tmp/shopify_wd`）。資料是 CSV：`data/inputs/in.csv` 一個輸入一列，`data/facts_shopify.csv` 是事實總帳；xlsx 只是成品。

@@ -16,7 +16,8 @@ eqm_inc,=Q!N#eqm#,十億韓元,Derived,40,130,"Q 頁近四季權益法損益 12.
 kb_mcap,10419,十億韓元,Verified,,,https://alphasquare.co.kr/home/stock/stock-summary?code=323410,,Kakao Bank 市值（2026-12-24）,,
 kb_stake,0.2718,%,Verified,,,Kakao 2026 年第 3 季報告書（DART）第 398–399 頁,,Kakao 對 Kakao Bank 持股（2026-09-30）,,
 oth_assoc,732.87,十億韓元,Verified,,,"Kakao 2026 年第 3 季報告書（DART）第 59、81–84 頁：權益法投資合計 2,594.606 − Kakao Bank 1,861.736",,其他關聯與合資企業投資（帳面值，2026-09-30）,,
-eqm_val,=@kb_mcap@*@kb_stake@+@oth_assoc@,十億韓元,Derived,2495,,上列各項相乘相加；低＝整體打 7 折,,持股價值（Kakao Bank 市價＋其他關聯企業帳面值）,,
+fvoci_l1,907.616,十億韓元,Verified,0,,Kakao 2026 年第 3 季報告書（DART）附註公允價值層級表（第 68 頁前後）：其他綜合損益按公允價值衡量之金融資產 987.629，其中第一層級（活絡市場報價）907.616,,有市場報價的非營業金融資產（2026-09-30，公允價值）,,
+eqm_val,=@kb_mcap@*@kb_stake@+@oth_assoc@+@fvoci_l1@,十億韓元,Derived,3130,,上列各項相乘相加；低＝整體打 7 折,,持股價值（Kakao Bank 市價＋其他關聯企業帳面值＋有市場報價的金融資產）,,
 mob_cut,0.0,%,Interested-party,,0.094,公司 2026-12-08 公告預計轉為關聯企業、待外部查核確認（https://news.mtn.co.kr/article/2026120906510737252 ）；9M26 占營收 9.4%,,Kakao Mobility 出表：同業 P/S 法營收扣除比例,,
 tpg_claim,0,十億韓元,Interested-party,,1500,https://view.asiae.co.kr/en/article/2026112310095010255 ：TPG 向 ICC 求償 1.5 兆韓元以上，公司全盤否認,,TPG 國際仲裁求償（自 DCF 股權價值扣除）,,
 mau,=Q!J#mau_kr#,百萬人,Interested-party,,,https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6132.pdf（p.25；1Q25–2Q25 取同表）,,KakaoTalk 韓國月活（3Q26，月平均）,,source

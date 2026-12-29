@@ -30,7 +30,7 @@ if snap not in str(wb["README"]["A1"].value): fail.append("README 未記 Tokenom
 if "合理性關卡診斷" not in str(wb["README"]["A30"].value): fail.append("README 缺合理性關卡診斷")
 # NCI 只扣一次：只在 DCF 橋；每個情境的 DCF 股權價值＝EV＋淨現金＋租賃＋權益法−NCI
 for col in (2, 3, 4):
-    ev, nc, ls, eq, nci, tpg, eqv = (V.cell(find(V, k), col).value for k in ("企業價值 EV", "＋淨現金", "− 租賃負債", "＋權益法投資價值", "− 非控制權益", "− TPG", "股權價值"))
+    ev, nc, ls, eq, nci, tpg, eqv = (V.cell(find(V, k), col).value for k in ("企業價值 EV", "＋淨現金", "− 租賃負債", "＋持股價值", "− 非控制權益", "− TPG", "股權價值"))
     if abs(ev + nc + ls + eq + nci + tpg - eqv) > 1e-6: fail.append(f"DCF 股權橋不平（欄 {col}）")
     if nci >= 0: fail.append("非控制權益未為負數扣除")
 # 季度加總＝合併營收

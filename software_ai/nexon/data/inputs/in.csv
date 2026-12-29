@@ -6,7 +6,7 @@ dps_tgt,60.0,日圓,Interested-party,45.0,75.0,公司已公告 FY2026 普通股�
 fx,=fx_spot,日圓/US$,Assumed,144.6,175.0,低＝2025Q2 公司適用匯率 144.59；高＝175（假設日圓續貶）,,USD/JPY：FY2027 起全期持平（基準＝現價日即期）,,
 krw_spot,=fx_spot/fxk_spot*100,日圓/100韓元,Derived,,,同上兩列,,日圓／100 韓元（現價日即期；＝USD/JPY 即期 ÷ USD/KRW × 100）,,
 krw,=krw_spot,日圓/100韓元,Assumed,10.0,14.0,低＝約 2025 年水準偏低端；高＝韓元再升,,日圓／100 韓元：FY2027 起全期持平（基準＝現價日即期）,,
-fcs,0.85,比率,Assumed,0.6,0.95,各地區員工數未取得（有價證券報告書員工分地區表原檔未取得），故不以 Derived；員工以韓國為主、日本為控股與發行端，區間涵蓋 60–95%,,外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者,,
+fcs,0.85,比率,Assumed,0.6,0.95,"2025 年底員工 9,834 人，韓國 8,342 人（84.8%）、日本 233、中國 184、北美 187、其他 888（有價證券報告書第 17 頁）；以人數占比代替成本占比，區間涵蓋 60–95%",,外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者,,
 os,=1-h_rjp25/h_rev25,比率,Derived,,,有價證券報告書依客戶所在地營收,,非日圓營收占比（對照用，已不進公式：匯率改按地區（韓國用韓元，其他外幣地區用 USD/JPY，日本不乘））,,
 gq4_kr,72.3,¥B,Interested-party,69.3,75.3,https://www.morningstar.com/news/business-wire/20261110389934/nexon-releases-earnings-for-third-quarter-2026,,公司 2026 年第四季營收指引中點：韓國,,
 gq4_cn,10.25,¥B,Interested-party,9.2,11.3,https://www.morningstar.com/news/business-wire/20261110389934/nexon-releases-earnings-for-third-quarter-2026,,公司 2026 年第四季營收指引中點：中國,,
@@ -31,7 +31,7 @@ nonop,10.0,¥B,Assumed,0.0,20.0,9M 2026 淨額 37.4（含金融資產評價利�
 te,0.306,比率,Verified,0.261,0.361,https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSM4.pdf（事實總帳 tax.stat）,,有效稅率（營業利益稅）,,source
 dan_r,=h_da25/h_rev25,比率,Derived,0.02,0.03,現金流量表 FY2025 11.409 ÷ 475.102,,折舊攤銷占營收（含使用權資產）,,
 capex_r,=dan_r,比率,Assumed,0.017,0.035,現金資本支出 FY2024 1.7%、FY2025 2.0%（低於折舊，差額為使用權資產折舊，租賃負債已列債務）,,資本支出占營收（基準＝折舊攤銷率，含租賃資產更新）,,
-nwc_k,0.05,倍,Assumed,0.0,0.15,營運資金變動：FY2025 資料商 +64.8（含 ARC Raiders 遞延收入流入）、FY2024 −62.3、FY2023 +5.8；現金流量表明細原檔未取得,,營運資金增加 ÷ 營收增量,,
+nwc_k,0.05,倍,Assumed,0.0,0.15,營運資金變動：FY2025 資料商 +64.8（含 ARC Raiders 遞延收入流入）、FY2024 −62.3、FY2023 +5.8（2026 年第 3 季決算短信有現金流量表，單季波動大）,,營運資金增加 ÷ 營收增量,,
 sbc_r,0.0,比率,Verified,0.0,0.0,https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSM4.pdf（事實總帳 sbc.fy2025）,,未計入營業利益的股票薪酬占營收（Sens 用；IFRS 營業利益已含股票薪酬費用）,,source
 dps_reg,60.0,日圓,Interested-party,45.0,75.0,FY2026 普通股利 60（中間 30 已付、期末 30 預告）；低＝FY2025 的 45,,普通股利（日圓／股／年；FY2026 公司公告 30＋30）,,
 shr_pol,0.33,比率,Interested-party,,,https://pdf.irpocket.com/C3659/xoA3/DnNg/UwmY/kfYY.pdf（事實總帳 div.ord）,,股東回饋政策（占前一年度營業利益比例；股利與買回合計）,,source
